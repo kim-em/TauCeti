@@ -7,23 +7,28 @@ module
 
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 public import Mathlib.Topology.Defs.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-measure-preserving maps
 
-An almost everywhere measurable map `f` with `μ.map f ≤ C • ν` is quasi-measure preserving from `μ`
-to `ν`, since domination by a multiple implies absolute continuity.
+An almost everywhere measurable map $`f` with $`\operatorname{map}(f, \mu) \le C \cdot \nu` is
+quasi-measure preserving from $`\mu` to $`\nu`, since domination by a multiple implies absolute
+continuity.
 
 An almost-everywhere property holds on a measurable conull set that is forward invariant under a
-countable family of quasi-measure-preserving maps `φ : ι → X → X`: replace each `φ i` by its
-measurable version `φ' i`, take a measurable null superset `N` of the points where the property
-fails or some `φ i x ≠ φ' i x`, and intersect the preimages of `Nᶜ` under all finite compositions
-of the `φ' i`. Neither measurability of the `φ i` nor any monoid structure on `ι` is required.
+countable family of quasi-measure-preserving maps $`\varphi : \iota \to X \to X`: replace each
+$`\varphi i` by its measurable version $`\varphi' i`, take a measurable null superset $`N` of the
+points where the property fails or some $`\varphi i x \ne \varphi' i x`, and intersect the preimages
+of $`N^c` under all finite compositions of the $`\varphi' i`. Neither measurability of the
+$`\varphi i` nor any monoid structure on $`\iota` is required.
 
-Maps `f : α → β` and `g : β → α` that are mutually inverse almost everywhere are inverse on
-measurable conull sets mapped into each other: take a conull set `X₁` on which `g ∘ f = id` and a
-conull set `Y₀` on which `f ∘ g = id` and which `g` maps into `X₁`; then `X₁ ∩ f ⁻¹' Y₀` and `Y₀`
-work.
+Maps $`f : \alpha \to \beta` and $`g : \beta \to \alpha` that are mutually inverse almost everywhere
+are inverse on measurable conull sets mapped into each other: take a conull set $`X_1` on which
+$`g \circ f = id` and a conull set $`Y_0` on which $`f \circ g = id` and which $`g` maps into
+$`X_1`; then {forward_lean}`X₁ ∩ f ⁻¹' Y₀` and $`Y_0` work.
 
 If a map intertwines a convergent iteration with a quasi-measure-preserving map,
 positive measure of the range implies positive measure of the image of each
@@ -31,23 +36,24 @@ neighborhood of the limit.
 
 ## Main declarations
 
-* `MeasureTheory.QuasiMeasurePreserving.measure_image_pos_of_semiconj_tendsto` gives positive
-  measure for images of neighborhoods of a common limit under a semiconjugacy.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.measure_image_pos_of_semiconj_tendsto` gives
+  positive measure for images of neighborhoods of a common limit under a semiconjugacy.
 
-* `MeasureTheory.QuasiMeasurePreserving.of_map_le_smul`: an almost everywhere measurable map whose
-  pushforward is dominated by a multiple of `ν` is quasi-measure preserving.
-* `MeasureTheory.QuasiMeasurePreserving.measure_compl_inter_preimage_eq_zero`: `A ∩ f ⁻¹' B` is
-  conull when `A` and `B` are.
-* `MeasureTheory.QuasiMeasurePreserving.comp_iterate_ae_eq`: an almost-everywhere intertwining
-  `π ∘ T =ᵐ[μ] S ∘ π` by a quasi-measure-preserving `T` passes to all iterates.
-* `MeasureTheory.exists_measurableSet_forall_mapsTo_of_ae`: for a countable family of
+* {forward}`MeasureTheory.QuasiMeasurePreserving.of_map_le_smul`: an almost everywhere measurable
+  map whose pushforward is dominated by a multiple of $`\nu` is quasi-measure preserving.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.measure_compl_inter_preimage_eq_zero`:
+  {forward_lean}`A ∩ f ⁻¹' B` is conull when $`A` and $`B` are.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.comp_iterate_ae_eq`: an almost-everywhere
+  intertwining $`\pi \circ T = S \circ \pi` $`\mu`-almost everywhere by a quasi-measure-preserving
+  $`T` passes to all iterates.
+* {forward}`MeasureTheory.exists_measurableSet_forall_mapsTo_of_ae`: for a countable family of
   quasi-measure-preserving maps, an almost-everywhere property holds on a measurable conull set
   that is forward invariant under every map in the family.
-* `MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_mapsTo_of_ae`: the same for a single
-  quasi-measure-preserving map.
-* `MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_invOn`: the common conull set
-  `X₁ ∩ f ⁻¹' Y₀` of an almost-everywhere inverse pair, forward invariant under the maps that
-  preserve `X₁` and that `f` intertwines on `X₁` with maps preserving `Y₀`.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_mapsTo_of_ae`: the same for a
+  single quasi-measure-preserving map.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_invOn`: the common conull set
+  {forward_lean}`X₁ ∩ f ⁻¹' Y₀` of an almost-everywhere inverse pair, forward invariant under the
+  maps that preserve $`X_1` and that $`f` intertwines on $`X_1` with maps preserving $`Y_0`.
 -/
 
 public section
@@ -59,7 +65,7 @@ namespace MeasureTheory
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
   {f : α → β}
 
-/-- An almost everywhere measurable map whose pushforward is dominated by a multiple of `ν` is
+/-- An almost everywhere measurable map whose pushforward is dominated by a multiple of {lean}`ν` is
 quasi-measure preserving. -/
 theorem QuasiMeasurePreserving.of_map_le_smul {R : Type*} [SMul R ℝ≥0∞]
     [IsScalarTower R ℝ≥0∞ ℝ≥0∞] {C : R} (hf : AEMeasurable f μ) (hmap : μ.map f ≤ C • ν) :
@@ -67,15 +73,16 @@ theorem QuasiMeasurePreserving.of_map_le_smul {R : Type*} [SMul R ℝ≥0∞]
   ⟨hf, (Measure.absolutelyContinuous_of_le hmap).trans (.smul_left .rfl C)⟩
 
 open Set in
-/-- For a quasi-measure-preserving `f`, the set `A ∩ f ⁻¹' B` is conull when `A` and `B` are. -/
+/-- For a quasi-measure-preserving {lean}`f`, the set {lean}`A ∩ f ⁻¹' B` is conull when {lean}`A`
+and {lean}`B` are. -/
 theorem QuasiMeasurePreserving.measure_compl_inter_preimage_eq_zero
     (hf : QuasiMeasurePreserving f μ ν) {A : Set α} {B : Set β} (hA : μ Aᶜ = 0) (hB : ν Bᶜ = 0) :
     μ (A ∩ f ⁻¹' B)ᶜ = 0 := by
   rw [compl_inter, ← preimage_compl]
   exact measure_union_null hA (hf.preimage_null hB)
 
-/-- If `T` is quasi-measure preserving and `π ∘ T = S ∘ π` almost everywhere, then
-`π ∘ T^[k] = S^[k] ∘ π` almost everywhere for every `k`. -/
+/-- If {lean}`T` is quasi-measure preserving and $`\pi \circ T = S \circ \pi` almost everywhere,
+then $`\pi \circ T^k = S^k \circ \pi` almost everywhere for every {lean}`k`. -/
 theorem QuasiMeasurePreserving.comp_iterate_ae_eq {γ : Type*} {T : α → α} {S : γ → γ}
     {π : α → γ} (hT : QuasiMeasurePreserving T μ μ) (h : π ∘ T =ᵐ[μ] S ∘ π) (k : ℕ) :
     π ∘ T^[k] =ᵐ[μ] S^[k] ∘ π := by
@@ -131,8 +138,8 @@ theorem exists_measurableSet_forall_mapsTo_of_ae {ι : Type*} [Countable ι] {φ
     by_contra h
     exact hx0 (hpN fun h' ↦ h h'.1)
 
-/-- For a quasi-measure-preserving map `T`, an almost-everywhere property holds on a measurable
-conull set that is forward invariant under `T`. -/
+/-- For a quasi-measure-preserving map {lean}`T`, an almost-everywhere property holds on a
+measurable conull set that is forward invariant under {lean}`T`. -/
 theorem QuasiMeasurePreserving.exists_measurableSet_mapsTo_of_ae {T : X → X}
     (hT : QuasiMeasurePreserving T μ μ) {p : X → Prop} (hp : ∀ᵐ x ∂μ, p x) :
     ∃ X₀ : Set X, MeasurableSet X₀ ∧ μ X₀ᶜ = 0 ∧ MapsTo T X₀ X₀ ∧ ∀ x ∈ X₀, p x := by
@@ -146,12 +153,14 @@ section InvOn
 
 open Set
 
-/-- **Common conull set of an almost-everywhere inverse pair.** Let `f` be measurable and
-quasi-measure preserving, `X₁` a measurable conull set on which `g ∘ f = id`, and `Y₀` a
-measurable conull set on which `f ∘ g = id` and which `g` maps into `X₁`. Then `X₁` contains a
-measurable conull set `X₀` (namely `X₁ ∩ f ⁻¹' Y₀`) such that `f` maps `X₀` into `Y₀`, `g` maps
-`Y₀` into `X₀`, and `f`, `g` are inverse there. If moreover maps `φ i` preserve `X₁`, maps `ψ i`
-preserve `Y₀`, and `f ∘ φ i = ψ i ∘ f` on `X₁`, then every `φ i` preserves `X₀`. -/
+/-- *Common conull set of an almost-everywhere inverse pair.* Let {lean}`f` be measurable and
+quasi-measure preserving, {lean}`X₁` a measurable conull set on which $`g \circ f = id`, and
+{lean}`Y₀` a measurable conull set on which $`f \circ g = id` and which {lean}`g` maps into
+{lean}`X₁`. Then {lean}`X₁` contains a measurable conull set $`X_0` (namely {lean}`X₁ ∩ f ⁻¹' Y₀`)
+such that {lean}`f` maps $`X_0` into {lean}`Y₀`, {lean}`g` maps {lean}`Y₀` into $`X_0`, and
+{lean}`f`, {lean}`g` are inverse there. If moreover maps $`\varphi i` preserve {lean}`X₁`, maps
+$`\psi i` preserve {lean}`Y₀`, and $`f \circ \varphi i = \psi i \circ f` on {lean}`X₁`, then every
+$`\varphi i` preserves $`X_0`. -/
 theorem QuasiMeasurePreserving.exists_measurableSet_invOn {ι : Type*} {g : β → α}
     {φ : ι → α → α} {ψ : ι → β → β} (hf : QuasiMeasurePreserving f μ ν) (hfm : Measurable f)
     {X₁ : Set α} {Y₀ : Set β} (hX₁m : MeasurableSet X₁) (hX₁0 : μ X₁ᶜ = 0)
@@ -175,9 +184,9 @@ theorem QuasiMeasurePreserving.exists_measurableSet_invOn {ι : Type*} {g : β �
 end InvOn
 
 open Set Filter Topology in
-/-- Suppose that `φ` has range of positive measure and intertwines `F` and `D`.
-If the iterates of `F` converge to a common point and `D` preserves null sets
-under preimage, then `φ` maps each neighborhood of that point to a set of
+/-- Suppose that {lean}`φ` has range of positive measure and intertwines {lean}`F` and {lean}`D`.
+If the iterates of {lean}`F` converge to a common point and {lean}`D` preserves null sets
+under preimage, then {lean}`φ` maps each neighborhood of that point to a set of
 positive measure. -/
 theorem QuasiMeasurePreserving.measure_image_pos_of_semiconj_tendsto
     {X Y : Type*} [TopologicalSpace X] [MeasurableSpace Y] {m : Measure Y}

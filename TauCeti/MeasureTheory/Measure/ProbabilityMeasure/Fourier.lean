@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.MeasureTheory.Measure.AddCircle
 
+set_option doc.verso true
+
 /-!
 # Fourier criteria for weak convergence on the circle
 
@@ -19,9 +21,9 @@ vanishing of every nonconstant Fourier moment. This detects the uniform limits o
 distributions without requiring a density representation. Applied to a constant sequence, the
 criterion shows that a circle probability measure is determined by its Fourier moments.
 
-The proof uses Mathlib's `span_fourier_closure_eq_top`, the Stone–Weierstrass density of
-trigonometric polynomials. Integration against a probability measure is uniformly Lipschitz
-in the supremum norm, so convergence extends from this span to every continuous function.
+The proof uses Mathlib's {name}`AddCircle.span_fourier_closure_eq_top`, the Stone–Weierstrass
+density of trigonometric polynomials. Integration against a probability measure is uniformly
+Lipschitz in the supremum norm, so convergence extends from this span to every continuous function.
 -/
 
 public section

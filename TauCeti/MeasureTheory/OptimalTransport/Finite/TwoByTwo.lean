@@ -7,6 +7,8 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix
 
+set_option doc.verso true
+
 /-!
 # The two by two transportation problem
 
@@ -84,7 +86,7 @@ theorem zero_zero_bounds :
       ENNReal.toReal_mono (ν.apply_ne_top 0) (A.apply_le_col 0 0)
   · linarith [hnonneg 1 1]
 
-/-- Construct the two by two transportation matrix with prescribed upper-left real mass `t`.
+/-- Construct the two by two transportation matrix with prescribed upper-left real mass {lean}`t`.
 The four inequalities are exactly the coupling interval constraints. -/
 def ofZeroZeroReal (μ ν : PMF (Fin 2)) (t : ℝ)
     (ht0 : 0 ≤ t) (htμ : t ≤ (μ 0).toReal) (htν : t ≤ (ν 0).toReal)
@@ -123,7 +125,7 @@ theorem ofZeroZeroReal_apply (μ ν : PMF (Fin 2)) (t : ℝ)
       else ENNReal.ofReal (1 - (μ 0).toReal - (ν 0).toReal + t) :=
   by simp [ofZeroZeroReal, ofRealFun_apply]; split_ifs <;> rfl
 
-/-- The upper-left real entry of `ofZeroZeroReal` is its parameter. -/
+/-- The upper-left real entry of {name}`ofZeroZeroReal` is its parameter. -/
 theorem ofZeroZeroReal_zero_zero (μ ν : PMF (Fin 2)) (t : ℝ)
     (ht0 : 0 ≤ t) (htμ : t ≤ (μ 0).toReal) (htν : t ≤ (ν 0).toReal)
     (htlower : (μ 0).toReal + (ν 0).toReal - 1 ≤ t) :
@@ -181,8 +183,8 @@ theorem cost_le_of_monge_of_le_zero_zero (c : Fin 2 × Fin 2 → ℝ)
   rw [A.cost_sub_cost_eq B c]
   exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hAB) (by linarith)
 
-/-- Under a strict Monge inequality, `A` costs no more than `B` exactly when `A` has at least
-as much upper-left mass as `B`. -/
+/-- Under a strict Monge inequality, {lean}`A` costs no more than {lean}`B` exactly when {lean}`A`
+has at least as much upper-left mass as {lean}`B`. -/
 theorem cost_le_iff_le_zero_zero_of_strict_monge (c : Fin 2 × Fin 2 → ℝ)
     (hc : c (0, 0) + c (1, 1) < c (0, 1) + c (1, 0)) :
     A.cost c ≤ B.cost c ↔ B.toRealFun (0, 0) ≤ A.toRealFun (0, 0) := by

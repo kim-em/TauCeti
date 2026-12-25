@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity under almost everywhere continuous maps, finite sums and absolute continuity
@@ -21,72 +24,76 @@ Outer regularity and weak regularity are preserved by finite sums of measures, c
 Mathlib's finite-sum instances for inner regularity. An open set approximating a sum from outside
 is the intersection of open sets approximating the summands, and a set approximating it from
 inside is the union of sets approximating the summands. Weak regularity of a finite sum is what
-lets one approximate a function in `L¹` of several finite measures at once by approximating it in
-`L¹` of their sum.
+lets one approximate a function in $`L^1` of several finite measures at once by approximating it in
+$`L^1` of their sum.
 
-For a σ-finite measure that is inner regular for compact sets on sets of finite measure, such as
-an additive Haar measure, every null measurable set contains a σ-compact subset of full measure
-(`MeasureTheory.NullMeasurableSet.exists_isSigmaCompact_subset_ae_eq`). This reduces statements
-about measurable sets to statements about compact sets, up to a null set.
+For a σ-finite measure that is inner regular for compact sets on sets of finite measure, such as an
+additive Haar measure, every null measurable set contains a σ-compact subset of full measure
+({forward}`MeasureTheory.NullMeasurableSet.exists_isSigmaCompact_subset_ae_eq`). This reduces
+statements about measurable sets to statements about compact sets, up to a null set.
 
 For a weakly regular finite measure, the atoms of a measurable label with finitely many values
 contain closed sets whose union has complement of arbitrarily small measure
-(`Measurable.exists_isClosed_measure_compl_iUnion_le`). This is the closed approximation of a
-finite partition used in the proof of Goodwyn's inequality between measure-theoretic and
+({forward}`Measurable.exists_isClosed_measure_compl_iUnion_le`). This is the closed approximation of
+a finite partition used in the proof of Goodwyn's inequality between measure-theoretic and
 topological entropy.
 
-A finite measure `ν` absolutely continuous with respect to a finite measure `μ` inherits the
-regularity of `μ`. By the `ε`–`δ` form of absolute continuity
-(`MeasureTheory.Measure.AbsolutelyContinuous.exists_pos_measure_lt_of_measure_lt`), a set `K ⊆ U`
-or `U ⊇ A` approximating in `μ`-measure leaves a difference of small `ν`-measure. So every
-compact or closed inner approximation, and every open outer approximation, for `μ` is one for
-`ν`. In particular, on a compact Hausdorff space with its Borel σ-algebra, a finite measure
-absolutely continuous with respect to a finite regular measure is regular. Since `ν ≤ c • μ`
-implies `ν ≪ μ` (`MeasureTheory.Measure.absolutelyContinuous_of_le_smul`), the same holds for a
-measure dominated by a multiple of a finite regular measure. This is how regularity is checked for
-measures given only through a domination bound, such as the variation of a sum of scalar measures.
+A finite measure $`\nu` absolutely continuous with respect to a finite measure $`\mu` inherits the
+regularity of $`\mu`. By the $`\varepsilon`–$`\delta` form of absolute continuity
+({name}`MeasureTheory.Measure.AbsolutelyContinuous.exists_pos_measure_lt_of_measure_lt`), a set
+$`K \subseteq U` or $`U \supseteq A` approximating in $`\mu`-measure leaves a difference of small
+$`\nu`-measure. So every compact or closed inner approximation, and every open outer approximation,
+for $`\mu` is one for $`\nu`. In particular, on a compact Hausdorff space with its Borel σ-algebra,
+a finite measure absolutely continuous with respect to a finite regular measure is regular. Since
+$`\nu \le c \cdot \mu` implies $`\nu \ll \mu`
+({name}`MeasureTheory.Measure.absolutelyContinuous_of_le_smul`), the same holds for a measure
+dominated by a multiple of a finite regular measure. This is how regularity is checked for measures
+given only through a domination bound, such as the variation of a sum of scalar measures.
 
 ## Main results
 
-* `MeasureTheory.Measure.InnerRegular.map_of_continuousOn`: pushforward of an inner regular
+* {forward}`MeasureTheory.Measure.InnerRegular.map_of_continuousOn`: pushforward of an inner regular
   measure along an almost everywhere measurable map continuous on a set of full measure.
-* `MeasureTheory.Measure.AbsolutelyContinuous.innerRegularWRT`: transfer of inner regularity with
-  respect to measurable approximating sets.
-* `MeasureTheory.Measure.AbsolutelyContinuous.outerRegular`,
-  `MeasureTheory.Measure.AbsolutelyContinuous.weaklyRegular`,
-  `MeasureTheory.Measure.AbsolutelyContinuous.innerRegularCompactLTTop`,
-  `MeasureTheory.Measure.AbsolutelyContinuous.innerRegular`,
-  `MeasureTheory.Measure.AbsolutelyContinuous.regular`: a finite measure absolutely continuous
-  with respect to a finite measure inherits each regularity property.
-* `MeasureTheory.Measure.OuterRegular.finsetSum`, `MeasureTheory.Measure.WeaklyRegular.finsetSum`:
-  a finite sum of outer (weakly) regular measures is outer (weakly) regular.
-* `MeasureTheory.Measure.Regular.add`: the sum of two regular measures is regular.
-* `MeasureTheory.Measure.OuterRegular.le_of_isOpen`: domination by an outer regular measure
+* {forward}`MeasureTheory.Measure.AbsolutelyContinuous.innerRegularWRT`: transfer of inner
+  regularity with respect to measurable approximating sets.
+* {forward}`MeasureTheory.Measure.AbsolutelyContinuous.outerRegular`,
+  {forward}`MeasureTheory.Measure.AbsolutelyContinuous.weaklyRegular`,
+  {forward}`MeasureTheory.Measure.AbsolutelyContinuous.innerRegularCompactLTTop`,
+  {forward}`MeasureTheory.Measure.AbsolutelyContinuous.innerRegular`,
+  {forward}`MeasureTheory.Measure.AbsolutelyContinuous.regular`: a finite measure absolutely
+  continuous with respect to a finite measure inherits each regularity property.
+* {forward}`MeasureTheory.Measure.OuterRegular.finsetSum`,
+  {forward}`MeasureTheory.Measure.WeaklyRegular.finsetSum`: a finite sum of outer (weakly) regular
+  measures is outer (weakly) regular.
+* {forward}`MeasureTheory.Measure.Regular.add`: the sum of two regular measures is regular.
+* {forward}`MeasureTheory.Measure.OuterRegular.le_of_isOpen`: domination by an outer regular measure
   can be checked on open sets.
-* `MeasureTheory.Measure.InnerRegularCompactLTTop.comap'`: compact inner regularity on sets of
-  finite measure pulls back along an open embedding between Borel spaces.
-* `MeasureTheory.Measure.InnerRegularCompactLTTop.map_ofMul`: compact inner regularity on sets of
-  finite measure transfers to `Additive α` for Borel spaces.
-* `MeasureTheory.NullMeasurableSet.exists_isSigmaCompact_subset_ae_eq`: a null measurable set
-  contains a σ-compact subset of full measure.
-* `MeasureTheory.Measure.dirac.innerRegular`: a Dirac measure is inner regular.
-* `MeasureTheory.Measure.dirac.regular`: a Dirac measure on a `T1` space is regular.
-* `Measurable.exists_isClosed_measure_compl_iUnion_le`: for a weakly regular finite measure, every
-  atom `a ⁻¹' {i}` of a measurable label `a` into a finite type contains a closed set `F i`, with
-  `μ (⋃ i, F i)ᶜ` arbitrarily small.
+* {forward}`MeasureTheory.Measure.InnerRegularCompactLTTop.comap'`: compact inner regularity on sets
+  of finite measure pulls back along an open embedding between Borel spaces.
+* {forward}`MeasureTheory.Measure.InnerRegularCompactLTTop.map_ofMul`: compact inner regularity on
+  sets of finite measure transfers to {forward_lean}`Additive α` for Borel spaces.
+* {forward}`MeasureTheory.NullMeasurableSet.exists_isSigmaCompact_subset_ae_eq`: a null measurable
+  set contains a σ-compact subset of full measure.
+* {forward}`MeasureTheory.Measure.dirac.innerRegular`: a Dirac measure is inner regular.
+* {forward}`MeasureTheory.Measure.dirac.regular`: a Dirac measure on a $`T_1` space is regular.
+* {forward}`Measurable.exists_isClosed_measure_compl_iUnion_le`: for a weakly regular finite
+  measure, every atom {forward_lean}`a ⁻¹' {i}` of a measurable label $`a` into a finite type
+  contains a closed set $`F(i)`, with $`\mu\left(\left(\bigcup_i F(i)\right)^c\right)` arbitrarily
+  small.
 
 ## Provenance
 
-The proof of `MeasureTheory.Measure.InnerRegularWRT.add` is adapted from the anonymous
-`InnerRegular (μ + ν)` instance in Mathlib's `Mathlib/MeasureTheory/Measure/Regular.lean`,
-generalized from compact sets to any property of sets stable under binary unions.
+The proof of {forward}`MeasureTheory.Measure.InnerRegularWRT.add` is adapted from the anonymous
+instance in Mathlib's {module}`Mathlib.MeasureTheory.Measure.Regular` showing that a sum of
+{name}`MeasureTheory.Measure.InnerRegular` measures is inner regular, generalized
+from compact sets to any property of sets stable under binary unions.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill (1987), §2.18 and Theorem 6.11.
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill (1987), §2.18 and Theorem 6.11.
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., Wiley
   (1999), Theorem 3.5 and §7.1.
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, §4.6.3, pp. 122–123.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, §4.6.3, pp. 122–123.
 -/
 
 public section
@@ -99,7 +106,7 @@ namespace MeasureTheory.Measure
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α}
 
 /-- An almost everywhere measurable map that is continuous on a set of full measure preserves
-inner regularity. Unlike `Measure.InnerRegular.map_of_continuous`, no Borel, separation,
+inner regularity. Unlike {name}`Measure.InnerRegular.map_of_continuous`, no Borel, separation,
 countability or finiteness assumption is required. -/
 protected theorem InnerRegular.map_of_continuousOn [TopologicalSpace α] {β : Type*}
     [MeasurableSpace β] [TopologicalSpace β] [μ.InnerRegular] {f : α → β} {s : Set α}
@@ -116,8 +123,9 @@ protected theorem InnerRegular.map_of_continuousOn [TopologicalSpace α] {β : T
   exact ⟨hreg.map hf (fun _ ht ↦ hf.nullMeasurableSet_preimage ht)
     (fun _ hK ↦ hK.1.image_of_continuousOn (hcont.mono hK.2)) (fun _ ht ↦ ht)⟩
 
-/-- If two measures are inner regular for a property `p` of sets stable under binary unions, then
-so is their sum. The proof is adapted from Mathlib's `InnerRegular (μ + ν)` instance. -/
+/-- If two measures are inner regular for a property {lean}`p` of sets stable under binary unions,
+then so is their sum. The proof is adapted from Mathlib's instance showing that a sum of
+{name}`InnerRegular` measures is {name}`InnerRegular`. -/
 theorem InnerRegularWRT.add {p q : Set α → Prop} (hp : ∀ s t, p s → p t → p (s ∪ t))
     (hμ : μ.InnerRegularWRT p q) (hν : ν.InnerRegularWRT p q) : (μ + ν).InnerRegularWRT p q := by
   intro U hU r hr
@@ -140,7 +148,7 @@ theorem InnerRegularWRT.add {p q : Set α → Prop} (hp : ∀ s t, p s → p t �
 
 variable [TopologicalSpace α]
 
-/-- If `ν` is outer regular, then domination by `ν` can be checked on open sets. -/
+/-- If {lean}`ν` is outer regular, then domination by {lean}`ν` can be checked on open sets. -/
 theorem OuterRegular.le_of_isOpen [OuterRegular ν] (h : ∀ U, IsOpen U → μ U ≤ ν U) : μ ≤ ν := by
   refine Measure.le_iff'.2 fun A ↦ ?_
   rw [A.measure_eq_iInf_isOpen ν]
@@ -187,8 +195,8 @@ instance WeaklyRegular.finsetSum {ι : Type*} {μ : ι → Measure α} [∀ i, W
   | insert a s ha ih => rw [Finset.sum_insert ha]; infer_instance
 
 /-- Compact inner regularity on measurable sets of finite measure pulls back along an open
-embedding between Borel spaces, complementing `Measure.InnerRegular.comap'` and
-`Measure.Regular.comap'`. -/
+embedding between Borel spaces, complementing {name}`Measure.InnerRegular.comap'` and
+{name}`Measure.Regular.comap'`. -/
 protected theorem InnerRegularCompactLTTop.comap' {β : Type*} [BorelSpace α]
     {mβ : MeasurableSpace β} [TopologicalSpace β] [BorelSpace β] (μ : Measure β)
     [hμ : μ.InnerRegularCompactLTTop] {f : α → β} (hf : Topology.IsOpenEmbedding f) :
@@ -199,15 +207,15 @@ protected theorem InnerRegularCompactLTTop.comap' {β : Type*} [BorelSpace α]
         rwa [← hf.measurableEmbedding.comap_apply]⟩)
       (fun _ hKrange hK ↦ hf.isInducing.isCompact_preimage' hK hKrange)
 
-/-- Pushing forward a compactly inner regular measure on a Borel space to `Additive α` preserves
-compact inner regularity on sets of finite measure. -/
+/-- Pushing forward a compactly inner regular measure on a Borel space to {lean}`Additive α`
+preserves compact inner regularity on sets of finite measure. -/
 instance InnerRegularCompactLTTop.map_ofMul [BorelSpace α] [μ.InnerRegularCompactLTTop] :
     (μ.map Additive.ofMul).InnerRegularCompactLTTop :=
   .map_of_continuous continuous_ofMul
 
 /-- A Dirac measure is inner regular: a measurable set containing the point contains the compact
-singleton, which carries the full mass. On an `R₁` space with its Borel σ-algebra, Mathlib's
-instances upgrade this to regularity of the finite measure `dirac x`. -/
+singleton, which carries the full mass. On an $`R_1` space with its Borel σ-algebra, Mathlib's
+instances upgrade this to regularity of the finite measure {lean}`dirac x`. -/
 instance dirac.innerRegular (x : α) : (dirac x).InnerRegular where
   innerRegular U hU r hr := by
     by_cases hx : x ∈ U
@@ -215,7 +223,7 @@ instance dirac.innerRegular (x : α) : (dirac x).InnerRegular where
         by rwa [dirac_apply_of_mem (mem_singleton x), ← dirac_apply_of_mem hx]⟩
     · simp [dirac_apply' x hU, hx] at hr
 
-/-- Dirac masses on a `T1` space are regular. -/
+/-- Dirac masses on a $`T_1` space are regular. -/
 instance dirac.regular [OpensMeasurableSpace α] [T1Space α] (x : α) : (dirac x).Regular where
   outerRegular A hA r hr := by
     by_cases hx : x ∈ A
@@ -231,9 +239,9 @@ namespace MeasureTheory.Measure.AbsolutelyContinuous
 
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α}
 
-/-- A finite measure absolutely continuous with respect to `μ` inherits inner regularity of `μ`
-with respect to `p` on sets satisfying `q`, provided the approximating `p`-sets are `μ`-null
-measurable and `q`-sets have finite `μ`-measure. -/
+/-- A finite measure absolutely continuous with respect to {lean}`μ` inherits inner regularity of
+{lean}`μ` with respect to {lean}`p` on sets satisfying {lean}`q`, provided the approximating
+{lean}`p`-sets are {lean}`μ`-null measurable and {lean}`q`-sets have finite {lean}`μ`-measure. -/
 theorem innerRegularWRT [IsFiniteMeasure ν] (h : ν ≪ μ) {p q : Set α → Prop}
     (H : μ.InnerRegularWRT p q) (hp : ∀ K, p K → NullMeasurableSet K μ)
     (hq : ∀ U, q U → μ U ≠ ∞) : ν.InnerRegularWRT p q := by
@@ -265,7 +273,7 @@ theorem weaklyRegular [OpensMeasurableSpace α] [μ.WeaklyRegular] (h : ν ≪ �
     (fun _ hK ↦ hK.measurableSet.nullMeasurableSet) fun U _ ↦ measure_ne_top μ U
 
 omit [IsFiniteMeasure ν] in
-/-- On an `R₁` space with its Borel σ-algebra, a measure absolutely continuous with
+/-- On an $`R_1` space with its Borel σ-algebra, a measure absolutely continuous with
 respect to a finite measure that is inner regular for compact sets is inner regular for compact
 sets. Compact inner approximation holds on every measurable set of finite measure. -/
 theorem innerRegularCompactLTTop [BorelSpace α] [R1Space α] [μ.InnerRegularCompactLTTop]
@@ -286,14 +294,14 @@ theorem innerRegularCompactLTTop [BorelSpace α] [R1Space α] [μ.InnerRegularCo
     hU r (by rwa [restrict_apply_self])
   exact ⟨K, hKU, hK, by rwa [restrict_eq_self _ hKU] at hrK⟩
 
-/-- On an `R₁` space with its Borel σ-algebra, a finite measure absolutely continuous with
+/-- On an $`R_1` space with its Borel σ-algebra, a finite measure absolutely continuous with
 respect to a finite inner regular measure is inner regular. -/
 theorem innerRegular [BorelSpace α] [R1Space α] [μ.InnerRegular] (h : ν ≪ μ) :
     ν.InnerRegular :=
   have := h.innerRegularCompactLTTop
   inferInstance
 
-/-- On an `R₁` space with its Borel σ-algebra, for example a compact Hausdorff space, a finite
+/-- On an $`R_1` space with its Borel σ-algebra, for example a compact Hausdorff space, a finite
 measure absolutely continuous with respect to a finite regular measure is regular. -/
 theorem regular [BorelSpace α] [R1Space α] [μ.Regular] (h : ν ≪ μ) : ν.Regular :=
   have := h.innerRegularCompactLTTop
@@ -305,9 +313,9 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] [TopologicalSpace α]
 
-/-- **Null measurable sets are σ-compact up to a null set.** For a σ-finite measure that is inner
-regular for compact sets on sets of finite measure, every null measurable set `s` contains a
-σ-compact set `t` that is almost everywhere equal to `s`. -/
+/-- *Null measurable sets are σ-compact up to a null set.* For a σ-finite measure that is inner
+regular for compact sets on sets of finite measure, every null measurable set {lean}`s` contains a
+σ-compact set $`t` that is almost everywhere equal to {lean}`s`. -/
 theorem NullMeasurableSet.exists_isSigmaCompact_subset_ae_eq [OpensMeasurableSpace α] [T2Space α]
     {μ : Measure α} [SigmaFinite μ] [μ.InnerRegularCompactLTTop] {s : Set α}
     (hs : NullMeasurableSet s μ) : ∃ t ⊆ s, IsSigmaCompact t ∧ t =ᵐ[μ] s := by
@@ -338,9 +346,10 @@ namespace Measurable
 
 variable {X ι : Type*} [MeasurableSpace X] [TopologicalSpace X] {μ : Measure X}
 
-/-- **Closed approximation of a finite partition.** For a weakly regular finite measure on a
-topological space with measurable open sets and a measurable label `a` into a finite type, every
-`δ > 0` admits closed sets `F i ⊆ a ⁻¹' {i}` whose union misses a set of measure at most `δ`. -/
+/-- *Closed approximation of a finite partition.* For a weakly regular finite measure on a
+topological space with measurable open sets and a measurable label {lean}`a` into a finite type,
+every $`\delta > 0` admits closed sets $`F(i) \subseteq a^{-1}(\{i\})` whose union misses a set of
+measure at most {lean}`δ`. -/
 theorem exists_isClosed_measure_compl_iUnion_le [OpensMeasurableSpace X] [IsFiniteMeasure μ]
     [μ.WeaklyRegular] [Finite ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] {a : X → ι}
     (ha : Measurable a) {δ : ℝ≥0∞} (hδ : δ ≠ 0) :

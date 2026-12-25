@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Realization
 
 import TauCeti.MeasureTheory.Measure.LevyProkhorovMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of graph plans among couplings
@@ -19,18 +22,18 @@ then makes its graph realization close in the Lévy--Prokhorov metric.
 
 It does not assert that a limiting coupling is itself a graph plan.
 
-Integration of a bounded continuous cost is continuous in the weak topology, so this density is
-the classical route to the equality of the Monge and Kantorovich values for such costs. Density
-alone does not reach unbounded or infinite costs; Pratelli's theorem
-`TauCeti.mongeCost_eq_transportCost_of_continuous` proves the equality for every continuous cost
-by a direct construction.
+Integration of a bounded continuous cost is continuous in the weak topology, so this density is the
+classical route to the equality of the Monge and Kantorovich values for such costs. Density alone
+does not reach unbounded or infinite costs; Pratelli's theorem
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Pratelli")}`TauCeti.mongeCost_eq_transportCost_of_continuous`
+proves the equality for every continuous cost by a direct construction.
 
 ## Main statements
 
-* `TauCeti.Coupling.dense_graphPlans` — graph plans are dense among the couplings of an atomless
-  source law;
-* `TauCeti.Coupling.mem_closure_graphPlans` — every coupling lies in the weak closure of the graph
-  plans of transport maps.
+* {forward}`TauCeti.Coupling.dense_graphPlans` — graph plans are dense among the couplings of an
+  atomless source law;
+* {forward}`TauCeti.Coupling.mem_closure_graphPlans` — every coupling lies in the weak closure of
+  the graph plans of transport maps.
 
 ## References
 

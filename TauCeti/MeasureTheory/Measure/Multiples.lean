@@ -9,13 +9,16 @@ public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.MeasureTheory.Measure.Map
 
-/-!
-# Pushing measures on `ℕ` forward along multiples
+set_option doc.verso true
 
-For an element `a` of an additive monoid `α`, `multiplesHom α a` sends `n` to `n • a`. Pushing a
-measure `ν` on `ℕ` forward along it gives a measurable singleton `{n • a}` the mass `ν {n}`
-whenever `n` is the only index of that multiple, as for a nonzero step in `ℤ` or `ℝ≥0`. This
-transports masses of measures on `ℕ`, such as integer renewal measures, to the multiples of `a`.
+/-!
+# Pushing measures on $`\mathbb{N}` forward along multiples
+
+For an element $`a` of an additive monoid $`\alpha`, $`\operatorname{multiplesHom}(\alpha, a)` sends
+$`n` to $`n \cdot a`. Pushing a measure $`\nu` on $`\mathbb{N}` forward along it gives a measurable
+singleton $`\{n \cdot a\}` the mass $`\nu(\{n\})` whenever $`n` is the only index of that multiple,
+as for a nonzero step in $`\mathbb{Z}` or $`\mathbb{R}\ge0`. This transports masses of measures on
+$`\mathbb{N}`, such as integer renewal measures, to the multiples of $`a`.
 -/
 
 public section
@@ -24,8 +27,9 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α] [AddMonoid α] {a : α}
 
-/-- Pushing a measure `ν` on `ℕ` forward along the multiples of `a` gives a measurable singleton
-`{n • a}` the mass `ν {n}` when `n` is the only index of that multiple. -/
+/-- Pushing a measure {lean}`ν` on $`\mathbb{N}` forward along the multiples of {lean}`a` gives a
+measurable singleton $`\{n \cdot a\}` the mass {lean}`ν {n}` when {lean}`n` is the only index of
+that multiple. -/
 theorem map_multiplesHom_apply_singleton_nsmul (ν : Measure ℕ) {n : ℕ}
     (hs : MeasurableSet ({n • a} : Set α)) (hn : ∀ m : ℕ, m • a = n • a → m = n) :
     ν.map (multiplesHom α a) {n • a} = ν {n} := by

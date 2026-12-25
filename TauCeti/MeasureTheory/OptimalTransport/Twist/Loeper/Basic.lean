@@ -9,52 +9,59 @@ public import TauCeti.MeasureTheory.OptimalTransport.Twist.MaTrudingerWang
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loeper's maximum principle
 
-Let `c : E × Y → ℝ` be a cost, `U` a set of source points and `V` a set of target points. Seen from
-a base point `x₀ ∈ U`, the `c`-segment `y_t = cSegment c V x₀ y₀ y₁ t` interpolates linearly between
-the momenta `-Dₓ c (x₀, y₀)` and `-Dₓ c (x₀, y₁)`. **Loeper's maximum principle**
-(`TauCeti.SatisfiesLoeperMaximumPrinciple`) asks that, along every `c`-segment contained in `V`
-(whose momenta are momenta of points of `V`) and for every `x ∈ U`,
+Let $`c : E \times Y \to \mathbb{R}` be a cost, $`U` a set of source points and $`V` a set of target
+points. Seen from a base point $`x_0 \in U`, the $`c`-segment
+$`y_t = \operatorname{cSegment}(c, V, x_0, y_0, y_1, t)` interpolates linearly between the momenta
+$`-D_x c (x_0, y_0)` and $`-D_x c (x_0, y_1)`. *Loeper's maximum principle*
+({forward}`TauCeti.SatisfiesLoeperMaximumPrinciple`) asks that, along every $`c`-segment contained
+in $`V` (whose momenta are momenta of points of $`V`) and for every $`x \in U`,
 
-`c (x, y_t) - c (x₀, y_t) ≥ min (c (x, y₀) - c (x₀, y₀)) (c (x, y₁) - c (x₀, y₁))` for `t ∈ [0, 1]`.
+$`c (x, y_t) - c (x_0, y_t) \ge \min (c (x, y_0) - c (x_0, y_0)) (c (x, y_1) - c (x_0, y_1))` for
+$`t \in [0, 1]`.
 
 This is condition (4.12) of the De Philippis–Figalli survey, item (iii) of their Theorem 4.6. It
-says that the functions `c (x₀, y_t) - c (·, y_t)` stay below the maximum of
-`c (x₀, y₀) - c (·, y₀)` and `c (x₀, y₁) - c (·, y₁)`, with equality at `x₀`, so that the
-`c`-subdifferential of that maximum at `x₀` contains the whole `c`-segment. For the cost
-`-⟪x, y⟫`, `c`-segments are segments and the principle holds because `c (x, ·) - c (x₀, ·)` is
-affine.
+says that the functions $`c (x_0, y_t) - c (\cdot, y_t)` stay below the maximum of
+$`c (x_0, y_0) - c (\cdot, y_0)` and $`c (x_0, y_1) - c (\cdot, y_1)`, with equality at $`x_0`, so
+that the $`c`-subdifferential of that maximum at $`x_0` contains the whole $`c`-segment. For the
+cost $`-\langle x, y \rangle`, $`c`-segments are segments and the principle holds because
+$`c (x, \cdot) - c (x_0, \cdot)` is affine.
 
-This file proves that the principle forces the weak Ma–Trudinger–Wang condition: for a cost of
-class `C⁴` on `U × interior V`, with `U` open in a Banach space and `V` a subset of a Banach space,
-twisted on `V` and nondegenerate on `U × interior V`, Loeper's maximum principle implies (A3w),
-which only involves the interior points of `V`
-(`TauCeti.SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW`).
-At `x ∈ U` and `y ∈ V` with momentum `p`, take a source direction `ξ` and a momentum direction `η`
-with `η ξ = 0`, and let `g s` be the second derivative of the cost in the direction `ξ` at the
-target point of momentum `p + s • η`, so that the tensor is `-g'' 0`. The principle along the
-`c`-segments through `y` with momenta `p ± τ • η`, at the source points `x + σ • ξ + σ ^ 2 • ν`,
-gives to second order in `σ` that `G s = g s - 2 (p + s • η) ν` never has a strict local minimum
-`G 0 < min (G (-τ)) (G τ)`; for `ν` with `2 η ν = g' 0` this forces `g'' 0 ≤ 0`.
+This file proves that the principle forces the weak Ma–Trudinger–Wang condition: for a cost of class
+$`C^4` on $`U \times \operatorname{interior}(V)`, with $`U` open in a Banach space and $`V` a subset
+of a Banach space, twisted on $`V` and nondegenerate on $`U \times \operatorname{interior}(V)`,
+Loeper's maximum principle implies (A3w), which only involves the interior points of $`V`
+({forward}`TauCeti.SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW`). At $`x \in U` and $`y \in V`
+with momentum $`p`, take a source direction $`\xi` and a momentum direction $`\eta` with
+$`\eta \xi = 0`, and let $`g(s)` be the second derivative of the cost in the direction $`\xi` at the
+target point of momentum $`p + s \cdot \eta`, so that the tensor is $`-g''(0)`. The principle along
+the $`c`-segments through $`y` with momenta $`p \pm \tau \cdot \eta`, at the source points
+$`x + \sigma \cdot \xi + \sigma^2 \cdot \nu`, gives to second order in $`\sigma` that
+$`G s = g s - 2 (p + s \cdot \eta) \nu` never has a strict local minimum
+$`G 0 < \min (G (-\tau)) (G \tau)`; for $`\nu` with $`2 \eta \nu = g' 0` this forces $`g'' 0 \le 0`.
 
 The converse and Loeper's theorem, the equivalence of the principle with (A3w), are in
-`TauCeti.MeasureTheory.OptimalTransport.Twist.Loeper.Sufficiency`.
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Twist.Loeper.Sufficiency`.
 
 ## Main definitions
 
-* `TauCeti.SatisfiesLoeperMaximumPrinciple c U V` — Loeper's maximum principle on `U × V`.
+* {forward}`TauCeti.SatisfiesLoeperMaximumPrinciple` applied to $`c`, $`U` and $`V` — Loeper's
+  maximum principle on $`U \times V`.
 
 ## Main statements
 
-* `TauCeti.SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW` — Loeper's maximum principle implies
-  the weak Ma–Trudinger–Wang condition.
+* {forward}`TauCeti.SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW` — Loeper's maximum principle
+  implies the weak Ma–Trudinger–Wang condition.
 
 ## References
 
-* G. Loeper, *On the regularity of solutions of optimal transportation problems*, Acta Math. 202
+* G. Loeper, _On the regularity of solutions of optimal transportation problems_, Acta Math. 202
   (2009), 241–283.
 * G. De Philippis and A. Figalli, *The Monge–Ampère equation and its link to optimal
   transportation*, Bull. Amer. Math. Soc. 51 (2014), 527–580 (arXiv:1310.6167v1),
@@ -74,10 +81,11 @@ section Definition
 
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nonempty Y]
 
-/-- **Loeper's maximum principle** for a cost `c` on `U × V`: for every base point `x₀ ∈ U` and
-every `c`-segment `t ↦ cSegment c V x₀ y₀ y₁ t` contained in `V`, that is, whose momenta at `x₀`
-are momenta of points of `V`, the function `t ↦ c (x, y_t) - c (x₀, y_t)` stays above the smaller
-of its values at the endpoints, for every `x ∈ U` and `t ∈ [0, 1]`. -/
+/-- *Loeper's maximum principle* for a cost {lean}`c` on $`U \times V`: for every base point
+$`x_0 \in U` and every {lean}`c`-segment $`t \mapsto` {name}`cSegment` $`(c, V, x_0, y_0, y_1, t)`
+contained in {lean}`V`, that is, whose momenta at $`x_0` are momenta of points of {lean}`V`, the
+function $`t \mapsto c (x, y_t) - c (x_0, y_t)` stays above the smaller of its values at the
+endpoints, for every $`x \in U` and $`t \in [0, 1]`. -/
 def SatisfiesLoeperMaximumPrinciple (c : E × Y → ℝ) (U : Set E) (V : Set Y) : Prop :=
   ∀ x₀ ∈ U, ∀ y₀ ∈ V, ∀ y₁ ∈ V,
     segment ℝ (-fderiv ℝ (fun x' ↦ c (x', y₀)) x₀) (-fderiv ℝ (fun x' ↦ c (x', y₁)) x₀) ⊆
@@ -86,7 +94,7 @@ def SatisfiesLoeperMaximumPrinciple (c : E × Y → ℝ) (U : Set E) (V : Set Y)
       min (c (x, y₀) - c (x₀, y₀)) (c (x, y₁) - c (x₀, y₁)) ≤
         c (x, cSegment c V x₀ y₀ y₁ t) - c (x₀, cSegment c V x₀ y₀ y₁ t)
 
-/-- Unfolding `TauCeti.SatisfiesLoeperMaximumPrinciple`. -/
+/-- Unfolding {name}`TauCeti.SatisfiesLoeperMaximumPrinciple`. -/
 theorem satisfiesLoeperMaximumPrinciple_iff {c : E × Y → ℝ} {U : Set E} {V : Set Y} :
     SatisfiesLoeperMaximumPrinciple c U V ↔ ∀ x₀ ∈ U, ∀ y₀ ∈ V, ∀ y₁ ∈ V,
       segment ℝ (-fderiv ℝ (fun x' ↦ c (x', y₀)) x₀) (-fderiv ℝ (fun x' ↦ c (x', y₁)) x₀) ⊆
@@ -106,10 +114,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {c : E × F → ℝ} {U : Set E}
   {V : Set F}
 
-/-- Along the momentum line `s ↦ p + s • η` through the momentum `p` at `x ∈ U` of an interior point
-`y` of `V`, the points `cExp c V x (p + s • η)` lie in the interior of `V` with momentum `p + s • η`
-for small `s`, the cost is `C⁴` there, and the second derivative of the cost in the source direction
-`ξ` is a `C²` function of `s`. -/
+/-- Along the momentum line $`s \mapsto p + s \cdot \eta` through the momentum $`p` at $`x \in U` of
+an interior point {lean}`y` of {lean}`V`, the points
+$`\operatorname{cExp}(c, V, x, p + s \cdot \eta)` lie in the interior of {lean}`V` with momentum
+$`p + s \cdot \eta` for small $`s`, the cost is $`C^4` there, and the second derivative of the cost
+in the source direction {lean}`ξ` is a $`C^2` function of $`s`. -/
 private theorem exists_pos_cExp_line (hU : IsOpen U) (hc : ContDiffOn ℝ 4 c (U ×ˢ interior V))
     (htw : ∀ x ∈ U, InjOn (fun y ↦ fderiv ℝ (fun x' ↦ c (x', y)) x) V)
     (hnd : ∀ x ∈ U, ∀ y ∈ interior V,
@@ -148,11 +157,12 @@ private theorem exists_pos_cExp_line (hU : IsOpen U) (hc : ContDiffOn ℝ 4 c (U
     (((hcz s hs).of_le (by norm_num)).deriv_and_deriv_deriv_comp_quadratic_prod ξ 0).2
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **Loeper's principle to second order.** Let `x ∈ U`, and let the momenta `p + s • η` at `x`,
-`|s| ≤ τ`, be the momenta of the points `Z s = cExp c V x (p + s • η)` of `interior V` at which `c`
-is `C²`. The `c`-segment from `Z (-τ)` to `Z τ` passes through `Z 0` at time `1 / 2`, so Loeper's
-principle at the source points `x + σ • ξ + σ ^ 2 • ν` compares, to second order in `σ`, the costs
-to `Z (-τ)`, `Z τ` and `Z 0`. -/
+/-- *Loeper's principle to second order.* Let $`x \in U`, and let the momenta $`p + s \cdot \eta` at
+{lean}`x`, $`|s| \le \tau`, be the momenta of the points
+$`Z(s) = \operatorname{cExp}(c, V, x, p + s \cdot \eta)` of {lean}`interior V` at which {lean}`c` is
+$`C^2`. The {lean}`c`-segment from $`Z (-\tau)` to $`Z \tau` passes through $`Z(0)` at time
+$`1 / 2`, so Loeper's principle at the source points $`x + \sigma \cdot \xi + \sigma^2 \cdot \nu`
+compares, to second order in $`\sigma`, the costs to $`Z (-\tau)`, $`Z \tau` and $`Z(0)`. -/
 private theorem SatisfiesLoeperMaximumPrinciple.min_deriv_deriv_le (hU : IsOpen U)
     (h : SatisfiesLoeperMaximumPrinciple c U V)
     {x : E} (hx : x ∈ U) {p η : StrongDual ℝ E} {ξ : E} (hηξ : η ξ = 0) (ν : E) {τ : ℝ}
@@ -198,12 +208,13 @@ private theorem SatisfiesLoeperMaximumPrinciple.min_deriv_deriv_le (hU : IsOpen 
   rw [hmid] at this
   simpa using this
 
-/-- **Loeper's maximum principle implies the weak Ma–Trudinger–Wang condition** (Loeper; De
-Philippis–Figalli survey, Theorem 4.6, (iii) ⇒ (iv)). Let `E` and `F` be Banach spaces, `U ⊆ E` an
-open set, `V ⊆ F`, and `c` a cost of class `C⁴` on `U × interior V`, twisted on `V` at every point
-of `U` and nondegenerate on `U × interior V`. If `c` satisfies Loeper's maximum principle on
-`U × V`, then it satisfies the weak Ma–Trudinger–Wang condition (A3w) there, which only involves
-the interior points of `V`. -/
+/-- *Loeper's maximum principle implies the weak Ma–Trudinger–Wang condition* (Loeper; De
+Philippis–Figalli survey, Theorem 4.6, (iii) ⇒ (iv)). Let {lean}`E` and {lean}`F` be Banach spaces,
+$`U \subseteq E` an open set, $`V \subseteq F`, and {lean}`c` a cost of class $`C^4` on
+{lean}`U × interior V`, twisted on {lean}`V` at every point of {lean}`U` and nondegenerate on
+{lean}`U × interior V`. If {lean}`c` satisfies Loeper's maximum principle on $`U \times V`, then it
+satisfies the weak Ma–Trudinger–Wang condition (A3w) there, which only involves the interior points
+of {lean}`V`. -/
 theorem SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW (hU : IsOpen U)
     (hc : ContDiffOn ℝ 4 c (U ×ˢ interior V))
     (htw : ∀ x ∈ U, InjOn (fun y ↦ fderiv ℝ (fun x' ↦ c (x', y)) x) V)

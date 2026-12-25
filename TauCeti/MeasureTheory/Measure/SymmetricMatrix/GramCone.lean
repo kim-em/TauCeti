@@ -9,13 +9,15 @@ public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Congruence
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Rank
 import TauCeti.LinearAlgebra.LinearMap.PseudoInverse
 
+set_option doc.verso true
+
 /-!
 # Congruence images of bounded-rank positive-semidefinite cones
 
 Congruence by a possibly singular rectangular matrix sends the positive-semidefinite cone of
-rank at most `r` to a closed set. Given an inner inverse `N` of the congruence matrix `M`, its
-image consists of the positive-semidefinite matrices of rank at most `r` fixed by congruence
-with `M * N`. This describes singular Gaussian-Gram supports without a closure operation.
+rank at most $`r` to a closed set. Given an inner inverse $`N` of the congruence matrix $`M`, its
+image consists of the positive-semidefinite matrices of rank at most $`r` fixed by congruence
+with $`M \cdot N`. This describes singular Gaussian-Gram supports without a closure operation.
 -/
 
 public section
@@ -57,9 +59,9 @@ theorem mapsTo_symmetricCongruenceLinearMap_setOf_posSemidef_rank_le
     exact ((rank_mul_le_left (M * (A : Matrix (Fin p) (Fin p) ℝ)) Mᵀ).trans
       (rank_mul_le_right M (A : Matrix (Fin p) (Fin p) ℝ))).trans hr
 
-/-- With an inner inverse `N` satisfying `M * N * M = M`, the congruence image of the
-positive-semidefinite rank-at-most-`r` cone consists exactly of the matrices in that cone
-fixed by congruence with `M * N`. -/
+/-- With an inner inverse {lean}`N` satisfying $`M \cdot N \cdot M = M`, the congruence image of the
+positive-semidefinite rank-at-most-{lean}`r` cone consists exactly of the matrices in that cone
+fixed by congruence with $`M \cdot N`. -/
 theorem image_symmetricCongruenceLinearMap_setOf_posSemidef_rank_le
     (M : Matrix (Fin q) (Fin p) ℝ) (N : Matrix (Fin p) (Fin q) ℝ)
     (hMNM : M * N * M = M) (r : ℕ) :

@@ -12,47 +12,58 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 import Mathlib.MeasureTheory.Constructions.Projective
 import Mathlib.MeasureTheory.SetAlgebra
 import TauCeti.MeasureTheory.Measure.ZeroOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality for probability measures and their laws
 
-A finite measure on `ProbabilityMeasure α` is determined by the laws of its finite evaluation
-families `P ↦ (P (B 0), …, P (B (n-1)))`. On a countably generated space, random probability
-measures are a.e. equal if their evaluations on each fixed measurable set are a.e. equal.
+A finite measure on $`\operatorname{ProbabilityMeasure}(\alpha)` is determined by the laws of its
+finite evaluation families $`P \mapsto (P (B 0), \ldots, P (B (n-1)))`. On a countably generated
+space, random probability measures are a.e. equal if their evaluations on each fixed measurable set
+are a.e. equal.
 
 ## Main results
 
-* `ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq` — random probability measures on a countably
-  generated space agree a.e. as soon as their evaluations on each measurable set agree a.e.;
-  neither random map needs to be measurable, and the base measure is arbitrary.
-* `Measure.ext_of_forall_map_probabilityMeasure_eval_eq` — two measures on `ProbabilityMeasure α`
-  agree as soon as every finite family of measurable sets induces the same pushforward law.
-* `IsZeroOneMeasure.exists_eq_dirac_probabilityMeasure` — a nonzero zero-one law on
-  `ProbabilityMeasure α` is a Dirac measure when the measurable space on `α` is countably
-  generated.
-* `measurable_probabilityMeasure_apply_real`,
-  `measurable_probabilityMeasure_toMeasure_apply`,
-  `measurable_probabilityMeasure_toMeasure_apply_toReal` and
-  `measurable_probabilityMeasure_eval_family` — measurability of a fixed-set evaluation, in the
-  `ℝ≥0`-coercion, `ℝ≥0∞` and `.toReal` spellings, singly and as a family. They are public because a
-  consumer of the extensionality theorem needs them to discharge the measurability hypotheses of
-  results like `Measure.map_apply` and `integral_map` when working with those pushforwards.
+* {forward (full := MeasureTheory.ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq)}`ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq`
+  — random probability measures on a countably generated space agree a.e. as soon as their
+  evaluations on each measurable set agree a.e.; neither random map needs to be measurable, and the
+  base measure is arbitrary.
+* {forward (full := TauCeti.MeasureTheory.Measure.ext_of_forall_map_probabilityMeasure_eval_eq)}`Measure.ext_of_forall_map_probabilityMeasure_eval_eq`
+  — two measures on $`\operatorname{ProbabilityMeasure}(\alpha)` agree as soon as every finite
+  family of measurable sets induces the same pushforward law.
+* {forward (full := TauCeti.MeasureTheory.IsZeroOneMeasure.exists_eq_dirac_probabilityMeasure)}`IsZeroOneMeasure.exists_eq_dirac_probabilityMeasure`
+  — a nonzero zero-one law on $`\operatorname{ProbabilityMeasure}(\alpha)` is a Dirac measure when
+  the measurable space on $`\alpha` is countably generated.
+* {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_apply_real)}`measurable_probabilityMeasure_apply_real`,
+  {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_toMeasure_apply)}`measurable_probabilityMeasure_toMeasure_apply`,
+  {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_toMeasure_apply_toReal)}`measurable_probabilityMeasure_toMeasure_apply_toReal`
+  and
+  {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_eval_family)}`measurable_probabilityMeasure_eval_family`
+  — measurability of a fixed-set evaluation, in the $`\mathbb{R}\ge0`-coercion,
+  $`\mathbb{R}\ge0\infty` and {name}`ENNReal.toReal` spellings, singly and as a family. They are
+  public because a consumer of the extensionality theorem needs them to discharge the measurability
+  hypotheses of results like {name (full := MeasureTheory.Measure.map_apply)}`Measure.map_apply` and
+  {name}`MeasureTheory.integral_map` when working with those pushforwards.
 
 ## Implementation
 
-The Giry σ-algebra on `Measure α` is *defined* as an `iSup` of comaps of the individual
-evaluations `μ ↦ μ s`, so it is already the pullback of a product σ-algebra along the
-all-evaluations map; `comap_iSup` is all that is needed to see this. Transporting along
-`Subtype.val` and replacing the `ℝ≥0∞`-valued evaluations by their real-valued counterparts —
-each is measurable in terms of the other, so the two pullbacks coincide — puts the σ-algebra on
-`ProbabilityMeasure α` in the same form.
+The Giry σ-algebra on $`\operatorname{Measure}(\alpha)` is _defined_ as an {name}`iSup` of comaps of
+the individual evaluations $`\mu \mapsto \mu s`, so it is already the pullback of a product
+σ-algebra along the all-evaluations map; {name}`MeasurableSpace.comap_iSup` is all that is needed to
+see this. Transporting along {name}`Subtype.val` and replacing the $`\mathbb{R}\ge0\infty`-valued
+evaluations by their real-valued counterparts — each is measurable in terms of the other, so the two
+pullbacks coincide — puts the σ-algebra on $`\operatorname{ProbabilityMeasure}(\alpha)` in the same
+form.
 
 Once the σ-algebra is a pullback, equality of the two measures reduces to equality of their
 pushforwards under the all-evaluations map. Those pushforwards live on a product space, and the
 hypothesis says exactly that their restrictions to every finite set of coordinates agree — so both
-are projective limits of the same family and `MeasureTheory.IsProjectiveLimit.unique` concludes.
-No π-system is built here: that lemma already performs the `measurableCylinders` argument. The only
-work is reindexing a `Finset` of coordinates by `Fin` via `Finset.equivFin`.
+are projective limits of the same family and {name}`MeasureTheory.IsProjectiveLimit.unique`
+concludes. No π-system is built here: that lemma already performs the
+{forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`measurableCylinders` argument. The only work
+is reindexing a {name}`Finset` of coordinates by {name}`Fin` via {name}`Finset.equivFin`.
 -/
 
 public section
@@ -86,7 +97,7 @@ theorem _root_.MeasureTheory.ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq
   filter_upwards [hall] with ω hω
   exact probabilityMeasureCode_injective (funext hω)
 
-/-- The index type for the all-evaluations map: the measurable subsets of `α`. -/
+/-- The index type for the all-evaluations map: the measurable subsets of {lean}`α`. -/
 private abbrev MeasIdx (α : Type*) [MeasurableSpace α] := {s : Set α // MeasurableSet s}
 
 /-- The all-evaluations map, sending a probability measure to its vector of real-valued
@@ -100,17 +111,17 @@ theorem measurable_probabilityMeasure_apply_real {s : Set α} (hs : MeasurableSe
   -- the Giry σ-algebra is generated by the `ℝ≥0∞`-valued evaluations, and `toReal` is measurable
   ENNReal.measurable_toReal.comp ((Measure.measurable_coe hs).comp measurable_subtypeVal)
 
-/-- Evaluating a probability measure at a fixed measurable set is measurable, as an `ℝ≥0∞`-valued
-function of the underlying measure. -/
+/-- Evaluating a probability measure at a fixed measurable set is measurable, as an
+$`\mathbb{R}\ge0\infty`-valued function of the underlying measure. -/
 theorem measurable_probabilityMeasure_toMeasure_apply {s : Set α} (hs : MeasurableSet s) :
     Measurable fun P : ProbabilityMeasure α => (P : Measure α) s :=
   (Measure.measurable_coe hs).comp measurable_subtypeVal
 
 /-- Evaluating a probability measure at a fixed measurable set is measurable, in the
-`((P : Measure α) s).toReal` form.
+$`\operatorname{toReal}(P(s))` form.
 
-Stated separately from `measurable_probabilityMeasure_apply_real` so that consumers whose goal is
-phrased through `Measure.toReal` need not cross the coercion themselves. -/
+Stated separately from {name}`measurable_probabilityMeasure_apply_real` so that consumers whose goal
+is phrased through the measure's {name}`ENNReal.toReal` need not cross the coercion themselves. -/
 theorem measurable_probabilityMeasure_toMeasure_apply_toReal {s : Set α} (hs : MeasurableSet s) :
     Measurable fun P : ProbabilityMeasure α => ((P : Measure α) s).toReal :=
   -- The two spellings are the same function: `ProbabilityMeasure`'s coercion to a function is
@@ -125,7 +136,7 @@ theorem measurable_probabilityMeasure_eval_family {ι : Type*}
     Measurable fun P : ProbabilityMeasure α => fun i => (P (B i) : ℝ) :=
   Measurable.of_eval fun i => measurable_probabilityMeasure_apply_real (hB i)
 
-/-- The defining equation of `evalReal`, stated so that proofs about it cite the unfolding
+/-- The defining equation of {name}`evalReal`, stated so that proofs about it cite the unfolding
 explicitly rather than relying on definitional equality. -/
 private theorem evalReal_apply (P : ProbabilityMeasure α) (s : MeasIdx α) :
     evalReal P s = (P s.val : ℝ) := rfl
@@ -134,8 +145,9 @@ private theorem measurable_evalReal : Measurable (evalReal (α := α)) :=
   Measurable.of_eval fun s => by
     simpa only [evalReal_apply] using measurable_probabilityMeasure_apply_real s.property
 
-/-- Expresses the `ℝ≥0∞`-valued evaluation `P ↦ (P : Measure α) s` as `ENNReal.ofReal` of its
-real-valued counterpart `evalReal`. -/
+/-- Expresses the $`\mathbb{R}\ge0\infty`-valued evaluation
+{lean}`fun P : ProbabilityMeasure α => (P : Measure α) s` as {name}`ENNReal.ofReal` of its
+real-valued counterpart {name}`evalReal`. -/
 private theorem coe_apply_eq_ofReal_evalReal (s : MeasIdx α) :
     (fun P : ProbabilityMeasure α => (P : Measure α) s.val)
       = fun P => ENNReal.ofReal (evalReal P s) := by
@@ -143,9 +155,10 @@ private theorem coe_apply_eq_ofReal_evalReal (s : MeasIdx α) :
   rw [evalReal, ← ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure]
   simp
 
-/-- The σ-algebra on `ProbabilityMeasure α` is the pullback of the product σ-algebra along
-`evalReal`. The real-valued evaluations generate the same σ-algebra as the `ℝ≥0∞`-valued ones
-defining the Giry structure, since each is measurable in terms of the other. -/
+/-- The σ-algebra on {lean}`ProbabilityMeasure α` is the pullback of the product σ-algebra along
+{name}`evalReal`. The real-valued evaluations generate the same σ-algebra as the
+$`\mathbb{R}\ge0\infty`-valued ones defining the Giry structure, since each is measurable in terms
+of the other. -/
 private theorem measurableSpace_probabilityMeasure_eq_comap :
     (inferInstance : MeasurableSpace (ProbabilityMeasure α))
       = MeasurableSpace.comap (evalReal (α := α)) MeasurableSpace.pi := by
@@ -169,11 +182,11 @@ private theorem measurableSpace_probabilityMeasure_eq_comap :
       (evalReal (α := α)) := Measurable.of_comap_le le_rfl
   exact ENNReal.measurable_ofReal.comp ((measurable_pi_apply s).comp hev)
 
-/-- **Finite evaluation laws determine the measure.** Two measures on `ProbabilityMeasure α` are
-equal as soon as, for every finite family `B` of measurable subsets of `α`, the pushforwards under
-the evaluation map `P ↦ (P (B 0), …, P (B (n-1)))` agree.
+/-- *Finite evaluation laws determine the measure.* Two measures on {lean}`ProbabilityMeasure α` are
+equal as soon as, for every finite family $`B` of measurable subsets of {lean}`α`, the pushforwards
+under the evaluation map $`P \mapsto (P (B 0), \ldots, P (B (n-1)))` agree.
 
-Only `π₁` need be assumed finite: the `n = 0` instance of the hypothesis equates the total
+Only {lean}`π₁` need be assumed finite: the $`n = 0` instance of the hypothesis equates the total
 masses. -/
 theorem Measure.ext_of_forall_map_probabilityMeasure_eval_eq
     {π₁ π₂ : Measure (ProbabilityMeasure α)} [IsFiniteMeasure π₁]
@@ -217,15 +230,15 @@ theorem Measure.ext_of_forall_map_probabilityMeasure_eval_eq
     exact MeasurableSpace.measurableSet_comap.1 hT'
   rw [← Measure.map_apply measurable_evalReal hU, ← Measure.map_apply measurable_evalReal hU, key]
 
-/-- A nonzero zero-one law on `ProbabilityMeasure α` is a Dirac measure when the measurable
-space on `α` is countably generated.
+/-- A nonzero zero-one law on {lean}`ProbabilityMeasure α` is a Dirac measure when the measurable
+space on {lean}`α` is countably generated.
 
-Mathlib's `IsZeroOneMeasure.exists_eq_dirac` applies to a standard Borel *carrier*. The Giry
-measurable space on `ProbabilityMeasure α` is not currently equipped with such an instance, so we
-instead embed it measurably and injectively into a countable product of `ℝ≥0∞`: evaluate a
-probability measure on the countable set algebra generated by `countableGeneratingSet α`. The
-pushforward is a zero-one probability measure on a standard Borel product, hence Dirac; injectivity
-of the evaluation map then pulls that conclusion back. -/
+Mathlib's {name}`IsZeroOneMeasure.exists_eq_dirac` applies to a standard Borel _carrier_. The Giry
+measurable space on {lean}`ProbabilityMeasure α` is not currently equipped with such an instance, so
+we instead embed it measurably and injectively into a countable product of $`\mathbb{R}\ge0\infty`:
+evaluate a probability measure on the countable set algebra generated by
+{lean}`countableGeneratingSet α`. The pushforward is a zero-one probability measure on a standard
+Borel product, hence Dirac; injectivity of the evaluation map then pulls that conclusion back. -/
 theorem IsZeroOneMeasure.exists_eq_dirac_probabilityMeasure [CountablyGenerated α]
     {π : Measure (ProbabilityMeasure α)} [NeZero π] [IsZeroOneMeasure π] :
     ∃ P : ProbabilityMeasure α, π = Measure.dirac P := by

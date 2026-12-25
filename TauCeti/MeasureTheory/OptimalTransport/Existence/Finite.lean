@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Mixture
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.BoundedBelow
 
+set_option doc.verso true
+
 /-!
 # Primal attainment for finite measures and signed costs
 
@@ -26,7 +28,7 @@ in the existence argument.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Theorem 4.1 and Chapter 5.
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Theorem 4.1 and Chapter 5.
 -/
 
 public section

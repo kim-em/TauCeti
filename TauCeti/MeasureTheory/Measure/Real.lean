@@ -7,59 +7,60 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary real-measure identities and maps
 
-This file records elementary identities for real-valued measures and for measures on the real
-line. Bounds by finite sums divided by a nonzero constant pass from extended to real values
-when every measure in the sum is finite, and the real measure is countably additive on families
-of sets of finite measure.
-The absolute-value map folds the negative half-line onto the positive half-line. Squaring loses
-the sign of a real number
-and nothing else, so it determines a measure on the line as soon as the measure cannot tell the two
-signs apart. For a reflection-invariant measure, the pushforward under squaring is a complete
-invariant: such a measure is determined by its mass on subsets of `(0, ∞)` and on `{0}`, and the
-squared pushforward records both. For a measure carried by the nonnegative
-half-line, squaring and `Real.sqrt` induce mutually inverse pushforwards, so either pushforward
-determines the measure outright.
+This file records elementary identities for real-valued measures and for measures on the real line.
+Bounds by finite sums divided by a nonzero constant pass from extended to real values when every
+measure in the sum is finite, and the real measure is countably additive on families of sets of
+finite measure. The absolute-value map folds the negative half-line onto the positive half-line.
+Squaring loses the sign of a real number and nothing else, so it determines a measure on the line as
+soon as the measure cannot tell the two signs apart. For a reflection-invariant measure, the
+pushforward under squaring is a complete invariant: such a measure is determined by its mass on
+subsets of $`(0, \infty)` and on $`\{0\}`, and the squared pushforward records both. For a measure
+carried by the nonnegative half-line, squaring and {name}`Real.sqrt` induce mutually inverse
+pushforwards, so either pushforward determines the measure outright.
 
 ## Main results
 
-* `MeasureTheory.Measure.bddAbove_abs_measureReal_sub` — the absolute differences of two finite
-  measures on any family of sets are bounded above;
-* `MeasureTheory.Measure.measureReal_le_sum_div_of_le` — a bound by a finite sum divided by a
-  nonzero constant passes to real-valued measures when each summand is finite;
-* `MeasureTheory.Measure.measureReal_iUnion_fintype_le_card_mul` — a uniform bound on the real
-  measures of a finite family gives a bound on the real measure of its union;
-* `MeasureTheory.Measure.sum_measureReal_sub_le_measureReal_iInter` — the first Bonferroni
+* {forward}`MeasureTheory.Measure.bddAbove_abs_measureReal_sub` — the absolute differences of two
+  finite measures on any family of sets are bounded above;
+* {forward}`MeasureTheory.Measure.measureReal_le_sum_div_of_le` — a bound by a finite sum divided by
+  a nonzero constant passes to real-valued measures when each summand is finite;
+* {forward}`MeasureTheory.Measure.measureReal_iUnion_fintype_le_card_mul` — a uniform bound on the
+  real measures of a finite family gives a bound on the real measure of its union;
+* {forward}`MeasureTheory.Measure.sum_measureReal_sub_le_measureReal_iInter` — the first Bonferroni
   lower bound for the real measure of a finite intersection;
-* `MeasureTheory.Measure.measureReal_eq_sum_indicator_one_mul` — on a finite space, the real
-  mass of a set is the sum of the masses of its points;
-* `MeasureTheory.sum_measureReal_preimage_singleton_inter` — the measurable fibres of a map into
-  a finite type split the mass of every set of finite measure;
-* `MeasureTheory.measureReal_pos_iff` — a set of finite measure has positive real measure exactly
-  when it has positive measure;
-* `MeasureTheory.sum_sq_mul_measureReal_singleton_pos` — on a finite space, a nonzero function
-  has positive weighted squared norm under a finite measure charging every point;
-* `MeasureTheory.measureReal_iUnion` — the real measure is countably additive on disjoint
+* {forward}`MeasureTheory.Measure.measureReal_eq_sum_indicator_one_mul` — on a finite space, the
+  real mass of a set is the sum of the masses of its points;
+* {forward}`MeasureTheory.sum_measureReal_preimage_singleton_inter` — the measurable fibres of a map
+  into a finite type split the mass of every set of finite measure;
+* {forward}`MeasureTheory.measureReal_pos_iff` — a set of finite measure has positive real measure
+  exactly when it has positive measure;
+* {forward}`MeasureTheory.sum_sq_mul_measureReal_singleton_pos` — on a finite space, a nonzero
+  function has positive weighted squared norm under a finite measure charging every point;
+* {forward}`MeasureTheory.measureReal_iUnion` — the real measure is countably additive on disjoint
   measurable families of sets of finite measure;
-* `TauCeti.volume_Ioc_inter_Ioo_of_le_of_le` — the portion of an interval inside a larger open
-  interval keeps its full length;
-* `TauCeti.ae_measureReal_preimage_ne_zero` — for a finite measure, almost every point lies in a
-  fibre of positive mass of a countable label;
-* `MeasureTheory.Measure.map_abs_eq_restrict_add_restrict` — decomposition of the image under
-  absolute value into the two half-lines;
-* `MeasureTheory.Measure.map_abs_apply_zero` — the image under absolute value preserves the atom
-  at zero;
-* `MeasureTheory.Measure.ae_eq_preimage_Ioc`,
-  `MeasureTheory.Measure.measureReal_eq_sub_of_preimage_Ioo_subset` — for a law without atoms,
-  endpoint conventions of an interval with extended bounds do not matter;
-* `MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self` — two symmetric real
+* {forward}`TauCeti.volume_Ioc_inter_Ioo_of_le_of_le` — the portion of an interval inside a larger
+  open interval keeps its full length;
+* {forward}`TauCeti.ae_measureReal_preimage_ne_zero` — for a finite measure, almost every point lies
+  in a fibre of positive mass of a countable label;
+* {forward}`MeasureTheory.Measure.map_abs_eq_restrict_add_restrict` — decomposition of the image
+  under absolute value into the two half-lines;
+* {forward}`MeasureTheory.Measure.map_abs_apply_zero` — the image under absolute value preserves the
+  atom at zero;
+* {forward}`MeasureTheory.Measure.ae_eq_preimage_Ioc`,
+  {forward}`MeasureTheory.Measure.measureReal_eq_sub_of_preimage_Ioo_subset` — for a law without
+  atoms, endpoint conventions of an interval with extended bounds do not matter;
+* {forward}`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self` — two symmetric real
   measures with the same pushforward after squaring are equal.
-* `MeasureTheory.Measure.map_sqrt_map_sq` — on the nonnegative half-line, taking square roots
-  undoes squaring.
-* `MeasureTheory.Measure.map_sq_map_sqrt` — on the nonnegative half-line, squaring undoes
+* {forward}`MeasureTheory.Measure.map_sqrt_map_sq` — on the nonnegative half-line, taking square
+  roots undoes squaring.
+* {forward}`MeasureTheory.Measure.map_sq_map_sqrt` — on the nonnegative half-line, squaring undoes
   taking square roots.
 -/
 
@@ -86,9 +87,10 @@ theorem measureReal_iUnion_fintype_le_card_mul {Ω ι : Type*} [MeasurableSpace 
   refine (measureReal_iUnion_fintype_le E).trans ?_
   simpa using (Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) ↦ h i))
 
-/-- **The first Bonferroni lower bound.** For a finite measure `μ` and finitely many null
-measurable sets `s i`,
-`μ.real (⋂ i, s i) ≥ ∑ i, μ.real (s i) - (d - 1) * μ.real univ` with `d = Fintype.card ι`. -/
+/-- *The first Bonferroni lower bound.* For a finite measure {lean}`μ` and finitely many null
+measurable sets $`s(i)`,
+$`\operatorname{real}(\mu)(\bigcap_i s(i)) \ge \sum_i \operatorname{real}(\mu)(s(i)) - (d - 1) \cdot \operatorname{real}(\mu)(\operatorname{univ})`
+with $`d =` {lean}`Fintype.card ι`. -/
 theorem sum_measureReal_sub_le_measureReal_iInter {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
     (μ : Measure Ω) [IsFiniteMeasure μ]
     {s : ι → Set Ω} (hs : ∀ i, NullMeasurableSet (s i) μ) :
@@ -111,7 +113,7 @@ theorem measureReal_le_sum_div_of_le {Ω ι : Type*} [MeasurableSpace Ω]
     ENNReal.toReal_mono (ENNReal.div_ne_top (ENNReal.sum_ne_top.mpr ht) hc) h
 
 /-- On a finite space with measurable singletons, the real mass of a set under a finite measure is
-the sum of the masses of its points: `μ s = ∑ x, 𝟙_s x μ {x}`. -/
+the sum of the masses of its points: $`\mu(s) = \sum_x \mathbb{1}_s(x)\, \mu(\{x\})`. -/
 theorem measureReal_eq_sum_indicator_one_mul {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω]
     [MeasurableSingletonClass Ω] (μ : Measure Ω) [IsFiniteMeasure μ] (s : Set Ω) :
     μ.real s = ∑ x, s.indicator 1 x * μ.real {x} := by
@@ -119,7 +121,7 @@ theorem measureReal_eq_sum_indicator_one_mul {Ω : Type*} [Fintype Ω] [Measurab
   simp only [indicator_apply, Pi.one_apply, ite_mul, one_mul, zero_mul, ← Finset.sum_filter,
     sum_measureReal_singleton, Finset.coe_filter, Finset.mem_univ, true_and, ofPred_mem_eq]
 
-/-- **The folded law.** Folding keeps the nonnegative half of `μ` in place and reflects its
+/-- *The folded law.* Folding keeps the nonnegative half of {lean}`μ` in place and reflects its
 negative half onto the positive half-line. -/
 theorem map_abs_eq_restrict_add_restrict (μ : Measure ℝ) :
     μ.map (|·|) = μ.restrict (Ici 0) + μ.neg.restrict (Ioi 0) := by
@@ -135,7 +137,7 @@ theorem map_abs_eq_restrict_add_restrict (μ : Measure ℝ) :
     measure_union hdisj (hs.neg.inter measurableSet_Iio)]
   simp [Measure.restrict_apply hs]
 
-/-- The atom of the folded law at `0` is the atom of `μ` at `0`. -/
+/-- The atom of the folded law at $`0` is the atom of {lean}`μ` at $`0`. -/
 @[simp]
 theorem map_abs_apply_zero (μ : Measure ℝ) : μ.map (|·|) {0} = μ {0} := by
   rw [Measure.map_apply (by fun_prop) (measurableSet_singleton 0)]
@@ -148,7 +150,7 @@ section NullSingleton
 variable {μ : Measure ℝ} [NullSingletonClass μ] {s : Set ℝ} {l r : EReal}
 
 /-- For a law without atoms, a set between the open and the closed interval with extended bounds
-`l, r` agrees with the half-open interval `(l, r]` off a null set: the two candidate endpoints
+$`l, r` agrees with the half-open interval $`(l, r]` off a null set: the two candidate endpoints
 carry no mass. -/
 theorem ae_eq_preimage_Ioc (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s)
     (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) :
@@ -169,7 +171,7 @@ theorem ae_eq_preimage_Ioc (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s)
     (preimage_mono Ioc_subset_Icc_self)).symm
 
 /-- For a finite law without atoms, the mass of a set between the open and the closed interval
-with extended bounds `l ≤ r` is the difference of the masses up to the two bounds. -/
+with extended bounds $`l \le r` is the difference of the masses up to the two bounds. -/
 theorem measureReal_eq_sub_of_preimage_Ioo_subset [IsFiniteMeasure μ] (hlr : l ≤ r)
     (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s) (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) :
     μ.real s = μ.real (Real.toEReal ⁻¹' Iic r) - μ.real (Real.toEReal ⁻¹' Iic l) := by
@@ -179,8 +181,8 @@ theorem measureReal_eq_sub_of_preimage_Ioo_subset [IsFiniteMeasure μ] (hlr : l 
 
 end NullSingleton
 
-/-- Two reflection-invariant measures on `ℝ` are equal if their pushforwards under squaring are
-equal. Neither measure needs to be finite. -/
+/-- Two reflection-invariant measures on $`\mathbb{R}` are equal if their pushforwards under
+squaring are equal. Neither measure needs to be finite. -/
 theorem eq_of_map_sq_eq_of_map_neg_eq_self (μ ν : Measure ℝ)
     (hμneg : μ.map (fun x : ℝ ↦ -x) = μ) (hνneg : ν.map (fun x : ℝ ↦ -x) = ν)
     (hsq : μ.map (fun x : ℝ ↦ x ^ 2) = ν.map (fun x : ℝ ↦ x ^ 2)) :
@@ -227,8 +229,8 @@ theorem eq_of_map_sq_eq_of_map_neg_eq_self (μ ν : Measure ℝ)
   rw [hsplit μ hμneg s hs, hsplit ν hνneg s hs, hμν _ inter_subset_right,
     hμν _ inter_subset_right, h0]
 
-/-- **Square roots undo squaring** for a measure carried by the nonnegative half-line: the
-pushforward of `μ` under `x ↦ x ^ 2` returns to `μ` under `Real.sqrt`. -/
+/-- *Square roots undo squaring* for a measure carried by the nonnegative half-line: the
+pushforward of {lean}`μ` under $`x \mapsto x^2` returns to {lean}`μ` under {name}`Real.sqrt`. -/
 @[simp]
 theorem map_sqrt_map_sq (μ : Measure ℝ) (hμ : ∀ᵐ t ∂μ, 0 ≤ t) :
     (μ.map fun t : ℝ ↦ t ^ 2).map Real.sqrt = μ := by
@@ -237,7 +239,7 @@ theorem map_sqrt_map_sq (μ : Measure ℝ) (hμ : ∀ᵐ t ∂μ, 0 ≤ t) :
   filter_upwards [hμ] with t ht
   simpa using Real.sqrt_sq ht
 
-/-- **Squaring undoes square roots** for a measure carried by the nonnegative half-line. -/
+/-- *Squaring undoes square roots* for a measure carried by the nonnegative half-line. -/
 @[simp]
 theorem map_sq_map_sqrt (μ : Measure ℝ) (hμ : ∀ᵐ t ∂μ, 0 ≤ t) :
     (μ.map Real.sqrt).map (fun t : ℝ ↦ t ^ 2) = μ := by
@@ -256,8 +258,8 @@ theorem measureReal_pos_iff {Ω : Type*} {_ : MeasurableSpace Ω} {μ : Measure 
   rw [measureReal_def, ENNReal.toReal_pos_iff]
   exact ⟨And.left, fun hs => ⟨hs, h.lt_top⟩⟩
 
-/-- On a finite space, the weighted squared norm `Σ_x f(x)² μ {x}` of a nonzero real function is
-positive under a finite measure that charges every point. -/
+/-- On a finite space, the weighted squared norm $`\sum_x f(x)^2 \mu(\{x\})` of a nonzero real
+function is positive under a finite measure that charges every point. -/
 theorem sum_sq_mul_measureReal_singleton_pos {Ω : Type*} {_ : MeasurableSpace Ω} [Fintype Ω]
     {μ : Measure Ω} [IsFiniteMeasure μ] (hpos : ∀ x, 0 < μ {x}) {f : Ω → ℝ} (hf : f ≠ 0) :
     0 < ∑ x, f x ^ 2 * μ.real {x} := by
@@ -267,8 +269,9 @@ theorem sum_sq_mul_measureReal_singleton_pos {Ω : Type*} {_ : MeasurableSpace �
 
 variable {Ω A : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [Fintype A]
 
-/-- The measurable fibres of a map `X` into a finite type partition every set additively: for an
-arbitrary set `S` of finite measure, the masses of `X ⁻¹' {a} ∩ S` sum to the mass of `S`. -/
+/-- The measurable fibres of a map {lean}`X` into a finite type partition every set additively: for
+an arbitrary set {lean}`S` of finite measure, the masses of {forward_lean}`X ⁻¹' {a} ∩ S` sum to the
+mass of {lean}`S`. -/
 theorem sum_measureReal_preimage_singleton_inter {X : Ω → A}
     (hX : ∀ a, MeasurableSet (X ⁻¹' {a})) (S : Set Ω) (hS : μ S ≠ ∞ := by finiteness) :
     ∑ a, μ.real (X ⁻¹' {a} ∩ S) = μ.real S := by
@@ -284,7 +287,7 @@ theorem sum_measureReal_preimage_singleton_eq_one [IsProbabilityMeasure μ] {X :
   simpa using sum_measureReal_preimage_singleton_inter (μ := μ) hX univ
 
 omit [Fintype A] in
-/-- **Countable additivity of the real measure.** The real measure of a countable disjoint union
+/-- *Countable additivity of the real measure.* The real measure of a countable disjoint union
 of measurable sets of finite measure is the sum of the real measures. -/
 theorem measureReal_iUnion {ι : Type*} [Countable ι] {f : ι → Set Ω}
     (hn : Pairwise (Function.onFun Disjoint f)) (hm : ∀ i, MeasurableSet (f i))
@@ -306,8 +309,9 @@ theorem map_volume_mul_add {c : ℝ} (hc : c ≠ 0) (d : ℝ) :
     Real.map_volume_mul_left hc, Measure.map_smul, map_add_right_eq_self]
   exact (measurable_add_const d).aemeasurable
 
-/-- For `c ≤ a` and `b ≤ d`, the part of `Ioc a b` lying in the open interval `Ioo c d` has the
-full length `b - a`: the two sets differ at most at the endpoint `d`. -/
+/-- For $`c \le a` and $`b \le d`, the part of {lean}`Ioc a b` lying in the open interval
+{lean}`Ioo c d` has the full length $`b - a`: the two sets differ at most at the endpoint {lean}`d`.
+-/
 @[simp]
 theorem volume_Ioc_inter_Ioo_of_le_of_le {a b c d : ℝ} (hca : c ≤ a) (hbd : b ≤ d) :
     volume (Ioc a b ∩ Ioo c d) = ENNReal.ofReal (b - a) := by
@@ -315,8 +319,8 @@ theorem volume_Ioc_inter_Ioo_of_le_of_le {a b c d : ℝ} (hca : c ≤ a) (hbd : 
   rw [← Real.volume_Ioo]
   exact measure_mono fun t ht ↦ ⟨Ioo_subset_Ioc_self ht, hca.trans_lt ht.1, ht.2.trans_le hbd⟩
 
-/-- Almost every point lies in a fibre `b ⁻¹' {b x}` of positive mass, for a finite measure and
-a label `b` into a countable type. -/
+/-- Almost every point lies in a fibre {forward_lean}`b ⁻¹' {b x}` of positive mass, for a finite
+measure and a label {lean}`b` into a countable type. -/
 theorem ae_measureReal_preimage_ne_zero {X κ : Type*} {mX : MeasurableSpace X} {μ : Measure X}
     [IsFiniteMeasure μ] [Countable κ] {b : X → κ} :
     ∀ᵐ x ∂μ, μ.real (b ⁻¹' {b x}) ≠ 0 := by

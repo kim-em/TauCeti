@@ -8,31 +8,38 @@ module
 public import Mathlib.MeasureTheory.Measure.Tilted
 public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.MeasureTheory.Measure.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-biased probability laws
 
 Power biasing reweights a positive real-valued law by a real power of its coordinate. The
-normalization is inherited from `Measure.weighted`, so a zero or infinite power moment gives the
-zero measure; for a law carried by `[0, ∞)` this happens whenever `x ^ q` is not integrable
-(`powerBias_eq_zero_of_not_integrable`). This file establishes the basic normalization and
-composition API.
+normalization is inherited from {name (full := MeasureTheory.Measure.weighted)}`Measure.weighted`,
+so a zero or infinite power moment gives the zero measure; for a law carried by $`[0, \infty)` this
+happens whenever $`x^q` is not integrable
+({forward (full := MeasureTheory.Measure.powerBias_eq_zero_of_not_integrable)}`powerBias_eq_zero_of_not_integrable`).
+This file establishes the basic normalization and composition API.
 
 This construction is useful for transporting moment formulas between members of a positive
 distribution family. In particular, its composition law turns successive biases into addition
 of their exponents.
 
-For a law carried by `(0, ∞)` the weight `x ^ q` is `exp (q * log x)` almost everywhere, so power
-biasing is the exponential tilting of `μ` by `q * log x` (`powerBias_eq_tilted`). A law with a
-density `f` whose product with `x ^ q` is proportional to another probability density `g` has the
-law with density `g` as its power bias (`powerBias_withDensity_ofReal`); this is the form in which
-family identities are proved. More generally, if weighting `μ` by `x ^ q` gives `c • ν` for a
-constant `c ≠ 0, ∞` and a probability measure `ν`, then `ν` is the power bias
-(`powerBias_eq_of_withDensity_eq_smul`).
+For a law carried by $`(0, \infty)` the weight $`x^q` is $`\exp(q \cdot \log x)` almost everywhere,
+so power biasing is the exponential tilting of $`\mu` by $`q \cdot \log x`
+({forward (full := MeasureTheory.Measure.powerBias_eq_tilted)}`powerBias_eq_tilted`). A law with a
+density $`f` whose product with $`x^q` is proportional to another probability density $`g` has the
+law with density $`g` as its power bias
+({forward (full := MeasureTheory.Measure.powerBias_withDensity_ofReal)}`powerBias_withDensity_ofReal`);
+this is the form in which family identities are proved. More generally, if weighting $`\mu` by
+$`x^q` gives $`c \cdot \nu` for a constant $`c \ne 0, \infty` and a probability measure $`\nu`, then
+$`\nu` is the power bias
+({forward (full := MeasureTheory.Measure.powerBias_eq_of_withDensity_eq_smul)}`powerBias_eq_of_withDensity_eq_smul`).
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley, 1994, Chapter 17.
 -/
 
@@ -44,7 +51,7 @@ open MeasureTheory ProbabilityTheory Real Set
 
 namespace MeasureTheory.Measure
 
-/-- The power bias of a real measure by exponent `q` is its normalized weighting by `x ^ q`.
+/-- The power bias of a real measure by exponent {lean}`q` is its normalized weighting by $`x^q`.
 
 The construction is the zero measure when the normalizing power moment is zero or infinite. -/
 noncomputable def powerBias (μ : Measure ℝ) (q : ℝ) : Measure ℝ :=
@@ -91,7 +98,8 @@ theorem isProbabilityMeasure_powerBias_iff {μ : Measure ℝ} {q : ℝ} :
         ∫⁻ x, (Real.toNNReal (x ^ q) : ℝ≥0∞) ∂μ ≠ ∞ := by
   rw [powerBias_def, isProbabilityMeasure_weighted_iff]
 
-/-- A law carried by `(0, ∞)` whose power moment `∫⁻ x ^ q` vanishes is the zero measure. -/
+/-- A law carried by $`(0, \infty)` whose power moment
+{lean}`∫⁻ x, (Real.toNNReal (x ^ q) : ℝ≥0∞) ∂μ` vanishes is the zero measure. -/
 theorem eq_zero_of_lintegral_powerBiasWeight_eq_zero {μ : Measure ℝ} {q : ℝ}
     (hμ : ∀ᵐ x ∂μ, 0 < x) (hZ : ∫⁻ x, (Real.toNNReal (x ^ q) : ℝ≥0∞) ∂μ = 0) : μ = 0 := by
   rw [lintegral_eq_zero_iff (measurable_powerBiasWeight q).coe_nnreal_ennreal] at hZ
@@ -115,7 +123,7 @@ theorem integrable_rpow_powerBias_iff {μ : Measure ℝ} {q r : ℝ}
   rw [NNReal.smul_def, Real.coe_toNNReal _ (Real.rpow_nonneg hx.le q),
     Real.rpow_add hx, smul_eq_mul]
 
-/-- For a law carried by `[0, ∞)` under which `x ^ q` is not integrable, the normalizing power
+/-- For a law carried by $`[0, \infty)` under which $`x^q` is not integrable, the normalizing power
 moment is infinite, so the totalized power bias is the zero measure. -/
 theorem powerBias_eq_zero_of_not_integrable {μ : Measure ℝ} {q : ℝ} (hμ : 0 ≤ᵐ[μ] id)
     (hq : ¬Integrable (fun x : ℝ => x ^ q) μ) : μ.powerBias q = 0 := by
@@ -163,7 +171,7 @@ theorem powerBias_powerBias {μ : Measure ℝ} {q r : ℝ}
     Real.coe_toNNReal _ (Real.rpow_nonneg hx.le r),
     Real.coe_toNNReal _ (Real.rpow_nonneg hx.le (q + r)), Real.rpow_add hx]
 
-/-- Power biasing is the normalized reweighting by the extended-real density `x ^ q`. -/
+/-- Power biasing is the normalized reweighting by the extended-real density $`x^q`. -/
 theorem powerBias_eq_smul_withDensity (μ : Measure ℝ) (q : ℝ) :
     μ.powerBias q =
       (∫⁻ x, ENNReal.ofReal (x ^ q) ∂μ)⁻¹ • μ.withDensity fun x => ENNReal.ofReal (x ^ q) := by
@@ -181,7 +189,8 @@ theorem rnDeriv_powerBias (μ : Measure ℝ) [SigmaFinite μ] (q : ℝ) :
       (∫⁻ y, ENNReal.ofReal (y ^ q) ∂μ)⁻¹ * ENNReal.ofReal (x ^ q) :=
   rnDeriv_weighted μ (measurable_powerBiasWeight q).aemeasurable
 
-/-- For a law carried by `(0, ∞)`, power biasing by `q` is exponential tilting by `q * log x`. -/
+/-- For a law carried by $`(0, \infty)`, power biasing by {lean}`q` is exponential tilting by
+$`q \cdot \log x`. -/
 theorem powerBias_eq_tilted {μ : Measure ℝ} (hpos : ∀ᵐ x ∂μ, 0 < x) (q : ℝ) :
     μ.powerBias q = μ.tilted fun x => q * log x := by
   have hw : (fun x => ENNReal.ofReal (x ^ q)) =ᵐ[μ] fun x => ENNReal.ofReal (exp (q * log x)) :=
@@ -203,15 +212,15 @@ theorem powerBias_eq_tilted {μ : Measure ℝ} (hpos : ∀ᵐ x ∂μ, 0 < x) (q
         (ae_of_all _ fun _ => (exp_pos _).le)).2 (lt_top_iff_ne_top.2 h)⟩
     simp [hZ, tilted_of_not_integrable hint]
 
-/-- A law carried by `(0, ∞)` under which `x ^ q` is integrable is absolutely continuous with
+/-- A law carried by $`(0, \infty)` under which $`x^q` is integrable is absolutely continuous with
 respect to its power-biased law, so the two are equivalent. -/
 theorem absolutelyContinuous_powerBias {μ : Measure ℝ} {q : ℝ} (hpos : ∀ᵐ x ∂μ, 0 < x)
     (hq : Integrable (fun x => x ^ q) μ) : μ ≪ μ.powerBias q := by
   rw [powerBias_eq_tilted hpos]
   exact absolutelyContinuous_tilted (hq.congr (rpow_eventuallyEq_exp_mul_log hpos q))
 
-/-- If weighting `μ` by `x ^ q` gives `c • ν` for a probability measure `ν` and a constant
-`c ≠ 0, ∞`, then `ν` is the power bias of `μ` by `q`. -/
+/-- If weighting {lean}`μ` by $`x^q` gives $`c \cdot \nu` for a probability measure {lean}`ν` and a
+constant $`c \ne 0, \infty`, then {lean}`ν` is the power bias of {lean}`μ` by {lean}`q`. -/
 theorem powerBias_eq_of_withDensity_eq_smul {μ ν : Measure ℝ} [IsProbabilityMeasure ν] {q : ℝ}
     {c : ℝ≥0∞} (hc0 : c ≠ 0) (hc : c ≠ ∞)
     (h : (μ.withDensity fun x => ENNReal.ofReal (x ^ q)) = c • ν) : μ.powerBias q = ν := by
@@ -219,10 +228,11 @@ theorem powerBias_eq_of_withDensity_eq_smul {μ ν : Measure ℝ} [IsProbability
   refine weighted_eq_of_withDensity_eq_smul hc0 hc ?_
   simpa only [ENNReal.ofNNReal_toNNReal] using h
 
-/-- **Power biasing a law with a density.** Let `ρ.withDensity f` be a law with a nonnegative
-density `f`, and suppose `f x * x ^ q = c * g x` almost everywhere for a constant `c > 0` and a
-function `g` such that `ρ.withDensity g` is a probability measure. Then the power-biased law is
-`ρ.withDensity g`. -/
+/-- *Power biasing a law with a density.* Let {lean}`ρ.withDensity fun x => ENNReal.ofReal (f x)` be
+a law with a nonnegative density {lean}`f`, and suppose $`f(x) \cdot x^q = c \cdot g(x)` almost
+everywhere for a constant $`c > 0` and a function {lean}`g` such that
+{lean}`ρ.withDensity fun x => ENNReal.ofReal (g x)` is a probability measure. Then the power-biased
+law is {lean}`ρ.withDensity fun x => ENNReal.ofReal (g x)`. -/
 theorem powerBias_withDensity_ofReal {ρ : Measure ℝ} {f g : ℝ → ℝ} {q c : ℝ}
     [IsProbabilityMeasure (ρ.withDensity fun x => ENNReal.ofReal (g x))]
     (hf : AEMeasurable f ρ) (hf0 : 0 ≤ᵐ[ρ] f) (hc : 0 < c)

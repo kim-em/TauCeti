@@ -8,41 +8,46 @@ module
 public import Mathlib.MeasureTheory.Measure.DiracProba
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The concentration function of a real law
 
-For a probability measure `ν` on `ℝ` and a real radius `δ`, the concentration function
-`Q(ν, δ) = sup_u ν((u - δ, u + δ))`, also called the Lévy concentration function, is the
-supremum of the masses of the strict intervals of radius `δ`.
-The intervals are open and `δ` is the radius, not the length. For `δ ≤ 0` every interval is
-empty, so `Q(ν, δ) = 0`.
+For a probability measure $`\nu` on $`\mathbb{R}` and a real radius $`\delta`, the concentration
+function $`Q(\nu, \delta) = \sup_u \nu((u - \delta, u + \delta))`, also called the Lévy
+concentration function, is the supremum of the masses of the strict intervals of radius $`\delta`.
+The intervals are open and $`\delta` is the radius, not the length. For $`\delta \le 0` every
+interval is empty, so $`Q(\nu, \delta) = 0`.
 
-The value is the real supremum `sSup` of the interval masses. All masses lie in `[0, 1]`, so
-the set of masses is bounded above and nonempty. The open interval `(u - δ, u + δ)` is the ball
-`Metric.ball u δ`, so translations and nonzero scalings of the law reindex the balls.
+The value is the real supremum {name}`sSup` of the interval masses. All masses lie in $`[0, 1]`, so
+the set of masses is bounded above and nonempty. The open interval $`(u - \delta, u + \delta)` is
+the ball $`\operatorname{ball}(u, \delta)`, so translations and nonzero scalings of the law reindex
+the balls.
 
 ## Main definitions
 
-* `MeasureTheory.ProbabilityMeasure.concentration`: the concentration function `Q(ν, δ)`.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration`: the concentration function
+  $`Q(\nu, \delta)`.
 
 ## Main statements
 
-* `MeasureTheory.ProbabilityMeasure.concentration_def`,
-  `MeasureTheory.ProbabilityMeasure.concentration_eq_iSup` and
-  `MeasureTheory.ProbabilityMeasure.concentration_eq_iSup_ball`: `Q(ν, δ)` is the supremum of
-  the interval masses, or of the ball masses.
-* `MeasureTheory.ProbabilityMeasure.concentration_nonneg`,
-  `MeasureTheory.ProbabilityMeasure.concentration_le_one` and
-  `MeasureTheory.ProbabilityMeasure.concentration_of_nonpos`: `0 ≤ Q(ν, δ) ≤ 1` for every real
-  `δ`, and `Q(ν, δ) = 0` for `δ ≤ 0`.
-* `MeasureTheory.ProbabilityMeasure.concentration_mono`: `Q(ν, ·)` is monotone.
-* `MeasureTheory.ProbabilityMeasure.concentration_map_add_const`: a translation of the law does
-  not change `Q`.
-* `MeasureTheory.ProbabilityMeasure.concentration_map_const_mul`: for `a ≠ 0`, the law of `a x`
-  has `Q(ν.map (a * ·), δ) = Q(ν, δ / |a|)`.
-* `MeasureTheory.ProbabilityMeasure.concentration_diracProba_of_pos`: a point mass has
-  concentration `1` at each positive radius.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration_def`,
+  {forward}`MeasureTheory.ProbabilityMeasure.concentration_eq_iSup` and
+  {forward}`MeasureTheory.ProbabilityMeasure.concentration_eq_iSup_ball`: $`Q(\nu, \delta)` is the
+  supremum of the interval masses, or of the ball masses.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration_nonneg`,
+  {forward}`MeasureTheory.ProbabilityMeasure.concentration_le_one` and
+  {forward}`MeasureTheory.ProbabilityMeasure.concentration_of_nonpos`: $`0 \le Q(\nu, \delta) \le 1`
+  for every real $`\delta`, and $`Q(\nu, \delta) = 0` for $`\delta \le 0`.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration_mono`: $`Q(\nu, \cdot)` is monotone.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration_map_add_const`: a translation of the law
+  does not change $`Q`.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration_map_const_mul`: for $`a \ne 0`, the law
+  of $`a x` has $`Q(\operatorname{map}(a \cdot{}, \nu), \delta) = Q(\nu, \delta / |a|)`.
+* {forward}`MeasureTheory.ProbabilityMeasure.concentration_diracProba_of_pos`: a point mass has
+  concentration $`1` at each positive radius.
 
 ## References
 
@@ -59,20 +64,21 @@ open Metric Set
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- The concentration function `Q(ν, δ) = sup_u ν((u - δ, u + δ))` of a real law `ν`: the
-supremal mass of strict intervals of radius `δ`. Nonpositive radii give zero. -/
+/-- The concentration function $`Q(\nu, \delta) = \sup_u \nu((u - \delta, u + \delta))` of a real
+law {lean}`ν`: the supremal mass of strict intervals of radius {lean}`δ`. Nonpositive radii give
+zero. -/
 def concentration (ν : ProbabilityMeasure ℝ) (δ : ℝ) : ℝ :=
   sSup {v : ℝ | ∃ u : ℝ, v = (ν : Measure ℝ).real (Set.Ioo (u-δ) (u+δ))}
 
 /-- The concentration function is the real supremum of the masses of the open intervals of
-radius `δ`. -/
+radius {lean}`δ`. -/
 theorem concentration_def (ν : ProbabilityMeasure ℝ) (δ : ℝ) :
     ν.concentration δ =
       sSup {v : ℝ | ∃ u : ℝ, v = (ν : Measure ℝ).real (Set.Ioo (u-δ) (u+δ))} :=
   (rfl)
 
-/-- The concentration function is the supremum over centres `u` of the masses of the open
-intervals `(u - δ, u + δ)`. -/
+/-- The concentration function is the supremum over centres $`u` of the masses of the open
+intervals $`(u - \delta, u + \delta)`. -/
 theorem concentration_eq_iSup (ν : ProbabilityMeasure ℝ) (δ : ℝ) :
     ν.concentration δ = ⨆ u, (ν : Measure ℝ).real (Ioo (u - δ) (u + δ)) := by
   rw [concentration_def, ← sSup_range]
@@ -80,21 +86,22 @@ theorem concentration_eq_iSup (ν : ProbabilityMeasure ℝ) (δ : ℝ) :
   ext v
   simp [eq_comm]
 
-/-- The concentration function is the supremum over centres `u` of the masses of the open balls
-`Metric.ball u δ`. -/
+/-- The concentration function is the supremum over centres $`u` of the masses of the open balls
+$`\operatorname{ball}(u, \delta)`. -/
 theorem concentration_eq_iSup_ball (ν : ProbabilityMeasure ℝ) (δ : ℝ) :
     ν.concentration δ = ⨆ u, (ν : Measure ℝ).real (ball u δ) := by
   simp_rw [concentration_eq_iSup, Real.ball_eq_Ioo]
 
-/-- Each open interval of radius `δ` has mass at most the concentration function at `δ`. -/
+/-- Each open interval of radius {lean}`δ` has mass at most the concentration function at {lean}`δ`.
+-/
 theorem measureReal_Ioo_le_concentration (ν : ProbabilityMeasure ℝ) (u δ : ℝ) :
     (ν : Measure ℝ).real (Ioo (u - δ) (u + δ)) ≤ ν.concentration δ := by
   rw [concentration_eq_iSup]
   exact le_ciSup (f := fun u ↦ (ν : Measure ℝ).real (Ioo (u - δ) (u + δ)))
     ⟨1, by rintro _ ⟨u, rfl⟩; exact measureReal_le_one⟩ u
 
-/-- A bound on the mass of each open interval of radius `δ` bounds the concentration function
-at `δ`. -/
+/-- A bound on the mass of each open interval of radius {lean}`δ` bounds the concentration function
+at {lean}`δ`. -/
 theorem concentration_le_of_forall {ν : ProbabilityMeasure ℝ} {δ c : ℝ}
     (h : ∀ u, (ν : Measure ℝ).real (Ioo (u - δ) (u + δ)) ≤ c) : ν.concentration δ ≤ c := by
   rw [concentration_eq_iSup]
@@ -104,18 +111,18 @@ theorem concentration_le_of_forall {ν : ProbabilityMeasure ℝ} {δ c : ℝ}
 theorem concentration_nonneg (ν : ProbabilityMeasure ℝ) (δ : ℝ) : 0 ≤ ν.concentration δ :=
   measureReal_nonneg.trans (measureReal_Ioo_le_concentration ν 0 δ)
 
-/-- The concentration function is at most `1`. -/
+/-- The concentration function is at most $`1`. -/
 theorem concentration_le_one (ν : ProbabilityMeasure ℝ) (δ : ℝ) : ν.concentration δ ≤ 1 :=
   concentration_le_of_forall fun _ ↦ measureReal_le_one
 
-/-- At a nonpositive radius every open interval `(u - δ, u + δ)` is empty, so the concentration
-function is `0`. -/
+/-- At a nonpositive radius every open interval $`(u - \delta, u + \delta)` is empty, so the
+concentration function is $`0`. -/
 theorem concentration_of_nonpos (ν : ProbabilityMeasure ℝ) {δ : ℝ} (hδ : δ ≤ 0) :
     ν.concentration δ = 0 := by
   have h (u : ℝ) : Ioo (u - δ) (u + δ) = ∅ := Ioo_eq_empty (not_lt.2 (by linarith))
   simp [concentration_eq_iSup, h]
 
-/-- At radius `0` the concentration function is `0`. -/
+/-- At radius $`0` the concentration function is $`0`. -/
 @[simp]
 theorem concentration_zero (ν : ProbabilityMeasure ℝ) : ν.concentration 0 = 0 :=
   concentration_of_nonpos ν le_rfl
@@ -135,7 +142,8 @@ theorem concentration_map_add_const (ν : ProbabilityMeasure ℝ) (c δ : ℝ) :
   exact Function.Surjective.iSup_comp (f := fun u : ℝ ↦ u - c)
     (fun y ↦ ⟨y + c, add_sub_cancel_right y c⟩) fun u ↦ (ν : Measure ℝ).real (ball u δ)
 
-/-- For `a ≠ 0`, the law of `a x` has concentration `Q(ν, δ / |a|)` at radius `δ`. -/
+/-- For $`a \ne 0`, the law of $`a x` has concentration $`Q(\nu, \delta / |a|)` at radius {lean}`δ`.
+-/
 theorem concentration_map_const_mul (ν : ProbabilityMeasure ℝ) {a : ℝ} (ha : a ≠ 0) (δ : ℝ) :
     (ν.map (a * ·)).concentration δ = ν.concentration (δ / |a|) := by
   -- The preimage of `ball u δ` under `x ↦ a * x` is `a⁻¹ • ball u δ`, the ball of centre
@@ -150,7 +158,7 @@ theorem concentration_map_const_mul (ν : ProbabilityMeasure ℝ) {a : ℝ} (ha 
   exact Function.Surjective.iSup_comp (f := fun u : ℝ ↦ a⁻¹ * u)
     (fun y ↦ ⟨a * y, inv_mul_cancel_left₀ ha y⟩) fun u ↦ (ν : Measure ℝ).real (ball u (δ / |a|))
 
-/-- A point mass has concentration `1` at each positive radius: the interval centred at the atom
+/-- A point mass has concentration $`1` at each positive radius: the interval centred at the atom
 contains it. -/
 theorem concentration_diracProba_of_pos (x : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     (diracProba x).concentration δ = 1 := by

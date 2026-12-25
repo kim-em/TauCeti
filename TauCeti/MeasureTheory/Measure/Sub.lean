@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Sub
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Removing one occurrence from a measure
 
@@ -23,7 +25,7 @@ subtraction, not a separate definition.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, 2018, Chapters 2 and 9.
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, 2018, Chapters 2 and 9.
 -/
 
 public section
@@ -49,7 +51,8 @@ theorem _root_.Measurable.measure_sub {α : Type*} [MeasurableSpace α]
   rw [heq]
   exact ((Measure.measurable_coe hs).comp hμ).sub ((Measure.measurable_coe hs).comp hν)
 
-/-- Removing one occurrence at `x` does not change the mass of a measurable set avoiding `x`. -/
+/-- Removing one occurrence at {lean}`x` does not change the mass of a measurable set avoiding
+{lean}`x`. -/
 theorem sub_dirac_apply_of_notMem (μ : Measure X) {x : X} {A : Set X}
     (hA : MeasurableSet A) (hx : x ∉ A) : (μ - dirac x) A = μ A := by
   classical

@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.SupportLimit
 import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.Topology.MetricSpace.HausdorffDistance.Diameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measured Gromov–Hausdorff convergence on supports
@@ -25,23 +28,23 @@ needs no separate measurability clauses.
 
 Weak convergence alone gives a one-sided approximation: every point of the limit support is the
 limit of points chosen from the embedded moving supports. The moving source supports must carry
-their measures, so positive-measure sets meet them and they are nonempty. Thus `Metric.infDist`
-describes actual approximation rather than the empty-set convention. Hereditarily Lindelöf spaces,
-including compact metric spaces, satisfy this condition automatically.
+their measures, so positive-measure sets meet them and they are nonempty. Thus
+{name}`Metric.infDist` describes actual approximation rather than the empty-set convention.
+Hereditarily Lindelöf spaces, including compact metric spaces, satisfy this condition automatically.
 
 ## Main results
 
-* `TauCeti.TendstoMeasuredGHOnSupports`: separate common-ambient comparison of embedded supports
-  by Hausdorff edistance and pushforward measures by convergence in distribution; on compact Borel
-  carriers, measured Gromov–Hausdorff convergence on the support quotient, comparing spaces only
-  through the supports of their measures.
-* `TauCeti.tendstoMeasuredGHOnSupports_iff`: the defining common-ambient formula.
-* `TauCeti.tendstoMeasuredGHOnSupports_iff_hausdorffDist`: the real-Hausdorff-distance formula
-  for bounded hereditarily Lindelöf carriers with measurable open sets.
-* `TauCeti.tendsto_infDist_support`: approximation of limit-support points by embedded moving
-  supports under isometric realizations.
-* `TauCeti.TendstoMeasuredGHOnSupports.tendsto_diam_support`: convergence of support diameters
-  on metric carriers.
+* {forward}`TauCeti.TendstoMeasuredGHOnSupports`: separate common-ambient comparison of embedded
+  supports by Hausdorff edistance and pushforward measures by convergence in distribution; on
+  compact Borel carriers, measured Gromov–Hausdorff convergence on the support quotient, comparing
+  spaces only through the supports of their measures.
+* {forward}`TauCeti.tendstoMeasuredGHOnSupports_iff`: the defining common-ambient formula.
+* {forward}`TauCeti.tendstoMeasuredGHOnSupports_iff_hausdorffDist`: the real-Hausdorff-distance
+  formula for bounded hereditarily Lindelöf carriers with measurable open sets.
+* {forward}`TauCeti.tendsto_infDist_support`: approximation of limit-support points by embedded
+  moving supports under isometric realizations.
+* {forward}`TauCeti.TendstoMeasuredGHOnSupports.tendsto_diam_support`: convergence of support
+  diameters on metric carriers.
 -/
 
 public section
@@ -55,13 +58,14 @@ universe u v w
 
 namespace TauCeti
 
-/-- Measured Gromov–Hausdorff convergence on supports, in common-ambient form: the carriers `X n`
-and `Y` are embedded isometrically in one metric space, their embeddings converge in distribution,
-and the images of the supports of `μ` and `ν` converge in Hausdorff edistance. Convergence in
-distribution includes a.e.-measurability, so the pushed measures are genuine, and weak convergence
-of those pushforwards. Hausdorff edistance remains meaningful for unbounded supports. On compact
-carriers with measurable open sets, `tendstoMeasuredGHOnSupports_iff_hausdorffDist` gives the
-familiar form with real Hausdorff distance and no measurability clauses. -/
+/-- Measured Gromov–Hausdorff convergence on supports, in common-ambient form: the carriers $`X(n)`
+and {lean}`Y` are embedded isometrically in one metric space, their embeddings converge in
+distribution, and the images of the supports of {lean}`μ` and {lean}`ν` converge in Hausdorff
+edistance. Convergence in distribution includes a.e.-measurability, so the pushed measures are
+genuine, and weak convergence of those pushforwards. Hausdorff edistance remains meaningful for
+unbounded supports. On compact carriers with measurable open sets,
+{forward}`tendstoMeasuredGHOnSupports_iff_hausdorffDist` gives the familiar form with real Hausdorff
+distance and no measurability clauses. -/
 def TendstoMeasuredGHOnSupports {X : ℕ → Type u} [∀ n : ℕ, MetricSpace (X n)]
     [∀ n : ℕ, MeasurableSpace (X n)]
     {Y : Type u} [MetricSpace Y] [MeasurableSpace Y]
@@ -72,7 +76,7 @@ def TendstoMeasuredGHOnSupports {X : ℕ → Type u} [∀ n : ℕ, MetricSpace (
     Tendsto (fun n : ℕ ↦ hausdorffEDist (φ n '' (μ n : Measure (X n)).support)
       (ψ '' (ν : Measure Y).support)) atTop (𝓝 0)
 
-/-- Characterization of `TendstoMeasuredGHOnSupports` by its defining common-ambient
+/-- Characterization of {name}`TendstoMeasuredGHOnSupports` by its defining common-ambient
 condition. Use this lemma to construct or take apart a realization. -/
 theorem tendstoMeasuredGHOnSupports_iff {X : ℕ → Type u} [∀ n : ℕ, MetricSpace (X n)]
     [∀ n : ℕ, MeasurableSpace (X n)] {Y : Type u} [MetricSpace Y] [MeasurableSpace Y]
@@ -126,13 +130,15 @@ theorem tendstoMeasuredGHOnSupports_iff_hausdorffDist {X : ℕ → Type u} [∀ 
     apply (ENNReal.tendsto_toReal_zero_iff hfin).1
     simpa only [hausdorffDist, ENNReal.toReal_zero] using hH
 
-/-- If the pushforwards `(μ n).map (φ n)` along isometries `φ n` converge weakly to `ν.map ψ`
-for an isometry `ψ`, then every point `y` of the support of `ν` is approached by the embedded
-moving supports:
-`infDist (ψ y) (φ n '' (μ n).support) → 0`. No Hausdorff convergence is assumed. This is
-`MeasureTheory.ProbabilityMeasure.tendsto_infDist_image_support_of_tendsto` specialized to
+/-- If the pushforwards {lean}`fun n ↦ (μ n).map (φ n)` along isometries $`\varphi n` converge
+weakly to {lean}`ν.map ψ` for an isometry {lean}`ψ`, then every point {lean}`y` of the support of
+{lean}`ν` is approached by the embedded moving supports:
+{lean}`Tendsto (fun n ↦ infDist (ψ y) (φ n '' (μ n : Measure (X n)).support)) atTop (𝓝 0)`. No
+Hausdorff convergence is assumed. This is
+{name}`MeasureTheory.ProbabilityMeasure.tendsto_infDist_image_support_of_tendsto` specialized to
 isometric realizations. Hereditary Lindelöfness makes the source supports conull, so the
-`Metric.infDist` conclusion describes actual approximation rather than the empty-set convention. -/
+{name}`Metric.infDist` conclusion describes actual approximation rather than the empty-set
+convention. -/
 theorem tendsto_infDist_support {X : ℕ → Type u} [∀ n, PseudoMetricSpace (X n)]
     [∀ n, HereditarilyLindelofSpace (X n)] [∀ n, MeasurableSpace (X n)]
     [∀ n, OpensMeasurableSpace (X n)] {Y : Type v} {W : Type w} [PseudoMetricSpace Y]
@@ -149,9 +155,11 @@ theorem tendsto_infDist_support {X : ℕ → Type u} [∀ n, PseudoMetricSpace (
           hψ.continuous.continuousAt hy)
 
 /-- Measured Gromov–Hausdorff convergence on supports implies convergence of their real diameters
-`Metric.diam`, which is `0` on unbounded sets. For `{0, 1}` with points at distance `1`, the
-measures `μ n = (1 - 1/(n+2)) δ₀ + (1/(n+2)) δ₁` converge weakly to `δ₀`, but their support
-diameters are `1` while the limit support diameter is `0`, so the condition fails. -/
+{name}`Metric.diam`, which is $`0` on unbounded sets. For $`\{0, 1\}` with points at distance $`1`,
+the measures $`\mu n = (1 - 1/(n+2)) \delta_0 + (1/(n+2)) \delta_1` converge weakly to $`\delta_0`,
+but their support diameters are $`1` while the limit support diameter is $`0`, so the condition
+fails.
+-/
 theorem TendstoMeasuredGHOnSupports.tendsto_diam_support {X : ℕ → Type u}
     [∀ n : ℕ, MetricSpace (X n)] [∀ n : ℕ, MeasurableSpace (X n)]
     {Y : Type u} [MetricSpace Y] [MeasurableSpace Y]

@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Basic
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+
 /-!
 # Weak convergence in measure to a deterministic law
 
@@ -18,7 +20,7 @@ measures, and allows the sample spaces and measures to vary with the index. It p
 common interface for other families of tests determining weak convergence.
 
 The real-test-integral inducing theorem is provided by
-`TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Basic`.
+{module}`TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Basic`.
 
 The result uses outer measures, so it needs no measurability of the random measures or events.
 When the sample measures are probabilities, it expresses weak convergence in probability.

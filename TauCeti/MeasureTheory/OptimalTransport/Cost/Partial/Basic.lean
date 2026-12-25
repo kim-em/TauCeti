@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial transport and the relaxed primal value
 
 A partial plan has marginals dominated by the prescribed measures. The value
-`partialTransportCost c μ ν ε` permits a source-mass deficit of at most `ε`; for equal-mass
-measures this is also the target-mass deficit. The relaxed value `relaxedTransportCost`
-is the supremum of these values over positive deficits, so it allows arbitrarily small
-amounts of mass to be discarded before minimizing. The zero deficit is deliberately excluded
-from that supremum: extended Borel costs can have a gap between the ordinary and relaxed values.
+$`\operatorname{partialTransportCost}(c, \mu, \nu, \varepsilon)` permits a source-mass deficit of at
+most $`\varepsilon`; for equal-mass measures this is also the target-mass deficit. The relaxed value
+{forward (full := TauCeti.relaxedTransportCost)}`relaxedTransportCost` is the supremum of these
+values over positive deficits, so it allows arbitrarily small amounts of mass to be discarded before
+minimizing. The zero deficit is deliberately excluded from that supremum: extended Borel costs can
+have a gap between the ordinary and relaxed values.
 
 For finite measures of equal mass, every partial plan can be completed by coupling its residual
-marginals. If the cost is bounded by a finite constant `C`, completion costs at most `C * ε`.
-The completion estimate also covers residual costs bounded by mass plus an error, supporting
-the no-gap criteria in `Cost/Partial/Integrable`. Infinite values remain part of both primal
-interfaces, without any topology or measurability hypothesis on the cost.
+marginals. If the cost is bounded by a finite constant $`C`, completion costs at most
+$`C \cdot \varepsilon`. The completion estimate also covers residual costs bounded by mass plus an
+error, supporting the no-gap criteria in the module
+TauCeti.MeasureTheory.OptimalTransport.Cost.Partial.Integrable. Infinite values remain part of both
+primal interfaces, without any topology or measurability hypothesis on the cost.
 
 ## References
 
@@ -42,9 +47,9 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)}
   {c d : X × Y → ℝ≥0∞} {ε a : ℝ≥0∞}
 
-/-- The infimum cost of plans with dominated marginals and source-mass deficit at most `ε`.
+/-- The infimum cost of plans with dominated marginals and source-mass deficit at most {lean}`ε`.
 For equal-mass measures the same bound holds for the target-mass deficit. An empty feasible
-set has value `∞`. -/
+set has value $`\infty`. -/
 def partialTransportCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y)
     (ε : ℝ≥0∞) : ℝ≥0∞ :=
   ⨅ (π : Measure (X × Y)) (_ : π.fst ≤ μ) (_ : π.snd ≤ ν)
@@ -174,8 +179,8 @@ theorem relaxedTransportCost_mono (hcd : c ≤ d) :
   relaxedTransportCost_le fun _ hε ↦
     (partialTransportCost_mono hcd).trans (partialTransportCost_le_relaxedTransportCost hε)
 
-/-- A uniform mass-plus-error bound on plans with dominated marginals bounds the cost of
-completing a partial plan by `C * ε + η`. No measurability of the cost is needed. -/
+/-- A uniform mass-plus-error bound on plans with dominated marginals bounds the cost of completing
+a partial plan by $`C \cdot \varepsilon + \eta`. No measurability of the cost is needed. -/
 theorem transportCost_le_partialTransportCost_add_of_lintegral_le [IsFiniteMeasure μ]
     (hmass : μ univ = ν univ) {C η : ℝ≥0∞}
     (hc : ∀ ρ : Measure (X × Y), ρ.fst ≤ μ → ρ.snd ≤ ν →

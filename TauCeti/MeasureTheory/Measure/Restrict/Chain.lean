@@ -14,44 +14,48 @@ import TauCeti.Analysis.Normed.Module.CoveringNumber
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Integral.Bochner.BoundedOverlap
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chaining pairwise almost-everywhere comparisons
 
-Harnack inequalities for functions defined only almost everywhere are stated pairwise: for sets
-`A` and `B`, almost every `x ∈ A` and almost every `y ∈ B` satisfy `f y ≤ c * f x`. This avoids
-the junk values of a real essential supremum or infimum. This file shows that such comparisons
-compose through a set of positive measure, and so propagate along a chain of sets in which
-consecutive sets overlap in positive measure. This is how a Harnack inequality on small balls
+Harnack inequalities for functions defined only almost everywhere are stated pairwise: for sets $`A`
+and $`B`, almost every $`x \in A` and almost every $`y \in B` satisfy $`f(y) \le c \cdot f(x)`. This
+avoids the junk values of a real essential supremum or infimum. This file shows that such
+comparisons compose through a set of positive measure, and so propagate along a chain of sets in
+which consecutive sets overlap in positive measure. This is how a Harnack inequality on small balls
 gives one on a larger ball, with a constant controlled by the length of the chain.
 
 ## Main declarations
 
-* `TauCeti.ae_ae_le_mul_trans`: comparisons between `A` and `B` and between `B` and `D` give one
-  between `A` and `D`, when `B` has positive measure.
-* `TauCeti.ae_ae_le_pow_mul_of_chain`: along a chain `S 0, …, S m` of sets with overlapping
-  neighbours, comparisons within each set give a comparison between `S 0` and `S m`, in both
-  directions, with constant `C ^ (m + 1)`.
-* `TauCeti.ae_ae_le_pow_mul_of_forall_mem_closedBall`: in a proper real normed space, a
-  comparison on every ball `B(z, ρ)` with `z ∈ closedBall x₀ r` gives one on `B(x₀, r)`, with
-  constant `C ^ (2 * m + 2)` whenever `r < m ρ`.
-* `IsPreconnected.exists_ae_ae_le_mul_of_locally`: comparisons on a neighbourhood of every point
-  of a preconnected set `U`, uniform over a family of functions nonnegative on a compact
-  `K ⊆ U`, give one comparison on `K`, with a constant uniform over the family.
-* `TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`: a weak Harnack
-  inequality `(⨍_B v^s)^{1/s} ≤ C₁ (v(x) + K)` on every ball `B` of radius `2R/N` centred in
-  `closedBall x₀ R` gives one on `B(x₀, R)`.
+* {forward}`TauCeti.ae_ae_le_mul_trans`: comparisons between $`A` and $`B` and between $`B` and $`D`
+  give one between $`A` and $`D`, when $`B` has positive measure.
+* {forward}`TauCeti.ae_ae_le_pow_mul_of_chain`: along a chain $`S 0, \ldots, S m` of sets with
+  overlapping neighbours, comparisons within each set give a comparison between $`S 0` and $`S m`,
+  in both directions, with constant $`C^{m + 1}`.
+* {forward}`TauCeti.ae_ae_le_pow_mul_of_forall_mem_closedBall`: in a proper real normed space, a
+  comparison on every ball $`B(z, \rho)` with $`z \in \operatorname{closedBall}(x_0, r)` gives one
+  on $`B(x_0, r)`, with constant $`C^{2 \cdot m + 2}` whenever $`r < m \rho`.
+* {forward}`IsPreconnected.exists_ae_ae_le_mul_of_locally`: comparisons on a neighbourhood of every
+  point of a preconnected set $`U`, uniform over a family of functions nonnegative on a compact
+  $`K \subseteq U`, give one comparison on $`K`, with a constant uniform over the family.
+* {forward}`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`: a weak
+  Harnack inequality $`\left(⨍_B v^s\right)^{1/s} \le C_1 (v(x) + K)` on every ball $`B` of radius
+  $`2R/N` centred in $`\operatorname{closedBall}(x_0, R)` gives one on $`B(x_0, R)`.
 
 ## Weak Harnack inequalities
 
-A weak Harnack inequality bounds a mean of `v` over a ball by the values of `v` at almost every
+A weak Harnack inequality bounds a mean of $`v` over a ball by the values of $`v` at almost every
 point of the ball, an average-to-infimum bound, and the composition above does not apply to it
-directly. On the balls `B(w, 2ρ)`, `ρ = R / N`, it still chains: if `w` and `w'` are at most `ρ`
-apart, then `B(w', ρ)` lies in `B(w, 2ρ)`, the lower bound for `v` on it bounds its mean there from
-below, and that mean is at most `2^{n/s}` times the mean over `B(w', 2ρ)`. So the means over two
-such balls are comparable, up to the additive term `K`, and `2N` steps join any two centres in
-`closedBall x₀ R`. Finally `B(x₀, R)` is covered by at most `(1 + 2N)ⁿ` of these balls
-(`TauCeti.exists_finset_subset_closedBall_forall_dist_le`), which bounds its mean by theirs.
+directly. On the balls $`B(w, 2\rho)`, $`\rho = R / N`, it still chains: if $`w` and $`w'` are at
+most $`\rho` apart, then $`B(w', \rho)` lies in $`B(w, 2\rho)`, the lower bound for $`v` on it
+bounds its mean there from below, and that mean is at most $`2^{n/s}` times the mean over
+$`B(w', 2\rho)`. So the means over two such balls are comparable, up to the additive term $`K`, and
+$`2N` steps join any two centres in $`\operatorname{closedBall}(x_0, R)`. Finally $`B(x_0, R)` is
+covered by at most $`(1 + 2N)^n` of these balls
+({name}`TauCeti.exists_finset_subset_closedBall_forall_dist_le`), which bounds its mean by theirs.
 -/
 
 public section
@@ -62,9 +66,10 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {f : X → ℝ} {A B D : Set X} {c d C : ℝ}
 
-/-- **Composition of pairwise comparisons.** If almost every `x ∈ A` and `y ∈ B` satisfy
-`f y ≤ c * f x`, and almost every `y ∈ B` and `z ∈ D` satisfy `f z ≤ d * f y`, with `d ≥ 0` and
-`B` of positive measure, then almost every `x ∈ A` and `z ∈ D` satisfy `f z ≤ d * c * f x`. -/
+/-- *Composition of pairwise comparisons.* If almost every $`x \in A` and $`y \in B` satisfy
+$`f(y) \le c \cdot f(x)`, and almost every $`y \in B` and $`z \in D` satisfy
+$`f(z) \le d \cdot f(y)`, with $`d \ge 0` and {lean}`B` of positive measure, then almost every
+$`x \in A` and $`z \in D` satisfy $`f(z) \le d \cdot c \cdot f(x)`. -/
 theorem ae_ae_le_mul_trans (hd : 0 ≤ d) (hB : μ B ≠ 0)
     (h₁ : ∀ᵐ x ∂μ.restrict A, ∀ᵐ y ∂μ.restrict B, f y ≤ c * f x)
     (h₂ : ∀ᵐ y ∂μ.restrict B, ∀ᵐ z ∂μ.restrict D, f z ≤ d * f y) :
@@ -77,10 +82,10 @@ theorem ae_ae_le_mul_trans (hd : 0 ≤ d) (hB : μ B ≠ 0)
     _ ≤ d * (c * f x) := mul_le_mul_of_nonneg_left hxy hd
     _ = d * c * f x := (mul_assoc _ _ _).symm
 
-/-- **Harnack chains.** Let `S 0, …, S m` be sets such that consecutive sets `S j` and `S (j + 1)`
-meet in a set of positive measure, and such that almost every `x, y ∈ S j` satisfy
-`f y ≤ C * f x`, with `C ≥ 0`. Then almost every `x ∈ S 0` and `y ∈ S m` satisfy
-`f y ≤ C ^ (m + 1) * f x`, and so do almost every `x ∈ S m` and `y ∈ S 0`. -/
+/-- *Harnack chains.* Let $`S 0, \ldots, S m` be sets such that consecutive sets $`S j` and
+$`S(j + 1)` meet in a set of positive measure, and such that almost every $`x, y \in S j` satisfy
+$`f(y) \le C \cdot f(x)`, with $`C \ge 0`. Then almost every $`x \in S 0` and $`y \in S m` satisfy
+$`f(y) \le C^{m + 1} \cdot f(x)`, and so do almost every $`x \in S m` and $`y \in S 0`. -/
 theorem ae_ae_le_pow_mul_of_chain (S : ℕ → Set X) (hC : 0 ≤ C) {m : ℕ}
     (hS : ∀ j ≤ m, ∀ᵐ x ∂μ.restrict (S j), ∀ᵐ y ∂μ.restrict (S j), f y ≤ C * f x)
     (hI : ∀ j < m, μ (S j ∩ S (j + 1)) ≠ 0) :
@@ -106,10 +111,11 @@ theorem ae_ae_le_pow_mul_of_chain (S : ℕ → Set X) (hC : 0 ≤ C) {m : ℕ}
         (ae_restrict_of_ae_restrict_of_subset hl h₁)
       simpa only [pow_succ] using this
 
-/-- **Harnack chains of balls.** Let `μ` be positive on nonempty open subsets of a proper real
-normed space, and let `0 < ρ` and `r < m ρ`. If for every `z ∈ closedBall x₀ r` almost every
-`x, y ∈ B(z, ρ)` satisfy `f y ≤ C * f x`, with `C ≥ 0`, then almost every `x, y ∈ B(x₀, r)`
-satisfy `f y ≤ C ^ (2 * m + 2) * f x`. -/
+/-- *Harnack chains of balls.* Let {lean}`μ` be positive on nonempty open subsets of a proper real
+normed space, and let $`0 < \rho` and $`r < m \rho`. If for every
+$`z \in \operatorname{closedBall}(x_0, r)` almost every $`x, y \in B(z, \rho)` satisfy
+$`f(y) \le C \cdot f(x)`, with $`C \ge 0`, then almost every $`x, y \in B(x_0, r)` satisfy
+$`f(y) \le C^{2 \cdot m + 2} \cdot f(x)`. -/
 theorem ae_ae_le_pow_mul_of_forall_mem_closedBall {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] [MeasurableSpace E] {μ : Measure E} [μ.IsOpenPosMeasure]
     {f : E → ℝ} {x₀ : E} {r ρ : ℝ} {m : ℕ} (hC : 0 ≤ C) (hρ : 0 < ρ) (hmρ : r < m * ρ)
@@ -167,8 +173,8 @@ variable [TopologicalSpace X] [μ.IsOpenPosMeasure]
 
 open scoped Topology
 
-/-- Comparisons on the neighbourhoods `V z` of the points `z` of a preconnected set `U`,
-uniform over a family of functions, propagate to a comparison between any two of these
+/-- Comparisons on the neighbourhoods {lean}`V z` of the points {lean}`z` of a preconnected set
+{lean}`U`, uniform over a family of functions, propagate to a comparison between any two of these
 neighbourhoods. -/
 private theorem exists_ae_ae_le_mul_of_isPreconnected {ι : Type*} {U : Set X} {g : ι → X → ℝ}
     {V : X → Set X} {C : X → ℝ} (hU : IsPreconnected U) (hV : ∀ z ∈ U, V z ∈ 𝓝 z)
@@ -200,12 +206,12 @@ private theorem exists_ae_ae_le_mul_of_isPreconnected {ι : Type*} {U : Set X} {
     exact ⟨d * c, mul_nonneg hd hc, fun i => ae_ae_le_mul_trans hd
       (Measure.measure_pos_of_mem_nhds μ (hV w hw)).ne' (hzw i) (hwv i)⟩
 
-/-- **Harnack chains over a preconnected set.** Let `μ` be positive on nonempty open sets, let
-`U` be preconnected and let `K ⊆ U` be compact. Let `g i` be a family of functions, each
-nonnegative almost everywhere on `K`. Suppose that every point of `U` has a neighbourhood `V` and
-a constant `C ≥ 0` such that, for every `i`, almost every `x, y ∈ V` satisfy
-`g i y ≤ C * g i x`. Then a single constant `C > 0` works on `K`: for every `i`, almost every
-`x, y ∈ K` satisfy `g i y ≤ C * g i x`. -/
+/-- *Harnack chains over a preconnected set.* Let {lean}`μ` be positive on nonempty open sets, let
+{lean}`U` be preconnected and let $`K \subseteq U` be compact. Let $`g(i)` be a family of functions,
+each nonnegative almost everywhere on {lean}`K`. Suppose that every point of {lean}`U` has a
+neighbourhood $`V` and a constant $`C \ge 0` such that, for every $`i`, almost every $`x, y \in V`
+satisfy $`g(i, y) \le C \cdot g(i, x)`. Then a single constant $`C > 0` works on {lean}`K`: for
+every $`i`, almost every $`x, y \in K` satisfy $`g(i, y) \le C \cdot g(i, x)`. -/
 theorem _root_.IsPreconnected.exists_ae_ae_le_mul_of_locally {ι : Type*} {U K : Set X}
     {g : ι → X → ℝ} (hU : IsPreconnected U) (hK : IsCompact K) (hKU : K ⊆ U)
     (hg : ∀ i, ∀ᵐ x ∂μ.restrict K, 0 ≤ g i x)
@@ -254,9 +260,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 /-- One link of the chain of
-`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`: if
-`a ≤ C₁ (v + K)` almost everywhere on `B(w, ρ)`, with `v ≥ 0` almost everywhere on `B(w, 2ρ)`,
-then `a + K ≤ (C₁ 2^{n/s} + C₁ + 1) ((⨍_{B(w, 2ρ)} v^s)^{1/s} + K)` in dimension `n`. -/
+{forward}`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`: if
+$`a \le C_1 (v + K)` almost everywhere on $`B(w, \rho)`, with $`v \ge 0` almost everywhere on
+$`B(w, 2\rho)`, then
+$`a + K \le \left(C_1 2^{n/s} + C_1 + 1\right)\left(\left(⨍_{B(w, 2\rho)} v^s\right)^{1/s} + K\right)`
+in dimension $`n`. -/
 private theorem add_le_mul_rpow_setAverage_add_of_ae_le {v : E → ℝ} {w : E} {ρ s a K C₁ : ℝ}
     (hs : 0 < s) (hρ : 0 < ρ) (hC₁ : 0 < C₁) (hK : 0 ≤ K)
     (hv0 : ∀ᵐ y ∂μ.restrict (ball w (2 * ρ)), 0 ≤ v y)
@@ -289,16 +297,17 @@ private theorem add_le_mul_rpow_setAverage_add_of_ae_le {v : E → ℝ} {w : E} 
     linarith
   nlinarith [mul_nonneg hC₁.le (mul_nonneg hκ hA0), mul_nonneg (mul_nonneg hC₁.le hκ) hK]
 
-/-- **Weak Harnack inequalities on small balls give one on a large ball.** Let `s > 0`, `C₁ > 0`
-and `N > 0`. There is `C > 0`, depending only on `s`, `C₁`, `N` and the dimension, with the
-following property. Let `v` be a function and `K ≥ 0`, and put `ρ = R / N`. Suppose that for
-every `w ∈ closedBall x₀ R`, `v ≥ 0` almost everywhere on `B(w, 2ρ)`, `v^s` is integrable there, and
+/-- *Weak Harnack inequalities on small balls give one on a large ball.* Let $`s > 0`, $`C_1 > 0`
+and $`N > 0`. There is $`C > 0`, depending only on {lean}`s`, {lean}`C₁`, {lean}`N` and the
+dimension, with the following property. Let $`v` be a function and $`K \ge 0`, and put
+$`\rho = R / N`. Suppose that for every $`w \in \operatorname{closedBall}(x_0, R)`, $`v \ge 0`
+almost everywhere on $`B(w, 2\rho)`, $`v^s` is integrable there, and
 
-`(⨍_{B(w, 2ρ)} v^s)^{1/s} ≤ C₁ (v(x) + K)` for almost every `x ∈ B(w, 2ρ)`.
+$`\left(⨍_{B(w, 2\rho)} v^s\right)^{1/s} \le C_1 (v(x) + K)` for almost every $`x \in B(w, 2\rho)`.
 
-Then `v^s` is integrable on `B(x₀, R)` and
+Then $`v^s` is integrable on $`B(x_0, R)` and
 
-`(⨍_{B(x₀, R)} v^s)^{1/s} ≤ C (v(x) + K)` for almost every `x ∈ B(x₀, R)`.
+$`\left(⨍_{B(x_0, R)} v^s\right)^{1/s} \le C (v(x) + K)` for almost every $`x \in B(x_0, R)`.
 
 This is how a weak Harnack inequality proved on balls small enough for a smallness condition
 gives one on balls of every size. -/

@@ -9,32 +9,37 @@ public import TauCeti.Data.Matrix.EntropicTransport
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Duality
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Duality
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Entropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite entropic transport as measure-theoretic entropic transport
 
 This file identifies the finite matrix formulas for entropic optimal transport with the generic
-measure-theoretic definitions. For probability mass functions `μ` and `ν` on finite spaces, a
-transportation matrix `A` represents the coupling `A.toPMF.toMeasure`. For a pointwise nonnegative
-real cost, its matrix objective is the real form of the sum of the transport integral and `ε` times
-the Kullback--Leibler divergence from `μ.toMeasure.prod ν.toMeasure`.
+measure-theoretic definitions. For probability mass functions $`\mu` and $`\nu` on finite spaces, a
+transportation matrix $`A` represents the coupling {name}`PMF.toMeasure` of A.toPMF, the probability
+mass function of $`A`. For a pointwise nonnegative real cost, its matrix objective is the real form
+of the sum of the transport integral and $`\varepsilon` times the Kullback--Leibler divergence from
+{name}`MeasureTheory.Measure.prod` of the measures {name}`PMF.toMeasure` μ and {name}`PMF.toMeasure`
+ν.
 
-The same conventions agree on the dual side. The measure-theoretic Gibbs factor splits into the
-row scaling, the finite Gibbs kernel, and the column scaling. Consequently the generic entropic
-dual value is the temperature times `Matrix.relEntropyDual` after rescaling the potentials by the
+The same conventions agree on the dual side. The measure-theoretic Gibbs factor splits into the row
+scaling, the finite Gibbs kernel, and the column scaling. Consequently the generic entropic dual
+value is the temperature times {name}`Matrix.relEntropyDual` after rescaling the potentials by the
 temperature.
 
 ## Main results
 
-* `TauCeti.TransportMatrix.ofReal_entropicTransportObjective_eq`: for a pointwise nonnegative real
-  cost, the matrix primal objective is the real representative of the measure-theoretic primal
-  objective.
-* `Matrix.ofReal_entropicTransportValue_eq`: for a pointwise nonnegative real cost, the finite and
-  measure-theoretic primal values agree.
-* `Matrix.isDiagonalScaling_gibbs_iff`: for a pointwise nonnegative real cost, diagonal scaling
-  is exactly the generic Gibbs density formula.
-* `Matrix.entropicDualValue_eq_mul_relEntropyDual`: for a nonzero temperature and a pointwise
-  nonnegative real cost, the generic and finite dual objectives agree.
+* {forward}`TauCeti.TransportMatrix.ofReal_entropicTransportObjective_eq`: for a pointwise
+  nonnegative real cost, the matrix primal objective is the real representative of the
+  measure-theoretic primal objective.
+* {forward}`Matrix.ofReal_entropicTransportValue_eq`: for a pointwise nonnegative real cost, the
+  finite and measure-theoretic primal values agree.
+* {name}`Matrix.isDiagonalScaling_gibbs_iff`: for a pointwise nonnegative real cost, diagonal
+  scaling is exactly the generic Gibbs density formula.
+* {forward}`Matrix.entropicDualValue_eq_mul_relEntropyDual`: for a nonzero temperature and a
+  pointwise nonnegative real cost, the generic and finite dual objectives agree.
 -/
 
 public section

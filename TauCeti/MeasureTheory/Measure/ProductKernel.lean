@@ -12,72 +12,107 @@ public import Mathlib.Probability.Kernel.Basic
 -- Non-public: `map_infinitePi_infinitePi_of_inj` is used inside the prefix-marginal and
 -- block-selection proofs.
 import Mathlib.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product probability-measure kernels
 
 This file provides the basic theory of products of probability measures, phrased directly over
-Mathlib's `ProbabilityMeasure.pi` and `Measure.infinitePi`: measurability of the product kernel —
-finite and countable — and `Measure.bind`-evaluation of the mixture the finite product induces.
+Mathlib's {name (full := MeasureTheory.ProbabilityMeasure.pi)}`ProbabilityMeasure.pi` and
+{name (full := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi`: measurability of the product
+kernel — finite and countable — and
+{name (full := MeasureTheory.Measure.bind)}`Measure.bind`-evaluation of the mixture the finite
+product induces.
 
 Measurability:
-* `measurable_probabilityMeasure_pi` — the product combinator
-  `ProbabilityMeasure.pi : (Π i, ProbabilityMeasure (α i)) → ProbabilityMeasure (Π i, α i)`
+* {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_pi)}`measurable_probabilityMeasure_pi`
+  — the product combinator
+  {name (full := MeasureTheory.ProbabilityMeasure.pi)}`ProbabilityMeasure.pi`, a map
+  $`\prod_i \operatorname{ProbabilityMeasure}(\alpha_i) \to \operatorname{ProbabilityMeasure}(\prod_i \alpha_i)`,
   is measurable.
-* `measurable_probabilityMeasure_pi_toMeasure` — the measure-valued random product
-  `ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure` is measurable, for measurable coordinate
-  kernels `ν i`.
-* `aemeasurable_probabilityMeasure_pi_toMeasure` — the same map is `AEMeasurable` from
-  a.e.-measurable coordinate kernels (`∀ i, AEMeasurable (ν i) μ`).
-* the constant-coordinate (`fun _ : ι ↦ ν ω`) specializations
-  `measurable_probabilityMeasure_pi_const_toMeasure` and
-  `aemeasurable_probabilityMeasure_pi_const_toMeasure`.
-* `iidBlockKernel` — the Markov kernel sending a probability measure to its finite i.i.d.
-  product law.
-* `measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure` — the **joint** kernel
-  `ω ↦ δ_{ν ω} ⊗ (ν ω)^{⊗ι}`, pairing the block kernel with a Dirac mass at the mixing
-  measure. This is the joint-space input a conditional (joint-law) reading of the mixture
-  identity needs, as opposed to the block kernel alone.
-* `measurable_dirac_prod_infinitePi_const` — the parameter-tagged product kernel
-  `t ↦ δ_t ⊗ (P t)^{⊗ι}` over an **arbitrary** index type, for a measurable family `P` of
-  probability measures. Here the Dirac factor sits on the parameter rather than on the measure it
-  selects, which is what a mixture retaining its parameter as a coordinate needs.
-* `measurable_infinitePi` — the product `p ↦ ⊗ᵢ p i` over an **arbitrary** index type, of a
-  dependent family of probability measures, is measurable in the measure argument;
-  `measurable_infinitePi_const` is the constant-power specialization `p ↦ p^{⊗ι}`. Mathlib
-  supplies `Measure.infinitePi` and its projective-limit API but not this measurability, which is
-  what a mixture of such products needs for `Measure.bind_apply` and the expected evaluation of
-  the mixture as an integral.
-* `map_prefixProj_infinitePi` — the finite-prefix marginal of a countable product, its first `n`
-  coordinates being the corresponding finite product, with `map_prefixProj_infinitePi_const` the
-  constant-family form. Mathlib's `Measure.infinitePi_map_restrict` gives the marginal indexed by a
-  coerced `Finset`; this is the `Fin n`-prefix form that prefix-marginal arguments on `ℕ → α` use.
-* `map_infinitePi_pair_block` — an **arbitrary injective finite block** of coordinates read off a
-  constant power, and tagged with an arbitrary `t`: `Q^{⊗ι'}` pushed along `x ↦ (t, x ∘ k)` is
-  `δ_t ⊗ Q^{⊗ι}`. This generalizes the prefix marginal above from `Fin.val` to any injective `k`,
-  and pairs it with the Dirac factor, which is the form a disintegration against a directing
-  measure consumes.
-* `map_infinitePi_comp_injective` — reading the coordinates of `Q^{⊗ι}` along an injective map and
-  applying a measurable `h` to each gives `(Q.map h)^{⊗κ}`, the form an equivariance argument for
-  i.i.d. mixtures consumes.
+* {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_pi_toMeasure)}`measurable_probabilityMeasure_pi_toMeasure`
+  — the measure-valued random product
+  $`\omega \mapsto \operatorname{ProbabilityMeasure.pi}(i \mapsto \nu(i, \omega))`, taken as a
+  measure, is measurable, for measurable coordinate kernels $`\nu i`.
+* {forward (full := TauCeti.MeasureTheory.aemeasurable_probabilityMeasure_pi_toMeasure)}`aemeasurable_probabilityMeasure_pi_toMeasure`
+  — the same map is {name}`AEMeasurable` from a.e.-measurable coordinate kernels
+  ($`\forall i, \operatorname{AEMeasurable}(\nu(i), \mu)`).
+* the constant-coordinate ($`(\_ : \iota) \mapsto \nu(\omega)`) specializations
+  {forward (full := TauCeti.MeasureTheory.measurable_probabilityMeasure_pi_const_toMeasure)}`measurable_probabilityMeasure_pi_const_toMeasure`
+  and
+  {forward (full := TauCeti.MeasureTheory.aemeasurable_probabilityMeasure_pi_const_toMeasure)}`aemeasurable_probabilityMeasure_pi_const_toMeasure`.
+* {forward (full := TauCeti.MeasureTheory.iidBlockKernel)}`iidBlockKernel` — the Markov kernel
+  sending a probability measure to its finite i.i.d. product law.
+* {forward (full := TauCeti.MeasureTheory.measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure)}`measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure`
+  — the *joint* kernel $`\omega \mapsto \delta_{\nu \omega} \otimes (\nu \omega)^{\otimes\iota}`,
+  pairing the block kernel with a Dirac mass at the mixing measure. This is the joint-space input a
+  conditional (joint-law) reading of the mixture identity needs, as opposed to the block kernel
+  alone.
+* {forward (full := TauCeti.MeasureTheory.measurable_dirac_prod_infinitePi_const)}`measurable_dirac_prod_infinitePi_const`
+  — the parameter-tagged product kernel $`t \mapsto \delta_t \otimes (P t)^{\otimes\iota}` over an
+  *arbitrary* index type, for a measurable family $`P` of probability measures. Here the Dirac
+  factor sits on the parameter rather than on the measure it selects, which is what a mixture
+  retaining its parameter as a coordinate needs.
+* {forward (full := TauCeti.MeasureTheory.measurable_infinitePi)}`measurable_infinitePi` — the
+  product $`p \mapsto \bigotimes_i p(i)` over an *arbitrary* index type, of a dependent family of
+  probability measures, is measurable in the measure argument;
+  {forward (full := TauCeti.MeasureTheory.measurable_infinitePi_const)}`measurable_infinitePi_const`
+  is the constant-power specialization $`p \mapsto p^{\otimes\iota}`. Mathlib supplies
+  {name (full := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi` and its projective-limit API
+  but not this measurability, which is what a mixture of such products needs for
+  {name (full := MeasureTheory.Measure.bind_apply)}`Measure.bind_apply` and the expected evaluation
+  of the mixture as an integral.
+* {forward (full := TauCeti.MeasureTheory.map_prefixProj_infinitePi)}`map_prefixProj_infinitePi` —
+  the finite-prefix marginal of a countable product, its first $`n` coordinates being the
+  corresponding finite product, with
+  {forward (full := TauCeti.MeasureTheory.map_prefixProj_infinitePi_const)}`map_prefixProj_infinitePi_const`
+  the constant-family form. Mathlib's
+  {name (full := MeasureTheory.Measure.infinitePi_map_restrict)}`Measure.infinitePi_map_restrict`
+  gives the marginal indexed by a coerced {name}`Finset`; this is the {forward_lean}`Fin n`-prefix
+  form that prefix-marginal arguments on $`\mathbb{N} \to \alpha` use.
+* {forward (full := TauCeti.MeasureTheory.map_infinitePi_pair_block)}`map_infinitePi_pair_block` —
+  an *arbitrary injective finite block* of coordinates read off a constant power, and tagged with an
+  arbitrary $`t`: $`Q^{\otimes\iota'}` pushed along $`x \mapsto (t, x \circ k)` is
+  $`\delta_t \otimes Q^{\otimes\iota}`. This generalizes the prefix marginal above from
+  {name}`Fin.val` to any injective $`k`, and pairs it with the Dirac factor, which is the form a
+  disintegration against a directing measure consumes.
+* {forward (full := TauCeti.MeasureTheory.map_infinitePi_comp_injective)}`map_infinitePi_comp_injective`
+  — reading the coordinates of $`Q^{\otimes\iota}` along an injective map and applying a measurable
+  $`h` to each gives $`(\operatorname{map}(Q, h))^{\otimes\kappa}`, the form an equivariance
+  argument for i.i.d. mixtures consumes.
 
-Bind-evaluation of the mixture `μ.bind fun ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure`:
-* `bind_probabilityMeasure_pi_apply` — evaluation on a measurable set as the integral of the product
-  kernel, from a.e.-measurable coordinate kernels.
-* `bind_probabilityMeasure_pi_pi` — evaluation on a measurable rectangle as the integral of the
-  product of coordinate measures, with constant-coordinate forms
-  `bind_probabilityMeasure_pi_const_apply` and `bind_probabilityMeasure_pi_const_pi`.
-* `map_prefixProj_bind_infinitePi_pi` — the same evaluation for the *countable*-product mixture
-  `π.bind (P ↦ P^{⊗ℕ})`: its finite-prefix rectangle probabilities are the mixed moments
-  `∫⁻ P, ∏ i, P (B i) ∂π` of the evaluation maps. This pairs the prefix-marginal lemma above with
-  bind-evaluation, and is what identifiability arguments for the mixing measure consume.
+Bind-evaluation of the mixture
+$`\operatorname{bind}(\mu, \omega \mapsto \operatorname{ProbabilityMeasure.pi}(i \mapsto \nu(i, \omega)))`:
+* {forward (full := TauCeti.MeasureTheory.bind_probabilityMeasure_pi_apply)}`bind_probabilityMeasure_pi_apply`
+  — evaluation on a measurable set as the integral of the product kernel, from a.e.-measurable
+  coordinate kernels.
+* {forward (full := TauCeti.MeasureTheory.bind_probabilityMeasure_pi_pi)}`bind_probabilityMeasure_pi_pi`
+  — evaluation on a measurable rectangle as the integral of the product of coordinate measures, with
+  constant-coordinate forms
+  {forward (full := TauCeti.MeasureTheory.bind_probabilityMeasure_pi_const_apply)}`bind_probabilityMeasure_pi_const_apply`
+  and
+  {forward (full := TauCeti.MeasureTheory.bind_probabilityMeasure_pi_const_pi)}`bind_probabilityMeasure_pi_const_pi`.
+* {forward (full := TauCeti.MeasureTheory.map_prefixProj_bind_infinitePi_pi)}`map_prefixProj_bind_infinitePi_pi`
+  — the same evaluation for the _countable_-product mixture
+  $`\operatorname{bind}(\pi, P \mapsto P^{\otimes\mathbb{N}})`: its finite-prefix rectangle
+  probabilities are the mixed moments $`\int^{-} \prod_i P(B(i)) \, d\pi(P)` of the evaluation maps.
+  This pairs the prefix-marginal lemma above with bind-evaluation, and is what identifiability
+  arguments for the mixing measure consume.
 
 This file does not introduce a new product-kernel structure; the lemmas live directly over Mathlib's
-`ProbabilityMeasure.pi`. It is motivated by the product-kernel layer of
-`cameronfreer/exchangeability` (`MeasureKernels.lean` and the `bind_pi_apply` of
-`DeFinetti/CommonEnding.lean`, pin `e0532e59ceff23edab44dda9ab0655debbc9cc22`), implemented using
-Mathlib's `ProbabilityMeasure.pi`, `Measure.bind_apply`, and Giry measurability API; the combinator
-generalizes Mathlib's binary `ProbabilityMeasure.measurable_fun_prod` to finite index types.
+{name (full := MeasureTheory.ProbabilityMeasure.pi)}`ProbabilityMeasure.pi`. It is motivated by the
+product-kernel layer of
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (MeasureKernels.lean
+and the bind-evaluation lemma of DeFinetti/CommonEnding.lean, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)),
+implemented using Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.pi)}`ProbabilityMeasure.pi`,
+{name (full := MeasureTheory.Measure.bind_apply)}`Measure.bind_apply`, and Giry measurability API;
+the combinator generalizes Mathlib's binary
+{name (full := MeasureTheory.ProbabilityMeasure.measurable_fun_prod)}`ProbabilityMeasure.measurable_fun_prod`
+to finite index types.
 -/
 
 public section
@@ -93,8 +128,8 @@ namespace MeasureTheory
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {α : ι → Type*}
   [∀ i, MeasurableSpace (α i)] {μ : Measure Ω}
 
-/-- The finite product combinator `ProbabilityMeasure.pi` is a measurable map
-`(Π i, ProbabilityMeasure (α i)) → ProbabilityMeasure (Π i, α i)`. -/
+/-- The finite product combinator {name}`ProbabilityMeasure.pi` is a measurable map
+{lean}`(Π i, ProbabilityMeasure (α i)) → ProbabilityMeasure (Π i, α i)`. -/
 @[fun_prop]
 theorem measurable_probabilityMeasure_pi :
     Measurable (ProbabilityMeasure.pi : (∀ i, ProbabilityMeasure (α i)) → ProbabilityMeasure
@@ -112,8 +147,8 @@ theorem measurable_probabilityMeasure_pi :
   exact hcore.subtype_mk
 
 /-- A finite product of measurable probability-measure kernels is a measurable measure-valued map:
-if each `ν i : Ω → ProbabilityMeasure (α i)` is measurable, then
-`ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure` is measurable. -/
+if each {lean}`(ν : ∀ i, Ω → ProbabilityMeasure (α i))` is measurable, then
+{lean}`fun ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure` is measurable. -/
 @[fun_prop]
 theorem measurable_probabilityMeasure_pi_toMeasure
     (ν : ∀ i, Ω → ProbabilityMeasure (α i)) (hν : ∀ i, Measurable (ν i)) :
@@ -121,8 +156,8 @@ theorem measurable_probabilityMeasure_pi_toMeasure
   (measurable_subtypeVal.comp measurable_probabilityMeasure_pi).comp (Measurable.of_eval hν)
 
 /-- A finite product of a.e.-measurable probability-measure kernels is an a.e.-measurable
-measure-valued map: if each `ν i : Ω → ProbabilityMeasure (α i)` is `AEMeasurable`, then so is
-`ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure`. -/
+measure-valued map: if each {lean}`(ν : ∀ i, Ω → ProbabilityMeasure (α i))` is {name}`AEMeasurable`,
+then so is {lean}`fun ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure`. -/
 @[fun_prop]
 theorem aemeasurable_probabilityMeasure_pi_toMeasure
     (ν : ∀ i, Ω → ProbabilityMeasure (α i)) (hν : ∀ i, AEMeasurable (ν i) μ) :
@@ -130,25 +165,26 @@ theorem aemeasurable_probabilityMeasure_pi_toMeasure
   (measurable_subtypeVal.comp measurable_probabilityMeasure_pi).comp_aemeasurable
     (AEMeasurable.of_eval hν)
 
-/-- Constant-coordinate specialization of `measurable_probabilityMeasure_pi_toMeasure`: the random
-product `ω ↦ (ν ω)^{⊗ι}` over a finite index type `ι` is measurable. -/
+/-- Constant-coordinate specialization of {name}`measurable_probabilityMeasure_pi_toMeasure`: the
+random product $`\omega \mapsto (\nu \omega)^{\otimes\iota}` over a finite index type {lean}`ι` is
+measurable. -/
 @[fun_prop]
 theorem measurable_probabilityMeasure_pi_const_toMeasure {α : Type*} [MeasurableSpace α]
     (ν : Ω → ProbabilityMeasure α) (hν : Measurable ν) :
     Measurable fun ω ↦ (ProbabilityMeasure.pi fun _ : ι ↦ ν ω).toMeasure :=
   measurable_probabilityMeasure_pi_toMeasure (fun _ ↦ ν) (fun _ ↦ hν)
 
-/-- Constant-coordinate specialization of `aemeasurable_probabilityMeasure_pi_toMeasure`: the random
-product `ω ↦ (ν ω)^{⊗ι}` over a finite index type `ι` is `AEMeasurable` from an a.e.-measurable
-kernel `ν`. -/
+/-- Constant-coordinate specialization of {name}`aemeasurable_probabilityMeasure_pi_toMeasure`: the
+random product $`\omega \mapsto (\nu \omega)^{\otimes\iota}` over a finite index type {lean}`ι` is
+{name}`AEMeasurable` from an a.e.-measurable kernel {lean}`ν`. -/
 @[fun_prop]
 theorem aemeasurable_probabilityMeasure_pi_const_toMeasure {α : Type*} [MeasurableSpace α]
     (ν : Ω → ProbabilityMeasure α) (hν : AEMeasurable ν μ) :
     AEMeasurable (fun ω ↦ (ProbabilityMeasure.pi fun _ : ι ↦ ν ω).toMeasure) μ :=
   aemeasurable_probabilityMeasure_pi_toMeasure (fun _ ↦ ν) (fun _ ↦ hν)
 
-/-- The Markov kernel taking a probability measure `P` to its i.i.d. product law `P^{⊗ι}` over a
-finite index type `ι`. -/
+/-- The Markov kernel taking a probability measure $`P` to its i.i.d. product law
+$`P^{\otimes\iota}` over a finite index type {lean}`ι`. -/
 def iidBlockKernel {α : Type*} [MeasurableSpace α] (ι : Type*) [Fintype ι] :
     ProbabilityTheory.Kernel (ProbabilityMeasure α) (ι → α) where
   toFun P := (ProbabilityMeasure.pi fun _ : ι => P).toMeasure
@@ -165,14 +201,15 @@ instance instIsMarkovKernelIidBlockKernel {α : Type*} [MeasurableSpace α] :
     ProbabilityTheory.IsMarkovKernel (iidBlockKernel (α := α) ι) :=
   ⟨fun P => by rw [iidBlockKernel_apply]; infer_instance⟩
 
-/-- **Joint-kernel measurability.** The random measure
-`ω ↦ δ_{ν ω} ⊗ (ν ω)^{⊗ι}` on `ProbabilityMeasure α × (ι → α)` is measurable.
+/-- *Joint-kernel measurability.* The random measure
+$`\omega \mapsto \delta_{\nu \omega} \otimes (\nu \omega)^{\otimes\iota}` on
+{lean}`ProbabilityMeasure α × (ι → α)` is measurable.
 
-This is the joint-space companion of `measurable_probabilityMeasure_pi_const_toMeasure`: where that
-one gives the block kernel alone, this one pairs it with a Dirac mass at the mixing measure itself,
-which is what a conditional (joint-law) reading of the de Finetti mixture identity has to speak
-about. It supplies the `Measure.bind_apply` and measure-extensionality inputs on the joint space.
-No hypotheses beyond measurability of `ν`. -/
+This is the joint-space companion of {name}`measurable_probabilityMeasure_pi_const_toMeasure`: where
+that one gives the block kernel alone, this one pairs it with a Dirac mass at the mixing measure
+itself, which is what a conditional (joint-law) reading of the de Finetti mixture identity has to
+speak about. It supplies the {name}`Measure.bind_apply` and measure-extensionality inputs on the
+joint space. No hypotheses beyond measurability of {lean}`ν`. -/
 -- The product step is Mathlib's `ProbabilityMeasure.measurable_fun_prod`; all this adds is that
 -- both components are measurable in `ω`. Applying it needs both presented as
 -- `ProbabilityMeasure`-valued, hence the `subtype_mk` bundling of the Dirac side.
@@ -188,15 +225,15 @@ theorem measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure {α : Type*}
     measurable_probabilityMeasure_pi.comp (Measurable.of_eval fun _ ↦ hν)
   exact ProbabilityMeasure.measurable_fun_prod.comp (hdirac.prodMk hpi)
 
-/-- **Product measurability in the measure argument.** For an arbitrary index type and a dependent
-family of measurable spaces, `p ↦ ⊗ᵢ p i` is a measurable map
-`(∀ i, ProbabilityMeasure (β i)) → Measure (∀ i, β i)`.
+/-- *Product measurability in the measure argument.* For an arbitrary index type and a dependent
+family of measurable spaces, $`p \mapsto \bigotimes_i p(i)` is a measurable map
+{lean}`(∀ i, ProbabilityMeasure (β i)) → Measure (∀ i, β i)`.
 
-This is the arbitrary-index companion of `measurable_probabilityMeasure_pi_toMeasure`, which covers
-the finite case through `ProbabilityMeasure.pi`. Mathlib supplies `Measure.infinitePi` and its
-projective-limit API but not this measurability, which is what a mixture of such products needs for
-`Measure.bind_apply` and for evaluating the mixture as an integral — the shape the de Finetti
-mixture representation takes. -/
+This is the arbitrary-index companion of {name}`measurable_probabilityMeasure_pi_toMeasure`, which
+covers the finite case through {name}`ProbabilityMeasure.pi`. Mathlib supplies
+{name}`Measure.infinitePi` and its projective-limit API but not this measurability, which is what a
+mixture of such products needs for {name}`Measure.bind_apply` and for evaluating the mixture as an
+integral — the shape the de Finetti mixture representation takes. -/
 @[fun_prop]
 theorem measurable_infinitePi {ι' : Type*} {β : ι' → Type*} [∀ i, MeasurableSpace (β i)] :
     Measurable fun p : ∀ i, ProbabilityMeasure (β i) ↦
@@ -213,17 +250,17 @@ theorem measurable_infinitePi {ι' : Type*} {β : ι' → Type*} [∀ i, Measura
         (fun i : s ↦ fun p : ∀ j, ProbabilityMeasure (β j) ↦ p i.val)
         fun i ↦ measurable_pi_apply i.val)
 
-/-- Constant-coordinate specialization of `measurable_infinitePi`: the power `p ↦ p^{⊗ι}` over an
-arbitrary index type `ι` is measurable. -/
+/-- Constant-coordinate specialization of {name}`measurable_infinitePi`: the power
+$`p \mapsto p^{\otimes\iota}` over an arbitrary index type $`\iota` is measurable. -/
 @[fun_prop]
 theorem measurable_infinitePi_const {α ι' : Type*} [MeasurableSpace α] :
     Measurable fun p : ProbabilityMeasure α ↦
       Measure.infinitePi (fun _ : ι' ↦ (p : Measure α)) :=
   measurable_infinitePi.comp (Measurable.of_eval fun _ ↦ measurable_id)
 
-/-- The mixture `∫ P^{⊗ι} dπ(P)` of the powers of `P` indexed by an arbitrary type `ι` has the same
-total mass as the mixing measure `π`, since every infinite product of probability measures is itself
-a probability measure. -/
+/-- The mixture $`\int P^{\otimes\iota} \, d\pi(P)` of the powers of $`P` indexed by an arbitrary
+type {lean}`ι` has the same total mass as the mixing measure {lean}`π`, since every infinite product
+of probability measures is itself a probability measure. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.bind_infinitePi_univ {α ι : Type*} [MeasurableSpace α]
     (π : Measure (ProbabilityMeasure α)) :
@@ -231,14 +268,15 @@ theorem _root_.MeasureTheory.Measure.bind_infinitePi_univ {α ι : Type*} [Measu
   rw [Measure.bind_apply MeasurableSet.univ measurable_infinitePi_const.aemeasurable]
   simp
 
-/-- **Parameter-tagged product kernel.** For a measurable family of probability measures
-`P : T → ProbabilityMeasure α`, the random measure `t ↦ δ_t ⊗ (P t)^{⊗ι}` on `T × (ι → α)` is
-measurable, over an arbitrary index type `ι`.
+/-- *Parameter-tagged product kernel.* For a measurable family of probability measures
+{lean}`P : T → ProbabilityMeasure α`, the random measure
+$`t \mapsto \delta_t \otimes (P t)^{\otimes\iota}` on $`T \times (\iota \to \alpha)` is measurable,
+over an arbitrary index type $`\iota`.
 
 This is the arbitrary-power companion of
-`measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure`, with the Dirac factor sitting on the
-*parameter* rather than on the measure it selects. It is what a mixture that retains its parameter
-as a coordinate needs for `Measure.bind_apply`. -/
+{name}`measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure`, with the Dirac factor sitting
+on the _parameter_ rather than on the measure it selects. It is what a mixture that retains its
+parameter as a coordinate needs for {name}`Measure.bind_apply`. -/
 @[fun_prop]
 theorem measurable_dirac_prod_infinitePi_const {T α ι' : Type*} [MeasurableSpace T]
     [MeasurableSpace α] (P : T → ProbabilityMeasure α) (hP : Measurable P) :
@@ -252,37 +290,41 @@ theorem measurable_dirac_prod_infinitePi_const {T α ι' : Type*} [MeasurableSpa
     (measurable_infinitePi_const.comp hP).subtype_mk
   exact ProbabilityMeasure.measurable_fun_prod.comp (hdirac.prodMk hpow)
 
-/-- **Finite-prefix marginal of a countable product.** Restricting `⊗ⱼ p j` to its first `n`
-coordinates gives the finite product `⊗_{i : Fin n} p i`.
+/-- *Finite-prefix marginal of a countable product.* Restricting $`\bigotimes_j p(j)` to its first
+{lean}`n` coordinates gives the finite product $`\bigotimes_{i : \operatorname{Fin} n} p(i)`.
 
-Mathlib's `Measure.infinitePi_map_restrict` gives the marginal along a `Finset.restrict`, indexed by
-the coerced finite set; this is the `Fin n`-prefix form, which is what prefix-marginal arguments on
-`ℕ → α` use. Stated with the bare prefix map rather than any particular prefix abbreviation, so it
-stays independent of downstream conventions. -/
+Mathlib's {name}`Measure.infinitePi_map_restrict` gives the marginal along a
+{name}`Finset.restrict`, indexed by the coerced finite set; this is the {lean}`Fin n`-prefix form,
+which is what prefix-marginal arguments on $`\mathbb{N} \to \alpha` use. Stated with the bare prefix
+map rather than any particular prefix abbreviation, so it stays independent of downstream
+conventions. -/
 theorem map_prefixProj_infinitePi {α : Type*} [MeasurableSpace α] (p : ℕ → ProbabilityMeasure α)
     (n : ℕ) :
     (Measure.infinitePi fun j : ℕ ↦ (p j : Measure α)).map (fun x : ℕ → α ↦ fun i : Fin n ↦ x i)
       = Measure.pi fun i : Fin n ↦ (p i : Measure α) := by
   rw [Measure.map_infinitePi_infinitePi_of_inj Fin.val_injective, Measure.infinitePi_eq_pi]
 
-/-- Constant-coordinate specialization of `map_prefixProj_infinitePi`: the first `n` coordinates of
-`p^{⊗ℕ}` are distributed as `p^{⊗ Fin n}`. -/
+/-- Constant-coordinate specialization of {name}`map_prefixProj_infinitePi`: the first {lean}`n`
+coordinates of $`p^{\otimes\mathbb{N}}` are distributed as $`p^{\otimes \operatorname{Fin} n}`. -/
 theorem map_prefixProj_infinitePi_const {α : Type*} [MeasurableSpace α] (p : ProbabilityMeasure α)
     (n : ℕ) :
     (Measure.infinitePi (fun _ : ℕ ↦ (p : Measure α))).map (fun x : ℕ → α ↦ fun i : Fin n ↦ x i)
       = Measure.pi (fun _ : Fin n ↦ (p : Measure α)) :=
   map_prefixProj_infinitePi (fun _ ↦ p) n
 
-/-- **Selecting a block from an i.i.d. power, tagged.** Reading an injective block `k : ι → ι'` of
-coordinates, with `ι` finite, off the power `Q^{⊗ι'}` and recording a tag `t` alongside the result
-gives `δ_t ⊗ Q^{⊗ι}`; injectivity is what makes the selected coordinates independent.
+/-- *Selecting a block from an i.i.d. power, tagged.* Reading an injective block
+$`k : \iota \to \iota'` of coordinates, with {lean}`ι` finite, off the power $`Q^{\otimes\iota'}`
+and recording a tag {lean}`t` alongside the result gives $`\delta_t \otimes Q^{\otimes\iota}`;
+injectivity is what makes the selected coordinates independent.
 
-The tag is arbitrary and need not be `Q` itself: a mixture law carries the *parameter* `t` while
-sampling from `P t`, so the two differ there. Tagging with the law itself is the instance
-`map_infinitePi_pair_block Q Q`.
+The tag is arbitrary and need not be {lean}`Q` itself: a mixture law carries the _parameter_
+{lean}`t` while sampling from $`P(t)`, so the two differ there. Tagging with the law itself is the
+instance {forward}`TauCeti.MeasureTheory.map_infinitePi_pair_block` with both the tag and the law
+equal to {lean}`Q`.
 
-This is `map_prefixProj_infinitePi_const` for an arbitrary injective block rather than a prefix,
-paired with a tag, which is the form a disintegration against a directing measure consumes. -/
+This is {name}`map_prefixProj_infinitePi_const` for an arbitrary injective block rather than a
+prefix, paired with a tag, which is the form a disintegration against a directing measure consumes.
+-/
 theorem map_infinitePi_pair_block {T α ι' : Type*} [MeasurableSpace T] [MeasurableSpace α] (t : T)
     (Q : ProbabilityMeasure α) {k : ι → ι'} (hk : Function.Injective k) :
     (Measure.infinitePi fun _ : ι' ↦ (Q : Measure α)).map
@@ -300,9 +342,9 @@ theorem map_infinitePi_pair_block {T α ι' : Type*} [MeasurableSpace T] [Measur
     _ = (Measure.dirac t).prod (ProbabilityMeasure.pi fun _ : ι ↦ Q).toMeasure := by
         rw [ProbabilityMeasure.toMeasure_pi, Measure.dirac_prod]
 
-/-- **Reindexing and transforming the coordinates of an i.i.d. power.** Reading the coordinates of
-`Q^{⊗ι}` along an injective `k : κ → ι` and applying a measurable `h` to each of them gives the
-power `(Q.map h)^{⊗κ}`. -/
+/-- *Reindexing and transforming the coordinates of an i.i.d. power.* Reading the coordinates of
+$`Q^{\otimes\iota}` along an injective $`k : \kappa \to \iota` and applying a measurable {lean}`h`
+to each of them gives the power $`(\operatorname{map}(Q, h))^{\otimes\kappa}`. -/
 theorem map_infinitePi_comp_injective {ι κ α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (Q : ProbabilityMeasure α) {k : κ → ι} (hk : Function.Injective k) {h : α → β}
     (hh : Measurable h) :
@@ -316,9 +358,10 @@ theorem map_infinitePi_comp_injective {ι κ α β : Type*} [MeasurableSpace α]
   rw [Measure.map_infinitePi_infinitePi_of_inj hk, Measure.infinitePi_map_pi _ fun _ ↦ hh,
     ProbabilityMeasure.toMeasure_map]
 
-/-- **Bind-evaluation.** Evaluating the mixture
-`μ.bind fun ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure` on a measurable set `s` gives
-`∫⁻ ω, … s ∂μ`, requiring only a.e.-measurability of each coordinate kernel `ν i`. -/
+/-- *Bind-evaluation.* Evaluating the mixture
+{lean}`μ.bind fun ω ↦ (ProbabilityMeasure.pi fun i ↦ ν i ω).toMeasure` on a measurable set {lean}`s`
+gives $`\int^{-} \ldots(s) \, d\mu(\omega)`, requiring only a.e.-measurability of each coordinate
+kernel $`\nu i`. -/
 theorem bind_probabilityMeasure_pi_apply
     (ν : ∀ i, Ω → ProbabilityMeasure (α i)) (hν : ∀ i, AEMeasurable (ν i) μ)
     {s : Set (∀ i, α i)} (hs : MeasurableSet s) :
@@ -329,8 +372,8 @@ theorem bind_probabilityMeasure_pi_apply
 -- Not `@[simp]`: `simp` unfolds `(ProbabilityMeasure.pi …).toMeasure` via `toMeasure_pi`, so the
 -- `.toMeasure`-shaped (`MixedIIDWith`-shaped) LHS here is not simp-normal and a `@[simp]`
 -- tag never fires; this is an explicit `rw` lemma in the shape later de Finetti code rewrites with.
-/-- **Bind-evaluation on a rectangle.** On a rectangle `Set.univ.pi B`, the mixture equals
-`∫⁻ ω, ∏ i, (ν i ω) (B i) ∂μ`. -/
+/-- *Bind-evaluation on a rectangle.* On a rectangle {lean}`Set.univ.pi B`, the mixture equals
+{lean}`∫⁻ ω, ∏ i, (ν i ω) (B i) ∂μ`. -/
 theorem bind_probabilityMeasure_pi_pi
     (ν : ∀ i, Ω → ProbabilityMeasure (α i)) (hν : ∀ i, AEMeasurable (ν i) μ)
     (B : ∀ i, Set (α i)) (hB : ∀ i, MeasurableSet (B i)) :
@@ -339,8 +382,8 @@ theorem bind_probabilityMeasure_pi_pi
   rw [bind_probabilityMeasure_pi_apply ν hν (MeasurableSet.univ_pi hB)]
   simp_rw [ProbabilityMeasure.toMeasure_pi, Measure.pi_pi]
 
-/-- Constant-coordinate specialization of `bind_probabilityMeasure_pi_apply`, over a finite index
-type `ι`. -/
+/-- Constant-coordinate specialization of {name}`bind_probabilityMeasure_pi_apply`, over a finite
+index type {lean}`ι`. -/
 theorem bind_probabilityMeasure_pi_const_apply {α : Type*} [MeasurableSpace α]
     (ν : Ω → ProbabilityMeasure α) (hν : AEMeasurable ν μ)
     {s : Set (ι → α)} (hs : MeasurableSet s) :
@@ -348,8 +391,8 @@ theorem bind_probabilityMeasure_pi_const_apply {α : Type*} [MeasurableSpace α]
       = ∫⁻ ω, (ProbabilityMeasure.pi fun _ : ι ↦ ν ω).toMeasure s ∂μ :=
   bind_probabilityMeasure_pi_apply (fun _ ↦ ν) (fun _ ↦ hν) hs
 
-/-- Constant-coordinate specialization of `bind_probabilityMeasure_pi_pi`, over a finite index type
-`ι`: the finite-block mixture identity the de Finetti common ending consumes. -/
+/-- Constant-coordinate specialization of {name}`bind_probabilityMeasure_pi_pi`, over a finite index
+type {lean}`ι`: the finite-block mixture identity the de Finetti common ending consumes. -/
 theorem bind_probabilityMeasure_pi_const_pi {α : Type*} [MeasurableSpace α]
     (ν : Ω → ProbabilityMeasure α) (hν : AEMeasurable ν μ)
     (B : ι → Set α) (hB : ∀ i, MeasurableSet (B i)) :
@@ -357,9 +400,9 @@ theorem bind_probabilityMeasure_pi_const_pi {α : Type*} [MeasurableSpace α]
       = ∫⁻ ω, ∏ i, (ν ω : Measure α) (B i) ∂μ :=
   bind_probabilityMeasure_pi_pi (fun _ ↦ ν) (fun _ ↦ hν) B hB
 
-/-- The mixture's finite-dimensional rectangle probabilities are the mixed moments of the
-evaluation maps: pushing `π.bind (P ↦ P^{⊗ℕ})` to its first `n` coordinates and evaluating on a
-rectangle `∏ i, B i` gives `∫⁻ P, ∏ i, P (B i) ∂π`. -/
+/-- The mixture's finite-dimensional rectangle probabilities are the mixed moments of the evaluation
+maps: pushing $`\operatorname{bind}(\pi, P \mapsto P^{\otimes\mathbb{N}})` to its first {lean}`n`
+coordinates and evaluating on a rectangle $`\prod_i B(i)` gives {lean}`∫⁻ P, ∏ i, P (B i) ∂π`. -/
 theorem map_prefixProj_bind_infinitePi_pi {α : Type*} [MeasurableSpace α]
     (π : Measure (ProbabilityMeasure α)) {n : ℕ} (B : Fin n → Set α)
     (hB : ∀ i, MeasurableSet (B i)) :

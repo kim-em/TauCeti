@@ -17,68 +17,76 @@ import Mathlib.MeasureTheory.Measure.TightNormed
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence and the resolvent transform
 
-Probability measures `μᵢ` on `ℝ` converge weakly to a probability measure `μ` if and only if
-their resolvent transforms `m_{μᵢ}(z) = ∫ (x - z)⁻¹ dμᵢ(x)` converge to `m_μ(z)` at every point
-`z` of the upper half-plane. This is the analytic route to the global laws of random matrix
-theory: the resolvent transform of an empirical spectral measure is a normalized trace of a
-resolvent matrix, and the limit is identified by an equation that the limiting transform solves.
+Probability measures $`\mu_i` on $`\mathbb{R}` converge weakly to a probability measure $`\mu` if
+and only if their resolvent transforms $`m_{\mu_i}(z) = \int (x - z)^{-1} \, d\mu_i(x)` converge to
+$`m_{\mu}(z)` at every point $`z` of the upper half-plane. This is the analytic route to the global
+laws of random matrix theory: the resolvent transform of an empirical spectral measure is a
+normalized trace of a resolvent matrix, and the limit is identified by an equation that the limiting
+transform solves.
 
-One direction is immediate, since off the real axis the kernel `x ↦ (x - z)⁻¹` is bounded and
-continuous. For the converse, the transform on the imaginary axis controls the tails,
+One direction is immediate, since off the real axis the kernel $`x \mapsto (x - z)^{-1}` is bounded
+and continuous. For the converse, the transform on the imaginary axis controls the tails,
 
-`μ {x | y ≤ |x|} ≤ 2 (μ(ℝ) - y Im m_μ(iy))` for `y > 0`,
+$`\mu\{x \mid y \le |x|\} \le 2 (\mu(\mathbb{R}) - y \operatorname{Im} m_{\mu}(iy))` for $`y > 0`,
 
-and the right-hand side tends to `0` as `y → ∞` (`tendsto_mul_I_mul_resolventTransform`). So
-pointwise convergence of the transforms on the imaginary axis to a function `g` with
-`iy g(iy) → -1` makes a sequence tight. By Prokhorov's theorem every cluster point of the
+and the right-hand side tends to $`0` as $`y \to \infty`
+({name (full := MeasureTheory.tendsto_mul_I_mul_resolventTransform)}`tendsto_mul_I_mul_resolventTransform`).
+So pointwise convergence of the transforms on the imaginary axis to a function $`g` with
+$`iy g(iy) \to -1` makes a sequence tight. By Prokhorov's theorem every cluster point of the
 sequence is a probability measure, whose transform is the limit of the transforms; Stieltjes
-inversion (`Measure.ext_of_resolventTransform`) then identifies it with `μ`.
+inversion
+({name (full := MeasureTheory.Measure.ext_of_resolventTransform)}`Measure.ext_of_resolventTransform`)
+then identifies it with $`\mu`.
 
 For a tight family along a nontrivial filter, convergence of the transforms on a set with an
 accumulation point in the upper half-plane gives a unique weak limit by the analytic identity
 theorem.
 
 The transforms of probability measures are uniformly Lipschitz on each half-plane
-`|Im z| ≥ c > 0`, so convergence on a set `D` to a function continuous within `D` extends to every
-nonreal point of the closure of `D`. Convergence on any subset `D` whose closure contains the
-upper half-plane already suffices; `D` can be taken countable. Through this countable determining
-set, convergence of the transforms almost surely at each fixed point gives almost sure weak
-convergence of random probability measures, the form in which the almost sure semicircle and
-Marchenko–Pastur laws are proved.
+$`|\operatorname{Im} z| \ge c > 0`, so convergence on a set $`D` to a function continuous within
+$`D` extends to every nonreal point of the closure of $`D`. Convergence on any subset $`D` whose
+closure contains the upper half-plane already suffices; $`D` can be taken countable. Through this
+countable determining set, convergence of the transforms almost surely at each fixed point gives
+almost sure weak convergence of random probability measures, the form in which the almost sure
+semicircle and Marchenko–Pastur laws are proved.
 
 ## Main results
 
-* `MeasureTheory.measureReal_le_abs_le_two_mul_sub_mul_im_resolventTransform`: the tail bound.
-* `MeasureTheory.isTightMeasureSet_range_of_tendsto_resolventTransform`: tightness from
+* {forward}`MeasureTheory.measureReal_le_abs_le_two_mul_sub_mul_im_resolventTransform`: the tail
+  bound.
+* {forward}`MeasureTheory.isTightMeasureSet_range_of_tendsto_resolventTransform`: tightness from
   convergence of the transforms on the imaginary axis.
-* `ProbabilityMeasure.existsUnique_tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform`:
-  existence and uniqueness of a weak limit for a tight family from transform convergence on a
-  set with an upper-half-plane accumulation point.
-* `MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_resolventTransform`: weak convergence is
-  convergence of the transforms on the upper half-plane.
-* `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_resolventTransform_of_subset_closure`:
+* {forward (full := MeasureTheory.ProbabilityMeasure.existsUnique_tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform)}`ProbabilityMeasure.existsUnique_tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform`:
+  existence and uniqueness of a weak limit for a tight family from transform convergence on a set
+  with an upper-half-plane accumulation point.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_resolventTransform`: weak
+  convergence is convergence of the transforms on the upper half-plane.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_resolventTransform_of_subset_closure`:
   convergence on a set whose closure contains the upper half-plane suffices.
-* `MeasureTheory.ProbabilityMeasure.isEmbedding_resolventTransform`: transforms on any set of
-  nonreal points whose closure contains the upper half-plane induce the weak topology.
-* `MeasureTheory.ProbabilityMeasure.ae_tendsto_of_ae_tendsto_resolventTransform`: the almost
-  sure version for random probability measures.
+* {forward}`MeasureTheory.ProbabilityMeasure.isEmbedding_resolventTransform`: transforms on any set
+  of nonreal points whose closure contains the upper half-plane induce the weak topology.
+* {forward}`MeasureTheory.ProbabilityMeasure.ae_tendsto_of_ae_tendsto_resolventTransform`: the
+  almost sure version for random probability measures.
 
 ## Implementation notes
 
 The identification of cluster points follows the ultrafilter argument of Mathlib's
-`MeasureTheory.ProbabilityMeasure.tendsto_of_tight_of_separatesPoints`, with Stieltjes inversion
-in place of a separating algebra of test functions. To infer tightness from transform convergence,
-the criteria for countably generated filters reduce to sequences.
+{name (scope := "Mathlib.MeasureTheory.Measure.LevyConvergence")}`MeasureTheory.ProbabilityMeasure.tendsto_of_tight_of_separatesPoints`,
+with Stieltjes inversion in place of a separating algebra of test functions. To infer tightness from
+transform convergence, the criteria for countably generated filters reduce to sequences.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Theorem 2.4.4.
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §2.4.3.
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §2.4.3.
 -/
 
 public section
@@ -90,8 +98,8 @@ namespace MeasureTheory
 
 variable {ι : Type*} {l : Filter ι}
 
-/-- **Tail bound from the resolvent transform.** For a finite measure `ν` on `ℝ` and `y ≥ 0`,
-`ν {x | y ≤ |x|} ≤ 2 (ν(ℝ) - y Im m_ν(iy))`. -/
+/-- *Tail bound from the resolvent transform.* For a finite measure {lean}`ν` on $`\mathbb{R}` and
+$`y \ge 0`, $`\nu\{x \mid y \le |x|\} \le 2 (\nu(\mathbb{R}) - y \operatorname{Im} m_{\nu}(iy))`. -/
 theorem measureReal_le_abs_le_two_mul_sub_mul_im_resolventTransform {ν : Measure ℝ}
     [IsFiniteMeasure ν] {y : ℝ} (hy : 0 ≤ y) :
     ν.real {x | y ≤ |x|} ≤ 2 * (ν.real univ - y * (resolventTransform ν (y * I)).im) := by
@@ -114,9 +122,9 @@ theorem measureReal_le_abs_le_two_mul_sub_mul_im_resolventTransform {ν : Measur
   rw [integral_sq_div_sq_add_sq_eq_sub_mul_im_resolventTransform hy.ne'] at hmarkov
   linarith [measureReal_mono hsub (μ := ν)]
 
-/-- **Tightness from resolvent transforms.** If the resolvent transforms of a sequence of
-probability measures on `ℝ` converge on the positive imaginary axis to a function `g` with
-`iy g(iy) → -1` as `y → ∞`, then the sequence is tight. -/
+/-- *Tightness from resolvent transforms.* If the resolvent transforms of a sequence of probability
+measures on $`\mathbb{R}` converge on the positive imaginary axis to a function {lean}`g` with
+$`iy g(iy) \to -1` as $`y \to \infty`, then the sequence is tight. -/
 theorem isTightMeasureSet_range_of_tendsto_resolventTransform {μ : ℕ → Measure ℝ}
     [∀ n, IsProbabilityMeasure (μ n)] {g : ℂ → ℂ}
     (hg : Tendsto (fun y : ℝ ↦ y * I * g (y * I)) atTop (𝓝 (-1)))
@@ -150,10 +158,10 @@ theorem isTightMeasureSet_range_of_tendsto_resolventTransform {μ : ℕ → Meas
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hR
     (Eventually.of_forall fun _ ↦ zero_le) ((eventually_gt_atTop 0).mono hbound)
 
-/-- If the resolvent transforms of probability measures `μᵢ` converge to a function `f` on a set
-`D`, then they converge to `f z` at every nonreal point `z` of the closure of `D` at which `f` is
-continuous within `D`. The transforms are uniformly Lipschitz on each half-plane
-`|Im z| ≥ c > 0`. -/
+/-- If the resolvent transforms of probability measures $`\mu_i` converge to a function {lean}`f` on
+a set {lean}`D`, then they converge to {lean}`f z` at every nonreal point {lean}`z` of the closure
+of {lean}`D` at which {lean}`f` is continuous within {lean}`D`. The transforms are uniformly
+Lipschitz on each half-plane $`|\operatorname{Im} z| \ge c > 0`. -/
 theorem tendsto_resolventTransform_of_mem_closure {μ : ι → Measure ℝ}
     [∀ i, IsProbabilityMeasure (μ i)] {f : ℂ → ℂ} {D : Set ℂ}
     (h : ∀ w ∈ D, Tendsto (fun i ↦ resolventTransform (μ i) w) l (𝓝 (f w)))
@@ -174,10 +182,10 @@ theorem tendsto_resolventTransform_of_mem_closure {μ : ι → Measure ℝ}
       simpa [dist_eq_norm] using norm_resolventTransform_sub_le (μ := (ρ : Measure ℝ)) hz hw
   exact (hF.comp fun i ↦ ⟨μ i, inferInstance⟩).tendsto_of_mem_closure hf h hzD
 
-/-- If the resolvent transforms of probability measures `μᵢ` converge to those of a probability
-measure `ν` on a set `D` whose closure contains the upper half-plane, then they converge at every
-point of the upper half-plane. The transforms are uniformly Lipschitz on each half-plane
-`Im z ≥ c > 0`. -/
+/-- If the resolvent transforms of probability measures $`\mu_i` converge to those of a probability
+measure {lean}`ν` on a set {lean}`D` whose closure contains the upper half-plane, then they converge
+at every point of the upper half-plane. The transforms are uniformly Lipschitz on each half-plane
+$`\operatorname{Im} z \ge c > 0`. -/
 theorem tendsto_resolventTransform_of_subset_closure {μ : ι → Measure ℝ}
     [∀ i, IsProbabilityMeasure (μ i)] {ν : Measure ℝ} [IsProbabilityMeasure ν] {D : Set ℂ}
     (hD : {z : ℂ | 0 < z.im} ⊆ closure D)
@@ -189,7 +197,7 @@ theorem tendsto_resolventTransform_of_subset_closure {μ : ι → Measure ℝ}
 
 namespace ProbabilityMeasure
 
-/-- Weak convergence of probability measures on `ℝ` gives convergence of their resolvent
+/-- Weak convergence of probability measures on $`\mathbb{R}` gives convergence of their resolvent
 transforms at every point off the real axis. -/
 theorem tendsto_resolventTransform_of_tendsto {μs : ι → ProbabilityMeasure ℝ}
     {μ : ProbabilityMeasure ℝ} (h : Tendsto μs l (𝓝 μ)) {z : ℂ} (hz : z.im ≠ 0) :
@@ -200,9 +208,9 @@ theorem tendsto_resolventTransform_of_tendsto {μs : ι → ProbabilityMeasure �
     h (BoundedContinuousFunction.ofNormedAddCommGroup _ (Complex.continuous_resolvent_real hz) _
       (Complex.norm_resolvent_real_le z · hz))
 
-/-- If the resolvent transforms of a tight family of probability measures on `ℝ` converge on
-a set with an accumulation point in the upper half-plane, the family has a unique weak limit.
-The limiting transform values need only be specified on that set. -/
+/-- If the resolvent transforms of a tight family of probability measures on $`\mathbb{R}` converge
+on a set with an accumulation point in the upper half-plane, the family has a unique weak limit. The
+limiting transform values need only be specified on that set. -/
 theorem existsUnique_tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform [l.NeBot]
     {μs : ι → ProbabilityMeasure ℝ} {D : Set ℂ} {z₀ : ℂ} {f : ℂ → ℂ}
     (h_tight : IsTightMeasureSet {(μs i : Measure ℝ) | i})
@@ -229,8 +237,9 @@ theorem existsUnique_tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform 
       fun _ ⟨hz, hzim⟩ ↦ (hagrees hν hz hzim).trans (hagrees hμ hz hzim).symm
   exact ⟨μ, htend, fun _ hν ↦ tendsto_nhds_unique hν htend⟩
 
-/-- A tight family of probability measures on `ℝ` whose resolvent transforms converge on the
-upper half-plane to the transform of a probability measure `μ` converges weakly to `μ`. -/
+/-- A tight family of probability measures on $`\mathbb{R}` whose resolvent transforms converge on
+the upper half-plane to the transform of a probability measure {lean}`μ` converges weakly to
+{lean}`μ`. -/
 theorem tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform
     {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
     (h_tight : IsTightMeasureSet {(μs i : Measure ℝ) | i})
@@ -249,10 +258,10 @@ theorem tendsto_of_isTightMeasureSet_of_tendsto_resolventTransform
     tendsto_nhds_unique (tendsto_resolventTransform_of_tendsto hν hz.ne') (h z hz)
   exact hν
 
-/-- **Weak convergence from resolvent transforms on a determining set.** Along a countably
-generated filter, if the resolvent transforms of probability measures `μᵢ` on `ℝ` converge to
-that of a probability measure `μ` on a set `D` whose closure contains the upper half-plane, then
-`μᵢ → μ` weakly. -/
+/-- *Weak convergence from resolvent transforms on a determining set.* Along a countably generated
+filter, if the resolvent transforms of probability measures $`\mu_i` on $`\mathbb{R}` converge to
+that of a probability measure {lean}`μ` on a set {lean}`D` whose closure contains the upper
+half-plane, then $`\mu_i \to \mu` weakly. -/
 theorem tendsto_of_tendsto_resolventTransform_of_subset_closure [l.IsCountablyGenerated]
     {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ} {D : Set ℂ}
     (hD : {z : ℂ | 0 < z.im} ⊆ closure D)
@@ -267,9 +276,9 @@ theorem tendsto_of_tendsto_resolventTransform_of_subset_closure [l.IsCountablyGe
     fun y hy ↦ (h' _ (by simpa using hy)).comp hx
   simpa using tendsto_mul_I_mul_resolventTransform (μ := (μ : Measure ℝ))
 
-/-- **Weak convergence and resolvent transforms.** Along a countably generated filter,
-probability measures on `ℝ` converge weakly if and only if their resolvent transforms converge
-at every point of the upper half-plane to the transform of the limit. -/
+/-- *Weak convergence and resolvent transforms.* Along a countably generated filter, probability
+measures on $`\mathbb{R}` converge weakly if and only if their resolvent transforms converge at
+every point of the upper half-plane to the transform of the limit. -/
 theorem tendsto_iff_tendsto_resolventTransform [l.IsCountablyGenerated]
     {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ} :
     Tendsto μs l (𝓝 μ) ↔ ∀ z : ℂ, 0 < z.im →
@@ -280,10 +289,10 @@ theorem tendsto_iff_tendsto_resolventTransform [l.IsCountablyGenerated]
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- **Almost sure weak convergence on a countable determining set.** Along a countably generated
-filter, if for each `z` in a countable set `D` whose closure contains the upper half-plane the
-resolvent transforms of random probability measures `μᵢ ω` converge almost surely to that of a
-probability measure `μ`, then almost surely `μᵢ ω → μ` weakly. -/
+/-- *Almost sure weak convergence on a countable determining set.* Along a countably generated
+filter, if for each $`z` in a countable set {lean}`D` whose closure contains the upper half-plane
+the resolvent transforms of random probability measures $`\mu_i \omega` converge almost surely to
+that of a probability measure {lean}`μ`, then almost surely $`\mu_i \omega \to \mu` weakly. -/
 theorem ae_tendsto_of_ae_tendsto_resolventTransform_of_subset_closure [l.IsCountablyGenerated]
     {μs : ι → Ω → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ} {D : Set ℂ}
     (hDc : D.Countable) (hD : {z : ℂ | 0 < z.im} ⊆ closure D)
@@ -293,10 +302,10 @@ theorem ae_tendsto_of_ae_tendsto_resolventTransform_of_subset_closure [l.IsCount
   filter_upwards [(ae_ball_iff hDc).2 h] with ω hω
   exact tendsto_of_tendsto_resolventTransform_of_subset_closure hD hω
 
-/-- **Almost sure weak convergence from resolvent transforms.** Along a countably generated
-filter, if for each `z` in the upper half-plane the resolvent transforms of random probability
-measures `μᵢ ω` converge almost surely to that of a probability measure `μ`, then almost surely
-`μᵢ ω → μ` weakly. The exceptional null set may depend on `z`. -/
+/-- *Almost sure weak convergence from resolvent transforms.* Along a countably generated filter, if
+for each $`z` in the upper half-plane the resolvent transforms of random probability measures
+$`\mu_i \omega` converge almost surely to that of a probability measure {lean}`μ`, then almost
+surely $`\mu_i \omega \to \mu` weakly. The exceptional null set may depend on $`z`. -/
 theorem ae_tendsto_of_ae_tendsto_resolventTransform [l.IsCountablyGenerated]
     {μs : ι → Ω → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
     (h : ∀ z : ℂ, 0 < z.im → ∀ᵐ ω ∂P, Tendsto (fun i ↦ resolventTransform (μs i ω : Measure ℝ) z)

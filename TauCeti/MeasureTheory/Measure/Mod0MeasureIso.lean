@@ -9,37 +9,47 @@ public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Module
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure-preserving isomorphisms modulo null sets
 
-`Mod0MeasureIso` bundles two measurable maps between measured spaces which push the two measures
-forward onto one another and which are mutually inverse outside a null set. It is the
-modulo-null-set counterpart of `MeasurePreserving`, for the situation in which two spaces carry
-the same law only up to null sets, as happens when standard transport constructions are composed.
+{forward (full := TauCeti.Mod0MeasureIso)}`Mod0MeasureIso` bundles two measurable maps between
+measured spaces which push the two measures forward onto one another and which are mutually inverse
+outside a null set. It is the modulo-null-set counterpart of
+{name (full := MeasureTheory.MeasurePreserving)}`MeasurePreserving`, for the situation in which two
+spaces carry the same law only up to null sets, as happens when standard transport constructions are
+composed.
 
 The packaging is adapted from Cameron Freer's independent implementation in
-`Graphon/MeasureIso.lean` at commit `9f7be59fa754d260a544b4cfd83d6a5b94f7552e`:
-<https://github.com/cameronfreer/graphon/commit/9f7be59fa754d260a544b4cfd83d6a5b94f7552e>.
-The original work is copyright Cameron Freer and licensed under Apache 2.0.
+[Graphon/MeasureIso.lean][MeasureIso] at commit
+[9f7be59fa754d260a544b4cfd83d6a5b94f7552e][graphon-9f7be59]:
+{url}`https://github.com/cameronfreer/graphon/commit/9f7be59fa754d260a544b4cfd83d6a5b94f7552e`. The
+original work is copyright Cameron Freer and licensed under Apache 2.0.
 
 ## Main results
 
-* `TauCeti.Mod0MeasureIso` is the structure; `TauCeti.Mod0MeasureIso.measurePreserving` and
-  `TauCeti.Mod0MeasureIso.measurePreserving_invFun` read off the two measure-preserving maps,
-  `TauCeti.Mod0MeasureIso.ofMeasurePreserving` builds an isomorphism from two measure-preserving
-  maps that are inverse almost everywhere,
-  `TauCeti.Mod0MeasureIso.symm` inverts an isomorphism, and `TauCeti.Mod0MeasureIso.trans`
-  composes two of them;
-* `MeasurableEmbedding.mod0MeasureIso` makes a measurable embedding of a nonempty space that
-  pushes `μ` forward to `ν` into a mod-zero isomorphism, with `MeasurableEmbedding.invFun` as
-  the backward map;
-* `TauCeti.Mod0MeasureIso.exists_measurePreserving_unitInterval` turns a mod-zero isomorphism
-  into `ℝ` carrying the unit interval measure into measure-preserving maps in both directions
-  between that space and the unit interval.
+* {forward}`TauCeti.Mod0MeasureIso` is the structure;
+  {forward}`TauCeti.Mod0MeasureIso.measurePreserving` and
+  {forward}`TauCeti.Mod0MeasureIso.measurePreserving_invFun` read off the two measure-preserving
+  maps, {forward}`TauCeti.Mod0MeasureIso.ofMeasurePreserving` builds an isomorphism from two
+  measure-preserving maps that are inverse almost everywhere, {forward}`TauCeti.Mod0MeasureIso.symm`
+  inverts an isomorphism, and {forward}`TauCeti.Mod0MeasureIso.trans` composes two of them;
+* {forward}`MeasurableEmbedding.mod0MeasureIso` makes a measurable embedding of a nonempty space
+  that pushes $`\mu` forward to $`\nu` into a mod-zero isomorphism, with
+  {name}`MeasurableEmbedding.invFun` as the backward map;
+* {forward}`TauCeti.Mod0MeasureIso.exists_measurePreserving_unitInterval` turns a mod-zero
+  isomorphism into $`\mathbb{R}` carrying the unit interval measure into measure-preserving maps in
+  both directions between that space and the unit interval.
 
-The instance built from the cumulative distribution function and the quantile of an atomless
-real law is `MeasureTheory.Measure.realMod0MeasureIso`, in `TauCeti.Probability.Quantile`.
+The instance built from the cumulative distribution function and the quantile of an atomless real
+law is {name (scope := "TauCeti.Probability.Quantile")}`MeasureTheory.Measure.realMod0MeasureIso`,
+in {module -checked}`TauCeti.Probability.Quantile`.
+
+[MeasureIso]: https://github.com/cameronfreer/graphon/blob/9f7be59fa754d260a544b4cfd83d6a5b94f7552e/Graphon/MeasureIso.lean
+[graphon-9f7be59]: https://github.com/cameronfreer/graphon/tree/9f7be59fa754d260a544b4cfd83d6a5b94f7552e
 -/
 
 public section
@@ -51,14 +61,14 @@ open scoped ENNReal unitInterval
 
 namespace TauCeti
 
-/-- Two measurable maps that push `μ` and `ν` forward onto one another and that are mutually
-inverse outside a null set: a measure-preserving isomorphism of the two measured spaces modulo
-null sets. -/
+/-- Two measurable maps that push {lean}`μ` and {lean}`ν` forward onto one another and that are
+mutually inverse outside a null set: a measure-preserving isomorphism of the two measured spaces
+modulo null sets. -/
 structure Mod0MeasureIso (α β : Type*) [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) where
-  /-- The forward map, which pushes `μ` forward to `ν`. -/
+  /-- The forward map, which pushes {lean}`μ` forward to {lean}`ν`. -/
   toFun : α → β
-  /-- The backward map, which pushes `ν` forward to `μ`. -/
+  /-- The backward map, which pushes {lean}`ν` forward to {lean}`μ`. -/
   invFun : β → α
   measurable_toFun : Measurable toFun
   measurable_invFun : Measurable invFun
@@ -80,8 +90,8 @@ theorem Mod0MeasureIso.measurePreserving_invFun (e : Mod0MeasureIso α β μ ν)
     MeasurePreserving e.invFun ν μ :=
   ⟨e.measurable_invFun, e.map_invFun⟩
 
-/-- Measure-preserving maps `f : α → β` and `g : β → α` that are mutually inverse almost
-everywhere form a mod-zero isomorphism. -/
+/-- Measure-preserving maps $`f : \alpha \to \beta` and $`g : \beta \to \alpha` that are mutually
+inverse almost everywhere form a mod-zero isomorphism. -/
 def Mod0MeasureIso.ofMeasurePreserving {f : α → β} {g : β → α} (hf : MeasurePreserving f μ ν)
     (hg : MeasurePreserving g ν μ) (hl : g ∘ f =ᵐ[μ] id) (hr : f ∘ g =ᵐ[ν] id) :
     Mod0MeasureIso α β μ ν :=
@@ -167,9 +177,9 @@ theorem Mod0MeasureIso.trans_invFun (e : Mod0MeasureIso α β μ ν) (f : Mod0Me
     (e.trans f).invFun = e.invFun ∘ f.invFun :=
   (rfl)
 
-/-- A measurable embedding of a nonempty space that pushes `μ` forward to `ν` is a mod-zero
-isomorphism, with `MeasurableEmbedding.invFun` as the backward map: the two maps are mutually
-inverse on the range of the embedding, which carries all of `ν`. -/
+/-- A measurable embedding of a nonempty space that pushes {lean}`μ` forward to {lean}`ν` is a
+mod-zero isomorphism, with {name}`MeasurableEmbedding.invFun` as the backward map: the two maps are
+mutually inverse on the range of the embedding, which carries all of {lean}`ν`. -/
 def _root_.MeasurableEmbedding.mod0MeasureIso [Nonempty α] {f : α → β}
     (hf : MeasurableEmbedding f) (hμ : μ.map f = ν) : Mod0MeasureIso α β μ ν where
   toFun := f
@@ -198,9 +208,9 @@ theorem _root_.MeasurableEmbedding.mod0MeasureIso_invFun [Nonempty α] {f : α �
     (hf.mod0MeasureIso hμ).invFun = hf.invFun :=
   (rfl)
 
-/-- A mod-zero isomorphism into `ℝ` carrying the unit interval measure gives measure-preserving
-maps in both directions between the space and the unit interval which are mutually inverse
-almost everywhere. -/
+/-- A mod-zero isomorphism into $`\mathbb{R}` carrying the unit interval measure gives
+measure-preserving maps in both directions between the space and the unit interval which are
+mutually inverse almost everywhere. -/
 theorem Mod0MeasureIso.exists_measurePreserving_unitInterval
     (e : Mod0MeasureIso α ℝ μ (volume.restrict (Set.Icc (0 : ℝ) 1))) :
     ∃ (f : α → I) (g : I → α),

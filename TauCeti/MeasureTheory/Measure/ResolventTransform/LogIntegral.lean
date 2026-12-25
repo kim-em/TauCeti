@@ -11,10 +11,12 @@ import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Kernel
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
+set_option doc.verso true
+
 /-!
 # Logarithmic integrals on the imaginary axis
 
-For a finite real measure with integrable `log (x² + 1)`, the derivative of the regularized
+For a finite real measure with integrable $`\log (x^2 + 1)`, the derivative of the regularized
 logarithmic integral at a nonzero height is the imaginary part of the resolvent transform.
 The regularized integral converges to the logarithmic integral as the height decreases to zero
 when the imaginary part of the transform is bounded above near zero.

@@ -8,44 +8,50 @@ module
 public import TauCeti.MeasureTheory.Measure.LevyProkhorovMetric
 import TauCeti.MeasureTheory.MeasurableSpace.Metric
 import TauCeti.MeasureTheory.Function.MeasurableSelection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discretization of measures on finite nets
 
-A finite `ε`-net of an extended pseudometric space gives measurable approximations of measures
-on that space. If the open sets are measurable, one measurable map into the net displaces each point
-by at most `ε` and works for all measures. A probability measure also has such an approximation on
-the subtype of net points without any measurability assumption on open sets.
+A finite $`\varepsilon`-net of an extended pseudometric space gives measurable approximations of
+measures on that space. If the open sets are measurable, one measurable map into the net displaces
+each point by at most $`\varepsilon` and works for all measures. A probability measure also has such
+an approximation on the subtype of net points without any measurability assumption on open sets.
 
 ## Main results
 
-* `TauCeti.exists_measurable_edist_le_and_levyProkhorovEDist_map_le`: a finite-net projection
-  with displacement and Lévy–Prokhorov edistance at most `ε`.
-* `MeasureTheory.Measure.exists_probabilityMeasure_levyProkhorovEDist_map_le`: a probability
-  measure on the net whose pushforward has Lévy–Prokhorov edistance at most `ε` from the original
-  measure, with no measurability assumption on open sets.
+* {forward}`TauCeti.exists_measurable_edist_le_and_levyProkhorovEDist_map_le`: a finite-net
+  projection with displacement and Lévy–Prokhorov edistance at most $`\varepsilon`.
+* {forward}`MeasureTheory.Measure.exists_probabilityMeasure_levyProkhorovEDist_map_le`: a
+  probability measure on the net whose pushforward has Lévy–Prokhorov edistance at most
+  $`\varepsilon` from the original measure, with no measurability assumption on open sets.
 
 ## Implementation notes
 
 The first construction uses a nearest-point map, obtained from
-`TauCeti.exists_measurable_edist_eq_infEDist`, which is built on Mathlib's
-`MeasureTheory.SimpleFunc.nearestPt`. The probability construction uses measurable hulls of the
-closed `ε`-balls `Metric.closedEBall` about the net points.
+{name}`TauCeti.exists_measurable_edist_eq_infEDist`, which is built on Mathlib's
+{name}`MeasureTheory.SimpleFunc.nearestPt`. The probability construction uses measurable hulls of
+the closed $`\varepsilon`-balls {name}`Metric.closedEBall` about the net points.
 
 The second Lévy–Prokhorov inequality of the corollary adapts the complement argument of Mathlib's
-`MeasureTheory.levyProkhorovEDist_le_of_forall_le`, with measurable hulls in place of measurable
-open sets.
+{name}`MeasureTheory.levyProkhorovEDist_le_of_forall_le`, with measurable hulls in place of
+measurable open sets.
 
 ## References
 
 * R. Abraham, J.-F. Delmas, P. Hoscheit, *A note on the Gromov–Hausdorff–Prokhorov distance
   between (locally) compact metric measure spaces*, Electron. J. Probab. 18 (2013), paper no. 14,
-  arXiv:1202.5464v1, proof of Lemma 4.3, p. 8: finite nets `S_k` with
-  `d_H(X, S_k) ≤ 1/k` and measures `μ_k` on them with `d_P(μ_k, μ) ≤ 1/k`.
-* random-trees-lean v1.0.1, `BGW/MetricMeasure/GHPFiniteApproximation.lean`
-  (`exists_measurable_net_projection`, `ghpDistance_finite_projection_le`), where a measurable net
-  projection and the Lévy–Prokhorov and Hausdorff bounds of a finite net are proved for compact
-  metric spaces, with real-valued distances.
+  arXiv:1202.5464v1, proof of Lemma 4.3, p. 8: finite nets $`S_k` with
+  $`d_H(X, S_k) \le 1/k` and measures $`\mu_k` on them with $`d_P(\mu_k, \mu) \le 1/k`.
+* random-trees-lean v1.0.1, [BGW/MetricMeasure/GHPFiniteApproximation.lean][RTL-GHPFiniteApprox]
+  (the source's lemma on the existence of a measurable net projection, the source's bound on the
+  Gromov–Hausdorff–Prokhorov distance of a finite projection), where a measurable net projection
+  and the Lévy–Prokhorov and Hausdorff bounds of a finite net are proved for compact metric spaces,
+  with real-valued distances.
+
+[RTL-GHPFiniteApprox]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/MetricMeasure/GHPFiniteApproximation.lean
 -/
 
 public section
@@ -59,9 +65,9 @@ namespace TauCeti
 
 variable [OpensMeasurableSpace X]
 
-/-- For a finite `ε`-net, there is one measurable map into the net that moves each point by at
-most `ε` and pushes every measure forward to within Lévy–Prokhorov edistance `ε` of that measure.
-The net need not be assumed nonempty. -/
+/-- For a finite {lean}`ε`-net, there is one measurable map into the net that moves each point by at
+most {lean}`ε` and pushes every measure forward to within Lévy–Prokhorov edistance {lean}`ε` of that
+measure. The net need not be assumed nonempty. -/
 theorem exists_measurable_edist_le_and_levyProkhorovEDist_map_le {s : Finset X} {ε : ℝ≥0∞}
     (hε : ∀ x, ∃ y ∈ s, edist x y ≤ ε) :
     ∃ T : X → X, Measurable T ∧ (∀ x, T x ∈ s) ∧ (∀ x, edist x (T x) ≤ ε) ∧
@@ -85,9 +91,10 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- The pushforward of `μ` along a measurable selector `q` into `s`, with each `x` in the
-measurable hull of the closed `ε`-ball about `q x`, gives a measurable set `A` at most the mass of
-the open `r`-thickening of `A`, for `ε < r < ∞`. -/
+/-- The pushforward of {lean}`μ` along a measurable selector {lean}`q` into {lean}`s`, with each
+$`x` in the measurable hull of the closed {lean}`ε`-ball about $`q(x)`, gives a measurable set
+{lean}`A` at most the mass of the open {lean}`r`-thickening of {lean}`A`, for
+$`\varepsilon < r < \infty`. -/
 private theorem map_apply_le_thickening_of_net (μ : Measure X) {s : Finset X} {ε : ℝ≥0∞}
     {q : X → s} (hqm : Measurable q)
     (hq : ∀ x, x ∈ toMeasurable μ (Metric.closedEBall (q x : X) ε))
@@ -111,9 +118,9 @@ private theorem map_apply_le_thickening_of_net (μ : Measure X) {s : Finset X} {
       refine ⟨i, hi, ((Metric.mem_closedEBall).1 hx).trans_lt ?_⟩
       rwa [ENNReal.ofReal_toReal hr.ne]
 
-/-- Every probability measure has a probability measure on a finite `ε`-net whose pushforward to
-the carrier is within Lévy–Prokhorov edistance `ε` of the original measure. The net need not be
-assumed nonempty, and some of its points may receive mass `0`. -/
+/-- Every probability measure has a probability measure on a finite {lean}`ε`-net whose pushforward
+to the carrier is within Lévy–Prokhorov edistance {lean}`ε` of the original measure. The net need
+not be assumed nonempty, and some of its points may receive mass $`0`. -/
 theorem exists_probabilityMeasure_levyProkhorovEDist_map_le
     (μ : Measure X) [IsProbabilityMeasure μ] {s : Finset X} {ε : ℝ≥0∞}
     (hε : ∀ x, ∃ y ∈ s, edist x y ≤ ε) :

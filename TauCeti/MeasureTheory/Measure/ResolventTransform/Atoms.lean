@@ -12,20 +12,22 @@ import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Atoms from the resolvent transform
 
-For a finite measure on the real line, multiplying the imaginary part of its resolvent
-transform by `η` and approaching `a` vertically from above recovers the mass of `{a}`.
-This detects atoms, including atoms at endpoints when using Stieltjes inversion. The same
-rescaled transform also bounds the mass of a closed ball around `a`.
+For a finite measure on the real line, multiplying the imaginary part of its resolvent transform by
+$`\eta` and approaching $`a` vertically from above recovers the mass of
+{forward_lean}`({a} : Set ℝ)`. This detects atoms, including atoms at endpoints when using Stieltjes
+inversion. The same rescaled transform also bounds the mass of a closed ball around $`a`.
 
-We use Mathlib's `MeasureTheory.resolventTransform`, with sign `(x - z)⁻¹`, not
-`(z - x)⁻¹`. No moment assumptions are needed.
+We use Mathlib's {name}`MeasureTheory.resolventTransform`, with sign $`(x - z)^{-1}`, not
+$`(z - x)^{-1}`. No moment assumptions are needed.
 
 ## References
 
-* Anderson, Guionnet and Zeitouni, *An Introduction to Random Matrices*, §2.4.1,
+* Anderson, Guionnet and Zeitouni, _An Introduction to Random Matrices_, §2.4.1,
   for the Stieltjes transform and its inversion (Theorem 2.4.3).
 -/
 
@@ -58,7 +60,7 @@ theorem tendsto_sq_div_sq_add_sq_indicator (a x : ℝ) :
     simpa only [zero_pow (by decide : 2 ≠ 0), zero_div] using!
       (ht.pow 2).div (tendsto_const_nhds.add (ht.pow 2)) hden
 
-/-- The rescaled Poisson kernels converge pointwise to `1` as the height tends to infinity. -/
+/-- The rescaled Poisson kernels converge pointwise to $`1` as the height tends to infinity. -/
 theorem tendsto_sq_div_sq_add_sq_atTop (x : ℝ) :
     Tendsto (fun η : ℝ ↦ η ^ 2 / (x ^ 2 + η ^ 2)) atTop (𝓝 1) := by
   have hd : Tendsto (fun η : ℝ ↦ x ^ 2 + η ^ 2) atTop atTop :=
@@ -78,7 +80,7 @@ namespace MeasureTheory
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
-/-- The rescaled imaginary transform is an integral of kernels taking values in `[0,1]`. -/
+/-- The rescaled imaginary transform is an integral of kernels taking values in $`[0,1]`. -/
 theorem mul_im_resolventTransform {a η : ℝ} :
     η * (resolventTransform μ ((a : ℂ) + η * I)).im =
       ∫ x, η ^ 2 / ((x - a) ^ 2 + η ^ 2) ∂μ := by
@@ -105,8 +107,8 @@ theorem integral_sq_div_sq_add_sq_eq_sub_mul_im_resolventTransform {η : ℝ} (h
   rw [integral_congr_ae (ae_of_all μ hkernel), integral_sub (integrable_const _) hint,
     integral_const, smul_eq_mul, mul_one, him]
 
-/-- For a finite measure, the mass in a closed ball of radius `η > 0` is bounded by twice `η`
-times the imaginary transform at height `η` over the center. -/
+/-- For a finite measure, the mass in a closed ball of radius $`\eta > 0` is bounded by twice
+{lean}`η` times the imaginary transform at height {lean}`η` over the center. -/
 theorem measureReal_closedBall_le_two_mul_mul_im_resolventTransform
     (x : ℝ) {η : ℝ} (hη : 0 < η) :
     μ.real (closedBall x η) ≤ 2 * η * (resolventTransform μ (x + η * I)).im := by
@@ -129,9 +131,9 @@ theorem measureReal_closedBall_le_two_mul_mul_im_resolventTransform
   rw [← mul_im_resolventTransform] at hmarkov
   linarith [measureReal_mono (μ := μ) hsub]
 
-/-- **Atom recovery for the Stieltjes transform.** Approaching `a` vertically from the upper
-half-plane, `η Im m(a + iη)` tends to the mass of `{a}`. The mass is real-valued since `μ`
-is finite. -/
+/-- *Atom recovery for the Stieltjes transform.* Approaching {lean}`a` vertically from the upper
+half-plane, $`\eta \operatorname{Im} m(a + i\eta)` tends to the mass of
+{forward_lean}`({a} : Set ℝ)`. The mass is real-valued since {lean}`μ` is finite. -/
 theorem tendsto_mul_im_resolventTransform (a : ℝ) :
     Tendsto (fun η : ℝ => η * (resolventTransform μ ((a : ℂ) + η * I)).im)
       (𝓝[>] 0) (𝓝 (μ.real {a})) := by
@@ -153,8 +155,8 @@ theorem tendsto_mul_im_resolventTransform (a : ℝ) :
   rw [heq] at hlim
   simpa only [mul_im_resolventTransform] using hlim
 
-/-- If the imaginary transform is bounded above as the height tends to zero over `a`,
-then the finite measure has no atom at `a`. -/
+/-- If the imaginary transform is bounded above as the height tends to zero over {lean}`a`,
+then the finite measure has no atom at {lean}`a`. -/
 theorem ae_ne_of_im_resolventTransform_le {a C : ℝ}
     (h : ∀ᶠ η : ℝ in 𝓝[>] 0, (resolventTransform μ ((a : ℂ) + η * I)).im ≤ C) :
     ∀ᵐ x ∂μ, x ≠ a := by

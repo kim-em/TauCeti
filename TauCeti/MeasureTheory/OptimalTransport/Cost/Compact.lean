@@ -7,6 +7,8 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport costs on compact spaces
 

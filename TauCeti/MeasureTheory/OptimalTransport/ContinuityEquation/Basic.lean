@@ -21,80 +21,93 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.Measurable
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuity equation
 
-Let `E` be a finite-dimensional real normed space, `μ : ℝ → Measure E` a family of Borel measures
-and `v : ℝ → E → E` a Borel velocity field. The *continuity equation* on the time interval `(a, b)`
-is `∂ₜ μₜ + div (vₜ μₜ) = 0`, understood in the sense of distributions: for every smooth compactly
-supported test function `φ : ℝ × E → ℝ` whose support lies in `(a, b) × E`,
-`∫_a^b ∫_E (∂ₜ φ (t, x) + ⟨∇ₓ φ (t, x), vₜ x⟩) dμₜ(x) dt = 0`.
-In a normed space the integrand is the space-time derivative of `φ` applied to the space-time
-velocity `(1, vₜ x)`, that is `fderiv ℝ φ (t, x) (1, v t x)`; this fixes the sign convention of the
-equation together with its test-function identity. Finite dimensionality is essential: in an
-infinite-dimensional space every compactly supported continuous function vanishes, so the identity
-would be vacuous. The definition `TauCeti.IsContinuityEquation` also records the measurability of
-the time slices `t ↦ μₜ` and of `v`, and the integrability of the total mass `t ↦ μₜ E` and of
-`∫ ‖vₜ‖ dμₜ` over `(a, b)`, which make every integral in the identity absolutely convergent.
+Let $`E` be a finite-dimensional real normed space,
+$`\mu : \mathbb{R} \to \operatorname{Measure}(E)` a family of Borel measures and
+$`v : \mathbb{R} \to E \to E` a Borel velocity field. The _continuity equation_ on the time interval
+$`(a, b)` is $`\partial_t \mu_t + \operatorname{div}(v_t \mu_t) = 0`, understood in the sense of
+distributions: for every smooth compactly supported test function
+$`\varphi : \mathbb{R} \times E \to \mathbb{R}` whose support lies in $`(a, b) \times E`,
+$`\int_a^b \int_E (\partial_t \varphi(t, x) + \langle \nabla_x \varphi(t, x), v_t(x) \rangle) \, d\mu_t(x) \, dt = 0`.
+In a normed space the integrand is the space-time derivative of $`\varphi` applied to the space-time
+velocity $`(1, v_t x)`, that is $`\operatorname{fderiv}(\mathbb{R}, \varphi, (t, x), (1, v(t, x)))`;
+this fixes the sign convention of the equation together with its test-function identity. Finite
+dimensionality is essential: in an infinite-dimensional space every compactly supported continuous
+function vanishes, so the identity would be vacuous. The definition
+{forward}`TauCeti.IsContinuityEquation` also records the measurability of the time slices
+$`t \mapsto \mu_t` and of $`v`, and the integrability of the total mass $`t \mapsto \mu_t E` and of
+$`\int \|v_t\| \, d\mu_t` over $`(a, b)`, which make every integral in the identity absolutely
+convergent.
 
-The continuity equation is the Eulerian description of mass moving with velocity `v`. Its basic
-source of solutions is the Lagrangian one: if `P` is a finite measure on a parameter space `Ω` and
-`γ : Ω → ℝ → E` is a measurable family of absolutely continuous curves with
-`deriv γ_ω t = vₜ (γ_ω t)` for almost every `(ω, t)`, and with finite expected length
-`∫ ∫_a^b ‖vₜ (γ_ω t)‖ dt dP(ω) < ∞`, then the laws `μₜ = (γ · t)₊ P` of the
-positions at time `t` solve the continuity equation with velocity `v`
-(`TauCeti.isContinuityEquation_map`). For `Ω` a space of curves and `γ` the evaluation map this is
-the statement for a law on paths. A translating law, a stationary law and a Dirac mass moving along
-an absolutely continuous curve are special cases.
+The continuity equation is the Eulerian description of mass moving with velocity $`v`. Its basic
+source of solutions is the Lagrangian one: if $`P` is a finite measure on a parameter space
+$`\Omega` and $`\gamma : \Omega \to \mathbb{R} \to E` is a measurable family of absolutely
+continuous curves with $`\operatorname{deriv}(\gamma_{\omega}, t) = v_t(\gamma_{\omega}(t))` for
+almost every $`(\omega, t)`, and with finite expected length
+$`\int \int_a^b \|v_t(\gamma_{\omega}(t))\| \, dt \, dP(\omega) < \infty`, then the laws
+$`\mu_t = (\gamma \cdot t)_+ P` of the positions at time $`t` solve the continuity equation with
+velocity $`v` ({forward}`TauCeti.isContinuityEquation_map`). For $`\Omega` a space of curves and
+$`\gamma` the evaluation map this is the statement for a law on paths. A translating law, a
+stationary law and a Dirac mass moving along an absolutely continuous curve are special cases.
 
-The curves need not follow a common velocity field. If `γ_ω` has derivative `V ω t` at almost
-every time, with `V` jointly measurable and of finite expected length, then the laws `μₜ` solve the
-continuity equation with the *barycentric velocity* `v`: its value at the position `γ_ω t` is the
-conditional expectation of `V ω t` given the time `t` and the position `γ_ω t`, for the measure
-`dt ⊗ P` (`TauCeti.exists_isContinuityEquation_map`). By Jensen's inequality,
-`∫_a^b ∫ ‖vₜ‖ ^ p dμₜ dt ≤ ∫ ∫_a^b ‖V ω t‖ ^ p dt dP(ω)` for every `p ≥ 1`: the action of the
-velocity field is at most the expected action of the curves.
+The curves need not follow a common velocity field. If $`\gamma_{\omega}` has derivative
+$`V \omega t` at almost every time, with $`V` jointly measurable and of finite expected length, then
+the laws $`\mu_t` solve the continuity equation with the _barycentric velocity_ $`v`: its value at
+the position $`\gamma_{\omega} t` is the conditional expectation of $`V \omega t` given the time
+$`t` and the position $`\gamma_{\omega} t`, for the measure $`dt \otimes P`
+({forward}`TauCeti.exists_isContinuityEquation_map`). By Jensen's inequality,
+$`\int_a^b \int \|v_t\|^p \, d\mu_t \, dt \le \int \int_a^b \|V(\omega, t)\|^p \, dt \, dP(\omega)`
+for every $`p \ge 1`: the action of the velocity field is at most the expected action of the curves.
 
 ## Main definitions
 
-* `TauCeti.IsContinuityEquation μ v a b`: the family `μ` solves the continuity equation with
-  velocity `v` in the sense of distributions on the time interval `(a, b)`.
+* {forward_lean}`TauCeti.IsContinuityEquation μ v a b`: the family $`\mu` solves the continuity
+  equation with velocity $`v` in the sense of distributions on the time interval $`(a, b)`.
 
 ## Main results
 
-* `TauCeti.IsContinuityEquation.mono`: a solution on `(a, b)` is a solution on every subinterval.
-* `TauCeti.IsContinuityEquation.congr`: the velocity field matters only `μₜ`-almost everywhere, for
-  almost every time `t`.
-* `TauCeti.IsContinuityEquation.lintegral_lintegral_enorm_fderiv_lt_top`,
-  `TauCeti.IsContinuityEquation.ae_integrable_fderiv` and
-  `TauCeti.IsContinuityEquation.integrableOn_integral_fderiv`: for every `C¹` compactly supported
-  test function, the integrand of the continuity equation is absolutely integrable against `μₜ dt`,
-  integrable against `μₜ` for almost every `t`, and its spatial integral is integrable in time.
-* `TauCeti.IsContinuityEquation.integrableOn_integral_of_norm_le`: the spatial integral of a
-  bounded jointly strongly measurable function with values in a normed real vector space is
-  integrable over `(a, b)`.
-* `TauCeti.IsContinuityEquation.integrableOn_integral_fderiv_of_norm_fderiv_le`: for a real-valued
-  function with bounded derivative, the spatial integral of the integrand of the continuity
-  equation is integrable over `(a, b)`.
-* `TauCeti.isContinuityEquation_map`: the laws at time `t` of a measurable family of absolutely
-  continuous curves following `v`, with finite expected length, solve the continuity equation with
-  velocity `v`.
-* `TauCeti.exists_isContinuityEquation_map`: the laws at time `t` of a measurable family of
-  absolutely continuous curves with finite expected length solve the continuity equation with
-  their barycentric velocity, whose `p`-action is at most the expected `p`-action of the curves.
-* `TauCeti.isContinuityEquation_map_add_smul`: a law translating with constant velocity `w`
-  solves the continuity equation with velocity field `w`.
-* `TauCeti.isContinuityEquation_const`: a stationary law solves it with velocity field `0`.
-* `TauCeti.isContinuityEquation_dirac`: a Dirac mass moving along an absolutely continuous curve
-  `γ` solves it with any velocity field equal to `deriv γ` along `γ`.
+* {forward}`TauCeti.IsContinuityEquation.mono`: a solution on $`(a, b)` is a solution on every
+  subinterval.
+* {forward}`TauCeti.IsContinuityEquation.congr`: the velocity field matters only $`\mu_t`-almost
+  everywhere, for almost every time $`t`.
+* {forward}`TauCeti.IsContinuityEquation.lintegral_lintegral_enorm_fderiv_lt_top`,
+  {forward}`TauCeti.IsContinuityEquation.ae_integrable_fderiv` and
+  {forward}`TauCeti.IsContinuityEquation.integrableOn_integral_fderiv`: for every $`C^1` compactly
+  supported test function, the integrand of the continuity equation is absolutely integrable against
+  $`\mu_t dt`, integrable against $`\mu_t` for almost every $`t`, and its spatial integral is
+  integrable in time.
+* {forward}`TauCeti.IsContinuityEquation.integrableOn_integral_of_norm_le`: the spatial integral of
+  a bounded jointly strongly measurable function with values in a normed real vector space is
+  integrable over $`(a, b)`.
+* {forward}`TauCeti.IsContinuityEquation.integrableOn_integral_fderiv_of_norm_fderiv_le`: for a
+  real-valued function with bounded derivative, the spatial integral of the integrand of the
+  continuity equation is integrable over $`(a, b)`.
+* {forward}`TauCeti.isContinuityEquation_map`: the laws at time $`t` of a measurable family of
+  absolutely continuous curves following $`v`, with finite expected length, solve the continuity
+  equation with velocity $`v`.
+* {forward}`TauCeti.exists_isContinuityEquation_map`: the laws at time $`t` of a measurable family
+  of absolutely continuous curves with finite expected length solve the continuity equation with
+  their barycentric velocity, whose $`p`-action is at most the expected $`p`-action of the curves.
+* {forward}`TauCeti.isContinuityEquation_map_add_smul`: a law translating with constant velocity
+  $`w` solves the continuity equation with velocity field $`w`.
+* {forward}`TauCeti.isContinuityEquation_const`: a stationary law solves it with velocity field
+  $`0`.
+* {forward}`TauCeti.isContinuityEquation_dirac`: a Dirac mass moving along an absolutely continuous
+  curve $`\gamma` solves it with any velocity field equal to $`\operatorname{deriv}(\gamma)` along
+  $`\gamma`.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §8.1, and §8.3 for the barycentric velocity of
   a law on curves.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §4.1.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §4.1.
 -/
 
 public section
@@ -107,25 +120,30 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The family of measures `μ : ℝ → Measure E` solves the continuity equation
-`∂ₜ μₜ + div (vₜ μₜ) = 0` with velocity field `v` on the time interval `(a, b)`, in the sense of
-distributions: for every smooth compactly supported `φ : ℝ × E → ℝ` with support in `(a, b) × E`,
-`∫_a^b ∫ (∂ₜ φ (t, x) + ⟨∇ₓ φ (t, x), vₜ x⟩) dμₜ(x) dt = 0`, the integrand being written as the
-space-time derivative `fderiv ℝ φ (t, x)` applied to `(1, v t x)`. The time slices `t ↦ μₜ` and the
-velocity field are measurable, and the total mass and `∫ ‖vₜ‖ dμₜ` are integrable over `(a, b)`.
-The space `E` is finite-dimensional with its Borel σ-algebra, so that the test functions separate
-measures and every integrand in the identity is measurable. -/
+/-- The family of measures {lean}`μ : ℝ → Measure E` solves the continuity equation
+$`\partial_t \mu_t + \operatorname{div}(v_t \mu_t) = 0` with velocity field {lean}`v` on the time
+interval $`(a, b)`, in the sense of distributions: for every smooth compactly supported
+$`\varphi : \mathbb{R} \times E \to \mathbb{R}` with support in $`(a, b) \times E`,
+$`\int_a^b \int (\partial_t \varphi(t, x) + \langle \nabla_x \varphi(t, x), v_t(x) \rangle) \, d\mu_t(x) \, dt = 0`,
+the integrand being written as the space-time derivative
+$`\operatorname{fderiv}(\mathbb{R}, \varphi, (t, x))` applied to $`(1, v(t, x))`. The time slices
+$`t \mapsto \mu_t` and the velocity field are measurable, and the total mass and
+$`\int \|v_t\| \, d\mu_t` are integrable over $`(a, b)`. The space {lean}`E` is finite-dimensional
+with its Borel σ-algebra, so that the test functions separate measures and every integrand in the
+identity is measurable. -/
 structure IsContinuityEquation [FiniteDimensional ℝ E] [BorelSpace E] (μ : ℝ → Measure E)
     (v : ℝ → E → E) (a b : ℝ) : Prop where
-  /-- The time slices `t ↦ μₜ` form a measurable family of measures. -/
+  /-- The time slices $`t \mapsto \mu_t` form a measurable family of measures. -/
   measurable : Measurable μ
   /-- The velocity field is jointly measurable in time and space. -/
   measurable_velocity : Measurable (uncurry v)
-  /-- The total mass of `μₜ` is integrable over the time interval. -/
+  /-- The total mass of $`\mu_t` is integrable over the time interval. -/
   lintegral_measure_univ_lt_top : ∫⁻ t in Ioo a b, μ t univ < ∞
-  /-- The velocity field is integrable against `μₜ dt`. -/
+  /-- The velocity field is integrable against $`\mu_t dt`. -/
   lintegral_lintegral_enorm_lt_top : ∫⁻ t in Ioo a b, ∫⁻ x, ‖v t x‖ₑ ∂μ t < ∞
-  /-- The distributional identity `∫_a^b ∫ (∂ₜ φ + ⟨∇ₓ φ, vₜ⟩) dμₜ dt = 0`. -/
+  /-- The distributional identity
+  $`\int_a^b \int (\partial_t \varphi + \langle \nabla_x \varphi, v_t \rangle) \, d\mu_t \, dt = 0`.
+-/
   integral_integral_fderiv_eq_zero ⦃φ : ℝ × E → ℝ⦄ (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ univ) :
     ∫ t in Ioo a b, ∫ x, fderiv ℝ φ (t, x) (1, v t x) ∂μ t = 0
@@ -142,8 +160,8 @@ private lemma integral_fderiv_eq_zero_of_notMem {φ : ℝ × E → ℝ} {I : Set
   simp [h]
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The integrand of the continuity equation along a velocity `y` is bounded by `C (1 + ‖y‖)`, where
-`C` bounds the derivative of the test function. -/
+/-- The integrand of the continuity equation along a velocity {lean}`y` is bounded by
+$`C (1 + \|y\|)`, where {lean}`C` bounds the derivative of the test function. -/
 theorem eNorm_fderiv_apply_one_le {φ : ℝ × E → ℝ} {C : ℝ} (hC : ∀ q, ‖fderiv ℝ φ q‖ ≤ C)
     (q : ℝ × E) (y : E) : ‖fderiv ℝ φ q (1, y)‖ₑ ≤ ENNReal.ofReal C * (1 + ‖y‖ₑ) := by
   rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_one,
@@ -154,7 +172,7 @@ theorem eNorm_fderiv_apply_one_le {φ : ℝ × E → ℝ} {C : ℝ} (hC : ∀ q,
 
 namespace IsContinuityEquation
 
-/-- A solution of the continuity equation on `(a, b)` solves it on every subinterval `(c, d)`. -/
+/-- A solution of the continuity equation on $`(a, b)` solves it on every subinterval $`(c, d)`. -/
 theorem mono (h : IsContinuityEquation μ v a b) (hac : a ≤ c) (hdb : d ≤ b) :
     IsContinuityEquation μ v c d where
   measurable := h.measurable
@@ -169,8 +187,8 @@ theorem mono (h : IsContinuityEquation μ v a b) (hac : a ≤ c) (hdb : d ≤ b)
     exact (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioo hsub
       fun t ht ↦ integral_fderiv_eq_zero_of_notMem hφs ht.2 _ _).symm
 
-/-- The velocity field of a solution of the continuity equation matters only `μₜ`-almost
-everywhere, for almost every time `t`: replacing it by a measurable field which agrees with it
+/-- The velocity field of a solution of the continuity equation matters only $`\mu_t`-almost
+everywhere, for almost every time $`t`: replacing it by a measurable field which agrees with it
 there gives another solution. -/
 theorem congr (h : IsContinuityEquation μ v a b) (hw : Measurable (uncurry w))
     (hvw : ∀ᵐ t, t ∈ Ioo a b → v t =ᵐ[μ t] w t) : IsContinuityEquation μ w a b where
@@ -188,14 +206,14 @@ theorem congr (h : IsContinuityEquation μ v a b) (hw : Measurable (uncurry w))
     filter_upwards [hvw] with t ht hmem
     exact integral_congr_ae <| (ht hmem).mono fun x hx ↦ by simp [hx]
 
-/-- For almost every time `t ∈ (a, b)` the slice `μₜ` has finite mass. -/
+/-- For almost every time $`t \in (a, b)` the slice $`\mu_t` has finite mass. -/
 private lemma ae_measure_univ_ne_top (h : IsContinuityEquation μ v a b) :
     ∀ᵐ t ∂volume.restrict (Ioo a b), μ t univ ≠ ∞ :=
   (ae_lt_top ((Measure.measurable_coe .univ).comp h.measurable)
     h.lintegral_measure_univ_lt_top.ne).mono fun _ ht ↦ ht.ne
 
-/-- The integrand of the continuity equation is absolutely integrable against `μₜ dt` on `(a, b)`,
-for every `C¹` compactly supported test function `φ`. -/
+/-- The integrand of the continuity equation is absolutely integrable against $`\mu_t dt` on
+$`(a, b)`, for every $`C^1` compactly supported test function {lean}`φ`. -/
 theorem lintegral_lintegral_enorm_fderiv_lt_top (h : IsContinuityEquation μ v a b)
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
     ∫⁻ t in Ioo a b, ∫⁻ x, ‖fderiv ℝ φ (t, x) (1, v t x)‖ₑ ∂μ t < ∞ := by
@@ -216,8 +234,8 @@ theorem lintegral_lintegral_enorm_fderiv_lt_top (h : IsContinuityEquation μ v a
           (ENNReal.add_lt_top.2 ⟨h.lintegral_measure_univ_lt_top,
             h.lintegral_lintegral_enorm_lt_top⟩)
 
-/-- For almost every time `t ∈ (a, b)`, the integrand of the continuity equation is integrable
-against `μₜ`, for every `C¹` compactly supported test function `φ`. -/
+/-- For almost every time $`t \in (a, b)`, the integrand of the continuity equation is integrable
+against $`\mu_t`, for every $`C^1` compactly supported test function {lean}`φ`. -/
 theorem ae_integrable_fderiv (h : IsContinuityEquation μ v a b) {φ : ℝ × E → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
     ∀ᵐ t, t ∈ Ioo a b → Integrable (fun x ↦ fderiv ℝ φ (t, x) (1, v t x)) (μ t) := by
@@ -230,8 +248,8 @@ theorem ae_integrable_fderiv (h : IsContinuityEquation μ v a b) {φ : ℝ × E 
     (h.lintegral_lintegral_enorm_fderiv_lt_top hφ hφc).ne] with t ht
   exact ⟨(hF.comp measurable_prodMk_left).aestronglyMeasurable, ht⟩
 
-/-- The spatial integral of the integrand of the continuity equation is integrable over `(a, b)`,
-for every `C¹` compactly supported test function `φ`. -/
+/-- The spatial integral of the integrand of the continuity equation is integrable over $`(a, b)`,
+for every $`C^1` compactly supported test function {lean}`φ`. -/
 theorem integrableOn_integral_fderiv (h : IsContinuityEquation μ v a b) {φ : ℝ × E → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) :
     IntegrableOn (fun t ↦ ∫ x, fderiv ℝ φ (t, x) (1, v t x) ∂μ t) (Ioo a b) := by
@@ -243,7 +261,8 @@ theorem integrableOn_integral_fderiv (h : IsContinuityEquation μ v a b) {φ : �
   exact (lintegral_mono fun t ↦ eNorm_integral_le_lintegral_eNorm _).trans_lt
     (h.lintegral_lintegral_enorm_fderiv_lt_top hφ hφc)
 
-/-- For almost every time `t ∈ (a, b)`, the slice `μₜ` is finite and `vₜ` is `μₜ`-integrable. -/
+/-- For almost every time $`t \in (a, b)`, the slice $`\mu_t` is finite and $`v_t` is
+$`\mu_t`-integrable. -/
 theorem ae_isFiniteMeasure_and_integrable (h : IsContinuityEquation μ v a b) :
     ∀ᵐ t ∂volume.restrict (Ioo a b), IsFiniteMeasure (μ t) ∧ Integrable (v t) (μ t) := by
   have hm : Measurable fun t ↦ μ t univ := (Measure.measurable_coe .univ).comp h.measurable
@@ -253,7 +272,7 @@ theorem ae_isFiniteMeasure_and_integrable (h : IsContinuityEquation μ v a b) :
       h.lintegral_lintegral_enorm_lt_top.ne] with t h₁ h₂
   exact ⟨⟨h₁⟩, (h.measurable_velocity.comp measurable_prodMk_left).aestronglyMeasurable, h₂⟩
 
-/-- The total mass of `μₜ` is integrable over `(a, b)`. -/
+/-- The total mass of $`\mu_t` is integrable over $`(a, b)`. -/
 theorem integrableOn_measureReal_univ (h : IsContinuityEquation μ v a b) :
     IntegrableOn (fun t ↦ (μ t).real univ) (Ioo a b) := by
   simp_rw [measureReal_def]
@@ -261,7 +280,7 @@ theorem integrableOn_measureReal_univ (h : IsContinuityEquation μ v a b) :
     ((Measure.measurable_coe .univ).comp h.measurable).aemeasurable
     h.lintegral_measure_univ_lt_top.ne
 
-/-- The `μₜ`-integral of `‖vₜ‖` is integrable over `(a, b)`. -/
+/-- The $`\mu_t`-integral of $`\|v_t\|` is integrable over $`(a, b)`. -/
 theorem integrableOn_integral_norm (h : IsContinuityEquation μ v a b) :
     IntegrableOn (fun t ↦ ∫ x, ‖v t x‖ ∂μ t) (Ioo a b) := by
   refine (integrable_toReal_of_lintegral_ne_top
@@ -271,9 +290,9 @@ theorem integrableOn_integral_norm (h : IsContinuityEquation μ v a b) :
   exact (integral_norm_eq_lintegral_eNorm
     (h.measurable_velocity.comp measurable_prodMk_left).aestronglyMeasurable).symm
 
-/-- For a bounded jointly strongly measurable function `f` of time and space with values in a
+/-- For a bounded jointly strongly measurable function {lean}`f` of time and space with values in a
 normed real vector space, the function
-`t ↦ ∫ f (t, x) dμₜ(x)` is integrable over `(a, b)`. -/
+$`t \mapsto \int f(t, x) \, d\mu_t(x)` is integrable over $`(a, b)`. -/
 theorem integrableOn_integral_of_norm_le (h : IsContinuityEquation μ v a b) {f : ℝ × E → F}
     (hf : StronglyMeasurable f) {M : ℝ} (hM : ∀ q, ‖f q‖ ≤ M) :
     IntegrableOn (fun t ↦ ∫ x, f (t, x) ∂μ t) (Ioo a b) := by
@@ -283,9 +302,9 @@ theorem integrableOn_integral_of_norm_le (h : IsContinuityEquation μ v a b) {f 
   filter_upwards [h.ae_isFiniteMeasure_and_integrable] with t ⟨_, _⟩
   exact norm_integral_le_of_norm_le_const (ae_of_all _ fun x ↦ hM _)
 
-/-- For a function `u` of time and space with bounded derivative, the spatial integral
-`t ↦ ∫ fderiv ℝ u (t, x) (1, vₜ x) dμₜ(x)` of the integrand of the continuity equation is
-integrable over `(a, b)`. -/
+/-- For a function {lean}`u` of time and space with bounded derivative, the spatial integral
+$`t \mapsto \int \operatorname{fderiv}(\mathbb{R}, u, (t, x), (1, v_t(x))) \, d\mu_t(x)` of the
+integrand of the continuity equation is integrable over $`(a, b)`. -/
 theorem integrableOn_integral_fderiv_of_norm_fderiv_le (h : IsContinuityEquation μ v a b)
     {u : ℝ × E → ℝ} {M : ℝ} (hM : ∀ q, ‖fderiv ℝ u q‖ ≤ M) :
     IntegrableOn (fun t ↦ ∫ x, fderiv ℝ u (t, x) (1, v t x) ∂μ t) (Ioo a b) := by
@@ -306,9 +325,10 @@ theorem integrableOn_integral_fderiv_of_norm_fderiv_le (h : IsContinuityEquation
 end IsContinuityEquation
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- Along a curve `γ` absolutely continuous on `[a, b]` with derivative `V`, the integrand of the
-continuity equation integrates to zero over `(a, b)` for every `C¹` test function supported in
-`(a, b) × E`: it is the derivative of `t ↦ φ (t, γ t)`, which vanishes at both endpoints. -/
+/-- Along a curve {lean}`γ` absolutely continuous on $`[a, b]` with derivative {lean}`V`, the
+integrand of the continuity equation integrates to zero over $`(a, b)` for every $`C^1` test
+function supported in $`(a, b) \times E`: it is the derivative of {lean}`fun t ↦ φ (t, γ t)`, which
+vanishes at both endpoints. -/
 private lemma integral_fderiv_eq_zero_of_hasDerivAt {φ : ℝ × E → ℝ} (hφ1 : ContDiff ℝ 1 φ)
     (hφs : tsupport φ ⊆ Ioo a b ×ˢ univ) {γ V : ℝ → E}
     (hγ : AbsolutelyContinuousOnInterval γ a b)
@@ -329,18 +349,18 @@ private lemma integral_fderiv_eq_zero_of_hasDerivAt {φ : ℝ × E → ℝ} (hφ
   rwa [intervalIntegral.integral_of_le hab.le, integral_Ioc_eq_integral_Ioo] at this
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- For a `C¹` compactly supported test function `φ`, the integrand of the continuity equation
-along a time and position `G` and a velocity `Y` is integrable against a finite measure whenever
-`Y` is: the space-time velocity `(1, Y)` is integrable. -/
+/-- For a $`C^1` compactly supported test function {lean}`φ`, the integrand of the continuity
+equation along a time and position {lean}`G` and a velocity {lean}`Y` is integrable against a finite
+measure whenever {lean}`Y` is: the space-time velocity $`(1, Y)` is integrable. -/
 private lemma integrable_fderiv_apply_one {S : Type*} [MeasurableSpace S] {ν : Measure S}
     [IsFiniteMeasure ν] {φ : ℝ × E → ℝ} (hφ1 : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ)
     {G : S → ℝ × E} (hG : AEStronglyMeasurable G ν) {Y : S → E} (hY : Integrable Y ν) :
     Integrable (fun q ↦ fderiv ℝ φ (G q) (1, Y q)) ν :=
   integrable_fderiv_apply hφ1 hφc hG ((integrable_const 1).prodMk hY)
 
-/-- The laws `(γ · t)₊ P` of a measurable family of curves solve the continuity equation with a
-measurable velocity `v`, once `v` is integrable against them and the distributional identity holds
-after pulling each slice back to `P`. -/
+/-- The laws $`(\gamma \cdot t)_+ P` of a measurable family of curves solve the continuity equation
+with a measurable velocity {lean}`v`, once {lean}`v` is integrable against them and the
+distributional identity holds after pulling each slice back to {lean}`P`. -/
 private lemma isContinuityEquation_map_of_forall {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsFiniteMeasure P] {γ : Ω → ℝ → E} (hγ : Measurable (uncurry γ))
     (hv : Measurable (uncurry v)) (hint : ∫⁻ t in Ioo a b, ∫⁻ x, ‖v t x‖ₑ ∂P.map (γ · t) < ∞)
@@ -361,12 +381,15 @@ private lemma isContinuityEquation_map_of_forall {Ω : Type*} [MeasurableSpace �
   simp_rw [hpush]
   exact h (hφ.of_le (by simp)) hφc hφs
 
-/-- **Lagrangian solutions of the continuity equation.** Let `P` be a finite measure on a parameter
-space `Ω` and `γ : Ω → ℝ → E` a jointly measurable family of curves. If `P`-almost every curve is
-absolutely continuous on `[a, b]` and follows the velocity field `v`, in the sense that
-`deriv γ_ω t = vₜ (γ_ω t)` for almost every `t ∈ (a, b)`, and the expected length
-`∫ ∫_a^b ‖vₜ (γ_ω t)‖ dt dP(ω)` is finite, then the laws `(γ · t)₊ P` of the positions at time `t`
-solve the continuity equation with velocity `v` on `(a, b)`. -/
+/-- *Lagrangian solutions of the continuity equation.* Let {lean}`P` be a finite measure on a
+parameter space {lean}`Ω` and $`\gamma : \Omega \to \mathbb{R} \to E` a jointly measurable family of
+curves. If {lean}`P`-almost every curve is absolutely continuous on $`[a, b]` and follows the
+velocity field {lean}`v`, in the sense that
+$`\operatorname{deriv}(\gamma_{\omega}, t) = v_t(\gamma_{\omega}(t))` for almost every
+$`t \in (a, b)`, and the expected length
+$`\int \int_a^b \|v_t(\gamma_{\omega}(t))\| \, dt \, dP(\omega)` is finite, then the laws
+$`(\gamma \cdot t)_+ P` of the positions at time $`t` solve the continuity equation with velocity
+{lean}`v` on $`(a, b)`. -/
 theorem isContinuityEquation_map {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsFiniteMeasure P] {γ : Ω → ℝ → E}
     (hγ : Measurable (uncurry γ)) (hv : Measurable (uncurry v))
@@ -399,11 +422,11 @@ theorem isContinuityEquation_map {Ω : Type*} [MeasurableSpace Ω] (P : Measure 
   filter_upwards [hac, hderiv] with ω hω hω'
   exact integral_fderiv_eq_zero_of_hasDerivAt hφ1 hφs hω hω'
 
-/-- Let `G : S → ℝ × E` record a time and a position, and let `u ∘ G` be the conditional expectation
-of a velocity `W : S → E` given `G`, for a finite measure `ν` on `S`. Then `u ∘ G` can replace `W`
-in the integrand of the continuity equation, integrated against `ν`: the space derivative of a test
-function, evaluated at `G`, is a bounded `G`-measurable factor which the conditional expectation
-pulls out. -/
+/-- Let $`G : S \to \mathbb{R} \times E` record a time and a position, and let $`u \circ G` be the
+conditional expectation of a velocity $`W : S \to E` given {lean}`G`, for a finite measure {lean}`ν`
+on {lean}`S`. Then $`u \circ G` can replace {lean}`W` in the integrand of the continuity equation,
+integrated against {lean}`ν`: the space derivative of a test function, evaluated at {lean}`G`, is a
+bounded {lean}`G`-measurable factor which the conditional expectation pulls out. -/
 theorem integral_fderiv_apply_comp_eq_of_condExp {S : Type*}
     [MeasurableSpace S] {ν : Measure S} [IsFiniteMeasure ν] {G : S → ℝ × E} (hG : Measurable G)
     {W : S → E} (hWint : Integrable W ν) {u : ℝ × E → E}
@@ -445,17 +468,20 @@ theorem integral_fderiv_apply_comp_eq_of_condExp {S : Type*}
   rw [← integral_condExp hm (f := fun q ↦ L q (W q))]
   exact (integral_congr_ae this).symm
 
-/-- **The barycentric velocity of a law on curves.** Let `P` be a finite measure on a parameter
-space `Ω` and `γ : Ω → ℝ → E` a jointly measurable family of curves, `P`-almost every one of which
-is absolutely continuous on `[a, b]` with derivative `V ω t` at almost every `t ∈ (a, b)`, where
-`V` is jointly measurable with finite expected length `∫ ∫_a^b ‖V ω t‖ dt dP(ω)`. Then the laws
-`μₜ = (γ · t)₊ P` of the positions at time `t` solve the continuity equation on `(a, b)` with a
-velocity field `v` whose value at the position `γ ω t` is the conditional expectation of the
-velocity `V ω t` given the time and the position, for the measure `dt ⊗ P` on `(a, b) × Ω`. By
-Jensen's inequality its action is at most the expected action of the curves:
-`∫_a^b ∫ ‖vₜ‖ ^ p dμₜ dt ≤ ∫ ∫_a^b ‖V ω t‖ ^ p dt dP(ω)` for every `p ≥ 1`.
+/-- *The barycentric velocity of a law on curves.* Let {lean}`P` be a finite measure on a parameter
+space {lean}`Ω` and $`\gamma : \Omega \to \mathbb{R} \to E` a jointly measurable family of curves,
+{lean}`P`-almost every one of which is absolutely continuous on $`[a, b]` with derivative
+$`V \omega t` at almost every $`t \in (a, b)`, where {lean}`V` is jointly measurable with finite
+expected length $`\int \int_a^b \|V(\omega, t)\| \, dt \, dP(\omega)`. Then the laws
+$`\mu_t = (\gamma \cdot t)_+ P` of the positions at time $`t` solve the continuity equation on
+$`(a, b)` with a velocity field $`v` whose value at the position $`\gamma \omega t` is the
+conditional expectation of the velocity $`V \omega t` given the time and the position, for the
+measure $`dt \otimes P` on $`(a, b) \times \Omega`. By Jensen's inequality its action is at most the
+expected action of the curves:
+$`\int_a^b \int \|v_t\|^p \, d\mu_t \, dt \le \int \int_a^b \|V(\omega, t)\|^p \, dt \, dP(\omega)`
+for every $`p \ge 1`.
 
-Unlike `TauCeti.isContinuityEquation_map`, the curves need not follow a common velocity field:
+Unlike {name}`TauCeti.isContinuityEquation_map`, the curves need not follow a common velocity field:
 curves crossing at the same position at the same time may have different velocities there, which
 the conditional expectation averages. -/
 theorem exists_isContinuityEquation_map {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -520,9 +546,10 @@ theorem exists_isContinuityEquation_map {Ω : Type*} [MeasurableSpace Ω] (P : M
       filter_upwards [hac, hderiv] with ω hω hω'
       exact integral_fderiv_eq_zero_of_hasDerivAt hφ1 hφs hω hω'
 
-/-- **A translating law solves the continuity equation.** Translating a finite measure `μ` with
-constant velocity `w`, so that its law at time `t` is the pushforward of `μ` by `x ↦ x + t • w`,
-solves the continuity equation with the constant velocity field `w`. -/
+/-- *A translating law solves the continuity equation.* Translating a finite measure {lean}`μ` with
+constant velocity {lean}`w`, so that its law at time $`t` is the pushforward of {lean}`μ` by
+$`x \mapsto x + t \cdot w`, solves the continuity equation with the constant velocity field
+{lean}`w`. -/
 theorem isContinuityEquation_map_add_smul (μ : Measure E) [IsFiniteMeasure μ] (w : E) (a b : ℝ) :
     IsContinuityEquation (fun t ↦ μ.map (· + t • w)) (fun _ _ ↦ w) a b := by
   refine isContinuityEquation_map μ (γ := fun x t ↦ x + t • w)
@@ -536,17 +563,18 @@ theorem isContinuityEquation_map_add_smul (μ : Measure E) [IsFiniteMeasure μ] 
     exact ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top measure_Ioo_lt_top)
       (measure_lt_top μ univ)
 
-/-- **A stationary law solves the continuity equation.** A finite measure which does not move
-solves the continuity equation with velocity field `0`. -/
+/-- *A stationary law solves the continuity equation.* A finite measure which does not move
+solves the continuity equation with velocity field $`0`. -/
 theorem isContinuityEquation_const (μ : Measure E) [IsFiniteMeasure μ] (a b : ℝ) :
     IsContinuityEquation (fun _ ↦ μ) (fun _ _ ↦ 0) a b := by
   simpa using isContinuityEquation_map_add_smul μ 0 a b
 
-/-- **A moving Dirac mass solves the continuity equation.** If `γ` is a measurable curve which is
-absolutely continuous on `[a, b]` and `v` is a measurable velocity field with
-`deriv γ t = vₜ (γ t)` for almost every `t ∈ (a, b)`, then the Dirac masses `δ_{γ t}` solve the
-continuity equation with velocity `v` on `(a, b)`. The finite length `∫_a^b ‖vₜ (γ t)‖ dt < ∞`
-follows from absolute continuity in finite dimension. -/
+/-- *A moving Dirac mass solves the continuity equation.* If {lean}`γ` is a measurable curve which
+is absolutely continuous on $`[a, b]` and {lean}`v` is a measurable velocity field with
+$`\operatorname{deriv}(\gamma, t) = v_t(\gamma(t))` for almost every $`t \in (a, b)`, then the Dirac
+masses $`\delta_{\gamma t}` solve the continuity equation with velocity {lean}`v` on $`(a, b)`. The
+finite length $`\int_a^b \|v_t(\gamma(t))\| \, dt < \infty` follows from absolute continuity in
+finite dimension. -/
 theorem isContinuityEquation_dirac {γ : ℝ → E} (hγm : Measurable γ)
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hv : Measurable (uncurry v))
     (hderiv : ∀ᵐ t, t ∈ Ioo a b → HasDerivAt γ (v t (γ t)) t) :

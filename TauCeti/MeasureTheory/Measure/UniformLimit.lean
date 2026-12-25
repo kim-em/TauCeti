@@ -10,25 +10,30 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import Mathlib.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform limits of measure preserving maps
 
 A uniform limit of measure preserving maps into a proper metric space, whose measure is finite on
-compact sets, is measure preserving (`MeasureTheory.MeasurePreserving.of_tendstoUniformly`). No
-continuity is assumed.
+compact sets, is measure preserving
+({forward}`MeasureTheory.MeasurePreserving.of_tendstoUniformly`). No continuity is assumed.
 
-If the measures are infinite, pointwise convergence is not enough. On `[0, ∞)` with Lebesgue
-measure, let `f n` translate `[0, n)` by `1`, move `[n, n + 1)` to `[0, 1)`, and fix all other
-points. These maps preserve the measure. They converge pointwise to the translation by `1`, whose
-range misses `[0, 1)`.
+If the measures are infinite, pointwise convergence is not enough. On $`[0, \infty)` with Lebesgue
+measure, let $`f(n)` translate $`[0, n)` by $`1`, move $`[n, n + 1)` to $`[0, 1)`, and fix all other
+points. These maps preserve the measure. They converge pointwise to the translation by $`1`, whose
+range misses $`[0, 1)`.
 
 ## The argument
 
-If `f n` is within `ε` of `f`, then for every compact set `K` both `f ⁻¹' K ⊆ (f n) ⁻¹' K_ε` and
-`(f n) ⁻¹' K ⊆ f ⁻¹' K_ε` hold for the closed `ε`-thickening `K_ε` of `K`. The measures of `K_ε` and
-of `f ⁻¹' K_ε` tend to those of `K` and of `f ⁻¹' K` as `ε → 0`, so the two measures agree on
-compact sets.
+If $`f(n)` is within $`\varepsilon` of $`f`, then for every compact set $`K` both
+$`f^{-1}(K) \subseteq (f(n))^{-1}(K_{\varepsilon})` and
+$`(f(n))^{-1}(K) \subseteq f^{-1}(K_{\varepsilon})` hold for the closed $`\varepsilon`-thickening
+$`K_{\varepsilon}` of $`K`. The measures of $`K_{\varepsilon}` and of $`f^{-1}(K_{\varepsilon})`
+tend to those of $`K` and of {forward_lean}`f ⁻¹' K` as $`\varepsilon \to 0`, so the two measures
+agree on compact sets.
 -/
 
 public section
@@ -41,7 +46,7 @@ namespace MeasureTheory
 variable {X Y ι : Type*} [MeasurableSpace X] [MetricSpace Y] [ProperSpace Y] [MeasurableSpace Y]
   [BorelSpace Y] {μ : Measure X} {ν : Measure Y} [IsFiniteMeasureOnCompacts ν]
 
-/-- **A uniform limit of measure preserving maps is measure preserving**, if the target is a proper
+/-- *A uniform limit of measure preserving maps is measure preserving*, if the target is a proper
 metric space with a measure which is finite on compact sets. -/
 theorem MeasurePreserving.of_tendstoUniformly {l : Filter ι} [l.NeBot]
     {F : ι → X → Y} {f : X → Y} (hF : ∀ i, MeasurePreserving (F i) μ ν)

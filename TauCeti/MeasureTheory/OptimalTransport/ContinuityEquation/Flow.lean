@@ -9,28 +9,33 @@ public import TauCeti.Dynamics.Flow.Interval
 public import TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws transported by a flow solve the continuity equation
 
-Let `v : ℝ → E → E` be a time-dependent field on a finite-dimensional real normed space which is
-continuous in time and uniformly `K`-Lipschitz in space on `[a, b]`, and let `φ` be a flow of `v`
-on `[a, b]` in the sense of `TauCeti.IsFlowOn`. If `μ` is a finite measure with finite first
-moment `∫⁻ ‖x‖ₑ ∂μ`, the pushforwards `μ.map (φ t)` solve the continuity equation
-`∂ₜ μₜ + div (vₜ μₜ) = 0` with velocity `v` on `(a, b)`
-(`TauCeti.IsFlowOn.isContinuityEquation_map`).
+Let $`v : \mathbb{R} \to E \to E` be a time-dependent field on a finite-dimensional real normed
+space which is continuous in time and uniformly $`K`-Lipschitz in space on $`[a, b]`, and let
+$`\varphi` be a flow of $`v` on $`[a, b]` in the sense of {name}`TauCeti.IsFlowOn`. If $`\mu` is a
+finite measure with finite first moment $`\int^{-} \lVert x \rVert_e \, \partial\mu`, the
+pushforwards $`(\varphi(t))_* \mu` solve the continuity equation
+$`\partial_t \mu_t + \operatorname{div}(v_t \mu_t) = 0` with velocity $`v` on $`(a, b)`
+({forward}`TauCeti.IsFlowOn.isContinuityEquation_map`).
 
-This is the Lagrangian description of the transport of a law by the flow of a Lipschitz field.
-Each trajectory `t ↦ φ t x` has speed `‖v t (φ t x)‖` at most `A + B * ‖x‖` on `[a, b]`, for
-constants `A` and `B` independent of `x`: the speed at the origin is bounded on the compact time
-interval, and the flow spreads points apart at most by the factor `exp (K * (t - a))`
-(`TauCeti.IsFlowOn.exists_nnNorm_le_add_mul`). So every
-trajectory is Lipschitz, hence absolutely continuous, on `[a, b]`, and its expected length is
-finite as soon as `μ` has a finite first moment. The theorem
-`TauCeti.isContinuityEquation_map` for laws on curves then applies.
+This is the Lagrangian description of the transport of a law by the flow of a Lipschitz field. Each
+trajectory $`t \mapsto \varphi t x` has speed $`\|v t (\varphi t x)\|` at most $`A + B \cdot \|x\|`
+on $`[a, b]`, for constants $`A` and $`B` independent of $`x`: the speed at the origin is bounded on
+the compact time interval, and the flow spreads points apart at most by the factor
+$`\exp (K \cdot (t - a))` ({name}`TauCeti.IsFlowOn.exists_nnNorm_le_add_mul`). So every trajectory
+is Lipschitz, hence absolutely continuous, on $`[a, b]`, and its expected length is finite as soon
+as $`\mu` has a finite first moment. The theorem {name}`TauCeti.isContinuityEquation_map` for laws
+on curves then applies.
 
-The first moment is needed when `K > 0`: for `v t x = x` on `ℝ` and the Cauchy law `μ`,
-`∫ ‖vₜ‖ d(μ.map (φ t)) = ∞`, so the integrability required of a solution fails.
+The first moment is needed when $`K > 0`: for $`v(t, x) = x` on $`\mathbb{R}` and the Cauchy law
+$`\mu`, $`\int \lVert v_t \rVert \, d((\varphi(t))_* \mu) = \infty`, so the integrability required
+of a solution fails.
 -/
 
 public section
@@ -45,11 +50,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {v φ : ℝ → 
 
 namespace IsFlowOn
 
-/-- **Pushforwards by a flow solve the continuity equation.** Let `v` be a jointly measurable
-field which is continuous in time and uniformly `K`-Lipschitz in space on `[a, b]`, and let `φ`
-be a jointly measurable flow of `v` on `[a, b]`. For every finite measure `μ` with finite first
-moment `∫⁻ ‖x‖ₑ ∂μ`, the laws `μ.map (φ t)` solve the continuity equation with velocity `v` on
-`(a, b)`. -/
+/-- *Pushforwards by a flow solve the continuity equation.* Let {lean}`v` be a jointly measurable
+field which is continuous in time and uniformly {lean}`K`-Lipschitz in space on $`[a, b]`, and let
+{lean}`φ` be a jointly measurable flow of {lean}`v` on $`[a, b]`. For every finite measure {lean}`μ`
+with finite first moment $`\int^{-} \lVert x \rVert_e \, \partial\mu`, the laws
+$`(\varphi(t))_* \mu` solve the continuity equation with velocity {lean}`v` on $`(a, b)`. -/
 theorem isContinuityEquation_map [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (hφ : IsFlowOn v φ a b) (hcont : ∀ x, ContinuousOn (v · x) (Icc a b))
     (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s)) (hv : Measurable (uncurry v))

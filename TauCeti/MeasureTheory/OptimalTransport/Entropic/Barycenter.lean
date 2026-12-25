@@ -10,64 +10,70 @@ public import TauCeti.Topology.Semicontinuity.GammaConvergence
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.Data.EReal.Operations
 import TauCeti.MeasureTheory.OptimalTransport.Entropic.Stability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropic Wasserstein barycenters and their zero-temperature limit
 
-For laws `μ i` on a metric space, weights `w i` and a temperature `ε`, the *entropic barycenter
-cost* of a law `ν` is
+For laws $`\mu i` on a metric space, weights $`w(i)` and a temperature $`\varepsilon`, the *entropic
+barycenter cost* of a law $`\nu` is
 
-`F_ε(ν) = ∑ i, w i * inf_{π ∈ Π(ν, μ i)} (∫ d(x, y) ^ p dπ + ε * klDiv π (ν ⊗ μ i))`,
+$`F_{\varepsilon}(\nu) = \sum_i w(i) \inf_{\pi \in \Pi(\nu, \mu(i))} \left(\int d(x, y)^p \, d\pi + \varepsilon \operatorname{klDiv}(\pi, \nu \otimes \mu(i))\right)`,
 
-the weighted sum of the entropically regularised transport costs from `ν` to the `μ i`. Each
+the weighted sum of the entropically regularised transport costs from $`\nu` to the $`\mu i`. Each
 entropy term is taken relative to the product of the two marginals of its own transport problem.
 Other functionals go by the same name and have different minimizers: regularising the entropy of
 the barycenter itself, taking the entropy relative to a fixed ambient reference measure, or
 replacing each regularised cost by its debiased Sinkhorn divergence. They are not treated here.
 
-At `ε = 0` the cost is the weighted Wasserstein cost `ν ↦ ∑ i, w i * W_p(ν, μ i) ^ p`, whose
-minimizers are the Wasserstein barycenters of the weighted family `μ i` in the sense of Agueh and
-Carlier. As `ε → 0⁺` the costs decrease to it pointwise, and they *Γ-converge* to it for the weak
-topology on probability measures over a Polish metric space, as soon as every `μ i` has finite
-`p`-moment. Each `F_ε` is weakly lower semicontinuous, by
-`TauCeti.lowerSemicontinuous_entropicTransportCost`, so on a compact space it has a minimizer, an
-*entropic barycenter*. The fundamental theorem of Γ-convergence then says that, on a compact metric
-space, the minimal entropic costs converge to the minimal Wasserstein cost, every weak cluster point
-of entropic barycenters is a Wasserstein barycenter, and the entropic barycenters converge to the
-Wasserstein barycenter when it is unique.
+At $`\varepsilon = 0` the cost is the weighted Wasserstein cost
+$`\nu \mapsto \sum_i w(i) \, W_p(\nu, \mu(i))^p`, whose minimizers are the Wasserstein barycenters
+of the weighted family $`\mu i` in the sense of Agueh and Carlier. As $`\varepsilon \to 0^+` the
+costs decrease to it pointwise, and they _Γ-converge_ to it for the weak topology on probability
+measures over a Polish metric space, as soon as every $`\mu i` has finite $`p`-moment. Each
+$`F_{\varepsilon}` is weakly lower semicontinuous, by
+{name}`TauCeti.lowerSemicontinuous_entropicTransportCost`, so on a compact space it has a minimizer,
+an _entropic barycenter_. The fundamental theorem of Γ-convergence then says that, on a compact
+metric space, the minimal entropic costs converge to the minimal Wasserstein cost, every weak
+cluster point of entropic barycenters is a Wasserstein barycenter, and the entropic barycenters
+converge to the Wasserstein barycenter when it is unique.
 
 ## Main definitions
 
-* `TauCeti.entropicBarycenterCost p ε w μ ν`: the entropic barycenter cost of `ν`.
+* {forward_lean}`TauCeti.entropicBarycenterCost p ε w μ ν`: the entropic barycenter cost of $`\nu`.
 
 ## Main statements
 
-* `TauCeti.entropicBarycenterCost_zero`: at zero temperature, the entropic barycenter cost is the
-  weighted Wasserstein cost.
-* `TauCeti.tendsto_entropicBarycenterCost`: the zero-temperature limit of the entropic barycenter
-  cost of a fixed law.
-* `TauCeti.lowerSemicontinuous_entropicBarycenterCost`: the entropic barycenter cost is weakly
-  lower semicontinuous.
-* `TauCeti.tendstoGamma_entropicBarycenterCost`: the entropic barycenter costs Γ-converge to the
-  weighted Wasserstein cost as the temperature decreases to `0`.
-* `TauCeti.exists_isMinOn_entropicBarycenterCost`: entropic barycenters exist on compact spaces.
-* `TauCeti.isMinOn_sum_mul_wassersteinEDist_rpow_of_tendsto`: weak cluster points of entropic
-  barycenters are Wasserstein barycenters.
-* `TauCeti.tendsto_iInf_entropicBarycenterCost` and
-  `TauCeti.tendsto_of_isMinOn_entropicBarycenterCost`: on a compact space the minimal values
-  converge, and the entropic barycenters converge to the Wasserstein barycenter when it is unique.
+* {forward}`TauCeti.entropicBarycenterCost_zero`: at zero temperature, the entropic barycenter cost
+  is the weighted Wasserstein cost.
+* {forward}`TauCeti.tendsto_entropicBarycenterCost`: the zero-temperature limit of the entropic
+  barycenter cost of a fixed law.
+* {forward}`TauCeti.lowerSemicontinuous_entropicBarycenterCost`: the entropic barycenter cost is
+  weakly lower semicontinuous.
+* {forward}`TauCeti.tendstoGamma_entropicBarycenterCost`: the entropic barycenter costs Γ-converge
+  to the weighted Wasserstein cost as the temperature decreases to $`0`.
+* {forward}`TauCeti.exists_isMinOn_entropicBarycenterCost`: entropic barycenters exist on compact
+  spaces.
+* {forward}`TauCeti.isMinOn_sum_mul_wassersteinEDist_rpow_of_tendsto`: weak cluster points of
+  entropic barycenters are Wasserstein barycenters.
+* {forward}`TauCeti.tendsto_iInf_entropicBarycenterCost` and
+  {forward}`TauCeti.tendsto_of_isMinOn_entropicBarycenterCost`: on a compact space the minimal
+  values converge, and the entropic barycenters converge to the Wasserstein barycenter when it is
+  unique.
 
 ## References
 
-* M. Cuturi and A. Doucet, *Fast computation of Wasserstein barycenters*, Proceedings of the 31st
+* M. Cuturi and A. Doucet, _Fast computation of Wasserstein barycenters_, Proceedings of the 31st
   International Conference on Machine Learning, PMLR 32 (2014), 685--693, for barycenters of
   entropically regularised transport costs.
-* L. Chizat, *Doubly regularized entropic Wasserstein barycenters*, arXiv:2303.11844, 2023, for
+* L. Chizat, _Doubly regularized entropic Wasserstein barycenters_, arXiv:2303.11844, 2023, for
   the entropic barycenter functional with the entropy of each plan relative to its marginals, and
   the other regularisations it is compared with.
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43 (2011),
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43 (2011),
   904--924, for Wasserstein barycenters.
-* A. Braides, *Γ-convergence for Beginners*, Oxford University Press 2002, Chapter 1.
+* A. Braides, _Γ-convergence for Beginners_, Oxford University Press 2002, Chapter 1.
 -/
 
 public section
@@ -85,13 +91,15 @@ section Definition
 
 variable {ι X : Type*} [Fintype ι] [MeasurableSpace X] [PseudoEMetricSpace X]
 
-/-- The *entropic barycenter cost* `∑ i, w i * OT_ε(ν, μ i)` of a law `ν`, where `OT_ε(ν, μ i)` is
-the infimum over the couplings `π` of `ν` and `μ i` of
-`∫⁻ z, edist z.1 z.2 ^ p ∂π + ε * klDiv π (ν ⊗ μ i)`. Each relative entropy is taken against the
-product of the two marginals of its own transport problem. The definition is meant for
-`0 < p < ∞`: it uses `p.toReal`, so at `p = ∞` the integrand is the trivial cost `d ^ 0`. For
-`0 < p < ∞` and a measurable extended distance, at `ε = 0` this is the weighted Wasserstein cost
-`∑ i, w i * W_p(ν, μ i) ^ p` (`TauCeti.entropicBarycenterCost_zero`). -/
+/-- The _entropic barycenter cost_ $`\sum_i w(i) \operatorname{OT}_{\varepsilon}(\nu, \mu(i))` of a
+law {lean}`ν`, where $`\operatorname{OT}_{\varepsilon}(\nu, \mu(i))` is the infimum over the
+couplings $`\pi` of {lean}`ν` and $`\mu i` of
+$`\int^{-} \operatorname{edist}(z_1, z_2)^p \, d\pi + \varepsilon \operatorname{klDiv}(\pi, \nu \otimes \mu(i))`.
+Each relative entropy is taken against the product of the two marginals of its own transport
+problem. The definition is meant for $`0 < p < \infty`: it uses {lean}`p.toReal`, so at
+$`p = \infty` the integrand is the trivial cost $`d^0`. For $`0 < p < \infty` and a measurable
+extended distance, at $`\varepsilon = 0` this is the weighted Wasserstein cost
+$`\sum_i w(i) \, W_p(\nu, \mu(i))^p` ({forward}`TauCeti.entropicBarycenterCost_zero`). -/
 def entropicBarycenterCost (p : ℝ≥0∞) (ε : ℝ≥0) (w : ι → ℝ≥0) (μ : ι → Measure X)
     (ν : Measure X) : ℝ≥0∞ :=
   ∑ i, (w i : ℝ≥0∞) * entropicTransportCost (fun z : X × X ↦ edist z.1 z.2 ^ p.toReal) ε ν (μ i)
@@ -110,8 +118,9 @@ theorem entropicBarycenterCost_mono (h : ε ≤ ε') :
     entropicBarycenterCost p ε w μ ν ≤ entropicBarycenterCost p ε' w μ ν :=
   Finset.sum_le_sum fun _ _ ↦ by gcongr; exact entropicTransportCost_mono le_rfl h
 
-/-- **At zero temperature the entropic barycenter cost is the weighted Wasserstein cost**
-`∑ i, w i * W_p(ν, μ i) ^ p`, whose minimizers are the Wasserstein barycenters of the `μ i`. -/
+/-- *At zero temperature the entropic barycenter cost is the weighted Wasserstein cost*
+$`\sum_i w(i) \, W_p(\nu, \mu(i))^p`, whose minimizers are the Wasserstein barycenters of the
+$`\mu i`. -/
 @[simp]
 theorem entropicBarycenterCost_zero (hd : Measurable fun z : X × X ↦ edist z.1 z.2) (hp0 : p ≠ 0)
     (hp : p ≠ ∞) :
@@ -137,10 +146,10 @@ variable {X : Type*} [MeasurableSpace X] [MetricSpace X] [PolishSpace X] [BorelS
   {p : ℝ≥0∞} {ι : Type*} [Fintype ι] {w : ι → ℝ≥0} {μ : ι → Measure X}
   [∀ i, IsProbabilityMeasure (μ i)]
 
-/-- **The zero-temperature limit of the entropic barycenter cost.** On a Polish metric space, for
-laws `μ i` of finite `p`-moment, the entropic barycenter cost of every probability law `ν`
-converges to its weighted Wasserstein cost as `ε → 0⁺`. For `p = 0` and `p = ∞` both sides are
-the total weight, since the exponent `p.toReal` vanishes. -/
+/-- *The zero-temperature limit of the entropic barycenter cost.* On a Polish metric space, for laws
+$`\mu i` of finite {lean}`p`-moment, the entropic barycenter cost of every probability law {lean}`ν`
+converges to its weighted Wasserstein cost as $`\varepsilon \to 0^+`. For $`p = 0` and $`p = \infty`
+both sides are the total weight, since the exponent {lean}`p.toReal` vanishes. -/
 theorem tendsto_entropicBarycenterCost
     (hμ : ∀ i, HasFiniteMoment p (μ i)) (ν : Measure X) [IsProbabilityMeasure ν] :
     Tendsto (fun ε ↦ entropicBarycenterCost p ε w μ ν) (𝓝[>] 0)
@@ -164,11 +173,11 @@ theorem lowerSemicontinuous_entropicBarycenterCost (p : ℝ≥0∞) (ε : ℝ≥
   exact (lowerSemicontinuous_entropicTransportCost hc ε).comp
     (continuous_id.prodMk (continuous_const (y := μi)))
 
-/-- **Γ-convergence of entropic barycenter costs.** On a Polish metric space, for `0 < p < ∞` and
-laws `μ i` of finite `p`-moment, the entropic barycenter costs at temperatures `ε n → 0⁺`
-Γ-converge, for the weak topology on probability laws, to the weighted Wasserstein cost
-`ν ↦ ∑ i, w i * W_p(ν, μ i) ^ p`. The costs are viewed as `EReal`-valued functionals, as in
-`TauCeti.TendstoGamma`. -/
+/-- *Γ-convergence of entropic barycenter costs.* On a Polish metric space, for $`0 < p < \infty`
+and laws $`\mu i` of finite {lean}`p`-moment, the entropic barycenter costs at temperatures
+$`\varepsilon n \to 0^+` Γ-converge, for the weak topology on probability laws, to the weighted
+Wasserstein cost $`\nu \mapsto \sum_i w(i) \, W_p(\nu, \mu(i))^p`. The costs are viewed as
+{name}`EReal`-valued functionals, as in {name}`TauCeti.TendstoGamma`. -/
 theorem tendstoGamma_entropicBarycenterCost (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hμ : ∀ i, HasFiniteMoment p (μ i)) {ε : ℕ → ℝ≥0} (hε : Tendsto ε atTop (𝓝[>] 0)) :
     TendstoGamma (fun n (ν : ProbabilityMeasure X) ↦ (entropicBarycenterCost p (ε n) w μ ν : EReal))
@@ -192,7 +201,7 @@ theorem tendstoGamma_entropicBarycenterCost (hp0 : p ≠ 0) (hp : p ≠ ∞)
       ((tendsto_entropicBarycenterCost hμ (w := w) ν.toMeasure).comp hε)
     exact h.limsup_eq.le
 
-/-- **Existence of entropic barycenters.** On a nonempty compact metric space, the entropic
+/-- *Existence of entropic barycenters.* On a nonempty compact metric space, the entropic
 barycenter cost attains its minimum over the probability laws, at every temperature. -/
 theorem exists_isMinOn_entropicBarycenterCost [CompactSpace X] [Nonempty X] (p : ℝ≥0∞)
     (ε : ℝ≥0) :
@@ -203,10 +212,11 @@ theorem exists_isMinOn_entropicBarycenterCost [CompactSpace X] [Nonempty X] (p :
     ((lowerSemicontinuous_entropicBarycenterCost (μ := μ) (w := w) p ε).lowerSemicontinuousOn univ)
   ⟨ν, hν⟩
 
-/-- **Cluster points of entropic barycenters are Wasserstein barycenters.** On a Polish metric
-space, for `0 < p < ∞` and laws `μ i` of finite `p`-moment, let `ν n` minimize the entropic
-barycenter cost at temperature `ε n`, with `ε n → 0⁺`. Then every weak limit of a subsequence of
-`ν n` minimizes the weighted Wasserstein cost `ν ↦ ∑ i, w i * W_p(ν, μ i) ^ p`. -/
+/-- *Cluster points of entropic barycenters are Wasserstein barycenters.* On a Polish metric space,
+for $`0 < p < \infty` and laws $`\mu i` of finite {lean}`p`-moment, let $`\nu n` minimize the
+entropic barycenter cost at temperature $`\varepsilon n`, with $`\varepsilon n \to 0^+`. Then every
+weak limit of a subsequence of $`\nu n` minimizes the weighted Wasserstein cost
+$`\nu \mapsto \sum_i w(i) \, W_p(\nu, \mu(i))^p`. -/
 theorem isMinOn_sum_mul_wassersteinEDist_rpow_of_tendsto (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hμ : ∀ i, HasFiniteMoment p (μ i)) {ε : ℕ → ℝ≥0} (hε : Tendsto ε atTop (𝓝[>] 0))
     {ν : ℕ → ProbabilityMeasure X}
@@ -226,10 +236,10 @@ section Compact
 
 variable [CompactSpace X]
 
-/-- **Convergence of the minimal entropic barycenter costs.** On a compact metric space, for
-`0 < p < ∞`, the minimal entropic barycenter costs at temperatures `ε n → 0⁺` converge to the
-minimal weighted Wasserstein cost. No moment hypothesis is needed: on a compact space every law
-has finite `p`-moment. -/
+/-- *Convergence of the minimal entropic barycenter costs.* On a compact metric space, for
+$`0 < p < \infty`, the minimal entropic barycenter costs at temperatures $`\varepsilon n \to 0^+`
+converge to the minimal weighted Wasserstein cost. No moment hypothesis is needed: on a compact
+space every law has finite {lean}`p`-moment. -/
 theorem tendsto_iInf_entropicBarycenterCost (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {ε : ℕ → ℝ≥0} (hε : Tendsto ε atTop (𝓝[>] 0)) :
     Tendsto (fun n ↦ ⨅ ν : ProbabilityMeasure X, entropicBarycenterCost p (ε n) w μ ν) atTop
@@ -245,10 +255,10 @@ theorem tendsto_iInf_entropicBarycenterCost (hp0 : p ≠ 0) (hp : p ≠ ∞)
   simp_rw [← EReal.coe_ennreal_iInf] at h
   exact EReal.tendsto_coe_ennreal.1 h
 
-/-- **Convergence of entropic barycenters.** On a compact metric space, for `0 < p < ∞`, if the
-weighted Wasserstein cost `ν ↦ ∑ i, w i * W_p(ν, μ i) ^ p` has a unique minimizer `ν₀`, then
-minimizers `ν n` of the entropic barycenter costs at temperatures `ε n → 0⁺` converge weakly to
-`ν₀`. -/
+/-- *Convergence of entropic barycenters.* On a compact metric space, for $`0 < p < \infty`, if the
+weighted Wasserstein cost $`\nu \mapsto \sum_i w(i) \, W_p(\nu, \mu(i))^p` has a unique minimizer
+{lean}`ν₀`, then minimizers $`\nu n` of the entropic barycenter costs at temperatures
+$`\varepsilon n \to 0^+` converge weakly to {lean}`ν₀`. -/
 theorem tendsto_of_isMinOn_entropicBarycenterCost (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {ε : ℕ → ℝ≥0} (hε : Tendsto ε atTop (𝓝[>] 0))
     {ν : ℕ → ProbabilityMeasure X}

@@ -9,36 +9,41 @@ public import TauCeti.ModelTheory.RelationalConfiguration.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.MeasureTheory.Constructions.Projective
 import TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite measures on relational configurations
 
 A relational configuration is a Boolean value for every atom, and configurations carry the product
 σ-algebra. A finite measure on configurations is therefore determined by its finite-dimensional
-laws, the laws of the values at finite sets of atoms. Over the vertex set `ℕ`, every finite set of
-atoms involves finitely many vertices, so a finite measure is already determined by its windows,
-the restrictions along `Fin.val : Fin n → ℕ`.
+laws, the laws of the values at finite sets of atoms. Over the vertex set $`\mathbb{N}`, every
+finite set of atoms involves finitely many vertices, so a finite measure is already determined by
+its windows, the restrictions along {forward_lean}`(Fin.val : Fin n → ℕ)`.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.measure_ext_of_forall_finset` — a finite measure on
+* {forward}`TauCeti.RelationalConfiguration.measure_ext_of_forall_finset` — a finite measure on
   configurations is determined by the laws of its values at finite sets of atoms;
-* `TauCeti.RelationalConfiguration.map_restrict_eq_of_forall_finset` — the restriction of a
+* {forward}`TauCeti.RelationalConfiguration.map_restrict_eq_of_forall_finset` — the restriction of a
   finite measure along a vertex map is determined by the laws of the finite sets of atoms that are
   relabelled from the source;
-* `TauCeti.RelationalConfiguration.measure_ext_of_map_restrict_val` — a finite measure on
-  configurations over `ℕ` is determined by its windows;
-* `TauCeti.RelationalConfiguration.exists_map_restrict_val_eq` — conversely, probability laws on
-  the windows that are consistent under the inclusions `Fin n → Fin (n + 1)` are the windows of a
-  probability law over `ℕ`.
+* {forward}`TauCeti.RelationalConfiguration.measure_ext_of_map_restrict_val` — a finite measure on
+  configurations over $`\mathbb{N}` is determined by its windows;
+* {forward}`TauCeti.RelationalConfiguration.exists_map_restrict_val_eq` — conversely, probability
+  laws on the windows that are consistent under the inclusions {forward_lean}`Fin n → Fin (n + 1)`
+  are the windows of a probability law over $`\mathbb{N}`.
 
 The extension theorem is Kolmogorov's: the window laws prescribe the law of the values at every
 finite set of atoms, these laws form a projective family over the atoms, and
-`TauCeti.Measure.exists_isProjectiveLimit` realizes it. The construction follows the
-graph case `TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infinite.Basic`, which
-follows C. Freer, `cameronfreer/graphon` at commit `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`,
-Apache-2.0, `Graphon/InfiniteLaw.lean`, with the Boolean edge coordinates of a graph replaced by
-the Boolean atom coordinates of a configuration.
+{name}`TauCeti.Measure.exists_isProjectiveLimit` realizes it. The construction follows the graph
+case {module -checked}`TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infinite.Basic`,
+which follows C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+[Graphon/InfiniteLaw.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/InfiniteLaw.lean),
+with the Boolean edge coordinates of a graph replaced by the Boolean atom coordinates of a
+configuration.
 -/
 
 public section
@@ -59,7 +64,7 @@ theorem measurable_restrict_eval (J : Finset (Atom L V)) :
     Measurable fun c : RelationalConfiguration L V => J.restrict c.eval := by
   fun_prop
 
-/-- **A finite measure on configurations is determined by its finite-dimensional laws**, the laws
+/-- *A finite measure on configurations is determined by its finite-dimensional laws*, the laws
 of the values at finite sets of atoms. -/
 theorem measure_ext_of_forall_finset {μ ν : Measure (RelationalConfiguration L V)}
     [IsFiniteMeasure μ]
@@ -79,8 +84,8 @@ theorem measure_ext_of_forall_finset {μ ν : Measure (RelationalConfiguration L
       rw [Measure.map_map measurable_mk heval, hid, Measure.map_id]
   rw [← hmk μ, hcoord, hmk]
 
-/-- Two finite measures on configurations have the same restriction along a vertex map `f` as soon
-as they give the same law to every finite set of atoms relabelled along `f`. -/
+/-- Two finite measures on configurations have the same restriction along a vertex map {lean}`f` as
+soon as they give the same law to every finite set of atoms relabelled along {lean}`f`. -/
 theorem map_restrict_eq_of_forall_finset {μ ν : Measure (RelationalConfiguration L W)}
     [IsFiniteMeasure μ] (f : V → W)
     (h : ∀ J : Finset (Atom L W), (∀ a ∈ J, ∃ b : Atom L V, b.map f = a) →
@@ -106,9 +111,9 @@ theorem map_restrict_eq_of_forall_finset {μ ν : Measure (RelationalConfigurati
   obtain ⟨b, -, hb⟩ := Finset.mem_image.1 ha
   exact ⟨b, hb⟩
 
-/-- **A finite measure on configurations over `ℕ` is determined by its windows**, the
-restrictions along `Fin.val : Fin n → ℕ`: every finite set of atoms lies in some window, where
-the configuration is recovered by extending its restriction. -/
+/-- *A finite measure on configurations over $`\mathbb{N}` is determined by its windows*, the
+restrictions along {forward_lean}`(Fin.val : Fin n → ℕ)`: every finite set of atoms lies in some
+window, where the configuration is recovered by extending its restriction. -/
 theorem measure_ext_of_map_restrict_val {μ ν : Measure (RelationalConfiguration L ℕ)}
     [IsFiniteMeasure μ]
     (h : ∀ n, μ.map (restrict (Fin.val : Fin n → ℕ)) = ν.map (restrict Fin.val)) : μ = ν := by
@@ -127,14 +132,14 @@ theorem measure_ext_of_map_restrict_val {μ ν : Measure (RelationalConfiguratio
   rw [hread, ← Measure.map_map hm (measurable_restrict _), h, Measure.map_map hm
     (measurable_restrict _)]
 
-/-! ### Extension of window laws to `ℕ` -/
+/-! ### Extension of window laws to $`\mathbb{N}` -/
 
 section Extension
 
 variable (P : ∀ n, Measure (RelationalConfiguration L (Fin n)))
 
-/-- Window laws consistent under the successive inclusions `Fin.castSucc` are consistent under
-every inclusion `Fin.castLE`. -/
+/-- Window laws consistent under the successive inclusions {name}`Fin.castSucc` are consistent under
+every inclusion {name}`Fin.castLE`. -/
 private theorem map_restrict_castLE_of_map_restrict_castSucc
     (hP : ∀ n, (P (n + 1)).map (restrict Fin.castSucc) = P n) {m n : ℕ} (hmn : m ≤ n) :
     (P n).map (restrict (Fin.castLE hmn)) = P m := by
@@ -153,7 +158,8 @@ private theorem map_restrict_castLE_of_map_restrict_castSucc
       rw [Function.comp_apply, ← restrict_comp, hcomp]
     rw [hfac, ← Measure.map_map (measurable_restrict _) (measurable_restrict _), hP, ih]
 
-/-- The law of the atoms in `J` under the level-`n` window law, extended by `false` to `ℕ`. -/
+/-- The law of the atoms in {lean}`J` under the level-{lean}`n` window law, extended by
+{name}`false` to $`\mathbb{N}`. -/
 private noncomputable def windowAtomLaw (n : ℕ) (J : Finset (Atom L ℕ)) : Measure (∀ _ : J, Bool) :=
   (P n).map fun d => J.restrict (d.extend Fin.val).eval
 
@@ -161,8 +167,8 @@ private theorem measurable_restrict_eval_extend (n : ℕ) (J : Finset (Atom L �
     Measurable fun d : RelationalConfiguration L (Fin n) => J.restrict (d.extend Fin.val).eval :=
   (measurable_restrict_eval J).comp (measurable_extend _)
 
-/-- The law of the atoms in `J` does not depend on the level, as long as the level bounds the
-vertices of the atoms of `J`. -/
+/-- The law of the atoms in {lean}`J` does not depend on the level, as long as the level bounds the
+vertices of the atoms of {lean}`J`. -/
 private theorem windowAtomLaw_eq_of_le
     (hP : ∀ n, (P (n + 1)).map (restrict Fin.castSucc) = P n) {J : Finset (Atom L ℕ)} {m n : ℕ}
     (hJ : ∀ a ∈ J, ∃ b : Atom L (Fin m), b.map Fin.val = a) (hmn : m ≤ n) :
@@ -184,7 +190,7 @@ private theorem windowAtomLaw_eq_of_le
   rw [windowAtomLaw, windowAtomLaw, ← map_restrict_castLE_of_map_restrict_castSucc P hP hmn,
     Measure.map_map (measurable_restrict_eval_extend m J) (measurable_restrict _), ← hread]
 
-/-- A level bounding the vertices of the atoms in `J`. -/
+/-- A level bounding the vertices of the atoms in {lean}`J`. -/
 private noncomputable def atomLevel (J : Finset (Atom L ℕ)) : ℕ :=
   (Atom.exists_forall_map_val J).choose
 
@@ -203,7 +209,7 @@ private instance [∀ n, IsProbabilityMeasure (P n)] (J : Finset (Atom L ℕ)) :
 
 variable {P}
 
-/-- The prescribed law of the atoms in `J` is read off any level bounding their vertices. -/
+/-- The prescribed law of the atoms in {lean}`J` is read off any level bounding their vertices. -/
 private theorem windowAtomFamily_eq (hP : ∀ n, (P (n + 1)).map (restrict Fin.castSucc) = P n)
     {J : Finset (Atom L ℕ)} {n : ℕ} (hJ : ∀ a ∈ J, ∃ b : Atom L (Fin n), b.map Fin.val = a) :
     windowAtomFamily P J = windowAtomLaw P n J := by
@@ -222,10 +228,11 @@ private theorem isProjectiveMeasureFamily_windowAtomFamily
   -- Restricting the atoms in `I` to `J` is restricting to `J` (`restrict₂_comp_restrict`).
   rfl
 
-/-- **Kolmogorov extension for configurations over `ℕ`.** Probability laws on the configurations on
-the windows `Fin n` that are consistent under restriction along the inclusions
-`Fin n → Fin (n + 1)` are the windows of a probability law on the configurations over `ℕ`. This
-law is unique among finite measures by `measure_ext_of_map_restrict_val`. -/
+/-- *Kolmogorov extension for configurations over $`\mathbb{N}`.* Probability laws on the
+configurations on the windows {forward_lean}`Fin n` that are consistent under restriction along the
+inclusions {forward_lean}`Fin n → Fin (n + 1)` are the windows of a probability law on the
+configurations over $`\mathbb{N}`. This law is unique among finite measures by
+{name}`measure_ext_of_map_restrict_val`. -/
 theorem exists_map_restrict_val_eq [∀ n, IsProbabilityMeasure (P n)]
     (hP : ∀ n, (P (n + 1)).map (restrict Fin.castSucc) = P n) :
     ∃ ν : Measure (RelationalConfiguration L ℕ), IsProbabilityMeasure ν ∧

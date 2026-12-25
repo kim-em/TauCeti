@@ -7,6 +7,9 @@ module
 
 import Mathlib.Order.Prod.Lex.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite uncrossing of transportation matrices
@@ -17,11 +20,13 @@ processes corners in row-major order. At a fixed corner, every transfer removes 
 entry from its row to the right or its column below, without creating another such entry.
 Once that corner is settled, subsequent corners preserve it.
 
-This proves termination of this pivot strategy for arbitrary nonnegative real probability
-masses. It makes no termination claim for arbitrary choices of crossing pairs. Every transfer
-decreases any Monge cost weakly, so the finite sequence also gives a cost comparison with its
-endpoint. The main result is `TransportMatrix.exists_uncrossSteps_isMonotone`; the uncrossing
-relation and its cost comparison lemmas are defined in `Uncrossing.Basic`.
+This proves termination of this pivot strategy for arbitrary nonnegative real probability masses. It
+makes no termination claim for arbitrary choices of crossing pairs. Every transfer decreases any
+Monge cost weakly, so the finite sequence also gives a cost comparison with its endpoint. The main
+result is
+{forward (full := TauCeti.TransportMatrix.exists_uncrossSteps_isMonotone)}`TransportMatrix.exists_uncrossSteps_isMonotone`;
+the uncrossing relation and its cost comparison lemmas are defined in
+{module}`TauCeti.MeasureTheory.OptimalTransport.Finite.Uncrossing.Basic`.
 -/
 
 public section
@@ -44,8 +49,9 @@ private def arms (A : TransportMatrix μ ν) (q : ι × κ) : Finset (ι × κ) 
   Finset.univ.filter fun p ↦
     (p.1 = q.1 ∧ q.2 < p.2 ∨ q.1 < p.1 ∧ p.2 = q.2) ∧ 0 < A.toRealFun p
 
-/-- If the arms of `B` lie among the arms of `A`, and one of the two positive entries `(a, j)`,
-`(i, b)` of `A` is zero in `B`, then `B` has strictly fewer positive arm entries at `(a, b)`. -/
+/-- If the arms of {lean}`B` lie among the arms of {lean}`A`, and one of the two positive entries
+$`(a, j)`, $`(i, b)` of {lean}`A` is zero in {lean}`B`, then {lean}`B` has strictly fewer positive
+arm entries at $`(a, b)`. -/
 private theorem arms_card_lt_of_subset {A B : TransportMatrix μ ν} {a i : ι} {b j : κ}
     (hrow : 0 < A.toRealFun (a, j)) (hcol : 0 < A.toRealFun (i, b))
     (hi : a < i) (hj : b < j)
@@ -70,7 +76,7 @@ private theorem arms_card_lt_of_subset {A B : TransportMatrix μ ν} {a i : ι} 
     rw [hz] at this
     exact lt_irrefl _ this
 
-/-- A transfer at the corner `(a, b)` preserves every settled corner that precedes it in
+/-- A transfer at the corner $`(a, b)` preserves every settled corner that precedes it in
 row-major order. -/
 private theorem settled_of_uncross_of_toLex_lt {A B : TransportMatrix μ ν} {a i : ι} {b j : κ}
     {δ : ℝ} {_ : DecidableEq (ι × κ)} (hi : a < i) (hj : b < j)

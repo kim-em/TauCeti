@@ -6,18 +6,22 @@ Authors: Claude
 module
 
 public import Mathlib.Probability.Kernel.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing a probability law by a map from the unit interval
 
-Every standard Borel probability space `(Ω, μ)` receives a measure-preserving map from
-`(I, volume)`: there is `f : I → Ω` with `volume.map f = μ`. This is Theorem A.9 of Janson's
-*Graphons, cut norm and distance, couplings and rearrangements*.
+Every standard Borel probability space $`(\Omega, \mu)` receives a measure-preserving map from
+$`(I, \operatorname{volume})`: there is $`f : I \to \Omega` with
+$`\operatorname{volume}.\operatorname{map}(f) = \mu`. This is Theorem A.9 of Janson's _Graphons, cut
+norm and distance, couplings and rearrangements_.
 
-**Atoms are allowed.** No atomless hypothesis appears, and none is needed: the statement is an
-existence claim about a map *into* `Ω`, not a bijection, so a law concentrated on finitely many
-points is realized by a step function on `I`. The regressions below pin this down at a Dirac mass,
-at a finite mixture, and at a mixture of an atom with a continuous part — the cases where an
+*Atoms are allowed.* No atomless hypothesis appears, and none is needed: the statement is an
+existence claim about a map _into_ $`\Omega`, not a bijection, so a law concentrated on finitely
+many points is realized by a step function on $`I`. The regressions below pin this down at a Dirac
+mass, at a finite mixture, and at a mixture of an atom with a continuous part — the cases where an
 atomless reading of the theorem would fail.
 
 This is the transport underlying the identification of coupling cut distance with the classical
@@ -26,20 +30,22 @@ of such maps. That identification is not proved here.
 
 ## Main results
 
-* `MeasureTheory.Measure.exists_measurePreserving_from_unitInterval` — a measure-preserving
-  `f : I → Ω` realizing any standard-Borel probability law.
+* {forward}`MeasureTheory.Measure.exists_measurePreserving_from_unitInterval` — a measure-preserving
+  $`f : I \to \Omega` realizing any standard-Borel probability law.
 
 ## Implementation
 
-Mathlib's `MeasureTheory.Measure.exists_measurable_map_eq` already supplies the function and the
-pushforward identity; the content here is packaging them as `MeasurePreserving`, which is
-definitionally that pair. Mathlib states it with `[Nonempty Ω]`, which is not carried here: a
-probability measure on `Ω` already forces `Ω` to be nonempty, and
-`nonempty_of_isProbabilityMeasure` supplies the instance inside the proof.
+Mathlib's {name}`MeasureTheory.Measure.exists_measurable_map_eq` already supplies the function and
+the pushforward identity; the content here is packaging them as
+{name (full := MeasureTheory.MeasurePreserving)}`MeasurePreserving`, which is definitionally that
+pair. Mathlib states it with {forward_lean}`[Nonempty Ω]`, which is not carried here: a probability
+measure on $`\Omega` already forces $`\Omega` to be nonempty, and
+{name (full := MeasureTheory.nonempty_of_isProbabilityMeasure)}`nonempty_of_isProbabilityMeasure`
+supplies the instance inside the proof.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Theorem A.9.
 -/
 
@@ -53,11 +59,11 @@ namespace MeasureTheory.Measure
 
 variable {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω]
 
-/-- **Janson A.9.** Every standard Borel probability space receives a measure-preserving map from
+/-- *Janson A.9.* Every standard Borel probability space receives a measure-preserving map from
 the unit interval with Lebesgue measure.
 
-No atomless hypothesis is needed: `μ` may be a Dirac mass, a finite mixture, or a mixture of atoms
-with a continuous part. -/
+No atomless hypothesis is needed: {lean}`μ` may be a Dirac mass, a finite mixture, or a mixture of
+atoms with a continuous part. -/
 theorem exists_measurePreserving_from_unitInterval (μ : Measure Ω) [IsProbabilityMeasure μ] :
     ∃ f : I → Ω, MeasurePreserving f volume μ := by
   have := nonempty_of_isProbabilityMeasure μ
@@ -65,9 +71,9 @@ theorem exists_measurePreserving_from_unitInterval (μ : Measure Ω) [IsProbabil
 
 /-! ### Regressions: the atomic cases
 
-`exists_measurePreserving_from_unitInterval` is stated without an atomless hypothesis. These three
-instantiations are what that buys, and they fail for any formulation that quietly assumes `μ` has
-no atoms. -/
+{forward}`exists_measurePreserving_from_unitInterval` is stated without an atomless hypothesis.
+These three instantiations are what that buys, and they fail for any formulation that quietly
+assumes $`\mu` has no atoms. -/
 
 /-- Regression: a Dirac mass is realized, by the constant map. -/
 private theorem exists_measurePreserving_from_unitInterval_dirac (a : Ω) :

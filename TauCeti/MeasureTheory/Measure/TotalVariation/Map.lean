@@ -8,44 +8,51 @@ module
 public import Mathlib.MeasureTheory.Measure.Trim
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import Mathlib.MeasureTheory.Measure.AEMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction and invariance of total variation under measurable maps
 
 Pushing two measures forward along a measurable map cannot increase their largest eventwise excess
-`⨆ (A) (_ : MeasurableSet A), μ A - ν A`, because every measurable event in the codomain pulls back
-to a measurable event in the domain with the same pushed-forward masses. Summing the two
-one-sided excesses gives the **data processing inequality** for extended and real-valued total
-variation distance (`MeasureTheory.etvDist_map_le`, `MeasureTheory.tvDist_map_le`), as well as
-contraction under restriction to a sub-σ-algebra (`MeasureTheory.etvDist_trim_le`,
-`MeasureTheory.tvDist_trim_le`).
+$`\sup_{A \text{ measurable}} \left(\mu(A) - \nu(A)\right)`, because every measurable event in the
+codomain pulls back to a measurable event in the domain with the same pushed-forward masses. Summing
+the two one-sided excesses gives the *data processing inequality* for extended and real-valued total
+variation distance ({forward}`MeasureTheory.etvDist_map_le`,
+{forward}`MeasureTheory.tvDist_map_le`), as well as contraction under restriction to a sub-σ-algebra
+({forward}`MeasureTheory.etvDist_trim_le`, {forward}`MeasureTheory.tvDist_trim_le`).
 
-All contraction statements hold in full generality without finiteness assumptions on `μ` or `ν`,
-and require only almost-everywhere measurability of `f` with respect to each measure
-(`AEMeasurable f μ` and `AEMeasurable f ν`). Almost-everywhere measurability cannot be dropped:
-when `f` is not `μ`-almost-everywhere measurable and `μ ≠ 0`, `Measure.map` returns a unit Dirac
-mass, which increases excess and `etvDist` when `μ Set.univ < 1` (comparing with `0`), and increases
-`tvDist` from `0` to `1` when `μ` is infinite. Under `AEMeasurable f μ` and `AEMeasurable f ν`,
-finiteness of `μ.map f` and `ν.map f` is equivalent to finiteness of `μ` and `ν`, so both finite
-and infinite cases are preserved.
+All contraction statements hold in full generality without finiteness assumptions on $`\mu` or
+$`\nu`, and require only almost-everywhere measurability of $`f` with respect to each measure
+({name}`AEMeasurable` with respect to $`\mu` and to $`\nu`). Almost-everywhere measurability
+cannot be dropped: when $`f` is not $`\mu`-almost-everywhere measurable and $`\mu \ne 0`,
+{name (full := MeasureTheory.Measure.map)}`Measure.map` returns a unit Dirac mass, which increases
+excess and {forward_lean (ns := MeasureTheory)}`etvDist` when $`\mu(\mathrm{univ}) < 1` (comparing
+with $`0`), and increases {forward_lean (ns := MeasureTheory)}`tvDist` from $`0` to $`1` when
+$`\mu` is infinite. Under {name}`AEMeasurable` with respect to $`\mu` and $`\nu`, finiteness of
+$`f_*\mu` and $`f_*\nu` is equivalent to finiteness of $`\mu` and $`\nu`, so both finite and
+infinite cases are preserved.
 
-When `f` is a measurable embedding, every measurable event `A` in the domain is the preimage of
-its measurable image `f '' A`, so eventwise excess, `etvDist`, and `tvDist` are preserved with
-equality (`MeasurableEmbedding.iSup_measure_map_sub`, `MeasurableEmbedding.etvDist_map`,
-`MeasurableEmbedding.tvDist_map`), and in particular under measurable equivalences.
+When $`f` is a measurable embedding, every measurable event $`A` in the domain is the preimage of
+its measurable image $`f '' A`, so eventwise excess, {forward_lean (ns := MeasureTheory)}`etvDist`,
+and {forward_lean (ns := MeasureTheory)}`tvDist` are preserved with equality
+({forward}`MeasurableEmbedding.iSup_measure_map_sub`, {forward}`MeasurableEmbedding.etvDist_map`,
+{forward}`MeasurableEmbedding.tvDist_map`), and in particular under measurable equivalences.
 
 ## Main statements
 
-* `MeasureTheory.iSup_measure_map_sub_le`, `MeasureTheory.iSup_measure_map_sub_le_of_aemeasurable`:
-  eventwise excess contracts under measurable and almost-everywhere measurable pushforwards;
-* `MeasureTheory.etvDist_map_le`, `MeasureTheory.tvDist_map_le`: data processing inequalities for
-  extended and real total variation distance;
-* `MeasureTheory.iSup_measure_trim_sub_le`, `MeasureTheory.etvDist_trim_le`,
-  `MeasureTheory.tvDist_trim_le`: contraction under restriction to a sub-σ-algebra;
-* `MeasurableEmbedding.iSup_measure_map_sub`, `MeasurableEmbedding.etvDist_map`,
-  `MeasurableEmbedding.tvDist_map`: invariance under measurable embeddings;
-* `MeasurableEquiv.iSup_measure_map_sub`, `MeasurableEquiv.etvDist_map`,
-  `MeasurableEquiv.tvDist_map`: invariance under measurable equivalences.
+* {forward}`MeasureTheory.iSup_measure_map_sub_le`,
+  {forward}`MeasureTheory.iSup_measure_map_sub_le_of_aemeasurable`: eventwise excess contracts under
+  measurable and almost-everywhere measurable pushforwards;
+* {forward}`MeasureTheory.etvDist_map_le`, {forward}`MeasureTheory.tvDist_map_le`: data processing
+  inequalities for extended and real total variation distance;
+* {forward}`MeasureTheory.iSup_measure_trim_sub_le`, {forward}`MeasureTheory.etvDist_trim_le`,
+  {forward}`MeasureTheory.tvDist_trim_le`: contraction under restriction to a sub-σ-algebra;
+* {forward}`MeasurableEmbedding.iSup_measure_map_sub`, {forward}`MeasurableEmbedding.etvDist_map`,
+  {forward}`MeasurableEmbedding.tvDist_map`: invariance under measurable embeddings;
+* {forward}`MeasurableEquiv.iSup_measure_map_sub`, {forward}`MeasurableEquiv.etvDist_map`,
+  {forward}`MeasurableEquiv.tvDist_map`: invariance under measurable equivalences.
 -/
 
 public section
@@ -60,7 +67,8 @@ section Map
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 /-- Pushing two measures forward along a map that is almost everywhere measurable for each measure
-contracts their largest eventwise excess. No finiteness assumption on `μ` or `ν` is needed. -/
+contracts their largest eventwise excess. No finiteness assumption on {lean}`μ` or {lean}`ν` is
+needed. -/
 theorem iSup_measure_map_sub_le_of_aemeasurable {μ ν : Measure α} {f : α → β}
     (hμ : AEMeasurable f μ) (hν : AEMeasurable f ν) :
     (⨆ (B : Set β) (_ : MeasurableSet B), μ.map f B - ν.map f B) ≤
@@ -73,7 +81,7 @@ theorem iSup_measure_map_sub_le_of_aemeasurable {μ ν : Measure α} {f : α →
   exact le_iSup₂ (f := fun (A : Set α) (_ : MeasurableSet A) => μ A - ν A)
     (hf.mk f ⁻¹' B) (hf.measurable_mk hB)
 
-/-- **Data processing inequality for eventwise excess.** Pushing two measures forward along a
+/-- *Data processing inequality for eventwise excess.* Pushing two measures forward along a
 measurable map contracts their largest eventwise excess. -/
 theorem iSup_measure_map_sub_le (μ ν : Measure α) {f : α → β} (hf : Measurable f) :
     (⨆ (B : Set β) (_ : MeasurableSet B), μ.map f B - ν.map f B) ≤
@@ -92,7 +100,7 @@ theorem etvDist_map_le_of_aemeasurable {μ ν : Measure α} {f : α → β}
       (iSup_measure_map_sub_le_of_aemeasurable hν hμ)
   · simp [etvDist_of_not_isFiniteMeasure h]
 
-/-- **Data processing inequality** for extended total variation distance and measurable maps. -/
+/-- *Data processing inequality* for extended total variation distance and measurable maps. -/
 theorem etvDist_map_le (μ ν : Measure α) {f : α → β} (hf : Measurable f) :
     etvDist (μ.map f) (ν.map f) ≤ etvDist μ ν :=
   etvDist_map_le_of_aemeasurable hf.aemeasurable hf.aemeasurable
@@ -108,7 +116,7 @@ theorem tvDist_map_le_of_aemeasurable {μ ν : Measure α} {f : α → β}
   · rw [tvDist_of_not_isFiniteMeasure h, tvDist_of_not_isFiniteMeasure]
     rwa [Measure.isFiniteMeasure_map_iff hμ, Measure.isFiniteMeasure_map_iff hν]
 
-/-- **Data processing inequality** for real-valued total variation distance and measurable maps. -/
+/-- *Data processing inequality* for real-valued total variation distance and measurable maps. -/
 theorem tvDist_map_le (μ ν : Measure α) {f : α → β} (hf : Measurable f) :
     tvDist (μ.map f) (ν.map f) ≤ tvDist μ ν :=
   tvDist_map_le_of_aemeasurable hf.aemeasurable hf.aemeasurable
@@ -126,13 +134,13 @@ theorem iSup_measure_trim_sub_le (μ ν : Measure[m₀] α) (hm : m ≤ m₀) :
   simp_rw [trim_eq_map]
   exact @iSup_measure_map_sub_le α α m₀ m μ ν id (measurable_id'' hm)
 
-/-- **Data processing inequality** for extended total variation distance and sub-σ-algebras. -/
+/-- *Data processing inequality* for extended total variation distance and sub-σ-algebras. -/
 theorem etvDist_trim_le (μ ν : Measure[m₀] α) (hm : m ≤ m₀) :
     etvDist (μ.trim hm) (ν.trim hm) ≤ etvDist μ ν := by
   simp_rw [trim_eq_map]
   exact @etvDist_map_le α α m₀ m μ ν id (measurable_id'' hm)
 
-/-- **Data processing inequality** for real-valued total variation distance and sub-σ-algebras. -/
+/-- *Data processing inequality* for real-valued total variation distance and sub-σ-algebras. -/
 theorem tvDist_trim_le (μ ν : Measure[m₀] α) (hm : m ≤ m₀) :
     tvDist (μ.trim hm) (ν.trim hm) ≤ tvDist μ ν := by
   simp_rw [trim_eq_map]

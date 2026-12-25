@@ -8,27 +8,34 @@ module
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower density bounds pass to limits of measures
 
-Let measures `μs i` and sets `Z i` be given along a nontrivial filter, and let `x` be a limit of
-points of `Z i`. Suppose that near `x`, the measure `μs i` of each closed ball centred at a point
-of `Z i` with radius `ρ ∈ [h i, ρ₀]` is at least `c ρ ^ d`, where the smallest admissible radius
-`h i` tends to zero. If the limit superior of `μs i (closedBall x ρ)` is at most
-`μ (closedBall x ρ)`, then `c ρ ^ d ≤ μ (closedBall x ρ)`
-(`MeasureTheory.Measure.le_measure_closedBall_of_limsup_le`). Indeed, `x` is eventually within
-`ρ - ρ'` of some point `y ∈ Z i`, so `closedBall y ρ' ⊆ closedBall x ρ`; finally `ρ' → ρ`.
+Let measures $`\mu_s(i)` and sets $`Z(i)` be given along a nontrivial filter, and let $`x` be a
+limit of points of $`Z(i)`. Suppose that near $`x`, the measure $`\mu_s(i)` of each closed ball
+centred at a point of $`Z(i)` with radius $`\rho \in [h i, \rho_0]` is at least $`c \rho^d`, where
+the smallest admissible radius $`h(i)` tends to zero. If the limit superior of
+$`\mu_s(i)(\operatorname{closedBall}(x, \rho))` is at most
+$`\mu(\operatorname{closedBall}(x, \rho))`, then
+$`c(\rho)^d \le \mu(\operatorname{closedBall}(x, \rho))`
+({forward}`MeasureTheory.Measure.le_measure_closedBall_of_limsup_le`). Indeed, $`x` is eventually
+within $`\rho - \rho'` of some point $`y \in Z i`, so
+$`\operatorname{closedBall}(y, \rho') \subseteq \operatorname{closedBall}(x, \rho)`; finally
+$`\rho' \to \rho`.
 
 The limit superior bound is the portmanteau inequality for the closed ball, so this one argument
 serves both weak limits of finite measures
-(`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`) and vague limits of locally
-finite measures
-(`MeasureTheory.Measure.le_measure_closedBall_of_tendsto_integral_compactlySupported`).
+({name (scope := "TauCeti.MeasureTheory.Measure.FiniteMeasure.LowerDensity")}`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`)
+and vague limits of locally finite measures
+({name (scope := "TauCeti.MeasureTheory.Measure.Vague.LowerDensity")}`MeasureTheory.Measure.le_measure_closedBall_of_tendsto_integral_compactlySupported`).
 
 ## References
 
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Chapter 1 (weak convergence
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Chapter 1 (weak convergence
   of Radon measures and the limit superior bound on compact sets).
 -/
 
@@ -41,12 +48,13 @@ namespace MeasureTheory.Measure
 
 variable {X ι : Type*} [MetricSpace X] [MeasurableSpace X]
 
-/-- **Lower density bounds pass to limits.** Let `h i → 0` along a nontrivial filter, and let `x`
-be a limit of points of `Z i`: for every `ε > 0`, eventually some point of `Z i` lies within `ε`
-of `x`. Suppose that, for some neighbourhood `U` of `x`, eventually
-`c ρ ^ d ≤ μs i (closedBall y ρ)` for every `y ∈ Z i ∩ U` and every radius `h i ≤ ρ ≤ ρ₀`. If
-`0 < ρ ≤ ρ₀` and the limit superior of `μs i (closedBall x ρ)` is at most `μ (closedBall x ρ)`,
-then `c ρ ^ d ≤ μ (closedBall x ρ)`. -/
+/-- *Lower density bounds pass to limits.* Let $`h i \to 0` along a nontrivial filter, and let
+{lean}`x` be a limit of points of $`Z(i)`: for every $`\varepsilon > 0`, eventually some point of
+$`Z(i)` lies within $`\varepsilon` of {lean}`x`. Suppose that, for some neighbourhood {lean}`U` of
+{lean}`x`, eventually $`c\rho^d \le \mu_s(i)(\operatorname{closedBall}(y, \rho))` for every
+$`y \in Z i \cap U` and every radius $`h i \le \rho \le \rho_0`. If $`0 < \rho \le \rho_0` and the
+limit superior of $`\mu_s(i)(\operatorname{closedBall}(x, \rho))` is at most
+{lean}`μ (closedBall x ρ)`, then $`c(\rho)^d \le \mu(\operatorname{closedBall}(x, \rho))`. -/
 theorem le_measure_closedBall_of_limsup_le {l : Filter ι} [l.NeBot] {μs : ι → Measure X}
     {μ : Measure X} {Z : ι → Set X} {h : ι → ℝ} {d : ℕ} {x : X}
     (hx : ∀ ε > 0, ∀ᶠ i in l, ∃ y ∈ Z i, dist y x < ε) (hh : Tendsto h l (𝓝 0))

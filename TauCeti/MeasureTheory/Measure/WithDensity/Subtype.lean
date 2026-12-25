@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 
 import TauCeti.MeasureTheory.Measure.Subtype
 
+set_option doc.verso true
+
 /-!
 # Densities on a subtype
 
@@ -33,7 +35,7 @@ theorem withDensity_comap_apply (hs : MeasurableSet s) (f : α → ℝ≥0∞)
     (μ.comap ((↑) : s → α)).withDensity (fun x ↦ f x) A = ∫⁻ x in (↑) '' A, f x ∂μ := by
   rw [withDensity_apply _ hA, setLIntegral_subtype hs A f]
 
-/-- An ambient density of integral one on `s` induces a probability measure on the subtype. -/
+/-- An ambient density of integral one on {lean}`s` induces a probability measure on the subtype. -/
 theorem isProbabilityMeasure_withDensity_comap (hs : MeasurableSet s) {f : α → ℝ≥0∞}
     (hf : ∫⁻ x in s, f x ∂μ = 1) :
     IsProbabilityMeasure ((μ.comap ((↑) : s → α)).withDensity fun x ↦ f x) := by

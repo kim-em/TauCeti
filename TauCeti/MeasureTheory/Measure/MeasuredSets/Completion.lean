@@ -8,25 +8,28 @@ module
 public import Mathlib.MeasureTheory.Measure.MeasuredSets
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import TauCeti.Topology.EMetricSpace.SeparationQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable sets modulo null sets and completion
 
-Completing a measure adds measurable sets, but adds no new classes of sets modulo null sets.
-The inclusion of the original measurable sets preserves the symmetric-difference extended
-distance, and an original set is inseparable from a completed one exactly when they agree almost
-everywhere. On separation quotients the inclusion therefore induces a canonical isometric
-equivalence, `MeasureTheory.Measure.completionMeasuredSetsIsometryEquiv`, whose inverse sends a
-null measurable set to the class of any original measurable representative. No finiteness or
-σ-finiteness assumption on the ambient measure is needed. The finite-measure counterpart is
-`TauCeti.FiniteMeasuredSets.completionIsometryEquiv`.
+Completing a measure adds measurable sets, but adds no new classes of sets modulo null sets. The
+inclusion of the original measurable sets preserves the symmetric-difference extended distance, and
+an original set is inseparable from a completed one exactly when they agree almost everywhere. On
+separation quotients the inclusion therefore induces a canonical isometric equivalence,
+{forward}`MeasureTheory.Measure.completionMeasuredSetsIsometryEquiv`, whose inverse sends a null
+measurable set to the class of any original measurable representative. No finiteness or σ-finiteness
+assumption on the ambient measure is needed. The finite-measure counterpart is
+{name (scope := "TauCeti.MeasureTheory.Measure.FiniteMeasuredSets")}`TauCeti.FiniteMeasuredSets.completionIsometryEquiv`.
 
 This allows the metric separability criterion for Bochner spaces to be transported between a
 measure and its completion without choosing representatives for individual functions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Definition 1.2.27 and Proposition 1.2.29.
 -/
 

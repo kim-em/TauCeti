@@ -7,13 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.Group.Action
 public import TauCeti.MeasureTheory.Measure.Vague.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries of vague limits
 
-For a continuous action, `HasVagueLimit.measurePreserving_smul` gives invariance of a
-regular vague limit under a limit of group elements. It suffices that the elements
-frequently preserve the corresponding measures.
+For a continuous action,
+{forward (full := MeasureTheory.HasVagueLimit.measurePreserving_smul)}`HasVagueLimit.measurePreserving_smul`
+gives invariance of a regular vague limit under a limit of group elements. It suffices that the
+elements frequently preserve the corresponding measures.
 -/
 
 public section

@@ -10,18 +10,20 @@ public import TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Discriminant
 import TauCeti.MeasureTheory.Measure.Matrix.CharpolyDiscriminant
 
+set_option doc.verso true
+
 /-!
 # Almost every self-adjoint matrix has simple spectrum
 
 The matrix discriminant is nonzero at a diagonal with distinct entries
-(`Matrix.discr_diagonal_ne_zero_iff`), and on self-adjoint matrices it vanishes exactly at the
-matrices with a repeated eigenvalue (`Matrix.IsHermitian.discr_ne_zero_iff`).
-Applying `MeasureTheory.Measure.ae_discr_ne_zero` to the inclusion of the self-adjoint
+({name}`Matrix.discr_diagonal_ne_zero_iff`), and on self-adjoint matrices it vanishes exactly at the
+matrices with a repeated eigenvalue ({name}`Matrix.IsHermitian.discr_ne_zero_iff`).
+Applying {name}`MeasureTheory.Measure.ae_discr_ne_zero` to the inclusion of the self-adjoint
 subspace, a self-adjoint matrix sampled from a law absolutely continuous with respect to an
 additive Haar measure, such as Frobenius volume, has distinct eigenvalues almost surely.
 
 The discriminant argument is the one used in Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010), proof of Theorem 2.5.2.
+_An Introduction to Random Matrices_ (2010), proof of Theorem 2.5.2.
 -/
 
 public section

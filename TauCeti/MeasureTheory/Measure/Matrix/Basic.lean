@@ -10,25 +10,29 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Matrix
 public import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure rank of matrices with a density
 
 A rectangular matrix over a measurable integral domain, sampled from a law absolutely continuous
-with respect to product `volume`, has maximal rank almost surely when `volume` on the scalar
-type is sigma-finite and vanishes on singletons (`NullSingletonClass`). More precisely, each
-fixed square submatrix selected by embeddings has nonzero determinant
-almost surely. The determinant polynomial is
-Mathlib's `Matrix.mvPolynomialX`, renamed along the selected coordinates; its zero locus is null
-by `MvPolynomial.volume_setOfPred_eval_eq_zero`.
+with respect to product {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, has maximal rank
+almost surely when {name (full := MeasureTheory.MeasureSpace.volume)}`volume` on the scalar type is
+sigma-finite and vanishes on singletons
+({forward_lean (ns := MeasureTheory.Measure)}`NullSingletonClass`). More precisely, each fixed
+square submatrix selected by embeddings has nonzero determinant almost surely. The determinant
+polynomial is Mathlib's {name}`Matrix.mvPolynomialX`, renamed along the selected coordinates; its
+zero locus is null by {name}`MvPolynomial.volume_setOfPred_eval_eq_zero`.
 
-In particular this applies to Lebesgue measure over both `ℝ` and `ℂ`. The results apply to
-dependent entries as well as independent ones, provided the joint law has a density.
-Empty row, column, and minor index types are allowed.
+In particular this applies to Lebesgue measure over both $`\mathbb{R}` and $`\mathbb{C}`. The
+results apply to dependent entries as well as independent ones, provided the joint law has a
+density. Empty row, column, and minor index types are allowed.
 
 Over a measurable field, rank sublevel sets and exact-rank strata are measurable. The maximal-rank
 conclusion over an integral domain is available both for function-valued arrays and for the
-bundled `Matrix` type.
+bundled {name}`Matrix` type.
 -/
 
 public section
@@ -37,7 +41,7 @@ open MeasureTheory
 
 namespace Matrix
 
-/-- Matrices over a measurable field of rank at most `k` form a measurable set. -/
+/-- Matrices over a measurable field of rank at most {lean}`k` form a measurable set. -/
 theorem measurableSet_setOfPred_rank_le {m n K : Type*} [Finite m] [Finite n]
     [Field K] [MeasurableSpace K] [MeasurableSingletonClass K]
     [MeasurableAdd₂ K] [MeasurableMul₂ K] (k : ℕ) :
@@ -52,7 +56,7 @@ theorem measurableSet_setOfPred_rank_le {m n K : Type*} [Finite m] [Finite n]
       (by fun_prop : Measurable (fun A : Matrix m n K ↦ fun q ↦ A (r q.1) (c q.2)))
   simpa only [Set.preimage_ofPred_eq, Matrix.eval_det_mvPolynomialX, Matrix.submatrix] using h
 
-/-- Matrices over a measurable field of rank exactly `k` form a measurable set. -/
+/-- Matrices over a measurable field of rank exactly {lean}`k` form a measurable set. -/
 theorem measurableSet_setOfPred_rank_eq {m n K : Type*} [Finite m] [Finite n]
     [Field K] [MeasurableSpace K] [MeasurableSingletonClass K]
     [MeasurableAdd₂ K] [MeasurableMul₂ K] (k : ℕ) :

@@ -8,22 +8,25 @@ module
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing a coupling along a source partition
 
 A coupling with atomless source can be realized by a single measurable transport map at the
-resolution of any countable measurable source partition. For each cell `A i`, its graph plan
-agrees with the coupling on every rectangle `A i × B`, retaining the entire target law within
+resolution of any countable measurable source partition. For each cell $`A(i)`, its graph plan
+agrees with the coupling on every rectangle $`A i \times B`, retaining the entire target law within
 that cell, rather than just the masses of a chosen target partition.
 
 The construction transports the restricted source on each cell to the second marginal of the
 coupling restricted to that cell, then glues the maps. The gluing step,
-`TauCeti.IsCoupling.exists_measurePreserving_restrict`, applies to any disjoint measurable pieces
-covering the coupling and any disjoint source sets of matching masses. This is the
+{forward}`TauCeti.IsCoupling.exists_measurePreserving_restrict`, applies to any disjoint measurable
+pieces covering the coupling and any disjoint source sets of matching masses. This is the
 measure-theoretic step in approximating couplings by graph plans: increasingly fine source
-partitions retain increasingly more information about the original coupling. No topology is
-needed for this step.
+partitions retain increasingly more information about the original coupling. No topology is needed
+for this step.
 
 ## References
 
@@ -43,10 +46,10 @@ variable {X Y ι : Type*} [MeasurableSpace X] [StandardBorelSpace X]
   {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)}
   [IsFiniteMeasure μ] [NullSingletonClass μ]
 
-/-- Let `π` be concentrated on a union of disjoint measurable pieces `S i`, and let `Z i` be
-disjoint measurable source sets with `μ (Z i) = π (S i)`. Then one transport map sends `μ`
-restricted to each `Z i` to the second marginal of `π` restricted to `S i`, and the sets `Z i`
-exhaust `μ`. -/
+/-- Let {lean}`π` be concentrated on a union of disjoint measurable pieces $`S(i)`, and let $`Z(i)`
+be disjoint measurable source sets with {lean}`∀ i, μ (Z i) = π (S i)`. Then one transport map sends
+{lean}`μ` restricted to each $`Z(i)` to the second marginal of {lean}`π` restricted to $`S(i)`, and
+the sets $`Z(i)` exhaust {lean}`μ`. -/
 theorem exists_measurePreserving_restrict (hπ : IsCoupling π μ ν) {S : ι → Set (X × Y)}
     (hSm : ∀ i, MeasurableSet (S i)) (hSd : Pairwise (Disjoint on S))
     (hScov : ∀ᵐ z ∂π, z ∈ ⋃ i, S i) {Z : ι → Set X} (hZm : ∀ i, MeasurableSet (Z i))
@@ -77,7 +80,8 @@ theorem exists_measurePreserving_restrict (hπ : IsCoupling π μ ν) {S : ι �
   refine ⟨T, hsum ▸ hT, fun i ↦ ?_, hZcov⟩
   simpa [A, ν', (Option.some_injective ι).extend_apply] using hTA (some i)
 
-/-- The countable case of `TauCeti.IsCoupling.exists_measurePreserving_graphPlan_prod_eq`. -/
+/-- The countable case of {forward}`TauCeti.IsCoupling.exists_measurePreserving_graphPlan_prod_eq`.
+-/
 private theorem exists_measurePreserving_graphPlan_prod_eq_of_countable (hπ : IsCoupling π μ ν)
     {A : ι → Set X} (hAm : ∀ i, MeasurableSet (A i))
     (hAd : Pairwise (Disjoint on A)) (hAu : (⋃ i, A i) = univ) :
@@ -125,9 +129,9 @@ theorem exists_measurePreserving_graphPlan_prod_eq (hπ : IsCoupling π μ ν)
     refine measure_mono_null (prod_mono_right (subset_univ B)) ?_
     rw [hπ.measure_prod_univ (hAm i), h0]
 
-/-- After observing the source through a countable-valued measurable map `q`, every coupling
-with atomless source is exactly the joint law of `q` and a measurable transport map. Thus the
-coupling and its graph-plan realization have identical pushforwards under `Prod.map q id`. -/
+/-- After observing the source through a countable-valued measurable map {lean}`q`, every coupling
+with atomless source is exactly the joint law of {lean}`q` and a measurable transport map. Thus the
+coupling and its graph-plan realization have identical pushforwards under {lean}`Prod.map q id`. -/
 theorem exists_measurePreserving_map_graphPlan_eq (hπ : IsCoupling π μ ν)
     [MeasurableSpace ι] {q : X → ι} (hq : Measurable q) :
     ∃ T : X → Y, MeasurePreserving T μ ν ∧

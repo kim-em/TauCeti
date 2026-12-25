@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Analysis.Convex.L1Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume of a weighted cross-polytope
@@ -19,27 +22,29 @@ Euclidean volume is the volume of the coordinate ℓ¹ unit ball, multiplied by 
 basis determinant and divided by the product of the weights. This is the volume calculation
 used in the lower bound of Minkowski's second theorem.
 
-For an arbitrary additive Haar measure `μ` on a finite-dimensional real normed space, the same
-cross-polytope has measure `2 ^ n / n! / ∏ i, a i` times the measure of the fundamental
-parallelepiped of `b` (`Module.Basis.addHaar_weighted_crosspolytope`). No inner product is needed:
-the coordinates of `b` carry `μ` to a multiple of Lebesgue measure on `ι → ℝ`, and the multiple is
-the measure of the fundamental parallelepiped.
+For an arbitrary additive Haar measure $`\mu` on a finite-dimensional real normed space, the same
+cross-polytope has measure $`2^n / n! / \prod_i a(i)` times the measure of the fundamental
+parallelepiped of $`b` ({forward}`Module.Basis.addHaar_weighted_crosspolytope`). No inner product is
+needed: the coordinates of $`b` carry $`\mu` to a multiple of Lebesgue measure on
+$`\iota \to \mathbb{R}`, and the multiple is the measure of the fundamental parallelepiped.
 
-The general formula transports `μ` to Lebesgue measure by
-`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`, writes the cross-polytope as
-the preimage of the `ℓ¹` ball under a diagonal map, and applies Mathlib's
-`MeasureTheory.Measure.addHaar_preimage_linearMap` and `TauCeti.volume_l1Ball`. The Euclidean
-formula is its special case `μ = volume`: by `ZSpan.measure_fundamentalDomain` and
-`OrthonormalBasis.volume_parallelepiped`, the fundamental domain of `b` has volume `|det_o b|`.
+The general formula transports $`\mu` to Lebesgue measure by
+{name}`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`, writes the
+cross-polytope as the preimage of the $`\mathcal{l}^1` ball under a diagonal map, and applies
+Mathlib's {name}`MeasureTheory.Measure.addHaar_preimage_linearMap` and
+{name}`TauCeti.volume_l1Ball`. The Euclidean formula is its special case
+$`\mu = \operatorname{volume}`: by {name}`ZSpan.measure_fundamentalDomain` and
+{name}`OrthonormalBasis.volume_parallelepiped`, the fundamental domain of $`b` has volume
+$`|\det_o b|`.
 
 With nonnegative weights the weighted cross-polytope lies in the weighted box
-`{x | ∀ i, a i * |c x i| ≤ 1}`, for any choice `c` of coordinates
-(`TauCeti.weighted_crosspolytope_subset_weighted_box`).
+$`\{x \mid \forall i,\ a(i) \cdot |c(x, i)| \le 1\}`, for any choice $`c` of coordinates
+({forward}`TauCeti.weighted_crosspolytope_subset_weighted_box`).
 
 ## References
 
-* J.-H. Evertse, *Geometry of Numbers*, §2.3, lower-bound proof of Theorem 2.9,
-  printed p.27: <https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf>.
+* J.-H. Evertse, _Geometry of Numbers_, §2.3, lower-bound proof of Theorem 2.9,
+  printed p.27: {url}`https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf`.
 -/
 
 public noncomputable section
@@ -48,8 +53,9 @@ open MeasureTheory Module
 
 namespace TauCeti
 
-/-- With nonnegative weights `a`, the weighted cross-polytope `{x | ∑ i, a i * |c x i| ≤ 1}` lies
-in the weighted box `{x | ∀ i, a i * |c x i| ≤ 1}`, for any choice `c` of coordinates. -/
+/-- With nonnegative weights {lean}`a`, the weighted cross-polytope
+$`\{x \mid \sum_i a(i) \cdot |c(x, i)| \le 1\}` lies in the weighted box
+$`\{x \mid \forall i,\ a(i) \cdot |c(x, i)| \le 1\}`, for any choice {lean}`c` of coordinates. -/
 theorem weighted_crosspolytope_subset_weighted_box {ι F : Type*} [Fintype ι] {a : ι → ℝ}
     (ha : ∀ i, 0 ≤ a i) (c : F → ι → ℝ) :
     {x | ∑ i, a i * |c x i| ≤ 1} ⊆ {x | ∀ i, a i * |c x i| ≤ 1} := fun _ hx i ↦
@@ -59,12 +65,12 @@ end TauCeti
 
 namespace Module.Basis
 
-/-- The measure of a weighted cross-polytope for an arbitrary additive Haar measure `μ`: if `b` is a
-basis of `E` and the weights `a i` are positive, then `{x | ∑ i, a i * |b.repr x i| ≤ 1}` has
-measure `2 ^ n / n! / ∏ i, a i` times the measure of the fundamental parallelepiped of `b`, where
-`n` is the number of basis vectors. In an inner product space with its canonical volume that
-measure is the absolute determinant of `b` in an orthonormal basis, as in
-`OrthonormalBasis.volume_weighted_crosspolytope`. -/
+/-- The measure of a weighted cross-polytope for an arbitrary additive Haar measure {lean}`μ`: if
+{lean}`b` is a basis of {lean}`E` and the weights $`a(i)` are positive, then
+{lean}`{x | ∑ i, a i * |b.repr x i| ≤ 1}` has measure $`2^n / n! / \prod_i a(i)` times the measure
+of the fundamental parallelepiped of {lean}`b`, where $`n` is the number of basis vectors. In an
+inner product space with its canonical volume that measure is the absolute determinant of {lean}`b`
+in an orthonormal basis, as in {forward}`OrthonormalBasis.volume_weighted_crosspolytope`. -/
 theorem addHaar_weighted_crosspolytope {ι E : Type*} [Fintype ι] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (b : Basis ι ℝ E) (μ : Measure E)
     [μ.IsAddHaarMeasure] {a : ι → ℝ} (ha : ∀ i, 0 < a i) :

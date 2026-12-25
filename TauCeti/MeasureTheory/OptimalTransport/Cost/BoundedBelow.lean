@@ -12,35 +12,38 @@ public import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport costs bounded below by integrable marginal terms
 
 An extended-real transport cost may take negative values, so it cannot be integrated directly by
-`lintegral`. If `c : X × Y → EReal` is bounded below by a split function `a x + b y`, with `a`
-and `b` integrable against the two marginals, subtracting that lower bound leaves a nonnegative
-residual. Its `lintegral` is well-defined, and adding back the two fixed marginal integrals gives
-the signed extended cost of a coupling.
+{name}`MeasureTheory.lintegral`. If $`c : X \times Y \to \operatorname{EReal}` is bounded below by a
+split function $`a(x) + b(y)`, with $`a` and $`b` integrable against the two marginals, subtracting
+that lower bound leaves a nonnegative residual. Its {name}`MeasureTheory.lintegral` is well-defined,
+and adding back the two fixed marginal integrals gives the signed extended cost of a coupling.
 
-This file packages the lower-bound hypothesis as `TauCeti.IntegrableSplitLowerBound`, defines the
-cost `TauCeti.planCostBddBelow` of an individual feasible plan, and defines its infimum
-`TauCeti.transportCostBddBelow`. The main theorem
-`TauCeti.transportCostBddBelow_congr_lowerBound` proves that the value is independent of the
-chosen split lower bound. The specialization
-`TauCeti.transportCostBddBelow_coe_eq_transportCost` recovers the nonnegative
-`TauCeti.transportCost` interface exactly. Finally,
-`TauCeti.lowerSemicontinuous_planCostBddBelow` proves the weak lower-semicontinuity bridge for
-the normalized cost of a coupling when the original cost is lower semicontinuous and the two
+This file packages the lower-bound hypothesis as {forward}`TauCeti.IntegrableSplitLowerBound`,
+defines the cost {forward}`TauCeti.planCostBddBelow` of an individual feasible plan, and defines its
+infimum {forward}`TauCeti.transportCostBddBelow`. The main theorem
+{forward}`TauCeti.transportCostBddBelow_congr_lowerBound` proves that the value is independent of
+the chosen split lower bound. The specialization
+{forward}`TauCeti.transportCostBddBelow_coe_eq_transportCost` recovers the nonnegative
+{name}`TauCeti.transportCost` interface exactly. Finally,
+{forward}`TauCeti.lowerSemicontinuous_planCostBddBelow` proves the weak lower-semicontinuity bridge
+for the normalized cost of a coupling when the original cost is lower semicontinuous and the two
 split terms are upper semicontinuous.
 
 The normalization avoids every indeterminate subtraction: the only extended integral is the
-`lintegral` of a nonnegative residual, and the quantities added afterwards are finite real
-numbers. In particular, a cost identically `∞` still has value `∞`, while an empty feasible set
-also has value `∞`.
+{name}`MeasureTheory.lintegral` of a nonnegative residual, and the quantities added afterwards are
+finite real numbers. In particular, a cost identically $`\infty` still has value $`\infty`, while an
+empty feasible set also has value $`\infty`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Chapter 5, especially the convention of allowing
+* C. Villani, _Optimal Transport: Old and New_, Chapter 5, especially the convention of allowing
   costs bounded below by a sum of integrable marginal functions.
 -/
 
@@ -58,11 +61,14 @@ universe u v
 variable {X : Type u} {Y : Type v} [MeasurableSpace X] [MeasurableSpace Y]
   {c : X × Y → EReal} {μ : Measure X} {ν : Measure Y}
 
-/-- An integrable split lower bound for an extended-real cost `c` with marginals `μ` and `ν`.
+/-- An integrable split lower bound for an extended-real cost {lean}`c` with marginals {lean}`μ` and
+{lean}`ν`.
 
-The functions `fst` and `snd` provide the normalization
-`fst x + snd y ≤ c (x, y)`. Their integrability makes their two marginal integrals finite, which
-is precisely what prevents an `∞ - ∞` ambiguity when the normalization is added back. -/
+The functions {forward (full := TauCeti.IntegrableSplitLowerBound.fst)}`fst` and
+{forward (full := TauCeti.IntegrableSplitLowerBound.snd)}`snd` provide the normalization
+$`\operatorname{fst}(x) + \operatorname{snd}(y) \le c(x, y)`. Their integrability makes their two
+marginal integrals finite, which is precisely what prevents an $`\infty - \infty` ambiguity when the
+normalization is added back. -/
 structure IntegrableSplitLowerBound (c : X × Y → EReal) (μ : Measure X) (ν : Measure Y) where
   /-- The part of the lower bound depending on the source variable. -/
   fst : X → ℝ
@@ -100,7 +106,7 @@ theorem residual_def (z : X × Y) :
   (rfl)
 
 /-- The residual is the exact nonnegative part of the normalized cost: adding the split lower
-bound back in `EReal` recovers the original cost, including when that cost is `∞`. -/
+bound back in {name}`EReal` recovers the original cost, including when that cost is $`\infty`. -/
 @[simp]
 theorem coe_residual_add (z : X × Y) :
     (h.residual z : EReal) + ((h.fst z.1 : EReal) + (h.snd z.2 : EReal)) = c z := by
@@ -121,7 +127,7 @@ def ofNonneg (hc : ∀ z, 0 ≤ c z) (μ : Measure X) (ν : Measure Y) :
 end IntegrableSplitLowerBound
 
 omit [MeasurableSpace X] [MeasurableSpace Y] in
-/-- If `c` is lower semicontinuous and the real-valued split terms are upper semicontinuous,
+/-- If {lean}`c` is lower semicontinuous and the real-valued split terms are upper semicontinuous,
 then their nonnegative extended-real residual is lower semicontinuous. -/
 theorem lowerSemicontinuous_residual
     [TopologicalSpace X] [TopologicalSpace Y]
@@ -159,8 +165,8 @@ theorem lowerSemicontinuous_residual
 /-- The signed cost of a coupling, normalized using an integrable split lower bound.
 
 The coupling witness is part of the domain because the fixed marginal correction terms reconstruct
-the plan's cost only when `π` has marginals `μ` and `ν`; for an arbitrary measure, this expression
-can depend on the chosen lower bound. -/
+the plan's cost only when {lean}`π` has marginals {lean}`μ` and {lean}`ν`; for an arbitrary measure,
+this expression can depend on the chosen lower bound. -/
 def planCostBddBelow (π : Measure (X × Y)) (_hπ : IsCoupling π μ ν)
     (h : IntegrableSplitLowerBound c μ ν) : EReal :=
   ((∫⁻ z, h.residual z ∂π : ℝ≥0∞) : EReal) +
@@ -229,13 +235,13 @@ theorem lowerSemicontinuous_planCostBddBelow
 
 end PlanCostSemicontinuity
 
-/-- The transport cost of `μ` and `ν` for an extended-real cost bounded below by integrable
-marginal terms.
+/-- The transport cost of {lean}`μ` and {lean}`ν` for an extended-real cost bounded below by
+integrable marginal terms.
 
-For a lower bound `h` with components `a` and `b`, this is the infimum over couplings `π` of
-`↑(∫⁻ (c - a ⊕ b) dπ) + ∫ a dμ + ∫ b dν`. The residual is nonnegative by `h.le_cost`, and the
-last two summands are finite real numbers. The value does not depend on `h`; see
-`transportCostBddBelow_congr_lowerBound`. -/
+For a lower bound {lean}`h` with components $`a` and $`b`, this is the infimum over couplings $`\pi`
+of $`\uparrow\left(\int^{-} (c - a \oplus b)\, d\pi\right) + \int a\, d\mu + \int b\, d\nu`. The
+residual is nonnegative by {lean}`h.le_cost`, and the last two summands are finite real numbers. The
+value does not depend on {lean}`h`; see {forward}`transportCostBddBelow_congr_lowerBound`. -/
 def transportCostBddBelow (c : X × Y → EReal) (μ : Measure X) (ν : Measure Y)
     (h : IntegrableSplitLowerBound c μ ν) : EReal :=
   ⨅ (π : Measure (X × Y)) (hπ : IsCoupling π μ ν), planCostBddBelow π hπ h
@@ -385,8 +391,8 @@ theorem transportCostBddBelow_congr_lowerBound
   simp only [transportCostBddBelow]
   exact iInf_congr fun π ↦ iInf_congr fun hπ ↦ planCostBddBelow_congr_lowerBound h k hπ
 
-/-- For a nonnegative `ℝ≥0∞`-valued cost, the bounded-below signed interface agrees exactly
-with the original nonnegative transport cost, for any valid split lower bound. -/
+/-- For a nonnegative $`\mathbb{R}\ge0\infty`-valued cost, the bounded-below signed interface agrees
+exactly with the original nonnegative transport cost, for any valid split lower bound. -/
 theorem transportCostBddBelow_coe_eq_transportCost (c : X × Y → ℝ≥0∞)
     (μ : Measure X) (ν : Measure Y)
     (h : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) :

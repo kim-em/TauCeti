@@ -9,11 +9,14 @@ public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Measure.MutuallySingular
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations preserving measures with null singletons
 
-This file records closure of `MeasureTheory.NullSingletonClass` under the zero measure, finite
+This file records closure of {name}`MeasureTheory.NullSingletonClass` under the zero measure, finite
 addition, and scalar multiplication, characterizes when sums and scaled measures have null
 singletons, shows that Dirac measures never have null singletons, that measures without atoms on
 spaces with measurable singletons have null singletons, that null singletons pass to absolutely
@@ -25,7 +28,7 @@ countably many inputs changes the image of an arbitrary map only on a null set. 
 injective on a set meets a countable set at a null set of points of that set.
 
 On a metric space any bounded set of diameter zero is a subsingleton and therefore has zero
-restricted measure (`MeasureTheory.Measure.restrict_eq_zero_of_diam_eq_zero`).
+restricted measure ({forward}`MeasureTheory.Measure.restrict_eq_zero_of_diam_eq_zero`).
 -/
 
 public section
@@ -53,8 +56,8 @@ theorem nullSingletonClass_add_iff {μ ν : Measure α} :
     ⟨fun x ↦ (add_eq_zero.mp (by simpa using h.measure_singleton x)).2⟩⟩,
     fun ⟨_, _⟩ ↦ inferInstance⟩
 
-/-- Scaling a measure with null singletons by any scalar acting through `ℝ≥0∞` preserves null
-singletons, including at infinity. -/
+/-- Scaling a measure with null singletons by any scalar acting through $`\mathbb{R}\ge0\infty`
+preserves null singletons, including at infinity. -/
 instance instNullSingletonClassSMul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
     {μ : Measure α} [NullSingletonClass μ] {c : R} : NullSingletonClass (c • μ) :=
   ⟨fun x ↦ by
@@ -88,8 +91,9 @@ theorem nullSingletonClass_smul_dirac_iff {c : ℝ≥0∞} {a : α} :
 /-- A measure without atoms on a space with measurable singletons has null singletons: a singleton
 of positive mass would be an atom.
 
-This is not a global instance: as one, the search for `NoAtoms μ` it starts made the synthesis of
-`NullSingletonClass` time out across the library (in the `measure_singleton` simp lemma). -/
+This is not a global instance: as one, the search for {lean}`NoAtoms μ` it starts made the synthesis
+of {name}`NullSingletonClass` time out across the library (in the {name}`measure_singleton` simp
+lemma). -/
 theorem NoAtoms.nullSingletonClass [MeasurableSingletonClass α] {μ : Measure α} [NoAtoms μ] :
     NullSingletonClass μ :=
   ⟨fun _ ↦ nonpos_iff_eq_zero.1 <| not_lt.1 fun hx ↦
@@ -122,11 +126,17 @@ theorem Measure.nullSingletonClass_map_of_countable_preimage {β : Type*} [Measu
 sends a measure with null singletons to a measure with null singletons: each singleton has an
 at-most-singleton preimage, which is null.
 
-Adapted from Cameron Freer's private `noAtoms_map_of_injective` in `Graphon/MeasureIso.lean` at
-commit `9f7be59fa754d260a544b4cfd83d6a5b94f7552e`:
-<https://github.com/cameronfreer/graphon/commit/9f7be59fa754d260a544b4cfd83d6a5b94f7552e>; the
-original work is copyright Cameron Freer and licensed under Apache 2.0, and it assumes `f` to be
-a measurable embedding, where the measurability and injectivity of `f` are separated here. -/
+Adapted from Cameron Freer's private [noAtoms\_map\_of\_injective][MeasureIso-494] in
+[Graphon/MeasureIso.lean][MeasureIso] at commit
+[9f7be59fa754d260a544b4cfd83d6a5b94f7552e][graphon-9f7be59]:
+{url}`https://github.com/cameronfreer/graphon/commit/9f7be59fa754d260a544b4cfd83d6a5b94f7552e`; the
+original work is copyright Cameron Freer and licensed under Apache 2.0, and it assumes {lean}`f` to
+be a measurable embedding, where the measurability and injectivity of {lean}`f` are separated here.
+
+[MeasureIso]: https://github.com/cameronfreer/graphon/blob/9f7be59fa754d260a544b4cfd83d6a5b94f7552e/Graphon/MeasureIso.lean
+[graphon-9f7be59]: https://github.com/cameronfreer/graphon/tree/9f7be59fa754d260a544b4cfd83d6a5b94f7552e
+[MeasureIso-494]: https://github.com/cameronfreer/graphon/blob/9f7be59fa754d260a544b4cfd83d6a5b94f7552e/Graphon/MeasureIso.lean#L494
+-/
 theorem Measure.nullSingletonClass_map_of_injective {β : Type*} [MeasurableSpace β]
     {μ : Measure α} [NullSingletonClass μ] {f : α → β}
     [MeasurableSingletonClass β] (hf : AEMeasurable f μ) (hInj : Function.Injective f) :
@@ -155,8 +165,9 @@ theorem MeasureTheory.Measure.restrict_eq_zero_of_diam_eq_zero {α : Type*} [Met
   Measure.restrict_eq_zero.2 <|
     (Set.not_nontrivial_iff.1 fun hn => (Metric.diam_pos hn hs).ne' hd).measure_zero μ
 
-/-- A map injective on `A` meets a countable set `S` at a null set of points of `A`, for a
-measure with null singletons: those points form a countable set, at most one per point of `S`. -/
+/-- A map injective on {lean}`A` meets a countable set {lean}`S` at a null set of points of
+{lean}`A`, for a measure with null singletons: those points form a countable set, at most one per
+point of {lean}`S`. -/
 theorem Set.InjOn.measure_setOf_mem_eq_zero {α β : Type*} [MeasurableSpace α] {f : α → β}
     {A : Set α} (hf : InjOn f A) {S : Set β} (hS : S.Countable) {μ : Measure α}
     [NullSingletonClass μ] : μ {x ∈ A | f x ∈ S} = 0 :=

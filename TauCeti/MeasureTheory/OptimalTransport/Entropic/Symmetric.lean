@@ -7,26 +7,28 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Duality
 
+set_option doc.verso true
+
 /-!
 # Symmetric Schrödinger potentials
 
-For a bounded measurable symmetric cost, a positive temperature and a probability law `μ`, the
-entropic transport problem from `μ` to itself has a Gibbs representation with the same potential
-in both coordinates. This symmetric potential is unique `μ`-almost everywhere: unlike a pair of
+For a bounded measurable symmetric cost, a positive temperature and a probability law $`\mu`, the
+entropic transport problem from $`\mu` to itself has a Gibbs representation with the same potential
+in both coordinates. This symmetric potential is unique $`\mu`-almost everywhere: unlike a pair of
 potentials, it has no additive-constant ambiguity. Its integral gives half of the self-transport
 value. This is the self-potential representation used to study the debiased entropic transport
 cost and Sinkhorn negentropy.
 
 The results require no topology. They use strong entropic duality and uniqueness of potential
-pairs from `TauCeti.MeasureTheory.OptimalTransport.Entropic.Duality`: exchanging the two
+pairs from {module}`TauCeti.MeasureTheory.OptimalTransport.Entropic.Duality`: exchanging the two
 potentials preserves their value, and their average is a symmetric representative.
 
 ## References
 
 * J. Feydy, T. Séjourné, F.-X. Vialard, S. Amari, A. Trouvé and G. Peyré,
-  *Interpolating between optimal transport and MMD using Sinkhorn divergences*,
+  _Interpolating between optimal transport and MMD using Sinkhorn divergences_,
   AISTATS 2019, §2, for symmetric self-potentials and Sinkhorn negentropy.
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, 2021,
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, 2021,
   for the uniqueness of Schrödinger potentials modulo constants.
 -/
 
@@ -57,7 +59,7 @@ theorem ae_eq_of_entropicDualValue_self_eq (hc : Measurable c) (hcB : ∀ z, c z
   filter_upwards [ha, ha'] with x hx hx'
   linarith
 
-/-- **Existence of a symmetric self-potential.** For a bounded measurable symmetric cost and a
+/-- *Existence of a symmetric self-potential.* For a bounded measurable symmetric cost and a
 positive temperature, the self-transport dual problem is attained by a bounded measurable
 potential used in both coordinates. -/
 theorem exists_entropicDualValue_self_eq (hc : Measurable c) (hcB : ∀ z, c z ≤ B)
@@ -90,9 +92,9 @@ theorem exists_entropicDualValue_self_eq (hc : Measurable c) (hcB : ∀ z, c z �
       entropicDualValue_add_const_sub_const hφi hψi rfl]
     exact hval
 
-/-- **The symmetric Gibbs representation of self-transport.** There is a bounded measurable
-self-potential `f` whose Gibbs density defines a coupling of `μ` with itself, and the finite
-entropic self-transport value is exactly `2 * ∫ f dμ`. -/
+/-- *The symmetric Gibbs representation of self-transport.* There is a bounded measurable
+self-potential $`f` whose Gibbs density defines a coupling of {lean}`μ` with itself, and the finite
+entropic self-transport value is exactly $`2 \int f \, d\mu`. -/
 theorem exists_isCoupling_entropicGibbsFactor_self (hc : Measurable c) (hcB : ∀ z, c z ≤ B)
     (hcs : c ∘ Prod.swap = c) (hε : ε ≠ 0) :
     ∃ (f : X → ℝ) (C : ℝ), Measurable f ∧ (∀ x, |f x| ≤ C) ∧

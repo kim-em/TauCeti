@@ -8,56 +8,64 @@ module
 public import TauCeti.Data.Matrix.Sinkhorn.Basic
 public import TauCeti.MeasureTheory.Measure.Prod
 public import TauCeti.MeasureTheory.OptimalTransport.ProportionalFitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterative proportional fitting on finite spaces is the Sinkhorn iteration
 
-Let `ι` and `κ` be finite types with measurable singletons, let `R` be a finite reference measure
-on `ι × κ` and let `μ` and `ν` be finite measures on `ι` and `κ`. Read the masses of the points
-as a matrix `K i j = R.real {(i, j)}` and two vectors `a i = μ.real {i}` and `b j = ν.real {j}`.
-This file identifies the measure-theoretic iterative proportional fitting
-`MeasureTheory.Measure.proportionalFitting R μ ν`, which alternately reweights `R` along each
-coordinate by a Radon–Nikodym derivative, with the matrix Sinkhorn iteration of
-`TauCeti.Data.Matrix.Sinkhorn.Basic`, which alternately rescales the rows and the columns of `K`.
+Let $`\iota` and $`\kappa` be finite types with measurable singletons, let $`R` be a finite
+reference measure on $`\iota \times \kappa` and let $`\mu` and $`\nu` be finite measures on $`\iota`
+and $`\kappa`. Read the masses of the points as a matrix $`K(i, j) = R(\{(i, j)\})` and two vectors
+$`a(i) = \mu(\{i\})` and $`b(j) = \nu(\{j\})`. This file identifies the measure-theoretic iterative
+proportional fitting $`\operatorname{proportionalFitting}(R, \mu, \nu)`, which alternately reweights
+$`R` along each coordinate by a Radon–Nikodym derivative, with the matrix Sinkhorn iteration of
+{module}`TauCeti.Data.Matrix.Sinkhorn.Basic`, which alternately rescales the rows and the columns of
+$`K`.
 
-The reweighting of a measure along the first coordinate towards `μ` multiplies the mass of the
-point `(i, j)` by `a i` divided by the mass of the row `i`. On a diagonal scaling
-`u i * K i j * v j` of `K` this replaces the row factors `u` by the Sinkhorn row update
-`K.sinkhornUpdate a v`, and the reweighting along the second coordinate towards `ν` likewise
-replaces the column factors `v` by the column update `Kᵀ.sinkhornUpdate b u`. A sweep of
-proportional fitting fits the rows first and the columns second, so it ends with the columns
-exact, while `Matrix.sinkhornPlan` ends with the rows exact: the iterates of proportional fitting
-are the Sinkhorn plans of the transposed problem, started from the constant column factors `1`.
+The reweighting of a measure along the first coordinate towards $`\mu` multiplies the mass of the
+point $`(i, j)` by $`a(i)` divided by the mass of the row $`i`. On a diagonal scaling
+$`u(i) \cdot K(i, j) \cdot v(j)` of $`K` this replaces the row factors $`u` by the Sinkhorn row
+update $`\operatorname{sinkhornUpdate}_K(a, v)`, and the reweighting along the second coordinate
+towards $`\nu` likewise replaces the column factors $`v` by the column update
+$`\operatorname{sinkhornUpdate}_{K^\top}(b, u)`. A sweep of proportional fitting fits the rows first
+and the columns second, so it ends with the columns exact, while {name}`Matrix.sinkhornPlan` ends
+with the rows exact: the iterates of proportional fitting are the Sinkhorn plans of the transposed
+problem, started from the constant column factors $`1`.
 
-For a strictly positive `K` and strictly positive `a` and `b`, the linear convergence of the
-Sinkhorn iteration (`Matrix.tendsto_sinkhornPlan_iterate`) then transfers to proportional fitting.
-The limit is identified measure-theoretically: the Sinkhorn–Knopp scaling `u i * K i j * v j` of
-`K` with marginals `a` and `b` is the coupling of `μ` and `ν` with density
-`exp (log u i + log v j)` against `R`, which is the Schrödinger minimizer by the potential
-certificate `TauCeti.IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity`. So on finite spaces
-with strictly positive masses the iterates of proportional fitting converge, setwise, to the
-unique coupling of `μ` and `ν` of least relative entropy against `R`.
+For a strictly positive $`K` and strictly positive $`a` and $`b`, the linear convergence of the
+Sinkhorn iteration ({name}`Matrix.tendsto_sinkhornPlan_iterate`) then transfers to proportional
+fitting. The limit is identified measure-theoretically: the Sinkhorn–Knopp scaling
+$`u(i) \cdot K(i, j) \cdot v(j)` of $`K` with marginals $`a` and $`b` is the coupling of $`\mu` and
+$`\nu` with density $`\exp(\log(u, i) + \log(v, j))` against $`R`, which is the Schrödinger
+minimizer by the potential certificate
+{name}`TauCeti.IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity`. So on finite spaces with
+strictly positive masses the iterates of proportional fitting converge, setwise, to the unique
+coupling of $`\mu` and $`\nu` of least relative entropy against $`R`.
 
 ## Main statements
 
-* `TauCeti.fitLaw_fst_real_singleton` and `TauCeti.fitLaw_snd_real_singleton`: the two
-  half-steps of proportional fitting on a diagonal scaling of `K` are the Sinkhorn row and column
-  updates.
-* `TauCeti.proportionalFittingStep_real_singleton`: the same for one sweep.
-* `TauCeti.proportionalFitting_real_singleton`: the iterates of proportional fitting are the
-  transposed Sinkhorn plans `(Kᵀ.sinkhornPlan b a ((Kᵀ.sinkhornStep b a)^[n] 1))ᵀ`.
-* `TauCeti.IsCoupling.real_singleton_eq_of_klDiv_eq_schroedingerValue`: the Schrödinger minimizer
-  has the masses of any diagonal scaling of `K` by positive factors with marginals `a` and `b`.
-* `TauCeti.tendsto_proportionalFitting_apply`: for strictly positive masses, proportional fitting
-  converges setwise to the Schrödinger minimizer.
+* {forward}`TauCeti.fitLaw_fst_real_singleton` and {forward}`TauCeti.fitLaw_snd_real_singleton`: the
+  two half-steps of proportional fitting on a diagonal scaling of $`K` are the Sinkhorn row and
+  column updates.
+* {forward}`TauCeti.proportionalFittingStep_real_singleton`: the same for one sweep.
+* {forward}`TauCeti.proportionalFitting_real_singleton`: the iterates of proportional fitting are
+  the transposed Sinkhorn plans
+  $`(\operatorname{sinkhornPlan}_{K^\top}(b, a, (\operatorname{sinkhornStep}_{K^\top}(b, a))^{[n]}(1)))^\top`.
+* {forward}`TauCeti.IsCoupling.real_singleton_eq_of_klDiv_eq_schroedingerValue`: the Schrödinger
+  minimizer has the masses of any diagonal scaling of $`K` by positive factors with marginals $`a`
+  and $`b`.
+* {forward}`TauCeti.tendsto_proportionalFitting_apply`: for strictly positive masses, proportional
+  fitting converges setwise to the Schrödinger minimizer.
 
 ## References
 
-* R. Sinkhorn and P. Knopp, *Concerning nonnegative matrices and doubly stochastic matrices*,
+* R. Sinkhorn and P. Knopp, _Concerning nonnegative matrices and doubly stochastic matrices_,
   Pacific J. Math. 21 (1967), 343--348.
-* L. Rüschendorf, *Convergence of the iterative proportional fitting procedure*, Ann. Statist. 23
+* L. Rüschendorf, _Convergence of the iterative proportional fitting procedure_, Ann. Statist. 23
   (1995), 1160–1174, for the procedure on general measurable spaces and its finite case.
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11 (2019),
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11 (2019),
   Section 4.2, for Sinkhorn's algorithm as alternating marginal projections.
 -/
 
@@ -78,10 +86,11 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace ι] [Measura
 /-! ### The half-steps on a diagonal scaling -/
 
 omit [Fintype ι] in
-/-- **The row half-step is the Sinkhorn row update.** If the masses of a finite measure `π` on
-`ι × κ` are the diagonal scaling `u i * K i j * v j` of `K` by row factors with no zero entry, then
-reweighting `π` along the first coordinate towards `μ` gives the diagonal scaling of `K` by the
-row factors `K.sinkhornUpdate a v` and the same column factors, where `a i = μ.real {i}`. -/
+/-- *The row half-step is the Sinkhorn row update.* If the masses of a finite measure {lean}`π` on
+$`\iota \times \kappa` are the diagonal scaling {lean}`u i * K i j * v j` of {lean}`K` by row
+factors with no zero entry, then reweighting {lean}`π` along the first coordinate towards {lean}`μ`
+gives the diagonal scaling of {lean}`K` by the row factors {lean}`K.sinkhornUpdate a v` and the same
+column factors, where {lean}`a i = μ.real {i}`. -/
 theorem fitLaw_fst_real_singleton [IsFiniteMeasure π] [SigmaFinite μ]
     (hπ : ∀ i j, π.real {(i, j)} = u i * K i j * v j) (hu : ∀ i, u i ≠ 0)
     (hμ : ∀ i, μ.real {i} = a i) (i : ι) (j : κ) :
@@ -97,11 +106,11 @@ theorem fitLaw_fst_real_singleton [IsFiniteMeasure π] [SigmaFinite μ]
   · field_simp [hu i]
 
 omit [Fintype κ] in
-/-- **The column half-step is the Sinkhorn column update.** If the masses of a finite measure `π`
-on `ι × κ` are the diagonal scaling `u i * K i j * v j` of `K` by column factors with no zero
-entry, then reweighting `π` along the second coordinate towards `ν` gives the diagonal scaling of
-`K` by the same row factors and the column factors `Kᵀ.sinkhornUpdate b u`, where
-`b j = ν.real {j}`. -/
+/-- *The column half-step is the Sinkhorn column update.* If the masses of a finite measure
+{lean}`π` on $`\iota \times \kappa` are the diagonal scaling {lean}`u i * K i j * v j` of {lean}`K`
+by column factors with no zero entry, then reweighting {lean}`π` along the second coordinate towards
+{lean}`ν` gives the diagonal scaling of {lean}`K` by the same row factors and the column factors
+{lean}`Kᵀ.sinkhornUpdate b u`, where {lean}`b j = ν.real {j}`. -/
 theorem fitLaw_snd_real_singleton [IsFiniteMeasure π] [SigmaFinite ν]
     (hπ : ∀ i j, π.real {(i, j)} = u i * K i j * v j) (hv : ∀ j, v j ≠ 0)
     (hν : ∀ j, ν.real {j} = b j) (i : ι) (j : κ) :
@@ -116,10 +125,12 @@ theorem fitLaw_snd_real_singleton [IsFiniteMeasure π] [SigmaFinite ν]
   · simp [h]
   · field_simp [hv j]
 
-/-- **A sweep of proportional fitting is a Sinkhorn sweep.** If the masses of a finite measure `π`
-on `ι × κ` are the diagonal scaling `u i * K i j * v j` of `K` by factors with no zero entry, then
-one sweep of proportional fitting towards `μ` and `ν` gives the diagonal scaling of `K` by the row
-factors `u' = K.sinkhornUpdate a v` and the column factors `Kᵀ.sinkhornUpdate b u'`. -/
+/-- *A sweep of proportional fitting is a Sinkhorn sweep.* If the masses of a finite measure
+{lean}`π` on $`\iota \times \kappa` are the diagonal scaling {lean}`u i * K i j * v j` of {lean}`K`
+by factors with no zero entry, then one sweep of proportional fitting towards {lean}`μ` and
+{lean}`ν` gives the diagonal scaling of {lean}`K` by the row factors $`u'` given by
+{lean}`K.sinkhornUpdate a v` and the column factors
+$`\operatorname{sinkhornUpdate}_{K^\top}(b, u')`. -/
 theorem proportionalFittingStep_real_singleton [IsFiniteMeasure π] [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (hπ : ∀ i j, π.real {(i, j)} = u i * K i j * v j) (hu : ∀ i, u i ≠ 0)
     (hv : ∀ j, v j ≠ 0) (hμ : ∀ i, μ.real {i} = a i) (hν : ∀ j, ν.real {j} = b j) (i : ι)
@@ -132,13 +143,14 @@ theorem proportionalFittingStep_real_singleton [IsFiniteMeasure π] [IsFiniteMea
 
 /-! ### The iterates -/
 
-/-- **Proportional fitting on a finite space is the Sinkhorn iteration.** Let the masses of the
-points of a finite reference measure `R` on `ι × κ` be the entries of a strictly positive matrix
-`K`, and those of finite measures `μ` and `ν` the entries of strictly positive vectors `a` and
-`b`. Then the `(n + 1)`-st iterate of proportional fitting towards `μ` and `ν` is the transposed
-Sinkhorn plan of `Kᵀ` from the column factors `(Kᵀ.sinkhornStep b a)^[n] 1`: proportional fitting
-fits the columns last, so it is the Sinkhorn iteration of the transposed problem, started from the
-constant column factors of `R` itself. -/
+/-- *Proportional fitting on a finite space is the Sinkhorn iteration.* Let the masses of the points
+of a finite reference measure {lean}`R` on $`\iota \times \kappa` be the entries of a strictly
+positive matrix {lean}`K`, and those of finite measures {lean}`μ` and {lean}`ν` the entries of
+strictly positive vectors {lean}`a` and {lean}`b`. Then the $`(n + 1)`-st iterate of proportional
+fitting towards {lean}`μ` and {lean}`ν` is the transposed Sinkhorn plan of $`K^T` from the column
+factors {lean}`(Kᵀ.sinkhornStep b a)^[n] 1`: proportional fitting fits the columns last, so it is
+the Sinkhorn iteration of the transposed problem, started from the constant column factors of
+{lean}`R` itself. -/
 theorem proportionalFitting_real_singleton [IsFiniteMeasure R] [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (hR : ∀ i j, R.real {(i, j)} = K i j) (hμ : ∀ i, μ.real {i} = a i)
     (hν : ∀ j, ν.real {j} = b j) (hK : ∀ i j, 0 < K i j) (ha : ∀ i, 0 < a i)
@@ -175,12 +187,13 @@ theorem proportionalFitting_real_singleton [IsFiniteMeasure R] [IsFiniteMeasure 
 
 /-! ### Convergence to the Schrödinger minimizer -/
 
-/-- **The Schrödinger minimizer on a finite space is the Sinkhorn–Knopp scaling.** Let the masses
-of the points of a finite reference measure `R` on `ι × κ` be the entries of a matrix `K`, and
-those of finite measures `μ` and `ν` the entries of vectors `a` and `b`. If the diagonal scaling
-`u i * K i j * v j` of `K` by strictly positive factors has row sums `a` and column sums `b`, then
-every coupling of `μ` and `ν` of least relative entropy against `R` gives the point `(i, j)` the
-mass `u i * K i j * v j`. -/
+/-- *The Schrödinger minimizer on a finite space is the Sinkhorn–Knopp scaling.* Let the masses of
+the points of a finite reference measure {lean}`R` on $`\iota \times \kappa` be the entries of a
+matrix {lean}`K`, and those of finite measures {lean}`μ` and {lean}`ν` the entries of vectors
+{lean}`a` and {lean}`b`. If the diagonal scaling {lean}`u i * K i j * v j` of {lean}`K` by strictly
+positive factors has row sums {lean}`a` and column sums {lean}`b`, then every coupling of {lean}`μ`
+and {lean}`ν` of least relative entropy against {lean}`R` gives the point $`(i, j)` the mass
+{lean}`u i * K i j * v j`. -/
 theorem IsCoupling.real_singleton_eq_of_klDiv_eq_schroedingerValue [IsFiniteMeasure R]
     [IsFiniteMeasure μ] (hR : ∀ i j, R.real {(i, j)} = K i j) (hμ : ∀ i, μ.real {i} = a i)
     (hν : ∀ j, ν.real {j} = b j) (hu : ∀ i, 0 < u i) (hv : ∀ j, 0 < v j)
@@ -223,13 +236,14 @@ theorem IsCoupling.real_singleton_eq_of_klDiv_eq_schroedingerValue [IsFiniteMeas
   rw [hπ.eq_of_klDiv_eq_schroedingerValue hσc hπR hσR hfin, hσ_apply]
 
 omit [Fintype ι] [Fintype κ] in
-/-- **Convergence of proportional fitting on a finite space.** Let `R` be a finite reference
-measure on `ι × κ` and `μ` a finite measure on `ι`, and let every point have positive mass under
-`R`, `μ` and `ν`. If `π` is a coupling of `μ` and `ν` of least relative entropy against `R`, then
-the iterates of proportional fitting towards `μ` and `ν` converge to `π` on every set. Such a
-coupling exists as soon as `μ` and `ν` have the same total mass
-(`TauCeti.exists_isCoupling_klDiv_eq_schroedingerValue`), and it is unique
-(`TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue`). -/
+/-- *Convergence of proportional fitting on a finite space.* Let {lean}`R` be a finite reference
+measure on $`\iota \times \kappa` and {lean}`μ` a finite measure on {lean}`ι`, and let every point
+have positive mass under {lean}`R`, {lean}`μ` and {lean}`ν`. If {lean}`π` is a coupling of {lean}`μ`
+and {lean}`ν` of least relative entropy against {lean}`R`, then the iterates of proportional fitting
+towards {lean}`μ` and {lean}`ν` converge to {lean}`π` on every set. Such a coupling exists as soon
+as {lean}`μ` and {lean}`ν` have the same total mass
+({name}`TauCeti.exists_isCoupling_klDiv_eq_schroedingerValue`), and it is unique
+({name}`TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue`). -/
 theorem tendsto_proportionalFitting_apply [Finite ι] [Finite κ] [IsFiniteMeasure R]
     [IsFiniteMeasure μ] (hR : ∀ z, R {z} ≠ 0) (hμ : ∀ i, μ {i} ≠ 0) (hν : ∀ j, ν {j} ≠ 0)
     (hπ : IsCoupling π μ ν) (hπR : klDiv π R = schroedingerValue R μ ν) (s : Set (ι × κ)) :

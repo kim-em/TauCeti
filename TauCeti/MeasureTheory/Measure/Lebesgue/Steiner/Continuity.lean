@@ -9,18 +9,21 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Steiner.Basic
 import Mathlib.MeasureTheory.Measure.ContinuousPreimage
 import TauCeti.Analysis.InnerProductSpace.Reflection
 
+set_option doc.verso true
+
 /-!
 # Continuity of Steiner symmetrization
 
 For a Lebesgue-measurable set of finite volume, Steiner symmetrization is continuous in
-its unit direction for the volume of symmetric differences, equivalently the `L¹` distance
+its unit direction for the volume of symmetric differences, equivalently the $`L^1` distance
 between indicators. Together with contraction, this gives joint continuity when both the
 direction and the input set vary. These statements allow identification of limits of
 successive symmetrizations without regularity or boundedness assumptions on the sets.
 
-The proof combines the covariance and contraction theorems of `Steiner.Basic` with Mathlib's
-`MeasureTheory.tendsto_measure_symmDiff_preimage_nhds_zero`. The rotation
-`TauCeti.pairRotation` carries the limiting direction to nearby directions and tends to the
+The proof combines the covariance and contraction theorems of
+{module}`TauCeti.MeasureTheory.Measure.Lebesgue.Steiner.Basic` with Mathlib's
+{name}`MeasureTheory.tendsto_measure_symmDiff_preimage_nhds_zero`. The rotation
+{name}`TauCeti.pairRotation` carries the limiting direction to nearby directions and tends to the
 identity.
 -/
 

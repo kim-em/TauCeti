@@ -7,45 +7,55 @@ module
 
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Translate
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Tuple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of point measures under homeomorphisms
 
-A homeomorphism `e : S ≃ₜ T` of topological spaces with their Borel σ-algebras moves a point
-measure `ξ` on `S` to the point measure `ξ.map e` on `T`, which has a point at `e x` for every
-point `x` of `ξ`. Its underlying measure is the pushforward of `ξ` along `e`, so it counts in
-`A ⊆ T` the points of `ξ` in `e ⁻¹' A`. The image is again finite on compact sets, because `e`
-pulls compact sets back to compact sets, and it is integer-valued because pushforwards preserve
-integrality.
+A homeomorphism $`e : S \simeq_{t} T` of topological spaces with their Borel σ-algebras moves a
+point measure $`\xi` on $`S` to the point measure $`\operatorname{map}(e, \xi)` on $`T`, which has a
+point at $`e(x)` for every point $`x` of $`\xi`. Its underlying measure is the pushforward of $`\xi`
+along $`e`, so it counts in $`A \subseteq T` the points of $`\xi` in {forward_lean}`e ⁻¹' A`. The
+image is again finite on compact sets, because $`e` pulls compact sets back to compact sets, and it
+is integer-valued because pushforwards preserve integrality.
 
-The map is additive, sends `δ_x` to `δ_{e x}`, is functorial in `e`, measurable in `ξ`, and
-preserves simplicity. Factorial count moments of `ξ.map e` on windows `Bⱼ` are those of `ξ` on
-the preimages `e ⁻¹' Bⱼ`. Translation of point measures on a topological group is the image under
-the homeomorphism `y ↦ y - x`. For instance, the image of a point measure `N` on the real line
-under the rescaling `x ↦ c (x - a)`, `c ≠ 0`, counts `N'(B) = N {x | c (x - a) ∈ B}` points in `B`,
+The map is additive, sends $`\delta_x` to $`\delta_{e x}`, is functorial in $`e`, measurable in
+$`\xi`, and preserves simplicity. Factorial count moments of $`\operatorname{map}(e, \xi)` on
+windows $`B_j` are those of $`\xi` on the preimages {forward_lean}`e ⁻¹' Bⱼ`. Translation of point
+measures on a topological group is the image under the homeomorphism $`y \mapsto y - x`. For
+instance, the image of a point measure $`N` on the real line under the rescaling
+$`x \mapsto c (x - a)`, $`c \ne 0`, counts $`N'(B) = N(\{x \mid c(x - a) \in B\})` points in $`B`,
 the form in which eigenvalues of random matrices are rescaled for local limits.
 
 ## Main definitions
 
-* `TauCeti.PointMeasure.map`: the image `ξ.map e` of a point measure under a homeomorphism.
+* {forward}`TauCeti.PointMeasure.map`: the image $`\operatorname{map}(e, \xi)` of a point measure
+  under a homeomorphism.
 
 ## Main results
 
-* `TauCeti.PointMeasure.toMeasure_map`: the underlying measure of `ξ.map e` is the pushforward of
-  `ξ` along `e`.
-* `TauCeti.PointMeasure.count_map`: `(ξ.map e).count A = ξ.count (e ⁻¹' A)` for every set `A`.
-* `TauCeti.PointMeasure.factorialCountMoment_map`: the factorial count moments of `ξ.map e` are
-  those of `ξ` on the preimage windows.
-* `TauCeti.PointMeasure.map_dirac`, `TauCeti.PointMeasure.map_ofTuple`: the image of a finite
-  configuration is the configuration of the images.
-* `TauCeti.PointMeasure.map_map`, `TauCeti.PointMeasure.map_symm_map`: functoriality.
-* `TauCeti.PointMeasure.measurable_map`: `ξ ↦ ξ.map e` is measurable.
-* `TauCeti.PointMeasure.isSimple_map_iff`: `ξ.map e` is simple exactly when `ξ` is.
-* `TauCeti.PointMeasure.vadd_eq_map`: translation is the image under `y ↦ y - x`.
+* {forward}`TauCeti.PointMeasure.toMeasure_map`: the underlying measure of
+  $`\operatorname{map}(e, \xi)` is the pushforward of $`\xi` along $`e`.
+* {forward}`TauCeti.PointMeasure.count_map`:
+  $`\operatorname{count}(\operatorname{map}(e, \xi), A) = \operatorname{count}(\xi, e^{-1}(A))` for
+  every set $`A`.
+* {forward}`TauCeti.PointMeasure.factorialCountMoment_map`: the factorial count moments of
+  $`\operatorname{map}(e, \xi)` are those of $`\xi` on the preimage windows.
+* {forward}`TauCeti.PointMeasure.map_dirac`, {forward}`TauCeti.PointMeasure.map_ofTuple`: the image
+  of a finite configuration is the configuration of the images.
+* {forward}`TauCeti.PointMeasure.map_map`, {forward}`TauCeti.PointMeasure.map_symm_map`:
+  functoriality.
+* {forward}`TauCeti.PointMeasure.measurable_map`: $`\xi \mapsto \operatorname{map}(e, \xi)` is
+  measurable.
+* {forward}`TauCeti.PointMeasure.isSimple_map_iff`: $`\operatorname{map}(e, \xi)` is simple exactly
+  when $`\xi` is.
+* {forward}`TauCeti.PointMeasure.vadd_eq_map`: translation is the image under $`y \mapsto y - x`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Chapter 5 (mappings of point processes).
 -/
 
@@ -64,35 +74,37 @@ variable {S T U : Type*} [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S]
   [TopologicalSpace T] [MeasurableSpace T] [BorelSpace T]
   [TopologicalSpace U] [MeasurableSpace U] [BorelSpace U]
 
-/-- The image of a point measure under a homeomorphism `e`: every point `x` of `ξ` is moved to
-`e x`, so `(ξ.map e)(A) = ξ(e ⁻¹' A)`. It is finite on compact sets since `e` pulls compact sets
-back to compact sets. -/
+/-- The image of a point measure under a homeomorphism {lean}`e`: every point $`x` of {lean}`ξ` is
+moved to $`e(x)`, so $`\operatorname{map}(e, \xi)(A) = \xi(e^{-1}(A))`. It is finite on compact sets
+since {lean}`e` pulls compact sets back to compact sets. -/
 def map (e : S ≃ₜ T) (ξ : PointMeasure S) : PointMeasure T :=
   have : IsFiniteMeasureOnCompacts ((ξ : Measure S).map e) :=
     Measure.IsFiniteMeasureOnCompacts.map (ξ : Measure S) e
   mk ((ξ : Measure S).map e) ξ.isIntegerValued.map
 
-/-- The underlying measure of the image `ξ.map e` is the pushforward of `ξ` along `e`. -/
+/-- The underlying measure of the image {lean}`ξ.map e` is the pushforward of {lean}`ξ` along
+{lean}`e`. -/
 @[simp]
 theorem toMeasure_map (e : S ≃ₜ T) (ξ : PointMeasure S) :
     (ξ.map e : Measure T) = (ξ : Measure S).map e :=
   -- The instance argument is the one built in the definition, found by unification.
   @toMeasure_mk _ _ _ _ (_) _
 
-/-- The image `ξ.map e` gives a set `A` the mass of `e ⁻¹' A`; no measurability of `A` is
-needed, since a homeomorphism is a measurable equivalence. -/
+/-- The image {lean}`ξ.map e` gives a set {lean}`A` the mass of {lean}`e ⁻¹' A`; no measurability of
+{lean}`A` is needed, since a homeomorphism is a measurable equivalence. -/
 theorem map_apply (e : S ≃ₜ T) (ξ : PointMeasure S) (A : Set T) :
     (ξ.map e : Measure T) A = (ξ : Measure S) (e ⁻¹' A) := by
   rw [toMeasure_map, ← e.toMeasurableEquiv_coe, MeasurableEquiv.map_apply]
 
-/-- **Counts of an image.** The image `ξ.map e` counts in `A` the points of `ξ` in `e ⁻¹' A`; no
-measurability of `A` is needed. -/
+/-- *Counts of an image.* The image {lean}`ξ.map e` counts in {lean}`A` the points of {lean}`ξ` in
+{lean}`e ⁻¹' A`; no measurability of {lean}`A` is needed. -/
 @[simp]
 theorem count_map (e : S ≃ₜ T) (ξ : PointMeasure S) (A : Set T) :
     (ξ.map e).count A = ξ.count (e ⁻¹' A) := by
   rw [count_def, count_def, map_apply]
 
-/-- The image of the one-point configuration at `x` is the one-point configuration at `e x`. -/
+/-- The image of the one-point configuration at {lean}`x` is the one-point configuration at
+{lean}`e x`. -/
 @[simp]
 theorem map_dirac (e : S ≃ₜ T) (x : S) :
     (PointMeasure.dirac x).map e = PointMeasure.dirac (e x) :=
@@ -135,19 +147,19 @@ theorem map_ofTuple {n : ℕ} (e : S ≃ₜ T) (x : Fin n → S) : (ofTuple x).m
 theorem map_refl (ξ : PointMeasure S) : ξ.map (Homeomorph.refl S) = ξ :=
   ext (by rw [toMeasure_map]; exact Measure.map_id)
 
-/-- Mapping along `e`, then along `e'`, is mapping along their composite. -/
+/-- Mapping along {lean}`e`, then along {lean}`e'`, is mapping along their composite. -/
 theorem map_map (e : S ≃ₜ T) (e' : T ≃ₜ U) (ξ : PointMeasure S) :
     (ξ.map e).map e' = ξ.map (e.trans e') := by
   have he : ⇑(e.trans e') = e' ∘ e := funext (e.trans_apply e')
   apply ext
   rw [toMeasure_map, toMeasure_map, toMeasure_map, Measure.map_map e'.measurable e.measurable, he]
 
-/-- Mapping along `e`, then back along `e.symm`, returns the original point measure. -/
+/-- Mapping along {lean}`e`, then back along {lean}`e.symm`, returns the original point measure. -/
 @[simp]
 theorem map_symm_map (e : S ≃ₜ T) (ξ : PointMeasure S) : (ξ.map e).map e.symm = ξ := by
   rw [map_map, Homeomorph.self_trans_symm, map_refl]
 
-/-- Mapping along `e.symm`, then along `e`, returns the original point measure. -/
+/-- Mapping along {lean}`e.symm`, then along {lean}`e`, returns the original point measure. -/
 @[simp]
 theorem map_map_symm (e : S ≃ₜ T) (ξ : PointMeasure T) : (ξ.map e.symm).map e = ξ := by
   simpa using map_symm_map e.symm ξ
@@ -163,8 +175,8 @@ theorem measurable_map (e : S ≃ₜ T) : Measurable (map e) :=
     simpa only [toMeasure_map, Function.comp_def] using
       (Measure.measurable_map _ e.measurable).comp measurable_toMeasure
 
-/-- The image `ξ.map e` is simple exactly when `ξ` is: a homeomorphism neither merges nor splits
-points. -/
+/-- The image {lean}`ξ.map e` is simple exactly when {lean}`ξ` is: a homeomorphism neither merges
+nor splits points. -/
 @[simp]
 theorem isSimple_map_iff (e : S ≃ₜ T) {ξ : PointMeasure S} : (ξ.map e).IsSimple ↔ ξ.IsSimple := by
   simp only [isSimple_def, map_apply]
@@ -175,8 +187,8 @@ section FactorialCountMoment
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
 
-/-- **Factorial count moments of an image.** The factorial count moments of `ξ.map e` on the
-windows `B j` are those of `ξ` on the preimage windows `e ⁻¹' B j`. -/
+/-- *Factorial count moments of an image.* The factorial count moments of {lean}`ξ.map e` on the
+windows $`B(j)` are those of {lean}`ξ` on the preimage windows {lean}`fun j ↦ e ⁻¹' B j`. -/
 @[simp]
 theorem factorialCountMoment_map (e : S ≃ₜ T) (ξ : PointMeasure S) (B : κ → Set T) (c : ι → κ) :
     (ξ.map e).factorialCountMoment B c = ξ.factorialCountMoment (fun j ↦ e ⁻¹' B j) c := by
@@ -184,8 +196,8 @@ theorem factorialCountMoment_map (e : S ≃ₜ T) (ξ : PointMeasure S) (B : κ 
 
 end FactorialCountMoment
 
-/-- **Translation is an image.** On a topological additive group, translating a point measure by
-`x` is mapping it along the homeomorphism `y ↦ y - x`. -/
+/-- *Translation is an image.* On a topological additive group, translating a point measure by
+{lean}`x` is mapping it along the homeomorphism $`y \mapsto y - x`. -/
 theorem vadd_eq_map {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G]
     [AddGroup G] [IsTopologicalAddGroup G] (x : G) (ξ : PointMeasure G) :
     x +ᵥ ξ = ξ.map (Homeomorph.subRight x) :=

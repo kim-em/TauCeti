@@ -10,62 +10,73 @@ import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.ContDiff.Convolution
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamilton–Jacobi subsolutions along the continuity equation
 
-Let `t ↦ νₜ` be a curve of finite measures on a finite-dimensional real normed space `E`, narrowly
-continuous on `[a, b]`, solving the continuity equation `∂ₜ νₜ + div (vₜ νₜ) = 0` on `(a, b)`, and
-let `L : E → ℝ` be a Lagrangian. A function `u : ℝ × E → ℝ` is a *subsolution* of the
-Hamilton–Jacobi equation `∂ₜ u + H (∇ₓ u) = 0`, with `H` the convex conjugate of `L`, when
-`∂ₜ u (t, x) + ⟨∇ₓ u (t, x), w⟩ ≤ L w` for every velocity `w`. Testing the continuity equation
-against a subsolution bounds its boundary terms by the action of the velocity field:
+Let $`t \mapsto \nu_t` be a curve of finite measures on a finite-dimensional real normed space $`E`,
+narrowly continuous on $`[a, b]`, solving the continuity equation
+$`\partial_t \nu_t + \operatorname{div}(v_t \nu_t) = 0` on $`(a, b)`, and let
+$`L : E \to \mathbb{R}` be a Lagrangian. A function $`u : \mathbb{R} \times E \to \mathbb{R}` is a
+_subsolution_ of the Hamilton–Jacobi equation $`\partial_t u + H(\nabla_x u) = 0`, with $`H` the
+convex conjugate of $`L`, when $`\partial_t u(t, x) + \langle \nabla_x u(t, x), w \rangle \le L(w)`
+for every velocity $`w`. Testing the continuity equation against a subsolution bounds its boundary
+terms by the action of the velocity field:
 
-`∫ u (b, ·) dν_b - ∫ u (a, ·) dν_a ≤ ∫_a^b ∫ L (vₜ x) dνₜ(x) dt`.
+$`\int u(b, \cdot)\, d\nu_b - \int u(a, \cdot)\, d\nu_a \le \int_a^b \int L(v_t(x))\, d\nu_t(x)\, dt`.
 
-The left side is a Kantorovich dual value when `u (a, ·)` and `u (b, ·)` are dual potentials for a
-transport cost, and for `L w = ‖w‖ ^ p` the right side is the `p`-action of `v`. This is the
-inequality behind the lower bound `W_p (ν_a, ν_b) ^ p ≤ ∫_a^b ∫ ‖vₜ‖ ^ p dνₜ dt` of the
-Benamou–Brenier formula, whose subsolutions are Hopf–Lax functions.
+The left side is a Kantorovich dual value when $`u (a, \cdot)` and $`u (b, \cdot)` are dual
+potentials for a transport cost, and for $`L w = \|w\|^p` the right side is the $`p`-action of $`v`.
+This is the inequality behind the lower bound
+$`W_p(\nu_a, \nu_b)^p \le \int_a^b \int \|v_t\|^p\, d\nu_t\, dt` of the Benamou–Brenier formula,
+whose subsolutions are Hopf–Lax functions.
 
-For a `C¹` subsolution with bounded values and derivative, the inequality is the integrated
-continuity equation `TauCeti.IsContinuityEquation.intervalIntegral_integral_fderiv_eq_sub`. Hopf–Lax
-functions are not differentiable, and satisfy the subsolution inequality only in the difference
-form `u (q + s • (1, w)) ≤ u q + s * L w` for `s > 0`. The inequality still holds for a bounded
-measurable `u` satisfying this difference form on a strip `(a - r, b + r) × E`, provided `u` is
-upper semicontinuous at almost every point of the initial slice `{a} × E` and lower
-semicontinuous at almost every point of the final slice `{b} × E`. Its space-time mollifications
-are bounded `C¹` subsolutions with bounded derivative
-(`HasCompactSupport.fderiv_convolution_left_apply_le`). As the mollifier shrinks, they are
-eventually almost below `u` on the initial slice and almost above `u` on the final slice
-(`MeasureTheory.eventually_convolution_lsmul_lt_of_upperSemicontinuousAt` and
-`MeasureTheory.eventually_lt_convolution_lsmul_of_lowerSemicontinuousAt`), which is the direction
-the inequality needs. Hopf–Lax functions satisfy the difference form only at positive times, and
-this is proved for the Lagrangian `‖·‖ ^ p` with `1 ≤ p` and a bounded-below initial datum
-(`TauCeti.hopfLax_norm_rpow_add_add_smul_le`). They are upper semicontinuous at positive times when
-the initial datum and the Lagrangian are bounded below and the Lagrangian is continuous
-(`TauCeti.upperSemicontinuousOn_hopfLax`). So they must be shifted in time, to make the strip lie
-in positive times, before this theorem applies to them. Lower semicontinuity on the final slice
-needs more: in a finite-dimensional space a continuous bounded initial datum makes them continuous
-at positive times (`TauCeti.continuousOn_hopfLax_norm_rpow`), which is how the lower bound of the
-Benamou–Brenier formula is proved (`TauCeti.IsContinuityEquation.wassersteinEDist_rpow_le`).
+For a $`C^1` subsolution with bounded values and derivative, the inequality is the integrated
+continuity equation {name}`TauCeti.IsContinuityEquation.intervalIntegral_integral_fderiv_eq_sub`.
+Hopf–Lax functions are not differentiable, and satisfy the subsolution inequality only in the
+difference form $`u(q + s \cdot (1, w)) \le u(q) + s \cdot L(w)` for $`s > 0`. The inequality still
+holds for a bounded measurable $`u` satisfying this difference form on a strip
+$`(a - r, b + r) \times E`, provided $`u` is upper semicontinuous at almost every point of the
+initial slice $`\{a\} \times E` and lower semicontinuous at almost every point of the final slice
+$`\{b\} \times E`. Its space-time mollifications are bounded $`C^1` subsolutions with bounded
+derivative ({name}`HasCompactSupport.fderiv_convolution_left_apply_le`). As the mollifier shrinks,
+they are eventually almost below $`u` on the initial slice and almost above $`u` on the final slice
+({name}`MeasureTheory.eventually_convolution_lsmul_lt_of_upperSemicontinuousAt` and
+{name}`MeasureTheory.eventually_lt_convolution_lsmul_of_lowerSemicontinuousAt`), which is the
+direction the inequality needs. Hopf–Lax functions satisfy the difference form only at positive
+times, and this is proved for the Lagrangian $`\|\cdot\|^p` with $`1 \le p` and a bounded-below
+initial datum
+({name (scope := "TauCeti.Analysis.PDE.HopfLax.Basic")}`TauCeti.hopfLax_norm_rpow_add_add_smul_le`).
+They are upper semicontinuous at positive times when the initial datum and the Lagrangian are
+bounded below and the Lagrangian is continuous
+({name (scope := "TauCeti.Analysis.PDE.HopfLax.Basic")}`TauCeti.upperSemicontinuousOn_hopfLax`). So
+they must be shifted in time, to make the strip lie in positive times, before this theorem applies
+to them. Lower semicontinuity on the final slice needs more: in a finite-dimensional space a
+continuous bounded initial datum makes them continuous at positive times
+({name (scope := "TauCeti.Analysis.PDE.HopfLax.Basic")}`TauCeti.continuousOn_hopfLax_norm_rpow`),
+which is how the lower bound of the Benamou–Brenier formula is proved
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.BenamouBrenier")}`TauCeti.IsContinuityEquation.wassersteinEDist_rpow_le`).
 
-The right side is the `ℝ≥0∞`-valued integral of the positive part of `L (vₜ x)`, so neither the
-integrability of the action nor a sign condition on `L` is assumed.
+The right side is the $`\mathbb{R}\ge0\infty`-valued integral of the positive part of $`L(v_t(x))`,
+so neither the integrability of the action nor a sign condition on $`L` is assumed.
 
 ## Main results
 
-* `TauCeti.IsContinuityEquation.ofReal_integral_sub_integral_le_lintegral_of_fderiv_le`: the action
-  bounds the boundary terms of a bounded `C¹` subsolution with bounded derivative.
-* `TauCeti.IsContinuityEquation.ofReal_integral_sub_integral_le_lintegral_of_add_smul_le`: the same
-  bound for a bounded measurable subsolution in difference form, upper semicontinuous almost
-  everywhere on the initial slice and lower semicontinuous almost everywhere on the final one.
+* {forward}`TauCeti.IsContinuityEquation.ofReal_integral_sub_integral_le_lintegral_of_fderiv_le`:
+  the action bounds the boundary terms of a bounded $`C^1` subsolution with bounded derivative.
+* {forward}`TauCeti.IsContinuityEquation.ofReal_integral_sub_integral_le_lintegral_of_add_smul_le`:
+  the same bound for a bounded measurable subsolution in difference form, upper semicontinuous
+  almost everywhere on the initial slice and lower semicontinuous almost everywhere on the final
+  one.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §8.1.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 7.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 7.
 -/
 
 public section
@@ -81,12 +92,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
 
 namespace IsContinuityEquation
 
-/-- **Smooth subsolutions.** Let `t ↦ νₜ` be a curve of finite measures, narrowly continuous on
-`[a, b]`, solving the continuity equation with velocity `v` on `(a, b)`. For a bounded `C¹`
-function `u` of time and space with bounded derivative such that
-`∂ₜ u (t, x) + ⟨∇ₓ u (t, x), w⟩ ≤ L w` for every `t ∈ (a, b)`, every `x` and every velocity `w`,
-the boundary terms are bounded by the action of `v`:
-`∫ u (b, ·) dν_b - ∫ u (a, ·) dν_a ≤ ∫_a^b ∫ L (vₜ x) dνₜ(x) dt`, in the positive-part form. -/
+/-- *Smooth subsolutions.* Let $`t \mapsto \nu_t` be a curve of finite measures, narrowly continuous
+on $`[a, b]`, solving the continuity equation with velocity {lean}`v` on $`(a, b)`. For a bounded
+$`C^1` function {lean}`u` of time and space with bounded derivative such that
+$`\partial_t u(t, x) + \langle \nabla_x u(t, x), w \rangle \le L(w)` for every $`t \in (a, b)`,
+every $`x` and every velocity $`w`, the boundary terms are bounded by the action of {lean}`v`:
+$`\int u(b, \cdot)\, d\nu_b - \int u(a, \cdot)\, d\nu_a \le \int_a^b \int L(v_t(x))\, d\nu_t(x)\, dt`,
+in the positive-part form. -/
 theorem ofReal_integral_sub_integral_le_lintegral_of_fderiv_le
     (h : IsContinuityEquation (fun t ↦ (ν t : Measure E)) v a b) (hν : ContinuousOn ν (Icc a b))
     (hab : a ≤ b) (hu : ContDiff ℝ 1 u) (huM : ∀ q, ‖u q‖ ≤ M) (hDu : ∀ q, ‖fderiv ℝ u q‖ ≤ M')
@@ -100,10 +112,10 @@ theorem ofReal_integral_sub_integral_le_lintegral_of_fderiv_le
   exact MeasureTheory.ofReal_integral_le_lintegral_ofReal.trans
     (lintegral_mono fun x ↦ ENNReal.ofReal_le_ofReal (hsub t ht x (v t x)))
 
-/-- One mollification step: if `u` is a bounded measurable subsolution in difference form on the
-strip `(a - r, b + r) × E` and the bump `β` has radius `β.rOut < r`, then the mollification
-`β ⋆ u` is a bounded `C¹` subsolution on `(a, b) × E` with bounded derivative, so the action
-bounds its boundary terms. -/
+/-- One mollification step: if {lean}`u` is a bounded measurable subsolution in difference form on
+the strip $`(a - r, b + r) \times E` and the bump {lean}`β` has radius {lean}`β.rOut < r`, then the
+mollification $`\beta \star u` is a bounded $`C^1` subsolution on $`(a, b) \times E` with bounded
+derivative, so the action bounds its boundary terms. -/
 private theorem ofReal_integral_convolution_sub_le_lintegral
     (h : IsContinuityEquation (fun t ↦ (ν t : Measure E)) v a b) (hν : ContinuousOn ν (Icc a b))
     (hab : a ≤ b) (hu : LocallyIntegrable u m) (huM : ∀ q, ‖u q‖ ≤ M) {r : ℝ}
@@ -128,14 +140,15 @@ private theorem ofReal_integral_convolution_sub_le_lintegral
   rw [abs_lt] at hy1
   constructor <;> simp only [Prod.fst_sub] <;> linarith [ht.1, ht.2]
 
-/-- **Subsolutions in difference form.** Let `t ↦ νₜ` be a curve of finite measures, narrowly
-continuous on `[a, b]`, solving the continuity equation with velocity `v` on `(a, b)`. Let `u` be
-a bounded measurable function of time and space, upper semicontinuous at almost every point of the
-initial slice `{a} × E` and lower semicontinuous at almost every point of the final slice
-`{b} × E`, such that for some `r > 0` and every velocity `w`, for all small `s > 0`,
-`u (q + s • (1, w)) ≤ u q + s * L w` at every point `q` of the strip `(a - r, b + r) × E`.
-Then the boundary terms are bounded by the action of `v`:
-`∫ u (b, ·) dν_b - ∫ u (a, ·) dν_a ≤ ∫_a^b ∫ L (vₜ x) dνₜ(x) dt`, in the positive-part form. -/
+/-- *Subsolutions in difference form.* Let $`t \mapsto \nu_t` be a curve of finite measures,
+narrowly continuous on $`[a, b]`, solving the continuity equation with velocity {lean}`v` on
+$`(a, b)`. Let {lean}`u` be a bounded measurable function of time and space, upper semicontinuous at
+almost every point of the initial slice $`\{a\} \times E` and lower semicontinuous at almost every
+point of the final slice $`\{b\} \times E`, such that for some $`r > 0` and every velocity $`w`, for
+all small $`s > 0`, $`u(q + s \cdot (1, w)) \le u(q) + s \cdot L(w)` at every point $`q` of the
+strip $`(a - r, b + r) \times E`. Then the boundary terms are bounded by the action of {lean}`v`:
+$`\int u(b, \cdot)\, d\nu_b - \int u(a, \cdot)\, d\nu_a \le \int_a^b \int L(v_t(x))\, d\nu_t(x)\, dt`,
+in the positive-part form. -/
 theorem ofReal_integral_sub_integral_le_lintegral_of_add_smul_le
     (h : IsContinuityEquation (fun t ↦ (ν t : Measure E)) v a b) (hν : ContinuousOn ν (Icc a b))
     (hab : a ≤ b) (hu : Measurable u) (huM : ∀ q, ‖u q‖ ≤ M)

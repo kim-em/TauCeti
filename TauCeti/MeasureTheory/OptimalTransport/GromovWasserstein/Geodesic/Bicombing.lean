@@ -7,13 +7,15 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Geodesic.Basic
 
+set_option doc.verso true
+
 /-!
 # Gromov–Wasserstein geodesics from bicombings
 
 A supplied geodesic bicombing gives geodesics between measured kernels by interpolating their
 values over an optimal coupling. On a separable metric target, Borel measurability of each time
 slice suffices; neither completeness of the target nor continuity in the endpoints is needed.
-The exponent may be any `1 ≤ p ≤ ∞`.
+The exponent may be any $`1 \le p \le \infty`.
 
 For a possibly nonseparable metric target, the continuous-bicombing theorem instead preserves
 the separable essential ranges of the endpoint kernels. In particular, affine interpolation
@@ -21,7 +23,7 @@ makes the GW space over any real normed space geodesic.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Theorem 45. The distance here uses the full distortion,
   without their factor of one half.
 -/
@@ -39,9 +41,9 @@ universe u v
 
 variable {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z] [Fact (1 ≤ p)]
 
-/-- **Geodesics from a Borel bicombing.** On a separable metric target, a geodesic bicombing
+/-- *Geodesics from a Borel bicombing.* On a separable metric target, a geodesic bicombing
 whose time slices are Borel measurable makes the measured-kernel GW quotient geodesic for
-every `1 ≤ p ≤ ∞`. The target need not be complete, and the bicombing need not depend
+every $`1 \le p \le \infty`. The target need not be complete, and the bicombing need not depend
 continuously on its endpoints. -/
 theorem isGeodesicSpace_of_measurable_bicombing [MeasurableSpace Z] [BorelSpace Z]
     [SecondCountableTopology Z] (β : Z → Z → ℝ → Z)
@@ -56,10 +58,10 @@ theorem isGeodesicSpace_of_measurable_bicombing [MeasurableSpace Z] [BorelSpace 
       (hπ.aestronglyMeasurable_kernel_prodMk K.aestronglyMeasurable_kernel
         L.aestronglyMeasurable_kernel).aemeasurable).aestronglyMeasurable
 
-/-- **Geodesics from a continuous bicombing.** If every two points `a, b` of the metric space `Z`
-are joined by a geodesic segment `β a b` whose point at each time `t ∈ [0, 1]` depends continuously
-on `(a, b)`, then `GromovWassersteinSpace p Z` is a geodesic space, for every `1 ≤ p ≤ ∞`. No
-separability or completeness of `Z` is needed. -/
+/-- *Geodesics from a continuous bicombing.* If every two points $`a, b` of the metric space
+{lean}`Z` are joined by a geodesic segment $`\beta a b` whose point at each time $`t \in [0, 1]`
+depends continuously on $`(a, b)`, then {lean}`GromovWassersteinSpace p Z` is a geodesic space, for
+every $`1 \le p \le \infty`. No separability or completeness of {lean}`Z` is needed. -/
 theorem isGeodesicSpace_of_continuous_bicombing (β : Z → Z → ℝ → Z)
     (hβ : ∀ a b, IsGeodesicSegment (β a b) a b)
     (hc : ∀ t ∈ Icc (0 : ℝ) 1, Continuous fun ab : Z × Z ↦ β ab.1 ab.2 t) :
@@ -71,9 +73,9 @@ theorem isGeodesicSpace_of_continuous_bicombing (β : Z → Z → ℝ → Z)
         (hπ.aestronglyMeasurable_kernel_prodMk K.aestronglyMeasurable_kernel
           L.aestronglyMeasurable_kernel)⟩
 
-/-- **The Gromov–Wasserstein space over a real normed space is geodesic**, for every
-`1 ≤ p ≤ ∞` and without separability or completeness: the kernels are interpolated affinely,
-`(1 - t) • ωX (x, x') + t • ωY (y, y')`, over an optimal coupling. -/
+/-- *The Gromov–Wasserstein space over a real normed space is geodesic*, for every
+$`1 \le p \le \infty` and without separability or completeness: the kernels are interpolated
+affinely, $`(1 - t) \cdot \omega_X(x, x') + t \cdot \omega_Y(y, y')`, over an optimal coupling. -/
 instance instIsGeodesicSpaceOfNormedSpace {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] :
     IsGeodesicSpace (GromovWassersteinSpace.{u} p E) :=
   isGeodesicSpace_of_continuous_bicombing (fun a b ↦ AffineMap.lineMap a b)

@@ -11,46 +11,52 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 import TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.Subsolution
 import TauCeti.MeasureTheory.OptimalTransport.Duality.LowerSemicontinuous
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Benamou–Brenier formula
 
-Let `E` be a finite-dimensional real normed space and `1 ≤ p < ∞`. The *Benamou–Brenier formula*
-identifies the `p`-th power of the Wasserstein distance between two probability measures `μ₀`
-and `μ₁` on `E` with the infimal kinetic action needed to move `μ₀` to `μ₁`:
+Let $`E` be a finite-dimensional real normed space and $`1 \le p < \infty`. The _Benamou–Brenier
+formula_ identifies the $`p`-th power of the Wasserstein distance between two probability measures
+$`\mu_0` and $`\mu_1` on $`E` with the infimal kinetic action needed to move $`\mu_0` to $`\mu_1`:
 
-`W_p (μ₀, μ₁) ^ p = inf ∫₀¹ ∫ ‖vₜ‖ ^ p dνₜ dt`,
+$`W_p(\mu_0, \mu_1)^p = \inf \int_0^1 \int \|v_t\|^p \, d\nu_t \, dt`,
 
-the infimum being over the curves `t ↦ νₜ` of finite measures, narrowly continuous on `[0, 1]`
-with `ν₀ = μ₀` and `ν₁ = μ₁`, that solve the continuity equation `∂ₜ νₜ + div (vₜ νₜ) = 0` on
-`(0, 1)` with velocity `v`. Both sides may be `∞`; when `W_p (μ₀, μ₁)` is finite, the infimum is
-attained, so it is a minimum. It is the Eulerian description of optimal transport: the static
-problem over couplings becomes a dynamic problem over flows of mass.
+the infimum being over the curves $`t \mapsto \nu_t` of finite measures, narrowly continuous on
+$`[0, 1]` with $`\nu_0 = \mu_0` and $`\nu_1 = \mu_1`, that solve the continuity equation
+$`\partial_t \nu_t + \operatorname{div}(v_t \nu_t) = 0` on $`(0, 1)` with velocity $`v`. Both sides
+may be $`\infty`; when $`W_p (\mu_0, \mu_1)` is finite, the infimum is attained, so it is a minimum.
+It is the Eulerian description of optimal transport: the static problem over couplings becomes a
+dynamic problem over flows of mass.
 
 The upper bound and the minimiser come from the displacement interpolation of an optimal
-coupling, whose barycentric velocity has action at most `W_p (μ₀, μ₁) ^ p`
-(`TauCeti.exists_isContinuityEquation_map_smul_fst_add_smul_snd_of_isOptimalCoupling_le`).
+coupling, whose barycentric velocity has action at most $`W_p (\mu_0, \mu_1)^p`
+({name}`TauCeti.exists_isContinuityEquation_map_smul_fst_add_smul_snd_of_isOptimalCoupling_le`).
 
-The lower bound holds on every interval `[a, b]`:
-`W_p (ν_a, ν_b) ^ p ≤ (b - a) ^ (p - 1) * ∫_a^b ∫ ‖vₜ‖ ^ p dνₜ dt`. By Kantorovich duality with
-bounded continuous potentials, it suffices to bound `∫ φ dν_a + ∫ ψ dν_b` for a feasible pair
-`φ x + ψ y ≤ ‖x - y‖ ^ p`. The Hopf–Lax formula with Lagrangian `‖·‖ ^ p` propagates `-φ` to a
-function `u (t, x)` with `u (a, ·) ≤ -φ` and `u (b, ·) ≥ ψ` (up to the factor
-`(b - a) ^ (p - 1)`), which is a subsolution of the Hamilton–Jacobi equation
-`∂ₜ u + ⟨∇ₓ u, w⟩ ≤ ‖w‖ ^ p`; testing the continuity equation against `u` bounds
-`∫ u (b, ·) dν_b - ∫ u (a, ·) dν_a` by the action
-(`TauCeti.IsContinuityEquation.ofReal_integral_sub_integral_le_lintegral_of_add_smul_le`). To make
-`u` continuous up to the time `a`, the Hopf–Lax evolution is started slightly before `a`, and the
-endpoint is recovered by narrow continuity of `ν` at `b`.
+The lower bound holds on every interval $`[a, b]`:
+$`W_p(\nu_a, \nu_b)^p \le (b - a)^{p - 1} \int_a^b \int \|v_t\|^p \, d\nu_t \, dt`. By Kantorovich
+duality with bounded continuous potentials, it suffices to bound
+$`\int \varphi \, d\nu_a + \int \psi \, d\nu_b` for a feasible pair
+$`\varphi x + \psi y \le \|x - y\|^p`. The Hopf–Lax formula with Lagrangian $`\|\cdot\|^p`
+propagates $`-\varphi` to a function $`u(t, x)` with $`u (a, \cdot) \le -\varphi` and
+$`u (b, \cdot) \ge \psi` (up to the factor $`(b - a)^{p - 1}`), which is a subsolution of the
+Hamilton–Jacobi equation $`\partial_t u + \langle \nabla_x u, w \rangle \le \|w\|^p`; testing the
+continuity equation against $`u` bounds $`\int u(b, \cdot) \, d\nu_b - \int u(a, \cdot) \, d\nu_a`
+by the action
+({name}`TauCeti.IsContinuityEquation.ofReal_integral_sub_integral_le_lintegral_of_add_smul_le`). To
+make $`u` continuous up to the time $`a`, the Hopf–Lax evolution is started slightly before $`a`,
+and the endpoint is recovered by narrow continuity of $`\nu` at $`b`.
 
 ## Main results
 
-* `TauCeti.IsContinuityEquation.wassersteinEDist_rpow_le`: the Benamou–Brenier lower bound
-  `W_p (ν_a, ν_b) ^ p ≤ (b - a) ^ (p - 1) * ∫_a^b ∫ ‖vₜ‖ ^ p dνₜ dt` for a narrowly continuous
-  solution of the continuity equation.
-* `TauCeti.isLeast_lintegral_isContinuityEquation`: **the Benamou–Brenier formula** at finite
+* {forward}`TauCeti.IsContinuityEquation.wassersteinEDist_rpow_le`: the Benamou–Brenier lower bound
+  $`W_p(\nu_a, \nu_b)^p \le (b - a)^{p - 1} \int_a^b \int \|v_t\|^p \, d\nu_t \, dt` for a narrowly
+  continuous solution of the continuity equation.
+* {forward}`TauCeti.isLeast_lintegral_isContinuityEquation`: *the Benamou–Brenier formula* at finite
   Wasserstein distance, with the minimum attained.
-* `TauCeti.wassersteinEDist_rpow_eq_sInf_lintegral_isContinuityEquation`: the formula as an
+* {forward}`TauCeti.wassersteinEDist_rpow_eq_sInf_lintegral_isContinuityEquation`: the formula as an
   infimum, with both sides possibly infinite.
 
 ## References
@@ -59,10 +65,10 @@ endpoint is recovered by narrow continuity of `ν` at `b`.
   Monge–Kantorovich mass transfer problem*, Numer. Math. 84 (2000), 375--393.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §8.1 and §8.3.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 7.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §5.3 and, in
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 7.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §5.3 and, in
   §5.4 of the May 2015 preprint version, Theorem 5.28 (stated there for a compact convex domain
-  and `p > 1`).
+  and $`p > 1`).
 -/
 
 public section
@@ -77,12 +83,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
 
 namespace IsContinuityEquation
 
-/-- Testing the continuity equation against a Hopf–Lax evolution. Let `g` be a continuous
-function with `|g| ≤ C` and `H s x` its Hopf–Lax value for the Lagrangian `‖·‖ ^ p`. For
-`0 < δ < b - a`, the function `(t, x) ↦ H (t - a + δ) x`, started at time `a - δ`, is a bounded
-continuous subsolution on a strip around `[a, b - δ]`, so the action of a narrowly continuous
-solution of the continuity equation on `(a, b)` bounds
-`∫ H (b - a) dν_(b - δ) - ∫ H δ dν_a`. -/
+/-- Testing the continuity equation against a Hopf–Lax evolution. Let {lean}`g` be a continuous
+function with $`|g| \le C` and $`H(s, x)` its Hopf–Lax value for the Lagrangian $`\|\cdot\|^p`. For
+$`0 < \delta < b - a`, the function $`(t, x) \mapsto H (t - a + \delta) x`, started at time
+$`a - \delta`, is a bounded continuous subsolution on a strip around $`[a, b - \delta]`, so the
+action of a narrowly continuous solution of the continuity equation on $`(a, b)` bounds
+$`\int H(b - a) \, d\nu_{b - \delta} - \int H(\delta) \, d\nu_a`. -/
 private theorem ofReal_integral_hopfLax_sub_le
     (h : IsContinuityEquation (fun t ↦ (ν t : Measure E)) v a b) (hν : ContinuousOn ν (Icc a b))
     {p : ℝ} (hp : 1 ≤ p) {g : E → ℝ} (hg : Continuous g) {C : ℝ} (hgC : ∀ x, |g x| ≤ C) {δ : ℝ}
@@ -122,11 +128,11 @@ private theorem ofReal_integral_hopfLax_sub_le
   simp_rw [← ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (zero_le_one.trans hp), ofReal_norm]
 
 /-- The dual step of the Benamou–Brenier lower bound: a pair of bounded continuous potentials
-feasible for the cost `‖x - y‖ ^ p` has dual value at most `(b - a) ^ (p - 1)` times the
-`p`-action of a narrowly continuous solution of the continuity equation on `(a, b)`. The Hopf–Lax
-evolution of `-φ / (b - a) ^ (p - 1)` lies below it at time `0` and above
-`ψ / (b - a) ^ (p - 1)` at time `b - a`; it is started slightly before `a`, and the endpoint `b`
-is recovered by narrow continuity. -/
+feasible for the cost $`\|x - y\|^p` has dual value at most $`(b - a)^{p - 1}` times the
+{lean}`p`-action of a narrowly continuous solution of the continuity equation on $`(a, b)`. The
+Hopf–Lax evolution of $`-\varphi / (b - a)^{p - 1}` lies below it at time $`0` and above
+$`\psi / (b - a)^{p - 1}` at time $`b - a`; it is started slightly before {lean}`a`, and the
+endpoint {lean}`b` is recovered by narrow continuity. -/
 private theorem ofReal_kantorovichDualValue_le
     (h : IsContinuityEquation (fun t ↦ (ν t : Measure E)) v a b) (hν : ContinuousOn ν (Icc a b))
     (hab : a < b) {p : ℝ} (hp : 1 ≤ p) (φ ψ : E →ᵇ ℝ) (hφψ : ∀ x y, φ x + ψ y ≤ ‖x - y‖ ^ p) :
@@ -173,14 +179,16 @@ private theorem ofReal_kantorovichDualValue_le
         rw [← ENNReal.ofReal_mul hκ.le, mul_div_cancel₀ _ hκ.ne', add_comm]
     _ ≤ _ := by gcongr
 
-/-- **The Benamou–Brenier lower bound.** Let `t ↦ νₜ` be a curve of finite measures, narrowly
-continuous on `[a, b]` with `a ≤ b`, solving the continuity equation with velocity `v` on
-`(a, b)`, whose initial law `ν_a` is a probability measure (by conservation of mass, so is `ν_b`).
-Then for `1 ≤ p < ∞` the `p`-Wasserstein distance between the endpoint laws is controlled by the
-`p`-action of `v`: `W_p (ν_a, ν_b) ^ p ≤ (b - a) ^ (p - 1) * ∫_a^b ∫ ‖vₜ‖ ^ p dνₜ dt`.
+/-- *The Benamou–Brenier lower bound.* Let $`t \mapsto \nu_t` be a curve of finite measures,
+narrowly continuous on $`[a, b]` with $`a \le b`, solving the continuity equation with velocity
+{lean}`v` on $`(a, b)`, whose initial law $`\nu_a` is a probability measure (by conservation of
+mass, so is $`\nu_b`). Then for $`1 \le p < \infty` the {lean}`p`-Wasserstein distance between the
+endpoint laws is controlled by the {lean}`p`-action of {lean}`v`:
+$`W_p(\nu_a, \nu_b)^p \le (b - a)^{p - 1} \int_a^b \int \|v_t\|^p \, d\nu_t \, dt`.
 
-On `[0, 1]` the factor is `1`, and this is the inequality `W_p (ν₀, ν₁) ^ p ≤ ∫₀¹ ∫ ‖vₜ‖ ^ p dνₜ dt`
-of the Benamou–Brenier formula. -/
+On $`[0, 1]` the factor is $`1`, and this is the inequality
+$`W_p(\nu_0, \nu_1)^p \le \int_0^1 \int \|v_t\|^p \, d\nu_t \, dt` of the Benamou–Brenier formula.
+-/
 theorem wassersteinEDist_rpow_le (h : IsContinuityEquation (fun t ↦ (ν t : Measure E)) v a b)
     (hν : ContinuousOn ν (Icc a b)) (hab : a ≤ b) [IsProbabilityMeasure (ν a : Measure E)]
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) :
@@ -206,8 +214,9 @@ theorem wassersteinEDist_rpow_le (h : IsContinuityEquation (fun t ↦ (ν t : Me
 
 end IsContinuityEquation
 
-/-- `W_p (μ₀, μ₁) ^ p` is a lower bound for the `p`-actions of the narrowly continuous curves of
-finite measures from `μ₀` to `μ₁` solving the continuity equation on `(0, 1)`. -/
+/-- $`W_p (\mu_0, \mu_1)^p` is a lower bound for the {lean}`p`-actions of the narrowly continuous
+curves of finite measures from {lean}`μ₀` to {lean}`μ₁` solving the continuity equation on
+$`(0, 1)`. -/
 private theorem wassersteinEDist_rpow_mem_lowerBounds_lintegral_isContinuityEquation
     {μ₀ μ₁ : Measure E} [IsProbabilityMeasure μ₀] {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) :
     wassersteinEDist p μ₀ μ₁ ^ p.toReal ∈ lowerBounds
@@ -218,11 +227,12 @@ private theorem wassersteinEDist_rpow_mem_lowerBounds_lintegral_isContinuityEqua
   rintro A ⟨ν, v, hce, hν, rfl, rfl, rfl⟩
   simpa using hce.wassersteinEDist_rpow_le hν zero_le_one hp hp_top
 
-/-- **The Benamou–Brenier formula.** For `1 ≤ p < ∞` and probability measures `μ₀`, `μ₁` on a
-finite-dimensional real normed space at finite Wasserstein distance, `W_p (μ₀, μ₁) ^ p` is the
-least `p`-action `∫₀¹ ∫ ‖vₜ‖ ^ p dνₜ dt` of a curve `t ↦ νₜ` of finite measures, narrowly
-continuous on `[0, 1]` and joining `μ₀` to `μ₁`, solving the continuity equation with velocity `v`
-on `(0, 1)`. The minimum is attained by the displacement interpolation of an optimal coupling. -/
+/-- *The Benamou–Brenier formula.* For $`1 \le p < \infty` and probability measures {lean}`μ₀`,
+{lean}`μ₁` on a finite-dimensional real normed space at finite Wasserstein distance,
+$`W_p (\mu_0, \mu_1)^p` is the least {lean}`p`-action $`\int_0^1 \int \|v_t\|^p \, d\nu_t \, dt` of
+a curve $`t \mapsto \nu_t` of finite measures, narrowly continuous on $`[0, 1]` and joining
+{lean}`μ₀` to {lean}`μ₁`, solving the continuity equation with velocity $`v` on $`(0, 1)`. The
+minimum is attained by the displacement interpolation of an optimal coupling. -/
 theorem isLeast_lintegral_isContinuityEquation {μ₀ μ₁ : Measure E} [IsProbabilityMeasure μ₀]
     [IsProbabilityMeasure μ₁] {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     (hfin : wassersteinEDist p μ₀ μ₁ ≠ ∞) :
@@ -261,11 +271,12 @@ theorem isLeast_lintegral_isContinuityEquation {μ₀ μ₁ : Measure E} [IsProb
     (hlow ⟨ν, v, hce', hνc.continuousOn, h0, h1, rfl⟩)⟩
   simpa only [hν] using hact
 
-/-- **The Benamou–Brenier formula, as an infimum.** For `1 ≤ p < ∞` and probability measures `μ₀`,
-`μ₁` on a finite-dimensional real normed space, `W_p (μ₀, μ₁) ^ p` is the infimum of the
-`p`-actions `∫₀¹ ∫ ‖vₜ‖ ^ p dνₜ dt` of the curves `t ↦ νₜ` of finite measures, narrowly continuous
-on `[0, 1]` and joining `μ₀` to `μ₁`, solving the continuity equation with velocity `v` on
-`(0, 1)`. Both sides may be infinite. -/
+/-- *The Benamou–Brenier formula, as an infimum.* For $`1 \le p < \infty` and probability measures
+{lean}`μ₀`, {lean}`μ₁` on a finite-dimensional real normed space, $`W_p (\mu_0, \mu_1)^p` is the
+infimum of the {lean}`p`-actions $`\int_0^1 \int \|v_t\|^p \, d\nu_t \, dt` of the curves
+$`t \mapsto \nu_t` of finite measures, narrowly continuous on $`[0, 1]` and joining {lean}`μ₀` to
+{lean}`μ₁`, solving the continuity equation with velocity $`v` on $`(0, 1)`. Both sides may be
+infinite. -/
 theorem wassersteinEDist_rpow_eq_sInf_lintegral_isContinuityEquation {μ₀ μ₁ : Measure E}
     [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) :
     wassersteinEDist p μ₀ μ₁ ^ p.toReal = sInf {A | ∃ (ν : ℝ → FiniteMeasure E) (v : ℝ → E → E),

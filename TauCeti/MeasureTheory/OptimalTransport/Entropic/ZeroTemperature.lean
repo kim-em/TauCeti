@@ -14,78 +14,86 @@ public import TauCeti.MeasureTheory.OptimalTransport.Compactness
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 public import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-temperature limit of entropic optimal transport
 
-As the temperature `ε` decreases to `0`, the entropically regularised transport cost
-`TauCeti.entropicTransportCost c ε μ ν`, the infimum of `∫⁻ c dπ + ε * klDiv π (μ ⊗ ν)` over the
-couplings `π` of `μ` and `ν`, decreases. This file identifies its limit and shows that limits of
+As the temperature $`\varepsilon` decreases to $`0`, the entropically regularised transport cost
+$`\operatorname{entropicTransportCost}(c, \varepsilon, \mu, \nu)`, the infimum of
+$`\int c \, d\pi + \varepsilon \cdot \operatorname{klDiv}(\pi, \mu \otimes \nu)` over the couplings
+$`\pi` of $`\mu` and $`\nu`, decreases. This file identifies its limit and shows that limits of
 entropic optimizers are optimal transport plans.
 
-The limit is always the infimum of `∫⁻ c dπ` over the couplings `π` of **finite** relative entropy
-with respect to `μ ⊗ ν`. This holds with no hypothesis on the cost or the spaces; it can be
-strictly larger than the transport cost, for instance for two copies of the uniform law on
-`[0, 1]` and the cost `0` on the diagonal and `∞` off it, where the only coupling of finite cost is
-the diagonal one, which is singular with respect to `μ ⊗ ν`.
+The limit is always the infimum of $`\int c \, d\pi` over the couplings $`\pi` of *finite* relative
+entropy with respect to $`\mu \otimes \nu`. This holds with no hypothesis on the cost or the spaces;
+it can be strictly larger than the transport cost, for instance for two copies of the uniform law on
+$`[0, 1]` and the cost $`0` on the diagonal and $`\infty` off it, where the only coupling of finite
+cost is the diagonal one, which is singular with respect to $`\mu \otimes \nu`.
 
-The limit is the transport cost as soon as the cost can be discretised: if for every `η > 0` there
-are finite measurable partitions of `X` and `Y` such that `c` varies by at most `η` on each product
-cell, then every coupling `π` is approximated by a coupling of finite relative entropy that costs
-at most `η` per unit of mass more. That coupling is the *block approximation* of `π`: on each
-product cell `A × B` it has the mass `π (A × B)`, spread proportionally to `μ ⊗ ν`. It is the
-relative-entropy projection `(μ.prod ν).fitLaw Q (π.map Q)` of `μ ⊗ ν` onto the measures with the
-same cell masses as `π`, where `Q` sends a point to its cell, so its relative entropy is that of a
-discrete law on finitely many cells. A uniformly continuous real cost on totally bounded
+The limit is the transport cost as soon as the cost can be discretised: if for every $`\eta > 0`
+there are finite measurable partitions of $`X` and $`Y` such that $`c` varies by at most $`\eta` on
+each product cell, then every coupling $`\pi` is approximated by a coupling of finite relative
+entropy that costs at most $`\eta` per unit of mass more. That coupling is the _block approximation_
+of $`\pi`: on each product cell $`A \times B` it has the mass $`\pi (A \times B)`, spread
+proportionally to $`\mu \otimes \nu`. It is the relative-entropy projection
+$`\operatorname{fitLaw}_{\mu \otimes \nu}(Q, Q_*\pi)` of $`\mu \otimes \nu` onto the measures with
+the same cell masses as $`\pi`, where $`Q` sends a point to its cell, so its relative entropy is
+that of a discrete law on finitely many cells. A uniformly continuous real cost on totally bounded
 pseudometric spaces, and in particular a continuous one on compact spaces, can be discretised.
 
 On noncompact spaces a continuous cost need not be discretisable, but the limit is still the
-transport cost when the cost has an integrable split upper bound `c (x, y) ≤ cX x + cY y` and the
-marginals are tight, as all finite Borel measures on complete separable pseudometric spaces are. The
-bound gives a level `M` above which the cost carries little mass under every coupling at once, and
-tightness gives a compact rectangle `K ×ˢ L` outside which every coupling has little mass. The cost
-truncated at `M` is uniformly continuous on `K ×ˢ L` and is discretised there. The complements of
-`K` and `L` each receive one further label in the partitions of `X` and `Y`, and the truncated cost
-is replaced by `M` on every resulting product cell outside `K ×ˢ L`.
+transport cost when the cost has an integrable split upper bound
+$`c(x, y) \le \operatorname{cX}(x) + \operatorname{cY}(y)` and the marginals are tight, as all
+finite Borel measures on complete separable pseudometric spaces are. The bound gives a level $`M`
+above which the cost carries little mass under every coupling at once, and tightness gives a compact
+rectangle {forward_lean}`K ×ˢ L` outside which every coupling has little mass. The cost truncated at
+$`M` is uniformly continuous on {forward_lean}`K ×ˢ L` and is discretised there. The complements of
+$`K` and $`L` each receive one further label in the partitions of $`X` and $`Y`, and the truncated
+cost is replaced by $`M` on every resulting product cell outside {forward_lean}`K ×ˢ L`.
 
 ## Main statements
 
-* `TauCeti.IsCoupling.isCoupling_fitLaw_prodMap`: the projection of `μ ⊗ ν` onto the measures with
-  the cell masses of a coupling `π`, along product maps `p` and `q`, is again a coupling of `μ` and
-  `ν`.
-* `TauCeti.IsCoupling.exists_isCoupling_klDiv_ne_top_map_prodMap_eq`: for measurable maps to
-  finite types, every coupling has the cell masses of a coupling of finite relative entropy.
-* `TauCeti.IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le`: if the cost varies by at most
-  `η` on every cell, that coupling costs at most `η * μ univ` more.
-* `TauCeti.iInf_entropicTransportCost` and `TauCeti.tendsto_entropicTransportCost_nhdsGT_zero`: as
-  `ε → 0⁺`, the regularised cost decreases to the infimum of the costs of the couplings of finite
-  relative entropy.
-* `TauCeti.tendsto_entropicTransportCost_transportCost_of_forall_exists`: if every coupling is
-  approximated in cost by couplings of finite relative entropy, the limit is the transport cost.
-* `TauCeti.tendsto_entropicTransportCost_transportCost`: for a cost that can be discretised, the
-  limit is the transport cost;
-  `TauCeti.tendsto_entropicTransportCost_transportCost_of_uniformContinuous` and
-  `TauCeti.tendsto_entropicTransportCost_transportCost_of_continuous` are the totally bounded and
-  compact cases.
-* `TauCeti.IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le_of_le_add` and
-  `TauCeti.tendsto_entropicTransportCost_transportCost_of_le_add`: for a continuous cost with an
-  integrable split upper bound and tight marginals, every coupling is approximated by couplings of
-  finite relative entropy, and the limit is the transport cost.
-* `TauCeti.isOptimalCoupling_of_tendsto_of_entropicTransportCost`: when the values converge to the
-  transport cost and the cost is lower semicontinuous, every weak limit of entropic optimizers at
-  temperatures `ε → 0⁺` is an optimal transport plan.
-* `TauCeti.tendsto_entropicTransportCost_wassersteinEDist_rpow`: on a Polish metric space, for
-  the cost `d ^ p` with `0 < p < ∞`, the regularised cost converges to `W_p ^ p` provided the
-  second law `μ` has finite `p`-moment (no moment is needed on `ν`).
+* {forward}`TauCeti.IsCoupling.isCoupling_fitLaw_prodMap`: the projection of $`\mu \otimes \nu` onto
+  the measures with the cell masses of a coupling $`\pi`, along product maps $`p` and $`q`, is again
+  a coupling of $`\mu` and $`\nu`.
+* {forward}`TauCeti.IsCoupling.exists_isCoupling_klDiv_ne_top_map_prodMap_eq`: for measurable maps
+  to finite types, every coupling has the cell masses of a coupling of finite relative entropy.
+* {forward}`TauCeti.IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le`: if the cost varies by
+  at most $`\eta` on every cell, that coupling costs at most $`\eta \cdot \mu(\operatorname{univ})`
+  more.
+* {forward}`TauCeti.iInf_entropicTransportCost` and
+  {forward}`TauCeti.tendsto_entropicTransportCost_nhdsGT_zero`: as $`\varepsilon \to 0^+`, the
+  regularised cost decreases to the infimum of the costs of the couplings of finite relative
+  entropy.
+* {forward}`TauCeti.tendsto_entropicTransportCost_transportCost_of_forall_exists`: if every coupling
+  is approximated in cost by couplings of finite relative entropy, the limit is the transport cost.
+* {forward}`TauCeti.tendsto_entropicTransportCost_transportCost`: for a cost that can be
+  discretised, the limit is the transport cost;
+  {forward}`TauCeti.tendsto_entropicTransportCost_transportCost_of_uniformContinuous` and
+  {forward}`TauCeti.tendsto_entropicTransportCost_transportCost_of_continuous` are the totally
+  bounded and compact cases.
+* {forward}`TauCeti.IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le_of_le_add` and
+  {forward}`TauCeti.tendsto_entropicTransportCost_transportCost_of_le_add`: for a continuous cost
+  with an integrable split upper bound and tight marginals, every coupling is approximated by
+  couplings of finite relative entropy, and the limit is the transport cost.
+* {forward}`TauCeti.isOptimalCoupling_of_tendsto_of_entropicTransportCost`: when the values converge
+  to the transport cost and the cost is lower semicontinuous, every weak limit of entropic
+  optimizers at temperatures $`\varepsilon \to 0^+` is an optimal transport plan.
+* {forward}`TauCeti.tendsto_entropicTransportCost_wassersteinEDist_rpow`: on a Polish metric space,
+  for the cost $`d^p` with $`0 < p < \infty`, the regularised cost converges to $`W_p^p` provided
+  the second law $`\mu` has finite $`p`-moment (no moment is needed on $`\nu`).
 
 ## References
 
 * G. Carlier, V. Duval, G. Peyré, B. Schmitzer, *Convergence of entropic schemes for optimal
   transport and gradient flows*, SIAM J. Math. Anal. 49 (2017), 1385–1418, for the block
-  approximation of a coupling and the convergence of entropic transport as `ε → 0`.
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, Columbia University, 2021,
-  for the convergence of entropic optimal transport as `ε → 0` on noncompact spaces.
-* I. Csiszár, *I-divergence geometry of probability distributions and minimization problems*,
+  approximation of a coupling and the convergence of entropic transport as $`\varepsilon \to 0`.
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, Columbia University, 2021,
+  for the convergence of entropic optimal transport as $`\varepsilon \to 0` on noncompact spaces.
+* I. Csiszár, _I-divergence geometry of probability distributions and minimization problems_,
   Ann. Probability 3 (1975), 146–158, for the relative-entropy projection onto prescribed cell
   masses.
 -/
@@ -108,12 +116,13 @@ section BlockApproximation
 
 variable {ι κ : Type*} [MeasurableSpace ι] [MeasurableSpace κ] {p : X → ι} {q : Y → κ}
 
-/-- **The block approximation is a coupling.** Let `π` couple measures `μ` and `ν`, and let `p`
-and `q` be measurable maps to the cell labels along which `μ` and `ν` push forward to σ-finite
-measures (for instance, `μ` and `ν` finite). If the cell masses of `π` are absolutely
-continuous with respect to those of `μ ⊗ ν`, the relative-entropy projection of `μ ⊗ ν` onto the
-measures with the cell masses of `π` is again a coupling of `μ` and `ν`. On each cell it is
-`μ ⊗ ν` rescaled to the mass that `π` gives the cell. -/
+/-- *The block approximation is a coupling.* Let {lean}`π` couple measures {lean}`μ` and {lean}`ν`,
+and let {lean}`p` and {lean}`q` be measurable maps to the cell labels along which {lean}`μ` and
+{lean}`ν` push forward to σ-finite measures (for instance, {lean}`μ` and {lean}`ν` finite). If the
+cell masses of {lean}`π` are absolutely continuous with respect to those of $`\mu \otimes \nu`, the
+relative-entropy projection of $`\mu \otimes \nu` onto the measures with the cell masses of
+{lean}`π` is again a coupling of {lean}`μ` and {lean}`ν`. On each cell it is $`\mu \otimes \nu`
+rescaled to the mass that {lean}`π` gives the cell. -/
 theorem IsCoupling.isCoupling_fitLaw_prodMap [SigmaFinite (μ.map p)] [SigmaFinite (ν.map q)]
     (hπ : IsCoupling π μ ν) (hp : Measurable p) (hq : Measurable q)
     (hac : π.map (Prod.map p q) ≪ (μ.prod ν).map (Prod.map p q)) :
@@ -156,10 +165,10 @@ theorem IsCoupling.isCoupling_fitLaw_prodMap [SigmaFinite (μ.map p)] [SigmaFini
 
 variable [Finite ι] [Finite κ] [MeasurableSingletonClass ι] [MeasurableSingletonClass κ]
 
-/-- **Couplings of finite relative entropy with prescribed cell masses.** For measurable maps `p`
-and `q` to finite types, every coupling `π` of finite measures `μ` and `ν` has the same cell masses
-as some coupling of `μ` and `ν` of finite relative entropy with respect to `μ ⊗ ν`: its block
-approximation. -/
+/-- *Couplings of finite relative entropy with prescribed cell masses.* For measurable maps
+{lean}`p` and {lean}`q` to finite types, every coupling {lean}`π` of finite measures {lean}`μ` and
+{lean}`ν` has the same cell masses as some coupling of {lean}`μ` and {lean}`ν` of finite relative
+entropy with respect to $`\mu \otimes \nu`: its block approximation. -/
 theorem IsCoupling.exists_isCoupling_klDiv_ne_top_map_prodMap_eq [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν) (hp : Measurable p) (hq : Measurable q) :
     ∃ σ, IsCoupling σ μ ν ∧ klDiv σ (μ.prod ν) ≠ ∞ ∧
@@ -186,10 +195,11 @@ theorem IsCoupling.exists_isCoupling_klDiv_ne_top_map_prodMap_eq [IsFiniteMeasur
   rw [klDiv_fitLaw hQ hac]
   exact klDiv_ne_top hac Integrable.of_finite
 
-/-- **Block approximation of the cost.** If the cost varies by at most `η` on every product cell
-of measurable maps `p` and `q` to finite types, then every coupling `π` of finite measures `μ` and
-`ν` is approximated by a coupling of finite relative entropy with respect to `μ ⊗ ν` whose cost
-exceeds that of `π` by at most `η` per unit of mass. No measurability of the cost is needed. -/
+/-- *Block approximation of the cost.* If the cost varies by at most {lean}`η` on every product cell
+of measurable maps {lean}`p` and {lean}`q` to finite types, then every coupling {lean}`π` of finite
+measures {lean}`μ` and {lean}`ν` is approximated by a coupling of finite relative entropy with
+respect to $`\mu \otimes \nu` whose cost exceeds that of {lean}`π` by at most {lean}`η` per unit of
+mass. No measurability of the cost is needed. -/
 theorem IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν) (hp : Measurable p) (hq : Measurable q) {η : ℝ≥0∞}
     (hc : ∀ x x' y y', p x = p x' → q y = q y' → c (x, y) ≤ c (x', y') + η) :
@@ -218,9 +228,9 @@ end BlockApproximation
 
 /-! ### The limit of the regularised cost -/
 
-/-- **The zero-temperature value.** The infimum over positive temperatures of the regularised
+/-- *The zero-temperature value.* The infimum over positive temperatures of the regularised
 transport cost is the infimum of the costs of the couplings of finite relative entropy with
-respect to `μ ⊗ ν`. -/
+respect to $`\mu \otimes \nu`. -/
 theorem iInf_entropicTransportCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) :
     ⨅ (ε : ℝ≥0) (_ : 0 < ε), entropicTransportCost c ε μ ν =
       ⨅ (π : Measure (X × Y)) (_ : IsCoupling π μ ν) (_ : klDiv π (μ.prod ν) ≠ ∞),
@@ -236,8 +246,9 @@ theorem iInf_entropicTransportCost (c : X × Y → ℝ≥0∞) (μ : Measure X) 
       exact le_top
     · exact ((iInf₂_le π hπ).trans (iInf_le _ hkl)).trans le_self_add
 
-/-- **The zero-temperature limit.** As `ε → 0⁺`, the regularised transport cost converges to the
-infimum of the costs of the couplings of finite relative entropy with respect to `μ ⊗ ν`. -/
+/-- *The zero-temperature limit.* As $`\varepsilon \to 0^+`, the regularised transport cost
+converges to the infimum of the costs of the couplings of finite relative entropy with respect to
+$`\mu \otimes \nu`. -/
 theorem tendsto_entropicTransportCost_nhdsGT_zero (c : X × Y → ℝ≥0∞) (μ : Measure X)
     (ν : Measure Y) :
     Tendsto (fun ε ↦ entropicTransportCost c ε μ ν) (𝓝[>] 0)
@@ -248,10 +259,10 @@ theorem tendsto_entropicTransportCost_nhdsGT_zero (c : X × Y → ℝ≥0∞) (�
   rw [← iInf_entropicTransportCost]
   simpa [sInf_image] using hmono.tendsto_nhdsGT 0
 
-/-- **Convergence from finite-entropy approximation.** If every coupling of `μ` and `ν` is
+/-- *Convergence from finite-entropy approximation.* If every coupling of {lean}`μ` and {lean}`ν` is
 approximated in cost, up to any positive error, by a coupling of finite relative entropy with
-respect to `μ ⊗ ν`, then as `ε → 0⁺` the regularised transport cost converges to the transport
-cost. -/
+respect to $`\mu \otimes \nu`, then as $`\varepsilon \to 0^+` the regularised transport cost
+converges to the transport cost. -/
 theorem tendsto_entropicTransportCost_transportCost_of_forall_exists
     (h : ∀ π, IsCoupling π μ ν → ∀ δ : ℝ≥0, 0 < δ → ∃ σ, IsCoupling σ μ ν ∧
       klDiv σ (μ.prod ν) ≠ ∞ ∧ ∫⁻ z, c z ∂σ ≤ ∫⁻ z, c z ∂π + δ) :
@@ -265,9 +276,10 @@ theorem tendsto_entropicTransportCost_transportCost_of_forall_exists
     obtain ⟨σ, hσ, hkl, hle⟩ := h π hπ δ hδ
     exact ((iInf₂_le σ hσ).trans (iInf_le _ hkl)).trans hle
 
-/-- **Convergence to the transport cost.** If for every `η > 0` the cost varies by at most `η` on
-the product cells of some measurable maps from `X` and `Y` to finite types, then as `ε → 0⁺` the
-regularised transport cost of finite measures converges to the transport cost. -/
+/-- *Convergence to the transport cost.* If for every $`\eta > 0` the cost varies by at most $`\eta`
+on the product cells of some measurable maps from {lean}`X` and {lean}`Y` to finite types, then as
+$`\varepsilon \to 0^+` the regularised transport cost of finite measures converges to the transport
+cost. -/
 theorem tendsto_entropicTransportCost_transportCost [IsFiniteMeasure μ]
     (hc : ∀ η : ℝ≥0, 0 < η → ∃ (n m : ℕ) (p : X → Fin n) (q : Y → Fin m),
       Measurable p ∧ Measurable q ∧
@@ -285,9 +297,9 @@ section Metric
 variable {X Y : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [PseudoMetricSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
 
-/-- **Convergence to the transport cost on totally bounded spaces.** For a uniformly continuous
+/-- *Convergence to the transport cost on totally bounded spaces.* For a uniformly continuous
 real cost on totally bounded pseudometric spaces, the regularised transport cost of finite measures
-converges to the transport cost as `ε → 0⁺`. -/
+converges to the transport cost as $`\varepsilon \to 0^+`. -/
 theorem tendsto_entropicTransportCost_transportCost_of_uniformContinuous
     (hX : TotallyBounded (univ : Set X)) (hY : TotallyBounded (univ : Set Y)) {c : X × Y → ℝ≥0}
     (hc : UniformContinuous c) (μ : Measure X) [IsFiniteMeasure μ] (ν : Measure Y) :
@@ -315,9 +327,9 @@ theorem tendsto_entropicTransportCost_transportCost_of_uniformContinuous
     linarith [(abs_lt.1 hd).2]
   exact_mod_cast hle
 
-/-- **Convergence to the transport cost on compact spaces.** For a continuous real cost on compact
+/-- *Convergence to the transport cost on compact spaces.* For a continuous real cost on compact
 pseudometric spaces, the regularised transport cost of finite measures converges to the transport
-cost as `ε → 0⁺`. -/
+cost as $`\varepsilon \to 0^+`. -/
 theorem tendsto_entropicTransportCost_transportCost_of_continuous [CompactSpace X]
     [CompactSpace Y] {c : X × Y → ℝ≥0} (hc : Continuous c) (μ : Measure X) [IsFiniteMeasure μ]
     (ν : Measure Y) :
@@ -326,9 +338,9 @@ theorem tendsto_entropicTransportCost_transportCost_of_continuous [CompactSpace 
   tendsto_entropicTransportCost_transportCost_of_uniformContinuous isCompact_univ.totallyBounded
     isCompact_univ.totallyBounded (CompactSpace.uniformContinuous_of_continuous hc) μ ν
 
-/-- The block approximation for a continuous cost truncated at a finite level `M`, with the
-partition taken fine only on a compact rectangle `K ×ˢ L`: the mass of the coupling off the
-rectangle is charged at most `M` per unit. -/
+/-- The block approximation for a continuous cost truncated at a finite level {lean}`M`, with the
+partition taken fine only on a compact rectangle {lean}`K ×ˢ L`: the mass of the coupling off the
+rectangle is charged at most {lean}`M` per unit. -/
 private theorem IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_min_le {π : Measure (X × Y)}
     {μ : Measure X} {ν : Measure Y} [IsFiniteMeasure μ] (hπ : IsCoupling π μ ν) {c : X × Y → ℝ≥0}
     (hc : Continuous c) {K : Set X} {L : Set Y} (hK : IsCompact K) (hKm : MeasurableSet K)
@@ -375,12 +387,13 @@ private theorem IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_min_le {π :
         lintegral_indicator_const hKL]
     _ ≤ ∫⁻ z, c z ∂π + M * (μ Kᶜ + ν Lᶜ) + η * μ univ := by gcongr
 
-/-- **Finite-entropy approximation under an integrable split upper bound.** Let `c` be a
-continuous real cost on pseudometric spaces, bounded above by `cX x + cY y` for almost everywhere
-measurable functions `cX : X → ℝ≥0∞` and `cY : Y → ℝ≥0∞` of finite Lebesgue integral against tight
-finite measures `μ` and `ν`. Then every coupling `π` of `μ` and `ν` is approximated,
-up to any positive error in cost, by a coupling of finite relative entropy with respect to
-`μ ⊗ ν`. -/
+/-- *Finite-entropy approximation under an integrable split upper bound.* Let {lean}`c` be a
+continuous real cost on pseudometric spaces, bounded above by
+$`\operatorname{cX}(x) + \operatorname{cY}(y)` for almost everywhere measurable functions
+{lean}`cX : X → ℝ≥0∞` and {lean}`cY : Y → ℝ≥0∞` of finite Lebesgue integral against tight finite
+measures {lean}`μ` and {lean}`ν`. Then every coupling {lean}`π` of {lean}`μ` and {lean}`ν` is
+approximated, up to any positive error in cost, by a coupling of finite relative entropy with
+respect to $`\mu \otimes \nu`. -/
 theorem IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le_of_le_add {π : Measure (X × Y)}
     {μ : Measure X} {ν : Measure Y} [IsFiniteMeasure μ] (hμ : IsTightMeasureSet {μ})
     (hν : IsTightMeasureSet {ν}) {c : X × Y → ℝ≥0} (hc : Continuous c) {cX : X → ℝ≥0∞}
@@ -446,17 +459,18 @@ theorem IsCoupling.exists_isCoupling_klDiv_ne_top_lintegral_le_of_le_add {π : M
     _ = ∫⁻ z, c z ∂π + δ / 4 * 4 := by ring
     _ = ∫⁻ z, c z ∂π + δ := by rw [ENNReal.div_mul_cancel (by norm_num) (by norm_num)]
 
-/-- **The zero-temperature limit under an integrable split upper bound.** Let `c` be a continuous
-real cost on pseudometric spaces, bounded above by `cX x + cY y` for almost everywhere measurable
-functions `cX : X → ℝ≥0∞` and `cY : Y → ℝ≥0∞` of finite Lebesgue integral against tight finite
-measures `μ` and `ν`. Then as `ε → 0⁺` the regularised transport cost
+/-- *The zero-temperature limit under an integrable split upper bound.* Let {lean}`c` be a
+continuous real cost on pseudometric spaces, bounded above by
+$`\operatorname{cX}(x) + \operatorname{cY}(y)` for almost everywhere measurable functions
+{lean}`cX : X → ℝ≥0∞` and {lean}`cY : Y → ℝ≥0∞` of finite Lebesgue integral against tight finite
+measures {lean}`μ` and {lean}`ν`. Then as $`\varepsilon \to 0^+` the regularised transport cost
 converges to the transport cost.
 
 Finite Borel measures on complete separable pseudometric spaces are tight
-(`MeasureTheory.isTightMeasureSet_singleton`), so this covers, for instance, the cost `‖x - y‖ ^ p`
-between laws on `ℝⁿ` with finite `p`-th moments. With
-`TauCeti.isOptimalCoupling_of_tendsto_of_entropicTransportCost` it shows that weak limits of
-entropic optimizers are optimal transport plans. -/
+({name}`MeasureTheory.isTightMeasureSet_singleton`), so this covers, for instance, the cost
+$`\|x - y\|^p` between laws on $`\mathbb{R}^n` with finite $`p`-th moments. With
+{forward}`TauCeti.isOptimalCoupling_of_tendsto_of_entropicTransportCost` it shows that weak limits
+of entropic optimizers are optimal transport plans. -/
 theorem tendsto_entropicTransportCost_transportCost_of_le_add {μ : Measure X} {ν : Measure Y}
     [IsFiniteMeasure μ] (hμ : IsTightMeasureSet {μ}) (hν : IsTightMeasureSet {ν})
     {c : X × Y → ℝ≥0} (hc : Continuous c) {cX : X → ℝ≥0∞} {cY : Y → ℝ≥0∞}
@@ -479,11 +493,13 @@ variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasura
   [OpensMeasurableSpace Y] [T1Space (ProbabilityMeasure Y)] [OpensMeasurableSpace (X × Y)]
   [TopologicalSpace.PseudoMetrizableSpace (X × Y)]
 
-/-- **Weak limits of entropic optimizers are optimal.** Let the regularised transport cost of
-probability measures `μ` and `ν` converge to the transport cost as `ε → 0⁺`, as it does under
-`TauCeti.tendsto_entropicTransportCost_transportCost`, and let the cost be lower semicontinuous.
-If the plans `πs i` are eventually optimal for the regularised problems at temperatures `εs i`
-tending to `0⁺`, then every weak limit of the plans is an optimal transport plan. -/
+/-- *Weak limits of entropic optimizers are optimal.* Let the regularised transport cost of
+probability measures {lean}`μ` and {lean}`ν` converge to the transport cost as
+$`\varepsilon \to 0^+`, as it does under
+{name}`TauCeti.tendsto_entropicTransportCost_transportCost`, and let the cost be lower
+semicontinuous. If the plans {lean}`πs` $`i` are eventually optimal for the regularised problems at
+temperatures {lean}`εs` $`i` tending to $`0^+`, then every weak limit of the plans is an optimal
+transport plan. -/
 theorem isOptimalCoupling_of_tendsto_of_entropicTransportCost {c : X × Y → ℝ≥0∞}
     (hc : LowerSemicontinuous c) {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y}
     (hval : Tendsto (fun ε ↦ entropicTransportCost c ε μ.toMeasure ν.toMeasure) (𝓝[>] 0)
@@ -515,11 +531,11 @@ section Wasserstein
 variable {X : Type*} [MeasurableSpace X] [MetricSpace X] [PolishSpace X] [BorelSpace X]
   {p : ℝ≥0∞}
 
-/-- **The zero-temperature limit of the entropic Wasserstein cost.** On a Polish metric space, for
-`0 < p < ∞`, as `ε → 0⁺` the entropically regularised transport cost for the cost `d ^ p`
-converges to `W_p(ν, μ) ^ p`, provided `μ` has finite `p`-moment. No moment hypothesis is needed
-on `ν`: without one both sides are `∞`. For `p = 0` and `p = ∞` the exponent `p.toReal` vanishes,
-and both sides are `1`. -/
+/-- *The zero-temperature limit of the entropic Wasserstein cost.* On a Polish metric space, for
+$`0 < p < \infty`, as $`\varepsilon \to 0^+` the entropically regularised transport cost for the
+cost $`d^p` converges to $`W_p(\nu, \mu)^p`, provided {lean}`μ` has finite {lean}`p`-moment. No
+moment hypothesis is needed on {lean}`ν`: without one both sides are $`\infty`. For $`p = 0` and
+$`p = \infty` the exponent {lean}`p.toReal` vanishes, and both sides are $`1`. -/
 theorem tendsto_entropicTransportCost_wassersteinEDist_rpow
     (ν μ : Measure X) [IsProbabilityMeasure ν] [IsProbabilityMeasure μ] (hμ : HasFiniteMoment p μ) :
     Tendsto (fun ε ↦ entropicTransportCost (fun z : X × X ↦ edist z.1 z.2 ^ p.toReal) ε ν μ)

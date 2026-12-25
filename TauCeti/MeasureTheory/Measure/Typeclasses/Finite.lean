@@ -8,15 +8,20 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Criteria and interval bounds for locally finite measures
 
-In an order with a least element whose closed intervals are compact, such as `ℝ≥0` or `ℕ`, a
-locally finite measure gives finite mass to each interval `Iic a = Icc ⊥ a`. Dually, with a
-greatest element, it gives finite mass to each `Ici a`. These complement Mathlib's
-`MeasureTheory.measure_Icc_lt_top`. Measures finite on compact sets have finite restrictions to
-bounded left-open, right-closed intervals.
+In an order with a least element whose closed intervals are compact, such as $`\mathbb{R}\ge0` or
+$`\mathbb{N}`, a locally finite measure gives finite mass to each interval
+$`\operatorname{Iic}(a) = \operatorname{Icc}(\bot, a)`. Dually, with a greatest element, it gives
+finite mass to each $`\operatorname{Ici}(a)`. These complement Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Measure.Typeclasses.Finite")}`MeasureTheory.measure_Icc_lt_top`.
+Measures finite on compact sets have finite restrictions to bounded left-open, right-closed
+intervals.
 
 A compact exhaustion also gives a countable criterion for local finiteness and for finiteness
 on compact sets. This criterion is useful when checking these properties simultaneously
@@ -32,27 +37,28 @@ set of an open cover.
 
 In a pseudometric space, a measure carried by a compact set is finite as soon as the closed balls
 of some fixed radius centred in that set have finite mass, in particular under a growth bound
-`C rᵅ` on those balls.
+$`C r^{\alpha}` on those balls.
 
 ## Main results
 
-* `MeasureTheory.measure_Iic_lt_top`
-* `MeasureTheory.measure_Ici_lt_top`
-* `MeasureTheory.Measure.isLocallyFiniteMeasure_of_measure_Iic_lt_top`
-* `MeasureTheory.Measure.isLocallyFiniteMeasure_of_measure_Ici_lt_top`
-* `MeasureTheory.IsLocallyFiniteMeasure.add`: a sum of locally finite measures is locally finite.
-* `MeasureTheory.isFiniteMeasureOnCompacts_of_le`: finiteness on compact sets passes to smaller
-  measures.
-* `MeasureTheory.isFiniteMeasureOnCompacts_add_iff`: a sum is finite on compact sets if and only
-  if both summands are.
-* `MeasureTheory.isFiniteMeasureOnCompacts_smul_nnreal_iff`: scaling by a nonzero scalar
+* {forward}`MeasureTheory.measure_Iic_lt_top`
+* {forward}`MeasureTheory.measure_Ici_lt_top`
+* {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_of_measure_Iic_lt_top`
+* {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_of_measure_Ici_lt_top`
+* {forward}`MeasureTheory.IsLocallyFiniteMeasure.add`: a sum of locally finite measures is locally
+  finite.
+* {forward}`MeasureTheory.isFiniteMeasureOnCompacts_of_le`: finiteness on compact sets passes to
+  smaller measures.
+* {forward}`MeasureTheory.isFiniteMeasureOnCompacts_add_iff`: a sum is finite on compact sets if and
+  only if both summands are.
+* {forward}`MeasureTheory.isFiniteMeasureOnCompacts_smul_nnreal_iff`: scaling by a nonzero scalar
   preserves and reflects finiteness on compact sets.
-* `MeasureTheory.isFiniteMeasureOnCompacts_of_iUnion_eq_univ`: a measure finite on the compact
-  subsets of each set of an open cover is finite on compact sets.
-* `IsCompact.isFiniteMeasure_of_measure_closedBall_lt_top`: a measure carried by a compact set
-  whose balls of a fixed radius centred in it have finite mass is finite.
-* `IsCompact.isFiniteMeasure_of_measure_closedBall_le`: the same under a growth bound `C rᵅ` on
-  the balls centred in the carrier.
+* {forward}`MeasureTheory.isFiniteMeasureOnCompacts_of_iUnion_eq_univ`: a measure finite on the
+  compact subsets of each set of an open cover is finite on compact sets.
+* {forward}`IsCompact.isFiniteMeasure_of_measure_closedBall_lt_top`: a measure carried by a compact
+  set whose balls of a fixed radius centred in it have finite mass is finite.
+* {forward}`IsCompact.isFiniteMeasure_of_measure_closedBall_le`: the same under a growth bound
+  $`C r^{\alpha}` on the balls centred in the carrier.
 -/
 
 public section
@@ -176,13 +182,13 @@ theorem isFiniteMeasureOnCompacts_of_iUnion_eq_univ {α ι : Type*} [Topological
 variable {α : Type*} [Preorder α] [TopologicalSpace α] [CompactIccSpace α]
   {m : MeasurableSpace α} {μ : Measure α} [IsLocallyFiniteMeasure μ] {a : α}
 
-/-- A locally finite measure gives finite mass to `Iic a` in an order with a least element whose
-closed intervals are compact. -/
+/-- A locally finite measure gives finite mass to {lean}`Iic a` in an order with a least element
+whose closed intervals are compact. -/
 theorem measure_Iic_lt_top [OrderBot α] : μ (Iic a) < ∞ := by
   rw [← Icc_bot]
   exact measure_Icc_lt_top
 
-/-- A locally finite measure gives finite mass to `Ici a` in an order with a greatest element
+/-- A locally finite measure gives finite mass to {lean}`Ici a` in an order with a greatest element
 whose closed intervals are compact. -/
 theorem measure_Ici_lt_top [OrderTop α] : μ (Ici a) < ∞ := by
   rw [← Icc_top]
@@ -219,8 +225,8 @@ open scoped ENNReal
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X}
 
-/-- A measure carried by a compact set `s` whose closed balls of some radius `R > 0` centred in
-`s` have finite mass is finite. -/
+/-- A measure carried by a compact set {lean}`s` whose closed balls of some radius $`R > 0` centred
+in {lean}`s` have finite mass is finite. -/
 theorem isFiniteMeasure_of_measure_closedBall_lt_top {s : Set X} (hs : IsCompact s)
     (hμ : μ sᶜ = 0) {R : ℝ} (hR : 0 < R) (hball : ∀ x ∈ s, μ (closedBall x R) < ⊤) :
     IsFiniteMeasure μ := by
@@ -229,8 +235,8 @@ theorem isFiniteMeasure_of_measure_closedBall_lt_top {s : Set X} (hs : IsCompact
   exact hs.measure_lt_top_of_nhdsWithin fun x hx ↦
     ⟨closedBall x R, mem_nhdsWithin_of_mem_nhds (closedBall_mem_nhds x hR), hball x hx⟩
 
-/-- A measure carried by a compact set `s` whose closed balls centred in `s` of radius
-`0 < r ≤ R` have mass at most `C rᵅ`, with `C < ∞`, is finite. -/
+/-- A measure carried by a compact set {lean}`s` whose closed balls centred in {lean}`s` of radius
+$`0 < r \le R` have mass at most $`C r^{\alpha}`, with $`C < \infty`, is finite. -/
 theorem isFiniteMeasure_of_measure_closedBall_le {s : Set X} (hs : IsCompact s) (hμ : μ sᶜ = 0)
     {C : ℝ≥0∞} (hC : C ≠ ∞) {α R : ℝ} (hR : 0 < R)
     (hball : ∀ x ∈ s, ∀ r, 0 < r → r ≤ R → μ (closedBall x r) ≤ C * ENNReal.ofReal (r ^ α)) :

@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue measure on the nonnegative half-line
 
-`TauCeti.nnvolume` is the pullback of real Lebesgue measure to `ℝ≥0`. Its pushforward
-under the inclusion into `ℝ` is Lebesgue measure restricted to `[0,∞)`. It is locally
-finite and atomless; in particular, counting `(0,t]` or `[0,t]` gives the same length.
-Pushing any measure finite on compact subsets of the half-line to `ℝ` gives finite mass to
-every closed initial interval (`MeasureTheory.Measure.map_coe_nnreal_Iic_ne_top`).
+{forward}`TauCeti.nnvolume` is the pullback of real Lebesgue measure to $`\mathbb{R}\ge0`. Its
+pushforward under the inclusion into $`\mathbb{R}` is Lebesgue measure restricted to $`[0,\infty)`.
+It is locally finite and atomless; in particular, counting $`(0,t]` or $`[0,t]` gives the same
+length. Pushing any measure finite on compact subsets of the half-line to $`\mathbb{R}` gives finite
+mass to every closed initial interval ({forward}`MeasureTheory.Measure.map_coe_nnreal_Iic_ne_top`).
 
-This explicit reference measure is useful for intensities of temporal random measures,
-without installing a global `MeasureSpace ℝ≥0` instance. More generally, pulling any measure on
-`ℝ` restricted to a nonnegative half-open interval `(a, b]` back to `ℝ≥0` commutes with
-restriction (`MeasureTheory.Measure.comap_coe_nnreal_restrict_Ioc`). The product of `nnvolume`
-with an s-finite measure `Q` gives a rectangle `(s, t] × A` the mass `(t - s) Q(A)`
-(`MeasureTheory.Measure.nnvolume_prod_Ioc`).
+This explicit reference measure is useful for intensities of temporal random measures, without
+installing a global $`\operatorname{MeasureSpace}(\mathbb{R}_{\ge 0})` instance. More generally,
+pulling any measure on $`\mathbb{R}` restricted to a nonnegative half-open interval $`(a, b]` back
+to $`\mathbb{R}\ge0` commutes with restriction
+({forward}`MeasureTheory.Measure.comap_coe_nnreal_restrict_Ioc`). The product of
+{forward (full := TauCeti.nnvolume)}`nnvolume` with an s-finite measure $`Q` gives a rectangle
+$`(s, t] \times A` the mass $`(t - s) Q(A)` ({forward}`MeasureTheory.Measure.nnvolume_prod_Ioc`).
 
-Translation by `s` maps `TauCeti.nnvolume` to its restriction to `[s, ∞)`
-(`TauCeti.map_const_add_nnvolume`), so `∫ f (u - s) du` over `(s, t]` is `∫ f r dr` over
-`(0, t - s]` (`TauCeti.setLIntegral_Ioc_comp_sub_right_nnvolume`).
+Translation by $`s` maps {forward}`TauCeti.nnvolume` to its restriction to $`[s, \infty)`
+({forward}`TauCeti.map_const_add_nnvolume`), so $`\int f(u - s)\, du` over $`(s, t]` is
+$`\int f(r)\, dr` over $`(0, t - s]` ({forward}`TauCeti.setLIntegral_Ioc_comp_sub_right_nnvolume`).
 -/
 
 public section
@@ -35,7 +39,7 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.Measure
 
-/-- Pushing a measure finite on compact subsets of the half-line to `ℝ` gives finite
+/-- Pushing a measure finite on compact subsets of the half-line to $`\mathbb{R}` gives finite
 mass to every closed initial interval. -/
 theorem map_coe_nnreal_Iic_ne_top (μ : Measure ℝ≥0) [IsFiniteMeasureOnCompacts μ] (r : ℝ) :
     μ.map ((↑) : ℝ≥0 → ℝ) (Iic r) ≠ ∞ := by
@@ -45,8 +49,8 @@ theorem map_coe_nnreal_Iic_ne_top (μ : Measure ℝ≥0) [IsFiniteMeasureOnCompa
   intro p hp
   exact ⟨bot_le, by exact_mod_cast hp.trans (Real.le_coe_toNNReal r)⟩
 
-/-- Pulling a measure on `ℝ` restricted to `(a, b]` back to `ℝ≥0` is the restriction of its
-pullback to `(a, b]`. -/
+/-- Pulling a measure on $`\mathbb{R}` restricted to $`(a, b]` back to $`\mathbb{R}\ge0` is the
+restriction of its pullback to $`(a, b]`. -/
 theorem comap_coe_nnreal_restrict_Ioc (μ : Measure ℝ) (a b : ℝ≥0) :
     (μ.restrict (Ioc (a : ℝ) (b : ℝ))).comap ((↑) : ℝ≥0 → ℝ) =
       (μ.comap ((↑) : ℝ≥0 → ℝ)).restrict (Ioc a b) := by
@@ -58,7 +62,7 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- Lebesgue measure on `ℝ≥0`, obtained by pulling back real Lebesgue measure. -/
+/-- Lebesgue measure on $`\mathbb{R}\ge0`, obtained by pulling back real Lebesgue measure. -/
 noncomputable def nnvolume : Measure ℝ≥0 :=
   (volume : Measure ℝ).comap ((↑) : ℝ≥0 → ℝ)
 
@@ -131,7 +135,8 @@ theorem nnvolume_Ico (s t : ℝ≥0) : nnvolume (Ico s t) = ((t - s : ℝ≥0) :
   rw [nnvolume_apply, NNReal.image_coe_Ico, Real.volume_Ico]
   simp [ENNReal.ofReal_sub]
 
-/-- Translation by `s` carries half-line Lebesgue measure to its restriction to `[s, ∞)`. -/
+/-- Translation by {lean}`s` carries half-line Lebesgue measure to its restriction to
+$`[s, \infty)`. -/
 theorem map_const_add_nnvolume (s : ℝ≥0) :
     nnvolume.map (s + ·) = nnvolume.restrict (Ici s) := by
   ext A hA
@@ -146,8 +151,8 @@ theorem map_const_add_nnvolume (s : ℝ≥0) :
     refine ⟨(y - s : ℝ≥0), ?_, by rw [NNReal.coe_sub hsy, hyx, add_sub_cancel_left]⟩
     rwa [mem_preimage, add_tsub_cancel_of_le (mem_Ici.1 hsy)]
 
-/-- Translating the variable: the integral of `u ↦ f (u - s)` over `(s, t]` is that of `f` over
-`(0, t - s]`. For `t ≤ s` both integrals are `0`. -/
+/-- Translating the variable: the integral of $`u \mapsto f (u - s)` over $`(s, t]` is that of
+{lean}`f` over $`(0, t - s]`. For $`t \le s` both integrals are $`0`. -/
 theorem setLIntegral_Ioc_comp_sub_right_nnvolume (f : ℝ≥0 → ℝ≥0∞) (s t : ℝ≥0) :
     ∫⁻ u in Ioc s t, f (u - s) ∂nnvolume = ∫⁻ r in Ioc 0 (t - s), f r ∂nnvolume := by
   have he : MeasurableEmbedding (s + ·) :=
@@ -168,8 +173,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- The product of half-line Lebesgue measure with an s-finite measure `Q` gives the rectangle
-`(s, t] × A` the mass `(t - s) Q(A)`. -/
+/-- The product of half-line Lebesgue measure with an s-finite measure {lean}`Q` gives the rectangle
+$`(s, t] \times A` the mass $`(t - s) Q(A)`. -/
 theorem nnvolume_prod_Ioc {E : Type*} [MeasurableSpace E] (Q : Measure E) [SFinite Q]
     (s t : ℝ≥0) (A : Set E) :
     (TauCeti.nnvolume.prod Q) (Ioc s t ×ˢ A) = ((t - s : ℝ≥0) : ℝ≥0∞) * Q A := by

@@ -10,20 +10,23 @@ public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 
+set_option doc.verso true
+
 /-!
 # Weak limits from vanishing second moments
 
-Probability measures `μ i` converge weakly to `ν` if every bounded Lipschitz test function can be
-replaced, under `μ i`, by a function with the same integral as under `ν`, up to a pointwise error
-whose second moment tends to zero. This turns quantitative second-moment estimates into weak
+Probability measures $`\mu i` converge weakly to $`\nu` if every bounded Lipschitz test function can
+be replaced, under $`\mu i`, by a function with the same integral as under $`\nu`, up to a pointwise
+error whose second moment tends to zero. This turns quantitative second-moment estimates into weak
 limits, without needing a common probability space for the measures.
 
 This criterion uses Mathlib's bounded Lipschitz characterization of weak convergence, which needs a
 countably generated filter. Concentration at a point holds along any filter: probability measures
-converge weakly to a Dirac mass if their mean squared distance from that point tends to zero. It
-is checked directly on bounded continuous test functions `g`, using
-`|g y - g x| ≤ ε / 2 + C * dist y x`. Both arguments bound a first moment by the square root of
-the second, which is the Cauchy--Schwarz inequality against the constant `1`.
+converge weakly to a Dirac mass if their mean squared distance from that point tends to zero. It is
+checked directly on bounded continuous test functions $`g`, using
+$`|g(y) - g(x)| \le \varepsilon / 2 + C \cdot \operatorname{dist}(y, x)`. Both arguments bound a
+first moment by the square root of the second, which is the Cauchy--Schwarz inequality against the
+constant $`1`.
 -/
 
 public section
@@ -33,9 +36,10 @@ open scoped NNReal
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- Probability measures `μ i` converge weakly to `ν` if each bounded `K`-Lipschitz function `f`
-is within `K * d i` of a `μ i`-integrable function whose `μ i`-integral is the `ν`-integral of
-`f`, and the second moments of the errors `d i` under `μ i` tend to zero. -/
+/-- Probability measures $`\mu i` converge weakly to {lean}`ν` if each bounded $`K`-Lipschitz
+function $`f` is within $`K \cdot d(i)` of a $`\mu i`-integrable function whose $`\mu i`-integral is
+the {lean}`ν`-integral of $`f`, and the second moments of the errors $`d(i)` under $`\mu i` tend to
+zero. -/
 theorem tendsto_of_lipschitz_approx_of_integral_sq_tendsto_zero {E ι : Type*}
     [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {L : Filter ι} [L.IsCountablyGenerated] {μ : ι → ProbabilityMeasure E}

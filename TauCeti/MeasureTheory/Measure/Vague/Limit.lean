@@ -13,18 +13,22 @@ import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.AEMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vague limits of probability measures
 
-For `HasVagueLimit μ l ν`, the mass of each open set is at most the lower limit of its
-masses. On compact sets the upper limit is at most the mass of the set. These bounds
+For $`\operatorname{HasVagueLimit}(\mu, l, \nu)`, the mass of each open set is at most the lower
+limit of its masses. On compact sets the upper limit is at most the mass of the set. These bounds
 give convergence of integrals of continuous functions with compact support.
 
 On a second-countable locally compact Hausdorff space with its Borel σ-algebra,
-`exists_hasVagueLimit` gives a regular limit of mass at most one along a finer filter.
-Without second countability, `exists_hasVagueLimit_of_hasOuterApproxClosed` gives a
-limit when the one-point compactification has `HasOuterApproxClosed`.
+{forward (full := MeasureTheory.exists_hasVagueLimit)}`exists_hasVagueLimit` gives a regular limit
+of mass at most one along a finer filter. Without second countability,
+{forward (full := MeasureTheory.exists_hasVagueLimit_of_hasOuterApproxClosed)}`exists_hasVagueLimit_of_hasOuterApproxClosed`
+gives a limit when the one-point compactification has {name}`HasOuterApproxClosed`.
 
 The upper bound also applies to moving sets that eventually lie in every open
 neighborhood of a fixed compact set. This estimate passes symmetries to the limit.
@@ -113,8 +117,8 @@ private theorem exists_hasVagueLimit_aux [T2Space X] [BorelSpace X]
   exact (ProbabilityMeasure.limsup_measure_closed_le_of_tendsto h
     (hk.image OnePoint.continuous_coe).isClosed).trans_eq (hj.comap_apply _ _).symm
 
-/-- Let `X` be a locally compact Hausdorff space with its Borel σ-algebra. If the
-one-point compactification has `HasOuterApproxClosed`, each family of probability
+/-- Let {lean}`X` be a locally compact Hausdorff space with its Borel σ-algebra. If the
+one-point compactification has {name}`HasOuterApproxClosed`, each family of probability
 measures has a vague limit of mass at most one along a finer nontrivial filter. -/
 theorem exists_hasVagueLimit_of_hasOuterApproxClosed [T2Space X] [BorelSpace X]
     [HasOuterApproxClosed (OnePoint X)] (μ : ι → Measure X) [∀ i, IsProbabilityMeasure (μ i)]

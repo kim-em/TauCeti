@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.UnitIntervalMap
 import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Transporting a convergent joint law to the unit interval
 
@@ -16,10 +18,12 @@ together with its limit. The construction preserves the entire joint law and eve
 The transported sequence converges almost everywhere.
 
 The proof applies the standard-Borel realization theorem once to the joint law on
-`S × (ℕ → S)`. It adapts Igor Kortchemski's theorem
-`BGW.Probability.exists_tendsto_ae_unitInterval_of_commonSpace` from
-`BGW/Probability/SkorokhodRepresentationTransport.lean` in random-trees-lean v1.0.1. This version
+$`S \times (\mathbb{N} \to S)`. It adapts Igor Kortchemski's theorem
+[`BGW.Probability.exists_tendsto_ae_unitInterval_of_commonSpace`][SRT-32] from
+the source file on Skorokhod representation transport in random-trees-lean v1.0.1. This version
 also exposes the joint-law equality and allows almost-everywhere measurable input coordinates.
+
+[SRT-32]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/Probability/SkorokhodRepresentationTransport.lean#L32
 -/
 
 public section

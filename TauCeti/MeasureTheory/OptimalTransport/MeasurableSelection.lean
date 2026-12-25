@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.OptimalTransport.Disintegration
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
 public import TauCeti.Probability.Kernel.DiracSelection
 
+set_option doc.verso true
+
 /-!
 # Recovering a transport map from Dirac conditional laws
 
@@ -19,7 +21,7 @@ fibers into a Monge map.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Chapter 10, for the passage from
+* C. Villani, _Optimal Transport: Old and New_, Chapter 10, for the passage from
   Dirac conditional laws of a transport plan to a Monge map.
 -/
 

@@ -7,15 +7,21 @@ module
 
 public import TauCeti.Order.MarkedFlag
 public import TauCeti.MeasureTheory.Measure.Lebesgue.IntervalEstimates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A quantitative bound for unmarked times
 
-If each chain has at most `k` elements, `volume_unmarked_le` bounds the
-fraction of unmarked times by `k * ε`. The proof uses two estimates of type
-`HasSublevelBound` and induction on chain height. With `UniformSublevelBounds`,
-one threshold works for all such families. The join condition in
-`UniformSublevelBounds.exists_sublevel_bound_of_sup` then bounds the union of sublevel sets.
+If each chain has at most $`k` elements,
+{forward (full := TauCeti.volume_unmarked_le)}`volume_unmarked_le` bounds the fraction of unmarked
+times by $`k \cdot \varepsilon`. The proof uses two estimates of type
+{forward (full := TauCeti.HasSublevelBound)}`HasSublevelBound` and induction on chain height. With
+{forward (full := TauCeti.UniformSublevelBounds)}`UniformSublevelBounds`, one threshold works for
+all such families. The join condition in
+{forward (full := TauCeti.UniformSublevelBounds.exists_sublevel_bound_of_sup)}`UniformSublevelBounds.exists_sublevel_bound_of_sup`
+then bounds the union of sublevel sets.
 
 See D. Kleinbock, *An extension of quantitative nondivergence and applications
 to Diophantine exponents*, Trans. Amer. Math. Soc. 360 (2008), §2.
@@ -31,7 +37,8 @@ namespace TauCeti
 variable {a b ε δ r ρ : ℝ}
 variable {J : Type*} {F : J → ℝ → ℝ} {S : Set J} {k : ℕ}
 
-/-- Any member that reaches `ρ` is below `δ` for at most a fraction `ε` of the time. -/
+/-- Any member that reaches {lean}`ρ` is below {lean}`δ` for at most a fraction {lean}`ε` of the
+time. -/
 def HasSublevelBound (S : Set J) (F : J → ℝ → ℝ) (δ ρ ε : ℝ) : Prop :=
   ∀ i ∈ S, ∀ {a b : ℝ}, a < b → (∃ t ∈ Icc a b, ρ ≤ F i t) →
     volume {t ∈ Icc a b | F i t < δ} ≤ ENNReal.ofReal (ε * (b - a))
@@ -46,8 +53,8 @@ theorem HasSublevelBound.mono {S' : Set J} (h : HasSublevelBound S F δ ρ ε)
 
 variable [Preorder J]
 
-/-- If every chain in `S` has at most `k` elements, the unmarked times make up
-at most a fraction `k * ε` of `[a, b]`.
+/-- If every chain in {lean}`S` has at most {lean}`k` elements, the unmarked times make up
+at most a fraction $`k \cdot \varepsilon` of $`[a, b]`.
 The two sublevel estimates concern individual functions. The result
 controls the whole family, even if infinitely many are small at once. -/
 theorem volume_unmarked_le (hk : S.chainHeight (· ≤ ·) ≤ k) (hc : ∀ i ∈ S, Continuous (F i))
@@ -113,10 +120,10 @@ structure UniformSublevelBounds (P : (ℝ → ℝ) → Prop) : Prop where
 
 variable {P : (ℝ → ℝ) → Prop}
 
-/-- For each height bound `k` and positive `ε` and `ρ`, choose `0 < δ < ρ`.
-Let `S` be a set in a preorder with chain height at most `k`. If each function in the
-family belongs to the class and reaches `ρ` on `[a,b]`, the volume of the unmarked
-times at thresholds `δ` and `ρ` is at most `ε * (b - a)`. -/
+/-- For each height bound {lean}`k` and positive {lean}`ε` and {lean}`ρ`, choose
+$`0 < \delta < \rho`. Let $`S` be a set in a preorder with chain height at most {lean}`k`. If each
+function in the family belongs to the class and reaches {lean}`ρ` on $`[a,b]`, the volume of the
+unmarked times at thresholds $`\delta` and {lean}`ρ` is at most $`\varepsilon \cdot (b - a)`. -/
 theorem UniformSublevelBounds.exists_unmarked_bound (h : UniformSublevelBounds P)
     (k : ℕ) (hε : 0 < ε) (hρ : 0 < ρ) :
     ∃ δ ∈ Ioo 0 ρ, ∀ {J : Type*} [Preorder J] (S : Set J) (F : J → ℝ → ℝ),
@@ -139,12 +146,12 @@ theorem UniformSublevelBounds.exists_unmarked_bound (h : UniformSublevelBounds P
       mul_le_mul_of_nonneg_right (by linarith) he.le
     _ = ε := mul_div_cancel₀ _ (by positivity)
 
-/-- For the given class, choose `0 < α < ρ` using only `k`, `ε` and `ρ`.
-Suppose `D ⊆ S`, the chain height of `S` is at most `k`, and each function indexed by
-`S` belongs to the class and reaches `ρ` on `[a,b]`. At each time in this interval,
-if `j ∈ D` and `i ∈ S` both have values at most `ρ` and `¬j ≤ i`, their join must
-belong to `S` and have value at most the product of their values. Then the times
-when some function indexed by `D` falls below `α` have volume at most `ε * (b - a)`. -/
+/-- For the given class, choose $`0 < \alpha < \rho` using only {lean}`k`, {lean}`ε` and {lean}`ρ`.
+Suppose $`D \subseteq S`, the chain height of $`S` is at most {lean}`k`, and each function indexed
+by $`S` belongs to the class and reaches {lean}`ρ` on $`[a,b]`. At each time in this interval, if
+$`j \in D` and $`i \in S` both have values at most {lean}`ρ` and $`\neg j \le i`, their join must
+belong to $`S` and have value at most the product of their values. Then the times when some function
+indexed by $`D` falls below $`\alpha` have volume at most $`\varepsilon \cdot (b - a)`. -/
 theorem UniformSublevelBounds.exists_sublevel_bound_of_sup (h : UniformSublevelBounds P)
     (k : ℕ) (hε : 0 < ε) (hρ : 0 < ρ) :
     ∃ α ∈ Ioo 0 ρ, ∀ {J : Type*} [SemilatticeSup J] (S D : Set J) (F : J → ℝ → ℝ),

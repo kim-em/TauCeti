@@ -8,30 +8,34 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import TauCeti.MeasureTheory.Measure.LocallyFiniteMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating locally finite measures
 
-On a topological additive group `G` with its Borel σ-algebra, translation by `x` acts on measures
-finite on compact sets by pushing forward along `y ↦ y - x`:
-`(x +ᵥ μ)(B) = μ(B + x)`, so that a point of `μ` at `x` is moved to the origin. Translating by `0`
-is the identity and translating by `x + y` is translating by `y`, then by `x`, so this is an
-additive action of `G` on `TauCeti.LocallyFiniteMeasure G`.
+On a topological additive group $`G` with its Borel σ-algebra, translation by $`x` acts on measures
+finite on compact sets by pushing forward along $`y \mapsto y - x`: $`(x +_v \mu)(B) = \mu(B + x)`,
+so that a point of $`\mu` at $`x` is moved to the origin. Translating by $`0` is the identity and
+translating by $`x + y` is translating by $`y`, then by $`x`, so this is an additive action of $`G`
+on {name}`TauCeti.LocallyFiniteMeasure` of $`G`.
 
 ## Main definitions
 
-* The `VAdd` and `AddAction` instances of `G` on `TauCeti.LocallyFiniteMeasure G`,
-  `x +ᵥ μ = μ.map (· - x)`.
+* The {name}`VAdd` and {name}`AddAction` instances of $`G` on {name}`TauCeti.LocallyFiniteMeasure`
+  of $`G`, $`x +_v \mu = \operatorname{map}(\cdot - x)(\mu)`.
 
 ## Main results
 
-* `TauCeti.LocallyFiniteMeasure.toMeasure_vadd`: the underlying measure of `x +ᵥ μ` is
-  `μ.map (· - x)`.
-* `TauCeti.LocallyFiniteMeasure.vadd_apply`: `(x +ᵥ μ)(B) = μ((· - x)⁻¹' B)` for every set `B`.
+* {forward}`TauCeti.LocallyFiniteMeasure.toMeasure_vadd`: the underlying measure of $`x +_v \mu` is
+  $`\operatorname{map}(\cdot - x)(\mu)`.
+* {forward}`TauCeti.LocallyFiniteMeasure.vadd_apply`: $`(x +_v \mu)(B) = \mu((\cdot - x)^{-1}(B))`
+  for every set $`B`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   (8.1), p. 69.
 -/
 
@@ -48,8 +52,8 @@ namespace LocallyFiniteMeasure
 variable {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [AddGroup G]
   [IsTopologicalAddGroup G]
 
-/-- Translation `(x +ᵥ μ)(B) = μ(B + x)` of a measure finite on compact sets, by pushing forward
-along `y ↦ y - x`. -/
+/-- Translation $`(x +_v \mu)(B) = \mu(B + x)` of a measure finite on compact sets, by pushing
+forward along $`y \mapsto y - x`. -/
 instance : VAdd G (LocallyFiniteMeasure G) where
   vadd x μ :=
     have : IsFiniteMeasureOnCompacts ((μ : Measure G).map (· - x)) := by
@@ -57,16 +61,16 @@ instance : VAdd G (LocallyFiniteMeasure G) where
       exact Measure.IsFiniteMeasureOnCompacts.map (μ : Measure G) (Homeomorph.subRight x)
     mk ((μ : Measure G).map (· - x))
 
-/-- The underlying measure of the translate `x +ᵥ μ` is the pushforward of `μ` along
-`y ↦ y - x`. -/
+/-- The underlying measure of the translate {lean}`x +ᵥ μ` is the pushforward of {lean}`μ` along
+$`y \mapsto y - x`. -/
 @[simp]
 theorem toMeasure_vadd (x : G) (μ : LocallyFiniteMeasure G) :
     ((x +ᵥ μ : LocallyFiniteMeasure G) : Measure G) = (μ : Measure G).map (· - x) :=
   -- The instance argument is the one built in the definition, found by unification.
   @toMeasure_mk _ _ _ _ (_)
 
-/-- Translation is an additive action: translating by `0` is the identity, and translating by
-`x + y` is translating by `y`, then by `x`, since `z - (x + y) = (z - y) - x`. -/
+/-- Translation is an additive action: translating by $`0` is the identity, and translating by
+$`x + y` is translating by $`y`, then by $`x`, since $`z - (x + y) = (z - y) - x`. -/
 instance : AddAction G (LocallyFiniteMeasure G) where
   zero_vadd μ := ext (by simp)
   add_vadd x y μ := ext <| by
@@ -76,8 +80,8 @@ instance : AddAction G (LocallyFiniteMeasure G) where
     funext z
     simp only [Function.comp_apply, sub_add_eq_sub_sub_swap]
 
-/-- The translate `x +ᵥ μ` gives a set `B` the mass of `(· - x)⁻¹' B = B + x`; no measurability
-of `B` is needed, since translation is a measurable equivalence. -/
+/-- The translate {lean}`x +ᵥ μ` gives a set {lean}`B` the mass of {lean}`(· - x)⁻¹' B`, which is
+$`B + x`; no measurability of {lean}`B` is needed, since translation is a measurable equivalence. -/
 theorem vadd_apply (x : G) (μ : LocallyFiniteMeasure G) (B : Set G) :
     ((x +ᵥ μ : LocallyFiniteMeasure G) : Measure G) B = (μ : Measure G) ((· - x) ⁻¹' B) := by
   rw [toMeasure_vadd]

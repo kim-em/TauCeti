@@ -9,24 +9,27 @@ public import TauCeti.MeasureTheory.OptimalTransport.Duality.Compact
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import TauCeti.MeasureTheory.OptimalTransport.Duality.Attainment
 import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kantorovich duality for lower-semicontinuous costs
 
-This file extends Kantorovich duality from continuous finite costs to arbitrary
-lower-semicontinuous costs `c : X × Y → ℝ≥0∞`, first on compact metrizable spaces and then on
-Polish spaces. In particular, the cost may be unbounded or take the value `∞`, so the common
-primal and dual value is retained in `ℝ≥0∞`.
+This file extends Kantorovich duality from continuous finite costs to arbitrary lower-semicontinuous
+costs $`c : X \times Y \to \mathbb{R}\ge0\infty`, first on compact metrizable spaces and then on
+Polish spaces. In particular, the cost may be unbounded or take the value $`\infty`, so the common
+primal and dual value is retained in $`\mathbb{R}\ge0\infty`.
 
-The bridge is the monotone bounded-continuous approximation `TauCeti.lscApprox`. For tight
+The bridge is the monotone bounded-continuous approximation {name}`TauCeti.lscApprox`. For tight
 marginals on metrizable spaces, minimization over the compact coupling set commutes with this
 increasing supremum:
 
-`transportCost c μ ν = ⨆ n, transportCost (lscApprox c n) μ ν`.
+$`\operatorname{transportCost}(c, \mu, \nu) = \sup_n \operatorname{transportCost}(\operatorname{lscApprox}(c, n), \mu, \nu)`.
 
 For the nontrivial inequality, the sublevel sets of the approximate integral functionals are a
 decreasing sequence of nonempty closed subsets of the compact coupling set. A plan in their
-intersection has `c`-cost bounded by the supremum of the approximate optimal values. Applying
+intersection has $`c`-cost bounded by the supremum of the approximate optimal values. Applying
 continuous compact duality at every approximation then identifies the original transport cost
 with the supremum of the positive parts of the values of continuous dual-feasible potentials.
 On Polish spaces the approximations are bounded and Lipschitz, so their certifying potentials,
@@ -35,21 +38,21 @@ be restricted to bounded continuous potentials.
 
 ## Main statements
 
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous` — strong
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous` — strong
   Kantorovich duality for a lower-semicontinuous extended-nonnegative cost on compact metrizable
-  spaces, in a form that permits the value `∞`;
-* `TauCeti.transportCost_eq_sSup_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous` —
-  the same result as an equality with the supremum of the continuous dual values.
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous` — strong
+  spaces, in a form that permits the value $`\infty`;
+* {forward}`TauCeti.transportCost_eq_sSup_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous`
+  — the same result as an equality with the supremum of the continuous dual values.
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous` — strong
   Kantorovich duality on Polish spaces, with the supremum taken over integrable feasible pairs.
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_boundedContinuous_of_lowerSemicontinuous` — the same
-  duality with the supremum taken over feasible pairs of bounded continuous functions.
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_boundedContinuous_of_lowerSemicontinuous` —
+  the same duality with the supremum taken over feasible pairs of bounded continuous functions.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   Theorem 1.3.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Theorem 5.10.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Theorem 5.10.
 
 The nonnegative case treated here is the base case for costs bounded below by integrable split
 marginal terms: subtracting such a lower bound reduces a signed cost to a nonnegative one.
@@ -76,13 +79,13 @@ section Compact
 variable [TopologicalSpace.MetrizableSpace X] [CompactSpace X] [BorelSpace X]
   [TopologicalSpace.MetrizableSpace Y] [CompactSpace Y] [BorelSpace Y]
 
-/-- **Strong Kantorovich duality for lower-semicontinuous costs on compact metrizable spaces.**
-The primal transport cost is the least upper bound, in `ℝ≥0∞`, of the positive parts of the
-values of continuous dual-feasible potential pairs.
+/-- *Strong Kantorovich duality for lower-semicontinuous costs on compact metrizable spaces.* The
+primal transport cost is the least upper bound, in $`\mathbb{R}\ge0\infty`, of the positive parts of
+the values of continuous dual-feasible potential pairs.
 
-The extended-nonnegative codomain is essential: an unbounded or infinite-valued cost can have
-primal value `∞`, in which case the continuous dual values are unbounded rather than attaining a
-real supremum. -/
+The extended-nonnegative codomain is essential: an unbounded or infinite-valued cost can have primal
+value $`\infty`, in which case the continuous dual values are unbounded rather than attaining a real
+supremum. -/
 theorem isLUB_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous
     (hc : LowerSemicontinuous c) :
     IsLUB {r : ℝ≥0∞ | ∃ φ ψ, Continuous φ ∧ Continuous ψ ∧
@@ -129,7 +132,7 @@ theorem isLUB_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous
 
 /-- Strong compact duality for a lower-semicontinuous extended-nonnegative cost, written as an
 equality between the primal value and the supremum of the positive parts of all continuous dual
-values. This formulation remains meaningful when the common value is `∞`. -/
+values. This formulation remains meaningful when the common value is $`\infty`. -/
 theorem transportCost_eq_sSup_ofReal_kantorovichDualValue_continuous_of_lowerSemicontinuous
     (hc : LowerSemicontinuous c) :
     transportCost c μ ν = sSup {r : ℝ≥0∞ | ∃ φ ψ, Continuous φ ∧ Continuous ψ ∧
@@ -143,9 +146,10 @@ section Polish
 
 variable [PolishSpace X] [BorelSpace X] [PolishSpace Y] [BorelSpace Y]
 
-/-- **Strong Kantorovich duality for nonnegative lower-semicontinuous costs on Polish spaces.**
-The primal transport cost is the least upper bound, in `ℝ≥0∞`, of the positive parts of the
-values of all integrable dual-feasible pairs. Both the cost and the common value may be infinite.
+/-- *Strong Kantorovich duality for nonnegative lower-semicontinuous costs on Polish spaces.* The
+primal transport cost is the least upper bound, in $`\mathbb{R}\ge0\infty`, of the positive parts of
+the values of all integrable dual-feasible pairs. Both the cost and the common value may be
+infinite.
 
 Unlike dual attainment for bounded continuous costs, this theorem asserts equality of primal and
 dual values only: an unbounded lower-semicontinuous cost need not have an integrable dual
@@ -187,13 +191,13 @@ theorem transportCost_eq_sSup_ofReal_kantorovichDualValue_integrable_of_lowerSem
       ENNReal.ofReal (kantorovichDualValue μ ν φ ψ) = r} :=
   (isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous hc).sSup_eq.symm
 
-/-- **Kantorovich duality over bounded continuous potentials on Polish spaces.** The primal
-transport cost of a nonnegative lower-semicontinuous cost is the least upper bound, in `ℝ≥0∞`, of
-the positive parts of the values of dual-feasible pairs of bounded continuous functions. Both the
-cost and the common value may be infinite.
+/-- *Kantorovich duality over bounded continuous potentials on Polish spaces.* The primal transport
+cost of a nonnegative lower-semicontinuous cost is the least upper bound, in
+$`\mathbb{R}\ge0\infty`, of the positive parts of the values of dual-feasible pairs of bounded
+continuous functions. Both the cost and the common value may be infinite.
 
 The bounded continuous pairs form a smaller class than the integrable ones of
-`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous`, so this is the
+{name}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous`, so this is the
 stronger statement. Bounded continuous potentials are the ones that can be tested against weakly
 convergent families of measures. -/
 theorem isLUB_ofReal_kantorovichDualValue_boundedContinuous_of_lowerSemicontinuous

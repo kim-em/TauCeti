@@ -7,38 +7,42 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Certificate
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclical monotonicity of finite optimal transport plans
 
 On finite spaces, Kantorovich duality gives a contact-potential certificate for every optimal
 transportation matrix. This file uses the existential complementary-slackness theorem in
-`TauCeti.MeasureTheory.OptimalTransport.Finite.Duality` to deduce that the support of every
-optimal matrix is `c`-cyclically monotone.
+{module}`TauCeti.MeasureTheory.OptimalTransport.Finite.Duality` to deduce that the support of every
+optimal matrix is $`c`-cyclically monotone.
 
 The cost used by the finite linear program is real-valued. The cyclical-monotonicity API uses
-extended-nonnegative costs, so the first theorem is stated for a nonnegative real cost. The
-second treats a possibly infinite `ℝ≥0∞`-valued cost that is finite on the matrix support, but
-its optimality hypothesis is explicitly for the real program obtained with `ENNReal.toReal`.
-In that program an infinite cost becomes zero, so it represents optimality for the original
-cost only when the cost is everywhere finite.
+extended-nonnegative costs, so the first theorem is stated for a nonnegative real cost. The second
+treats a possibly infinite $`\mathbb{R}\ge0\infty`-valued cost that is finite on the matrix support,
+but its optimality hypothesis is explicitly for the real program obtained with
+{name}`ENNReal.toReal`. In that program an infinite cost becomes zero, so it represents optimality
+for the original cost only when the cost is everywhere finite.
 
 ## Main statements
 
-* `TauCeti.TransportMatrix.isCyclicallyMonotone_toPMF_support_of_forall_cost_le` shows that the
-  support of a matrix minimizing a nonnegative real cost is cyclically monotone for the
+* {forward}`TauCeti.TransportMatrix.isCyclicallyMonotone_toPMF_support_of_forall_cost_le` shows that
+  the support of a matrix minimizing a nonnegative real cost is cyclically monotone for the
   corresponding extended-nonnegative cost.
-* `TauCeti.TransportMatrix.isCyclicallyMonotone_toPMF_support_of_forall_cost_toReal_le` gives the
-  same conclusion for an extended-nonnegative cost finite on the support, when the matrix is
-  optimal for the cost after applying `ENNReal.toReal` pointwise.
+* {forward}`TauCeti.TransportMatrix.isCyclicallyMonotone_toPMF_support_of_forall_cost_toReal_le`
+  gives the same conclusion for an extended-nonnegative cost finite on the support, when the matrix
+  is optimal for the cost after applying {name}`ENNReal.toReal` pointwise.
 
 The converse, that a matrix whose support is cyclically monotone for a finite cost is optimal, is
 not proved here in matrix form. Its general Polish-space form is the Schachermayer--Teichmann
-theorem `TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone`.
+theorem
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Duality.SchachermayerTeichmann")}`TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone`.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §1.1.2 and §2.3.
 * W. Schachermayer and J. Teichmann, *Characterization of optimal transport plans for the
   Monge--Kantorovich problem*, Proc. Amer. Math. Soc. 137 (2009), 519--529.
@@ -59,9 +63,9 @@ variable {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ] {μ : PMF ι} {ν
 
 namespace TransportMatrix
 
-/-- **The support of an optimal finite plan is cyclically monotone.** If a transportation
+/-- *The support of an optimal finite plan is cyclically monotone.* If a transportation
 matrix minimizes a nonnegative real cost, the support of its associated probability mass
-function is cyclically monotone for the cost embedded in `ℝ≥0∞`. -/
+function is cyclically monotone for the cost embedded in $`\mathbb{R}\ge0\infty`. -/
 theorem isCyclicallyMonotone_toPMF_support_of_forall_cost_le (A : TransportMatrix μ ν)
     (c : ι × κ → ℝ) (hc : ∀ q, 0 ≤ c q)
     (hA : ∀ B : TransportMatrix μ ν, A.cost c ≤ B.cost c) :
@@ -75,9 +79,9 @@ theorem isCyclicallyMonotone_toPMF_support_of_forall_cost_le (A : TransportMatri
     rwa [dualContactSet_ofReal hc]
   exact hdual.isCyclicallyMonotone_dualContactSet.mono hsupp'
 
-/-- **The finite extended-cost form.** If an extended-nonnegative cost is finite on the support
+/-- *The finite extended-cost form.* If an extended-nonnegative cost is finite on the support
 of a transportation matrix minimizing its real-valued image, then that support is cyclically
-monotone for the original cost. Optimality here is for the pointwise `ENNReal.toReal` image,
+monotone for the original cost. Optimality here is for the pointwise {name}`ENNReal.toReal` image,
 where an infinite cost has value zero; it is therefore not optimality for the original cost
 unless that cost is everywhere finite. -/
 theorem isCyclicallyMonotone_toPMF_support_of_forall_cost_toReal_le

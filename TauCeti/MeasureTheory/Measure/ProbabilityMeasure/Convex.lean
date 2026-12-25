@@ -6,30 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex combinations of probability measures
 
 Probability measures are closed under convex combinations: for nonnegative extended-real weights
-`a + b = 1`, the measure `a • P + b • Q` again has total mass one.
-`ProbabilityMeasure.convexComb` bundles this measure, allowing affinity of maps between
-probability measures to be stated without rebuilding the probability-measure structure.
+$`a + b = 1`, the measure $`a \cdot P + b \cdot Q` again has total mass one.
+{forward (full := MeasureTheory.ProbabilityMeasure.convexComb)}`ProbabilityMeasure.convexComb`
+bundles this measure, allowing affinity of maps between probability measures to be stated without
+rebuilding the probability-measure structure.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.isProbabilityMeasure_smul_add_smul` proves that the underlying measure
-  has total mass one.
-* `TauCeti.MeasureTheory.measureReal_smul_add_smul_apply` evaluates the real-valued mass of a
-  combination `a • μ + b • ν` with finite weights on a set of finite `μ`- and `ν`-measure.
-* `TauCeti.MeasureTheory.exists_mem_eq_smul_sum`: a set of probability measures closed under
-  binary mixtures contains the uniform mixture of any finitely many of its members.
-* `MeasureTheory.ProbabilityMeasure.toMeasure_convexComb` identifies the underlying measure.
-* `MeasureTheory.ProbabilityMeasure.convexComb_apply` evaluates the combination on any set.
-* `MeasureTheory.ProbabilityMeasure.convexComb_zero_left`,
-  `MeasureTheory.ProbabilityMeasure.convexComb_zero_right`, and
-  `MeasureTheory.ProbabilityMeasure.convexComb_self` simplify degenerate combinations.
-* `MeasureTheory.ProbabilityMeasure.convexComb_comm` exchanges the measures and their weights.
-* `MeasureTheory.ProbabilityMeasure.map_convexComb`: push-forward along a measurable map is affine.
+* {forward}`TauCeti.MeasureTheory.isProbabilityMeasure_smul_add_smul` proves that the underlying
+  measure has total mass one.
+* {forward}`TauCeti.MeasureTheory.measureReal_smul_add_smul_apply` evaluates the real-valued mass of
+  a combination $`a \cdot \mu + b \cdot \nu` with finite weights on a set of finite $`\mu`- and
+  $`\nu`-measure.
+* {forward}`TauCeti.MeasureTheory.exists_mem_eq_smul_sum`: a set of probability measures closed
+  under binary mixtures contains the uniform mixture of any finitely many of its members.
+* {forward}`MeasureTheory.ProbabilityMeasure.toMeasure_convexComb` identifies the underlying
+  measure.
+* {forward}`MeasureTheory.ProbabilityMeasure.convexComb_apply` evaluates the combination on any set.
+* {forward}`MeasureTheory.ProbabilityMeasure.convexComb_zero_left`,
+  {forward}`MeasureTheory.ProbabilityMeasure.convexComb_zero_right`, and
+  {forward}`MeasureTheory.ProbabilityMeasure.convexComb_self` simplify degenerate combinations.
+* {forward}`MeasureTheory.ProbabilityMeasure.convexComb_comm` exchanges the measures and their
+  weights.
+* {forward}`MeasureTheory.ProbabilityMeasure.map_convexComb`: push-forward along a measurable map is
+  affine.
 -/
 
 public section
@@ -46,15 +54,16 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **A convex combination of probability measures is a probability measure.** The weights are
-arbitrary elements of `ℝ≥0∞` summing to `1`; no separate nonnegativity condition is needed, since
-`ℝ≥0∞` has none to impose. -/
+/-- *A convex combination of probability measures is a probability measure.* The weights are
+arbitrary elements of $`\mathbb{R}\ge0\infty` summing to $`1`; no separate nonnegativity condition
+is needed, since $`\mathbb{R}\ge0\infty` has none to impose. -/
 theorem isProbabilityMeasure_smul_add_smul {a b : ℝ≥0∞} (hab : a + b = 1) (μ ν : Measure α)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] : IsProbabilityMeasure (a • μ + b • ν) :=
   ⟨by simp [hab]⟩
 
-/-- **Real mass of a combination.** For finite weights `a`, `b` and a set `s` of finite `μ`- and
-`ν`-measure, the real-valued mass of `s` under `a • μ + b • ν` is `a μ(s) + b ν(s)`. -/
+/-- *Real mass of a combination.* For finite weights {lean}`a`, {lean}`b` and a set {lean}`s` of
+finite {lean}`μ`- and {lean}`ν`-measure, the real-valued mass of {lean}`s` under
+$`a \cdot \mu + b \cdot \nu` is $`a \mu(s) + b \nu(s)`. -/
 theorem measureReal_smul_add_smul_apply {a b : ℝ≥0∞} {μ ν : Measure α} {s : Set α}
     (ha : a ≠ ∞ := by finiteness) (hb : b ≠ ∞ := by finiteness) (hμ : μ s ≠ ∞ := by finiteness)
     (hν : ν s ≠ ∞ := by finiteness) :
@@ -63,9 +72,10 @@ theorem measureReal_smul_add_smul_apply {a b : ℝ≥0∞} {μ ν : Measure α} 
       (by simp [ENNReal.mul_eq_top, hb, hν]),
     measureReal_ennreal_smul_apply, measureReal_ennreal_smul_apply]
 
-/-- **Uniform finite mixtures.** In a set `C` of probability measures closed under binary
-mixtures `a • P + (1 - a) • Q`, `0 ≤ a ≤ 1`, the uniform mixture `(#s)⁻¹ • ∑ i ∈ s, Q i` of finitely
-many members `Q i`, `i ∈ s`, is (the underlying measure of) a member. -/
+/-- *Uniform finite mixtures.* In a set {lean}`C` of probability measures closed under binary
+mixtures $`a \cdot P + (1 - a) \cdot Q`, $`0 \le a \le 1`, the uniform mixture
+{lean}`(s.card : ℝ≥0)⁻¹ • ∑ i ∈ s, (Q i : Measure α)` of finitely many members $`Q(i)`, $`i \in s`,
+is (the underlying measure of) a member. -/
 theorem exists_mem_eq_smul_sum {C : Set (ProbabilityMeasure α)}
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →
       ∃ R ∈ C, (R : Measure α) = (a : ℝ≥0∞) • (P : Measure α) +
@@ -100,8 +110,9 @@ namespace ProbabilityMeasure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The **convex combination** `a • P + b • Q` of two probability measures, for weights summing
-to `1`, bundled as a `ProbabilityMeasure`. Its underlying measure is `toMeasure_convexComb`. -/
+/-- The *convex combination* $`a \cdot P + b \cdot Q` of two probability measures, for weights
+summing to $`1`, bundled as a {name}`ProbabilityMeasure`. Its underlying measure is
+{forward}`toMeasure_convexComb`. -/
 def convexComb {a b : ℝ≥0∞} (hab : a + b = 1) (P Q : ProbabilityMeasure α) :
     ProbabilityMeasure α :=
   ⟨a • (P : Measure α) + b • (Q : Measure α),
@@ -114,7 +125,7 @@ theorem toMeasure_convexComb {a b : ℝ≥0∞} (hab : a + b = 1) (P Q : Probabi
     (convexComb hab P Q : Measure α) = a • (P : Measure α) + b • (Q : Measure α) :=
   (rfl)
 
-/-- Evaluation of a convex combination on an arbitrary set, with values in `ℝ≥0`. -/
+/-- Evaluation of a convex combination on an arbitrary set, with values in $`\mathbb{R}\ge0`. -/
 @[simp]
 theorem convexComb_apply {a b : ℝ≥0∞} (hab : a + b = 1) (P Q : ProbabilityMeasure α)
     (s : Set α) : convexComb hab P Q s = a.toNNReal * P s + b.toNNReal * Q s := by
@@ -152,7 +163,7 @@ theorem convexComb_comm {a b : ℝ≥0∞} (hab : a + b = 1) (P Q : ProbabilityM
   apply toMeasure_injective
   simp [add_comm]
 
-/-- **Push-forward is affine.** The push-forward of a convex combination of probability measures
+/-- *Push-forward is affine.* The push-forward of a convex combination of probability measures
 along a measurable map is the convex combination of the push-forwards. -/
 @[simp]
 theorem map_convexComb {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {f : α → β}

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 
+set_option doc.verso true
+
 /-!
 # Weak convergence on countable discrete spaces
 
@@ -17,8 +19,8 @@ The limit must itself be a probability measure; pointwise convergence to zero ma
 suffice.
 
 These criteria specialize Mathlib's portmanteau theorem and
-`IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem` to singleton neighborhoods. The latter
-asks for a countably generated filter; no such restriction is needed here, because the
+{name}`IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem` to singleton neighborhoods. The
+latter asks for a countably generated filter; no such restriction is needed here, because the
 convergence of all singleton masses is itself described by a countably generated filter.
 -/
 

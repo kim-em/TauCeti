@@ -12,94 +12,105 @@ import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.Taylor.Integral
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ma–Trudinger–Wang tensor and conditions
 
-Let `c : E × Y → ℝ` be a cost on a real normed space `E` and a type `Y`, twisted on a target set
-`V`, so that the `c`-exponential `TauCeti.cExp c V x` recovers a point of `V` from its momentum
-`-Dₓ c (x, y)` at `x`. In these *momentum coordinates* the cost becomes the function
-`(x', q) ↦ c (x', cExp c V x q)` of a source point `x'` and a momentum `q`. Minus its fourth mixed
-derivative, twice in a source direction `ξ` and twice in a momentum direction `η`, is the
-*Ma–Trudinger–Wang tensor*
+Let $`c : E \times Y \to \mathbb{R}` be a cost on a real normed space $`E` and a type $`Y`, twisted
+on a target set $`V`, so that the $`c`-exponential {name}`TauCeti.cExp` applied to $`c`, $`V` and
+$`x` recovers a point of $`V` from its momentum $`-D_x c (x, y)` at $`x`. In these _momentum
+coordinates_ the cost becomes the function $`(x', q) \mapsto c(x', \operatorname{cExp}(c, V, x, q))`
+of a source point $`x'` and a momentum $`q`. Minus its fourth mixed derivative, twice in a source
+direction $`\xi` and twice in a momentum direction $`\eta`, is the _Ma–Trudinger–Wang tensor_
 
-`𝔖_c (x, y) (ξ, η) = -∂²/∂s² ∂²/∂t² c (x + t • ξ, cExp c V x (p + s • η))` at `s = t = 0`,
+$`\mathfrak{S}_c(x, y)(\xi, \eta) = -\frac{\partial^2}{\partial s^2} \frac{\partial^2}{\partial t^2} c(x + t \cdot \xi, \operatorname{cExp}(c, V, x, p + s \cdot \eta))`
+at $`s = t = 0`,
 
-where `p = -Dₓ c (x, y)` is the momentum of `y` at `x` (`TauCeti.mtwTensor`). Only the base point
-`x` of the `c`-exponential is frozen; the source point moves along `x + t • ξ`. The derivatives are
-taken along lines with Mathlib's one-variable `deriv`, so `𝔖_c (x, y) (ξ, η)` is defined for every
-cost, and it is homogeneous of degree two in `ξ` and in `η` with no regularity assumption at all
-(`TauCeti.mtwTensor_smul_left`, `TauCeti.mtwTensor_smul_right`). For a cost that is smooth in
-momentum coordinates it is minus the mixed fourth derivative `D²_q D²_x` evaluated at
-`(ξ, ξ, η, η)`, but no regularity is needed to define it.
+where $`p = -D_x c (x, y)` is the momentum of $`y` at $`x` ({forward}`TauCeti.mtwTensor`). Only the
+base point $`x` of the $`c`-exponential is frozen; the source point moves along $`x + t \cdot \xi`.
+The derivatives are taken along lines with Mathlib's one-variable {name}`deriv`, so
+$`\mathfrak{S}_c (x, y) (\xi, \eta)` is defined for every cost, and it is homogeneous of degree two
+in $`\xi` and in $`\eta` with no regularity assumption at all
+({forward}`TauCeti.mtwTensor_smul_left`, {forward}`TauCeti.mtwTensor_smul_right`). For a cost that
+is smooth in momentum coordinates it is minus the mixed fourth derivative $`D^2_q D^2_x` evaluated
+at $`(\xi, \xi, \eta, \eta)`, but no regularity is needed to define it.
 
-The tensor at `(x, y)` only sees the `c`-exponential at momenta near the momentum `p` of `y`. It
-reflects the cost only when `V` is a neighbourhood of `y`: otherwise `cExp c V x` may take
-unspecified values at momenta arbitrarily close to `p` (for `V = {y}` it equals `y` at `p` and
-one arbitrary default point at every other momentum, so the tensor vanishes). So, for a topology
-on the target space, the conditions below quantify over the target points in the interior of `V`.
+The tensor at $`(x, y)` only sees the $`c`-exponential at momenta near the momentum $`p` of $`y`. It
+reflects the cost only when $`V` is a neighbourhood of $`y`: otherwise
+$`\operatorname{cExp}(c, V, x)` may take unspecified values at momenta arbitrarily close to $`p`
+(for $`V = \{y\}` it equals $`y` at $`p` and one arbitrary default point at every other momentum, so
+the tensor vanishes). So, for a topology on the target space, the conditions below quantify over the
+target points in the interior of $`V`.
 
-The sign of this tensor on *orthogonal* pairs, those with `η ξ = 0`, decides the regularity of
-optimal transport maps. The **weak Ma–Trudinger–Wang condition** (A3w) asks that
-`𝔖_c (x, y) (ξ, η) ≥ 0` for all such pairs, at every `x ∈ U` and every `y` in the interior of
-`V` (`TauCeti.SatisfiesWeakMTW`); Loeper showed that without it, optimal maps between smooth
-positive densities can be discontinuous. The **strong condition** (A3s) asks for the uniform bound
-`𝔖_c (x, y) (ξ, η) ≥ C ‖ξ‖² ‖η‖²` with a constant `C > 0` (`TauCeti.SatisfiesStrongMTW`).
+The sign of this tensor on _orthogonal_ pairs, those with $`\eta \xi = 0`, decides the regularity of
+optimal transport maps. The *weak Ma–Trudinger–Wang condition* (A3w) asks that
+$`\mathfrak{S}_c (x, y) (\xi, \eta) \ge 0` for all such pairs, at every $`x \in U` and every $`y` in
+the interior of $`V` ({forward}`TauCeti.SatisfiesWeakMTW`); Loeper showed that without it, optimal
+maps between smooth positive densities can be discontinuous. The *strong condition* (A3s) asks for
+the uniform bound $`\mathfrak{S}_c(x, y)(\xi, \eta) \ge C \|\xi\|^2 \|\eta\|^2` with a constant
+$`C > 0` ({forward}`TauCeti.SatisfiesStrongMTW`).
 
 Three examples calibrate these definitions.
 
-* For the quadratic cost `‖x - y‖ ^ 2 / 2` on a real inner product space the cost is a quadratic
-  polynomial in `t` whose `t²` coefficient does not involve the target, so the tensor vanishes
-  identically, whatever the target set (`TauCeti.mtwTensor_norm_sub_sq_div_two`). The quadratic
-  cost satisfies the weak condition but, on a nonempty source set and a target set with nonempty
-  interior, as soon as the space has dimension at least two, not the strong one
-  (`TauCeti.satisfiesStrongMTW_norm_sub_sq_div_two_iff`).
-* In dimension one, a momentum annihilating a nonzero direction is zero, so every cost satisfies
-  the strong condition (`TauCeti.satisfiesStrongMTW_of_rank_le_one`). The conditions only carry
+* For the quadratic cost $`\|x - y\|^2 / 2` on a real inner product space the cost is a quadratic
+  polynomial in $`t` whose $`t^2` coefficient does not involve the target, so the tensor vanishes
+  identically, whatever the target set ({forward}`TauCeti.mtwTensor_norm_sub_sq_div_two`). The
+  quadratic cost satisfies the weak condition but, on a nonempty source set and a target set with
+  nonempty interior, as soon as the space has dimension at least two, not the strong one
+  ({forward}`TauCeti.satisfiesStrongMTW_norm_sub_sq_div_two_iff`).
+* In dimension one, a momentum annihilating a nonzero direction is zero, so every cost satisfies the
+  strong condition ({forward}`TauCeti.satisfiesStrongMTW_of_rank_le_one`). The conditions only carry
   information in dimension at least two.
-* For the cost `√(1 + ‖x - y‖ ^ 2)` on a real Hilbert space, one of the examples of Ma, Trudinger
-  and Wang, the tensor at an orthogonal pair is
-  `((1 + ‖y - x‖²) ‖ξ‖² - ⟪y - x, ξ⟫²) (‖η‖² + η (y - x)²) / √(1 + ‖y - x‖²)`
-  (`TauCeti.mtwTensor_sqrt_one_add_norm_sub_sq`), which is at least
-  `‖ξ‖² ‖η‖² / √(1 + ‖y - x‖²)`. So this cost satisfies the strong condition on every pair of
-  sets at bounded distance (`TauCeti.satisfiesStrongMTW_sqrt_one_add_norm_sub_sq`).
+* For the cost $`\sqrt{1 + \|x - y\|^2}` on a real Hilbert space, one of the examples of Ma,
+  Trudinger and Wang, the tensor at an orthogonal pair is
+  $`\frac{((1 + \|y - x\|^2) \|\xi\|^2 - \langle y - x, \xi \rangle^2)(\|\eta\|^2 + \eta(y - x)^2)}{\sqrt{1 + \|y - x\|^2}}`
+  ({forward}`TauCeti.mtwTensor_sqrt_one_add_norm_sub_sq`), which is at least
+  $`\|\xi\|^2 \|\eta\|^2 / \sqrt{1 + \|y - x\|^2}`. So this cost satisfies the strong condition on
+  every pair of sets at bounded distance
+  ({forward}`TauCeti.satisfiesStrongMTW_sqrt_one_add_norm_sub_sq`).
 
-The normalization follows Loeper. Villani writes the same tensor with an extra factor `3 / 2`,
+The normalization follows Loeper. Villani writes the same tensor with an extra factor $`3 / 2`,
 which changes neither condition.
 
 ## Main definitions
 
-* `TauCeti.mtwTensor c V x y ξ η` — the Ma–Trudinger–Wang tensor of `c` at `(x, y)`;
-* `TauCeti.SatisfiesWeakMTW c U V` — the weak Ma–Trudinger–Wang condition (A3w) on `U × V`;
-* `TauCeti.SatisfiesStrongMTW c U V` — the strong Ma–Trudinger–Wang condition (A3s) on `U × V`.
+* {forward_lean}`TauCeti.mtwTensor c V x y ξ η` — the Ma–Trudinger–Wang tensor of $`c` at $`(x, y)`;
+* {forward}`TauCeti.SatisfiesWeakMTW` of $`c`, $`U`, $`V` — the weak Ma–Trudinger–Wang condition
+  (A3w) on $`U \times V`;
+* {forward}`TauCeti.SatisfiesStrongMTW` of $`c`, $`U`, $`V` — the strong Ma–Trudinger–Wang condition
+  (A3s) on $`U \times V`.
 
 ## Main statements
 
-* `ContDiffAt.mtwTensor_eq_iteratedFDerivAlong` — for a `C⁴` cost and a twice differentiable
-  momentum-line curve, the tensor is minus the fourth directional derivative plus its
+* {forward}`ContDiffAt.mtwTensor_eq_iteratedFDerivAlong` — for a $`C^4` cost and a twice
+  differentiable momentum-line curve, the tensor is minus the fourth directional derivative plus its
   acceleration correction;
-* `TauCeti.mtwTensor_smul_left` and `TauCeti.mtwTensor_smul_right` — the tensor is homogeneous of
-  degree two in each direction;
-* `TauCeti.SatisfiesStrongMTW.mtwTensor_pos` — under the strong condition the tensor is positive
-  on nonzero orthogonal pairs;
-* `TauCeti.satisfiesStrongMTW_of_rank_le_one` — every cost on a source space of dimension at most
-  one satisfies the strong condition;
-* `TauCeti.mtwTensor_norm_sub_sq_div_two`, `TauCeti.satisfiesWeakMTW_norm_sub_sq_div_two` and
-  `TauCeti.satisfiesStrongMTW_norm_sub_sq_div_two_iff` — the quadratic cost has vanishing tensor,
-  satisfies the weak condition, and, on a nonempty source set and a target set with nonempty
+* {forward}`TauCeti.mtwTensor_smul_left` and {forward}`TauCeti.mtwTensor_smul_right` — the tensor is
+  homogeneous of degree two in each direction;
+* {forward}`TauCeti.SatisfiesStrongMTW.mtwTensor_pos` — under the strong condition the tensor is
+  positive on nonzero orthogonal pairs;
+* {forward}`TauCeti.satisfiesStrongMTW_of_rank_le_one` — every cost on a source space of dimension
+  at most one satisfies the strong condition;
+* {forward}`TauCeti.mtwTensor_norm_sub_sq_div_two`,
+  {forward}`TauCeti.satisfiesWeakMTW_norm_sub_sq_div_two` and
+  {forward}`TauCeti.satisfiesStrongMTW_norm_sub_sq_div_two_iff` — the quadratic cost has vanishing
+  tensor, satisfies the weak condition, and, on a nonempty source set and a target set with nonempty
   interior, satisfies the strong one exactly in dimension at most one;
-* `TauCeti.mtwTensor_sqrt_one_add_norm_sub_sq` and
-  `TauCeti.satisfiesStrongMTW_sqrt_one_add_norm_sub_sq` — the tensor of `√(1 + ‖x - y‖ ^ 2)` and
-  the strong condition for it at bounded distance.
+* {forward}`TauCeti.mtwTensor_sqrt_one_add_norm_sub_sq` and
+  {forward}`TauCeti.satisfiesStrongMTW_sqrt_one_add_norm_sub_sq` — the tensor of
+  $`\sqrt{1 + \|x - y\|^2}` and the strong condition for it at bounded distance.
 
 ## References
 
 * X.-N. Ma, N. S. Trudinger and X.-J. Wang, *Regularity of potential functions of the optimal
   transportation problem*, Arch. Ration. Mech. Anal. 177 (2005), 151--183, for the conditions
-  A3w and A3s and the cost `√(1 + ‖x - y‖ ^ 2)`.
-* G. Loeper, *On the regularity of solutions of optimal transportation problems*, Acta Math.
+  A3w and A3s and the cost $`\sqrt{1 + \|x - y\|^2}`.
+* G. Loeper, _On the regularity of solutions of optimal transportation problems_, Acta Math.
   202 (2009), 241--283, for the tensor in momentum coordinates and the necessity of A3w.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 12.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 12.
 -/
 
 public section
@@ -118,10 +129,11 @@ section Tensor
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nonempty Y]
   {c : E × Y → ℝ} {U U' : Set E} {V : Set Y} {x : E} {y : Y} {ξ : E} {η : StrongDual ℝ E}
 
-/-- The **Ma–Trudinger–Wang tensor** of a cost `c` at `(x, y)`, with respect to the target set
-`V` of its `c`-exponential, on a source direction `ξ` and a momentum direction `η`. Writing
-`p = -Dₓ c (x, y)` for the momentum of `y` at `x`, it is minus the second derivative in `s` at `0`
-of the second derivative in `t` at `0` of `c (x + t • ξ, cExp c V x (p + s • η))`. -/
+/-- The *Ma–Trudinger–Wang tensor* of a cost {lean}`c` at $`(x, y)`, with respect to the target set
+{lean}`V` of its {lean}`c`-exponential, on a source direction {lean}`ξ` and a momentum direction
+{lean}`η`. Writing $`p = -D_x c (x, y)` for the momentum of {lean}`y` at {lean}`x`, it is minus the
+second derivative in $`s` at $`0` of the second derivative in $`t` at $`0` of
+$`c(x + t \cdot \xi, \operatorname{cExp}(c, V, x, p + s \cdot \eta))`. -/
 def mtwTensor (c : E × Y → ℝ) (V : Set Y) (x : E) (y : Y) (ξ : E) (η : StrongDual ℝ E) : ℝ :=
   -deriv (deriv fun s : ℝ ↦ deriv (deriv fun t : ℝ ↦
     c (x + t • ξ, cExp c V x (-fderiv ℝ (fun x' ↦ c (x', y)) x + s • η))) 0) 0
@@ -132,11 +144,12 @@ theorem mtwTensor_def : mtwTensor c V x y ξ η =
   (rfl)
 
 omit [Nonempty Y] in
-/-- **The Ma–Trudinger–Wang tensor as a fourth directional derivative.** Let `c` be `C⁴` at
-`(x, y)` and let the curve `r ↦ cExp c V x (-Dₓ c (x, y) + r • η)` start at `y` with velocity `Z'`
-near `0` and acceleration `z₂` at `0`. Then `mtwTensor c V x y ξ η` equals minus the sum of the
-fourth directional derivative along `[(0, Z' 0), (0, Z' 0), (ξ, 0), (ξ, 0)]` and the third
-directional derivative along `[(0, z₂), (ξ, 0), (ξ, 0)]`. -/
+/-- *The Ma–Trudinger–Wang tensor as a fourth directional derivative.* Let {lean}`c` be $`C^4` at
+$`(x, y)` and let the curve $`r \mapsto \operatorname{cExp}(c, V, x, -D_x c(x, y) + r \cdot \eta)`
+start at {lean}`y` with velocity {lean}`Z'` near $`0` and acceleration {lean}`z₂` at $`0`. Then
+{lean}`mtwTensor c V x y ξ η` equals minus the sum of the fourth directional derivative along
+{lean}`[(0, Z' 0), (0, Z' 0), (ξ, 0), (ξ, 0)]` and the third directional derivative along
+$`[(0, z_2), (\xi, 0), (\xi, 0)]`. -/
 theorem _root_.ContDiffAt.mtwTensor_eq_iteratedFDerivAlong {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {c : E × F → ℝ} {V : Set F} {x : E} {y : F} {ξ : E} {η : StrongDual ℝ E}
     {Z' : ℝ → F} {z₂ : F} (hc : ContDiffAt ℝ 4 c (x, y))
@@ -209,20 +222,20 @@ theorem mtwTensor_neg_right : mtwTensor c V x y ξ (-η) = mtwTensor c V x y ξ 
 
 variable [TopologicalSpace Y]
 
-/-- A cost satisfies the **weak Ma–Trudinger–Wang condition** (A3w) on `U × V` if, at every
-`x ∈ U` and every `y` in the interior of `V`, its Ma–Trudinger–Wang tensor with respect to `V` is
-nonnegative on every source direction `ξ` and momentum direction `η` with `η ξ = 0`. Points on
-the boundary of `V` are excluded: there the tensor may only see unspecified values of the
-`c`-exponential. -/
+/-- A cost satisfies the *weak Ma–Trudinger–Wang condition* (A3w) on $`U \times V` if, at every
+$`x \in U` and every $`y` in the interior of {lean}`V`, its Ma–Trudinger–Wang tensor with respect to
+{lean}`V` is nonnegative on every source direction $`\xi` and momentum direction $`\eta` with
+$`\eta \xi = 0`. Points on the boundary of {lean}`V` are excluded: there the tensor may only see
+unspecified values of the {lean}`c`-exponential. -/
 def SatisfiesWeakMTW (c : E × Y → ℝ) (U : Set E) (V : Set Y) : Prop :=
   ∀ x ∈ U, ∀ y ∈ interior V, ∀ (ξ : E) (η : StrongDual ℝ E), η ξ = 0 →
     0 ≤ mtwTensor c V x y ξ η
 
-/-- A cost satisfies the **strong Ma–Trudinger–Wang condition** (A3s) on `U × V` if there is a
-constant `C > 0` such that, at every `x ∈ U` and every `y` in the interior of `V`, its
-Ma–Trudinger–Wang tensor with respect to `V` is at least `C * ‖ξ‖ ^ 2 * ‖η‖ ^ 2` on every source
-direction `ξ` and momentum direction `η` with `η ξ = 0`. As for `TauCeti.SatisfiesWeakMTW`, points
-on the boundary of `V` are excluded. -/
+/-- A cost satisfies the *strong Ma–Trudinger–Wang condition* (A3s) on $`U \times V` if there is a
+constant $`C > 0` such that, at every $`x \in U` and every $`y` in the interior of {lean}`V`, its
+Ma–Trudinger–Wang tensor with respect to {lean}`V` is at least $`C \cdot \|\xi\|^2 \cdot \|\eta\|^2`
+on every source direction $`\xi` and momentum direction $`\eta` with $`\eta \xi = 0`. As for
+{name}`TauCeti.SatisfiesWeakMTW`, points on the boundary of {lean}`V` are excluded. -/
 def SatisfiesStrongMTW (c : E × Y → ℝ) (U : Set E) (V : Set Y) : Prop :=
   ∃ C > 0, ∀ x ∈ U, ∀ y ∈ interior V, ∀ (ξ : E) (η : StrongDual ℝ E), η ξ = 0 →
     C * ‖ξ‖ ^ 2 * ‖η‖ ^ 2 ≤ mtwTensor c V x y ξ η
@@ -264,7 +277,7 @@ theorem SatisfiesStrongMTW.satisfiesWeakMTW (h : SatisfiesStrongMTW c U V) :
   obtain ⟨C, hC, h⟩ := h
   exact fun x hx y hy ξ η hηξ ↦ le_trans (by positivity) (h x hx y hy ξ η hηξ)
 
-/-- **The Ma–Trudinger–Wang conditions are void in dimension one.** On a source space of dimension
+/-- *The Ma–Trudinger–Wang conditions are void in dimension one.* On a source space of dimension
 at most one, a momentum annihilating a nonzero direction is zero, so every cost satisfies the
 strong Ma–Trudinger–Wang condition. -/
 theorem satisfiesStrongMTW_of_rank_le_one (hE : Module.rank ℝ E ≤ 1) (c : E × Y → ℝ) (U : Set E)
@@ -289,9 +302,9 @@ section Quadratic
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The quadratic cost has vanishing Ma–Trudinger–Wang tensor.** For `‖x - y‖ ^ 2 / 2` on a real
-inner product space, the cost in momentum coordinates is a quadratic polynomial in `t` whose `t²`
-coefficient `‖ξ‖ ^ 2 / 2` does not depend on the momentum, whatever the target set `V`. -/
+/-- *The quadratic cost has vanishing Ma–Trudinger–Wang tensor.* For $`\|x - y\|^2 / 2` on a real
+inner product space, the cost in momentum coordinates is a quadratic polynomial in $`t` whose $`t^2`
+coefficient $`\|\xi\|^2 / 2` does not depend on the momentum, whatever the target set {lean}`V`. -/
 @[simp]
 theorem mtwTensor_norm_sub_sq_div_two (V : Set F) (x y ξ : F) (η : StrongDual ℝ F) :
     mtwTensor (fun z : F × F ↦ ‖z.1 - z.2‖ ^ 2 / 2) V x y ξ η = 0 := by
@@ -311,7 +324,7 @@ theorem satisfiesWeakMTW_norm_sub_sq_div_two (U V : Set F) :
   intro x _ y _ ξ η _
   simp
 
-/-- **The quadratic cost and the strong Ma–Trudinger–Wang condition.** On a nonempty source set
+/-- *The quadratic cost and the strong Ma–Trudinger–Wang condition.* On a nonempty source set
 and a target set with nonempty interior, the quadratic cost satisfies the strong condition exactly
 when the space has dimension at most one. -/
 theorem satisfiesStrongMTW_norm_sub_sq_div_two_iff {U V : Set F} (hU : U.Nonempty)
@@ -341,15 +354,16 @@ theorem satisfiesStrongMTW_norm_sub_sq_div_two_iff {U V : Set F} (hU : U.Nonempt
 
 end Quadratic
 
-/-! ### The cost `√(1 + ‖x - y‖ ^ 2)` -/
+/-! ### The cost $`\sqrt{1 + \|x - y\|^2}` -/
 
 section SqrtOneAddNormSubSq
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- Near `s = 0`, the momentum `p + s • η`, a perturbation of the momentum `p` of `y` at `x`, has
-norm less than `1`, and its explicit preimage `x + q / √(1 - ‖q‖ ^ 2)` under the momentum map stays
-in a neighbourhood `V` of `y`. -/
+/-- Near $`s = 0`, the momentum $`p + s \cdot \eta`, a perturbation of the momentum $`p` of
+{lean}`y` at {lean}`x`, has norm less than $`1`, and its explicit preimage
+$`x + q / \sqrt{1 - \|q\|^2}` under the momentum map stays in a neighbourhood {lean}`V` of
+{lean}`y`. -/
 private theorem eventually_cExp_sqrt_one_add_norm_sub_sq_mem {V : Set F} {x y : F} (hV : V ∈ 𝓝 y)
     (η : StrongDual ℝ F) :
     ∀ᶠ s : ℝ in 𝓝 0, ‖-fderiv ℝ (fun x' ↦ √(1 + ‖x' - y‖ ^ 2)) x + s • η‖ < 1 ∧
@@ -375,8 +389,9 @@ private theorem eventually_cExp_sqrt_one_add_norm_sub_sq_mem {V : Set F} {x y : 
   exact (hnorm.continuousAt.eventually_lt continuousAt_const (by simpa using hp1)).and
     (hcont.eventually_mem (by rwa [hy]))
 
-/-- The second `t`-derivative at `0` of `√(1 + ‖x + t • ξ - cExp c V x q‖ ^ 2)`: the second
-derivative in the source direction `ξ` of the cost in momentum coordinates. -/
+/-- The second $`t`-derivative at $`0` of
+$`\sqrt{1 + \|x + t \cdot \xi - \operatorname{cExp}(c, V, x, q)\|^2}`: the second derivative in the
+source direction {lean}`ξ` of the cost in momentum coordinates. -/
 private theorem deriv_deriv_sqrt_one_add_norm_sub_sq_cExp {V : Set F} {x ξ : F}
     {q : StrongDual ℝ F} (hq : ‖q‖ < 1)
     (hV : x + OpenPartialHomeomorph.univUnitBall.symm ((toDual ℝ F).symm q) ∈ V) :
@@ -406,10 +421,11 @@ private theorem deriv_deriv_sqrt_one_add_norm_sub_sq_cExp {V : Set F} {x ξ : F}
   field_simp
   ring
 
-/-- **The Ma–Trudinger–Wang tensor of `√(1 + ‖x - y‖ ^ 2)`.** On a real Hilbert space, at a target
-point `y` interior to `V` and on an orthogonal pair `η ξ = 0`, the tensor of the cost
-`√(1 + ‖x - y‖ ^ 2)` is
-`((1 + ‖y - x‖ ^ 2) ‖ξ‖ ^ 2 - ⟪y - x, ξ⟫ ^ 2) (‖η‖ ^ 2 + η (y - x) ^ 2) / √(1 + ‖y - x‖ ^ 2)`. -/
+/-- *The Ma–Trudinger–Wang tensor of $`\sqrt{1 + \|x - y\|^2}`.* On a real Hilbert space, at a
+target point {lean}`y` interior to {lean}`V` and on an orthogonal pair {lean}`η ξ = 0`, the tensor
+of the cost $`\sqrt{1 + \|x - y\|^2}` is
+{lean}`((1 + ‖y - x‖ ^ 2) * ‖ξ‖ ^ 2 - ⟪y - x, ξ⟫ ^ 2) * (‖η‖ ^ 2 + η (y - x) ^ 2) / √(1 + ‖y - x‖ ^ 2)`.
+-/
 theorem mtwTensor_sqrt_one_add_norm_sub_sq {V : Set F} {x y ξ : F} {η : StrongDual ℝ F}
     (hV : V ∈ 𝓝 y) (hηξ : η ξ = 0) :
     mtwTensor (fun z : F × F ↦ √(1 + ‖z.1 - z.2‖ ^ 2)) V x y ξ η =
@@ -457,9 +473,10 @@ theorem mtwTensor_sqrt_one_add_norm_sub_sq {V : Set F} {x y ξ : F} {η : Strong
   rw [hρsq]
   ring
 
-/-- **The cost `√(1 + ‖x - y‖ ^ 2)` satisfies the strong Ma–Trudinger–Wang condition at bounded
-distance.** On a real Hilbert space, if every pair of points of `U` and `V` lies at distance at
-most `R`, the condition holds on `U × V` with the constant `1 / √(1 + R ^ 2)`. -/
+/-- *The cost $`\sqrt{1 + \|x - y\|^2}` satisfies the strong Ma–Trudinger–Wang condition at bounded
+distance.* On a real Hilbert space, if every pair of points of {lean}`U` and {lean}`V` lies at
+distance at most {lean}`R`, the condition holds on $`U \times V` with the constant
+$`1 / \sqrt{1 + R^2}`. -/
 theorem satisfiesStrongMTW_sqrt_one_add_norm_sub_sq {U V : Set F} {R : ℝ}
     (hR : ∀ x ∈ U, ∀ y ∈ V, dist x y ≤ R) :
     SatisfiesStrongMTW (fun z : F × F ↦ √(1 + ‖z.1 - z.2‖ ^ 2)) U V := by

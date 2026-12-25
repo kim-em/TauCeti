@@ -9,36 +9,40 @@ public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.DynamicPlan
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 public import TauCeti.Topology.MetricSpace.Nonbranching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essentially nonbranching metric-measure spaces
 
-A metric-measure space is *essentially nonbranching* when every quadratic optimal dynamic plan
+A metric-measure space is _essentially nonbranching_ when every quadratic optimal dynamic plan
 between two finite-second-moment laws absolutely continuous with respect to the reference measure
 is concentrated on one nonbranching family of geodesics. The condition is weaker than requiring
 all geodesics of the carrier to be nonbranching: only paths used by the relevant optimal plans
 are constrained.
 
 This file defines essential nonbranching using the quadratic optimal dynamic plans of
-`TauCeti.MeasureTheory.OptimalTransport.DynamicPlan`. The condition is inherited when the reference
-measure is replaced by a measure absolutely continuous with respect to it. If the full family of
-geodesics is nonbranching, every reference measure is essentially nonbranching; in particular this
-holds on strictly convex separable Banach spaces.
+{module}`TauCeti.MeasureTheory.OptimalTransport.DynamicPlan`. The condition is inherited when the
+reference measure is replaced by a measure absolutely continuous with respect to it. If the full
+family of geodesics is nonbranching, every reference measure is essentially nonbranching; in
+particular this holds on strictly convex separable Banach spaces.
 
 ## Main definitions and results
 
-* `TauCeti.MetricMeasureSpace.EssentiallyNonbranching`: essential nonbranching relative to the
-  reference measure;
-* `TauCeti.MetricMeasureSpace.EssentiallyNonbranching.of_absolutelyContinuous`: inheritance by an
-  absolutely continuous reference measure;
-* `TauCeti.MetricMeasureSpace.essentiallyNonbranching_of_isNonbranchingGeodesics`: the geometric
-  nonbranching criterion;
-* `TauCeti.MetricMeasureSpace.essentiallyNonbranching_of_strictConvexSpace`: strictly convex real
-  normed spaces are essentially nonbranching for every boundedly finite reference measure.
+* {forward}`TauCeti.MetricMeasureSpace.EssentiallyNonbranching`: essential nonbranching relative to
+  the reference measure;
+* {forward}`TauCeti.MetricMeasureSpace.EssentiallyNonbranching.of_absolutelyContinuous`: inheritance
+  by an absolutely continuous reference measure;
+* {forward}`TauCeti.MetricMeasureSpace.essentiallyNonbranching_of_isNonbranchingGeodesics`: the
+  geometric nonbranching criterion;
+* {forward}`TauCeti.MetricMeasureSpace.essentiallyNonbranching_of_strictConvexSpace`: strictly
+  convex real normed spaces are essentially nonbranching for every boundedly finite reference
+  measure.
 
 ## References
 
-* F. Cavalletti and A. Mondino, *Optimal maps in essentially non-branching spaces*, Commun.
+* F. Cavalletti and A. Mondino, _Optimal maps in essentially non-branching spaces_, Commun.
   Contemp. Math. 19 (2017), 1750007, Definition 2.1.
 -/
 
@@ -54,8 +58,8 @@ namespace TauCeti.MetricMeasureSpace
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [CompleteSpace X]
   [SecondCountableTopology X] [BorelSpace X] {M N : MetricMeasureSpace X}
 
-/-- A metric-measure space is **essentially nonbranching** if every quadratic optimal dynamic plan
-between two laws in `P₂(X)` that are absolutely continuous with respect to the reference measure
+/-- A metric-measure space is *essentially nonbranching* if every quadratic optimal dynamic plan
+between two laws in $`P_2(X)` that are absolutely continuous with respect to the reference measure
 is concentrated on a nonbranching family of geodesics. -/
 def EssentiallyNonbranching (M : MetricMeasureSpace X) : Prop :=
   ∀ (μ₀ μ₁ : WassersteinSpace 2 X),

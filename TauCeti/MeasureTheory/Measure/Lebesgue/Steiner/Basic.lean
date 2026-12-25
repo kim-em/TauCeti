@@ -12,31 +12,33 @@ public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
+set_option doc.verso true
+
 /-!
 # Steiner symmetrization of Lebesgue-measurable sets
 
 Steiner symmetrization in a unit direction replaces each parallel line section by the open
-centered interval of the same length. We use extended-radius balls in `ℝ`: a null section
+centered interval of the same length. We use extended-radius balls in $`\mathbb{R}`: a null section
 becomes empty and an infinite-length section becomes the whole line. Thus the construction
 is defined without boundedness or finiteness assumptions.
 
 The symmetral of a Lebesgue-measurable set is Lebesgue-measurable and has the same volume.
 It is independent, up to null sets, of the input representative. Symmetrization is monotone,
-idempotent, and contracts the volume of symmetric differences, equivalently the `L¹`
+idempotent, and contracts the volume of symmetric differences, equivalently the $`L^1`
 distance between indicators. The contraction permits approximation of arbitrary measurable
 sets before iterating symmetrizations.
 
-Membership has a coordinate-free form: `x` lies in the symmetral exactly when `|⟪e, x⟫|` is
-less than half the length of the line section through `x`. From it we obtain the covariance
-laws. Translating the input translates the symmetral by the component of the translation
-orthogonal to `e`, so translations along `e` have no effect. Nonzero dilations commute with
-symmetrization, and a linear isometric equivalence carries the symmetral in direction `e` to
-the symmetral of the image in the image direction. Finally, symmetrization preserves
-convexity: by the one-dimensional Brunn–Minkowski inequality, section lengths of a convex
-set are concave along segments joining points with nonempty sections.
+Membership has a coordinate-free form: $`x` lies in the symmetral exactly when
+$`|\langle e, x\rangle|` is less than half the length of the line section through $`x`. From it we
+obtain the covariance laws. Translating the input translates the symmetral by the component of the
+translation orthogonal to $`e`, so translations along $`e` have no effect. Nonzero dilations commute
+with symmetrization, and a linear isometric equivalence carries the symmetral in direction $`e` to
+the symmetral of the image in the image direction. Finally, symmetrization preserves convexity: by
+the one-dimensional Brunn–Minkowski inequality, section lengths of a convex set are concave along
+segments joining points with nonempty sections.
 
-The normalization uses `Real.volume_eball` and the measure-preserving orthogonal coordinates
-from `TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices`.
+The normalization uses {name}`Real.volume_eball` and the measure-preserving orthogonal coordinates
+from {module}`TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices`.
 -/
 
 public noncomputable section
@@ -49,9 +51,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Steiner symmetrization along the unit direction `e`, centered on its orthogonal hyperplane.
-The section of length `ℓ` is the open centered interval of radius `ℓ / 2`; this includes
-empty intervals for `ℓ = 0` and the whole line for `ℓ = ∞`. -/
+/-- Steiner symmetrization along the unit direction {lean}`e`, centered on its orthogonal
+hyperplane. The section of length $`\mathcal{l}` is the open centered interval of radius
+$`\mathcal{l} / 2`; this includes empty intervals for $`\mathcal{l} = 0` and the whole line for
+$`\mathcal{l} = \infty`. -/
 def steinerSymmetrization (e : E) (he : ‖e‖ = 1) (s : Set E) : Set E :=
   {x | ((orthogonalLineEquiv e he).symm x).2 ∈ Metric.eball (0 : ℝ)
     (volume {t : ℝ | (((orthogonalLineEquiv e he).symm x).1 : E) + t • e ∈ s} / 2)}
@@ -126,8 +129,8 @@ theorem steinerSymmetrization_univ (e : E) (he : ‖e‖ = 1) :
   ext x
   simp [steinerSymmetrization, ENNReal.top_div_of_ne_top (by norm_num : (2 : ℝ≥0∞) ≠ ∞)]
 
-/-- Coordinate-free membership in a Steiner symmetral: the longitudinal coordinate `⟪e, x⟫`
-lies in the centered interval whose length is that of the line section through `x`. -/
+/-- Coordinate-free membership in a Steiner symmetral: the longitudinal coordinate {lean}`⟪e, x⟫`
+lies in the centered interval whose length is that of the line section through {lean}`x`. -/
 theorem mem_steinerSymmetrization_iff (e : E) (he : ‖e‖ = 1) (s : Set E) (x : E) :
     x ∈ steinerSymmetrization e he s ↔
       ⟪e, x⟫ ∈ Metric.eball (0 : ℝ) (volume {t : ℝ | x + t • e ∈ s} / 2) := by
@@ -316,7 +319,7 @@ theorem volume_steinerSymmetrization_sdiff_le (e : E) (he : ‖e‖ = 1) {s u : 
   rw [hsection, hsection, lineSection_steinerSymmetrization, lineSection_steinerSymmetrization]
   exact volume_eball_sdiff_le _ _ _
 
-/-- The volume of the symmetric difference, or `L¹` distance between indicators, does not
+/-- The volume of the symmetric difference, or $`L^1` distance between indicators, does not
 increase under Steiner symmetrization. Infinite-volume inputs are permitted. -/
 theorem volume_steinerSymmetrization_symmDiff_le (e : E) (he : ‖e‖ = 1) {s u : Set E}
     (hs : NullMeasurableSet s volume) (hu : NullMeasurableSet u volume) :
@@ -326,7 +329,7 @@ theorem volume_steinerSymmetrization_symmDiff_le (e : E) (he : ‖e‖ = 1) {s u
   exact add_le_add (volume_steinerSymmetrization_sdiff_le e he hs hu)
     (volume_steinerSymmetrization_sdiff_le e he hu hs)
 
-/-- The `L¹` seminorm distance between real indicators contracts under Steiner symmetrization. -/
+/-- The $`L^1` seminorm distance between real indicators contracts under Steiner symmetrization. -/
 theorem eLpNorm_indicator_steinerSymmetrization_sub_le (e : E) (he : ‖e‖ = 1) {s u : Set E}
     (hs : NullMeasurableSet s volume) (hu : NullMeasurableSet u volume) :
     eLpNorm ((steinerSymmetrization e he s).indicator (fun _ ↦ (1 : ℝ)) -

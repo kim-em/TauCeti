@@ -10,18 +10,20 @@ public import TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic
 public import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.Topology.Algebra.Module.Determinant
 
+set_option doc.verso true
+
 /-!
 # Local spectral change of variables
 
 Every self-adjoint matrix with simple spectrum has an open neighborhood parametrized by
 a real diagonal and transverse unitary angles, the fixed-frame chart
-`TauCeti.spectralMatrix`. In such a chart, an additive Haar measure on the matrices, such as
+{name}`TauCeti.spectralMatrix`. In such a chart, an additive Haar measure on the matrices, such as
 Frobenius volume, has density the product of the Vandermonde factor in the diagonal, with
-exponent `1` for real symmetric matrices and `2` for complex Hermitian matrices, and the angular
+exponent $`1` for real symmetric matrices and $`2` for complex Hermitian matrices, and the angular
 Jacobian.
 
 This is the local change of variables used in Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010), proof of Theorem 2.5.2 and §4.1.
+_An Introduction to Random Matrices_ (2010), proof of Theorem 2.5.2 and §4.1.
 -/
 
 public section

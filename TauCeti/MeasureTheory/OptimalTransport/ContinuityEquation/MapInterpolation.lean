@@ -10,61 +10,67 @@ public import TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.PlanInterpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuity equation along the linear interpolation of a map
 
-Let `μ` be a finite measure on a finite-dimensional real normed space `E` and `T : E → E` a
-measurable map, for instance a transport map from `μ` to its image law `T₊ μ`. Moving each point
-`x` at constant speed along the segment from `x` to `T x` gives the curve of laws
+Let $`\mu` be a finite measure on a finite-dimensional real normed space $`E` and $`T : E \to E` a
+measurable map, for instance a transport map from $`\mu` to its image law $`T_+ \mu`. Moving each
+point $`x` at constant speed along the segment from $`x` to $`T(x)` gives the curve of laws
 
-`μₜ = (Fₜ)₊ μ`, where `Fₜ x = (1 - t) • x + t • T x`,
+$`\mu_t = (F_t)_+ \mu`, where $`F_t x = (1 - t) \cdot x + t \cdot T x`,
 
-from `μ₀ = μ` to `μ₁ = T₊ μ`. When `μ` and `T₊ μ` are probability laws of finite `p`-th moment and
-the graph plan of `T` is an optimal coupling for `W_p`, these laws trace a geodesic segment of
-`P_p (E)` (`TauCeti.WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul`). This file
-describes the curve in Eulerian terms. It is the displacement interpolation of the graph plan of
-`T`, so apart from the description of the barycentric velocity as a conditional expectation, the
-results are the case `π = graphPlan T μ` of those for plans
-(`TauCeti.exists_isContinuityEquation_map_smul_fst_add_smul_snd_of_injOn` and its companions).
+from $`\mu_0 = \mu` to $`\mu_1 = T_+ \mu`. When $`\mu` and $`T_+ \mu` are probability laws of finite
+$`p`-th moment and the graph plan of $`T` is an optimal coupling for $`W_p`, these laws trace a
+geodesic segment of $`P_p (E)`
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Geodesic.Basic")}`TauCeti.WassersteinSpace.exists_isGeodesicSegment_map_smul_add_smul`).
+This file describes the curve in Eulerian terms. It is the displacement interpolation of the graph
+plan of $`T`, so apart from the description of the barycentric velocity as a conditional
+expectation, the results are the case $`\pi = \operatorname{graphPlan}(T, \mu)` of those for plans
+({name}`TauCeti.exists_isContinuityEquation_map_smul_fst_add_smul_snd_of_injOn` and its companions).
 
-If the displacement `T x - x` has finite first moment, then `μₜ` solves the continuity equation on
-`(0, 1)` with the *barycentric velocity* `vₜ y = E_μ [T X - X | Fₜ X = y]`, the average
-displacement of the particles found at `y` at time `t`. Precisely, `v` evaluated at `(t, Fₜ x)` is
-the conditional expectation of `T x - x` given `(t, Fₜ x)`, for the measure `dt ⊗ μ` on
-`(0, 1) × E`. Its `p`-action is at most the `p`-th moment of the displacement,
-`∫₀¹ ∫ ‖vₜ‖ ^ p dμₜ dt ≤ ∫ ‖T x - x‖ ^ p dμ` for every `p ≥ 1`.
+If the displacement $`T(x) - x` has finite first moment, then $`\mu_t` solves the continuity
+equation on $`(0, 1)` with the _barycentric velocity_ $`v_t y = E_{\mu} [T X - X | F_t X = y]`, the
+average displacement of the particles found at $`y` at time $`t`. Precisely, $`v` evaluated at
+$`(t, F_t x)` is the conditional expectation of $`T(x) - x` given $`(t, F_t x)`, for the measure
+$`dt \otimes \mu` on $`(0, 1) \times E`. Its $`p`-action is at most the $`p`-th moment of the
+displacement, $`\int_0^1 \int \|v_t\|^p \, d\mu_t \, dt \le \int \|T(x) - x\|^p \, d\mu` for every
+$`p \ge 1`.
 
-If moreover no two particles meet at the same time and place once a `dt ⊗ μ`-null set of times and
-particles is discarded (for instance if almost every `Fₜ` is injective on a measurable set carrying
-`μ`), then no averaging takes place:
-`vₜ (Fₜ x) = T x - x` for almost every `t ∈ (0, 1)` and `μ`-almost every `x`, and the `p`-action of
-`v` equals the `p`-th moment of the displacement for every exponent `p`.
+If moreover no two particles meet at the same time and place once a $`dt \otimes \mu`-null set of
+times and particles is discarded (for instance if almost every $`F_t` is injective on a measurable
+set carrying $`\mu`), then no averaging takes place: $`v_t(F_t(x)) = T(x) - x` for almost every
+$`t \in (0, 1)` and $`\mu`-almost every $`x`, and the $`p`-action of $`v` equals the $`p`-th moment
+of the displacement for every exponent $`p`.
 
 These curves are the map-induced competitors in the Benamou–Brenier formula: when the graph plan of
-`T` is optimal for the cost `‖x - y‖ ^ p`, the `p`-th moment of the displacement is
-`W_p (μ, T₊ μ) ^ p`, so the action of the barycentric velocity is at most `W_p (μ, T₊ μ) ^ p`.
-If moreover `E` is strictly convex and `1 < p < ∞`, optimality rules out crossings: the optimal plan
-is concentrated on a cyclically monotone set, on which every intermediate interpolating map `Fₜ`
-is injective (`TauCeti.IsCyclicallyMonotone.injOn_smul_add_smul`). The velocity is then the
-displacement itself and the action bound is an equality,
-`∫₀¹ ∫ ‖vₜ‖ ^ p dμₜ dt = W_p (μ, T₊ μ) ^ p`.
+$`T` is optimal for the cost $`\|x - y\|^p`, the $`p`-th moment of the displacement is
+$`W_p (\mu, T_+ \mu)^p`, so the action of the barycentric velocity is at most
+$`W_p (\mu, T_+ \mu)^p`. If moreover $`E` is strictly convex and $`1 < p < \infty`, optimality rules
+out crossings: the optimal plan is concentrated on a cyclically monotone set, on which every
+intermediate interpolating map $`F_t` is injective
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.Cost.NoCrossing")}`TauCeti.IsCyclicallyMonotone.injOn_smul_add_smul`).
+The velocity is then the displacement itself and the action bound is an equality,
+$`\int_0^1 \int \|v_t\|^p \, d\mu_t \, dt = W_p(\mu, T_+ \mu)^p`.
 
 ## Main results
 
-* `TauCeti.exists_isContinuityEquation_map_smul_add_smul`: the linear interpolation of a map with
-  displacement of finite first moment solves the continuity equation with its barycentric velocity,
-  whose `p`-action is at most the `p`-th moment of the displacement.
-* `TauCeti.exists_isContinuityEquation_map_smul_add_smul_of_injOn`: when for every `t` the
-  interpolating map `Fₜ` is injective on the fibre at `t` of a measurable set of full `dt ⊗ μ`
-  measure, the velocity field is the displacement read along the interpolation, and its `p`-action
-  equals the `p`-th moment of the displacement.
-* `TauCeti.exists_isContinuityEquation_map_smul_add_smul_of_ae_injOn`: the special case in which
-  almost every interpolating map is injective on one measurable set carrying `μ`.
-* `TauCeti.exists_isContinuityEquation_map_smul_add_smul_of_isOptimalCoupling`: on a strictly
-  convex space and for `1 < p < ∞`, if the graph plan of `T` is optimal for the cost `d(x, y) ^ p`
-  at finite Wasserstein distance, the velocity field is the displacement read along the
-  interpolation, and its `p`-action is `W_p (μ, T₊ μ) ^ p`.
+* {forward}`TauCeti.exists_isContinuityEquation_map_smul_add_smul`: the linear interpolation of a
+  map with displacement of finite first moment solves the continuity equation with its barycentric
+  velocity, whose $`p`-action is at most the $`p`-th moment of the displacement.
+* {forward}`TauCeti.exists_isContinuityEquation_map_smul_add_smul_of_injOn`: when for every $`t` the
+  interpolating map $`F_t` is injective on the fibre at $`t` of a measurable set of full
+  $`dt \otimes \mu` measure, the velocity field is the displacement read along the interpolation,
+  and its $`p`-action equals the $`p`-th moment of the displacement.
+* {forward}`TauCeti.exists_isContinuityEquation_map_smul_add_smul_of_ae_injOn`: the special case in
+  which almost every interpolating map is injective on one measurable set carrying $`\mu`.
+* {forward}`TauCeti.exists_isContinuityEquation_map_smul_add_smul_of_isOptimalCoupling`: on a
+  strictly convex space and for $`1 < p < \infty`, if the graph plan of $`T` is optimal for the cost
+  $`d(x, y)^p` at finite Wasserstein distance, the velocity field is the displacement read along the
+  interpolation, and its $`p`-action is $`W_p (\mu, T_+ \mu)^p`.
 
 ## References
 
@@ -84,14 +90,15 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [FiniteDimensional ℝ E] [BorelSpace E] {T : E → E}
 
-/-- **The continuity equation along the linear interpolation of a map.** Let `μ` be a finite
-measure on `E` and `T` a measurable map whose displacement `T x - x` has finite first moment. Then
-the laws `μₜ` of `(1 - t) • x + t • T x` under `μ` solve the continuity equation on `(0, 1)` with
-the barycentric velocity `v`: its value at `(t, (1 - t) • x + t • T x)` is the conditional
-expectation of the displacement `T x - x` given the time `t` and the position
-`(1 - t) • x + t • T x`, for the measure `dt ⊗ μ` on `(0, 1) × E`. For every `p ≥ 1` its `p`-action
-is at most the `p`-th moment of the displacement:
-`∫₀¹ ∫ ‖vₜ‖ ^ p dμₜ dt ≤ ∫ ‖T x - x‖ ^ p dμ`. -/
+/-- *The continuity equation along the linear interpolation of a map.* Let {lean}`μ` be a finite
+measure on {lean}`E` and {lean}`T` a measurable map whose displacement $`T(x) - x` has finite first
+moment. Then the laws $`\mu_t` of $`(1 - t) \cdot x + t \cdot T x` under {lean}`μ` solve the
+continuity equation on $`(0, 1)` with the barycentric velocity $`v`: its value at
+$`(t, (1 - t) \cdot x + t \cdot T x)` is the conditional expectation of the displacement $`T(x) - x`
+given the time $`t` and the position $`(1 - t) \cdot x + t \cdot T x`, for the measure
+$`dt \otimes \mu` on $`(0, 1) \times E`. For every $`p \ge 1` its $`p`-action is at most the $`p`-th
+moment of the displacement:
+$`\int_0^1 \int \|v_t\|^p \, d\mu_t \, dt \le \int \|T(x) - x\|^p \, d\mu`. -/
 theorem exists_isContinuityEquation_map_smul_add_smul (μ : Measure E) [IsFiniteMeasure μ]
     (hT : Measurable T) (hint : ∫⁻ x, ‖T x - x‖ₑ ∂μ < ∞) :
     ∃ v : ℝ → E → E,
@@ -114,15 +121,17 @@ theorem exists_isContinuityEquation_map_smul_add_smul (μ : Measure E) [IsFinite
     (by simpa using hint)
   exact ⟨v, hce, hv, fun p hp ↦ (hact p hp).trans_eq (by simp)⟩
 
-/-- **The velocity along an injective linear interpolation.** Let `μ` be a finite measure on `E` and
-`T` a measurable map whose displacement `T x - x` has finite first moment, and let `A` be a
-measurable set of times and particles carrying `dt ⊗ μ` on `(0, 1) × E` such that for every `t`
-the map `x ↦ (1 - t) • x + t • T x` is injective on the particles `x` with `(t, x) ∈ A`. Then the
-laws `μₜ` of `(1 - t) • x + t • T x` under `μ` solve the continuity equation on `(0, 1)` with a
-velocity field `v` equal to the displacement along the interpolation:
-`vₜ ((1 - t) • x + t • T x) = T x - x` for almost every `t ∈ (0, 1)` and `μ`-almost every `x`.
-Consequently, for every exponent `p` the `p`-action of `v` is the `p`-th moment of the
-displacement: `∫₀¹ ∫ ‖vₜ‖ ^ p dμₜ dt = ∫ ‖T x - x‖ ^ p dμ`. -/
+/-- *The velocity along an injective linear interpolation.* Let {lean}`μ` be a finite measure on
+{lean}`E` and {lean}`T` a measurable map whose displacement $`T(x) - x` has finite first moment, and
+let {lean}`A` be a measurable set of times and particles carrying $`dt \otimes \mu` on
+$`(0, 1) \times E` such that for every $`t` the map $`x \mapsto (1 - t) \cdot x + t \cdot T x` is
+injective on the particles $`x` with $`(t, x) \in A`. Then the laws $`\mu_t` of
+$`(1 - t) \cdot x + t \cdot T x` under {lean}`μ` solve the continuity equation on $`(0, 1)` with a
+velocity field $`v` equal to the displacement along the interpolation:
+$`v_t ((1 - t) \cdot x + t \cdot T x) = T x - x` for almost every $`t \in (0, 1)` and
+{lean}`μ`-almost every $`x`. Consequently, for every exponent $`p` the $`p`-action of $`v` is the
+$`p`-th moment of the displacement:
+$`\int_0^1 \int \|v_t\|^p \, d\mu_t \, dt = \int \|T(x) - x\|^p \, d\mu`. -/
 theorem exists_isContinuityEquation_map_smul_add_smul_of_injOn (μ : Measure E) [IsFiniteMeasure μ]
     (hT : Measurable T) (hint : ∫⁻ x, ‖T x - x‖ₑ ∂μ < ∞) {A : Set (ℝ × E)} (hA : MeasurableSet A)
     (hAμ : ∀ᵐ q ∂(volume.restrict (Ioo 0 1)).prod μ, q ∈ A)
@@ -150,11 +159,12 @@ theorem exists_isContinuityEquation_map_smul_add_smul_of_injOn (μ : Measure E) 
     lintegral_graphPlan hT.aemeasurable] at hce hact
   exact ⟨v, hce, hv.mono fun t ht hmem ↦ ae_of_ae_graphPlan hT.aemeasurable (ht hmem), hact⟩
 
-/-- **The velocity along a linear interpolation injective on a fixed set.** The special case of
-`exists_isContinuityEquation_map_smul_add_smul_of_injOn` in which, for almost every
-`t ∈ (0, 1)`, the map `x ↦ (1 - t) • x + t • T x` is injective on one measurable set `S` carrying
-`μ`: then `vₜ ((1 - t) • x + t • T x) = T x - x` for almost every `t ∈ (0, 1)` and `μ`-almost every
-`x`, and for every exponent `p` the `p`-action of `v` is the `p`-th moment of the displacement. -/
+/-- *The velocity along a linear interpolation injective on a fixed set.* The special case of
+{name}`exists_isContinuityEquation_map_smul_add_smul_of_injOn` in which, for almost every
+$`t \in (0, 1)`, the map $`x \mapsto (1 - t) \cdot x + t \cdot T x` is injective on one measurable
+set {lean}`S` carrying {lean}`μ`: then $`v_t ((1 - t) \cdot x + t \cdot T x) = T x - x` for almost
+every $`t \in (0, 1)` and {lean}`μ`-almost every $`x`, and for every exponent $`p` the $`p`-action
+of $`v` is the $`p`-th moment of the displacement. -/
 theorem exists_isContinuityEquation_map_smul_add_smul_of_ae_injOn (μ : Measure E)
     [IsFiniteMeasure μ] (hT : Measurable T) (hint : ∫⁻ x, ‖T x - x‖ₑ ∂μ < ∞) {S : Set E}
     (hS : MeasurableSet S) (hSμ : ∀ᵐ x ∂μ, x ∈ S)
@@ -179,18 +189,20 @@ theorem exists_isContinuityEquation_map_smul_add_smul_of_ae_injOn (μ : Measure 
     lintegral_graphPlan hT.aemeasurable] at hce hact
   exact ⟨v, hce, hv.mono fun t ht hmem ↦ ae_of_ae_graphPlan hT.aemeasurable (ht hmem), hact⟩
 
-/-- **The velocity along an optimal linear interpolation.** Let `E` be strictly convex, let
-`1 < p < ∞`, and let `μ` be a finite measure on `E` and `T` a measurable map whose graph plan is
-an optimal coupling of `μ` and `ν` for the cost `d(x, y) ^ p`, at finite Wasserstein distance
-`W_p (μ, ν)`. Then the laws `μₜ` of `(1 - t) • x + t • T x` under `μ` solve the continuity
-equation on `(0, 1)` with a velocity field `v` equal to the displacement along the interpolation,
-`vₜ ((1 - t) • x + t • T x) = T x - x` for almost every `t ∈ (0, 1)` and `μ`-almost every `x`, and
-the `p`-action of `v` is the `p`-th power of the Wasserstein distance:
-`∫₀¹ ∫ ‖vₜ‖ ^ p dμₜ dt = W_p (μ, ν) ^ p`.
+/-- *The velocity along an optimal linear interpolation.* Let {lean}`E` be strictly convex, let
+$`1 < p < \infty`, and let {lean}`μ` be a finite measure on {lean}`E` and {lean}`T` a measurable map
+whose graph plan is an optimal coupling of {lean}`μ` and {lean}`ν` for the cost $`d(x, y)^p`, at
+finite Wasserstein distance $`W_p (\mu, \nu)`. Then the laws $`\mu_t` of
+$`(1 - t) \cdot x + t \cdot T x` under {lean}`μ` solve the continuity equation on $`(0, 1)` with a
+velocity field $`v` equal to the displacement along the interpolation,
+$`v_t ((1 - t) \cdot x + t \cdot T x) = T x - x` for almost every $`t \in (0, 1)` and
+{lean}`μ`-almost every $`x`, and the {lean}`p`-action of $`v` is the {lean}`p`-th power of the
+Wasserstein distance: $`\int_0^1 \int \|v_t\|^p \, d\mu_t \, dt = W_p(\mu, \nu)^p`.
 
 The optimal plan is concentrated on its support, which is cyclically monotone, and transport
 segments between points of a cyclically monotone set do not cross
-(`TauCeti.IsCyclicallyMonotone.injOn_smul_add_smul`), so no averaging takes place. -/
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.Cost.NoCrossing")}`TauCeti.IsCyclicallyMonotone.injOn_smul_add_smul`),
+so no averaging takes place. -/
 theorem exists_isContinuityEquation_map_smul_add_smul_of_isOptimalCoupling
     [StrictConvexSpace ℝ E] (μ : Measure E) [IsFiniteMeasure μ] {ν : Measure E}
     (hT : Measurable T) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞)

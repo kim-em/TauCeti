@@ -11,62 +11,68 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Sets.Opens
 import TauCeti.Order.Interval.Set.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted measures
 
 A restricted pushforward is a scalar multiple of a measure exactly when the corresponding
-factorization of preimage-event probabilities holds (`TauCeti.map_restrict_eq_smul_iff`). This
-converts restricted distribution identities into independence identities and back without
+factorization of preimage-event probabilities holds ({forward}`TauCeti.map_restrict_eq_smul_iff`).
+This converts restricted distribution identities into independence identities and back without
 requiring the restricting event to be measurable.
 
 Restricting a measure to the whole space, written as the top open set, does not change it
-(`MeasureTheory.Measure.restrict_coe_opens_top`), and neither does its almost-everywhere filter
-(`MeasureTheory.Measure.ae_restrict_coe_opens_top`), so almost-everywhere statements for the
-measure hold for the restriction (`MeasureTheory.Measure.ae_le_ae_restrict_coe_opens_top`).
-Spaces of functions on an open set `Ω` are built on `μ.restrict Ω`, so this identifies their
-whole-space instances with the spaces for `μ`.
+({forward}`MeasureTheory.Measure.restrict_coe_opens_top`), and neither does its almost-everywhere
+filter ({forward}`MeasureTheory.Measure.ae_restrict_coe_opens_top`), so almost-everywhere statements
+for the measure hold for the restriction
+({forward}`MeasureTheory.Measure.ae_le_ae_restrict_coe_opens_top`). Spaces of functions on an open
+set $`\Omega` are built on {forward_lean}`MeasureTheory.Measure.restrict μ Ω`, so this identifies
+their whole-space instances with the spaces for $`\mu`.
 
-On a linearly ordered space with the order topology, a property of almost every point of
-`(a, b)` holds at almost every point close to `a` on the right: the filter `𝓝[>] a ⊓ ae μ` of
-essential right limits refines `ae (μ.restrict (Ioo a b))`
-(`TauCeti.nhdsGT_inf_ae_le_ae_restrict_Ioo`).
+On a linearly ordered space with the order topology, a property of almost every point of $`(a, b)`
+holds at almost every point close to $`a` on the right: the filter $`\mathcal{N}[>] a \sqcap ae \mu`
+of essential right limits refines the almost-everywhere filter of the restriction of $`\mu` to
+$`(a, b)` ({forward}`TauCeti.nhdsGT_inf_ae_le_ae_restrict_Ioo`).
 
 On a finite type, the restriction of a measure to its points of finite mass is a finite measure
-(`MeasureTheory.Measure.isFiniteMeasure_restrict_setOf_measure_singleton_ne_top`).
+({forward}`MeasureTheory.Measure.isFiniteMeasure_restrict_setOf_measure_singleton_ne_top`).
 
-Two functions agree almost everywhere on a null-measurable set `s` exactly when their indicators
-of `s` agree almost everywhere (`MeasureTheory.ae_eq_restrict_iff_indicator_ae_eq₀`, the
-null-measurable form of Mathlib's `MeasureTheory.ae_eq_restrict_iff_indicator_ae_eq`).
+Two functions agree almost everywhere on a null-measurable set $`s` exactly when their indicators of
+$`s` agree almost everywhere ({forward}`MeasureTheory.ae_eq_restrict_iff_indicator_ae_eq₀`, the
+null-measurable form of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Measure.Restrict")}`MeasureTheory.ae_eq_restrict_iff_indicator_ae_eq`).
 
-Splitting a restriction along a second set `E` bounds it by the restriction to `s ∩ E` plus the
-mass of `Eᶜ` under the restriction to `s`, with no measurability assumption
-(`MeasureTheory.Measure.restrict_apply_le_restrict_inter_add_compl`); this is the counting step of
-the comparison between conditioning on `s` and on `s ∩ E`.
+Splitting a restriction along a second set $`E` bounds it by the restriction to $`s \cap E` plus the
+mass of $`E^c` under the restriction to $`s`, with no measurability assumption
+({forward}`MeasureTheory.Measure.restrict_apply_le_restrict_inter_add_compl`); this is the counting
+step of the comparison between conditioning on $`s` and on $`s \cap E`.
 
-Restricting `μ.restrict (s ∩ u)` further to a measurable set `t`, or evaluating it on `t`, folds `t`
-into the first factor as `(s ∩ t) ∩ u` (`MeasureTheory.Measure.restrict_inter_restrict`,
-`MeasureTheory.Measure.restrict_inter_apply`).
+Restricting {forward_lean}`MeasureTheory.Measure.restrict μ (s ∩ u)` further to a measurable set
+$`t`, or evaluating it on $`t`, folds $`t` into the first factor as $`(s \cap t) \cap u`
+({forward}`MeasureTheory.Measure.restrict_inter_restrict`,
+{forward}`MeasureTheory.Measure.restrict_inter_apply`).
 
-Summing the measures of the cells `S ∩ a ⁻¹' {i}` of a set `S` cut out by a measurable label
-`a` into a countable type gives the measure of `S`
-(`MeasureTheory.tsum_measure_inter_preimage_singleton`); for `S = univ`, summing the measures of
-the atoms `a ⁻¹' {i}` gives the total mass
-(`MeasureTheory.tsum_measure_preimage_singleton_eq_measure_univ`), and for the identity label the
-masses of the points of a countable space sum to the total mass
-(`MeasureTheory.Measure.tsum_apply_singleton`).
+Summing the measures of the cells {forward_lean}`S ∩ a ⁻¹' {i}` of a set $`S` cut out by a
+measurable label $`a` into a countable type gives the measure of $`S`
+({forward}`MeasureTheory.tsum_measure_inter_preimage_singleton`); for
+{forward_lean}`(S : Set α) = Set.univ`, summing the measures of the atoms {forward_lean}`a ⁻¹' {i}`
+gives the total mass ({forward}`MeasureTheory.tsum_measure_preimage_singleton_eq_measure_univ`), and
+for the identity label the masses of the points of a countable space sum to the total mass
+({forward}`MeasureTheory.Measure.tsum_apply_singleton`).
 
-Restricting the completion of a measure to any set gives the same value on every set as
-restricting the measure itself (`MeasureTheory.Measure.completion_restrict_apply`); no set needs to
-be null measurable.
+Restricting the completion of a measure to any set gives the same value on every set as restricting
+the measure itself ({forward}`MeasureTheory.Measure.completion_restrict_apply`); no set needs to be
+null measurable.
 
-For a map `f` into a Lindelöf space, a measure is determined by its restrictions to the preimages
-of the sets of an open cover (`MeasureTheory.Measure.ext_of_restrict_preimage`).
+For a map $`f` into a Lindelöf space, a measure is determined by its restrictions to the preimages
+of the sets of an open cover ({forward}`MeasureTheory.Measure.ext_of_restrict_preimage`).
 
-Splitting a closed box `Set.Icc a b` in a product `∀ i, α i` along a total coordinate `k` at
-`t ∈ Set.Icc (a k) (b k)` splits the restricted measure `μ.restrict (Set.Icc a b)` whenever the
+Splitting a closed box $`[a, b]` in a product $`\prod_i \alpha(i)` along a total coordinate $`k` at
+$`t \in [a(k), b(k)]` splits the restricted measure $`\mu|_{[a, b]}` whenever the
 two sub-boxes are almost-everywhere disjoint
-(`MeasureTheory.Measure.restrict_Icc_update_add_restrict_Icc_update`).
+({forward}`MeasureTheory.Measure.restrict_Icc_update_add_restrict_Icc_update`).
 -/
 
 public section
@@ -95,21 +101,23 @@ theorem ae_le_ae_restrict_coe_opens_top {α : Type*} {_ : MeasurableSpace α} [T
     {μ : Measure α} : ae μ ≤ ae (μ.restrict ((⊤ : TopologicalSpace.Opens α) : Set α)) :=
   (ae_restrict_coe_opens_top μ).ge
 
-/-- Restricting `μ.restrict (s ∩ u)` further to a measurable set `t` restricts `μ` to
-`(s ∩ t) ∩ u`. -/
+/-- Restricting {lean}`μ.restrict (s ∩ u)` further to a measurable set {lean}`t` restricts {lean}`μ`
+to $`(s \cap t) \cap u`. -/
 theorem restrict_inter_restrict {α : Type*} {_ : MeasurableSpace α} (μ : Measure α) (s u : Set α)
     {t : Set α} (ht : MeasurableSet t) :
     (μ.restrict (s ∩ u)).restrict t = μ.restrict ((s ∩ t) ∩ u) := by
   rw [restrict_restrict ht, ← inter_assoc, inter_comm t s]
 
-/-- Evaluating `μ.restrict (s ∩ u)` on a measurable set `t` gives `μ ((s ∩ t) ∩ u)`. -/
+/-- Evaluating {lean}`μ.restrict (s ∩ u)` on a measurable set {lean}`t` gives
+{lean}`μ ((s ∩ t) ∩ u)`. -/
 theorem restrict_inter_apply {α : Type*} {_ : MeasurableSpace α} (μ : Measure α) (s u : Set α)
     {t : Set α} (ht : MeasurableSet t) :
     (μ.restrict (s ∩ u)) t = μ ((s ∩ t) ∩ u) := by
   rw [← restrict_apply_univ, restrict_inter_restrict μ s u ht, restrict_apply_univ]
 
-/-- Restricting `μ` to `s` gives an event `A` at most the mass that the restriction to `s ∩ E`
-gives `A`, plus the mass that the restriction to `s` gives `Eᶜ`. No set needs to be measurable. -/
+/-- Restricting {lean}`μ` to {lean}`s` gives an event {lean}`A` at most the mass that the
+restriction to $`s \cap E` gives {lean}`A`, plus the mass that the restriction to {lean}`s` gives
+$`E^c`. No set needs to be measurable. -/
 theorem restrict_apply_le_restrict_inter_add_compl {α : Type*} [MeasurableSpace α]
     (μ : Measure α) (s E A : Set α) :
     μ.restrict s A ≤ μ.restrict (s ∩ E) A + μ.restrict s Eᶜ := calc
@@ -122,8 +130,8 @@ theorem restrict_apply_le_restrict_inter_add_compl {α : Type*} [MeasurableSpace
     rw [restrict_apply_univ, Set.sdiff_eq, Set.inter_comm]
     exact le_restrict_apply _ _
 
-/-- Restricting the completion of `μ` to a set gives the same value on every set as restricting
-`μ` itself. Neither set needs to be measurable. -/
+/-- Restricting the completion of {lean}`μ` to a set gives the same value on every set as
+restricting {lean}`μ` itself. Neither set needs to be measurable. -/
 @[simp]
 theorem completion_restrict_apply {α : Type*} [MeasurableSpace α] (μ : Measure α) (s t : Set α) :
     μ.completion.restrict s t = μ.restrict s t := by
@@ -141,8 +149,8 @@ theorem completion_restrict_apply {α : Type*} [MeasurableSpace α] (μ : Measur
     exact (measure_mono htu).trans_eq <| (restrict_apply₀ (hu'.mono restrict_le_self)).trans
       ((restrict_apply (μ := μ.completion) hu).symm.trans hut)
 
-/-- **Locality of measures.** For a map `f` into a Lindelöf space, two measures that agree on the
-preimage of each set of an open cover are equal. -/
+/-- *Locality of measures.* For a map {lean}`f` into a Lindelöf space, two measures that agree on
+the preimage of each set of an open cover are equal. -/
 theorem ext_of_restrict_preimage {α β ι : Type*} [MeasurableSpace α] [TopologicalSpace β]
     [LindelofSpace β] {μ ν : Measure α} (f : α → β) {U : ι → Set β} (hU : ∀ i, IsOpen (U i))
     (hcover : ⋃ i, U i = univ) (h : ∀ i, μ.restrict (f ⁻¹' U i) = ν.restrict (f ⁻¹' U i)) :
@@ -156,8 +164,9 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- For a measurable map `f`, the law of `f` under `P` restricted to `H` is `c • μ` exactly when
-`P (f⁻¹ C ∩ H) = c · μ C` for every measurable `C`. The event `H` need not be measurable. -/
+/-- For a measurable map {lean}`f`, the law of {lean}`f` under {lean}`P` restricted to {lean}`H` is
+$`c \cdot \mu` exactly when $`P(f^{-1}(C) \cap H) = c \cdot \mu(C)` for every measurable $`C`. The
+event {lean}`H` need not be measurable. -/
 theorem map_restrict_eq_smul_iff
     {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
     {P : Measure Ω} {μ : Measure E} {f : Ω → E} {H : Set Ω} {c : ℝ≥0∞}
@@ -175,8 +184,9 @@ theorem measure_preimage_inter_eq_of_map_restrict_eq_smul
   (map_restrict_eq_smul_iff hf).mp h C hC
 
 open Filter Topology in
-/-- Almost every point close to `a` on the right is almost every point of `(a, b)`: the filter
-`𝓝[>] a ⊓ ae μ` of essential right limits at `a` refines `ae (μ.restrict (Ioo a b))`. -/
+/-- Almost every point close to {lean}`a` on the right is almost every point of $`(a, b)`: the
+filter {lean}`𝓝[>] a ⊓ ae μ` of essential right limits at {lean}`a` refines
+{lean}`ae (μ.restrict (Ioo a b))`. -/
 theorem nhdsGT_inf_ae_le_ae_restrict_Ioo {X : Type*} [TopologicalSpace X] [LinearOrder X]
     [OrderTopology X] [MeasurableSpace X] {μ : Measure X} {a b : X} (hab : a < b) :
     𝓝[>] a ⊓ ae μ ≤ ae (μ.restrict (Ioo a b)) :=
@@ -187,9 +197,10 @@ end TauCeti
 
 namespace MeasureTheory
 
-/-- Functions agree almost everywhere on a null-measurable set `s` if and only if their indicators
-of `s` agree almost everywhere.  This is `MeasureTheory.ae_eq_restrict_iff_indicator_ae_eq` for a
-null-measurable rather than measurable `s`. -/
+/-- Functions agree almost everywhere on a null-measurable set {lean}`s` if and only if their
+indicators of {lean}`s` agree almost everywhere. This is
+{name (scope := "Mathlib.MeasureTheory.Measure.Restrict")}`MeasureTheory.ae_eq_restrict_iff_indicator_ae_eq`
+for a null-measurable rather than measurable {lean}`s`. -/
 theorem ae_eq_restrict_iff_indicator_ae_eq₀ {α β : Type*} [MeasurableSpace α] [Zero β]
     {μ : Measure α} {s : Set α} {f g : α → β} (hs : NullMeasurableSet s μ) :
     f =ᵐ[μ.restrict s] g ↔ s.indicator f =ᵐ[μ] s.indicator g := by
@@ -201,9 +212,10 @@ theorem ae_eq_restrict_iff_indicator_ae_eq₀ {α β : Type*} [MeasurableSpace �
   · intro hxs
     simpa [hxs] using hx
 
-/-- Summing the measures of the cells `S ∩ a ⁻¹' {i}` of a set `S` over a measurable label `a`
-into a countable type gives the measure of `S`. This is
-`MeasureTheory.tsum_measure_preimage_singleton` for the restriction of the measure to `S`. -/
+/-- Summing the measures of the cells {forward_lean}`S ∩ a ⁻¹' {i}` of a set {lean}`S` over a
+measurable label {lean}`a` into a countable type gives the measure of {lean}`S`. This is
+{name}`MeasureTheory.tsum_measure_preimage_singleton` for the restriction of the measure to
+{lean}`S`. -/
 theorem tsum_measure_inter_preimage_singleton {α ι : Type*} [MeasurableSpace α]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] {μ : Measure α} {a : α → ι}
     (ha : Measurable a) (S : Set α) : ∑' i, μ (S ∩ a ⁻¹' {i}) = μ S := by
@@ -212,8 +224,8 @@ theorem tsum_measure_inter_preimage_singleton {α ι : Type*} [MeasurableSpace �
   rw [tsum_univ (f := fun i ↦ μ.restrict S (a ⁻¹' {i}))] at this
   simpa [Measure.restrict_apply (ha (measurableSet_singleton _)), Set.inter_comm] using this
 
-/-- Summing the measures of the atoms `a ⁻¹' {i}` of a measurable label `a` into a countable type
-gives the total mass `μ univ`. -/
+/-- Summing the measures of the atoms {forward_lean}`a ⁻¹' {i}` of a measurable label {lean}`a` into
+a countable type gives the total mass {lean}`μ univ`. -/
 theorem tsum_measure_preimage_singleton_eq_measure_univ {α ι : Type*} [MeasurableSpace α]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] {μ : Measure α} {a : α → ι}
     (ha : Measurable a) : ∑' i, μ (a ⁻¹' {i}) = μ univ := by
@@ -223,8 +235,8 @@ end MeasureTheory
 
 namespace MeasureTheory.Measure
 
-/-- On a countable space with measurable singletons, the masses of the points sum to the total
-mass: the identity-label case of `MeasureTheory.tsum_measure_preimage_singleton_eq_measure_univ`. -/
+/-- On a countable space with measurable singletons, the masses of the points sum to the total mass:
+the identity-label case of {name}`MeasureTheory.tsum_measure_preimage_singleton_eq_measure_univ`. -/
 theorem tsum_apply_singleton {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
     [Countable α] (μ : Measure α) : ∑' x, μ {x} = μ univ := by
   simpa using tsum_measure_preimage_singleton_eq_measure_univ (μ := μ) measurable_id
@@ -238,9 +250,9 @@ theorem isFiniteMeasure_restrict_setOf_measure_singleton_ne_top {α : Type*} [Fi
     (f := fun x ↦ {x}) fun x hx ↦ hx
   rwa [Set.biUnion_of_singleton] at h
 
-/-- Splitting a closed box `Set.Icc a b` in a product `∀ i, α i` along a total coordinate `k` at
-`t ∈ Set.Icc (a k) (b k)` splits the restricted measure `μ.restrict (Set.Icc a b)` whenever the two
-sub-boxes are almost-everywhere disjoint. -/
+/-- Splitting a closed box {lean}`Set.Icc a b` in a product {lean}`∀ i, α i` along a total
+coordinate {lean}`k` at {lean}`t ∈ Set.Icc (a k) (b k)` splits the restricted measure
+{lean}`μ.restrict (Set.Icc a b)` whenever the two sub-boxes are almost-everywhere disjoint. -/
 theorem restrict_Icc_update_add_restrict_Icc_update {ι : Type*} {α : ι → Type*} [DecidableEq ι]
     [∀ i, MeasurableSpace (α i)] [∀ i, Preorder (α i)] (μ : Measure (∀ i, α i))
     {a b : ∀ i, α i} (k : ι) [@Std.Total (α k) (· ≤ ·)]

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.CondDistrib
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disintegrating transport plans
@@ -16,11 +19,13 @@ marginals, or as a source measure followed by a probability kernel whose average
 target. This file connects the coupling API to Mathlib's composition-product and regular
 conditional-kernel APIs.
 
-For a Markov kernel `κ : Kernel X Y`, the composition-product `μ ⊗ₘ κ` couples `μ` to the
-averaged law `κ ∘ₘ μ`. Conversely, when the target space is standard Borel, a finite coupling
-`π` reconstructs as `μ ⊗ₘ π.condKernel`, and its conditional kernel averages to the prescribed
-target. Any other finite kernel reconstructing the same plan agrees with `π.condKernel`
-`μ`-almost everywhere.
+For a Markov kernel $`\kappa`, a {name}`ProbabilityTheory.Kernel` from $`X` to $`Y`, the
+composition-product $`\mu \otimes_{m} \kappa` couples $`\mu` to the averaged law
+$`\kappa \circ_{m} \mu`. Conversely, when the target space is standard Borel, a finite coupling
+$`\pi` reconstructs as $`\mu \otimes_{m}` the conditional kernel
+{name}`MeasureTheory.Measure.condKernel` of $`\pi`, and its conditional kernel averages to the
+prescribed target. Any other finite kernel reconstructing the same plan agrees with the conditional
+kernel {name}`MeasureTheory.Measure.condKernel` of $`\pi` $`\mu`-almost everywhere.
 
 When the plan is concentrated on a set that meets almost every vertical line in at most one
 point, the conditional kernel is almost everywhere a Dirac mass, so the plan is determined by its
@@ -29,30 +34,33 @@ uniqueness of optimal plans.
 
 ## Main statements
 
-* `TauCeti.isCoupling_compProd` constructs a coupling from a source measure and a Markov kernel;
-* `TauCeti.isCoupling_compProd_iff` characterizes when that coupling has a specified target;
-* `TauCeti.IsCoupling.compProd_condKernel` reconstructs a finite coupling from its source
+* {forward}`TauCeti.isCoupling_compProd` constructs a coupling from a source measure and a Markov
+  kernel;
+* {forward}`TauCeti.isCoupling_compProd_iff` characterizes when that coupling has a specified
+  target;
+* {forward}`TauCeti.IsCoupling.compProd_condKernel` reconstructs a finite coupling from its source
   marginal and Mathlib's conditional kernel;
-* `TauCeti.IsCoupling.condKernel_comp` identifies the averaged conditional law with the target
-  marginal;
-* `TauCeti.IsCoupling.ae_eq_condKernel_iff_compProd_eq` gives the coupling-facing uniqueness
-  criterion for conditional kernels;
-* `TauCeti.IsCoupling.compProd_condDistrib` and
-  `TauCeti.IsCoupling.condDistrib_ae_eq_condKernel` give the same reconstruction through the
-  conditional distribution of the two coordinate maps and identify the two Mathlib interfaces;
-* `TauCeti.IsCoupling.ae_exists_condKernel_eq_dirac` and
-  `TauCeti.IsCoupling.eq_of_ae_mem_of_subsingleton` — a coupling concentrated on a set with
+* {forward}`TauCeti.IsCoupling.condKernel_comp` identifies the averaged conditional law with the
+  target marginal;
+* {forward}`TauCeti.IsCoupling.ae_eq_condKernel_iff_compProd_eq` gives the coupling-facing
+  uniqueness criterion for conditional kernels;
+* {forward}`TauCeti.IsCoupling.compProd_condDistrib` and
+  {forward}`TauCeti.IsCoupling.condDistrib_ae_eq_condKernel` give the same reconstruction through
+  the conditional distribution of the two coordinate maps and identify the two Mathlib interfaces;
+* {forward}`TauCeti.IsCoupling.ae_exists_condKernel_eq_dirac` and
+  {forward}`TauCeti.IsCoupling.eq_of_ae_mem_of_subsingleton` — a coupling concentrated on a set with
   almost all sections subsingletons has Dirac conditional laws, and is determined by its source
   marginal and that set;
-* the corresponding declarations in `TauCeti.Coupling` specialize these results to the bundled
+* the corresponding declarations in {name}`TauCeti.Coupling` specialize these results to the bundled
   probability-coupling type.
 
-The construction and uniqueness theorem consume Mathlib's `MeasureTheory.Measure.disintegrate` and
-`ProbabilityTheory.eq_condKernel_of_measure_eq_compProd`; no disintegration is rebuilt here.
+The construction and uniqueness theorem consume Mathlib's {name}`MeasureTheory.Measure.disintegrate`
+and {name}`ProbabilityTheory.eq_condKernel_of_measure_eq_compProd`; no disintegration is rebuilt
+here.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Chapter 5, especially
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Chapter 5, especially
   Theorem 5.3 (disintegration of measures). The presentation here uses Mathlib's regular
   conditional kernels on a standard Borel target.
 -/
@@ -78,8 +86,8 @@ theorem isCoupling_compProd (μ : Measure X) [SFinite μ] (κ : Kernel X Y) [IsM
   fst_eq := Measure.fst_compProd μ κ
   snd_eq := Measure.snd_compProd μ κ
 
-/-- A composition-product has prescribed marginals `μ` and `ν` exactly when averaging its Markov
-kernel against `μ` gives `ν`. -/
+/-- A composition-product has prescribed marginals {lean}`μ` and {lean}`ν` exactly when averaging
+its Markov kernel against {lean}`μ` gives {lean}`ν`. -/
 @[simp]
 theorem isCoupling_compProd_iff (μ : Measure X) [SFinite μ] (κ : Kernel X Y) [IsMarkovKernel κ] :
     IsCoupling (μ ⊗ₘ κ) μ ν ↔ κ ∘ₘ μ = ν := by
@@ -128,7 +136,7 @@ theorem ae_eq_condKernel_iff_compProd_eq (hπ : IsCoupling π μ ν) (κ : Kerne
 
 /-- The conditional distribution of the second coordinate given the first reconstructs a finite
 coupling from its source marginal. This is the coordinate-map form of
-`TauCeti.IsCoupling.compProd_condKernel`. -/
+{name}`TauCeti.IsCoupling.compProd_condKernel`. -/
 theorem compProd_condDistrib (hπ : IsCoupling π μ ν) :
     μ ⊗ₘ condDistrib Prod.snd Prod.fst π = π := by
   rw [← hπ.fst_eq]
@@ -152,10 +160,10 @@ theorem condDistrib_ae_eq_condKernel (hπ : IsCoupling π μ ν) :
     condDistrib Prod.snd Prod.fst π =ᵐ[μ] π.condKernel :=
   (hπ.ae_eq_condKernel_iff_compProd_eq _).2 hπ.compProd_condDistrib
 
-/-- A finite coupling concentrated on a set whose sections `{y | (x, y) ∈ s}` are
-`μ`-almost all subsingletons is deterministic: for `μ`-almost every `x`, its conditional kernel
-at `x` is the Dirac mass at the unique point of the section. No measurability of `s` is
-needed. -/
+/-- A finite coupling concentrated on a set whose sections $`\{y \mid (x, y) \in s\}` are
+{lean}`μ`-almost all subsingletons is deterministic: for {lean}`μ`-almost every $`x`, its
+conditional kernel at $`x` is the Dirac mass at the unique point of the section. No measurability of
+{lean}`s` is needed. -/
 theorem ae_exists_condKernel_eq_dirac (hπ : IsCoupling π μ ν) {s : Set (X × Y)}
     (hs : ∀ᵐ z ∂π, z ∈ s) (hsub : ∀ᵐ x ∂μ, {y | (x, y) ∈ s}.Subsingleton) :
     ∀ᵐ x ∂μ, ∃ y, (x, y) ∈ s ∧ π.condKernel x = Measure.dirac y := by
@@ -175,7 +183,7 @@ theorem ae_exists_condKernel_eq_dirac (hπ : IsCoupling π μ ν) {s : Set (X ×
 
 omit [Nonempty Y] in
 /-- Two finite couplings with the same source marginal, concentrated on a common set whose
-sections are `μ`-almost all subsingletons, are equal. In particular their target marginals
+sections are {lean}`μ`-almost all subsingletons, are equal. In particular their target marginals
 agree. -/
 theorem eq_of_ae_mem_of_subsingleton {π' : Measure (X × Y)} {ν' : Measure Y}
     (hπ : IsCoupling π μ ν) (hπ' : IsCoupling π' μ ν') {s : Set (X × Y)}

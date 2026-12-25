@@ -8,48 +8,53 @@ module
 public import Mathlib.Geometry.Convex.Set
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 public import TauCeti.MeasureTheory.Measure.RadonProbability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex combinations and barycenters of Radon probabilities
 
-On a compact Hausdorff space `X`, Radon probabilities are the normalized positive functionals on
-`C(X, ℝ)` (`TauCeti.RadonProbability.equivFunctional`), so averages of Radon probabilities are
-defined through averages of their functionals.
+On a compact Hausdorff space $`X`, Radon probabilities are the normalized positive functionals on
+$`C(X, \mathbb{R})` ({name}`TauCeti.RadonProbability.equivFunctional`), so averages of Radon
+probabilities are defined through averages of their functionals.
 
-Radon probabilities form a convex space in the sense of Mathlib's `Convexity.ConvexSpace`
-(`TauCeti.RadonProbability.instConvexSpace`): the convex combination with finitely supported
-weights `w` integrates each continuous `h` to `∑ μ, w μ * ∫ h dμ`, and its measure is the
-corresponding combination of measures. For a probability measure `P` on `RadonProbability X`, the
-barycenter `TauCeti.RadonProbability.barycenter P` integrates each continuous `h` to
-`∫ (∫ h dμ) dP(μ)`; the inner integral is a continuous function of `μ`
-(`TauCeti.RadonProbability.continuous_integral`), hence bounded and integrable. The barycenter of
-the Dirac mass at `μ` is `μ`.
+Radon probabilities form a convex space in the sense of Mathlib's {name}`Convexity.ConvexSpace`
+({forward}`TauCeti.RadonProbability.instConvexSpace`): the convex combination with finitely
+supported weights $`w` integrates each continuous $`h` to $`\sum_{\mu} w(\mu) \int h \, d\mu`, and
+its measure is the corresponding combination of measures. For a probability measure $`P` on
+{name}`TauCeti.RadonProbability` of $`X`, the barycenter
+{forward}`TauCeti.RadonProbability.barycenter` of $`P` integrates each continuous $`h` to
+$`\int \left(\int h \, d\mu\right) dP(\mu)`; the inner integral is a continuous function of $`\mu`
+({forward}`TauCeti.RadonProbability.continuous_integral`), hence bounded and integrable. The
+barycenter of the Dirac mass at $`\mu` is $`\mu`.
 
 Pushforward along a continuous map is affine and commutes with barycenters, so the Radon
-probabilities invariant under a continuous map, or under every map `m • ·` of an action, form a
-convex set (`Convexity.IsConvexSet`); they are also closed under barycenters of probability
-measures concentrated on them. With `TauCeti.RadonProbability.isCompact_setOf_forall_map_smul_eq`
-they form a compact convex set.
+probabilities invariant under a continuous map, or under every map $`m \cdot \cdot` of an action,
+form a convex set ({name}`Convexity.IsConvexSet`); they are also closed under barycenters of
+probability measures concentrated on them. With
+{name}`TauCeti.RadonProbability.isCompact_setOf_forall_map_smul_eq` they form a compact convex set.
 
 ## Main definitions
 
-* `TauCeti.RadonProbability.instConvexSpace`: the convex space of Radon probabilities.
-* `TauCeti.RadonProbability.barycenter`: the barycenter of a probability measure on
-  `RadonProbability X`.
+* {forward}`TauCeti.RadonProbability.instConvexSpace`: the convex space of Radon probabilities.
+* {forward}`TauCeti.RadonProbability.barycenter`: the barycenter of a probability measure on
+  {name}`TauCeti.RadonProbability` of $`X`.
 
 ## Main results
 
-* `TauCeti.RadonProbability.integral_sConvexComb`,
-  `TauCeti.RadonProbability.integral_convexCombPair`,
-  `TauCeti.RadonProbability.integral_barycenter`: integrals against convex combinations and
+* {forward}`TauCeti.RadonProbability.integral_sConvexComb`,
+  {forward}`TauCeti.RadonProbability.integral_convexCombPair`,
+  {forward}`TauCeti.RadonProbability.integral_barycenter`: integrals against convex combinations and
   barycenters.
-* `TauCeti.RadonProbability.toMeasure_sConvexComb`,
-  `TauCeti.RadonProbability.toMeasure_convexCombPair`: the underlying measures.
-* `TauCeti.RadonProbability.isAffineMap_map`, `TauCeti.RadonProbability.map_barycenter`:
-  pushforward commutes with convex combinations and barycenters.
-* `TauCeti.RadonProbability.barycenter_dirac`.
-* `TauCeti.RadonProbability.isConvexSet_setOf_forall_map_smul_eq`,
-  `TauCeti.RadonProbability.barycenter_mem_setOf_forall_map_smul_eq`: invariant Radon
+* {forward}`TauCeti.RadonProbability.toMeasure_sConvexComb`,
+  {forward}`TauCeti.RadonProbability.toMeasure_convexCombPair`: the underlying measures.
+* {forward}`TauCeti.RadonProbability.isAffineMap_map`,
+  {forward}`TauCeti.RadonProbability.map_barycenter`: pushforward commutes with convex combinations
+  and barycenters.
+* {forward}`TauCeti.RadonProbability.barycenter_dirac`.
+* {forward}`TauCeti.RadonProbability.isConvexSet_setOf_forall_map_smul_eq`,
+  {forward}`TauCeti.RadonProbability.barycenter_mem_setOf_forall_map_smul_eq`: invariant Radon
   probabilities of an action form a convex set closed under barycenters.
 -/
 
@@ -75,9 +80,10 @@ theorem continuous_integral (h : C(X, ℝ)) :
 
 /-! ### Convex combinations -/
 
-/-- The Radon probabilities on a compact Hausdorff space form a convex space: the convex
-combination with weights `w` is the Radon probability of the functional `h ↦ ∑ μ, w μ * ∫ h dμ`
-(`TauCeti.RadonProbability.integral_sConvexComb`). -/
+/-- The Radon probabilities on a compact Hausdorff space form a convex space: the convex combination
+with weights $`w` is the Radon probability of the functional
+$`h \mapsto \sum_{\mu} w(\mu) \int h \, d\mu`
+({forward}`TauCeti.RadonProbability.integral_sConvexComb`). -/
 instance instConvexSpace : ConvexSpace ℝ (RadonProbability X) :=
   .mk (fun w ↦ ofFunctional (w.weights.sum fun μ r ↦ r • μ.integralLinearMap)
       (by simp [LinearMap.finsupp_sum_apply])
@@ -147,8 +153,8 @@ theorem toMeasure_convexCombPair {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst 
     ENNReal.toReal_ofReal ht]
   rfl
 
-/-- The underlying probability measure of a binary convex combination of Radon probabilities is
-the convex combination `MeasureTheory.ProbabilityMeasure.convexComb` of the underlying probability
+/-- The underlying probability measure of a binary convex combination of Radon probabilities is the
+convex combination {name}`MeasureTheory.ProbabilityMeasure.convexComb` of the underlying probability
 measures. -/
 theorem toProbabilityMeasure_convexCombPair {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
     (hst : s + t = 1) (μ ν : RadonProbability X) :
@@ -169,7 +175,7 @@ theorem isAffineMap_map (f : C(X, Y)) : IsAffineMap ℝ (map f) where
       Finsupp.sum_mapDomain_index (fun _ ↦ zero_mul _) fun _ _ _ ↦ add_mul _ _ _]
     exact Finsupp.sum_congr fun μ _ ↦ by rw [integral_map]; rfl
 
-/-- **Convexity of invariant probabilities.** The Radon probabilities invariant under a
+/-- *Convexity of invariant probabilities.* The Radon probabilities invariant under a
 continuous map form a convex set. -/
 theorem isConvexSet_setOf_map_eq (f : C(X, X)) :
     IsConvexSet ℝ {μ : RadonProbability X | map f μ = μ} := .of_sConvexComb_mem fun w hw ↦ by
@@ -179,8 +185,8 @@ theorem isConvexSet_setOf_map_eq (f : C(X, X)) :
       fun μ hμ ↦ hw hμ, Finsupp.mapDomain_id]
   rw [mem_ofPred_eq, (isAffineMap_map f).map_sConvexComb, hfw]
 
-/-- **Convexity of invariant probabilities of an action.** The Radon probabilities invariant under
-every map `m • ·` of an action by continuous maps form a convex set. -/
+/-- *Convexity of invariant probabilities of an action.* The Radon probabilities invariant under
+every map $`m \cdot \cdot` of an action by continuous maps form a convex set. -/
 theorem isConvexSet_setOf_forall_map_smul_eq (M : Type*) [SMul M X] [ContinuousConstSMul M X] :
     IsConvexSet ℝ {μ : RadonProbability X |
       ∀ m : M, map ⟨(m • ·), continuous_const_smul m⟩ μ = μ} := by
@@ -192,13 +198,13 @@ theorem isConvexSet_setOf_forall_map_smul_eq (M : Type*) [SMul M X] [ContinuousC
 variable [MeasurableSpace (RadonProbability X)] [OpensMeasurableSpace (RadonProbability X)]
 
 /-- The integral of a fixed continuous function is integrable in the Radon probability, for any
-finite measure on `RadonProbability X`. -/
+finite measure on {lean}`RadonProbability X`. -/
 theorem integrable_integral (P : Measure (RadonProbability X)) [IsFiniteMeasure P]
     (h : C(X, ℝ)) : Integrable (fun μ : RadonProbability X ↦ ∫ x, h x ∂μ.toMeasure) P :=
   (BoundedContinuousFunction.mkOfCompact ⟨_, continuous_integral h⟩).integrable P
 
-/-- The averaged integral functional `h ↦ ∫ (∫ h dμ) dP(μ)` of a finite measure `P` on
-`RadonProbability X`. -/
+/-- The averaged integral functional $`h \mapsto \int \left(\int h \, d\mu\right) dP(\mu)` of a
+finite measure {lean}`P` on {lean}`RadonProbability X`. -/
 private def barycenterFunctional (P : Measure (RadonProbability X)) [IsFiniteMeasure P] :
     C(X, ℝ) →ₗ[ℝ] ℝ where
   toFun h := ∫ μ, ∫ x, h x ∂μ.toMeasure ∂P
@@ -211,8 +217,8 @@ private def barycenterFunctional (P : Measure (RadonProbability X)) [IsFiniteMea
       RingHom.id_apply]
     exact integral_const_mul c _
 
-/-- The barycenter of a probability measure `P` on `RadonProbability X`: the Radon probability
-integrating each continuous `h` to `∫ (∫ h dμ) dP(μ)`. -/
+/-- The barycenter of a probability measure {lean}`P` on {lean}`RadonProbability X`: the Radon
+probability integrating each continuous $`h` to $`\int \left(\int h \, d\mu\right) dP(\mu)`. -/
 def barycenter (P : Measure (RadonProbability X)) [IsProbabilityMeasure P] :
     RadonProbability X :=
   ofFunctional (barycenterFunctional P)
@@ -226,14 +232,14 @@ theorem integral_barycenter (P : Measure (RadonProbability X)) [IsProbabilityMea
     ∫ x, h x ∂(barycenter P).toMeasure = ∫ μ, ∫ x, h x ∂μ.toMeasure ∂P := by
   simp [barycenter, barycenterFunctional]
 
-/-- The barycenter of the Dirac mass at `μ` is `μ`. -/
+/-- The barycenter of the Dirac mass at {lean}`μ` is {lean}`μ`. -/
 @[simp]
 theorem barycenter_dirac (μ : RadonProbability X) : barycenter (Measure.dirac μ) = μ :=
   ext_of_integral_eq_on_continuousMap fun h ↦ by
     rw [integral_barycenter, integral_dirac' _ _ (continuous_integral h).stronglyMeasurable]
 
 /-- Pushforward along a continuous map commutes with barycenters: the pushforward of the barycenter
-of `P` is the barycenter of the pushforward of `P` along `map f`. -/
+of {lean}`P` is the barycenter of the pushforward of {lean}`P` along {lean}`map f`. -/
 theorem map_barycenter [MeasurableSpace (RadonProbability Y)] [BorelSpace (RadonProbability Y)]
     (f : C(X, Y)) (P : Measure (RadonProbability X)) [IsProbabilityMeasure P] :
     map f (barycenter P) = barycenter (P.map (map f)) :=
@@ -243,8 +249,8 @@ theorem map_barycenter [MeasurableSpace (RadonProbability Y)] [BorelSpace (Radon
       (continuous_integral h).aestronglyMeasurable]
     exact integral_congr_ae (ae_of_all _ fun μ ↦ (integral_map f μ h).symm)
 
-/-- **Barycenters of invariant probabilities.** If `P`-almost every Radon probability is
-invariant under the continuous map `f`, so is the barycenter of `P`. -/
+/-- *Barycenters of invariant probabilities.* If {lean}`P`-almost every Radon probability is
+invariant under the continuous map {lean}`f`, so is the barycenter of {lean}`P`. -/
 theorem map_barycenter_eq (f : C(X, X)) (P : Measure (RadonProbability X))
     [IsProbabilityMeasure P] (hP : ∀ᵐ μ ∂P, map f μ = μ) :
     map f (barycenter P) = barycenter P :=
@@ -253,8 +259,8 @@ theorem map_barycenter_eq (f : C(X, X)) (P : Measure (RadonProbability X))
     rw [integral_barycenter]
     exact integral_congr_ae (hP.mono fun μ hμ ↦ (integral_map f μ h).symm.trans (by rw [hμ]))
 
-/-- **Barycenters of invariant probabilities of an action.** If `P` is concentrated on the Radon
-probabilities invariant under every map `m • ·` of an action by continuous maps, so is its
+/-- *Barycenters of invariant probabilities of an action.* If {lean}`P` is concentrated on the Radon
+probabilities invariant under every map $`m \cdot \cdot` of an action by continuous maps, so is its
 barycenter. -/
 theorem barycenter_mem_setOf_forall_map_smul_eq (M : Type*) [SMul M X]
     [ContinuousConstSMul M X] (P : Measure (RadonProbability X)) [IsProbabilityMeasure P]

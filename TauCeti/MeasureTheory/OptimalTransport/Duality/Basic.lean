@@ -8,21 +8,23 @@ module
 public import TauCeti.Data.EReal.Operations
 public import TauCeti.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kantorovich dual feasibility and weak duality
 
-For an extended-real cost `c : X × Y → EReal`, a pair of real potentials `φ` and `ψ` is
-dual feasible when
+For an extended-real cost $`c : X \times Y \to \operatorname{EReal}`, a pair of real potentials
+$`\varphi` and $`\psi` is dual feasible when
 
-`φ x + ψ y ≤ c (x, y)`.
+$`\varphi x + \psi y \le c (x, y)`.
 
-The comparison is made in `EReal`, so signed costs, negative potential values, and the value `∞`
-of a forbidden pair are all represented honestly. The dual value is the sum of the two marginal
-integrals.
-The weak-duality theorems and integral manipulations that need it require both potentials to be
-integrable. Integrability is not part of pointwise feasibility, since later `c`-transform arguments
-study feasibility before choosing marginals.
+The comparison is made in {name}`EReal`, so signed costs, negative potential values, and the value
+$`\infty` of a forbidden pair are all represented honestly. The dual value is the sum of the two
+marginal integrals. The weak-duality theorems and integral manipulations that need it require both
+potentials to be integrable. Integrability is not part of pointwise feasibility, since later
+$`c`-transform arguments study feasibility before choosing marginals.
 
 For nonnegative costs, weak duality says that the value of every integrable feasible pair is at
 most the cost of every coupling, and hence at most the primal transport cost. Neither the cost
@@ -30,31 +32,33 @@ nor its integral needs to be finite or measurable.
 
 ## Main definitions
 
-* `TauCeti.DualFeasible c φ ψ` — the pointwise dual constraint;
-* `TauCeti.kantorovichDualValue μ ν φ ψ` — the sum of the two marginal integrals.
+* {forward_lean}`TauCeti.DualFeasible c φ ψ` — the pointwise dual constraint;
+* {forward_lean}`TauCeti.kantorovichDualValue μ ν φ ψ` — the sum of the two marginal integrals.
 
 ## Main statements
 
-* `TauCeti.dualFeasible_ofReal_iff` — for a nonnegative real cost, feasibility for the
+* {forward}`TauCeti.dualFeasible_ofReal_iff` — for a nonnegative real cost, feasibility for the
   associated extended cost is the plain real pointwise inequality;
-* `TauCeti.kantorovichDualValue_eq_integral` — against any coupling the dual value is the
+* {forward}`TauCeti.kantorovichDualValue_eq_integral` — against any coupling the dual value is the
   integral of the split sum of the two potentials;
-* `TauCeti.DualFeasible.kantorovichDualValue_le_lintegral` — weak duality against one coupling;
-* `TauCeti.DualFeasible.kantorovichDualValue_le_transportCost` — weak duality against the primal
-  infimum;
-* `TauCeti.DualFeasible.add_const_sub_const` and
-  `TauCeti.kantorovichDualValue_add_const_sub_const` — feasibility and value are unchanged by
-  the usual opposite additive shifts when the marginals have equal finite mass;
-* `TauCeti.kantorovichDualValue_div` — dividing both potentials by `a` divides the value by `a`;
-* `TauCeti.kantorovichDualValue_add_const_left` and
-  `TauCeti.kantorovichDualValue_add_const_right` — shifting one potential by a constant `L` shifts
-  the value by `L` times the mass of the corresponding finite marginal.
+* {forward}`TauCeti.DualFeasible.kantorovichDualValue_le_lintegral` — weak duality against one
+  coupling;
+* {forward}`TauCeti.DualFeasible.kantorovichDualValue_le_transportCost` — weak duality against the
+  primal infimum;
+* {forward}`TauCeti.DualFeasible.add_const_sub_const` and
+  {forward}`TauCeti.kantorovichDualValue_add_const_sub_const` — feasibility and value are unchanged
+  by the usual opposite additive shifts when the marginals have equal finite mass;
+* {forward}`TauCeti.kantorovichDualValue_div` — dividing both potentials by $`a` divides the value
+  by $`a`;
+* {forward}`TauCeti.kantorovichDualValue_add_const_left` and
+  {forward}`TauCeti.kantorovichDualValue_add_const_right` — shifting one potential by a constant
+  $`L` shifts the value by $`L` times the mass of the corresponding finite marginal.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §1.1.1, for the Kantorovich dual constraint and weak duality.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Chapter 5.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Chapter 5.
 -/
 
 public section
@@ -71,9 +75,9 @@ universe u v
 variable {X : Type u} {Y : Type v} {c : X × Y → ℝ≥0∞}
   {φ : X → ℝ} {ψ : Y → ℝ}
 
-/-- A pair of real-valued potentials is dual feasible for `c` when their split sum is bounded by
-the cost. The inequality is in `EReal`, retaining signed costs, negative potential values, and
-infinite costs. -/
+/-- A pair of real-valued potentials is dual feasible for {lean}`c` when their split sum is bounded
+by the cost. The inequality is in {name}`EReal`, retaining signed costs, negative potential values,
+and infinite costs. -/
 def DualFeasible (c : X × Y → EReal) (φ : X → ℝ) (ψ : Y → ℝ) : Prop :=
   ∀ x y, (φ x : EReal) + (ψ y : EReal) ≤ c (x, y)
 
@@ -83,8 +87,8 @@ theorem dualFeasible_iff {c : X × Y → EReal} : DualFeasible c φ ψ ↔
     ∀ x y, (φ x : EReal) + (ψ y : EReal) ≤ c (x, y) :=
   Iff.rfl
 
-/-- Dual feasibility in the equivalent extended-nonnegative form used by `lintegral`. Taking
-`ENNReal.ofReal` loses no information because the cost is nonnegative. -/
+/-- Dual feasibility in the equivalent extended-nonnegative form used by {name}`lintegral`. Taking
+{name}`ENNReal.ofReal` loses no information because the cost is nonnegative. -/
 theorem dualFeasible_iff_ofReal_add_le : DualFeasible (fun z ↦ (c z : EReal)) φ ψ ↔
     ∀ x y, ENNReal.ofReal (φ x + ψ y) ≤ c (x, y) := by
   simp only [DualFeasible, ← EReal.real_coe_toENNReal, EReal.toENNReal_le_iff, EReal.coe_add]
@@ -96,7 +100,7 @@ theorem DualFeasible.ofReal_add_le (h : DualFeasible (fun z ↦ (c z : EReal)) �
 
 /-- Dual feasibility for the extended cost attached to a nonnegative real cost is the plain
 real pointwise inequality. This is the bridge from a real linear-programming dual constraint to
-the canonical `TauCeti.DualFeasible` predicate. -/
+the canonical {name}`TauCeti.DualFeasible` predicate. -/
 theorem dualFeasible_ofReal_iff {c : X × Y → ℝ} (hc : ∀ z, 0 ≤ c z) (φ : X → ℝ) (ψ : Y → ℝ) :
     DualFeasible (fun z ↦ (ENNReal.ofReal (c z) : EReal)) φ ψ ↔ ∀ x y, φ x + ψ y ≤ c (x, y) := by
   rw [dualFeasible_iff_ofReal_add_le]
@@ -179,14 +183,14 @@ theorem kantorovichDualValue_add_const_sub_const [IsFiniteMeasure μ]
   rw [hmassReal]
   ring
 
-/-- Dividing both potentials by `a` divides the dual value by `a`. -/
+/-- Dividing both potentials by {lean}`a` divides the dual value by {lean}`a`. -/
 theorem kantorovichDualValue_div (a : ℝ) :
     kantorovichDualValue μ ν (fun x ↦ φ x / a) (fun y ↦ ψ y / a) =
       kantorovichDualValue μ ν φ ψ / a := by
   simp only [kantorovichDualValue_def, integral_div, add_div]
 
-/-- Adding a constant `L` to an integrable first potential adds `μ.real univ * L` to the dual
-value, when the first marginal is finite. -/
+/-- Adding a constant {lean}`L` to an integrable first potential adds {lean}`μ.real Set.univ * L` to
+the dual value, when the first marginal is finite. -/
 theorem kantorovichDualValue_add_const_left [IsFiniteMeasure μ] (hφ : Integrable φ μ) (L : ℝ) :
     kantorovichDualValue μ ν (fun x ↦ φ x + L) ψ =
       kantorovichDualValue μ ν φ ψ + μ.real Set.univ * L := by
@@ -194,8 +198,8 @@ theorem kantorovichDualValue_add_const_left [IsFiniteMeasure μ] (hφ : Integrab
     integral_const, smul_eq_mul]
   ring
 
-/-- Adding a constant `L` to an integrable second potential adds `ν.real univ * L` to the dual
-value, when the second marginal is finite. -/
+/-- Adding a constant {lean}`L` to an integrable second potential adds {lean}`ν.real Set.univ * L`
+to the dual value, when the second marginal is finite. -/
 theorem kantorovichDualValue_add_const_right [IsFiniteMeasure ν] (hψ : Integrable ψ ν) (L : ℝ) :
     kantorovichDualValue μ ν φ (fun y ↦ ψ y + L) =
       kantorovichDualValue μ ν φ ψ + ν.real Set.univ * L := by
@@ -204,8 +208,9 @@ theorem kantorovichDualValue_add_const_right [IsFiniteMeasure ν] (hψ : Integra
   ring
 
 /-- Against any coupling of the two marginals, the dual value is the integral of the split sum
-`(x, y) ↦ φ x + ψ y` of the two potentials. This identity is what turns the dual value into a
-statement about a single plan; it underlies both weak duality and complementary slackness. -/
+$`(x, y) \mapsto \varphi x + \psi y` of the two potentials. This identity is what turns the dual
+value into a statement about a single plan; it underlies both weak duality and complementary
+slackness. -/
 theorem kantorovichDualValue_eq_integral (hπ : IsCoupling π μ ν) (hφ : Integrable φ μ)
     (hψ : Integrable ψ ν) :
     kantorovichDualValue μ ν φ ψ = ∫ z, (φ z.1 + ψ z.2) ∂π := by
@@ -216,7 +221,7 @@ theorem kantorovichDualValue_eq_integral (hπ : IsCoupling π μ ν) (hφ : Inte
 
 section WeakDuality
 
-/-- **Weak duality against a fixed coupling, in extended-nonnegative form.** The positive part of
+/-- *Weak duality against a fixed coupling, in extended-nonnegative form.* The positive part of
 the dual value is bounded by the cost of every coupling. -/
 theorem DualFeasible.ofReal_kantorovichDualValue_le_lintegral
     (h : DualFeasible (fun z ↦ (c z : EReal)) φ ψ)
@@ -228,8 +233,8 @@ theorem DualFeasible.ofReal_kantorovichDualValue_le_lintegral
       (μ := π) (f := fun z : X × Y ↦ φ z.1 + ψ z.2)).trans <|
       lintegral_mono fun z ↦ h.ofReal_add_le z.1 z.2
 
-/-- **Weak duality against a fixed coupling.** The real dual value is at most the possibly
-infinite coupling cost, with both sides compared in `EReal`. -/
+/-- *Weak duality against a fixed coupling.* The real dual value is at most the possibly
+infinite coupling cost, with both sides compared in {name}`EReal`. -/
 theorem DualFeasible.kantorovichDualValue_le_lintegral
     (h : DualFeasible (fun z ↦ (c z : EReal)) φ ψ)
     (hφ : Integrable φ μ) (hψ : Integrable ψ ν) (hπ : IsCoupling π μ ν) :
@@ -238,7 +243,7 @@ theorem DualFeasible.kantorovichDualValue_le_lintegral
   simpa only [EReal.real_coe_toENNReal] using
     h.ofReal_kantorovichDualValue_le_lintegral hφ hψ hπ
 
-/-- **Kantorovich weak duality, in extended-nonnegative form.** The positive part of every
+/-- *Kantorovich weak duality, in extended-nonnegative form.* The positive part of every
 integrable feasible dual value is at most the primal transport cost. -/
 theorem DualFeasible.ofReal_kantorovichDualValue_le_transportCost
     (h : DualFeasible (fun z ↦ (c z : EReal)) φ ψ)
@@ -246,7 +251,7 @@ theorem DualFeasible.ofReal_kantorovichDualValue_le_transportCost
   ENNReal.ofReal (kantorovichDualValue μ ν φ ψ) ≤ transportCost c μ ν :=
   le_transportCost fun _π hπ ↦ h.ofReal_kantorovichDualValue_le_lintegral hφ hψ hπ
 
-/-- **Kantorovich weak duality in finite real form.** If the primal value is finite, every
+/-- *Kantorovich weak duality in finite real form.* If the primal value is finite, every
 integrable feasible dual value is at most its real representative. -/
 theorem DualFeasible.kantorovichDualValue_le_toReal_transportCost
     (h : DualFeasible (fun z ↦ (c z : EReal)) φ ψ)
@@ -255,8 +260,8 @@ theorem DualFeasible.kantorovichDualValue_le_toReal_transportCost
   (ENNReal.ofReal_le_iff_le_toReal hne).1
     (h.ofReal_kantorovichDualValue_le_transportCost hφ hψ)
 
-/-- **Kantorovich weak duality.** Every integrable feasible dual value is at most the primal
-transport cost. The comparison in `EReal` remains meaningful when the primal value is `∞`. -/
+/-- *Kantorovich weak duality.* Every integrable feasible dual value is at most the primal transport
+cost. The comparison in {name}`EReal` remains meaningful when the primal value is $`\infty`. -/
 theorem DualFeasible.kantorovichDualValue_le_transportCost
     (h : DualFeasible (fun z ↦ (c z : EReal)) φ ψ)
     (hφ : Integrable φ μ) (hψ : Integrable ψ ν) :

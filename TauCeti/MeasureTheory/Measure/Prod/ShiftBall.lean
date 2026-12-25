@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Prod
 
+set_option doc.verso true
+
 /-!
 # Product measure of a family of translated balls
 

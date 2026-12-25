@@ -9,56 +9,61 @@ public import TauCeti.MeasureTheory.Function.CurveAction.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely continuous curves of laws of random curves
 
-Let `η` be a law on the path space `C([a, b], X)` of a separable metric space, concentrated on
-absolutely continuous paths, and let `η_t` be its law at time `t`, the pushforward of `η` along
-the evaluation `γ ↦ γ t`. For an exponent `1 ≤ p < ∞`, this file shows that the curve `t ↦ η_t`
-moves in the `p`-Wasserstein distance no faster than the `Lᵖ(η)` average of the speeds of the
-paths:
+Let $`\eta` be a law on the path space $`C([a, b], X)` of a separable metric space, concentrated on
+absolutely continuous paths, and let $`\eta_t` be its law at time $`t`, the pushforward of $`\eta`
+along the evaluation $`\gamma \mapsto \gamma t`. For an exponent $`1 \le p < \infty`, this file
+shows that the curve $`t \mapsto \eta_t` moves in the $`p`-Wasserstein distance no faster than the
+$`L^p(\eta)` average of the speeds of the paths:
 
-`W_p(η_s, η_u) ≤ ∫_s^u ‖|γ'|(r)‖_{Lᵖ(η)} dr`.
+$`W_p(\eta_s, \eta_u) \le \int_s^u \||\gamma'|(r)\|_{L^p(\eta)} dr`.
 
-Indeed `γ ↦ (γ s, γ u)` pushes `η` to a coupling of `η_s` and `η_u`, each path covers the distance
-`d(γ s, γ u) ≤ ∫_s^u |γ'|(r) dr`, and Minkowski's integral inequality
-(`TauCeti.lintegral_Lp_lintegral_le`) moves the `Lᵖ(η)` seminorm inside the time integral.
+Indeed $`\gamma \mapsto (\gamma s, \gamma u)` pushes $`\eta` to a coupling of $`\eta_s` and
+$`\eta_u`, each path covers the distance $`d(\gamma s, \gamma u) \le \int_s^u |\gamma'|(r) dr`, and
+Minkowski's integral inequality ({name}`TauCeti.lintegral_Lp_lintegral_le`) moves the $`L^p(\eta)`
+seminorm inside the time integral.
 
-When moreover the expected `p`-action `∫ A_p(γ) dη` is finite, the averaged speed
-`r ↦ ‖|γ'|(r)‖_{Lᵖ(η)}` is integrable, so a curve `μ` in the finite-moment Wasserstein space
-`P_p(X)` with `μ t = η_t` is absolutely continuous, and since its metric derivative is the smallest
-integrable density bounding its distances,
+When moreover the expected $`p`-action $`\int A_p(\gamma)\, d\eta` is finite, the averaged speed
+$`r \mapsto \||\gamma'|(r)\|_{L^p(\eta)}` is integrable, so a curve $`\mu` in the finite-moment
+Wasserstein space $`P_p(X)` with $`\mu t = \eta_t` is absolutely continuous, and since its metric
+derivative is the smallest integrable density bounding its distances,
 
-`|μ'|(t) ^ p ≤ ∫ |γ'|(t) ^ p dη(γ)` for almost every `t`, hence `A_p(μ) ≤ ∫ A_p(γ) dη(γ)`.
+$`|\mu'|(t)^p \le \int |\gamma'|(t)^p \, d\eta(\gamma)` for almost every $`t`, hence
+$`A_p(\mu) \le \int A_p(\gamma)\, d\eta(\gamma)`.
 
 Every representation of an absolutely continuous curve of laws as the time marginals of a law on
 paths therefore averages the speeds of the paths to at least the metric speed of the curve. For
-`1 < p < ∞`, the superposition principle of Lisini constructs a representation attaining
+$`1 < p < \infty`, the superposition principle of Lisini constructs a representation attaining
 equality, which the inequality proved here shows to be minimal among all representations. The
-finite moments needed to place the laws `η_t` in `P_p(X)` propagate from a single time
-(`TauCeti.hasFiniteMoment_map_IccExtend`).
+finite moments needed to place the laws $`\eta_t` in $`P_p(X)` propagate from a single time
+({forward}`TauCeti.hasFiniteMoment_map_IccExtend`).
 
 ## Main results
 
-* `TauCeti.wassersteinEDist_map_IccExtend_le_lintegral_eLpNorm`: the Wasserstein distance
+* {forward}`TauCeti.wassersteinEDist_map_IccExtend_le_lintegral_eLpNorm`: the Wasserstein distance
   between two time marginals of a law on absolutely continuous paths is at most the time integral
-  of the `Lᵖ` norms of the metric derivatives of the paths.
-* `TauCeti.hasFiniteMoment_map_IccExtend`: with finite expected action, the time marginals all
-  have finite `p`-moment once one of them does.
-* `TauCeti.absolutelyContinuousOnInterval_of_coe_eq_map_IccExtend`: a curve in `P_p(X)` traced by
-  the time marginals of a law on absolutely continuous paths of finite expected action is
+  of the $`L^p` norms of the metric derivatives of the paths.
+* {forward}`TauCeti.hasFiniteMoment_map_IccExtend`: with finite expected action, the time marginals
+  all have finite $`p`-moment once one of them does.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_of_coe_eq_map_IccExtend`: a curve in $`P_p(X)`
+  traced by the time marginals of a law on absolutely continuous paths of finite expected action is
   absolutely continuous.
-* `TauCeti.ae_metricDerivative_rpow_le_lintegral_of_coe_eq_map_IccExtend`: its metric derivative
-  satisfies `|μ'|(t) ^ p ≤ ∫ |γ'|(t) ^ p dη` at almost every time.
-* `TauCeti.curveAction_le_lintegral_of_coe_eq_map_IccExtend`: its `p`-action is at most the
-  expected `p`-action of the paths.
-* `TauCeti.ae_metricDerivative_rpow_eq_lintegral_of_coe_eq_map_IccExtend`: when the two actions
-  are equal and finite, `|μ'|(t) ^ p = ∫ |γ'|(t) ^ p dη` at almost every time.
+* {forward}`TauCeti.ae_metricDerivative_rpow_le_lintegral_of_coe_eq_map_IccExtend`: its metric
+  derivative satisfies $`|\mu'|(t)^p \le \int |\gamma'|(t)^p \, d\eta` at almost every time.
+* {forward}`TauCeti.curveAction_le_lintegral_of_coe_eq_map_IccExtend`: its $`p`-action is at most
+  the expected $`p`-action of the paths.
+* {forward}`TauCeti.ae_metricDerivative_rpow_eq_lintegral_of_coe_eq_map_IccExtend`: when the two
+  actions are equal and finite, $`|\mu'|(t)^p = \int |\gamma'|(t)^p \, d\eta` at almost every time.
 
 ## References
 
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, 2nd ed., Birkhäuser 2008, §8.2, for the Euclidean case.
@@ -73,7 +78,7 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] {a b : ℝ} {p : ℝ≥0∞}
 
-/-- The averaged speed `r ↦ ‖|γ'|(r)‖_{Lᵖ(η)}` of a law on paths is measurable. -/
+/-- The averaged speed $`r \mapsto \||\gamma'|(r)\|_{L^p(\eta)}` of a law on paths is measurable. -/
 private lemma measurable_eLpNorm_metricDerivative (hab : a ≤ b) (η : Measure C(Icc a b, X))
     [SFinite η] (hp0 : p ≠ 0) (hp : p ≠ ∞) :
     Measurable fun r ↦
@@ -88,7 +93,8 @@ private lemma measurable_eLpNorm_metricDerivative (hab : a ≤ b) (η : Measure 
   rw [h]
   exact ((hM.pow_const p.toReal).lintegral_prod_left' (μ := η)).pow_const _
 
-/-- The `p`-th power of the averaged speed integrates over `[a, b]` to the expected `p`-action. -/
+/-- The {lean}`p`-th power of the averaged speed integrates over $`[a, b]` to the expected
+{lean}`p`-action. -/
 private lemma lintegral_eLpNorm_metricDerivative_rpow (hab : a ≤ b) (η : Measure C(Icc a b, X))
     [SFinite η] (hp0 : p ≠ 0) (hp : p ≠ ∞) :
     ∫⁻ r in Ι a b,
@@ -101,8 +107,8 @@ private lemma lintegral_eLpNorm_metricDerivative_rpow (hab : a ≤ b) (η : Meas
   exact eLpNorm_rpow_eq_lintegral hp0 hp
     (measurable_metricDerivative_IccExtend_apply hab r).aemeasurable
 
-/-- With finite expected `p`-action, the averaged speed of a law on paths is integrable over
-`[a, b]`. -/
+/-- With finite expected {lean}`p`-action, the averaged speed of a law on paths is integrable over
+$`[a, b]`. -/
 private lemma lintegral_eLpNorm_metricDerivative_ne_top (hab : a ≤ b)
     (η : Measure C(Icc a b, X)) [SFinite η] (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     (hA : ∫⁻ γ, curveAction p.toReal (IccExtend hab γ) a b ∂η ≠ ∞) :
@@ -122,8 +128,8 @@ private lemma lintegral_eLpNorm_metricDerivative_ne_top (hab : a ≤ b)
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-/-- A curve of probability measures whose values on `[a, b]` are the time marginals of `η` forces
-`η` to be a probability measure. -/
+/-- A curve of probability measures whose values on $`[a, b]` are the time marginals of {lean}`η`
+forces {lean}`η` to be a probability measure. -/
 private lemma isProbabilityMeasure_of_coe_eq_map_IccExtend (hab : a ≤ b)
     {η : Measure C(Icc a b, X)} {μ : ℝ → WassersteinSpace p X}
     (hμ : ∀ t ∈ uIcc a b, ((μ t : ProbabilityMeasure X) : Measure X) =
@@ -136,11 +142,11 @@ private lemma isProbabilityMeasure_of_coe_eq_map_IccExtend (hab : a ≤ b)
 
 variable [SecondCountableTopology X]
 
-/-- **Time marginals of a law on paths move no faster than the averaged speed.** Let `η` be a
-s-finite measure on `C([a, b], X)` concentrated on paths that are absolutely continuous on
-`[a, b]`, and let `1 ≤ p < ∞`. For times `s, u ∈ [a, b]`, the `p`-Wasserstein distance between the
-laws of `γ s` and `γ u` is at most the integral over the times between `s` and `u` of the `Lᵖ(η)`
-norm of the metric derivative of the paths. -/
+/-- *Time marginals of a law on paths move no faster than the averaged speed.* Let {lean}`η` be a
+s-finite measure on $`C([a, b], X)` concentrated on paths that are absolutely continuous on
+$`[a, b]`, and let $`1 \le p < \infty`. For times $`s, u \in [a, b]`, the {lean}`p`-Wasserstein
+distance between the laws of $`\gamma s` and $`\gamma u` is at most the integral over the times
+between {lean}`s` and {lean}`u` of the $`L^p(\eta)` norm of the metric derivative of the paths. -/
 theorem wassersteinEDist_map_IccExtend_le_lintegral_eLpNorm (hab : a ≤ b)
     {η : Measure C(Icc a b, X)} [SFinite η]
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -179,10 +185,11 @@ theorem wassersteinEDist_map_IccExtend_le_lintegral_eLpNorm (hab : a ≤ b)
         exact (eLpNorm_eq_lintegral_rpow hp0 hp
           (measurable_metricDerivative_IccExtend_apply hab r).aemeasurable).symm
 
-/-- **Finite moments propagate along a law on paths of finite expected action.** Let `η` be a
-probability measure on `C([a, b], X)` concentrated on paths absolutely continuous on `[a, b]`
-with finite expected `p`-action, for `1 ≤ p < ∞`. If the law of `γ t₀` has finite `p`-moment for
-one time `t₀ ∈ [a, b]`, then so does the law of `γ t` for every time `t`. -/
+/-- *Finite moments propagate along a law on paths of finite expected action.* Let {lean}`η` be a
+probability measure on $`C([a, b], X)` concentrated on paths absolutely continuous on $`[a, b]` with
+finite expected {lean}`p`-action, for $`1 \le p < \infty`. If the law of $`\gamma t_0` has finite
+{lean}`p`-moment for one time $`t_0 \in [a, b]`, then so does the law of $`\gamma t` for every time
+{lean}`t`. -/
 theorem hasFiniteMoment_map_IccExtend (hab : a ≤ b) {η : Measure C(Icc a b, X)}
     [IsProbabilityMeasure η]
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -208,8 +215,8 @@ theorem hasFiniteMoment_map_IccExtend (hab : a ≤ b) {η : Measure C(Icc a b, X
 
 variable [StandardBorelSpace X] [Fact (1 ≤ p)]
 
-/-- Along a curve in `P_p(X)` traced by the time marginals of `η`, the distances are bounded by
-the integrals of the averaged speed of the paths. -/
+/-- Along a curve in $`P_p(X)` traced by the time marginals of {lean}`η`, the distances are bounded
+by the integrals of the averaged speed of the paths. -/
 private lemma edist_le_lintegral_of_coe_eq_map_IccExtend (hab : a ≤ b)
     {η : Measure C(Icc a b, X)}
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -224,11 +231,11 @@ private lemma edist_le_lintegral_of_coe_eq_map_IccExtend (hab : a ≤ b)
   rw [WassersteinSpace.edist_def, hμ s hs, hμ u hu]
   exact wassersteinEDist_map_IccExtend_le_lintegral_eLpNorm hab hAC Fact.out hp hs hu
 
-/-- **Time marginals of a law on paths form an absolutely continuous curve.** Let `1 ≤ p < ∞` and
-let `η` be a measure on `C([a, b], X)` concentrated on paths absolutely continuous on `[a, b]`,
-with finite expected `p`-action. A curve `μ` in the finite-moment Wasserstein space `P_p(X)` whose
-value at each time `t ∈ [a, b]` is the law of `γ t` under `η` is absolutely continuous on
-`[a, b]`. -/
+/-- *Time marginals of a law on paths form an absolutely continuous curve.* Let $`1 \le p < \infty`
+and let {lean}`η` be a measure on $`C([a, b], X)` concentrated on paths absolutely continuous on
+$`[a, b]`, with finite expected {lean}`p`-action. A curve {lean}`μ` in the finite-moment Wasserstein
+space $`P_p(X)` whose value at each time $`t \in [a, b]` is the law of $`\gamma t` under {lean}`η`
+is absolutely continuous on $`[a, b]`. -/
 theorem absolutelyContinuousOnInterval_of_coe_eq_map_IccExtend (hab : a ≤ b)
     {η : Measure C(Icc a b, X)}
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -242,11 +249,12 @@ theorem absolutelyContinuousOnInterval_of_coe_eq_map_IccExtend (hab : a ≤ b)
     (lintegral_eLpNorm_metricDerivative_ne_top hab η Fact.out hp hA)
     (edist_le_lintegral_of_coe_eq_map_IccExtend hab hAC hp hμ)
 
-/-- **The metric speed of the time marginals is at most the averaged speed of the paths.** Let
-`1 ≤ p < ∞` and let `η` be a measure on `C([a, b], X)` concentrated on paths absolutely continuous
-on `[a, b]`, with finite expected `p`-action. If a curve `μ` in `P_p(X)` takes at each time
-`t ∈ [a, b]` the law of `γ t` under `η` as its value, then at almost every `t ∈ [a, b]` its metric
-derivative satisfies `|μ'|(t) ^ p ≤ ∫ |γ'|(t) ^ p dη(γ)`. -/
+/-- *The metric speed of the time marginals is at most the averaged speed of the paths.* Let
+$`1 \le p < \infty` and let {lean}`η` be a measure on $`C([a, b], X)` concentrated on paths
+absolutely continuous on $`[a, b]`, with finite expected {lean}`p`-action. If a curve {lean}`μ` in
+$`P_p(X)` takes at each time $`t \in [a, b]` the law of $`\gamma t` under {lean}`η` as its value,
+then at almost every $`t \in [a, b]` its metric derivative satisfies
+$`|\mu'|(t)^p \le \int |\gamma'|(t)^p \, d\eta(\gamma)`. -/
 theorem ae_metricDerivative_rpow_le_lintegral_of_coe_eq_map_IccExtend (hab : a ≤ b)
     {η : Measure C(Icc a b, X)}
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -269,11 +277,12 @@ theorem ae_metricDerivative_rpow_le_lintegral_of_coe_eq_map_IccExtend (hab : a �
     (measurable_metricDerivative_IccExtend_apply hab t).aemeasurable]
   exact ENNReal.rpow_le_rpow (ht htab) ENNReal.toReal_nonneg
 
-/-- **The action of the time marginals is at most the expected action of the paths.** Let
-`1 ≤ p < ∞` and let `η` be a measure on `C([a, b], X)` concentrated on paths absolutely continuous
-on `[a, b]`. If a curve `μ` in `P_p(X)` takes at each time `t ∈ [a, b]` the law of `γ t` under `η`
-as its value, then the `p`-action of `μ` over `[a, b]` is at most the expected `p`-action
-`∫ A_p(γ) dη(γ)` of the paths. -/
+/-- *The action of the time marginals is at most the expected action of the paths.* Let
+$`1 \le p < \infty` and let {lean}`η` be a measure on $`C([a, b], X)` concentrated on paths
+absolutely continuous on $`[a, b]`. If a curve {lean}`μ` in $`P_p(X)` takes at each time
+$`t \in [a, b]` the law of $`\gamma t` under {lean}`η` as its value, then the {lean}`p`-action of
+{lean}`μ` over $`[a, b]` is at most the expected {lean}`p`-action
+$`\int A_p(\gamma)\, d\eta(\gamma)` of the paths. -/
 theorem curveAction_le_lintegral_of_coe_eq_map_IccExtend (hab : a ≤ b)
     {η : Measure C(Icc a b, X)}
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -296,12 +305,12 @@ theorem curveAction_le_lintegral_of_coe_eq_map_IccExtend (hab : a ≤ b)
         simp_rw [curveAction_def]
         exact (lintegral_lintegral_swap (hM.pow_const p.toReal).aemeasurable).symm
 
-/-- **A representation of minimal expected action has the metric speed of the curve.** Let
-`1 ≤ p < ∞` and let `η` be a measure on `C([a, b], X)` concentrated on paths absolutely continuous
-on `[a, b]`, whose time marginals trace a curve `μ` in `P_p(X)` on `[a, b]`. If the expected
-`p`-action of the paths is finite and equal to the `p`-action of `μ`, then at almost every
-`t ∈ [a, b]` the metric derivative of `μ` is the averaged speed of the paths:
-`|μ'|(t) ^ p = ∫ |γ'|(t) ^ p dη(γ)`. -/
+/-- *A representation of minimal expected action has the metric speed of the curve.* Let
+$`1 \le p < \infty` and let {lean}`η` be a measure on $`C([a, b], X)` concentrated on paths
+absolutely continuous on $`[a, b]`, whose time marginals trace a curve {lean}`μ` in $`P_p(X)` on
+$`[a, b]`. If the expected {lean}`p`-action of the paths is finite and equal to the {lean}`p`-action
+of {lean}`μ`, then at almost every $`t \in [a, b]` the metric derivative of {lean}`μ` is the
+averaged speed of the paths: $`|\mu'|(t)^p = \int |\gamma'|(t)^p \, d\eta(\gamma)`. -/
 theorem ae_metricDerivative_rpow_eq_lintegral_of_coe_eq_map_IccExtend (hab : a ≤ b)
     {η : Measure C(Icc a b, X)}
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂η, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)

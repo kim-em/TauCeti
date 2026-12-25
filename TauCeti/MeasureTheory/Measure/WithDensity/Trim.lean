@@ -7,24 +7,28 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights measurable for a sub-σ-algebra
 
-Let `m ≤ m0` be a sub-σ-algebra. If `μ` is σ-finite on `m`, there is an everywhere positive
-`m`-measurable weight with arbitrarily small integral
-(`MeasureTheory.exists_pos_lintegral_lt_of_sigmaFinite_trim`), and weighting `μ` by a finite
-`m`-measurable density keeps it σ-finite on `m`
-(`MeasureTheory.Measure.sigmaFinite_trim_withDensity`). A function with finite Lebesgue integral
-has arbitrarily small integral off some `m`-measurable set of finite measure
-(`MeasureTheory.exists_setLIntegral_compl_lt_of_sigmaFinite_trim`), the `m`-measurable form of
-Mathlib's `exists_setLIntegral_compl_lt`. Comparing two densities on the sets of `m` compares their
-integrals against every `m`-measurable multiplier
-(`MeasureTheory.lintegral_mul_le_lintegral_mul_of_forall_setLIntegral_le`), with no σ-finiteness
-of `μ` on `m`. If `X` is an `m`-measurable density of `μ` with respect to `ν` on `m`, lower
-integrals of `m`-measurable functions against `μ` over `m`-measurable sets are lower integrals
-against `ν` weighted by `X`
-(`MeasureTheory.setLIntegral_eq_setLIntegral_mul_of_forall_setLIntegral_eq`).
+Let $`m \le m_0` be a sub-σ-algebra. If $`\mu` is σ-finite on $`m`, there is an everywhere positive
+$`m`-measurable weight with arbitrarily small integral
+({forward}`MeasureTheory.exists_pos_lintegral_lt_of_sigmaFinite_trim`), and weighting $`\mu` by a
+finite $`m`-measurable density keeps it σ-finite on $`m`
+({forward}`MeasureTheory.Measure.sigmaFinite_trim_withDensity`). A function with finite Lebesgue
+integral has arbitrarily small integral off some $`m`-measurable set of finite measure
+({forward}`MeasureTheory.exists_setLIntegral_compl_lt_of_sigmaFinite_trim`), the $`m`-measurable
+form of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.Lebesgue.Sub")}`MeasureTheory.exists_setLIntegral_compl_lt`.
+Comparing two densities on the sets of $`m` compares their integrals against every $`m`-measurable
+multiplier ({forward}`MeasureTheory.lintegral_mul_le_lintegral_mul_of_forall_setLIntegral_le`), with
+no σ-finiteness of $`\mu` on $`m`. If $`X` is an $`m`-measurable density of $`\mu` with respect to
+$`\nu` on $`m`, lower integrals of $`m`-measurable functions against $`\mu` over $`m`-measurable
+sets are lower integrals against $`\nu` weighted by $`X`
+({forward}`MeasureTheory.setLIntegral_eq_setLIntegral_mul_of_forall_setLIntegral_eq`).
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace MeasureTheory
 
 variable {α : Type*} {m m0 : MeasurableSpace α}
 
-/-- If `μ` is σ-finite on a sub-σ-algebra `m`, there is an everywhere positive `m`-measurable
-function with arbitrarily small integral. -/
+/-- If {lean}`μ` is σ-finite on a sub-σ-algebra {lean}`m`, there is an everywhere positive
+{lean}`m`-measurable function with arbitrarily small integral. -/
 theorem exists_pos_lintegral_lt_of_sigmaFinite_trim (hm : m ≤ m0) (μ : Measure α)
     [SigmaFinite (μ.trim hm)] {ε : ℝ≥0∞} (ε0 : ε ≠ 0) :
     ∃ w : α → ℝ≥0, (∀ x, 0 < w x) ∧ Measurable[m] w ∧ ∫⁻ x, w x ∂μ < ε := by
@@ -46,15 +50,15 @@ theorem exists_pos_lintegral_lt_of_sigmaFinite_trim (hm : m ≤ m0) (μ : Measur
   refine ⟨w, hpos, hmeas, ?_⟩
   rwa [← lintegral_trim hm hmeas.coe_nnreal_ennreal]
 
-/-- An `m`-measurable finite density preserves σ-finiteness on `m`. -/
+/-- An {lean}`m`-measurable finite density preserves σ-finiteness on {lean}`m`. -/
 theorem Measure.sigmaFinite_trim_withDensity {hm : m ≤ m0} {μ : Measure α}
     [SigmaFinite (μ.trim hm)] {ρ : α → ℝ≥0} (hρm : Measurable[m] ρ) :
     SigmaFinite ((μ.withDensity fun x ↦ ρ x).trim hm) := by
   rw [trim_withDensity hm hρm.coe_nnreal_ennreal]
   infer_instance
 
-/-- If `μ` is σ-finite on a sub-σ-algebra `m` and `F` has finite integral, then `F` has
-arbitrarily small integral off some `m`-measurable set of finite measure. -/
+/-- If {lean}`μ` is σ-finite on a sub-σ-algebra {lean}`m` and {lean}`F` has finite integral, then
+{lean}`F` has arbitrarily small integral off some {lean}`m`-measurable set of finite measure. -/
 theorem exists_setLIntegral_compl_lt_of_sigmaFinite_trim (hm : m ≤ m0) {μ : Measure α}
     [SigmaFinite (μ.trim hm)] {F : α → ℝ≥0∞} (hF : ∫⁻ x, F x ∂μ ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ s, MeasurableSet[m] s ∧ μ s < ∞ ∧ ∫⁻ x in sᶜ, F x ∂μ < ε := by
@@ -73,9 +77,9 @@ theorem exists_setLIntegral_compl_lt_of_sigmaFinite_trim (hm : m ≤ m0) {μ : M
   rw [← trim_measurableSet_eq hm (hS n)]
   exact measure_spanningSets_lt_top _ n
 
-/-- If the integral of `f` is at most that of `g` over every `m`-measurable set, the same
-holds after multiplying both by an `m`-measurable weight. Neither σ-finiteness of `μ` on `m`
-nor finiteness of the integrals is needed. -/
+/-- If the integral of {lean}`f` is at most that of {lean}`g` over every {lean}`m`-measurable set,
+the same holds after multiplying both by an {lean}`m`-measurable weight. Neither σ-finiteness of
+{lean}`μ` on {lean}`m` nor finiteness of the integrals is needed. -/
 theorem lintegral_mul_le_lintegral_mul_of_forall_setLIntegral_le (hm : m ≤ m0) {μ : Measure α}
     {f g h : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) (hh : Measurable[m] h)
     (hfg : ∀ s, MeasurableSet[m] s → ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ) :
@@ -94,9 +98,10 @@ theorem lintegral_mul_le_lintegral_mul_of_forall_setLIntegral_le (hm : m ≤ m0)
   rw [key f hf, key g hg]
   exact lintegral_mono' hle le_rfl
 
-/-- If `X` is an `m`-measurable density of `μ` with respect to `ν` on a sub-σ-algebra `m`, then
-the lower integral against `μ` of an `m`-measurable function over an `m`-measurable set is its
-lower integral against `ν` weighted by `X`. -/
+/-- If {lean}`X` is an {lean}`m`-measurable density of {lean}`μ` with respect to {lean}`ν` on a
+sub-σ-algebra {lean}`m`, then the lower integral against {lean}`μ` of an {lean}`m`-measurable
+function over an {lean}`m`-measurable set is its lower integral against {lean}`ν` weighted by
+{lean}`X`. -/
 theorem setLIntegral_eq_setLIntegral_mul_of_forall_setLIntegral_eq (hm : m ≤ m0)
     {μ ν : Measure α} {X : α → ℝ≥0∞} (hXm : Measurable[m] X)
     (hX : ∀ s, MeasurableSet[m] s → μ s = ∫⁻ x in s, X x ∂ν) {f : α → ℝ≥0∞}

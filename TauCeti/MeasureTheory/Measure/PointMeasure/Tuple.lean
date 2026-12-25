@@ -8,46 +8,52 @@ module
 public import TauCeti.MeasureTheory.Measure.IntegerValued.Configuration
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Finset
 import TauCeti.Data.Fintype.Card.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point measure of a finite tuple
 
-The point measure `TauCeti.PointMeasure.ofTuple x = ∑_{i < n} δ_{x i}` of a tuple
-`x : Fin n → S` has underlying measure `TauCeti.configurationMeasure ⟨n, x⟩`; a point repeated
-in the tuple keeps its multiplicity. On a measurable set its count is the number of entries of
-the tuple in the set, and reindexing the tuple by a bijection does not change it. For measurable
-singletons the mass of `{a}` is the number of indices `i` with `x i = a`, so the point measure of
-a tuple is simple exactly when the tuple is injective. The point measure `ofFinset s` of a finite
-set is the point measure of any enumeration of `s`. For pairwise disjoint measurable windows
-`B j`, the factorial count moment of `ofTuple x` counts the injective choices `a` of labels
-whose `p`th point `x (a p)` lies in the window `B (c p)`.
+The point measure $`\operatorname{ofTuple}(x) = \sum_{i < n} \delta_{x(i)}` of a tuple
+{forward_lean (ns := TauCeti.PointMeasure)}`x : Fin n → S` has underlying measure
+{name}`TauCeti.configurationMeasure` of $`\langle n, x\rangle`; a point repeated in the tuple keeps
+its multiplicity. On a measurable set its count is the number of entries of the tuple in the set,
+and reindexing the tuple by a bijection does not change it. For measurable singletons the mass of
+$`\{a\}` is the number of indices $`i` with $`x(i) = a`, so the point measure of a tuple is simple
+exactly when the tuple is injective. The point measure $`\operatorname{ofFinset}(s)` of a finite set
+is the point measure of any enumeration of $`s`. For pairwise disjoint measurable windows $`B(j)`,
+the factorial count moment of $`\operatorname{ofTuple}(x)` counts the injective choices $`a` of
+labels whose $`p`th point $`x(a(p))` lies in the window $`B(c(p))`.
 
 ## Main definitions
 
-* `TauCeti.PointMeasure.ofTuple`: the point measure `∑_{i < n} δ_{x i}` of a tuple.
+* {forward}`TauCeti.PointMeasure.ofTuple`: the point measure $`\sum_{i < n} \delta_{x i}` of a
+  tuple.
 
 ## Main statements
 
-* `TauCeti.PointMeasure.toMeasure_ofTuple`: the underlying measure is `configurationMeasure`.
-* `TauCeti.PointMeasure.count_ofTuple`: the count on a measurable set is the number of entries of
-  the tuple in the set.
-* `TauCeti.PointMeasure.ofTuple_comp_equiv`: reindexing the tuple by a bijection does not change
-  its point measure.
-* `TauCeti.PointMeasure.isSimple_ofTuple_iff`: for measurable singletons, the point measure of a
-  tuple is simple exactly when the tuple is injective.
-* `TauCeti.PointMeasure.ofTuple_equivFin_symm`: the point measure of an enumeration of a finite
-  set is the point measure of the set.
-* `TauCeti.PointMeasure.measurable_ofTuple`: the point measure of a tuple depends measurably on
-  the tuple.
-* `TauCeti.PointMeasure.factorialCountMoment_ofTuple`: for pairwise disjoint measurable windows,
-  the factorial count moment is the number of injective label choices `a` with
-  `x (a p) ∈ B (c p)`.
+* {forward}`TauCeti.PointMeasure.toMeasure_ofTuple`: the underlying measure is
+  {name}`TauCeti.configurationMeasure`.
+* {forward}`TauCeti.PointMeasure.count_ofTuple`: the count on a measurable set is the number of
+  entries of the tuple in the set.
+* {forward}`TauCeti.PointMeasure.ofTuple_comp_equiv`: reindexing the tuple by a bijection does not
+  change its point measure.
+* {forward}`TauCeti.PointMeasure.isSimple_ofTuple_iff`: for measurable singletons, the point measure
+  of a tuple is simple exactly when the tuple is injective.
+* {forward}`TauCeti.PointMeasure.ofTuple_equivFin_symm`: the point measure of an enumeration of a
+  finite set is the point measure of the set.
+* {forward}`TauCeti.PointMeasure.measurable_ofTuple`: the point measure of a tuple depends
+  measurably on the tuple.
+* {forward}`TauCeti.PointMeasure.factorialCountMoment_ofTuple`: for pairwise disjoint measurable
+  windows, the factorial count moment is the number of injective label choices $`a` with
+  $`x(a(p)) \in B(c(p))`.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, (4.4), p. 28.
-* Olav Kallenberg, *Random Measures, Theory and Applications*, Springer, 2017, Lemma 1.12, p. 27.
+* Olav Kallenberg, _Random Measures, Theory and Applications_, Springer, 2017, Lemma 1.12, p. 27.
 -/
 
 public section
@@ -61,8 +67,8 @@ namespace TauCeti.PointMeasure
 
 variable {S : Type*} [TopologicalSpace S] [MeasurableSpace S]
 
-/-- The point measure `∑_{i < n} δ_{x i}` of a tuple `x : Fin n → S`, keeping a repeated point
-with its multiplicity. -/
+/-- The point measure $`\sum_{i < n} \delta_{x i}` of a tuple {lean}`x : Fin n → S`, keeping a
+repeated point with its multiplicity. -/
 def ofTuple {n : ℕ} (x : Fin n → S) : PointMeasure S :=
   ∑ i, PointMeasure.dirac (x i)
 
@@ -82,19 +88,19 @@ theorem toMeasure_ofTuple {n : ℕ} (x : Fin n → S) :
 theorem ofTuple_zero (x : Fin 0 → S) : ofTuple x = 0 :=
   ext (by simp)
 
-/-- Adding a point `a` in front of a tuple superposes `δ_a`. -/
+/-- Adding a point {lean}`a` in front of a tuple superposes $`\delta_a`. -/
 theorem ofTuple_cons {n : ℕ} (a : S) (x : Fin n → S) :
     ofTuple (Fin.cons a x : Fin (n + 1) → S) = PointMeasure.dirac a + ofTuple x :=
   ext (by simp [configurationMeasure_cons])
 
-/-- The count of the point measure of a tuple `x` on a measurable set `A` is the number of
-indices `i` with `x i ∈ A`. -/
+/-- The count of the point measure of a tuple {lean}`x` on a measurable set {lean}`A` is the number
+of indices $`i` with $`x i \in A`. -/
 theorem count_ofTuple {n : ℕ} (x : Fin n → S) {A : Set S} (hA : MeasurableSet A)
     [DecidablePred (· ∈ A)] :
     (ofTuple x).count A = (Finset.univ.filter fun i ↦ x i ∈ A).card := by
   rw [count_eq_iff, toMeasure_ofTuple, configurationMeasure_apply x hA, ENat.toENNReal_coe]
 
-/-- The total count of the point measure of a tuple of length `n` is `n`. -/
+/-- The total count of the point measure of a tuple of length {lean}`n` is {lean}`n`. -/
 @[simp]
 theorem count_univ_ofTuple {n : ℕ} (x : Fin n → S) : (ofTuple x).count univ = n := by
   rw [count_eq_iff, toMeasure_ofTuple, configurationMeasure_univ, ENat.toENNReal_coe]
@@ -104,8 +110,8 @@ theorem ofTuple_comp_equiv {m n : ℕ} (x : Fin n → S) (e : Fin m ≃ Fin n) :
     ofTuple (x ∘ e) = ofTuple x :=
   ext (by simp only [toMeasure_ofTuple, configurationMeasure_comp_equiv])
 
-/-- For measurable singletons, the point measure of a tuple `x` is simple exactly when `x` is
-injective. -/
+/-- For measurable singletons, the point measure of a tuple {lean}`x` is simple exactly when
+{lean}`x` is injective. -/
 theorem isSimple_ofTuple_iff [MeasurableSingletonClass S] {n : ℕ} (x : Fin n → S) :
     (ofTuple x).IsSimple ↔ Function.Injective x := by
   classical
@@ -113,7 +119,8 @@ theorem isSimple_ofTuple_iff [MeasurableSingletonClass S] {n : ℕ} (x : Fin n �
     Nat.cast_le_one, Finset.card_le_one, Finset.mem_filter, Finset.mem_univ, true_and]
   exact ⟨fun h i j hij ↦ h (x j) i hij j rfl, fun h a i hi j hj ↦ h (hi.trans hj.symm)⟩
 
-/-- The point measure of an enumeration of a finite set `s` is the point measure of `s`. -/
+/-- The point measure of an enumeration of a finite set {lean}`s` is the point measure of {lean}`s`.
+-/
 theorem ofTuple_equivFin_symm (s : Finset S) :
     ofTuple (fun i ↦ (s.equivFin.symm i : S)) = ofFinset s := by
   ext1
@@ -131,7 +138,8 @@ theorem measurable_ofTuple {n : ℕ} : Measurable (ofTuple : (Fin n → S) → P
 
 open Function in
 /-- For pairwise disjoint measurable windows, the factorial count moment of the point measure
-`∑ᵢ δ_{xᵢ}` of a tuple counts the injective choices `a` of labels with `x (a p) ∈ B (c p)`. -/
+$`\sum_i \delta_{x_i}` of a tuple counts the injective choices $`a` of labels with
+$`x(a(p)) \in B(c(p))`. -/
 theorem factorialCountMoment_ofTuple {κ : Type*} [Fintype κ] [DecidableEq κ] {n k : ℕ}
     {B : κ → Set S} (hB : ∀ j, MeasurableSet (B j)) (hd : Pairwise (Disjoint on B))
     (c : Fin k → κ) (x : Fin n → S) :

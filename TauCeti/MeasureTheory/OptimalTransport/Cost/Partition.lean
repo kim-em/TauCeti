@@ -8,24 +8,28 @@ module
 public import TauCeti.MeasureTheory.Measure.Restrict.Basic
 public import TauCeti.MeasureTheory.Measure.Restrict.Partition
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport costs along finite partitions
 
-Two measures of equal finite mass can be transported cell by cell along matching finite
-measurable partitions of the two spaces. The deterministic estimate
-`TauCeti.transportCost_le_sum_of_partition` bounds their transport cost by the cost inside
-matching cells, weighted by the second measure, plus a bound on the cost times the mass by which
-the first measure exceeds the second cell by cell. The plan matches the common mass inside each
-cell (`TauCeti.transportCost_le_mul_of_ae_mem`) and moves the remaining mass arbitrarily; the
+Two measures of equal finite mass can be transported cell by cell along matching finite measurable
+partitions of the two spaces. The deterministic estimate
+{forward}`TauCeti.transportCost_le_sum_of_partition` bounds their transport cost by the cost inside
+matching cells, weighted by the second measure, plus a bound on the cost times the mass by which the
+first measure exceeds the second cell by cell. The plan matches the common mass inside each cell
+({forward}`TauCeti.transportCost_le_mul_of_ae_mem`) and moves the remaining mass arbitrarily; the
 estimate combines with the subadditivity of the transport cost in its marginals.
 
 ## Main statements
 
-* `TauCeti.transportCost_le_mul_of_ae_mem` — two measures of equal mass concentrated on sets on
-  whose product the cost is at most `η` have transport cost at most `η` times their mass;
-* `TauCeti.transportCost_le_sum_of_partition` — the transport cost of two measures of equal mass
-  is controlled by matching finite partitions of the two spaces.
+* {forward}`TauCeti.transportCost_le_mul_of_ae_mem` — two measures of equal mass concentrated on
+  sets on whose product the cost is at most $`\eta` have transport cost at most $`\eta` times their
+  mass;
+* {forward}`TauCeti.transportCost_le_sum_of_partition` — the transport cost of two measures of equal
+  mass is controlled by matching finite partitions of the two spaces.
 -/
 
 public section
@@ -39,9 +43,9 @@ namespace TauCeti
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {c : X × Y → ℝ≥0∞}
 
-/-- **Transport inside a cell.** Two measures of equal finite mass, concentrated on measurable sets
-`A` and `B` on whose product the cost is at most `η`, have transport cost at most `η` times their
-common mass. -/
+/-- *Transport inside a cell.* Two measures of equal finite mass, concentrated on measurable sets
+{lean}`A` and {lean}`B` on whose product the cost is at most {lean}`η`, have transport cost at most
+{lean}`η` times their common mass. -/
 theorem transportCost_le_mul_of_ae_mem {A : Set X} {B : Set Y} (hA : MeasurableSet A)
     (hB : MeasurableSet B) {η : ℝ≥0∞} (hc : ∀ x ∈ A, ∀ y ∈ B, c (x, y) ≤ η) {α : Measure X}
     {β : Measure Y} [IsFiniteMeasure α] (hαA : ∀ᵐ x ∂α, x ∈ A) (hβB : ∀ᵐ y ∂β, y ∈ B)
@@ -66,9 +70,9 @@ theorem transportCost_le_mul_of_ae_mem {A : Set X} {B : Set Y} (hA : MeasurableS
           lintegral_indicator_const hA.compl, lintegral_indicator_const hB.compl, hαA', hβB']
         simp
 
-/-- **Transport inside a rescaled cell.** Two measures obtained from the restrictions of `μ` and
-`ν` to cells `A` and `B`, rescaled by `s` and `t ≤ 1` to have the same mass, are transported at
-cost at most `η` per unit of mass of `ν` in `B`. -/
+/-- *Transport inside a rescaled cell.* Two measures obtained from the restrictions of {lean}`μ` and
+{lean}`ν` to cells {lean}`A` and {lean}`B`, rescaled by {lean}`s` and $`t \le 1` to have the same
+mass, are transported at cost at most {lean}`η` per unit of mass of {lean}`ν` in {lean}`B`. -/
 private theorem transportCost_smul_restrict_le {A : Set X} {B : Set Y} (hA : MeasurableSet A)
     (hB : MeasurableSet B) {η : ℝ≥0∞} (hc : ∀ x ∈ A, ∀ y ∈ B, c (x, y) ≤ η) {s t : ℝ≥0∞}
     (ht : t ≤ 1) {μ : Measure X} {ν : Measure Y} [IsFiniteMeasure ν]
@@ -84,14 +88,14 @@ private theorem transportCost_smul_restrict_le {A : Set X} {B : Set Y} (hA : Mea
   · rw [Measure.smul_restrict_univ, h]
     gcongr
 
-/-- **Transport along matching partitions.** Let `A` and `B` be finite measurable partitions of
-`X` and `Y` indexed by the same type, such that the cost is at most `η i` on `A i × B i` and at
-most `M` everywhere. Then two measures of equal finite mass have transport cost at most the sum of
-the `η i` weighted by the masses `ν (B i)`, plus `M` times the total mass by which `μ` exceeds `ν`
-cell by cell.
+/-- *Transport along matching partitions.* Let {lean}`A` and {lean}`B` be finite measurable
+partitions of {lean}`X` and {lean}`Y` indexed by the same type, such that the cost is at most
+$`\eta i` on $`A i \times B i` and at most {lean}`M` everywhere. Then two measures of equal finite
+mass have transport cost at most the sum of the $`\eta i` weighted by the masses $`\nu(B i)`, plus
+{lean}`M` times the total mass by which {lean}`μ` exceeds {lean}`ν` cell by cell.
 
-The plan matches the common mass `min (μ (A i)) (ν (B i))` inside each cell and moves the remaining
-mass arbitrarily, at cost at most `M` per unit of mass. -/
+The plan matches the common mass $`\min(\mu(A(i)), \nu(B(i)))` inside each cell and moves the
+remaining mass arbitrarily, at cost at most {lean}`M` per unit of mass. -/
 theorem transportCost_le_sum_of_partition {ι : Type*} [Fintype ι] {A : ι → Set X}
     {B : ι → Set Y} (hAm : ∀ i, MeasurableSet (A i)) (hBm : ∀ i, MeasurableSet (B i))
     (hAd : Pairwise (Disjoint on A)) (hBd : Pairwise (Disjoint on B)) (hAu : (⋃ i, A i) = univ)

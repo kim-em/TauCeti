@@ -12,65 +12,70 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import TauCeti.MeasureTheory.Measure.Tight.ContinuousMap
 import TauCeti.Analysis.Normed.Lp.AscoliCounterexample
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tightness and closedness of laws of curves with bounded expected action
 
-Let `1 < p`. By the Hölder estimate
-`d(γ s, γ t) ^ p ≤ |t - s| ^ (p - 1) * A_p(γ)`
-(`AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction`), the paths in `C([a, b], X)` that
-are absolutely continuous with `p`-action `A_p(γ) ≤ M < ∞` are uniformly equicontinuous, with the
-common modulus `δ ↦ δ ^ (1 - 1 / p) * M ^ (1 / p)`.
+Let $`1 < p`. By the Hölder estimate
+$`d(\gamma(s), \gamma(t))^p \le |t - s|^{p - 1} \cdot A_p(\gamma)`
+({name}`AbsolutelyContinuousOnInterval.edist_rpow_le_mul_curveAction`), the paths in $`C([a, b], X)`
+that are absolutely continuous with $`p`-action $`A_p(\gamma) \le M < \infty` are uniformly
+equicontinuous, with the common modulus $`\delta \mapsto \delta^{1 - 1 / p} \cdot M^{1 / p}`.
 
-Consider a set `S` of measures on the path space whose members are concentrated on absolutely
-continuous paths. If the expected actions are uniformly bounded, `∫ A_p dP ≤ C < ∞` for `P ∈ S`,
-then Markov's inequality `P {A_p ≥ M} ≤ C / M` makes the action uniformly small in probability, and
-the equicontinuity above turns this into the uniform modulus of continuity in probability of the
-tightness criterion `TauCeti.isTightMeasureSet_of_map_eval_of_continuity_modulus`. If moreover the
-time marginals of `S` at a dense set of times are tight and the pseudometric space `X` is
-complete, then `S` is tight.
-This is the compactness step for laws of random curves of finite action, for instance in the
+Consider a set $`S` of measures on the path space whose members are concentrated on absolutely
+continuous paths. If the expected actions are uniformly bounded, $`\int A_p \, dP \le C < \infty`
+for $`P \in S`, then Markov's inequality $`P\{A_p \ge M\} \le C / M` makes the action uniformly
+small in probability, and the equicontinuity above turns this into the uniform modulus of continuity
+in probability of the tightness criterion
+{name}`TauCeti.isTightMeasureSet_of_map_eval_of_continuity_modulus`. If moreover the time marginals
+of $`S` at a dense set of times are tight and the pseudometric space $`X` is complete, then $`S` is
+tight. This is the compactness step for laws of random curves of finite action, for instance in the
 superposition principle for absolutely continuous curves of probability measures. The bound on the
 expected action also passes to weak limits: the probability measures concentrated on absolutely
-continuous paths with `∫ A_p dP ≤ C < ∞` form a weakly closed set, because the action extended by
-`∞` off the absolutely continuous paths is lower semicontinuous on `C([a, b], X)`.
+continuous paths with $`\int A_p \, dP \le C < \infty` form a weakly closed set, because the action
+extended by $`\infty` off the absolutely continuous paths is lower semicontinuous on
+$`C([a, b], X)`.
 
-The action bound supplies only the modulus of continuity. It does not control where the curves
-are, so on a carrier that is not proper the tightness of the time marginals remains a separate
-hypothesis: the Dirac masses at the curves `γₙ(t) = t • eₙ` in `ℓ²` have `p`-action at most `1` for
-every `p ≥ 0`, yet they do not form a tight set
-(`TauCeti.exists_lintegral_curveAction_le_one_not_isTightMeasureSet`). Both restrictions on the
-curves are needed for the modulus: for `p = 1` the action bounds only the length, which allows
-arbitrarily steep curves, and without absolute continuity the action does not bound the
-displacement at all, since a continuous curve can have metric derivative zero almost everywhere
-and still move, like the Cantor function.
+The action bound supplies only the modulus of continuity. It does not control where the curves are,
+so on a carrier that is not proper the tightness of the time marginals remains a separate
+hypothesis: the Dirac masses at the curves $`\gamma_n(t) = t \cdot e_n` in $`\mathcal{l}^2` have
+$`p`-action at most $`1` for every $`p \ge 0`, yet they do not form a tight set
+({forward}`TauCeti.exists_lintegral_curveAction_le_one_not_isTightMeasureSet`). Both restrictions on
+the curves are needed for the modulus: for $`p = 1` the action bounds only the length, which allows
+arbitrarily steep curves, and without absolute continuity the action does not bound the displacement
+at all, since a continuous curve can have metric derivative zero almost everywhere and still move,
+like the Cantor function.
 
 ## Main results
 
-* `TauCeti.measure_continuity_modulus_le_lintegral_curveAction`: the explicit Hölder–Markov
-  bound on oscillation probabilities, valid already for `1 ≤ p`.
+* {forward}`TauCeti.measure_continuity_modulus_le_lintegral_curveAction`: the explicit Hölder–Markov
+  bound on oscillation probabilities, valid already for $`1 \le p`.
 
-* `TauCeti.uniformEquicontinuous_of_absolutelyContinuousOnInterval_of_curveAction_le`: absolutely
-  continuous paths of `p`-action at most `M < ∞` are uniformly equicontinuous, for `1 < p`.
-* `TauCeti.exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_curveAction`: if the
-  paths are almost surely absolutely continuous and the action is uniformly small in probability,
-  the laws satisfy a uniform modulus of continuity in probability.
-* `exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`:
+* {forward}`TauCeti.uniformEquicontinuous_of_absolutelyContinuousOnInterval_of_curveAction_le`:
+  absolutely continuous paths of $`p`-action at most $`M < \infty` are uniformly equicontinuous, for
+  $`1 < p`.
+* {forward}`TauCeti.exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_curveAction`:
+  if the paths are almost surely absolutely continuous and the action is uniformly small in
+  probability, the laws satisfy a uniform modulus of continuity in probability.
+* {forward (full := TauCeti.exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le)}`exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`:
   the same under a uniform bound on the expected action.
-* `isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`:
+* {forward (full := TauCeti.isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le)}`isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`:
   tight time marginals, almost surely absolutely continuous paths and a uniformly bounded expected
   action give tightness.
-* `TauCeti.isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le`: the laws
-  concentrated on absolutely continuous paths with expected action at most `C < ∞` form a weakly
-  closed set, for `1 < p`.
-* `TauCeti.exists_lintegral_curveAction_le_one_not_isTightMeasureSet`: the bound on the expected
-  action alone does not give tightness.
+* {forward}`TauCeti.isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le`: the laws
+  concentrated on absolutely continuous paths with expected action at most $`C < \infty` form a
+  weakly closed set, for $`1 < p`.
+* {forward}`TauCeti.exists_lintegral_curveAction_le_one_not_isTightMeasureSet`: the bound on the
+  expected action alone does not give tightness.
 
 ## References
 
-* S. Lisini, *Characterization of absolutely continuous curves in Wasserstein spaces*, Calc. Var.
+* S. Lisini, _Characterization of absolutely continuous curves in Wasserstein spaces_, Calc. Var.
   Partial Differential Equations 28 (2007), 85--120.
-* P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley 1999, Theorem 7.3.
+* P. Billingsley, _Convergence of Probability Measures_, 2nd ed., Wiley 1999, Theorem 7.3.
 -/
 
 public section
@@ -82,10 +87,11 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] {a b p : ℝ}
 
-/-- **Hölder–Markov estimate.** Let `P` be a measure on `C([a, b], X)` concentrated on curves
-absolutely continuous on `[a, b]`, and `1 ≤ p`. For `η > 0` and every `δ`, the curves with two
-times closer than `δ` at which their values are at least `η` apart have `P`-measure at most
-`δ ^ (p - 1) * (∫ A_p dP) / η ^ p`, where `A_p` is the `p`-action over `[a, b]`. -/
+/-- *Hölder–Markov estimate.* Let {lean}`P` be a measure on $`C([a, b], X)` concentrated on curves
+absolutely continuous on $`[a, b]`, and $`1 \le p`. For $`\eta > 0` and every {lean}`δ`, the curves
+with two times closer than {lean}`δ` at which their values are at least {lean}`η` apart have
+{lean}`P`-measure at most $`\delta^{p - 1} \cdot \left(\int A_p \, dP\right) / \eta^p`, where $`A_p`
+is the {lean}`p`-action over $`[a, b]`. -/
 theorem measure_continuity_modulus_le_lintegral_curveAction (hab : a ≤ b)
     {P : Measure C(Icc a b, X)} (hp : 1 ≤ p)
     (hAC : ∀ᵐ γ : C(Icc a b, X) ∂P, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -123,9 +129,10 @@ theorem measure_continuity_modulus_le_lintegral_curveAction (hab : a ≤ b)
   rw [← lintegral_const_mul _ hA]
   exact meas_ge_le_lintegral_div (hA.const_mul _).aemeasurable hηp hηp'
 
-/-- **Paths of bounded action are uniformly equicontinuous.** For `1 < p` and `M < ∞`, the paths
-`γ ∈ C([a, b], X)` that are absolutely continuous with `p`-action at most `M` form a uniformly
-equicontinuous family: by the Hölder estimate, `d(γ s, γ t) ^ p ≤ |t - s| ^ (p - 1) * M`. -/
+/-- *Paths of bounded action are uniformly equicontinuous.* For $`1 < p` and $`M < \infty`, the
+paths $`\gamma \in C([a, b], X)` that are absolutely continuous with {lean}`p`-action at most
+{lean}`M` form a uniformly equicontinuous family: by the Hölder estimate,
+$`d(\gamma(s), \gamma(t))^p \le |t - s|^{p - 1} \cdot M`. -/
 theorem uniformEquicontinuous_of_absolutelyContinuousOnInterval_of_curveAction_le (hab : a ≤ b)
     (hp : 1 < p) {M : ℝ≥0∞} (hM : M ≠ ∞) :
     UniformEquicontinuous fun γ : {γ : C(Icc a b, X) //
@@ -158,12 +165,13 @@ theorem uniformEquicontinuous_of_absolutelyContinuousOnInterval_of_curveAction_l
     ENNReal.ofReal_lt_ofReal_iff hη] at hlt
   exact hlt
 
-/-- **An action small in probability gives a modulus of continuity in probability.** Let `1 < p`
-and let `S` be a set of measures on `C([a, b], X)`, each concentrated on absolutely continuous
-paths, whose `p`-action is uniformly small in probability: for every `ε > 0` there is `M < ∞`
-with `P {γ | M ≤ A_p(γ)} ≤ ε` for all `P ∈ S`. Then for all `η, ε > 0` there is `δ > 0` such that,
-for every `P ∈ S`, the paths with two times closer than `δ` at which their values are at least
-`η` apart have `P`-measure at most `ε`. -/
+/-- *An action small in probability gives a modulus of continuity in probability.* Let $`1 < p` and
+let {lean}`S` be a set of measures on $`C([a, b], X)`, each concentrated on absolutely continuous
+paths, whose {lean}`p`-action is uniformly small in probability: for every $`\varepsilon > 0` there
+is $`M < \infty` with $`P\{\gamma \mid M \le A_p(\gamma)\} \le \varepsilon` for all $`P \in S`. Then
+for all $`\eta, \varepsilon > 0` there is $`\delta > 0` such that, for every $`P \in S`, the paths
+with two times closer than $`\delta` at which their values are at least {lean}`η` apart have
+$`P`-measure at most {lean}`ε`. -/
 theorem exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_curveAction
     (hab : a ≤ b) (hp : 1 < p) {S : Set (Measure C(Icc a b, X))}
     (hAC : ∀ P ∈ S, ∀ᵐ γ : C(Icc a b, X) ∂P, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -188,11 +196,12 @@ theorem exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_curveA
     _ ≤ 0 + ε := (measure_union_le _ _).trans (add_le_add (ae_iff.mp (hAC P hP)).le (hMS P hP))
     _ = ε := zero_add ε
 
-/-- **A bounded expected action gives a modulus of continuity in probability.** Let `1 < p` and
-let `S` be a set of measures on `C([a, b], X)`, each concentrated on absolutely continuous paths,
-with uniformly bounded expected `p`-action `∫ A_p dP ≤ C < ∞`. Then for all `η, ε > 0` there is
-`δ > 0` such that, for every `P ∈ S`, paths with two times closer than `δ` at which their values
-are at least `η` apart have `P`-measure at most `ε`. -/
+/-- *A bounded expected action gives a modulus of continuity in probability.* Let $`1 < p` and let
+{lean}`S` be a set of measures on $`C([a, b], X)`, each concentrated on absolutely continuous paths,
+with uniformly bounded expected {lean}`p`-action $`\int A_p \, dP \le C < \infty`. Then for all
+$`\eta, \varepsilon > 0` there is $`\delta > 0` such that, for every $`P \in S`, paths with two
+times closer than $`\delta` at which their values are at least {lean}`η` apart have $`P`-measure at
+most {lean}`ε`. -/
 theorem exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le
     (hab : a ≤ b) (hp : 1 < p) {S : Set (Measure C(Icc a b, X))} {C : ℝ≥0∞} (hC : C ≠ ∞)
     (hAC : ∀ P ∈ S, ∀ᵐ γ : C(Icc a b, X) ∂P, AbsolutelyContinuousOnInterval (IccExtend hab γ) a b)
@@ -218,10 +227,11 @@ theorem exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_linteg
   gcongr
   exact hA P hP
 
-/-- **Tightness of laws of curves with bounded expected action.** Let `X` be a complete pseudometric
-space, `1 < p`, and `D ⊆ [a, b]` dense. A set `S` of measures on `C([a, b], X)` is tight if the time
-marginals at the times of `D` are tight and its members are concentrated on absolutely continuous
-paths with uniformly bounded expected `p`-action `∫ A_p dP ≤ C < ∞`. -/
+/-- *Tightness of laws of curves with bounded expected action.* Let {lean}`X` be a complete
+pseudometric space, $`1 < p`, and $`D \subseteq [a, b]` dense. A set {lean}`S` of measures on
+$`C([a, b], X)` is tight if the time marginals at the times of {lean}`D` are tight and its members
+are concentrated on absolutely continuous paths with uniformly bounded expected {lean}`p`-action
+$`\int A_p \, dP \le C < \infty`. -/
 theorem isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le
     [MeasurableSpace X] [BorelSpace X] [CompleteSpace X] (hab : a ≤ b) (hp : 1 < p)
     {S : Set (Measure C(Icc a b, X))} {D : Set (Icc a b)} (hD : Dense D)
@@ -235,9 +245,10 @@ theorem isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_linte
     (exists_continuity_modulus_le_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le
       hab hp hC hAC hA)
 
-/-- **Closedness of the laws of bounded expected action.** For `1 < p` and `C ≠ ∞`, the
-probability measures on `C([a, b], X)` that are concentrated on paths absolutely continuous on
-`[a, b]` and have expected `p`-action at most `C` form a closed set for the weak topology. -/
+/-- *Closedness of the laws of bounded expected action.* For $`1 < p` and $`C \ne \infty`, the
+probability measures on $`C([a, b], X)` that are concentrated on paths absolutely continuous on
+$`[a, b]` and have expected {lean}`p`-action at most {lean}`C` form a closed set for the weak
+topology. -/
 theorem isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le (hab : a ≤ b)
     (hp : 1 < p) {C : ℝ≥0∞} (hC : C ≠ ∞) :
     IsClosed {P : ProbabilityMeasure C(Icc a b, X) |
@@ -266,11 +277,12 @@ theorem isClosed_setOfPred_ae_absolutelyContinuousOnInterval_and_lintegral_le (h
     by_contra h
     simp [F, h] at hγ
 
-/-- **A bounded expected action does not give tightness.** The Dirac masses at the curves
-`γₙ(t) = t • eₙ`, `t ∈ [0, 1]`, along the standard basis vectors `eₙ` of `ℓ²` are concentrated on
-absolutely continuous paths starting at zero, of `p`-action at most `1` for every `p ≥ 0`, but they
-do not form a tight set of measures on `C([0, 1], ℓ²)`. The hypothesis on the time marginals of
-`isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`
+/-- *A bounded expected action does not give tightness.* The Dirac masses at the curves
+$`\gamma_n(t) = t \cdot e_n`, $`t \in [0, 1]`, along the standard basis vectors $`e_n` of
+$`\mathcal{l}^2` are concentrated on absolutely continuous paths starting at zero, of $`p`-action at
+most $`1` for every $`p \ge 0`, but they do not form a tight set of measures on
+$`C([0, 1], \mathcal{l}^2)`. The hypothesis on the time marginals of
+{name}`isTightMeasureSet_of_map_eval_of_absolutelyContinuousOnInterval_of_lintegral_curveAction_le`
 therefore cannot be dropped. -/
 theorem exists_lintegral_curveAction_le_one_not_isTightMeasureSet :
     ∃ γ : ℕ → C(Icc (0 : ℝ) 1, lp (fun _ : ℕ ↦ ℝ) 2),

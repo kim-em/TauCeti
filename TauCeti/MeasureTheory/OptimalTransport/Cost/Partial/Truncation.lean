@@ -7,15 +7,17 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Partial.Integrable
 
+set_option doc.verso true
+
 /-!
 # Cost truncation and the relaxed transport value
 
 For a measurable nonnegative cost and finite equal-mass marginals, the ordinary transport
-values for `min c n` increase to the relaxed transport value. Infinite costs and infinite
+values for $`\min(c, n)` increase to the relaxed transport value. Infinite costs and infinite
 relaxed values are allowed. No topology on either carrier is needed.
 
-The quantitative bridge discards the part of a coupling where `c ≥ C`. Markov's inequality
-for `min c C` bounds the discarded mass, while the retained plan has its original `c`-cost
+The quantitative bridge discards the part of a coupling where $`c \ge C`. Markov's inequality
+for $`\min(c, C)` bounds the discarded mass, while the retained plan has its original $`c`-cost
 bounded by the truncated cost of the full plan. In the other direction, bounded-cost
 completion already shows that each truncated ordinary value is at most the relaxed value.
 
@@ -45,8 +47,8 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)}
   {c : X × Y → ℝ≥0∞} {ε : ℝ≥0∞} {C : ℝ≥0}
 
-/-- If the truncated cost of a coupling is at most `C * ε`, discarding the region
-`c ≥ C` produces a partial plan of deficit at most `ε`, whose original cost is at most
+/-- If the truncated cost of a coupling is at most $`C \cdot \varepsilon`, discarding the region
+$`c \ge C` produces a partial plan of deficit at most {lean}`ε`, whose original cost is at most
 the truncated cost of the coupling. This estimate needs no finiteness of the marginals. -/
 theorem IsCoupling.partialTransportCost_le_lintegral_min (hπ : IsCoupling π μ ν)
     (hc : Measurable c) (hC : 0 < C)
@@ -78,8 +80,8 @@ theorem IsCoupling.partialTransportCost_le_lintegral_min (hπ : IsCoupling π μ
       setLIntegral_congr_fun hs fun _ hz ↦ (min_eq_left hz.le).symm
     _ ≤ ∫⁻ z, min (c z) C ∂π := setLIntegral_le_lintegral _ _
 
-/-- A truncated ordinary value strictly below `C * ε` bounds the original partial value
-with deficit `ε`. No attainment of the truncated infimum is assumed. -/
+/-- A truncated ordinary value strictly below $`C \cdot \varepsilon` bounds the original partial
+value with deficit {lean}`ε`. No attainment of the truncated infimum is assumed. -/
 theorem partialTransportCost_le_transportCost_min (hc : Measurable c) (hC : 0 < C)
     (hcost : transportCost (fun z ↦ min (c z) C) μ ν < C * ε) :
     partialTransportCost c μ ν ε ≤ transportCost (fun z ↦ min (c z) C) μ ν := by
@@ -90,7 +92,7 @@ theorem partialTransportCost_le_transportCost_min (hc : Measurable c) (hC : 0 < 
 
 variable [IsFiniteMeasure μ]
 
-/-- **The relaxed transport value is the supremum of the truncated ordinary values.**
+/-- *The relaxed transport value is the supremum of the truncated ordinary values.*
 For finite equal-mass marginals and a measurable cost, constant truncation converges to
 the relaxed value, including when that value is infinite. -/
 theorem relaxedTransportCost_eq_iSup_transportCost_min (hmass : μ univ = ν univ)

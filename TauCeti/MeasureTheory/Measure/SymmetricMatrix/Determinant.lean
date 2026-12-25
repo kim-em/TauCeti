@@ -7,24 +7,27 @@ module
 
 public import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular symmetric matrices are Lebesgue-null
 
 The determinant is a polynomial in the upper-triangular coordinates, and it is nonzero because
 the identity matrix has determinant one. The zero locus of a nonzero polynomial is
-Lebesgue-null, so the singular symmetric matrices are `TauCeti.symmetricLebesgue`-null.
+Lebesgue-null, so the singular symmetric matrices are {name}`TauCeti.symmetricLebesgue`-null.
 
 This is what makes the degenerate Gaussian-Gram Wishart laws singular with respect to
-`symmetricLebesgue`.
+{forward_lean (ns := TauCeti)}`symmetricLebesgue`.
 
 ## Main declarations
 
-* `TauCeti.measurableSet_setOfPred_det_eq_zero` — the singular matrices are measurable.
-* `TauCeti.symmetricLebesgue_setOf_det_eq_zero` — the singular matrices are
-  `symmetricLebesgue`-null.
-* `TauCeti.mutuallySingular_symmetricLebesgue_of_ae_det_eq_zero` — a measure carried by the
-  singular matrices is singular with respect to `symmetricLebesgue`.
+* {forward}`TauCeti.measurableSet_setOfPred_det_eq_zero` — the singular matrices are measurable.
+* {forward}`TauCeti.symmetricLebesgue_setOf_det_eq_zero` — the singular matrices are
+  {forward_lean (ns := TauCeti)}`symmetricLebesgue`-null.
+* {forward}`TauCeti.mutuallySingular_symmetricLebesgue_of_ae_det_eq_zero` — a measure carried by the
+  singular matrices is singular with respect to {forward_lean (ns := TauCeti)}`symmetricLebesgue`.
 -/
 
 public section
@@ -82,7 +85,7 @@ theorem measurableSet_setOfPred_det_eq_zero (p : ℕ) :
       (A : Matrix (Fin p) (Fin p) ℝ).det = 0} :=
   (isClosed_eq (Continuous.matrix_det continuous_subtypeVal) continuous_const).measurableSet
 
-/-- The singular symmetric matrices form a `symmetricLebesgue`-null set. -/
+/-- The singular symmetric matrices form a {name}`symmetricLebesgue`-null set. -/
 theorem symmetricLebesgue_setOf_det_eq_zero (p : ℕ) :
     symmetricLebesgue p
       {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -99,7 +102,7 @@ theorem symmetricLebesgue_setOf_det_eq_zero (p : ℕ) :
   exact (symmetricDetPolynomial p).volume_setOfPred_eval_eq_zero (symmetricDetPolynomial_ne_zero p)
 
 /-- A measure carried by the singular symmetric matrices has no density: it is singular with
-respect to `symmetricLebesgue`, which does not charge them. -/
+respect to {name}`symmetricLebesgue`, which does not charge them. -/
 theorem mutuallySingular_symmetricLebesgue_of_ae_det_eq_zero {p : ℕ}
     {μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))}
     (h : ∀ᵐ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ∂μ,

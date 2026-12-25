@@ -8,37 +8,43 @@ module
 public import Mathlib.MeasureTheory.Measure.TotalVariation.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation through densities
 
-For finite measures `P` and `Q` with densities `p = dP/dμ` and `q = dQ/dμ` relative to a σ-finite
-measure `μ` dominating both, the total variation distance is the `L¹(μ)` distance of the
-densities:
+For finite measures $`P` and $`Q` with densities $`p = dP/d\mu` and $`q = dQ/d\mu` relative to a
+σ-finite measure $`\mu` dominating both, the total variation distance is the $`L^1(\mu)` distance of
+the densities:
 
-```text
+```
 tvDist P Q = ∫ |p - q| dμ.
 ```
 
-Mathlib's `MeasureTheory.tvDist_eq_integral_abs_rnDeriv_of_ac` is the case `μ = Q`; the form here
-allows any dominating measure, such as `P + Q`, which dominates every pair of finite measures.
+Mathlib's {name}`MeasureTheory.tvDist_eq_integral_abs_rnDeriv_of_ac` is the case $`\mu = Q`; the
+form here allows any dominating measure, such as $`P + Q`, which dominates every pair of finite
+measures.
 
-For probability measures this gives *Scheffé's identity*: the overlap `∫ min p q dμ` of the two
-densities is `1 - tvDist P Q / 2`. The overlap is the least total error of a test between `P` and
-`Q`, and it is the quantity that the Le Cam and Bretagnolle–Huber inequalities bound from below.
+For probability measures this gives _Scheffé's identity_: the overlap $`\int \min(p, q) \, d\mu` of
+the two densities is {forward_lean (ns := MeasureTheory)}`1 - tvDist P Q / 2`. The overlap is the
+least total error of a test between $`P` and $`Q`, and it is the quantity that the Le Cam and
+Bretagnolle–Huber inequalities bound from below.
 
 ## Main results
 
-* `MeasureTheory.isHahnDecomposition_setOf_toReal_rnDeriv_le`: the set `{dP/dμ ≤ dQ/dμ}` is a Hahn
-  decomposition for `P` and `Q`;
-* `MeasureTheory.tvDist_eq_integral_abs_rnDeriv_sub_rnDeriv`: `tvDist P Q = ∫ |p - q| dμ` for any
-  σ-finite `μ` dominating the finite measures `P` and `Q`;
-* `MeasureTheory.integral_min_rnDeriv_eq_one_sub_tvDist_div_two`: Scheffé's identity
-  `∫ min p q dμ = 1 - tvDist P Q / 2` for probability measures.
+* {forward}`MeasureTheory.isHahnDecomposition_setOf_toReal_rnDeriv_le`: the set
+  $`\{dP/d\mu \le dQ/d\mu\}` is a Hahn decomposition for $`P` and $`Q`;
+* {forward}`MeasureTheory.tvDist_eq_integral_abs_rnDeriv_sub_rnDeriv`:
+  $`\operatorname{tvDist}(P, Q) = \int |p - q| \, d\mu` for any σ-finite $`\mu` dominating the
+  finite measures $`P` and $`Q`;
+* {forward}`MeasureTheory.integral_min_rnDeriv_eq_one_sub_tvDist_div_two`: Scheffé's identity
+  $`\int \min(p, q) \, d\mu = 1 - \operatorname{tvDist}(P, Q) / 2` for probability measures.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Lemma 2.1, p. 84.
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Lemma 2.1, p. 84.
 -/
 
 public section
@@ -49,8 +55,8 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {P Q μ : Measure α}
 
-/-- The set where the density of `P` with respect to a common dominating σ-finite measure `μ` lies
-below that of `Q` is a Hahn decomposition for `P` and `Q`. -/
+/-- The set where the density of {lean}`P` with respect to a common dominating σ-finite measure
+{lean}`μ` lies below that of {lean}`Q` is a Hahn decomposition for {lean}`P` and {lean}`Q`. -/
 theorem isHahnDecomposition_setOf_toReal_rnDeriv_le [SigmaFinite P] [SigmaFinite Q]
     [SigmaFinite μ] (hP : P ≪ μ) (hQ : Q ≪ μ) :
     IsHahnDecomposition P Q {x | (P.rnDeriv μ x).toReal ≤ (Q.rnDeriv μ x).toReal} := by
@@ -74,8 +80,9 @@ theorem isHahnDecomposition_setOf_toReal_rnDeriv_le [SigmaFinite P] [SigmaFinite
       ae_restrict_of_ae (Q.rnDeriv_ne_top μ)] with x hx hPx hQx
     exact (ENNReal.toReal_le_toReal hQx hPx).1 (not_le.1 hx).le
 
-/-- The total variation distance between finite measures `P` and `Q` is the `L¹(μ)` distance
-`∫ |dP/dμ - dQ/dμ| dμ` of their densities, for every σ-finite measure `μ` dominating both. -/
+/-- The total variation distance between finite measures {lean}`P` and {lean}`Q` is the $`L^1(\mu)`
+distance $`\int |dP/d\mu - dQ/d\mu| \, d\mu` of their densities, for every σ-finite measure
+{lean}`μ` dominating both. -/
 theorem tvDist_eq_integral_abs_rnDeriv_sub_rnDeriv [IsFiniteMeasure P] [IsFiniteMeasure Q]
     [SigmaFinite μ] (hP : P ≪ μ) (hQ : Q ≪ μ) :
     tvDist P Q = ∫ x, |(P.rnDeriv μ x).toReal - (Q.rnDeriv μ x).toReal| ∂μ := by
@@ -99,9 +106,9 @@ theorem tvDist_eq_integral_abs_rnDeriv_sub_rnDeriv [IsFiniteMeasure P] [IsFinite
     rw [abs_of_nonneg (sub_nonneg.2 (not_le.1 hx).le)]
   linarith [h.tvDist_eq, integral_add_compl h.measurableSet habs]
 
-/-- **Scheffé's identity.** For probability measures `P` and `Q` and a σ-finite measure `μ`
-dominating both, the overlap `∫ min (dP/dμ) (dQ/dμ) dμ` of the densities is
-`1 - tvDist P Q / 2`. -/
+/-- *Scheffé's identity.* For probability measures {lean}`P` and {lean}`Q` and a σ-finite measure
+{lean}`μ` dominating both, the overlap $`\int \min(dP/d\mu, dQ/d\mu) \, d\mu` of the densities is
+{lean}`1 - tvDist P Q / 2`. -/
 theorem integral_min_rnDeriv_eq_one_sub_tvDist_div_two [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] [SigmaFinite μ] (hP : P ≪ μ) (hQ : Q ≪ μ) :
     ∫ x, min (P.rnDeriv μ x).toReal (Q.rnDeriv μ x).toReal ∂μ = 1 - tvDist P Q / 2 := by

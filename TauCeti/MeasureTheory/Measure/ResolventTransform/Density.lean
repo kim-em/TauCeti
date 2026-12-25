@@ -15,23 +15,26 @@ import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.Cauchy.ApproximateIdentity
 
+set_option doc.verso true
+
 /-!
 # Recovering a density from the resolvent transform
 
 When the vertical boundary values of the imaginary resolvent transform of a finite measure
 exist everywhere on an open set and are continuous there, the restricted measure has those
-values divided by `π` as its density. This local form allows atoms or singular mass elsewhere.
+values divided by $`\pi` as its density. This local form allows atoms or singular mass elsewhere.
 
 The interval inversion formula and Fatou's lemma show that the proposed density defines a
-submeasure. Its transform has the given boundary values by the Cauchy approximate identity,
-which uses Mathlib's `tendsto_integral_comp_smul_smul_of_integrable'`. The remaining positive
-measure has zero boundary values, and a closed-ball mass bound shows that it gives no mass to
-the open set. Both measure comparisons use Mathlib's `Besicovitch.vitaliFamily` and
-`VitaliFamily.measure_le_of_frequently_le`.
+submeasure. Its transform has the given boundary values by the Cauchy approximate identity, which
+uses Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.PeakFunction")}`tendsto_integral_comp_smul_smul_of_integrable'`.
+The remaining positive measure has zero boundary values, and a closed-ball mass bound shows that it
+gives no mass to the open set. Both measure comparisons use Mathlib's
+{name}`Besicovitch.vitaliFamily` and {name}`VitaliFamily.measure_le_of_frequently_le`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, §2.4.1,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, §2.4.1,
   for Stieltjes inversion.
 -/
 
@@ -216,9 +219,10 @@ private theorem tendsto_im_resolventTransform_sub_of_tendsto {ν : Measure ℝ}
 
 namespace Measure
 
-/-- **Stieltjes inversion for a continuous boundary density.** If the imaginary resolvent
-transform divided by `π` tends vertically to a function `f` at every point of an open set
-`s` and `f` is continuous there, then the finite measure has Lebesgue density `f` on `s`. -/
+/-- *Stieltjes inversion for a continuous boundary density.* If the imaginary resolvent transform
+divided by $`\pi` tends vertically to a function {lean}`f` at every point of an open set {lean}`s`
+and {lean}`f` is continuous there, then the finite measure has Lebesgue density {lean}`f` on
+{lean}`s`. -/
 theorem restrict_eq_withDensity_of_tendsto_im_resolventTransform (μ : Measure ℝ) [IsFiniteMeasure μ]
     {s : Set ℝ} (hs : IsOpen s) {f : ℝ → ℝ} (hf : ContinuousOn f s)
     (h : ∀ x ∈ s, Tendsto (fun η : ℝ ↦ π⁻¹ * (resolventTransform μ (x + η * I)).im)

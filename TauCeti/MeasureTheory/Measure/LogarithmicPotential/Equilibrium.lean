@@ -8,39 +8,46 @@ module
 public import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Potential
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of equilibrium measures
 
 On a second-countable metric space, Prokhorov's theorem shows that the probability measures carried
-by a compact set `K` form a compact set in the weak topology. Combining this with lower
+by a compact set $`K` form a compact set in the weak topology. Combining this with lower
 semicontinuity of the logarithmic energy
-(`MeasureTheory.ProbabilityMeasure.lowerSemicontinuousOn_logarithmicEnergy`) yields the existence
-of an **equilibrium measure** (`MeasureTheory.ProbabilityMeasure.IsEquilibriumMeasure K μ`) — a
-probability measure carried by `K` that minimizes `logarithmicEnergy`, so that
-`exp (-I(μ)) = TauCeti.logarithmicCapacity K` — for every nonempty compact set `K`.
+({name}`MeasureTheory.ProbabilityMeasure.lowerSemicontinuousOn_logarithmicEnergy`) yields the
+existence of an *equilibrium measure*
+({forward_lean}`MeasureTheory.ProbabilityMeasure.IsEquilibriumMeasure K μ`) — a
+probability measure carried by $`K` that minimizes
+{name (full := MeasureTheory.ProbabilityMeasure.logarithmicEnergy)}`logarithmicEnergy`, so that
+$`\exp(-I(\mu)) = \operatorname{logarithmicCapacity}(K)` — for every nonempty compact set $`K`.
 
 ## Main definitions
 
-* `MeasureTheory.ProbabilityMeasure.IsEquilibriumMeasure K μ`: predicate that `μ` is carried by `K`
-  and minimizes `logarithmicEnergy` among probability measures carried by `K`.
+* {forward_lean}`MeasureTheory.ProbabilityMeasure.IsEquilibriumMeasure K μ`: predicate that
+  $`\mu` is carried by $`K` and minimizes
+  {name (full := MeasureTheory.ProbabilityMeasure.logarithmicEnergy)}`logarithmicEnergy` among
+  probability measures carried by $`K`.
 
 ## Main statements
 
-* `MeasureTheory.ProbabilityMeasure.isEquilibriumMeasure_iff`: characterizing equivalence.
-* `MeasureTheory.ProbabilityMeasure.exists_isEquilibriumMeasure`: every nonempty compact set carries
-  an equilibrium measure.
-* `IsEquilibriumMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity` (in namespace
-  `MeasureTheory.ProbabilityMeasure`): any equilibrium measure of a compact set `K` satisfies
-  `exp (-I(μ)) = logarithmicCapacity K`.
-* `IsCompact.exists_exp_neg_logarithmicEnergy_eq_logarithmicCapacity`: every nonempty compact set
-  carries a probability measure attaining `TauCeti.logarithmicCapacity K`.
+* {forward}`MeasureTheory.ProbabilityMeasure.isEquilibriumMeasure_iff`: characterizing equivalence.
+* {forward}`MeasureTheory.ProbabilityMeasure.exists_isEquilibriumMeasure`: every nonempty compact
+  set carries an equilibrium measure.
+* {forward (full := MeasureTheory.ProbabilityMeasure.IsEquilibriumMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity)}`IsEquilibriumMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity`
+  (in namespace {name}`MeasureTheory.ProbabilityMeasure`): any equilibrium measure of a compact set
+  $`K` satisfies $`\exp(-I(\mu)) = \operatorname{logarithmicCapacity}(K)`.
+* {forward}`IsCompact.exists_exp_neg_logarithmicEnergy_eq_logarithmicCapacity`: every nonempty
+  compact set carries a probability measure attaining {name}`TauCeti.logarithmicCapacity` of $`K`.
 
 ## References
 
-* S. V. Borodachov, D. P. Hardin and E. B. Saff, *Discrete Energy on Rectifiable Sets*, §4.1,
+* S. V. Borodachov, D. P. Hardin and E. B. Saff, _Discrete Energy on Rectifiable Sets_, §4.1,
   Lemma 4.1.3.
-* J. B. Conway, *Functions of One Complex Variable II*, Chapter 21, Theorem 7.9.
+* J. B. Conway, _Functions of One Complex Variable II_, Chapter 21, Theorem 7.9.
 -/
 
 public section
@@ -55,14 +62,15 @@ section Equilibrium
 
 variable {α : Type*} [PseudoEMetricSpace α] [MeasurableSpace α]
 
-/-- A probability measure `μ` is an **equilibrium measure** for a set `K` if it is carried by `K`
-and minimizes `logarithmicEnergy` among all probability measures carried by `K`. -/
+/-- A probability measure {lean}`μ` is an *equilibrium measure* for a set {lean}`K` if it is carried
+by {lean}`K` and minimizes {name}`logarithmicEnergy` among all probability measures carried by
+{lean}`K`. -/
 def IsEquilibriumMeasure (K : Set α) (μ : ProbabilityMeasure α) : Prop :=
   (μ : Measure α) Kᶜ = 0 ∧
     IsMinOn (fun ν : ProbabilityMeasure α ↦ ν.logarithmicEnergy)
       {ν : ProbabilityMeasure α | (ν : Measure α) Kᶜ = 0} μ
 
-/-- Characterization of `IsEquilibriumMeasure`. -/
+/-- Characterization of {name}`IsEquilibriumMeasure`. -/
 theorem isEquilibriumMeasure_iff {K : Set α} {μ : ProbabilityMeasure α} :
     IsEquilibriumMeasure K μ ↔
       (μ : Measure α) Kᶜ = 0 ∧
@@ -70,7 +78,8 @@ theorem isEquilibriumMeasure_iff {K : Set α} {μ : ProbabilityMeasure α} :
           μ.logarithmicEnergy ≤ ν.logarithmicEnergy := by
   simp only [IsEquilibriumMeasure, isMinOn_iff, Set.mem_ofPred_eq]
 
-/-- An equilibrium measure of a compact set `K` satisfies `exp (-I(μ)) = logarithmicCapacity K`. -/
+/-- An equilibrium measure of a compact set {lean}`K` satisfies
+$`\exp(-I(\mu)) = \operatorname{logarithmicCapacity}(K)`. -/
 theorem IsEquilibriumMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity {K : Set α}
     {μ : ProbabilityMeasure α} (hK : IsCompact K) (hμ : IsEquilibriumMeasure K μ) :
     EReal.exp (-μ.logarithmicEnergy) = TauCeti.logarithmicCapacity K := by
@@ -85,8 +94,8 @@ theorem IsEquilibriumMeasure.exp_neg_logarithmicEnergy_eq_logarithmicCapacity {K
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X]
 
-/-- **Existence of an equilibrium measure**: every nonempty compact set `K` carries an equilibrium
-measure minimizing `MeasureTheory.ProbabilityMeasure.logarithmicEnergy`. -/
+/-- *Existence of an equilibrium measure*: every nonempty compact set {lean}`K` carries an
+equilibrium measure minimizing {name}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy`. -/
 theorem exists_isEquilibriumMeasure {K : Set X} (hK : IsCompact K) (hne : K.Nonempty) :
     ∃ μ : ProbabilityMeasure X, IsEquilibriumMeasure K μ := by
   let S : Set (ProbabilityMeasure X) := {ν : ProbabilityMeasure X | (ν : Measure X) Kᶜ = 0}
@@ -114,9 +123,9 @@ namespace TauCeti
 
 open MeasureTheory Set
 
-/-- Every nonempty compact set `K` in a second-countable metric space carries a probability measure
-`μ` with `exp (-I(μ)) = TauCeti.logarithmicCapacity K`, i.e. an equilibrium measure attaining the
-capacity. -/
+/-- Every nonempty compact set {lean}`K` in a second-countable metric space carries a probability
+measure $`\mu` with $`\exp(-I(\mu)) = \operatorname{logarithmicCapacity}(K)`, i.e. an equilibrium
+measure attaining the capacity. -/
 theorem _root_.IsCompact.exists_exp_neg_logarithmicEnergy_eq_logarithmicCapacity
     {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
     {K : Set X} (hK : IsCompact K) (hne : K.Nonempty) :

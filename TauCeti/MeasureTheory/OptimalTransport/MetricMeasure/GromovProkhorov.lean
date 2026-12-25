@@ -9,89 +9,97 @@ public import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 public import TauCeti.MeasureTheory.Measure.LevyProkhorovMetric
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.TransportationDistance.Basic
 public import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gromov–Prokhorov distance
 
-Two measures `μ` on an extended pseudometric space `X` and `ν` on another such space `Y` are
-compared by the *Gromov–Prokhorov distance*: the least Lévy–Prokhorov distance between isometric
-copies of them in a common space. As for Sturm's transportation distance `TauCeti.sturmEDist`, the
-common space can be taken to be the disjoint union `X ⊕ Y`, glued by a metric coupling `f`
-(`TauCeti.IsMetricCoupling`), so
+Two measures $`\mu` on an extended pseudometric space $`X` and $`\nu` on another such space $`Y` are
+compared by the _Gromov–Prokhorov distance_: the least Lévy–Prokhorov distance between isometric
+copies of them in a common space. As for Sturm's transportation distance {name}`TauCeti.sturmEDist`,
+the common space can be taken to be the disjoint union $`X \oplus Y`, glued by a metric coupling
+$`f` ({name}`TauCeti.IsMetricCoupling`), so
 
-`d_GP (μ, ν) = ⨅ f, d_LP (inl_# μ, inr_# ν)`,
+$`d_{GP}(\mu, \nu) = \inf_f d_{LP}(\operatorname{inl}_\# \mu, \operatorname{inr}_\# \nu)`,
 
-the Lévy–Prokhorov distance `MeasureTheory.levyProkhorovEDist` being computed for the glued
-pseudometric `TauCeti.IsMetricCoupling.pseudoEMetricSpace`. Every other pair of a.e.-measurable
-isometric embeddings into a common space with measurable open sets gives an upper bound
-(`TauCeti.gromovProkhorovEDist_le_levyProkhorovEDist_map`), so allowing arbitrary common spaces
-would not lower the infimum.
+the Lévy–Prokhorov distance {name}`MeasureTheory.levyProkhorovEDist` being computed for the glued
+pseudometric {name}`TauCeti.IsMetricCoupling.pseudoEMetricSpace`. Every other pair of
+a.e.-measurable isometric embeddings into a common space with measurable open sets gives an upper
+bound ({forward}`TauCeti.gromovProkhorovEDist_le_levyProkhorovEDist_map`), so allowing arbitrary
+common spaces would not lower the infimum.
 
 Placing the spaces side by side, the Lévy–Prokhorov condition only involves the cross distances:
-`d_GP (μ, ν) ≤ δ` as soon as some metric coupling `f` satisfies
-`μ A ≤ ν {y | ∃ x ∈ A, f x y < δ} + δ` and `ν C ≤ μ {x | ∃ y ∈ C, f x y < δ} + δ` for all
-measurable `A` and `C` (`TauCeti.gromovProkhorovEDist_le_of_isMetricCoupling`), and conversely
-`d_GP (μ, ν) < δ` provides such a coupling
-(`TauCeti.exists_isMetricCoupling_of_gromovProkhorovEDist_lt`).
+$`d_{GP}(\mu, \nu) \le \delta` as soon as some metric coupling $`f` satisfies
+$`\mu(A) \le \nu(\{y \mid \exists x \in A, f(x, y) < \delta\}) + \delta` and
+$`\nu(C) \le \mu(\{x \mid \exists y \in C, f(x, y) < \delta\}) + \delta` for all measurable $`A` and
+$`C` ({forward}`TauCeti.gromovProkhorovEDist_le_of_isMetricCoupling`), and conversely
+$`d_{GP}(\mu, \nu) < \delta` provides such a coupling
+({forward}`TauCeti.exists_isMetricCoupling_of_gromovProkhorovEDist_lt`).
 
 For a fixed metric coupling, the glued Lévy–Prokhorov edistance is bounded by the two set
-inequalities (`TauCeti.levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling`), and conversely the
-set inequalities follow from a strict glued-distance bound
-(`TauCeti.measure_le_of_levyProkhorovEDist_map_inl_inr_lt`). Isometric embeddings give a
+inequalities ({forward}`TauCeti.levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling`), and
+conversely the set inequalities follow from a strict glued-distance bound
+({forward}`TauCeti.measure_le_of_levyProkhorovEDist_map_inl_inr_lt`). Isometric embeddings give a
 glued-distance bound by the Lévy–Prokhorov edistance in their common space
-(`TauCeti.levyProkhorovEDist_map_inl_inr_le_of_isometry`). When the open sets of the middle space
-are measurable, the glued distance for a composite coupling is at most the sum of those for the
-two couplings (`TauCeti.IsMetricCoupling.levyProkhorovEDist_map_inl_inr_comp_le`). The distance
-coupling of a space with itself makes the glued Lévy–Prokhorov edistance equal to the original one
-(`TauCeti.levyProkhorovEDist_map_inl_inr_isMetricCoupling_edist`).
+({forward}`TauCeti.levyProkhorovEDist_map_inl_inr_le_of_isometry`). When the open sets of the middle
+space are measurable, the glued distance for a composite coupling is at most the sum of those for
+the two couplings ({forward}`TauCeti.IsMetricCoupling.levyProkhorovEDist_map_inl_inr_comp_le`). The
+distance coupling of a space with itself makes the glued Lévy–Prokhorov edistance equal to the
+original one ({forward}`TauCeti.levyProkhorovEDist_map_inl_inr_isMetricCoupling_edist`).
 
-* The distance is symmetric (`TauCeti.gromovProkhorovEDist_comm`), at most the Lévy–Prokhorov
-  distance on a single space (`TauCeti.gromovProkhorovEDist_le_levyProkhorovEDist`), and at most the
-  larger of the two masses (`TauCeti.gromovProkhorovEDist_le_max_measure_univ`).
+* The distance is symmetric ({forward}`TauCeti.gromovProkhorovEDist_comm`), at most the
+  Lévy–Prokhorov distance on a single space
+  ({forward}`TauCeti.gromovProkhorovEDist_le_levyProkhorovEDist`), and at most the larger of the two
+  masses ({forward}`TauCeti.gromovProkhorovEDist_le_max_measure_univ`).
 * It satisfies the triangle inequality whenever the open sets of the middle space are measurable
-  (`TauCeti.gromovProkhorovEDist_triangle`): metric couplings glue along the middle space
-  (`TauCeti.IsMetricCoupling.comp`), and the two Lévy–Prokhorov conditions compose. Unlike the
+  ({forward}`TauCeti.gromovProkhorovEDist_triangle`): metric couplings glue along the middle space
+  ({name}`TauCeti.IsMetricCoupling.comp`), and the two Lévy–Prokhorov conditions compose. Unlike the
   transportation distance, no gluing of couplings of measures is needed, so there is no standard
   Borel hypothesis.
-* It only depends on the isomorphism classes of metric-measure spaces: a measure and its image
-  under an isometry are at distance `0` (`TauCeti.gromovProkhorovEDist_map_eq_zero`), replacing a
-  measure by such an image does not change any distance (`TauCeti.gromovProkhorovEDist_map_left`),
-  hence measure-preserving isometries preserve the distance
-  (`TauCeti.MeasurePreservingIsometry.gromovProkhorovEDist_left`) and a metric-measure space may be
-  replaced by its support (`TauCeti.MetricMeasureSpace.gromovProkhorovEDist_supportSpace`).
-* It is controlled by Sturm's transportation distance. If a coupling `π` of the measures gives mass
-  at most `δ` to the pairs at cross distance at least `δ`, then `d_GP (μ, ν) ≤ δ`
-  (`TauCeti.gromovProkhorovEDist_le_of_isCoupling`), which is the easy half of Strassen's theorem.
-  With Markov's inequality this gives `d_GP ≤ D_p ^ (p / (p + 1))` for `0 < p < ∞`
-  (`TauCeti.gromovProkhorovEDist_le_sturmEDist_rpow`) and `d_GP ≤ D_∞`
-  (`TauCeti.gromovProkhorovEDist_le_sturmEDist_top`). So convergence for `D_p` implies
+* It only depends on the isomorphism classes of metric-measure spaces: a measure and its image under
+  an isometry are at distance $`0` ({forward}`TauCeti.gromovProkhorovEDist_map_eq_zero`), replacing
+  a measure by such an image does not change any distance
+  ({forward}`TauCeti.gromovProkhorovEDist_map_left`), hence measure-preserving isometries preserve
+  the distance ({forward}`TauCeti.MeasurePreservingIsometry.gromovProkhorovEDist_left`) and a
+  metric-measure space may be replaced by its support
+  ({forward}`TauCeti.MetricMeasureSpace.gromovProkhorovEDist_supportSpace`).
+* It is controlled by Sturm's transportation distance. If a coupling $`\pi` of the measures gives
+  mass at most $`\delta` to the pairs at cross distance at least $`\delta`, then
+  $`d_{GP}(\mu, \nu) \le \delta` ({forward}`TauCeti.gromovProkhorovEDist_le_of_isCoupling`), which
+  is the easy half of Strassen's theorem. With Markov's inequality this gives
+  $`d_{GP} \le D_p^{p / (p + 1)}` for $`0 < p < \infty`
+  ({forward}`TauCeti.gromovProkhorovEDist_le_sturmEDist_rpow`) and $`d_{GP} \le D_\infty`
+  ({forward}`TauCeti.gromovProkhorovEDist_le_sturmEDist_top`). So convergence for $`D_p` implies
   Gromov–Prokhorov convergence.
 
 ## Main definitions
 
-* `TauCeti.gromovProkhorovEDist μ ν`: the infimum, over the metric couplings `f` of `X` and `Y`, of
-  the Lévy–Prokhorov distance between the copies of `μ` and `ν` in `X ⊕ Y` glued by `f`.
+* {forward_lean}`TauCeti.gromovProkhorovEDist μ ν`: the infimum, over the metric couplings $`f`
+  of $`X` and $`Y`, of the Lévy–Prokhorov distance between the copies of $`\mu` and $`\nu` in
+  $`X \oplus Y` glued by $`f`.
 
 ## Implementation notes
 
-The measures are raw `MeasureTheory.Measure`s, and the disjoint union carries its own measurable
-structure, for which both inclusions are measurable embeddings (`MeasurableEmbedding.inl`). The
-glued pseudometric is used only through the Lévy–Prokhorov distance, which needs no topology, so
-it never meets the topology of the disjoint union.
+The measures are raw {name}`MeasureTheory.Measure`s, and the disjoint union carries its own
+measurable structure, for which both inclusions are measurable embeddings
+({name}`MeasurableEmbedding.inl`). The glued pseudometric is used only through the Lévy–Prokhorov
+distance, which needs no topology, so it never meets the topology of the disjoint union.
 
 ## References
 
 * R. Abraham, J.-F. Delmas and P. Hoscheit, *A note on the Gromov–Hausdorff–Prokhorov distance
   between (locally) compact metric measure spaces*, Electron. J. Probab. 18 (2013), paper
   no. 14; read in arXiv:1202.5464v1, Lemma 4.2, p. 8, for the set-chaining argument of
-  `TauCeti.IsMetricCoupling.measure_le_comp`.
+  {forward}`TauCeti.IsMetricCoupling.measure_le_comp`.
 * A. Greven, P. Pfaffelhuber and A. Winter, *Convergence in distribution of random metric measure
   spaces (Λ-coalescent measure trees)*, Probab. Theory Related Fields 145 (2009), 285--322, §5,
   Definition 5.1 and Remark 5.2(ii), for the Gromov–Prokhorov metric as an infimum of Prokhorov
   distances over common isometric embeddings.
-* V. Strassen, *The existence of probability measures with given marginals*, Ann. Math. Statist.
+* V. Strassen, _The existence of probability measures with given marginals_, Ann. Math. Statist.
   36 (1965), 423--439, for the comparison of the Prokhorov distance with couplings.
-* A. L. Gibbs and F. E. Su, *On choosing and bounding probability metrics*, Int. Stat. Rev. 70
+* A. L. Gibbs and F. E. Su, _On choosing and bounding probability metrics_, Int. Stat. Rev. 70
   (2002), 419--435, Theorem 2, for the bound of the Prokhorov distance by the Wasserstein distance.
 -/
 
@@ -108,20 +116,22 @@ variable {X X' Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace X'] [Pseu
   [PseudoEMetricSpace Z] [MeasurableSpace X] [MeasurableSpace X'] [MeasurableSpace Y]
   [MeasurableSpace Z] {μ : Measure X} {ν : Measure Y} {f : X → Y → ℝ≥0∞} {δ : ℝ≥0∞}
 
-/-- The **Gromov–Prokhorov distance** of `μ` and `ν`: the infimum, over the metric couplings `f` of
-`X` and `Y`, of the Lévy–Prokhorov distance between the copies of `μ` and `ν` in the disjoint union
-`X ⊕ Y` with the pseudometric glued by `f`. This is the Gromov–Prokhorov distance of Greven,
-Pfaffelhuber and Winter with the common ambient space taken to be the disjoint union; by
-`TauCeti.gromovProkhorovEDist_le_levyProkhorovEDist_map`, a.e.-measurable isometric embeddings into
-any other common space with measurable open sets give no smaller value. -/
+/-- The *Gromov–Prokhorov distance* of {lean}`μ` and {lean}`ν`: the infimum, over the metric
+couplings $`f` of {lean}`X` and {lean}`Y`, of the Lévy–Prokhorov distance between the copies of
+{lean}`μ` and {lean}`ν` in the disjoint union $`X \oplus Y` with the pseudometric glued by $`f`.
+This is the Gromov–Prokhorov distance of Greven, Pfaffelhuber and Winter with the common ambient
+space taken to be the disjoint union; by
+{forward}`TauCeti.gromovProkhorovEDist_le_levyProkhorovEDist_map`, a.e.-measurable isometric
+embeddings into any other common space with measurable open sets give no smaller value. -/
 def gromovProkhorovEDist (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
   ⨅ (f : X → Y → ℝ≥0∞) (hf : IsMetricCoupling f),
     letI := hf.pseudoEMetricSpace
     levyProkhorovEDist (μ.map Sum.inl) (ν.map Sum.inr)
 
-/-- In the glued space of a metric coupling `f`, the Lévy–Prokhorov edistance between the two
-embedded measures is at most `δ` as soon as `f` moves every measurable set `A ⊆ X` into the set of
-points of `Y` at cross distance less than `δ` from `A` up to mass `δ`, and symmetrically. -/
+/-- In the glued space of a metric coupling {lean}`f`, the Lévy–Prokhorov edistance between the two
+embedded measures is at most {lean}`δ` as soon as {lean}`f` moves every measurable set
+$`A \subseteq X` into the set of points of {lean}`Y` at cross distance less than {lean}`δ` from $`A`
+up to mass {lean}`δ`, and symmetrically. -/
 theorem levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling (hf : IsMetricCoupling f)
     (h₁ : ∀ A, MeasurableSet A → μ A ≤ ν {y | ∃ x ∈ A, f x y < δ} + δ)
     (h₂ : ∀ C, MeasurableSet C → ν C ≤ μ {x | ∃ y ∈ C, f x y < δ} + δ) :
@@ -144,18 +154,19 @@ theorem levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling (hf : IsMetricCoup
     rw [hf.pseudoEMetricSpace_edist_inl_inr, ENNReal.ofReal_toReal hε.ne]
     exact hxy.trans hδε
 
-/-- **Upper bounds.** If some metric coupling `f` moves every measurable set `A ⊆ X` into the set
-of points of `Y` at cross distance less than `δ` from `A` up to mass `δ`, and symmetrically, then
-the Gromov–Prokhorov distance is at most `δ`. -/
+/-- *Upper bounds.* If some metric coupling {lean}`f` moves every measurable set $`A \subseteq X`
+into the set of points of {lean}`Y` at cross distance less than {lean}`δ` from $`A` up to mass
+{lean}`δ`, and symmetrically, then the Gromov–Prokhorov distance is at most {lean}`δ`. -/
 theorem gromovProkhorovEDist_le_of_isMetricCoupling (hf : IsMetricCoupling f)
     (h₁ : ∀ A, MeasurableSet A → μ A ≤ ν {y | ∃ x ∈ A, f x y < δ} + δ)
     (h₂ : ∀ C, MeasurableSet C → ν C ≤ μ {x | ∃ y ∈ C, f x y < δ} + δ) :
     gromovProkhorovEDist μ ν ≤ δ :=
   (iInf₂_le f hf).trans (levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling hf h₁ h₂)
 
-/-- If the Lévy–Prokhorov edistance in the space glued by a metric coupling `f` is less than `δ`,
-then `f` moves every measurable set `A ⊆ X` into the set of points of `Y` at cross distance less
-than `δ` from `A` up to mass `δ`, and symmetrically. -/
+/-- If the Lévy–Prokhorov edistance in the space glued by a metric coupling {lean}`f` is less than
+{lean}`δ`, then {lean}`f` moves every measurable set $`A \subseteq X` into the set of points of
+{lean}`Y` at cross distance less than {lean}`δ` from $`A` up to mass {lean}`δ`, and symmetrically.
+-/
 theorem measure_le_of_levyProkhorovEDist_map_inl_inr_lt (hf : IsMetricCoupling f)
     (h : letI := hf.pseudoEMetricSpace
       levyProkhorovEDist (μ.map Sum.inl) (ν.map Sum.inr) < δ) :
@@ -183,7 +194,7 @@ theorem measure_le_of_levyProkhorovEDist_map_inl_inr_lt (hf : IsMetricCoupling f
     exact ⟨y, hy, hxy.trans_le ENNReal.ofReal_toReal_le⟩
 
 /-- Exchanging the two spaces does not change the Lévy–Prokhorov edistance between the two
-embedded measures in the glued space: the coupling `TauCeti.IsMetricCoupling.swap` glues the
+embedded measures in the glued space: the coupling {name}`TauCeti.IsMetricCoupling.swap` glues the
 same pseudometric with the two summands exchanged. -/
 theorem levyProkhorovEDist_map_inl_inr_swap (hf : IsMetricCoupling f) (μ : Measure X)
     (ν : Measure Y) :
@@ -198,9 +209,9 @@ theorem levyProkhorovEDist_map_inl_inr_swap (hf : IsMetricCoupling f) (μ : Meas
   · obtain ⟨h₁, h₂⟩ := measure_le_of_levyProkhorovEDist_map_inl_inr_lt hf.swap hδ
     exact levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling hf h₂ h₁
 
-/-- **Lower bounds.** If the Gromov–Prokhorov distance is less than `δ`, some metric coupling `f`
-moves every measurable set `A ⊆ X` into the set of points of `Y` at cross distance less than `δ`
-from `A` up to mass `δ`, and symmetrically. -/
+/-- *Lower bounds.* If the Gromov–Prokhorov distance is less than {lean}`δ`, some metric coupling
+$`f` moves every measurable set $`A \subseteq X` into the set of points of {lean}`Y` at cross
+distance less than {lean}`δ` from $`A` up to mass {lean}`δ`, and symmetrically. -/
 theorem exists_isMetricCoupling_of_gromovProkhorovEDist_lt (h : gromovProkhorovEDist μ ν < δ) :
     ∃ f : X → Y → ℝ≥0∞, IsMetricCoupling f ∧
       (∀ A, MeasurableSet A → μ A ≤ ν {y | ∃ x ∈ A, f x y < δ} + δ) ∧
@@ -210,7 +221,7 @@ theorem exists_isMetricCoupling_of_gromovProkhorovEDist_lt (h : gromovProkhorovE
   obtain ⟨h₁, h₂⟩ := measure_le_of_levyProkhorovEDist_map_inl_inr_lt hf h
   exact ⟨f, hf, h₁, h₂⟩
 
-/-- **Symmetry.** Exchanging the two measures does not change their Gromov–Prokhorov distance. -/
+/-- *Symmetry.* Exchanging the two measures does not change their Gromov–Prokhorov distance. -/
 theorem gromovProkhorovEDist_comm (μ : Measure X) (ν : Measure Y) :
     gromovProkhorovEDist μ ν = gromovProkhorovEDist ν μ :=
   le_antisymm
@@ -253,9 +264,9 @@ theorem levyProkhorovEDist_map_inl_inr_le_of_isometry {T : X → Z} {S : Y → Z
   rintro x ⟨y, hy, hxy⟩
   exact ⟨y, hy, edist_comm (S y) (T x) ▸ hxy⟩
 
-/-- **Common isometric embeddings.** The Gromov–Prokhorov distance is at most the Lévy–Prokhorov
-distance between the images of `μ` and `ν` under a.e.-measurable isometric embeddings into any
-common space whose open sets are measurable. -/
+/-- *Common isometric embeddings.* The Gromov–Prokhorov distance is at most the Lévy–Prokhorov
+distance between the images of {lean}`μ` and {lean}`ν` under a.e.-measurable isometric embeddings
+into any common space whose open sets are measurable. -/
 theorem gromovProkhorovEDist_le_levyProkhorovEDist_map {T : X → Z} {S : Y → Z}
     (hT : Isometry T) (hS : Isometry S) (hTm : AEMeasurable T μ) (hSm : AEMeasurable S ν) :
     gromovProkhorovEDist μ ν ≤ levyProkhorovEDist (μ.map T) (ν.map S) :=
@@ -307,8 +318,8 @@ theorem gromovProkhorovEDist_self (μ : Measure X) :
   nonpos_iff_eq_zero.mp ((gromovProkhorovEDist_le_levyProkhorovEDist μ μ).trans_eq
     (levyProkhorovEDist_self μ))
 
-/-- **Isometric images are at distance zero.** A measure and its pushforward along an isometry are
-at Gromov–Prokhorov distance `0`. -/
+/-- *Isometric images are at distance zero.* A measure and its pushforward along an isometry are
+at Gromov–Prokhorov distance $`0`. -/
 theorem gromovProkhorovEDist_map_eq_zero {T : X → Y} (hT : Isometry T) (hTm : AEMeasurable T μ) :
     gromovProkhorovEDist μ (μ.map T) = 0 := by
   refine nonpos_iff_eq_zero.mp <| le_of_forall_gt_imp_ge_of_dense fun δ hδ ↦ ?_
@@ -324,10 +335,10 @@ section Triangle
 
 variable [OpensMeasurableSpace Y] {g : Y → Z → ℝ≥0∞}
 
-/-- **Gluing moves sets additively.** When the open sets of the middle space `Y` are measurable, if
-`f` moves `μ` to `ν` within `a`, and `g` moves `ν` to `ρ` within `b`, as in
-`gromovProkhorovEDist_le_of_isMetricCoupling`, then the glued coupling
-`x, z ↦ ⨅ y, f x y + g y z` moves `μ` to `ρ` within `a + b`.
+/-- *Gluing moves sets additively.* When the open sets of the middle space {lean}`Y` are measurable,
+if {lean}`f` moves {lean}`μ` to {lean}`ν` within {lean}`a`, and {lean}`g` moves {lean}`ν` to
+{lean}`ρ` within {lean}`b`, as in {name}`gromovProkhorovEDist_le_of_isMetricCoupling`, then the
+glued coupling {lean}`fun x z ↦ ⨅ y, f x y + g y z` moves {lean}`μ` to {lean}`ρ` within $`a + b`.
 
 The set-chaining argument is the Prokhorov part of the proof of Abraham–Delmas–Hoscheit,
 Lemma 4.2 (arXiv:1202.5464v1, p. 8). -/
@@ -358,7 +369,7 @@ theorem IsMetricCoupling.measure_le_comp {ρ : Measure Z} {a b : ℝ≥0∞}
         exact ⟨z, hz, (iInf_le _ y).trans_lt (ENNReal.add_lt_add hxy hyz)⟩
 
 /-- The Lévy–Prokhorov edistance for a composite coupling is at most the sum of those for the
-two couplings, when the open sets of the middle space `Y` are measurable. -/
+two couplings, when the open sets of the middle space {lean}`Y` are measurable. -/
 theorem IsMetricCoupling.levyProkhorovEDist_map_inl_inr_comp_le
     (hf : IsMetricCoupling f) (hg : IsMetricCoupling g) (μ : Measure X) (ν : Measure Y)
     (ρ : Measure Z) :
@@ -377,8 +388,8 @@ theorem IsMetricCoupling.levyProkhorovEDist_map_inl_inr_comp_le
     exact levyProkhorovEDist_map_inl_inr_le_of_isMetricCoupling (hf.comp hg) h₁ h₂).trans_eq ?_
   simp only [ENNReal.iInf_gt_eq_self]
 
-/-- The quantitative triangle inequality: Gromov–Prokhorov distances less than `a` and `b` give a
-distance at most `a + b`. -/
+/-- The quantitative triangle inequality: Gromov–Prokhorov distances less than {lean}`a` and
+{lean}`b` give a distance at most $`a + b`. -/
 private theorem gromovProkhorovEDist_le_add_of_lt {ρ : Measure Z} {a b : ℝ≥0∞}
     (ha : gromovProkhorovEDist μ ν < a) (hb : gromovProkhorovEDist ν ρ < b) :
     gromovProkhorovEDist μ ρ ≤ a + b := by
@@ -387,7 +398,7 @@ private theorem gromovProkhorovEDist_le_add_of_lt {ρ : Measure Z} {a b : ℝ≥
   obtain ⟨h₁, h₂⟩ := hf.measure_le_comp hg hf₁ hf₂ hg₁ hg₂
   exact gromovProkhorovEDist_le_of_isMetricCoupling (hf.comp hg) h₁ h₂
 
-/-- **The triangle inequality.** It holds whenever the open sets of the middle space are
+/-- *The triangle inequality.* It holds whenever the open sets of the middle space are
 measurable: the two metric couplings glue along the middle space. -/
 theorem gromovProkhorovEDist_triangle (μ : Measure X) (ν : Measure Y) (ρ : Measure Z) :
     gromovProkhorovEDist μ ρ ≤ gromovProkhorovEDist μ ν + gromovProkhorovEDist ν ρ := by
@@ -411,9 +422,9 @@ end Triangle
     _ ≤ _ := gromovProkhorovEDist_triangle (Measure.dirac x) (Measure.dirac ()) (Measure.dirac y)
     _ = 0 := by rw [gromovProkhorovEDist_comm (Measure.dirac x), hx, hy, zero_add]
 
-/-- **Pushing forward along an isometry does not increase the distance.** This holds for the
-Gromov–Prokhorov distance to any measure, and no `OpensMeasurableSpace` assumption is needed on
-either space. -/
+/-- *Pushing forward along an isometry does not increase the distance.* This holds for the
+Gromov–Prokhorov distance to any measure, and no {name}`OpensMeasurableSpace` assumption is needed
+on either space. -/
 theorem gromovProkhorovEDist_map_le {T : X → X'} (hT : Isometry T) (hTm : AEMeasurable T μ)
     (ν : Measure Y) : gromovProkhorovEDist (μ.map T) ν ≤ gromovProkhorovEDist μ ν := by
   refine le_of_forall_gt_imp_ge_of_dense fun δ hδ ↦ ?_
@@ -430,7 +441,7 @@ theorem gromovProkhorovEDist_map_le {T : X → X'} (hT : Isometry T) (hTm : AEMe
     rintro x ⟨y, hy, hxy⟩
     exact ⟨y, hy, (iInf_le _ x).trans_lt (by simpa using hxy)⟩
 
-/-- **Invariance under isometries.** Replacing a measure by its pushforward along an isometry does
+/-- *Invariance under isometries.* Replacing a measure by its pushforward along an isometry does
 not change its Gromov–Prokhorov distance to any measure. -/
 theorem gromovProkhorovEDist_map_left [OpensMeasurableSpace X']
     {T : X → X'} (hT : Isometry T) (hTm : AEMeasurable T μ) (ν : Measure Y) :
@@ -446,12 +457,12 @@ section Coupling
 
 variable {π : Measure (X × Y)}
 
-/-- If a coupling `π` of `μ` and `ν` gives mass at most `δ` to the pairs at cross distance at
-least `δ`, then in the space glued by that cross distance the pushed measures have
-Lévy–Prokhorov edistance at most `δ`. This is the form of
-`gromovProkhorovEDist_le_of_isCoupling` for one fixed metric coupling `f`, before the infimum over
-metric couplings, and is the easy half of Strassen's comparison of Prokhorov distance with
-couplings. -/
+/-- If a coupling {lean}`π` of {lean}`μ` and {lean}`ν` gives mass at most {lean}`δ` to the pairs at
+cross distance at least {lean}`δ`, then in the space glued by that cross distance the pushed
+measures have Lévy–Prokhorov edistance at most {lean}`δ`. This is the form of
+{forward}`gromovProkhorovEDist_le_of_isCoupling` for one fixed metric coupling {lean}`f`, before the
+infimum over metric couplings, and is the easy half of Strassen's comparison of Prokhorov distance
+with couplings. -/
 theorem levyProkhorovEDist_map_inl_inr_le_of_isCoupling
     (hf : IsMetricCoupling f) (hπ : IsCoupling π μ ν)
     (h : π {z | δ ≤ f z.1 z.2} ≤ δ) :
@@ -461,15 +472,16 @@ theorem levyProkhorovEDist_map_inl_inr_le_of_isCoupling
     (fun _ ↦ hπ.measure_le_of_measure_setOf_le h)
     (fun _ ↦ hπ.measure_le_of_measure_setOf_le_right h)
 
-/-- **Couplings bound the Gromov–Prokhorov distance.** If, for a metric coupling `f`, some coupling
-of the measures gives mass at most `δ` to the pairs at cross distance at least `δ`, then the
-Gromov–Prokhorov distance is at most `δ`. -/
+/-- *Couplings bound the Gromov–Prokhorov distance.* If, for a metric coupling {lean}`f`, some
+coupling of the measures gives mass at most {lean}`δ` to the pairs at cross distance at least
+{lean}`δ`, then the Gromov–Prokhorov distance is at most {lean}`δ`. -/
 theorem gromovProkhorovEDist_le_of_isCoupling (hf : IsMetricCoupling f) (hπ : IsCoupling π μ ν)
     (h : π {z | δ ≤ f z.1 z.2} ≤ δ) : gromovProkhorovEDist μ ν ≤ δ :=
   (iInf₂_le f hf).trans (levyProkhorovEDist_map_inl_inr_le_of_isCoupling hf hπ h)
 
-/-- For `0 < p < ∞`, the Gromov–Prokhorov distance is at most `‖f‖_{L^p (π)} ^ (p / (p + 1))` for
-every metric coupling `f` and every coupling `π` of the measures, by Markov's inequality. -/
+/-- For $`0 < p < \infty`, the Gromov–Prokhorov distance is at most
+$`\|f\|_{L^p(\pi)}^{p / (p + 1)}` for every metric coupling {lean}`f` and every coupling {lean}`π`
+of the measures, by Markov's inequality. -/
 theorem gromovProkhorovEDist_le_eLpNorm_rpow {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞)
     (hf : IsMetricCoupling f) (hπ : IsCoupling π μ ν) :
     gromovProkhorovEDist μ ν ≤
@@ -493,8 +505,8 @@ theorem gromovProkhorovEDist_le_eLpNorm_rpow {p : ℝ≥0∞} (hp₀ : p ≠ 0) 
     _ ≤ ε ^ (r + 1) := ENNReal.rpow_le_rpow hε.le (by positivity)
     _ = ε ^ r * ε := by rw [ENNReal.rpow_add _ _ hε₀ hεtop, ENNReal.rpow_one]
 
-/-- The Gromov–Prokhorov distance is at most `‖f‖_{L^∞ (π)}` for every metric coupling `f` and every
-coupling `π` of the measures. -/
+/-- The Gromov–Prokhorov distance is at most $`\|f\|_{L^{\infty} (\pi)}` for every metric coupling
+{lean}`f` and every coupling {lean}`π` of the measures. -/
 theorem gromovProkhorovEDist_le_eLpNorm_top (hf : IsMetricCoupling f) (hπ : IsCoupling π μ ν) :
     gromovProkhorovEDist μ ν ≤ eLpNorm (fun z : X × Y ↦ f z.1 z.2) ∞ π := by
   refine le_of_forall_gt_imp_ge_of_dense fun ε hε ↦ gromovProkhorovEDist_le_of_isCoupling hf hπ ?_
@@ -507,8 +519,8 @@ theorem gromovProkhorovEDist_le_eLpNorm_top (hf : IsMetricCoupling f) (hπ : IsC
     _ = 0 := meas_eLpNormEssSup_lt
     _ ≤ ε := zero_le
 
-/-- **Comparison with the transportation distance.** For `0 < p < ∞`, the Gromov–Prokhorov
-distance is at most `D_p ^ (p / (p + 1))`, where `D_p` is Sturm's transportation distance. -/
+/-- *Comparison with the transportation distance.* For $`0 < p < \infty`, the Gromov–Prokhorov
+distance is at most $`D_p^{p / (p + 1)}`, where $`D_p` is Sturm's transportation distance. -/
 theorem gromovProkhorovEDist_le_sturmEDist_rpow {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞)
     (μ : Measure X) (ν : Measure Y) :
     gromovProkhorovEDist μ ν ≤ sturmEDist p μ ν ^ (p.toReal / (p.toReal + 1)) := by
@@ -519,8 +531,8 @@ theorem gromovProkhorovEDist_le_sturmEDist_rpow {p : ℝ≥0∞} (hp₀ : p ≠ 
   exact le_sturmEDist fun f hf π hπ ↦ (ENNReal.rpow_inv_le_iff hq).2
     (gromovProkhorovEDist_le_eLpNorm_rpow hp₀ hp hf hπ)
 
-/-- **Comparison with the transportation distance at `p = ∞`.** The Gromov–Prokhorov distance is at
-most Sturm's transportation distance `D_∞`. -/
+/-- *Comparison with the transportation distance at $`p = \infty`.* The Gromov–Prokhorov distance is
+at most Sturm's transportation distance $`D_{\infty}`. -/
 theorem gromovProkhorovEDist_le_sturmEDist_top (μ : Measure X) (ν : Measure Y) :
     gromovProkhorovEDist μ ν ≤ sturmEDist ∞ μ ν :=
   le_sturmEDist fun _ hf _ hπ ↦ gromovProkhorovEDist_le_eLpNorm_top hf hπ
@@ -535,13 +547,13 @@ variable {X Y Z : Type*} [MetricSpace X] [MeasurableSpace X] [CompleteSpace X]
   {M : MetricMeasureSpace X} {N : MetricMeasureSpace Y}
 
 /-- Metric-measure spaces related by a measure-preserving isometry are at Gromov–Prokhorov
-distance `0`. -/
+distance $`0`. -/
 theorem gromovProkhorovEDist_eq_zero (e : MeasurePreservingIsometry M N) :
     gromovProkhorovEDist M.reference N.reference = 0 := by
   rw [← e.measurePreserving.map_eq]
   exact gromovProkhorovEDist_map_eq_zero e.isometry e.measurePreserving.measurable.aemeasurable
 
-/-- **The Gromov–Prokhorov distance is an isomorphism invariant.** Metric-measure spaces related by
+/-- *The Gromov–Prokhorov distance is an isomorphism invariant.* Metric-measure spaces related by
 a measure-preserving isometry are at the same Gromov–Prokhorov distance from every measure. -/
 theorem gromovProkhorovEDist_left (e : MeasurePreservingIsometry M N) (ρ : Measure Z) :
     gromovProkhorovEDist N.reference ρ = gromovProkhorovEDist M.reference ρ := by

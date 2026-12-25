@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.BoundedBelow
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.LowerSemicontinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kantorovich duality for costs bounded below
@@ -17,22 +20,23 @@ duality on arbitrary measurable spaces and strong duality on Polish spaces when 
 residual is lower semicontinuous. In particular, this holds for lower semicontinuous costs with
 upper semicontinuous split lower bounds.
 
-The supremum of the dual values is taken in `EReal`, without truncation at zero: the common value
-can be negative or infinite. Feasible potentials are real and integrable, and their constraint is
-stated directly as `φ x + ψ y ≤ c (x, y)`. No dual attainment is asserted.
+The supremum of the dual values is taken in {name}`EReal`, without truncation at zero: the common
+value can be negative or infinite. Feasible potentials are real and integrable, and their constraint
+is stated directly as $`\varphi x + \psi y \le c (x, y)`. No dual attainment is asserted.
 
 ## Main results
 
-* `TauCeti.dualFeasible_residual_iff`: normalization of the signed dual constraint.
-* `TauCeti.kantorovichDualValue_le_transportCostBddBelow`: weak duality for signed costs.
-* `TauCeti.isLUB_kantorovichDualValue_of_lowerSemicontinuous_residual_bddBelow`: Polish strong
-  duality for a lower semicontinuous residual.
-* `TauCeti.isLUB_kantorovichDualValue_of_lowerSemicontinuous_bddBelow`: Polish strong duality.
-* `TauCeti.transportCostBddBelow_eq_sSup_kantorovichDualValue`: its supremum formula.
+* {forward}`TauCeti.dualFeasible_residual_iff`: normalization of the signed dual constraint.
+* {forward}`TauCeti.kantorovichDualValue_le_transportCostBddBelow`: weak duality for signed costs.
+* {forward}`TauCeti.isLUB_kantorovichDualValue_of_lowerSemicontinuous_residual_bddBelow`: Polish
+  strong duality for a lower semicontinuous residual.
+* {forward}`TauCeti.isLUB_kantorovichDualValue_of_lowerSemicontinuous_bddBelow`: Polish strong
+  duality.
+* {forward}`TauCeti.transportCostBddBelow_eq_sSup_kantorovichDualValue`: its supremum formula.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Theorem 5.10.
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Theorem 5.10.
 -/
 
 public section
@@ -100,10 +104,10 @@ variable [TopologicalSpace X] [PolishSpace X] [BorelSpace X]
   [TopologicalSpace Y] [PolishSpace Y] [BorelSpace Y]
   [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **Polish Kantorovich duality for costs bounded below.** If the nonnegative residual of an
+/-- *Polish Kantorovich duality for costs bounded below.* If the nonnegative residual of an
 integrable split lower bound is lower semicontinuous, the signed primal value is the least upper
 bound of the values of all integrable feasible real potentials. The value may be negative or
-`∞`; no integrable split upper envelope or dual attainment is assumed. -/
+$`\infty`; no integrable split upper envelope or dual attainment is assumed. -/
 theorem isLUB_kantorovichDualValue_of_lowerSemicontinuous_residual_bddBelow
     (h : IntegrableSplitLowerBound c μ ν) (hres : LowerSemicontinuous h.residual) :
     IsLUB {r : EReal | ∃ (φ : X → ℝ) (ψ : Y → ℝ), Integrable φ μ ∧ Integrable ψ ν ∧
@@ -144,7 +148,7 @@ theorem isLUB_kantorovichDualValue_of_lowerSemicontinuous_residual_bddBelow
     rw [transportCostBddBelow_eq_transportCost_residual_add_integral_add_integral]
     simpa only [k, kantorovichDualValue_def] using hfinal
 
-/-- The signed transport value is the supremum in `EReal` of all integrable feasible dual
+/-- The signed transport value is the supremum in {name}`EReal` of all integrable feasible dual
 values on Polish spaces when the residual of an integrable split lower bound is lower
 semicontinuous. -/
 theorem transportCostBddBelow_eq_sSup_kantorovichDualValue_of_lowerSemicontinuous_residual
@@ -168,7 +172,7 @@ theorem isLUB_kantorovichDualValue_of_lowerSemicontinuous_bddBelow
   rw [funext h.residual_def]
   exact lowerSemicontinuous_residual h.fst h.snd hc ha hb
 
-/-- The signed transport value is the supremum in `EReal` of all integrable feasible dual
+/-- The signed transport value is the supremum in {name}`EReal` of all integrable feasible dual
 values, for lower semicontinuous costs on Polish spaces with an integrable upper semicontinuous
 split lower bound. -/
 theorem transportCostBddBelow_eq_sSup_kantorovichDualValue

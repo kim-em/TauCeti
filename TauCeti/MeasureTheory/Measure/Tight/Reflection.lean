@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Measure.Tight
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Tightness from reflected laws
 
-If every reflection `S - 2 • X i` has the law of `S`, tightness of that law gives uniform
-tightness of the differences `X i - S`. Indeed, when both `S` and its reflection lie in a
-compact set `K`, their negative average lies in the compact set `-(K + K) / 2`.
+If every reflection $`S - 2 \cdot X i` has the law of $`S`, tightness of that law gives uniform
+tightness of the differences $`X i - S`. Indeed, when both $`S` and its reflection lie in a
+compact set $`K`, their negative average lies in the compact set $`-(K + K) / 2`.
 No independence between the two reflected variables is needed.
 
 Together with scalar tests on compact sets, this turns reflected-limit identities for
@@ -21,7 +23,7 @@ independent symmetric series into convergence in measure in norm.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, proof of Theorem 6.4.5.
 -/
 
@@ -32,8 +34,8 @@ open scoped Pointwise
 
 namespace MeasureTheory.IsTightMeasureSet
 
-/-- If `S - 2 • X i` has the law of `S` for every `i` and that law is tight, then the laws
-of `X i - S` are uniformly tight. The target may be any Hausdorff topological real vector
+/-- If $`S - 2 \cdot X i` has the law of {lean}`S` for every $`i` and that law is tight, then the
+laws of $`X i - S` are uniformly tight. The target may be any Hausdorff topological real vector
 space, and the underlying measure need not be finite. -/
 theorem range_map_sub_of_reflected_law {Ω E ι : Type*} [MeasurableSpace Ω]
     [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]

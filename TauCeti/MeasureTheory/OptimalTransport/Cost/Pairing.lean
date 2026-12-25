@@ -6,36 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.CyclicalMonotonicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transport cost induced by a pairing
 
-Let `E` and `F` be real vector spaces paired by `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ`, written `⟪x, y⟫ = B x y`.
-This file defines the transport cost `c (x, y) = -⟪x, y⟫` induced by the pairing and identifies
-its `c`-cyclically monotone sets with the cyclically monotone sets of convex analysis: those
-sets `Γ ⊆ E × F` for which no rearrangement of the targets of finitely many points increases the
-total pairing, `∑ i, ⟪x i, y (σ i)⟫ ≤ ∑ i, ⟪x i, y i⟫`. The `c`-transform vocabulary of this
-cost is the Legendre–Fenchel vocabulary of the pairing with the signs reversed; that dictionary
-is recorded in `TauCeti.MeasureTheory.OptimalTransport.CTransform.Pairing`.
+Let $`E` and $`F` be real vector spaces paired by $`B`, a real bilinear pairing (an
+$`\mathbb{R}`-linear map from $`E` to the $`\mathbb{R}`-linear maps from $`F` to $`\mathbb{R}`),
+written $`\langle x, y \rangle = B(x, y)`. This file defines the transport cost
+$`c(x, y) = -\langle x, y \rangle` induced by the pairing and identifies its $`c`-cyclically
+monotone sets with the cyclically monotone sets of convex analysis: those sets
+$`\Gamma \subseteq E \times F` for which no rearrangement of the targets of finitely many points
+increases the total pairing,
+$`\sum_i \langle x(i), y(\sigma(i)) \rangle \le \sum_i \langle x(i), y(i) \rangle`. The
+$`c`-transform vocabulary of this cost is the Legendre–Fenchel vocabulary of the pairing with the
+signs reversed; that dictionary is recorded in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Pairing`.
 
 ## Main definitions
 
-* `TauCeti.pairingCost B` — the transport cost `(x, y) ↦ -B x y` induced by a pairing.
+* {forward}`TauCeti.pairingCost` applied to $`B` — the transport cost $`(x, y) \mapsto -B x y`
+  induced by a pairing.
 
 ## Main statements
 
-* `TauCeti.pairingCost_flip` — the pairing cost of the transposed pairing is the transposed
+* {forward}`TauCeti.pairingCost_flip` — the pairing cost of the transposed pairing is the transposed
   pairing cost;
-* `TauCeti.isCyclicallyMonotone_pairingCost_iff` — cyclical monotonicity for the pairing cost
-  is the sum inequality `∑ i, B (x i) (y (σ i)) ≤ ∑ i, B (x i) (y i)`;
-* `TauCeti.IsCyclicallyMonotone.pairingCost_smul_add_smul` — nonnegative combinations of the
-  targets of two cyclically monotone sets over a common source form a cyclically monotone set.
+* {forward}`TauCeti.isCyclicallyMonotone_pairingCost_iff` — cyclical monotonicity for the pairing
+  cost is the sum inequality $`\sum_i B(x(i), y(\sigma(i))) \le \sum_i B(x(i), y(i))`;
+* {forward}`TauCeti.IsCyclicallyMonotone.pairingCost_smul_add_smul` — nonnegative combinations of
+  the targets of two cyclically monotone sets over a common source form a cyclically monotone set.
 
 ## References
 
-* R. T. Rockafellar, *Characterization of the subdifferentials of convex functions*, Pacific J.
+* R. T. Rockafellar, _Characterization of the subdifferentials of convex functions_, Pacific J.
   Math. 17 (1966), 497--510, where cyclically monotone sets are introduced.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.1 and §2.4.
 -/
 
@@ -47,7 +55,7 @@ namespace TauCeti
 
 variable {E F : Type*} [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- The transport cost `(x, y) ↦ -B x y` induced by a pairing `B`. Its `c`-transform
+/-- The transport cost $`(x, y) \mapsto -B x y` induced by a pairing {lean}`B`. Its $`c`-transform
 vocabulary is the Legendre–Fenchel vocabulary of the pairing with the signs reversed. -/
 def pairingCost (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (p : E × F) : ℝ := -B p.1 p.2
 
@@ -71,10 +79,11 @@ theorem isCyclicallyMonotone_pairingCost_iff {Γ : Set (E × F)} :
     neg_le_neg_iff]
 
 variable {B} in
-/-- **Nonnegative combinations of cyclically monotone sets.** If `Γ₀` and `Γ₁` are cyclically
-monotone for the pairing cost and `a, b ≥ 0`, then so is the set of pairs `(x, a • y₀ + b • y₁)`
-with `(x, y₀) ∈ Γ₀` and `(x, y₁) ∈ Γ₁`. Read through subdifferential graphs, this is the inclusion
-`a ∂u₀ + b ∂u₁ ⊆ ∂(a u₀ + b u₁)`. -/
+/-- *Nonnegative combinations of cyclically monotone sets.* If {lean}`Γ₀` and {lean}`Γ₁` are
+cyclically monotone for the pairing cost and $`a, b \ge 0`, then so is the set of pairs
+$`(x, a \cdot y_0 + b \cdot y_1)` with $`(x, y_0) \in \Gamma_0` and $`(x, y_1) \in \Gamma_1`. Read
+through subdifferential graphs, this is the inclusion
+$`a \partial u_0 + b \partial u_1 \subseteq \partial(a u_0 + b u_1)`. -/
 theorem IsCyclicallyMonotone.pairingCost_smul_add_smul {Γ₀ Γ₁ : Set (E × F)}
     (h₀ : IsCyclicallyMonotone (pairingCost B) Γ₀) (h₁ : IsCyclicallyMonotone (pairingCost B) Γ₁)
     {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :

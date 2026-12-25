@@ -8,25 +8,29 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Basic
 public import TauCeti.Probability.Moments.Covariance.Basic
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of multi-marginal couplings
 
-Let `γ` be a multi-marginal coupling of finitely many laws `μ j` on a common normed space, each
-with finite moments of the relevant order. This file records the integrability of weighted sums
-of the coordinates of `γ` and of the quadratic multi-marginal cost
-`∑ i, w i * ‖∑ j, w j • x j - x i‖ ^ 2`, and, for laws on `ℝⁿ` and weights summing to `1`, the
-mean of that cost in terms of the means and covariance matrices of the laws `μ j` and of the
-second moment of the centred weighted mean `∑ j, w j • (x j - 𝔼 μ j)`.
+Let $`\gamma` be a multi-marginal coupling of finitely many laws $`\mu j` on a common normed space,
+each with finite moments of the relevant order. This file records the integrability of weighted sums
+of the coordinates of $`\gamma` and of the quadratic multi-marginal cost
+$`\sum_i w_i \lVert \sum_j w_j x_j - x_i \rVert^2`, and, for laws on $`\mathbb{R}^n` and weights
+summing to $`1`, the mean of that cost in terms of the means and covariance matrices of the laws
+$`\mu j` and of the second moment of the centred weighted mean
+$`\sum_j w_j (x_j - \mathbb{E}\, \mu_j)`.
 
 ## Main statements
 
-* `TauCeti.Measure.IsMultiCoupling.memLp_sum_smul_sub`: weighted sums of shifted coordinates
-  inherit the moments of the marginals.
-* `TauCeti.Measure.IsMultiCoupling.integrable_sum_mul_norm_sum_smul_sub_sq`: the quadratic
+* {forward}`TauCeti.Measure.IsMultiCoupling.memLp_sum_smul_sub`: weighted sums of shifted
+  coordinates inherit the moments of the marginals.
+* {forward}`TauCeti.Measure.IsMultiCoupling.integrable_sum_mul_norm_sum_smul_sub_sq`: the quadratic
   multi-marginal cost is integrable.
-* `TauCeti.Measure.IsMultiCoupling.integral_sum_mul_norm_sum_smul_sub_sq`: the weighted variance
-  decomposition of the quadratic multi-marginal cost.
+* {forward}`TauCeti.Measure.IsMultiCoupling.integral_sum_mul_norm_sum_smul_sub_sq`: the weighted
+  variance decomposition of the quadratic multi-marginal cost.
 -/
 
 public section
@@ -45,16 +49,17 @@ section NormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {μ : J → Measure E} {γ : Measure (J → E)}
 
-/-- Under a finite multi-marginal coupling of laws with finite `p`-th moments, a weighted sum of
-shifted coordinates `∑ j, a j • (x j - c j)` has a finite `p`-th moment. -/
+/-- Under a finite multi-marginal coupling of laws with finite {lean}`p`-th moments, a weighted sum
+of shifted coordinates {lean}`fun x : J → E ↦ ∑ j, a j • (x j - c j)` has a finite {lean}`p`-th
+moment. -/
 theorem memLp_sum_smul_sub [IsFiniteMeasure γ] (hγ : IsMultiCoupling γ μ) {p : ℝ≥0∞}
     (hμ : ∀ j, MemLp id p (μ j)) (a : J → ℝ) (c : J → E) :
     MemLp (fun x ↦ ∑ j, a j • (x j - c j)) p γ :=
   memLp_finsetSum _ fun j _ ↦
     ((hγ.memLp_comp_eval j (hμ j)).sub (memLp_const (c j))).const_smul (a j)
 
-/-- The quadratic multi-marginal cost `∑ i, a i * ‖∑ j, w j • x j - x i‖ ^ 2` of a multi-marginal
-coupling of laws with finite second moments is integrable. -/
+/-- The quadratic multi-marginal cost {lean}`fun x : J → E ↦ ∑ i, a i * ‖∑ j, w j • x j - x i‖ ^ 2`
+of a multi-marginal coupling of laws with finite second moments is integrable. -/
 theorem integrable_sum_mul_norm_sum_smul_sub_sq (hγ : IsMultiCoupling γ μ)
     (hμ : ∀ j, MemLp id 2 (μ j)) (a w : J → ℝ) :
     Integrable (fun x ↦ ∑ i, a i * ‖∑ j, w j • x j - x i‖ ^ 2) γ :=
@@ -69,11 +74,12 @@ end NormedSpace
 variable {ι : Type*} [Fintype ι] {μ : J → Measure (EuclideanSpace ℝ ι)}
   {γ : Measure (J → EuclideanSpace ℝ ι)}
 
-/-- **The weighted variance decomposition of a multi-marginal coupling.** For weights summing to
-`1`, the quadratic multi-marginal cost `∑ i, w i * ‖∑ j, w j • x j - x i‖ ^ 2` of a multi-marginal
-coupling of laws with finite second moments, means `m i` and covariance matrices `C i` has mean
-`∑ i, w i * (‖m i - mbar‖ ^ 2 + tr C i)` minus the second moment of the centred weighted mean
-`∑ j, w j • (x j - m j)`, where `mbar = ∑ j, w j • m j`. -/
+/-- *The weighted variance decomposition of a multi-marginal coupling.* For weights summing to $`1`,
+the quadratic multi-marginal cost $`\sum_i w_i \lVert \sum_j w_j x_j - x_i \rVert^2` of a
+multi-marginal coupling of laws with finite second moments, means $`m_i` and covariance matrices
+$`C_i` has mean $`\sum_i w_i \left(\lVert m_i - \bar{m} \rVert^2 + \operatorname{tr} C_i\right)`
+minus the second moment of the centred weighted mean $`\sum_j w_j (x_j - m_j)`, where
+$`\bar{m} = \sum_j w_j m_j`. -/
 theorem integral_sum_mul_norm_sum_smul_sub_sq (hγ : IsMultiCoupling γ μ)
     [∀ j, IsProbabilityMeasure (μ j)] (hμ : ∀ j, MemLp id 2 (μ j)) {w : J → ℝ}
     (hw : ∑ j, w j = 1) :

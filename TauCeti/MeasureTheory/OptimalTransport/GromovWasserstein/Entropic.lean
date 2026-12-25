@@ -7,58 +7,65 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Entropy
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropically regularized finite Gromov–Wasserstein problems
 
-Let `μ` and `ν` be probability vectors on finite types `ι` and `κ`, with kernels
-`ωX : ι × ι → Z` and `ωY : κ × κ → Z` valued in a pseudometric space. A real transport plan is a
-nonnegative array `f : ι × κ → ℝ` with row sums `μ` and column sums `ν`
-(`TauCeti.RealPlans μ ν`). The finite Gromov–Wasserstein objective
-`TauCeti.gromovWassersteinObjective p ωX ωY f` is the four-index sum
+Let $`\mu` and $`\nu` be probability vectors on finite types $`\iota` and $`\kappa`, with kernels
+$`\omega_X : \iota \times \iota \to Z` and $`\omega_Y : \kappa \times \kappa \to Z` valued in a
+pseudometric space. A real transport plan is a nonnegative array
+$`f : \iota \times \kappa \to \mathbb{R}` with row sums $`\mu` and column sums $`\nu`
+({forward}`TauCeti.RealPlans` μ ν). The finite Gromov–Wasserstein objective
+{forward}`TauCeti.gromovWassersteinObjective` p ωX ωY f is the four-index sum
 
-`∑ q, ∑ q', d(ωX (q.1, q'.1), ωY (q.2, q'.2)) ^ p * f q * f q'`,
+$`\sum_{q} \sum_{q'} d(\omega_X(q_1, q'_1), \omega_Y(q_2, q'_2))^p f(q) f(q')`,
 
-and for `ε : ℝ` the entropically regularized objective adds `ε` times the relative entropy of `f`
-against the product of the marginals:
+and for $`\varepsilon : \mathbb{R}` the entropically regularized objective adds $`\varepsilon` times
+the relative entropy of $`f` against the product of the marginals:
 
-`∑ q, ∑ q', d(ωX (q.1, q'.1), ωY (q.2, q'.2)) ^ p * f q * f q' + ε * KL(f ‖ μ ⊗ ν)`.
+$`\sum_{q} \sum_{q'} d(\omega_X(q_1, q'_1), \omega_Y(q_2, q'_2))^p f(q) f(q') + \varepsilon \operatorname{KL}(f \parallel \mu \otimes \nu)`.
 
-For `0 < p < ∞`, the objective of the real plan of a transport matrix is the `p`-th power of the
-distortion of its coupling (`TauCeti.TransportMatrix.gromovWassersteinObjective_toRealFun`). So it
-is the `p`-th power of the distortion that is regularized, and not the distortion itself. The
-Gromov–Wasserstein distance is the infimum of these distortions over all admissible plans, not the
-distortion of any single plan. At `p = 2` this is the quadratic objective of entropic
-Gromov–Wasserstein. The relative entropy is written with `Matrix.relEntropy`; on real plans it is
-the Kullback–Leibler divergence of the plan from `μ ⊗ ν`, and it equals `H(μ) + H(ν) - H(f)`, where
-`H` is the Shannon entropy (`TauCeti.relEntropy_vecMulVec_eq_of_mem_realPlans`). So the
-regularization `-ε H(f)` used by many sources differs from this one by the constant
-`ε (H(μ) + H(ν))` on real plans, and has the same minimizers.
+For $`0 < p < \infty`, the objective of the real plan of a transport matrix is the $`p`-th power of
+the distortion of its coupling
+({name}`TauCeti.TransportMatrix.gromovWassersteinObjective_toRealFun`). So it is the $`p`-th power
+of the distortion that is regularized, and not the distortion itself. The Gromov–Wasserstein
+distance is the infimum of these distortions over all admissible plans, not the distortion of any
+single plan. At $`p = 2` this is the quadratic objective of entropic Gromov–Wasserstein. The
+relative entropy is written with {name}`Matrix.relEntropy`; on real plans it is the Kullback–Leibler
+divergence of the plan from $`\mu \otimes \nu`, and it equals $`H(\mu) + H(\nu) - H(f)`, where $`H`
+is the Shannon entropy ({name}`TauCeti.relEntropy_vecMulVec_eq_of_mem_realPlans`). So the
+regularization $`-\varepsilon H(f)` used by many sources differs from this one by the constant
+$`\varepsilon (H(\mu) + H(\nu))` on real plans, and has the same minimizers.
 
-The regularized objective is continuous, so it attains its minimum on the compact set of real
-plans. The relative entropy of a real plan lies between `0` and `H(μ) + H(ν)`, and this gives the
-zero-temperature limit: as `ε → 0⁺`, the regularized optimal values converge to the unregularized
-optimal value, and every cluster point of regularized minimizers minimizes the unregularized
-objective. By `TauCeti.isMinOn_gromovWassersteinObjective_iff`, for `0 < p < ∞` those are exactly
-the optimal couplings of the Gromov–Wasserstein problem `TauCeti.gromovWassersteinEDist`. The
-objective is not convex in `f`, and nothing here concerns an algorithm for computing a minimizer.
+The regularized objective is continuous, so it attains its minimum on the compact set of real plans.
+The relative entropy of a real plan lies between $`0` and $`H(\mu) + H(\nu)`, and this gives the
+zero-temperature limit: as $`\varepsilon \to 0^+`, the regularized optimal values converge to the
+unregularized optimal value, and every cluster point of regularized minimizers minimizes the
+unregularized objective. By {name}`TauCeti.isMinOn_gromovWassersteinObjective_iff`, for
+$`0 < p < \infty` those are exactly the optimal couplings of the Gromov–Wasserstein problem
+{name}`TauCeti.gromovWassersteinEDist`. The objective is not convex in $`f`, and nothing here
+concerns an algorithm for computing a minimizer.
 
 ## Main definitions
 
-* `TauCeti.entropicGromovWassersteinObjective p ε μ ωX ν ωY f`: the entropically regularized
-  finite Gromov–Wasserstein objective.
+* {forward}`TauCeti.entropicGromovWassersteinObjective` p ε μ ωX ν ωY f: the entropically
+  regularized finite Gromov–Wasserstein objective.
 
 ## Main results
 
-* `TauCeti.entropicGromovWassersteinObjective_eq_of_mem_realPlans`: the comparison with the
-  regularization `-ε H(f)`.
-* `TauCeti.exists_isMinOn_entropicGromovWassersteinObjective`: existence of a global minimizer.
-* `TauCeti.entropicGromovWassersteinObjective_le_of_isMinOn`: the regularized optimal value is at
-  most the objective of any real plan plus `ε (H(μ) + H(ν))`.
-* `TauCeti.tendsto_entropicGromovWassersteinObjective_of_isMinOn`: convergence of the optimal
-  values as `ε → 0⁺`.
-* `TauCeti.isMinOn_gromovWassersteinObjective_of_mapClusterPt` and
-  `TauCeti.exists_isMinOn_gromovWassersteinObjective_tendsto_subseq`: cluster points of
+* {forward}`TauCeti.entropicGromovWassersteinObjective_eq_of_mem_realPlans`: the comparison with the
+  regularization $`-\varepsilon H(f)`.
+* {forward}`TauCeti.exists_isMinOn_entropicGromovWassersteinObjective`: existence of a global
+  minimizer.
+* {forward}`TauCeti.entropicGromovWassersteinObjective_le_of_isMinOn`: the regularized optimal value
+  is at most the objective of any real plan plus $`\varepsilon (H(\mu) + H(\nu))`.
+* {forward}`TauCeti.tendsto_entropicGromovWassersteinObjective_of_isMinOn`: convergence of the
+  optimal values as $`\varepsilon \to 0^+`.
+* {forward}`TauCeti.isMinOn_gromovWassersteinObjective_of_mapClusterPt` and
+  {forward}`TauCeti.exists_isMinOn_gromovWassersteinObjective_tendsto_subseq`: cluster points of
   regularized minimizers are unregularized minimizers, and along a sequence of temperatures some
   subsequence converges to one.
 
@@ -66,7 +73,7 @@ objective is not convex in `f`, and nothing here concerns an algorithm for compu
 
 * G. Peyré, M. Cuturi and J. Solomon, *Gromov–Wasserstein averaging of kernel and distance
   matrices*, ICML 2016.
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11
   (2019), §10.6.
 -/
 
@@ -85,8 +92,8 @@ variable {ι κ Z : Type*} [Fintype ι] [Fintype κ] [PseudoMetricSpace Z]
 /-! ### The objectives -/
 
 /-- The entropically regularized finite Gromov–Wasserstein objective: the finite objective
-`TauCeti.gromovWassersteinObjective p ωX ωY f` plus `ε` times the relative entropy of `f` against
-the product `μ ⊗ ν` of the marginals. -/
+{lean}`TauCeti.gromovWassersteinObjective p ωX ωY f` plus {lean}`ε` times the relative entropy of
+{lean}`f` against the product $`\mu \otimes \nu` of the marginals. -/
 def entropicGromovWassersteinObjective (p ε : ℝ) (μ : PMF ι) (ωX : ι × ι → Z) (ν : PMF κ)
     (ωY : κ × κ → Z) (f : ι × κ → ℝ) : ℝ :=
   gromovWassersteinObjective p ωX ωY f +
@@ -101,7 +108,7 @@ theorem entropicGromovWassersteinObjective_def (p ε : ℝ) (μ : PMF ι) (ωX :
           (Matrix.vecMulVec (fun i ↦ (μ i).toReal) fun j ↦ (ν j).toReal) :=
   (rfl)
 
-/-- At `ε = 0` the regularized objective is the unregularized one. -/
+/-- At $`\varepsilon = 0` the regularized objective is the unregularized one. -/
 @[simp]
 theorem entropicGromovWassersteinObjective_zero (p : ℝ) (μ : PMF ι) (ωX : ι × ι → Z) (ν : PMF κ)
     (ωY : κ × κ → Z) :
@@ -116,9 +123,10 @@ theorem continuous_entropicGromovWassersteinObjective (p ε : ℝ) (μ : PMF ι)
   exact (continuous_gromovWassersteinObjective p ωX ωY).add (continuous_const.mul
     ((Matrix.continuous_relEntropy _).comp (by fun_prop)))
 
-/-- On a real plan, the regularized objective is the unregularized one minus `ε` times the
-Shannon entropy of the plan, up to the constant `ε (H(μ) + H(ν))`. This compares the convention
-used here with the regularization `-ε H(f)`; the two have the same minimizers. -/
+/-- On a real plan, the regularized objective is the unregularized one minus {lean}`ε` times the
+Shannon entropy of the plan, up to the constant $`\varepsilon (H(\mu) + H(\nu))`. This compares the
+convention used here with the regularization $`-\varepsilon H(f)`; the two have the same minimizers.
+-/
 theorem entropicGromovWassersteinObjective_eq_of_mem_realPlans (hf : f ∈ RealPlans μ ν) :
     entropicGromovWassersteinObjective p ε μ ωX ν ωY f =
       gromovWassersteinObjective p ωX ωY f - ε * ∑ q, negMulLog (f q) +
@@ -129,7 +137,7 @@ theorem entropicGromovWassersteinObjective_eq_of_mem_realPlans (hf : f ∈ RealP
 /-! ### Existence of minimizers -/
 
 /-- The entropically regularized finite Gromov–Wasserstein objective has a global minimizer among
-the real plans, for every `ε`. -/
+the real plans, for every {lean}`ε`. -/
 theorem exists_isMinOn_entropicGromovWassersteinObjective (p ε : ℝ) (μ : PMF ι)
     (ωX : ι × ι → Z) (ν : PMF κ) (ωY : κ × κ → Z) :
     ∃ f ∈ RealPlans μ ν,
@@ -139,23 +147,24 @@ theorem exists_isMinOn_entropicGromovWassersteinObjective (p ε : ℝ) (μ : PMF
 
 /-! ### The zero-temperature limit -/
 
-/-- For `ε ≥ 0`, the regularized objective dominates the unregularized one on real plans. -/
+/-- For $`\varepsilon \ge 0`, the regularized objective dominates the unregularized one on real
+plans. -/
 theorem gromovWassersteinObjective_le_entropicGromovWassersteinObjective (hε : 0 ≤ ε)
     (hf : f ∈ RealPlans μ ν) :
     gromovWassersteinObjective p ωX ωY f ≤ entropicGromovWassersteinObjective p ε μ ωX ν ωY f :=
   le_add_of_nonneg_right (mul_nonneg hε (relEntropy_vecMulVec_nonneg_of_mem_realPlans hf))
 
-/-- For `ε ≥ 0`, the regularized objective exceeds the unregularized one by at most
-`ε (H(μ) + H(ν))` on real plans. -/
+/-- For $`\varepsilon \ge 0`, the regularized objective exceeds the unregularized one by at most
+$`\varepsilon (H(\mu) + H(\nu))` on real plans. -/
 theorem entropicGromovWassersteinObjective_le_add (hε : 0 ≤ ε) (hf : f ∈ RealPlans μ ν) :
     entropicGromovWassersteinObjective p ε μ ωX ν ωY f ≤
       gromovWassersteinObjective p ωX ωY f +
         ε * (∑ i, negMulLog (μ i).toReal + ∑ j, negMulLog (ν j).toReal) :=
   add_le_add le_rfl (mul_le_mul_of_nonneg_left (relEntropy_vecMulVec_le_of_mem_realPlans hf) hε)
 
-/-- The regularized optimal value exceeds the objective of any real plan `g` by at most
-`ε (H(μ) + H(ν))`. Taking for `g` an unregularized minimizer bounds the regularized optimal value
-by the unregularized one plus `ε (H(μ) + H(ν))`. -/
+/-- The regularized optimal value exceeds the objective of any real plan {lean}`g` by at most
+$`\varepsilon (H(\mu) + H(\nu))`. Taking for {lean}`g` an unregularized minimizer bounds the
+regularized optimal value by the unregularized one plus $`\varepsilon (H(\mu) + H(\nu))`. -/
 theorem entropicGromovWassersteinObjective_le_of_isMinOn (hε : 0 ≤ ε)
     (hf : IsMinOn (entropicGromovWassersteinObjective p ε μ ωX ν ωY) (RealPlans μ ν) f)
     (hg : g ∈ RealPlans μ ν) :
@@ -166,10 +175,10 @@ theorem entropicGromovWassersteinObjective_le_of_isMinOn (hε : 0 ≤ ε)
 
 variable {α : Type*} {l : Filter α} {e : α → ℝ} {F : α → ι × κ → ℝ}
 
-/-- **Convergence of the optimal values** as `ε → 0⁺`. Let `F a` minimize the objective regularized
-at `e a ≥ 0`, with `e a → 0`, and let `g` minimize the unregularized objective. Then both the
-regularized optimal values and the unregularized objectives of the `F a` converge to the
-unregularized optimal value. -/
+/-- *Convergence of the optimal values* as $`\varepsilon \to 0^+`. Let $`F(a)` minimize the
+objective regularized at $`e a \ge 0`, with $`e a \to 0`, and let {lean}`g` minimize the
+unregularized objective. Then both the regularized optimal values and the unregularized objectives
+of the $`F(a)` converge to the unregularized optimal value. -/
 theorem tendsto_entropicGromovWassersteinObjective_of_isMinOn (he0 : ∀ a, 0 ≤ e a)
     (he : Tendsto e l (𝓝 0)) (hF : ∀ a, F a ∈ RealPlans μ ν)
     (hFmin : ∀ a,
@@ -198,9 +207,9 @@ theorem tendsto_entropicGromovWassersteinObjective_of_isMinOn (he0 : ∀ a, 0 �
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim hlow
       fun a ↦ (hmid a).trans (hup a)⟩
 
-/-- **Cluster points of regularized minimizers** are unregularized minimizers. Let `F a` minimize
-the objective regularized at `e a ≥ 0`, with `e a → 0`. Every cluster point `h` of `F` is a real
-plan minimizing the unregularized objective. -/
+/-- *Cluster points of regularized minimizers* are unregularized minimizers. Let $`F(a)` minimize
+the objective regularized at $`e a \ge 0`, with $`e a \to 0`. Every cluster point {lean}`h` of
+{lean}`F` is a real plan minimizing the unregularized objective. -/
 theorem isMinOn_gromovWassersteinObjective_of_mapClusterPt (he0 : ∀ a, 0 ≤ e a)
     (he : Tendsto e l (𝓝 0)) (hF : ∀ a, F a ∈ RealPlans μ ν)
     (hFmin : ∀ a,
@@ -221,7 +230,7 @@ theorem isMinOn_gromovWassersteinObjective_of_mapClusterPt (he0 : ∀ a, 0 ≤ e
     exact hc.ne (disjoint_nhds_nhds.2 hne).eq_bot
   exact ⟨hmem, isMinOn_iff.2 fun x hx ↦ heq ▸ isMinOn_iff.1 hgmin x hx⟩
 
-/-- Along a sequence of temperatures `e n → 0` with `e n ≥ 0`, every sequence of regularized
+/-- Along a sequence of temperatures $`e n \to 0` with $`e n \ge 0`, every sequence of regularized
 minimizers has a subsequence converging to a minimizer of the unregularized objective. -/
 theorem exists_isMinOn_gromovWassersteinObjective_tendsto_subseq {e : ℕ → ℝ}
     {F : ℕ → ι × κ → ℝ} (he0 : ∀ n, 0 ≤ e n) (he : Tendsto e atTop (𝓝 0))

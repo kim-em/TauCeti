@@ -8,17 +8,19 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic
 public import Mathlib.Topology.EMetricSpace.Weak
 
+set_option doc.verso true
+
 /-!
 # Size and stability for measured kernels
 
-The size of a measured kernel is the `Lᵖ` distance of its values from a chosen point in the
+The size of a measured kernel is the $`L^p` distance of its values from a chosen point in the
 target. The Gromov–Wasserstein distance controls the difference of these sizes: compare each
 kernel with the one-point kernel at the same target point and apply the triangle inequality. In
-particular, finite `p`-size transfers across finite Gromov–Wasserstein distance. This is the
+particular, finite $`p`-size transfers across finite Gromov–Wasserstein distance. This is the
 size-stability part of the profile hierarchy for measured-kernel invariants.
 
-The normalization follows Bauer–Mémoli–Needham–Nishino, *The Z-Gromov–Wasserstein distance*,
-Theorem 50; no factor `1 / 2` is used here.
+The normalization follows Bauer–Mémoli–Needham–Nishino, _The Z-Gromov–Wasserstein distance_,
+Theorem 50; no factor $`1 / 2` is used here.
 -/
 
 public section
@@ -33,18 +35,18 @@ namespace TauCeti
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [PseudoEMetricSpace Z]
   {μ : Measure X} {ν : Measure Y} {ωX : X × X → Z} {ωY : Y × Y → Z}
 
-/-- The `p`-size of a measured kernel about `z₀`: the `Lᵖ(μ ⊗ μ)` norm of its distance from
-`z₀`. -/
+/-- The {lean}`p`-size of a measured kernel about {lean}`z₀`: the $`L^p(\mu \otimes \mu)` norm of
+its distance from {lean}`z₀`. -/
 def gromovWassersteinSize (p : ℝ≥0∞) (μ : Measure X) (ω : X × X → Z) (z₀ : Z) : ℝ≥0∞ :=
   eLpNorm (fun q ↦ edist (ω q) z₀) p (μ.prod μ)
 
-/-- The defining `Lᵖ` formula for kernel size. -/
+/-- The defining $`L^p` formula for kernel size. -/
 @[simp] theorem gromovWassersteinSize_def (p : ℝ≥0∞) (μ : Measure X) (ω : X × X → Z)
     (z₀ : Z) :
     gromovWassersteinSize p μ ω z₀ = eLpNorm (fun q ↦ edist (ω q) z₀) p (μ.prod μ) := (rfl)
 
-/-- Kernel size is `1`-Lipschitz with respect to Gromov–Wasserstein distance. The target point
-is shared by the two sizes, and the estimate includes `p = ∞`. -/
+/-- Kernel size is $`1`-Lipschitz with respect to Gromov–Wasserstein distance. The target point
+is shared by the two sizes, and the estimate includes $`p = \infty`. -/
 theorem edist_gromovWassersteinSize_le_gromovWassersteinEDist
     [IsProbabilityMeasure μ] (hp : 1 ≤ p)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
@@ -78,8 +80,8 @@ theorem edist_gromovWassersteinSize_le_gromovWassersteinEDist
   rw [ENNReal.edist_le_iff_le_add_right]
   exact ⟨by simpa [add_comm] using htri₁, by simpa [add_comm] using htri₂⟩
 
-/-- Finite `p`-size about `z₀` transfers across finite Gromov–Wasserstein distance, for every
-exponent `1 ≤ p ≤ ∞` and any pseudo-extended-metric target `Z`. -/
+/-- Finite {lean}`p`-size about {lean}`z₀` transfers across finite Gromov–Wasserstein distance, for
+every exponent $`1 \le p \le \infty` and any pseudo-extended-metric target {lean}`Z`. -/
 theorem memLp_edist_of_gromovWassersteinEDist_ne_top
     [IsProbabilityMeasure μ] {p : ℝ≥0∞} {z₀ : Z} (hp : 1 ≤ p)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))

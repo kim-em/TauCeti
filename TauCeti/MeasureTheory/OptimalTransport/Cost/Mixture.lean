@@ -7,48 +7,54 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport costs of mixtures
 
-For a fixed cost `c`, the transport cost is positively homogeneous and countably subadditive as a
+For a fixed cost $`c`, the transport cost is positively homogeneous and countably subadditive as a
 function of the pair of marginals:
 
-`transportCost c (a • μ) (a • ν) = a * transportCost c μ ν` and
-`transportCost c (∑ i, μ i) (∑ i, ν i) ≤ ∑ i, transportCost c (μ i) (ν i)`.
+$`\operatorname{transportCost}(c, a \cdot \mu, a \cdot \nu) = a \cdot \operatorname{transportCost}(c, \mu, \nu)`
+and
+$`\operatorname{transportCost}(c, \sum_i \mu_i, \sum_i \nu_i) \le \sum_i \operatorname{transportCost}(c, \mu_i, \nu_i)`.
 
-Together they say that the transport cost of a mixture `(∑ i, a i • μ i, ∑ i, a i • ν i)` is at
-most the corresponding mixture of the transport costs — the convexity of optimal transport in the
-two marginals. The reason is that couplings can be mixed: the sum of couplings of the pairs
-`(μ i, ν i)` couples the two sums (`TauCeti.IsCoupling.sum`), and the cost of a plan is additive
-in the plan.
+Together they say that the transport cost of a mixture
+$`(\sum_i a_i \cdot \mu_i, \sum_i a_i \cdot \nu_i)` is at most the corresponding mixture of the
+transport costs — the convexity of optimal transport in the two marginals. The reason is that
+couplings can be mixed: the sum of couplings of the pairs $`(\mu i, \nu i)` couples the two sums
+({name}`TauCeti.IsCoupling.sum`), and the cost of a plan is additive in the plan.
 
 No finiteness or normalisation is assumed of the measures, and the cost need not be measurable.
-Subadditivity cannot in general be improved to an equality: splitting `δ_x + δ_y` against itself
-as `(δ_x, δ_y) + (δ_y, δ_x)` with the cost `edist` gives a strict inequality whenever `x ≠ y`.
-Homogeneity is stated for a finite scaling factor. By homogeneity, two optimal plans for the same
-pair of marginals add up to an optimal plan for the doubled marginals; uniqueness theorems for
-optimal plans compare two optimal plans through their sum.
+Subadditivity cannot in general be improved to an equality: splitting $`\delta_x + \delta_y` against
+itself as $`(\delta_x, \delta_y) + (\delta_y, \delta_x)` with the cost {name}`edist` gives a strict
+inequality whenever $`x \ne y`. Homogeneity is stated for a finite scaling factor. By homogeneity,
+two optimal plans for the same pair of marginals add up to an optimal plan for the doubled
+marginals; uniqueness theorems for optimal plans compare two optimal plans through their sum.
 
 ## Main statements
 
-* `TauCeti.transportCost_smul` — scaling both marginals by a finite factor scales the transport
-  cost;
-* `TauCeti.transportCost_sum_le` — countable subadditivity for `MeasureTheory.Measure.sum`;
-* `TauCeti.transportCost_finset_sum_le` and `TauCeti.transportCost_add_le` — the finite and binary
-  forms of subadditivity;
-* `TauCeti.transportCost_le_sum_of_split` — transport cost along a splitting of both measures into
-  a part matched cell by cell and a remainder bounded by the maximal cost;
-* `TauCeti.IsOptimalCoupling.add` and `TauCeti.IsOptimalCoupling.eq_of_add_eq_graphPlan` — the sum
-  of two optimal plans for the same marginals is optimal for the doubled marginals, so determinism
-  of optimal plans for `(μ + μ, ν + ν)` forces uniqueness of the optimal plan for `(μ, ν)`;
-* `TauCeti.transportCost_smul_add_smul_lt` — strict convexity in the target: when the optimal
-  plans out of the source into a mixture of two distinct targets are induced by maps, the cost to
-  the mixture is strictly below the mixture of the costs.
+* {forward}`TauCeti.transportCost_smul` — scaling both marginals by a finite factor scales the
+  transport cost;
+* {forward}`TauCeti.transportCost_sum_le` — countable subadditivity for
+  {name}`MeasureTheory.Measure.sum`;
+* {forward}`TauCeti.transportCost_finset_sum_le` and {forward}`TauCeti.transportCost_add_le` — the
+  finite and binary forms of subadditivity;
+* {forward}`TauCeti.transportCost_le_sum_of_split` — transport cost along a splitting of both
+  measures into a part matched cell by cell and a remainder bounded by the maximal cost;
+* {forward}`TauCeti.IsOptimalCoupling.add` and
+  {forward}`TauCeti.IsOptimalCoupling.eq_of_add_eq_graphPlan` — the sum of two optimal plans for the
+  same marginals is optimal for the doubled marginals, so determinism of optimal plans for
+  $`(\mu + \mu, \nu + \nu)` forces uniqueness of the optimal plan for $`(\mu, \nu)`;
+* {forward}`TauCeti.transportCost_smul_add_smul_lt` — strict convexity in the target: when the
+  optimal plans out of the source into a mixture of two distinct targets are induced by maps, the
+  cost to the mixture is strictly below the mixture of the costs.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 4.8, the
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 4.8, the
   convexity of the optimal transport cost in the pair of marginals.
 -/
 
@@ -65,8 +71,8 @@ universe u v
 
 variable {X : Type u} {Y : Type v} [MeasurableSpace X] [MeasurableSpace Y] {a : ℝ≥0∞}
 
-/-- **Homogeneity of the transport cost.** Scaling both marginals by the same finite factor scales
-the transport cost by that factor. At `a = 0` both sides vanish, the zero plan coupling the two
+/-- *Homogeneity of the transport cost.* Scaling both marginals by the same finite factor scales
+the transport cost by that factor. At $`a = 0` both sides vanish, the zero plan coupling the two
 zero measures. -/
 theorem transportCost_smul (ha : a ≠ ∞) (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) :
     transportCost c (a • μ) (a • ν) = a * transportCost c μ ν := by
@@ -96,7 +102,7 @@ protected theorem IsOptimalCoupling.smul {c : X × Y → ℝ≥0∞} {π : Measu
   lintegral_eq := by
     rw [lintegral_smul_measure, smul_eq_mul, h.lintegral_eq, transportCost_smul ha]
 
-/-- **Countable subadditivity of the transport cost.** The transport cost of the sums of two
+/-- *Countable subadditivity of the transport cost.* The transport cost of the sums of two
 countable families of marginals is at most the sum of the transport costs of the pairs: near
 optimal plans of the pairs sum to a plan of the sums. -/
 theorem transportCost_sum_le {ι : Type*} [Countable ι] (c : X × Y → ℝ≥0∞) (μ : ι → Measure X)
@@ -117,7 +123,7 @@ theorem transportCost_sum_le {ι : Type*} [Countable ι] (c : X × Y → ℝ≥0
     _ = ∑' i, transportCost c (μ i) (ν i) + ∑' i, δ i := tsum_add
     _ ≤ ∑' i, transportCost c (μ i) (ν i) + ε := add_le_add_right hδε.le _
 
-/-- **Finite subadditivity of the transport cost.** -/
+/-- *Finite subadditivity of the transport cost.* -/
 theorem transportCost_finset_sum_le {ι : Type*} (s : Finset ι) (c : X × Y → ℝ≥0∞)
     (μ : ι → Measure X) (ν : ι → Measure Y) :
     transportCost c (∑ i ∈ s, μ i) (∑ i ∈ s, ν i) ≤ ∑ i ∈ s, transportCost c (μ i) (ν i) := by
@@ -125,16 +131,16 @@ theorem transportCost_finset_sum_le {ι : Type*} (s : Finset ι) (c : X × Y →
     Finset.sum_coe_sort s fun i ↦ transportCost c (μ i) (ν i)] using
     transportCost_sum_le c (fun i : s ↦ μ i) (fun i : s ↦ ν i)
 
-/-- **Subadditivity of the transport cost** for two pairs of marginals. -/
+/-- *Subadditivity of the transport cost* for two pairs of marginals. -/
 theorem transportCost_add_le (c : X × Y → ℝ≥0∞) (μ μ' : Measure X) (ν ν' : Measure Y) :
     transportCost c (μ + μ') (ν + ν') ≤ transportCost c μ ν + transportCost c μ' ν' := by
   simpa only [Finset.sum_pair zero_ne_one, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons] using
     transportCost_finset_sum_le {0, 1} c ![μ, μ'] ![ν, ν']
 
-/-- **Two optimal plans add up to an optimal plan.** If `π` and `π'` are optimal plans between `μ`
-and `ν`, their sum is an optimal plan between `μ + μ` and `ν + ν`, whose transport cost is twice
-that of `μ` and `ν` by homogeneity. -/
+/-- *Two optimal plans add up to an optimal plan.* If {lean}`π` and {lean}`π'` are optimal plans
+between {lean}`μ` and {lean}`ν`, their sum is an optimal plan between $`\mu + \mu` and $`\nu + \nu`,
+whose transport cost is twice that of {lean}`μ` and {lean}`ν` by homogeneity. -/
 protected theorem IsOptimalCoupling.add {c : X × Y → ℝ≥0∞} {π π' : Measure (X × Y)}
     {μ : Measure X} {ν : Measure Y} (h : IsOptimalCoupling c π μ ν)
     (h' : IsOptimalCoupling c π' μ ν) : IsOptimalCoupling c (π + π') (μ + μ) (ν + ν) where
@@ -143,10 +149,10 @@ protected theorem IsOptimalCoupling.add {c : X × Y → ℝ≥0∞} {π π' : Me
     rw [lintegral_add_measure, h.lintegral_eq, h'.lintegral_eq, ← two_smul ℝ≥0∞ μ,
       ← two_smul ℝ≥0∞ ν, transportCost_smul ENNReal.ofNat_ne_top, two_mul]
 
-/-- **Uniqueness of optimal plans from determinism of their sum.** If `π` and `π'` are optimal
-plans between `μ` and `ν`, and their optimal sum `π + π'` between `μ + μ` and `ν + ν` is the graph
-plan of a `(μ + μ)`-a.e. measurable map `T`, then both `π` and `π'` equal `graphPlan T μ` and so
-`π = π'`. -/
+/-- *Uniqueness of optimal plans from determinism of their sum.* If {lean}`π` and {lean}`π'` are
+optimal plans between {lean}`μ` and {lean}`ν`, and their optimal sum $`\pi + \pi'` between
+$`\mu + \mu` and $`\nu + \nu` is the graph plan of a $`(\mu + \mu)`-a.e. measurable map $`T`, then
+both {lean}`π` and {lean}`π'` equal $`\operatorname{graphPlan}(T, \mu)` and so $`\pi = \pi'`. -/
 theorem IsOptimalCoupling.eq_of_add_eq_graphPlan [MeasurableEq Y] {c : X × Y → ℝ≥0∞}
     {π π' : Measure (X × Y)} {μ : Measure X} {ν : Measure Y} (h : IsOptimalCoupling c π μ ν)
     (h' : IsOptimalCoupling c π' μ ν)
@@ -160,10 +166,11 @@ theorem IsOptimalCoupling.eq_of_add_eq_graphPlan [MeasurableEq Y] {c : X × Y �
   exact (key h.fst_eq (hsum ▸ Measure.le_add_right le_rfl)).trans
     (key h'.fst_eq (hsum ▸ Measure.le_add_left le_rfl)).symm
 
-/-- **Strict convexity of the transport cost in the target.** Let `π₀` and `π₁` be optimal plans
-from `μ` to `ν₀` and to `ν₁`, and let `a, b` be nonzero weights with `a + b = 1`. If every optimal
-plan from `μ` to the mixture `a • ν₀ + b • ν₁` is induced by a map and `ν₀ ≠ ν₁`, then the
-transport cost from `μ` to the mixture is strictly below the mixture of the two transport costs.
+/-- *Strict convexity of the transport cost in the target.* Let {lean}`π₀` and {lean}`π₁` be optimal
+plans from {lean}`μ` to {lean}`ν₀` and to {lean}`ν₁`, and let $`a, b` be nonzero weights with
+$`a + b = 1`. If every optimal plan from {lean}`μ` to the mixture $`a \cdot \nu_0 + b \cdot \nu_1`
+is induced by a map and $`\nu_0 \ne \nu_1`, then the transport cost from {lean}`μ` to the mixture is
+strictly below the mixture of the two transport costs.
 -/
 theorem transportCost_smul_add_smul_lt [MeasurableEq Y] {c : X × Y → ℝ≥0∞}
     {π₀ π₁ : Measure (X × Y)} {μ : Measure X} {ν₀ ν₁ : Measure Y} {b : ℝ≥0∞} (hab : a + b = 1)
@@ -194,10 +201,12 @@ theorem transportCost_smul_add_smul_lt [MeasurableEq Y] {c : X × Y → ℝ≥0�
   rw [key ha h₀.toIsCoupling (hπT ▸ Measure.le_add_right le_rfl),
     key hb h₁.toIsCoupling (hπT ▸ Measure.le_add_left le_rfl)]
 
-/-- **Transport along a splitting of both measures.** If two finite measures of equal mass are
-split into pieces `α i + α' i` and `β i + β' i`, where `α i` and `β i` have equal mass and cost at
-most `w i`, and the cost is at most `M` everywhere, then the transport cost is at most the sum of
-the `w i` plus `M` times the total mass of the pieces `α' i`. -/
+/-- *Transport along a splitting of both measures.* If two finite measures of equal mass are split
+into pieces $`\alpha i + \alpha' i` and $`\beta i + \beta' i`, where $`\alpha i` and $`\beta i` have
+equal mass and cost at most $`w i`, and the cost is at most {lean}`M` everywhere, then the transport
+cost is at most the sum of the $`w i` plus {lean}`M` times the total mass of the pieces
+$`\alpha' i`.
+-/
 theorem transportCost_le_sum_of_split {ι : Type*} [Fintype ι] {c : X × Y → ℝ≥0∞} {μ : Measure X}
     {ν : Measure Y} [IsFiniteMeasure μ] {α α' : ι → Measure X} {β β' : ι → Measure Y}
     (hμ : μ = ∑ i, α i + ∑ i, α' i) (hν : ν = ∑ i, β i + ∑ i, β' i)

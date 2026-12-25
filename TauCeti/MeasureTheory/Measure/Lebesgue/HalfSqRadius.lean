@@ -23,30 +23,33 @@ set_option doc.verso true
 
 The map $`(q, p) \mapsto (q^2 + p^2) / 2` sends planar Lebesgue measure to $`2\pi` times Lebesgue
 measure on the half-line $`[0, \infty)` ({forward}`TauCeti.map_volume_half_sq_add_sq`): in polar
-coordinates $`(r, \theta)` the area element is `r dr dθ = ds dθ` for $`s = r^2 / 2`, and the angle
-ranges over an interval of length $`2\pi`. Read on $`\mathbb{C}`, half the squared modulus does the
-same ({forward}`TauCeti.map_volume_complex_half_sq_norm`). Taking products, the map
-$`(q, p) \mapsto ((q_i^2 + p_i^2) / 2)_i` on $`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}` sends
-Lebesgue measure to `(2π)^|ι|` times Lebesgue measure on the closed positive orthant
-({forward}`TauCeti.map_volume_pi_half_sq_add_sq`), and so does the same map on
-{forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`
+coordinates $`(r, \theta)` the area element is $`r \, dr \, d\theta = ds \, d\theta` for
+$`s = r^2 / 2`, and the angle ranges over an interval of length $`2\pi`. Read on $`\mathbb{C}`, half
+the squared modulus does the same ({forward}`TauCeti.map_volume_complex_half_sq_norm`). Taking
+products, the map $`(q, p) \mapsto ((q_i^2 + p_i^2) / 2)_i` on
+$`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}` sends Lebesgue measure to $`(2\pi)^{|\iota|}` times
+Lebesgue measure on the closed positive orthant ({forward}`TauCeti.map_volume_pi_half_sq_add_sq`),
+and so does the same map on {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`
 ({forward}`TauCeti.map_volume_euclideanSpace_half_sq_add_sq`).
 
-Read on $`\mathbb{C}^{\iota}` with $`z_i = q_i + i p_i`, these maps are the moment maps `|z_i|² / 2`
-of the reversed rotation actions $`z_i \mapsto \exp(-i \theta_i) z_i` of the circle and of the
-torus, and the statements compute their Duistermaat–Heckman measures.
+Read on $`\mathbb{C}^{\iota}` with $`z_i = q_i + i p_i`, these maps are the moment maps
+$`|z_i|^2 / 2` of the reversed rotation actions $`z_i \mapsto \exp(-i \theta_i) z_i` of the circle
+and of the torus, and the statements compute their Duistermaat–Heckman measures.
 
-Pushing forward instead by the total squared radius `ω ↦ ∑ ‖ω i‖²` of $`\mathbb{C}^{\iota}`,
+Pushing forward instead by the total squared radius
+$`\omega \mapsto \sum_i \lVert \omega(i) \rVert^2` of $`\mathbb{C}^{\iota}`,
 $`k = \operatorname{card} \iota \ge 1`, gives the measure on $`(0, \infty)` with density
 $`\pi^k r^{k - 1} / (k - 1)!` ({forward}`TauCeti.measurePreserving_sum_norm_sq`), read off from the
-volume $`a^k \pi^k / k!` of the ball `∑ ‖ω i‖² < a` ({forward}`TauCeti.volume_sum_norm_sq_lt`).
+volume $`a^k \pi^k / k!` of the ball $`\sum_i \lVert \omega(i) \rVert^2 < a`
+({forward}`TauCeti.volume_sum_norm_sq_lt`).
 
 ## Provenance
 
 {forward}`TauCeti.volume_sum_norm_sq_lt` and {forward}`TauCeti.measurePreserving_sum_norm_sq` are
-adapted from `New.volume_map_normSq_Iio` and `New.measurePreserving_normSq_sphereDensity` in
-`src/Lib/DiscreteSeries/Haar/TotalMass.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+adapted from the source's lemma on the volume of the sublevel sets of the squared norm and the
+source's lemma on the sphere density of the squared norm in the file
+src/Lib/DiscreteSeries/Haar/TotalMass.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
@@ -119,7 +122,7 @@ theorem map_volume_half_sq_add_sq :
 
 /-- *Half the squared modulus pushes Lebesgue measure on $`\mathbb{C}` to $`2\pi` times Lebesgue
 measure on $`[0, \infty)`*: the plane case {name}`TauCeti.map_volume_half_sq_add_sq`, read in the
-coordinates `z = x + i y`. -/
+coordinates $`z = x + i y`. -/
 theorem map_volume_complex_half_sq_norm :
     (volume : Measure ℂ).map (fun z ↦ ‖z‖ ^ 2 / 2) =
       ENNReal.ofReal (2 * π) • volume.restrict (Ici 0) := by
@@ -134,7 +137,8 @@ theorem map_volume_complex_half_sq_norm :
 variable {ι : Type*} [Fintype ι]
 
 /-- *Half the squared radii push Lebesgue measure on $`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`
-to `(2π)^|ι|` times Lebesgue measure on the closed positive orthant of $`\mathbb{R}^{\iota}`.* -/
+to $`(2\pi)^{|\iota|}` times Lebesgue measure on the closed positive orthant of
+$`\mathbb{R}^{\iota}`.* -/
 theorem map_volume_pi_half_sq_add_sq :
     (volume : Measure ((ι → ℝ) × (ι → ℝ))).map (fun x i ↦ (x.1 i ^ 2 + x.2 i ^ 2) / 2) =
       ENNReal.ofReal (2 * π) ^ Fintype.card ι • volume.restrict (univ.pi fun _ ↦ Ici 0) := by
@@ -160,8 +164,8 @@ theorem map_volume_pi_half_sq_add_sq :
   rw [Measure.restrict_apply (MeasurableSet.univ_pi hs), ← pi_inter_distrib, volume_pi_pi,
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
 
-/-- *Half the squared radii push Lebesgue measure on $`\mathbb{C}^{\iota}` to `(2π)^|ι|` times
-Lebesgue measure on the closed positive orthant of $`\mathbb{R}^{\iota}`*, with
+/-- *Half the squared radii push Lebesgue measure on $`\mathbb{C}^{\iota}` to $`(2\pi)^{|\iota|}`
+times Lebesgue measure on the closed positive orthant of $`\mathbb{R}^{\iota}`*, with
 $`\mathbb{C}^{\iota}` read as {lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
 theorem map_volume_euclideanSpace_half_sq_add_sq :
     (volume : Measure (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)).map
@@ -183,8 +187,8 @@ section SumNormSq
 
 open scoped Nat
 
-/-- The volume of the set `∑ ‖ω i‖² < a` in $`\mathbb{C}^{\iota}` is $`a^k \pi^k / k!`,
-$`k = \operatorname{card} \iota`. -/
+/-- The volume of the set $`\sum_i \lVert \omega(i) \rVert^2 < a` in $`\mathbb{C}^{\iota}` is
+$`a^k \pi^k / k!`, $`k = \operatorname{card} \iota`. -/
 theorem volume_sum_norm_sq_lt [Nonempty ι] {a : ℝ} (ha : 0 ≤ a) :
     volume {ω : ι → ℂ | ∑ i, ‖ω i‖ ^ 2 < a} =
       ENNReal.ofReal (a ^ Fintype.card ι * (π ^ Fintype.card ι / (Fintype.card ι)!)) := by
@@ -199,9 +203,9 @@ theorem volume_sum_norm_sq_lt [Nonempty ι] {a : ℝ} (ha : 0 ≤ a) :
   have h2 : Real.Gamma (2 / 2 + 1) = 1 := by simpa using Real.Gamma_nat_eq_factorial 1
   rw [h2, mul_one, mul_div_cancel_left₀ _ two_ne_zero, Real.Gamma_nat_eq_factorial]
 
-/-- The map `ω ↦ ∑ ‖ω i‖²` carries Lebesgue measure on $`\mathbb{C}^{\iota}` to the measure on
-$`(0, \infty)` with density $`\pi^k r^{k - 1} / (k - 1)!`, where
-$`k = \operatorname{card} \iota \ge 1`: the sphere of radius $`\sqrt{r}` has area
+/-- The map $`\omega \mapsto \sum_i \lVert \omega(i) \rVert^2` carries Lebesgue measure on
+$`\mathbb{C}^{\iota}` to the measure on $`(0, \infty)` with density $`\pi^k r^{k - 1} / (k - 1)!`,
+where $`k = \operatorname{card} \iota \ge 1`: the sphere of radius $`\sqrt{r}` has area
 $`2 \pi^k r^{k - 1 / 2} / (k - 1)!`. -/
 theorem measurePreserving_sum_norm_sq [Nonempty ι] :
     MeasurePreserving (fun ω : ι → ℂ ↦ ∑ i, ‖ω i‖ ^ 2) volume

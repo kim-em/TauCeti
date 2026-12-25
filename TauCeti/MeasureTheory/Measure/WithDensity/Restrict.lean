@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Weighted measures on sets of finite measure
 

@@ -9,6 +9,8 @@ public import TauCeti.InformationTheory.KullbackLeibler.Variational
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.ZeroTemperature
 public import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
 
+set_option doc.verso true
+
 /-!
 # Entropy selection at zero temperature
 
@@ -30,7 +32,7 @@ essential for cancelling the unregularized cost in the entropy comparison.
 
 * G. Carlier, V. Duval, G. Peyré, B. Schmitzer, *Convergence of entropic schemes for optimal
   transport and gradient flows*, SIAM J. Math. Anal. 49 (2017), 1385–1418.
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, 2021.
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, 2021.
 -/
 
 public section

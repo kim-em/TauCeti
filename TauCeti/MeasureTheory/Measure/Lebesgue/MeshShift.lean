@@ -12,6 +12,8 @@ import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.MeasureTheory.Measure.Prod.ShiftBall
 import TauCeti.Topology.Algebra.InfiniteSum.Real
 
+set_option doc.verso true
+
 /-!
 # Choosing a mesh away from a sequence of observations
 
@@ -68,7 +70,7 @@ private theorem ae_shift_away_of_finite [IsFiniteMeasure μ]
 variable [SFinite μ]
 
 /-- For almost every shift and almost every point, one positive factor works for
-all indices `k` in the lower bound on the absolute value of the shifted observation.
+all indices $`k` in the lower bound on the absolute value of the shifted observation.
 The factor may depend on the point. -/
 theorem ae_ae_exists_pos_mul_le_abs_add
     (hg : ∀ k, Measurable (g k)) (hε : Summable ε) :
@@ -76,7 +78,7 @@ theorem ae_ae_exists_pos_mul_le_abs_add
   simpa only [ae_toFinite] using ae_shift_away_of_finite (μ := μ.toFinite) hg hε
 
 /-- Each nonempty open interval contains a shift for which almost every point admits
-a positive factor in the lower bound. The factor works for every index `k` at that point. -/
+a positive factor in the lower bound. The factor works for every index $`k` at that point. -/
 theorem exists_mem_Ioo_ae_exists_pos_mul_le_abs_add
     (hg : ∀ k, Measurable (g k)) (hε : Summable ε)
     {l u : ℝ} (hlu : l < u) :
@@ -96,9 +98,9 @@ private theorem summable_mesh {q : ℕ} (M : ℕ) {b r : ℝ}
   exact (summable_geometric_of_lt_one hb hb1).mul_of_nonneg hs
     (fun j ↦ pow_nonneg hb j) (fun p ↦ pow_nonneg hr p.1)
 
-/-- At level `n` the grid has `q ^ n * M` points. For almost every shift and almost
-every base point, one positive factor gives the margin `c * b ^ j * r ^ n` at every
-time `j` and level `n`. If `q = 0`, only level zero can have grid points. -/
+/-- At level $`n` the grid has $`q^n \cdot M` points. For almost every shift and almost
+every base point, one positive factor gives the margin $`c \cdot b^j \cdot r^n` at every
+time $`j` and level $`n`. If $`q = 0`, only level zero can have grid points. -/
 theorem ae_ae_exists_pos_mul_pow_le_abs_add_sub_div_pow
     {q : ℕ} (M : ℕ) {b r : ℝ} (hb : 0 ≤ b) (hb1 : b < 1) (hr : 0 ≤ r) (hqr : (q : ℝ) * r < 1)
     {f : ℕ → X → ℝ} (hf : ∀ j, Measurable (f j)) :

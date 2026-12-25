@@ -11,45 +11,48 @@ public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Probability measure support lemmas
 
-For a probability measure, `1 - μ sᶜ ≤ μ s` for an **arbitrary** set `s`.
+For a probability measure, $`1 - \mu s^c \le \mu s` for an *arbitrary* set $`s`.
 
-Mathlib's `prob_compl_eq_one_sub₀` requires `NullMeasurableSet s` and
-`prob_compl_le_one_sub_of_le_prob` requires `MeasurableSet s`; this lemma needs
-nothing, because subadditivity `1 = μ (s ∪ sᶜ) ≤ μ s + μ sᶜ` holds for outer
-measures.  This is the form in which high-probability events are consumed when
-converting vanishing failure probabilities into convergence statements, where
-the event sets are often not (easily) measurable.
+Mathlib's {name (full := MeasureTheory.prob_compl_eq_one_sub₀)}`prob_compl_eq_one_sub₀` requires
+{name}`MeasureTheory.NullMeasurableSet` of $`s` and
+{name (full := MeasureTheory.prob_compl_le_one_sub_of_le_prob)}`prob_compl_le_one_sub_of_le_prob`
+requires {name}`MeasurableSet` of $`s`; this lemma needs nothing, because subadditivity
+$`1 = \mu (s \cup s^c) \le \mu s + \mu s^c` holds for outer measures. This is the form in which
+high-probability events are consumed when converting vanishing failure probabilities into
+convergence statements, where the event sets are often not (easily) measurable.
 
 The zero measure is not a probability measure. The simp lemma for this fact also
 simplifies totalized distribution laws that reduce to zero outside their parameter range.
 
 ## Main results
 
-* `MeasureTheory.Measure.one_sub_measure_compl_le`
-* `MeasureTheory.Measure.measure_singleton_add_measure_singleton_le`: the masses of two distinct
-  points add up to at most one.
-* `MeasureTheory.not_isProbabilityMeasure_zero`
-* `Finset.norm_prod_measureReal_le_one`: a finite product of real masses of a zero-or-probability
-  measure has norm at most one.
+* {forward}`MeasureTheory.Measure.one_sub_measure_compl_le`
+* {forward}`MeasureTheory.Measure.measure_singleton_add_measure_singleton_le`: the masses of two
+  distinct points add up to at most one.
+* {forward}`MeasureTheory.not_isProbabilityMeasure_zero`
+* {forward}`Finset.norm_prod_measureReal_le_one`: a finite product of real masses of a
+  zero-or-probability measure has norm at most one.
 
 ## Source
 
 The complement bound is adapted from the Davis--Kahan/DKPS formalization,
-`ForMathlib/MeasureTheory/Measure/Typeclasses/Probability.lean` at `fc38eb4`,
+the file ForMathlib/MeasureTheory/Measure/Typeclasses/Probability.lean at commit fc38eb4,
 by Claude Fable 5 (Kitware, Inc., Apache-2.0); the public theorem is
-exposed in `MeasureTheory.Measure`.
+exposed in {name}`MeasureTheory.Measure`.
 -/
 
 public section
 
 namespace MeasureTheory
 
-/-- The zero measure is not a probability measure. It is a simp lemma so that simp, after
-rewriting a law to `0` off its parameter range, can still decide `IsProbabilityMeasure` of that
-law. -/
+/-- The zero measure is not a probability measure. It is a simp lemma so that simp, after rewriting
+a law to $`0` off its parameter range, can still decide {name}`IsProbabilityMeasure` of that law. -/
 @[simp]
 theorem not_isProbabilityMeasure_zero {α : Type*} [MeasurableSpace α] :
     ¬ IsProbabilityMeasure (0 : Measure α) :=
@@ -62,16 +65,16 @@ namespace MeasureTheory.Measure
 open scoped ENNReal NNReal
 
 /--
-For a probability measure, `1 - μ sᶜ ≤ μ s`, with no measurability assumption
-on `s`: this is `μ univ ≤ μ s + μ sᶜ` (`MeasureTheory.measure_univ_le_add_compl`) with
-`μ univ = 1`.
+For a probability measure, {lean}`1 - μ sᶜ ≤ μ s`, with no measurability assumption on {lean}`s`:
+this is {lean}`μ Set.univ ≤ μ s + μ sᶜ` ({name}`MeasureTheory.measure_univ_le_add_compl`) with
+{lean}`μ Set.univ = 1`.
 -/
 theorem one_sub_measure_compl_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] (s : Set Ω) : 1 - μ sᶜ ≤ μ s :=
   tsub_le_iff_right.mpr (by simpa using measure_univ_le_add_compl (μ := μ) s)
 
 /-- Under a probability measure on a space with measurable singletons, the masses of two distinct
-points add up to at most `1`. -/
+points add up to at most $`1`. -/
 theorem measure_singleton_add_measure_singleton_le {β : Type*} [MeasurableSpace β]
     [MeasurableSingletonClass β] (μ : Measure β) [IsProbabilityMeasure μ] {a b : β}
     (hab : a ≠ b) : μ {a} + μ {b} ≤ 1 :=

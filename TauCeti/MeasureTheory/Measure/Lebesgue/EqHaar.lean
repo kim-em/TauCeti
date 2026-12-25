@@ -71,7 +71,7 @@ An invertible complex matrix $`u` rescales additive Haar measure on $`\iota \to 
 $`\|\det u\|^{-2}` under pushforward ({forward}`TauCeti.map_mulVec_addHaar_eq_smul`). The
 corresponding change of variables for nonnegative integrals is
 {forward}`TauCeti.lintegral_eq_norm_det_sq_mul_lintegral_mulVec`. These formulas adapt the change of
-variables in grh-lean, `src/Lib/General/Analysis/GaussianIntegral.lean`.
+variables in the Gaussian integral file of grh-lean, src/Lib/General/Analysis/GaussianIntegral.lean.
 
 An additive Haar measure on an $`n`-dimensional real normed space has the power bound
 $`\mu(\operatorname{closedBall}(x, r)) \le \mu(\operatorname{ball}(0, 1)) \cdot r^n` on closed balls

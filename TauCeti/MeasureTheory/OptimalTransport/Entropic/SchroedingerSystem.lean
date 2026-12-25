@@ -9,71 +9,79 @@ public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Basic
 import Mathlib.Probability.Moments.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.BirkhoffCrossRatio
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger system for a bounded kernel
 
-Let `μ` and `ν` be finite measures of equal mass on `X` and `Y`, and let `g : X × Y → ℝ` be a
-bounded measurable function. The *Schrödinger system* asks for potentials `φ` on `X` and `ψ` on `Y`
-such that `exp (φ(x) + ψ(y) + g(x, y))` is the density, against `μ.prod ν`, of a coupling of `μ` and
-`ν`; that is,
+Let $`\mu` and $`\nu` be finite measures of equal mass on $`X` and $`Y`, and let
+$`g : X \times Y \to \mathbb{R}` be a bounded measurable function. The _Schrödinger system_ asks for
+potentials $`\varphi` on $`X` and $`\psi` on $`Y` such that $`\exp (\varphi(x) + \psi(y) + g(x, y))`
+is the density, against the product measure $`\mu \otimes \nu`, of a coupling of $`\mu` and $`\nu`;
+that is,
 
-`φ x = -log ∫ exp (g (x, y) + ψ y) dν(y)` and `ψ y = -log ∫ exp (g (x, y) + φ x) dμ(x)`
+$`\varphi(x) = -\log \int \exp(g(x, y) + \psi(y)) \, d\nu(y)` and
+$`\psi(y) = -\log \int \exp(g(x, y) + \varphi(x)) \, d\mu(x)`
 
-for `μ`-almost every `x` and `ν`-almost every `y`.
+for $`\mu`-almost every $`x` and $`\nu`-almost every $`y`.
 
 This file proves that the system has a solution by bounded measurable potentials
-(`TauCeti.exists_isCoupling_withDensity_exp_add`). The two equations are the two half-steps of the
-Sinkhorn iteration, and the solution is found as a fixed point of a full Sinkhorn sweep. If
-`|g| ≤ M`, a half-step contracts the oscillation `sup (u - v) - inf (u - v)` of the difference of
-two potentials by the factor `1 - exp (-4M)`. Indeed, the kernels at two points of `X` differ by at
-most the factor `exp (2M)`, so after normalisation each of the two probability measures
-`exp (g (x, y) + v y) dν(y) / ∫ exp (g (x, ·) + v) dν` dominates `exp (-4M)` times the other, and
-the contraction then follows from the convexity of `exp`. Normalised to vanish at a base point, the
-iterates of the sweep therefore converge uniformly, at a geometric rate, to a fixed point up to an
-additive constant, and equality of the masses of `μ` and `ν` forces that constant to vanish.
+({forward}`TauCeti.exists_isCoupling_withDensity_exp_add`). The two equations are the two half-steps
+of the Sinkhorn iteration, and the solution is found as a fixed point of a full Sinkhorn sweep. If
+$`|g| \le M`, a half-step contracts the oscillation $`\sup (u - v) - \inf (u - v)` of the difference
+of two potentials by the factor $`1 - \exp (-4M)`. Indeed, the kernels at two points of $`X` differ
+by at most the factor $`\exp (2M)`, so after normalisation each of the two probability measures
+$`\exp(g(x, y) + v(y)) \, d\nu(y) / \int \exp(g(x, \cdot) + v) \, d\nu` dominates $`\exp (-4M)`
+times the other, and the contraction then follows from the convexity of $`\exp`. Normalised to
+vanish at a base point, the iterates of the sweep therefore converge uniformly, at a geometric rate,
+to a fixed point up to an additive constant, and equality of the masses of $`\mu` and $`\nu` forces
+that constant to vanish.
 
 The solution identifies the minimizers of the two entropic transport problems of
-`TauCeti/MeasureTheory/OptimalTransport/Entropic/Basic.lean` when the log-density of the reference
-measure is bounded.
+{module}`TauCeti.MeasureTheory.OptimalTransport.Entropic.Basic` when the log-density of the
+reference measure is bounded.
 
-* For a reference measure `R` with density `exp g` against `μ.prod ν`, the Schrödinger minimizer has
-  density `exp (φ(x) + ψ(y))` against `R`
-  (`TauCeti.IsCoupling.exists_eq_withDensity_exp_add_of_klDiv_eq_schroedingerValue`).
-* For a bounded measurable cost `c` and a positive temperature `ε`, the entropically regularised
-  transport cost is attained by a coupling with density `exp ((φ(x) + ψ(y) - c(x, y)) / ε)` against
-  `μ.prod ν` (`TauCeti.exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost`).
+* For a reference measure $`R` with density $`\exp g` against $`\mu \otimes \nu`, the Schrödinger
+  minimizer has density $`\exp (\varphi(x) + \psi(y))` against $`R`
+  ({forward}`TauCeti.IsCoupling.exists_eq_withDensity_exp_add_of_klDiv_eq_schroedingerValue`).
+* For a bounded measurable cost $`c` and a positive temperature $`\varepsilon`, the entropically
+  regularised transport cost is attained by a coupling with density
+  $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` against the product measure
+  $`\mu \otimes \nu`
+  ({forward}`TauCeti.exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost`).
 
-Boundedness of `g` is what makes the Sinkhorn sweep a contraction. The general theorem, for a
-reference measure equivalent to `μ.prod ν` that admits a coupling of finite relative entropy, needs
-a different argument and is not proved here.
+Boundedness of $`g` is what makes the Sinkhorn sweep a contraction. The general theorem, for a
+reference measure equivalent to the product measure $`\mu \otimes \nu` that admits a coupling of
+finite relative entropy, needs a different argument and is not proved here.
 
 ## Main statements
 
-* `TauCeti.logIntegralExp`: the log-partition transform `log ∫ exp (h (a, b) + ψ b) dν(b)` of a
-  Sinkhorn half-step, together with `TauCeti.measurable_logIntegralExp`,
-  `TauCeti.integrable_exp_add_of_le`, `TauCeti.abs_logIntegralExp_le`, and
-  `TauCeti.abs_logIntegralExp_sub_le`.
-* `TauCeti.exists_isCoupling_withDensity_exp_add`: the Schrödinger system for a bounded measurable
-  kernel has a solution by bounded measurable potentials.
-* `TauCeti.exists_isCoupling_withDensity_exp_add_of_eq_withDensity`: the same system written
-  against a reference measure `R` with density `exp g` against `μ.prod ν`.
-* `TauCeti.IsCoupling.exists_eq_withDensity_exp_add_of_klDiv_eq_schroedingerValue`: the Schrödinger
-  minimizer for a reference measure with bounded log-density against `μ.prod ν` has a product
-  density.
-* `TauCeti.exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost`: for a bounded cost
-  the entropic optimal plan exists and has a Gibbs density with bounded potentials.
+* {forward}`TauCeti.logIntegralExp`: the log-partition transform
+  $`\log \int \exp(h(a, b) + \psi(b)) \, d\nu(b)` of a Sinkhorn half-step, together with
+  {forward}`TauCeti.measurable_logIntegralExp`, {forward}`TauCeti.integrable_exp_add_of_le`,
+  {forward}`TauCeti.abs_logIntegralExp_le`, and {forward}`TauCeti.abs_logIntegralExp_sub_le`.
+* {forward}`TauCeti.exists_isCoupling_withDensity_exp_add`: the Schrödinger system for a bounded
+  measurable kernel has a solution by bounded measurable potentials.
+* {forward}`TauCeti.exists_isCoupling_withDensity_exp_add_of_eq_withDensity`: the same system
+  written against a reference measure $`R` with density $`\exp g` against $`\mu \otimes \nu`.
+* {forward}`TauCeti.IsCoupling.exists_eq_withDensity_exp_add_of_klDiv_eq_schroedingerValue`: the
+  Schrödinger minimizer for a reference measure with bounded log-density against the product measure
+  $`\mu \otimes \nu` has a product density.
+* {forward}`TauCeti.exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost`: for a
+  bounded cost the entropic optimal plan exists and has a Gibbs density with bounded potentials.
 
 ## References
 
-* R. Fortet, *Résolution d'un système d'équations de M. Schrödinger*, J. Math. Pures Appl. 19
+* R. Fortet, _Résolution d'un système d'équations de M. Schrödinger_, J. Math. Pures Appl. 19
   (1940), 83–105, for the existence of solutions of the Schrödinger system for bounded kernels.
 * J. M. Borwein, A. S. Lewis and R. D. Nussbaum, *Entropy minimization, DAD problems, and doubly
   stochastic kernels*, J. Funct. Anal. 123 (1994), 264–307, and Y. Chen, T. T. Georgiou and M.
   Pavon, *Entropic and displacement interpolation: a computational approach using the Hilbert
   metric*, SIAM J. Appl. Math. 76 (2016), 2375–2396, for the Sinkhorn iteration as a contraction for
   positive kernels bounded above and below.
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, Columbia University, 2021,
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, Columbia University, 2021,
   Theorem 2.1, for the product form of the density of the Schrödinger minimizer.
 -/
 
@@ -91,8 +99,9 @@ section HalfStep
 variable {A B : Type*} [MeasurableSpace A] [MeasurableSpace B] {ν : Measure B}
   {h : A × B → ℝ} {M : ℝ} {ψ ψ₁ ψ₂ : B → ℝ}
 
-/-- `log ∫ exp (h (a, b) + ψ b) dν(b)`, the logarithm of the partition function of the kernel
-`exp h` tilted by `exp ψ`. A Sinkhorn half-step replaces the potential on `A` by its negative. -/
+/-- $`\log \int \exp(h(a, b) + \psi(b)) \, d\nu(b)`, the logarithm of the partition function of the
+kernel $`\exp h` tilted by $`\exp \psi`. A Sinkhorn half-step replaces the potential on {lean}`A` by
+its negative. -/
 def logIntegralExp (h : A × B → ℝ) (ν : Measure B) (ψ : B → ℝ) (a : A) : ℝ :=
   Real.log (∫ b, Real.exp (h (a, b) + ψ b) ∂ν)
 
@@ -101,8 +110,8 @@ theorem logIntegralExp_def (h : A × B → ℝ) (ν : Measure B) (ψ : B → ℝ
     logIntegralExp h ν ψ a = Real.log (∫ b, Real.exp (h (a, b) + ψ b) ∂ν) := by
   rfl
 
-/-- `logIntegralExp h ν ψ` is measurable whenever `h` and `ψ` are measurable and `ν` is
-`SFinite`. -/
+/-- {lean}`logIntegralExp h ν ψ` is measurable whenever {lean}`h` and {lean}`ψ` are measurable and
+{lean}`ν` is {name}`SFinite`. -/
 theorem measurable_logIntegralExp [SFinite ν] (hh : Measurable h) (hψ : Measurable ψ) :
     Measurable (logIntegralExp h ν ψ) := by
   have : StronglyMeasurable fun z : A × B ↦ Real.exp (h z + ψ z.2) :=
@@ -110,8 +119,8 @@ theorem measurable_logIntegralExp [SFinite ν] (hh : Measurable h) (hψ : Measur
   exact this.integral_prod_right'.measurable.log
 
 omit [MeasurableSpace A] in
-/-- The kernel `exp (h (a, b) + ψ b)` is integrable in `b` against a finite measure `ν` when the
-`a`-slice `h (a, ·)` and `ψ` are measurable and bounded above. -/
+/-- The kernel $`\exp (h (a, b) + \psi b)` is integrable in $`b` against a finite measure {lean}`ν`
+when the {lean}`a`-slice $`h (a, \cdot)` and {lean}`ψ` are measurable and bounded above. -/
 theorem integrable_exp_add_of_le [IsFiniteMeasure ν] {a : A}
     (hh : Measurable fun b ↦ h (a, b)) (hM : ∀ b, h (a, b) ≤ M) (hψ : Measurable ψ) {C : ℝ}
     (hC : ∀ b, ψ b ≤ C) :
@@ -119,7 +128,8 @@ theorem integrable_exp_add_of_le [IsFiniteMeasure ν] {a : A}
   simpa only [one_mul, Pi.add_apply] using ProbabilityTheory.integrable_exp_mul_of_le (μ := ν) 1
     (M + C) zero_le_one (hh.add hψ).aemeasurable (ae_of_all _ fun b ↦ add_le_add (hM b) (hC b))
 
-/-- Integrating `exp (h (a, b) + ψ b + t)` against `ν` gives `exp (t + logIntegralExp h ν ψ a)`. -/
+/-- Integrating $`\exp (h (a, b) + \psi b + t)` against {lean}`ν` gives
+$`\exp(t + \operatorname{logIntegralExp}(h, \nu, \psi, a))`. -/
 private theorem lintegral_ofReal_exp_add [IsFiniteMeasure ν] (hν : ν ≠ 0) (hh : Measurable h)
     (hM : ∀ z, |h z| ≤ M) (hψ : Measurable ψ) {C : ℝ} (hC : ∀ b, |ψ b| ≤ C) (a : A) (t : ℝ) :
     ∫⁻ b, ENNReal.ofReal (Real.exp (h (a, b) + ψ b + t)) ∂ν =
@@ -134,7 +144,8 @@ private theorem lintegral_ofReal_exp_add [IsFiniteMeasure ν] (hν : ν ≠ 0) (
     Real.exp_add, Real.exp_log (integral_exp_pos hint), mul_comm]
 
 omit [MeasurableSpace A] in
-/-- Pointwise bound on `logIntegralExp h ν ψ a` when `|h (a, ·)| ≤ M` and `|ψ| ≤ C`. -/
+/-- Pointwise bound on {lean}`logIntegralExp h ν ψ a` when $`|h (a, \cdot)| \le M` and
+$`|\psi| \le C`. -/
 theorem abs_logIntegralExp_le [IsFiniteMeasure ν] (hν : ν ≠ 0) {a : A}
     (hh : Measurable fun b ↦ h (a, b)) (hM : ∀ b, |h (a, b)| ≤ M) (hψ : Measurable ψ) {C : ℝ}
     (hC : ∀ b, |ψ b| ≤ C) :
@@ -163,9 +174,9 @@ theorem abs_logIntegralExp_le [IsFiniteMeasure ν] (hν : ν ≠ 0) {a : A}
     linarith [neg_abs_le (Real.log (ν.real univ)), le_abs_self (Real.log (ν.real univ))]
 
 omit [MeasurableSpace A] in
-/-- `logIntegralExp h ν ψ` inherits every uniform `B`-slice oscillation bound of `h` between two
-points `a₁, a₂ : A` whose exponential slices are `ν`-integrable, independently of the nonzero
-measure `ν` and the potential `ψ`. -/
+/-- {lean}`logIntegralExp h ν ψ` inherits every uniform {lean}`B`-slice oscillation bound of
+{lean}`h` between two points $`a_1, a_2 : A` whose exponential slices are {lean}`ν`-integrable,
+independently of the nonzero measure {lean}`ν` and the potential {lean}`ψ`. -/
 theorem abs_logIntegralExp_sub_le (hν : ν ≠ 0) {a₁ a₂ : A}
     (ha₁ : Integrable (fun b ↦ Real.exp (h (a₁, b) + ψ b)) ν)
     (ha₂ : Integrable (fun b ↦ Real.exp (h (a₂, b) + ψ b)) ν) {δ : ℝ}
@@ -187,9 +198,10 @@ theorem abs_logIntegralExp_sub_le (hν : ν ≠ 0) {a₁ a₂ : A}
   exact abs_sub_le_iff.2 ⟨one_side ha₁ ha₂ fun b ↦ (abs_le.1 (hosc b)).2,
     one_side ha₂ ha₁ fun b ↦ by linarith [(abs_le.1 (hosc b)).1]⟩
 
-/-- **The half-step contracts oscillations**, in bracket form: if `m ≤ ψ₁ - ψ₂ ≤ m + ω`, then the
-difference of the log-partition functions of `ψ₁` and `ψ₂` has oscillation at most
-`(1 - exp (-4M)) * ω`, where `|h| ≤ M`. -/
+/-- *The half-step contracts oscillations*, in bracket form: if
+$`m \le \psi_1 - \psi_2 \le m + \omega`, then the difference of the log-partition functions of
+{lean}`ψ₁` and {lean}`ψ₂` has oscillation at most $`(1 - \exp (-4M)) \cdot \omega`, where
+$`|h| \le M`. -/
 private theorem logIntegralExp_sub_sub_le_of_le [IsFiniteMeasure ν] (hν : ν ≠ 0)
     (hh : Measurable h) (hM : ∀ z, |h z| ≤ M) (hψ₁ : Measurable ψ₁) (hψ₂ : Measurable ψ₂)
     {C₁ C₂ : ℝ} (hC₁ : ∀ b, |ψ₁ b| ≤ C₁) (hC₂ : ∀ b, |ψ₂ b| ≤ C₂) {m ω : ℝ}
@@ -248,9 +260,9 @@ private theorem logIntegralExp_sub_sub_le_of_le [IsFiniteMeasure ν] (hν : ν �
   unfold logIntegralExp
   exact log_sub_sub_le_of_bounds hM0 hB₂ hA₁lo hA₁hi hB₂A₂ hBA
 
-/-- **The half-step contracts oscillations.** If the difference of two potentials on `B` has
-oscillation at most `ω`, then the difference of their log-partition functions on `A` has
-oscillation at most `(1 - exp (-4M)) * ω`, where `|h| ≤ M`. -/
+/-- *The half-step contracts oscillations.* If the difference of two potentials on {lean}`B` has
+oscillation at most {lean}`ω`, then the difference of their log-partition functions on {lean}`A` has
+oscillation at most $`(1 - \exp (-4M)) \cdot \omega`, where $`|h| \le M`. -/
 private theorem logIntegralExp_sub_sub_le [IsFiniteMeasure ν] (hν : ν ≠ 0) (hh : Measurable h)
     (hM : ∀ z, |h z| ≤ M) (hψ₁ : Measurable ψ₁) (hψ₂ : Measurable ψ₂) {C₁ C₂ : ℝ}
     (hC₁ : ∀ b, |ψ₁ b| ≤ C₁) (hC₂ : ∀ b, |ψ₂ b| ≤ C₂) {ω : ℝ}
@@ -275,9 +287,9 @@ section Sweep
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {g : X × Y → ℝ} {M : ℝ}
 
-/-- One sweep of the Sinkhorn iteration on the potential `ψ` on `Y`: first the row potential
-`φ x = -log ∫ exp (g (x, y) + ψ y) dν(y)`, then the column potential
-`y ↦ -log ∫ exp (g (x, y) + φ x) dμ(x)`. -/
+/-- One sweep of the Sinkhorn iteration on the potential {lean}`ψ` on {lean}`Y`: first the row
+potential $`\varphi(x) = -\log \int \exp(g(x, y) + \psi(y)) \, d\nu(y)`, then the column potential
+$`y \mapsto -\log \int \exp(g(x, y) + \varphi(x)) \, d\mu(x)`. -/
 private def sinkhornSweep (g : X × Y → ℝ) (μ : Measure X) (ν : Measure Y) (ψ : Y → ℝ) :
     Y → ℝ :=
   fun y ↦ -logIntegralExp (g ∘ Prod.swap) μ (fun x ↦ -logIntegralExp g ν ψ x) y
@@ -298,7 +310,7 @@ private theorem abs_sinkhornSweep_le [IsFiniteMeasure μ] [IsFiniteMeasure ν] (
     (fun x ↦ (abs_neg _).trans_le
       (abs_logIntegralExp_le hν (a := x) (by fun_prop) (fun y' ↦ hgM (x, y')) hψ hC))
 
-/-- **A Sinkhorn sweep contracts oscillations** by the factor `(1 - exp (-4M)) ^ 2`. -/
+/-- *A Sinkhorn sweep contracts oscillations* by the factor $`(1 - \exp (-4M))^2`. -/
 private theorem sinkhornSweep_sub_sub_le [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : μ ≠ 0)
     (hν : ν ≠ 0) (hg : Measurable g) (hgM : ∀ z, |g z| ≤ M) {ψ₁ ψ₂ : Y → ℝ}
     (hψ₁ : Measurable ψ₁) (hψ₂ : Measurable ψ₂) {C₁ C₂ : ℝ} (hC₁ : ∀ y, |ψ₁ y| ≤ C₁)
@@ -322,7 +334,7 @@ private theorem sinkhornSweep_sub_sub_le [IsFiniteMeasure μ] [IsFiniteMeasure �
   rw [sq, mul_assoc]
   linarith [hcol]
 
-/-- The Sinkhorn sweep normalised to vanish at the base point `y₀`. -/
+/-- The Sinkhorn sweep normalised to vanish at the base point {lean}`y₀`. -/
 private def normalizedSweep (g : X × Y → ℝ) (μ : Measure X) (ν : Measure Y) (y₀ : Y)
     (ψ : Y → ℝ) : Y → ℝ :=
   fun y ↦ sinkhornSweep g μ ν ψ y - sinkhornSweep g μ ν ψ y₀
@@ -371,7 +383,7 @@ private theorem measurable_normalizedSweep_iterate [IsFiniteMeasure μ] [IsFinit
     rw [Function.iterate_succ_apply']
     exact ⟨measurable_normalizedSweep hg hm, exists_abs_normalizedSweep_le hμ hν hg hgM hm hC⟩
 
-/-- **The normalised Sinkhorn iteration converges uniformly.** Started from `0`, the iterates of
+/-- *The normalised Sinkhorn iteration converges uniformly.* Started from $`0`, the iterates of
 the normalised sweep converge, geometrically in the uniform distance, to a bounded measurable
 potential. -/
 private theorem exists_dist_normalizedSweep_iterate_le [IsFiniteMeasure μ] [IsFiniteMeasure ν]
@@ -426,8 +438,9 @@ private theorem exists_dist_normalizedSweep_iterate_le [IsFiniteMeasure μ] [IsF
   have hχ₀ : χ 0 = 0 := rfl
   rwa [hχ₀, Pi.zero_apply, Real.dist_eq, zero_sub, abs_neg, pow_zero, mul_one] at this
 
-/-- **The Sinkhorn sweep has a fixed point up to an additive constant.** The limit `ψ` of the
-normalised iteration satisfies `sinkhornSweep g μ ν ψ = ψ + c`. -/
+/-- *The Sinkhorn sweep has a fixed point up to an additive constant.* The limit $`\psi` of the
+normalised iteration satisfies
+{lean}`fun (ψ : Y → ℝ) (c : ℝ) => sinkhornSweep g μ ν ψ = ψ + fun _ => c`. -/
 private theorem exists_sinkhornSweep_eq_add [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : μ ≠ 0)
     (hν : ν ≠ 0) (hg : Measurable g) (hgM : ∀ z, |g z| ≤ M) :
     ∃ (ψ : Y → ℝ) (C c : ℝ), Measurable ψ ∧ (∀ y, |ψ y| ≤ C) ∧
@@ -479,10 +492,11 @@ section Existence
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {g : X × Y → ℝ} {M : ℝ}
 
-/-- **The Schrödinger system for a bounded kernel.** Let `μ` be a finite measure, `ν` a measure of
-the same mass, and `g` a bounded measurable function on `X × Y`. Then there are bounded measurable
-potentials `φ` and `ψ` such that `exp (φ(x) + ψ(y) + g(x, y))` is the density, against
-`μ.prod ν`, of a coupling of `μ` and `ν`. -/
+/-- *The Schrödinger system for a bounded kernel.* Let {lean}`μ` be a finite measure, {lean}`ν` a
+measure of the same mass, and {lean}`g` a bounded measurable function on $`X \times Y`. Then there
+are bounded measurable potentials $`\varphi` and $`\psi` such that
+$`\exp (\varphi(x) + \psi(y) + g(x, y))` is the density, against {lean}`μ.prod ν`, of a coupling of
+{lean}`μ` and {lean}`ν`. -/
 theorem exists_isCoupling_withDensity_exp_add [IsFiniteMeasure μ]
     (hμν : μ univ = ν univ) (hg : Measurable g) (hgM : ∀ z, |g z| ≤ M) :
     ∃ (φ : X → ℝ) (ψ : Y → ℝ) (C : ℝ), Measurable φ ∧ Measurable ψ ∧ (∀ x, |φ x| ≤ C) ∧
@@ -532,11 +546,11 @@ theorem exists_isCoupling_withDensity_exp_add [IsFiniteMeasure μ]
     fun x ↦ (hφC x).trans (le_max_left _ _), fun y ↦ (hC y).trans (le_max_right _ _), ?_⟩
   exact hcoupling
 
-/-- **The Schrödinger system against a reference measure with bounded log-density.** Let `μ` be a
-finite measure, `ν` a measure of the same mass, and let the reference measure `R` have density
-`exp g` against `μ.prod ν`, for a bounded measurable `g`. Then there are bounded measurable
-potentials `φ` and `ψ` such that `exp (φ(x) + ψ(y))` is the density, against `R`, of a coupling of
-`μ` and `ν`. -/
+/-- *The Schrödinger system against a reference measure with bounded log-density.* Let {lean}`μ` be
+a finite measure, {lean}`ν` a measure of the same mass, and let the reference measure {lean}`R` have
+density $`\exp g` against {lean}`μ.prod ν`, for a bounded measurable {lean}`g`. Then there are
+bounded measurable potentials $`\varphi` and $`\psi` such that $`\exp (\varphi(x) + \psi(y))` is the
+density, against {lean}`R`, of a coupling of {lean}`μ` and {lean}`ν`. -/
 theorem exists_isCoupling_withDensity_exp_add_of_eq_withDensity [IsFiniteMeasure μ]
     {R : Measure (X × Y)} (hμν : μ univ = ν univ) (hg : Measurable g)
     (hgM : ∀ z, |g z| ≤ M)
@@ -553,12 +567,13 @@ theorem exists_isCoupling_withDensity_exp_add_of_eq_withDensity [IsFiniteMeasure
     rw [Pi.mul_apply, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add, add_comm (g z)]
   exact ⟨φ, ψ, C, hφ, hψ, hφC, hψC, hRσ ▸ hσ⟩
 
-/-- **The Schrödinger minimizer has a product density.** Let the reference measure `R` have density
-`exp g` against `μ.prod ν`, for a bounded measurable `g`, and let `μ` be finite. Then a coupling of
-`μ` and `ν` attaining the Schrödinger value has density `exp (φ(x) + ψ(y))` against `R`, for bounded
-measurable potentials `φ` and `ψ`. Such a coupling exists whenever `μ` and `ν` have equal mass, by
-`TauCeti.exists_isCoupling_withDensity_exp_add` and
-`TauCeti.IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity`. -/
+/-- *The Schrödinger minimizer has a product density.* Let the reference measure {lean}`R` have
+density $`\exp g` against {lean}`μ.prod ν`, for a bounded measurable {lean}`g`, and let {lean}`μ` be
+finite. Then a coupling of {lean}`μ` and {lean}`ν` attaining the Schrödinger value has density
+$`\exp (\varphi(x) + \psi(y))` against {lean}`R`, for bounded measurable potentials $`\varphi` and
+$`\psi`. Such a coupling exists whenever {lean}`μ` and {lean}`ν` have equal mass, by
+{name}`TauCeti.exists_isCoupling_withDensity_exp_add` and
+{name}`TauCeti.IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity`. -/
 theorem IsCoupling.exists_eq_withDensity_exp_add_of_klDiv_eq_schroedingerValue
     [IsFiniteMeasure μ] {π R : Measure (X × Y)} (hπ : IsCoupling π μ ν) (hg : Measurable g)
     (hgM : ∀ z, |g z| ≤ M)
@@ -582,11 +597,11 @@ theorem IsCoupling.exists_eq_withDensity_exp_add_of_klDiv_eq_schroedingerValue
   exact ⟨φ, ψ, C, hφ, hψ, hφC, hψC, hπ.eq_of_klDiv_eq_schroedingerValue hσ hπR
     (hσ.klDiv_eq_schroedingerValue_of_eq_withDensity rfl hφ hψ hφi hψi) hfin⟩
 
-/-- **The entropic optimal plan for a bounded cost.** For probability measures `μ` and `ν`, a
-bounded measurable cost `c` and a positive temperature `ε`, the regularised transport cost
-`TauCeti.entropicTransportCost c ε μ ν` is attained by a coupling whose density against
-`μ.prod ν` is `exp ((φ(x) + ψ(y) - c(x, y)) / ε)`, for bounded measurable potentials `φ` and
-`ψ`. -/
+/-- *The entropic optimal plan for a bounded cost.* For probability measures {lean}`μ` and
+{lean}`ν`, a bounded measurable cost {lean}`c` and a positive temperature {lean}`ε`, the regularised
+transport cost {lean}`TauCeti.entropicTransportCost c ε μ ν` is attained by a coupling whose density
+against {lean}`μ.prod ν` is $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)`, for bounded
+measurable potentials $`\varphi` and $`\psi`. -/
 theorem exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {c : X × Y → ℝ≥0∞} (hc : Measurable c)
     {B : ℝ≥0} (hcB : ∀ z, c z ≤ B) {ε : ℝ≥0} (hε : ε ≠ 0) :

@@ -11,21 +11,27 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Skorokhod.Coupling
 import TauCeti.MeasureTheory.Measure.UnitIntervalMap.Convergent
 
+set_option doc.verso true
+
 /-!
 # Skorokhod's representation theorem
 
-Weakly convergent probability measures on a metrizable second-countable space with a standard
-Borel measurable structure in which the open sets of the given topology are measurable are the laws
-of measurable functions on the unit interval that converge almost everywhere. The proof
-first obtains a convergent joint law using
-`ProbabilityMeasure.exists_jointLaw_tendsto_ae_of_tendsto`, then transports it to the unit
-interval using `Measure.exists_unitInterval_realization_of_tendsto_ae`. The marginal equalities
-for the transported coordinates follow by composing their laws with the two coordinate projections.
+Weakly convergent probability measures on a metrizable second-countable space with a standard Borel
+measurable structure in which the open sets of the given topology are measurable are the laws of
+measurable functions on the unit interval that converge almost everywhere. The proof first obtains a
+convergent joint law using
+{name (full := MeasureTheory.ProbabilityMeasure.exists_jointLaw_tendsto_ae_of_tendsto)}`ProbabilityMeasure.exists_jointLaw_tendsto_ae_of_tendsto`,
+then transports it to the unit interval using
+{name (full := MeasureTheory.Measure.exists_unitInterval_realization_of_tendsto_ae)}`Measure.exists_unitInterval_realization_of_tendsto_ae`.
+The marginal equalities for the transported coordinates follow by composing their laws with the two
+coordinate projections.
 
-For the classical representation theorem, see Billingsley, *Convergence of Probability Measures*,
+For the classical representation theorem, see Billingsley, _Convergence of Probability Measures_,
 second edition (1999), Theorem 6.7, p. 70. The transport supplier adapts Igor Kortchemski's
-`BGW.Probability.exists_tendsto_ae_unitInterval_of_commonSpace` from
-`BGW/Probability/SkorokhodRepresentationTransport.lean` in random-trees-lean v1.0.1.
+[`BGW.Probability.exists_tendsto_ae_unitInterval_of_commonSpace`][BGW-Transport-32] from
+the file BGW/Probability/SkorokhodRepresentationTransport.lean in random-trees-lean v1.0.1.
+
+[BGW-Transport-32]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/Probability/SkorokhodRepresentationTransport.lean#L32
 -/
 
 public section
@@ -35,9 +41,9 @@ open scoped Topology
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- **Skorokhod's representation theorem.** On a metrizable second-countable space with a
+/-- *Skorokhod's representation theorem.* On a metrizable second-countable space with a
 standard Borel measurable structure in which open sets are measurable, weakly convergent probability
-measures are the laws of random elements on `[0, 1]` with Lebesgue measure that converge almost
+measures are the laws of random elements on $`[0, 1]` with Lebesgue measure that converge almost
 surely. -/
 theorem exists_tendsto_ae_of_tendsto {S : Type*} [TopologicalSpace S]
     [TopologicalSpace.MetrizableSpace S] [SecondCountableTopology S]

@@ -8,30 +8,33 @@ module
 public import TauCeti.Probability.Kernel.IonescuTulcea.Traj
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 public import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a countable chain of transport plans
 
 This file turns a sequence of finite measures on consecutive products
-`X n × X (n + 1)`, with matching adjacent marginals, into a finite measure on the path
-space `∀ n, X n`. Its projection to every consecutive pair is the prescribed measure.
+$`X n \times X (n + 1)`, with matching adjacent marginals, into a finite measure on the path
+space $`\prod_{n} X(n)`. Its projection to every consecutive pair is the prescribed measure.
 Probability plans give a probability path law.
 
-The construction uses Mathlib's Ionescu--Tulcea trajectory measure. At step `n`, the conditional
-kernel of the prescribed `(n, n + 1)`-plan is pulled back along evaluation at the last point of the
-current finite trajectory. The main result is `TauCeti.Measure.map_adjacent_chainMeasure`.
+The construction uses Mathlib's Ionescu--Tulcea trajectory measure. At step $`n`, the conditional
+kernel of the prescribed $`(n, n + 1)`-plan is pulled back along evaluation at the last point of the
+current finite trajectory. The main result is {forward}`TauCeti.Measure.map_adjacent_chainMeasure`.
 
 For a chain of couplings on a fixed space,
-`TauCeti.Measure.map_adjacent_chainMeasure_of_isCoupling` packages the matching-marginal
-hypothesis, while `TauCeti.Measure.exists_measurable_isCoupling_map_chainMeasure` extracts a
-measurable pathwise limit when almost every trajectory is Cauchy.
+{forward}`TauCeti.Measure.map_adjacent_chainMeasure_of_isCoupling` packages the matching-marginal
+hypothesis, while {forward}`TauCeti.Measure.exists_measurable_isCoupling_map_chainMeasure` extracts
+a measurable pathwise limit when almost every trajectory is Cauchy.
 
 The finite-prefix results project this path law to any initial segment of the supplied countable
-chain; see `TauCeti.Measure.map_adjacent_prefixChainMeasure`. Complementing sequential chains,
-`MeasureTheory.Measure.starMeasure` glues a countable star of finite plans sharing a common first
-marginal onto `X₀ × (∀ n, Y n)`, realizing every plan simultaneously as the `(w.1, w.2 n)`-marginal.
-This supplies the countable gluing constructions needed by optimal transport without rebuilding
-Mathlib's trajectory-measure construction.
+chain; see {forward}`TauCeti.Measure.map_adjacent_prefixChainMeasure`. Complementing sequential
+chains, {forward}`MeasureTheory.Measure.starMeasure` glues a countable star of finite plans sharing
+a common first marginal onto $`X_0 \times \prod_{n} Y(n)`, realizing every plan simultaneously as
+the $`(w_1, w_2(n))`-marginal. This supplies the countable gluing constructions needed by optimal
+transport without rebuilding Mathlib's trajectory-measure construction.
 -/
 
 public section
@@ -52,7 +55,7 @@ section Chain
 variable [∀ n, StandardBorelSpace (X (n + 1))] [∀ n, Nonempty (X (n + 1))]
 
 /-- The transition kernel associated to a chain of consecutive plans. It disintegrates the
-`n`th plan over its first coordinate and depends on a finite trajectory only through its last
+{lean}`n`th plan over its first coordinate and depends on a finite trajectory only through its last
 coordinate. -/
 private noncomputable def chainKernel (pi : ∀ n, Measure (X n × X (n + 1)))
     [∀ n, IsFiniteMeasure (pi n)] (n : ℕ) :
@@ -135,8 +138,8 @@ private theorem map_adjacent_chainMeasure_of_map_eval
     _ = (pi n).fst ⊗ₘ (pi n).condKernel := by rw [hmarginal]
     _ = pi n := MeasureTheory.Measure.disintegrate _ _
 
-/-- The time-`n` marginal is the first marginal of `pi n`, provided neighboring plans have
-matching marginals before time `n`. -/
+/-- The time-{lean}`n` marginal is the first marginal of {lean}`pi n`, provided neighboring plans
+have matching marginals before time {lean}`n`. -/
 theorem map_eval_chainMeasure (pi : ∀ n, Measure (X n × X (n + 1)))
     [∀ n, IsFiniteMeasure (pi n)] (n : ℕ)
     (hpi : ∀ k < n, (pi k).snd = (pi (k + 1)).fst) :
@@ -149,16 +152,16 @@ theorem map_eval_chainMeasure (pi : ∀ n, Measure (X n × X (n + 1)))
         (measurable_pi_apply (n + 1)), map_adjacent_chainMeasure_of_map_eval pi n hn,
         hpi n n.lt_succ_self]
 
-/-- **Countable chain gluing.** The consecutive-coordinate projection at time `n` is `pi n`,
-provided neighboring plans have matching marginals before time `n`. -/
+/-- *Countable chain gluing.* The consecutive-coordinate projection at time {lean}`n` is
+{lean}`pi n`, provided neighboring plans have matching marginals before time {lean}`n`. -/
 theorem map_adjacent_chainMeasure (pi : ∀ n, Measure (X n × X (n + 1)))
     [∀ n, IsFiniteMeasure (pi n)] (n : ℕ)
     (hpi : ∀ k < n, (pi k).snd = (pi (k + 1)).fst) :
     (chainMeasure pi).map (fun x ↦ (x n, x (n + 1))) = pi n :=
   map_adjacent_chainMeasure_of_map_eval pi n (map_eval_chainMeasure pi n hpi)
 
-/-- The finite trajectory law obtained by projecting `chainMeasure pi` to coordinates at most
-`N`. -/
+/-- The finite trajectory law obtained by projecting {lean}`chainMeasure pi` to coordinates at most
+{lean}`N`. -/
 noncomputable def prefixChainMeasure (pi : ∀ n, Measure (X n × X (n + 1)))
     [∀ n, IsFiniteMeasure (pi n)] (N : ℕ) : Measure ((i : Iic N) → X i) :=
   (chainMeasure pi).map (frestrictLe N)
@@ -185,8 +188,8 @@ theorem map_frestrictLe₂_prefixChainMeasure
     (measurable_frestrictLe N), frestrictLe₂_comp_frestrictLe]
   rfl
 
-/-- The adjacent projection at time `n` of a finite prefix agrees with `pi n`, as long as both
-coordinates occur in the prefix and neighboring plans match before time `n`. -/
+/-- The adjacent projection at time {lean}`n` of a finite prefix agrees with {lean}`pi n`, as long
+as both coordinates occur in the prefix and neighboring plans match before time {lean}`n`. -/
 theorem map_adjacent_prefixChainMeasure
     (pi : ∀ n, Measure (X n × X (n + 1))) [∀ n, IsFiniteMeasure (pi n)]
     {n N : ℕ} (hpi : ∀ k < n, (pi k).snd = (pi (k + 1)).fst) (hn : n < N) :
@@ -211,8 +214,8 @@ section CouplingChain
 
 variable {Y : Type u} [MeasurableSpace Y]
 
-/-- Along the countable gluing `chainMeasure pi` of couplings `pi n` of consecutive laws, the
-`n`th and `(n + 1)`st coordinates have joint law `pi n`. -/
+/-- Along the countable gluing {lean}`chainMeasure pi` of couplings {lean}`pi n` of consecutive
+laws, the {lean}`n`th and $`(n + 1)`st coordinates have joint law {lean}`pi n`. -/
 theorem map_adjacent_chainMeasure_of_isCoupling [StandardBorelSpace Y] [Nonempty Y]
     {mu : ℕ → Measure Y} {pi : ℕ → Measure (Y × Y)}
     [∀ n, IsFiniteMeasure (pi n)]
@@ -221,10 +224,10 @@ theorem map_adjacent_chainMeasure_of_isCoupling [StandardBorelSpace Y] [Nonempty
   map_adjacent_chainMeasure pi n
     (fun k _ ↦ by rw [(hpi k).snd_eq, (hpi (k + 1)).fst_eq])
 
-/-- **The pathwise limit of a glued chain.** If finite couplings `pi n` of consecutive laws
-are glued by `chainMeasure` and almost every path is Cauchy, then some measurable `Z` is the
-almost-sure limit of the coordinates, and the joint law of the `n`th coordinate and `Z` couples
-`mu n` with the law of `Z`. -/
+/-- *The pathwise limit of a glued chain.* If finite couplings {forward_lean}`pi n` of consecutive
+laws are glued by {name}`chainMeasure` and almost every path is Cauchy, then some measurable $`Z` is
+the almost-sure limit of the coordinates, and the joint law of the $`n`th coordinate and $`Z`
+couples $`\operatorname{mu}(n)` with the law of $`Z`. -/
 theorem exists_measurable_isCoupling_map_chainMeasure [UniformSpace Y]
     [TopologicalSpace.PseudoMetrizableSpace Y] [BorelSpace Y] [CompleteSpace Y]
     [StandardBorelSpace Y] [Nonempty Y] {mu : ℕ → Measure Y}
@@ -287,8 +290,9 @@ private instance starKernel.instIsMarkovKernel (pi : ∀ n, Measure (X₀ × Y n
   rw [starKernel]
   infer_instance
 
-/-- The joint law on `X₀ × (∀ n, Y n)` obtained by disintegrating each finite plan `pi n` over
-`X₀` and gluing the conditional kernels conditionally independently over `μ₀`. -/
+/-- The joint law on {lean}`X₀ × (∀ n, Y n)` obtained by disintegrating each finite plan
+{forward_lean}`pi n` over {lean}`X₀` and gluing the conditional kernels conditionally independently
+over {lean}`μ₀`. -/
 noncomputable def starMeasure (μ₀ : Measure X₀) (pi : ∀ n, Measure (X₀ × Y n))
     [∀ n, IsFiniteMeasure (pi n)] : Measure (X₀ × ((n : ℕ) → Y n)) :=
   (Kernel.trajMeasure (X := starCarrier X₀ Y) μ₀ (starKernel pi)).map
@@ -306,7 +310,8 @@ instance starMeasure.instIsProbabilityMeasure (μ₀ : Measure X₀) [IsProbabil
   rw [starMeasure]
   exact (Measure.isProbabilityMeasure_map_iff measurable_toStar.aemeasurable).2 inferInstance
 
-/-- The first marginal of `starMeasure μ₀ pi` is `μ₀`, with no compatibility assumption on `pi`. -/
+/-- The first marginal of {lean}`starMeasure μ₀ pi` is {lean}`μ₀`, with no compatibility assumption
+on {lean}`pi`. -/
 @[simp]
 theorem fst_starMeasure (μ₀ : Measure X₀) (pi : ∀ n, Measure (X₀ × Y n))
     [∀ n, IsFiniteMeasure (pi n)] :
@@ -314,14 +319,14 @@ theorem fst_starMeasure (μ₀ : Measure X₀) (pi : ∀ n, Measure (X₀ × Y n
   rw [starMeasure, Measure.fst, MeasureTheory.Measure.map_map measurable_fst measurable_toStar]
   exact Kernel.trajMeasure_map_eval_zero
 
-/-- The first projection from `starMeasure μ₀ pi` to `μ₀` is measure-preserving. -/
+/-- The first projection from {lean}`starMeasure μ₀ pi` to {lean}`μ₀` is measure-preserving. -/
 theorem measurePreserving_fst_starMeasure (μ₀ : Measure X₀) (pi : ∀ n, Measure (X₀ × Y n))
     [∀ n, IsFiniteMeasure (pi n)] :
     MeasurePreserving Prod.fst (starMeasure μ₀ pi) μ₀ :=
   ⟨measurable_fst, fst_starMeasure μ₀ pi⟩
 
-/-- **Countable star gluing.** Whenever `(pi n).fst = μ₀`, projecting `starMeasure μ₀ pi` to the
-base coordinate and the `n`th fiber coordinate recovers `pi n`. -/
+/-- *Countable star gluing.* Whenever {lean}`(pi n).fst = μ₀`, projecting {lean}`starMeasure μ₀ pi`
+to the base coordinate and the {lean}`n`th fiber coordinate recovers {lean}`pi n`. -/
 theorem map_prodMk_starMeasure (μ₀ : Measure X₀)
     (pi : ∀ n, Measure (X₀ × Y n)) [∀ n, IsFiniteMeasure (pi n)] {n : ℕ}
     (hn : (pi n).fst = μ₀) :
@@ -355,16 +360,17 @@ theorem map_prodMk_starMeasure (μ₀ : Measure X₀)
     _ = (pi n).fst ⊗ₘ (pi n).condKernel := by rw [hmarginal]
     _ = pi n := MeasureTheory.Measure.disintegrate _ _
 
-/-- Along `starMeasure μ₀ pi`, if each `pi n` couples `μ₀` with `ν n`, then `(w.1, w.2 n)` has
-joint law `pi n`. -/
+/-- Along {lean}`starMeasure μ₀ pi`, if each {lean}`pi n` couples {lean}`μ₀` with {lean}`ν n`, then
+$`(w_1, w_2(n))` has joint law {lean}`pi n`. -/
 theorem map_prodMk_starMeasure_of_isCoupling {μ₀ : Measure X₀}
     {ν : ∀ n, Measure (Y n)} {pi : ∀ n, Measure (X₀ × Y n)} [∀ n, IsFiniteMeasure (pi n)]
     (hpi : ∀ n, IsCoupling (pi n) μ₀ (ν n)) (n : ℕ) :
     (starMeasure μ₀ pi).map (fun w ↦ (w.1, w.2 n)) = pi n :=
   map_prodMk_starMeasure μ₀ pi (hpi n).fst_eq
 
-/-- Whenever each `pi n` couples `μ₀` with `ν n`, the `n`th fiber coordinate `w ↦ w.2 n` on
-`starMeasure μ₀ pi` is measure-preserving to `ν n`. -/
+/-- Whenever each {lean}`pi n` couples {lean}`μ₀` with {lean}`ν n`, the {lean}`n`th fiber coordinate
+{lean}`fun w : X₀ × ((k : ℕ) → Y k) ↦ w.2 n` on {lean}`starMeasure μ₀ pi` is measure-preserving to
+{lean}`ν n`. -/
 theorem measurePreserving_eval_snd_starMeasure {μ₀ : Measure X₀}
     {ν : ∀ n, Measure (Y n)} {pi : ∀ n, Measure (X₀ × Y n)} [∀ n, IsFiniteMeasure (pi n)]
     (hpi : ∀ n, IsCoupling (pi n) μ₀ (ν n)) (n : ℕ) :

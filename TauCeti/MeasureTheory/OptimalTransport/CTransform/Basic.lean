@@ -11,36 +11,44 @@ public import Mathlib.Order.GaloisConnection.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TauCeti.Data.EReal.Operations
 public import TauCeti.Topology.Instances.EReal.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The infimal `c`-transform, `c`-concavity, and contact sets
+# The infimal $`c`-transform, $`c`-concavity, and contact sets
 
-The Kantorovich dual constraint on a pair of potentials `φ : X → EReal` and `ψ : Y → EReal`
-against a cost `c : X × Y → ℝ` is the pointwise inequality `φ x + ψ y ≤ c (x, y)`. With `φ`
-fixed, the largest `ψ` satisfying it is the *infimal `c`-transform*
-`cTransform c φ y = ⨅ x, (c (x, y) - φ x)`, and symmetrically with `ψ` fixed. This file builds
-that transform, the two closure operations it generates, the `c`-concave potentials they fix,
-and the contact set on which the dual constraint is an equality, for a finite real cost. The
-analytic-sublevel interface lives in `TauCeti.MeasureTheory.OptimalTransport.CTransform.Analytic`,
-the compact attainment and lower-semicontinuity interface in
-`TauCeti.MeasureTheory.OptimalTransport.CTransform.Compact`, and the transform for an extended
-cost in `TauCeti.MeasureTheory.OptimalTransport.CTransform.Extended`. The elementary
-upper-semicontinuity result for infimal transforms, the Borel measurability it gives with no
-hypothesis on the opposite factor, and a metric continuity result for real-valued transforms are
-included here.
+The Kantorovich dual constraint on a pair of potentials {forward_lean}`φ : X → EReal` and
+{forward_lean}`ψ : Y → EReal` against a cost $`c : X \times Y \to \mathbb{R}` is the pointwise
+inequality $`\varphi x + \psi y \le c (x, y)`. With $`\varphi` fixed, the largest $`\psi` satisfying
+it is the _infimal $`c`-transform_
+{forward_lean (ns := TauCeti.IsCConcave)}`cTransform c φ y = ⨅ x, (c (x, y) - φ x)`, and
+symmetrically with $`\psi` fixed. This file builds that transform, the two closure operations it
+generates, the $`c`-concave potentials they fix, and the contact set on which the dual constraint is
+an equality, for a finite real cost. The analytic-sublevel interface lives in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Analytic`, the compact
+attainment and lower-semicontinuity interface in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Compact`, and the transform for
+an extended cost in {module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Extended`.
+The elementary upper-semicontinuity result for infimal transforms, the Borel measurability it gives
+with no hypothesis on the opposite factor, and a metric continuity result for real-valued transforms
+are included here.
 
-Even for a finite real cost and a finite real potential the infimum defining the transform can
-be `-∞`, so the transform must have an extended-real codomain; and once the codomain is
-extended, iterating the transform forces extended-real potentials. The cost is therefore taken
-finite here, and that is exactly what makes the subtraction safe: `(c (x, y) : EReal) - φ x`
-subtracts an arbitrary extended real from a real one, so it is never of the form `∞ - ∞`, and no
-statement below hides such a term. Concretely, Mathlib's `EReal.le_sub_iff_add_le` applies with
-no side condition, which gives the adjunction `ψ ≤ cTransform c φ ↔ φ ≤ cTransformSymm c ψ`
-recorded as `TauCeti.cTransform_galoisConnection`. For an extended-valued cost the same formula
-is *not* the right one: with `c ≡ ⊤` and `φ ≡ 0`, `EReal` subtraction gives `⊤ - ⊤ = ⊥`, so the
-double transform of `φ` is `⊥` on nonempty factors and the inequality `φ ≤ φᶜᶜ` fails. The
-extended-cost transform needs its own conventions; `TauCeti.cTransformExtended` replaces the
-subtraction by additive residuation.
+Even for a finite real cost and a finite real potential the infimum defining the transform can be
+$`-\infty`, so the transform must have an extended-real codomain; and once the codomain is extended,
+iterating the transform forces extended-real potentials. The cost is therefore taken finite here,
+and that is exactly what makes the subtraction safe: $`c(x, y) - \varphi(x)`, computed in
+{name}`EReal`, subtracts an arbitrary extended real from a real one, so it is never of the form
+$`\infty - \infty`, and no statement below hides such a term. Concretely, Mathlib's
+{name}`EReal.le_sub_iff_add_le` applies with no side condition, which gives the adjunction
+{forward_lean (ns := TauCeti.IsCConcave)}`ψ ≤ cTransform c φ ↔ φ ≤ cTransformSymm c ψ` recorded as
+{forward}`TauCeti.cTransform_galoisConnection`. For an extended-valued cost the same formula is
+_not_ the right one: with $`c \equiv \top` and $`\varphi \equiv 0`, {name}`EReal` subtraction gives
+{lean}`(⊤ - ⊤ : EReal) = ⊥`, so the double transform of $`\varphi` is {lean}`(⊥ : EReal)` on
+nonempty factors and the inequality $`\varphi \le \varphi^{cc}` fails. The extended-cost transform
+needs its own conventions;
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.CTransform.Extended")}`TauCeti.cTransformExtended`
+replaces the subtraction by additive residuation.
 
 Apart from the upper-semicontinuity, Borel measurability and closed-section results, and the
 metric continuity result on pseudometric spaces, the two factors are bare types and the results are
@@ -50,62 +58,67 @@ marginal integrals of a dual pair meaningful.
 
 ## Main definitions
 
-* `TauCeti.cTransform c φ` — the infimal `c`-transform `y ↦ ⨅ x, (c (x, y) - φ x)` of a
-  potential on the source, and `TauCeti.cTransformSymm c ψ`, the symmetric transform
-  `x ↦ ⨅ y, (c (x, y) - ψ y)` of a potential on the target;
-* `TauCeti.IsCConcave c φ` and `TauCeti.IsCConcaveSymm c ψ` — the potentials that arise as a
-  transform, equivalently those fixed by the corresponding double transform;
-* `TauCeti.contactSet c φ ψ` — the set where the dual constraint holds with equality, and
-  `TauCeti.cSuperdifferential c φ`, its instance at the canonical partner `cTransform c φ`.
+* {forward_lean}`TauCeti.cTransform c φ` — the infimal $`c`-transform
+  $`y \mapsto \inf_x (c(x, y) - \varphi(x))` of a potential on the source, and
+  {forward_lean}`TauCeti.cTransformSymm c ψ`, the symmetric transform
+  $`x \mapsto \inf_y (c(x, y) - \psi(y))` of a potential on the target;
+* {forward_lean}`TauCeti.IsCConcave c φ` and {forward_lean}`TauCeti.IsCConcaveSymm c ψ` — the
+  potentials that arise as a transform, equivalently those fixed by the corresponding double
+  transform;
+* {forward_lean}`TauCeti.contactSet c φ ψ` — the set where the dual constraint holds with equality,
+  and {forward_lean}`TauCeti.cSuperdifferential c φ`, its instance at the canonical partner
+  {forward_lean (ns := TauCeti.IsCConcave)}`cTransform c φ`.
 
 ## Main statements
 
-* `TauCeti.add_cTransform_le` — the transform is dual feasible against its own source potential,
-  and `TauCeti.le_cTransform_iff` — it is the largest such partner; together these give
-  `TauCeti.cTransform_galoisConnection`, the antitone Galois connection between the potentials
-  on the two factors, and with it the order reversal `TauCeti.cTransform_antitone`;
-* `TauCeti.le_cTransformSymm_cTransform` — a potential is dominated by its double transform, so
-  transforming a dual feasible pair improves it, and
-  `TauCeti.cTransform_cTransformSymm_cTransform` — a transform is unchanged by a further double
-  transform;
-* `TauCeti.isCConcave_iff` — `c`-concavity is exactly being fixed by the double transform;
-* `TauCeti.upperSemicontinuous_cTransform` — an infimal transform of upper-semicontinuous
-  sections is upper semicontinuous, and `TauCeti.measurable_cTransform_of_upperSemicontinuous` —
-  it is then Borel measurable, while `TauCeti.uniformContinuous_iInf_sub` shows that a
-  real-valued infimal transform is uniformly continuous when the target-variable sections of the
-  cost share a uniform modulus and its infima are finite;
-* `TauCeti.cTransform_add_const` — the transform turns an additive real constant into its
+* {forward}`TauCeti.add_cTransform_le` — the transform is dual feasible against its own source
+  potential, and {forward}`TauCeti.le_cTransform_iff` — it is the largest such partner; together
+  these give {forward}`TauCeti.cTransform_galoisConnection`, the antitone Galois connection between
+  the potentials on the two factors, and with it the order reversal
+  {forward}`TauCeti.cTransform_antitone`;
+* {forward}`TauCeti.le_cTransformSymm_cTransform` — a potential is dominated by its double
+  transform, so transforming a dual feasible pair improves it, and
+  {forward}`TauCeti.cTransform_cTransformSymm_cTransform` — a transform is unchanged by a further
+  double transform;
+* {forward}`TauCeti.isCConcave_iff` — $`c`-concavity is exactly being fixed by the double transform;
+* {forward}`TauCeti.upperSemicontinuous_cTransform` — an infimal transform of upper-semicontinuous
+  sections is upper semicontinuous, and
+  {forward}`TauCeti.measurable_cTransform_of_upperSemicontinuous` — it is then Borel measurable,
+  while {forward}`TauCeti.uniformContinuous_iInf_sub` shows that a real-valued infimal transform is
+  uniformly continuous when the target-variable sections of the cost share a uniform modulus and its
+  infima are finite;
+* {forward}`TauCeti.cTransform_add_const` — the transform turns an additive real constant into its
   negative, which is the normalisation freedom of the dual problem, and
-  `TauCeti.cTransform_add_add`, `TauCeti.cSuperdifferential_add_add`,
-  `TauCeti.isCConcave_add_add_iff`, `TauCeti.isCConcaveSymm_add_add_iff` — adding a split cost
-  `a x + b y` shifts the transform and the potentials by the split terms without changing the
-  `c`-superdifferential;
-* `TauCeti.cTransform_coe` and `TauCeti.cTransformSymm_coe` — the extended-real transforms of
-  coerced real potentials agree with the corresponding real infima whenever those infima are
-  bounded below;
-* `TauCeti.contactSet_subset_contactSet_cTransformSymm_cTransform` — sequentially transforming a
-  feasible pair gives a dominating feasible pair with a larger contact set, and
-  `TauCeti.cTransformSymm_cTransform_eq_of_mem_cSuperdifferential` — a potential agrees with its
-  double transform at every point of its `c`-superdifferential;
-* `TauCeti.mk_mem_cSuperdifferential_iff_forall_sub_le` characterises contact at a finite
+  {forward}`TauCeti.cTransform_add_add`, {forward}`TauCeti.cSuperdifferential_add_add`,
+  {forward}`TauCeti.isCConcave_add_add_iff`, {forward}`TauCeti.isCConcaveSymm_add_add_iff` — adding
+  a split cost $`a(x) + b(y)` shifts the transform and the potentials by the split terms without
+  changing the $`c`-superdifferential;
+* {forward}`TauCeti.cTransform_coe` and {forward}`TauCeti.cTransformSymm_coe` — the extended-real
+  transforms of coerced real potentials agree with the corresponding real infima whenever those
+  infima are bounded below;
+* {forward}`TauCeti.contactSet_subset_contactSet_cTransformSymm_cTransform` — sequentially
+  transforming a feasible pair gives a dominating feasible pair with a larger contact set, and
+  {forward}`TauCeti.cTransformSymm_cTransform_eq_of_mem_cSuperdifferential` — a potential agrees
+  with its double transform at every point of its $`c`-superdifferential;
+* {forward}`TauCeti.mk_mem_cSuperdifferential_iff_forall_sub_le` characterises contact at a finite
   source value by minimisation. This gives closed sections for continuous target sections
-  of the cost (`TauCeti.isClosed_setOf_mk_mem_cSuperdifferential`) and a strict two-point
-  comparison off a section (`TauCeti.exists_add_lt_add_of_notMem_cSuperdifferential`).
-* `TauCeti.IsCConcave.exists_real_conjugate` — for a bounded cost, a `c`-concave potential with a
-  finite value and its transform are bounded real potentials, each the real
-  infimal transform of the other.
-* `TauCeti.exists_boundedContinuousFunction_of_eq_iInf_sub` — for a bounded uniformly continuous
-  cost, two real potentials each the infimal transform of the other are bounded continuous
-  functions.
+  of the cost ({forward}`TauCeti.isClosed_setOf_mk_mem_cSuperdifferential`) and a strict two-point
+  comparison off a section ({forward}`TauCeti.exists_add_lt_add_of_notMem_cSuperdifferential`).
+* {forward}`TauCeti.IsCConcave.exists_real_conjugate` — for a bounded cost, a $`c`-concave potential
+  with a finite value and its transform are bounded real potentials, each the real infimal transform
+  of the other.
+* {forward}`TauCeti.exists_boundedContinuousFunction_of_eq_iInf_sub` — for a bounded uniformly
+  continuous cost, two real potentials each the infimal transform of the other are bounded
+  continuous functions.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
-  §2.4, where the `c`-transform, `c`-concavity and the `c`-superdifferential are introduced for
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
+  §2.4, where the $`c`-transform, $`c`-concavity and the $`c`-superdifferential are introduced for
   a real cost;
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Chapter 5, in particular
-  the discussion of `c`-convexity preceding Theorem 5.10, and Chapter 12, (12.7);
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Progress in Nonlinear
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Chapter 5, in particular
+  the discussion of $`c`-convexity preceding Theorem 5.10, and Chapter 12, (12.7);
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Progress in Nonlinear
   Differential Equations and their Applications 87, 2015, §1.6.
 -/
 
@@ -121,28 +134,28 @@ universe u v
 
 variable {X : Type u} {Y : Type v}
 
-/-- The infimal `c`-transform of a potential `φ` on the source: the largest potential on the
-target that is dual feasible against `φ` for the cost `c`, namely
-`cTransform c φ y = ⨅ x, (c (x, y) - φ x)`. The cost is real and the potential is extended real,
-so the subtraction is always defined; the infimum can be `-∞`, and it is `⊤` when `X` is
-empty. -/
+/-- The infimal {lean}`c`-transform of a potential {lean}`φ` on the source: the largest potential on
+the target that is dual feasible against {lean}`φ` for the cost {lean}`c`, namely
+{lean}`cTransform c φ y = ⨅ x, (c (x, y) - φ x)`. The cost is real and the potential is extended
+real, so the subtraction is always defined; the infimum can be $`-\infty`, and it is
+{lean}`(⊤ : EReal)` when {lean}`X` is empty. -/
 def cTransform (c : X × Y → ℝ) (φ : X → EReal) (y : Y) : EReal :=
   ⨅ x, ((c (x, y) : EReal) - φ x)
 
-/-- The infimal `c`-transform of a potential `ψ` on the target: the largest potential on the
-source that is dual feasible against `ψ` for the cost `c`, namely
-`cTransformSymm c ψ x = ⨅ y, (c (x, y) - ψ y)`. It is `TauCeti.cTransform` for the transposed
-cost, and is provided so that no user has to transpose a product by hand. -/
+/-- The infimal {lean}`c`-transform of a potential {lean}`ψ` on the target: the largest potential on
+the source that is dual feasible against {lean}`ψ` for the cost {lean}`c`, namely
+{lean}`cTransformSymm c ψ x = ⨅ y, (c (x, y) - ψ y)`. It is {name}`TauCeti.cTransform` for the
+transposed cost, and is provided so that no user has to transpose a product by hand. -/
 def cTransformSymm (c : X × Y → ℝ) (ψ : Y → EReal) (x : X) : EReal :=
   ⨅ y, ((c (x, y) : EReal) - ψ y)
 
 variable {c c' : X × Y → ℝ} {φ φ' : X → EReal} {ψ ψ' : Y → EReal} {a : EReal} {x : X} {y : Y}
 
-/-- The defining formula for the `c`-transform. -/
+/-- The defining formula for the {lean}`c`-transform. -/
 theorem cTransform_apply (c : X × Y → ℝ) (φ : X → EReal) (y : Y) :
     cTransform c φ y = ⨅ x, ((c (x, y) : EReal) - φ x) := (rfl)
 
-/-- The defining formula for the symmetric `c`-transform. -/
+/-- The defining formula for the symmetric {lean}`c`-transform. -/
 theorem cTransformSymm_apply (c : X × Y → ℝ) (ψ : Y → EReal) (x : X) :
     cTransformSymm c ψ x = ⨅ y, ((c (x, y) : EReal) - ψ y) := (rfl)
 
@@ -150,61 +163,61 @@ theorem cTransformSymm_apply (c : X × Y → ℝ) (ψ : Y → EReal) (x : X) :
 theorem cTransformSymm_eq_cTransform (c : X × Y → ℝ) (ψ : Y → EReal) :
     cTransformSymm c ψ = cTransform (fun p : Y × X => c (p.2, p.1)) ψ := (rfl)
 
-/-- Each source point bounds the `c`-transform at each target point. -/
+/-- Each source point bounds the {lean}`c`-transform at each target point. -/
 theorem cTransform_le (c : X × Y → ℝ) (φ : X → EReal) (x : X) (y : Y) :
     cTransform c φ y ≤ (c (x, y) : EReal) - φ x :=
   iInf_le _ x
 
-/-- Each target point bounds the symmetric `c`-transform at each source point. -/
+/-- Each target point bounds the symmetric {lean}`c`-transform at each source point. -/
 theorem cTransformSymm_le (c : X × Y → ℝ) (ψ : Y → EReal) (x : X) (y : Y) :
     cTransformSymm c ψ x ≤ (c (x, y) : EReal) - ψ y := by
   simpa only [cTransformSymm_eq_cTransform] using
     cTransform_le (fun p : Y × X => c (p.2, p.1)) ψ y x
 
-/-- A lower bound valid at every source point is a lower bound for the `c`-transform. -/
+/-- A lower bound valid at every source point is a lower bound for the {lean}`c`-transform. -/
 theorem le_cTransform (h : ∀ x, a ≤ (c (x, y) : EReal) - φ x) : a ≤ cTransform c φ y :=
   le_iInf h
 
 /-- A lower bound valid at every target point is a lower bound for the symmetric
-`c`-transform. -/
+{lean}`c`-transform. -/
 theorem le_cTransformSymm (h : ∀ y, a ≤ (c (x, y) : EReal) - ψ y) : a ≤ cTransformSymm c ψ x :=
   by simpa only [cTransformSymm_eq_cTransform] using
     le_cTransform (c := fun p : Y × X => c (p.2, p.1)) h
 
-/-- The `c`-transform at `y` is strictly below `a` if and only if some source point witnesses the
-strict bound. -/
+/-- The {lean}`c`-transform at {lean}`y` is strictly below {lean}`a` if and only if some source
+point witnesses the strict bound. -/
 theorem cTransform_lt_iff :
     cTransform c φ y < a ↔ ∃ x, (c (x, y) : EReal) - φ x < a :=
   iInf_lt_iff
 
-/-- The symmetric `c`-transform at `x` is strictly below `a` if and only if some target point
-witnesses the strict bound. -/
+/-- The symmetric {lean}`c`-transform at {lean}`x` is strictly below {lean}`a` if and only if some
+target point witnesses the strict bound. -/
 theorem cTransformSymm_lt_iff :
     cTransformSymm c ψ x < a ↔ ∃ y, (c (x, y) : EReal) - ψ y < a :=
   iInf_lt_iff
 
-/-- The `c`-transform of `φ` is dual feasible against `φ`. -/
+/-- The {lean}`c`-transform of {lean}`φ` is dual feasible against {lean}`φ`. -/
 theorem add_cTransform_le (c : X × Y → ℝ) (φ : X → EReal) (x : X) (y : Y) :
     φ x + cTransform c φ y ≤ (c (x, y) : EReal) := by
   rw [add_comm]
   exact EReal.add_le_of_le_sub (cTransform_le c φ x y)
 
-/-- The symmetric `c`-transform of `ψ` is dual feasible against `ψ`. -/
+/-- The symmetric {lean}`c`-transform of {lean}`ψ` is dual feasible against {lean}`ψ`. -/
 theorem cTransformSymm_add_le (c : X × Y → ℝ) (ψ : Y → EReal) (x : X) (y : Y) :
     cTransformSymm c ψ x + ψ y ≤ (c (x, y) : EReal) := by
   simpa only [cTransformSymm_eq_cTransform, add_comm] using
     add_cTransform_le (fun p : Y × X => c (p.2, p.1)) ψ y x
 
-/-- The `c`-transform of `φ` is the *largest* potential on the target that is dual feasible
-against `φ`. -/
+/-- The {lean}`c`-transform of {lean}`φ` is the _largest_ potential on the target that is dual
+feasible against {lean}`φ`. -/
 theorem le_cTransform_iff : ψ ≤ cTransform c φ ↔ ∀ x y, φ x + ψ y ≤ (c (x, y) : EReal) := by
   refine ⟨fun h x y => (add_le_add le_rfl (h y)).trans (add_cTransform_le c φ x y), fun h y => ?_⟩
   refine le_cTransform fun x => ?_
   rw [EReal.le_sub_iff_add_le (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _)), add_comm]
   exact h x y
 
-/-- The symmetric `c`-transform of `ψ` is the *largest* potential on the source that is dual
-feasible against `ψ`. -/
+/-- The symmetric {lean}`c`-transform of {lean}`ψ` is the _largest_ potential on the source that is
+dual feasible against {lean}`ψ`. -/
 theorem le_cTransformSymm_iff :
     φ ≤ cTransformSymm c ψ ↔ ∀ x y, φ x + ψ y ≤ (c (x, y) : EReal) := by
   rw [cTransformSymm_eq_cTransform]
@@ -214,61 +227,62 @@ theorem le_cTransformSymm_iff :
   · intro h
     exact le_cTransform_iff.2 fun y x => by simpa only [add_comm] using h x y
 
-/-- The two `c`-transforms form an antitone Galois connection between the potentials on the two
-factors: `ψ ≤ cTransform c φ` and `φ ≤ cTransformSymm c ψ` each say that the pair `(φ, ψ)` is
-dual feasible. Order reversal, the double-transform inequalities and the triple-transform
-identities below are its standard consequences. -/
+/-- The two {lean}`c`-transforms form an antitone Galois connection between the potentials on the
+two factors: {forward_lean}`ψ ≤ cTransform c φ` and {forward_lean}`φ ≤ cTransformSymm c ψ` each say
+that the pair $`(\varphi, \psi)` is dual feasible. Order reversal, the double-transform inequalities
+and the triple-transform identities below are its standard consequences. -/
 theorem cTransform_galoisConnection (c : X × Y → ℝ) :
     GaloisConnection (fun φ : X → EReal => OrderDual.toDual (cTransform c φ))
       (fun ψ : (Y → EReal)ᵒᵈ => cTransformSymm c (OrderDual.ofDual ψ)) := fun _ _ =>
   le_cTransform_iff.trans le_cTransformSymm_iff.symm
 
-/-- The `c`-transform reverses the order of potentials. -/
+/-- The {lean}`c`-transform reverses the order of potentials. -/
 theorem cTransform_antitone (c : X × Y → ℝ) : Antitone (cTransform c) := fun _ _ h y =>
   (cTransform_galoisConnection c).monotone_l h y
 
-/-- The symmetric `c`-transform reverses the order of potentials. -/
+/-- The symmetric {lean}`c`-transform reverses the order of potentials. -/
 theorem cTransformSymm_antitone (c : X × Y → ℝ) : Antitone (cTransformSymm c) := fun _ _ h x =>
   (cTransform_galoisConnection c).monotone_u h x
 
-/-- A potential is dominated by its double `c`-transform. Transforming a dual feasible pair
+/-- A potential is dominated by its double {lean}`c`-transform. Transforming a dual feasible pair
 twice therefore improves it. -/
 theorem le_cTransformSymm_cTransform (c : X × Y → ℝ) (φ : X → EReal) :
     φ ≤ cTransformSymm c (cTransform c φ) :=
   (cTransform_galoisConnection c).le_u_l φ
 
-/-- A potential on the target is dominated by its double `c`-transform. -/
+/-- A potential on the target is dominated by its double {lean}`c`-transform. -/
 theorem le_cTransform_cTransformSymm (c : X × Y → ℝ) (ψ : Y → EReal) :
     ψ ≤ cTransform c (cTransformSymm c ψ) :=
   (cTransform_galoisConnection c).l_u_le ψ
 
-/-- A `c`-transform is unchanged by a further double transform: three transforms are one. -/
+/-- A {lean}`c`-transform is unchanged by a further double transform: three transforms are one. -/
 @[simp]
 theorem cTransform_cTransformSymm_cTransform (c : X × Y → ℝ) (φ : X → EReal) :
     cTransform c (cTransformSymm c (cTransform c φ)) = cTransform c φ :=
   (cTransform_galoisConnection c).l_u_l_eq_l φ
 
-/-- A symmetric `c`-transform is unchanged by a further double transform. -/
+/-- A symmetric {lean}`c`-transform is unchanged by a further double transform. -/
 @[simp]
 theorem cTransformSymm_cTransform_cTransformSymm (c : X × Y → ℝ) (ψ : Y → EReal) :
     cTransformSymm c (cTransform c (cTransformSymm c ψ)) = cTransformSymm c ψ :=
   (cTransform_galoisConnection c).u_l_u_eq_u ψ
 
-/-- The `c`-transform is monotone in the cost. -/
+/-- The {lean}`c`-transform is monotone in the cost. -/
 theorem cTransform_mono_cost (h : c ≤ c') (φ : X → EReal) :
     cTransform c φ ≤ cTransform c' φ := fun y =>
   le_cTransform fun x =>
     (cTransform_le c φ x y).trans (EReal.sub_le_sub (EReal.coe_le_coe_iff.2 (h (x, y))) le_rfl)
 
-/-- The symmetric `c`-transform is monotone in the cost. -/
+/-- The symmetric {lean}`c`-transform is monotone in the cost. -/
 theorem cTransformSymm_mono_cost (h : c ≤ c') (ψ : Y → EReal) :
     cTransformSymm c ψ ≤ cTransformSymm c' ψ := by
   simpa only [cTransformSymm_eq_cTransform] using
     cTransform_mono_cost (c := fun p : Y × X => c (p.2, p.1))
       (c' := fun p : Y × X => c' (p.2, p.1)) (fun p => h (p.2, p.1)) ψ
 
-/-- If the potential avoids `-∞` at one source point, its `c`-transform avoids `⊤`. In
-particular a real potential on a nonempty source has a transform valued in `[-∞, ∞)`. -/
+/-- If the potential avoids $`-\infty` at one source point, its {lean}`c`-transform avoids
+{lean}`(⊤ : EReal)`. In particular a real potential on a nonempty source has a transform valued in
+$`[-\infty, \infty)`. -/
 theorem cTransform_lt_top_of_ne_bot (c : X × Y → ℝ) (hx : φ x ≠ ⊥) (y : Y) :
     cTransform c φ y < ⊤ := by
   refine lt_of_le_of_lt (cTransform_le c φ x y) ?_
@@ -277,36 +291,37 @@ theorem cTransform_lt_top_of_ne_bot (c : X × Y → ℝ) (hx : φ x ≠ ⊥) (y 
   · rw [← EReal.coe_toReal h hx, ← EReal.coe_sub]
     exact EReal.coe_lt_top _
 
-/-- The `c`-transform of a potential on an empty source is `⊤`. -/
+/-- The {lean}`c`-transform of a potential on an empty source is {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem cTransform_of_isEmpty [IsEmpty X] (c : X × Y → ℝ) (φ : X → EReal) (y : Y) :
     cTransform c φ y = ⊤ := by
   simp [cTransform_apply]
 
-/-- If the potential avoids `-∞` at one target point, its symmetric `c`-transform avoids `⊤`. -/
+/-- If the potential avoids $`-\infty` at one target point, its symmetric {lean}`c`-transform avoids
+{lean}`(⊤ : EReal)`. -/
 theorem cTransformSymm_lt_top_of_ne_bot (c : X × Y → ℝ) (hy : ψ y ≠ ⊥) (x : X) :
     cTransformSymm c ψ x < ⊤ := by
   simpa only [cTransformSymm_eq_cTransform] using
     cTransform_lt_top_of_ne_bot (fun p : Y × X => c (p.2, p.1)) hy x
 
-/-- If the `c`-transform avoids `-∞` at one target point, the source potential avoids `⊤`
-everywhere. -/
+/-- If the {lean}`c`-transform avoids $`-\infty` at one target point, the source potential avoids
+{lean}`(⊤ : EReal)` everywhere. -/
 theorem ne_top_of_cTransform_ne_bot (hy : cTransform c φ y ≠ ⊥) (x : X) : φ x ≠ ⊤ := fun hx =>
   hy <| eq_bot_iff.2 <| by simpa [hx] using cTransform_le c φ x y
 
-/-- If the symmetric `c`-transform avoids `-∞` at one source point, the target potential avoids `⊤`
-everywhere. -/
+/-- If the symmetric {lean}`c`-transform avoids $`-\infty` at one source point, the target potential
+avoids {lean}`(⊤ : EReal)` everywhere. -/
 theorem ne_top_of_cTransformSymm_ne_bot (hx : cTransformSymm c ψ x ≠ ⊥) (y : Y) : ψ y ≠ ⊤ :=
   ne_top_of_cTransform_ne_bot (c := fun p : Y × X => c (p.2, p.1)) hx y
 
-/-- The symmetric `c`-transform of a potential on an empty target is `⊤`. -/
+/-- The symmetric {lean}`c`-transform of a potential on an empty target is {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem cTransformSymm_of_isEmpty [IsEmpty Y] (c : X × Y → ℝ) (ψ : Y → EReal) (x : X) :
     cTransformSymm c ψ x = ⊤ := by
   simpa only [cTransformSymm_eq_cTransform] using
     cTransform_of_isEmpty (fun p : Y × X => c (p.2, p.1)) ψ x
 
-/-- The `EReal`-valued infimal transform `TauCeti.cTransform` of a real potential is a
+/-- The {name}`EReal`-valued infimal transform {name}`TauCeti.cTransform` of a real potential is a
 real-valued infimum whenever that infimum is bounded below. -/
 theorem cTransform_coe [Nonempty X] (c : X × Y → ℝ) (φ : X → ℝ) (y : Y)
     (hbdd : BddBelow (Set.range fun x ↦ c (x, y) - φ x)) :
@@ -326,8 +341,8 @@ theorem cTransform_coe [Nonempty X] (c : X × Y → ℝ) (φ : X → ℝ) (y : Y
       simpa only [EReal.coe_sub] using EReal.coe_le_coe_iff.2 hx.le
   · simpa only [EReal.coe_sub] using EReal.coe_le_coe_iff.2 (ciInf_le hbdd x)
 
-/-- The `EReal`-valued symmetric infimal transform `TauCeti.cTransformSymm` of a real potential is
-a real-valued infimum whenever that infimum is bounded below. -/
+/-- The {name}`EReal`-valued symmetric infimal transform {name}`TauCeti.cTransformSymm` of a real
+potential is a real-valued infimum whenever that infimum is bounded below. -/
 theorem cTransformSymm_coe [Nonempty Y] (c : X × Y → ℝ) (ψ : Y → ℝ) (x : X)
     (hbdd : BddBelow (Set.range fun y ↦ c (x, y) - ψ y)) :
     cTransformSymm c (fun y ↦ (ψ y : EReal)) x =
@@ -335,8 +350,8 @@ theorem cTransformSymm_coe [Nonempty Y] (c : X × Y → ℝ) (ψ : Y → ℝ) (x
   simpa only [cTransformSymm_eq_cTransform] using
     cTransform_coe (fun p : Y × X ↦ c (p.2, p.1)) ψ x hbdd
 
-/-- The infimal `c`-transform of a real potential inherits a uniform modulus of continuity from
-the target-variable sections of the cost. -/
+/-- The infimal {lean}`c`-transform of a real potential inherits a uniform modulus of continuity
+from the target-variable sections of the cost. -/
 theorem uniformContinuous_iInf_sub [PseudoMetricSpace Y]
     {c : X × Y → ℝ} {φ : X → ℝ}
     (hc : ∀ ε > 0, ∃ δ > 0, ∀ x y y', dist y y' < δ → dist (c (x, y)) (c (x, y')) < ε)
@@ -360,7 +375,7 @@ theorem uniformContinuous_iInf_sub [PseudoMetricSpace Y]
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
 
-/-- The infimal `c`-transform of a real potential is uniformly continuous when the cost is. -/
+/-- The infimal {lean}`c`-transform of a real potential is uniformly continuous when the cost is. -/
 theorem uniformContinuous_iInf_sub_of_uniformContinuous [PseudoMetricSpace X]
     [PseudoMetricSpace Y] {c : X × Y → ℝ} {φ : X → ℝ} (hc : UniformContinuous c)
     (hbdd : ∀ y, BddBelow (Set.range fun x ↦ c (x, y) - φ x)) :
@@ -369,14 +384,14 @@ theorem uniformContinuous_iInf_sub_of_uniformContinuous [PseudoMetricSpace X]
     obtain ⟨δ, hδ, h⟩ := Metric.uniformContinuous_iff.1 hc ε hε
     exact ⟨δ, hδ, fun x y y' hy ↦ h (by simpa [Prod.dist_eq] using hy)⟩) hbdd
 
-/-- **Regularity of conjugate potentials.** Let `c` be a bounded uniformly continuous cost on a
-product of nonempty pseudometric spaces, and let `φ`, `ψ` be real potentials each of which is the
-real infimal transform of the other: `φ x = ⨅ y, (c (x, y) - ψ y)` and
-`ψ y = ⨅ x, (c (x, y) - φ x)`. Then both are bounded and uniformly continuous, so they are bounded
-continuous functions.
+/-- *Regularity of conjugate potentials.* Let {lean}`c` be a bounded uniformly continuous cost on a
+product of nonempty pseudometric spaces, and let {lean}`φ`, {lean}`ψ` be real potentials each of
+which is the real infimal transform of the other: $`\varphi(x) = \inf_y (c(x, y) - \psi(y))` and
+$`\psi(y) = \inf_x (c(x, y) - \varphi(x))`. Then both are bounded and uniformly continuous, so they
+are bounded continuous functions.
 
-The infima are taken in `ℝ`, where an unbounded infimum takes the junk value `0`; the bounds on
-`c` rule this out. -/
+The infima are taken in $`\mathbb{R}`, where an unbounded infimum takes the junk value $`0`; the
+bounds on {lean}`c` rule this out. -/
 theorem exists_boundedContinuousFunction_of_eq_iInf_sub [PseudoMetricSpace X]
     [PseudoMetricSpace Y] [Nonempty X] [Nonempty Y] {c : X × Y → ℝ} (hc : UniformContinuous c)
     {m M : ℝ} (hcm : ∀ z, m ≤ c z) (hcM : ∀ z, c z ≤ M) {φ : X → ℝ} {ψ : Y → ℝ}
@@ -422,24 +437,24 @@ theorem exists_boundedContinuousFunction_of_eq_iInf_sub [PseudoMetricSpace X]
       ⟨by linarith [hψge y, neg_abs_le m, le_max_right (M - φ x₀) 0],
         by linarith [hψle y, abs_nonneg m, le_max_right (M - ψ y₀) 0]⟩, rfl, rfl⟩
 
-/-- A `c`-transform is upper semicontinuous when each function in its defining infimum is upper
-semicontinuous. -/
+/-- A {lean}`c`-transform is upper semicontinuous when each function in its defining infimum is
+upper semicontinuous. -/
 theorem upperSemicontinuous_cTransform [TopologicalSpace Y]
     (h : ∀ x, UpperSemicontinuous fun y => (c (x, y) : EReal) - φ x) :
     UpperSemicontinuous (cTransform c φ) := by
   unfold cTransform
   exact upperSemicontinuous_iInf h
 
-/-- A symmetric `c`-transform is upper semicontinuous when each function in its defining infimum
-is upper semicontinuous. -/
+/-- A symmetric {lean}`c`-transform is upper semicontinuous when each function in its defining
+infimum is upper semicontinuous. -/
 theorem upperSemicontinuous_cTransformSymm [TopologicalSpace X]
     (h : ∀ y, UpperSemicontinuous fun x => (c (x, y) : EReal) - ψ y) :
     UpperSemicontinuous (cTransformSymm c ψ) := by
   rw [cTransformSymm_eq_cTransform]
   exact upperSemicontinuous_cTransform h
 
-/-- If every section `y ↦ c (x, y)` of the cost is upper semicontinuous, the `c`-transform is
-upper semicontinuous. No finiteness of the potential is needed. -/
+/-- If every section $`y \mapsto c (x, y)` of the cost is upper semicontinuous, the
+{lean}`c`-transform is upper semicontinuous. No finiteness of the potential is needed. -/
 theorem upperSemicontinuous_cTransform_of_upperSemicontinuous [TopologicalSpace Y]
     (hc : ∀ x, UpperSemicontinuous fun y => c (x, y)) (φ : X → EReal) :
     UpperSemicontinuous (cTransform c φ) := by
@@ -456,54 +471,54 @@ theorem upperSemicontinuous_cTransform_of_upperSemicontinuous [TopologicalSpace 
     (by simpa only [sub_eq_add_neg] using (hc x).add upperSemicontinuous_const)
     EReal.coe_strictMono.monotone
 
-/-- If every section `y ↦ c (x, y)` of the cost is continuous, the `c`-transform is upper
-semicontinuous. -/
+/-- If every section $`y \mapsto c (x, y)` of the cost is continuous, the {lean}`c`-transform is
+upper semicontinuous. -/
 theorem upperSemicontinuous_cTransform_of_continuous [TopologicalSpace Y]
     (hc : ∀ x, Continuous fun y => c (x, y)) (φ : X → EReal) :
     UpperSemicontinuous (cTransform c φ) :=
   upperSemicontinuous_cTransform_of_upperSemicontinuous (fun x => (hc x).upperSemicontinuous) φ
 
-/-- If every section `x ↦ c (x, y)` of the cost is upper semicontinuous, the symmetric
-`c`-transform is upper semicontinuous. -/
+/-- If every section $`x \mapsto c (x, y)` of the cost is upper semicontinuous, the symmetric
+{lean}`c`-transform is upper semicontinuous. -/
 theorem upperSemicontinuous_cTransformSymm_of_upperSemicontinuous [TopologicalSpace X]
     (hc : ∀ y, UpperSemicontinuous fun x => c (x, y)) (ψ : Y → EReal) :
     UpperSemicontinuous (cTransformSymm c ψ) := by
   rw [cTransformSymm_eq_cTransform]
   exact upperSemicontinuous_cTransform_of_upperSemicontinuous hc ψ
 
-/-- If every section `x ↦ c (x, y)` of the cost is continuous, the symmetric `c`-transform is
-upper semicontinuous. -/
+/-- If every section $`x \mapsto c (x, y)` of the cost is continuous, the symmetric
+{lean}`c`-transform is upper semicontinuous. -/
 theorem upperSemicontinuous_cTransformSymm_of_continuous [TopologicalSpace X]
     (hc : ∀ y, Continuous fun x => c (x, y)) (ψ : Y → EReal) :
     UpperSemicontinuous (cTransformSymm c ψ) :=
   upperSemicontinuous_cTransformSymm_of_upperSemicontinuous
     (fun y => (hc y).upperSemicontinuous) ψ
 
-/-- A `c`-transform is Borel measurable whenever every section `y ↦ c (x, y)` of the cost is
-upper semicontinuous. No hypothesis on the source is needed in this regime. -/
+/-- A {lean}`c`-transform is Borel measurable whenever every section $`y \mapsto c (x, y)` of the
+cost is upper semicontinuous. No hypothesis on the source is needed in this regime. -/
 theorem measurable_cTransform_of_upperSemicontinuous [TopologicalSpace Y] [MeasurableSpace Y]
     [OpensMeasurableSpace Y] (hc : ∀ x, UpperSemicontinuous fun y => c (x, y)) (φ : X → EReal) :
     Measurable (cTransform c φ) :=
   (upperSemicontinuous_cTransform_of_upperSemicontinuous hc φ).measurable
 
-/-- A symmetric `c`-transform is Borel measurable whenever every section `x ↦ c (x, y)` of the
-cost is upper semicontinuous. -/
+/-- A symmetric {lean}`c`-transform is Borel measurable whenever every section $`x \mapsto c (x, y)`
+of the cost is upper semicontinuous. -/
 theorem measurable_cTransformSymm_of_upperSemicontinuous [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (hc : ∀ y, UpperSemicontinuous fun x => c (x, y)) (ψ : Y → EReal) :
     Measurable (cTransformSymm c ψ) :=
   (upperSemicontinuous_cTransformSymm_of_upperSemicontinuous hc ψ).measurable
 
-/-- Shifting a potential by a real constant shifts its `c`-transform by the opposite constant.
-This is the normalisation freedom of the Kantorovich dual problem: the pair `(φ + a, φᶜ - a)`
-satisfies the same dual constraint as `(φ, φᶜ)`. -/
+/-- Shifting a potential by a real constant shifts its {lean}`c`-transform by the opposite constant.
+This is the normalisation freedom of the Kantorovich dual problem: the pair
+$`(\varphi + a, \varphi^c - a)` satisfies the same dual constraint as $`(\varphi, \varphi^c)`. -/
 theorem cTransform_add_const (c : X × Y → ℝ) (φ : X → EReal) (a : ℝ) (y : Y) :
     cTransform c (fun x => φ x + (a : EReal)) y = cTransform c φ y - (a : EReal) := by
   simp only [cTransform_apply]
   rw [← EReal.iInf_sub_coe]
   exact iInf_congr fun x => EReal.coe_sub_add_coe (φ x) (c (x, y)) a
 
-/-- Shifting a potential on the target by a real constant shifts its symmetric `c`-transform by
-the opposite constant. -/
+/-- Shifting a potential on the target by a real constant shifts its symmetric {lean}`c`-transform
+by the opposite constant. -/
 theorem cTransformSymm_add_const (c : X × Y → ℝ) (ψ : Y → EReal) (a : ℝ) (x : X) :
     cTransformSymm c (fun y => ψ y + (a : EReal)) x =
       cTransformSymm c ψ x - (a : EReal) := by
@@ -512,8 +527,8 @@ theorem cTransformSymm_add_const (c : X × Y → ℝ) (ψ : Y → EReal) (a : �
 
 /-! ### Split shifts of the cost -/
 
-/-- Adding a split cost `a x + b y` to the cost shifts the `c`-transform: the source term is
-absorbed into the potential and the target term is added to the result. -/
+/-- Adding a split cost $`a(x) + b(y)` to the cost shifts the {lean}`c`-transform: the source term
+is absorbed into the potential and the target term is added to the result. -/
 @[simp]
 theorem cTransform_add_add (c : X × Y → ℝ) (a : X → ℝ) (b : Y → ℝ) (φ : X → EReal) (y : Y) :
     cTransform (fun p => c p + a p.1 + b p.2) φ y =
@@ -527,8 +542,8 @@ theorem cTransform_add_add (c : X × Y → ℝ) (a : X → ℝ) (b : Y → ℝ) 
   rw [EReal.sub_sub_coe_eq_add_coe_sub, ← add_sub_assoc, ← EReal.coe_add, ← EReal.coe_add,
     add_comm (b y)]
 
-/-- Adding a split cost `a x + b y` to the cost shifts the symmetric `c`-transform: the target
-term is absorbed into the potential and the source term is added to the result. -/
+/-- Adding a split cost $`a(x) + b(y)` to the cost shifts the symmetric {lean}`c`-transform: the
+target term is absorbed into the potential and the source term is added to the result. -/
 @[simp]
 theorem cTransformSymm_add_add (c : X × Y → ℝ) (a : X → ℝ) (b : Y → ℝ) (ψ : Y → EReal)
     (x : X) :
@@ -539,62 +554,63 @@ theorem cTransformSymm_add_add (c : X × Y → ℝ) (a : X → ℝ) (b : Y → �
   simp only [cTransformSymm_eq_cTransform]
   rw [hcost, cTransform_add_add (fun p : Y × X => c (p.2, p.1)) b a ψ x]
 
-/-! ### `c`-concave potentials -/
+/-! ### $`c`-concave potentials -/
 
-/-- A potential on the source is `c`-concave when it is the symmetric `c`-transform of some
-potential on the target. By `TauCeti.isCConcave_iff` this happens exactly when it is fixed by
-the double transform. -/
+/-- A potential on the source is {lean}`c`-concave when it is the symmetric {lean}`c`-transform of
+some potential on the target. By {forward}`TauCeti.isCConcave_iff` this happens exactly when it is
+fixed by the double transform. -/
 def IsCConcave (c : X × Y → ℝ) (φ : X → EReal) : Prop :=
   ∃ ψ : Y → EReal, φ = cTransformSymm c ψ
 
-/-- A potential on the target is `c`-concave when it is the `c`-transform of some potential on
-the source. By `TauCeti.isCConcaveSymm_iff` this happens exactly when it is fixed by the double
-transform. -/
+/-- A potential on the target is {lean}`c`-concave when it is the {lean}`c`-transform of some
+potential on the source. By {forward}`TauCeti.isCConcaveSymm_iff` this happens exactly when it is
+fixed by the double transform. -/
 def IsCConcaveSymm (c : X × Y → ℝ) (ψ : Y → EReal) : Prop :=
   ∃ φ : X → EReal, ψ = cTransform c φ
 
-/-- Every symmetric `c`-transform is `c`-concave. -/
+/-- Every symmetric {lean}`c`-transform is {lean}`c`-concave. -/
 theorem isCConcave_cTransformSymm (c : X × Y → ℝ) (ψ : Y → EReal) :
     IsCConcave c (cTransformSymm c ψ) := ⟨ψ, rfl⟩
 
-/-- Every `c`-transform is `c`-concave. -/
+/-- Every {lean}`c`-transform is {lean}`c`-concave. -/
 theorem isCConcaveSymm_cTransform (c : X × Y → ℝ) (φ : X → EReal) :
     IsCConcaveSymm c (cTransform c φ) := ⟨φ, rfl⟩
 
-/-- A potential on the target is `c`-concave exactly when it is `c`-concave, as a potential on
-the source, for the transposed cost. -/
+/-- A potential on the target is {lean}`c`-concave exactly when it is {lean}`c`-concave, as a
+potential on the source, for the transposed cost. -/
 theorem isCConcaveSymm_iff_isCConcave :
     IsCConcaveSymm c ψ ↔ IsCConcave (fun p : Y × X => c (p.2, p.1)) ψ :=
   Iff.rfl
 
-/-- A potential on the source is `c`-concave exactly when it is fixed by the double
-`c`-transform. -/
+/-- A potential on the source is {lean}`c`-concave exactly when it is fixed by the double
+{lean}`c`-transform. -/
 theorem isCConcave_iff : IsCConcave c φ ↔ cTransformSymm c (cTransform c φ) = φ := by
   refine ⟨?_, fun h => ⟨cTransform c φ, h.symm⟩⟩
   rintro ⟨ψ, rfl⟩
   exact cTransformSymm_cTransform_cTransformSymm c ψ
 
-/-- A potential on the target is `c`-concave exactly when it is fixed by the double
-`c`-transform. -/
+/-- A potential on the target is {lean}`c`-concave exactly when it is fixed by the double
+{lean}`c`-transform. -/
 theorem isCConcaveSymm_iff : IsCConcaveSymm c ψ ↔ cTransform c (cTransformSymm c ψ) = ψ := by
   simpa only [IsCConcaveSymm, IsCConcave, cTransformSymm_eq_cTransform] using
     (isCConcave_iff (c := fun p : Y × X => c (p.2, p.1)) (φ := ψ))
 
-/-- A `c`-concave potential is fixed by the double `c`-transform. -/
+/-- A {lean}`c`-concave potential is fixed by the double {lean}`c`-transform. -/
 alias ⟨IsCConcave.cTransformSymm_cTransform, _⟩ := isCConcave_iff
 
-/-- A `c`-concave potential on the target is fixed by the double `c`-transform. -/
+/-- A {lean}`c`-concave potential on the target is fixed by the double {lean}`c`-transform. -/
 alias ⟨IsCConcaveSymm.cTransform_cTransformSymm, _⟩ := isCConcaveSymm_iff
 
-/-! ### Contact sets and `c`-superdifferentials -/
+/-! ### Contact sets and $`c`-superdifferentials -/
 
 /-- The contact set of a pair of potentials: the set where the dual constraint
-`φ x + ψ y ≤ c (x, y)` holds with equality. For a dual feasible pair this is the set that a
-complementary slackness condition refers to. -/
+$`\varphi x + \psi y \le c (x, y)` holds with equality. For a dual feasible pair this is the set
+that a complementary slackness condition refers to. -/
 def contactSet (c : X × Y → ℝ) (φ : X → EReal) (ψ : Y → EReal) : Set (X × Y) :=
   {z | φ z.1 + ψ z.2 = (c z : EReal)}
 
-/-- The `c`-superdifferential of a potential: its contact set against its own `c`-transform. -/
+/-- The {lean}`c`-superdifferential of a potential: its contact set against its own
+{lean}`c`-transform. -/
 def cSuperdifferential (c : X × Y → ℝ) (φ : X → EReal) : Set (X × Y) :=
   contactSet c φ (cTransform c φ)
 
@@ -609,23 +625,23 @@ theorem mk_mem_contactSet_iff :
   mem_contactSet_iff
 
 /-- Membership in the contact set of two real-valued potentials, with all coercions to
-`EReal` eliminated. -/
+{name}`EReal` eliminated. -/
 theorem mk_mem_contactSet_coe_iff (c : X × Y → ℝ) (φ : X → ℝ) (ψ : Y → ℝ) (x : X) (y : Y) :
     (x, y) ∈ contactSet c (fun x ↦ (φ x : EReal)) (fun y ↦ (ψ y : EReal)) ↔
       φ x + ψ y = c (x, y) := by
   rw [mk_mem_contactSet_iff, ← EReal.coe_add, EReal.coe_eq_coe_iff]
 
-/-- The `c`-superdifferential is the contact set against the `c`-transform. -/
+/-- The {lean}`c`-superdifferential is the contact set against the {lean}`c`-transform. -/
 theorem cSuperdifferential_def (c : X × Y → ℝ) (φ : X → EReal) :
     cSuperdifferential c φ = contactSet c φ (cTransform c φ) := (rfl)
 
-/-- Membership in the `c`-superdifferential, for a point of the product. -/
+/-- Membership in the {lean}`c`-superdifferential, for a point of the product. -/
 @[simp]
 theorem mem_cSuperdifferential_iff {z : X × Y} :
     z ∈ cSuperdifferential c φ ↔
       φ z.1 + cTransform c φ z.2 = (c z : EReal) := Iff.rfl
 
-/-- Membership in the `c`-superdifferential, for an explicit pair. -/
+/-- Membership in the {lean}`c`-superdifferential, for an explicit pair. -/
 theorem mk_mem_cSuperdifferential_iff :
     (x, y) ∈ cSuperdifferential c φ ↔ φ x + cTransform c φ y = (c (x, y) : EReal) :=
   mem_cSuperdifferential_iff
@@ -651,28 +667,28 @@ theorem exists_coe_of_mem_contactSet (hz : (x, y) ∈ contactSet c φ ψ) :
     EReal.coe_toReal htop₂ hbot₂]
   exact hz
 
-/-- The source potential avoids `-∞` at a contact point. -/
+/-- The source potential avoids $`-\infty` at a contact point. -/
 theorem ne_bot_left_of_mem_contactSet (hz : (x, y) ∈ contactSet c φ ψ) : φ x ≠ ⊥ := by
   obtain ⟨b, -, hb, -, -⟩ := exists_coe_of_mem_contactSet hz
   simp [hb]
 
-/-- The source potential avoids `⊤` at a contact point. -/
+/-- The source potential avoids {lean}`(⊤ : EReal)` at a contact point. -/
 theorem ne_top_left_of_mem_contactSet (hz : (x, y) ∈ contactSet c φ ψ) : φ x ≠ ⊤ := by
   obtain ⟨b, -, hb, -, -⟩ := exists_coe_of_mem_contactSet hz
   simp [hb]
 
-/-- The target potential avoids `-∞` at a contact point. -/
+/-- The target potential avoids $`-\infty` at a contact point. -/
 theorem ne_bot_right_of_mem_contactSet (hz : (x, y) ∈ contactSet c φ ψ) : ψ y ≠ ⊥ := by
   obtain ⟨-, b', -, hb', -⟩ := exists_coe_of_mem_contactSet hz
   simp [hb']
 
-/-- The target potential avoids `⊤` at a contact point. -/
+/-- The target potential avoids {lean}`(⊤ : EReal)` at a contact point. -/
 theorem ne_top_right_of_mem_contactSet (hz : (x, y) ∈ contactSet c φ ψ) : ψ y ≠ ⊤ := by
   obtain ⟨-, b', -, hb', -⟩ := exists_coe_of_mem_contactSet hz
   simp [hb']
 
 /-- At a contact point, if dual feasibility holds along the corresponding target section, the
-second potential already agrees with the `c`-transform of the first: the infimum defining that
+second potential already agrees with the {lean}`c`-transform of the first: the infimum defining that
 transform is attained there. -/
 theorem cTransform_eq_of_mem_contactSet
     (hfeas : ∀ x', φ x' + ψ y ≤ (c (x', y) : EReal))
@@ -688,7 +704,7 @@ theorem cTransform_eq_of_mem_contactSet
     exact hfeas x'
 
 /-- At a contact point, if dual feasibility holds along the corresponding source section, the
-first potential already agrees with the symmetric `c`-transform of the second. -/
+first potential already agrees with the symmetric {lean}`c`-transform of the second. -/
 theorem cTransformSymm_eq_of_mem_contactSet
     (hfeas : ∀ y', φ x + ψ y' ≤ (c (x, y') : EReal))
     (hz : (x, y) ∈ contactSet c φ ψ) : cTransformSymm c ψ x = φ x := by
@@ -711,7 +727,7 @@ theorem contactSet_subset_contactSet_cTransformSymm_cTransform
     cTransformSymm_eq_of_mem_contactSet (fun y' => add_cTransform_le c φ x y') hz', htarget]
   exact hz
 
-/-- The contact set of a potential against its own `c`-transform is the largest one available:
+/-- The contact set of a potential against its own {lean}`c`-transform is the largest one available:
 every dual feasible pair with the same source potential has a smaller contact set. -/
 theorem contactSet_subset_cSuperdifferential (hfeas : ∀ x y, φ x + ψ y ≤ (c (x, y) : EReal)) :
     contactSet c φ ψ ⊆ cSuperdifferential c φ := by
@@ -720,7 +736,7 @@ theorem contactSet_subset_cSuperdifferential (hfeas : ∀ x y, φ x + ψ y ≤ (
     cTransform_eq_of_mem_contactSet (fun x' => hfeas x' y) hz]
   exact hz
 
-/-- On its `c`-superdifferential, the infimum defining the `c`-transform is attained. -/
+/-- On its {lean}`c`-superdifferential, the infimum defining the {lean}`c`-transform is attained. -/
 theorem cTransform_eq_of_mem_cSuperdifferential (hz : (x, y) ∈ cSuperdifferential c φ) :
     cTransform c φ y = (c (x, y) : EReal) - φ x := by
   rw [cSuperdifferential_def] at hz
@@ -728,15 +744,15 @@ theorem cTransform_eq_of_mem_cSuperdifferential (hz : (x, y) ∈ cSuperdifferent
   rw [mk_mem_contactSet_iff, hb] at hz
   rw [hb, ← hz, EReal.add_sub_cancel_left]
 
-/-- A point where the infimum defining the `c`-transform is attained belongs to the
-`c`-superdifferential, provided the source potential is real at that point. -/
+/-- A point where the infimum defining the {lean}`c`-transform is attained belongs to the
+{lean}`c`-superdifferential, provided the source potential is real at that point. -/
 theorem mem_cSuperdifferential_of_cTransform_eq {b : ℝ} (hb : φ x = (b : EReal))
     (h : cTransform c φ y = (c (x, y) : EReal) - φ x) :
     (x, y) ∈ cSuperdifferential c φ := by
   rw [mk_mem_cSuperdifferential_iff, h, hb, add_comm, EReal.sub_add_cancel]
 
-/-- When `φ x` is finite, `(x, y)` lies in the `c`-superdifferential exactly when `x` minimises
-`z ↦ c (z, y) - φ z`. -/
+/-- When {lean}`φ x` is finite, $`(x, y)` lies in the {lean}`c`-superdifferential exactly when
+{lean}`x` minimises $`z \mapsto c (z, y) - \varphi z`. -/
 theorem mk_mem_cSuperdifferential_iff_forall_sub_le {b : ℝ} (hb : φ x = b) :
     (x, y) ∈ cSuperdifferential c φ ↔
       ∀ z, (c (x, y) : EReal) - φ x ≤ (c (z, y) : EReal) - φ z :=
@@ -745,8 +761,9 @@ theorem mk_mem_cSuperdifferential_iff_forall_sub_le {b : ℝ} (hb : φ x = b) :
       (le_antisymm (cTransform_le c φ x y) (le_cTransform h))⟩
 
 /-- Continuity of the cost in the target variable makes each section of the
-`c`-superdifferential closed. For finite `φ x` the section is cut out by the inequalities
-`c (x, y) - φ x ≤ c (z, y) - φ z` for all `z`. For infinite `φ x` it is empty. -/
+{lean}`c`-superdifferential closed. For finite {lean}`φ x` the section is cut out by the
+inequalities $`c (x, y) - \varphi x \le c (z, y) - \varphi z` for all $`z`. For infinite {lean}`φ x`
+it is empty. -/
 theorem isClosed_setOf_mk_mem_cSuperdifferential [TopologicalSpace Y]
     (hc : ∀ z, Continuous fun y ↦ c (z, y)) (φ : X → EReal) (x : X) :
     IsClosed {y | (x, y) ∈ cSuperdifferential c φ} := by
@@ -759,8 +776,8 @@ theorem isClosed_setOf_mk_mem_cSuperdifferential [TopologicalSpace Y]
   exact isClosed_iInter fun z ↦ isClosed_le ((EReal.continuous_coe_sub_const _).comp (hc x))
     ((EReal.continuous_coe_sub_const _).comp (hc z))
 
-/-- Off the `c`-superdifferential section at `x`, one source point `z` makes swapping
-the targets of `(x, y)` and `(z, y')` strictly cheaper for every `y'` in the section
+/-- Off the {lean}`c`-superdifferential section at {lean}`x`, one source point $`z` makes swapping
+the targets of $`(x, y)` and $`(z, y')` strictly cheaper for every $`y'` in the section
 (Villani, (12.7)). If the section is empty, the comparison is vacuous. -/
 theorem exists_add_lt_add_of_notMem_cSuperdifferential (h : (x, y) ∉ cSuperdifferential c φ) :
     ∃ z, ∀ y', (x, y') ∈ cSuperdifferential c φ → c (z, y) + c (x, y') < c (x, y) + c (z, y') := by
@@ -779,8 +796,8 @@ theorem exists_add_lt_add_of_notMem_cSuperdifferential (h : (x, y) ∉ cSuperdif
   simp only [hb, ← EReal.coe_sub, EReal.coe_lt_coe_iff, EReal.coe_le_coe_iff] at hz hle
   linarith only [hz, hle, hrev']
 
-/-- A potential agrees with its double `c`-transform at every point of its
-`c`-superdifferential, whether or not it is `c`-concave elsewhere. -/
+/-- A potential agrees with its double {lean}`c`-transform at every point of its
+{lean}`c`-superdifferential, whether or not it is {lean}`c`-concave elsewhere. -/
 theorem cTransformSymm_cTransform_eq_of_mem_cSuperdifferential
     (hz : (x, y) ∈ cSuperdifferential c φ) : cTransformSymm c (cTransform c φ) x = φ x := by
   rw [cSuperdifferential_def] at hz
@@ -788,8 +805,8 @@ theorem cTransformSymm_cTransform_eq_of_mem_cSuperdifferential
 
 /-! ### Split shifts, continued -/
 
-/-- A potential is `c`-concave for the cost shifted by a split cost `a x + b y` exactly when the
-potential with the source term absorbed is `c`-concave for the original cost. -/
+/-- A potential is {lean}`c`-concave for the cost shifted by a split cost $`a(x) + b(y)` exactly
+when the potential with the source term absorbed is {lean}`c`-concave for the original cost. -/
 @[simp]
 theorem isCConcave_add_add_iff (c : X × Y → ℝ) (a : X → ℝ) (b : Y → ℝ) (φ : X → EReal) :
     IsCConcave (fun p => c p + a p.1 + b p.2) φ ↔
@@ -805,8 +822,10 @@ theorem isCConcave_add_add_iff (c : X × Y → ℝ) (a : X → ℝ) (b : Y → �
     simp only [EReal.add_sub_cancel_right]
     rw [← hx, add_comm, EReal.sub_add_cancel]
 
-/-- A potential on the target is `c`-concave for the cost shifted by a split cost `a x + b y`
-exactly when the potential with the target term absorbed is `c`-concave for the original cost. -/
+/-- A potential on the target is {lean}`c`-concave for the cost shifted by a split cost
+$`a(x) + b(y)` exactly when the potential with the target term absorbed is {lean}`c`-concave for the
+original cost.
+-/
 @[simp]
 theorem isCConcaveSymm_add_add_iff (c : X × Y → ℝ) (a : X → ℝ) (b : Y → ℝ) (ψ : Y → EReal) :
     IsCConcaveSymm (fun p => c p + a p.1 + b p.2) ψ ↔
@@ -817,8 +836,8 @@ theorem isCConcaveSymm_add_add_iff (c : X × Y → ℝ) (a : X → ℝ) (b : Y �
   rw [hcost] at h
   simpa only [IsCConcaveSymm, IsCConcave, cTransformSymm_eq_cTransform] using h
 
-/-- Adding a split cost `a x + b y` to the cost does not change the `c`-superdifferential, once
-the source term is absorbed into the potential. -/
+/-- Adding a split cost $`a(x) + b(y)` to the cost does not change the {lean}`c`-superdifferential,
+once the source term is absorbed into the potential. -/
 @[simp]
 theorem cSuperdifferential_add_add (c : X × Y → ℝ) (a : X → ℝ) (b : Y → ℝ) (φ : X → EReal) :
     cSuperdifferential (fun p => c p + a p.1 + b p.2) φ =
@@ -835,9 +854,10 @@ section Bounded
 
 variable {c : X × Y → ℝ} {φ : X → EReal}
 
-/-- **Upper bounds for `c`-concave potentials of a bounded-above cost.** If `φ` is `c`-concave and
-takes a finite value `a` somewhere, then its `c`-transform is bounded above by `M - a`, it is finite
-at some point `y₀`, and `φ` is bounded above by `M - b` where `b` is that finite value. -/
+/-- *Upper bounds for {lean}`c`-concave potentials of a bounded-above cost.* If {lean}`φ` is
+{lean}`c`-concave and takes a finite value {lean}`a` somewhere, then its {lean}`c`-transform is
+bounded above by $`M - a`, it is finite at some point $`y_0`, and {lean}`φ` is bounded above by
+$`M - b` where $`b` is that finite value. -/
 private theorem IsCConcave.exists_transform_eq_coe_and_le (hφ : IsCConcave c φ) {M : ℝ}
     (hM' : ∀ z, c z ≤ M) {x₀ : X} {a : ℝ} (ha : φ x₀ = a) :
     ∃ (y₀ : Y) (b : ℝ), cTransform c φ y₀ = b ∧
@@ -868,11 +888,11 @@ private theorem IsCConcave.exists_transform_eq_coe_and_le (hφ : IsCConcave c φ
     linarith [hM' (x, y₀)]
   exact ⟨y₀, b, hb, hψ_le, hφ_le⟩
 
-/-- **`c`-concave potentials of a bounded cost are bounded and real.** If the cost is bounded
-and the `c`-concave potential `φ` takes a finite value somewhere, then `φ` and its
-`c`-transform take only finite values, given by two bounded real potentials `f` and `g`, and
-each of these is the real infimal transform of the other. The pair `(f, g)` is therefore a
-bounded real dual pair with the same contact set as `(φ, φᶜ)`. -/
+/-- *{lean}`c`-concave potentials of a bounded cost are bounded and real.* If the cost is bounded
+and the {lean}`c`-concave potential {lean}`φ` takes a finite value somewhere, then {lean}`φ` and its
+{lean}`c`-transform take only finite values, given by two bounded real potentials $`f` and $`g`, and
+each of these is the real infimal transform of the other. The pair $`(f, g)` is therefore a
+bounded real dual pair with the same contact set as $`(\varphi, \varphi^c)`. -/
 theorem IsCConcave.exists_real_conjugate (hφ : IsCConcave c φ)
     (hcb : BddBelow (Set.range c)) (hca : BddAbove (Set.range c))
     (hfin : ∃ (x : X) (a : ℝ), φ x = a) :

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.TransportationDistance.Basic
 public import Mathlib.Analysis.Normed.Affine.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sturm distance to a point
 
-For a probability law `μ` and `1 ≤ p`, suppose a measure-preserving self-map moves almost every
-point at least twice its distance to `c`. Then the Sturm distance from `μ` to the one-point law
-equals the Lᵖ seminorm of `edist c ·`
-(`sturmEDist_dirac_unit_of_measurePreserving_of_two_mul_edist_le`). In a real normed affine space,
-point reflection satisfies this displacement bound
-(`sturmEDist_dirac_unit_of_measurePreserving_pointReflection`).
+For a probability law $`\mu` and $`1 \le p`, suppose a measure-preserving self-map moves almost
+every point at least twice its distance to $`c`. Then the Sturm distance from $`\mu` to the
+one-point law equals the Lᵖ seminorm of $`\operatorname{edist}(c) \cdot`
+({forward (full := TauCeti.sturmEDist_dirac_unit_of_measurePreserving_of_two_mul_edist_le)}`sturmEDist_dirac_unit_of_measurePreserving_of_two_mul_edist_le`).
+In a real normed affine space, point reflection satisfies this displacement bound
+({forward (full := TauCeti.sturmEDist_dirac_unit_of_measurePreserving_pointReflection)}`sturmEDist_dirac_unit_of_measurePreserving_pointReflection`).
 
-See K.-T. Sturm, *On the geometry of metric measure spaces I*, Lemma 3.5(i), for the
+See K.-T. Sturm, _On the geometry of metric measure spaces I_, Lemma 3.5(i), for the
 quadratic distance-to-a-point characterization by metric variance.
 -/
 
@@ -29,9 +32,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- For a probability law and `1 ≤ p`, if a measure-preserving self-map moves almost every point
-at least twice its distance from `c`, the Sturm distance to a singleton is the Lᵖ seminorm about
-`c`. -/
+/-- For a probability law and $`1 \le p`, if a measure-preserving self-map moves almost every point
+at least twice its distance from {lean}`c`, the Sturm distance to a singleton is the Lᵖ seminorm
+about {lean}`c`. -/
 theorem sturmEDist_dirac_unit_of_measurePreserving_of_two_mul_edist_le {X : Type*}
     [PseudoEMetricSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
@@ -61,7 +64,7 @@ theorem sturmEDist_dirac_unit_of_measurePreserving_of_two_mul_edist_le {X : Type
     _ ≤ eLpNorm g p μ + eLpNorm (g ∘ R) p μ := eLpNorm_add_le hp
     _ = 2 * eLpNorm g p μ := by rw [hnorm, two_mul]
 
-/-- For `1 ≤ p`, if point reflection preserves a probability law in a real normed affine space,
+/-- For $`1 \le p`, if point reflection preserves a probability law in a real normed affine space,
 its Sturm distance to a singleton equals the extended Lᵖ seminorm of distance to the center. -/
 theorem sturmEDist_dirac_unit_of_measurePreserving_pointReflection {V X : Type*}
     [SeminormedAddCommGroup V] [NormedSpace ℝ V] [PseudoMetricSpace X] [NormedAddTorsor V X]

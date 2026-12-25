@@ -17,61 +17,65 @@ import TauCeti.Analysis.BoundedVariation.SmoothApproximation
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.MeasureTheory.OuterMeasure.SymmDiff
 import TauCeti.Order.Monotone.Splice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of successive Steiner symmetrizations to a ball
 
-For unit vectors `e 0, e 1, …`, the successive Steiner symmetrals of a set `s` are
-`s, S_{e 0} s, S_{e 1} (S_{e 0} s), …` (`TauCeti.iterateSteinerSymmetrization`). They have the
-volume of `s`, and the volume of their symmetric difference with any centered open ball `B` does
-not increase along the sequence, since every symmetrization fixes `B` and contracts symmetric
-differences.
+For unit vectors $`e 0, e 1, \ldots`, the successive Steiner symmetrals of a set $`s` are
+$`s, S_{e 0} s, S_{e 1} (S_{e 0} s), \ldots` ({forward}`TauCeti.iterateSteinerSymmetrization`). They
+have the volume of $`s`, and the volume of their symmetric difference with any centered open ball
+$`B` does not increase along the sequence, since every symmetrization fixes $`B` and contracts
+symmetric differences.
 
 The main theorem is that a suitable choice of directions makes these symmetrals converge to the
-centered ball `B` with the volume of `s`, in the sense that `|S_{e (n-1)} ⋯ S_{e 0} s ∆ B| → 0`,
-that is, in `L¹` of the indicators. We first prove it for every set in a family `𝒞` that is closed
-under all Steiner symmetrizations, consists of null-measurable sets contained in a fixed ball, and
-has uniformly bounded perimeter
-(`TauCeti.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball_of_perimeter_le`).
+centered ball $`B` with the volume of $`s`, in the sense that
+$`|S_{e (n-1)} \cdots S_{e 0} s \mathbin{\triangle} B| \to 0`, that is, in $`L^1` of the indicators.
+We first prove it for every set in a family $`\mathcal{C}` that is closed under all Steiner
+symmetrizations, consists of null-measurable sets contained in a fixed ball, and has uniformly
+bounded perimeter
+({forward}`TauCeti.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball_of_perimeter_le`).
 Since Steiner symmetrization does not increase perimeter, the null-measurable subsets of a fixed
 ball with perimeter at most that of a given bounded set of finite perimeter form such a family.
 Approximation then removes both boundedness and finite perimeter: the theorem holds for every
 null-measurable set of finite volume
-(`NullMeasurableSet.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball`),
+({forward (full := MeasureTheory.NullMeasurableSet.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball)}`NullMeasurableSet.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball`),
 in particular for every bounded convex set
-(`Convex.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball`).
+({forward}`Convex.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball`).
 
 ## Strategy
 
 The proof is a compactness argument, going back to Gross for convex bodies, with the second
-moment `M(t) = ∫_t ‖x‖²` as the functional that identifies the limit.
+moment $`M(t) = \int_t \|x\|^2` as the functional that identifies the limit.
 
-* **Limit identification.** Let `m` be the infimum of `M` over all successive symmetrals of `s`.
+* *Limit identification.* Let $`m` be the infimum of $`M` over all successive symmetrals of $`s`.
   The perimeter bound makes a minimizing sequence precompact in measure
-  (`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`), with a limit `F` of the
-  volume of `s` and with `M(F) = m`, because `M` is `R²`-Lipschitz for the volume of symmetric
-  differences of sets in `ball 0 R`. If some symmetrization `S_e` moved `F`, it would strictly
-  decrease its second moment (`TauCeti.lintegral_norm_sq_steinerSymmetrization_eq_iff`), and
-  applying `S_e` along the minimizing sequence would go below `m`. So every symmetrization fixes
-  `F` up to a null set, and `F` is a centered ball
-  (`TauCeti.exists_ae_eq_ball_of_forall_steinerSymmetrization_ae_eq`). Hence finitely many
-  symmetrizations bring `s` arbitrarily close to the ball `B` with its volume.
-* **Concatenation.** The same holds for every successive symmetral of `s`, with the same ball.
-  Choosing finitely many directions that bring the current symmetral within `1 / (j + 1)` of `B`,
-  for `j = 0, 1, …` in turn, produces one sequence of directions along which the distance to `B`
-  tends to zero, since it never increases
-  (`TauCeti.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball`).
-* **Approximation.** A null-measurable set `s` of finite volume is within any `δ > 0` in volume of
-  a bounded open set `t` of finite perimeter
-  (`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`). Along directions that
-  bring the symmetrals of `t` within `δ` of the centered ball `B'` with the volume of `t`, the
-  symmetrals of `s` stay within `δ` of those of `t`, by `L¹` contraction, and `|B' ∆ B| ≤ |t ∆ s|`.
-  So finitely many symmetrizations bring every successive symmetral of `s` within `3 δ` of `B`,
-  and concatenation applies.
+  ({name}`TauCeti.exists_subseq_tendsto_measure_symmDiff_inter_of_perimeter_le`), with a limit $`F`
+  of the volume of $`s` and with $`M(F) = m`, because $`M` is $`R^2`-Lipschitz for the volume of
+  symmetric differences of sets in $`\operatorname{ball}(0, R)`. If some symmetrization $`S_e` moved
+  $`F`, it would strictly decrease its second moment
+  ({name}`TauCeti.lintegral_norm_sq_steinerSymmetrization_eq_iff`), and applying $`S_e` along the
+  minimizing sequence would go below $`m`. So every symmetrization fixes $`F` up to a null set, and
+  $`F` is a centered ball ({name}`TauCeti.exists_ae_eq_ball_of_forall_steinerSymmetrization_ae_eq`).
+  Hence finitely many symmetrizations bring $`s` arbitrarily close to the ball $`B` with its volume.
+* *Concatenation.* The same holds for every successive symmetral of $`s`, with the same ball.
+  Choosing finitely many directions that bring the current symmetral within $`1 / (j + 1)` of $`B`,
+  for $`j = 0, 1, \ldots` in turn, produces one sequence of directions along which the distance to
+  $`B` tends to zero, since it never increases
+  ({forward}`TauCeti.exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball`).
+* *Approximation.* A null-measurable set $`s` of finite volume is within any $`\delta > 0` in volume
+  of a bounded open set $`t` of finite perimeter
+  ({name}`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`). Along directions
+  that bring the symmetrals of $`t` within $`\delta` of the centered ball $`B'` with the volume of
+  $`t`, the symmetrals of $`s` stay within $`\delta` of those of $`t`, by $`L^1` contraction, and
+  $`|B' \mathbin{\triangle} B| \le |t \mathbin{\triangle} s|`. So finitely many symmetrizations
+  bring every successive symmetral of $`s` within $`3 \delta` of $`B`, and concatenation applies.
 
 ## References
 
-* W. Gross, *Die Minimaleigenschaft der Kugel*, Monatsh. Math. Phys. **28** (1917), 77–97, for
+* W. Gross, _Die Minimaleigenschaft der Kugel_, Monatsh. Math. Phys. *28* (1917), 77–97, for
   the convergence of successive Steiner symmetrizations of convex bodies to a ball.
 -/
 
@@ -88,9 +92,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Successive Steiner symmetrizations -/
 
-/-- The successive Steiner symmetrals of `s` along the unit vectors `e 0, e 1, …`:
-`iterateSteinerSymmetrization e he s n` is obtained from `s` by symmetrizing along `e 0`, then
-along `e 1`, and so on up to `e (n - 1)`. -/
+/-- The successive Steiner symmetrals of {lean}`s` along the unit vectors $`e 0, e 1, \ldots`:
+{lean}`iterateSteinerSymmetrization e he s` evaluated at $`n` is obtained from {lean}`s` by
+symmetrizing along {lean}`e 0`, then along {lean}`e 1`, and so on up to $`e(n - 1)`. -/
 def iterateSteinerSymmetrization (e : ℕ → E) (he : ∀ k, ‖e k‖ = 1) (s : Set E) : ℕ → Set E
   | 0 => s
   | n + 1 => steinerSymmetrization (e n) (he n) (iterateSteinerSymmetrization e he s n)
@@ -106,7 +110,7 @@ theorem iterateSteinerSymmetrization_succ (s : Set E) (n : ℕ) :
     iterateSteinerSymmetrization e he s (n + 1) =
       steinerSymmetrization (e n) (he n) (iterateSteinerSymmetrization e he s n) := (rfl)
 
-/-- The first `n` successive symmetrals only depend on the first `n` directions. -/
+/-- The first {lean}`n` successive symmetrals only depend on the first {lean}`n` directions. -/
 theorem iterateSteinerSymmetrization_congr {e' : ℕ → E} (he' : ∀ k, ‖e' k‖ = 1) (s : Set E)
     {n : ℕ} (h : ∀ k < n, e k = e' k) :
     iterateSteinerSymmetrization e he s n = iterateSteinerSymmetrization e' he' s n := by
@@ -118,7 +122,7 @@ theorem iterateSteinerSymmetrization_congr {e' : ℕ → E} (he' : ∀ k, ‖e' 
       ih fun k hk => h k (hk.trans n.lt_succ_self)]
     congr 1
 
-/-- Symmetrizing `n + m` times is symmetrizing `n` times, then `m` more times along the
+/-- Symmetrizing $`n + m` times is symmetrizing {lean}`n` times, then {lean}`m` more times along the
 remaining directions. -/
 theorem iterateSteinerSymmetrization_add (s : Set E) (n m : ℕ) :
     iterateSteinerSymmetrization e he s (n + m) =
@@ -128,8 +132,8 @@ theorem iterateSteinerSymmetrization_add (s : Set E) (n m : ℕ) :
   | zero => rfl
   | succ m ih => rw [← add_assoc, iterateSteinerSymmetrization_succ, ih]; rfl
 
-/-- Directions can be spliced: some sequence of directions agrees with `e` before `N`, and from
-there on symmetrizes the `N`-th symmetral along `e'`. -/
+/-- Directions can be spliced: some sequence of directions agrees with {lean}`e` before {lean}`N`,
+and from there on symmetrizes the {lean}`N`-th symmetral along {lean}`e'`. -/
 theorem exists_iterateSteinerSymmetrization_add_eq (N : ℕ) (e' : ℕ → E) (he' : ∀ k, ‖e' k‖ = 1) :
     ∃ (e'' : ℕ → E) (he'' : ∀ k, ‖e'' k‖ = 1), (∀ k < N, e'' k = e k) ∧
       ∀ s m, iterateSteinerSymmetrization e'' he'' s (N + m) =
@@ -222,11 +226,11 @@ theorem antitone_volume_iterateSteinerSymmetrization_symmDiff_ball {s : Set E}
 
 /-! ### Concatenating finitely many symmetrizations -/
 
-/-- **Concatenation of finite approximations.** Suppose that from every successive Steiner
-symmetral of a null-measurable set `s`, finitely many further symmetrizations reach sets
-arbitrarily close in volume to the centered ball `B = ball 0 r`. Then a single sequence of
-directions makes the successive symmetrals of `s` converge to `B`:
-`|S_{e (n-1)} ⋯ S_{e 0} s ∆ B| → 0`. -/
+/-- *Concatenation of finite approximations.* Suppose that from every successive Steiner symmetral
+of a null-measurable set {lean}`s`, finitely many further symmetrizations reach sets arbitrarily
+close in volume to the centered ball {forward_lean}`B = ball 0 r`. Then a single sequence of
+directions makes the successive symmetrals of {lean}`s` converge to $`B`:
+$`|S_{e (n-1)} \cdots S_{e 0} s \mathbin{\triangle} B| \to 0`. -/
 theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball [Nontrivial E]
     {s : Set E} (hs : NullMeasurableSet s volume) {r : ℝ}
     (h : ∀ (e : ℕ → E) (he : ∀ k, ‖e k‖ = 1) (n : ℕ), ∀ ε > 0,
@@ -299,10 +303,11 @@ theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball [Nontri
 
 /-! ### Limit identification -/
 
-/-- **The limit of a minimizing sequence.** Let `O` be a family of null-measurable subsets of
-`ball 0 R` that is closed under the symmetrization `S_e`, and let `t j ∈ O` be a sequence whose
-second moments tend to the infimum of the second moment over `O`. If `t j` converges in volume of
-symmetric differences to `F ⊆ ball 0 R`, then `S_e` does not decrease the second moment of `F`. -/
+/-- *The limit of a minimizing sequence.* Let {lean}`O` be a family of null-measurable subsets of
+{lean}`ball 0 R` that is closed under the symmetrization $`S_e`, and let $`t j \in O` be a sequence
+whose second moments tend to the infimum of the second moment over {lean}`O`. If $`t j` converges in
+volume of symmetric differences to {lean}`F ⊆ ball 0 R`, then $`S_e` does not decrease the second
+moment of {lean}`F`. -/
 private theorem lintegral_norm_sq_le_steinerSymmetrization_of_tendsto {O : Set (Set E)} {R : ℝ}
     (hOm : ∀ t ∈ O, NullMeasurableSet t volume) (hOR : ∀ t ∈ O, t ⊆ ball 0 R) (e : E)
     (he : ‖e‖ = 1) (hOS : ∀ t ∈ O, steinerSymmetrization e he t ∈ O) {t : ℕ → Set E}
@@ -344,10 +349,10 @@ private theorem lintegral_norm_sq_le_steinerSymmetrization_of_tendsto {O : Set (
 
 variable [Nontrivial E]
 
-/-- **Limit identification.** Let `𝒞` be a family of null-measurable subsets of `ball 0 R` with
-perimeters at most `C`, closed under every Steiner symmetrization. For `s ∈ 𝒞`, finitely many
-symmetrizations bring `s` arbitrarily close in volume to the centered ball with the volume of
-`s`. -/
+/-- *Limit identification.* Let {lean}`𝒞` be a family of null-measurable subsets of {lean}`ball 0 R`
+with perimeters at most {lean}`C`, closed under every Steiner symmetrization. For
+$`s \in \mathcal{C}`, finitely many symmetrizations bring {lean}`s` arbitrarily close in volume to
+the centered ball with the volume of {lean}`s`. -/
 private theorem exists_volume_ball_eq_and_forall_exists_lt {𝒞 : Set (Set E)} {R : ℝ} {C : ℝ≥0}
     (hS : ∀ t ∈ 𝒞, ∀ (e : E) (he : ‖e‖ = 1), steinerSymmetrization e he t ∈ 𝒞)
     (hm : ∀ t ∈ 𝒞, NullMeasurableSet t volume) (hR : ∀ t ∈ 𝒞, t ⊆ ball 0 R)
@@ -405,11 +410,12 @@ private theorem exists_volume_ball_eq_and_forall_exists_lt {𝒞 : Set (Set E)} 
   obtain ⟨e, he, n, hn⟩ := htO (φ j)
   exact ⟨e, he, n, by rwa [hn, ← measure_congr (EventuallyEqSet.rfl.symmDiff hr)]⟩
 
-/-- **Convergence of successive Steiner symmetrizations to a ball.** Let `𝒞` be a family of
-null-measurable subsets of a fixed ball `ball 0 R`, with perimeters at most `C`, closed under
-every Steiner symmetrization. For every `s ∈ 𝒞` there are unit vectors `e 0, e 1, …` such that
-the successive symmetrals `S_{e (n-1)} ⋯ S_{e 0} s` converge to the centered open ball `B` with
-the volume of `s`, in the sense that `|S_{e (n-1)} ⋯ S_{e 0} s ∆ B| → 0`. -/
+/-- *Convergence of successive Steiner symmetrizations to a ball.* Let {lean}`𝒞` be a family of
+null-measurable subsets of a fixed ball {lean}`ball 0 R`, with perimeters at most {lean}`C`, closed
+under every Steiner symmetrization. For every $`s \in \mathcal{C}` there are unit vectors
+$`e 0, e 1, \ldots` such that the successive symmetrals $`S_{e (n-1)} \cdots S_{e 0} s` converge to
+the centered open ball $`B` with the volume of {lean}`s`, in the sense that
+$`|S_{e (n-1)} \cdots S_{e 0} s \mathbin{\triangle} B| \to 0`. -/
 theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball_of_perimeter_le
     {𝒞 : Set (Set E)} {R : ℝ} {C : ℝ≥0}
     (hS : ∀ t ∈ 𝒞, ∀ (e : E) (he : ‖e‖ = 1), steinerSymmetrization e he t ∈ 𝒞)
@@ -431,10 +437,10 @@ theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball_of_peri
 
 /-! ### Sets of finite volume -/
 
-/-- **Bounded sets of finite perimeter.** The successive symmetrals of a bounded null-measurable
-set `s` of finite perimeter converge to the centered ball with the volume of `s`: they stay in a
-fixed centered ball and, since Steiner symmetrization does not increase perimeter, their
-perimeters are at most that of `s`. -/
+/-- *Bounded sets of finite perimeter.* The successive symmetrals of a bounded null-measurable set
+{lean}`s` of finite perimeter converge to the centered ball with the volume of {lean}`s`: they stay
+in a fixed centered ball and, since Steiner symmetrization does not increase perimeter, their
+perimeters are at most that of {lean}`s`. -/
 private theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball_of_isBounded
     {s : Set E} (hs : NullMeasurableSet s volume) (hb : Bornology.IsBounded s)
     (hP : perimeter volume ⊤ s ≠ ∞) :
@@ -455,9 +461,9 @@ private theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball
   · rw [ENNReal.coe_toNNReal hP]
     exact ht.2.2
 
-/-- **Approximation by bounded sets of finite perimeter.** From a null-measurable set `s` of
+/-- *Approximation by bounded sets of finite perimeter.* From a null-measurable set {lean}`s` of
 finite volume, finitely many Steiner symmetrizations reach sets arbitrarily close in volume to the
-centered ball `B` with the volume of `s`. -/
+centered ball $`B` with the volume of {lean}`s`. -/
 private theorem exists_volume_iterateSteinerSymmetrization_symmDiff_ball_lt {s : Set E}
     (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) {r : ℝ}
     (hr : volume (ball (0 : E) r) = volume s) {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -500,10 +506,11 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [FiniteDimensional ℝ E] [Nontrivial E]
 
-/-- **Convergence of successive Steiner symmetrizations to a ball.** For every null-measurable
-set `s` of finite volume there are unit vectors `e 0, e 1, …` such that the successive Steiner
-symmetrals `S_{e (n-1)} ⋯ S_{e 0} s` converge to the centered open ball `B` with the volume of
-`s`, in the sense that `|S_{e (n-1)} ⋯ S_{e 0} s ∆ B| → 0`. Neither boundedness nor finite
+/-- *Convergence of successive Steiner symmetrizations to a ball.* For every null-measurable set
+{lean}`s` of finite volume there are unit vectors $`e 0, e 1, \ldots` such that the successive
+Steiner symmetrals $`S_{e (n-1)} \cdots S_{e 0} s` converge to the centered open ball $`B` with the
+volume of {lean}`s`, in the sense that
+$`|S_{e (n-1)} \cdots S_{e 0} s \mathbin{\triangle} B| \to 0`. Neither boundedness nor finite
 perimeter is assumed. -/
 theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball
     {s : Set E} (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) :
@@ -527,10 +534,11 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [FiniteDimensional ℝ E] [Nontrivial E]
 
-/-- **Successive Steiner symmetrizations of a bounded convex set converge to a ball.** For every
-bounded convex set `s` there are unit vectors `e 0, e 1, …` such that the successive Steiner
-symmetrals `S_{e (n-1)} ⋯ S_{e 0} s` converge to the centered open ball `B` with the volume of
-`s`, in the sense that `|S_{e (n-1)} ⋯ S_{e 0} s ∆ B| → 0`. -/
+/-- *Successive Steiner symmetrizations of a bounded convex set converge to a ball.* For every
+bounded convex set {lean}`s` there are unit vectors $`e 0, e 1, \ldots` such that the successive
+Steiner symmetrals $`S_{e (n-1)} \cdots S_{e 0} s` converge to the centered open ball $`B` with the
+volume of {lean}`s`, in the sense that
+$`|S_{e (n-1)} \cdots S_{e 0} s \mathbin{\triangle} B| \to 0`. -/
 theorem exists_tendsto_volume_iterateSteinerSymmetrization_symmDiff_ball
     {s : Set E} (hs : Convex ℝ s) (hb : Bornology.IsBounded s) :
     ∃ r, volume (ball (0 : E) r) = volume s ∧ ∃ (e : ℕ → E) (he : ∀ k, ‖e k‖ = 1),

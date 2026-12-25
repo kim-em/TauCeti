@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.SectionLaw
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.TwoPoint
 
+set_option doc.verso true
+
 /-!
 # Section laws and eccentricities of the uniform two-point kernel
 
@@ -19,7 +21,7 @@ between the two sizes equals the Gromov–Wasserstein distance between the kerne
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov-Wasserstein Distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov-Wasserstein Distance_,
   JMLR 26 (2025), Definition 49 and Theorem 50, for the invariants and the size lower bound.
 -/
 
@@ -52,8 +54,8 @@ at the off-diagonal value. This also covers coincident atoms. -/
       (2 : ℝ≥0∞)⁻¹ • (Measure.dirac 0 + Measure.dirac a) := by
   simp [kernelSectionLaw_twoPointKernel, smul_add]
 
-/-- The Lᵖ size about zero of the uniform two-point kernel is `2^(-1/p) · |a|` for nonzero `p`.
-At infinite exponent the factor is one. -/
+/-- The Lᵖ size about zero of the uniform two-point kernel is $`2^{-1/p} \cdot |a|` for nonzero
+{lean}`p`. At infinite exponent the factor is one. -/
 theorem gromovWassersteinSize_twoPointKernel (a : ℝ) {p : ℝ≥0∞} (hp : p ≠ 0) :
     gromovWassersteinSize p uniformTwo
       (twoPointKernel a) 0 =
@@ -65,7 +67,7 @@ theorem gromovWassersteinSize_twoPointKernel (a : ℝ) {p : ℝ≥0∞} (hp : p 
 
 /-- At every label the extended Lᵖ eccentricity about zero is the off-diagonal magnitude
 multiplied by the Lᵖ norm of an event of probability one half. Thus each label has eccentricity
-equal to the global size computed by `gromovWassersteinSize_twoPointKernel`. -/
+equal to the global size computed by {name}`gromovWassersteinSize_twoPointKernel`. -/
 theorem kernelEccentricity_twoPointKernel (a : ℝ) (i : Fin 2) {p : ℝ≥0∞} (hp : p ≠ 0) :
     kernelEccentricity p uniformTwo (twoPointKernel a) 0 i =
       (2 : ℝ≥0∞) ^ (-1 / p.toReal) * ENNReal.ofReal |a| := by

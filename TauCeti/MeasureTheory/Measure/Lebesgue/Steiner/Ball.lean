@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.EssentialConvexity
 -- `TauCeti.bddAbove_norm_image_of_measure_ne_top`.
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Sets fixed by every Steiner symmetrization
 
@@ -21,12 +23,12 @@ centered balls are exactly the common fixed points, up to null sets, of all Stei
 symmetrizations, and a set which no single symmetrization changes is a ball.
 
 For the converse, the set has interval line sections in every direction, so its Lebesgue density
-points form a convex set (`TauCeti.convex_setOf_tendsto_volume_inter_closedBall_div`). A Steiner
-symmetral is symmetric about the hyperplane orthogonal to its direction, so the set is
-a.e. invariant under every hyperplane reflection through the origin. Lebesgue density is
-preserved by these isometries, so the set of density points contains, with each point, the whole
-sphere through it, and by convexity the closed ball it bounds. A set with this property is a
-centered open ball, closed ball or the whole space, and finite volume excludes the last case.
+points form a convex set ({name}`TauCeti.convex_setOf_tendsto_volume_inter_closedBall_div`). A
+Steiner symmetral is symmetric about the hyperplane orthogonal to its direction, so the set is a.e.
+invariant under every hyperplane reflection through the origin. Lebesgue density is preserved by
+these isometries, so the set of density points contains, with each point, the whole sphere through
+it, and by convexity the closed ball it bounds. A set with this property is a centered open ball,
+closed ball or the whole space, and finite volume excludes the last case.
 -/
 
 public noncomputable section
@@ -93,7 +95,7 @@ private theorem tendsto_volume_inter_closedBall_div_of_norm_eq {s : Set E}
     preimage_inter, ρ.preimage_closedBall, LinearIsometryEquiv.symm_apply_apply,
     measure_congr (hρs.inter Filter.EventuallyEqSet.rfl)]
 
-/-- **Fixed points of Steiner symmetrization.** A Lebesgue-measurable set of finite volume which
+/-- *Fixed points of Steiner symmetrization.* A Lebesgue-measurable set of finite volume which
 agrees almost everywhere with its Steiner symmetral in every unit direction agrees almost
 everywhere with a centered open ball. -/
 theorem exists_ae_eq_ball_of_forall_steinerSymmetrization_ae_eq {s : Set E}
@@ -148,7 +150,7 @@ theorem exists_ae_eq_ball_of_forall_steinerSymmetrization_ae_eq {s : Set E}
   rw [← Measure.addHaar_closedBall_eq_addHaar_ball]
   exact measure_mono hclosed
 
-/-- **Fixed points of Steiner symmetrization.** A Lebesgue-measurable set of finite volume
+/-- *Fixed points of Steiner symmetrization.* A Lebesgue-measurable set of finite volume
 agrees almost everywhere with its Steiner symmetral in every unit direction exactly when it agrees
 almost everywhere with a centered open ball. -/
 theorem forall_steinerSymmetrization_ae_eq_iff_exists_ae_eq_ball {s : Set E}

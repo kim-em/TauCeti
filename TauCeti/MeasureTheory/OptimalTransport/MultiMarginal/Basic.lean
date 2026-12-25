@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-marginal couplings
@@ -35,8 +38,8 @@ namespace Measure
 
 variable {ι : Type u} {X : ι → Type v} [∀ i, MeasurableSpace (X i)]
 
-/-- A measure on a dependent product is a multi-marginal coupling of `μ` when its
-pushforward by every coordinate evaluation is the corresponding measure `μ i`. -/
+/-- A measure on a dependent product is a multi-marginal coupling of {lean}`μ` when its
+pushforward by every coordinate evaluation is the corresponding measure $`\mu i`. -/
 structure IsMultiCoupling (π : Measure (∀ i, X i)) (μ : ∀ i, Measure (X i)) : Prop where
   marginal_eq : ∀ i, π.map (Function.eval i) = μ i
 
@@ -72,8 +75,8 @@ theorem isProbabilityMeasure (hπ : IsMultiCoupling π μ) (i : ι) [IsProbabili
   have : IsProbabilityMeasure (π.map (Function.eval i)) := (hπ.marginal_eq i).symm ▸ inferInstance
   Measure.isProbabilityMeasure_of_map (measurable_pi_apply i).aemeasurable
 
-/-- A function of one coordinate is `p`-integrable under a multi-marginal coupling whenever it is
-`p`-integrable under the corresponding marginal. -/
+/-- A function of one coordinate is {lean}`p`-integrable under a multi-marginal coupling whenever it
+is {lean}`p`-integrable under the corresponding marginal. -/
 theorem memLp_comp_eval {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε] {p : ENNReal}
     (hπ : IsMultiCoupling π μ) (i : ι) {f : X i → ε} (hf : MemLp f p (μ i)) :
     MemLp (fun x ↦ f (x i)) p π :=
@@ -111,8 +114,8 @@ theorem isMultiCoupling_pi [Fintype ι] (μ : ∀ i, Measure (X i))
 end Measure
 
 /-- Probability measures on a dependent product with prescribed coordinate marginals. The
-index type carries no finiteness assumption: it is `MultiCoupling.pi` and
-`MultiCoupling.instNonempty`, not the bundle itself, that need `ι` to be finite. -/
+index type carries no finiteness assumption: it is {forward}`MultiCoupling.pi` and
+{forward}`MultiCoupling.instNonempty`, not the bundle itself, that need {lean}`ι` to be finite. -/
 abbrev MultiCoupling {ι : Type u} {X : ι → Type v}
     [∀ i, MeasurableSpace (X i)] (μ : ∀ i, ProbabilityMeasure (X i)) : Type _ :=
   {π : ProbabilityMeasure (∀ i, X i) //
@@ -142,12 +145,13 @@ theorem coe_pi [Fintype ι] (μ : ∀ i, ProbabilityMeasure (X i)) :
     (pi μ : ProbabilityMeasure (∀ i, X i)) = ProbabilityMeasure.pi μ :=
   (rfl)
 
-/-- The `i`th marginal of a bundled multi-marginal coupling. -/
+/-- The {lean}`i`th marginal of a bundled multi-marginal coupling. -/
 def marginal (π : MultiCoupling μ) (i : ι) : ProbabilityMeasure (X i) :=
   π.val.map (fun x ↦ x i)
 
-/-- The underlying measure of a coordinate marginal is the corresponding pushforward. This is
-not a `simp` lemma: `simp` rewrites `π.marginal i` to `μ i` via `marginal_eq` instead. -/
+/-- The underlying measure of a coordinate marginal is the corresponding pushforward. This is not a
+{tactic}`simp` lemma: {tactic}`simp` rewrites {lean}`π.marginal i` to {lean}`μ i` via
+{forward}`marginal_eq` instead. -/
 theorem coe_marginal (π : MultiCoupling μ) (i : ι) :
     (π.marginal i).toMeasure = π.val.toMeasure.map (Function.eval i) :=
   (rfl)
@@ -235,8 +239,9 @@ theorem coe_map {Y : ι → Type w} [∀ i, MeasurableSpace (Y i)] (π : MultiCo
       π.val.map (fun x i ↦ f i (x i)) :=
   (rfl)
 
-/-- Mapping every coordinate by the identity leaves the underlying probability measure
-unchanged. This is not a `simp` lemma: `simp` unfolds the left-hand side through `coe_map`. -/
+/-- Mapping every coordinate by the identity leaves the underlying probability measure unchanged.
+This is not a {tactic}`simp` lemma: {tactic}`simp` unfolds the left-hand side through
+{name}`coe_map`. -/
 theorem coe_map_id (π : MultiCoupling μ) :
     (π.map (fun _ ↦ id) (fun _ ↦ measurable_id)).val = π.val := by
   apply ProbabilityMeasure.toMeasure_injective
@@ -252,13 +257,13 @@ theorem map_pi [Fintype ι] {Y : ι → Type w} [∀ i, MeasurableSpace (Y i)]
   simp only [map, pi, ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_pi]
   exact Measure.pi_map_pi (fun i ↦ (hf i).aemeasurable)
 
-/-- The joint law of coordinates `i` and `j` of a multi-marginal coupling. -/
+/-- The joint law of coordinates {lean}`i` and {lean}`j` of a multi-marginal coupling. -/
 def projectPair (π : MultiCoupling μ) (i j : ι) : ProbabilityMeasure (X i × X j) :=
   π.val.map (fun x ↦ (x i, x j))
 
 /-- The underlying measure of a pair projection is the corresponding pushforward. This is not a
-`simp` lemma: `simp` rewrites the marginals of a pair projection through `fst_projectPair` and
-`snd_projectPair` instead. -/
+{tactic}`simp` lemma: {tactic}`simp` rewrites the marginals of a pair projection through
+{forward}`fst_projectPair` and {forward}`snd_projectPair` instead. -/
 theorem coe_projectPair (π : MultiCoupling μ) (i j : ι) :
     (π.projectPair i j).toMeasure = π.val.toMeasure.map (fun x ↦ (x i, x j)) :=
   (rfl)

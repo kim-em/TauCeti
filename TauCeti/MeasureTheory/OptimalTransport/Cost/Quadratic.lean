@@ -8,44 +8,48 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Pairing
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic transport cost and its cyclically monotone sets
 
-On a real inner product space `E`, the quadratic transport cost `c (x, y) = ‖x - y‖ ^ 2 / 2`
-differs from the pairing cost `-⟪x, y⟫` of `TauCeti.MeasureTheory.OptimalTransport.Cost.Pairing`
-by the split term `‖x‖ ^ 2 / 2 + ‖y‖ ^ 2 / 2`. Split terms are invisible to cyclical
-monotonicity, so a set is `c`-cyclically monotone for the quadratic cost exactly when it is
-cyclically monotone in the classical sense `∑ i, ⟪x i, y (σ i)⟫ ≤ ∑ i, ⟪x i, y i⟫`. The
-`c`-transform vocabulary of the quadratic cost is the Legendre–Fenchel vocabulary of the inner
+On a real inner product space $`E`, the quadratic transport cost $`c (x, y) = \|x - y\|^2 / 2`
+differs from the pairing cost $`-\langle x, y \rangle` of
+{module}`TauCeti.MeasureTheory.OptimalTransport.Cost.Pairing` by the split term
+$`\|x\|^2 / 2 + \|y\|^2 / 2`. Split terms are invisible to cyclical monotonicity, so a set is
+$`c`-cyclically monotone for the quadratic cost exactly when it is cyclically monotone in the
+classical sense $`\sum_i \langle x_i, y_{\sigma(i)} \rangle \le \sum_i \langle x_i, y_i \rangle`.
+The $`c`-transform vocabulary of the quadratic cost is the Legendre–Fenchel vocabulary of the inner
 product; that dictionary is recorded in
-`TauCeti.MeasureTheory.OptimalTransport.CTransform.Quadratic`. Every statement in this file
-accounts for the factor `1 / 2` in the cost. The same factor connects a minimizer of the
-half-squared cost to a minimizer of squared ground distance, as used by `W₂`.
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Quadratic`. Every statement in
+this file accounts for the factor $`1 / 2` in the cost. The same factor connects a minimizer of the
+half-squared cost to a minimizer of squared ground distance, as used by $`W_2`.
 
 ## Main statements
 
-* `TauCeti.norm_sub_sq_div_two_eq_pairingCost_add_add` — the quadratic cost is the pairing cost
-  of the inner product plus the split term `‖x‖ ^ 2 / 2 + ‖y‖ ^ 2 / 2`;
-* `TauCeti.isCyclicallyMonotone_norm_sub_sq_div_two_iff` — `c`-cyclical monotonicity for the
-  quadratic cost is cyclical monotonicity for the inner-product pairing, with
-  `TauCeti.isCyclicallyMonotone_norm_sub_sq_div_two_iff_forall_sum_inner_le` its classical
+* {forward}`TauCeti.norm_sub_sq_div_two_eq_pairingCost_add_add` — the quadratic cost is the pairing
+  cost of the inner product plus the split term $`\|x\|^2 / 2 + \|y\|^2 / 2`;
+* {forward}`TauCeti.isCyclicallyMonotone_norm_sub_sq_div_two_iff` — $`c`-cyclical monotonicity for
+  the quadratic cost is cyclical monotonicity for the inner-product pairing, with
+  {forward}`TauCeti.isCyclicallyMonotone_norm_sub_sq_div_two_iff_forall_sum_inner_le` its classical
   sum form;
-* `TauCeti.continuous_ofReal_norm_sub_sq_div_two` — the quadratic cost, as an extended
+* {forward}`TauCeti.continuous_ofReal_norm_sub_sq_div_two` — the quadratic cost, as an extended
   nonnegative cost, is continuous, hence measurable;
-* `TauCeti.edist_rpow_two_eq_two_mul_ofReal_norm_sub_sq_div_two`,
-  `TauCeti.isOptimalCoupling_edist_rpow_two_of_norm_sub_sq_div_two` and
-  `TauCeti.isOptimalCoupling_norm_sub_sq_div_two_of_edist_rpow_two` — convert between the
+* {forward}`TauCeti.edist_rpow_two_eq_two_mul_ofReal_norm_sub_sq_div_two`,
+  {forward}`TauCeti.isOptimalCoupling_edist_rpow_two_of_norm_sub_sq_div_two` and
+  {forward}`TauCeti.isOptimalCoupling_norm_sub_sq_div_two_of_edist_rpow_two` — convert between the
   half-squared Brenier cost and the squared-distance cost without changing optimal couplings;
-* `TauCeti.IsCoupling.lintegral_norm_sub_sq_div_two` and
-  `TauCeti.IsCoupling.integral_inner_le` — for marginals with finite second moments, the quadratic
-  cost of a plan is a second-moment term minus its correlation, and the correlation is at most
-  that term; `ProbabilityTheory.HasLaw.lintegral_norm_sub_sq_div_two` is the identity for a pair
-  of random variables.
+* {forward}`TauCeti.IsCoupling.lintegral_norm_sub_sq_div_two` and
+  {forward}`TauCeti.IsCoupling.integral_inner_le` — for marginals with finite second moments, the
+  quadratic cost of a plan is a second-moment term minus its correlation, and the correlation is at
+  most that term; {forward}`ProbabilityTheory.HasLaw.lintegral_norm_sub_sq_div_two` is the identity
+  for a pair of random variables.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.1, where the quadratic cost is reduced to the inner-product pairing.
 -/
 
@@ -61,7 +65,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The quadratic cost is the inner-product pairing cost plus the split term
-`‖x‖ ^ 2 / 2 + ‖y‖ ^ 2 / 2`. -/
+$`\|x\|^2 / 2 + \|y\|^2 / 2`. -/
 theorem norm_sub_sq_div_two_eq_pairingCost_add_add :
     (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) =
       fun p => pairingCost (innerₗ E) p + ‖p.1‖ ^ 2 / 2 + ‖p.2‖ ^ 2 / 2 := by
@@ -69,7 +73,7 @@ theorem norm_sub_sq_div_two_eq_pairingCost_add_add :
   rw [pairingCost_apply, innerₗ_apply_apply, norm_sub_sq_real]
   ring
 
-/-- `c`-cyclical monotonicity for the quadratic cost is cyclical monotonicity for the
+/-- $`c`-cyclical monotonicity for the quadratic cost is cyclical monotonicity for the
 inner-product pairing. -/
 theorem isCyclicallyMonotone_norm_sub_sq_div_two_iff {S : Set (E × E)} :
     IsCyclicallyMonotone (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) S ↔
@@ -78,7 +82,7 @@ theorem isCyclicallyMonotone_norm_sub_sq_div_two_iff {S : Set (E × E)} :
     isCyclicallyMonotone_add_add_iff (pairingCost (innerₗ E)) (fun x => ‖x‖ ^ 2 / 2)
       fun y => ‖y‖ ^ 2 / 2]
 
-/-- `c`-cyclical monotonicity for the quadratic cost is the classical cyclical monotonicity
+/-- $`c`-cyclical monotonicity for the quadratic cost is the classical cyclical monotonicity
 condition: rearranging the targets of finitely many points of the set does not increase the
 total inner product. -/
 theorem isCyclicallyMonotone_norm_sub_sq_div_two_iff_forall_sum_inner_le {S : Set (E × E)} :
@@ -95,7 +99,7 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [MeasurableSpace F]
 
 omit [MeasurableSpace F] in
-/-- The half-squared-displacement cost `‖x - y‖ ^ 2 / 2`, as an extended nonnegative cost, is
+/-- The half-squared-displacement cost $`\|x - y\|^2 / 2`, as an extended nonnegative cost, is
 continuous. -/
 theorem continuous_ofReal_norm_sub_sq_div_two :
     Continuous fun z : F × F => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2) :=
@@ -103,7 +107,7 @@ theorem continuous_ofReal_norm_sub_sq_div_two :
 
 omit [MeasurableSpace F] in
 /-- Squared distance is twice the half-squared-displacement cost. This identity accounts for
-the factor `1 / 2` in the quadratic Brenier cost when reading a plan as a `W₂` plan. -/
+the factor $`1 / 2` in the quadratic Brenier cost when reading a plan as a $`W_2` plan. -/
 theorem edist_rpow_two_eq_two_mul_ofReal_norm_sub_sq_div_two (z : F × F) :
     edist z.1 z.2 ^ (2 : ℝ) =
       (2 : ℝ≥0∞) * ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2) := by
@@ -146,7 +150,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurabl
   {μ ν : Measure E} {σ : Measure (E × E)}
 
 /-- Against a coupling of two measures with finite second moments, the correlation
-`⟪x, y⟫` is integrable. -/
+$`\langle x, y \rangle` is integrable. -/
 theorem IsCoupling.integrable_inner (hσ : IsCoupling σ μ ν) (hμ : MemLp id 2 μ)
     (hν : MemLp id 2 ν) : Integrable (fun z : E × E => ⟪z.1, z.2⟫) σ := by
   have hμ2 : Integrable (fun x : E => ‖x‖ ^ 2) μ :=
@@ -160,10 +164,11 @@ theorem IsCoupling.integrable_inner (hσ : IsCoupling σ μ ν) (hμ : MemLp id 
   simp only [Pi.add_apply, Real.norm_eq_abs]
   nlinarith [abs_real_inner_le_norm z.1 z.2, sq_nonneg (‖z.1‖ - ‖z.2‖)]
 
-/-- **The quadratic cost of a plan is a second-moment term minus the correlation.** For a
-coupling `σ` of two measures with finite second moments,
-`∫ ‖x - y‖ ^ 2 / 2 dσ = (∫ ‖x‖ ^ 2 dμ + ∫ ‖y‖ ^ 2 dν) / 2 - ∫ ⟪x, y⟫ dσ`, so minimising the
-quadratic cost over the couplings of `μ` and `ν` is maximising the correlation. -/
+/-- *The quadratic cost of a plan is a second-moment term minus the correlation.* For a coupling
+{lean}`σ` of two measures with finite second moments,
+$`\int \|x - y\|^2 / 2 \, d\sigma = \left(\int \|x\|^2 \, d\mu + \int \|y\|^2 \, d\nu\right) / 2 - \int \langle x, y \rangle \, d\sigma`,
+so minimising the quadratic cost over the couplings of {lean}`μ` and {lean}`ν` is maximising the
+correlation. -/
 theorem IsCoupling.lintegral_norm_sub_sq_div_two (hσ : IsCoupling σ μ ν) (hμ : MemLp id 2 μ)
     (hν : MemLp id 2 ν) :
     ∫⁻ z, ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2) ∂σ =
@@ -188,8 +193,10 @@ theorem IsCoupling.lintegral_norm_sub_sq_div_two (hσ : IsCoupling σ μ ν) (h�
     integral_sub h₁₂ h₃, integral_div, integral_add h₁ h₂,
     hσ.integral_comp_fst hμ2.aestronglyMeasurable, hσ.integral_comp_snd hν2.aestronglyMeasurable]
 
-/-- **The correlation of a plan is bounded by the second moments.** For a coupling `σ` of two
-measures with finite second moments, `∫ ⟪x, y⟫ dσ ≤ (∫ ‖x‖ ^ 2 dμ + ∫ ‖y‖ ^ 2 dν) / 2`. -/
+/-- *The correlation of a plan is bounded by the second moments.* For a coupling {lean}`σ` of two
+measures with finite second moments,
+$`\int \langle x, y \rangle \, d\sigma \le \left(\int \|x\|^2 \, d\mu + \int \|y\|^2 \, d\nu\right) / 2`.
+-/
 theorem IsCoupling.integral_inner_le (hσ : IsCoupling σ μ ν) (hμ : MemLp id 2 μ)
     (hν : MemLp id 2 ν) :
     ∫ z, ⟪z.1, z.2⟫ ∂σ ≤ (∫ x, ‖x‖ ^ 2 ∂μ + ∫ y, ‖y‖ ^ 2 ∂ν) / 2 := by
@@ -205,9 +212,10 @@ theorem IsCoupling.integral_inner_le (hσ : IsCoupling σ μ ν) (hμ : MemLp id
     (((hσ.integrable_comp_fst hμ2).add (hσ.integrable_comp_snd hν2)).div_const 2) fun z => ?_
   nlinarith [real_inner_le_norm z.1 z.2, sq_nonneg (‖z.1‖ - ‖z.2‖)]
 
-/-- **The quadratic cost of a pair of random variables.** If `s` and `U` have laws `μ` and `ν`
-with finite second moments, then
-`∫ ‖s - U‖ ^ 2 / 2 dm = (∫ ‖x‖ ^ 2 dμ + ∫ ‖y‖ ^ 2 dν) / 2 - ∫ ⟪s, U⟫ dm`. -/
+/-- *The quadratic cost of a pair of random variables.* If {lean}`s` and {lean}`U` have laws
+{lean}`μ` and {lean}`ν` with finite second moments, then
+$`\int \|s - U\|^2 / 2 \, dm = \left(\int \|x\|^2 \, d\mu + \int \|y\|^2 \, d\nu\right) / 2 - \int \langle s, U \rangle \, dm`.
+-/
 theorem _root_.ProbabilityTheory.HasLaw.lintegral_norm_sub_sq_div_two {α : Type*}
     [MeasurableSpace α] {m : Measure α} {s U : α → E} (hs : HasLaw s μ m) (hU : HasLaw U ν m)
     (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) :

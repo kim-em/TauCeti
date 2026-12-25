@@ -10,40 +10,43 @@ import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.OptimalTransport.Existence.Finite
 import TauCeti.MeasureTheory.OptimalTransport.Stability
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of couplings with cyclically monotone support
 
 For a continuous cost of finite optimal value,
-`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support` shows that the topological support of
-every optimal coupling is `c`-cyclically monotone. When the optimal value is `∞`, every coupling is
-trivially Kantorovich-optimal, so Kantorovich optimality alone no longer selects plans with
-cyclically monotone support.
+{name}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support` shows that the topological support of
+every optimal coupling is $`c`-cyclically monotone. When the optimal value is $`\infty`, every
+coupling is trivially Kantorovich-optimal, so Kantorovich optimality alone no longer selects plans
+with cyclically monotone support.
 
-Following Gangbo and McCann (Theorem 2.3), this file constructs couplings with `c`-cyclically
+Following Gangbo and McCann (Theorem 2.3), this file constructs couplings with $`c`-cyclically
 monotone support between finite measures of equal mass for an arbitrary continuous real cost
-`c : X × Y → ℝ` on Polish spaces, with no lower bound or finite-moment assumption on `c`: after
-normalizing nonzero marginals to probability measures, the cost is clamped to `[-k, k]`, shifted by
-`+ k` to become nonnegative and bounded (hence of finite optimal cost), and a weak cluster point of
-the resulting optimal plans inherits `c`-cyclical monotonicity of its support by
-`TauCeti.isCyclicallyMonotone_support_of_tendsto`. When `c` is nonnegative, combining the finite
-and infinite total-cost regimes yields an optimal coupling whose support is `c`-cyclically
-monotone regardless of whether `transportCost` is finite.
+$`c : X \times Y \to \mathbb{R}` on Polish spaces, with no lower bound or finite-moment assumption
+on $`c`: after normalizing nonzero marginals to probability measures, the cost is clamped to
+$`[-k, k]`, shifted by $`+ k` to become nonnegative and bounded (hence of finite optimal cost), and
+a weak cluster point of the resulting optimal plans inherits $`c`-cyclical monotonicity of its
+support by {name}`TauCeti.isCyclicallyMonotone_support_of_tendsto`. When $`c` is nonnegative,
+combining the finite and infinite total-cost regimes yields an optimal coupling whose support is
+$`c`-cyclically monotone regardless of whether {name}`TauCeti.transportCost` is finite.
 
 ## Main statements
 
-* `TauCeti.exists_isCoupling_isCyclicallyMonotone_support` — for any continuous real cost on Polish
-  spaces, any two finite measures of equal mass admit a coupling with `c`-cyclically monotone
-  support;
-* `TauCeti.exists_isOptimalCoupling_isCyclicallyMonotone_support` — when `0 ≤ c`, finite measures
-  of equal mass admit an optimal coupling for `ENNReal.ofReal ∘ c` whose support is `c`-cyclically
-  monotone, even when the optimal transport cost is `∞`.
+* {forward}`TauCeti.exists_isCoupling_isCyclicallyMonotone_support` — for any continuous real cost
+  on Polish spaces, any two finite measures of equal mass admit a coupling with $`c`-cyclically
+  monotone support;
+* {forward}`TauCeti.exists_isOptimalCoupling_isCyclicallyMonotone_support` — when $`0 \le c`, finite
+  measures of equal mass admit an optimal coupling for {forward_lean}`ENNReal.ofReal ∘ c` whose
+  support is $`c`-cyclically monotone, even when the optimal transport cost is $`\infty`.
 
 ## References
 
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177 (1996),
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177 (1996),
   113--161, Theorem 2.3.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 5.20.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 5.20.
 -/
 
 public section
@@ -99,11 +102,11 @@ private theorem exists_isCoupling_isCyclicallyMonotone_support_prob (μ : Measur
 
 variable {μ : Measure X} {ν : Measure Y} [IsFiniteMeasure μ]
 
-/-- **Existence of a coupling with cyclically monotone support** (Gangbo–McCann, Theorem 2.3).
-On Polish Borel spaces, for any continuous cost `c : X × Y → ℝ` and any two finite measures `μ`
-and `ν` of equal mass, there exists a coupling `π` of `μ` and `ν` whose topological support is
-`c`-cyclically monotone. Neither nonnegativity of `c` nor finiteness of any cost integral is
-required. -/
+/-- *Existence of a coupling with cyclically monotone support* (Gangbo–McCann, Theorem 2.3). On
+Polish Borel spaces, for any continuous cost $`c : X \times Y \to \mathbb{R}` and any two finite
+measures {lean}`μ` and {lean}`ν` of equal mass, there exists a coupling $`\pi` of {lean}`μ` and
+{lean}`ν` whose topological support is {lean}`c`-cyclically monotone. Neither nonnegativity of
+{lean}`c` nor finiteness of any cost integral is required. -/
 theorem exists_isCoupling_isCyclicallyMonotone_support (hmass : μ univ = ν univ)
     {c : X × Y → ℝ} (hc : Continuous c) :
     ∃ π, IsCoupling π μ ν ∧ IsCyclicallyMonotone c π.support := by
@@ -122,11 +125,12 @@ theorem exists_isCoupling_isCyclicallyMonotone_support (hmass : μ univ = ν uni
   simpa only [← hmass, smul_smul, ENNReal.mul_inv_cancel hμ0 (measure_ne_top μ univ),
     one_smul] using hπ.smul (μ univ)
 
-/-- **Existence of an optimal coupling with cyclically monotone support.** On Polish Borel spaces,
-for any continuous nonnegative cost `c : X × Y → ℝ` and any two finite measures `μ` and `ν` of
-equal mass, there exists an optimal coupling `π` for `ENNReal.ofReal ∘ c` whose topological support
-is `c`-cyclically monotone. Unlike `TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`, this
-requires no finiteness assumption on `transportCost`. -/
+/-- *Existence of an optimal coupling with cyclically monotone support.* On Polish Borel spaces, for
+any continuous nonnegative cost $`c : X \times Y \to \mathbb{R}` and any two finite measures
+{lean}`μ` and {lean}`ν` of equal mass, there exists an optimal coupling $`\pi` for
+{lean}`ENNReal.ofReal ∘ c` whose topological support is {lean}`c`-cyclically monotone. Unlike
+{name}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`, this requires no finiteness
+assumption on {name}`transportCost`. -/
 theorem exists_isOptimalCoupling_isCyclicallyMonotone_support (hmass : μ univ = ν univ)
     {c : X × Y → ℝ} (hc : Continuous c) (hc0 : ∀ z, 0 ≤ c z) :
     ∃ π, IsOptimalCoupling (fun z ↦ ENNReal.ofReal (c z)) π μ ν ∧

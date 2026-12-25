@@ -66,9 +66,13 @@ no Gamma function and no closed form for the radius of the ball of volume one is
 * J. D. Vaaler, _A geometric inequality with applications to linear forms_, Pacific J. Math. 83
   (1979), 543–553.
 
-The ray-by-ray argument and the normalization of the Gauss density are adapted from the
-Apache-2.0 formalization of Vaaler's theorem in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (files
-[ArithmeticHeights/GaussMeasure.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/GaussMeasure.lean) and [ArithmeticHeights/SliceBound.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/SliceBound.lean)), by Ralf Stephan.
+The ray-by-ray argument and the normalization of the Gauss density are adapted from the Apache-2.0
+formalization of Vaaler's theorem in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (files
+[ArithmeticHeights/GaussMeasure.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/GaussMeasure.lean)
+and
+[ArithmeticHeights/SliceBound.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/SliceBound.lean)),
+by Ralf Stephan.
 -/
 
 public section
@@ -146,8 +150,8 @@ $`\operatorname{closedBall}(0, \rho)`. Then for every measurable set {lean}`A` t
 about the origin, the mass of $`\varphi \|x\|` on {lean}`A` is at most
 $`\mu(A \cap \operatorname{closedBall}(0, \rho))`.
 
-With $`\varphi(r) = \exp(-\pi r^2)` and {lean}`μ` the volume of an inner product space this is the case of a
-single block in Bombieri–Gubler's Lemma C.3.7; see
+With $`\varphi(r) = \exp(-\pi r^2)` and {lean}`μ` the volume of an inner product space this is the
+case of a single block in Bombieri–Gubler's Lemma C.3.7; see
 {forward}`TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`. -/
 theorem setLIntegral_comp_norm_le_measure_inter_closedBall {φ : ℝ → ℝ≥0∞} (hφm : Measurable φ)
     (hφ : ∀ r ∈ Ioi (0 : ℝ), φ r ≤ 1) {ρ : ℝ}
@@ -239,8 +243,8 @@ theorem setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall {�
 end Gauss
 
 /-- *The Gauss measure on a finite product is a probability measure.* For a finite family of
-finite-dimensional real inner product spaces $`\alpha i`, the density $`\exp(-\pi \sum_i \|x(i)\|^2)` has
-total mass one for the product of the Lebesgue measures. -/
+finite-dimensional real inner product spaces $`\alpha i`, the density
+$`\exp(-\pi \sum_i \|x(i)\|^2)` has total mass one for the product of the Lebesgue measures. -/
 theorem lintegral_ofReal_exp_neg_pi_mul_sum_sq_norm {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, NormedAddCommGroup (α i)] [∀ i, InnerProductSpace ℝ (α i)]
     [∀ i, FiniteDimensional ℝ (α i)] [∀ i, MeasurableSpace (α i)] [∀ i, BorelSpace (α i)] :

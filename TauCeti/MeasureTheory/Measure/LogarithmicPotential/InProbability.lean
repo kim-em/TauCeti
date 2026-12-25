@@ -13,6 +13,8 @@ import Mathlib.Probability.Kernel.MeasurableIntegral
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # Random logarithmic potentials
 
@@ -23,7 +25,7 @@ statement gives almost-sure weak convergence of the random probability measures.
 The passage from observation-point convergence in probability to the deterministic continuity
 theorem uses convergence in measure on a product and subsequence extraction. A finite measure
 equivalent to Lebesgue measure provides a common subsequence for the entire plane.
-These are the probabilistic forms of T. Tao, *Topics in Random Matrix Theory*, Theorem 2.8.3.
+These are the probabilistic forms of T. Tao, _Topics in Random Matrix Theory_, Theorem 2.8.3.
 
 The same passage gives the probabilistic forms of the replacement principle, which compares two
 sequences of random probability measures through the differences of their potentials. Almost
@@ -119,11 +121,11 @@ private theorem exists_subseq_ae_ae_tendsto_logarithmicPotential_sub [IsFiniteMe
   filter_upwards [Measure.ae_ae_of_ae_prod hswap] with ω hω
   exact (absolutelyContinuous_toFinite (volume : Measure ℂ)).ae_le hω
 
-/-- **Replacement principle, almost-sure form.** If, at almost every point, the logarithmic
-potentials of the random probability measures `X n` and `Y n` almost surely become asymptotically
-equal, then almost surely `X n - Y n` tends to zero vaguely: the integrals of every continuous
-compactly supported function against `X n` and `Y n` become asymptotically equal. The logarithmic
-moments may be random and need only be finite almost surely. -/
+/-- *Replacement principle, almost-sure form.* If, at almost every point, the logarithmic potentials
+of the random probability measures $`X(n)` and $`Y(n)` almost surely become asymptotically equal,
+then almost surely $`X(n) - Y(n)` tends to zero vaguely: the integrals of every continuous compactly
+supported function against $`X(n)` and $`Y(n)` become asymptotically equal. The logarithmic moments
+may be random and need only be finite almost surely. -/
 theorem ae_tendsto_integral_sub_integral_of_ae_ae_tendsto_logarithmicPotential_sub [SFinite P]
     (hX : ∀ n, AEMeasurable (X n) P) (hY : ∀ n, AEMeasurable (Y n) P)
     (hmX : ∀ᵐ ω ∂P, ∀ n, Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) (X n ω : Measure ℂ))
@@ -137,10 +139,10 @@ theorem ae_tendsto_integral_sub_integral_of_ae_ae_tendsto_logarithmicPotential_s
     hc
   exact tendsto_integral_sub_integral_of_ae_tendsto_logarithmicPotential_sub hx hy hω hf hc
 
-/-- **Replacement principle with a limit, almost-sure form.** If almost surely `Y n` converges
-weakly to a probability measure `μ`, and at almost every point the logarithmic potentials of `X n`
-and `Y n` almost surely become asymptotically equal, then almost surely `X n` converges weakly to
-`μ`. -/
+/-- *Replacement principle with a limit, almost-sure form.* If almost surely $`Y(n)` converges
+weakly to a probability measure {lean}`μ`, and at almost every point the logarithmic potentials of
+$`X(n)` and $`Y(n)` almost surely become asymptotically equal, then almost surely $`X(n)` converges
+weakly to {lean}`μ`. -/
 theorem ae_tendsto_of_ae_tendsto_of_ae_ae_tendsto_logarithmicPotential_sub [SFinite P]
     (hX : ∀ n, AEMeasurable (X n) P) (hY : ∀ n, AEMeasurable (Y n) P)
     (hmX : ∀ᵐ ω ∂P, ∀ n, Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) (X n ω : Measure ℂ))
@@ -153,10 +155,10 @@ theorem ae_tendsto_of_ae_tendsto_of_ae_ae_tendsto_logarithmicPotential_sub [SFin
     hl
   exact tendsto_of_tendsto_of_ae_tendsto_logarithmicPotential_sub hx hy hl hω
 
-/-- **Replacement principle, in-probability form.** If, at almost every point, the difference of
-the logarithmic potentials of the random probability measures `X n` and `Y n` converges to zero in
-probability, then for every continuous compactly supported `f` the difference of the integrals of
-`f` against `X n` and `Y n` converges to zero in probability. -/
+/-- *Replacement principle, in-probability form.* If, at almost every point, the difference of the
+logarithmic potentials of the random probability measures $`X(n)` and $`Y(n)` converges to zero in
+probability, then for every continuous compactly supported {lean}`f` the difference of the integrals
+of {lean}`f` against $`X(n)` and $`Y(n)` converges to zero in probability. -/
 theorem tendstoInMeasure_integral_sub_integral_of_ae_tendstoInMeasure_logarithmicPotential_sub
     [IsFiniteMeasure P] (hX : ∀ n, AEMeasurable (X n) P) (hY : ∀ n, AEMeasurable (Y n) P)
     (hmX : ∀ᵐ ω ∂P, ∀ n, Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) (X n ω : Measure ℂ))

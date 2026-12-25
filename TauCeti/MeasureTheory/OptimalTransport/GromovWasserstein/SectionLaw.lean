@@ -10,74 +10,79 @@ public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Eccentric
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Section laws of measured kernels and the section-law lower bound
 
-The outgoing section law of a measured kernel `(X, μ, ω)` at a point `x` is the law
-`(x' ↦ ω (x, x'))_# μ` of the section of `ω` at `x`, a measure on the target `Z`. Comparing two
-measured kernels `(X, μ, ωX)` and `(Y, ν, ωY)` point by point through their section laws gives the
-**section-law distance**
+The outgoing section law of a measured kernel $`(X, \mu, \omega)` at a point $`x` is the law
+$`(x' \mapsto \omega(x, x'))_\# \mu` of the section of $`\omega` at $`x`, a measure on the target
+$`Z`. Comparing two measured kernels $`(X, \mu, \omega_X)` and $`(Y, \nu, \omega_Y)` point by point
+through their section laws gives the *section-law distance*
 
-`C (x, y) = W_p ((ωX (x, ·))_# μ, (ωY (y, ·))_# ν)`,
+$`C(x, y) = W_p((\omega_X(x, \cdot))_\# \mu, (\omega_Y(y, \cdot))_\# \nu)`,
 
-a cost on `X × Y`. Its smallest `Lᵖ` norm over the couplings of `μ` and `ν` is a lower bound for
-the Gromov–Wasserstein distance, and it sits above the eccentricity bound:
+a cost on $`X \times Y`. Its smallest $`L^p` norm over the couplings of $`\mu` and $`\nu` is a lower
+bound for the Gromov–Wasserstein distance, and it sits above the eccentricity bound:
 
-`W_p ((ecc_X)_# μ, (ecc_Y)_# ν) ≤ inf_π ‖C‖_{Lᵖ(π)} ≤ GW_p (X, Y)`,
+$`W_p((\operatorname{ecc}_X)_\# \mu, (\operatorname{ecc}_Y)_\# \nu) \le \inf_\pi \|C\|_{L^p(\pi)} \le \operatorname{GW}_p(X, Y)`,
 
-in the convention without a factor `1 / 2`. The right inequality holds because a coupling `π`,
-pushed forward along the two sections at `(x, y)`, couples the two section laws, with transport
-cost the `Lᵖ(π)` norm of the kernel discrepancy at `(x, y)`; integrating over `π` gives the
-distortion of `π`. The left inequality holds because eccentricity is the Wasserstein distance from
-a section law to a Dirac law, and distances to a common Dirac law differ by at most the distance
-between the two laws.
+in the convention without a factor $`1 / 2`. The right inequality holds because a coupling $`\pi`,
+pushed forward along the two sections at $`(x, y)`, couples the two section laws, with transport
+cost the $`L^p(\pi)` norm of the kernel discrepancy at $`(x, y)`; integrating over $`\pi` gives the
+distortion of $`\pi`. The left inequality holds because eccentricity is the Wasserstein distance
+from a section law to a Dirac law, and distances to a common Dirac law differ by at most the
+distance between the two laws.
 
-Under Mathlib's `eLpNorm` convention a function that is not almost everywhere strongly measurable
-has infinite `Lᵖ` norm, so the right inequality needs the section-law distance to be measurable.
-The general form takes that measurability as a hypothesis. It is discharged for a finite exponent
-`1 ≤ p < ∞` on a Polish target, for kernels of finite `p`-size: their section laws have finite
-`p`-moment almost everywhere and agree almost everywhere with the section-law map into the
-Wasserstein space `P_p(Z)`, which is a Borel space, so the section-law distance is almost
-everywhere the Wasserstein distance between two almost everywhere measurable maps. The left
-inequality needs no measurability of the section-law distance.
+Under Mathlib's {name}`MeasureTheory.eLpNorm` convention a function that is not almost everywhere
+strongly measurable has infinite $`L^p` norm, so the right inequality needs the section-law distance
+to be measurable. The general form takes that measurability as a hypothesis. It is discharged for a
+finite exponent $`1 \le p < \infty` on a Polish target, for kernels of finite $`p`-size: their
+section laws have finite $`p`-moment almost everywhere and agree almost everywhere with the
+section-law map into the Wasserstein space $`P_p(Z)`, which is a Borel space, so the section-law
+distance is almost everywhere the Wasserstein distance between two almost everywhere measurable
+maps. The left inequality needs no measurability of the section-law distance.
 
 ## Main definitions
 
-* `TauCeti.kernelSectionLaw μ ω x` — the outgoing section law of `ω` at `x`.
-* `TauCeti.kernelSectionLawEDist p μ ωX ν ωY` — the section-law distance on `X × Y`.
-* `TauCeti.kernelSectionLawWassersteinSpace p μ ω z₀` — the section-law map into `P_p(Z)`, the
-  section law where it has finite `p`-moment and the Dirac law at `z₀` elsewhere.
+* {forward}`TauCeti.kernelSectionLaw` μ ω x — the outgoing section law of $`\omega` at $`x`.
+* {forward}`TauCeti.kernelSectionLawEDist` p μ ωX ν ωY — the section-law distance on $`X \times Y`.
+* {forward}`TauCeti.kernelSectionLawWassersteinSpace` p μ ω z₀ — the section-law map into $`P_p(Z)`,
+  the section law where it has finite $`p`-moment and the Dirac law at $`z_0` elsewhere.
 
 ## Main statements
 
-* `TauCeti.measurable_kernelSectionLaw` and `TauCeti.kernelSectionLaw_congr_ae` — section laws
-  depend measurably on the point and only on the kernel up to almost-everywhere equality;
-* `TauCeti.coe_kernelSectionLawWassersteinSpace_ae_eq` and
-  `TauCeti.aemeasurable_kernelSectionLawWassersteinSpace` — for a kernel of finite `p`-size, the
-  section-law map agrees almost everywhere with the section laws and is almost everywhere
-  measurable;
-* `TauCeti.kernelSectionLawWassersteinSpace_ae_eq_of_memLp` — for a kernel of finite `p`-size,
-  the section-law map does not depend on its Dirac default up to almost-everywhere equality;
-* `TauCeti.eLpNorm_kernelSectionLawEDist_le_gromovWassersteinDistortion` — the `Lᵖ(π)` norm of the
-  section-law distance is at most the distortion of the coupling `π`;
-* `TauCeti.iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist` — the section-law lower
-  bound for the Gromov–Wasserstein distance, with its general form
-  `TauCeti.iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist_of_aestronglyMeasurable`
+* {forward}`TauCeti.measurable_kernelSectionLaw` and {forward}`TauCeti.kernelSectionLaw_congr_ae` —
+  section laws depend measurably on the point and only on the kernel up to almost-everywhere
+  equality;
+* {forward}`TauCeti.coe_kernelSectionLawWassersteinSpace_ae_eq` and
+  {forward}`TauCeti.aemeasurable_kernelSectionLawWassersteinSpace` — for a kernel of finite
+  $`p`-size, the section-law map agrees almost everywhere with the section laws and is almost
+  everywhere measurable;
+* {forward}`TauCeti.kernelSectionLawWassersteinSpace_ae_eq_of_memLp` — for a kernel of finite
+  $`p`-size, the section-law map does not depend on its Dirac default up to almost-everywhere
+  equality;
+* {forward}`TauCeti.eLpNorm_kernelSectionLawEDist_le_gromovWassersteinDistortion` — the $`L^p(\pi)`
+  norm of the section-law distance is at most the distortion of the coupling $`\pi`;
+* {forward}`TauCeti.iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist` — the section-law
+  lower bound for the Gromov–Wasserstein distance, with its general form
+  {forward}`TauCeti.iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist_of_aestronglyMeasurable`
   and the incoming version
-  `TauCeti.iInf_eLpNorm_kernelSectionLawEDist_comp_swap_le_gromovWassersteinEDist`;
-* `TauCeti.wassersteinEDist_map_kernelEccentricity_le_iInf_eLpNorm_kernelSectionLawEDist` — the
-  section-law bound dominates the eccentricity bound.
+  {forward}`TauCeti.iInf_eLpNorm_kernelSectionLawEDist_comp_swap_le_gromovWassersteinEDist`;
+* {forward}`TauCeti.wassersteinEDist_map_kernelEccentricity_le_iInf_eLpNorm_kernelSectionLawEDist` —
+  the section-law bound dominates the eccentricity bound.
 
 ## References
 
-* F. Mémoli, *Gromov–Wasserstein distances and the metric approach to object matching*, Found.
+* F. Mémoli, _Gromov–Wasserstein distances and the metric approach to object matching_, Found.
   Comput. Math. 11 (2011), where the third lower bound compares the local distance distributions
   of two metric-measure spaces.
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov-Wasserstein Distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov-Wasserstein Distance_,
   J. Mach. Learn. Res. 26 (2025), Theorem 50, the hierarchy of lower bounds for kernels with
-  values in a metric space. Our Gromov–Wasserstein distance omits their factor `1 / 2`, so the
-  bounds hold with constant `1`.
+  values in a metric space. Our Gromov–Wasserstein distance omits their factor $`1 / 2`, so the
+  bounds hold with constant $`1`.
 -/
 
 public section
@@ -95,9 +100,9 @@ variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpac
 
 section SectionLaw
 
-/-- The **outgoing section law** of the measured kernel `(X, μ, ω)` at `x`: the law
-`(x' ↦ ω (x, x'))_# μ` of the section of `ω` at `x`. The incoming section law is the outgoing
-section law of `ω ∘ Prod.swap`. -/
+/-- The *outgoing section law* of the measured kernel $`(X, \mu, \omega)` at {lean}`x`: the law
+$`(x' \mapsto \omega(x, x'))_\# \mu` of the section of {lean}`ω` at {lean}`x`. The incoming section
+law is the outgoing section law of {lean}`ω ∘ Prod.swap`. -/
 def kernelSectionLaw (μ : Measure X) (ω : X × X → Z) (x : X) : Measure Z :=
   μ.map fun x' ↦ ω (x, x')
 
@@ -136,8 +141,8 @@ section EDist
 
 variable [EDist Z]
 
-/-- The **section-law distance** of two measured kernels at `(x, y)`: the `p`-Wasserstein distance
-between the outgoing section law of `ωX` at `x` and that of `ωY` at `y`. -/
+/-- The *section-law distance* of two measured kernels at $`(x, y)`: the {lean}`p`-Wasserstein
+distance between the outgoing section law of {lean}`ωX` at $`x` and that of {lean}`ωY` at $`y`. -/
 def kernelSectionLawEDist (p : ℝ≥0∞) (μ : Measure X) (ωX : X × X → Z) (ν : Measure Y)
     (ωY : Y × Y → Z) (q : X × Y) : ℝ≥0∞ :=
   wassersteinEDist p (kernelSectionLaw μ ωX q.1) (kernelSectionLaw ν ωY q.2)
@@ -167,9 +172,9 @@ section PseudoEMetricSpace
 
 variable [PseudoEMetricSpace Z]
 
-/-- **The pointwise section-law bound.** At almost every pair `q` of a coupling `π`, the
-section-law distance is at most the `Lᵖ(π)` norm of the kernel discrepancy at `q`: pushing `π`
-forward along the two sections at `q` couples the two section laws. -/
+/-- *The pointwise section-law bound.* At almost every pair $`q` of a coupling {lean}`π`, the
+section-law distance is at most the $`L^p(\pi)` norm of the kernel discrepancy at $`q`: pushing
+{lean}`π` forward along the two sections at $`q` couples the two section laws. -/
 theorem ae_kernelSectionLawEDist_le [SFinite μ] [SFinite ν] (hπ : IsCoupling π μ ν)
     (hd : Measurable fun z : Z × Z ↦ edist z.1 z.2) (hωX : AEMeasurable ωX (μ.prod μ))
     (hωY : AEMeasurable ωY (ν.prod ν)) :
@@ -182,8 +187,8 @@ theorem ae_kernelSectionLawEDist_le [SFinite μ] [SFinite ν] (hπ : IsCoupling 
   rw [kernelSectionLawEDist_def, kernelSectionLaw_def, kernelSectionLaw_def]
   exact wassersteinEDist_map_le_eLpNorm_of_measurable_edist hπ hd hX hY
 
-/-- The `Lᵖ(π)` norm of an almost everywhere strongly measurable section-law distance is at most
-the distortion of the coupling `π`. -/
+/-- The $`L^p(\pi)` norm of an almost everywhere strongly measurable section-law distance is at most
+the distortion of the coupling {lean}`π`. -/
 theorem eLpNorm_kernelSectionLawEDist_le_gromovWassersteinDistortion [SFinite μ] [SFinite ν]
     [SFinite π] (hπ : IsCoupling π μ ν) (hd : Measurable fun z : Z × Z ↦ edist z.1 z.2)
     (hωX : AEMeasurable ωX (μ.prod μ)) (hωY : AEMeasurable ωY (ν.prod ν))
@@ -202,11 +207,11 @@ theorem eLpNorm_kernelSectionLawEDist_le_gromovWassersteinDistortion [SFinite μ
   filter_upwards [ae_kernelSectionLawEDist_le hπ hd hωX hωY] with q hq
   simpa only [eNorm_eq_self] using hq
 
-/-- **The section-law lower bound, general form.** If the section-law distance is almost
-everywhere strongly measurable for every coupling of `μ` and `ν`, its smallest `Lᵖ` norm over
+/-- *The section-law lower bound, general form.* If the section-law distance is almost everywhere
+strongly measurable for every coupling of {lean}`μ` and {lean}`ν`, its smallest $`L^p` norm over
 those couplings is at most the Gromov–Wasserstein distance. See
-`TauCeti.iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist` for a regime in which the
-measurability hypothesis holds. -/
+{forward}`TauCeti.iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist` for a regime in
+which the measurability hypothesis holds. -/
 theorem iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist_of_aestronglyMeasurable
     [SigmaFinite μ] (hd : Measurable fun z : Z × Z ↦ edist z.1 z.2)
     (hωX : AEMeasurable ωX (μ.prod μ)) (hωY : AEMeasurable ωY (ν.prod ν))
@@ -240,8 +245,8 @@ theorem ae_edist_kernelEccentricity_le_kernelSectionLawEDist [BorelSpace Z]
     (wassersteinEDist_triangle_dirac hd hp _ _ z₀).trans_eq
       (by rw [wassersteinEDist_comm hd, add_comm])⟩
 
-/-- The Wasserstein distance between the eccentricity distributions is at most the `Lᵖ(π)` norm of
-the section-law distance, for every coupling `π` of the two probability measures. -/
+/-- The Wasserstein distance between the eccentricity distributions is at most the $`L^p(\pi)` norm
+of the section-law distance, for every coupling {lean}`π` of the two probability measures. -/
 theorem wassersteinEDist_map_kernelEccentricity_le_eLpNorm_kernelSectionLawEDist [BorelSpace Z]
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hπ : IsCoupling π μ ν) (hp : 1 ≤ p)
     (hd : Measurable fun z : Z × Z ↦ edist z.1 z.2) (hωX : AEStronglyMeasurable ωX (μ.prod μ))
@@ -257,9 +262,9 @@ theorem wassersteinEDist_map_kernelEccentricity_le_eLpNorm_kernelSectionLawEDist
     with q hq
   simpa only [eNorm_eq_self] using hq
 
-/-- **The section-law bound dominates the eccentricity bound.** For probability measures and
-`1 ≤ p`, the Wasserstein distance between the eccentricity distributions is at most the smallest
-`Lᵖ` norm of the section-law distance over the couplings. No measurability of the section-law
+/-- *The section-law bound dominates the eccentricity bound.* For probability measures and
+$`1 \le p`, the Wasserstein distance between the eccentricity distributions is at most the smallest
+$`L^p` norm of the section-law distance over the couplings. No measurability of the section-law
 distance is needed. -/
 theorem wassersteinEDist_map_kernelEccentricity_le_iInf_eLpNorm_kernelSectionLawEDist
     [BorelSpace Z] [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hp : 1 ≤ p)
@@ -279,10 +284,10 @@ section SectionLawMap
 variable [PseudoMetricSpace Z] [OpensMeasurableSpace Z]
 
 open scoped Classical in
-/-- The **section-law map** of a measured kernel into the Wasserstein space `P_p(Z)`: the outgoing
-section law of `ω` at `x` where it has finite `p`-moment, and the Dirac law at `z₀` elsewhere. For
-a kernel of finite `p`-size it agrees almost everywhere with the section laws, see
-`TauCeti.coe_kernelSectionLawWassersteinSpace_ae_eq`. -/
+/-- The *section-law map* of a measured kernel into the Wasserstein space $`P_p(Z)`: the outgoing
+section law of {lean}`ω` at {lean}`x` where it has finite {lean}`p`-moment, and the Dirac law at
+{lean}`z₀` elsewhere. For a kernel of finite {lean}`p`-size it agrees almost everywhere with the
+section laws, see {forward}`TauCeti.coe_kernelSectionLawWassersteinSpace_ae_eq`. -/
 def kernelSectionLawWassersteinSpace (p : ℝ≥0∞) (μ : Measure X) [IsProbabilityMeasure μ]
     (ω : X × X → Z) (z₀ : Z) (x : X) : WassersteinSpace p Z :=
   WassersteinSpace.mk
@@ -296,7 +301,7 @@ variable [IsProbabilityMeasure μ] {z₀ : Z}
 
 open scoped Classical in
 /-- The probability measure underlying the section-law map: the section law where it has finite
-`p`-moment, and the Dirac law at `z₀` elsewhere. -/
+{lean}`p`-moment, and the Dirac law at {lean}`z₀` elsewhere. -/
 theorem coe_kernelSectionLawWassersteinSpace (p : ℝ≥0∞) (μ : Measure X) [IsProbabilityMeasure μ]
     (ω : X × X → Z) (z₀ : Z) (x : X) :
     (kernelSectionLawWassersteinSpace p μ ω z₀ x : ProbabilityMeasure Z) =
@@ -304,7 +309,7 @@ theorem coe_kernelSectionLawWassersteinSpace (p : ℝ≥0∞) (μ : Measure X) [
       else ⟨Measure.dirac z₀, inferInstance⟩ :=
   WassersteinSpace.coe_mk _ _
 
-/-- Where the section law has finite `p`-moment, the section-law map is the section law. -/
+/-- Where the section law has finite {lean}`p`-moment, the section-law map is the section law. -/
 theorem coe_kernelSectionLawWassersteinSpace_of_hasFiniteMoment {x : X}
     (h : HasFiniteMoment p (kernelSectionLaw μ ω x)) :
     ((kernelSectionLawWassersteinSpace p μ ω z₀ x : ProbabilityMeasure Z) : Measure Z) =
@@ -322,8 +327,9 @@ theorem kernelSectionLawWassersteinSpace_congr_ae (h : ω =ᵐ[μ.prod μ] ω') 
   · simp only [coe_kernelSectionLawWassersteinSpace, h₁, hx ▸ h₁, ↓reduceIte]
     rfl
 
-/-- For a finite exponent `0 < p < ∞`, the section laws of an almost-everywhere measurable kernel
-of finite `p`-size on a probability measure have finite `p`-moment almost everywhere. -/
+/-- For a finite exponent $`0 < p < \infty`, the section laws of an almost-everywhere measurable
+kernel of finite {lean}`p`-size on a probability measure have finite {lean}`p`-moment almost
+everywhere. -/
 theorem ae_hasFiniteMoment_kernelSectionLaw (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hω : AEMeasurable ω (μ.prod μ)) (hm : MemLp (fun q ↦ edist (ω q) z₀) p (μ.prod μ)) :
     ∀ᵐ x ∂μ, HasFiniteMoment p (kernelSectionLaw μ ω x) := by
@@ -344,8 +350,8 @@ theorem ae_hasFiniteMoment_kernelSectionLaw (hp0 : p ≠ 0) (hp : p ≠ ∞)
     lintegral_map (measurable_edist_right.pow_const _) (hsec x)]
   simpa only [edist_comm z₀] using hx.ne
 
-/-- For a kernel of finite `p`-size, `0 < p < ∞`, the section-law map agrees almost everywhere with
-the section laws. -/
+/-- For a kernel of finite {lean}`p`-size, $`0 < p < \infty`, the section-law map agrees almost
+everywhere with the section laws. -/
 theorem coe_kernelSectionLawWassersteinSpace_ae_eq (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hω : AEMeasurable ω (μ.prod μ)) (hm : MemLp (fun q ↦ edist (ω q) z₀) p (μ.prod μ)) :
     (fun x ↦ ((kernelSectionLawWassersteinSpace p μ ω z₀ x : ProbabilityMeasure Z) : Measure Z))
@@ -353,9 +359,9 @@ theorem coe_kernelSectionLawWassersteinSpace_ae_eq (hp0 : p ≠ 0) (hp : p ≠ �
   filter_upwards [ae_hasFiniteMoment_kernelSectionLaw hp0 hp hω hm] with x hx
   exact coe_kernelSectionLawWassersteinSpace_of_hasFiniteMoment hx
 
-/-- For a kernel of finite `p`-size, `0 < p < ∞`, the section-law map does not depend on the
-default `z₀` up to almost-everywhere equality: changing the Dirac default changes it only on a
-null set. -/
+/-- For a kernel of finite {lean}`p`-size, $`0 < p < \infty`, the section-law map does not depend on
+the default {lean}`z₀` up to almost-everywhere equality: changing the Dirac default changes it only
+on a null set. -/
 theorem kernelSectionLawWassersteinSpace_ae_eq_of_memLp (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hω : AEMeasurable ω (μ.prod μ)) {z : Z} (hm : MemLp (fun q ↦ edist (ω q) z) p (μ.prod μ))
     (z₀ z₁ : Z) :
@@ -365,7 +371,8 @@ theorem kernelSectionLawWassersteinSpace_ae_eq_of_memLp (hp0 : p ≠ 0) (hp : p 
   simp only [coe_kernelSectionLawWassersteinSpace, hx, ↓reduceIte]
   rfl
 
-/-- For a finite exponent `0 < p < ∞`, the section-law map of a measurable kernel is measurable. -/
+/-- For a finite exponent $`0 < p < \infty`, the section-law map of a measurable kernel is
+measurable. -/
 theorem measurable_kernelSectionLawWassersteinSpace (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hω : Measurable ω) (z₀ : Z) :
     Measurable (kernelSectionLawWassersteinSpace p μ ω z₀) := by
@@ -387,7 +394,7 @@ theorem measurable_kernelSectionLawWassersteinSpace (hp0 : p ≠ 0) (hp : p ≠ 
   exact WassersteinSpace.measurable_mk
     (Measurable.ite hG (measurable_kernelSectionLaw hω).subtype_mk measurable_const) _
 
-/-- For a finite exponent `0 < p < ∞`, the section-law map of an almost-everywhere measurable
+/-- For a finite exponent $`0 < p < \infty`, the section-law map of an almost-everywhere measurable
 kernel is almost-everywhere measurable. -/
 theorem aemeasurable_kernelSectionLawWassersteinSpace (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hω : AEMeasurable ω (μ.prod μ)) (z₀ : Z) :
@@ -401,9 +408,9 @@ section Polish
 
 variable [PseudoMetricSpace Z] [BorelSpace Z] [PolishSpace Z]
 
-/-- **Measurability of the section-law distance.** For a finite exponent `1 ≤ p < ∞`, a Polish
-target and almost-everywhere measurable kernels of finite `p`-size on probability measures, the
-section-law distance is almost everywhere strongly measurable for every coupling. -/
+/-- *Measurability of the section-law distance.* For a finite exponent $`1 \le p < \infty`, a Polish
+target and almost-everywhere measurable kernels of finite {lean}`p`-size on probability measures,
+the section-law distance is almost everywhere strongly measurable for every coupling. -/
 theorem IsCoupling.aestronglyMeasurable_kernelSectionLawEDist [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hπ : IsCoupling π μ ν) (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     (hωX : AEMeasurable ωX (μ.prod μ)) (hωY : AEMeasurable ωY (ν.prod ν)) {z₀ : Z}
@@ -426,9 +433,9 @@ theorem IsCoupling.aestronglyMeasurable_kernelSectionLawEDist [IsProbabilityMeas
   rw [kernelSectionLawEDist_def, ← h₁, ← h₂]
   exact WassersteinSpace.edist_def _ _
 
-/-- **The section-law lower bound.** For a finite exponent `1 ≤ p < ∞`, a Polish target and
-almost-everywhere measurable kernels of finite `p`-size on probability measures, the smallest
-`Lᵖ` norm of the section-law distance over the couplings is at most the Gromov–Wasserstein
+/-- *The section-law lower bound.* For a finite exponent $`1 \le p < \infty`, a Polish target and
+almost-everywhere measurable kernels of finite {lean}`p`-size on probability measures, the smallest
+$`L^p` norm of the section-law distance over the couplings is at most the Gromov–Wasserstein
 distance. -/
 theorem iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hωX : AEMeasurable ωX (μ.prod μ))
@@ -442,7 +449,7 @@ theorem iInf_eLpNorm_kernelSectionLawEDist_le_gromovWassersteinEDist [IsProbabil
     measurable_edist hωX hωY fun _ hπ ↦
       hπ.aestronglyMeasurable_kernelSectionLawEDist hp1 hp hωX hωY hmX hmY
 
-/-- **The incoming section-law lower bound**: the section-law lower bound for the kernels with
+/-- *The incoming section-law lower bound*: the section-law lower bound for the kernels with
 their arguments exchanged, whose section laws are the incoming section laws. -/
 theorem iInf_eLpNorm_kernelSectionLawEDist_comp_swap_le_gromovWassersteinEDist
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hp1 : 1 ≤ p) (hp : p ≠ ∞)

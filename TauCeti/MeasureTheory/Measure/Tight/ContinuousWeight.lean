@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Tight
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tightness after weighting by a positive continuous function
@@ -21,9 +24,9 @@ infinite total mass.
 
 ## Main declarations
 
-* `TauCeti.exists_isTightMeasureSet_withDensity_of_iSup_measure_ne_top`: under these hypotheses,
-  a set of measures with uniformly bounded masses on every compact set becomes tight, with masses
-  at most `2`, after weighting by a strictly positive continuous function.
+* {forward}`TauCeti.exists_isTightMeasureSet_withDensity_of_iSup_measure_ne_top`: under these
+  hypotheses, a set of measures with uniformly bounded masses on every compact set becomes tight,
+  with masses at most $`2`, after weighting by a strictly positive continuous function.
 -/
 
 public section
@@ -35,9 +38,10 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] [TopologicalSpace α]
 
-/-- A term of the weight built in `exists_weight_of_iSup_measure_ne_top`: a cutoff `f ≤ 1`
-supported in `T`, scaled by `(1 / 4) ^ k / (M + 1)` where `M` bounds `ν T`, integrates over `S`
-to at most `(1 / 2) ^ N (1 / 2) ^ k` when `N ≤ k`, and to zero when `T` and `S` are disjoint. -/
+/-- A term of the weight built in {forward}`TauCeti.exists_weight_of_iSup_measure_ne_top`: a cutoff
+$`f \le 1` supported in {lean}`T`, scaled by $`(1 / 4)^k / (M + 1)` where {lean}`M` bounds
+{lean}`ν T`, integrates over {lean}`S` to at most $`(1 / 2)^N (1 / 2)^k` when $`N \le k`, and to
+zero when {lean}`T` and {lean}`S` are disjoint. -/
 private lemma ofReal_mul_setLIntegral_le {ν : Measure α} {T S : Set α} (hT : MeasurableSet T)
     {f : C(α, ℝ)} (hf : ∀ x, f x ≤ 1) (hfT : tsupport f ⊆ T) {M : ℝ}
     (hνT : ν T ≤ ENNReal.ofReal M) {k N : ℕ} (hkN : N ≤ k ∨ Disjoint T S) :
@@ -130,10 +134,10 @@ private lemma exists_weight_of_iSup_measure_ne_top [R1Space α] [OpensMeasurable
   exact (measure_mono ((hfV k).trans interior_subset)).trans
     (le_iSup₂ (f := fun ν (_ : ν ∈ S) ↦ ν (K (k + 1))) μ hμ)
 
-/-- **Tight weighting.** On a locally compact, σ-compact R₁ space (for instance a Hausdorff one)
-whose open sets are measurable, a set `S` of measures with uniformly bounded masses on every
-compact set becomes tight, with total masses at most `2`, after weighting by a suitable strictly
-positive continuous function `w`. -/
+/-- *Tight weighting.* On a locally compact, σ-compact R₁ space (for instance a Hausdorff one)
+whose open sets are measurable, a set {lean}`S` of measures with uniformly bounded masses on every
+compact set becomes tight, with total masses at most $`2`, after weighting by a suitable strictly
+positive continuous function $`w`. -/
 theorem exists_isTightMeasureSet_withDensity_of_iSup_measure_ne_top [R1Space α]
     [OpensMeasurableSpace α] [LocallyCompactSpace α] [SigmaCompactSpace α] {S : Set (Measure α)}
     (hS : ∀ K, IsCompact K → ⨆ μ ∈ S, μ K ≠ ∞) :

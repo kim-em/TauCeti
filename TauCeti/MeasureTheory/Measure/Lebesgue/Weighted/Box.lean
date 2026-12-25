@@ -9,32 +9,35 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure of a weighted box
 
-Let `b` be a basis of a finite-dimensional real normed space `E`, indexed by a finite type of
-cardinality `n`, and let `a i` be positive weights. The weighted box
-`{x | ∀ i, a i * |b.repr x i| ≤ 1}` is the set of vectors whose `i`-th coordinate in `b` has
-absolute value at most `1 / a i`. For an arbitrary additive Haar measure `μ` on `E` it has measure
-`2 ^ n / ∏ i, a i` times the measure of the fundamental parallelepiped of `b`
-(`Module.Basis.addHaar_weighted_box`).
+Let $`b` be a basis of a finite-dimensional real normed space $`E`, indexed by a finite type of
+cardinality $`n`, and let $`a_i` be positive weights. The weighted box
+$`\{x \mid \forall i,\ a_i \cdot |\operatorname{repr}_b(x)_i| \le 1\}` is the set of vectors whose
+$`i`-th coordinate in $`b` has absolute value at most $`1 / a_i`. For an arbitrary additive Haar
+measure $`\mu` on $`E` it has measure $`2^n / \prod_i a_i` times the measure of the fundamental
+parallelepiped of $`b` ({forward}`Module.Basis.addHaar_weighted_box`).
 
 This is the companion of the weighted cross-polytope volume
-`Module.Basis.addHaar_weighted_crosspolytope`. With the same basis and weights, the box and the
-cross-polytope have the weights as their successive minima with respect to the lattice spanned by
-`b`, and these two volumes show that they are the equality cases of the upper and the lower half
-of Minkowski's second theorem.
+{name (scope := "TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Crosspolytope")}`Module.Basis.addHaar_weighted_crosspolytope`.
+With the same basis and weights, the box and the cross-polytope have the weights as their successive
+minima with respect to the lattice spanned by $`b`, and these two volumes show that they are the
+equality cases of the upper and the lower half of Minkowski's second theorem.
 
-The proof transports `μ` to Lebesgue measure on `ι → ℝ` by
-`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`, where the box is the region
-cut out by the linear forms of the diagonal matrix of the weights, whose volume is
-`Matrix.volume_setOf_forall_abs_mulVec_le`.
+The proof transports $`\mu` to Lebesgue measure on $`\iota \to \mathbb{R}` by
+{name}`Module.Basis.addHaar_eq_measure_fundamentalDomain_mul_volume_image`, where the box is the
+region cut out by the linear forms of the diagonal matrix of the weights, whose volume is
+{name}`Matrix.volume_setOf_forall_abs_mulVec_le`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine approximation, Chapter 2: Geometry of numbers*, §2.3, Example 2,
-  printed pp.25–26: <https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf>.
+* J.-H. Evertse, _Diophantine approximation, Chapter 2: Geometry of numbers_, §2.3, Example 2,
+  printed pp.25–26: {url}`https://pub.math.leidenuniv.nl/~evertsejh/dio19-2.pdf`.
 -/
 
 public noncomputable section
@@ -44,11 +47,11 @@ open scoped Matrix
 
 namespace Module.Basis
 
-/-- The measure of a weighted box for an arbitrary additive Haar measure `μ`: if `b` is a basis of
-`E` and the weights `a i` are positive, then `{x | ∀ i, a i * |b.repr x i| ≤ 1}` has measure
-`2 ^ n / ∏ i, a i` times the measure of the fundamental parallelepiped of `b`, where `n` is the
-number of basis vectors. The index type may be empty, in which case the box is the whole
-zero-dimensional space and the factor is one. -/
+/-- The measure of a weighted box for an arbitrary additive Haar measure {lean}`μ`: if {lean}`b` is
+a basis of {lean}`E` and the weights $`a_i` are positive, then
+{lean}`{x | ∀ i, a i * |b.repr x i| ≤ 1}` has measure $`2^n / \prod_i a_i` times the measure of the
+fundamental parallelepiped of {lean}`b`, where $`n` is the number of basis vectors. The index type
+may be empty, in which case the box is the whole zero-dimensional space and the factor is one. -/
 theorem addHaar_weighted_box {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] (b : Basis ι ℝ E) (μ : Measure E) [μ.IsAddHaarMeasure]
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) :

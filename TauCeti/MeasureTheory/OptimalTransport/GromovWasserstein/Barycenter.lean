@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Entropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite scalar Gromov–Wasserstein barycenters
 
-Fix a finite barycenter carrier with law `μ`, finite input carriers with laws `ν j`, and
-probability weights `w`. The variables are a real-valued barycenter kernel `ω` and one coupling
-`F j ∈ RealPlans μ (ν j)` per input. The objective is the weighted sum of the unrooted finite
-GW objectives, with optional relative entropy penalties against `μ ⊗ ν j`. Thus at exponent
-two it regularizes squared distortion, not its square root, and uses no factor of one half.
+Fix a finite barycenter carrier with law $`\mu`, finite input carriers with laws $`\nu j`, and
+probability weights $`w`. The variables are a real-valued barycenter kernel $`\omega` and one
+coupling $`F j \in \operatorname{RealPlans}(\mu, \nu j)` per input. The objective is the weighted
+sum of the unrooted finite GW objectives, with optional relative entropy penalties against
+$`\mu \otimes \nu j`. Thus at exponent two it regularizes squared distortion, not its square root,
+and uses no factor of one half.
 
-`exists_isMinOn_finiteGromovWassersteinBarycenterObjective` proves global attainment, including
-zero temperature. No bound on the unknown kernel is assumed: clipping it to an interval
-containing all input kernel values cannot increase any distortion or change any entropy term.
-The clipped problem has compact feasible set. Every coupling with positive weight in a joint
-minimizer solves its corresponding entropic GW problem.
+{forward (full := TauCeti.exists_isMinOn_finiteGromovWassersteinBarycenterObjective)}`exists_isMinOn_finiteGromovWassersteinBarycenterObjective`
+proves global attainment, including zero temperature. No bound on the unknown kernel is assumed:
+clipping it to an interval containing all input kernel values cannot increase any distortion or
+change any entropy term. The clipped problem has compact feasible set. Every coupling with positive
+weight in a joint minimizer solves its corresponding entropic GW problem.
 
 These are barycenters of scalar measured kernels with a prescribed finite carrier and law.
 The kernel is not required to be a distance matrix, symmetric, or zero on the diagonal. The
@@ -31,7 +35,7 @@ of an alternating algorithm. The exponent is finite; there is no essential-supre
 
 * G. Peyré, M. Cuturi and J. Solomon, *Gromov-Wasserstein averaging of kernel and distance
   matrices*, ICML, PMLR 48 (2016), 2664–2672, for the fixed-law finite barycenter formulation.
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), for the measured-kernel convention.
 -/
 
@@ -46,10 +50,11 @@ namespace TauCeti
 
 variable {J ι : Type*} {κ : J → Type*} [Fintype J] [Fintype ι] [∀ j, Fintype (κ j)]
 
-/-- The joint finite scalar GW barycenter objective with fixed barycenter law `μ`.
-Each input contributes its `p`-th distortion power plus `ε` times its KL divergence against
-`μ ⊗ ν j`, weighted by `w j`. The variables are the kernel and the family of real plans.
-The usual regimes are `1 ≤ p < ∞` and `ε ≥ 0`; `ε = 0` is the unregularized problem. -/
+/-- The joint finite scalar GW barycenter objective with fixed barycenter law {lean}`μ`. Each input
+contributes its {lean}`p`-th distortion power plus {lean}`ε` times its KL divergence against
+$`\mu \otimes \nu j`, weighted by $`w j`. The variables are the kernel and the family of real plans.
+The usual regimes are $`1 \le p < \infty` and $`\varepsilon \ge 0`; $`\varepsilon = 0` is the
+unregularized problem. -/
 def finiteGromovWassersteinBarycenterObjective (p ε : ℝ) (w : PMF J) (μ : PMF ι)
     (ν : ∀ j, PMF (κ j)) (ωY : ∀ j, κ j × κ j → ℝ)
     (x : (ι × ι → ℝ) × (∀ j, ι × κ j → ℝ)) : ℝ :=
@@ -102,8 +107,8 @@ theorem finiteGromovWassersteinBarycenterObjective_projIcc_le {p a b : ℝ} (hp 
   exact add_le_add (gromovWassersteinObjective_projIcc_le hp hab ω (ωY j)
     (hωY j) (hF j).1) le_rfl
 
-/-- Global existence with a range guarantee: if all input kernels take values in `[a,b]`,
-a minimizing barycenter kernel can be chosen in `[a,b]`. Competitors are unrestricted.
+/-- Global existence with a range guarantee: if all input kernels take values in $`[a,b]`,
+a minimizing barycenter kernel can be chosen in $`[a,b]`. Competitors are unrestricted.
 The entropy coefficient can be any real number, since the coupling polytopes are compact. -/
 theorem exists_isMinOn_finiteGromovWassersteinBarycenterObjective_of_mem_Icc
     {p a b : ℝ} (hp : 0 ≤ p) (hab : a ≤ b) (ε : ℝ) (w : PMF J) (μ : PMF ι)
@@ -185,8 +190,8 @@ variable [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
 omit [Fintype ι] [∀ j, Fintype (κ j)] in
 /-- At zero temperature, minimizing the joint finite objective really gives a barycenter
-for the generic measured-kernel GW distance: the weighted sum of its `p`-th powers attains
-its minimum among all real kernels on the prescribed finite carrier with law `μ`.
+for the generic measured-kernel GW distance: the weighted sum of its {lean}`p`-th powers attains
+its minimum among all real kernels on the prescribed finite carrier with law {lean}`μ`.
 No symmetry or metric constraints on the kernels are imposed. -/
 theorem exists_isMinOn_sum_gromovWassersteinEDist_rpow [Finite ι] [∀ j, Finite (κ j)]
     {p : ℝ≥0∞} (hp0 : p ≠ 0)

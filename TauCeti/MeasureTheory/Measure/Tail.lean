@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary tail bounds
 
 ## Main results
 
-* `TauCeti.measureReal_le_abs_le_add`: the tail event of an absolute value is the union of the
-  upper and lower tails, so its measure is at most the sum of their measures.
+* {forward}`TauCeti.measureReal_le_abs_le_add`: the tail event of an absolute value is the union of
+  the upper and lower tails, so its measure is at most the sum of their measures.
 -/
 
 public section
@@ -24,8 +27,8 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- The measure of the event `ε ≤ |f|` is at most the sum of the measures of the upper tail
-`ε ≤ f` and the lower tail `ε ≤ -f`. -/
+/-- The measure of the event $`\varepsilon \le |f|` is at most the sum of the measures of the upper
+tail $`\varepsilon \le f` and the lower tail $`\varepsilon \le -f`. -/
 theorem measureReal_le_abs_le_add {f : Ω → ℝ} {ε : ℝ} :
     μ.real {ω | ε ≤ |f ω|} ≤
       μ.real {ω | ε ≤ f ω} + μ.real {ω | ε ≤ -f ω} := by

@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
+set_option doc.verso true
+
 /-!
 # The vague topology on locally finite measures
 
@@ -18,22 +20,22 @@ The vague topology is the coarsest topology making integration against every com
 supported continuous real function continuous. Unlike the weak topology of finite measures,
 it accommodates measures of infinite total mass and permits mass to escape to infinity.
 
-We construct this topology on `TauCeti.LocallyFiniteMeasure S`, characterize convergence and
-continuity by test integrals, and prove that superposition is continuous. On locally compact
-Hausdorff spaces where these measures are regular, the topology is Hausdorff. In particular,
-this applies to locally compact Polish spaces with their Borel sigma-algebras.
+We construct this topology on {name}`TauCeti.LocallyFiniteMeasure` $`S`, characterize convergence
+and continuity by test integrals, and prove that superposition is continuous. On locally compact
+Hausdorff spaces where these measures are regular, the topology is Hausdorff. In particular, this
+applies to locally compact Polish spaces with their Borel sigma-algebras.
 
 The measurable structure remains the one inherited from measure evaluation. Identifying it
 with the Borel sigma-algebra of the vague topology requires a separate argument.
 
 ## References
 
-* O. Kallenberg, *Random Measures, Theory and Applications*, Springer, 2017, §4.1.
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*,
+* O. Kallenberg, _Random Measures, Theory and Applications_, Springer, 2017, §4.1.
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_,
   Vol. II, 2nd ed., Springer, 2008, §9.1.
 
 The separation argument uses Mathlib's
-`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
+{name}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
 -/
 
 public section

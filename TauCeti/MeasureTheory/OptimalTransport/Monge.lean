@@ -8,109 +8,120 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 public import TauCeti.Probability.HasLaw
 import TauCeti.MeasureTheory.OptimalTransport.Cost.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Monge problem
 
-The *Monge problem* for a cost `c : X × Y → ℝ≥0∞` and two measures `μ` and `ν` asks for a
-transport *map* — a map `T : X → Y` with `ProbabilityTheory.HasLaw T ν μ`, so that `T` pushes
-`μ` forward to `ν` — of least cost `∫⁻ x, c (x, T x) ∂μ`. This is the original transport
-problem, and it is genuinely harder than the Kantorovich problem
-`TauCeti.transportCost` of `TauCeti/MeasureTheory/OptimalTransport/Cost/Basic.lean`, whose
-feasible set is the couplings: the feasible set here can be empty when the Kantorovich one is
-not, so `TauCeti.mongeCost` is only an upper bound for `TauCeti.transportCost`.
+The _Monge problem_ for a cost $`c : X \times Y \to \mathbb{R}\ge0\infty` and two measures $`\mu`
+and $`\nu` asks for a transport _map_ — a map $`T : X \to Y` with
+{forward_lean}`ProbabilityTheory.HasLaw T ν μ`, so that $`T` pushes $`\mu` forward to $`\nu` — of
+least cost $`\int c(x, T(x))\, d\mu(x)`. This is the original transport problem, and it is genuinely
+harder than the Kantorovich problem {name}`TauCeti.transportCost` of
+{module}`TauCeti.MeasureTheory.OptimalTransport.Cost.Basic`, whose feasible set is the couplings:
+the feasible set here can be empty when the Kantorovich one is not, so {forward}`TauCeti.mongeCost`
+is only an upper bound for {name}`TauCeti.transportCost`.
 
-This file introduces the objective `TauCeti.transportMapCost`, the value
-`TauCeti.mongeCost`, the two optimality predicates for maps, and the relations between them.
-The relaxation `TauCeti.transportCost_le_mongeCost` is the passage from Monge to Kantorovich,
-and it comes from the graph plan of `TauCeti/MeasureTheory/OptimalTransport/GraphPlan/Basic.lean`:
-every transport map induces a coupling whose cost is at most the map cost. Its equality case,
-`TauCeti.isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan`, says that a map is
-optimal for the Kantorovich value exactly when its graph plan is an optimal plan; this is the
-form in which the existence of an optimal map is proved downstream, where a plan is first shown
-to be deterministic and then read as a map.
+This file introduces the objective {forward}`TauCeti.transportMapCost`, the value
+{forward}`TauCeti.mongeCost`, the two optimality predicates for maps, and the relations between
+them. The relaxation {forward}`TauCeti.transportCost_le_mongeCost` is the passage from Monge to
+Kantorovich, and it comes from the graph plan of
+{module}`TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic`: every transport map induces a
+coupling whose cost is at most the map cost. Its equality case,
+{forward}`TauCeti.isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan`, says that a map
+is optimal for the Kantorovich value exactly when its graph plan is an optimal plan; this is the
+form in which the existence of an optimal map is proved downstream, where a plan is first shown to
+be deterministic and then read as a map.
 
-The inequality is strict in general: `TauCeti.transportCost_lt_mongeCost_dirac` splits a Dirac
-source, whose mass cannot be divided by any map, over a target that is null on singletons. So a
-statement about transport maps really is a statement about `TauCeti.mongeCost`, and the two
-optimality notions for maps — minimality among maps, `TauCeti.IsMongeMinimizer`, and attainment
-of the Kantorovich value, `TauCeti.IsKantorovichOptimalTransportMap` — are kept apart: the second
-implies the first, and the gap between them is exactly the gap between the two values.
+The inequality is strict in general: {forward}`TauCeti.transportCost_lt_mongeCost_dirac` splits a
+Dirac source, whose mass cannot be divided by any map, over a target that is null on singletons. So
+a statement about transport maps really is a statement about {forward}`TauCeti.mongeCost`, and the
+two optimality notions for maps — minimality among maps, {forward}`TauCeti.IsMongeMinimizer`, and
+attainment of the Kantorovich value, {forward}`TauCeti.IsKantorovichOptimalTransportMap` — are kept
+apart: the second implies the first, and the gap between them is exactly the gap between the two
+values.
 
-The definitions and the relaxation need no topology and no normalisation (only the strict
-example asks for a probability target), and the two factors are arbitrary measurable spaces; the
-cost is extended-nonnegative and integrated by `lintegral`, so an infeasible problem
-and a feasible problem whose maps all have infinite cost both take the value `∞`; the value alone
-does not distinguish these cases. `TauCeti.exists_hasLaw_of_mongeCost_ne_top` only proves that a
-non-top value implies feasibility.
+The definitions and the relaxation need no topology and no normalisation (only the strict example
+asks for a probability target), and the two factors are arbitrary measurable spaces; the cost is
+extended-nonnegative and integrated by {name}`MeasureTheory.lintegral`, so an infeasible problem and
+a feasible problem whose maps all have infinite cost both take the value $`\infty`; the value alone
+does not distinguish these cases. {forward}`TauCeti.exists_hasLaw_of_mongeCost_ne_top` only proves
+that a non-top value implies feasibility.
 
 ## Main definitions
 
-* `TauCeti.transportMapCost c μ T` — the cost `∫⁻ x, c (x, T x) ∂μ` of transporting `μ` by the
-  map `T`, the objective of the Monge problem;
-* `TauCeti.mongeCost c μ ν` — the Monge value: the infimum of `TauCeti.transportMapCost c μ T`
-  over the transport maps `T` from `μ` to `ν`, and `∞` when there are none;
-* `TauCeti.transportMapCost_smul` and `TauCeti.mongeCost_smul` — homogeneity under scaling of the
-  source, respectively of both marginals;
-* `TauCeti.IsMongeMinimizer c μ ν T` — `T` is a transport map attaining the Monge value;
-* `TauCeti.IsKantorovichOptimalTransportMap c μ ν T` — `T` is a transport map whose cost is the
-  Kantorovich value `TauCeti.transportCost c μ ν`.
+* {forward_lean}`TauCeti.transportMapCost c μ T` — the cost $`\int c(x, T(x))\, d\mu(x)` of
+  transporting $`\mu` by the map $`T`, the objective of the Monge problem;
+* {forward_lean}`TauCeti.mongeCost c μ ν` — the Monge value: the infimum of
+  {forward_lean}`TauCeti.transportMapCost c μ T` over the transport maps $`T` from $`\mu` to
+  $`\nu`, and $`\infty` when there are none;
+* {forward}`TauCeti.transportMapCost_smul` and {forward}`TauCeti.mongeCost_smul` — homogeneity under
+  scaling of the source, respectively of both marginals;
+* {forward_lean}`TauCeti.IsMongeMinimizer c μ ν T` — $`T` is a transport map attaining the Monge
+  value;
+* {forward_lean}`TauCeti.IsKantorovichOptimalTransportMap c μ ν T` — $`T` is a transport map whose
+  cost is the Kantorovich value {forward_lean}`TauCeti.transportCost c μ ν`.
 
 ## Main statements
 
-* `TauCeti.transportCost_le_mongeCost` — **the Monge-to-Kantorovich relaxation inequality**, the
-  Monge value dominates the Kantorovich value;
-* `TauCeti.mongeCost_zero_measure` and `TauCeti.mongeCost_eq_transportCost_zero_measure` — at
-  zero mass, with a nonempty target type, both values vanish;
-* `TauCeti.mongeCost_eq_transportCost_of_normalized` — equality of the two values for the
+* {forward}`TauCeti.transportCost_le_mongeCost` — *the Monge-to-Kantorovich relaxation inequality*,
+  the Monge value dominates the Kantorovich value;
+* {forward}`TauCeti.mongeCost_zero_measure` and
+  {forward}`TauCeti.mongeCost_eq_transportCost_zero_measure` — at zero mass, with a nonempty target
+  type, both values vanish;
+* {forward}`TauCeti.mongeCost_eq_transportCost_of_normalized` — equality of the two values for the
   measures rescaled by a finite source mass transfers to the source and its target;
-* `TauCeti.transportCost_lt_mongeCost_dirac` — the inequality is strict for a Dirac source and
-  a target that is null on singletons, where
-  `TauCeti.mongeCost_eq_top_of_measure_singleton_ne_zero` makes the Monge problem infeasible
-  while the Kantorovich problem is not;
-* `TauCeti.mongeCost_eq_top_of_measure_atom` — a positive finite-mass measurable atom makes the
-  Monge problem infeasible when the standard Borel target law is null on singletons;
-* `TauCeti.isMongeMinimizer_iff` — minimality among transport maps is the form of
-  `TauCeti.IsMongeMinimizer` that avoids the value `TauCeti.mongeCost c μ ν`, which may be `∞`;
-* `TauCeti.IsKantorovichOptimalTransportMap.isMongeMinimizer` and
-  `TauCeti.isKantorovichOptimalTransportMap_iff` — a map attaining the Kantorovich value is a
-  Monge minimizer, and forces the two values to agree; the converse needs that agreement;
-* `TauCeti.isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan`,
-  `TauCeti.isKantorovichOptimalTransportMap_of_isOptimalCoupling_graphPlan`, and
-  `TauCeti.IsKantorovichOptimalTransportMap.ae_eq_of_isOptimalCoupling_eq_graphPlan` — the equality
-  case of the relaxation: a transport map attains the Kantorovich value exactly when its graph plan
-  is an optimal plan, and uniqueness of that optimal graph plan gives a.e. uniqueness of the
-  optimal map;
-* `TauCeti.lintegral_eq_transportCost_of_ae_eq_comp` and `TauCeti.lintegral_le_of_ae_eq_comp` —
-  if `U = T ∘ s` almost everywhere for an optimal transport map `T` from `μ` to the law of `U`
-  and a map `s` of law `μ`, then `s` attains the transport cost and minimises the cost of
-  `(s', U)` among maps `s'` of law `μ`;
-* `TauCeti.isKantorovichOptimalTransportMap_id` and `TauCeti.mongeCost_self_eq_zero` — for a
-  cost vanishing on the diagonal the identity transports any measure onto itself at no cost;
-* `TauCeti.isKantorovichOptimalTransportMap_dirac_dirac` and `TauCeti.mongeCost_dirac_dirac` —
-  between two Dirac measures the constant transport map is optimal and the Monge value is the
-  value of the cost at the pair.
+* {forward}`TauCeti.transportCost_lt_mongeCost_dirac` — the inequality is strict for a Dirac source
+  and a target that is null on singletons, where
+  {forward}`TauCeti.mongeCost_eq_top_of_measure_singleton_ne_zero` makes the Monge problem
+  infeasible while the Kantorovich problem is not;
+* {forward}`TauCeti.mongeCost_eq_top_of_measure_atom` — a positive finite-mass measurable atom makes
+  the Monge problem infeasible when the standard Borel target law is null on singletons;
+* {forward}`TauCeti.isMongeMinimizer_iff` — minimality among transport maps is the form of
+  {forward}`TauCeti.IsMongeMinimizer` that avoids the value
+  {forward_lean}`TauCeti.mongeCost c μ ν`, which may be $`\infty`;
+* {forward}`TauCeti.IsKantorovichOptimalTransportMap.isMongeMinimizer` and
+  {forward}`TauCeti.isKantorovichOptimalTransportMap_iff` — a map attaining the Kantorovich value is
+  a Monge minimizer, and forces the two values to agree; the converse needs that agreement;
+* {forward}`TauCeti.isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan`,
+  {forward}`TauCeti.isKantorovichOptimalTransportMap_of_isOptimalCoupling_graphPlan`, and
+  {forward}`TauCeti.IsKantorovichOptimalTransportMap.ae_eq_of_isOptimalCoupling_eq_graphPlan` — the
+  equality case of the relaxation: a transport map attains the Kantorovich value exactly when its
+  graph plan is an optimal plan, and uniqueness of that optimal graph plan gives a.e. uniqueness of
+  the optimal map;
+* {forward}`TauCeti.lintegral_eq_transportCost_of_ae_eq_comp` and
+  {forward}`TauCeti.lintegral_le_of_ae_eq_comp` — if $`U = T \circ s` almost everywhere for an
+  optimal transport map $`T` from $`\mu` to the law of $`U` and a map $`s` of law $`\mu`, then $`s`
+  attains the transport cost and minimises the cost of $`(s', U)` among maps $`s'` of law $`\mu`;
+* {forward}`TauCeti.isKantorovichOptimalTransportMap_id` and
+  {forward}`TauCeti.mongeCost_self_eq_zero` — for a cost vanishing on the diagonal the identity
+  transports any measure onto itself at no cost;
+* {forward}`TauCeti.isKantorovichOptimalTransportMap_dirac_dirac` and
+  {forward}`TauCeti.mongeCost_dirac_dirac` — between two Dirac measures the constant transport map
+  is optimal and the Monge value is the value of the cost at the pair.
 
 ## Implementation notes
 
-`TauCeti.mongeCost` is an iterated `⨅` over maps and over proofs of
-`ProbabilityTheory.HasLaw`, matching `TauCeti.transportCost`: an empty feasible set gives `∞`
-with no case split.
+{forward}`TauCeti.mongeCost` is an iterated {name}`iInf` over maps and over proofs of
+{name}`ProbabilityTheory.HasLaw`, matching {name}`TauCeti.transportCost`: an empty feasible set
+gives $`\infty` with no case split.
 
-The two optimality predicates are structures extending `ProbabilityTheory.HasLaw`, so that a
-minimizer carries its transport-map hypothesis, exactly as `TauCeti.IsOptimalCoupling` extends
-`TauCeti.IsCoupling`.
+The two optimality predicates are structures extending {name}`ProbabilityTheory.HasLaw`, so that a
+minimizer carries its transport-map hypothesis, exactly as {name}`TauCeti.IsOptimalCoupling` extends
+{name}`TauCeti.IsCoupling`.
 
-Transport maps are only assumed `μ`-almost everywhere measurable, since that is what
-`ProbabilityTheory.HasLaw` supplies; `TauCeti.transportMapCost_congr` shows the objective only
-sees a map up to `μ`-a.e. equality, and `TauCeti.IsMongeMinimizer.congr` propagates this to the
-minimizers.
+Transport maps are only assumed $`\mu`-almost everywhere measurable, since that is what
+{name}`ProbabilityTheory.HasLaw` supplies; {forward}`TauCeti.transportMapCost_congr` shows the
+objective only sees a map up to $`\mu`-a.e. equality, and {forward}`TauCeti.IsMongeMinimizer.congr`
+propagates this to the minimizers.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §1.1.1, where the Monge problem is stated and relaxed to the Kantorovich problem.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Progress in Nonlinear
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Progress in Nonlinear
   Differential Equations and their Applications 87, 2015, §1.1, for the Dirac counterexample to
   equality of the two values.
 -/
@@ -131,9 +142,9 @@ variable {X : Type u} {Y : Type v} [MeasurableSpace X]
 
 /-! ### The cost of a transport map -/
 
-/-- The cost of transporting `μ` by the map `T`: the mass at `x` travels to `T x`, at price
-`c (x, T x)`. This is the objective of the Monge problem, whose value is
-`TauCeti.mongeCost`. -/
+/-- The cost of transporting {lean}`μ` by the map {lean}`T`: the mass at $`x` travels to $`T(x)`, at
+price $`c(x, T(x))`. This is the objective of the Monge problem, whose value is
+{forward}`TauCeti.mongeCost`. -/
 def transportMapCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (T : X → Y) : ℝ≥0∞ :=
   ∫⁻ x, c (x, T x) ∂μ
 
@@ -153,8 +164,8 @@ theorem transportMapCost_smul (a : ℝ≥0∞) (c : X × Y → ℝ≥0∞) (μ :
     transportMapCost c (a • μ) T = a * transportMapCost c μ T := by
   rw [transportMapCost_def, transportMapCost_def, lintegral_smul_measure, smul_eq_mul]
 
-/-- The cost of a transport map only depends on the map up to `μ`-almost everywhere equality,
-which is the equivalence `ProbabilityTheory.HasLaw` is invariant under. -/
+/-- The cost of a transport map only depends on the map up to {lean}`μ`-almost everywhere equality,
+which is the equivalence {name}`ProbabilityTheory.HasLaw` is invariant under. -/
 theorem transportMapCost_congr (h : T =ᵐ[μ] S) (c : X × Y → ℝ≥0∞) :
     transportMapCost c μ T = transportMapCost c μ S := by
   rw [transportMapCost_def, transportMapCost_def]
@@ -166,8 +177,8 @@ theorem transportMapCost_mono (h : c ≤ c') : transportMapCost c μ T ≤ trans
   rw [transportMapCost_def, transportMapCost_def]
   exact lintegral_mono fun _ ↦ h _
 
-/-- A Dirac source leaves a map nothing to integrate: the cost of `T` is the cost of its single
-move. -/
+/-- A Dirac source leaves a map nothing to integrate: the cost of {lean}`T` is the cost of its
+single move. -/
 @[simp]
 theorem transportMapCost_dirac [MeasurableSingletonClass X] (c : X × Y → ℝ≥0∞) (x : X)
     (T : X → Y) : transportMapCost c (Measure.dirac x) T = c (x, T x) := by
@@ -183,10 +194,11 @@ theorem transportMapCost_eq_lintegral_graphPlan (hT : AEMeasurable T μ)
 
 /-! ### The Monge value -/
 
-/-- The **Monge value** of `μ` and `ν` for the cost `c`: the infimum of
-`TauCeti.transportMapCost c μ T` over the transport maps `T` from `μ` to `ν`. It is `∞` when
-`μ` and `ν` admit no transport map at all, which — unlike for `TauCeti.transportCost` — happens
-already for a Dirac `μ` and a `ν` that is null on singletons. -/
+/-- The *Monge value* of {lean}`μ` and {lean}`ν` for the cost {lean}`c`: the infimum of
+{forward_lean}`TauCeti.transportMapCost c μ T` over the transport maps $`T` from {lean}`μ` to
+{lean}`ν`. It is $`\infty` when {lean}`μ` and {lean}`ν` admit no transport map at all, which —
+unlike for {name}`TauCeti.transportCost` — happens already for a Dirac {lean}`μ` and a {lean}`ν`
+that is null on singletons. -/
 def mongeCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
   ⨅ (T : X → Y) (_ : HasLaw T ν μ), transportMapCost c μ T
 
@@ -194,7 +206,7 @@ def mongeCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) : �
 theorem mongeCost_def :
     mongeCost c μ ν = ⨅ (T : X → Y) (_ : HasLaw T ν μ), transportMapCost c μ T := (rfl)
 
-/-- **Homogeneity of the Monge cost.** Scaling both marginals by the same nonzero finite factor
+/-- *Homogeneity of the Monge cost.* Scaling both marginals by the same nonzero finite factor
 scales the Monge value by that factor. The nonzero assumption is necessary: at zero mass a
 transport map need not exist when the target type is empty. -/
 theorem mongeCost_smul (ha₀ : a ≠ 0) (ha : a ≠ ∞) (c : X × Y → ℝ≥0∞)
@@ -240,25 +252,25 @@ theorem mongeCost_mono (h : c ≤ c') : mongeCost c μ ν ≤ mongeCost c' μ ν
   rw [mongeCost_def, mongeCost_def]
   exact iInf₂_mono fun _ _ ↦ transportMapCost_mono h
 
-/-- An infeasible Monge problem has value `∞`. -/
+/-- An infeasible Monge problem has value $`\infty`. -/
 theorem mongeCost_eq_top_of_not_exists_hasLaw (h : ¬∃ T : X → Y, HasLaw T ν μ)
     (c : X × Y → ℝ≥0∞) : mongeCost c μ ν = ⊤ :=
   eq_top_iff.2 <| le_mongeCost fun T hT ↦ absurd ⟨T, hT⟩ h
 
 /-- A finite Monge value is witnessed by a transport map. The converse fails: feasibility does not
 guarantee a finite-cost transport map, since every feasible map may have infinite cost. This is why
-the result is not stated as an `iff` with `TauCeti.mongeCost_eq_top_of_not_exists_hasLaw`. -/
+the result is not stated as an equivalence with
+{name}`TauCeti.mongeCost_eq_top_of_not_exists_hasLaw`. -/
 theorem exists_hasLaw_of_mongeCost_ne_top (h : mongeCost c μ ν ≠ ⊤) :
     ∃ T : X → Y, HasLaw T ν μ := by
   obtain ⟨T, hT, -⟩ := mongeCost_lt_iff.1 h.lt_top
   exact ⟨T, hT⟩
 
-/-- **The Monge-to-Kantorovich relaxation inequality**: the Kantorovich value of `μ` and `ν` is
-at most their Monge value, because the graph plan of a transport map is a coupling whose cost is
-at most the map cost. The inequality can be strict — see
-`TauCeti.transportCost_lt_mongeCost_dirac` — and its
-equality case at a fixed map is
-`TauCeti.isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan`. -/
+/-- *The Monge-to-Kantorovich relaxation inequality*: the Kantorovich value of {lean}`μ` and
+{lean}`ν` is at most their Monge value, because the graph plan of a transport map is a coupling
+whose cost is at most the map cost. The inequality can be strict — see
+{forward}`TauCeti.transportCost_lt_mongeCost_dirac` — and its equality case at a fixed map is
+{forward}`TauCeti.isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan`. -/
 theorem transportCost_le_mongeCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) :
     transportCost c μ ν ≤ mongeCost c μ ν :=
   le_mongeCost fun T hT ↦ by
@@ -281,10 +293,11 @@ theorem mongeCost_eq_transportCost_zero_measure [Nonempty Y] (c : X × Y → ℝ
   le_antisymm ((mongeCost_zero_measure c).trans_le bot_le) (transportCost_le_mongeCost c 0 0)
 
 /-- Equality of the Monge and Kantorovich values for the measures obtained by rescaling a finite
-source `μ` and a target `ν` by the mass of `μ` transfers to `μ` and `ν` themselves. For a nonzero
-`μ` the rescaled source is a probability measure, and the rescaled target is one when
-`ν univ = μ univ`. Combined with `TauCeti.mongeCost_eq_transportCost_zero_measure`, this reduces
-equality for finite measures of equal mass to the probability case. -/
+source {lean}`μ` and a target {lean}`ν` by the mass of {lean}`μ` transfers to {lean}`μ` and
+{lean}`ν` themselves. For a nonzero {lean}`μ` the rescaled source is a probability measure, and the
+rescaled target is one when {lean}`ν univ = μ univ`. Combined with
+{name}`TauCeti.mongeCost_eq_transportCost_zero_measure`, this reduces equality for finite measures
+of equal mass to the probability case. -/
 theorem mongeCost_eq_transportCost_of_normalized [IsFiniteMeasure μ]
     (hnorm : mongeCost c ((μ univ)⁻¹ • μ) ((μ univ)⁻¹ • ν) =
       transportCost c ((μ univ)⁻¹ • μ) ((μ univ)⁻¹ • ν)) :
@@ -320,19 +333,19 @@ theorem mongeCost_eq_transportCost_of_normalized [IsFiniteMeasure μ]
 
 /-! ### Optimal transport maps -/
 
-/-- `IsMongeMinimizer c μ ν T` says that `T` solves the Monge problem: it is a transport map
-from `μ` to `ν`, and its cost is the Monge value of the pair. -/
+/-- {lean}`IsMongeMinimizer c μ ν T` says that {lean}`T` solves the Monge problem: it is a transport
+map from {lean}`μ` to {lean}`ν`, and its cost is the Monge value of the pair. -/
 structure IsMongeMinimizer (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) (T : X → Y) : Prop
     extends HasLaw T ν μ where
   /-- A Monge minimizer attains the Monge value. -/
   transportMapCost_eq : transportMapCost c μ T = mongeCost c μ ν
 
-/-- `IsKantorovichOptimalTransportMap c μ ν T` says that `T` is a transport map from `μ` to `ν`
-whose cost is the *Kantorovich* value of the pair. By `TauCeti.transportCost_le_mongeCost` this
-is the stronger of the two optimality notions: such a map is a Monge minimizer,
-`TauCeti.IsKantorovichOptimalTransportMap.isMongeMinimizer`, and it forces the two values to
-agree. It is the conclusion of the existence theorems for optimal maps, which produce a map out
-of an optimal plan. -/
+/-- {lean}`IsKantorovichOptimalTransportMap c μ ν T` says that {lean}`T` is a transport map from
+{lean}`μ` to {lean}`ν` whose cost is the _Kantorovich_ value of the pair. By
+{name}`TauCeti.transportCost_le_mongeCost` this is the stronger of the two optimality notions: such
+a map is a Monge minimizer, {forward}`TauCeti.IsKantorovichOptimalTransportMap.isMongeMinimizer`,
+and it forces the two values to agree. It is the conclusion of the existence theorems for optimal
+maps, which produce a map out of an optimal plan. -/
 structure IsKantorovichOptimalTransportMap (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y)
     (T : X → Y) : Prop extends HasLaw T ν μ where
   /-- A Kantorovich-optimal transport map attains the Kantorovich value. -/
@@ -345,7 +358,7 @@ theorem transportMapCost_le (h : IsMongeMinimizer c μ ν T) (hS : HasLaw S ν �
     transportMapCost c μ T ≤ transportMapCost c μ S :=
   h.transportMapCost_eq.trans_le (mongeCost_le_transportMapCost hS c)
 
-/-- Being a Monge minimizer only depends on the map up to `μ`-almost everywhere equality. -/
+/-- Being a Monge minimizer only depends on the map up to {lean}`μ`-almost everywhere equality. -/
 protected theorem congr (h : IsMongeMinimizer c μ ν T) (hS : S =ᵐ[μ] T) :
     IsMongeMinimizer c μ ν S where
   toHasLaw := h.toHasLaw.congr hS
@@ -354,8 +367,8 @@ protected theorem congr (h : IsMongeMinimizer c μ ν T) (hS : S =ᵐ[μ] T) :
 end IsMongeMinimizer
 
 /-- Being a Monge minimizer is minimality among the transport maps. This form of the definition
-avoids the value `TauCeti.mongeCost c μ ν`, so it is the one to check when that value may be
-`∞`. -/
+avoids the value {lean}`TauCeti.mongeCost c μ ν`, so it is the one to check when that value may be
+$`\infty`. -/
 theorem isMongeMinimizer_iff :
     IsMongeMinimizer c μ ν T ↔
       HasLaw T ν μ ∧ ∀ S, HasLaw S ν μ → transportMapCost c μ T ≤ transportMapCost c μ S :=
@@ -365,7 +378,7 @@ theorem isMongeMinimizer_iff :
 namespace IsKantorovichOptimalTransportMap
 
 /-- A map attaining the Kantorovich value closes the gap in
-`TauCeti.transportCost_le_mongeCost`: the two values agree. -/
+{name}`TauCeti.transportCost_le_mongeCost`: the two values agree. -/
 theorem mongeCost_eq_transportCost (h : IsKantorovichOptimalTransportMap c μ ν T) :
     mongeCost c μ ν = transportCost c μ ν :=
   le_antisymm (h.transportMapCost_eq ▸ mongeCost_le_transportMapCost h.toHasLaw c)
@@ -377,7 +390,7 @@ theorem isMongeMinimizer (h : IsKantorovichOptimalTransportMap c μ ν T) :
   toHasLaw := h.toHasLaw
   transportMapCost_eq := h.transportMapCost_eq.trans h.mongeCost_eq_transportCost.symm
 
-/-- Attaining the Kantorovich value only depends on the map up to `μ`-almost everywhere
+/-- Attaining the Kantorovich value only depends on the map up to {lean}`μ`-almost everywhere
 equality. -/
 protected theorem congr (h : IsKantorovichOptimalTransportMap c μ ν T) (hS : S =ᵐ[μ] T) :
     IsKantorovichOptimalTransportMap c μ ν S where
@@ -388,14 +401,14 @@ end IsKantorovichOptimalTransportMap
 
 /-- A Monge minimizer attains the Kantorovich value exactly when the two values agree. So the
 two optimality notions for maps differ by exactly the gap in
-`TauCeti.transportCost_le_mongeCost`. -/
+{name}`TauCeti.transportCost_le_mongeCost`. -/
 theorem isKantorovichOptimalTransportMap_iff :
     IsKantorovichOptimalTransportMap c μ ν T ↔
       IsMongeMinimizer c μ ν T ∧ mongeCost c μ ν = transportCost c μ ν :=
   ⟨fun h ↦ ⟨h.isMongeMinimizer, h.mongeCost_eq_transportCost⟩,
     fun ⟨h, he⟩ ↦ ⟨h.toHasLaw, h.transportMapCost_eq.trans he⟩⟩
 
-/-- **The equality case of the relaxation inequality at a fixed map**: a transport map attains
+/-- *The equality case of the relaxation inequality at a fixed map*: a transport map attains
 the Kantorovich value exactly when its graph plan is an optimal plan. This is how an optimal map
 is read off an optimal plan that has been shown to be deterministic. -/
 theorem isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan (hT : HasLaw T ν μ)
@@ -408,9 +421,9 @@ theorem isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan (hT : H
   · rw [transportMapCost_eq_lintegral_graphPlan hT.aemeasurable hc,
       lintegral_graphPlan hT.aemeasurable hc, h]
 
-/-- An a.e. measurable map whose graph plan is an optimal coupling from `μ` to `ν` is a
-Kantorovich-optimal transport map from `μ` to `ν`: optimality of the graph plan already forces
-its second marginal `μ.map T` to be `ν`. -/
+/-- An a.e. measurable map whose graph plan is an optimal coupling from {lean}`μ` to {lean}`ν` is a
+Kantorovich-optimal transport map from {lean}`μ` to {lean}`ν`: optimality of the graph plan already
+forces its second marginal {lean}`μ.map T` to be {lean}`ν`. -/
 theorem isKantorovichOptimalTransportMap_of_isOptimalCoupling_graphPlan (hT : AEMeasurable T μ)
     (hc : AEMeasurable c (graphPlan T μ))
     (h : IsOptimalCoupling c (graphPlan T μ) μ ν) :
@@ -418,8 +431,9 @@ theorem isKantorovichOptimalTransportMap_of_isOptimalCoupling_graphPlan (hT : AE
   (isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan
     ((isCoupling_graphPlan_iff hT).1 h.toIsCoupling) hc).2 h
 
-/-- If `T` is a Kantorovich-optimal transport map from `μ` to `ν` and its optimal graph plan
-must equal `graphPlan S μ` for an a.e. measurable `S`, then `T =ᵐ[μ] S`. -/
+/-- If {lean}`T` is a Kantorovich-optimal transport map from {lean}`μ` to {lean}`ν` and its optimal
+graph plan must equal {lean}`graphPlan S μ` for an a.e. measurable {lean}`S`, then
+{lean}`T =ᵐ[μ] S`. -/
 theorem IsKantorovichOptimalTransportMap.ae_eq_of_isOptimalCoupling_eq_graphPlan [MeasurableEq Y]
     (h : IsKantorovichOptimalTransportMap c μ ν T) (hS : AEMeasurable S μ)
     (hc : AEMeasurable c (graphPlan T μ))
@@ -432,10 +446,11 @@ section Factor
 
 variable {α : Type*} [MeasurableSpace α] {m : Measure α} {U : α → Y} {s s' : α → X}
 
-/-- **A factor through an optimal map attains the transport cost.** Let `T` be an optimal
-transport map for a measurable cost `c` from `μ` to the law of `U : α → Y`, and let `s : α → X`
-have law `μ` with `U = T ∘ s` almost everywhere. Then the pair `(s, U)` pushes `m` to the graph
-plan of `T`, so `∫⁻ c (s ω, U ω) dm` is the optimal transport cost from `μ` to the law of `U`. -/
+/-- *A factor through an optimal map attains the transport cost.* Let {lean}`T` be an optimal
+transport map for a measurable cost {lean}`c` from {lean}`μ` to the law of $`U : \alpha \to Y`, and
+let $`s : \alpha \to X` have law {lean}`μ` with $`U = T \circ s` almost everywhere. Then the pair
+$`(s, U)` pushes {lean}`m` to the graph plan of {lean}`T`, so $`\int c(s(\omega), U(\omega))\, dm`
+is the optimal transport cost from {lean}`μ` to the law of {lean}`U`. -/
 theorem lintegral_eq_transportCost_of_ae_eq_comp (hc : Measurable c)
     (hT : IsKantorovichOptimalTransportMap c μ (m.map U) T) (hs : HasLaw s μ m)
     (h : U =ᵐ[m] T ∘ s) :
@@ -452,10 +467,10 @@ theorem lintegral_eq_transportCost_of_ae_eq_comp (hc : Measurable c)
   exact ((isKantorovichOptimalTransportMap_iff_isOptimalCoupling_graphPlan hT.toHasLaw
     hc.aemeasurable).1 hT).lintegral_eq
 
-/-- **A factor through an optimal map is cost-minimising.** Let `T` be an optimal transport map
-for a measurable cost `c` from `μ` to the law of `U : α → Y`, and let `s : α → X` have law `μ`
-with `U = T ∘ s` almost everywhere. Then among all maps `s'` of law `μ`, `s` minimises the cost
-`∫⁻ c (s' ω, U ω) dm`. -/
+/-- *A factor through an optimal map is cost-minimising.* Let {lean}`T` be an optimal transport map
+for a measurable cost {lean}`c` from {lean}`μ` to the law of $`U : \alpha \to Y`, and let
+$`s : \alpha \to X` have law {lean}`μ` with $`U = T \circ s` almost everywhere. Then among all maps
+{lean}`s'` of law {lean}`μ`, {lean}`s` minimises the cost $`\int c(s'(\omega), U(\omega))\, dm`. -/
 theorem lintegral_le_of_ae_eq_comp (hc : Measurable c)
     (hT : IsKantorovichOptimalTransportMap c μ (m.map U) T) (hs : HasLaw s μ m)
     (h : U =ᵐ[m] T ∘ s) (hs' : HasLaw s' μ m) :
@@ -471,14 +486,14 @@ end Factor
 /-! ### Transporting a measure to itself -/
 
 /-- A cost vanishing on the diagonal makes the identity a free transport map, so the Monge
-problem of a measure with itself has value `0` for every measure. -/
+problem of a measure with itself has value $`0` for every measure. -/
 theorem mongeCost_self_eq_zero {c : X × X → ℝ≥0∞} (hc : ∀ x, c (x, x) = 0) (μ : Measure X) :
     mongeCost c μ μ = 0 :=
   nonpos_iff_eq_zero.1 <| (mongeCost_le_transportMapCost HasLaw.id c).trans_eq <| by
     rw [transportMapCost_def]; simp [hc]
 
-/-- The identity is a Kantorovich-optimal transport map of a measure onto itself whenever the
-cost vanishes on the diagonal. Together with `TauCeti.mongeCost_self_eq_zero` this exhibits both
+/-- The identity is a Kantorovich-optimal transport map of a measure onto itself whenever the cost
+vanishes on the diagonal. Together with {name}`TauCeti.mongeCost_self_eq_zero` this exhibits both
 optimality notions at an arbitrary measure, not only at Dirac measures. -/
 theorem isKantorovichOptimalTransportMap_id {c : X × X → ℝ≥0∞} (hc : ∀ x, c (x, x) = 0)
     (μ : Measure X) : IsKantorovichOptimalTransportMap c μ μ id where
@@ -493,7 +508,7 @@ theorem isKantorovichOptimalTransportMap_id {c : X × X → ℝ≥0∞} (hc : �
 /-! ### Dirac measures -/
 
 /-- Between two Dirac measures the constant map is a transport map attaining the Kantorovich
-value computed by `TauCeti.transportCost_dirac_dirac`. -/
+value computed by {name}`TauCeti.transportCost_dirac_dirac`. -/
 theorem isKantorovichOptimalTransportMap_dirac_dirac (hc : Measurable c) (x : X) (y : Y) :
     IsKantorovichOptimalTransportMap c (Measure.dirac x) (Measure.dirac y) (fun _ ↦ y) where
   aemeasurable := aemeasurable_const
@@ -504,7 +519,7 @@ theorem isKantorovichOptimalTransportMap_dirac_dirac (hc : Measurable c) (x : X)
     rw [transportMapCost_def, lintegral_dirac' x hcxy, transportCost_dirac_dirac hc]
 
 /-- The Monge value of two Dirac measures is the value of the cost at the pair, matching
-`TauCeti.transportCost_dirac_dirac`. -/
+{name}`TauCeti.transportCost_dirac_dirac`. -/
 theorem mongeCost_dirac_dirac (hc : Measurable c) (x : X) (y : Y) :
     mongeCost c (Measure.dirac x) (Measure.dirac y) = c (x, y) :=
   (isKantorovichOptimalTransportMap_dirac_dirac hc x y).mongeCost_eq_transportCost.trans
@@ -512,10 +527,10 @@ theorem mongeCost_dirac_dirac (hc : Measurable c) (x : X) (y : Y) :
 
 /-! ### Source atoms obstruct the Monge problem -/
 
-/-- **A positive finite-mass source atom makes the Monge problem infeasible over a singleton-null
-standard Borel target.** An a.e.-measurable map sends the entire mass of the atom to one point,
+/-- *A positive finite-mass source atom makes the Monge problem infeasible over a singleton-null
+standard Borel target.* An a.e.-measurable map sends the entire mass of the atom to one point,
 whereas a law that is null on singletons gives that point no mass. Consequently the Monge value
-is `∞` for every cost. -/
+is $`\infty` for every cost. -/
 theorem mongeCost_eq_top_of_measure_atom [StandardBorelSpace Y]
     [NullSingletonClass ν] {A : Set X} (hAfin : μ A ≠ ⊤) (hAatom : μ.IsAtom A)
     (c : X × Y → ℝ≥0∞) : mongeCost c μ ν = ⊤ :=
@@ -523,15 +538,15 @@ theorem mongeCost_eq_top_of_measure_atom [StandardBorelSpace Y]
     (fun ⟨T, hT⟩ ↦
       TauCeti.Probability.not_hasLaw_of_measure_atom hAfin hAatom T hT) c
 
-/-- **A nonzero source singleton makes the Monge problem infeasible over a target that is null on
-singletons.** No map can split the mass sitting at a single point, so such a source has no
-transport map onto the target, and the Monge value is `∞` for every cost. -/
+/-- *A nonzero source singleton makes the Monge problem infeasible over a target that is null on
+singletons.* No map can split the mass sitting at a single point, so such a source has no
+transport map onto the target, and the Monge value is $`\infty` for every cost. -/
 theorem mongeCost_eq_top_of_measure_singleton_ne_zero [NullSingletonClass ν] {x : X}
     (hx : μ {x} ≠ 0) (c : X × Y → ℝ≥0∞) : mongeCost c μ ν = ⊤ :=
   mongeCost_eq_top_of_not_exists_hasLaw
     (fun ⟨_, hT⟩ ↦ Probability.not_hasLaw_of_measure_singleton_ne_zero hx _ hT) c
 
-/-- **The relaxation inequality is strict in general.** Splitting a Dirac source over an
+/-- *The relaxation inequality is strict in general.* Splitting a Dirac source over an
 target that is null on singletons and has finite cost is a Kantorovich problem with a finite
 value and a Monge problem with no competitor at all. This is the standard obstruction to
 Monge's problem: there is no map carrying a point mass onto such a measure. -/

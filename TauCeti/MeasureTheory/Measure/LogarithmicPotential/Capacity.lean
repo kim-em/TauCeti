@@ -23,72 +23,78 @@ import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Kernel
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 import TauCeti.MeasureTheory.OuterMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic energy and logarithmic capacity
 
-The logarithmic energy of a probability measure `μ` on a pseudo-extended metric space is
-`∫∫ log (1 / d(x, y)) dμ(x) dμ(y)`, with the kernel equal to `+∞` at pairs at distance zero.
-The kernel is not bounded below, so the energy is the infimum over real levels `a` of the
-energies of the lower truncations `max (log (1 / d), a)`. When the kernel is almost surely
+The logarithmic energy of a probability measure $`\mu` on a pseudo-extended metric space is
+$`\iint \log(1 / d(x, y)) \, d\mu(x) \, d\mu(y)`, with the kernel equal to $`+\infty` at pairs at
+distance zero. The kernel is not bounded below, so the energy is the infimum over real levels $`a`
+of the energies of the lower truncations $`\max (\log (1 / d), a)`. When the kernel is almost surely
 bounded below, for instance for a measure carried by a bounded set, or integrable, this is the
 ordinary integral of the kernel. A measure with an atom has infinite energy.
 
-The logarithmic capacity of a set `E` is the supremum of `exp (-I(μ))` over the probability
-measures `μ` carried by a compact subset of `E`, where `I(μ)` is the logarithmic energy. For a
-compact set this is `exp (-inf I(μ))` over the probability measures on it. Capacity is monotone,
-inner regular by construction, bounded by the diameter, zero on countable sets, and multiplied
-by the ratio of a dilation equivalence. In particular it is invariant under isometries and
-isometric translations, and scales by `‖c‖` under the dilation `x ↦ c • x` of a normed space.
-On the real line a nondegenerate interval has positive capacity, and the capacity of `[a, b]` is
-`b - a` times that of `[0, 1]`.
+The logarithmic capacity of a set $`E` is the supremum of $`\exp (-I(\mu))` over the probability
+measures $`\mu` carried by a compact subset of $`E`, where $`I(\mu)` is the logarithmic energy. For
+a compact set this is $`\exp (-\inf I(\mu))` over the probability measures on it. Capacity is
+monotone, inner regular by construction, bounded by the diameter, zero on countable sets, and
+multiplied by the ratio of a dilation equivalence. In particular it is invariant under isometries
+and isometric translations, and scales by $`\|c\|` under the dilation $`x \mapsto c \cdot x` of a
+normed space. On the real line a nondegenerate interval has positive capacity, and the capacity of
+$`[a, b]` is $`b - a` times that of $`[0, 1]`.
 
 ## Main definitions
 
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy μ`: the logarithmic energy of `μ`.
-* `TauCeti.logarithmicCapacity E`: the logarithmic capacity of a set `E`.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy` μ: the logarithmic energy of $`\mu`.
+* {forward}`TauCeti.logarithmicCapacity` E: the logarithmic capacity of a set $`E`.
 
 ## Main statements
 
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_lintegral_sub_add`: the energy as a
-  shifted lower integral when the kernel is almost surely bounded below.
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_integral`: the energy as the integral of
-  the kernel when it is integrable.
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_top_of_atom` and
-  `MeasureTheory.ProbabilityMeasure.nullSingletonClass_of_logarithmicEnergy_ne_top`: an atom
-  forces infinite energy.
-* `MeasureTheory.ProbabilityMeasure.integrable_log_dist_of_logarithmicEnergy_ne_top`: for a
-  measure carried by a bounded set, finite energy makes `log d` integrable.
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_neg_integral_log_abs_sub`: on the real
-  line, the energy of an atomless measure with integrable kernel is `-∫∫ log |x - y|`.
-* `MeasureTheory.ProbabilityMeasure.logarithmicEnergy_map_of_edist_eq`: a measurable embedding
-  that multiplies distances by `r` lowers the energy by `log r`.
-* `TauCeti.logarithmicCapacity_eq_zero_iff` and `TauCeti.logarithmicCapacity_ne_zero_iff`: a set
-  has positive capacity exactly when some probability measure carried by a compact subset of it
-  has finite energy.
-* `TauCeti.logarithmicCapacity_le_ediam`: capacity is at most the diameter.
-* `Set.Countable.logarithmicCapacity_eq_zero`: countable sets have capacity zero.
-* `Homeomorph.logarithmicCapacity_image_of_edist_eq`, `DilationEquiv.logarithmicCapacity_image`,
-  `IsometryEquiv.logarithmicCapacity_image`, `TauCeti.logarithmicCapacity_smul` and
-  `TauCeti.logarithmicCapacity_vadd`: behaviour under homeomorphisms scaling all distances by the
-  same factor, dilations, isometries, scalings and translations.
-* `TauCeti.logarithmicCapacity_Icc_eq_mul` and `TauCeti.logarithmicCapacity_Icc_pos`: intervals.
-  The closed form `(b - a) / 4` is `TauCeti.logarithmicCapacity_Icc`, in
-  `TauCeti.Probability.Distributions.Arcsine.Capacity`.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_lintegral_sub_add`: the energy as
+  a shifted lower integral when the kernel is almost surely bounded below.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_integral`: the energy as the
+  integral of the kernel when it is integrable.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_top_of_atom` and
+  {forward}`MeasureTheory.ProbabilityMeasure.nullSingletonClass_of_logarithmicEnergy_ne_top`: an
+  atom forces infinite energy.
+* {forward}`MeasureTheory.ProbabilityMeasure.integrable_log_dist_of_logarithmicEnergy_ne_top`: for a
+  measure carried by a bounded set, finite energy makes $`\log d` integrable.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy_eq_neg_integral_log_abs_sub`: on the
+  real line, the energy of an atomless measure with integrable kernel is $`-\iint \log |x - y|`.
+* {forward}`MeasureTheory.ProbabilityMeasure.logarithmicEnergy_map_of_edist_eq`: a measurable
+  embedding that multiplies distances by $`r` lowers the energy by $`\log r`.
+* {forward}`TauCeti.logarithmicCapacity_eq_zero_iff` and
+  {forward}`TauCeti.logarithmicCapacity_ne_zero_iff`: a set has positive capacity exactly when some
+  probability measure carried by a compact subset of it has finite energy.
+* {forward}`TauCeti.logarithmicCapacity_le_ediam`: capacity is at most the diameter.
+* {forward}`Set.Countable.logarithmicCapacity_eq_zero`: countable sets have capacity zero.
+* {forward}`Homeomorph.logarithmicCapacity_image_of_edist_eq`,
+  {forward}`DilationEquiv.logarithmicCapacity_image`,
+  {forward}`IsometryEquiv.logarithmicCapacity_image`, {forward}`TauCeti.logarithmicCapacity_smul`
+  and {forward}`TauCeti.logarithmicCapacity_vadd`: behaviour under homeomorphisms scaling all
+  distances by the same factor, dilations, isometries, scalings and translations.
+* {forward}`TauCeti.logarithmicCapacity_Icc_eq_mul` and
+  {forward}`TauCeti.logarithmicCapacity_Icc_pos`: intervals. The closed form $`(b - a) / 4` is
+  {name (scope := "TauCeti.Probability.Distributions.Arcsine.Capacity")}`TauCeti.logarithmicCapacity_Icc`,
+  in {module -checked}`TauCeti.Probability.Distributions.Arcsine.Capacity`.
 
 ## Implementation notes
 
-The truncated integrals are those of `TauCeti.MeasureTheory.Integral.EReal.Truncation`, which
-also serve the weighted energy `TauCeti.Probability.logarithmicEnergy` of a confining potential on
-the real line. That weighted energy shifts by the infimum of a kernel bounded below. The
-unweighted kernel here has no global lower bound, which is why the energy takes the infimum over
-all truncation levels.
+The truncated integrals are those of {module}`TauCeti.MeasureTheory.Integral.EReal.Truncation`,
+which also serve the weighted energy
+{name (scope := "TauCeti.Probability.Distributions.BetaGas.LogarithmicEnergy")}`TauCeti.Probability.logarithmicEnergy`
+of a confining potential on the real line. That weighted energy shifts by the infimum of a kernel
+bounded below. The unweighted kernel here has no global lower bound, which is why the energy takes
+the infimum over all truncation levels.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, §2.6,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, §2.6,
   the definition of capacity before Lemma 2.6.2.
-* T. Ransford, *Potential Theory in the Complex Plane*, Definition 5.1.1.
+* T. Ransford, _Potential Theory in the Complex Plane_, Definition 5.1.1.
 -/
 
 public section
@@ -103,11 +109,11 @@ namespace MeasureTheory.ProbabilityMeasure
 variable {α β : Type*} [PseudoEMetricSpace α] [MeasurableSpace α]
   [PseudoEMetricSpace β] [MeasurableSpace β]
 
-/-- The logarithmic energy `∫∫ log (1 / d(x, y)) dμ(x) dμ(y)` of a probability measure, as an
-extended real, with the kernel equal to `+∞` at pairs at distance zero. As the kernel need not
-be bounded below, the energy is the infimum over real levels `a` of the energies
-`∫∫ max (log (1 / d), a)` of its lower truncations; each is written as the lower integral of the
-part of the kernel above `a`, plus `a`. -/
+/-- The logarithmic energy $`\iint \log(1 / d(x, y)) \, d\mu(x) \, d\mu(y)` of a probability
+measure, as an extended real, with the kernel equal to $`+\infty` at pairs at distance zero. As the
+kernel need not be bounded below, the energy is the infimum over real levels $`a` of the energies
+$`\iint \max(\log(1 / d), a)` of its lower truncations; each is written as the lower integral of the
+part of the kernel above $`a`, plus $`a`. -/
 def logarithmicEnergy (μ : ProbabilityMeasure α) : EReal :=
   ⨅ a : ℝ, ((∫⁻ z, (-ENNReal.log (edist z.1 z.2) - a).toENNReal ∂(μ.prod μ).toMeasure :
     ℝ≥0∞) : EReal) + a
@@ -118,8 +124,8 @@ theorem logarithmicEnergy_def (μ : ProbabilityMeasure α) :
         ℝ≥0∞) : EReal) + a := by
   rw [logarithmicEnergy]
 
-/-- When the kernel is almost surely at least `a`, the energy is the lower integral of the part
-of the kernel above `a`, plus `a`. -/
+/-- When the kernel is almost surely at least {lean}`a`, the energy is the lower integral of the
+part of the kernel above {lean}`a`, plus {lean}`a`. -/
 theorem logarithmicEnergy_eq_lintegral_sub_add (μ : ProbabilityMeasure α) {a : ℝ}
     (ha : ∀ᵐ z ∂(μ.prod μ).toMeasure, (a : EReal) ≤ -ENNReal.log (edist z.1 z.2)) :
     μ.logarithmicEnergy =
@@ -146,8 +152,8 @@ theorem nullSingletonClass_of_logarithmicEnergy_ne_top [MeasurableSingletonClass
     (μ : ProbabilityMeasure α) (h : μ.logarithmicEnergy ≠ ⊤) : NullSingletonClass μ.toMeasure :=
   ⟨fun _ ↦ by_contra fun hx ↦ h (μ.logarithmicEnergy_eq_top_of_atom hx)⟩
 
-/-- A measurable embedding that multiplies all distances by `r ≠ 0` lowers the logarithmic energy
-of a probability measure by `log r`. -/
+/-- A measurable embedding that multiplies all distances by $`r \ne 0` lowers the logarithmic energy
+of a probability measure by $`\log r`. -/
 theorem logarithmicEnergy_map_of_edist_eq (μ : ProbabilityMeasure α) {f : α → β}
     (hfm : MeasurableEmbedding f) {r : ℝ≥0} (hr : r ≠ 0)
     (hf : ∀ x y, edist (f x) (f y) = r * edist x y) :
@@ -187,8 +193,9 @@ section PseudoMetric
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
 
-/-- If `μ` is carried by a bounded set `K`, then `-Metric.diam K ≤ -log (edist z.1 z.2)` for
-`(μ.prod μ)`-almost every pair `z`. -/
+/-- If {lean}`μ` is carried by a bounded set {lean}`K`, then
+$`-\operatorname{diam}(K) \le -\log(\operatorname{edist}(z_1, z_2))` for {lean}`(μ.prod μ)`-almost
+every pair $`z`. -/
 theorem ae_prod_neg_diam_le_neg_log_edist {μ : ProbabilityMeasure X} {K : Set X}
     (hK : Bornology.IsBounded K) (hμ : ∀ᵐ x ∂μ.toMeasure, x ∈ K) :
     ∀ᵐ z ∂(μ.prod μ).toMeasure,
@@ -196,8 +203,8 @@ theorem ae_prod_neg_diam_le_neg_log_edist {μ : ProbabilityMeasure X} {K : Set X
   rw [ProbabilityMeasure.toMeasure_prod]
   exact (Measure.ae_prod_fst_and_snd hμ hμ).mono fun _ h ↦ hK.neg_diam_le_neg_log_edist h.1 h.2
 
-/-- When `log d` is integrable for `μ ⊗ μ` and almost no pair is at distance zero, the logarithmic
-energy is the integral `∫∫ -log d(x, y) dμ(x) dμ(y)`. -/
+/-- When $`\log d` is integrable for $`\mu \otimes \mu` and almost no pair is at distance zero, the
+logarithmic energy is the integral $`\iint -\log d(x, y) \, d\mu(x) \, d\mu(y)`. -/
 theorem logarithmicEnergy_eq_integral (μ : ProbabilityMeasure X)
     (hint : Integrable (fun z ↦ Real.log (dist z.1 z.2)) (μ.prod μ).toMeasure)
     (hne : ∀ᵐ z ∂(μ.prod μ).toMeasure, dist z.1 z.2 ≠ 0) :
@@ -207,8 +214,8 @@ theorem logarithmicEnergy_eq_integral (μ : ProbabilityMeasure X)
   refine iInf_coe_lintegral_toENNReal_sub_add_eq_integral hint.neg (hne.mono fun z hz ↦ ?_)
   rw [edist_dist, ENNReal.log_ofReal_of_pos (dist_nonneg.lt_of_ne' hz), EReal.coe_neg]
 
-/-- A probability measure carried by a bounded set has finite logarithmic energy only if `log d`
-is integrable for `μ ⊗ μ`: on the set the kernel `log (1 / d)` is bounded below, so a
+/-- A probability measure carried by a bounded set has finite logarithmic energy only if $`\log d`
+is integrable for $`\mu \otimes \mu`: on the set the kernel $`\log (1 / d)` is bounded below, so a
 non-integrable kernel has infinite energy. -/
 theorem integrable_log_dist_of_logarithmicEnergy_ne_top [OpensMeasurableSpace X]
     [SecondCountableTopology X] (μ : ProbabilityMeasure X) {s : Set X}
@@ -243,7 +250,7 @@ end PseudoMetric
 section Real
 
 /-- On the real line, the logarithmic energy of an atomless probability measure whose logarithmic
-kernel is integrable is `-∫∫ log |x - y|`. -/
+kernel is integrable is $`-\iint \log |x - y|`. -/
 theorem logarithmicEnergy_eq_neg_integral_log_abs_sub (μ : ProbabilityMeasure ℝ)
     [NullSingletonClass μ.toMeasure]
     (hint : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.toMeasure.prod μ.toMeasure)) :
@@ -268,10 +275,11 @@ open MeasureTheory
 variable {α β : Type*} [PseudoEMetricSpace α] [MeasurableSpace α]
   [PseudoEMetricSpace β] [MeasurableSpace β]
 
-/-- The logarithmic capacity of a set `E`: the supremum of `exp (-I(μ))` over the probability
-measures `μ` carried by a compact subset of `E`, where `I(μ)` is the logarithmic energy
-`∫∫ log (1 / d(x, y)) dμ(x) dμ(y)`. For compact `E` this is `exp (-inf I(μ))` over the
-probability measures on `E`; the empty set has capacity zero. -/
+/-- The logarithmic capacity of a set {lean}`E`: the supremum of $`\exp (-I(\mu))` over the
+probability measures $`\mu` carried by a compact subset of {lean}`E`, where $`I(\mu)` is the
+logarithmic energy $`\iint \log(1 / d(x, y)) \, d\mu(x) \, d\mu(y)`. For compact {lean}`E` this is
+$`\exp (-\inf I(\mu))` over the probability measures on {lean}`E`; the empty set has capacity zero.
+-/
 def logarithmicCapacity (E : Set α) : ℝ≥0∞ :=
   ⨆ (μ : ProbabilityMeasure α) (_ : ∃ K ⊆ E, IsCompact K ∧ μ.toMeasure Kᶜ = 0),
     EReal.exp (-μ.logarithmicEnergy)
@@ -282,16 +290,16 @@ theorem logarithmicCapacity_def (E : Set α) :
         EReal.exp (-μ.logarithmicEnergy) := by
   rw [logarithmicCapacity]
 
-/-- Every probability measure carried by a compact subset of `E` bounds the capacity of `E` from
-below. -/
+/-- Every probability measure carried by a compact subset of {lean}`E` bounds the capacity of
+{lean}`E` from below. -/
 theorem exp_neg_logarithmicEnergy_le_logarithmicCapacity {E K : Set α} (hKE : K ⊆ E)
     (hK : IsCompact K) {μ : ProbabilityMeasure α} (hμ : μ.toMeasure Kᶜ = 0) :
     EReal.exp (-μ.logarithmicEnergy) ≤ logarithmicCapacity E := by
   rw [logarithmicCapacity_def]
   exact le_iSup₂_of_le μ ⟨K, hKE, hK, hμ⟩ le_rfl
 
-/-- The capacity of `E` is at most `c` when every probability measure carried by a compact subset
-of `E` has `exp (-I) ≤ c`. -/
+/-- The capacity of {lean}`E` is at most {lean}`c` when every probability measure carried by a
+compact subset of {lean}`E` has $`\exp (-I) \le c`. -/
 theorem logarithmicCapacity_le_iff {E : Set α} {c : ℝ≥0∞} :
     logarithmicCapacity E ≤ c ↔ ∀ (μ : ProbabilityMeasure α) (K : Set α), K ⊆ E → IsCompact K →
       μ.toMeasure Kᶜ = 0 → EReal.exp (-μ.logarithmicEnergy) ≤ c := by
@@ -372,7 +380,8 @@ theorem _root_.Set.Countable.logarithmicCapacity_eq_zero [MeasurableSingletonCla
   obtain ⟨x, -, hx⟩ := exists_mem_measure_singleton_ne_zero (hE.mono hKE) hK
   exact μ.logarithmicEnergy_eq_top_of_atom hx
 
-/-- A homeomorphism that multiplies all distances by `r` satisfies `r * cap E ≤ cap (f '' E)`. -/
+/-- A homeomorphism that multiplies all distances by {lean}`r` satisfies
+$`r \cdot \operatorname{cap}(E) \le \operatorname{cap}(f '' E)`. -/
 private theorem mul_logarithmicCapacity_le_image [BorelSpace α] [BorelSpace β] (f : α ≃ₜ β)
     {r : ℝ≥0} (hf : ∀ x y, edist (f x) (f y) = r * edist x y) (E : Set α) :
     (r : ℝ≥0∞) * logarithmicCapacity E ≤ logarithmicCapacity (f '' E) := by
@@ -393,10 +402,11 @@ private theorem mul_logarithmicCapacity_le_image [BorelSpace α] [BorelSpace β]
     EReal.neg_sub (Or.inr (EReal.coe_ne_bot _)) (Or.inr (EReal.coe_ne_top _)), EReal.exp_add,
     hexp, mul_comm]
 
-/-- A homeomorphism that multiplies all distances by `r` multiplies capacity by `r`. Any such `r`
-may be used. When `f` is a dilation equivalence, `r` need not be `Dilation.ratio f`, which is `1`
-when every distance is `0` or `∞`, for instance for `x ↦ c • x` on a space whose seminorm
-vanishes identically. For `r = 0` all distances in `β` vanish, and both sides are `0`. -/
+/-- A homeomorphism that multiplies all distances by {lean}`r` multiplies capacity by {lean}`r`. Any
+such {lean}`r` may be used. When {lean}`f` is a dilation equivalence, {lean}`r` need not be
+{name}`Dilation.ratio` of $`f`, which is $`1` when every distance is $`0` or $`\infty`, for instance
+for $`x \mapsto c \cdot x` on a space whose seminorm vanishes identically. For $`r = 0` all
+distances in {lean}`β` vanish, and both sides are $`0`. -/
 theorem _root_.Homeomorph.logarithmicCapacity_image_of_edist_eq [BorelSpace α] [BorelSpace β]
     (f : α ≃ₜ β) {r : ℝ≥0} (hf : ∀ x y, edist (f x) (f y) = r * edist x y) (E : Set α) :
     logarithmicCapacity (f '' E) = r * logarithmicCapacity E := by
@@ -434,8 +444,8 @@ theorem _root_.IsometryEquiv.logarithmicCapacity_image [BorelSpace α] [BorelSpa
   (e.toDilationEquiv.logarithmicCapacity_image E).trans <| by
     rw [IsometryEquiv.toDilationEquiv_ratio, ENNReal.coe_one, one_mul]
 
-/-- The dilation `x ↦ c • x` of a normed space multiplies capacity by `‖c‖`. For `c = 0` both
-sides vanish, since `0 • s` has at most one point. -/
+/-- The dilation $`x \mapsto c \cdot x` of a normed space multiplies capacity by $`\|c\|`. For
+$`c = 0` both sides vanish, since $`0 \cdot s` has at most one point. -/
 @[simp]
 theorem logarithmicCapacity_smul {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] [MeasurableSpace E] [BorelSpace E] (c : 𝕜) (s : Set E) :
@@ -474,7 +484,7 @@ theorem logarithmicCapacity_Icc_zero_one_pos : 0 < logarithmicCapacity (Icc (0 :
   exact ENNReal.ofReal_pos.mpr (Real.exp_pos _)
 
 /-- The capacity of an interval is its length times the capacity of the unit interval. For
-`b ≤ a` both sides vanish. -/
+$`b \le a` both sides vanish. -/
 theorem logarithmicCapacity_Icc_eq_mul (a b : ℝ) :
     logarithmicCapacity (Icc a b) =
       ENNReal.ofReal (b - a) * logarithmicCapacity (Icc (0 : ℝ) 1) := by

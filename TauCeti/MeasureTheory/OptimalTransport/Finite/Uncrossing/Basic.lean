@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Logic.Relation
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uncrossing a finite transport plan
@@ -17,11 +20,14 @@ four-point inequality the transfer cannot increase transport cost, and it emptie
 crossing cell. This is the elementary move used to obtain an optimal monotone coupling on
 ordered finite supports.
 
-The update uses four `Pi.single` terms on the product, giving an entrywise formula that also
-cancels when the chosen rows or columns coincide. The relation `TransportMatrix.UncrossStep`
-records one positive crossing transfer; `TransportMatrix.UncrossStep.cost_le` and
-`TransportMatrix.cost_le_of_uncrossSteps` give the Monge cost comparisons for one step and
-for a finite sequence.
+The update uses four {name}`Pi.single` terms on the product, giving an entrywise formula that also
+cancels when the chosen rows or columns coincide. The relation
+{forward (full := TauCeti.TransportMatrix.UncrossStep)}`TransportMatrix.UncrossStep` records one
+positive crossing transfer;
+{forward (full := TauCeti.TransportMatrix.UncrossStep.cost_le)}`TransportMatrix.UncrossStep.cost_le`
+and
+{forward (full := TauCeti.TransportMatrix.cost_le_of_uncrossSteps)}`TransportMatrix.cost_le_of_uncrossSteps`
+give the Monge cost comparisons for one step and for a finite sequence.
 -/
 
 public section

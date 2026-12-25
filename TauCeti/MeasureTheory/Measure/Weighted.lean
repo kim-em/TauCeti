@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.Probability.Kernel.WithDensity
 public import TauCeti.MeasureTheory.Measure.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures weighted by a nonnegative function
@@ -16,16 +19,18 @@ This file defines the probability law obtained by weighting a measure by a nonne
 and dividing by the total weight. The construction is totalized to the zero measure when the
 normalizing integral is zero or infinite.
 
-The main results compute its density, integrals, and iterated weightings. For an almost
-everywhere measurable weight `w` with positive finite total weight `Z`, the base measure is, in
-turn, the weighted measure with density `Z / w` plus its restriction to the zero set of `w`
-(`MeasureTheory.Measure.eq_restrict_add_withDensity_weighted`), and that restriction is the
-singular part (`MeasureTheory.Measure.singularPart_weighted_right`). With no condition on `Z`, the
-Radon–Nikodym derivative of the base measure with respect to the weighted measure is `Z / w`
-(`MeasureTheory.Measure.rnDeriv_weighted_right`). They also show that a jointly measurable
-family of weights applied to a kernel gives a measurable family of measures. On `ℕ`, the
-size-biased law `μ.weighted (fun k ↦ k)` gives no mass to `0`, so it is recovered by shifting it
-down by one and back up (`MeasureTheory.Measure.map_add_one_map_weighted_sub_one`).
+The main results compute its density, integrals, and iterated weightings. For an almost everywhere
+measurable weight $`w` with positive finite total weight $`Z`, the base measure is, in turn, the
+weighted measure with density $`Z / w` plus its restriction to the zero set of $`w`
+({forward}`MeasureTheory.Measure.eq_restrict_add_withDensity_weighted`), and that restriction is the
+singular part ({forward}`MeasureTheory.Measure.singularPart_weighted_right`). With no condition on
+$`Z`, the Radon–Nikodym derivative of the base measure with respect to the weighted measure is
+$`Z / w` ({forward}`MeasureTheory.Measure.rnDeriv_weighted_right`). They also show that a jointly
+measurable family of weights applied to a kernel gives a measurable family of measures. On
+$`\mathbb{N}`, the size-biased law
+{forward_lean (ns := MeasureTheory.Measure)}`(μ : MeasureTheory.Measure ℕ).weighted (fun k ↦ k)`
+gives no mass to $`0`, so it is recovered by shifting it down by one and back up
+({forward}`MeasureTheory.Measure.map_add_one_map_weighted_sub_one`).
 -/
 
 public section
@@ -38,7 +43,7 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} {mα : MeasurableSpace α}
 
-/-- The measure obtained by weighting `μ` by `w` and normalizing its total mass.
+/-- The measure obtained by weighting {lean}`μ` by {lean}`w` and normalizing its total mass.
 
 If the total weight is zero or infinite, this is the zero measure. -/
 noncomputable def weighted (μ : Measure α) (w : α → ℝ≥0) : Measure α :=
@@ -148,9 +153,9 @@ theorem restrict_mutuallySingular_weighted {μ : Measure α} {w : α → ℝ≥0
     exact measure_mono_null (fun x hx => hx.1 hx.2) measure_empty
   · simpa using ae_iff.1 (ae_weighted_ne_zero hw)
 
-/-- For an almost everywhere measurable weight with positive finite total weight `Z`, the base
+/-- For an almost everywhere measurable weight with positive finite total weight $`Z`, the base
 measure is its restriction to the zero set of the weight plus the weighted measure with density
-`Z / w`. -/
+$`Z / w`. -/
 theorem eq_restrict_add_withDensity_weighted {μ : Measure α} {w : α → ℝ≥0}
     (hw : AEMeasurable w μ) (h0 : ∫⁻ x, (w x : ℝ≥0∞) ∂μ ≠ 0)
     (hfin : ∫⁻ x, (w x : ℝ≥0∞) ∂μ ≠ ∞) :
@@ -231,9 +236,9 @@ theorem rnDeriv_weighted (μ : Measure α) [SigmaFinite μ] {w : α → ℝ≥0}
   rw [weighted_eq_withDensity μ hw]
   exact rnDeriv_withDensity₀ μ (aemeasurable_const.mul hw.coe_nnreal_ennreal)
 
-/-- For an almost-everywhere measurable weight `w` with finite total weight, integrability under
-the weighted law is weighted integrability under its base measure. A zero total weight is allowed:
-then the weighted law is zero and `w = 0` almost everywhere, so both sides hold. -/
+/-- For an almost-everywhere measurable weight {lean}`w` with finite total weight, integrability
+under the weighted law is weighted integrability under its base measure. A zero total weight is
+allowed: then the weighted law is zero and $`w = 0` almost everywhere, so both sides hold. -/
 theorem integrable_weighted_iff {μ : Measure α} {w : α → ℝ≥0} (hw : AEMeasurable w μ)
     (hfin : ∫⁻ x, (w x : ℝ≥0∞) ∂μ ≠ ∞)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : α → E} :
@@ -245,7 +250,7 @@ theorem integrable_weighted_iff {μ : Measure α} {w : α → ℝ≥0} (hw : AEM
 
 /-- Integration against a weighted law is weighted integration divided by the total weight.
 
-This formula also covers a zero or infinite normalizing constant, when `μ.weighted w`
+This formula also covers a zero or infinite normalizing constant, when {lean}`μ.weighted w`
 is the zero measure. -/
 theorem integral_weighted {μ : Measure α} {w : α → ℝ≥0} (hw : AEMeasurable w μ)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : α → E) :
@@ -264,8 +269,8 @@ theorem lintegral_weighted {μ : Measure α} {w : α → ℝ≥0} (hw : AEMeasur
     lintegral_withDensity_eq_lintegral_mul_non_measurable₀ _ hw.coe_nnreal_ennreal (by simp)]
   simp only [Pi.mul_apply]
 
-/-- If reweighting `μ` by `w` gives a positive finite multiple of a probability measure `ν`, then
-`ν` is the weighted law of `μ`. -/
+/-- If reweighting {lean}`μ` by {lean}`w` gives a positive finite multiple of a probability measure
+{lean}`ν`, then {lean}`ν` is the weighted law of {lean}`μ`. -/
 theorem weighted_eq_of_withDensity_eq_smul {μ ν : Measure α} [IsProbabilityMeasure ν]
     {w : α → ℝ≥0} {c : ℝ≥0∞} (hc0 : c ≠ 0) (hc : c ≠ ∞)
     (h : (μ.withDensity fun x => (w x : ℝ≥0∞)) = c • ν) : μ.weighted w = ν := by
@@ -301,8 +306,8 @@ theorem weighted_weighted {μ : Measure α} {w v : α → ℝ≥0} (hw : AEMeasu
   rw [ENNReal.mul_inv (.inl (ENNReal.inv_ne_zero.2 hwfin)) (.inl (ENNReal.inv_ne_top.2 h0)),
     inv_inv, mul_mul_mul_comm, ENNReal.mul_inv_cancel h0 hwfin, one_mul]
 
-/-- The size-biased law `μ.weighted (fun k ↦ k)` on `ℕ` gives no mass to `0`, so shifting it down
-by one and back up recovers it. -/
+/-- The size-biased law {lean}`μ.weighted (fun k ↦ k)` on $`\mathbb{N}` gives no mass to $`0`, so
+shifting it down by one and back up recovers it. -/
 theorem map_add_one_map_weighted_sub_one (μ : Measure ℕ) :
     ((μ.weighted fun k : ℕ ↦ (k : ℝ≥0)).map (· - 1)).map (· + 1) =
       μ.weighted fun k : ℕ ↦ (k : ℝ≥0) := by

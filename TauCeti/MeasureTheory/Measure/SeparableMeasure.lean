@@ -10,44 +10,50 @@ public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Topology.Sequences
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable measures and the pseudometric space of finite-measure sets
 
-A measure `μ` is separable (`MeasureTheory.IsSeparable μ`) when a countable family of measurable
-sets approximates every measurable set of finite measure, in the measure of the symmetric
-difference. This file identifies separability of `μ` with separability of the space of measurable
-sets of finite measure with the pseudo-distance `μ(s ∆ t)`, the finite-measure part of Mathlib's
-`MeasureTheory.MeasuredSets`. This is a pseudometric space, not a metric space: distinct sets that
-agree almost everywhere are at distance zero. The statement here is about the pseudometric space
-itself, not about its metric quotient, which identifies sets that are equal almost everywhere.
+A measure $`\mu` is separable ({name}`MeasureTheory.IsSeparable` $`\mu`) when a countable family of
+measurable sets approximates every measurable set of finite measure, in the measure of the symmetric
+difference. This file identifies separability of $`\mu` with separability of the space of measurable
+sets of finite measure with the pseudo-distance $`\mu(s \mathbin{\Delta} t)`, the finite-measure
+part of Mathlib's {name}`MeasureTheory.MeasuredSets`. This is a pseudometric space, not a metric
+space: distinct sets that agree almost everywhere are at distance zero. The statement here is about
+the pseudometric space itself, not about its metric quotient, which identifies sets that are equal
+almost everywhere.
 
-The file also describes the structure of a separable measure. The space splits into two
-measurable parts `S₀` and `S₁ = ⋃ n, A n` for sets `A n` of finite measure: on `S₀` every set has
-measure `0` or `∞`, so every set of finite measure meets `S₀` in a null set, and `μ` restricted to
-`S₁` is σ-finite and generated modulo null sets by the `A n`. Conversely, such a decomposition
-makes `μ` separable. For `1 ≤ p < ∞` the Bochner space `Lᵖ(μ; E)` therefore lives on `S₁`
-(`TauCeti.extendByZeroRestrictEquiv`), and its separability is a statement about the σ-finite,
-countably generated part of `μ`.
+The file also describes the structure of a separable measure. The space splits into two measurable
+parts $`S_0` and $`S_1 = \bigcup n, A n` for sets $`A(n)` of finite measure: on $`S_0` every set has
+measure $`0` or $`\infty`, so every set of finite measure meets $`S_0` in a null set, and $`\mu`
+restricted to $`S_1` is σ-finite and generated modulo null sets by the $`A(n)`. Conversely, such a
+decomposition makes $`\mu` separable. For $`1 \le p < \infty` the Bochner space $`L^p(\mu; E)`
+therefore lives on $`S_1`
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.ExtendByZero")}`TauCeti.extendByZeroRestrictEquiv`),
+and its separability is a statement about the σ-finite, countably generated part of $`\mu`.
 
 ## Main results
 
-* `TauCeti.mem_closure_iff_measure_symmDiff_lt`: closure in the finite-measure sets is
+* {forward}`TauCeti.mem_closure_iff_measure_symmDiff_lt`: closure in the finite-measure sets is
   approximation in the measure of the symmetric difference.
-* `TauCeti.isSeparable_iff_separableSpace_measuredSets_measure_ne_top`: `μ` is separable exactly
-  when the measurable sets of finite measure, with the pseudo-distance `μ(s ∆ t)`, form a
-  separable space.
-* `TauCeti.exists_tendsto_measure_symmDiff_of_isSeparable` gives a sequence that converges in
-  measure to a member of an uncountable family of sets of finite measure.
-* `TauCeti.exists_measurableSet_generateFrom_ae_eq`: a set approximated in measure by members of
-  a family agrees almost everywhere with a set of the σ-algebra the family generates.
-* `TauCeti.isSeparable_of_isSeparable_restrict`: a measure separable on `s` is separable when
-  every measurable subset of `sᶜ` has measure `0` or `∞`.
-* `TauCeti.isSeparable_of_forall_ae_eq_measurableSet`: a σ-finite measure that is countably
+* {forward}`TauCeti.isSeparable_iff_separableSpace_measuredSets_measure_ne_top`: $`\mu` is separable
+  exactly when the measurable sets of finite measure, with the pseudo-distance
+  $`\mu(s \mathbin{\Delta} t)`, form a separable space.
+* {forward}`TauCeti.exists_tendsto_measure_symmDiff_of_isSeparable` gives a sequence that converges
+  in measure to a member of an uncountable family of sets of finite measure.
+* {forward}`TauCeti.exists_measurableSet_generateFrom_ae_eq`: a set approximated in measure by
+  members of a family agrees almost everywhere with a set of the σ-algebra the family generates.
+* {forward}`TauCeti.isSeparable_of_isSeparable_restrict`: a measure separable on $`s` is separable
+  when every measurable subset of $`s^c` has measure $`0` or $`\infty`.
+* {forward}`TauCeti.isSeparable_of_forall_ae_eq_measurableSet`: a σ-finite measure that is countably
   generated modulo null sets is separable.
-* `TauCeti.exists_seq_ae_generateFrom` and `TauCeti.isSeparable_iff_exists_seq_ae_generateFrom`:
-  the decomposition of a separable measure into a purely infinite part and a part generated
-  modulo null sets by countably many sets of finite measure, and the converse.
+* {forward}`TauCeti.exists_seq_ae_generateFrom` and
+  {forward}`TauCeti.isSeparable_iff_exists_seq_ae_generateFrom`: the decomposition of a separable
+  measure into a purely infinite part and a part generated modulo null sets by countably many sets
+  of finite measure, and the converse.
 
 ## References
 
@@ -64,9 +70,9 @@ namespace TauCeti
 
 variable {α : Type*} [mα : MeasurableSpace α] {μ : Measure α}
 
-/-- In the measurable sets of finite measure with the pseudo-distance `μ(s ∆ t)`, a set `s` lies
-in the closure of a family `D` exactly when every `ε > 0` admits some `t ∈ D` with
-`μ(s ∆ t) < ε`. -/
+/-- In the measurable sets of finite measure with the pseudo-distance $`\mu(s \mathbin{\Delta} t)`,
+a set {lean}`s` lies in the closure of a family {lean}`D` exactly when every $`\varepsilon > 0`
+admits some $`t \in D` with $`\mu(s \mathbin{\Delta} t) < \varepsilon`. -/
 theorem mem_closure_iff_measure_symmDiff_lt {s : {s : MeasuredSets μ // μ s ≠ ∞}}
     {D : Set {s : MeasuredSets μ // μ s ≠ ∞}} :
     s ∈ closure D ↔ ∀ ε : ℝ, 0 < ε →
@@ -77,8 +83,9 @@ theorem mem_closure_iff_measure_symmDiff_lt {s : {s : MeasuredSets μ // μ s �
   obtain ⟨t, htD, hst⟩ := h r (ENNReal.ofReal_pos.1 hr0)
   exact ⟨t, htD, hst.trans hrε⟩
 
-/-- A measure `μ` is separable exactly when the measurable sets of finite measure, with the
-pseudo-distance `μ(s ∆ t)` of `MeasureTheory.MeasuredSets`, form a separable space. -/
+/-- A measure {lean}`μ` is separable exactly when the measurable sets of finite measure, with the
+pseudo-distance $`\mu(s \mathbin{\Delta} t)` of {name}`MeasureTheory.MeasuredSets`, form a separable
+space. -/
 theorem isSeparable_iff_separableSpace_measuredSets_measure_ne_top :
     IsSeparable μ ↔ SeparableSpace {s : MeasuredSets μ // μ s ≠ ∞} := by
   constructor
@@ -136,10 +143,11 @@ theorem exists_tendsto_measure_symmDiff_of_isSeparable [IsSeparable μ]
   simp_rw [hm]
   exact he
 
-/-- **A set approximated by a family agrees almost everywhere with a set of the σ-algebra it
-generates.** If a set `s` is approximated arbitrarily well by members of `𝒞`, in the measure of
-the symmetric difference, then `s` agrees almost everywhere with a set measurable for
-`generateFrom 𝒞`. Neither `s` nor the members of `𝒞` need be measurable. -/
+/-- *A set approximated by a family agrees almost everywhere with a set of the σ-algebra it
+generates.* If a set {lean}`s` is approximated arbitrarily well by members of {lean}`𝒞`, in the
+measure of the symmetric difference, then {lean}`s` agrees almost everywhere with a set measurable
+for $`\operatorname{generateFrom}(\mathcal{C})`. Neither {lean}`s` nor the members of {lean}`𝒞` need
+be measurable. -/
 theorem exists_measurableSet_generateFrom_ae_eq {𝒞 : Set (Set α)} {s : Set α}
     (h : ∀ ε : ℝ≥0∞, 0 < ε → ∃ t ∈ 𝒞, μ (s ∆ t) < ε) :
     ∃ u, MeasurableSet[generateFrom 𝒞] u ∧ s =ᵐ[μ] u := by
@@ -159,10 +167,10 @@ theorem exists_measurableSet_generateFrom_ae_eq {𝒞 : Set (Set α)} {s : Set �
   exact ne_top_of_le_ne_top ENNReal.one_ne_top
     ((tsum_le_tsum fun n ↦ (hst n).le).trans hδ.le)
 
-/-- **Separability on the complement of a purely infinite part.** If every measurable subset of
-`sᶜ` has measure `0` or `∞`, then a measure that is separable on the measurable set `s` is
-separable: a measurable set of finite measure is null off `s`. This extends Mathlib's instance
-for s-finite measures on countably generated spaces, where `s` is `μ.sigmaFiniteSet`. -/
+/-- *Separability on the complement of a purely infinite part.* If every measurable subset of $`s^c`
+has measure $`0` or $`\infty`, then a measure that is separable on the measurable set {lean}`s` is
+separable: a measurable set of finite measure is null off {lean}`s`. This extends Mathlib's instance
+for s-finite measures on countably generated spaces, where {lean}`s` is {lean}`μ.sigmaFiniteSet`. -/
 theorem isSeparable_of_isSeparable_restrict {s : Set α} (hs : MeasurableSet s)
     (h : ∀ t ⊆ sᶜ, MeasurableSet t → μ t = 0 ∨ μ t = ∞) [IsSeparable (μ.restrict s)] :
     IsSeparable μ where
@@ -186,10 +194,11 @@ theorem isSeparable_of_isSeparable_restrict {s : Set α} (hs : MeasurableSet s)
       tauto
     rwa [← measure_inter_add_sdiff _ hs, h₁, h₂, ht0, add_zero, ← Measure.restrict_apply' hs]
 
-/-- **A σ-finite measure that is countably generated modulo null sets is separable.** If every
-measurable set agrees almost everywhere with a set of a countably generated sub-σ-algebra `m₀`,
-then a σ-finite measure is separable. This extends `MeasureTheory.isSeparable_of_sigmaFinite`,
-the case where `m₀` is the whole σ-algebra. -/
+/-- *A σ-finite measure that is countably generated modulo null sets is separable.* If every
+measurable set agrees almost everywhere with a set of a countably generated sub-σ-algebra
+{lean}`m₀`, then a σ-finite measure is separable. This extends
+{name}`MeasureTheory.isSeparable_of_sigmaFinite`, the case where {lean}`m₀` is the whole σ-algebra.
+-/
 theorem isSeparable_of_forall_ae_eq_measurableSet [SigmaFinite μ] {m₀ : MeasurableSpace α}
     [hm₀ : @CountablyGenerated α m₀] (hm : m₀ ≤ mα)
     (h : ∀ t, MeasurableSet[mα] t → ∃ u, MeasurableSet[m₀] u ∧ t =ᵐ[μ] u) :
@@ -221,14 +230,15 @@ theorem isSeparable_of_forall_ae_eq_measurableSet [SigmaFinite μ] {m₀ : Measu
   rwa [measure_congr (htv.symmDiff EventuallyEqSet.rfl),
     ← trim_measurableSet_eq hm (hv.symmDiff (h𝒜.measurable a ha))]
 
-/-- **Decomposition of a separable measure.** A separable measure `μ` admits measurable sets
-`A n` of finite measure such that, with `S₁ = ⋃ n, A n`:
-* every subset of the complement `S₀ = S₁ᶜ` has measure `0` or `∞`;
-* every measurable set agrees `μ.restrict S₁`-almost everywhere with a set of the σ-algebra
-  generated by the `A n`.
+/-- *Decomposition of a separable measure.* A separable measure {lean}`μ` admits measurable sets
+$`A(n)` of finite measure such that, with $`S_1 = \bigcup n, A n`:
+* every subset of the complement $`S_0 = S_1^c` has measure $`0` or $`\infty`;
+* every measurable set agrees $`\mu|_{S_1}`-almost everywhere with a set of the σ-algebra
+  generated by the $`A(n)`.
 
-The restriction `μ.restrict S₁` is σ-finite (`MeasureTheory.Measure.sigmaFinite_restrict_iUnion`),
-and the converse holds (`TauCeti.isSeparable_iff_exists_seq_ae_generateFrom`). -/
+The restriction $`\mu|_{S_1}` is σ-finite
+({name}`MeasureTheory.Measure.sigmaFinite_restrict_iUnion`), and the converse holds
+({forward}`TauCeti.isSeparable_iff_exists_seq_ae_generateFrom`). -/
 theorem exists_seq_ae_generateFrom [IsSeparable μ] :
     ∃ A : ℕ → Set α, (∀ n, MeasurableSet (A n)) ∧ (∀ n, μ (A n) ≠ ∞) ∧
       (∀ t ⊆ (⋃ n, A n)ᶜ, μ t = 0 ∨ μ t = ∞) ∧
@@ -271,11 +281,11 @@ theorem exists_seq_ae_generateFrom [IsSeparable μ] :
     rw [inter_iUnion]
     exact EventuallyEqSet.countable_iUnion htu
 
-/-- **Characterization of separable measures by decomposition**, as in the proof of Proposition
-1.2.29 of Hytönen, van Neerven, Veraar and Weis. A measure `μ` is separable exactly when there are
-measurable sets `A n` of finite measure such that every subset of `(⋃ n, A n)ᶜ` has measure `0`
-or `∞`, and every measurable set agrees `μ.restrict (⋃ n, A n)`-almost everywhere with a set of
-the σ-algebra generated by the `A n`. -/
+/-- *Characterization of separable measures by decomposition*, as in the proof of Proposition 1.2.29
+of Hytönen, van Neerven, Veraar and Weis. A measure {lean}`μ` is separable exactly when there are
+measurable sets $`A(n)` of finite measure such that every subset of $`(\bigcup n, A n)^c` has
+measure $`0` or $`\infty`, and every measurable set agrees $`\mu|_{\bigcup_n A(n)}`-almost
+everywhere with a set of the σ-algebra generated by the $`A(n)`. -/
 theorem isSeparable_iff_exists_seq_ae_generateFrom :
     IsSeparable μ ↔ ∃ A : ℕ → Set α, (∀ n, MeasurableSet (A n)) ∧ (∀ n, μ (A n) ≠ ∞) ∧
       (∀ t ⊆ (⋃ n, A n)ᶜ, μ t = 0 ∨ μ t = ∞) ∧

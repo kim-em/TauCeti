@@ -7,26 +7,29 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovHausdorffProkhorov.Distance
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.MetricCoupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The correspondence bound for the Gromov–Hausdorff–Prokhorov distance
 
-A correspondence `C` of distortion at most `2 * η`, together with a coupling of two measures that
-gives mass at most `ε` to `Cᶜ`, bounds the cost of the explicit bounded-infimum metric coupling by
-`η + max η ε`, and hence bounds the Gromov–Hausdorff–Prokhorov distance by the same quantity. The
-Hausdorff term is at most `η`, and the glued Lévy–Prokhorov term is at most `max η ε`. Neither
-closedness nor measurability of `C` is needed: all exceptional sets are evaluated by the outer
-measure.
+A correspondence $`C` of distortion at most $`2 \cdot \eta`, together with a coupling of two
+measures that gives mass at most $`\varepsilon` to $`C^c`, bounds the cost of the explicit
+bounded-infimum metric coupling by $`\eta + \max \eta \varepsilon`, and hence bounds the
+Gromov–Hausdorff–Prokhorov distance by the same quantity. The Hausdorff term is at most $`\eta`, and
+the glued Lévy–Prokhorov term is at most $`\max \eta \varepsilon`. Neither closedness nor
+measurability of $`C` is needed: all exceptional sets are evaluated by the outer measure.
 
 ## Main results
 
-* `TauCeti.ghpCost_le_of_isCorrespondence`: the correspondence bound for one explicit metric
-  coupling.
-* `TauCeti.ghpEDist_le_of_isCorrespondence`: the corresponding bound on the distance.
+* {forward}`TauCeti.ghpCost_le_of_isCorrespondence`: the correspondence bound for one explicit
+  metric coupling.
+* {forward}`TauCeti.ghpEDist_le_of_isCorrespondence`: the corresponding bound on the distance.
 
 ## References
 
-* G. Miermont, *Tessellations of random maps of arbitrary genus*, Ann. Sci. Éc. Norm. Supér. 42
+* G. Miermont, _Tessellations of random maps of arbitrary genus_, Ann. Sci. Éc. Norm. Supér. 42
   (2009), 725–781; read in arXiv:0712.3688v2, Proposition 6, (23), and its proof, pp. 39–40.
   Miermont uses the maximum convention and a compact correspondence; here the cost is a sum and the
   correspondence need be neither closed nor measurable.
@@ -43,9 +46,9 @@ universe u v
 
 namespace TauCeti
 
-/-- A correspondence of distortion at most `2 * η` and a coupling of the measures giving mass at
-most `ε` to its complement bound the cost of the explicit bounded-infimum metric coupling by
-`η + max η ε`. -/
+/-- A correspondence of distortion at most $`2 \cdot \eta` and a coupling of the measures giving
+mass at most {lean}`ε` to its complement bound the cost of the explicit bounded-infimum metric
+coupling by {lean}`η + max η ε`. -/
 theorem ghpCost_le_of_isCorrespondence {X : Type u} {Y : Type v}
     [PseudoMetricSpace X] [MeasurableSpace X] [PseudoMetricSpace Y] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} {C : Set (X × Y)} (hC : IsCorrespondence C)
@@ -65,9 +68,9 @@ theorem ghpCost_le_of_isCorrespondence {X : Type u} {Y : Type v}
     _ ≤ ε := hε
     _ ≤ δ := (le_max_right η ε).trans hδ.le
 
-/-- On pseudometric spaces with any σ-algebras, a correspondence `C` of distortion at most `2 * η`
-and a coupling of the measures whose outer mass on `Cᶜ` is at most `ε` bound the
-Gromov–Hausdorff–Prokhorov distance by `η + max η ε`. -/
+/-- On pseudometric spaces with any σ-algebras, a correspondence {lean}`C` of distortion at most
+$`2 \cdot \eta` and a coupling of the measures whose outer mass on $`C^c` is at most {lean}`ε` bound
+the Gromov–Hausdorff–Prokhorov distance by {lean}`η + max η ε`. -/
 theorem ghpEDist_le_of_isCorrespondence {X : Type u} {Y : Type v}
     [PseudoMetricSpace X] [MeasurableSpace X] [PseudoMetricSpace Y] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} {C : Set (X × Y)} (hC : IsCorrespondence C)

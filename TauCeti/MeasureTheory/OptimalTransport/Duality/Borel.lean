@@ -17,58 +17,63 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Lebesgue.Add
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong Kantorovich duality for bounded Borel costs
 
 This file proves strong Kantorovich duality on Polish spaces for bounded Borel measurable costs
-`c : X × Y → ℝ≥0∞` (`c ≤ B` for a finite constant `B : ℝ≥0`), with the dual supremum taken over
-either bounded Borel measurable potential pairs or integrable potential pairs. This supplies the
-bounded-cost core behind relaxed Borel Kantorovich duality in
-`TauCeti.MeasureTheory.OptimalTransport.Duality.Relaxed`.
+$`c : X \times Y \to \mathbb{R}\ge0\infty` ($`c \le B` for a finite constant $`B : \mathbb{R}\ge0`),
+with the dual supremum taken over either bounded Borel measurable potential pairs or integrable
+potential pairs. This supplies the bounded-cost core behind relaxed Borel Kantorovich duality in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Duality.Relaxed`.
 
-Continuous potentials do not suffice even for `{0, 1}`-valued Borel costs: on `[0, 1]` with
-Lebesgue measure, the indicator of `([0, 1] \ ℚ) × [0, 1]` has transport cost `1`, whereas density
-of `ℚ` forces every continuous dual-feasible pair to satisfy `φ x + ψ y ≤ 0` everywhere.
+Continuous potentials do not suffice even for $`\{0, 1\}`-valued Borel costs: on $`[0, 1]` with
+Lebesgue measure, the indicator of $`([0, 1] \setminus \mathbb{Q}) \times [0, 1]` has transport cost
+$`1`, whereas density of $`\mathbb{Q}` forces every continuous dual-feasible pair to satisfy
+$`\varphi x + \psi y \le 0` everywhere.
 
 ## Proof outline
 
-Subtracting a bounded Borel cost `c ≤ B` from `B` flips primal minimization and dual maximization
-into primal maximization `sup_π ∫⁻ f dπ` and `[0, B]`-valued Borel upper-envelope minimization
-`inf_{u + v ≥ f} (∫⁻ u dμ + ∫⁻ v dν)` for `f = B - c`.
+Subtracting a bounded Borel cost $`c \le B` from $`B` flips primal minimization and dual
+maximization into primal maximization $`\sup_\pi \int^{-} f \, d\pi` and $`[0, B]`-valued Borel
+upper-envelope minimization
+$`\inf_{u + v \ge f} \left(\int^{-} u \, d\mu + \int^{-} v \, d\nu\right)` for $`f = B - c`.
 
-1. **Agreement and downward continuity on upper-semicontinuous functions.** For upper-semicontinuous
-   `g ≤ B`, `B - g` is lower semicontinuous, so Polish lower-semicontinuous duality equates the two
-   functionals, while tightness of couplings (`TauCeti.transportCost_iSup_eq_iSup`) gives downward
-   continuity along decreasing upper-semicontinuous sequences.
-2. **Upward continuity via `L²` tail convex combinations.** Along any increasing sequence of
-   `[0, B]`-valued functions, almost-minimizing envelopes form bounded sequences in `L²(μ)` and
-   `L²(ν)`. Passing to jointly almost everywhere convergent finite tail convex combinations
-   (`TauCeti.exists_tendsto_sum_smul_toLp_and_ae_prod_of_isBounded_range`) and taking pointwise
-   `limsup` preserves measurability, `[0, B]` bounds, marginal integrals, and the upper-envelope
-   inequality in the limit.
-3. **Choquet capacitability on finite-level subgraphs.** Lifting a `[0, 1]`-valued Borel integrand
-   `f` to its `N`-level subgraph in `(X × Y) × Fin N` turns the upper-envelope functional into a
-   Choquet capacity (`TauCeti.IsChoquetCapacity`). Inner compact approximation of analytic sets
-   (`TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`) reduces Borel `f` to compact sets,
-   whose slice counts are upper semicontinuous.
+1. *Agreement and downward continuity on upper-semicontinuous functions.* For upper-semicontinuous
+   $`g \le B`, $`B - g` is lower semicontinuous, so Polish lower-semicontinuous duality equates the
+   two functionals, while tightness of couplings ({name}`TauCeti.transportCost_iSup_eq_iSup`) gives
+   downward continuity along decreasing upper-semicontinuous sequences.
+2. *Upward continuity via $`L^2` tail convex combinations.* Along any increasing sequence of
+   $`[0, B]`-valued functions, almost-minimizing envelopes form bounded sequences in $`L^2(\mu)` and
+   $`L^2(\nu)`. Passing to jointly almost everywhere convergent finite tail convex combinations
+   ({name}`TauCeti.exists_tendsto_sum_smul_toLp_and_ae_prod_of_isBounded_range`) and taking
+   pointwise $`\limsup` preserves measurability, $`[0, B]` bounds, marginal integrals, and the
+   upper-envelope inequality in the limit.
+3. *Choquet capacitability on finite-level subgraphs.* Lifting a $`[0, 1]`-valued Borel integrand
+   $`f` to its $`N`-level subgraph in {forward_lean}`(X × Y) × Fin N` turns the upper-envelope
+   functional into a Choquet capacity ({name}`TauCeti.IsChoquetCapacity`). Inner compact
+   approximation of analytic sets ({name}`TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`)
+   reduces Borel $`f` to compact sets, whose slice counts are upper semicontinuous.
 
 ## Main statements
 
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le` and
-  `TauCeti.transportCost_eq_sSup_ofReal_kantorovichDualValue_bounded_measurable_of_le` — **strong
-  Kantorovich duality for bounded Borel costs** over bounded Borel measurable potentials;
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_measurable_of_le` and
-  `TauCeti.transportCost_eq_sSup_ofReal_kantorovichDualValue_integrable_of_measurable_of_le` —
-  **strong Kantorovich duality for bounded Borel costs** over integrable potentials.
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le` and
+  {forward}`TauCeti.transportCost_eq_sSup_ofReal_kantorovichDualValue_bounded_measurable_of_le` —
+  *strong Kantorovich duality for bounded Borel costs* over bounded Borel measurable potentials;
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_measurable_of_le` and
+  {forward}`TauCeti.transportCost_eq_sSup_ofReal_kantorovichDualValue_integrable_of_measurable_of_le`
+  — *strong Kantorovich duality for bounded Borel costs* over integrable potentials.
 
 ## References
 
 * M. Beiglböck, C. Léonard and W. Schachermayer, *A general duality theorem for the
   Monge--Kantorovich transport problem*, Studia Math. 209 (2012), 151--167, Proposition 2.1.
-* H. G. Kellerer, *Duality theorems for marginal problems*, Z. Wahrsch. Verw. Gebiete 67 (1984),
+* H. G. Kellerer, _Duality theorems for marginal problems_, Z. Wahrsch. Verw. Gebiete 67 (1984),
   399--432.
-* G. Choquet, *Theory of capacities*, Ann. Inst. Fourier 5 (1954), 131--295.
+* G. Choquet, _Theory of capacities_, Ann. Inst. Fourier 5 (1954), 131--295.
 -/
 
 public section
@@ -87,13 +92,13 @@ section UpperEnvelope
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y}
 
-/-- Maximum coupling integral `sup_π ∫⁻ f dπ` of a nonnegative integrand, used internally to flip
-bounded Borel minimization into a Choquet-capacitable maximization problem. -/
+/-- Maximum coupling integral $`\sup_\pi \int^{-} f \, d\pi` of a nonnegative integrand, used
+internally to flip bounded Borel minimization into a Choquet-capacitable maximization problem. -/
 private def primalMaxValue (μ : Measure X) (ν : Measure Y) (f : X × Y → ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ (π : Measure (X × Y)) (_ : IsCoupling π μ ν), ∫⁻ z, f z ∂π
 
-/-- Infimum of `∫⁻ u dμ + ∫⁻ v dν` over `[0, B]`-valued measurable upper-envelope pairs
-`u x + v y ≥ f (x, y)`. -/
+/-- Infimum of $`\int^{-} u \, d\mu + \int^{-} v \, d\nu` over $`[0, B]`-valued measurable
+upper-envelope pairs $`u x + v y \ge f (x, y)`. -/
 private def dualUpperValue (B : ℝ≥0) (μ : Measure X) (ν : Measure Y)
     (f : X × Y → ℝ≥0∞) : ℝ≥0∞ :=
   ⨅ (u : X → ℝ≥0∞) (_ : Measurable u) (_ : ∀ x, u x ≤ B)
@@ -172,11 +177,12 @@ private lemma primalMaxValue_eq_sub_transportCost [IsProbabilityMeasure μ]
   · simp [hπ, hπ_eq hπ]
   · simp [hπ]
 
-/-! ### Upward continuity of the upper-envelope functional via `L²` tail convex hulls -/
+/-! ### Upward continuity of the upper-envelope functional via $`L^2` tail convex hulls -/
 
-/-- Given measurable upper-envelope sequences bounded above by `B` that converge `μ`- and `ν`-almost
-everywhere with marginal integral sums at most `M`, taking pointwise `limsup` produces a measurable
-`[0, B]`-valued upper envelope for `⨆ n, fs n` and bounds `dualUpperValue` by `M`. -/
+/-- Given measurable upper-envelope sequences bounded above by {lean}`B` that converge {lean}`μ`-
+and {lean}`ν`-almost everywhere with marginal integral sums at most {lean}`M`, taking pointwise
+{name}`limsup` produces a measurable $`[0, B]`-valued upper envelope for {lean}`⨆ n, fs n` and
+bounds {name}`dualUpperValue` by {lean}`M`. -/
 private lemma dualUpperValue_iSup_le_of_tendsto_ae [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     {B : ℝ≥0} {fs : ℕ → X × Y → ℝ≥0∞} (hmono : Monotone fs)
     {u' : ℕ → X → ℝ} {v' : ℕ → Y → ℝ}
@@ -227,9 +233,10 @@ private lemma dualUpperValue_iSup_le_of_tendsto_ae [IsFiniteMeasure μ] [IsFinit
     (Measurable.limsup fun n ↦ (hv'_meas n).ennreal_ofReal) hV_lim_le hUV_lim).trans <|
     le_of_tendsto (hint_u.add hint_v) (.of_forall hM')
 
-/-- Along an increasing sequence of functions dominated by `[0, B]`-valued measurable upper-envelope
-pairs with marginal integral sum at most `M`, passing to jointly almost everywhere convergent `L²`
-tail convex combinations bounds `dualUpperValue` of the supremum by `M`. -/
+/-- Along an increasing sequence of functions dominated by $`[0, B]`-valued measurable
+upper-envelope pairs with marginal integral sum at most {lean}`M`, passing to jointly almost
+everywhere convergent $`L^2` tail convex combinations bounds {name}`dualUpperValue` of the supremum
+by {lean}`M`. -/
 private lemma dualUpperValue_iSup_le [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     {B : ℝ≥0} {fs : ℕ → X × Y → ℝ≥0∞} (hmono : Monotone fs)
     {U : ℕ → X → ℝ≥0∞} {V : ℕ → Y → ℝ≥0∞}
@@ -296,9 +303,9 @@ private lemma dualUpperValue_iSup_le [IsFiniteMeasure μ] [IsFiniteMeasure ν]
       (mul_le_mul_of_nonneg_left (hM (n + i)) zero_le)).trans_eq
       (by rw [← Finset.sum_mul, hsum_w n, one_mul])
 
-/-- **Upward continuity of the bounded Borel upper-envelope functional.** Along any increasing
-sequence of `[0, B]`-valued functions (with no measurability or topology required), `dualUpperValue`
-commutes with the pointwise supremum. -/
+/-- *Upward continuity of the bounded Borel upper-envelope functional.* Along any increasing
+sequence of $`[0, B]`-valued functions (with no measurability or topology required),
+{name}`dualUpperValue` commutes with the pointwise supremum. -/
 private lemma dualUpperValue_iSup_eq [IsFiniteMeasure μ] [IsFiniteMeasure ν] {B : ℝ≥0}
     {fs : ℕ → X × Y → ℝ≥0∞} (hmono : Monotone fs) (hfs_le : ∀ n z, fs n z ≤ B) :
     dualUpperValue B μ ν (fun z ↦ ⨆ n, fs n z) = ⨆ n, dualUpperValue B μ ν (fs n) := by
@@ -329,8 +336,8 @@ end UpperEnvelope
 
 section SliceCount
 
-/-- Slice-counting integrand `z ↦ ∑ k : Fin N, S.indicator 1 (z, k)` associated with a subset
-`S ⊆ Z × Fin N`. -/
+/-- Slice-counting integrand {lean}`fun z ↦ (∑ k : Fin N, S.indicator 1 (z, k) : ℝ≥0∞)` associated
+with a subset $`S \subseteq Z \times \operatorname{Fin}(N)`. -/
 private def sliceCount {Z : Type*} (N : ℕ) (S : Set (Z × Fin N)) (z : Z) : ℝ≥0∞ :=
   ∑ k : Fin N, S.indicator 1 (z, k)
 
@@ -350,8 +357,10 @@ private lemma upperSemicontinuous_sliceCount_of_isClosed {Z : Type*} [Topologica
   rw [heq]
   exact hk_closed.upperSemicontinuous_indicator zero_le_one
 
-/-- Pointwise quantization sandwich `sliceCount N E z ≤ N * f z ≤ sliceCount N E z + 1` for the
-`N`-level subgraph `E = {(z, k) | (k + 1) / N ≤ f z}` of a `[0, 1]`-valued function `f`. -/
+/-- Pointwise quantization sandwich
+$`\operatorname{sliceCount}(N, E, z) \le N \cdot f(z) \le \operatorname{sliceCount}(N, E, z) + 1`
+for the {lean}`N`-level subgraph $`E = \{(z, k) \mid (k + 1) / N \le f(z)\}` of a $`[0, 1]`-valued
+function {lean}`f`. -/
 private lemma sliceCount_subgraph_bounds {Z : Type*} {N : ℕ} (hN_pos : 0 < N)
     {f : Z → ℝ≥0∞} (hf_le : ∀ z, f z ≤ 1) (z : Z) :
     let E : Set (Z × Fin N) := {p | ((p.2.val + 1 : ℕ) : ℝ≥0∞) / N ≤ f p.1}
@@ -394,9 +403,9 @@ variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y]
   {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- Every bounded-continuous pair `(φ, ψ)` feasible for `B - g` with positive dual value shifts and
-truncates to a `[0, B]`-valued measurable upper-envelope pair `(U, V)` for `g` whose marginal
-integral sum is at most `B - kantorovichDualValue μ ν φ ψ`. -/
+/-- Every bounded-continuous pair $`(\varphi, \psi)` feasible for $`B - g` with positive dual value
+shifts and truncates to a $`[0, B]`-valued measurable upper-envelope pair $`(U, V)` for {lean}`g`
+whose marginal integral sum is at most {lean}`B - kantorovichDualValue μ ν φ ψ`. -/
 private lemma dualUpperValue_le_sub_ofReal_kantorovichDualValue {B : ℝ≥0}
     {g : X × Y → ℝ≥0∞} (hg_le : ∀ z, g z ≤ B) {φ : X →ᵇ ℝ} {ψ : Y →ᵇ ℝ}
     (hfeas : DualFeasible (fun z ↦ (((B : ℝ≥0∞) - g z : ℝ≥0∞) : EReal)) φ ψ)
@@ -465,7 +474,7 @@ private lemma dualUpperValue_le_sub_ofReal_kantorovichDualValue {B : ℝ≥0}
 variable [PolishSpace X] [PolishSpace Y]
 
 /-- On Polish spaces, the bounded Borel upper-envelope functional and primal maximization agree on
-every `[0, B]`-valued upper-semicontinuous integrand. -/
+every $`[0, B]`-valued upper-semicontinuous integrand. -/
 private lemma dualUpperValue_eq_primalMaxValue_of_upperSemicontinuous {B : ℝ≥0}
     {g : X × Y → ℝ≥0∞} (hg_usc : UpperSemicontinuous g) (hg_le : ∀ z, g z ≤ B) :
     dualUpperValue B μ ν g = primalMaxValue μ ν g := by
@@ -496,8 +505,8 @@ private lemma dualUpperValue_eq_primalMaxValue_of_upperSemicontinuous {B : ℝ�
   refine ENNReal.le_sub_of_add_le_right (ne_top_of_le_ne_top ENNReal.coe_ne_top hcost_B) ?_
   exact (add_le_add le_rfl hcost_le).trans_eq (add_tsub_cancel_of_le hd_le_B)
 
-/-- Along a decreasing sequence of `[0, B]`-valued upper-semicontinuous functions on a product of
-Polish spaces, `dualUpperValue` commutes with the pointwise infimum. -/
+/-- Along a decreasing sequence of $`[0, B]`-valued upper-semicontinuous functions on a product of
+Polish spaces, {name}`dualUpperValue` commutes with the pointwise infimum. -/
 private lemma dualUpperValue_iInf_eq_of_upperSemicontinuous {B : ℝ≥0}
     {gs : ℕ → X × Y → ℝ≥0∞} (hanti : Antitone gs)
     (husc : ∀ n, UpperSemicontinuous (gs n)) (hle : ∀ n z, gs n z ≤ B) :
@@ -521,8 +530,9 @@ private lemma dualUpperValue_iInf_eq_of_upperSemicontinuous {B : ℝ≥0}
   rw [← primalMaxValue_eq_sub_transportCost (husc n).measurable (hle n),
     dualUpperValue_eq_primalMaxValue_of_upperSemicontinuous (husc n) (hle n)]
 
-/-- For every `N : ℕ`, `S ↦ dualUpperValue N μ ν (sliceCount N S)` is a Choquet capacity on
-`(X × Y) × Fin N`. -/
+/-- For every $`N : \mathbb{N}`,
+{lean}`fun S : Set ((X × Y) × Fin N) ↦ dualUpperValue (N : ℝ≥0) μ ν (sliceCount N S)` is a Choquet
+capacity on {lean}`(X × Y) × Fin N`. -/
 private lemma isChoquetCapacity_dualUpperValue_sliceCount (N : ℕ) :
     IsChoquetCapacity (fun S : Set ((X × Y) × Fin N) ↦
       dualUpperValue (N : ℝ≥0) μ ν (sliceCount N S)) where
@@ -562,8 +572,9 @@ private lemma isChoquetCapacity_dualUpperValue_sliceCount (N : ℕ) :
       (fun n ↦ upperSemicontinuous_sliceCount_of_isClosed (hF n))
       (fun n ↦ sliceCount_le N (F n))
 
-/-- **Strong duality between `dualUpperValue` and `primalMaxValue` for `[0, 1]`-valued Borel
-integrands** on Polish spaces, proved by Choquet capacitability on `(X × Y) × Fin N`. -/
+/-- *Strong duality between {name}`dualUpperValue` and {name}`primalMaxValue` for $`[0, 1]`-valued
+Borel integrands* on Polish spaces, proved by Choquet capacitability on
+{forward_lean}`(X × Y) × Fin N`. -/
 private lemma dualUpperValue_one_eq_primalMaxValue_of_measurable
     {f : X × Y → ℝ≥0∞} (hf_meas : Measurable f) (hf_le : ∀ z, f z ≤ 1) :
     dualUpperValue 1 μ ν f = primalMaxValue μ ν f := by
@@ -621,8 +632,8 @@ private lemma dualUpperValue_one_eq_primalMaxValue_of_measurable
         rw [← mul_assoc, ENNReal.inv_mul_cancel hN0 hNtop, one_mul]
   exact hd_scale.trans ((add_le_add (by gcongr) le_rfl).trans (add_le_add hp_scale hN_lt.le))
 
-/-- **Strong duality between `dualUpperValue` and `primalMaxValue` for `[0, B]`-valued Borel
-integrands** on Polish spaces. -/
+/-- *Strong duality between {name}`dualUpperValue` and {name}`primalMaxValue` for $`[0, B]`-valued
+Borel integrands* on Polish spaces. -/
 private lemma dualUpperValue_eq_primalMaxValue_of_measurable {B : ℝ≥0}
     {f : X × Y → ℝ≥0∞} (hf_meas : Measurable f) (hf_le : ∀ z, f z ≤ B) :
     dualUpperValue B μ ν f = primalMaxValue μ ν f := by
@@ -665,9 +676,10 @@ end PolishAux
 
 /-! ### Strong Kantorovich duality for bounded Borel costs -/
 
-/-- Every `[0, B]`-valued measurable upper-envelope pair `(U, V)` for `B - c` converts into a
-bounded Borel dual-feasible pair `(B - U, -V)` for `c`, bounding `(B : ℝ≥0∞) - b` by
-`dualUpperValue B μ ν (B - c)` whenever `b` bounds all bounded Borel dual values. -/
+/-- Every $`[0, B]`-valued measurable upper-envelope pair $`(U, V)` for $`B - c` converts into a
+bounded Borel dual-feasible pair $`(B - U, -V)` for {lean}`c`, bounding
+$`(B : \mathbb{R}\ge0\infty) - b` by {lean}`dualUpperValue B μ ν (fun z ↦ (B : ℝ≥0∞) - c z)`
+whenever {lean}`b` bounds all bounded Borel dual values. -/
 private lemma sub_le_dualUpperValue_of_upperBounds {X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {c : X × Y → ℝ≥0∞} {B : ℝ≥0} (hB : ∀ z, c z ≤ B) {b : ℝ≥0∞}
@@ -738,10 +750,10 @@ variable {X Y : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] 
   {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   {c : X × Y → ℝ≥0∞}
 
-/-- **Strong Kantorovich duality for bounded Borel costs over bounded measurable potentials.**
-For a Borel measurable cost `c ≤ B` on a product of Polish spaces and two probability measures,
-`transportCost c μ ν` is the least upper bound of the positive parts of the dual values of
-feasible bounded Borel potential pairs `(φ, ψ)`. -/
+/-- *Strong Kantorovich duality for bounded Borel costs over bounded measurable potentials.*
+For a Borel measurable cost $`c \le B` on a product of Polish spaces and two probability measures,
+{lean}`transportCost c μ ν` is the least upper bound of the positive parts of the dual values of
+feasible bounded Borel potential pairs $`(\varphi, \psi)`. -/
 theorem isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le {B : ℝ≥0}
     (hc : Measurable c) (hB : ∀ z, c z ≤ B) :
     IsLUB {r : ℝ≥0∞ | ∃ φ ψ, Measurable φ ∧ Measurable ψ ∧
@@ -790,7 +802,7 @@ theorem transportCost_eq_sSup_ofReal_kantorovichDualValue_bounded_measurable_of_
       ENNReal.ofReal (kantorovichDualValue μ ν φ ψ) = r} :=
   (isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le hc hB).sSup_eq.symm
 
-/-- **Strong Kantorovich duality for bounded Borel costs over integrable potentials.** -/
+/-- *Strong Kantorovich duality for bounded Borel costs over integrable potentials.* -/
 theorem isLUB_ofReal_kantorovichDualValue_integrable_of_measurable_of_le {B : ℝ≥0}
     (hc : Measurable c) (hB : ∀ z, c z ≤ B) :
     IsLUB {r : ℝ≥0∞ | ∃ φ ψ, Integrable φ μ ∧ Integrable ψ ν ∧

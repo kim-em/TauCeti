@@ -12,69 +12,76 @@ public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix
 import TauCeti.Analysis.Convex.AffineOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kantorovich duality on finite spaces
 
 On finite source and target spaces the transport problem is a linear program: minimise
-`∑ i, ∑ j, c (i, j) * A i j` over the transportation matrices `A` with prescribed marginals
-`μ` and `ν`. Its dual maximises `∑ i, μ i * φ i + ∑ j, ν j * ψ j` over the pairs of real
-potentials satisfying `φ i + ψ j ≤ c (i, j)`.
+$`\sum_i \sum_j c(i, j) \cdot A(i, j)` over the transportation matrices $`A` with prescribed
+marginals $`\mu` and $`\nu`. Its dual maximises
+$`\sum_i \mu(i) \cdot \varphi(i) + \sum_j \nu(j) \cdot \psi(j)` over the pairs of real potentials
+satisfying $`\varphi i + \psi j \le c (i, j)`.
 
 This file proves that the two problems have the same value, that both are attained, and that
 a feasible pair of a plan and a potential pair is simultaneously optimal exactly when the plan
 is concentrated on the contact set of the potentials.
 
 Unlike the rest of the theory the cost here is an honest real number, negative values included,
-because a linear program has no reason to be nonnegative. Consequently the primal value is
-measured by `TauCeti.TransportMatrix.cost` rather than by `TauCeti.transportCost`, whose
-`ℝ≥0∞`-valued `lintegral` cannot see cancellation. The two marginal integrals of the dual are
-likewise packaged as `TauCeti.finiteDualValue`, which asks for no measurable structure on the
-two finite spaces; `TauCeti.finiteDualValue_eq_kantorovichDualValue` and
-`TauCeti.TransportMatrix.cost_eq_integral` identify both with the measure-level definitions as
-soon as one is available. The feasibility constraint used here is likewise the real form of the
-canonical `TauCeti.DualFeasible`, by `TauCeti.dualFeasible_ofReal_iff` whenever the cost is
-nonnegative.
+because a linear program has no reason to be nonnegative. Consequently the primal value is measured
+by {name}`TauCeti.TransportMatrix.cost` rather than by {name}`TauCeti.transportCost`, whose
+$`\mathbb{R}\ge0\infty`-valued {name}`MeasureTheory.lintegral` cannot see cancellation. The two
+marginal integrals of the dual are likewise packaged as {forward}`TauCeti.finiteDualValue`, which
+asks for no measurable structure on the two finite spaces;
+{forward}`TauCeti.finiteDualValue_eq_kantorovichDualValue` and
+{forward}`TauCeti.TransportMatrix.cost_eq_integral` identify both with the measure-level definitions
+as soon as one is available. The feasibility constraint used here is likewise the real form of the
+canonical {name}`TauCeti.DualFeasible`, by {name}`TauCeti.dualFeasible_ofReal_iff` whenever the cost
+is nonnegative.
 
 The hard half of the duality is the minimax theorem: the Lagrangian
-`∑ q, (c q - φ q.1 - ψ q.2) * f q + (∑ i, μ i * φ i + ∑ j, ν j * ψ j)`
-is affine in the plan `f`, which ranges over the compact convex standard simplex, and affine
-in the potentials, which range over the whole of `(ι → ℝ) × (κ → ℝ)`. Sion's minimax theorem
-exchanges the two extrema. Taking the potentials unbounded is what forces the extended-real
-codomain: the inner supremum is `⊤` at a plan whose marginals are wrong.
+$`\sum_q (c(q) - \varphi(q_1) - \psi(q_2)) \cdot f(q) + \left(\sum_i \mu(i) \cdot \varphi(i) + \sum_j \nu(j) \cdot \psi(j)\right)`
+is affine in the plan $`f`, which ranges over the compact convex standard simplex, and affine in the
+potentials, which range over the whole of $`(\iota \to \mathbb{R}) \times (\kappa \to \mathbb{R})`.
+Sion's minimax theorem exchanges the two extrema. Taking the potentials unbounded is what forces the
+extended-real codomain: the inner supremum is {lean}`(⊤ : EReal)` at a plan whose marginals are
+wrong.
 
 ## Main definitions
 
-* `TauCeti.finiteDualValue` — the value of a pair of potentials against two probability mass
-  functions. The primal value is `TauCeti.TransportMatrix.cost`, which belongs to the
+* {forward}`TauCeti.finiteDualValue` — the value of a pair of potentials against two probability
+  mass functions. The primal value is {name}`TauCeti.TransportMatrix.cost`, which belongs to the
   transportation-matrix file.
 
 ## Main statements
 
-* `TauCeti.TransportMatrix.finiteDualValue_le_cost` — weak duality;
-* `TauCeti.TransportMatrix.exists_forall_cost_le` and
-  `TauCeti.exists_forall_finiteDualValue_le` — primal and dual attainment;
-* `TauCeti.exists_cost_eq_finiteDualValue` — strong duality, together with both attainments;
-* `TauCeti.exists_isLeast_cost_isGreatest_finiteDualValue` — the same statement read as an
+* {forward}`TauCeti.TransportMatrix.finiteDualValue_le_cost` — weak duality;
+* {forward}`TauCeti.TransportMatrix.exists_forall_cost_le` and
+  {forward}`TauCeti.exists_forall_finiteDualValue_le` — primal and dual attainment;
+* {forward}`TauCeti.exists_cost_eq_finiteDualValue` — strong duality, together with both
+  attainments;
+* {forward}`TauCeti.exists_isLeast_cost_isGreatest_finiteDualValue` — the same statement read as an
   optimal value shared by the two problems;
-* `TauCeti.TransportMatrix.cost_eq_finiteDualValue_iff` — complementary slackness;
-* `TauCeti.TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff` — the optimality
-  certificate: a plan and a feasible pair are optimal for their problems exactly when the plan
-  lives on the contact set of the pair, and
-  `TauCeti.TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff_mem_contactSet` —
-  the same certificate read through `TauCeti.contactSet`;
-* `TauCeti.TransportMatrix.forall_cost_le_iff_exists_forall_add_le_and_support_subset_contactSet`
+* {forward}`TauCeti.TransportMatrix.cost_eq_finiteDualValue_iff` — complementary slackness;
+* {forward}`TauCeti.TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff` — the
+  optimality certificate: a plan and a feasible pair are optimal for their problems exactly when the
+  plan lives on the contact set of the pair, and
+  {forward}`TauCeti.TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff_mem_contactSet`
+  — the same certificate read through {name}`TauCeti.contactSet`;
+* {forward}`TauCeti.TransportMatrix.forall_cost_le_iff_exists_forall_add_le_and_support_subset_contactSet`
   — existential complementary slackness, with finite dual attainment supplying the potentials;
-* `TauCeti.finiteDualValue_eq_kantorovichDualValue` and
-  `TauCeti.TransportMatrix.cost_eq_integral` — the bridges to the measure-level dual
+* {forward}`TauCeti.finiteDualValue_eq_kantorovichDualValue` and
+  {forward}`TauCeti.TransportMatrix.cost_eq_integral` — the bridges to the measure-level dual
   and primal values.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §1.1.2, for the finite duality and complementary slackness.
-* M. Sion, *On general minimax theorems*, Pacific J. Math. 8 (1958), 171--176.
-* `Mathlib.Topology.Sion`, formalized by Antoine Chambert-Loir and Anatole Dedecker.
+* M. Sion, _On general minimax theorems_, Pacific J. Math. 8 (1958), 171--176.
+* {module}`Mathlib.Topology.Sion`, formalized by Antoine Chambert-Loir and Anatole Dedecker.
 -/
 
 public section
@@ -137,7 +144,8 @@ theorem finiteDualValue_mono {φ φ' : ι → ℝ} {ψ ψ' : κ → ℝ} (hφ : 
 Convexity and compactness arguments are run on real-valued plans, which form a closed subset of
 the standard simplex on the product. -/
 
-/-- The standard simplex on `ι × κ`: functions with non-negative values summing to 1. -/
+/-- The standard simplex on $`\iota \times \kappa`: functions with non-negative values summing to 1.
+-/
 private def stdSimplexSet : Set (ι × κ → ℝ) :=
   {f | (∀ q, 0 ≤ f q) ∧ ∑ q, f q = 1}
 
@@ -147,7 +155,7 @@ private def costFun (c : ι × κ → ℝ) (f : ι × κ → ℝ) : ℝ := ∑ q
 /-! ### The algebraic core
 
 The difference between the cost of a plan and the value of a pair of potentials is the total
-mass the plan puts on the pointwise gap `c (i, j) - φ i - ψ j`. -/
+mass the plan puts on the pointwise gap $`c (i, j) - \varphi i - \psi j`. -/
 
 private theorem sum_fst_mul (φ : ι → ℝ) (f : ι × κ → ℝ) :
     ∑ q, φ q.1 * f q = ∑ i, φ i * ∑ j, f (i, j) := by
@@ -175,7 +183,7 @@ theorem cost_sub_finiteDualValue (A : TransportMatrix μ ν) (c : ι × κ → �
   simp only [A.sum_toRealFun_row, A.sum_toRealFun_col, mul_comm]
   ring
 
-/-- **Weak duality** on finite spaces: every dual-feasible pair of potentials is worth at most
+/-- *Weak duality* on finite spaces: every dual-feasible pair of potentials is worth at most
 the cost of every transport plan. -/
 theorem finiteDualValue_le_cost (A : TransportMatrix μ ν) (h : ∀ i j, φ i + ψ j ≤ c (i, j)) :
     finiteDualValue μ ν φ ψ ≤ A.cost c := by
@@ -186,7 +194,7 @@ theorem finiteDualValue_le_cost (A : TransportMatrix μ ν) (h : ∀ i j, φ i +
     linarith
   linarith
 
-/-- **Complementary slackness**: a transport plan and a dual-feasible pair of potentials have
+/-- *Complementary slackness*: a transport plan and a dual-feasible pair of potentials have
 the same value exactly when the plan is concentrated on the contact set of the potentials. -/
 theorem cost_eq_finiteDualValue_iff (A : TransportMatrix μ ν)
     (h : ∀ i j, φ i + ψ j ≤ c (i, j)) :
@@ -266,7 +274,7 @@ theorem realPlans_nonempty (μ : PMF ι) (ν : PMF κ) : (RealPlans μ ν).Nonem
   ⟨(TransportMatrix.independent μ ν).toRealFun,
     TransportMatrix.toRealFun_mem_realPlans _⟩
 
-/-- **Primal attainment**: on finite spaces the transport problem has a minimiser. -/
+/-- *Primal attainment*: on finite spaces the transport problem has a minimiser. -/
 theorem TransportMatrix.exists_forall_cost_le (c : ι × κ → ℝ) (μ : PMF ι) (ν : PMF κ) :
     ∃ A : TransportMatrix μ ν, ∀ B : TransportMatrix μ ν, A.cost c ≤ B.cost c := by
   obtain ⟨f, hf, hmin⟩ := isCompact_realPlans.exists_isMinOn (realPlans_nonempty μ ν)
@@ -279,7 +287,7 @@ theorem TransportMatrix.exists_forall_cost_le (c : ι × κ → ℝ) (μ : PMF �
 
 The dual problem is invariant under the opposite shifts of the two potentials, so its
 supremum is unchanged by restricting to potentials normalised at a base point.  Two infimal
-`c`-transforms turn an arbitrary feasible pair into a normalised one with at least the same
+$`c`-transforms turn an arbitrary feasible pair into a normalised one with at least the same
 value, and normalised pairs are confined to a box. -/
 
 /-- Two infimal transforms and a shift turn a dual-feasible pair into one that is confined to a
@@ -346,7 +354,7 @@ private theorem exists_bounded_of_feasible [Nonempty ι] [Nonempty κ] {M : ℝ}
     · linarith [hmonoφ i, hφ₂ i]
     · linarith [hmonoψ j, hψ₂ j, hmonoψ₃ j]
 
-/-- **Dual attainment**: on finite spaces the dual problem has a maximiser. -/
+/-- *Dual attainment*: on finite spaces the dual problem has a maximiser. -/
 theorem exists_forall_finiteDualValue_le (c : ι × κ → ℝ) (μ : PMF ι) (ν : PMF κ) :
     ∃ φ ψ, (∀ i j, φ i + ψ j ≤ c (i, j)) ∧
       ∀ φ' ψ', (∀ i j, φ' i + ψ' j ≤ c (i, j)) →
@@ -400,10 +408,11 @@ theorem exists_forall_finiteDualValue_le (c : ι × κ → ℝ) (μ : PMF ι) (�
 
 /-! ### Strong duality
 
-The Lagrangian of the transport problem is affine and continuous in the plan, which ranges over
-the compact convex standard simplex, and affine and continuous in the potentials, which range
-over the whole of `(ι → ℝ) × (κ → ℝ)`.  Sion's minimax theorem exchanges the two extrema.  The
-inner supremum is `⊤` at a plan with the wrong marginals, whence the extended-real codomain. -/
+The Lagrangian of the transport problem is affine and continuous in the plan, which ranges over the
+compact convex standard simplex, and affine and continuous in the potentials, which range over the
+whole of $`(\iota \to \mathbb{R}) \times (\kappa \to \mathbb{R})`. Sion's minimax theorem exchanges
+the two extrema. The inner supremum is {lean}`(⊤ : EReal)` at a plan with the wrong marginals,
+whence the extended-real codomain. -/
 
 /-- The Lagrangian of the finite transport problem: the cost of the plan corrected by the two
 marginal constraints, written so that the plan enters linearly through the pointwise gap. -/
@@ -544,7 +553,7 @@ private theorem iInf_lagrangian (c : ι × κ → ℝ) (μ : PMF ι) (ν : PMF �
             Finset.sum_le_sum fun q _ ↦ mul_le_mul_of_nonneg_right (hq₀ q) (hf.1 q)
     linarith
 
-/-- **Kantorovich duality on finite spaces**: the transport problem and its dual have the same
+/-- *Kantorovich duality on finite spaces*: the transport problem and its dual have the same
 value, and both are attained. -/
 theorem exists_cost_eq_finiteDualValue (c : ι × κ → ℝ) (μ : PMF ι) (ν : PMF κ) :
     ∃ (A : TransportMatrix μ ν) (φ : ι → ℝ) (ψ : κ → ℝ),
@@ -614,7 +623,7 @@ theorem exists_isLeast_cost_isGreatest_finiteDualValue (c : ι × κ → ℝ) (�
   · rintro r ⟨φ', ψ', hfeas', rfl⟩
     exact A.finiteDualValue_le_cost hfeas'
 
-/-- **The optimality certificate.** A transport plan and a dual-feasible pair of potentials are
+/-- *The optimality certificate.* A transport plan and a dual-feasible pair of potentials are
 optimal for their respective problems exactly when the plan is concentrated on the contact set
 of the pair. -/
 theorem TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff (A : TransportMatrix μ ν)
@@ -638,9 +647,9 @@ theorem TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff (A : Tr
     · rw [← heq]
       exact A.finiteDualValue_le_cost hfeas'
 
-/-- **The optimality certificate, through the contact set.** The pointwise equality of
-`TauCeti.TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff` says exactly that
-every pair carrying mass lies in `TauCeti.contactSet` of the coerced potentials. -/
+/-- *The optimality certificate, through the contact set.* The pointwise equality of
+{name}`TauCeti.TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff` says exactly that
+every pair carrying mass lies in {name}`TauCeti.contactSet` of the coerced potentials. -/
 theorem TransportMatrix.forall_cost_le_and_forall_finiteDualValue_le_iff_mem_contactSet
     (A : TransportMatrix μ ν) (hfeas : ∀ i j, φ i + ψ j ≤ c (i, j)) :
     ((∀ B : TransportMatrix μ ν, A.cost c ≤ B.cost c) ∧
@@ -668,7 +677,7 @@ theorem TransportMatrix.toPMF_support_subset_contactSet_coe_iff (A : TransportMa
     apply hcontact q.1 q.2
     simpa only [PMF.mem_support_iff, A.toPMF_apply] using hq
 
-/-- **Existential complementary slackness for a finite transport plan.** A transportation
+/-- *Existential complementary slackness for a finite transport plan.* A transportation
 matrix minimizes a real cost exactly when there is a dual-feasible pair of potentials whose
 contact set contains the support of the matrix. Finite Kantorovich duality supplies the
 potentials, so they need not be selected in advance. -/

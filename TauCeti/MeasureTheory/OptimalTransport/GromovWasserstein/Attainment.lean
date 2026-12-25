@@ -10,53 +10,58 @@ public import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 public import TauCeti.MeasureTheory.OptimalTransport.Compactness
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal Gromov–Wasserstein couplings
 
-The Gromov–Wasserstein distance `TauCeti.gromovWassersteinEDist p μ ωX ν ωY` is an infimum of
-distortions over the couplings of `μ` and `ν`. This file proves that the infimum is attained when
-`X` and `Y` are Polish and `μ` and `ν` are Borel probability measures: some coupling has distortion
-equal to the distance. The kernels `ωX` and `ωY` are only assumed almost-everywhere strongly
-measurable, with values in an arbitrary pseudo-extended-metric space `Z`; no continuity, no lower
-semicontinuity, and no separability or completeness of `Z` is needed, and every exponent
-`p : ℝ≥0∞` is allowed, including `p = ∞`. No integrability is assumed either: the optimal value may
-be `∞`.
+The Gromov–Wasserstein distance {name}`TauCeti.gromovWassersteinEDist` p μ ωX ν ωY is an infimum of
+distortions over the couplings of $`\mu` and $`\nu`. This file proves that the infimum is attained
+when $`X` and $`Y` are Polish and $`\mu` and $`\nu` are Borel probability measures: some coupling
+has distortion equal to the distance. The kernels $`\omega_X` and $`\omega_Y` are only assumed
+almost-everywhere strongly measurable, with values in an arbitrary pseudo-extended-metric space
+$`Z`; no continuity, no lower semicontinuity, and no separability or completeness of $`Z` is needed,
+and every exponent $`p : \mathbb{R}\ge0\infty` is allowed, including $`p = \infty`. No integrability
+is assumed either: the optimal value may be $`\infty`.
 
 The proof is the direct method. The couplings form a nonempty weakly compact set
-(`TauCeti.isCompact_setOfPred_isCoupling`), so it suffices that the distortion is
-weakly lower semicontinuous on it (`TauCeti.lowerSemicontinuousOn_gromovWassersteinDistortion`).
-The distortion integrates the discrepancy `edist (ωX (x, x')) (ωY (y, y'))` against the square
-`π ⊗ π`, and this integrand is not lower semicontinuous when the kernels are merely measurable. It
-is continuous, however, on a closed set carrying all but an arbitrarily small part of the mass of
-`π ⊗ π`, *uniformly in the coupling `π`*: by Lusin's theorem `ωX` is continuous on a closed set
-`K ⊆ X × X` with `(μ ⊗ μ) Kᶜ` small, `ωY` on a closed `L ⊆ Y × Y` with `(ν ⊗ ν) Lᶜ` small, and the
-image of `π ⊗ π` on `X × X` is `μ ⊗ μ` and on `Y × Y` is `ν ⊗ ν` whatever `π` is. That uniformity is
-exactly the hypothesis of `TauCeti.lowerSemicontinuousOn_lintegral_comp`. For `p = ∞` the same
-argument is applied to the indicator of `{edist > c}`, whose integral is positive exactly when the
-essential supremum exceeds `c`.
+({name}`TauCeti.isCompact_setOfPred_isCoupling`), so it suffices that the distortion is weakly lower
+semicontinuous on it ({forward}`TauCeti.lowerSemicontinuousOn_gromovWassersteinDistortion`). The
+distortion integrates the discrepancy $`\operatorname{edist}(\omega_X(x, x'), \omega_Y(y, y'))`
+against the square $`\pi \otimes \pi`, and this integrand is not lower semicontinuous when the
+kernels are merely measurable. It is continuous, however, on a closed set carrying all but an
+arbitrarily small part of the mass of $`\pi \otimes \pi`, _uniformly in the coupling $`\pi`_: by
+Lusin's theorem $`\omega_X` is continuous on a closed set $`K \subseteq X \times X` with
+$`(\mu \otimes \mu) K^c` small, $`\omega_Y` on a closed $`L \subseteq Y \times Y` with
+$`(\nu \otimes \nu) L^c` small, and the image of $`\pi \otimes \pi` on $`X \times X` is
+$`\mu \otimes \mu` and on $`Y \times Y` is $`\nu \otimes \nu` whatever $`\pi` is. That uniformity is
+exactly the hypothesis of {name}`TauCeti.lowerSemicontinuousOn_lintegral_comp`. For $`p = \infty`
+the same argument is applied to the indicator of $`\{\operatorname{edist} > c\}`, whose integral is
+positive exactly when the essential supremum exceeds $`c`.
 
 ## Main statements
 
-* `TauCeti.lowerSemicontinuousOn_gromovWassersteinDistortion` — the distortion is weakly lower
-  semicontinuous on the couplings of two fixed finite measures, on second-countable
+* {forward}`TauCeti.lowerSemicontinuousOn_gromovWassersteinDistortion` — the distortion is weakly
+  lower semicontinuous on the couplings of two fixed finite measures, on second-countable
   pseudometrizable carriers;
-* `TauCeti.exists_isCoupling_gromovWassersteinDistortion_eq` — **existence of an optimal
-  Gromov–Wasserstein coupling** on Polish carriers, the specialization of
-  `TauCeti.exists_isCoupling_gromovWassersteinDistortion_eq_of_isTightMeasureSet` for tight
+* {forward}`TauCeti.exists_isCoupling_gromovWassersteinDistortion_eq` — *existence of an optimal
+  Gromov–Wasserstein coupling* on Polish carriers, the specialization of
+  {forward}`TauCeti.exists_isCoupling_gromovWassersteinDistortion_eq_of_isTightMeasureSet` for tight
   marginals on second-countable metrizable carriers;
-* `TauCeti.exists_isCoupling_gromovWassersteinDistortion_eq_of_standardBorelSpace` — the same
-  conclusion on standard Borel carriers, through a compatible Polish topology on each;
-* `TauCeti.exists_isCoupling_gromovWassersteinDistortion_dist_eq` — the specialization of the
-  Polish theorem to distance kernels on pseudometric spaces with Polish topologies; the chosen
+* {forward}`TauCeti.exists_isCoupling_gromovWassersteinDistortion_eq_of_standardBorelSpace` — the
+  same conclusion on standard Borel carriers, through a compatible Polish topology on each;
+* {forward}`TauCeti.exists_isCoupling_gromovWassersteinDistortion_dist_eq` — the specialization of
+  the Polish theorem to distance kernels on pseudometric spaces with Polish topologies; the chosen
   distances need not be complete.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*, J. Mach.
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_, J. Mach.
   Learn. Res. 26 (2025), Theorem 26, the existence of optimal couplings for measurable kernels with
   values in a metric space.
-* F. Mémoli, *Gromov–Wasserstein distances and the metric approach to object matching*, Found.
+* F. Mémoli, _Gromov–Wasserstein distances and the metric approach to object matching_, Found.
   Comput. Math. 11 (2011), where optimal couplings are shown to exist for compact metric-measure
   spaces.
 -/
@@ -77,9 +82,9 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace.PseudoMetrizable
   {μ : Measure X} [IsFiniteMeasure μ] {ν : Measure Y} [IsFiniteMeasure ν]
   {ωX : X × X → Z} {ωY : Y × Y → Z}
 
-/-- **The uniform Lusin property of the kernel pair.** For every `ε > 0` there is a closed set of
-pairs of points of `X × Y` on which both kernels are continuous and whose complement has mass at
-most `ε` for the square of every coupling of `μ` and `ν`. -/
+/-- *The uniform Lusin property of the kernel pair.* For every $`\varepsilon > 0` there is a closed
+set of pairs of points of $`X \times Y` on which both kernels are continuous and whose complement
+has mass at most {lean}`ε` for the square of every coupling of {lean}`μ` and {lean}`ν`. -/
 private theorem exists_isClosed_continuousOn_kernels
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -112,8 +117,8 @@ private theorem exists_isClosed_continuousOn_kernels
       _ ≤ ε / 2 + ε / 2 := add_le_add hKμ.le hLν.le
       _ = ε := ENNReal.add_halves ε
 
-/-- For a lower semicontinuous measurable `g`, the integral of `g` of the kernel discrepancy
-against the square of a coupling is weakly lower semicontinuous on the couplings. -/
+/-- For a lower semicontinuous measurable {lean}`g`, the integral of {lean}`g` of the kernel
+discrepancy against the square of a coupling is weakly lower semicontinuous on the couplings. -/
 private theorem lowerSemicontinuousOn_lintegral_comp_edist {g : ℝ≥0∞ → ℝ≥0∞}
     (hg : LowerSemicontinuous g)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν)) :
@@ -137,9 +142,9 @@ private theorem lowerSemicontinuousOn_lintegral_comp_edist {g : ℝ≥0∞ → �
     rintro _ ⟨π, hπ, rfl⟩
     exact hCπ π hπ
 
-/-- **Lower semicontinuity of the distortion.** On second-countable pseudometrizable carriers, the
-`p`-distortion of a coupling of two fixed finite measures is weakly lower semicontinuous in the
-coupling, for almost-everywhere strongly measurable kernels and every exponent `p`. -/
+/-- *Lower semicontinuity of the distortion.* On second-countable pseudometrizable carriers, the
+{lean}`p`-distortion of a coupling of two fixed finite measures is weakly lower semicontinuous in
+the coupling, for almost-everywhere strongly measurable kernels and every exponent {lean}`p`. -/
 theorem lowerSemicontinuousOn_gromovWassersteinDistortion
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
     (p : ℝ≥0∞) :
@@ -184,11 +189,12 @@ theorem lowerSemicontinuousOn_gromovWassersteinDistortion
         (IsCoupling.aestronglyMeasurable_edist hσ hωX hωY)]
     simp only [eNorm_eq_self]
 
-/-- **Existence of an optimal Gromov–Wasserstein coupling for tight marginals.** For tight Borel
-probability measures `μ` and `ν` on second-countable metrizable spaces and almost-everywhere
-strongly measurable kernels `ωX` and `ωY` with values in any pseudo-extended-metric space, some
-coupling of `μ` and `ν` has distortion equal to the `p`-Gromov–Wasserstein distance, for every
-exponent `p`. The common value may be `∞`. -/
+/-- *Existence of an optimal Gromov–Wasserstein coupling for tight marginals.* For tight Borel
+probability measures {lean}`μ` and {lean}`ν` on second-countable metrizable spaces and
+almost-everywhere strongly measurable kernels {lean}`ωX` and {lean}`ωY` with values in any
+pseudo-extended-metric space, some coupling of {lean}`μ` and {lean}`ν` has distortion equal to the
+{lean}`p`-Gromov–Wasserstein distance, for every exponent {lean}`p`. The common value may be
+$`\infty`. -/
 theorem exists_isCoupling_gromovWassersteinDistortion_eq_of_isTightMeasureSet {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [SecondCountableTopology X]
     [MeasurableSpace X] [BorelSpace X] [TopologicalSpace Y] [TopologicalSpace.MetrizableSpace Y]
@@ -209,10 +215,11 @@ theorem exists_isCoupling_gromovWassersteinDistortion_eq_of_isTightMeasureSet {X
   have : IsProbabilityMeasure σ := hσ.isProbabilityMeasure
   exact isMinOn_iff.mp hπmin ⟨σ, ‹_›⟩ hσ
 
-/-- **Existence of an optimal Gromov–Wasserstein coupling.** For Borel probability measures `μ` and
-`ν` on Polish spaces and almost-everywhere strongly measurable kernels `ωX` and `ωY` with values in
-any pseudo-extended-metric space, some coupling of `μ` and `ν` has distortion equal to the
-`p`-Gromov–Wasserstein distance, for every exponent `p`. The common value may be `∞`. -/
+/-- *Existence of an optimal Gromov–Wasserstein coupling.* For Borel probability measures {lean}`μ`
+and {lean}`ν` on Polish spaces and almost-everywhere strongly measurable kernels {lean}`ωX` and
+{lean}`ωY` with values in any pseudo-extended-metric space, some coupling of {lean}`μ` and {lean}`ν`
+has distortion equal to the {lean}`p`-Gromov–Wasserstein distance, for every exponent {lean}`p`. The
+common value may be $`\infty`. -/
 theorem exists_isCoupling_gromovWassersteinDistortion_eq {X Y : Type*} [TopologicalSpace X]
     [PolishSpace X] [MeasurableSpace X] [BorelSpace X] [TopologicalSpace Y] [PolishSpace Y]
     [MeasurableSpace Y] [BorelSpace Y] (μ : Measure X) [IsProbabilityMeasure μ] (ν : Measure Y)
@@ -224,10 +231,10 @@ theorem exists_isCoupling_gromovWassersteinDistortion_eq {X Y : Type*} [Topologi
   exists_isCoupling_gromovWassersteinDistortion_eq_of_isTightMeasureSet
     isTightMeasureSet_singleton isTightMeasureSet_singleton hωX hωY p
 
-/-- **Optimal Gromov–Wasserstein couplings on standard Borel carriers.** For probability measures
+/-- *Optimal Gromov–Wasserstein couplings on standard Borel carriers.* For probability measures
 on standard Borel spaces and almost-everywhere strongly measurable kernels with values in any
-pseudo-extended-metric space, some coupling has distortion equal to the `p`-Gromov–Wasserstein
-distance, for every exponent `p`. The common value may be `∞`. -/
+pseudo-extended-metric space, some coupling has distortion equal to the {lean}`p`-Gromov–Wasserstein
+distance, for every exponent {lean}`p`. The common value may be $`\infty`. -/
 theorem exists_isCoupling_gromovWassersteinDistortion_eq_of_standardBorelSpace {X Y : Type*}
     [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y] [StandardBorelSpace Y]
     (μ : Measure X) [IsProbabilityMeasure μ] (ν : Measure Y) [IsProbabilityMeasure ν]
@@ -240,9 +247,9 @@ theorem exists_isCoupling_gromovWassersteinDistortion_eq_of_standardBorelSpace {
   let := upgradeStandardBorel Y
   exact exists_isCoupling_gromovWassersteinDistortion_eq μ ν hωX hωY p
 
-/-- **Optimal Gromov–Wasserstein couplings for distance kernels.** For Borel probability measures
+/-- *Optimal Gromov–Wasserstein couplings for distance kernels.* For Borel probability measures
 on pseudometric spaces with Polish topologies, with the distance functions as kernels, the
-`p`-Gromov–Wasserstein distance is attained by some coupling. The chosen distances need not be
+{lean}`p`-Gromov–Wasserstein distance is attained by some coupling. The chosen distances need not be
 complete. -/
 theorem exists_isCoupling_gromovWassersteinDistortion_dist_eq {X Y : Type*} [PseudoMetricSpace X]
     [PolishSpace X] [MeasurableSpace X] [BorelSpace X] [PseudoMetricSpace Y] [PolishSpace Y]

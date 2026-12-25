@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 public import TauCeti.Probability.Kernel.IonescuTulcea.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective limits on sequences
@@ -14,22 +17,23 @@ public import TauCeti.Probability.Kernel.IonescuTulcea.Maps
 This file proves a sequence-indexed version of Kolmogorov's extension theorem when every
 positive-indexed coordinate is standard Borel, while the zeroth coordinate is an arbitrary
 measurable space. Mathlib's Kolmogorov extension theorem
-`MeasureTheory.isProjectiveLimit_projectiveLimit` (restated for standard Borel spaces as
-`TauCeti.Measure.exists_isProjectiveLimit`) needs every coordinate to be Polish. Here Mathlib's
-Ionescu--Tulcea construction produces the path law from a sequence of transition kernels: the
-conditional distributions of each next coordinate given the current prefix, taken under a
-coherent family of finite-prefix laws.
+{name (scope := "Mathlib.MeasureTheory.Constructions.KolmogorovExtension")}`MeasureTheory.isProjectiveLimit_projectiveLimit`
+(restated for standard Borel spaces as
+{name (scope := "TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel")}`TauCeti.Measure.exists_isProjectiveLimit`)
+needs every coordinate to be Polish. Here Mathlib's Ionescu--Tulcea construction produces the path
+law from a sequence of transition kernels: the conditional distributions of each next coordinate
+given the current prefix, taken under a coherent family of finite-prefix laws.
 
 ## Main results
 
-* `TauCeti.Measure.exists_map_frestrictLe_eq` constructs a probability measure on a dependent
-  sequence whose finite-prefix laws are a prescribed coherent family.
-* `TauCeti.Measure.exists_isProjectiveLimit_nat` realizes a projective family indexed by finite
-  subsets of `ℕ`.
+* {forward}`TauCeti.Measure.exists_map_frestrictLe_eq` constructs a probability measure on a
+  dependent sequence whose finite-prefix laws are a prescribed coherent family.
+* {forward}`TauCeti.Measure.exists_isProjectiveLimit_nat` realizes a projective family indexed by
+  finite subsets of $`\mathbb{N}`.
 
-Uniqueness is Mathlib's `MeasureTheory.IsProjectiveLimit.unique`. The construction follows the
+Uniqueness is Mathlib's {name}`MeasureTheory.IsProjectiveLimit.unique`. The construction follows the
 standard proof of Kolmogorov extension for countable products by successive disintegration,
-combined with Mathlib's Ionescu--Tulcea theorem (`ProbabilityTheory.Kernel.trajMeasure`).
+combined with Mathlib's Ionescu--Tulcea theorem ({name}`ProbabilityTheory.Kernel.trajMeasure`).
 -/
 
 public section
@@ -46,8 +50,8 @@ universe u
 
 variable {X : ℕ → Type u} [∀ n, MeasurableSpace (X n)]
 
-/-- The Ionescu--Tulcea path law whose `n`-th transition kernel is the conditional law of
-coordinate `n + 1` given the prefix through time `n` under the prescribed law `P (n + 1)`. -/
+/-- The Ionescu--Tulcea path law whose $`n`-th transition kernel is the conditional law of
+coordinate $`n + 1` given the prefix through time $`n` under the prescribed law $`P(n + 1)`. -/
 private def prefixLimit (P : ∀ n : ℕ, Measure (∀ i : Iic n, X i))
     [∀ n, IsProbabilityMeasure (P n)] [∀ n, StandardBorelSpace (X (n + 1))]
     [∀ n, Nonempty (X (n + 1))] : Measure (∀ n, X n) :=
@@ -90,14 +94,14 @@ private theorem map_frestrictLe_succ_prefixLimit
     _ = (P (n + 1)).map (MeasurableEquiv.IicProdSucc n).symm := by
         rw [MeasurableEquiv.coe_IicProdSucc_symm]
 
-/-- **Extension for coherent prefixes with an arbitrary zeroth coordinate.** A coherent family of
-probability laws on the prefixes `∀ i : Iic n, X i` of a dependent sequence of standard Borel
-spaces, except that the zeroth coordinate need only be measurable, is realized by a probability
-law on the whole sequence.
+/-- *Extension for coherent prefixes with an arbitrary zeroth coordinate.* A coherent family of
+probability laws on the prefixes {lean}`∀ n : ℕ, ∀ i : Iic n, X i` of a dependent sequence of
+standard Borel spaces, except that the zeroth coordinate need only be measurable, is realized by a
+probability law on the whole sequence.
 
-Together with Mathlib's `MeasureTheory.isProjectiveLimit_nat_iff`, this yields
-`TauCeti.Measure.exists_isProjectiveLimit_nat` for projective families indexed by finite subsets
-of `ℕ` whose zeroth coordinate need only be measurable. -/
+Together with Mathlib's {name}`MeasureTheory.isProjectiveLimit_nat_iff`, this yields
+{forward}`TauCeti.Measure.exists_isProjectiveLimit_nat` for projective families indexed by finite
+subsets of $`\mathbb{N}` whose zeroth coordinate need only be measurable. -/
 theorem exists_map_frestrictLe_eq [∀ n, StandardBorelSpace (X (n + 1))]
     (P : ∀ n : ℕ, Measure (∀ i : Iic n, X i)) [∀ n, IsProbabilityMeasure (P n)]
     (hP : ∀ n, (P (n + 1)).map (frestrictLe₂ n.le_succ) = P n) :
@@ -110,10 +114,12 @@ theorem exists_map_frestrictLe_eq [∀ n, StandardBorelSpace (X (n + 1))]
   | zero => exact map_frestrictLe_zero_prefixLimit P
   | succ n hn => exact map_frestrictLe_succ_prefixLimit P hP hn
 
-/-- **Kolmogorov extension for a sequence with standard Borel positive coordinates.** Every
-projective family of probability laws indexed by the finite subsets of `ℕ` has a projective limit,
+/-- *Kolmogorov extension for a sequence with standard Borel positive coordinates.* Every projective
+family of probability laws indexed by the finite subsets of $`\mathbb{N}` has a projective limit,
 which is again a probability measure. The zeroth coordinate need only be measurable; when it is
-standard Borel too, this is a case of `TauCeti.Measure.exists_isProjectiveLimit`. -/
+standard Borel too, this is a case of
+{name (scope := "TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel")}`TauCeti.Measure.exists_isProjectiveLimit`.
+-/
 theorem exists_isProjectiveLimit_nat [∀ n, StandardBorelSpace (X (n + 1))]
     (P : ∀ I : Finset ℕ, Measure (∀ i : I, X i)) [∀ I, IsProbabilityMeasure (P I)]
     (hP : IsProjectiveMeasureFamily P) :

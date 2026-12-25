@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import TauCeti.Probability.Distributions.Uniform.Moments
 import TauCeti.Probability.Distributions.Uniform.Affine
 
+set_option doc.verso true
+
 /-!
 # Quadratic Sturm distance from a uniform interval to a point
 
@@ -47,8 +49,8 @@ probability is the square root of one twelfth. -/
     sturmEDist 2 (uniformMeasure 0 1) (dirac ()) = (1 / 12 : ℝ≥0∞) ^ (1 / 2 : ℝ) := by
   simpa [ENNReal.ofReal_div_of_pos] using sturmEDist_two_uniformMeasure_dirac_unit zero_lt_one
 
-/-- The canonical probability measure on the metric space $[0,1]$ is at L² Sturm distance
-$1/\sqrt{12}$ from the one-point probability space. -/
+/-- The canonical probability measure on the metric space $`[0,1]` is at L² Sturm distance
+$`1/\sqrt{12}` from the one-point probability space. -/
 @[simp] theorem sturmEDist_two_volume_unitInterval_dirac_unit :
     sturmEDist 2 (volume : Measure unitInterval) (dirac ()) =
       (1 / 12 : ENNReal) ^ (1 / 2 : ℝ) := by

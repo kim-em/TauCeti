@@ -8,41 +8,45 @@ module
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Orthant
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marginals of Lebesgue measure on a weighted simplex
 
-Let `ι` be a finite type with `n` elements, let `a : ι → ℝ` be positive weights and let
-`c : ℝ`. The weighted simplex
+Let $`\iota` be a finite type with $`n` elements, let $`a : \iota \to \mathbb{R}` be positive
+weights and let $`c : \mathbb{R}`. The weighted simplex
 
-`Δ = {x ∈ [0, ∞)^ι | ∑ i, a i * x i ≤ c}`
+$`\Delta = \{x \in [0, \infty)^{\iota} \mid \sum_i a(i) \cdot x(i) \le c\}`
 
 carries the restriction of Lebesgue measure. This file computes two of its one-dimensional
 marginals, the pushforwards by the weighted sum and by a coordinate.
 
-* **The weighted sum.** The linear form `x ↦ ∑ i, a i * x i` sends Lebesgue measure on `Δ` to the
-  measure on `[0, c]` with density `s ↦ s^(n-1) / ((n-1)! ∏ i, a i)`
-  (`TauCeti.map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_sum_mul`). This is the
-  restriction to `[0, c]` of the law of the weighted sum on the whole orthant
-  (`TauCeti.map_volume_restrict_pi_Ici_sum_mul`).
-* **A coordinate.** The coordinate `x ↦ x k` sends Lebesgue measure on `Δ` to the measure on
-  `[0, c / a k]` with density `s ↦ (c - a k * s)^(n-1) / ((n-1)! ∏ i ≠ k, a i)`
-  (`TauCeti.map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_eval`). Splitting off the
-  coordinate `k` identifies Lebesgue measure on `ℝ^ι` with the product of Lebesgue measures on `ℝ`
-  and on `ℝ^(ι ∖ {k})`, and the section of `Δ` over `x k = s` is the weighted simplex of size
-  `c - a k * s` in the remaining coordinates, of volume
-  `(c - a k * s)^(n-1) / ((n-1)! ∏ i ≠ k, a i)`
-  (`TauCeti.volume_setOf_forall_nonneg_and_sum_mul_le`).
+* *The weighted sum.* The linear form $`x \mapsto \sum_i a(i) \cdot x(i)` sends Lebesgue measure on
+  $`\Delta` to the measure on $`[0, c]` with density $`s \mapsto s^{n-1} / ((n-1)! \prod_i a(i))`
+  ({forward}`TauCeti.map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_sum_mul`). This is the
+  restriction to $`[0, c]` of the law of the weighted sum on the whole orthant
+  ({name}`TauCeti.map_volume_restrict_pi_Ici_sum_mul`).
+* *A coordinate.* The coordinate $`x \mapsto x k` sends Lebesgue measure on $`\Delta` to the measure
+  on $`[0, c / a(k)]` with density
+  $`s \mapsto (c - a(k) \cdot s)^{n-1} / ((n-1)! \prod_{i \ne k} a(i))`
+  ({forward}`TauCeti.map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_eval`). Splitting off
+  the coordinate $`k` identifies Lebesgue measure on $`\mathbb{R}^{\iota}` with the product of
+  Lebesgue measures on $`\mathbb{R}` and on $`\mathbb{R}^{\iota \setminus \{k\}}`, and the section
+  of $`\Delta` over $`x(k) = s` is the weighted simplex of size $`c - a(k) \cdot s` in the remaining
+  coordinates, of volume $`(c - a(k) \cdot s)^{n-1} / ((n-1)! \prod_{i \ne k} a(i))`
+  ({name}`TauCeti.volume_setOf_forall_nonneg_and_sum_mul_le`).
 
-For unit weights and `c = a`, `Δ` is the standard simplex of size `a`; the sum of the coordinates
-then has density `s^(n-1) / (n-1)!` on `[0, a]` and each coordinate has density
-`(a - s)^(n-1) / (n-1)!` on `[0, a]`. Up to the factor `(2π)^n`, these are the
-Duistermaat–Heckman measures of the diagonal circle and of a coordinate circle acting on `ℂPⁿ`,
-whose torus moment polytope is the standard simplex.
+For unit weights and $`c = a`, $`\Delta` is the standard simplex of size $`a`; the sum of the
+coordinates then has density $`s^{n-1} / (n-1)!` on $`[0, a]` and each coordinate has density
+$`(a - s)^{n-1} / (n-1)!` on $`[0, a]`. Up to the factor $`(2\pi)^n`, these are the
+Duistermaat–Heckman measures of the diagonal circle and of a coordinate circle acting on
+$`\mathbb{CP}^n`, whose torus moment polytope is the standard simplex.
 
 ## References
 
-* S. Kotz, N. Balakrishnan, N. L. Johnson, *Continuous Multivariate Distributions*, vol. 1,
+* S. Kotz, N. Balakrishnan, N. L. Johnson, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, ch. 49 (Dirichlet distributions and their marginals).
 -/
 
@@ -56,10 +60,11 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The weighted sum on a weighted simplex.** For positive weights `a` and a nonempty finite type
-`ι` with `n` elements, the linear form `x ↦ ∑ i, a i * x i` sends Lebesgue measure on the weighted
-simplex `{x ∈ [0, ∞)^ι | ∑ i, a i * x i ≤ c}` to the measure on `[0, c]` with density
-`s^(n-1) / ((n-1)! ∏ i, a i)`. -/
+/-- *The weighted sum on a weighted simplex.* For positive weights {lean}`a` and a nonempty finite
+type {lean}`ι` with $`n` elements, the linear form $`x \mapsto \sum_i a(i) \cdot x(i)` sends
+Lebesgue measure on the weighted simplex
+$`\{x \in [0, \infty)^{\iota} \mid \sum_i a(i) \cdot x(i) \le c\}` to the measure on $`[0, c]` with
+density $`s^{n-1} / ((n-1)! \prod_i a(i))`. -/
 theorem map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_sum_mul [Nonempty ι] {a : ι → ℝ}
     (ha : ∀ i, 0 < a i) (c : ℝ) :
     (volume.restrict {x : ι → ℝ | (∀ i, 0 ≤ x i) ∧ ∑ i, a i * x i ≤ c}).map
@@ -73,9 +78,9 @@ theorem map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_sum_mul [Nonempty
     restrict_withDensity measurableSet_Iic, Measure.restrict_restrict measurableSet_Iic,
     Iic_inter_Ici]
 
-/-- The section over `s` of the weighted simplex, written in the coordinate `x k` and the remaining
-coordinates, is the weighted simplex of size `c - a k * s` in the remaining coordinates when
-`0 ≤ s`, and is empty when `s < 0`. -/
+/-- The section over {lean}`s` of the weighted simplex, written in the coordinate $`x(k)` and the
+remaining coordinates, is the weighted simplex of size {lean}`c - a k * s` in the remaining
+coordinates when $`0 \le s`, and is empty when $`s < 0`. -/
 private theorem preimage_prodMk_setOf_sum_mul_le [DecidableEq ι] {a : ι → ℝ} {c s : ℝ} (k : ι) :
     Prod.mk s ⁻¹' {p : ℝ × ({i // i ≠ k} → ℝ) |
         0 ≤ p.1 ∧ (∀ i, 0 ≤ p.2 i) ∧ a k * p.1 + ∑ i : {i // i ≠ k}, a i * p.2 i ≤ c} =
@@ -89,8 +94,9 @@ private theorem preimage_prodMk_setOf_sum_mul_le [DecidableEq ι] {a : ι → �
   · rintro ⟨hs, hy, hsum⟩
     exact ⟨hs, hy, by linarith⟩
 
-/-- The volume of a section of the weighted simplex over the coordinate `x k = s`: it is
-`(c - a k * s)^(n-1) / ((n-1)! ∏ i ≠ k, a i)` for `0 ≤ s ≤ c / a k`, and zero otherwise. -/
+/-- The volume of a section of the weighted simplex over the coordinate $`x(k) = s`: it is
+$`(c - a(k) \cdot s)^{n-1} / ((n-1)! \prod_{i \ne k} a(i))` for $`0 \le s \le c / a k`, and zero
+otherwise. -/
 private theorem volume_preimage_prodMk_setOf_sum_mul_le [DecidableEq ι] {a : ι → ℝ}
     (ha : ∀ i, 0 < a i) (c : ℝ) (k : ι) (s : ℝ) :
     volume (Prod.mk s ⁻¹' {p : ℝ × ({i // i ≠ k} → ℝ) |
@@ -122,10 +128,12 @@ private theorem volume_preimage_prodMk_setOf_sum_mul_le [DecidableEq ι] {a : ι
       Finset.sum_nonneg fun i _ ↦ mul_nonneg (ha i).le (hy i)
     linarith
 
-/-- **A coordinate on a weighted simplex.** For positive weights `a` on a finite type `ι` with `n`
-elements, the coordinate `x ↦ x k` sends Lebesgue measure on the weighted simplex
-`{x ∈ [0, ∞)^ι | ∑ i, a i * x i ≤ c}` to the measure on `[0, c / a k]` with density
-`(c - a k * s)^(n-1) / ((n-1)! ∏ i ≠ k, a i) = a k (c - a k * s)^(n-1) / ((n-1)! ∏ i, a i)`. -/
+/-- *A coordinate on a weighted simplex.* For positive weights {lean}`a` on a finite type {lean}`ι`
+with $`n` elements, the coordinate $`x \mapsto x k` sends Lebesgue measure on the weighted simplex
+$`\{x \in [0, \infty)^{\iota} \mid \sum_i a(i) \cdot x(i) \le c\}` to the measure on
+{lean}`[0, c / a k]` with density
+$`(c - a(k) \cdot s)^{n-1} / ((n-1)! \prod_{i \ne k} a(i)) = a(k) (c - a(k) \cdot s)^{n-1} / ((n-1)! \prod_i a(i))`.
+-/
 theorem map_volume_restrict_setOf_forall_nonneg_and_sum_mul_le_eval {a : ι → ℝ}
     (ha : ∀ i, 0 < a i) (c : ℝ) (k : ι) :
     (volume.restrict {x : ι → ℝ | (∀ i, 0 ≤ x i) ∧ ∑ i, a i * x i ≤ c}).map (fun x ↦ x k) =

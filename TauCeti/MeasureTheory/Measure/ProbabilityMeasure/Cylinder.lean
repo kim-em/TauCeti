@@ -11,57 +11,64 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Dirac
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak topology on a closed set of configurations
 
-Let `S` be an alphabet with the discrete topology and the discrete σ-algebra, and `X ⊆ I → S` a set
-of configurations, with the subspace topology and the trace of the product σ-algebra. When `S` is
-finite and `X` is closed, `X` is compact (`isCompact_iff_compactSpace.mp hX.isCompact`), and
-Mathlib's instances then make it a compact metrisable Borel space when `I` is countable, so the
-space of probability measures `ProbabilityMeasure X` with the weak topology is compact by the
-instance in `Mathlib.MeasureTheory.Measure.Prokhorov`. This applies to the carrier of a subshift
-`SymbolicDynamics.FullShift.Subshift`.
+Let $`S` be an alphabet with the discrete topology and the discrete σ-algebra, and
+$`X \subseteq I \to S` a set of configurations, with the subspace topology and the trace of the
+product σ-algebra. When $`S` is finite and $`X` is closed, $`X` is compact
+({lean}`fun {X : Set (Fin 2 → Bool)} (hX : IsClosed X) => isCompact_iff_compactSpace.mp hX.isCompact`),
+and Mathlib's instances then make it a compact metrisable Borel space when $`I` is countable, so the
+space of probability measures {name}`MeasureTheory.ProbabilityMeasure` $`X` with the weak topology
+is compact by the instance in {module -checked}`Mathlib.MeasureTheory.Measure.Prokhorov`. This
+applies to the carrier of a subshift {name}`SymbolicDynamics.FullShift.Subshift`.
 
-The traces on `X` of cylinder events `{ω : ω|_s ∈ t}`, for a finite `s ⊆ I`, are clopen, and
-measurable when `S` is countable (`TauCeti.isClopen_preimage_cylinder`,
-`TauCeti.measurableSet_preimage_cylinder`). On the whole space `I → Bool` the single-coordinate
-events `{ω : ω i = true}` are clopen and measurable (`TauCeti.isClopen_setOf_apply_eq_true`,
-`TauCeti.measurableSet_setOf_apply_eq_true`).
+The traces on $`X` of cylinder events $`\{\omega : \omega|_s \in t\}`, for a finite
+$`s \subseteq I`, are clopen, and measurable when $`S` is countable
+({forward}`TauCeti.isClopen_preimage_cylinder`, {forward}`TauCeti.measurableSet_preimage_cylinder`).
+On the whole space {forward_lean}`I → Bool` the single-coordinate events
+$`\{\omega : \omega(i) = \mathrm{true}\}` are clopen and measurable
+({forward}`TauCeti.isClopen_setOf_apply_eq_true`,
+{forward}`TauCeti.measurableSet_setOf_apply_eq_true`).
 
-For countable `I` and `S`, weak convergence of probability measures on `X` is convergence of the
-masses of the traces of cylinder events,
-`TauCeti.tendsto_iff_forall_tendsto_cylinder`; in particular the mass of the trace of a cylinder
-event is a weakly continuous function of the measure
-(`TauCeti.continuous_measure_preimage_cylinder`). It suffices to test the traces of the
-cylinder sets `SymbolicDynamics.FullShift.cylinder s η = {x : x = η on s}`, which form a π-system
-(`SymbolicDynamics.FullShift.isPiSystem_cylinder`) containing arbitrarily small neighbourhoods of
-every point, `TauCeti.tendsto_of_forall_tendsto_fullShift_cylinder`. When the space of probability
-measures is compact, a family of probability measures has a weak limit as soon as the masses of the
-traces of the cylinder events prescribing a single pattern converge
-(`TauCeti.exists_tendsto_iff_forall_exists_tendsto_cylinder`).
+For countable $`I` and $`S`, weak convergence of probability measures on $`X` is convergence of the
+masses of the traces of cylinder events, {forward}`TauCeti.tendsto_iff_forall_tendsto_cylinder`; in
+particular the mass of the trace of a cylinder event is a weakly continuous function of the measure
+({forward}`TauCeti.continuous_measure_preimage_cylinder`). It suffices to test the traces of the
+cylinder sets $`\operatorname{cylinder}(s, \eta) = \{x : x = \eta \text{ on } s\}`, which form a
+π-system ({name}`SymbolicDynamics.FullShift.isPiSystem_cylinder`) containing arbitrarily small
+neighbourhoods of every point, {forward}`TauCeti.tendsto_of_forall_tendsto_fullShift_cylinder`. When
+the space of probability measures is compact, a family of probability measures has a weak limit as
+soon as the masses of the traces of the cylinder events prescribing a single pattern converge
+({forward}`TauCeti.exists_tendsto_iff_forall_exists_tendsto_cylinder`).
 
-For `S = Bool` the *correlation functions* `ρ_F(μ) = μ{x : x = 1 on F}`, `F ⊆ I` finite
-(`MeasureTheory.ProbabilityMeasure.correlationFunction`), determine `μ`
-(`TauCeti.ext_of_correlationFunction`). This is the case of probability measures of
-`TauCeti.measure_ext_of_preimage_cylinder_true`, proved in
-`TauCeti.MeasureTheory.Constructions.Cylinder.FullShift`: a finite measure on `X` is determined by
-the masses of the traces of the sets `{x : x = 1 on F}`. These traces generate the trace
-σ-algebra (`TauCeti.measurableSpace_eq_generateFrom_cylinder_true`), because the sets
-`{x : x = 1 on F}` generate the product σ-algebra on `I → Bool`
-(`TauCeti.measurableSpace_pi_eq_generateFrom_cylinder_true`). For countable
-`I` weak convergence is convergence of all correlation functions,
-`TauCeti.tendsto_iff_forall_tendsto_correlationFunction`. The set of
-configurations that are `1` on `A` and `0` on `B` is the set `{x = 1 on A}` minus the finite union
-of the sets `{x = 1 on A ∪ {b}}`, `b ∈ B`, so its mass is a difference of masses of finite unions of
-elements of the π-system of the sets `{x = 1 on F}`. Correlation functions are affine in the measure
-(`MeasureTheory.ProbabilityMeasure.correlationFunction_convexComb`), and the correlation function
-of the point mass at `x` is `1` or `0` according as `x = 1` on `F` or not
-(`MeasureTheory.ProbabilityMeasure.correlationFunction_diracProba`).
+For {forward_lean}`S = Bool` the _correlation functions_
+$`\rho_F(\mu) = \mu\{x : x = 1 \text{ on } F\}`, $`F \subseteq I` finite
+({forward}`MeasureTheory.ProbabilityMeasure.correlationFunction`), determine $`\mu`
+({forward}`TauCeti.ext_of_correlationFunction`). This is the case of probability measures of
+{name}`TauCeti.measure_ext_of_preimage_cylinder_true`, proved in
+{module}`TauCeti.MeasureTheory.Constructions.Cylinder.FullShift`: a finite measure on $`X` is
+determined by the masses of the traces of the sets $`\{x : x = 1 \text{ on } F\}`. These traces
+generate the trace σ-algebra ({forward}`TauCeti.measurableSpace_eq_generateFrom_cylinder_true`),
+because the sets $`\{x : x = 1 \text{ on } F\}` generate the product σ-algebra on
+{forward_lean}`I → Bool` ({name}`TauCeti.measurableSpace_pi_eq_generateFrom_cylinder_true`). For
+countable $`I` weak convergence is convergence of all correlation functions,
+{forward}`TauCeti.tendsto_iff_forall_tendsto_correlationFunction`. The set of configurations that
+are $`1` on $`A` and $`0` on $`B` is the set $`\{x = 1 \text{ on } A\}` minus the finite union of
+the sets $`\{x = 1 \text{ on } A \cup \{b\}\}`, $`b \in B`, so its mass is a difference of masses of
+finite unions of elements of the π-system of the sets $`\{x = 1 \text{ on } F\}`. Correlation
+functions are affine in the measure
+({forward}`MeasureTheory.ProbabilityMeasure.correlationFunction_convexComb`), and the correlation
+function of the point mass at $`x` is $`1` or $`0` according as $`x = 1` on $`F` or not
+({forward}`MeasureTheory.ProbabilityMeasure.correlationFunction_diracProba`).
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge University Press (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge University Press (2021),
   Definition 13.1 and Lemma 13.2.
 -/
 
@@ -102,15 +109,15 @@ theorem measurableSet_preimage_cylinder [Countable S] (s : Finset I) (t : Set (s
 
 variable [Countable I] [Countable S]
 
-/-- For countable `I` and `S`, the mass `μ(C)` of the trace of a cylinder event `C` is a weakly
-continuous function of the probability measure `μ` on `X`. -/
+/-- For countable {lean}`I` and {lean}`S`, the mass $`\mu(C)` of the trace of a cylinder event $`C`
+is a weakly continuous function of the probability measure $`\mu` on {lean}`X`. -/
 theorem continuous_measure_preimage_cylinder (s : Finset I) (t : Set (s → S)) :
     Continuous fun μ : ProbabilityMeasure X =>
       (μ : Measure X) ((↑) ⁻¹' cylinder (α := fun _ : I => S) s t) :=
   ProbabilityMeasure.continuous_measure_of_isClopen (isClopen_preimage_cylinder s t)
 
-/-- **Weak convergence from cylinder sets.** If the masses of the traces of all cylinder sets
-`{x : x = η on s}` converge, then the probability measures converge weakly. -/
+/-- *Weak convergence from cylinder sets.* If the masses of the traces of all cylinder sets
+$`\{x : x = \eta \text{ on } s\}` converge, then the probability measures converge weakly. -/
 theorem tendsto_of_forall_tendsto_fullShift_cylinder {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {μ : ι → ProbabilityMeasure X} {ν : ProbabilityMeasure X}
     (h : ∀ (s : Finset I) (η : I → S),
@@ -133,7 +140,7 @@ theorem tendsto_of_forall_tendsto_fullShift_cylinder {ι : Type*} {l : Filter ι
   · rintro _ ⟨_, ⟨s, η, rfl⟩, rfl⟩
     exact h s η
 
-/-- **Weak convergence is convergence on cylinder events.** For probability measures on a set of
+/-- *Weak convergence is convergence on cylinder events.* For probability measures on a set of
 configurations in a countable alphabet over a countable index set, weak convergence along a
 countably generated filter is convergence of the masses of the traces of all cylinder events. -/
 theorem tendsto_iff_forall_tendsto_cylinder {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
@@ -146,7 +153,7 @@ theorem tendsto_iff_forall_tendsto_cylinder {ι : Type*} {l : Filter ι} [l.IsCo
     fun h => tendsto_of_forall_tendsto_fullShift_cylinder fun s η => ?_⟩
   simpa only [FullShift.cylinder_eq_cylinder_singleton] using h s {s.restrict η}
 
-/-- **Existence of a weak limit from cylinder events.** When the space of probability measures on
+/-- *Existence of a weak limit from cylinder events.* When the space of probability measures on
 a set of configurations is compact, a family of probability measures has a weak limit along a
 countably generated filter iff the masses of the traces of the cylinder events prescribing a single
 pattern converge. -/
@@ -171,12 +178,13 @@ end Alphabet
 
 section Coordinate
 
-/-- The configurations taking the value `true` at the index `i` form a measurable set. -/
+/-- The configurations taking the value {name}`true` at the index {lean}`i` form a measurable set.
+-/
 theorem measurableSet_setOf_apply_eq_true {I : Type*} (i : I) :
     MeasurableSet {ω : I → Bool | ω i = true} :=
   measurableSet_eq_fun (measurable_pi_apply i) measurable_const
 
-/-- The configurations taking the value `true` at the index `i` form a clopen set. -/
+/-- The configurations taking the value {name}`true` at the index {lean}`i` form a clopen set. -/
 theorem isClopen_setOf_apply_eq_true {I : Type*} (i : I) :
     IsClopen {ω : I → Bool | ω i = true} :=
   (isClopen_discrete {true}).preimage (continuous_apply i)
@@ -189,17 +197,17 @@ namespace MeasureTheory.ProbabilityMeasure
 
 variable {I : Type*} {X : Set (I → Bool)}
 
-/-- The **correlation function** `ρ_F(μ) = μ{x : x = 1 on F}` of a probability measure on a set
-of `Bool`-valued configurations, for a finite set `F` of indices. -/
+/-- The *correlation function* $`\rho_F(\mu) = \mu\{x : x = 1 \text{ on } F\}` of a probability
+measure on a set of {name}`Bool`-valued configurations, for a finite set {lean}`F` of indices. -/
 noncomputable def correlationFunction (μ : ProbabilityMeasure X) (F : Finset I) : ℝ≥0 :=
   μ ((↑) ⁻¹' FullShift.cylinder F fun _ => true)
 
-/-- Unfolding lemma for `correlationFunction`. -/
+/-- Unfolding lemma for {name}`correlationFunction`. -/
 theorem correlationFunction_def (μ : ProbabilityMeasure X) (F : Finset I) :
     μ.correlationFunction F = μ ((↑) ⁻¹' FullShift.cylinder F fun _ => true) :=
   (rfl)
 
-/-- The correlation function of the empty set of indices is `1`. -/
+/-- The correlation function of the empty set of indices is $`1`. -/
 @[simp]
 theorem correlationFunction_empty (μ : ProbabilityMeasure X) : μ.correlationFunction ∅ = 1 := by
   simp [correlationFunction_def, FullShift.cylinder]
@@ -209,8 +217,8 @@ theorem antitone_correlationFunction (μ : ProbabilityMeasure X) :
     Antitone μ.correlationFunction :=
   fun _ _ hFG => μ.apply_mono fun _ hx j hj => hx j (hFG hj)
 
-/-- The correlation function of the point mass at `x` is `1` if `x = 1` on `F`, and `0`
-otherwise. -/
+/-- The correlation function of the point mass at {lean}`x` is $`1` if $`x = 1` on {lean}`F`, and
+$`0` otherwise. -/
 @[simp]
 theorem correlationFunction_diracProba (x : X) (F : Finset I) :
     (diracProba x).correlationFunction F = if ∀ i ∈ F, (x : I → Bool) i = true then 1 else 0 := by
@@ -218,7 +226,7 @@ theorem correlationFunction_diracProba (x : X) (F : Finset I) :
     diracProba_apply' _ (TauCeti.measurableSet_preimage_fullShift_cylinder _ _)]
   split_ifs with h <;> simpa [Set.indicator, FullShift.mem_cylinder] using h
 
-/-- **Correlation functions are affine.** The correlation function of a convex combination of
+/-- *Correlation functions are affine.* The correlation function of a convex combination of
 probability measures is the convex combination of their correlation functions. -/
 @[simp]
 theorem correlationFunction_convexComb {a b : ℝ≥0∞} (hab : a + b = 1)
@@ -236,9 +244,9 @@ section Bool
 
 variable {I : Type*} {X : Set (I → Bool)}
 
-/-- The trace of a cylinder set in `Bool`-valued configurations is the trace of the set where the
-configuration is `1` on `A` minus the union of the traces of the sets where it is `1` on
-`A ∪ {b}`, for `b ∈ B`. -/
+/-- The trace of a cylinder set in {name}`Bool`-valued configurations is the trace of the set where
+the configuration is $`1` on $`A` minus the union of the traces of the sets where it is $`1` on
+$`A \cup \{b\}`, for $`b \in B`. -/
 private theorem preimage_fullShift_cylinder_eq_diff [DecidableEq I] (s : Finset I) (η : I → Bool) :
     ((↑) ⁻¹' FullShift.cylinder s η : Set X) =
       (↑) ⁻¹' FullShift.cylinder (s.filter (η · = true)) (fun _ => true) \
@@ -265,8 +273,8 @@ private theorem preimage_fullShift_cylinder_eq_diff [DecidableEq I] (s : Finset 
       · exact h1 k hk
     · exact h1 j ⟨hj, hηj⟩
 
-/-- The mass of the trace of a cylinder set in `Bool`-valued configurations is a correlation
-function minus the mass of a finite union of traces of cylinder sets of the constant `1`. -/
+/-- The mass of the trace of a cylinder set in {name}`Bool`-valued configurations is a correlation
+function minus the mass of a finite union of traces of cylinder sets of the constant $`1`. -/
 private theorem apply_preimage_fullShift_cylinder [DecidableEq I] (ρ : ProbabilityMeasure X)
     (s : Finset I) (η : I → Bool) :
     ρ ((↑) ⁻¹' FullShift.cylinder s η) = ρ.correlationFunction (s.filter (η · = true)) -
@@ -282,8 +290,8 @@ private theorem apply_preimage_fullShift_cylinder [DecidableEq I] (ρ : Probabil
   · exact fun x hx j hj => hx j (Finset.mem_insert_of_mem hj)
   · exact measurableSet_preimage_fullShift_cylinder _ _
 
-/-- **Weak convergence is convergence of correlation functions.** For probability measures on a
-set of `Bool`-valued configurations over a countable index set, weak convergence along a
+/-- *Weak convergence is convergence of correlation functions.* For probability measures on a
+set of {name}`Bool`-valued configurations over a countable index set, weak convergence along a
 countably generated filter is convergence of all correlation functions. -/
 theorem tendsto_iff_forall_tendsto_correlationFunction [Countable I] {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {μ : ι → ProbabilityMeasure X} {ν : ProbabilityMeasure X} :
@@ -311,8 +319,8 @@ theorem tendsto_iff_forall_tendsto_correlationFunction [Countable I] {ι : Type*
     · rintro _ ⟨_, ⟨F, rfl⟩, rfl⟩
       exact h F
 
-/-- The traces of the cylinder sets of the constant `1` generate the trace σ-algebra on a set of
-`Bool`-valued configurations. -/
+/-- The traces of the cylinder sets of the constant $`1` generate the trace σ-algebra on a set of
+{name}`Bool`-valued configurations. -/
 theorem measurableSpace_eq_generateFrom_cylinder_true :
     (inferInstance : MeasurableSpace X) = MeasurableSpace.generateFrom
       (range fun F : Finset I => (↑) ⁻¹' FullShift.cylinder F fun _ => true) := by
@@ -321,8 +329,8 @@ theorem measurableSpace_eq_generateFrom_cylinder_true :
   -- The σ-algebra on `X` is by definition the pullback of the product σ-algebra.
   rfl
 
-/-- **Correlation functions determine the measure.** Two probability measures on a set of
-`Bool`-valued configurations with the same correlation functions are equal. -/
+/-- *Correlation functions determine the measure.* Two probability measures on a set of
+{name}`Bool`-valued configurations with the same correlation functions are equal. -/
 theorem ext_of_correlationFunction {μ ν : ProbabilityMeasure X}
     (h : ∀ F : Finset I, μ.correlationFunction F = ν.correlationFunction F) : μ = ν :=
   ProbabilityMeasure.toMeasure_injective <| measure_ext_of_preimage_cylinder_true fun F => by

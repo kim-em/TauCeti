@@ -10,6 +10,8 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.MeasureTheory.Measure.Real
 import Mathlib.Analysis.Normed.Group.Tannery
 
+set_option doc.verso true
+
 /-!
 # Setwise ultrafilter limits of dominated measures
 
@@ -19,9 +21,10 @@ This is used to construct limits of the finite-dimensional marginals of random f
 
 ## Related formalization
 
-B. Braams, [lean-MSSS at 6826ba2](https://github.com/bjbraams/lean-MSSS/blob/6826ba2/MSSS/Lattice/Gibbs/Existence.lean),
-`MSSS.exists_measure_of_eventually_le`, is a statement reference. Here countable additivity
-uses Mathlib's dominated convergence theorem for series.
+B. Braams, [lean-MSSS at
+6826ba2](https://github.com/bjbraams/lean-MSSS/blob/6826ba2/MSSS/Lattice/Gibbs/Existence.lean), the
+source's lemma on the existence of a measure from eventual bounds, is a statement reference. Here
+countable additivity uses Mathlib's dominated convergence theorem for series.
 -/
 
 open Filter Set Function

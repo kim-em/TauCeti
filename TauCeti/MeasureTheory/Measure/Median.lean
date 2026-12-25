@@ -9,30 +9,34 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Probability.Quantile.Median
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Medians of real functions
 
-A **median** of a real function `f` on a finite measure space is a level `m` such that each of
-the sublevel set `{f ≤ m}` and the superlevel set `{m ≤ f}` carries at least half of the total
-mass. Every almost everywhere measurable `f` has one, integrable or not: the quantile
-`MeasureTheory.Measure.quantile` at level `1/2` of the law of `f` under the normalized measure.
+A *median* of a real function $`f` on a finite measure space is a level $`m` such that each of
+the sublevel set $`\{f \le m\}` and the superlevel set $`\{m \le f\}` carries at least half of the
+total mass. Every almost everywhere measurable $`f` has one, integrable or not: the quantile
+{name}`MeasureTheory.Measure.quantile` at level $`1/2` of the law of $`f` under the normalized
+measure.
 
 Medians serve as the centre of level-set arguments where the mean does not. A truncation of
-`(f - m)⁺` vanishes on `{f ≤ m}`, so on a set of at least half the measure, and the same holds for
-`(m - f)⁺` on `{m ≤ f}`; inequalities that need a large zero set, such as the weak-type Poincaré
-inequality behind the Sobolev–Poincaré inequality, apply to both. Nothing comparable holds for
-the mean: `{f ≤ ∫ f}` may have arbitrarily small measure.
+$`(f - m)^+` vanishes on $`\{f \le m\}`, so on a set of at least half the measure, and the same
+holds for $`(m - f)^+` on $`\{m \le f\}`; inequalities that need a large zero set, such as the
+weak-type Poincaré inequality behind the Sobolev–Poincaré inequality, apply to both. Nothing
+comparable holds for the mean: $`\{f \le \int f\}` may have arbitrarily small measure.
 
 ## Main declarations
 
-* `TauCeti.exists_measure_univ_le_two_mul_measure_setOf_le_and_ge`: every almost everywhere
+* {forward}`TauCeti.exists_measure_univ_le_two_mul_measure_setOf_le_and_ge`: every almost everywhere
   measurable real function on a finite measure space has a median.
-* `MeasureTheory.Measure.exists_measureReal_lt_le_half`: the same on a probability space, stated
-  with strict inequalities: at most half of the mass lies strictly above the median, and at most
-  half strictly below it.
-* `TauCeti.exists_ae_eq_const_of_forall_half_lt_measureReal`: if every measurable set of positive
-  mass carries more than half of the mass of a probability measure, every almost everywhere
+* {forward}`MeasureTheory.Measure.exists_measureReal_lt_le_half`: the same on a probability space,
+  stated with strict inequalities: at most half of the mass lies strictly above the median, and at
+  most half strictly below it.
+* {forward}`TauCeti.exists_ae_eq_const_of_forall_half_lt_measureReal`: if every measurable set of
+  positive mass carries more than half of the mass of a probability measure, every almost everywhere
   measurable real function is almost everywhere constant.
 -/
 
@@ -45,10 +49,10 @@ open scoped ENNReal
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α} [IsFiniteMeasure μ] {f : α → ℝ}
 
-/-- **Existence of a median.** An almost everywhere measurable real function `f` on a finite
-measure space has a median: a level `m` such that both `{f ≤ m}` and `{m ≤ f}` have at least half
-of the total measure. One median is the quantile at level `1/2` of the law of `f` under the
-normalized measure. -/
+/-- *Existence of a median.* An almost everywhere measurable real function {lean}`f` on a finite
+measure space has a median: a level $`m` such that both $`\{f \le m\}` and $`\{m \le f\}` have at
+least half of the total measure. One median is the quantile at level $`1/2` of the law of
+{lean}`f` under the normalized measure. -/
 theorem exists_measure_univ_le_two_mul_measure_setOf_le_and_ge (hf : AEMeasurable f μ) :
     ∃ m, μ univ ≤ 2 * μ {x | f x ≤ m} ∧ μ univ ≤ 2 * μ {x | m ≤ f x} := by
   rcases eq_or_ne (μ univ) 0 with h0 | h0
@@ -87,8 +91,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- A real random variable `f` on a probability space has a median: a value `m` such that at most
-half of the mass lies where `f > m`, and at most half where `f < m`. -/
+/-- A real random variable {lean}`f` on a probability space has a median: a value $`m` such that at
+most half of the mass lies where $`f > m`, and at most half where $`f < m`. -/
 theorem exists_measureReal_lt_le_half {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
     [IsProbabilityMeasure ν] {f : Ω → ℝ} (hf : AEMeasurable f ν) :
     ∃ m, ν.real {x | m < f x} ≤ 2⁻¹ ∧ ν.real {x | f x < m} ≤ 2⁻¹ := by
@@ -104,8 +108,8 @@ namespace TauCeti
 open MeasureTheory
 
 /-- If every measurable set of positive mass carries more than half of the mass of a probability
-measure `μ`, every almost everywhere measurable real function `X` is almost everywhere constant:
-it is almost everywhere equal to a median. -/
+measure {lean}`μ`, every almost everywhere measurable real function {lean}`X` is almost everywhere
+constant: it is almost everywhere equal to a median. -/
 theorem exists_ae_eq_const_of_forall_half_lt_measureReal {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ]
     (h : ∀ s, MeasurableSet s → 0 < μ.real s → 2⁻¹ < μ.real s) {X : Ω → ℝ}

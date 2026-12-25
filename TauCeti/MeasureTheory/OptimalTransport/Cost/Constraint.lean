@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed constraints in optimal transport
 

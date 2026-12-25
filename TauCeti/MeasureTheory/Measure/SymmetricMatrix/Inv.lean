@@ -11,36 +11,39 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion and the change of variables on the positive-definite cone
 
-Matrix inversion is a self-map `TauCeti.symmetricInv` of the symmetric subspace, and an
-involution of the positive-definite cone. Its derivative at an invertible `A` is `H ↦ -A⁻¹ H A⁻¹`,
-that is, minus the congruence by `A⁻¹`, whose determinant
-`Matrix.det_symmetricCongruenceLinearMap` already computes. Hence the absolute Jacobian of
-inversion is `|det A| ^ (-(p + 1))`, and `TauCeti.map_symmetricInv_symmetricLebesgue` records the
-resulting change of variables: inversion carries `TauCeti.symmetricLebesgue` restricted to the cone
-to the same restriction weighted by `(det B) ^ (-(p + 1))`.
+Matrix inversion is a self-map {forward}`TauCeti.symmetricInv` of the symmetric subspace, and an
+involution of the positive-definite cone. Its derivative at an invertible $`A` is
+$`H \mapsto -A^{-1} H A^{-1}`, that is, minus the congruence by $`A^{-1}`, whose determinant
+{name}`Matrix.det_symmetricCongruenceLinearMap` already computes. Hence the absolute Jacobian of
+inversion is $`|\det A|^{-(p + 1)}`, and {forward}`TauCeti.map_symmetricInv_symmetricLebesgue`
+records the resulting change of variables: inversion carries {name}`TauCeti.symmetricLebesgue`
+restricted to the cone to the same restriction weighted by $`(\det B)^{-(p + 1)}`.
 
 This is the change of variables behind the inverse-Wishart density: it reads the density of the
 image of a Wishart law under inversion off the density of the law itself.
 
 ## Main declarations
 
-* `TauCeti.symmetricInv` — matrix inversion as a self-map of the symmetric subspace.
-* `TauCeti.bijOn_symmetricInv` — inversion is a bijection of the positive-definite cone onto
-  itself.
-* `TauCeti.measurable_symmetricInv` — inversion is measurable.
-* `TauCeti.hasFDerivAt_symmetricInv` — its derivative at an invertible matrix is minus the
+* {forward}`TauCeti.symmetricInv` — matrix inversion as a self-map of the symmetric subspace.
+* {forward}`TauCeti.bijOn_symmetricInv` — inversion is a bijection of the positive-definite cone
+  onto itself.
+* {forward}`TauCeti.measurable_symmetricInv` — inversion is measurable.
+* {forward}`TauCeti.hasFDerivAt_symmetricInv` — its derivative at an invertible matrix is minus the
   congruence by the inverse.
-* `TauCeti.abs_det_fderiv_symmetricInv` — the absolute Jacobian of inversion.
-* `TauCeti.map_symmetricInv_symmetricLebesgue` — the change of variables on the
+* {forward}`TauCeti.abs_det_fderiv_symmetricInv` — the absolute Jacobian of inversion.
+* {forward}`TauCeti.map_symmetricInv_symmetricLebesgue` — the change of variables on the
   positive-definite cone.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 2
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 2
   (the Jacobian of symmetric inversion and the inverse-Wishart density).
 -/
 
@@ -100,8 +103,8 @@ theorem bijOn_symmetricInv (p : ℕ) :
 
 /-! ### Measurability of inversion -/
 
-/-- Inversion is measurable, being a rational expression in the entries: Mathlib's totalized
-inverse is `(det A)⁻¹ • adjugate A` everywhere. -/
+/-- Inversion is measurable, being a rational expression in the entries: Mathlib's totalized inverse
+is {lean}`fun A : Matrix (Fin p) (Fin p) ℝ => (Matrix.det A)⁻¹ • Matrix.adjugate A` everywhere. -/
 @[fun_prop]
 theorem measurable_symmetricInv : Measurable (symmetricInv (p := p)) := by
   have hdet : Measurable fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -119,8 +122,8 @@ theorem measurable_symmetricInv : Measurable (symmetricInv (p := p)) := by
 /-! ### The derivative of inversion -/
 
 open scoped Matrix.Norms.Frobenius in
-/-- The derivative of inversion at an invertible symmetric matrix `A` is `H ↦ -A⁻¹ H A⁻¹`, minus
-the congruence by `A⁻¹`. -/
+/-- The derivative of inversion at an invertible symmetric matrix {lean}`A` is
+$`H \mapsto -A^{-1} H A^{-1}`, minus the congruence by $`A^{-1}`. -/
 theorem hasFDerivAt_symmetricInv {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hA : IsUnit (A : Matrix (Fin p) (Fin p) ℝ).det) :
     HasFDerivAt symmetricInv
@@ -190,8 +193,8 @@ theorem hasFDerivAt_symmetricInv {A : selfAdjoint.submodule ℝ (Matrix (Fin p) 
     module
   exact hvalue
 
-/-- The absolute Jacobian of inversion at an invertible symmetric matrix `A` is
-`|det A| ^ (-(p + 1))`. -/
+/-- The absolute Jacobian of inversion at an invertible symmetric matrix {lean}`A` is
+$`|\det A|^{-(p + 1)}`. -/
 theorem abs_det_fderiv_symmetricInv {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hA : IsUnit (A : Matrix (Fin p) (Fin p) ℝ).det) :
     |(fderiv ℝ symmetricInv A).det| = |(A : Matrix (Fin p) (Fin p) ℝ).det| ^ (-((p : ℝ) + 1)) := by
@@ -214,9 +217,9 @@ theorem abs_det_fderiv_symmetricInv {A : selfAdjoint.submodule ℝ (Matrix (Fin 
 
 /-! ### The change of variables -/
 
-/-- **The change of variables for inversion on the positive-definite cone.** The pushforward of
-`TauCeti.symmetricLebesgue` restricted to the cone under inversion is the same restriction
-weighted by `(det B) ^ (-(p + 1))`. This is what turns the Wishart density into the
+/-- *The change of variables for inversion on the positive-definite cone.* The pushforward of
+{name}`TauCeti.symmetricLebesgue` restricted to the cone under inversion is the same restriction
+weighted by $`(\det B)^{-(p + 1)}`. This is what turns the Wishart density into the
 inverse-Wishart density. -/
 theorem map_symmetricInv_symmetricLebesgue (p : ℕ) :
     ((symmetricLebesgue p).restrict

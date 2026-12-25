@@ -6,60 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Brenier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brenier's polar factorization
 
-Let `(α, m)` be a probability space and `U : α → E` a map into a finite-dimensional real inner
-product space, such as `ℝⁿ`, whose law `m.map U` is absolutely continuous with respect to
-Lebesgue measure. Let `P` be another absolutely continuous probability law on `E`, at finite
-quadratic transport cost from the law of `U`. **Brenier's polar factorization theorem** writes
+Let $`(\alpha, m)` be a probability space and $`U : \alpha \to E` a map into a finite-dimensional
+real inner product space, such as $`\mathbb{R}^n`, whose law {name}`MeasureTheory.Measure.map` of
+$`m` under $`U` is absolutely continuous with respect to Lebesgue measure. Let $`P` be another
+absolutely continuous probability law on $`E`, at finite quadratic transport cost from the law of
+$`U`. *Brenier's polar factorization theorem* writes
 
-`U = ∇u ∘ s` almost everywhere,
+$`U = \nabla u \circ s` almost everywhere,
 
-where `u : E → EReal` is convex and `s : α → E` has law `P`, that is, `s` is measure-preserving
-from `(α, m)` to `(E, P)`. A vector field thus factors as a measure-preserving map followed by the
-gradient of a convex function, as a square matrix factors as an orthogonal matrix followed by a
-positive semidefinite one. The two factors are unique in different senses.
+where $`u : E \to \operatorname{EReal}` is convex and $`s : \alpha \to E` has law $`P`, that is,
+$`s` is measure-preserving from $`(\alpha, m)` to $`(E, P)`. A vector field thus factors as a
+measure-preserving map followed by the gradient of a convex function, as a square matrix factors as
+an orthogonal matrix followed by a positive semidefinite one. The two factors are unique in
+different senses.
 
-* The gradient `∇u` is the *monotone rearrangement* of `U` on `(E, P)`: it is the Brenier map
-  from `P` to the law of `U`, so it is determined `P`-almost everywhere. Among gradients of convex
-  functions pushing `P` to the law of `U` it is unique when both laws have finite second moments.
-* Once `u` is fixed, the measure-preserving factor is determined `m`-almost everywhere: it is
-  `s = ∇u⋆ ∘ U`, where `u⋆` is the Legendre–Fenchel conjugate of `u`. Variationally, `s` is the
-  unique map of law `P` closest to `U`, minimising `∫ ‖s' - U‖ ^ 2 / 2 dm`; when `P` and the law
-  of `U` have finite second moments, it is the unique map of law `P` maximising the correlation
-  `∫ ⟪s', U⟫ dm`.
+* The gradient $`\nabla u` is the _monotone rearrangement_ of $`U` on $`(E, P)`: it is the Brenier
+  map from $`P` to the law of $`U`, so it is determined $`P`-almost everywhere. Among gradients of
+  convex functions pushing $`P` to the law of $`U` it is unique when both laws have finite second
+  moments.
+* Once $`u` is fixed, the measure-preserving factor is determined $`m`-almost everywhere: it is
+  $`s = \nabla u^\star \circ U`, where $`u^\star` is the Legendre–Fenchel conjugate of $`u`.
+  Variationally, $`s` is the unique map of law $`P` closest to $`U`, minimising
+  $`\int \|s' - U\|^2 / 2 \, dm`; when $`P` and the law of $`U` have finite second moments, it is
+  the unique map of law $`P` maximising the correlation $`\int \langle s', U \rangle \, dm`.
 
-Both factors come from Brenier's theorem applied in the two directions between `P` and the law
-of `U`: the conjugate gradients `∇u` and `∇u⋆` are inverse to each other almost everywhere, so
-`s = ∇u⋆ ∘ U` has law `P` and `∇u ∘ s = U`. The variational characterisation rests on a fact
-valid for every cost, `TauCeti.lintegral_le_of_ae_eq_comp`: if `T` is an optimal transport map
-from `μ` to the law of `U` and `U = T ∘ s` with `s` of law `μ`, the pair `(s, U)` pushes `m` to
-the graph plan of `T`, so `s` minimises the transport cost of `(s', U)` among all maps `s'` of
-law `μ`; for the quadratic cost this is `TauCeti.integral_inner_le_of_ae_eq_comp`, maximality of
-the correlation. Uniqueness of the minimiser is uniqueness of the optimal quadratic plan out of
-the absolutely continuous law of `U`, the quadratic cost being symmetric. Uniqueness of the
-monotone rearrangement is `TauCeti.gradient_ae_eq_gradient_of_hasLaw`.
+Both factors come from Brenier's theorem applied in the two directions between $`P` and the law of
+$`U`: the conjugate gradients $`\nabla u` and $`\nabla u^\star` are inverse to each other almost
+everywhere, so $`s = \nabla u^\star \circ U` has law $`P` and $`\nabla u \circ s = U`. The
+variational characterisation rests on a fact valid for every cost,
+{name}`TauCeti.lintegral_le_of_ae_eq_comp`: if $`T` is an optimal transport map from $`\mu` to the
+law of $`U` and $`U = T \circ s` with $`s` of law $`\mu`, the pair $`(s, U)` pushes $`m` to the
+graph plan of $`T`, so $`s` minimises the transport cost of $`(s', U)` among all maps $`s'` of law
+$`\mu`; for the quadratic cost this is {forward}`TauCeti.integral_inner_le_of_ae_eq_comp`,
+maximality of the correlation. Uniqueness of the minimiser is uniqueness of the optimal quadratic
+plan out of the absolutely continuous law of $`U`, the quadratic cost being symmetric. Uniqueness of
+the monotone rearrangement is {name}`TauCeti.gradient_ae_eq_gradient_of_hasLaw`.
 
 ## Main statements
 
-* `TauCeti.exists_hasLaw_and_ae_eq_gradient_comp`, **Brenier's polar factorization**:
-  `U = ∇u ∘ (∇u⋆ ∘ U)` almost everywhere, where `∇u` is an optimal transport map from `P` to the
-  law of `U` and `∇u⋆ ∘ U` has law `P`;
-* `TauCeti.ae_eq_gradient_fenchelConjugate_comp_of_ae_eq_gradient_comp`: the measure-preserving
-  factor is determined by the convex one; if `U = ∇u ∘ s` with `s` of law `P`, then
-  `s = ∇u⋆ ∘ U` almost everywhere;
-* `TauCeti.integral_inner_le_of_ae_eq_comp`: if `U = T ∘ s` almost everywhere for an optimal
-  quadratic transport map `T` and a map `s` of law `μ`, then `s` maximises the correlation
-  `∫ ⟪s', U⟫` among maps `s'` of law `μ`;
-* `TauCeti.ae_eq_of_lintegral_norm_sub_sq_div_two_le` and `TauCeti.ae_eq_of_integral_inner_le`:
-  the measure-preserving factor is the unique map of law `P` minimising the quadratic cost to `U`,
-  and, for laws with finite second moments, the unique one maximising the correlation with `U`.
+* {forward}`TauCeti.exists_hasLaw_and_ae_eq_gradient_comp`, *Brenier's polar factorization*:
+  $`U = \nabla u \circ (\nabla u^\star \circ U)` almost everywhere, where $`\nabla u` is an optimal
+  transport map from $`P` to the law of $`U` and $`\nabla u^\star \circ U` has law $`P`;
+* {forward}`TauCeti.ae_eq_gradient_fenchelConjugate_comp_of_ae_eq_gradient_comp`: the
+  measure-preserving factor is determined by the convex one; if $`U = \nabla u \circ s` with $`s` of
+  law $`P`, then $`s = \nabla u^\star \circ U` almost everywhere;
+* {forward}`TauCeti.integral_inner_le_of_ae_eq_comp`: if $`U = T \circ s` almost everywhere for an
+  optimal quadratic transport map $`T` and a map $`s` of law $`\mu`, then $`s` maximises the
+  correlation $`\int \langle s', U \rangle` among maps $`s'` of law $`\mu`;
+* {forward}`TauCeti.ae_eq_of_lintegral_norm_sub_sq_div_two_le` and
+  {forward}`TauCeti.ae_eq_of_integral_inner_le`: the measure-preserving factor is the unique map of
+  law $`P` minimising the quadratic cost to $`U`, and, for laws with finite second moments, the
+  unique one maximising the correlation with $`U`.
 
 ## References
 
-* Y. Brenier, *Polar factorization and monotone rearrangement of vector-valued functions*, Comm.
+* Y. Brenier, _Polar factorization and monotone rearrangement of vector-valued functions_, Comm.
   Pure Appl. Math. 44 (1991), 375--417, Theorem 1.2.
 -/
 
@@ -75,11 +83,11 @@ section Correlation
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace (E × E)] {μ : Measure E}
 
-/-- **A factor through an optimal map maximises the correlation.** On a real inner product space,
-let `μ` and the law of `U : α → E` have finite second moments, and let `T` be an optimal transport
-map for the cost `‖x - y‖ ^ 2 / 2` from `μ` to the law of `U`. If `s` has law `μ` and `U = T ∘ s`
-almost everywhere, then among all maps `s'` of law `μ`, `s` maximises the correlation
-`∫ ⟪s', U⟫ dm`. -/
+/-- *A factor through an optimal map maximises the correlation.* On a real inner product space, let
+{lean}`μ` and the law of $`U : \alpha \to E` have finite second moments, and let {lean}`T` be an
+optimal transport map for the cost $`\|x - y\|^2 / 2` from {lean}`μ` to the law of {lean}`U`. If
+{lean}`s` has law {lean}`μ` and $`U = T \circ s` almost everywhere, then among all maps {lean}`s'`
+of law {lean}`μ`, {lean}`s` maximises the correlation $`\int \langle s', U \rangle \, dm`. -/
 theorem integral_inner_le_of_ae_eq_comp {m : Measure α} {T : E → E} {U s s' : α → E}
     (hμ : MemLp id 2 μ) (hν : MemLp id 2 (m.map U))
     (hT : IsKantorovichOptimalTransportMap (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2))
@@ -108,12 +116,13 @@ variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [InnerProduc
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {ρ : Measure E}
   [ρ.IsAddHaarMeasure] {m : Measure α} {P : Measure E} {U s s' : α → E} {u : E → EReal}
 
-/-- **The measure-preserving factor is determined by the convex factor.** Let `u : E → EReal` be
-convex and never `⊥`, finite with differentiable real representative at `P`-almost every point,
-and let `U : α → E` have law absolutely continuous with respect to an additive Haar measure. If
-`U = ∇u ∘ s` almost everywhere for a map `s` of law `P`, then `s = ∇u⋆ ∘ U` almost everywhere,
-where `u⋆` is the Legendre–Fenchel conjugate of `u`. In particular any two such factors agree
-almost everywhere. -/
+/-- *The measure-preserving factor is determined by the convex factor.* Let {lean}`u : E → EReal` be
+convex and never {lean}`(⊥ : EReal)`, finite with differentiable real representative at
+{lean}`P`-almost every point, and let $`U : \alpha \to E` have law absolutely continuous with
+respect to an additive Haar measure. If $`U = \nabla u \circ s` almost everywhere for a map
+{lean}`s` of law {lean}`P`, then $`s = \nabla u^\star \circ U` almost everywhere, where $`u^\star`
+is the Legendre–Fenchel conjugate of {lean}`u`. In particular any two such factors agree almost
+everywhere. -/
 theorem ae_eq_gradient_fenchelConjugate_comp_of_ae_eq_gradient_comp (hUρ : m.map U ≪ ρ)
     (hconv : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hbot : ∀ x, u x ≠ ⊥)
     (hdiff : ∀ᵐ x ∂P, u x ≠ ⊤ ∧ DifferentiableAt ℝ (fun x' => (u x').toReal) x)
@@ -140,24 +149,26 @@ theorem ae_eq_gradient_fenchelConjugate_comp_of_ae_eq_gradient_comp (hUρ : m.ma
   simp only [Function.comp_apply, id] at hω hω' ⊢
   rw [hω', hω]
 
-/-- **Brenier's polar factorization.** Let `(α, m)` be a probability space and `U : α → E` an
-a.e. measurable map into a finite-dimensional real inner product space, and let `P` be a measure
-on `E`. Suppose that `P` and the law of `U` are absolutely continuous with respect to an additive
-Haar measure and that the optimal cost between them for `‖x - y‖ ^ 2 / 2` is finite, as it is for
-laws with finite second moment. Then `P` is a probability law, since a coupling with the law of
-`U` has the same total mass, and there is a convex, lower semicontinuous `u : E → EReal` that
-never takes the value `⊥`, finite near `P`-almost every point with differentiable real
+/-- *Brenier's polar factorization.* Let $`(\alpha, m)` be a probability space and
+$`U : \alpha \to E` an a.e. measurable map into a finite-dimensional real inner product space, and
+let {lean}`P` be a measure on {lean}`E`. Suppose that {lean}`P` and the law of {lean}`U` are
+absolutely continuous with respect to an additive Haar measure and that the optimal cost between
+them for $`\|x - y\|^2 / 2` is finite, as it is for laws with finite second moment. Then {lean}`P`
+is a probability law, since a coupling with the law of {lean}`U` has the same total mass, and there
+is a convex, lower semicontinuous $`u : E \to \operatorname{EReal}` that never takes the value
+{lean}`(⊥ : EReal)`, finite near {lean}`P`-almost every point with differentiable real
 representative there, such that:
 
-* the gradient `∇u` is an optimal transport map from `P` to the law of `U`, the monotone
-  rearrangement of `U` on `(E, P)`;
-* the map `s = ∇u⋆ ∘ U` has law `P`, where `u⋆` is the Legendre–Fenchel conjugate of `u`;
-* `U = ∇u ∘ s` almost everywhere.
+* the gradient $`\nabla u` is an optimal transport map from {lean}`P` to the law of {lean}`U`, the
+  monotone rearrangement of {lean}`U` on $`(E, P)`;
+* the map $`s = \nabla u^\star \circ U` has law {lean}`P`, where $`u^\star` is the Legendre–Fenchel
+  conjugate of $`u`;
+* $`U = \nabla u \circ s` almost everywhere.
 
-The factor `s` is determined by `u`
-(`TauCeti.ae_eq_gradient_fenchelConjugate_comp_of_ae_eq_gradient_comp`) and is the unique map of
-law `P` minimising the quadratic cost to `U`
-(`TauCeti.ae_eq_of_lintegral_norm_sub_sq_div_two_le`). -/
+The factor $`s` is determined by $`u`
+({name}`TauCeti.ae_eq_gradient_fenchelConjugate_comp_of_ae_eq_gradient_comp`) and is the unique map
+of law {lean}`P` minimising the quadratic cost to {lean}`U`
+({forward}`TauCeti.ae_eq_of_lintegral_norm_sub_sq_div_two_le`). -/
 theorem exists_hasLaw_and_ae_eq_gradient_comp [IsProbabilityMeasure m]
     (hU : AEMeasurable U m) (hUρ : m.map U ≪ ρ) (hP : P ≪ ρ)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) P (m.map U) ≠ ∞) :
@@ -175,13 +186,14 @@ theorem exists_hasLaw_and_ae_eq_gradient_comp [IsProbabilityMeasure m]
   refine ⟨u, hconv, hlsc, hbot, hdiff, hT, hS.toHasLaw.comp (hasLaw_map hU), ?_⟩
   filter_upwards [ae_eq_comp hU hinv] with ω hω using hω.symm
 
-/-- **The measure-preserving factor is the unique cost minimiser.** On a finite measure space
-`(α, m)`, let `T : E → E` be an optimal transport map for `‖x - y‖ ^ 2 / 2` from `P` to the law
-of `U : α → E`, at finite optimal cost, the law of `U` being absolutely continuous with respect
-to an additive Haar measure. Let `s` have law `P` with `U = T ∘ s` almost everywhere. If a map `s'`
-of law `P` is at most as far from `U` as `s`, in the sense that
-`∫ ‖s' - U‖ ^ 2 / 2 dm ≤ ∫ ‖s - U‖ ^ 2 / 2 dm`, then `s' = s` almost everywhere. For the polar
-factorization, `T` is the gradient `∇u`. -/
+/-- *The measure-preserving factor is the unique cost minimiser.* On a finite measure space
+$`(\alpha, m)`, let $`T : E \to E` be an optimal transport map for $`\|x - y\|^2 / 2` from {lean}`P`
+to the law of $`U : \alpha \to E`, at finite optimal cost, the law of {lean}`U` being absolutely
+continuous with respect to an additive Haar measure. Let {lean}`s` have law {lean}`P` with
+$`U = T \circ s` almost everywhere. If a map {lean}`s'` of law {lean}`P` is at most as far from
+{lean}`U` as {lean}`s`, in the sense that
+$`\int \|s' - U\|^2 / 2 \, dm \le \int \|s - U\|^2 / 2 \, dm`, then $`s' = s` almost everywhere. For
+the polar factorization, {lean}`T` is the gradient $`\nabla u`. -/
 theorem ae_eq_of_lintegral_norm_sub_sq_div_two_le [IsFiniteMeasure m] (hUρ : m.map U ≪ ρ)
     {T : E → E}
     (hT : IsKantorovichOptimalTransportMap (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2))
@@ -229,15 +241,17 @@ theorem ae_eq_of_lintegral_norm_sub_sq_div_two_le [IsFiniteMeasure m] (hUρ : m.
     ae_eq_comp_of_map_swap_map_prodMk_eq_graphPlan hS hs.aemeasurable hU hgraph] with ω h₁ h₂
   rw [h₁, h₂]
 
-/-- **The measure-preserving factor is the unique correlation maximiser.** On a finite measure
-space `(α, m)`, let `P` and the law of `U : α → E` have finite second moments, the law of `U`
-being absolutely continuous with respect to an additive Haar measure. Let `T : E → E` be an
-optimal transport map for `‖x - y‖ ^ 2 / 2` from `P` to the law of `U`, and let `s` have law `P`
-with `U = T ∘ s` almost everywhere. By `TauCeti.integral_inner_le_of_ae_eq_comp`, `s` maximises
-the correlation `∫ ⟪s', U⟫ dm` among maps `s'` of law `P`; it is the unique maximiser: if `s'`
-has law `P` and `∫ ⟪s, U⟫ dm ≤ ∫ ⟪s', U⟫ dm`, then `s' = s` almost everywhere. For the polar
-factorization, `T` is the gradient `∇u`, optimal by
-`TauCeti.isKantorovichOptimalTransportMap_gradient`. -/
+/-- *The measure-preserving factor is the unique correlation maximiser.* On a finite measure space
+$`(\alpha, m)`, let {lean}`P` and the law of $`U : \alpha \to E` have finite second moments, the law
+of {lean}`U` being absolutely continuous with respect to an additive Haar measure. Let
+$`T : E \to E` be an optimal transport map for $`\|x - y\|^2 / 2` from {lean}`P` to the law of
+{lean}`U`, and let {lean}`s` have law {lean}`P` with $`U = T \circ s` almost everywhere. By
+{name}`TauCeti.integral_inner_le_of_ae_eq_comp`, {lean}`s` maximises the correlation
+$`\int \langle s', U \rangle \, dm` among maps {lean}`s'` of law {lean}`P`; it is the unique
+maximiser: if {lean}`s'` has law {lean}`P` and
+$`\int \langle s, U \rangle \, dm \le \int \langle s', U \rangle \, dm`, then $`s' = s` almost
+everywhere. For the polar factorization, {lean}`T` is the gradient $`\nabla u`, optimal by
+{name}`TauCeti.isKantorovichOptimalTransportMap_gradient`. -/
 theorem ae_eq_of_integral_inner_le [IsFiniteMeasure m] (hP2 : MemLp id 2 P)
     (hν : MemLp id 2 (m.map U)) (hUρ : m.map U ≪ ρ) {T : E → E}
     (hT : IsKantorovichOptimalTransportMap (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2))

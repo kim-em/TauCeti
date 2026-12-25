@@ -10,16 +10,19 @@ public import TauCeti.MeasureTheory.OptimalTransport.Cost.CyclicalMonotonicity
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.Normed.Module.Ray
 import TauCeti.Analysis.Convex.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport segments of a cyclically monotone set do not cross
 
-Let `E` be a strictly convex real normed space and `1 < p`. For the cost `c (x, y) = d(x, y) ^ p`,
-two pairs `(x, x')` and `(y, y')` of a `c`-cyclically monotone set cannot be moved along their
+Let $`E` be a strictly convex real normed space and $`1 < p`. For the cost $`c (x, y) = d(x, y)^p`,
+two pairs $`(x, x')` and $`(y, y')` of a $`c`-cyclically monotone set cannot be moved along their
 segments so as to meet at an intermediate time: if
-`(1 - t) • x + t • x' = (1 - t) • y + t • y'` for some `0 < t < 1`, then `x = y` and `x' = y'`.
-Equivalently, for every `0 < t < 1` the interpolation `(x, x') ↦ (1 - t) • x + t • x'` is injective
-on a `c`-cyclically monotone set.
+$`(1 - t) \cdot x + t \cdot x' = (1 - t) \cdot y + t \cdot y'` for some $`0 < t < 1`, then $`x = y`
+and $`x' = y'`. Equivalently, for every $`0 < t < 1` the interpolation
+$`(x, x') \mapsto (1 - t) \cdot x + t \cdot x'` is injective on a $`c`-cyclically monotone set.
 
 Applied to the support of an optimal coupling, this says that in the displacement interpolation of
 an optimal plan no two particles occupy the same position at the same intermediate time. In
@@ -28,24 +31,25 @@ averaging over particles.
 
 ## Proof
 
-Suppose the two segments meet at the point `z` at time `t`, and write `a = d(x, x')` and
-`b = d(y, y')`. Going through `z` gives `d(x, y') ≤ t a + (1 - t) b` and
-`d(y, x') ≤ t b + (1 - t) a`, so by convexity of `s ↦ s ^ p` the swapped cost is at most
-`a ^ p + b ^ p`, which by cyclical monotonicity is at most the swapped cost. Strict convexity of
-`s ↦ s ^ p` forces `a = b`, and then `d(x, y') = d(x, z) + d(z, y')`. In a strictly convex space
-this equality case of the triangle inequality makes `x' - x` and `y' - y` point in the same
+Suppose the two segments meet at the point $`z` at time $`t`, and write $`a = d(x, x')` and
+$`b = d(y, y')`. Going through $`z` gives $`d(x, y') \le t a + (1 - t) b` and
+$`d(y, x') \le t b + (1 - t) a`, so by convexity of $`s \mapsto s^p` the swapped cost is at most
+$`a^p + b^p`, which by cyclical monotonicity is at most the swapped cost. Strict convexity of
+$`s \mapsto s^p` forces $`a = b`, and then $`d(x, y') = d(x, z) + d(z, y')`. In a strictly convex
+space this equality case of the triangle inequality makes $`x' - x` and $`y' - y` point in the same
 direction; having the same length, they are equal, and the two segments coincide.
 
 ## Main statements
 
-* `TauCeti.eq_and_eq_of_smul_add_smul_eq`: two pairs satisfying the two-point swap inequality for
-  the cost `‖· - ·‖ ^ p`, `1 < p`, whose segments meet at an intermediate time are equal.
-* `TauCeti.IsCyclicallyMonotone.injOn_smul_add_smul`: for `1 < p` and `0 < t < 1`, the
-  interpolation at time `t` is injective on every cyclically monotone set of the cost `d ^ p`.
+* {forward}`TauCeti.eq_and_eq_of_smul_add_smul_eq`: two pairs satisfying the two-point swap
+  inequality for the cost $`\|\cdot - \cdot\|^p`, $`1 < p`, whose segments meet at an intermediate
+  time are equal.
+* {forward}`TauCeti.IsCyclicallyMonotone.injOn_smul_add_smul`: for $`1 < p` and $`0 < t < 1`, the
+  interpolation at time $`t` is injective on every cyclically monotone set of the cost $`d^p`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 8, for
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 8, for
   the absence of crossings in displacement interpolation.
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, Lemma 7.2.1.
@@ -59,11 +63,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [StrictConvexSpace ℝ E]
 
-/-- **Two-point no-crossing.** In a strictly convex real normed space, let `1 < p` and
-`0 < t < 1`. If the pairs `(x, x')` and `(y, y')` satisfy the two-point swap inequality
-`‖x - x'‖ ^ p + ‖y - y'‖ ^ p ≤ ‖x - y'‖ ^ p + ‖y - x'‖ ^ p` for the cost `‖· - ·‖ ^ p` and their
-segments meet at time `t`, i.e. `(1 - t) • x + t • x' = (1 - t) • y + t • y'`, then `x = y` and
-`x' = y'`. -/
+/-- *Two-point no-crossing.* In a strictly convex real normed space, let $`1 < p` and $`0 < t < 1`.
+If the pairs $`(x, x')` and $`(y, y')` satisfy the two-point swap inequality
+$`\|x - x'\|^p + \|y - y'\|^p \le \|x - y'\|^p + \|y - x'\|^p` for the cost $`\|\cdot - \cdot\|^p`
+and their segments meet at time {lean}`t`, i.e.
+$`(1 - t) \cdot x + t \cdot x' = (1 - t) \cdot y + t \cdot y'`, then $`x = y` and $`x' = y'`. -/
 theorem eq_and_eq_of_smul_add_smul_eq {p t : ℝ} (hp : 1 < p) (ht : t ∈ Ioo (0 : ℝ) 1)
     {x x' y y' : E} (h : ‖x - x'‖ ^ p + ‖y - y'‖ ^ p ≤ ‖x - y'‖ ^ p + ‖y - x'‖ ^ p)
     (he : (1 - t) • x + t • x' = (1 - t) • y + t • y') : x = y ∧ x' = y' := by
@@ -118,10 +122,10 @@ theorem eq_and_eq_of_smul_add_smul_eq {p t : ℝ} (hp : 1 < p) (ht : t ∈ Ioo (
   rw [hxy] at hd
   exact sub_right_injective hd
 
-/-- **Transport segments do not cross.** In a strictly convex real normed space `E`, let `1 < p`
-and let `S` be cyclically monotone for the cost `d(x, y) ^ p`. For every `0 < t < 1`, the
-interpolation `(x, x') ↦ (1 - t) • x + t • x'` is injective on `S`: two pairs of `S` whose
-segments meet at time `t` are equal. -/
+/-- *Transport segments do not cross.* In a strictly convex real normed space {lean}`E`, let
+$`1 < p` and let {lean}`S` be cyclically monotone for the cost $`d(x, y)^p`. For every $`0 < t < 1`,
+the interpolation $`(x, x') \mapsto (1 - t) \cdot x + t \cdot x'` is injective on {lean}`S`: two
+pairs of {lean}`S` whose segments meet at time {lean}`t` are equal. -/
 theorem IsCyclicallyMonotone.injOn_smul_add_smul {p : ℝ} (hp : 1 < p) {S : Set (E × E)}
     (hS : IsCyclicallyMonotone (fun z : E × E ↦ edist z.1 z.2 ^ p) S) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) 1) :

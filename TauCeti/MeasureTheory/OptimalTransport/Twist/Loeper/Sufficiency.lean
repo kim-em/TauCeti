@@ -14,61 +14,67 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.ODE.Gronwall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loeper's theorem: the weak Ma–Trudinger–Wang condition and Loeper's maximum principle
 
-Let `c` be a cost of class `C⁴` on open sets `U` and `V` of real Banach spaces, twisted and
-nondegenerate in both variables, with `U` `c*`-convex with respect to `V`. This file proves that the
-weak Ma–Trudinger–Wang condition (A3w) implies Loeper's maximum principle
-(`TauCeti.SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple`). With the converse
-`TauCeti.SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW` this is Loeper's theorem
-(`TauCeti.satisfiesLoeperMaximumPrinciple_iff_satisfiesWeakMTW`), the equivalence (iii) ⇔ (iv) of
-Theorem 4.6 of the De Philippis–Figalli survey. If `V` is moreover `c`-convex with respect to `U`,
-every `c`-segment between points of `V` lies in `V` and the principle holds along all of them
-(`TauCeti.SatisfiesWeakMTW.min_sub_le_sub_cSegment`).
+Let $`c` be a cost of class $`C^4` on open sets $`U` and $`V` of real Banach spaces, twisted and
+nondegenerate in both variables, with $`U` $`c^*`-convex with respect to $`V`. This file proves that
+the weak Ma–Trudinger–Wang condition (A3w) implies Loeper's maximum principle
+({forward}`TauCeti.SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple`). With the converse
+{name}`TauCeti.SatisfiesLoeperMaximumPrinciple.satisfiesWeakMTW` this is Loeper's theorem
+({forward}`TauCeti.satisfiesLoeperMaximumPrinciple_iff_satisfiesWeakMTW`), the equivalence (iii) ⇔
+(iv) of Theorem 4.6 of the De Philippis–Figalli survey. If $`V` is moreover $`c`-convex with respect
+to $`U`, every $`c`-segment between points of $`V` lies in $`V` and the principle holds along all of
+them ({forward}`TauCeti.SatisfiesWeakMTW.min_sub_le_sub_cSegment`).
 
-The proof is the argument of Kim and McCann. Along a `c`-segment `y_t` from `x₀`, let
-`f t = c (x, y_t) - c (x₀, y_t)`. At a time `t`, join `x₀` to `x` by the `c*`-segment `x_s` seen
-from `y_t`, along which the momenta `-D_y c (x_s, y_t)` are affine, and let `F s` be the second
-derivative of `c (x_s, ·)` along the `c`-segment at `y_t`, so that `f'' t = F 1 - F 0`. The
-`c`-segment and `c*`-segment identities give `F' 0 = 0` and identify `F'' s` with minus the
-Ma–Trudinger–Wang tensor at `(x_s, y_t)`, on the velocity of `x_s` and the momentum velocity of the
-`c`-segment through `y_t` seen from `x_s`. These directions are not orthogonal, but their pairing is
-`-f' t`; since (A3w) makes the tensor nonnegative on orthogonal pairs, `F'' s ≤ K |f' t|`, with a
-constant `K` controlled by the third and fourth derivatives of the cost and the derivative of the
-joint `c`-exponential, uniform by compactness. Hence `f'' ≤ K |f'|` on `[0, 1]`, and a Grönwall
-argument shows that `f` has no interior minimum below its endpoint values. The fourth-order
-calculus is done with iterated directional derivatives of real functions on `E × F`.
+The proof is the argument of Kim and McCann. Along a $`c`-segment $`y_t` from $`x_0`, let
+$`f t = c (x, y_t) - c (x_0, y_t)`. At a time $`t`, join $`x_0` to $`x` by the $`c^*`-segment $`x_s`
+seen from $`y_t`, along which the momenta $`-D_y c (x_s, y_t)` are affine, and let $`F(s)` be the
+second derivative of $`c (x_s, \cdot)` along the $`c`-segment at $`y_t`, so that
+$`f''(t) = F(1) - F(0)`. The $`c`-segment and $`c^*`-segment identities give $`F'(0) = 0` and
+identify $`F''(s)` with minus the Ma–Trudinger–Wang tensor at $`(x_s, y_t)`, on the velocity of
+$`x_s` and the momentum velocity of the $`c`-segment through $`y_t` seen from $`x_s`. These
+directions are not orthogonal, but their pairing is $`-f'(t)`; since (A3w) makes the tensor
+nonnegative on orthogonal pairs, $`F'' s \le K |f' t|`, with a constant $`K` controlled by the third
+and fourth derivatives of the cost and the derivative of the joint $`c`-exponential, uniform by
+compactness. Hence $`f'' \le K |f'|` on $`[0, 1]`, and a Grönwall argument shows that $`f` has no
+interior minimum below its endpoint values. The fourth-order calculus is done with iterated
+directional derivatives of real functions on $`E \times F`.
 
-The hypotheses are the survey's (C0)–(C3) on `U × V`: `ContDiffOn ℝ 4 c (U ×ˢ V)`, injectivity of
-`y ↦ Dₓ c (x, y)` and of `x ↦ D_y c (x, y)`, and invertibility of both mixed derivatives (two
-independent conditions in infinite dimensions). The `c*`-convexity of `U` keeps the `c*`-segments
-in `U`, where (A3w) is available, and cannot be dropped: in `ℝ²`, take two balls at positive
-distance `U₁ = ball 0 1`, `U₂ = ball (10 • e₁) 1`, and `V = ball 0 2`, with cost `-⟪x, y⟫` on
-`U₁ × V` and `-⟪x, y⟫ + y₂ ^ 2 / 10` on `U₂ × V`. Every other hypothesis and (A3w) hold, yet at
-`x₀ = 0`, `x = 10 • e₁`, along the `c`-segment from `-e₂` to `e₂`, `c (x, y_t) - c (x₀, y_t)` dips
-to `0` at `t = 1 / 2` below its endpoint value `1 / 10`.
+The hypotheses are the survey's (C0)–(C3) on $`U \times V`: $`c \in C^4(U \times V)`, injectivity
+of $`y \mapsto D_x c (x, y)` and of $`x \mapsto D_y c (x, y)`, and invertibility of both mixed
+derivatives (two independent conditions in infinite dimensions). The $`c^*`-convexity of $`U` keeps
+the $`c^*`-segments in $`U`, where (A3w) is available, and cannot be dropped: in $`\mathbb{R}^2`,
+take two balls at positive distance $`U_1 = \operatorname{ball}(0, 1)`,
+$`U_2 = \operatorname{ball}(10 \cdot e_1, 1)`, and $`V = \operatorname{ball}(0, 2)`, with cost
+$`-\langle x, y \rangle` on $`U_1 \times V` and $`-\langle x, y \rangle + y_2^2 / 10` on
+$`U_2 \times V`. Every other hypothesis and (A3w) hold, yet at $`x_0 = 0`, $`x = 10 \cdot e_1`,
+along the $`c`-segment from $`-e_2` to $`e_2`, $`c (x, y_t) - c (x_0, y_t)` dips to $`0` at
+$`t = 1 / 2` below its endpoint value $`1 / 10`.
 
 ## Main statements
 
-* `TauCeti.SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple` — (A3w) implies Loeper's maximum
-  principle.
-* `TauCeti.satisfiesLoeperMaximumPrinciple_iff_satisfiesWeakMTW` — Loeper's theorem: the two are
-  equivalent.
-* `TauCeti.SatisfiesWeakMTW.min_sub_le_sub_cSegment` — Loeper's maximum principle along every
-  `c`-segment of a `c`-convex target.
+* {forward}`TauCeti.SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple` — (A3w) implies Loeper's
+  maximum principle.
+* {forward}`TauCeti.satisfiesLoeperMaximumPrinciple_iff_satisfiesWeakMTW` — Loeper's theorem: the
+  two are equivalent.
+* {forward}`TauCeti.SatisfiesWeakMTW.min_sub_le_sub_cSegment` — Loeper's maximum principle along
+  every $`c`-segment of a $`c`-convex target.
 
 ## References
 
 * Y.-H. Kim and R. J. McCann, *Continuity, curvature, and the general covariance of optimal
   transportation*, J. Eur. Math. Soc. 12 (2010), 1009–1040.
-* G. Loeper, *On the regularity of solutions of optimal transportation problems*, Acta Math. 202
+* G. Loeper, _On the regularity of solutions of optimal transportation problems_, Acta Math. 202
   (2009), 241–283.
 * G. De Philippis and A. Figalli, *The Monge–Ampère equation and its link to optimal
   transportation*, Bull. Amer. Math. Soc. 51 (2014), 527–580 (arXiv:1310.6167v1),
   Theorem 4.6 (arXiv pp. 38–40).
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 12.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 12.
 -/
 
 public section
@@ -92,44 +98,45 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {c : E × F → ℝ} {U : Set E}
   {V : Set F}
 
-/-- The standing hypotheses of the sufficiency proof: open sets `U` and `V`, a cost of class `C⁴`
-on `U × V`, twisted and nondegenerate in both variables, and `U` `c*`-convex with respect to
-`V`. -/
+/-- The standing hypotheses of the sufficiency proof: open sets {lean}`U` and {lean}`V`, a cost of
+class $`C^4` on $`U \times V`, twisted and nondegenerate in both variables, and {lean}`U`
+$`c^*`-convex with respect to {lean}`V`. -/
 private structure LoeperHyp (c : E × F → ℝ) (U : Set E) (V : Set F) : Prop where
   /-- The source set is open. -/
   isOpen_left : IsOpen U
   /-- The target set is open. -/
   isOpen_right : IsOpen V
-  /-- The cost is `C⁴` on `U × V`. -/
+  /-- The cost is $`C^4` on $`U \times V`. -/
   contDiffOn : ContDiffOn ℝ 4 c (U ×ˢ V)
   /-- Twist in the target variable. -/
   injOn : ∀ x ∈ U, InjOn (fun y ↦ fderiv ℝ (fun x' ↦ c (x', y)) x) V
   /-- Twist in the source variable. -/
   injOn_swap : ∀ y ∈ V, InjOn (fun x ↦ fderiv ℝ (fun y' ↦ c (x, y')) y) U
-  /-- Nondegeneracy of `y ↦ Dₓ c (x, y)`. -/
+  /-- Nondegeneracy of $`y \mapsto D_x c (x, y)`. -/
   isInvertible : ∀ x ∈ U, ∀ y ∈ V,
     (fderiv ℝ (fun y' ↦ fderiv ℝ (fun x' ↦ c (x', y')) x) y).IsInvertible
-  /-- Nondegeneracy of `x ↦ D_y c (x, y)`. -/
+  /-- Nondegeneracy of $`x \mapsto D_y c (x, y)`. -/
   isInvertible_swap : ∀ x ∈ U, ∀ y ∈ V,
     (fderiv ℝ (fun x' ↦ fderiv ℝ (fun y' ↦ c (x', y')) y) x).IsInvertible
-  /-- `U` is `c*`-convex with respect to `V`. -/
+  /-- {lean}`U` is $`c^*`-convex with respect to {lean}`V`. -/
   isCConvexSet_swap : IsCConvexSet (fun z ↦ c z.swap) V U
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The cost is `C⁴` at every point of `U × V`. -/
+/-- The cost is $`C^4` at every point of $`U \times V`. -/
 private theorem LoeperHyp.contDiffAt (H : LoeperHyp c U V) {x : E} {y : F} (hx : x ∈ U)
     (hy : y ∈ V) : ContDiffAt ℝ 4 c (x, y) :=
   H.contDiffOn.contDiffAt ((H.isOpen_left.prod H.isOpen_right).mem_nhds ⟨hx, hy⟩)
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The swapped cost `(y, x) ↦ c (x, y)` is `C⁴` on `V × U`. -/
+/-- The swapped cost $`(y, x) \mapsto c (x, y)` is $`C^4` on $`V \times U`. -/
 private theorem LoeperHyp.contDiffOn_swap (H : LoeperHyp c U V) :
     ContDiffOn ℝ 4 (fun z : F × E ↦ c z.swap) (V ×ˢ U) :=
   H.contDiffOn.comp (contDiff_snd.prodMk contDiff_fst).contDiffOn fun _ hz ↦ ⟨hz.2, hz.1⟩
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- Along a twice differentiable curve in `U × V` on which `-D c (·) d` is affine with slope `b`,
-the first derivative of `D c (·) d` along the curve is `-b` and its second derivative vanishes. -/
+/-- Along a twice differentiable curve in $`U \times V` on which $`-D c (\cdot) d` is affine with
+slope {lean}`b`, the first derivative of $`D c (\cdot) d` along the curve is $`-b` and its second
+derivative vanishes. -/
 private theorem LoeperHyp.fderiv_and_second_deriv_of_neg_fderiv_eq (H : LoeperHyp c U V)
     {g g' : ℝ → E × F} {g'' d : E × F} {τ a b : ℝ}
     (hg : ∀ᶠ τ' in 𝓝 τ, g τ' ∈ U ×ˢ V ∧ HasDerivAt g (g' τ') τ' ∧
@@ -145,10 +152,10 @@ private theorem LoeperHyp.fderiv_and_second_deriv_of_neg_fderiv_eq (H : LoeperHy
   simp only [smul_eq_mul]
   linarith [h.2.2]
 
-/-- **The `c`-exponential along a momentum line.** If `p₀ + τ • Δp` is a momentum at
-`x₀ ∈ U` of a point of `V`, the curve through that point has velocity and acceleration
-given by the joint `c`-exponential. The second derivative of `D c (x₀, ·) (u, 0)` along
-the curve vanishes at `τ`. -/
+/-- *The {lean}`c`-exponential along a momentum line.* If {lean}`p₀ + τ • Δp` is a momentum at
+$`x_0 \in U` of a point of {lean}`V`, the curve through that point has velocity and acceleration
+given by the joint {lean}`c`-exponential. The second derivative of $`D c (x_0, \cdot) (u, 0)` along
+the curve vanishes at {lean}`τ`. -/
 private theorem LoeperHyp.cSeg_data (H : LoeperHyp c U V) {x₀ : E} (hx₀ : x₀ ∈ U)
     {p₀ Δp : StrongDual ℝ E}
     {τ : ℝ} (hτ : p₀ + τ • Δp ∈ (fun y ↦ -fderiv ℝ (fun x' ↦ c (x', y)) x₀) '' V) :
@@ -180,11 +187,12 @@ private theorem LoeperHyp.cSeg_data (H : LoeperHyp c U V) {x₀ : E} (hx₀ : x�
         simp⟩)
       ((hasDerivAt_const τ (0 : E)).prodMk hj2)).2⟩
 
-/-- **The Ma–Trudinger–Wang form at a point.** At `x ∈ U` and `y ∈ V`, let `vy` be a target
-velocity, `η = -D²ₓᵧ c (x, y) vy` the corresponding momentum velocity, and `ay` the acceleration at
-`y` of the `c`-segment from `x` with velocity `vy`, computed from the joint `c`-exponential. Then
-`D c (·) (u, 0)` has vanishing second derivative along this `c`-segment, and under (A3w) its
-fourth-order form in a source direction `ξ` with `η ξ = 0` is nonpositive. -/
+/-- *The Ma–Trudinger–Wang form at a point.* At $`x \in U` and $`y \in V`, let {lean}`vy` be a
+target velocity, $`\eta = -D^2_{xy} c(x, y)(\mathit{vy})` the corresponding momentum velocity, and
+{lean}`ay` the acceleration at {lean}`y` of the {lean}`c`-segment from {lean}`x` with velocity
+{lean}`vy`, computed from the joint {lean}`c`-exponential. Then $`D c (\cdot) (u, 0)` has vanishing
+second derivative along this {lean}`c`-segment, and under (A3w) its fourth-order form in a source
+direction $`\xi` with $`\eta \xi = 0` is nonpositive. -/
 private theorem LoeperHyp.mtw_point (H : LoeperHyp c U V) (hA3 : SatisfiesWeakMTW c U V) {x : E}
     {y : F} (hx : x ∈ U) (hy : y ∈ V) (vy : F) {η : StrongDual ℝ E}
     (hη : η = -(fderiv ℝ (fderiv ℝ c) (x, y) (0, vy)).comp (.inl ℝ E F)) {ay : F}
@@ -213,12 +221,13 @@ private theorem LoeperHyp.mtw_point (H : LoeperHyp c U V) (hA3 : SatisfiesWeakMT
     linarith
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **The Kim–McCann estimate at a point.** At a point `z` where `c` is `C⁴`, let `(vx, ax)` be
-the velocity and acceleration of a `c*`-segment, `(vy, ay)` those of a `c`-segment from `z.1`, and
-`wy` any target acceleration. If the second derivatives of `D c (·) (0, v)` and `D c (·) (u, 0)`
-along these segments vanish, and the Ma–Trudinger–Wang form is nonpositive on the kernel of the
-momentum velocity `η`, then the fourth-order expression `F''` of the Kim–McCann computation is
-bounded by `|η vx|` times a constant controlled by the third and fourth derivatives of the cost. -/
+/-- *The Kim–McCann estimate at a point.* At a point {lean}`z` where {lean}`c` is $`C^4`, let
+{lean}`(vx, ax)` be the velocity and acceleration of a $`c^*`-segment, {lean}`(vy, ay)` those of a
+{lean}`c`-segment from {lean}`z.1`, and {lean}`wy` any target acceleration. If the second
+derivatives of $`D c (\cdot) (0, v)` and $`D c (\cdot) (u, 0)` along these segments vanish, and the
+Ma–Trudinger–Wang form is nonpositive on the kernel of the momentum velocity {lean}`η`, then the
+fourth-order expression $`F''` of the Kim–McCann computation is bounded by {lean}`|η vx|` times a
+constant controlled by the third and fourth derivatives of the cost. -/
 private theorem jet_bound {z : E × F} (hcAt : ContDiffAt ℝ 4 c z)
     {vx ax : E} {vy ay wy : F} {η : StrongDual ℝ E} {A B : ℝ}
     (hcs : ∀ v : F, dd (vx, 0) (dd (vx, 0) (dd (0, v) c)) z + dd (ax, 0) (dd (0, v) c) z = 0)
@@ -278,10 +287,11 @@ private theorem jet_bound {z : E × F} (hcAt : ContDiffAt ℝ 4 c z)
   linarith [hb, hcs wy, happ vx vx, Abil.apply_self_le_of_nonpos_on_ker η hker hN vx]
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- The constant of the Kim–McCann estimate at a point `x'` of a `c*`-segment through `y`, for the
-target velocity `vy` and the source velocity `vx`: it involves the third and fourth derivatives of
-the cost at `(x', y)`, the derivative of the joint `c`-exponential at the momentum of `y` at `x'`,
-and the momentum velocity `D²ₓᵧ c (x', y) vy`. -/
+/-- The constant of the Kim–McCann estimate at a point {lean}`x'` of a $`c^*`-segment through
+{lean}`y`, for the target velocity {lean}`vy` and the source velocity {lean}`vx`: it involves the
+third and fourth derivatives of the cost at $`(x', y)`, the derivative of the joint
+{lean}`c`-exponential at the momentum of {lean}`y` at {lean}`x'`, and the momentum velocity
+$`D^2_{xy} c(x', y)(\mathit{vy})`. -/
 private def kmBound (c : E × F → ℝ) (V : Set F) (x' : E) (y vy : F) (vx : E) : ℝ :=
   8 * (‖iteratedFDeriv ℝ 4 c (x', y)‖ * ‖fderiv ℝ (fun w : E × StrongDual ℝ E ↦ cExp c V w.1 w.2)
       (x', -fderiv ℝ (fun x'' ↦ c (x'', y)) x')‖ ^ 2 + ‖iteratedFDeriv ℝ 3 c (x', y)‖ *
@@ -289,10 +299,11 @@ private def kmBound (c : E × F → ℝ) (V : Set F) (x' : E) (y vy : F) (vx : E
         (x', -fderiv ℝ (fun x'' ↦ c (x'', y)) x')‖ ^ 3 * ‖iteratedFDeriv ℝ 3 c (x', y)‖)) *
     ‖(fderiv ℝ (fderiv ℝ c) (x', y) (0, vy)).comp (.inl ℝ E F)‖ * ‖vx‖
 
-/-- **The Kim–McCann estimate at a point of a `c*`-segment.** Let `x' ∈ U` be a point of a
-`c*`-segment through `y ∈ V`, with velocity `vx`, acceleration `ax` and momentum increment `Δq`,
-so that `D c (·) (0, w)` is affine along it. Under (A3w), the fourth-order expression of the
-Kim–McCann computation is at most `kmBound c V x' y vy vx * |Δq vy|`. -/
+/-- *The Kim–McCann estimate at a point of a $`c^*`-segment.* Let $`x' \in U` be a point of a
+$`c^*`-segment through $`y \in V`, with velocity {lean}`vx`, acceleration {lean}`ax` and momentum
+increment {lean}`Δq`, so that $`D c (\cdot) (0, w)` is affine along it. Under (A3w), the
+fourth-order expression of the Kim–McCann computation is at most
+{lean}`kmBound c V x' y vy vx * |Δq vy|`. -/
 private theorem LoeperHyp.le_kmBound (H : LoeperHyp c U V) (hA3 : SatisfiesWeakMTW c U V)
     {x' : E} {y : F} (hx' : x' ∈ U) (hy : y ∈ V) {vx ax : E} {vy wy : F} {Δq : StrongDual ℝ F}
     (hcs : ∀ w : F, dd (vx, 0) (dd (0, w) c) (x', y) = -Δq w ∧
@@ -349,11 +360,12 @@ private theorem LoeperHyp.le_kmBound (H : LoeperHyp c U V) (hA3 : SatisfiesWeakM
   rw [hηvx, hη, norm_neg] at key
   simpa only [kmBound] using key
 
-/-- **The `c*`-segment.** For `y ∈ V` and `x₀, x ∈ U`, let `q₀` and `q₀ + Δq` be the momenta
-`-D_y c (x₀, y)` and `-D_y c (x, y)`. The `c*`-segment `X σ = cExp c* U y (q₀ + σ • Δq)` of the
-swapped cost `c*` goes from `x₀` to `x` inside `U`, with velocity `vx σ` and acceleration `ax σ`
-given by the joint `c*`-exponential, and `D c (·, y) (0, w)` is affine along it with slope
-`-Δq w`. -/
+/-- *The $`c^*`-segment.* For $`y \in V` and $`x_0, x \in U`, let {lean}`q₀` and {lean}`q₀ + Δq` be
+the momenta $`-D_y c (x_0, y)` and $`-D_y c (x, y)`. The $`c^*`-segment
+$`X(\sigma) = \operatorname{cExp}(c^*, U, y, q_0 + \sigma \cdot \Delta q)` of the swapped cost
+$`c^*` goes from {lean}`x₀` to {lean}`x` inside {lean}`U`, with velocity $`vx \sigma` and
+acceleration $`ax \sigma` given by the joint $`c^*`-exponential, and $`D c (\cdot, y) (0, w)` is
+affine along it with slope $`-\Delta q(w)`. -/
 private theorem LoeperHyp.cStar_data (H : LoeperHyp c U V) {x₀ x : E} (hx₀ : x₀ ∈ U) (hx : x ∈ U)
     {y : F} (hy : y ∈ V) {q₀ Δq : StrongDual ℝ F} (hq₀ : q₀ = -fderiv ℝ (fun y' ↦ c (x₀, y')) y)
     (hΔq : Δq = -fderiv ℝ (fun y' ↦ c (x, y')) y - q₀) {X vx ax : ℝ → E}
@@ -394,11 +406,12 @@ private theorem LoeperHyp.cStar_data (H : LoeperHyp c U V) {x₀ x : E} (hx₀ :
         simpa using congrArg (· w) h.1.2⟩)
       (hj2.prodMk (hasDerivAt_const σ (0 : F)))⟩
 
-/-- **The differential inequality along a `c`-segment.** Let `x₀, x ∈ U` and `y ∈ V`, and let `vy`,
-`wy` be the velocity and acceleration at `y` of a `c`-segment from `x₀`, along which
-`D c (x₀, ·) (u, 0)` is affine. If the Kim–McCann constants along the `c*`-segment from `x₀` to `x`
-seen from `y` are at most `K ≥ 0`, then the second derivative of `c (x, ·) - c (x₀, ·)` along the
-`c`-segment is at most `K` times the absolute value of its first derivative. -/
+/-- *The differential inequality along a {lean}`c`-segment.* Let $`x_0, x \in U` and $`y \in V`, and
+let {lean}`vy`, {lean}`wy` be the velocity and acceleration at {lean}`y` of a {lean}`c`-segment from
+{lean}`x₀`, along which $`D c (x_0, \cdot) (u, 0)` is affine. If the Kim–McCann constants along the
+$`c^*`-segment from {lean}`x₀` to {lean}`x` seen from {lean}`y` are at most $`K \ge 0`, then the
+second derivative of $`c (x, \cdot) - c (x_0, \cdot)` along the {lean}`c`-segment is at most
+{lean}`K` times the absolute value of its first derivative. -/
 private theorem LoeperHyp.sub_le_mul_abs (H : LoeperHyp c U V) (hA3 : SatisfiesWeakMTW c U V)
     {x₀ x : E} (hx₀ : x₀ ∈ U) (hx : x ∈ U) {y : F} (hy : y ∈ V) {vy wy : F}
     (hseg : ∀ u : E, dd (0, vy) (dd (0, vy) (dd (u, 0) c)) (x₀, y) +
@@ -454,7 +467,7 @@ private theorem LoeperHyp.sub_le_mul_abs (H : LoeperHyp c U V) (hA3 : SatisfiesW
   simp only [hX0, hX1, hΔqvy, abs_neg] at key
   nlinarith [mul_nonneg hK0 (abs_nonneg (dd (0, vy) c (x, y) - dd (0, vy) c (x₀, y)))]
 
-/-- The Kim–McCann constant depends continuously on its data near points of `U × V`. -/
+/-- The Kim–McCann constant depends continuously on its data near points of $`U \times V`. -/
 private theorem LoeperHyp.continuousAt_kmBound (H : LoeperHyp c U V) {P : Type*}
     [TopologicalSpace P] {X vX : P → E} {Y vY : P → F} {p₀ : P} (hX : ContinuousAt X p₀)
     (hY : ContinuousAt Y p₀) (hvY : ContinuousAt vY p₀) (hvX : ContinuousAt vX p₀)
@@ -483,10 +496,10 @@ private theorem LoeperHyp.continuousAt_kmBound (H : LoeperHyp c U V) {P : Type*}
   exact ((continuousAt_const.mul ((h4.norm.mul (hT1.norm.pow 2)).add
     (h3.norm.mul ((hT1.norm.pow 3).mul h3.norm)))).mul h2.norm).mul hvX.norm
 
-/-- **Uniform Kim–McCann constants.** Let `Y` be a curve in `V` continuous at every point of
-`[0, 1]`, let `vY` be a target direction continuous at every point of `[0, 1]`, and let
-`x₀, x ∈ U`. The Kim–McCann constants along the `c*`-segments from `x₀` to `x` seen from the
-points `Y τ` are bounded on `[0, 1] × [0, 1]`. -/
+/-- *Uniform Kim–McCann constants.* Let {lean}`Y` be a curve in {lean}`V` continuous at every point
+of $`[0, 1]`, let {lean}`vY` be a target direction continuous at every point of $`[0, 1]`, and let
+$`x_0, x \in U`. The Kim–McCann constants along the $`c^*`-segments from {lean}`x₀` to {lean}`x`
+seen from the points $`Y \tau` are bounded on $`[0, 1] \times [0, 1]`. -/
 private theorem LoeperHyp.exists_kmBound_le (H : LoeperHyp c U V) {x₀ x : E} (hx₀ : x₀ ∈ U)
     (hx : x ∈ U) {Y vY : ℝ → F}
     (hY : ∀ τ ∈ Icc (0 : ℝ) 1, Y τ ∈ V ∧ ContinuousAt Y τ ∧ ContinuousAt vY τ)
@@ -530,11 +543,12 @@ private theorem LoeperHyp.exists_kmBound_le (H : LoeperHyp c U V) {x₀ x : E} (
   exact ⟨max C 0, le_max_right _ _, fun τ hτ σ hσ ↦ (le_abs_self _).trans
     ((Real.norm_eq_abs _ ▸ hC (τ, σ) ⟨hτ, hσ⟩).trans (le_max_left _ _))⟩
 
-/-- **The weak Ma–Trudinger–Wang condition implies Loeper's maximum principle** (Loeper,
-Kim–McCann; De Philippis–Figalli survey, Theorem 4.6, (iv) ⇒ (iii)). Let `E` and `F` be Banach
-spaces, `U ⊆ E` and `V ⊆ F` open sets, and `c` a cost of class `C⁴` on `U × V`, twisted and
-nondegenerate in both variables, with `U` `c*`-convex with respect to `V`. If `c` satisfies (A3w)
-on `U × V`, then it satisfies Loeper's maximum principle on `U × V`. -/
+/-- *The weak Ma–Trudinger–Wang condition implies Loeper's maximum principle* (Loeper, Kim–McCann;
+De Philippis–Figalli survey, Theorem 4.6, (iv) ⇒ (iii)). Let {lean}`E` and {lean}`F` be Banach
+spaces, $`U \subseteq E` and $`V \subseteq F` open sets, and {lean}`c` a cost of class $`C^4` on
+$`U \times V`, twisted and nondegenerate in both variables, with {lean}`U` $`c^*`-convex with
+respect to {lean}`V`. If {lean}`c` satisfies (A3w) on $`U \times V`, then it satisfies Loeper's
+maximum principle on $`U \times V`. -/
 theorem SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple (hU : IsOpen U) (hV : IsOpen V)
     (hc : ContDiffOn ℝ 4 c (U ×ˢ V))
     (htw : ∀ x ∈ U, InjOn (fun y ↦ fderiv ℝ (fun x' ↦ c (x', y)) x) V)
@@ -580,11 +594,11 @@ theorem SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple (hU : IsOpen U) (hV : I
     module
   simpa only [hY0, hY1, hYt] using key
 
-/-- **Loeper's theorem** (De Philippis–Figalli survey, Theorem 4.6, (iii) ⇔ (iv)). Let `E` and `F`
-be Banach spaces, `U ⊆ E` and `V ⊆ F` open sets, and `c` a cost of class `C⁴` on `U × V`, twisted
-and nondegenerate in both variables, with `U` `c*`-convex with respect to `V`. Then `c` satisfies
-Loeper's maximum principle on `U × V` exactly when it satisfies the weak Ma–Trudinger–Wang condition
-(A3w) there. -/
+/-- *Loeper's theorem* (De Philippis–Figalli survey, Theorem 4.6, (iii) ⇔ (iv)). Let {lean}`E` and
+{lean}`F` be Banach spaces, $`U \subseteq E` and $`V \subseteq F` open sets, and {lean}`c` a cost of
+class $`C^4` on $`U \times V`, twisted and nondegenerate in both variables, with {lean}`U`
+$`c^*`-convex with respect to {lean}`V`. Then {lean}`c` satisfies Loeper's maximum principle on
+$`U \times V` exactly when it satisfies the weak Ma–Trudinger–Wang condition (A3w) there. -/
 theorem satisfiesLoeperMaximumPrinciple_iff_satisfiesWeakMTW (hU : IsOpen U) (hV : IsOpen V)
     (hc : ContDiffOn ℝ 4 c (U ×ˢ V))
     (htw : ∀ x ∈ U, InjOn (fun y ↦ fderiv ℝ (fun x' ↦ c (x', y)) x) V)
@@ -599,10 +613,11 @@ theorem satisfiesLoeperMaximumPrinciple_iff_satisfiesWeakMTW (hU : IsOpen U) (hV
       (fun x hx y hy ↦ hnd x hx y (interior_subset hy)),
     fun h ↦ h.satisfiesLoeperMaximumPrinciple hU hV hc htw htw' hnd hnd' hUV⟩
 
-/-- **Loeper's maximum principle along every `c`-segment** (De Philippis–Figalli survey, (4.12)).
-Under the hypotheses of `TauCeti.SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple`, if moreover `V`
-is `c`-convex with respect to `U`, then every `c`-segment between points of `V` lies in `V`, and
-`t ↦ c (x, y_t) - c (x₀, y_t)` stays above the smaller of its endpoint values. -/
+/-- *Loeper's maximum principle along every {lean}`c`-segment* (De Philippis–Figalli survey,
+(4.12)). Under the hypotheses of {name}`TauCeti.SatisfiesWeakMTW.satisfiesLoeperMaximumPrinciple`,
+if moreover {lean}`V` is {lean}`c`-convex with respect to {lean}`U`, then every {lean}`c`-segment
+between points of {lean}`V` lies in {lean}`V`, and $`t \mapsto c (x, y_t) - c (x_0, y_t)` stays
+above the smaller of its endpoint values. -/
 theorem SatisfiesWeakMTW.min_sub_le_sub_cSegment (hU : IsOpen U) (hV : IsOpen V)
     (hc : ContDiffOn ℝ 4 c (U ×ˢ V))
     (htw : ∀ x ∈ U, InjOn (fun y ↦ fderiv ℝ (fun x' ↦ c (x', y)) x) V)

@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
 
+set_option doc.verso true
+
 /-!
 # Support of a graph plan
 
@@ -17,7 +19,7 @@ statements about a transport map.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Lemma 12.2.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Lemma 12.2.
 -/
 
 public section
@@ -26,8 +28,8 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- If an a.e. measurable map `T` is continuous at a point `x` of the support of `μ`, then
-`(x, T x)` belongs to the support of its graph plan. -/
+/-- If an a.e. measurable map {lean}`T` is continuous at a point {lean}`x` of the support of
+{lean}`μ`, then {lean}`(x, T x)` belongs to the support of its graph plan. -/
 theorem mk_mem_support_graphPlan {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [MeasurableSpace X] [MeasurableSpace Y] {T : X → Y} {μ : Measure X} {x : X}
     (hT : AEMeasurable T μ) (hx : x ∈ μ.support) (hTx : ContinuousAt T x) :

@@ -14,26 +14,29 @@ public import TauCeti.Topology.Instances.Matrix
 
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue measure under matrix vectorization
 
 Matrices over a measure space inherit the product measure on their entries via
-`Matrix.ofMeasurableEquiv`. It is sigma-finite when the entry measure is and inherits additive
-Haar volume from its entries. The volume of the matrices with entries in a set is the volume
-of that set raised to the number of entries. Reindexing rows and columns along equivalences,
-joining two matrices by rows or columns, and reading a vector as a one-column matrix
-only regroup the entries, so they preserve volume. So does the inverse of the last, reading the
-single column of a matrix as a vector (`Matrix.volume_preserving_replicateColHomeomorph_symm`).
+{name}`Matrix.ofMeasurableEquiv`. It is sigma-finite when the entry measure is and inherits additive
+Haar volume from its entries. The volume of the matrices with entries in a set is the volume of that
+set raised to the number of entries. Reindexing rows and columns along equivalences, joining two
+matrices by rows or columns, and reading a vector as a one-column matrix only regroup the entries,
+so they preserve volume. So does the inverse of the last, reading the single column of a matrix as a
+vector ({forward}`Matrix.volume_preserving_replicateColHomeomorph_symm`).
 
 Assembling a matrix from its corner, first row and column, and trailing block preserves product
 volume. The corresponding lower integral splits into four iterated lower integrals.
 
-Column-stacking vectorization and row-major flattening preserve product Lebesgue measure, also
-when either index type is empty. Thus a density on Euclidean vector coordinates transfers to a
-matrix density without a Jacobian factor. The proofs regroup product coordinates with
-`TauCeti.measurePreserving_piCurry` and `TauCeti.measurePreserving_curry`, and use Mathlib's
-`PiLp.volume_preserving_toLp` for the Euclidean volume normalization.
+Column-stacking vectorization and row-major flattening preserve product Lebesgue measure, also when
+either index type is empty. Thus a density on Euclidean vector coordinates transfers to a matrix
+density without a Jacobian factor. The proofs regroup product coordinates with
+{name}`TauCeti.measurePreserving_piCurry` and {name}`TauCeti.measurePreserving_curry`, and use
+Mathlib's {name}`PiLp.volume_preserving_toLp` for the Euclidean volume normalization.
 -/
 
 public section

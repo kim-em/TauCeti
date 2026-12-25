@@ -7,33 +7,39 @@ module
 
 public import TauCeti.MeasureTheory.Measure.ArctanCenter
 public import TauCeti.MeasureTheory.Measure.FiniteMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities on the strip and their arctan centers
 
-A real function `f` on the strip `ℝ × [0, 1]` defines a measure on the `s`-axis, its *strip
-measure* `TauCeti.stripMeasure f`: the measure of a set `A` of `s`-values is the integral of the
-positive part of `f` over `A × [0, 1]`. It is the pushforward along `(s, t) ↦ s` of the measure with
-density `f⁺` on the strip. For the energy density of a Floer cylinder this measure records how the
-energy is distributed along the cylinder, for a vector-space target as for a manifold target.
+A real function $`f` on the strip $`\mathbb{R} \times [0, 1]` defines a measure on the $`s`-axis,
+its *strip measure* {forward_lean}`TauCeti.stripMeasure f`: the measure of a set $`A` of $`s`-values
+is the integral of the positive part of $`f` over $`A \times [0, 1]`. It is the pushforward along
+$`(s, t) \mapsto s` of the measure with density $`f^+` on the strip. For the energy density of a
+Floer cylinder this measure records how the energy is distributed along the cylinder, for a
+vector-space target as for a manifold target.
 
-Translating `f` along the strip translates its strip measure in the opposite direction
-(`TauCeti.stripMeasure_comp_add_right`). When the strip measure is finite and nonzero it has an
-arctan center (`MeasureTheory.Measure.arctanCenter`), which is therefore translation equivariant
-(`TauCeti.arctanCenter_stripMeasure_comp_add_right`): exactly one translate of `f` has center
-zero (`TauCeti.existsUnique_arctanCenter_stripMeasure_comp_add_right_eq_zero`). This is what
+Translating $`f` along the strip translates its strip measure in the opposite direction
+({forward}`TauCeti.stripMeasure_comp_add_right`). When the strip measure is finite and nonzero it
+has an arctan center ({name}`MeasureTheory.Measure.arctanCenter`), which is therefore translation
+equivariant ({forward}`TauCeti.arctanCenter_stripMeasure_comp_add_right`): exactly one translate of
+$`f` has center zero
+({forward}`TauCeti.existsUnique_arctanCenter_stripMeasure_comp_add_right_eq_zero`). This is what
 makes the energy center a slice for the translation action on Floer cylinders.
 
 The center is continuous along densities which converge almost everywhere without loss of mass
-(`TauCeti.tendsto_arctanCenter_stripMeasure`): by Scheffé's lemma the measures with these
+({forward}`TauCeti.tendsto_arctanCenter_stripMeasure`): by Scheffé's lemma the measures with these
 densities then converge weakly
-(`MeasureTheory.FiniteMeasure.tendsto_of_ae_tendsto_of_tendsto_integral`), and so do their strip
-measures, whose arctan centers then converge (`MeasureTheory.FiniteMeasure.tendsto_arctanCenter`).
+({name}`MeasureTheory.FiniteMeasure.tendsto_of_ae_tendsto_of_tendsto_integral`), and so do their
+strip measures, whose arctan centers then converge
+({name}`MeasureTheory.FiniteMeasure.tendsto_arctanCenter`).
 
 ## References
 
-* H. Scheffé, *A useful convergence theorem for probability distributions*, Ann. Math. Statist.
-  **18** (1947), 434–438.
+* H. Scheffé, _A useful convergence theorem for probability distributions_, Ann. Math. Statist.
+  *18* (1947), 434–438.
 -/
 
 public section
@@ -44,10 +50,10 @@ open Filter MeasureTheory Set Topology
 
 namespace TauCeti
 
-/-- The *strip measure* of a function `f` on the strip `ℝ × [0, 1]`: the measure on `ℝ` giving
-each set `A` of `s`-values the integral of the positive part of `f` over `A × [0, 1]`
-(`TauCeti.stripMeasure_apply`). It is the pushforward to the `s`-axis of the measure with density
-the positive part of `f` on the strip. -/
+/-- The _strip measure_ of a function {lean}`f` on the strip $`\mathbb{R} \times [0, 1]`: the
+measure on $`\mathbb{R}` giving each set $`A` of $`s`-values the integral of the positive part of
+{lean}`f` over $`A \times [0, 1]` ({forward}`TauCeti.stripMeasure_apply`). It is the pushforward to
+the $`s`-axis of the measure with density the positive part of {lean}`f` on the strip. -/
 def stripMeasure (f : ℝ × ℝ → ℝ) : Measure ℝ :=
   ((volume.restrict ((univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1)).withDensity fun z ↦
     ENNReal.ofReal (f z)).map Prod.fst
@@ -55,8 +61,8 @@ def stripMeasure (f : ℝ × ℝ → ℝ) : Measure ℝ :=
 variable {f : ℝ × ℝ → ℝ}
 
 variable (f) in
-/-- The strip measure is the pushforward to the `s`-axis of the measure with density the positive
-part of `f` on the strip. -/
+/-- The strip measure is the pushforward to the $`s`-axis of the measure with density the positive
+part of {lean}`f` on the strip. -/
 theorem stripMeasure_def :
     stripMeasure f =
       ((volume.restrict ((univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1)).withDensity fun z ↦
@@ -64,8 +70,8 @@ theorem stripMeasure_def :
   (rfl)
 
 variable (f) in
-/-- The strip measure of a measurable set `A` is the integral of the positive part of `f` over
-`A × [0, 1]`. -/
+/-- The strip measure of a measurable set {lean}`A` is the integral of the positive part of
+{lean}`f` over $`A \times [0, 1]`. -/
 @[simp]
 theorem stripMeasure_apply {A : Set ℝ} (hA : MeasurableSet A) :
     stripMeasure f A = ∫⁻ z in A ×ˢ Icc 0 1, ENNReal.ofReal (f z) := by
@@ -74,7 +80,7 @@ theorem stripMeasure_apply {A : Set ℝ} (hA : MeasurableSet A) :
     ← prod_univ, prod_inter_prod, inter_univ, univ_inter]
 
 variable (f) in
-/-- The total mass of the strip measure is the integral of the positive part of `f` over the
+/-- The total mass of the strip measure is the integral of the positive part of {lean}`f` over the
 strip. -/
 theorem stripMeasure_univ :
     stripMeasure f univ = ∫⁻ z in (univ : Set ℝ) ×ˢ Icc 0 1, ENNReal.ofReal (f z) :=
@@ -87,15 +93,15 @@ theorem isFiniteMeasure_stripMeasure
     IsFiniteMeasure (stripMeasure f) :=
   ⟨by rw [stripMeasure_univ]; exact hfin.lt_top⟩
 
-/-- The strip measure vanishes exactly when the integral of the positive part of `f` over the
+/-- The strip measure vanishes exactly when the integral of the positive part of {lean}`f` over the
 strip does. -/
 theorem stripMeasure_eq_zero_iff :
     stripMeasure f = 0 ↔ ∫⁻ z in (univ : Set ℝ) ×ˢ Icc 0 1, ENNReal.ofReal (f z) = 0 := by
   rw [← Measure.measure_univ_eq_zero, stripMeasure_univ]
 
 variable (f) in
-/-- **Translations translate the strip measure.** The strip measure of the translate
-`w ↦ f (w + (c, 0))` is the strip measure of `f` translated by `-c`. -/
+/-- *Translations translate the strip measure.* The strip measure of the translate
+$`w \mapsto f (w + (c, 0))` is the strip measure of {lean}`f` translated by $`-c`. -/
 theorem stripMeasure_comp_add_right (c : ℝ) :
     stripMeasure (fun w ↦ f (w + (c, 0))) = (stripMeasure f).map (· - c) := by
   ext A hA
@@ -109,9 +115,9 @@ theorem stripMeasure_comp_add_right (c : ℝ) :
   exact hv.setLIntegral_comp_preimage_emb (measurableEmbedding_addRight _)
     (fun z ↦ ENNReal.ofReal (f z)) _
 
-/-- **Translation equivariance of the arctan center.** If the positive part of `f` has finite
+/-- *Translation equivariance of the arctan center.* If the positive part of {lean}`f` has finite
 nonzero integral over the strip, the arctan center of the strip measure of the translate
-`w ↦ f (w + (c, 0))` is that of `f` minus `c`. -/
+$`w \mapsto f (w + (c, 0))` is that of {lean}`f` minus {lean}`c`. -/
 theorem arctanCenter_stripMeasure_comp_add_right
     (hfin : ∫⁻ z in (univ : Set ℝ) ×ˢ Icc 0 1, ENNReal.ofReal (f z) ≠ ⊤)
     (hE : ∫⁻ z in (univ : Set ℝ) ×ˢ Icc 0 1, ENNReal.ofReal (f z) ≠ 0) (c : ℝ) :
@@ -120,9 +126,10 @@ theorem arctanCenter_stripMeasure_comp_add_right
   have : NeZero (stripMeasure f) := ⟨fun h ↦ hE (stripMeasure_eq_zero_iff.1 h)⟩
   simp_rw [stripMeasure_comp_add_right, sub_eq_add_neg, Measure.arctanCenter_map_add]
 
-/-- **Each translation orbit meets the slice once.** If the positive part of `f` has finite
-nonzero integral over the strip, there is exactly one translation `w ↦ w + (c, 0)` after which the
-arctan center of the strip measure is `0`; it is translation by the center of `f`. -/
+/-- *Each translation orbit meets the slice once.* If the positive part of {lean}`f` has finite
+nonzero integral over the strip, there is exactly one translation $`w \mapsto w + (c, 0)` after
+which the arctan center of the strip measure is $`0`; it is translation by the center of {lean}`f`.
+-/
 theorem existsUnique_arctanCenter_stripMeasure_comp_add_right_eq_zero
     (hfin : ∫⁻ z in (univ : Set ℝ) ×ˢ Icc 0 1, ENNReal.ofReal (f z) ≠ ⊤)
     (hE : ∫⁻ z in (univ : Set ℝ) ×ˢ Icc 0 1, ENNReal.ofReal (f z) ≠ 0) :
@@ -130,11 +137,12 @@ theorem existsUnique_arctanCenter_stripMeasure_comp_add_right_eq_zero
   simp_rw [arctanCenter_stripMeasure_comp_add_right hfin hE, sub_eq_zero]
   exact ⟨_, rfl, fun _ h ↦ h.symm⟩
 
-/-- **Continuity of the arctan center.** Let `f i` be integrable functions on the strip
-`ℝ × [0, 1]`, nonnegative almost everywhere, converging almost everywhere on the strip to an
-integrable function `f₀`. If moreover no mass is lost in the limit, that is, the integrals of
-`f i` over the strip converge to that of `f₀`, and the integral of `f₀` is nonzero, then the arctan
-centers of the strip measures of `f i` converge to that of `f₀`. -/
+/-- *Continuity of the arctan center.* Let $`f(i)` be integrable functions on the strip
+$`\mathbb{R} \times [0, 1]`, nonnegative almost everywhere, converging almost everywhere on the
+strip to an integrable function {lean}`f₀`. If moreover no mass is lost in the limit, that is, the
+integrals of $`f(i)` over the strip converge to that of {lean}`f₀`, and the integral of {lean}`f₀`
+is nonzero, then the arctan centers of the strip measures of $`f(i)` converge to that of {lean}`f₀`.
+-/
 theorem tendsto_arctanCenter_stripMeasure {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {f : ι → ℝ × ℝ → ℝ} {f₀ : ℝ × ℝ → ℝ}
     (hint : ∀ i, IntegrableOn (f i) ((univ : Set ℝ) ×ˢ Icc 0 1))

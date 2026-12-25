@@ -10,19 +10,21 @@ public import TauCeti.LinearAlgebra.Matrix.Charpoly.Discriminant
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 
+set_option doc.verso true
+
 /-!
 # Almost everywhere nonzero matrix discriminant
 
 Consider a real-affine family of matrices over a commutative real algebra, parametrized by a
-finite-dimensional real normed space, and suppose the discriminant `Matrix.discr` takes a nonzero
-value `c` at one parameter. Some real-linear functional `f` does not vanish at `c`, and
-`f` of the discriminant is a real polynomial in linear coordinates
-(`Matrix.exists_eval_eq_linearMap_discr`). So the polynomial is nonzero and its zero locus is
+finite-dimensional real normed space, and suppose the discriminant {name}`Matrix.discr` takes a
+nonzero value $`c` at one parameter. Some real-linear functional $`f` does not vanish at $`c`, and
+$`f` of the discriminant is a real polynomial in linear coordinates
+({name}`Matrix.exists_eval_eq_linearMap_discr`). So the polynomial is nonzero and its zero locus is
 null for additive Haar measure. Hence the discriminant is nonzero almost everywhere for every law
 absolutely continuous with respect to an additive Haar measure on the parameters.
 
 The discriminant argument is the one used in Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010), proof of Theorem 2.5.2.
+_An Introduction to Random Matrices_ (2010), proof of Theorem 2.5.2.
 -/
 
 public section

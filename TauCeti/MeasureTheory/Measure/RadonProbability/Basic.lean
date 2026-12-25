@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Compact
 import TauCeti.MeasureTheory.Measure.Regular
 
+set_option doc.verso true
+
 /-!
 # Radon probabilities on compact Hausdorff spaces
 
@@ -31,7 +33,7 @@ convergence of the integrals of every continuous function
 functions embeds `RadonProbability X` into the product `C(X, ℝ) → ℝ`. Every Borel probability `ν`
 has a Radon regularization with the same integrals of continuous functions
 (`RadonProbability.regularize`), and regularization is a continuous surjection from Mathlib's
-compact space `ProbabilityMeasure X` (Prokhorov); hence `RadonProbability X` is compact (weak-*
+compact space `ProbabilityMeasure X` (Prokhorov); hence `RadonProbability X` is compact (weak-\*
 compactness).
 
 Pushforward along a continuous map `f : X → Y` of compact Hausdorff spaces is defined through the
@@ -60,7 +62,7 @@ set (`RadonProbability.isCompact_setOf_forall_map_smul_eq`).
 
 * `TauCeti.RadonProbability.ext_of_integral_eq_on_continuousMap`: Radon probabilities with the
   same integrals of continuous functions are equal.
-* `TauCeti.RadonProbability.tendsto_iff_forall_integral_tendsto`: the topology is the weak-*
+* `TauCeti.RadonProbability.tendsto_iff_forall_integral_tendsto`: the topology is the weak-\*
   topology.
 * `TauCeti.RadonProbability.instCompactSpace`: compactness.
 * `TauCeti.RadonProbability.continuous_map`, `TauCeti.RadonProbability.continuous_dirac`,
@@ -82,8 +84,8 @@ namespace TauCeti
 
 variable (X : Type*) [TopologicalSpace X] [MeasurableSpace X]
 
-/-- The Radon probabilities on `X`: the probability measures that are regular. They carry the
-topology induced from `ProbabilityMeasure X`. -/
+/-- The Radon probabilities on {lean}`X`: the probability measures that are regular. They carry the
+topology induced from {lean}`ProbabilityMeasure X`. -/
 structure RadonProbability where
   /-- The underlying probability measure of a Radon probability. -/
   toProbabilityMeasure : ProbabilityMeasure X
@@ -143,7 +145,7 @@ variable [OpensMeasurableSpace X]
 instance instTopologicalSpace : TopologicalSpace (RadonProbability X) :=
   TopologicalSpace.induced toProbabilityMeasure inferInstance
 
-/-- The topology of `RadonProbability X` is induced from `ProbabilityMeasure X`. -/
+/-- The topology of {lean}`RadonProbability X` is induced from {lean}`ProbabilityMeasure X`. -/
 theorem isEmbedding_toProbabilityMeasure :
     IsEmbedding (toProbabilityMeasure : RadonProbability X → ProbabilityMeasure X) :=
   ⟨⟨rfl⟩, fun _ _ h ↦ toMeasure_injective (by rw [toMeasure_def, toMeasure_def, h])⟩
@@ -165,7 +167,7 @@ theorem toMeasure_dirac [OpensMeasurableSpace X] [T1Space X] (x : X) :
     (dirac x).toMeasure = Measure.dirac x :=
   (rfl)
 
-/-- The Dirac embedding `x ↦ δ_x` is continuous. -/
+/-- The Dirac embedding $`x \mapsto \delta_x` is continuous. -/
 theorem continuous_dirac [OpensMeasurableSpace X] [T1Space X] :
     Continuous (dirac : X → RadonProbability X) :=
   isEmbedding_toProbabilityMeasure.continuous_iff.2 continuous_diracProba
@@ -198,8 +200,8 @@ section Compact
 
 variable [OpensMeasurableSpace X] [CompactSpace X]
 
-/-- Integration against a Radon probability, as a linear functional on `C(X, ℝ)`: the integral
-functional `ContinuousMap.integralPositiveLinearMap` of its underlying measure. -/
+/-- Integration against a Radon probability, as a linear functional on $`C(X, \mathbb{R})`: the
+integral functional {name}`ContinuousMap.integralPositiveLinearMap` of its underlying measure. -/
 def integralLinearMap (μ : RadonProbability X) : C(X, ℝ) →ₗ[ℝ] ℝ :=
   (ContinuousMap.integralPositiveLinearMap (𝕜 := ℝ) μ.toMeasure).toLinearMap
 
@@ -209,7 +211,7 @@ theorem integralLinearMap_apply (μ : RadonProbability X) (h : C(X, ℝ)) :
     μ.integralLinearMap h = ∫ x, h x ∂μ.toMeasure := by
   simp [integralLinearMap]
 
-/-- The integral functional takes the value `1` at `1`. -/
+/-- The integral functional takes the value $`1` at $`1`. -/
 theorem integralLinearMap_one (μ : RadonProbability X) : μ.integralLinearMap 1 = 1 := by
   simp
 
@@ -218,7 +220,7 @@ theorem integralLinearMap_nonneg (μ : RadonProbability X) {h : C(X, ℝ)} (hh :
     0 ≤ μ.integralLinearMap h :=
   map_nonneg (ContinuousMap.integralPositiveLinearMap μ.toMeasure) hh
 
-/-- **Weak-* convergence.** Radon probabilities on a compact space converge exactly when the
+/-- _Weak-\* convergence._ Radon probabilities on a compact space converge exactly when the
 integrals of every continuous function converge. -/
 theorem tendsto_iff_forall_integral_tendsto {γ : Type*} {F : Filter γ}
     {μs : γ → RadonProbability X} {μ : RadonProbability X} :
@@ -229,8 +231,8 @@ theorem tendsto_iff_forall_integral_tendsto {γ : Type*} {F : Filter γ}
   refine ⟨fun H h ↦ H (BoundedContinuousFunction.mkOfCompact h), fun H f ↦ ?_⟩
   exact H f.toContinuousMap
 
-/-- The topology of `RadonProbability X` is induced by integration against continuous functions,
-as a map into the product `C(X, ℝ) → ℝ`. -/
+/-- The topology of {lean}`RadonProbability X` is induced by integration against continuous
+functions, as a map into the product $`C(X, \mathbb{R}) \to \mathbb{R}`. -/
 theorem isInducing_integralLinearMap :
     IsInducing fun μ : RadonProbability X ↦ ⇑μ.integralLinearMap := by
   refine isInducing_iff_nhds.2 fun μ ↦ ?_
@@ -245,7 +247,7 @@ theorem isInducing_integralLinearMap :
 variable [BorelSpace X] [T2Space X]
 
 omit [OpensMeasurableSpace X] in
-/-- **Uniqueness.** Two Radon probabilities on a compact Hausdorff space with the same integrals
+/-- *Uniqueness.* Two Radon probabilities on a compact Hausdorff space with the same integrals
 of continuous functions are equal. -/
 theorem ext_of_integral_eq_on_continuousMap {μ ν : RadonProbability X}
     (h : ∀ f : C(X, ℝ), ∫ x, f x ∂μ.toMeasure = ∫ x, f x ∂ν.toMeasure) : μ = ν :=
@@ -258,16 +260,16 @@ theorem integralLinearMap_injective :
     simpa using LinearMap.congr_fun h f
 
 omit [OpensMeasurableSpace X] in
-/-- A linear functional `L` on `C(X, ℝ)` with `L 1 = 1` that is nonnegative on nonnegative
-functions integrates against a regular probability measure (Riesz–Markov–Kakutani). -/
+/-- A linear functional {lean}`L` on $`C(X, \mathbb{R})` with {lean}`L 1 = 1` that is nonnegative on
+nonnegative functions integrates against a regular probability measure (Riesz–Markov–Kakutani). -/
 private theorem exists_of_functional (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL1 : L 1 = 1)
     (hL : ∀ h, 0 ≤ h → 0 ≤ L h) :
     ∃ ν : Measure X, IsProbabilityMeasure ν ∧ ν.Regular ∧ ∀ h : C(X, ℝ), ∫ x, h x ∂ν = L h := by
   simpa [hL1] using
     LinearMap.exists_isProbabilityMeasure_integral_eq_div L (by rw [hL1]; exact one_pos) hL
 
-/-- The Radon probability of a linear functional `L` on `C(X, ℝ)` with `L 1 = 1` that is
-nonnegative on nonnegative functions (Riesz–Markov–Kakutani). -/
+/-- The Radon probability of a linear functional {lean}`L` on $`C(X, \mathbb{R})` with
+{lean}`L 1 = 1` that is nonnegative on nonnegative functions (Riesz–Markov–Kakutani). -/
 def ofFunctional (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL1 : L 1 = 1) (hL : ∀ h, 0 ≤ h → 0 ≤ L h) :
     RadonProbability X :=
   haveI := (exists_of_functional L hL1 hL).choose_spec.1
@@ -275,15 +277,15 @@ def ofFunctional (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL1 : L 1 = 1) (hL : ∀ h, 0 
   mk' (exists_of_functional L hL1 hL).choose
 
 omit [OpensMeasurableSpace X] in
-/-- **Riesz–Markov–Kakutani.** The Radon probability of a normalized positive functional `L`
-integrates every continuous function to its value under `L`. -/
+/-- *Riesz–Markov–Kakutani.* The Radon probability of a normalized positive functional {lean}`L`
+integrates every continuous function to its value under {lean}`L`. -/
 @[simp]
 theorem integral_ofFunctional (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL1 : L 1 = 1)
     (hL : ∀ h, 0 ≤ h → 0 ≤ L h) (h : C(X, ℝ)) :
     ∫ x, h x ∂(ofFunctional L hL1 hL).toMeasure = L h :=
   (exists_of_functional L hL1 hL).choose_spec.2.2 h
 
-/-- The integral functional of `ofFunctional L` is `L`. -/
+/-- The integral functional of {lean}`ofFunctional L` is {lean}`L`. -/
 @[simp]
 theorem integralLinearMap_ofFunctional (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL1 : L 1 = 1)
     (hL : ∀ h, 0 ≤ h → 0 ≤ L h) : (ofFunctional L hL1 hL).integralLinearMap = L :=
@@ -296,9 +298,9 @@ theorem ofFunctional_integralLinearMap (μ : RadonProbability X) :
       (fun _ hh ↦ μ.integralLinearMap_nonneg hh) = μ :=
   integralLinearMap_injective (integralLinearMap_ofFunctional _ _ _)
 
-/-- **Riesz–Markov–Kakutani.** On a compact Hausdorff space the Radon probabilities are the
-linear functionals on `C(X, ℝ)` that are nonnegative on nonnegative functions and take the value
-`1` at `1`. -/
+/-- *Riesz–Markov–Kakutani.* On a compact Hausdorff space the Radon probabilities are the linear
+functionals on $`C(X, \mathbb{R})` that are nonnegative on nonnegative functions and take the value
+$`1` at $`1`. -/
 def equivFunctional :
     RadonProbability X ≃ {L : C(X, ℝ) →ₗ[ℝ] ℝ // L 1 = 1 ∧ ∀ h, 0 ≤ h → 0 ≤ L h} where
   toFun μ := ⟨μ.integralLinearMap, μ.integralLinearMap_one,
@@ -313,21 +315,21 @@ theorem equivFunctional_apply_coe (μ : RadonProbability X) :
     (equivFunctional μ : C(X, ℝ) →ₗ[ℝ] ℝ) = μ.integralLinearMap :=
   (rfl)
 
-/-- The Radon probability of a normalized positive functional is `ofFunctional`. -/
+/-- The Radon probability of a normalized positive functional is {name}`ofFunctional`. -/
 @[simp]
 theorem equivFunctional_symm_apply
     (L : {L : C(X, ℝ) →ₗ[ℝ] ℝ // L 1 = 1 ∧ ∀ h, 0 ≤ h → 0 ≤ L h}) :
     equivFunctional.symm L = ofFunctional L.val L.property.1 L.property.2 :=
   (rfl)
 
-/-- The regularization of a Borel probability measure `ν`: the Radon probability with the same
-integrals of continuous functions as `ν`. -/
+/-- The regularization of a Borel probability measure {lean}`ν`: the Radon probability with the same
+integrals of continuous functions as {lean}`ν`. -/
 def regularize (ν : ProbabilityMeasure X) : RadonProbability X :=
   ofFunctional (ContinuousMap.integralPositiveLinearMap (𝕜 := ℝ) (ν : Measure X)).toLinearMap
     (by simp)
     fun _ hh ↦ map_nonneg (ContinuousMap.integralPositiveLinearMap (ν : Measure X)) hh
 
-/-- The regularization of `ν` integrates continuous functions as `ν` does. -/
+/-- The regularization of {lean}`ν` integrates continuous functions as {lean}`ν` does. -/
 @[simp]
 theorem integral_regularize (ν : ProbabilityMeasure X) (h : C(X, ℝ)) :
     ∫ x, h x ∂(regularize ν).toMeasure = ∫ x, h x ∂(ν : Measure X) := by
@@ -347,13 +349,14 @@ theorem continuous_regularize :
       ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 tendsto_id
         (BoundedContinuousFunction.mkOfCompact h)
 
-/-- **Weak-* compactness.** The Radon probabilities on a compact Hausdorff space form a compact
+/-- _Weak-\* compactness._ The Radon probabilities on a compact Hausdorff space form a compact
 space. -/
 instance instCompactSpace : CompactSpace (RadonProbability X) :=
   Function.Surjective.compactSpace continuous_regularize
     fun μ ↦ ⟨_, regularize_toProbabilityMeasure μ⟩
 
-/-- Integration against continuous functions embeds `RadonProbability X` in `C(X, ℝ) → ℝ`. -/
+/-- Integration against continuous functions embeds {lean}`RadonProbability X` in
+$`C(X, \mathbb{R}) \to \mathbb{R}`. -/
 theorem isEmbedding_integralLinearMap :
     IsEmbedding fun μ : RadonProbability X ↦ ⇑μ.integralLinearMap :=
   ⟨isInducing_integralLinearMap, fun _ _ h ↦ integralLinearMap_injective (DFunLike.coe_injective h)⟩
@@ -361,13 +364,13 @@ theorem isEmbedding_integralLinearMap :
 instance instT2Space : T2Space (RadonProbability X) :=
   isEmbedding_integralLinearMap.t2Space
 
-/-! ### Dirac masses and pushforward -/
+/-! # Dirac masses and pushforward -/
 
 variable {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [CompactSpace Y]
   [T2Space Y]
 
 /-- The pushforward of a Radon probability along a continuous map, defined through the
-functional `h ↦ ∫ h ∘ f dμ`. -/
+functional $`h \mapsto \int h \circ f \, d\mu`. -/
 def map (f : C(X, Y)) (μ : RadonProbability X) : RadonProbability Y :=
   ofFunctional (μ.integralLinearMap ∘ₗ (ContinuousMap.compRightAlgHom ℝ ℝ f).toLinearMap)
     (by simp) fun h hh ↦ μ.integralLinearMap_nonneg fun x ↦ hh (f x)
@@ -413,20 +416,20 @@ theorem map_comp {Z : Type*} [TopologicalSpace Z] [MeasurableSpace Z] [BorelSpac
     exact (integral_map f μ (h.comp g)).symm
 
 omit [BorelSpace X] in
-/-- The pushforward of a Dirac mass: `f_* δ_x = δ_(f x)`. -/
+/-- The pushforward of a Dirac mass: $`f_* \delta_x = \delta_{f(x)}`. -/
 @[simp]
 theorem map_dirac (f : C(X, Y)) (x : X) : map f (dirac x) = dirac (f x) :=
   ext_of_integral_eq_on_continuousMap fun h ↦ by simp
 
-/-! ### Invariant Radon probabilities -/
+/-! # Invariant Radon probabilities -/
 
 /-- Invariance under a continuous map is a closed condition. -/
 theorem isClosed_setOf_map_eq (f : C(X, X)) : IsClosed {μ : RadonProbability X | map f μ = μ} :=
   isClosed_eq (continuous_map f) continuous_id
 
-/-- **Invariant Radon probabilities of an action.** For an action of `M` on a compact Hausdorff
-space by continuous maps, the Radon probabilities invariant under every `m • ·` form a compact
-set. -/
+/-- *Invariant Radon probabilities of an action.* For an action of {lean}`M` on a compact Hausdorff
+space by continuous maps, the Radon probabilities invariant under every $`m \cdot \cdot` form a
+compact set. -/
 theorem isCompact_setOf_forall_map_smul_eq (M : Type*) [SMul M X] [ContinuousConstSMul M X] :
     IsCompact {μ : RadonProbability X |
       ∀ m : M, map ⟨(m • ·), continuous_const_smul m⟩ μ = μ} := by

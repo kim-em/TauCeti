@@ -6,27 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.LogLikelihoodRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-likelihood ratios of measures with real densities
 
-Two measures `P = R.withDensity (ofReal ∘ p)` and `Q = R.withDensity (ofReal ∘ q)` with real
-densities against a common reference measure `R` have log-likelihood ratio `log p - log q`,
-`P`-almost everywhere, as soon as `P ≪ Q` and `Q` is σ-finite. Writing `P` as a density against
-`Q` itself, the proof needs no σ-finiteness instance on `R`.
+Two measures $`P = \operatorname{withDensity}(R, \operatorname{ofReal} \circ p)` and
+$`Q = \operatorname{withDensity}(R, \operatorname{ofReal} \circ q)` with real densities against a
+common reference measure $`R` have log-likelihood ratio $`\log p - \log q`, $`P`-almost everywhere,
+as soon as $`P \ll Q` and $`Q` is σ-finite. Writing $`P` as a density against $`Q` itself, the proof
+needs no σ-finiteness instance on $`R`.
 
 ## Main statements
 
-* `TauCeti.ae_pos_withDensity_ofReal`: a real density is positive almost everywhere for the
+* {forward}`TauCeti.ae_pos_withDensity_ofReal`: a real density is positive almost everywhere for the
   measure it defines.
-* `TauCeti.llr_withDensity_ofReal_ae_eq`: `llr P Q =ᵐ[P] log p - log q`.
-* `TauCeti.llr_ae_eq_neg_log_rnDeriv`: `llr μ ν =ᵐ[μ] -log (dν/dμ)` when `μ ≪ ν`.
+* {forward}`TauCeti.llr_withDensity_ofReal_ae_eq`: $`\operatorname{llr}(P, Q) = \log p - \log q`,
+  $`P`-almost everywhere.
+* {forward}`TauCeti.llr_ae_eq_neg_log_rnDeriv`: $`\operatorname{llr}(\mu, \nu) = -\log(d\nu/d\mu)`,
+  $`\mu`-almost everywhere when $`\mu \ll \nu`.
 
 ## References
 
-The statement is adapted from `llr_ae_eq_log_sub_log` in the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>, `CKSD/Bayes/Evidence/Bounds.lean`), which assumes a
-σ-finite reference measure and positive densities.
+The statement is adapted from a lemma stating that the log-likelihood ratio is a difference of
+logarithms in the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`,
+[CKSD/Bayes/Evidence/Bounds.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Bayes/Evidence/Bounds.lean)),
+which assumes a σ-finite reference measure and positive densities.
 -/
 
 public section
@@ -38,19 +45,20 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- A real density `p` is positive almost everywhere for the measure
-`R.withDensity (ofReal ∘ p)` it defines. -/
+/-- A real density {lean}`p` is positive almost everywhere for the measure
+{lean}`R.withDensity (ENNReal.ofReal ∘ p)` it defines. -/
 theorem ae_pos_withDensity_ofReal {R : Measure α} {p : α → ℝ} (hp : AEMeasurable p R) :
     ∀ᵐ x ∂R.withDensity fun x ↦ ENNReal.ofReal (p x), 0 < p x :=
   (ae_withDensity_iff' hp.ennreal_ofReal).2 <|
     .of_forall fun _ hx ↦ ENNReal.ofReal_pos.1 (pos_iff_ne_zero.2 hx)
 
-/-- The log-likelihood ratio of the measures `P = R.withDensity (ofReal ∘ p)` and
-`Q = R.withDensity (ofReal ∘ q)` with almost everywhere measurable real densities `p`, `q`
-against a common reference measure `R` is `log p - log q`, `P`-almost everywhere, when `P ≪ Q`
-and `Q` is σ-finite. No separate σ-finiteness instance on `R` is assumed (`Q` is σ-finite for
-instance when `q` is integrable), and `p`, `q` may vanish together on a set of positive
-`R`-measure. -/
+/-- The log-likelihood ratio of the measures
+$`P = \operatorname{withDensity}(R, \operatorname{ofReal} \circ p)` and
+$`Q = \operatorname{withDensity}(R, \operatorname{ofReal} \circ q)` with almost everywhere
+measurable real densities {lean}`p`, {lean}`q` against a common reference measure {lean}`R` is
+$`\log p - \log q`, $`P`-almost everywhere, when $`P \ll Q` and $`Q` is σ-finite. No separate
+σ-finiteness instance on {lean}`R` is assumed ($`Q` is σ-finite for instance when {lean}`q` is
+integrable), and {lean}`p`, {lean}`q` may vanish together on a set of positive {lean}`R`-measure. -/
 theorem llr_withDensity_ofReal_ae_eq {R : Measure α} {p q : α → ℝ}
     [SigmaFinite (R.withDensity fun x ↦ ENNReal.ofReal (q x))] (hp : AEMeasurable p R)
     (hq : AEMeasurable q R)
@@ -80,9 +88,9 @@ theorem llr_withDensity_ofReal_ae_eq {R : Measure α} {p q : α → ℝ}
   filter_upwards [hPQ.ae_le hd, hpP, hqP] with x hx hpx hqx
   rw [llr, hx, ENNReal.toReal_ofReal (div_pos hpx hqx).le, Real.log_div hpx.ne' hqx.ne']
 
-/-- When `μ ≪ ν`, the log-likelihood ratio `llr μ ν` is `μ`-almost everywhere the negative
-logarithm of the reverse density `dν/dμ`. This is Mathlib's `neg_llr` with `llr ν μ` written
-out as a logarithm. -/
+/-- When $`\mu \ll \nu`, the log-likelihood ratio {lean}`llr μ ν` is {lean}`μ`-almost everywhere the
+negative logarithm of the reverse density $`d\nu/d\mu`. This is Mathlib's {name}`neg_llr` with
+{lean}`llr ν μ` written out as a logarithm. -/
 theorem llr_ae_eq_neg_log_rnDeriv {μ ν : Measure α} [SigmaFinite μ] [SigmaFinite ν]
     (hμν : μ ≪ ν) : llr μ ν =ᵐ[μ] fun x ↦ -Real.log (ν.rnDeriv μ x).toReal := by
   filter_upwards [neg_llr hμν] with x hx

@@ -20,15 +20,15 @@ set_option doc.verso true
 # Circular segments and the lens of two equal discs
 
 The area of the part of a planar disc of radius $`R` on one side of a line at signed distance $`t`
-from its centre is `R² arccos (t / R) - t √(R² - t²)`. Two discs of the same radius $`R` whose
-centres have distance $`r` meet in a lens, which the perpendicular bisector of the centres cuts into
-two congruent segments at distance $`r / 2`; its area is
-`2 R² arccos (r / (2 R)) - (r / 2) √(4 R² - r²)`.
+from its centre is $`R^2 \arccos(t / R) - t \sqrt{R^2 - t^2}`. Two discs of the same radius $`R`
+whose centres have distance $`r` meet in a lens, which the perpendicular bisector of the centres
+cuts into two congruent segments at distance $`r / 2`; its area is
+$`2 R^2 \arccos(r / (2 R)) - (r / 2) \sqrt{4 R^2 - r^2}`.
 
 The plane is any two-dimensional real inner product space. Both formulas hold for every $`0 \le R`
-and all $`t` and $`r`: `arccos` is constant outside $`[-1, 1]` and the square root of a negative
-number is $`0`, so that the segment formula gives $`0` for $`t \ge R` and the area $`\pi R^2` for
-$`t \le -R`, and the lens formula gives $`0` for $`r \ge 2 R`.
+and all $`t` and $`r`: {name}`Real.arccos` is constant outside $`[-1, 1]` and the square root of a
+negative number is $`0`, so that the segment formula gives $`0` for $`t \ge R` and the area
+$`\pi R^2` for $`t \le -R`, and the lens formula gives $`0` for $`r \ge 2 R`.
 
 ## Main results
 
@@ -86,8 +86,8 @@ theorem volume_ball_sep_inner_sub_mem_of_finrank_eq_two (hV : finrank ℝ V = 2)
 
 /-- *The area of a circular segment.* In a two-dimensional real inner product space, the part of the
 disc of centre {lean}`x` and radius $`R \ge 0` whose signed height along the unit vector {lean}`e`,
-measured from {lean}`x`, exceeds {lean}`t` has area `R² arccos (t / R) - t √(R² - t²)`. Every real
-{lean}`t` is allowed: the area is $`0` for $`t \ge R` and $`\pi R^2` for $`t \le -R`. -/
+measured from {lean}`x`, exceeds {lean}`t` has area $`R^2 \arccos(t / R) - t \sqrt{R^2 - t^2}`.
+Every real {lean}`t` is allowed: the area is $`0` for $`t \ge R` and $`\pi R^2` for $`t \le -R`. -/
 theorem volume_ball_inter_setOf_lt_inner_of_finrank_eq_two (hV : finrank ℝ V = 2) (x : V) {R : ℝ}
     (hR : 0 ≤ R) {e : V} (he : ‖e‖ = 1) (t : ℝ) :
     volume (ball x R ∩ {z | t < ⟪e, z - x⟫}) =
@@ -129,7 +129,7 @@ private theorem ball_inter_ball_eq_union_and_disjoint {x y e : V} {r : ℝ} (hr 
 
 /-- *The area of the lens of two equal discs.* In a two-dimensional real inner product space,
 two discs of radius $`R \ge 0` whose centres have distance $`r = \|x - y\|` meet in a set of area
-`2 R² arccos (r / (2 R)) - (r / 2) √(4 R² - r²)`. For $`r \ge 2 R` both sides are $`0`. -/
+$`2 R^2 \arccos(r / (2 R)) - (r / 2) \sqrt{4 R^2 - r^2}`. For $`r \ge 2 R` both sides are $`0`. -/
 theorem volume_ball_inter_ball_of_finrank_eq_two (hV : finrank ℝ V = 2) (x y : V) {R : ℝ}
     (hR : 0 ≤ R) :
     volume (ball x R ∩ ball y R) =
@@ -175,7 +175,7 @@ theorem volume_ball_inter_ball_of_finrank_eq_two (hV : finrank ℝ V = 2) (x y :
 /-- *The planar lens.* For points {lean}`x` and {lean}`y` of the Euclidean plane at distance
 $`r = \|x - y\|` and every real {lean}`R`, the open discs of radius {lean}`R` about {lean}`x` and
 {lean}`y` are disjoint if $`2 R \le r`, in particular if $`R \le 0`, and otherwise meet in a set of
-area `2 R² arccos (r / (2 R)) - (r / 2) √(4 R² - r²)`. -/
+area $`2 R^2 \arccos(r / (2 R)) - (r / 2) \sqrt{4 R^2 - r^2}`. -/
 theorem volume_ball_inter_ball_two (R : ℝ) (x y : EuclideanSpace ℝ (Fin 2)) :
     volume (ball x R ∩ ball y R) =
       if 2 * R ≤ ‖x - y‖ then 0 else

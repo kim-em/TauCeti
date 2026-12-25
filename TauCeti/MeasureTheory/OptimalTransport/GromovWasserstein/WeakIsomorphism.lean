@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak isomorphism of measured kernels
 
@@ -40,7 +42,7 @@ pullback and reflexivity laws use a.e. strong measurability without measurable c
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Definition 28, for weak isomorphism via a common
   probability parametrization. The coupling formulation here uses the paired pushforward and
   its coordinate projections. No Lean code is taken from this source.
@@ -59,7 +61,7 @@ variable {X Y W Ω Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [Measurabl
   [MeasurableSpace Ω] {μ : Measure X} {ν : Measure Y} {ρ : Measure W}
   {ωX ωX' : X × X → Z} {ωY ωY' : Y × Y → Z} {ωW : W × W → Z}
 
-/-- Two measured kernels are **weakly isomorphic** if some coupling identifies their kernels
+/-- Two measured kernels are *weakly isomorphic* if some coupling identifies their kernels
 almost everywhere on its square. For probability measures the coupling itself is a common
 probability parametrizing space, with the two coordinate projections as parametrizing maps. -/
 def AreWeaklyIsomorphicKernels (μ : Measure X) (ωX : X × X → Z) (ν : Measure Y)
@@ -106,7 +108,7 @@ theorem AreWeaklyIsomorphicKernels.exists_isCoupling
   h
 
 /-- A weak isomorphism of probability kernels admits a common probability parametrization on
-the canonical carrier `X × Y`. -/
+the canonical carrier $`X \times Y`. -/
 theorem AreWeaklyIsomorphicKernels.exists_probability_parametrization [IsProbabilityMeasure μ]
     (h : AreWeaklyIsomorphicKernels μ ωX ν ωY) :
     ∃ γ : Measure (X × Y), IsProbabilityMeasure γ ∧
@@ -278,7 +280,7 @@ section WeakEMetricSpace
 variable [TopologicalSpace Z] [WeakEMetricSpace Z] {p : ℝ≥0∞}
 
 /-- Weak isomorphism is equivalent to the existence of a zero-distortion coupling at any
-nonzero exponent, including `∞`. This does not assert attainment of the distance infimum. -/
+nonzero exponent, including $`\infty`. This does not assert attainment of the distance infimum. -/
 theorem areWeaklyIsomorphicKernels_iff_exists_distortion_eq_zero (hp : p ≠ 0) :
     AreWeaklyIsomorphicKernels μ ωX ν ωY ↔
       ∃ π : Measure (X × Y), IsCoupling π μ ν ∧

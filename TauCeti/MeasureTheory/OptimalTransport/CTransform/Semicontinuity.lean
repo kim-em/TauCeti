@@ -8,28 +8,31 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Extended
 public import TauCeti.Topology.Semicontinuity.CompactInfimum
 public import TauCeti.Topology.Semicontinuity.Residuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of infimal transforms for extended costs
 
 An infinite cost can exclude a pair from a transport problem. Even there the upper
-semicontinuity of the cost sections passes to `TauCeti.cTransformExtended`, for an arbitrary
+semicontinuity of the cost sections passes to {name}`TauCeti.cTransformExtended`, for an arbitrary
 extended potential. This gives Borel measurability without any structure on the source.
 
 On a compact source, joint lower semicontinuity of the residual integrand gives lower
 semicontinuity of the transform. Lower semicontinuity in the source variable alone gives
 attainment on each nonempty compact fibre. Combining the two semicontinuity results gives
-`TauCeti.continuous_cTransformExtended`. All results also apply to the symmetric transform.
+{forward}`TauCeti.continuous_cTransformExtended`. All results also apply to the symmetric transform.
 
 For separate hypotheses on the data,
-`UpperSemicontinuous.lowerSemicontinuous_ereal_rightAddResiduation`
+{name}`UpperSemicontinuous.lowerSemicontinuous_ereal_rightAddResiduation`
 supplies the lower semicontinuity assumption from a lower semicontinuous cost and an upper
 semicontinuous potential whenever they never take the same infinite value. In particular
 this works for a finite potential even in the presence of forbidden pairs.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Chapter 5.
+* C. Villani, _Optimal Transport: Old and New_, Chapter 5.
 -/
 
 public section

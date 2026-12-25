@@ -9,42 +9,48 @@ public import TauCeti.LinearAlgebra.Matrix.Cholesky.Jacobian
 public import TauCeti.LinearAlgebra.Matrix.Cholesky.Topology
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Lebesgue
 public import Mathlib.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cholesky change of variables on the symmetric matrices
 
-Every positive-definite symmetric matrix is `L * Lᵀ` for a unique lower-triangular `L` with
-positive diagonal, so the on-or-below-diagonal entries of `L` are free coordinates on the
-positive-definite cone. This file transports `TauCeti.symmetricLebesgue` through that
+Every positive-definite symmetric matrix is $`L \cdot L^T` for a unique lower-triangular $`L` with
+positive diagonal, so the on-or-below-diagonal entries of $`L` are free coordinates on the
+positive-definite cone. This file transports {name}`TauCeti.symmetricLebesgue` through that
 parametrization: on the cone it is the pushforward of Lebesgue measure on the region where every
-diagonal coordinate is positive, weighted by the Jacobian `2 ^ p * ∏ i, (L i i) ^ (p - i)` of
-`L ↦ L * Lᵀ`.
+diagonal coordinate is positive, weighted by the Jacobian $`2^p \prod_i L(i, i)^{p - i}` of
+$`L \mapsto L \cdot L^T`.
 
 That weight is a product of powers of the diagonal coordinates alone, so the resulting coordinate
 integral splits into independent one-dimensional integrals. This is how the cone integral
 defining the multivariate Gamma function, and with it the Wishart normalizing constant, is
 evaluated.
 
-The symmetric matrices carry the on-or-above-diagonal coordinates `TauCeti.symmetricCoordinates`,
-whereas the Cholesky Jacobian is computed in the on-or-below-diagonal coordinates. Transposing
-positions relabels one coordinate system into the other, and the resulting chart
-`TauCeti.symmetricLowerCoordinates` carries the same Lebesgue normalization.
+The symmetric matrices carry the on-or-above-diagonal coordinates
+{name}`TauCeti.symmetricCoordinates`, whereas the Cholesky Jacobian is computed in the
+on-or-below-diagonal coordinates. Transposing positions relabels one coordinate system into the
+other, and the resulting chart {forward}`TauCeti.symmetricLowerCoordinates` carries the same
+Lebesgue normalization.
 
 ## Main declarations
 
-* `TauCeti.symmetricLowerCoordinates` — the on-or-below-diagonal chart on the symmetric matrices.
-* `TauCeti.lowerTriangleGram` — the symmetric matrix `L * Lᵀ` built from coordinates for `L`.
-* `TauCeti.posDiagLowerRegion` — the coordinate region cut out by a positive diagonal.
-* `TauCeti.choleskyLowerCoordinates` — the Cholesky factor of a positive-definite matrix, read
-  in those coordinates, inverting the Gram map there.
-* `TauCeti.choleskyJacobianDensity` — the Jacobian weight of the change of variables.
-* `TauCeti.map_cholesky_symmetricLebesgue` — the change of variables.
-* `TauCeti.setLIntegral_posDef_symmetricLebesgue` — its integral form.
-* `TauCeti.integral_posDef_symmetricLebesgue` — its Bochner-integral form.
+* {forward}`TauCeti.symmetricLowerCoordinates` — the on-or-below-diagonal chart on the symmetric
+  matrices.
+* {forward}`TauCeti.lowerTriangleGram` — the symmetric matrix $`L \cdot L^T` built from coordinates
+  for $`L`.
+* {forward}`TauCeti.posDiagLowerRegion` — the coordinate region cut out by a positive diagonal.
+* {forward}`TauCeti.choleskyLowerCoordinates` — the Cholesky factor of a positive-definite matrix,
+  read in those coordinates, inverting the Gram map there.
+* {forward}`TauCeti.choleskyJacobianDensity` — the Jacobian weight of the change of variables.
+* {forward}`TauCeti.map_cholesky_symmetricLebesgue` — the change of variables.
+* {forward}`TauCeti.setLIntegral_posDef_symmetricLebesgue` — its integral form.
+* {forward}`TauCeti.integral_posDef_symmetricLebesgue` — its Bochner-integral form.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Theorem 2.1.9.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Theorem 2.1.9.
 -/
 
 public section
@@ -61,7 +67,7 @@ variable (p : ℕ)
 
 /-! ### The on-or-below-diagonal chart -/
 
-/-- Transposing a position matches the on-or-below-diagonal positions of a `p × p` matrix with
+/-- Transposing a position matches the on-or-below-diagonal positions of a $`p \times p` matrix with
 the on-or-above-diagonal ones. -/
 def lowerTriangleEquivUpperTriangle : lowerTriangle p ≃ upperTriangle p where
   toFun ij := ⟨ij.val.swap, ij.property⟩
@@ -75,8 +81,8 @@ theorem lowerTriangleEquivUpperTriangle_apply_coe (ij : lowerTriangle p) :
   (rfl)
 
 /-- The continuous linear equivalence reading off the on-or-below-diagonal entries of a symmetric
-matrix. It is `TauCeti.symmetricCoordinates` relabelled by transposing positions, so the Lebesgue
-measure it induces is again `TauCeti.symmetricLebesgue`. -/
+matrix. It is {name}`TauCeti.symmetricCoordinates` relabelled by transposing positions, so the
+Lebesgue measure it induces is again {name}`TauCeti.symmetricLebesgue`. -/
 def symmetricLowerCoordinates :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ≃L[ℝ] (lowerTriangle p → ℝ) :=
   (symmetricCoordinates p).trans
@@ -107,7 +113,7 @@ theorem coe_symmetricLowerCoordinates_symm_apply_of_le (x : lowerTriangle p → 
     ((symmetricLowerCoordinates p).symm x : Matrix (Fin p) (Fin p) ℝ) i j = x ⟨(j, i), h⟩ := by
   rw [selfAdjoint.coe_apply_comm, coe_symmetricLowerCoordinates_symm_apply_of_ge p x h]
 
-/-- The measurable equivalence induced by `TauCeti.symmetricLowerCoordinates`. -/
+/-- The measurable equivalence induced by {name}`TauCeti.symmetricLowerCoordinates`. -/
 def symmetricLowerCoordinatesMeasurableEquiv :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ≃ᵐ (lowerTriangle p → ℝ) :=
   (symmetricLowerCoordinates p).toHomeomorph.toMeasurableEquiv
@@ -124,8 +130,8 @@ theorem symmetricLowerCoordinatesMeasurableEquiv_symm_coe :
       (symmetricLowerCoordinates p).symm :=
   (rfl)
 
-/-- The on-or-below-diagonal chart carries `TauCeti.symmetricLebesgue` to Lebesgue measure on the
-coordinate space: relabelling coordinates by a bijection of index types preserves product
+/-- The on-or-below-diagonal chart carries {name}`TauCeti.symmetricLebesgue` to Lebesgue measure on
+the coordinate space: relabelling coordinates by a bijection of index types preserves product
 Lebesgue measure. -/
 theorem measurePreserving_symmetricLowerCoordinates :
     MeasurePreserving (symmetricLowerCoordinates p) (symmetricLebesgue p) volume := by
@@ -145,7 +151,7 @@ theorem measurePreserving_symmetricLowerCoordinates :
   exact hrelabel.comp (measurePreserving_symmetricCoordinates p)
 
 /-- The chart reconstruction carries Lebesgue measure on the coordinate space to
-`TauCeti.symmetricLebesgue`. -/
+{name}`TauCeti.symmetricLebesgue`. -/
 theorem measurePreserving_symmetricLowerCoordinates_symm :
     MeasurePreserving (symmetricLowerCoordinates p).symm volume (symmetricLebesgue p) :=
   (measurePreserving_symmetricLowerCoordinates p).symm
@@ -153,8 +159,8 @@ theorem measurePreserving_symmetricLowerCoordinates_symm :
 
 /-! ### The Gram map and the positive-diagonal region -/
 
-/-- The symmetric matrix `L * Lᵀ`, where `L` is the lower-triangular matrix whose
-on-or-below-diagonal entries are `x`. On the positive-diagonal region this is Cholesky
+/-- The symmetric matrix $`L \cdot L^T`, where $`L` is the lower-triangular matrix whose
+on-or-below-diagonal entries are {lean}`x`. On the positive-diagonal region this is Cholesky
 reconstruction. -/
 def lowerTriangleGram (x : lowerTriangle p → ℝ) :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) :=
@@ -177,7 +183,7 @@ theorem continuous_lowerTriangleGram : Continuous (lowerTriangleGram p) :=
 theorem measurable_lowerTriangleGram : Measurable (lowerTriangleGram p) :=
   (continuous_lowerTriangleGram p).measurable
 
-/-- Reading the on-or-below-diagonal entries of `L * Lᵀ` is the coordinate form of Cholesky
+/-- Reading the on-or-below-diagonal entries of $`L \cdot L^T` is the coordinate form of Cholesky
 reconstruction. -/
 @[simp]
 theorem symmetricLowerCoordinates_lowerTriangleGram (x : lowerTriangle p → ℝ) :
@@ -196,7 +202,7 @@ theorem lowerTriangleGram_eq_symm_apply (x : lowerTriangle p → ℝ) :
   rw [← symmetricLowerCoordinates_lowerTriangleGram, ContinuousLinearEquiv.symm_apply_apply]
 
 /-- The region of the lower-triangular coordinates with positive diagonal: the set underlying
-`TauCeti.PosDiagLowerCoordinates`, and the set of coordinates of Cholesky factors. -/
+{name}`TauCeti.PosDiagLowerCoordinates`, and the set of coordinates of Cholesky factors. -/
 def posDiagLowerRegion : Set (lowerTriangle p → ℝ) :=
   {x | ∀ i : Fin p, 0 < x ⟨(i, i), le_rfl⟩}
 
@@ -223,7 +229,7 @@ theorem measurableSet_posDiagLowerRegion : MeasurableSet (posDiagLowerRegion p) 
   (isOpen_posDiagLowerRegion p).measurableSet
 
 /-- The positive-diagonal lower-triangular matrix whose on-or-below-diagonal entries are the
-coordinates `x` of a point of the positive-diagonal region. -/
+coordinates {lean}`x` of a point of the positive-diagonal region. -/
 private def posDiagOfMem {x : lowerTriangle p → ℝ} (hx : x ∈ posDiagLowerRegion p) :
     PosDiagLowerTriangular p :=
   (lowerTriangleCoordinatesHomeomorph p).symm ⟨x, hx⟩
@@ -301,9 +307,9 @@ theorem posDef_lowerTriangleGram {x : lowerTriangle p → ℝ} (hx : x ∈ posDi
   rw [lowerTriangleGram_image_posDiagLowerRegion] at hmem
   exact hmem
 
-/-- The on-or-below-diagonal entries of the Cholesky factor of a positive-definite symmetric
-matrix: the same coordinates in which `TauCeti.map_cholesky_symmetricLebesgue` expresses the
-change of variables, read off the matrix itself. -/
+/-- The on-or-below-diagonal entries of the Cholesky factor of a positive-definite symmetric matrix:
+the same coordinates in which {forward}`TauCeti.map_cholesky_symmetricLebesgue` expresses the change
+of variables, read off the matrix itself. -/
 def choleskyLowerCoordinates (A : PosDefMatrix p) : lowerTriangle p → ℝ :=
   (lowerTriangleCoordinatesHomeomorph p (cholesky A) : lowerTriangle p → ℝ)
 
@@ -329,7 +335,7 @@ theorem choleskyLowerCoordinates_mem_posDiagLowerRegion (A : PosDefMatrix p) :
   rw [choleskyLowerCoordinates_apply]
   exact (cholesky A).property.2 i
 
-/-- **The Gram map inverts Cholesky factorization.** A positive-definite matrix is the Gram
+/-- *The Gram map inverts Cholesky factorization.* A positive-definite matrix is the Gram
 matrix built from the coordinates of its Cholesky factor. -/
 @[simp]
 theorem lowerTriangleGram_choleskyLowerCoordinates (A : PosDefMatrix p) :
@@ -339,8 +345,8 @@ theorem lowerTriangleGram_choleskyLowerCoordinates (A : PosDefMatrix p) :
     lowerTriangleMatrix_entries (cholesky A).property.1]
   exact cholesky_mul_transpose A
 
-/-- **Cholesky factorization inverts the Gram map.** On the positive-diagonal region the
-coordinates of the Cholesky factor of `L * Lᵀ` are the coordinates of `L` again. -/
+/-- *Cholesky factorization inverts the Gram map.* On the positive-diagonal region the
+coordinates of the Cholesky factor of $`L \cdot L^T` are the coordinates of $`L` again. -/
 @[simp]
 theorem choleskyLowerCoordinates_lowerTriangleGram {x : lowerTriangle p → ℝ}
     (hx : x ∈ posDiagLowerRegion p) :
@@ -355,10 +361,10 @@ theorem choleskyLowerCoordinates_lowerTriangleGram {x : lowerTriangle p → ℝ}
 /-! ### The change of variables -/
 
 /-- The Jacobian weight of the Cholesky change of variables, in lower-triangular coordinates:
-`ENNReal.ofReal (2 ^ p * ∏ i, (L i i) ^ (p - i))`. On `TauCeti.posDiagLowerRegion`, where the
-diagonal coordinates are positive, this is the absolute determinant of the derivative of
-`L ↦ L * Lᵀ`; elsewhere the product can be negative, and the weight then truncates to `0`. The
-change of variables below uses the weight only on that region. -/
+{name}`ENNReal.ofReal` of $`2^p \prod_i L(i, i)^{p - i}`. On {name}`TauCeti.posDiagLowerRegion`,
+where the diagonal coordinates are positive, this is the absolute determinant of the derivative of
+$`L \mapsto L \cdot L^T`; elsewhere the product can be negative, and the weight then truncates to
+$`0`. The change of variables below uses the weight only on that region. -/
 def choleskyJacobianDensity (x : lowerTriangle p → ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (2 ^ p * ∏ i : Fin p, x ⟨(i, i), le_rfl⟩ ^ (p - i.val))
 
@@ -372,9 +378,9 @@ theorem measurable_choleskyJacobianDensity : Measurable (choleskyJacobianDensity
   ENNReal.measurable_ofReal.comp <| measurable_const.mul <|
     Finset.measurable_prod _ fun _ _ => (measurable_pi_apply _).pow_const _
 
-/-- **The Cholesky change of variables.** Lebesgue measure on the symmetric matrices, restricted
+/-- *The Cholesky change of variables.* Lebesgue measure on the symmetric matrices, restricted
 to the positive-definite cone, is the image of the positive-diagonal coordinate region under
-`L ↦ L * Lᵀ`, weighted by the Cholesky Jacobian. -/
+$`L \mapsto L \cdot L^T`, weighted by the Cholesky Jacobian. -/
 theorem map_cholesky_symmetricLebesgue :
     ((volume.restrict (posDiagLowerRegion p)).withDensity
           (choleskyJacobianDensity p)).map (lowerTriangleGram p) =
@@ -409,7 +415,7 @@ theorem map_cholesky_symmetricLebesgue :
     (symmetricLowerCoordinatesMeasurableEquiv p).symm.measurableEmbedding _).map_eq
 
 /-- On the positive-diagonal region the Jacobian weight is nonnegative, so it agrees with the
-real number `2 ^ p * ∏ i, (L i i) ^ (p - i)` it truncates. -/
+real number $`2^p \prod_i L(i, i)^{p - i}` it truncates. -/
 @[simp]
 theorem toReal_choleskyJacobianDensity {x : lowerTriangle p → ℝ}
     (hx : x ∈ posDiagLowerRegion p) :
@@ -420,7 +426,7 @@ theorem toReal_choleskyJacobianDensity {x : lowerTriangle p → ℝ}
 
 /-- The integral form of the Cholesky change of variables: an integral over the positive-definite
 cone becomes a weighted integral over the positive-diagonal coordinate region. The Jacobian change
-of variables needs no measurability of `f`. -/
+of variables needs no measurability of {lean}`f`. -/
 theorem setLIntegral_posDef_symmetricLebesgue
     (f : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) → ℝ≥0∞) :
     ∫⁻ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -439,7 +445,7 @@ theorem setLIntegral_posDef_symmetricLebesgue
 
 /-- The Bochner-integral form of the Cholesky change of variables: an integral over the
 positive-definite cone becomes a weighted integral over the positive-diagonal coordinate region.
-The Jacobian change of variables needs no measurability of `f`. -/
+The Jacobian change of variables needs no measurability of {lean}`f`. -/
 theorem integral_posDef_symmetricLebesgue {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) → E) :
     ∫ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |

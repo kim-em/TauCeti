@@ -9,6 +9,9 @@ public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovHausdor
 import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovProkhorov.Limit
 import TauCeti.Topology.MetricSpace.GromovHausdorff.MetricCoupling
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of the Gromov–Hausdorff–Prokhorov distance
@@ -23,16 +26,17 @@ converse is the invariance of the distance under a measured isometry.
 
 ## Main results
 
-* `TauCeti.areMeasuredIsometric_of_forall_exists_ghpCost_lt`: separation at the level of costs.
-* `TauCeti.ghpEDist_eq_zero_iff`: separation of the Gromov–Hausdorff–Prokhorov distance.
+* {forward}`TauCeti.areMeasuredIsometric_of_forall_exists_ghpCost_lt`: separation at the level of
+  costs.
+* {forward}`TauCeti.ghpEDist_eq_zero_iff`: separation of the Gromov–Hausdorff–Prokhorov distance.
 
 ## Implementation notes
 
 The proof replaces Abraham–Delmas–Hoscheit's finite nets and discrete measures by the
 strict-sublevel correspondences of metric couplings. The isometry obtained from
-`TauCeti.exists_isometryEquiv_tendstoUniformly_of_tendsto_distortion` is measure-preserving by
-`TauCeti.measure_map_eq_of_tendstoInMeasure`, after uniform convergence is converted to convergence
-in measure.
+{name}`TauCeti.exists_isometryEquiv_tendstoUniformly_of_tendsto_distortion` is measure-preserving by
+{name}`TauCeti.measure_map_eq_of_tendstoInMeasure`, after uniform convergence is converted to
+convergence in measure.
 
 ## References
 

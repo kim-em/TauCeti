@@ -12,97 +12,104 @@ public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 import Mathlib.MeasureTheory.Measure.Module
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph plans: the transport plan induced by a transport map
 
-A *transport map* from `μ` to `ν` is a map `T : X → Y` that pushes `μ` forward to `ν`. Mathlib
-already has the predicate for this, `ProbabilityTheory.HasLaw T ν μ`, which asks for
-`μ`-almost-everywhere measurability of `T` together with `μ.map T = ν`; this file adds no second
-predicate. What it adds is the optimal-transport interface around it: the *graph plan*
-`TauCeti.graphPlan T μ`, the pushforward of `μ` along `x ↦ (x, T x)`, which is the transport
-plan that moves all the mass sitting at `x` to the single point `T x`.
+A _transport map_ from $`\mu` to $`\nu` is a map $`T : X \to Y` that pushes $`\mu` forward to
+$`\nu`. Mathlib already has the predicate for this, {forward_lean}`ProbabilityTheory.HasLaw T ν μ`,
+which asks for $`\mu`-almost-everywhere measurability of $`T` together with $`T_{\#}\mu = \nu`; this
+file adds no second predicate. What it adds is the optimal-transport interface around it: the _graph
+plan_ {forward_lean}`TauCeti.graphPlan T μ`, the pushforward of $`\mu` along $`x \mapsto (x, T x)`,
+which is the transport plan that moves all the mass sitting at $`x` to the single point $`T x`.
 
-Two facts organise the file. First, `TauCeti.isCoupling_graphPlan_iff`: for an
-almost-everywhere measurable `T`, the graph plan couples `μ` and `ν` exactly when `T` is a
-transport map from `μ` to `ν`. This is the passage from the Monge problem to the Kantorovich
-problem, whose effect on values is the change of variables `TauCeti.lintegral_graphPlan`; the
-resulting inequality of transport costs belongs to the cost theory and is stated in
-`TauCeti/MeasureTheory/OptimalTransport/Cost/Basic.lean`. Second, `TauCeti.eq_graphPlan_iff`: a plan
-is a graph plan exactly when it is *deterministic*, that is, concentrated on the graph of `T`.
-With `TauCeti.graphPlan_eq_graphPlan_iff`, which says that the map is determined `μ`-almost
-everywhere by its graph plan, this makes the graph construction a bijection between transport
-maps modulo `μ`-a.e. equality and deterministic plans.
+Two facts organise the file. First, {forward}`TauCeti.isCoupling_graphPlan_iff`: for an
+almost-everywhere measurable $`T`, the graph plan couples $`\mu` and $`\nu` exactly when $`T` is a
+transport map from $`\mu` to $`\nu`. This is the passage from the Monge problem to the Kantorovich
+problem, whose effect on values is the change of variables {forward}`TauCeti.lintegral_graphPlan`;
+the resulting inequality of transport costs belongs to the cost theory and is stated in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Cost.Basic`. Second,
+{forward}`TauCeti.eq_graphPlan_iff`: a plan is a graph plan exactly when it is _deterministic_, that
+is, concentrated on the graph of $`T`. With {forward}`TauCeti.graphPlan_eq_graphPlan_iff`, which
+says that the map is determined $`\mu`-almost everywhere by its graph plan, this makes the graph
+construction a bijection between transport maps modulo $`\mu`-a.e. equality and deterministic plans.
 
 Nothing here needs a topology, a metric or a normalisation, and the two factors are arbitrary
-measurable spaces. The determinism statements do ask that the diagonal of `Y × Y` be
-measurable, `MeasurableEq Y`, because "`π` is carried by the graph of `T`" is otherwise not a
-statement about a measurable set. That hypothesis holds for every standard Borel space, every
-second-countable Hausdorff space with measurable open sets and every countable measurable space
-with measurable singletons.
+measurable spaces. The determinism statements do ask that the diagonal of $`Y \times Y` be
+measurable, {name}`MeasurableEq` for $`Y`, because "$`\pi` is carried by the graph of $`T`" is
+otherwise not a statement about a measurable set. That hypothesis holds for every standard Borel
+space, every second-countable Hausdorff space with measurable open sets and every countable
+measurable space with measurable singletons.
 
 ## Main definitions
 
-* `TauCeti.graphPlan T μ` — the graph plan, or Monge plan, of `T`: the pushforward of `μ` along
-  `x ↦ (x, T x)`;
-* `TauCeti.Coupling.graph` — the graph plan of a transport map between two probability
-  measures, bundled as an element of `TauCeti.Coupling`; `TauCeti.Coupling.coe_graph` identifies
-  its underlying probability measure with the bundled pushforward
-  `MeasureTheory.ProbabilityMeasure.map` along `x ↦ (x, T x)`, which
-  `TauCeti.toMeasure_map_prodMk_self` identifies with the graph plan.
+* {forward_lean}`TauCeti.graphPlan T μ` — the graph plan, or Monge plan, of $`T`: the pushforward
+  of $`\mu` along $`x \mapsto (x, T x)`;
+* {forward}`TauCeti.Coupling.graph` — the graph plan of a transport map between two probability
+  measures, bundled as an element of {name}`TauCeti.Coupling`; {forward}`TauCeti.Coupling.coe_graph`
+  identifies its underlying probability measure with the bundled pushforward
+  {name}`MeasureTheory.ProbabilityMeasure.map` along $`x \mapsto (x, T x)`, which
+  {forward}`TauCeti.toMeasure_map_prodMk_self` identifies with the graph plan.
 
 ## Main statements
 
-* `TauCeti.fst_graphPlan` and `TauCeti.snd_graphPlan` — when `T` is `μ`-a.e. measurable, the two
-  marginals of its graph plan are `μ` and `μ.map T`;
-* `TauCeti.isCoupling_graphPlan_iff` — the graph plan of an a.e. measurable `T` couples `μ` and
-  `ν` exactly when `ProbabilityTheory.HasLaw T ν μ`;
-* `TauCeti.lintegral_graphPlan` — the change of variables
-  `∫⁻ z, c z ∂graphPlan T μ = ∫⁻ x, c (x, T x) ∂μ`, which feeds the Monge-to-Kantorovich
-  inequality `TauCeti.transportCost_le_lintegral_of_hasLaw` in
-  `TauCeti/MeasureTheory/OptimalTransport/Cost/Basic.lean`, and its Bochner version
-  `TauCeti.integral_graphPlan`, together with its almost-everywhere counterpart
-  `TauCeti.ae_graphPlan_iff`;
-* `TauCeti.eq_graphPlan_iff` — a plan is the graph plan of `T` exactly when it is concentrated
-  on the graph of `T`, with `TauCeti.graphPlan_eq_graphPlan_iff` the uniqueness of the map that
-  induces a given deterministic plan;
-* `TauCeti.eq_graphPlan_of_absolutelyContinuous` — a plan absolutely continuous with respect to
-  the graph plan of `T` is itself a graph plan of `T`;
-* `TauCeti.isCoupling_smul_graphPlan_add_graphPlan` — the average of two graph plans over `μ`
-  couples `μ` and the average of the two pushforwards;
-* `TauCeti.smul_graphPlan_add_graphPlan_ne_graphPlan` — the average of the graph plans of two maps
-  that differ on a set of positive measure is not a graph plan;
-* `TauCeti.comp_ae_eq_id_of_map_swap_graphPlan_eq` — when the coordinate swap of the graph plan
-  of `T` is the graph plan of `R`, the maps are two-sided inverses almost everywhere;
-* `TauCeti.ae_eq_comp_of_map_prodMk_eq_graphPlan` — a pair `(U, t)` of random variables whose
-  joint law is the graph plan of `S` satisfies `t = S ∘ U` almost everywhere, with
-  `TauCeti.ae_eq_comp_of_map_swap_map_prodMk_eq_graphPlan` its form for the law of `(t, U)`;
-* `TauCeti.eq_dirac_of_hasLaw_dirac` — a transport map out of a Dirac measure forces the target
-  to be a Dirac measure, so the unique plan out of an atom is deterministic only in that case.
+* {forward}`TauCeti.fst_graphPlan` and {forward}`TauCeti.snd_graphPlan` — when $`T` is $`\mu`-a.e.
+  measurable, the two marginals of its graph plan are $`\mu` and $`T_{\#}\mu`;
+* {forward}`TauCeti.isCoupling_graphPlan_iff` — the graph plan of an a.e. measurable $`T` couples
+  $`\mu` and $`\nu` exactly when {forward_lean}`ProbabilityTheory.HasLaw T ν μ`;
+* {forward}`TauCeti.lintegral_graphPlan` — the change of variables
+  $`\int c(z) \, \mathrm{d}(\operatorname{graphPlan}(T, \mu))(z) = \int c(x, T x) \, \mathrm{d}\mu(x)`,
+  which feeds the Monge-to-Kantorovich inequality
+  {name (scope := "TauCeti.MeasureTheory.OptimalTransport.Cost.Basic")}`TauCeti.transportCost_le_lintegral_of_hasLaw`
+  in {module -checked}`TauCeti.MeasureTheory.OptimalTransport.Cost.Basic`, and its Bochner version
+  {forward}`TauCeti.integral_graphPlan`, together with its almost-everywhere counterpart
+  {forward}`TauCeti.ae_graphPlan_iff`;
+* {forward}`TauCeti.eq_graphPlan_iff` — a plan is the graph plan of $`T` exactly when it is
+  concentrated on the graph of $`T`, with {forward}`TauCeti.graphPlan_eq_graphPlan_iff` the
+  uniqueness of the map that induces a given deterministic plan;
+* {forward}`TauCeti.eq_graphPlan_of_absolutelyContinuous` — a plan absolutely continuous with
+  respect to the graph plan of $`T` is itself a graph plan of $`T`;
+* {forward}`TauCeti.isCoupling_smul_graphPlan_add_graphPlan` — the average of two graph plans over
+  $`\mu` couples $`\mu` and the average of the two pushforwards;
+* {forward}`TauCeti.smul_graphPlan_add_graphPlan_ne_graphPlan` — the average of the graph plans of
+  two maps that differ on a set of positive measure is not a graph plan;
+* {forward}`TauCeti.comp_ae_eq_id_of_map_swap_graphPlan_eq` — when the coordinate swap of the graph
+  plan of $`T` is the graph plan of $`R`, the maps are two-sided inverses almost everywhere;
+* {forward}`TauCeti.ae_eq_comp_of_map_prodMk_eq_graphPlan` — a pair $`(U, t)` of random variables
+  whose joint law is the graph plan of $`S` satisfies $`t = S \circ U` almost everywhere, with
+  {forward}`TauCeti.ae_eq_comp_of_map_swap_map_prodMk_eq_graphPlan` its form for the law of
+  $`(t, U)`;
+* {forward}`TauCeti.eq_dirac_of_hasLaw_dirac` — a transport map out of a Dirac measure forces the
+  target to be a Dirac measure, so the unique plan out of an atom is deterministic only in that
+  case.
 
 ## Implementation notes
 
-`TauCeti.graphPlan` records the map in the *second* coordinate, matching the plan-first
-convention of `TauCeti.IsCoupling π μ ν`, in which the source is the first factor. The opposite
-convention is available as `TauCeti.map_swap_graphPlan`, which identifies the coordinate swap
-of a graph plan with the pushforward along `x ↦ (T x, x)`.
+{forward}`TauCeti.graphPlan` records the map in the _second_ coordinate, matching the plan-first
+convention of {forward_lean}`TauCeti.IsCoupling π μ ν`, in which the source is the first factor.
+The opposite convention is available as {forward}`TauCeti.map_swap_graphPlan`, which identifies the
+coordinate swap of a graph plan with the pushforward along $`x \mapsto (T x, x)`.
 
-Measurability hypotheses are `AEMeasurable` rather than `Measurable` throughout, because that
-is what `ProbabilityTheory.HasLaw` supplies and what the pushforward really uses. Both marginal
-formulas need `T` to be a.e. measurable: `Measure.map` sends a function that is not a.e.
-measurable to a junk Dirac mass, which neither marginal formula survives.
+Measurability hypotheses are {name}`AEMeasurable` rather than {name}`Measurable` throughout, because
+that is what {name}`ProbabilityTheory.HasLaw` supplies and what the pushforward really uses. Both
+marginal formulas need $`T` to be a.e. measurable:
+{name (full := MeasureTheory.Measure.map)}`Measure.map` sends a function that is not a.e. measurable
+to a junk Dirac mass, which neither marginal formula survives.
 
 This module needs nothing from the transport cost, so it sits below it: the Monge-to-Kantorovich
 relaxation inequality, which the change of variables here supplies, is stated
-with the cost itself in `TauCeti/MeasureTheory/OptimalTransport/Cost/Basic.lean`.
+with the cost itself in {module -checked}`TauCeti.MeasureTheory.OptimalTransport.Cost.Basic`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Chapter 1: a coupling is
-  called deterministic when it is of the form `(id, T)_# μ`, and the discussion following
-  Definition 1.2 records that this happens exactly when the coupling is concentrated on the
-  graph of a map.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Chapter 1: a coupling is
+  called deterministic when it is of the form $`(\operatorname{id}, T)_{\#} \mu`, and the discussion
+  following Definition 1.2 records that this happens exactly when the coupling is concentrated on
+  the graph of a map.
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §1.1.1, where the Monge problem is relaxed to the Kantorovich problem precisely by sending a
   transport map to its graph plan.
 -/
@@ -122,10 +129,10 @@ variable {X : Type u} {Y : Type v} {Z : Type w}
   [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
   {T S : X → Y} {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)} {c : X × Y → ℝ≥0∞}
 
-/-- The **graph plan**, or Monge plan, of a map `T : X → Y` and a measure `μ` on `X`: the
-pushforward of `μ` along `x ↦ (x, T x)`. It is the transport plan that sends all the mass at
-`x` to the single point `T x`; `TauCeti.isCoupling_graphPlan_iff` says that it couples `μ` and
-`ν` exactly when `T` pushes `μ` forward to `ν`. -/
+/-- The *graph plan*, or Monge plan, of a map $`T : X \to Y` and a measure {lean}`μ` on {lean}`X`:
+the pushforward of {lean}`μ` along $`x \mapsto (x, T x)`. It is the transport plan that sends all
+the mass at $`x` to the single point $`T x`; {forward}`TauCeti.isCoupling_graphPlan_iff` says that
+it couples {lean}`μ` and $`\nu` exactly when {lean}`T` pushes {lean}`μ` forward to $`\nu`. -/
 def graphPlan (T : X → Y) (μ : Measure X) : Measure (X × Y) :=
   μ.map fun x ↦ (x, T x)
 
@@ -152,7 +159,7 @@ instance [IsProbabilityMeasure μ] : IsProbabilityMeasure (graphPlan T μ) := by
   rw [graphPlan_def]
   infer_instance
 
-/-- The graph map `x ↦ (x, T x)` is a.e. measurable as soon as `T` is. -/
+/-- The graph map $`x \mapsto (x, T x)` is a.e. measurable as soon as {lean}`T` is. -/
 theorem aemeasurable_prodMk_self (hT : AEMeasurable T μ) :
     AEMeasurable (fun x ↦ (x, T x)) μ :=
   aemeasurable_id.prodMk hT
@@ -163,7 +170,7 @@ theorem graphPlan_apply (hT : AEMeasurable T μ) {s : Set (X × Y)} (hs : Measur
     graphPlan T μ s = μ {x | (x, T x) ∈ s} :=
   Measure.map_apply_of_aemeasurable (aemeasurable_prodMk_self hT) hs
 
-/-- The graph plan of a measurable rectangle is the mass of the part of its base that `T` maps
+/-- The graph plan of a measurable rectangle is the mass of the part of its base that {lean}`T` maps
 into its height. -/
 theorem graphPlan_prod (hT : AEMeasurable T μ) {s : Set X} {t : Set Y}
     (hs : MeasurableSet s) (ht : MeasurableSet t) :
@@ -176,13 +183,13 @@ theorem graphPlan_zero (T : X → Y) : graphPlan T (0 : Measure X) = 0 := by
   rw [graphPlan_def]
   exact Measure.map_zero _
 
-/-- The second marginal of the graph plan of an a.e. measurable `T` is the pushforward of `μ`
-along `T`. -/
+/-- The second marginal of the graph plan of an a.e. measurable {lean}`T` is the pushforward of
+{lean}`μ` along {lean}`T`. -/
 @[simp]
 theorem snd_graphPlan (hT : AEMeasurable T μ) : (graphPlan T μ).snd = μ.map T :=
   Measure.snd_map_prodMk₀ aemeasurable_id hT
 
-/-- The first marginal of the graph plan of an a.e. measurable `T` is `μ`. -/
+/-- The first marginal of the graph plan of an a.e. measurable {lean}`T` is {lean}`μ`. -/
 @[simp]
 theorem fst_graphPlan (hT : AEMeasurable T μ) : (graphPlan T μ).fst = μ :=
   (Measure.fst_map_prodMk₀ aemeasurable_id hT).trans Measure.map_id
@@ -205,24 +212,26 @@ instance [TopologicalSpace X] [TopologicalSpace Y] [IsFiniteMeasureOnCompacts μ
     rw [graphPlan_def, Measure.map_of_not_aemeasurable_of_ne_zero hT' hμ]
     infer_instance
 
-/-- The graph plan of an a.e. measurable `T` couples `μ` and the pushforward `μ.map T`. -/
+/-- The graph plan of an a.e. measurable {lean}`T` couples {lean}`μ` and the pushforward
+{lean}`μ.map T`. -/
 theorem isCoupling_graphPlan_map (hT : AEMeasurable T μ) :
     IsCoupling (graphPlan T μ) μ (μ.map T) :=
   ⟨fst_graphPlan hT, snd_graphPlan hT⟩
 
-/-- **From the Monge problem to the Kantorovich problem**: the graph plan of a transport map
-from `μ` to `ν` is a coupling of `μ` and `ν`. -/
+/-- *From the Monge problem to the Kantorovich problem*: the graph plan of a transport map
+from {lean}`μ` to {lean}`ν` is a coupling of {lean}`μ` and {lean}`ν`. -/
 theorem isCoupling_graphPlan (hT : HasLaw T ν μ) : IsCoupling (graphPlan T μ) μ ν :=
   hT.map_eq ▸ isCoupling_graphPlan_map hT.aemeasurable
 
-/-- The graph plan of an a.e. measurable map couples `μ` and `ν` exactly when the map is a
-transport map from `μ` to `ν`. The Monge problem is therefore the Kantorovich problem
+/-- The graph plan of an a.e. measurable map couples {lean}`μ` and {lean}`ν` exactly when the map is
+a transport map from {lean}`μ` to {lean}`ν`. The Monge problem is therefore the Kantorovich problem
 restricted to the graph plans. -/
 theorem isCoupling_graphPlan_iff (hT : AEMeasurable T μ) :
     IsCoupling (graphPlan T μ) μ ν ↔ HasLaw T ν μ :=
   ⟨fun h ↦ ⟨hT, by rw [← snd_graphPlan hT, h.snd_eq]⟩, isCoupling_graphPlan⟩
 
-/-- A map transports `μ` to `ν` exactly when its graph plan has second marginal `ν`. -/
+/-- A map transports {lean}`μ` to {lean}`ν` exactly when its graph plan has second marginal
+{lean}`ν`. -/
 theorem hasLaw_iff_snd_graphPlan_eq (hT : AEMeasurable T μ) :
     HasLaw T ν μ ↔ (graphPlan T μ).snd = ν := by
   rw [snd_graphPlan hT]
@@ -246,12 +255,12 @@ theorem snd_graphPlan_of_measurePreserving (hT : MeasurePreserving T μ ν) :
 theorem snd_graphPlan_id (μ : Measure X) : (graphPlan (id : X → X) μ).snd = μ :=
   snd_graphPlan_of_hasLaw HasLaw.id
 
-/-- The identity is a transport map from `μ` to itself, so its graph plan — the diagonal plan,
-carried by the diagonal of `X × X` — couples `μ` with itself. -/
+/-- The identity is a transport map from {lean}`μ` to itself, so its graph plan — the diagonal plan,
+carried by the diagonal of $`X \times X` — couples {lean}`μ` with itself. -/
 theorem isCoupling_graphPlan_id (μ : Measure X) : IsCoupling (graphPlan id μ) μ μ :=
   isCoupling_graphPlan (MeasurePreserving.id μ).hasLaw
 
-/-- A measurable equivalence is a transport map from `μ` to `μ.map e`. -/
+/-- A measurable equivalence is a transport map from {lean}`μ` to {lean}`μ.map e`. -/
 theorem isCoupling_graphPlan_measurableEquiv (e : X ≃ᵐ Y) (μ : Measure X) :
     IsCoupling (graphPlan e μ) μ (μ.map e) :=
   isCoupling_graphPlan_map e.measurable.aemeasurable
@@ -263,7 +272,7 @@ theorem aemeasurable_comp_fst_graphPlan (hT : AEMeasurable T μ) (hS : AEMeasura
   have hfst : (graphPlan T μ).map Prod.fst = μ := fst_graphPlan hT
   exact AEMeasurable.comp_aemeasurable' (by rw [hfst]; exact hS) measurable_fst.aemeasurable
 
-/-- Two maps that agree `μ`-almost everywhere have the same graph plan. -/
+/-- Two maps that agree {lean}`μ`-almost everywhere have the same graph plan. -/
 theorem graphPlan_congr (h : T =ᵐ[μ] S) : graphPlan T μ = graphPlan S μ :=
   Measure.map_congr <| h.mono fun _ hx ↦ Prod.ext rfl hx
 
@@ -288,8 +297,8 @@ theorem restrict_graphPlan (hT : AEMeasurable T μ) {s : Set X} (hs : Measurable
     (graphPlan T μ).restrict (Prod.fst ⁻¹' s) = graphPlan T (μ.restrict s) :=
   Measure.restrict_map_of_aemeasurable (aemeasurable_prodMk_self hT) (measurable_fst hs)
 
-/-- Exchanging the coordinates of a graph plan gives the pushforward of `μ` along
-`x ↦ (T x, x)`, the graph plan for the opposite convention. -/
+/-- Exchanging the coordinates of a graph plan gives the pushforward of {lean}`μ` along
+$`x \mapsto (T x, x)`, the graph plan for the opposite convention. -/
 theorem map_swap_graphPlan (hT : AEMeasurable T μ) :
     (graphPlan T μ).map Prod.swap = μ.map fun x ↦ (T x, x) := by
   rw [graphPlan_def, AEMeasurable.map_map_of_aemeasurable measurable_swap.aemeasurable
@@ -298,7 +307,7 @@ theorem map_swap_graphPlan (hT : AEMeasurable T μ) :
 
 /-- Postcomposing a transport map with a map that is a.e. measurable for the transported measure
 pushes its graph plan forward in the second coordinate. Together with
-`ProbabilityTheory.HasLaw.comp` this is how transport maps compose. -/
+{name}`ProbabilityTheory.HasLaw.comp` this is how transport maps compose. -/
 theorem map_prodMap_id_graphPlan {R : Y → Z} (hR : AEMeasurable R (μ.map T))
     (hT : AEMeasurable T μ) :
     (graphPlan T μ).map (Prod.map id R) = graphPlan (R ∘ T) μ := by
@@ -309,8 +318,8 @@ theorem map_prodMap_id_graphPlan {R : Y → Z} (hR : AEMeasurable R (μ.map T))
   rw [graphPlan_def, AEMeasurable.map_map_of_aemeasurable hR' (aemeasurable_prodMk_self hT)]
   rfl
 
-/-- Pushing the graph plan of `T` forward along `f` is pushing `μ` forward along
-`x ↦ f (x, T x)`. -/
+/-- Pushing the graph plan of {lean}`T` forward along {lean}`f` is pushing {lean}`μ` forward along
+{lean}`fun x ↦ f (x, T x)`. -/
 theorem map_graphPlan (hT : AEMeasurable T μ) {f : X × Y → Z}
     (hf : AEMeasurable f (graphPlan T μ)) :
     (graphPlan T μ).map f = μ.map fun x ↦ f (x, T x) := by
@@ -344,27 +353,27 @@ end Functoriality
 
 section ChangeOfVariables
 
-/-- **Change of variables along a graph plan**: integrating a cost against the graph plan of `T`
-is integrating the cost of moving `x` to `T x`. -/
+/-- *Change of variables along a graph plan*: integrating a cost against the graph plan of {lean}`T`
+is integrating the cost of moving $`x` to $`T x`. -/
 theorem lintegral_graphPlan (hT : AEMeasurable T μ) (hc : AEMeasurable c (graphPlan T μ)) :
     ∫⁻ z, c z ∂graphPlan T μ = ∫⁻ x, c (x, T x) ∂μ :=
   lintegral_map' hc (aemeasurable_prodMk_self hT)
 
-/-- **Change of variables along a graph plan**, Bochner version: integrating a vector-valued
-function against the graph plan of `T` is integrating its values at the graph points. -/
+/-- *Change of variables along a graph plan*, Bochner version: integrating a vector-valued
+function against the graph plan of {lean}`T` is integrating its values at the graph points. -/
 theorem integral_graphPlan {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X × Y → E}
     (hT : AEMeasurable T μ) (hf : AEStronglyMeasurable f (graphPlan T μ)) :
     ∫ z, f z ∂graphPlan T μ = ∫ x, f (x, T x) ∂μ :=
   integral_map (aemeasurable_prodMk_self hT) hf
 
-/-- A property holding almost everywhere for the graph plan of `T` holds at the graph points
-`(x, T x)` for `μ`-almost every `x`. -/
+/-- A property holding almost everywhere for the graph plan of {lean}`T` holds at the graph points
+$`(x, T x)` for {lean}`μ`-almost every $`x`. -/
 theorem ae_of_ae_graphPlan (hT : AEMeasurable T μ) {P : X × Y → Prop}
     (h : ∀ᵐ z ∂graphPlan T μ, P z) : ∀ᵐ x ∂μ, P (x, T x) :=
   ae_of_ae_map (aemeasurable_prodMk_self hT) h
 
-/-- A measurable property holds almost everywhere for the graph plan of `T` exactly when it
-holds at the graph points `(x, T x)` for `μ`-almost every `x`. -/
+/-- A measurable property holds almost everywhere for the graph plan of {lean}`T` exactly when it
+holds at the graph points $`(x, T x)` for {lean}`μ`-almost every $`x`. -/
 theorem ae_graphPlan_iff (hT : AEMeasurable T μ) {P : X × Y → Prop}
     (hP : MeasurableSet {z | P z}) :
     (∀ᵐ z ∂graphPlan T μ, P z) ↔ ∀ᵐ x ∂μ, P (x, T x) :=
@@ -376,8 +385,8 @@ section Determinism
 
 variable [MeasurableEq Y]
 
-/-- The mass a graph plan of `T` gives to the complement of the graph of `S` is the mass of the
-set where `T` and `S` differ. -/
+/-- The mass a graph plan of {lean}`T` gives to the complement of the graph of {lean}`S` is the mass
+of the set where {lean}`T` and {lean}`S` differ. -/
 theorem graphPlan_apply_compl_graph (hT : AEMeasurable T μ) (hS : AEMeasurable S μ) :
     graphPlan T μ {z : X × Y | ¬ z.2 = S z.1} = μ {x | ¬ T x = S x} := by
   have h : NullMeasurableSet {z : X × Y | ¬ z.2 = S z.1} (graphPlan T μ) :=
@@ -388,8 +397,8 @@ theorem graphPlan_apply_compl_graph (hT : AEMeasurable T μ) (hS : AEMeasurable 
         Measure.map_apply₀ (aemeasurable_prodMk_self hT) h
     _ = μ {x | ¬ T x = S x} := rfl
 
-/-- A graph plan of `T` is carried by the graph of `S` exactly when `S` agrees with `T`
-almost everywhere. -/
+/-- A graph plan of {lean}`T` is carried by the graph of {lean}`S` exactly when {lean}`S` agrees
+with {lean}`T` almost everywhere. -/
 theorem ae_snd_eq_graphPlan_iff (hT : AEMeasurable T μ) :
     (∀ᵐ z ∂graphPlan T μ, z.2 = S z.1) ↔ T =ᵐ[μ] S := by
   refine ⟨fun h ↦ ae_of_ae_map (aemeasurable_prodMk_self hT) h, fun h ↦ ?_⟩
@@ -400,15 +409,15 @@ theorem ae_snd_eq_graphPlan_iff (hT : AEMeasurable T μ) :
   rw [h₁, graphPlan_apply_compl_graph hT hS, ← h₂]
   exact h
 
-/-- A graph plan is carried by the graph of its map: almost every point of `graphPlan T μ` has
-second coordinate the value of `T` at its first. -/
+/-- A graph plan is carried by the graph of its map: almost every point of {lean}`graphPlan T μ` has
+second coordinate the value of {lean}`T` at its first. -/
 theorem ae_snd_eq_graphPlan (hT : AEMeasurable T μ) :
     ∀ᵐ z ∂graphPlan T μ, z.2 = T z.1 :=
   (ae_snd_eq_graphPlan_iff hT).2 (Filter.EventuallyEq.refl _ _)
 
 omit [MeasurableEq Y] in
-/-- A plan carried by the graph of `T` is the graph plan of `T` over its own first marginal.
-This direction needs no hypothesis on `Y`. -/
+/-- A plan carried by the graph of {lean}`T` is the graph plan of {lean}`T` over its own first
+marginal. This direction needs no hypothesis on {lean}`Y`. -/
 theorem eq_graphPlan_of_ae_snd_eq (hT : AEMeasurable T π.fst) (h : ∀ᵐ z ∂π, z.2 = T z.1) :
     π = graphPlan T π.fst := by
   have hfst : π.map Prod.fst = π.fst := (rfl)
@@ -423,21 +432,21 @@ theorem eq_graphPlan_of_ae_snd_eq (hT : AEMeasurable T π.fst) (h : ∀ᵐ z ∂
     _ = (π.map Prod.fst).map (fun x ↦ (x, T x)) := hmap.symm
     _ = graphPlan T π.fst := (rfl)
 
-/-- **A plan is deterministic exactly when it is a graph plan**: a plan is the graph plan of `T`
-over its own first marginal if and only if it is concentrated on the graph of `T`. -/
+/-- *A plan is deterministic exactly when it is a graph plan*: a plan is the graph plan of {lean}`T`
+over its own first marginal if and only if it is concentrated on the graph of {lean}`T`. -/
 theorem eq_graphPlan_iff (hT : AEMeasurable T π.fst) :
     π = graphPlan T π.fst ↔ ∀ᵐ z ∂π, z.2 = T z.1 :=
   ⟨fun h ↦ h ▸ ae_snd_eq_graphPlan hT, eq_graphPlan_of_ae_snd_eq hT⟩
 
-/-- **The map of a deterministic plan is unique**: two a.e. measurable maps have the same graph
-plan exactly when they agree `μ`-almost everywhere. -/
+/-- *The map of a deterministic plan is unique*: two a.e. measurable maps have the same graph
+plan exactly when they agree {lean}`μ`-almost everywhere. -/
 theorem graphPlan_eq_graphPlan_iff (hT : AEMeasurable T μ) (hS : AEMeasurable S μ) :
     graphPlan T μ = graphPlan S μ ↔ T =ᵐ[μ] S :=
   ⟨fun h ↦ (ae_snd_eq_graphPlan_iff hT).1 (h ▸ ae_snd_eq_graphPlan hS), graphPlan_congr⟩
 
-/-- **A plan dominated by a graph plan is a graph plan of the same map.** If `π` is absolutely
-continuous with respect to the graph plan of `T` over `μ`, then `π` is carried by the graph of `T`,
-so it is the graph plan of `T` over its own first marginal. -/
+/-- *A plan dominated by a graph plan is a graph plan of the same map.* If {lean}`π` is absolutely
+continuous with respect to the graph plan of {lean}`T` over {lean}`μ`, then {lean}`π` is carried by
+the graph of {lean}`T`, so it is the graph plan of {lean}`T` over its own first marginal. -/
 theorem eq_graphPlan_of_absolutelyContinuous (hT : AEMeasurable T μ)
     (h : π ≪ graphPlan T μ) : π = graphPlan T π.fst := by
   -- `Measure.fst` is by definition the pushforward along `Prod.fst`.
@@ -446,8 +455,8 @@ theorem eq_graphPlan_of_absolutelyContinuous (hT : AEMeasurable T μ)
   exact eq_graphPlan_of_ae_snd_eq (hT.mono_ac hfst) (h.ae_le (ae_snd_eq_graphPlan hT))
 
 omit [MeasurableEq Y] in
-/-- The average of the graph plans of two a.e. measurable maps couples `μ` and the average of the
-two pushforwards of `μ`. -/
+/-- The average of the graph plans of two a.e. measurable maps couples {lean}`μ` and the average of
+the two pushforwards of {lean}`μ`. -/
 theorem isCoupling_smul_graphPlan_add_graphPlan {T₁ T₂ : X → Y} (hT₁ : AEMeasurable T₁ μ)
     (hT₂ : AEMeasurable T₂ μ) :
     IsCoupling ((2⁻¹ : ℝ≥0∞) • (graphPlan T₁ μ + graphPlan T₂ μ)) μ
@@ -457,9 +466,9 @@ theorem isCoupling_smul_graphPlan_add_graphPlan {T₁ T₂ : X → Y} (hT₁ : A
   rwa [← two_smul ℝ≥0∞ μ, smul_smul, ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top,
     one_smul] at h
 
-/-- **An average of two distinct graph plans is no graph plan.** If two a.e. measurable maps differ
-on a set of positive `μ`-measure, the average of their graph plans over `μ` is the graph plan of no
-map. -/
+/-- *An average of two distinct graph plans is no graph plan.* If two a.e. measurable maps differ on
+a set of positive {lean}`μ`-measure, the average of their graph plans over {lean}`μ` is the graph
+plan of no map. -/
 theorem smul_graphPlan_add_graphPlan_ne_graphPlan [MeasurableSingletonClass X] {T₁ T₂ : X → Y}
     (hT₁ : AEMeasurable T₁ μ) (hT₂ : AEMeasurable T₂ μ) {A : Set X} (hA : μ A ≠ 0)
     (hne : ∀ x ∈ A, T₁ x ≠ T₂ x) (T : X → Y) :
@@ -486,9 +495,9 @@ theorem smul_graphPlan_add_graphPlan_ne_graphPlan [MeasurableSingletonClass X] {
     ((ae_snd_eq_graphPlan_iff hT₁).1 hae.1).trans ((ae_snd_eq_graphPlan_iff hT₂).1 hae.2).symm
   exact hA (measure_mono_null (fun x hx => hne x hx) (ae_iff.1 h₁₂))
 
-/-- **Inverse graph plans come from inverse maps.** If exchanging the coordinates of the graph
-plan of `T : X → Y` over `μ` gives the graph plan of `R : Y → X` over `ν`, then `R ∘ T = id`
-`μ`-almost everywhere and `T ∘ R = id` `ν`-almost everywhere. -/
+/-- *Inverse graph plans come from inverse maps.* If exchanging the coordinates of the graph plan of
+$`T : X \to Y` over {lean}`μ` gives the graph plan of $`R : Y \to X` over {lean}`ν`, then
+$`R \circ T = id` {lean}`μ`-almost everywhere and $`T \circ R = id` {lean}`ν`-almost everywhere. -/
 theorem comp_ae_eq_id_of_map_swap_graphPlan_eq [MeasurableEq X] {R : Y → X} {ν : Measure Y}
     (hT : AEMeasurable T μ) (hR : AEMeasurable R ν)
     (h : (graphPlan T μ).map Prod.swap = graphPlan R ν) :
@@ -510,9 +519,9 @@ theorem comp_ae_eq_id_of_map_swap_graphPlan_eq [MeasurableEq X] {R : Y → X} {�
     filter_upwards [ae_of_ae_graphPlan hR h₁] with y hy
     simpa using hy.symm
 
-/-- **A pair of random variables with a graph plan as joint law is a graph.** If the joint law of
-`(U, t)` under `m` is the graph plan of `S` over `μ`, then `t = S ∘ U` holds `m`-almost
-everywhere. -/
+/-- *A pair of random variables with a graph plan as joint law is a graph.* If the joint law of
+$`(U, t)` under {lean}`m` is the graph plan of {lean}`S` over {lean}`μ`, then $`t = S \circ U` holds
+{lean}`m`-almost everywhere. -/
 theorem ae_eq_comp_of_map_prodMk_eq_graphPlan {α : Type*} [MeasurableSpace α] {m : Measure α}
     {U : α → X} {t : α → Y} (hS : AEMeasurable S μ) (hU : AEMeasurable U m)
     (ht : AEMeasurable t m) (heq : m.map (fun ω ↦ (U ω, t ω)) = graphPlan S μ) :
@@ -521,9 +530,9 @@ theorem ae_eq_comp_of_map_prodMk_eq_graphPlan {α : Type*} [MeasurableSpace α] 
   rw [← heq] at hae
   exact ae_of_ae_map (hU.prodMk ht) hae
 
-/-- The form of `TauCeti.ae_eq_comp_of_map_prodMk_eq_graphPlan` for the joint law of `(t, U)`: if
-exchanging its coordinates gives the graph plan of `S` over `μ`, then `t = S ∘ U` holds
-`m`-almost everywhere. -/
+/-- The form of {name}`TauCeti.ae_eq_comp_of_map_prodMk_eq_graphPlan` for the joint law of
+$`(t, U)`: if exchanging its coordinates gives the graph plan of {lean}`S` over {lean}`μ`, then
+$`t = S \circ U` holds {lean}`m`-almost everywhere. -/
 theorem ae_eq_comp_of_map_swap_map_prodMk_eq_graphPlan {α : Type*} [MeasurableSpace α]
     {m : Measure α} {U : α → X} {t : α → Y} (hS : AEMeasurable S μ) (ht : AEMeasurable t m)
     (hU : AEMeasurable U m) (heq : (m.map fun ω ↦ (t ω, U ω)).map Prod.swap = graphPlan S μ) :
@@ -536,10 +545,10 @@ end Determinism
 
 section Dirac
 
-/-- A transport map out of a Dirac measure forces the target to be the Dirac measure at its
-value. So the unique coupling of `Measure.dirac x` with a non-Dirac probability measure `ν`,
-namely the pushforward of `ν` along `y ↦ (x, y)`, is not a graph plan: the Monge problem out of
-an atom is infeasible unless the target is an atom too. -/
+/-- A transport map out of a Dirac measure forces the target to be the Dirac measure at its value.
+So the unique coupling of {lean}`Measure.dirac x` with a non-Dirac probability measure {lean}`ν`,
+namely the pushforward of {lean}`ν` along $`y \mapsto (x, y)`, is not a graph plan: the Monge
+problem out of an atom is infeasible unless the target is an atom too. -/
 theorem eq_dirac_of_hasLaw_dirac {x : X} (h : HasLaw T ν (Measure.dirac x)) :
     ν = Measure.dirac (T x) := by
   rw [← h.map_eq, Measure.map_dirac_of_aemeasurable h.aemeasurable]
@@ -553,8 +562,8 @@ theorem graphPlan_dirac {x : X} (hT : AEMeasurable T (Measure.dirac x)) :
 
 end Dirac
 
-/-- The bundled pushforward of a probability measure along the graph map `x ↦ (x, T x)` is the
-graph plan of `T`. -/
+/-- The bundled pushforward of a probability measure along the graph map $`x \mapsto (x, T x)` is
+the graph plan of {lean}`T`. -/
 theorem toMeasure_map_prodMk_self (T : X → Y) (μ : ProbabilityMeasure X) :
     ((μ.map fun x ↦ (x, T x) : ProbabilityMeasure (X × Y)) : Measure (X × Y)) = graphPlan T μ := by
   rw [ProbabilityMeasure.toMeasure_map, graphPlan_def]
@@ -564,14 +573,14 @@ namespace Coupling
 variable {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y}
 
 /-- The graph plan of a transport map between two probability measures, bundled as an element of
-`TauCeti.Coupling`. -/
+{name}`TauCeti.Coupling`. -/
 def graph (hT : HasLaw T ν.toMeasure μ.toMeasure) : Coupling μ ν :=
   ⟨μ.map (fun x ↦ (x, T x)), by
     rw [toMeasure_map_prodMk_self]
     exact isCoupling_graphPlan hT⟩
 
-/-- The underlying probability measure of a bundled graph plan is the pushforward of `μ` along
-the graph map `x ↦ (x, T x)`. -/
+/-- The underlying probability measure of a bundled graph plan is the pushforward of {lean}`μ` along
+the graph map $`x \mapsto (x, T x)`. -/
 @[simp]
 theorem coe_graph (hT : HasLaw T ν.toMeasure μ.toMeasure) :
     (graph hT : ProbabilityMeasure (X × Y)) = μ.map fun x ↦ (x, T x) :=

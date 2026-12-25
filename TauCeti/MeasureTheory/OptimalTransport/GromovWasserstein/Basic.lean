@@ -11,100 +11,114 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 public import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 public import TauCeti.MeasureTheory.OptimalTransport.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gromov–Wasserstein distance of measured kernels
 
-A *measured kernel* is a triple `(X, μ, ω)`: a measurable space `X`, a measure `μ` on it, and a
-kernel `ω : X × X → Z` with values in an extended metric space `Z`. A metric-measure space is the
-special case `Z = ℝ` and `ω (x, x') = dist x x'`. Two measured kernels living on different spaces
-cannot be compared pointwise; the Gromov–Wasserstein distance compares them through a coupling
-`π` of `μ` and `ν`, measuring how badly `π` distorts the two kernels. For an exponent
-`p : ℝ≥0∞` the **distortion** of `π` is the `L^p (π ⊗ π)` seminorm
+A _measured kernel_ is a triple $`(X, \mu, \omega)`: a measurable space $`X`, a measure $`\mu` on
+it, and a kernel $`\omega : X \times X \to Z` with values in an extended metric space $`Z`. A
+metric-measure space is the special case $`Z = \mathbb{R}` and
+$`\omega (x, x') = \operatorname{dist} x x'`. Two measured kernels living on different spaces cannot
+be compared pointwise; the Gromov–Wasserstein distance compares them through a coupling $`\pi` of
+$`\mu` and $`\nu`, measuring how badly $`\pi` distorts the two kernels. For an exponent
+$`p : \mathbb{R}\ge0\infty` the *distortion* of $`\pi` is the $`L^p (\pi \otimes \pi)` seminorm
 
-`dis_p (π) = ‖(x, y), (x', y') ↦ edist (ωX (x, x')) (ωY (y, y'))‖_{L^p (π ⊗ π)}`,
+$`\operatorname{dis}_p(\pi) = \lVert (x, y), (x', y') \mapsto \operatorname{edist}(\omega_X(x, x'), \omega_Y(y, y')) \rVert_{L^p (\pi \otimes \pi)}`,
 
-and the **`p`-Gromov–Wasserstein distance** is its infimum over the couplings of `μ` and `ν`.
-This file defines both, with no factor `1 / 2`, and proves the axioms of an extended
+and the *$`p`-Gromov–Wasserstein distance* is its infimum over the couplings of $`\mu` and $`\nu`.
+This file defines both, with no factor $`1 / 2`, and proves the axioms of an extended
 pseudodistance under finiteness and measurability hypotheses: the distance vanishes from an
 almost-everywhere strongly measurable kernel on an s-finite measure to itself, it is symmetric
-for a sigma-finite measure on one side, and for `1 ≤ p` and a finite middle measure it satisfies
+for a sigma-finite measure on one side, and for $`1 \le p` and a finite middle measure it satisfies
 the triangle inequality whenever the two couplings glue along the middle carrier, in particular
 when the third carrier is standard Borel.
 
-As for `TauCeti.wassersteinEDist`, the objective is an `eLpNorm`, so the exponent `p = ∞` is a case
-of the definition: there the distortion is the `π ⊗ π`-essential supremum of the kernel
-discrepancy. For `0 < p < ∞` the `p`-th power of the distance is the infimum of the integrals
-`∫∫ edist (ωX (x, x')) (ωY (y, y')) ^ p d(π ⊗ π)`.
+As for
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic")}`TauCeti.wassersteinEDist`,
+the objective is an {name}`MeasureTheory.eLpNorm`, so the exponent $`p = \infty` is a case of the
+definition: there the distortion is the $`\pi \otimes \pi`-essential supremum of the kernel
+discrepancy. For $`0 < p < \infty` the $`p`-th power of the distance is the infimum of the integrals
+$`\int\int \operatorname{edist}(\omega_X(x, x'), \omega_Y(y, y'))^p \, d(\pi \otimes \pi)`.
 
-The kernels are only assumed almost-everywhere strongly measurable, `AEStronglyMeasurable ωX
-(μ.prod μ)`: this gives the kernel an essentially separable range, so no separability, completeness
-or measurable structure is required of the target `Z`, and no topology is required of `X`. The
-measures are raw `MeasureTheory.Measure`s, as for the Wasserstein distance; the theorems take the
-finiteness instances they use.
+The kernels are only assumed almost-everywhere strongly measurable,
+{name}`MeasureTheory.AEStronglyMeasurable` for ωX and {name}`MeasureTheory.Measure.prod` μ μ: this
+gives the kernel an essentially separable range, so no separability, completeness or measurable
+structure is required of the target $`Z`, and no topology is required of $`X`. The measures are raw
+{name}`MeasureTheory.Measure`s, as for the Wasserstein distance; the theorems take the finiteness
+instances they use.
 
 ## Main definitions
 
-* `TauCeti.gromovWassersteinDistortion p ωX ωY π` — the `L^p (π ⊗ π)` seminorm of
-  `edist (ωX (x, x')) (ωY (y, y'))`.
-* `TauCeti.gromovWassersteinEDist p μ ωX ν ωY` — the infimum of the distortion over the couplings
-  `π` of `μ` and `ν`.
+* {forward}`TauCeti.gromovWassersteinDistortion` of p, ωX, ωY and π — the $`L^p (\pi \otimes \pi)`
+  seminorm of $`\operatorname{edist}(\omega_X(x, x'), \omega_Y(y, y'))`.
+* {forward}`TauCeti.gromovWassersteinEDist` of p, μ, ωX, ν and ωY — the infimum of the distortion
+  over the couplings $`\pi` of $`\mu` and $`\nu`.
 
 ## Main statements
 
-* `TauCeti.gromovWassersteinEDist_le`, `TauCeti.le_gromovWassersteinEDist` and
-  `TauCeti.gromovWassersteinEDist_lt_iff` — the universal property of the infimum;
-* `TauCeti.gromovWassersteinDistortion_map_prodMk_of_aemeasurable` and
-  `TauCeti.gromovWassersteinDistortion_map_prodMk` — the distortion of the plan `(f, g)_# γ`
-  induced by two parametrizations `f`, `g` of the marginals, read on `γ ⊗ γ`, with
-  `TauCeti.gromovWassersteinEDist_le_eLpNorm_of_aemeasurable`,
-  `TauCeti.gromovWassersteinEDist_le_eLpNorm` and
-  `TauCeti.tendsto_gromovWassersteinEDist_zero_of_tendsto_eLpNorm` the resulting distance bound
-  and convergence criterion;
-* `TauCeti.gromovWassersteinEDist_rpow` and `TauCeti.gromovWassersteinEDist_top` — the
-  integral-of-a-power formula for `0 < p < ∞` and the essential-supremum formula for `p = ∞`;
-* `TauCeti.gromovWassersteinDistortion_congr_ae` and `TauCeti.gromovWassersteinEDist_congr_ae` —
-  invariance under almost-everywhere modification of the kernels;
-* `TauCeti.gromovWassersteinDistortion_eq_zero_iff` — for a weak extended metric target and a
-  nonzero exponent, zero distortion is exactly almost-everywhere equality of the pulled-back
+* {forward}`TauCeti.gromovWassersteinEDist_le`, {forward}`TauCeti.le_gromovWassersteinEDist` and
+  {forward}`TauCeti.gromovWassersteinEDist_lt_iff` — the universal property of the infimum;
+* {forward}`TauCeti.gromovWassersteinDistortion_map_prodMk_of_aemeasurable` and
+  {forward}`TauCeti.gromovWassersteinDistortion_map_prodMk` — the distortion of the plan
+  $`(f, g)_\# \gamma` induced by two parametrizations $`f`, $`g` of the marginals, read on
+  $`\gamma \otimes \gamma`, with
+  {forward}`TauCeti.gromovWassersteinEDist_le_eLpNorm_of_aemeasurable`,
+  {forward}`TauCeti.gromovWassersteinEDist_le_eLpNorm` and
+  {forward}`TauCeti.tendsto_gromovWassersteinEDist_zero_of_tendsto_eLpNorm` the resulting distance
+  bound and convergence criterion;
+* {forward}`TauCeti.gromovWassersteinEDist_rpow` and {forward}`TauCeti.gromovWassersteinEDist_top` —
+  the integral-of-a-power formula for $`0 < p < \infty` and the essential-supremum formula for
+  $`p = \infty`;
+* {forward}`TauCeti.gromovWassersteinDistortion_congr_ae` and
+  {forward}`TauCeti.gromovWassersteinEDist_congr_ae` — invariance under almost-everywhere
+  modification of the kernels;
+* {forward}`TauCeti.gromovWassersteinDistortion_eq_zero_iff` — for a weak extended metric target and
+  a nonzero exponent, zero distortion is exactly almost-everywhere equality of the pulled-back
   kernels;
-* `TauCeti.gromovWassersteinEDist_comp_prodMap_eq_zero` — a measured kernel and its pullback along
-  a measure-preserving map are at distance `0`;
-* `TauCeti.gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap` — the same conclusion when the
-  source kernel agrees almost everywhere with the pullback;
-* `TauCeti.gromovWassersteinEDist_self`, `TauCeti.gromovWassersteinEDist_comm` and
-  `TauCeti.gromovWassersteinEDist_triangle` — the axioms of an extended pseudodistance, the
+* {forward}`TauCeti.gromovWassersteinEDist_comp_prodMap_eq_zero` — a measured kernel and its
+  pullback along a measure-preserving map are at distance $`0`;
+* {forward}`TauCeti.gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap` — the same conclusion when
+  the source kernel agrees almost everywhere with the pullback;
+* {forward}`TauCeti.gromovWassersteinEDist_self`, {forward}`TauCeti.gromovWassersteinEDist_comm` and
+  {forward}`TauCeti.gromovWassersteinEDist_triangle` — the axioms of an extended pseudodistance, the
   triangle inequality for a standard Borel third carrier, from the general form
-  `TauCeti.gromovWassersteinEDist_triangle_of_exists_glue` for any carriers along which the two
-  couplings glue;
-* `TauCeti.gromovWassersteinEDist_dirac_left` and `TauCeti.gromovWassersteinEDist_dirac_right` —
-  the distance to a one-point measured kernel `({y}, δ_y, ω)` is the `L^p (μ ⊗ μ)` size
-  `‖edist (ωX ·) (ω (y, y))‖_{L^p (μ ⊗ μ)}` of `ωX` about the point `ω (y, y)`.
+  {forward}`TauCeti.gromovWassersteinEDist_triangle_of_exists_glue` for any carriers along which the
+  two couplings glue;
+* {forward}`TauCeti.gromovWassersteinEDist_dirac_left` and
+  {forward}`TauCeti.gromovWassersteinEDist_dirac_right` — the distance to a one-point measured
+  kernel $`(\{y\}, \delta_y, \omega)` is the $`L^p (\mu \otimes \mu)` size
+  $`\lVert \operatorname{edist}(\omega_X(\cdot), \omega(y, y)) \rVert_{L^p (\mu \otimes \mu)}` of
+  $`\omega_X` about the point $`\omega (y, y)`.
 
 ## Implementation notes
 
-The distance is an iterated `⨅` over plans and over proofs of `TauCeti.IsCoupling`, matching
-`TauCeti.wassersteinEDist`: two measures with no coupling, for instance finite measures of
-different total mass, are at distance `∞`.
+The distance is an iterated {name}`iInf` over plans and over proofs of {name}`TauCeti.IsCoupling`,
+matching
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic")}`TauCeti.wassersteinEDist`:
+two measures with no coupling, for instance finite measures of different total mass, are at distance
+$`\infty`.
 
 The distance is not a metric on measured kernels: a kernel and its pullback along a
-measure-preserving map are at distance `0`
-(`TauCeti.gromovWassersteinEDist_comp_prodMap_eq_zero`), and so are two kernels agreeing almost
-everywhere. Under the hypotheses above (finite measures, almost-everywhere strongly measurable
-kernels, `1 ≤ p` and gluing carriers) it behaves as an extended pseudometric.
+measure-preserving map are at distance $`0`
+({forward}`TauCeti.gromovWassersteinEDist_comp_prodMap_eq_zero`), and so are two kernels agreeing
+almost everywhere. Under the hypotheses above (finite measures, almost-everywhere strongly
+measurable kernels, $`1 \le p` and gluing carriers) it behaves as an extended pseudometric.
 
-Some sources, among them Bauer, Mémoli, Needham and Nishino, put a factor `1 / 2` in front of the
+Some sources, among them Bauer, Mémoli, Needham and Nishino, put a factor $`1 / 2` in front of the
 infimum; the distance here is twice theirs.
 
 ## References
 
-* F. Mémoli, *Gromov–Wasserstein distances and the metric approach to object matching*, Found.
+* F. Mémoli, _Gromov–Wasserstein distances and the metric approach to object matching_, Found.
   Comput. Math. 11 (2011), where the distance is defined on metric-measure spaces as an infimum
   of distortions over couplings and the triangle inequality is proved by gluing.
 * K.-T. Sturm, *The space of spaces: curvature bounds and gradient flows on the space of metric
   measure spaces*, Mem. Amer. Math. Soc. 290 (2023).
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*, J. Mach.
-  Learn. Res. 26 (2025), for kernels with values in a general metric space `Z`.
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_, J. Mach.
+  Learn. Res. 26 (2025), for kernels with values in a general metric space $`Z`.
 -/
 
 public section
@@ -124,9 +138,9 @@ section EDist
 variable [EDist Z] {μ : Measure X} {ν : Measure Y} {ωX ωX' : X × X → Z} {ωY ωY' : Y × Y → Z}
   {π : Measure (X × Y)}
 
-/-- The **`p`-distortion** of a plan `π` on `X × Y` between the kernels `ωX` and `ωY`: the
-`L^p (π ⊗ π)` seminorm of the kernel discrepancy
-`((x, y), (x', y')) ↦ edist (ωX (x, x')) (ωY (y, y'))`. -/
+/-- The *{lean}`p`-distortion* of a plan {lean}`π` on $`X \times Y` between the kernels {lean}`ωX`
+and {lean}`ωY`: the $`L^p (\pi \otimes \pi)` seminorm of the kernel discrepancy
+{lean}`fun ((x, y), (x', y')) => edist (ωX (x, x')) (ωY (y, y'))`. -/
 def gromovWassersteinDistortion (p : ℝ≥0∞) (ωX : X × X → Z) (ωY : Y × Y → Z)
     (π : Measure (X × Y)) : ℝ≥0∞ :=
   eLpNorm (fun q : (X × Y) × (X × Y) ↦ edist (ωX (q.1.1, q.2.1)) (ωY (q.1.2, q.2.2))) p
@@ -139,11 +153,12 @@ theorem gromovWassersteinDistortion_def (p : ℝ≥0∞) (ωX : X × X → Z) (�
         (π.prod π) :=
   (rfl)
 
-/-- The **`p`-Gromov–Wasserstein distance** of the measured kernels `(X, μ, ωX)` and
-`(Y, ν, ωY)`: the infimum, over the couplings `π` of `μ` and `ν`, of the distortion
-`TauCeti.gromovWassersteinDistortion p ωX ωY π`.
+/-- The *{lean}`p`-Gromov–Wasserstein distance* of the measured kernels {lean}`(X, μ, ωX)` and
+{lean}`(Y, ν, ωY)`: the infimum, over the couplings $`\pi` of {lean}`μ` and {lean}`ν`, of the
+distortion {forward}`TauCeti.gromovWassersteinDistortion` of p, ωX, ωY and π.
 
-It is `∞` when `μ` and `ν` have no coupling at all. No factor `1 / 2` is included. -/
+It is $`\infty` when {lean}`μ` and {lean}`ν` have no coupling at all. No factor $`1 / 2` is
+included. -/
 def gromovWassersteinEDist (p : ℝ≥0∞) (μ : Measure X) (ωX : X × X → Z) (ν : Measure Y)
     (ωY : Y × Y → Z) : ℝ≥0∞ :=
   ⨅ (π : Measure (X × Y)) (_ : IsCoupling π μ ν), gromovWassersteinDistortion p ωX ωY π
@@ -229,7 +244,7 @@ section TopologicalSpace
 variable [TopologicalSpace Z] {μ : Measure X} {ν : Measure Y} {ωX : X × X → Z} {ωY : Y × Y → Z}
   {π : Measure (X × Y)}
 
-/-- The pair of kernel values `((x, y), (x', y')) ↦ (ωX (x, x'), ωY (y, y'))` is
+/-- The pair of kernel values {lean}`fun ((x, y), (x', y')) => (ωX (x, x'), ωY (y, y'))` is
 almost-everywhere strongly measurable for the square of a coupling. -/
 theorem IsCoupling.aestronglyMeasurable_kernel_prodMk [SFinite π] (hπ : IsCoupling π μ ν)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν)) :
@@ -256,7 +271,7 @@ theorem gromovWassersteinDistortion_map_swap [SFinite π] (p : ℝ≥0∞) :
     Measure.map_prod_map π π measurable_swap measurable_swap, he.eLpNorm_map_measure]
   exact eLpNorm_congr_ae (.of_forall fun q ↦ edist_comm _ _)
 
-/-- **Symmetry.** Exchanging the two measured kernels does not change their Gromov–Wasserstein
+/-- *Symmetry.* Exchanging the two measured kernels does not change their Gromov–Wasserstein
 distance. -/
 theorem gromovWassersteinEDist_comm (p : ℝ≥0∞) (μ : Measure X) [SigmaFinite μ]
     (ωX : X × X → Z) (ν : Measure Y) (ωY : Y × Y → Z) :
@@ -296,8 +311,9 @@ section PseudoEMetricSpace
 variable [PseudoEMetricSpace Z] {μ : Measure X} {ν : Measure Y} {ρ : Measure W}
   {ωX : X × X → Z} {ωY : Y × Y → Z} {ωW : W × W → Z} {π : Measure (X × Y)}
 
-/-- Kernels reparametrized by two almost-everywhere measurable maps out of a common space `(Ω, γ)`
-pushing `γ` to `μ` and `ν` give an almost-everywhere strongly measurable discrepancy on `γ ⊗ γ`. -/
+/-- Kernels reparametrized by two almost-everywhere measurable maps out of a common space
+$`(\Omega, \gamma)` pushing {lean}`γ` to {lean}`μ` and {lean}`ν` give an almost-everywhere strongly
+measurable discrepancy on $`\gamma \otimes \gamma`. -/
 theorem aestronglyMeasurable_edist_comp_of_aemeasurable {γ : Measure Ω} [SFinite γ] {f : Ω → X}
     {g : Ω → Y} (hf : AEMeasurable f γ) (hg : AEMeasurable g γ)
     (hfμ : γ.map f = μ) (hgν : γ.map g = ν)
@@ -312,8 +328,8 @@ theorem aestronglyMeasurable_edist_comp_of_aemeasurable {γ : Measure Ω} [SFini
     exact hωY.comp_aemeasurable (hg.prodMap hg)
   exact continuous_edist.comp_aestronglyMeasurable₂ hX hY
 
-/-- Kernels reparametrized by two measure-preserving maps out of a common space `(Ω, γ)` give an
-almost-everywhere strongly measurable discrepancy on `γ ⊗ γ`. -/
+/-- Kernels reparametrized by two measure-preserving maps out of a common space $`(\Omega, \gamma)`
+give an almost-everywhere strongly measurable discrepancy on $`\gamma \otimes \gamma`. -/
 theorem aestronglyMeasurable_edist_comp {γ : Measure Ω} [SFinite γ] {f : Ω → X}
     {g : Ω → Y} (hf : MeasurePreserving f γ μ) (hg : MeasurePreserving g γ ν)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν)) :
@@ -331,8 +347,9 @@ theorem IsCoupling.aestronglyMeasurable_edist [SFinite π] (hπ : IsCoupling π 
   aestronglyMeasurable_edist_comp hπ.measurePreserving_fst hπ.measurePreserving_snd
     hωX hωY
 
-/-- For a coupling, the `∞`-distortion is at most `c` exactly when the indicator of the set where
-the kernel discrepancy exceeds `c` has zero integral against the square of the coupling. -/
+/-- For a coupling, the $`\infty`-distortion is at most {lean}`c` exactly when the indicator of the
+set where the kernel discrepancy exceeds {lean}`c` has zero integral against the square of the
+coupling. -/
 theorem gromovWassersteinDistortion_top_le_iff [SFinite π]
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
     (hπ : IsCoupling π μ ν) (c : ℝ≥0∞) :
@@ -351,10 +368,10 @@ theorem gromovWassersteinDistortion_top_le_iff [SFinite π]
   · filter_upwards [h] with q hq
     simpa using hq
 
-/-- **Distortion of an a.e.-measurable parametrized plan.** If almost-everywhere measurable maps
-`f` and `g` push an s-finite measure `γ` on `Ω` forward to `μ` and `ν`, the plan `(f, g)_# γ`
-couples them, and its distortion is the `L^p (γ ⊗ γ)` seminorm of the discrepancy of the two
-pulled-back kernels. -/
+/-- *Distortion of an a.e.-measurable parametrized plan.* If almost-everywhere measurable maps
+{lean}`f` and {lean}`g` push an s-finite measure {lean}`γ` on {lean}`Ω` forward to {lean}`μ` and
+{lean}`ν`, the plan $`(f, g)_\# \gamma` couples them, and its distortion is the
+$`L^p (\gamma \otimes \gamma)` seminorm of the discrepancy of the two pulled-back kernels. -/
 theorem gromovWassersteinDistortion_map_prodMk_of_aemeasurable {γ : Measure Ω} [SFinite γ]
     {f : Ω → X} {g : Ω → Y} (hf : AEMeasurable f γ) (hg : AEMeasurable g γ)
     (hfμ : γ.map f = μ) (hgν : γ.map g = ν)
@@ -370,9 +387,10 @@ theorem gromovWassersteinDistortion_map_prodMk_of_aemeasurable {γ : Measure Ω}
     eLpNorm_map_measure hmeas (hfg.prodMap hfg)]
   rfl
 
-/-- **Distortion of a parametrized plan.** If `f` and `g` push a measure `γ` on `Ω` forward to
-`μ` and `ν`, the plan `(f, g)_# γ` couples them, and its distortion is the `L^p (γ ⊗ γ)` seminorm
-of the discrepancy of the two pulled-back kernels. -/
+/-- *Distortion of a parametrized plan.* If {lean}`f` and {lean}`g` push a measure {lean}`γ` on
+{lean}`Ω` forward to {lean}`μ` and {lean}`ν`, the plan $`(f, g)_\# \gamma` couples them, and its
+distortion is the $`L^p (\gamma \otimes \gamma)` seminorm of the discrepancy of the two pulled-back
+kernels. -/
 theorem gromovWassersteinDistortion_map_prodMk {γ : Measure Ω} [SFinite γ] {f : Ω → X}
     {g : Ω → Y} (hf : MeasurePreserving f γ μ) (hg : MeasurePreserving g γ ν)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
@@ -382,10 +400,10 @@ theorem gromovWassersteinDistortion_map_prodMk {γ : Measure Ω} [SFinite γ] {f
   gromovWassersteinDistortion_map_prodMk_of_aemeasurable hf.aemeasurable hg.aemeasurable
     hf.map_eq hg.map_eq hωX hωY p
 
-/-- **The common-parametrization bound** for almost-everywhere measurable parametrizations: if `f`
-and `g` push an s-finite measure `γ` on `Ω` forward to `μ` and `ν`, the Gromov–Wasserstein distance
-of `(X, μ, ωX)` and `(Y, ν, ωY)` is at most the `L^p (γ ⊗ γ)` seminorm of the discrepancy of the
-pulled-back kernels. -/
+/-- *The common-parametrization bound* for almost-everywhere measurable parametrizations: if
+{lean}`f` and {lean}`g` push an s-finite measure {lean}`γ` on {lean}`Ω` forward to {lean}`μ` and
+{lean}`ν`, the Gromov–Wasserstein distance of {lean}`(X, μ, ωX)` and {lean}`(Y, ν, ωY)` is at most
+the $`L^p (\gamma \otimes \gamma)` seminorm of the discrepancy of the pulled-back kernels. -/
 theorem gromovWassersteinEDist_le_eLpNorm_of_aemeasurable {γ : Measure Ω} [SFinite γ] {f : Ω → X}
     {g : Ω → Y} (hf : AEMeasurable f γ) (hg : AEMeasurable g γ)
     (hfμ : γ.map f = μ) (hgν : γ.map g = ν)
@@ -396,9 +414,10 @@ theorem gromovWassersteinEDist_le_eLpNorm_of_aemeasurable {γ : Measure Ω} [SFi
   rw [← gromovWassersteinDistortion_map_prodMk_of_aemeasurable hf hg hfμ hgν hωX hωY]
   exact gromovWassersteinEDist_le (isCoupling_map_prodMk_of_aemeasurable hf hg hfμ hgν) p ωX ωY
 
-/-- **The common-parametrization bound.** If `f` and `g` push a measure `γ` on `Ω` forward to `μ`
-and `ν`, the Gromov–Wasserstein distance of `(X, μ, ωX)` and `(Y, ν, ωY)` is at most the
-`L^p (γ ⊗ γ)` seminorm of the discrepancy of the pulled-back kernels. -/
+/-- *The common-parametrization bound.* If {lean}`f` and {lean}`g` push a measure {lean}`γ` on
+{lean}`Ω` forward to {lean}`μ` and {lean}`ν`, the Gromov–Wasserstein distance of {lean}`(X, μ, ωX)`
+and {lean}`(Y, ν, ωY)` is at most the $`L^p (\gamma \otimes \gamma)` seminorm of the discrepancy of
+the pulled-back kernels. -/
 theorem gromovWassersteinEDist_le_eLpNorm {γ : Measure Ω} [SFinite γ] {f : Ω → X} {g : Ω → Y}
     (hf : MeasurePreserving f γ μ) (hg : MeasurePreserving g γ ν)
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
@@ -408,10 +427,11 @@ theorem gromovWassersteinEDist_le_eLpNorm {γ : Measure Ω} [SFinite γ] {f : Ω
   gromovWassersteinEDist_le_eLpNorm_of_aemeasurable hf.aemeasurable hg.aemeasurable
     hf.map_eq hg.map_eq hωX hωY p
 
-/-- **Gromov–Wasserstein convergence from a common a.e.-measurable parametrization.** Along any
-filter `l`, if `f i : Ω → X' i` and `g : Ω → Y` push one s-finite measure `γ` forward to `μ' i`
-(eventually along `l`) and `ν`, and the `L^p (γ ⊗ γ)` discrepancy between the pulled-back kernels
-tends to zero, then `gromovWassersteinEDist p (μ' i) (ω' i) ν ωY` tends to zero. -/
+/-- *Gromov–Wasserstein convergence from a common a.e.-measurable parametrization.* Along any filter
+{lean}`l`, if $`f i : \Omega \to X' i` and $`g : \Omega \to Y` push one s-finite measure {lean}`γ`
+forward to $`\mu' i` (eventually along {lean}`l`) and {lean}`ν`, and the
+$`L^p (\gamma \otimes \gamma)` discrepancy between the pulled-back kernels tends to zero, then
+{lean}`fun i => gromovWassersteinEDist p (μ' i) (ω' i) ν ωY` tends to zero. -/
 theorem tendsto_gromovWassersteinEDist_zero_of_tendsto_eLpNorm_of_aemeasurable {ι : Type*}
     {l : Filter ι} {X' : ι → Type*} [∀ i, MeasurableSpace (X' i)]
     {μ' : (i : ι) → Measure (X' i)} {ω' : (i : ι) → X' i × X' i → Z}
@@ -429,10 +449,11 @@ theorem tendsto_gromovWassersteinEDist_zero_of_tendsto_eLpNorm_of_aemeasurable {
   filter_upwards [hf, hfμ, hω'] with i hfi hfμi hω'i
   exact gromovWassersteinEDist_le_eLpNorm_of_aemeasurable hfi hg hfμi hgν hω'i hωY p
 
-/-- **Gromov–Wasserstein convergence from a common parametrization.** Along any filter `l`, if
-measure-preserving maps `f i : Ω → X' i` (eventually along `l`) and `g : Ω → Y` push one s-finite
-measure `γ` forward to `μ' i` and `ν`, and the `L^p (γ ⊗ γ)` discrepancy between the pulled-back
-kernels tends to zero, then `gromovWassersteinEDist p (μ' i) (ω' i) ν ωY` tends to zero. -/
+/-- *Gromov–Wasserstein convergence from a common parametrization.* Along any filter {lean}`l`, if
+measure-preserving maps $`f i : \Omega \to X' i` (eventually along {lean}`l`) and
+$`g : \Omega \to Y` push one s-finite measure {lean}`γ` forward to $`\mu' i` and {lean}`ν`, and the
+$`L^p (\gamma \otimes \gamma)` discrepancy between the pulled-back kernels tends to zero, then
+{lean}`fun i => gromovWassersteinEDist p (μ' i) (ω' i) ν ωY` tends to zero. -/
 theorem tendsto_gromovWassersteinEDist_zero_of_tendsto_eLpNorm {ι : Type*}
     {l : Filter ι} {X' : ι → Type*} [∀ i, MeasurableSpace (X' i)]
     {μ' : (i : ι) → Measure (X' i)} {ω' : (i : ι) → X' i × X' i → Z}
@@ -448,8 +469,9 @@ theorem tendsto_gromovWassersteinEDist_zero_of_tendsto_eLpNorm {ι : Type*}
     (hf.mono fun _ h ↦ h.aemeasurable) hg.aemeasurable (hf.mono fun _ h ↦ h.map_eq) hg.map_eq
     hω' hωY hlim
 
-/-- For `0 < p < ∞`, the `p`-th power of the Gromov–Wasserstein distance is the infimum over
-couplings `π` of `∫∫ edist (ωX (x, x')) (ωY (y, y')) ^ p d(π ⊗ π)`. -/
+/-- For $`0 < p < \infty`, the {lean}`p`-th power of the Gromov–Wasserstein distance is the infimum
+over couplings $`\pi` of
+$`\int\int \operatorname{edist}(\omega_X(x, x'), \omega_Y(y, y'))^p \, d(\pi \otimes \pi)`. -/
 theorem gromovWassersteinEDist_rpow (hp0 : p ≠ 0) (hp : p ≠ ∞) [SigmaFinite μ]
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν)) :
     gromovWassersteinEDist p μ ωX ν ωY ^ p.toReal =
@@ -466,8 +488,8 @@ theorem gromovWassersteinEDist_rpow (hp0 : p ≠ 0) (hp : p ≠ ∞) [SigmaFinit
   rw [ENNReal.orderIsoRpow_apply, gromovWassersteinDistortion_def,
     eLpNorm_rpow_eq_lintegral hp0 hp (hπ.aestronglyMeasurable_edist hωX hωY).aemeasurable]
 
-/-- At exponent `∞`, the Gromov–Wasserstein distance is the infimum over couplings `π` of the
-`π ⊗ π`-essential supremum of the kernel discrepancy. -/
+/-- At exponent $`\infty`, the Gromov–Wasserstein distance is the infimum over couplings $`\pi` of
+the $`\pi \otimes \pi`-essential supremum of the kernel discrepancy. -/
 theorem gromovWassersteinEDist_top [SigmaFinite μ] (hωX : AEStronglyMeasurable ωX (μ.prod μ))
     (hωY : AEStronglyMeasurable ωY (ν.prod ν)) :
     gromovWassersteinEDist ∞ μ ωX ν ωY =
@@ -481,8 +503,8 @@ theorem gromovWassersteinEDist_top [SigmaFinite μ] (hωX : AEStronglyMeasurable
   rw [gromovWassersteinDistortion_def,
     eLpNorm_exponent_top (hπ.aestronglyMeasurable_edist hωX hωY)]
 
-/-- A measured kernel `(Y, ν, ωY)` and its pullback `(X, μ, ωY ∘ (f × f))` along a
-measure-preserving map `f` are at Gromov–Wasserstein distance `0`. In particular the
+/-- A measured kernel {lean}`(Y, ν, ωY)` and its pullback $`(X, \mu, \omega_Y \circ (f \times f))`
+along a measure-preserving map {lean}`f` are at Gromov–Wasserstein distance $`0`. In particular the
 Gromov–Wasserstein distance is only an extended pseudodistance on measured kernels. -/
 @[simp]
 theorem gromovWassersteinEDist_comp_prodMap_eq_zero [SFinite μ] {f : X → Y}
@@ -493,7 +515,7 @@ theorem gromovWassersteinEDist_comp_prodMap_eq_zero [SFinite μ] {f : X → Y}
   simp [Prod.map_def]
 
 /-- A kernel agreeing almost everywhere with a pullback along a measure-preserving map is at
-Gromov–Wasserstein distance `0` from the original measured kernel. -/
+Gromov–Wasserstein distance $`0` from the original measured kernel. -/
 theorem gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap [SFinite μ] {f : X → Y}
     {ω : X × X → Z} (hf : MeasurePreserving f μ ν)
     (hωY : AEStronglyMeasurable ωY (ν.prod ν))
@@ -511,7 +533,7 @@ theorem gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap [SFinite μ] {f : X
   simpa only [id_eq, Prod.mk.eta, eLpNorm_fun_zero] using eLpNorm_congr_ae (p := p) hzero
 
 /-- A kernel on a coupling that agrees almost everywhere with the pullback along the first
-projection is at Gromov–Wasserstein distance `0` from the first measured kernel. -/
+projection is at Gromov–Wasserstein distance $`0` from the first measured kernel. -/
 theorem gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_fst [SFinite π]
     (hπ : IsCoupling π μ ν) (hωX : AEStronglyMeasurable ωX (μ.prod μ))
     {ω : (X × Y) × (X × Y) → Z} (hω : ω =ᵐ[π.prod π] ωX ∘ Prod.map Prod.fst Prod.fst)
@@ -521,7 +543,7 @@ theorem gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_fst [SFinite π]
     hπ.measurePreserving_fst hωX hω p
 
 /-- A kernel on a coupling that agrees almost everywhere with the pullback along the second
-projection is at Gromov–Wasserstein distance `0` from the second measured kernel. -/
+projection is at Gromov–Wasserstein distance $`0` from the second measured kernel. -/
 theorem gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_snd [SFinite π]
     (hπ : IsCoupling π μ ν) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
     {ω : (X × Y) × (X × Y) → Z} (hω : ω =ᵐ[π.prod π] ωY ∘ Prod.map Prod.snd Prod.snd)
@@ -530,16 +552,16 @@ theorem gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_snd [SFinite π]
   exact gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap
     hπ.measurePreserving_snd hωY hω p
 
-/-- A measured kernel is at Gromov–Wasserstein distance `0` from itself. -/
+/-- A measured kernel is at Gromov–Wasserstein distance $`0` from itself. -/
 @[simp]
 theorem gromovWassersteinEDist_self [SFinite μ] (hωX : AEStronglyMeasurable ωX (μ.prod μ))
     (p : ℝ≥0∞) : gromovWassersteinEDist p μ ωX μ ωX = 0 := by
   simpa using gromovWassersteinEDist_comp_prodMap_eq_zero (MeasurePreserving.id μ) hωX p
 
-/-- **The triangle inequality**, for carriers along which couplings glue. If every coupling of
-`μ` and `ν` and every coupling of `ν` and `ρ` are the two consecutive two-coordinate marginals of
-a single measure on `X × Y × W`, then for `1 ≤ p` the Gromov–Wasserstein distance satisfies the
-triangle inequality through `(Y, ν, ωY)`. -/
+/-- *The triangle inequality*, for carriers along which couplings glue. If every coupling of
+{lean}`μ` and {lean}`ν` and every coupling of {lean}`ν` and {lean}`ρ` are the two consecutive
+two-coordinate marginals of a single measure on $`X \times Y \times W`, then for $`1 \le p` the
+Gromov–Wasserstein distance satisfies the triangle inequality through {lean}`(Y, ν, ωY)`. -/
 theorem gromovWassersteinEDist_triangle_of_exists_glue (hp : 1 ≤ p) [IsFiniteMeasure ν]
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν))
     (hωW : AEStronglyMeasurable ωW (ρ.prod ρ))
@@ -590,7 +612,7 @@ theorem gromovWassersteinEDist_triangle_of_exists_glue (hp : 1 ≤ p) [IsFiniteM
           simpa only [Pi.add_apply, eNorm_eq_self] using edist_triangle _ _ _
     _ ≤ _ := eLpNorm_add_le hp
 
-/-- **The triangle inequality.** For `1 ≤ p` and a standard Borel third carrier, the
+/-- *The triangle inequality.* For $`1 \le p` and a standard Borel third carrier, the
 Gromov–Wasserstein distance satisfies the triangle inequality: the two couplings are glued along
 the middle space by disintegrating the second one. -/
 theorem gromovWassersteinEDist_triangle [StandardBorelSpace W] (hp : 1 ≤ p) [IsFiniteMeasure ν]
@@ -606,9 +628,10 @@ section Dirac
 
 variable [MeasurableSingletonClass Y]
 
-/-- **Distance to a one-point measured kernel.** A probability measure `μ` has exactly one
-coupling with the Dirac measure `δ_y`, so the Gromov–Wasserstein distance from `({y}, δ_y, ωY)` to
-`(X, μ, ωX)` is the `L^p (μ ⊗ μ)` size of `ωX` about the point `ωY (y, y)`. -/
+/-- *Distance to a one-point measured kernel.* A probability measure {lean}`μ` has exactly one
+coupling with the Dirac measure $`\delta_y`, so the Gromov–Wasserstein distance from
+$`(\{y\}, \delta_y, \omega_Y)` to {lean}`(X, μ, ωX)` is the $`L^p (\mu \otimes \mu)` size of
+{lean}`ωX` about the point {lean}`ωY (y, y)`. -/
 theorem gromovWassersteinEDist_dirac_left (y : Y) (ωY : Y × Y → Z) [IsProbabilityMeasure μ]
     (p : ℝ≥0∞) :
     gromovWassersteinEDist p (Measure.dirac y) ωY μ ωX =
@@ -624,9 +647,9 @@ theorem gromovWassersteinEDist_dirac_left (y : Y) (ωY : Y × Y → Z) [IsProbab
     key) (le_gromovWassersteinEDist fun π hπ ↦ ?_)
   rw [hπ.eq_map_prodMk, key]
 
-/-- **Distance to a one-point measured kernel**, with the point on the right: the
-Gromov–Wasserstein distance from `(X, μ, ωX)` to `({y}, δ_y, ωY)` is the `L^p (μ ⊗ μ)` size of
-`ωX` about the point `ωY (y, y)`. -/
+/-- *Distance to a one-point measured kernel*, with the point on the right: the Gromov–Wasserstein
+distance from {lean}`(X, μ, ωX)` to $`(\{y\}, \delta_y, \omega_Y)` is the $`L^p (\mu \otimes \mu)`
+size of {lean}`ωX` about the point {lean}`ωY (y, y)`. -/
 theorem gromovWassersteinEDist_dirac_right (y : Y) (ωY : Y × Y → Z) [IsProbabilityMeasure μ]
     (p : ℝ≥0∞) :
     gromovWassersteinEDist p μ ωX (Measure.dirac y) ωY =

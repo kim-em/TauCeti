@@ -9,18 +9,21 @@ public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 public import TauCeti.MeasureTheory.Measure.Prod.WithDensity
 public import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of measures with log-concave densities
 
-`MeasureTheory.Measure.HasLogConcaveDensity` records the existence of a measurable,
+{forward}`MeasureTheory.Measure.HasLogConcaveDensity` records the existence of a measurable,
 pointwise log-concave density relative to a reference measure. For Haar reference measures
 this property survives products, convolutions and surjective affine images, including
 lower-dimensional marginals. Probability normalization is independent of these density
 statements. In particular they apply to unnormalized densities as well.
 
 The marginal theorem of Prékopa is the key input for both convolution and projection.
-See Brazitikos, Giannopoulos, Valettas and Vritsiou, *Geometry of Isotropic Convex Bodies*,
+See Brazitikos, Giannopoulos, Valettas and Vritsiou, _Geometry of Isotropic Convex Bodies_,
 Chapter 2.
 -/
 
@@ -67,7 +70,7 @@ section Module
 variable [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
   {μ ρ : Measure E} {ν σ : Measure F}
 
-/-- The measure `μ` admits a measurable log-concave density relative to `ρ`.
+/-- The measure {lean}`μ` admits a measurable log-concave density relative to {lean}`ρ`.
 The choice of representative matters since log-concavity is pointwise. -/
 def HasLogConcaveDensity (μ ρ : Measure E) : Prop :=
   ∃ f : E → ℝ≥0∞, Measurable f ∧ LogConcave f ∧ μ = ρ.withDensity f

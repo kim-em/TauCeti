@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 
 import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of coupling densities in L¹
@@ -18,9 +21,9 @@ against a σ-finite reference measure. An integrable, almost everywhere nonnegat
 coupling of the same marginals. No topology on the underlying measurable spaces is required, and
 the reference measure may have infinite mass.
 
-`TauCeti.isCoupling_withDensity_of_tendsto_eLpNorm` applies along any nontrivial filter. It is the
-measure-theoretic closure step used when constructing a transport plan from a convergent family
-of densities, independently of the functional that is being minimized.
+{forward}`TauCeti.isCoupling_withDensity_of_tendsto_eLpNorm` applies along any nontrivial filter. It
+is the measure-theoretic closure step used when constructing a transport plan from a convergent
+family of densities, independently of the functional that is being minimized.
 -/
 
 public section
@@ -33,9 +36,10 @@ namespace TauCeti
 variable {ι X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y} {R : Measure (X × Y)} {l : Filter ι}
 
-/-- If the densities of couplings of `μ` and `ν` against a σ-finite reference `R` converge in
-`L¹(R)` along a nontrivial filter to an integrable, almost everywhere nonnegative function, that
-function is the density of a coupling of `μ` and `ν`. The source measure `μ` is finite. -/
+/-- If the densities of couplings of {lean}`μ` and {lean}`ν` against a σ-finite reference {lean}`R`
+converge in $`L^1(R)` along a nontrivial filter to an integrable, almost everywhere nonnegative
+function, that function is the density of a coupling of {lean}`μ` and {lean}`ν`. The source measure
+{lean}`μ` is finite. -/
 theorem isCoupling_withDensity_of_tendsto_eLpNorm [IsFiniteMeasure μ] [SigmaFinite R] [l.NeBot]
     {π : ι → Measure (X × Y)} (hπ : ∀ i, IsCoupling (π i) μ ν) (hac : ∀ i, π i ≪ R)
     {g : X × Y → ℝ} (hgint : Integrable g R) (hg0 : 0 ≤ᵐ[R] g)

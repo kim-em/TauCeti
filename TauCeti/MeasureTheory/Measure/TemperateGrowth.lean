@@ -10,12 +10,15 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Algebra.Order.ToIntervalMod
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Temperate growth from uniformly bounded interval masses
 
 A measure on the real line with uniformly bounded mass on the integer unit intervals
-integrates every weight `(1 + ‖x‖) ^ p` with `p < -1`. In particular it has temperate
+integrates every weight $`(1 + \|x\|)^p` with $`p < -1`. In particular it has temperate
 growth in Mathlib's sense, and hence defines a tempered distribution. No absolute
 continuity or absence of atoms is required.
 
@@ -25,12 +28,12 @@ Only bounds on the integer intervals are needed; bounds on all translated unit
 intervals imply this hypothesis directly.
 
 Restricting a measure of temperate growth to a set keeps temperate growth
-(`MeasureTheory.Measure.HasTemperateGrowth.restrict`), so for instance Lebesgue measure on a
-half-line defines a tempered distribution, the Heaviside function.
+({forward}`MeasureTheory.Measure.HasTemperateGrowth.restrict`), so for instance Lebesgue measure on
+a half-line defines a tempered distribution, the Heaviside function.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter XI, for uniformly locally bounded measures in renewal
   theory.
 -/
@@ -48,7 +51,7 @@ instance HasTemperateGrowth.restrict {E : Type*} [NormedAddCommGroup E] [Measura
   ⟨⟨μ.integrablePower, (integrable_pow_neg_integrablePower μ).restrict⟩⟩
 
 /-- Uniformly bounded masses on the integer unit intervals imply integrability of every
-inverse power of `1 + ‖x‖` of order greater than one. The measure may have atoms. -/
+inverse power of $`1 + \|x\|` of order greater than one. The measure may have atoms. -/
 theorem integrable_one_add_norm_rpow_of_measure_Icc_int_le (μ : Measure ℝ)
     {C : ℝ≥0} (hμ : ∀ n : ℤ, μ (Icc (n : ℝ) (n + 1)) ≤ C)
     {p : ℝ} (hp : p < -1) :

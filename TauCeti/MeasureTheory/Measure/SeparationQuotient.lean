@@ -6,16 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures on the topological separation quotient
 
-Pushforward to `SeparationQuotient` preserves the information in a Borel measure: the Borel
+Pushforward to {name}`SeparationQuotient` preserves the information in a Borel measure: the Borel
 structure of a topological space is pulled back from that of its separation quotient.
 
-The quotient carries its Borel measurable structure. `Measure.separationQuotient_def` exposes
-its pushforward formula, `Measure.separationQuotient_apply` evaluates it on measurable sets, and
-`Measure.separationQuotient_inj` simplifies equality of quotient laws.
+The quotient carries its Borel measurable structure.
+{forward (full := MeasureTheory.Measure.separationQuotient_def)}`Measure.separationQuotient_def`
+exposes its pushforward formula,
+{forward (full := MeasureTheory.Measure.separationQuotient_apply)}`Measure.separationQuotient_apply`
+evaluates it on measurable sets, and
+{forward (full := MeasureTheory.Measure.separationQuotient_inj)}`Measure.separationQuotient_inj`
+simplifies equality of quotient laws.
 -/
 
 public section

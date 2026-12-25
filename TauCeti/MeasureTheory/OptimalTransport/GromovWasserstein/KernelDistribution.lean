@@ -7,41 +7,46 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.WeakIsomorphism
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel distributions and their Gromov–Wasserstein lower bound
 
-The distribution `TauCeti.kernelDistribution μ ω` of a measured kernel `(X, μ, ω)` is the measure
-`(μ.prod μ).map ω` on its target. For probability kernels this is a probability law.
-Its finite-moment condition is exactly the radial `MemLp` condition on
-the kernel, by `TauCeti.hasFiniteMoment_map_iff_memLp_edist`; at exponent `∞` this means essential
+The distribution $`\operatorname{kernelDistribution}(\mu, \omega)` of a measured kernel
+$`(X, \mu, \omega)` is the measure $`\omega_*(\mu \times \mu)` on its target. For probability
+kernels this is a probability law. Its finite-moment condition is exactly the radial
+{name}`MeasureTheory.MemLp` condition on the kernel, by
+{name}`TauCeti.hasFiniteMoment_map_iff_memLp_edist`; at exponent $`\infty` this means essential
 boundedness. This criterion holds at every basepoint in the metric target.
 
 For a.e. strongly measurable kernels into an arbitrary Borel extended pseudometric target,
 the Wasserstein distance between these distributions is at most their Gromov–Wasserstein distance.
 Thus kernel distribution is nonexpansive, and GW convergence implies Wasserstein convergence
 of kernel distributions. The bound holds without moment assumptions and for every exponent,
-including `∞`; the source of the distance need only be σ-finite.
+including $`\infty`; the source of the distance need only be σ-finite.
 
 ## Main statements
 
-* `TauCeti.wassersteinEDist_kernelDistribution_le_gromovWassersteinDistortion` bounds the distance
-  of kernel laws by the distortion of any s-finite coupling.
-* `TauCeti.wassersteinEDist_kernelDistribution_le_gromovWassersteinEDist` is the independent
-  kernel-distribution lower bound, also the nonexpansive stability estimate.
-* `TauCeti.AreWeaklyIsomorphicKernels.kernelDistribution_eq` shows that the law is independent of
-  the weak-isomorphism representative.
-* `TauCeti.kernelDistribution_congr_ae` gives invariance under a.e. equality of kernels.
-* `TauCeti.kernelDistribution_swap` shows that exchanging a kernel's two arguments preserves its
-  distribution, so the same lower bound applies to incoming kernels.
-* `TauCeti.tendsto_wassersteinEDist_kernelDistribution_zero` transfers convergence to kernel laws.
+* {forward}`TauCeti.wassersteinEDist_kernelDistribution_le_gromovWassersteinDistortion` bounds the
+  distance of kernel laws by the distortion of any s-finite coupling.
+* {forward}`TauCeti.wassersteinEDist_kernelDistribution_le_gromovWassersteinEDist` is the
+  independent kernel-distribution lower bound, also the nonexpansive stability estimate.
+* {forward}`TauCeti.AreWeaklyIsomorphicKernels.kernelDistribution_eq` shows that the law is
+  independent of the weak-isomorphism representative.
+* {forward}`TauCeti.kernelDistribution_congr_ae` gives invariance under a.e. equality of kernels.
+* {forward}`TauCeti.kernelDistribution_swap` shows that exchanging a kernel's two arguments
+  preserves its distribution, so the same lower bound applies to incoming kernels.
+* {forward}`TauCeti.tendsto_wassersteinEDist_kernelDistribution_zero` transfers convergence to
+  kernel laws.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov-Wasserstein Distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov-Wasserstein Distance_,
   J. Mach. Learn. Res. 26 (2025), Theorem 50, the independent Z-SLB bound.
   https://www.jmlr.org/papers/volume26/24-2189/24-2189.pdf
-  Our Gromov–Wasserstein distance omits their factor `1 / 2`, so the lower bound has constant `1`.
+  Our Gromov–Wasserstein distance omits their factor $`1 / 2`, so the lower bound has constant $`1`.
 -/
 
 public section
@@ -113,10 +118,10 @@ theorem wassersteinEDist_kernelDistribution_le_gromovWassersteinDistortion
   rw [gromovWassersteinDistortion_def]
   exact eLpNorm_map_measure hd (by fun_prop)
 
-/-- **The independent kernel-distribution lower bound** (BMNN Theorem 50, Z-SLB).
+/-- *The independent kernel-distribution lower bound* (BMNN Theorem 50, Z-SLB).
 Taking the kernel law is nonexpansive from GW distance to Wasserstein distance, in the
-no-`1 / 2` convention. No finite-moment, probability, or lower bound on the exponent is needed;
-in particular the estimate includes `p = ∞`. -/
+no-$`1 / 2` convention. No finite-moment, probability, or lower bound on the exponent is needed;
+in particular the estimate includes $`p = \infty`. -/
 theorem wassersteinEDist_kernelDistribution_le_gromovWassersteinEDist [SigmaFinite μ]
     (hωX : AEStronglyMeasurable ωX (μ.prod μ)) (hωY : AEStronglyMeasurable ωY (ν.prod ν)) :
     wassersteinEDist p (kernelDistribution μ ωX) (kernelDistribution ν ωY) ≤
@@ -127,7 +132,7 @@ theorem wassersteinEDist_kernelDistribution_le_gromovWassersteinEDist [SigmaFini
   exact wassersteinEDist_kernelDistribution_le_gromovWassersteinDistortion hπ hωX hωY
 
 /-- GW convergence implies Wasserstein convergence of kernel distributions, including at
-exponent `∞`. The carriers and measures may vary with the index. -/
+exponent $`\infty`. The carriers and measures may vary with the index. -/
 theorem tendsto_wassersteinEDist_kernelDistribution_zero {ι : Type*} {l : Filter ι}
     {X' : ι → Type*} [∀ i, MeasurableSpace (X' i)] {μ' : (i : ι) → Measure (X' i)}
     [∀ i, SigmaFinite (μ' i)] {ω' : (i : ι) → X' i × X' i → Z}

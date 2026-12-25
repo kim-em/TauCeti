@@ -9,63 +9,69 @@ public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Topology.Instances.ENat
 public import TauCeti.MeasureTheory.Measure.IntegerValued.Atomic
 public import TauCeti.MeasureTheory.Measure.LocallyFiniteMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point measures and their counts
 
-A point measure on a topological space `S` is a locally finite measure that is integer-valued:
+A point measure on a topological space $`S` is a locally finite measure that is integer-valued:
 every measurable set of finite mass has natural-number mass. These are the realizations of point
 processes, as in Kallenberg (extended integer-valued locally finite measures) and Last–Penrose
-(locally finite counting measures). Multiplicities are allowed; `TauCeti.PointMeasure.IsSimple`
-excludes them.
+(locally finite counting measures). Multiplicities are allowed;
+{forward}`TauCeti.PointMeasure.IsSimple` excludes them.
 
-The count `TauCeti.PointMeasure.count ξ A : ℕ∞` of a point measure on a set is its mass read as
-an extended natural number, infinite counts included; cast back to `ℝ≥0∞` it is the mass
-(`TauCeti.PointMeasure.coe_count`). Falling factorials of counts on disjoint windows count
-ordered tuples of points without repetition, a point of mass `m` counting as `m` separate
+The count $`\operatorname{count}(\xi, A) \in \mathbb{N}_\infty`
+({forward}`TauCeti.PointMeasure.count`) of a point measure on a set is its mass read as an
+extended natural number, infinite counts included; cast back to $`\mathbb{R}\ge0\infty` it is the
+mass ({forward}`TauCeti.PointMeasure.coe_count`). Falling factorials of counts on disjoint windows
+count ordered tuples of points without repetition, a point of mass $`m` counting as $`m` separate
 points; their products are the factorial count moments
-(`TauCeti.PointMeasure.factorialCountMoment`). On a nonempty standard Borel space with a
-σ-compact topology, every point measure is the sum `∑_{n < κ} δ_{x n}` of the Dirac measures at
-the first `κ` terms of a sequence (`TauCeti.PointMeasure.exists_eq_sum_dirac`).
+({forward}`TauCeti.PointMeasure.factorialCountMoment`). On a nonempty standard Borel space with a
+σ-compact topology, every point measure is the sum $`\sum_{n < \kappa} \delta_{x n}` of the Dirac
+measures at the first $`\kappa` terms of a sequence
+({forward}`TauCeti.PointMeasure.exists_eq_sum_dirac`).
 
-A marked point measure on `S × E` is an integer-valued measure whose projection to `S` is finite
-on compact sets; its ground measure is a point measure on `S`
-(`TauCeti.MarkedPointMeasure.ground`). Point measures and marked point measures form additive
-commutative monoids under superposition, and the ground measure and the coercions to locally
-finite measures are additive.
+A marked point measure on $`S \times E` is an integer-valued measure whose projection to $`S` is
+finite on compact sets; its ground measure is a point measure on $`S`
+({forward}`TauCeti.MarkedPointMeasure.ground`). Point measures and marked point measures form
+additive commutative monoids under superposition, and the ground measure and the coercions to
+locally finite measures are additive.
 
 ## Main definitions
 
-* `TauCeti.PointMeasure S`: locally finite integer-valued measures on `S`.
-* `TauCeti.PointMeasure.count`: the count of a point measure on a set, in `ℕ∞`.
-* `TauCeti.PointMeasure.factorialCountMoment`: the product `∏ⱼ ξ(Bⱼ)^{(nⱼ)}` of falling
-  factorials of counts, the integrand of the factorial moments of a point process.
-* `TauCeti.PointMeasure.IsSimple`: no point carries mass larger than one.
-* `TauCeti.MarkedPointMeasure S E`: integer-valued measures on `S × E` with locally finite
-  projection to `S`.
+* {forward}`TauCeti.PointMeasure` on $`S`: locally finite integer-valued measures on $`S`.
+* {forward}`TauCeti.PointMeasure.count`: the count of a point measure on a set, in {lean}`ℕ∞`.
+* {forward}`TauCeti.PointMeasure.factorialCountMoment`: the product $`\prod_j \xi(B_j)^{(n_j)}` of
+  falling factorials of counts, the integrand of the factorial moments of a point process.
+* {forward}`TauCeti.PointMeasure.IsSimple`: no point carries mass larger than one.
+* {forward}`TauCeti.MarkedPointMeasure` on $`S` and $`E`: integer-valued measures on $`S \times E`
+  with locally finite projection to $`S`.
 
 ## Main results
 
-* `TauCeti.PointMeasure.coe_count`: the count is the mass.
-* `TauCeti.PointMeasure.isSimple_dirac_add_dirac_iff`: `δ_a + δ_b` is simple exactly when
-  `a ≠ b`.
-* `TauCeti.PointMeasure.factorialCountMoment_const`: with every index assigned to one window,
-  the factorial count moment is a single falling factorial of its count.
-* `TauCeti.PointMeasure.exists_eq_sum_dirac`: the atomic decomposition of a point measure.
-* `TauCeti.PointMeasure.exists_eq_sum_dirac_lt_count_univ`: the same decomposition for a σ-finite
-  point measure on a standard Borel space, indexed by the naturals below its total count.
-* `TauCeti.PointMeasure.mem_localConfig`: for measurable singletons, the local configuration of
-  a point measure in a window with compact closure consists of the points of positive mass there.
-* `TauCeti.PointMeasure.measurable_iff_count`: a family of point measures, with the measurable
-  structure inherited from measure evaluation, is measurable exactly when its counts are.
-* `TauCeti.MarkedPointMeasure.measurable_iff`: a family of marked point measures, with the
+* {forward}`TauCeti.PointMeasure.coe_count`: the count is the mass.
+* {forward}`TauCeti.PointMeasure.isSimple_dirac_add_dirac_iff`: $`\delta_a + \delta_b` is simple
+  exactly when $`a \ne b`.
+* {forward}`TauCeti.PointMeasure.factorialCountMoment_const`: with every index assigned to one
+  window, the factorial count moment is a single falling factorial of its count.
+* {forward}`TauCeti.PointMeasure.exists_eq_sum_dirac`: the atomic decomposition of a point measure.
+* {forward}`TauCeti.PointMeasure.exists_eq_sum_dirac_lt_count_univ`: the same decomposition for a
+  σ-finite point measure on a standard Borel space, indexed by the naturals below its total count.
+* {forward}`TauCeti.PointMeasure.mem_localConfig`: for measurable singletons, the local
+  configuration of a point measure in a window with compact closure consists of the points of
+  positive mass there.
+* {forward}`TauCeti.PointMeasure.measurable_iff_count`: a family of point measures, with the
+  measurable structure inherited from measure evaluation, is measurable exactly when its counts are.
+* {forward}`TauCeti.MarkedPointMeasure.measurable_iff`: a family of marked point measures, with the
   measurable structure inherited from measure evaluation, is measurable exactly when its
   underlying measures are.
 
 ## References
 
-* Olav Kallenberg, *Random Measures, Theory and Applications*, Springer, 2017, Lemma 1.6.
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Olav Kallenberg, _Random Measures, Theory and Applications_, Springer, 2017, Lemma 1.6.
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Definition 6.6, Corollary 6.5 and (4.6)–(4.7).
 -/
 
@@ -78,13 +84,13 @@ open scoped ENNReal Finset
 
 namespace TauCeti
 
-/-- The type of point measures on `S`: measures that are finite on compact sets and give
+/-- The type of point measures on {lean}`S`: measures that are finite on compact sets and give
 natural-number mass to every measurable set of finite mass. -/
 @[expose] def PointMeasure (S : Type*) [TopologicalSpace S] [MeasurableSpace S] : Type _ :=
   {μ : Measure S // IsFiniteMeasureOnCompacts μ ∧ μ.IsIntegerValued}
 
-/-- The type of marked point measures on `S × E`: integer-valued measures whose projection to `S`
-is finite on compact sets. -/
+/-- The type of marked point measures on $`S \times E`: integer-valued measures whose projection to
+{lean}`S` is finite on compact sets. -/
 @[expose] def MarkedPointMeasure (S E : Type*) [TopologicalSpace S] [MeasurableSpace S]
     [MeasurableSpace E] : Type _ :=
   {μ : Measure (S × E) // IsFiniteMeasureOnCompacts μ.fst ∧ μ.IsIntegerValued}
@@ -183,7 +189,7 @@ theorem toLocallyFinite_nsmul (n : ℕ) (ξ : PointMeasure S) :
     (n • ξ).toLocallyFinite = n • ξ.toLocallyFinite :=
   LocallyFiniteMeasure.ext (by simp)
 
-/-- The point measure with a single point at `x`. -/
+/-- The point measure with a single point at {lean}`x`. -/
 protected def dirac (x : S) : PointMeasure S :=
   mk (Measure.dirac x) (Measure.isIntegerValued_dirac x)
 
@@ -235,14 +241,14 @@ theorem measurable_dirac : Measurable (PointMeasure.dirac (S := S)) :=
 
 /-! ### Counts -/
 
-/-- The count of a point measure on a set: its mass as an extended natural number, `⊤` when the
-mass is infinite. -/
+/-- The count of a point measure on a set: its mass as an extended natural number, {lean}`(⊤ : ℕ∞)`
+when the mass is infinite. -/
 def count (ξ : PointMeasure S) (A : Set S) : ℕ∞ := ⌊(ξ : Measure S) A⌋ₑ
 
 theorem count_def (ξ : PointMeasure S) (A : Set S) : ξ.count A = ⌊(ξ : Measure S) A⌋ₑ := (rfl)
 
-/-- The count of a point measure, cast to `ℝ≥0∞`, is its mass. The set need not be measurable:
-its mass is that of a measurable hull. -/
+/-- The count of a point measure, cast to $`\mathbb{R}\ge0\infty`, is its mass. The set need not be
+measurable: its mass is that of a measurable hull. -/
 @[simp]
 theorem coe_count (ξ : PointMeasure S) (A : Set S) : (ξ.count A : ℝ≥0∞) = (ξ : Measure S) A := by
   rw [count_def, ← measure_toMeasurable A]
@@ -338,14 +344,14 @@ theorem count_lt_top (ξ : PointMeasure S) {A : Set S} (hA : IsCompact (closure 
   (ξ.count_mono subset_closure).trans_lt (ξ.count_lt_top_of_isCompact hA)
 
 /-- The count of a relatively compact set is finite, so reading it as a natural number loses
-nothing: cast to `ℝ≥0∞`, it is the count. -/
+nothing: cast to $`\mathbb{R}\ge0\infty`, it is the count. -/
 @[simp]
 theorem natCast_toNat_count (ξ : PointMeasure S) {A : Set S} (hA : IsCompact (closure A)) :
     ((ξ.count A).toNat : ℝ≥0∞) = ξ.count A := by
   rw [← ENat.natCast_toNat (ξ.count_lt_top hA).ne, ENat.toNat_natCast, ENat.toENNReal_coe]
 
 /-- The powers of the count of a relatively compact set, read as a real number through its
-natural-number value, are the powers of the count in `ℝ≥0∞`. -/
+natural-number value, are the powers of the count in $`\mathbb{R}\ge0\infty`. -/
 theorem ofReal_toNat_count_pow (ξ : PointMeasure S) {A : Set S} (hA : IsCompact (closure A))
     (n : ℕ) : ENNReal.ofReal (((ξ.count A).toNat : ℝ) ^ n) = (ξ.count A : ℝ≥0∞) ^ n := by
   rw [← ξ.natCast_toNat_count hA, ← Nat.cast_pow, ENNReal.ofReal_natCast, Nat.cast_pow]
@@ -380,15 +386,15 @@ theorem measurable_iff_count {Ω : Type*} [MeasurableSpace Ω] {N : Ω → Point
 
 /-! ### Factorial count moments -/
 
-/-- The factorial count moment `∏ⱼ ξ(Bⱼ)^{(nⱼ)}` of an assignment `c` of the indices `i : ι` to
-the windows `B j`, where `nⱼ` is the number of indices assigned to `B j` and `a^{(k)}` is the
-falling factorial `a (a - 1) ⋯ (a - k + 1)`. For disjoint windows it counts the ordered tuples
-of points of `ξ` whose `i`th point lies in `B (c i)`, where a point of mass `m` is counted as `m`
-separate points and no separate point is used twice; for simple `ξ` these are the tuples of
-distinct points. A window with infinitely many points has its count read as `0` (the junk
-value of `ENat.toNat ⊤`), so its factor is `0` whenever some index is assigned to it and `1`
-otherwise; on relatively compact windows every count is finite
-(`TauCeti.PointMeasure.count_lt_top`). -/
+/-- The factorial count moment $`\prod_j \xi(B_j)^{(n_j)}` of an assignment {lean}`c` of the indices
+$`i : \iota` to the windows $`B(j)`, where $`n_j` is the number of indices assigned to $`B(j)` and
+$`a^{(k)}` is the falling factorial $`a (a - 1) \cdots (a - k + 1)`. For disjoint windows it counts
+the ordered tuples of points of {lean}`ξ` whose $`i`th point lies in $`B(c(i))`, where a point of
+mass $`m` is counted as $`m` separate points and no separate point is used twice; for simple
+{lean}`ξ` these are the tuples of distinct points. A window with infinitely many points has its
+count read as $`0` (the junk value of {lean}`ENat.toNat ⊤`), so its factor is $`0` whenever some
+index is assigned to it and $`1` otherwise; on relatively compact windows every count is finite
+({name}`TauCeti.PointMeasure.count_lt_top`). -/
 def factorialCountMoment (ξ : PointMeasure S) {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq κ] (B : κ → Set S) (c : ι → κ) : ℝ≥0∞ :=
   ∏ j, ((ξ.count (B j)).toNat.descFactorial #{i | c i = j} : ℝ≥0∞)
@@ -431,8 +437,8 @@ theorem factorialCountMoment_of_unique [Unique ι] (ξ : PointMeasure S) (B : κ
         hj (hi ▸ congrArg c (Unique.eq_default i))
     rw [this, Nat.descFactorial_zero, Nat.cast_one]
 
-/-- With every index assigned to one window `B j` the factorial count moment is the falling
-factorial `ξ(B j)^{(n)}`, where `n` is the number of indices. -/
+/-- With every index assigned to one window {lean}`B j` the factorial count moment is the falling
+factorial $`\xi(B j)^{(n)}`, where $`n` is the number of indices. -/
 @[simp]
 theorem factorialCountMoment_const (ξ : PointMeasure S) (B : κ → Set S) (j : κ) :
     ξ.factorialCountMoment B (fun _ : ι ↦ j) =
@@ -478,8 +484,8 @@ theorem one_le_factorialCountMoment_of_one_lt_apply_singleton [Unique κ] {ξ : 
   exact_mod_cast Nat.pos_of_ne_zero (by rw [Ne, Nat.descFactorial_eq_zero_iff_lt]; omega)
 
 /-- The factorial count moment vanishes when the disjoint windows together hold fewer points,
-counted with multiplicity, than there are indices: some window `B j` then holds fewer points than
-the indices assigned to it, and its falling factorial is `0`. -/
+counted with multiplicity, than there are indices: some window $`B(j)` then holds fewer points than
+the indices assigned to it, and its falling factorial is $`0`. -/
 theorem factorialCountMoment_eq_zero_of_count_iUnion_lt (ξ : PointMeasure S) {B : κ → Set S}
     (hd : Pairwise (Function.onFun Disjoint B)) (hB : ∀ j, MeasurableSet (B j)) (c : ι → κ)
     (h : ξ.count (⋃ j, B j) < Fintype.card ι) : ξ.factorialCountMoment B c = 0 := by
@@ -533,8 +539,8 @@ theorem isSimple_dirac_add_dirac_iff [MeasurableSingletonClass S] {a b : S} :
 /-! ### Atomic decomposition -/
 
 /-- Every point measure on a nonempty standard Borel space with a σ-compact topology is the sum
-`∑_{n < κ} δ_{x n}` of the Dirac measures at the first `κ` terms of a sequence, for some
-`κ : ℕ∞`. Repeated points carry their multiplicity. -/
+$`\sum_{n < \kappa} \delta_{x n}` of the Dirac measures at the first $`\kappa` terms of a sequence,
+for some $`\kappa` in {lean}`ℕ∞`. Repeated points carry their multiplicity. -/
 theorem exists_eq_sum_dirac [Nonempty S] [StandardBorelSpace S] [SigmaCompactSpace S]
     (ξ : PointMeasure S) :
     ∃ (κ : ℕ∞) (x : ℕ → S),
@@ -564,7 +570,7 @@ end PointMeasure
 
 namespace MarkedPointMeasure
 
-/-- The underlying measure on `S × E` of a marked point measure. -/
+/-- The underlying measure on $`S \times E` of a marked point measure. -/
 @[coe] def toMeasure : MarkedPointMeasure S E → Measure (S × E) := Subtype.val
 
 instance : CoeOut (MarkedPointMeasure S E) (Measure (S × E)) := ⟨toMeasure⟩
@@ -586,8 +592,8 @@ theorem isIntegerValued (ξ : MarkedPointMeasure S E) :
     (ξ : Measure (S × E)).IsIntegerValued :=
   ξ.property.2
 
-/-- An integer-valued measure on `S × E` whose projection to `S` is finite on compact sets, as a
-marked point measure. -/
+/-- An integer-valued measure on $`S \times E` whose projection to {lean}`S` is finite on compact
+sets, as a marked point measure. -/
 def mk (μ : Measure (S × E)) [IsFiniteMeasureOnCompacts μ.fst] (hμ : μ.IsIntegerValued) :
     MarkedPointMeasure S E :=
   ⟨μ, ‹_›, hμ⟩
@@ -674,7 +680,7 @@ theorem toMarkedLocallyFinite_nsmul (n : ℕ) (ξ : MarkedPointMeasure S E) :
     (n • ξ).toMarkedLocallyFinite = n • ξ.toMarkedLocallyFinite :=
   MarkedLocallyFiniteMeasure.ext (by simp)
 
-/-- The ground point measure of a marked point measure: its projection to `S`, which forgets
+/-- The ground point measure of a marked point measure: its projection to {lean}`S`, which forgets
 the marks. -/
 def ground (ξ : MarkedPointMeasure S E) : PointMeasure S :=
   PointMeasure.mk (ξ : Measure (S × E)).fst ξ.isIntegerValued.map

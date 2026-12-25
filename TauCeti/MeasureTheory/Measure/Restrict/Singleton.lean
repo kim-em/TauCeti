@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized restriction to a point
 
-Mathlib's `MeasureTheory.Measure.restrict_singleton` writes the restriction of a measure to a
-point `x` as `μ {x} • Measure.dirac x`. When the mass `μ {x}` is finite and nonzero, normalizing
-that restriction therefore gives the Dirac mass at `x`
-(`MeasureTheory.Measure.inv_smul_restrict_singleton`).
+Mathlib's {name}`MeasureTheory.Measure.restrict_singleton` writes the restriction of a measure to a
+point $`x` as $`\mu(\{x\}) \cdot \operatorname{dirac}(x)`. When the mass $`\mu(\{x\})` is finite and
+nonzero, normalizing that restriction therefore gives the Dirac mass at $`x`
+({forward}`MeasureTheory.Measure.inv_smul_restrict_singleton`).
 -/
 
 public section

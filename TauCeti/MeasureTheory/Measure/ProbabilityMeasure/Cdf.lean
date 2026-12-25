@@ -7,48 +7,58 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import TauCeti.Probability.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative-distribution criteria for weak convergence on the real line
 
-A family of probability measures on `ℝ` indexed by a countably generated filter converges weakly if
-and only if the cumulative distribution functions converge pointwise at every continuity point of
-the limiting cumulative distribution function (the Helly–Bray theorem). More generally, pointwise
-convergence on any dense set of reals suffices: the half-open intervals `(a, b]` with endpoints in
-that dense set form a π-system containing arbitrarily small neighborhoods of every point, and their
-masses are differences of cumulative distribution functions, so Mathlib's portmanteau π-system
-criterion `IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem` applies. Conversely, continuity
-of `cdf ν` at `x` is equivalent to `ν {x} = 0`, which makes `Iic x` a `ν`-continuity set since its
-boundary lies in `{x}`.
+A family of probability measures on $`\mathbb{R}` indexed by a countably generated filter converges
+weakly if and only if the cumulative distribution functions converge pointwise at every continuity
+point of the limiting cumulative distribution function (the Helly–Bray theorem). More generally,
+pointwise convergence on any dense set of reals suffices: the half-open intervals $`(a, b]` with
+endpoints in that dense set form a π-system containing arbitrarily small neighborhoods of every
+point, and their masses are differences of cumulative distribution functions, so Mathlib's
+portmanteau π-system criterion {name}`IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem`
+applies. Conversely, continuity of $`\operatorname{cdf}(\nu)` at $`x` is equivalent to
+$`\nu(\{x\}) = 0`, which makes $`\operatorname{Iic}(x)` a $`\nu`-continuity set since its boundary
+lies in $`\{x\}`.
 
-When the limiting law is atomless (`NullSingletonClass`), its cumulative distribution function is
-continuous everywhere, so weak convergence and `MeasureTheory.TendstoInDistribution` are equivalent
-to pointwise convergence of cumulative distribution functions at every real point.
+When the limiting law is atomless
+({forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`NullSingletonClass`), its cumulative
+distribution function is continuous everywhere, so weak convergence and
+{name}`MeasureTheory.TendstoInDistribution` are equivalent to pointwise convergence of cumulative
+distribution functions at every real point.
 
 ## Main statements
 
-* `MeasureTheory.ProbabilityMeasure.tendsto_cdf_of_tendsto_of_continuousAt` — weak convergence
-  implies convergence of `cdf` at every continuity point of the limiting `cdf`.
-* `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_cdf_of_dense` — pointwise `cdf` convergence
-  on a dense set implies weak convergence along any countably generated filter.
-* `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_continuousAt_tendsto_cdf` — **Helly–Bray
-  theorem**: weak convergence on `ℝ` is equivalent to `cdf` convergence at continuity points of the
-  limiting `cdf`.
-* `MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_cdf` — for an atomless limit law, weak
-  convergence is equivalent to pointwise `cdf` convergence everywhere.
-* `MeasureTheory.FiniteMeasure.tendsto_of_tendsto_mass_of_tendsto_Iic_rat` — convergence of total
-  masses and cumulative masses at rational points implies weak convergence of finite measures.
-* `MeasureTheory.tendsto_cdf_of_eventually_ae_le_iff_lt` — pointwise `cdf` convergence transferred
-  across an eventual almost-everywhere sublevel equivalence `X i ω ≤ x ↔ Y i ω < α i` with
-  `α i → x` at a continuity point of the limiting `cdf`.
-* `MeasureTheory.tendstoInDistribution_iff_forall_continuousAt_tendsto_cdf` and
-  `MeasureTheory.tendstoInDistribution_iff_tendsto_cdf` — counterparts for
-  `MeasureTheory.TendstoInDistribution`.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_cdf_of_tendsto_of_continuousAt` — weak
+  convergence implies convergence of {name}`ProbabilityTheory.cdf` at every continuity point of the
+  limiting {name}`ProbabilityTheory.cdf`.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_cdf_of_dense` — pointwise
+  {name}`ProbabilityTheory.cdf` convergence on a dense set implies weak convergence along any
+  countably generated filter.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_continuousAt_tendsto_cdf` —
+  *Helly–Bray theorem*: weak convergence on $`\mathbb{R}` is equivalent to
+  {name}`ProbabilityTheory.cdf` convergence at continuity points of the limiting
+  {name}`ProbabilityTheory.cdf`.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_cdf` — for an atomless limit law,
+  weak convergence is equivalent to pointwise {name}`ProbabilityTheory.cdf` convergence everywhere.
+* {forward}`MeasureTheory.FiniteMeasure.tendsto_of_tendsto_mass_of_tendsto_Iic_rat` — convergence of
+  total masses and cumulative masses at rational points implies weak convergence of finite measures.
+* {forward}`MeasureTheory.tendsto_cdf_of_eventually_ae_le_iff_lt` — pointwise
+  {name}`ProbabilityTheory.cdf` convergence transferred across an eventual almost-everywhere
+  sublevel equivalence $`X i \omega \le x \leftrightarrow Y i \omega < \alpha i` with
+  $`\alpha i \to x` at a continuity point of the limiting {name}`ProbabilityTheory.cdf`.
+* {forward}`MeasureTheory.tendstoInDistribution_iff_forall_continuousAt_tendsto_cdf` and
+  {forward}`MeasureTheory.tendstoInDistribution_iff_tendsto_cdf` — counterparts for
+  {name}`MeasureTheory.TendstoInDistribution`.
 
 ## References
 
-* Patrick Billingsley, *Convergence of Probability Measures*, 2nd edition, Wiley, 1999, §2.
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* Patrick Billingsley, _Convergence of Probability Measures_, 2nd edition, Wiley, 1999, §2.
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter VIII, §1.
 -/
 
@@ -61,8 +71,9 @@ namespace MeasureTheory.ProbabilityMeasure
 
 variable {ι : Type*} {l : Filter ι} {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
 
-/-- Weak convergence of probability measures on `ℝ` implies convergence of cumulative distribution
-functions at every continuity point of the limiting cumulative distribution function. -/
+/-- Weak convergence of probability measures on $`\mathbb{R}` implies convergence of cumulative
+distribution functions at every continuity point of the limiting cumulative distribution function.
+-/
 theorem tendsto_cdf_of_tendsto_of_continuousAt (h : Tendsto μs l (𝓝 μ)) {x : ℝ}
     (hx : ContinuousAt (cdf (μ : Measure ℝ)) x) :
     Tendsto (fun i ↦ cdf (μs i : Measure ℝ) x) l (𝓝 (cdf (μ : Measure ℝ) x)) := by
@@ -73,8 +84,8 @@ theorem tendsto_cdf_of_tendsto_of_continuousAt (h : Tendsto μs l (𝓝 μ)) {x 
   simpa only [cdf_eq_real, Measure.real, Function.comp_def] using
     (ENNReal.tendsto_toReal (measure_ne_top (μ : Measure ℝ) (Iic x))).comp hmeas
 
-/-- Pointwise convergence of cumulative distribution functions on a dense subset of `ℝ` implies
-weak convergence of probability measures along any countably generated filter. -/
+/-- Pointwise convergence of cumulative distribution functions on a dense subset of $`\mathbb{R}`
+implies weak convergence of probability measures along any countably generated filter. -/
 theorem tendsto_of_tendsto_cdf_of_dense [l.IsCountablyGenerated] {D : Set ℝ} (hD : Dense D)
     (h : ∀ x ∈ D, Tendsto (fun i ↦ cdf (μs i : Measure ℝ) x) l (𝓝 (cdf (μ : Measure ℝ) x))) :
     Tendsto μs l (𝓝 μ) := by
@@ -103,7 +114,7 @@ theorem tendsto_of_tendsto_cdf_of_dense [l.IsCountablyGenerated] {D : Set ℝ} (
     · simp only [Ioc_eq_empty_of_le hba.le, coeFn_empty]
       exact tendsto_const_nhds
 
-/-- **Helly–Bray theorem.** Along a countably generated filter, probability measures on `ℝ`
+/-- *Helly–Bray theorem.* Along a countably generated filter, probability measures on $`\mathbb{R}`
 converge weakly if and only if their cumulative distribution functions converge pointwise at every
 continuity point of the limiting cumulative distribution function. -/
 theorem tendsto_iff_forall_continuousAt_tendsto_cdf [l.IsCountablyGenerated] :
@@ -114,8 +125,8 @@ theorem tendsto_iff_forall_continuousAt_tendsto_cdf [l.IsCountablyGenerated] :
   mpr h :=
     tendsto_of_tendsto_cdf_of_dense (dense_setOf_continuousAt_cdf (μ : Measure ℝ)) h
 
-/-- When the limiting law has no atoms, weak convergence of probability measures on `ℝ` along a
-countably generated filter is equivalent to pointwise convergence of cumulative distribution
+/-- When the limiting law has no atoms, weak convergence of probability measures on $`\mathbb{R}`
+along a countably generated filter is equivalent to pointwise convergence of cumulative distribution
 functions everywhere. -/
 theorem tendsto_iff_tendsto_cdf [l.IsCountablyGenerated]
     [NullSingletonClass (μ : Measure ℝ)] :
@@ -165,9 +176,11 @@ variable {ι Ω' : Type*} {Ω : ι → Type*} {m : ∀ i, MeasurableSpace (Ω i)
   {m' : MeasurableSpace Ω'} {μ' : Measure Ω'} [IsProbabilityMeasure μ']
   {X : (i : ι) → Ω i → ℝ} {Z : Ω' → ℝ} {l : Filter ι}
 
-/-- If `X i ω ≤ x` is eventually almost everywhere equivalent to `Y i ω < α i` with `α i → x`,
-and the cumulative distribution functions of `Y i` converge pointwise to a function `Φ` continuous
-at `x`, then `cdf ((μ i).map (X i)) x` converges to `Φ x`. -/
+/-- If $`X i \omega \le x` is eventually almost everywhere equivalent to $`Y i \omega < \alpha i`
+with $`\alpha i \to x`, and the cumulative distribution functions of $`Y i` converge pointwise to a
+function {lean}`Φ` continuous at {lean}`x`, then {lean}`fun i ↦ cdf ((μ i).map (X i)) x` converges
+to {lean}`Φ x`.
+-/
 theorem tendsto_cdf_of_eventually_ae_le_iff_lt {Y : (i : ι) → Ω i → ℝ} {α : ι → ℝ}
     {Φ : ℝ → ℝ} {x : ℝ} (hX : ∀ i, AEMeasurable (X i) (μ i))
     (hY : ∀ i, AEMeasurable (Y i) (μ i)) (hΦ : ContinuousAt Φ x) (hα : Tendsto α l (𝓝 x))

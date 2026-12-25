@@ -7,34 +7,43 @@ module
 
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ward identity for the resolvent transform
 
-For a finite measure `μ` on `ℝ` with resolvent transform `m_μ(z) = ∫ (x - z)⁻¹ dμ(x)`, the
-imaginary part of the kernel is `Im (x - z)⁻¹ = Im z |x - z|⁻²`, so
+For a finite measure $`\mu` on $`\mathbb{R}` with resolvent transform
+$`m_\mu(z) = \int (x - z)^{-1} \, d\mu(x)`, the imaginary part of the kernel is
+$`\operatorname{Im} (x - z)^{-1} = \operatorname{Im} z \, |x - z|^{-2}`, so
 
-`Im m_μ(z) = Im z ∫ |x - z|⁻² dμ(x)`.
+$`\operatorname{Im} m_\mu(z) = \operatorname{Im} z \int |x - z|^{-2} \, d\mu(x)`.
 
 This is the Ward identity of random matrix theory, written for a spectral measure; its matrix form
-is `Matrix.IsHermitian.sum_norm_inv_sub_smul_one_apply_sq`. Together with the Cauchy–Schwarz
-inequality for the kernels at two points, it controls differences
-`m_μ(z) - m_μ(w) = (z - w) ∫ (x - z)⁻¹ (x - w)⁻¹ dμ(x)` by the imaginary parts of the transform.
-This is how the uniqueness of solutions of self-consistent equations such as the Pastur equation
-is proved. The Cauchy–Schwarz inequality against the constant `1` gives
-`Im z |m_μ(z)|² ≤ μ(ℝ) Im m_μ(z)` in the closed upper half-plane.
+is
+{name (scope := "TauCeti.Analysis.Matrix.Resolvent.Basic")}`Matrix.IsHermitian.sum_norm_inv_sub_smul_one_apply_sq`.
+Together with the Cauchy–Schwarz inequality for the kernels at two points, it controls differences
+$`m_\mu(z) - m_\mu(w) = (z - w) \int (x - z)^{-1} (x - w)^{-1} \, d\mu(x)` by the imaginary parts of
+the transform. This is how the uniqueness of solutions of self-consistent equations such as the
+Pastur equation is proved. The Cauchy–Schwarz inequality against the constant $`1` gives
+$`\operatorname{Im} z \, |m_\mu(z)|^2 \le \mu(\mathbb{R}) \operatorname{Im} m_\mu(z)` in the closed
+upper half-plane.
 
 ## Main results
 
-* `MeasureTheory.im_resolventTransform_eq_mul_integral_sq_norm_resolvent`: the Ward identity.
-* `MeasureTheory.norm_integral_resolvent_mul_resolvent_sq_le`: the Cauchy–Schwarz inequality
-  `|∫ (x - z)⁻¹ (x - w)⁻¹ dμ|² ≤ ∫ |x - z|⁻² dμ ∫ |x - w|⁻² dμ`.
-* `MeasureTheory.mul_sq_norm_resolventTransform_le_mul_im`: `Im z |m_μ(z)|² ≤ μ(ℝ) Im m_μ(z)`
-  for `Im z ≥ 0`.
+* {forward}`MeasureTheory.im_resolventTransform_eq_mul_integral_sq_norm_resolvent`: the Ward
+  identity.
+* {forward}`MeasureTheory.norm_integral_resolvent_mul_resolvent_sq_le`: the Cauchy–Schwarz
+  inequality
+  $`\left|\int (x - z)^{-1} (x - w)^{-1} \, d\mu\right|^2 \le \int |x - z|^{-2} \, d\mu \int |x - w|^{-2} \, d\mu`.
+* {forward}`MeasureTheory.mul_sq_norm_resolventTransform_le_mul_im`:
+  $`\operatorname{Im} z \, |m_\mu(z)|^2 \le \mu(\mathbb{R}) \operatorname{Im} m_\mu(z)` for
+  $`\operatorname{Im} z \ge 0`.
 
 ## References
 
-* L. Erdős, H.-T. Yau, *A Dynamical Approach to Random Matrix Theory*, Courant Lecture Notes
+* L. Erdős, H.-T. Yau, _A Dynamical Approach to Random Matrix Theory_, Courant Lecture Notes
   in Mathematics 28, AMS, 2017, for the Ward identity.
 -/
 
@@ -49,8 +58,8 @@ namespace MeasureTheory
 variable {μ : Measure ℝ} [IsFiniteMeasure μ] {z w : ℂ}
 
 variable (μ z) in
-/-- **The Ward identity**: for a finite measure `μ` on `ℝ`,
-`Im m_μ(z) = Im z ∫ |x - z|⁻² dμ(x)`. -/
+/-- *The Ward identity*: for a finite measure {lean}`μ` on $`\mathbb{R}`,
+$`\operatorname{Im} m_\mu(z) = \operatorname{Im} z \int |x - z|^{-2} \, d\mu(x)`. -/
 theorem im_resolventTransform_eq_mul_integral_sq_norm_resolvent :
     (resolventTransform μ z).im = z.im * ∫ x, ‖resolvent z x‖ ^ 2 ∂μ := by
   rw [im_resolventTransform, ← integral_const_mul]
@@ -58,7 +67,8 @@ theorem im_resolventTransform_eq_mul_integral_sq_norm_resolvent :
   simp only [← Complex.im_resolvent_real_eq_mul_sq_norm, Complex.im_resolvent_real]
 
 /-- The Cauchy–Schwarz inequality for the resolvent kernels at two points off the real axis:
-`|∫ (x - z)⁻¹ (x - w)⁻¹ dμ|² ≤ ∫ |x - z|⁻² dμ ∫ |x - w|⁻² dμ`. -/
+$`\left|\int (x - z)^{-1} (x - w)^{-1} \, d\mu\right|^2 \le \int |x - z|^{-2} \, d\mu \int |x - w|^{-2} \, d\mu`.
+-/
 theorem norm_integral_resolvent_mul_resolvent_sq_le (hz : z.im ≠ 0) (hw : w.im ≠ 0) :
     ‖∫ x, resolvent z x * resolvent w x ∂μ‖ ^ 2 ≤
       (∫ x, ‖resolvent z x‖ ^ 2 ∂μ) * ∫ x, ‖resolvent w x‖ ^ 2 ∂μ := by
@@ -68,8 +78,8 @@ theorem norm_integral_resolvent_mul_resolvent_sq_le (hz : z.im ≠ 0) (hw : w.im
     _ ≤ _ := TauCeti.sq_integral_mul_le_integral_sq_mul_integral_sq
         ((memLp_resolvent_real μ hz 2).norm) ((memLp_resolvent_real μ hw 2).norm)
 
-/-- The Cauchy–Schwarz inequality against the constant `1`:
-`|m_μ(z)|² ≤ μ(ℝ) ∫ |x - z|⁻² dμ(x)` off the real axis. -/
+/-- The Cauchy–Schwarz inequality against the constant $`1`:
+$`|m_\mu(z)|^2 \le \mu(\mathbb{R}) \int |x - z|^{-2} \, d\mu(x)` off the real axis. -/
 theorem sq_norm_resolventTransform_le_mul_integral_sq_norm_resolvent (hz : z.im ≠ 0) :
     ‖resolventTransform μ z‖ ^ 2 ≤ μ.real Set.univ * ∫ x, ‖resolvent z x‖ ^ 2 ∂μ := by
   calc _ ≤ (∫ x, (1 : ℝ) * ‖resolvent z x‖ ∂μ) ^ 2 := by
@@ -82,7 +92,7 @@ theorem sq_norm_resolventTransform_le_mul_integral_sq_norm_resolvent (hz : z.im 
     _ = _ := by simp
 
 /-- In the closed upper half-plane, the resolvent transform of a finite measure satisfies
-`Im z |m_μ(z)|² ≤ μ(ℝ) Im m_μ(z)`. -/
+$`\operatorname{Im} z \, |m_\mu(z)|^2 \le \mu(\mathbb{R}) \operatorname{Im} m_\mu(z)`. -/
 theorem mul_sq_norm_resolventTransform_le_mul_im (hz : 0 ≤ z.im) :
     z.im * ‖resolventTransform μ z‖ ^ 2 ≤ μ.real Set.univ * (resolventTransform μ z).im := by
   rw [im_resolventTransform_eq_mul_integral_sq_norm_resolvent]

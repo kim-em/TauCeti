@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Map
 
+set_option doc.verso true
+
 /-! # The mass of a pushforward measure -/
 
 public section

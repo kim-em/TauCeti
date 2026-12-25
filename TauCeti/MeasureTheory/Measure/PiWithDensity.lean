@@ -7,35 +7,43 @@ module
 
 public import TauCeti.MeasureTheory.Integral.Pi
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite product of weighted measures is the product measure with the product weight
 
-`MeasureTheory.Measure.pi (fun i => (μ i).withDensity (f i))` is
-`(MeasureTheory.Measure.pi μ).withDensity (fun x => ∏ i, f i (x i))`: putting a density on each
-factor of a finite product measure is the same as putting the product of the densities on the
-product measure.
+$`\operatorname{Measure.pi}(i \mapsto \mu_i.\operatorname{withDensity}(f_i))` is
+$`(\operatorname{Measure.pi}\,\mu).\operatorname{withDensity}(x \mapsto \prod_i f_i(x_i))`:
+putting a density on each factor of a finite product measure is the same as putting the product of
+the densities on the product measure.
 
 As a consequence, a finite product of σ-finite measures absolutely continuous with respect to
 σ-finite reference measures is absolutely continuous with respect to their product.
 
-Mathlib has the two-factor versions `MeasureTheory.Measure.prod_withDensity₀` and
-`MeasureTheory.Measure.prod_withDensity` but not the `MeasureTheory.Measure.pi` version, which is
-what a coordinatewise weight on `ℝ^ι` needs. The motivating instance is the multivariate Gaussian,
-whose product measure is Lebesgue measure on `ℝ^ι` weighted by the product of the one-dimensional
+Mathlib has the two-factor versions
+{name (scope := "Mathlib.MeasureTheory.Measure.WithDensity")}`MeasureTheory.Measure.prod_withDensity₀`
+and
+{name (scope := "Mathlib.MeasureTheory.Measure.WithDensity")}`MeasureTheory.Measure.prod_withDensity`
+but not the {name}`MeasureTheory.Measure.pi` version, which is what a coordinatewise weight on
+$`\mathbb{R}^{\iota}` needs. The motivating instance is the multivariate Gaussian, whose product
+measure is Lebesgue measure on $`\mathbb{R}^{\iota}` weighted by the product of the one-dimensional
 Gaussian densities.
 
-The proof identifies the two measures on measurable boxes via `MeasureTheory.Measure.pi_eq`; the
-box computation is `TauCeti.lintegral_fintype_prod_eq_prod₀` applied to the
+The proof identifies the two measures on measurable boxes via {name}`MeasureTheory.Measure.pi_eq`;
+the box computation is {name}`TauCeti.lintegral_fintype_prod_eq_prod₀` applied to the
 indicator-truncated densities.
 
 ## Main statements
 
-* `TauCeti.pi_withDensity₀`: the identification, for almost everywhere measurable densities.
-* `TauCeti.pi_withDensity`: the same for measurable densities.
-* `MeasureTheory.Measure.pi_eq_withDensity_prod_rnDeriv`: a finite product of σ-finite measures
-  `μ i ≪ ν i` has the product of the densities `d(μ i)/d(ν i)` as its density.
-* `MeasureTheory.Measure.AbsolutelyContinuous.pi`: finite products preserve absolute continuity.
+* {forward}`TauCeti.pi_withDensity₀`: the identification, for almost everywhere measurable
+  densities.
+* {forward}`TauCeti.pi_withDensity`: the same for measurable densities.
+* {forward}`MeasureTheory.Measure.pi_eq_withDensity_prod_rnDeriv`: a finite product of σ-finite
+  measures $`\mu i \ll \nu i` has the product of the densities $`d(\mu i)/d(\nu i)` as its density.
+* {forward}`MeasureTheory.Measure.AbsolutelyContinuous.pi`: finite products preserve absolute
+  continuity.
 -/
 
 public section
@@ -48,14 +56,14 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {α : ι → Type*} {mα : ∀ i, MeasurableSpace (α i)}
 
-/-- **Coordinatewise densities multiply.** For a finite family of σ-finite measures `μ i` and
-almost everywhere measurable densities `f i`, the product of the weighted measures
-`(μ i).withDensity (f i)` is the product measure weighted by the product density
-`x ↦ ∏ i, f i (x i)`.
+/-- *Coordinatewise densities multiply.* For a finite family of σ-finite measures $`\mu i` and
+almost everywhere measurable densities $`f(i)`, the product of the weighted measures
+{lean}`fun i => (μ i).withDensity (f i)` is the product measure weighted by the product density
+$`x \mapsto \prod_i f(i)(x(i))`.
 
-The σ-finiteness assumption on the weighted factors is what `MeasureTheory.Measure.pi_eq` needs to
-recognize the left-hand side as *the* product measure; it is automatic when the weighted factors
-are finite (as for probability densities). -/
+The σ-finiteness assumption on the weighted factors is what {name}`MeasureTheory.Measure.pi_eq`
+needs to recognize the left-hand side as _the_ product measure; it is automatic when the weighted
+factors are finite (as for probability densities). -/
 theorem pi_withDensity₀ (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] {f : ∀ i, α i → ℝ≥0∞}
     (hf : ∀ i, AEMeasurable (f i) (μ i)) [∀ i, SigmaFinite ((μ i).withDensity (f i))] :
     Measure.pi (fun i => (μ i).withDensity (f i))
@@ -78,8 +86,8 @@ theorem pi_withDensity₀ (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i
   exact Finset.prod_congr rfl fun i _ => by
     rw [withDensity_apply _ (hs i), ← lintegral_indicator (hs i)]
 
-/-- **Coordinatewise densities multiply**, for measurable densities; see
-`TauCeti.pi_withDensity₀` for the almost everywhere measurable version. -/
+/-- *Coordinatewise densities multiply*, for measurable densities; see
+{name}`TauCeti.pi_withDensity₀` for the almost everywhere measurable version. -/
 theorem pi_withDensity (μ : ∀ i, Measure (α i)) [∀ i, SigmaFinite (μ i)] {f : ∀ i, α i → ℝ≥0∞}
     (hf : ∀ i, Measurable (f i)) [∀ i, SigmaFinite ((μ i).withDensity (f i))] :
     Measure.pi (fun i => (μ i).withDensity (f i))
@@ -90,8 +98,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- A finite product of σ-finite measures `μ i ≪ ν i`, with `ν i` σ-finite, is the product of the
-`ν i` weighted by the product of the densities `d(μ i)/d(ν i)`. -/
+/-- A finite product of σ-finite measures $`\mu i \ll \nu i`, with $`\nu i` σ-finite, is the product
+of the $`\nu i` weighted by the product of the densities $`d(\mu i)/d(\nu i)`. -/
 theorem pi_eq_withDensity_prod_rnDeriv {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] {μ ν : ∀ i, Measure (α i)}
     [∀ i, SigmaFinite (μ i)] [∀ i, SigmaFinite (ν i)] (h : ∀ i, μ i ≪ ν i) :

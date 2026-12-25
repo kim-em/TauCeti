@@ -10,45 +10,51 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Atoms
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment expansion of the resolvent transform at infinity
 
-For a finite measure `μ` on `ℝ` and `z : ℂ` off the real axis, the resolvent transform
-`m_μ(z) = ∫ (x - z)⁻¹ dμ(x)` is Mathlib's `MeasureTheory.resolventTransform` with base field `ℝ`
-and values in `ℂ`. If `∫ |x| ^ r dμ < ∞`, then with the moments `m_k = ∫ x ^ k dμ` it has the
-finite expansion
+For a finite measure $`\mu` on $`\mathbb{R}` and $`z : \mathbb{C}` off the real axis, the resolvent
+transform $`m_{\mu}(z) = \int (x - z)^{-1} \, d\mu(x)` is Mathlib's
+{name}`MeasureTheory.resolventTransform` with base field $`\mathbb{R}` and values in $`\mathbb{C}`.
+If $`\int |x|^r \, d\mu < \infty`, then with the moments $`m_k = \int x^k \, d\mu` it has the finite
+expansion
 
-`m_μ(z) = -∑_{k < r} m_k z^{-(k+1)} + z^{-r} ∫ x ^ r (x - z)⁻¹ dμ(x)`,
+$`m_{\mu}(z) = -\sum_{k < r} m_k z^{-(k+1)} + z^{-r} \int x^r (x - z)^{-1} \, d\mu(x)`,
 
-whose remainder is bounded by `∫ |x| ^ r dμ / (|z| ^ r |Im z|)`. Along the imaginary axis the
-remainder is `-m_r (iy)^{-(r+1)} + o(y^{-(r+1)})` as `y → ∞`. For `r = 0` this is the total-mass
-asymptotic `iy m_μ(iy) → -μ(ℝ)`, which requires no moment assumption.
+whose remainder is bounded by $`\int |x|^r \, d\mu / (|z|^r |\operatorname{Im} z|)`. Along the
+imaginary axis the remainder is $`-m_r (iy)^{-(r+1)} + o(y^{-(r+1)})` as $`y \to \infty`. For
+$`r = 0` this is the total-mass asymptotic $`iy m_{\mu}(iy) \to -\mu(\mathbb{R})`, which requires no
+moment assumption.
 
 These expansions are the link between the moments of a measure and its resolvent transform at
 infinity, used when the moment method and the resolvent method are compared for spectral measures.
 
 ## Main statements
 
-* `Complex.hasSum_resolvent_real`: the geometric series of the kernel `(x - z)⁻¹` in powers of
-  `(x - c) / (z - c)`, for `|x - c| < |z - c|`.
-* `MeasureTheory.hasSum_resolventTransform_of_ae_norm_le`: the convergent expansion in central
-  moments about `c`, for a measure concentrated on `|x - c| ≤ R` and `R < |z - c|`.
-* `MeasureTheory.tendsto_resolventTransform_cobounded`: the resolvent transform of a finite measure
-  concentrated on `[-r, r]` tends to `0` at infinity.
-* `MeasureTheory.resolventTransform_add_sum_eq`: the exact expansion, with integral remainder.
-* `MeasureTheory.norm_resolventTransform_add_sum_le`: the bound on the remainder.
-* `MeasureTheory.tendsto_mul_I_pow_mul_resolventTransform_add_sum`: the sharp asymptotic of the
-  remainder along the imaginary axis.
-* `MeasureTheory.tendsto_mul_I_mul_resolventTransform`: the total-mass asymptotic.
-* `MeasureTheory.isProbabilityMeasure_of_tendsto_mul_im_resolventTransform`: mass-one
+* {forward}`Complex.hasSum_resolvent_real`: the geometric series of the kernel $`(x - z)^{-1}` in
+  powers of $`(x - c) / (z - c)`, for $`|x - c| < |z - c|`.
+* {forward}`MeasureTheory.hasSum_resolventTransform_of_ae_norm_le`: the convergent expansion in
+  central moments about $`c`, for a measure concentrated on $`|x - c| \le R` and $`R < |z - c|`.
+* {forward}`MeasureTheory.tendsto_resolventTransform_cobounded`: the resolvent transform of a finite
+  measure concentrated on $`[-r, r]` tends to $`0` at infinity.
+* {forward}`MeasureTheory.resolventTransform_add_sum_eq`: the exact expansion, with integral
+  remainder.
+* {forward}`MeasureTheory.norm_resolventTransform_add_sum_le`: the bound on the remainder.
+* {forward}`MeasureTheory.tendsto_mul_I_pow_mul_resolventTransform_add_sum`: the sharp asymptotic of
+  the remainder along the imaginary axis.
+* {forward}`MeasureTheory.tendsto_mul_I_mul_resolventTransform`: the total-mass asymptotic.
+* {forward}`MeasureTheory.isProbabilityMeasure_of_tendsto_mul_im_resolventTransform`: mass-one
   recovery from the positive imaginary axis, without assuming finite mass.
-* `MeasureTheory.integrable_sq_of_eventually_mul_sub_mul_im_resolventTransform_le`:
+* {forward}`MeasureTheory.integrable_sq_of_eventually_mul_sub_mul_im_resolventTransform_le`:
   second-moment recovery from an eventually bounded rescaled remainder.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.1 and Appendix B.
 -/
 
@@ -62,7 +68,8 @@ open scoped Topology
 namespace Complex
 
 /-- The real resolvent kernel is the geometric series
-`(x - z)⁻¹ = -∑ₙ (x - c) ^ n (z - c)^(-(n+1))` about any centre `c` with `|x - c| < |z - c|`. -/
+$`(x - z)^{-1} = -\sum_n (x - c)^n (z - c)^{-(n+1)}` about any centre {lean}`c` with
+$`|x - c| < |z - c|`. -/
 theorem hasSum_resolvent_real {z c : ℂ} {x : ℝ} (h : ‖(x : ℂ) - c‖ < ‖z - c‖) :
     HasSum (fun n ↦ -(((x : ℂ) - c) ^ n * (z - c)⁻¹ ^ (n + 1))) (resolvent z x) := by
   have hw : z - c ≠ 0 := norm_pos_iff.1 ((norm_nonneg _).trans_lt h)
@@ -83,9 +90,9 @@ namespace MeasureTheory
 
 variable {μ : Measure ℝ}
 
-/-- **Convergent moment expansion of the resolvent transform.** If a finite measure `μ` on `ℝ` is
-concentrated on `|x - c| ≤ R` and `R < |z - c|`, then
-`m_μ(z) = -∑ₙ (∫ (x - c) ^ n dμ) (z - c)^(-(n+1))`. -/
+/-- *Convergent moment expansion of the resolvent transform.* If a finite measure {lean}`μ` on
+$`\mathbb{R}` is concentrated on $`|x - c| \le R` and $`R < |z - c|`, then
+$`m_{\mu}(z) = -\sum_n \left(\int (x - c)^n \, d\mu\right) (z - c)^{-(n+1)}`. -/
 theorem hasSum_resolventTransform_of_ae_norm_le [IsFiniteMeasure μ] {z c : ℂ} {R : ℝ}
     (hμ : ∀ᵐ x : ℝ ∂μ, ‖(x : ℂ) - c‖ ≤ R) (hz : R < ‖z - c‖) :
     HasSum (fun n ↦ -(∫ x, ((x : ℂ) - c) ^ n ∂μ) * (z - c)⁻¹ ^ (n + 1))
@@ -110,8 +117,8 @@ theorem hasSum_resolventTransform_of_ae_norm_le [IsFiniteMeasure μ] {z c : ℂ}
   · filter_upwards [hμ] with x hx
     exact Complex.hasSum_resolvent_real (hx.trans_lt hz)
 
-/-- **Decay of the resolvent transform at infinity.** If a finite measure `μ` on `ℝ` is
-concentrated on `[-r, r]`, then `m_μ(z) → 0` as `|z| → ∞`. -/
+/-- *Decay of the resolvent transform at infinity.* If a finite measure {lean}`μ` on $`\mathbb{R}`
+is concentrated on $`[-r, r]`, then $`m_{\mu}(z) \to 0` as $`|z| \to \infty`. -/
 theorem tendsto_resolventTransform_cobounded [IsFiniteMeasure μ] {r : ℝ}
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) : Tendsto (resolventTransform μ) (Bornology.cobounded ℂ) (𝓝 0) := by
   have hr : Tendsto (fun z : ℂ ↦ ‖z‖ - r) (Bornology.cobounded ℂ) atTop := by
@@ -124,7 +131,7 @@ theorem tendsto_resolventTransform_cobounded [IsFiniteMeasure μ] {r : ℝ}
   refine inv_anti₀ hz ((sub_le_sub_left ?_ _).trans (norm_sub_norm_le z x))
   rwa [Complex.norm_real, Real.norm_eq_abs]
 
-/-- The geometric expansion of the real resolvent kernel in powers of `z⁻¹`. -/
+/-- The geometric expansion of the real resolvent kernel in powers of $`z^{-1}`. -/
 private lemma resolvent_add_sum_eq {z : ℂ} (hz : z.im ≠ 0) (x : ℝ) (r : ℕ) :
     resolvent z x + ∑ k ∈ range r, (x : ℂ) ^ k * z⁻¹ ^ (k + 1) =
       z⁻¹ ^ r * ((x : ℂ) ^ r * resolvent z x) := by
@@ -136,9 +143,9 @@ private lemma resolvent_add_sum_eq {z : ℂ} (hz : z.im ≠ 0) (x : ℝ) (r : �
   field_simp at hg ⊢
   linear_combination hg
 
-/-- **Finite moment expansion of the resolvent transform.** If `μ` is a finite measure on `ℝ`
-with finite `r`th absolute moment and `z` is off the real axis, then
-`m_μ(z) + ∑_{k < r} m_k z^{-(k+1)} = z^{-r} ∫ x ^ r (x - z)⁻¹ dμ(x)`. -/
+/-- *Finite moment expansion of the resolvent transform.* If {lean}`μ` is a finite measure on
+$`\mathbb{R}` with finite {lean}`r`th absolute moment and {lean}`z` is off the real axis, then
+$`m_{\mu}(z) + \sum_{k < r} m_k z^{-(k+1)} = z^{-r} \int x^r (x - z)^{-1} \, d\mu(x)`. -/
 theorem resolventTransform_add_sum_eq [IsFiniteMeasure μ] {r : ℕ}
     (hr : Integrable (fun x : ℝ ↦ x ^ r) μ) {z : ℂ} (hz : z.im ≠ 0) :
     resolventTransform μ z + ∑ k ∈ range r, ((∫ x, x ^ k ∂μ : ℝ) : ℂ) * z⁻¹ ^ (k + 1) =
@@ -160,7 +167,8 @@ theorem resolventTransform_add_sum_eq [IsFiniteMeasure μ] {r : ℕ}
     ← integral_add (integrable_resolvent_of_im_ne_zero hz) (integrable_finsetSum _ hk),
     ← integral_const_mul, resolvent_add_sum_eq hz]
 
-/-- The remainder integral `∫ x ^ r (x - z)⁻¹ dμ(x)` is bounded by `∫ |x| ^ r dμ / |Im z|`. -/
+/-- The remainder integral $`\int x^r (x - z)^{-1} \, d\mu(x)` is bounded by
+$`\int |x|^r \, d\mu / |\operatorname{Im} z|`. -/
 theorem norm_integral_pow_mul_resolvent_le {r : ℕ} (hr : Integrable (fun x : ℝ ↦ x ^ r) μ)
     {z : ℂ} (hz : z.im ≠ 0) :
     ‖∫ x, (x : ℂ) ^ r * resolvent z x ∂μ‖ ≤ (∫ x, |x| ^ r ∂μ) / |z.im| := by
@@ -173,9 +181,10 @@ theorem norm_integral_pow_mul_resolvent_le {r : ℕ} (hr : Integrable (fun x : �
   gcongr
   simpa using abs_im_le_norm ((x : ℂ) - z)
 
-/-- **Remainder bound for the moment expansion.** If `μ` is a finite measure on `ℝ` with finite
-`r`th absolute moment and `z` is off the real axis, then
-`‖m_μ(z) + ∑_{k < r} m_k z^{-(k+1)}‖ ≤ ∫ |x| ^ r dμ / (|z| ^ r |Im z|)`. -/
+/-- *Remainder bound for the moment expansion.* If {lean}`μ` is a finite measure on $`\mathbb{R}`
+with finite {lean}`r`th absolute moment and {lean}`z` is off the real axis, then
+$`\left\| m_{\mu}(z) + \sum_{k < r} m_k z^{-(k+1)} \right\| \le \int |x|^r \, d\mu / (|z|^r |\operatorname{Im} z|)`.
+-/
 theorem norm_resolventTransform_add_sum_le [IsFiniteMeasure μ] {r : ℕ}
     (hr : Integrable (fun x : ℝ ↦ x ^ r) μ) {z : ℂ} (hz : z.im ≠ 0) :
     ‖resolventTransform μ z + ∑ k ∈ range r, ((∫ x, x ^ k ∂μ : ℝ) : ℂ) * z⁻¹ ^ (k + 1)‖ ≤
@@ -185,7 +194,7 @@ theorem norm_resolventTransform_add_sum_le [IsFiniteMeasure μ] {r : ℕ}
   gcongr
   exact norm_integral_pow_mul_resolvent_le hr hz
 
-/-- Along the imaginary axis, `iy (x - iy)⁻¹` tends to `-1` as `y → ∞`. -/
+/-- Along the imaginary axis, $`iy (x - iy)^{-1}` tends to $`-1` as $`y \to \infty`. -/
 private lemma tendsto_mul_I_mul_resolvent (x : ℝ) :
     Tendsto (fun y : ℝ ↦ y * I * resolvent (y * I) x) atTop (𝓝 (-1)) := by
   have hinv : Tendsto (fun y : ℝ ↦ (y : ℂ)⁻¹) atTop (𝓝 0) := by
@@ -200,10 +209,10 @@ private lemma tendsto_mul_I_mul_resolvent (x : ℝ) :
   rw [resolvent_real_eq_inv]
   field_simp
 
-/-- **Sharp remainder asymptotic along the imaginary axis.** If `μ` is a finite measure on `ℝ`
-with finite `r`th absolute moment, then
-`(iy) ^ (r + 1) (m_μ(iy) + ∑_{k < r} m_k (iy)^{-(k+1)}) → -m_r` as `y → ∞`; that is,
-`m_μ(iy) = -∑_{k ≤ r} m_k (iy)^{-(k+1)} + o(y^{-(r+1)})`. -/
+/-- *Sharp remainder asymptotic along the imaginary axis.* If {lean}`μ` is a finite measure on
+$`\mathbb{R}` with finite {lean}`r`th absolute moment, then
+$`(iy)^{r + 1} (m_{\mu}(iy) + \sum_{k < r} m_k (iy)^{-(k+1)}) \to -m_r` as $`y \to \infty`; that is,
+$`m_{\mu}(iy) = -\sum_{k \le r} m_k (iy)^{-(k+1)} + o(y^{-(r+1)})`. -/
 theorem tendsto_mul_I_pow_mul_resolventTransform_add_sum [IsFiniteMeasure μ] {r : ℕ}
     (hr : Integrable (fun x : ℝ ↦ x ^ r) μ) :
     Tendsto (fun y : ℝ ↦ (y * I) ^ (r + 1) * (resolventTransform μ (y * I) +
@@ -234,15 +243,15 @@ theorem tendsto_mul_I_pow_mul_resolventTransform_add_sum [IsFiniteMeasure μ] {r
   calc _ = ∫ x, y * I * ((x : ℂ) ^ r * resolvent (y * I) x) ∂μ := by congr 1; ext x; ring
     _ = _ := by rw [integral_const_mul, inv_pow, pow_succ]; field_simp
 
-/-- **Total-mass asymptotic of the resolvent transform.** For every finite measure `μ` on `ℝ`,
-`iy m_μ(iy) → -μ(ℝ)` as `y → ∞`. -/
+/-- *Total-mass asymptotic of the resolvent transform.* For every finite measure {lean}`μ` on
+$`\mathbb{R}`, $`iy m_{\mu}(iy) \to -\mu(\mathbb{R})` as $`y \to \infty`. -/
 theorem tendsto_mul_I_mul_resolventTransform [IsFiniteMeasure μ] :
     Tendsto (fun y : ℝ ↦ y * I * resolventTransform μ (y * I)) atTop
       (𝓝 (-(μ.real Set.univ : ℂ))) := by
   simpa using tendsto_mul_I_pow_mul_resolventTransform_add_sum (μ := μ) (r := 0) (by simp)
 
-/-- If `t Im m_μ(it)` tends to one as `t → ∞`, then `μ` is a probability measure.
-No finiteness assumption is needed. -/
+/-- If $`t \operatorname{Im} m_{\mu}(it)` tends to one as $`t \to \infty`, then {lean}`μ` is a
+probability measure. No finiteness assumption is needed. -/
 theorem isProbabilityMeasure_of_tendsto_mul_im_resolventTransform
     (h : Tendsto (fun t : ℝ ↦ t * (resolventTransform μ (t * I)).im) atTop (𝓝 1)) :
     IsProbabilityMeasure μ := by
@@ -274,7 +283,8 @@ theorem isProbabilityMeasure_of_tendsto_mul_im_resolventTransform
   exact isProbabilityMeasure_iff_real.mpr (tendsto_nhds_unique hmass h)
 
 /-- A finite real measure has finite second moment if
-`t² (μ(ℝ) - t Im m_μ(it))` is eventually bounded above as `t → ∞`. -/
+$`t^2 (\mu(\mathbb{R}) - t \operatorname{Im} m_{\mu}(it))` is eventually bounded above as
+$`t \to \infty`. -/
 theorem integrable_sq_of_eventually_mul_sub_mul_im_resolventTransform_le [IsFiniteMeasure μ]
     {C : ℝ} (h : ∀ᶠ t : ℝ in atTop,
       t ^ 2 * (μ.real Set.univ - t * (resolventTransform μ (t * I)).im) ≤ C) :

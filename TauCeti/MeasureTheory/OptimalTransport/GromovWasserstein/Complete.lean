@@ -9,61 +9,72 @@ public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Point
 import TauCeti.MeasureTheory.Function.Lp.Complete
 import TauCeti.MeasureTheory.OptimalTransport.Chain
 import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Size
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common-parametrization convergence and completeness of the Gromov–Wasserstein space
 
-This file characterizes sequential Gromov–Wasserstein convergence by `Lᵖ` convergence on a common
+This file characterizes sequential Gromov–Wasserstein convergence by $`L^p` convergence on a common
 probability space and characterizes completeness of the Gromov–Wasserstein space by completeness of
-its metric target `Z`, for every exponent `1 ≤ p ≤ ∞`.
+its metric target $`Z`, for every exponent $`1 \le p \le \infty`.
 
-1. **Common-parametrization convergence.** Gluing a countable star of optimal couplings over a
-   reference kernel via `MeasureTheory.Measure.starMeasure` produces a single standard Borel
-   probability space realizing the exact Gromov–Wasserstein distance `edist (Ks n) L` as an `Lᵖ`
-   discrepancy simultaneously for every `n : ℕ`
-   (`exists_isProbabilityMeasure_eLpNorm_eq_gromovWassersteinEDist` and
-   `GromovWassersteinPresentation.exists_measurePreserving_eLpNorm_eq_edist`). Consequently,
-   sequential convergence in `GromovWassersteinPresentation` and `GromovWassersteinSpace` is
-   equivalent to `Lᵖ` convergence of pulled-back kernels on a common standard Borel probability
-   carrier, with no completeness or separability assumption on `Z`.
-2. **Completeness (BMNN Theorem 39).** Gluing consecutive couplings along a summable chain via
-   `TauCeti.Measure.chainMeasure` and taking a metric-valued `Lᵖ` limit on the square of the path
-   space (`TauCeti.exists_eLpNorm_edist_le_tsum`) produces a strongly measurable limit kernel with
-   explicit `Lᵖ` and Gromov–Wasserstein tail bounds. Because almost-everywhere strongly measurable
-   kernels have essentially separable ranges, no global separability assumption on `Z` is needed,
-   and `eLpNorm` treats finite exponents and `p = ∞` uniformly. Passing through the surjective
-   isometry `GromovWassersteinSpace.mk` and combining with the closed isometric copy of one-point
-   kernels from `TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Point` yields
-   `CompleteSpace (GromovWassersteinSpace.{u} p Z) ↔ CompleteSpace Z` and
-   `CompleteSpace (GromovWassersteinPresentation.{u} p Z) ↔ CompleteSpace Z`.
+1. *Common-parametrization convergence.* Gluing a countable star of optimal couplings over a
+   reference kernel via {name}`MeasureTheory.Measure.starMeasure` produces a single standard Borel
+   probability space realizing the exact Gromov–Wasserstein distance
+   $`\operatorname{edist}(Ks(n), L)` as an $`L^p` discrepancy simultaneously for every
+   $`n : \mathbb{N}`
+   ({forward (full := TauCeti.exists_isProbabilityMeasure_eLpNorm_eq_gromovWassersteinEDist)}`exists_isProbabilityMeasure_eLpNorm_eq_gromovWassersteinEDist`
+   and
+   {forward (full := TauCeti.GromovWassersteinPresentation.exists_measurePreserving_eLpNorm_eq_edist)}`GromovWassersteinPresentation.exists_measurePreserving_eLpNorm_eq_edist`).
+   Consequently, sequential convergence in
+   {forward_lean (ns := TauCeti.GromovWassersteinSpace)}`GromovWassersteinPresentation` and
+   {forward_lean (ns := TauCeti.GromovWassersteinSpace)}`GromovWassersteinSpace` is equivalent to
+   $`L^p` convergence of pulled-back kernels on a common standard Borel probability carrier, with no
+   completeness or separability assumption on $`Z`.
+2. *Completeness (BMNN Theorem 39).* Gluing consecutive couplings along a summable chain via
+   {name}`TauCeti.Measure.chainMeasure` and taking a metric-valued $`L^p` limit on the square of the
+   path space ({name}`TauCeti.exists_eLpNorm_edist_le_tsum`) produces a strongly measurable limit
+   kernel with explicit $`L^p` and Gromov–Wasserstein tail bounds. Because almost-everywhere
+   strongly measurable kernels have essentially separable ranges, no global separability assumption
+   on $`Z` is needed, and {name}`MeasureTheory.eLpNorm` treats finite exponents and $`p = \infty`
+   uniformly. Passing through the surjective isometry
+   {name (full := TauCeti.GromovWassersteinSpace.mk)}`GromovWassersteinSpace.mk` and combining with
+   the closed isometric copy of one-point kernels from
+   {module}`TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Point` yields
+   $`\operatorname{CompleteSpace}(\operatorname{GromovWassersteinSpace}_u(p, Z)) \iff \operatorname{CompleteSpace}(Z)`
+   and
+   $`\operatorname{CompleteSpace}(\operatorname{GromovWassersteinPresentation}_u(p, Z)) \iff \operatorname{CompleteSpace}(Z)`.
 
 ## Main statements
 
-* `TauCeti.exists_isProbabilityMeasure_eLpNorm_eq_gromovWassersteinEDist` — simultaneous optimal
-  common parametrization of a countable family of measured kernels against a reference kernel.
-* `TauCeti.GromovWassersteinPresentation.tendsto_atTop_iff_exists_tendsto_eLpNorm`,
-  `TauCeti.GromovWassersteinSpace.tendsto_mk_atTop_iff_exists_tendsto_eLpNorm`, and
-  `TauCeti.GromovWassersteinSpace.tendsto_atTop_iff_exists_presentation_tendsto_eLpNorm` —
-  sequential GW convergence is equivalent to `Lᵖ` convergence on a common standard Borel probability
-  space.
-* `TauCeti.exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum` and
-  `TauCeti.exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum_of_lt` — countable chains of
-  measured kernels with summable GW jumps converge almost everywhere and in `Lᵖ` on the glued path
-  space, with the tail bound on GW distances to the limit.
-* `TauCeti.GromovWassersteinPresentation.instCompleteSpace` and
-  `TauCeti.GromovWassersteinSpace.instCompleteSpace` — completeness over a complete target `Z` for
-  all `1 ≤ p ≤ ∞`.
-* `TauCeti.GromovWassersteinSpace.completeSpace_iff` and
-  `TauCeti.GromovWassersteinPresentation.completeSpace_iff` — completeness of the GW space (or of
-  presentations) is equivalent to completeness of `Z`.
+* {forward}`TauCeti.exists_isProbabilityMeasure_eLpNorm_eq_gromovWassersteinEDist` — simultaneous
+  optimal common parametrization of a countable family of measured kernels against a reference
+  kernel.
+* {forward}`TauCeti.GromovWassersteinPresentation.tendsto_atTop_iff_exists_tendsto_eLpNorm`,
+  {forward}`TauCeti.GromovWassersteinSpace.tendsto_mk_atTop_iff_exists_tendsto_eLpNorm`, and
+  {forward}`TauCeti.GromovWassersteinSpace.tendsto_atTop_iff_exists_presentation_tendsto_eLpNorm` —
+  sequential GW convergence is equivalent to $`L^p` convergence on a common standard Borel
+  probability space.
+* {forward}`TauCeti.exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum` and
+  {forward}`TauCeti.exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum_of_lt` — countable
+  chains of measured kernels with summable GW jumps converge almost everywhere and in $`L^p` on the
+  glued path space, with the tail bound on GW distances to the limit.
+* {forward}`TauCeti.GromovWassersteinPresentation.instCompleteSpace` and
+  {forward}`TauCeti.GromovWassersteinSpace.instCompleteSpace` — completeness over a complete target
+  $`Z` for all $`1 \le p \le \infty`.
+* {forward}`TauCeti.GromovWassersteinSpace.completeSpace_iff` and
+  {forward}`TauCeti.GromovWassersteinPresentation.completeSpace_iff` — completeness of the GW space
+  (or of presentations) is equivalent to completeness of $`Z`.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Theorem 39.
 * K.-T. Sturm, *The Space of Spaces: Curvature Bounds and Gradient Flows on the Space of Metric
   Measure Spaces*, Mem. Amer. Math. Soc. 290 (2023), no. 1443, Lemma 1.6 and Theorem 5.8.
-* F. Mémoli, *Gromov–Wasserstein distances and the metric approach to object matching*,
+* F. Mémoli, _Gromov–Wasserstein distances and the metric approach to object matching_,
   Found. Comput. Math. 11 (2011), 417–487, Section 5.
 -/
 
@@ -82,12 +93,13 @@ section PseudoEMetricSpace
 
 variable {Z : Type v} [PseudoEMetricSpace Z]
 
-/-- **Simultaneous optimal common parametrization.** Given a standard Borel probability measured
-kernel `(X₀, μ₀, ω₀)` and a sequence of standard Borel probability measured kernels
-`(Y n, ν n, ω n)` with values in any pseudo-extended-metric space `Z`, gluing optimal couplings over
-`μ₀` produces a probability measure `γ` on `X₀ × (∀ n, Y n)` whose coordinate projections
-simultaneously realize `gromovWassersteinEDist p (ν n) (ω n) μ₀ ω₀` as an `Lᵖ (γ ⊗ γ)` kernel
-discrepancy for every `n`. -/
+/-- *Simultaneous optimal common parametrization.* Given a standard Borel probability measured
+kernel $`(X_0, \mu_0, \omega_0)` and a sequence of standard Borel probability measured kernels
+$`(Y n, \nu n, \omega n)` with values in any pseudo-extended-metric space {lean}`Z`, gluing optimal
+couplings over {lean}`μ₀` produces a probability measure $`\gamma` on {lean}`X₀ × (∀ n, Y n)` whose
+coordinate projections simultaneously realize
+$`\operatorname{gromovWassersteinEDist}(p, \nu(n), \omega(n), \mu_0, \omega_0)` as an
+$`L^p (\gamma \otimes \gamma)` kernel discrepancy for every $`n`. -/
 theorem exists_isProbabilityMeasure_eLpNorm_eq_gromovWassersteinEDist {X₀ : Type u}
     [MeasurableSpace X₀] [StandardBorelSpace X₀] {Y : ℕ → Type u} [∀ n, MeasurableSpace (Y n)]
     [∀ n, StandardBorelSpace (Y n)] (μ₀ : Measure X₀) [IsProbabilityMeasure μ₀]
@@ -158,13 +170,15 @@ private theorem exists_limit_of_chain_couplings [CompleteSpace Z] (hp : 1 ≤ p)
   exact (gromovWassersteinEDist_le_eLpNorm (hev n) (.id P) (hω n)
     hωLim.aestronglyMeasurable p).trans (htail n)
 
-/-- **Countable chain limit for measured kernels under strict jump bounds.** For `1 ≤ p ≤ ∞` and a
-complete target `Z`, if consecutive `p`-Gromov–Wasserstein distances along `(X n, μ n, ω n)` are
-strictly bounded by a summable sequence `b` and `X (n + 1)` is standard Borel for each `n` (with no
-topological hypothesis on `X 0` or separability hypothesis on `Z`), then the glued path law `P` on
-`∀ n, X n` carries a strongly measurable limit kernel `ωLim` to which the pulled-back kernels
-converge both `P ⊗ P`-almost everywhere and in `Lᵖ`, with the tail bound
-`gromovWassersteinEDist p (μ n) (ω n) P ωLim ≤ ∑' k, b (n + k)`. -/
+/-- *Countable chain limit for measured kernels under strict jump bounds.* For $`1 \le p \le \infty`
+and a complete target {lean}`Z`, if consecutive {lean}`p`-Gromov–Wasserstein distances along
+$`(X n, \mu n, \omega n)` are strictly bounded by a summable sequence {lean}`b` and $`X(n + 1)` is
+standard Borel for each $`n` (with no topological hypothesis on {lean}`X 0` or separability
+hypothesis on {lean}`Z`), then the glued path law $`P` on {lean}`∀ n, X n` carries a strongly
+measurable limit kernel $`\omega_{\mathrm{Lim}}` to which the pulled-back kernels converge both
+$`P \otimes P`-almost everywhere and in $`L^p`, with the tail bound
+$`\operatorname{gromovWassersteinEDist}(p, \mu(n), \omega(n), P, \omega_{\mathrm{Lim}}) \le \sum_{k} b(n + k)`.
+-/
 theorem exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum_of_lt [CompleteSpace Z]
     (hp : 1 ≤ p) {X : ℕ → Type u} [∀ n, MeasurableSpace (X n)]
     [∀ n, StandardBorelSpace (X (n + 1))] {μ : ∀ n, Measure (X n)}
@@ -182,10 +196,10 @@ theorem exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum_of_lt [Comple
   choose π hπ hπb using fun n ↦ gromovWassersteinEDist_lt_iff.1 (hjump n)
   exact exists_limit_of_chain_couplings hp hω hb hπ fun n ↦ (hπb n).le
 
-/-- **Countable chain limit for standard Borel measured kernels.** When all carriers `X n` are
-standard Borel, optimal couplings attain consecutive `p`-Gromov–Wasserstein distances at every
-exponent `1 ≤ p ≤ ∞`, so weak jump bounds `≤ b n` (including `b n = 0`) suffice for the chain limit
-and tail estimate. -/
+/-- *Countable chain limit for standard Borel measured kernels.* When all carriers $`X(n)` are
+standard Borel, optimal couplings attain consecutive {lean}`p`-Gromov–Wasserstein distances at every
+exponent $`1 \le p \le \infty`, so weak jump bounds $`\le b n` (including $`b(n) = 0`) suffice for
+the chain limit and tail estimate. -/
 theorem exists_isProbabilityMeasure_gromovWassersteinEDist_le_tsum [CompleteSpace Z]
     (hp : 1 ≤ p) {X : ℕ → Type u} [∀ n, MeasurableSpace (X n)] [∀ n, StandardBorelSpace (X n)]
     {μ : ∀ n, Measure (X n)} [∀ n, IsProbabilityMeasure (μ n)] {ω : ∀ n, X n × X n → Z}
@@ -210,9 +224,9 @@ namespace GromovWassersteinPresentation
 
 variable {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z] [Fact (1 ≤ p)]
 
-/-- Any sequence of presentations `Ks` and reference presentation `L` admit a common standard Borel
-probability parametrization in the same carrier universe realizing `edist (Ks n) L` exactly as an
-`Lᵖ` discrepancy for every `n`. -/
+/-- Any sequence of presentations {lean}`Ks` and reference presentation {lean}`L` admit a common
+standard Borel probability parametrization in the same carrier universe realizing
+$`\operatorname{edist}(Ks(n), L)` exactly as an $`L^p` discrepancy for every $`n`. -/
 theorem exists_measurePreserving_eLpNorm_eq_edist
     (Ks : ℕ → GromovWassersteinPresentation.{u} p Z)
     (L : GromovWassersteinPresentation.{u} p Z) :
@@ -230,11 +244,11 @@ theorem exists_measurePreserving_eLpNorm_eq_edist
   exact ⟨L.Carrier × ((n : ℕ) → (Ks n).Carrier), inferInstance, inferInstance, γ, hγ,
     fun n w ↦ w.2 n, Prod.fst, hf, hg, heq⟩
 
-/-- **Common-parametrization characterization of sequential presentation convergence.** A sequence
-`Ks` of presentations converges to `L` in the GW pseudometric if and only if there is a standard
-Borel probability space `(Ω, γ)` in the carrier universe and measure-preserving maps onto `(Ks n)`
-and `L` along which the pulled-back kernels converge in `Lᵖ (γ ⊗ γ)`. Neither completeness nor
-separability of `Z` is required. -/
+/-- *Common-parametrization characterization of sequential presentation convergence.* A sequence
+{lean}`Ks` of presentations converges to {lean}`L` in the GW pseudometric if and only if there is a
+standard Borel probability space $`(\Omega, \gamma)` in the carrier universe and measure-preserving
+maps onto ({forward_lean}`Ks n`) and {lean}`L` along which the pulled-back kernels converge in
+$`L^p (\gamma \otimes \gamma)`. Neither completeness nor separability of {lean}`Z` is required. -/
 theorem tendsto_atTop_iff_exists_tendsto_eLpNorm
     {Ks : ℕ → GromovWassersteinPresentation.{u} p Z}
     {L : GromovWassersteinPresentation.{u} p Z} :
@@ -254,10 +268,11 @@ theorem tendsto_atTop_iff_exists_tendsto_eLpNorm
   · rintro ⟨Ω, mΩ, _, γ, hγ, f, g, hf, hg, hlim⟩
     exact tendsto_of_tendsto_eLpNorm (.of_forall hf) hg hlim
 
-/-- **Summable chains of presentations converge.** Over a complete target `Z`, if
-`∑' n, edist (Ks n) (Ks (n + 1)) ≠ ∞`, there exist a limit presentation `KLim` and
-measure-preserving maps `f n : KLim.Carrier → (Ks n).Carrier` along which the pulled-back kernels
-converge almost everywhere and in `Lᵖ`, with `edist (Ks n) KLim` bounded by the `n`th tail. -/
+/-- *Summable chains of presentations converge.* Over a complete target {lean}`Z`, if
+{lean}`∑' n, edist (Ks n) (Ks (n + 1)) ≠ ∞`, there exist a limit presentation $`K_{\mathrm{Lim}}`
+and measure-preserving maps $`f(n)` from the carrier of $`K_{\mathrm{Lim}}` to the carrier of
+$`Ks(n)` along which the pulled-back kernels converge almost everywhere and in $`L^p`, with
+$`\operatorname{edist}(Ks(n), K_{\mathrm{Lim}})` bounded by the $`n`th tail. -/
 theorem exists_edist_le_tsum [CompleteSpace Z]
     {Ks : ℕ → GromovWassersteinPresentation.{u} p Z}
     (hb : ∑' n, edist (Ks n) (Ks (n + 1)) ≠ ∞) :
@@ -284,8 +299,9 @@ theorem exists_edist_le_tsum [CompleteSpace Z]
       finite_moment := ⟨z₀, hmem⟩ }
   exact ⟨KLim, fun n x ↦ x n, hev, hae, htail, hgw⟩
 
-/-- Measured-kernel presentations form a complete pseudometric space over any complete metric
-target `Z`, for every exponent `1 ≤ p ≤ ∞` and with no global separability hypothesis on `Z`. -/
+/-- Measured-kernel presentations form a complete pseudometric space over any complete metric target
+{lean}`Z`, for every exponent $`1 \le p \le \infty` and with no global separability hypothesis on
+{lean}`Z`. -/
 instance instCompleteSpace [CompleteSpace Z] :
     CompleteSpace (GromovWassersteinPresentation.{u} p Z) := by
   refine EMetric.complete_of_convergent_controlled_sequences (fun n ↦ 2⁻¹ ^ n)
@@ -307,10 +323,11 @@ namespace GromovWassersteinSpace
 
 variable {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z] [Fact (1 ≤ p)]
 
-/-- **Common-parametrization characterization of sequential GW convergence** for presented classes:
-`mk (Ks n)` converges to `mk L` in `GromovWassersteinSpace` if and only if `(Ks n)` and `L` admit
-measure-preserving parametrizations from a single standard Borel probability space in the carrier
-universe along which the pulled-back kernels converge in `Lᵖ`. -/
+/-- *Common-parametrization characterization of sequential GW convergence* for presented classes:
+$`\operatorname{mk}(Ks(n))` converges to {lean}`mk L` in {name}`GromovWassersteinSpace` if and only
+if ({forward_lean}`Ks n`) and {lean}`L` admit measure-preserving parametrizations from a single
+standard Borel probability space in the carrier universe along which the pulled-back kernels
+converge in $`L^p`. -/
 theorem tendsto_mk_atTop_iff_exists_tendsto_eLpNorm
     {Ks : ℕ → GromovWassersteinPresentation.{u} p Z}
     {L : GromovWassersteinPresentation.{u} p Z} :
@@ -325,10 +342,10 @@ theorem tendsto_mk_atTop_iff_exists_tendsto_eLpNorm
   rw [← GromovWassersteinPresentation.tendsto_atTop_iff_exists_tendsto_eLpNorm]
   simp_rw [tendsto_iff_edist_tendsto_0, edist_mk, ← GromovWassersteinPresentation.edist_eq]
 
-/-- **Common-parametrization characterization of sequential GW convergence** on weak-isomorphism
-classes: `xs` converges to `x` in `GromovWassersteinSpace` if and only if `xs` and `x` admit
-presentations converging in `Lᵖ` on a common standard Borel probability space in the carrier
-universe. -/
+/-- *Common-parametrization characterization of sequential GW convergence* on weak-isomorphism
+classes: {lean}`xs` converges to {lean}`x` in {name}`GromovWassersteinSpace` if and only if
+{lean}`xs` and {lean}`x` admit presentations converging in $`L^p` on a common standard Borel
+probability space in the carrier universe. -/
 theorem tendsto_atTop_iff_exists_presentation_tendsto_eLpNorm
     {xs : ℕ → GromovWassersteinSpace.{u} p Z} {x : GromovWassersteinSpace.{u} p Z} :
     Tendsto xs atTop (𝓝 x) ↔
@@ -354,29 +371,30 @@ theorem tendsto_atTop_iff_exists_presentation_tendsto_eLpNorm
     exact tendsto_mk_atTop_iff_exists_tendsto_eLpNorm.2
       ⟨Ω, mΩ, sΩ, γ, hγ, f, g, hf, hg, hlim⟩
 
-/-- Completeness of presentations and of weak-isomorphism classes are equivalent, since `mk` is a
-surjective isometry. -/
+/-- Completeness of presentations and of weak-isomorphism classes are equivalent, since {name}`mk`
+is a surjective isometry. -/
 theorem completeSpace_iff_completeSpace_presentation :
     CompleteSpace (GromovWassersteinSpace.{u} p Z) ↔
       CompleteSpace (GromovWassersteinPresentation.{u} p Z) :=
   ((isometry_mk.{u} (p := p) (Z := Z)).isUniformInducing.completeSpace_congr mk_surjective).symm
 
-/-- **Completeness of the Gromov–Wasserstein space** over a complete metric target `Z`, for every
-exponent `1 ≤ p ≤ ∞` (including `p = ∞`) and with no global separability assumption on `Z`. -/
+/-- *Completeness of the Gromov–Wasserstein space* over a complete metric target {lean}`Z`, for
+every exponent $`1 \le p \le \infty` (including $`p = \infty`) and with no global separability
+assumption on {lean}`Z`. -/
 instance instCompleteSpace [CompleteSpace Z] :
     CompleteSpace (GromovWassersteinSpace.{u} p Z) :=
   completeSpace_iff_completeSpace_presentation.2 inferInstance
 
-/-- **Characterization of completeness of the Gromov–Wasserstein space (BMNN Theorem 39).** For
-every `1 ≤ p ≤ ∞`, `GromovWassersteinSpace.{u} p Z` is complete if and only if the ground metric
-space `Z` is complete. -/
+/-- *Characterization of completeness of the Gromov–Wasserstein space (BMNN Theorem 39).* For every
+$`1 \le p \le \infty`, {lean}`GromovWassersteinSpace.{u} p Z` is complete if and only if the ground
+metric space {lean}`Z` is complete. -/
 theorem completeSpace_iff :
     CompleteSpace (GromovWassersteinSpace.{u} p Z) ↔ CompleteSpace Z :=
   ⟨fun _ ↦ completeSpace_of_completeSpace_gromovWassersteinSpace (p := p), fun _ ↦ inferInstance⟩
 
 end GromovWassersteinSpace
 
-/-- Measured-kernel presentations are complete if and only if the ground metric space `Z` is
+/-- Measured-kernel presentations are complete if and only if the ground metric space {lean}`Z` is
 complete. -/
 theorem GromovWassersteinPresentation.completeSpace_iff {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z]
     [Fact (1 ≤ p)] :

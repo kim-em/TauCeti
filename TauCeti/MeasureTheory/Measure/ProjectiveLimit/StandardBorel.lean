@@ -9,23 +9,26 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Constructions.KolmogorovExtension
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import TauCeti.MeasureTheory.Constructions.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective limits on products of standard Borel spaces
 
-Mathlib's Kolmogorov extension theorem `MeasureTheory.isProjectiveLimit_projectiveLimit` is
+Mathlib's Kolmogorov extension theorem {name}`MeasureTheory.isProjectiveLimit_projectiveLimit` is
 stated for products of Polish spaces with their Borel σ-algebras. This file restates it for an
 arbitrary family of standard Borel spaces, by endowing each coordinate with a compatible Polish
-topology (`upgradeStandardBorel`).
+topology ({name}`upgradeStandardBorel`).
 
 ## Main results
 
-* `TauCeti.Measure.exists_isProjectiveLimit` realizes every projective family of probability
-  laws on finite subsets of a family of standard Borel spaces.
-* `Function.Embedding.exists_measurePreserving_finset_map` realizes the restriction of a
+* {forward}`TauCeti.Measure.exists_isProjectiveLimit` realizes every projective family of
+  probability laws on finite subsets of a family of standard Borel spaces.
+* {forward}`Function.Embedding.exists_measurePreserving_finset_map` realizes the restriction of a
   projective family of probability laws to any embedded family of standard Borel spaces.
-* `Set.exists_measurePreserving_finset` states the marginals directly on finite sets contained
-  in a coordinate set.
+* {forward}`Set.exists_measurePreserving_finset` states the marginals directly on finite sets
+  contained in a coordinate set.
 -/
 
 public section
@@ -40,10 +43,10 @@ namespace Measure
 
 variable {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 
-/-- **Kolmogorov extension theorem for standard Borel spaces.** Every projective family of
+/-- *Kolmogorov extension theorem for standard Borel spaces.* Every projective family of
 probability laws on the finite subproducts of a family of standard Borel spaces has a projective
 limit, which is again a probability measure. It is unique by
-`MeasureTheory.IsProjectiveLimit.unique`. -/
+{name}`MeasureTheory.IsProjectiveLimit.unique`. -/
 theorem exists_isProjectiveLimit [∀ i, StandardBorelSpace (X i)]
     (P : ∀ I : Finset ι, Measure (∀ i : I, X i)) [∀ I, IsProbabilityMeasure (P I)]
     (hP : IsProjectiveMeasureFamily P) :
@@ -61,9 +64,10 @@ open TauCeti.Measure
 
 variable {ι κ : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 
-/-- Realize a projective family of probability laws along an embedding `e : κ ↪ ι` with standard
-Borel fibers `X (e j)`. The finite-dimensional marginals are transported by
-`piFinsetMapMeasurableEquiv` to the original coordinate labels against `P (J.map e)`. -/
+/-- Realize a projective family of probability laws along an embedding
+$`e : \kappa \hookrightarrow \iota` with standard Borel fibers $`X(e(j))`. The finite-dimensional
+marginals are transported by {name}`piFinsetMapMeasurableEquiv` to the original coordinate labels
+against {lean}`fun J : Finset κ => P (J.map e)`. -/
 theorem exists_measurePreserving_finset_map (e : κ ↪ ι)
     [∀ j, StandardBorelSpace (X (e j))]
     (P : ∀ I : Finset ι, Measure (∀ i : I, X i)) [∀ I, IsProbabilityMeasure (P I)]

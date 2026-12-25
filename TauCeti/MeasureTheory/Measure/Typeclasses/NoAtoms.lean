@@ -15,18 +15,21 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.MeasureTheory.Measure.Continuity
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.MeasureTheory.Measure.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sierpiński's theorem for measures without atoms
 
-A measure without atoms (`MeasureTheory.NoAtoms`) takes every value between `0` and `μ s` on the
-measurable subsets of a (null-)measurable set `s`. This is Sierpiński's theorem; no finiteness or
-σ-finiteness of `μ` is needed, nor any topology or standard Borel structure on the underlying space,
-so it applies to the restriction of a measure to a sub-σ-algebra through
-`MeasureTheory.Measure.trim`. Consequently a measurable set of finite measure is the disjoint union
-of finitely many measurable pieces of prescribed measures adding up to `μ s`, in particular of `n`
-pieces of measure `μ s / n`. Measures without atoms stay without atoms when restricted to a
-null-measurable set.
+A measure without atoms ({name}`MeasureTheory.NoAtoms`) takes every value between $`0` and $`\mu s`
+on the measurable subsets of a (null-)measurable set $`s`. This is Sierpiński's theorem; no
+finiteness or σ-finiteness of $`\mu` is needed, nor any topology or standard Borel structure on the
+underlying space, so it applies to the restriction of a measure to a sub-σ-algebra through
+{name}`MeasureTheory.Measure.trim`. Consequently a measurable set of finite measure is the disjoint
+union of finitely many measurable pieces of prescribed measures adding up to $`\mu s`, in particular
+of $`n` pieces of measure $`\mu s / n`. Measures without atoms stay without atoms when restricted to
+a null-measurable set.
 
 These splittings are the measure-theoretic input of convexity theorems for vector measures, such
 as Lyapunov's theorem that the range of an atomless finite-dimensional vector measure is convex,
@@ -34,36 +37,39 @@ and of the reduction of atomless measure spaces to finite equal-mass partitions.
 
 ## Main results
 
-* `MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq`: **Sierpiński's theorem**. If `μ` has
-  no atoms, `s` is measurable and `a ≤ μ s`, then some measurable `t ⊆ s` has `μ t = a`.
-  `MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq₀` is the same for null-measurable `s`.
-* `MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq_trim`: Sierpiński's theorem inside a
-  sub-σ-algebra on which the measure has no atoms.
-* `MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton`: Sierpiński's theorem for a
-  measurable set of finite measure, for a measure on a countably separated space with zero mass on
-  every singleton.
-* `MeasureTheory.NoAtoms.exists_partition_measure_eq`: a measurable set of finite measure is the
-  disjoint union of `n ≠ 0` measurable sets of prescribed measures `a i` with `∑ i, a i = μ s`.
-* `MeasureTheory.NoAtoms.exists_partition_measure_eq_div`: the same with `n` pieces of measure
-  `μ s / n`.
-* `MeasureTheory.NoAtoms.restrict`: the restriction of a measure without atoms to a null-measurable
-  set has no atoms.
-* `MeasureTheory.Measure.AbsolutelyContinuous.noAtoms`: a σ-finite measure absolutely continuous
-  with respect to a σ-finite measure without atoms has no atoms.
+* {forward}`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq`: *Sierpiński's theorem*. If
+  $`\mu` has no atoms, $`s` is measurable and $`a \le \mu s`, then some measurable $`t \subseteq s`
+  has $`\mu t = a`. {forward}`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq₀` is the
+  same for null-measurable $`s`.
+* {forward}`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq_trim`: Sierpiński's theorem
+  inside a sub-σ-algebra on which the measure has no atoms.
+* {forward}`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton`: Sierpiński's theorem
+  for a measurable set of finite measure, for a measure on a countably separated space with zero
+  mass on every singleton.
+* {forward}`MeasureTheory.NoAtoms.exists_partition_measure_eq`: a measurable set of finite measure
+  is the disjoint union of $`n \ne 0` measurable sets of prescribed measures $`a(i)` with
+  $`\sum_i a(i) = \mu(s)`.
+* {forward}`MeasureTheory.NoAtoms.exists_partition_measure_eq_div`: the same with $`n` pieces of
+  measure $`\mu s / n`.
+* {forward}`MeasureTheory.NoAtoms.restrict`: the restriction of a measure without atoms to a
+  null-measurable set has no atoms.
+* {forward}`MeasureTheory.Measure.AbsolutelyContinuous.noAtoms`: a σ-finite measure absolutely
+  continuous with respect to a σ-finite measure without atoms has no atoms.
 
 ## Implementation notes
 
 Sierpiński's theorem is proved by greedy exhaustion: subsets of small positive measure exist by
-repeated halving, and successively adding, inside `s`, a set of at least half the largest measure
+repeated halving, and successively adding, inside $`s`, a set of at least half the largest measure
 still admissible produces a set whose measure is exactly the prescribed value.
 
-For `ρ ≪ ν`, a set `s` of finite mass for both measures is not an atom of `ρ`: a `ρ`-null subset
-`U` of `s` of maximal `ν`-mass leaves `s \ U` with all of `ρ s`, and splitting `s \ U` by a set of
-intermediate `ν`-mass produces a `ρ`-null piece of positive `ν`-mass that could be added to `U`.
+For $`\rho \ll \nu`, a set $`s` of finite mass for both measures is not an atom of $`\rho`: a
+$`\rho`-null subset $`U` of $`s` of maximal $`\nu`-mass leaves $`s \setminus U` with all of
+$`\rho s`, and splitting $`s \setminus U` by a set of intermediate $`\nu`-mass produces a
+$`\rho`-null piece of positive $`\nu`-mass that could be added to $`U`.
 
 ## References
 
-* W. Sierpiński, *Sur les fonctions d'ensemble additives et continues*, Fund. Math. 3 (1922),
+* W. Sierpiński, _Sur les fonctions d'ensemble additives et continues_, Fund. Math. 3 (1922),
   240–246.
 -/
 
@@ -122,8 +128,9 @@ private theorem exists_measurable_subset_pos_le [NoAtoms μ] (hs : MeasurableSet
   gcongr
   exact_mod_cast Nat.lt_two_pow_self.le
 
-/-- One step of the greedy exhaustion: given `B` with `μ B ≤ a < ∞`, some measurable `F ⊆ s \ B`
-with `μ B + μ F ≤ a` has at least half the measure of every such set. -/
+/-- One step of the greedy exhaustion: given {lean}`B` with $`\mu B \le a < \infty`, some measurable
+$`F \subseteq s \setminus B` with $`\mu B + \mu F \le a` has at least half the measure of every such
+set. -/
 private theorem exists_greedy_step {a : ℝ≥0∞} (ha : a ≠ ∞) {B : Set α} (hB : μ B ≤ a) :
     ∃ F ⊆ s \ B, MeasurableSet F ∧ μ B + μ F ≤ a ∧
       ∀ G ⊆ s \ B, MeasurableSet G → μ B + μ G ≤ a → μ G ≤ 2 * μ F := by
@@ -141,8 +148,9 @@ private theorem exists_greedy_step {a : ℝ≥0∞} (ha : a ≠ ∞) {B : Set α
   calc S = 2 * (S / 2) := (ENNReal.mul_div_cancel two_ne_zero ENNReal.ofNat_ne_top).symm
     _ ≤ 2 * μ F := by gcongr
 
-/-- **Sierpiński's theorem.** A measure without atoms takes every value between `0` and `μ s` on
-the measurable subsets of a measurable set `s`. Neither `μ s` nor `μ` need be finite. -/
+/-- *Sierpiński's theorem.* A measure without atoms takes every value between $`0` and {lean}`μ s`
+on the measurable subsets of a measurable set {lean}`s`. Neither {lean}`μ s` nor {lean}`μ` need be
+finite. -/
 theorem exists_measurable_subset_measure_eq [NoAtoms μ] (hs : MeasurableSet s) {a : ℝ≥0∞}
     (ha : a ≤ μ s) : ∃ t ⊆ s, MeasurableSet t ∧ μ t = a := by
   rcases eq_or_ne a ∞ with rfl | ha'
@@ -193,8 +201,8 @@ theorem exists_measurable_subset_measure_eq [NoAtoms μ] (hs : MeasurableSet s) 
     ENNReal.exists_nat_mul_gt hG0.ne' (ENNReal.mul_ne_top ENNReal.ofNat_ne_top ha' : 2 * a ≠ ∞)
   exact (hn.trans_le (hgrow n)).not_ge (by gcongr; exact (hB n).2.2)
 
-/-- **Sierpiński's theorem** for a null-measurable set `s`: a measure without atoms takes every
-value between `0` and `μ s` on the measurable subsets of `s`. -/
+/-- *Sierpiński's theorem* for a null-measurable set {lean}`s`: a measure without atoms takes every
+value between $`0` and {lean}`μ s` on the measurable subsets of {lean}`s`. -/
 theorem exists_measurable_subset_measure_eq₀ [NoAtoms μ] (hs : NullMeasurableSet s μ)
     {a : ℝ≥0∞} (ha : a ≤ μ s) : ∃ t ⊆ s, MeasurableSet t ∧ μ t = a := by
   obtain ⟨r, hrs, hr, hrs'⟩ := hs.exists_measurable_subset_ae_eq
@@ -202,9 +210,9 @@ theorem exists_measurable_subset_measure_eq₀ [NoAtoms μ] (hs : NullMeasurable
   obtain ⟨t, htr, ht⟩ := exists_measurable_subset_measure_eq hr ha
   exact ⟨t, htr.trans hrs, ht⟩
 
-/-- **Sierpiński's theorem in a sub-σ-algebra.** If a measure has no atoms on a sub-σ-algebra `b`,
-then every `b`-measurable set `s` contains `b`-measurable subsets of each measure between `0` and
-`μ s`. -/
+/-- *Sierpiński's theorem in a sub-σ-algebra.* If a measure has no atoms on a sub-σ-algebra
+{lean}`b`, then every {lean}`b`-measurable set {lean}`s` contains {lean}`b`-measurable subsets of
+each measure between $`0` and {lean}`μ s`. -/
 theorem exists_measurable_subset_measure_eq_trim {b : MeasurableSpace α} (hb : b ≤ m0)
     [NoAtoms (μ.trim hb)] (hs : MeasurableSet[b] s) {a : ℝ≥0∞} (ha : a ≤ μ s) :
     ∃ t ⊆ s, MeasurableSet[b] t ∧ μ t = a := by
@@ -213,7 +221,7 @@ theorem exists_measurable_subset_measure_eq_trim {b : MeasurableSpace α} (hb : 
   exact ⟨t, hts, ht, (trim_measurableSet_eq hb ht).symm.trans hμt⟩
 
 /-- A measurable set of finite measure for a measure without atoms is the disjoint union of
-`n ≠ 0` measurable sets of any prescribed measures `a i` adding up to `μ s`. -/
+$`n \ne 0` measurable sets of any prescribed measures $`a(i)` adding up to {lean}`μ s`. -/
 theorem exists_partition_measure_eq [NoAtoms μ] (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     {n : ℕ} [NeZero n] (a : Fin n → ℝ≥0∞) (ha : ∑ i, a i = μ s) :
     ∃ t : Fin n → Set α, (∀ i, MeasurableSet (t i)) ∧ Pairwise (Disjoint on t) ∧
@@ -251,7 +259,7 @@ theorem exists_partition_measure_eq [NoAtoms μ] (hs : MeasurableSet s) (hμs : 
       simp [Fin.exists_fin_succ]
 
 /-- A measurable set of finite measure for a measure without atoms is the disjoint union of
-`n ≠ 0` measurable sets of measure `μ s / n`. -/
+$`n \ne 0` measurable sets of measure {lean}`μ s / n`. -/
 theorem exists_partition_measure_eq_div [NoAtoms μ] (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     (n : ℕ) [NeZero n] :
     ∃ t : Fin n → Set α, (∀ i, MeasurableSet (t i)) ∧ Pairwise (Disjoint on t) ∧
@@ -265,9 +273,9 @@ end NoAtoms
 namespace Measure
 
 variable (μ) in
-/-- **Sierpiński's theorem.** A measure on a countably separated measurable space with zero mass
-on every singleton takes every value between `0` and `μ s` on measurable subsets of a measurable
-set `s` of finite measure. -/
+/-- *Sierpiński's theorem.* A measure on a countably separated measurable space with zero mass on
+every singleton takes every value between $`0` and {lean}`μ s` on measurable subsets of a measurable
+set {lean}`s` of finite measure. -/
 theorem exists_subset_measure_eq_of_nullSingleton [MeasurableSpace.CountablySeparated α]
     [NullSingletonClass μ] (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {a : ℝ≥0∞} (ha : a ≤ μ s) :
     ∃ t ⊆ s, MeasurableSet t ∧ μ t = a := by
@@ -278,9 +286,9 @@ theorem exists_subset_measure_eq_of_nullSingleton [MeasurableSpace.CountablySepa
     (ha.trans_eq (restrict_apply_self μ s).symm)
   exact ⟨t, hts, ht, by rwa [restrict_eq_self μ hts] at hμt⟩
 
-/-- **Absolute continuity with respect to a measure without atoms excludes atoms of finite
-mass.** If `ρ ≪ ν`, `ν` has no atoms and `s` has finite mass for both measures, then `s` is not an
-atom of `ρ`. -/
+/-- *Absolute continuity with respect to a measure without atoms excludes atoms of finite mass.* If
+$`\rho \ll \nu`, {lean}`ν` has no atoms and {lean}`s` has finite mass for both measures, then
+{lean}`s` is not an atom of {lean}`ρ`. -/
 theorem AbsolutelyContinuous.not_isAtom {ρ ν : Measure α} [NoAtoms ν] (h : ρ ≪ ν)
     (hρs : ρ s ≠ ∞) (hνs : ν s ≠ ∞) : ¬ ρ.IsAtom s := by
   intro hs
@@ -316,9 +324,9 @@ theorem AbsolutelyContinuous.not_isAtom {ρ ν : Measure α} [NoAtoms ν] (h : �
     refine hmax _ sdiff_subset (hsU.diff hwm) ?_
     rw [measure_sdiff hw hwm.nullMeasurableSet (hρw ▸ hρs), hρsU, hρw, tsub_self]
 
-/-- **A σ-finite measure absolutely continuous with respect to a σ-finite measure without atoms
-has no atoms.** The σ-finiteness of `ρ` cannot be dropped: `∞ • ν` gives every set mass `0` or
-`∞`, so every set of positive mass is one of its atoms. -/
+/-- *A σ-finite measure absolutely continuous with respect to a σ-finite measure without atoms has
+no atoms.* The σ-finiteness of {lean}`ρ` cannot be dropped: $`\infty \cdot \nu` gives every set mass
+$`0` or $`\infty`, so every set of positive mass is one of its atoms. -/
 theorem AbsolutelyContinuous.noAtoms {ρ ν : Measure α} [SigmaFinite ρ] [SigmaFinite ν]
     [NoAtoms ν] (h : ρ ≪ ν) : NoAtoms ρ := by
   refine ⟨fun s hs ↦ ?_⟩

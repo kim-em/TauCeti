@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixtures of measures
@@ -19,12 +22,13 @@ applies to probability mixtures and unnormalised integral representations.
 
 ## Main results
 
-* `MeasureTheory.Measure.bind_withDensity` writes a mixture of `withDensity` measures as a single
-  `withDensity` measure.
-* `MeasureTheory.Measure.bind_eq_withDensity_of_ae_eq` allows the component-density presentation
-  to hold only almost everywhere with respect to the mixing measure.
-* `MeasureTheory.Measure.rnDeriv_bind_withDensity` identifies the Radon--Nikodym derivative of a
-  mixture of densities.
+* {forward}`MeasureTheory.Measure.bind_withDensity` writes a mixture of
+  {forward_lean (ns := MeasureTheory.Measure)}`withDensity` measures as a single
+  {forward_lean (ns := MeasureTheory.Measure)}`withDensity` measure.
+* {forward}`MeasureTheory.Measure.bind_eq_withDensity_of_ae_eq` allows the component-density
+  presentation to hold only almost everywhere with respect to the mixing measure.
+* {forward}`MeasureTheory.Measure.rnDeriv_bind_withDensity` identifies the Radon--Nikodym derivative
+  of a mixture of densities.
 -/
 
 public section

@@ -12,82 +12,90 @@ public import TauCeti.MeasureTheory.OptimalTransport.Disintegration
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Certificate
 import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twist condition and uniqueness of contact partners
 
-Let `φ`, `ψ` be a dual feasible pair for a real cost `c` on `E × Y`, where `E` is a real normed
-space, so that `φ x' + ψ y ≤ c (x', y)` everywhere, and let `(x, y)` lie in their contact set,
-where this is an equality. Then `x' ↦ c (x', y) - φ x'` attains its minimum at `x`. If both `φ`
-and the section `c (·, y)` are differentiable at `x`, the first-order condition for that
-minimum says that the derivative of the potential at `x` is the `x`-derivative of the cost at
-`(x, y)`:
+Let $`\varphi`, $`\psi` be a dual feasible pair for a real cost $`c` on $`E \times Y`, where $`E` is
+a real normed space, so that $`\varphi x' + \psi y \le c (x', y)` everywhere, and let $`(x, y)` lie
+in their contact set, where this is an equality. Then $`x' \mapsto c (x', y) - \varphi x'` attains
+its minimum at $`x`. If both $`\varphi` and the section $`c (\cdot, y)` are differentiable at $`x`,
+the first-order condition for that minimum says that the derivative of the potential at $`x` is the
+$`x`-derivative of the cost at $`(x, y)`:
 
-`D φ (x) = Dₓ c (x, y)`.
+$`D \varphi (x) = D_x c (x, y)`.
 
-The right-hand side depends on `y` and the left-hand side does not. So if the cost satisfies the
-*twist condition* — for each `x`, the map `y ↦ Dₓ c (x, y)` is injective — then at every point
-where `φ` is differentiable there is at most one contact partner `y`. When `φ` is differentiable
-`μ`-almost everywhere, almost every contact fibre is therefore a subsingleton.
+The right-hand side depends on $`y` and the left-hand side does not. So if the cost satisfies the
+_twist condition_ — for each $`x`, the map $`y \mapsto D_x c (x, y)` is injective — then at every
+point where $`\varphi` is differentiable there is at most one contact partner $`y`. When $`\varphi`
+is differentiable $`\mu`-almost everywhere, almost every contact fibre is therefore a subsingleton.
 
 A plan concentrated on the contact set then has deterministic conditional laws: together with
-`TauCeti.IsCoupling.ae_exists_condKernel_eq_dirac`, the conditional kernel of such a coupling is,
-for `μ`-almost every `x`, the Dirac mass at the unique contact partner of `x`. Once a dual
+{name}`TauCeti.IsCoupling.ae_exists_condKernel_eq_dirac`, the conditional kernel of such a coupling
+is, for $`\mu`-almost every $`x`, the Dirac mass at the unique contact partner of $`x`. Once a dual
 optimizer exists, every optimal plan is concentrated on its contact set
-(`TauCeti.IsDualCertificate.of_isOptimalCoupling`), so this gives uniqueness of the optimal plan,
-`TauCeti.IsDualCertificate.eq_of_isOptimalCoupling`. This gives deterministic conditional laws
-and uniqueness of optimal plans for twisted costs under the stated nonnegativity and
-almost-everywhere differentiability hypotheses. The Euclidean quadratic cost satisfies the
-twist condition since `Dₓ c (x, y) = x - y` up to the Riesz identification. Differentiable,
-strictly convex displacement costs `c (x, y) = h (x - y)` also fit when `h` is nonnegative,
-its sections are differentiable at contact partners, and the potential is differentiable
-`μ`-almost everywhere; then `Dₓ c (x, y) = D h (x - y)`. For strictly convex `h` that need not be
-differentiable, `TauCeti.subsingleton_setOf_mem_contactSet_of_strictConvexOn` replaces `D h` by
-the subgradients of `h`.
+({name}`TauCeti.IsDualCertificate.of_isOptimalCoupling`), so this gives uniqueness of the optimal
+plan, {forward}`TauCeti.IsDualCertificate.eq_of_isOptimalCoupling`. This gives deterministic
+conditional laws and uniqueness of optimal plans for twisted costs under the stated nonnegativity
+and almost-everywhere differentiability hypotheses. The Euclidean quadratic cost satisfies the twist
+condition since $`D_x c (x, y) = x - y` up to the Riesz identification. Differentiable, strictly
+convex displacement costs $`c(x, y) = h(x - y)` also fit when $`h` is nonnegative, its sections are
+differentiable at contact partners, and the potential is differentiable $`\mu`-almost everywhere;
+then $`D_x c (x, y) = D h (x - y)`. For strictly convex $`h` that need not be differentiable,
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Twist.StrictConvex")}`TauCeti.subsingleton_setOf_mem_contactSet_of_strictConvexOn`
+replaces $`D h` by the subgradients of $`h`.
 
-The potential `φ` is extended-real valued, as the `c`-concave potentials of
-`TauCeti.cTransformSymm` are. It is differentiated through `EReal.toReal`, and the statements
-ask that `φ` not take the value `⊥` near the point, since the dual constraint carries no
-information where `φ = ⊥`. The value `⊤` is excluded automatically wherever the constraint holds
-against a contact partner.
+The potential $`\varphi` is extended-real valued, as the $`c`-concave potentials of
+{name}`TauCeti.cTransformSymm` are. It is differentiated through {name}`EReal.toReal`, and the
+statements ask that $`\varphi` not take the value $`\bot` near the point, since the dual constraint
+carries no information where $`\varphi = \bot`. The value $`\top` is excluded automatically wherever
+the constraint holds against a contact partner.
 
-The pointwise statements, `TauCeti.hasFDerivAt_eq_of_mem_contactSet` and
-`TauCeti.subsingleton_setOf_mem_contactSet`, use only local feasibility and differentiability of
-the cost sections at the contact partners, with twist asked for on the set where the
-`x`-derivative of the cost exists. The measure-level statements require these hypotheses only
-`μ`-almost everywhere. Nothing about semiconcavity of the cost is assumed; the differentiability
-of `φ` is a hypothesis, to be supplied by a Rademacher-type theorem for the potentials at hand.
+The pointwise statements, {forward}`TauCeti.hasFDerivAt_eq_of_mem_contactSet` and
+{forward}`TauCeti.subsingleton_setOf_mem_contactSet`, use only local feasibility and
+differentiability of the cost sections at the contact partners, with twist asked for on the set
+where the $`x`-derivative of the cost exists. The measure-level statements require these hypotheses
+only $`\mu`-almost everywhere. Nothing about semiconcavity of the cost is assumed; the
+differentiability of $`\varphi` is a hypothesis, to be supplied by a Rademacher-type theorem for the
+potentials at hand.
 
 ## Main statements
 
-* `TauCeti.isLocalMin_sub_toReal_of_mem_contactSet` — at a contact point `(x, y)`, the function
-  `x' ↦ c (x', y) - φ x'` has a local minimum at `x`;
-* `TauCeti.hasFDerivAt_eq_of_mem_contactSet` — the first-order condition `D φ (x) = Dₓ c (x, y)`
-  at a contact point, and `TauCeti.fderiv_eq_of_mem_contactSet` its `fderiv` form;
-* `TauCeti.subsingleton_setOf_mem_contactSet` — under the twist condition, a point where the
-  potential is differentiable has at most one contact partner;
-* `TauCeti.fderiv_norm_sub_sq_div_two` and `TauCeti.fderiv_norm_sub_sq_div_two_injective` — the
-  quadratic cost `‖x - y‖ ^ 2 / 2` on a real inner product space has `x`-derivative
-  `⟪x - y, ·⟫`, and is therefore twisted;
-* `TauCeti.fderiv_sqrt_one_add_norm_sub_sq`, `TauCeti.neg_fderiv_sqrt_one_add_norm_sub_sq`,
-  `TauCeti.toDual_symm_neg_fderiv_sqrt_one_add_norm_sub_sq` and
-  `TauCeti.fderiv_sqrt_one_add_norm_sub_sq_injective` — the cost `√(1 + ‖x - y‖ ^ 2)` on a real
-  inner product space has momentum `⟪(y - x) / √(1 + ‖y - x‖ ^ 2), ·⟫` at `x`, and is therefore
+* {forward}`TauCeti.isLocalMin_sub_toReal_of_mem_contactSet` — at a contact point $`(x, y)`, the
+  function $`x' \mapsto c (x', y) - \varphi x'` has a local minimum at $`x`;
+* {forward}`TauCeti.hasFDerivAt_eq_of_mem_contactSet` — the first-order condition
+  $`D \varphi (x) = D_x c (x, y)` at a contact point, and
+  {forward}`TauCeti.fderiv_eq_of_mem_contactSet` its {name}`fderiv` form;
+* {forward}`TauCeti.subsingleton_setOf_mem_contactSet` — under the twist condition, a point where
+  the potential is differentiable has at most one contact partner;
+* {forward}`TauCeti.fderiv_norm_sub_sq_div_two` and
+  {forward}`TauCeti.fderiv_norm_sub_sq_div_two_injective` — the quadratic cost $`\|x - y\|^2 / 2` on
+  a real inner product space has $`x`-derivative $`\langle x - y, \cdot \rangle`, and is therefore
   twisted;
-* `TauCeti.ae_subsingleton_setOf_mem_contactSet` — the contact fibres are almost all
+* {forward}`TauCeti.fderiv_sqrt_one_add_norm_sub_sq`,
+  {forward}`TauCeti.neg_fderiv_sqrt_one_add_norm_sub_sq`,
+  {forward}`TauCeti.toDual_symm_neg_fderiv_sqrt_one_add_norm_sub_sq` and
+  {forward}`TauCeti.fderiv_sqrt_one_add_norm_sub_sq_injective` — the cost $`\sqrt{1 + \|x - y\|^2}`
+  on a real inner product space has momentum
+  $`\left\langle \frac{y - x}{\sqrt{1 + \|y - x\|^2}}, \cdot \right\rangle` at $`x`, and is
+  therefore twisted;
+* {forward}`TauCeti.ae_subsingleton_setOf_mem_contactSet` — the contact fibres are almost all
   subsingletons when the potential is differentiable almost everywhere;
-* `TauCeti.IsDualCertificate.ae_exists_condKernel_eq_dirac` — optimal couplings have almost
+* {forward}`TauCeti.IsDualCertificate.ae_exists_condKernel_eq_dirac` — optimal couplings have almost
   everywhere Dirac conditional laws at contact partners;
-* `TauCeti.IsDualCertificate.eq_of_isOptimalCoupling` — under the same hypotheses, a coupling
-  certified by a dual pair is the only optimal coupling.
+* {forward}`TauCeti.IsDualCertificate.eq_of_isOptimalCoupling` — under the same hypotheses, a
+  coupling certified by a dual pair is the only optimal coupling.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 10, the
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 10, the
   twist condition and the solution of the Monge problem for twisted costs;
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177 (1996),
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177 (1996),
   113--161;
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Progress in Nonlinear
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Progress in Nonlinear
   Differential Equations and their Applications 87, Birkhäuser 2015, §1.3.
 -/
 
@@ -107,9 +115,10 @@ section Topological
 variable {X Y : Type*} [TopologicalSpace X] {c : X × Y → ℝ} {φ : X → EReal} {ψ : Y → EReal}
   {x : X} {y : Y}
 
-/-- **Contact points minimise the cost minus the potential.** If the dual constraint
-`φ x' + ψ y ≤ c (x', y)` holds for `x'` near `x` and is an equality at `x`, and `φ` does not take
-the value `⊥` near `x`, then `x' ↦ c (x', y) - (φ x').toReal` has a local minimum at `x`. -/
+/-- *Contact points minimise the cost minus the potential.* If the dual constraint
+$`\varphi x' + \psi y \le c (x', y)` holds for $`x'` near {lean}`x` and is an equality at {lean}`x`,
+and {lean}`φ` does not take the value $`\bot` near {lean}`x`, then
+{lean}`fun x' ↦ c (x', y) - (φ x').toReal` has a local minimum at {lean}`x`. -/
 theorem isLocalMin_sub_toReal_of_mem_contactSet
     (hfeas : ∀ᶠ x' in 𝓝 x, φ x' + ψ y ≤ (c (x', y) : EReal))
     (hfin : ∀ᶠ x' in 𝓝 x, φ x' ≠ ⊥) (hxy : (x, y) ∈ contactSet c φ ψ) :
@@ -129,10 +138,11 @@ end Topological
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {c : E × Y → ℝ} {φ : E → EReal} {ψ : Y → EReal} {x : E} {y : Y}
 
-/-- **The first-order condition at a contact point.** If the dual constraint
-`φ x' + ψ y ≤ c (x', y)` holds for `x'` near `x` and is an equality at `x`, then the derivative
-of the potential at `x` is the `x`-derivative of the cost at `(x, y)`. The potential is
-differentiated through `EReal.toReal`, and is asked not to take the value `⊥` near `x`. -/
+/-- *The first-order condition at a contact point.* If the dual constraint
+$`\varphi x' + \psi y \le c (x', y)` holds for $`x'` near {lean}`x` and is an equality at {lean}`x`,
+then the derivative of the potential at {lean}`x` is the {lean}`x`-derivative of the cost at
+$`(x, y)`. The potential is differentiated through {name}`EReal.toReal`, and is asked not to take
+the value $`\bot` near {lean}`x`. -/
 theorem hasFDerivAt_eq_of_mem_contactSet {φ' c' : E →L[ℝ] ℝ}
     (hfeas : ∀ᶠ x' in 𝓝 x, φ x' + ψ y ≤ (c (x', y) : EReal))
     (hfin : ∀ᶠ x' in 𝓝 x, φ x' ≠ ⊥) (hxy : (x, y) ∈ contactSet c φ ψ)
@@ -141,8 +151,8 @@ theorem hasFDerivAt_eq_of_mem_contactSet {φ' c' : E →L[ℝ] ℝ}
   (sub_eq_zero.1 ((isLocalMin_sub_toReal_of_mem_contactSet hfeas hfin hxy).hasFDerivAt_eq_zero
     (hc.sub hφ))).symm
 
-/-- The `fderiv` form of `TauCeti.hasFDerivAt_eq_of_mem_contactSet`: at a contact point, the
-derivative of the potential is the `x`-derivative of the cost. -/
+/-- The {name}`fderiv` form of {name}`TauCeti.hasFDerivAt_eq_of_mem_contactSet`: at a contact point,
+the derivative of the potential is the {lean}`x`-derivative of the cost. -/
 theorem fderiv_eq_of_mem_contactSet
     (hfeas : ∀ᶠ x' in 𝓝 x, φ x' + ψ y ≤ (c (x', y) : EReal))
     (hfin : ∀ᶠ x' in 𝓝 x, φ x' ≠ ⊥) (hxy : (x, y) ∈ contactSet c φ ψ)
@@ -153,11 +163,12 @@ theorem fderiv_eq_of_mem_contactSet
 
 /-! ### The twist condition -/
 
-/-- **The twist theorem at a point.** Suppose the cost is twisted at `x`: the map
-`y ↦ Dₓ c (x, y)` is injective on the set of `y` for which the section `c (·, y)` is
-differentiable at `x`. If the potential is differentiable at `x`, finite near `x`, and satisfies
-the dual constraint near `x`, and the cost sections of the contact partners of `x` are
-differentiable at `x`, then `x` has at most one contact partner. -/
+/-- *The twist theorem at a point.* Suppose the cost is twisted at {lean}`x`: the map
+$`y \mapsto D_x c (x, y)` is injective on the set of {lean}`y` for which the section $`c (\cdot, y)`
+is differentiable at {lean}`x`. If the potential is differentiable at {lean}`x`, finite near
+{lean}`x`, and satisfies the dual constraint near {lean}`x`, and the cost sections of the contact
+partners of {lean}`x` are differentiable at {lean}`x`, then {lean}`x` has at most one contact
+partner. -/
 theorem subsingleton_setOf_mem_contactSet
     (hfeas : ∀ y, ∀ᶠ x' in 𝓝 x, φ x' + ψ y ≤ (c (x', y) : EReal))
     (hfin : ∀ᶠ x' in 𝓝 x, φ x' ≠ ⊥) (hφ : DifferentiableAt ℝ (fun x' ↦ (φ x').toReal) x)
@@ -170,8 +181,8 @@ theorem subsingleton_setOf_mem_contactSet
   exact (fderiv_eq_of_mem_contactSet (hfeas y₁) hfin h₁ hφ (hc y₁ h₁)).symm.trans
     (fderiv_eq_of_mem_contactSet (hfeas y₂) hfin h₂ hφ (hc y₂ h₂))
 
-/-- On a real inner product space, the `x`-derivative of the quadratic cost `‖x - y‖ ^ 2 / 2` at
-`x` is `⟪x - y, ·⟫`. -/
+/-- On a real inner product space, the {lean}`x`-derivative of the quadratic cost $`\|x - y\|^2 / 2`
+at {lean}`x` is $`\langle x - y, \cdot \rangle`. -/
 theorem fderiv_norm_sub_sq_div_two {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (x y : F) : fderiv ℝ (fun x' ↦ ‖x' - y‖ ^ 2 / 2) x = innerSL ℝ (x - y) := by
   simp_rw [div_eq_mul_inv]
@@ -180,23 +191,25 @@ theorem fderiv_norm_sub_sq_div_two {F : Type*} [NormedAddCommGroup F] [InnerProd
   ext v
   simp
 
-/-- **The quadratic cost is twisted.** On a real inner product space, the `x`-derivative of the
-cost `‖x - y‖ ^ 2 / 2` at `x` is `⟪x - y, ·⟫`, which determines `y`. -/
+/-- *The quadratic cost is twisted.* On a real inner product space, the {lean}`x`-derivative of the
+cost $`\|x - y\|^2 / 2` at {lean}`x` is $`\langle x - y, \cdot \rangle`, which determines $`y`. -/
 theorem fderiv_norm_sub_sq_div_two_injective {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x : F) :
     Function.Injective fun y : F ↦ fderiv ℝ (fun x' ↦ ‖x' - y‖ ^ 2 / 2) x := by
   intro y₁ y₂ h
   simpa only [fderiv_norm_sub_sq_div_two, innerSL_inj, sub_right_inj] using h
 
-/-- The `x`-derivative of the cost `√(1 + ‖x - y‖ ^ 2)` is `⟪x - y, ·⟫ / √(1 + ‖x - y‖ ^ 2)`. -/
+/-- The {lean}`x`-derivative of the cost $`\sqrt{1 + \|x - y\|^2}` is
+$`\langle x - y, \cdot \rangle / \sqrt{1 + \|x - y\|^2}`. -/
 theorem fderiv_sqrt_one_add_norm_sub_sq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x y : F) :
     fderiv ℝ (fun x' ↦ √(1 + ‖x' - y‖ ^ 2)) x =
       (√(1 + ‖x - y‖ ^ 2))⁻¹ • innerSL ℝ (x - y) :=
   (hasFDerivAt_sqrt_add_norm_sub_sq (by positivity)).fderiv
 
-/-- The momentum `-Dₓ c (x, y)` of `y` at `x` for the cost `√(1 + ‖x - y‖ ^ 2)` is the inner
-product against the image `(y - x) / √(1 + ‖y - x‖ ^ 2)` of `y - x` in the unit ball. -/
+/-- The momentum $`-D_x c (x, y)` of {lean}`y` at {lean}`x` for the cost $`\sqrt{1 + \|x - y\|^2}`
+is the inner product against the image $`(y - x) / \sqrt{1 + \|y - x\|^2}` of $`y - x` in the unit
+ball. -/
 theorem neg_fderiv_sqrt_one_add_norm_sub_sq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x y : F) :
     -fderiv ℝ (fun x' ↦ √(1 + ‖x' - y‖ ^ 2)) x =
@@ -207,17 +220,17 @@ theorem neg_fderiv_sqrt_one_add_norm_sub_sq {F : Type*} [NormedAddCommGroup F]
     map_smul]
   ring
 
-/-- On a real Hilbert space, the inverse Riesz isomorphism sends the momentum `-Dₓ c (x, y)` of `y`
-at `x` for the cost `√(1 + ‖x - y‖ ^ 2)` to the image `(y - x) / √(1 + ‖y - x‖ ^ 2)` of `y - x` in
-the unit ball. -/
+/-- On a real Hilbert space, the inverse Riesz isomorphism sends the momentum $`-D_x c (x, y)` of
+{lean}`y` at {lean}`x` for the cost $`\sqrt{1 + \|x - y\|^2}` to the image
+$`(y - x) / \sqrt{1 + \|y - x\|^2}` of $`y - x` in the unit ball. -/
 theorem toDual_symm_neg_fderiv_sqrt_one_add_norm_sub_sq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [CompleteSpace F] (x y : F) :
     (InnerProductSpace.toDual ℝ F).symm (-fderiv ℝ (fun x' ↦ √(1 + ‖x' - y‖ ^ 2)) x) =
       OpenPartialHomeomorph.univUnitBall (y - x) := by
   rw [neg_fderiv_sqrt_one_add_norm_sub_sq, InnerProductSpace.toDual_symm_innerSL]
 
-/-- **The cost `√(1 + ‖x - y‖ ^ 2)` is twisted.** On a real inner product space, its
-`x`-derivative determines `y`. -/
+/-- *The cost $`\sqrt{1 + \|x - y\|^2}` is twisted.* On a real inner product space, its
+{lean}`x`-derivative determines $`y`. -/
 theorem fderiv_sqrt_one_add_norm_sub_sq_injective {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (x : F) :
     Function.Injective fun y : F ↦ fderiv ℝ (fun x' ↦ √(1 + ‖x' - y‖ ^ 2)) x := by
@@ -229,14 +242,13 @@ theorem fderiv_sqrt_one_add_norm_sub_sq_injective {F : Type*} [NormedAddCommGrou
 
 variable [MeasurableSpace E] {μ : Measure E}
 
-/-- **The twist theorem.** If the cost is differentiable in its first variable at contact
-partners and `y ↦ Dₓ c (x, y)` is injective among differentiable sections at almost every `x`,
-and a dual feasible pair has a first potential finite near, and differentiable at,
-`μ`-almost every point, then the contact fibres
-`{y | (x, y) ∈ contactSet c φ ψ}` are subsingletons for `μ`-almost every `x`. Combined with
-`TauCeti.IsCoupling.ae_exists_condKernel_eq_dirac`, a finite coupling of `μ` concentrated on the
-contact set has, for `μ`-almost every `x`, the Dirac mass at the unique contact partner of `x`
-as its conditional law. -/
+/-- *The twist theorem.* If the cost is differentiable in its first variable at contact partners and
+$`y \mapsto D_x c (x, y)` is injective among differentiable sections at almost every $`x`, and a
+dual feasible pair has a first potential finite near, and differentiable at, {lean}`μ`-almost every
+point, then the contact fibres {forward_lean}`{y | (x, y) ∈ contactSet c φ ψ}` are subsingletons for
+{lean}`μ`-almost every $`x`. Combined with {name}`TauCeti.IsCoupling.ae_exists_condKernel_eq_dirac`,
+a finite coupling of {lean}`μ` concentrated on the contact set has, for {lean}`μ`-almost every $`x`,
+the Dirac mass at the unique contact partner of $`x` as its conditional law. -/
 theorem ae_subsingleton_setOf_mem_contactSet (μ : Measure E)
     (hfeas : ∀ x y, φ x + ψ y ≤ (c (x, y) : EReal))
     (hφ : ∀ᵐ x ∂μ,
@@ -294,12 +306,11 @@ theorem IsDualCertificate.ae_exists_condKernel_eq_dirac (hc₀ : ∀ z, 0 ≤ c 
 variable [IsFiniteMeasure μ]
 
 omit [Nonempty Y] in
-/-- **Uniqueness of the optimal plan for a twisted cost.** Let `c` be a nonnegative real cost,
-differentiable at contact partners, with `y ↦ Dₓ c (x, y)` injective on differentiable sections
-at almost every `x`. If `π` is
-certified optimal by a dual pair `(φ, ψ)` whose first potential is differentiable `μ`-almost
-everywhere, then every optimal coupling of `μ` and `ν` whose cost is almost everywhere
-measurable is equal to `π`. -/
+/-- *Uniqueness of the optimal plan for a twisted cost.* Let {lean}`c` be a nonnegative real cost,
+differentiable at contact partners, with $`y \mapsto D_x c (x, y)` injective on differentiable
+sections at almost every $`x`. If {lean}`π` is certified optimal by a dual pair $`(\varphi, \psi)`
+whose first potential is differentiable {lean}`μ`-almost everywhere, then every optimal coupling of
+{lean}`μ` and {lean}`ν` whose cost is almost everywhere measurable is equal to {lean}`π`. -/
 theorem IsDualCertificate.eq_of_isOptimalCoupling (hc₀ : ∀ z, 0 ≤ c z)
     (h : IsDualCertificate (fun z ↦ ENNReal.ofReal (c z)) π μ ν φ ψ)
     (hσ : IsOptimalCoupling (fun z ↦ ENNReal.ofReal (c z)) σ μ ν)

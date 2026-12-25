@@ -8,30 +8,34 @@ module
 public import TauCeti.MeasureTheory.Measure.Lebesgue.SimplexVolume.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting grid points in a cube simplex
 
-For natural numbers `d j`, the number of tuples `I j ∈ {0, …, d j}` with
-`∑ j, I j / d j ≤ t` is bounded below by
-`simplexVolume m t * ∏ j, d j`. For positive `d j` and `t > 0` it is bounded above by the
-same quantity times `(1 + max 1 t⁻¹ * ∑ j, (d j)⁻¹) ^ m`. Thus the volume estimates for a
-cube simplex bound the number of coefficient conditions imposing a prescribed weighted index
-on a polynomial.
+For natural numbers $`d(j)`, the number of tuples $`I(j) \in \{0, \ldots, d(j)\}` with
+$`\sum_j I(j) / d(j) \le t` is bounded below by {name}`TauCeti.simplexVolume`
+$`(m, t) \cdot \prod_j d(j)`. For positive $`d(j)` and $`t > 0` it is bounded above by the same
+quantity times $`\left(1 + \max(1, t^{-1}) \cdot \sum_j d(j)^{-1}\right)^m`. Thus the volume
+estimates for a cube simplex bound the number of coefficient conditions imposing a prescribed
+weighted index on a polynomial.
 
-The proofs cover the simplex by the half-open grid boxes with admissible lower corners.
-These boxes are disjoint and have volume `(∏ j, d j)⁻¹`; their union is contained in a
-small dilation of the simplex. The index type of grid points is the coefficient box
-`∀ j, Fin (d j + 1)`.
+The proofs cover the simplex by the half-open grid boxes with admissible lower corners. These boxes
+are disjoint and have volume $`\left(\prod_j d(j)\right)^{-1}`; their union is contained in a small
+dilation of the simplex. The index type of grid points is the coefficient box
+$`\forall j, \operatorname{Fin}(d(j) + 1)`.
 
 ## Main results
 
-* `TauCeti.simplexVolume_mul_prod_le_ncard`: the volume gives a lower bound for the count.
-* `TauCeti.ncard_le_simplexVolume_mul_pow_mul_prod`: the upper bound with its dilation error.
+* {forward}`TauCeti.simplexVolume_mul_prod_le_ncard`: the volume gives a lower bound for the count.
+* {forward}`TauCeti.ncard_le_simplexVolume_mul_pow_mul_prod`: the upper bound with its dilation
+  error.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press,
   2006, §6.3.3 and the proof of Lemma 6.3.4.
 -/
 
@@ -83,7 +87,7 @@ private theorem volume_gridBox_union {m : ℕ} (d : Fin m → ℕ)
   simp [volume_gridBox, div_eq_mul_inv]
 
 /-- The volume of a cube simplex, multiplied by the grid density, is at most the number of
-admissible grid points. This includes zero grid denominators, `t = 0`, and dimension zero. -/
+admissible grid points. This includes zero grid denominators, $`t = 0`, and dimension zero. -/
 theorem simplexVolume_mul_prod_le_ncard {m : ℕ} (d : Fin m → ℕ) (t : ℝ) :
     simplexVolume m t * ∏ j, (d j : ℝ) ≤
       ({I : ∀ j, Fin (d j + 1) | ∑ j, (I j : ℝ) / d j ≤ t}.ncard : ℝ) := by
@@ -175,7 +179,7 @@ private theorem volume_real_smul_simplex {m : ℕ} {r : ℝ} (hr : 0 ≤ r) (t :
   simp [Module.finrank_fintype_fun_eq_card, simplexVolume_def, measureReal_def, pow_nonneg hr]
 
 /-- For a positive threshold, the number of admissible grid points is at most the volume
-prediction times an explicit dilation error. The error tends to one as all the `d j` grow. -/
+prediction times an explicit dilation error. The error tends to one as all the $`d(j)` grow. -/
 theorem ncard_le_simplexVolume_mul_pow_mul_prod {m : ℕ} (d : Fin m → ℕ)
     (hd : ∀ j, 0 < d j) {t : ℝ} (ht : 0 < t) :
     ({I : ∀ j, Fin (d j + 1) | ∑ j, (I j : ℝ) / d j ≤ t}.ncard : ℝ) ≤

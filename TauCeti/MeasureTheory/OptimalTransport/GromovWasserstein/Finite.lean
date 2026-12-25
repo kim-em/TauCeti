@@ -9,6 +9,9 @@ public import TauCeti.MeasureTheory.OptimalTransport.Finite.Duality
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic
 import Mathlib.Topology.MetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Gromov–Wasserstein objectives
@@ -16,18 +19,19 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 The distortion of a finite transport matrix is exactly the weighted four-index sum of kernel
 discrepancies. At exponent two this is the usual quadratic objective in the coupling entries.
 The infimum over these matrices is the generic measured-kernel Gromov–Wasserstein distance;
-there is no extra factor of `1 / 2`.
+there is no extra factor of $`1 / 2`.
 
-For kernels valued in a pseudometric space, `TauCeti.gromovWassersteinObjective p ωX ωY f` is the
-same four-index sum read in `ℝ`, as a function of a real transport plan `f : ι × κ → ℝ`. It is
-continuous, so it attains its minimum on the compact set `TauCeti.RealPlans μ ν` of real plans with
-marginals `μ` and `ν`. On a transport matrix and for `0 < p < ∞` it is the `p`-th power of the
-measure-theoretic distortion, so its minimizers are exactly the optimal couplings of the
-Gromov–Wasserstein problem (`TauCeti.isMinOn_gromovWassersteinObjective_iff`).
+For kernels valued in a pseudometric space, {forward}`TauCeti.gromovWassersteinObjective` applied to
+p, ωX, ωY and f is the same four-index sum read in $`\mathbb{R}`, as a function of a real transport
+plan $`f : \iota \times \kappa \to \mathbb{R}`. It is continuous, so it attains its minimum on the
+compact set {name}`TauCeti.RealPlans` of μ and ν, the real plans with marginals $`\mu` and $`\nu`.
+On a transport matrix and for $`0 < p < \infty` it is the $`p`-th power of the measure-theoretic
+distortion, so its minimizers are exactly the optimal couplings of the Gromov–Wasserstein problem
+({forward}`TauCeti.isMinOn_gromovWassersteinObjective_iff`).
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Definition 11 and §5.3.
 -/
 
@@ -44,10 +48,11 @@ section Objective
 
 variable {ι κ Z : Type*} [Fintype ι] [Fintype κ] [PseudoMetricSpace Z]
 
-/-- The finite Gromov–Wasserstein objective of a real plan `f`: the sum over pairs of pairs
-`q = (i, j)`, `q' = (i', j')` of `d(ωX (i, i'), ωY (j, j')) ^ p * f q * f q'`. On a transport
-matrix and for `0 < p < ∞` it is the `p`-th power of `TauCeti.gromovWassersteinDistortion`
-(`TauCeti.TransportMatrix.gromovWassersteinObjective_toRealFun`). -/
+/-- The finite Gromov–Wasserstein objective of a real plan {lean}`f`: the sum over pairs of pairs
+$`q = (i, j)`, $`q' = (i', j')` of $`d(\omega_X(i, i'), \omega_Y(j, j'))^p \cdot f(q) \cdot f(q')`.
+On a transport matrix and for $`0 < p < \infty` it is the {lean}`p`-th power of
+{name}`TauCeti.gromovWassersteinDistortion`
+({forward}`TauCeti.TransportMatrix.gromovWassersteinObjective_toRealFun`). -/
 def gromovWassersteinObjective (p : ℝ) (ωX : ι × ι → Z) (ωY : κ × κ → Z) (f : ι × κ → ℝ) : ℝ :=
   ∑ q, ∑ q', dist (ωX (q.1, q'.1)) (ωY (q.2, q'.2)) ^ p * f q * f q'
 
@@ -159,7 +164,8 @@ theorem gromovWassersteinEDist_sq_eq_iInf_transportMatrix
 
 end EDist
 
-/-- For metric-valued matrices, the finite quadratic objective can be read entirely in `ℝ`. -/
+/-- For metric-valued matrices, the finite quadratic objective can be read entirely in
+$`\mathbb{R}`. -/
 theorem TransportMatrix.toReal_gromovWassersteinDistortion_sq [PseudoMetricSpace Z]
     (A : TransportMatrix μ ν) (ωX : ι × ι → Z) (ωY : κ × κ → Z) :
     (gromovWassersteinDistortion 2 ωX ωY A.toPMF.toMeasure).toReal ^ 2 =
@@ -178,8 +184,9 @@ section PseudoMetricSpace
 
 variable [PseudoMetricSpace Z] {ωX : ι × ι → Z} {ωY : κ × κ → Z} {f : ι × κ → ℝ}
 
-/-- On a transport matrix and for `0 < p < ∞`, the finite objective at exponent `p.toReal` is the
-`p`-th power of the measure-theoretic distortion of the associated coupling. -/
+/-- On a transport matrix and for $`0 < p < \infty`, the finite objective at exponent
+{lean}`p.toReal` is the {lean}`p`-th power of the measure-theoretic distortion of the associated
+coupling. -/
 theorem TransportMatrix.gromovWassersteinObjective_toRealFun (A : TransportMatrix μ ν)
     (ωX : ι × ι → Z) (ωY : κ × κ → Z) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) :
     gromovWassersteinObjective p.toReal ωX ωY A.toRealFun =
@@ -202,8 +209,8 @@ theorem TransportMatrix.gromovWassersteinDistortion_ne_top (A : TransportMatrix 
   intro h
   exact hpow (by rw [h, ENNReal.top_rpow_of_pos (ENNReal.toReal_pos hp0 hp)])
 
-/-- A real plan minimizes the finite objective at exponent `p.toReal`, for `0 < p < ∞`, exactly
-when the distortion of the associated coupling is the Gromov–Wasserstein distance. So the
+/-- A real plan minimizes the finite objective at exponent {lean}`p.toReal`, for $`0 < p < \infty`,
+exactly when the distortion of the associated coupling is the Gromov–Wasserstein distance. So the
 minimizers of the finite objective are the optimal couplings of the measure-theoretic problem. -/
 theorem isMinOn_gromovWassersteinObjective_iff {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hf : f ∈ RealPlans μ ν) :

@@ -9,24 +9,28 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.Support
 
 import TauCeti.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support approximation under weak convergence of probability measures
 
-Weakly convergent pushforwards approximate every point of the support of their weak limit by
-images of sets that eventually carry the moving probability measures. Such sets are nonempty and
-meet every positive-measure set eventually. The resulting `Metric.infDist` limit is therefore an
-actual approximation, rather than the convention `Metric.infDist x ∅ = 0`. The moving source
-supports provide such sets when they carry their measures, as they do on hereditarily Lindelöf
-spaces, including compact metric spaces.
+Weakly convergent pushforwards approximate every point of the support of their weak limit by images
+of sets that eventually carry the moving probability measures. Such sets are nonempty and meet every
+positive-measure set eventually. The resulting {name}`Metric.infDist` limit is therefore an actual
+approximation, rather than the convention
+{lean}`∀ {α : Type} [PseudoMetricSpace α] (x : α), Metric.infDist x (∅ : Set α) = 0`. The moving
+source supports provide such sets when they carry their measures, as they do on hereditarily
+Lindelöf spaces, including compact metric spaces.
 
 ## Main results
 
-* `MeasureTheory.ProbabilityMeasure.tendsto_infDist_image_of_tendsto`: a point of the weak limit's
-  support is approximated by images of sets that eventually carry the moving measures, with no
-  topology required on the source spaces.
-* `MeasureTheory.ProbabilityMeasure.tendsto_infDist_image_support_of_tendsto`: the approximation
-  by images of the moving source supports when those supports carry the measures.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_infDist_image_of_tendsto`: a point of the weak
+  limit's support is approximated by images of sets that eventually carry the moving measures, with
+  no topology required on the source spaces.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_infDist_image_support_of_tendsto`: the
+  approximation by images of the moving source supports when those supports carry the measures.
 -/
 
 public section
@@ -35,11 +39,11 @@ open Filter MeasureTheory Set Topology Metric
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- If sets `K i` eventually carry probability measures `μs` whose pushforwards along `f`
-converge weakly to `P`, then every point `w` of the support of `P` is approximated by points of
-`f i '' K i`. The carrying sets are nonempty, since they carry probability measures, so
-`Metric.infDist` measures an actual approximation rather than the empty-set convention
-`Metric.infDist x ∅ = 0`. -/
+/-- If sets $`K_i` eventually carry probability measures {lean}`μs` whose pushforwards along
+{lean}`f` converge weakly to {lean}`P`, then every point {lean}`w` of the support of {lean}`P` is
+approximated by points of $`f_i(K_i)`. The carrying sets are nonempty, since they carry probability
+measures, so {name}`Metric.infDist` measures an actual approximation rather than the empty-set
+convention {lean}`∀ {α : Type} [PseudoMetricSpace α] (x : α), Metric.infDist x (∅ : Set α) = 0`. -/
 theorem tendsto_infDist_image_of_tendsto {ι : Type*} {Ω : ι → Type*} {Θ : Type*}
     [∀ i, MeasurableSpace (Ω i)] [PseudoMetricSpace Θ] [MeasurableSpace Θ]
     [OpensMeasurableSpace Θ] {l : Filter ι} {μs : ∀ i, ProbabilityMeasure (Ω i)}

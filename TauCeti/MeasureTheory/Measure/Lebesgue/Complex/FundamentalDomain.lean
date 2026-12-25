@@ -17,7 +17,8 @@ set_option doc.verso true
 # The unit cube of $`\mathbb{C}^{\iota}`
 
 The real basis of $`\mathbb{C}^{\iota}` formed by the vectors $`e_i` and $`i e_i` is
-{lean}`Pi.basis fun _ ↦ Complex.basisOneI`. Its fundamental domain is the unit cube
+{name}`Pi.basis` applied to the constant family {name}`Complex.basisOneI`. Its fundamental domain
+is the unit cube
 $`\{z \mid 0 \le \operatorname{Re} z_i < 1,\ 0 \le \operatorname{Im} z_i < 1\}`, of Lebesgue measure
 one ({forward}`Complex.volume_fundamentalDomain_pi_basisOneI`). This is the normalization through
 which the covolume of a lattice in $`\mathbb{C}^{\iota}` can be computed from the determinant of a

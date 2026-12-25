@@ -10,13 +10,16 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 
 import TauCeti.MeasureTheory.Measure.Restrict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclical monotonicity for transport costs
 
-This file defines finite `c`-cyclical monotonicity for a transport cost with values in an
+This file defines finite $`c`-cyclical monotonicity for a transport cost with values in an
 additive commutative monoid equipped with a comparison relation, which covers both the
-extended-nonnegative costs of the primal interface and the real costs of the `c`-transform
+extended-nonnegative costs of the primal interface and the real costs of the $`c`-transform
 interface. The definition is purely cost-theoretic: it does not require a measure, topology, or
 duality theory. A certified plan is almost-everywhere concentrated on a cyclically monotone set,
 and that set can be taken measurable as soon as the cost and both potentials are measurable.
@@ -32,24 +35,25 @@ require additional hypotheses.
 
 ## Main statements
 
-* `TauCeti.IsCyclicallyMonotone` — finite `c`-cyclical monotonicity of a set of pairs;
-* `TauCeti.isCyclicallyMonotone_add_add_iff` — adding a split cost `a x + b y` does not change
-  the cyclically monotone sets;
-* `TauCeti.IsCyclicallyMonotone.closure` — for a continuous cost, the closure of a cyclically
-  monotone set is cyclically monotone;
-* `TauCeti.isCyclicallyMonotone_ofReal_iff` — for a nonnegative real cost, the property is the
-  same for the cost and for its image in `ℝ≥0∞`;
-* `TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support` — the support of an optimal coupling
-  of finite cost for a continuous cost `c : X × Y → ℝ≥0∞` is `c`-cyclically monotone.
+* {forward}`TauCeti.IsCyclicallyMonotone` — finite $`c`-cyclical monotonicity of a set of pairs;
+* {forward}`TauCeti.isCyclicallyMonotone_add_add_iff` — adding a split cost $`a(x) + b(y)` does not
+  change the cyclically monotone sets;
+* {forward}`TauCeti.IsCyclicallyMonotone.closure` — for a continuous cost, the closure of a
+  cyclically monotone set is cyclically monotone;
+* {forward}`TauCeti.isCyclicallyMonotone_ofReal_iff` — for a nonnegative real cost, the property is
+  the same for the cost and for its image in $`\mathbb{R}\ge0\infty`;
+* {forward}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support` — the support of an optimal
+  coupling of finite cost for a continuous cost $`c : X \times Y \to \mathbb{R}\ge0\infty` is
+  $`c`-cyclically monotone.
 
 ## References
 
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177 (1996),
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177 (1996),
   113--161, Theorem 2.3.
-* L. Ambrosio and N. Gigli, *A user's guide to optimal transport*, in *Modelling and Optimisation
+* L. Ambrosio and N. Gigli, _A user's guide to optimal transport_, in *Modelling and Optimisation
   of Flows on Networks*, Lecture Notes in Math. 2062, Springer 2013, Theorem 1.13; the
   perturbation by a product of normalized restrictions follows its proof.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 5
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 5
   (cyclical monotonicity, and Theorem 5.10).
 -/
 public section
@@ -68,20 +72,20 @@ section
 
 variable [LE M] {c : X × Y → M}
 
-/-- A set of pairs is `c`-*cyclically monotone* when no finite family of its points can be
-improved by permuting the targets: for every finite family `(x i, y i)` in the set and every
-permutation `σ`, the diagonal total cost `∑ i, c (x i, y i)` is at most the rearranged total
-cost `∑ i, c (x i, y (σ i))`.
+/-- A set of pairs is {lean}`c`-_cyclically monotone_ when no finite family of its points can be
+improved by permuting the targets: for every finite family $`(x(i), y(i))` in the set and every
+permutation $`\sigma`, the diagonal total cost $`\sum_i c(x(i), y(i))` is at most the rearranged
+total cost $`\sum_i c(x(i), y(\sigma(i)))`.
 
 This is Villani's finite-family form of the condition. A certified plan is almost-everywhere
-concentrated on a `c`-cyclically monotone set — measurably so when the cost and both potentials
-are measurable; the converse and any statement about topological support need additional
+concentrated on a {lean}`c`-cyclically monotone set — measurably so when the cost and both
+potentials are measurable; the converse and any statement about topological support need additional
 hypotheses. Infinite costs allow forbidden rearrangements. -/
 def IsCyclicallyMonotone (c : X × Y → M) (S : Set (X × Y)) : Prop :=
   ∀ (n : ℕ) (x : Fin n → X) (y : Fin n → Y), (∀ i, (x i, y i) ∈ S) →
     ∀ σ : Equiv.Perm (Fin n), ∑ i, c (x i, y i) ≤ ∑ i, c (x i, y (σ i))
 
-/-- The defining finite-family inequality for `c`-cyclical monotonicity. -/
+/-- The defining finite-family inequality for {lean}`c`-cyclical monotonicity. -/
 theorem isCyclicallyMonotone_iff {S : Set (X × Y)} :
     IsCyclicallyMonotone c S ↔
       ∀ (n : ℕ) (x : Fin n → X) (y : Fin n → Y), (∀ i, (x i, y i) ∈ S) →
@@ -102,8 +106,8 @@ theorem mono {S S' : Set (X × Y)} (h : IsCyclicallyMonotone c S') (hSS' : S ⊆
   isCyclicallyMonotone_iff.2 fun n x y hmem σ ↦
     h.sum_le n x y (fun i ↦ hSS' (hmem i)) σ
 
-/-- **The two-point form of cyclical monotonicity.** Swapping the targets of two points of a
-`c`-cyclically monotone set does not lower the total cost. -/
+/-- *The two-point form of cyclical monotonicity.* Swapping the targets of two points of a
+{lean}`c`-cyclically monotone set does not lower the total cost. -/
 theorem add_le_add_swap {S : Set (X × Y)} (h : IsCyclicallyMonotone c S)
     {x₁ x₂ : X} {y₁ y₂ : Y} (h₁ : (x₁, y₁) ∈ S) (h₂ : (x₂, y₂) ∈ S) :
     c (x₁, y₁) + c (x₂, y₂) ≤ c (x₁, y₂) + c (x₂, y₁) := by
@@ -132,7 +136,7 @@ section Split
 
 variable [LE M] [AddRightMono M] [AddRightReflectLE M]
 
-/-- **Cyclical monotonicity is insensitive to split costs.** Adding a function of the source
+/-- *Cyclical monotonicity is insensitive to split costs.* Adding a function of the source
 alone and a function of the target alone to the cost does not change which sets are cyclically
 monotone: both extra terms contribute the same total to the diagonal and to any rearrangement of
 the targets. -/
@@ -152,8 +156,9 @@ section Closure
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace M] [ContinuousAdd M]
   [Preorder M] [OrderClosedTopology M] {c : X × Y → M}
 
-/-- For a continuous cost, the closure of a `c`-cyclically monotone set is `c`-cyclically
-monotone: each defining inequality is a closed condition on the finite family of points. -/
+/-- For a continuous cost, the closure of a {lean}`c`-cyclically monotone set is
+{lean}`c`-cyclically monotone: each defining inequality is a closed condition on the finite family
+of points. -/
 theorem IsCyclicallyMonotone.closure (hc : Continuous c) {S : Set (X × Y)}
     (h : IsCyclicallyMonotone c S) : IsCyclicallyMonotone c (_root_.closure S) := by
   intro n x y hmem σ
@@ -173,9 +178,9 @@ theorem IsCyclicallyMonotone.closure (hc : Continuous c) {S : Set (X × Y)}
 end Closure
 
 /-- For a nonnegative real cost, cyclical monotonicity is the same condition for the cost and for
-its image in `ℝ≥0∞`, since `ENNReal.ofReal` is additive and order-reflecting on nonnegative
-reals. This moves the property between the extended-nonnegative primal interface and the real
-`c`-transform interface. -/
+its image in $`\mathbb{R}\ge0\infty`, since {name}`ENNReal.ofReal` is additive and order-reflecting
+on nonnegative reals. This moves the property between the extended-nonnegative primal interface and
+the real {lean}`c`-transform interface. -/
 theorem isCyclicallyMonotone_ofReal_iff {c : X × Y → ℝ} (hc : ∀ z, 0 ≤ c z) {S : Set (X × Y)} :
     IsCyclicallyMonotone (fun z ↦ ENNReal.ofReal (c z)) S ↔ IsCyclicallyMonotone c S := by
   simp only [isCyclicallyMonotone_iff]
@@ -195,9 +200,11 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [MeasurableSpace X] [Measurab
   {ν : Measure Y}
 
 omit [TopologicalSpace X] [TopologicalSpace Y] [OpensMeasurableSpace (X × Y)] in
-/-- Removing the mass `t • ∑ ρ i` from `π` and adding back `t • ∑ τ i`, where `τ i` is the law of
-the `σ`-permuted pair `((w i).1, (w (σ i)).2)` of a sample `w` from `∏ ρ i`, strictly lowers the
-cost when the permuted cost of the sample is almost surely smaller. -/
+/-- Removing the mass {lean}`t • ∑ i, ρ i` from {lean}`π` and adding back $`t \cdot \sum_i \tau(i)`,
+where $`\tau i` is the law of the {lean}`σ`-permuted pair
+{lean}`fun (w : Fin n → X × Y) (i : Fin n) => ((w i).1, (w (σ i)).2)` of a sample $`w` from
+$`\prod_i \rho(i)`, strictly lowers the cost when the permuted cost of the sample is almost surely
+smaller. -/
 private theorem lintegral_sub_add_sum_map_lt [IsFiniteMeasure π] (hcm : Measurable c) {n : ℕ}
     (ρ : Fin n → Measure (X × Y)) [∀ i, IsProbabilityMeasure (ρ i)] (σ : Equiv.Perm (Fin n))
     (hGF : ∀ᵐ w ∂Measure.pi ρ,
@@ -244,10 +251,11 @@ private theorem lintegral_sub_add_sum_map_lt [IsFiniteMeasure π] (hcm : Measura
   refine ENNReal.add_lt_add_left ?_ (ENNReal.mul_lt_mul_right ht0 httop hFG)
   exact ne_top_of_le_ne_top hfin (lintegral_mono' Measure.sub_le le_rfl)
 
-/-- The perturbation behind `TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`. If `n`
-points of the support of a finite coupling of finite cost can be improved by permuting their
-targets, for a continuous cost, then moving a little mass from small neighbourhoods of the points
-to the corresponding permuted pairs gives a coupling of the same marginals with smaller cost. -/
+/-- The perturbation behind {forward}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`. If
+{lean}`n` points of the support of a finite coupling of finite cost can be improved by permuting
+their targets, for a continuous cost, then moving a little mass from small neighbourhoods of the
+points to the corresponding permuted pairs gives a coupling of the same marginals with smaller cost.
+-/
 private theorem exists_isCoupling_lintegral_lt [IsFiniteMeasure π] (hc : Continuous c)
     (hπ : IsCoupling π μ ν) (hfin : ∫⁻ z, c z ∂π ≠ ∞) {n : ℕ} {x : Fin n → X} {y : Fin n → Y}
     (hmem : ∀ i, (x i, y i) ∈ π.support) (σ : Equiv.Perm (Fin n))
@@ -306,16 +314,16 @@ private theorem exists_isCoupling_lintegral_lt [IsFiniteMeasure π] (hc : Contin
     exact hτ.smul t
   exact lintegral_sub_add_sum_map_lt hcm ρ σ hGF ht0 httop hκ hfin
 
-/-- **The support of an optimal plan is cyclically monotone** (Gangbo--McCann). For a continuous
-cost `c : X × Y → ℝ≥0∞` and finite measures, the topological support of an optimal coupling of
-finite total cost is `c`-cyclically monotone.
+/-- *The support of an optimal plan is cyclically monotone* (Gangbo--McCann). For a continuous cost
+$`c : X \times Y \to \mathbb{R}\ge0\infty` and finite measures, the topological support of an
+optimal coupling of finite total cost is {lean}`c`-cyclically monotone.
 
 Finiteness of the optimal cost cannot be dropped: when it is infinite every coupling is optimal.
 Continuity is used to spread a violation of cyclical monotonicity at finitely many points of the
-support to sets of positive measure; for discontinuous costs the relevant statement is
-concentration on some cyclically monotone set rather than a statement about the support. When the
-support has full measure (`MeasureTheory.Measure.measure_compl_support`, for instance when `X × Y`
-is second countable), the plan is concentrated on this closed set. -/
+support to sets of positive measure; for discontinuous costs the relevant statement is concentration
+on some cyclically monotone set rather than a statement about the support. When the support has full
+measure ({name}`MeasureTheory.Measure.measure_compl_support`, for instance when $`X \times Y` is
+second countable), the plan is concentrated on this closed set. -/
 theorem IsOptimalCoupling.isCyclicallyMonotone_support [IsFiniteMeasure μ]
     (h : IsOptimalCoupling c π μ ν) (hc : Continuous c) (hfin : transportCost c μ ν ≠ ∞) :
     IsCyclicallyMonotone c π.support := by

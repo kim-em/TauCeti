@@ -8,24 +8,28 @@ module
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 public import Mathlib.Probability.HasLaw
 public import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal is null when a factor gives no mass to points
 
-If the second factor `ν` of a product measure `μ.prod ν` gives no mass to points, then almost
-every pair has distinct coordinates (`MeasureTheory.Measure.ae_fst_ne_snd_prod`). This is the
-diagonal case of `MeasureTheory.Measure.prod_graph_eq_zero`; no sigma-finiteness is needed. The
-same holds for products of probability measures
-(`MeasureTheory.ProbabilityMeasure.ae_fst_ne_snd_prod`). Consequently, random variables `U` and
-`V` placed on the independent coordinates of `P.prod Q` agree only on a null set when the law of
-`V` gives no mass to points (`ProbabilityTheory.HasLaw.prod_setOf_eq_eq_zero`).
+If the second factor $`\nu` of a product measure {name}`MeasureTheory.Measure.prod` μ ν gives no
+mass to points, then almost every pair has distinct coordinates
+({forward}`MeasureTheory.Measure.ae_fst_ne_snd_prod`). This is the diagonal case of
+{name}`MeasureTheory.Measure.prod_graph_eq_zero`; no sigma-finiteness is needed. The same holds for
+products of probability measures ({forward}`MeasureTheory.ProbabilityMeasure.ae_fst_ne_snd_prod`).
+Consequently, random variables $`U` and $`V` placed on the independent coordinates of
+{name}`MeasureTheory.Measure.prod` P Q agree only on a null set when the law of $`V` gives no mass
+to points ({forward}`ProbabilityTheory.HasLaw.prod_setOf_eq_eq_zero`).
 -/
 
 public section
 
 namespace MeasureTheory.Measure
 
-/-- **The diagonal is null.** Under a product measure whose second factor gives no mass to
+/-- *The diagonal is null.* Under a product measure whose second factor gives no mass to
 points, almost every pair has distinct coordinates. No sigma-finiteness assumption is needed. -/
 theorem ae_fst_ne_snd_prod {α : Type*} [MeasurableSpace α] [MeasurableEq α] (μ ν : Measure α)
     [NullSingletonClass ν] : ∀ᵐ z ∂μ.prod ν, z.1 ≠ z.2 :=
@@ -36,7 +40,7 @@ end MeasureTheory.Measure
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- **The diagonal is null** for a product of probability measures whose second factor gives no
+/-- *The diagonal is null* for a product of probability measures whose second factor gives no
 mass to points. -/
 theorem ae_fst_ne_snd_prod {α : Type*} [MeasurableSpace α] [MeasurableEq α]
     (μ ν : ProbabilityMeasure α) [NullSingletonClass (ν : Measure α)] :
@@ -50,11 +54,12 @@ namespace ProbabilityTheory.HasLaw
 
 open MeasureTheory
 
-/-- **Independent random variables almost surely differ when one law gives no mass to points.**
-If `U` is almost everywhere measurable under `P` and the law `ν` of `V` under `Q` gives no mass to
-points, then `U ∘ Prod.fst` and `V ∘ Prod.snd` agree only on a `P.prod Q`-null set. In particular
-two independent copies of such a `U` on `P.prod P` agree only on a null set. No s-finiteness is
-needed: if `Q` is not s-finite, then `P.prod Q = 0`. -/
+/-- *Independent random variables almost surely differ when one law gives no mass to points.* If
+{lean}`U` is almost everywhere measurable under {lean}`P` and the law {lean}`ν` of {lean}`V` under
+{lean}`Q` gives no mass to points, then {lean}`U ∘ Prod.fst` and {lean}`V ∘ Prod.snd` agree only on
+a {lean}`P.prod Q`-null set. In particular two independent copies of such a {lean}`U` on
+{lean}`P.prod P` agree only on a null set. No s-finiteness is needed: if {lean}`Q` is not s-finite,
+then {lean}`P.prod Q = 0`. -/
 theorem prod_setOf_eq_eq_zero {Ω Ω' α : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     [MeasurableSpace α] [MeasurableEq α] {P : Measure Ω} {Q : Measure Ω'} {U : Ω → α}
     {V : Ω' → α} {ν : Measure α} [NullSingletonClass ν] (hU : AEMeasurable U P)

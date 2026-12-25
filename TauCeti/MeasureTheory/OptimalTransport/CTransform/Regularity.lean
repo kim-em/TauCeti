@@ -15,61 +15,74 @@ import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 import TauCeti.Analysis.Calculus.Rademacher
 import TauCeti.MeasureTheory.Covering.Besicovitch
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity of the infimal `c`-transform for displacement costs
+# Regularity of the infimal $`c`-transform for displacement costs
 
-For a displacement cost `c (x, y) = h (x - y)` on a finite-dimensional real inner product space `E`,
-extracting transport maps from `c`-concave potentials requires avoiding `⊥` locally and
-almost-everywhere differentiability of `φ = cTransformSymm c ψ`. Unlike the quadratic cost
-`h z = ‖z‖ ^ 2 / 2` (where `x ↦ ‖x‖ ^ 2 / 2 - φ x` is convex), general displacement costs need two
-geometric regularity steps:
+For a displacement cost $`c(x, y) = h(x - y)` on a finite-dimensional real inner product space $`E`,
+extracting transport maps from $`c`-concave potentials requires avoiding {lean}`(⊥ : EReal)` locally
+and almost-everywhere differentiability of {forward_lean (ns := TauCeti)}`φ = cTransformSymm c ψ`.
+Unlike the quadratic cost $`h z = \|z\|^2 / 2` (where $`x \mapsto \|x\|^2 / 2 - \varphi x` is
+convex), general displacement costs need two geometric regularity steps:
 
-1. **Full-measure interior of `{x | φ x ≠ ⊥}`** (Gangbo–McCann, Proposition 3.3). Even for
-   smooth strictly convex superlinear `h` on `ℝ²`, a `c`-concave potential `φ` can take `-∞` on a
-   dense set while remaining finite on a set of positive Lebesgue measure unless the level sets of
-   `h` satisfy the cone condition (H2) at infinity: for some height `r > 0`, aperture `θ ∈ (0, π)`,
-   and radius `R`, every distant vertex `p` (`R < ‖p‖`) admits `z ≠ 0` such that `h ≤ h p` on the
-   truncated cone `{x | ‖x - p‖ ‖z‖ cos (θ / 2) ≤ ⟪z, x - p⟫ ≤ r ‖z‖}`. Under continuity of `h` and
-   (H2), a finite ball cover of the unit sphere (`IsCompact.finite_cover_balls`) forces any point
-   where `φ = ⊥` to propagate `φ = ⊥` to a ball of comparable radius nearby, so
-   `{x | φ x ≠ ⊥} \ interior {x | φ x ≠ ⊥}` (where `{x | φ x ≠ ⊥}` is the finiteness domain whenever
-   `ψ ≢ ⊥`) has zero Haar measure by Besicovitch/Lebesgue density
-   (`NullMeasurableSet.ae_eq_setOf_tendsto_measure_inter_div`,
-   `TauCeti.addHaar_sdiff_interior_setOf_cTransformSymm_ne_bot_eq_zero`), and `φ` is locally bounded
-   below on `interior {x | φ x ≠ ⊥}`
-   (`TauCeti.exists_eventually_le_cTransformSymm_of_mem_interior`).
-2. **Local Lipschitzness and Rademacher differentiability** (Gangbo–McCann, Proposition C.2 and
-   Theorem 3.7). Under convexity of `h` and superlinear growth `h z / ‖z‖ → ∞`, local lower bounds
-   and upper semicontinuity of `φ` confine nearly optimal target points `y` for `x₁` near `x₀` to a
-   bounded ball, where `h` is Lipschitz (`ConvexOn.locallyLipschitz`,
-   `LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`); hence
-   `x ↦ (φ x).toReal` is locally Lipschitz wherever `φ` is locally bounded below
-   (`TauCeti.locallyLipschitzOn_toReal_cTransformSymm_of_eventually_le`). Combined with step 1 under
-   the cone condition (H2), `φ` avoids `⊥` locally and `x ↦ (φ x).toReal` is differentiable
-   Haar-almost everywhere on `{x | φ x ≠ ⊥}` by Rademacher's theorem
-   (`LocallyLipschitzOn.ae_differentiableAt_of_mem`,
-   `TauCeti.ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm`).
+1. *Full-measure interior of $`\{x \mid \varphi(x) \ne \bot\}`* (Gangbo–McCann, Proposition 3.3).
+   Even for smooth strictly convex superlinear $`h` on $`\mathbb{R}^2`, a $`c`-concave potential
+   $`\varphi` can take $`-\infty` on a dense set while remaining finite on a set of positive
+   Lebesgue measure unless the level sets of $`h` satisfy the cone condition (H2) at infinity: for
+   some height $`r > 0`, aperture $`\theta \in (0, \pi)`, and radius $`R`, every distant vertex $`p`
+   ($`R < \|p\|`) admits $`z \ne 0` such that $`h \le h p` on the truncated cone
+   $`\{x \mid \|x - p\| \|z\| \cos(\theta / 2) \le \langle z, x - p\rangle \le r \|z\|\}`. Under
+   continuity of $`h` and (H2), a finite ball cover of the unit sphere
+   ({name}`IsCompact.finite_cover_balls`) forces any point where $`\varphi = \bot` to propagate
+   $`\varphi = \bot` to a ball of comparable radius nearby, so
+   $`\{x \mid \varphi(x) \ne \bot\} \setminus \operatorname{interior}\{x \mid \varphi(x) \ne \bot\}`
+   (where $`\{x \mid \varphi(x) \ne \bot\}` is the finiteness domain whenever
+   $`\psi \not\equiv \bot`) has zero Haar measure by Besicovitch/Lebesgue density
+   ({name (full := MeasureTheory.NullMeasurableSet.ae_eq_setOf_tendsto_measure_inter_div)}`NullMeasurableSet.ae_eq_setOf_tendsto_measure_inter_div`,
+   {forward}`TauCeti.addHaar_sdiff_interior_setOf_cTransformSymm_ne_bot_eq_zero`), and $`\varphi` is
+   locally bounded below on $`\operatorname{interior}\{x \mid \varphi(x) \ne \bot\}`
+   ({forward}`TauCeti.exists_eventually_le_cTransformSymm_of_mem_interior`).
+2. *Local Lipschitzness and Rademacher differentiability* (Gangbo–McCann, Proposition C.2 and
+   Theorem 3.7). Under convexity of $`h` and superlinear growth $`h z / \|z\| \to \infty`, local
+   lower bounds and upper semicontinuity of $`\varphi` confine nearly optimal target points $`y` for
+   $`x_1` near $`x_0` to a bounded ball, where $`h` is Lipschitz ({name}`ConvexOn.locallyLipschitz`,
+   {name}`LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`); hence
+   $`x \mapsto \operatorname{toReal}(\varphi(x))` is locally Lipschitz wherever $`\varphi` is
+   locally bounded below
+   ({forward}`TauCeti.locallyLipschitzOn_toReal_cTransformSymm_of_eventually_le`). Combined with
+   step 1 under the cone condition (H2), $`\varphi` avoids {lean}`(⊥ : EReal)` locally and
+   $`x \mapsto \operatorname{toReal}(\varphi(x))` is differentiable Haar-almost everywhere on
+   $`\{x \mid \varphi(x) \ne \bot\}` by Rademacher's theorem
+   ({name}`LocallyLipschitzOn.ae_differentiableAt_of_mem`,
+   {forward}`TauCeti.ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm`).
 
 ## Main statements
 
-* `TauCeti.exists_eventually_le_cTransformSymm_of_mem_interior` — under continuity of `h` and the
-  cone condition, `cTransformSymm` is locally bounded below on `interior {x | φ x ≠ ⊥}`;
-* `TauCeti.addHaar_sdiff_interior_setOf_cTransformSymm_ne_bot_eq_zero` — under continuity of `h` and
-  the cone condition, `{x | φ x ≠ ⊥} \ interior {x | φ x ≠ ⊥}` is Haar-null;
-* `TauCeti.locallyLipschitzOn_toReal_cTransformSymm_of_eventually_le` and
-  `TauCeti.locallyLipschitzOn_interior_toReal_cTransformSymm` — local Lipschitzness of the real
-  representative of `cTransformSymm` for convex superlinear `h` where locally bounded below, and on
-  `interior {x | φ x ≠ ⊥}` under the cone condition (H2);
-* `TauCeti.ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm` — for convex superlinear
-  `h` satisfying the cone condition (H2), avoiding `⊥` locally and differentiability of the real
-  representative Haar-almost everywhere on `{x | φ x ≠ ⊥}` (the finiteness domain when `ψ ≢ ⊥`).
+* {forward}`TauCeti.exists_eventually_le_cTransformSymm_of_mem_interior` — under continuity of $`h`
+  and the cone condition, {forward_lean (ns := TauCeti)}`cTransformSymm` is locally bounded below on
+  $`\operatorname{interior}\{x \mid \varphi(x) \ne \bot\}`;
+* {forward}`TauCeti.addHaar_sdiff_interior_setOf_cTransformSymm_ne_bot_eq_zero` — under continuity
+  of $`h` and the cone condition,
+  $`\{x \mid \varphi(x) \ne \bot\} \setminus \operatorname{interior}\{x \mid \varphi(x) \ne \bot\}`
+  is Haar-null;
+* {forward}`TauCeti.locallyLipschitzOn_toReal_cTransformSymm_of_eventually_le` and
+  {forward}`TauCeti.locallyLipschitzOn_interior_toReal_cTransformSymm` — local Lipschitzness of the
+  real representative of {forward_lean (ns := TauCeti)}`cTransformSymm` for convex superlinear $`h`
+  where locally bounded below, and on $`\operatorname{interior}\{x \mid \varphi(x) \ne \bot\}` under
+  the cone condition (H2);
+* {forward}`TauCeti.ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm` — for convex
+  superlinear $`h` satisfying the cone condition (H2), avoiding {lean}`(⊥ : EReal)` locally and
+  differentiability of the real representative Haar-almost everywhere on
+  $`\{x \mid \varphi(x) \ne \bot\}` (the finiteness domain when $`\psi \not\equiv \bot`).
 
 ## References
 
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177 (1996),
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177 (1996),
   113--161, Proposition 3.3, Theorem 3.7, and Proposition C.2.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 10.28.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 10.28.
 -/
 
 public section
@@ -81,7 +94,7 @@ open scoped ENNReal NNReal RealInnerProductSpace Topology
 
 namespace TauCeti
 
-/-! ### Cone condition and regularity of `{x | cTransformSymm c ψ x ≠ ⊥}` -/
+/-! ### Cone condition and regularity of {forward_lean}`{x | cTransformSymm c ψ x ≠ ⊥}` -/
 
 section ConeRegularity
 
@@ -91,9 +104,10 @@ private theorem cos_half_bounds {θ : ℝ} (hθ₀ : 0 < θ) (hθπ : θ < Real.
   simpa only [Real.cos_zero] using Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl
     (by linarith : θ / 2 ≤ Real.pi) (by positivity : 0 < θ / 2)
 
-/-- For `θ ∈ (0, π)` and `κ = (1 - cos (θ / 2)) / 8`, any point of
-`closedBall (x₀ + (δ / 2) • u) (κ * δ)` with `u` on the unit sphere within `κ` of `‖z‖⁻¹ • z` and
-`0 < δ ≤ r` lies in the truncated cone of height `r` and aperture `θ` in direction `z`. -/
+/-- For $`\theta \in (0, \pi)` and $`\kappa = (1 - \cos (\theta / 2)) / 8`, any point of
+$`\operatorname{closedBall}(x_0 + (\delta / 2) \cdot u, \kappa \cdot \delta)` with {lean}`u` on the
+unit sphere within $`\kappa` of {lean}`‖z‖⁻¹ • z` and $`0 < \delta \le r` lies in the truncated cone
+of height {lean}`r` and aperture {lean}`θ` in direction {lean}`z`. -/
 private theorem mem_truncatedCone_of_mem_closedBall {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {z u x₀ x p : E} {r θ δ : ℝ} (hz : z ≠ 0)
     (hθ₀ : 0 < θ) (hθπ : θ < Real.pi) (hu : u ∈ sphere (0 : E) 1)
@@ -150,8 +164,9 @@ private theorem mem_truncatedCone_of_mem_closedBall {E : Type*} [NormedAddCommGr
       _ ≤ ‖z‖ * r := mul_le_mul_of_nonneg_left (hnorm_le_δ.trans hδr) hz_pos.le
       _ = r * ‖z‖ := by ring
 
-/-- On compact balls around `x₀`, continuity of `h` bounds `(h (x - y) : EReal) - ψ y` from below
-whenever `cTransformSymm` avoids `⊥` at a reference point `x_ref` within distance `1` of `x₀`. -/
+/-- On compact balls around {lean}`x₀`, continuity of {lean}`h` bounds $`h(x - y) - \psi(y)`
+(computed in {name}`EReal`) from below whenever {name}`cTransformSymm` avoids {lean}`(⊥ : EReal)` at
+a reference point {lean}`x_ref` within distance $`1` of {lean}`x₀`. -/
 private theorem le_sub_of_norm_sub_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {h : E → ℝ} (hc : Continuous h) {ψ : E → EReal} {x₀ x_ref : E}
     {R : ℝ} (hR : 0 ≤ R) (href_dist : ‖x_ref - x₀‖ ≤ 1)
@@ -193,10 +208,12 @@ private theorem le_sub_of_norm_sub_le {E : Type*} [NormedAddCommGroup E] [Normed
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {h : E → ℝ}
 
-/-- Cone-net propagation lemma: under the cone condition with height `r` and aperture `θ ∈ (0, π)`,
-there exist `R ≥ 0` and a finite subset `F` of the unit sphere such that for every distant `p`
-(`R < ‖p‖`), every center `x₀`, and every `δ ∈ (0, r]`, some `u ∈ F` satisfies
-`h (x - x₀ + p) ≤ h p` throughout `closedBall (x₀ + (δ / 2) • u) ((1 - cos (θ / 2)) / 8 * δ)`. -/
+/-- Cone-net propagation lemma: under the cone condition with height {lean}`r` and aperture
+$`\theta \in (0, \pi)`, there exist $`R \ge 0` and a finite subset $`F` of the unit sphere such that
+for every distant $`p` ($`R < \|p\|`), every center $`x_0`, and every $`\delta \in (0, r]`, some
+$`u \in F` satisfies $`h (x - x_0 + p) \le h p` throughout
+$`\operatorname{closedBall}(x_0 + (\delta / 2) \cdot u, (1 - \cos(\theta / 2)) / 8 \cdot \delta)`.
+-/
 private theorem exists_net_forall_closedBall_le [Nontrivial E] {r θ R₀ : ℝ}
     (hθ₀ : 0 < θ) (hθπ : θ < Real.pi)
     (hR₀ : ∀ p, R₀ < ‖p‖ → ∃ z, z ≠ 0 ∧ ∀ x,
@@ -221,10 +238,12 @@ private theorem exists_net_forall_closedBall_le [Nontrivial E] {r θ R₀ : ℝ}
     (mem_ball_iff_norm.1 hzu) hδ₀ hδr hx
   exact hcone_z (x - x₀ + p) hc₁ hc₂
 
-/-- Given witnesses `g u` in `closedBall (x₀ + (δ / 2) • u) ((1 - cos (θ / 2)) / 8 * δ)` where
-`cTransformSymm` avoids `⊥`, continuity of `h` and the cone condition yield a uniform real lower
-bound on `cTransformSymm` at every `x ∈ closedBall x₀ ((1 - cos (θ / 2)) / 8 * δ)` whose shifted
-balls still contain `g u`. -/
+/-- Given witnesses $`g(u)` in
+$`\operatorname{closedBall}(x_0 + (\delta / 2) \cdot u, (1 - \cos(\theta / 2)) / 8 \cdot \delta)`
+where {name}`cTransformSymm` avoids {lean}`(⊥ : EReal)`, continuity of {lean}`h` and the cone
+condition yield a uniform real lower bound on {name}`cTransformSymm` at every
+$`x \in \operatorname{closedBall}(x_0, (1 - \cos(\theta / 2)) / 8 \cdot \delta)` whose shifted balls
+still contain $`g(u)`. -/
 private theorem exists_le_cTransformSymm_of_forall_sphere [Nontrivial E]
     (hc : Continuous h) {r θ R₀ : ℝ} (hθ₀ : 0 < θ) (hθπ : θ < Real.pi)
     (hR₀ : ∀ p, R₀ < ‖p‖ → ∃ z, z ≠ 0 ∧ ∀ x,
@@ -276,11 +295,13 @@ private theorem exists_le_cTransformSymm_of_forall_sphere [Nontrivial E]
     _ ≤ (h (g u - y) : EReal) - ψ y := cTransformSymm_le _ ψ (g u) y
     _ ≤ (h (x - y) : EReal) - ψ y := EReal.sub_le_sub (EReal.coe_le_coe_iff.2 hguy) le_rfl
 
-/-- **Local lower bound on `interior {x | cTransformSymm c ψ x ≠ ⊥}`**
-(Gangbo–McCann, Proposition 3.3). If `h` is continuous and satisfies the cone condition (H2), then
-`cTransformSymm` for the cost `h (x - y)` is locally bounded below by a real constant around every
-point of `interior {x | cTransformSymm c ψ x ≠ ⊥}` (the interior of the finiteness domain when
-`ψ ≢ ⊥`). -/
+/-- *Local lower bound on
+$`\operatorname{interior}\{x \mid \operatorname{cTransformSymm}(c, \psi, x) \ne \bot\}`*
+(Gangbo–McCann, Proposition 3.3). If {lean}`h` is continuous and satisfies the cone condition (H2),
+then {name}`cTransformSymm` for the cost $`h(x - y)` is locally bounded below by a real constant
+around every point of
+$`\operatorname{interior}\{x \mid \operatorname{cTransformSymm}(c, \psi, x) \ne \bot\}` (the
+interior of the finiteness domain when $`\psi \not\equiv \bot`). -/
 theorem exists_eventually_le_cTransformSymm_of_mem_interior (hc : Continuous h)
     (h_cone : ∃ r θ R : ℝ, 0 < r ∧ 0 < θ ∧ θ < Real.pi ∧ ∀ p, R < ‖p‖ →
       ∃ z, z ≠ 0 ∧ ∀ x, ‖x - p‖ * ‖z‖ * Real.cos (θ / 2) ≤ ⟪z, x - p⟫ →
@@ -315,9 +336,10 @@ theorem exists_eventually_le_cTransformSymm_of_mem_interior (hc : Continuous h)
     fun x hx ↦ hm x hx fun u _ ↦ mem_closedBall_iff_norm.2 ?_⟩
   simpa only [add_sub_add_right_eq_sub, norm_sub_rev] using mem_closedBall_iff_norm.1 hx
 
-/-- If `cTransformSymm` takes `⊥` at `x₁`, then under continuity of `h` and the cone condition, it
-takes `⊥` on an entire ball `closedBall (x₁ + (δ / 2) • u) ((1 - cos (θ / 2)) / 8 * δ)` for some
-unit vector `u`. -/
+/-- If {name}`cTransformSymm` takes {lean}`(⊥ : EReal)` at {lean}`x₁`, then under continuity of
+{lean}`h` and the cone condition, it takes {lean}`(⊥ : EReal)` on an entire ball
+$`\operatorname{closedBall}(x_1 + (\delta / 2) \cdot u, (1 - \cos(\theta / 2)) / 8 \cdot \delta)`
+for some unit vector $`u`. -/
 private theorem exists_closedBall_subset_setOf_cTransformSymm_eq_bot [Nontrivial E]
     (hc : Continuous h) {r θ R₀ : ℝ} (hθ₀ : 0 < θ) (hθπ : θ < Real.pi)
     (hR₀ : ∀ p, R₀ < ‖p‖ → ∃ z, z ≠ 0 ∧ ∀ x,
@@ -343,11 +365,12 @@ private theorem exists_closedBall_subset_setOf_cTransformSymm_eq_bot [Nontrivial
   have hle := hm x₁ (mem_closedBall_self (by positivity)) fun u hu ↦ (hg u hu).1
   exact EReal.coe_ne_bot m (eq_bot_iff.2 (hle.trans_eq hx₁))
 
-/-- **The set `{x | cTransformSymm c ψ x ≠ ⊥}` equals its interior up to Haar measure zero**
-(Gangbo–McCann, Proposition 3.3). Under continuity of `h` and the cone condition (H2), the
-non-interior points `{x | cTransformSymm c ψ x ≠ ⊥} \ interior {x | cTransformSymm c ψ x ≠ ⊥}`
-(the boundary points belonging to the finiteness domain when `ψ ≢ ⊥`) have zero additive Haar
-measure. -/
+/-- *The set {forward_lean}`{x | cTransformSymm c ψ x ≠ ⊥}` equals its interior up to Haar measure
+zero* (Gangbo–McCann, Proposition 3.3). Under continuity of {lean}`h` and the cone condition (H2),
+the non-interior points
+$`\{x \mid \operatorname{cTransformSymm}(c, \psi, x) \ne \bot\} \setminus \operatorname{interior}\{x \mid \operatorname{cTransformSymm}(c, \psi, x) \ne \bot\}`
+(the boundary points belonging to the finiteness domain when $`\psi \not\equiv \bot`) have zero
+additive Haar measure. -/
 theorem addHaar_sdiff_interior_setOf_cTransformSymm_ne_bot_eq_zero
     [MeasurableSpace E] [BorelSpace E] (ρ : Measure E) [ρ.IsAddHaarMeasure] (hc : Continuous h)
     (h_cone : ∃ r θ R : ℝ, 0 < r ∧ 0 < θ ∧ θ < Real.pi ∧ ∀ p, R < ‖p‖ →
@@ -412,8 +435,9 @@ end ConeRegularity
 
 section LocallyLipschitz
 
-/-- Convexity and superlinearity of `h` confine nearly optimal target points `y` for `x₁` near
-`x₀` to a bounded ball around `x₁`, provided `cTransformSymm` is bounded below on `ball x₀ η`. -/
+/-- Convexity and superlinearity of {lean}`h` confine nearly optimal target points $`y` for $`x_1`
+near {lean}`x₀` to a bounded ball around $`x_1`, provided {name}`cTransformSymm` is bounded below on
+{lean}`ball x₀ η`. -/
 private theorem exists_norm_sub_le_of_sub_lt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {h : E → ℝ} (hh : ConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)
@@ -470,8 +494,9 @@ private theorem exists_norm_sub_le_of_sub_lt {E : Type*} [NormedAddCommGroup E] 
   have hsum : h v / ‖v‖ = (h v - h 0) / ‖v‖ + h 0 / ‖v‖ := by ring
   linarith [le_max_right 0 (2 * (M + 1 - m) / η)]
 
-/-- On `ball x₀ (η / 2)`, uniform bounds `m ≤ φ < M` on `ball x₀ η` and a radius bound `R` on
-nearly optimal shifts transfer Lipschitzness of `h` on `ball 0 (R + η + 1)` to `(φ ·).toReal`. -/
+/-- On {lean}`ball x₀ (η / 2)`, uniform bounds $`m \le \varphi < M` on {lean}`ball x₀ η` and a
+radius bound {lean}`R` on nearly optimal shifts transfer Lipschitzness of {lean}`h` on
+{lean}`ball 0 (R + η + 1)` to $`\operatorname{toReal}(\varphi(\cdot))`. -/
 private theorem lipschitzOnWith_toReal_cTransformSymm {E : Type*} [NormedAddCommGroup E]
     {h : E → ℝ} {ψ : E → EReal} {y₁ x₀ : E}
     (hy₁ : ψ y₁ ≠ ⊥) {η m M R : ℝ} {K : ℝ≥0}
@@ -531,10 +556,10 @@ private theorem lipschitzOnWith_toReal_cTransformSymm {E : Type*} [NormedAddComm
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {h : E → ℝ}
 
-/-- **Local Lipschitzness of `cTransformSymm` where locally bounded below**
-(Gangbo–McCann, Proposition C.2). On a finite-dimensional real normed space, if `h` is convex and
-superlinear, then the real representative of `cTransformSymm` for `h (x - y)` is locally Lipschitz
-on every set `s` around whose points `cTransformSymm` has a local real lower bound. -/
+/-- *Local Lipschitzness of {name}`cTransformSymm` where locally bounded below* (Gangbo–McCann,
+Proposition C.2). On a finite-dimensional real normed space, if {lean}`h` is convex and superlinear,
+then the real representative of {name}`cTransformSymm` for $`h(x - y)` is locally Lipschitz on every
+set {lean}`s` around whose points {name}`cTransformSymm` has a local real lower bound. -/
 theorem locallyLipschitzOn_toReal_cTransformSymm_of_eventually_le (hh : ConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)
     {ψ : E → EReal} {s : Set E}
@@ -580,10 +605,12 @@ section InteriorRegularity
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {h : E → ℝ}
 
-/-- **Local Lipschitzness on `interior {x | cTransformSymm c ψ x ≠ ⊥}`**
+/-- *Local Lipschitzness on
+$`\operatorname{interior}\{x \mid \operatorname{cTransformSymm}(c, \psi, x) \ne \bot\}`*
 (Gangbo–McCann, Proposition C.2). Under convexity, superlinear growth, and the cone condition (H2),
-the real representative of `cTransformSymm` for `h (x - y)` is locally Lipschitz on
-`interior {x | cTransformSymm c ψ x ≠ ⊥}` (the interior of the finiteness domain when `ψ ≢ ⊥`). -/
+the real representative of {name}`cTransformSymm` for $`h(x - y)` is locally Lipschitz on
+$`\operatorname{interior}\{x \mid \operatorname{cTransformSymm}(c, \psi, x) \ne \bot\}` (the
+interior of the finiteness domain when $`\psi \not\equiv \bot`). -/
 theorem locallyLipschitzOn_interior_toReal_cTransformSymm (hh : ConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)
     (h_cone : ∃ r θ R : ℝ, 0 < r ∧ 0 < θ ∧ θ < Real.pi ∧ ∀ p, R < ‖p‖ →
@@ -595,10 +622,10 @@ theorem locallyLipschitzOn_interior_toReal_cTransformSymm (hh : ConvexOn ℝ uni
   locallyLipschitzOn_toReal_cTransformSymm_of_eventually_le hh h_superlinear fun _ hx ↦
     exists_eventually_le_cTransformSymm_of_mem_interior hh.locallyLipschitz.continuous h_cone hx
 
-/-- **Haar-almost everywhere differentiability of `cTransformSymm`** (Gangbo–McCann, Theorem 3.7).
-Under convexity, superlinear growth, and the cone condition (H2), at Haar-almost every point where
-`cTransformSymm` avoids `⊥`, it avoids `⊥` on a neighbourhood and its real representative is
-differentiable. -/
+/-- *Haar-almost everywhere differentiability of {name}`cTransformSymm`* (Gangbo–McCann, Theorem
+3.7). Under convexity, superlinear growth, and the cone condition (H2), at Haar-almost every point
+where {name}`cTransformSymm` avoids {lean}`(⊥ : EReal)`, it avoids {lean}`(⊥ : EReal)` on a
+neighbourhood and its real representative is differentiable. -/
 theorem ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm
     [MeasurableSpace E] [BorelSpace E] (ρ : Measure E) [ρ.IsAddHaarMeasure]
     (hh : ConvexOn ℝ univ h)

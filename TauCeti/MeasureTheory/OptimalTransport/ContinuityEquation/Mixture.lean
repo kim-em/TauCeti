@@ -17,73 +17,81 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.L2
 import TauCeti.MeasureTheory.Integral.Lebesgue.Norm
 import TauCeti.MeasureTheory.Integral.Measurable
 import TauCeti.Probability.Kernel.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixtures of solutions of the continuity equation, marginal velocities and flow matching
 
-Let `ρ` be a measure on a parameter space `Z`, and for each `z : Z` let `μ z : ℝ → Measure E` be a
-curve of measures moving with its own velocity field `u z : ℝ → E → E`. The *mixture* of the
-curves at time `t` is the measure `∫ μ z t dρ(z)`, that is `ρ.bind (μ · t)`
-(`TauCeti.mixture`). A *marginal velocity* is a single field `w : ℝ → E → E` whose flux against
-the mixture is the mixture of the conditional fluxes: for almost every time `t` and every
-measurable set `s`,
-`∫ x in s, w t x ∂(mixture ρ μ t) = ∫ z, ∫ x in s, u z t x ∂(μ z t) ∂ρ`
-(`TauCeti.IsMarginalVelocity`). When every `μ z t` has a density `p_t(· | z)` with respect to a
-common reference measure, this says that, for almost every `t`,
-`w t x = ∫ u z t x p_t(x | z) dρ(z) / ∫ p_t(x | z) dρ(z)` for almost every `x` (for the reference
-measure) at which the denominator is positive and finite: the marginal velocity is determined
-almost everywhere, as the average of the conditional velocities weighted by the conditional
-densities. In generative modelling the
-curves `μ z` are the conditional probability paths of flow matching and `w` is the velocity field
-that a network is trained to regress.
+Let $`\rho` be a measure on a parameter space $`Z`, and for each $`z : Z` let
+$`\mu z : \mathbb{R} \to \operatorname{Measure}(E)` be a curve of measures moving with its own
+velocity field $`u z : \mathbb{R} \to E \to E`. The _mixture_ of the curves at time $`t` is the
+measure $`\int \mu z t \, d\rho(z)`, that is $`\rho` bound along $`z \mapsto \mu z t`
+({name}`MeasureTheory.Measure.bind`) ({forward}`TauCeti.mixture`). A _marginal velocity_ is a single
+field $`w : \mathbb{R} \to E \to E` whose flux against the mixture is the mixture of the conditional
+fluxes: for almost every time $`t` and every measurable set $`s`,
+$`\int_{s} w(t, x) \, d(\operatorname{mixture}(\rho, \mu, t))(x) = \int \int_{s} u(z, t, x) \, d(\mu(z, t))(x) \, d\rho(z)`
+({forward}`TauCeti.IsMarginalVelocity`). When every $`\mu z t` has a density $`p_t(\cdot | z)` with
+respect to a common reference measure, this says that, for almost every $`t`,
+$`w(t, x) = \frac{\int u(z, t, x) \, p_t(x \mid z) \, d\rho(z)}{\int p_t(x \mid z) \, d\rho(z)}` for
+almost every $`x` (for the reference measure) at which the denominator is positive and finite: the
+marginal velocity is determined almost everywhere, as the average of the conditional velocities
+weighted by the conditional densities. In generative modelling the curves $`\mu z` are the
+conditional probability paths of flow matching and $`w` is the velocity field that a network is
+trained to regress.
 
-The standing hypotheses on the family are that `(z, t) ↦ μ z t` and `(z, t, x) ↦ u z t x` are
-measurable and that the masses `μ z t univ` and the conditional speeds `∫ ‖u z t‖ d(μ z t)` are
-integrable against `ρ ⊗ dt` on `Z × (a, b)`.
+The standing hypotheses on the family are that $`(z, t) \mapsto \mu z t` and
+$`(z, t, x) \mapsto u z t x` are measurable and that the masses $`(\mu z t)(\operatorname{univ})`
+and the conditional speeds $`\int \lVert u z t \rVert \, d(\mu z t)` are integrable against
+$`\rho \otimes dt` on $`Z \times (a, b)`.
 
-At a fixed time `t`, on the finite measure `Λ = ρ ⊗ μ (·) t` on `Z × E`, the defining identity
-says that `w t` evaluated at the position is the conditional expectation of the conditional
-velocity given the position. This is what drives the results below: Jensen's inequality for the
-conditional expectation bounds the action of `w`, the space derivative of a test function,
-being a bounded function of the position, comes out of the conditional expectation, and
-Pythagoras for the conditional expectation splits the mean squared distance from a field `v` to
-the conditional velocities. The last is the *conditional flow-matching identity*: in an inner
-product space, for every measurable `v`,
-`∫ ∫_a^b ∫ ‖v t - u z t‖² d(μ z t) dt dρ(z)
-  = ∫_a^b ∫ ‖v t - w t‖² d(mixture ρ μ t) dt + ∫ ∫_a^b ∫ ‖w t - u z t‖² d(μ z t) dt dρ(z)`
-in `[0, ∞]`. The left side is the conditional flow-matching objective of `v`, which involves only
-the conditional paths and their velocities; the first term on the right is the flow-matching
-objective of `v`, its mean squared distance to the marginal velocity; the last term does not
-depend on `v`. So the marginal velocity minimizes the conditional objective and, when its objective
-is finite, the minimizers are the fields equal to it almost everywhere.
+At a fixed time $`t`, on the finite measure $`\Lambda = \rho \otimes \mu (\cdot) t` on
+$`Z \times E`, the defining identity says that $`w(t)` evaluated at the position is the conditional
+expectation of the conditional velocity given the position. This is what drives the results below:
+Jensen's inequality for the conditional expectation bounds the action of $`w`, the space derivative
+of a test function, being a bounded function of the position, comes out of the conditional
+expectation, and Pythagoras for the conditional expectation splits the mean squared distance from a
+field $`v` to the conditional velocities. The last is the _conditional flow-matching identity_: in
+an inner product space, for every measurable $`v`,
+$`\int \int_a^b \int \lVert v(t) - u(z, t) \rVert^2 \, d(\mu(z, t)) \, dt \, d\rho(z) = \int_a^b \int \lVert v(t) - w(t) \rVert^2 \, d(\operatorname{mixture}(\rho, \mu, t)) \, dt + \int \int_a^b \int \lVert w(t) - u(z, t) \rVert^2 \, d(\mu(z, t)) \, dt \, d\rho(z)`
+in $`[0, \infty]`. The left side is the conditional flow-matching objective of $`v`, which involves
+only the conditional paths and their velocities; the first term on the right is the flow-matching
+objective of $`v`, its mean squared distance to the marginal velocity; the last term does not depend
+on $`v`. So the marginal velocity minimizes the conditional objective and, when its objective is
+finite, the minimizers are the fields equal to it almost everywhere.
 
 ## Main definitions
 
-* `TauCeti.mixture ρ μ t`: the mixture `ρ.bind (μ · t)` of the curves `μ z` at time `t`.
-* `TauCeti.IsMarginalVelocity ρ μ u w a b`: `w` is a marginal velocity on `(a, b)` of the curves
-  `μ z` with conditional velocities `u z`.
+* {forward}`TauCeti.mixture` ρ μ t: the mixture $`\rho` bound along $`z \mapsto \mu z t`
+  ({name}`MeasureTheory.Measure.bind`) of the curves $`\mu z` at time $`t`.
+* {forward}`TauCeti.IsMarginalVelocity` ρ μ u w a b: $`w` is a marginal velocity on $`(a, b)` of the
+  curves $`\mu z` with conditional velocities $`u(z)`.
 
 ## Main results
 
-* `TauCeti.IsMarginalVelocity.congr`: a measurable field that agrees with a marginal velocity
-  almost everywhere for the mixture, at almost every time, is again a marginal velocity.
-* `TauCeti.IsMarginalVelocity.ae_eq`: conversely two marginal velocities agree in this sense.
-* `TauCeti.IsMarginalVelocity.lintegral_lintegral_eNorm_rpow_le`: the `p`-action of a marginal
-  velocity is at most the expected `p`-action of the conditional velocities, for every `p ≥ 1`.
-* `TauCeti.IsMarginalVelocity.ae_integrable`,
-  `TauCeti.IsMarginalVelocity.ae_lintegral_eNorm_rpow_le` and
-  `TauCeti.IsMarginalVelocity.ae_integral_fderiv_eq`: at almost every time, a marginal velocity is
-  integrable against the mixture, its `p`-action is at most that of the conditional velocities,
-  and it may replace them in the integrand of the continuity equation.
-* `TauCeti.IsMarginalVelocity.isContinuityEquation_mixture`: **the mixture theorem**. If almost
-  every curve `μ z` solves the continuity equation with its field `u z`, then the mixture solves
-  the continuity equation with every marginal velocity.
-* `TauCeti.isMarginalVelocity_dirac`: for a single curve, its own field is a marginal velocity.
-* `TauCeti.IsMarginalVelocity.lintegral_eNorm_sub_sq`: **the conditional flow-matching
-  identity**.
-* `TauCeti.IsMarginalVelocity.lintegral_eNorm_sub_sq_le` and
-  `TauCeti.IsMarginalVelocity.lintegral_eNorm_sub_sq_eq_iff`: a marginal velocity minimizes the
-  conditional flow-matching objective and, when its objective is finite, the minimizers are the
+* {forward}`TauCeti.IsMarginalVelocity.congr`: a measurable field that agrees with a marginal
+  velocity almost everywhere for the mixture, at almost every time, is again a marginal velocity.
+* {forward}`TauCeti.IsMarginalVelocity.ae_eq`: conversely two marginal velocities agree in this
+  sense.
+* {forward}`TauCeti.IsMarginalVelocity.lintegral_lintegral_eNorm_rpow_le`: the $`p`-action of a
+  marginal velocity is at most the expected $`p`-action of the conditional velocities, for every
+  $`p \ge 1`.
+* {forward}`TauCeti.IsMarginalVelocity.ae_integrable`,
+  {forward}`TauCeti.IsMarginalVelocity.ae_lintegral_eNorm_rpow_le` and
+  {forward}`TauCeti.IsMarginalVelocity.ae_integral_fderiv_eq`: at almost every time, a marginal
+  velocity is integrable against the mixture, its $`p`-action is at most that of the conditional
+  velocities, and it may replace them in the integrand of the continuity equation.
+* {forward}`TauCeti.IsMarginalVelocity.isContinuityEquation_mixture`: *the mixture theorem*. If
+  almost every curve $`\mu z` solves the continuity equation with its field $`u(z)`, then the
+  mixture solves the continuity equation with every marginal velocity.
+* {forward}`TauCeti.isMarginalVelocity_dirac`: for a single curve, its own field is a marginal
+  velocity.
+* {forward}`TauCeti.IsMarginalVelocity.lintegral_eNorm_sub_sq`: *the conditional flow-matching
+  identity*.
+* {forward}`TauCeti.IsMarginalVelocity.lintegral_eNorm_sub_sq_le` and
+  {forward}`TauCeti.IsMarginalVelocity.lintegral_eNorm_sub_sq_eq_iff`: a marginal velocity minimizes
+  the conditional flow-matching objective and, when its objective is finite, the minimizers are the
   fields that agree with it almost everywhere for the mixture, at almost every time.
 
 ## References
@@ -107,8 +115,8 @@ section Mixture
 variable {Z E : Type*} [MeasurableSpace Z] [MeasurableSpace E] {ρ : Measure Z}
   {μ : Z → ℝ → Measure E} {t : ℝ}
 
-/-- The mixture at time `t` of the curves of measures `μ z`, with mixing measure `ρ`: the measure
-`s ↦ ∫⁻ z, μ z t s ∂ρ` (`TauCeti.mixture_apply`). -/
+/-- The mixture at time {lean}`t` of the curves of measures $`\mu z`, with mixing measure {lean}`ρ`:
+the measure {lean}`fun s => ∫⁻ z, μ z t s ∂ρ` ({forward}`TauCeti.mixture_apply`). -/
 noncomputable def mixture (ρ : Measure Z) (μ : Z → ℝ → Measure E) (t : ℝ) : Measure E :=
   ρ.bind fun z ↦ μ z t
 
@@ -133,7 +141,7 @@ theorem measurable_mixture [SFinite ρ] (hμ : Measurable (uncurry μ)) :
   simp_rw [h]
   exact ((Measure.measurable_coe hs).comp hμ).lintegral_prod_left'
 
-/-- The mixture of the curves against a Dirac mass at `z` is the curve `μ z`. -/
+/-- The mixture of the curves against a Dirac mass at {lean}`z` is the curve {lean}`μ z`. -/
 @[simp]
 theorem mixture_dirac (hμ : ∀ t, Measurable fun z ↦ μ z t) (z : Z) :
     mixture (Measure.dirac z) μ = μ z :=
@@ -147,13 +155,15 @@ variable {Z E : Type*} [MeasurableSpace Z] [NormedAddCommGroup E] [NormedSpace �
   [MeasurableSpace E] {ρ : Measure Z} {μ : Z → ℝ → Measure E} {u : Z → ℝ → E → E}
   {w w' : ℝ → E → E} {a b : ℝ}
 
-/-- `w` is a *marginal velocity* on the time interval `(a, b)` of the curves of measures `μ z`
-with conditional velocity fields `u z`, mixed by `ρ`: it is jointly measurable and, for almost every
-`t ∈ (a, b)`, the flux `w t • mixture ρ μ t` is the `ρ`-mixture of the conditional fluxes
-`u z t • μ z t`, that is `∫ x in s, w t x ∂(mixture ρ μ t) = ∫ z, ∫ x in s, u z t x ∂(μ z t) ∂ρ`
-for every measurable set `s`. When the curves have densities `p_t(· | z)` with respect to a common
-reference measure, the identity says `w t x ∫ p_t(x | z) dρ(z) = ∫ u z t x p_t(x | z) dρ(z)` for
-almost every `x`: the marginal velocity is the density-weighted average of the conditional ones. -/
+/-- {lean}`w` is a _marginal velocity_ on the time interval $`(a, b)` of the curves of measures
+$`\mu z` with conditional velocity fields $`u(z)`, mixed by {lean}`ρ`: it is jointly measurable and,
+for almost every $`t \in (a, b)`, the flux $`w(t) \cdot \operatorname{mixture}(\rho, \mu, t)` is the
+{lean}`ρ`-mixture of the conditional fluxes $`u z t \cdot \mu z t`, that is
+$`\int_{s} w(t, x) \, d(\operatorname{mixture}(\rho, \mu, t))(x) = \int \int_{s} u(z, t, x) \, d(\mu(z, t))(x) \, d\rho(z)`
+for every measurable set $`s`. When the curves have densities $`p_t(\cdot | z)` with respect to a
+common reference measure, the identity says
+$`w(t, x) \int p_t(x \mid z) \, d\rho(z) = \int u(z, t, x) \, p_t(x \mid z) \, d\rho(z)` for almost
+every $`x`: the marginal velocity is the density-weighted average of the conditional ones. -/
 structure IsMarginalVelocity (ρ : Measure Z) (μ : Z → ℝ → Measure E) (u : Z → ℝ → E → E)
     (w : ℝ → E → E) (a b : ℝ) : Prop where
   /-- The marginal velocity is jointly measurable in time and space. -/
@@ -162,8 +172,9 @@ structure IsMarginalVelocity (ρ : Measure Z) (μ : Z → ℝ → Measure E) (u 
   setIntegral_eq : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ s : Set E, MeasurableSet s →
     ∫ x in s, w t x ∂mixture ρ μ t = ∫ z, ∫ x in s, u z t x ∂μ z t ∂ρ
 
-/-- A measurable field which agrees with a marginal velocity `mixture ρ μ t`-almost everywhere, for
-almost every time `t ∈ (a, b)`, is again a marginal velocity. -/
+/-- A measurable field which agrees with a marginal velocity
+{name (full := TauCeti.mixture)}`mixture` ρ μ t-almost everywhere, for almost every time
+$`t \in (a, b)`, is again a marginal velocity. -/
 theorem IsMarginalVelocity.congr (hw : IsMarginalVelocity ρ μ u w a b)
     (hw' : Measurable (uncurry w'))
     (h : ∀ᵐ t ∂volume.restrict (Ioo a b), w t =ᵐ[mixture ρ μ t] w' t) :
@@ -173,8 +184,8 @@ theorem IsMarginalVelocity.congr (hw : IsMarginalVelocity ρ μ u w a b)
     filter_upwards [hw.setIntegral_eq, h] with t ht hwt s hs
     exact (integral_congr_ae (ae_restrict_of_ae hwt.symm)).trans (ht s hs)
 
-/-- **A single curve.** If the mixing measure is the Dirac mass at `z`, the field `u z` of the
-curve `μ z` is a marginal velocity. -/
+/-- *A single curve.* If the mixing measure is the Dirac mass at {lean}`z`, the field {lean}`u z` of
+the curve {lean}`μ z` is a marginal velocity. -/
 theorem isMarginalVelocity_dirac [CompleteSpace E] [MeasurableSingletonClass Z]
     (hμ : ∀ t, Measurable fun z ↦ μ z t) (z : Z) (hu : Measurable (uncurry (u z))) :
     IsMarginalVelocity (Measure.dirac z) μ u (u z) a b where
@@ -183,13 +194,14 @@ theorem isMarginalVelocity_dirac [CompleteSpace E] [MeasurableSingletonClass Z]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 /-- The total masses of a jointly measurable family of curves are a measurable function of
-`(z, t)`. -/
+$`(z, t)`. -/
 private lemma measurable_measure_univ (hμ : Measurable (uncurry μ)) :
     Measurable fun q : Z × ℝ ↦ μ q.1 q.2 univ :=
   (Measure.measurable_coe .univ).comp hμ
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- Under the integrability of the masses, `μ z t` is finite for `ρ ⊗ dt`-almost every `(z, t)`. -/
+/-- Under the integrability of the masses, $`\mu z t` is finite for $`\rho \otimes dt`-almost every
+$`(z, t)`. -/
 private lemma ae_measure_univ_ne_top (hμ : Measurable (uncurry μ))
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞) :
     ∀ᵐ q ∂ρ.prod (volume.restrict (Ioo a b)), μ q.1 q.2 univ ≠ ∞ :=
@@ -197,8 +209,8 @@ private lemma ae_measure_univ_ne_top (hμ : Measurable (uncurry μ))
     (measurable_measure_univ hμ).aemeasurable).trans_lt hmass).ne).mono fun _ h ↦ h.ne
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- Integrating a jointly measurable function of `(z, t, x)` against the curves gives an almost
-everywhere measurable function of `(z, t)`, under the integrability of the masses. -/
+/-- Integrating a jointly measurable function of $`(z, t, x)` against the curves gives an almost
+everywhere measurable function of $`(z, t)`, under the integrability of the masses. -/
 private lemma aemeasurable_lintegral_slice (hμ : Measurable (uncurry μ))
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞) {g : Z × ℝ × E → ℝ≥0∞}
     (hg : Measurable g) :
@@ -212,23 +224,24 @@ variable [FiniteDimensional ℝ E] [BorelSpace E] [SFinite ρ]
 
 /-! ### A single time
 
-At a fixed time the curves give a family `κ : Z → Measure E`, and the mixture is `ρ.bind κ`. The
-identity defining a marginal velocity identifies the velocity, read at the position, with the
-conditional expectation of the conditional velocity given the position, for the measure
-`ρ ⊗ κ` on `Z × E`. -/
+At a fixed time the curves give a family $`\kappa : Z \to \operatorname{Measure}(E)`, and the
+mixture is $`\rho` bound along $`\kappa` ({name}`MeasureTheory.Measure.bind`). The identity defining
+a marginal velocity identifies the velocity, read at the position, with the conditional expectation
+of the conditional velocity given the position, for the measure $`\rho \otimes \kappa` on
+$`Z \times E`. -/
 
-/-- Conditional velocities with finite expected speed are integrable for `ρ ⊗ η`. -/
+/-- Conditional velocities with finite expected speed are integrable for $`\rho \otimes \eta`. -/
 private lemma integrable_uncurry_compProd (η : Kernel Z E) [IsSFiniteKernel η] {U : Z → E → E}
     (hU : Measurable (uncurry U)) (hint : ∫⁻ z, ∫⁻ x, ‖U z x‖ₑ ∂η z ∂ρ < ∞) :
     Integrable (uncurry U) (ρ ⊗ₘ η) :=
   ⟨hU.aestronglyMeasurable, by
     rw [hasFiniteIntegral_iff_eNorm, Measure.lintegral_compProd hU.eNorm]; exact hint⟩
 
-/-- At a fixed time `t`, for a kernel `η` with finite values: a field `w` with the fluxes of the
-conditional velocities `U` is, read at the position, the conditional expectation of `U` given the
-time and the position `(t, x)`, for the finite measure `ρ ⊗ η` on `Z × E`. The conditional
-expectation is written `v ∘ G` with `v` measurable, and `v (t, ·)` is integrable against the
-mixture. -/
+/-- At a fixed time {lean}`t`, for a kernel {lean}`η` with finite values: a field {lean}`w` with the
+fluxes of the conditional velocities {lean}`U` is, read at the position, the conditional expectation
+of {lean}`U` given the time and the position $`(t, x)`, for the finite measure $`\rho \otimes \eta`
+on $`Z \times E`. The conditional expectation is written $`v \circ G` with $`v` measurable, and
+$`v (t, \cdot)` is integrable against the mixture. -/
 private lemma exists_condExp_eq_comp (η : Kernel Z E) [IsSFiniteKernel η]
     [IsFiniteMeasure (ρ ⊗ₘ η)] {U : Z → E → E} (hU : Measurable (uncurry U))
     (hint : ∫⁻ z, ∫⁻ x, ‖U z x‖ₑ ∂η z ∂ρ < ∞) {w : E → E} (hw : Measurable w)
@@ -271,9 +284,10 @@ private lemma exists_condExp_eq_comp (η : Kernel Z E) [IsSFiniteKernel η]
         (setIntegral_condExp hm hWint hsG).symm
     _ = ∫ q in Prod.snd ⁻¹' s, v (t, q.2) ∂Λ := by rw [hcv]; rfl
 
-/-- At a fixed time, for a kernel `η` with finite values: a field `w` with the fluxes of the
-conditional velocities `U` is integrable against the mixture, its `p`-action is at most that of
-`U`, and it may replace `U` in the integrand of the continuity equation, mixed over `ρ`. -/
+/-- At a fixed time, for a kernel {lean}`η` with finite values: a field {lean}`w` with the fluxes of
+the conditional velocities {lean}`U` is integrable against the mixture, its $`p`-action is at most
+that of {lean}`U`, and it may replace {lean}`U` in the integrand of the continuity equation, mixed
+over {lean}`ρ`. -/
 private lemma slice_of_kernel (η : Kernel Z E) [∀ z, IsFiniteMeasure (η z)]
     (hmass : ∫⁻ z, η z univ ∂ρ < ∞) {U : Z → E → E} (hU : Measurable (uncurry U))
     (hint : ∫⁻ z, ∫⁻ x, ‖U z x‖ₑ ∂η z ∂ρ < ∞) {w : E → E} (hw : Measurable w)
@@ -316,10 +330,11 @@ private lemma slice_of_kernel (η : Kernel Z E) [∀ z, IsFiniteMeasure (η z)]
       _ = _ := Measure.integral_compProd (integrable_fderiv_apply hφ hφc hG.aestronglyMeasurable
           ((integrable_const 1).prodMk hWint))
 
-/-- At a fixed time, for a measurable family `κ` of measures of finite total mass: a field `w` with
-the fluxes of the conditional velocities `U` is integrable against the mixture, its `p`-action is
-at most that of `U`, and it may replace `U` in the integrand of the continuity equation. The family
-is replaced by a kernel agreeing with it on the full-measure set where it is finite. -/
+/-- At a fixed time, for a measurable family {lean}`κ` of measures of finite total mass: a field
+{lean}`w` with the fluxes of the conditional velocities {lean}`U` is integrable against the mixture,
+its $`p`-action is at most that of {lean}`U`, and it may replace {lean}`U` in the integrand of the
+continuity equation. The family is replaced by a kernel agreeing with it on the full-measure set
+where it is finite. -/
 private lemma slice {κ : Z → Measure E} (hκ : Measurable κ) (hmass : ∫⁻ z, κ z univ ∂ρ < ∞)
     {U : Z → E → E} (hU : Measurable (uncurry U)) (hint : ∫⁻ z, ∫⁻ x, ‖U z x‖ₑ ∂κ z ∂ρ < ∞)
     {w : E → E} (hw : Measurable w)
@@ -347,7 +362,8 @@ private lemma slice {κ : Z → Measure E} (hκ : Measurable κ) (hmass : ∫⁻
 /-! ### Integrating over time -/
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- For almost every time, the masses and the conditional speeds are integrable against `ρ`. -/
+/-- For almost every time, the masses and the conditional speeds are integrable against {lean}`ρ`.
+-/
 private lemma ae_lintegral_lt_top (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -362,7 +378,7 @@ private lemma ae_lintegral_lt_top (hμ : Measurable (uncurry μ))
     ae_lt_top' hv.lintegral_prod_left' hint.ne] with t h₁ h₂
   exact ⟨h₁, h₂⟩
 
-/-- At almost every time, the slice of a marginal velocity has the conclusions of `slice`. -/
+/-- At almost every time, the slice of a marginal velocity has the conclusions of {name}`slice`. -/
 private lemma IsMarginalVelocity.ae_slice (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -381,8 +397,8 @@ private lemma IsMarginalVelocity.ae_slice (hμ : Measurable (uncurry μ))
     (hu.comp (measurable_fst.prodMk (measurable_const.prodMk measurable_snd))) h₂
     (hw.measurable.comp measurable_prodMk_left) hset t
 
-/-- At almost every time `t ∈ (a, b)`, a marginal velocity `w t` is integrable against the mixture
-`mixture ρ μ t`, under the standing hypotheses. -/
+/-- At almost every time $`t \in (a, b)`, a marginal velocity $`w(t)` is integrable against the
+mixture {name (full := TauCeti.mixture)}`mixture` ρ μ t, under the standing hypotheses. -/
 theorem IsMarginalVelocity.ae_integrable (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -391,9 +407,10 @@ theorem IsMarginalVelocity.ae_integrable (hμ : Measurable (uncurry μ))
     ∀ᵐ t ∂volume.restrict (Ioo a b), Integrable (w t) (mixture ρ μ t) :=
   (hw.ae_slice hμ hu hmass hint).mono fun _ h ↦ h.1
 
-/-- At almost every time `t ∈ (a, b)`, for every `p ≥ 1`, the `p`-action of a marginal velocity
-against the mixture is at most the `ρ`-average of the `p`-actions of the conditional velocities,
-under the standing hypotheses. This is Jensen's inequality for the conditional expectation. -/
+/-- At almost every time $`t \in (a, b)`, for every $`p \ge 1`, the $`p`-action of a marginal
+velocity against the mixture is at most the {lean}`ρ`-average of the $`p`-actions of the conditional
+velocities, under the standing hypotheses. This is Jensen's inequality for the conditional
+expectation. -/
 theorem IsMarginalVelocity.ae_lintegral_eNorm_rpow_le (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -403,9 +420,10 @@ theorem IsMarginalVelocity.ae_lintegral_eNorm_rpow_le (hμ : Measurable (uncurry
       ∫⁻ x, ‖w t x‖ₑ ^ p ∂mixture ρ μ t ≤ ∫⁻ z, ∫⁻ x, ‖u z t x‖ₑ ^ p ∂μ z t ∂ρ :=
   (hw.ae_slice hμ hu hmass hint).mono fun _ h ↦ h.2.1
 
-/-- At almost every time `t ∈ (a, b)`, a marginal velocity may replace the conditional velocities
-in the space integrand of the continuity equation: for every `C¹` compactly supported test
-function `φ`, `∫ Dφ (t, x) (1, w t x) d(mixture ρ μ t) = ∫ ∫ Dφ (t, x) (1, u z t x) d(μ z t) dρ`,
+/-- At almost every time $`t \in (a, b)`, a marginal velocity may replace the conditional velocities
+in the space integrand of the continuity equation: for every $`C^1` compactly supported test
+function $`\varphi`,
+$`\int D\varphi(t, x)(1, w(t, x)) \, d(\operatorname{mixture}(\rho, \mu, t))(x) = \int \int D\varphi(t, x)(1, u(z, t, x)) \, d(\mu(z, t))(x) \, d\rho(z)`,
 under the standing hypotheses. -/
 theorem IsMarginalVelocity.ae_integral_fderiv_eq (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
@@ -417,8 +435,9 @@ theorem IsMarginalVelocity.ae_integral_fderiv_eq (hμ : Measurable (uncurry μ))
         ∫ z, ∫ x, fderiv ℝ φ (t, x) (1, u z t x) ∂μ z t ∂ρ :=
   (hw.ae_slice hμ hu hmass hint).mono fun _ h ↦ h.2.2
 
-/-- **Uniqueness of the marginal velocity.** Under the standing hypotheses, two marginal velocities
-of the same family agree `mixture ρ μ t`-almost everywhere, for almost every time `t ∈ (a, b)`. -/
+/-- *Uniqueness of the marginal velocity.* Under the standing hypotheses, two marginal velocities of
+the same family agree {name (full := TauCeti.mixture)}`mixture` ρ μ t-almost everywhere, for almost
+every time $`t \in (a, b)`. -/
 theorem IsMarginalVelocity.ae_eq (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -430,9 +449,11 @@ theorem IsMarginalVelocity.ae_eq (hμ : Measurable (uncurry μ))
   exact Integrable.ae_eq_of_forall_setIntegral_eq _ _ h h' fun s hs₀ _ ↦
     (hs s hs₀).trans (hs' s hs₀).symm
 
-/-- **The action of a marginal velocity.** Under the standing hypotheses, for every `p ≥ 1` the
-`p`-action of a marginal velocity is at most the expected `p`-action of the conditional
-velocities: `∫_a^b ∫ ‖w t‖ ^ p d(mixture ρ μ t) dt ≤ ∫ ∫_a^b ∫ ‖u z t‖ ^ p d(μ z t) dt dρ(z)`. -/
+/-- *The action of a marginal velocity.* Under the standing hypotheses, for every $`p \ge 1` the
+{lean}`p`-action of a marginal velocity is at most the expected {lean}`p`-action of the conditional
+velocities:
+$`\int_a^b \int \lVert w(t) \rVert^p \, d(\operatorname{mixture}(\rho, \mu, t)) \, dt \le \int \int_a^b \int \lVert u(z, t) \rVert^p \, d(\mu(z, t)) \, dt \, d\rho(z)`.
+-/
 theorem IsMarginalVelocity.lintegral_lintegral_eNorm_rpow_le (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -446,8 +467,8 @@ theorem IsMarginalVelocity.lintegral_lintegral_eNorm_rpow_le (hμ : Measurable (
   exact h p hp
 
 omit [SFinite ρ] in
-/-- For a `C¹` compactly supported test function, the integrands of the continuity equation of the
-curves, integrated in space, form an integrable function of `(z, t)` for `ρ ⊗ dt`. -/
+/-- For a $`C^1` compactly supported test function, the integrands of the continuity equation of the
+curves, integrated in space, form an integrable function of $`(z, t)` for $`\rho \otimes dt`. -/
 private lemma integrable_integral_fderiv_slice (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -479,9 +500,9 @@ private lemma integrable_integral_fderiv_slice (hμ : Measurable (uncurry μ))
           lintegral_prod _ hm.aemeasurable, lintegral_prod _ hv]
         exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.2 ⟨hmass, hint⟩)
 
-/-- **The mixture theorem.** Under the standing hypotheses, if `ρ`-almost every curve `μ z` solves
-the continuity equation on `(a, b)` with its field `u z`, then the mixture of the curves solves the
-continuity equation with every marginal velocity `w`. -/
+/-- *The mixture theorem.* Under the standing hypotheses, if {lean}`ρ`-almost every curve $`\mu z`
+solves the continuity equation on $`(a, b)` with its field $`u(z)`, then the mixture of the curves
+solves the continuity equation with every marginal velocity {lean}`w`. -/
 theorem IsMarginalVelocity.isContinuityEquation_mixture (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -526,14 +547,16 @@ variable {Z E : Type*} [MeasurableSpace Z] [NormedAddCommGroup E] [InnerProductS
 /-! ### The conditional flow-matching identity
 
 At a fixed time, the marginal velocity read at the position is the conditional expectation of the
-conditional velocity given the position, for the finite measure `ρ ⊗ κ` on `Z × E`. The mean
-squared distance from a field `v` to the conditional velocities therefore splits, by Pythagoras for
-the conditional expectation, into the mean squared distance from `v` to the marginal velocity and
-the mean squared distance from the marginal velocity to the conditional velocities. -/
+conditional velocity given the position, for the finite measure $`\rho \otimes \kappa` on
+$`Z \times E`. The mean squared distance from a field $`v` to the conditional velocities therefore
+splits, by Pythagoras for the conditional expectation, into the mean squared distance from $`v` to
+the marginal velocity and the mean squared distance from the marginal velocity to the conditional
+velocities. -/
 
-/-- At a fixed time, for a kernel `η` with finite values: if `w` has the fluxes of the conditional
-velocities `U`, then for every measurable `v`,
-`∫∫ ‖v - U‖ₑ² = ∫ ‖v - w‖ₑ² d(ρ.bind η) + ∫∫ ‖w - U‖ₑ²`. -/
+/-- At a fixed time, for a kernel {lean}`η` with finite values: if {lean}`w` has the fluxes of the
+conditional velocities {lean}`U`, then for every measurable {lean}`v`,
+$`\iint \lVert v - U \rVert_e^2 = \int \lVert v - w \rVert_e^2 \, d(\operatorname{bind}(\rho, \eta)) + \iint \lVert w - U \rVert_e^2`.
+-/
 private lemma lintegral_eNorm_sub_sq_of_kernel (η : Kernel Z E) [∀ z, IsFiniteMeasure (η z)]
     (hmass : ∫⁻ z, η z univ ∂ρ < ∞) {U : Z → E → E} (hU : Measurable (uncurry U))
     (hint : ∫⁻ z, ∫⁻ x, ‖U z x‖ₑ ∂η z ∂ρ < ∞) {w : E → E} (hw : Measurable w)
@@ -570,9 +593,11 @@ private lemma lintegral_eNorm_sub_sq_of_kernel (η : Kernel Z E) [∀ z, IsFinit
     measurable_snd]
   exact h
 
-/-- At a fixed time, for a measurable family `κ` of measures of finite total mass: if `w` has the
-fluxes of the conditional velocities `U`, then for every measurable `v`,
-`∫∫ ‖v - U‖ₑ² = ∫ ‖v - w‖ₑ² d(ρ.bind κ) + ∫∫ ‖w - U‖ₑ²`. -/
+/-- At a fixed time, for a measurable family {lean}`κ` of measures of finite total mass: if
+{lean}`w` has the fluxes of the conditional velocities {lean}`U`, then for every measurable
+{lean}`v`,
+$`\iint \lVert v - U \rVert_e^2 = \int \lVert v - w \rVert_e^2 \, d(\operatorname{bind}(\rho, \kappa)) + \iint \lVert w - U \rVert_e^2`.
+-/
 private lemma lintegral_eNorm_sub_sq_slice {κ : Z → Measure E} (hκ : Measurable κ)
     (hmass : ∫⁻ z, κ z univ ∂ρ < ∞) {U : Z → E → E} (hU : Measurable (uncurry U))
     (hint : ∫⁻ z, ∫⁻ x, ‖U z x‖ₑ ∂κ z ∂ρ < ∞) {w : E → E} (hw : Measurable w)
@@ -592,13 +617,12 @@ private lemma lintegral_eNorm_sub_sq_slice {κ : Z → Measure E} (hκ : Measura
       exact integral_congr_ae (hηκ.mono fun z hz ↦ by simp only [hz])) hv
   rwa [hbind, hL, hL] at h
 
-/-- **The conditional flow-matching identity.** Under the standing hypotheses, for a marginal
-velocity `w` and every jointly measurable field `v`, in `[0, ∞]`,
-`∫ ∫_a^b ∫ ‖v t - u z t‖ₑ² d(μ z t) dt dρ(z)
-  = ∫_a^b ∫ ‖v t - w t‖ₑ² d(mixture ρ μ t) dt + ∫ ∫_a^b ∫ ‖w t - u z t‖ₑ² d(μ z t) dt dρ(z)`.
-The left side is the conditional flow-matching objective of `v`, the first term on the right is its
-flow-matching objective, and the last term does not depend on `v`. No square integrability is
-assumed: both sides may be infinite. -/
+/-- *The conditional flow-matching identity.* Under the standing hypotheses, for a marginal velocity
+{lean}`w` and every jointly measurable field {lean}`v`, in $`[0, \infty]`,
+$`\int \int_a^b \int \lVert v(t) - u(z, t) \rVert_e^2 \, d(\mu(z, t)) \, dt \, d\rho(z) = \int_a^b \int \lVert v(t) - w(t) \rVert_e^2 \, d(\operatorname{mixture}(\rho, \mu, t)) \, dt + \int \int_a^b \int \lVert w(t) - u(z, t) \rVert_e^2 \, d(\mu(z, t)) \, dt \, d\rho(z)`.
+The left side is the conditional flow-matching objective of {lean}`v`, the first term on the right
+is its flow-matching objective, and the last term does not depend on {lean}`v`. No square
+integrability is assumed: both sides may be infinite. -/
 theorem IsMarginalVelocity.lintegral_eNorm_sub_sq (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -625,10 +649,10 @@ theorem IsMarginalVelocity.lintegral_eNorm_sub_sq (hμ : Measurable (uncurry μ)
       measurable_snd))) h₂ (hw.measurable.comp measurable_prodMk_left) hset
     (hv.comp measurable_prodMk_left)
 
-/-- **The marginal velocity minimizes the conditional flow-matching objective.** Under the standing
+/-- *The marginal velocity minimizes the conditional flow-matching objective.* Under the standing
 hypotheses, the conditional flow-matching objective
-`∫ ∫_a^b ∫ ‖v t - u z t‖ₑ² d(μ z t) dt dρ(z)` of a marginal velocity is at most that of every
-jointly measurable field `v`. -/
+$`\int \int_a^b \int \lVert v(t) - u(z, t) \rVert_e^2 \, d(\mu(z, t)) \, dt \, d\rho(z)` of a
+marginal velocity is at most that of every jointly measurable field {lean}`v`. -/
 theorem IsMarginalVelocity.lintegral_eNorm_sub_sq_le (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)
@@ -639,10 +663,10 @@ theorem IsMarginalVelocity.lintegral_eNorm_sub_sq_le (hμ : Measurable (uncurry 
   rw [hw.lintegral_eNorm_sub_sq hμ hu hmass hint hv]
   exact le_add_self
 
-/-- **The minimizers of the conditional flow-matching objective.** Under the standing hypotheses,
-if the conditional flow-matching objective of a marginal velocity `w` is finite, then a jointly
-measurable field `v` attains it if and only if `v t = w t` almost everywhere for the mixture
-`mixture ρ μ t`, for almost every time `t ∈ (a, b)`. -/
+/-- *The minimizers of the conditional flow-matching objective.* Under the standing hypotheses, if
+the conditional flow-matching objective of a marginal velocity {lean}`w` is finite, then a jointly
+measurable field {lean}`v` attains it if and only if $`v(t) = w(t)` almost everywhere for the
+mixture {name (full := TauCeti.mixture)}`mixture` ρ μ t, for almost every time $`t \in (a, b)`. -/
 theorem IsMarginalVelocity.lintegral_eNorm_sub_sq_eq_iff (hμ : Measurable (uncurry μ))
     (hu : Measurable fun q : Z × ℝ × E ↦ u q.1 q.2.1 q.2.2)
     (hmass : ∫⁻ z, (∫⁻ t in Ioo a b, μ z t univ) ∂ρ < ∞)

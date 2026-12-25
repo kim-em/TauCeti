@@ -13,132 +13,147 @@ public import TauCeti.MeasureTheory.Integral.Prod.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.L1Convergence
 import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropic optimal transport and the static Schrödinger problem
 
 Two entropy-based transport problems share the coupling constraint of Kantorovich's problem.
 
-* The **static Schrödinger problem** with reference measure `R` on `X × Y` minimises the relative
-  entropy `klDiv π R` over the couplings `π` of `μ` and `ν`. Its value is
-  `TauCeti.schroedingerValue R μ ν`.
-* **Entropically regularised transport** at temperature `ε` adds `ε` times the relative entropy
-  against the product of the marginals to the transport cost of a plan, and minimises
-  `∫⁻ c dπ + ε * klDiv π (μ.prod ν)` over the same couplings. Its value is
-  `TauCeti.entropicTransportCost c ε μ ν`.
+* The *static Schrödinger problem* with reference measure $`R` on $`X \times Y` minimises the
+  relative entropy $`\operatorname{klDiv}(\pi, R)` over the couplings $`\pi` of $`\mu` and $`\nu`.
+  Its value is {forward_lean}`TauCeti.schroedingerValue R μ ν`.
+* *Entropically regularised transport* at temperature $`\varepsilon` adds $`\varepsilon` times the
+  relative entropy against the product of the marginals to the transport cost of a plan, and
+  minimises $`\int c \, d\pi + \varepsilon \operatorname{klDiv}(\pi, \mu \otimes \nu)` over the same
+  couplings. Its value is {forward_lean}`TauCeti.entropicTransportCost c ε μ ν`.
 
-The two are the same problem. For probability measures `μ`, `ν`, a cost that is finite
-`μ.prod ν`-almost everywhere, and a positive temperature `ε`, let
-`Z = ∫ e^{-c/ε} d(μ ⊗ ν)` be the partition function and `R = Z⁻¹ e^{-c/ε} (μ ⊗ ν)` the Gibbs
-measure, which is Mathlib's tilted measure
-`(μ.prod ν).tilted fun z ↦ -((c z).toReal / ε)`. Then for every probability measure `π` on
-`X × Y`
-`∫ c dπ + ε * klDiv π (μ ⊗ ν) = ε * klDiv π R - ε * log Z`,
-so the regularised value is `ε` times the Schrödinger value with reference `R`, shifted by the
-free energy `-ε log Z ≥ 0`, and the two problems have the same optimal couplings.
+The two are the same problem. For probability measures $`\mu`, $`\nu`, a cost that is finite
+$`\mu \otimes \nu`-almost everywhere, and a positive temperature $`\varepsilon`, let
+$`Z = \int e^{-c/\varepsilon} \, d(\mu \otimes \nu)` be the partition function and
+$`R = Z^{-1} e^{-c/\varepsilon} (\mu \otimes \nu)` the Gibbs measure, which is Mathlib's tilted
+measure $`\operatorname{tilted}(\mu \otimes \nu, z \mapsto -c(z)/\varepsilon)`. Then for every
+probability measure $`\pi` on $`X \times Y`
+$`\int c \, d\pi + \varepsilon \operatorname{klDiv}(\pi, \mu \otimes \nu) = \varepsilon \operatorname{klDiv}(\pi, R) - \varepsilon \log Z`,
+so the regularised value is $`\varepsilon` times the Schrödinger value with reference $`R`, shifted
+by the free energy $`-\varepsilon \log Z \ge 0`, and the two problems have the same optimal
+couplings.
 
 ## Main definitions
 
-* `TauCeti.schroedingerValue R μ ν`: the infimum of `klDiv π R` over the couplings `π` of `μ`
-  and `ν`.
-* `TauCeti.entropicTransportCost c ε μ ν`: the infimum of `∫⁻ z, c z ∂π + ε * klDiv π (μ.prod ν)`
-  over the couplings `π` of `μ` and `ν`.
+* {forward_lean}`TauCeti.schroedingerValue R μ ν`: the infimum of
+  $`\operatorname{klDiv}(\pi, R)` over the couplings $`\pi` of $`\mu` and $`\nu`.
+* {forward_lean}`TauCeti.entropicTransportCost c ε μ ν`: the infimum of
+  $`\int^{-} c(z) \, d\pi(z) + \varepsilon \operatorname{klDiv}(\pi, \mu \otimes \nu)` over the
+  couplings $`\pi` of $`\mu` and $`\nu`.
 
 ## Main statements
 
-* `TauCeti.schroedingerValue_prod`: with the product of the marginals as reference, the
-  Schrödinger value is `0`, attained by the product coupling.
-* `TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue`: a finite Schrödinger value has at most
-  one minimizing coupling for a finite reference measure.
-* `TauCeti.exists_isCoupling_klDiv_eq_schroedingerValue` and
-  `TauCeti.existsUnique_isCoupling_klDiv_eq_schroedingerValue`: for a finite reference measure
-  and a finite source measure, a finite Schrödinger value is attained, by exactly one coupling.
-* `TauCeti.IsCoupling.klDiv_eq_klDiv_add_klDiv_of_eq_withDensity`: if a coupling `π` has density
-  `exp (φ(x) + ψ(y))` against `R`, every coupling `γ` satisfies the Pythagorean identity
-  `klDiv γ R = klDiv γ π + klDiv π R`.
-* `TauCeti.IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity` and
-  `TauCeti.schroedingerValue_eq_ofReal_of_eq_withDensity`: such a coupling is the Schrödinger
-  minimizer, and the Schrödinger value is the dual value `∫ φ dμ + ∫ ψ dν` of its potentials,
-  corrected by the masses of `R` and `μ`.
-* `TauCeti.exists_ae_eq_add_const_of_withDensity_exp_eq`: when `R` dominates `μ.prod ν`, the
-  potentials are unique up to one additive constant.
-* `TauCeti.entropicTransportCost_zero` and `TauCeti.transportCost_le_entropicTransportCost`: at
-  zero temperature the regularised value is the transport cost, which it always dominates.
-* `TauCeti.entropicTransportCost_le_lintegral_prod`,
-  `TauCeti.entropicTransportCost_ne_top_of_lintegral_ne_top` and
-  `TauCeti.entropicTransportCost_ne_top_of_ae_le`: for probability measures the regularised
+* {forward}`TauCeti.schroedingerValue_prod`: with the product of the marginals as reference, the
+  Schrödinger value is $`0`, attained by the product coupling.
+* {forward}`TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue`: a finite Schrödinger value has at
+  most one minimizing coupling for a finite reference measure.
+* {forward}`TauCeti.exists_isCoupling_klDiv_eq_schroedingerValue` and
+  {forward}`TauCeti.existsUnique_isCoupling_klDiv_eq_schroedingerValue`: for a finite reference
+  measure and a finite source measure, a finite Schrödinger value is attained, by exactly one
+  coupling.
+* {forward}`TauCeti.IsCoupling.klDiv_eq_klDiv_add_klDiv_of_eq_withDensity`: if a coupling $`\pi` has
+  density $`\exp (\varphi(x) + \psi(y))` against $`R`, every coupling $`\gamma` satisfies the
+  Pythagorean identity
+  $`\operatorname{klDiv}(\gamma, R) = \operatorname{klDiv}(\gamma, \pi) + \operatorname{klDiv}(\pi, R)`.
+* {forward}`TauCeti.IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity` and
+  {forward}`TauCeti.schroedingerValue_eq_ofReal_of_eq_withDensity`: such a coupling is the
+  Schrödinger minimizer, and the Schrödinger value is the dual value
+  $`\int \varphi \, d\mu + \int \psi \, d\nu` of its potentials, corrected by the masses of $`R` and
+  $`\mu`.
+* {forward}`TauCeti.exists_ae_eq_add_const_of_withDensity_exp_eq`: when $`R` dominates
+  $`\mu \otimes \nu`, the potentials are unique up to one additive constant.
+* {forward}`TauCeti.entropicTransportCost_zero` and
+  {forward}`TauCeti.transportCost_le_entropicTransportCost`: at zero temperature the regularised
+  value is the transport cost, which it always dominates.
+* {forward}`TauCeti.entropicTransportCost_le_lintegral_prod`,
+  {forward}`TauCeti.entropicTransportCost_ne_top_of_lintegral_ne_top` and
+  {forward}`TauCeti.entropicTransportCost_ne_top_of_ae_le`: for probability measures the regularised
   value is at most the cost of the product coupling, so it is finite for a cost of finite integral
-  against `μ ⊗ ν`, in particular for a bounded cost.
-* `TauCeti.entropicTransportCost_const`: for a constant cost the regularised value is the
-  constant; when it is finite, with `Mathlib`'s `InformationTheory.klDiv_eq_zero_iff`, the product
-  coupling is then the unique optimal plan at positive temperature.
-* `TauCeti.entropicTransportCost_comp_swap` and `TauCeti.entropicTransportCost_comm`: coordinate
-  exchange and symmetry for symmetric costs.
-* `TauCeti.entropicTransportCost_dirac_left`, `TauCeti.entropicTransportCost_dirac_right` and
-  `TauCeti.entropicTransportCost_dirac_dirac`: when one marginal is a Dirac mass the product
-  coupling is the unique feasible plan, so regularisation adds no entropy cost.
-* `TauCeti.entropicTransportCost_smul_add_smul_left_le`,
-  `TauCeti.entropicTransportCost_smul_add_smul_right_le`,
-  `TauCeti.toReal_entropicTransportCost_smul_add_smul_left_le` and
-  `TauCeti.toReal_entropicTransportCost_smul_add_smul_right_le`: separate convexity of
-  `entropicTransportCost` in `ℝ≥0∞` and `ℝ` in each marginal.
-* `TauCeti.lintegral_add_mul_klDiv_eq_mul_klDiv_tilted`: the Gibbs identity above, plan by plan.
-* `TauCeti.entropicTransportCost_eq_mul_schroedingerValue_add`: the same identity for the
+  against $`\mu \otimes \nu`, in particular for a bounded cost.
+* {forward}`TauCeti.entropicTransportCost_const`: for a constant cost the regularised value is the
+  constant; when it is finite, with Mathlib's {name}`InformationTheory.klDiv_eq_zero_iff`, the
+  product coupling is then the unique optimal plan at positive temperature.
+* {forward}`TauCeti.entropicTransportCost_comp_swap` and
+  {forward}`TauCeti.entropicTransportCost_comm`: coordinate exchange and symmetry for symmetric
+  costs.
+* {forward}`TauCeti.entropicTransportCost_dirac_left`,
+  {forward}`TauCeti.entropicTransportCost_dirac_right` and
+  {forward}`TauCeti.entropicTransportCost_dirac_dirac`: when one marginal is a Dirac mass the
+  product coupling is the unique feasible plan, so regularisation adds no entropy cost.
+* {forward}`TauCeti.entropicTransportCost_smul_add_smul_left_le`,
+  {forward}`TauCeti.entropicTransportCost_smul_add_smul_right_le`,
+  {forward}`TauCeti.toReal_entropicTransportCost_smul_add_smul_left_le` and
+  {forward}`TauCeti.toReal_entropicTransportCost_smul_add_smul_right_le`: separate convexity of
+  {forward (full := TauCeti.entropicTransportCost)}`entropicTransportCost` in
+  $`\mathbb{R}\ge0\infty` and $`\mathbb{R}` in each marginal.
+* {forward}`TauCeti.lintegral_add_mul_klDiv_eq_mul_klDiv_tilted`: the Gibbs identity above, plan by
+  plan.
+* {forward}`TauCeti.entropicTransportCost_eq_mul_schroedingerValue_add`: the same identity for the
   optimal values.
-* `TauCeti.lintegral_add_mul_klDiv_eq_entropicTransportCost_iff`: a coupling is optimal for the
-  regularised problem exactly when it is optimal for the Schrödinger problem with the Gibbs
+* {forward}`TauCeti.lintegral_add_mul_klDiv_eq_entropicTransportCost_iff`: a coupling is optimal for
+  the regularised problem exactly when it is optimal for the Schrödinger problem with the Gibbs
   reference.
-* `TauCeti.IsCoupling.lintegral_add_mul_klDiv_eq_entropicTransportCost_of_eq_withDensity` and
-  `TauCeti.entropicTransportCost_eq_ofReal_of_eq_withDensity`: a coupling with density
-  `exp ((φ(x) + ψ(y) - c(x, y)) / ε)` against `μ.prod ν` is optimal for the regularised problem,
-  whose value is then `∫ φ dμ + ∫ ψ dν`.
+* {forward}`TauCeti.IsCoupling.lintegral_add_mul_klDiv_eq_entropicTransportCost_of_eq_withDensity`
+  and {forward}`TauCeti.entropicTransportCost_eq_ofReal_of_eq_withDensity`: a coupling with density
+  $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` against $`\mu \otimes \nu` is optimal for
+  the regularised problem, whose value is then $`\int \varphi \, d\mu + \int \psi \, d\nu`.
 
 ## Implementation notes
 
-As for `TauCeti.transportCost`, both values are defined for arbitrary measures, with an
-extended-nonnegative cost, as an iterated infimum over plans and proofs of `TauCeti.IsCoupling`,
-so that an empty feasible set gives `∞`. The temperature `ε` is a nonnegative real number; the
-value at `ε = 0` is the unregularised transport cost.
+As for {name}`TauCeti.transportCost`, both values are defined for arbitrary measures, with an
+extended-nonnegative cost, as an iterated infimum over plans and proofs of
+{name}`TauCeti.IsCoupling`, so that an empty feasible set gives $`\infty`. The temperature
+$`\varepsilon` is a nonnegative real number; the value at $`\varepsilon = 0` is the unregularised
+transport cost.
 
-The Gibbs identity needs the cost to be finite `μ.prod ν`-almost everywhere, since otherwise the
-Gibbs measure is not equivalent to `μ.prod ν`; a cost that is infinite on a set of positive
-product measure constrains the support of every plan of finite entropy and is a separate,
-degenerate regime. The identity holds for every probability measure `π` on `X × Y`, not only for
-couplings, and in `ℝ≥0∞` with no integrability hypothesis: when `π` is not absolutely continuous
-with respect to `μ.prod ν`, or has infinite cost, both sides are `∞`.
+The Gibbs identity needs the cost to be finite $`\mu \otimes \nu`-almost everywhere, since otherwise
+the Gibbs measure is not equivalent to $`\mu \otimes \nu`; a cost that is infinite on a set of
+positive product measure constrains the support of every plan of finite entropy and is a separate,
+degenerate regime. The identity holds for every probability measure $`\pi` on $`X \times Y`, not
+only for couplings, and in $`\mathbb{R}\ge0\infty` with no integrability hypothesis: when $`\pi` is
+not absolutely continuous with respect to $`\mu \otimes \nu`, or has infinite cost, both sides are
+$`\infty`.
 
 Existence of the Schrödinger minimizer holds in the same generality as its uniqueness: for a
-finite source measure `μ` and a finite reference measure `R`, a finite Schrödinger value is
-attained on arbitrary measurable spaces `X` and `Y`. No topology, separability, or normalization
-of `R` to a probability measure is assumed. Together with uniqueness, the minimizing coupling is
+finite source measure $`\mu` and a finite reference measure $`R`, a finite Schrödinger value is
+attained on arbitrary measurable spaces $`X` and $`Y`. No topology, separability, or normalization
+of $`R` to a probability measure is assumed. Together with uniqueness, the minimizing coupling is
 then well defined whenever the Schrödinger value is finite.
 
-The potentials `φ` and `ψ` are the dual side of the problem. A coupling whose density against
-the reference factorises as `exp (φ(x) + ψ(y))`, with `φ ∈ L¹(μ)` and `ψ ∈ L¹(ν)`, is the
-minimizer: `log (dπ/dR)` then integrates to the same value `∫ φ dμ + ∫ ψ dν` against every
-coupling, which is the hypothesis of Csiszár's Pythagorean identity
-`TauCeti.klDiv_eq_klDiv_add_klDiv`. This is the sufficiency half of the characterisation of the
-Schrödinger minimizer by its density; the converse, that the minimizer has such a density, needs
-further hypotheses and is not part of this file. For a reference measure with bounded log-density
-against `μ.prod ν` it is proved in
-`TauCeti/MeasureTheory/OptimalTransport/Entropic/SchroedingerSystem.lean`. The potentials are
-measurable functions rather than almost everywhere defined ones, since the density is taken
-against `R` and not against the marginals.
+The potentials $`\varphi` and $`\psi` are the dual side of the problem. A coupling whose density
+against the reference factorises as $`\exp (\varphi(x) + \psi(y))`, with $`\varphi \in L^1(\mu)` and
+$`\psi \in L^1(\nu)`, is the minimizer: $`\log(d\pi/dR)` then integrates to the same value
+$`\int \varphi \, d\mu + \int \psi \, d\nu` against every coupling, which is the hypothesis of
+Csiszár's Pythagorean identity {name}`TauCeti.klDiv_eq_klDiv_add_klDiv`. This is the sufficiency
+half of the characterisation of the Schrödinger minimizer by its density; the converse, that the
+minimizer has such a density, needs further hypotheses and is not part of this file. For a reference
+measure with bounded log-density against $`\mu \otimes \nu` it is proved in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Entropic.SchroedingerSystem`. The
+potentials are measurable functions rather than almost everywhere defined ones, since the density is
+taken against $`R` and not against the marginals.
 
 ## References
 
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, Columbia University, 2021,
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, Columbia University, 2021,
   for the regularised problem, its Gibbs reference measure, and the reduction to minimising
   relative entropy, and Theorem 2.1 for the product form of the minimizer's density and the
   uniqueness of its potentials up to a constant.
 * C. Léonard, *A survey of the Schrödinger problem and some of its connections with optimal
   transport*, Discrete Contin. Dyn. Syst. 34 (2014), for the static Schrödinger problem.
-* I. Csiszár, *I-divergence geometry of probability distributions and minimization problems*,
+* I. Csiszár, _I-divergence geometry of probability distributions and minimization problems_,
   Ann. Probability 3 (1975), 146–158, Theorem 2.1, whose existence argument for entropy
   minimizers over convex sets closed in total variation is followed here, and for the
   Pythagorean identity of relative entropy.
 * J. Feydy, T. Séjourné, F.-X. Vialard, S. Amari, A. Trouvé and G. Peyré,
-  *Interpolating between optimal transport and MMD using Sinkhorn divergences*, AISTATS 2019,
+  _Interpolating between optimal transport and MMD using Sinkhorn divergences_, AISTATS 2019,
   Proposition 2, for separate convexity of entropic transport.
 -/
 
@@ -157,9 +172,10 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 
 /-! ### The static Schrödinger problem -/
 
-/-- The value of the static Schrödinger problem with reference measure `R`: the infimum of the
-relative entropy `klDiv π R` over the couplings `π` of `μ` and `ν`. It is `∞` when `μ` and `ν`
-have no coupling, or no coupling of finite relative entropy. -/
+/-- The value of the static Schrödinger problem with reference measure {lean}`R`: the infimum of the
+relative entropy {forward_lean}`klDiv π R` over the couplings $`\pi` of {lean}`μ` and {lean}`ν`. It
+is $`\infty` when {lean}`μ` and {lean}`ν` have no coupling, or no coupling of finite relative
+entropy. -/
 def schroedingerValue (R : Measure (X × Y)) (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
   ⨅ (π : Measure (X × Y)) (_ : IsCoupling π μ ν), klDiv π R
 
@@ -183,8 +199,8 @@ theorem schroedingerValue_lt_iff :
     schroedingerValue R μ ν < a ↔ ∃ π, IsCoupling π μ ν ∧ klDiv π R < a := by
   simp only [schroedingerValue, iInf_lt_iff, exists_prop]
 
-/-- With the product of the marginals as reference, the Schrödinger value is `0`: the product
-coupling has zero relative entropy. By `InformationTheory.klDiv_eq_zero_iff` it is the only
+/-- With the product of the marginals as reference, the Schrödinger value is $`0`: the product
+coupling has zero relative entropy. By {name}`InformationTheory.klDiv_eq_zero_iff` it is the only
 coupling attaining this value. -/
 @[simp]
 theorem schroedingerValue_prod [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
@@ -192,10 +208,10 @@ theorem schroedingerValue_prod [IsProbabilityMeasure μ] [IsProbabilityMeasure �
   nonpos_iff_eq_zero.1 <| (schroedingerValue_le_klDiv (isCoupling_prod μ ν) _).trans_eq
     (klDiv_self _)
 
-/-- **Uniqueness of a finite-entropy Schrödinger minimizer.** For a finite reference and finite
+/-- *Uniqueness of a finite-entropy Schrödinger minimizer.* For a finite reference and finite
 source measure, any two couplings attaining a finite Schrödinger value agree. This applies on
 arbitrary measurable spaces; existence is
-`TauCeti.exists_isCoupling_klDiv_eq_schroedingerValue`. -/
+{forward}`TauCeti.exists_isCoupling_klDiv_eq_schroedingerValue`. -/
 theorem IsCoupling.eq_of_klDiv_eq_schroedingerValue [IsFiniteMeasure μ] [IsFiniteMeasure R]
     (hπ : IsCoupling π μ ν) {σ : Measure (X × Y)} (hσ : IsCoupling σ μ ν)
     (hπval : klDiv π R = schroedingerValue R μ ν)
@@ -212,9 +228,9 @@ theorem IsCoupling.eq_of_klDiv_eq_schroedingerValue [IsFiniteMeasure μ] [IsFini
     ENNReal.coe_one, one_mul] at hlt
   exact (not_lt_of_ge (schroedingerValue_le_klDiv hmix R)) hlt
 
-/-- **Near-minimizers are close in total variation.** Two couplings whose relative entropies
-exceed a finite Schrödinger value by at most `t ^ 2` have densities with respect to the
-reference within `t * (2 * μ univ + 2)` of each other in `L¹`. -/
+/-- *Near-minimizers are close in total variation.* Two couplings whose relative entropies
+exceed a finite Schrödinger value by at most $`t^2` have densities with respect to the
+reference within {lean}`t * (2 * μ Set.univ + 2)` of each other in $`L^1`. -/
 private theorem eLpNorm_toReal_rnDeriv_sub_le [IsFiniteMeasure μ] [IsFiniteMeasure R]
     (hS : schroedingerValue R μ ν ≠ ∞) (hπ : IsCoupling π μ ν) {σ : Measure (X × Y)}
     (hσ : IsCoupling σ μ ν) {t : ℝ≥0}
@@ -249,11 +265,11 @@ private theorem eLpNorm_toReal_rnDeriv_sub_le [IsFiniteMeasure μ] [IsFiniteMeas
   exact (ENNReal.mul_le_mul_iff_right (by simpa using ht) (by simp)).1
     (ENNReal.le_of_add_le_add_right (by finiteness) h1)
 
-/-- **Existence of the Schrödinger minimizer.** For a finite reference measure and a finite
+/-- *Existence of the Schrödinger minimizer.* For a finite reference measure and a finite
 source measure, a finite Schrödinger value is attained by a coupling. No topology, separability
-or normalization is needed: the measurable spaces are arbitrary, and `R` need not be a
-probability measure. Together with `TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue`, the
-minimizer is unique; see `TauCeti.existsUnique_isCoupling_klDiv_eq_schroedingerValue`. -/
+or normalization is needed: the measurable spaces are arbitrary, and {lean}`R` need not be a
+probability measure. Together with {name}`TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue`, the
+minimizer is unique; see {forward}`TauCeti.existsUnique_isCoupling_klDiv_eq_schroedingerValue`. -/
 theorem exists_isCoupling_klDiv_eq_schroedingerValue [IsFiniteMeasure μ] [IsFiniteMeasure R]
     (h : schroedingerValue R μ ν ≠ ∞) :
     ∃ π, IsCoupling π μ ν ∧ klDiv π R = schroedingerValue R μ ν := by
@@ -305,7 +321,7 @@ theorem exists_isCoupling_klDiv_eq_schroedingerValue [IsFiniteMeasure μ] [IsFin
   exact (klDiv_withDensity_le_liminf hlim).trans
     ((liminf_le_liminf (Eventually.of_forall fun n ↦ (hπS n).le)).trans_eq hεlim.liminf_eq)
 
-/-- **Existence and uniqueness of the Schrödinger minimizer.** For a finite reference measure and
+/-- *Existence and uniqueness of the Schrödinger minimizer.* For a finite reference measure and
 a finite source measure, a finite Schrödinger value is attained by exactly one coupling. -/
 theorem existsUnique_isCoupling_klDiv_eq_schroedingerValue [IsFiniteMeasure μ]
     [IsFiniteMeasure R] (h : schroedingerValue R μ ν ≠ ∞) :
@@ -319,9 +335,9 @@ section Potentials
 
 variable {φ φ' : X → ℝ} {ψ ψ' : Y → ℝ}
 
-/-- The log-likelihood ratio of a measure with density `exp (φ(x) + ψ(y))` against `R` is
-`φ(x) + ψ(y)`. Against a coupling of `μ` and `ν` it is integrable, with the integral
-`kantorovichDualValue μ ν φ ψ` of the two potentials. -/
+/-- The log-likelihood ratio of a measure with density $`\exp (\varphi(x) + \psi(y))` against
+{lean}`R` is $`\varphi(x) + \psi(y)`. Against a coupling of {lean}`μ` and {lean}`ν` it is
+integrable, with the integral {lean}`kantorovichDualValue μ ν φ ψ` of the two potentials. -/
 private theorem integrable_llr_withDensity_exp_and_integral_eq [SigmaFinite R]
     {σ : Measure (X × Y)} (hσ : IsCoupling σ μ ν) (hφ : Measurable φ) (hψ : Measurable ψ)
     (hφi : Integrable φ μ) (hψi : Integrable ψ ν) (hσR : σ ≪ R) :
@@ -332,10 +348,11 @@ private theorem integrable_llr_withDensity_exp_and_integral_eq [SigmaFinite R]
   exact ⟨(integrable_congr hllr).2 (hσ.integrable_add_split hφi hψi),
     (integral_congr_ae hllr).trans (kantorovichDualValue_eq_integral hσ hφi hψi).symm⟩
 
-/-- **The Pythagorean identity of the Schrödinger problem.** Let `π` be a coupling of `μ` and `ν`
-whose density against the finite reference `R` is `exp (φ(x) + ψ(y))`, for measurable potentials
-`φ ∈ L¹(μ)` and `ψ ∈ L¹(ν)`. Then every coupling `γ` of `μ` and `ν` satisfies
-`klDiv γ R = klDiv γ π + klDiv π R`. -/
+/-- *The Pythagorean identity of the Schrödinger problem.* Let {lean}`π` be a coupling of {lean}`μ`
+and {lean}`ν` whose density against the finite reference {lean}`R` is
+$`\exp (\varphi(x) + \psi(y))`, for measurable potentials $`\varphi \in L^1(\mu)` and
+$`\psi \in L^1(\nu)`. Then every coupling {lean}`γ` of {lean}`μ` and {lean}`ν` satisfies
+{lean}`klDiv γ R = klDiv γ π + klDiv π R`. -/
 theorem IsCoupling.klDiv_eq_klDiv_add_klDiv_of_eq_withDensity [IsFiniteMeasure μ]
     [IsFiniteMeasure R] {γ : Measure (X × Y)} (hγ : IsCoupling γ μ ν) (hπ : IsCoupling π μ ν)
     (hπR : π = R.withDensity fun z ↦ ENNReal.ofReal (Real.exp (φ z.1 + ψ z.2)))
@@ -354,9 +371,9 @@ theorem IsCoupling.klDiv_eq_klDiv_add_klDiv_of_eq_withDensity [IsFiniteMeasure �
   rw [← hπR] at hγi hγv hπi hπv
   exact klDiv_eq_klDiv_add_klDiv (hγR.trans hRπ) hπR' hγi hπi (hγv.trans hπv.symm)
 
-/-- The relative entropy of a coupling with density `exp (φ(x) + ψ(y))` against `R` is the dual
-value `∫ φ dμ + ∫ ψ dν` of its potentials, corrected by the difference of the masses of `R` and
-`μ`. -/
+/-- The relative entropy of a coupling with density $`\exp (\varphi(x) + \psi(y))` against {lean}`R`
+is the dual value $`\int \varphi \, d\mu + \int \psi \, d\nu` of its potentials, corrected by the
+difference of the masses of {lean}`R` and {lean}`μ`. -/
 theorem IsCoupling.klDiv_eq_ofReal_of_eq_withDensity [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν)
     (hπR : π = R.withDensity fun z ↦ ENNReal.ofReal (Real.exp (φ z.1 + ψ z.2)))
@@ -377,8 +394,8 @@ theorem IsCoupling.klDiv_eq_ofReal_of_eq_withDensity [IsFiniteMeasure μ]
   rw [klDiv_of_ac_of_integrable hπR' hπi, hπv, measureReal_def π, ← hπ.measure_univ_left,
     ← measureReal_def]
 
-/-- The real number in `TauCeti.IsCoupling.klDiv_eq_ofReal_of_eq_withDensity` is nonnegative: it is
-the real form of a relative entropy. -/
+/-- The real number in {name}`TauCeti.IsCoupling.klDiv_eq_ofReal_of_eq_withDensity` is nonnegative:
+it is the real form of a relative entropy. -/
 private theorem IsCoupling.kantorovichDualValue_add_sub_nonneg_of_eq_withDensity
     [IsFiniteMeasure μ] [IsFiniteMeasure R] (hπ : IsCoupling π μ ν)
     (hπR : π = R.withDensity fun z ↦ ENNReal.ofReal (Real.exp (φ z.1 + ψ z.2)))
@@ -391,10 +408,11 @@ private theorem IsCoupling.kantorovichDualValue_add_sub_nonneg_of_eq_withDensity
   have := integral_llr_add_sub_measure_univ_nonneg hπR' hπi
   rwa [hπv, measureReal_def π, ← hπ.measure_univ_left, ← measureReal_def] at this
 
-/-- **A product density certifies the Schrödinger minimizer.** A coupling `π` of `μ` and `ν`
-whose density against the finite reference `R` is `exp (φ(x) + ψ(y))`, for measurable
-potentials `φ ∈ L¹(μ)` and `ψ ∈ L¹(ν)`, attains the Schrödinger value. By
-`TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue` it is the only coupling to do so. -/
+/-- *A product density certifies the Schrödinger minimizer.* A coupling {lean}`π` of {lean}`μ` and
+{lean}`ν` whose density against the finite reference {lean}`R` is $`\exp (\varphi(x) + \psi(y))`,
+for measurable potentials $`\varphi \in L^1(\mu)` and $`\psi \in L^1(\nu)`, attains the Schrödinger
+value. By {name}`TauCeti.IsCoupling.eq_of_klDiv_eq_schroedingerValue` it is the only coupling to do
+so. -/
 theorem IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity [IsFiniteMeasure μ]
     [IsFiniteMeasure R] (hπ : IsCoupling π μ ν)
     (hπR : π = R.withDensity fun z ↦ ENNReal.ofReal (Real.exp (φ z.1 + ψ z.2)))
@@ -405,11 +423,13 @@ theorem IsCoupling.klDiv_eq_schroedingerValue_of_eq_withDensity [IsFiniteMeasure
       exact le_add_self)
     (schroedingerValue_le_klDiv hπ R)
 
-/-- **The value of the Schrödinger problem from its potentials.** If some coupling of `μ` and `ν`
-has density `exp (φ(x) + ψ(y))` against the finite reference `R`, for measurable potentials
-`φ ∈ L¹(μ)` and `ψ ∈ L¹(ν)`, then the Schrödinger value is the dual value
-`∫ φ dμ + ∫ ψ dν` of the potentials, corrected by the difference of the masses of `R` and `μ`.
-For probability measures `μ` and `R` the correction vanishes. -/
+/-- *The value of the Schrödinger problem from its potentials.* If some coupling of {lean}`μ` and
+{lean}`ν` has density $`\exp (\varphi(x) + \psi(y))` against the finite reference {lean}`R`, for
+measurable potentials $`\varphi \in L^1(\mu)` and $`\psi \in L^1(\nu)`, then the Schrödinger value
+is the dual value $`\int \varphi \, d\mu + \int \psi \, d\nu` of the potentials, corrected by the
+difference of the masses of {lean}`R` and {lean}`μ`. For probability measures {lean}`μ` and
+{lean}`R` the correction vanishes.
+-/
 theorem schroedingerValue_eq_ofReal_of_eq_withDensity [IsFiniteMeasure μ] [IsFiniteMeasure R]
     (hπ : IsCoupling π μ ν)
     (hπR : π = R.withDensity fun z ↦ ENNReal.ofReal (Real.exp (φ z.1 + ψ z.2)))
@@ -419,10 +439,10 @@ theorem schroedingerValue_eq_ofReal_of_eq_withDensity [IsFiniteMeasure μ] [IsFi
   rw [← hπ.klDiv_eq_schroedingerValue_of_eq_withDensity hπR hφ hψ hφi hψi,
     hπ.klDiv_eq_ofReal_of_eq_withDensity hπR hφ hψ hφi hψi]
 
-/-- **Uniqueness of the Schrödinger potentials.** If a reference measure `R` dominates the
+/-- *Uniqueness of the Schrödinger potentials.* If a reference measure {lean}`R` dominates the
 product of the nonzero marginals, two pairs of potentials that give the same density
-`exp (φ(x) + ψ(y))` against `R` differ by one additive constant, `μ`- and `ν`-almost everywhere:
-`φ = φ' + a` and `ψ = ψ' - a`. -/
+$`\exp (\varphi(x) + \psi(y))` against {lean}`R` differ by one additive constant, {lean}`μ`- and
+{lean}`ν`-almost everywhere: $`\varphi = \varphi' + a` and $`\psi = \psi' - a`. -/
 theorem exists_ae_eq_add_const_of_withDensity_exp_eq [SFinite ν] [SigmaFinite R] (hμ : μ ≠ 0)
     (hν : ν ≠ 0) (hR : μ.prod ν ≪ R) (hφ : Measurable φ) (hψ : Measurable ψ)
     (hφ' : Measurable φ') (hψ' : Measurable ψ')
@@ -442,9 +462,11 @@ end Potentials
 
 /-! ### Entropically regularised transport -/
 
-/-- The entropically regularised transport cost of `μ` and `ν` for the cost `c` at temperature
-`ε`: the infimum of `∫⁻ z, c z ∂π + ε * klDiv π (μ.prod ν)` over the couplings `π` of `μ` and
-`ν`. It is `∞` when `μ` and `ν` have no coupling. -/
+/-- The entropically regularised transport cost of {lean}`μ` and {lean}`ν` for the cost {lean}`c` at
+temperature {lean}`ε`: the infimum of
+$`\int^{-} c(z) \, d\pi(z) + \varepsilon \operatorname{klDiv}(\pi, \mu \otimes \nu)` over the
+couplings $`\pi` of {lean}`μ` and {lean}`ν`. It is $`\infty` when {lean}`μ` and {lean}`ν` have no
+coupling. -/
 def entropicTransportCost (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (μ : Measure X) (ν : Measure Y) :
     ℝ≥0∞ :=
   ⨅ (π : Measure (X × Y)) (_ : IsCoupling π μ ν), (∫⁻ z, c z ∂π + ε * klDiv π (μ.prod ν))
@@ -490,30 +512,31 @@ theorem transportCost_le_entropicTransportCost :
   exact iInf₂_mono fun _ _ ↦ le_self_add
 
 /-- The regularised transport cost of two probability measures is at most the cost of their product
-coupling, whose relative entropy against `μ.prod ν` vanishes. -/
+coupling, whose relative entropy against {lean}`μ.prod ν` vanishes. -/
 theorem entropicTransportCost_le_lintegral_prod [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) : entropicTransportCost c ε μ ν ≤ ∫⁻ z, c z ∂μ.prod ν :=
   (entropicTransportCost_le (isCoupling_prod μ ν) c ε).trans_eq (by simp [klDiv_self])
 
-/-- For a cost of finite integral against `μ.prod ν`, the regularised transport cost of two
+/-- For a cost of finite integral against {lean}`μ.prod ν`, the regularised transport cost of two
 probability measures is finite, by the product-coupling bound. -/
 theorem entropicTransportCost_ne_top_of_lintegral_ne_top [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : ∫⁻ z, c z ∂μ.prod ν ≠ ∞) (ε : ℝ≥0) :
     entropicTransportCost c ε μ ν ≠ ∞ :=
   ne_top_of_le_ne_top hc (entropicTransportCost_le_lintegral_prod c ε)
 
-/-- For a cost bounded by `B` almost everywhere against `μ.prod ν`, the regularised transport
-cost of two probability measures is finite, by the product-coupling bound. -/
+/-- For a cost bounded by {lean}`B` almost everywhere against {lean}`μ.prod ν`, the regularised
+transport cost of two probability measures is finite, by the product-coupling bound. -/
 theorem entropicTransportCost_ne_top_of_ae_le [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {B : ℝ≥0} (hcB : ∀ᵐ z ∂μ.prod ν, c z ≤ B) (ε : ℝ≥0) :
     entropicTransportCost c ε μ ν ≠ ∞ :=
   entropicTransportCost_ne_top_of_lintegral_ne_top
     (ne_top_of_le_ne_top ENNReal.coe_ne_top (lintegral_le_const hcB)) ε
 
-/-- For a constant cost `a`, the regularised transport cost of two probability measures is `a`,
-attained by the product coupling. Since a coupling `π` pays `a + ε * klDiv π (μ.prod ν)`, at
-positive temperature and for finite `a` the product coupling is the only optimal plan, by
-`InformationTheory.klDiv_eq_zero_iff`. -/
+/-- For a constant cost {lean}`a`, the regularised transport cost of two probability measures is
+{lean}`a`, attained by the product coupling. Since a coupling $`\pi` pays
+$`a + \varepsilon \operatorname{klDiv}(\pi, \mu \otimes \nu)`, at positive temperature and for
+finite {lean}`a` the product coupling is the only optimal plan, by
+{name}`InformationTheory.klDiv_eq_zero_iff`. -/
 @[simp]
 theorem entropicTransportCost_const [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (a : ℝ≥0∞) (ε : ℝ≥0) : entropicTransportCost (fun _ ↦ a) ε μ ν = a := by
@@ -541,7 +564,7 @@ private theorem entropicTransportCost_comp_swap_le
         exact klDiv_map_le _ _ measurable_swap
 
 /-- Exchanging the two factors leaves the regularised transport cost unchanged when the cost is
-transported along `Prod.swap`. -/
+transported along {name}`Prod.swap`. -/
 theorem entropicTransportCost_comp_swap [IsFiniteMeasure μ] (c : X × Y → ℝ≥0∞) (ε : ℝ≥0)
     (ν : Measure Y) :
     entropicTransportCost (c ∘ Prod.swap) ε ν μ = entropicTransportCost c ε μ ν :=
@@ -551,15 +574,15 @@ theorem entropicTransportCost_comp_swap [IsFiniteMeasure μ] (c : X × Y → ℝ
       (fun _ hπ ↦ hπ.isFiniteMeasure_of_right) (c ∘ Prod.swap) ε
 
 /-- For a symmetric cost, the regularised transport cost is symmetric in the two marginals,
-provided `μ` is finite (`ν` inherits finiteness whenever a coupling exists). -/
+provided {lean}`μ` is finite ({lean}`ν` inherits finiteness whenever a coupling exists). -/
 theorem entropicTransportCost_comm {c : X × X → ℝ≥0∞} [IsFiniteMeasure μ]
     (hcs : c ∘ Prod.swap = c) (ε : ℝ≥0) (ν : Measure X) :
     entropicTransportCost c ε μ ν = entropicTransportCost c ε ν μ := by
   rw [← entropicTransportCost_comp_swap c ε ν, hcs]
 
-/-- A Dirac source has only the product coupling `(Measure.dirac x).prod ν` with a probability
-target `ν`, whose relative entropy vanishes, so regularisation leaves the transport cost unchanged
-without any measurability hypothesis on `c`. -/
+/-- A Dirac source has only the product coupling {lean}`(Measure.dirac x).prod ν` with a probability
+target {lean}`ν`, whose relative entropy vanishes, so regularisation leaves the transport cost
+unchanged without any measurability hypothesis on {lean}`c`. -/
 theorem entropicTransportCost_dirac_left_eq_transportCost [IsProbabilityMeasure ν]
     (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (x : X) :
     entropicTransportCost c ε (Measure.dirac x) ν = transportCost c (Measure.dirac x) ν := by
@@ -576,9 +599,9 @@ theorem entropicTransportCost_dirac_left [IsProbabilityMeasure ν] (hc : Measura
     (x : X) : entropicTransportCost c ε (Measure.dirac x) ν = ∫⁻ y, c (x, y) ∂ν := by
   rw [entropicTransportCost_dirac_left_eq_transportCost, transportCost_dirac_left hc]
 
-/-- A Dirac target has only the product coupling `μ.prod (Measure.dirac y)` with a probability
-source `μ`, so regularisation leaves the transport cost unchanged without any measurability
-hypothesis on `c`. -/
+/-- A Dirac target has only the product coupling {lean}`μ.prod (Measure.dirac y)` with a probability
+source {lean}`μ`, so regularisation leaves the transport cost unchanged without any measurability
+hypothesis on {lean}`c`. -/
 theorem entropicTransportCost_dirac_right_eq_transportCost [IsProbabilityMeasure μ]
     (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (y : Y) :
     entropicTransportCost c ε μ (Measure.dirac y) = transportCost c μ (Measure.dirac y) := by
@@ -605,10 +628,11 @@ theorem entropicTransportCost_dirac_dirac (hc : Measurable c) (ε : ℝ≥0) (x 
 
 section Convexity
 
-/-- **Convexity of entropic optimal transport in the first marginal.** For finite measures and
-nonnegative weights summing to `1`, the regularised transport cost out of `a • μ₀ + b • μ₁` is at
-most the weighted sum of the regularised transport costs out of `μ₀` and `μ₁`. No measurability of
-the cost or normalisation of the measures is required. -/
+/-- *Convexity of entropic optimal transport in the first marginal.* For finite measures and
+nonnegative weights summing to $`1`, the regularised transport cost out of
+$`a \cdot \mu_0 + b \cdot \mu_1` is at most the weighted sum of the regularised transport costs out
+of {lean}`μ₀` and {lean}`μ₁`. No measurability of the cost or normalisation of the measures is
+required. -/
 theorem entropicTransportCost_smul_add_smul_left_le {μ₀ μ₁ : Measure X} {ν : Measure Y}
     [IsFiniteMeasure μ₀] [IsFiniteMeasure μ₁] [IsFiniteMeasure ν] {a b : ℝ≥0} (hab : a + b = 1)
     (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) :
@@ -648,7 +672,7 @@ theorem entropicTransportCost_smul_add_smul_left_le {μ₀ μ₁ : Measure X} {�
               ((a : ℝ≥0∞) + b) * δ := by ring
           _ = _ := by rw [hab', one_mul]
 
-/-- **Convexity of entropic optimal transport in the second marginal.** -/
+/-- *Convexity of entropic optimal transport in the second marginal.* -/
 theorem entropicTransportCost_smul_add_smul_right_le {μ : Measure X} {ν₀ ν₁ : Measure Y}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν₀] [IsFiniteMeasure ν₁] {a b : ℝ≥0} (hab : a + b = 1)
     (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) :
@@ -658,7 +682,7 @@ theorem entropicTransportCost_smul_add_smul_right_le {μ : Measure X} {ν₀ ν�
     ← entropicTransportCost_comp_swap c ε ν₀, ← entropicTransportCost_comp_swap c ε ν₁]
   exact entropicTransportCost_smul_add_smul_left_le hab (c ∘ Prod.swap) ε
 
-/-- **Convexity of real-valued entropic optimal transport in the first marginal.** -/
+/-- *Convexity of real-valued entropic optimal transport in the first marginal.* -/
 theorem toReal_entropicTransportCost_smul_add_smul_left_le {μ₀ μ₁ : Measure X} {ν : Measure Y}
     [IsFiniteMeasure μ₀] [IsFiniteMeasure μ₁] [IsFiniteMeasure ν] {a b : ℝ≥0} (hab : a + b = 1)
     {c : X × Y → ℝ≥0∞} {ε : ℝ≥0} (h₀ : entropicTransportCost c ε μ₀ ν ≠ ∞)
@@ -673,7 +697,7 @@ theorem toReal_entropicTransportCost_smul_add_smul_left_le {μ₀ μ₁ : Measur
   rwa [ENNReal.toReal_add ha₀ hb₁, ENNReal.toReal_mul, ENNReal.toReal_mul,
     ENNReal.coe_toReal, ENNReal.coe_toReal] at hle
 
-/-- **Convexity of real-valued entropic optimal transport in the second marginal.** -/
+/-- *Convexity of real-valued entropic optimal transport in the second marginal.* -/
 theorem toReal_entropicTransportCost_smul_add_smul_right_le {μ : Measure X} {ν₀ ν₁ : Measure Y}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν₀] [IsFiniteMeasure ν₁] {a b : ℝ≥0} (hab : a + b = 1)
     {c : X × Y → ℝ≥0∞} {ε : ℝ≥0} (h₀ : entropicTransportCost c ε μ ν₀ ≠ ∞)
@@ -690,11 +714,13 @@ end Convexity
 
 /-! ### The Gibbs reformulation -/
 
-/-- **The Gibbs identity.** For probability measures `μ` and `ν`, a cost `c` finite
-`μ.prod ν`-almost everywhere, and a positive temperature `ε`, every probability measure `π` on
-`X × Y` satisfies `∫ c dπ + ε * klDiv π (μ ⊗ ν) = ε * klDiv π R - ε * log Z`, where
-`Z = ∫ e^{-c/ε} d(μ ⊗ ν)` and `R = Z⁻¹ e^{-c/ε} (μ ⊗ ν)` is the Gibbs measure, written as the
-tilted measure `(μ.prod ν).tilted fun z ↦ -((c z).toReal / ε)`. Both sides may be `∞`. -/
+/-- *The Gibbs identity.* For probability measures {lean}`μ` and {lean}`ν`, a cost {lean}`c` finite
+{lean}`μ.prod ν`-almost everywhere, and a positive temperature {lean}`ε`, every probability measure
+{lean}`π` on $`X \times Y` satisfies
+$`\int c \, d\pi + \varepsilon \operatorname{klDiv}(\pi, \mu \otimes \nu) = \varepsilon \operatorname{klDiv}(\pi, R) - \varepsilon \log Z`,
+where $`Z = \int e^{-c/\varepsilon} \, d(\mu \otimes \nu)` and
+$`R = Z^{-1} e^{-c/\varepsilon} (\mu \otimes \nu)` is the Gibbs measure, written as the tilted
+measure {lean}`(μ.prod ν).tilted fun z ↦ -((c z).toReal / ε)`. Both sides may be $`\infty`. -/
 theorem lintegral_add_mul_klDiv_eq_mul_klDiv_tilted [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] [IsProbabilityMeasure π] (hc : AEMeasurable c (μ.prod ν))
     (hc_top : ∀ᵐ z ∂μ.prod ν, c z ≠ ∞) (hε : ε ≠ 0) :
@@ -717,10 +743,11 @@ theorem lintegral_add_mul_klDiv_eq_mul_klDiv_tilted [IsProbabilityMeasure μ]
   rw [← hcost, ← mul_add, ← klDiv_tilted_neg_add_ofReal_neg_log
     (hc.ennreal_toReal.div_const _) (ae_of_all _ fun z ↦ by positivity), mul_add]
 
-/-- **The Gibbs reformulation of entropic transport.** For probability measures `μ` and `ν`, a
-cost `c` finite `μ.prod ν`-almost everywhere, and a positive temperature `ε`, the regularised
-transport cost is `ε` times the value of the Schrödinger problem with the Gibbs reference
-measure `R = Z⁻¹ e^{-c/ε} (μ ⊗ ν)`, plus the free energy `-ε log Z`. -/
+/-- *The Gibbs reformulation of entropic transport.* For probability measures {lean}`μ` and
+{lean}`ν`, a cost {lean}`c` finite {lean}`μ.prod ν`-almost everywhere, and a positive temperature
+{lean}`ε`, the regularised transport cost is {lean}`ε` times the value of the Schrödinger problem
+with the Gibbs reference measure $`R = Z^{-1} e^{-c/\varepsilon} (\mu \otimes \nu)`, plus the free
+energy $`-\varepsilon \log Z`. -/
 theorem entropicTransportCost_eq_mul_schroedingerValue_add [IsProbabilityMeasure μ]
     (hc : AEMeasurable c (μ.prod ν))
     (hc_top : ∀ᵐ z ∂μ.prod ν, c z ≠ ∞) (hε : ε ≠ 0) :
@@ -735,9 +762,10 @@ theorem entropicTransportCost_eq_mul_schroedingerValue_add [IsProbabilityMeasure
   have := hπ.isProbabilityMeasure_right
   exact lintegral_add_mul_klDiv_eq_mul_klDiv_tilted hc hc_top hε
 
-/-- A coupling is optimal for the regularised transport problem at positive temperature exactly
-when it is optimal for the Schrödinger problem with the Gibbs reference measure
-`R = Z⁻¹ e^{-c/ε} (μ ⊗ ν)`, for a cost finite `μ.prod ν`-almost everywhere. -/
+/-- A coupling is optimal for the regularised transport problem at positive temperature exactly when
+it is optimal for the Schrödinger problem with the Gibbs reference measure
+$`R = Z^{-1} e^{-c/\varepsilon} (\mu \otimes \nu)`, for a cost finite {lean}`μ.prod ν`-almost
+everywhere. -/
 theorem lintegral_add_mul_klDiv_eq_entropicTransportCost_iff [IsProbabilityMeasure μ]
     (hπ : IsCoupling π μ ν) (hc : AEMeasurable c (μ.prod ν))
     (hc_top : ∀ᵐ z ∂μ.prod ν, c z ≠ ∞) (hε : ε ≠ 0) :
@@ -757,9 +785,10 @@ section GibbsPotentials
 
 variable {φ : X → ℝ} {ψ : Y → ℝ}
 
-/-- A plan with density `exp ((φ(x) + ψ(y) - c(x, y)) / ε)` against `μ.prod ν` has density
-`exp (φ(x) / ε + log Z + ψ(y) / ε)` against the Gibbs measure
-`R = Z⁻¹ e^{-c/ε} (μ ⊗ ν)`, where `Z = ∫ e^{-c/ε} d(μ ⊗ ν)`. -/
+/-- A plan with density $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` against
+{lean}`μ.prod ν` has density $`\exp (\varphi(x) / \varepsilon + \log Z + \psi(y) / \varepsilon)`
+against the Gibbs measure $`R = Z^{-1} e^{-c/\varepsilon} (\mu \otimes \nu)`, where
+$`Z = \int e^{-c/\varepsilon} \, d(\mu \otimes \nu)`. -/
 private theorem eq_withDensity_tilted_of_eq_withDensity [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : AEMeasurable c (μ.prod ν))
     (hπc : π = (μ.prod ν).withDensity fun z ↦
@@ -782,7 +811,8 @@ private theorem eq_withDensity_tilted_of_eq_withDensity [IsProbabilityMeasure μ
     ring
   rw [hexponent, Real.exp_sub, Real.exp_add, Real.exp_log hZ, div_mul_eq_mul_div]
 
-/-- Changing the potentials on null sets does not change a Gibbs density against `μ.prod ν`. -/
+/-- Changing the potentials on null sets does not change a Gibbs density against {lean}`μ.prod ν`.
+-/
 private theorem withDensity_exp_congr_ae {φ₀ : X → ℝ} {ψ₀ : Y → ℝ}
     (hφ : φ =ᵐ[μ] φ₀) (hψ : ψ =ᵐ[ν] ψ₀) :
     ((μ.prod ν).withDensity fun z ↦
@@ -795,10 +825,11 @@ private theorem withDensity_exp_congr_ae {φ₀ : X → ℝ} {ψ₀ : Y → ℝ}
   simp only [Function.comp_apply] at h₁ h₂
   rw [h₁, h₂]
 
-/-- **A Gibbs density certifies the entropic optimal plan.** For probability measures `μ` and
-`ν`, a cost `c` finite `μ.prod ν`-almost everywhere, and a positive temperature `ε`, a coupling
-`π` whose density against `μ.prod ν` is `exp ((φ(x) + ψ(y) - c(x, y)) / ε)`, for potentials
-`φ ∈ L¹(μ)` and `ψ ∈ L¹(ν)`, is optimal for the regularised transport problem. -/
+/-- *A Gibbs density certifies the entropic optimal plan.* For probability measures {lean}`μ` and
+{lean}`ν`, a cost {lean}`c` finite {lean}`μ.prod ν`-almost everywhere, and a positive temperature
+{lean}`ε`, a coupling {lean}`π` whose density against {lean}`μ.prod ν` is
+$`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)`, for potentials $`\varphi \in L^1(\mu)` and
+$`\psi \in L^1(\nu)`, is optimal for the regularised transport problem. -/
 theorem IsCoupling.lintegral_add_mul_klDiv_eq_entropicTransportCost_of_eq_withDensity
     [IsProbabilityMeasure μ] (hπ : IsCoupling π μ ν)
     (hc : AEMeasurable c (μ.prod ν)) (hc_top : ∀ᵐ z ∂μ.prod ν, c z ≠ ∞) (hε : ε ≠ 0)
@@ -823,11 +854,12 @@ theorem IsCoupling.lintegral_add_mul_klDiv_eq_entropicTransportCost_of_eq_withDe
     ((hφ.div_const _).add_const _) (hψ.div_const _) ((hφi.div_const _).add (integrable_const _))
     (hψi.div_const _)
 
-/-- **The entropic transport cost from its potentials.** For probability measures `μ` and `ν`,
-a cost `c` finite `μ.prod ν`-almost everywhere, and a positive temperature `ε`, if some coupling
-has density `exp ((φ(x) + ψ(y) - c(x, y)) / ε)` against `μ.prod ν`, for potentials
-`φ ∈ L¹(μ)` and `ψ ∈ L¹(ν)`, then the regularised transport cost is the dual value
-`∫ φ dμ + ∫ ψ dν` of the potentials. -/
+/-- *The entropic transport cost from its potentials.* For probability measures {lean}`μ` and
+{lean}`ν`, a cost {lean}`c` finite {lean}`μ.prod ν`-almost everywhere, and a positive temperature
+{lean}`ε`, if some coupling has density $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)`
+against {lean}`μ.prod ν`, for potentials $`\varphi \in L^1(\mu)` and $`\psi \in L^1(\nu)`, then the
+regularised transport cost is the dual value $`\int \varphi \, d\mu + \int \psi \, d\nu` of the
+potentials. -/
 theorem entropicTransportCost_eq_ofReal_of_eq_withDensity [IsProbabilityMeasure μ]
     (hπ : IsCoupling π μ ν) (hc : AEMeasurable c (μ.prod ν))
     (hc_top : ∀ᵐ z ∂μ.prod ν, c z ≠ ∞) (hε : ε ≠ 0)

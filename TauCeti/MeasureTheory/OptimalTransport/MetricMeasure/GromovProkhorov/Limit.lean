@@ -7,25 +7,28 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovProkhorov
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure limits of metric couplings
 
-For a finite measure on the source and a target equipped with its Borel σ-algebra, metric
-couplings whose glued Lévy–Prokhorov terms are eventually bounded by errors tending to zero, and
-whose selection cross distances are eventually bounded by the same errors outside sets whose
-source measure tends to zero, identify the measures on their two carriers through any
-a.e.-measurable limit in measure of the selections. This supplies the measure half of
-`TauCeti.areMeasuredIsometric_of_forall_exists_ghpCost_lt`.
+For a finite measure on the source and a target equipped with its Borel σ-algebra, metric couplings
+whose glued Lévy–Prokhorov terms are eventually bounded by errors tending to zero, and whose
+selection cross distances are eventually bounded by the same errors outside sets whose source
+measure tends to zero, identify the measures on their two carriers through any a.e.-measurable limit
+in measure of the selections. This supplies the measure half of
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovHausdorffProkhorov.Separation")}`TauCeti.areMeasuredIsometric_of_forall_exists_ghpCost_lt`.
 
 ## Main results
 
-* `TauCeti.measure_map_eq_of_tendstoInMeasure`: for a finite source measure and a Borel target,
-  couplings whose glued Lévy–Prokhorov terms are eventually bounded by errors tending to zero, and
-  whose selection cross distances are eventually bounded by the same errors outside sets whose
-  source measure tends to zero, make an a.e.-measurable limit in measure of selections push the
-  source measure to the target measure. Finiteness of the target measure follows from the vanishing
-  Lévy–Prokhorov edistance.
+* {forward}`TauCeti.measure_map_eq_of_tendstoInMeasure`: for a finite source measure and a Borel
+  target, couplings whose glued Lévy–Prokhorov terms are eventually bounded by errors tending to
+  zero, and whose selection cross distances are eventually bounded by the same errors outside sets
+  whose source measure tends to zero, make an a.e.-measurable limit in measure of selections push
+  the source measure to the target measure. Finiteness of the target measure follows from the
+  vanishing Lévy–Prokhorov edistance.
 
 ## Implementation notes
 
@@ -33,7 +36,7 @@ The proof selects one index at which all hypotheses hold and both errors are sma
 single distance estimate outside a measurable hull of the exceptional sets for convergence in
 measure and the selection bound. The hull's measure is added to each Lévy–Prokhorov bound. The
 resulting equality at zero Lévy–Prokhorov edistance uses
-`MeasureTheory.eq_of_levyProkhorovEDist_eq_zero`.
+{name}`MeasureTheory.eq_of_levyProkhorovEDist_eq_zero`.
 
 ## References
 
@@ -54,10 +57,11 @@ universe u v w
 
 namespace TauCeti
 
-/-- For a metric coupling `f` whose glued Lévy–Prokhorov term and selection cross distances
-off a measurable set `M` of measure less than `δ / 3` are below `ε < δ / 3`, and a map `e`
-within `δ / 3` of the selection `g` off `M`, each of `μ.map e` and `ν` is bounded on a
-measurable set `B` by the other on the `δ`-thickening of `B`, plus `δ`. -/
+/-- For a metric coupling {lean}`f` whose glued Lévy–Prokhorov term and selection cross distances
+off a measurable set {lean}`M` of measure less than $`\delta / 3` are below
+$`\varepsilon < \delta / 3`, and a map {lean}`e` within $`\delta / 3` of the selection {lean}`g` off
+{lean}`M`, each of {lean}`μ.map e` and {lean}`ν` is bounded on a measurable set {lean}`B` by the
+other on the {lean}`δ`-thickening of {lean}`B`, plus {lean}`δ`. -/
 private theorem map_le_and_le_map_of_close_off
     {X : Type u} {Y : Type v} [PseudoEMetricSpace X] [MeasurableSpace X]
     [PseudoEMetricSpace Y] [MeasurableSpace Y]

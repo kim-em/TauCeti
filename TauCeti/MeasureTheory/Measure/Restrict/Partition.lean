@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a measure along a partition
 
 A measure is the sum of its restrictions to the fibers of a measurable countable-valued map.
-For a finite almost-everywhere partition, scaling each restriction by a factor `s i ≤ 1`
+For a finite almost-everywhere partition, scaling each restriction by a factor $`s i \le 1`
 splits it into a scaled part and a remainder. This is the form in which mass is matched cell
 by cell in transport-plan constructions.
 
 ## Main statements
 
-* `MeasureTheory.Measure.eq_sum_smul_restrict_add_sum_one_sub_smul_restrict` — for a finite
-  family `A` of null-measurable, pairwise a.e.-disjoint sets covering almost everything, and
-  factors `s i ≤ 1`, `μ = ∑ i, s i • μ.restrict (A i) + ∑ i, (1 - s i) • μ.restrict (A i)`.
-* `MeasureTheory.Measure.sum_restrict_preimage_singleton` — the sum of the restrictions to
+* {forward}`MeasureTheory.Measure.eq_sum_smul_restrict_add_sum_one_sub_smul_restrict` — for a finite
+  family $`A` of null-measurable, pairwise a.e.-disjoint sets covering almost everything, and
+  factors $`s i \le 1`,
+  $`\mu = \sum_i s(i) \cdot \mu|_{A(i)} + \sum_i (1 - s(i)) \cdot \mu|_{A(i)}`.
+* {forward}`MeasureTheory.Measure.sum_restrict_preimage_singleton` — the sum of the restrictions to
   the fibers of a measurable countable-valued map recovers the measure.
-* `MeasureTheory.Measure.ae_restrict_preimage_singleton` — on a fiber, the index is almost
+* {forward}`MeasureTheory.Measure.ae_restrict_preimage_singleton` — on a fiber, the index is almost
   everywhere equal to the fiber label.
 -/
 
@@ -33,7 +37,7 @@ open scoped ENNReal
 
 namespace MeasureTheory.Measure
 
-/-- Splitting each piece of a finite almost-everywhere partition by a factor `s i ≤ 1` splits the
+/-- Splitting each piece of a finite almost-everywhere partition by a factor $`s i \le 1` splits the
 measure into a scaled part and a remainder. -/
 theorem eq_sum_smul_restrict_add_sum_one_sub_smul_restrict {Z : Type*} [MeasurableSpace Z]
     {μ : Measure Z} {ι : Type*} [Fintype ι] {A : ι → Set Z}

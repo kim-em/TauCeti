@@ -6,74 +6,81 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of positivity on open sets
 
-Mathlib's `Metric.measure_ball_pos` says that a measure positive on nonempty open sets gives
-positive measure to every ball of positive radius. In a proper space, where balls are bounded and
-so have finite measure under a measure finite on compact sets, the same holds for the real-valued
-measure `μ.real`, and likewise for closed balls; so a set `S` with density at least `c` in a ball,
-`c μ(ball x R) ≤ μ(ball x R ∩ S)`, has `c ≤ 1`. For a locally finite measure, closed balls of
-small positive radius around a point have positive finite measure, so proportions of sets in
-shrinking balls are well behaved. Since a property holding almost everywhere holds on a dense
-set, an almost everywhere inequality between continuous functions holds everywhere. On a linear
-order without extremal elements, the same density shows that such a property holds frequently at
-`±∞`.
+Mathlib's {name}`Metric.measure_ball_pos` says that a measure positive on nonempty open sets gives
+positive measure to every ball of positive radius. In a proper space, where balls are bounded and so
+have finite measure under a measure finite on compact sets, the same holds for the real-valued
+measure $`\mu_{\mathrm{real}}`, and likewise for closed balls; so a set $`S` with density at least
+$`c` in a ball, $`c\,\mu(\operatorname{ball}(x, R)) \le \mu(\operatorname{ball}(x, R) \cap S)`, has
+$`c \le 1`. For a locally finite measure, closed balls of small positive radius around a point have
+positive finite measure, so proportions of sets in shrinking balls are well behaved. Since a
+property holding almost everywhere holds on a dense set, an almost everywhere inequality between
+continuous functions holds everywhere. On a linear order without extremal elements, the same density
+shows that such a property holds frequently at $`\pm\infty`.
 
-An almost-everywhere inclusion of an open set in another set implies inclusion in its closure.
-In particular, two almost-everywhere equal open sets have the same closure. Taking interiors
-then shows that regular open sets are determined by their almost-everywhere classes. Likewise a
-continuous function on the closure of an open set is determined by its values almost everywhere on
-the set, and two functions continuous on `closure U ∩ V`, for open `U` and `V`, which agree almost
-everywhere on `U ∩ V` agree on `closure U ∩ V`.
+An almost-everywhere inclusion of an open set in another set implies inclusion in its closure. In
+particular, two almost-everywhere equal open sets have the same closure. Taking interiors then shows
+that regular open sets are determined by their almost-everywhere classes. Likewise a continuous
+function on the closure of an open set is determined by its values almost everywhere on the set, and
+two functions continuous on $`\operatorname{closure}(U) \cap V`, for open $`U` and $`V`, which agree
+almost everywhere on $`U \cap V` agree on $`\operatorname{closure}(U) \cap V`.
 
-On a discrete space, such a measure charges every point, so the only null set is empty and
-almost everywhere means everywhere. If such a measure gives every point measure zero, on the other
-hand, it charges every punctured neighbourhood of a point, so a function tending to `∞` at a point
+On a discrete space, such a measure charges every point, so the only null set is empty and almost
+everywhere means everywhere. If such a measure gives every point measure zero, on the other hand, it
+charges every punctured neighbourhood of a point, so a function tending to $`\infty` at a point
 agrees almost everywhere near it with no function continuous there. The same holds within an open
 set whose closure contains the point, for any measure positive on nonempty open sets.
 
 ## Main results
 
-* `IsOpen.subset_closure_of_ae_le`: an open set lies in the closure of any set containing it a.e.
-* `IsOpen.closure_eq_of_ae_eq`: a.e. equal open sets have equal closures.
-* `TauCeti.Icc_subset_closure_of_ae_restrict_Ioo`: a set containing almost every point of `(a, b)`
-  is dense in `[a, b]`.
-* `IsOpen.neBot_nhdsWithin_inf_ae`: the essential limit filter `𝓝[s] x ⊓ ae μ` at a point of the
-  closure of an open set `s` is nontrivial.
-* `IsOpen.ext_closure_of_ae_eq`: a continuous function on the closure of an open set is determined
-  by its values at almost every point of the set.
-* `IsOpen.eqOn_closure_inter_of_ae_eq`: two functions continuous on `closure U ∩ V` that agree
-  almost everywhere on `U ∩ V` agree on `closure U ∩ V`.
-* `IsOpen.eqOn_diag_of_forall_ae_eq`: local continuous representatives of one function on balls
-  around the points of `closure U` glue along the diagonal.
-* `TauCeti.eq_of_ae_eq_of_interior_closure_eq`: a.e. equal regular open sets are equal.
-* `Metric.measureReal_ball_pos`: a ball of positive radius has positive real measure.
-* `Metric.measureReal_closedBall_pos`: a closed ball of positive radius has positive real
+* {forward}`IsOpen.subset_closure_of_ae_le`: an open set lies in the closure of any set containing
+  it a.e.
+* {forward}`IsOpen.closure_eq_of_ae_eq`: a.e. equal open sets have equal closures.
+* {forward}`TauCeti.Icc_subset_closure_of_ae_restrict_Ioo`: a set containing almost every point of
+  $`(a, b)` is dense in $`[a, b]`.
+* {forward}`IsOpen.neBot_nhdsWithin_inf_ae`: the essential limit filter
+  $`\mathcal{N}[s] x \sqcap ae \mu` at a point of the closure of an open set $`s` is nontrivial.
+* {forward}`IsOpen.ext_closure_of_ae_eq`: a continuous function on the closure of an open set is
+  determined by its values at almost every point of the set.
+* {forward}`IsOpen.eqOn_closure_inter_of_ae_eq`: two functions continuous on
+  $`\operatorname{closure}(U) \cap V` that agree almost everywhere on $`U \cap V` agree on
+  $`\operatorname{closure}(U) \cap V`.
+* {forward}`IsOpen.eqOn_diag_of_forall_ae_eq`: local continuous representatives of one function on
+  balls around the points of $`\operatorname{closure}(U)` glue along the diagonal.
+* {forward}`TauCeti.eq_of_ae_eq_of_interior_closure_eq`: a.e. equal regular open sets are equal.
+* {forward}`Metric.measureReal_ball_pos`: a ball of positive radius has positive real measure.
+* {forward}`Metric.measureReal_closedBall_pos`: a closed ball of positive radius has positive real
   measure.
-* `Metric.eventually_measure_closedBall_ne_zero_ne_top`: closed balls of small positive radius
-  have positive finite measure.
-* `MeasureTheory.Measure.restrict_closedBall_ne_zero_of_mul_le`: a closed ball of positive radius
-  in which a set has positive density charges the restriction of the measure to that set.
-* `MeasureTheory.Measure.pos_of_lt_mul_measure_ball`: a quantity below `ε μ(ball x R)` forces
-  `R > 0`, since the ball is empty otherwise.
-* `MeasureTheory.Measure.le_one_of_mul_measure_ball_le`: in a proper space, a lower density
-  bound `c μ(ball x R) ≤ μ(ball x R ∩ S)` at a positive radius forces `c ≤ 1`.
-* `Continuous.ae_le_iff_le`: continuous functions satisfy `f ≤ᵐ[μ] g` if and only if `f ≤ g`.
-* `ContinuousOn.le_of_ae_restrict_Ioo`: an almost everywhere upper bound on `(a, b)` for a function
-  continuous on `[a, b]` holds on `[a, b]`.
-* `ContinuousOn.le_of_ae_le`: an almost everywhere inequality on an open set `U` between functions
-  continuous on `U` holds at every point of `U`.
-* `MeasureTheory.ae_eq_top_of_discreteTopology`: on a discrete space, for a measure positive on
-  open sets, almost everywhere means everywhere.
-* `MeasureTheory.frequently_atTop_of_ae`, `MeasureTheory.frequently_atBot_of_ae`: on a linear
-  order without a maximum (minimum), a property of almost every point holds frequently at `+∞`
-  (`-∞`).
-* `TauCeti.not_continuousAt_of_tendsto_of_ae_eq`,
-  `TauCeti.not_continuousWithinAt_of_tendsto_of_ae_eq`: a function tending at a point to a filter
-  disjoint from the neighbourhoods of a value, such as `atTop`, has no almost everywhere
-  representative continuous there.
+* {forward}`Metric.eventually_measure_closedBall_ne_zero_ne_top`: closed balls of small positive
+  radius have positive finite measure.
+* {forward}`MeasureTheory.Measure.restrict_closedBall_ne_zero_of_mul_le`: a closed ball of positive
+  radius in which a set has positive density charges the restriction of the measure to that set.
+* {forward}`MeasureTheory.Measure.pos_of_lt_mul_measure_ball`: a quantity below
+  $`\varepsilon\,\mu(\operatorname{ball}(x, R))` forces $`R > 0`, since the ball is empty otherwise.
+* {forward}`MeasureTheory.Measure.le_one_of_mul_measure_ball_le`: in a proper space, a lower density
+  bound $`c\,\mu(\operatorname{ball}(x, R)) \le \mu(\operatorname{ball}(x, R) \cap S)` at a positive
+  radius forces $`c \le 1`.
+* {forward}`Continuous.ae_le_iff_le`: continuous functions satisfy $`f \le g` $`\mu`-almost
+  everywhere if and only if $`f \le g`.
+* {forward}`ContinuousOn.le_of_ae_restrict_Ioo`: an almost everywhere upper bound on $`(a, b)` for a
+  function continuous on $`[a, b]` holds on $`[a, b]`.
+* {forward}`ContinuousOn.le_of_ae_le`: an almost everywhere inequality on an open set $`U` between
+  functions continuous on $`U` holds at every point of $`U`.
+* {forward}`MeasureTheory.ae_eq_top_of_discreteTopology`: on a discrete space, for a measure
+  positive on open sets, almost everywhere means everywhere.
+* {forward}`MeasureTheory.frequently_atTop_of_ae`, {forward}`MeasureTheory.frequently_atBot_of_ae`:
+  on a linear order without a maximum (minimum), a property of almost every point holds frequently
+  at $`+\infty` ($`-\infty`).
+* {forward}`TauCeti.not_continuousAt_of_tendsto_of_ae_eq`,
+  {forward}`TauCeti.not_continuousWithinAt_of_tendsto_of_ae_eq`: a function tending at a point to a
+  filter disjoint from the neighbourhoods of a value, such as {name}`Filter.atTop`, has no almost
+  everywhere representative continuous there.
 -/
 
 public section
@@ -92,10 +99,10 @@ theorem subset_closure_of_ae_le (hs : IsOpen s) (hst : s ≤ᵐ[μ] t) : s ⊆ c
   ((Measure.dense_of_ae hst).open_subset_closure_inter hs).trans <|
     closure_mono fun _ hx => hx.2 hx.1
 
-/-- **Essential limits within an open set are nontrivial.** If `x` lies in the closure of an open
-set `s` and `μ` is positive on nonempty open sets, then the filter `𝓝[s] x ⊓ ae μ` of points of `s`
-near `x` outside a null set is nontrivial. For `s = Ioi a` on `ℝ` this is the filter of essential
-right limits. -/
+/-- *Essential limits within an open set are nontrivial.* If {lean}`x` lies in the closure of an
+open set {lean}`s` and {lean}`μ` is positive on nonempty open sets, then the filter
+{lean}`𝓝[s] x ⊓ ae μ` of points of {lean}`s` near {lean}`x` outside a null set is nontrivial. For
+$`s` equal to {name}`Set.Ioi` $`a` on $`\mathbb{R}` this is the filter of essential right limits. -/
 theorem neBot_nhdsWithin_inf_ae (hs : IsOpen s) {x : X} (hx : x ∈ closure s) :
     (𝓝[s] x ⊓ ae μ).NeBot := by
   refine inf_neBot_iff.2 fun o ho o' ho' ↦ ?_
@@ -114,8 +121,8 @@ theorem closure_eq_of_ae_eq (hs : IsOpen s) (ht : IsOpen t) (hst : s =ᵐ[μ] t)
     (closure_minimal (hs.subset_closure_of_ae_le (hst.mono fun _ h ↦ h.1)) isClosed_closure)
     (closure_minimal (ht.subset_closure_of_ae_le (hst.mono fun _ h ↦ h.2)) isClosed_closure)
 
-/-- A continuous function on the closure of an open set `U` is determined by its values at almost
-every point of `U`, for a measure which charges every nonempty open set. -/
+/-- A continuous function on the closure of an open set {lean}`U` is determined by its values at
+almost every point of {lean}`U`, for a measure which charges every nonempty open set. -/
 theorem ext_closure_of_ae_eq {Y : Type*} [TopologicalSpace Y] [T2Space Y] {U : Set X}
     (hU : IsOpen U) {f g : closure U → Y} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ᵐ x ∂μ, ∀ hx : x ∈ U, f ⟨x, subset_closure hx⟩ = g ⟨x, subset_closure hx⟩) :
@@ -137,9 +144,9 @@ theorem ext_closure_of_ae_eq {Y : Type*} [TopologicalSpace Y] [T2Space Y] {U : S
     exact this
   exact hpos.ne' hnull
 
-/-- Two functions continuous on `closure U ∩ V`, for open sets `U` and `V`, that agree almost
-everywhere on `U ∩ V` agree on `closure U ∩ V`, for a measure which charges every nonempty open
-set. -/
+/-- Two functions continuous on {lean}`closure U ∩ V`, for open sets {lean}`U` and {lean}`V`, that
+agree almost everywhere on $`U \cap V` agree on {lean}`closure U ∩ V`, for a measure which charges
+every nonempty open set. -/
 theorem eqOn_closure_inter_of_ae_eq {Y : Type*} [TopologicalSpace Y] [T2Space Y] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) {f g : X → Y} (hf : ContinuousOn f (closure U ∩ V))
     (hg : ContinuousOn g (closure U ∩ V)) (h : f =ᵐ[μ.restrict (U ∩ V)] g) :
@@ -152,11 +159,12 @@ theorem eqOn_closure_inter_of_ae_eq {Y : Type*} [TopologicalSpace Y] [T2Space Y]
 
 end IsOpen
 
-/-- **Gluing local continuous representatives.** Let `U` be an open set in a metric space and, for
-each `x ∈ closure U`, let `g x` be continuous on `closure U ∩ B(x, ρ x)` and agree with a fixed
-function `w` almost everywhere on `U ∩ B(x, ρ x)`. Then the diagonal `y ↦ g y y` agrees with
-`g x` on `closure U ∩ B(x, ρ x)`: two such representatives agree almost everywhere on `U` where
-their balls meet, so by continuity they agree on `closure U` there. -/
+/-- *Gluing local continuous representatives.* Let {lean}`U` be an open set in a metric space and,
+for each {lean}`x ∈ closure U`, let {lean}`g x` be continuous on
+$`\operatorname{closure}(U) \cap B(x, \rho(x))` and agree with a fixed function {lean}`w` almost
+everywhere on $`U \cap B(x, \rho x)`. Then the diagonal $`y \mapsto g y y` agrees with {lean}`g x`
+on $`\operatorname{closure}(U) \cap B(x, \rho(x))`: two such representatives agree almost everywhere
+on {lean}`U` where their balls meet, so by continuity they agree on {lean}`closure U` there. -/
 theorem IsOpen.eqOn_diag_of_forall_ae_eq {X Y : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
     {μ : Measure X} [μ.IsOpenPosMeasure] [TopologicalSpace Y] [T2Space Y] {U : Set X}
     (hU : IsOpen U) {ρ : X → ℝ} (hρ : ∀ x ∈ closure U, 0 < ρ x) {w : X → Y} {g : X → X → Y}
@@ -178,7 +186,7 @@ theorem IsOpen.eqOn_diag_of_forall_ae_eq {X Y : Type*} [PseudoMetricSpace X] [Me
 
 namespace TauCeti
 
-/-- A set containing almost every point of a nonempty open interval `(a, b)` is dense in `[a, b]`,
+/-- A set containing almost every point of a nonempty open interval $`(a, b)` is dense in $`[a, b]`,
 for a measure positive on nonempty open sets. -/
 theorem Icc_subset_closure_of_ae_restrict_Ioo {α : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderTopology α] [DenselyOrdered α] [MeasurableSpace α] [OpensMeasurableSpace α]
@@ -188,8 +196,8 @@ theorem Icc_subset_closure_of_ae_restrict_Ioo {α : Type*} [TopologicalSpace α]
   exact closure_minimal (isOpen_Ioo.subset_closure_of_ae_le
     ((ae_restrict_iff' isOpen_Ioo.measurableSet).1 hS)) isClosed_closure
 
-/-- An almost everywhere upper bound on a nonempty open interval `(a, b)` for a function continuous
-on `[a, b]` holds on all of `[a, b]`, for a measure positive on nonempty open sets. -/
+/-- An almost everywhere upper bound on a nonempty open interval $`(a, b)` for a function continuous
+on $`[a, b]` holds on all of $`[a, b]`, for a measure positive on nonempty open sets. -/
 theorem _root_.ContinuousOn.le_of_ae_restrict_Ioo {α Y : Type*} [TopologicalSpace α]
     [LinearOrder α] [OrderTopology α] [DenselyOrdered α] [MeasurableSpace α]
     [OpensMeasurableSpace α] {μ : Measure α} [μ.IsOpenPosMeasure] [TopologicalSpace Y] [Preorder Y]
@@ -204,7 +212,7 @@ theorem _root_.ContinuousOn.le_of_ae_restrict_Ioo {α Y : Type*} [TopologicalSpa
     (Icc_subset_closure_of_ae_restrict_Ioo hab hS ht)).2
 
 /-- Regular open sets are determined by their almost-everywhere classes for a measure positive
-on nonempty open sets. Regular openness is expressed by `interior (closure s) = s`; ordinary
+on nonempty open sets. Regular openness is expressed by {lean}`interior (closure s) = s`; ordinary
 openness alone does not suffice. -/
 theorem eq_of_ae_eq_of_interior_closure_eq {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     {μ : Measure X} [μ.IsOpenPosMeasure] {s t : Set X}
@@ -239,8 +247,9 @@ theorem _root_.Metric.eventually_measure_closedBall_ne_zero_ne_top {X : Type*}
   exact ⟨(Metric.measure_closedBall_pos μ x hr.1).ne',
     ((measure_mono ((Metric.closedBall_subset_ball hr.2).trans hεU)).trans_lt hUμ).ne⟩
 
-/-- A closed ball in which a set `s` has density at least `c > 0`, in the sense that
-`c μ(closedBall y ε) ≤ μ(closedBall y ε ∩ s)`, charges `μ.restrict s`. -/
+/-- A closed ball in which a set {lean}`s` has density at least $`c > 0`, in the sense that
+{lean}`(c : ENNReal) * μ (Metric.closedBall y ε) ≤ μ (Metric.closedBall y ε ∩ s)`, charges
+{lean}`μ.restrict s`. -/
 theorem _root_.MeasureTheory.Measure.restrict_closedBall_ne_zero_of_mul_le
     {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     (μ : Measure X) [μ.IsOpenPosMeasure] {s : Set X} {c : NNReal} {y : X} {ε : ℝ} (hc : 0 < c)
@@ -250,16 +259,18 @@ theorem _root_.MeasureTheory.Measure.restrict_closedBall_ne_zero_of_mul_le
   exact ((ENNReal.mul_pos (by exact_mod_cast hc.ne')
     (Metric.measure_closedBall_pos μ y hε).ne').trans_le hd).ne'
 
-/-- A quantity below `ε μ(ball x R)` forces `R > 0`, since the ball is empty otherwise. -/
+/-- A quantity below $`\varepsilon\,\mu(\operatorname{ball}(x, R))` forces $`R > 0`, since the ball
+is empty otherwise. -/
 theorem _root_.MeasureTheory.Measure.pos_of_lt_mul_measure_ball {X : Type*} [PseudoMetricSpace X]
     [MeasurableSpace X] (μ : Measure X) {a ε : ℝ≥0∞} {x : X} {R : ℝ}
     (h : a < ε * μ (Metric.ball x R)) : 0 < R := by
   by_contra! hR
   simp [Metric.ball_eq_empty.2 hR] at h
 
-/-- A density constant is at most `1`: if `c μ(ball x R) ≤ μ(ball x R ∩ S)` at a positive radius,
+/-- A density constant is at most $`1`: if
+$`c\,\mu(\operatorname{ball}(x, R)) \le \mu(\operatorname{ball}(x, R) \cap S)` at a positive radius,
 for a measure positive on nonempty open sets and finite on compact sets of a proper space, then
-`c ≤ 1`, since the ball has positive finite measure. -/
+$`c \le 1`, since the ball has positive finite measure. -/
 theorem _root_.MeasureTheory.Measure.le_one_of_mul_measure_ball_le {X : Type*}
     [PseudoMetricSpace X] [ProperSpace X] [MeasurableSpace X] (μ : Measure X) [μ.IsOpenPosMeasure]
     [IsFiniteMeasureOnCompacts μ] {S : Set X} {x : X} {R : ℝ} {c : ℝ≥0∞} (hR : 0 < R)
@@ -270,7 +281,8 @@ theorem _root_.MeasureTheory.Measure.le_one_of_mul_measure_ball_le {X : Type*}
     (h.trans (measure_mono Set.inter_subset_left))
 
 /-- Under a measure positive on nonempty open sets, an almost everywhere inequality on an open set
-`U` between functions continuous on `U` into an order-closed space holds at every point of `U`. -/
+{lean}`U` between functions continuous on {lean}`U` into an order-closed space holds at every point
+of {lean}`U`. -/
 theorem _root_.ContinuousOn.le_of_ae_le {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
     {μ : Measure X} [μ.IsOpenPosMeasure] [TopologicalSpace Y] [Preorder Y]
     [OrderClosedTopology Y] {f g : X → Y} {U : Set X} (hU : IsOpen U) (hf : ContinuousOn f U)
@@ -319,27 +331,30 @@ theorem _root_.MeasureTheory.ae_eq_top_of_discreteTopology {α : Type*} [Topolog
     ae μ = ⊤ :=
   ae_eq_top.2 fun x => (isOpen_discrete {x}).measure_ne_zero μ (Set.singleton_nonempty x)
 
-/-- On a linear order without a maximum, a property of almost every point, for a measure positive
-on nonempty open sets, holds frequently at `+∞`: every ray `(a, ∞)` is a nonempty open set. -/
+/-- On a linear order without a maximum, a property of almost every point, for a measure positive on
+nonempty open sets, holds frequently at $`+\infty`: every ray $`(a, \infty)` is a nonempty open set.
+-/
 theorem _root_.MeasureTheory.frequently_atTop_of_ae {α : Type*} [TopologicalSpace α]
     [LinearOrder α] [Nonempty α] [ClosedIicTopology α] [NoMaxOrder α] [MeasurableSpace α]
     {μ : Measure α} [μ.IsOpenPosMeasure] {p : α → Prop} (h : ∀ᵐ x ∂μ, p x) :
     ∃ᶠ x in atTop, p x :=
   frequently_atTop.2 fun a ↦ ((Measure.dense_of_ae h).exists_ge a).imp fun _ hx ↦ ⟨hx.2, hx.1⟩
 
-/-- On a linear order without a minimum, a property of almost every point, for a measure positive
-on nonempty open sets, holds frequently at `-∞`: every ray `(-∞, a)` is a nonempty open set. -/
+/-- On a linear order without a minimum, a property of almost every point, for a measure positive on
+nonempty open sets, holds frequently at $`-\infty`: every ray $`(-\infty, a)` is a nonempty open
+set. -/
 theorem _root_.MeasureTheory.frequently_atBot_of_ae {α : Type*} [TopologicalSpace α]
     [LinearOrder α] [Nonempty α] [ClosedIciTopology α] [NoMinOrder α] [MeasurableSpace α]
     {μ : Measure α} [μ.IsOpenPosMeasure] {p : α → Prop} (h : ∀ᵐ x ∂μ, p x) :
     ∃ᶠ x in atBot, p x :=
   frequently_atBot.2 fun a ↦ ((Measure.dense_of_ae h).exists_le a).imp fun _ hx ↦ ⟨hx.2, hx.1⟩
 
-/-- **No continuous representative across a jump to a disjoint filter.** Let `u` be an open set
-with `x` in its closure and `u ⊆ t`. If `f` tends along `𝓝[u] x` to a filter `l` disjoint from the
-neighbourhoods of `g x`, and `g = f` almost everywhere on `u` for a measure positive on nonempty
-open sets, then `g` is not continuous at `x` within `t`: near `x` the open set `u` has positive
-measure on which `g` stays near `g x` while `f` lies in `l`. -/
+/-- *No continuous representative across a jump to a disjoint filter.* Let {lean}`u` be an open set
+with {lean}`x` in its closure and $`u \subseteq t`. If {lean}`f` tends along $`\mathcal{N}[u] x` to
+a filter {lean}`l` disjoint from the neighbourhoods of {lean}`g x`, and $`g = f` almost everywhere
+on {lean}`u` for a measure positive on nonempty open sets, then {lean}`g` is not continuous at
+{lean}`x` within {lean}`t`: near {lean}`x` the open set {lean}`u` has positive measure on which
+{lean}`g` stays near {lean}`g x` while {lean}`f` lies in {lean}`l`. -/
 theorem not_continuousWithinAt_of_tendsto_of_ae_eq {X Y : Type*} [TopologicalSpace X]
     [MeasurableSpace X] {μ : Measure X} [μ.IsOpenPosMeasure] [TopologicalSpace Y] {f g : X → Y}
     {x : X} {u t : Set X} {l : Filter Y} (hu : IsOpen u) (hx : x ∈ closure u) (hut : u ⊆ t)
@@ -357,11 +372,12 @@ theorem not_continuousWithinAt_of_tendsto_of_ae_eq {X Y : Type*} [TopologicalSpa
   exact hpos.ne' (le_antisymm ((measure_mono hsub).trans
     ((Measure.le_restrict_apply _ _).trans (ae_iff.1 hg).le)) zero_le)
 
-/-- **No continuous representative at a jump to a disjoint filter.** If `f` tends along the
-punctured neighbourhoods of `x` to a filter `l` disjoint from the neighbourhoods of `g x`, and
-`g = f` almost everywhere on a neighbourhood `s` of `x`, for a measure positive on nonempty open
-sets that gives every point measure zero, then `g` is not continuous at `x`. For instance `l` is
-`atTop` when `f` tends to `∞` at `x`. -/
+/-- *No continuous representative at a jump to a disjoint filter.* If {lean}`f` tends along the
+punctured neighbourhoods of {lean}`x` to a filter {lean}`l` disjoint from the neighbourhoods of
+{lean}`g x`, and $`g = f` almost everywhere on a neighbourhood {lean}`s` of {lean}`x`, for a measure
+positive on nonempty open sets that gives every point measure zero, then {lean}`g` is not continuous
+at {lean}`x`. For instance {lean}`l` is {name}`atTop` when {lean}`f` tends to $`\infty` at
+{lean}`x`. -/
 theorem not_continuousAt_of_tendsto_of_ae_eq {X Y : Type*} [TopologicalSpace X]
     [MeasurableSpace X] {μ : Measure X} [μ.IsOpenPosMeasure] [NullSingletonClass μ]
     [TopologicalSpace Y] {f g : X → Y} {x : X} {s : Set X} {l : Filter Y}

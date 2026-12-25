@@ -8,30 +8,33 @@ module
 public import TauCeti.MeasureTheory.Measure.Vague
 public import Mathlib.Topology.MetricSpace.ProperSpace
 import TauCeti.MeasureTheory.Measure.LowerDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower density bounds in vague limits of locally finite measures
 
-Let locally finite measures `μs i` on a proper metric space converge vaguely to `μ`, that is
-`∫ f ∂μs i → ∫ f ∂μ` for every continuous compactly supported `f`, and let `Z i` be sets. Suppose
-that near a point `x`, the measure `μs i` of each closed ball centred at a point of `Z i` with
-radius `ρ ∈ [h i, ρ₀]` is at least `c ρ ^ d`, where the smallest admissible radius `h i` tends to
-zero. If `x` is a limit of points of `Z i`, then the limit measure satisfies the same bound at
-`x` for every radius `ρ ∈ (0, ρ₀]`
-(`MeasureTheory.Measure.le_measure_closedBall_of_tendsto_integral_compactlySupported`). This is the
-counterpart for locally finite measures of
-`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`: the portmanteau inequality on
-closed sets is replaced by its form for the compact closed balls
-(`MeasureTheory.Measure.limsup_measure_le_of_tendsto_integral_compactlySupported`), and only the
-points of `Z i` near `x` and the convergence of points to `x` are used, rather than Hausdorff
-convergence of the sets.
+Let locally finite measures $`\mu_s(i)` on a proper metric space converge vaguely to $`\mu`, that is
+$`\int f \, d\mu_s(i) \to \int f \, d\mu` for every continuous compactly supported $`f`, and let
+$`Z(i)` be sets. Suppose that near a point $`x`, the measure $`\mu_s(i)` of each closed ball centred
+at a point of $`Z(i)` with radius $`\rho \in [h i, \rho_0]` is at least $`c \rho^d`, where the
+smallest admissible radius $`h(i)` tends to zero. If $`x` is a limit of points of $`Z(i)`, then the
+limit measure satisfies the same bound at $`x` for every radius $`\rho \in (0, \rho_0]`
+({forward}`MeasureTheory.Measure.le_measure_closedBall_of_tendsto_integral_compactlySupported`).
+This is the counterpart for locally finite measures of
+{name (scope := "TauCeti.MeasureTheory.Measure.FiniteMeasure.LowerDensity")}`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`:
+the portmanteau inequality on closed sets is replaced by its form for the compact closed balls
+({name}`MeasureTheory.Measure.limsup_measure_le_of_tendsto_integral_compactlySupported`), and only
+the points of $`Z(i)` near $`x` and the convergence of points to $`x` are used, rather than
+Hausdorff convergence of the sets.
 
-Neither the measures nor the sets need be bounded, and the bound need only hold near `x`, with
-constants that may vary from point to point. This is the setting of a noncompact manifold or of
-the total space of a vector bundle. When the constants can be chosen uniformly near each point of
-a set of such limits, the density comparison for Hausdorff measure
-(`MeasureTheory.Measure.isLocallyFiniteMeasure_restrict_hausdorffMeasure_of_ofReal_mul_pow_le`)
-shows that this set has locally finite `d`-dimensional Hausdorff measure.
+Neither the measures nor the sets need be bounded, and the bound need only hold near $`x`, with
+constants that may vary from point to point. This is the setting of a noncompact manifold or of the
+total space of a vector bundle. When the constants can be chosen uniformly near each point of a set
+of such limits, the density comparison for Hausdorff measure
+({name (scope := "TauCeti.MeasureTheory.Covering.HausdorffDensity")}`MeasureTheory.Measure.isLocallyFiniteMeasure_restrict_hausdorffMeasure_of_ofReal_mul_pow_le`)
+shows that this set has locally finite $`d`-dimensional Hausdorff measure.
 
 This is how a monotonicity estimate valid down to a vanishing scale, such as Taubes's lower bound
 for the defect energy of balls about the zeros of large-parameter Seiberg–Witten solutions, yields
@@ -40,9 +43,9 @@ the Hausdorff measure of the limit zero set.
 
 ## References
 
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Chapter 1 (weak convergence
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Chapter 1 (weak convergence
   of Radon measures) and Theorem 6.9.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -58,12 +61,13 @@ variable {X ι : Type*} [MetricSpace X] [ProperSpace X] [MeasurableSpace X] [Bor
   [∀ i, IsLocallyFiniteMeasure (μs i)] [IsLocallyFiniteMeasure μ]
   {Z : ι → Set X} {h : ι → ℝ} {d : ℕ}
 
-/-- **Lower density bounds pass to vague limits.** Let locally finite measures `μs i` converge
-vaguely to `μ` along a nontrivial filter, let `h i → 0`, and let `x` be a limit of points of
-`Z i`: for every `ε > 0`, eventually some point of `Z i` lies within `ε` of `x`. If, for some
-neighbourhood `U` of `x`, eventually `c ρ ^ d ≤ μs i (closedBall y ρ)` for every `y ∈ Z i ∩ U` and
-every radius `h i ≤ ρ ≤ ρ₀`, then `c ρ ^ d ≤ μ (closedBall x ρ)` for every radius
-`0 < ρ ≤ ρ₀`. -/
+/-- *Lower density bounds pass to vague limits.* Let locally finite measures $`\mu_s(i)` converge
+vaguely to {lean}`μ` along a nontrivial filter, let $`h i \to 0`, and let {lean}`x` be a limit of
+points of $`Z(i)`: for every $`\varepsilon > 0`, eventually some point of $`Z(i)` lies within
+$`\varepsilon` of {lean}`x`. If, for some neighbourhood {lean}`U` of {lean}`x`, eventually
+$`c\rho^d \le \mu_s(i)(\operatorname{closedBall}(y, \rho))` for every $`y \in Z i \cap U` and every
+radius $`h i \le \rho \le \rho_0`, then $`c(\rho)^d \le \mu(\operatorname{closedBall}(x, \rho))` for
+every radius $`0 < \rho \le \rho_0`. -/
 theorem le_measure_closedBall_of_tendsto_integral_compactlySupported [l.NeBot]
     (hμ : ∀ f : C_c(X, ℝ), Tendsto (fun i ↦ ∫ x, f x ∂μs i) l (𝓝 (∫ x, f x ∂μ)))
     {x : X} (hx : ∀ ε > 0, ∀ᶠ i in l, ∃ y ∈ Z i, dist y x < ε) (hh : Tendsto h l (𝓝 0))

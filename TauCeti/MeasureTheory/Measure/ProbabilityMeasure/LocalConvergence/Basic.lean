@@ -9,40 +9,44 @@ public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Integral.Bochner.SetwiseConvergence
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of local convergence
 
-Let `X` be a set of configurations `I → E`, where the spin space `E` is an arbitrary measurable
-space, and give `X` the trace of the product σ-algebra. The *topology of local convergence* on the
-probability measures on `X` (`TauCeti.localConvergence X`) is the coarsest topology for which the
-mass `μ (X ∩ C)` of every measurable cylinder event `C` is a continuous function of `μ`. So a
-family of probability measures converges locally exactly when the masses of all cylinder events
-converge (`TauCeti.tendsto_localConvergence_iff`). It is the topology in which infinite-volume
-Gibbs measures are obtained as limits of finite-volume ones. It is not an instance: when `E` is
-topological, `ProbabilityMeasure X` already carries the weak topology, from which local
-convergence differs in general (`TauCeti.localConvergence_real_ne`). So statements use it through
-`Continuous[_, _]`, `@nhds` or `@IsCompact`.
+Let $`X` be a set of configurations $`I \to E`, where the spin space $`E` is an arbitrary measurable
+space, and give $`X` the trace of the product σ-algebra. The _topology of local convergence_ on the
+probability measures on $`X` ({forward}`TauCeti.localConvergence` of $`X`) is the coarsest topology
+for which the mass $`\mu (X \cap C)` of every measurable cylinder event $`C` is a continuous
+function of $`\mu`. So a family of probability measures converges locally exactly when the masses of
+all cylinder events converge ({forward}`TauCeti.tendsto_localConvergence_iff`). It is the topology
+in which infinite-volume Gibbs measures are obtained as limits of finite-volume ones. It is not an
+instance: when $`E` is topological, {name}`MeasureTheory.ProbabilityMeasure` on $`X` already carries
+the weak topology, from which local convergence differs in general
+({forward}`TauCeti.localConvergence_real_ne`). So statements use it through {lean}`@Continuous`,
+{lean}`@nhds` or {lean}`@IsCompact`.
 
-* The topology of local convergence is Hausdorff (`TauCeti.t2Space_localConvergence`), because a
-  probability measure on `X` is determined by its masses of cylinder events.
-* The integral `μ ↦ ∫ f dμ` of a bounded measurable function `f` of finitely many spins is
-  continuous for local convergence (`TauCeti.continuous_integral_localConvergence`); more
-  generally, such integrals converge along every family of measures, finite or not, whose masses
-  of cylinder events converge to those of a finite measure
-  (`TauCeti.tendsto_integral_of_forall_tendsto_cylinder`).
+* The topology of local convergence is Hausdorff ({forward}`TauCeti.t2Space_localConvergence`),
+  because a probability measure on $`X` is determined by its masses of cylinder events.
+* The integral $`\mu \mapsto \int f \, d\mu` of a bounded measurable function $`f` of finitely many
+  spins is continuous for local convergence
+  ({forward}`TauCeti.continuous_integral_localConvergence`); more generally, such integrals converge
+  along every family of measures, finite or not, whose masses of cylinder events converge to those
+  of a finite measure ({forward}`TauCeti.tendsto_integral_of_forall_tendsto_cylinder`).
 * For countably many sites and a countable spin space with the discrete topology and σ-algebra,
-  local convergence is the weak topology of `MeasureTheory.ProbabilityMeasure`
-  (`TauCeti.localConvergence_eq_of_countable`). Here the countably many cylinder sets
+  local convergence is the weak topology of {name}`MeasureTheory.ProbabilityMeasure`
+  ({forward}`TauCeti.localConvergence_eq_of_countable`). Here the countably many cylinder sets
   prescribing a single pattern already control the weak topology
-  (`TauCeti.tendsto_of_forall_tendsto_fullShift_cylinder`).
-* For real spins the two topologies differ (`TauCeti.localConvergence_real_ne`): point masses at
-  constant configurations `1 / (n + 1)` converge weakly to the point mass at `0`, but not on the
-  cylinder event `{ω | ω i = 0}`.
+  ({name}`TauCeti.tendsto_of_forall_tendsto_fullShift_cylinder`).
+* For real spins the two topologies differ ({forward}`TauCeti.localConvergence_real_ne`): point
+  masses at constant configurations $`1 / (n + 1)` converge weakly to the point mass at $`0`, but
+  not on the cylinder event $`\{\omega \mid \omega(i) = 0\}`.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Definition (4.2) and Remark (4.3), pp. 59–60.
 -/
 
@@ -55,9 +59,9 @@ namespace TauCeti
 
 variable {I E : Type*} [MeasurableSpace E]
 
-/-- The *topology of local convergence* on the probability measures on a set `X` of
-configurations: the coarsest topology for which the mass `μ (X ∩ C)` of every measurable cylinder
-event `C` is a continuous function of `μ` (Georgii, Definition (4.2)). -/
+/-- The _topology of local convergence_ on the probability measures on a set {lean}`X` of
+configurations: the coarsest topology for which the mass $`\mu (X \cap C)` of every measurable
+cylinder event $`C` is a continuous function of $`\mu` (Georgii, Definition (4.2)). -/
 @[instance_reducible]
 def localConvergence (X : Set (I → E)) : TopologicalSpace (ProbabilityMeasure X) :=
   ⨅ C ∈ measurableCylinders (fun _ : I ↦ E),
@@ -65,8 +69,8 @@ def localConvergence (X : Set (I → E)) : TopologicalSpace (ProbabilityMeasure 
 
 variable {X : Set (I → E)}
 
-/-- A map into the probability measures on `X` is continuous for local convergence iff the mass
-it assigns to each measurable cylinder event is continuous. -/
+/-- A map into the probability measures on {lean}`X` is continuous for local convergence iff the
+mass it assigns to each measurable cylinder event is continuous. -/
 theorem continuous_localConvergence_iff {Y : Type*} {tY : TopologicalSpace Y}
     {f : Y → ProbabilityMeasure X} :
     Continuous[tY, localConvergence X] f ↔
@@ -79,8 +83,8 @@ theorem continuous_localConvergence_apply {C : Set (I → E)}
     Continuous[localConvergence X, _] fun μ : ProbabilityMeasure X ↦ μ ((↑) ⁻¹' C) :=
   continuous_localConvergence_iff.1 (@continuous_id _ (localConvergence X)) C hC
 
-/-- **Local convergence is convergence on cylinder events.** A family of probability measures on
-`X` converges locally iff the masses of all measurable cylinder events converge. -/
+/-- *Local convergence is convergence on cylinder events.* A family of probability measures on
+{lean}`X` converges locally iff the masses of all measurable cylinder events converge. -/
 theorem tendsto_localConvergence_iff {ι : Type*} {l : Filter ι} {μs : ι → ProbabilityMeasure X}
     {μ : ProbabilityMeasure X} :
     Tendsto μs l (@nhds _ (localConvergence X) μ) ↔
@@ -88,8 +92,8 @@ theorem tendsto_localConvergence_iff {ι : Type*} {l : Filter ι} {μs : ι → 
         Tendsto (fun i ↦ μs i ((↑) ⁻¹' C)) l (𝓝 (μ ((↑) ⁻¹' C))) := by
   simp only [nhds_iInf, nhds_induced, tendsto_iInf, tendsto_comap_iff, Function.comp_def]
 
-/-- **Local convergence is Hausdorff**, because a probability measure on `X` is determined by its
-masses of cylinder events (Georgii, Remark (4.3)(1)). -/
+/-- *Local convergence is Hausdorff*, because a probability measure on {lean}`X` is determined by
+its masses of cylinder events (Georgii, Remark (4.3)(1)). -/
 theorem t2Space_localConvergence : @T2Space (ProbabilityMeasure X) (localConvergence X) := by
   let F : ProbabilityMeasure X → measurableCylinders (fun _ : I ↦ E) → ℝ≥0 :=
     fun μ C ↦ μ ((↑) ⁻¹' C.val)
@@ -109,11 +113,12 @@ theorem t2Space_localConvergence : @T2Space (ProbabilityMeasure X) (localConverg
     simpa only [F, ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure] using
       congr_arg ((↑) : ℝ≥0 → ℝ≥0∞) (congr_fun hμν ⟨C, hC⟩)
 
-/-- **Integrals of local functions converge along local limits.** If the masses of all
-measurable cylinder events under the measures `μs i` converge to those under a finite measure `μ`
-along a filter, then for a bounded measurable function `g` of the spins in a finite set `Δ`,
-the integrals `∫ g (ω|_Δ) dμs i` converge to `∫ g (ω|_Δ) dμ`. The measures `μs i` need not be
-finite: their total masses converge to that of `μ`, so they are eventually finite. -/
+/-- *Integrals of local functions converge along local limits.* If the masses of all measurable
+cylinder events under the measures $`\mu_s(i)` converge to those under a finite measure {lean}`μ`
+along a filter, then for a bounded measurable function {lean}`g` of the spins in a finite set
+{lean}`Δ`, the integrals $`\int g(\omega|_\Delta) \, d\mu_s(i)` converge to
+$`\int g(\omega|_\Delta) \, d\mu`. The measures $`\mu_s(i)` need not be finite: their total masses
+converge to that of {lean}`μ`, so they are eventually finite. -/
 theorem tendsto_integral_of_forall_tendsto_cylinder {ι : Type*} {l : Filter ι}
     {μs : ι → Measure X} {μ : Measure X} [IsFiniteMeasure μ]
     (h : ∀ C ∈ measurableCylinders (fun _ : I ↦ E),
@@ -139,9 +144,10 @@ theorem tendsto_integral_of_forall_tendsto_cylinder {ι : Type*} {l : Filter ι}
   exact ((ENNReal.tendsto_toReal (measure_ne_top μ _)).comp
     (h _ (cylinder_mem_measurableCylinders _ _ hB))).comp tendsto_comap
 
-/-- **Integrals of local functions are continuous.** For a bounded measurable function `g` of
-the spins in a finite set `Δ`, the integral `μ ↦ ∫ g (ω|_Δ) dμ(ω)` is continuous for local
-convergence (Georgii, Remark (4.3)(2)). -/
+/-- *Integrals of local functions are continuous.* For a bounded measurable function {lean}`g` of
+the spins in a finite set {lean}`Δ`, the integral
+$`\mu \mapsto \int g(\omega|_\Delta) \, d\mu(\omega)` is continuous for local convergence (Georgii,
+Remark (4.3)(2)). -/
 theorem continuous_integral_localConvergence {Δ : Finset I} {g : (Δ → E) → ℝ}
     (hg : Measurable g) {C : ℝ} (hC : ∀ x, |g x| ≤ C) :
     Continuous[localConvergence X, _] fun μ : ProbabilityMeasure X ↦
@@ -157,7 +163,7 @@ section Countable
 variable [TopologicalSpace E] [DiscreteTopology E] [DiscreteMeasurableSpace E] [Countable I]
   [Countable E]
 
-/-- **Countable spins.** For countably many sites and a countable spin space with the discrete
+/-- *Countable spins.* For countably many sites and a countable spin space with the discrete
 topology and σ-algebra, local convergence is the weak topology of probability measures
 (Georgii, Remark (4.3)(3)). -/
 theorem localConvergence_eq_of_countable :
@@ -185,10 +191,10 @@ theorem localConvergence_eq_of_countable :
 
 end Countable
 
-/-- **Real spins.** On the configurations `I → ℝ` over countably many sites, local convergence is
-not the weak topology: the point masses at the constant configurations `1 / (n + 1)` converge
-weakly to the point mass at `0`, but they give the cylinder event `{ω | ω i = 0}` mass `0`, while
-the limit gives it mass `1`. -/
+/-- *Real spins.* On the configurations $`I \to \mathbb{R}` over countably many sites, local
+convergence is not the weak topology: the point masses at the constant configurations $`1 / (n + 1)`
+converge weakly to the point mass at $`0`, but they give the cylinder event
+$`\{\omega \mid \omega(i) = 0\}` mass $`0`, while the limit gives it mass $`1`. -/
 theorem localConvergence_real_ne [Countable I] [Nonempty I] :
     localConvergence (univ : Set (I → ℝ)) ≠
       (inferInstance : TopologicalSpace (ProbabilityMeasure (univ : Set (I → ℝ)))) := by

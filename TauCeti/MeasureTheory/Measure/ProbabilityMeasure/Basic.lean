@@ -7,25 +7,31 @@ module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak topology on probability measures
 
-`MeasureTheory.ProbabilityMeasure.isInducing_integral_boundedContinuousFunction` identifies
+{forward}`MeasureTheory.ProbabilityMeasure.isInducing_integral_boundedContinuousFunction` identifies
 the weak topology on probability measures with the topology induced by all bounded continuous
 real test integrals. This provides a common interface for other families of tests determining
 weak convergence.
 
-The mass of a clopen set is weakly continuous in the probability measure, with values in `ℝ≥0∞`
-(`MeasureTheory.ProbabilityMeasure.continuous_measure_of_isClopen`) and in `ℝ`
-(`MeasureTheory.ProbabilityMeasure.continuous_measureReal_of_isClopen`).
+The mass of a clopen set is weakly continuous in the probability measure, with values in
+$`\mathbb{R}\ge0\infty` ({forward}`MeasureTheory.ProbabilityMeasure.continuous_measure_of_isClopen`)
+and in $`\mathbb{R}`
+({forward}`MeasureTheory.ProbabilityMeasure.continuous_measureReal_of_isClopen`).
 
 For raw probability laws,
-`MeasureTheory.Measure.tendsto_toProbabilityMeasure_iff_forall_integral_tendsto` translates weak
-convergence of their bundled `ProbabilityMeasure` forms into convergence of bounded
-continuous real test integrals. The general pointwise translation
-`MeasureTheory.Measure.tendsto_toProbabilityMeasure_apply_iff` compares bundled probabilities in
-`ℝ≥0` with raw measure values in `ℝ≥0∞` on an arbitrary set.
+{forward}`MeasureTheory.Measure.tendsto_toProbabilityMeasure_iff_forall_integral_tendsto` translates
+weak convergence of their bundled
+{forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure` forms into convergence
+of bounded continuous real test integrals. The general pointwise translation
+{forward}`MeasureTheory.Measure.tendsto_toProbabilityMeasure_apply_iff` compares bundled
+probabilities in $`\mathbb{R}\ge0` with raw measure values in $`\mathbb{R}\ge0\infty` on an
+arbitrary set.
 -/
 
 public section
@@ -48,8 +54,8 @@ theorem isInducing_integral_boundedContinuousFunction
       ((continuous_apply f).tendsto (fun g : X →ᵇ ℝ ↦ ∫ x, g x ∂(ν : Measure X))).comp
         tendsto_comap
 
-/-- The mass of a clopen set, as a value in `ℝ≥0∞`, is weakly continuous in the probability
-measure. -/
+/-- The mass of a clopen set, as a value in $`\mathbb{R}\ge0\infty`, is weakly continuous in the
+probability measure. -/
 theorem continuous_measure_of_isClopen {Ω : Type*} [TopologicalSpace Ω] [MeasurableSpace Ω]
     [OpensMeasurableSpace Ω] [HasOuterApproxClosed Ω] {E : Set Ω} (hE : IsClopen E) :
     Continuous fun μ : ProbabilityMeasure Ω => (μ : Measure Ω) E := by
@@ -72,8 +78,8 @@ namespace MeasureTheory.Measure
 integrals of the corresponding raw measures converge. This uses no countable-generation or
 nontriviality assumption on the filter.
 
-The bundled `ProbabilityMeasure` API packages the probability condition; the raw-measure API here
-keeps that condition as instance arguments and evaluates test functions against the original
+The bundled {name}`ProbabilityMeasure` API packages the probability condition; the raw-measure API
+here keeps that condition as instance arguments and evaluates test functions against the original
 measures. -/
 theorem tendsto_toProbabilityMeasure_iff_forall_integral_tendsto
     {Ω ι : Type*} [TopologicalSpace Ω] [MeasurableSpace Ω] [OpensMeasurableSpace Ω]
@@ -84,9 +90,10 @@ theorem tendsto_toProbabilityMeasure_iff_forall_integral_tendsto
   rw [ProbabilityMeasure.tendsto_iff_forall_integral_tendsto]
   simp only [Measure.coe_toProbabilityMeasure]
 
-/-- Pointwise probabilities of bundled probability laws converge exactly when the corresponding
-raw `ℝ≥0∞`-valued measure values converge, along an arbitrary filter. Bundled evaluation takes
-values in `ℝ≥0`, while raw measure evaluation takes values in `ℝ≥0∞`. -/
+/-- Pointwise probabilities of bundled probability laws converge exactly when the corresponding raw
+$`\mathbb{R}\ge0\infty`-valued measure values converge, along an arbitrary filter. Bundled
+evaluation takes values in $`\mathbb{R}\ge0`, while raw measure evaluation takes values in
+$`\mathbb{R}\ge0\infty`. -/
 theorem tendsto_toProbabilityMeasure_apply_iff
     {Ω ι : Type*} [MeasurableSpace Ω] {l : Filter ι} (μ : ι → Measure Ω) (ν : Measure Ω)
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure ν] (s : Set Ω) :

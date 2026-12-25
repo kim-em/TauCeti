@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.MeasureTheory.Measure.SetwiseLimit
 import Mathlib.MeasureTheory.Constructions.KolmogorovExtension
 
+set_option doc.verso true
+
 /-!
 # Compactness for locally dominated random fields
 
@@ -21,14 +23,16 @@ compact set for local convergence.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Proposition (4.9) and Theorem (4.22).
 
 ## Related formalization
 
-The construction via a projective family of dominated setwise limits follows
-B. Braams, [lean-MSSS at 6826ba2](https://github.com/bjbraams/lean-MSSS/blob/6826ba2/MSSS/Lattice/Gibbs/Existence.lean#L558),
-`MSSS.exists_tendstoLocally_of_eventually_domination`, adapted to the local convergence topology.
+The construction via a projective family of dominated setwise limits follows B. Braams, [lean-MSSS
+at
+6826ba2](https://github.com/bjbraams/lean-MSSS/blob/6826ba2/MSSS/Lattice/Gibbs/Existence.lean#L558),
+the source's lemma on local convergence under eventual domination, adapted to the local convergence
+topology.
 -/
 
 open Filter MeasureTheory Set

@@ -17,54 +17,57 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence and the change of variables on the symmetric subspace
 
-For a rectangular matrix `M`, congruence `A ↦ M * A * Mᵀ` is a linear map between symmetric
-subspaces. For an invertible square matrix `C`, it is a continuous linear automorphism. In the
-upper-triangular coordinates its determinant is
-`(det C) ^ (p + 1)`, so the congruence image of a set has `|det C| ^ (p + 1)` times its
-`TauCeti.symmetricLebesgue` volume, and the pushforward of `symmetricLebesgue` is
-`(|det C| ^ (p + 1))⁻¹ • symmetricLebesgue`. This change of variables supplies the
-general-scale Wishart formulas.
+For a rectangular matrix $`M`, congruence $`A \mapsto M \cdot A \cdot M^T` is a linear map between
+symmetric subspaces. For an invertible square matrix $`C`, it is a continuous linear automorphism.
+In the upper-triangular coordinates its determinant is $`(\det C)^{p + 1}`, so the congruence image
+of a set has $`|\det C|^{p + 1}` times its {name}`TauCeti.symmetricLebesgue` volume, and the
+pushforward of {forward_lean (ns := TauCeti)}`symmetricLebesgue` is $`(|\det C|^{p + 1})^{-1}` times
+{name}`TauCeti.symmetricLebesgue`. This change of variables supplies the general-scale Wishart
+formulas.
 
-The determinant is computed for an arbitrary square matrix `M`, not only invertible ones, with
+The determinant is computed for an arbitrary square matrix $`M`, not only invertible ones, with
 the invertible case as a corollary. The underlying generic trace and determinant-pencil
-identities for rectangular congruence are in `TauCeti.LinearAlgebra.Matrix.Congruence`.
+identities for rectangular congruence are in {module}`TauCeti.LinearAlgebra.Matrix.Congruence`.
 
 ## Main declarations
 
-* `Matrix.symmetricCongruenceLinearMap` — congruence by an arbitrary rectangular matrix, as a
-  linear map between symmetric subspaces.
-* `Matrix.inner_symmetricCongruenceLinearMap` — congruence by `M` is adjoint to congruence by
-  `Mᵀ` for the Frobenius pairing.
-* `MeasureTheory.Measure.charFun_map_symmetricCongruenceLinearMap` — the corresponding
+* {forward}`Matrix.symmetricCongruenceLinearMap` — congruence by an arbitrary rectangular matrix, as
+  a linear map between symmetric subspaces.
+* {forward}`Matrix.inner_symmetricCongruenceLinearMap` — congruence by $`M` is adjoint to congruence
+  by $`M^T` for the Frobenius pairing.
+* {forward}`MeasureTheory.Measure.charFun_map_symmetricCongruenceLinearMap` — the corresponding
   transformation rule for characteristic functions.
-* `Matrix.det_coe_symmetricCongruenceLinearMap_apply_eq_zero` and
-  `MeasureTheory.Measure.mutuallySingular_map_symmetricCongruenceLinearMap_symmetricLebesgue` —
-  congruence by a matrix of deficient rank lands in the singular matrices, so every congruence
-  image by it is singular with respect to `symmetricLebesgue`.
-* `Matrix.det_symmetricCongruenceLinearMap` — its determinant is `(det M) ^ (p + 1)`.
-* `Matrix.det_coe_symmetricCongruenceLinearMap_apply` — congruence by a square matrix `M`
-  multiplies the determinant of a symmetric matrix by `(det M) ^ 2`.
-* `Matrix.GeneralLinearGroup.symmetricCongruence` — congruence by an invertible matrix, as a
-  continuous linear automorphism.
-* `Matrix.GeneralLinearGroup.map_symmetricCongruence_symmetricLebesgue` — the induced change of
-  variables for `symmetricLebesgue`.
-* `Matrix.GeneralLinearGroup.det_symmetricCongruence_apply` — the determinant of a congruence
-  image is `(det C) ^ 2` times the determinant.
-* `Matrix.GeneralLinearGroup.trace_inv_mul_symmetricCongruence_apply` — congruence by `C` turns
-  the trace against the inverse scale `(C * Cᵀ)⁻¹` into the plain trace.
-* `Matrix.GeneralLinearGroup.map_symmetricCongruence_restrict_posDef` — the same change of
+* {forward}`Matrix.det_coe_symmetricCongruenceLinearMap_apply_eq_zero` and
+  {forward}`MeasureTheory.Measure.mutuallySingular_map_symmetricCongruenceLinearMap_symmetricLebesgue`
+  — congruence by a matrix of deficient rank lands in the singular matrices, so every congruence
+  image by it is singular with respect to {forward_lean (ns := TauCeti)}`symmetricLebesgue`.
+* {forward}`Matrix.det_symmetricCongruenceLinearMap` — its determinant is $`(\det M)^{p + 1}`.
+* {forward}`Matrix.det_coe_symmetricCongruenceLinearMap_apply` — congruence by a square matrix $`M`
+  multiplies the determinant of a symmetric matrix by $`(\det M)^2`.
+* {forward}`Matrix.GeneralLinearGroup.symmetricCongruence` — congruence by an invertible matrix, as
+  a continuous linear automorphism.
+* {forward}`Matrix.GeneralLinearGroup.map_symmetricCongruence_symmetricLebesgue` — the induced
+  change of variables for {forward_lean (ns := TauCeti)}`symmetricLebesgue`.
+* {forward}`Matrix.GeneralLinearGroup.det_symmetricCongruence_apply` — the determinant of a
+  congruence image is $`(\det C)^2` times the determinant.
+* {forward}`Matrix.GeneralLinearGroup.trace_inv_mul_symmetricCongruence_apply` — congruence by $`C`
+  turns the trace against the inverse scale $`(C \cdot C^T)^{-1}` into the plain trace.
+* {forward}`Matrix.GeneralLinearGroup.map_symmetricCongruence_restrict_posDef` — the same change of
   variables on the positive-definite cone, which congruence by an invertible matrix preserves,
   together with its lower-integral form. The Bochner-integral form
-  (`Matrix.GeneralLinearGroup.integral_posDef_symmetricCongruence`) is the case of
-  `LinearMap.integral_preimage_affine` for congruence on the cone.
+  ({forward}`Matrix.GeneralLinearGroup.integral_posDef_symmetricCongruence`) is the case of
+  {name}`LinearMap.integral_preimage_affine` for congruence on the cone.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 2
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 2
   (the congruence Jacobian for symmetric matrices and the induced change of variables).
 -/
 
@@ -81,8 +84,8 @@ namespace Matrix
 
 variable {p q : ℕ}
 
-/-- Congruence `A ↦ M * A * Mᵀ` by an arbitrary rectangular matrix, as a linear map between
-symmetric subspaces. -/
+/-- Congruence $`A \mapsto M \cdot A \cdot M^T` by an arbitrary rectangular matrix, as a linear map
+between symmetric subspaces. -/
 def symmetricCongruenceLinearMap (M : Matrix (Fin q) (Fin p) ℝ) :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) →ₗ[ℝ]
       selfAdjoint.submodule ℝ (Matrix (Fin q) (Fin q) ℝ) :=
@@ -100,8 +103,9 @@ theorem coe_symmetricCongruenceLinearMap_apply (M : Matrix (Fin q) (Fin p) ℝ)
       M * (A : Matrix (Fin p) (Fin p) ℝ) * Mᵀ :=
   (rfl)
 
-/-- Congruence by a matrix whose `i`-th row vanishes off the column `j` reads the diagonal entry
-`(i, i)` off the diagonal entry `(j, j)`, scaled by the square of the surviving entry. -/
+/-- Congruence by a matrix whose {lean}`i`-th row vanishes off the column {lean}`j` reads the
+diagonal entry $`(i, i)` off the diagonal entry $`(j, j)`, scaled by the square of the surviving
+entry. -/
 theorem coe_symmetricCongruenceLinearMap_apply_self_of_apply_eq_zero
     {M : Matrix (Fin q) (Fin p) ℝ} {i : Fin q} {j : Fin p} (hrow : ∀ a, a ≠ j → M i a = 0)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -128,8 +132,8 @@ theorem coe_symmetricCongruenceLinearMap_diagonal_apply (s : Fin p → ℝ)
   simp only [coe_symmetricCongruenceLinearMap_apply, diagonal_transpose, mul_diagonal,
     diagonal_mul]
 
-/-- Congruence by a square matrix `M` multiplies the determinant of a symmetric matrix by
-`(det M) ^ 2`, including when `M` is singular. -/
+/-- Congruence by a square matrix {lean}`M` multiplies the determinant of a symmetric matrix by
+{lean}`(det M) ^ 2`, including when {lean}`M` is singular. -/
 theorem det_coe_symmetricCongruenceLinearMap_apply (M : Matrix (Fin p) (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     (symmetricCongruenceLinearMap M A : Matrix (Fin p) (Fin p) ℝ).det =
@@ -137,7 +141,8 @@ theorem det_coe_symmetricCongruenceLinearMap_apply (M : Matrix (Fin p) (Fin p) �
   rw [coe_symmetricCongruenceLinearMap_apply, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
   ring
 
-/-- Congruence by a `q × p` matrix of rank less than `q` lands in the singular matrices. -/
+/-- Congruence by a $`q \times p` matrix of rank less than {lean}`q` lands in the singular matrices.
+-/
 theorem det_coe_symmetricCongruenceLinearMap_apply_eq_zero {M : Matrix (Fin q) (Fin p) ℝ}
     (hM : M.rank < q) (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     (symmetricCongruenceLinearMap M A : Matrix (Fin q) (Fin q) ℝ).det = 0 := by
@@ -160,7 +165,7 @@ theorem trace_mul_coe_symmetricCongruenceLinearMap (M : Matrix (Fin q) (Fin p) �
         (A : Matrix (Fin p) (Fin p) ℝ)).trace := by
   rw [coe_symmetricCongruenceLinearMap_apply, trace_mul_congruence]
 
-/-- For the Frobenius pairing, congruence by `M` is adjoint to congruence by `Mᵀ`. -/
+/-- For the Frobenius pairing, congruence by {lean}`M` is adjoint to congruence by $`M^T`. -/
 theorem inner_symmetricCongruenceLinearMap (M : Matrix (Fin q) (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin q) (Fin q) ℝ)) :
@@ -193,8 +198,8 @@ theorem symmetricCongruenceLinearMap_zero :
 
 /-! ### The determinant of congruence -/
 
-/-- Counting how often each index occurs in an on-or-above-diagonal pair: the index `i` occurs
-`p - i` times as the first entry and `i + 1` times as the second, so `p + 1` times in all. -/
+/-- Counting how often each index occurs in an on-or-above-diagonal pair: the index $`i` occurs
+$`p - i` times as the first entry and $`i + 1` times as the second, so $`p + 1` times in all. -/
 private theorem prod_upperTriangle_mul (d : Fin p → ℝ) :
     ∏ c : upperTriangle p, d c.val.1 * d c.val.2 = (∏ i, d i) ^ (p + 1) := by
   have key : ∏ c : upperTriangle p, d c.val.1 * d c.val.2 =
@@ -240,9 +245,9 @@ private theorem mul_single_mul_transpose_apply (M : Matrix (Fin p) (Fin p) ℝ) 
     (M * Matrix.single a b (1 : ℝ) * Mᵀ) i j = M i a * M j b := by
   simp [Matrix.mul_apply, Matrix.single_apply, ite_and, Finset.sum_ite_eq]
 
-/-- The coordinate matrix of congruence by `M`: the entry at the pair of positions `r` and `c`
-records how the input entry at `c` (and its mirror image) contributes to the output entry
-at `r`. -/
+/-- The coordinate matrix of congruence by {lean}`M`: the entry at the pair of positions {lean}`r`
+and {lean}`c` records how the input entry at {lean}`c` (and its mirror image) contributes to the
+output entry at {lean}`r`. -/
 private theorem toMatrix_symmetricCongruenceLinearMap (M : Matrix (Fin p) (Fin p) ℝ)
     (r c : upperTriangle p) :
     LinearMap.toMatrix (symmetricBasis p) (symmetricBasis p)
@@ -256,7 +261,7 @@ private theorem toMatrix_symmetricCongruenceLinearMap (M : Matrix (Fin p) (Fin p
   · rw [ite_eq_right hd, ite_eq_right hd, Matrix.mul_add, Matrix.add_mul, Matrix.add_apply,
       mul_single_mul_transpose_apply, mul_single_mul_transpose_apply]
 
-/-- The coordinate positions are ranked by `p * i + j`. The ranking is injective, and it is
+/-- The coordinate positions are ranked by $`p \cdot i + j`. The ranking is injective, and it is
 monotone for the componentwise order on positions, which is what makes the coordinate matrix of
 a triangular congruence triangular. -/
 private theorem injective_upperRank (p : ℕ) :
@@ -275,11 +280,11 @@ private theorem injective_upperRank (p : ℕ) :
   simp only [Subtype.mk.injEq, Prod.mk.injEq]
   exact ⟨Fin.ext hi, Fin.ext hj2⟩
 
-/-- The entries of `M` making up a coordinate of the congruence matrix: if the nonzero entries of
-`M` all sit weakly above the diagonal, then the first product being nonzero, or the entry
-`M r.1.2 c.1.1` from the second product being nonzero, forces the output position `r` to lie
-weakly below the input position `c` in both components. In the second case this uses that both
-pairs are ordered, `r.1.1 ≤ r.1.2` and `c.1.1 ≤ c.1.2`. -/
+/-- The entries of {lean}`M` making up a coordinate of the congruence matrix: if the nonzero entries
+of {lean}`M` all sit weakly above the diagonal, then the first product being nonzero, or the entry
+{lean}`M r.1.2 c.1.1` from the second product being nonzero, forces the output position {lean}`r` to
+lie weakly below the input position {lean}`c` in both components. In the second case this uses that
+both pairs are ordered, {lean}`r.1.1 ≤ r.1.2` and {lean}`c.1.1 ≤ c.1.2`. -/
 private theorem le_of_congruence_products_ne_zero {M : Matrix (Fin p) (Fin p) ℝ}
     (hle : ∀ i j : Fin p, M i j ≠ 0 → i ≤ j) {r c : upperTriangle p}
     (h : M r.val.1 c.val.1 * M r.val.2 c.val.2 ≠ 0 ∨ M r.val.2 c.val.1 ≠ 0) :
@@ -299,7 +304,7 @@ private theorem ne_zero_or_ne_zero_of_add_ite_ne_zero {x y : ℝ} {P : Prop} [De
   exact h rfl
 
 /-- The determinant of a coordinate matrix that is triangular for the ranking of positions and
-carries the products `d i * d j` on its diagonal. -/
+carries the products $`d(i) \cdot d(j)` on its diagonal. -/
 private theorem det_eq_of_blockTriangular_upperRank
     {N : Matrix (upperTriangle p) (upperTriangle p) ℝ} (d : Fin p → ℝ)
     (hN : N.BlockTriangular fun c : upperTriangle p => p * c.val.1.val + c.val.2.val)
@@ -308,9 +313,9 @@ private theorem det_eq_of_blockTriangular_upperRank
   rw [hN.det_eq_prod_diag (injective_upperRank p),
     Finset.prod_congr rfl fun r _ => hdiag r, prod_upperTriangle_mul d]
 
-/-- For a triangular `M` the coordinate matrix of the congruence is triangular for the ranking of
-positions, with diagonal entries `M i i * M j j` over the positions `i ≤ j`. Multiplying those out
-gives `(∏ i, M i i) ^ (p + 1)`, which is `(det M) ^ (p + 1)`. -/
+/-- For a triangular {lean}`M` the coordinate matrix of the congruence is triangular for the ranking
+of positions, with diagonal entries $`M(i, i) \cdot M(j, j)` over the positions $`i \le j`.
+Multiplying those out gives {lean}`(∏ i, M i i) ^ (p + 1)`, which is {lean}`(det M) ^ (p + 1)`. -/
 private theorem det_symmetricCongruenceLinearMap_of_isUpperTriangular
     (M : Matrix (Fin p) (Fin p) ℝ) (hM : M.IsUpperTriangular) :
     LinearMap.det (symmetricCongruenceLinearMap M) = M.det ^ (p + 1) := by
@@ -388,7 +393,8 @@ private theorem det_symmetricCongruenceLinearMap_listProd
     exact det_symmetricCongruenceLinearMap_mul
       (det_symmetricCongruenceLinearMap_transvection t) ih
 
-/-- The determinant of congruence by `M` on the symmetric subspace is `(det M) ^ (p + 1)`. -/
+/-- The determinant of congruence by {lean}`M` on the symmetric subspace is
+{lean}`(det M) ^ (p + 1)`. -/
 theorem det_symmetricCongruenceLinearMap (M : Matrix (Fin p) (Fin p) ℝ) :
     LinearMap.det (symmetricCongruenceLinearMap M) = M.det ^ (p + 1) := by
   obtain ⟨L, L', D, rfl⟩ := Matrix.Pivot.exists_list_transvec_mul_diagonal_mul_list_transvec M
@@ -402,8 +408,8 @@ theorem det_symmetricCongruenceLinearMap (M : Matrix (Fin p) (Fin p) ℝ) :
 
 namespace GeneralLinearGroup
 
-/-- Congruence `A ↦ C * A * Cᵀ` by an invertible matrix, as a continuous linear automorphism
-of the symmetric subspace. -/
+/-- Congruence $`A \mapsto C \cdot A \cdot C^T` by an invertible matrix, as a continuous linear
+automorphism of the symmetric subspace. -/
 def symmetricCongruence (C : Matrix.GeneralLinearGroup (Fin p) ℝ) :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ≃L[ℝ]
       selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) :=
@@ -445,21 +451,23 @@ theorem symmetricCongruence_mul (C D : Matrix.GeneralLinearGroup (Fin p) ℝ) :
   refine DFunLike.ext _ _ fun A => Subtype.ext ?_
   simp [Matrix.transpose_mul, Matrix.mul_assoc]
 
-/-- Undoing congruence by `C` is congruence by `C⁻¹`. -/
+/-- Undoing congruence by {lean}`C` is congruence by $`C^{-1}`. -/
 @[simp]
 theorem symmetricCongruence_symm (C : Matrix.GeneralLinearGroup (Fin p) ℝ) :
     (symmetricCongruence C).symm = symmetricCongruence C⁻¹ := by
   refine DFunLike.ext _ _ fun A => (symmetricCongruence C).symm_apply_eq.2 (Subtype.ext ?_)
   simp [Matrix.mul_assoc, ← Matrix.transpose_mul]
 
-/-- In the upper-triangular coordinates, congruence by `C` has determinant `(det C) ^ (p + 1)`. -/
+/-- In the upper-triangular coordinates, congruence by {lean}`C` has determinant
+{lean}`(det C) ^ (p + 1)`. -/
 theorem det_symmetricCongruence (C : Matrix.GeneralLinearGroup (Fin p) ℝ) :
     LinearMap.det ((symmetricCongruence C).toLinearMap :
         selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) →ₗ[ℝ] _) =
       Matrix.det (C : Matrix (Fin p) (Fin p) ℝ) ^ (p + 1) := by
   rw [symmetricCongruence_toLinearMap, det_symmetricCongruenceLinearMap]
 
-/-- Congruence by `C` multiplies the determinant of a symmetric matrix by `(det C) ^ 2`. -/
+/-- Congruence by {lean}`C` multiplies the determinant of a symmetric matrix by {lean}`(det C) ^ 2`.
+-/
 theorem det_symmetricCongruence_apply (C : Matrix.GeneralLinearGroup (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     ((symmetricCongruence C A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -468,8 +476,8 @@ theorem det_symmetricCongruence_apply (C : Matrix.GeneralLinearGroup (Fin p) ℝ
   rw [coe_symmetricCongruence_apply, ← coe_symmetricCongruenceLinearMap_apply]
   exact det_coe_symmetricCongruenceLinearMap_apply _ A
 
-/-- Congruence by `C` turns the trace against the inverse of the scale `C * Cᵀ` into the plain
-trace: the two copies of `C` cancel against the inverse. -/
+/-- Congruence by {lean}`C` turns the trace against the inverse of the scale $`C \cdot C^T` into the
+plain trace: the two copies of {lean}`C` cancel against the inverse. -/
 theorem trace_inv_mul_symmetricCongruence_apply (C : Matrix.GeneralLinearGroup (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     (((C : Matrix (Fin p) (Fin p) ℝ) * (C : Matrix (Fin p) (Fin p) ℝ)ᵀ)⁻¹ *
@@ -487,10 +495,10 @@ theorem trace_inv_mul_symmetricCongruence_apply (C : Matrix.GeneralLinearGroup (
   rw [coe_symmetricCongruence_apply, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
     Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hsandwich, Matrix.one_mul]
 
-/-- The pushforward of `symmetricLebesgue` under congruence by `C` is
-`(|det C| ^ (p + 1))⁻¹ • symmetricLebesgue`; equivalently, the congruence image of a set has
-`|det C| ^ (p + 1)` times its volume. This change of variables supplies the general-scale
-Wishart formulas. -/
+/-- The pushforward of {name}`symmetricLebesgue` under congruence by {lean}`C` is
+$`(|\det C|^{p + 1})^{-1}` times {name}`TauCeti.symmetricLebesgue`; equivalently, the congruence
+image of a set has $`|\det C|^{p + 1}` times its volume. This change of variables supplies the
+general-scale Wishart formulas. -/
 theorem map_symmetricCongruence_symmetricLebesgue (C : Matrix.GeneralLinearGroup (Fin p) ℝ) :
     (symmetricLebesgue p).map (symmetricCongruence C) =
       (ENNReal.ofReal |Matrix.det (C : Matrix (Fin p) (Fin p) ℝ)| ^ (p + 1))⁻¹ •
@@ -534,9 +542,9 @@ theorem preimage_symmetricCongruence_posDef :
   ext A
   exact posDef_symmetricCongruence_iff C A
 
-/-- The change of variables of `TauCeti.symmetricLebesgue` under congruence, restricted to the
-positive-definite cone: congruence by `C` leaves the cone invariant, so the restricted measure
-picks up the same factor `(|det C| ^ (p + 1))⁻¹` as the unrestricted one. -/
+/-- The change of variables of {name}`TauCeti.symmetricLebesgue` under congruence, restricted to the
+positive-definite cone: congruence by {lean}`C` leaves the cone invariant, so the restricted measure
+picks up the same factor $`(|\det C|^{p + 1})^{-1}` as the unrestricted one. -/
 theorem map_symmetricCongruence_restrict_posDef :
     ((symmetricLebesgue p).restrict {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
           (A : Matrix (Fin p) (Fin p) ℝ).PosDef}).map (symmetricCongruence C) =
@@ -549,7 +557,7 @@ theorem map_symmetricCongruence_restrict_posDef :
     map_symmetricCongruence_symmetricLebesgue, Measure.restrict_smul]
 
 /-- The congruence change of variables for lower integrals over the positive-definite cone. No
-measurability hypothesis on `f` is needed, because congruence by `C` is a measurable
+measurability hypothesis on {lean}`f` is needed, because congruence by {lean}`C` is a measurable
 equivalence. -/
 theorem lintegral_posDef_symmetricCongruence
     (f : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) → ℝ≥0∞) :
@@ -567,7 +575,7 @@ theorem lintegral_posDef_symmetricCongruence
   rw [← h, map_symmetricCongruence_restrict_posDef, lintegral_smul_measure, smul_eq_mul]
 
 /-- The congruence change of variables for Bochner integrals over the positive-definite cone: the
-case of `LinearMap.integral_preimage_affine` for congruence by `C`, whose preimage of
+case of {name}`LinearMap.integral_preimage_affine` for congruence by {lean}`C`, whose preimage of
 the cone is the cone. -/
 theorem integral_posDef_symmetricCongruence {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (f : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) → E) :
@@ -593,8 +601,8 @@ namespace TauCeti
 
 variable {p : ℕ}
 
-/-- Congruence by the `i`-th row of the identity matrix, read as a real number, is the diagonal
-entry `(i, i)`. -/
+/-- Congruence by the {lean}`i`-th row of the identity matrix, read as a real number, is the
+diagonal entry $`(i, i)`. -/
 theorem symmetricFinOneEquiv_comp_symmetricCongruenceLinearMap_row (i : Fin p) :
     symmetricFinOneEquiv ∘ Matrix.symmetricCongruenceLinearMap
         ((1 : Matrix (Fin p) (Fin p) ℝ).submatrix (fun _ : Fin 1 ↦ i) id) =
@@ -606,8 +614,8 @@ theorem symmetricFinOneEquiv_comp_symmetricCongruenceLinearMap_row (i : Fin p) :
       fun a ha ↦ by rw [Matrix.submatrix_apply, id_eq, Matrix.one_apply_ne ha.symm],
     Matrix.submatrix_apply, id_eq, Matrix.one_apply_eq, one_pow, one_mul]
 
-/-- Mapping a measure by congruence with the `i`-th row of the identity matrix and then applying
-the single-entry identification is the same as mapping it by its `(i, i)` entry. -/
+/-- Mapping a measure by congruence with the {lean}`i`-th row of the identity matrix and then
+applying the single-entry identification is the same as mapping it by its $`(i, i)` entry. -/
 theorem map_symmetricFinOneEquiv_symmetricCongruenceLinearMap_row (i : Fin p)
     (μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))) :
     (μ.map (Matrix.symmetricCongruenceLinearMap
@@ -641,9 +649,9 @@ theorem charFun_map_symmetricCongruenceLinearMap
   exact congrArg (fun x : ℝ => Complex.exp (x * Complex.I))
     (Matrix.inner_symmetricCongruenceLinearMap M A Θ)
 
-/-- **A congruence image by a matrix of deficient rank has no density.** Mapping any measure by
-congruence with a `q × p` matrix `M` of rank less than `q` gives a measure carried by the singular
-symmetric matrices, which are `TauCeti.symmetricLebesgue`-null. -/
+/-- *A congruence image by a matrix of deficient rank has no density.* Mapping any measure by
+congruence with a $`q \times p` matrix {lean}`M` of rank less than {lean}`q` gives a measure carried
+by the singular symmetric matrices, which are {name}`TauCeti.symmetricLebesgue`-null. -/
 theorem mutuallySingular_map_symmetricCongruenceLinearMap_symmetricLebesgue
     (μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)))
     {M : Matrix (Fin q) (Fin p) ℝ} (hM : M.rank < q) :

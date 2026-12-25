@@ -8,13 +8,16 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights bounded below on compact sets
 
-If a real weight `w` is continuous and positive on a compact set `K`, it has a positive lower
-bound on `K`. Hence any measure `ν` restricted to `K` is at most a finite multiple of `ν` weighted
-by `w` (`MeasureTheory.Measure.exists_restrict_le_smul_withDensity_ofReal`).
+If a real weight $`w` is continuous and positive on a compact set $`K`, it has a positive lower
+bound on $`K`. Hence any measure $`\nu` restricted to $`K` is at most a finite multiple of $`\nu`
+weighted by $`w` ({forward}`MeasureTheory.Measure.exists_restrict_le_smul_withDensity_ofReal`).
 -/
 
 public section
@@ -27,9 +30,10 @@ namespace MeasureTheory.Measure
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [T2Space X]
 
-/-- **A positive weight dominates the reference measure on compact sets.** If `w` is continuous
-and positive on a compact set `K`, then `ν` restricted to `K` is at most a finite multiple of `ν`
-with density `w`; the factor is the inverse of a positive lower bound for `w` on `K`. -/
+/-- *A positive weight dominates the reference measure on compact sets.* If {lean}`w` is continuous
+and positive on a compact set {lean}`K`, then {lean}`ν` restricted to {lean}`K` is at most a finite
+multiple of {lean}`ν` with density {lean}`w`; the factor is the inverse of a positive lower bound
+for {lean}`w` on {lean}`K`. -/
 theorem exists_restrict_le_smul_withDensity_ofReal (ν : Measure X) {w : X → ℝ} {K : Set X}
     (hK : IsCompact K) (hw : ContinuousOn w K) (hpos : ∀ x ∈ K, 0 < w x) :
     ∃ c ≠ ∞, ν.restrict K ≤ c • ν.withDensity fun x ↦ ENNReal.ofReal (w x) := by

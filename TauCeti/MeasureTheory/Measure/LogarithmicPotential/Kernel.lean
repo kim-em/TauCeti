@@ -10,6 +10,9 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Topology.Instances.EReal.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic kernels for real-measure potentials
@@ -19,13 +22,15 @@ Away from its singularity, it converges to its real-axis value as the imaginary 
 zero. A logarithmic bound controls this approach for bounded real arguments and imaginary offsets
 of magnitude at most one.
 
-On the imaginary axis at height `t`, the kernel is `log (x² + t²) / 2`. Away from the pole,
-its derivative with respect to the height is `t / (x² + t²)`.
+On the imaginary axis at height $`t`, the kernel is $`\log (x^2 + t^2) / 2`. Away from the pole,
+its derivative with respect to the height is $`t / (x^2 + t^2)`.
 
-On a pseudo-extended metric space, the extended-real logarithmic kernel `-log (edist x y)` has
-continuous shifted positive parts `(-log (edist x y) - a)⁺`
-(`TauCeti.continuous_neg_log_edist_sub_toENNReal`), and on a bounded subset `K` of a pseudometric
-space it is bounded below by `-Metric.diam K` (`Bornology.IsBounded.neg_diam_le_neg_log_edist`).
+On a pseudo-extended metric space, the extended-real logarithmic kernel
+$`-\log(\operatorname{edist}(x, y))` has continuous shifted positive parts
+$`(-\log(\operatorname{edist}(x, y)) - a)^+`
+({forward}`TauCeti.continuous_neg_log_edist_sub_toENNReal`), and on a bounded subset $`K` of a
+pseudometric space it is bounded below by $`-\operatorname{diam}(K)` (minus {name}`Metric.diam` of
+$`K`) ({forward}`Bornology.IsBounded.neg_diam_le_neg_log_edist`).
 -/
 
 public section
@@ -41,8 +46,8 @@ theorem continuous_log_sub_of_im_ne_zero {w : ℂ} (hw : w.im ≠ 0) :
   (by fun_prop : Continuous fun y : ℝ ↦ w - (y : ℂ)).clog
     (fun y ↦ by simp [Complex.slitPlane, hw])
 
-/-- On a bounded set `K`, `-Metric.diam K` is a uniform lower bound on the logarithmic kernel
-`-log (edist x y)` for all `x, y ∈ K`. -/
+/-- On a bounded set {lean}`K`, {lean}`-Metric.diam K` is a uniform lower bound on the logarithmic
+kernel $`-\log(\operatorname{edist}(x, y))` for all $`x, y \in K`. -/
 theorem _root_.Bornology.IsBounded.neg_diam_le_neg_log_edist {X : Type*} [PseudoMetricSpace X]
     {K : Set X} (hK : Bornology.IsBounded K) {x y : X} (hx : x ∈ K) (hy : y ∈ K) :
     ((-Metric.diam K : ℝ) : EReal) ≤ -ENNReal.log (edist x y) := by
@@ -52,7 +57,8 @@ theorem _root_.Bornology.IsBounded.neg_diam_le_neg_log_edist {X : Type*} [Pseudo
     EReal.neg_le_neg_iff, EReal.coe_le_coe_iff]
   exact (Real.log_le_self dist_nonneg).trans (Metric.dist_le_diam_of_mem hK hx hy)
 
-/-- Continuity of the shifted nonnegative logarithmic kernel `(x, y) ↦ (-log (edist x y) - a)⁺`. -/
+/-- Continuity of the shifted nonnegative logarithmic kernel
+$`(x, y) \mapsto (-\log(\operatorname{edist}(x, y)) - a)^+`. -/
 theorem continuous_neg_log_edist_sub_toENNReal {α : Type*} [PseudoEMetricSpace α] (a : ℝ) :
     Continuous fun p : α × α ↦ (-ENNReal.log (edist p.1 p.2) - (a : EReal)).toENNReal := by
   have h1 : Continuous fun p : α × α ↦ -ENNReal.log (edist p.1 p.2) :=

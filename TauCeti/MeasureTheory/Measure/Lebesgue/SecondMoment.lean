@@ -8,21 +8,25 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centered intervals minimize radial moments
 
-Among subsets of the real line of prescribed length, the centered interval minimizes the
-lower integral of every even weight `φ |t|` with `φ` monotone on `[0, ∞)`
-(`TauCeti.lintegral_eball_le`). For strictly increasing `φ`, a null-measurable set of finite
-length attains the minimum precisely when it agrees with the interval almost everywhere
-(`TauCeti.lintegral_eball_eq_iff`).
+Among subsets of the real line of prescribed length, the centered interval minimizes the lower
+integral of every even weight $`\varphi |t|` with $`\varphi` monotone on $`[0, \infty)`
+({forward}`TauCeti.lintegral_eball_le`). For strictly increasing $`\varphi`, a null-measurable set
+of finite length attains the minimum precisely when it agrees with the interval almost everywhere
+({forward}`TauCeti.lintegral_eball_eq_iff`).
 
-Steiner symmetrization centers each line section. On a line at squared distance `a` from
-the origin, the squared norm is `a + t ^ 2`. Thus `TauCeti.lintegral_eball_add_sq_le` and
-`TauCeti.lintegral_eball_add_sq_eq_iff` give the sectionwise comparison and equality case
+Steiner symmetrization centers each line section. On a line at squared distance $`a` from the
+origin, the squared norm is $`a + t^2`. Thus {forward}`TauCeti.lintegral_eball_add_sq_le` and
+{forward}`TauCeti.lintegral_eball_add_sq_eq_iff` give the sectionwise comparison and equality case
 for the decrease of the second moment. The closed-ball moment bounds in
-`TauCeti.MeasureTheory.Integral.Lebesgue.Radial` give continuity in the convergence argument.
+{module}`TauCeti.MeasureTheory.Integral.Lebesgue.Radial` give continuity in the convergence
+argument.
 -/
 
 public section
@@ -41,8 +45,8 @@ private theorem exists_ball_eq_eball_half {m : ℝ≥0∞} (hm : m ≠ ∞) :
   exact ⟨rfl, rfl⟩
 
 /-- Centering any subset of the real line decreases the lower Lebesgue integral of any even radial
-weight `φ |t|` monotone on `[0, ∞)`. Neither `s` nor `φ` needs to be measurable, and `volume s`
-may be infinite. -/
+weight $`\varphi |t|` monotone on $`[0, \infty)`. Neither {lean}`s` nor {lean}`φ` needs to be
+measurable, and {lean}`volume s` may be infinite. -/
 theorem lintegral_eball_le {φ : ℝ → ℝ≥0∞} (hφ : MonotoneOn φ (Ici 0)) (s : Set ℝ) :
     (∫⁻ t in Metric.eball (0 : ℝ) (volume s / 2), φ |t|) ≤ ∫⁻ t in s, φ |t| := by
   by_cases hfin : volume s = ∞
@@ -63,7 +67,7 @@ theorem lintegral_eball_le {φ : ℝ → ℝ≥0∞} (hφ : MonotoneOn φ (Ici 0
     simpa only [dist_zero_right, Real.norm_eq_abs] using
       setLIntegral_ball_le (μ := volume) (hmass.trans_ne hfin) hmass.le hφ
 
-/-- Equality in `lintegral_eball_le` for a strictly monotone weight on `[0, ∞)` and a
+/-- Equality in {name}`lintegral_eball_le` for a strictly monotone weight on $`[0, \infty)` and a
 null-measurable set of finite length characterizes the centered interval up to Lebesgue-null
 sets. -/
 theorem lintegral_eball_eq_iff {φ : ℝ → ℝ≥0∞} (hφ : StrictMonoOn φ (Ici 0))
@@ -76,8 +80,8 @@ theorem lintegral_eball_eq_iff {φ : ℝ → ℝ≥0∞} (hφ : StrictMonoOn φ 
     setLIntegral_ball_eq_iff (μ := volume) hs (hmass.trans_ne hfin) hmass hφ
 
 /-- Centering any subset of the real line decreases its shifted quadratic moment
-`∫⁻ t in s, ENNReal.ofReal (a + t ^ 2)`, allowing arbitrary `a : ℝ`, non-measurable `s`, infinite
-length, and an infinite moment. -/
+{lean}`∫⁻ t in s, ENNReal.ofReal (a + t ^ 2)`, allowing arbitrary $`a : \mathbb{R}`, non-measurable
+{lean}`s`, infinite length, and an infinite moment. -/
 theorem lintegral_eball_add_sq_le (s : Set ℝ) (a : ℝ) :
     (∫⁻ t in Metric.eball (0 : ℝ) (volume s / 2), ENNReal.ofReal (a + t ^ 2)) ≤
       ∫⁻ t in s, ENNReal.ofReal (a + t ^ 2) := by
@@ -86,7 +90,8 @@ theorem lintegral_eball_add_sq_le (s : Set ℝ) (a : ℝ) :
   simpa only [sq_abs] using lintegral_eball_le hmono s
 
 /-- Equality in the centered-interval quadratic-moment comparison characterizes the centered
-interval up to Lebesgue-null sets for a null-measurable set `s` of finite length and `0 ≤ a`. -/
+interval up to Lebesgue-null sets for a null-measurable set {lean}`s` of finite length and
+$`0 \le a`. -/
 theorem lintegral_eball_add_sq_eq_iff {s : Set ℝ} (hs : NullMeasurableSet s volume)
     (hfin : volume s ≠ ∞) (a : ℝ) (ha : 0 ≤ a) :
     (∫⁻ t in Metric.eball (0 : ℝ) (volume s / 2), ENNReal.ofReal (a + t ^ 2)) =

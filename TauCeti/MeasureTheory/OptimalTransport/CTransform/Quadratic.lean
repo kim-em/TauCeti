@@ -7,42 +7,48 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Rockafellar
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic cost and convex analysis
 
-On a real inner product space `E`, the quadratic transport cost `c (x, y) = ‖x - y‖ ^ 2 / 2`
-differs from the pairing cost `-⟪x, y⟫` by the split term `‖x‖ ^ 2 / 2 + ‖y‖ ^ 2 / 2`
-(`TauCeti.MeasureTheory.OptimalTransport.Cost.Quadratic`, which also identifies the
-`c`-cyclically monotone sets of the quadratic cost with the classically cyclically monotone
-sets). Split terms are absorbed by the `c`-transform vocabulary, so the whole `c`-transform
-theory of the quadratic cost is the Legendre–Fenchel theory of the inner product: a potential
-`φ` is `c`-concave exactly when `u = ‖·‖ ^ 2 / 2 - φ` is a Legendre–Fenchel conjugate, its
-`c`-transform is `‖y‖ ^ 2 / 2 - u⋆ y`, and its `c`-superdifferential is the graph of the
-subdifferential `∂u`. Rockafellar's theorem then produces, from a `c`-cyclically monotone set, a
-conjugate `u` whose subdifferential graph contains it. This is the algebraic step of Brenier's
-theorem: applied to the support of a quadratic optimal plan, it yields the convex potential from
-which the Brenier map is later extracted, once finite dimension, absolute continuity of the
-source and almost-everywhere differentiability of `u` enter; none of these analytic and
-measure-theoretic hypotheses is used here. Every bridge in this file accounts for the factor
-`1 / 2` in the cost.
+On a real inner product space $`E`, the quadratic transport cost $`c (x, y) = \|x - y\|^2 / 2`
+differs from the pairing cost $`-\langle x, y \rangle` by the split term
+$`\|x\|^2 / 2 + \|y\|^2 / 2` ({module}`TauCeti.MeasureTheory.OptimalTransport.Cost.Quadratic`, which
+also identifies the $`c`-cyclically monotone sets of the quadratic cost with the classically
+cyclically monotone sets). Split terms are absorbed by the $`c`-transform vocabulary, so the whole
+$`c`-transform theory of the quadratic cost is the Legendre–Fenchel theory of the inner product: a
+potential $`\varphi` is $`c`-concave exactly when $`u = \|\cdot\|^2 / 2 - \varphi` is a
+Legendre–Fenchel conjugate, its $`c`-transform is $`\|y\|^2 / 2 - u^{\star}(y)`, and its
+$`c`-superdifferential is the graph of the subdifferential $`\partial u`. Rockafellar's theorem then
+produces, from a $`c`-cyclically monotone set, a conjugate $`u` whose subdifferential graph contains
+it. This is the algebraic step of Brenier's theorem: applied to the support of a quadratic optimal
+plan, it yields the convex potential from which the Brenier map is later extracted, once finite
+dimension, absolute continuity of the source and almost-everywhere differentiability of $`u` enter;
+none of these analytic and measure-theoretic hypotheses is used here. Every bridge in this file
+accounts for the factor $`1 / 2` in the cost.
 
 ## Main statements
 
-* `TauCeti.cTransform_norm_sub_sq_div_two`, `TauCeti.cTransformSymm_norm_sub_sq_div_two`,
-  `TauCeti.isCConcave_norm_sub_sq_div_two_iff`, `TauCeti.isCConcaveSymm_norm_sub_sq_div_two_iff`
-  and `TauCeti.cSuperdifferential_norm_sub_sq_div_two` — the two `c`-transforms, `c`-concavity
-  on the source and on the target, and the `c`-superdifferential for the quadratic cost in terms
-  of the Legendre–Fenchel conjugate and the subdifferential of `‖·‖ ^ 2 / 2 - φ`;
-* `TauCeti.IsCyclicallyMonotone.exists_fenchelConjugate_innerₗ_subset_subdifferential`
-  — **Rockafellar's theorem for the quadratic cost**: a `c`-cyclically monotone set lies in the
+* {forward}`TauCeti.cTransform_norm_sub_sq_div_two`,
+  {forward}`TauCeti.cTransformSymm_norm_sub_sq_div_two`,
+  {forward}`TauCeti.isCConcave_norm_sub_sq_div_two_iff`,
+  {forward}`TauCeti.isCConcaveSymm_norm_sub_sq_div_two_iff` and
+  {forward}`TauCeti.cSuperdifferential_norm_sub_sq_div_two` — the two $`c`-transforms,
+  $`c`-concavity on the source and on the target, and the $`c`-superdifferential for the quadratic
+  cost in terms of the Legendre–Fenchel conjugate and the subdifferential of
+  $`\|\cdot\|^2 / 2 - \varphi`;
+* {forward}`TauCeti.IsCyclicallyMonotone.exists_fenchelConjugate_innerₗ_subset_subdifferential`
+  — *Rockafellar's theorem for the quadratic cost*: a $`c`-cyclically monotone set lies in the
   subdifferential graph of a Legendre–Fenchel conjugate for the inner product.
 
 ## References
 
-* Y. Brenier, *Polar factorization and monotone rearrangement of vector-valued functions*, Comm.
+* Y. Brenier, _Polar factorization and monotone rearrangement of vector-valued functions_, Comm.
   Pure Appl. Math. 44 (1991), 375--417.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.1 and Theorem 2.12, where the quadratic cost is reduced to convex analysis.
 -/
 
@@ -56,8 +62,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The `c`-transform of a potential `φ` for the quadratic cost is `‖y‖ ^ 2 / 2 - u⋆ y`, where
-`u = ‖·‖ ^ 2 / 2 - φ` and `u⋆` is its Legendre–Fenchel conjugate for the inner product. -/
+/-- The $`c`-transform of a potential {lean}`φ` for the quadratic cost is
+$`\|y\|^2 / 2 - u^{\star}(y)`, where $`u = \|\cdot\|^2 / 2 - \varphi` and $`u^{\star}` is its
+Legendre–Fenchel conjugate for the inner product. -/
 @[simp]
 theorem cTransform_norm_sub_sq_div_two (φ : E → EReal) (y : E) :
     cTransform (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) φ y =
@@ -68,10 +75,10 @@ theorem cTransform_norm_sub_sq_div_two (φ : E → EReal) (y : E) :
     cTransform_pairingCost, sub_eq_add_neg]
   simp only [EReal.neg_sub_coe]
 
-/-- The symmetric `c`-transform of a potential `ψ` on the target for the quadratic cost is
-`‖x‖ ^ 2 / 2 - v⋆ x`, where `v = ‖·‖ ^ 2 / 2 - ψ` and `v⋆` is its Legendre–Fenchel conjugate for
-the inner product; the quadratic cost is symmetric, so the formula is the same as for the
-infimal `c`-transform. -/
+/-- The symmetric $`c`-transform of a potential {lean}`ψ` on the target for the quadratic cost is
+$`\|x\|^2 / 2 - v^{\star}(x)`, where $`v = \|\cdot\|^2 / 2 - \psi` and $`v^{\star}` is its
+Legendre–Fenchel conjugate for the inner product; the quadratic cost is symmetric, so the formula is
+the same as for the infimal $`c`-transform. -/
 @[simp]
 theorem cTransformSymm_norm_sub_sq_div_two (ψ : E → EReal) (x : E) :
     cTransformSymm (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) ψ x =
@@ -82,8 +89,8 @@ theorem cTransformSymm_norm_sub_sq_div_two (ψ : E → EReal) (x : E) :
     cTransformSymm_pairingCost, flip_innerₗ, sub_eq_add_neg]
   simp only [EReal.neg_sub_coe]
 
-/-- A potential `φ` is `c`-concave for the quadratic cost exactly when `‖·‖ ^ 2 / 2 - φ` is a
-Legendre–Fenchel conjugate for the inner product. -/
+/-- A potential {lean}`φ` is $`c`-concave for the quadratic cost exactly when
+$`\|\cdot\|^2 / 2 - \varphi` is a Legendre–Fenchel conjugate for the inner product. -/
 theorem isCConcave_norm_sub_sq_div_two_iff (φ : E → EReal) :
     IsCConcave (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) φ ↔
       ∃ g : E → EReal,
@@ -93,9 +100,9 @@ theorem isCConcave_norm_sub_sq_div_two_iff (φ : E → EReal) :
     isCConcave_pairingCost_iff, flip_innerₗ]
   simp only [EReal.neg_sub_coe]
 
-/-- A potential `ψ` on the target is `c`-concave for the quadratic cost exactly when
-`‖·‖ ^ 2 / 2 - ψ` is a Legendre–Fenchel conjugate for the inner product; the quadratic cost is
-symmetric, so the criterion is the same as for potentials on the source. -/
+/-- A potential {lean}`ψ` on the target is $`c`-concave for the quadratic cost exactly when
+$`\|\cdot\|^2 / 2 - \psi` is a Legendre–Fenchel conjugate for the inner product; the quadratic cost
+is symmetric, so the criterion is the same as for potentials on the source. -/
 theorem isCConcaveSymm_norm_sub_sq_div_two_iff (ψ : E → EReal) :
     IsCConcaveSymm (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) ψ ↔
       ∃ g : E → EReal,
@@ -106,8 +113,8 @@ theorem isCConcaveSymm_norm_sub_sq_div_two_iff (ψ : E → EReal) :
     isCConcaveSymm_pairingCost_iff]
   simp only [EReal.neg_sub_coe]
 
-/-- The `c`-superdifferential of a potential `φ` for the quadratic cost is the graph of the
-subdifferential of `‖·‖ ^ 2 / 2 - φ` for the inner product. -/
+/-- The $`c`-superdifferential of a potential {lean}`φ` for the quadratic cost is the graph of the
+subdifferential of $`\|\cdot\|^2 / 2 - \varphi` for the inner product. -/
 @[simp]
 theorem cSuperdifferential_norm_sub_sq_div_two (φ : E → EReal) :
     cSuperdifferential (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) φ =
@@ -118,7 +125,7 @@ theorem cSuperdifferential_norm_sub_sq_div_two (φ : E → EReal) :
     cSuperdifferential_pairingCost]
   simp only [EReal.neg_sub_coe]
 
-/-- The subdifferential graph of any extended-real function on `E` is `c`-cyclically monotone
+/-- The subdifferential graph of any extended-real function on {lean}`E` is $`c`-cyclically monotone
 for the quadratic cost. -/
 theorem isCyclicallyMonotone_norm_sub_sq_div_two_subdifferential (u : E → EReal) :
     IsCyclicallyMonotone (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2)
@@ -126,9 +133,9 @@ theorem isCyclicallyMonotone_norm_sub_sq_div_two_subdifferential (u : E → ERea
   isCyclicallyMonotone_norm_sub_sq_div_two_iff.2
     (isCyclicallyMonotone_pairingCost_subdifferential (innerₗ E) u)
 
-/-- **Rockafellar's theorem for the quadratic cost.** A `c`-cyclically monotone set for the cost
-`‖x - y‖ ^ 2 / 2` lies in the subdifferential graph of a Legendre–Fenchel conjugate `u = g⋆` for
-the inner product: `y ∈ ∂u(x)` for every `(x, y)` in the set. -/
+/-- *Rockafellar's theorem for the quadratic cost.* A $`c`-cyclically monotone set for the cost
+$`\|x - y\|^2 / 2` lies in the subdifferential graph of a Legendre–Fenchel conjugate
+$`u = g^{\star}` for the inner product: $`y \in \partial u(x)` for every $`(x, y)` in the set. -/
 theorem IsCyclicallyMonotone.exists_fenchelConjugate_innerₗ_subset_subdifferential
     {S : Set (E × E)} (hS : IsCyclicallyMonotone (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) S) :
     ∃ g : E → EReal,
@@ -138,8 +145,8 @@ theorem IsCyclicallyMonotone.exists_fenchelConjugate_innerₗ_subset_subdifferen
   rw [flip_innerₗ] at hg
   exact ⟨g, hg⟩
 
-/-- **`c`-cyclically monotone sets for the quadratic cost are exactly the subsets of
-subdifferential graphs of Legendre–Fenchel conjugates for the inner product.** Every such
+/-- *$`c`-cyclically monotone sets for the quadratic cost are exactly the subsets of
+subdifferential graphs of Legendre–Fenchel conjugates for the inner product.* Every such
 conjugate is convex and lower semicontinuous for the norm topology. -/
 theorem isCyclicallyMonotone_norm_sub_sq_div_two_iff_exists_fenchelConjugate (S : Set (E × E)) :
     IsCyclicallyMonotone (fun p : E × E => ‖p.1 - p.2‖ ^ 2 / 2) S ↔

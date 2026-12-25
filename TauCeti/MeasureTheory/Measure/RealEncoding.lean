@@ -11,17 +11,19 @@ import Mathlib.Topology.Algebra.Indicator
 import Mathlib.Topology.Instances.CantorSet
 import TauCeti.MeasureTheory.Measure.Portmanteau
 
+set_option doc.verso true
+
 /-!
 # Almost-everywhere continuous real encoding
 
 This module encodes in the real line a separable metrizable space with a standard Borel measurable
 structure in which the open sets of the given topology are measurable. For every s-finite measure,
-the encoding can be chosen continuous almost everywhere. If `g (u n) → g x`, then
-`u n → x`; convergence of the codes alone is not claimed to imply convergence in the original
+the encoding can be chosen continuous almost everywhere. If $`g(u(n)) \to g(x)`, then
+$`u n \to x`; convergence of the codes alone is not claimed to imply convergence in the original
 space.
 
 The encoding argument is adapted from Igor Kortchemski's
-`BGW/Probability/SkorokhodRepresentationEncoding.lean` in random-trees-lean v1.0.1. Countably
+the file BGW/Probability/SkorokhodRepresentationEncoding.lean in random-trees-lean v1.0.1. Countably
 many continuity balls replace the measurable partitions used there.
 -/
 
@@ -60,10 +62,10 @@ private theorem tendsto_of_tendsto_code {S : Type*} [PseudoMetricSpace S]
       ⟨d k, Metric.mem_ball_comm.mp hnball, Metric.mem_ball_comm.mp hxball⟩
   exact hdist.trans hm
 
-/-- Let `S` be a separable metrizable topological space with a standard Borel measurable structure
-whose open sets are measurable. Every s-finite measure on `S` has a measurable real embedding that
-is continuous almost everywhere and reflects sequential convergence: `g (u n) → g x` implies
-`u n → x`. -/
+/-- Let {lean}`S` be a separable metrizable topological space with a standard Borel measurable
+structure whose open sets are measurable. Every s-finite measure on {lean}`S` has a measurable real
+embedding that is continuous almost everywhere and reflects sequential convergence:
+$`g(u(n)) \to g(x)` implies $`u n \to x`. -/
 theorem exists_ae_continuous_real_encoding {S : Type*} [TopologicalSpace S]
     [TopologicalSpace.MetrizableSpace S] [SeparableSpace S] [MeasurableSpace S]
     [OpensMeasurableSpace S] [StandardBorelSpace S] (μ : Measure S) [SFinite μ] :

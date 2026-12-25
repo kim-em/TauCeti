@@ -8,23 +8,29 @@ module
 public import TauCeti.Data.Matrix.Scaling.Basic
 public import TauCeti.InformationTheory.KullbackLeibler.Finite
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative entropy of a finite real transport plan
 
-Let `μ` and `ν` be probability vectors on finite types `ι` and `κ`, and let `f : ι × κ → ℝ` be a
-real transport plan with marginals `μ` and `ν` (`TauCeti.RealPlans μ ν`). This file computes the
-relative entropy `Matrix.relEntropy` of `f` against the product `μ ⊗ ν` of its marginals, which is
+Let $`\mu` and $`\nu` be probability vectors on finite types $`\iota` and $`\kappa`, and let
+$`f : \iota \times \kappa \to \mathbb{R}` be a real transport plan with marginals $`\mu` and $`\nu`
+($`\operatorname{RealPlans}(\mu, \nu)`). This file computes the relative entropy
+{name}`Matrix.relEntropy` of $`f` against the product $`\mu \otimes \nu` of its marginals, which is
 the Kullback–Leibler divergence of the plan from the independent plan. It equals
-`H(μ) + H(ν) - H(f)`, where `H` is the Shannon entropy `∑ negMulLog`, and it lies between `0` and
-`H(μ) + H(ν)`. The marginals may have zero entries, on whose rows and columns the plan vanishes.
+$`H(\mu) + H(\nu) - H(f)`, where $`H` is the Shannon entropy $`\sum`
+{name (full := Real.negMulLog)}`negMulLog`, and it lies between $`0` and $`H(\mu) + H(\nu)`. The
+marginals may have zero entries, on whose rows and columns the plan vanishes.
 
 ## Main results
 
-* `TauCeti.relEntropy_vecMulVec_eq_of_mem_realPlans`: the relative entropy of a real plan against
-  the product of its marginals is `H(μ) + H(ν) - H(f)`.
-* `TauCeti.relEntropy_vecMulVec_nonneg_of_mem_realPlans` and
-  `TauCeti.relEntropy_vecMulVec_le_of_mem_realPlans`: it lies between `0` and `H(μ) + H(ν)`.
+* {forward}`TauCeti.relEntropy_vecMulVec_eq_of_mem_realPlans`: the relative entropy of a real plan
+  against the product of its marginals is $`H(\mu) + H(\nu) - H(f)`.
+* {forward}`TauCeti.relEntropy_vecMulVec_nonneg_of_mem_realPlans` and
+  {forward}`TauCeti.relEntropy_vecMulVec_le_of_mem_realPlans`: it lies between $`0` and
+  $`H(\mu) + H(\nu)`.
 -/
 
 public section
@@ -39,9 +45,10 @@ open Real
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] {μ : PMF ι} {ν : PMF κ} {f : ι × κ → ℝ}
 
-/-- The relative entropy of a real plan `f` against the product of its marginals is
-`H(μ) + H(ν) - H(f)`, where `H` is the Shannon entropy `∑ negMulLog`. In particular it differs from
-the negative entropy `-H(f)` by a constant on the real plans with marginals `μ` and `ν`. -/
+/-- The relative entropy of a real plan {lean}`f` against the product of its marginals is
+$`H(\mu) + H(\nu) - H(f)`, where $`H` is the Shannon entropy $`\sum`
+{name (full := Real.negMulLog)}`negMulLog`. In particular it differs from the negative entropy
+$`-H(f)` by a constant on the real plans with marginals {lean}`μ` and {lean}`ν`. -/
 theorem relEntropy_vecMulVec_eq_of_mem_realPlans (hf : f ∈ RealPlans μ ν) :
     Matrix.relEntropy (Matrix.of fun i j ↦ f (i, j))
         (Matrix.vecMulVec (fun i ↦ (μ i).toReal) fun j ↦ (ν j).toReal) =
@@ -77,7 +84,7 @@ theorem relEntropy_vecMulVec_nonneg_of_mem_realPlans (hf : f ∈ RealPlans μ ν
       hf.2.1, PMF.sum_toReal_eq_one, one_mul]
 
 /-- The relative entropy of a real plan against the product of its marginals is at most
-`H(μ) + H(ν)`. -/
+$`H(\mu) + H(\nu)`. -/
 theorem relEntropy_vecMulVec_le_of_mem_realPlans (hf : f ∈ RealPlans μ ν) :
     Matrix.relEntropy (Matrix.of fun i j ↦ f (i, j))
         (Matrix.vecMulVec (fun i ↦ (μ i).toReal) fun j ↦ (ν j).toReal) ≤

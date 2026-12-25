@@ -9,78 +9,93 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.SineRatio
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The distortion coefficients `σ_{K,N}^{(t)}(θ)` and `τ_{K,N}^{(t)}(θ)`
+# The distortion coefficients $`\sigma_{K,N}^{(t)}(\theta)` and $`\tau_{K,N}^{(t)}(\theta)`
 
-The curvature-dimension conditions `CD(K, N)` and `CD*(K, N)` of Sturm and Lott–Villani, and the
-measure-contraction property `MCP(K, N)`, compare the reference measure along a Wasserstein
-geodesic with the model space of constant curvature `K / N` (or `K / (N - 1)`) through two families
-of *distortion coefficients*. For a curvature bound `K : ℝ`, a dimension bound `N`, a time `t` and
-a distance `θ`, put `D = K θ² / N`. Then
+The curvature-dimension conditions $`\operatorname{CD}(K, N)` and $`\operatorname{CD}^*(K, N)` of
+Sturm and Lott–Villani, and the measure-contraction property $`\operatorname{MCP}(K, N)`, compare
+the reference measure along a Wasserstein geodesic with the model space of constant curvature
+$`K / N` (or $`K / (N - 1)`) through two families of _distortion coefficients_. For a curvature
+bound $`K : \mathbb{R}`, a dimension bound $`N`, a time $`t` and a distance $`\theta`, put
+$`D = K \theta^2 / N`. Then
 
-* `σ_{K,N}^{(t)}(θ) = ∞` if `D ≥ π²`,
-* `σ_{K,N}^{(t)}(θ) = sin (t √D) / sin √D` if `0 < D < π²`,
-* `σ_{K,N}^{(t)}(θ) = t` if `D = 0`,
-* `σ_{K,N}^{(t)}(θ) = sinh (t √(-D)) / sinh √(-D)` if `D < 0`,
+* $`\sigma_{K,N}^{(t)}(\theta) = \infty` if $`D \ge \pi^2`,
+* $`\sigma_{K,N}^{(t)}(\theta) = \sin (t \sqrt{D}) / \sin \sqrt{D}` if $`0 < D < \pi^2`,
+* $`\sigma_{K,N}^{(t)}(\theta) = t` if $`D = 0`,
+* $`\sigma_{K,N}^{(t)}(\theta) = \operatorname{sinh}(t(\sqrt{-D})) / \operatorname{sinh}(\sqrt{-D})`
+  if $`D < 0`,
 
-and, for `N > 1`, `τ_{K,N}^{(t)}(θ) = ∞` if `(N - 1) π² ≤ K θ²` (exactly when
-`σ_{K,N-1}^{(t)}(θ) = ∞`) and `τ_{K,N}^{(t)}(θ) = t ^ (1 / N) σ_{K,N-1}^{(t)}(θ) ^ (1 - 1 / N)`
-otherwise, with `τ_{K,1}^{(t)}(θ) = ∞` for `K θ² > 0` and `τ_{K,1}^{(t)}(θ) = t` for `K θ² ≤ 0`.
-This `N = 1` case deviates from Sturm at distance zero: Sturm puts `τ_{K,1}^{(t)}(θ) = ∞` for
-every `K > 0`, including `θ = 0`, whereas here `τ_{K,1}^{(t)}(0) = t`, the limit of
-`τ_{K,N}^{(t)}(0) = t` as `N ↓ 1`. The two conventions agree whenever `θ ≠ 0` or `K ≤ 0`.
-For `0 < D < π²` and `θ ≥ 0`, `√D = θ √(K / N)`, so the second case of `σ` is the familiar
-`sin (t θ √(K / N)) / sin (θ √(K / N))`.
+and, for $`N > 1`, $`\tau_{K,N}^{(t)}(\theta) = \infty` if $`(N - 1) \pi^2 \le K \theta^2` (exactly
+when $`\sigma_{K,N-1}^{(t)}(\theta) = \infty`) and
+$`\tau_{K,N}^{(t)}(\theta) = t^{1 / N} \sigma_{K,N-1}^{(t)}(\theta)^{1 - 1 / N}` otherwise, with
+$`\tau_{K,1}^{(t)}(\theta) = \infty` for $`K \theta^2 > 0` and $`\tau_{K,1}^{(t)}(\theta) = t` for
+$`K \theta^2 \le 0`. This $`N = 1` case deviates from Sturm at distance zero: Sturm puts
+$`\tau_{K,1}^{(t)}(\theta) = \infty` for every $`K > 0`, including $`\theta = 0`, whereas here
+$`\tau_{K,1}^{(t)}(0) = t`, the limit of $`\tau_{K,N}^{(t)}(0) = t` as $`N \downarrow 1`. The two
+conventions agree whenever $`\theta \ne 0` or $`K \le 0`. For $`0 < D < \pi^2` and $`\theta \ge 0`,
+$`\sqrt{D} = \theta \sqrt{K / N}`, so the second case of $`\sigma` is the familiar
+$`\sin (t \theta \sqrt{K / N}) / \sin (\theta \sqrt{K / N})`.
 
-Both families take values in `[0, ∞]` for `t ∈ [0, 1]`, so they are `ℝ≥0∞`-valued here. The value
-`∞` records the Bonnet–Myers phenomenon: under `CD(K, N)` with `K > 0` no two points are at
-distance more than `π √((N - 1) / K)`. As in Sturm, the critical-distance case of `τ` is `∞`
-for every `t`, including `t = 0`, rather than the `ℝ≥0∞` product `0 · ∞ = 0`. Outside
-`t ∈ [0, 1]`, `N > 0` for `σ` and `N ≥ 1` for `τ`, the values are junk values carrying no meaning.
+Both families take values in $`[0, \infty]` for $`t \in [0, 1]`, so they are
+$`\mathbb{R}\ge0\infty`-valued here. The value $`\infty` records the Bonnet–Myers phenomenon: under
+$`\operatorname{CD}(K, N)` with $`K > 0` no two points are at distance more than
+$`\pi \sqrt{(N - 1) / K}`. As in Sturm, the critical-distance case of $`\tau` is $`\infty` for every
+$`t`, including $`t = 0`, rather than the $`\mathbb{R}\ge0\infty` product $`0 \cdot \infty = 0`.
+Outside $`t \in [0, 1]`, $`N > 0` for $`\sigma` and $`N \ge 1` for $`\tau`, the values are junk
+values carrying no meaning.
 
-The basic theory is the dependence on the parameters. For `t ∈ [0, 1]` the coefficient
-`σ_{K,N}^{(t)}(θ)` depends on `(K, N, θ)` only through `D` and is monotone in `D`
-(`TauCeti.distortionSigma_mono`). This rests on the monotonicity of the model ratios
-`Real.monotoneOn_sin_mul_div_sin` and `Real.antitoneOn_sinh_mul_div_sinh`, and on the comparisons
-`Real.mul_sin_le_sin_mul` and `Real.sinh_mul_le_mul_sinh` with the flat value `t`. Hence both
-coefficients increase with the curvature bound `K`. In particular they are at least `t` for
-`K ≥ 0` and at most `t` for `K ≤ 0`, with equality `σ_{0,N}^{(t)}(θ) = τ_{0,N}^{(t)}(θ) = t` in
-the flat case. This monotonicity is what makes the curvature-dimension conditions weaker as `K`
-decreases, as in the implication from `CD(K, N)` to `CD(K', N)` for `K' ≤ K`.
+The basic theory is the dependence on the parameters. For $`t \in [0, 1]` the coefficient
+$`\sigma_{K,N}^{(t)}(\theta)` depends on $`(K, N, \theta)` only through $`D` and is monotone in $`D`
+({forward}`TauCeti.distortionSigma_mono`). This rests on the monotonicity of the model ratios
+{name}`Real.monotoneOn_sin_mul_div_sin` and {name}`Real.antitoneOn_sinh_mul_div_sinh`, and on the
+comparisons {name}`Real.mul_sin_le_sin_mul` and {name}`Real.sinh_mul_le_mul_sinh` with the flat
+value $`t`. Hence both coefficients increase with the curvature bound $`K`. In particular they are
+at least $`t` for $`K \ge 0` and at most $`t` for $`K \le 0`, with equality
+$`\sigma_{0,N}^{(t)}(\theta) = \tau_{0,N}^{(t)}(\theta) = t` in the flat case. This monotonicity is
+what makes the curvature-dimension conditions weaker as $`K` decreases, as in the implication from
+$`\operatorname{CD}(K, N)` to $`\operatorname{CD}(K', N)` for $`K' \le K`.
 
 ## Main definitions
 
-* `TauCeti.distortionSigma K N t θ`: the distortion coefficient `σ_{K,N}^{(t)}(θ)`.
-* `TauCeti.distortionTau K N t θ`: the distortion coefficient `τ_{K,N}^{(t)}(θ)`.
+* {forward_lean}`TauCeti.distortionSigma K N t θ`: the distortion coefficient
+  $`\sigma_{K,N}^{(t)}(\theta)`.
+* {forward_lean}`TauCeti.distortionTau K N t θ`: the distortion coefficient
+  $`\tau_{K,N}^{(t)}(\theta)`.
 
 ## Main statements
 
-* `TauCeti.distortionSigma_mono`: for `t ∈ [0, 1]`, `σ_{K,N}^{(t)}(θ) ≤ σ_{K',N'}^{(t)}(θ')`
-  whenever `K θ² / N ≤ K' θ'² / N'`.
-* `TauCeti.distortionSigma_left_monotone`, `TauCeti.distortionTau_left_monotone`: both
-  coefficients are monotone in the curvature bound `K`.
-* `TauCeti.antitoneOn_distortionSigma_of_nonneg`, `TauCeti.monotoneOn_distortionSigma_of_nonpos`:
-  `σ_{K,N}` decreases with `N` for `K ≥ 0` and increases with `N` for `K ≤ 0`.
-* `TauCeti.distortionSigma_zero_left`, `TauCeti.distortionTau_zero_left`: the flat coefficients
-  are `t`.
-* `TauCeti.ofReal_le_distortionSigma`, `TauCeti.distortionSigma_le_ofReal` and their `τ`
-  analogues: comparison with the flat value `t` for `K ≥ 0` and for `K ≤ 0`.
-* `TauCeti.distortionSigma_eq_top_iff`, `TauCeti.distortionTau_eq_top_iff`: for `N > 0`,
-  `σ_{K,N}^{(t)}(θ)` is infinite exactly when `N π² ≤ K θ²`; for `N > 1`, `τ_{K,N}^{(t)}(θ)`
-  is infinite exactly when `(N - 1) π² ≤ K θ²`.
-* `TauCeti.distortionTau_eq_top_of_lt`: for `K > 0`, `τ_{K,N}^{(t)}(θ)` is infinite beyond the
-  Bonnet–Myers distance `π √((N - 1) / K)`, and `TauCeti.distortionSigma_eq_top_of_lt`: for `K > 0`
-  and `N > 0`, `σ_{K,N}^{(t)}(θ)` is infinite beyond `π √(N / K)`.
-* `TauCeti.distortionSigma_time_one`, `TauCeti.distortionTau_time_one`: below the critical
-  distance both coefficients equal `1` at time `1`.
+* {forward}`TauCeti.distortionSigma_mono`: for $`t \in [0, 1]`,
+  $`\sigma_{K,N}^{(t)}(\theta) \le \sigma_{K',N'}^{(t)}(\theta')` whenever
+  $`K \theta^2 / N \le K' \theta'^2 / N'`.
+* {forward}`TauCeti.distortionSigma_left_monotone`, {forward}`TauCeti.distortionTau_left_monotone`:
+  both coefficients are monotone in the curvature bound $`K`.
+* {forward}`TauCeti.antitoneOn_distortionSigma_of_nonneg`,
+  {forward}`TauCeti.monotoneOn_distortionSigma_of_nonpos`: $`\sigma_{K,N}` decreases with $`N` for
+  $`K \ge 0` and increases with $`N` for $`K \le 0`.
+* {forward}`TauCeti.distortionSigma_zero_left`, {forward}`TauCeti.distortionTau_zero_left`: the flat
+  coefficients are $`t`.
+* {forward}`TauCeti.ofReal_le_distortionSigma`, {forward}`TauCeti.distortionSigma_le_ofReal` and
+  their $`\tau` analogues: comparison with the flat value $`t` for $`K \ge 0` and for $`K \le 0`.
+* {forward}`TauCeti.distortionSigma_eq_top_iff`, {forward}`TauCeti.distortionTau_eq_top_iff`: for
+  $`N > 0`, $`\sigma_{K,N}^{(t)}(\theta)` is infinite exactly when $`N \pi^2 \le K \theta^2`; for
+  $`N > 1`, $`\tau_{K,N}^{(t)}(\theta)` is infinite exactly when $`(N - 1) \pi^2 \le K \theta^2`.
+* {forward}`TauCeti.distortionTau_eq_top_of_lt`: for $`K > 0`, $`\tau_{K,N}^{(t)}(\theta)` is
+  infinite beyond the Bonnet–Myers distance $`\pi \sqrt{(N - 1) / K}`, and
+  {forward}`TauCeti.distortionSigma_eq_top_of_lt`: for $`K > 0` and $`N > 0`,
+  $`\sigma_{K,N}^{(t)}(\theta)` is infinite beyond $`\pi \sqrt{N / K}`.
+* {forward}`TauCeti.distortionSigma_time_one`, {forward}`TauCeti.distortionTau_time_one`: below the
+  critical distance both coefficients equal $`1` at time $`1`.
 
 ## References
 
-* K.-T. Sturm, *On the geometry of metric measure spaces. II*, Acta Math. 196 (2006), 133–177.
+* K.-T. Sturm, _On the geometry of metric measure spaces. II_, Acta Math. 196 (2006), 133–177.
 * K. Bacher and K.-T. Sturm, *Localization and tensorization properties of the
   curvature-dimension condition for metric measure spaces*, J. Funct. Anal. 259 (2010), 28–56.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapters 14 and 29.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapters 14 and 29.
 -/
 
 public section
@@ -90,10 +105,11 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The **distortion coefficient** `σ_{K,N}^{(t)}(θ)` of the curvature-dimension condition
-`CD*(K, N)`. With `D = K θ² / N`, it is `∞` if `π² ≤ D`, `sin (t √D) / sin √D` if `0 < D < π²`,
-`t` if `D = 0`, and `sinh (t √(-D)) / sinh √(-D)` if `D < 0`. It is meaningful for `N > 0` and
-`t ∈ [0, 1]`. -/
+/-- The *distortion coefficient* $`\sigma_{K,N}^{(t)}(\theta)` of the curvature-dimension condition
+$`\operatorname{CD}^*(K, N)`. With $`D = K \theta^2 / N`, it is $`\infty` if $`\pi^2 \le D`,
+$`\sin (t \sqrt{D}) / \sin \sqrt{D}` if $`0 < D < \pi^2`, {lean}`t` if $`D = 0`, and
+$`\operatorname{sinh}(t(\sqrt{-D})) / \operatorname{sinh}(\sqrt{-D})` if $`D < 0`. It is meaningful
+for $`N > 0` and $`t \in [0, 1]`. -/
 noncomputable def distortionSigma (K N t θ : ℝ) : ℝ≥0∞ :=
   if π ^ 2 ≤ K * θ ^ 2 / N then ⊤
   else if 0 < K * θ ^ 2 / N then
@@ -101,25 +117,26 @@ noncomputable def distortionSigma (K N t θ : ℝ) : ℝ≥0∞ :=
   else if K * θ ^ 2 / N = 0 then ENNReal.ofReal t
   else ENNReal.ofReal (sinh (t * √(-(K * θ ^ 2 / N))) / sinh √(-(K * θ ^ 2 / N)))
 
-/-- The **distortion coefficient** `τ_{K,N}^{(t)}(θ)` of the curvature-dimension condition
-`CD(K, N)`. For `N > 1` it is `∞` if `(N - 1) π² ≤ K θ²` and
-`t ^ (1 / N) σ_{K,N-1}^{(t)}(θ) ^ (1 - 1 / N)` otherwise, while `τ_{K,1}^{(t)}(θ)` is `∞` for
-`K θ² > 0` and `t` for `K θ² ≤ 0`; unlike Sturm, who puts `τ_{K,1}^{(t)}(θ) = ∞` for every
-`K > 0`, this gives `τ_{K,1}^{(t)}(0) = t`, the limit of `τ_{K,N}^{(t)}(0)` as `N ↓ 1`. It is
-meaningful for `N ≥ 1` and `t ∈ [0, 1]`. -/
+/-- The *distortion coefficient* $`\tau_{K,N}^{(t)}(\theta)` of the curvature-dimension condition
+$`\operatorname{CD}(K, N)`. For $`N > 1` it is $`\infty` if $`(N - 1) \pi^2 \le K \theta^2` and
+$`t^{1 / N} \sigma_{K,N-1}^{(t)}(\theta)^{1 - 1 / N}` otherwise, while $`\tau_{K,1}^{(t)}(\theta)`
+is $`\infty` for $`K \theta^2 > 0` and {lean}`t` for $`K \theta^2 \le 0`; unlike Sturm, who puts
+$`\tau_{K,1}^{(t)}(\theta) = \infty` for every $`K > 0`, this gives $`\tau_{K,1}^{(t)}(0) = t`, the
+limit of $`\tau_{K,N}^{(t)}(0)` as $`N \downarrow 1`. It is meaningful for $`N \ge 1` and
+$`t \in [0, 1]`. -/
 noncomputable def distortionTau (K N t θ : ℝ) : ℝ≥0∞ :=
   if 1 < N then
     if (N - 1) * π ^ 2 ≤ K * θ ^ 2 then ⊤
     else ENNReal.ofReal t ^ (1 / N) * distortionSigma K (N - 1) t θ ^ (1 - 1 / N)
   else if 0 < K * θ ^ 2 then ⊤ else ENNReal.ofReal t
 
-/-! ### The coefficient `σ` -/
+/-! ### The coefficient $`\sigma` -/
 
 section Sigma
 
 variable {K N t θ : ℝ}
 
-/-- The coefficient `σ` as a function of the time `t` and of `D = K θ² / N`. -/
+/-- The coefficient $`\sigma` as a function of the time {lean}`t` and of $`D = K \theta^2 / N`. -/
 private noncomputable def sigmaOf (t D : ℝ) : ℝ≥0∞ :=
   if π ^ 2 ≤ D then ⊤
   else if 0 < D then ENNReal.ofReal (sin (t * √D) / sin √D)
@@ -155,13 +172,13 @@ private theorem sigmaOf_of_nonpos {D : ℝ} (ht : t ≤ 0) (hD : D ≤ 0) : sigm
       (sinh_nonpos_iff.2 (mul_nonpos_of_nonpos_of_nonneg ht (sqrt_nonneg _)))
       (sinh_nonneg_iff.2 (sqrt_nonneg _)))
 
-/-- At or beyond the critical distance, `N π² ≤ K θ²`, the coefficient is infinite. -/
+/-- At or beyond the critical distance, $`N \pi^2 \le K \theta^2`, the coefficient is infinite. -/
 @[simp]
 theorem distortionSigma_eq_top_of_le (hN : 0 < N) (h : N * π ^ 2 ≤ K * θ ^ 2) :
     distortionSigma K N t θ = ⊤ :=
   sigmaOf_of_le ((le_div_iff₀' hN).2 h)
 
-/-- The spherical formula, for `0 < K θ² < N π²`. -/
+/-- The spherical formula, for $`0 < K \theta^2 < N \pi^2`. -/
 @[simp]
 theorem distortionSigma_of_pos (h₀ : 0 < K * θ ^ 2) (h : K * θ ^ 2 < N * π ^ 2) :
     distortionSigma K N t θ =
@@ -171,24 +188,25 @@ theorem distortionSigma_of_pos (h₀ : 0 < K * θ ^ 2) (h : K * θ ^ 2 < N * π 
     nlinarith [pow_pos pi_pos 2, not_lt.1 hn]
   sigmaOf_of_pos (div_pos h₀ hN) ((div_lt_iff₀' hN).2 h)
 
-/-- The hyperbolic formula, for `K θ² < 0`. -/
+/-- The hyperbolic formula, for $`K \theta^2 < 0`. -/
 @[simp]
 theorem distortionSigma_of_neg (hN : 0 < N) (h : K * θ ^ 2 < 0) :
     distortionSigma K N t θ =
       ENNReal.ofReal (sinh (t * √(-(K * θ ^ 2 / N))) / sinh √(-(K * θ ^ 2 / N))) :=
   sigmaOf_of_neg (div_neg_of_neg_of_pos h hN)
 
-/-- The flat coefficient `σ_{0,N}^{(t)}(θ)` is `t`. -/
+/-- The flat coefficient $`\sigma_{0,N}^{(t)}(\theta)` is {lean}`t`. -/
 @[simp]
 theorem distortionSigma_zero_left : distortionSigma 0 N t θ = ENNReal.ofReal t := by
   rw [distortionSigma_eq_sigmaOf, zero_mul, zero_div, sigmaOf_zero]
 
-/-- At distance `0` the coefficient `σ_{K,N}^{(t)}(0)` is `t`. -/
+/-- At distance $`0` the coefficient $`\sigma_{K,N}^{(t)}(0)` is {lean}`t`. -/
 @[simp]
 theorem distortionSigma_zero_right : distortionSigma K N t 0 = ENNReal.ofReal t := by
   rw [distortionSigma_eq_sigmaOf, zero_pow two_ne_zero, mul_zero, zero_div, sigmaOf_zero]
 
-/-- For `t ≤ 0`, `K ≤ 0` and `0 ≤ N` the coefficient `σ_{K,N}^{(t)}(θ)` vanishes. -/
+/-- For $`t \le 0`, $`K \le 0` and $`0 \le N` the coefficient $`\sigma_{K,N}^{(t)}(\theta)`
+vanishes. -/
 @[simp]
 theorem distortionSigma_eq_zero_of_nonpos (ht : t ≤ 0) (hK : K ≤ 0) (hN : 0 ≤ N) :
     distortionSigma K N t θ = 0 := by
@@ -196,7 +214,8 @@ theorem distortionSigma_eq_zero_of_nonpos (ht : t ≤ 0) (hK : K ≤ 0) (hN : 0 
   exact sigmaOf_of_nonpos ht
     (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hK (sq_nonneg θ)) hN)
 
-/-- Below `π²`, the coefficient at a nonnegative `D` is at least the flat value `t`. -/
+/-- Below $`\pi^2`, the coefficient at a nonnegative {lean}`D` is at least the flat value {lean}`t`.
+-/
 private theorem ofReal_le_sigmaOf (ht₁ : t ≤ 1) {D : ℝ} (h₀ : 0 ≤ D)
     (h : D < π ^ 2) : ENNReal.ofReal t ≤ sigmaOf t D := by
   rcases lt_or_ge t 0 with ht₀ | ht₀
@@ -209,7 +228,7 @@ private theorem ofReal_le_sigmaOf (ht₁ : t ≤ 1) {D : ℝ} (h₀ : 0 ≤ D)
   refine ENNReal.ofReal_le_ofReal ((le_div_iff₀ (sin_pos_of_pos_of_lt_pi (sqrt_pos.2 h₀) hs)).2 ?_)
   exact mul_sin_le_sin_mul ht₀ ht₁ (sqrt_nonneg D) hs.le
 
-/-- At a negative `D`, the coefficient is at most the flat value `t`. -/
+/-- At a negative {lean}`D`, the coefficient is at most the flat value {lean}`t`. -/
 private theorem sigmaOf_le_ofReal (ht₁ : t ≤ 1) {D : ℝ} (h : D < 0) :
     sigmaOf t D ≤ ENNReal.ofReal t := by
   rcases lt_or_ge t 0 with ht₀ | ht₀
@@ -218,9 +237,9 @@ private theorem sigmaOf_le_ofReal (ht₁ : t ≤ 1) {D : ℝ} (h : D < 0) :
   refine ENNReal.ofReal_le_ofReal ((div_le_iff₀ (sinh_pos_iff.2 (sqrt_pos.2 (neg_pos.2 h)))).2 ?_)
   exact sinh_mul_le_mul_sinh ht₀ ht₁ (sqrt_nonneg _)
 
-/-- For `t ∈ [0, 1]` the coefficient is monotone in `D`. Within the spherical and the hyperbolic
-regimes this is the monotonicity of the model ratios; across regimes the flat value `t` separates
-the hyperbolic values from the spherical ones. -/
+/-- For $`t \in [0, 1]` the coefficient is monotone in {lean}`D`. Within the spherical and the
+hyperbolic regimes this is the monotonicity of the model ratios; across regimes the flat value
+{lean}`t` separates the hyperbolic values from the spherical ones. -/
 private theorem sigmaOf_mono (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) {D D' : ℝ} (h : D ≤ D') :
     sigmaOf t D ≤ sigmaOf t D' := by
   by_cases hπ : π ^ 2 ≤ D'
@@ -242,26 +261,29 @@ private theorem sigmaOf_mono (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) {D D' : ℝ} (h
     ⟨sqrt_pos.2 hD, (sqrt_lt' pi_pos).2 (h.trans_lt hπ)⟩ ⟨sqrt_pos.2 hD', (sqrt_lt' pi_pos).2 hπ⟩
     (sqrt_le_sqrt h))
 
-/-- **Monotonicity of `σ`.** For `t ∈ [0, 1]`, `σ_{K,N}^{(t)}(θ)` is a monotone function of
-`K θ² / N`. -/
+/-- *Monotonicity of $`\sigma`.* For $`t \in [0, 1]`, $`\sigma_{K,N}^{(t)}(\theta)` is a monotone
+function of $`K \theta^2 / N`. -/
 theorem distortionSigma_mono {K' N' θ' : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1)
     (h : K * θ ^ 2 / N ≤ K' * θ' ^ 2 / N') :
     distortionSigma K N t θ ≤ distortionSigma K' N' t θ' := by
   simpa only [distortionSigma_eq_sigmaOf] using sigmaOf_mono ht₀ ht₁ h
 
-/-- For `t ∈ [0, 1]` and `N ≥ 0`, `σ_{K,N}^{(t)}(θ)` is monotone in the curvature bound `K`. -/
+/-- For $`t \in [0, 1]` and $`N \ge 0`, $`\sigma_{K,N}^{(t)}(\theta)` is monotone in the curvature
+bound $`K`. -/
 theorem distortionSigma_left_monotone (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (hN : 0 ≤ N) :
     Monotone fun K ↦ distortionSigma K N t θ := fun _ _ hK ↦
   distortionSigma_mono ht₀ ht₁ (div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_right hK (sq_nonneg θ)) hN)
 
-/-- For `t ∈ [0, 1]` and `K ≥ 0`, `σ_{K,N}^{(t)}(θ)` decreases with the dimension bound `N > 0`.
+/-- For $`t \in [0, 1]` and $`K \ge 0`, $`\sigma_{K,N}^{(t)}(\theta)` decreases with the dimension
+bound $`N > 0`.
 -/
 theorem antitoneOn_distortionSigma_of_nonneg (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (hK : 0 ≤ K) :
     AntitoneOn (fun N ↦ distortionSigma K N t θ) (Ioi 0) := fun _ hN _ _ hNN' ↦
   distortionSigma_mono ht₀ ht₁ (div_le_div_of_nonneg_left (mul_nonneg hK (sq_nonneg θ)) hN hNN')
 
-/-- For `t ≤ 1` and `K ≤ 0`, `σ_{K,N}^{(t)}(θ)` increases with the dimension bound `N > 0`.
+/-- For $`t \le 1` and $`K \le 0`, $`\sigma_{K,N}^{(t)}(\theta)` increases with the dimension bound
+$`N > 0`.
 -/
 theorem monotoneOn_distortionSigma_of_nonpos (ht₁ : t ≤ 1) (hK : K ≤ 0) :
     MonotoneOn (fun N ↦ distortionSigma K N t θ) (Ioi 0) := fun N hN N' hN' hNN' ↦ by
@@ -274,7 +296,8 @@ theorem monotoneOn_distortionSigma_of_nonpos (ht₁ : t ≤ 1) (hK : K ≤ 0) :
   rw [neg_div, neg_div] at this
   linarith
 
-/-- For `K ≥ 0` the coefficient `σ_{K,N}^{(t)}(θ)` is at least the flat value `t`. -/
+/-- For $`K \ge 0` the coefficient $`\sigma_{K,N}^{(t)}(\theta)` is at least the flat value
+{lean}`t`. -/
 theorem ofReal_le_distortionSigma (ht₁ : t ≤ 1) (hN : 0 ≤ N) (hK : 0 ≤ K) :
     ENNReal.ofReal t ≤ distortionSigma K N t θ := by
   rcases lt_or_ge t 0 with ht₀ | ht₀
@@ -282,14 +305,16 @@ theorem ofReal_le_distortionSigma (ht₁ : t ≤ 1) (hN : 0 ≤ N) (hK : 0 ≤ K
     exact zero_le
   simpa using distortionSigma_left_monotone (θ := θ) ht₀ ht₁ hN hK
 
-/-- For `K ≤ 0` the coefficient `σ_{K,N}^{(t)}(θ)` is at most the flat value `t`. -/
+/-- For $`K \le 0` the coefficient $`\sigma_{K,N}^{(t)}(\theta)` is at most the flat value
+{lean}`t`. -/
 theorem distortionSigma_le_ofReal (ht₁ : t ≤ 1) (hN : 0 ≤ N) (hK : K ≤ 0) :
     distortionSigma K N t θ ≤ ENNReal.ofReal t := by
   rcases lt_or_ge t 0 with ht₀ | ht₀
   · exact (distortionSigma_eq_zero_of_nonpos ht₀.le hK hN).trans_le zero_le
   · simpa using distortionSigma_left_monotone (θ := θ) ht₀ ht₁ hN hK
 
-/-- The coefficient `σ_{K,N}^{(t)}(θ)` is infinite exactly when `N π² ≤ K θ²`. -/
+/-- The coefficient $`\sigma_{K,N}^{(t)}(\theta)` is infinite exactly when
+$`N \pi^2 \le K \theta^2`. -/
 theorem distortionSigma_eq_top_iff (hN : 0 < N) :
     distortionSigma K N t θ = ⊤ ↔ N * π ^ 2 ≤ K * θ ^ 2 := by
   rw [distortionSigma_eq_sigmaOf, ← le_div_iff₀' hN]
@@ -301,8 +326,8 @@ theorem distortionSigma_eq_top_iff (hN : 0 < N) :
   · simp [hD, sigmaOf_zero] at h
   · simp [sigmaOf_of_pos hD hπ] at h
 
-/-- For `K > 0` and `N > 0`, the coefficient `σ_{K,N}^{(t)}(θ)` is infinite beyond the critical
-distance `π √(N / K)`. -/
+/-- For $`K > 0` and $`N > 0`, the coefficient $`\sigma_{K,N}^{(t)}(\theta)` is infinite beyond the
+critical distance $`\pi \sqrt{N / K}`. -/
 theorem distortionSigma_eq_top_of_lt (hK : 0 < K) (hN : 0 < N) (h : π * √(N / K) < θ) :
     distortionSigma K N t θ = ⊤ := by
   refine distortionSigma_eq_top_of_le hN ?_
@@ -310,7 +335,7 @@ theorem distortionSigma_eq_top_of_lt (hK : 0 < K) (hN : 0 < N) (h : π * √(N /
   rw [mul_pow, Real.sq_sqrt (div_nonneg hN.le hK.le), mul_div_assoc', div_lt_iff₀ hK] at hsq
   linarith
 
-/-- Below the critical distance, `σ_{K,N}^{(1)}(θ) = 1`. -/
+/-- Below the critical distance, $`\sigma_{K,N}^{(1)}(\theta) = 1`. -/
 @[simp]
 theorem distortionSigma_time_one (hN : 0 < N) (h : K * θ ^ 2 < N * π ^ 2) :
     distortionSigma K N 1 θ = 1 := by
@@ -323,7 +348,7 @@ theorem distortionSigma_time_one (hN : 0 < N) (h : K * θ ^ 2 < N * π ^ 2) :
   · rw [sigmaOf_of_pos hD hπ, one_mul, div_self (sin_pos_of_pos_of_lt_pi (sqrt_pos.2 hD)
       ((sqrt_lt' pi_pos).2 hπ)).ne', ENNReal.ofReal_one]
 
-/-- Below the critical distance, `σ_{K,N}^{(0)}(θ) = 0`. -/
+/-- Below the critical distance, $`\sigma_{K,N}^{(0)}(\theta) = 0`. -/
 @[simp]
 theorem distortionSigma_time_zero (hN : 0 < N) (h : K * θ ^ 2 < N * π ^ 2) :
     distortionSigma K N 0 θ = 0 := by
@@ -336,43 +361,46 @@ theorem distortionSigma_time_zero (hN : 0 < N) (h : K * θ ^ 2 < N * π ^ 2) :
 
 end Sigma
 
-/-! ### The coefficient `τ` -/
+/-! ### The coefficient $`\tau` -/
 
 section Tau
 
 variable {K N t θ : ℝ}
 
-/-- For `N > 1` and `(N - 1) π² ≤ K θ²`, the coefficient `τ_{K,N}^{(t)}(θ)` is infinite. -/
+/-- For $`N > 1` and $`(N - 1) \pi^2 \le K \theta^2`, the coefficient $`\tau_{K,N}^{(t)}(\theta)` is
+infinite. -/
 @[simp]
 theorem distortionTau_eq_top_of_le (hN : 1 < N) (h : (N - 1) * π ^ 2 ≤ K * θ ^ 2) :
     distortionTau K N t θ = ⊤ := by
   rw [distortionTau, ite_eq_left hN, ite_eq_left h]
 
-/-- For `N > 1` and `K θ² < (N - 1) π²`,
-`τ_{K,N}^{(t)}(θ) = t ^ (1 / N) σ_{K,N-1}^{(t)}(θ) ^ (1 - 1 / N)`. -/
+/-- For $`N > 1` and $`K \theta^2 < (N - 1) \pi^2`,
+$`\tau_{K,N}^{(t)}(\theta) = t^{1 / N} \sigma_{K,N-1}^{(t)}(\theta)^{1 - 1 / N}`. -/
 @[simp]
 theorem distortionTau_of_one_lt (hN : 1 < N) (h : K * θ ^ 2 < (N - 1) * π ^ 2) :
     distortionTau K N t θ =
       ENNReal.ofReal t ^ (1 / N) * distortionSigma K (N - 1) t θ ^ (1 - 1 / N) := by
   rw [distortionTau, ite_eq_left hN, ite_eq_right h.not_ge]
 
-/-- For `N ≤ 1` the coefficient `τ_{K,N}^{(t)}(θ)` is `∞` if `K θ² > 0` and `t` otherwise. -/
+/-- For $`N \le 1` the coefficient $`\tau_{K,N}^{(t)}(\theta)` is $`\infty` if $`K \theta^2 > 0` and
+{lean}`t` otherwise. -/
 private theorem distortionTau_of_le_one (hN : N ≤ 1) :
     distortionTau K N t θ = if 0 < K * θ ^ 2 then ⊤ else ENNReal.ofReal t := by
   rw [distortionTau, ite_eq_right hN.not_gt]
 
-/-- For `N = 1` and `K θ² > 0`, the coefficient `τ_{K,1}^{(t)}(θ)` is infinite. -/
+/-- For $`N = 1` and $`K \theta^2 > 0`, the coefficient $`\tau_{K,1}^{(t)}(\theta)` is infinite. -/
 @[simp]
 theorem distortionTau_one_eq_top_of_pos (h : 0 < K * θ ^ 2) : distortionTau K 1 t θ = ⊤ := by
   rw [distortionTau, ite_eq_right (lt_irrefl 1), ite_eq_left h]
 
-/-- For `N = 1` and `K θ² ≤ 0`, the coefficient `τ_{K,1}^{(t)}(θ)` is `t`. -/
+/-- For $`N = 1` and $`K \theta^2 \le 0`, the coefficient $`\tau_{K,1}^{(t)}(\theta)` is {lean}`t`.
+-/
 @[simp]
 theorem distortionTau_one_of_nonpos (h : K * θ ^ 2 ≤ 0) :
     distortionTau K 1 t θ = ENNReal.ofReal t := by
   rw [distortionTau, ite_eq_right (lt_irrefl 1), ite_eq_right h.not_gt]
 
-/-- The flat coefficient `τ_{0,N}^{(t)}(θ)` is `t`. -/
+/-- The flat coefficient $`\tau_{0,N}^{(t)}(\theta)` is {lean}`t`. -/
 @[simp]
 theorem distortionTau_zero_left : distortionTau 0 N t θ = ENNReal.ofReal t := by
   rcases lt_or_ge 1 N with hN | hN
@@ -381,7 +409,7 @@ theorem distortionTau_zero_left : distortionTau 0 N t θ = ENNReal.ofReal t := b
       (one_div_nonneg.2 (zero_le_one.trans hN.le)) ((div_le_one (zero_lt_one.trans hN)).2 hN.le)]
   · rw [distortionTau_of_le_one hN, zero_mul, ite_eq_right (lt_irrefl 0)]
 
-/-- At distance `0` the coefficient `τ_{K,N}^{(t)}(0)` is `t`. -/
+/-- At distance $`0` the coefficient $`\tau_{K,N}^{(t)}(0)` is {lean}`t`. -/
 @[simp]
 theorem distortionTau_zero_right : distortionTau K N t 0 = ENNReal.ofReal t := by
   rcases lt_or_ge 1 N with hN | hN
@@ -391,7 +419,7 @@ theorem distortionTau_zero_right : distortionTau K N t 0 = ENNReal.ofReal t := b
       (one_div_nonneg.2 (zero_le_one.trans hN.le)) ((div_le_one (zero_lt_one.trans hN)).2 hN.le)]
   · rw [distortionTau_of_le_one hN, zero_pow two_ne_zero, mul_zero, ite_eq_right (lt_irrefl 0)]
 
-/-- For `t ≤ 1`, `τ_{K,N}^{(t)}(θ)` is monotone in the curvature bound `K`. -/
+/-- For $`t \le 1`, $`\tau_{K,N}^{(t)}(\theta)` is monotone in the curvature bound $`K`. -/
 theorem distortionTau_left_monotone (ht₁ : t ≤ 1) :
     Monotone fun K ↦ distortionTau K N t θ := by
   intro K K' hK
@@ -416,18 +444,20 @@ theorem distortionTau_left_monotone (ht₁ : t ≤ 1) :
     · rw [ite_eq_right ((mul_le_mul_of_nonneg_right hK (sq_nonneg θ)).trans hK').not_gt,
         ite_eq_right hK'.not_gt]
 
-/-- For `K ≥ 0` the coefficient `τ_{K,N}^{(t)}(θ)` is at least the flat value `t`. -/
+/-- For $`K \ge 0` the coefficient $`\tau_{K,N}^{(t)}(\theta)` is at least the flat value {lean}`t`.
+-/
 theorem ofReal_le_distortionTau (ht₁ : t ≤ 1) (hK : 0 ≤ K) :
     ENNReal.ofReal t ≤ distortionTau K N t θ := by
   simpa using distortionTau_left_monotone (N := N) (θ := θ) ht₁ hK
 
-/-- For `K ≤ 0` the coefficient `τ_{K,N}^{(t)}(θ)` is at most the flat value `t`. -/
+/-- For $`K \le 0` the coefficient $`\tau_{K,N}^{(t)}(\theta)` is at most the flat value {lean}`t`.
+-/
 theorem distortionTau_le_ofReal (ht₁ : t ≤ 1) (hK : K ≤ 0) :
     distortionTau K N t θ ≤ ENNReal.ofReal t := by
   simpa using distortionTau_left_monotone (N := N) (θ := θ) ht₁ hK
 
-/-- For `N > 1`, the coefficient `τ_{K,N}^{(t)}(θ)` is infinite exactly when
-`(N - 1) π² ≤ K θ²`. -/
+/-- For $`N > 1`, the coefficient $`\tau_{K,N}^{(t)}(\theta)` is infinite exactly when
+$`(N - 1) \pi^2 \le K \theta^2`. -/
 theorem distortionTau_eq_top_iff (hN : 1 < N) :
     distortionTau K N t θ = ⊤ ↔ (N - 1) * π ^ 2 ≤ K * θ ^ 2 := by
   refine ⟨fun h ↦ ?_, distortionTau_eq_top_of_le hN⟩
@@ -440,8 +470,8 @@ theorem distortionTau_eq_top_iff (hN : 1 < N) :
   rw [distortionTau_of_one_lt hN hπ, ENNReal.mul_eq_top] at h
   simp [ENNReal.rpow_eq_top_iff, hσ, hN₀, hN₀.not_gt, hNi.not_gt] at h
 
-/-- For `K > 0`, the coefficient `τ_{K,N}^{(t)}(θ)` is infinite beyond the Bonnet–Myers distance
-`π √((N - 1) / K)`, which is `0` for `N ≤ 1`. -/
+/-- For $`K > 0`, the coefficient $`\tau_{K,N}^{(t)}(\theta)` is infinite beyond the Bonnet–Myers
+distance $`\pi \sqrt{(N - 1) / K}`, which is $`0` for $`N \le 1`. -/
 theorem distortionTau_eq_top_of_lt (hK : 0 < K) (h : π * √((N - 1) / K) < θ) :
     distortionTau K N t θ = ⊤ := by
   have hθ : 0 < θ := (by positivity : 0 ≤ π * √((N - 1) / K)).trans_lt h
@@ -453,7 +483,7 @@ theorem distortionTau_eq_top_of_lt (hK : 0 < K) (h : π * √((N - 1) / K) < θ)
     linarith
   · rw [distortionTau_of_le_one hN, ite_eq_left (by positivity)]
 
-/-- Below the critical distance, `τ_{K,N}^{(1)}(θ) = 1`. -/
+/-- Below the critical distance, $`\tau_{K,N}^{(1)}(\theta) = 1`. -/
 @[simp]
 theorem distortionTau_time_one (h : K * θ ^ 2 < (N - 1) * π ^ 2) :
     distortionTau K N 1 θ = 1 := by
@@ -463,7 +493,7 @@ theorem distortionTau_time_one (h : K * θ ^ 2 < (N - 1) * π ^ 2) :
   · rw [distortionTau_of_le_one hN, ite_eq_right (h.trans_le (mul_nonpos_of_nonpos_of_nonneg
       (sub_nonpos.2 hN) (sq_nonneg π))).not_gt, ENNReal.ofReal_one]
 
-/-- Below the critical distance, `τ_{K,N}^{(0)}(θ) = 0`. -/
+/-- Below the critical distance, $`\tau_{K,N}^{(0)}(\theta) = 0`. -/
 @[simp]
 theorem distortionTau_time_zero (h : K * θ ^ 2 < (N - 1) * π ^ 2) :
     distortionTau K N 0 θ = 0 := by

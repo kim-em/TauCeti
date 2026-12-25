@@ -13,80 +13,91 @@ public import TauCeti.MeasureTheory.OptimalTransport.Cost.Compact
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Duality
 import TauCeti.MeasureTheory.Integral.Bochner.Fintype
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong Kantorovich duality for continuous costs on compact spaces
 
-For probability measures `μ` and `ν` on two compact pseudometric spaces whose open sets are
-measurable, and a continuous nonnegative cost `c` on their product, the transport problem and its
+For probability measures $`\mu` and $`\nu` on two compact pseudometric spaces whose open sets are
+measurable, and a continuous nonnegative cost $`c` on their product, the transport problem and its
 dual have the same value:
 
-`(transportCost (ENNReal.ofReal ∘ c) μ ν).toReal =
-  sSup {kantorovichDualValue μ ν φ ψ}`,
+$`(\operatorname{transportCost}(\operatorname{ofReal} \circ c, \mu, \nu)).\operatorname{toReal} = \sup \{\operatorname{kantorovichDualValue}(\mu, \nu, \varphi, \psi)\}`,
 
-the supremum running over the pairs of *continuous* potentials with `φ x + ψ y ≤ c (x, y)`. Weak
-duality, proved for the general interface in `TauCeti.MeasureTheory.OptimalTransport.Duality.Basic`,
-gives one inequality; this file supplies the other one and hence closes the gap.
+the supremum running over the pairs of _continuous_ potentials with
+$`\varphi x + \psi y \le c (x, y)`. Weak duality, proved for the general interface in
+{module}`TauCeti.MeasureTheory.OptimalTransport.Duality.Basic`, gives one inequality; this file
+supplies the other one and hence closes the gap.
 
-The proof is the finite approximation argument. Uniform continuity of `c` turns a `δ`-net of each
-factor into a pair of measurable maps `qX : X → Fin n` and `qY : Y → Fin m` moving no point by
-more than `δ`; pushing the two marginals forward along them produces a finite transport problem
-whose cost matrix is the cost read at the marked points. Kantorovich duality on finite spaces,
-already available as `TauCeti.exists_cost_eq_finiteDualValue`, solves that problem exactly. Its
-optimal transportation matrix is lifted back to a genuine coupling by gluing the conditional
-measures on the fibres, which bounds the continuous primal value from above; its optimal
-potentials are read back as step functions on the fibres, which bounds the continuous dual value
-from below. Both estimates lose only a multiple of the modulus of continuity, so letting the net
-refine closes the duality gap.
+The proof is the finite approximation argument. Uniform continuity of $`c` turns a $`\delta`-net of
+each factor into a pair of measurable maps $`q_X : X \to \operatorname{Fin}(n)` and
+$`q_Y : Y \to \operatorname{Fin}(m)` moving no point by more than $`\delta`; pushing the two
+marginals forward along them produces a finite transport problem whose cost matrix is the cost read
+at the marked points. Kantorovich duality on finite spaces, already available as
+{name}`TauCeti.exists_cost_eq_finiteDualValue`, solves that problem exactly. Its optimal
+transportation matrix is lifted back to a genuine coupling by gluing the conditional measures on the
+fibres, which bounds the continuous primal value from above; its optimal potentials are read back as
+step functions on the fibres, which bounds the continuous dual value from below. Both estimates lose
+only a multiple of the modulus of continuity, so letting the net refine closes the duality gap.
 
-The smoothing result `TauCeti.exists_continuous_feasible_pair_dominating` replaces any feasible pair
-by a *continuous* one that dominates it pointwise: applying the infimal
-`c`-transform twice inherits the modulus of continuity of the cost. This is what upgrades the
-step-function potentials produced by the finite problem to the continuous potentials the theorem
-advertises, and it is also why the bounded-continuous and the integrable dual classes have the same
-supremum. The discretisation lemma `TauCeti.exists_measurable_dist_lt` is imported from
-`TauCeti.MeasureTheory.MeasurableSpace.Metric`; it applies to totally bounded pseudometric spaces,
-and is used here through `isCompact_univ.totallyBounded`.
+The smoothing result {forward}`TauCeti.exists_continuous_feasible_pair_dominating` replaces any
+feasible pair by a _continuous_ one that dominates it pointwise: applying the infimal $`c`-transform
+twice inherits the modulus of continuity of the cost. This is what upgrades the step-function
+potentials produced by the finite problem to the continuous potentials the theorem advertises, and
+it is also why the bounded-continuous and the integrable dual classes have the same supremum. The
+discretisation lemma {name}`TauCeti.exists_measurable_dist_lt` is imported from
+{module}`TauCeti.MeasureTheory.MeasurableSpace.Metric`; it applies to totally bounded pseudometric
+spaces, and is used here through {name}`IsCompact.totallyBounded` (totallyBounded) applied to
+{name}`isCompact_univ`.
 
 ## Implementation notes
 
-The transform is spelled here as the real infimum `⨅ x, (c (x, y) - φ x)` rather than through the
-`EReal`-valued `TauCeti.cTransform`, because the relevant infima are bounded below and the whole
-computation stays inside `ℝ`. The bridge lemmas `TauCeti.cTransform_coe` and
-`TauCeti.cTransformSymm_coe` identify these real infima with the extended-real transforms, so the
-proof reuses the order-theoretic transform API from
-`TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic`.
+The transform is spelled here as the real infimum $`\inf_x (c(x, y) - \varphi(x))` rather than
+through the {name}`EReal`-valued {name}`TauCeti.cTransform`, because the relevant infima are bounded
+below and the whole computation stays inside $`\mathbb{R}`. The bridge lemmas
+{name}`TauCeti.cTransform_coe` and {name}`TauCeti.cTransformSymm_coe` identify these real infima
+with the extended-real transforms, so the proof reuses the order-theoretic transform API from
+{module}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic`.
 
-The cost is taken nonnegative because `TauCeti.transportCost` measures an `ℝ≥0∞`-valued cost. A
-continuous cost on a compact space is bounded below, so this costs no generality beyond an
-additive normalisation of the cost and of the potentials.
+The cost is taken nonnegative because {name}`TauCeti.transportCost` measures an
+$`\mathbb{R}\ge0\infty`-valued cost. A continuous cost on a compact space is bounded below, so this
+costs no generality beyond an additive normalisation of the cost and of the potentials.
 
 ## Main statements
 
-* `TauCeti.exists_continuous_feasible_pair_dominating` — a feasible pair is dominated by a
+* {forward}`TauCeti.exists_continuous_feasible_pair_dominating` — a feasible pair is dominated by a
   continuous feasible pair;
-* `TauCeti.exists_continuous_forall_add_le_transportCost_le` — the approximate duality: for every
-  `ε > 0` there is a continuous feasible pair whose value is within `ε` of the primal value;
-* `TauCeti.isLUB_kantorovichDualValue_continuous` — **strong Kantorovich duality**: the primal
-  value is the least upper bound of the values of the continuous feasible pairs;
-* `TauCeti.isLUB_kantorovichDualValue_integrable` — the same value is also the least upper bound
-  over the larger integrable dual class, so the two classes agree;
-* `TauCeti.toReal_transportCost_eq_sSup` and `TauCeti.transportCost_eq_ofReal_sSup` — the same
-  statement read as an equality of a supremum, in `ℝ` and in `ℝ≥0∞`;
-* `TauCeti.transportCost_ne_top_of_continuous` — the primal value is finite. Real-form weak
-  duality is provided by `TauCeti.DualFeasible.kantorovichDualValue_le_toReal_transportCost`.
+* {forward}`TauCeti.exists_continuous_forall_add_le_transportCost_le` — the approximate duality: for
+  every $`\varepsilon > 0` there is a continuous feasible pair whose value is within $`\varepsilon`
+  of the primal value;
+* {forward}`TauCeti.isLUB_kantorovichDualValue_continuous` — *strong Kantorovich duality*: the
+  primal value is the least upper bound of the values of the continuous feasible pairs;
+* {forward}`TauCeti.isLUB_kantorovichDualValue_integrable` — the same value is also the least upper
+  bound over the larger integrable dual class, so the two classes agree;
+* {forward}`TauCeti.toReal_transportCost_eq_sSup` and
+  {forward}`TauCeti.transportCost_eq_ofReal_sSup` — the same statement read as an equality of a
+  supremum, in $`\mathbb{R}` and in $`\mathbb{R}\ge0\infty`;
+* {name}`TauCeti.transportCost_ne_top_of_continuous` — the primal value is finite. Real-form weak
+  duality is provided by {name}`TauCeti.DualFeasible.kantorovichDualValue_le_toReal_transportCost`.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   Theorem 1.3 and §1.1.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Theorem 5.10.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Theorem 5.10.
 
-Joseph K. Miller's Apache-2.0 `Hydrodynamical/Vlasov_Meanfield_Formalization` development at commit
-`31186ee11b1c478a35b1775db48384252eb06e22` and Daniel Lyng's Apache-2.0 `danlyng/Econlib`
-development at commit `003655ccf010cdf44c4f67d6675167b54ce0e9df` contain related finite
-approximation proofs. The proof here was written independently against Tau Ceti's existing
-raw-measure, `ℝ≥0∞`-valued transport-cost and finite-duality APIs; no code was taken from either
+Joseph K. Miller's Apache-2.0
+[Hydrodynamical/Vlasov_Meanfield_Formalization](https://github.com/Hydrodynamical/Vlasov_Meanfield_Formalization)
+development at commit
+[31186ee11b1c478a35b1775db48384252eb06e22](https://github.com/Hydrodynamical/Vlasov_Meanfield_Formalization/tree/31186ee11b1c478a35b1775db48384252eb06e22)
+and Daniel Lyng's Apache-2.0 [danlyng/Econlib](https://github.com/danlyng/Econlib) development at
+commit
+[003655ccf010cdf44c4f67d6675167b54ce0e9df](https://github.com/danlyng/Econlib/tree/003655ccf010cdf44c4f67d6675167b54ce0e9df)
+contain related finite approximation proofs. The proof
+here was written independently against Tau Ceti's existing raw-measure,
+$`\mathbb{R}\ge0\infty`-valued transport-cost and finite-duality APIs; no code was taken from either
 development.
 -/
 
@@ -110,10 +121,10 @@ variable [PseudoMetricSpace X] [PseudoMetricSpace Y] {c : X × Y → ℝ} {φ : 
 
 variable [CompactSpace X] [CompactSpace Y] [Nonempty X] [Nonempty Y]
 
-/-- **Smoothing a dual pair.** On compact pseudometric spaces, a feasible pair is dominated
-pointwise by *continuous* potentials
+/-- *Smoothing a dual pair.* On compact pseudometric spaces, a feasible pair is dominated
+pointwise by _continuous_ potentials
 satisfying the same Kantorovich constraint. The improved pair is obtained by applying the infimal
-`c`-transform twice, so it inherits the modulus of continuity of the cost. -/
+{lean}`c`-transform twice, so it inherits the modulus of continuity of the cost. -/
 theorem exists_continuous_feasible_pair_dominating (hc : Continuous c)
     (hfeas : ∀ x y, φ x + ψ y ≤ c (x, y)) :
     ∃ φ' ψ', Continuous φ' ∧ Continuous ψ' ∧ (∀ x y, φ' x + ψ' y ≤ c (x, y)) ∧
@@ -233,11 +244,12 @@ private theorem isCoupling_glue {n m : ℕ} {qX : X → Fin n} {qY : Y → Fin m
     rw [hstep]
     exact ProbabilityTheory.sum_meas_smul_cond_fiber hqY ν
 
-/-- **Lifting a finite transportation matrix to a coupling.** Let two measurable maps `qX` and
-`qY` with finite ranges discretise the two marginals, and let `T` be a transportation matrix for
-the discretised masses. Gluing the conditional measures on the fibres of `qX` and `qY` along `T`
-produces a genuine coupling of `μ` and `ν`, so if the cost is dominated fibrewise by the entries
-of `C` then the primal transport cost is at most the finite cost of `T`. -/
+/-- *Lifting a finite transportation matrix to a coupling.* Let two measurable maps {lean}`qX` and
+{lean}`qY` with finite ranges discretise the two marginals, and let {lean}`T` be a transportation
+matrix for the discretised masses. Gluing the conditional measures on the fibres of {lean}`qX` and
+{lean}`qY` along {lean}`T` produces a genuine coupling of {lean}`μ` and {lean}`ν`, so if the cost is
+dominated fibrewise by the entries of {lean}`C` then the primal transport cost is at most the finite
+cost of {lean}`T`. -/
 private theorem transportCost_le_ofReal_cost {n m : ℕ} {qX : X → Fin n} {qY : Y → Fin m}
     (hqX : Measurable qX) (hqY : Measurable qY) {μ : Measure X} [IsProbabilityMeasure μ]
     {ν : Measure Y} [IsProbabilityMeasure ν] {pμ : PMF (Fin n)} {pν : PMF (Fin m)}
@@ -303,9 +315,9 @@ private theorem zero_mem_continuousDualValues (hc0 : ∀ z, 0 ≤ c z) :
   ⟨fun _ ↦ 0, fun _ ↦ 0, continuous_const, continuous_const,
     fun x y ↦ by simpa using hc0 (x, y), by simp⟩
 
-/-- **Approximate Kantorovich duality on compact spaces.** For probability measures on compact
-pseudometric spaces, a continuous nonnegative cost, and every `ε > 0`, there is a pair of
-*continuous* potentials satisfying the Kantorovich constraint whose value is within `ε` of the
+/-- *Approximate Kantorovich duality on compact spaces.* For probability measures on compact
+pseudometric spaces, a continuous nonnegative cost, and every $`\varepsilon > 0`, there is a pair of
+_continuous_ potentials satisfying the Kantorovich constraint whose value is within {lean}`ε` of the
 primal transport cost. Together with weak duality this closes the duality gap. -/
 theorem exists_continuous_forall_add_le_transportCost_le [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : Continuous c) (hc0 : ∀ z, 0 ≤ c z) {ε : ℝ} (hε : 0 < ε) :
@@ -371,7 +383,7 @@ theorem exists_continuous_forall_add_le_transportCost_le [IsProbabilityMeasure �
   rw [hTcost, ← hint]
   linarith
 
-/-- **Strong Kantorovich duality on compact pseudometrizable spaces.** For probability measures
+/-- *Strong Kantorovich duality on compact pseudometrizable spaces.* For probability measures
 on compact pseudometric spaces and a continuous nonnegative cost, the primal transport cost is
 the least upper bound of the values of the pairs of continuous potentials satisfying the
 Kantorovich constraint. -/
@@ -396,7 +408,7 @@ theorem isLUB_kantorovichDualValue_continuous [IsProbabilityMeasure μ] [IsProba
     exact ENNReal.toReal_le_of_le_ofReal (by linarith)
       (hle.trans (ENNReal.ofReal_le_ofReal (by linarith)))
 
-/-- **Strong Kantorovich duality against the integrable dual class.** For probability measures,
+/-- *Strong Kantorovich duality against the integrable dual class.* For probability measures,
 enlarging the dual class from the continuous to the merely integrable potentials does not change
 the value of the dual problem: it is still the primal transport cost. -/
 theorem isLUB_kantorovichDualValue_integrable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
@@ -413,7 +425,7 @@ theorem isLUB_kantorovichDualValue_integrable [IsProbabilityMeasure μ] [IsProba
   · obtain ⟨φ, ψ, hφc, hψc, hfeas, rfl⟩ := hr
     exact hb ⟨φ, ψ, integrable_of_continuous hφc, integrable_of_continuous hψc, hfeas, rfl⟩
 
-/-- **Strong Kantorovich duality for probability measures**, read as an equality between the
+/-- *Strong Kantorovich duality for probability measures*, read as an equality between the
 primal value and the supremum of the dual values over the continuous potentials. -/
 theorem toReal_transportCost_eq_sSup [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hc : Continuous c) (hc0 : ∀ z, 0 ≤ c z) :
@@ -422,8 +434,8 @@ theorem toReal_transportCost_eq_sSup [IsProbabilityMeasure μ] [IsProbabilityMea
         kantorovichDualValue μ ν φ ψ = r} :=
   (isLUB_kantorovichDualValue_continuous hc hc0).sSup_eq.symm
 
-/-- **Strong Kantorovich duality for probability measures**, read in `ℝ≥0∞`: the primal transport
-cost is the supremum of the dual values of the continuous feasible pairs. -/
+/-- *Strong Kantorovich duality for probability measures*, read in $`\mathbb{R}\ge0\infty`: the
+primal transport cost is the supremum of the dual values of the continuous feasible pairs. -/
 theorem transportCost_eq_ofReal_sSup [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hc : Continuous c) (hc0 : ∀ z, 0 ≤ c z) :
     transportCost (fun z ↦ ENNReal.ofReal (c z)) μ ν

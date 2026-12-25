@@ -8,73 +8,81 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 public import TauCeti.Topology.EMetricSpace.MetricCoupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sturm's transportation distance between metric-measure spaces
 
-Two measures `μ` on an extended pseudometric space `X` and `ν` on another such space `Y` cannot be
-compared by a Wasserstein distance until both spaces sit in a common space. Sturm's
-*transportation distance* optimises over that common space as well: for an exponent `p : ℝ≥0∞`,
+Two measures $`\mu` on an extended pseudometric space $`X` and $`\nu` on another such space $`Y`
+cannot be compared by a Wasserstein distance until both spaces sit in a common space. Sturm's
+_transportation distance_ optimises over that common space as well: for an exponent
+$`p : \mathbb{R}\ge0\infty`,
 
-`D_p (μ, ν) = ⨅ f π, ‖f‖_{L^p (π)}`,
+$`D_p(\mu, \nu) = \inf_{f, \pi} \|f\|_{L^p(\pi)}`,
 
-the infimum taken over the metric couplings `f` of `X` and `Y` (`TauCeti.IsMetricCoupling`), which
-are the extended pseudometrics on `X ⊕ Y` restricting to the given distances, and over the
-couplings `π` of `μ` and `ν`. For `p = 2` and probability measures of finite variance this is
-Sturm's `L²`-transportation distance `𝔻` between metric-measure spaces. Informally, for a fixed
-metric coupling the inner infimum is the `p`-Wasserstein distance between the copies of `μ` and `ν`
-in `X ⊕ Y` with the glued pseudometric, since a coupling of the two copies only charges pairs with
-one point in each space; so `D_p` measures how close `μ` and `ν` can be brought by placing `X` and
-`Y` side by side.
+the infimum taken over the metric couplings $`f` of $`X` and $`Y`
+({name}`TauCeti.IsMetricCoupling`), which are the extended pseudometrics on $`X \oplus Y`
+restricting to the given distances, and over the couplings $`\pi` of $`\mu` and $`\nu`. For $`p = 2`
+and probability measures of finite variance this is Sturm's $`L^2`-transportation distance
+$`\mathbb{D}` between metric-measure spaces. Informally, for a fixed metric coupling the inner
+infimum is the $`p`-Wasserstein distance between the copies of $`\mu` and $`\nu` in $`X \oplus Y`
+with the glued pseudometric, since a coupling of the two copies only charges pairs with one point in
+each space; so $`D_p` measures how close $`\mu` and $`\nu` can be brought by placing $`X` and $`Y`
+side by side.
 
-This file defines `TauCeti.sturmEDist` and proves that it is an extended pseudodistance between
-measures on varying spaces, invariant under measure-preserving isometries.
+This file defines {forward}`TauCeti.sturmEDist` and proves that it is an extended pseudodistance
+between measures on varying spaces, invariant under measure-preserving isometries.
 
-* It is symmetric, with no hypotheses (`TauCeti.sturmEDist_comm`).
-* For `1 ≤ p` and a finite middle measure it satisfies the triangle inequality, when the third
-  space is standard Borel (`TauCeti.sturmEDist_triangle`): the two metric couplings glue along the
-  middle space (`TauCeti.IsMetricCoupling.comp`), and the two couplings glue along the middle
-  measure.
+* It is symmetric, with no hypotheses ({forward}`TauCeti.sturmEDist_comm`).
+* For $`1 \le p` and a finite middle measure it satisfies the triangle inequality, when the third
+  space is standard Borel ({forward}`TauCeti.sturmEDist_triangle`): the two metric couplings glue
+  along the middle space ({name}`TauCeti.IsMetricCoupling.comp`), and the two couplings glue along
+  the middle measure.
 * On a single space it is at most the Wasserstein distance
-  (`TauCeti.sturmEDist_le_wassersteinEDist`), and in particular it vanishes on the diagonal
-  (`TauCeti.sturmEDist_self`).
-* A measure and its image under an isometry are at distance `0`
-  (`TauCeti.sturmEDist_map_eq_zero`), and for `1 ≤ p`, replacing a finite measure by such an image
-  does not change its distance to any measure on a standard Borel space
-  (`TauCeti.sturmEDist_map_left`). Hence, for `1 ≤ p` and measures on standard Borel spaces, `D_p`
-  only depends on the isomorphism classes of metric-measure spaces of finite mass
-  (`TauCeti.MeasurePreservingIsometry.sturmEDist_left`), and such a space may be replaced by its
-  support (`TauCeti.MetricMeasureSpace.sturmEDist_supportSpace`).
-* Probability measures of finite `p`-th moment are at finite distance, for every exponent
-  (`TauCeti.sturmEDist_ne_top`), by gluing the two spaces at a point. This is why Sturm restricts
-  `𝔻` to normalized metric-measure spaces of finite variance.
+  ({forward}`TauCeti.sturmEDist_le_wassersteinEDist`), and in particular it vanishes on the diagonal
+  ({forward}`TauCeti.sturmEDist_self`).
+* A measure and its image under an isometry are at distance $`0`
+  ({forward}`TauCeti.sturmEDist_map_eq_zero`), and for $`1 \le p`, replacing a finite measure by
+  such an image does not change its distance to any measure on a standard Borel space
+  ({forward}`TauCeti.sturmEDist_map_left`). Hence, for $`1 \le p` and measures on standard Borel
+  spaces, $`D_p` only depends on the isomorphism classes of metric-measure spaces of finite mass
+  ({forward}`TauCeti.MeasurePreservingIsometry.sturmEDist_left`), and such a space may be replaced
+  by its support ({forward}`TauCeti.MetricMeasureSpace.sturmEDist_supportSpace`).
+* Probability measures of finite $`p`-th moment are at finite distance, for every exponent
+  ({forward}`TauCeti.sturmEDist_ne_top`), by gluing the two spaces at a point. This is why Sturm
+  restricts $`\mathbb{D}` to normalized metric-measure spaces of finite variance.
 
 ## Main definitions
 
-* `TauCeti.sturmEDist p μ ν`: the infimum of `eLpNorm (fun z ↦ f z.1 z.2) p π` over the metric
-  couplings `f` and the couplings `π` of `μ` and `ν`.
+* {forward_lean}`TauCeti.sturmEDist p μ ν`: the infimum of
+  $`\|z \mapsto f(z_1, z_2)\|_{L^p(\pi)}` over the metric couplings $`f` and the couplings $`\pi`
+  of $`\mu` and $`\nu`.
 
 ## Implementation notes
 
-The measures are raw `MeasureTheory.Measure`s, as for `TauCeti.wassersteinEDist`, and measures with
-no coupling, such as finite measures of different total mass, are at distance `∞`. The metric
-couplings take values in `[0, ∞]`. For `p ≠ 0` on ordinary pseudometric spaces this gives the same
-distance as finite-valued metric couplings: a metric coupling with a finite value is finite
-everywhere (`TauCeti.IsMetricCoupling.ne_top_iff`), and the identically infinite one has infinite
-cost against every nonzero plan. At `p = 0` that constant coupling has zero cost against every
-plan, so the distance is zero whenever the measures admit a coupling.
+The measures are raw {name}`MeasureTheory.Measure`s, as for {name}`TauCeti.wassersteinEDist`, and
+measures with no coupling, such as finite measures of different total mass, are at distance
+$`\infty`. The metric couplings take values in $`[0, \infty]`. For $`p \ne 0` on ordinary
+pseudometric spaces this gives the same distance as finite-valued metric couplings: a metric
+coupling with a finite value is finite everywhere ({name}`TauCeti.IsMetricCoupling.ne_top_iff`), and
+the identically infinite one has infinite cost against every nonzero plan. At $`p = 0` that constant
+coupling has zero cost against every plan, so the distance is zero whenever the measures admit a
+coupling.
 
-The objective is measurable without any hypothesis on the couplings: the cross distances of a
-metric coupling are jointly continuous (`TauCeti.IsMetricCoupling.continuous`), so they are
+The objective is measurable without any hypothesis on the couplings: the cross distances of a metric
+coupling are jointly continuous ({name}`TauCeti.IsMetricCoupling.continuous`), so they are
 measurable as soon as the product carries its Borel sets, which is the
-`MeasureTheory.OpensMeasurableSpace` hypothesis on products below. It holds for every pair of
-second countable Borel spaces.
+{name (scope := "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic")}`MeasureTheory.OpensMeasurableSpace`
+hypothesis on products below. It holds for every pair of second countable Borel spaces.
 
 ## References
 
-* K.-T. Sturm, *On the geometry of metric measure spaces. I*, Acta Math. 196 (2006), 65--131, §3.1,
-  where `𝔻` is defined by this infimum over couplings of the metrics and of the measures and shown
-  to be a metric on isomorphism classes of normalized metric-measure spaces of finite variance.
+* K.-T. Sturm, _On the geometry of metric measure spaces. I_, Acta Math. 196 (2006), 65--131, §3.1,
+  where $`\mathbb{D}` is defined by this infimum over couplings of the metrics and of the measures
+  and shown to be a metric on isomorphism classes of normalized metric-measure spaces of finite
+  variance.
 -/
 
 public section
@@ -91,12 +99,13 @@ variable {X X' Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace X'] [Pseu
   [MeasurableSpace Z] {p q a : ℝ≥0∞} {μ : Measure X} {ν : Measure Y} {f : X → Y → ℝ≥0∞}
   {π : Measure (X × Y)}
 
-/-- **Sturm's transportation distance** of `μ` and `ν`: the infimum, over the metric couplings `f`
-of `X` and `Y` and the couplings `π` of `μ` and `ν`, of the `L^p (π)` seminorm of the cross
-distance `fun z ↦ f z.1 z.2`. For `p = 2` and probability measures of finite variance this is
-Sturm's distance `𝔻` between the metric-measure spaces `(X, μ)` and `(Y, ν)`.
+/-- *Sturm's transportation distance* of {lean}`μ` and {lean}`ν`: the infimum, over the metric
+couplings $`f` of {lean}`X` and {lean}`Y` and the couplings $`\pi` of {lean}`μ` and {lean}`ν`, of
+the $`L^p (\pi)` seminorm of the cross distance $`z \mapsto f(z_1, z_2)`. For $`p = 2` and
+probability measures of finite variance this is Sturm's distance $`\mathbb{D}` between the
+metric-measure spaces $`(X, \mu)` and $`(Y, \nu)`.
 
-It is `∞` when `μ` and `ν` have no coupling at all. -/
+It is $`\infty` when {lean}`μ` and {lean}`ν` have no coupling at all. -/
 def sturmEDist (p : ℝ≥0∞) (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
   ⨅ (f : X → Y → ℝ≥0∞) (_ : IsMetricCoupling f) (π : Measure (X × Y)) (_ : IsCoupling π μ ν),
     eLpNorm (fun z : X × Y ↦ f z.1 z.2) p π
@@ -130,14 +139,14 @@ theorem sturmEDist_mono_exponent (hpq : p ≤ q) (μ : Measure X) [IsProbability
     have : IsProbabilityMeasure π := hπ.isProbabilityMeasure
     eLpNorm_le_eLpNorm_of_exponent_le hpq
 
-/-- One half of `TauCeti.sturmEDist_comm`: swapping a metric coupling and a coupling of the
+/-- One half of {forward}`TauCeti.sturmEDist_comm`: swapping a metric coupling and a coupling of the
 measures preserves the objective. -/
 private theorem sturmEDist_swap_le (p : ℝ≥0∞) (μ : Measure X) (ν : Measure Y) :
     sturmEDist p ν μ ≤ sturmEDist p μ ν :=
   le_sturmEDist fun _ hf _ hπ ↦ (sturmEDist_le hf.swap (isCoupling_map_swap_iff.2 hπ) p).trans_eq
     ((MeasurableEquiv.prodComm : X × Y ≃ᵐ Y × X).measurableEmbedding.eLpNorm_map_measure)
 
-/-- **Symmetry.** Exchanging the two measures does not change their transportation distance. -/
+/-- *Symmetry.* Exchanging the two measures does not change their transportation distance. -/
 theorem sturmEDist_comm (p : ℝ≥0∞) (μ : Measure X) (ν : Measure Y) :
     sturmEDist p μ ν = sturmEDist p ν μ :=
   le_antisymm (sturmEDist_swap_le p ν μ) (sturmEDist_swap_le p μ ν)
@@ -154,8 +163,8 @@ theorem sturmEDist_self [MeasurableEq X] (p : ℝ≥0∞) (μ : Measure X) : stu
   nonpos_iff_eq_zero.mp ((sturmEDist_le_wassersteinEDist p μ μ).trans_eq
     (wassersteinEDist_self p μ))
 
-/-- **Isometric images are at distance zero.** A measure and its pushforward along an isometry are
-at transportation distance `0`: the distance of `Y` pulled back along the isometry is a metric
+/-- *Isometric images are at distance zero.* A measure and its pushforward along an isometry are at
+transportation distance $`0`: the distance of {lean}`Y` pulled back along the isometry is a metric
 coupling, and the graph plan of the isometry has zero cross distance. -/
 theorem sturmEDist_map_eq_zero [OpensMeasurableSpace (X × Y)] {T : X → Y} (hT : Isometry T)
     (hTm : AEMeasurable T μ) (p : ℝ≥0∞) : sturmEDist p μ (μ.map T) = 0 := by
@@ -169,8 +178,9 @@ section Finite
 
 variable [OpensMeasurableSpace X] [OpensMeasurableSpace Y]
 
-/-- Gluing the two spaces at the points `x₀` and `y₀` and coupling the measures independently
-bounds the transportation distance by the sum of the `p`-th moments about the two points. -/
+/-- Gluing the two spaces at the points {lean}`x₀` and {lean}`y₀` and coupling the measures
+independently bounds the transportation distance by the sum of the {lean}`p`-th moments about the
+two points. -/
 theorem sturmEDist_le_eLpNorm_add_eLpNorm (hp : 1 ≤ p) (x₀ : X) (y₀ : Y) (μ : Measure X)
     [IsProbabilityMeasure μ] (ν : Measure Y) [IsProbabilityMeasure ν] :
     sturmEDist p μ ν ≤ eLpNorm (fun x ↦ edist x₀ x) p μ + eLpNorm (fun y ↦ edist y₀ y) p ν := by
@@ -187,8 +197,8 @@ theorem sturmEDist_le_eLpNorm_add_eLpNorm (hp : 1 ≤ p) (x₀ : X) (y₀ : Y) (
   exact (sturmEDist_le (isMetricCoupling_edist_add_edist x₀ y₀) hπ p).trans
     (eLpNorm_add_le (f := fun z : X × Y ↦ edist x₀ z.1) (g := fun z ↦ edist y₀ z.2) hp)
 
-/-- **Finiteness.** Probability measures of finite `p`-th moment are at finite transportation
-distance, for every exponent `p`. -/
+/-- *Finiteness.* Probability measures of finite {lean}`p`-th moment are at finite transportation
+distance, for every exponent {lean}`p`. -/
 theorem sturmEDist_ne_top [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : HasFiniteMoment p μ) (hν : HasFiniteMoment p ν) : sturmEDist p μ ν ≠ ∞ := by
   obtain ⟨x₀, hx₀⟩ := hasFiniteMoment_def.1 hμ
@@ -216,7 +226,7 @@ section Triangle
 variable [OpensMeasurableSpace (X × Y)] [OpensMeasurableSpace (Y × Z)]
   [OpensMeasurableSpace (X × Z)] [StandardBorelSpace Z]
 
-/-- **The triangle inequality.** This holds for `1 ≤ p` when the middle measure is finite and the
+/-- *The triangle inequality.* This holds for $`1 \le p` when the middle measure is finite and the
 third space is standard Borel: the two metric couplings glue along the middle space and the two
 couplings of measures glue along the middle measure. -/
 theorem sturmEDist_triangle (hp : 1 ≤ p) (μ : Measure X) (ν : Measure Y) [IsFiniteMeasure ν]
@@ -237,7 +247,7 @@ theorem sturmEDist_triangle (hp : 1 ≤ p) (μ : Measure X) (ν : Measure Y) [Is
 
 end Triangle
 
-/-- **Invariance under isometries.** For `1 ≤ p`, replacing a finite measure by its pushforward
+/-- *Invariance under isometries.* For $`1 \le p`, replacing a finite measure by its pushforward
 along an isometry does not change its transportation distance to any measure on a standard Borel
 space. -/
 theorem sturmEDist_map_left [OpensMeasurableSpace (X × X')] [OpensMeasurableSpace (X × Y)]
@@ -277,13 +287,13 @@ variable {X Y Z : Type*} [MetricSpace X] [MeasurableSpace X] [CompleteSpace X]
   {M : MetricMeasureSpace X} {N : MetricMeasureSpace Y}
 
 /-- Metric-measure spaces related by a measure-preserving isometry are at transportation
-distance `0`. -/
+distance $`0`. -/
 theorem sturmEDist_eq_zero (e : MeasurePreservingIsometry M N) (p : ℝ≥0∞) :
     sturmEDist p M.reference N.reference = 0 := by
   rw [← e.measurePreserving.map_eq]
   exact sturmEDist_map_eq_zero e.isometry e.measurePreserving.measurable.aemeasurable p
 
-/-- **The transportation distance is an isomorphism invariant.** For `1 ≤ p`, metric-measure spaces
+/-- *The transportation distance is an isomorphism invariant.* For $`1 \le p`, metric-measure spaces
 of finite mass related by a measure-preserving isometry are at the same transportation distance
 from every measure on a standard Borel space. -/
 theorem sturmEDist_left (e : MeasurePreservingIsometry M N) [IsFiniteMeasure N.reference]
@@ -296,8 +306,8 @@ theorem sturmEDist_left (e : MeasurePreservingIsometry M N) [IsFiniteMeasure N.r
 
 end MeasurePreservingIsometry
 
-/-- For `1 ≤ p`, a metric-measure space of finite mass is at the same transportation distance as its
-support from every measure on a standard Borel space. -/
+/-- For $`1 \le p`, a metric-measure space of finite mass is at the same transportation distance as
+its support from every measure on a standard Borel space. -/
 theorem MetricMeasureSpace.sturmEDist_supportSpace {X Z : Type*} [MetricSpace X]
     [MeasurableSpace X] [CompleteSpace X] [SecondCountableTopology X] [BorelSpace X]
     [PseudoEMetricSpace Z] [MeasurableSpace Z] [SecondCountableTopology Z]

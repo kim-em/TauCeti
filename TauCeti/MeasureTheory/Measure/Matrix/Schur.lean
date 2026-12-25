@@ -10,19 +10,23 @@ public import TauCeti.Analysis.Matrix.Eigenvalues.Schur.Jacobian
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Matrix
 import TauCeti.MeasureTheory.Function.Jacobian
 
+set_option doc.verso true
+
 /-!
 # Local Schur change of variables for complex matrices
 
-On an injective Schur coordinate patch, the density of matrix-entry Lebesgue measure is the
-product of the squared Vandermonde of the diagonal and the absolute angular determinant.
-The transport from coordinate integrals to matrix integrals adapts
-`lintegral_image_spectralCoordinates` and `lintegral_image_spectralMatrix` from
-`TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.ChangeOfVariables`.
+On an injective Schur coordinate patch, the density of matrix-entry Lebesgue measure is the product
+of the squared Vandermonde of the diagonal and the absolute angular determinant. The transport from
+coordinate integrals to matrix integrals adapts
+{name (scope := "TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.ChangeOfVariables")}`lintegral_image_spectralCoordinates`
+and
+{name (scope := "TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.ChangeOfVariables")}`lintegral_image_spectralMatrix`
+from {module -checked}`TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.ChangeOfVariables`.
 
 ## References
 
 * J. B. Hough, M. Krishnapur, Y. Peres and B. Virág,
-  *Zeros of Gaussian Analytic Functions and Determinantal Point Processes*, §6.3.
+  _Zeros of Gaussian Analytic Functions and Determinantal Point Processes_, §6.3.
 -/
 
 public section

@@ -7,29 +7,34 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite partitions with small atoms and null boundaries
 
-In a compact pseudometric space with an s-finite measure `μ` on a σ-algebra containing the open
-sets, for every `ε > 0` there is a finite measurable partition, given by a label `a : X → Fin n`,
-whose atoms have diameter less than `ε` and boundaries of measure zero
-(`MeasureTheory.Measure.exists_partition_diam_lt_null_frontier`).
+In a compact pseudometric space with an s-finite measure $`\mu` on a σ-algebra containing the open
+sets, for every $`\varepsilon > 0` there is a finite measurable partition, given by a label
+$`a : X \to \operatorname{Fin}(n)`, whose atoms have diameter less than $`\varepsilon` and
+boundaries of measure zero
+({forward}`MeasureTheory.Measure.exists_partition_diam_lt_null_frontier`).
 
-The atoms are built from a finite cover by balls whose frontiers are null: each point is sent to
-the first ball of the cover containing it, so the atoms are the `disjointed` sets of the cover.
+The atoms are built from a finite cover by balls whose frontiers are null: each point is sent to the
+first ball of the cover containing it, so the atoms are the {name}`disjointed` sets of the cover.
 Each atom is an intersection of a ball with complements of balls, so its frontier is null too
-(`TauCeti.null_frontier_disjointed`).
+({forward}`TauCeti.null_frontier_disjointed`).
 
-The points within distance `η` of a point with a different label form an open set
-(`TauCeti.nearLabelBoundary a η`). When the atoms have null frontiers, its measure tends to `0`
-with `η` (`TauCeti.exists_measure_nearLabelBoundary_lt`).
+The points within distance $`\eta` of a point with a different label form an open set
+({forward_lean}`TauCeti.nearLabelBoundary a η`). When the atoms have null frontiers, its measure
+tends to $`0` with $`\eta` ({forward}`TauCeti.exists_measure_nearLabelBoundary_lt`).
 
 These partitions are the input to the comparison of measure entropy with topological entropy.
 
 ## Main definitions
 
-* `TauCeti.nearLabelBoundary a η`: the points within distance `η` of a point with another label.
+* {forward_lean}`TauCeti.nearLabelBoundary a η`: the points within distance $`\eta` of a point
+  with another label.
 -/
 
 public section
@@ -39,7 +44,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The `disjointed` sets of a family of sets with null frontiers have null frontiers. -/
+/-- The {name}`disjointed` sets of a family of sets with null frontiers have null frontiers. -/
 theorem null_frontier_disjointed {α ι : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [Preorder ι] [LocallyFiniteOrderBot ι] {μ : Measure α} {f : ι → Set α}
     (h : ∀ i, μ (frontier (f i)) = 0) (i : ι) : μ (frontier (disjointed f i)) = 0 := by
@@ -51,7 +56,7 @@ section LabelBoundary
 
 variable {X ι : Type*} [PseudoMetricSpace X] {a : X → ι}
 
-/-- The points within distance `η` of a point with a different label under `a`. -/
+/-- The points within distance {lean}`η` of a point with a different label under {lean}`a`. -/
 def nearLabelBoundary (a : X → ι) (η : ℝ) : Set X :=
   {z | ∃ w, dist z w < η ∧ a w ≠ a z}
 
@@ -64,13 +69,14 @@ theorem mem_nearLabelBoundary {η : ℝ} {z : X} :
     z ∈ nearLabelBoundary a η ↔ ∃ w, dist z w < η ∧ a w ≠ a z :=
   (Iff.rfl)
 
-/-- Outside `nearLabelBoundary a η`, points at distance less than `η` have the same label. -/
+/-- Outside {lean}`nearLabelBoundary a η`, points at distance less than {lean}`η` have the same
+label. -/
 theorem eq_of_notMem_nearLabelBoundary {η : ℝ} {z w : X} (hz : z ∉ nearLabelBoundary a η)
     (hw : dist z w < η) : a w = a z := by
   by_contra h
   exact hz (mem_nearLabelBoundary.2 ⟨w, hw, h⟩)
 
-/-- `nearLabelBoundary a η` is open, for any label `a`. -/
+/-- {lean}`nearLabelBoundary a η` is open, for any label {lean}`a`. -/
 theorem isOpen_nearLabelBoundary (a : X → ι) (η : ℝ) : IsOpen (nearLabelBoundary a η) := by
   refine Metric.isOpen_iff.2 fun z hz ↦ ?_
   obtain ⟨w, hw, hne⟩ := mem_nearLabelBoundary.1 hz
@@ -97,7 +103,7 @@ theorem iInter_nearLabelBoundary_subset :
   exact hne (interior_subset (hball (mem_ball'.2 (hw.trans hj))))
 
 /-- For a finite measure and a label with countably many values whose atoms have null frontiers,
-`nearLabelBoundary a η` has arbitrarily small measure for small `η > 0`. -/
+{forward_lean}`nearLabelBoundary a η` has arbitrarily small measure for small $`\eta > 0`. -/
 theorem exists_measure_nearLabelBoundary_lt [MeasurableSpace X] [OpensMeasurableSpace X]
     {μ : Measure X} [IsFiniteMeasure μ] [Countable ι] (hnull : ∀ i, μ (frontier (a ⁻¹' {i})) = 0)
     {α : ℝ≥0∞} (hα : 0 < α) :
@@ -122,9 +128,10 @@ namespace MeasureTheory.Measure
 variable {X : Type*} [PseudoMetricSpace X] [CompactSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X]
 
-/-- **Small partitions with null boundaries.** In a compact pseudometric space with an s-finite
-measure, for every `ε > 0` there is a finite measurable partition, given by a label
-`a : X → Fin n`, whose atoms have diameter less than `ε` and frontiers of measure zero. -/
+/-- *Small partitions with null boundaries.* In a compact pseudometric space with an s-finite
+measure, for every $`\varepsilon > 0` there is a finite measurable partition, given by a label
+$`a : X \to \operatorname{Fin}(n)`, whose atoms have diameter less than {lean}`ε` and frontiers of
+measure zero. -/
 theorem exists_partition_diam_lt_null_frontier (μ : Measure X) [SFinite μ] {ε : ℝ}
     (hε : 0 < ε) :
     ∃ (n : ℕ) (a : X → Fin n), Measurable a ∧ (∀ i, diam (a ⁻¹' {i}) < ε) ∧

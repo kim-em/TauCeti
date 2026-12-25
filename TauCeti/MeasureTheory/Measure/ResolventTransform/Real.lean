@@ -9,34 +9,38 @@ public import Mathlib.MeasureTheory.Measure.ResolventTransform
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent transform at real points
 
-For a measure `μ` on the real line, Mathlib's `MeasureTheory.resolventTransform` can be taken
-with values in `ℝ` at a real point `x`: it is then the real integral `∫ (t - x)⁻¹ dμ(t)`. This
-real-valued transform is the restriction of the complex one to the real axis
-(`MeasureTheory.Measure.resolventTransform_ofReal`). Real points outside the support are where
-the outlier eigenvalues of perturbed random matrices are located, through secular equations in
-the real transform.
+For a measure $`\mu` on the real line, Mathlib's {name}`MeasureTheory.resolventTransform` can be
+taken with values in $`\mathbb{R}` at a real point $`x`: it is then the real integral
+$`\int (t - x)^{-1} \, d\mu(t)`. This real-valued transform is the restriction of the complex one to
+the real axis ({forward}`MeasureTheory.Measure.resolventTransform_ofReal`). Real points outside the
+support are where the outlier eigenvalues of perturbed random matrices are located, through secular
+equations in the real transform.
 
-For a finite measure carried by `(-∞, b]` and a point `x > b`, the integrand `(t - x)⁻¹` lies in
-`[-(x - b)⁻¹, 0]` almost everywhere, so the transform lies in `[-μ(ℝ) / (x - b), 0]`. Reflecting
-the measure through the origin reflects its transform, which transfers statements above the support
-to statements below it. Off the support the real transform has derivative `∫ (t - x)⁻² dμ(t)`,
-which is positive for a nonzero measure, so the transform is strictly increasing on every interval
-that misses the support.
+For a finite measure carried by $`(-\infty, b]` and a point $`x > b`, the integrand $`(t - x)^{-1}`
+lies in $`[-(x - b)^{-1}, 0]` almost everywhere, so the transform lies in
+$`[-\mu(\mathbb{R}) / (x - b), 0]`. Reflecting the measure through the origin reflects its
+transform, which transfers statements above the support to statements below it. Off the support the
+real transform has derivative $`\int (t - x)^{-2} \, d\mu(t)`, which is positive for a nonzero
+measure, so the transform is strictly increasing on every interval that misses the support.
 
 ## Main results
 
-* `MeasureTheory.Measure.resolventTransform_ofReal`: at a real point, the complex transform is the
-  real one.
-* `MeasureTheory.Measure.resolventTransform_map_neg`: the transform of the reflected measure.
-* `MeasureTheory.resolventTransform_nonpos_of_ae_le`,
-  `MeasureTheory.neg_div_sub_le_resolventTransform_of_ae_le`: above the support, the real
-  transform of a finite measure lies in `[-μ(ℝ) / (x - b), 0]`.
-* `MeasureTheory.strictMonoOn_resolventTransform`: the real transform of a nonzero finite measure
-  is strictly increasing on every convex set disjoint from its support.
+* {forward}`MeasureTheory.Measure.resolventTransform_ofReal`: at a real point, the complex transform
+  is the real one.
+* {forward}`MeasureTheory.Measure.resolventTransform_map_neg`: the transform of the reflected
+  measure.
+* {forward}`MeasureTheory.resolventTransform_nonpos_of_ae_le`,
+  {forward}`MeasureTheory.neg_div_sub_le_resolventTransform_of_ae_le`: above the support, the real
+  transform of a finite measure lies in $`[-\mu(\mathbb{R}) / (x - b), 0]`.
+* {forward}`MeasureTheory.strictMonoOn_resolventTransform`: the real transform of a nonzero finite
+  measure is strictly increasing on every convex set disjoint from its support.
 -/
 
 public section
@@ -56,8 +60,8 @@ theorem Measure.resolventTransform_ofReal (μ : Measure ℝ) (x : ℝ) :
   refine integral_congr_ae (ae_of_all _ fun t ↦ ?_)
   simp [resolvent, Ring.inverse_eq_inv']
 
-/-- The real resolvent transform of the reflection of `μ` through the origin, at `-x`, is the
-negative of the real resolvent transform of `μ` at `x`. -/
+/-- The real resolvent transform of the reflection of {lean}`μ` through the origin, at $`-x`, is the
+negative of the real resolvent transform of {lean}`μ` at {lean}`x`. -/
 theorem Measure.resolventTransform_map_neg (μ : Measure ℝ) (x : ℝ) :
     resolventTransform (μ.map Neg.neg) (-x) = -resolventTransform μ x := by
   have hneg : (fun t : ℝ ↦ 0 + -1 * t) = Neg.neg := by
@@ -71,8 +75,8 @@ theorem Measure.resolventTransform_map_neg (μ : Measure ℝ) (x : ℝ) :
 
 variable {μ : Measure ℝ} {b x : ℝ}
 
-/-- If `μ` is carried by `(-∞, b]` and `b < x`, the real resolvent transform of `μ` at `x` is
-nonpositive. -/
+/-- If {lean}`μ` is carried by $`(-\infty, b]` and $`b < x`, the real resolvent transform of
+{lean}`μ` at {lean}`x` is nonpositive. -/
 theorem resolventTransform_nonpos_of_ae_le (hb : ∀ᵐ t ∂μ, t ≤ b) (hx : b < x) :
     resolventTransform μ x ≤ 0 := by
   rw [resolventTransform_apply]
@@ -80,8 +84,8 @@ theorem resolventTransform_nonpos_of_ae_le (hb : ∀ᵐ t ∂μ, t ≤ b) (hx : 
   filter_upwards [hb] with t ht
   simpa [resolvent, Ring.inverse_eq_inv'] using ht.trans hx.le
 
-/-- If the finite measure `μ` is carried by `(-∞, b]` and `b < x`, the real resolvent transform of
-`μ` at `x` is at least `-μ(ℝ) / (x - b)`. -/
+/-- If the finite measure {lean}`μ` is carried by $`(-\infty, b]` and $`b < x`, the real resolvent
+transform of {lean}`μ` at {lean}`x` is at least $`-\mu(\mathbb{R}) / (x - b)`. -/
 theorem neg_div_sub_le_resolventTransform_of_ae_le [IsFiniteMeasure μ]
     (hb : ∀ᵐ t ∂μ, t ≤ b) (hx : b < x) :
     -(μ.real univ / (x - b)) ≤ resolventTransform μ x := by
@@ -102,9 +106,9 @@ theorem neg_div_sub_le_resolventTransform_of_ae_le [IsFiniteMeasure μ]
       rw [← inv_neg, neg_sub]
       exact (inv_le_inv_of_neg (by linarith) (by linarith)).2 (by linarith)
 
-/-- The real resolvent transform of a nonzero finite measure `μ` is strictly increasing on every
-convex set `s` disjoint from the support of `μ`: its derivative `∫ (t - x)⁻² dμ(t)` is positive
-there. -/
+/-- The real resolvent transform of a nonzero finite measure {lean}`μ` is strictly increasing on
+every convex set {lean}`s` disjoint from the support of {lean}`μ`: its derivative
+$`\int (t - x)^{-2} \, d\mu(t)` is positive there. -/
 theorem strictMonoOn_resolventTransform [IsFiniteMeasure μ] (hμ : μ ≠ 0) {s : Set ℝ}
     (hs : Convex ℝ s) (hsμ : Disjoint s μ.support) :
     StrictMonoOn (resolventTransform μ : ℝ → ℝ) s := by

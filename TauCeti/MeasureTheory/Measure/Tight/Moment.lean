@@ -8,15 +8,18 @@ module
 public import Mathlib.MeasureTheory.Measure.TightNormed
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tightness from a uniform moment bound
 
-On a proper pseudometric space, a set of measures whose moments `∫⁻ edist x a ^ p` about a
-center `a`, of some order `p > 0`, are bounded by a common finite constant `C` is tight. By
-Markov's inequality, for every radius `r > 0` each member puts mass at most `C / r ^ p` outside
-the closed ball of radius `r` about `a`, and this bound tends to zero as `r → ∞` uniformly over
-the set.
+On a proper pseudometric space, a set of measures whose moments
+$`\int^{-} \operatorname{edist}(x, a)^p` about a center $`a`, of some order $`p > 0`, are bounded by
+a common finite constant $`C` is tight. By Markov's inequality, for every radius $`r > 0` each
+member puts mass at most $`C / r^p` outside the closed ball of radius $`r` about $`a`, and this
+bound tends to zero as $`r \to \infty` uniformly over the set.
 
 Bounded second moments are how tightness enters the method of moments on the real line: a family
 of probability measures whose moments converge has eventually bounded second moments, so the
@@ -24,8 +27,8 @@ family restricted to an eventual set of indices is tight and Prokhorov's theorem
 
 ## Main results
 
-* `TauCeti.isTightMeasureSet_of_lintegral_edist_rpow_le`: uniformly bounded `p`-th moments about
-  a center give tightness.
+* {forward}`TauCeti.isTightMeasureSet_of_lintegral_edist_rpow_le`: uniformly bounded $`p`-th moments
+  about a center give tightness.
 -/
 
 public section
@@ -37,10 +40,10 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- **Tightness from a uniform moment bound.** On a proper pseudometric space, a set of measures
-whose `p`-th moments `∫⁻ edist x a ^ p` about a center `a`, for some `p > 0`, are bounded by a
-common finite constant `C` is tight: for every `r > 0` each member puts mass at most `C / r ^ p`
-outside the closed ball of radius `r` about `a`. -/
+/-- *Tightness from a uniform moment bound.* On a proper pseudometric space, a set of measures whose
+{lean}`p`-th moments $`\int^{-} \operatorname{edist}(x, a)^p` about a center {lean}`a`, for some
+$`p > 0`, are bounded by a common finite constant {lean}`C` is tight: for every $`r > 0` each member
+puts mass at most $`C / r^p` outside the closed ball of radius $`r` about {lean}`a`. -/
 theorem isTightMeasureSet_of_lintegral_edist_rpow_le [ProperSpace X] {S : Set (Measure X)}
     (a : X) {p : ℝ} (hp : 0 < p) {C : ℝ≥0∞} (hC : C ≠ ∞)
     (h : ∀ μ ∈ S, ∫⁻ x, edist x a ^ p ∂μ ≤ C) :

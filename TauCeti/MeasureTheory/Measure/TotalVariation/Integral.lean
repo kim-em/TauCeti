@@ -8,39 +8,45 @@ module
 public import Mathlib.MeasureTheory.Measure.TotalVariation.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Sub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation controls integrals of bounded functions
 
-For finite measures `μ` and `ν` and a function `f` with `‖f‖ ≤ C` almost everywhere, the integrals
-of `f` differ by at most `C * tvDist μ ν`:
+For finite measures $`\mu` and $`\nu` and a function $`f` with $`\|f\| \le C` almost everywhere, the
+integrals of $`f` differ by at most {forward_lean (ns := MeasureTheory)}`C * tvDist μ ν`:
 
-```text
+```
 ‖∫ f dμ - ∫ f dν‖ ≤ C * tvDist μ ν.
 ```
 
-With Mathlib's normalization `tvDist` is the total mass of `|μ - ν|`, so the constant is `C` and not
-`2 C`. The proof splits the space along a Hahn decomposition: on each side one measure dominates the
-other, and the integrals against the two differ by the integral against their difference, whose
-mass is the excess of the larger one.
+With Mathlib's normalization {forward_lean (ns := MeasureTheory)}`tvDist` is the total mass of
+$`|\mu - \nu|`, so the constant is $`C` and not $`2 C`. The proof splits the space along a Hahn
+decomposition: on each side one measure dominates the other, and the integrals against the two
+differ by the integral against their difference, whose mass is the excess of the larger one.
 
 ## Main results
 
-* `MeasureTheory.norm_integral_sub_integral_le_of_le`: for finite measures `μ ≤ ν`, the integrals of
-  a function bounded by `C` differ by at most `C` times the mass of `ν` not carried by `μ`;
-* `MeasureTheory.norm_integral_sub_integral_le_mul_tvDist`: the total variation bound above;
-* `MeasureTheory.abs_integral_sub_integral_le_mul_tvDist_div_two`: for measures of the same finite
-  mass and a real function with values in `[a, b]`, the integrals differ by at most
-  `(b - a) * (tvDist μ ν / 2)`, the length of the interval times the total variation distance in
-  the probabilists' normalization `tvDist μ ν / 2`;
-* `MeasureTheory.abs_integral_sub_integral_le_mul_tvDist_div_two_of_abs_sub_le`: on a finite
-  space with measurable singletons, the same bound with `b - a` replaced by any bound `c` on the
-  oscillation `|g x - g y|`.
+* {forward}`MeasureTheory.norm_integral_sub_integral_le_of_le`: for finite measures $`\mu \le \nu`,
+  the integrals of a function bounded by $`C` differ by at most $`C` times the mass of $`\nu` not
+  carried by $`\mu`;
+* {forward}`MeasureTheory.norm_integral_sub_integral_le_mul_tvDist`: the total variation bound
+  above;
+* {forward}`MeasureTheory.abs_integral_sub_integral_le_mul_tvDist_div_two`: for measures of the same
+  finite mass and a real function with values in $`[a, b]`, the integrals differ by at most
+  {forward_lean (ns := MeasureTheory)}`(b - a) * (tvDist μ ν / 2)`, the length of the interval times
+  the total variation distance in the probabilists' normalization
+  {forward_lean (ns := MeasureTheory)}`tvDist μ ν / 2`;
+* {forward}`MeasureTheory.abs_integral_sub_integral_le_mul_tvDist_div_two_of_abs_sub_le`: on a
+  finite space with measurable singletons, the same bound with $`b - a` replaced by any bound $`c`
+  on the oscillation $`|g(x) - g(y)|`.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Lemma 2.1.
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Lemma 2.1.
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, §4.1.
 -/
 
@@ -53,8 +59,9 @@ namespace MeasureTheory
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ ν : Measure α} {f : α → E} {C : ℝ}
 
-/-- If `μ ≤ ν` are finite measures, the integrals against them of a function bounded in norm by `C`
-`ν`-almost everywhere differ by at most `C` times the mass `ν univ - μ univ` of the difference. -/
+/-- If $`\mu \le \nu` are finite measures, the integrals against them of a function bounded in norm
+by {lean}`C` {lean}`ν`-almost everywhere differ by at most {lean}`C` times the mass
+{lean}`ν univ - μ univ` of the difference. -/
 theorem norm_integral_sub_integral_le_of_le [IsFiniteMeasure ν] (hμν : μ ≤ ν)
     (hf : AEStronglyMeasurable f ν) (hC : ∀ᵐ x ∂ν, ‖f x‖ ≤ C) :
     ‖∫ x, f x ∂ν - ∫ x, f x ∂μ‖ ≤ C * (ν.real univ - μ.real univ) := by
@@ -71,8 +78,9 @@ theorem norm_integral_sub_integral_le_of_le [IsFiniteMeasure ν] (hμν : μ ≤
           ENNReal.toReal_sub_of_le (hμν univ) (measure_ne_top ν univ), measureReal_def,
           measureReal_def]
 
-/-- **Total variation controls integrals.** For finite measures `μ` and `ν` and a function bounded
-in norm by `C` almost everywhere for both, the integrals differ by at most `C * tvDist μ ν`. -/
+/-- *Total variation controls integrals.* For finite measures {lean}`μ` and {lean}`ν` and a function
+bounded in norm by {lean}`C` almost everywhere for both, the integrals differ by at most
+{lean}`C * tvDist μ ν`. -/
 theorem norm_integral_sub_integral_le_mul_tvDist [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hfμ : AEStronglyMeasurable f μ) (hfν : AEStronglyMeasurable f ν)
     (hCμ : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) (hCν : ∀ᵐ x ∂ν, ‖f x‖ ≤ C) :
@@ -92,10 +100,10 @@ theorem norm_integral_sub_integral_le_mul_tvDist [IsFiniteMeasure μ] [IsFiniteM
     _ ≤ C * (μ.real sᶜ - ν.real sᶜ) + C * (ν.real s - μ.real s) := add_le_add h₂ h₁
     _ = C * (ν.real s - μ.real s + (μ.real sᶜ - ν.real sᶜ)) := by ring
 
-/-- **Total variation controls integrals of functions with values in an interval.** For a finite
-measure `μ` and a measure `ν` of the same total mass (e.g. two probability measures), and a real
-function with values in `[a, b]` almost everywhere for both, the integrals differ by at most
-`(b - a) * (tvDist μ ν / 2)`. -/
+/-- *Total variation controls integrals of functions with values in an interval.* For a finite
+measure {lean}`μ` and a measure {lean}`ν` of the same total mass (e.g. two probability measures),
+and a real function with values in $`[a, b]` almost everywhere for both, the integrals differ by at
+most {lean}`(b - a) * (tvDist μ ν / 2)`. -/
 theorem abs_integral_sub_integral_le_mul_tvDist_div_two [IsFiniteMeasure μ]
     (h : μ univ = ν univ) {g : α → ℝ} {a b : ℝ} (hgμ : AEStronglyMeasurable g μ)
     (hgν : AEStronglyMeasurable g ν) (habμ : ∀ᵐ x ∂μ, g x ∈ Icc a b)
@@ -116,10 +124,10 @@ theorem abs_integral_sub_integral_le_mul_tvDist_div_two [IsFiniteMeasure μ]
   calc |∫ x, g x ∂μ - ∫ x, g x ∂ν| ≤ (b - a) / 2 * tvDist μ ν := hb
     _ = (b - a) * (tvDist μ ν / 2) := by ring
 
-/-- **Total variation controls means of functions of bounded oscillation.** On a finite space
-with measurable singletons, if `|g x - g y| ≤ c` for all points, the integrals of `g` against a
-finite measure `μ` and a measure `ν` of the same total mass (e.g. two probability measures) differ
-by at most `c * (tvDist μ ν / 2)`. -/
+/-- *Total variation controls means of functions of bounded oscillation.* On a finite space with
+measurable singletons, if $`|g x - g y| \le c` for all points, the integrals of {lean}`g` against a
+finite measure {lean}`μ` and a measure {lean}`ν` of the same total mass (e.g. two probability
+measures) differ by at most {lean}`c * (tvDist μ ν / 2)`. -/
 theorem abs_integral_sub_integral_le_mul_tvDist_div_two_of_abs_sub_le [Finite α]
     [MeasurableSingletonClass α] [IsFiniteMeasure μ] (h : μ univ = ν univ) {g : α → ℝ} {c : ℝ}
     (hg : ∀ x y, |g x - g y| ≤ c) : |∫ x, g x ∂μ - ∫ x, g x ∂ν| ≤ c * (tvDist μ ν / 2) := by

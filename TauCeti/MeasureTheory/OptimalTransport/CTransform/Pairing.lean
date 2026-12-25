@@ -8,36 +8,41 @@ module
 public import TauCeti.Analysis.Convex.Subdifferential.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `c`-transform for the cost induced by a pairing
+# The $`c`-transform for the cost induced by a pairing
 
-Let `E` and `F` be real vector spaces paired by `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ`, written `⟪x, y⟫ = B x y`.
-The transport cost `c (x, y) = -⟪x, y⟫` induced by the pairing
-(`TauCeti.MeasureTheory.OptimalTransport.Cost.Pairing`) turns the `c`-transform vocabulary of
-optimal transport into the Legendre–Fenchel vocabulary of convex analysis with the signs
-reversed: the infimal `c`-transform of a potential `φ` is `-(-φ)⋆`, where `⋆` is the
-Legendre–Fenchel conjugate, a potential is `c`-concave exactly when `-φ` is a conjugate, and the
-`c`-superdifferential of `φ` is the graph of the subdifferential of `-φ`. This file records that
-dictionary. Costs that differ from the pairing cost by a split term `a x + b y`, such as the
-quadratic cost `‖x - y‖ ^ 2 / 2` on an inner product space, reduce to it through the split-shift
-lemmas of `TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic`.
+Let $`E` and $`F` be real vector spaces paired by an $`\mathbb{R}`-bilinear map $`B` from $`E` and
+$`F` to $`\mathbb{R}`, written $`\langle x, y\rangle = B(x, y)`. The transport cost
+$`c(x, y) = -\langle x, y\rangle` induced by the pairing
+({module}`TauCeti.MeasureTheory.OptimalTransport.Cost.Pairing`) turns the $`c`-transform vocabulary
+of optimal transport into the Legendre–Fenchel vocabulary of convex analysis with the signs
+reversed: the infimal $`c`-transform of a potential $`\varphi` is $`-(-\varphi)^\star`, where
+$`\star` is the Legendre–Fenchel conjugate, a potential is $`c`-concave exactly when $`-\varphi` is
+a conjugate, and the $`c`-superdifferential of $`\varphi` is the graph of the subdifferential of
+$`-\varphi`. This file records that dictionary. Costs that differ from the pairing cost by a split
+term $`a(x) + b(y)`, such as the quadratic cost $`\|x - y\|^2 / 2` on an inner product space, reduce
+to it through the split-shift lemmas of
+{module}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic`.
 
 ## Main statements
 
-* `TauCeti.cTransform_pairingCost` and `TauCeti.cTransformSymm_pairingCost` — the two
-  `c`-transforms for the pairing cost are the negated Legendre–Fenchel conjugates of the negated
-  potentials, for the pairing and for its transpose;
-* `TauCeti.isCConcave_pairingCost_iff` and `TauCeti.isCConcaveSymm_pairingCost_iff` — a
-  potential on the source, respectively on the target, is `c`-concave for the pairing cost
-  exactly when its negative is a conjugate for the transposed pairing, respectively for the
-  pairing;
-* `TauCeti.cSuperdifferential_pairingCost` — the `c`-superdifferential for the pairing cost is
-  the graph of the subdifferential of the negated potential.
+* {forward}`TauCeti.cTransform_pairingCost` and {forward}`TauCeti.cTransformSymm_pairingCost` — the
+  two $`c`-transforms for the pairing cost are the negated Legendre–Fenchel conjugates of the
+  negated potentials, for the pairing and for its transpose;
+* {forward}`TauCeti.isCConcave_pairingCost_iff` and
+  {forward}`TauCeti.isCConcaveSymm_pairingCost_iff` — a potential on the source, respectively on the
+  target, is $`c`-concave for the pairing cost exactly when its negative is a conjugate for the
+  transposed pairing, respectively for the pairing;
+* {forward}`TauCeti.cSuperdifferential_pairingCost` — the $`c`-superdifferential for the pairing
+  cost is the graph of the subdifferential of the negated potential.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.1 and §2.4, where the translation between the quadratic cost and convex analysis is
   carried out.
 -/
@@ -54,8 +59,8 @@ section
 
 variable [AddCommMonoid E] [Module ℝ E] (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ)
 
-/-- The infimal `c`-transform for the pairing cost is the negative of the Legendre–Fenchel
-conjugate of the negated potential: `φᶜ y = -(-φ)⋆ y`. -/
+/-- The infimal $`c`-transform for the pairing cost is the negative of the Legendre–Fenchel
+conjugate of the negated potential: $`\varphi^c(y) = -(-\varphi)^\star(y)`. -/
 @[simp]
 theorem cTransform_pairingCost (φ : E → EReal) (y : F) :
     cTransform (pairingCost B) φ y = -fenchelConjugate B (fun x => -φ x) y := by
@@ -66,14 +71,14 @@ theorem cTransform_pairingCost (φ : E → EReal) (y : F) :
   rw [pairingCost_apply, EReal.neg_coe_sub, EReal.coe_neg, sub_eq_add_neg, sub_eq_add_neg,
     add_comm]
 
-/-- The symmetric `c`-transform for the pairing cost is the negative of the Legendre–Fenchel
+/-- The symmetric $`c`-transform for the pairing cost is the negative of the Legendre–Fenchel
 conjugate, for the transposed pairing, of the negated potential. -/
 @[simp]
 theorem cTransformSymm_pairingCost (ψ : F → EReal) (x : E) :
     cTransformSymm (pairingCost B) ψ x = -fenchelConjugate B.flip (fun y => -ψ y) x := by
   rw [cTransformSymm_eq_cTransform, ← pairingCost_flip, cTransform_pairingCost]
 
-/-- A potential is `c`-concave for the pairing cost exactly when its negative is a
+/-- A potential is $`c`-concave for the pairing cost exactly when its negative is a
 Legendre–Fenchel conjugate for the transposed pairing. -/
 theorem isCConcave_pairingCost_iff (φ : E → EReal) :
     IsCConcave (pairingCost B) φ ↔
@@ -93,7 +98,7 @@ theorem isCConcave_pairingCost_iff (φ : E → EReal) :
     rw [hφ]
     exact isCConcave_cTransformSymm _ _
 
-/-- A potential on the target is `c`-concave for the pairing cost exactly when its negative is a
+/-- A potential on the target is $`c`-concave for the pairing cost exactly when its negative is a
 Legendre–Fenchel conjugate for the pairing. -/
 theorem isCConcaveSymm_pairingCost_iff (ψ : F → EReal) :
     IsCConcaveSymm (pairingCost B) ψ ↔
@@ -105,7 +110,7 @@ end
 
 variable [AddCommGroup E] [Module ℝ E] (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ)
 
-/-- The `c`-superdifferential of a potential for the pairing cost is the graph of the
+/-- The $`c`-superdifferential of a potential for the pairing cost is the graph of the
 subdifferential of the negated potential. -/
 @[simp]
 theorem cSuperdifferential_pairingCost (φ : E → EReal) :

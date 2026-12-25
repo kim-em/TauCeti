@@ -12,6 +12,9 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 import TauCeti.MeasureTheory.Measure.RealEncoding
 import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint-law Skorokhod coupling
@@ -23,13 +26,15 @@ the space in the real line using countably many small balls with null boundaries
 set, applies the real quantile coupling, and pushes the resulting law forward to sequences in the
 original space.
 
-The assembly of the encoded quantile coupling in `ae_tendsto_invFun_quantile` and
-`exists_jointLaw_tendsto_ae_of_tendsto`, including decoding through the measurable embedding and
-reflection of convergence, is adapted from `BGW.Probability.exists_tendsto_ae_of_tendsto` in
-Igor Kortchemski's `BGW/Probability/SkorokhodRepresentation.lean` in random-trees-lean v1.0.1
-(commit `3fe0ebb65a83f140bcdc288df6a00d659476cba3`). The encoding and quantile arguments are
-credited in their own modules. For the classical representation theorem, see Billingsley,
-*Convergence of Probability Measures*, second edition (1999), Theorem 6.7, p. 70.
+The assembly of the encoded quantile coupling in
+{forward}`MeasureTheory.ProbabilityMeasure.ae_tendsto_invFun_quantile` and
+{forward (full := MeasureTheory.ProbabilityMeasure.exists_jointLaw_tendsto_ae_of_tendsto)}`exists_jointLaw_tendsto_ae_of_tendsto`,
+including decoding through the measurable embedding and reflection of convergence, is adapted from
+the Skorokhod representation theorem in Igor Kortchemski's file
+BGW/Probability/SkorokhodRepresentation.lean in random-trees-lean v1.0.1 (commit
+3fe0ebb65a83f140bcdc288df6a00d659476cba3). The encoding and quantile arguments are credited in their
+own modules. For the classical representation theorem, see Billingsley, _Convergence of Probability
+Measures_, second edition (1999), Theorem 6.7, p. 70.
 -/
 
 public section
@@ -77,8 +82,9 @@ private theorem ae_tendsto_invFun_quantile {S : Type*} [TopologicalSpace S]
   apply hreflect
   simpa only [hUu, hVu] using hu
 
-/-- **Joint-law Skorokhod coupling.** If `P n → Q` weakly, the canonical coordinates have laws
-`Q` and `P n`, and the path coordinates converge to the first coordinate almost everywhere. -/
+/-- *Joint-law Skorokhod coupling.* If $`P n \to Q` weakly, the canonical coordinates have laws
+{lean}`Q` and $`P n`, and the path coordinates converge to the first coordinate almost everywhere.
+-/
 theorem exists_jointLaw_tendsto_ae_of_tendsto
     {S : Type*} [TopologicalSpace S] [TopologicalSpace.MetrizableSpace S]
     [SecondCountableTopology S]

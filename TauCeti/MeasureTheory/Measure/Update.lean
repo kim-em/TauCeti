@@ -7,18 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Updating a family of functions at a random point
 
-Let `X : ι → α → β` be a family of functions and let `U : α → ι` and `V : α → β`. Changing, for
-each `x`, the function `(X · x)` at the point `U x` to the value `V x` changes the value at a
-fixed `t` only on the set `{U = t}`. So the new value at `t` agrees almost everywhere with `X t`
-whenever that set is null (`TauCeti.update_ae_eq_of_measure_zero`). This is Mathlib's
-`MeasureTheory.ite_ae_eq_of_measure_zero` for `Function.update`.
+Let $`X : \iota \to \alpha \to \beta` be a family of functions and let $`U : \alpha \to \iota` and
+$`V : \alpha \to \beta`. Changing, for each $`x`, the function $`(X \cdot x)` at the point $`U(x)`
+to the value $`V(x)` changes the value at a fixed $`t` only on the set $`\{U = t\}`. So the new
+value at $`t` agrees almost everywhere with $`X(t)` whenever that set is null
+({forward}`TauCeti.update_ae_eq_of_measure_zero`). This is Mathlib's
+{name}`MeasureTheory.ite_ae_eq_of_measure_zero` for {name}`Function.update`.
 
-For a stochastic process `X` and a random time `U` whose law has no atoms, every coordinate of
-the updated process is thus a modification of the corresponding coordinate of `X`.
+For a stochastic process $`X` and a random time $`U` whose law has no atoms, every coordinate of
+the updated process is thus a modification of the corresponding coordinate of $`X`.
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace TauCeti
 
 variable {α ι β : Type*} {_ : MeasurableSpace α} {μ : Measure α}
 
-/-- Changing each function `(X · x)` at the point `U x` to the value `V x` leaves its value at
-`t` unchanged almost everywhere when the set `{U = t}` is null. -/
+/-- Changing each function $`(X \cdot x)` at the point $`U(x)` to the value $`V(x)` leaves its value
+at {lean}`t` unchanged almost everywhere when the set $`\{U = t\}` is null. -/
 theorem update_ae_eq_of_measure_zero [DecidableEq ι] (X : ι → α → β) (U : α → ι) (V : α → β)
     {t : ι} (ht : μ (U ⁻¹' {t}) = 0) :
     (fun x ↦ Function.update (X · x) (U x) (V x) t) =ᵐ[μ] X t := by

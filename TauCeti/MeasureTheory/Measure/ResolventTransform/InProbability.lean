@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence in probability from resolvent transforms
@@ -17,27 +20,28 @@ half-plane. Any set of nonreal points whose closure contains the upper half-plan
 countability is not required, and lower-half-plane points are allowed. The sample spaces may
 vary with the index; no joint realization or independence across sizes is needed.
 
-The proof uses `MeasureTheory.ProbabilityMeasure.isEmbedding_resolventTransform` from
-`TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence` to identify the weak topology
-with the topology induced by the resolvent tests on such a determining set. Each weak
-neighborhood therefore contains a neighborhood specified by finitely many resolvent tests.
-A finite union bound transfers convergence in probability.
-This also identifies the criterion with convergence in probability of every real bounded
-continuous test integral, rather than convergence of the expected random measure.
+The proof uses {name}`MeasureTheory.ProbabilityMeasure.isEmbedding_resolventTransform` from
+{module}`TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence` to identify the weak
+topology with the topology induced by the resolvent tests on such a determining set. Each weak
+neighborhood therefore contains a neighborhood specified by finitely many resolvent tests. A finite
+union bound transfers convergence in probability. This also identifies the criterion with
+convergence in probability of every real bounded continuous test integral, rather than convergence
+of the expected random measure.
 
 ## Main results
 
-* `MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_iff_resolventTransform`:
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_iff_resolventTransform`:
   the neighborhood criterion, allowing varying measure spaces and arbitrary filters.
-* `MeasureTheory.ProbabilityMeasure.tendsto_measure_integral_iff_resolventTransform`:
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_measure_integral_iff_resolventTransform`:
   the equivalence with bounded continuous test integrals on varying spaces.
-* `MeasureTheory.ProbabilityMeasure.forall_tendstoInMeasure_integral_iff_resolventTransform`:
-  the same equivalence in Mathlib's `TendstoInMeasure` on a fixed space.
+* {forward}`MeasureTheory.ProbabilityMeasure.forall_tendstoInMeasure_integral_iff_resolventTransform`:
+  the same equivalence in Mathlib's {name}`MeasureTheory.TendstoInMeasure` on a fixed space.
 
-The corresponding determining-set versions in `MeasureTheory.ProbabilityMeasure` are
-`tendsto_measure_notMem_nhds_iff_resolventTransform_of_subset_closure`,
-`tendsto_measure_integral_iff_resolventTransform_of_subset_closure`, and
-`forall_tendstoInMeasure_integral_iff_resolventTransform_of_subset_closure`.
+The corresponding determining-set versions in {name}`MeasureTheory.ProbabilityMeasure` are
+{forward (full := MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_iff_resolventTransform_of_subset_closure)}`tendsto_measure_notMem_nhds_iff_resolventTransform_of_subset_closure`,
+{forward (full := MeasureTheory.ProbabilityMeasure.tendsto_measure_integral_iff_resolventTransform_of_subset_closure)}`tendsto_measure_integral_iff_resolventTransform_of_subset_closure`,
+and
+{forward (full := MeasureTheory.ProbabilityMeasure.forall_tendstoInMeasure_integral_iff_resolventTransform_of_subset_closure)}`forall_tendstoInMeasure_integral_iff_resolventTransform_of_subset_closure`.
 Each requires nonreal test points whose closure contains the upper half-plane.
 
 The statements use outer measures, so no measurability assumptions on the random measures
@@ -47,9 +51,9 @@ to infinity and does not imply weak convergence to a probability law.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.4.
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §2.4.3.
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §2.4.3.
 -/
 
 public section
@@ -59,7 +63,7 @@ open scoped Topology BoundedContinuousFunction
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- Weak convergence in probability to `μ`, expressed by its neighborhoods, is equivalent
+/-- Weak convergence in probability to {lean}`μ`, expressed by its neighborhoods, is equivalent
 to convergence in probability of the transforms on any determining set of nonreal
 points whose closure contains the upper half-plane. Measures, sample spaces and the convergence
 filter are unrestricted. -/
@@ -78,8 +82,8 @@ theorem tendsto_measure_notMem_nhds_iff_resolventTransform_of_subset_closure
       P μs l μ
 
 /-- Bounded continuous test integrals converge in probability to those of a deterministic
-probability measure `μ` if and only if resolvent transforms converge in probability to those
-of `μ` on a determining set of nonreal points whose closure contains the upper half-plane.
+probability measure {lean}`μ` if and only if resolvent transforms converge in probability to those
+of {lean}`μ` on a determining set of nonreal points whose closure contains the upper half-plane.
 This includes random measures on different sample spaces at each size and arbitrary filters. -/
 theorem tendsto_measure_integral_iff_resolventTransform_of_subset_closure
     {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
@@ -96,8 +100,8 @@ theorem tendsto_measure_integral_iff_resolventTransform_of_subset_closure
     (tendsto_measure_notMem_nhds_iff_resolventTransform_of_subset_closure P μs l μ hDim hD)
 
 /-- On a fixed measure space, bounded continuous real test integrals converge in measure to
-those of a deterministic probability measure `μ` if and only if resolvent transforms converge
-in measure to those of `μ` on a determining set of nonreal points whose closure contains the
+those of a deterministic probability measure {lean}`μ` if and only if resolvent transforms converge
+in measure to those of {lean}`μ` on a determining set of nonreal points whose closure contains the
 upper half-plane. -/
 theorem forall_tendstoInMeasure_integral_iff_resolventTransform_of_subset_closure
     {ι Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -112,7 +116,7 @@ theorem forall_tendstoInMeasure_integral_iff_resolventTransform_of_subset_closur
   exact tendsto_measure_integral_iff_resolventTransform_of_subset_closure
     (fun _ ↦ P) μs l μ hDim hD
 
-/-- Weak convergence in probability to `μ`, expressed by its neighborhoods, is equivalent
+/-- Weak convergence in probability to {lean}`μ`, expressed by its neighborhoods, is equivalent
 to convergence in probability of the resolvent transforms at each upper-half-plane point.
 The sample spaces may vary with the index. -/
 theorem tendsto_measure_notMem_nhds_iff_resolventTransform
@@ -129,8 +133,8 @@ theorem tendsto_measure_notMem_nhds_iff_resolventTransform
       P μs l μ
 
 /-- Random real probability measures converge weakly in probability to a deterministic
-probability measure `μ`, tested against every real bounded continuous function, if and only
-if their resolvent transforms converge in probability to that of `μ` at each point of the
+probability measure {lean}`μ`, tested against every real bounded continuous function, if and only
+if their resolvent transforms converge in probability to that of {lean}`μ` at each point of the
 upper half-plane. The sample spaces may vary. -/
 theorem tendsto_measure_integral_iff_resolventTransform
     {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
@@ -145,8 +149,8 @@ theorem tendsto_measure_integral_iff_resolventTransform
     (tendsto_measure_notMem_nhds_iff_resolventTransform P μs l μ)
 
 /-- On a fixed measure space, all bounded continuous test integrals converge in measure to
-those of a deterministic probability measure `μ` if and only if each upper-half-plane
-resolvent transform converges in measure to that of `μ`. -/
+those of a deterministic probability measure {lean}`μ` if and only if each upper-half-plane
+resolvent transform converges in measure to that of {lean}`μ`. -/
 theorem forall_tendstoInMeasure_integral_iff_resolventTransform
     {ι Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (μs : ι → Ω → ProbabilityMeasure ℝ) (l : Filter ι) (μ : ProbabilityMeasure ℝ) :

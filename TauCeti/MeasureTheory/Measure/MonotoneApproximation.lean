@@ -10,21 +10,25 @@ import Mathlib.MeasureTheory.Measure.MeasuredSets
 import Mathlib.MeasureTheory.Measure.Trim
 import TauCeti.MeasureTheory.Measure.ApproximateLabel
 import TauCeti.MeasureTheory.SetAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation through an increasing sequence of σ-algebras
 
-Let `m 0 ≤ m 1 ≤ ⋯` be sub-σ-algebras of a space with a finite measure `μ`. A set measurable for
-`⨆ n, m n` is approximated in measure by sets measurable for some `m n`. Consequently, when the
-`m n` generate the σ-algebra modulo `μ`-null sets, every measurable label `η` into a finite type
-agrees, outside a set of small measure, with a label whose fibers are measurable for some `m n`.
+Let $`m 0 \le m 1 \le \cdots` be sub-σ-algebras of a space with a finite measure $`\mu`. A set
+measurable for $`\bigsqcup_n m(n)` is approximated in measure by sets measurable for some $`m(n)`.
+Consequently, when the $`m(n)` generate the σ-algebra modulo $`\mu`-null sets, every measurable
+label $`\eta` into a finite type agrees, outside a set of small measure, with a label whose fibers
+are measurable for some $`m(n)`.
 
 ## Main results
 
-* `TauCeti.exists_measurableSet_measure_symmDiff_lt_of_monotone`: a set measurable for the
+* {forward}`TauCeti.exists_measurableSet_measure_symmDiff_lt_of_monotone`: a set measurable for the
   supremum of an increasing sequence of sub-σ-algebras is approximated in measure by sets
   measurable for its members.
-* `TauCeti.exists_measure_ne_le_of_monotone`: a measurable finite label is approximated in
+* {forward}`TauCeti.exists_measure_ne_le_of_monotone`: a measurable finite label is approximated in
   measure by labels whose fibers are measurable for a member of an increasing sequence of
   sub-σ-algebras generating modulo null sets.
 -/
@@ -40,7 +44,7 @@ variable {X κ : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
 /-- A set measurable for the supremum of an increasing sequence of sub-σ-algebras is approximated,
 for a finite measure, by sets measurable for a member of the sequence: the symmetric difference has
-measure less than any given `ε > 0`. -/
+measure less than any given $`\varepsilon > 0`. -/
 theorem exists_measurableSet_measure_symmDiff_lt_of_monotone [IsFiniteMeasure μ]
     {m : ℕ → MeasurableSpace X} (hm : Monotone m) (hle : ∀ n, m n ≤ mX) {s : Set X}
     (hs : MeasurableSet[⨆ n, m n] s) {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -58,10 +62,11 @@ theorem exists_measurableSet_measure_symmDiff_lt_of_monotone [IsFiniteMeasure μ
   refine ⟨n, t, hn, ?_⟩
   rwa [trim_measurableSet_eq hle' (htm.symmDiff hs)] at ht
 
-/-- **Approximation of finite labels.** Let `m 0 ≤ m 1 ≤ ⋯` be sub-σ-algebras that generate the
-σ-algebra of `X` modulo `μ`-null sets, for a finite measure `μ`. Every measurable label `η` into a
-finite type is approximated by labels whose fibers are measurable for some `m n`: for `ε > 0` there
-are `n` and `b` with `μ {η ≠ b} ≤ card κ * ε`. -/
+/-- *Approximation of finite labels.* Let $`m 0 \le m 1 \le \cdots` be sub-σ-algebras that generate
+the σ-algebra of {lean}`X` modulo {lean}`μ`-null sets, for a finite measure {lean}`μ`. Every
+measurable label {lean}`η` into a finite type is approximated by labels whose fibers are measurable
+for some $`m(n)`: for $`\varepsilon > 0` there are $`n` and $`b` with
+$`\mu\{\eta \ne b\} \le \operatorname{card}(\kappa) \cdot \varepsilon`. -/
 theorem exists_measure_ne_le_of_monotone [IsFiniteMeasure μ] {m : ℕ → MeasurableSpace X}
     (hm : Monotone m) (hle : ∀ n, m n ≤ mX)
     (hgen : ∀ s : Set X, MeasurableSet s → ∃ t : Set X, MeasurableSet[⨆ n, m n] t ∧ s =ᵐ[μ] t)

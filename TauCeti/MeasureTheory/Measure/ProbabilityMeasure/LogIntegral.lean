@@ -11,6 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic integrals under weak convergence
 
@@ -18,7 +20,7 @@ For probability measures carried by the positive real axis, control of the logar
 at zero and infinity lets one pass from weak convergence to convergence of the mean logarithm.
 The limit is also carried by the positive axis and has an integrable logarithm. A uniform second
 moment bound suffices for the tail at infinity. This is the truncation step in the singular-value
-approach to the circular law (T. Tao, *Topics in Random Matrix Theory*, §2.8.3).
+approach to the circular law (T. Tao, _Topics in Random Matrix Theory_, §2.8.3).
 -/
 
 public section

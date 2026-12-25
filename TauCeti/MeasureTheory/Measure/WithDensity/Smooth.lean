@@ -13,23 +13,26 @@ import TauCeti.Analysis.Bochner.Gaussian.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Normed
 import TauCeti.MeasureTheory.Integral.Lebesgue.Add
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth probability densities concentrated on prescribed sets
 
 In a finite-dimensional real inner product space a normalised Gaussian gives a strictly
 positive density even on a set of infinite volume. Mixing two unit-mass bumps from
-`MeasureTheory.exists_contDiff_bump` with a small Gaussian component gives an everywhere
+{name}`MeasureTheory.exists_contDiff_bump` with a small Gaussian component gives an everywhere
 positive smooth density that assigns almost all its mass to the union of two prescribed
 sets, each containing a ball inside the domain. The sets can overlap or coincide.
 
 ## Main results
 
-* `MeasureTheory.exists_contDiff_pos_density` normalises a smooth positive function on
+* {forward}`MeasureTheory.exists_contDiff_pos_density` normalises a smooth positive function on
   any set of positive volume.
-* `MeasureTheory.exists_contDiff_density` gives quantitative lower bounds on the masses
+* {forward}`MeasureTheory.exists_contDiff_density` gives quantitative lower bounds on the masses
   of both sets and their union inside the domain.
-* `MeasureTheory.exists_contDiff_density_subtype` gives the same bounds on relative balls
+* {forward}`MeasureTheory.exists_contDiff_density_subtype` gives the same bounds on relative balls
   in a measurable set with dense interior.
 -/
 
@@ -59,10 +62,10 @@ theorem exists_contDiff_pos_density {s : Set E} (hs : volume s ≠ 0) :
   rw [← ofReal_integral_eq_lintegral_ofReal (hint.div_const I) (ae_of_all _ fun x ↦ (hpos x).le),
     integral_div, div_self hI.ne', ENNReal.ofReal_one]
 
-/-- If `s ∩ A` and `s ∩ B` each contain a ball of positive radius, there is a smooth,
-everywhere positive density of mass one on `s` giving mass at least `(1 - ε) / 2` to each
-intersection and at least `1 - ε` to their union. Choosing `A = B` concentrates the mass
-on a single set. -/
+/-- If $`s \cap A` and $`s \cap B` each contain a ball of positive radius, there is a smooth,
+everywhere positive density of mass one on {lean}`s` giving mass at least $`(1 - \varepsilon) / 2`
+to each intersection and at least $`1 - \varepsilon` to their union. Choosing $`A = B` concentrates
+the mass on a single set. -/
 theorem exists_contDiff_density {s A B : Set E} {ε : ℝ}
     (hA : ∃ a : E, ∃ r > 0, ball a r ⊆ s ∩ A) (hB : ∃ b : E, ∃ r > 0, ball b r ⊆ s ∩ B)
     (hε : 0 < ε) :
@@ -111,9 +114,9 @@ theorem exists_contDiff_density {s A B : Set E} {ε : ℝ}
       hb₁ _ (hb.trans subset_union_right), hdouble]
     exact le_self_add
 
-/-- On a measurable set with dense interior, a smooth positive probability density can put
-mass at least `(1 - ε) / 2` in each of two relative balls and at least `1 - ε` in their union.
-The resulting measure has full support, even when the centres are on the boundary. -/
+/-- On a measurable set with dense interior, a smooth positive probability density can put mass at
+least $`(1 - \varepsilon) / 2` in each of two relative balls and at least $`1 - \varepsilon` in
+their union. The resulting measure has full support, even when the centres are on the boundary. -/
 theorem exists_contDiff_density_subtype {Y : Set E} (hYm : MeasurableSet Y)
     (hY : Y ⊆ closure (interior Y)) (y₁ y₂ : Y) {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
     ∃ g : E → ℝ, let ν := (volume.comap ((↑) : Y → E)).withDensity fun y ↦ ENNReal.ofReal (g y)

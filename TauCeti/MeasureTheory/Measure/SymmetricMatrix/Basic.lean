@@ -8,40 +8,49 @@ module
 public import TauCeti.LinearAlgebra.Matrix.UpperEntries
 public import TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The carrier of symmetric-matrix distributions
 
-The Wishart and related symmetric-matrix distributions live on Mathlib's
-self-adjoint subspace `selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)`. Over `ℝ`, `star` is
-transpose, so this is exactly the subspace of symmetric matrices, and
-`Matrix.isHermitian_iff_isSelfAdjoint` connects membership to the spectral API.
+The Wishart and related symmetric-matrix distributions live on Mathlib's self-adjoint subspace
+{forward_lean}`selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)`. Over $`\mathbb{R}`, {name}`star`
+is transpose, so this is exactly the subspace of symmetric matrices, and
+{name}`Matrix.isHermitian_iff_isSelfAdjoint` connects membership to the spectral API.
 
-`TauCeti.Analysis.Matrix.SelfAdjoint` equips
-`selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)` with the ambient Frobenius norm and real
-inner product while keeping the subtype topology and uniformity definitionally equal to the induced
-product ones, and `TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic` adds the Borel measurable
-structure, with `volume` from `measureSpaceOfInnerProductSpace`.
+{module}`TauCeti.Analysis.Matrix.SelfAdjoint` equips the real submodule
+{name}`selfAdjoint.submodule` of self-adjoint matrices in
+$`\operatorname{Matrix}(\operatorname{Fin}(p), \operatorname{Fin}(p), 𝕜)` with the ambient Frobenius
+norm and real inner product while keeping the subtype topology and uniformity definitionally equal
+to the induced product ones, and {module}`TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic`
+adds the Borel measurable structure, with {name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+from {name}`measureSpaceOfInnerProductSpace`.
 
-This file specializes the entry and trace-pairing API to `ℝ` and fixes the upper-triangular
-coordinate system used to normalize Lebesgue measure on the subspace:
-`TauCeti.symmetricCoordinates` reads off the entries on or above the diagonal, packaging
-`Matrix.upperEntries` and `Matrix.ofUpperEntries` from `TauCeti.LinearAlgebra.Matrix.UpperEntries`.
+This file specializes the entry and trace-pairing API to $`\mathbb{R}` and fixes the
+upper-triangular coordinate system used to normalize Lebesgue measure on the subspace:
+{forward}`TauCeti.symmetricCoordinates` reads off the entries on or above the diagonal, packaging
+{name}`Matrix.upperEntries` and {name}`Matrix.ofUpperEntries` from
+{module}`TauCeti.LinearAlgebra.Matrix.UpperEntries`.
 
 ## Main declarations
 
-* `TauCeti.symmetricCoordinates` — the continuous linear equivalence with `upperTriangle p → ℝ`.
-* `TauCeti.symmetricCoordinatesMeasurableEquiv` — its measurable-equivalence form.
-* `TauCeti.symmetricBasis` — the basis dual to the upper-triangular coordinates.
-* `TauCeti.symmetricFinOneEquiv` — the identification of `1 × 1` symmetric matrices with `ℝ`.
-* `TauCeti.symmetricTrace` — the trace as a continuous linear functional.
-* `TauCeti.finrank_symmetricMatrix` — the dimension is `p * (p + 1) / 2`.
-* `selfAdjoint.inner_eq_trace_mul`, `selfAdjoint.norm_sq_eq_trace_sq` — the Frobenius pairing is
-  the trace pairing and the squared norm is `tr(A ^ 2)`, with continuity lemmas
-  `selfAdjoint.continuous_trace_mul_coe` and `selfAdjoint.continuous_exp_trace_mul_coe`.
-* `TauCeti.symmetricEntry` — the symmetric matrix representing evaluation at an entry under the
-  trace pairing, with `TauCeti.trace_symmetricEntry_mul` and
-  `TauCeti.trace_symmetricEntry_mul_mul_symmetricEntry_mul`.
+* {forward}`TauCeti.symmetricCoordinates` — the continuous linear equivalence with
+  {forward_lean (ns := TauCeti)}`upperTriangle p → ℝ`.
+* {forward}`TauCeti.symmetricCoordinatesMeasurableEquiv` — its measurable-equivalence form.
+* {forward}`TauCeti.symmetricBasis` — the basis dual to the upper-triangular coordinates.
+* {forward}`TauCeti.symmetricFinOneEquiv` — the identification of $`1 \times 1` symmetric matrices
+  with $`\mathbb{R}`.
+* {forward}`TauCeti.symmetricTrace` — the trace as a continuous linear functional.
+* {forward}`TauCeti.finrank_symmetricMatrix` — the dimension is $`p \cdot (p + 1) / 2`.
+* {forward}`selfAdjoint.inner_eq_trace_mul`, {forward}`selfAdjoint.norm_sq_eq_trace_sq` — the
+  Frobenius pairing is the trace pairing and the squared norm is $`tr(A^2)`, with continuity lemmas
+  {forward}`selfAdjoint.continuous_trace_mul_coe` and
+  {forward}`selfAdjoint.continuous_exp_trace_mul_coe`.
+* {forward}`TauCeti.symmetricEntry` — the symmetric matrix representing evaluation at an entry under
+  the trace pairing, with {forward}`TauCeti.trace_symmetricEntry_mul` and
+  {forward}`TauCeti.trace_symmetricEntry_mul_mul_symmetricEntry_mul`.
 -/
 
 public section
@@ -111,7 +120,9 @@ variable (p : ℕ)
 /-- The continuous linear equivalence reading off the on-or-above-diagonal entries of a
 symmetric matrix. Its inverse reconstructs the matrix by reflecting them across the diagonal.
 
-This coordinate system fixes the normalization of `TauCeti.symmetricLebesgue`. -/
+This coordinate system fixes the normalization of
+{name (scope := "TauCeti.MeasureTheory.Measure.SymmetricMatrix.Lebesgue")}`TauCeti.symmetricLebesgue`.
+-/
 def symmetricCoordinates :
     (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) ≃L[ℝ] (upperTriangle p → ℝ) :=
   LinearEquiv.toContinuousLinearEquiv
@@ -141,7 +152,7 @@ theorem coe_symmetricCoordinates_symm_apply_of_ge (x : upperTriangle p → ℝ) 
     ((symmetricCoordinates p).symm x : Matrix (Fin p) (Fin p) ℝ) i j = x ⟨(j, i), h⟩ :=
   Matrix.ofUpperEntries_apply_of_ge x h
 
-/-- The measurable equivalence induced by `TauCeti.symmetricCoordinates`. -/
+/-- The measurable equivalence induced by {name}`TauCeti.symmetricCoordinates`. -/
 def symmetricCoordinatesMeasurableEquiv :
     (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) ≃ᵐ (upperTriangle p → ℝ) :=
   (symmetricCoordinates p).toHomeomorph.toMeasurableEquiv
@@ -158,7 +169,7 @@ theorem symmetricCoordinatesMeasurableEquiv_symm_coe :
       (symmetricCoordinates p).symm :=
   (rfl)
 
-/-- The symmetric subspace has dimension `p * (p + 1) / 2`. -/
+/-- The symmetric subspace has dimension $`p \cdot (p + 1) / 2`. -/
 theorem finrank_symmetricMatrix :
     Module.finrank ℝ (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) =
       p * (p + 1) / 2 := by
@@ -176,7 +187,7 @@ theorem symmetricBasis_apply (ij : upperTriangle p) :
     symmetricBasis p ij = (symmetricCoordinates p).symm (Pi.single ij 1) := by
   simp [symmetricBasis]
 
-/-- The coordinates of a symmetric matrix in `TauCeti.symmetricBasis` are its
+/-- The coordinates of a symmetric matrix in {name}`TauCeti.symmetricBasis` are its
 on-or-above-diagonal entries. -/
 @[simp]
 theorem symmetricBasis_repr (x : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))
@@ -235,10 +246,10 @@ instance uniqueUpperTriangleOne : Unique (upperTriangle 1) where
   default := ⟨(0, 0), le_rfl⟩
   uniq _ := Subtype.ext (Subsingleton.elim _ _)
 
-/-- **A `1 × 1` symmetric matrix is its single entry.** This is the upper-triangular coordinate
-system `TauCeti.symmetricCoordinates` in dimension one, with the single coordinate read as a real
-number rather than as a function on a one-element index type. It is the identification under which
-a one-dimensional symmetric-matrix law becomes a law on `ℝ`. -/
+/-- *A $`1 \times 1` symmetric matrix is its single entry.* This is the upper-triangular coordinate
+system {name}`TauCeti.symmetricCoordinates` in dimension one, with the single coordinate read as a
+real number rather than as a function on a one-element index type. It is the identification under
+which a one-dimensional symmetric-matrix law becomes a law on $`\mathbb{R}`. -/
 def symmetricFinOneEquiv : selfAdjoint.submodule ℝ (Matrix (Fin 1) (Fin 1) ℝ) ≃L[ℝ] ℝ :=
   (symmetricCoordinates 1).trans (ContinuousLinearEquiv.funUnique (upperTriangle 1) ℝ ℝ)
 
@@ -261,7 +272,7 @@ theorem coe_symmetricFinOneEquiv_symm_apply (x : ℝ) (i j : Fin 1) :
 
 /-! ### The trace functional -/
 
-/-- The trace, as a continuous linear functional on the symmetric `p × p` matrices. -/
+/-- The trace, as a continuous linear functional on the symmetric $`p \times p` matrices. -/
 def symmetricTrace (p : ℕ) : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     ((Matrix.traceLinearMap (Fin p) ℝ ℝ).comp (selfAdjoint.submodule ℝ _).subtype)
@@ -278,13 +289,14 @@ end TauCeti
 namespace selfAdjoint
 
 /-- On the symmetric subspace, the Frobenius inner product is the trace pairing. This makes
-`MeasureTheory.charFun` on the subspace use the same pairing as the Wishart trace statistics. -/
+{name (scope := "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic")}`MeasureTheory.charFun`
+on the subspace use the same pairing as the Wishart trace statistics. -/
 theorem inner_eq_trace_mul {p : ℕ}
     (A Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     ⟪A, Θ⟫ = ((Θ : Matrix (Fin p) (Fin p) ℝ) * (A : Matrix (Fin p) (Fin p) ℝ)).trace :=
   inner_eq_rclike_re_trace_mul A Θ
 
-/-- The squared Frobenius norm of an element of the real symmetric subspace is `tr(A ^ 2)`. -/
+/-- The squared Frobenius norm of an element of the real symmetric subspace is $`tr(A^2)`. -/
 theorem norm_sq_eq_trace_sq {p : ℕ}
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     ‖A‖ ^ 2 = ((A : Matrix (Fin p) (Fin p) ℝ) ^ 2).trace :=
@@ -331,8 +343,9 @@ section symmetricEntry
 
 variable {p : ℕ}
 
-/-- The symmetric matrix `(Eᵢⱼ + Eⱼᵢ) / 2`, which represents evaluation at the `(i, j)` entry
-under the trace pairing: `trace (symmetricEntry i j * A) = A i j` for every symmetric `A`. -/
+/-- The symmetric matrix $`(E_{ij} + E_{ji}) / 2`, which represents evaluation at the $`(i, j)`
+entry under the trace pairing: {tactic}`trace (symmetricEntry i j * A) = A i j` for every symmetric
+$`A`. -/
 def symmetricEntry (i j : Fin p) : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) :=
   ⟨(1 / 2 : ℝ) • (Matrix.single i j 1 + Matrix.single j i 1),
     Matrix.isHermitian_iff_isSelfAdjoint.1 <| by
@@ -347,8 +360,8 @@ theorem coe_symmetricEntry (i j : Fin p) :
       (1 / 2 : ℝ) • (Matrix.single i j 1 + Matrix.single j i 1) :=
   (rfl)
 
-/-- Pairing a Hermitian matrix with `TauCeti.symmetricEntry i j` under the trace reads off its
-`(i, j)` entry. -/
+/-- Pairing a Hermitian matrix with {lean}`TauCeti.symmetricEntry i j` under the trace reads off its
+$`(i, j)` entry. -/
 theorem trace_symmetricEntry_mul (i j : Fin p) {A : Matrix (Fin p) (Fin p) ℝ}
     (hA : A.IsHermitian) :
     (((symmetricEntry i j : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -360,8 +373,8 @@ theorem trace_symmetricEntry_mul (i j : Fin p) {A : Matrix (Fin p) (Fin p) ℝ}
   rw [hsym]
   ring
 
-/-- The trace pairing of `TauCeti.symmetricEntry i j` with an element of the symmetric subspace is
-its `(i, j)` entry. -/
+/-- The trace pairing of {lean}`TauCeti.symmetricEntry i j` with an element of the symmetric
+subspace is its $`(i, j)` entry. -/
 @[simp]
 theorem trace_symmetricEntry_mul_coe (i j : Fin p)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -370,8 +383,8 @@ theorem trace_symmetricEntry_mul_coe (i j : Fin p)
       (A : Matrix (Fin p) (Fin p) ℝ) i j :=
   trace_symmetricEntry_mul i j (selfAdjoint.isHermitian_coe A)
 
-/-- The bilinear map `(M, N) ↦ trace (M * S * N * S)` at two entry representers, for a Hermitian
-`S`. -/
+/-- The bilinear map {lean}`fun M N : Matrix (Fin p) (Fin p) ℝ => (M * S * N * S).trace` at two
+entry representers, for a Hermitian {lean}`S`. -/
 theorem trace_symmetricEntry_mul_mul_symmetricEntry_mul (i j k l : Fin p)
     {S : Matrix (Fin p) (Fin p) ℝ} (hS : S.IsHermitian) :
     (((symmetricEntry i j : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :

@@ -9,21 +9,24 @@ public import Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.MeasureTheory.Measure.Trim
 import TauCeti.MeasureTheory.MeasurableSpace.EventuallyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions along an exhaustion
 
 A measure that is not almost everywhere constant stays so on some set of a countable directed
-family exhausting the space (`TauCeti.exists_forall_not_ae_eq_restrict_of_directed`). For
+family exhausting the space ({forward}`TauCeti.exists_forall_not_ae_eq_restrict_of_directed`). For
 instance, a probability measure on a metric space that is not a point mass is not almost surely
 constant on some closed ball about any given point. Truncation arguments use this to fix a bounded
 region on which a variable keeps positive variance.
 
 Similarly, the spanning sets of a σ-finite trimmed measure localize a set that is not measurable
 modulo null sets for a sub-σ-algebra to a measurable set of finite measure
-(`TauCeti.exists_subset_measure_ne_top_not_eventuallyMeasurableSet_inter`), and extend a bound
-`μ (A ∩ B) ≤ c μ(A)` from the `m`-measurable sets `A` of finite measure to all `m`-measurable sets
-(`TauCeti.measure_inter_le_mul_of_forall_measure_lt_top`).
+({forward}`TauCeti.exists_subset_measure_ne_top_not_eventuallyMeasurableSet_inter`), and extend a
+bound $`\mu (A \cap B) \le c \mu(A)` from the $`m`-measurable sets $`A` of finite measure to all
+$`m`-measurable sets ({forward}`TauCeti.measure_inter_le_mul_of_forall_measure_lt_top`).
 -/
 
 public section
@@ -33,10 +36,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **A measure that is not almost everywhere constant stays so on a large set.** If `μ` is not
-almost everywhere equal to a constant and `s` is a nonempty countable directed family of sets
-covering the space, then the restriction of `μ` to some `s i` is not almost everywhere equal to a
-constant. -/
+/-- *A measure that is not almost everywhere constant stays so on a large set.* If {lean}`μ` is not
+almost everywhere equal to a constant and {lean}`s` is a nonempty countable directed family of sets
+covering the space, then the restriction of {lean}`μ` to some $`s(i)` is not almost everywhere equal
+to a constant. -/
 theorem exists_forall_not_ae_eq_restrict_of_directed {X ι : Type*} [MeasurableSpace X]
     [Countable ι] [Nonempty ι] {μ : Measure X} {s : ι → Set X} (hs : Directed (· ⊆ ·) s)
     (hcover : ⋃ i, s i = univ) (hμ : ∀ c, ¬∀ᵐ x ∂μ, x = c) :
@@ -60,10 +63,10 @@ theorem exists_forall_not_ae_eq_restrict_of_directed {X ι : Type*} [MeasurableS
   obtain ⟨k, hik, hjk⟩ := hs i j
   exact ae_restrict_of_ae_restrict_of_subset hik (hcj k hjk ▸ hc k)
 
-/-- **Localizing a set that is not measurable modulo null sets.** Let `m ≤ mΩ` with `μ.trim m`
-σ-finite, and let `G ⊆ F` with `F` measurable for `m`. If `G` agrees `μ`-almost everywhere with
-no `m`-measurable set, then neither does `G ∩ S` for some `m`-measurable `S ⊆ F` of finite
-measure. -/
+/-- *Localizing a set that is not measurable modulo null sets.* Let {lean}`m ≤ mΩ` with the trimmed
+measure {lean}`μ.trim hm` on {lean}`m` σ-finite, and let $`G \subseteq F` with {lean}`F` measurable
+for {lean}`m`. If {lean}`G` agrees {lean}`μ`-almost everywhere with no {lean}`m`-measurable set,
+then neither does $`G \cap S` for some {lean}`m`-measurable $`S \subseteq F` of finite measure. -/
 theorem exists_subset_measure_ne_top_not_eventuallyMeasurableSet_inter {Ω : Type*}
     {m mΩ : MeasurableSpace Ω} {μ : Measure Ω} (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)]
     {F G : Set Ω} (hF : MeasurableSet[m] F) (hGF : G ⊆ F)
@@ -78,9 +81,10 @@ theorem exists_subset_measure_ne_top_not_eventuallyMeasurableSet_inter {Ω : Typ
     rw [← inter_iUnion, ← inter_iUnion, iUnion_spanningSets, inter_univ, inter_eq_left.2 hGF]
   exact hG (hGT ▸ EventuallyMeasurableSet.iUnion hT)
 
-/-- **Extending a relative bound from sets of finite measure.** Let `m ≤ mΩ` with `μ.trim m`
-σ-finite. If `μ (A ∩ B) ≤ c μ(A)` for every `m`-measurable set `A` of finite measure, then the same
-bound holds for every `m`-measurable set `A`. -/
+/-- *Extending a relative bound from sets of finite measure.* Let {lean}`m ≤ mΩ` with the trimmed
+measure {lean}`μ.trim hm` on {lean}`m` σ-finite. If $`\mu (A \cap B) \le c \mu(A)` for every
+{lean}`m`-measurable set {lean}`A` of finite measure, then the same bound holds for every
+{lean}`m`-measurable set {lean}`A`. -/
 theorem measure_inter_le_mul_of_forall_measure_lt_top {Ω : Type*} {m mΩ : MeasurableSpace Ω}
     {μ : Measure Ω} (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)] {B : Set Ω} {c : ℝ≥0∞}
     (h : ∀ A, MeasurableSet[m] A → μ A < ∞ → μ (A ∩ B) ≤ c * μ A) {A : Set Ω}

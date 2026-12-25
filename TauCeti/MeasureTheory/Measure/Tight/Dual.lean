@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Normed.Module.Dual.Norming
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Measure.Tight
 
+set_option doc.verso true
+
 /-!
 # Scalar tests for convergence in measure under tightness
 
-If the laws of the differences `f i - g` are uniformly tight in a real or complex normed
-space, convergence in measure to `g` can be tested separately by every continuous linear
+If the laws of the differences $`f_i - g` are uniformly tight in a real or complex normed
+space, convergence in measure to $`g` can be tested separately by every continuous linear
 functional. The exceptional sets and rates of convergence may depend on the functional.
 No completeness or separability assumption on the target, and no finiteness assumption on
 the underlying measure, is needed.
@@ -25,7 +27,7 @@ symmetric series.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   §6.4, proof of Theorem 6.4.5.
 -/
 

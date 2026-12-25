@@ -9,12 +9,14 @@ public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
+set_option doc.verso true
+
 /-!
 # Exact Gromov–Wasserstein distance between uniform two-point spaces
 
-For nonnegative off-diagonal distances `a` and `b`, the uniform two-point kernels have
-Gromov–Wasserstein distance `2 ^ (-1 / p) * |a - b|`. The matching coupling is optimal.
-The exponent `p = ∞` is included: its factor is one. Positive `a` and `b` are the ordinary
+For nonnegative off-diagonal distances $`a` and $`b`, the uniform two-point kernels have
+Gromov–Wasserstein distance $`2^{-1 / p} \cdot |a - b|`. The matching coupling is optimal.
+The exponent $`p = \infty` is included: its factor is one. Positive $`a` and $`b` are the ordinary
 two-point metric spaces; allowing zero also covers the one-point degenerations.
 
 The upper bound evaluates the matching coupling. The lower bound uses the triangle inequality
@@ -23,10 +25,10 @@ Thus these calculations certify objectives and optimal couplings for the generic
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), for distortion and the size lower bound.
 
-All distances use the convention without a factor of `1 / 2`.
+All distances use the convention without a factor of $`1 / 2`.
 -/
 
 public section
@@ -38,8 +40,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The scalar kernel of two labelled points with off-diagonal entry `a`.
-For `a ≥ 0` it is a pseudometric distance kernel; for `a > 0` it is a metric distance kernel. -/
+/-- The scalar kernel of two labelled points with off-diagonal entry {lean}`a`.
+For $`a \ge 0` it is a pseudometric distance kernel; for $`a > 0` it is a metric distance kernel. -/
 def twoPointKernel (a : ℝ) (q : Fin 2 × Fin 2) : ℝ :=
   if q.1 = q.2 then 0 else a
 
@@ -48,8 +50,8 @@ def twoPointKernel (a : ℝ) (q : Fin 2 × Fin 2) : ℝ :=
 theorem twoPointKernel_apply (a : ℝ) (i j : Fin 2) :
     twoPointKernel a (i, j) = if i = j then 0 else a := by rfl
 
-/-- The discrepancy of two matching uniform two-point kernels has an explicit `Lᵖ` norm.
-The formula includes `p = ∞`, since `∞.toReal = 0`. -/
+/-- The discrepancy of two matching uniform two-point kernels has an explicit $`L^p` norm.
+The formula includes $`p = \infty`, since {lean}`∞.toReal = 0`. -/
 theorem eLpNorm_twoPointKernel_edist (a b : ℝ) {p : ℝ≥0∞} (hp : p ≠ 0) :
     eLpNorm (fun q ↦ edist (twoPointKernel a q) (twoPointKernel b q)) p
       ((Measure.uniformOfFinset (.univ : Finset (Fin 2))).prod
@@ -140,9 +142,9 @@ theorem twoPointKernel_dist {X : Type*} [PseudoMetricSpace X] (x : Fin 2 → X) 
   funext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;> simp [twoPointKernel, dist_comm]
 
-/-- Exact GW distance between two labelled pairs in arbitrary pseudometric spaces, with uniform
-laws on their labels. When `dist (x 0) (x 1) > 0` and `dist (y 0) (y 1) > 0`, the distance kernels
-on the labels give genuine two-point metric spaces. -/
+/-- Exact GW distance between two labelled pairs in arbitrary pseudometric spaces, with uniform laws
+on their labels. When {lean}`dist (x 0) (x 1) > 0` and {lean}`dist (y 0) (y 1) > 0`, the distance
+kernels on the labels give genuine two-point metric spaces. -/
 theorem gromovWassersteinEDist_dist_fin_two {X Y : Type*}
     [PseudoMetricSpace X] [PseudoMetricSpace Y] (x : Fin 2 → X) (y : Fin 2 → Y)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :

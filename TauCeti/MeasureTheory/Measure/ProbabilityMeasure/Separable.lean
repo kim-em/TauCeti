@@ -11,15 +11,18 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Separable
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakConvergence
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.WeakDensity
 
+set_option doc.verso true
+
 /-!
 # Second countability of the weak probability-measure space
 
-On a second-countable Borel pseudometrizable space with standard Borel measurable structure,
-the space of probability measures is separable for weak convergence.
-`TauCeti.WassersteinSpace.separableSpace` supplies a separable finite-first-moment space;
-`TauCeti.WassersteinSpace.denseRange_toProbabilityMeasure` supplies its weakly dense inclusion.
-Mathlib's Lévy–Prokhorov metrization then gives second countability. The Giry measurable structure
-therefore agrees with the weak Borel structure, without any moment restriction on the laws.
+On a second-countable Borel pseudometrizable space with standard Borel measurable structure, the
+space of probability measures is separable for weak convergence.
+{name}`TauCeti.WassersteinSpace.separableSpace` supplies a separable finite-first-moment space;
+{name}`TauCeti.WassersteinSpace.denseRange_toProbabilityMeasure` supplies its weakly dense
+inclusion. Mathlib's Lévy–Prokhorov metrization then gives second countability. The Giry measurable
+structure therefore agrees with the weak Borel structure, without any moment restriction on the
+laws.
 
 These instances allow weak lower semicontinuity to imply Giry measurability for functionals
 on all probability laws, including infinite-valued transport distances.

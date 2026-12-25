@@ -15,6 +15,9 @@ import TauCeti.MeasureTheory.Measure.LevyProkhorovMetric
 import TauCeti.MeasureTheory.Measure.Tight.Basic
 import TauCeti.MeasureTheory.Measure.Tight.ContinuousWeight
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prokhorov compactness lemmas for sequences of measures
@@ -25,32 +28,33 @@ condition or normalization step. The extraction lemmas take a family of measures
 frequently lies in a tight, mass-bounded set: the other terms may have infinite mass. For
 measures with uniformly bounded masses on compact sets, weighting by a positive continuous
 function that decays fast enough along a compact exhaustion makes them tight with bounded mass
-(`TauCeti.exists_isTightMeasureSet_withDensity_of_iSup_measure_ne_top`), which gives vague
+({name}`TauCeti.exists_isTightMeasureSet_withDensity_of_iSup_measure_ne_top`), which gives vague
 compactness. For probability measures on a Polish space, a weakly convergent
 sequence is tight.
 
 ## Main declarations
 
-* `TauCeti.isCompact_closure_of_isTightMeasureSet_of_mass_le`: Prokhorov's theorem for finite
-  measures, a tight set with uniformly bounded mass has compact closure.
-* `TauCeti.exists_tendsto_finiteMeasure_of_eventually_measure_compl_eq_zero`: finite measures
-  eventually carried by a compact set, with bounded mass, converge along an ultrafilter to a finite
-  measure carried by that set.
-* `TauCeti.exists_ultrafilter_tendsto_integral_of_isTightMeasureSet`: a family of Borel measures
-  on a Hausdorff space that frequently lies in a tight, uniformly mass-bounded set has a finite
-  weak cluster limit along an ultrafilter below the filter, along which the family lies in the
-  set.
-* `TauCeti.exists_subseq_tendsto_integral_of_isTightMeasureSet`: the corresponding subsequence
-  form on a metrizable space; the subsequence lies in the set and has a finite weak limit.
-* `TauCeti.exists_subseq_tendsto_integral_of_withDensity`: a sequence of Borel measures on a
-  metrizable space whose weightings by a strictly positive continuous function frequently lie in
-  a tight, uniformly mass-bounded set has a subsequence converging against compactly supported
+* {forward}`TauCeti.isCompact_closure_of_isTightMeasureSet_of_mass_le`: Prokhorov's theorem for
+  finite measures, a tight set with uniformly bounded mass has compact closure.
+* {forward}`TauCeti.exists_tendsto_finiteMeasure_of_eventually_measure_compl_eq_zero`: finite
+  measures eventually carried by a compact set, with bounded mass, converge along an ultrafilter to
+  a finite measure carried by that set.
+* {forward}`TauCeti.exists_ultrafilter_tendsto_integral_of_isTightMeasureSet`: a family of Borel
+  measures on a Hausdorff space that frequently lies in a tight, uniformly mass-bounded set has a
+  finite weak cluster limit along an ultrafilter below the filter, along which the family lies in
+  the set.
+* {forward}`TauCeti.exists_subseq_tendsto_integral_of_isTightMeasureSet`: the corresponding
+  subsequence form on a metrizable space; the subsequence lies in the set and has a finite weak
+  limit.
+* {forward}`TauCeti.exists_subseq_tendsto_integral_of_withDensity`: a sequence of Borel measures on
+  a metrizable space whose weightings by a strictly positive continuous function frequently lie in a
+  tight, uniformly mass-bounded set has a subsequence converging against compactly supported
   continuous functions to a locally finite measure.
-* `TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`: vague compactness, a sequence
-  of Borel measures on a locally compact, σ-compact, metrizable space that frequently lies in a
-  set of measures with uniformly bounded masses on every compact set has a subsequence in the set
-  converging vaguely to a locally finite measure.
-* `TauCeti.isTightMeasureSet_range_of_tendsto`: a weakly convergent sequence of probability
+* {forward}`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`: vague compactness, a
+  sequence of Borel measures on a locally compact, σ-compact, metrizable space that frequently lies
+  in a set of measures with uniformly bounded masses on every compact set has a subsequence in the
+  set converging vaguely to a locally finite measure.
+* {forward}`TauCeti.isTightMeasureSet_range_of_tendsto`: a weakly convergent sequence of probability
   measures on a Polish space is tight.
 -/
 
@@ -64,10 +68,10 @@ namespace TauCeti
 variable {α : Type*} [MeasurableSpace α] [TopologicalSpace α]
   [T2Space α] [BorelSpace α]
 
-/-- **Prokhorov's theorem for finite measures.** A tight set of finite measures with uniformly
+/-- *Prokhorov's theorem for finite measures.* A tight set of finite measures with uniformly
 bounded total mass has compact closure in the topology of weak convergence.
 
-This is the finite-measure counterpart of Mathlib's `isCompact_closure_of_isTightMeasureSet`
+This is the finite-measure counterpart of Mathlib's {name}`isCompact_closure_of_isTightMeasureSet`
 for probability measures. -/
 theorem isCompact_closure_of_isTightMeasureSet_of_mass_le {S : Set (FiniteMeasure α)} {C : ℝ≥0}
     (hTight : IsTightMeasureSet {(μ : Measure α) | μ ∈ S}) (hmass : ∀ μ ∈ S, μ.mass ≤ C) :
@@ -90,9 +94,9 @@ theorem isCompact_closure_of_isTightMeasureSet_of_mass_le {S : Set (FiniteMeasur
   simpa using (measure_mono (compl_subset_compl.mpr
     (Set.subset_accumulate (s := K) (x := j)))).trans (hK_tail j μ hμ)
 
-/-- **Prokhorov's theorem along an ultrafilter, for measures carried by a compact set.** Finite
-measures eventually carried by a compact set `K`, with mass eventually at most `C`, converge along
-an ultrafilter to a finite measure carried by `K`. -/
+/-- *Prokhorov's theorem along an ultrafilter, for measures carried by a compact set.* Finite
+measures eventually carried by a compact set {lean}`K`, with mass eventually at most {lean}`C`,
+converge along an ultrafilter to a finite measure carried by {lean}`K`. -/
 theorem exists_tendsto_finiteMeasure_of_eventually_measure_compl_eq_zero {ι : Type*}
     {U : Ultrafilter ι} {μs : ι → FiniteMeasure α} {K : Set α} (hK : IsCompact K) {C : ℝ}
     (h : ∀ᶠ i in U, (μs i : Measure α) Kᶜ = 0 ∧ (μs i : Measure α).real univ ≤ C) :
@@ -103,13 +107,15 @@ theorem exists_tendsto_finiteMeasure_of_eventually_measure_compl_eq_zero {ι : T
         (FiniteMeasure.null_iff_toMeasure_null _ _).2 hi.1⟩
   exact ⟨μ, (FiniteMeasure.null_iff_toMeasure_null _ _).1 hμK, hμ⟩
 
-/-- **Prokhorov's theorem along an ultrafilter.** A family of Borel measures on a Hausdorff space
-that frequently lies, along a filter `l`, in a tight set `S` with uniformly bounded mass has a weak
-cluster limit along an ultrafilter `U ≤ l`, along which the family eventually lies in `S`.
+/-- *Prokhorov's theorem along an ultrafilter.* A family of Borel measures on a Hausdorff space that
+frequently lies, along a filter {lean}`l`, in a tight set {lean}`S` with uniformly bounded mass has
+a weak cluster limit along an ultrafilter $`U \le l`, along which the family eventually lies in
+{lean}`S`.
 
 The limit is a finite measure with the same mass bound, and the integrals of every bounded
-continuous function converge along `U`; no first-countability assumption on `FiniteMeasure α` is
-needed. The members of the family outside `S` are unconstrained and may have infinite mass. -/
+continuous function converge along $`U`; no first-countability assumption on {lean}`FiniteMeasure α`
+is needed. The members of the family outside {lean}`S` are unconstrained and may have infinite mass.
+-/
 lemma exists_ultrafilter_tendsto_integral_of_isTightMeasureSet {ι : Type*} (σ : ι → Measure α)
     (l : Filter ι) {S : Set (Measure α)} (C : ℝ≥0) (hmass : ∀ μ ∈ S, μ univ ≤ C)
     (hTight : IsTightMeasureSet S) (hσ : ∃ᶠ i in l, σ i ∈ S) :
@@ -142,10 +148,10 @@ lemma exists_ultrafilter_tendsto_integral_of_isTightMeasureSet {ι : Type*} (σ 
     simpa only [σf, Function.comp_def, FiniteMeasure.toMeasure_mk] using
       FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp hUtend g
 
-/-- **Prokhorov's theorem for sequences.** A sequence of Borel measures on a metrizable space
-that frequently lies in a tight set `S` with uniformly bounded mass has a subsequence in `S` that
-converges weakly. The limit is a finite measure with the common mass bound. The terms outside `S`
-are unconstrained and may have infinite mass. -/
+/-- *Prokhorov's theorem for sequences.* A sequence of Borel measures on a metrizable space that
+frequently lies in a tight set {lean}`S` with uniformly bounded mass has a subsequence in {lean}`S`
+that converges weakly. The limit is a finite measure with the common mass bound. The terms outside
+{lean}`S` are unconstrained and may have infinite mass. -/
 lemma exists_subseq_tendsto_integral_of_isTightMeasureSet [PseudoMetrizableSpace α]
     (σ : ℕ → Measure α) {S : Set (Measure α)} (C : ℝ≥0) (hmass : ∀ μ ∈ S, μ univ ≤ C)
     (hTight : IsTightMeasureSet S) (hσ : ∃ᶠ n in atTop, σ n ∈ S) :
@@ -201,9 +207,10 @@ lemma exists_subseq_tendsto_integral_of_isTightMeasureSet [PseudoMetrizableSpace
 
 open scoped CompactlySupported in
 /-- If weighting by a strictly positive continuous function frequently puts a sequence of Borel
-measures on a metrizable space into a tight set `S` with uniformly bounded mass, then the sequence
-has a subsequence whose weightings lie in `S`, with a locally finite limit against every
-compactly supported continuous test function. The unweighted measures may have infinite mass. -/
+measures on a metrizable space into a tight set {lean}`S` with uniformly bounded mass, then the
+sequence has a subsequence whose weightings lie in {lean}`S`, with a locally finite limit against
+every compactly supported continuous test function. The unweighted measures may have infinite mass.
+-/
 theorem exists_subseq_tendsto_integral_of_withDensity [PseudoMetrizableSpace α]
     (σ : ℕ → Measure α) (w : α → ℝ≥0) (hw : Continuous w) (hpos : ∀ x, 0 < w x)
     {S : Set (Measure α)} (C : ℝ≥0) (hmass : ∀ μ ∈ S, μ univ ≤ C) (hTight : IsTightMeasureSet S)
@@ -234,9 +241,9 @@ theorem exists_subseq_tendsto_integral_of_withDensity [PseudoMetrizableSpace α]
     using hlim g.toBoundedContinuousFunction
 
 open scoped CompactlySupported in
-/-- **Vague compactness.** A sequence of Borel measures on a locally compact, σ-compact,
-metrizable space that frequently lies in a set `S` of measures with uniformly bounded masses on
-each compact set has a subsequence in `S` converging vaguely, that is against every continuous
+/-- *Vague compactness.* A sequence of Borel measures on a locally compact, σ-compact, metrizable
+space that frequently lies in a set {lean}`S` of measures with uniformly bounded masses on each
+compact set has a subsequence in {lean}`S` converging vaguely, that is against every continuous
 compactly supported function, to a locally finite measure. The measures may have infinite total
 mass. -/
 theorem exists_subseq_tendsto_integral_of_iSup_measure_ne_top [LocallyCompactSpace α]
@@ -265,7 +272,7 @@ section ProbabilityMeasure
 variable [PolishSpace α] {μs : ℕ → ProbabilityMeasure α} {μ : ProbabilityMeasure α}
 
 omit [T2Space α] in
-/-- **A weakly convergent sequence of probability measures on a Polish space is tight.** -/
+/-- *A weakly convergent sequence of probability measures on a Polish space is tight.* -/
 theorem isTightMeasureSet_range_of_tendsto (hμ : Tendsto μs atTop (𝓝 μ)) :
     IsTightMeasureSet (Set.range fun n ↦ (μs n).toMeasure) := by
   -- Prokhorov's converse asks for a complete metric; a Polish topology supplies one.

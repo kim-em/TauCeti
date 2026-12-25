@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Attainment
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.WeakIsomorphism
 
+set_option doc.verso true
+
 /-!
 # Zero Gromov–Wasserstein distance and presentation invariance
 
@@ -30,7 +32,7 @@ presentations is asserted.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Definition 28 and the weak-isomorphism characterization
   underlying the metric on its classes. Here the target may be extended metric, and the distance
   has no factor of one half.

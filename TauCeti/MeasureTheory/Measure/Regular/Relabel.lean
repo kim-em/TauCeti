@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Regular
 import TauCeti.Topology.UniformSpace.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating finite measurable labels by relabeling
@@ -15,7 +18,7 @@ On a compact uniform space with a weakly regular finite measure, every finite me
 label agrees with a relabeling of any sufficiently fine partition outside a set of
 arbitrarily small measure. Closed cores in its fibers can be separated by a single entourage.
 
-The approximation is `Measurable.exists_mem_uniformity_relabel_measure_ne_le`.
+The approximation is {forward}`Measurable.exists_mem_uniformity_relabel_measure_ne_le`.
 -/
 
 public section

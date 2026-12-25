@@ -7,18 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.MeasureTheory.Measure.CompleteLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of scalar multiples of measures
 
-If `a μ ≤ b μ` for a nonzero measure `μ` and a positive scalar `a`, then `b` is positive.
+If $`a \mu \le b \mu` for a nonzero measure $`\mu` and a positive scalar $`a`, then $`b` is
+positive.
 
 ## Main results
 
-* `MeasureTheory.Measure.smul_restrict_le_of_subset`: a scalar multiple of a restricted measure
-  stays below the same upper bound when the restriction set shrinks.
-* `MeasureTheory.Measure.pos_of_smul_le_smul`: if `a μ ≤ b μ` for a nonzero measure `μ`, with
-  `a > 0`, then `b > 0`.
+* {forward}`MeasureTheory.Measure.smul_restrict_le_of_subset`: a scalar multiple of a restricted
+  measure stays below the same upper bound when the restriction set shrinks.
+* {forward}`MeasureTheory.Measure.pos_of_smul_le_smul`: if $`a \mu \le b \mu` for a nonzero measure
+  $`\mu`, with $`a > 0`, then $`b > 0`.
 -/
 
 public section
@@ -36,7 +40,7 @@ theorem smul_restrict_le_of_subset {α : Type*} [MeasurableSpace α] {μ ν : Me
     a • μ.restrict s ≤ ν :=
   (smul_le_smul_left a (μ.restrict_mono_set hst)).trans h
 
-/-- If `a μ ≤ b μ` for a nonzero measure `μ`, with `a > 0`, then `b > 0`. -/
+/-- If $`a \mu \le b \mu` for a nonzero measure {lean}`μ`, with $`a > 0`, then $`b > 0`. -/
 theorem pos_of_smul_le_smul {α : Type*} [MeasurableSpace α] {μ : Measure α} {a b : ℝ≥0∞}
     (ha : 0 < a) (h : a • μ ≤ b • μ) (hμ : μ ≠ 0) : 0 < b := by
   refine pos_iff_ne_zero.2 fun h0 => hμ ?_

@@ -10,108 +10,120 @@ public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.DistortionCoefficient
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InternalEnergy.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.RenyiEntropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The curvature-dimension conditions `CD(K, ∞)` and `CD(K, N)`
+# The curvature-dimension conditions $`\operatorname{CD}(K, \infty)` and $`\operatorname{CD}(K, N)`
 
-Let `M` be a metric-measure space (`TauCeti.MetricMeasureSpace`): a complete separable metric
-space `X` with its Borel structure and a reference measure `m` finite on bounded sets. Following
-Sturm and Lott–Villani, `M` satisfies the *curvature-dimension condition* `CD(K, ∞)`, for `K : ℝ`,
-when `m` has full support and the Boltzmann entropy `μ ↦ Ent_m(μ)` relative to `m` is weakly
-`K`-convex on the quadratic Wasserstein space `P₂(X)`: any two laws `μ₀`, `μ₁` of finite second
-moment with `Ent_m(μᵢ) < ∞` are joined by a `W₂`-geodesic `(μ_t)` along which
+Let $`M` be a metric-measure space ({name}`TauCeti.MetricMeasureSpace`): a complete separable metric
+space $`X` with its Borel structure and a reference measure $`m` finite on bounded sets. Following
+Sturm and Lott–Villani, $`M` satisfies the _curvature-dimension condition_
+$`\operatorname{CD}(K, \infty)`, for $`K : \mathbb{R}`, when $`m` has full support and the Boltzmann
+entropy $`\mu \mapsto \operatorname{Ent}_m(\mu)` relative to $`m` is weakly $`K`-convex on the
+quadratic Wasserstein space $`P_2(X)`: any two laws $`\mu_0`, $`\mu_1` of finite second moment with
+$`\operatorname{Ent}_m(\mu_i) < \infty` are joined by a $`W_2`-geodesic $`(\mu_t)` along which
 
-`Ent_m(μ_t) ≤ (1 - t) Ent_m(μ₀) + t Ent_m(μ₁) - (K / 2) t (1 - t) W₂(μ₀, μ₁)²`.
+$`\operatorname{Ent}_m(\mu_t) \le (1 - t) \operatorname{Ent}_m(\mu_0) + t \operatorname{Ent}_m(\mu_1) - (K / 2) t (1 - t) W_2(\mu_0, \mu_1)^2`.
 
-This is the synthetic form of the lower Ricci bound `Ric ≥ K`: on a smooth Riemannian manifold
-with its volume measure the two are equivalent, by a theorem of von Renesse and Sturm. As in
-Sturm's definition, the endpoints range over the laws with `Ent_m(μᵢ) < ∞`, the effective domain
-of the entropy, and the inequality is read in `[-∞, ∞]`. The entropy may be `⊥` when `m` is
-infinite and grows fast at infinity, and such laws are endpoints too. In the usual setting, where
-`m` satisfies a growth bound such as `∫ exp (-c d(x₀, x)²) dm(x) < ∞` (for instance when `m` is
-finite), the entropy is never `⊥` on `P₂(X)`, so the endpoints are the laws of finite entropy.
-Given full support, the condition is `TauCeti.GeodesicallyConvex` for the energy
-`TauCeti.boltzmannEntropy m` on `TauCeti.WassersteinSpace 2 X`
-(`TauCeti.MetricMeasureSpace.curvatureDimensionInfinity_iff_geodesicallyConvex`), and the slope
-formula and the rest of the theory of geodesically convex energies apply to it.
+This is the synthetic form of the lower Ricci bound $`\operatorname{Ric} \ge K`: on a smooth
+Riemannian manifold with its volume measure the two are equivalent, by a theorem of von Renesse and
+Sturm. As in Sturm's definition, the endpoints range over the laws with
+$`\operatorname{Ent}_m(\mu_i) < \infty`, the effective domain of the entropy, and the inequality is
+read in $`[-\infty, \infty]`. The entropy may be $`\bot` when $`m` is infinite and grows fast at
+infinity, and such laws are endpoints too. In the usual setting, where $`m` satisfies a growth bound
+such as $`\int \exp(-c\, d(x_0, x)^2) \, dm(x) < \infty` (for instance when $`m` is finite), the
+entropy is never $`\bot` on $`P_2(X)`, so the endpoints are the laws of finite entropy. Given full
+support, the condition is {name}`TauCeti.GeodesicallyConvex` for the energy
+{name}`TauCeti.boltzmannEntropy` relative to $`m` on {name}`TauCeti.WassersteinSpace` of exponent
+$`2` over $`X`
+({forward}`TauCeti.MetricMeasureSpace.curvatureDimensionInfinity_iff_geodesicallyConvex`), and the
+slope formula and the rest of the theory of geodesically convex energies apply to it.
 
-Full support is part of the condition, following the standing convention `supp m = X` of the
-metric-measure theory of curvature bounds. A reference measure without full support is handled
-by passing to its support, `TauCeti.MetricMeasureSpace.supportSpace`. In particular `CD(K, ∞)`
-fails for `m = 0` on a nonempty space.
+Full support is part of the condition, following the standing convention
+$`\operatorname{supp}(m) = X` of the metric-measure theory of curvature bounds. A reference measure
+without full support is handled by passing to its support,
+{name}`TauCeti.MetricMeasureSpace.supportSpace`. In particular $`\operatorname{CD}(K, \infty)` fails
+for $`m = 0` on a nonempty space.
 
-The condition constrains the geometry of `X`:
+The condition constrains the geometry of $`X`:
 
-* every Dirac mass at a point of the support of a locally finite `m` is a `W_p`-limit of laws of
+* every Dirac mass at a point of the support of a locally finite $`m` is a $`W_p`-limit of laws of
   finite entropy
-  (`TauCeti.exists_boltzmannEntropy_ne_top_and_ne_bot_and_wassersteinEDist_dirac_le`);
-* consequently, under `CD(K, ∞)`, any two points `x₀`, `x₁` have approximate midpoints: points
-  `z` with `d(x₀, z)² + d(z, x₁)² ≤ d(x₀, x₁)² / 2 + ε` for every `ε > 0`
-  (`TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity.exists_dist_sq_add_dist_sq_le`). In any
-  metric space `d(x₀, z)² + d(z, x₁)² ≥ d(x₀, x₁)² / 2`, with equality exactly at midpoints, so
-  this says that the infimum of the left side is the midpoint value;
+  ({forward}`TauCeti.exists_boltzmannEntropy_ne_top_and_ne_bot_and_wassersteinEDist_dirac_le`);
+* consequently, under $`\operatorname{CD}(K, \infty)`, any two points $`x_0`, $`x_1` have
+  approximate midpoints: points $`z` with
+  $`d(x_0, z)^2 + d(z, x_1)^2 \le d(x_0, x_1)^2 / 2 + \varepsilon` for every $`\varepsilon > 0`
+  ({forward}`TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity.exists_dist_sq_add_dist_sq_le`).
+  In any metric space $`d(x_0, z)^2 + d(z, x_1)^2 \ge d(x_0, x_1)^2 / 2`, with equality exactly at
+  midpoints, so this says that the infimum of the left side is the midpoint value;
 * in particular, a reference measure whose support consists of two distinct points never
-  satisfies `CD(K, ∞)`, whatever `K` is
-  (`TauCeti.MetricMeasureSpace.not_curvatureDimensionInfinity_of_support_eq_pair`).
+  satisfies $`\operatorname{CD}(K, \infty)`, whatever $`K` is
+  ({forward}`TauCeti.MetricMeasureSpace.not_curvatureDimensionInfinity_of_support_eq_pair`).
 
-## The finite-dimensional condition `CD(K, N)`
+## The finite-dimensional condition $`\operatorname{CD}(K, N)`
 
-For a dimension bound `N ≥ 1`, Sturm's condition `CD(K, N)`
-(`TauCeti.MetricMeasureSpace.CurvatureDimension M K N`) replaces the Boltzmann entropy by the
-Rényi entropies `S_{N'}(· | m)` (`TauCeti.renyiEntropy`) for `N' ≥ N`, and the term
-`(K / 2) t (1 - t) W₂²` by the distortion coefficients `τ_{K,N'}` (`TauCeti.distortionTau`). Write
-`P_∞(m)` for the laws absolutely continuous with respect to `m` with bounded support. Any
-`μ₀ = ρ₀ m` and `μ₁ = ρ₁ m` in `P_∞(m)` admit a quadratically optimal coupling `q` and a
-`W₂`-geodesic `(μ_t)` in `P_∞(m)` from `μ₀` to `μ₁` with
+For a dimension bound $`N \ge 1`, Sturm's condition $`\operatorname{CD}(K, N)`
+({forward}`TauCeti.MetricMeasureSpace.CurvatureDimension` applied to $`M`, $`K`, $`N`) replaces the
+Boltzmann entropy by the Rényi entropies $`S_{N'}(\cdot | m)` ({name}`TauCeti.renyiEntropy`) for
+$`N' \ge N`, and the term $`(K / 2) t (1 - t) W_2^2` by the distortion coefficients $`\tau_{K,N'}`
+({name}`TauCeti.distortionTau`). Write $`P_{\infty}(m)` for the laws absolutely continuous with
+respect to $`m` with bounded support. Any $`\mu_0 = \rho_0 m` and $`\mu_1 = \rho_1 m` in
+$`P_{\infty}(m)` admit a quadratically optimal coupling $`q` and a $`W_2`-geodesic $`(\mu_t)` in
+$`P_{\infty}(m)` from $`\mu_0` to $`\mu_1` with
 
-`S_{N'}(μ_t | m) ≤ -∫ (τ₀ ρ₀(x₀)^{-1/N'} + τ₁ ρ₁(x₁)^{-1/N'}) dq(x₀, x₁)`,
+$`S_{N'}(\mu_t | m) \le -\int (\tau_0 \rho_0(x_0)^{-1/N'} + \tau_1 \rho_1(x_1)^{-1/N'}) \, dq(x_0, x_1)`,
 
-where `τ₀ = τ_{K,N'}^{(1-t)}(d(x₀, x₁))` and `τ₁ = τ_{K,N'}^{(t)}(d(x₀, x₁))`, for every
-`t ∈ [0, 1]` and every `N' ≥ N`. Here `ρ₀` and `ρ₁` are Radon–Nikodym derivatives with respect to
-`m`. As in Sturm's definition, the geodesic need not be induced by `q`, and full support of `m` is
-not part of the condition, as for the measure-contraction property
-`TauCeti.MetricMeasureSpace.MeasureContraction`.
+where $`\tau_0 = \tau_{K,N'}^{(1-t)}(d(x_0, x_1))` and $`\tau_1 = \tau_{K,N'}^{(t)}(d(x_0, x_1))`,
+for every $`t \in [0, 1]` and every $`N' \ge N`. Here $`\rho_0` and $`\rho_1` are Radon–Nikodym
+derivatives with respect to $`m`. As in Sturm's definition, the geodesic need not be induced by
+$`q`, and full support of $`m` is not part of the condition, as for the measure-contraction property
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.MeasureContraction")}`TauCeti.MetricMeasureSpace.MeasureContraction`.
 
-Following Sturm, the coefficient `τ_{K,N'}^{(s)}(θ)` is infinite at every time `s`, including
-`s = 1`, once `K > 0` and `θ` exceeds the Bonnet–Myers distance `π √((N' - 1) / K)`. Hence the
-condition at `t = 0` already forces the **generalised Bonnet–Myers theorem**: under `CD(K, N)`
-with `K > 0` and `N ≥ 1`, the support of `m` has diameter at most `π √((N - 1) / K)`
-(`TauCeti.MetricMeasureSpace.CurvatureDimension.dist_le`).
+Following Sturm, the coefficient $`\tau_{K,N'}^{(s)}(\theta)` is infinite at every time $`s`,
+including $`s = 1`, once $`K > 0` and $`\theta` exceeds the Bonnet–Myers distance
+$`\pi \sqrt{(N' - 1) / K}`. Hence the condition at $`t = 0` already forces the *generalised
+Bonnet–Myers theorem*: under $`\operatorname{CD}(K, N)` with $`K > 0` and $`N \ge 1`, the support of
+$`m` has diameter at most $`\pi \sqrt{(N - 1) / K}`
+({forward}`TauCeti.MetricMeasureSpace.CurvatureDimension.dist_le`).
 
 ## Main definitions
 
-* `TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity M K`: the condition `CD(K, ∞)` for the
-  metric-measure space `M`.
-* `TauCeti.MetricMeasureSpace.CurvatureDimension M K N`: the condition `CD(K, N)` for the
-  metric-measure space `M`.
+* {forward}`TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity` applied to $`M`, $`K`: the
+  condition $`\operatorname{CD}(K, \infty)` for the metric-measure space $`M`.
+* {forward}`TauCeti.MetricMeasureSpace.CurvatureDimension` applied to $`M`, $`K`, $`N`: the
+  condition $`\operatorname{CD}(K, N)` for the metric-measure space $`M`.
 
 ## Main statements
 
-* `TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity.mono`: `CD(K, ∞)` implies `CD(K', ∞)`
-  for `K' ≤ K`.
-* `TauCeti.MetricMeasureSpace.curvatureDimensionInfinity_iff_geodesicallyConvex`: for a reference
-  measure of full support, `CD(K, ∞)` is the `K`-geodesic convexity of the entropy.
-* `TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity.exists_dist_sq_add_dist_sq_le`: under
-  `CD(K, ∞)`, any two points have approximate midpoints.
-* `TauCeti.MetricMeasureSpace.not_curvatureDimensionInfinity_of_support_eq_pair`: a reference
-  measure supported on two points satisfies `CD(K, ∞)` for no `K`.
-* `TauCeti.MetricMeasureSpace.CurvatureDimension.mono`,
-  `TauCeti.MetricMeasureSpace.CurvatureDimension.mono_dimension`: `CD(K, N)` implies `CD(K', N')`
-  for `K' ≤ K` and `N ≤ N'`.
-* `TauCeti.MetricMeasureSpace.CurvatureDimension.dist_le`,
-  `TauCeti.MetricMeasureSpace.CurvatureDimension.diam_support_le`: the Bonnet–Myers diameter bound
-  `diam (supp m) ≤ π √((N - 1) / K)` under `CD(K, N)` with `K > 0` and `N ≥ 1`.
+* {forward}`TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity.mono`:
+  $`\operatorname{CD}(K, \infty)` implies $`\operatorname{CD}(K', \infty)` for $`K' \le K`.
+* {forward}`TauCeti.MetricMeasureSpace.curvatureDimensionInfinity_iff_geodesicallyConvex`: for a
+  reference measure of full support, $`\operatorname{CD}(K, \infty)` is the $`K`-geodesic convexity
+  of the entropy.
+* {forward}`TauCeti.MetricMeasureSpace.CurvatureDimensionInfinity.exists_dist_sq_add_dist_sq_le`:
+  under $`\operatorname{CD}(K, \infty)`, any two points have approximate midpoints.
+* {forward}`TauCeti.MetricMeasureSpace.not_curvatureDimensionInfinity_of_support_eq_pair`: a
+  reference measure supported on two points satisfies $`\operatorname{CD}(K, \infty)` for no $`K`.
+* {forward}`TauCeti.MetricMeasureSpace.CurvatureDimension.mono`,
+  {forward}`TauCeti.MetricMeasureSpace.CurvatureDimension.mono_dimension`:
+  $`\operatorname{CD}(K, N)` implies $`\operatorname{CD}(K', N')` for $`K' \le K` and $`N \le N'`.
+* {forward}`TauCeti.MetricMeasureSpace.CurvatureDimension.dist_le`,
+  {forward}`TauCeti.MetricMeasureSpace.CurvatureDimension.diam_support_le`: the Bonnet–Myers
+  diameter bound $`\operatorname{diam}(\operatorname{supp}(m)) \le \pi \sqrt{(N - 1) / K}` under
+  $`\operatorname{CD}(K, N)` with $`K > 0` and $`N \ge 1`.
 
 ## References
 
-* K.-T. Sturm, *On the geometry of metric measure spaces. I*, Acta Math. 196 (2006), 65–131.
-* K.-T. Sturm, *On the geometry of metric measure spaces. II*, Acta Math. 196 (2006), 133–177,
+* K.-T. Sturm, _On the geometry of metric measure spaces. I_, Acta Math. 196 (2006), 65–131.
+* K.-T. Sturm, _On the geometry of metric measure spaces. II_, Acta Math. 196 (2006), 133–177,
   Definition 1.3 and Corollary 2.6.
 * M.-K. von Renesse and K.-T. Sturm, *Transport inequalities, gradient estimates, entropy, and
   Ricci curvature*, Comm. Pure Appl. Math. 58 (2005), 923–940.
-* J. Lott and C. Villani, *Ricci curvature for metric-measure spaces via optimal transport*,
+* J. Lott and C. Villani, _Ricci curvature for metric-measure spaces via optimal transport_,
   Ann. of Math. 169 (2009), 903–991.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapters 29–30.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapters 29–30.
 -/
 
 public section
@@ -128,10 +140,11 @@ variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
 section FiniteEntropy
 
-/-- **Dirac masses on the support are limits of laws of finite entropy.** If `m` is locally
-finite and `x` lies in the support of `m`, then for every `r > 0` some law `μ` of finite
-`p`-moment and finite entropy, `Ent_m(μ) ∉ {⊥, ⊤}`, is within `W_p`-distance `r` of `δ_x`. One can
-take `μ` to be the normalised restriction of `m` to a small ball about `x`. -/
+/-- *Dirac masses on the support are limits of laws of finite entropy.* If {lean}`m` is locally
+finite and {lean}`x` lies in the support of {lean}`m`, then for every $`r > 0` some law $`\mu` of
+finite {lean}`p`-moment and finite entropy, $`\operatorname{Ent}_m(\mu) \notin \{\bot, \top\}`, is
+within $`W_p`-distance {lean}`r` of $`\delta_x`. One can take $`\mu` to be the normalised
+restriction of {lean}`m` to a small ball about {lean}`x`. -/
 theorem exists_boltzmannEntropy_ne_top_and_ne_bot_and_wassersteinEDist_dirac_le
     [IsLocallyFiniteMeasure m] {p : ℝ≥0∞} {x : X} (hx : x ∈ m.support) {r : ℝ} (hr : 0 < r) :
     ∃ μ : WassersteinSpace p X, boltzmannEntropy m ((μ : ProbabilityMeasure X) : Measure X) ≠ ⊤ ∧
@@ -188,21 +201,22 @@ namespace MetricMeasureSpace
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [CompleteSpace X]
   [SecondCountableTopology X] [BorelSpace X] {M : MetricMeasureSpace X} {K K' : ℝ}
 
-/-- The **curvature-dimension condition** `CD(K, ∞)` of Sturm and Lott–Villani for the
-metric-measure space `M`: the reference measure has full support, and the Boltzmann entropy
-relative to it is `K`-geodesically convex on the quadratic Wasserstein space `P₂(X)`. That is, any
-two laws of finite second moment with `Ent_m(μᵢ) < ∞` (the entropy may be `⊥`) are joined by a
-`W₂`-geodesic `(μ_t)` along which
-`Ent_m(μ_t) ≤ (1 - t) Ent_m(μ₀) + t Ent_m(μ₁) - (K / 2) t (1 - t) W₂(μ₀, μ₁)²`.
+/-- The *curvature-dimension condition* $`\operatorname{CD}(K, \infty)` of Sturm and Lott–Villani
+for the metric-measure space {lean}`M`: the reference measure has full support, and the Boltzmann
+entropy relative to it is {lean}`K`-geodesically convex on the quadratic Wasserstein space
+$`P_2(X)`. That is, any two laws of finite second moment with
+$`\operatorname{Ent}_m(\mu_i) < \infty` (the entropy may be $`\bot`) are joined by a $`W_2`-geodesic
+$`(\mu_t)` along which
+$`\operatorname{Ent}_m(\mu_t) \le (1 - t) \operatorname{Ent}_m(\mu_0) + t \operatorname{Ent}_m(\mu_1) - (K / 2) t (1 - t) W_2(\mu_0, \mu_1)^2`.
 
 The carrier is complete and separable and the reference measure is finite on bounded sets, as
-`TauCeti.MetricMeasureSpace` requires. For a reference measure without full support, apply the
-condition to the support reduction `TauCeti.MetricMeasureSpace.supportSpace`. -/
+{name}`TauCeti.MetricMeasureSpace` requires. For a reference measure without full support, apply the
+condition to the support reduction {name}`TauCeti.MetricMeasureSpace.supportSpace`. -/
 structure CurvatureDimensionInfinity (M : MetricMeasureSpace X) (K : ℝ) : Prop where
   /-- The reference measure has full support. -/
   support_eq_univ : M.support = univ
-  /-- Any two laws of finite second moment and entropy `< ∞` are joined by a `W₂`-geodesic
-  along which the entropy is `K`-convex. -/
+  /-- Any two laws of finite second moment and entropy $`< \infty` are joined by a $`W_2`-geodesic
+  along which the entropy is {lean}`K`-convex. -/
   exists_isGeodesicSegment_convexAlong : ∀ ⦃μ₀ μ₁ : WassersteinSpace 2 X⦄,
     boltzmannEntropy M.reference ((μ₀ : ProbabilityMeasure X) : Measure X) ≠ ⊤ →
     boltzmannEntropy M.reference ((μ₁ : ProbabilityMeasure X) : Measure X) ≠ ⊤ →
@@ -210,25 +224,27 @@ structure CurvatureDimensionInfinity (M : MetricMeasureSpace X) (K : ℝ) : Prop
       ConvexAlong K (fun μ : WassersteinSpace 2 X ↦
         boltzmannEntropy M.reference ((μ : ProbabilityMeasure X) : Measure X)) γ
 
-/-- For a reference measure of full support, `CD(K, ∞)` is the `K`-geodesic convexity of the
-Boltzmann entropy. -/
+/-- For a reference measure of full support, $`\operatorname{CD}(K, \infty)` is the
+{lean}`K`-geodesic convexity of the Boltzmann entropy. -/
 theorem curvatureDimensionInfinity_iff_geodesicallyConvex (hM : M.support = univ) :
     M.CurvatureDimensionInfinity K ↔ GeodesicallyConvex K fun μ : WassersteinSpace 2 X ↦
       boltzmannEntropy M.reference ((μ : ProbabilityMeasure X) : Measure X) :=
   ⟨fun h ↦ geodesicallyConvex_def.2 h.exists_isGeodesicSegment_convexAlong,
     fun h ↦ ⟨hM, geodesicallyConvex_def.1 h⟩⟩
 
-/-- `CD(K, ∞)` implies `CD(K', ∞)` for every `K' ≤ K`. -/
+/-- $`\operatorname{CD}(K, \infty)` implies $`\operatorname{CD}(K', \infty)` for every $`K' \le K`.
+-/
 theorem CurvatureDimensionInfinity.mono (h : M.CurvatureDimensionInfinity K) (hK : K' ≤ K) :
     M.CurvatureDimensionInfinity K' :=
   ⟨h.support_eq_univ, fun _ _ h₀ h₁ ↦
     (h.exists_isGeodesicSegment_convexAlong h₀ h₁).imp fun _ hγ ↦
       ⟨hγ.1, hγ.2.mono hK⟩⟩
 
-/-- **Approximate midpoints under `CD(K, ∞)`.** If `M` satisfies `CD(K, ∞)`, any two points
-`x₀`, `x₁` have approximate midpoints: for every `ε > 0` some `z` has
-`d(x₀, z)² + d(z, x₁)² ≤ d(x₀, x₁)² / 2 + ε`. The left side is at least `d(x₀, x₁)² / 2` for every
-`z`, with equality exactly at midpoints. -/
+/-- *Approximate midpoints under $`\operatorname{CD}(K, \infty)`.* If {lean}`M` satisfies
+$`\operatorname{CD}(K, \infty)`, any two points {lean}`x₀`, {lean}`x₁` have approximate midpoints:
+for every $`\varepsilon > 0` some $`z` has
+$`d(x_0, z)^2 + d(z, x_1)^2 \le d(x_0, x_1)^2 / 2 + \varepsilon`. The left side is at least
+$`d(x_0, x_1)^2 / 2` for every $`z`, with equality exactly at midpoints. -/
 theorem CurvatureDimensionInfinity.exists_dist_sq_add_dist_sq_le
     (h : M.CurvatureDimensionInfinity K) (x₀ x₁ : X) {ε : ℝ} (hε : 0 < ε) :
     ∃ z, dist x₀ z ^ 2 + dist z x₁ ^ 2 ≤ dist x₀ x₁ ^ 2 / 2 + ε := by
@@ -282,9 +298,9 @@ theorem CurvatureDimensionInfinity.exists_dist_sq_add_dist_sq_le
       measure_empty (by positivity) hν₀ hν₁
   exact ⟨z, hle.trans (by nlinarith)⟩
 
-/-- **Two-point supports violate `CD(K, ∞)`.** A metric-measure space whose reference measure is
-supported on two distinct points satisfies `CD(K, ∞)` for no `K`: neither point is an approximate
-midpoint of the two. -/
+/-- *Two-point supports violate $`\operatorname{CD}(K, \infty)`.* A metric-measure space whose
+reference measure is supported on two distinct points satisfies $`\operatorname{CD}(K, \infty)` for
+no {lean}`K`: neither point is an approximate midpoint of the two. -/
 theorem not_curvatureDimensionInfinity_of_support_eq_pair {x₀ x₁ : X} (hne : x₀ ≠ x₁)
     (hM : M.support = {x₀, x₁}) (K : ℝ) : ¬ M.CurvatureDimensionInfinity K := by
   intro h
@@ -297,25 +313,26 @@ theorem not_curvatureDimensionInfinity_of_support_eq_pair {x₀ x₁ : X} (hne :
   · simp only [dist_self] at hle
     nlinarith
 
-/-! ### The finite-dimensional condition `CD(K, N)` -/
+/-! ### The finite-dimensional condition $`\operatorname{CD}(K, N)` -/
 
 variable {N N' : ℝ}
 
-/-- The **curvature-dimension condition** `CD(K, N)` of Sturm for the metric-measure space `M`
-with reference measure `m`. Write `P_∞(m)` for the laws absolutely continuous with respect to `m`
-with bounded support. Any two laws `μ₀ = ρ₀ m` and `μ₁ = ρ₁ m` in `P_∞(m)` admit a coupling `q`
-that is optimal for the quadratic cost and a `W₂`-geodesic `(μ_t)` from `μ₀` to `μ₁` running in
-`P_∞(m)` such that, for every `t ∈ [0, 1]` and every `N' ≥ N`,
+/-- The *curvature-dimension condition* $`\operatorname{CD}(K, N)` of Sturm for the metric-measure
+space {lean}`M` with reference measure $`m`. Write $`P_{\infty}(m)` for the laws absolutely
+continuous with respect to $`m` with bounded support. Any two laws $`\mu_0 = \rho_0 m` and
+$`\mu_1 = \rho_1 m` in $`P_{\infty}(m)` admit a coupling $`q` that is optimal for the quadratic cost
+and a $`W_2`-geodesic $`(\mu_t)` from $`\mu_0` to $`\mu_1` running in $`P_{\infty}(m)` such that,
+for every $`t \in [0, 1]` and every $`N' \ge N`,
 
-`S_{N'}(μ_t | m) ≤ -∫ (τ₀ ρ₀(x₀)^{-1/N'} + τ₁ ρ₁(x₁)^{-1/N'}) dq(x₀, x₁)`,
+$`S_{N'}(\mu_t | m) \le -\int (\tau_0 \rho_0(x_0)^{-1/N'} + \tau_1 \rho_1(x_1)^{-1/N'}) \, dq(x_0, x_1)`,
 
-where `τ₀ = τ_{K,N'}^{(1-t)}(d(x₀, x₁))` and `τ₁ = τ_{K,N'}^{(t)}(d(x₀, x₁))`.
+where $`\tau_0 = \tau_{K,N'}^{(1-t)}(d(x_0, x_1))` and $`\tau_1 = \tau_{K,N'}^{(t)}(d(x_0, x_1))`.
 
-Here `S_{N'}` is the Rényi entropy `TauCeti.renyiEntropy`, `τ_{K,N'}` is the distortion
-coefficient `TauCeti.distortionTau` and `ρᵢ` is the Radon–Nikodym derivative of `μᵢ` with respect
-to `m`. Laws of bounded support have finite second moment, so the laws involved are points of
-`TauCeti.WassersteinSpace 2 X`. As in Sturm's definition, the geodesic need not be induced by `q`,
-and `m` need not have full support. The condition is meaningful for `N ≥ 1`. -/
+Here $`S_{N'}` is the Rényi entropy {name}`TauCeti.renyiEntropy`, $`\tau_{K,N'}` is the distortion
+coefficient {name}`TauCeti.distortionTau` and $`\rho_i` is the Radon–Nikodym derivative of $`\mu_i`
+with respect to $`m`. Laws of bounded support have finite second moment, so the laws involved are
+points of {lean}`TauCeti.WassersteinSpace 2 X`. As in Sturm's definition, the geodesic need not be
+induced by $`q`, and $`m` need not have full support. The condition is meaningful for $`N \ge 1`. -/
 def CurvatureDimension (M : MetricMeasureSpace X) (K N : ℝ) : Prop :=
   ∀ ⦃μ₀ μ₁ : WassersteinSpace 2 X⦄,
     ((μ₀ : ProbabilityMeasure X) : Measure X) ≪ M.reference →
@@ -335,7 +352,7 @@ def CurvatureDimension (M : MetricMeasureSpace X) (K N : ℝ) : Prop :=
                 ((μ₁ : ProbabilityMeasure X) : Measure X).rnDeriv M.reference z.2 ^ (-N'⁻¹)) ∂q :
                   ℝ≥0∞) : EReal)
 
-/-- The curvature-dimension condition `CD(K, N)`, unfolded. -/
+/-- The curvature-dimension condition $`\operatorname{CD}(K, N)`, unfolded. -/
 theorem curvatureDimension_iff : M.CurvatureDimension K N ↔
     ∀ ⦃μ₀ μ₁ : WassersteinSpace 2 X⦄,
       ((μ₀ : ProbabilityMeasure X) : Measure X) ≪ M.reference →
@@ -356,8 +373,8 @@ theorem curvatureDimension_iff : M.CurvatureDimension K N ↔
                     ℝ≥0∞) : EReal) :=
   Iff.rfl
 
-/-- `CD(K, N)` implies `CD(K', N)` for every `K' ≤ K`: the distortion coefficient increases with
-the curvature bound. -/
+/-- $`\operatorname{CD}(K, N)` implies $`\operatorname{CD}(K', N)` for every $`K' \le K`: the
+distortion coefficient increases with the curvature bound. -/
 theorem CurvatureDimension.mono (h : M.CurvatureDimension K N) (hK : K' ≤ K) :
     M.CurvatureDimension K' N := by
   intro μ₀ μ₁ hac₀ hac₁ hb₀ hb₁
@@ -370,8 +387,8 @@ theorem CurvatureDimension.mono (h : M.CurvatureDimension K N) (hK : K' ≤ K) :
   · exact distortionTau_left_monotone (sub_le_self _ ht.1) hK
   · exact distortionTau_left_monotone ht.2 hK
 
-/-- `CD(K, N)` implies `CD(K, N')` for every `N' ≥ N`: the defining inequality is required for
-every dimension bound above `N`. -/
+/-- $`\operatorname{CD}(K, N)` implies $`\operatorname{CD}(K, N')` for every $`N' \ge N`: the
+defining inequality is required for every dimension bound above {lean}`N`. -/
 theorem CurvatureDimension.mono_dimension (h : M.CurvatureDimension K N) (hN : N ≤ N') :
     M.CurvatureDimension K N' := by
   intro μ₀ μ₁ hac₀ hac₁ hb₀ hb₁
@@ -380,9 +397,9 @@ theorem CurvatureDimension.mono_dimension (h : M.CurvatureDimension K N) (hN : N
     h'.imp_right fun hS N'' hN'' ↦ hS N'' (hN.trans hN'')⟩
 
 open scoped Real in
-/-- **The generalised Bonnet–Myers theorem under `CD(K, N)`.** If `M` satisfies `CD(K, N)` with
-`K > 0` and `N ≥ 1`, any two points of the support of the reference measure are at distance at
-most `π √((N - 1) / K)`. -/
+/-- *The generalised Bonnet–Myers theorem under $`\operatorname{CD}(K, N)`.* If {lean}`M` satisfies
+$`\operatorname{CD}(K, N)` with $`K > 0` and $`N \ge 1`, any two points of the support of the
+reference measure are at distance at most $`\pi \sqrt{(N - 1) / K}`. -/
 theorem CurvatureDimension.dist_le (h : M.CurvatureDimension K N) (hK : 0 < K) (hN : 1 ≤ N)
     {x y : X} (hx : x ∈ M.support) (hy : y ∈ M.support) : dist x y ≤ π * √((N - 1) / K) := by
   by_contra! hlt
@@ -430,14 +447,16 @@ theorem CurvatureDimension.dist_le (h : M.CurvatureDimension K N) (hK : 0 < K) (
   rw [distortionTau_eq_top_of_lt hK hd, ENNReal.top_mul hne, top_add]
 
 open scoped Real in
-/-- **The Bonnet–Myers diameter bound under `CD(K, N)`**, for `K > 0` and `N ≥ 1`: the support of
-the reference measure has diameter at most `π √((N - 1) / K)`. -/
+/-- *The Bonnet–Myers diameter bound under $`\operatorname{CD}(K, N)`*, for $`K > 0` and $`N \ge 1`:
+the support of the reference measure has diameter at most $`\pi \sqrt{(N - 1) / K}`. -/
 theorem CurvatureDimension.diam_support_le (h : M.CurvatureDimension K N) (hK : 0 < K)
     (hN : 1 ≤ N) : diam M.support ≤ π * √((N - 1) / K) :=
   diam_le_of_forall_dist_le (by positivity) fun _ hx _ hy ↦ h.dist_le hK hN hx hy
 
 open scoped Real in
-/-- Under `CD(K, N)` with `K > 0` and `N ≥ 1`, the support of the reference measure is bounded. -/
+/-- Under $`\operatorname{CD}(K, N)` with $`K > 0` and $`N \ge 1`, the support of the reference
+measure is bounded.
+-/
 theorem CurvatureDimension.isBounded_support (h : M.CurvatureDimension K N) (hK : 0 < K)
     (hN : 1 ≤ N) : Bornology.IsBounded M.support :=
   isBounded_iff.2 ⟨_, fun _ hx _ hy ↦ h.dist_le hK hN hx hy⟩

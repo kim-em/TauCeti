@@ -19,140 +19,146 @@ import TauCeti.Analysis.Convex.MongeAmpere.Decomposition
 import TauCeti.Analysis.Convex.MongeAmpere.Interpolation
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Prod
 import TauCeti.MeasureTheory.OptimalTransport.Duality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brenier's theorem
 
-Let `E` be a finite-dimensional real inner product space, such as `ℝⁿ`, and consider the quadratic
-transport cost `c (x, y) = ‖x - y‖ ^ 2 / 2`. **Brenier's theorem** says that when the source law
-`μ` is absolutely continuous with respect to Lebesgue measure and the optimal cost is finite, the
-optimal transport plan is unique and is induced by the gradient of a convex function: there is a
-proper lower semicontinuous convex `u : E → EReal`, finite and differentiable `μ`-almost
-everywhere, such that `x ↦ ∇ u (x)` pushes `μ` to `ν` and is the unique optimal transport map.
+Let $`E` be a finite-dimensional real inner product space, such as $`\mathbb{R}^n`, and consider the
+quadratic transport cost $`c (x, y) = \|x - y\|^2 / 2`. *Brenier's theorem* says that when the
+source law $`\mu` is absolutely continuous with respect to Lebesgue measure and the optimal cost is
+finite, the optimal transport plan is unique and is induced by the gradient of a convex function:
+there is a proper lower semicontinuous convex $`u` from $`E` to {name}`EReal`, finite and
+differentiable $`\mu`-almost everywhere, such that $`x \mapsto \nabla u (x)` pushes $`\mu` to $`\nu`
+and is the unique optimal transport map.
 
 The proof avoids Kantorovich duality. The support of an optimal plan of finite cost is
-`c`-cyclically monotone (`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`), so by
-Rockafellar's theorem it lies in the subdifferential graph of a Legendre–Fenchel conjugate `u`
-(`TauCeti.IsCyclicallyMonotone.exists_fenchelConjugate_innerₗ_subset_subdifferential`). By
+$`c`-cyclically monotone ({name}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`), so by
+Rockafellar's theorem it lies in the subdifferential graph of a Legendre–Fenchel conjugate $`u`
+({name}`TauCeti.IsCyclicallyMonotone.exists_fenchelConjugate_innerₗ_subset_subdifferential`). By
 Rademacher's theorem for convex functions
-(`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal`), `u` is differentiable at almost
-every point of its effective domain, which contains `μ`-almost every point because the plan has
-first marginal `μ`; there the subgradient is the gradient
-(`TauCeti.gradient_toReal_eq_of_mem_subdifferential`). So the plan is the graph plan of `∇ u`.
-Uniqueness follows by applying this to the sum of two optimal plans, which is again optimal.
+({name}`TauCeti.ae_eventually_ne_top_and_differentiableAt_toReal`), $`u` is differentiable at almost
+every point of its effective domain, which contains $`\mu`-almost every point because the plan has
+first marginal $`\mu`; there the subgradient is the gradient
+({name}`TauCeti.gradient_toReal_eq_of_mem_subdifferential`). So the plan is the graph plan of
+$`\nabla u`. Uniqueness follows by applying this to the sum of two optimal plans, which is again
+optimal.
 
-When the target `ν` is absolutely continuous as well, the same argument applies to the plan with
+When the target $`\nu` is absolutely continuous as well, the same argument applies to the plan with
 exchanged coordinates, which lies in the subdifferential graph of the Legendre–Fenchel conjugate
-`u⋆` by conjugate-subgradient reciprocity. So `∇ u⋆` is the optimal transport map from `ν` back to
-`μ`, and the two maps are inverse to each other almost everywhere: conjugate potentials give
-inverse maps.
+$`u^\star` by conjugate-subgradient reciprocity. So $`\nabla u^\star` is the optimal transport map
+from $`\nu` back to $`\mu`, and the two maps are inverse to each other almost everywhere: conjugate
+potentials give inverse maps.
 
 Conversely, between finite measures with finite second moments on any real inner product space,
-every plan concentrated on the subdifferential graph of a function `u : E → EReal` is optimal,
-and so is every transport map selecting a subgradient of `u` almost everywhere, in particular the
-gradient of a convex function. Expanding the square, the quadratic cost of a plan is a fixed
-second-moment term minus its correlation `∫ ⟪x, y⟫`, and on the subdifferential graph of a
-Legendre–Fenchel conjugate the Fenchel–Young inequality `⟪x, y⟫ ≤ u x + u⋆ y` is an equality. The
-real representatives of `u` and `u⋆` are integrable, being squeezed between affine functions and
-the correlation, so integrating Fenchel–Young against any other coupling bounds its correlation
-by that of the given plan. A general `u` is first replaced, through Rockafellar's theorem, by a
-conjugate whose subdifferential graph contains its own. With the forward direction this gives the
-Knott–Smith optimality criterion on separable spaces.
+every plan concentrated on the subdifferential graph of a function $`u` from $`E` to {name}`EReal`
+is optimal, and so is every transport map selecting a subgradient of $`u` almost everywhere, in
+particular the gradient of a convex function. Expanding the square, the quadratic cost of a plan is
+a fixed second-moment term minus its correlation $`\int \langle x, y \rangle`, and on the
+subdifferential graph of a Legendre–Fenchel conjugate the Fenchel–Young inequality
+$`\langle x, y \rangle \le u(x) + u^\star(y)` is an equality. The real representatives of $`u` and
+$`u^\star` are integrable, being squeezed between affine functions and the correlation, so
+integrating Fenchel–Young against any other coupling bounds its correlation by that of the given
+plan. A general $`u` is first replaced, through Rockafellar's theorem, by a conjugate whose
+subdifferential graph contains its own. With the forward direction this gives the Knott–Smith
+optimality criterion on separable spaces.
 
-Absolute continuity is taken with respect to an arbitrary additive Haar measure `ρ` on `E`, which
-for `E = ℝⁿ` covers Lebesgue measure. The real representative `x ↦ (u x).toReal` is the function
-whose gradient is taken; where `u` is finite near `x` it agrees with `u` near `x`. The cost
-`‖x - y‖ ^ 2 / 2` is the normalisation of the convex-analysis bridges; its optimal plans and maps
-are those of `‖x - y‖ ^ 2`, whose transport cost is twice as large
-(`TauCeti.transportCost_const_mul`).
+Absolute continuity is taken with respect to an arbitrary additive Haar measure $`\rho` on $`E`,
+which for $`E = \mathbb{R}^n` covers Lebesgue measure. The real representative
+$`x \mapsto \operatorname{toReal}(u(x))` is the function whose gradient is taken; where $`u` is
+finite near $`x` it agrees with $`u` near $`x`. The cost $`\|x - y\|^2 / 2` is the normalisation of
+the convex-analysis bridges; its optimal plans and maps are those of $`\|x - y\|^2`, whose transport
+cost is twice as large ({name}`TauCeti.transportCost_const_mul`).
 
 ## Main statements
 
-* `TauCeti.IsOptimalCoupling.exists_support_subset_subdifferential` — on any real inner product
-  space, the support of an optimal quadratic plan of finite cost lies in the subdifferential graph
-  of a proper lower semicontinuous convex function;
-* `TauCeti.isCyclicallyMonotone_support_of_eLpNorm_eq` — a coupling realizing the quadratic
+* {forward}`TauCeti.IsOptimalCoupling.exists_support_subset_subdifferential` — on any real inner
+  product space, the support of an optimal quadratic plan of finite cost lies in the subdifferential
+  graph of a proper lower semicontinuous convex function;
+* {forward}`TauCeti.isCyclicallyMonotone_support_of_eLpNorm_eq` — a coupling realizing the quadratic
   Wasserstein distance between laws with finite second moments has cyclically monotone support for
-  the cost `‖x - y‖ ^ 2 / 2`;
-* `TauCeti.eq_graphPlan_gradient_of_ae_mem_subdifferential_of_ae_differentiableAt` — on a real
-  Hilbert space, a plan concentrated on the subdifferential graph of a lower semicontinuous
-  function `u` that is finite nearby and differentiable almost everywhere along the first marginal
-  is the graph plan of `∇ u`;
-* `TauCeti.IsOptimalCoupling.exists_eq_graphPlan_gradient_of_forall_convex_ae_differentiableAt`,
-  `TauCeti.IsOptimalCoupling.unique_of_forall_convex_ae_differentiableAt`,
-  `TauCeti.exists_isKantorovichOptimalTransportMap_gradient_of_forall_convex_ae_differentiableAt`,
-  and `TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_forall_convex_ae_differentiableAt` — the
-  finite-dimensional forward Brenier core under an almost-everywhere differentiability hypothesis
-  for convex potentials along the source measure;
-* `TauCeti.eq_graphPlan_gradient_of_ae_mem_subdifferential` — for an absolutely continuous
+  the cost $`\|x - y\|^2 / 2`;
+* {forward}`TauCeti.eq_graphPlan_gradient_of_ae_mem_subdifferential_of_ae_differentiableAt` — on a
+  real Hilbert space, a plan concentrated on the subdifferential graph of a lower semicontinuous
+  function $`u` that is finite nearby and differentiable almost everywhere along the first marginal
+  is the graph plan of $`\nabla u`;
+* {forward}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_gradient_of_forall_convex_ae_differentiableAt`,
+  {forward}`TauCeti.IsOptimalCoupling.unique_of_forall_convex_ae_differentiableAt`,
+  {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_of_forall_convex_ae_differentiableAt`,
+  and {forward}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_forall_convex_ae_differentiableAt`
+  — the finite-dimensional forward Brenier core under an almost-everywhere differentiability
+  hypothesis for convex potentials along the source measure;
+* {forward}`TauCeti.eq_graphPlan_gradient_of_ae_mem_subdifferential` — for an absolutely continuous
   source, a plan concentrated on the subdifferential graph of a proper lower
   semicontinuous convex function is the graph plan of its gradient, differentiable almost
   everywhere;
-* `TauCeti.IsOptimalCoupling.exists_eq_graphPlan_gradient` — for an absolutely continuous source,
-  an optimal quadratic plan of finite cost is the graph plan of the gradient of such a function,
-  differentiable almost everywhere;
-* `TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_absolutelyContinuous` — the graph-plan
-  conclusion of `TauCeti.IsOptimalCoupling.exists_eq_graphPlan_gradient` for the cost `edist ^ 2`
-  of the quadratic Wasserstein distance: out of an absolutely continuous source, an optimal plan to
-  a law at finite `W₂` distance is the graph plan of a measurable map;
-* `TauCeti.map_swap_eq_graphPlan_gradient_fenchelConjugate`,
-  `TauCeti.IsCoupling.gradient_fenchelConjugate_comp_gradient_ae_eq_id` and
-  `TauCeti.IsCoupling.gradient_comp_gradient_fenchelConjugate_ae_eq_id` — for an absolutely
+* {forward}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_gradient` — for an absolutely continuous
+  source, an optimal quadratic plan of finite cost is the graph plan of the gradient of such a
+  function, differentiable almost everywhere;
+* {forward}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_absolutelyContinuous` — the graph-plan
+  conclusion of {forward}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_gradient` for the cost
+  {name}`edist` squared of the quadratic Wasserstein distance: out of an absolutely continuous
+  source, an optimal plan to a law at finite $`W_2` distance is the graph plan of a measurable map;
+* {forward}`TauCeti.map_swap_eq_graphPlan_gradient_fenchelConjugate`,
+  {forward}`TauCeti.IsCoupling.gradient_fenchelConjugate_comp_gradient_ae_eq_id` and
+  {forward}`TauCeti.IsCoupling.gradient_comp_gradient_fenchelConjugate_ae_eq_id` — for an absolutely
   continuous target, the exchanged plan is the graph plan of the gradient of the conjugate
   potential, and the two gradients are inverse to each other almost everywhere;
-* `TauCeti.IsOptimalCoupling.unique` — for an absolutely continuous source and finite optimal
-  cost, the optimal quadratic plan is unique;
-* `TauCeti.gradient_ae_eq_gradient_of_hasLaw` — **uniqueness of the monotone rearrangement**:
-  two gradients of convex functions pushing an absolutely continuous `μ` to the same law agree
-  `μ`-almost everywhere, when both laws have finite second moments;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_gradient` — **Brenier's theorem**: the gradient
-  of a convex function is the almost everywhere unique optimal transport map, and its graph plan is
-  the unique optimal plan;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_gradient_fenchelConjugate` —
-  **Brenier's theorem with the inverse map**: when both laws are absolutely continuous, the
+* {forward}`TauCeti.IsOptimalCoupling.unique` — for an absolutely continuous source and finite
+  optimal cost, the optimal quadratic plan is unique;
+* {forward}`TauCeti.gradient_ae_eq_gradient_of_hasLaw` — *uniqueness of the monotone rearrangement*:
+  two gradients of convex functions pushing an absolutely continuous $`\mu` to the same law agree
+  $`\mu`-almost everywhere, when both laws have finite second moments;
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient` — *Brenier's theorem*: the
+  gradient of a convex function is the almost everywhere unique optimal transport map, and its graph
+  plan is the unique optimal plan;
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_gradient_fenchelConjugate`
+  — *Brenier's theorem with the inverse map*: when both laws are absolutely continuous, the
   gradients of a convex potential and of its conjugate are the optimal transport maps in the two
   directions, and they are inverse to each other almost everywhere;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq` — when both
-  laws are absolutely continuous, the Brenier potential `u` is a weak solution of its transport
-  equation: its Monge–Ampère measure weighted by `ν` is `μ`, and `ν` is carried by
-  the subgradient image of the interior of its effective domain;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq_withDensity` —
-  when the target has density `g` positive almost everywhere on a closed convex set `K` carrying
-  it, there is a Brenier potential `u` with all its slopes in `K`, and it is an Aleksandrov
-  solution: `MA_u = (g ∘ ∇u)⁻¹ μ`;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq` — when both laws
-  are absolutely continuous, with densities `g₀` and `g₁`, the Brenier potential `u` solves the
-  Monge–Ampère equation `g₀ x = g₁ (∇ u x) det (D²u x)` almost everywhere, with `D²u` the
-  Alexandrov Hessian;
-* `exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq_map_smul_add_smul_gradient` —
-  when only the source law is absolutely continuous, with density `g₀`, the interpolating maps
-  `Tₜ x = (1 - t) • x + t • ∇ u x` push it, for `0 ≤ t < 1`, to absolutely continuous laws with
-  densities `gₜ`, and the Jacobian equation `g₀ x = det ((1 - t) • 1 + t • D²u x) gₜ (Tₜ x)` holds
-  almost everywhere;
-* `TauCeti.transportCost_norm_sub_sq_div_two_ne_top` — laws with finite second moment have finite
-  quadratic transport cost, so Brenier's theorem applies to them;
-* `TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone_norm_sub_sq_div_two` and
-  `TauCeti.IsCoupling.isOptimalCoupling_of_ae_mem_subdifferential` — for marginals with finite
-  second moments, a plan concentrated on a cyclically monotone set, or on the subdifferential graph
-  of any function, is optimal;
-* `TauCeti.isKantorovichOptimalTransportMap_of_ae_mem_subdifferential` and
-  `TauCeti.isKantorovichOptimalTransportMap_gradient` — the converse of Brenier's theorem: a
-  transport map selecting subgradients of a function, such as the gradient of a convex function,
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq` —
+  when both laws are absolutely continuous, the Brenier potential $`u` is a weak solution of its
+  transport equation: its Monge–Ampère measure weighted by $`\nu` is $`\mu`, and $`\nu` is carried
+  by the subgradient image of the interior of its effective domain;
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq_withDensity`
+  — when the target has density $`g` positive almost everywhere on a closed convex set $`K` carrying
+  it, there is a Brenier potential $`u` with all its slopes in $`K`, and it is an Aleksandrov
+  solution: $`\operatorname{MA}_u = (g \circ \nabla u)^{-1} \mu`;
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq` — when both
+  laws are absolutely continuous, with densities $`g_0` and $`g_1`, the Brenier potential $`u`
+  solves the Monge–Ampère equation $`g_0(x) = g_1(\nabla u(x)) \det(D^2u(x))` almost everywhere,
+  with $`D^2u` the Alexandrov Hessian;
+* {forward (full := TauCeti.exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq_map_smul_add_smul_gradient)}`exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq_map_smul_add_smul_gradient`
+  — when only the source law is absolutely continuous, with density $`g_0`, the interpolating maps
+  $`T_t x = (1 - t) \cdot x + t \cdot \nabla u x` push it, for $`0 \le t < 1`, to absolutely
+  continuous laws with densities $`g_t`, and the Jacobian equation
+  $`g_0(x) = \det((1 - t) \cdot 1 + t \cdot D^2u(x))\, g_t(T_t(x))` holds almost everywhere;
+* {name}`TauCeti.transportCost_norm_sub_sq_div_two_ne_top` — laws with finite second moment have
+  finite quadratic transport cost, so Brenier's theorem applies to them;
+* {forward}`TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone_norm_sub_sq_div_two` and
+  {forward}`TauCeti.IsCoupling.isOptimalCoupling_of_ae_mem_subdifferential` — for marginals with
+  finite second moments, a plan concentrated on a cyclically monotone set, or on the subdifferential
+  graph of any function, is optimal;
+* {forward}`TauCeti.isKantorovichOptimalTransportMap_of_ae_mem_subdifferential` and
+  {forward}`TauCeti.isKantorovichOptimalTransportMap_gradient` — the converse of Brenier's theorem:
+  a transport map selecting subgradients of a function, such as the gradient of a convex function,
   is an optimal transport map;
-* `TauCeti.IsCoupling.isOptimalCoupling_iff_exists_ae_mem_subdifferential` — the **Knott–Smith
-  optimality criterion**: on a separable space, a plan between marginals with finite second
-  moments is optimal exactly when it is concentrated on the subdifferential graph of a proper
+* {forward}`TauCeti.IsCoupling.isOptimalCoupling_iff_exists_ae_mem_subdifferential` — the
+  *Knott–Smith optimality criterion*: on a separable space, a plan between marginals with finite
+  second moments is optimal exactly when it is concentrated on the subdifferential graph of a proper
   lower semicontinuous convex function.
 
 ## References
 
-* M. Knott and C. S. Smith, *On the optimal mapping of distributions*, J. Optim. Theory Appl. 43
+* M. Knott and C. S. Smith, _On the optimal mapping of distributions_, J. Optim. Theory Appl. 43
   (1984), 39--49, for the optimality criterion.
-* Y. Brenier, *Polar factorization and monotone rearrangement of vector-valued functions*, Comm.
+* Y. Brenier, _Polar factorization and monotone rearrangement of vector-valued functions_, Comm.
   Pure Appl. Math. 44 (1991), 375--417.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   Theorem 2.12, whose proof of the converse direction is followed here.
-* R. J. McCann, *Existence and uniqueness of monotone measure-preserving maps*, Duke Math. J. 80
+* R. J. McCann, _Existence and uniqueness of monotone measure-preserving maps_, Duke Math. J. 80
   (1995), 309--323, for the route through cyclical monotonicity of the support.
 -/
 
@@ -168,10 +174,11 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace (E × E)] {μ ν : Measure E} {π σ : Measure (E × E)}
 
-/-- **The support of an optimal quadratic plan lies in a subdifferential graph.** On a real inner
-product space, if `π` is an optimal plan of finite cost for `‖x - y‖ ^ 2 / 2` between finite
-measures, there is a proper (never `⊥`, and finite somewhere) convex, lower semicontinuous
-`u : E → EReal` such that every `(x, y)` in the support of `π` has `y ∈ ∂u(x)`. -/
+/-- *The support of an optimal quadratic plan lies in a subdifferential graph.* On a real inner
+product space, if {lean}`π` is an optimal plan of finite cost for $`\|x - y\|^2 / 2` between finite
+measures, there is a proper (never {lean}`(⊥ : EReal)`, and finite somewhere) convex, lower
+semicontinuous $`u` from $`E` to {name}`EReal` such that every $`(x, y)` in the support of {lean}`π`
+has $`y \in \partial u(x)`. -/
 theorem IsOptimalCoupling.exists_support_subset_subdifferential [IsFiniteMeasure μ]
     (h : IsOptimalCoupling (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) π μ ν)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) μ ν ≠ ∞) :
@@ -197,10 +204,10 @@ theorem IsOptimalCoupling.exists_support_subset_subdifferential [IsFiniteMeasure
   exact ⟨_, convex_epigraph_fenchelConjugate (innerₗ E) g,
     lowerSemicontinuous_fenchelConjugate_innerₗ g, hbot, htop, hsub⟩
 
-/-- **Optimal quadratic Wasserstein plans have cyclically monotone support.** If `π` is a coupling
-of a finite measure `μ` and a measure `ν`, both with finite second moments, whose quadratic cost
-realizes the quadratic Wasserstein distance, then its support is cyclically monotone for the cost
-`‖x - y‖ ^ 2 / 2`. -/
+/-- *Optimal quadratic Wasserstein plans have cyclically monotone support.* If {lean}`π` is a
+coupling of a finite measure {lean}`μ` and a measure {lean}`ν`, both with finite second moments,
+whose quadratic cost realizes the quadratic Wasserstein distance, then its support is cyclically
+monotone for the cost $`\|x - y\|^2 / 2`. -/
 theorem isCyclicallyMonotone_support_of_eLpNorm_eq [BorelSpace E] [SecondCountableTopology E]
     [IsFiniteMeasure μ] (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) (hπ : IsCoupling π μ ν)
     (hW : eLpNorm (fun z : E × E ↦ edist z.1 z.2) 2 π = wassersteinEDist 2 μ ν) :
@@ -217,9 +224,9 @@ theorem isCyclicallyMonotone_support_of_eLpNorm_eq [BorelSpace E] [SecondCountab
   exact ENNReal.ofReal_ne_top
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- **Reciprocity along a plan.** If `y ∈ ∂u(x)` for `π`-almost every `(x, y)`, then
-`x ∈ ∂u⋆(y)` for almost every `(y, x)` of the plan with exchanged coordinates, where `u⋆` is the
-Legendre–Fenchel conjugate of `u` for the inner product. -/
+/-- *Reciprocity along a plan.* If $`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)`, then
+$`x \in \partial u^\star(y)` for almost every $`(y, x)` of the plan with exchanged coordinates,
+where $`u^\star` is the Legendre–Fenchel conjugate of {lean}`u` for the inner product. -/
 theorem ae_mem_subdifferential_fenchelConjugate_map_swap {u : E → EReal}
     (h : ∀ᵐ z ∂π, z.2 ∈ subdifferential (innerₗ E) u z.1) :
     ∀ᵐ z ∂π.map Prod.swap,
@@ -233,10 +240,10 @@ theorem ae_mem_subdifferential_fenchelConjugate_map_swap {u : E → EReal}
     mem_subdifferential_fenchelConjugate_of_mem_subdifferential (innerₗ E) hz
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- For a coupling `π` of finite measures with finite second moments concentrated on the
-subdifferential graph of `u`, the real representatives of `u` and of its conjugate `v` are
-integrable for the marginals: on the support of `π` each is squeezed between an affine function and
-the correlation minus an affine function. -/
+/-- For a coupling {lean}`π` of finite measures with finite second moments concentrated on the
+subdifferential graph of {lean}`u`, the real representatives of {lean}`u` and of its conjugate $`v`
+are integrable for the marginals: on the support of {lean}`π` each is squeezed between an affine
+function and the correlation minus an affine function. -/
 private theorem IsCoupling.integrable_toReal_of_ae_mem_subdifferential [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν) (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν)
     {u : E → EReal} (hu : Measurable u) (hv : Measurable (fenchelConjugate (innerₗ E) u))
@@ -283,9 +290,9 @@ private theorem IsCoupling.integrable_toReal_of_ae_mem_subdifferential [IsFinite
         innerₗ_apply_apply z.1 y₀, hz.2.2]
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- A plan concentrated on the subdifferential graph of a function `u`, such that `u` and its
-Legendre–Fenchel conjugate are measurable, has the largest correlation among the couplings of its
-marginals, provided these have finite second moments. -/
+/-- A plan concentrated on the subdifferential graph of a function {lean}`u`, such that {lean}`u`
+and its Legendre–Fenchel conjugate are measurable, has the largest correlation among the couplings
+of its marginals, provided these have finite second moments. -/
 private theorem IsCoupling.integral_inner_le_of_ae_mem_subdifferential [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν) (hσ : IsCoupling σ μ ν) (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν)
     {u : E → EReal} (hu : Measurable u) (hv : Measurable (fenchelConjugate (innerₗ E) u))
@@ -333,10 +340,10 @@ private theorem IsCoupling.integral_inner_le_of_ae_mem_subdifferential [IsFinite
     _ = ∫ z, ⟪z.1, z.2⟫ ∂π := integral_congr_ae (hgraph.mono fun z hz => hz.2.2)
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- **Plans on cyclically monotone sets are optimal for the quadratic cost.** Let `μ` and `ν`
-be finite measures with finite second moments on a real inner product space. A coupling `π` of
-`μ` and `ν` concentrated on a `c`-cyclically monotone set for the cost `‖x - y‖ ^ 2 / 2` is an
-optimal plan for that cost. -/
+/-- *Plans on cyclically monotone sets are optimal for the quadratic cost.* Let {lean}`μ` and
+{lean}`ν` be finite measures with finite second moments on a real inner product space. A coupling
+{lean}`π` of {lean}`μ` and {lean}`ν` concentrated on a $`c`-cyclically monotone set for the cost
+$`\|x - y\|^2 / 2` is an optimal plan for that cost. -/
 theorem IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone_norm_sub_sq_div_two
     [OpensMeasurableSpace E] [IsFiniteMeasure μ] (hπ : IsCoupling π μ ν) (hμ : MemLp id 2 μ)
     (hν : MemLp id 2 ν)
@@ -355,10 +362,11 @@ theorem IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone_norm_sub_sq_div_two
     (hπ.integral_inner_le_of_ae_mem_subdifferential hσ hμ hν hu hv (h.mono fun _ hz => hg hz)) _)
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- **Plans on subdifferential graphs are optimal for the quadratic cost.** Let `μ` and `ν` be
-finite measures with finite second moments on a real inner product space, and `u : E → EReal`
-any function. A coupling `π` of `μ` and `ν` such that `y ∈ ∂u(x)` for `π`-almost every
-`(x, y)` is an optimal plan for the cost `‖x - y‖ ^ 2 / 2`. -/
+/-- *Plans on subdifferential graphs are optimal for the quadratic cost.* Let {lean}`μ` and
+{lean}`ν` be finite measures with finite second moments on a real inner product space, and
+{lean}`u : E → EReal` any function. A coupling {lean}`π` of {lean}`μ` and {lean}`ν` such that
+$`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)` is an optimal plan for the cost
+$`\|x - y\|^2 / 2`. -/
 theorem IsCoupling.isOptimalCoupling_of_ae_mem_subdifferential
     [OpensMeasurableSpace E] [IsFiniteMeasure μ] (hπ : IsCoupling π μ ν) (hμ : MemLp id 2 μ)
     (hν : MemLp id 2 ν)
@@ -368,11 +376,11 @@ theorem IsCoupling.isOptimalCoupling_of_ae_mem_subdifferential
     (isCyclicallyMonotone_norm_sub_sq_div_two_subdifferential u) h
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- **Subgradient selections are optimal transport maps for the quadratic cost.** Let `μ` and `ν`
-be finite measures with finite second moments on a real inner product space, `u : E → EReal` any
-function, and `T` a transport map from `μ` to `ν` with `T x ∈ ∂u(x)` for `μ`-almost every `x`.
-Then `T` is an optimal transport map for the cost `‖x - y‖ ^ 2 / 2`, attaining the Kantorovich
-value. -/
+/-- *Subgradient selections are optimal transport maps for the quadratic cost.* Let {lean}`μ` and
+{lean}`ν` be finite measures with finite second moments on a real inner product space,
+{lean}`u : E → EReal` any function, and {lean}`T` a transport map from {lean}`μ` to {lean}`ν` with
+$`T x \in \partial u(x)` for {lean}`μ`-almost every $`x`. Then {lean}`T` is an optimal transport map
+for the cost $`\|x - y\|^2 / 2`, attaining the Kantorovich value. -/
 theorem isKantorovichOptimalTransportMap_of_ae_mem_subdifferential
     [OpensMeasurableSpace E] [IsFiniteMeasure μ] (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν)
     {T : E → E} (hT : HasLaw T ν μ)
@@ -402,12 +410,14 @@ theorem isKantorovichOptimalTransportMap_of_ae_mem_subdifferential
   rwa [hz']
 
 omit [OpensMeasurableSpace (E × E)] in
-/-- **Gradients of convex functions are optimal transport maps for the quadratic cost.** Let `μ`
-and `ν` be finite measures with finite second moments on a real Hilbert space, and let
-`u : E → EReal` be convex, never `⊥`, and finite with differentiable real representative at
-`μ`-almost every point. If the gradient `∇ u` pushes `μ` to `ν`, it is an optimal transport map
-for the cost `‖x - y‖ ^ 2 / 2`, attaining the Kantorovich value. This is the converse of Brenier's
-theorem `TauCeti.exists_isKantorovichOptimalTransportMap_gradient`. -/
+/-- *Gradients of convex functions are optimal transport maps for the quadratic cost.* Let {lean}`μ`
+and {lean}`ν` be finite measures with finite second moments on a real Hilbert space, and let
+{lean}`u : E → EReal` be convex, never {lean}`(⊥ : EReal)`, and finite with differentiable real
+representative at {lean}`μ`-almost every point. If the gradient $`\nabla u` pushes {lean}`μ` to
+{lean}`ν`, it is an optimal transport map for the cost $`\|x - y\|^2 / 2`, attaining the Kantorovich
+value. This is the converse of Brenier's theorem
+{forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient`.
+-/
 theorem isKantorovichOptimalTransportMap_gradient [OpensMeasurableSpace E] [CompleteSpace E]
     [IsFiniteMeasure μ] (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) {u : E → EReal}
     (hconv : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hbot : ∀ x, u x ≠ ⊥)
@@ -418,10 +428,11 @@ theorem isKantorovichOptimalTransportMap_gradient [OpensMeasurableSpace E] [Comp
   isKantorovichOptimalTransportMap_of_ae_mem_subdifferential hμ hν hT
     (hdiff.mono fun _ hx => gradient_toReal_mem_subdifferential hconv hbot hx.1 hx.2)
 
-/-- **The Knott–Smith optimality criterion.** On a separable real inner product space, a coupling
-`π` of finite measures `μ` and `ν` with finite second moments is an optimal plan for the cost
-`‖x - y‖ ^ 2 / 2` exactly when there is a proper (never `⊥`, and finite somewhere) convex, lower
-semicontinuous `u : E → EReal` such that `y ∈ ∂u(x)` for `π`-almost every `(x, y)`. -/
+/-- *The Knott–Smith optimality criterion.* On a separable real inner product space, a coupling
+{lean}`π` of finite measures {lean}`μ` and {lean}`ν` with finite second moments is an optimal plan
+for the cost $`\|x - y\|^2 / 2` exactly when there is a proper (never {lean}`(⊥ : EReal)`, and
+finite somewhere) convex, lower semicontinuous $`u` from $`E` to {name}`EReal` such that
+$`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)`. -/
 theorem IsCoupling.isOptimalCoupling_iff_exists_ae_mem_subdifferential
     [SecondCountableTopology E] [IsFiniteMeasure μ] (hπ : IsCoupling π μ ν) (hμ : MemLp id 2 μ)
     (hν : MemLp id 2 ν) :
@@ -445,8 +456,8 @@ section Hilbert
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {π : Measure (E × E)}
 
-/-- **A plan on a subdifferential graph is the graph plan of the gradient** on a real Hilbert space
-under an almost-everywhere differentiability hypothesis on `u` along `μ`. -/
+/-- *A plan on a subdifferential graph is the graph plan of the gradient* on a real Hilbert space
+under an almost-everywhere differentiability hypothesis on {lean}`u` along {lean}`μ`. -/
 theorem eq_graphPlan_gradient_of_ae_mem_subdifferential_of_ae_differentiableAt (hπ : π.fst = μ)
     {u : E → EReal} (hlsc : LowerSemicontinuous u)
     (hu_diff : (∀ x, u x ≠ ⊥) → ∀ᵐ x ∂μ, u x ≠ ⊤ →
@@ -488,9 +499,10 @@ section FiniteDimensional
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ ν : Measure E} {π : Measure (E × E)}
 
-/-- **An optimal quadratic plan is induced by the gradient of a convex function** on a
-finite-dimensional real inner product space whenever `μ` sees every convex `u : E → EReal`
-(never `⊥`) finite on a neighbourhood and differentiable almost everywhere on `{x | u x ≠ ⊤}`. -/
+/-- *An optimal quadratic plan is induced by the gradient of a convex function* on a
+finite-dimensional real inner product space whenever {lean}`μ` sees every convex $`u` from $`E` to
+{name}`EReal` (never {lean}`(⊥ : EReal)`) finite on a neighbourhood and differentiable almost
+everywhere on $`\{x \mid u(x) \ne \top\}`. -/
 theorem IsOptimalCoupling.exists_eq_graphPlan_gradient_of_forall_convex_ae_differentiableAt
     [IsFiniteMeasure μ]
     (hμ_diff : ∀ u : E → EReal, Convex ℝ {p : E × ℝ | u p.1 ≤ p.2} → (∀ x, u x ≠ ⊥) →
@@ -510,8 +522,8 @@ theorem IsOptimalCoupling.exists_eq_graphPlan_gradient_of_forall_convex_ae_diffe
       (hμ_diff u hconv) hsub'
   exact ⟨u, hconv, hlsc, hbot, hdiff, hgraph⟩
 
-/-- **Uniqueness of the optimal quadratic plan** on a finite-dimensional real inner product space
-under an almost-everywhere differentiability hypothesis for convex functions along `μ`. -/
+/-- *Uniqueness of the optimal quadratic plan* on a finite-dimensional real inner product space
+under an almost-everywhere differentiability hypothesis for convex functions along {lean}`μ`. -/
 theorem IsOptimalCoupling.unique_of_forall_convex_ae_differentiableAt [IsFiniteMeasure μ]
     (hμ_diff : ∀ u : E → EReal, Convex ℝ {p : E × ℝ | u p.1 ≤ p.2} → (∀ x, u x ≠ ⊥) →
       ∀ᵐ x ∂μ, u x ≠ ⊤ →
@@ -528,9 +540,9 @@ theorem IsOptimalCoupling.unique_of_forall_convex_ae_differentiableAt [IsFiniteM
         (ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hfin, hfin⟩) (transportCost_add_le _ _ _ _ _))
     exact ⟨_, (measurable_gradient _).aemeasurable, hgraph⟩
 
-/-- **Brenier's theorem** on a finite-dimensional real inner product space whenever `μ` sees every
-convex `u : E → EReal` (never `⊥`) finite on a neighbourhood and differentiable almost everywhere
-on `{x | u x ≠ ⊤}`. -/
+/-- *Brenier's theorem* on a finite-dimensional real inner product space whenever {lean}`μ` sees
+every convex $`u` from $`E` to {name}`EReal` (never {lean}`(⊥ : EReal)`) finite on a neighbourhood
+and differentiable almost everywhere on $`\{x \mid u(x) \ne \top\}`. -/
 theorem exists_isKantorovichOptimalTransportMap_gradient_of_forall_convex_ae_differentiableAt
     [IsProbabilityMeasure μ]
     (hμ_diff : ∀ u : E → EReal, Convex ℝ {p : E × ℝ | u p.1 ≤ p.2} → (∀ x, u x ≠ ⊥) →
@@ -565,8 +577,9 @@ theorem exists_isKantorovichOptimalTransportMap_gradient_of_forall_convex_ae_dif
       hc.measurable.aemeasurable fun hS_opt =>
         hS_opt.unique_of_forall_convex_ae_differentiableAt hμ_diff hopt_T hfin⟩
 
-/-- **Brenier's theorem for the cost `edist ^ 2`** on a finite-dimensional real inner product space
-under an almost-everywhere differentiability hypothesis for convex functions along `μ`. -/
+/-- *Brenier's theorem for the cost {name}`edist` squared* on a finite-dimensional real inner
+product space under an almost-everywhere differentiability hypothesis for convex functions along
+{lean}`μ`. -/
 theorem IsOptimalCoupling.exists_eq_graphPlan_of_forall_convex_ae_differentiableAt
     [IsFiniteMeasure μ]
     (hμ_diff : ∀ u : E → EReal, Convex ℝ {p : E × ℝ | u p.1 ≤ p.2} → (∀ x, u x ≠ ⊥) →
@@ -589,12 +602,12 @@ theorem IsOptimalCoupling.exists_eq_graphPlan_of_forall_convex_ae_differentiable
 
 variable {ρ : Measure E} [ρ.IsAddHaarMeasure]
 
-/-- **A plan on a subdifferential graph is the graph plan of the gradient.** Let `π` be a plan
-with first marginal `μ` on a finite-dimensional real inner product space, with `μ` absolutely
-continuous with respect to an additive Haar measure, and let `u : E → EReal` be convex, lower
-semicontinuous. If `y ∈ ∂u(x)` for `π`-almost every `(x, y)`, then `u` is finite
-near `μ`-almost every point with differentiable real representative there, and `π` is the graph
-plan of the gradient of that real representative. -/
+/-- *A plan on a subdifferential graph is the graph plan of the gradient.* Let {lean}`π` be a plan
+with first marginal {lean}`μ` on a finite-dimensional real inner product space, with {lean}`μ`
+absolutely continuous with respect to an additive Haar measure, and let {lean}`u : E → EReal` be
+convex, lower semicontinuous. If $`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)`, then
+{lean}`u` is finite near {lean}`μ`-almost every point with differentiable real representative there,
+and {lean}`π` is the graph plan of the gradient of that real representative. -/
 theorem eq_graphPlan_gradient_of_ae_mem_subdifferential (hπ : π.fst = μ) (hμ : μ ≪ ρ)
     {u : E → EReal} (hconv : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous u)
@@ -604,12 +617,13 @@ theorem eq_graphPlan_gradient_of_ae_mem_subdifferential (hπ : π.fst = μ) (hμ
   eq_graphPlan_gradient_of_ae_mem_subdifferential_of_ae_differentiableAt hπ hlsc
     (fun hbot => hμ.ae_le (ae_eventually_ne_top_and_differentiableAt_toReal hconv hbot)) hsub
 
-/-- **An optimal quadratic plan is induced by the gradient of a convex function.** Let `π` be an
-optimal plan of finite cost for `‖x - y‖ ^ 2 / 2` between finite measures `μ` and `ν` on a
-finite-dimensional real inner product space, with `μ` absolutely continuous with respect to an
-additive Haar measure. Then there is a convex, lower semicontinuous `u : E → EReal` that never
-takes the value `⊥`, is finite near `μ`-almost every point and has differentiable real
-representative there, such that `π` is the graph plan of the gradient of that real representative.
+/-- *An optimal quadratic plan is induced by the gradient of a convex function.* Let {lean}`π` be an
+optimal plan of finite cost for $`\|x - y\|^2 / 2` between finite measures {lean}`μ` and {lean}`ν`
+on a finite-dimensional real inner product space, with {lean}`μ` absolutely continuous with respect
+to an additive Haar measure. Then there is a convex, lower semicontinuous $`u` from $`E` to
+{name}`EReal` that never takes the value {lean}`(⊥ : EReal)`, is finite near {lean}`μ`-almost every
+point and has differentiable real representative there, such that {lean}`π` is the graph plan of the
+gradient of that real representative.
 -/
 theorem IsOptimalCoupling.exists_eq_graphPlan_gradient [IsFiniteMeasure μ] (hμ : μ ≪ ρ)
     (h : IsOptimalCoupling (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) π μ ν)
@@ -621,13 +635,14 @@ theorem IsOptimalCoupling.exists_eq_graphPlan_gradient [IsFiniteMeasure μ] (hμ
   h.exists_eq_graphPlan_gradient_of_forall_convex_ae_differentiableAt
     (fun _ hu hbot => hμ.ae_le (ae_eventually_ne_top_and_differentiableAt_toReal hu hbot)) hfin
 
-/-- **The exchanged plan is the graph plan of the gradient of the conjugate.** Let `π` be a plan
-with second marginal `ν` on a finite-dimensional real inner product space, with `ν` absolutely
-continuous with respect to an additive Haar measure, and let `u : E → EReal` be any function such
-that `y ∈ ∂u(x)` for `π`-almost every `(x, y)`. Then the Legendre–Fenchel conjugate `u⋆` of `u`
-for the inner product is finite near `ν`-almost every point with differentiable real
-representative there, and the plan with exchanged coordinates is the graph plan over `ν` of the
-gradient of that real representative. -/
+/-- *The exchanged plan is the graph plan of the gradient of the conjugate.* Let {lean}`π` be a plan
+with second marginal {lean}`ν` on a finite-dimensional real inner product space, with {lean}`ν`
+absolutely continuous with respect to an additive Haar measure, and let {lean}`u : E → EReal` be any
+function such that $`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)`. Then the
+Legendre–Fenchel conjugate $`u^\star` of {lean}`u` for the inner product is finite near
+{lean}`ν`-almost every point with differentiable real representative there, and the plan with
+exchanged coordinates is the graph plan over {lean}`ν` of the gradient of that real representative.
+-/
 theorem map_swap_eq_graphPlan_gradient_fenchelConjugate (hπ : π.snd = ν) (hν : ν ≪ ρ)
     {u : E → EReal} (hsub : ∀ᵐ z ∂π, z.2 ∈ subdifferential (innerₗ E) u z.1) :
     (∀ᵐ y ∂ν, (∀ᶠ y' in 𝓝 y, fenchelConjugate (innerₗ E) u y' ≠ ⊤) ∧
@@ -637,11 +652,11 @@ theorem map_swap_eq_graphPlan_gradient_fenchelConjugate (hπ : π.snd = ν) (hν
     (convex_epigraph_fenchelConjugate (innerₗ E) u) (lowerSemicontinuous_fenchelConjugate_innerₗ u)
     (ae_mem_subdifferential_fenchelConjugate_map_swap hsub)
 
-/-- **Conjugate potentials give inverse maps.** Let `π` couple `μ` and `ν`, both absolutely
-continuous with respect to an additive Haar measure on a finite-dimensional real inner product
-space, and let `u : E → EReal` be convex and lower semicontinuous, with `y ∈ ∂u(x)`
-for `π`-almost every `(x, y)`. Then the gradient of the conjugate `u⋆` is a left inverse of the
-gradient of `u`, `μ`-almost everywhere. -/
+/-- *Conjugate potentials give inverse maps.* Let {lean}`π` couple {lean}`μ` and {lean}`ν`, both
+absolutely continuous with respect to an additive Haar measure on a finite-dimensional real inner
+product space, and let {lean}`u : E → EReal` be convex and lower semicontinuous, with
+$`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)`. Then the gradient of the conjugate
+$`u^\star` is a left inverse of the gradient of {lean}`u`, {lean}`μ`-almost everywhere. -/
 theorem IsCoupling.gradient_fenchelConjugate_comp_gradient_ae_eq_id (hπ : IsCoupling π μ ν)
     (hμ : μ ≪ ρ) (hν : ν ≪ ρ) {u : E → EReal} (hconv : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous u)
@@ -654,11 +669,11 @@ theorem IsCoupling.gradient_fenchelConjugate_comp_gradient_ae_eq_id (hπ : IsCou
   exact (comp_ae_eq_id_of_map_swap_graphPlan_eq (measurable_gradient _).aemeasurable
     (measurable_gradient _).aemeasurable h₂).1
 
-/-- **Conjugate potentials give inverse maps.** Let `π` couple `μ` and `ν`, both absolutely
-continuous with respect to an additive Haar measure on a finite-dimensional real inner product
-space, and let `u : E → EReal` be convex and lower semicontinuous, with `y ∈ ∂u(x)`
-for `π`-almost every `(x, y)`. Then the gradient of `u` is a left inverse of the gradient of the
-conjugate `u⋆`, `ν`-almost everywhere. -/
+/-- *Conjugate potentials give inverse maps.* Let {lean}`π` couple {lean}`μ` and {lean}`ν`, both
+absolutely continuous with respect to an additive Haar measure on a finite-dimensional real inner
+product space, and let {lean}`u : E → EReal` be convex and lower semicontinuous, with
+$`y \in \partial u(x)` for {lean}`π`-almost every $`(x, y)`. Then the gradient of {lean}`u` is a
+left inverse of the gradient of the conjugate $`u^\star`, {lean}`ν`-almost everywhere. -/
 theorem IsCoupling.gradient_comp_gradient_fenchelConjugate_ae_eq_id (hπ : IsCoupling π μ ν)
     (hμ : μ ≪ ρ) (hν : ν ≪ ρ) {u : E → EReal} (hconv : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2})
     (hlsc : LowerSemicontinuous u)
@@ -671,10 +686,10 @@ theorem IsCoupling.gradient_comp_gradient_fenchelConjugate_ae_eq_id (hπ : IsCou
   exact (comp_ae_eq_id_of_map_swap_graphPlan_eq (measurable_gradient _).aemeasurable
     (measurable_gradient _).aemeasurable h₂).2
 
-/-- **Uniqueness of the optimal quadratic plan.** Between finite measures on a finite-dimensional
-real inner product space, if the source `μ` is absolutely continuous with respect to an additive
-Haar measure and the optimal cost for `‖x - y‖ ^ 2 / 2` is finite, any two optimal plans are
-equal. -/
+/-- *Uniqueness of the optimal quadratic plan.* Between finite measures on a finite-dimensional real
+inner product space, if the source {lean}`μ` is absolutely continuous with respect to an additive
+Haar measure and the optimal cost for $`\|x - y\|^2 / 2` is finite, any two optimal plans are equal.
+-/
 theorem IsOptimalCoupling.unique [IsFiniteMeasure μ] (hμ : μ ≪ ρ) {π' : Measure (E × E)}
     (h : IsOptimalCoupling (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) π μ ν)
     (h' : IsOptimalCoupling (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) π' μ ν)
@@ -683,11 +698,12 @@ theorem IsOptimalCoupling.unique [IsFiniteMeasure μ] (hμ : μ ≪ ρ) {π' : M
   h.unique_of_forall_convex_ae_differentiableAt
     (fun _ hu hbot => hμ.ae_le (ae_eventually_ne_top_and_differentiableAt_toReal hu hbot)) h' hfin
 
-/-- **Uniqueness of the monotone rearrangement.** Let `μ` and `ν` be finite measures with finite
-second moments on a finite-dimensional real inner product space, with `μ` absolutely continuous
-with respect to an additive Haar measure. If `u` and `v : E → EReal` are convex and never `⊥`,
-finite with differentiable real representatives at `μ`-almost every point, and both gradients push
-`μ` to `ν`, then `∇u = ∇v` `μ`-almost everywhere. -/
+/-- *Uniqueness of the monotone rearrangement.* Let {lean}`μ` and {lean}`ν` be finite measures with
+finite second moments on a finite-dimensional real inner product space, with {lean}`μ` absolutely
+continuous with respect to an additive Haar measure. If {lean}`u` and {lean}`v : E → EReal` are
+convex and never {lean}`(⊥ : EReal)`, finite with differentiable real representatives at
+{lean}`μ`-almost every point, and both gradients push {lean}`μ` to {lean}`ν`, then
+$`\nabla u = \nabla v` {lean}`μ`-almost everywhere. -/
 theorem gradient_ae_eq_gradient_of_hasLaw [IsFiniteMeasure μ] (hμ2 : MemLp id 2 μ)
     (hν2 : MemLp id 2 ν) (hμ : μ ≪ ρ) {u v : E → EReal}
     (hu : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hubot : ∀ x, u x ≠ ⊥)
@@ -710,18 +726,19 @@ theorem gradient_ae_eq_gradient_of_hasLaw [IsFiniteMeasure μ] (hμ2 : MemLp id 
   exact (graphPlan_eq_graphPlan_iff huν.aemeasurable hvν.aemeasurable).1
     (hu'.unique hμ hv' hfin)
 
-/-- **Brenier's theorem.** Let `μ` be a probability measure and `ν` a measure on a
-finite-dimensional real inner product space `E`, with `μ` absolutely continuous with respect to an
-additive Haar measure, and suppose the optimal cost for `‖x - y‖ ^ 2 / 2` is finite, as it is for
-laws with finite second moment (`TauCeti.transportCost_norm_sub_sq_div_two_ne_top`); then `ν` is a
-probability measure too. Then there is a convex, lower
-semicontinuous `u : E → EReal` that never takes the value `⊥`, is finite near `μ`-almost every
-point and has differentiable real representative there, such that the gradient
-`T = ∇ (fun x => (u x).toReal)`:
+/-- *Brenier's theorem.* Let {lean}`μ` be a probability measure and {lean}`ν` a measure on a
+finite-dimensional real inner product space {lean}`E`, with {lean}`μ` absolutely continuous with
+respect to an additive Haar measure, and suppose the optimal cost for $`\|x - y\|^2 / 2` is finite,
+as it is for laws with finite second moment
+({name}`TauCeti.transportCost_norm_sub_sq_div_two_ne_top`); then {lean}`ν` is a probability measure
+too. Then there is a convex, lower semicontinuous $`u` from $`E` to {name}`EReal` that never takes
+the value {lean}`(⊥ : EReal)`, is finite near {lean}`μ`-almost every point and has differentiable
+real representative there, such that the gradient
+$`T = \nabla (x \mapsto \operatorname{toReal}(u(x)))`:
 
-* is an optimal transport map from `μ` to `ν`, attaining the Kantorovich value;
-* induces the unique optimal plan: a plan is optimal exactly when it is the graph plan of `T`;
-* is the unique optimal transport map up to `μ`-almost everywhere equality. -/
+* is an optimal transport map from {lean}`μ` to {lean}`ν`, attaining the Kantorovich value;
+* induces the unique optimal plan: a plan is optimal exactly when it is the graph plan of $`T`;
+* is the unique optimal transport map up to {lean}`μ`-almost everywhere equality. -/
 theorem exists_isKantorovichOptimalTransportMap_gradient [IsProbabilityMeasure μ]
     (hμ : μ ≪ ρ)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) μ ν ≠ ∞) :
@@ -738,22 +755,23 @@ theorem exists_isKantorovichOptimalTransportMap_gradient [IsProbabilityMeasure �
   exists_isKantorovichOptimalTransportMap_gradient_of_forall_convex_ae_differentiableAt
     (fun _ hu hbot => hμ.ae_le (ae_eventually_ne_top_and_differentiableAt_toReal hu hbot)) hfin
 
-/-- **Brenier's theorem with the inverse map.** Let `μ` be a probability measure and `ν` a measure
-on a finite-dimensional real inner product space `E`, both absolutely continuous with respect to an
-additive Haar measure, and suppose the optimal cost for `‖x - y‖ ^ 2 / 2` is finite (so `ν` is a
-probability measure too). Then there is a convex, lower semicontinuous `u : E → EReal` that never
-takes the value `⊥` such that `u` is finite near `μ`-almost every point and its Legendre–Fenchel
-conjugate `u⋆` is finite near `ν`-almost every point, both with differentiable real
-representatives there, and:
+/-- *Brenier's theorem with the inverse map.* Let {lean}`μ` be a probability measure and {lean}`ν` a
+measure on a finite-dimensional real inner product space {lean}`E`, both absolutely continuous with
+respect to an additive Haar measure, and suppose the optimal cost for $`\|x - y\|^2 / 2` is finite
+(so {lean}`ν` is a probability measure too). Then there is a convex, lower semicontinuous $`u` from
+$`E` to {name}`EReal` that never takes the value {lean}`(⊥ : EReal)` such that $`u` is finite near
+{lean}`μ`-almost every point and its Legendre–Fenchel conjugate $`u^\star` is finite near
+{lean}`ν`-almost every point, both with differentiable real representatives there, and:
 
-* the gradient `∇ u` is an optimal transport map from `μ` to `ν`;
-* the gradient `∇ u⋆` is an optimal transport map from `ν` to `μ`;
-* the two maps are inverse to each other, `∇ u⋆ ∘ ∇ u = id` `μ`-almost everywhere and
-  `∇ u ∘ ∇ u⋆ = id` `ν`-almost everywhere.
+* the gradient $`\nabla u` is an optimal transport map from {lean}`μ` to {lean}`ν`;
+* the gradient $`\nabla u^\star` is an optimal transport map from {lean}`ν` to {lean}`μ`;
+* the two maps are inverse to each other, $`\nabla u^\star \circ \nabla u = \operatorname{id}`
+  {lean}`μ`-almost everywhere and $`\nabla u \circ \nabla u^\star = \operatorname{id}`
+  {lean}`ν`-almost everywhere.
 
 The almost everywhere uniqueness of the optimal maps and plans in each direction is recorded
-separately, in `TauCeti.exists_isKantorovichOptimalTransportMap_gradient` and
-`TauCeti.IsOptimalCoupling.unique`. -/
+separately, in {name}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient` and
+{name}`TauCeti.IsOptimalCoupling.unique`. -/
 theorem exists_isKantorovichOptimalTransportMap_gradient_and_gradient_fenchelConjugate
     [IsProbabilityMeasure μ] (hμ : μ ≪ ρ) (hν : ν ≪ ρ)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) μ ν ≠ ∞) :
@@ -799,16 +817,18 @@ theorem exists_isKantorovichOptimalTransportMap_gradient_and_gradient_fenchelCon
     hπ.toIsCoupling.gradient_fenchelConjugate_comp_gradient_ae_eq_id hμ hν hconv hlsc hsub',
     hπ.toIsCoupling.gradient_comp_gradient_fenchelConjugate_ae_eq_id hμ hν hconv hlsc hsub'⟩
 
-/-- **The Brenier potential is a weak solution of its transport equation.** Let `μ` be a
-probability measure and `ν` a measure on a finite-dimensional real inner product space `E`, both
-absolutely continuous with respect to an additive Haar measure, and suppose the optimal cost for
-`‖x - y‖ ^ 2 / 2` is finite. Then there is a convex, lower semicontinuous `u : E → EReal` that
-never takes the value `⊥`, with `D` the interior of its effective domain, such that:
+/-- *The Brenier potential is a weak solution of its transport equation.* Let {lean}`μ` be a
+probability measure and {lean}`ν` a measure on a finite-dimensional real inner product space
+{lean}`E`, both absolutely continuous with respect to an additive Haar measure, and suppose the
+optimal cost for $`\|x - y\|^2 / 2` is finite. Then there is a convex, lower semicontinuous $`u`
+from $`E` to {name}`EReal` that never takes the value {lean}`(⊥ : EReal)`, with $`D` the interior of
+its effective domain, such that:
 
-* the gradient `∇ u` is an optimal transport map from `μ` to `ν`;
-* the Monge–Ampère measure of `u` weighted by `ν` is `μ`, that is, `ν(∂u(s ∩ D)) = μ(s)` for
-  every measurable `s`; for `μ = g₀ dx` and `ν = g₁ dy` this is `∫_{∂u(s ∩ D)} g₁ = ∫_s g₀`;
-* `ν`-almost every point is a subgradient of `u` at a point of `D`. -/
+* the gradient $`\nabla u` is an optimal transport map from {lean}`μ` to {lean}`ν`;
+* the Monge–Ampère measure of $`u` weighted by {lean}`ν` is {lean}`μ`, that is,
+  $`\nu(\partial u(s \cap D)) = \mu(s)` for every measurable $`s`; for $`\mu = g_0 dx` and
+  $`\nu = g_1 dy` this is $`\int_{\partial u(s \cap D)} g_1 = \int_s g_0`;
+* {lean}`ν`-almost every point is a subgradient of $`u` at a point of $`D`. -/
 theorem exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq
     [IsProbabilityMeasure μ] (hμ : μ ≪ ρ) (hν : ν ≪ ρ)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) μ ν ≠ ∞) :
@@ -826,21 +846,24 @@ theorem exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_
       hconv hbot hμ hν).1 ⟨hT.toHasLaw, ?_⟩⟩
   filter_upwards [hdiff] with x hx using hx.1.self_of_nhds
 
-/-- **Brenier solutions with a convex target are Aleksandrov solutions.** Let `μ` be a probability
-measure and `ν` a measure on a finite-dimensional real inner product space `E`, with `μ` absolutely
-continuous with respect to an additive Haar measure `ρ` and `ν = g ρ`, and suppose the optimal cost
-for `‖x - y‖ ^ 2 / 2` is finite. Let `K` be a closed convex set carrying `ν` on which `g` is
-`ρ`-almost everywhere positive. Then there is a convex, lower semicontinuous `u : E → EReal` that
-never takes the value `⊥` such that:
+/-- *Brenier solutions with a convex target are Aleksandrov solutions.* Let {lean}`μ` be a
+probability measure and {lean}`ν` a measure on a finite-dimensional real inner product space
+{lean}`E`, with {lean}`μ` absolutely continuous with respect to an additive Haar measure {lean}`ρ`
+and $`\nu = g \rho`, and suppose the optimal cost for $`\|x - y\|^2 / 2` is finite. Let {lean}`K` be
+a closed convex set carrying {lean}`ν` on which {lean}`g` is {lean}`ρ`-almost everywhere positive.
+Then there is a convex, lower semicontinuous $`u` from $`E` to {name}`EReal` that never takes the
+value {lean}`(⊥ : EReal)` such that:
 
-* the gradient `∇ u` is an optimal transport map from `μ` to `ν`;
-* every subgradient of `u`, at every point, lies in `K`;
-* `u` is an Aleksandrov solution of the Monge–Ampère equation `det D²u = g₀ / g(∇u)`, where
-  `μ = g₀ ρ`: its Aleksandrov measure is `MA_u = (g ∘ ∇u)⁻¹ μ`.
+* the gradient $`\nabla u` is an optimal transport map from {lean}`μ` to {lean}`ν`;
+* every subgradient of $`u`, at every point, lies in {lean}`K`;
+* $`u` is an Aleksandrov solution of the Monge–Ampère equation $`\det D^2u = g_0 / g(\nabla u)`,
+  where $`\mu = g_0 \rho`: its Aleksandrov measure is
+  $`\operatorname{MA}_u = (g \circ \nabla u)^{-1} \mu`.
 
-For a general transporting potential, `TauCeti.mongeAmpereMeasure_eq_withDensity_inv_iff`
-identifies the obstruction: the zero-density remainder, the subgradient mass falling where `g`
-vanishes, which the weighted transport equation `MA_{u, g ρ} = μ` does not see. -/
+For a general transporting potential, {name}`TauCeti.mongeAmpereMeasure_eq_withDensity_inv_iff`
+identifies the obstruction: the zero-density remainder, the subgradient mass falling where {lean}`g`
+vanishes, which the weighted transport equation $`\operatorname{MA}_{u, g \rho} = \mu` does not see.
+-/
 theorem exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_eq_withDensity
     [IsProbabilityMeasure μ] (hμ : μ ≪ ρ) {g : E → ℝ≥0∞}
     (hg : Measurable g) (hνg : ν = ρ.withDensity g) {K : Set E} (hKc : Convex ℝ K)
@@ -890,10 +913,10 @@ theorem exists_isKantorovichOptimalTransportMap_gradient_and_mongeAmpereMeasure_
   obtain ⟨x, -, hxy⟩ := (mem_subgradientImage_iff _).1 hy
   exact subset_closure (hK x hxy)
 
-/-- **Brenier's theorem for the cost `edist ^ 2`.** On a finite-dimensional real inner product
-space, an optimal plan for the cost `edist ^ 2` out of a finite measure `μ` that is absolutely
-continuous with respect to an additive Haar measure, to a law at finite `W₂` distance from `μ`,
-is the graph plan of a measurable map. -/
+/-- *Brenier's theorem for the cost {name}`edist` squared.* On a finite-dimensional real inner
+product space, an optimal plan for the cost {name}`edist` squared out of a finite measure {lean}`μ`
+that is absolutely continuous with respect to an additive Haar measure, to a law at finite $`W_2`
+distance from {lean}`μ`, is the graph plan of a measurable map. -/
 theorem IsOptimalCoupling.exists_eq_graphPlan_of_absolutelyContinuous {μ ν : Measure E}
     [IsFiniteMeasure μ] {π : Measure (E × E)} (hμ : μ ≪ ρ)
     (h : IsOptimalCoupling (fun z : E × E ↦ edist z.1 z.2 ^ (2 : ℝ)) π μ ν)
@@ -902,19 +925,20 @@ theorem IsOptimalCoupling.exists_eq_graphPlan_of_absolutelyContinuous {μ ν : M
   h.exists_eq_graphPlan_of_forall_convex_ae_differentiableAt
     (fun _ hu hbot => hμ.ae_le (ae_eventually_ne_top_and_differentiableAt_toReal hu hbot)) hfin
 
-/-- **The Brenier potential solves the Monge–Ampère equation almost everywhere.** Let `μ` be a
-probability measure and `ν` a measure on a finite-dimensional real inner product space `E`, both
-absolutely continuous with respect to an additive Haar measure `ρ`, with densities `g₀ = dμ/dρ` and
-`g₁ = dν/dρ`, and suppose the optimal cost for `‖x - y‖ ^ 2 / 2` is finite. Then there is a
-convex, lower semicontinuous `u : E → EReal` that never takes the value `⊥`, with `D` the interior
-of its effective domain, such that:
+/-- *The Brenier potential solves the Monge–Ampère equation almost everywhere.* Let {lean}`μ` be a
+probability measure and {lean}`ν` a measure on a finite-dimensional real inner product space
+{lean}`E`, both absolutely continuous with respect to an additive Haar measure {lean}`ρ`, with
+densities $`g_0 = d\mu/d\rho` and $`g_1 = d\nu/d\rho`, and suppose the optimal cost for
+$`\|x - y\|^2 / 2` is finite. Then there is a convex, lower semicontinuous $`u` from $`E` to
+{name}`EReal` that never takes the value {lean}`(⊥ : EReal)`, with $`D` the interior of its
+effective domain, such that:
 
-* the gradient `∇ u` is an optimal transport map from `μ` to `ν`;
-* at `ρ`-almost every point `x` of the effective domain, the subdifferential of `u` has a positive
-  derivative `H x`, the Alexandrov Hessian of `u`: every subgradient `y'` at a point `x'` near `x`
-  satisfies `y' = ∇ u x + H x (x' - x) + o(‖x' - x‖)`;
-* the **Jacobian equation** `g₀ x = g₁ (∇ u x) det (H x)` holds for `ρ`-almost every `x ∈ D`,
-  and `g₀ = 0` almost everywhere off `D`. -/
+* the gradient $`\nabla u` is an optimal transport map from {lean}`μ` to {lean}`ν`;
+* at {lean}`ρ`-almost every point $`x` of the effective domain, the subdifferential of $`u` has a
+  positive derivative $`H(x)`, the Alexandrov Hessian of $`u`: every subgradient $`y'` at a point
+  $`x'` near $`x` satisfies $`y' = \nabla u x + H x (x' - x) + o(\|x' - x\|)`;
+* the *Jacobian equation* $`g_0(x) = g_1(\nabla u(x)) \det(H(x))` holds for {lean}`ρ`-almost every
+  $`x \in D`, and $`g_0 = 0` almost everywhere off $`D`. -/
 theorem exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq
     [IsProbabilityMeasure μ] (hμ : μ ≪ ρ) (hν : ν ≪ ρ)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) μ ν ≠ ∞) :
@@ -936,23 +960,23 @@ theorem exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq
   filter_upwards [hH] with x hx hxD
   exact ⟨_, (hx (interior_subset hxD)).2⟩
 
-/-- **Displacement interpolants of an absolutely continuous law are absolutely continuous.** Let
-`μ` be a probability measure and `ν` a measure on a finite-dimensional real inner product space
-`E`, with `μ` absolutely continuous with respect to an additive Haar measure `ρ`, and suppose the
-optimal cost for `‖x - y‖ ^ 2 / 2` is finite. Then there is a convex, lower semicontinuous
-`u : E → EReal` that never takes the value `⊥`, with `D` the interior of its effective domain,
-such that:
+/-- *Displacement interpolants of an absolutely continuous law are absolutely continuous.* Let
+{lean}`μ` be a probability measure and {lean}`ν` a measure on a finite-dimensional real inner
+product space {lean}`E`, with {lean}`μ` absolutely continuous with respect to an additive Haar
+measure {lean}`ρ`, and suppose the optimal cost for $`\|x - y\|^2 / 2` is finite. Then there is a
+convex, lower semicontinuous $`u` from $`E` to {name}`EReal` that never takes the value
+{lean}`(⊥ : EReal)`, with $`D` the interior of its effective domain, such that:
 
-* the gradient `∇ u` is an optimal transport map from `μ` to `ν`;
-* at `ρ`-almost every point `x` of the effective domain, the subdifferential of `u` has a positive
-  derivative `H x`, the Alexandrov Hessian of `u`;
-* for every `0 ≤ t < 1`, the displacement interpolant `μₜ`, the pushforward of `μ` by
-  `Tₜ x = (1 - t) • x + t • ∇ u x`, is absolutely continuous with respect to `ρ`, and the
-  densities satisfy the **Jacobian equation**
-  `dμ/dρ (x) = det ((1 - t) • 1 + t • H x) * dμₜ/dρ (Tₜ x)` for `ρ`-almost every `x ∈ D`, with
-  `dμ/dρ = 0` almost everywhere off `D`.
+* the gradient $`\nabla u` is an optimal transport map from {lean}`μ` to {lean}`ν`;
+* at {lean}`ρ`-almost every point $`x` of the effective domain, the subdifferential of $`u` has a
+  positive derivative $`H(x)`, the Alexandrov Hessian of $`u`;
+* for every $`0 \le t < 1`, the displacement interpolant $`\mu_t`, the pushforward of {lean}`μ` by
+  $`T_t x = (1 - t) \cdot x + t \cdot \nabla u x`, is absolutely continuous with respect to
+  {lean}`ρ`, and the densities satisfy the *Jacobian equation*
+  $`\frac{d\mu}{d\rho}(x) = \det((1 - t) \cdot 1 + t \cdot H(x)) \cdot \frac{d\mu_t}{d\rho}(T_t(x))`
+  for {lean}`ρ`-almost every $`x \in D`, with $`d\mu/d\rho = 0` almost everywhere off $`D`.
 
-The target `ν = μ₁` need not be absolutely continuous. -/
+The target $`\nu = \mu_1` need not be absolutely continuous. -/
 theorem
     exists_isKantorovichOptimalTransportMap_gradient_and_rnDeriv_ae_eq_map_smul_add_smul_gradient
     [IsProbabilityMeasure μ] (hμ : μ ≪ ρ)

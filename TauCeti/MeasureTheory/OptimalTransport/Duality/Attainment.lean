@@ -9,46 +9,51 @@ public import Mathlib.Topology.MetricSpace.Polish
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Certificate
 import TauCeti.MeasureTheory.OptimalTransport.CTransform.CyclicalMonotonicity
 import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual attainment for bounded continuous costs
 
-For a bounded continuous nonnegative cost `c` on a product of two Polish spaces, the Kantorovich
-dual problem is *attained*: there is an integrable pair of potentials `φ`, `ψ` with
-`φ x + ψ y ≤ c (x, y)` whose value `∫ φ dμ + ∫ ψ dν` equals the optimal transport cost. No
-compactness is assumed, so this is strong duality with dual attainment in the Polish regime.
+For a bounded continuous nonnegative cost $`c` on a product of two Polish spaces, the Kantorovich
+dual problem is _attained_: there is an integrable pair of potentials $`\varphi`, $`\psi` with
+$`\varphi x + \psi y \le c (x, y)` whose value $`\int \varphi \, d\mu + \int \psi \, d\nu` equals
+the optimal transport cost. No compactness is assumed, so this is strong duality with dual
+attainment in the Polish regime.
 
-The results are phrased through optimality certificates (`TauCeti.IsDualCertificate`): a
-coupling `π` together with integrable dual feasible potentials `φ`, `ψ` such that `π` is
-concentrated on the contact set `{(x, y) | φ x + ψ y = c (x, y)}`. Such a certificate proves at
-once that `π` is an optimal plan, that `(φ, ψ)` is an optimal dual pair, and that there is no
-duality gap. Here every optimal plan admits a certificate, so the dual optimizer may be chosen
-to certify any given optimal plan, not only one produced by an existence theorem.
+The results are phrased through optimality certificates ({name}`TauCeti.IsDualCertificate`): a
+coupling $`\pi` together with integrable dual feasible potentials $`\varphi`, $`\psi` such that
+$`\pi` is concentrated on the contact set $`\{(x, y) \mid \varphi(x) + \psi(y) = c(x, y)\}`. Such a
+certificate proves at once that $`\pi` is an optimal plan, that $`(\varphi, \psi)` is an optimal
+dual pair, and that there is no duality gap. Here every optimal plan admits a certificate, so the
+dual optimizer may be chosen to certify any given optimal plan, not only one produced by an
+existence theorem.
 
-The potentials obtained are *`c`-conjugate*: each is the real infimal transform of the other,
-`φ x = ⨅ y, (c (x, y) - ψ y)` and `ψ y = ⨅ x, (c (x, y) - φ x)`. In particular they are bounded,
-and they inherit any uniform modulus of continuity that the sections of the cost share, through
-`TauCeti.uniformContinuous_iInf_sub`.
+The potentials obtained are _$`c`-conjugate_: each is the real infimal transform of the other,
+$`\varphi(x) = \inf_{y} (c(x, y) - \psi(y))` and $`\psi(y) = \inf_{x} (c(x, y) - \varphi(x))`. In
+particular they are bounded, and they inherit any uniform modulus of continuity that the sections of
+the cost share, through {name}`TauCeti.uniformContinuous_iInf_sub`.
 
 ## Main statements
 
-* `TauCeti.IsOptimalCoupling.exists_isDualCertificate_of_continuous` — every optimal plan of a
-  bounded continuous nonnegative cost between probability measures on spaces whose product is
-  hereditarily Lindelöf (for instance second countable) is certified by a pair of `c`-conjugate
+* {forward}`TauCeti.IsOptimalCoupling.exists_isDualCertificate_of_continuous` — every optimal plan
+  of a bounded continuous nonnegative cost between probability measures on spaces whose product is
+  hereditarily Lindelöf (for instance second countable) is certified by a pair of $`c`-conjugate
   integrable potentials;
-* `TauCeti.exists_isDualCertificate_of_continuous` — on Polish spaces, an optimal plan together
-  with such a certificate exists;
-* `TauCeti.isGreatest_kantorovichDualValue_integrable` — **strong duality with dual attainment**
-  on Polish spaces: the primal value is the maximum of the values of the integrable dual feasible
-  pairs.
+* {forward}`TauCeti.exists_isDualCertificate_of_continuous` — on Polish spaces, an optimal plan
+  together with such a certificate exists;
+* {forward}`TauCeti.isGreatest_kantorovichDualValue_integrable` — *strong duality with dual
+  attainment* on Polish spaces: the primal value is the maximum of the values of the integrable dual
+  feasible pairs.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 5,
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 5,
   Theorem 5.10, whose proof builds the dual optimizer from the cyclically monotone support of an
   optimal plan.
-* L. Rüschendorf, *On c-optimal random variables*, Statist. Probab. Lett. 27 (1996), 267--270,
-  for the `c`-concave potential of a cyclically monotone set.
+* L. Rüschendorf, _On c-optimal random variables_, Statist. Probab. Lett. 27 (1996), 267--270,
+  for the $`c`-concave potential of a cyclically monotone set.
 -/
 
 public section
@@ -63,12 +68,12 @@ namespace TauCeti
 variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [TopologicalSpace Y]
   [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} {c : X × Y → ℝ}
 
-/-- **Optimal plans of bounded continuous costs are certified.** Let `c` be a bounded continuous
-nonnegative cost and `π` an optimal coupling of two probability measures, on spaces whose product
-is hereditarily Lindelöf with measurable open sets (for instance, two second-countable Borel
-spaces). Then there are integrable potentials `φ`, `ψ` forming an optimality certificate with
-`π`: they are dual feasible and `π` is concentrated on their contact set. The potentials are
-`c`-conjugate, each being the real infimal transform of the other. -/
+/-- *Optimal plans of bounded continuous costs are certified.* Let {lean}`c` be a bounded continuous
+nonnegative cost and {lean}`π` an optimal coupling of two probability measures, on spaces whose
+product is hereditarily Lindelöf with measurable open sets (for instance, two second-countable Borel
+spaces). Then there are integrable potentials $`\varphi`, $`\psi` forming an optimality certificate
+with {lean}`π`: they are dual feasible and {lean}`π` is concentrated on their contact set. The
+potentials are {lean}`c`-conjugate, each being the real infimal transform of the other. -/
 theorem IsOptimalCoupling.exists_isDualCertificate_of_continuous [OpensMeasurableSpace X]
     [OpensMeasurableSpace Y] [OpensMeasurableSpace (X × Y)] [HereditarilyLindelofSpace (X × Y)]
     [IsProbabilityMeasure μ] {π : Measure (X × Y)}
@@ -126,9 +131,9 @@ section Polish
 variable [PolishSpace X] [BorelSpace X] [PolishSpace Y] [BorelSpace Y]
   [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **Existence of a certified optimal plan on Polish spaces.** For a bounded continuous
+/-- *Existence of a certified optimal plan on Polish spaces.* For a bounded continuous
 nonnegative cost and two probability measures on Polish spaces, there are an optimal coupling and
-a pair of `c`-conjugate integrable potentials certifying it. -/
+a pair of {lean}`c`-conjugate integrable potentials certifying it. -/
 theorem exists_isDualCertificate_of_continuous (hc : Continuous c) (hc0 : ∀ z, 0 ≤ c z)
     (hcb : BddAbove (range c)) :
     ∃ π φ ψ, IsDualCertificate (fun z ↦ ENNReal.ofReal (c z)) π μ ν φ ψ ∧
@@ -138,9 +143,9 @@ theorem exists_isDualCertificate_of_continuous (hc : Continuous c) (hc0 : ∀ z,
   obtain ⟨φ, ψ, h⟩ := hπ.exists_isDualCertificate_of_continuous hc hc0 hcb
   exact ⟨π, φ, ψ, h⟩
 
-/-- **Strong Kantorovich duality with dual attainment on Polish spaces.** For a bounded continuous
+/-- *Strong Kantorovich duality with dual attainment on Polish spaces.* For a bounded continuous
 nonnegative cost and two probability measures on Polish spaces, the optimal transport cost is the
-*greatest* value of an integrable dual feasible pair: the dual supremum is attained. -/
+_greatest_ value of an integrable dual feasible pair: the dual supremum is attained. -/
 theorem isGreatest_kantorovichDualValue_integrable (hc : Continuous c) (hc0 : ∀ z, 0 ≤ c z)
     (hcb : BddAbove (range c)) :
     IsGreatest {r : ℝ | ∃ φ ψ, Integrable φ μ ∧ Integrable ψ ν ∧ (∀ x y, φ x + ψ y ≤ c (x, y)) ∧

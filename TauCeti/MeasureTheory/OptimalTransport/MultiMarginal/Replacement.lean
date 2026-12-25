@@ -7,25 +7,32 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Gluing
 public import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replacing one marginal of a multi-marginal coupling
 
 This file constructs a new multi-marginal coupling by replacing one coordinate according to a
-two-coordinate transport plan. Given a joint law `π` of a family `(X j)`, an index `i`, and a plan
-`σ` whose first marginal is the `i`th marginal of `π`, first glue `π` to `σ` along coordinate `i`.
-Then discard the old `i`th coordinate and retain the new one. All other coordinates keep their
-joint distribution, while the `i`th marginal becomes the second marginal of `σ`.
+two-coordinate transport plan. Given a joint law $`\pi` of a family $`(X_j)`, an index $`i`, and a
+plan $`\sigma` whose first marginal is the $`i`th marginal of $`\pi`, first glue $`\pi` to $`\sigma`
+along coordinate $`i`. Then discard the old $`i`th coordinate and retain the new one. All other
+coordinates keep their joint distribution, while the $`i`th marginal becomes the second marginal of
+$`\sigma`.
 
 The construction is stated first for an unbundled joint probability law and then bundled as
-`TauCeti.MultiCoupling.replaceMarginal`.
+{forward}`TauCeti.MultiCoupling.replaceMarginal`.
 
 ## Main statements
 
-* `TauCeti.Measure.replaceMarginal` performs the gluing-and-update construction on a raw measure;
-* `TauCeti.Measure.map_eval_replaceMarginal_same` identifies the replaced marginal;
-* `TauCeti.Measure.map_eval_replaceMarginal_of_ne` shows that every other marginal is unchanged;
-* `TauCeti.MultiCoupling.replaceMarginal` packages the construction as a multi-marginal coupling.
+* {forward}`TauCeti.Measure.replaceMarginal` performs the gluing-and-update construction on a raw
+  measure;
+* {forward}`TauCeti.Measure.map_eval_replaceMarginal_same` identifies the replaced marginal;
+* {forward}`TauCeti.Measure.map_eval_replaceMarginal_of_ne` shows that every other marginal is
+  unchanged;
+* {forward}`TauCeti.MultiCoupling.replaceMarginal` packages the construction as a multi-marginal
+  coupling.
 -/
 
 public section
@@ -42,12 +49,14 @@ namespace Measure
 
 variable {ι : Type u} {X : ι → Type v} [∀ j, MeasurableSpace (X j)]
 
-/-- Replace coordinate `i` of a joint probability law according to a two-coordinate plan `σ`.
+/-- Replace coordinate {lean}`i` of a joint probability law according to a two-coordinate plan
+{lean}`σ`.
 
-The construction glues the law of `(x, x i)` under `π` to `σ`, then maps the resulting triple
-`(x, x i, y)` to `Function.update x i y`. The first marginal of `σ` is not constrained in the
-definition; `map_eval_replaceMarginal_same` assumes the compatibility needed to identify the new
-`i`th marginal. -/
+The construction glues the law of $`(x, x(i))` under {lean}`π` to {lean}`σ`, then maps the resulting
+triple $`(x, x(i), y)` to $`\operatorname{update}(x, i, y)` (see {name}`Function.update`). The
+first marginal of {lean}`σ` is not constrained in the definition;
+{forward}`map_eval_replaceMarginal_same` assumes the compatibility needed to identify the new
+{lean}`i`th marginal. -/
 def replaceMarginal (π : ProbabilityMeasure (∀ j, X j)) (i : ι)
     [StandardBorelSpace (X i)] (σ : ProbabilityMeasure (X i × X i)) :
     ProbabilityMeasure (∀ j, X j) := by
@@ -75,8 +84,8 @@ private theorem toMeasure_replaceMarginal (π : ProbabilityMeasure (∀ j, X j))
   dsimp only
   simp only [ProbabilityMeasure.toMeasure]
 
-/-- Replacing coordinate `i` changes its marginal to the second marginal of the replacement plan,
-provided the plan's first marginal agrees with the old `i`th marginal. -/
+/-- Replacing coordinate {lean}`i` changes its marginal to the second marginal of the replacement
+plan, provided the plan's first marginal agrees with the old {lean}`i`th marginal. -/
 @[simp]
 theorem map_eval_replaceMarginal_same (π : ProbabilityMeasure (∀ j, X j)) (i : ι)
     [StandardBorelSpace (X i)] (σ : ProbabilityMeasure (X i × X i))
@@ -97,8 +106,8 @@ theorem map_eval_replaceMarginal_same (π : ProbabilityMeasure (∀ j, X j)) (i 
     ← Measure.map_map measurable_snd measurable_snd, ← Measure.snd, ← Measure.snd,
     Measure.snd_glue_condKernel ρ σ.toMeasure hρσ]
 
-/-- Replacing coordinate `i` leaves the law of every measurable statistic that does not depend on
-that coordinate unchanged. -/
+/-- Replacing coordinate {lean}`i` leaves the law of every measurable statistic that does not depend
+on that coordinate unchanged. -/
 theorem map_replaceMarginal_eq_of_update_eq {Y : Type w} [MeasurableSpace Y]
     (π : ProbabilityMeasure (∀ j, X j)) (i : ι) [StandardBorelSpace (X i)]
     (σ : ProbabilityMeasure (X i × X i)) (f : (∀ j, X j) → Y) (hf : Measurable f)
@@ -117,7 +126,8 @@ theorem map_replaceMarginal_eq_of_update_eq {Y : Type w} [MeasurableSpace Y]
     ← Measure.map_map hf measurable_fst, ← Measure.fst,
     Measure.fst_glue, hfst]
 
-/-- Replacing coordinate `i` leaves the marginal at every different coordinate `j` unchanged. -/
+/-- Replacing coordinate {lean}`i` leaves the marginal at every different coordinate {lean}`j`
+unchanged. -/
 @[simp]
 theorem map_eval_replaceMarginal_of_ne (π : ProbabilityMeasure (∀ j, X j)) (i : ι)
     [StandardBorelSpace (X i)] (σ : ProbabilityMeasure (X i × X i)) {j : ι} (hji : j ≠ i) :
@@ -150,10 +160,11 @@ namespace MultiCoupling
 variable {ι : Type u} {X : ι → Type v} [∀ j, MeasurableSpace (X j)]
   {μ : ∀ j, ProbabilityMeasure (X j)}
 
-/-- Replace the `i`th marginal of a multi-marginal coupling according to a two-coordinate plan.
+/-- Replace the {lean}`i`th marginal of a multi-marginal coupling according to a two-coordinate
+plan.
 
-The replacement plan must start at the prescribed marginal `μ i`. Its second marginal becomes the
-new prescribed marginal, while every other prescribed marginal remains unchanged. -/
+The replacement plan must start at the prescribed marginal {lean}`μ i`. Its second marginal becomes
+the new prescribed marginal, while every other prescribed marginal remains unchanged. -/
 def replaceMarginal (π : MultiCoupling μ) (i : ι) [StandardBorelSpace (X i)]
     (σ : ProbabilityMeasure (X i × X i))
     (hσ : σ.toMeasure.fst = (μ i).toMeasure) :

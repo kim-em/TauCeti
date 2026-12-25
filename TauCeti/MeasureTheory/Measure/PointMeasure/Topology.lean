@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 public import TauCeti.MeasureTheory.Measure.LocallyFiniteMeasure.Topology
 
+set_option doc.verso true
+
 /-!
 # The vague topology on point measures
 
@@ -22,7 +24,7 @@ identify it with the Borel sigma-algebra of the vague topology.
 
 ## References
 
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*,
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_,
   Vol. II, 2nd ed., Springer, 2008, §9.1.
 -/
 

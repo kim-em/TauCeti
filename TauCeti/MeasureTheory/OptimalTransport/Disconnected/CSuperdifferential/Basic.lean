@@ -12,42 +12,47 @@ public import TauCeti.MeasureTheory.OptimalTransport.Monge
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Prod
 import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Support
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A disconnected `c`-superdifferential obstructs continuous optimal maps
+# A disconnected $`c`-superdifferential obstructs continuous optimal maps
 
-Let `c : X × Y → ℝ` be continuous on pseudometric spaces with compact target `Y`. Suppose
-`S = {y | (x₀, y) ∈ TauCeti.cSuperdifferential c φ}` is not preconnected for some potential
-`φ : X → EReal`. We follow Villani's proof of Theorem 12.7 in two steps.
+Let $`c : X \times Y \to \mathbb{R}` be continuous on pseudometric spaces with compact target $`Y`.
+Suppose {forward_lean}`S = {y | (x₀, y) ∈ TauCeti.cSuperdifferential c φ}` is not preconnected for
+some potential $`\varphi : X \to \operatorname{EReal}`. We follow Villani's proof of Theorem 12.7 in
+two steps.
 
-* `TauCeti.exists_notMem_of_not_isPreconnected_cSuperdifferential` gives a deterministic
-  obstruction. Separate `S` by disjoint open sets `N₁`, `N₂` and choose `yᵢ ∈ S ∩ Nᵢ`. If `T`
-  is continuous on a preconnected set `P` and its image meets both opens, it must cross
-  `C = (N₁ ∪ N₂)ᶜ`.
-  Each crossing value `T x' ∈ C` selects a source point `z` for which swapping targets with
-  `(x', T x')` strictly lowers the cost of any pair near `(z, y₁)` or `(z, y₂)`, provided
-  `x'` is near `x₀`. Compactness of `C` gives a common radius `ρ > 0` and a finite set `Z`
-  of possible witnesses. A cyclically monotone set containing the graph over `P ⊆ ball x₀ ρ`
-  must therefore miss one of the corresponding product neighbourhoods.
-* `TauCeti.exists_forall_not_continuous_of_not_isPreconnected_cSuperdifferential` applies this
-  to a nonnegative cost of finite transport value, in particular a bounded nonnegative cost
-  between probabilities. The source measure `μ` charges every nonempty open set, so the support
-  of the graph plan of a continuous transport map contains its graph. For a common
-  preconnected `P ⊆ ball x₀ ρ`, require `μ P + ν (ball yᵢ ρ) > μ univ` for each `i`. This
-  forces the image of `P` to meet both balls. Requiring in addition
-  `μ (ball z ρ) + ν (ball y₁ ρ ∪ ball y₂ ρ) > μ univ` for every `z ∈ Z` forces the graph to
-  meet every candidate product neighbourhood, contradicting cyclical monotonicity for an
-  optimal map.
+* {forward}`TauCeti.exists_notMem_of_not_isPreconnected_cSuperdifferential` gives a deterministic
+  obstruction. Separate $`S` by disjoint open sets $`N_1`, $`N_2` and choose $`y_i \in S \cap N_i`.
+  If $`T` is continuous on a preconnected set $`P` and its image meets both opens, it must cross
+  $`C = (N_1 \cup N_2)^c`. Each crossing value $`T x' \in C` selects a source point $`z` for which
+  swapping targets with $`(x', T(x'))` strictly lowers the cost of any pair near $`(z, y_1)` or
+  $`(z, y_2)`, provided $`x'` is near $`x_0`. Compactness of $`C` gives a common radius $`\rho > 0`
+  and a finite set $`Z` of possible witnesses. A cyclically monotone set containing the graph over
+  $`P \subseteq \operatorname{ball}(x_0, \rho)` must therefore miss one of the corresponding product
+  neighbourhoods.
+* {forward}`TauCeti.exists_forall_not_continuous_of_not_isPreconnected_cSuperdifferential` applies
+  this to a nonnegative cost of finite transport value, in particular a bounded nonnegative cost
+  between probabilities. The source measure $`\mu` charges every nonempty open set, so the support
+  of the graph plan of a continuous transport map contains its graph. For a common preconnected
+  $`P \subseteq \operatorname{ball}(x_0, \rho)`, require
+  $`\mu(P) + \nu(\operatorname{ball}(y_i, \rho)) > \mu(\operatorname{univ})` for each $`i`. This
+  forces the image of $`P` to meet both balls. Requiring in addition
+  $`\mu(\operatorname{ball}(z, \rho)) + \nu(\operatorname{ball}(y_1, \rho) \cup \operatorname{ball}(y_2, \rho)) > \mu(\operatorname{univ})`
+  for every $`z \in Z` forces the graph to meet every candidate product neighbourhood, contradicting
+  cyclical monotonicity for an optimal map.
 
-The potential need not be `c`-concave and the cost need not be differentiable. The companion
-module `TauCeti.MeasureTheory.OptimalTransport.Disconnected.CSuperdifferential.Smooth` constructs
-smooth positive densities satisfying these conditions.
+The potential need not be $`c`-concave and the cost need not be differentiable. The companion module
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Disconnected.CSuperdifferential.Smooth`
+constructs smooth positive densities satisfying these conditions.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Lemma 12.2 and
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Lemma 12.2 and
   Theorem 12.7.
-* G. Loeper, *On the regularity of solutions of optimal transportation problems*, Acta Math. 202
+* G. Loeper, _On the regularity of solutions of optimal transportation problems_, Acta Math. 202
   (2009), 241--283, §4.2.
 * G. De Philippis and A. Figalli, *The Monge--Ampère equation and its link to optimal
   transportation*, Bull. Amer. Math. Soc. 51 (2014), 527--580, Theorem 4.5, p. 38.
@@ -103,12 +108,15 @@ private theorem exists_finset_forall_add_lt_add (hc : Continuous c) {C : Set Y} 
 
 variable [CompactSpace Y]
 
-/-- **Villani's obstruction, deterministic form.** Let `c` be continuous, the target compact, and
-let the `c`-superdifferential section `∂ᶜφ(x₀)` fail to be preconnected. Then there are two
-points `y₁`, `y₂`, a radius `ρ > 0` and finitely many source points `Z` with the following
-property. Let `Γ` be `c`-cyclically monotone, `P ⊆ ball x₀ ρ` preconnected and `T` continuous on
-`P` with its graph over `P` in `Γ`, and let `T` take values in `ball y₁ ρ` and in `ball y₂ ρ` on
-`P`. Then for some `z ∈ Z`, `Γ` has no point in `ball z ρ ×ˢ (ball y₁ ρ ∪ ball y₂ ρ)`. -/
+/-- *Villani's obstruction, deterministic form.* Let {lean}`c` be continuous, the target compact,
+and let the {lean}`c`-superdifferential section $`\partial^c\varphi(x_0)` fail to be preconnected.
+Then there are two points $`y_1`, $`y_2`, a radius $`\rho > 0` and finitely many source points $`Z`
+with the following property. Let $`\Gamma` be {lean}`c`-cyclically monotone,
+$`P \subseteq \operatorname{ball}(x_0, \rho)` preconnected and $`T` continuous on $`P` with its
+graph over $`P` in $`\Gamma`, and let $`T` take values in $`\operatorname{ball}(y_1, \rho)` and in
+$`\operatorname{ball}(y_2, \rho)` on $`P`. Then for some $`z \in Z`, $`\Gamma` has no point in
+$`\operatorname{ball}(z, \rho) \times (\operatorname{ball}(y_1, \rho) \cup \operatorname{ball}(y_2, \rho))`.
+-/
 theorem exists_notMem_of_not_isPreconnected_cSuperdifferential (hc : Continuous c)
     (h : ¬IsPreconnected {y | (x₀, y) ∈ cSuperdifferential c φ}) :
     ∃ y₁ y₂ : Y, ∃ ρ > 0, ∃ Z : Finset X, ∀ Γ : Set (X × Y), IsCyclicallyMonotone c Γ →
@@ -141,16 +149,19 @@ theorem exists_notMem_of_not_isPreconnected_cSuperdifferential (hc : Continuous 
 
 variable [MeasurableSpace X] [MeasurableSpace Y] [OpensMeasurableSpace (X × Y)]
 
-/-- **Villani's obstruction to continuous optimal maps** (Villani, Theorem 12.7). Let `c ≥ 0` be
-continuous, the target compact, and let `∂ᶜφ(x₀)` fail to be preconnected. Then there are
-two points `y₁`, `y₂`, a radius `ρ > 0` and finitely many source points `Z` with the following
-property. Let `μ` charge every nonempty open set and suppose the transport cost from `μ` to `ν`
-is finite. If a preconnected set `P ⊆ ball x₀ ρ` satisfies
-* `μ P + ν (ball yᵢ ρ) > μ univ` for both `i = 1, 2`, and
-* `μ (ball z ρ) + ν (ball y₁ ρ ∪ ball y₂ ρ) > μ univ` for every `z ∈ Z`,
+/-- *Villani's obstruction to continuous optimal maps* (Villani, Theorem 12.7). Let $`c \ge 0` be
+continuous, the target compact, and let $`\partial^c\varphi(x_0)` fail to be preconnected. Then
+there are two points $`y_1`, $`y_2`, a radius $`\rho > 0` and finitely many source points $`Z` with
+the following property. Let $`\mu` charge every nonempty open set and suppose the transport cost
+from $`\mu` to $`\nu` is finite. If a preconnected set $`P \subseteq \operatorname{ball}(x_0, \rho)`
+satisfies
+* $`\mu(P) + \nu(\operatorname{ball}(y_i, \rho)) > \mu(\operatorname{univ})` for both $`i = 1, 2`,
+  and
+* $`\mu(\operatorname{ball}(z, \rho)) + \nu(\operatorname{ball}(y_1, \rho) \cup \operatorname{ball}(y_2, \rho)) > \mu(\operatorname{univ})`
+  for every $`z \in Z`,
 
-then no Kantorovich-optimal transport map from `μ` to `ν` for the cost `ENNReal.ofReal ∘ c` is
-continuous. -/
+then no Kantorovich-optimal transport map from $`\mu` to $`\nu` for the cost
+{lean}`ENNReal.ofReal ∘ c` is continuous. -/
 theorem exists_forall_not_continuous_of_not_isPreconnected_cSuperdifferential
     (hc : Continuous c) (hc₀ : ∀ z, 0 ≤ c z)
     (h : ¬IsPreconnected {y | (x₀, y) ∈ cSuperdifferential c φ}) :

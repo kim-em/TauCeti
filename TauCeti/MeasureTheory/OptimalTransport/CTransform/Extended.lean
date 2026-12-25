@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Data.EReal.Quantale
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infimal transforms for extended costs
 
-For an extended cost `c : X × Y → EReal`, `cTransformExtended c φ` is the largest partner
-`ψ` satisfying `φ x + ψ y ≤ c (x, y)`. Its infimum uses Mathlib's additive residuation,
-rather than ordinary subtraction. Thus a forbidden pair with cost `⊤` imposes no restriction,
+For an extended cost $`c : X \times Y \to \operatorname{EReal}`,
+{forward_lean (ns := TauCeti)}`cTransformExtended c φ` is the largest partner $`\psi` satisfying
+$`\varphi x + \psi y \le c (x, y)`. Its infimum uses Mathlib's additive residuation, rather than
+ordinary subtraction. Thus a forbidden pair with cost {lean}`(⊤ : EReal)` imposes no restriction,
 including when the potential is itself infinite. At finite costs this transform agrees with
-`TauCeti.cTransform`. Extended nonnegative costs enter by coercion to `EReal`.
+{name}`TauCeti.cTransform`. Extended nonnegative costs enter by coercion to {name}`EReal`.
 
-The symmetric transform, the antitone Galois connection, double- and triple-transform laws,
-and improvement of feasible pairs need no topology. Analytic strict sublevels and completion
-measurability are treated in `TauCeti.MeasureTheory.OptimalTransport.CTransform.Analytic`.
+The symmetric transform, the antitone Galois connection, double- and triple-transform laws, and
+improvement of feasible pairs need no topology. Analytic strict sublevels and completion
+measurability are treated in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Analytic`.
 
 Two exact formulas exercise the infinite-cost convention: the everywhere-infinite cost has
-everywhere-infinite transform, and a diagonal barrier with zero diagonal has transform `-φ`.
+everywhere-infinite transform, and a diagonal barrier with zero diagonal has transform $`-\varphi`.
 The latter permits arbitrary extended potentials and nonconstant finite potentials.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Chapter 5.
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Chapter 5.
 
-The safe arithmetic is Mathlib's `AddQuantale.rightAddResiduation`; the transform identities
-use its adjunction and Mathlib's `GaloisConnection` API.
+The safe arithmetic is Mathlib's {name}`AddQuantale.rightAddResiduation`; the transform identities
+use its adjunction and Mathlib's {name}`GaloisConnection` API.
 -/
 
 public section
@@ -41,8 +46,8 @@ namespace TauCeti
 
 variable {X Y : Type*}
 
-/-- The infimal transform for an extended cost, using the largest `b` satisfying
-`φ x + b ≤ c (x, y)` in place of unsafe extended subtraction. -/
+/-- The infimal transform for an extended cost, using the largest $`b` satisfying
+$`\varphi x + b \le c (x, y)` in place of unsafe extended subtraction. -/
 def cTransformExtended (c : X × Y → EReal) (φ : X → EReal) (y : Y) : EReal :=
   ⨅ x, AddQuantale.rightAddResiduation (φ x) (c (x, y))
 
@@ -87,14 +92,15 @@ theorem le_cTransformSymmExtended_apply_iff :
   simp only [cTransformSymmExtended_apply, le_iInf_iff,
     AddQuantale.rightAddResiduation_le_iff_add_le, add_comm a]
 
-/-- The extended-cost transform of `φ` is the largest target potential dual feasible against `φ`. -/
+/-- The extended-cost transform of {lean}`φ` is the largest target potential dual feasible against
+{lean}`φ`. -/
 theorem le_cTransformExtended_iff :
     ψ ≤ cTransformExtended c φ ↔ ∀ x y, φ x + ψ y ≤ c (x, y) := by
   simp only [Pi.le_def, le_cTransformExtended_apply_iff]
   exact forall_comm
 
-/-- The symmetric extended-cost transform of `ψ` is the largest source potential dual feasible
-against `ψ`. -/
+/-- The symmetric extended-cost transform of {lean}`ψ` is the largest source potential dual feasible
+against {lean}`ψ`. -/
 theorem le_cTransformSymmExtended_iff :
     φ ≤ cTransformSymmExtended c ψ ↔ ∀ x y, φ x + ψ y ≤ c (x, y) := by
   simp only [Pi.le_def, le_cTransformSymmExtended_apply_iff]
@@ -190,24 +196,25 @@ theorem cTransformSymmExtended_coe (c : X × Y → ℝ) (ψ : Y → EReal) :
   funext x
   simp only [cTransformSymmExtended_apply, EReal.rightAddResiduation_coe, cTransformSymm_apply]
 
-/-- A transform over an empty source has value `⊤`. -/
+/-- A transform over an empty source has value {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem cTransformExtended_of_isEmpty [IsEmpty X] (c : X × Y → EReal) (φ : X → EReal) (y : Y) :
     cTransformExtended c φ y = ⊤ := by
   simp [cTransformExtended_apply]
 
-/-- A symmetric transform over an empty target has value `⊤`. -/
+/-- A symmetric transform over an empty target has value {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem cTransformSymmExtended_of_isEmpty [IsEmpty Y] (c : X × Y → EReal)
     (ψ : Y → EReal) (x : X) : cTransformSymmExtended c ψ x = ⊤ := by
   simp [cTransformSymmExtended_apply]
 
-/-- A completely forbidden target fiber imposes no restriction, so its transform is `⊤`. -/
+/-- A completely forbidden target fiber imposes no restriction, so its transform is
+{lean}`(⊤ : EReal)`. -/
 theorem cTransformExtended_eq_top (h : ∀ x, c (x, y) = ⊤) (φ : X → EReal) :
     cTransformExtended c φ y = ⊤ := by
   simp [cTransformExtended_apply, h]
 
-/-- A completely forbidden source fiber has symmetric transform `⊤`. -/
+/-- A completely forbidden source fiber has symmetric transform {lean}`(⊤ : EReal)`. -/
 theorem cTransformSymmExtended_eq_top (h : ∀ y, c (x, y) = ⊤) (ψ : Y → EReal) :
     cTransformSymmExtended c ψ x = ⊤ := by
   simp [cTransformSymmExtended_apply, h]

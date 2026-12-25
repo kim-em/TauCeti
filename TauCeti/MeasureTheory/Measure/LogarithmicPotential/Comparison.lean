@@ -7,19 +7,27 @@ module
 
 public import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Basic
 public import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Potential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparison of extended-real and planar logarithmic potentials on `ℂ`
+# Comparison of extended-real and planar logarithmic potentials on $`\mathbb{C}`
 
-Relates the extended-real logarithmic potential `MeasureTheory.ProbabilityMeasure.logPotential`
-defined on pseudo-extended metric spaces to the planar Bochner-integral potential
-`MeasureTheory.Measure.logarithmicPotential` on `ℂ`.
+Relates the extended-real logarithmic potential
+{name}`MeasureTheory.ProbabilityMeasure.logPotential` defined on pseudo-extended metric spaces to
+the planar Bochner-integral potential {name}`MeasureTheory.Measure.logarithmicPotential` on
+$`\mathbb{C}`.
 
 ## Main statements
 
-* `MeasureTheory.ProbabilityMeasure.logPotential_eq_neg_measure_logarithmicPotential`: when
-  `y ↦ Real.log ‖x - y‖` is `μ`-integrable and `μ {x} = 0`, `μ.logPotential x` equals
-  `-(μ : Measure ℂ).logarithmicPotential x`.
+* {forward}`MeasureTheory.ProbabilityMeasure.logPotential_eq_neg_measure_logarithmicPotential`: when
+  {forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`fun y : ℂ ↦ Real.log ‖x - y‖` is
+  $`\mu`-integrable and
+  {forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`(μ : ProbabilityMeasure ℂ) {x} = 0`,
+  {forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`(μ : ProbabilityMeasure ℂ).logPotential x`
+  equals
+  {forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`-(μ : Measure ℂ).logarithmicPotential x`.
 -/
 
 public section
@@ -28,8 +36,8 @@ open MeasureTheory
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- On `ℂ`, when `y ↦ log ‖x - y‖` is integrable and `μ` has no atom at `x`, `μ.logPotential x`
-equals `-(μ : Measure ℂ).logarithmicPotential x`. -/
+/-- On $`\mathbb{C}`, when $`y \mapsto \log \|x - y\|` is integrable and {lean}`μ` has no atom at
+{lean}`x`, {lean}`μ.logPotential x` equals {lean}`-(μ : Measure ℂ).logarithmicPotential x`. -/
 theorem logPotential_eq_neg_measure_logarithmicPotential (μ : ProbabilityMeasure ℂ) (x : ℂ)
     (hint : Integrable (fun y ↦ Real.log ‖x - y‖) (μ : Measure ℂ))
     (hx : (μ : Measure ℂ) {x} = 0) :

@@ -8,22 +8,26 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.Topology.Order.RegionBetween
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of a closed region between two functions
 
-Mathlib computes the volume of the open region `regionBetween f g s` between two measurable
-functions as the Lebesgue integral of `g - f` over `s` (`volume_regionBetween_eq_lintegral'`).
-This file gives the same formula for the closed region `TauCeti.closedRegionBetween f g s`, which
-also contains the two graphs.
+Mathlib computes the volume of the open region {forward_lean}`regionBetween f g s` between two
+measurable functions as the Lebesgue integral of $`g - f` over $`s`
+({name}`volume_regionBetween_eq_lintegral'`). This file gives the same formula for the closed region
+{forward_lean}`TauCeti.closedRegionBetween f g s`, which also contains the two graphs.
 
 ## Main results
 
-* `TauCeti.measurableSet_closedRegionBetween`: the closed region between two measurable functions
-  on a measurable set is measurable.
-* `TauCeti.volume_closedRegionBetween_eq_lintegral`: its volume is `∫⁻ y in s, ofReal (g y - f y)`.
-* `TauCeti.volume_closedRegionBetween_zero_sub_mul`: the trapezoid under `t ↦ a - k t` over
-  `[0, b]` has area `a b - k b² / 2`.
+* {forward}`TauCeti.measurableSet_closedRegionBetween`: the closed region between two measurable
+  functions on a measurable set is measurable.
+* {forward}`TauCeti.volume_closedRegionBetween_eq_lintegral`: its volume is
+  $`\int^{-}_{y \in s} \operatorname{ofReal}(g(y) - f(y))`.
+* {forward}`TauCeti.volume_closedRegionBetween_zero_sub_mul`: the trapezoid under
+  $`t \mapsto a - k t` over $`[0, b]` has area $`a b - k b^2 / 2`.
 -/
 
 public section
@@ -43,7 +47,7 @@ theorem measurableSet_closedRegionBetween (hf : Measurable f) (hg : Measurable g
 
 /-- The volume of the closed region between two measurable functions on a measurable set is the
 Lebesgue integral of their difference. This is the closed counterpart of
-`volume_regionBetween_eq_lintegral'`. -/
+{name}`volume_regionBetween_eq_lintegral'`. -/
 theorem volume_closedRegionBetween_eq_lintegral (hf : Measurable f) (hg : Measurable g)
     (hs : MeasurableSet s) :
     μ.prod volume (closedRegionBetween f g s) = ∫⁻ y in s, ENNReal.ofReal ((g - f) y) ∂μ := by
@@ -59,9 +63,10 @@ theorem volume_closedRegionBetween_eq_lintegral (hf : Measurable f) (hg : Measur
       eq_empty_of_forall_notMem fun t ht ↦ hx (mem_closedRegionBetween.1 ht).1
     rw [hpre, measure_empty, indicator_of_notMem hx]
 
-/-- **The area of a trapezoid.** For `0 ≤ a` and `k b ≤ a`, the closed region under
-`t ↦ a - k t` over `[0, b]` has area `ENNReal.ofReal (a b - k b² / 2)`: this is `a b - k b² / 2`
-when `0 ≤ b`, while for `b < 0` the region is empty and has area zero. -/
+/-- *The area of a trapezoid.* For $`0 \le a` and $`k b \le a`, the closed region under
+$`t \mapsto a - k t` over $`[0, b]` has area
+{name}`ENNReal.ofReal` $`(a b - k b^2 / 2)`: this is
+$`a b - k b^2 / 2` when $`0 \le b`, while for $`b < 0` the region is empty and has area zero. -/
 theorem volume_closedRegionBetween_zero_sub_mul {a b k : ℝ} (ha : 0 ≤ a) (hkb : k * b ≤ a) :
     volume (closedRegionBetween 0 (fun t ↦ a - k * t) (Icc 0 b)) =
       ENNReal.ofReal (a * b - k * b ^ 2 / 2) := by

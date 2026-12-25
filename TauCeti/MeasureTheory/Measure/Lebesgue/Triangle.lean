@@ -11,17 +11,21 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Convex.Join
 import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Orthant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a triangle in the plane
 
-The triangle with vertices `a`, `b` and `c` in `ℝ²`, written as the convex join
-`convexJoin ℝ {a} (segment ℝ b c)`, has Lebesgue measure `|det (b - a, c - a)| / 2`
-(`TauCeti.volume_convexJoin_singleton_segment`). The triangle is the image of the standard
-triangle `{z ≥ 0, z 0 + z 1 ≤ 1}` under the affine map `z ↦ a + z 0 (b - a) + z 1 (c - a)`
-(`TauCeti.convexJoin_singleton_segment_eq_image`), whose linear part has the matrix with columns
-`b - a` and `c - a`, and the standard triangle has area `1 / 2`
-(`TauCeti.volume_setOf_forall_nonneg_and_sum_mul_le`).
+The triangle with vertices $`a`, $`b` and $`c` in $`\mathbb{R}^2`, written as the convex join
+$`\operatorname{convexJoin}(\mathbb{R}, \{a\}, \operatorname{segment}(\mathbb{R}, b, c))`, has
+Lebesgue measure $`|\det (b - a, c - a)| / 2`
+({forward}`TauCeti.volume_convexJoin_singleton_segment`). The triangle is the image of the standard
+triangle $`\{z \ge 0,\ z(0) + z(1) \le 1\}` under the affine map
+$`z \mapsto a + z 0 (b - a) + z 1 (c - a)` ({name}`TauCeti.convexJoin_singleton_segment_eq_image`),
+whose linear part has the matrix with columns $`b - a` and $`c - a`, and the standard triangle has
+area $`1 / 2` ({name}`TauCeti.volume_setOf_forall_nonneg_and_sum_mul_le`).
 -/
 
 public section
@@ -32,8 +36,8 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- **The area of a triangle.** The triangle with vertices `a`, `b` and `c` in `ℝ²` has Lebesgue
-measure `|det (b - a, c - a)| / 2`. -/
+/-- *The area of a triangle.* The triangle with vertices {lean}`a`, {lean}`b` and {lean}`c` in
+$`\mathbb{R}^2` has Lebesgue measure $`|\det (b - a, c - a)| / 2`. -/
 theorem volume_convexJoin_singleton_segment (a b c : Fin 2 → ℝ) :
     volume (convexJoin ℝ {a} (segment ℝ b c)) =
       ENNReal.ofReal (|(b 0 - a 0) * (c 1 - a 1) - (c 0 - a 0) * (b 1 - a 1)| / 2) := by

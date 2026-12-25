@@ -10,79 +10,89 @@ public import Mathlib.Order.KrullDimension
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.MeasureTheory.Measure.TotalVariation.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation distance as the least probability of disagreement of a coupling
 
-Let `μ` and `ν` be measures on `α`, and let `γ` be a coupling of them, a
-measure on `α × α` with marginals `μ` and `ν`. Whatever the coupling, the two marginals can only
-differ on the event where the two coordinates differ, so, for finite `μ`,
+Let $`\mu` and $`\nu` be measures on $`\alpha`, and let $`\gamma` be a coupling of them, a measure
+on $`\alpha \times \alpha` with marginals $`\mu` and $`\nu`. Whatever the coupling, the two
+marginals can only differ on the event where the two coordinates differ, so, for finite $`\mu`,
 
-```text
-etvDist μ ν ≤ 2 * γ {z | z.1 ≠ z.2}.
+```leanTerm
+fun {α : Type*} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α)
+    (γ : MeasureTheory.Measure (α × α)) =>
+  MeasureTheory.etvDist μ ν ≤ 2 * γ {z | z.1 ≠ z.2}
 ```
 
-If `α` has a measurable diagonal (`MeasurableEq α`; for example if `α` is a standard Borel space, or
-a countable space with measurable singletons) and `μ` and `ν` have the same mass, some coupling
-attains equality, so `etvDist μ ν / 2` is the least probability of disagreement over all couplings.
-This optimal coupling, the **maximal coupling**, puts the common part `μ ⊓ ν` on the diagonal, which
-gives mass `min (μ {x}) (ν {x})` to `(x, x)` when singletons are measurable, and couples the two
+If $`\alpha` has a measurable diagonal ({name}`MeasurableEq` α; for example if $`\alpha` is a
+standard Borel space, or a countable space with measurable singletons) and $`\mu` and $`\nu` have
+the same mass, some coupling attains equality, so $`\operatorname{etvDist}(\mu, \nu) / 2` is the
+least probability of disagreement over all couplings. This optimal coupling, the *maximal coupling*,
+puts the common part $`\mu \sqcap \nu` on the diagonal, which gives mass
+$`\min(\mu(\{x\}), \nu(\{x\}))` to $`(x, x)` when singletons are measurable, and couples the two
 remaining excesses arbitrarily; all of the disagreement comes from these excesses, whose mass is
-`etvDist μ ν / 2`. Without a measurable diagonal equality can fail: on two points with the trivial
-σ-algebra, every coupling of a probability measure with itself gives the event of disagreement
-outer measure one.
+$`\operatorname{etvDist}(\mu, \nu) / 2`. Without a measurable diagonal equality can fail: on two
+points with the trivial σ-algebra, every coupling of a probability measure with itself gives the
+event of disagreement outer measure one.
 
 This characterization turns bounds on total variation into constructions of couplings and back;
 in the theory of Markov chain mixing, optimal couplings of the rows of a kernel are composed into
 couplings of its powers.
 
-The factor two comes from Mathlib's normalization of `MeasureTheory.tvDist`, under which the
-distance between probability measures lies in `[0, 2]`.
+The factor two comes from Mathlib's normalization of {name}`MeasureTheory.tvDist`, under which the
+distance between probability measures lies in $`[0, 2]`.
 
-For a *monotone* coupling the inequality reverses up to a factor. If `α` is a countable partial
-order in which every element has height at most `ℓ` (`Order.height`, the number of strict steps in
-the longest chain below it), and the first coordinate of `γ` lies below the second almost surely,
-then
+For a _monotone_ coupling the inequality reverses up to a factor. If $`\alpha` is a countable
+partial order in which every element has height at most $`\mathcal{l}` ({name}`Order.height`, the
+number of strict steps in the longest chain below it), and the first coordinate of $`\gamma` lies
+below the second almost surely, then
 
-```text
-γ {z | z.1 ≠ z.2} ≤ ℓ * (tvDist μ ν / 2).
+```leanTerm
+fun {α : Type*} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α)
+    (γ : MeasureTheory.Measure (α × α)) (ℓ : ℕ) =>
+  γ.real {z | z.1 ≠ z.2} ≤ ℓ * (MeasureTheory.tvDist μ ν / 2)
 ```
 
 Indeed, where the coordinates differ the second is strictly larger, so its height is larger by at
-least one: the probability of disagreement is at most the difference of the mean heights under `ν`
-and under `μ`, which total variation controls because the height takes values in `[0, ℓ]`. This
-is how a monotone grand coupling of a Markov chain on a finite partial order bounds its meeting
-time, and the probability that coupling from the past has not coalesced, by the distance between
-the rows of the kernel started at the least and the greatest state.
+least one: the probability of disagreement is at most the difference of the mean heights under
+$`\nu` and under $`\mu`, which total variation controls because the height takes values in
+$`[0, \mathcal{l}]`. This is how a monotone grand coupling of a Markov chain on a finite partial
+order bounds its meeting time, and the probability that coupling from the past has not coalesced, by
+the distance between the rows of the kernel started at the least and the greatest state.
 
 ## Main statements
 
-* `TauCeti.IsCoupling.etvDist_le_two_mul_measure_ne` and
-  `TauCeti.IsCoupling.tvDist_le_two_mul_measureReal_ne`: the **coupling inequality**, total
+* {forward}`TauCeti.IsCoupling.etvDist_le_two_mul_measure_ne` and
+  {forward}`TauCeti.IsCoupling.tvDist_le_two_mul_measureReal_ne`: the *coupling inequality*, total
   variation is at most twice the probability of disagreement of any coupling;
-* `TauCeti.etvDist_map_le_two_mul_measure_ne` and `TauCeti.tvDist_map_le_two_mul_measureReal_ne`:
-  the same inequality for the laws of two random variables on a common space, with no
-  measurability assumption on the event where they differ;
-* `TauCeti.tvDist_pi_le_two_mul_sum_measureReal_ne`: a bound for finite products in terms of
-  the disagreement probabilities of couplings of the individual factors;
-* `TauCeti.exists_isCoupling_measure_ne_eq`: the **maximal coupling**; on a space with measurable
-  diagonal, `etvDist μ ν / 2` is the probability of disagreement of some coupling of `μ` and `ν`,
-  and a lower bound for that of every coupling;
-* `TauCeti.isLeast_measureReal_ne_of_isCoupling`: the same statement for the real-valued distance:
-  `tvDist μ ν / 2` is the least probability of disagreement over all couplings of `μ` and `ν`;
-* `TauCeti.IsCoupling.measureReal_ne_le_mul_tvDist_div_two_of_ae_le`: on a countable partial order
-  of height at most `ℓ`, a monotone coupling disagrees with probability at most
-  `ℓ * (tvDist μ ν / 2)`.
+* {forward}`TauCeti.etvDist_map_le_two_mul_measure_ne` and
+  {forward}`TauCeti.tvDist_map_le_two_mul_measureReal_ne`: the same inequality for the laws of two
+  random variables on a common space, with no measurability assumption on the event where they
+  differ;
+* {forward}`TauCeti.tvDist_pi_le_two_mul_sum_measureReal_ne`: a bound for finite products in terms
+  of the disagreement probabilities of couplings of the individual factors;
+* {forward}`TauCeti.exists_isCoupling_measure_ne_eq`: the *maximal coupling*; on a space with
+  measurable diagonal, $`\operatorname{etvDist}(\mu, \nu) / 2` is the probability of disagreement of
+  some coupling of $`\mu` and $`\nu`, and a lower bound for that of every coupling;
+* {forward}`TauCeti.isLeast_measureReal_ne_of_isCoupling`: the same statement for the real-valued
+  distance: $`\operatorname{tvDist}(\mu, \nu) / 2` is the least probability of disagreement over all
+  couplings of $`\mu` and $`\nu`;
+* {forward}`TauCeti.IsCoupling.measureReal_ne_le_mul_tvDist_div_two_of_ae_le`: on a countable
+  partial order of height at most $`\mathcal{l}`, a monotone coupling disagrees with probability at
+  most $`\mathcal{l} \cdot (\operatorname{tvDist}(\mu, \nu) / 2)`.
 
 ## References
 
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press, 2013, Lemma 8.1 (the maximal coupling).
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Proposition 4.7 and Remark 4.8; for
   monotone couplings, the proof of Theorem 22.26 and Chapter 25 (by J. G. Propp and D. B. Wilson).
 * J. G. Propp and D. B. Wilson, Exact sampling with coupled Markov chains and applications to
-  statistical mechanics, *Random Structures and Algorithms* 9 (1996), 223–252.
+  statistical mechanics, _Random Structures and Algorithms_ 9 (1996), 223–252.
 -/
 
 public section
@@ -98,10 +108,10 @@ section RandomVariables
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X Y : Ω → α}
 
-/-- **The coupling inequality for random variables, in `ℝ≥0∞`.** The total variation distance
-between the laws of two random variables on a finite measure space is at most twice the mass of the
-event where they differ (twice its probability when `P` is a probability measure). Neither that
-event nor the diagonal of `α × α` has to be measurable. -/
+/-- *The coupling inequality for random variables, in $`\mathbb{R}\ge0\infty`.* The total variation
+distance between the laws of two random variables on a finite measure space is at most twice the
+mass of the event where they differ (twice its probability when {lean}`P` is a probability measure).
+Neither that event nor the diagonal of $`\alpha \times \alpha` has to be measurable. -/
 theorem etvDist_map_le_two_mul_measure_ne [IsFiniteMeasure P] (hX : AEMeasurable X P)
     (hY : AEMeasurable Y P) : etvDist (P.map X) (P.map Y) ≤ 2 * P {ω | X ω ≠ Y ω} := by
   rw [etvDist_le_two_mul_iff (isCoupling_map_prodMk_of_aemeasurable hX hY rfl rfl).measure_univ_eq]
@@ -115,10 +125,10 @@ theorem etvDist_map_le_two_mul_measure_ne [IsFiniteMeasure P] (hX : AEMeasurable
         · exact Or.inr h
     _ ≤ P (Y ⁻¹' A) + P {ω | X ω ≠ Y ω} := measure_union_le _ _
 
-/-- **The coupling inequality for random variables.** The total variation distance between the
-laws of two random variables is at most twice the mass of the event where they differ (twice its
-probability when `P` is a probability measure). For an infinite measure the left side is the junk
-value `0`. -/
+/-- *The coupling inequality for random variables.* The total variation distance between the laws of
+two random variables is at most twice the mass of the event where they differ (twice its probability
+when {lean}`P` is a probability measure). For an infinite measure the left side is the junk value
+$`0`. -/
 theorem tvDist_map_le_two_mul_measureReal_ne (hX : AEMeasurable X P) (hY : AEMeasurable Y P) :
     tvDist (P.map X) (P.map Y) ≤ 2 * P.real {ω | X ω ≠ Y ω} := by
   by_cases hP : IsFiniteMeasure P
@@ -131,8 +141,8 @@ end RandomVariables
 
 namespace IsCoupling
 
-/-- **The coupling inequality, in `ℝ≥0∞`.** The total variation distance between two finite
-measures is at most twice the mass that any coupling of them gives to the event where the two
+/-- *The coupling inequality, in $`\mathbb{R}\ge0\infty`.* The total variation distance between two
+finite measures is at most twice the mass that any coupling of them gives to the event where the two
 coordinates differ. -/
 theorem etvDist_le_two_mul_measure_ne [IsFiniteMeasure μ] (hγ : IsCoupling γ μ ν) :
     etvDist μ ν ≤ 2 * γ {z | z.1 ≠ z.2} := by
@@ -140,9 +150,9 @@ theorem etvDist_le_two_mul_measure_ne [IsFiniteMeasure μ] (hγ : IsCoupling γ 
   rw [← hγ.fst_eq, ← hγ.snd_eq]
   exact etvDist_map_le_two_mul_measure_ne measurable_fst.aemeasurable measurable_snd.aemeasurable
 
-/-- **The coupling inequality.** The total variation distance between two measures is at most
+/-- *The coupling inequality.* The total variation distance between two measures is at most
 twice the mass that any coupling of them gives to the event where the two coordinates differ.
-For infinite measures the left side is the junk value `0`. -/
+For infinite measures the left side is the junk value $`0`. -/
 theorem tvDist_le_two_mul_measureReal_ne (hγ : IsCoupling γ μ ν) :
     tvDist μ ν ≤ 2 * γ.real {z | z.1 ≠ z.2} := by
   rw [← hγ.fst_eq, ← hγ.snd_eq]
@@ -174,10 +184,10 @@ theorem tvDist_pi_le_two_mul_sum_measureReal_ne {ι : Type*} [Fintype ι]
     exact ENNReal.toReal_mono (measure_ne_top _ _)
       ((measurePreserving_eval γ i).measure_preimage_le (D i))
 
-/-- **Monotone couplings.** On a countable partial order with measurable singletons in which every
-element has height at most `ℓ`, a coupling `γ` of a finite measure `μ` and a measure `ν` whose first
-coordinate lies below its second `γ`-almost everywhere gives the event where the two coordinates
-differ mass at most `ℓ * (tvDist μ ν / 2)`. -/
+/-- *Monotone couplings.* On a countable partial order with measurable singletons in which every
+element has height at most {lean}`ℓ`, a coupling {lean}`γ` of a finite measure {lean}`μ` and a
+measure {lean}`ν` whose first coordinate lies below its second {lean}`γ`-almost everywhere gives the
+event where the two coordinates differ mass at most {lean}`ℓ * (tvDist μ ν / 2)`. -/
 theorem IsCoupling.measureReal_ne_le_mul_tvDist_div_two_of_ae_le [Countable α]
     [MeasurableSingletonClass α] [PartialOrder α] [IsFiniteMeasure μ] (hγ : IsCoupling γ μ ν)
     (hle : ∀ᵐ z ∂γ, z.1 ≤ z.2) {ℓ : ℕ} (hℓ : ∀ x : α, Order.height x ≤ ℓ) :
@@ -222,10 +232,10 @@ theorem IsCoupling.measureReal_ne_le_mul_tvDist_div_two_of_ae_le [Countable α]
           hint.aestronglyMeasurable hint.aestronglyMeasurable (ae_of_all _ hh) (ae_of_all _ hh)
     _ = ℓ * (tvDist μ ν / 2) := by rw [sub_zero]
 
-/-- **The maximal coupling.** On a space with measurable diagonal, such as a standard Borel space,
-let `μ` be a finite measure and `ν` a measure of the same total mass (e.g. two probability
-measures). Some coupling of `μ` and `ν` gives the event where the two coordinates differ mass
-exactly `etvDist μ ν / 2`, and no coupling gives it less. -/
+/-- *The maximal coupling.* On a space with measurable diagonal, such as a standard Borel space, let
+{lean}`μ` be a finite measure and {lean}`ν` a measure of the same total mass (e.g. two probability
+measures). Some coupling of {lean}`μ` and {lean}`ν` gives the event where the two coordinates differ
+mass exactly {lean}`etvDist μ ν / 2`, and no coupling gives it less. -/
 theorem exists_isCoupling_measure_ne_eq [MeasurableEq α] [IsFiniteMeasure μ]
     (h : μ univ = ν univ) :
     (∃ γ : Measure (α × α), IsCoupling γ μ ν ∧ γ {z | z.1 ≠ z.2} = etvDist μ ν / 2) ∧
@@ -251,10 +261,10 @@ theorem exists_isCoupling_measure_ne_eq [MeasurableEq α] [IsFiniteMeasure μ]
         rw [ENNReal.eq_div_iff two_ne_zero ENNReal.ofNat_ne_top, hρ, ← hdiag.measure_univ_left,
           etvDist_eq_two_mul_measure_univ_sub_inf h]
 
-/-- **Total variation as the least probability of disagreement.** On a space with measurable
-diagonal, such as a standard Borel space, for a finite measure `μ` and a measure `ν` of the same
-total mass (e.g. two probability measures), `tvDist μ ν / 2` is the least mass that a coupling of
-`μ` and `ν` gives to the event where the two coordinates differ. -/
+/-- *Total variation as the least probability of disagreement.* On a space with measurable diagonal,
+such as a standard Borel space, for a finite measure {lean}`μ` and a measure {lean}`ν` of the same
+total mass (e.g. two probability measures), {lean}`tvDist μ ν / 2` is the least mass that a coupling
+of {lean}`μ` and {lean}`ν` gives to the event where the two coordinates differ. -/
 theorem isLeast_measureReal_ne_of_isCoupling [MeasurableEq α] [IsFiniteMeasure μ]
     (h : μ univ = ν univ) :
     IsLeast ((fun γ : Measure (α × α) => γ.real {z | z.1 ≠ z.2}) '' {γ | IsCoupling γ μ ν})

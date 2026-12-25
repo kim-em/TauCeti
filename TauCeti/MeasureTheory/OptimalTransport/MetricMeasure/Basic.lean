@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Metric spaces with a boundedly finite reference measure
 
@@ -31,7 +33,7 @@ open scoped ENNReal
 namespace TauCeti
 
 /-- A Borel reference measure finite on every bounded set of a complete separable metric
-space. The metric and measurable structures are Mathlib's existing structures on `X`. -/
+space. The metric and measurable structures are Mathlib's existing structures on {lean}`X`. -/
 structure MetricMeasureSpace (X : Type*) [MetricSpace X] [MeasurableSpace X]
     [CompleteSpace X] [SecondCountableTopology X] [BorelSpace X] where
   /-- The reference measure, distinct from any transported probability law. -/

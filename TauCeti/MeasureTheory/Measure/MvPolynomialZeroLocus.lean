@@ -9,6 +9,9 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Group.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero locus of a nonzero multivariate polynomial is null
@@ -21,12 +24,13 @@ hold almost everywhere.
 
 ## Main declarations
 
-* `MvPolynomial.measurable_eval` — evaluation is measurable in the coordinates.
-* `MvPolynomial.measurableSet_setOfPred_eval_eq_zero` — the zero locus of a multivariate
+* {forward}`MvPolynomial.measurable_eval` — evaluation is measurable in the coordinates.
+* {forward}`MvPolynomial.measurableSet_setOfPred_eval_eq_zero` — the zero locus of a multivariate
   polynomial is measurable.
-* `MvPolynomial.measure_pi_setOfPred_eval_eq_zero` — the zero locus of a nonzero multivariate
-  polynomial is null for a finite product of σ-finite measures without atoms.
-* `MvPolynomial.volume_setOfPred_eval_eq_zero` — the same for the product `volume`.
+* {forward}`MvPolynomial.measure_pi_setOfPred_eval_eq_zero` — the zero locus of a nonzero
+  multivariate polynomial is null for a finite product of σ-finite measures without atoms.
+* {forward}`MvPolynomial.volume_setOfPred_eval_eq_zero` — the same for the product
+  {name}`MeasureTheory.MeasureSpace.volume`.
 -/
 
 public section
@@ -61,7 +65,7 @@ section Null
 variable {R ι : Type*} [CommRing R] [IsDomain R] [MeasurableSpace R] [MeasurableSingletonClass R]
   [MeasurableAdd₂ R] [MeasurableMul₂ R]
 
-/-- The zero locus of a nonzero polynomial in `n` variables is null for a product of σ-finite
+/-- The zero locus of a nonzero polynomial in {lean}`n` variables is null for a product of σ-finite
 measures without atoms. -/
 private theorem measure_pi_setOfPred_eval_eq_zero_fin :
     ∀ (n : ℕ) (μ : Fin n → Measure R) [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
@@ -126,8 +130,8 @@ theorem measure_pi_setOfPred_eval_eq_zero [Fintype ι] (μ : ι → Measure R)
 
 end Null
 
-/-- The zero locus of a nonzero multivariate polynomial is `volume`-null when `volume` is a
-σ-finite measure without atoms; for instance, for real polynomials and Lebesgue measure. -/
+/-- The zero locus of a nonzero multivariate polynomial is {name}`volume`-null when {name}`volume`
+is a σ-finite measure without atoms; for instance, for real polynomials and Lebesgue measure. -/
 theorem volume_setOfPred_eval_eq_zero {R ι : Type*} [CommRing R] [IsDomain R] [MeasureSpace R]
     [MeasurableSingletonClass R] [MeasurableAdd₂ R] [MeasurableMul₂ R]
     [SigmaFinite (volume : Measure R)] [NullSingletonClass (volume : Measure R)] [Fintype ι]

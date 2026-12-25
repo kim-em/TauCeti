@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Sort
 public import TauCeti.Data.Finsupp.OrderedCoupling.Uniqueness
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Duality
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Uncrossing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone finite transportation matrices
@@ -19,10 +22,14 @@ cost-minimizing matrix. Its lower-rectangle masses are the minima of the margina
 masses, so the monotone matrix is unique and minimizes every Monge cost. Negative costs and
 zero marginal masses are allowed.
 
-* `IsMonotone.sum_le_le_eq_min` gives the cumulative rectangle formula.
-* `existsUnique_isMonotone` gives the unique monotone plan with prescribed marginals.
-* `exists_isMonotone_forall_cost_le` produces a monotone Monge-cost minimizer.
-* `IsMonotone.forall_cost_le` shows that every monotone plan minimizes every Monge cost.
+* {forward (full := TauCeti.TransportMatrix.IsMonotone.sum_le_le_eq_min)}`IsMonotone.sum_le_le_eq_min`
+  gives the cumulative rectangle formula.
+* {forward (full := TauCeti.TransportMatrix.existsUnique_isMonotone)}`existsUnique_isMonotone` gives
+  the unique monotone plan with prescribed marginals.
+* {forward (full := TauCeti.TransportMatrix.exists_isMonotone_forall_cost_le)}`exists_isMonotone_forall_cost_le`
+  produces a monotone Monge-cost minimizer.
+* {forward (full := TauCeti.TransportMatrix.IsMonotone.forall_cost_le)}`IsMonotone.forall_cost_le`
+  shows that every monotone plan minimizes every Monge cost.
 -/
 
 public section

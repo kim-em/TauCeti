@@ -25,80 +25,90 @@ import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.UniformSpace.Ascoli
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures with small Newton variance are close to their root counting measures
 
-Let `σ = μ - ν` be a signed measure on `ℂ`, given by two finite measures `μ` and `ν` carried by
-the closed disc of radius `R`, with total mass `μ(ℂ) - ν(ℂ) = m`. Its moments `Mₖ = ∫ wᵏ dσ`
-determine, through Newton's identities, the monic polynomial `P_σ = TauCeti.newtonPolynomial M m`
-whose roots `R_σ`, counted with multiplicity, have power sums `M₁, …, Mₘ`. When `σ` is the
-counting measure of `m` points, `R_σ` consists of these points. This file proves the
-corresponding **compact moment lemma**: if the negative part `ν` has small mass and the *Newton
-variance* `∫ |P_σ(w)|² dμ(w)` is small, then `σ` is uniformly close, in the bounded-Lipschitz
-distance, to the counting measure `∑_{V ∈ R_σ} δ_V` of the roots of `P_σ`
-(`TauCeti.exists_forall_abs_integral_sub_sum_roots_le`). The tolerance depends only on `m`, `R`
-and the required accuracy; no rate is asserted. The same holds against any fixed continuous test
-function (`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`), for instance the mixed
-monomials `wˡ * conj w`, which compares the mixed moments `∫ wˡ * conj w dσ` with
-`∑_{V ∈ R_σ} Vˡ * conj V`.
+Let $`\sigma = \mu - \nu` be a signed measure on $`\mathbb{C}`, given by two finite measures $`\mu`
+and $`\nu` carried by the closed disc of radius $`R`, with total mass
+$`\mu(\mathbb{C}) - \nu(\mathbb{C}) = m`. Its moments $`M_k = \int w^k \, d\sigma` determine,
+through Newton's identities, the monic polynomial $`P_{\sigma}` = {name}`TauCeti.newtonPolynomial`
+applied to $`M` and $`m` whose roots $`R_{\sigma}`, counted with multiplicity, have power sums
+$`M_1, \ldots, M_m`. When $`\sigma` is the counting measure of $`m` points, $`R_{\sigma}` consists
+of these points. This file proves the corresponding *compact moment lemma*: if the negative part
+$`\nu` has small mass and the *Newton variance* $`\int |P_{\sigma}(w)|^2 \, d\mu(w)` is small, then
+$`\sigma` is uniformly close, in the bounded-Lipschitz distance, to the counting measure
+$`\sum_{V \in R_{\sigma}} \delta_V` of the roots of $`P_{\sigma}`
+({forward}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le`). The tolerance depends only on
+$`m`, $`R` and the required accuracy; no rate is asserted. The same holds against any fixed
+continuous test function ({forward}`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`), for
+instance the mixed monomials $`w^l \cdot \operatorname{conj}(w)`, which compares the mixed moments
+$`\int w^l \cdot \operatorname{conj}(w) \, d\sigma` with
+$`\sum_{V \in R_{\sigma}} V^l \cdot \operatorname{conj}(V)`.
 
 In the large-parameter analysis of the Seiberg–Witten equations near a pseudoholomorphic curve,
-`σ` is the normalized curvature density on a normal disc, and these statements identify it with
-the counting measure of the algebraic roots of its moment polynomial, uniformly over the
+$`\sigma` is the normalized curvature density on a normal disc, and these statements identify it
+with the counting measure of the algebraic roots of its moment polynomial, uniformly over the
 fibres.
 
-The proof is by compactness. Along an ultrafilter, the measures `μ` and the root counting
+The proof is by compactness. Along an ultrafilter, the measures $`\mu` and the root counting
 measures converge narrowly (Prokhorov's theorem on a disc), the moments and the coefficients of
-`P_σ` converge, and both limits are carried by the finitely many roots of the limiting
-polynomial: for `μ` because the limiting Newton variance vanishes, for the roots by continuity.
-Both limits have the same first `m` moments, so they agree by the invertibility of the Vandermonde
-matrix (`TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support`, in
-`TauCeti.Probability.Moments.CompactDeterminacy`).
+$`P_{\sigma}` converge, and both limits are carried by the finitely many roots of the limiting
+polynomial: for $`\mu` because the limiting Newton variance vanishes, for the roots by continuity.
+Both limits have the same first $`m` moments, so they agree by the invertibility of the Vandermonde
+matrix ({name}`TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support`, in
+{module}`TauCeti.Probability.Moments.CompactDeterminacy`).
 
-**Small tails.** The measure `μ` need not be carried by the disc `B` of radius `R`: it suffices
-that its moments of order at most `m` are integrable and that its tails `∫_{Bᶜ} |w|ᵏ dμ`, `k ≤ m`,
-are small, with the Newton variance taken over `B`
-(`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le`); the compact moment
-lemma is its case of measures carried by `B`. Moving the mass of
-`μ` outside `B` to the origin gives the measure `μ|_B + μ(Bᶜ) δ₀`, carried by a disc. This changes
-the moments of order at most `m`, and the integrals of bounded test functions, only by amounts
-bounded by the tails. Along an ultrafilter the moments of both measures then have the same limit,
-the roots of the two Newton polynomials are matched within any prescribed distance by continuity of
-roots (`Polynomial.eventually_rel_roots_norm_sub_lt`), and the compactness argument applies to the
-moved measures. This covers densities positive everywhere with rapidly decaying tails, such as
-the dilated flux densities of plane vortices.
+*Small tails.* The measure $`\mu` need not be carried by the disc $`B` of radius $`R`: it suffices
+that its moments of order at most $`m` are integrable and that its tails
+$`\int_{B^c} |w|^k \, d\mu`, $`k \le m`, are small, with the Newton variance taken over $`B`
+({forward}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le`); the
+compact moment lemma is its case of measures carried by $`B`. Moving the mass of $`\mu` outside $`B`
+to the origin gives the measure $`\mu|_B + \mu(B^c) \delta_0`, carried by a disc. This changes the
+moments of order at most $`m`, and the integrals of bounded test functions, only by amounts bounded
+by the tails. Along an ultrafilter the moments of both measures then have the same limit, the roots
+of the two Newton polynomials are matched within any prescribed distance by continuity of roots
+({name}`Polynomial.eventually_rel_roots_norm_sub_lt`), and the compactness argument applies to the
+moved measures. This covers densities positive everywhere with rapidly decaying tails, such as the
+dilated flux densities of plane vortices.
 
-Independently of any smallness, the moments satisfy `|M_k| ≤ V Rᵏ` with `V = μ(ℂ) + ν(ℂ)`, so the
-`j`-th Newton coefficient `b_j` of the moments is at most `((V + 1) R)ʲ` and every root of `P_σ`
-lies in the disc of radius `2 (V + 1) R` (`TauCeti.norm_newtonCoeff_integral_pow_sub_le`,
-`TauCeti.norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub`). These bounds hold for every
-signed measure of bounded variation on the disc, before `P_σ` is known to describe its mass.
+Independently of any smallness, the moments satisfy $`|M_k| \le V R^k` with
+$`V = \mu(\mathbb{C}) + \nu(\mathbb{C})`, so the $`j`-th Newton coefficient $`b_j` of the moments is
+at most $`((V + 1) R)^j` and every root of $`P_{\sigma}` lies in the disc of radius $`2 (V + 1) R`
+({forward}`TauCeti.norm_newtonCoeff_integral_pow_sub_le`,
+{forward}`TauCeti.norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub`). These bounds hold for
+every signed measure of bounded variation on the disc, before $`P_{\sigma}` is known to describe its
+mass.
 
-The Newton variance is stable under perturbation of the moments: if a moment sequence `M` is
-within `δ Rᵏ` of a sequence `M'` with `‖M' k‖ ≤ V Rᵏ`, then the mean square of the Newton
-polynomial of `M` against a finite measure `μ` carried by the disc is at most twice that of `M'`
-plus `2 μ(ℂ) ((m + 1) δ ((2V + 3) R)ᵐ)²` (`TauCeti.integral_norm_eval_newtonPolynomial_sq_le`).
+The Newton variance is stable under perturbation of the moments: if a moment sequence $`M` is within
+$`\delta R^k` of a sequence $`M'` with $`\|M' k\| \le V R^k`, then the mean square of the Newton
+polynomial of $`M` against a finite measure $`\mu` carried by the disc is at most twice that of
+$`M'` plus $`2 \mu(\mathbb{C}) ((m + 1) \delta ((2V + 3) R)^m)^2`
+({forward}`TauCeti.integral_norm_eval_newtonPolynomial_sq_le`).
 
 ## Main results
 
-* `TauCeti.exists_forall_abs_integral_sub_sum_roots_le`: the compact moment lemma, in the
+* {forward}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le`: the compact moment lemma, in the
   bounded-Lipschitz distance.
-* `TauCeti.exists_forall_norm_integral_sub_sum_roots_le`: the same against a fixed continuous
-  test function.
-* `TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le`: the compact
-  moment lemma for measures with small tails outside the disc.
-* `TauCeti.norm_integral_pow_sub_le`: the moments of `σ` are bounded by `(μ(ℂ) + ν(ℂ)) Rᵏ`.
-* `TauCeti.norm_newtonCoeff_integral_pow_sub_le`,
-  `TauCeti.norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub`: the coefficients of `P_σ` and
-  its roots are bounded in terms of `R` and the bound `μ(ℂ) + ν(ℂ)` on the total variation of `σ`
-  alone.
-* `TauCeti.integral_norm_eval_newtonPolynomial_sq_le`: the Newton variance against a nearby
+* {forward}`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`: the same against a fixed
+  continuous test function.
+* {forward}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le`: the
+  compact moment lemma for measures with small tails outside the disc.
+* {forward}`TauCeti.norm_integral_pow_sub_le`: the moments of $`\sigma` are bounded by
+  $`(\mu(\mathbb{C}) + \nu(\mathbb{C})) R^k`.
+* {forward}`TauCeti.norm_newtonCoeff_integral_pow_sub_le`,
+  {forward}`TauCeti.norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub`: the coefficients of
+  $`P_{\sigma}` and its roots are bounded in terms of $`R` and the bound
+  $`\mu(\mathbb{C}) + \nu(\mathbb{C})` on the total variation of $`\sigma` alone.
+* {forward}`TauCeti.integral_norm_eval_newtonPolynomial_sq_le`: the Newton variance against a nearby
   moment sequence.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -113,14 +123,14 @@ namespace TauCeti
 
 /-! ### The compactness argument -/
 
-/-- The lower coefficients of `newtonPolynomial M m` (`TauCeti.newtonPolynomial_eq_monicOfCoeff`)
-depend continuously on `M`. -/
+/-- The lower coefficients of $`\operatorname{newtonPolynomial}(M, m)`
+({name}`TauCeti.newtonPolynomial_eq_monicOfCoeff`) depend continuously on $`M`. -/
 private lemma continuous_newtonPolynomial_lowerCoeff (m : ℕ) :
     Continuous fun (M : ℕ → ℂ) (i : Fin m) => (-1 : ℂ) ^ (m - i) * newtonCoeff M (m - i) :=
   continuous_pi fun _ => continuous_const.mul (continuous_newtonCoeff _)
 
 /-- The roots of the Newton polynomials of a convergent family of sequences stay in a bounded
-set, by Cauchy's bound `TauCeti.Polynomial.norm_lt_of_isRoot_monicOfCoeff`. -/
+set, by Cauchy's bound {name}`TauCeti.Polynomial.norm_lt_of_isRoot_monicOfCoeff`. -/
 private lemma exists_eventually_forall_mem_roots_norm_le {ι : Type*} {L : Filter ι}
     {M : ι → ℕ → ℂ} {M₀ : ℕ → ℂ} (hM : Tendsto M L (𝓝 M₀)) (m : ℕ) :
     ∃ B, 0 ≤ B ∧ ∀ᶠ i in L, ∀ r ∈ (newtonPolynomial (M i) m).roots, ‖r‖ ≤ B := by
@@ -134,8 +144,8 @@ private lemma exists_eventually_forall_mem_roots_norm_le {ι : Type*} {L : Filte
   simp only [Function.comp_apply] at hi
   linarith
 
-/-- The Newton variance integrands `|P_M(w)|²` of a convergent family of sequences `M` converge
-uniformly on discs. -/
+/-- The Newton variance integrands $`|P_M(w)|^2` of a convergent family of sequences {lean}`M`
+converge uniformly on discs. -/
 private lemma tendstoUniformlyOn_norm_eval_newtonPolynomial_sq {ι : Type*} {L : Filter ι}
     {M : ι → ℕ → ℂ} {M₀ : ℕ → ℂ} (hM : Tendsto M L (𝓝 M₀)) (m : ℕ) (B : ℝ) :
     TendstoUniformlyOn (fun i w => ‖(newtonPolynomial (M i) m).eval w‖ ^ 2)
@@ -149,8 +159,9 @@ private lemma tendstoUniformlyOn_norm_eval_newtonPolynomial_sq {ι : Type*} {L :
     (Φ := fun M w => ‖(newtonPolynomial M m).eval w‖ ^ 2) ((continuous_norm.comp hΦ).pow 2)
     (isCompact_closedBall 0 B) hM
 
-/-- The moments of `σ = μ - ν`, for finite measures carried by the closed disc of radius `R`,
-satisfy `|∫ wᵏ dσ| ≤ (μ(ℂ) + ν(ℂ)) Rᵏ`. -/
+/-- The moments of $`\sigma = \mu - \nu`, for finite measures carried by the closed disc of radius
+{lean}`R`, satisfy $`\left|\int w^k \, d\sigma\right| \le (\mu(\mathbb{C}) + \nu(\mathbb{C})) R^k`.
+-/
 theorem norm_integral_pow_sub_le {μ ν : Measure ℂ} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] {R : ℝ} (hμR : μ (closedBall 0 R)ᶜ = 0) (hνR : ν (closedBall 0 R)ᶜ = 0)
     (k : ℕ) : ‖∫ w, w ^ k ∂μ - ∫ w, w ^ k ∂ν‖ ≤ (μ.real univ + ν.real univ) * R ^ k := by
@@ -162,7 +173,7 @@ theorem norm_integral_pow_sub_le {μ ν : Measure ℂ} [IsFiniteMeasure μ]
     _ ≤ R ^ k * μ.real univ + R ^ k * ν.real univ := add_le_add (hbound hμR) (hbound hνR)
     _ = (μ.real univ + ν.real univ) * R ^ k := by ring
 
-/-- The moments of the signed measures `μ i - ν i`, carried by a disc and of eventually bounded
+/-- The moments of the signed measures $`\mu i - \nu i`, carried by a disc and of eventually bounded
 masses, converge along an ultrafilter. -/
 private lemma exists_tendsto_moments {ι : Type*} {U : Ultrafilter ι} {R : ℝ} (hR : 0 ≤ R)
     {μ ν : ι → Measure ℂ} [∀ i, IsFiniteMeasure (μ i)] [∀ i, IsFiniteMeasure (ν i)]
@@ -179,8 +190,8 @@ private lemma exists_tendsto_moments {ι : Type*} {U : Ultrafilter ι} {R : ℝ}
   choose M₀ hM₀ using hlim
   exact ⟨M₀, tendsto_pi_nhds.2 hM₀⟩
 
-/-- The root counting measure of the Newton polynomial of the moments of `μ - ν` has total mass
-`m`, and moments of order at most `m` equal those of `μ - ν`. -/
+/-- The root counting measure of the Newton polynomial of the moments of $`\mu - \nu` has total mass
+{lean}`m`, and moments of order at most {lean}`m` equal those of $`\mu - \nu`. -/
 private lemma integral_pow_sum_roots_newtonPolynomial {μ ν : Measure ℂ}
     {m : ℕ} (hmass : μ.real univ - ν.real univ = m) {k : ℕ} (hk : k ≤ m) :
     ∫ w, w ^ k ∂((newtonPolynomial (fun k => ∫ w, w ^ k ∂μ - ∫ w, w ^ k ∂ν) m).roots.map
@@ -192,7 +203,7 @@ private lemma integral_pow_sum_roots_newtonPolynomial {μ ν : Measure ℂ}
     exact_mod_cast hmass.symm
   · exact sum_map_pow_roots_newtonPolynomial _ hk₀ hk
 
-/-- Along an ultrafilter, the moments converge, and the measures `μ i` and the root counting
+/-- Along an ultrafilter, the moments converge, and the measures $`\mu i` and the root counting
 measures of the Newton polynomials converge narrowly to limits carried by a common disc. -/
 private lemma exists_tendsto_finiteMeasure_roots {ι : Type*} {U : Ultrafilter ι} {m : ℕ} {R : ℝ}
     (hR : 0 ≤ R) {μ ν : ι → Measure ℂ} [∀ i, IsFiniteMeasure (μ i)] [∀ i, IsFiniteMeasure (ν i)]
@@ -232,7 +243,7 @@ private lemma exists_tendsto_finiteMeasure_roots {ι : Type*} {U : Ultrafilter �
     hτB.mono fun i hi => ⟨hi, by simp [hτ]⟩
   exact ⟨M₀, B, ρ, ρ', hM, hμB, hτB, hρB, hρ'B, hρ, hρ'⟩
 
-/-- Two finite measures carried by a disc, with the same moments of order at most `m` and with
+/-- Two finite measures carried by a disc, with the same moments of order at most {lean}`m` and with
 vanishing mean squared value of the Newton polynomial of these moments, are equal. -/
 private lemma measure_eq_of_integral_pow_eq_of_integral_norm_eval_newtonPolynomial_sq_eq_zero
     {M₀ : ℕ → ℂ} {m : ℕ} {B : ℝ} {ρ ρ' : Measure ℂ} [IsFiniteMeasure ρ] [IsFiniteMeasure ρ']
@@ -254,9 +265,9 @@ private lemma measure_eq_of_integral_pow_eq_of_integral_norm_eval_newtonPolynomi
     P₀.roots.toFinset (hroots₀ hρB hρvar) (hroots₀ hρ'B hρ'var) fun k hk => by
       rw [hρmom k (by omega), hρ'mom k (by omega)]
 
-/-- If the measures `μ i` and the root counting measures `τ i` converge narrowly to limits carried
-by a disc and the Newton variances tend to zero, then the signed integrals minus the root sums tend
-to zero. -/
+/-- If the measures $`\mu i` and the root counting measures $`\tau i` converge narrowly to limits
+carried by a disc and the Newton variances tend to zero, then the signed integrals minus the root
+sums tend to zero. -/
 private theorem tendsto_integral_sub_sum_roots_of_tendsto_finiteMeasure {𝕜 : Type*} [RCLike 𝕜]
     {ι : Type*} {U : Ultrafilter ι} {m : ℕ} {R : ℝ} {μ ν : ι → Measure ℂ}
     [∀ i, IsFiniteMeasure (μ i)] [∀ i, IsFiniteMeasure (ν i)]
@@ -353,9 +364,9 @@ private theorem tendsto_integral_sub_sum_roots {𝕜 : Type*} [RCLike 𝕜] {ι 
     (fun _ => rfl) hM hμB hτB hρB hρ'B hρ hρ'
 
 /-- The sequential form of the compactness core, used for
-`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`: for data whose negative masses and Newton
-variances are at most `1 / (n + 1)`, some index satisfies any required accuracy, against test
-functions converging uniformly on discs along an ultrafilter. -/
+{forward}`TauCeti.exists_forall_norm_integral_sub_sum_roots_le`: for data whose negative masses and
+Newton variances are at most $`1 / (n + 1)`, some index satisfies any required accuracy, against
+test functions converging uniformly on discs along an ultrafilter. -/
 private lemma exists_norm_integral_sub_sum_roots_lt {𝕜 : Type*} [RCLike 𝕜] {m : ℕ} {R : ℝ}
     {μ ν : ℕ → Measure ℂ} [∀ n, IsFiniteMeasure (μ n)] [∀ n, IsFiniteMeasure (ν n)]
     (hμR : ∀ n, μ n (closedBall 0 R)ᶜ = 0) (hνR : ∀ n, ν n (closedBall 0 R)ᶜ = 0)
@@ -378,13 +389,15 @@ private lemma exists_norm_integral_sub_sum_roots_lt {𝕜 : Type*} [RCLike 𝕜]
     (squeeze_zero (fun n => integral_nonneg fun w => by positivity) hvar hδ) hf hg hfg
   simpa using (Metric.tendsto_nhds.1 h ε hε).exists
 
-/-- **The compact moment lemma against a fixed continuous test function.** For a continuous
-`g : ℂ → 𝕜` and every accuracy `ε > 0` there is a tolerance `δ > 0`, depending only on `g`, `m`,
-`R` and `ε`, with the following property. If `σ = μ - ν` is a signed measure on `ℂ`, given by
-finite measures `μ`, `ν` carried by the closed disc of radius `R`, with total mass `m`, negative
-mass `ν(ℂ)` at most `δ` and Newton variance `∫ |P(w)|² dμ(w)` at most `δ`, then the integral of
-`g` against `σ` is within `ε` of the sum of `g` over the roots of `P`. For
-`g(w) = wˡ * conj w` this compares the mixed moments of `σ` with those of the roots. -/
+/-- *The compact moment lemma against a fixed continuous test function.* For a continuous
+$`g : \mathbb{C} \to \mathbb{k}` and every accuracy $`\varepsilon > 0` there is a tolerance
+$`\delta > 0`, depending only on {lean}`g`, {lean}`m`, {lean}`R` and {lean}`ε`, with the following
+property. If $`\sigma = \mu - \nu` is a signed measure on $`\mathbb{C}`, given by finite measures
+$`\mu`, $`\nu` carried by the closed disc of radius {lean}`R`, with total mass {lean}`m`, negative
+mass $`\nu(\mathbb{C})` at most $`\delta` and Newton variance $`\int |P(w)|^2 \, d\mu(w)` at most
+$`\delta`, then the integral of {lean}`g` against $`\sigma` is within {lean}`ε` of the sum of
+{lean}`g` over the roots of $`P`. For $`g(w) = w^l \cdot \operatorname{conj}(w)` this compares the
+mixed moments of $`\sigma` with those of the roots. -/
 theorem exists_forall_norm_integral_sub_sum_roots_le {𝕜 : Type*} [RCLike 𝕜] (m : ℕ) (R : ℝ)
     {g : ℂ → 𝕜} (hg : Continuous g) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ (μ ν : Measure ℂ) [IsFiniteMeasure μ] [IsFiniteMeasure ν],
@@ -408,8 +421,8 @@ section Tail
 
 variable {μ : Measure ℂ} {R : ℝ}
 
-/-- Moving the mass outside the closed disc `B` of radius `R` to the origin changes the `k`-th
-moment of `μ` by at most `μ(Bᶜ) + ∫_{Bᶜ} |w|ᵏ dμ`. -/
+/-- Moving the mass outside the closed disc $`B` of radius {lean}`R` to the origin changes the
+{lean}`k`-th moment of {lean}`μ` by at most $`\mu(B^c) + \int_{B^c} |w|^k \, d\mu`. -/
 private lemma norm_integral_pow_sub_integral_restrict_add_smul_dirac_le {k : ℕ}
     (hk : Integrable (fun w : ℂ => w ^ k) μ) :
     ‖∫ w, w ^ k ∂μ -
@@ -426,8 +439,8 @@ private lemma norm_integral_pow_sub_integral_restrict_add_smul_dirac_le {k : ℕ
 
 end Tail
 
-/-- If two families of sequences converge to the same limit, the sums of `1`-Lipschitz functions
-over the roots of their Newton polynomials of degree `m`, counted with multiplicity, become
+/-- If two families of sequences converge to the same limit, the sums of $`1`-Lipschitz functions
+over the roots of their Newton polynomials of degree {lean}`m`, counted with multiplicity, become
 close. -/
 private lemma tendsto_sum_map_roots_newtonPolynomial_sub {ι : Type*} {L : Filter ι} {m : ℕ}
     {M M' : ι → ℕ → ℂ} {M₀ : ℕ → ℂ} (hM : Tendsto M L (𝓝 M₀)) (hM' : Tendsto M' L (𝓝 M₀))
@@ -465,10 +478,10 @@ private lemma tendsto_sum_map_roots_newtonPolynomial_sub {ι : Type*} {L : Filte
       rw [← two_mul, ← mul_assoc, mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
 
-/-- Along a filter, let the moments of order `k ≤ m` of `μ i` be integrable with tails outside the
-closed disc `B` of radius `R` tending to zero. If the moments of `μ i - ν i` with the mass of `μ i`
-outside `B` moved to the origin converge to `M₀`, then so do the sequences that take the moments of
-`μ i - ν i` itself in the orders `k ≤ m`. -/
+/-- Along a filter, let the moments of order $`k \le m` of $`\mu i` be integrable with tails outside
+the closed disc $`B` of radius {lean}`R` tending to zero. If the moments of $`\mu i - \nu i` with
+the mass of $`\mu i` outside $`B` moved to the origin converge to {lean}`M₀`, then so do the
+sequences that take the moments of $`\mu i - \nu i` itself in the orders $`k \le m`. -/
 private lemma tendsto_ite_moments_of_tendsto_setIntegral_compl {ι : Type*} {L : Filter ι}
     {m : ℕ} {R : ℝ} {μ ν : ι → Measure ℂ}
     (hint : ∀ i, ∀ k ≤ m, Integrable (fun w : ℂ => w ^ k) (μ i))
@@ -488,10 +501,11 @@ private lemma tendsto_ite_moments_of_tendsto_setIntegral_compl {ι : Type*} {L :
     simpa [hk] using hk'.add hdiff
   · simpa [hk] using hk'
 
-/-- Along a filter, let the mass of `μ i` outside the closed disc `B` of radius `R` tend to zero,
-and let `M' i` and `Mt i` converge to the same limit. If the variances of the Newton polynomials of
-the `Mt i` against `μ i` over `B` tend to zero, so do the variances of those of the `M' i` against
-`μ i` with its mass outside `B` moved to the origin. -/
+/-- Along a filter, let the mass of $`\mu i` outside the closed disc $`B` of radius {lean}`R` tend
+to zero, and let $`M'(i)` and $`\operatorname{Mt}(i)` converge to the same limit. If the variances
+of the Newton polynomials of the $`\operatorname{Mt}(i)` against $`\mu i` over $`B` tend to zero, so
+do the variances of those of the $`M'(i)` against $`\mu i` with its mass outside $`B` moved to the
+origin. -/
 private lemma tendsto_integral_norm_eval_sq_restrict_add_smul_dirac {ι : Type*} {L : Filter ι}
     {m : ℕ} {R R₀ C : ℝ} (hR₀ : 0 ≤ R₀) (hBR₀ : closedBall (0 : ℂ) R ⊆ closedBall 0 R₀)
     {μ : ι → Measure ℂ} [∀ i, IsFiniteMeasure (μ i)] {M' Mt : ι → ℕ → ℂ} {M₀ : ℕ → ℂ}
@@ -540,10 +554,11 @@ private lemma tendsto_integral_norm_eval_sq_restrict_add_smul_dirac {ι : Type*}
   ring
 
 /-- The compactness core of the moment lemma with small tails, along an ultrafilter: the mass of
-`μ i` outside the closed disc `B` of radius `R` is moved to the origin, which changes the moments
-of order at most `m`, the Newton polynomials and the integrals of bounded test functions only by
-amounts tending to zero, and the core `TauCeti.tendsto_integral_sub_sum_roots` applies to the
-resulting measures, carried by a disc. -/
+$`\mu i` outside the closed disc $`B` of radius {lean}`R` is moved to the origin, which changes the
+moments of order at most {lean}`m`, the Newton polynomials and the integrals of bounded test
+functions only by amounts tending to zero, and the core
+{name}`TauCeti.tendsto_integral_sub_sum_roots` applies to the resulting measures, carried by a disc.
+-/
 private theorem tendsto_integral_sub_sum_roots_of_tendsto_setIntegral_compl {ι : Type*}
     {U : Ultrafilter ι} {m : ℕ} {R : ℝ} {μ ν : ι → Measure ℂ} [∀ i, IsFiniteMeasure (μ i)]
     [∀ i, IsFiniteMeasure (ν i)] (hint : ∀ i, ∀ k ≤ m, Integrable (fun w : ℂ => w ^ k) (μ i))
@@ -604,16 +619,18 @@ private theorem tendsto_integral_sub_sum_roots_of_tendsto_setIntegral_compl {ι 
   rw [hPM i]
   ring
 
-/-- **The compact moment lemma with small tails.** For every accuracy `ε > 0` there is a tolerance
-`δ > 0`, depending only on `m`, `R` and `ε`, with the following property. Let `σ = μ - ν` be a
-signed measure on `ℂ`, given by finite measures `μ` and `ν`, with `ν` carried by the closed disc
-`B` of radius `R` and `μ` having integrable moments `∫ wᵏ dμ` of order `k ≤ m`, small tails
-`∫_{Bᶜ} |w|ᵏ dμ ≤ δ` for `k ≤ m`, total mass `μ(ℂ) - ν(ℂ) = m`, negative mass `ν(ℂ) ≤ δ`, and
-Newton variance over the disc `∫_B |P(w)|² dμ(w) ≤ δ`, where `P` is the Newton polynomial of
-degree `m` of the moments `∫ wᵏ dσ`. Then for every `1`-Lipschitz `f : ℂ → ℝ` bounded by `1`, the
-integral of `f` against `σ` is within `ε` of the sum of `f` over the roots of `P`, counted with
-multiplicity. For measures carried by `B` this is
-`TauCeti.exists_forall_abs_integral_sub_sum_roots_le`. -/
+/-- *The compact moment lemma with small tails.* For every accuracy $`\varepsilon > 0` there is a
+tolerance $`\delta > 0`, depending only on {lean}`m`, {lean}`R` and {lean}`ε`, with the following
+property. Let $`\sigma = \mu - \nu` be a signed measure on $`\mathbb{C}`, given by finite measures
+$`\mu` and $`\nu`, with $`\nu` carried by the closed disc $`B` of radius {lean}`R` and $`\mu` having
+integrable moments $`\int w^k \, d\mu` of order $`k \le m`, small tails
+$`\int_{B^c} |w|^k \, d\mu \le \delta` for $`k \le m`, total mass
+$`\mu(\mathbb{C}) - \nu(\mathbb{C}) = m`, negative mass $`\nu(\mathbb{C}) \le \delta`, and Newton
+variance over the disc $`\int_B |P(w)|^2 \, d\mu(w) \le \delta`, where $`P` is the Newton polynomial
+of degree {lean}`m` of the moments $`\int w^k \, d\sigma`. Then for every $`1`-Lipschitz
+$`f : \mathbb{C} \to \mathbb{R}` bounded by $`1`, the integral of $`f` against $`\sigma` is within
+{lean}`ε` of the sum of $`f` over the roots of $`P`, counted with multiplicity. For measures carried
+by $`B` this is {forward}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le`. -/
 theorem exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le (m : ℕ) (R : ℝ)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ (μ ν : Measure ℂ) [IsFiniteMeasure μ] [IsFiniteMeasure ν],
@@ -652,17 +669,18 @@ theorem exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le (m :
   rw [Real.dist_eq, sub_zero] at hn
   exact (hfε n).not_gt hn
 
-/-- **The compact moment lemma.** For every accuracy `ε > 0` there is a tolerance `δ > 0`,
-depending only on `m`, `R` and `ε`, with the following property. Let `σ = μ - ν` be a signed
-measure on `ℂ`, given by finite measures `μ`, `ν` carried by the closed disc of radius `R`,
-with total mass `μ(ℂ) - ν(ℂ) = m`, negative mass `ν(ℂ) ≤ δ`, and Newton variance
-`∫ |P(w)|² dμ(w) ≤ δ`, where `P` is the Newton polynomial of degree `m` of the moments
-`∫ wᵏ dσ`. Then for every `1`-Lipschitz `f : ℂ → ℝ` bounded by `1`, the integral of `f`
-against `σ` is within `ε` of the sum of `f` over the roots of `P`, counted with multiplicity.
-That is, `σ` is within `ε` of the counting measure of these roots in the bounded-Lipschitz
-distance. It is the case of
-`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le` for measures
-carried by the disc, where the tails vanish. -/
+/-- *The compact moment lemma.* For every accuracy $`\varepsilon > 0` there is a tolerance
+$`\delta > 0`, depending only on {lean}`m`, {lean}`R` and {lean}`ε`, with the following property.
+Let $`\sigma = \mu - \nu` be a signed measure on $`\mathbb{C}`, given by finite measures $`\mu`,
+$`\nu` carried by the closed disc of radius {lean}`R`, with total mass
+$`\mu(\mathbb{C}) - \nu(\mathbb{C}) = m`, negative mass $`\nu(\mathbb{C}) \le \delta`, and Newton
+variance $`\int |P(w)|^2 \, d\mu(w) \le \delta`, where $`P` is the Newton polynomial of degree
+{lean}`m` of the moments $`\int w^k \, d\sigma`. Then for every $`1`-Lipschitz
+$`f : \mathbb{C} \to \mathbb{R}` bounded by $`1`, the integral of $`f` against $`\sigma` is within
+{lean}`ε` of the sum of $`f` over the roots of $`P`, counted with multiplicity. That is, $`\sigma`
+is within {lean}`ε` of the counting measure of these roots in the bounded-Lipschitz distance. It is
+the case of {name}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le` for
+measures carried by the disc, where the tails vanish. -/
 theorem exists_forall_abs_integral_sub_sum_roots_le (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ (μ ν : Measure ℂ) [IsFiniteMeasure μ] [IsFiniteMeasure ν],
       μ (closedBall 0 R)ᶜ = 0 → ν (closedBall 0 R)ᶜ = 0 →
@@ -684,10 +702,10 @@ theorem exists_forall_abs_integral_sub_sum_roots_le (m : ℕ) (R : ℝ) {ε : �
 
 /-! ### Bounds from the total variation -/
 
-/-- **Newton coefficients of a signed measure on a disc.** Let `σ = μ - ν` be given by finite
-measures carried by the closed disc of radius `R ≥ 0`, with total variation at most
-`V = μ(ℂ) + ν(ℂ)`. The `j`-th Newton coefficient of the moments `∫ wᵏ dσ` is bounded by
-`((V + 1) R)ʲ`. -/
+/-- *Newton coefficients of a signed measure on a disc.* Let $`\sigma = \mu - \nu` be given by
+finite measures carried by the closed disc of radius $`R \ge 0`, with total variation at most
+$`V = \mu(\mathbb{C}) + \nu(\mathbb{C})`. The {lean}`j`-th Newton coefficient of the moments
+$`\int w^k \, d\sigma` is bounded by $`((V + 1) R)^j`. -/
 theorem norm_newtonCoeff_integral_pow_sub_le {μ ν : Measure ℂ} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] {R : ℝ} (hR : 0 ≤ R) (hμR : μ (closedBall 0 R)ᶜ = 0)
     (hνR : ν (closedBall 0 R)ᶜ = 0) (j : ℕ) :
@@ -695,10 +713,10 @@ theorem norm_newtonCoeff_integral_pow_sub_le {μ ν : Measure ℂ} [IsFiniteMeas
       ((μ.real univ + ν.real univ + 1) * R) ^ j :=
   norm_newtonCoeff_le (by positivity) hR fun k _ _ => norm_integral_pow_sub_le hμR hνR k
 
-/-- **Roots of the Newton polynomial of a signed measure on a disc.** Let `σ = μ - ν` be given by
-finite measures carried by the closed disc of radius `R ≥ 0`, with total variation at most
-`V = μ(ℂ) + ν(ℂ)`. Every root of the Newton polynomial of degree `m` of the moments `∫ wᵏ dσ` lies
-in the closed disc of radius `2 (V + 1) R`. -/
+/-- *Roots of the Newton polynomial of a signed measure on a disc.* Let $`\sigma = \mu - \nu` be
+given by finite measures carried by the closed disc of radius $`R \ge 0`, with total variation at
+most $`V = \mu(\mathbb{C}) + \nu(\mathbb{C})`. Every root of the Newton polynomial of degree
+{lean}`m` of the moments $`\int w^k \, d\sigma` lies in the closed disc of radius $`2 (V + 1) R`. -/
 theorem norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub {μ ν : Measure ℂ}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] {R : ℝ} (hR : 0 ≤ R) (hμR : μ (closedBall 0 R)ᶜ = 0)
     (hνR : ν (closedBall 0 R)ᶜ = 0) {m : ℕ} {z : ℂ}
@@ -707,11 +725,12 @@ theorem norm_le_of_mem_roots_newtonPolynomial_integral_pow_sub {μ ν : Measure 
   norm_le_of_mem_roots_newtonPolynomial (by positivity) hR
     (fun k _ _ => norm_integral_pow_sub_le hμR hνR k) hz
 
-/-- **Newton variance against a nearby moment sequence.** Let `μ` be a finite measure carried by
-the closed disc of radius `R`, and let `M`, `M'` be sequences with `‖M' k‖ ≤ V Rᵏ` and
-`‖M k - M' k‖ ≤ δ Rᵏ` for `1 ≤ k ≤ m`, where `V ≥ 0` and `0 ≤ δ ≤ 1`. Then the mean square
-`∫ |P(w)|² dμ` of the Newton polynomial `P` of degree `m` of `M` is at most twice that of the
-Newton polynomial of `M'`, plus `2 μ(ℂ) ((m + 1) δ ((2V + 3) R)ᵐ)²`. -/
+/-- *Newton variance against a nearby moment sequence.* Let {lean}`μ` be a finite measure carried by
+the closed disc of radius {lean}`R`, and let {lean}`M`, {lean}`M'` be sequences with
+$`\|M' k\| \le V R^k` and $`\|M k - M' k\| \le \delta R^k` for $`1 \le k \le m`, where $`V \ge 0`
+and $`0 \le \delta \le 1`. Then the mean square $`\int |P(w)|^2 \, d\mu` of the Newton polynomial
+$`P` of degree {lean}`m` of {lean}`M` is at most twice that of the Newton polynomial of {lean}`M'`,
+plus $`2 \mu(\mathbb{C}) ((m + 1) \delta ((2V + 3) R)^m)^2`. -/
 theorem integral_norm_eval_newtonPolynomial_sq_le {μ : Measure ℂ} [IsFiniteMeasure μ]
     {R V δ : ℝ} (hV : 0 ≤ V) (hδ₀ : 0 ≤ δ) (hδ : δ ≤ 1)
     (hμR : μ (closedBall 0 R)ᶜ = 0) {M M' : ℕ → ℂ} {m : ℕ}

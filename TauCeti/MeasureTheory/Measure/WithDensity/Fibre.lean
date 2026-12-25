@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Distributions under a product disintegration with constant fibre mass
 
-If `T : X × Y → Z` transports a product measure to `μ`, weighting `μ` and then evaluating a
-function constant on each `Y`-slice of `T` only changes the law by the mass of the weight along
-that slice. In particular a constant fibre mass gives a scalar multiple of the unweighted law.
+If $`T : X \times Y \to Z` transports a product measure to $`\mu`, weighting $`\mu` and then
+evaluating a function constant on each $`Y`-slice of $`T` only changes the law by the mass of the
+weight along that slice. In particular a constant fibre mass gives a scalar multiple of the
+unweighted law.
 -/
 
 public section
@@ -22,9 +25,10 @@ open scoped ENNReal
 
 namespace MeasureTheory.MeasurePreserving
 
-/-- Suppose `T` unfolds `μ` into `m × ν`, and `f (T (x, y)) = g x`. Under a density `β` on `μ`
-whose integral along the slices of `T` is constantly `c`, `f` has the same distribution as `g`
-under `c • m`. The identity also holds for zero or infinite fibre mass. -/
+/-- Suppose {lean}`T` unfolds {lean}`μ` into $`m \times \nu`, and {lean}`∀ x y, f (T (x, y)) = g x`.
+Under a density {lean}`β` on {lean}`μ` whose integral along the slices of {lean}`T` is constantly
+{lean}`c`, {lean}`f` has the same distribution as {lean}`g` under $`c \cdot m`. The identity also
+holds for zero or infinite fibre mass. -/
 theorem identDistrib_withDensity_of_lintegral_const {X Y Z E : Type*}
     [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z] [MeasurableSpace E]
     {m : Measure X} {ν : Measure Y} [SFinite ν] {μ : Measure Z}

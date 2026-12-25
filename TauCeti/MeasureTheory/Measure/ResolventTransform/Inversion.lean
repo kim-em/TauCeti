@@ -19,42 +19,46 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes inversion for the resolvent transform
 
-For a finite measure `μ` on the real line, integrating the imaginary part of its resolvent
+For a finite measure $`\mu` on the real line, integrating the imaginary part of its resolvent
 transform along a horizontal segment and letting the segment approach the real axis recovers the
 mass of the corresponding interval, with half weight at the two endpoints:
 
-`π⁻¹ ∫_a^b Im m_μ(x + iη) dx → μ (a, b) + (μ {a} + μ {b}) / 2` as `η → 0⁺`, for `a < b`.
+$`\pi^{-1} \int_a^b \operatorname{Im} m_\mu(x + i\eta)\, dx \to \mu(a, b) + (\mu\{a\} + \mu\{b\}) / 2`
+as $`\eta \to 0^+`, for $`a < b`.
 
-The proof integrates the Poisson kernel in `x` first, which gives a difference of arctangents
-(`Real.integral_div_sub_sq_add_sq`), and then applies dominated convergence in the measure
-variable, using `Real.tendsto_intervalIntegral_upperHalfPlanePoissonKernel`. A finite measure
-on `ℝ` is determined by the imaginary part of its resolvent transform on the upper half-plane,
-and, since the transform is analytic off the real axis, by its values on any set accumulating at a
-nonreal point. This uniqueness is what lets limits of resolvent transforms identify limiting
-spectral laws.
+The proof integrates the Poisson kernel in $`x` first, which gives a difference of arctangents
+({name}`Real.integral_div_sub_sq_add_sq`), and then applies dominated convergence in the measure
+variable, using {name}`Real.tendsto_intervalIntegral_upperHalfPlanePoissonKernel`. A finite measure
+on $`\mathbb{R}` is determined by the imaginary part of its resolvent transform on the upper
+half-plane, and, since the transform is analytic off the real axis, by its values on any set
+accumulating at a nonreal point. This uniqueness is what lets limits of resolvent transforms
+identify limiting spectral laws.
 
-We use Mathlib's `MeasureTheory.resolventTransform`, with sign `(x - z)⁻¹`, not
-`(z - x)⁻¹`. No moment assumptions are needed.
+We use Mathlib's {name}`MeasureTheory.resolventTransform`, with sign $`(x - z)^{-1}`, not
+$`(z - x)^{-1}`. No moment assumptions are needed.
 
 ## Main declarations
 
-* `MeasureTheory.intervalIntegral_im_resolventTransform`: the integral of the imaginary part of
-  the transform along a horizontal segment, as an integral of arctangent differences.
-* `MeasureTheory.tendsto_intervalIntegral_im_resolventTransform`: Stieltjes inversion.
-* `MeasureTheory.Measure.ext_of_im_resolventTransform` and
-  `MeasureTheory.Measure.ext_of_resolventTransform`: a finite measure on `ℝ` is determined by its
-  transform on the upper half-plane.
-* `MeasureTheory.Measure.ext_of_frequently_resolventTransform_eq`: a finite measure is determined
-  by its transform on any set accumulating at a nonreal point, such as the positive imaginary
-  axis (`MeasureTheory.Measure.ext_of_resolventTransform_mul_I`).
+* {forward}`MeasureTheory.intervalIntegral_im_resolventTransform`: the integral of the imaginary
+  part of the transform along a horizontal segment, as an integral of arctangent differences.
+* {forward}`MeasureTheory.tendsto_intervalIntegral_im_resolventTransform`: Stieltjes inversion.
+* {forward}`MeasureTheory.Measure.ext_of_im_resolventTransform` and
+  {forward}`MeasureTheory.Measure.ext_of_resolventTransform`: a finite measure on $`\mathbb{R}` is
+  determined by its transform on the upper half-plane.
+* {forward}`MeasureTheory.Measure.ext_of_frequently_resolventTransform_eq`: a finite measure is
+  determined by its transform on any set accumulating at a nonreal point, such as the positive
+  imaginary axis ({forward}`MeasureTheory.Measure.ext_of_resolventTransform_mul_I`).
 
 ## References
 
-* Anderson, Guionnet and Zeitouni, *An Introduction to Random Matrices*, §2.4.1,
+* Anderson, Guionnet and Zeitouni, _An Introduction to Random Matrices_, §2.4.1,
   Theorem 2.4.3.
 -/
 
@@ -70,8 +74,8 @@ namespace MeasureTheory
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
 /-- Integrating the imaginary part of the resolvent transform along the horizontal segment from
-`a + iη` to `b + iη` gives the integral of a difference of arctangents. For `η = 0` both sides
-vanish. -/
+$`a + i\eta` to $`b + i\eta` gives the integral of a difference of arctangents. For $`\eta = 0` both
+sides vanish. -/
 theorem intervalIntegral_im_resolventTransform (a b η : ℝ) :
     ∫ x in a..b, (resolventTransform μ (x + η * I)).im =
       ∫ t, (Real.arctan ((b - t) / η) - Real.arctan ((a - t) / η)) ∂μ := by
@@ -93,8 +97,9 @@ theorem intervalIntegral_im_resolventTransform (a b η : ℝ) :
           div_le_div_of_nonneg_left (abs_nonneg _) (by positivity) (by nlinarith)
       _ = |η|⁻¹ := by rw [← sq_abs]; field_simp
 
-/-- **Stieltjes inversion.** For a finite measure `μ` on `ℝ` and `a < b`,
-`π⁻¹ ∫_a^b Im m_μ(x + iη) dx` tends to `μ (a, b) + (μ {a} + μ {b}) / 2` as `η → 0⁺`. -/
+/-- *Stieltjes inversion.* For a finite measure {lean}`μ` on $`\mathbb{R}` and $`a < b`,
+$`\pi^{-1} \int_a^b \operatorname{Im} m_\mu(x + i\eta)\, dx` tends to
+$`\mu(a, b) + (\mu\{a\} + \mu\{b\}) / 2` as $`\eta \to 0^+`. -/
 theorem tendsto_intervalIntegral_im_resolventTransform {a b : ℝ} (hab : a < b) :
     Tendsto (fun η : ℝ => π⁻¹ * ∫ x in a..b, (resolventTransform μ (x + η * I)).im) (𝓝[>] 0)
       (𝓝 (μ.real (Ioo a b) + (μ.real {a} + μ.real {b}) / 2)) := by
@@ -119,8 +124,8 @@ theorem tendsto_intervalIntegral_im_resolventTransform {a b : ℝ} (hab : a < b)
 
 namespace Measure
 
-/-- A finite measure on `ℝ` is determined by the imaginary part of its resolvent transform on
-the upper half-plane. -/
+/-- A finite measure on $`\mathbb{R}` is determined by the imaginary part of its resolvent transform
+on the upper half-plane. -/
 theorem ext_of_im_resolventTransform {ν : Measure ℝ} [IsFiniteMeasure ν]
     (h : ∀ z : ℂ, 0 < z.im → (resolventTransform μ z).im = (resolventTransform ν z).im) :
     μ = ν := by
@@ -163,12 +168,13 @@ theorem ext_of_im_resolventTransform {ν : Measure ℝ} [IsFiniteMeasure ν]
   exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top μ _) (measure_ne_top ν _)).1
     (by simp only [← measureReal_def]; linarith)
 
-/-- A finite measure on `ℝ` is determined by its resolvent transform on the upper half-plane. -/
+/-- A finite measure on $`\mathbb{R}` is determined by its resolvent transform on the upper
+half-plane. -/
 theorem ext_of_resolventTransform {ν : Measure ℝ} [IsFiniteMeasure ν]
     (h : ∀ z : ℂ, 0 < z.im → resolventTransform μ z = resolventTransform ν z) : μ = ν :=
   ext_of_im_resolventTransform fun z hz => congrArg Complex.im (h z hz)
 
-/-- **Identity theorem for resolvent transforms.** Finite measures on `ℝ` whose resolvent
+/-- *Identity theorem for resolvent transforms.* Finite measures on $`\mathbb{R}` whose resolvent
 transforms agree at points accumulating at a nonreal point are equal. -/
 theorem ext_of_frequently_resolventTransform_eq {ν : Measure ℝ} [IsFiniteMeasure ν] {z₀ : ℂ}
     (hz₀ : z₀.im ≠ 0)
@@ -186,8 +192,8 @@ theorem ext_of_frequently_resolventTransform_eq {ν : Measure ℝ} [IsFiniteMeas
       (show (starRingEnd ℂ z).im < 0 by simpa using hz)
   · exact heq (convex_halfSpace_im_gt 0).isPreconnected (fun _ hw ↦ ne_of_gt hw) hz₀ hz
 
-/-- A finite measure on `ℝ` is determined by its resolvent transform on the positive imaginary
-axis. -/
+/-- A finite measure on $`\mathbb{R}` is determined by its resolvent transform on the positive
+imaginary axis. -/
 theorem ext_of_resolventTransform_mul_I {ν : Measure ℝ} [IsFiniteMeasure ν]
     (h : ∀ η : ℝ, 0 < η → resolventTransform μ (η * I) = resolventTransform ν (η * I)) :
     μ = ν := by

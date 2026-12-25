@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric space of measured kernels
 
-`GromovWassersteinPresentation p Z` bundles a standard Borel probability carrier and an
-almost-everywhere strongly measurable `Z`-valued kernel with finite `p`-size. This is the
-finite-distance category, not a replacement for the unrestricted raw-measure definitions in
-`GromovWasserstein.Basic`. The exponent is a parameter, and the moment condition existentially
-quantifies its basepoint, so no chosen basepoint is part of a presentation.
+{forward}`TauCeti.GromovWassersteinPresentation` $`p` $`Z` bundles a standard Borel probability
+carrier and an almost-everywhere strongly measurable $`Z`-valued kernel with finite $`p`-size. This
+is the finite-distance category, not a replacement for the unrestricted raw-measure definitions in
+{module}`TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic`. The exponent is a
+parameter, and the moment condition existentially quantifies its basepoint, so no chosen basepoint
+is part of a presentation.
 
-For `1 ≤ p`, presentations carry the Gromov–Wasserstein pseudometric.
-`GromovWassersteinSpace p Z` uses Mathlib's `SeparationQuotient` of this pseudometric.
-Two presentations have the same class exactly when their kernels are weakly isomorphic,
-not when their carriers or kernels are equal.
-The quotient has a genuine metric, with the original coupling formula as its extended distance.
-This includes `p = ∞`, where finite size means essential boundedness.
+For $`1 \le p`, presentations carry the Gromov–Wasserstein pseudometric.
+{forward}`TauCeti.GromovWassersteinSpace` $`p` $`Z` uses Mathlib's {name}`SeparationQuotient` of
+this pseudometric. Two presentations have the same class exactly when their kernels are weakly
+isomorphic, not when their carriers or kernels are equal. The quotient has a genuine metric, with
+the original coupling formula as its extended distance. This includes $`p = \infty`, where finite
+size means essential boundedness.
 
-One-point kernels give an isometric embedding of `Z` into this space. Comparing with these
+One-point kernels give an isometric embedding of $`Z` into this space. Comparing with these
 kernels proves finiteness of all distances without requiring a globally separable or complete
-target. Common-parametrization bounds and filter convergence criteria transfer `L^p` convergence of
+target. Common-parametrization bounds and filter convergence criteria transfer $`L^p` convergence of
 pulled-back kernels on an auxiliary space directly to convergence of presentations and weak
 isomorphism classes. Carrier universes are fixed independently of the target universe.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Definition 28 and the metric on weak-isomorphism classes.
   The distance here uses the full distortion, without their factor of one half.
 -/
@@ -47,9 +51,9 @@ namespace TauCeti
 
 universe u v
 
-/-- A finite-`p` measured-kernel presentation on a standard Borel probability carrier.
+/-- A finite-{lean}`p` measured-kernel presentation on a standard Borel probability carrier.
 The target needs no separability or completeness. Presentations themselves are not identified
-under null changes or measure-preserving parametrizations; `GromovWassersteinSpace` makes
+under null changes or measure-preserving parametrizations; {forward}`GromovWassersteinSpace` makes
 exactly those identifications. -/
 structure GromovWassersteinPresentation (p : ℝ≥0∞) (Z : Type v) [MetricSpace Z] where
   /-- The measurable carrier of the kernel. -/
@@ -77,7 +81,7 @@ namespace GromovWassersteinPresentation
 
 variable {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z]
 
-/-- The one-point presentation with constant kernel value `z`. -/
+/-- The one-point presentation with constant kernel value {lean}`z`. -/
 -- Implicit reduction lets the projected carrier and measurable structure elaborate together.
 @[implicit_reducible]
 def point (z : Z) : GromovWassersteinPresentation.{u} p Z where
@@ -148,9 +152,10 @@ instance instPseudoMetricSpace [Fact (1 ≤ p)] :
 theorem edist_eq [Fact (1 ≤ p)] (K L : GromovWassersteinPresentation.{u} p Z) :
     edist K L = gromovWassersteinEDist p K.measure K.kernel L.measure L.kernel := (rfl)
 
-/-- **The common-parametrization bound** for presentations along a.e.-measurable maps: if `f` and
-`g` push an s-finite measure `γ` forward to `K.measure` and `L.measure`, the GW distance of `K` and
-`L` is at most the `L^p (γ ⊗ γ)` discrepancy of their pulled-back kernels. -/
+/-- *The common-parametrization bound* for presentations along a.e.-measurable maps: if {lean}`f`
+and {lean}`g` push an s-finite measure {lean}`γ` forward to {lean}`K.measure` and {lean}`L.measure`,
+the GW distance of {lean}`K` and {lean}`L` is at most the $`L^p (\gamma \otimes \gamma)` discrepancy
+of their pulled-back kernels. -/
 theorem edist_le_eLpNorm_of_hasLaw [Fact (1 ≤ p)] {Ω : Type*} [MeasurableSpace Ω]
     {γ : Measure Ω} [SFinite γ] {K L : GromovWassersteinPresentation.{u} p Z}
     {f : Ω → K.Carrier} {g : Ω → L.Carrier}
@@ -162,7 +167,7 @@ theorem edist_le_eLpNorm_of_hasLaw [Fact (1 ≤ p)] {Ω : Type*} [MeasurableSpac
   gromovWassersteinEDist_le_eLpNorm_of_aemeasurable hf.aemeasurable hg.aemeasurable
     hf.map_eq hg.map_eq K.aestronglyMeasurable_kernel L.aestronglyMeasurable_kernel p
 
-/-- **The common-parametrization bound** for presentations along measure-preserving maps. -/
+/-- *The common-parametrization bound* for presentations along measure-preserving maps. -/
 theorem edist_le_eLpNorm [Fact (1 ≤ p)] {Ω : Type*} [MeasurableSpace Ω]
     {γ : Measure Ω} [SFinite γ] {K L : GromovWassersteinPresentation.{u} p Z}
     {f : Ω → K.Carrier} {g : Ω → L.Carrier}
@@ -172,10 +177,11 @@ theorem edist_le_eLpNorm [Fact (1 ≤ p)] {Ω : Type*} [MeasurableSpace Ω]
       p (γ.prod γ) :=
   edist_le_eLpNorm_of_hasLaw hf.hasLaw hg.hasLaw
 
-/-- **Convergence of presentations from a common parametrization.** Along any filter `l`, if
-a.e.-measurable maps `f i` (eventually along `l`) and `g` push an s-finite measure `γ` forward to
-`(Ks i).measure` and `L.measure`, and the `L^p (γ ⊗ γ)` discrepancy between the pulled-back kernels
-tends to zero, then `Ks` tends to `L` in the GW pseudometric. -/
+/-- *Convergence of presentations from a common parametrization.* Along any filter {lean}`l`, if
+a.e.-measurable maps {lean}`fun i => f i` (eventually along {lean}`l`) and {lean}`g` push an
+s-finite measure {lean}`γ` forward to {lean}`fun i => (Ks i).measure` and {lean}`L.measure`, and the
+$`L^p (\gamma \otimes \gamma)` discrepancy between the pulled-back kernels tends to zero, then
+{lean}`Ks` tends to {lean}`L` in the GW pseudometric. -/
 theorem tendsto_of_tendsto_eLpNorm_of_hasLaw [Fact (1 ≤ p)] {ι Ω : Type*} {l : Filter ι}
     [MeasurableSpace Ω] {γ : Measure Ω} [SFinite γ]
     {Ks : ι → GromovWassersteinPresentation.{u} p Z} {L : GromovWassersteinPresentation.{u} p Z}
@@ -191,7 +197,7 @@ theorem tendsto_of_tendsto_eLpNorm_of_hasLaw [Fact (1 ≤ p)] {ι Ω : Type*} {l
     (hf.mono fun _ h ↦ h.aemeasurable) hg.aemeasurable (hf.mono fun _ h ↦ h.map_eq) hg.map_eq
     (.of_forall fun i ↦ (Ks i).aestronglyMeasurable_kernel) L.aestronglyMeasurable_kernel hlim
 
-/-- **Convergence of presentations from measure-preserving common parametrizations.** -/
+/-- *Convergence of presentations from measure-preserving common parametrizations.* -/
 theorem tendsto_of_tendsto_eLpNorm [Fact (1 ≤ p)] {ι Ω : Type*} {l : Filter ι}
     [MeasurableSpace Ω] {γ : Measure Ω} [SFinite γ]
     {Ks : ι → GromovWassersteinPresentation.{u} p Z} {L : GromovWassersteinPresentation.{u} p Z}
@@ -237,7 +243,7 @@ theorem edist_mk (K L : GromovWassersteinPresentation.{u} p Z) :
 theorem isometry_mk : Isometry (mk.{u} (p := p) (Z := Z)) :=
   fun K L ↦ edist_mk K L
 
-/-- The real metric is the finite raw GW value read in `ℝ`. -/
+/-- The real metric is the finite raw GW value read in $`\mathbb{R}`. -/
 @[simp]
 theorem dist_mk (K L : GromovWassersteinPresentation.{u} p Z) :
     dist (mk K) (mk L) =
@@ -253,10 +259,12 @@ theorem mk_eq_mk_iff (K L : GromovWassersteinPresentation.{u} p Z) :
   exact gromovWassersteinEDist_eq_zero_iff K.aestronglyMeasurable_kernel
     L.aestronglyMeasurable_kernel (ne_of_gt (lt_of_lt_of_le zero_lt_one Fact.out))
 
-/-- **Convergence in GW space from a common parametrization.** Along any filter `l`, if
-a.e.-measurable maps `f i` (eventually along `l`) and `g` push an s-finite measure `γ` forward to
-`(Ks i).measure` and `L.measure`, and the `L^p (γ ⊗ γ)` discrepancy between the pulled-back kernels
-tends to zero, then `mk (Ks i)` tends to `mk L`. -/
+/-- *Convergence in GW space from a common parametrization.* Along any filter {lean}`l`, if
+a.e.-measurable maps {lean}`fun i => f i` (eventually along {lean}`l`) and {lean}`g` push an
+s-finite measure {lean}`γ` forward to {lean}`fun i => (Ks i).measure` and {lean}`L.measure`, and the
+$`L^p (\gamma \otimes \gamma)` discrepancy between the pulled-back kernels tends to zero, then
+{lean}`fun i => mk (Ks i)` tends to {lean}`mk L`.
+-/
 theorem tendsto_mk_of_tendsto_eLpNorm_of_hasLaw {ι Ω : Type*} {l : Filter ι} [MeasurableSpace Ω]
     {γ : Measure Ω} [SFinite γ] {Ks : ι → GromovWassersteinPresentation.{u} p Z}
     {L : GromovWassersteinPresentation.{u} p Z} {f : (i : ι) → Ω → (Ks i).Carrier}
@@ -269,7 +277,7 @@ theorem tendsto_mk_of_tendsto_eLpNorm_of_hasLaw {ι Ω : Type*} {l : Filter ι} 
   (isometry_mk.continuous.tendsto L).comp
     (GromovWassersteinPresentation.tendsto_of_tendsto_eLpNorm_of_hasLaw hf hg hlim)
 
-/-- **Convergence in GW space from measure-preserving common parametrizations.** -/
+/-- *Convergence in GW space from measure-preserving common parametrizations.* -/
 theorem tendsto_mk_of_tendsto_eLpNorm {ι Ω : Type*} {l : Filter ι} [MeasurableSpace Ω]
     {γ : Measure Ω} {Ks : ι → GromovWassersteinPresentation.{u} p Z}
     {L : GromovWassersteinPresentation.{u} p Z} {f : (i : ι) → Ω → (Ks i).Carrier}
@@ -297,7 +305,7 @@ theorem lift_mk {β : Type*} (f : GromovWassersteinPresentation.{u} p Z → β)
     (hf : ∀ K L, AreWeaklyIsomorphicKernels K.measure K.kernel L.measure L.kernel →
       f K = f L) (K : GromovWassersteinPresentation.{u} p Z) : lift f hf (mk K) = f K := (rfl)
 
-/-- The class of the one-point kernel with value `z`. -/
+/-- The class of the one-point kernel with value {lean}`z`. -/
 def point (z : Z) : GromovWassersteinSpace.{u} p Z :=
   mk (GromovWassersteinPresentation.point z)
 
@@ -308,8 +316,8 @@ theorem edist_mk_point (K : GromovWassersteinPresentation.{u} p Z) (z : Z) :
       eLpNorm (fun q ↦ edist (K.kernel q) z) p (K.measure.prod K.measure) := by
   rw [point, edist_mk, GromovWassersteinPresentation.gromovWassersteinEDist_point]
 
-/-- A measured-kernel presentation is the one-point class at `z` exactly when its kernel
-is almost everywhere equal to `z`. -/
+/-- A measured-kernel presentation is the one-point class at {lean}`z` exactly when its kernel
+is almost everywhere equal to {lean}`z`. -/
 @[simp]
 theorem mk_eq_point_iff {K : GromovWassersteinPresentation.{u} p Z} {z : Z} :
     mk K = point z ↔ K.kernel =ᵐ[K.measure.prod K.measure] fun _ ↦ z := by

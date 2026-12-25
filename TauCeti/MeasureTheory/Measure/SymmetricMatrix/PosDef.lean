@@ -9,17 +9,20 @@ public import TauCeti.Analysis.Matrix.PosDef
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of the positive-definite cone of real symmetric matrices
 
 On the symmetric subspace, positive definiteness cuts out an open subset by
-`Matrix.isOpen_setOfPred_posDef_selfAdjoint`.
+{name}`Matrix.isOpen_setOfPred_posDef_selfAdjoint`.
 
 The Wishart densities are supported on this cone, so its measurability is part of the
 carrier API.
 
-The cone is also packaged as a subtype, `TauCeti.PosDefMatrix`, which is the carrier the
+The cone is also packaged as a subtype, {forward}`TauCeti.PosDefMatrix`, which is the carrier the
 Wishart and Cholesky APIs are stated on.
 
 Its closure is the positive-semidefinite cone, including singular matrices. This distinction
@@ -28,10 +31,12 @@ positive-definite cone.
 
 ## Main declarations
 
-* `TauCeti.PosDefMatrix` — the positive-definite cone in the space of real symmetric matrices.
-* `TauCeti.isOpen_posDefMatrix` — the positive-definite cone is open in the symmetric subspace.
-* `TauCeti.measurableSet_posDefMatrix` — the positive-definite cone is measurable.
-* `TauCeti.closure_posDefMatrix` — its closure is the positive-semidefinite cone.
+* {forward}`TauCeti.PosDefMatrix` — the positive-definite cone in the space of real symmetric
+  matrices.
+* {forward}`TauCeti.isOpen_posDefMatrix` — the positive-definite cone is open in the symmetric
+  subspace.
+* {forward}`TauCeti.measurableSet_posDefMatrix` — the positive-definite cone is measurable.
+* {forward}`TauCeti.closure_posDefMatrix` — its closure is the positive-semidefinite cone.
 -/
 
 public section
@@ -42,7 +47,7 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The cone of positive-definite real symmetric matrices of size `p`. -/
+/-- The cone of positive-definite real symmetric matrices of size {lean}`p`. -/
 abbrev PosDefMatrix (p : ℕ) :=
   {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) //
     (A : Matrix (Fin p) (Fin p) ℝ).PosDef}

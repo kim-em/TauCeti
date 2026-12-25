@@ -7,22 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Data.Int.Cast.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural casts of bounded count measures
 
-For a measure on natural counts bounded almost surely by `n`, casting and then applying
-`x ↦ n - x` agrees with taking the natural complement before casting. This transports native
-count-complement identities to additive groups with measurable subtraction. A measure on `ℕ`
-without mass at `0` is recovered by shifting it down by one and back up
-(`MeasureTheory.Measure.map_add_one_map_sub_one`).
+For a measure on natural counts bounded almost surely by $`n`, casting and then applying
+$`x \mapsto n - x` agrees with taking the natural complement before casting. This transports native
+count-complement identities to additive groups with measurable subtraction. A measure on
+$`\mathbb{N}` without mass at $`0` is recovered by shifting it down by one and back up
+({forward}`MeasureTheory.Measure.map_add_one_map_sub_one`).
 -/
 
 public section
 
 namespace MeasureTheory.Measure
 
-/-- For counts bounded almost surely by `n`, reflection after casting agrees with casting
+/-- For counts bounded almost surely by {lean}`n`, reflection after casting agrees with casting
 the natural complement. -/
 theorem map_sub_map_cast_of_ae_le {R : Type*} [AddGroupWithOne R] [MeasurableSpace R]
     [MeasurableSub R] (μ : Measure ℕ) {n : ℕ} (h : ∀ᵐ k ∂μ, k ≤ n) :
@@ -34,8 +37,8 @@ theorem map_sub_map_cast_of_ae_le {R : Type*} [AddGroupWithOne R] [MeasurableSpa
   filter_upwards [h] with k hk
   exact (Nat.cast_sub hk).symm
 
-/-- A measure on `ℕ` that gives no mass to `0` is recovered by shifting it down by one and back
-up. -/
+/-- A measure on $`\mathbb{N}` that gives no mass to $`0` is recovered by shifting it down by one
+and back up. -/
 theorem map_add_one_map_sub_one {μ : Measure ℕ} (h : μ {0} = 0) :
     (μ.map (· - 1)).map (· + 1) = μ := by
   rw [map_map (measurable_of_countable _) (measurable_of_countable _)]

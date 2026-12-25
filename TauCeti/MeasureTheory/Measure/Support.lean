@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Support
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Order.Monotone.Monovary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support on discrete spaces and under sums, restriction, products, scalars and maps
@@ -30,35 +33,37 @@ holds pointwise on the support of its law.
 
 ## Main results
 
-* `MeasureTheory.Measure.mem_support_iff_measure_singleton_pos` — at an isolated point, support
-  membership is equivalent to positive singleton mass.
-* `MeasureTheory.Measure.support_eq_setOf_singleton_ne_zero` — on a discrete space, the support
-  consists exactly of the points with nonzero singleton mass.
-* `MeasureTheory.Measure.support_smul_measure` — multiplying a measure by a nonzero scalar
+* {forward}`MeasureTheory.Measure.mem_support_iff_measure_singleton_pos` — at an isolated point,
+  support membership is equivalent to positive singleton mass.
+* {forward}`MeasureTheory.Measure.support_eq_setOf_singleton_ne_zero` — on a discrete space, the
+  support consists exactly of the points with nonzero singleton mass.
+* {forward}`MeasureTheory.Measure.support_smul_measure` — multiplying a measure by a nonzero scalar
   preserves its support.
-* `MeasureTheory.Measure.support_restrict_of_isOpen` — restricting a measure positive on
+* {forward}`MeasureTheory.Measure.support_restrict_of_isOpen` — restricting a measure positive on
   nonempty open sets to an open set gives support equal to that set's closure.
-* `MeasureTheory.Measure.support_restrict_inter_of_isOpen` — restricting a measure to an open set
-  does not change its support inside that set.
-* `MeasureTheory.Measure.support_comap_of_isOpenEmbedding` — the support of a pullback along an
-  open embedding is the preimage of the original support.
-* `MeasureTheory.Measure.support_map_eq_closure_image` — a continuous pushforward has support
-  equal to the closure of the image of the support, when the source support has full measure.
-* `MeasureTheory.Measure.isCompact_support_map` — a continuous pushforward of a measure with
-  compact support of full measure has compact support.
-* `MeasureTheory.Measure.support_map_eq_closure_range` — a continuous image of a full-support
-  measure has support equal to the closure of the map's range.
-* `MeasureTheory.Measure.support_map_of_isInducing_of_isClosed_range` — the support of a
+* {forward}`MeasureTheory.Measure.support_restrict_inter_of_isOpen` — restricting a measure to an
+  open set does not change its support inside that set.
+* {forward}`MeasureTheory.Measure.support_comap_of_isOpenEmbedding` — the support of a pullback
+  along an open embedding is the preimage of the original support.
+* {forward}`MeasureTheory.Measure.support_map_eq_closure_image` — a continuous pushforward has
+  support equal to the closure of the image of the support, when the source support has full
+  measure.
+* {forward}`MeasureTheory.Measure.isCompact_support_map` — a continuous pushforward of a measure
+  with compact support of full measure has compact support.
+* {forward}`MeasureTheory.Measure.support_map_eq_closure_range` — a continuous image of a
+  full-support measure has support equal to the closure of the map's range.
+* {forward}`MeasureTheory.Measure.support_map_of_isInducing_of_isClosed_range` — the support of a
   pushforward by an inducing map with closed range, such as a closed embedding, is the image of
   the original support.
-* `MeasureTheory.Measure.support_map_homeomorph` — the support of a pushforward by a homeomorphism
-  is the image of the original support.
-* `MeasureTheory.Measure.eqOn_support_of_ae_eq` — continuous functions that agree almost
+* {forward}`MeasureTheory.Measure.support_map_homeomorph` — the support of a pushforward by a
+  homeomorphism is the image of the original support.
+* {forward}`MeasureTheory.Measure.eqOn_support_of_ae_eq` — continuous functions that agree almost
   everywhere agree on the support.
-* `MeasureTheory.Measure.ae_eq_iff_eqOn_support` — in a hereditarily Lindelöf space, continuous
-  functions agree almost everywhere exactly when they agree on the support.
-* `MeasureTheory.Measure.monovaryOn_support_map` — continuous observables whose compositions with
-  a measurable map vary together almost everywhere vary together on the support of its law.
+* {forward}`MeasureTheory.Measure.ae_eq_iff_eqOn_support` — in a hereditarily Lindelöf space,
+  continuous functions agree almost everywhere exactly when they agree on the support.
+* {forward}`MeasureTheory.Measure.monovaryOn_support_map` — continuous observables whose
+  compositions with a measurable map vary together almost everywhere vary together on the support of
+  its law.
 -/
 
 public section
@@ -129,7 +134,8 @@ theorem mem_support_map_of_continuousAt {X Y : Type*}
   (mem_support_iff_forall _).2 fun U hU ↦
     ((mem_support_iff_forall x).mp hx _ (hfx hU)).trans_le (Measure.le_map_apply hf U)
 
-/-- Multiplying a measure by a nonzero `ℝ≥0∞` scalar preserves its topological support. -/
+/-- Multiplying a measure by a nonzero $`\mathbb{R}\ge0\infty` scalar preserves its topological
+support. -/
 theorem support_smul_measure {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     (c : ℝ≥0∞) (μ : Measure X) (hc : c ≠ 0) :
     (c • μ).support = μ.support :=
@@ -182,18 +188,18 @@ theorem eqOn_support_of_ae_eq {X Y : Type*} [TopologicalSpace X] [MeasurableSpac
   -- the open set where `f` and `g` differ is a null neighbourhood of the support point `x`
   ((mem_support_iff_forall x).mp hx _ ((isOpen_ne_fun hf hg).mem_nhds hne)).ne' (ae_iff.mp h)
 
-/-- In a hereditarily Lindelöf space, such as `ℝ`, two continuous functions to a Hausdorff space
-agree almost everywhere exactly when they agree on the support of the measure. -/
+/-- In a hereditarily Lindelöf space, such as $`\mathbb{R}`, two continuous functions to a Hausdorff
+space agree almost everywhere exactly when they agree on the support of the measure. -/
 theorem ae_eq_iff_eqOn_support {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [HereditarilyLindelofSpace X] [TopologicalSpace Y] [T2Space Y] (μ : Measure X) {f g : X → Y}
     (hf : Continuous f) (hg : Continuous g) :
     f =ᵐ[μ] g ↔ EqOn f g μ.support :=
   ⟨eqOn_support_of_ae_eq hf hg, fun h ↦ Filter.mem_of_superset support_mem_ae h⟩
 
-/-- Continuous observables whose compositions with `T` vary together almost everywhere vary
-together on the support of the law of `T`. The observables may take values in different ordered
-spaces, only the second of which needs a linear order. Neither the source nor its measure needs
-a topology, finiteness or a countability assumption. -/
+/-- Continuous observables whose compositions with {lean}`T` vary together almost everywhere vary
+together on the support of the law of {lean}`T`. The observables may take values in different
+ordered spaces, only the second of which needs a linear order. Neither the source nor its measure
+needs a topology, finiteness or a countability assumption. -/
 theorem monovaryOn_support_map {X Y A B : Type*} [MeasurableSpace X] [TopologicalSpace Y]
     [MeasurableSpace Y] [OpensMeasurableSpace Y] [Preorder A] [TopologicalSpace A]
     [OrderClosedTopology A] [LinearOrder B] [TopologicalSpace B] [OrderClosedTopology B]

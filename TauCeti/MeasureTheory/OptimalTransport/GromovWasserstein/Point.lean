@@ -8,20 +8,22 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Space
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+
 /-!
 # One-point kernels and completeness of the target
 
-The constant one-point kernels form a closed isometric copy of the metric target `Z` inside
-`GromovWassersteinSpace p Z`, for every `1 ≤ p ≤ ∞`. In particular, completeness of the
-Gromov–Wasserstein space forces completeness of `Z`. Neither separability nor completeness
-of the target is assumed in the closedness theorem.
+The constant one-point kernels form a closed isometric copy of the metric target $`Z` inside
+$`\operatorname{GromovWassersteinSpace}(p, Z)`, for every $`1 \le p \le \infty`. In particular,
+completeness of the Gromov–Wasserstein space forces completeness of $`Z`. Neither separability nor
+completeness of the target is assumed in the closedness theorem.
 
 The closedness statement also rules out new nonconstant kernels appearing as limits of
 one-point kernels, even when the target is incomplete.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Theorem 39, for the characterization of completeness.
   Only the necessary direction is proved here, with the full-distortion convention.
 -/
@@ -79,7 +81,7 @@ theorem isClosedEmbedding_point :
 
 variable (p) in
 /-- Completeness of the Gromov–Wasserstein space implies completeness of the metric target.
-No global separability hypothesis is required, including at exponent `∞`. -/
+No global separability hypothesis is required, including at exponent $`\infty`. -/
 theorem completeSpace_of_completeSpace_gromovWassersteinSpace
     [CompleteSpace (GromovWassersteinSpace.{u} p Z)] : CompleteSpace Z :=
   (isometry_point.{u} (p := p) (Z := Z)).isUniformInducing.completeSpace

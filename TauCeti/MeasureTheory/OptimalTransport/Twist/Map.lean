@@ -9,15 +9,18 @@ public import TauCeti.MeasureTheory.OptimalTransport.Twist.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.MeasurableSelection
 public import TauCeti.MeasureTheory.OptimalTransport.Monge
 
+set_option doc.verso true
+
 /-!
 # Optimal transport maps from the twist condition
 
 A dual certificate for a differentiable twisted cost determines a transport map. The contact
-condition makes almost every conditional law a Dirac measure; measurable selection then realizes
-the certified plan as a graph plan. The resulting map attains both the Kantorovich and Monge
-values, and every other Kantorovich-optimal map agrees with it almost everywhere. The source
-derivative of the cost at the selected partner equals the derivative of the potential:
-`fderiv ℝ φ x = fderiv ℝ (fun x' ↦ c (x', T x)) x` almost everywhere.
+condition makes almost every conditional law a Dirac measure; measurable selection then realizes the
+certified plan as a graph plan. The resulting map attains both the Kantorovich and Monge values, and
+every other Kantorovich-optimal map agrees with it almost everywhere. The source derivative of the
+cost at the selected partner equals the derivative of the potential:
+$`\operatorname{fderiv}_{\mathbb{R}}(\varphi)(x) = \operatorname{fderiv}_{\mathbb{R}}(x' \mapsto c(x', T(x)))(x)`
+almost everywhere.
 
 The cost is jointly measurable to identify the integral of the selected map with the cost of its
 graph plan. The target is standard Borel to select a measurable representative of the conditional
@@ -25,7 +28,7 @@ Dirac points. No compactness, absolute continuity, or finite-dimensionality is r
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 10, for the abstract
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 10, for the abstract
   twist mechanism that turns a contact set into a transport map.
 -/
 
@@ -44,9 +47,11 @@ variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {c : E × Y → ℝ} {φ : E → ℝ} {ψ : Y → ℝ}
 
 /-- A certified optimal plan for a jointly measurable twisted cost is induced by a measurable
-transport map. The map attains the Kantorovich value and is unique up to `μ`-almost everywhere
-equality among maps attaining that value. Almost everywhere, the selected pair lies in the
-contact set and `fderiv ℝ φ x = fderiv ℝ (fun x' ↦ c (x', T x)) x`. -/
+transport map. The map attains the Kantorovich value and is unique up to {lean}`μ`-almost everywhere
+equality among maps attaining that value. Almost everywhere, the selected pair lies in the contact
+set and
+$`\operatorname{fderiv}_{\mathbb{R}}(\varphi)(x) = \operatorname{fderiv}_{\mathbb{R}}(x' \mapsto c(x', T(x)))(x)`.
+-/
 theorem IsDualCertificate.exists_optimal_transportMap_unique_ae
     (hc₀ : ∀ z, 0 ≤ c z)
     (h : IsDualCertificate (fun z ↦ ENNReal.ofReal (c z)) π μ ν φ ψ)

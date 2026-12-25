@@ -7,53 +7,59 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Tight
 public import TauCeti.Topology.ContinuousMap.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tightness of laws on a space of continuous curves
 
-Let `α` be a compact pseudometric space, for instance a compact time interval `[0, T]`, and let
-`X` be a complete metric space. This file characterizes the tight sets of measures on the space
-`C(α, X)` of continuous curves, with its compact-open (equivalently, uniform) topology. A set `S`
-of measures on `C(α, X)` is tight exactly when
+Let $`\alpha` be a compact pseudometric space, for instance a compact time interval $`[0, T]`, and
+let $`X` be a complete metric space. This file characterizes the tight sets of measures on the space
+$`C(\alpha, X)` of continuous curves, with its compact-open (equivalently, uniform) topology. A set
+$`S` of measures on $`C(\alpha, X)` is tight exactly when
 
-* its time marginals are tight: for every `t` in a dense set `D ⊆ α`, the laws of the evaluation
-  `γ ↦ γ t` under the members of `S` form a tight set of measures on `X`; and
-* it satisfies a uniform modulus of continuity in probability: for all `η, ε > 0` there is
-  `δ > 0` such that, for every `P ∈ S`, the curves `γ` having two times `s, t` with
-  `dist s t < δ` and `η ≤ dist (γ s) (γ t)` have `P`-measure at most `ε`.
+* its time marginals are tight: for every $`t` in a dense set $`D \subseteq \alpha`, the laws of the
+  evaluation $`\gamma \mapsto \gamma t` under the members of $`S` form a tight set of measures on
+  $`X`; and
+* it satisfies a uniform modulus of continuity in probability: for all $`\eta, \varepsilon > 0`
+  there is $`\delta > 0` such that, for every $`P \in S`, the curves $`\gamma` having two times
+  $`s, t` with $`\operatorname{dist} s t < \delta` and
+  $`\eta \le \operatorname{dist}(\gamma(s), \gamma(t))` have $`P`-measure at most $`\varepsilon`.
 
-The sufficiency result also holds for a Lindelöf pseudometric domain `α`, for instance `ℝ`,
-and a complete pseudometric target `X`, with the compact-open topology on `C(α, X)`.
-Compactness of `α` is needed for the converse.
+The sufficiency result also holds for a Lindelöf pseudometric domain $`\alpha`, for instance
+$`\mathbb{R}`, and a complete pseudometric target $`X`, with the compact-open topology on
+$`C(\alpha, X)`. Compactness of $`\alpha` is needed for the converse.
 
-This is the tightness criterion used to extract limits of laws of random curves, for instance in
-the superposition principle for absolutely continuous curves of probability measures. The
-sufficiency of the two conditions is proved by intersecting countably many events of large
-measure, each controlling either the oscillation of the curves at one scale or their position at
-one time of a countable dense subset of `D`. The resulting set of curves is equicontinuous with
-values in a compact set at each of these times, so it has compact closure by the Arzelà–Ascoli
-theorem `ArzelaAscoli.isCompact_closure_of_equicontinuous_of_totallyBounded`. Completeness of `X`
-is what turns total boundedness of the values at the remaining times into compactness; the
-modulus condition is stated for arbitrary sets of curves, with no measurability requirement,
-because measures are outer measures.
+This is the tightness criterion used to extract limits of laws of random curves, for instance in the
+superposition principle for absolutely continuous curves of probability measures. The sufficiency of
+the two conditions is proved by intersecting countably many events of large measure, each
+controlling either the oscillation of the curves at one scale or their position at one time of a
+countable dense subset of $`D`. The resulting set of curves is equicontinuous with values in a
+compact set at each of these times, so it has compact closure by the Arzelà–Ascoli theorem
+{name}`ArzelaAscoli.isCompact_closure_of_equicontinuous_of_totallyBounded`. Completeness of $`X` is
+what turns total boundedness of the values at the remaining times into compactness; the modulus
+condition is stated for arbitrary sets of curves, with no measurability requirement, because
+measures are outer measures.
 
-Without a hypothesis on the time marginals the modulus condition is not enough when `X` is not
-proper: the Dirac masses at the curves `t • eₙ` of
-`TauCeti.exists_lipschitzWith_one_not_isCompact_closure_range` satisfy it, since all these curves
-are `1`-Lipschitz, but they do not form a tight set.
+Without a hypothesis on the time marginals the modulus condition is not enough when $`X` is not
+proper: the Dirac masses at the curves $`t \cdot e_n` of
+{name (scope := "TauCeti.Analysis.Normed.Lp.AscoliCounterexample")}`TauCeti.exists_lipschitzWith_one_not_isCompact_closure_range`
+satisfy it, since all these curves are $`1`-Lipschitz, but they do not form a tight set.
 
 ## Main results
 
-* `TauCeti.isTightMeasureSet_of_map_eval_of_continuity_modulus`: tight time marginals on a dense
-  set of times and a uniform modulus of continuity in probability give tightness.
-* `MeasureTheory.IsTightMeasureSet.exists_measure_continuity_modulus_le`: conversely, a tight set
-  of measures on `C(α, X)` satisfies the uniform modulus of continuity in probability.
-* `TauCeti.isTightMeasureSet_iff_map_eval_and_continuity_modulus`: the characterization.
+* {forward}`TauCeti.isTightMeasureSet_of_map_eval_of_continuity_modulus`: tight time marginals on a
+  dense set of times and a uniform modulus of continuity in probability give tightness.
+* {forward}`MeasureTheory.IsTightMeasureSet.exists_measure_continuity_modulus_le`: conversely, a
+  tight set of measures on $`C(\alpha, X)` satisfies the uniform modulus of continuity in
+  probability.
+* {forward}`TauCeti.isTightMeasureSet_iff_map_eval_and_continuity_modulus`: the characterization.
 
 ## References
 
-* P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley 1999, Theorem 7.3, the
-  case of real-valued curves on `[0, 1]`, where tightness of the marginal at the single time `0`
+* P. Billingsley, _Convergence of Probability Measures_, 2nd ed., Wiley 1999, Theorem 7.3, the
+  case of real-valued curves on $`[0, 1]`, where tightness of the marginal at the single time $`0`
   suffices.
 -/
 
@@ -65,10 +71,10 @@ open scoped ENNReal NNReal
 variable {α X : Type*} [PseudoMetricSpace α] [PseudoMetricSpace X]
   [MeasurableSpace C(α, X)] {S : Set (Measure C(α, X))}
 
-/-- **A tight set of laws of curves has a uniform modulus of continuity in probability.** If `S`
-is a tight set of measures on `C(α, X)`, then for all `η, ε > 0` there is `δ > 0` such that, for
-every `P ∈ S`, the curves with two times closer than `δ` at which their values are at least `η`
-apart have `P`-measure at most `ε`. -/
+/-- *A tight set of laws of curves has a uniform modulus of continuity in probability.* If {lean}`S`
+is a tight set of measures on $`C(\alpha, X)`, then for all $`\eta, \varepsilon > 0` there is
+$`\delta > 0` such that, for every $`P \in S`, the curves with two times closer than $`\delta` at
+which their values are at least {lean}`η` apart have $`P`-measure at most {lean}`ε`. -/
 theorem MeasureTheory.IsTightMeasureSet.exists_measure_continuity_modulus_le
     [CompactSpace α] (hS : IsTightMeasureSet S) :
     ∀ η > 0, ∀ ε > 0, ∃ δ > 0, ∀ P ∈ S,
@@ -87,11 +93,12 @@ namespace TauCeti
 
 variable [MeasurableSpace X] [BorelSpace X] [OpensMeasurableSpace C(α, X)] {D : Set α}
 
-/-- **Tightness criterion for laws of curves.** Let `α` be a Lindelöf pseudometric space, `X` a
-complete pseudometric space, and `D ⊆ α` dense. A set `S` of measures on `C(α, X)` is tight if its
-time marginals at the times of `D` are tight and it satisfies a uniform modulus of continuity in
-probability: for all `η, ε > 0` there is `δ > 0` such that, for every `P ∈ S`, the curves with two
-times closer than `δ` at which their values are at least `η` apart have `P`-measure at most `ε`. -/
+/-- *Tightness criterion for laws of curves.* Let {lean}`α` be a Lindelöf pseudometric space,
+{lean}`X` a complete pseudometric space, and $`D \subseteq \alpha` dense. A set {lean}`S` of
+measures on $`C(\alpha, X)` is tight if its time marginals at the times of {lean}`D` are tight and
+it satisfies a uniform modulus of continuity in probability: for all $`\eta, \varepsilon > 0` there
+is $`\delta > 0` such that, for every $`P \in S`, the curves with two times closer than $`\delta` at
+which their values are at least $`\eta` apart have $`P`-measure at most $`\varepsilon`. -/
 theorem isTightMeasureSet_of_map_eval_of_continuity_modulus [LindelofSpace α]
     [CompleteSpace X]
     (hD : Dense D)
@@ -136,9 +143,10 @@ theorem isTightMeasureSet_of_map_eval_of_continuity_modulus [LindelofSpace α]
     · exact (Measure.le_map_apply (continuous_eval_const (t : α)).aemeasurable
         _).trans (hQS t _ ⟨P, hP, rfl⟩)
 
-/-- **Characterization of tight laws of curves.** Let `X` be a complete metric space and `D ⊆ α`
-dense. A set `S` of measures on `C(α, X)` is tight if and only if its time marginals at the times
-of `D` are tight and it satisfies a uniform modulus of continuity in probability. -/
+/-- *Characterization of tight laws of curves.* Let {lean}`X` be a complete metric space and
+$`D \subseteq \alpha` dense. A set {lean}`S` of measures on $`C(\alpha, X)` is tight if and only if
+its time marginals at the times of {lean}`D` are tight and it satisfies a uniform modulus of
+continuity in probability. -/
 theorem isTightMeasureSet_iff_map_eval_and_continuity_modulus [CompactSpace α]
     [CompleteSpace X] [T2Space X]
     (hD : Dense D) :

@@ -17,58 +17,66 @@ import TauCeti.MeasureTheory.OptimalTransport.CTransform.CyclicalMonotonicity
 import TauCeti.MeasureTheory.OptimalTransport.CTransform.Regularity
 import TauCeti.MeasureTheory.OptimalTransport.Existence.CyclicalMonotonicity
 import TauCeti.MeasureTheory.OptimalTransport.Twist.StrictConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gangbo–McCann's theorem for strictly convex displacement costs
 
-For a strictly convex superlinear displacement cost `c (x, y) = h (x - y)` on a finite-dimensional
-real inner product space `E` (so that the Legendre–Fenchel conjugate `h⋆` of `h` is finite and
-`C¹`), `ConvexOn.gradient_legendreTransformToReal_eq_sub_of_mem_contactSet` identifies a contact
-partner `(x, y)` of a `c`-concave potential `φ` where `φ` avoids `⊥` near `x` and has a
-differentiable real representative. The formula is `y = x - ∇h⋆(∇φ x)`.
-Under superlinear growth `h z / ‖z‖ → ∞`
-and the cone condition (H2) at infinity,
-`TauCeti.ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm` (in
-`TauCeti.MeasureTheory.OptimalTransport.CTransform.Regularity`) shows that every `c`-concave
-potential avoids `⊥` on a neighbourhood and has differentiable real representative at Haar-almost
-every point of `{x | φ x ≠ ⊥}` (its finiteness domain whenever `φ ≢ ⊤`).
+For a strictly convex superlinear displacement cost $`c(x, y) = h(x - y)` on a finite-dimensional
+real inner product space $`E` (so that the Legendre–Fenchel conjugate $`h^\star` of $`h` is finite
+and $`C^1`), {name}`ConvexOn.gradient_legendreTransformToReal_eq_sub_of_mem_contactSet` identifies a
+contact partner $`(x, y)` of a $`c`-concave potential $`\varphi` where $`\varphi` avoids $`\bot`
+near $`x` and has a differentiable real representative. The formula is
+$`y = x - \nabla h^\star(\nabla \varphi(x))`. Under superlinear growth $`h z / \|z\| \to \infty` and
+the cone condition (H2) at infinity,
+{name}`TauCeti.ae_eventually_ne_bot_and_differentiableAt_toReal_cTransformSymm` (in
+{module}`TauCeti.MeasureTheory.OptimalTransport.CTransform.Regularity`) shows that every
+$`c`-concave potential avoids $`\bot` on a neighbourhood and has differentiable real representative
+at Haar-almost every point of $`\{x \mid \varphi(x) \ne \bot\}` (its finiteness domain whenever
+$`\varphi \not\equiv \top`).
 
-When `0 ≤ h`, wrapping the displacement cost as `(x, y) ↦ ENNReal.ofReal (h (x - y))` and combining
-this potential regularity with `TauCeti.exists_isOptimalCoupling_isCyclicallyMonotone_support` and
-Rockafellar–Rüschendorf (`TauCeti.IsCyclicallyMonotone.exists_isCConcave_subset_cSuperdifferential`)
-yields Gangbo and McCann's Theorem 1.2: for finite measures `μ` and `ν` of equal mass with `μ`
-absolutely continuous with respect to Haar measure, there is a `c`-concave potential `φ` such that
-`T x = x - ∇h⋆(∇φ x)` is a Kantorovich-optimal transport map for `ENNReal.ofReal (h (x - y))` whose
-graph plan has `c`-cyclically monotone support
-(`TauCeti.exists_isCConcave_and_isKantorovichOptimalTransportMap_of_strictConvexOn`), even when the
-optimal transport cost is `∞`. When the optimal cost for `ENNReal.ofReal (h (x - y))` is finite,
-both the optimal coupling and the optimal transport map are unique
-(`TauCeti.IsOptimalCoupling.unique_of_strictConvexOn`,
-`TauCeti.exists_isKantorovichOptimalTransportMap_of_strictConvexOn`). When `h` is also
-differentiable, `∇h⋆` is the two-sided inverse of `∇h` by
-`StrictConvexOn.leftInverse_gradient_legendreTransformToReal_of_superlinear` and
-`StrictConvexOn.rightInverse_gradient_legendreTransformToReal_of_superlinear`.
+When $`0 \le h`, wrapping the displacement cost as $`(x, y) \mapsto` {name}`ENNReal.ofReal`
+$`(h(x - y))` and combining this potential regularity with
+{name}`TauCeti.exists_isOptimalCoupling_isCyclicallyMonotone_support` and Rockafellar–Rüschendorf
+({name}`TauCeti.IsCyclicallyMonotone.exists_isCConcave_subset_cSuperdifferential`) yields Gangbo and
+McCann's Theorem 1.2: for finite measures $`\mu` and $`\nu` of equal mass with $`\mu` absolutely
+continuous with respect to Haar measure, there is a $`c`-concave potential $`\varphi` such that
+$`T(x) = x - \nabla h^\star(\nabla \varphi(x))` is a Kantorovich-optimal transport map for
+{name}`ENNReal.ofReal` $`(h(x - y))` whose graph plan has $`c`-cyclically monotone support
+({forward}`TauCeti.exists_isCConcave_and_isKantorovichOptimalTransportMap_of_strictConvexOn`), even
+when the optimal transport cost is $`\infty`. When the optimal cost for {name}`ENNReal.ofReal`
+$`(h(x - y))` is finite, both the optimal coupling and the optimal transport map are unique
+({forward}`TauCeti.IsOptimalCoupling.unique_of_strictConvexOn`,
+{forward}`TauCeti.exists_isKantorovichOptimalTransportMap_of_strictConvexOn`). When $`h` is also
+differentiable, $`\nabla h^\star` is the two-sided inverse of $`\nabla h` by
+{name}`StrictConvexOn.leftInverse_gradient_legendreTransformToReal_of_superlinear` and
+{name}`StrictConvexOn.rightInverse_gradient_legendreTransformToReal_of_superlinear`.
 
 ## Main statements
 
-* `TauCeti.eq_graphPlan_of_ae_mem_cSuperdifferential_of_strictConvexOn` — any plan with Haar-regular
-  first marginal concentrated on `cSuperdifferential c φ` is the graph plan of
-  `x ↦ x - ∇h⋆(∇φ x)`;
-* `TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_strictConvexOn` and
-  `TauCeti.IsOptimalCoupling.unique_of_strictConvexOn` — for `0 ≤ h`, map representation and
-  uniqueness of finite-cost optimal plans for `(x, y) ↦ ENNReal.ofReal (h (x - y))`;
-* `TauCeti.exists_isCConcave_and_isKantorovichOptimalTransportMap_of_strictConvexOn` — for `0 ≤ h`,
-  unconditional existence of a `c`-concave potential and cyclically/Kantorovich-optimal map
-  `x ↦ x - ∇h⋆(∇φ x)` between finite equal-mass measures for `(x, y) ↦ ENNReal.ofReal (h (x - y))`;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_of_strictConvexOn` — for `0 ≤ h`, finite-cost
-  existence and uniqueness of the Kantorovich-optimal transport map and optimal plan for
-  `(x, y) ↦ ENNReal.ofReal (h (x - y))`.
+* {forward}`TauCeti.eq_graphPlan_of_ae_mem_cSuperdifferential_of_strictConvexOn` — any plan with
+  Haar-regular first marginal concentrated on
+  {forward_lean (ns := TauCeti.IsOptimalCoupling)}`cSuperdifferential c φ` is the graph plan of
+  $`x \mapsto x - \nabla h^\star(\nabla \varphi(x))`;
+* {forward}`TauCeti.IsOptimalCoupling.exists_eq_graphPlan_of_strictConvexOn` and
+  {forward}`TauCeti.IsOptimalCoupling.unique_of_strictConvexOn` — for $`0 \le h`, map representation
+  and uniqueness of finite-cost optimal plans for $`(x, y) \mapsto` {name}`ENNReal.ofReal`
+  $`(h(x - y))`;
+* {forward}`TauCeti.exists_isCConcave_and_isKantorovichOptimalTransportMap_of_strictConvexOn` — for
+  $`0 \le h`, unconditional existence of a $`c`-concave potential and cyclically/Kantorovich-optimal
+  map $`x \mapsto x - \nabla h^\star(\nabla \varphi(x))` between finite equal-mass measures for
+  $`(x, y) \mapsto` {name}`ENNReal.ofReal` $`(h(x - y))`;
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_of_strictConvexOn` — for $`0 \le h`,
+  finite-cost existence and uniqueness of the Kantorovich-optimal transport map and optimal plan for
+  $`(x, y) \mapsto` {name}`ENNReal.ofReal` $`(h(x - y))`.
 
 ## References
 
-* W. Gangbo and R. J. McCann, *The geometry of optimal transportation*, Acta Math. 177 (1996),
+* W. Gangbo and R. J. McCann, _The geometry of optimal transportation_, Acta Math. 177 (1996),
   113--161, Theorem 1.2.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 10.28.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 10.28.
 -/
 
 public section
@@ -86,12 +94,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {ρ : Measure E} [ρ.IsAddHaarMeasure]
   {h : E → ℝ} {μ ν : Measure E} {π : Measure (E × E)}
 
-/-- **A plan on the `c`-superdifferential is induced by the Gangbo–McCann map.** Let `π` be a
-measure on `E × E` with first marginal `μ ≪ ρ`, where `ρ` is an additive Haar measure, and let `h`
-be strictly convex, superlinear, and satisfy the cone condition (H2). If `φ` is `c`-concave for
-`c (x, y) = h (x - y)` and `π`-almost every point lies in `cSuperdifferential c φ`, then `φ` avoids
-`⊥` near `μ`-almost every point and has differentiable real representative there, and `π` is the
-graph plan over `μ` of `x ↦ x - ∇h⋆(∇φ x)`. -/
+/-- *A plan on the $`c`-superdifferential is induced by the Gangbo–McCann map.* Let {lean}`π` be a
+measure on $`E \times E` with first marginal $`\mu \ll \rho`, where {lean}`ρ` is an additive Haar
+measure, and let {lean}`h` be strictly convex, superlinear, and satisfy the cone condition (H2). If
+{lean}`φ` is $`c`-concave for $`c(x, y) = h(x - y)` and {lean}`π`-almost every point lies in
+{forward_lean}`cSuperdifferential c φ`, then {lean}`φ` avoids $`\bot` near {lean}`μ`-almost every
+point and has differentiable real representative there, and {lean}`π` is the graph plan over
+{lean}`μ` of $`x \mapsto x - \nabla h^\star(\nabla \varphi(x))`. -/
 theorem eq_graphPlan_of_ae_mem_cSuperdifferential_of_strictConvexOn (hπ : π.fst = μ) (hμ : μ ≪ ρ)
     (h_strict : StrictConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)
@@ -182,12 +191,12 @@ private theorem exists_eq_graphPlan_of_isCyclicallyMonotone_support (hπ : π.fs
     measurable_id.sub ((measurable_gradient _).comp (measurable_gradient _))
   exact ⟨φ, hφ, hφ_top, hdiff, ae_of_ae_graphPlan hT_meas.aemeasurable (hgraph ▸ hcon), hgraph⟩
 
-/-- **An optimal finite-cost plan is the graph plan of a Gangbo–McCann map.** Between finite
-measures on a finite-dimensional real inner product space with `μ ≪ ρ`, any optimal coupling of
-finite cost for a nonnegative strictly convex superlinear displacement cost `h (x - y)` satisfying
-the cone condition (H2) is the graph plan of `x ↦ x - ∇h⋆(∇φ x)` for a `c`-concave potential `φ`
-that never takes `⊤`, avoids `⊥` near `μ`-almost every point, and has differentiable real
-representative there. -/
+/-- *An optimal finite-cost plan is the graph plan of a Gangbo–McCann map.* Between finite measures
+on a finite-dimensional real inner product space with $`\mu \ll \rho`, any optimal coupling of
+finite cost for a nonnegative strictly convex superlinear displacement cost $`h(x - y)` satisfying
+the cone condition (H2) is the graph plan of $`x \mapsto x - \nabla h^\star(\nabla \varphi(x))` for
+a $`c`-concave potential $`\varphi` that never takes $`\top`, avoids $`\bot` near {lean}`μ`-almost
+every point, and has differentiable real representative there. -/
 theorem IsOptimalCoupling.exists_eq_graphPlan_of_strictConvexOn [IsFiniteMeasure μ] (hμ : μ ≪ ρ)
     (h_nonneg : ∀ x, 0 ≤ h x) (h_strict : StrictConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)
@@ -211,11 +220,10 @@ theorem IsOptimalCoupling.exists_eq_graphPlan_of_strictConvexOn [IsFiniteMeasure
         (hopt.isCyclicallyMonotone_support hc_prod hfin))
   exact ⟨φ, hφ, hφ_top, hdiff, hgraph⟩
 
-/-- **Uniqueness of the optimal plan for a strictly convex displacement cost**
-(Gangbo–McCann, Theorem 1.2). Between finite measures on a finite-dimensional real inner product
-space with `μ ≪ ρ`, if `h` is nonnegative, strictly convex, superlinear, and satisfies the cone
-condition (H2), and the optimal cost for `h (x - y)` is finite, then any two optimal couplings are
-equal. -/
+/-- *Uniqueness of the optimal plan for a strictly convex displacement cost* (Gangbo–McCann, Theorem
+1.2). Between finite measures on a finite-dimensional real inner product space with $`\mu \ll \rho`,
+if {lean}`h` is nonnegative, strictly convex, superlinear, and satisfies the cone condition (H2),
+and the optimal cost for $`h(x - y)` is finite, then any two optimal couplings are equal. -/
 theorem IsOptimalCoupling.unique_of_strictConvexOn [IsFiniteMeasure μ] (hμ : μ ≪ ρ)
     {π' : Measure (E × E)} (h_nonneg : ∀ x, 0 ≤ h x) (h_strict : StrictConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)
@@ -233,16 +241,18 @@ theorem IsOptimalCoupling.unique_of_strictConvexOn [IsFiniteMeasure μ] (hμ : �
     exact ⟨_, (measurable_id.sub
       ((measurable_gradient _).comp (measurable_gradient _))).aemeasurable, hgraph⟩
 
-/-- **Gangbo–McCann's theorem, unconditional potential and map form**
-(Gangbo–McCann, Theorem 1.2). For finite measures `μ` and `ν` of equal mass on a
-finite-dimensional real inner product space with `μ ≪ ρ`, and a nonnegative strictly convex
-superlinear function `h` satisfying the cone condition (H2), there exists a `c`-concave potential
-`φ` for `c (x, y) = h (x - y)` that never takes `⊤`, avoids `⊥` near `μ`-almost every point and has
-differentiable real representative there, such that `T x = x - ∇h⋆(∇φ x)` satisfies
-`(x, T x) ∈ cSuperdifferential c φ` `μ`-almost everywhere, `(graphPlan T μ).support` is
-`c`-cyclically monotone, and `T` is a Kantorovich-optimal transport map from `μ` to `ν`. No
-finiteness assumption on `transportCost` is required, and no uniqueness claim is made when the
-optimal cost is `∞`. -/
+/-- *Gangbo–McCann's theorem, unconditional potential and map form* (Gangbo–McCann, Theorem 1.2).
+For finite measures {lean}`μ` and {lean}`ν` of equal mass on a finite-dimensional real inner product
+space with $`\mu \ll \rho`, and a nonnegative strictly convex superlinear function {lean}`h`
+satisfying the cone condition (H2), there exists a $`c`-concave potential $`\varphi` for
+$`c(x, y) = h(x - y)` that never takes $`\top`, avoids $`\bot` near {lean}`μ`-almost every point and
+has differentiable real representative there, such that
+$`T(x) = x - \nabla h^\star(\nabla \varphi(x))` satisfies
+$`(x, T(x)) \in \operatorname{cSuperdifferential}(c, \varphi)` {lean}`μ`-almost everywhere,
+$`\operatorname{support}(\operatorname{graphPlan}(T, \mu))` is $`c`-cyclically monotone, and $`T` is
+a Kantorovich-optimal transport map from {lean}`μ` to {lean}`ν`. No finiteness assumption on
+{name}`transportCost` is required, and no uniqueness claim is made when the optimal cost is
+$`\infty`. -/
 theorem exists_isCConcave_and_isKantorovichOptimalTransportMap_of_strictConvexOn
     [IsFiniteMeasure μ] (hmass : μ univ = ν univ) (hμ : μ ≪ ρ)
     (h_nonneg : ∀ x, 0 ≤ h x) (h_strict : StrictConvexOn ℝ univ h)
@@ -280,19 +290,21 @@ theorem exists_isCConcave_and_isKantorovichOptimalTransportMap_of_strictConvexOn
     isKantorovichOptimalTransportMap_of_isOptimalCoupling_graphPlan hT_meas.aemeasurable
       (ENNReal.continuous_ofReal.comp hc).measurable.aemeasurable (hgraph ▸ hopt)⟩
 
-/-- **Gangbo–McCann's theorem for strictly convex costs** (Gangbo–McCann, Theorem 1.2). Let `μ` be
-a finite measure and `ν` a measure on a finite-dimensional real inner product space `E`, with `μ`
-absolutely continuous with respect to an additive Haar measure `ρ`, and let `h : E → [0, ∞)` be
-strictly convex, superlinear, and satisfy the cone condition `h_cone`: for some height `r > 0`,
-aperture `θ ∈ (0, π)` and radius `R`, every `p` with `R < ‖p‖` is the vertex of a truncated cone
-on which `h ≤ h p`. This is one instance of Gangbo–McCann's condition (H2), which asks it for
-every `r` and `θ` (with `R` depending on them). If the optimal transport cost of
-`c (x, y) = h (x - y)` from `μ` to `ν` is finite (so `μ` and `ν` have the same finite mass), then
-there exists a transport map `T : E → E` that:
+/-- *Gangbo–McCann's theorem for strictly convex costs* (Gangbo–McCann, Theorem 1.2). Let {lean}`μ`
+be a finite measure and {lean}`ν` a measure on a finite-dimensional real inner product space
+{lean}`E`, with {lean}`μ` absolutely continuous with respect to an additive Haar measure {lean}`ρ`,
+and let $`h : E \to [0, \infty)` be strictly convex, superlinear, and satisfy the cone condition
+{lean}`h_cone`: for some height $`r > 0`, aperture $`\theta \in (0, \pi)` and radius $`R`, every
+$`p` with $`R < \|p\|` is the vertex of a truncated cone on which $`h \le h p`. This is one instance
+of Gangbo–McCann's condition (H2), which asks it for every $`r` and $`\theta` (with $`R` depending
+on them). If the optimal transport cost of $`c(x, y) = h(x - y)` from {lean}`μ` to {lean}`ν` is
+finite (so {lean}`μ` and {lean}`ν` have the same finite mass), then there exists a transport map
+$`T : E \to E` that:
 
-* is a Kantorovich-optimal transport map from `μ` to `ν`;
-* induces the unique optimal coupling: `γ` is optimal if and only if `γ = graphPlan T μ`;
-* is the unique Kantorovich-optimal transport map up to `μ`-almost everywhere equality. -/
+* is a Kantorovich-optimal transport map from {lean}`μ` to {lean}`ν`;
+* induces the unique optimal coupling: $`\gamma` is optimal if and only if
+  $`\gamma = \operatorname{graphPlan}(T, \mu)`;
+* is the unique Kantorovich-optimal transport map up to {lean}`μ`-almost everywhere equality. -/
 theorem exists_isKantorovichOptimalTransportMap_of_strictConvexOn [IsFiniteMeasure μ]
     (hμ : μ ≪ ρ) (h_nonneg : ∀ x, 0 ≤ h x) (h_strict : StrictConvexOn ℝ univ h)
     (h_superlinear : Tendsto (fun x ↦ h x / ‖x‖) (Bornology.cobounded E) atTop)

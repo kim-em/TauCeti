@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy–Prokhorov distance of pushforwards, and first countability of finite measures
 
-Mathlib's `MeasureTheory.left_measure_le_of_levyProkhorovEDist_lt` compares the masses of a set and
-of its thickening under two measures on the same space. This file restates it for the images
-`μ.map T` and `ν.map S` of measures on two measurable spaces `X` and `Y` under a.e.-measurable maps
-into a common extended pseudometric space `Z`, in terms of sets of `X` and `Y`. The file also proves
-that Borel measures at zero Lévy–Prokhorov edistance are equal when the first measure is finite.
+Mathlib's {name}`MeasureTheory.left_measure_le_of_levyProkhorovEDist_lt` compares the masses of a
+set and of its thickening under two measures on the same space. This file restates it for the images
+$`T_\# \mu` ({name}`MeasureTheory.Measure.map` of $`\mu` along $`T`) and
+$`\operatorname{map}(S, \nu)` of measures on two measurable spaces $`X` and $`Y` under
+a.e.-measurable maps into a common extended pseudometric space $`Z`, in terms of sets of $`X` and
+$`Y`. The file also proves that Borel measures at zero Lévy–Prokhorov edistance are equal when the
+first measure is finite.
 
 ## Main declarations
 
-* `TauCeti.measure_le_of_levyProkhorovEDist_map_lt`: if `d_LP (T_# μ, S_# ν) < δ`, then
-  `μ A ≤ ν {y | ∃ x ∈ A, edist (T x) (S y) < δ} + δ` for every set `A ⊆ X`, measurable or not.
-* `MeasureTheory.Measure.levyProkhorovEDist_map_le_of_edist_le`: if two a.e.-measurable maps are
-  almost everywhere at distance at most `δ`, then the Lévy–Prokhorov distance between the
-  pushforwards of a measure along them is at most `δ`.
-* `LipschitzWith.levyProkhorovEDist_map_le`: pushforward along a measurable `1`-Lipschitz map
-  does not increase Lévy–Prokhorov edistance.
-* `MeasureTheory.eq_of_levyProkhorovEDist_eq_zero`: Borel measures at zero Lévy–Prokhorov
+* {forward}`TauCeti.measure_le_of_levyProkhorovEDist_map_lt`: if
+  $`d_{LP}(T_\# \mu, S_\# \nu) < \delta`, then
+  $`\mu(A) \le \nu(\{y \mid \exists x \in A,\ \operatorname{edist}(T(x), S(y)) < \delta\}) + \delta`
+  for every set $`A \subseteq X`, measurable or not.
+* {forward}`MeasureTheory.Measure.levyProkhorovEDist_map_le_of_edist_le`: if two a.e.-measurable
+  maps are almost everywhere at distance at most $`\delta`, then the Lévy–Prokhorov distance between
+  the pushforwards of a measure along them is at most $`\delta`.
+* {forward}`LipschitzWith.levyProkhorovEDist_map_le`: pushforward along a measurable $`1`-Lipschitz
+  map does not increase Lévy–Prokhorov edistance.
+* {forward}`MeasureTheory.eq_of_levyProkhorovEDist_eq_zero`: Borel measures at zero Lévy–Prokhorov
   edistance are equal when the first measure is finite.
-* `MeasureTheory.FiniteMeasure.instFirstCountableTopology`: on a separable pseudo-metrizable
-  space with measurable open sets, the topology of weak convergence of finite measures is first
-  countable.
+* {forward}`MeasureTheory.FiniteMeasure.instFirstCountableTopology`: on a separable
+  pseudo-metrizable space with measurable open sets, the topology of weak convergence of finite
+  measures is first countable.
 
 ## Implementation notes
 
 The zero-edistance argument uses that closed sets generate the Borel σ-algebra, and that zero
 Lévy–Prokhorov edistance gives equality on them.
 
-Mathlib's Lévy–Prokhorov metrization makes `ProbabilityMeasure X` pseudo-metrizable when `X` is
-separable and pseudo-metrizable with measurable open sets. A finite measure is determined by its
-mass and, away from zero, by its normalization, so `FiniteMeasure X` is first countable too: in
-particular, cluster points of sequences of finite measures are limits of subsequences
-(`MapClusterPt.tendsto_subseq`).
+Mathlib's Lévy–Prokhorov metrization makes {name}`MeasureTheory.ProbabilityMeasure` on $`X`
+pseudo-metrizable when $`X` is separable and pseudo-metrizable with measurable open sets. A finite
+measure is determined by its mass and, away from zero, by its normalization, so
+{name}`MeasureTheory.FiniteMeasure` on $`X` is first countable too: in particular, cluster points of
+sequences of finite measures are limits of subsequences ({name}`MapClusterPt.tendsto_subseq`).
 -/
 
 public section
@@ -53,8 +60,9 @@ namespace TauCeti
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [PseudoEMetricSpace Z]
   [MeasurableSpace Z] [OpensMeasurableSpace Z] {μ : Measure X} {ν : Measure Y} {δ : ℝ≥0∞}
 
-/-- A Lévy–Prokhorov bound between images of `μ` and `ν` in a common space `Z` moves every set
-`A ⊆ X` into the points of `Y` whose image is close to the image of `A`. -/
+/-- A Lévy–Prokhorov bound between images of {lean}`μ` and {lean}`ν` in a common space {lean}`Z`
+moves every set $`A \subseteq X` into the points of {lean}`Y` whose image is close to the image of
+{lean}`A`. -/
 theorem measure_le_of_levyProkhorovEDist_map_lt {T : X → Z} {S : Y → Z}
     (hT : AEMeasurable T μ) (hS : AEMeasurable S ν)
     (h : levyProkhorovEDist (μ.map T) (ν.map S) < δ) (A : Set X) :
@@ -79,10 +87,10 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- If two almost-everywhere measurable maps into a common extended pseudometric space are
-almost everywhere at distance at most `δ`, then their pushforwards are at most `δ` apart in the
-Lévy–Prokhorov extended distance. For the identity and a self-map `F`, this bounds the distance
-from a measure to its pushforward by the displacement of `F`. -/
+/-- If two almost-everywhere measurable maps into a common extended pseudometric space are almost
+everywhere at distance at most {lean}`δ`, then their pushforwards are at most {lean}`δ` apart in the
+Lévy–Prokhorov extended distance. For the identity and a self-map {lean}`F`, this bounds the
+distance from a measure to its pushforward by the displacement of {lean}`F`. -/
 theorem levyProkhorovEDist_map_le_of_edist_le
     {X Z : Type*} [MeasurableSpace X] [PseudoEMetricSpace Z] [MeasurableSpace Z]
     (ρ : Measure X) {F G : X → Z} (hF : AEMeasurable F ρ) (hG : AEMeasurable G ρ)
@@ -113,7 +121,7 @@ variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [OpensMeasurableSp
 
 /-- On a separable pseudo-metrizable space with measurable open sets, the topology of weak
 convergence of finite measures is first countable. In particular, a cluster point of a sequence of
-finite measures is the limit of a subsequence (`MapClusterPt.tendsto_subseq`). -/
+finite measures is the limit of a subsequence ({name}`MapClusterPt.tendsto_subseq`). -/
 instance instFirstCountableTopology : FirstCountableTopology (FiniteMeasure X) where
   nhds_generated_countable μ := by
     by_cases hzero : μ = 0
@@ -174,7 +182,7 @@ namespace MeasureTheory
 
 /-- Borel measures at zero Lévy–Prokhorov edistance are equal when the first measure is finite;
 the second measure is then finite as well. Adapted from the proof of Mathlib's
-`MeasureTheory.LevyProkhorov.levyProkhorovDist_metricSpace_probabilityMeasure`
+{name}`MeasureTheory.LevyProkhorov.levyProkhorovDist_metricSpace_probabilityMeasure`
 (probability measures). -/
 theorem eq_of_levyProkhorovEDist_eq_zero {Ω : Type*} [PseudoEMetricSpace Ω]
     [MeasurableSpace Ω] [BorelSpace Ω] {μ ν : Measure Ω} [IsFiniteMeasure μ]

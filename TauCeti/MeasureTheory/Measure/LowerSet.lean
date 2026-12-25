@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso true
+
 /-!
 # Real measures of lower sets
 
@@ -35,9 +37,9 @@ theorem measureReal_inter_of_isLowerSet (hs : IsLowerSet s) (ht : IsLowerSet t)
   · rw [inter_eq_left.mpr h, min_eq_left (measureReal_mono h hμt)]
   · rw [inter_eq_right.mpr h, min_eq_right (measureReal_mono h hμs)]
 
-/-- Removing a measurable lower set `t` of finite mass from a lower set `s` subtracts their real
-measures, with a lower bound of zero. No finiteness is needed for `s`: if `μ s = ∞`, both sides
-are zero, since `μ.real` sends infinite masses to zero. -/
+/-- Removing a measurable lower set {lean}`t` of finite mass from a lower set {lean}`s` subtracts
+their real measures, with a lower bound of zero. No finiteness is needed for {lean}`s`: if
+{lean}`μ s = ∞`, both sides are zero, since {lean}`μ.real` sends infinite masses to zero. -/
 theorem measureReal_sdiff_of_isLowerSet (hs : IsLowerSet s) (ht : IsLowerSet t)
     (hmt : MeasurableSet t) (hμt : μ t ≠ ∞ := by finiteness) :
     μ.real (s \ t) = max (μ.real s - μ.real t) 0 := by

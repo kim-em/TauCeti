@@ -13,6 +13,9 @@ import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence from logarithmic potentials
@@ -24,25 +27,25 @@ local bound without any uniform moment condition, take differences between poten
 evaluated at two points. The differences are unchanged by normalizing the potentials,
 and testing against a Laplacian removes the constant.
 
-The same argument compares two sequences of probability measures (the replacement principle):
-if the potentials of `μs n` and `νs n` become asymptotically equal at almost every point, then the
-integrals of every continuous compactly supported function against `μs n` and `νs n` become
-asymptotically equal, and a weak limit of `νs n` is a weak limit of `μs n`. No tightness or moment
-bound is needed beyond the finite logarithmic moment of each measure.
+The same argument compares two sequences of probability measures (the replacement principle): if the
+potentials of $`\mu s(n)` and $`\nu s(n)` become asymptotically equal at almost every point, then
+the integrals of every continuous compactly supported function against $`\mu s(n)` and $`\nu s(n)`
+become asymptotically equal, and a weak limit of $`\nu s(n)` is a weak limit of $`\mu s(n)`. No
+tightness or moment bound is needed beyond the finite logarithmic moment of each measure.
 
 ## Main results
 
-* `ProbabilityMeasure.tendsto_integral_sub_integral_of_ae_tendsto_logarithmicPotential_sub`: the
-  replacement principle for vague convergence.
-* `ProbabilityMeasure.tendsto_of_tendsto_of_ae_tendsto_logarithmicPotential_sub`: the replacement
-  principle with a weak limit.
-* `ProbabilityMeasure.tendsto_of_ae_tendsto_logarithmicPotential`: the logarithmic-potential
-  continuity theorem.
+* {forward (full := MeasureTheory.ProbabilityMeasure.tendsto_integral_sub_integral_of_ae_tendsto_logarithmicPotential_sub)}`ProbabilityMeasure.tendsto_integral_sub_integral_of_ae_tendsto_logarithmicPotential_sub`:
+  the replacement principle for vague convergence.
+* {forward (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_of_ae_tendsto_logarithmicPotential_sub)}`ProbabilityMeasure.tendsto_of_tendsto_of_ae_tendsto_logarithmicPotential_sub`:
+  the replacement principle with a weak limit.
+* {forward (full := MeasureTheory.ProbabilityMeasure.tendsto_of_ae_tendsto_logarithmicPotential)}`ProbabilityMeasure.tendsto_of_ae_tendsto_logarithmicPotential`:
+  the logarithmic-potential continuity theorem.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, Theorem 2.8.3, the continuity theorem.
-* T. Tao, V. Vu, *Random matrices: universality of ESDs and the circular law*, with an appendix
+* T. Tao, _Topics in Random Matrix Theory_, Theorem 2.8.3, the continuity theorem.
+* T. Tao, V. Vu, _Random matrices: universality of ESDs and the circular law_, with an appendix
   by M. Krishnapur, Ann. Probab. 38 (2010); arXiv:0807.4898, Theorem 2.1 and §3.6. Their
   replacement principle is
   stated for normalized log-determinants of random matrices and also assumes Frobenius bounds,
@@ -148,7 +151,7 @@ private theorem integral_laplacian_mul_normalizedPotential_sub_cond
     hrestrict, (σ : Measure ℂ).integral_laplacian_mul_normalizedLogarithmicPotential hf hc]
   ring
 
-/-- The normalized potentials of all probability measures are uniformly bounded in `L²` of the
+/-- The normalized potentials of all probability measures are uniformly bounded in $`L^2` of the
 uniform law on a closed ball of radius at least one. -/
 private theorem exists_eLpNorm_normalizedPotential_cond_le (R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ σ : ProbabilityMeasure ℂ,
@@ -225,11 +228,11 @@ private theorem tendsto_integral_sub_integral_contDiff_of_ae_tendsto_normalizedP
     positivity [ENNReal.toReal_pos hs hfin, Real.pi_pos]
   exact (tendsto_const_smul_iff₀ hne).1 (by simpa only [smul_eq_mul, mul_zero] using htest)
 
-/-- **Replacement principle**, normalized form. If, at almost every point, the normalized
-potentials of `μs n` and `νs n` differ by additive constants up to an error tending to zero, then
-`μs n - νs n` tends to zero vaguely: the integrals of every continuous compactly supported function
-against `μs n` and `νs n` become asymptotically equal. No moment or tightness condition is
-needed. -/
+/-- *Replacement principle*, normalized form. If, at almost every point, the normalized potentials
+of $`\mu s(n)` and $`\nu s(n)` differ by additive constants up to an error tending to zero, then
+$`\mu s(n) - \nu s(n)` tends to zero vaguely: the integrals of every continuous compactly supported
+function against $`\mu s(n)` and $`\nu s(n)` become asymptotically equal. No moment or tightness
+condition is needed. -/
 theorem tendsto_integral_sub_integral_of_ae_tendsto_normalizedLogarithmicPotential_sub_add
     {μs νs : ℕ → ProbabilityMeasure ℂ} {c : ℕ → ℝ}
     (h : ∀ᵐ z ∂volume,
@@ -242,10 +245,10 @@ theorem tendsto_integral_sub_integral_of_ae_tendsto_normalizedLogarithmicPotenti
     tendsto_integral_sub_integral_contDiff_of_ae_tendsto_normalizedPotential_sub_add h
       (hg.of_le (by norm_num)) hgc) hf hc
 
-/-- **Replacement principle** for probability measures on the plane with finite logarithmic
-moments. If the logarithmic potentials of `μs n` and `νs n` become asymptotically equal at almost
-every point, then the integrals of every continuous compactly supported function against `μs n`
-and `νs n` become asymptotically equal.
+/-- *Replacement principle* for probability measures on the plane with finite logarithmic moments.
+If the logarithmic potentials of $`\mu s(n)` and $`\nu s(n)` become asymptotically equal at almost
+every point, then the integrals of every continuous compactly supported function against $`\mu s(n)`
+and $`\nu s(n)` become asymptotically equal.
 
 This is the conclusion of the replacement principle of Tao and Vu, with the potentials in place of
 normalized log-determinants. -/
@@ -270,9 +273,9 @@ theorem tendsto_integral_sub_integral_of_ae_tendsto_logarithmicPotential_sub
   rw [hμz n, hνz n]
   ring
 
-/-- **Replacement principle** with a limit. If `νs n` converges weakly to a probability measure
-`μ` and the logarithmic potentials of `μs n` and `νs n` become asymptotically equal at almost every
-point, then `μs n` also converges weakly to `μ`. -/
+/-- *Replacement principle* with a limit. If $`\nu s(n)` converges weakly to a probability measure
+{lean}`μ` and the logarithmic potentials of $`\mu s(n)` and $`\nu s(n)` become asymptotically equal
+at almost every point, then $`\mu s(n)` also converges weakly to {lean}`μ`. -/
 theorem tendsto_of_tendsto_of_ae_tendsto_logarithmicPotential_sub
     {μs νs : ℕ → ProbabilityMeasure ℂ} {μ : ProbabilityMeasure ℂ}
     (hμ : ∀ n, Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) (μs n : Measure ℂ))

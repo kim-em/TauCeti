@@ -13,64 +13,67 @@ public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 -- Proof-only: continuous marginal maps and Prokhorov's relative compactness theorem.
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transport plans of two probability measures form a compact set
 
 The couplings of two fixed probability measures form a subset of the probability measures on the
-product, and the weak topology restricts to it. This file proves that this set is weakly **closed**
-and, on a Polish factor pair, weakly **compact**. Compactness is what makes the primal transport
+product, and the weak topology restricts to it. This file proves that this set is weakly *closed*
+and, on a Polish factor pair, weakly *compact*. Compactness is what makes the primal transport
 problem solvable: a lower semicontinuous cost attains its infimum on a nonempty compact set.
 
 The two halves are proved at their own generality and for their own reasons.
 
-*Closedness* is a statement about the marginal maps. Pushing forward along the two coordinate
-projections is continuous for the weak topology, and being a coupling of `μ` and `ν` says exactly
-that the two pushforwards are `μ` and `ν`; so the coupling set is an intersection of two preimages
-of points. The factors and their product need measurable opens; neither Borel sigma algebras nor
-second countability is needed for this argument. The set is closed as soon as points are closed in
-the two spaces of marginals, which is the `T1Space` hypothesis carried here. Mathlib derives it from
-`MeasureTheory.ProbabilityMeasure.t2Space`, whose hypotheses are `BorelSpace` together with
-`HasOuterApproxClosed` — so it is available on the metrizable factors the later sections work
-with, but is asked for explicitly here rather than assumed.
+_Closedness_ is a statement about the marginal maps. Pushing forward along the two coordinate
+projections is continuous for the weak topology, and being a coupling of $`\mu` and $`\nu` says
+exactly that the two pushforwards are $`\mu` and $`\nu`; so the coupling set is an intersection of
+two preimages of points. The factors and their product need measurable opens; neither Borel sigma
+algebras nor second countability is needed for this argument. The set is closed as soon as points
+are closed in the two spaces of marginals, which is the {name}`T1Space` hypothesis carried here.
+Mathlib derives it from {name}`MeasureTheory.ProbabilityMeasure.t2Space`, whose hypotheses are
+{name}`BorelSpace` together with {name}`HasOuterApproxClosed` — so it is available on the metrizable
+factors the later sections work with, but is asked for explicitly here rather than assumed.
 
-*Compactness* is Prokhorov's theorem. Tightness of the coupling set follows from tightness of the
-two marginals alone: a compact rectangle `K₁ ×ˢ K₂` misses at most the mass its two sides miss,
-uniformly over all couplings, because every coupling has the same two marginals. Tightness is
-therefore stated for arbitrary measures with tight marginals, and the topological hypotheses enter
-only when Prokhorov's theorem is applied.
+_Compactness_ is Prokhorov's theorem. Tightness of the coupling set follows from tightness of the
+two marginals alone: a compact rectangle {forward_lean}`K₁ ×ˢ K₂` misses at most the mass its two
+sides miss, uniformly over all couplings, because every coupling has the same two marginals.
+Tightness is therefore stated for arbitrary measures with tight marginals, and the topological
+hypotheses enter only when Prokhorov's theorem is applied.
 
-Both halves are then run with *moving* marginals: a family of plans that is eventually feasible for
+Both halves are then run with _moving_ marginals: a family of plans that is eventually feasible for
 two tight families of marginals is relatively compact, and each of its weak limits along a finer
 filter is a coupling of the limiting marginals. Nothing about a cost function enters, which is why
 this lives here rather than in the stability file that consumes it.
 
 ## Main statements
 
-* `TauCeti.isClosed_setOfPred_isCoupling` — the couplings of `μ` and `ν` are a weakly closed set of
-  probability measures on the product, including Borel `HasOuterApproxClosed` factors through
-  typeclass inference, with a compact-pseudometrizable specialisation;
-* `TauCeti.isTightMeasureSet_setOfPred_exists_isCoupling` and
-  `TauCeti.isTightMeasureSet_setOfPred_isCoupling` — the couplings of two tight families of
+* {forward}`TauCeti.isClosed_setOfPred_isCoupling` — the couplings of $`\mu` and $`\nu` are a weakly
+  closed set of probability measures on the product, including Borel {name}`HasOuterApproxClosed`
+  factors through typeclass inference, with a compact-pseudometrizable specialisation;
+* {forward}`TauCeti.isTightMeasureSet_setOfPred_exists_isCoupling` and
+  {forward}`TauCeti.isTightMeasureSet_setOfPred_isCoupling` — the couplings of two tight families of
   measures, and of two tight measures, form a tight family, with no topological hypothesis beyond
   the two topologies themselves;
-* `TauCeti.isCompact_setOfPred_isCoupling_of_prokhorov` — the abstract compactness theorem for a
-  product on which tight families of probability measures have compact closure;
-* `TauCeti.isCompact_setOfPred_isCoupling` — the Prokhorov theorem for a Hausdorff Borel product,
-  with compact-metrizable and Polish specialisations;
-* `TauCeti.isCoupling_of_tendsto` — the coupling constraint passes to weak limits when the
+* {forward}`TauCeti.isCompact_setOfPred_isCoupling_of_prokhorov` — the abstract compactness theorem
+  for a product on which tight families of probability measures have compact closure;
+* {forward}`TauCeti.isCompact_setOfPred_isCoupling` — the Prokhorov theorem for a Hausdorff Borel
+  product, with compact-metrizable and Polish specialisations;
+* {forward}`TauCeti.isCoupling_of_tendsto` — the coupling constraint passes to weak limits when the
   marginals converge;
-* `TauCeti.exists_isCoupling_tendsto_of_isTightMeasureSet` — relative compactness of a family of
-  plans with tight varying marginals;
-* `TauCeti.Coupling.instCompactSpace` — the bundled couplings of inner-regular probability
+* {forward}`TauCeti.exists_isCoupling_tendsto_of_isTightMeasureSet` — relative compactness of a
+  family of plans with tight varying marginals;
+* {forward}`TauCeti.Coupling.instCompactSpace` — the bundled couplings of inner-regular probability
   measures form a compact space when the factors are Hausdorff with measurable opens, the product
-  is Borel, and both spaces of marginal probability measures are `T1`.
+  is Borel, and both spaces of marginal probability measures are $`T_1`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 4 — the tightness lemma for
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 4 — the tightness lemma for
   transference plans that precedes the existence theorem for an optimal coupling.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Springer 2015, Chapter 1 — the
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Springer 2015, Chapter 1 — the
   same compactness argument, run through Prokhorov's theorem.
 -/
 
@@ -87,12 +90,13 @@ variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurable
   [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   [OpensMeasurableSpace (X × Y)]
 
-/-- **The couplings of two probability measures are weakly closed.** The coupling set is the
-intersection of the preimages of `{μ}` and `{ν}` under the two marginal maps, both of which are
-continuous for the topology of convergence in distribution. The `T1Space` hypotheses are what make
-the two singletons closed. They hold for Borel factors with `HasOuterApproxClosed`, in particular
-for pseudometrizable Borel factors, by `MeasureTheory.ProbabilityMeasure.t2Space`. The factors and
-their product need only measurable opens for the marginal maps to be continuous. -/
+/-- *The couplings of two probability measures are weakly closed.* The coupling set is the
+intersection of the preimages of {lean}`({μ} : Set (ProbabilityMeasure X))` and
+{lean}`({ν} : Set (ProbabilityMeasure Y))` under the two marginal maps, both of which are continuous
+for the topology of convergence in distribution. The {name}`T1Space` hypotheses are what make the
+two singletons closed. They hold for Borel factors with {name}`HasOuterApproxClosed`, in particular
+for pseudometrizable Borel factors, by {name}`MeasureTheory.ProbabilityMeasure.t2Space`. The factors
+and their product need only measurable opens for the marginal maps to be continuous. -/
 theorem isClosed_setOfPred_isCoupling [T1Space (ProbabilityMeasure X)]
     [T1Space (ProbabilityMeasure Y)] (μ : ProbabilityMeasure X) (ν : ProbabilityMeasure Y) :
     IsClosed {π : ProbabilityMeasure (X × Y) | IsCoupling π.toMeasure μ.toMeasure ν.toMeasure} := by
@@ -109,7 +113,7 @@ section Tight
 variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [TopologicalSpace Y]
   [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
 
-/-- **The couplings of two tight families of measures form a tight family.** A coupling gives the
+/-- *The couplings of two tight families of measures form a tight family.* A coupling gives the
 complement of a compact rectangle at most the mass its two marginals give the complements of the
 two sides, and those bounds are uniform over the two families because a coupling is exhausted by
 its marginals. No hypothesis beyond the two topologies is needed. The marginals are allowed to
@@ -124,9 +128,9 @@ theorem isTightMeasureSet_setOfPred_exists_isCoupling {S : Set (Measure X)} {T :
   · rintro - ⟨π, ⟨μ, -, ν, hν, hπ⟩, rfl⟩
     rwa [hπ.snd_eq]
 
-/-- **The couplings of two tight measures form a tight family.** This is the fixed-marginal case of
-`TauCeti.isTightMeasureSet_setOfPred_exists_isCoupling`, and it is the tightness that Prokhorov's
-theorem is applied to below. -/
+/-- *The couplings of two tight measures form a tight family.* This is the fixed-marginal case of
+{name}`TauCeti.isTightMeasureSet_setOfPred_exists_isCoupling`, and it is the tightness that
+Prokhorov's theorem is applied to below. -/
 theorem isTightMeasureSet_setOfPred_isCoupling (hμ : IsTightMeasureSet {μ})
     (hν : IsTightMeasureSet {ν}) :
     IsTightMeasureSet {π : Measure (X × Y) | IsCoupling π μ ν} :=
@@ -144,7 +148,7 @@ variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurable
   [OpensMeasurableSpace Y] [T1Space (ProbabilityMeasure Y)]
   [OpensMeasurableSpace (X × Y)]
 
-/-- **Compactness of couplings under an abstract Prokhorov property.** If every tight family of
+/-- *Compactness of couplings under an abstract Prokhorov property.* If every tight family of
 probability measures on the product has compact closure, then the couplings of two tight marginals
 form a compact set. This keeps the compactness argument available beyond the concrete Hausdorff
 Borel version of Prokhorov's theorem without inferring the property from Radon regularity. -/
@@ -168,9 +172,9 @@ end AbstractCompact
 
 section Compact
 
-/-! Prokhorov's theorem asks the product to be Hausdorff and Borel. Assuming `BorelSpace` for the
-product directly avoids imposing second countability on either factor. Closedness additionally
-asks that the two spaces of probability measures be `T1`; these hypotheses do not choose a metric
+/-! Prokhorov's theorem asks the product to be Hausdorff and Borel. Assuming {name}`BorelSpace` for
+the product directly avoids imposing second countability on either factor. Closedness additionally
+asks that the two spaces of probability measures be $`T_1`; these hypotheses do not choose a metric
 on either factor. -/
 
 variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
@@ -178,10 +182,10 @@ variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
   [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   [T1Space (ProbabilityMeasure Y)] [BorelSpace (X × Y)]
 
-/-- **The couplings of two tight probability measures are weakly compact.** The set is tight by
-`TauCeti.isTightMeasureSet_setOfPred_isCoupling`, hence relatively compact by Prokhorov's theorem,
-and it is closed by `TauCeti.isClosed_setOfPred_isCoupling`; so it equals its own closure and is
-compact. Hausdorffness is required only of the product. -/
+/-- *The couplings of two tight probability measures are weakly compact.* The set is tight by
+{name}`TauCeti.isTightMeasureSet_setOfPred_isCoupling`, hence relatively compact by Prokhorov's
+theorem, and it is closed by {name}`TauCeti.isClosed_setOfPred_isCoupling`; so it equals its own
+closure and is compact. Hausdorffness is required only of the product. -/
 theorem isCompact_setOfPred_isCoupling [T2Space (X × Y)]
     {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y}
     (hμ : IsTightMeasureSet {μ.toMeasure}) (hν : IsTightMeasureSet {ν.toMeasure}) :
@@ -192,7 +196,7 @@ theorem isCompact_setOfPred_isCoupling [T2Space (X × Y)]
 
 /-- The bundled couplings of two inner-regular probability measures form a compact space for weak
 convergence when both factors are Hausdorff with measurable opens, their product is a Borel space,
-and both spaces of marginal probability measures are `T1`. This applies in particular to
+and both spaces of marginal probability measures are $`T_1`. This applies in particular to
 probability measures on Polish Borel spaces. -/
 instance Coupling.instCompactSpace [T2Space X] [T2Space Y]
     {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y}
@@ -205,9 +209,10 @@ end Compact
 section MovingMarginals
 
 /-! Weak limits of plans whose marginals move. The hypotheses are those of the two sections above,
-strengthened from `T1` to `T2` on the two spaces of marginals because a limit is identified here,
-not merely trapped in a closed set. Passing to limits needs only measurable opens on the factors
-and product; extracting a convergent refinement additionally needs a Hausdorff Borel product. -/
+strengthened from $`T_1` to $`T_2` on the two spaces of marginals because a limit is identified
+here, not merely trapped in a closed set. Passing to limits needs only measurable opens on the
+factors and product; extracting a convergent refinement additionally needs a Hausdorff Borel
+product. -/
 
 variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [T2Space (ProbabilityMeasure X)] [TopologicalSpace Y] [MeasurableSpace Y]
@@ -217,11 +222,11 @@ variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasura
   {ν : ProbabilityMeasure Y} {πs : ι → ProbabilityMeasure (X × Y)}
   {π : ProbabilityMeasure (X × Y)}
 
-/-- **The coupling constraint passes to weak limits.** If the plans `πs i` are eventually couplings
-of `μs i` and `νs i`, and the plans and both marginals converge weakly along the same filter,
-then the limiting plan is a coupling of the limiting marginals.
-The two marginal maps are weakly continuous, so this is uniqueness of weak limits applied to the
-two marginals of `πs`. -/
+/-- *The coupling constraint passes to weak limits.* If the plans $`\pi_s(i)` are eventually
+couplings of $`\mu_s(i)` and $`\nu_s(i)`, and the plans and both marginals converge weakly along the
+same filter, then the limiting plan is a coupling of the limiting marginals. The two marginal maps
+are weakly continuous, so this is uniqueness of weak limits applied to the two marginals of
+{lean}`πs`. -/
 theorem isCoupling_of_tendsto [l.NeBot]
     (hπs : ∀ᶠ i in l, IsCoupling (πs i).toMeasure (μs i).toMeasure (νs i).toMeasure)
     (hπ : Tendsto πs l (𝓝 π)) (hμ : Tendsto μs l (𝓝 μ)) (hν : Tendsto νs l (𝓝 ν)) :
@@ -250,7 +255,7 @@ variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasura
   {μs : ι → ProbabilityMeasure X} {νs : ι → ProbabilityMeasure Y} {μ : ProbabilityMeasure X}
   {ν : ProbabilityMeasure Y} {πs : ι → ProbabilityMeasure (X × Y)}
 
-/-- **Relative compactness of a family of transport plans with moving marginals.** If a tail of
+/-- *Relative compactness of a family of transport plans with moving marginals.* If a tail of
 each marginal family is tight, then any eventually feasible family of plans has a weakly convergent
 refinement whose limit is a coupling of the limiting marginals. Prokhorov's theorem needs
 Hausdorffness and the Borel sigma algebra only on the product; no second-countability hypothesis
@@ -291,8 +296,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
   [TopologicalSpace.MetrizableSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y]
 
 omit [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.MetrizableSpace Y] in
-/-- **Closedness of couplings on compact pseudometrizable spaces.** This is the directly usable
-compact-pseudometrizable specialisation of `TauCeti.isClosed_setOfPred_isCoupling`. -/
+/-- *Closedness of couplings on compact pseudometrizable spaces.* This is the directly usable
+compact-pseudometrizable specialisation of {name}`TauCeti.isClosed_setOfPred_isCoupling`. -/
 theorem isClosed_setOfPred_isCoupling_of_compactSpace
     [TopologicalSpace.PseudoMetrizableSpace X] [TopologicalSpace.PseudoMetrizableSpace Y]
     (μ : ProbabilityMeasure X) (ν : ProbabilityMeasure Y) :
@@ -300,7 +305,7 @@ theorem isClosed_setOfPred_isCoupling_of_compactSpace
       {π : ProbabilityMeasure (X × Y) | IsCoupling π.toMeasure μ.toMeasure ν.toMeasure} :=
   isClosed_setOfPred_isCoupling μ ν
 
-/-- **Compactness of couplings on compact metrizable spaces.** Compactness makes every family of
+/-- *Compactness of couplings on compact metrizable spaces.* Compactness makes every family of
 measures tight, so the general coupling compactness theorem applies without marginal hypotheses. -/
 theorem isCompact_setOfPred_isCoupling_of_compactSpace (μ : ProbabilityMeasure X)
     (ν : ProbabilityMeasure Y) :
@@ -313,17 +318,17 @@ end CompactMetrizable
 
 section Polish
 
-/-! The Polish specialisation is stated for Mathlib's `PolishSpace`, the topological notion: second
-countable and completely metrizable, with no distance chosen. That is what makes the two factors
-tight and hence the coupling set compact. -/
+/-! The Polish specialisation is stated for Mathlib's {name}`PolishSpace`, the topological notion:
+second countable and completely metrizable, with no distance chosen. That is what makes the two
+factors tight and hence the coupling set compact. -/
 
 variable {X Y : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
   [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]
 
-/-- **The couplings of two probability measures on Polish spaces are weakly compact.** On a Polish
+/-- *The couplings of two probability measures on Polish spaces are weakly compact.* On a Polish
 space every finite Borel measure is tight, so the tightness hypotheses of
-`TauCeti.isCompact_setOfPred_isCoupling` are automatic. This is the compactness that the direct
-method of the calculus of variations consumes. -/
+{name}`TauCeti.isCompact_setOfPred_isCoupling` are automatic. This is the compactness that the
+direct method of the calculus of variations consumes. -/
 theorem isCompact_setOfPred_isCoupling_of_polishSpace (μ : ProbabilityMeasure X)
     (ν : ProbabilityMeasure Y) :
     IsCompact

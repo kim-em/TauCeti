@@ -6,30 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere vanishing outside the topological support
 
-If the topological support `tsupport f` of a function `f : α → β` is contained in a set `s`, then
-`f` vanishes everywhere on the open set `(tsupport f)ᶜ`, which contains `sᶜ` and is measurable in
-any `OpensMeasurableSpace`. Consequently `f =ᵐ[μ.restrict sᶜ] 0` without any measurability
-assumption on `s` or `f`.
+If the topological support $`\operatorname{tsupport}(f)` of a function $`f : \alpha \to \beta` is
+contained in a set $`s`, then $`f` vanishes everywhere on the open set
+$`\operatorname{tsupport}(f)^c`, which contains $`s^c` and is measurable in any
+{name}`OpensMeasurableSpace`. Consequently $`f = 0` almost everywhere with respect to the
+restriction of $`\mu` to $`s^c` without any measurability assumption on $`s` or $`f`.
 
-The file also records that almost every point under `μ.restrict s` belongs to `closure s` whether
-or not `s` is measurable, the total mass of a rescaled restriction, and that normalized
-restrictions to sets of positive mass, scaled by the smallest mass over their number, sum to at
-most the measure.
+The file also records that almost every point under the restriction of $`\mu` to $`s` belongs to
+$`\operatorname{closure}(s)` whether or not $`s` is measurable, the total mass of a rescaled
+restriction, and that normalized restrictions to sets of positive mass, scaled by the smallest mass
+over their number, sum to at most the measure.
 
 ## Main results
 
-* `MeasureTheory.ae_restrict_mem_closure`: almost every point under `μ.restrict s` lies in
-  `closure s`.
-* `MeasureTheory.Measure.smul_restrict_univ`: `(s • μ.restrict A) univ = s * μ A`.
-* `MeasureTheory.Measure.smul_sum_inv_smul_restrict_le`: the normalized restrictions of a measure
-  to finitely many sets, scaled by the smallest mass over their number, sum to at most the
+* {forward}`MeasureTheory.ae_restrict_mem_closure`: almost every point under the restriction of
+  $`\mu` to $`s` lies in $`\operatorname{closure}(s)`.
+* {forward}`MeasureTheory.Measure.smul_restrict_univ`:
+  $`(s \cdot \operatorname{restrict}(\mu, A))(\operatorname{univ}) = s \cdot \mu(A)`.
+* {forward}`MeasureTheory.Measure.smul_sum_inv_smul_restrict_le`: the normalized restrictions of a
+  measure to finitely many sets, scaled by the smallest mass over their number, sum to at most the
   measure.
-* `MeasureTheory.ae_restrict_compl_eq_zero_of_tsupport_subset`: if `tsupport f ⊆ s`, then
-  `f =ᵐ[μ.restrict sᶜ] 0`.
+* {forward}`MeasureTheory.ae_restrict_compl_eq_zero_of_tsupport_subset`: if
+  $`\operatorname{tsupport}(f) \subseteq s`, then $`f = 0` almost everywhere with respect to the
+  restriction of $`\mu` to $`s^c`.
 -/
 
 public section
@@ -39,15 +45,15 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- Almost every point under `μ.restrict s` belongs to `closure s`, whether or not `s` is
-measurable. -/
+/-- Almost every point under {lean}`μ.restrict s` belongs to {lean}`closure s`, whether or not
+{lean}`s` is measurable. -/
 theorem ae_restrict_mem_closure {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] {μ : Measure α} (s : Set α) :
     ∀ᵐ x ∂μ.restrict s, x ∈ closure s :=
   ae_restrict_of_ae_restrict_of_subset subset_closure
     (ae_restrict_mem isClosed_closure.measurableSet)
 
-/-- A function whose topological support lies in `s` vanishes almost everywhere on `sᶜ`. -/
+/-- A function whose topological support lies in {lean}`s` vanishes almost everywhere on $`s^c`. -/
 theorem ae_restrict_compl_eq_zero_of_tsupport_subset {α β : Type*} [MeasurableSpace α]
     [TopologicalSpace α] [OpensMeasurableSpace α] [Zero β] {μ : Measure α} {s : Set α}
     {f : α → β} (hf : tsupport f ⊆ s) : f =ᵐ[μ.restrict sᶜ] 0 :=
@@ -57,14 +63,15 @@ theorem ae_restrict_compl_eq_zero_of_tsupport_subset {α β : Type*} [Measurable
 
 namespace Measure
 
-/-- The total mass of the restriction to `A` of a measure, rescaled by `s`. -/
+/-- The total mass of the restriction to {lean}`A` of a measure, rescaled by {lean}`s`. -/
 theorem smul_restrict_univ {α : Type*} [MeasurableSpace α] (s : ℝ≥0∞) (μ : Measure α)
     (A : Set α) : (s • μ.restrict A) univ = s * μ A := by
   simp only [_root_.smul_apply, Measure.restrict_apply MeasurableSet.univ, univ_inter, smul_eq_mul]
 
 
-/-- Scaling the normalized restrictions `(π (W i))⁻¹ • π.restrict (W i)` of a measure `π` by
-`π (W j) / n`, where `W j` has minimal mass, and summing over `i : Fin n` stays below `π`. -/
+/-- Scaling the normalized restrictions $`(\pi(W(i)))^{-1} \cdot \operatorname{restrict}(\pi, W(i))`
+of a measure {lean}`π` by {lean}`π (W j) / n`, where {lean}`W j` has minimal mass, and summing over
+$`i` in {lean}`Fin n` stays below {lean}`π`. -/
 theorem smul_sum_inv_smul_restrict_le {α : Type*} [MeasurableSpace α] {π : Measure α}
     {n : ℕ} {W : Fin n → Set α} {j : Fin n} (hj : ∀ i, π (W j) ≤ π (W i)) :
     (π (W j) / n) • Measure.sum (fun i ↦ (π (W i))⁻¹ • π.restrict (W i)) ≤ π := by

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Matrix.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 public import TauCeti.Probability.ProbabilityMassFunction.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite transport plans as matrices
@@ -16,21 +19,22 @@ On finite spaces, a probability mass function on a product is the same data as a
 matrix of total mass one. Prescribing its two marginals says exactly that the row and column sums
 of this matrix are the prescribed probability vectors.
 
-This file packages that correspondence. `TauCeti.TransportMatrix μ ν` is the type of
-`ℝ≥0∞`-valued matrices with row sums `μ` and column sums `ν`, and
-`TauCeti.transportMatrixEquiv` identifies it with the subtype of product PMFs whose two
-pushforwards are `μ` and `ν`. The codomain `ℝ≥0∞` makes nonnegativity intrinsic, rather than
-a separate side condition. `TauCeti.TransportMatrix.isCoupling_toPMF_toMeasure` identifies the
-associated measure as a coupling of the marginal measures.
+This file packages that correspondence. {forward_lean}`TauCeti.TransportMatrix μ ν` is the type of
+$`\mathbb{R}\ge0\infty`-valued matrices with row sums $`\mu` and column sums $`\nu`, and
+{forward}`TauCeti.transportMatrixEquiv` identifies it with the subtype of product PMFs whose two
+pushforwards are $`\mu` and $`\nu`. The codomain $`\mathbb{R}\ge0\infty` makes nonnegativity
+intrinsic, rather than a separate side condition.
+{forward}`TauCeti.TransportMatrix.isCoupling_toPMF_toMeasure` identifies the associated measure as a
+coupling of the marginal measures.
 
-The entries are also read as a real-valued function `TauCeti.TransportMatrix.toRealFun` on the
-product, whose row and column sums are the real marginal masses, and the total
-`TauCeti.TransportMatrix.cost` of a matrix against a real cost function is recorded here. Both
-are basic transportation-matrix API rather than duality results, and the cost is allowed to be
+The entries are also read as a real-valued function {forward}`TauCeti.TransportMatrix.toRealFun` on
+the product, whose row and column sums are the real marginal masses, and the total
+{forward}`TauCeti.TransportMatrix.cost` of a matrix against a real cost function is recorded here.
+Both are basic transportation-matrix API rather than duality results, and the cost is allowed to be
 negative because the finite transport problem is a linear program.
 
 It is the representation used by the finite primal and dual problems, as in
-`TauCeti.MeasureTheory.OptimalTransport.Finite.Duality`.
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Finite.Duality`.
 -/
 
 public section
@@ -49,8 +53,8 @@ section Matrix
 
 variable [Fintype ι] [Fintype κ]
 
-/-- A finite transportation matrix with prescribed row distribution `μ` and column distribution
-`ν`. Nonnegativity is built into the `ℝ≥0∞`-valued matrix. -/
+/-- A finite transportation matrix with prescribed row distribution {lean}`μ` and column
+distribution {lean}`ν`. Nonnegativity is built into the $`\mathbb{R}\ge0\infty`-valued matrix. -/
 structure TransportMatrix (μ : PMF ι) (ν : PMF κ) where
   /-- The mass assigned to each source-target pair. -/
   matrix : Matrix ι κ ℝ≥0∞
@@ -59,7 +63,7 @@ structure TransportMatrix (μ : PMF ι) (ν : PMF κ) where
   /-- Every column has the mass prescribed by the target distribution. -/
   col_sum : ∀ j, ∑ i, matrix i j = ν j
 
-/-- Nonnegative real arrays with the row and column sums prescribed by `μ` and `ν`. -/
+/-- Nonnegative real arrays with the row and column sums prescribed by {lean}`μ` and {lean}`ν`. -/
 abbrev RealPlans (μ : PMF ι) (ν : PMF κ) : Set (ι × κ → ℝ) :=
   {f | (∀ q, 0 ≤ f q) ∧ (∀ i, ∑ j, f (i, j) = (μ i).toReal) ∧
     ∀ j, ∑ i, f (i, j) = (ν j).toReal}
@@ -82,7 +86,7 @@ namespace TransportMatrix
 
 variable {μ : PMF ι} {ν : PMF κ}
 
-/-- Coerce a transportation matrix to its entries, allowing the notation `A i j`. -/
+/-- Coerce a transportation matrix to its entries, allowing the notation $`A(i, j)`. -/
 instance : CoeFun (TransportMatrix μ ν) fun _ ↦ ι → κ → ℝ≥0∞ :=
   ⟨TransportMatrix.matrix⟩
 

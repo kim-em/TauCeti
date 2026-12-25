@@ -7,89 +7,95 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transport cost of two measures
 
-Given a cost `c : X × Y → ℝ≥0∞`, the *transport cost* of `μ` and `ν` is the infimum of
-`∫⁻ z, c z ∂π` over the couplings `π` of `μ` and `ν`. This is the value of the primal
-Kantorovich problem, and it is the root definition of optimal transport: every later notion —
-Wasserstein distance, Kantorovich duality, transport maps — is a statement about this number or
-about the plans that attain it.
+Given a cost $`c : X \times Y \to \mathbb{R}\ge0\infty`, the _transport cost_ of $`\mu` and $`\nu`
+is the infimum of $`\int^- c(z)\, d\pi(z)` over the couplings $`\pi` of $`\mu` and $`\nu`. This is
+the value of the primal Kantorovich problem, and it is the root definition of optimal transport:
+every later notion — Wasserstein distance, Kantorovich duality, transport maps — is a statement
+about this number or about the plans that attain it.
 
 The definition is made for arbitrary measures on arbitrary measurable spaces, with an
-extended-nonnegative cost integrated by `lintegral`. Nothing is assumed about topology,
-finiteness, or normalisation, and no compactness is built in. An empty feasible set — for
-instance measures of different total mass — gives the value `∞`, as does a cost that is too
+extended-nonnegative cost integrated by {name}`MeasureTheory.lintegral`. Nothing is assumed about
+topology, finiteness, or normalisation, and no compactness is built in. An empty feasible set — for
+instance measures of different total mass — gives the value $`\infty`, as does a cost that is too
 large on every plan; the two are separated by
-`TauCeti.exists_isCoupling_of_transportCost_ne_top`.
+{forward}`TauCeti.exists_isCoupling_of_transportCost_ne_top`.
 
 ## Main definitions
 
-* `TauCeti.transportCost c μ ν` — the infimum of `∫⁻ z, c z ∂π` over the couplings `π` of `μ`
-  and `ν`;
-* `TauCeti.IsOptimalCoupling c π μ ν` — the predicate cutting out the optimal plans: `π` is a
-  coupling of `μ` and `ν` whose cost is `transportCost c μ ν`.
+* {forward_lean}`TauCeti.transportCost c μ ν` — the infimum of $`\int^- c(z)\, d\pi(z)` over
+  the couplings $`\pi` of $`\mu` and $`\nu`;
+* {forward_lean}`TauCeti.IsOptimalCoupling c π μ ν` — the predicate cutting out the optimal plans:
+  $`\pi` is a coupling of $`\mu` and $`\nu` whose cost is
+  {forward_lean (ns := TauCeti)}`transportCost c μ ν`.
 
 ## Main statements
 
-* `TauCeti.transportCost_le_lintegral` and `TauCeti.le_transportCost` — the two halves of the
-  universal property of the infimum, with `TauCeti.transportCost_lt_iff` its order-theoretic
-  restatement;
-* `TauCeti.transportCost_mono`, `TauCeti.transportCost_congr`, `TauCeti.transportCost_const`,
-  `TauCeti.transportCost_const_mul` and `TauCeti.transportCost_add_split` — monotonicity in the
-  cost, invariance under a change of cost that is a.e. invisible to every feasible plan, the
-  value of a constant cost, positive scaling, and the effect of adding integrable terms
-  depending on one variable each;
-* `TauCeti.transportCost_ne_top_of_bddAbove` — an upper bound on a real cost ensures finite
+* {forward}`TauCeti.transportCost_le_lintegral` and {forward}`TauCeti.le_transportCost` — the two
+  halves of the universal property of the infimum, with {forward}`TauCeti.transportCost_lt_iff` its
+  order-theoretic restatement;
+* {forward}`TauCeti.transportCost_mono`, {forward}`TauCeti.transportCost_congr`,
+  {forward}`TauCeti.transportCost_const`, {forward}`TauCeti.transportCost_const_mul` and
+  {forward}`TauCeti.transportCost_add_split` — monotonicity in the cost, invariance under a change
+  of cost that is a.e. invisible to every feasible plan, the value of a constant cost, positive
+  scaling, and the effect of adding integrable terms depending on one variable each;
+* {forward}`TauCeti.transportCost_ne_top_of_bddAbove` — an upper bound on a real cost ensures finite
   transport value for a feasible pair of finite measures;
-* `TauCeti.transportCost_comp_swap`, `TauCeti.transportCost_comm` and
-  `TauCeti.transportCost_comp_prodMap` — functoriality: exchanging the two factors, symmetry for
-  a symmetric cost, and invariance under measurable equivalences of the two factors;
-* `TauCeti.transportCost_dirac_left`, `TauCeti.transportCost_dirac_right` and
-  `TauCeti.transportCost_dirac_dirac` — the exact value when either marginal is a Dirac
+* {forward}`TauCeti.transportCost_comp_swap`, {forward}`TauCeti.transportCost_comm` and
+  {forward}`TauCeti.transportCost_comp_prodMap` — functoriality: exchanging the two factors,
+  symmetry for a symmetric cost, and invariance under measurable equivalences of the two factors;
+* {forward}`TauCeti.transportCost_dirac_left`, {forward}`TauCeti.transportCost_dirac_right` and
+  {forward}`TauCeti.transportCost_dirac_dirac` — the exact value when either marginal is a Dirac
   measure, where the plan is unique;
-* `TauCeti.isOptimalCoupling_iff` — optimality is minimality among feasible plans, so it does
-  not depend on the value `transportCost c μ ν` being finite, with the left and right Dirac
-  lemmas giving the first families of optimal plans;
-* `TauCeti.transportCost_le_lintegral_of_hasLaw` — the Monge-to-Kantorovich inequality: the
-  transport cost of `μ` and `ν` is at most the cost `∫⁻ x, c (x, T x) ∂μ` of any transport map
-  `T` from `μ` to `ν`, with `TauCeti.isOptimalCoupling_graphPlan_iff` its equality case.
+* {forward}`TauCeti.isOptimalCoupling_iff` — optimality is minimality among feasible plans, so it
+  does not depend on the value {forward_lean (ns := TauCeti)}`transportCost c μ ν` being finite,
+  with the left and right Dirac lemmas giving the first families of optimal plans;
+* {forward}`TauCeti.transportCost_le_lintegral_of_hasLaw` — the Monge-to-Kantorovich inequality: the
+  transport cost of $`\mu` and $`\nu` is at most the cost $`\int^- c(x, T(x))\, d\mu(x)` of any
+  transport map $`T` from $`\mu` to $`\nu`, with {forward}`TauCeti.isOptimalCoupling_graphPlan_iff`
+  its equality case.
 
 ## Implementation notes
 
-The infimum is written as an iterated `⨅` over plans and over proofs of `TauCeti.IsCoupling`,
-so that it is `∞` on an empty feasible set with no case split, and so that
-`TauCeti.transportCost_le_lintegral` is `iInf₂_le`.
+The infimum is written as an iterated {name}`iInf` over plans and over proofs of
+{name}`TauCeti.IsCoupling`, so that it is $`\infty` on an empty feasible set with no case split, and
+so that {forward}`TauCeti.transportCost_le_lintegral` is {name}`iInf₂_le`.
 
-Invariance of the transport cost under a change of the cost function needs the two costs to
-agree a.e. for *every* feasible plan, not merely `μ.prod ν`-a.e.: a coupling can be singular
-with respect to the product measure — the diagonal plan of `μ` with itself on a diffuse `μ` is —
-so a `μ.prod ν`-null set can carry all the mass of some competitor. This is why
-`TauCeti.transportCost_congr` quantifies over plans.
+Invariance of the transport cost under a change of the cost function needs the two costs to agree
+a.e. for _every_ feasible plan, not merely $`\mu \otimes \nu`-a.e.: a coupling can be singular with
+respect to the product measure — the diagonal plan of $`\mu` with itself on a diffuse $`\mu` is — so
+a $`\mu \otimes \nu`-null set can carry all the mass of some competitor. This is why
+{forward}`TauCeti.transportCost_congr` quantifies over plans.
 
 Measurability of the cost is assumed only where it is used, namely in the theorems that move an
 integral along a pushforward by a map that is not an equivalence (the Dirac formulas).
-Pushing along a measurable equivalence (`TauCeti.transportCost_comp_swap`,
-`TauCeti.transportCost_comp_prodMap`) and the order-theoretic API need none.
+Pushing along a measurable equivalence ({forward}`TauCeti.transportCost_comp_swap`,
+{forward}`TauCeti.transportCost_comp_prodMap`) and the order-theoretic API need none.
 
 The Monge-to-Kantorovich inequality is a statement about the transport cost, so it is stated
 here; the graph plan that witnesses it and the change of variables it uses come from
-`TauCeti/MeasureTheory/OptimalTransport/GraphPlan/Basic.lean`, which is below this module. Its
+{module}`TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic`, which is below this module. Its
 inequality half needs no measurability of the cost at all, since only one half of the change of
-variables, `MeasureTheory.lintegral_map_le`, is used.
+variables, {name}`MeasureTheory.lintegral_map_le`, is used.
 
-This is the nonnegative-cost interface. The parallel signed `EReal` interface for costs bounded
-below by an integrable split function is a separate definition family, in
-`TauCeti.MeasureTheory.OptimalTransport.Cost.BoundedBelow`.
+This is the nonnegative-cost interface. The parallel signed {name}`EReal` interface for costs
+bounded below by an integrable split function is a separate definition family, in
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Cost.BoundedBelow`.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
-  §1.1.1, where "Kantorovich's mass transportation problem consists in minimizing the linear
-  functional `π ↦ ∫ c dπ`" over the transference plans. Villani takes `μ` and `ν` to be
-  probability measures and `c` nonnegative measurable; `TauCeti.transportCost` drops the
-  normalisation and reads `c` into `ℝ≥0∞`, so an infeasible pair simply gets the value `∞`.
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003, §1.1.1,
+  where "Kantorovich's mass transportation problem consists in minimizing the linear functional
+  $`\pi \mapsto \int c \, d\pi`" over the transference plans. Villani takes $`\mu` and $`\nu` to be
+  probability measures and $`c` nonnegative measurable; {forward}`TauCeti.transportCost` drops the
+  normalisation and reads $`c` into $`\mathbb{R}\ge0\infty`, so an infeasible pair simply gets the
+  value $`\infty`.
 -/
 
 public section
@@ -108,8 +114,9 @@ variable {X : Type u} {Y : Type v} {X' : Type w} {Y' : Type*}
   {c c' : X × Y → ℝ≥0∞} {π σ : Measure (X × Y)} {μ : Measure X} {ν : Measure Y} {T : X → Y}
   {a : ℝ≥0∞}
 
-/-- The transport cost of `μ` and `ν` for the cost function `c`: the infimum of `∫⁻ z, c z ∂π`
-over the couplings `π` of `μ` and `ν`. It is `∞` when `μ` and `ν` have no coupling at all. -/
+/-- The transport cost of {lean}`μ` and {lean}`ν` for the cost function {lean}`c`: the infimum of
+$`\int^- c(z)\, d\pi(z)` over the couplings $`\pi` of {lean}`μ` and {lean}`ν`. It is $`\infty` when
+{lean}`μ` and {lean}`ν` have no coupling at all. -/
 def transportCost (c : X × Y → ℝ≥0∞) (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
   ⨅ (π : Measure (X × Y)) (_ : IsCoupling π μ ν), ∫⁻ z, c z ∂π
 
@@ -133,33 +140,33 @@ theorem transportCost_lt_iff :
     transportCost c μ ν < a ↔ ∃ π, IsCoupling π μ ν ∧ ∫⁻ z, c z ∂π < a := by
   simp only [transportCost, iInf_lt_iff, exists_prop]
 
-/-- Measures with no coupling — for instance, by `TauCeti.exists_isCoupling_iff`, a finite
-measure and a measure of a different total mass — have transport cost `∞`. -/
+/-- Measures with no coupling — for instance, by {name}`TauCeti.exists_isCoupling_iff`, a finite
+measure and a measure of a different total mass — have transport cost $`\infty`. -/
 theorem transportCost_eq_top_of_not_exists_isCoupling (h : ¬ ∃ π, IsCoupling π μ ν)
     (c : X × Y → ℝ≥0∞) : transportCost c μ ν = ⊤ :=
   eq_top_iff.2 <| le_transportCost fun π hπ ↦ absurd ⟨π, hπ⟩ h
 
-/-- Measures of different total mass have transport cost `∞`. -/
+/-- Measures of different total mass have transport cost $`\infty`. -/
 theorem transportCost_eq_top_of_measure_univ_ne (h : μ univ ≠ ν univ)
     (c : X × Y → ℝ≥0∞) : transportCost c μ ν = ⊤ :=
   transportCost_eq_top_of_not_exists_isCoupling (fun ⟨_, hπ⟩ ↦ h hπ.measure_univ_eq) c
 
 /-- A finite transport cost is witnessed by a coupling. The converse fails: a coupling of
-infinite cost leaves the transport cost `∞`, which is why this is not stated as an
-`iff` with `TauCeti.transportCost_eq_top_of_not_exists_isCoupling`. -/
+infinite cost leaves the transport cost $`\infty`, which is why this is not stated as an
+$`\iff` with {name}`TauCeti.transportCost_eq_top_of_not_exists_isCoupling`. -/
 theorem exists_isCoupling_of_transportCost_ne_top (h : transportCost c μ ν ≠ ⊤) :
     ∃ π, IsCoupling π μ ν := by
   obtain ⟨π, hπ, -⟩ := transportCost_lt_iff.1 h.lt_top
   exact ⟨π, hπ⟩
 
-/-- A probability measure whose transport cost to `ν` is finite has a probability measure `ν`
-as target. -/
+/-- A probability measure whose transport cost to {lean}`ν` is finite has a probability measure
+{lean}`ν` as target. -/
 theorem isProbabilityMeasure_right_of_transportCost_ne_top [IsProbabilityMeasure μ]
     (h : transportCost c μ ν ≠ ⊤) : IsProbabilityMeasure ν :=
   (exists_isCoupling_of_transportCost_ne_top h).choose_spec.isProbabilityMeasure_right
 
 /-- A probability measure that is the target of a finite transport cost has a probability measure
-`μ` as source. -/
+{lean}`μ` as source. -/
 theorem isProbabilityMeasure_left_of_transportCost_ne_top [IsProbabilityMeasure ν]
     (h : transportCost c μ ν ≠ ⊤) : IsProbabilityMeasure μ :=
   ⟨by rw [(exists_isCoupling_of_transportCost_ne_top h).choose_spec.measure_univ_eq, measure_univ]⟩
@@ -170,7 +177,7 @@ theorem transportCost_mono (h : c ≤ c') : transportCost c μ ν ≤ transportC
   iInf₂_mono fun _ _ ↦ lintegral_mono h
 
 /-- Two costs that agree almost everywhere for every feasible plan have the same transport cost.
-Agreeing `μ.prod ν`-almost everywhere is *not* enough: a coupling may be singular with respect
+Agreeing {lean}`μ.prod ν`-almost everywhere is _not_ enough: a coupling may be singular with respect
 to the product measure. -/
 theorem transportCost_congr (h : ∀ π, IsCoupling π μ ν → c =ᵐ[π] c') :
     transportCost c μ ν = transportCost c' μ ν :=
@@ -190,7 +197,7 @@ theorem transportCost_const (h : ∃ π, IsCoupling π μ ν) (a : ℝ≥0∞) :
   · rw [lintegral_const, hπ.measure_univ_left]
 
 /-- For a feasible pair of measures with finite first marginal, a real cost bounded above
-has finite transport value after applying `ENNReal.ofReal`. -/
+has finite transport value after applying {name}`ENNReal.ofReal`. -/
 theorem transportCost_ne_top_of_bddAbove [IsFiniteMeasure μ] {c : X × Y → ℝ}
     (hπ : ∃ π, IsCoupling π μ ν) (hc : BddAbove (range c)) :
     transportCost (fun z ↦ ENNReal.ofReal (c z)) μ ν ≠ ∞ := by
@@ -200,9 +207,9 @@ theorem transportCost_ne_top_of_bddAbove [IsFiniteMeasure μ] {c : X × Y → �
   rw [← transportCost_const hπ]
   exact transportCost_mono fun z ↦ ENNReal.ofReal_le_ofReal (hM (mem_range_self z))
 
-/-- The zero cost has zero transport cost, as soon as some coupling exists. Feasibility is
-needed: with no coupling the value is `∞`. This is also why `TauCeti.transportCost_const_mul`
-excludes the scalar `0`, for which its right-hand side would read `0 * ∞ = 0`. -/
+/-- The zero cost has zero transport cost, as soon as some coupling exists. Feasibility is needed:
+with no coupling the value is $`\infty`. This is also why {forward}`TauCeti.transportCost_const_mul`
+excludes the scalar $`0`, for which its right-hand side would read $`0 \cdot \infty = 0`. -/
 theorem transportCost_zero (h : ∃ π, IsCoupling π μ ν) :
     transportCost (fun _ ↦ (0 : ℝ≥0∞)) μ ν = 0 := by
   rw [transportCost_const h, zero_mul]
@@ -234,7 +241,7 @@ theorem IsCoupling.lintegral_add_split (hπ : IsCoupling π μ ν) (hf : Measura
   rw [lintegral_add_right _ hg', lintegral_add_right _ hf', hfst, hsnd]
 
 /-- Adding to the cost a term in the first variable and a term in the second shifts the
-transport cost by the two marginal integrals. Both sides are `∞` when there is no coupling, so
+transport cost by the two marginal integrals. Both sides are $`\infty` when there is no coupling, so
 no feasibility hypothesis is needed. -/
 theorem transportCost_add_split (hf : Measurable f) (hg : Measurable g) :
     transportCost (fun z ↦ c z + f z.1 + g z.2) μ ν
@@ -317,9 +324,9 @@ theorem transportCost_dirac_dirac (hc : Measurable c) (x : X) (y : Y) :
 
 end Dirac
 
-/-- `IsOptimalCoupling c π μ ν` says that the plan `π` solves the primal transport problem: it
-couples `μ` and `ν`, and its cost is the transport cost of the pair. The optimal plans are the
-set cut out by this predicate. -/
+/-- {lean}`IsOptimalCoupling c π μ ν` says that the plan {lean}`π` solves the primal transport
+problem: it couples {lean}`μ` and {lean}`ν`, and its cost is the transport cost of the pair. The
+optimal plans are the set cut out by this predicate. -/
 structure IsOptimalCoupling (c : X × Y → ℝ≥0∞) (π : Measure (X × Y)) (μ : Measure X)
     (ν : Measure Y) : Prop extends IsCoupling π μ ν where
   /-- An optimal coupling attains the transport cost. -/
@@ -359,9 +366,10 @@ protected theorem swap (h : IsOptimalCoupling c π μ ν) :
       transportCost_comp_swap μ ν]
     exact h.lintegral_eq
 
-/-- A convex combination of optimal plans is optimal for the same marginals and cost.
-The cost need not be measurable, and the optimal value may be infinite. The weights may lie in
-any semiring acting on measures through `ℝ≥0∞`, such as `ℝ≥0` or `ℝ≥0∞`. -/
+/-- A convex combination of optimal plans is optimal for the same marginals and cost. The cost need
+not be measurable, and the optimal value may be infinite. The weights may lie in any semiring acting
+on measures through $`\mathbb{R}\ge0\infty`, such as $`\mathbb{R}\ge0` or $`\mathbb{R}\ge0\infty`.
+-/
 theorem smul_add_smul (hπ : IsOptimalCoupling c π μ ν) {σ : Measure (X × Y)}
     (hσ : IsOptimalCoupling c σ μ ν) {R : Type*} [Semiring R] [Module R ℝ≥0∞]
     [IsScalarTower R ℝ≥0∞ ℝ≥0∞] {a b : R} (hab : a + b = 1) :
@@ -374,7 +382,7 @@ theorem smul_add_smul (hπ : IsOptimalCoupling c π μ ν) {σ : Measure (X × Y
 end IsOptimalCoupling
 
 /-- Optimality is minimality among the feasible plans. This form of the definition avoids the
-value `transportCost c μ ν`, so it is the one to check when that value may be `∞`. -/
+value {lean}`transportCost c μ ν`, so it is the one to check when that value may be $`\infty`. -/
 theorem isOptimalCoupling_iff :
     IsOptimalCoupling c π μ ν ↔
       IsCoupling π μ ν ∧ ∀ σ, IsCoupling σ μ ν → ∫⁻ z, c z ∂π ≤ ∫⁻ z, c z ∂σ :=
@@ -413,10 +421,10 @@ theorem IsCoupling.isOptimalCoupling_dirac_right
 
 section Monge
 
-/-- **The Monge problem dominates the Kantorovich problem**: the transport cost of `μ` and `ν`
-is at most the cost of any transport map from `μ` to `ν`, that is, of any map whose graph plan
-`TauCeti.graphPlan` is a coupling of the two. Only one half of the change of variables is
-needed, `MeasureTheory.lintegral_map_le`, so the cost needs no measurability. -/
+/-- *The Monge problem dominates the Kantorovich problem*: the transport cost of {lean}`μ` and
+{lean}`ν` is at most the cost of any transport map from {lean}`μ` to {lean}`ν`, that is, of any map
+whose graph plan {name}`TauCeti.graphPlan` is a coupling of the two. Only one half of the change of
+variables is needed, {name}`MeasureTheory.lintegral_map_le`, so the cost needs no measurability. -/
 theorem transportCost_le_lintegral_of_hasLaw (hT : HasLaw T ν μ) (c : X × Y → ℝ≥0∞) :
     transportCost c μ ν ≤ ∫⁻ x, c (x, T x) ∂μ := by
   refine (transportCost_le_lintegral (isCoupling_graphPlan hT) c).trans ?_
@@ -424,7 +432,7 @@ theorem transportCost_le_lintegral_of_hasLaw (hT : HasLaw T ν μ) (c : X × Y �
   exact lintegral_map_le _ (aemeasurable_id.prodMk hT.aemeasurable)
 
 /-- The graph plan of a transport map is an optimal plan exactly when the transport cost equals
-the cost of the map: the equality case of `TauCeti.transportCost_le_lintegral_of_hasLaw`. -/
+the cost of the map: the equality case of {name}`TauCeti.transportCost_le_lintegral_of_hasLaw`. -/
 theorem isOptimalCoupling_graphPlan_iff (hT : HasLaw T ν μ)
     (hc : AEMeasurable c (graphPlan T μ)) :
     IsOptimalCoupling c (graphPlan T μ) μ ν ↔ transportCost c μ ν = ∫⁻ x, c (x, T x) ∂μ := by

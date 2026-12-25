@@ -8,13 +8,15 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 public import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Basic
 
+set_option doc.verso true
+
 /-!
 # Pair projections of multi-marginal couplings
 
 This file connects the finite multi-marginal coupling API with the two-marginal coupling API.
 A multi-marginal coupling can be projected to any ordered pair of coordinates. Conversely, a
-coupling indexed by `Fin 2` is precisely a two-marginal coupling, transported along
-`MeasurableEquiv.piFinTwo`.
+coupling indexed by {lean}`Fin 2` is precisely a two-marginal coupling, transported along
+{name}`MeasurableEquiv.piFinTwo`.
 -/
 
 public section
@@ -45,8 +47,8 @@ namespace IsCoupling
 variable {X : Fin 2 → Type v} [∀ i, MeasurableSpace (X i)]
   {π : Measure (X 0 × X 1)} {μ : ∀ i, Measure (X i)}
 
-/-- A coupling of the two coordinates gives a raw `Fin 2`-indexed multi-marginal coupling after
-pulling it back along the measurable equivalence between a dependent product and a pair. -/
+/-- A coupling of the two coordinates gives a raw {lean}`Fin 2`-indexed multi-marginal coupling
+after pulling it back along the measurable equivalence between a dependent product and a pair. -/
 theorem isMultiCoupling_piFinTwo (hπ : IsCoupling π (μ 0) (μ 1)) :
     Measure.IsMultiCoupling (π.map (MeasurableEquiv.piFinTwo X).symm) μ := by
   constructor
@@ -65,8 +67,8 @@ theorem isMultiCoupling_piFinTwo (hπ : IsCoupling π (μ 0) (μ 1)) :
       _ = π.map Prod.snd := by rfl
       _ = μ 1 := hπ.snd_eq
 
-/-- Pulling a measure back along `MeasurableEquiv.piFinTwo` is a multi-marginal coupling exactly
-when the original measure is a two-marginal coupling. -/
+/-- Pulling a measure back along {name}`MeasurableEquiv.piFinTwo` is a multi-marginal coupling
+exactly when the original measure is a two-marginal coupling. -/
 @[simp]
 theorem isMultiCoupling_piFinTwo_iff :
     Measure.IsMultiCoupling
@@ -104,7 +106,7 @@ def projectPairCoupling (π : MultiCoupling μ) (i j : ι) : Coupling (μ i) (μ
     rw [π.coe_projectPair]
     exact π.property.isCoupling_map_pair i j⟩
 
-/-- The probability measure underlying `projectPairCoupling` is the pair projection. -/
+/-- The probability measure underlying {name}`projectPairCoupling` is the pair projection. -/
 @[simp]
 theorem coe_projectPairCoupling (π : MultiCoupling μ) (i j : ι) :
     (π.projectPairCoupling i j : ProbabilityMeasure (X i × X j)) = π.projectPair i j :=
@@ -113,11 +115,11 @@ theorem coe_projectPairCoupling (π : MultiCoupling μ) (i j : ι) :
 variable {X : Fin 2 → Type v} [∀ i, MeasurableSpace (X i)]
   {μ : ∀ i, ProbabilityMeasure (X i)}
 
-/-- A multi-marginal coupling indexed by `Fin 2`, viewed as its two-coordinate coupling. -/
+/-- A multi-marginal coupling indexed by {lean}`Fin 2`, viewed as its two-coordinate coupling. -/
 def toCouplingFinTwo (π : MultiCoupling μ) : Coupling (μ 0) (μ 1) :=
   π.projectPairCoupling 0 1
 
-/-- The probability measure underlying `toCouplingFinTwo` is the pair projection. -/
+/-- The probability measure underlying {name}`toCouplingFinTwo` is the pair projection. -/
 @[simp]
 theorem coe_toCouplingFinTwo (π : MultiCoupling μ) :
     (π.toCouplingFinTwo : ProbabilityMeasure (X 0 × X 1)) = π.projectPair 0 1 :=
@@ -131,13 +133,13 @@ namespace Coupling
 variable {X : Fin 2 → Type v} [∀ i, MeasurableSpace (X i)]
   {μ : ∀ i, ProbabilityMeasure (X i)}
 
-/-- A two-marginal coupling, viewed as a `Fin 2`-indexed multi-marginal coupling. -/
+/-- A two-marginal coupling, viewed as a {lean}`Fin 2`-indexed multi-marginal coupling. -/
 def toMultiCouplingFinTwo (π : Coupling (μ 0) (μ 1)) : MultiCoupling μ :=
   ⟨π.val.map (MeasurableEquiv.piFinTwo X).symm,
     π.property.isMultiCoupling_piFinTwo⟩
 
-/-- The measure underlying `toMultiCouplingFinTwo` is the pushforward along the inverse of the
-explicit measurable equivalence between a `Fin 2` product and an ordinary product. -/
+/-- The measure underlying {name}`toMultiCouplingFinTwo` is the pushforward along the inverse of the
+explicit measurable equivalence between a {lean}`Fin 2` product and an ordinary product. -/
 @[simp]
 theorem coe_toMultiCouplingFinTwo (π : Coupling (μ 0) (μ 1)) :
     (π.toMultiCouplingFinTwo : ProbabilityMeasure (∀ i, X i)) =
@@ -149,7 +151,7 @@ end Coupling
 variable {X : Fin 2 → Type v} [∀ i, MeasurableSpace (X i)]
   {μ : ∀ i, ProbabilityMeasure (X i)}
 
-/-- Converting a two-marginal coupling to a `Fin 2` multi-marginal coupling and back is the
+/-- Converting a two-marginal coupling to a {lean}`Fin 2` multi-marginal coupling and back is the
 identity. -/
 @[simp]
 theorem Coupling.toCouplingFinTwo_toMultiCouplingFinTwo (π : Coupling (μ 0) (μ 1)) :
@@ -176,7 +178,7 @@ theorem Coupling.toCouplingFinTwo_toMultiCouplingFinTwo (π : Coupling (μ 0) (�
         exact (MeasurableEquiv.piFinTwo X).apply_symm_apply x
       rw [h_comp, Measure.map_id]
 
-/-- Converting a `Fin 2` multi-marginal coupling to a two-marginal coupling and back is the
+/-- Converting a {lean}`Fin 2` multi-marginal coupling to a two-marginal coupling and back is the
 identity. -/
 @[simp]
 theorem MultiCoupling.toMultiCouplingFinTwo_toCouplingFinTwo (π : MultiCoupling μ) :
@@ -205,7 +207,7 @@ theorem MultiCoupling.toMultiCouplingFinTwo_toCouplingFinTwo (π : MultiCoupling
       rw [h_comp, Measure.map_id]
 
 /-- The equivalence between two-marginal couplings and multi-marginal couplings indexed by
-`Fin 2`. -/
+{lean}`Fin 2`. -/
 def couplingEquivMultiCouplingFinTwo : Coupling (μ 0) (μ 1) ≃ MultiCoupling μ where
   toFun := Coupling.toMultiCouplingFinTwo
   invFun := MultiCoupling.toCouplingFinTwo
@@ -213,15 +215,15 @@ def couplingEquivMultiCouplingFinTwo : Coupling (μ 0) (μ 1) ≃ MultiCoupling 
   right_inv := MultiCoupling.toMultiCouplingFinTwo_toCouplingFinTwo
 
 /-- Applying the coupling equivalence to a two-marginal coupling gives its corresponding
-`Fin 2`-indexed multi-marginal coupling. -/
+{lean}`Fin 2`-indexed multi-marginal coupling. -/
 @[simp]
 theorem couplingEquivMultiCouplingFinTwo_apply (π : Coupling (μ 0) (μ 1)) :
     couplingEquivMultiCouplingFinTwo π = π.toMultiCouplingFinTwo := by
   unfold couplingEquivMultiCouplingFinTwo
   rfl
 
-/-- Applying the inverse coupling equivalence to a `Fin 2`-indexed multi-marginal coupling gives
-its corresponding two-marginal coupling. -/
+/-- Applying the inverse coupling equivalence to a {lean}`Fin 2`-indexed multi-marginal coupling
+gives its corresponding two-marginal coupling. -/
 @[simp]
 theorem couplingEquivMultiCouplingFinTwo_symm_apply (π : MultiCoupling μ) :
     couplingEquivMultiCouplingFinTwo.symm π = π.toCouplingFinTwo := by

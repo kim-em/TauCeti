@@ -11,6 +11,9 @@ import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 import Mathlib.MeasureTheory.Measure.DiracProba
 import TauCeti.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous pushforwards of probability measures
@@ -20,35 +23,37 @@ probability measures. Both spaces need measurable opens, but their sigma algebra
 than the Borel sigma algebras. This applies in particular to measurable coordinate projections
 when the product topology has measurable opens.
 
-`MeasureTheory.ProbabilityMeasure.continuous_map_of_measurable` extends Mathlib's
-`MeasureTheory.ProbabilityMeasure.continuous_map` by making the map's measurability explicit
+{forward}`MeasureTheory.ProbabilityMeasure.continuous_map_of_measurable` extends Mathlib's
+{name}`MeasureTheory.ProbabilityMeasure.continuous_map` by making the map's measurability explicit
 instead of requiring the target's measurable space to be Borel. Its proof uses the same
 bounded-continuous-test-function characterization of weak convergence.
 
-`MeasureTheory.ProbabilityMeasure.continuous_map_of_ae_continuous`: the laws of a family of random
-variables that depends continuously on a parameter, for almost every outcome, depend continuously
-on that parameter. For example, the time marginals of a law on a space of continuous paths form a
-continuous curve of probability measures.
+{forward}`MeasureTheory.ProbabilityMeasure.continuous_map_of_ae_continuous`: the laws of a family of
+random variables that depends continuously on a parameter, for almost every outcome, depend
+continuously on that parameter. For example, the time marginals of a law on a space of continuous
+paths form a continuous curve of probability measures.
 
-`MeasureTheory.ProbabilityMeasure.continuous_map_of_continuous_uncurry` allows the input law
-to vary together with the parameter of a jointly continuous map. It combines Mathlib's
-`ProbabilityMeasure.continuous_prod` and `continuous_diracProba` by representing the
+{forward}`MeasureTheory.ProbabilityMeasure.continuous_map_of_continuous_uncurry` allows the input
+law to vary together with the parameter of a jointly continuous map. It combines Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.continuous_prod)}`ProbabilityMeasure.continuous_prod`
+and {name (full := MeasureTheory.continuous_diracProba)}`continuous_diracProba` by representing the
 parameter as a Dirac factor.
 
-**The mapping theorem**, `MeasureTheory.ProbabilityMeasure.tendsto_map_of_ae_continuousAt`: along a
-countably generated filter, weak convergence `P i → Q` is preserved by a map `h` that is almost
-everywhere measurable for every `P i` and continuous at `Q`-almost every point, with no
-measurability hypothesis at the limit (Billingsley, *Convergence of Probability Measures*, 2nd
-ed., Theorem 2.7, for measurable maps between metric spaces). Its measure-level core,
-`MeasureTheory.ProbabilityMeasure.limsup_measure_preimage_le_of_tendsto`, is the closed-set
-portmanteau bound for preimages, which needs no measurability at all: the closure of `h ⁻¹' F`
-lies in `h ⁻¹' F` up to the discontinuity set of `h`. The limit law may charge discontinuities
-only on a null set: the point masses at `1 / (n + 1)` converge to the point mass at `0`, while
-their images under the indicator of `(0, ∞)` stay at the point mass at `1`.
+*The mapping theorem*, {forward}`MeasureTheory.ProbabilityMeasure.tendsto_map_of_ae_continuousAt`:
+along a countably generated filter, weak convergence $`P i \to Q` is preserved by a map $`h` that is
+almost everywhere measurable for every $`P(i)` and continuous at $`Q`-almost every point, with no
+measurability hypothesis at the limit (Billingsley, _Convergence of Probability Measures_, 2nd ed.,
+Theorem 2.7, for measurable maps between metric spaces). Its measure-level core,
+{forward}`MeasureTheory.ProbabilityMeasure.limsup_measure_preimage_le_of_tendsto`, is the closed-set
+portmanteau bound for preimages, which needs no measurability at all: the closure of
+{forward_lean}`h ⁻¹' F` lies in {forward_lean}`h ⁻¹' F` up to the discontinuity set of $`h`. The
+limit law may charge discontinuities only on a null set: the point masses at $`1 / (n + 1)` converge
+to the point mass at $`0`, while their images under the indicator of $`(0, \infty)` stay at the
+point mass at $`1`.
 
 On the nonnegative real half-line, square-root and squaring pushforwards preserve and reflect
-weak convergence (`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_map_sqrt` and
-`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_map_sq`).
+weak convergence ({forward}`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_map_sqrt` and
+{forward}`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_map_sq`).
 -/
 
 public section
@@ -136,9 +141,10 @@ namespace MeasureTheory.ProbabilityMeasure
 variable {T Ω E : Type*} [TopologicalSpace T] [SequentialSpace T] [MeasurableSpace Ω]
   [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- If `f t ω` depends continuously on `t` for almost every `ω`, then the laws `P.map (f t)`
-depend continuously on `t` for the weak topology. For instance, the time marginals of a law on a
-space of continuous paths form a continuous curve. -/
+/-- If $`f t \omega` depends continuously on $`t` for almost every $`\omega`, then the laws
+{name}`MeasureTheory.ProbabilityMeasure.map` of $`P` under $`f(t)` depend continuously on $`t` for
+the weak topology. For instance, the time marginals of a law on a space of continuous paths form a
+continuous curve. -/
 lemma continuous_map_of_ae_continuous (P : ProbabilityMeasure Ω) {f : T → Ω → E}
     (hf : ∀ t, AEMeasurable (f t) P) (hcont : ∀ᵐ ω ∂(P : Measure Ω), Continuous fun t ↦ f t ω) :
     Continuous fun t ↦ P.map (f t) :=
@@ -155,9 +161,10 @@ variable {ι S S' : Type*} [TopologicalSpace S] [MeasurableSpace S] [OpensMeasur
   [HasOuterApproxClosed S] [TopologicalSpace S'] {L : Filter ι} {P : ι → ProbabilityMeasure S}
   {Q : ProbabilityMeasure S} {h : S → S'}
 
-/-- Closed-set portmanteau bound for preimages: if `P i → Q` weakly and `h` is continuous at
-`Q`-almost every point, then for every closed `F` the limsup of the masses of `h ⁻¹' F` is at most
-its mass under `Q`. Neither `h` nor `h ⁻¹' F` needs to be measurable. -/
+/-- Closed-set portmanteau bound for preimages: if $`P i \to Q` weakly and {lean}`h` is continuous
+at {lean}`Q`-almost every point, then for every closed {lean}`F` the limsup of the masses of
+{lean}`h ⁻¹' F` is at most its mass under {lean}`Q`. Neither {lean}`h` nor {lean}`h ⁻¹' F` needs to
+be measurable. -/
 theorem limsup_measure_preimage_le_of_tendsto (hPQ : Tendsto P L (𝓝 Q))
     (hcont : ∀ᵐ x ∂(Q : Measure S), ContinuousAt h x) {F : Set S'} (hF : IsClosed F) :
     L.limsup (fun i ↦ (P i : Measure S) (h ⁻¹' F)) ≤ (Q : Measure S) (h ⁻¹' F) :=
@@ -169,9 +176,10 @@ theorem limsup_measure_preimage_le_of_tendsto (hPQ : Tendsto P L (𝓝 Q))
       _ ≤ (Q : Measure S) (h ⁻¹' F) := measure_mono_ae <| hcont.mono fun _ hx hxF ↦
         hF.closure_subset (hx.continuousWithinAt.mem_closure hxF (Set.mapsTo_preimage h F))
 
-/-- **The mapping theorem.** Along a countably generated filter, if `P i → Q` weakly and `h` is
-almost everywhere measurable for every `P i` and continuous at `Q`-almost every point, then the
-image laws `(P i).map h` converge weakly to `Q.map h`. -/
+/-- *The mapping theorem.* Along a countably generated filter, if $`P i \to Q` weakly and {lean}`h`
+is almost everywhere measurable for every $`P(i)` and continuous at {lean}`Q`-almost every point,
+then the image laws {name}`MeasureTheory.ProbabilityMeasure.map` of $`P(i)` under {lean}`h` converge
+weakly to {lean}`Q.map h`. -/
 theorem tendsto_map_of_ae_continuousAt [L.IsCountablyGenerated] [MeasurableSpace S']
     [BorelSpace S']
     (hPQ : Tendsto P L (𝓝 Q)) (hmeas : ∀ i, AEMeasurable h (P i))

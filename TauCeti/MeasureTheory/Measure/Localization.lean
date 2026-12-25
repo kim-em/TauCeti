@@ -6,13 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability and nullity tested on finite-measure sets
 
-For a measure `μ`, a set is locally measurable if its intersection with every measurable set of
-finite measure is measurable. These sets form `Measure.locallyMeasurableSpace μ`. A set is
-`Measure.IsLocallyNull` if all such intersections are null.
+For a measure $`\mu`, a set is locally measurable if its intersection with every measurable set of
+finite measure is measurable. These sets form
+{forward_lean (ns := MeasureTheory)}`Measure.locallyMeasurableSpace μ`. A set is
+{forward (full := MeasureTheory.Measure.IsLocallyNull)}`Measure.IsLocallyNull` if all such
+intersections are null.
 
 For a σ-finite measure these conventions agree with ordinary measurability and nullity, by
 using a countable finite-measure exhaustion. Consequently local measurability of functions and
@@ -20,7 +25,7 @@ equality outside a locally null set agree with measurability and almost-everywhe
 No topology or completeness of the measure is needed.
 
 For a Borel measure these are the locally Borel and locally null conventions used by Bekka,
-de la Harpe and Valette, *Kazhdan's Property (T)*, Section C.5. The comparison explains why their
+de la Harpe and Valette, _Kazhdan's Property (T)_, Section C.5. The comparison explains why their
 local conventions agree with the global conventions for σ-finite Haar measures.
 -/
 
@@ -33,7 +38,7 @@ namespace MeasureTheory.Measure
 
 variable {α β : Type*} [m : MeasurableSpace α] (μ : Measure α)
 
-/-- The σ-algebra of sets whose intersections with measurable sets of finite `μ`-measure are
+/-- The σ-algebra of sets whose intersections with measurable sets of finite {lean}`μ`-measure are
 measurable. For a Borel measure these are the locally Borel sets. -/
 @[instance_reducible]
 def locallyMeasurableSpace : MeasurableSpace α where
@@ -70,7 +75,7 @@ theorem measurable_locallyMeasurableSpace_iff [MeasurableSpace β] [SigmaFinite 
     @Measurable α β μ.locallyMeasurableSpace _ f ↔ Measurable f := by
   rw [μ.locallyMeasurableSpace_eq]
 
-/-- A set is locally null if its intersection with every measurable set of finite `μ`-measure
+/-- A set is locally null if its intersection with every measurable set of finite {lean}`μ`-measure
 has measure zero. Unlike nullity, this condition need not imply global nullity without
 σ-finiteness. -/
 def IsLocallyNull (s : Set α) : Prop :=

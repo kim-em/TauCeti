@@ -9,26 +9,29 @@ public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak limits of probability measures carried by converging sets
 
 ## Main results
 
-* `MeasureTheory.ProbabilityMeasure.measure_closure_eq_one_of_eventually_subset_cthickening`:
-  if probability measures `μ i` converge weakly to `ν`, eventually give full mass to sets `K i`,
-  and every closed thickening of `L` eventually contains `K i`, then `ν` gives full mass to the
-  closure of `L`.
-* `MeasureTheory.ProbabilityMeasure.measure_closure_eq_one_of_tendsto_hausdorffEDist`: the same
-  conclusion when the sets `K i` converge to `L` in the Hausdorff extended distance.
+* {forward}`MeasureTheory.ProbabilityMeasure.measure_closure_eq_one_of_eventually_subset_cthickening`:
+  if probability measures $`\mu i` converge weakly to $`\nu`, eventually give full mass to sets
+  $`K(i)`, and every closed thickening of $`L` eventually contains $`K(i)`, then $`\nu` gives full
+  mass to the closure of $`L`.
+* {forward}`MeasureTheory.ProbabilityMeasure.measure_closure_eq_one_of_tendsto_hausdorffEDist`: the
+  same conclusion when the sets $`K(i)` converge to $`L` in the Hausdorff extended distance.
 
 No compactness and no measurability of the sets is needed, and no full-support assumption on the
-measures. The closure cannot be dropped: the Dirac masses at `1 / (n + 1)` all give full mass to
-`(0, 1]` and converge weakly to the Dirac mass at `0`, which gives it mass `0`.
+measures. The closure cannot be dropped: the Dirac masses at $`1 / (n + 1)` all give full mass to
+$`(0, 1]` and converge weakly to the Dirac mass at $`0`, which gives it mass $`0`.
 
-Ported from `BGW/MetricMeasure/CompactSupportLimit.lean` of random-trees-lean v1.0.1
-(`probabilityMeasure_compact_limit_eq_one`), which states the sequence case for
-`TopologicalSpace.NonemptyCompacts` in a Borel metric space.
+Ported from the file CompactSupportLimit.lean in the BGW/MetricMeasure directory of
+random-trees-lean v1.0.1 (the source's theorem on compact limits of probability measures), which
+states the sequence case for {name}`TopologicalSpace.NonemptyCompacts` in a Borel metric space.
 -/
 
 public section
@@ -38,9 +41,9 @@ open scoped ENNReal
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- If probability measures `μ i` converge weakly to `ν`, eventually give full mass to sets
-`K i`, and every closed thickening of `L` eventually contains `K i`, then `ν` gives full mass to
-the closure of `L`. -/
+/-- If probability measures $`\mu i` converge weakly to {lean}`ν`, eventually give full mass to sets
+$`K(i)`, and every closed thickening of {lean}`L` eventually contains $`K(i)`, then {lean}`ν` gives
+full mass to the closure of {lean}`L`. -/
 theorem measure_closure_eq_one_of_eventually_subset_cthickening {Ω ι : Type*}
     [PseudoEMetricSpace Ω] [MeasurableSpace Ω] [OpensMeasurableSpace Ω] {l : Filter ι} [l.NeBot]
     {μ : ι → ProbabilityMeasure Ω} {ν : ProbabilityMeasure Ω} {K : ι → Set Ω} {L : Set Ω}
@@ -70,9 +73,9 @@ theorem measure_closure_eq_one_of_eventually_subset_cthickening {Ω ι : Type*}
     exact (hneigh ε hε).symm
   exact tendsto_nhds_unique hlim hconst
 
-/-- If probability measures `μ i` converge weakly to `ν`, eventually give full mass to sets
-`K i`, and these sets converge to `L` in the Hausdorff extended distance, then `ν` gives full mass
-to the closure of `L`. -/
+/-- If probability measures $`\mu i` converge weakly to {lean}`ν`, eventually give full mass to sets
+$`K(i)`, and these sets converge to {lean}`L` in the Hausdorff extended distance, then {lean}`ν`
+gives full mass to the closure of {lean}`L`. -/
 theorem measure_closure_eq_one_of_tendsto_hausdorffEDist {Ω ι : Type*} [PseudoEMetricSpace Ω]
     [MeasurableSpace Ω] [OpensMeasurableSpace Ω] {l : Filter ι} [l.NeBot]
     {μ : ι → ProbabilityMeasure Ω} {ν : ProbabilityMeasure Ω} {K : ι → Set Ω} {L : Set Ω}

@@ -9,20 +9,24 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Measure.Continuity
 public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures with a power bound on closed balls
 
-Let `μ` be a measure on a pseudometric space with `μ (closedBall y r) ≤ C * r ^ α` for every
-center `y` and radius `r`, as for an additive Haar measure (with `α` the dimension) or a Frostman
-measure. Then the closure of every set of diameter `d` has measure at most `C * d ^ α`, since it
-lies in a closed ball of radius `d` (`MeasureTheory.measure_closure_le_mul_ediam_rpow`). Combined
-with the diameter bound for Lipschitz images, this bounds the measure of the closure of the image
-of a set under a `K`-Lipschitz map by `C * K ^ α * ediam A ^ α`
-(`LipschitzOnWith.measure_closure_image_le_mul_ediam_rpow`). This is the estimate converting
-coverings by sets of small diameter into measure bounds. A power bound that holds for all
+Let $`\mu` be a measure on a pseudometric space with
+$`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}` for every center $`y` and radius
+$`r`, as for an additive Haar measure (with $`\alpha` the dimension) or a Frostman measure. Then the
+closure of every set of diameter $`d` has measure at most $`C \cdot d^{\alpha}`, since it lies in a
+closed ball of radius $`d` ({forward}`MeasureTheory.measure_closure_le_mul_ediam_rpow`). Combined
+with the diameter bound for Lipschitz images, this bounds the measure of the closure of the image of
+a set under a $`K`-Lipschitz map by $`C \cdot K^{\alpha} \cdot \operatorname{ediam}(A)^{\alpha}`
+({forward}`LipschitzOnWith.measure_closure_image_le_mul_ediam_rpow`). This is the estimate
+converting coverings by sets of small diameter into measure bounds. A power bound that holds for all
 positive radii holds for every radius
-(`MeasureTheory.measure_closedBall_le_mul_rpow_of_forall_pos`).
+({forward}`MeasureTheory.measure_closedBall_le_mul_rpow_of_forall_pos`).
 -/
 
 public section
@@ -32,8 +36,9 @@ open scoped ENNReal NNReal Topology
 
 variable {Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y] {μ : Measure Y} {C α : ℝ≥0}
 
-/-- If `μ (closedBall y r) ≤ C * r ^ α` for every center `y` and radius `r`, then
-`μ (closure s) ≤ C * ediam s ^ α` for every set `s`, bounded or not. -/
+/-- If $`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}` for every center $`y` and
+radius $`r`, then $`\mu(\operatorname{closure}(s)) \le C \cdot \operatorname{ediam}(s)^{\alpha}` for
+every set {lean}`s`, bounded or not. -/
 theorem MeasureTheory.measure_closure_le_mul_ediam_rpow
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ)) (s : Set Y) :
     μ (closure s) ≤ C * ediam s ^ (α : ℝ) := by
@@ -59,8 +64,8 @@ theorem MeasureTheory.measure_closure_le_mul_ediam_rpow
     _ ≤ C * ENNReal.ofReal (ediam s).toReal ^ (α : ℝ) := hμ _ _
     _ = C * ediam s ^ (α : ℝ) := by rw [ENNReal.ofReal_toReal hs]
 
-/-- A power bound `μ (closedBall y r) ≤ C * r ^ s` with `C ≠ ∞` that holds for all positive radii
-holds for every radius. -/
+/-- A power bound $`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^s` with $`C \ne \infty` that
+holds for all positive radii holds for every radius. -/
 theorem MeasureTheory.measure_closedBall_le_mul_rpow_of_forall_pos {C : ℝ≥0∞} (hC : C ≠ ∞)
     {s : ℝ} (h : ∀ y r, 0 < r → μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ s) (y : Y) (r : ℝ) :
     μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ s := by
@@ -75,9 +80,9 @@ theorem MeasureTheory.measure_closedBall_le_mul_rpow_of_forall_pos {C : ℝ≥0�
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall fun r' (hr' : r < r') =>
     (measure_mono (closedBall_subset_closedBall hr'.le)).trans (h y r' (hr.trans_lt hr')))
 
-/-- If `μ (closedBall y r) ≤ C * r ^ α` for every center `y` and radius `r`, then the closure of
-the image of a set `A` under a `K`-Lipschitz map into `Y` has measure at most
-`C * K ^ α * ediam A ^ α`. -/
+/-- If $`\mu(\operatorname{closedBall}(y, r)) \le C \cdot r^{\alpha}` for every center $`y` and
+radius $`r`, then the closure of the image of a set {lean}`A` under a {lean}`K`-Lipschitz map into
+{lean}`Y` has measure at most $`C \cdot K^{\alpha} \cdot \operatorname{ediam}(A)^{\alpha}`. -/
 theorem LipschitzOnWith.measure_closure_image_le_mul_ediam_rpow {X : Type*}
     [PseudoEMetricSpace X] {K : ℝ≥0} {f : X → Y} {A : Set X}
     (hμ : ∀ y r, μ (closedBall y r) ≤ C * ENNReal.ofReal r ^ (α : ℝ))

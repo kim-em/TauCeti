@@ -12,77 +12,83 @@ import TauCeti.Analysis.Convex.Subgradient.Image
 import TauCeti.Analysis.Convex.Subgradient.Lipschitz
 import TauCeti.Analysis.InnerProductSpace.OrthogonalLine.HausdorffDimension
 import TauCeti.MeasureTheory.Measure.Haar.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular sources for quadratic optimal transport
 
-A measure `μ` on a finite-dimensional real inner product space is *regular*
-(`TauCeti.IsTransportRegular`) when it gives mass `0` to every `c - c` hypersurface
-(`TauCeti.IsCMinusCHypersurface`), the graph over a hyperplane of a difference of two convex
-functions (Ambrosio–Gigli, Definition 1.25). By their Theorem 1.26, `μ` with finite second moment
-is regular exactly when, for every target `ν` with finite second moment, the optimal plan from `μ`
-to `ν` for the cost `‖x - y‖ ^ 2 / 2` is unique and induced by a map.
+A measure $`\mu` on a finite-dimensional real inner product space is _regular_
+({forward}`TauCeti.IsTransportRegular`) when it gives mass $`0` to every $`c - c` hypersurface
+({name}`TauCeti.IsCMinusCHypersurface`), the graph over a hyperplane of a difference of two convex
+functions (Ambrosio–Gigli, Definition 1.25). By their Theorem 1.26, $`\mu` with finite second moment
+is regular exactly when, for every target $`\nu` with finite second moment, the optimal plan from
+$`\mu` to $`\nu` for the cost $`\|x - y\|^2 / 2` is unique and induced by a map.
 
 This file proves both directions. Regularity is sufficient by Zajíček's covering of the
-non-differentiability points of a convex function by countably many `c - c` hypersurfaces
-(`TauCeti.exists_countable_isCMinusCHypersurface_cover_not_subsingleton_subdifferential`), which
-also covers the frontier of a convex set. So under a regular `μ` every extended-real convex
-function never taking the value `⊥` is finite near, and differentiable at, almost every point of
-its effective domain
-(`TauCeti.IsTransportRegular.ae_eventually_ne_top_and_differentiableAt_toReal`), and Brenier's
-theorem applies: the optimal plan from `μ` is unique and is the graph plan of the gradient of a
-convex function (`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_of_isTransportRegular`).
+non-differentiability points of a convex function by countably many $`c - c` hypersurfaces
+({name}`TauCeti.exists_countable_isCMinusCHypersurface_cover_not_subsingleton_subdifferential`),
+which also covers the frontier of a convex set. So under a regular $`\mu` every extended-real convex
+function never taking the value {lean}`(⊥ : EReal)` is finite near, and differentiable at, almost
+every point of its effective domain
+({forward}`TauCeti.IsTransportRegular.ae_eventually_ne_top_and_differentiableAt_toReal`), and
+Brenier's theorem applies: the optimal plan from $`\mu` is unique and is the graph plan of the
+gradient of a convex function
+({forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_of_isTransportRegular`).
 
-Regularity is also necessary. If `μ` charges a `c - c` hypersurface `S`, then
-`S = {φ = ψ}` for convex `φ` and `ψ` whose subgradients have components `1` and `0` along a unit
-vector `v` (`TauCeti.IsCMinusCHypersurface.exists_convexOn_eq`). On a compact piece of `S` of
-positive mass, the convex function `φ ⊔ ψ` has two measurably chosen subgradients, one of `φ` and
-one of `ψ`. Replacing `φ ⊔ ψ` by a globally Lipschitz convex minorant that agrees with it on that
-piece (`ConvexOn.exists_convexOn_lipschitzWith_le`) keeps them subgradients and bounds all
+Regularity is also necessary. If $`\mu` charges a $`c - c` hypersurface $`S`, then
+$`S = \{\varphi = \psi\}` for convex $`\varphi` and $`\psi` whose subgradients have components $`1`
+and $`0` along a unit vector $`v` ({name}`TauCeti.IsCMinusCHypersurface.exists_convexOn_eq`). On a
+compact piece of $`S` of positive mass, the convex function $`\varphi \sqcup \psi` has two
+measurably chosen subgradients, one of $`\varphi` and one of $`\psi`. Replacing
+$`\varphi \sqcup \psi` by a globally Lipschitz convex minorant that agrees with it on that piece
+({name}`ConvexOn.exists_convexOn_lipschitzWith_le`) keeps them subgradients and bounds all
 subgradients. The average of the two graph plans of these selections is concentrated on a
 subdifferential graph, hence optimal by Knott and Smith's criterion, while its target is bounded.
 Since the two selections differ on a set of positive mass, the plan is induced by no map
-(`TauCeti.exists_isOptimalCoupling_ne_graphPlan_of_not_isTransportRegular`).
+({forward}`TauCeti.exists_isOptimalCoupling_ne_graphPlan_of_not_isTransportRegular`).
 
 Together these give Ambrosio–Gigli's Theorem 1.26
-(`TauCeti.isTransportRegular_iff_forall_exists_isOptimalCoupling_iff_eq_graphPlan`). The file also
-records the sources known to be regular: measures vanishing on globally Lipschitz graphs over
-hyperplanes, and measures absolutely continuous with respect to an additive Haar measure.
+({forward}`TauCeti.isTransportRegular_iff_forall_exists_isOptimalCoupling_iff_eq_graphPlan`). The
+file also records the sources known to be regular: measures vanishing on globally Lipschitz graphs
+over hyperplanes, and measures absolutely continuous with respect to an additive Haar measure.
 
 ## Main definitions
 
-* `TauCeti.IsTransportRegular μ`: `μ` gives mass `0` to every `c - c` hypersurface.
+* {forward_lean}`TauCeti.IsTransportRegular μ`: $`\mu` gives mass $`0` to every
+  $`c - c` hypersurface.
 
 ## Main statements
 
-* `TauCeti.IsTransportRegular.ae_differentiableAt` and
-  `TauCeti.IsTransportRegular.ae_eventually_ne_top_and_differentiableAt_toReal`: under a regular
-  measure, convex functions never taking the value `⊥` are differentiable almost everywhere on
-  their effective domain;
-* `TauCeti.exists_isKantorovichOptimalTransportMap_gradient_of_isTransportRegular`: Brenier's
-  theorem for a regular source;
-* `TauCeti.isTransportRegular_iff_forall_exists_isOptimalCoupling_iff_eq_graphPlan`: a probability
-  measure with finite second moment is regular exactly when, for every target with finite second
-  moment, the optimal quadratic plan is unique and induced by a map;
-* `TauCeti.isTransportRegular_of_null_lipschitz_graphs` and
-  `TauCeti.isTransportRegular_of_absolutelyContinuous_addHaar`: measures vanishing on Lipschitz
-  hypersurface graphs, and measures absolutely continuous with respect to an additive Haar
+* {forward}`TauCeti.IsTransportRegular.ae_differentiableAt` and
+  {forward}`TauCeti.IsTransportRegular.ae_eventually_ne_top_and_differentiableAt_toReal`: under a
+  regular measure, convex functions never taking the value {lean}`(⊥ : EReal)` are differentiable
+  almost everywhere on their effective domain;
+* {forward}`TauCeti.exists_isKantorovichOptimalTransportMap_gradient_of_isTransportRegular`:
+  Brenier's theorem for a regular source;
+* {forward}`TauCeti.isTransportRegular_iff_forall_exists_isOptimalCoupling_iff_eq_graphPlan`: a
+  probability measure with finite second moment is regular exactly when, for every target with
+  finite second moment, the optimal quadratic plan is unique and induced by a map;
+* {forward}`TauCeti.isTransportRegular_of_null_lipschitz_graphs` and
+  {forward}`TauCeti.isTransportRegular_of_absolutelyContinuous_addHaar`: measures vanishing on
+  Lipschitz hypersurface graphs, and measures absolutely continuous with respect to an additive Haar
   measure, are regular;
-* `TauCeti.exists_isOptimalCoupling_ne_graphPlan_of_not_isTransportRegular`: from a non-regular
-  source with finite second moment, some target with finite second moment admits an optimal
-  quadratic plan induced by no map;
-* `TauCeti.isTransportRegular_of_forall_exists_eq_graphPlan`: a source with finite second moment
-  all of whose optimal quadratic plans to targets with finite second moment are induced by maps is
-  regular.
+* {forward}`TauCeti.exists_isOptimalCoupling_ne_graphPlan_of_not_isTransportRegular`: from a
+  non-regular source with finite second moment, some target with finite second moment admits an
+  optimal quadratic plan induced by no map;
+* {forward}`TauCeti.isTransportRegular_of_forall_exists_eq_graphPlan`: a source with finite second
+  moment all of whose optimal quadratic plans to targets with finite second moment are induced by
+  maps is regular.
 
 ## References
 
-* L. Ambrosio and N. Gigli, *A user's guide to optimal transport*, in *Modelling and Optimisation
+* L. Ambrosio and N. Gigli, _A user's guide to optimal transport_, in *Modelling and Optimisation
   of Flows on Networks*, Lecture Notes in Mathematics 2062, Springer, 2013, Definition 1.25 and
   Theorem 1.26.
 * L. Zajíček, *On the differentiation of convex functions in finite and infinite dimensional
   spaces*, Czechoslovak Mathematical Journal 29 (1979), 340–348.
-* M. Knott and C. S. Smith, *On the optimal mapping of distributions*, J. Optim. Theory Appl. 43
+* M. Knott and C. S. Smith, _On the optimal mapping of distributions_, J. Optim. Theory Appl. 43
   (1984), 39--49.
 -/
 
@@ -98,17 +104,17 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {μ ν : Measure E}
 
-/-- A measure is **regular** for quadratic optimal transport (Ambrosio–Gigli, Definition 1.25) when
-it gives mass `0` to every `c - c` hypersurface. -/
+/-- A measure is *regular* for quadratic optimal transport (Ambrosio–Gigli, Definition 1.25) when
+it gives mass $`0` to every $`c - c` hypersurface. -/
 def IsTransportRegular (μ : Measure E) : Prop :=
   ∀ S : Set E, IsCMinusCHypersurface S → μ S = 0
 
-/-- Unfolding `TauCeti.IsTransportRegular`. -/
+/-- Unfolding {name}`TauCeti.IsTransportRegular`. -/
 theorem isTransportRegular_iff :
     IsTransportRegular μ ↔ ∀ S : Set E, IsCMinusCHypersurface S → μ S = 0 :=
   Iff.rfl
 
-/-- A regular measure gives mass `0` to every `c - c` hypersurface. -/
+/-- A regular measure gives mass $`0` to every $`c - c` hypersurface. -/
 theorem IsTransportRegular.measure_eq_zero (hμ : IsTransportRegular μ) {S : Set E}
     (hS : IsCMinusCHypersurface S) : μ S = 0 :=
   hμ S hS
@@ -118,8 +124,8 @@ theorem IsTransportRegular.of_absolutelyContinuous (hμ : IsTransportRegular μ)
     IsTransportRegular ν :=
   fun S hS => hνμ (hμ S hS)
 
-/-- **Regular measures see no multivalued subdifferential.** On a separable real inner product
-space, under a regular measure, a convex `f : E → EReal` has at most one subgradient at almost every
+/-- *Regular measures see no multivalued subdifferential.* On a separable real inner product space,
+under a regular measure, a convex {lean}`f : E → EReal` has at most one subgradient at almost every
 point. -/
 theorem IsTransportRegular.ae_subsingleton_subdifferential [TopologicalSpace.SeparableSpace E]
     (hμ : IsTransportRegular μ) {f : E → EReal} (hf : Convex ℝ {r : E × ℝ | f r.1 ≤ r.2}) :
@@ -133,7 +139,7 @@ theorem IsTransportRegular.ae_subsingleton_subdifferential [TopologicalSpace.Sep
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Measures vanishing on Lipschitz hypersurfaces are regular.** A measure giving mass `0` to
+/-- *Measures vanishing on Lipschitz hypersurfaces are regular.* A measure giving mass $`0` to
 every globally Lipschitz graph over the orthogonal complement of a unit vector is regular. -/
 theorem isTransportRegular_of_null_lipschitz_graphs
     (hμ : ∀ v : E, ‖v‖ = 1 → ∀ (K : ℝ≥0) (g : (ℝ ∙ v)ᗮ → ℝ), LipschitzWith K g →
@@ -141,7 +147,7 @@ theorem isTransportRegular_of_null_lipschitz_graphs
     IsTransportRegular μ :=
   fun _ hS => hS.measure_eq_zero_of_null_lipschitz_graphs hμ
 
-/-- **Absolutely continuous measures are regular.** A measure absolutely continuous with respect to
+/-- *Absolutely continuous measures are regular.* A measure absolutely continuous with respect to
 an additive Haar measure is regular. -/
 theorem isTransportRegular_of_absolutelyContinuous_addHaar [BorelSpace E] {ρ : Measure E}
     [ρ.IsAddHaarMeasure] (hμ : μ ≪ ρ) : IsTransportRegular μ :=
@@ -151,16 +157,16 @@ theorem isTransportRegular_of_absolutelyContinuous_addHaar [BorelSpace E] {ρ : 
 
 section Sufficiency
 
-/-- A regular measure gives mass `0` to the frontier of every convex set. -/
+/-- A regular measure gives mass $`0` to the frontier of every convex set. -/
 theorem IsTransportRegular.measure_frontier_eq_zero (hμ : IsTransportRegular μ) {C : Set E}
     (hC : Convex ℝ C) : μ (frontier C) = 0 := by
   obtain ⟨𝒮, h𝒮, hS, hcover⟩ := hC.exists_countable_isCMinusCHypersurface_cover_frontier
   exact measure_mono_null hcover ((measure_sUnion_null_iff h𝒮).2 fun S hS' => hμ S (hS S hS'))
 
-/-- **Convex functions are differentiable almost everywhere under a regular measure.** Let
-`f : E → EReal` have convex real epigraph and never take the value `⊥`. Under a regular measure,
-at almost every point `x` of `{x | f x ≠ ⊤}`, `f` is finite on a neighbourhood of `x` and its real
-representative is differentiable at `x`. -/
+/-- *Convex functions are differentiable almost everywhere under a regular measure.* Let
+{lean}`f : E → EReal` have convex real epigraph and never take the value {lean}`(⊥ : EReal)`. Under
+a regular measure, at almost every point $`x` of {lean}`{x | f x ≠ ⊤}`, {lean}`f` is finite on a
+neighbourhood of $`x` and its real representative is differentiable at $`x`. -/
 theorem IsTransportRegular.ae_eventually_ne_top_and_differentiableAt_toReal
     (hμ : IsTransportRegular μ) {f : E → EReal} (hf : Convex ℝ {r : E × ℝ | f r.1 ≤ r.2})
     (hbot : ∀ x, f x ≠ ⊥) :
@@ -173,7 +179,7 @@ theorem IsTransportRegular.ae_eventually_ne_top_and_differentiableAt_toReal
   exact ⟨mem_interior_iff_mem_nhds.1 (hint hfx),
     (differentiableAt_toReal_iff_subsingleton_subdifferential hf hbot (hint hfx)).2 hsub⟩
 
-/-- **Real convex functions are differentiable almost everywhere under a regular measure.** -/
+/-- *Real convex functions are differentiable almost everywhere under a regular measure.* -/
 theorem IsTransportRegular.ae_differentiableAt (hμ : IsTransportRegular μ) {u : E → ℝ}
     (hu : ConvexOn ℝ univ u) : ∀ᵐ x ∂μ, DifferentiableAt ℝ u x := by
   filter_upwards [hμ.ae_eventually_ne_top_and_differentiableAt_toReal (f := fun x => (u x : EReal))
@@ -181,13 +187,13 @@ theorem IsTransportRegular.ae_differentiableAt (hμ : IsTransportRegular μ) {u 
     fun _ => EReal.coe_ne_bot _] with x hx
   simpa only [EReal.toReal_coe] using (hx (EReal.coe_ne_top _)).2
 
-/-- **Brenier's theorem for regular sources** (the sufficiency half of Ambrosio–Gigli,
-Theorem 1.26). Let `μ` be a regular probability measure and `ν` a measure on a finite-dimensional
-real inner product space `E` whose optimal cost for `‖x - y‖ ^ 2 / 2` is finite. Then there is a
-convex, lower semicontinuous `u : E → EReal` that never takes the value `⊥`, finite near and
-differentiable at `μ`-almost every point, such that the gradient `∇ u` is an optimal transport map
-from `μ` to `ν`, its graph plan is the only optimal plan, and every optimal transport map agrees
-with it `μ`-almost everywhere. -/
+/-- *Brenier's theorem for regular sources* (the sufficiency half of Ambrosio–Gigli, Theorem 1.26).
+Let {lean}`μ` be a regular probability measure and {lean}`ν` a measure on a finite-dimensional real
+inner product space {lean}`E` whose optimal cost for $`\|x - y\|^2 / 2` is finite. Then there is a
+convex, lower semicontinuous $`u` of type {lean}`E → EReal` that never takes the value
+{lean}`(⊥ : EReal)`, finite near and differentiable at {lean}`μ`-almost every point, such that the
+gradient $`\nabla u` is an optimal transport map from {lean}`μ` to {lean}`ν`, its graph plan is the
+only optimal plan, and every optimal transport map agrees with it {lean}`μ`-almost everywhere. -/
 theorem exists_isKantorovichOptimalTransportMap_gradient_of_isTransportRegular [BorelSpace E]
     [IsProbabilityMeasure μ] (hμ : IsTransportRegular μ)
     (hfin : transportCost (fun z : E × E => ENNReal.ofReal (‖z.1 - z.2‖ ^ 2 / 2)) μ ν ≠ ∞) :
@@ -206,10 +212,11 @@ theorem exists_isKantorovichOptimalTransportMap_gradient_of_isTransportRegular [
 
 end Sufficiency
 
-/-- Two measurable selections of subgradients of a single Lipschitz function, differing on a
-compact set `A ⊆ {φ = ψ}`. Here `φ` and `ψ` are convex with subgradient components `1` and `0`
-along `v`, as for a `c - c` hypersurface. On `A` the selections are subgradients of `φ` and of
-`ψ`; both are subgradients of a Lipschitz convex minorant of `φ ⊔ ψ` agreeing with it on `A`. -/
+/-- Two measurable selections of subgradients of a single Lipschitz function, differing on a compact
+set {lean}`A ⊆ {x | φ x = ψ x}`. Here {lean}`φ` and {lean}`ψ` are convex with subgradient components
+$`1` and $`0` along {lean}`v`, as for a $`c - c` hypersurface. On {lean}`A` the selections are
+subgradients of {lean}`φ` and of {lean}`ψ`; both are subgradients of a Lipschitz convex minorant of
+$`\varphi \sqcup \psi` agreeing with it on {lean}`A`. -/
 private theorem exists_measurable_forall_add_inner_le_ne [BorelSpace E] {v : E} {φ ψ : E → ℝ}
     (hφ : ConvexOn ℝ univ φ) (hψ : ConvexOn ℝ univ ψ)
     (hφv : ∀ x p, (∀ y, φ x + ⟪y - x, p⟫ ≤ φ y) → ⟪p, v⟫ = 1)
@@ -247,10 +254,10 @@ section AveragePlan
 
 variable [BorelSpace E] {T₁ T₂ : E → E}
 
-/-- If `T₁` and `T₂` are measurable selections of subgradients of an `L`-Lipschitz function `w`,
-the average of their graph plans over a finite measure `μ` with finite second moment is an optimal
-plan for the cost `‖x - y‖ ^ 2 / 2` to its second marginal, which is bounded by `L` and so has
-finite second moment. -/
+/-- If {lean}`T₁` and {lean}`T₂` are measurable selections of subgradients of an {lean}`L`-Lipschitz
+function {lean}`w`, the average of their graph plans over a finite measure {lean}`μ` with finite
+second moment is an optimal plan for the cost $`\|x - y\|^2 / 2` to its second marginal, which is
+bounded by {lean}`L` and so has finite second moment. -/
 private theorem isOptimalCoupling_smul_graphPlan_add_graphPlan [IsFiniteMeasure μ]
     (hμ : MemLp id 2 μ) (hT₁ : Measurable T₁) (hT₂ : Measurable T₂) {w : E → ℝ} {L : ℝ≥0}
     (hwL : LipschitzWith L w) (hT₁w : ∀ x y, w x + ⟪y - x, T₁ x⟫ ≤ w y)
@@ -292,10 +299,11 @@ private theorem isOptimalCoupling_smul_graphPlan_add_graphPlan [IsFiniteMeasure 
 
 end AveragePlan
 
-/-- **Regularity is necessary for transport maps** (the necessity half of Ambrosio–Gigli,
-Theorem 1.26). Let `μ` be a finite measure with finite second moment on a finite-dimensional real
-inner product space. If `μ` is not regular, there are a target `ν` with finite second moment and an
-optimal plan `π` from `μ` to `ν` for the cost `‖x - y‖ ^ 2 / 2` that is induced by no map. -/
+/-- *Regularity is necessary for transport maps* (the necessity half of Ambrosio–Gigli, Theorem
+1.26). Let {lean}`μ` be a finite measure with finite second moment on a finite-dimensional real
+inner product space. If {lean}`μ` is not regular, there are a target $`\nu` with finite second
+moment and an optimal plan $`\pi` from {lean}`μ` to $`\nu` for the cost $`\|x - y\|^2 / 2` that is
+induced by no map. -/
 theorem exists_isOptimalCoupling_ne_graphPlan_of_not_isTransportRegular [BorelSpace E]
     [IsFiniteMeasure μ] (hμ : MemLp id 2 μ) (hreg : ¬ IsTransportRegular μ) :
     ∃ (ν : Measure E) (π : Measure (E × E)), MemLp id 2 ν ∧
@@ -320,10 +328,10 @@ theorem exists_isOptimalCoupling_ne_graphPlan_of_not_isTransportRegular [BorelSp
   exact ⟨_, _, hν, hπ, smul_graphPlan_add_graphPlan_ne_graphPlan hT₁.aemeasurable
     hT₂.aemeasurable hn hne⟩
 
-/-- **Sources with optimal transport maps are regular.** Let `μ` be a finite measure with finite
-second moment on a finite-dimensional real inner product space. If, for every target `ν` with
-finite second moment, every optimal plan from `μ` to `ν` for the cost `‖x - y‖ ^ 2 / 2` is the
-graph plan of a map, then `μ` is regular. -/
+/-- *Sources with optimal transport maps are regular.* Let {lean}`μ` be a finite measure with finite
+second moment on a finite-dimensional real inner product space. If, for every target $`\nu` with
+finite second moment, every optimal plan from {lean}`μ` to $`\nu` for the cost $`\|x - y\|^2 / 2` is
+the graph plan of a map, then {lean}`μ` is regular. -/
 theorem isTransportRegular_of_forall_exists_eq_graphPlan [BorelSpace E] [IsFiniteMeasure μ]
     (hμ : MemLp id 2 μ)
     (h : ∀ (ν : Measure E) (π : Measure (E × E)), MemLp id 2 ν →
@@ -336,11 +344,11 @@ theorem isTransportRegular_of_forall_exists_eq_graphPlan [BorelSpace E] [IsFinit
   obtain ⟨T, hT⟩ := h ν π hν hπ
   exact hne T hT
 
-/-- **Regular sources are exactly those with unique optimal transport maps** (Ambrosio–Gigli,
-Theorem 1.26). A probability measure `μ` with finite second moment on a finite-dimensional real
-inner product space is regular if and only if, for every probability measure `ν` with finite
-second moment, there is a map `T` whose graph plan is the only optimal plan from `μ` to `ν` for
-the cost `‖x - y‖ ^ 2 / 2`. -/
+/-- *Regular sources are exactly those with unique optimal transport maps* (Ambrosio–Gigli, Theorem
+1.26). A probability measure {lean}`μ` with finite second moment on a finite-dimensional real inner
+product space is regular if and only if, for every probability measure $`\nu` with finite second
+moment, there is a map $`T` whose graph plan is the only optimal plan from {lean}`μ` to $`\nu` for
+the cost $`\|x - y\|^2 / 2`. -/
 theorem isTransportRegular_iff_forall_exists_isOptimalCoupling_iff_eq_graphPlan [BorelSpace E]
     [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ) :
     IsTransportRegular μ ↔ ∀ ν : Measure E, IsProbabilityMeasure ν → MemLp id 2 ν →

@@ -9,63 +9,73 @@ public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import TauCeti.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation distance as a supremum over events
 
-Mathlib's total variation distance `MeasureTheory.etvDist μ ν` between finite measures is the
-variation of the signed measure `μ - ν` on the whole space. With this normalization the distance
-between two probability measures lies in `[0, 2]`: it is the signed-measure norm `‖μ - ν‖`, twice
-the distance `sup_A |μ A - ν A|` that some authors use instead.
+Mathlib's total variation distance {forward_lean}`MeasureTheory.etvDist μ ν` between finite measures
+is the variation of the signed measure $`\mu - \nu` on the whole space. With this normalization the
+distance between two probability measures lies in $`[0, 2]`: it is the signed-measure norm
+$`\|\mu - \nu\|`, twice the distance $`\sup_A |\mu A - \nu A|` that some authors use instead.
 
-This file expresses `etvDist` through measurable events. It is the sum of the largest excess
-`μ A - ν A` and the largest excess `ν A - μ A`, so eventwise bounds
+This file expresses {forward_lean (ns := MeasureTheory)}`etvDist` through measurable events. It is
+the sum of the largest excess $`\mu A - \nu A` and the largest excess $`\nu A - \mu A`, so eventwise
+bounds
 
-```text
+```
 μ A ≤ ν A + c,    ν A ≤ μ A + d    (A measurable)
 ```
 
-give `etvDist μ ν ≤ c + d`. For finite measures of the same total mass the two excesses agree,
-so `etvDist μ ν ≤ 2 * c` exactly when every measurable event satisfies `μ A ≤ ν A + c`. These
-statements pin down the factor of two relating the two conventions, and turn eventwise
-estimates into total-variation estimates.
+give {forward_lean (ns := MeasureTheory)}`etvDist μ ν ≤ c + d`. For finite measures of the same
+total mass the two excesses agree, so {forward_lean (ns := MeasureTheory)}`etvDist μ ν ≤ 2 * c`
+exactly when every measurable event satisfies $`\mu A \le \nu A + c`. These statements pin down the
+factor of two relating the two conventions, and turn eventwise estimates into total-variation
+estimates.
 
 ## Main declarations
 
-* `MeasureTheory.abs_measureReal_sub_le_tvDist`: the real masses of a measurable event
-  differ by at most `tvDist μ ν`;
-* `MeasureTheory.abs_measureReal_sub_le_tvDist_div_two`: for measures of the same finite total
-  mass, the masses of every set differ by at most half the total variation distance;
-* `MeasureTheory.sum_abs_measureReal_sub_le_tvDist`: the sum of the absolute differences
-  over a finite measurable partition is at most `tvDist μ ν`;
-* `MeasureTheory.tvDist_div_two_le_one`: the normalized distance between probability measures
-  is at most one;
-* `MeasureTheory.etvDist_eq_totalVariation_toSignedMeasure_sub_univ`: `etvDist μ ν` is the
-  Hahn–Jordan total variation of the signed measure `μ - ν` on the whole space;
-* `MeasureTheory.etvDist_eq_posPart_univ_add_negPart_univ`: `etvDist μ ν` is the total mass of
-  the positive part of the Jordan decomposition of `μ - ν` plus that of its negative part;
-* `MeasureTheory.iSup_measure_sub_eq_iSup_measurableSet`,
-  `MeasureTheory.measure_le_add_of_iSup_sub_le`: the supremum of `μ A - ν A` over all sets agrees
-  with the supremum over measurable events, so a measurable-event excess bound controls `μ A` on
-  every set;
-* `MeasureTheory.etvDist_eq_iSup_sub_add_iSup_sub`: `etvDist μ ν` is the largest excess of `μ`
-  over `ν` on an event plus the largest excess of `ν` over `μ`;
-* `MeasureTheory.iSup_measure_sub_comm`, `MeasureTheory.etvDist_eq_two_mul_iSup_sub`: for finite
-  measures of equal total mass, the two one-sided excesses agree and `etvDist μ ν` is twice either
+* {forward}`MeasureTheory.abs_measureReal_sub_le_tvDist`: the real masses of a measurable event
+  differ by at most {forward_lean (ns := MeasureTheory)}`tvDist μ ν`;
+* {forward}`MeasureTheory.abs_measureReal_sub_le_tvDist_div_two`: for measures of the same finite
+  total mass, the masses of every set differ by at most half the total variation distance;
+* {forward}`MeasureTheory.sum_abs_measureReal_sub_le_tvDist`: the sum of the absolute differences
+  over a finite measurable partition is at most {forward_lean (ns := MeasureTheory)}`tvDist μ ν`;
+* {forward}`MeasureTheory.tvDist_div_two_le_one`: the normalized distance between probability
+  measures is at most one;
+* {forward}`MeasureTheory.etvDist_eq_totalVariation_toSignedMeasure_sub_univ`:
+  {forward_lean (ns := MeasureTheory)}`etvDist μ ν` is the Hahn–Jordan total variation of the signed
+  measure $`\mu - \nu` on the whole space;
+* {forward}`MeasureTheory.etvDist_eq_posPart_univ_add_negPart_univ`:
+  {forward_lean (ns := MeasureTheory)}`etvDist μ ν` is the total mass of the positive part of the
+  Jordan decomposition of $`\mu - \nu` plus that of its negative part;
+* {forward}`MeasureTheory.iSup_measure_sub_eq_iSup_measurableSet`,
+  {forward}`MeasureTheory.measure_le_add_of_iSup_sub_le`: the supremum of $`\mu A - \nu A` over all
+  sets agrees with the supremum over measurable events, so a measurable-event excess bound controls
+  $`\mu A` on every set;
+* {forward}`MeasureTheory.etvDist_eq_iSup_sub_add_iSup_sub`:
+  {forward_lean (ns := MeasureTheory)}`etvDist μ ν` is the largest excess of $`\mu` over $`\nu` on
+  an event plus the largest excess of $`\nu` over $`\mu`;
+* {forward}`MeasureTheory.iSup_measure_sub_comm`,
+  {forward}`MeasureTheory.etvDist_eq_two_mul_iSup_sub`: for finite measures of equal total mass, the
+  two one-sided excesses agree and {forward_lean (ns := MeasureTheory)}`etvDist μ ν` is twice either
   of them;
-* `MeasureTheory.etvDist_eq_two_mul_measure_univ_sub_inf`: for a finite measure and a measure of
-  the same total mass, `etvDist μ ν` is twice the mass of `μ` not shared with `ν`, the shared part
-  being the infimum `μ ⊓ ν`; `MeasureTheory.tvDist_eq_two_mul_measureReal_univ_sub_inf` is its
+* {forward}`MeasureTheory.etvDist_eq_two_mul_measure_univ_sub_inf`: for a finite measure and a
+  measure of the same total mass, {forward_lean (ns := MeasureTheory)}`etvDist μ ν` is twice the
+  mass of $`\mu` not shared with $`\nu`, the shared part being the infimum $`\mu \sqcap \nu`;
+  {forward}`MeasureTheory.tvDist_eq_two_mul_measureReal_univ_sub_inf` is its real-valued form;
+* {forward}`MeasureTheory.tvDist_div_two_le_of_smul_le`: if the probability measure $`\mu` dominates
+  $`(1 - s) \cdot \nu` for the probability measure $`\nu`, then half their distance is at most $`s`;
+* {forward}`MeasureTheory.etvDist_le_of_forall_le_add`: eventwise bounds in both directions bound
+  the total variation distance;
+* {forward}`MeasureTheory.etvDist_le_two_mul_iff`: for finite measures of equal total mass,
+  {forward_lean (ns := MeasureTheory)}`etvDist μ ν ≤ 2 * c` if and only if every measurable event
+  satisfies $`\mu A \le \nu A + c`; {forward}`MeasureTheory.tvDist_le_two_mul_iff` is its
   real-valued form;
-* `MeasureTheory.tvDist_div_two_le_of_smul_le`: if the probability measure `μ` dominates
-  `(1 - s) • ν` for the probability measure `ν`, then half their distance is at most `s`;
-* `MeasureTheory.etvDist_le_of_forall_le_add`: eventwise bounds in both directions bound the
-  total variation distance;
-* `MeasureTheory.etvDist_le_two_mul_iff`: for finite measures of equal total mass,
-  `etvDist μ ν ≤ 2 * c` if and only if every measurable event satisfies `μ A ≤ ν A + c`;
-  `MeasureTheory.tvDist_le_two_mul_iff` is its real-valued form;
-* `MeasureTheory.tvDist_dirac_left`: the distance from a point mass to a probability measure
-  is twice its mass outside the point.
+* {forward}`MeasureTheory.tvDist_dirac_left`: the distance from a point mass to a probability
+  measure is twice its mass outside the point.
 -/
 
 public section
@@ -86,7 +96,7 @@ theorem tvDist_div_two_le_one [IsProbabilityMeasure μ] [IsProbabilityMeasure ν
 variable [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
 omit [IsFiniteMeasure μ] [IsFiniteMeasure ν] in
-/-- For arbitrary measures, the supremum of `μ A - ν A` over all sets equals its supremum over
+/-- For arbitrary measures, the supremum of $`\mu A - \nu A` over all sets equals its supremum over
 measurable events. -/
 theorem iSup_measure_sub_eq_iSup_measurableSet (μ ν : Measure α) :
     (⨆ A : Set α, μ A - ν A) = ⨆ (A : Set α) (_ : MeasurableSet A), μ A - ν A := by
@@ -100,8 +110,8 @@ theorem iSup_measure_sub_eq_iSup_measurableSet (μ ν : Measure α) :
         (toMeasurable ν A) (measurableSet_toMeasurable ν A)
 
 omit [IsFiniteMeasure μ] [IsFiniteMeasure ν] in
-/-- Bounding the largest excess `μ B - ν B` over measurable events `B` by `c` implies
-`μ A ≤ ν A + c` for every set `A`, measurable or not. -/
+/-- Bounding the largest excess $`\mu B - \nu B` over measurable events $`B` by {lean}`c` implies
+{lean}`μ A ≤ ν A + c` for every set {lean}`A`, measurable or not. -/
 theorem measure_le_add_of_iSup_sub_le {c : ℝ≥0∞}
     (h : (⨆ (B : Set α) (_ : MeasurableSet B), μ B - ν B) ≤ c) (A : Set α) :
     μ A ≤ ν A + c := by
@@ -129,22 +139,22 @@ theorem sum_abs_measureReal_sub_le_tvDist
   exact le_iSup_of_le P le_rfl
 
 /-- The total variation distance between finite measures is the Hahn–Jordan total variation of
-the signed measure `μ - ν` on the whole space, its signed-measure norm. -/
+the signed measure $`\mu - \nu` on the whole space, its signed-measure norm. -/
 theorem etvDist_eq_totalVariation_toSignedMeasure_sub_univ :
     etvDist μ ν = (μ.toSignedMeasure - ν.toSignedMeasure).totalVariation univ := by
   rw [etvDist_eq_etvDist_toSignedMeasure, VectorMeasure.etvDist,
     SignedMeasure.totalVariation_eq_variation]
 
 /-- The total variation distance between finite measures is the total mass of the positive part
-of the Jordan decomposition of `μ - ν` plus the total mass of its negative part. -/
+of the Jordan decomposition of $`\mu - \nu` plus the total mass of its negative part. -/
 theorem etvDist_eq_posPart_univ_add_negPart_univ :
     etvDist μ ν = (μ.toSignedMeasure - ν.toSignedMeasure).toJordanDecomposition.posPart univ +
       (μ.toSignedMeasure - ν.toSignedMeasure).toJordanDecomposition.negPart univ := by
   rw [etvDist_eq_totalVariation_toSignedMeasure_sub_univ, SignedMeasure.totalVariation,
     _root_.add_apply]
 
-/-- The total variation distance between finite measures is the largest excess `μ A - ν A` over
-measurable events plus the largest excess `ν A - μ A`. -/
+/-- The total variation distance between finite measures is the largest excess $`\mu A - \nu A` over
+measurable events plus the largest excess $`\nu A - \mu A`. -/
 theorem etvDist_eq_iSup_sub_add_iSup_sub :
     etvDist μ ν = (⨆ (A : Set α) (_ : MeasurableSet A), μ A - ν A) +
       ⨆ (A : Set α) (_ : MeasurableSet A), ν A - μ A := by
@@ -152,8 +162,8 @@ theorem etvDist_eq_iSup_sub_add_iSup_sub :
     Measure.totalVariation_toSignedMeasure_sub_univ_eq_iSup_add_iSup]
 
 omit [IsFiniteMeasure ν] in
-/-- For a finite measure and a measure of the same total mass, the largest excess of `μ` over `ν`
-equals the largest excess of `ν` over `μ`. -/
+/-- For a finite measure and a measure of the same total mass, the largest excess of {lean}`μ` over
+{lean}`ν` equals the largest excess of {lean}`ν` over {lean}`μ`. -/
 theorem iSup_measure_sub_comm (h : μ univ = ν univ) :
     (⨆ (A : Set α) (_ : MeasurableSet A), μ A - ν A) =
       ⨆ (A : Set α) (_ : MeasurableSet A), ν A - μ A := by
@@ -164,7 +174,7 @@ theorem iSup_measure_sub_comm (h : μ univ = ν univ) :
 
 omit [IsFiniteMeasure ν] in
 /-- For a finite measure and a measure of the same total mass (e.g. two probability measures), the
-total variation distance is twice the largest excess `μ A - ν A` over measurable events. -/
+total variation distance is twice the largest excess $`\mu A - \nu A` over measurable events. -/
 theorem etvDist_eq_two_mul_iSup_sub (h : μ univ = ν univ) :
     etvDist μ ν = 2 * ⨆ (A : Set α) (_ : MeasurableSet A), μ A - ν A := by
   have : IsFiniteMeasure ν := ⟨h ▸ measure_lt_top μ univ⟩
@@ -172,9 +182,9 @@ theorem etvDist_eq_two_mul_iSup_sub (h : μ univ = ν univ) :
     Measure.totalVariation_toSignedMeasure_sub_univ_eq_two_mul_iSup h]
 
 omit [IsFiniteMeasure ν] in
-/-- **Total variation and overlap.** For a finite measure `μ` and a measure `ν` of the same total
-mass (e.g. two probability measures), the total variation distance is twice the mass of `μ` that
-is not shared with `ν`, the shared part being the infimum `μ ⊓ ν`. -/
+/-- *Total variation and overlap.* For a finite measure {lean}`μ` and a measure {lean}`ν` of the
+same total mass (e.g. two probability measures), the total variation distance is twice the mass of
+{lean}`μ` that is not shared with {lean}`ν`, the shared part being the infimum $`\mu \sqcap \nu`. -/
 theorem etvDist_eq_two_mul_measure_univ_sub_inf (h : μ univ = ν univ) :
     etvDist μ ν = 2 * (μ univ - (μ ⊓ ν) univ) := by
   rw [etvDist_eq_two_mul_iSup_sub h, Measure.inf_apply .univ]
@@ -192,9 +202,9 @@ theorem etvDist_eq_two_mul_measure_univ_sub_inf (h : μ univ = ν univ) :
       (tsub_le_tsub_right (tsub_le_iff_left.2 (measure_univ_le_add_compl t)) _)
 
 omit [IsFiniteMeasure ν] in
-/-- The real-valued form of `etvDist_eq_two_mul_measure_univ_sub_inf`: for a finite measure `μ`
-and a measure `ν` of the same total mass, `tvDist μ ν` is twice the real mass of `μ` not shared
-with `ν`. -/
+/-- The real-valued form of {name}`etvDist_eq_two_mul_measure_univ_sub_inf`: for a finite measure
+{lean}`μ` and a measure {lean}`ν` of the same total mass, {lean}`tvDist μ ν` is twice the real mass
+of {lean}`μ` not shared with {lean}`ν`. -/
 theorem tvDist_eq_two_mul_measureReal_univ_sub_inf (h : μ univ = ν univ) :
     tvDist μ ν = 2 * (μ.real univ - (μ ⊓ ν).real univ) := by
   have : IsFiniteMeasure (μ ⊓ ν) := isFiniteMeasure_of_le μ inf_le_left
@@ -203,10 +213,10 @@ theorem tvDist_eq_two_mul_measureReal_univ_sub_inf (h : μ univ = ν univ) :
   simp [measureReal_def]
 
 omit [IsFiniteMeasure μ] [IsFiniteMeasure ν] in
-/-- **Total variation from a minorization.** If the probability measure `μ` dominates
-`(1 - s) • ν` for the probability measure `ν`, then half the total variation distance between `μ`
-and `ν` is at most `s`: the common part `μ ⊓ ν` has mass at least `1 - s`. The hypothesis forces
-`0 ≤ s`. -/
+/-- *Total variation from a minorization.* If the probability measure {lean}`μ` dominates
+$`(1 - s) \cdot \nu` for the probability measure {lean}`ν`, then half the total variation distance
+between {lean}`μ` and {lean}`ν` is at most {lean}`s`: the common part $`\mu \sqcap \nu` has mass at
+least $`1 - s`. The hypothesis forces $`0 \le s`. -/
 theorem tvDist_div_two_le_of_smul_le [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {s : ℝ}
     (h : ENNReal.ofReal (1 - s) • ν ≤ μ) : tvDist μ ν / 2 ≤ s := by
   set c := ENNReal.ofReal (1 - s)
@@ -221,8 +231,9 @@ theorem tvDist_div_two_le_of_smul_le [IsProbabilityMeasure μ] [IsProbabilityMea
   linarith [le_max_left (1 - s) 0, probReal_univ (μ := μ),
     tvDist_eq_two_mul_measureReal_univ_sub_inf (μ := μ) (ν := ν) (by simp)]
 
-/-- **Total variation from eventwise bounds.** If every measurable event has `μ`-mass at most its
-`ν`-mass plus `c`, and `ν`-mass at most its `μ`-mass plus `d`, then `etvDist μ ν ≤ c + d`. -/
+/-- *Total variation from eventwise bounds.* If every measurable event has {lean}`μ`-mass at most
+its {lean}`ν`-mass plus {lean}`c`, and {lean}`ν`-mass at most its {lean}`μ`-mass plus {lean}`d`,
+then {lean}`etvDist μ ν ≤ c + d`. -/
 theorem etvDist_le_of_forall_le_add {c d : ℝ≥0∞}
     (h₁ : ∀ A, MeasurableSet A → μ A ≤ ν A + c) (h₂ : ∀ A, MeasurableSet A → ν A ≤ μ A + d) :
     etvDist μ ν ≤ c + d := by
@@ -232,10 +243,10 @@ theorem etvDist_le_of_forall_le_add {c d : ℝ≥0∞}
   · exact iSup₂_le fun A hA => tsub_le_iff_left.2 (h₂ A hA)
 
 omit [IsFiniteMeasure ν] in
-/-- **Total variation as an eventwise bound.** For a finite measure and a measure of the same total
-mass (e.g. two probability measures), `etvDist μ ν ≤ 2 * c` if and only if every measurable event
-has `μ`-mass at most its `ν`-mass plus `c`. In other words, `etvDist μ ν` is twice the distance
-`sup_A |μ A - ν A|`. -/
+/-- *Total variation as an eventwise bound.* For a finite measure and a measure of the same total
+mass (e.g. two probability measures), {lean}`etvDist μ ν ≤ 2 * c` if and only if every measurable
+event has {lean}`μ`-mass at most its {lean}`ν`-mass plus {lean}`c`. In other words,
+{lean}`etvDist μ ν` is twice the distance $`\sup_A |\mu A - \nu A|`. -/
 theorem etvDist_le_two_mul_iff (h : μ univ = ν univ) {c : ℝ≥0∞} :
     etvDist μ ν ≤ 2 * c ↔ ∀ A, MeasurableSet A → μ A ≤ ν A + c := by
   have : IsFiniteMeasure ν := ⟨h ▸ measure_lt_top μ univ⟩
@@ -245,7 +256,7 @@ theorem etvDist_le_two_mul_iff (h : μ univ = ν univ) {c : ℝ≥0∞} :
 omit [IsFiniteMeasure ν] in
 /-- For a finite measure and a measure of the same total mass (e.g. two probability measures), the
 real masses of a set, measurable or not, differ by at most half the total variation distance: this
-is the statistical normalization `sup_A |μ A - ν A|` of the distance. -/
+is the statistical normalization $`\sup_A |\mu A - \nu A|` of the distance. -/
 theorem abs_measureReal_sub_le_tvDist_div_two (h : μ univ = ν univ) (s : Set α) :
     |μ.real s - ν.real s| ≤ tvDist μ ν / 2 := by
   have : IsFiniteMeasure ν := ⟨h ▸ measure_lt_top μ univ⟩
@@ -266,10 +277,10 @@ theorem abs_measureReal_sub_le_tvDist_div_two (h : μ univ = ν univ) (s : Set �
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
 omit [IsFiniteMeasure ν] in
-/-- **Total variation as a real eventwise bound.** For a finite measure and a measure of the same
-total mass (e.g. two probability measures), `tvDist μ ν ≤ 2 * c` if and only if every measurable
-event has real `μ`-mass at most its real `ν`-mass plus `c`. This is the real-valued form of
-`etvDist_le_two_mul_iff`. -/
+/-- *Total variation as a real eventwise bound.* For a finite measure and a measure of the same
+total mass (e.g. two probability measures), {lean}`tvDist μ ν ≤ 2 * c` if and only if every
+measurable event has real {lean}`μ`-mass at most its real {lean}`ν`-mass plus {lean}`c`. This is the
+real-valued form of {name}`etvDist_le_two_mul_iff`. -/
 theorem tvDist_le_two_mul_iff (h : μ univ = ν univ) {c : ℝ} :
     tvDist μ ν ≤ 2 * c ↔ ∀ A, MeasurableSet A → μ.real A ≤ ν.real A + c := by
   have : IsFiniteMeasure ν := ⟨h ▸ measure_lt_top μ univ⟩

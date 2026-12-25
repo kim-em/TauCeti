@@ -9,57 +9,65 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Steiner.Basic
 public import TauCeti.Analysis.BoundedVariation.MinkowskiContent
 import TauCeti.Analysis.BoundedVariation.SmoothApproximation
 import TauCeti.Analysis.Sobolev.W1p.LevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steiner symmetrization, parallel sets and perimeter
 
-Let `s` be a set in a finite-dimensional real inner product space and let `S s` be its Steiner
-symmetral in a unit direction `e`. Symmetrization commutes with taking open neighbourhoods up to
+Let $`s` be a set in a finite-dimensional real inner product space and let $`S s` be its Steiner
+symmetral in a unit direction $`e`. Symmetrization commutes with taking open neighbourhoods up to
 an inclusion:
 
-`thickening r (S s) ⊆ S (thickening r s)`
+$`\operatorname{thickening}(r, S(s)) \subseteq S(\operatorname{thickening}(r, s))`
 
-(`TauCeti.thickening_steinerSymmetrization_subset`), with no hypothesis on `s`. Symmetrization
-preserves volume, so the open neighbourhoods of the symmetral are no larger than those of `s`
-(`TauCeti.volume_thickening_steinerSymmetrization_le`). For a closed set with a neighbourhood
-of finite volume, the closure of the symmetral differs from it only by a null set
-(`TauCeti.closure_steinerSymmetrization_ae_eq`), so the outer shells
-`thickening r (S s) \ closure (S s)` are no larger than the shells `thickening r s \ s`.
-Since the perimeter of a closure is at most its lower outer Minkowski content
-(`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`), the perimeter of the
-symmetral of a closed set `s` of finite volume is at most the lower outer Minkowski content of `s`:
+({forward}`TauCeti.thickening_steinerSymmetrization_subset`), with no hypothesis on $`s`.
+Symmetrization preserves volume, so the open neighbourhoods of the symmetral are no larger than
+those of $`s` ({forward}`TauCeti.volume_thickening_steinerSymmetrization_le`). For a closed set with
+a neighbourhood of finite volume, the closure of the symmetral differs from it only by a null set
+({forward}`TauCeti.closure_steinerSymmetrization_ae_eq`), so the outer shells
+$`\operatorname{thickening}(r, S s) \setminus \operatorname{closure}(S s)` are no larger than the
+shells $`\operatorname{thickening}(r, s) \setminus s`. Since the perimeter of a closure is at most
+its lower outer Minkowski content
+({name}`TauCeti.perimeter_closure_le_liminf_measure_thickening_sdiff_div`), the perimeter of the
+symmetral of a closed set $`s` of finite volume is at most the lower outer Minkowski content of
+$`s`:
 
-`P(S s) ≤ liminf_{ε → 0⁺} |thickening ε s \ s| / ε`
+$`P(S s) \le \liminf_{\varepsilon \to 0^+} |\operatorname{thickening}(\varepsilon, s) \setminus s| / \varepsilon`
 
-(`TauCeti.perimeter_steinerSymmetrization_le_liminf`). In particular, if the volume of the
-parallel sets `K + t • closedBall 0 1` of a compact set `K` has right derivative `D` at `t = 0`,
-then `P(S K) ≤ D` (`TauCeti.perimeter_steinerSymmetrization_le_of_hasDerivWithinAt`).
+({forward}`TauCeti.perimeter_steinerSymmetrization_le_liminf`). In particular, if the volume of the
+parallel sets $`K + t \cdot \operatorname{closedBall}(0, 1)` of a compact set $`K` has right
+derivative $`D` at $`t = 0`, then $`P(S K) \le D`
+({forward}`TauCeti.perimeter_steinerSymmetrization_le_of_hasDerivWithinAt`).
 
-**Steiner symmetrization does not increase perimeter**: `P(S s) ≤ P(s)` for every null-measurable
-set `s` of finite volume (`TauCeti.perimeter_steinerSymmetrization_le`). The closed regular
-superlevel sets `{u ≥ t}` of compactly supported smooth functions have outer Minkowski content
-equal to their perimeter (`ContDiff.tendsto_volume_thickening_sdiff_div`), so the bound above
-gives `P(S F) ≤ P(F)` for them. Every set of finite volume is approximated by such sets in volume
-and in perimeter (`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`), and
-regular levels are null. Steiner symmetrization contracts the volume of symmetric differences
-(`TauCeti.volume_steinerSymmetrization_symmDiff_le`), so the symmetrals of the approximations
-converge in measure to `S s`, and lower semicontinuity of the perimeter
-(`TauCeti.perimeter_le_liminf`) concludes.
+*Steiner symmetrization does not increase perimeter*: $`P(S s) \le P(s)` for every null-measurable
+set $`s` of finite volume ({forward}`TauCeti.perimeter_steinerSymmetrization_le`). The closed
+regular superlevel sets $`\{u \ge t\}` of compactly supported smooth functions have outer Minkowski
+content equal to their perimeter ({name}`ContDiff.tendsto_volume_thickening_sdiff_div`), so the
+bound above gives $`P(S F) \le P(F)` for them. Every set of finite volume is approximated by such
+sets in volume and in perimeter
+({name}`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`), and regular levels
+are null. Steiner symmetrization contracts the volume of symmetric differences
+({name}`TauCeti.volume_steinerSymmetrization_symmDiff_le`), so the symmetrals of the approximations
+converge in measure to $`S s`, and lower semicontinuity of the perimeter
+({name}`TauCeti.perimeter_le_liminf`) concludes.
 
-The inclusion is proved line by line. If `p` lies in the symmetral and `x` is within `r` of `p`,
-write `x - p = q + c • e` with `q` orthogonal to `e`. The section of `thickening r s` through
-`x` contains a translate of the open `ρ`-neighbourhood of the section of `s` through `p`, where
-`ρ = √(r² - ‖q‖²) > |c|`. By the one-dimensional Brunn–Minkowski inequality this neighbourhood
-is longer than the section through `p` by at least `2 ρ`
-(`TauCeti.Real.volume_add_le_volume_thickening`), which leaves room for the displacement `c`
-along `e`.
+The inclusion is proved line by line. If $`p` lies in the symmetral and $`x` is within $`r` of $`p`,
+write $`x - p = q + c \cdot e` with $`q` orthogonal to $`e`. The section of
+$`\operatorname{thickening}(r, s)` through $`x` contains a translate of the open
+$`\rho`-neighbourhood of the section of $`s` through $`p`, where
+$`\rho = \sqrt{r^2 - \|q\|^2} > |c|`. By the one-dimensional Brunn–Minkowski inequality this
+neighbourhood is longer than the section through $`p` by at least $`2 \rho`
+({name}`TauCeti.Real.volume_add_le_volume_thickening`), which leaves room for the displacement $`c`
+along $`e`.
 
 ## References
 
-* G. Pólya, G. Szegő, *Isoperimetric Inequalities in Mathematical Physics*, Annals of
-  Mathematics Studies **27**, Princeton University Press, 1951, for Steiner symmetrization of
+* G. Pólya, G. Szegő, _Isoperimetric Inequalities in Mathematical Physics_, Annals of
+  Mathematics Studies *27*, Princeton University Press, 1951, for Steiner symmetrization of
   parallel sets and Minkowski's surface area.
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Chapter 14, for
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Chapter 14, for
   Steiner symmetrization of sets of finite perimeter.
 -/
 
@@ -72,11 +80,12 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Line sections of open neighbourhoods along a unit vector `e`: write `c = ⟪e, x - p⟫` for the
-component of `x - p` along `e`. If `0 ≤ r` and `ρ ^ 2 + ‖x - p‖ ^ 2 ≤ r ^ 2 + c ^ 2`, then the
-open `ρ`-neighbourhood of the line section of `s` through `p` lies in the preimage under
-`t ↦ t - c` of the line section of `thickening r s` through `x`. In other words, its translate
-by `-c` lies in the line section of `thickening r s` through `x`. -/
+/-- Line sections of open neighbourhoods along a unit vector {lean}`e`: write
+$`c = \langle e, x - p \rangle` for the component of $`x - p` along {lean}`e`. If $`0 \le r` and
+$`\rho^2 + \|x - p\|^2 \le r^2 + c^2`, then the open {lean}`ρ`-neighbourhood of the line section of
+{lean}`s` through {lean}`p` lies in the preimage under $`t \mapsto t - c` of the line section of
+{lean}`thickening r s` through {lean}`x`. In other words, its translate by $`-c` lies in the line
+section of {lean}`thickening r s` through {lean}`x`. -/
 theorem thickening_lineSection_subset_preimage_sub_lineSection_thickening (e : E)
     (he : ‖e‖ = 1) (s : Set E) {x p : E} {r ρ : ℝ} (hr : 0 ≤ r)
     (hρ : ρ ^ 2 + ‖x - p‖ ^ 2 ≤ r ^ 2 + ⟪e, x - p⟫ ^ 2) :
@@ -103,8 +112,8 @@ theorem thickening_lineSection_subset_preimage_sub_lineSection_thickening (e : E
     simp only [q]; module]
   exact lt_of_pow_lt_pow_left₀ 2 hr (by rw [hnorm]; linarith)
 
-/-- The open `r`-neighbourhood of a Steiner symmetral lies in the symmetral of the open
-`r`-neighbourhood. No measurability or finiteness hypothesis is needed. -/
+/-- The open {lean}`r`-neighbourhood of a Steiner symmetral lies in the symmetral of the open
+{lean}`r`-neighbourhood. No measurability or finiteness hypothesis is needed. -/
 theorem thickening_steinerSymmetrization_subset (e : E) (he : ‖e‖ = 1) (s : Set E) (r : ℝ) :
     thickening r (steinerSymmetrization e he s) ⊆
       steinerSymmetrization e he (thickening r s) := by
@@ -143,15 +152,15 @@ theorem thickening_steinerSymmetrization_subset (e : E) (he : ‖e‖ = 1) (s : 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Steiner symmetrization does not increase the volume of open `r`-neighbourhoods. No
+/-- Steiner symmetrization does not increase the volume of open {lean}`r`-neighbourhoods. No
 measurability or finiteness hypothesis is needed. -/
 theorem volume_thickening_steinerSymmetrization_le (e : E) (he : ‖e‖ = 1) (s : Set E) (r : ℝ) :
     volume (thickening r (steinerSymmetrization e he s)) ≤ volume (thickening r s) :=
   (measure_mono (thickening_steinerSymmetrization_subset e he s r)).trans_eq
     (volume_steinerSymmetrization e he isOpen_thickening.measurableSet.nullMeasurableSet)
 
-/-- If some neighbourhood of a closed set `s` has finite volume, then the closure of a Steiner
-symmetral of `s` agrees with the symmetral up to a null set. -/
+/-- If some neighbourhood of a closed set {lean}`s` has finite volume, then the closure of a Steiner
+symmetral of {lean}`s` agrees with the symmetral up to a null set. -/
 theorem closure_steinerSymmetrization_ae_eq (e : E) (he : ‖e‖ = 1) {s : Set E}
     (hs : IsClosed s) (hfin : ∃ R > 0, volume (thickening R s) ≠ ∞) :
     closure (steinerSymmetrization e he s) =ᵐ[volume] steinerSymmetrization e he s := by
@@ -187,9 +196,10 @@ private theorem volume_thickening_steinerSymmetrization_sdiff_closure_le (e : E)
     measure_sdiff (self_subset_thickening hr s) hs.measurableSet.nullMeasurableSet hsfin]
   exact tsub_le_tsub_right (volume_thickening_steinerSymmetrization_le e he s r) _
 
-/-- **Steiner symmetrization and outer Minkowski content.** The perimeter of a Steiner symmetral
-of a closed set `s` of finite volume is at most the lower outer Minkowski content of `s`,
-`liminf_{ε → 0⁺} |thickening ε s \ s| / ε`. -/
+/-- *Steiner symmetrization and outer Minkowski content.* The perimeter of a Steiner symmetral of a
+closed set {lean}`s` of finite volume is at most the lower outer Minkowski content of {lean}`s`,
+$`\liminf_{\varepsilon \to 0^+} |\operatorname{thickening}(\varepsilon, s) \setminus s| / \varepsilon`.
+-/
 theorem perimeter_steinerSymmetrization_le_liminf (e : E) (he : ‖e‖ = 1) {s : Set E}
     (hs : IsClosed s) (hfin : volume s ≠ ∞) :
     perimeter volume ⊤ (steinerSymmetrization e he s) ≤
@@ -218,8 +228,9 @@ theorem perimeter_steinerSymmetrization_le_liminf (e : E) (he : ‖e‖ = 1) {s 
     rw [measure_sdiff (self_subset_thickening hε s) hs.measurableSet.nullMeasurableSet hfin,
       hR ε hε, ENNReal.top_sub hfin, ENNReal.top_div_of_ne_top ENNReal.ofReal_ne_top]
 
-/-- If the volume of the outer parallel sets `K + t • closedBall 0 1` of a compact set `K` has
-right derivative `D` at `t = 0`, then every Steiner symmetral of `K` has perimeter at most `D`. -/
+/-- If the volume of the outer parallel sets $`K + t \cdot \operatorname{closedBall}(0, 1)` of a
+compact set {lean}`K` has right derivative {lean}`D` at $`t = 0`, then every Steiner symmetral of
+{lean}`K` has perimeter at most {lean}`D`. -/
 theorem perimeter_steinerSymmetrization_le_of_hasDerivWithinAt (e : E) (he : ‖e‖ = 1)
     {K : Set E} (hK : IsCompact K) {D : ℝ}
     (hD : HasDerivWithinAt (fun t : ℝ => volume.real (K + t • closedBall (0 : E) 1)) D (Ioi 0) 0) :
@@ -232,10 +243,10 @@ theorem perimeter_steinerSymmetrization_le_of_hasDerivWithinAt (e : E) (he : ‖
           (measure_mono (sdiff_subset_sdiff_left (thickening_subset_cthickening ε K))) _)
     _ = ENNReal.ofReal D := (hK.tendsto_measure_cthickening_sdiff_div hD).liminf_eq
 
-/-- **Steiner symmetrization does not increase perimeter.** For every null-measurable set `s` of
-finite volume and every unit vector `e`, the Steiner symmetral of `s` in direction `e` has
-perimeter at most that of `s`. No boundedness or regularity is assumed, and the perimeter of `s`
-may be infinite. -/
+/-- *Steiner symmetrization does not increase perimeter.* For every null-measurable set {lean}`s` of
+finite volume and every unit vector {lean}`e`, the Steiner symmetral of {lean}`s` in direction
+{lean}`e` has perimeter at most that of {lean}`s`. No boundedness or regularity is assumed, and the
+perimeter of {lean}`s` may be infinite. -/
 theorem perimeter_steinerSymmetrization_le (e : E) (he : ‖e‖ = 1) {s : Set E}
     (hs : NullMeasurableSet s volume) (hfin : volume s ≠ ∞) :
     perimeter volume ⊤ (steinerSymmetrization e he s) ≤ perimeter volume ⊤ s := by

@@ -20,12 +20,14 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic potentials of measures on the plane
 
-The logarithmic potential of a finite measure `μ` is `z ↦ ∫ log ‖z - w‖ ∂μ(w)`.
-Subtracting `log⁺ ‖w‖` inside the integral gives the normalized potential, whose local
-`L²` bounds are uniform over probability measures, even when their supports are unbounded.
+The logarithmic potential of a finite measure $`\mu` is $`z \mapsto \int \log \|z - w\| \, d\mu(w)`.
+Subtracting $`\log^+ \|w\|` inside the integral gives the normalized potential, whose local
+$`L^2` bounds are uniform over probability measures, even when their supports are unbounded.
 Both potentials recover the measure by the distributional Laplacian when the ordinary
 potential has a finite logarithmic moment. The normalized potential works for any finite
 measure.
@@ -37,8 +39,8 @@ imaginary infinity. At non-atomic points their vertical boundary values converge
 kernel is integrable.
 
 The recovery formula is the measure-theoretic form of the identity in T. Tao,
-*Topics in Random Matrix Theory*, §2.8.3. The single-pole identity used here is
-`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`.
+_Topics in Random Matrix Theory_, §2.8.3. The single-pole identity used here is
+{name}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_sub`.
 -/
 
 public section
@@ -51,7 +53,7 @@ open scoped ENNReal Real Topology
 noncomputable section
 
 /-- The logarithmic potential of a measure on the plane, formed with the Bochner integral.
-The kernel uses Lean's value `Real.log 0 = 0`. For a finite measure with finite logarithmic
+The kernel uses Lean's value {lean}`Real.log 0 = 0`. For a finite measure with finite logarithmic
 moment, the integral is defined for Lebesgue-almost every point, including for atomic measures. -/
 def logarithmicPotential (μ : Measure ℂ) (z : ℂ) : ℝ :=
   ∫ w, Real.log ‖z - w‖ ∂μ
@@ -134,10 +136,11 @@ theorem integrable_log_abs_sub_of_le_smul_volume_restrict (μ : Measure ℝ) (x 
         isCompact_Icc
   exact (hint.smul_measure hc).mono_measure hμ
 
-/-- The negative part `(x, y) ↦ (log |x - y|)⁻` of the logarithmic interaction is integrable
-against `μ ⊗ ν` when `μ` is dominated by a finite multiple `c` of Lebesgue measure and `ν` is
-finite. Integrating out the first coordinate bounds it by `c` times the Lebesgue integral of
-`|log |t||` over `[-1, 1]`, outside of which `(log |t|)⁻` vanishes. -/
+/-- The negative part $`(x, y) \mapsto (\log |x - y|)^-` of the logarithmic interaction is
+integrable against $`\mu \otimes \nu` when {lean}`μ` is dominated by a finite multiple {lean}`c` of
+Lebesgue measure and {lean}`ν` is finite. Integrating out the first coordinate bounds it by
+{lean}`c` times the Lebesgue integral of $`|\log |t||` over $`[-1, 1]`, outside of which
+$`(\log |t|)^-` vanishes. -/
 theorem integrable_negPart_log_abs_sub_prod_of_le_smul_volume {μ ν : Measure ℝ}
     [IsFiniteMeasure ν] {c : ℝ≥0∞} (hc : c ≠ ∞) (hμ : μ ≤ c • volume) :
     Integrable (fun z : ℝ × ℝ ↦ (Real.log |z.1 - z.2|)⁻) (μ.prod ν) := by
@@ -177,9 +180,9 @@ theorem integrable_negPart_log_abs_sub_prod_of_le_smul_volume {μ ν : Measure �
   · rw [negPart_eq_zero.2 (Real.log_nonneg ht.le)]
     exact indicator_nonneg (fun _ _ ↦ abs_nonneg _) _
 
-/-- The logarithmic interaction `(x, y) ↦ log |x - y|` is integrable against `μ ⊗ ν` when `μ` is
-dominated by a finite multiple of Lebesgue measure and both finite measures integrate
-`log (1 + |x|)`. -/
+/-- The logarithmic interaction $`(x, y) \mapsto \log |x - y|` is integrable against
+$`\mu \otimes \nu` when {lean}`μ` is dominated by a finite multiple of Lebesgue measure and both
+finite measures integrate $`\log (1 + |x|)`. -/
 theorem integrable_log_abs_sub_prod_of_le_smul_volume {μ ν : Measure ℝ} [IsFiniteMeasure ν]
     {c : ℝ≥0∞} (hc : c ≠ ∞) (hμ : μ ≤ c • volume)
     (hμlog : Integrable (fun x ↦ Real.log (1 + |x|)) μ)
@@ -247,7 +250,7 @@ theorem tendsto_integral_log_norm_sub_of_ae_abs_le (μ : Measure ℝ) [IsFiniteM
     exact Real.tendsto_log_norm_add_mul_I_sub x y hxy
 
 /-- On the imaginary axis, the logarithmic kernel integral of a bounded real probability
-measure lies between `log t` and `log (t + R)`. -/
+measure lies between $`\log t` and $`\log (t + R)`. -/
 theorem log_le_integral_log_norm_mul_I_sub_and_le_log_add (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (R : ℝ) (hR : ∀ᵐ y ∂μ, |y| ≤ R) (t : ℝ) (ht : 0 < t) :
     Real.log t ≤ ∫ y : ℝ, Real.log ‖(t : ℂ) * Complex.I - y‖ ∂μ ∧
@@ -282,7 +285,7 @@ theorem log_le_integral_log_norm_mul_I_sub_and_le_log_add (μ : Measure ℝ) [Is
   · simpa [integral_const] using integral_mono_ae hInt (integrable_const (Real.log (t + R))) hhigh
 
 /-- The logarithmic kernel integral of a real probability measure with a finite logarithmic
-moment, minus `log t`, tends to zero along the positive imaginary axis. -/
+moment, minus $`\log t`, tends to zero along the positive imaginary axis. -/
 theorem tendsto_integral_log_norm_mul_I_sub_log_atTop (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hlog : Integrable (fun x ↦ Real.log (x ^ 2 + 1)) μ) :
     Tendsto (fun η : ℝ ↦ (∫ x : ℝ, Real.log ‖(η : ℂ) * Complex.I - x‖ ∂μ) - Real.log η)
@@ -331,7 +334,7 @@ theorem logarithmicPotential_dirac (w z : ℂ) :
     (dirac w).logarithmicPotential z = Real.log ‖z - w‖ := by
   simp [logarithmicPotential_def]
 
-/-- The logarithmic potential with `log⁺ ‖w‖` subtracted from the kernel before integration.
+/-- The logarithmic potential with $`\log^+ \|w\|` subtracted from the kernel before integration.
 This normalization controls contributions from poles escaping to infinity. -/
 def normalizedLogarithmicPotential (μ : Measure ℂ) (z : ℂ) : ℝ :=
   ∫ w, Real.log ‖z - w‖ - Real.posLog ‖w‖ ∂μ
@@ -439,7 +442,7 @@ private theorem integrable_normalizedLogKernel_prod (μ : Measure ℂ) [IsFinite
     exact mul_le_mul' (hbound w) le_rfl
   · exact (hLp w).aestronglyMeasurable
 
-/-- For a finite measure, the normalized potential has a finite local `L²` bound that
+/-- For a finite measure, the normalized potential has a finite local $`L^2` bound that
 depends only on the size of the observation window and the mass of the measure. -/
 theorem exists_eLpNorm_normalizedLogarithmicPotential_le (R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (μ : Measure ℂ) [IsFiniteMeasure μ],
@@ -543,7 +546,7 @@ private theorem integral_laplacian_mul_normalizedLogKernel {f : ℂ → ℝ}
   ring
 
 /-- The distributional Laplacian of the normalized potential of a finite measure is
-`2π` times that measure, as tested against compactly supported `C²` functions. -/
+$`2\pi` times that measure, as tested against compactly supported $`C^2` functions. -/
 theorem integral_laplacian_mul_normalizedLogarithmicPotential (μ : Measure ℂ)
     [IsFiniteMeasure μ] {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) :
     ∫ z, Δ f z * μ.normalizedLogarithmicPotential z = (2 * Real.pi) * ∫ z, f z ∂μ := by
@@ -574,7 +577,7 @@ theorem integral_laplacian_mul_normalizedLogarithmicPotential (μ : Measure ℂ)
       exact integral_laplacian_mul_normalizedLogKernel hf hc w
 
 /-- The distributional Laplacian of the logarithmic potential of a finite measure with
-finite logarithmic moment is `2π` times that measure. -/
+finite logarithmic moment is $`2\pi` times that measure. -/
 theorem integral_laplacian_mul_logarithmicPotential (μ : Measure ℂ) [IsFiniteMeasure μ]
     (hμ : Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) μ)
     {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) :

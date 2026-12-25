@@ -10,31 +10,34 @@ public import Mathlib.MeasureTheory.Measure.Real
 public import TauCeti.MeasureTheory.Measure.Interval
 public import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Integral.Bochner.Cumulative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes measures, cumulative functions and measurable families
 
-A measure on the real line need not be finite to have a real-valued cumulative function:
-it suffices that every interval `(-∞, t]` has finite mass. This file bundles that cumulative
-function as a `StieltjesFunction` and proves that its Stieltjes measure is the original measure.
-In particular this applies to locally finite measures supported on the nonnegative half-line,
-without normalizing them to probability measures.
+A measure on the real line need not be finite to have a real-valued cumulative function: it suffices
+that every interval $`(-\infty, t]` has finite mass. This file bundles that cumulative function as a
+{name}`StieltjesFunction` and proves that its Stieltjes measure is the original measure. In
+particular this applies to locally finite measures supported on the nonnegative half-line, without
+normalizing them to probability measures.
 
 On the nonnegative half-line, the cumulative mass of a Stieltjes measure is the increment
 of its Stieltjes function from zero. For continuous Stieltjes functions, pathwise locally
 integrable functions have continuous accumulated integrals.
 
 Since the outer measure of a Stieltjes function is the largest outer measure with its interval
-values, an outer measure on `ℝ` bounded on every interval `Ioc a b` by a measure with finite left
-tails is bounded by it on every measurable set
-(`MeasureTheory.OuterMeasure.le_measure_of_Ioc_le`).
+values, an outer measure on $`\mathbb{R}` bounded on every interval $`(a, b]` by a measure with
+finite left tails is bounded by it on every measurable set
+({forward}`MeasureTheory.OuterMeasure.le_measure_of_Ioc_le`).
 
 For a family of Stieltjes functions, measurability of evaluations implies measurability of the
-associated measures, without normalization or a uniform bound on their masses. On a bounded
-interval only evaluations within that interval need be measurable; this is useful for random
-Stieltjes measures adapted to a filtration. These results extend the probability-CDF
-measurability criterion of Rémy Degenne in
-`Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes` by restricting to finite intervals.
+associated measures, without normalization or a uniform bound on their masses. On a bounded interval
+only evaluations within that interval need be measurable; this is useful for random Stieltjes
+measures adapted to a filtration. These results extend the probability-CDF measurability criterion
+of Rémy Degenne in {module -checked}`Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes`
+by restricting to finite intervals.
 -/
 
 public section
@@ -90,10 +93,10 @@ end MeasureTheory.Measure
 
 namespace MeasureTheory.OuterMeasure
 
-/-- An outer measure on `ℝ` that is bounded on every interval `Ioc a b` by a measure with finite
-left tails is bounded by it on every measurable set. The proof compares the outer measure with
-that of the cumulative Stieltjes function of the measure, which is the largest outer measure with
-these interval values. -/
+/-- An outer measure on $`\mathbb{R}` that is bounded on every interval $`(a, b]` by a measure with
+finite left tails is bounded by it on every measurable set. The proof compares the outer measure
+with that of the cumulative Stieltjes function of the measure, which is the largest outer measure
+with these interval values. -/
 theorem le_measure_of_Ioc_le (m : OuterMeasure ℝ) (ν : Measure ℝ)
     (hν : ∀ t, ν (Iic t) ≠ ∞) (h : ∀ a b, m (Ioc a b) ≤ ν (Ioc a b)) {s : Set ℝ}
     (hs : MeasurableSet s) : m s ≤ ν s := by
@@ -142,8 +145,8 @@ theorem nullSingletonClass_measure_of_continuous (f : StieltjesFunction R)
     f.nullSingletonClass_restrict_measure (s := univ) (fun _ _ ↦ hf.continuousAt)
 
 /-- Integration of a locally integrable Banach-valued function against a Stieltjes function
-continuous on `(a,∞)` has a continuous accumulated integral. Jumps at or before `a` are allowed;
-no bound on the total mass or integrability beyond each finite horizon is required. -/
+continuous on $`(a,\infty)` has a continuous accumulated integral. Jumps at or before {lean}`a` are
+allowed; no bound on the total mass or integrability beyond each finite horizon is required. -/
 theorem continuous_setIntegral_Ioc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : StieltjesFunction R) (a : R) (hf : ContinuousOn f (Ioi a)) {H : R → E}
     (hH : ∀ T, IntegrableOn H (Ioc a T) f.measure) :
@@ -156,8 +159,8 @@ theorem continuous_setIntegral_Ioc {E : Type*} [NormedAddCommGroup E] [NormedSpa
   simpa only [Measure.restrict_restrict_of_subset Ioc_subset_Ioi_self] using
     MeasureTheory.continuous_integral_Ioc hi
 
-/-- The Stieltjes measure restricted to `(a,b]` is a measurable family if evaluations inside
-`[a,b]` are measurable. No uniform bound on the random interval mass is required. -/
+/-- The Stieltjes measure restricted to $`(a,b]` is a measurable family if evaluations inside
+$`[a,b]` are measurable. No uniform bound on the random interval mass is required. -/
 theorem measurable_restrict_measure_Ioc {f : Ω → StieltjesFunction R} {a b : R}
     (hf : ∀ t ∈ Icc a b, Measurable fun ω ↦ f ω t) :
     Measurable fun ω ↦ (f ω).measure.restrict (Ioc a b) := by

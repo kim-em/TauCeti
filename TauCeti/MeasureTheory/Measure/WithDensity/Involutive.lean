@@ -8,18 +8,23 @@ module
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted measures along an involution
 
-Let an almost everywhere measurable involution `f` send a measure `lam` to `lam.withDensity j`,
-so that `j` is the Jacobian factor of `f` with respect to `lam`; such an `f` is
-quasi-measure-preserving for `lam`
-(`MeasureTheory.Measure.quasiMeasurePreserving_of_map_eq_withDensity`). Pushing
-`lam.withDensity φ` forward along `f` composes the density with `f` and multiplies it by `j`
-(`MeasureTheory.Measure.map_withDensity_of_involutive`). Applying `f` twice gives back `lam`, so
-for a σ-finite `lam` the Jacobian factors at `x` and `f x` multiply to one almost everywhere
-(`MeasureTheory.Measure.ae_mul_comp_eq_one_of_involutive`).
+Let an almost everywhere measurable involution $`f` send a measure $`\mathrm{lam}` to
+$`\mathrm{lam}.\operatorname{withDensity}(j)` ({name}`MeasureTheory.Measure.withDensity`), so
+that $`j` is the Jacobian factor of $`f` with respect to $`\mathrm{lam}`; such an $`f` is
+quasi-measure-preserving for $`\mathrm{lam}`
+({name}`MeasureTheory.Measure.quasiMeasurePreserving_of_map_eq_withDensity`). Pushing
+$`\mathrm{lam}.\operatorname{withDensity}(\varphi)` forward along $`f` composes the density with
+$`f` and multiplies it by $`j` ({forward}`MeasureTheory.Measure.map_withDensity_of_involutive`).
+Applying $`f` twice gives back $`\mathrm{lam}`, so for a σ-finite $`\mathrm{lam}` the Jacobian
+factors at $`x` and $`f(x)` multiply to one almost everywhere
+({forward}`MeasureTheory.Measure.ae_mul_comp_eq_one_of_involutive`).
 -/
 
 public section
@@ -30,8 +35,9 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α] {lam : Measure α} {f : α → α} {j : α → ℝ≥0∞}
 
-/-- Pushing a density forward along an involution `f` that maps `lam` to `lam.withDensity j`
-composes the density with `f` and multiplies it by the Jacobian factor `j`. -/
+/-- Pushing a density forward along an involution {lean}`f` that maps {lean}`lam` to
+{lean}`lam.withDensity j` composes the density with {lean}`f` and multiplies it by the Jacobian
+factor {lean}`j`. -/
 theorem map_withDensity_of_involutive (hf : AEMeasurable f lam) (hff : Function.Involutive f)
     (hj : AEMeasurable j lam) (hlam : lam.map f = lam.withDensity j) {φ : α → ℝ≥0∞}
     (hφ : AEMeasurable φ lam) :
@@ -44,9 +50,9 @@ theorem map_withDensity_of_involutive (hf : AEMeasurable f lam) (hff : Function.
         rw [map_withDensity_comp hf (hφf.mono_ac hqmp.absolutelyContinuous), hlam]
     _ = lam.withDensity fun x ↦ j x * φ (f x) := (withDensity_mul₀ hj hφf).symm
 
-/-- **The Jacobian factors of an involution multiply to one.** If an almost everywhere measurable
-involution `f` maps the σ-finite measure `lam` to `lam.withDensity j`, then `j x * j (f x) = 1` for
-`lam`-almost every `x`. -/
+/-- *The Jacobian factors of an involution multiply to one.* If an almost everywhere measurable
+involution {lean}`f` maps the σ-finite measure {lean}`lam` to {lean}`lam.withDensity j`, then
+$`j(x) \cdot j(f(x)) = 1` for {lean}`lam`-almost every $`x`. -/
 theorem ae_mul_comp_eq_one_of_involutive [SigmaFinite lam] (hf : AEMeasurable f lam)
     (hff : Function.Involutive f) (hj : AEMeasurable j lam)
     (hlam : lam.map f = lam.withDensity j) :

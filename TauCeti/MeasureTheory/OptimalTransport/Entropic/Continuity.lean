@@ -13,39 +13,46 @@ import TauCeti.MeasureTheory.OptimalTransport.Entropic.SchroedingerSystem
 import TauCeti.Topology.Instances.ENNReal
 import TauCeti.Topology.MetricSpace.Bounded
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential regularity and weak continuity of entropic optimal transport
 
-At positive temperature and for a bounded cost `c ≤ B`, the `c`-softmin operator
-`(S_ν ψ)(x) = -ε * log ∫ exp ((ψ(y) - c(x, y)) / ε) dν(y)` turns any bounded measurable dual
-maximiser `(φ₀, ψ₀)` into a normalised pair `(φ, ψ)` of Schrödinger potentials attaining
-`(entropicTransportCost c ε μ ν).toReal`, satisfying
-`∫ exp ((φ(x) + ψ(y) - c(x, y)) / ε) dμ(x) = 1` at every `y : Y`, bounded by `B` and `2 * B` with
-`φ(x) + ψ(y) ≤ 2 * B`, and inheriting every uniform coordinate oscillation bound of `(c ·).toReal`.
+At positive temperature and for a bounded cost $`c \le B`, the $`c`-softmin operator
+$`(S_\nu \psi)(x) = -\varepsilon \log \int \exp\left((\psi(y) - c(x, y)) / \varepsilon\right) \, d\nu(y)`
+turns any bounded measurable dual maximiser $`(\varphi_0, \psi_0)` into a normalised pair
+$`(\varphi, \psi)` of Schrödinger potentials attaining
+$`\operatorname{toReal}(\operatorname{entropicTransportCost}(c, \varepsilon, \mu, \nu))`, satisfying
+$`\int \exp\left((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon\right) \, d\mu(x) = 1` at every
+$`y : Y`, bounded by $`B` and $`2 \cdot B` with $`\varphi(x) + \psi(y) \le 2 \cdot B`, and
+inheriting every uniform coordinate oscillation bound of $`c` composed with {name}`ENNReal.toReal`.
 
-Evaluating weak duality for `(μ', ν')` at `(φ, ψ)` isolates the perturbation into marginal
-differences of potentials and Gibbs slices. On compact spaces with measurable opens on `X × Y` (and
-on `X` and `Y` for weak continuity), for a continuous finite cost, these families are uniformly
-bounded and equicontinuous; Ranga Rao's theorem
-(`MeasureTheory.ProbabilityMeasure.tendstoUniformly_integral_of_equicontinuous`) then gives joint
-weak continuity of `entropicTransportCost c ε` on `ProbabilityMeasure X × ProbabilityMeasure Y`.
+Evaluating weak duality for $`(\mu', \nu')` at $`(\varphi, \psi)` isolates the perturbation into
+marginal differences of potentials and Gibbs slices. On compact spaces with measurable opens on
+$`X \times Y` (and on $`X` and $`Y` for weak continuity), for a continuous finite cost, these
+families are uniformly bounded and equicontinuous; Ranga Rao's theorem
+({name}`MeasureTheory.ProbabilityMeasure.tendstoUniformly_integral_of_equicontinuous`) then gives
+joint weak continuity of $`\operatorname{entropicTransportCost}(c, \varepsilon)` on
+$`\operatorname{ProbabilityMeasure}(X) \times \operatorname{ProbabilityMeasure}(Y)`.
 
 ## Main statements
 
-* `TauCeti.exists_measurable_entropicDualValue_eq` and
-  `TauCeti.exists_continuous_entropicDualValue_eq`: dual attainment by normalised `c`-softmin
-  potentials bounded by `B` and `2 * B`, with `φ x + ψ y ≤ 2 * B`, coordinate oscillation
-  inheritance, and the pointwise marginal identity (measurable in general; continuous on compact
-  spaces with measurable opens on `X × Y`).
-* `TauCeti.continuous_toReal_entropicTransportCost` and
-  `TauCeti.continuous_entropicTransportCost`: joint weak continuity on compact spaces with
-  measurable opens on `X`, `Y`, and `X × Y`.
+* {forward}`TauCeti.exists_measurable_entropicDualValue_eq` and
+  {forward}`TauCeti.exists_continuous_entropicDualValue_eq`: dual attainment by normalised
+  $`c`-softmin potentials bounded by $`B` and $`2 \cdot B`, with
+  $`\varphi(x) + \psi(y) \le 2 \cdot B`, coordinate oscillation inheritance, and the pointwise
+  marginal identity (measurable in general; continuous on compact spaces with measurable opens on
+  $`X \times Y`).
+* {forward}`TauCeti.continuous_toReal_entropicTransportCost` and
+  {forward}`TauCeti.continuous_entropicTransportCost`: joint weak continuity on compact spaces with
+  measurable opens on $`X`, $`Y`, and $`X \times Y`.
 
 ## References
 
 * J. Feydy, T. Séjourné, F.-X. Vialard, S. Amari, A. Trouvé and G. Peyré,
-  *Interpolating between optimal transport and MMD using Sinkhorn divergences*, AISTATS 2019,
+  _Interpolating between optimal transport and MMD using Sinkhorn divergences_, AISTATS 2019,
   Proposition 2, for potential regularity and weak continuity of entropic transport.
 -/
 
@@ -58,15 +65,16 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-! ### Regularised Schrödinger potentials via the `c`-softmin operator -/
+/-! ### Regularised Schrödinger potentials via the $`c`-softmin operator -/
 
 section Softmin
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {c : X × Y → ℝ≥0∞} {ε B : ℝ≥0}
   {μ μ' : Measure X} {ν ν' : Measure Y}
 
-/-- The `c`-softmin transform `-ε * log ∫ exp (-(c (x, y)).toReal / ε + ψ y / ε) dν(y)` of a
-potential `ψ`, defined through the Sinkhorn half-step `TauCeti.logIntegralExp`. -/
+/-- The {lean}`c`-softmin transform
+$`-\varepsilon \log \int \exp\left(-\operatorname{toReal}(c(x, y)) / \varepsilon + \psi(y) / \varepsilon\right) \, d\nu(y)`
+of a potential {lean}`ψ`, defined through the Sinkhorn half-step {name}`TauCeti.logIntegralExp`. -/
 private def entropicSoftmin (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (ν : Measure Y) (ψ : Y → ℝ) (x : X) :
     ℝ :=
   -(ε : ℝ) * logIntegralExp (fun z ↦ -(c z).toReal / ε) ν (fun y ↦ ψ y / ε) x
@@ -104,8 +112,9 @@ private theorem abs_entropicSoftmin_le [IsProbabilityMeasure ν] (hc : Measurabl
   exact (mul_le_mul_of_nonneg_left hlog hεpos.le).trans_eq
     (by rw [← add_div, mul_div_cancel₀ _ hεpos.ne', add_comm])
 
-/-- The `c`-softmin inherits every uniform oscillation bound of `(c ·).toReal` in its first
-variable, independently of the measure `ν`, the temperature `ε`, and the potential `ψ`. -/
+/-- The {lean}`c`-softmin inherits every uniform oscillation bound of $`c` composed with
+{name}`ENNReal.toReal` in its first variable, independently of the measure {lean}`ν`, the
+temperature {lean}`ε`, and the potential {lean}`ψ`. -/
 private theorem abs_entropicSoftmin_sub_le [IsProbabilityMeasure ν] (hc : Measurable c)
     (hε : ε ≠ 0) {ψ : Y → ℝ} {C : ℝ} (hψ : Measurable ψ)
     (hψC : ∀ y, |ψ y| ≤ C) {x₁ x₂ : X} {δ : ℝ}
@@ -122,8 +131,8 @@ private theorem abs_entropicSoftmin_sub_le [IsProbabilityMeasure ν] (hc : Measu
   rw [← mul_sub, abs_mul, abs_neg, abs_of_pos hεpos]
   exact (mul_le_mul_of_nonneg_left hlog hεpos.le).trans_eq (mul_div_cancel₀ _ hεpos.ne')
 
-/-- When `c ≤ B` and `ψ` has oscillation at most `B`, the sum `entropicSoftmin c ε ν ψ x + ψ y` is
-at most `2 * B` at every `(x, y)`. -/
+/-- When $`c \le B` and {lean}`ψ` has oscillation at most {lean}`B`, the sum
+{lean}`entropicSoftmin c ε ν ψ x + ψ y` is at most $`2 \cdot B` at every $`(x, y)`. -/
 private theorem entropicSoftmin_add_le [IsProbabilityMeasure ν] (hc : Measurable c)
     (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0) {ψ : Y → ℝ} {C : ℝ} (hψ : Measurable ψ)
     (hψC : ∀ y, |ψ y| ≤ C) (hosc : ∀ y₁ y₂, |ψ y₁ - ψ y₂| ≤ B) (x : X) (y : Y) :
@@ -145,16 +154,17 @@ private theorem entropicSoftmin_add_le [IsProbabilityMeasure ν] (hc : Measurabl
   linarith
 
 omit [MeasurableSpace X] [MeasurableSpace Y] in
-/-- When `c (x, y) ≠ ∞`, the Gibbs factor splits into its `x`-potential factor and its tilted cost
-kernel. -/
+/-- When {lean}`c (x, y) ≠ ∞`, the Gibbs factor splits into its {lean}`x`-potential factor and its
+tilted cost kernel. -/
 private theorem entropicGibbsFactor_eq_exp_mul_exp {φ : X → ℝ} {ψ : Y → ℝ} {x : X} {y : Y}
     (hfin : c (x, y) ≠ ∞) :
     entropicGibbsFactor c ε φ ψ (x, y) =
       Real.exp (φ x / ε) * Real.exp (-(c (x, y)).toReal / ε + ψ y / ε) := by
   rw [entropicGibbsFactor_of_ne_top hfin, ← Real.exp_add]; congr 1; ring
 
-/-- Each `x`-slice of `entropicGibbsFactor c ε φ ψ` integrates against `ν` to
-`exp ((φ x - entropicSoftmin c ε ν ψ x) / ε)`. -/
+/-- Each {lean}`x`-slice of {lean}`entropicGibbsFactor c ε φ ψ` integrates against {lean}`ν` to
+$`\exp((\varphi(x) - \operatorname{entropicSoftmin}(c, \varepsilon, \nu, \psi, x)) / \varepsilon)`.
+-/
 private theorem integral_entropicGibbsFactor_eq_exp_sub_entropicSoftmin [IsProbabilityMeasure ν]
     (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0) {φ : X → ℝ} {ψ : Y → ℝ} {C : ℝ}
     (hψ : Measurable ψ) (hψC : ∀ y, |ψ y| ≤ C) (x : X) :
@@ -169,8 +179,8 @@ private theorem integral_entropicGibbsFactor_eq_exp_sub_entropicSoftmin [IsProba
   field_simp [NNReal.coe_ne_zero.2 hε]
   ring
 
-/-- At `φ = entropicSoftmin c ε ν ψ`, the Gibbs slice integrates to `1` against `ν` at *every*
-point `x : X`. -/
+/-- At $`\varphi = \operatorname{entropicSoftmin}(c, \varepsilon, \nu, \psi)`, the Gibbs slice
+integrates to $`1` against {lean}`ν` at _every_ point $`x : X`. -/
 private theorem integral_entropicGibbsFactor_entropicSoftmin [IsProbabilityMeasure ν]
     (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0) {ψ : Y → ℝ} {C : ℝ}
     (hψ : Measurable ψ) (hψC : ∀ y, |ψ y| ≤ C) (x : X) :
@@ -178,7 +188,8 @@ private theorem integral_entropicGibbsFactor_entropicSoftmin [IsProbabilityMeasu
   rw [integral_entropicGibbsFactor_eq_exp_sub_entropicSoftmin hc hcB hε hψ hψC, sub_self,
     zero_div, Real.exp_zero]
 
-/-- Replacing `φ` by `entropicSoftmin c ε ν ψ` does not decrease `entropicDualValue`. -/
+/-- Replacing {lean}`φ` by {lean}`entropicSoftmin c ε ν ψ` does not decrease
+{name}`entropicDualValue`. -/
 private theorem entropicDualValue_le_entropicSoftmin_left [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0)
     {φ : X → ℝ} {ψ : Y → ℝ} {Cφ Cψ : ℝ} (hφ : Measurable φ) (hψ : Measurable ψ)
@@ -222,7 +233,7 @@ private theorem entropicDualValue_le_entropicSoftmin_left [IsProbabilityMeasure 
     kantorovichDualValue_def, hint₁, hpen]
   linarith
 
-/-- Replacing `φ` by `entropicSoftmin c ε ν ψ` preserves dual optimality. -/
+/-- Replacing {lean}`φ` by {lean}`entropicSoftmin c ε ν ψ` preserves dual optimality. -/
 private theorem entropicDualValue_entropicSoftmin_left_eq [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0)
     {φ : X → ℝ} {ψ : Y → ℝ} {Cφ Cψ : ℝ} (hφ : Measurable φ) (hψ : Measurable ψ)
@@ -241,8 +252,8 @@ private theorem entropicDualValue_entropicSoftmin_left_eq [IsProbabilityMeasure 
     (integrable_entropicGibbsFactor_of_le hc hφ₁m hψ
       (fun x ↦ le_of_abs_le (hφ₁C x)) (fun y ↦ le_of_abs_le (hψC y)))
 
-/-- Bundled regularity, normalisation, and optimality properties of a `c`-softmin Schrödinger
-potential pair `(φ, ψ)` for a cost bounded by `B`. -/
+/-- Bundled regularity, normalisation, and optimality properties of a {lean}`c`-softmin Schrödinger
+potential pair $`(\varphi, \psi)` for a cost bounded by {lean}`B`. -/
 private structure IsRegularizedPotentialPair (c : X × Y → ℝ≥0∞) (ε B : ℝ≥0)
     (μ : Measure X) (ν : Measure Y) (φ : X → ℝ) (ψ : Y → ℝ) : Prop where
   measurable_left : Measurable φ
@@ -311,11 +322,12 @@ private theorem exists_isRegularizedPotentialPair [IsProbabilityMeasure μ]
       simpa only [entropicGibbsFactor_comp_swap, Function.comp_apply, Prod.swap_prod_mk] using
         integral_entropicGibbsFactor_entropicSoftmin (ν := μ) hcs hcsB hε hφm hφB y, hval⟩⟩
 
-/-- **Existence of normalised `c`-softmin optimal potentials.** For probability measures, a bounded
-measurable cost `c ≤ B` and a positive temperature `ε`, there exist measurable potentials `(φ, ψ)`
-bounded by `B` and `2 * B` that attain `(entropicTransportCost c ε μ ν).toReal`, satisfy
-`φ(x) + ψ(y) ≤ 2 * B` and `∫ x, entropicGibbsFactor c ε φ ψ (x, y) ∂μ = 1` at *every* `y : Y`, and
-inherit every uniform coordinate oscillation bound of `(c ·).toReal`. -/
+/-- *Existence of normalised {lean}`c`-softmin optimal potentials.* For probability measures, a
+bounded measurable cost $`c \le B` and a positive temperature {lean}`ε`, there exist measurable
+potentials $`(\varphi, \psi)` bounded by {lean}`B` and $`2 \cdot B` that attain
+{lean}`(entropicTransportCost c ε μ ν).toReal`, satisfy $`\varphi(x) + \psi(y) \le 2 \cdot B` and
+{forward_lean}`∫ x, entropicGibbsFactor c ε φ ψ (x, y) ∂μ = 1` at _every_ $`y : Y`, and inherit
+every uniform coordinate oscillation bound of $`c` composed with {name}`ENNReal.toReal`. -/
 theorem exists_measurable_entropicDualValue_eq [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0) :
     ∃ (φ : X → ℝ) (ψ : Y → ℝ), Measurable φ ∧ Measurable ψ ∧
@@ -330,10 +342,10 @@ theorem exists_measurable_entropicDualValue_eq [IsProbabilityMeasure μ]
   exact ⟨φ, ψ, h.measurable_left, h.measurable_right, h.abs_left_le, h.abs_right_le, h.add_le,
     h.abs_sub_left_le, h.abs_sub_right_le, h.integral_gibbs_eq_one, h.dualValue_eq⟩
 
-/-- **One-sided dual perturbation bound.** When `(φ, ψ)` attains
-`(entropicTransportCost c ε μ ν).toReal` and satisfies `∫ x, G(x, y) ∂μ = 1` for every `y`,
-subtracting weak duality at `(μ', ν')` bounds the drop in optimal value through marginal
-differences of `φ`, `ψ`, and the `x`-slices of `G`. -/
+/-- *One-sided dual perturbation bound.* When $`(\varphi, \psi)` attains
+{lean}`(entropicTransportCost c ε μ ν).toReal` and satisfies $`\int G(x, y) \, d\mu(x) = 1` for
+every $`y`, subtracting weak duality at $`(\mu', \nu')` bounds the drop in optimal value through
+marginal differences of {lean}`φ`, {lean}`ψ`, and the $`x`-slices of $`G`. -/
 private theorem IsRegularizedPotentialPair.toReal_entropicTransportCost_sub_le
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [IsProbabilityMeasure μ']
     [IsProbabilityMeasure ν'] {φ : X → ℝ} {ψ : Y → ℝ}
@@ -363,8 +375,9 @@ private theorem IsRegularizedPotentialPair.toReal_entropicTransportCost_sub_le
     rw [integral_sub hexp'.integral_prod_right (integrable_const _)]; simp
   rw [hval_eq, ← hpen]; linarith
 
-/-- Quantitative form of `toReal_entropicTransportCost_sub_le` when each of the three marginal
-differences is within `η / 3`. -/
+/-- Quantitative form of
+{name (full := TauCeti.IsRegularizedPotentialPair.toReal_entropicTransportCost_sub_le)}`toReal_entropicTransportCost_sub_le`
+when each of the three marginal differences is within $`\eta / 3`. -/
 private theorem IsRegularizedPotentialPair.toReal_entropicTransportCost_sub_lt
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [IsProbabilityMeasure μ']
     [IsProbabilityMeasure ν'] {φ : X → ℝ} {ψ : Y → ℝ}
@@ -397,8 +410,8 @@ variable {X Y : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
 
 omit [CompactSpace X] [OpensMeasurableSpace X] [OpensMeasurableSpace Y]
   [OpensMeasurableSpace (X × Y)] in
-/-- Equicontinuity of the left potentials `q ↦ φ q` for any family of regularised potential
-pairs. -/
+/-- Equicontinuity of the left potentials $`q \mapsto \varphi q` for any family of regularised
+potential pairs. -/
 private theorem equicontinuous_left_of_isRegularizedPotentialPair {ι : Type*}
     {μ : ι → Measure X} {ν : ι → Measure Y} {φ : ι → X → ℝ} {ψ : ι → Y → ℝ}
     (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞)
@@ -411,8 +424,8 @@ private theorem equicontinuous_left_of_isRegularizedPotentialPair {ι : Type*}
 
 omit [CompactSpace Y] [OpensMeasurableSpace X] [OpensMeasurableSpace Y]
   [OpensMeasurableSpace (X × Y)] in
-/-- Equicontinuity of the right potentials `q ↦ ψ q` for any family of regularised potential
-pairs. -/
+/-- Equicontinuity of the right potentials $`q \mapsto \psi q` for any family of regularised
+potential pairs. -/
 private theorem equicontinuous_right_of_isRegularizedPotentialPair {ι : Type*}
     {μ : ι → Measure X} {ν : ι → Measure Y} {φ : ι → X → ℝ} {ψ : ι → Y → ℝ}
     (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞)
@@ -425,8 +438,9 @@ private theorem equicontinuous_right_of_isRegularizedPotentialPair {ι : Type*}
 
 omit [CompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [MeasurableSpace Y]
   [OpensMeasurableSpace Y] [OpensMeasurableSpace (X × Y)] in
-/-- Equicontinuity in `x` of the Gibbs slices `(q, y) ↦ entropicGibbsFactor c ε (φ q) (ψ q) (·, y)`
-for any family of regularised potential pairs. -/
+/-- Equicontinuity in $`x` of the Gibbs slices
+{lean}`fun ((q, y) : ι × Y) ↦ fun x ↦ entropicGibbsFactor c ε (φ q) (ψ q) (x, y)` for any family of
+regularised potential pairs. -/
 private theorem equicontinuous_entropicGibbsFactor {ι : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] {μ : ι → Measure X} {ν : ι → Measure Y} {φ : ι → X → ℝ} {ψ : ι → Y → ℝ}
     (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
@@ -469,12 +483,13 @@ private theorem totallyBounded_range_entropicGibbsFactor (hfin : ∀ z, c z ≠ 
       (by linarith [(hpair qy.1).add_le x qy.2, (c (x, qy.2)).toReal_nonneg]) hεpos.le
 
 omit [OpensMeasurableSpace X] [OpensMeasurableSpace Y] in
-/-- **Existence of continuous optimal Schrödinger potentials on compact spaces.** For probability
-measures on compact spaces with measurable opens on `X × Y`, a continuous cost bounded by `B` and a
-positive temperature `ε`, the entropic dual problem is attained by continuous `c`-softmin
-potentials `(φ, ψ)` bounded by `B` and `2 * B`, with `φ x + ψ y ≤ 2 * B`, inheriting every uniform
-coordinate oscillation bound of `(c ·).toReal`, and satisfying
-`∫ x, entropicGibbsFactor c ε φ ψ (x, y) ∂μ = 1` for every `y : Y`. -/
+/-- *Existence of continuous optimal Schrödinger potentials on compact spaces.* For probability
+measures on compact spaces with measurable opens on $`X \times Y`, a continuous cost bounded by
+{lean}`B` and a positive temperature {lean}`ε`, the entropic dual problem is attained by continuous
+{lean}`c`-softmin potentials $`(\varphi, \psi)` bounded by {lean}`B` and $`2 \cdot B`, with
+$`\varphi(x) + \psi(y) \le 2 \cdot B`, inheriting every uniform coordinate oscillation bound of $`c`
+composed with {name}`ENNReal.toReal`, and satisfying
+{forward_lean}`∫ x, entropicGibbsFactor c ε φ ψ (x, y) ∂μ = 1` for every $`y : Y`. -/
 theorem exists_continuous_entropicDualValue_eq {μ : Measure X} {ν : Measure Y}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hc : Continuous c) (hcB : ∀ z, c z ≤ B)
     (hε : ε ≠ 0) :
@@ -494,10 +509,11 @@ theorem exists_continuous_entropicDualValue_eq {μ : Measure X} {ν : Measure Y}
     hp.abs_left_le, hp.abs_right_le, hp.add_le, hp.abs_sub_left_le, hp.abs_sub_right_le,
     hp.integral_gibbs_eq_one, hp.dualValue_eq⟩
 
-/-- **Joint weak continuity of real-valued entropic optimal transport on compact spaces.** For a
-continuous finite-valued cost on compact spaces with measurable opens on `X`, `Y`, and `X × Y`, and
-a positive temperature `ε`, `(μ, ν) ↦ (entropicTransportCost c ε μ ν).toReal` is jointly continuous
-on `ProbabilityMeasure X × ProbabilityMeasure Y`. -/
+/-- *Joint weak continuity of real-valued entropic optimal transport on compact spaces.* For a
+continuous finite-valued cost on compact spaces with measurable opens on {lean}`X`, {lean}`Y`, and
+$`X \times Y`, and a positive temperature {lean}`ε`,
+{lean}`fun ((μ, ν) : ProbabilityMeasure X × ProbabilityMeasure Y) ↦ (entropicTransportCost c ε (μ : Measure X) (ν : Measure Y)).toReal`
+is jointly continuous on {lean}`ProbabilityMeasure X × ProbabilityMeasure Y`. -/
 theorem continuous_toReal_entropicTransportCost (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞)
     (hε : ε ≠ 0) :
     Continuous fun p : ProbabilityMeasure X × ProbabilityMeasure Y ↦
@@ -539,8 +555,8 @@ theorem continuous_toReal_entropicTransportCost (hc : Continuous c) (hfin : ∀ 
       (by linarith [(abs_lt.1 (Real.dist_eq _ _ ▸ hpψ p₀)).2])
       fun y ↦ by linarith [(abs_le.1 (Real.dist_eq _ _ ▸ (hpG (p₀, y)).le)).1]⟩
 
-/-- **Joint weak continuity of `ℝ≥0∞`-valued entropic optimal transport on compact spaces** with
-measurable opens on `X`, `Y`, and `X × Y`. -/
+/-- *Joint weak continuity of $`\mathbb{R}\ge0\infty`-valued entropic optimal transport on compact
+spaces* with measurable opens on {lean}`X`, {lean}`Y`, and $`X \times Y`. -/
 theorem continuous_entropicTransportCost (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞)
     (hε : ε ≠ 0) :
     Continuous fun p : ProbabilityMeasure X × ProbabilityMeasure Y ↦

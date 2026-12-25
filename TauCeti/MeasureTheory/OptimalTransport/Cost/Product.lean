@@ -6,41 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport costs of a product problem
 
-Two transport problems, one from `μ₁` to `ν₁` with cost `c₁` and one from `μ₂` to `ν₂` with cost
-`c₂`, assemble into a single problem from `μ₁ ⊗ μ₂` to `ν₁ ⊗ ν₂` whose cost is the *additively
-separable* function
+Two transport problems, one from $`\mu_1` to $`\nu_1` with cost $`c_1` and one from $`\mu_2` to
+$`\nu_2` with cost $`c_2`, assemble into a single problem from $`\mu_1 \otimes \mu_2` to
+$`\nu_1 \otimes \nu_2` whose cost is the *additively separable* function
 
-`c ((x₁, x₂), (y₁, y₂)) = c₁ (x₁, y₁) + c₂ (x₂, y₂)`.
+$`c ((x_1, x_2), (y_1, y_2)) = c_1 (x_1, y_1) + c_2 (x_2, y_2)`.
 
 This file proves that the assembled problem decouples exactly: its value is the sum of the two
 values, and rearranging a pair of optimal plans produces an optimal plan of the product problem.
 
-The decoupling is an identity in `ℝ≥0∞`: no value is assumed finite, and both sides are `∞` as
-soon as one of the two coordinate values is.
+The decoupling is an identity in $`\mathbb{R}\ge0\infty`: no value is assumed finite, and both sides
+are $`\infty` as soon as one of the two coordinate values is.
 
 The four marginals are probability measures. That normalisation is what makes the coordinate
-pushforwards of a plan of `μ₁ ⊗ μ₂` and `ν₁ ⊗ ν₂` land on `μᵢ` and `νᵢ` rather than on a rescaling
-of them. By contrast, `TauCeti.IsCoupling.prodProdProdComm` — rearranging the product of a
-coupling of `μ₁` and `ν₁` with a coupling of `μ₂` and `ν₂` gives a coupling of `μ₁ ⊗ μ₂` and
-`ν₁ ⊗ ν₂` — holds for arbitrary marginals.
+pushforwards of a plan of $`\mu_1 \otimes \mu_2` and $`\nu_1 \otimes \nu_2` land on $`\mu_i` and
+$`\nu_i` rather than on a rescaling of them. By contrast,
+{name}`TauCeti.IsCoupling.prodProdProdComm` — rearranging the product of a coupling of $`\mu_1` and
+$`\nu_1` with a coupling of $`\mu_2` and $`\nu_2` gives a coupling of $`\mu_1 \otimes \mu_2` and
+$`\nu_1 \otimes \nu_2` — holds for arbitrary marginals.
 
 ## Main statements
 
-* `TauCeti.lintegral_map_prodProdProdComm` — the separable cost of the rearranged product of two
-  plans, `TauCeti.IsCoupling.prodProdProdComm`, is the sum of the two coordinate costs;
-* `TauCeti.transportCost_prod_add` — the value of an additively separable cost on a product of two
-  transport problems is the sum of the two values;
-* `TauCeti.IsOptimalCoupling.prod` — rearranging the product of two optimal plans gives an optimal
-  plan for the separable cost.
+* {forward}`TauCeti.lintegral_map_prodProdProdComm` — the separable cost of the rearranged product
+  of two plans, {name}`TauCeti.IsCoupling.prodProdProdComm`, is the sum of the two coordinate costs;
+* {forward}`TauCeti.transportCost_prod_add` — the value of an additively separable cost on a product
+  of two transport problems is the sum of the two values;
+* {forward}`TauCeti.IsOptimalCoupling.prod` — rearranging the product of two optimal plans gives an
+  optimal plan for the separable cost.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Chapter 6, where
-  the tensorization of the Wasserstein distance is the special case `cᵢ = dᵢ ^ p` of the identity
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Chapter 6, where
+  the tensorization of the Wasserstein distance is the special case $`c_i = d_i^p` of the identity
   proved here.
 -/
 
@@ -85,11 +89,11 @@ section Separable
 variable [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂]
   [IsProbabilityMeasure ν₁] [IsProbabilityMeasure ν₂]
 
-/-- **The transport cost of a product problem splits.** For an additively separable cost on a
+/-- *The transport cost of a product problem splits.* For an additively separable cost on a
 product of two transport problems between probability measures, the value of the assembled problem
 is the sum of the two coordinate values.
 
-No coordinate value is assumed finite: both sides are `∞` as soon as one of them is. -/
+No coordinate value is assumed finite: both sides are $`\infty` as soon as one of them is. -/
 theorem transportCost_prod_add (hc₁ : Measurable c₁) (hc₂ : Measurable c₂) :
     transportCost (fun z : (X₁ × X₂) × Y₁ × Y₂ ↦ c₁ (z.1.1, z.2.1) + c₂ (z.1.2, z.2.2))
         (μ₁.prod μ₂) (ν₁.prod ν₂)

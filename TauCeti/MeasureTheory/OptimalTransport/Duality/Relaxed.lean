@@ -14,54 +14,64 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.MeasureTheory.OptimalTransport.Cost.Partial.Truncation
 import TauCeti.MeasureTheory.OptimalTransport.Duality.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kantorovich duality for the relaxed transport value
 
-The relaxed transport value `TauCeti.relaxedTransportCost c μ ν` minimizes the cost over partial
-plans whose discarded mass is at most an arbitrarily small positive bound. It never exceeds the
-ordinary value `TauCeti.transportCost c μ ν`, and for extended-valued Borel costs it can be
-strictly smaller.
+The relaxed transport value {name}`TauCeti.relaxedTransportCost` c μ ν minimizes the cost over
+partial plans whose discarded mass is at most an arbitrarily small positive bound. It never exceeds
+the ordinary value {name}`TauCeti.transportCost` c μ ν, and for extended-valued Borel costs it can
+be strictly smaller.
 
 This file establishes both halves of the Beiglböck--Léonard--Schachermayer duality theorem for the
-relaxed value, together with conditions under which relaxation is exact and an explicit `{0, 1, ∞}`
-Borel counterexample where unrelaxed duality fails:
+relaxed value, together with conditions under which relaxation is exact and an explicit
+$`\{0, 1, \infty\}` Borel counterexample where unrelaxed duality fails:
 
-1. **Weak duality without regularity.** For finite measures of equal mass and integrable potentials
-   `φ`, `ψ` with `φ x + ψ y ≤ c (x, y)`, the positive part of `∫ φ dμ + ∫ ψ dν` is at most the
-   relaxed value. Every partial plan couples its own marginals, and uniform integrability of `|φ|`
-   and `|ψ|` controls the dual value on the residual marginals `μ - π.fst` and `ν - π.snd`.
-2. **Strong relaxed duality for arbitrary Borel costs on Polish spaces.** Truncating a Borel cost
-   `c : X × Y → ℝ≥0∞` to `min c n` reduces `relaxedTransportCost c μ ν` to the supremum of bounded
-   Borel transport costs (`TauCeti.relaxedTransportCost_eq_iSup_transportCost_min`), where strong
-   bounded Borel duality (`TauCeti.isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le`)
-   applies at each finite level and feasible potentials lift immediately to `c`.
-3. **Exactness under lower semicontinuity or an integrable split upper envelope.** Lower
+1. *Weak duality without regularity.* For finite measures of equal mass and integrable potentials
+   $`\varphi`, $`\psi` with $`\varphi x + \psi y \le c (x, y)`, the positive part of
+   $`\int \varphi \, d\mu + \int \psi \, d\nu` is at most the relaxed value. Every partial plan
+   couples its own marginals, and uniform integrability of $`|\varphi|` and $`|\psi|` controls the
+   dual value on the residual marginals $`\mu` minus the first marginal of $`\pi` and $`\nu` minus
+   the second marginal of $`\pi`.
+2. *Strong relaxed duality for arbitrary Borel costs on Polish spaces.* Truncating a Borel cost
+   $`c : X \times Y \to \mathbb{R}\ge0\infty` to $`\min(c, n)` reduces
+   $`\operatorname{relaxedTransportCost}(c, \mu, \nu)` to the supremum of bounded Borel transport
+   costs ({name}`TauCeti.relaxedTransportCost_eq_iSup_transportCost_min`), where strong bounded
+   Borel duality ({name}`TauCeti.isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le`)
+   applies at each finite level and feasible potentials lift immediately to $`c`.
+3. *Exactness under lower semicontinuity or an integrable split upper envelope.* Lower
    semicontinuous costs satisfy unrelaxed strong duality directly, while Borel costs dominated by
-   `a x + b y` with `∫⁻ a dμ ≠ ∞` and `∫⁻ b dν ≠ ∞` have zero relaxation gap
-   (`TauCeti.relaxedTransportCost_eq_transportCost_of_le_split`) and therefore satisfy unrelaxed
-   strong Kantorovich duality.
-4. **Duality gap for `{0, 1, ∞}`-valued Borel costs.** On the unit interval `I = [0, 1]` with
-   Lebesgue measure, `TauCeti.borelGapCost` (`0` for `x < y`, `1` on the diagonal, `∞` for `x > y`)
-   has relaxed value and dual supremum `0` via small upward shifts on `[0, 1 - δ]`, whereas every
-   full coupling of finite cost concentrates on the diagonal and pays cost `1` (any other full
-   coupling puts positive mass below the diagonal and has cost `∞`).
+   $`a(x) + b(y)` with $`\int^{-} a \, d\mu \neq \infty` and $`\int^{-} b \, d\nu \neq \infty` have
+   zero relaxation gap ({name}`TauCeti.relaxedTransportCost_eq_transportCost_of_le_split`) and
+   therefore satisfy unrelaxed strong Kantorovich duality.
+4. *Duality gap for $`\{0, 1, \infty\}`-valued Borel costs.* On the unit interval $`I = [0, 1]` with
+   Lebesgue measure, {forward}`TauCeti.borelGapCost` ($`0` for $`x < y`, $`1` on the diagonal,
+   $`\infty` for $`x > y`) has relaxed value and dual supremum $`0` via small upward shifts on
+   $`[0, 1 - \delta]`, whereas every full coupling of finite cost concentrates on the diagonal and
+   pays cost $`1` (any other full coupling puts positive mass below the diagonal and has cost
+   $`\infty`).
 
 ## Main statements
 
-* `TauCeti.DualFeasible.ofReal_kantorovichDualValue_le_relaxedTransportCost` — **weak duality for
-  the relaxed value**, with finite real and `EReal` forms;
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_bounded_measurable_relaxedTransportCost` and
-  `TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_relaxedTransportCost` — **Beiglböck--
-  Léonard--Schachermayer strong relaxed Kantorovich duality** for arbitrary Borel costs on Polish
-  spaces over bounded Borel measurable or integrable potentials;
-* `TauCeti.relaxedTransportCost_eq_transportCost_of_lowerSemicontinuous` — **relaxation is exact
-  for lower semicontinuous costs** on Polish spaces;
-* `TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_measurable_of_le_split` — **unrelaxed
-  Borel strong Kantorovich duality** under an integrable split upper envelope `c z ≤ a z.1 + b z.2`;
-* `TauCeti.relaxedTransportCost_borelGapCost`, `TauCeti.transportCost_borelGapCost_self`, and
-  `TauCeti.sSup_ofReal_kantorovichDualValue_integrable_lt_transportCost_borelGapCost` — explicit
-  `{0, 1, ∞}` Borel cost on `[0, 1]` with relaxed/dual value `0` and unrelaxed transport cost `1`.
+* {forward}`TauCeti.DualFeasible.ofReal_kantorovichDualValue_le_relaxedTransportCost` — *weak
+  duality for the relaxed value*, with finite real and {name}`EReal` forms;
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_bounded_measurable_relaxedTransportCost` and
+  {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_relaxedTransportCost` —
+  *Beiglböck-- Léonard--Schachermayer strong relaxed Kantorovich duality* for arbitrary Borel costs
+  on Polish spaces over bounded Borel measurable or integrable potentials;
+* {forward}`TauCeti.relaxedTransportCost_eq_transportCost_of_lowerSemicontinuous` — *relaxation is
+  exact for lower semicontinuous costs* on Polish spaces;
+* {forward}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_measurable_of_le_split` —
+  *unrelaxed Borel strong Kantorovich duality* under an integrable split upper envelope
+  $`c(z) \le a(z_1) + b(z_2)`;
+* {forward}`TauCeti.relaxedTransportCost_borelGapCost`,
+  {forward}`TauCeti.transportCost_borelGapCost_self`, and
+  {forward}`TauCeti.sSup_ofReal_kantorovichDualValue_integrable_lt_transportCost_borelGapCost` —
+  explicit $`\{0, 1, \infty\}` Borel cost on $`[0, 1]` with relaxed/dual value $`0` and unrelaxed
+  transport cost $`1`.
 
 ## References
 
@@ -84,11 +94,12 @@ section
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {c : X × Y → ℝ≥0∞} {φ : X → ℝ} {ψ : Y → ℝ}
 
-/-- **Weak duality against partial plans.** Let `μ` and `ν` be finite measures of equal mass and
-`(φ, ψ)` an integrable pair satisfying `φ x + ψ y ≤ c (x, y)`. For every `η > 0` there is a
-constant `C` such that, for every permitted deficit `ε`, the positive part of the dual value of
-`(φ, ψ)` is at most the partial transport value with deficit `ε` plus `C * ε + η`. The constant
-depends only on the potentials, the marginals, and `η`. -/
+/-- *Weak duality against partial plans.* Let {lean}`μ` and {lean}`ν` be finite measures of equal
+mass and $`(\varphi, \psi)` an integrable pair satisfying $`\varphi x + \psi y \le c (x, y)`. For
+every $`\eta > 0` there is a constant $`C` such that, for every permitted deficit $`\varepsilon`,
+the positive part of the dual value of $`(\varphi, \psi)` is at most the partial transport value
+with deficit $`\varepsilon` plus $`C \cdot \varepsilon + \eta`. The constant depends only on the
+potentials, the marginals, and {lean}`η`. -/
 theorem DualFeasible.exists_ofReal_kantorovichDualValue_le_partialTransportCost_add
     [IsFiniteMeasure μ] (hfeas : DualFeasible (fun z ↦ (c z : EReal)) φ ψ) (hmass : μ univ = ν univ)
     (hφ : Integrable φ μ) (hψ : Integrable ψ ν) {η : ℝ≥0∞} (hη : 0 < η) :
@@ -146,9 +157,10 @@ theorem DualFeasible.exists_ofReal_kantorovichDualValue_le_partialTransportCost_
         ring
     _ = ∫⁻ z, c z ∂π + (A + B : NNReal) * ε + η := by rw [ENNReal.add_halves]
 
-/-- **Weak duality for the relaxed transport value.** For finite measures of equal mass and an
-integrable pair `(φ, ψ)` satisfying `φ x + ψ y ≤ c (x, y)`, the positive part of the dual value
-is at most the relaxed transport value. No measurability or topology is assumed on the cost. -/
+/-- *Weak duality for the relaxed transport value.* For finite measures of equal mass and an
+integrable pair $`(\varphi, \psi)` satisfying $`\varphi x + \psi y \le c (x, y)`, the positive part
+of the dual value is at most the relaxed transport value. No measurability or topology is assumed on
+the cost. -/
 theorem DualFeasible.ofReal_kantorovichDualValue_le_relaxedTransportCost [IsFiniteMeasure μ]
     (hfeas : DualFeasible (fun z ↦ (c z : EReal)) φ ψ) (hmass : μ univ = ν univ)
     (hφ : Integrable φ μ) (hψ : Integrable ψ ν) :
@@ -156,7 +168,7 @@ theorem DualFeasible.ofReal_kantorovichDualValue_le_relaxedTransportCost [IsFini
   le_relaxedTransportCost_of_forall_exists_le_add fun _ hη ↦
     hfeas.exists_ofReal_kantorovichDualValue_le_partialTransportCost_add hmass hφ hψ hη
 
-/-- **Weak duality for the relaxed transport value in finite real form.** If the relaxed value is
+/-- *Weak duality for the relaxed transport value in finite real form.* If the relaxed value is
 finite, every integrable feasible dual value is at most its real representative. -/
 theorem DualFeasible.kantorovichDualValue_le_toReal_relaxedTransportCost [IsFiniteMeasure μ]
     (hfeas : DualFeasible (fun z ↦ (c z : EReal)) φ ψ) (hmass : μ univ = ν univ)
@@ -165,9 +177,9 @@ theorem DualFeasible.kantorovichDualValue_le_toReal_relaxedTransportCost [IsFini
   (ENNReal.ofReal_le_iff_le_toReal hne).1
     (hfeas.ofReal_kantorovichDualValue_le_relaxedTransportCost hmass hφ hψ)
 
-/-- **Weak duality for the relaxed transport value.** Every integrable feasible dual value is at
-most the relaxed transport value. The comparison in `EReal` remains meaningful when the relaxed
-value is `∞`. -/
+/-- *Weak duality for the relaxed transport value.* Every integrable feasible dual value is at most
+the relaxed transport value. The comparison in {name}`EReal` remains meaningful when the relaxed
+value is $`\infty`. -/
 theorem DualFeasible.kantorovichDualValue_le_relaxedTransportCost [IsFiniteMeasure μ]
     (hfeas : DualFeasible (fun z ↦ (c z : EReal)) φ ψ) (hmass : μ univ = ν univ)
     (hφ : Integrable φ μ) (hψ : Integrable ψ ν) :
@@ -181,7 +193,7 @@ section Polish
 variable [TopologicalSpace X] [PolishSpace X] [BorelSpace X] [TopologicalSpace Y] [PolishSpace Y]
   [BorelSpace Y] [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **Relaxation is exact for lower semicontinuous costs.** For a nonnegative lower
+/-- *Relaxation is exact for lower semicontinuous costs.* For a nonnegative lower
 semicontinuous cost on a product of Polish spaces and two probability measures, the relaxed and
 ordinary transport values coincide, whether finite or infinite. -/
 theorem relaxedTransportCost_eq_transportCost_of_lowerSemicontinuous
@@ -191,10 +203,11 @@ theorem relaxedTransportCost_eq_transportCost_of_lowerSemicontinuous
       fun _ ⟨_, _, hφ, hψ, hfeas, hr⟩ ↦ hr ▸
         hfeas.ofReal_kantorovichDualValue_le_relaxedTransportCost (by simp) hφ hψ
 
-/-- **Beiglböck--Léonard--Schachermayer relaxed Kantorovich duality over bounded measurable
-potentials.** For any Borel measurable cost `c : X × Y → ℝ≥0∞` on a product of Polish spaces and
-any two probability measures, `relaxedTransportCost c μ ν` is the least upper bound of the positive
-parts of the dual values of feasible bounded Borel potential pairs `(φ, ψ)`. -/
+/-- *Beiglböck--Léonard--Schachermayer relaxed Kantorovich duality over bounded measurable
+potentials.* For any Borel measurable cost $`c : X \times Y \to \mathbb{R}\ge0\infty` on a product
+of Polish spaces and any two probability measures, {lean}`relaxedTransportCost c μ ν` is the least
+upper bound of the positive parts of the dual values of feasible bounded Borel potential pairs
+$`(\varphi, \psi)`. -/
 theorem isLUB_ofReal_kantorovichDualValue_bounded_measurable_relaxedTransportCost
     (hc : Measurable c) :
     IsLUB {r : ℝ≥0∞ | ∃ φ ψ, Measurable φ ∧ Measurable ψ ∧
@@ -224,10 +237,10 @@ theorem relaxedTransportCost_eq_sSup_ofReal_kantorovichDualValue_bounded_measura
       ENNReal.ofReal (kantorovichDualValue μ ν φ ψ) = r} :=
   (isLUB_ofReal_kantorovichDualValue_bounded_measurable_relaxedTransportCost hc).sSup_eq.symm
 
-/-- **Beiglböck--Léonard--Schachermayer relaxed Kantorovich duality over integrable potentials.**
-For any Borel measurable cost `c : X × Y → ℝ≥0∞` on a product of Polish spaces and any two
-probability measures, `relaxedTransportCost c μ ν` is the least upper bound of the positive parts
-of the dual values of feasible integrable potential pairs `(φ, ψ)`. -/
+/-- *Beiglböck--Léonard--Schachermayer relaxed Kantorovich duality over integrable potentials.* For
+any Borel measurable cost $`c : X \times Y \to \mathbb{R}\ge0\infty` on a product of Polish spaces
+and any two probability measures, {lean}`relaxedTransportCost c μ ν` is the least upper bound of the
+positive parts of the dual values of feasible integrable potential pairs $`(\varphi, \psi)`. -/
 theorem isLUB_ofReal_kantorovichDualValue_integrable_relaxedTransportCost (hc : Measurable c) :
     IsLUB {r : ℝ≥0∞ | ∃ φ ψ, Integrable φ μ ∧ Integrable ψ ν ∧
       DualFeasible (fun z ↦ (c z : EReal)) φ ψ ∧
@@ -250,10 +263,10 @@ theorem relaxedTransportCost_eq_sSup_ofReal_kantorovichDualValue_integrable (hc 
       ENNReal.ofReal (kantorovichDualValue μ ν φ ψ) = r} :=
   (isLUB_ofReal_kantorovichDualValue_integrable_relaxedTransportCost hc).sSup_eq.symm
 
-/-- **Unrelaxed Borel strong Kantorovich duality over bounded measurable potentials under an
-integrable split upper envelope.** If `c` is Borel measurable on a product of Polish spaces and
-`c z ≤ a z.1 + b z.2` for a.e.-measurable functions with finite marginal integrals, then
-`transportCost c μ ν` equals the least upper bound of feasible bounded Borel dual values. -/
+/-- *Unrelaxed Borel strong Kantorovich duality over bounded measurable potentials under an
+integrable split upper envelope.* If {lean}`c` is Borel measurable on a product of Polish spaces and
+$`c(z) \le a(z_1) + b(z_2)` for a.e.-measurable functions with finite marginal integrals, then
+{lean}`transportCost c μ ν` equals the least upper bound of feasible bounded Borel dual values. -/
 theorem isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le_split {a : X → ℝ≥0∞}
     {b : Y → ℝ≥0∞} (hc : Measurable c) (ha : AEMeasurable a μ) (hb : AEMeasurable b ν)
     (haint : ∫⁻ x, a x ∂μ ≠ ∞) (hbint : ∫⁻ y, b y ∂ν ≠ ∞) (hsplit : ∀ z, c z ≤ a z.1 + b z.2) :
@@ -277,8 +290,8 @@ theorem transportCost_eq_sSup_ofReal_kantorovichDualValue_bounded_measurable_of_
   (isLUB_ofReal_kantorovichDualValue_bounded_measurable_of_le_split
     hc ha hb haint hbint hsplit).sSup_eq.symm
 
-/-- **Unrelaxed Borel strong Kantorovich duality over integrable potentials under an integrable
-split upper envelope.** -/
+/-- *Unrelaxed Borel strong Kantorovich duality over integrable potentials under an integrable
+split upper envelope.* -/
 theorem isLUB_ofReal_kantorovichDualValue_integrable_of_measurable_of_le_split {a : X → ℝ≥0∞}
     {b : Y → ℝ≥0∞} (hc : Measurable c) (ha : AEMeasurable a μ) (hb : AEMeasurable b ν)
     (haint : ∫⁻ x, a x ∂μ ≠ ∞) (hbint : ∫⁻ y, b y ∂ν ≠ ∞) (hsplit : ∀ z, c z ≤ a z.1 + b z.2) :
@@ -304,17 +317,17 @@ end Polish
 
 end
 
-/-! ### Explicit `{0, 1, ∞}` Borel cost with an unrelaxed Kantorovich duality gap -/
+/-! ### Explicit $`\{0, 1, \infty\}` Borel cost with an unrelaxed Kantorovich duality gap -/
 
 section BorelGapCounterexample
 
-/-- The `{0, 1, ∞}`-valued transport cost of Beiglböck--Léonard--Schachermayer (Example 1.1) on a
-linearly ordered space: `0` strictly above the diagonal (`x < y`), `1` on the diagonal (`x = y`),
-and `∞` strictly below the diagonal (`y < x`). -/
+/-- The $`\{0, 1, \infty\}`-valued transport cost of Beiglböck--Léonard--Schachermayer (Example 1.1)
+on a linearly ordered space: $`0` strictly above the diagonal ($`x < y`), $`1` on the diagonal
+($`x = y`), and $`\infty` strictly below the diagonal ($`y < x`). -/
 def borelGapCost {α : Type*} [LinearOrder α] (z : α × α) : ℝ≥0∞ :=
   if z.1 < z.2 then 0 else if z.1 = z.2 then 1 else ∞
 
-/-- Defining piecewise formula for `borelGapCost`. -/
+/-- Defining piecewise formula for {name}`borelGapCost`. -/
 theorem borelGapCost_def {α : Type*} [LinearOrder α] (z : α × α) :
     borelGapCost z = if z.1 < z.2 then 0 else if z.1 = z.2 then 1 else ∞ := (rfl)
 
@@ -330,7 +343,8 @@ theorem borelGapCost_self {α : Type*} [LinearOrder α] (x : α) :
 theorem borelGapCost_of_gt {α : Type*} [LinearOrder α] {x y : α} (h : y < x) :
     borelGapCost (x, y) = ∞ := by simp [borelGapCost, asymm h, h.ne']
 
-/-- On any second-countable order-topological Borel space, `borelGapCost` is Borel measurable. -/
+/-- On any second-countable order-topological Borel space, {name}`borelGapCost` is Borel measurable.
+-/
 @[fun_prop]
 theorem measurable_borelGapCost {α : Type*} [TopologicalSpace α] [LinearOrder α] [OrderTopology α]
     [SecondCountableTopology α] [MeasurableSpace α] [BorelSpace α] :
@@ -339,10 +353,10 @@ theorem measurable_borelGapCost {α : Type*} [TopologicalSpace α] [LinearOrder 
     Measurable.ite (isClosed_eq continuous_fst continuous_snd).measurableSet measurable_const
       measurable_const
 
-/-- For **every** probability measure `μ` on the unit interval `I = [0, 1]`, the ordinary transport
-cost of `borelGapCost` from `μ` to `μ` is `1`: any coupling giving positive mass to `{y < x}` pays
-infinite cost, while any coupling supported on `{x ≤ y}` with equal marginals concentrates on the
-diagonal `{x = y}` where `borelGapCost = 1`. -/
+/-- For *every* probability measure {lean}`μ` on the unit interval $`I = [0, 1]`, the ordinary
+transport cost of {name}`borelGapCost` from {lean}`μ` to {lean}`μ` is $`1`: any coupling giving
+positive mass to $`\{y < x\}` pays infinite cost, while any coupling supported on $`\{x \le y\}`
+with equal marginals concentrates on the diagonal $`\{x = y\}` where {name}`borelGapCost` $`= 1`. -/
 theorem transportCost_borelGapCost_self (μ : Measure I) [IsProbabilityMeasure μ] :
     transportCost borelGapCost μ μ = 1 := by
   refine le_antisymm ?_ (le_transportCost fun π hπ ↦ ?_)
@@ -385,9 +399,9 @@ theorem transportCost_borelGapCost_self (μ : Measure I) [IsProbabilityMeasure �
           setLIntegral_congr_fun hA_meas fun z hz ↦ (borelGapCost_of_gt hz).symm
         _ ≤ ∫⁻ z, borelGapCost z ∂π := setLIntegral_le_lintegral _ _
 
-/-- On the unit interval `I = [0, 1]` with Lebesgue measure, `borelGapCost` has relaxed transport
-cost `0`: discarding `[1 - δ, 1]` and shifting `[0, 1 - δ]` upward by `δ` moves mass `1 - δ` inside
-`{x < y}` at zero cost. -/
+/-- On the unit interval $`I = [0, 1]` with Lebesgue measure, {name}`borelGapCost` has relaxed
+transport cost $`0`: discarding $`[1 - \delta, 1]` and shifting $`[0, 1 - \delta]` upward by
+$`\delta` moves mass $`1 - \delta` inside $`\{x < y\}` at zero cost. -/
 theorem relaxedTransportCost_borelGapCost :
     relaxedTransportCost borelGapCost (volume : Measure I) (volume : Measure I) = 0 := by
   refine le_antisymm (relaxedTransportCost_le fun ε hε ↦ ?_) zero_le
@@ -444,8 +458,8 @@ theorem relaxedTransportCost_borelGapCost :
     simp [hcongr]
   exact hzero.le
 
-/-- For `borelGapCost` on `(I, volume)`, the supremum of all integrable Kantorovich dual values is
-`0`. -/
+/-- For {name}`borelGapCost` on $`(I, \operatorname{volume})`, the supremum of all integrable
+Kantorovich dual values is $`0`. -/
 theorem sSup_ofReal_kantorovichDualValue_integrable_borelGapCost :
     sSup {r : ℝ≥0∞ | ∃ φ ψ, Integrable φ (volume : Measure I) ∧
       Integrable ψ (volume : Measure I) ∧
@@ -455,16 +469,16 @@ theorem sSup_ofReal_kantorovichDualValue_integrable_borelGapCost :
   rw [← relaxedTransportCost_eq_sSup_ofReal_kantorovichDualValue_integrable measurable_borelGapCost,
     relaxedTransportCost_borelGapCost]
 
-/-- `borelGapCost` on `(I, volume)` exhibits a strict gap `0 < 1` between the relaxed and ordinary
-transport costs. -/
+/-- {name}`borelGapCost` on $`(I, \operatorname{volume})` exhibits a strict gap $`0 < 1` between the
+relaxed and ordinary transport costs. -/
 theorem relaxedTransportCost_lt_transportCost_borelGapCost :
     relaxedTransportCost borelGapCost (volume : Measure I) (volume : Measure I) <
       transportCost borelGapCost (volume : Measure I) (volume : Measure I) := by
   rw [relaxedTransportCost_borelGapCost, transportCost_borelGapCost_self]
   exact zero_lt_one
 
-/-- `borelGapCost` on `(I, volume)` exhibits a strict Kantorovich duality gap `0 < 1` against
-integrable potentials when the primal problem is not relaxed. -/
+/-- {name}`borelGapCost` on $`(I, \operatorname{volume})` exhibits a strict Kantorovich duality gap
+$`0 < 1` against integrable potentials when the primal problem is not relaxed. -/
 theorem sSup_ofReal_kantorovichDualValue_integrable_lt_transportCost_borelGapCost :
     sSup {r : ℝ≥0∞ | ∃ φ ψ, Integrable φ (volume : Measure I) ∧
       Integrable ψ (volume : Measure I) ∧

@@ -12,6 +12,9 @@ import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.OptimalTransport.Compactness
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Basic
 public import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the static Schrödinger problem
@@ -25,23 +28,23 @@ On Polish Borel factors, convergent marginal sequences automatically supply tigh
 results give weakly convergent subsequences. The reference need not be normalized, and the optimal
 values may be infinite.
 
-The upper bound requires approximation of each finite-entropy limiting coupling by couplings
-with the exact varying marginals and an entropy `limsup` bound, explicit in
-`tendsto_schroedingerValue_of_entropy_approximation`. Weak convergence of the data alone does not
-supply it. Under the resulting upper bound every weak
+The upper bound requires approximation of each finite-entropy limiting coupling by couplings with
+the exact varying marginals and an entropy $`\limsup` bound, explicit in
+{forward (full := TauCeti.tendsto_schroedingerValue_of_entropy_approximation)}`tendsto_schroedingerValue_of_entropy_approximation`.
+Weak convergence of the data alone does not supply it. Under the resulting upper bound every weak
 cluster point of minimizers is optimal. A finite limiting value then gives uniqueness and
-convergence of the full optimizer sequence.
-For fixed marginals and reference, the constant sequence of each finite-entropy coupling supplies
-the entropy approximation condition.
+convergence of the full optimizer sequence. For fixed marginals and reference, the constant sequence
+of each finite-entropy coupling supplies the entropy approximation condition.
 
 The same compactness of coupling sets, together with the lower semicontinuity of the integrated
 cost, shows that on Polish spaces the entropically regularised transport cost of a lower
 semicontinuous cost is jointly weakly lower semicontinuous in its two marginals
-(`TauCeti.lowerSemicontinuous_entropicTransportCost`), at every temperature. Minimization of the
-regularised cost over one of the marginals, as in entropic barycenter problems, consumes this.
+({forward}`TauCeti.lowerSemicontinuous_entropicTransportCost`), at every temperature. Minimization
+of the regularised cost over one of the marginals, as in entropic barycenter problems, consumes
+this.
 
 For the static Schrödinger problem and joint weak lower semicontinuity of entropy, see M. Nutz,
-[*Introduction to Entropic Optimal Transport*][nutz], §2 and Lemma 1.3.
+[_Introduction to Entropic Optimal Transport_][nutz], §2 and Lemma 1.3.
 
 [nutz]: https://www.math.columbia.edu/~mnutz/docs/EOT_lecture_notes.pdf
 -/
@@ -85,7 +88,7 @@ variable [TopologicalSpace X] [OpensMeasurableSpace X] [T2Space (ProbabilityMeas
   [TopologicalSpace.PseudoMetrizableSpace (X × Y)] [BorelSpace (X × Y)]
 
 /-- With eventually tight marginal families, the Schrödinger value satisfies the lower
-`liminf` bound along any filter. No finite-entropy feasibility hypothesis is needed. -/
+{name}`liminf` bound along any filter. No finite-entropy feasibility hypothesis is needed. -/
 theorem schroedingerValue_le_liminf_schroedingerValue_of_isTightMeasureSet [T2Space (X × Y)]
     (hμt : ∃ s ∈ l, IsTightMeasureSet ((fun i ↦ (μs i).toMeasure) '' s))
     (hνt : ∃ s ∈ l, IsTightMeasureSet ((fun i ↦ (νs i).toMeasure) '' s))
@@ -133,8 +136,8 @@ theorem schroedingerValue_le_liminf_schroedingerValue_of_isTightMeasureSet [T2Sp
       (le_of_eq (liminf_const a))
   exact (not_le.mpr ha₂) ((schroedingerValue_le_klDiv hcoup R.toMeasure).trans (hent.trans hbd))
 
-/-- An eventually feasible family with eventually tight marginals has a feasible weak limit
-along a nontrivial refinement. Its entropy is bounded by the `liminf` along that refinement. -/
+/-- An eventually feasible family with eventually tight marginals has a feasible weak limit along a
+nontrivial refinement. Its entropy is bounded by the {name}`liminf` along that refinement. -/
 theorem exists_isCoupling_tendsto_klDiv_le_liminf_of_isTightMeasureSet [T2Space (X × Y)]
     [l.NeBot]
     (hμt : ∃ s ∈ l, IsTightMeasureSet ((fun i ↦ (μs i).toMeasure) '' s))
@@ -176,7 +179,7 @@ theorem tendsto_schroedingerValue_of_entropy_approximation_of_isTightMeasureSet
     (limsup_schroedingerValue_le_schroedingerValue_of_entropy_approximation happrox)
 
 /-- Every weak limit of moving entropy minimizers along a nontrivial refinement is optimal
-when the moving values have the explicit `limsup` upper bound. No finiteness is needed. -/
+when the moving values have the explicit {name}`limsup` upper bound. No finiteness is needed. -/
 theorem isCoupling_klDiv_eq_schroedingerValue_of_tendsto
     (hμ : Tendsto μs l (𝓝 μ)) (hν : Tendsto νs l (𝓝 ν))
     (hR : Tendsto Rs l (𝓝 R))
@@ -249,8 +252,8 @@ theorem schroedingerValue_le_liminf_schroedingerValue
     ⟨univ, univ_mem, by simpa using isTightMeasureSet_range_of_tendsto hν⟩ hμ hν hR
 
 /-- A feasible sequence has a feasible weakly convergent subsequence, and the entropy of its
-limit is bounded by the `liminf` along that subsequence. The bound concerns the selected
-subsequence, not the `liminf` of the original sequence. -/
+limit is bounded by the {name}`liminf` along that subsequence. The bound concerns the selected
+subsequence, not the {name}`liminf` of the original sequence. -/
 theorem exists_isCoupling_tendsto_klDiv_le_liminf
     (hμ : Tendsto μs atTop (𝓝 μ)) (hν : Tendsto νs atTop (𝓝 ν))
     (hR : Tendsto Rs atTop (𝓝 R)) {πs : ℕ → ProbabilityMeasure (X × Y)}
@@ -342,16 +345,17 @@ end Polish
 
 section EntropicTransportCost
 
-/-! ### Lower semicontinuity of the entropic transport cost -/
+/-! ## Lower semicontinuity of the entropic transport cost -/
 
 variable {X Y : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
   [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]
 
-/-- **The entropic transport cost is weakly lower semicontinuous.** On Polish spaces, for a lower
+/-- *The entropic transport cost is weakly lower semicontinuous.* On Polish spaces, for a lower
 semicontinuous cost and every temperature, the entropically regularised transport cost is a lower
 semicontinuous function of the pair of marginals, for the weak topology on
-`ProbabilityMeasure X × ProbabilityMeasure Y`. At temperature `0` this is
-`TauCeti.lowerSemicontinuous_transportCost`. -/
+{lean}`ProbabilityMeasure X × ProbabilityMeasure Y`. At temperature $`0` this is
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Stability")}`TauCeti.lowerSemicontinuous_transportCost`.
+-/
 theorem lowerSemicontinuous_entropicTransportCost {c : X × Y → ℝ≥0∞} (hc : LowerSemicontinuous c)
     (ε : ℝ≥0) :
     LowerSemicontinuous fun q : ProbabilityMeasure X × ProbabilityMeasure Y ↦

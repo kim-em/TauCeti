@@ -6,41 +6,50 @@ Authors: Codex
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite coupling gluing
 
-For finite probability spaces, this file gives the elementary gluing formula used by finite
-coupling arguments.  If `π` is a law on
-`α × β` and `σ` is a law on `β × γ` with the same `β` marginal, the glued law on
-`α × β × γ` has mass
+For finite probability spaces, this file gives the elementary gluing formula used by finite coupling
+arguments. If $`\pi` is a law on $`\alpha \times \beta` and $`\sigma` is a law on
+$`\beta \times \gamma` with the same $`\beta` marginal, the glued law on
+$`\alpha \times \beta \times \gamma` has mass
 
-`π (a, b) * σ (b, c) / ν b`,
+$`\pi(a, b) \cdot \sigma(b, c) / \nu(b)`,
 
-where `ν` is the common middle marginal.  At a zero-mass middle atom the formula is explicitly
+where $`\nu` is the common middle marginal.  At a zero-mass middle atom the formula is explicitly
 defined to be zero.  Such atoms carry no mass in either input law, so this branch does not affect
 the marginals; making it visible is important when the finite law is later obtained by partitioning
 an arbitrary probability carrier.
 
-The construction is deliberately at the `PMF` level.  It is not a second measure-level gluing
-theorem: `MeasureTheory.Measure.exists_glue_of_countable_middle` already provides that result,
-and the triangle inequality for graphon cut distance, `TauCeti.DenseGraphLimits.cutDist_triangle`,
-is proved with it.  This finite API records the explicit matrix calculation.
+The construction is deliberately at the {name}`PMF` level. It is not a second measure-level gluing
+theorem:
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Gluing")}`MeasureTheory.Measure.exists_glue_of_countable_middle`
+already provides that result, and the triangle inequality for graphon cut distance,
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Triangle")}`TauCeti.DenseGraphLimits.cutDist_triangle`,
+is proved with it. This finite API records the explicit matrix calculation.
 
 ## Main definitions
 
-* `finiteGluing` is the normalized finite gluing, with an explicit zero-mass branch.
-* `outerGluing` is its outer `(α, γ)` projection.
+* {forward (full := PMF.finiteGluing)}`finiteGluing` is the normalized finite gluing, with an
+  explicit zero-mass branch.
+* {forward (full := PMF.outerGluing)}`outerGluing` is its outer $`(\alpha, \gamma)` projection.
 
 ## Main results
 
-* `finiteGluing_apply` gives the formula;
-* `map_prodMap_id_fst_finiteGluing` and `map_snd_finiteGluing` recover the two input laws.
-* `map_fst_outerGluing` and `map_snd_outerGluing` identify the outer coupling's marginals.
+* {forward (full := PMF.finiteGluing_apply)}`finiteGluing_apply` gives the formula;
+* {forward (full := PMF.map_prodMap_id_fst_finiteGluing)}`map_prodMap_id_fst_finiteGluing` and
+  {forward (full := PMF.map_snd_finiteGluing)}`map_snd_finiteGluing` recover the two input laws.
+* {forward (full := PMF.map_fst_outerGluing)}`map_fst_outerGluing` and
+  {forward (full := PMF.map_snd_outerGluing)}`map_snd_outerGluing` identify the outer coupling's
+  marginals.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Lemma 6.5.
 -/
 
@@ -130,7 +139,7 @@ formula is explicitly set to zero, making the intended value at such atoms visib
 def finiteGluing (h : π.map Prod.snd = σ.map Prod.fst) : PMF (α × β × γ) :=
   PMF.ofFintype (fun p => finiteGluingWeight π σ p.2.1 p.1 p.2.2) (finiteGluingWeight_sum π σ h)
 
-/-- The outer `(α, γ)` projection of a finite gluing. -/
+/-- The outer $`(\alpha, \gamma)` projection of a finite gluing. -/
 def outerGluing (h : π.map Prod.snd = σ.map Prod.fst) : PMF (α × γ) :=
   (finiteGluing π σ h).map (fun p => (p.1, p.2.2))
 
@@ -183,7 +192,7 @@ theorem outerGluing_apply (h : π.map Prod.snd = σ.map Prod.fst) (a : α) (c : 
     rcases hx' with ⟨rfl, rfl⟩
     rfl
 
-/-- The `(α, β)` marginal of a finite gluing is its first input law. -/
+/-- The $`(\alpha, \beta)` marginal of a finite gluing is its first input law. -/
 @[simp]
 theorem map_prodMap_id_fst_finiteGluing (h : π.map Prod.snd = σ.map Prod.fst) :
     (finiteGluing π σ h).map (fun p => (p.1, p.2.1)) = π := by
@@ -227,7 +236,7 @@ theorem map_prodMap_id_fst_finiteGluing (h : π.map Prod.snd = σ.map Prod.fst) 
             apply ENNReal.mul_div_cancel_right hb
             exact (π.map Prod.snd).apply_ne_top p.2
 
-/-- The `(β, γ)` marginal of a finite gluing is its second input law. -/
+/-- The $`(\beta, \gamma)` marginal of a finite gluing is its second input law. -/
 @[simp]
 theorem map_snd_finiteGluing (h : π.map Prod.snd = σ.map Prod.fst) :
     (finiteGluing π σ h).map (fun p => (p.2.1, p.2.2)) = σ := by
@@ -302,7 +311,7 @@ theorem map_snd_outerGluing (h : π.map Prod.snd = σ.map Prod.fst) :
 
 These examples exercise both branches relevant to the zero-mass convention: the glued mass at a
 null middle atom is zero, while gluing still assigns the full mass to a supported middle atom.
-The first catches a formula that divides by the middle mass without handling `0 / 0`; the second
+The first catches a formula that divides by the middle mass without handling $`0 / 0`; the second
 ensures that adding this branch does not discard the positive-mass part of the input plans. -/
 
 example (a c : Fin 2) :

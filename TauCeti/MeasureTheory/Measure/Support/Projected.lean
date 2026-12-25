@@ -8,18 +8,21 @@ module
 public import Mathlib.Topology.Compactness.Lindelof
 public import TauCeti.MeasureTheory.Measure.LocallyNull
 
+set_option doc.verso true
+
 /-!
 # Support under projection
 
-A lift is essential if the projection of every relative neighborhood has positive measure.
-Almost every fiber consists of essential lifts when the exceptional set is Lindelöf.
-The argument uses the same countable cover as
-`MeasureTheory.Measure.support_mem_ae_of_isLindelof` for images of neighborhoods.
+A lift is essential if the projection of every relative neighborhood has positive measure. Almost
+every fiber consists of essential lifts when the exceptional set is Lindelöf. The argument uses the
+same countable cover as
+{name (scope := "Mathlib.MeasureTheory.Measure.Support")}`MeasureTheory.Measure.support_mem_ae_of_isLindelof`
+for images of neighborhoods.
 
 ## References
 
 * G. A. Margulis and G. M. Tomanov,
-  *Invariant measures for actions of unipotent groups over local fields on homogeneous spaces*,
+  _Invariant measures for actions of unipotent groups over local fields on homogeneous spaces_,
   Invent. Math. 116 (1994), §3.
 -/
 
@@ -46,7 +49,7 @@ theorem mem_essentialLifts_iff {a : G} :
 /-- Essential lifts belong to the original set. -/
 theorem essentialLifts_subset : essentialLifts π ν M ⊆ M := fun _ h ↦ h.1
 
-/-- The essential lifts are closed relative to `M`. -/
+/-- The essential lifts are closed relative to {lean}`M`. -/
 theorem inter_closure_essentialLifts_subset :
     M ∩ closure (essentialLifts π ν M) ⊆ essentialLifts π ν M := by
   rintro a ⟨ha, hc⟩
@@ -60,7 +63,7 @@ theorem isClosed_essentialLifts (hM : IsClosed M) : IsClosed (essentialLifts π 
   isClosed_of_closure_subset fun _ ha ↦ inter_closure_essentialLifts_subset π ν M
     ⟨closure_minimal (essentialLifts_subset π ν M) hM ha, ha⟩
 
-/-- Almost every fiber contains only essential lifts in `M` if the exceptional
+/-- Almost every fiber contains only essential lifts in {lean}`M` if the exceptional
 set in the domain is Lindelöf. -/
 theorem ae_mem_essentialLifts_of_isLindelof (hL : IsLindelof (M \ essentialLifts π ν M)) :
     ∀ᵐ x ∂ν, ∀ a ∈ M, π a = x → a ∈ essentialLifts π ν M := by
@@ -77,7 +80,7 @@ theorem ae_mem_essentialLifts_of_isLindelof (hL : IsLindelof (M \ essentialLifts
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp hz] with x hx a ha he
   exact by_contra fun hn ↦ hx ⟨a, ⟨ha, hn⟩, he⟩
 
-/-- In a hereditarily Lindelöf space, every point of `M` in almost every fiber
+/-- In a hereditarily Lindelöf space, every point of {lean}`M` in almost every fiber
 is an essential lift. -/
 theorem ae_mem_essentialLifts [HereditarilyLindelofSpace G] :
     ∀ᵐ x ∂ν, ∀ a ∈ M, π a = x → a ∈ essentialLifts π ν M :=

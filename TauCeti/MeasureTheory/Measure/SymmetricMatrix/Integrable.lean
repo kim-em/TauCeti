@@ -10,13 +10,15 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
+set_option doc.verso true
+
 /-!
 # Integrability of a random symmetric matrix
 
 A symmetric matrix is determined by its entries above the diagonal, and reading them off is a
-continuous linear equivalence with a finite product of copies of `ℝ`. A random symmetric matrix is
-therefore Bochner integrable exactly when each of its entries is, which is how the moments of a
-symmetric-matrix law are computed entry by entry.
+continuous linear equivalence with a finite product of copies of $`\mathbb{R}`. A random symmetric
+matrix is therefore Bochner integrable exactly when each of its entries is, which is how the moments
+of a symmetric-matrix law are computed entry by entry.
 -/
 
 public section
@@ -28,7 +30,7 @@ namespace TauCeti
 variable {p : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   {f : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
-/-- **A random symmetric matrix is integrable exactly when all of its entries are.** -/
+/-- *A random symmetric matrix is integrable exactly when all of its entries are.* -/
 theorem integrable_iff_integrable_coe_apply :
     Integrable f μ ↔ ∀ i j, Integrable (fun ω => (f ω : Matrix (Fin p) (Fin p) ℝ) i j) μ := by
   constructor

@@ -11,72 +11,78 @@ public import TauCeti.MeasureTheory.OptimalTransport.DynamicPlan
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.DistortionCoefficient
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The measure-contraction property `MCP(K, N)`
+# The measure-contraction property $`\operatorname{MCP}(K, N)`
 
-Let `M` be a metric-measure space (`TauCeti.MetricMeasureSpace`): a complete separable metric
-space `X` with its Borel structure and a reference measure `m` finite on bounded sets. For a
-curvature bound `K : ℝ` and a dimension bound `N : ℝ`, `M` has the *measure-contraction property*
-`MCP(K, N)` of Ohta and Sturm when the reference measure contracts towards every point of its
-support at least as fast as in the model space of curvature `K / (N - 1)` and dimension `N`.
-In the form of Cavalletti–Mondino used here: for every `o` in the support of `m` and every
-measurable `A` with `0 < m(A) < ∞`, the normalised restriction `m[|A] = m(A)⁻¹ m|_A` is joined to
-the Dirac mass `δ_o` by a dynamic plan `η` concentrated on geodesics such that, for every time
-`t ∈ [0, 1]`,
+Let $`M` be a metric-measure space ({name}`TauCeti.MetricMeasureSpace`): a complete separable metric
+space $`X` with its Borel structure and a reference measure $`m` finite on bounded sets. For a
+curvature bound $`K : \mathbb{R}` and a dimension bound $`N : \mathbb{R}`, $`M` has the
+_measure-contraction property_ $`\operatorname{MCP}(K, N)` of Ohta and Sturm when the reference
+measure contracts towards every point of its support at least as fast as in the model space of
+curvature $`K / (N - 1)` and dimension $`N`. In the form of Cavalletti–Mondino used here: for every
+$`o` in the support of $`m` and every measurable $`A` with $`0 < m(A) < \infty`, the normalised
+restriction $`m[|A] = m(A)^{-1} m|_A` is joined to the Dirac mass $`\delta_o` by a dynamic plan
+$`\eta` concentrated on geodesics such that, for every time $`t \in [0, 1]`,
 
-`(e_t)_# (τ_{K,N}^{(1-t)}(d(γ₀, γ₁))^N η(dγ)) ≤ m(A)⁻¹ m`,
+$`(e_t)_\# \left(\tau_{K,N}^{(1-t)}(d(\gamma_0, \gamma_1))^N \, \eta(d\gamma)\right) \le m(A)^{-1} m`,
 
-where `e_t` evaluates a path at time `t` and `τ_{K,N}` is the distortion coefficient
-`TauCeti.distortionTau`. In words: the mass of `A`, transported along geodesics to `o` and
+where $`e_t` evaluates a path at time $`t` and $`\tau_{K,N}` is the distortion coefficient
+{name}`TauCeti.distortionTau`. In words: the mass of $`A`, transported along geodesics to $`o` and
 weighted by the distortion coefficient, never piles up above the reference measure. Since the
-target is a Dirac mass, the only coupling of `m[|A]` and `δ_o` is their product, so every
+target is a Dirac mass, the only coupling of $`m[|A]` and $`\delta_o` is their product, so every
 dynamic plan concentrated on geodesics with these two time marginals is an optimal one; no
 separate optimality requirement is needed. Ohta states the condition with the time reversed,
-starting from `δ_o` at time `0`; the two forms agree after reversing the paths.
+starting from $`\delta_o` at time $`0`; the two forms agree after reversing the paths.
 
-The coefficient `τ_{K,N}^{(s)}(θ)` is infinite for `K > 0` and `θ` beyond the Bonnet–Myers
-distance `π √((N - 1) / K)`, at every time `s`, following Sturm. With this convention the
-condition at time `t = 0` already forces the **Bonnet–Myers diameter bound**: under `MCP(K, N)`
-with `K > 0` and `N > 0`, any two points of the support of `m` are at distance at most
-`π √((N - 1) / K)` (`TauCeti.MetricMeasureSpace.MeasureContraction.dist_le`).
+The coefficient $`\tau_{K,N}^{(s)}(\theta)` is infinite for $`K > 0` and $`\theta` beyond the
+Bonnet–Myers distance $`\pi \sqrt{(N - 1) / K}`, at every time $`s`, following Sturm. With this
+convention the condition at time $`t = 0` already forces the *Bonnet–Myers diameter bound*: under
+$`\operatorname{MCP}(K, N)` with $`K > 0` and $`N > 0`, any two points of the support of $`m` are at
+distance at most $`\pi \sqrt{(N - 1) / K}`
+({forward}`TauCeti.MetricMeasureSpace.MeasureContraction.dist_le`).
 
-On a finite-dimensional real normed space `E` of dimension `n ≥ 1` with an additive Haar measure,
-the plan moving `m[|A]` along straight segments to `o` shows that `MCP(K, N)` holds for every
-`K ≤ 0` and `N ≥ n`; conversely the time marginals of any plan from the unit ball to `0` are
-carried by smaller balls, so `MCP(0, N)` forces `N ≥ n`. Thus Haar measure on `E` satisfies
-`MCP(0, N)` exactly when `N ≥ n`
-(`TauCeti.MetricMeasureSpace.measureContraction_zero_iff_finrank_le`), and `MCP(K, N)` for no
-`K > 0` and `N > 0`, its support being unbounded.
+On a finite-dimensional real normed space $`E` of dimension $`n \ge 1` with an additive Haar
+measure, the plan moving $`m[|A]` along straight segments to $`o` shows that
+$`\operatorname{MCP}(K, N)` holds for every $`K \le 0` and $`N \ge n`; conversely the time marginals
+of any plan from the unit ball to $`0` are carried by smaller balls, so $`\operatorname{MCP}(0, N)`
+forces $`N \ge n`. Thus Haar measure on $`E` satisfies $`\operatorname{MCP}(0, N)` exactly when
+$`N \ge n` ({forward}`TauCeti.MetricMeasureSpace.measureContraction_zero_iff_finrank_le`), and
+$`\operatorname{MCP}(K, N)` for no $`K > 0` and $`N > 0`, its support being unbounded.
 
 ## Main definitions
 
-* `TauCeti.MetricMeasureSpace.MeasureContraction M K N`: the measure-contraction property
-  `MCP(K, N)` of the metric-measure space `M`.
+* {forward}`TauCeti.MetricMeasureSpace.MeasureContraction` applied to $`M`, $`K` and $`N`: the
+  measure-contraction property $`\operatorname{MCP}(K, N)` of the metric-measure space $`M`.
 
 ## Main statements
 
-* `TauCeti.MetricMeasureSpace.MeasureContraction.mono`: for `N ≥ 0`, `MCP(K, N)` implies
-  `MCP(K', N)` whenever `K' ≤ K`.
-* `TauCeti.MetricMeasureSpace.MeasureContraction.dist_le`,
-  `TauCeti.MetricMeasureSpace.MeasureContraction.diam_support_le`: the Bonnet–Myers diameter
-  bound `diam (supp m) ≤ π √((N - 1) / K)` under `MCP(K, N)` with `K > 0` and `N > 0`.
-* `TauCeti.MetricMeasureSpace.measureContraction_of_nonpos_of_finrank_le`: Haar measure on a real
-  vector space of dimension `n ≥ 1` satisfies `MCP(K, N)` for `K ≤ 0` and `N ≥ n`.
-* `TauCeti.MetricMeasureSpace.finrank_le_of_measureContraction_zero`,
-  `TauCeti.MetricMeasureSpace.measureContraction_zero_iff_finrank_le`: Haar measure on a real
-  vector space of dimension `n` satisfies `MCP(0, N)` only for `N ≥ n`, and, for `n ≥ 1`, exactly
-  then.
-* `TauCeti.MetricMeasureSpace.not_measureContraction_of_pos`: Haar measure on a nontrivial real
-  vector space satisfies `MCP(K, N)` for no `K > 0` and `N > 0`.
+* {forward}`TauCeti.MetricMeasureSpace.MeasureContraction.mono`: for $`N \ge 0`,
+  $`\operatorname{MCP}(K, N)` implies $`\operatorname{MCP}(K', N)` whenever $`K' \le K`.
+* {forward}`TauCeti.MetricMeasureSpace.MeasureContraction.dist_le`,
+  {forward}`TauCeti.MetricMeasureSpace.MeasureContraction.diam_support_le`: the Bonnet–Myers
+  diameter bound $`\operatorname{diam}(\operatorname{supp} m) \le \pi \sqrt{(N - 1) / K}` under
+  $`\operatorname{MCP}(K, N)` with $`K > 0` and $`N > 0`.
+* {forward}`TauCeti.MetricMeasureSpace.measureContraction_of_nonpos_of_finrank_le`: Haar measure on
+  a real vector space of dimension $`n \ge 1` satisfies $`\operatorname{MCP}(K, N)` for $`K \le 0`
+  and $`N \ge n`.
+* {forward}`TauCeti.MetricMeasureSpace.finrank_le_of_measureContraction_zero`,
+  {forward}`TauCeti.MetricMeasureSpace.measureContraction_zero_iff_finrank_le`: Haar measure on a
+  real vector space of dimension $`n` satisfies $`\operatorname{MCP}(0, N)` only for $`N \ge n`,
+  and, for $`n \ge 1`, exactly then.
+* {forward}`TauCeti.MetricMeasureSpace.not_measureContraction_of_pos`: Haar measure on a nontrivial
+  real vector space satisfies $`\operatorname{MCP}(K, N)` for no $`K > 0` and $`N > 0`.
 
 ## References
 
-* S. Ohta, *On the measure contraction property of metric measure spaces*, Comment. Math. Helv.
+* S. Ohta, _On the measure contraction property of metric measure spaces_, Comment. Math. Helv.
   82 (2007), 805–828, Definition 2.1.
-* K.-T. Sturm, *On the geometry of metric measure spaces. II*, Acta Math. 196 (2006), 133–177,
+* K.-T. Sturm, _On the geometry of metric measure spaces. II_, Acta Math. 196 (2006), 133–177,
   §5.
-* F. Cavalletti and A. Mondino, *Optimal maps in essentially non-branching spaces*, Commun.
+* F. Cavalletti and A. Mondino, _Optimal maps in essentially non-branching spaces_, Commun.
   Contemp. Math. 19 (2017), 1750007, Definition 2.4.
 -/
 
@@ -94,17 +100,19 @@ namespace MetricMeasureSpace
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [CompleteSpace X]
   [SecondCountableTopology X] [BorelSpace X] {M : MetricMeasureSpace X} {K K' N : ℝ}
 
-/-- The **measure-contraction property** `MCP(K, N)` of Ohta and Sturm, in the form of
-Cavalletti–Mondino: for every point `o` of the support of the reference measure `m` and every
-measurable `A` with `0 < m(A) < ∞`, some dynamic plan `η` concentrated on geodesics has law
-`m[|A] = m(A)⁻¹ m|_A` at time `0` and law `δ_o` at time `1`, and for every time `t` the law at
-time `t` of `η` weighted by `τ_{K,N}^{(1-t)}(d(γ₀, γ₁))^N` is at most `m(A)⁻¹ m`.
+/-- The *measure-contraction property* $`\operatorname{MCP}(K, N)` of Ohta and Sturm, in the form of
+Cavalletti–Mondino: for every point $`o` of the support of the reference measure $`m` and every
+measurable $`A` with $`0 < m(A) < \infty`, some dynamic plan $`\eta` concentrated on geodesics has
+law $`m[|A] = m(A)^{-1} m|_A` at time $`0` and law $`\delta_o` at time $`1`, and for every time $`t`
+the law at time $`t` of $`\eta` weighted by $`\tau_{K,N}^{(1-t)}(d(\gamma_0, \gamma_1))^N` is at
+most $`m(A)^{-1} m`.
 
-Such a plan is automatically optimal, since `m[|A]` and `δ_o` have only one coupling.
+Such a plan is automatically optimal, since $`m[|A]` and $`\delta_o` have only one coupling.
 
-The property is meaningful for `N ≥ 1`: for `0 < N ≤ 1` and `K > 0` the distortion coefficient
-`distortionTau` is `⊤` at positive distances, so `MCP(K, N)` then only says that the support of the
-reference measure has at most one point. -/
+The property is meaningful for $`N \ge 1`: for $`0 < N \le 1` and $`K > 0` the distortion
+coefficient {name}`distortionTau` is {lean}`(⊤ : ℝ≥0∞)` at positive distances, so
+$`\operatorname{MCP}(K, N)` then only says that the support of the reference measure has at most one
+point. -/
 def MeasureContraction (M : MetricMeasureSpace X) (K N : ℝ) : Prop :=
   ∀ o ∈ M.support, ∀ A : Set X, MeasurableSet A → 0 < M.reference A → M.reference A < ∞ →
     ∃ η : Measure C(I, X), (∀ᵐ γ ∂η, γ ∈ geodesicPaths X) ∧
@@ -113,7 +121,7 @@ def MeasureContraction (M : MetricMeasureSpace X) (K N : ℝ) : Prop :=
         distortionTau K N (1 - t) (dist (γ 0) (γ 1)) ^ N).timeMarginal t ≤
           (M.reference A)⁻¹ • M.reference
 
-/-- The measure-contraction property `MCP(K, N)`, unfolded. -/
+/-- The measure-contraction property $`\operatorname{MCP}(K, N)`, unfolded. -/
 theorem measureContraction_iff : M.MeasureContraction K N ↔
     ∀ o ∈ M.support, ∀ A : Set X, MeasurableSet A → 0 < M.reference A → M.reference A < ∞ →
       ∃ η : Measure C(I, X), (∀ᵐ γ ∂η, γ ∈ geodesicPaths X) ∧
@@ -123,8 +131,8 @@ theorem measureContraction_iff : M.MeasureContraction K N ↔
             (M.reference A)⁻¹ • M.reference :=
   Iff.rfl
 
-/-- `MCP(K, N)` implies `MCP(K', N)` for every `K' ≤ K`, when `N ≥ 0`: the distortion coefficient
-increases with the curvature bound. -/
+/-- $`\operatorname{MCP}(K, N)` implies $`\operatorname{MCP}(K', N)` for every $`K' \le K`, when
+$`N \ge 0`: the distortion coefficient increases with the curvature bound. -/
 theorem MeasureContraction.mono (h : M.MeasureContraction K N) (hK : K' ≤ K) (hN : 0 ≤ N) :
     M.MeasureContraction K' N := by
   intro o ho A hA hpos hfin
@@ -134,10 +142,11 @@ theorem MeasureContraction.mono (h : M.MeasureContraction K N) (hK : K' ≤ K) (
   exact ENNReal.rpow_le_rpow (distortionTau_left_monotone
     (sub_le_self _ (unitInterval.nonneg t)) hK) hN
 
-/-- **The Bonnet–Myers diameter bound under `MCP(K, N)`.** If `M` satisfies `MCP(K, N)` with
-`K > 0` and `N > 0`, any two points of the support of the reference measure are at distance at
-most `π √((N - 1) / K)`. For `N ≤ 1` this bound is `0` (as `√` of a nonpositive number is `0`), so
-the lemma then says that the support has at most one point. -/
+/-- *The Bonnet–Myers diameter bound under $`\operatorname{MCP}(K, N)`.* If {lean}`M` satisfies
+$`\operatorname{MCP}(K, N)` with $`K > 0` and $`N > 0`, any two points of the support of the
+reference measure are at distance at most $`\pi \sqrt{(N - 1) / K}`. For $`N \le 1` this bound is
+$`0` (as {name}`Real.sqrt` of a nonpositive number is $`0`), so the lemma then says that the support
+has at most one point. -/
 theorem MeasureContraction.dist_le (h : M.MeasureContraction K N) (hK : 0 < K) (hN : 0 < N)
     {x y : X} (hx : x ∈ M.support) (hy : y ∈ M.support) : dist x y ≤ π * √((N - 1) / K) := by
   by_contra! hlt
@@ -163,13 +172,15 @@ theorem MeasureContraction.dist_le (h : M.MeasureContraction K N) (hK : 0 < K) (
     smul_eq_mul, ENNReal.inv_mul_cancel hpos.ne' hfin.ne] at hball
   exact ENNReal.one_ne_top (top_le_iff.1 hball)
 
-/-- **The Bonnet–Myers diameter bound under `MCP(K, N)`**, for `K > 0` and `N > 0`: the support of
-the reference measure has diameter at most `π √((N - 1) / K)`. -/
+/-- *The Bonnet–Myers diameter bound under $`\operatorname{MCP}(K, N)`*, for $`K > 0` and $`N > 0`:
+the support of the reference measure has diameter at most $`\pi \sqrt{(N - 1) / K}`. -/
 theorem MeasureContraction.diam_support_le (h : M.MeasureContraction K N) (hK : 0 < K)
     (hN : 0 < N) : diam M.support ≤ π * √((N - 1) / K) :=
   diam_le_of_forall_dist_le (by positivity) fun _ hx _ hy ↦ h.dist_le hK hN hx hy
 
-/-- Under `MCP(K, N)` with `K > 0` and `N > 0`, the support of the reference measure is bounded. -/
+/-- Under $`\operatorname{MCP}(K, N)` with $`K > 0` and $`N > 0`, the support of the reference
+measure is bounded.
+-/
 theorem MeasureContraction.isBounded_support (h : M.MeasureContraction K N) (hK : 0 < K)
     (hN : 0 < N) : Bornology.IsBounded M.support :=
   isBounded_iff.2 ⟨_, fun _ hx _ hy ↦ h.dist_le hK hN hx hy⟩
@@ -181,8 +192,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {M : MetricMeasureSpace E}
   [M.reference.IsAddHaarMeasure]
 
-/-- For a ratio `0 < s ≤ 1` and `N ≥ n`, the image of `m[|A]` under the homothety of ratio `s`
-towards `o`, weighted by `s^N`, is at most `m(A)⁻¹ m`: the homothety multiplies volumes by `sⁿ`. -/
+/-- For a ratio $`0 < s \le 1` and $`N \ge n`, the image of $`m[|A]` under the homothety of ratio
+{lean}`s` towards {lean}`o`, weighted by $`s^N`, is at most $`m(A)^{-1} m`: the homothety multiplies
+volumes by $`s^n`. -/
 private theorem rpow_smul_map_cond_homothety_le {s : ℝ} (hs₀ : 0 < s) (hs₁ : s ≤ 1)
     (hN : (finrank ℝ E : ℝ) ≤ N) (o : E) (A : Set E) :
     ENNReal.ofReal s ^ N • M.reference[|A].map (AffineMap.homothety o s) ≤
@@ -213,10 +225,11 @@ private theorem rpow_smul_map_cond_homothety_le {s : ℝ} (hs₀ : 0 < s) (hs₁
     _ = ((M.reference A)⁻¹ • M.reference) S := by
         rw [one_mul, _root_.smul_apply, smul_eq_mul]
 
-/-- **Haar measure satisfies `MCP(K, N)` for `K ≤ 0` and `N ≥ n`.** On a real vector space of
-finite dimension `n ≥ 1`, an additive Haar reference measure satisfies `MCP(K, N)` for every
-`K ≤ 0` and `N ≥ n`. The plan moves `m[|A]` along straight segments to `o`; its law at time `t`
-is the image of `m[|A]` under the homothety of ratio `1 - t` towards `o`. -/
+/-- *Haar measure satisfies $`\operatorname{MCP}(K, N)` for $`K \le 0` and $`N \ge n`.* On a real
+vector space of finite dimension $`n \ge 1`, an additive Haar reference measure satisfies
+$`\operatorname{MCP}(K, N)` for every $`K \le 0` and $`N \ge n`. The plan moves $`m[|A]` along
+straight segments to {lean}`o`; its law at time $`t` is the image of $`m[|A]` under the homothety of
+ratio $`1 - t` towards {lean}`o`. -/
 theorem measureContraction_of_nonpos_of_finrank_le [Nontrivial E] (hK : K ≤ 0)
     (hN : (finrank ℝ E : ℝ) ≤ N) : M.MeasureContraction K N := by
   have hN₀ : 0 < N := (Nat.cast_pos.2 finrank_pos).trans_le hN
@@ -254,10 +267,10 @@ theorem measureContraction_of_nonpos_of_finrank_le [Nontrivial E] (hK : K ≤ 0)
   · simp only [ht, sub_self, ENNReal.ofReal_zero, ENNReal.zero_rpow_of_pos hN₀, zero_smul]
     exact Measure.zero_le _
 
-/-- **`MCP(0, N)` forces `N ≥ n` for Haar measure.** If an additive Haar reference measure on a
-real vector space of finite dimension `n` satisfies `MCP(0, N)`, then `N ≥ n`. At time `1 / 2`,
-any plan from the closed unit ball to `0` has its law carried by the ball of radius `1 / 2`, of
-relative volume `2^(-n)`, while the weight is `2^(-N)`. -/
+/-- *$`\operatorname{MCP}(0, N)` forces $`N \ge n` for Haar measure.* If an additive Haar reference
+measure on a real vector space of finite dimension $`n` satisfies $`\operatorname{MCP}(0, N)`, then
+$`N \ge n`. At time $`1 / 2`, any plan from the closed unit ball to $`0` has its law carried by the
+ball of radius $`1 / 2`, of relative volume $`2^{-n}`, while the weight is $`2^{-N}`. -/
 theorem finrank_le_of_measureContraction_zero (h : M.MeasureContraction 0 N) :
     (finrank ℝ E : ℝ) ≤ N := by
   have hA : MeasurableSet (closedBall (0 : E) 1) := measurableSet_closedBall
@@ -299,16 +312,16 @@ theorem finrank_le_of_measureContraction_zero (h : M.MeasureContraction 0 N) :
     ENNReal.ofReal_le_ofReal_iff (by positivity), ← Real.rpow_natCast] at hball
   exact (Real.rpow_le_rpow_left_iff_of_base_lt_one (by norm_num) (by norm_num)).1 hball
 
-/-- **Haar measure satisfies `MCP(0, N)` exactly when `N ≥ n`.** On a real vector space of finite
-dimension `n ≥ 1`, an additive Haar reference measure satisfies `MCP(0, N)` if and only if
-`N ≥ n`. -/
+/-- *Haar measure satisfies $`\operatorname{MCP}(0, N)` exactly when $`N \ge n`.* On a real vector
+space of finite dimension $`n \ge 1`, an additive Haar reference measure satisfies
+$`\operatorname{MCP}(0, N)` if and only if $`N \ge n`. -/
 theorem measureContraction_zero_iff_finrank_le [Nontrivial E] :
     M.MeasureContraction 0 N ↔ (finrank ℝ E : ℝ) ≤ N :=
   ⟨finrank_le_of_measureContraction_zero, measureContraction_of_nonpos_of_finrank_le le_rfl⟩
 
-/-- Haar measure on a nontrivial real vector space of finite dimension satisfies `MCP(K, N)` for
-no `K > 0` and `N > 0`: its support is the whole unbounded space, against the Bonnet–Myers
-bound. -/
+/-- Haar measure on a nontrivial real vector space of finite dimension satisfies
+$`\operatorname{MCP}(K, N)` for no $`K > 0` and $`N > 0`: its support is the whole unbounded space,
+against the Bonnet–Myers bound. -/
 theorem not_measureContraction_of_pos [Nontrivial E] (hK : 0 < K) (hN : 0 < N) :
     ¬M.MeasureContraction K N := fun h ↦
   NormedSpace.unbounded_univ ℝ E (by

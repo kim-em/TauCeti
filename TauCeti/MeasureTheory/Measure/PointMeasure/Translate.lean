@@ -10,40 +10,46 @@ public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Probability.Kernel.MeasurableLIntegral
 import TauCeti.Probability.Kernel.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating point measures
 
-On a topological additive group `G` with its Borel σ-algebra, translation by `x` acts on point
-measures by pushing forward along `y ↦ y - x`: `(x +ᵥ ξ)(B) = ξ(B + x)`, so that a point of `ξ`
-at `x` is moved to the origin, and `x +ᵥ δ_y = δ_{y - x}`. Translating by `0` is the identity
-and translating by `x + y` is translating by `y`, then by `x`, so this is an additive action of
-`G` on `TauCeti.PointMeasure G`, compatible with the action on locally finite measures.
+On a topological additive group $`G` with its Borel σ-algebra, translation by $`x` acts on point
+measures by pushing forward along $`y \mapsto y - x`: $`(x +_v \xi)(B) = \xi(B + x)`, so that a
+point of $`\xi` at $`x` is moved to the origin, and $`x +_v \delta_y = \delta_{y - x}`. Translating
+by $`0` is the identity and translating by $`x + y` is translating by $`y`, then by $`x`, so this is
+an additive action of $`G` on {name}`TauCeti.PointMeasure` $`G`, compatible with the action on
+locally finite measures.
 
-Each translation is measurable. When subtraction is jointly measurable and `G` is σ-compact, the
-action is jointly measurable: for a measurable `B`, the count `ξ(B + x)` is the increasing limit
-of the masses `ξ((B + x) ∩ Kₙ)` on a compact exhaustion, each of which integrates the jointly
-measurable indicator `1_B(y - x)` against a measurable family of finite measures.
+Each translation is measurable. When subtraction is jointly measurable and $`G` is σ-compact, the
+action is jointly measurable: for a measurable $`B`, the count $`\xi(B + x)` is the increasing limit
+of the masses $`\xi((B + x) \cap K_n)` on a compact exhaustion, each of which integrates the jointly
+measurable indicator $`1_B(y - x)` against a measurable family of finite measures.
 
 ## Main definitions
 
-* The `VAdd`, `AddAction`, `MeasurableConstVAdd` and `MeasurableVAdd₂` instances of `G` on
-  `TauCeti.PointMeasure G`, `x +ᵥ ξ = ξ.map (· - x)`.
+* The {name}`VAdd`, {name}`AddAction`, {name}`MeasurableConstVAdd` and {name}`MeasurableVAdd₂`
+  instances of $`G` on {name}`TauCeti.PointMeasure` $`G`,
+  $`x +_v \xi = \operatorname{map}(\cdot - x)(\xi)`.
 
 ## Main results
 
-* `TauCeti.PointMeasure.toMeasure_vadd`, `TauCeti.PointMeasure.toLocallyFinite_vadd`: the
-  underlying measure of `x +ᵥ ξ` is `ξ.map (· - x)`, and translation commutes with forgetting
-  integrality.
-* `TauCeti.PointMeasure.count_vadd`: `(x +ᵥ ξ).count A = ξ.count (A + x)` for every set `A`.
-* `TauCeti.PointMeasure.vadd_dirac`: `x +ᵥ δ_y = δ_{y - x}`.
-* `TauCeti.measurable_vadd_pointMeasure`: the translation action is jointly measurable.
+* {forward}`TauCeti.PointMeasure.toMeasure_vadd`,
+  {forward}`TauCeti.PointMeasure.toLocallyFinite_vadd`: the underlying measure of $`x +_v \xi` is
+  $`\operatorname{map}(\cdot - x)(\xi)`, and translation commutes with forgetting integrality.
+* {forward}`TauCeti.PointMeasure.count_vadd`:
+  $`\operatorname{count}(x +_v \xi, A) = \operatorname{count}(\xi, A + x)` for every set $`A`.
+* {forward}`TauCeti.PointMeasure.vadd_dirac`: $`x +_v \delta_y = \delta_{y - x}`.
+* {forward}`TauCeti.measurable_vadd_pointMeasure`: the translation action is jointly measurable.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   (8.1), p. 69.
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*, Vol. II,
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_, Vol. II,
   2nd ed., Springer, 2008, Lemma 12.1.I, p. 178.
 -/
 
@@ -60,8 +66,8 @@ namespace PointMeasure
 variable {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [AddGroup G]
   [IsTopologicalAddGroup G]
 
-/-- Translation `(x +ᵥ ξ)(B) = ξ(B + x)` of a point measure, by pushing forward along
-`y ↦ y - x`; the translate of a locally finite measure stays integer-valued. -/
+/-- Translation $`(x +_v \xi)(B) = \xi(B + x)` of a point measure, by pushing forward along
+$`y \mapsto y - x`; the translate of a locally finite measure stays integer-valued. -/
 instance : VAdd G (PointMeasure G) where
   vadd x ξ := mk ((x +ᵥ (ξ : LocallyFiniteMeasure G) : LocallyFiniteMeasure G) : Measure G) <| by
     rw [LocallyFiniteMeasure.toMeasure_vadd, toMeasure_toLocallyFinite]
@@ -73,22 +79,22 @@ theorem toLocallyFinite_vadd (x : G) (ξ : PointMeasure G) :
     ((x +ᵥ ξ : PointMeasure G) : LocallyFiniteMeasure G) = x +ᵥ (ξ : LocallyFiniteMeasure G) :=
   LocallyFiniteMeasure.ext (by rw [toMeasure_toLocallyFinite]; exact toMeasure_mk _ _)
 
-/-- The underlying measure of the translate `x +ᵥ ξ` is the pushforward of `ξ` along
-`y ↦ y - x`. -/
+/-- The underlying measure of the translate {lean}`x +ᵥ ξ` is the pushforward of {lean}`ξ` along
+$`y \mapsto y - x`. -/
 @[simp]
 theorem toMeasure_vadd (x : G) (ξ : PointMeasure G) :
     ((x +ᵥ ξ : PointMeasure G) : Measure G) = (ξ : Measure G).map (· - x) := by
   rw [← toMeasure_toLocallyFinite, toLocallyFinite_vadd, LocallyFiniteMeasure.toMeasure_vadd,
     toMeasure_toLocallyFinite]
 
-/-- Translation of point measures is an additive action of `G`, the restriction of the action on
-locally finite measures. -/
+/-- Translation of point measures is an additive action of {lean}`G`, the restriction of the action
+on locally finite measures. -/
 instance : AddAction G (PointMeasure G) where
   zero_vadd ξ := toLocallyFinite_injective (by rw [toLocallyFinite_vadd, zero_vadd])
   add_vadd x y ξ := toLocallyFinite_injective (by simp only [toLocallyFinite_vadd, add_vadd])
 
-/-- The translate `x +ᵥ ξ` counts in `A` the points of `ξ` in `A + x = (· + x) '' A`; no
-measurability of `A` is needed. -/
+/-- The translate {lean}`x +ᵥ ξ` counts in {lean}`A` the points of {lean}`ξ` in
+$`A + x = (\cdot + x) '' A`; no measurability of {lean}`A` is needed. -/
 @[simp]
 theorem count_vadd (x : G) (ξ : PointMeasure G) (A : Set G) :
     (x +ᵥ ξ).count A = ξ.count ((· + x) '' A) := by
@@ -96,7 +102,8 @@ theorem count_vadd (x : G) (ξ : PointMeasure G) (A : Set G) :
     LocallyFiniteMeasure.vadd_apply, toMeasure_toLocallyFinite, image_add_right]
   simp only [sub_eq_add_neg]
 
-/-- Translating the one-point configuration at `y` by `x` moves the point to `y - x`. -/
+/-- Translating the one-point configuration at {lean}`y` by {lean}`x` moves the point to $`y - x`.
+-/
 @[simp]
 theorem vadd_dirac (x y : G) : x +ᵥ PointMeasure.dirac y = PointMeasure.dirac (y - x) :=
   ext (by rw [toMeasure_vadd, toMeasure_dirac, toMeasure_dirac,
@@ -113,8 +120,9 @@ end PointMeasure
 variable {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [AddGroup G]
   [IsTopologicalAddGroup G]
 
-/-- **The translation action on point measures is jointly measurable** when subtraction is
-jointly measurable and `G` is σ-compact: `(x, ξ) ↦ x +ᵥ ξ` is measurable. -/
+/-- *The translation action on point measures is jointly measurable* when subtraction is jointly
+measurable and {lean}`G` is σ-compact: {lean}`fun (x : G) (ξ : PointMeasure G) => x +ᵥ ξ` is
+measurable. -/
 theorem measurable_vadd_pointMeasure [MeasurableSub₂ G] [SigmaCompactSpace G] :
     Measurable fun p : G × PointMeasure G => p.1 +ᵥ p.2 := by
   refine PointMeasure.measurable_iff.2 (Measure.measurable_of_measurable_coe _ fun B hB => ?_)

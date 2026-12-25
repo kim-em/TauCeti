@@ -11,73 +11,82 @@ public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 public import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.Probability.Kernel.Disintegration.Countable
 import TauCeti.MeasureTheory.Measure.ProductKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing transport plans
 
-Two transport plans that share an intermediate marginal can be realised simultaneously: if `π` is a
-measure on `X × Y` whose second marginal agrees with the first marginal of a measure `σ` on
-`Y × Z`, then there is a measure `γ` on `X × Y × Z` whose `(X, Y)`-marginal is `π` and whose
-`(Y, Z)`-marginal is `σ`. This is the gluing lemma, and it is what lets transport costs be composed
-— it is the measure-theoretic input to the triangle inequality for Wasserstein distances and to
-the composition of couplings.
+Two transport plans that share an intermediate marginal can be realised simultaneously: if $`\pi` is
+a measure on $`X \times Y` whose second marginal agrees with the first marginal of a measure
+$`\sigma` on $`Y \times Z`, then there is a measure $`\gamma` on $`X \times Y \times Z` whose
+$`(X, Y)`-marginal is $`\pi` and whose $`(Y, Z)`-marginal is $`\sigma`. This is the gluing lemma,
+and it is what lets transport costs be composed — it is the measure-theoretic input to the triangle
+inequality for Wasserstein distances and to the composition of couplings.
 
-The construction is a composition-product against a conditional kernel, so it needs a
-disintegration of one of the two plans. There are two ways to obtain one. Mathlib's regular
-conditional kernel gives it under a standard Borel hypothesis on one of the two *outer* spaces,
-the middle space `Y` then carrying no hypothesis at all. Alternatively, when the *middle* space is
-countable with measurable singletons, `MeasureTheory.Measure.countableCondKernel` gives it with no
-hypothesis on either outer space — the regime the cut distance of the dense graph limit theory
-needs, since its two carriers are arbitrary probability spaces.
+The construction is a composition-product against a conditional kernel, so it needs a disintegration
+of one of the two plans. There are two ways to obtain one. Mathlib's regular conditional kernel
+gives it under a standard Borel hypothesis on one of the two _outer_ spaces, the middle space $`Y`
+then carrying no hypothesis at all. Alternatively, when the _middle_ space is countable with
+measurable singletons, {name}`MeasureTheory.Measure.countableCondKernel` gives it with no hypothesis
+on either outer space — the regime the cut distance of the dense graph limit theory needs, since its
+two carriers are arbitrary probability spaces.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.glue π κ` — the measure on `X × Y × Z` obtained by extending a measure
-  `π : Measure (X × Y)` along a kernel `κ : Kernel Y Z` acting on the middle coordinate. It is the
-  associated right-nested form of `π ⊗ₘ Kernel.prodMkLeft X κ`.
+* $`\operatorname{glue}(\pi, \kappa)` — the measure on $`X \times Y \times Z` obtained by extending
+  a measure $`\pi` on $`X \times Y` along a kernel $`\kappa` from $`Y` to $`Z` acting on the middle
+  coordinate. It is the associated right-nested form of $`\pi \otimes_m`
+  {name}`ProbabilityTheory.Kernel.prodMkLeft` $`X` $`\kappa`.
 
 ## Main statements
 
-* `MeasureTheory.Measure.map_prodMap_id_fst_glue` — the `(X, Y)`-marginal of `π.glue κ` is `π`;
-* `MeasureTheory.Measure.snd_glue` — its `(Y, Z)`-marginal is `π.snd ⊗ₘ κ`;
-* `MeasureTheory.Measure.lintegral_glue` — the iterated-integral formula against `π.glue κ`;
-* `MeasureTheory.Measure.glue_deterministic` — gluing against a deterministic kernel is a
+* {forward}`MeasureTheory.Measure.map_prodMap_id_fst_glue` — the $`(X, Y)`-marginal of
+  $`\operatorname{glue}(\pi, \kappa)` is $`\pi`;
+* {forward}`MeasureTheory.Measure.snd_glue` — its $`(Y, Z)`-marginal is
+  $`\operatorname{snd}(\pi) \otimes_m \kappa`;
+* {forward}`MeasureTheory.Measure.lintegral_glue` — the iterated-integral formula against
+  $`\operatorname{glue}(\pi, \kappa)`;
+* {forward}`MeasureTheory.Measure.glue_deterministic` — gluing against a deterministic kernel is a
   pushforward, so a graph plan glues without adding randomness;
-* `MeasureTheory.Measure.exists_glue_of_standardBorel_right` and
-  `MeasureTheory.Measure.exists_glue_of_standardBorel_left` — **the gluing lemma**, in the two
-  regimes obtained by disintegrating `σ` over `Y` (which needs `Z` standard Borel) and by
-  disintegrating `π` over `Y` (which needs `X` standard Borel);
-* `MeasureTheory.Measure.exists_glue_of_fst_eq` — the gluing lemma for two plans out of a common
-  first space, realising both on `X × Y × Z`;
-* `MeasureTheory.Measure.exists_glue_pi_of_fst_eq` — the same for finitely many plans out of a
-  common first space, realising all of them on `X × ∀ i, Y i`;
-* `MeasureTheory.Measure.exists_glue_of_countable_middle` — **the gluing lemma over a countable
-  middle space**, which needs nothing of either outer space;
-* `MeasureTheory.Measure.exists_comp_of_exists_glue` — the composition of plans read off a glued
-  measure, with `MeasureTheory.Measure.exists_comp_of_standardBorel_right`,
-  `MeasureTheory.Measure.exists_comp_of_standardBorel_left` and
-  `MeasureTheory.Measure.exists_comp_of_countable_middle` its three concrete forms;
-* `MeasureTheory.lintegral_map_prodMap_id_snd_le` — the composition estimate: a cost on `X × Z`
-  dominated by the sum of a cost on `X × Y` and a cost on `Y × Z` integrates against the composed
-  plan to at most the sum of the two integrals. This is the mechanism behind the triangle
-  inequality for transport costs, and `MeasureTheory.eLpNorm_map_prodMap_id_snd_le` is its `L^p`
-  form for `1 ≤ p`.
+* {forward}`MeasureTheory.Measure.exists_glue_of_standardBorel_right` and
+  {forward}`MeasureTheory.Measure.exists_glue_of_standardBorel_left` — *the gluing lemma*, in the
+  two regimes obtained by disintegrating $`\sigma` over $`Y` (which needs $`Z` standard Borel) and
+  by disintegrating $`\pi` over $`Y` (which needs $`X` standard Borel);
+* {forward}`MeasureTheory.Measure.exists_glue_of_fst_eq` — the gluing lemma for two plans out of a
+  common first space, realising both on $`X \times Y \times Z`;
+* {forward}`MeasureTheory.Measure.exists_glue_pi_of_fst_eq` — the same for finitely many plans out
+  of a common first space, realising all of them on $`X \times \prod_i Y(i)`;
+* {forward}`MeasureTheory.Measure.exists_glue_of_countable_middle` — *the gluing lemma over a
+  countable middle space*, which needs nothing of either outer space;
+* {forward}`MeasureTheory.Measure.exists_comp_of_exists_glue` — the composition of plans read off a
+  glued measure, with {forward}`MeasureTheory.Measure.exists_comp_of_standardBorel_right`,
+  {forward}`MeasureTheory.Measure.exists_comp_of_standardBorel_left` and
+  {forward}`MeasureTheory.Measure.exists_comp_of_countable_middle` its three concrete forms;
+* {forward}`MeasureTheory.lintegral_map_prodMap_id_snd_le` — the composition estimate: a cost on
+  $`X \times Z` dominated by the sum of a cost on $`X \times Y` and a cost on $`Y \times Z`
+  integrates against the composed plan to at most the sum of the two integrals. This is the
+  mechanism behind the triangle inequality for transport costs, and
+  {forward}`MeasureTheory.eLpNorm_map_prodMap_id_snd_le` is its $`L^p` form for $`1 \le p`.
 
 ## Implementation notes
 
-Marginals of a measure on `X × Y × Z` are written as pushforwards along `Prod.map id Prod.fst`
-(the `(X, Y)`-marginal), `Prod.map id Prod.snd` (the `(X, Z)`-marginal) and `Prod.snd` (the
-`(Y, Z)`-marginal, which is `MeasureTheory.Measure.snd`).
+Marginals of a measure on $`X \times Y \times Z` are written as pushforwards along
+{lean}`Prod.map id Prod.fst` (the $`(X, Y)`-marginal), {lean}`Prod.map id Prod.snd` (the
+$`(X, Z)`-marginal) and {name}`Prod.snd` (the $`(Y, Z)`-marginal, which is
+{name}`MeasureTheory.Measure.snd`).
 
-The hypothesis relating the two plans is stated as `π.snd = σ.fst` rather than through a coupling
-predicate: gluing needs neither of the two outer marginals, only the agreement of the middle one,
-and stating it this way keeps the theorems usable by any packaging of couplings built on
-`MeasureTheory.Measure.fst`/`MeasureTheory.Measure.snd`.
+The hypothesis relating the two plans is stated as
+$`\operatorname{snd}(\pi) = \operatorname{fst}(\sigma)` rather than through a coupling predicate:
+gluing needs neither of the two outer marginals, only the agreement of the middle one, and stating
+it this way keeps the theorems usable by any packaging of couplings built on
+{name}`MeasureTheory.Measure.fst`/{name}`MeasureTheory.Measure.snd`.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
-  Lemma 7.6 (Gluing lemma), and *Optimal Transport: Old and New*, Grundlehren 338, 2009,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
+  Lemma 7.6 (Gluing lemma), and _Optimal Transport: Old and New_, Grundlehren 338, 2009,
   Chapter 1. Both state it for three Polish probability spaces; the versions here ask for a
   standard Borel structure on one outer space only — or, in the countable-middle version, for
   nothing at all on the outer spaces — and no normalisation of the plans.
@@ -97,15 +106,16 @@ namespace Measure
 
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
 
-/-- The gluing of a measure `π` on `X × Y` with a kernel `κ : Kernel Y Z` along the middle
-coordinate: the measure on `X × Y × Z` which draws `(x, y)` from `π` and then `z` from `κ y`.
+/-- The gluing of a measure {lean}`π` on $`X \times Y` with a kernel {lean}`κ : Kernel Y Z` along
+the middle coordinate: the measure on $`X \times Y \times Z` which draws $`(x, y)` from {lean}`π`
+and then $`z` from $`\kappa y`.
 
-For an s-finite `π` and a Markov kernel `κ` its `(X, Y)`-marginal is `π`
-(`MeasureTheory.Measure.map_prodMap_id_fst_glue`), and for an s-finite kernel `κ` its
-`(Y, Z)`-marginal is `π.snd ⊗ₘ κ` (`MeasureTheory.Measure.snd_glue`), so choosing `κ` to be a
-conditional kernel of a second plan `σ` glues `π` and `σ`. The definition takes any kernel: for one
-that is not Markov the first marginal need not be `π`, and the zero kernel glues every `π` to
-`0`. -/
+For an s-finite {lean}`π` and a Markov kernel {lean}`κ` its $`(X, Y)`-marginal is {lean}`π`
+({forward}`MeasureTheory.Measure.map_prodMap_id_fst_glue`), and for an s-finite kernel {lean}`κ` its
+$`(Y, Z)`-marginal is {lean}`π.snd ⊗ₘ κ` ({forward}`MeasureTheory.Measure.snd_glue`), so choosing
+{lean}`κ` to be a conditional kernel of a second plan $`\sigma` glues {lean}`π` and $`\sigma`. The
+definition takes any kernel: for one that is not Markov the first marginal need not be {lean}`π`,
+and the zero kernel glues every {lean}`π` to $`0`. -/
 def glue (π : Measure (X × Y)) (κ : Kernel Y Z) : Measure (X × Y × Z) :=
   (π ⊗ₘ Kernel.prodMkLeft X κ).map MeasurableEquiv.prodAssoc
 
@@ -135,7 +145,7 @@ instance instIsProbabilityMeasureGlue [IsProbabilityMeasure π] [IsMarkovKernel 
   rw [glue]
   infer_instance
 
-/-- The `(X, Y)`-marginal of a gluing is the plan it extends. -/
+/-- The $`(X, Y)`-marginal of a gluing is the plan it extends. -/
 @[simp]
 theorem map_prodMap_id_fst_glue [SFinite π] [IsMarkovKernel κ] :
     (π.glue κ).map (Prod.map id Prod.fst) = π := by
@@ -144,7 +154,7 @@ theorem map_prodMap_id_fst_glue [SFinite π] [IsMarkovKernel κ] :
   rw [glue, map_map (measurable_id.prodMap measurable_fst) MeasurableEquiv.prodAssoc.measurable, h]
   exact fst_compProd π _
 
-/-- The `(Y, Z)`-marginal of a gluing is the composition-product of the middle marginal with the
+/-- The $`(Y, Z)`-marginal of a gluing is the composition-product of the middle marginal with the
 kernel. -/
 @[simp]
 theorem snd_glue [SFinite π] : (π.glue κ).snd = π.snd ⊗ₘ κ := by
@@ -168,7 +178,7 @@ theorem snd_glue [SFinite π] : (π.glue κ).snd = π.snd ⊗ₘ κ := by
         rfl
     _ = π.snd ⊗ₘ κ := π.map_prodMap_compProd_comap κ measurable_snd
 
-/-- The `X`-marginal of a gluing is the `X`-marginal of the plan it extends. -/
+/-- The {lean}`X`-marginal of a gluing is the {lean}`X`-marginal of the plan it extends. -/
 @[simp]
 theorem fst_glue [SFinite π] [IsMarkovKernel κ] : (π.glue κ).fst = π.fst := by
   have h : (Prod.fst : X × Y → X) ∘ Prod.map (id : X → X) (Prod.fst : Y × Z → Y)
@@ -196,8 +206,8 @@ section Gluing
 
 variable (σ : Measure (Y × Z))
 
-/-- Gluing `π` against a conditional kernel of `σ` recovers `σ` as the `(Y, Z)`-marginal, as soon
-as the two plans share their middle marginal. -/
+/-- Gluing {lean}`π` against a conditional kernel of {lean}`σ` recovers {lean}`σ` as the
+$`(Y, Z)`-marginal, as soon as the two plans share their middle marginal. -/
 theorem snd_glue_condKernel [StandardBorelSpace Z] [Nonempty Z] [IsFiniteMeasure σ]
     (hπσ : π.snd = σ.fst) : (π.glue σ.condKernel).snd = σ := by
   have : IsFiniteMeasure π := ⟨by
@@ -205,14 +215,15 @@ theorem snd_glue_condKernel [StandardBorelSpace Z] [Nonempty Z] [IsFiniteMeasure
     exact measure_lt_top _ _⟩
   rw [snd_glue, hπσ, disintegrate]
 
-/-- **The gluing lemma**, obtained by disintegrating the second plan over the middle space.
+/-- *The gluing lemma*, obtained by disintegrating the second plan over the middle space.
 
-Two plans sharing a middle marginal, `π.snd = σ.fst`, admit a joint law on `X × Y × Z` with `π` and
-`σ` as its two consecutive two-coordinate marginals. Only the last space is assumed standard Borel;
-the middle space `Y` carries no hypothesis.
+Two plans sharing a middle marginal, {lean}`π.snd = σ.fst`, admit a joint law on
+$`X \times Y \times Z` with {lean}`π` and {lean}`σ` as its two consecutive two-coordinate marginals.
+Only the last space is assumed standard Borel; the middle space {lean}`Y` carries no hypothesis.
 
-When `Z` is nonempty, the explicit witness is `π.glue σ.condKernel`; use it instead of this
-statement when the probability-measure or finiteness instances of the glued measure are needed. -/
+When {lean}`Z` is nonempty, the explicit witness is {name}`MeasureTheory.Measure.glue` {lean}`π`
+({name}`MeasureTheory.Measure.condKernel` {lean}`σ`); use it instead of this statement when the
+probability-measure or finiteness instances of the glued measure are needed. -/
 theorem exists_glue_of_standardBorel_right [StandardBorelSpace Z] [IsFiniteMeasure σ]
     (hπσ : π.snd = σ.fst) :
     ∃ γ : Measure (X × Y × Z), γ.map (Prod.map id Prod.fst) = π ∧ γ.snd = σ := by
@@ -229,11 +240,11 @@ theorem exists_glue_of_standardBorel_right [StandardBorelSpace Z] [IsFiniteMeasu
   · let _ := hZ
     exact ⟨π.glue σ.condKernel, map_prodMap_id_fst_glue π _, snd_glue_condKernel π σ hπσ⟩
 
-/-- **The gluing lemma**, obtained by disintegrating the first plan over the middle space.
+/-- *The gluing lemma*, obtained by disintegrating the first plan over the middle space.
 
-This is the mirror image of `MeasureTheory.Measure.exists_glue_of_standardBorel_right`: it assumes
-the *first* space standard Borel instead of the last one. Neither version implies the other, and
-the middle space `Y` again carries no hypothesis. -/
+This is the mirror image of {name}`MeasureTheory.Measure.exists_glue_of_standardBorel_right`: it
+assumes the _first_ space standard Borel instead of the last one. Neither version implies the other,
+and the middle space {lean}`Y` again carries no hypothesis. -/
 theorem exists_glue_of_standardBorel_left [StandardBorelSpace X] [IsFiniteMeasure π]
     (hπσ : π.snd = σ.fst) :
     ∃ γ : Measure (X × Y × Z), γ.map (Prod.map id Prod.fst) = π ∧ γ.snd = σ := by
@@ -271,13 +282,13 @@ theorem exists_glue_of_standardBorel_left [StandardBorelSpace X] [IsFiniteMeasur
       ← map_map measurable_swap (measurable_id.prodMap measurable_fst), map_prodMap_id_fst_glue,
       hswapσ]
 
-/-- **The gluing lemma along a shared first marginal.**
+/-- *The gluing lemma along a shared first marginal.*
 
-Two plans out of a common space, `π` on `X × Y` and `ρ` on `X × Z` with `π.fst = ρ.fst`, admit a
-joint law on `X × Y × Z` whose `(X, Y)`-marginal is `π` and whose `(X, Z)`-marginal is `ρ`. Only
-the last space is assumed standard Borel. Compare
-`MeasureTheory.Measure.exists_glue_of_standardBorel_right`, where the shared space is the middle
-one. -/
+Two plans out of a common space, {lean}`π` on $`X \times Y` and {lean}`ρ` on $`X \times Z` with
+{lean}`π.fst = ρ.fst`, admit a joint law on $`X \times Y \times Z` whose $`(X, Y)`-marginal is
+{lean}`π` and whose $`(X, Z)`-marginal is {lean}`ρ`. Only the last space is assumed standard Borel.
+Compare {name}`MeasureTheory.Measure.exists_glue_of_standardBorel_right`, where the shared space is
+the middle one. -/
 theorem exists_glue_of_fst_eq [StandardBorelSpace Z]
     {ρ : Measure (X × Z)} [IsFiniteMeasure ρ] (hπρ : π.fst = ρ.fst) :
     ∃ γ : Measure (X × Y × Z),
@@ -294,12 +305,12 @@ theorem exists_glue_of_fst_eq [StandardBorelSpace Z]
         (fun q : Y × X × Z ↦ (q.2.1, q.1, q.2.2)) = Prod.snd := rfl
     rw [map_map (measurable_id.prodMap measurable_snd) (by fun_prop), h, ← snd, hγρ]
 
-/-- **The gluing lemma for finitely many plans out of a common space.**
+/-- *The gluing lemma for finitely many plans out of a common space.*
 
-Plans `π i` on `X × Y i`, indexed by a finite type and sharing their first marginal `ν`, admit a
-joint law on `X × ∀ i, Y i` with first marginal `ν` whose `(X, Y i)`-marginal is `π i` for every
-`i`. Only the spaces `Y i` are assumed standard Borel. Compare
-`MeasureTheory.Measure.exists_glue_of_fst_eq`, the case of two plans. -/
+Plans $`\pi i` on $`X \times Y i`, indexed by a finite type and sharing their first marginal
+{lean}`ν`, admit a joint law on {lean}`X × ∀ i, Y i` with first marginal {lean}`ν` whose
+$`(X, Y(i))`-marginal is $`\pi i` for every $`i`. Only the spaces $`Y(i)` are assumed standard
+Borel. Compare {name}`MeasureTheory.Measure.exists_glue_of_fst_eq`, the case of two plans. -/
 theorem exists_glue_pi_of_fst_eq {ι : Type*} [Finite ι]
     {Y : ι → Type*} [∀ i, MeasurableSpace (Y i)] [∀ i, StandardBorelSpace (Y i)]
     {ν : Measure X} [IsFiniteMeasure ν] {π : ∀ i, Measure (X × Y i)} (hπ : ∀ i, (π i).fst = ν) :
@@ -335,8 +346,9 @@ theorem exists_glue_pi_of_fst_eq {ι : Type*} [Finite ι]
 
 /-! ### Gluing over a countable middle space -/
 
-/-- Gluing `π` against the conditional kernel of `σ` over a countable middle space recovers `σ` as
-the `(Y, Z)`-marginal, as soon as the two plans share their middle marginal. -/
+/-- Gluing {lean}`π` against the conditional kernel of {lean}`σ` over a countable middle space
+recovers {lean}`σ` as the $`(Y, Z)`-marginal, as soon as the two plans share their middle marginal.
+-/
 theorem snd_glue_countableCondKernel [Countable Y] [MeasurableSingletonClass Y] [Nonempty Z]
     [IsFiniteMeasure σ] (hπσ : π.snd = σ.fst) :
     (π.glue σ.countableCondKernel).snd = σ := by
@@ -345,18 +357,20 @@ theorem snd_glue_countableCondKernel [Countable Y] [MeasurableSingletonClass Y] 
     exact measure_lt_top _ _⟩
   rw [snd_glue, hπσ, disintegrate]
 
-/-- **The gluing lemma over a countable middle space.**
+/-- *The gluing lemma over a countable middle space.*
 
-Two plans sharing a middle marginal, `π.snd = σ.fst`, admit a joint law on `X × Y × Z` with `π`
-and `σ` as its two consecutive two-coordinate marginals, as soon as the middle space `Y` is
-countable with measurable singletons. Neither outer space carries any hypothesis — in particular
-neither is assumed standard Borel, so this is not a special case of either
-`MeasureTheory.Measure.exists_glue_of_standardBorel_right` or
-`MeasureTheory.Measure.exists_glue_of_standardBorel_left`, and conversely neither of those covers
-it.
+Two plans sharing a middle marginal, {lean}`π.snd = σ.fst`, admit a joint law on
+$`X \times Y \times Z` with {lean}`π` and {lean}`σ` as its two consecutive two-coordinate marginals,
+as soon as the middle space {lean}`Y` is countable with measurable singletons. Neither outer space
+carries any hypothesis — in particular neither is assumed standard Borel, so this is not a special
+case of either {name}`MeasureTheory.Measure.exists_glue_of_standardBorel_right` or
+{name}`MeasureTheory.Measure.exists_glue_of_standardBorel_left`, and conversely neither of those
+covers it.
 
-When `Z` is nonempty the explicit witness is `π.glue σ.countableCondKernel`; use it instead of this
-statement when the probability-measure or finiteness instances of the glued measure are needed. -/
+When {lean}`Z` is nonempty the explicit witness is {name}`MeasureTheory.Measure.glue` {lean}`π`
+({name}`MeasureTheory.Measure.countableCondKernel` {lean}`σ`); use it instead of this statement when
+the probability-measure or finiteness instances of the glued measure are needed.
+-/
 theorem exists_glue_of_countable_middle [Countable Y] [MeasurableSingletonClass Y]
     [IsFiniteMeasure σ] (hπσ : π.snd = σ.fst) :
     ∃ γ : Measure (X × Y × Z), γ.map (Prod.map id Prod.fst) = π ∧ γ.snd = σ := by
@@ -383,13 +397,13 @@ section CostEstimates
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
   {π : Measure (X × Y)} {σ : Measure (Y × Z)} {γ : Measure (X × Y × Z)}
 
-/-- The composition estimate. If a cost on `X × Z` is dominated pointwise by the sum of a cost on
-`X × Y` and a cost on `Y × Z`, then the composition of two glued plans costs at most the sum of
-their two costs.
+/-- The composition estimate. If a cost on $`X \times Z` is dominated pointwise by the sum of a cost
+on $`X \times Y` and a cost on $`Y \times Z`, then the composition of two glued plans costs at most
+the sum of their two costs.
 
-This is the mechanism behind the triangle inequality for transport costs: taking `c`, `c₁` and `c₂`
-to be a ground distance recovers `d (x, z) ≤ d (x, y) + d (y, z)`, and the glued measure is what
-lets the three integrals be compared on a common space. -/
+This is the mechanism behind the triangle inequality for transport costs: taking {lean}`c`,
+{lean}`c₁` and {lean}`c₂` to be a ground distance recovers $`d (x, z) \le d (x, y) + d (y, z)`, and
+the glued measure is what lets the three integrals be compared on a common space. -/
 theorem lintegral_map_prodMap_id_snd_le (hγπ : γ.map (Prod.map id Prod.fst) = π)
     (hγσ : γ.snd = σ) {c : X × Z → ℝ≥0∞} {c₁ : X × Y → ℝ≥0∞} {c₂ : Y × Z → ℝ≥0∞}
     (hc₁ : Measurable c₁) (hc₂ : Measurable c₂)
@@ -405,12 +419,13 @@ theorem lintegral_map_prodMap_id_snd_le (hγπ : γ.map (Prod.map id Prod.fst) =
         rw [← hγπ, ← hγσ, lintegral_map hc₁ (measurable_id.prodMap measurable_fst),
           Measure.snd, lintegral_map hc₂ measurable_snd]
 
-/-- The `L^p` composition estimate. For `1 ≤ p`, if a cost on `X × Z` is dominated pointwise by the
-sum of a cost on `X × Y` and a cost on `Y × Z`, then its `L^p` seminorm against the composition of
-two glued plans is at most the sum of the `L^p` seminorms of the two costs against the plans.
+/-- The $`L^p` composition estimate. For $`1 \le p`, if a cost on $`X \times Z` is dominated
+pointwise by the sum of a cost on $`X \times Y` and a cost on $`Y \times Z`, then its $`L^p`
+seminorm against the composition of two glued plans is at most the sum of the $`L^p` seminorms of
+the two costs against the plans.
 
-This is the `L^p` form of `MeasureTheory.lintegral_map_prodMap_id_snd_le`, and the mechanism
-behind the triangle inequality for `L^p` transport distances. -/
+This is the $`L^p` form of {name}`MeasureTheory.lintegral_map_prodMap_id_snd_le`, and the mechanism
+behind the triangle inequality for $`L^p` transport distances. -/
 theorem eLpNorm_map_prodMap_id_snd_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hγπ : γ.map (Prod.map id Prod.fst) = π) (hγσ : γ.snd = σ) {c : X × Z → ℝ≥0∞}
     {c₁ : X × Y → ℝ≥0∞} {c₂ : Y × Z → ℝ≥0∞} (hc : Measurable c) (hc₁ : Measurable c₁)
@@ -436,7 +451,7 @@ section Comp
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
   {γ : Measure (X × Y × Z)} {π : Measure (X × Y)} {σ : Measure (Y × Z)}
 
-/-- The composition of two plans is the `(X, Z)`-marginal of a glued measure. Its first marginal is
+/-- The composition of two plans is the $`(X, Z)`-marginal of a glued measure. Its first marginal is
 the first marginal of the first plan. -/
 theorem fst_map_prodMap_id_snd (hγπ : γ.map (Prod.map id Prod.fst) = π) :
     (γ.map (Prod.map id Prod.snd)).fst = π.fst := by
@@ -454,16 +469,16 @@ theorem snd_map_prodMap_id_snd (hγσ : γ.snd = σ) :
   rw [← hγσ, snd, snd, map_map measurable_snd (measurable_id.prodMap measurable_snd), snd,
     map_map measurable_snd measurable_snd, h]
 
-/-- The composition of two plans, read off a glued measure: the `(X, Z)`-marginal of a gluing of
-`π` and `σ` has the outer marginals of `π` and `σ`. -/
+/-- The composition of two plans, read off a glued measure: the $`(X, Z)`-marginal of a gluing of
+{lean}`π` and {lean}`σ` has the outer marginals of {lean}`π` and {lean}`σ`. -/
 theorem exists_comp_of_exists_glue
     (h : ∃ γ : Measure (X × Y × Z), γ.map (Prod.map id Prod.fst) = π ∧ γ.snd = σ) :
     ∃ ζ : Measure (X × Z), ζ.fst = π.fst ∧ ζ.snd = σ.snd :=
   let ⟨γ, hγπ, hγσ⟩ := h
   ⟨γ.map (Prod.map id Prod.snd), fst_map_prodMap_id_snd hγπ, snd_map_prodMap_id_snd hγσ⟩
 
-/-- The composed plan of `MeasureTheory.Measure.exists_comp_of_exists_glue`, together with the cost
-estimate of `MeasureTheory.lintegral_map_prodMap_id_snd_le`. -/
+/-- The composed plan of {name}`MeasureTheory.Measure.exists_comp_of_exists_glue`, together with the
+cost estimate of {name}`MeasureTheory.lintegral_map_prodMap_id_snd_le`. -/
 theorem exists_comp_lintegral_le_of_exists_glue
     (h : ∃ γ : Measure (X × Y × Z), γ.map (Prod.map id Prod.fst) = π ∧ γ.snd = σ)
     {c : X × Z → ℝ≥0∞} {c₁ : X × Y → ℝ≥0∞} {c₂ : Y × Z → ℝ≥0∞}

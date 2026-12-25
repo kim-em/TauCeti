@@ -11,12 +11,14 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Exponential weighting of measures with a uniform interval bound
 
-A family of measures on the real line with a common bound on the mass of every unit interval
-becomes a uniformly bounded tight family after multiplication by `exp (-|x|)`. The estimate
-uses the summable geometric bounds on the shells `n ≤ |x| ≤ n + 1`; no finiteness of the original
+A family of measures on the real line with a common bound on the mass of every unit interval becomes
+a uniformly bounded tight family after multiplication by $`\exp (-|x|)`. The estimate uses the
+summable geometric bounds on the shells $`n \le |x| \le n + 1`; no finiteness of the original
 measures is required.
 -/
 
@@ -75,7 +77,7 @@ private theorem exp_neg_abs_tail_bound (μ : Measure ℝ) (C : ℝ≥0)
     (tsum_le_tsum fun n ↦ exp_neg_abs_shell_bound μ C hμ (n + N)))
 
 /-- A common bound on the mass of unit intervals gives uniformly bounded total mass and
-tightness after weighting every measure by `exp (-|x|)`. -/
+tightness after weighting every measure by $`\exp (-|x|)`. -/
 theorem exists_bound_isTightMeasureSet_withDensity_exp_neg_abs {ι : Type*}
     (μ : ι → Measure ℝ) (C : ℝ≥0) (hμ : ∀ i a, μ i (Icc a (a + 1)) ≤ C) :
     ∃ B : ℝ≥0,

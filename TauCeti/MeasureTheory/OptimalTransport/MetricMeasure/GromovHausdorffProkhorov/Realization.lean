@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovHausdorffProkhorov.Cost
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact realizations of finite metric couplings
@@ -21,8 +24,8 @@ is proved here. The cross distances are extended-valued, with finiteness supplie
 
 ## Main result
 
-* `TauCeti.exists_compact_realization`: a finite metric coupling of compact spaces has a compact
-  metric realization whose Gromov–Hausdorff–Prokhorov cost is at most the coupling's cost.
+* {forward}`TauCeti.exists_compact_realization`: a finite metric coupling of compact spaces has a
+  compact metric realization whose Gromov–Hausdorff–Prokhorov cost is at most the coupling's cost.
 -/
 
 public section

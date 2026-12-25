@@ -8,48 +8,54 @@ module
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import TauCeti.MeasureTheory.Function.Lusin
 public import TauCeti.Topology.Semicontinuity.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity of a lower semicontinuous integrand in the measure
 
-Fix a lower semicontinuous `f : Ω → ℝ≥0∞` on a pseudometric space. This file proves that the
-pairing `μ ↦ ∫⁻ x, f x ∂μ` is lower semicontinuous for the weak topology on `FiniteMeasure Ω` and
-on `ProbabilityMeasure Ω`, together with the two consequences the direct method of the calculus of
-variations runs on: the `liminf` inequality along a weakly convergent family, and attainment of the
-infimum on a nonempty compact set of measures.
+Fix a lower semicontinuous $`f : \Omega \to \mathbb{R}\ge0\infty` on a pseudometric space. This file
+proves that the pairing $`\mu \mapsto \int^{-} f(x) \, \partial\mu` is lower semicontinuous for the
+weak topology on {name}`MeasureTheory.FiniteMeasure` Ω and on
+{name}`MeasureTheory.ProbabilityMeasure` Ω, together with the two consequences the direct method of
+the calculus of variations runs on: the $`\liminf` inequality along a weakly convergent family, and
+attainment of the infimum on a nonempty compact set of measures.
 
-For a bounded continuous integrand the pairing is *continuous* — that is what the weak topology is
+For a bounded continuous integrand the pairing is _continuous_ — that is what the weak topology is
 defined by. The content here is that dropping boundedness and continuity down to lower
 semicontinuity costs exactly one half of that continuity, and no integrability hypothesis at all:
-the value `∞` is allowed on both sides.
+the value $`\infty` is allowed on both sides.
 
 ## Main results
 
-* `TauCeti.lowerSemicontinuous_lintegral_finiteMeasure` and
-  `TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`: the pairing is lower semicontinuous.
-* `TauCeti.le_liminf_lintegral_of_tendsto_probabilityMeasure` and
-  `TauCeti.le_liminf_lintegral_of_tendsto_finiteMeasure`: the `liminf` form along a weakly
-  convergent family.
-* `TauCeti.exists_isMinOn_lintegral`: a nonempty compact set of probability measures contains one
-  minimising the integral, with no finiteness assumption on the minimum value.
-* `TauCeti.isClosed_setOfPred_lintegral_le_finiteMeasure` and
-  `TauCeti.isClosed_setOfPred_lintegral_le_probabilityMeasure`: the sublevel sets of the pairing
-  are closed.
-* `TauCeti.lintegral_le_of_tendsto_finiteMeasure`: an eventual upper bound on the integrals along
-  a weakly convergent family bounds the integral against the limit.
-* `TauCeti.lowerSemicontinuousOn_lintegral_comp`: for `h` lower semicontinuous and `Φ` arbitrary,
-  `μ ↦ ∫⁻ x, h (Φ x) ∂μ` is lower semicontinuous on a set of finite or probability measures when
-  `Φ` is continuous on closed sets of uniformly almost full mass.
+* {forward}`TauCeti.lowerSemicontinuous_lintegral_finiteMeasure` and
+  {forward}`TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`: the pairing is lower
+  semicontinuous.
+* {forward}`TauCeti.le_liminf_lintegral_of_tendsto_probabilityMeasure` and
+  {forward}`TauCeti.le_liminf_lintegral_of_tendsto_finiteMeasure`: the $`\liminf` form along a
+  weakly convergent family.
+* {forward}`TauCeti.exists_isMinOn_lintegral`: a nonempty compact set of probability measures
+  contains one minimising the integral, with no finiteness assumption on the minimum value.
+* {forward}`TauCeti.isClosed_setOfPred_lintegral_le_finiteMeasure` and
+  {forward}`TauCeti.isClosed_setOfPred_lintegral_le_probabilityMeasure`: the sublevel sets of the
+  pairing are closed.
+* {forward}`TauCeti.lintegral_le_of_tendsto_finiteMeasure`: an eventual upper bound on the integrals
+  along a weakly convergent family bounds the integral against the limit.
+* {forward}`TauCeti.lowerSemicontinuousOn_lintegral_comp`: for $`h` lower semicontinuous and $`\Phi`
+  arbitrary, $`\mu \mapsto \int^{-} h(\Phi(x)) \, \partial\mu` is lower semicontinuous on a set of
+  finite or probability measures when $`\Phi` is continuous on closed sets of uniformly almost full
+  mass.
 
 ## Implementation notes
 
-The proof is the standard monotone-approximation argument: `TauCeti.lscApprox` writes `f` as the
-pointwise supremum of an increasing sequence of bounded continuous `ℝ≥0`-valued functions, the
-monotone convergence theorem turns that into a supremum of integrals, each summand is continuous in
-the measure because it is a weak-topology test function, and a supremum of continuous functions is
-lower semicontinuous.
+The proof is the standard monotone-approximation argument: {name}`TauCeti.lscApprox` writes $`f` as
+the pointwise supremum of an increasing sequence of bounded continuous $`\mathbb{R}\ge0`-valued
+functions, the monotone convergence theorem turns that into a supremum of integrals, each summand is
+continuous in the measure because it is a weak-topology test function, and a supremum of continuous
+functions is lower semicontinuous.
 
-Only `OpensMeasurableSpace Ω` is used on the measurable side: it is what makes a lower
+Only {name}`OpensMeasurableSpace` Ω is used on the measurable side: it is what makes a lower
 semicontinuous function measurable, and Mathlib's weak topology is already available at that
 generality.
 -/
@@ -64,8 +70,8 @@ namespace TauCeti
 variable {Ω : Type*} [PseudoMetricSpace Ω] [MeasurableSpace Ω] [OpensMeasurableSpace Ω]
   {f : Ω → ℝ≥0∞}
 
-/-- Monotone convergence applied to the approximating sequence `TauCeti.lscApprox`: the
-integral of a lower semicontinuous `f` is the supremum of the integrals of bounded continuous
+/-- Monotone convergence applied to the approximating sequence {name}`TauCeti.lscApprox`: the
+integral of a lower semicontinuous {lean}`f` is the supremum of the integrals of bounded continuous
 test functions below it. -/
 theorem lintegral_eq_iSup_lintegral_lscApprox (hf : LowerSemicontinuous f) (μ : Measure Ω) :
     ∫⁻ x, f x ∂μ = ⨆ n : ℕ, ∫⁻ x, (lscApprox f n x : ℝ≥0∞) ∂μ := by
@@ -73,8 +79,8 @@ theorem lintegral_eq_iSup_lintegral_lscApprox (hf : LowerSemicontinuous f) (μ :
     (monotone_coe_lscApprox f)]
   exact lintegral_congr fun x ↦ (iSup_coe_lscApprox (hf x)).symm
 
-/-- Integration of a lower semicontinuous `f : Ω → ℝ≥0∞` is lower semicontinuous in the finite
-measure, for the topology of weak convergence. -/
+/-- Integration of a lower semicontinuous $`f : \Omega \to \mathbb{R}\ge0\infty` is lower
+semicontinuous in the finite measure, for the topology of weak convergence. -/
 theorem lowerSemicontinuous_lintegral_finiteMeasure (hf : LowerSemicontinuous f) :
     LowerSemicontinuous fun μ : FiniteMeasure Ω ↦ ∫⁻ x, f x ∂(μ : Measure Ω) := by
   have h : (fun μ : FiniteMeasure Ω ↦ ∫⁻ x, f x ∂(μ : Measure Ω)) =
@@ -85,8 +91,8 @@ theorem lowerSemicontinuous_lintegral_finiteMeasure (hf : LowerSemicontinuous f)
     (FiniteMeasure.continuous_lintegral_boundedContinuousFunction
       (lscApprox f n)).lowerSemicontinuous
 
-/-- Integration of a lower semicontinuous `f : Ω → ℝ≥0∞` is lower semicontinuous in the
-probability measure, for the topology of weak convergence. -/
+/-- Integration of a lower semicontinuous $`f : \Omega \to \mathbb{R}\ge0\infty` is lower
+semicontinuous in the probability measure, for the topology of weak convergence. -/
 theorem lowerSemicontinuous_lintegral_probabilityMeasure (hf : LowerSemicontinuous f) :
     LowerSemicontinuous fun μ : ProbabilityMeasure Ω ↦ ∫⁻ x, f x ∂(μ : Measure Ω) := by
   convert (lowerSemicontinuous_lintegral_finiteMeasure hf).comp
@@ -95,7 +101,7 @@ theorem lowerSemicontinuous_lintegral_probabilityMeasure (hf : LowerSemicontinuo
   simp only [Function.comp_apply,
     ProbabilityMeasure.toMeasure_comp_toFiniteMeasure_eq_toMeasure]
 
-/-- The `liminf` form of lower semicontinuity: along a weakly convergent family of probability
+/-- The {name}`liminf` form of lower semicontinuity: along a weakly convergent family of probability
 measures, the integral of a lower semicontinuous integrand can only drop in the limit. -/
 theorem le_liminf_lintegral_of_tendsto_probabilityMeasure {γ : Type*} {L : Filter γ}
     {μs : γ → ProbabilityMeasure Ω}
@@ -105,7 +111,7 @@ theorem le_liminf_lintegral_of_tendsto_probabilityMeasure {γ : Type*} {L : Filt
   simpa [Function.comp_def] using h.liminf_le_liminf_comp
     (u := fun ν : ProbabilityMeasure Ω ↦ ∫⁻ x, f x ∂(ν : Measure Ω))
 
-/-- The same `liminf` inequality for a weakly convergent family of finite measures. -/
+/-- The same {name}`liminf` inequality for a weakly convergent family of finite measures. -/
 theorem le_liminf_lintegral_of_tendsto_finiteMeasure {γ : Type*} {L : Filter γ}
     {μs : γ → FiniteMeasure Ω} {μ : FiniteMeasure Ω} (hf : LowerSemicontinuous f)
     (h : Tendsto μs L (𝓝 μ)) :
@@ -127,9 +133,9 @@ theorem isClosed_setOfPred_lintegral_le_probabilityMeasure (hf : LowerSemicontin
     IsClosed {μ : ProbabilityMeasure Ω | ∫⁻ x, f x ∂(μ : Measure Ω) ≤ a} :=
   (lowerSemicontinuous_lintegral_probabilityMeasure hf).isClosed_preimage a
 
-/-- **Upper bounds pass to weak limits.** Along a weakly convergent family of finite measures on a
-nontrivial filter, an eventual upper bound `∫⁻ f ∂μᵢ ≤ C` on the integrals of a lower
-semicontinuous integrand also bounds `∫⁻ f ∂μ`. -/
+/-- *Upper bounds pass to weak limits.* Along a weakly convergent family of finite measures on a
+nontrivial filter, an eventual upper bound $`\int^{-} f \, \partial\mu_i \le C` on the integrals of
+a lower semicontinuous integrand also bounds $`\int^{-} f \, \partial\mu`. -/
 theorem lintegral_le_of_tendsto_finiteMeasure {γ : Type*} {L : Filter γ} [L.NeBot]
     {μs : γ → FiniteMeasure Ω} {μ : FiniteMeasure Ω} (hf : LowerSemicontinuous f)
     (h : Tendsto μs L (𝓝 μ)) {C : ℝ≥0∞} (hC : ∀ᶠ i in L, ∫⁻ x, f x ∂(μs i : Measure Ω) ≤ C) :
@@ -137,9 +143,9 @@ theorem lintegral_le_of_tendsto_finiteMeasure {γ : Type*} {L : Filter γ} [L.Ne
   (isClosed_setOfPred_lintegral_le_finiteMeasure hf C).mem_of_tendsto h hC
 
 /-- The direct method of the calculus of variations for a lower semicontinuous integrand: on a
-nonempty compact set of probability measures, the integral attains its infimum. The minimum value
-is allowed to be `∞`, which happens exactly when every measure in the set gives `f` infinite
-integral. -/
+nonempty compact set of probability measures, the integral attains its infimum. The minimum value is
+allowed to be $`\infty`, which happens exactly when every measure in the set gives {lean}`f`
+infinite integral. -/
 theorem exists_isMinOn_lintegral {K : Set (ProbabilityMeasure Ω)} (hK : K.Nonempty)
     (hKc : IsCompact K) (hf : LowerSemicontinuous f) :
     ∃ μ ∈ K, IsMinOn (fun ν : ProbabilityMeasure Ω ↦ ∫⁻ x, f x ∂(ν : Measure Ω)) K μ :=
@@ -160,19 +166,21 @@ section Lusin
 
 /-! ### Integrands that are continuous only on closed sets of uniformly large mass
 
-An integrand `h ∘ Φ` with `h` lower semicontinuous but `Φ` merely measurable is not lower
-semicontinuous, and its integral is not lower semicontinuous in the measure on all of
-`ProbabilityMeasure Ω`. It still is on a set `S` of measures for which `Φ` is continuous on closed
-sets carrying all but an arbitrarily small part of the mass of every member of `S` at once: the
-uniformity is what lets the exceptional set be ignored along a convergent family. Lusin's theorem
-supplies such closed sets whenever the members of `S` share a fixed image under a map through which
-`Φ` factors, as the squares of the couplings of two fixed marginals do. -/
+An integrand $`h \circ \Phi` with $`h` lower semicontinuous but $`\Phi` merely measurable is not
+lower semicontinuous, and its integral is not lower semicontinuous in the measure on all of
+{lean}`MeasureTheory.ProbabilityMeasure Ω`. It still is on a set $`S` of measures for which $`\Phi`
+is continuous on closed sets carrying all but an arbitrarily small part of the mass of every member
+of $`S` at once: the uniformity is what lets the exceptional set be ignored along a convergent
+family. Lusin's theorem supplies such closed sets whenever the members of $`S` share a fixed image
+under a map through which $`\Phi` factors, as the squares of the couplings of two fixed marginals
+do. -/
 
-/-- **Lower semicontinuity under a uniform Lusin condition.** Let `h : W → ℝ≥0∞` be lower
-semicontinuous, `Φ : Ω → W` arbitrary, and `S` a set of finite measures on `Ω` such that for
-every `ε > 0` some closed set `C`, on which `Φ` is continuous, has complement of mass at most `ε`
-for every member of `S`. Then `μ ↦ ∫⁻ x, h (Φ x) ∂μ` is lower semicontinuous on `S` for the
-weak topology. -/
+/-- *Lower semicontinuity under a uniform Lusin condition.* Let $`h : W \to \mathbb{R}\ge0\infty` be
+lower semicontinuous, $`\Phi : \Omega \to W` arbitrary, and {lean}`S` a set of finite measures on
+{lean}`Ω` such that for every $`\varepsilon > 0` some closed set $`C`, on which {lean}`Φ` is
+continuous, has complement of mass at most $`\varepsilon` for every member of {lean}`S`. Then
+$`\mu \mapsto \int^{-} h(\Phi(x)) \, \partial\mu` is lower semicontinuous on {lean}`S` for the weak
+topology. -/
 theorem lowerSemicontinuousOn_lintegral_comp_finiteMeasure
     {W : Type*} [TopologicalSpace W] {h : W → ℝ≥0∞}
     {Φ : Ω → W} {S : Set (FiniteMeasure Ω)} (hh : LowerSemicontinuous h)
@@ -229,11 +237,12 @@ theorem lowerSemicontinuousOn_lintegral_comp_finiteMeasure
   exact add_le_add hle (hMC.trans ENNReal.mul_div_le)
 
 
-/-- **Lower semicontinuity under a uniform Lusin condition.** Let `h : W → ℝ≥0∞` be lower
-semicontinuous, `Φ : Ω → W` arbitrary, and `S` a set of probability measures on `Ω` such that for
-every `ε > 0` some closed set `C`, on which `Φ` is continuous, has complement of mass at most `ε`
-for every member of `S`. Then `μ ↦ ∫⁻ x, h (Φ x) ∂μ` is lower semicontinuous on `S` for the
-weak topology. -/
+/-- *Lower semicontinuity under a uniform Lusin condition.* Let $`h : W \to \mathbb{R}\ge0\infty` be
+lower semicontinuous, $`\Phi : \Omega \to W` arbitrary, and {lean}`S` a set of probability measures
+on {lean}`Ω` such that for every $`\varepsilon > 0` some closed set $`C`, on which {lean}`Φ` is
+continuous, has complement of mass at most $`\varepsilon` for every member of {lean}`S`. Then
+$`\mu \mapsto \int^{-} h(\Phi(x)) \, \partial\mu` is lower semicontinuous on {lean}`S` for the weak
+topology. -/
 theorem lowerSemicontinuousOn_lintegral_comp {W : Type*} [TopologicalSpace W] {h : W → ℝ≥0∞}
     {Φ : Ω → W} {S : Set (ProbabilityMeasure Ω)} (hh : LowerSemicontinuous h)
     (hΦ : ∀ ε : ℝ≥0∞, ε ≠ 0 →

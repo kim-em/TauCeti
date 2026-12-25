@@ -12,74 +12,83 @@ public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.CyclicalMonotonicity
 -- Proof-only: the order-topology criterion turning a `liminf`/`limsup` sandwich into convergence.
 import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the primal transport problem under varying marginals and costs
 
-A family of transport problems indexed by a filter is *stable* when its optimal values converge to
+A family of transport problems indexed by a filter is _stable_ when its optimal values converge to
 the optimal value of a limiting problem, and its optimal plans accumulate only on optimal plans of
 that limiting problem. This file proves both, from two hypotheses that are stated explicitly rather
 than packaged: a lower bound on the asymptotic cost of weakly convergent feasible families
-(`TauCeti.IsCostLiminfStable`), and an upper bound produced by approximating each limiting plan
-(`TauCeti.HasRecoveryPlans`).
+({forward}`TauCeti.IsCostLiminfStable`), and an upper bound produced by approximating each limiting
+plan ({forward}`TauCeti.HasRecoveryPlans`).
 
 The two hypotheses do exactly one job each, and neither implies the other.
 
-`TauCeti.IsCostLiminfStable` is what makes the limiting value a *lower* bound: it says that along
-any finer filter, a weakly convergent family of feasible plans cannot lose cost in the limit. It
-holds for free when the limiting cost is lower semicontinuous and is dominated by the family
-(`TauCeti.isCostLiminfStable_of_le`), which covers the fixed-cost problem where only the marginals
-move.
+{forward}`TauCeti.IsCostLiminfStable` is what makes the limiting value a _lower_ bound: it says that
+along any finer filter, a weakly convergent family of feasible plans cannot lose cost in the limit.
+It holds for free when the limiting cost is lower semicontinuous and is dominated by the family
+({forward}`TauCeti.isCostLiminfStable_of_le`), which covers the fixed-cost problem where only the
+marginals move.
 
-`TauCeti.HasRecoveryPlans` is what makes the limiting value an *upper* bound: every plan of the
-limiting problem must be reachable, asymptotically and in cost, by feasible plans of the moving
+{forward}`TauCeti.HasRecoveryPlans` is what makes the limiting value an _upper_ bound: every plan of
+the limiting problem must be reachable, asymptotically and in cost, by feasible plans of the moving
 problems. It is a genuine assumption — for a fixed lower semicontinuous cost and weakly converging
-marginals the optimal values can strictly drop in the limit: take `c` to be the indicator of the
-off-diagonal of `ℝ × ℝ`, which is lower semicontinuous, `μs n = δ (1 / (n + 1))` and `νs n = δ 0`;
-every moving problem then has value `1`, while the limiting problem has value `0`. The recovery
-family must converge weakly to the chosen limiting plan as well as satisfy the cost bound.
+marginals the optimal values can strictly drop in the limit: take $`c` to be the indicator of the
+off-diagonal of $`\mathbb{R} \times \mathbb{R}`, which is lower semicontinuous,
+$`\mu_s(n) = \delta(1 / (n + 1))` and $`\nu_s(n) = \delta(0)`; every moving problem then has value
+$`1`, while the limiting problem has value $`0`. The recovery family must converge weakly to the
+chosen limiting plan as well as satisfy the cost bound.
 
-The two bounds are separated on purpose: `TauCeti.transportCost_le_liminf_transportCost` needs the
-liminf hypothesis and compactness, `TauCeti.limsup_transportCost_le_transportCost` needs the
-recovery hypothesis and nothing else, and only `TauCeti.tendsto_transportCost` needs both.
+The two bounds are separated on purpose: {forward}`TauCeti.transportCost_le_liminf_transportCost`
+needs the liminf hypothesis and compactness,
+{forward}`TauCeti.limsup_transportCost_le_transportCost` needs the recovery hypothesis and nothing
+else, and only {forward}`TauCeti.tendsto_transportCost` needs both.
 
-Compactness enters through `TauCeti.exists_isCoupling_tendsto_of_isTightMeasureSet`, proved in
-`TauCeti.MeasureTheory.OptimalTransport.Compactness`: a family of plans whose (varying) marginals
-are tight on a filter tail is relatively compact, and every weak limit along a finer filter is a
-coupling of the limiting marginals. This is the tightness step of the stability argument, and it
-is what lets the arguments run along a filter rather than a sequence: passing to a subsequence is
-replaced by passing to a finer filter.
+Compactness enters through {name}`TauCeti.exists_isCoupling_tendsto_of_isTightMeasureSet`, proved in
+{module}`TauCeti.MeasureTheory.OptimalTransport.Compactness`: a family of plans whose (varying)
+marginals are tight on a filter tail is relatively compact, and every weak limit along a finer
+filter is a coupling of the limiting marginals. This is the tightness step of the stability
+argument, and it is what lets the arguments run along a filter rather than a sequence: passing to a
+subsequence is replaced by passing to a finer filter.
 
 ## Main statements
 
-* `TauCeti.IsCostLiminfStable` and `TauCeti.HasRecoveryPlans` — the two stability hypotheses, with
-  `TauCeti.isCostLiminfStable_of_le` and `TauCeti.isCostLiminfStable_const` supplying the first one
-  from lower semicontinuity;
-* `TauCeti.transportCost_le_liminf_transportCost` and
-  `TauCeti.limsup_transportCost_le_transportCost` — the two one-sided bounds on the optimal values;
-* `TauCeti.hasRecoveryPlans_of_limsup_le` — the recovery hypothesis for a family with fixed
+* {forward}`TauCeti.IsCostLiminfStable` and {forward}`TauCeti.HasRecoveryPlans` — the two stability
+  hypotheses, with {forward}`TauCeti.isCostLiminfStable_of_le` and
+  {forward}`TauCeti.isCostLiminfStable_const` supplying the first one from lower semicontinuity;
+* {forward}`TauCeti.transportCost_le_liminf_transportCost` and
+  {forward}`TauCeti.limsup_transportCost_le_transportCost` — the two one-sided bounds on the optimal
+  values;
+* {forward}`TauCeti.hasRecoveryPlans_of_limsup_le` — the recovery hypothesis for a family with fixed
   marginals;
-* `TauCeti.tendsto_transportCost` — convergence of the optimal values, with
-  `TauCeti.tendsto_transportCost_of_const_marginals` as a topology-free fixed-marginal criterion;
-* `TauCeti.isOptimalCoupling_of_tendsto` and `TauCeti.exists_isOptimalCoupling_tendsto` —
-  subsequential convergence of optimal plans to an optimal plan of the limiting problem;
-* `TauCeti.tendsto_transportCost_of_polishSpace` and
-  `TauCeti.exists_isOptimalCoupling_tendsto_of_polishSpace` — the Polish sequential forms, where
-  weak convergence supplies tightness and the stability theorems need no tightness hypothesis;
-* `TauCeti.transportCost_le_liminf_transportCost_of_lowerSemicontinuous` — the fixed-cost
+* {forward}`TauCeti.tendsto_transportCost` — convergence of the optimal values, with
+  {forward}`TauCeti.tendsto_transportCost_of_const_marginals` as a topology-free fixed-marginal
+  criterion;
+* {forward}`TauCeti.isOptimalCoupling_of_tendsto` and
+  {forward}`TauCeti.exists_isOptimalCoupling_tendsto` — subsequential convergence of optimal plans
+  to an optimal plan of the limiting problem;
+* {forward}`TauCeti.tendsto_transportCost_of_polishSpace` and
+  {forward}`TauCeti.exists_isOptimalCoupling_tendsto_of_polishSpace` — the Polish sequential forms,
+  where weak convergence supplies tightness and the stability theorems need no tightness hypothesis;
+* {forward}`TauCeti.transportCost_le_liminf_transportCost_of_lowerSemicontinuous` — the fixed-cost
   corollary: on Polish spaces the optimal transport cost of a lower semicontinuous cost is weakly
-  lower semicontinuous in the pair of marginals, with `TauCeti.lowerSemicontinuous_transportCost`
-  its topological form on `ProbabilityMeasure X × ProbabilityMeasure Y`;
-* `TauCeti.isCyclicallyMonotone_support_of_tendsto` — stability of cyclical monotonicity of the
-  support along a weakly convergent family of probability measures under continuous convergence of
-  the costs.
+  lower semicontinuous in the pair of marginals, with
+  {forward}`TauCeti.lowerSemicontinuous_transportCost` its topological form on
+  $`\operatorname{ProbabilityMeasure}(X) \times \operatorname{ProbabilityMeasure}(Y)`;
+* {forward}`TauCeti.isCyclicallyMonotone_support_of_tendsto` — stability of cyclical monotonicity of
+  the support along a weakly convergent family of probability measures under continuous convergence
+  of the costs.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Theorem 5.20 — stability of optimal
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Theorem 5.20 — stability of optimal
   transport: convergence of the optimal costs and of the optimal plans under weakly converging
   marginals and uniformly converging costs.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Springer 2015, Section 1.2 —
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Springer 2015, Section 1.2 —
   the same statement obtained by the direct method from tightness and lower semicontinuity.
 -/
 
@@ -93,13 +102,13 @@ namespace TauCeti
 section Hypotheses
 
 /-! The two stability hypotheses. Both are recorded as one-field structures so that they can be
-consumed by name and produced by `refine ⟨fun ... ↦ ?_⟩`. -/
+consumed by name and produced by {lit}`refine ⟨fun ... ↦ ?_⟩`. -/
 
-/-- The asymptotic lower bound half of stability: along every filter `l'` refining `l`, a weakly
-convergent family of plans that is eventually feasible for the moving marginals `μs`, `νs` costs at
-least the limiting cost `c` of its limit, asymptotically. Quantifying over the refinements of `l`
-is what makes the hypothesis usable after passing to a convergent subfamily, exactly as the
-classical statement quantifies over subsequences. -/
+/-- The asymptotic lower bound half of stability: along every filter $`l'` refining {lean}`l`, a
+weakly convergent family of plans that is eventually feasible for the moving marginals {lean}`μs`,
+{lean}`νs` costs at least the limiting cost {lean}`c` of its limit, asymptotically. Quantifying over
+the refinements of {lean}`l` is what makes the hypothesis usable after passing to a convergent
+subfamily, exactly as the classical statement quantifies over subsequences. -/
 structure IsCostLiminfStable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace (X × Y)]
     (l : Filter ι) (cs : ι → X × Y → ℝ≥0∞)
@@ -151,9 +160,9 @@ end Hypotheses
 section LowerSemicontinuous
 
 /-! Lower semicontinuity of the limiting cost, together with domination by the family, is the
-standard source of `TauCeti.IsCostLiminfStable`. Only a compatible pseudometric and measurable
-opens on the product are needed for the weak-topology lower semicontinuity of
-`TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`. -/
+standard source of {forward}`TauCeti.IsCostLiminfStable`. Only a compatible pseudometric and
+measurable opens on the product are needed for the weak-topology lower semicontinuity of
+{name}`TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`. -/
 
 variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [TopologicalSpace Y]
   [MeasurableSpace Y] [OpensMeasurableSpace (X × Y)]
@@ -161,10 +170,10 @@ variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [TopologicalS
   {μs : ι → ProbabilityMeasure X} {νs : ι → ProbabilityMeasure Y} {cs : ι → X × Y → ℝ≥0∞}
   {c : X × Y → ℝ≥0∞}
 
-/-- **A lower semicontinuous cost dominated by the family is liminf-stable.** Weak lower
-semicontinuity of `π ↦ ∫⁻ c ∂π` gives the inequality for the limiting cost itself, and eventual
-domination `c ≤ cs i` upgrades it to the moving costs. The feasibility of the plans plays no role:
-the bound holds for every weakly convergent family. -/
+/-- *A lower semicontinuous cost dominated by the family is liminf-stable.* Weak lower
+semicontinuity of {lean}`fun π : Measure (X × Y) ↦ ∫⁻ z, c z ∂π` gives the inequality for the
+limiting cost itself, and eventual domination $`c \le cs i` upgrades it to the moving costs. The
+feasibility of the plans plays no role: the bound holds for every weakly convergent family. -/
 theorem isCostLiminfStable_of_le (hc : LowerSemicontinuous c) (hcs : ∀ᶠ i in l, c ≤ cs i) :
     IsCostLiminfStable l cs μs νs c := by
   -- The lower semicontinuity theorem is phrased for a chosen compatible pseudometric.
@@ -174,7 +183,7 @@ theorem isCostLiminfStable_of_le (hc : LowerSemicontinuous c) (hcs : ∀ᶠ i in
   refine (le_liminf_lintegral_of_tendsto_probabilityMeasure hc hπ).trans (liminf_le_liminf ?_)
   exact (hcs.filter_mono hle).mono fun i hi ↦ lintegral_mono fun z ↦ hi z
 
-/-- **A fixed lower semicontinuous cost is liminf-stable.** This is the case in which only the
+/-- *A fixed lower semicontinuous cost is liminf-stable.* This is the case in which only the
 marginals move; it is the hypothesis under which the optimal transport cost is weakly lower
 semicontinuous in the marginals. -/
 theorem isCostLiminfStable_const (hc : LowerSemicontinuous c) :
@@ -194,9 +203,9 @@ variable {ι X Y : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [
   {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y} {cs : ι → X × Y → ℝ≥0∞}
   {c : X × Y → ℝ≥0∞}
 
-/-- **The limiting optimal value is a lower bound.** Under the liminf hypothesis and tail tightness
-of the two marginal families, the optimal value of the limiting problem is at most the `liminf` of
-the optimal values of the moving problems. Nearly optimal plans suffice, so no lower
+/-- *The limiting optimal value is a lower bound.* Under the liminf hypothesis and tail tightness of
+the two marginal families, the optimal value of the limiting problem is at most the {name}`liminf`
+of the optimal values of the moving problems. Nearly optimal plans suffice, so no lower
 semicontinuity of the moving costs is assumed. -/
 theorem transportCost_le_liminf_transportCost (hcs : IsCostLiminfStable l cs μs νs c)
     (hμt : ∃ s ∈ l, IsTightMeasureSet ((fun i ↦ (μs i).toMeasure) '' s))
@@ -252,10 +261,10 @@ variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X]
   {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y} {cs : ι → X × Y → ℝ≥0∞}
   {c : X × Y → ℝ≥0∞}
 
-/-- **The limiting optimal value is an upper bound.** Under the recovery hypothesis, the `limsup` of
-the optimal values of the moving problems is at most the optimal value of the limiting problem.
-Neither compactness nor tightness is used: each coupling of the limiting marginals is tested
-separately against its own recovery family. -/
+/-- *The limiting optimal value is an upper bound.* Under the recovery hypothesis, the
+{name}`limsup` of the optimal values of the moving problems is at most the optimal value of the
+limiting problem. Neither compactness nor tightness is used: each coupling of the limiting marginals
+is tested separately against its own recovery family. -/
 theorem limsup_transportCost_le_transportCost (hrec : HasRecoveryPlans l cs μs νs c μ ν) :
     limsup (fun i ↦ transportCost (cs i) (μs i).toMeasure (νs i).toMeasure) l ≤
       transportCost c μ.toMeasure ν.toMeasure := by
@@ -264,11 +273,11 @@ theorem limsup_transportCost_le_transportCost (hrec : HasRecoveryPlans l cs μs 
     hrec.exists_recovery (π := ⟨σ, hσ.isProbabilityMeasure⟩) hσ
   exact (limsup_le_limsup (hπs.mono fun i hi ↦ transportCost_le_lintegral hi _)).trans hlim
 
-/-- **Fixed marginals admit recovery plans as soon as the costs do.** When the marginals are
-eventually the limiting ones, a coupling of them is eventually feasible for the moving problems,
-so it recovers itself and only the asymptotic cost inequality is left to check. This is the
-regime in which nothing but the cost moves, for instance `cs i = c + ε i • d` with `ε i → 0` and `d`
-bounded. -/
+/-- *Fixed marginals admit recovery plans as soon as the costs do.* When the marginals are
+eventually the limiting ones, a coupling of them is eventually feasible for the moving problems, so
+it recovers itself and only the asymptotic cost inequality is left to check. This is the regime in
+which nothing but the cost moves, for instance $`cs i = c + \varepsilon i \cdot d` with
+$`\varepsilon i \to 0` and $`d` bounded. -/
 theorem hasRecoveryPlans_of_limsup_le (hμs : ∀ᶠ i in l, μs i = μ) (hνs : ∀ᶠ i in l, νs i = ν)
     (hcs : ∀ π : ProbabilityMeasure (X × Y), IsCoupling π.toMeasure μ.toMeasure ν.toMeasure →
       limsup (fun i ↦ ∫⁻ z, cs i z ∂π.toMeasure) l ≤ ∫⁻ z, c z ∂π.toMeasure) :
@@ -283,10 +292,10 @@ section FixedMarginals
 variable {ι X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {l : Filter ι}
   {cs : ι → X × Y → ℝ≥0∞} {c : X × Y → ℝ≥0∞} {μ : Measure X} {ν : Measure Y}
 
-/-- **Convergence of transport costs with fixed marginals.** If the moving costs eventually
-dominate the limiting cost, this supplies the `liminf` bound by monotonicity. A pointwise `limsup`
-bound on the integral along every coupling supplies the reverse bound. No topology, tightness, or
-lower semicontinuity is needed. -/
+/-- *Convergence of transport costs with fixed marginals.* If the moving costs eventually dominate
+the limiting cost, this supplies the {name}`liminf` bound by monotonicity. A pointwise
+{name}`limsup` bound on the integral along every coupling supplies the reverse bound. No topology,
+tightness, or lower semicontinuity is needed. -/
 theorem tendsto_transportCost_of_const_marginals (hle : ∀ᶠ i in l, c ≤ cs i)
     (hlim : ∀ π, IsCoupling π μ ν →
       limsup (fun i ↦ ∫⁻ z, cs i z ∂π) l ≤ ∫⁻ z, c z ∂π) :
@@ -310,9 +319,9 @@ variable {ι X Y : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [
   {μ : ProbabilityMeasure X} {ν : ProbabilityMeasure Y} {cs : ι → X × Y → ℝ≥0∞}
   {c : X × Y → ℝ≥0∞}
 
-/-- **Convergence of the optimal values.** With both stability hypotheses the optimal values of the
-moving problems converge to the optimal value of the limiting problem, in `ℝ≥0∞`; no finiteness is
-assumed anywhere, so the common value may be `∞`. -/
+/-- *Convergence of the optimal values.* With both stability hypotheses the optimal values of the
+moving problems converge to the optimal value of the limiting problem, in $`\mathbb{R}\ge0\infty`;
+no finiteness is assumed anywhere, so the common value may be $`\infty`. -/
 theorem tendsto_transportCost (hcs : IsCostLiminfStable l cs μs νs c)
     (hrec : HasRecoveryPlans l cs μs νs c μ ν)
     (hμt : ∃ s ∈ l, IsTightMeasureSet ((fun i ↦ (μs i).toMeasure) '' s))
@@ -324,10 +333,10 @@ theorem tendsto_transportCost (hcs : IsCostLiminfStable l cs μs νs c)
     (limsup_transportCost_le_transportCost hrec)
 
 omit [T2Space X] [T2Space Y] in
-/-- **A weak limit of optimal plans is optimal.** If the plans `πs i` are eventually optimal for the
-moving problems along a filter `l'` refining `l` and converge weakly to `π`, then `π` is an optimal
-plan of the limiting problem, provided the moving optimal values have the required `limsup` upper
-bound. -/
+/-- *A weak limit of optimal plans is optimal.* If the plans $`\pi_s(i)` are eventually optimal for
+the moving problems along a filter {lean}`l'` refining {lean}`l` and converge weakly to {lean}`π`,
+then {lean}`π` is an optimal plan of the limiting problem, provided the moving optimal values have
+the required {name}`limsup` upper bound. -/
 theorem isOptimalCoupling_of_tendsto (hcs : IsCostLiminfStable l cs μs νs c)
     (hval : limsup (fun i ↦ transportCost (cs i) (μs i).toMeasure (νs i).toMeasure) l ≤
       transportCost c μ.toMeasure ν.toMeasure) (hμ : Tendsto μs l (𝓝 μ))
@@ -349,10 +358,10 @@ theorem isOptimalCoupling_of_tendsto (hcs : IsCostLiminfStable l cs μs νs c)
   refine ⟨hπcoup, le_antisymm (((hcs.le_liminf hne hl' hfeas hπ).trans hcost).trans
     hval) (transportCost_le_lintegral hπcoup c)⟩
 
-/-- **Subsequential convergence of optimal plans.** A family of optimal plans of the moving problems
+/-- *Subsequential convergence of optimal plans.* A family of optimal plans of the moving problems
 has a refinement along which the plans converge to an optimal plan of the limiting problem. The
-theorem `TauCeti.isOptimalCoupling_of_tendsto` says that every such weak limit is optimal under the
-explicit `limsup` upper bound on the moving optimal values. -/
+theorem {name}`TauCeti.isOptimalCoupling_of_tendsto` says that every such weak limit is optimal
+under the explicit {name}`limsup` upper bound on the moving optimal values. -/
 theorem exists_isOptimalCoupling_tendsto [l.NeBot] (hcs : IsCostLiminfStable l cs μs νs c)
     (hval : limsup (fun i ↦ transportCost (cs i) (μs i).toMeasure (νs i).toMeasure) l ≤
       transportCost c μ.toMeasure ν.toMeasure)
@@ -381,7 +390,7 @@ private theorem exists_isTightMeasureSet_image {ι X : Type*} [TopologicalSpace 
 
 section Polish
 
-/-! The Polish specialisation. On a Polish space a weakly convergent *sequence* of probability
+/-! The Polish specialisation. On a Polish space a weakly convergent _sequence_ of probability
 measures is tight, by the converse half of Prokhorov's theorem applied to the compact set formed by
 the sequence and its limit; so the tightness hypotheses of the previous section are automatic there
 and the statements below carry none. -/
@@ -391,7 +400,7 @@ variable {X Y : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] 
   {μs : ℕ → ProbabilityMeasure X} {νs : ℕ → ProbabilityMeasure Y} {μ : ProbabilityMeasure X}
   {ν : ProbabilityMeasure Y} {cs : ℕ → X × Y → ℝ≥0∞} {c : X × Y → ℝ≥0∞}
 
-/-- **Convergence of the optimal values on Polish spaces**, with no tightness hypothesis: weak
+/-- *Convergence of the optimal values on Polish spaces*, with no tightness hypothesis: weak
 convergence of the two marginal sequences supplies it. -/
 theorem tendsto_transportCost_of_polishSpace (hcs : IsCostLiminfStable atTop cs μs νs c)
     (hrec : HasRecoveryPlans atTop cs μs νs c μ ν) (hμ : Tendsto μs atTop (𝓝 μ))
@@ -402,8 +411,8 @@ theorem tendsto_transportCost_of_polishSpace (hcs : IsCostLiminfStable atTop cs 
     (exists_isTightMeasureSet_image (isTightMeasureSet_range_of_tendsto hμ) mem_range_self)
     (exists_isTightMeasureSet_image (isTightMeasureSet_range_of_tendsto hν) mem_range_self) hμ hν
 
-/-- **Subsequential convergence of optimal plans on Polish spaces**, with no tightness hypothesis.
-The `limsup` upper bound on the moving optimal values is still assumed explicitly. -/
+/-- *Subsequential convergence of optimal plans on Polish spaces*, with no tightness hypothesis.
+The {name}`limsup` upper bound on the moving optimal values is still assumed explicitly. -/
 theorem exists_isOptimalCoupling_tendsto_of_polishSpace (hcs : IsCostLiminfStable atTop cs μs νs c)
     (hval : limsup (fun n ↦ transportCost (cs n) (μs n).toMeasure (νs n).toMeasure) atTop ≤
       transportCost c μ.toMeasure ν.toMeasure) (hμ : Tendsto μs atTop (𝓝 μ))
@@ -420,8 +429,8 @@ theorem exists_isOptimalCoupling_tendsto_of_polishSpace (hcs : IsCostLiminfStabl
   obtain ⟨φ, hφ, hconv⟩ := hcluster.tendsto_subseq
   exact ⟨π, φ, hφ, hconv, hπ⟩
 
-/-- **The optimal transport cost of a lower semicontinuous cost is weakly lower semicontinuous in
-the marginals.** This is the fixed-cost corollary: the liminf hypothesis is automatic, so no
+/-- *The optimal transport cost of a lower semicontinuous cost is weakly lower semicontinuous in
+the marginals.* This is the fixed-cost corollary: the liminf hypothesis is automatic, so no
 stability assumption survives. The reverse inequality genuinely fails without a recovery hypothesis
 — the optimal value can drop in the limit — which is why only one bound is stated here. -/
 theorem transportCost_le_liminf_transportCost_of_lowerSemicontinuous (hc : LowerSemicontinuous c)
@@ -433,10 +442,10 @@ theorem transportCost_le_liminf_transportCost_of_lowerSemicontinuous (hc : Lower
     (exists_isTightMeasureSet_image (isTightMeasureSet_range_of_tendsto hμ) mem_range_self)
     (exists_isTightMeasureSet_image (isTightMeasureSet_range_of_tendsto hν) mem_range_self) hμ hν
 
-/-- **The optimal transport cost of a lower semicontinuous cost is a lower semicontinuous function
-of the pair of marginals**, for the weak topology on `ProbabilityMeasure X × ProbabilityMeasure Y`.
-This is the topological form of
-`TauCeti.transportCost_le_liminf_transportCost_of_lowerSemicontinuous`. -/
+/-- *The optimal transport cost of a lower semicontinuous cost is a lower semicontinuous function of
+the pair of marginals*, for the weak topology on
+{lean}`ProbabilityMeasure X × ProbabilityMeasure Y`. This is the topological form of
+{name}`TauCeti.transportCost_le_liminf_transportCost_of_lowerSemicontinuous`. -/
 theorem lowerSemicontinuous_transportCost (hc : LowerSemicontinuous c) :
     LowerSemicontinuous fun q : ProbabilityMeasure X × ProbabilityMeasure Y ↦
       transportCost c q.1.toMeasure q.2.toMeasure := by
@@ -458,12 +467,14 @@ variable {ι X Y M : Type*} [TopologicalSpace X] [MeasurableSpace X]
   {l : Filter ι} [l.NeBot] {πs : ι → ProbabilityMeasure (X × Y)}
   {π : ProbabilityMeasure (X × Y)} {cs : ι → X × Y → M} {c : X × Y → M}
 
-/-- **Stability of cyclically monotone supports.** Let `πs` be a family of probability measures on
-`X × Y` converging weakly to `π` along a nontrivial filter `l`, and let `cs` converge continuously
-to `c`, that is, `cs i z' → c z` as `(i, z') → (l, z)`. If `(πs i).toMeasure.support` is eventually
-`cs i`-cyclically monotone, then `π.toMeasure.support` is `c`-cyclically monotone. No integrability
-or finiteness of total cost is needed, and `M` may be any preordered commutative monoid with closed
-order and continuous addition, such as `ℝ` or `ℝ≥0∞`. -/
+/-- *Stability of cyclically monotone supports.* Let {lean}`πs` be a family of probability measures
+on $`X \times Y` converging weakly to {lean}`π` along a nontrivial filter {lean}`l`, and let
+{lean}`cs` converge continuously to {lean}`c`, that is, $`cs i z' \to c z` as $`(i, z') \to (l, z)`.
+If the supports {lean}`fun i ↦ (πs i).toMeasure.support` are eventually
+$`\operatorname{cs}(i)`-cyclically monotone, then {lean}`π.toMeasure.support` is
+{lean}`c`-cyclically monotone. No integrability or finiteness of total cost is needed, and
+{lean}`M` may be any preordered commutative monoid with closed order and continuous addition,
+such as $`\mathbb{R}` or $`\mathbb{R}\ge0\infty`. -/
 theorem isCyclicallyMonotone_support_of_tendsto (hπ : Tendsto πs l (𝓝 π))
     (hcm : ∀ᶠ i in l, IsCyclicallyMonotone (cs i) (πs i).toMeasure.support)
     (hc : ∀ z, Tendsto (Function.uncurry cs) (l ×ˢ 𝓝 z) (𝓝 (c z))) :

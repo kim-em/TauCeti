@@ -10,77 +10,94 @@ public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Continuity
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.Symmetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sinkhorn divergences
 
-The entropic transport cost `OT_ε(μ, ν) = TauCeti.entropicTransportCost c ε μ ν` is biased: in
-general `OT_ε(μ, μ) ≠ 0`. With the *Sinkhorn negentropy* `H_ε(μ) = -(OT_ε(μ, μ)).toReal / 2`
-(`TauCeti.sinkhornNegentropy`), the *Sinkhorn divergence*
-`S_ε(μ, ν) = OT_ε(μ, ν) - OT_ε(μ, μ) / 2 - OT_ε(ν, ν) / 2 = OT_ε(μ, ν) + H_ε(μ) + H_ε(ν)`
-removes this bias (`S_ε(μ, μ) = 0`). This file defines `sinkhornDivergence` and `sinkhornNegentropy`
-and establishes the structural properties of Feydy--Séjourné--Vialard--Amari--Trouvé--Peyré,
-Theorem 1 and Proposition 2:
+The entropic transport cost $`\operatorname{OT}_{\varepsilon}(\mu, \nu)` =
+{forward_lean}`TauCeti.entropicTransportCost c ε μ ν` is biased: in general
+$`\operatorname{OT}_{\varepsilon}(\mu, \mu) \ne 0`. With the _Sinkhorn negentropy_
+$`H_{\varepsilon}(\mu) = -\operatorname{toReal}(\operatorname{OT}_{\varepsilon}(\mu, \mu)) / 2`
+({forward}`TauCeti.sinkhornNegentropy`), the _Sinkhorn divergence_
+$`S_{\varepsilon}(\mu, \nu) = \operatorname{OT}_{\varepsilon}(\mu, \nu) - \operatorname{OT}_{\varepsilon}(\mu, \mu) / 2 - \operatorname{OT}_{\varepsilon}(\nu, \nu) / 2 = \operatorname{OT}_{\varepsilon}(\mu, \nu) + H_{\varepsilon}(\mu) + H_{\varepsilon}(\nu)`
+removes this bias ($`S_{\varepsilon}(\mu, \mu) = 0`). This file defines
+{forward (full := TauCeti.sinkhornDivergence)}`sinkhornDivergence` and
+{forward (full := TauCeti.sinkhornNegentropy)}`sinkhornNegentropy` and establishes the structural
+properties of Feydy--Séjourné--Vialard--Amari--Trouvé--Peyré, Theorem 1 and Proposition 2:
 
-1. **Nonnegativity and definiteness.** On a compact space with measurable opens, for a finite-valued
-   measurable cost `c` and positive temperature `ε > 0` whose Gibbs kernel
-   `k(x, y) = exp (-c(x, y) / ε)` is continuous and positive definite (forcing `c` to be continuous
-   and bounded), weak duality at the symmetric self-potentials `p, q` gives
-   `S_ε(μ, ν) ≥ (ε / 2) * ‖m(e^{p/ε} μ) - m(e^{q/ε} ν)‖ ^ 2`
-   (`Matrix.PosSemidef.norm_kernelMeanEmbedding_sub_sq`). If moreover `k` is universal on a Borel
-   space with `HasOuterApproxClosed`, injectivity of `m`
-   (`Matrix.PosSemidef.kernelMeanEmbedding_inj`) and `μ = (∫ k(·, y) da(y)) • a` yield
-   `S_ε(μ, ν) = 0 ↔ μ = ν`.
-2. **Convexity of Sinkhorn negentropy and separate strict convexity of Sinkhorn divergence.** Under
-   the same hypotheses (compact space with measurable opens, finite-valued measurable cost, `ε > 0`,
-   continuous positive-definite Gibbs kernel `k`), `H_ε` is convex on probability measures with
-   quadratic gap `(ε / 2) * a * b * ‖m ρ₀ - m ρ₁‖ ^ 2` via the logarithmic density-weighted mean
-   potential and completing the square in the Kolmogorov space. Combining this with separate
-   convexity of `OT_ε` makes `S_ε` separately convex, and strictly so when `k` is universal on a
-   Borel space with `HasOuterApproxClosed`.
-3. **Weak continuity and metrization of weak convergence.** On a compact space with measurable opens
-   on `X` and `X × X`, `H_ε` and `S_ε` inherit weak continuity from `OT_ε`
-   (`TauCeti.continuous_toReal_entropicTransportCost`) for a continuous finite-valued cost and
-   `ε > 0`. On a compact Hausdorff Borel space with `HasOuterApproxClosed` and measurable opens on
-   `X × X`, when `k` is positive definite and universal, `S_ε(μs i, μ) → 0` is equivalent to weak
-   convergence `μs i → μ` (`TauCeti.tendsto_sinkhornDivergence_zero_iff_tendsto`).
+1. *Nonnegativity and definiteness.* On a compact space with measurable opens, for a finite-valued
+   measurable cost $`c` and positive temperature $`\varepsilon > 0` whose Gibbs kernel
+   $`k(x, y) = \exp (-c(x, y) / \varepsilon)` is continuous and positive definite (forcing $`c` to
+   be continuous and bounded), weak duality at the symmetric self-potentials $`p, q` gives
+   $`S_{\varepsilon}(\mu, \nu) \ge (\varepsilon / 2) \cdot \|m(e^{p/\varepsilon} \mu) - m(e^{q/\varepsilon} \nu)\|^2`
+   ({name}`Matrix.PosSemidef.norm_kernelMeanEmbedding_sub_sq`). If moreover $`k` is universal on a
+   Borel space with {name}`HasOuterApproxClosed`, injectivity of $`m`
+   ({name}`Matrix.PosSemidef.kernelMeanEmbedding_inj`) and
+   $`\mu = \left(\int k(\cdot, y) \, da(y)\right) \cdot a` yield
+   $`S_{\varepsilon}(\mu, \nu) = 0 \leftrightarrow \mu = \nu`.
+2. *Convexity of Sinkhorn negentropy and separate strict convexity of Sinkhorn divergence.* Under
+   the same hypotheses (compact space with measurable opens, finite-valued measurable cost,
+   $`\varepsilon > 0`, continuous positive-definite Gibbs kernel $`k`), $`H_{\varepsilon}` is convex
+   on probability measures with quadratic gap
+   $`(\varepsilon / 2) \cdot a \cdot b \cdot \|m(\rho_0) - m(\rho_1)\|^2` via the logarithmic
+   density-weighted mean potential and completing the square in the Kolmogorov space. Combining this
+   with separate convexity of $`\operatorname{OT}_{\varepsilon}` makes $`S_{\varepsilon}` separately
+   convex, and strictly so when $`k` is universal on a Borel space with
+   {name}`HasOuterApproxClosed`.
+3. *Weak continuity and metrization of weak convergence.* On a compact space with measurable opens
+   on $`X` and $`X \times X`, $`H_{\varepsilon}` and $`S_{\varepsilon}` inherit weak continuity from
+   $`\operatorname{OT}_{\varepsilon}` ({name}`TauCeti.continuous_toReal_entropicTransportCost`) for
+   a continuous finite-valued cost and $`\varepsilon > 0`. On a compact Hausdorff Borel space with
+   {name}`HasOuterApproxClosed` and measurable opens on $`X \times X`, when $`k` is positive
+   definite and universal, $`S_{\varepsilon}(\mu_s(i), \mu) \to 0` is equivalent to weak convergence
+   $`\mu_s(i) \to \mu` ({forward}`TauCeti.tendsto_sinkhornDivergence_zero_iff_tendsto`).
 
-Both `sinkhornDivergence` and `sinkhornNegentropy` read costs through `ENNReal.toReal`, giving the
-intended values whenever those costs are finite (automatic for bounded costs on probability
-measures).
+Both {forward (full := TauCeti.sinkhornDivergence)}`sinkhornDivergence` and
+{forward (full := TauCeti.sinkhornNegentropy)}`sinkhornNegentropy` read costs through
+{name}`ENNReal.toReal`, giving the intended values whenever those costs are finite (automatic for
+bounded costs on probability measures).
 
 ## Main definitions
 
-* `TauCeti.sinkhornDivergence c ε μ ν`: `OT_ε(μ, ν) - OT_ε(μ, μ) / 2 - OT_ε(ν, ν) / 2`.
-* `TauCeti.sinkhornNegentropy c ε μ`: `-(OT_ε(μ, μ)).toReal / 2`.
+* $`\operatorname{sinkhornDivergence}(c, \varepsilon, \mu, \nu)`:
+  $`\operatorname{OT}_{\varepsilon}(\mu, \nu) - \operatorname{OT}_{\varepsilon}(\mu, \mu) / 2 - \operatorname{OT}_{\varepsilon}(\nu, \nu) / 2`.
+* $`\operatorname{sinkhornNegentropy}(c, \varepsilon, \mu)`:
+  $`-\operatorname{toReal}(\operatorname{OT}_{\varepsilon}(\mu, \mu)) / 2`.
 
 ## Main statements
 
-* `TauCeti.sinkhornDivergence_self`, `TauCeti.sinkhornDivergence_const`,
-  `TauCeti.sinkhornDivergence_comp_swap`, `TauCeti.sinkhornDivergence_comm`,
-  `TauCeti.sinkhornDivergence_comm_of_posSemidef`, and `TauCeti.sinkhornDivergence_dirac_dirac`:
-  diagonal vanishing, constant costs, marginal symmetry, and Dirac evaluations.
-* `TauCeti.sinkhornDivergence_nonneg` and `TauCeti.sinkhornDivergence_eq_zero_iff`: nonnegativity
-  and definiteness under a positive-definite (and universal) Gibbs kernel.
-* `TauCeti.sinkhornNegentropy_smul_add_smul_le` and
-  `TauCeti.sinkhornNegentropy_smul_add_smul_lt`: convexity and strict convexity of Sinkhorn
+* {forward}`TauCeti.sinkhornDivergence_self`, {forward}`TauCeti.sinkhornDivergence_const`,
+  {forward}`TauCeti.sinkhornDivergence_comp_swap`, {forward}`TauCeti.sinkhornDivergence_comm`,
+  {forward}`TauCeti.sinkhornDivergence_comm_of_posSemidef`, and
+  {forward}`TauCeti.sinkhornDivergence_dirac_dirac`: diagonal vanishing, constant costs, marginal
+  symmetry, and Dirac evaluations.
+* {forward}`TauCeti.sinkhornDivergence_nonneg` and
+  {forward}`TauCeti.sinkhornDivergence_eq_zero_iff`: nonnegativity and definiteness under a
+  positive-definite (and universal) Gibbs kernel.
+* {forward}`TauCeti.sinkhornNegentropy_smul_add_smul_le` and
+  {forward}`TauCeti.sinkhornNegentropy_smul_add_smul_lt`: convexity and strict convexity of Sinkhorn
   negentropy.
-* `TauCeti.sinkhornDivergence_smul_add_smul_left_le`,
-  `TauCeti.sinkhornDivergence_smul_add_smul_right_le`,
-  `TauCeti.sinkhornDivergence_smul_add_smul_left_lt`, and
-  `TauCeti.sinkhornDivergence_smul_add_smul_right_lt`: separate convexity and strict separate
-  convexity of `sinkhornDivergence` in each marginal.
-* `TauCeti.continuous_sinkhornNegentropy`, `TauCeti.continuous_sinkhornDivergence`, and
-  `TauCeti.tendsto_sinkhornDivergence_zero_iff_tendsto`: weak continuity and weak-convergence
-  metrization on compact spaces.
+* {forward}`TauCeti.sinkhornDivergence_smul_add_smul_left_le`,
+  {forward}`TauCeti.sinkhornDivergence_smul_add_smul_right_le`,
+  {forward}`TauCeti.sinkhornDivergence_smul_add_smul_left_lt`, and
+  {forward}`TauCeti.sinkhornDivergence_smul_add_smul_right_lt`: separate convexity and strict
+  separate convexity of {forward (full := TauCeti.sinkhornDivergence)}`sinkhornDivergence` in each
+  marginal.
+* {forward}`TauCeti.continuous_sinkhornNegentropy`,
+  {forward}`TauCeti.continuous_sinkhornDivergence`, and
+  {forward}`TauCeti.tendsto_sinkhornDivergence_zero_iff_tendsto`: weak continuity and
+  weak-convergence metrization on compact spaces.
 
 For a continuous finite-valued cost the continuity hypothesis on the Gibbs kernel is supplied by
-`TauCeti.continuous_entropicGibbsKernel`.
+{name}`TauCeti.continuous_entropicGibbsKernel`.
 
 ## References
 
 * J. Feydy, T. Séjourné, F.-X. Vialard, S. Amari, A. Trouvé and G. Peyré,
-  *Interpolating between optimal transport and MMD using Sinkhorn divergences*,
+  _Interpolating between optimal transport and MMD using Sinkhorn divergences_,
   AISTATS 2019, Proposition 2, Theorem 1, and their proofs in the supplementary material.
 -/
 
@@ -99,10 +116,11 @@ variable {X : Type*} [MeasurableSpace X] {c : X × X → ℝ≥0∞} {ε B : ℝ
 
 /-! ### Definitions and basic identities -/
 
-/-- The *Sinkhorn divergence* `OT_ε(μ, ν) - OT_ε(μ, μ) / 2 - OT_ε(ν, ν) / 2`, the entropic
-transport cost `TauCeti.entropicTransportCost c ε` debiased by the two self-transport costs. The
-three costs are read through `ENNReal.toReal`, so this is the intended value when they are finite,
-for instance for a bounded cost and probability measures. -/
+/-- The _Sinkhorn divergence_
+$`\operatorname{OT}_{\varepsilon}(\mu, \nu) - \operatorname{OT}_{\varepsilon}(\mu, \mu) / 2 - \operatorname{OT}_{\varepsilon}(\nu, \nu) / 2`,
+the entropic transport cost {lean}`TauCeti.entropicTransportCost c ε` debiased by the two
+self-transport costs. The three costs are read through {name}`ENNReal.toReal`, so this is the
+intended value when they are finite, for instance for a bounded cost and probability measures. -/
 def sinkhornDivergence (c : X × X → ℝ≥0∞) (ε : ℝ≥0) (μ ν : Measure X) : ℝ :=
   (entropicTransportCost c ε μ ν).toReal - (entropicTransportCost c ε μ μ).toReal / 2 -
     (entropicTransportCost c ε ν ν).toReal / 2
@@ -115,13 +133,15 @@ theorem sinkhornDivergence_def :
       (entropicTransportCost c ε μ μ).toReal / 2 - (entropicTransportCost c ε ν ν).toReal / 2 :=
   (rfl)
 
-/-- The *Sinkhorn negentropy* `-(OT_ε(μ, μ)).toReal / 2`, the debiasing self-interaction term in
-`TauCeti.sinkhornDivergence`. The self-transport cost is read through `ENNReal.toReal`, so this is
-the intended value when `entropicTransportCost c ε μ μ` is finite (for instance for a bounded cost
-and a probability measure). On a compact space with measurable opens, for a finite-valued measurable
-cost `c` at positive temperature `ε ≠ 0` whose Gibbs kernel `exp (-c / ε)` is continuous and
-positive definite (forcing `c` to be continuous and bounded), `sinkhornNegentropy c ε` is convex on
-probability measures. -/
+/-- The _Sinkhorn negentropy_
+$`-\operatorname{toReal}(\operatorname{OT}_{\varepsilon}(\mu, \mu)) / 2`, the debiasing
+self-interaction term in {name}`TauCeti.sinkhornDivergence`. The self-transport cost is read through
+{name}`ENNReal.toReal`, so this is the intended value when {lean}`entropicTransportCost c ε μ μ` is
+finite (for instance for a bounded cost and a probability measure). On a compact space with
+measurable opens, for a finite-valued measurable cost {lean}`c` at positive temperature
+$`\varepsilon \ne 0` whose Gibbs kernel $`\exp (-c / \varepsilon)` is continuous and positive
+definite (forcing {lean}`c` to be continuous and bounded), {lean}`sinkhornNegentropy c ε` is convex
+on probability measures. -/
 def sinkhornNegentropy (c : X × X → ℝ≥0∞) (ε : ℝ≥0) (μ : Measure X) : ℝ :=
   -(entropicTransportCost c ε μ μ).toReal / 2
 
@@ -146,7 +166,8 @@ theorem sinkhornDivergence_self (c : X × X → ℝ≥0∞) (ε : ℝ≥0) (μ :
   rw [sinkhornDivergence_def]
   ring
 
-/-- For a constant cost `a`, the Sinkhorn negentropy of a probability measure is `-a.toReal / 2`. -/
+/-- For a constant cost {lean}`a`, the Sinkhorn negentropy of a probability measure is
+{lean}`-a.toReal / 2`. -/
 @[simp]
 theorem sinkhornNegentropy_const [IsProbabilityMeasure μ] (a : ℝ≥0∞) (ε : ℝ≥0) :
     sinkhornNegentropy (fun _ ↦ a) ε μ = -a.toReal / 2 := by
@@ -161,7 +182,7 @@ theorem sinkhornDivergence_const [IsProbabilityMeasure μ] [IsProbabilityMeasure
   ring
 
 /-- Exchanging the two arguments of the Sinkhorn divergence transports the cost along
-`Prod.swap`. -/
+{name}`Prod.swap`. -/
 theorem sinkhornDivergence_comp_swap [IsFiniteMeasure μ] [IsFiniteMeasure ν] (c : X × X → ℝ≥0∞)
     (ε : ℝ≥0) : sinkhornDivergence (c ∘ Prod.swap) ε ν μ = sinkhornDivergence c ε μ ν := by
   rw [sinkhornDivergence_def, sinkhornDivergence_def, entropicTransportCost_comp_swap c ε ν,
@@ -173,16 +194,17 @@ theorem sinkhornDivergence_comm [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hcs :
     (ε : ℝ≥0) : sinkhornDivergence c ε μ ν = sinkhornDivergence c ε ν μ := by
   rw [← sinkhornDivergence_comp_swap c ε, hcs]
 
-/-- On a Dirac mass, the Sinkhorn negentropy of a measurable cost `c` is `-(c (x, x)).toReal / 2`,
-independently of the regularisation parameter `ε`. -/
+/-- On a Dirac mass, the Sinkhorn negentropy of a measurable cost {lean}`c` is
+{lean}`-(c (x, x)).toReal / 2`, independently of the regularisation parameter {lean}`ε`. -/
 @[simp]
 theorem sinkhornNegentropy_dirac (hc : Measurable c) (ε : ℝ≥0) (x : X) :
     sinkhornNegentropy c ε (Measure.dirac x) = -(c (x, x)).toReal / 2 := by
   rw [sinkhornNegentropy_def, entropicTransportCost_dirac_dirac hc]
 
-/-- Between two Dirac masses, the Sinkhorn divergence of a measurable cost `c` is the debiased
-ground cost `(c (x, y)).toReal - (c (x, x)).toReal / 2 - (c (y, y)).toReal / 2`, independently of
-`ε`; in particular it equals `(c (x, y)).toReal` whenever `c` vanishes on the diagonal. -/
+/-- Between two Dirac masses, the Sinkhorn divergence of a measurable cost {lean}`c` is the debiased
+ground cost {lean}`(c (x, y)).toReal - (c (x, x)).toReal / 2 - (c (y, y)).toReal / 2`, independently
+of {lean}`ε`; in particular it equals {lean}`(c (x, y)).toReal` whenever {lean}`c` vanishes on the
+diagonal. -/
 @[simp]
 theorem sinkhornDivergence_dirac_dirac (hc : Measurable c) (ε : ℝ≥0) (x y : X) :
     sinkhornDivergence c ε (Measure.dirac x) (Measure.dirac y) =
@@ -192,7 +214,7 @@ theorem sinkhornDivergence_dirac_dirac (hc : Measurable c) (ε : ℝ≥0) (x y :
 
 /-! ### Tilted measures and the self-potential equations -/
 
-/-- The measure `e^{p/ε} μ`, tilted by the exponential of a potential `p`. -/
+/-- The measure $`e^{p/\varepsilon} \mu`, tilted by the exponential of a potential {lean}`p`. -/
 private def tilt (μ : Measure X) (ε : ℝ≥0) (p : X → ℝ) : Measure X :=
   μ.withDensity fun x ↦ ENNReal.ofReal (Real.exp (p x / ε))
 
@@ -208,8 +230,8 @@ private theorem isFiniteMeasure_tilt [IsFiniteMeasure μ] {p : X → ℝ} {C : �
   rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), Real.exp_le_exp]
   exact div_le_div_of_nonneg_right (le_of_abs_le (hpC x)) ε.coe_nonneg
 
-/-- The integral of a Gibbs factor against `μ ⊗ ν` is the double integral of the Gibbs kernel
-against the two tilted measures. -/
+/-- The integral of a Gibbs factor against $`\mu \otimes \nu` is the double integral of the Gibbs
+kernel against the two tilted measures. -/
 private theorem integral_entropicGibbsFactor_eq [SFinite μ] [SFinite ν] {p q : X → ℝ}
     (hp : Measurable p) (hq : Measurable q)
     (hexp : Integrable (entropicGibbsFactor c ε p q) (μ.prod ν)) :
@@ -225,9 +247,10 @@ private theorem integral_entropicGibbsFactor_eq [SFinite μ] [SFinite ν] {p q :
   simp only [smul_eq_mul, ENNReal.toReal_ofReal (Real.exp_nonneg _), entropicGibbsFactor_apply]
   ring
 
-/-- **The marginal equation of a Gibbs self-coupling.** If the Gibbs density of a potential `p`
-couples `μ` with itself, then `μ` is recovered from the tilted measure `a = e^{p/ε} μ` as
-`(∫ k(·, y) da(y)) • a`, where `k` is the Gibbs kernel. -/
+/-- *The marginal equation of a Gibbs self-coupling.* If the Gibbs density of a potential {lean}`p`
+couples {lean}`μ` with itself, then {lean}`μ` is recovered from the tilted measure
+$`a = e^{p/\varepsilon} \mu` as $`\left(\int k(\cdot, y) \, da(y)\right) \cdot a`, where $`k` is the
+Gibbs kernel. -/
 private theorem eq_withDensity_tilt [SFinite μ] {p : X → ℝ} (hc : Measurable c)
     (hp : Measurable p)
     (hπ : IsCoupling ((μ.prod μ).withDensity fun z ↦
@@ -257,7 +280,7 @@ private theorem eq_withDensity_tilt [SFinite μ] {p : X → ℝ} (hc : Measurabl
   ring
 
 /-- The self-potential of a probability measure, with the three equations used below: it gives
-half of the self-transport cost, its tilted measure has kernel energy `1`, and it satisfies the
+half of the self-transport cost, its tilted measure has kernel energy $`1`, and it satisfies the
 marginal equation. -/
 private theorem exists_selfPotential [IsProbabilityMeasure μ] (hc : Measurable c)
     (hcB : ∀ z, c z ≤ B) (hcs : c ∘ Prod.swap = c) (hε : ε ≠ 0) :
@@ -274,7 +297,8 @@ private theorem exists_selfPotential [IsProbabilityMeasure μ] (hc : Measurable 
   rw [← integral_entropicGibbsFactor_eq hp hp hexp]
   exact hπ.integral_entropicGibbsFactor_eq_one rfl hexp
 
-/-- Weak entropic duality rewritten through the tilted measures `tilt μ ε p` and `tilt ν ε q`. -/
+/-- Weak entropic duality rewritten through the tilted measures {lean}`tilt μ ε p` and
+{lean}`tilt ν ε q`. -/
 private theorem integral_add_integral_sub_le_toReal_entropicTransportCost
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hc : Measurable c) (hcB : ∀ z, c z ≤ B)
     (hε : ε ≠ 0) {p q : X → ℝ} {Cp Cq : ℝ} (hp : Measurable p) (hq : Measurable q)
@@ -292,9 +316,10 @@ private theorem integral_add_integral_sub_le_toReal_entropicTransportCost
     integral_entropicGibbsFactor_eq hp hq hexp] at hdual
   simpa only [integral_const, probReal_univ, smul_eq_mul, mul_one] using hdual
 
-/-- **Weak duality at the self-potentials.** Evaluating the dual problem of `OT_ε(μ, ν)` at the
-self-potentials `p` of `μ` and `q` of `ν` bounds the Sinkhorn divergence below by `ε` times one
-minus the kernel interaction of the tilted measures. -/
+/-- *Weak duality at the self-potentials.* Evaluating the dual problem of
+$`\operatorname{OT}_{\varepsilon}(\mu, \nu)` at the self-potentials {lean}`p` of {lean}`μ` and
+{lean}`q` of {lean}`ν` bounds the Sinkhorn divergence below by {lean}`ε` times one minus the kernel
+interaction of the tilted measures. -/
 private theorem mul_one_sub_le_sinkhornDivergence [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0)
     {p q : X → ℝ} {Cp Cq : ℝ} (hp : Measurable p) (hq : Measurable q) (hpC : ∀ x, |p x| ≤ Cp)
@@ -326,15 +351,16 @@ private theorem comp_swap_eq_of_posSemidef (hε : ε ≠ 0)
     exact (ENNReal.toReal_eq_toReal_iff' hyx hxy).1 h
 
 /-- When the Gibbs kernel is positive definite at positive temperature, the Sinkhorn divergence of
-two finite measures is symmetric without an explicit symmetry or boundedness assumption on `c`. -/
+two finite measures is symmetric without an explicit symmetry or boundedness assumption on
+{lean}`c`. -/
 theorem sinkhornDivergence_comm_of_posSemidef [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hε : ε ≠ 0) (hk : Matrix.PosSemidef (entropicGibbsKernel c ε)) :
     sinkhornDivergence c ε μ ν = sinkhornDivergence c ε ν μ :=
   sinkhornDivergence_comm (comp_swap_eq_of_posSemidef hε hk) ε
 
-/-- The convexity defect of `sinkhornDivergence` in its first argument is bounded above by the
-convexity defect of `sinkhornNegentropy`, since `entropicTransportCost` is convex in its first
-marginal and the second-marginal negentropy cancels. -/
+/-- The convexity defect of {name}`sinkhornDivergence` in its first argument is bounded above by the
+convexity defect of {name}`sinkhornNegentropy`, since {name}`entropicTransportCost` is convex in its
+first marginal and the second-marginal negentropy cancels. -/
 private theorem sinkhornDivergence_smul_add_smul_left_sub_le {μ₀ μ₁ ν : Measure X}
     [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] [IsProbabilityMeasure ν] {a b : ℝ≥0}
     (hab : a + b = 1) (hcB : ∀ z, c z ≤ B) :
@@ -354,8 +380,9 @@ private theorem sinkhornDivergence_smul_add_smul_left_sub_le {μ₀ μ₁ ν : M
 
 omit [MeasurableSpace X] in
 /-- The logarithmic density-weighted mean potential
-`ε * log ((u x * exp (p₀ x / ε) + v x * exp (p₁ x / ε)) / (u x + v x))` interpolating two
-potentials `p₀` and `p₁` with nonnegative weights `u` and `v`. -/
+$`\varepsilon \cdot \log((u(x) \cdot \exp(p_0(x) / \varepsilon) + v(x) \cdot \exp(p_1(x) / \varepsilon)) / (u(x) + v(x)))`
+interpolating two potentials {lean}`p₀` and {lean}`p₁` with nonnegative weights {lean}`u` and
+{lean}`v`. -/
 private def logMeanPotential (ε : ℝ≥0) (u v p₀ p₁ : X → ℝ) (x : X) : ℝ :=
   (ε : ℝ) * Real.log ((u x * Real.exp (p₀ x / ε) + v x * Real.exp (p₁ x / ε)) / (u x + v x))
 
@@ -453,8 +480,8 @@ private theorem tilt_eq_withDensity_rnDeriv {ν' lam : Measure X} [IsFiniteMeasu
   conv_lhs =>
     rw [Pi.mul_apply, ← ENNReal.ofReal_toReal hx.ne, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg]
 
-/-- The Radon–Nikodym-weighted logarithmic mean potential interpolating `p₀` and `p₁` for the
-mixture `a • μ₀ + b • μ₁` against `μ₀ + μ₁`. -/
+/-- The Radon–Nikodym-weighted logarithmic mean potential interpolating {lean}`p₀` and {lean}`p₁`
+for the mixture $`a \cdot \mu_0 + b \cdot \mu_1` against $`\mu_0 + \mu_1`. -/
 private def rnLogMeanPotential (ε a b : ℝ≥0) (μ₀ μ₁ : Measure X) (p₀ p₁ : X → ℝ) : X → ℝ :=
   logMeanPotential ε (fun x ↦ (a : ℝ) * (μ₀.rnDeriv (μ₀ + μ₁) x).toReal)
     (fun x ↦ (b : ℝ) * (μ₁.rnDeriv (μ₀ + μ₁) x).toReal) p₀ p₁
@@ -472,8 +499,8 @@ private theorem abs_rnLogMeanPotential_le {μ₀ μ₁ : Measure X} {a b : ℝ�
     |rnLogMeanPotential ε a b μ₀ μ₁ p₀ p₁ x| ≤ C :=
   abs_logMeanPotential_le hε hC (fun _ ↦ by positivity) (fun _ ↦ by positivity) hp₀ hp₁ x
 
-/-- Tilting `a • μ₀ + b • μ₁` by `rnLogMeanPotential ε a b μ₀ μ₁ p₀ p₁` interpolates the tilted
-measures `a • tilt μ₀ ε p₀ + b • tilt μ₁ ε p₁` linearly. -/
+/-- Tilting $`a \cdot \mu_0 + b \cdot \mu_1` by {lean}`rnLogMeanPotential ε a b μ₀ μ₁ p₀ p₁`
+interpolates the tilted measures {lean}`a • tilt μ₀ ε p₀ + b • tilt μ₁ ε p₁` linearly. -/
 private theorem tilt_smul_add_smul_rnLogMeanPotential {μ₀ μ₁ : Measure X} [IsFiniteMeasure μ₀]
     [IsFiniteMeasure μ₁] (a b : ℝ≥0) {p₀ p₁ : X → ℝ} (hε : ε ≠ 0) (hp₀ : Measurable p₀)
     (hp₁ : Measurable p₁) :
@@ -503,8 +530,10 @@ private theorem tilt_smul_add_smul_rnLogMeanPotential {μ₀ μ₁ : Measure X} 
       (v := fun x ↦ (b : ℝ) * (μ₁.rnDeriv lam x).toReal) (p₀ := p₀) (p₁ := p₁) hε
       (fun _ ↦ by positivity) (fun _ ↦ by positivity) x
 
-/-- The integral of `rnLogMeanPotential ε a b μ₀ μ₁ p₀ p₁` against `a • μ₀ + b • μ₁` bounds the
-weighted sum `a * ∫ p₀ ∂μ₀ + b * ∫ p₁ ∂μ₁` from above. -/
+/-- The integral of {lean}`rnLogMeanPotential ε a b μ₀ μ₁ p₀ p₁` against
+$`a \cdot \mu_0 + b \cdot \mu_1` bounds the weighted sum
+{lean}`(a : ℝ) * ∫ x, p₀ x ∂μ₀ + (b : ℝ) * ∫ x, p₁ x ∂μ₁` from above.
+-/
 private theorem mul_integral_add_mul_integral_le_rnLogMeanPotential {μ₀ μ₁ : Measure X}
     [IsFiniteMeasure μ₀] [IsFiniteMeasure μ₁] (a b : ℝ≥0) {p₀ p₁ : X → ℝ} {C₀ C₁ : ℝ}
     (hε : ε ≠ 0) (hp₀ : Measurable p₀) (hp₁ : Measurable p₁)
@@ -553,10 +582,10 @@ section Compact
 variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [CompactSpace X]
   {c : X × X → ℝ≥0∞} {ε : ℝ≥0} {μ ν : Measure X}
 
-/-- **The kernel lower bound for the Sinkhorn divergence.** The Sinkhorn divergence is at least
-`ε / 2` times the squared distance between the kernel mean embeddings of the tilted measures
-`e^{p/ε} μ` and `e^{q/ε} ν` of the self-potentials, each of which recovers its measure through the
-marginal equation. -/
+/-- *The kernel lower bound for the Sinkhorn divergence.* The Sinkhorn divergence is at least
+$`\varepsilon / 2` times the squared distance between the kernel mean embeddings of the tilted
+measures $`e^{p/\varepsilon} \mu` and $`e^{q/\varepsilon} \nu` of the self-potentials, each of which
+recovers its measure through the marginal equation. -/
 private theorem exists_sq_norm_le_sinkhornDivergence [OpensMeasurableSpace X]
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞)
     (hε : ε ≠ 0) (hk : Matrix.PosSemidef (entropicGibbsKernel c ε))
@@ -580,9 +609,10 @@ private theorem exists_sq_norm_le_sinkhornDivergence [OpensMeasurableSpace X]
     (hk.integrable_kolmogorovFeature hkc _), hEp, hEq]
   linarith [mul_one_sub_le_sinkhornDivergence hc hcB hε hp hq hpC hqC hμ hν]
 
-/-- **Nonnegativity of the Sinkhorn divergence.** On a compact space with measurable opens, for a
-finite-valued measurable cost whose Gibbs kernel `exp (-c / ε)` is continuous and positive definite
-at positive temperature `ε`, the Sinkhorn divergence of two probability measures is nonnegative. -/
+/-- *Nonnegativity of the Sinkhorn divergence.* On a compact space with measurable opens, for a
+finite-valued measurable cost whose Gibbs kernel $`\exp (-c / \varepsilon)` is continuous and
+positive definite at positive temperature {lean}`ε`, the Sinkhorn divergence of two probability
+measures is nonnegative. -/
 theorem sinkhornDivergence_nonneg [OpensMeasurableSpace X] [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
     (hk : Matrix.PosSemidef (entropicGibbsKernel c ε))
@@ -592,11 +622,11 @@ theorem sinkhornDivergence_nonneg [OpensMeasurableSpace X] [IsProbabilityMeasure
     exists_sq_norm_le_sinkhornDivergence (μ := μ) (ν := ν) hc hfin hε hk hkc
   exact (mul_nonneg (div_nonneg ε.coe_nonneg zero_le_two) (sq_nonneg _)).trans h
 
-/-- **Definiteness of the Sinkhorn divergence.** On a compact space with `HasOuterApproxClosed`
+/-- *Definiteness of the Sinkhorn divergence.* On a compact space with {name}`HasOuterApproxClosed`
 (for instance a compact metrizable space) and its Borel σ-algebra, for a finite-valued measurable
-cost whose Gibbs kernel `exp (-c / ε)` is continuous, positive definite, and universal at positive
-temperature `ε`, the Sinkhorn divergence of two probability measures vanishes if and only if they
-are equal. -/
+cost whose Gibbs kernel $`\exp (-c / \varepsilon)` is continuous, positive definite, and universal
+at positive temperature {lean}`ε`, the Sinkhorn divergence of two probability measures vanishes if
+and only if they are equal. -/
 theorem sinkhornDivergence_eq_zero_iff [BorelSpace X] [HasOuterApproxClosed X]
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞)
     (hε : ε ≠ 0) (hk : Matrix.PosSemidef (entropicGibbsKernel c ε))
@@ -616,11 +646,14 @@ theorem sinkhornDivergence_eq_zero_iff [BorelSpace X] [HasOuterApproxClosed X]
       (sub_eq_zero.1 (norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 hsq)))
   rw [hμp, hνq, htilt]
 
-/-- **Quantitative convexity of Sinkhorn negentropy.** Tilting `a • μ₀ + b • μ₁` by the
-logarithmic Radon--Nikodym-weighted mean of the self-potentials `p₀` and `p₁` interpolates the
-tilted measures `a • tilt μ₀ ε p₀ + b • tilt μ₁ ε p₁` linearly; weak duality and completing the
-square in the Kolmogorov space then yield convexity of `sinkhornNegentropy` with explicit deficit
-`(ε / 2) * a * b * ‖m(tilt μ₀ ε p₀) - m(tilt μ₁ ε p₁)‖ ^ 2`. -/
+/-- *Quantitative convexity of Sinkhorn negentropy.* Tilting $`a \cdot \mu_0 + b \cdot \mu_1` by the
+logarithmic Radon--Nikodym-weighted mean of the self-potentials $`p_0` and $`p_1` interpolates the
+tilted measures
+$`a \cdot \operatorname{tilt}(\mu_0, \varepsilon, p_0) + b \cdot \operatorname{tilt}(\mu_1, \varepsilon, p_1)`
+linearly; weak duality and completing the square in the Kolmogorov space then yield convexity of
+{name}`sinkhornNegentropy` with explicit deficit
+$`(\varepsilon / 2) \cdot a \cdot b \cdot \|m(\operatorname{tilt}(\mu_0, \varepsilon, p_0)) - m(\operatorname{tilt}(\mu_1, \varepsilon, p_1))\|^2`.
+-/
 private theorem exists_sq_norm_sinkhornNegentropy_smul_add_smul_le [OpensMeasurableSpace X]
     {μ₀ μ₁ : Measure X} [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] {a b : ℝ≥0}
     (hab : a + b = 1) (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
@@ -678,9 +711,10 @@ private theorem exists_sq_norm_sinkhornNegentropy_smul_add_smul_le [OpensMeasura
   refine ⟨p₀, p₁, C₀, C₁, hp₀, hp₁, hp₀C, hp₁C, hμ₀p, hμ₁p, ?_⟩
   simp only [sinkhornNegentropy_def, hμ₀, hμ₁]; rw [hEm] at hdual; linarith
 
-/-- **Convexity of Sinkhorn negentropy.** On a compact space with measurable opens, for a
-finite-valued measurable cost whose Gibbs kernel `exp (-c / ε)` is continuous and positive definite
-at positive temperature `ε`, `μ ↦ sinkhornNegentropy c ε μ` is convex on probability measures. -/
+/-- *Convexity of Sinkhorn negentropy.* On a compact space with measurable opens, for a
+finite-valued measurable cost whose Gibbs kernel $`\exp (-c / \varepsilon)` is continuous and
+positive definite at positive temperature {lean}`ε`, {lean}`fun μ ↦ sinkhornNegentropy c ε μ` is
+convex on probability measures. -/
 theorem sinkhornNegentropy_smul_add_smul_le [OpensMeasurableSpace X] {μ₀ μ₁ : Measure X}
     [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] {a b : ℝ≥0} (hab : a + b = 1)
     (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
@@ -695,10 +729,10 @@ theorem sinkhornNegentropy_smul_add_smul_le [OpensMeasurableSpace X] {μ₀ μ�
     positivity
   linarith
 
-/-- **Strict convexity of Sinkhorn negentropy.** On a compact Borel space with
-`HasOuterApproxClosed`, for a finite-valued measurable cost whose Gibbs kernel `exp (-c / ε)` is
-continuous, positive definite, and universal at positive temperature `ε`,
-`μ ↦ sinkhornNegentropy c ε μ` is strictly convex on probability measures. -/
+/-- *Strict convexity of Sinkhorn negentropy.* On a compact Borel space with
+{name}`HasOuterApproxClosed`, for a finite-valued measurable cost whose Gibbs kernel
+$`\exp (-c / \varepsilon)` is continuous, positive definite, and universal at positive temperature
+{lean}`ε`, {lean}`fun μ ↦ sinkhornNegentropy c ε μ` is strictly convex on probability measures. -/
 theorem sinkhornNegentropy_smul_add_smul_lt [BorelSpace X] [HasOuterApproxClosed X]
     {μ₀ μ₁ : Measure X} [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] {a b : ℝ≥0}
     (ha : a ≠ 0) (hb : b ≠ 0) (hab : a + b = 1) (hne : μ₀ ≠ μ₁) (hc : Measurable c)
@@ -719,10 +753,10 @@ theorem sinkhornNegentropy_smul_add_smul_lt [BorelSpace X] [HasOuterApproxClosed
     positivity
   linarith
 
-/-- **Convexity of the Sinkhorn divergence in the first marginal** (Feydy et al., Theorem 1). On a
+/-- *Convexity of the Sinkhorn divergence in the first marginal* (Feydy et al., Theorem 1). On a
 compact space with measurable opens, for a finite-valued measurable cost whose Gibbs kernel
-`exp (-c / ε)` is continuous and positive definite at positive temperature `ε`,
-`μ ↦ sinkhornDivergence c ε μ ν` is convex on probability measures. -/
+$`\exp (-c / \varepsilon)` is continuous and positive definite at positive temperature {lean}`ε`,
+{lean}`fun μ ↦ sinkhornDivergence c ε μ ν` is convex on probability measures. -/
 theorem sinkhornDivergence_smul_add_smul_left_le [OpensMeasurableSpace X] {μ₀ μ₁ ν : Measure X}
     [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] [IsProbabilityMeasure ν] {a b : ℝ≥0}
     (hab : a + b = 1) (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
@@ -735,10 +769,10 @@ theorem sinkhornDivergence_smul_add_smul_left_le [OpensMeasurableSpace X] {μ₀
       hab hcB,
     sinkhornNegentropy_smul_add_smul_le (μ₀ := μ₀) (μ₁ := μ₁) hab hc hfin hε hk hkc]
 
-/-- **Convexity of the Sinkhorn divergence in the second marginal.** On a compact space with
-measurable opens, for a finite-valued measurable cost whose Gibbs kernel `exp (-c / ε)` is
-continuous and positive definite at positive temperature `ε`, `ν ↦ sinkhornDivergence c ε μ ν` is
-convex on probability measures. -/
+/-- *Convexity of the Sinkhorn divergence in the second marginal.* On a compact space with
+measurable opens, for a finite-valued measurable cost whose Gibbs kernel $`\exp (-c / \varepsilon)`
+is continuous and positive definite at positive temperature {lean}`ε`,
+{lean}`fun ν ↦ sinkhornDivergence c ε μ ν` is convex on probability measures. -/
 theorem sinkhornDivergence_smul_add_smul_right_le [OpensMeasurableSpace X] {μ ν₀ ν₁ : Measure X}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀] [IsProbabilityMeasure ν₁] {a b : ℝ≥0}
     (hab : a + b = 1) (hc : Measurable c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
@@ -751,10 +785,11 @@ theorem sinkhornDivergence_smul_add_smul_right_le [OpensMeasurableSpace X] {μ �
     sinkhornDivergence_comm_of_posSemidef (μ := μ) (ν := ν₁) hε hk]
   exact sinkhornDivergence_smul_add_smul_left_le hab hc hfin hε hk hkc
 
-/-- **Strict convexity of the Sinkhorn divergence in the first marginal** (Feydy et al., Theorem 1).
-On a compact Borel space with `HasOuterApproxClosed`, for a finite-valued measurable cost whose
-Gibbs kernel `exp (-c / ε)` is continuous, positive definite, and universal at positive temperature
-`ε`, `μ ↦ sinkhornDivergence c ε μ ν` is strictly convex on probability measures. -/
+/-- *Strict convexity of the Sinkhorn divergence in the first marginal* (Feydy et al., Theorem 1).
+On a compact Borel space with {name}`HasOuterApproxClosed`, for a finite-valued measurable cost
+whose Gibbs kernel $`\exp (-c / \varepsilon)` is continuous, positive definite, and universal at
+positive temperature {lean}`ε`, {lean}`fun μ ↦ sinkhornDivergence c ε μ ν` is strictly convex on
+probability measures. -/
 theorem sinkhornDivergence_smul_add_smul_left_lt [BorelSpace X] [HasOuterApproxClosed X]
     {μ₀ μ₁ ν : Measure X} [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁]
     [IsProbabilityMeasure ν] {a b : ℝ≥0} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a + b = 1)
@@ -769,10 +804,10 @@ theorem sinkhornDivergence_smul_add_smul_left_lt [BorelSpace X] [HasOuterApproxC
       hab hcB,
     sinkhornNegentropy_smul_add_smul_lt ha hb hab hne hc hfin hε hk hkc hku]
 
-/-- **Strict convexity of the Sinkhorn divergence in the second marginal.** On a compact Borel
-space with `HasOuterApproxClosed`, for a finite-valued measurable cost whose Gibbs kernel
-`exp (-c / ε)` is continuous, positive definite, and universal at positive temperature `ε`,
-`ν ↦ sinkhornDivergence c ε μ ν` is strictly convex on probability measures. -/
+/-- *Strict convexity of the Sinkhorn divergence in the second marginal.* On a compact Borel space
+with {name}`HasOuterApproxClosed`, for a finite-valued measurable cost whose Gibbs kernel
+$`\exp (-c / \varepsilon)` is continuous, positive definite, and universal at positive temperature
+{lean}`ε`, {lean}`fun ν ↦ sinkhornDivergence c ε μ ν` is strictly convex on probability measures. -/
 theorem sinkhornDivergence_smul_add_smul_right_lt [BorelSpace X] [HasOuterApproxClosed X]
     {μ ν₀ ν₁ : Measure X} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν₀]
     [IsProbabilityMeasure ν₁] {a b : ℝ≥0} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a + b = 1)
@@ -787,9 +822,10 @@ theorem sinkhornDivergence_smul_add_smul_right_lt [BorelSpace X] [HasOuterApprox
     sinkhornDivergence_comm_of_posSemidef (μ := μ) (ν := ν₁) hε hk]
   exact sinkhornDivergence_smul_add_smul_left_lt ha hb hab hne hc hfin hε hk hkc hku
 
-/-- **Weak continuity of Sinkhorn negentropy on compact spaces.** For a continuous finite-valued
-cost on a compact space with measurable opens on `X` and `X × X`, and a positive temperature `ε`,
-`μ ↦ sinkhornNegentropy c ε μ` is continuous on `ProbabilityMeasure X`. -/
+/-- *Weak continuity of Sinkhorn negentropy on compact spaces.* For a continuous finite-valued cost
+on a compact space with measurable opens on {lean}`X` and $`X \times X`, and a positive temperature
+{lean}`ε`, {lean}`fun μ ↦ sinkhornNegentropy c ε μ` is continuous on {lean}`ProbabilityMeasure X`.
+-/
 theorem continuous_sinkhornNegentropy [OpensMeasurableSpace X] [OpensMeasurableSpace (X × X)]
     (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0) :
     Continuous fun μ : ProbabilityMeasure X ↦ sinkhornNegentropy c ε (μ : Measure X) := by
@@ -797,10 +833,11 @@ theorem continuous_sinkhornNegentropy [OpensMeasurableSpace X] [OpensMeasurableS
   exact ((continuous_toReal_entropicTransportCost hc hfin hε).comp
     (continuous_id.prodMk continuous_id)).neg.div_const 2
 
-/-- **Joint weak continuity of the Sinkhorn divergence on compact spaces.** For a continuous
-finite-valued cost on a compact space with measurable opens on `X` and `X × X`, and a positive
-temperature `ε`, `(μ, ν) ↦ sinkhornDivergence c ε μ ν` is jointly continuous on
-`ProbabilityMeasure X × ProbabilityMeasure X`. -/
+/-- *Joint weak continuity of the Sinkhorn divergence on compact spaces.* For a continuous
+finite-valued cost on a compact space with measurable opens on {lean}`X` and $`X \times X`, and a
+positive temperature {lean}`ε`,
+{lean}`fun ((μ, ν) : Measure X × Measure X) ↦ sinkhornDivergence c ε μ ν` is jointly continuous on
+{lean}`ProbabilityMeasure X × ProbabilityMeasure X`. -/
 theorem continuous_sinkhornDivergence [OpensMeasurableSpace X] [OpensMeasurableSpace (X × X)]
     (hc : Continuous c) (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0) :
     Continuous fun p : ProbabilityMeasure X × ProbabilityMeasure X ↦
@@ -810,11 +847,13 @@ theorem continuous_sinkhornDivergence [OpensMeasurableSpace X] [OpensMeasurableS
     ((continuous_sinkhornNegentropy hc hfin hε).comp continuous_fst)).add
     ((continuous_sinkhornNegentropy hc hfin hε).comp continuous_snd)
 
-/-- **The Sinkhorn divergence metrizes weak convergence** (Feydy--Séjourné--Vialard--Amari--
-Trouvé--Peyré, Theorem 1). On a compact Hausdorff Borel space with `HasOuterApproxClosed` and
-measurable opens on `X × X` (for instance any compact metric space), for a continuous finite-valued
-cost whose Gibbs kernel `exp (-c / ε)` is positive definite and universal at positive temperature
-`ε`, `μs` converges weakly to `μ` along `l` iff `sinkhornDivergence c ε (μs i) μ → 0` along `l`. -/
+/-- *The Sinkhorn divergence metrizes weak convergence* (Feydy--Séjourné--Vialard--Amari--
+Trouvé--Peyré, Theorem 1). On a compact Hausdorff Borel space with {name}`HasOuterApproxClosed` and
+measurable opens on $`X \times X` (for instance any compact metric space), for a continuous
+finite-valued cost whose Gibbs kernel $`\exp (-c / \varepsilon)` is positive definite and universal
+at positive temperature {lean}`ε`, {lean}`μs` converges weakly to {lean}`μ` along {lean}`l` iff
+{lean}`fun i ↦ sinkhornDivergence c ε (μs i : Measure X) (μ : Measure X)` tends to $`0` along
+{lean}`l`. -/
 theorem tendsto_sinkhornDivergence_zero_iff_tendsto [T2Space X] [BorelSpace X]
     [HasOuterApproxClosed X] [OpensMeasurableSpace (X × X)] {ι : Type*} {l : Filter ι}
     {μs : ι → ProbabilityMeasure X} {μ : ProbabilityMeasure X} (hc : Continuous c)

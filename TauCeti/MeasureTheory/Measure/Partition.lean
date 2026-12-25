@@ -7,26 +7,32 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Basic
 import TauCeti.Order.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining measurable partitions
 
 This file collects three tools for refining a partition of a measure space cell by cell.
 
-* `TauCeti.exists_fin_partition_measure_eq`: if every set of a sub-σ-algebra `b` contains sets of
-  `b` of every smaller measure, then a set of `b` of measure `(N + 1) δ` splits into `N + 1` sets
-  of `b` of measure `δ`, some of which lie in a prescribed subset and cover it up to measure `δ`.
-* `TauCeti.cellAlgebra b μ P hP hcover`: for a partition `P` of the space, the σ-algebra of the
-  sets of `b` that agree `μ`-almost everywhere with a union of cells of `P`. It is the largest
-  sub-σ-algebra of `b` all of whose sets have this form (`TauCeti.le_cellAlgebra_iff`).
-* `TauCeti.measure_diff_biUnion_le_sum`: when sets are chosen inside each cell of a finite cover,
-  the part of a set `L` that they miss is bounded by the sum of what is missed in each cell.
+* {forward}`TauCeti.exists_fin_partition_measure_eq`: if every set of a sub-σ-algebra $`b` contains
+  sets of $`b` of every smaller measure, then a set of $`b` of measure $`(N + 1) \delta` splits into
+  $`N + 1` sets of $`b` of measure $`\delta`, some of which lie in a prescribed subset and cover it
+  up to measure $`\delta`.
+* {forward}`TauCeti.cellAlgebra` b μ P hP hcover: for a partition $`P` of the space, the σ-algebra
+  of the sets of $`b` that agree $`\mu`-almost everywhere with a union of cells of $`P`. It is the
+  largest sub-σ-algebra of $`b` all of whose sets have this form
+  ({forward}`TauCeti.le_cellAlgebra_iff`).
+* {forward}`TauCeti.measure_diff_biUnion_le_sum`: when sets are chosen inside each cell of a finite
+  cover, the part of a set $`L` that they miss is bounded by the sum of what is missed in each cell.
 
-It also compares a coarse partition `P` with a finer one `Q` whose cells generate the coarse cells
+It also compares a coarse partition $`P` with a finer one $`Q` whose cells generate the coarse cells
 up to null sets, as for two levels of a filtration. Each fine cell of positive measure lies almost
-everywhere in a coarse cell (`TauCeti.exists_ae_subset_of_forall_ae_eq_biUnion`), and each coarse
-cell is almost everywhere the union of the fine cells assigned to it
-(`TauCeti.ae_eq_biUnion_preimage_of_ae_subset`). Both covers need only hold up to null sets.
+everywhere in a coarse cell ({forward}`TauCeti.exists_ae_subset_of_forall_ae_eq_biUnion`), and each
+coarse cell is almost everywhere the union of the fine cells assigned to it
+({forward}`TauCeti.ae_eq_biUnion_preimage_of_ae_subset`). Both covers need only hold up to null
+sets.
 -/
 
 public section
@@ -38,10 +44,11 @@ namespace TauCeti
 
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {b : MeasurableSpace Ω}
 
-/-- **Equal-mass partitions on a divisible measure.** Suppose that every set of a sub-σ-algebra
-`b` contains sets of `b` of every smaller measure. Then a set `D ∈ b` of measure `(N + 1) δ`, with
-`δ < ∞`, is the disjoint union of `N + 1` sets of `b` of measure `δ`, some of which lie in a
-prescribed subset `U ∈ b` of `D` and cover all of `U` except a set of measure at most `δ`. -/
+/-- *Equal-mass partitions on a divisible measure.* Suppose that every set of a sub-σ-algebra
+{lean}`b` contains sets of {lean}`b` of every smaller measure. Then a set $`D \in b` of measure
+$`(N + 1) \delta`, with $`\delta < \infty`, is the disjoint union of $`N + 1` sets of {lean}`b` of
+measure {lean}`δ`, some of which lie in a prescribed subset $`U \in b` of {lean}`D` and cover all of
+{lean}`U` except a set of measure at most {lean}`δ`. -/
 theorem exists_fin_partition_measure_eq (hb : b ≤ m)
     (hdiv : ∀ A, MeasurableSet[b] A → ∀ t ≤ μ A, ∃ B ⊆ A, MeasurableSet[b] B ∧ μ B = t)
     {δ : ℝ≥0∞} (hδ : δ ≠ ∞) (N : ℕ) {D U : Set Ω} (hD : MeasurableSet[b] D)
@@ -97,9 +104,9 @@ theorem exists_fin_partition_measure_eq (hb : b ≤ m)
         simp only [Fin.cons_succ]
       exact ⟨Fin.cons B Q, Fin.succ '' J, Fin.cases ⟨hB, hBμ⟩ hQ, hd, hu, hJ ▸ hJU, hJ ▸ hJμ⟩
 
-/-- For a partition `P` of the space, the σ-algebra of the sets of `b` that agree `μ`-almost
-everywhere with a union of cells of `P`. Its sets are described by
-`TauCeti.measurableSet_cellAlgebra_iff`. -/
+/-- For a partition {lean}`P` of the space, the σ-algebra of the sets of {lean}`b` that agree
+{lean}`μ`-almost everywhere with a union of cells of {lean}`P`. Its sets are described by
+{forward}`TauCeti.measurableSet_cellAlgebra_iff`. -/
 @[instance_reducible]
 def cellAlgebra (b : MeasurableSpace Ω) (μ : Measure[m] Ω) {ι : Type*} (P : ι → Set Ω)
     (hP : Pairwise (Disjoint on P)) (hcover : ⋃ i, P i = univ) : MeasurableSpace Ω where
@@ -119,20 +126,20 @@ section cellAlgebra
 
 variable {ι : Type*} {P : ι → Set Ω} {hP : Pairwise (Disjoint on P)} {hcover : ⋃ i, P i = univ}
 
-/-- The sets of `cellAlgebra b μ P hP hcover` are the sets of `b` that agree `μ`-almost
-everywhere with a union of cells of `P`. -/
+/-- The sets of {lean}`cellAlgebra b μ P hP hcover` are the sets of {lean}`b` that agree
+{lean}`μ`-almost everywhere with a union of cells of {lean}`P`. -/
 @[simp]
 theorem measurableSet_cellAlgebra_iff {s : Set Ω} :
     MeasurableSet[cellAlgebra b μ P hP hcover] s ↔
       MeasurableSet[b] s ∧ ∃ I : Set ι, s =ᵐ[μ] ⋃ i ∈ I, P i :=
   Iff.rfl
 
-/-- The cell σ-algebra is contained in `b`. -/
+/-- The cell σ-algebra is contained in {lean}`b`. -/
 theorem cellAlgebra_le : cellAlgebra b μ P hP hcover ≤ b :=
   fun _ hs => (measurableSet_cellAlgebra_iff.1 hs).1
 
-/-- The cell σ-algebra is the largest sub-σ-algebra of `b` all of whose sets agree `μ`-almost
-everywhere with a union of cells of `P`. -/
+/-- The cell σ-algebra is the largest sub-σ-algebra of {lean}`b` all of whose sets agree
+{lean}`μ`-almost everywhere with a union of cells of {lean}`P`. -/
 theorem le_cellAlgebra_iff {c : MeasurableSpace Ω} :
     c ≤ cellAlgebra b μ P hP hcover ↔
       c ≤ b ∧ ∀ s, MeasurableSet[c] s → ∃ I : Set ι, s =ᵐ[μ] ⋃ i ∈ I, P i :=
@@ -141,9 +148,9 @@ theorem le_cellAlgebra_iff {c : MeasurableSpace Ω} :
 
 end cellAlgebra
 
-/-- If the cells `D i` cover the space and sets `Q i j`, `j ∈ J i`, are chosen in each cell, the
-part of `L` outside all chosen sets has measure at most the sum over the cells `D i` of the
-measure of the part of `L ∩ D i` outside the sets chosen for `i`. -/
+/-- If the cells $`D(i)` cover the space and sets $`Q(i, j)`, $`j \in J i`, are chosen in each cell,
+the part of {lean}`L` outside all chosen sets has measure at most the sum over the cells $`D(i)` of
+the measure of the part of $`L \cap D i` outside the sets chosen for $`i`. -/
 theorem measure_diff_biUnion_le_sum {κ ι : Type*} [Fintype κ] {D : κ → Set Ω}
     (hD : ⋃ i, D i = univ) (Q : κ → ι → Set Ω) (J : κ → Set ι) (L : Set Ω) :
     μ (L \ ⋃ x ∈ {x : κ × ι | x.2 ∈ J x.1}, Q x.1 x.2) ≤
@@ -159,10 +166,10 @@ section AeRefinement
 
 variable {ι κ : Type*} {P : ι → Set Ω} {Q : κ → Set Ω}
 
-/-- **A fine cell lies almost everywhere in a coarse cell.** Let the sets `P i` cover the space up
-to a `μ`-null set and let each of them agree `μ`-almost everywhere with a union of the pairwise
-disjoint sets `Q j`. Then every `Q j` of positive measure is almost everywhere contained in some
-`P i`. -/
+/-- *A fine cell lies almost everywhere in a coarse cell.* Let the sets $`P(i)` cover the space up
+to a {lean}`μ`-null set and let each of them agree {lean}`μ`-almost everywhere with a union of the
+pairwise disjoint sets {lean}`Q j`. Then every {lean}`Q j` of positive measure is almost everywhere
+contained in some $`P(i)`. -/
 theorem exists_ae_subset_of_forall_ae_eq_biUnion [Countable ι] (hP : (⋃ i, P i) =ᵐ[μ] univ)
     (hQ : Pairwise (Disjoint on Q)) (hPQ : ∀ i, ∃ J : Set κ, P i =ᵐ[μ] ⋃ j ∈ J, Q j) {j : κ}
     (hj : μ (Q j) ≠ 0) : ∃ i, Q j ≤ᵐ[μ] P i := by
@@ -178,10 +185,10 @@ theorem exists_ae_subset_of_forall_ae_eq_biUnion [Countable ι] (hP : (⋃ i, P 
   obtain ⟨j', hj', hxj'⟩ := mem_iUnion₂.1 ((hxJ i).1 hi)
   exact hjJ i ((hQ.eq (not_disjoint_iff.2 ⟨x, hxQ, hxj'⟩)) ▸ hj')
 
-/-- **A coarse cell is almost everywhere the union of the fine cells inside it.** Let the sets `Q j`
-cover the space up to a `μ`-null set and let each of them lie `μ`-almost everywhere in the cell
-`P (ρ j)` of a pairwise disjoint family. Then `P i` agrees almost everywhere with the union of the
-`Q j` with `ρ j = i`. -/
+/-- *A coarse cell is almost everywhere the union of the fine cells inside it.* Let the sets $`Q(j)`
+cover the space up to a {lean}`μ`-null set and let each of them lie {lean}`μ`-almost everywhere in
+the cell $`P(\rho(j))` of a pairwise disjoint family. Then {lean}`P i` agrees almost everywhere with
+the union of the $`Q(j)` with $`\rho j = i`. -/
 theorem ae_eq_biUnion_preimage_of_ae_subset [Countable κ] (hP : Pairwise (Disjoint on P))
     (hQ : (⋃ j, Q j) =ᵐ[μ] univ) {ρ : κ → ι} (hρ : ∀ j, Q j ≤ᵐ[μ] P (ρ j)) (i : ι) :
     P i =ᵐ[μ] ⋃ j ∈ ρ ⁻¹' {i}, Q j := by

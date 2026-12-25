@@ -10,100 +10,105 @@ public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.CyclicalMonotonicity
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Basic
 import TauCeti.Data.Real.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complementary slackness, optimality certificates, and `c`-cyclical monotonicity
+# Complementary slackness, optimality certificates, and $`c`-cyclical monotonicity
 
-A pair of integrable potentials `φ`, `ψ` satisfying the Kantorovich dual constraint
-`φ x + ψ y ≤ c (x, y)` bounds the cost of every transport plan from below. When a plan is
-concentrated on the *contact set* where that constraint is an equality, the two bounds meet:
-the plan is optimal, the pair is a dual optimizer, and there is no duality gap. This is
-complementary slackness, and the resulting data is the standard optimality certificate: checking
-it proves a plan optimal without re-solving a transport problem.
+A pair of integrable potentials $`\varphi`, $`\psi` satisfying the Kantorovich dual constraint
+$`\varphi x + \psi y \le c (x, y)` bounds the cost of every transport plan from below. When a plan
+is concentrated on the _contact set_ where that constraint is an equality, the two bounds meet: the
+plan is optimal, the pair is a dual optimizer, and there is no duality gap. This is complementary
+slackness, and the resulting data is the standard optimality certificate: checking it proves a plan
+optimal without re-solving a transport problem.
 
 This file builds that certificate for the raw extended-nonnegative interface — an arbitrary cost
-`c : X × Y → ℝ≥0∞` on arbitrary measurable spaces — and shows that it is exact: in the
-dual-attainment regime, an optimal plan of almost-everywhere measurable cost is concentrated on
-the contact set. Measurability of the cost is needed for that converse only, and never for the
-consequences drawn from a certificate. No topology,
-compactness, or lower semicontinuity is used, so the certificate applies verbatim to the
-Borel-cost regime, where a dual optimizer is produced by other means. It is a statement
-about the *unregularized* Kantorovich problem only: an entropy-regularized optimizer is
-characterised by the stationarity condition `dπ / d(μ ⊗ ν) = exp ((φ ⊕ ψ - c) / ε)` and is
-typically of full support, so it is not concentrated on a contact set and no claim is made
+$`c : X \times Y \to \mathbb{R}\ge0\infty` on arbitrary measurable spaces — and shows that it is
+exact: in the dual-attainment regime, an optimal plan of almost-everywhere measurable cost is
+concentrated on the contact set. Measurability of the cost is needed for that converse only, and
+never for the consequences drawn from a certificate. No topology, compactness, or lower
+semicontinuity is used, so the certificate applies verbatim to the Borel-cost regime, where a dual
+optimizer is produced by other means. It is a statement about the _unregularized_ Kantorovich
+problem only: an entropy-regularized optimizer is characterised by the stationarity condition
+$`\frac{d\pi}{d(\mu \otimes \nu)} = \exp\left(\frac{\varphi \oplus \psi - c}{\varepsilon}\right)`
+and is typically of full support, so it is not concentrated on a contact set and no claim is made
 about it here.
 
-The last section connects the cost-level notion of `c`-cyclical monotonicity to certificates by
-proving that the contact set of a dual feasible pair is `c`-cyclically monotone. Hence a
-certified plan is concentrated on a `c`-cyclically monotone set, which is measurable as soon as
-the cost and both potentials are. The converse implication — that
-concentration on a `c`-cyclically monotone set forces optimality — is the
-Schachermayer--Teichmann theorem `TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone`.
+The last section connects the cost-level notion of $`c`-cyclical monotonicity to certificates by
+proving that the contact set of a dual feasible pair is $`c`-cyclically monotone. Hence a certified
+plan is concentrated on a $`c`-cyclically monotone set, which is measurable as soon as the cost and
+both potentials are. The converse implication — that concentration on a $`c`-cyclically monotone set
+forces optimality — is the Schachermayer--Teichmann theorem
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Duality.SchachermayerTeichmann")}`TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone`.
 Its measure-theoretic half is proved here: real potentials on whose contact set a plan is
 concentrated certify optimality even when they are not integrable.
 
 ## Main definitions
 
-* `TauCeti.dualContactSet c φ ψ` — the set where the dual constraint for an
+* {forward_lean}`TauCeti.dualContactSet c φ ψ` — the set where the dual constraint for an
   extended-nonnegative cost holds with equality;
-* `TauCeti.IsDualCertificate c π μ ν φ ψ` — a coupling `π` together with an integrable dual
-  feasible pair `(φ, ψ)` on whose contact set `π` is concentrated;
-* `TauCeti.IsCyclicallyMonotone c S` — finite `c`-cyclical monotonicity of a set of pairs.
+* {forward_lean}`TauCeti.IsDualCertificate c π μ ν φ ψ` — a coupling $`\pi` together with an
+  integrable dual feasible pair $`(\varphi, \psi)` on whose contact set $`\pi` is concentrated;
+* {forward}`TauCeti.IsCyclicallyMonotone` of $`c` and $`S` — finite $`c`-cyclical monotonicity of a
+  set of pairs.
 
 ## Main statements
 
-* `TauCeti.IsDualCertificate.lintegral_eq_ofReal` — a certified plan costs exactly the value of
-  its dual pair, with `TauCeti.IsDualCertificate.transportCost_eq` the resulting absence of a
-  duality gap;
-* `TauCeti.IsDualCertificate.isOptimalCoupling` and
-  `TauCeti.IsDualCertificate.kantorovichDualValue_le` — a certificate proves primal optimality
-  of the plan and dual optimality of the pair;
-* `TauCeti.isDualCertificate_iff` — **complementary slackness**: for a fixed coupling `π` and a
-  fixed feasible integrable pair, being a certificate is exactly having finite cost no larger
-  than the dual value, provided `AEMeasurable c π`; so `TauCeti.IsOptimalCoupling.isDualCertificate`
-  recovers the certificate from an optimal plan of almost-everywhere measurable cost whenever
-  the dual value is attained;
-* `TauCeti.IsCoupling.isOptimalCoupling_of_ae_mem_dualContactSet` — a plan concentrated on the
-  contact set of almost-everywhere measurable real potentials, feasible on a product of sets of
+* {forward}`TauCeti.IsDualCertificate.lintegral_eq_ofReal` — a certified plan costs exactly the
+  value of its dual pair, with {forward}`TauCeti.IsDualCertificate.transportCost_eq` the resulting
+  absence of a duality gap;
+* {forward}`TauCeti.IsDualCertificate.isOptimalCoupling` and
+  {forward}`TauCeti.IsDualCertificate.kantorovichDualValue_le` — a certificate proves primal
+  optimality of the plan and dual optimality of the pair;
+* {forward}`TauCeti.isDualCertificate_iff` — *complementary slackness*: for a fixed coupling $`\pi`
+  and a fixed feasible integrable pair, being a certificate is exactly having finite cost no larger
+  than the dual value, provided {forward_lean}`AEMeasurable c π`; so
+  {forward}`TauCeti.IsOptimalCoupling.isDualCertificate` recovers the certificate from an optimal
+  plan of almost-everywhere measurable cost whenever the dual value is attained;
+* {forward}`TauCeti.IsCoupling.isOptimalCoupling_of_ae_mem_dualContactSet` — a plan concentrated on
+  the contact set of almost-everywhere measurable real potentials, feasible on a product of sets of
   full measure, is optimal, with no integrability of the potentials;
-* `TauCeti.isDualCertificate_graphPlan` and
-  `TauCeti.transportCost_eq_lintegral_of_ae_mem_dualContactSet` — the Monge form: the
+* {forward}`TauCeti.isDualCertificate_graphPlan` and
+  {forward}`TauCeti.transportCost_eq_lintegral_of_ae_mem_dualContactSet` — the Monge form: the
   Kantorovich value is attained at the graph plan of a map whose graph lies almost everywhere in
-  the contact set; together with `TauCeti.transportCost_le_lintegral_of_hasLaw`, this exhibits
+  the contact set; together with {name}`TauCeti.transportCost_le_lintegral_of_hasLaw`, this exhibits
   the map as a minimizer among transport maps;
-* `TauCeti.DualFeasible.isCyclicallyMonotone_dualContactSet` and
-  `TauCeti.IsDualCertificate.exists_isCyclicallyMonotone` — contact sets are `c`-cyclically
-  monotone, and a certified plan is concentrated on a measurable such set.
+* {forward}`TauCeti.DualFeasible.isCyclicallyMonotone_dualContactSet` and
+  {forward}`TauCeti.IsDualCertificate.exists_isCyclicallyMonotone` — contact sets are
+  $`c`-cyclically monotone, and a certified plan is concentrated on a measurable such set.
 
 ## Implementation notes
 
-`TauCeti.contactSet` is stated for a *finite real* cost and extended-real potentials, the
-signature forced by the `c`-transform calculus, where a transform of a real potential can take
-the value `-∞`. The primal problem instead uses an extended-nonnegative cost, so a plan can be
-forbidden to charge a pair by setting `c` to `∞` there, while the potentials appearing in an
-integrable dual pair are honestly real. `TauCeti.dualContactSet` is the contact set for that
-second signature, and `TauCeti.dualContactSet_ofReal` identifies the two whenever both apply.
-Membership is an equality of `EReal`s rather than of extended-nonnegative numbers, because
-`ENNReal.ofReal` forgets the sign: for `c (x, y) = 0` and `φ x + ψ y = -1` the two
-`ENNReal.ofReal` values agree although the dual constraint is strict.
+{name}`TauCeti.contactSet` is stated for a _finite real_ cost and extended-real potentials, the
+signature forced by the $`c`-transform calculus, where a transform of a real potential can take the
+value $`-\infty`. The primal problem instead uses an extended-nonnegative cost, so a plan can be
+forbidden to charge a pair by setting $`c` to $`\infty` there, while the potentials appearing in an
+integrable dual pair are honestly real. {forward}`TauCeti.dualContactSet` is the contact set for
+that second signature, and {forward}`TauCeti.dualContactSet_ofReal` identifies the two whenever both
+apply. Membership is an equality of {name}`EReal`s rather than of extended-nonnegative numbers,
+because {name}`ENNReal.ofReal` forgets the sign: for $`c(x, y) = 0` and $`\varphi x + \psi y = -1`
+the two {name}`ENNReal.ofReal` values agree although the dual constraint is strict.
 
-The complementary slackness converse is stated with the real number `(∫⁻ z, c z ∂π).toReal`
-rather than with `ENNReal.ofReal (kantorovichDualValue μ ν φ ψ)` on purpose: a dual feasible
-pair can have a negative value, and then `ENNReal.ofReal` truncates it to `0` and the
-`ℝ≥0∞`-valued inequality holds for reasons that have nothing to do with contact. The example
-above, with both spaces a point, is such a pair.
+The complementary slackness converse is stated with the real number
+{forward_lean}`(∫⁻ z, c z ∂π).toReal` rather than with
+$`\operatorname{ofReal}(\operatorname{kantorovichDualValue}(\mu, \nu, \varphi, \psi))` on
+purpose: a dual feasible pair can have a negative value, and then {name}`ENNReal.ofReal` truncates
+it to $`0` and the $`\mathbb{R}\ge0\infty`-valued inequality holds for reasons that have nothing to
+do with contact. The example above, with both spaces a point, is such a pair.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §1.1.1 and §2.3, for complementary slackness and cyclical monotonicity;
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, 2009, Definition 5.1 and
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, 2009, Definition 5.1 and
   Theorem 5.10;
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Progress in Nonlinear
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Progress in Nonlinear
   Differential Equations and their Applications 87, 2015, §1.3 and §1.6;
 * W. Schachermayer and J. Teichmann, *Characterization of optimal transport plans for the
   Monge--Kantorovich problem*, Proc. Amer. Math. Soc. 137 (2009), 519--529, for optimality of
-  strongly `c`-monotone plans.
+  strongly $`c`-monotone plans.
 -/
 
 public section
@@ -123,10 +128,10 @@ variable {X : Type u} {Y : Type v} {c : X × Y → ℝ≥0∞} {φ : X → ℝ} 
 
 /-! ### The contact set of an extended-nonnegative cost -/
 
-/-- The contact set of a pair of real potentials against an extended-nonnegative cost: the set
-of pairs where the Kantorovich dual constraint `φ x + ψ y ≤ c (x, y)` holds with equality. The
-equality is taken in `EReal`, so a pair at which the potentials sum to a negative number is
-never a contact point, and a pair of infinite cost is never one either. -/
+/-- The contact set of a pair of real potentials against an extended-nonnegative cost: the set of
+pairs where the Kantorovich dual constraint $`\varphi x + \psi y \le c (x, y)` holds with equality.
+The equality is taken in {name}`EReal`, so a pair at which the potentials sum to a negative number
+is never a contact point, and a pair of infinite cost is never one either. -/
 def dualContactSet (c : X × Y → ℝ≥0∞) (φ : X → ℝ) (ψ : Y → ℝ) : Set (X × Y) :=
   {z | ((φ z.1 + ψ z.2 : ℝ) : EReal) = (c z : EReal)}
 
@@ -139,8 +144,8 @@ theorem mem_dualContactSet_iff :
 theorem mk_mem_dualContactSet_iff :
     (x, y) ∈ dualContactSet c φ ψ ↔ ((φ x + ψ y : ℝ) : EReal) = (c (x, y) : EReal) := Iff.rfl
 
-/-- Membership in the contact set, in the extended-nonnegative form used by `lintegral`. The
-sign condition cannot be dropped: `ENNReal.ofReal` is not injective on the reals. -/
+/-- Membership in the contact set, in the extended-nonnegative form used by {name}`lintegral`. The
+sign condition cannot be dropped: {name}`ENNReal.ofReal` is not injective on the reals. -/
 theorem mem_dualContactSet_iff_ofReal_eq :
     z ∈ dualContactSet c φ ψ ↔ 0 ≤ φ z.1 + ψ z.2 ∧ ENNReal.ofReal (φ z.1 + ψ z.2) = c z := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨hnn, h⟩ ↦ ?_⟩
@@ -180,8 +185,8 @@ theorem mem_dualContactSet_of_toReal_eq (hc : c z ≠ ⊤) (h : (c z).toReal = �
   refine mem_dualContactSet_iff_ofReal_eq.2 ⟨h ▸ ENNReal.toReal_nonneg, ?_⟩
   rw [← h, ENNReal.ofReal_toReal hc]
 
-/-- The contact set of a nonnegative real cost, viewed through `ENNReal.ofReal`, is the contact
-set of the `c`-transform calculus. This is the bridge between the two signatures. -/
+/-- The contact set of a nonnegative real cost, viewed through {name}`ENNReal.ofReal`, is the
+contact set of the {lean}`c`-transform calculus. This is the bridge between the two signatures. -/
 theorem dualContactSet_ofReal {c : X × Y → ℝ} (hc : ∀ z, 0 ≤ c z) (φ : X → ℝ) (ψ : Y → ℝ) :
     dualContactSet (fun z ↦ ENNReal.ofReal (c z)) φ ψ =
       contactSet c (fun x ↦ (φ x : EReal)) (fun y ↦ (ψ y : EReal)) := by
@@ -214,11 +219,12 @@ section Certificate
 variable [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {π : Measure (X × Y)}
 
-/-- An *optimality certificate* for the transport problem with cost `c` and marginals `μ`, `ν`:
-a coupling `π` together with an integrable dual feasible pair of potentials `(φ, ψ)` such that
-`π` gives full measure to the contact set of the pair. Complementary slackness turns this data
-into simultaneous primal optimality of `π`, dual optimality of `(φ, ψ)`, and the absence of a
-duality gap, with no topological hypothesis whatsoever. -/
+/-- An _optimality certificate_ for the transport problem with cost {lean}`c` and marginals
+{lean}`μ`, {lean}`ν`: a coupling {lean}`π` together with an integrable dual feasible pair of
+potentials $`(\varphi, \psi)` such that {lean}`π` gives full measure to the contact set of the pair.
+Complementary slackness turns this data into simultaneous primal optimality of {lean}`π`, dual
+optimality of $`(\varphi, \psi)`, and the absence of a duality gap, with no topological hypothesis
+whatsoever. -/
 structure IsDualCertificate (c : X × Y → ℝ≥0∞) (π : Measure (X × Y)) (μ : Measure X)
     (ν : Measure Y) (φ : X → ℝ) (ψ : Y → ℝ) : Prop extends IsCoupling π μ ν where
   /-- The potentials satisfy the Kantorovich dual constraint everywhere. -/
@@ -283,7 +289,7 @@ theorem kantorovichDualValue_nonneg : 0 ≤ kantorovichDualValue μ ν φ ψ :=
   kantorovichDualValue_nonneg_of_ae_mem_dualContactSet h.toIsCoupling h.integrable_left
     h.integrable_right h.ae_mem_dualContactSet
 
-/-- **No duality gap.** The primal value equals the value of a certified dual pair. -/
+/-- *No duality gap.* The primal value equals the value of a certified dual pair. -/
 theorem transportCost_eq :
     transportCost c μ ν = ENNReal.ofReal (kantorovichDualValue μ ν φ ψ) :=
   le_antisymm (h.lintegral_eq_ofReal ▸ transportCost_le_lintegral h.toIsCoupling c)
@@ -295,7 +301,7 @@ theorem transportCost_ne_top : transportCost c μ ν ≠ ⊤ := by
   rw [h.transportCost_eq]
   exact ENNReal.ofReal_ne_top
 
-/-- **The certificate proves primal optimality.** -/
+/-- *The certificate proves primal optimality.* -/
 theorem isOptimalCoupling : IsOptimalCoupling c π μ ν where
   toIsCoupling := h.toIsCoupling
   lintegral_eq := h.lintegral_eq_ofReal.trans h.transportCost_eq.symm
@@ -305,7 +311,7 @@ theorem toReal_transportCost_eq :
     (transportCost c μ ν).toReal = kantorovichDualValue μ ν φ ψ := by
   rw [h.transportCost_eq, ENNReal.toReal_ofReal h.kantorovichDualValue_nonneg]
 
-/-- **The certificate proves dual optimality.** No other integrable feasible pair has a larger
+/-- *The certificate proves dual optimality.* No other integrable feasible pair has a larger
 value. -/
 theorem kantorovichDualValue_le {φ' : X → ℝ} {ψ' : Y → ℝ}
     (hfeas : DualFeasible (fun z ↦ (c z : EReal)) φ' ψ')
@@ -323,10 +329,10 @@ theorem lintegral_eq_of_ae_mem_dualContactSet {σ : Measure (X × Y)} (hσ : IsC
 
 end IsDualCertificate
 
-/-- **Complementary slackness.** For a fixed coupling and a fixed integrable dual feasible pair,
+/-- *Complementary slackness.* For a fixed coupling and a fixed integrable dual feasible pair,
 being an optimality certificate is exactly having finite cost that does not exceed the value of
-the pair. The inequality is stated between real numbers: `ENNReal.ofReal` truncates a negative
-dual value to `0`, and then the extended-nonnegative inequality carries no information. -/
+the pair. The inequality is stated between real numbers: {name}`ENNReal.ofReal` truncates a negative
+dual value to $`0`, and then the extended-nonnegative inequality carries no information. -/
 theorem isDualCertificate_iff (hc : AEMeasurable c π) (hπ : IsCoupling π μ ν)
     (hfeas : DualFeasible (fun z ↦ (c z : EReal)) φ ψ) (hφ : Integrable φ μ) (hψ : Integrable ψ ν) :
     IsDualCertificate c π μ ν φ ψ ↔
@@ -356,7 +362,7 @@ theorem isDualCertificate_iff (hc : AEMeasurable c π) (hπ : IsCoupling π μ �
     have hz'' : (c z).toReal - (φ z.1 + ψ z.2) = 0 := hz'
     exact mem_dualContactSet_of_toReal_eq hz.ne (by linarith)
 
-/-- **In the dual-attainment regime, optimality is contact-set concentration.** An optimal plan
+/-- *In the dual-attainment regime, optimality is contact-set concentration.* An optimal plan
 of finite cost whose dual value is attained by an integrable feasible pair is certified by that
 pair. -/
 theorem IsOptimalCoupling.isDualCertificate (hc : AEMeasurable c π)
@@ -385,16 +391,18 @@ section ContactPotential
 variable [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {π : Measure (X × Y)}
 
-/-- **Contact potentials certify optimality without integrability.** Let `π` couple two finite
-measures `μ` and `ν`, and let `φ`, `ψ` be almost-everywhere measurable real potentials satisfying
-the dual constraint `φ x + ψ y ≤ c (x, y)` on a product `A ×ˢ B` of sets of full measure. If `π`
-is concentrated on their contact set, then `π` is an optimal coupling.
+/-- *Contact potentials certify optimality without integrability.* Let {lean}`π` couple two finite
+measures {lean}`μ` and {lean}`ν`, and let {lean}`φ`, {lean}`ψ` be almost-everywhere measurable real
+potentials satisfying the dual constraint $`\varphi x + \psi y \le c (x, y)` on a product
+{lean}`A ×ˢ B` of sets of full measure. If {lean}`π` is concentrated on their contact set, then
+{lean}`π` is an optimal coupling.
 
-Unlike `TauCeti.IsDualCertificate.isOptimalCoupling`, neither potential needs to be integrable,
-so the dual value `∫ φ ∂μ + ∫ ψ ∂ν` may be undefined; this is Schachermayer and Teichmann's
-*strong `c`-monotonicity*, with feasibility required only on `A ×ˢ B`. Potentials of this
-kind are produced from a `c`-cyclically monotone set by
-`TauCeti.IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone`. -/
+Unlike {name}`TauCeti.IsDualCertificate.isOptimalCoupling`, neither potential needs to be
+integrable, so the dual value $`\int \varphi \, d\mu + \int \psi \, d\nu` may be undefined; this is
+Schachermayer and Teichmann's _strong {lean}`c`-monotonicity_, with feasibility required only on
+{lean}`A ×ˢ B`. Potentials of this kind are produced from a {lean}`c`-cyclically monotone set by
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Duality.BoundedAbove")}`TauCeti.IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone`.
+-/
 theorem IsCoupling.isOptimalCoupling_of_ae_mem_dualContactSet [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν) {A : Set X} {B : Set Y} (hA : μ Aᶜ = 0) (hB : ν Bᶜ = 0)
     (hφ : AEMeasurable φ μ) (hψ : AEMeasurable ψ ν)
@@ -494,8 +502,8 @@ theorem isDualCertificate_graphPlan (hc : AEMeasurable c (graphPlan T μ))
       Set.preimage_compl, Set.compl_def, ← ae_iff]
     simpa only [Set.mem_preimage] using hae
 
-/-- **The Kantorovich value is attained at the graph plan of a certified transport map.** With
-`TauCeti.transportCost_le_lintegral_of_hasLaw`, this exhibits the map as a minimizer among
+/-- *The Kantorovich value is attained at the graph plan of a certified transport map.* With
+{name}`TauCeti.transportCost_le_lintegral_of_hasLaw`, this exhibits the map as a minimizer among
 transport maps. -/
 theorem transportCost_eq_lintegral_of_ae_mem_dualContactSet
     (hT : HasLaw T ν μ)
@@ -517,12 +525,12 @@ theorem transportCost_eq_lintegral_of_ae_mem_dualContactSet
 
 end Monge
 
-/-! ### Certificates and `c`-cyclical monotonicity -/
+/-! ### Certificates and $`c`-cyclical monotonicity -/
 
 section CyclicallyMonotone
 
-/-- **The contact set of a dual feasible pair is `c`-cyclically monotone.** Rearranging the
-targets replaces each equality `φ (x i) + ψ (y i) = c (x i, y i)` by an inequality, while the
+/-- *The contact set of a dual feasible pair is {lean}`c`-cyclically monotone.* Rearranging the
+targets replaces each equality $`\varphi(x_i) + \psi(y_i) = c(x_i, y_i)` by an inequality, while the
 two total sums of potentials agree because a permutation does not change a finite sum. -/
 theorem DualFeasible.isCyclicallyMonotone_dualContactSet
     (h : DualFeasible (fun z ↦ (c z : EReal)) φ ψ) :
@@ -544,12 +552,12 @@ theorem DualFeasible.isCyclicallyMonotone_dualContactSet
     _ ≤ ∑ i, c (x i, y (σ i)) :=
       Finset.sum_le_sum fun i _ ↦ h.ofReal_add_le (x i) (y (σ i))
 
-/-- **A certified plan is concentrated on a measurable `c`-cyclically monotone set.** The
-contact set need not be measurable, but it has full measure, so it contains a measurable set of
-full measure. The converse implication, that concentration on a
-`c`-cyclically monotone set forces optimality, is the Schachermayer--Teichmann theorem
-`TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone`; it needs a finite cost and
-Polish spaces. -/
+/-- *A certified plan is concentrated on a measurable {lean}`c`-cyclically monotone set.* The
+contact set need not be measurable, but it has full measure, so it contains a measurable set of full
+measure. The converse implication, that concentration on a {lean}`c`-cyclically monotone set forces
+optimality, is the Schachermayer--Teichmann theorem
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Duality.SchachermayerTeichmann")}`TauCeti.IsCoupling.isOptimalCoupling_of_isCyclicallyMonotone`;
+it needs a finite cost and Polish spaces. -/
 theorem IsDualCertificate.exists_isCyclicallyMonotone [MeasurableSpace X] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)}
     (h : IsDualCertificate c π μ ν φ ψ) :

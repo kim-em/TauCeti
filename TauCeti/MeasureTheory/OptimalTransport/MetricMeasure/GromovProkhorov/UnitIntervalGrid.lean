@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovProkhor
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform grids converge in Gromov–Prokhorov distance
 
@@ -24,8 +26,8 @@ open scoped ENNReal unitInterval
 
 namespace TauCeti.unitInterval
 
-/-- Grid point numbered `i` among the `n + 1` equally spaced nodes of the closed unit interval.
-For the one-node grid the convention is to use zero. -/
+/-- Grid point numbered {lean}`i` among the $`n + 1` equally spaced nodes of the closed unit
+interval. For the one-node grid the convention is to use zero. -/
 noncomputable def closedGridPoint (n : ℕ) (i : Fin (n + 1)) : I :=
   ⟨(i : ℝ) / n, div_nonneg (by positivity) (by positivity),
     div_le_one_of_le₀ (by exact_mod_cast Nat.le_of_lt_succ i.isLt) (by positivity)⟩
@@ -86,7 +88,7 @@ theorem levyProkhorovEDist_volume_uniformOn_closedGrid_le (n : ℕ) :
             ENNReal.ofReal_le_ofReal (dist_closedGridPoint_cellFin_le n x))
 
 /-- The endpoint-inclusive uniform grids converge to the Lebesgue unit interval in
-Gromov–Prokhorov distance, with rate at most `1 / (n + 1)`. -/
+Gromov–Prokhorov distance, with rate at most $`1 / (n + 1)`. -/
 theorem gromovProkhorovEDist_volume_uniformOn_closedGrid_le (n : ℕ) :
     gromovProkhorovEDist (volume : Measure I) (uniformOn (range (closedGridPoint n))) ≤
       ENNReal.ofReal (1 / (n + 1 : ℝ)) :=

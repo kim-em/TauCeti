@@ -8,49 +8,54 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.Certificate
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.LowerSemicontinuous
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal plans of lower semicontinuous costs are cyclically monotone
 
-For a lower semicontinuous cost `c : X × Y → ℝ≥0∞` on Polish spaces, every optimal coupling of
-finite cost is concentrated on a measurable `c`-cyclically monotone set. The cost may take the
-value `∞`. Unlike `TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`, continuity of the cost
-is not needed; in exchange, the statement concerns some set of full measure rather than the
-topological support of the plan.
+For a lower semicontinuous cost $`c : X \times Y \to \mathbb{R}\ge0\infty` on Polish spaces, every
+optimal coupling of finite cost is concentrated on a measurable $`c`-cyclically monotone set. The
+cost may take the value $`\infty`. Unlike
+{name}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support`, continuity of the cost is not
+needed; in exchange, the statement concerns some set of full measure rather than the topological
+support of the plan.
 
 The proof goes through strong duality instead of a perturbation of the plan. By
-`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous` there are integrable
-feasible pairs `(φ n, ψ n)` whose dual values tend to the optimal cost. Against an optimal plan
-`π` the defects `c (x, y) - φ n x - ψ n y` are nonnegative and their `π`-integrals tend to zero,
-so a subsequence of the defects tends to zero `π`-almost everywhere. On the set where this
-happens, each equality `c (x, y) = lim (φ n x + ψ n y)` survives passage to the limit, while a
-permutation of the targets only produces inequalities. That set is therefore `c`-cyclically
-monotone: it is an *asymptotic contact set*, generalising the contact set of a single dual
-feasible pair.
+{name}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous` there are
+integrable feasible pairs $`(\varphi n, \psi n)` whose dual values tend to the optimal cost. Against
+an optimal plan $`\pi` the defects $`c (x, y) - \varphi n x - \psi n y` are nonnegative and their
+$`\pi`-integrals tend to zero, so a subsequence of the defects tends to zero $`\pi`-almost
+everywhere. On the set where this happens, each equality
+$`c(x, y) = \lim(\varphi(n, x) + \psi(n, y))` survives passage to the limit, while a permutation of
+the targets only produces inequalities. That set is therefore $`c`-cyclically monotone: it is an
+_asymptotic contact set_, generalising the contact set of a single dual feasible pair.
 
 ## Main statements
 
-* `TauCeti.isCyclicallyMonotone_setOf_tendsto` — the asymptotic contact set of a family of dual
-  feasible pairs is `c`-cyclically monotone;
-* `TauCeti.IsCoupling.exists_seq_tendsto_ae_of_tendsto_kantorovichDualValue` — if the dual values
-  of feasible pairs tend to the cost of a plan, then along a subsequence their split sums converge
-  to the cost almost everywhere for that plan;
-* `TauCeti.exists_seq_tendsto_kantorovichDualValue_of_lowerSemicontinuous` — on Polish spaces a
-  finite optimal cost of a lower semicontinuous cost is the limit of real integrable dual values;
-* `TauCeti.IsOptimalCoupling.exists_isCyclicallyMonotone_of_lowerSemicontinuous` — an optimal plan
-  of finite cost for a lower semicontinuous cost on Polish spaces is concentrated on a measurable
-  `c`-cyclically monotone set.
+* {forward}`TauCeti.isCyclicallyMonotone_setOf_tendsto` — the asymptotic contact set of a family of
+  dual feasible pairs is $`c`-cyclically monotone;
+* {forward}`TauCeti.IsCoupling.exists_seq_tendsto_ae_of_tendsto_kantorovichDualValue` — if the dual
+  values of feasible pairs tend to the cost of a plan, then along a subsequence their split sums
+  converge to the cost almost everywhere for that plan;
+* {forward}`TauCeti.exists_seq_tendsto_kantorovichDualValue_of_lowerSemicontinuous` — on Polish
+  spaces a finite optimal cost of a lower semicontinuous cost is the limit of real integrable dual
+  values;
+* {forward}`TauCeti.IsOptimalCoupling.exists_isCyclicallyMonotone_of_lowerSemicontinuous` — an
+  optimal plan of finite cost for a lower semicontinuous cost on Polish spaces is concentrated on a
+  measurable $`c`-cyclically monotone set.
 
-The converse, that concentration on a `c`-cyclically monotone set forces optimality when the cost
+The converse, that concentration on a $`c`-cyclically monotone set forces optimality when the cost
 is finite-valued, is the Schachermayer--Teichmann theorem
-`TauCeti.IsCoupling.isOptimalCoupling_iff_exists_isCyclicallyMonotone`.
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Duality.SchachermayerTeichmann")}`TauCeti.IsCoupling.isOptimalCoupling_iff_exists_isCyclicallyMonotone`.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 5.10 (ii);
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 5.10 (ii);
   the limit of a maximizing dual sequence follows the proof given there.
-* L. Ambrosio and A. Pratelli, *Existence and stability results in the `L¹` theory of optimal
-  transportation*, in *Optimal Transportation and Applications*, Lecture Notes in Math. 1813,
+* L. Ambrosio and A. Pratelli, *Existence and stability results in the $`L^1` theory of optimal
+  transportation*, in _Optimal Transportation and Applications_, Lecture Notes in Math. 1813,
   Springer 2003, Theorem 3.2.
 -/
 
@@ -67,10 +72,11 @@ universe u v
 
 variable {X : Type u} {Y : Type v} {c : X × Y → ℝ≥0∞}
 
-/-- **Asymptotic contact sets are `c`-cyclically monotone.** Let `(φ i, ψ i)` be a family of dual
-feasible pairs for `c`, indexed along a nontrivial filter. The set of pairs `(x, y)` of finite cost
-at which `φ i x + ψ i y` tends to `c (x, y)` is `c`-cyclically monotone. For a constant family this
-set is the contact set of a single feasible pair. -/
+/-- *Asymptotic contact sets are {lean}`c`-cyclically monotone.* Let $`(\varphi i, \psi i)` be a
+family of dual feasible pairs for {lean}`c`, indexed along a nontrivial filter. The set of pairs
+$`(x, y)` of finite cost at which $`\varphi i x + \psi i y` tends to $`c(x, y)` is
+{lean}`c`-cyclically monotone. For a constant family this set is the contact set of a single
+feasible pair. -/
 theorem isCyclicallyMonotone_setOf_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {φ : ι → X → ℝ} {ψ : ι → Y → ℝ}
     (h : ∀ i, DualFeasible (fun z ↦ (c z : EReal)) (φ i) (ψ i)) :
@@ -101,10 +107,10 @@ section Measure
 variable [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {π : Measure (X × Y)}
 
-/-- **Maximizing dual sequences converge almost everywhere on a plan.** Let `π` couple `μ` and `ν`
-with finite cost `∫⁻ c ∂π`, and let `(φ n, ψ n)` be integrable dual feasible pairs whose dual
-values tend to that cost. Then along a subsequence, `φ n x + ψ n y` tends to `c (x, y)` for
-`π`-almost every `(x, y)`. -/
+/-- *Maximizing dual sequences converge almost everywhere on a plan.* Let {lean}`π` couple {lean}`μ`
+and {lean}`ν` with finite cost {lean}`∫⁻ z, c z ∂π`, and let $`(\varphi n, \psi n)` be integrable
+dual feasible pairs whose dual values tend to that cost. Then along a subsequence,
+$`\varphi n x + \psi n y` tends to $`c(x, y)` for {lean}`π`-almost every $`(x, y)`. -/
 theorem IsCoupling.exists_seq_tendsto_ae_of_tendsto_kantorovichDualValue
     (hπ : IsCoupling π μ ν) (hc : AEMeasurable c π) (hfin : ∫⁻ z, c z ∂π ≠ ∞)
     {φ : ℕ → X → ℝ} {ψ : ℕ → Y → ℝ} (hφ : ∀ n, Integrable (φ n) μ)
@@ -146,11 +152,11 @@ variable [TopologicalSpace X] [MeasurableSpace X] [PolishSpace X] [BorelSpace X]
   {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   {π : Measure (X × Y)}
 
-/-- **A maximizing dual sequence for a lower semicontinuous cost.** On Polish spaces, a finite
-optimal cost of a lower semicontinuous cost `c : X × Y → ℝ≥0∞` is the limit of the real values of
-integrable dual feasible pairs. Unlike
-`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous`, the dual values are
-not truncated at zero. -/
+/-- *A maximizing dual sequence for a lower semicontinuous cost.* On Polish spaces, a finite optimal
+cost of a lower semicontinuous cost $`c : X \times Y \to \mathbb{R}\ge0\infty` is the limit of the
+real values of integrable dual feasible pairs. Unlike
+{name}`TauCeti.isLUB_ofReal_kantorovichDualValue_integrable_of_lowerSemicontinuous`, the dual values
+are not truncated at zero. -/
 theorem exists_seq_tendsto_kantorovichDualValue_of_lowerSemicontinuous
     (hc : LowerSemicontinuous c) (hfin : transportCost c μ ν ≠ ∞) :
     ∃ (φ : ℕ → X → ℝ) (ψ : ℕ → Y → ℝ), (∀ n, Integrable (φ n) μ) ∧
@@ -179,12 +185,13 @@ theorem exists_seq_tendsto_kantorovichDualValue_of_lowerSemicontinuous
       (hf n).kantorovichDualValue_le_toReal_transportCost hfin (hφ n) (hψ n)⟩
   simpa using tendsto_const_nhds.sub (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
-/-- **Optimal plans of lower semicontinuous costs are cyclically monotone.** For a lower
-semicontinuous cost `c : X × Y → ℝ≥0∞` and probability measures on Polish spaces, an optimal
-coupling of finite cost is concentrated on a measurable `c`-cyclically monotone set.
+/-- *Optimal plans of lower semicontinuous costs are cyclically monotone.* For a lower
+semicontinuous cost $`c : X \times Y \to \mathbb{R}\ge0\infty` and probability measures on Polish
+spaces, an optimal coupling of finite cost is concentrated on a measurable {lean}`c`-cyclically
+monotone set.
 
 Finiteness of the optimal cost cannot be dropped: when it is infinite every coupling is optimal.
-For a continuous cost, `TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support` gives the
+For a continuous cost, {name}`TauCeti.IsOptimalCoupling.isCyclicallyMonotone_support` gives the
 topological support as such a set. -/
 theorem IsOptimalCoupling.exists_isCyclicallyMonotone_of_lowerSemicontinuous
     (h : IsOptimalCoupling c π μ ν) (hc : LowerSemicontinuous c)

@@ -24,8 +24,9 @@ set_option doc.verso true
 In a finite-dimensional real inner product space of dimension $`n`, a set of diameter $`d` has
 measure at most that of a ball of radius $`d / 2`, for any additive Haar measure $`\mu`:
 $`\mu s \le \omega_n (d / 2)^n`, where $`\omega_n = \mu(\operatorname{ball}(0, 1))`. The proof
-reduces to `volume` by the uniqueness of Haar measure, as Brunn–Minkowski is stated for `volume`.
-The constant is sharp: in a nontrivial space a closed ball of radius $`r` has diameter `2 r`
+reduces to {name}`MeasureTheory.MeasureSpace.volume` by the uniqueness of Haar measure, as
+Brunn–Minkowski is stated for {name}`MeasureTheory.MeasureSpace.volume`. The constant is sharp: in a
+nontrivial space a closed ball of radius $`r` has diameter $`2 r`
 ({name}`Metric.diam_closedBall_eq`).
 
 No measurability is assumed: the outer volume of $`s` is bounded through its closure,
@@ -47,7 +48,7 @@ form ({forward}`MeasureTheory.Measure.addHaar_real_le_diam_div_two_pow_mul_addHa
 Equality forces a ball. If a bounded set $`s` has outer volume at least that of a ball of radius
 $`d / 2`, $`d = \operatorname{diam} s`, then its closed convex hull $`H` has the same volume and
 diameter, so Brunn–Minkowski for $`H` and $`-H` with weight $`1 / 2` is an equality. For convex
-bodies of positive volume this makes $`-H` a translate `v +ᵥ H`, so $`H` is symmetric about
+bodies of positive volume this makes $`-H` a translate $`v +_v H`, so $`H` is symmetric about
 $`-(1 / 2) \cdot v`; a symmetric set of diameter $`d` lies in the closed ball of radius $`d / 2`
 about its center of symmetry. Hence $`s` lies in a closed ball of radius $`d / 2`
 ({forward}`MeasureTheory.Measure.exists_subset_closedBall_diam_div_two_of_addHaar_ge`), a
@@ -126,9 +127,9 @@ theorem addHaar_le_ofReal_diam_div_two_pow_mul_addHaar_ball {s : Set E}
   rw [← Measure.addHaar_closedBall μ 0 (by positivity)]
   exact addHaar_le_addHaar_closedBall_diam_div_two μ hs 0
 
-/-- *Isodiametric inequality* in extended form, without boundedness: a set {lean}`s` in
-dimension $`n` has outer measure at most `(ediam s / 2) ^ n * ω_n`. For an unbounded set in
-positive dimension the right side is infinite. -/
+/-- *Isodiametric inequality* in extended form, without boundedness: a set {lean}`s` in dimension
+$`n` has outer measure at most $`(\operatorname{ediam}(s) / 2)^n \cdot \omega_n`. For an unbounded
+set in positive dimension the right side is infinite. -/
 theorem addHaar_le_ediam_div_two_pow_mul_addHaar_ball (s : Set E) :
     μ s ≤ (ediam s / 2) ^ Module.finrank ℝ E * μ (ball (0 : E) 1) := by
   by_cases hs : Bornology.IsBounded s

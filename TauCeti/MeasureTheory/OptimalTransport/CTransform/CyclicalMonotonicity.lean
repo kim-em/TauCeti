@@ -8,72 +8,76 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.CyclicalMonotonicity
 import Mathlib.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cyclically monotone sets admit `c`-concave contact potentials
+# Cyclically monotone sets admit $`c`-concave contact potentials
 
-For a finite real cost `c`, a pair of potentials `φ` and `ψ` satisfying the Kantorovich dual
-constraint `φ x + ψ y ≤ c (x, y)` meets it with equality on its contact set, and no finite
-rearrangement of the targets of finitely many contact points can lower the total cost: a contact
-set is `c`-cyclically monotone. This file proves the converse, which is the theorem of
-Rockafellar and Rüschendorf: every `c`-cyclically monotone set is contained in the
-`c`-superdifferential of a `c`-concave potential. Together the two directions characterise
+For a finite real cost $`c`, a pair of potentials $`\varphi` and $`\psi` satisfying the Kantorovich
+dual constraint $`\varphi x + \psi y \le c (x, y)` meets it with equality on its contact set, and no
+finite rearrangement of the targets of finitely many contact points can lower the total cost: a
+contact set is $`c`-cyclically monotone. This file proves the converse, which is the theorem of
+Rockafellar and Rüschendorf: every $`c`-cyclically monotone set is contained in the
+$`c`-superdifferential of a $`c`-concave potential. Together the two directions characterise
 cyclical monotonicity by the existence of a potential.
 
-The potential is the explicit one of Rüschendorf's proof. Fix a base point `p` of the set `S`
-and read a finite chain `p = w 0, w 1, …, w n` of points of `S` followed by a target `x` as the
+The potential is the explicit one of Rüschendorf's proof. Fix a base point $`p` of the set $`S` and
+read a finite chain $`p = w 0, w 1, \ldots, w n` of points of $`S` followed by a target $`x` as the
 telescoping quantity
 
-`c (x, (w n).2) + ∑ i, c ((w (i + 1)).1, (w i).2) - ∑ i, c (w i)`;
+$`c(x, (w_n)_2) + \sum_i c((w_{i+1})_1, (w_i)_2) - \sum_i c(w_i)`;
 
-the potential at `x` is the infimum of that quantity over all such chains. Closing a chain back
-at the base point turns exactly that quantity into the cyclical-monotonicity inequality for the
-cycle, so the infimum is `0` at the base point rather than `-∞`; and appending one further point
-of `S` to a chain shows that the potential decreases by at most the corresponding cost
-difference, which is what puts every point of `S` in the superdifferential. Away from `S` the
-infimum can be `-∞`, so the potential is `EReal`-valued, as the `c`-transform interface
-requires. Replacing it by its double `c`-transform makes it `c`-concave without
-shrinking the superdifferential.
+the potential at $`x` is the infimum of that quantity over all such chains. Closing a chain back at
+the base point turns exactly that quantity into the cyclical-monotonicity inequality for the cycle,
+so the infimum is $`0` at the base point rather than $`-\infty`; and appending one further point of
+$`S` to a chain shows that the potential decreases by at most the corresponding cost difference,
+which is what puts every point of $`S` in the superdifferential. Away from $`S` the infimum can be
+$`-\infty`, so the potential is {name}`EReal`-valued, as the $`c`-transform interface requires.
+Replacing it by its double $`c`-transform makes it $`c`-concave without shrinking the
+superdifferential.
 
 This is the algebraic half of the theory: no measure, topology, semicontinuity, or integrability
 hypothesis appears, and the cost is an arbitrary real-valued function on a product of bare types.
 
 ## Main statements
 
-* `TauCeti.isCyclicallyMonotone_contactSet` — the contact set of a dual feasible pair is
-  `c`-cyclically monotone, with `TauCeti.isCyclicallyMonotone_cSuperdifferential` its
-  specialisation to a potential and its own `c`-transform;
-* `TauCeti.rockafellarPotential` — Rüschendorf's explicit potential of a set with a base point,
-  and `TauCeti.IsCyclicallyMonotone.subset_cSuperdifferential_rockafellarPotential`, which puts a
-  `c`-cyclically monotone set inside its `c`-superdifferential;
-* `TauCeti.IsCyclicallyMonotone.exists_isCConcave_subset_cSuperdifferential` — **the theorem of
-  Rockafellar and Rüschendorf**: a `c`-cyclically monotone set lies in the
-  `c`-superdifferential of a `c`-concave potential;
-* `TauCeti.isCyclicallyMonotone_iff_exists_isCConcave` — the resulting characterisation.
+* {forward}`TauCeti.isCyclicallyMonotone_contactSet` — the contact set of a dual feasible pair is
+  $`c`-cyclically monotone, with {forward}`TauCeti.isCyclicallyMonotone_cSuperdifferential` its
+  specialisation to a potential and its own $`c`-transform;
+* {forward}`TauCeti.rockafellarPotential` — Rüschendorf's explicit potential of a set with a base
+  point, and {forward}`TauCeti.IsCyclicallyMonotone.subset_cSuperdifferential_rockafellarPotential`,
+  which puts a $`c`-cyclically monotone set inside its $`c`-superdifferential;
+* {forward}`TauCeti.IsCyclicallyMonotone.exists_isCConcave_subset_cSuperdifferential` — *the theorem
+  of Rockafellar and Rüschendorf*: a $`c`-cyclically monotone set lies in the $`c`-superdifferential
+  of a $`c`-concave potential;
+* {forward}`TauCeti.isCyclicallyMonotone_iff_exists_isCConcave` — the resulting characterisation.
 
 ## Implementation notes
 
-The potential is public, with its defining infimum over chains, because its explicit form is
-what makes it measurable: on Polish spaces each strict sublevel set is a countable union of
-projections of Borel sets of chains, which is how
-`TauCeti.nullMeasurable_rockafellarPotential` integrates it in the dual attainment theorem. The
-algebraic manipulations of individual chains stay private. The empty set is cyclically monotone
-and has no base point, so the representation theorem gives it the `c`-transform of the zero
-potential.
+The potential is public, with its defining infimum over chains, because its explicit form is what
+makes it measurable: on Polish spaces each strict sublevel set is a countable union of projections
+of Borel sets of chains, which is how
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.CTransform.Analytic")}`TauCeti.nullMeasurable_rockafellarPotential`
+integrates it in the dual attainment theorem. The algebraic manipulations of individual chains stay
+private. The empty set is cyclically monotone and has no base point, so the representation theorem
+gives it the $`c`-transform of the zero potential.
 
-The extended-nonnegative counterpart of the first statement, for the dual pair of real
-potentials used by the primal interface, is
-`TauCeti.DualFeasible.isCyclicallyMonotone_dualContactSet`. The two live on different costs and
-different potential types — `ℝ≥0∞` and `ℝ` there, `ℝ` and `EReal` here — and neither follows
-from the other: the representation theorem below needs cancellative differences of costs, which
-is why it is stated on the real side.
+The extended-nonnegative counterpart of the first statement, for the dual pair of real potentials
+used by the primal interface, is
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Duality.Certificate")}`TauCeti.DualFeasible.isCyclicallyMonotone_dualContactSet`.
+The two live on different costs and different potential types — $`\mathbb{R}\ge0\infty` and
+$`\mathbb{R}` there, $`\mathbb{R}` and {name}`EReal` here — and neither follows from the other: the
+representation theorem below needs cancellative differences of costs, which is why it is stated on
+the real side.
 
 ## References
 
-* R. T. Rockafellar, *Characterization of the subdifferentials of convex functions*, Pacific J.
+* R. T. Rockafellar, _Characterization of the subdifferentials of convex functions_, Pacific J.
   Math. 17 (1966), 497--510.
-* L. Rüschendorf, *On c-optimal random variables*, Statist. Probab. Lett. 27 (1996), 267--270.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, 2003,
+* L. Rüschendorf, _On c-optimal random variables_, Statist. Probab. Lett. 27 (1996), 267--270.
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, 2003,
   §2.3.
 -/
 
@@ -89,7 +93,7 @@ variable {X : Type u} {Y : Type v} {c : X × Y → ℝ} {S : Set (X × Y)}
 
 /-! ### Contact sets are cyclically monotone -/
 
-/-- The contact set of a dual feasible pair of potentials is `c`-cyclically monotone: at a
+/-- The contact set of a dual feasible pair of potentials is {lean}`c`-cyclically monotone: at a
 contact point both potentials are finite and their sum is the cost, so rearranging the targets
 of finitely many contact points can only increase the total cost. -/
 theorem isCyclicallyMonotone_contactSet {φ : X → EReal} {ψ : Y → EReal}
@@ -119,7 +123,7 @@ theorem isCyclicallyMonotone_contactSet {φ : X → EReal} {ψ : Y → EReal}
     _ = ∑ i, (a i + b (σ i)) := Finset.sum_add_distrib.symm
     _ ≤ ∑ i, c (x i, y (σ i)) := Finset.sum_le_sum fun i _ => key i
 
-/-- The `c`-superdifferential of a potential is `c`-cyclically monotone. -/
+/-- The {lean}`c`-superdifferential of a potential is {lean}`c`-cyclically monotone. -/
 theorem isCyclicallyMonotone_cSuperdifferential (c : X × Y → ℝ) (φ : X → EReal) :
     IsCyclicallyMonotone c (cSuperdifferential c φ) := by
   rw [cSuperdifferential_def]
@@ -127,9 +131,9 @@ theorem isCyclicallyMonotone_cSuperdifferential (c : X × Y → ℝ) (φ : X →
 
 /-! ### The Rockafellar potential -/
 
-/-- The telescoping value of the chain `w 0, w 1, …, w n` of pairs followed by the target `x`:
-`c (x, (w n).2) + ∑ i, c ((w (i + 1)).1, (w i).2) - ∑ i, c (w i)`. Rüschendorf's potential
-`TauCeti.rockafellarPotential` is its infimum over chains in a fixed set. -/
+/-- The telescoping value of the chain $`w 0, w 1, \ldots, w n` of pairs followed by the target
+{lean}`x`: $`c(x, (w_n)_2) + \sum_i c((w_{i+1})_1, (w_i)_2) - \sum_i c(w_i)`. Rüschendorf's
+potential {forward}`TauCeti.rockafellarPotential` is its infimum over chains in a fixed set. -/
 def rockafellarChainValue (c : X × Y → ℝ) {n : ℕ} (w : Fin (n + 1) → X × Y) (x : X) : ℝ :=
   c (x, (w (Fin.last n)).2) + ∑ i : Fin n, c ((w i.succ).1, (w i.castSucc).2) - ∑ i, c (w i)
 
@@ -138,14 +142,14 @@ theorem rockafellarChainValue_def (c : X × Y → ℝ) {n : ℕ} (w : Fin (n + 1
     rockafellarChainValue c w x = c (x, (w (Fin.last n)).2) +
       ∑ i : Fin n, c ((w i.succ).1, (w i.castSucc).2) - ∑ i, c (w i) := (rfl)
 
-/-- The value of the one-point chain `p` followed by `x`. -/
+/-- The value of the one-point chain {lean}`p` followed by {lean}`x`. -/
 private theorem rockafellarChainValue_const (c : X × Y → ℝ) (p : X × Y) (x : X) :
     rockafellarChainValue c (fun _ : Fin 1 => p) x = c (x, p.2) - c p := by
   simp [rockafellarChainValue]
 
-/-- Appending one further point `q` to a chain and retargeting at `x` changes the chain value by
-the cost difference `c (x, q.2) - c q`. This is the step that makes the potential decrease by at
-most that difference. -/
+/-- Appending one further point {lean}`q` to a chain and retargeting at {lean}`x` changes the chain
+value by the cost difference {lean}`c (x, q.2) - c q`. This is the step that makes the potential
+decrease by at most that difference. -/
 private theorem rockafellarChainValue_snoc (c : X × Y → ℝ) {n : ℕ} (w : Fin (n + 1) → X × Y)
     (q : X × Y) (x : X) :
     rockafellarChainValue c (Fin.snoc w q) x =
@@ -165,7 +169,7 @@ private theorem rockafellarChainValue_snoc (c : X × Y → ℝ) {n : ℕ} (w : F
   rw [rockafellarChainValue, rockafellarChainValue, hlast, hstep, htotal]
   ring
 
-/-- Closing a chain of points of a `c`-cyclically monotone set back at its own starting point
+/-- Closing a chain of points of a {lean}`c`-cyclically monotone set back at its own starting point
 gives a nonnegative chain value: the inequality is the cyclical-monotonicity inequality for the
 cyclic permutation of that cycle. -/
 private theorem rockafellarChainValue_nonneg (hS : IsCyclicallyMonotone c S) {n : ℕ}
@@ -184,8 +188,9 @@ private theorem rockafellarChainValue_nonneg (hS : IsCyclicallyMonotone c S) {n 
   rw [rockafellarChainValue, sub_nonneg]
   exact h
 
-/-- Rüschendorf's potential attached to a base point `p` of `S`: the infimum, over all finite
-chains of points of `S` starting at `p`, of the telescoping chain value ending at `x`. -/
+/-- Rüschendorf's potential attached to a base point {lean}`p` of {lean}`S`: the infimum, over all
+finite chains of points of {lean}`S` starting at {lean}`p`, of the telescoping chain value ending at
+{lean}`x`. -/
 def rockafellarPotential (c : X × Y → ℝ) (S : Set (X × Y)) (p : X × Y) (x : X) : EReal :=
   ⨅ (n : ℕ) (w : Fin (n + 1) → X × Y) (_ : w 0 = p) (_ : ∀ i, w i ∈ S),
     (rockafellarChainValue c w x : EReal)
@@ -208,14 +213,16 @@ theorem le_rockafellarPotential {p : X × Y} {x : X} {a : EReal}
     a ≤ rockafellarPotential c S p x :=
   le_iInf fun n => le_iInf fun w => le_iInf fun hw0 => le_iInf fun hw => h n w hw0 hw
 
-/-- The one-point chain bounds the potential by a real number, so it never takes the value `⊤`. -/
+/-- The one-point chain bounds the potential by a real number, so it never takes the value
+{lean}`(⊤ : EReal)`. -/
 theorem rockafellarPotential_le_sub {p : X × Y} (hp : p ∈ S) (x : X) :
     rockafellarPotential c S p x ≤ ((c (x, p.2) - c p : ℝ) : EReal) := by
   refine le_of_le_of_eq (rockafellarPotential_le (w := fun _ : Fin 1 => p) rfl (fun _ => hp) x) ?_
   rw [rockafellarChainValue_const]
 
 /-- The potential vanishes at the source coordinate of its base point; this is where cyclical
-monotonicity is used, and it is what keeps the potential from being identically `⊥`. -/
+monotonicity is used, and it is what keeps the potential from being identically {lean}`(⊥ : EReal)`.
+-/
 @[simp]
 theorem rockafellarPotential_self (hS : IsCyclicallyMonotone c S) {p : X × Y}
     (hp : p ∈ S) : rockafellarPotential c S p p.1 = 0 := by
@@ -225,8 +232,8 @@ theorem rockafellarPotential_self (hS : IsCyclicallyMonotone c S) {p : X × Y}
     rw [hw0] at h
     exact_mod_cast h
 
-/-- The descent inequality: moving the target from `q.1` to `x` costs the potential at most the
-cost difference along `q.2`. -/
+/-- The descent inequality: moving the target from {lean}`q.1` to {lean}`x` costs the potential at
+most the cost difference along {lean}`q.2`. -/
 theorem rockafellarPotential_le_add {p q : X × Y} (hq : q ∈ S) (x : X) :
     rockafellarPotential c S p x ≤
       rockafellarPotential c S p q.1 + ((c (x, q.2) - c q : ℝ) : EReal) := by
@@ -247,8 +254,9 @@ theorem rockafellarPotential_le_add {p q : X × Y} (hq : q ∈ S) (x : X) :
         ((c (x, q.2) - c q : ℝ) : EReal) := EReal.sub_le_sub h le_rfl
     _ = (rockafellarChainValue c w q.1 : EReal) := by rw [← EReal.coe_sub]; norm_num
 
-/-- **Rüschendorf's potential is a contact potential.** Every point of a `c`-cyclically monotone
-set lies in the `c`-superdifferential of the potential attached to any base point of the set. -/
+/-- *Rüschendorf's potential is a contact potential.* Every point of a {lean}`c`-cyclically monotone
+set lies in the {lean}`c`-superdifferential of the potential attached to any base point of the set.
+-/
 theorem IsCyclicallyMonotone.subset_cSuperdifferential_rockafellarPotential
     (hS : IsCyclicallyMonotone c S) {p : X × Y} (hp : p ∈ S) :
     S ⊆ cSuperdifferential c (rockafellarPotential c S p) := by
@@ -286,10 +294,10 @@ theorem IsCyclicallyMonotone.subset_cSuperdifferential_rockafellarPotential
 
 /-! ### The representation theorem -/
 
-/-- **The theorem of Rockafellar and Rüschendorf.** Every `c`-cyclically monotone set is
-contained in the `c`-superdifferential of a `c`-concave potential: there is a `φ` with
-`φ x + φᶜ y = c (x, y)` at every point `(x, y)` of the set, where `φᶜ` is the infimal
-`c`-transform of `φ`. -/
+/-- *The theorem of Rockafellar and Rüschendorf.* Every {lean}`c`-cyclically monotone set is
+contained in the {lean}`c`-superdifferential of a {lean}`c`-concave potential: there is a $`\varphi`
+with $`\varphi x + \varphi^c y = c (x, y)` at every point $`(x, y)` of the set, where $`\varphi^c`
+is the infimal {lean}`c`-transform of $`\varphi`. -/
 theorem IsCyclicallyMonotone.exists_isCConcave_subset_cSuperdifferential
     (hS : IsCyclicallyMonotone c S) :
     ∃ φ : X → EReal, IsCConcave c φ ∧ S ⊆ cSuperdifferential c φ := by
@@ -305,9 +313,9 @@ theorem IsCyclicallyMonotone.exists_isCConcave_subset_cSuperdifferential
     (fun x y => add_cTransform_le c φ x y) hz'
   rwa [cSuperdifferential_def, cTransform_cTransformSymm_cTransform]
 
-/-- **Cyclical monotonicity is exactly a contact-set condition.** A set of pairs is
-`c`-cyclically monotone if and only if it lies in the `c`-superdifferential of some `c`-concave
-potential. -/
+/-- *Cyclical monotonicity is exactly a contact-set condition.* A set of pairs is
+{lean}`c`-cyclically monotone if and only if it lies in the {lean}`c`-superdifferential of some
+{lean}`c`-concave potential. -/
 theorem isCyclicallyMonotone_iff_exists_isCConcave (c : X × Y → ℝ) (S : Set (X × Y)) :
     IsCyclicallyMonotone c S ↔ ∃ φ : X → EReal, IsCConcave c φ ∧ S ⊆ cSuperdifferential c φ :=
   ⟨fun hS => hS.exists_isCConcave_subset_cSuperdifferential,

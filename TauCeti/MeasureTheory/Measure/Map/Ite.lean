@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Switching between two maps with the same image law
 
-Let `f` and `g` be almost-everywhere measurable maps, and let `t` be a measurable set that `f` and
-`g` enter on the same points almost everywhere. If the image laws of `f` and `g` agree off `t`
-(in particular, if `μ.map f = μ.map g`), then following `f` on the preimage of `t` and `g` off it
-gives a map with the same image law as `f`.
+Let $`f` and $`g` be almost-everywhere measurable maps, and let $`t` be a measurable set that $`f`
+and $`g` enter on the same points almost everywhere. If the image laws of $`f` and $`g` agree off
+$`t` (in particular, if $`\operatorname{map}(f, \mu) = \operatorname{map}(g, \mu)`), then following
+$`f` on the preimage of $`t` and $`g` off it gives a map with the same image law as $`f`.
 
-The typical use is with randomized codings: if two codings `q ↦ (q.1, f q)` and `q ↦ (q.1, g q)`
-of the same joint law keep the first coordinate, one may switch between them along any measurable
-event of the first coordinate.
+The typical use is with randomized codings: if two codings $`q \mapsto (q_1, f(q))` and
+$`q \mapsto (q_1, g(q))` of the same joint law keep the first coordinate, one may switch between
+them along any measurable event of the first coordinate.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.Measure.map_ite_mem_eq` — switching between two maps whose image laws
-  agree off a measurable set, along an almost-everywhere common preimage of that set, does not
+* {forward}`TauCeti.MeasureTheory.Measure.map_ite_mem_eq` — switching between two maps whose image
+  laws agree off a measurable set, along an almost-everywhere common preimage of that set, does not
   change the image law.
 -/
 
@@ -36,10 +39,11 @@ open _root_.MeasureTheory _root_.MeasureTheory.Measure
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
-/-- **Switching between two maps with the same image law off a set.** If `f` and `g` are
-`μ`-a.e. measurable, enter the measurable set `t` on the same points `μ`-almost everywhere, and have
-the same image law off `t` (for instance because `μ.map f = μ.map g`), then the map that follows
-`f` when the image lies in `t` and `g` otherwise has the same image law as `f`. -/
+/-- *Switching between two maps with the same image law off a set.* If {lean}`f` and {lean}`g` are
+{lean}`μ`-a.e. measurable, enter the measurable set {lean}`t` on the same points {lean}`μ`-almost
+everywhere, and have the same image law off {lean}`t` (for instance because
+{lean}`μ.map f = μ.map g`), then the map that follows {lean}`f` when the image lies in {lean}`t` and
+{lean}`g` otherwise has the same image law as {lean}`f`. -/
 theorem map_ite_mem_eq {μ : Measure α} {f g : α → β} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     {t : Set β} [DecidablePred (· ∈ t)] (ht : MeasurableSet t)
     (hfgt : ∀ᵐ a ∂μ, f a ∈ t ↔ g a ∈ t)

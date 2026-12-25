@@ -8,21 +8,25 @@ module
 public import TauCeti.MeasureTheory.Measure.Support
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measured isometries of the whole carrier
 
-Two metric spaces with measures are *measured-isometric* when a measurable isometric bijection of
-one whole carrier onto the other pushes the first measure to the second (Miermont, *Tessellations
-of random maps of arbitrary genus*, 2009, §1.3; compare the rooted formulation of
+Two metric spaces with measures are _measured-isometric_ when a measurable isometric bijection of
+one whole carrier onto the other pushes the first measure to the second (Miermont, *Tessellations of
+random maps of arbitrary genus*, 2009, §1.3; compare the rooted formulation of
 Abraham–Delmas–Hoscheit, *A note on the Gromov–Hausdorff–Prokhorov distance between (locally)
-compact metric measure spaces*, 2013, Definition 2.2 in arXiv:1202.5464v1). Points outside
-the support of the measure count: this is neither `TauCeti.MeasurePreservingIsometry`, which need
-not be onto, nor an isometry of the supports as in the Gromov–Prokhorov theory.
+compact metric measure spaces*, 2013, Definition 2.2 in arXiv:1202.5464v1). Points outside the
+support of the measure count: this is neither
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Basic")}`TauCeti.MeasurePreservingIsometry`,
+which need not be onto, nor an isometry of the supports as in the Gromov–Prokhorov theory.
 
-`TauCeti.areMeasuredIsometric_iff` builds and takes apart the relation. On Borel spaces it is an
-equivalence relation and carries supports (open sets of the source need only be measurable); it
-always carries probability measures and diameters; and for nonempty compact spaces it implies
+{forward}`TauCeti.areMeasuredIsometric_iff` builds and takes apart the relation. On Borel spaces it
+is an equivalence relation and carries supports (open sets of the source need only be measurable);
+it always carries probability measures and diameters; and for nonempty compact spaces it implies
 equality of Gromov–Hausdorff classes.
 -/
 
@@ -36,15 +40,15 @@ namespace TauCeti
 
 variable {X : Type u} {Y : Type v} {Z : Type w}
 
-/-- `μ` on `X` and `ν` on `Y` are identified by a measure-preserving isometry of the whole
-carriers: an isometric bijection `X ≃ᵢ Y` that is measurable and pushes `μ` to `ν`. Points
-outside the supports count. -/
+/-- {lean}`μ` on {lean}`X` and {lean}`ν` on {lean}`Y` are identified by a measure-preserving
+isometry of the whole carriers: an isometric bijection {lean}`X ≃ᵢ Y` that is measurable and pushes
+{lean}`μ` to {lean}`ν`. Points outside the supports count. -/
 def AreMeasuredIsometric [MetricSpace X] [MeasurableSpace X] [MetricSpace Y] [MeasurableSpace Y]
     (μ : Measure X) (ν : Measure Y) : Prop :=
   ∃ e : X ≃ᵢ Y, MeasurePreserving e μ ν
 
-/-- The defining property of `AreMeasuredIsometric`: some isometric bijection of the whole
-carriers is measurable and pushes `μ` to `ν`. Use it to build the relation or to take it
+/-- The defining property of {name}`AreMeasuredIsometric`: some isometric bijection of the whole
+carriers is measurable and pushes {lean}`μ` to {lean}`ν`. Use it to build the relation or to take it
 apart. -/
 theorem areMeasuredIsometric_iff [MetricSpace X] [MeasurableSpace X] [MetricSpace Y]
     [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} :
@@ -57,7 +61,8 @@ theorem AreMeasuredIsometric.refl [MetricSpace X] [MeasurableSpace X] (μ : Meas
     AreMeasuredIsometric μ μ :=
   ⟨IsometryEquiv.refl X, MeasurePreserving.id μ⟩
 
-/-- For Borel spaces the relation is symmetric: the inverse isometry pushes `ν` back to `μ`. -/
+/-- For Borel spaces the relation is symmetric: the inverse isometry pushes {lean}`ν` back to
+{lean}`μ`. -/
 theorem AreMeasuredIsometric.symm [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
     [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {μ : Measure X} {ν : Measure Y}
     (h : AreMeasuredIsometric μ ν) : AreMeasuredIsometric ν μ := by

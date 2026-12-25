@@ -11,52 +11,56 @@ public import TauCeti.MeasureTheory.OptimalTransport.Disconnected.CSuperdifferen
 
 import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.MeasureTheory.Measure.WithDensity.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth positive densities admitting no continuous optimal transport map
 
-Let `X` and `Y` be subsets of finite-dimensional real inner product spaces. Assume `X` is open
-and `Y` is compact with dense interior. Let
-`c : X × Y → ℝ` be a continuous, bounded, nonnegative cost and `φ : X → EReal` a potential whose
-`c`-superdifferential section `∂ᶜφ(x₀)` at some `x₀ ∈ X` is not preconnected. This file builds
-smooth positive probability densities `f` on `X` and `g` on `Y` such that no Kantorovich-optimal
-transport map from `f dx` to `g dy` is continuous. This is the disconnected-section obstruction
-of Villani's Theorem 12.7, cited in De Philippis--Figalli, Theorem 4.5. Deriving a disconnected
-section from failure of (A3w) and proving existence of an optimal map are separate questions.
+Let $`X` and $`Y` be subsets of finite-dimensional real inner product spaces. Assume $`X` is open
+and $`Y` is compact with dense interior. Let $`c : X \times Y \to \mathbb{R}` be a continuous,
+bounded, nonnegative cost and $`\varphi : X \to \operatorname{EReal}` a potential whose
+$`c`-superdifferential section $`\partial^c\varphi(x_0)` at some $`x_0 \in X` is not preconnected.
+This file builds smooth positive probability densities $`f` on $`X` and $`g` on $`Y` such that no
+Kantorovich-optimal transport map from $`f\,dx` to $`g\,dy` is continuous. This is the
+disconnected-section obstruction of Villani's Theorem 12.7, cited in De Philippis--Figalli, Theorem
+4.5. Deriving a disconnected section from failure of (A3w) and proving existence of an optimal map
+are separate questions.
 
 The densities realise the mass conditions of
-`TauCeti.exists_forall_not_continuous_of_not_isPreconnected_cSuperdifferential`.
-The source puts mass at least `3/4` on a small preconnected ball around `x₀`. Choose
-`0 < ε < 1/2` below the source mass of each witness ball. The target puts mass at least
-`(1 - ε) / 2` near each of the two selected points of `∂ᶜφ(x₀)` and at least `1 - ε` on the
-union of their neighbourhoods.
-`MeasureTheory.exists_contDiff_density_subtype` supplies both densities by mixing smooth bumps
+{name}`TauCeti.exists_forall_not_continuous_of_not_isPreconnected_cSuperdifferential`. The source
+puts mass at least $`3/4` on a small preconnected ball around $`x_0`. Choose
+$`0 < \varepsilon < 1/2` below the source mass of each witness ball. The target puts mass at least
+$`(1 - \varepsilon) / 2` near each of the two selected points of $`\partial^c\varphi(x_0)` and at
+least $`1 - \varepsilon` on the union of their neighbourhoods.
+{name}`MeasureTheory.exists_contDiff_density_subtype` supplies both densities by mixing smooth bumps
 with a positive Gaussian.
 
 ## Main statements
 
-* `TauCeti.exists_contDiff_density_not_continuous_of_not_isPreconnected` — a disconnected
-  `c`-superdifferential section yields smooth positive probability densities between which no
+* {forward}`TauCeti.exists_contDiff_density_not_continuous_of_not_isPreconnected` — a disconnected
+  $`c`-superdifferential section yields smooth positive probability densities between which no
   optimal transport map is continuous.
 
 ## Implementation notes
 
-The cost, the potential and the transport maps live on the subtypes `↥X` and `↥Y`, as in the
-survey's `c : X × Y → ℝ`, so that `TauCeti.cTransform` takes its infimum over `X`. The pullback
-of volume along the subtype inclusion, weighted by `ENNReal.ofReal ∘ f` restricted to `X`,
-gives the measure `f dx` on `↥X`.
+The cost, the potential and the transport maps live on the subtypes $`\uparrow X` and $`\uparrow Y`,
+as in the survey's $`c : X \times Y \to \mathbb{R}`, so that {name}`TauCeti.cTransform` takes its
+infimum over $`X`. The pullback of volume along the subtype inclusion, weighted by
+{forward_lean}`ENNReal.ofReal ∘ f` restricted to $`X`, gives the measure $`f\,dx` on $`\uparrow X`.
 
-The survey's `c`-convex potential `ψ` corresponds to `φ = -ψ` in the infimal convention used
-here. The proof works for arbitrary `φ` and needs neither twist, non-degeneracy nor
-differentiability of the cost. Nonnegativity ensures that `ENNReal.ofReal` preserves the cost.
-Adding a constant to a bounded cost arranges this. Compactness of the target, as in Villani's
-statement, gives a finite set of witnesses and a uniform radius for the obstruction.
+The survey's $`c`-convex potential $`\psi` corresponds to $`\varphi = -\psi` in the infimal
+convention used here. The proof works for arbitrary $`\varphi` and needs neither twist,
+non-degeneracy nor differentiability of the cost. Nonnegativity ensures that {name}`ENNReal.ofReal`
+preserves the cost. Adding a constant to a bounded cost arranges this. Compactness of the target, as
+in Villani's statement, gives a finite set of witnesses and a uniform radius for the obstruction.
 
 ## References
 
 * G. De Philippis and A. Figalli, *The Monge--Ampère equation and its link to optimal
   transportation*, Bull. Amer. Math. Soc. 51 (2014), 527--580, Theorem 4.5, p. 38.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 12.7.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 12.7.
 -/
 
 public section
@@ -70,14 +74,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **A disconnected `c`-superdifferential yields smooth positive probability densities
-admitting no continuous optimal map** (Villani, Theorem 12.7, cited in De Philippis--Figalli,
-Theorem 4.5). Let `X` be open and `Y` compact with `Y ⊆ closure (interior Y)` in real inner
-product spaces of finite dimension. Let `c : X × Y → ℝ` be continuous, nonnegative and bounded.
-If the `c`-superdifferential section `{y | (x₀, y) ∈ cSuperdifferential c φ}` of some potential `φ`
-at some `x₀` is not preconnected, there are smooth positive functions `f` and `g` whose restrictions
-to `X` and `Y` are probability densities, such that no Kantorovich-optimal transport map from
-`f dx` to `g dy` for the cost `ENNReal.ofReal ∘ c` is continuous. -/
+/-- *A disconnected {lean}`c`-superdifferential yields smooth positive probability densities
+admitting no continuous optimal map* (Villani, Theorem 12.7, cited in De Philippis--Figalli, Theorem
+4.5). Let {lean}`X` be open and {lean}`Y` compact with {lean}`Y ⊆ closure (interior Y)` in real
+inner product spaces of finite dimension. Let $`c : X \times Y \to \mathbb{R}` be continuous,
+nonnegative and bounded. If the {lean}`c`-superdifferential section
+{lean}`{y | (x₀, y) ∈ cSuperdifferential c φ}` of some potential {lean}`φ` at some {lean}`x₀` is not
+preconnected, there are smooth positive functions $`f` and $`g` whose restrictions to {lean}`X` and
+{lean}`Y` are probability densities, such that no Kantorovich-optimal transport map from $`f\,dx` to
+$`g\,dy` for the cost {lean}`ENNReal.ofReal ∘ c` is continuous. -/
 theorem exists_contDiff_density_not_continuous_of_not_isPreconnected {X : Set E} {Y : Set F}
     (hX : IsOpen X) (hYc : IsCompact Y) (hY : Y ⊆ closure (interior Y)) {c : X × Y → ℝ}
     (hc : Continuous c) (hc₀ : ∀ z, 0 ≤ c z) (hcb : BddAbove (range c)) {φ : X → EReal}

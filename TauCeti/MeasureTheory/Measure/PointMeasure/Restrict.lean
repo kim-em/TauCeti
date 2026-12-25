@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of point measures
 
-The restriction `ξ.restrict A` of a point measure `ξ` to a set `A` is the point measure of the
-points of `ξ` in `A`: its underlying measure is `(ξ : Measure S).restrict A`, which is again
-finite on compact sets and integer-valued. No measurability of `A` is needed to define it; on a
-measurable set `B` its count is the count of `ξ` on `B ∩ A`.
+The restriction $`\xi|_A` of a point measure $`\xi` to a set $`A` is the point measure of the
+points of $`\xi` in $`A`: its underlying measure is the restriction
+{name}`MeasureTheory.Measure.restrict` of the measure $`\xi` to $`A`, which is again finite on
+compact sets and integer-valued. No measurability of $`A` is needed to define it; on a measurable
+set $`B` its count is the count of $`\xi` on $`B \cap A`.
 
 ## Main definitions
 
-* `TauCeti.PointMeasure.restrict`: the restriction of a point measure to a set.
+* {forward}`TauCeti.PointMeasure.restrict`: the restriction of a point measure to a set.
 
 ## Main statements
 
-* `TauCeti.PointMeasure.count_restrict`: the count of `ξ.restrict A` on a measurable set `B` is
-  the count of `ξ` on `B ∩ A`.
-* `TauCeti.PointMeasure.factorialCountMoment_restrict`: the factorial count moments of
-  `ξ.restrict A` on measurable windows `B j` are those of `ξ` on the windows `B j ∩ A`.
-* `TauCeti.PointMeasure.restrict_dirac`: the restriction of `δ_x` to a measurable set `A` is
-  `δ_x` if `x ∈ A` and `0` otherwise.
-* `TauCeti.PointMeasure.IsSimple.restrict`: the restriction of a simple point measure is simple.
-* `TauCeti.PointMeasure.measurable_restrict`: restriction to a measurable set is measurable.
+* {forward}`TauCeti.PointMeasure.count_restrict`: the count of $`\xi|_A` on a measurable set
+  $`B` is the count of $`\xi` on $`B \cap A`.
+* {forward}`TauCeti.PointMeasure.factorialCountMoment_restrict`: the factorial count moments of
+  $`\xi|_A` on measurable windows $`B j` are those of $`\xi` on the windows $`B j \cap A`.
+* {forward}`TauCeti.PointMeasure.restrict_dirac`: the restriction of $`\delta_x` to a measurable set
+  $`A` is $`\delta_x` if $`x \in A` and $`0` otherwise.
+* {forward}`TauCeti.PointMeasure.IsSimple.restrict`: the restriction of a simple point measure is
+  simple.
+* {forward}`TauCeti.PointMeasure.measurable_restrict`: restriction to a measurable set is
+  measurable.
 -/
 
 public section
@@ -52,27 +58,27 @@ theorem toMeasure_restrict (ξ : PointMeasure S) (A : Set S) :
     (ξ.restrict A : Measure S) = (ξ : Measure S).restrict A :=
   toMeasure_mk _ _
 
-/-- The count of the restriction of `ξ` to `A` on a measurable set `B` is the count of `ξ` on
-`B ∩ A`. -/
+/-- The count of the restriction of {lean}`ξ` to {lean}`A` on a measurable set {lean}`B` is the
+count of {lean}`ξ` on $`B \cap A`. -/
 @[simp]
 theorem count_restrict (ξ : PointMeasure S) (A : Set S) {B : Set S} (hB : MeasurableSet B) :
     (ξ.restrict A).count B = ξ.count (B ∩ A) := by
   rw [count_def, count_def, toMeasure_restrict, Measure.restrict_apply hB]
 
-/-- The count of the restriction of `ξ` to a measurable set `A` on any set `B` is the count of
-`ξ` on `B ∩ A`. -/
+/-- The count of the restriction of {lean}`ξ` to a measurable set {lean}`A` on any set {lean}`B` is
+the count of {lean}`ξ` on $`B \cap A`. -/
 theorem count_restrict' (ξ : PointMeasure S) {A : Set S} (hA : MeasurableSet A) (B : Set S) :
     (ξ.restrict A).count B = ξ.count (B ∩ A) := by
   rw [count_def, count_def, toMeasure_restrict, Measure.restrict_apply' hA]
 
-/-- The restriction of `ξ` to `A` has the same count on `A` as `ξ`. -/
+/-- The restriction of {lean}`ξ` to {lean}`A` has the same count on {lean}`A` as {lean}`ξ`. -/
 @[simp]
 theorem count_restrict_self (ξ : PointMeasure S) (A : Set S) :
     (ξ.restrict A).count A = ξ.count A := by
   rw [count_def, count_def, toMeasure_restrict, Measure.restrict_apply_self]
 
-/-- The factorial count moments of the restriction of `ξ` to `A` on measurable windows `B j` are
-those of `ξ` on the windows `B j ∩ A`. -/
+/-- The factorial count moments of the restriction of {lean}`ξ` to {lean}`A` on measurable windows
+$`B j` are those of {lean}`ξ` on the windows $`B j \cap A`. -/
 @[simp]
 theorem factorialCountMoment_restrict {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
     (ξ : PointMeasure S) (A : Set S) {B : κ → Set S} (hB : ∀ j, MeasurableSet (B j))
@@ -121,7 +127,8 @@ theorem restrict_restrict (ξ : PointMeasure S) {A : Set S} (hA : MeasurableSet 
     (ξ.restrict B).restrict A = ξ.restrict (A ∩ B) :=
   ext (by simp [Measure.restrict_restrict hA])
 
-/-- The restriction of `δ_x` to a measurable set `A` is `δ_x` if `x ∈ A` and `0` otherwise. -/
+/-- The restriction of $`\delta_x` to a measurable set {lean}`A` is $`\delta_x` if $`x \in A` and
+$`0` otherwise. -/
 theorem restrict_dirac (x : S) {A : Set S} (hA : MeasurableSet A) [Decidable (x ∈ A)] :
     (PointMeasure.dirac x).restrict A = if x ∈ A then PointMeasure.dirac x else 0 := by
   ext1

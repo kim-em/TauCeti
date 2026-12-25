@@ -13,16 +13,20 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.BumpFunction.DerivativeApproximation
 import TauCeti.MeasureTheory.Measure.SmallPartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity sets, null-boundary thickenings and finite partitions
 
 The portmanteau theorem makes the masses of a set converge along weak convergence as soon as the
-limit law does not charge the boundary of the set. Mathlib's `exists_null_frontier_thickening`
+limit law does not charge the boundary of the set. Mathlib's
+{name (full := MeasureTheory.exists_null_frontier_thickening)}`exists_null_frontier_thickening`
 supplies, for one set, thickening radii in any interval whose thickenings have null boundary. This
-file chooses a single radius that works simultaneously for countably many sets. It then uses this
-to cut a separable space into finitely many continuity sets of small diameter, apart from one set
-of arbitrarily small probability.
+file chooses a single radius that works simultaneously for countably many sets. It then uses this to
+cut a separable space into finitely many continuity sets of small diameter, apart from one set of
+arbitrarily small probability.
 
 Weak convergence of finite measures also implies convergence of their masses on sets with
 null boundary, including when the limit measure is zero. This extends the probability-measure
@@ -30,36 +34,36 @@ portmanteau API and is useful when localizing locally finite measures.
 
 ## Main statements
 
-* `MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto` — weak convergence
-  of finite measures implies convergence on every continuity set of the limit measure.
+* {forward}`MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto` — weak
+  convergence of finite measures implies convergence on every continuity set of the limit measure.
 
-* `MeasureTheory.Measure.exists_forall_null_frontier_thickening` — for countably many sets, some
-  radius in any nonempty open interval gives thickenings whose boundaries are all null.
-* `MeasureTheory.Measure.exists_partition_null_frontier_small_last` — a finite measure on a
+* {forward}`MeasureTheory.Measure.exists_forall_null_frontier_thickening` — for countably many sets,
+  some radius in any nonempty open interval gives thickenings whose boundaries are all null.
+* {forward}`MeasureTheory.Measure.exists_partition_null_frontier_small_last` — a finite measure on a
   separable pseudometric space admits a finite measurable partition into null-boundary sets, all but
   the last lying in balls of a prescribed radius and the last having arbitrarily small measure.
-* `MeasureTheory.Measure.tendsto_measure_nndist_ge_atTop` — the mass of the region at distance at
-  least `n` from a basepoint tends to `0` for a finite measure.
-* `MeasureTheory.ProbabilityMeasure.exists_measure_nndist_ge_le_of_tendsto` — along a weakly
-  convergent family of probability measures, the mass outside some ball about a basepoint is
-  eventually at most any prescribed `ε > 0`.
-* `MeasureTheory.ProbabilityMeasure.lowerSemicontinuous_apply_of_isOpen` — the mass of an open set
-  is a lower semicontinuous function of a probability measure in the weak topology.
-* `MeasureTheory.ProbabilityMeasure.eventually_measure_pos_of_tendsto_of_mem_support` — along a
-  weakly convergent family of probability measures, every neighbourhood of a point of the support
-  of the limit eventually has positive mass.
-* `MeasureTheory.ProbabilityMeasure.measure_compl_eq_zero_of_tendsto` — if a weakly convergent
-  family of probability measures is eventually carried by a closed set, so is its limit.
-* `MeasureTheory.ProbabilityMeasure.tendsto_nhdsWithin_closure_of_eventually_compl_eq_zero` — weak
-  convergence of probability measures eventually carried by `K` yields convergence within the
-  closed set of probability measures carried by `closure K`.
-* `MeasureTheory.ProbabilityMeasure.tendsto_of_forall_tendsto_integral_contDiff_hasCompactSupport`
+* {forward}`MeasureTheory.Measure.tendsto_measure_nndist_ge_atTop` — the mass of the region at
+  distance at least $`n` from a basepoint tends to $`0` for a finite measure.
+* {forward}`MeasureTheory.ProbabilityMeasure.exists_measure_nndist_ge_le_of_tendsto` — along a
+  weakly convergent family of probability measures, the mass outside some ball about a basepoint is
+  eventually at most any prescribed $`\varepsilon > 0`.
+* {forward}`MeasureTheory.ProbabilityMeasure.lowerSemicontinuous_apply_of_isOpen` — the mass of an
+  open set is a lower semicontinuous function of a probability measure in the weak topology.
+* {forward}`MeasureTheory.ProbabilityMeasure.eventually_measure_pos_of_tendsto_of_mem_support` —
+  along a weakly convergent family of probability measures, every neighbourhood of a point of the
+  support of the limit eventually has positive mass.
+* {forward}`MeasureTheory.ProbabilityMeasure.measure_compl_eq_zero_of_tendsto` — if a weakly
+  convergent family of probability measures is eventually carried by a closed set, so is its limit.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_nhdsWithin_closure_of_eventually_compl_eq_zero`
+  — weak convergence of probability measures eventually carried by $`K` yields convergence within
+  the closed set of probability measures carried by $`\operatorname{closure}(K)`.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_of_forall_tendsto_integral_contDiff_hasCompactSupport`
   — on a finite-dimensional real normed space, smooth compactly supported test functions determine
   weak convergence of probability measures.
-* `ProbabilityMeasure.tendsto_integral_sub_integral_of_forall_contDiff_hasCompactSupport` — on a
-  real normed space, if the integrals of two families of probability measures against every smooth
-  compactly supported function become asymptotically equal, so do their integrals against every
-  continuous compactly supported function.
+* {forward (full := MeasureTheory.ProbabilityMeasure.tendsto_integral_sub_integral_of_forall_contDiff_hasCompactSupport)}`ProbabilityMeasure.tendsto_integral_sub_integral_of_forall_contDiff_hasCompactSupport`
+  — on a real normed space, if the integrals of two families of probability measures against every
+  smooth compactly supported function become asymptotically equal, so do their integrals against
+  every continuous compactly supported function.
 -/
 
 public section
@@ -71,9 +75,9 @@ namespace MeasureTheory.Measure
 
 variable {Ω : Type*} [MeasurableSpace Ω] [PseudoEMetricSpace Ω] [OpensMeasurableSpace Ω]
 
-/-- For countably many sets `s k` and an s-finite measure `μ`, some radius in any nonempty open
-interval gives thickenings whose boundaries are all `μ`-null: for each set only countably many
-radii fail, and a nonempty open interval of reals is uncountable. -/
+/-- For countably many sets $`s(k)` and an s-finite measure {lean}`μ`, some radius in any nonempty
+open interval gives thickenings whose boundaries are all {lean}`μ`-null: for each set only countably
+many radii fail, and a nonempty open interval of reals is uncountable. -/
 theorem exists_forall_null_frontier_thickening (μ : Measure Ω) [SFinite μ] {ι : Type*}
     [Countable ι] (s : ι → Set Ω) {a b : ℝ} (hab : a < b) :
     ∃ r ∈ Ioo a b, ∀ k, μ (frontier (Metric.thickening r (s k))) = 0 := by
@@ -88,8 +92,9 @@ theorem exists_forall_null_frontier_thickening (μ : Measure Ω) [SFinite μ] {�
   by_contra hk
   exact hr' (mem_iUnion.2 ⟨k, pos_iff_ne_zero.2 hk⟩)
 
-/-- For a dense sequence `u` and a radius `ρ > 0`, the complement of the union of the first `N`
-balls of radius `ρ` around the points `u k` has measure tending to `0` as `N → ∞`. -/
+/-- For a dense sequence {lean}`u` and a radius $`\rho > 0`, the complement of the union of the
+first $`N` balls of radius {lean}`ρ` around the points $`u(k)` has measure tending to $`0` as
+$`N \to \infty`. -/
 theorem tendsto_measure_compl_biUnion_lt_ball {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] {u : ℕ → X} (hu : DenseRange u)
     {ρ : ℝ} (hρ0 : 0 < ρ) :
@@ -109,8 +114,8 @@ theorem tendsto_measure_compl_biUnion_lt_ball {X : Type*} [PseudoMetricSpace X] 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [TopologicalSpace.SeparableSpace X]
 
-/-- A finite partition of `X` into pieces of `μ`-null boundary: all but the last piece lie in
-balls of radius `r`, and the last piece has `μ`-mass at most `ε`. -/
+/-- A finite partition of {lean}`X` into pieces of {lean}`μ`-null boundary: all but the last piece
+lie in balls of radius {lean}`r`, and the last piece has {lean}`μ`-mass at most {lean}`ε`. -/
 theorem exists_partition_null_frontier_small_last (μ : Measure X) [IsFiniteMeasure μ] {r : ℝ}
     (hr : 0 < r) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ (N : ℕ) (A : Fin (N + 1) → Set X), (∀ i, MeasurableSet (A i)) ∧
@@ -199,7 +204,7 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- The mass of the closed region at distance at least `n` from a basepoint tends to `0` as `n`
+/-- The mass of the closed region at distance at least $`n` from a basepoint tends to $`0` as $`n`
 tends to infinity. -/
 theorem tendsto_measure_nndist_ge_atTop (μ : Measure X) [IsFiniteMeasure μ] (x : X) :
     Tendsto (fun n : ℕ ↦ μ {y | (n : ℝ≥0) ≤ nnDist x y}) atTop (𝓝 0) := by
@@ -221,9 +226,9 @@ namespace MeasureTheory.ProbabilityMeasure
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {γ : Type*} {L : Filter γ} {μs : γ → ProbabilityMeasure X} {μ : ProbabilityMeasure X}
 
-/-- **Mass outside a large ball for a weakly convergent family.** Along a weakly convergent family
-of probability measures, for every `ε > 0` there is a radius `R` such that eventually the mass
-outside the ball of radius `R` about a basepoint is at most `ε`. -/
+/-- *Mass outside a large ball for a weakly convergent family.* Along a weakly convergent family of
+probability measures, for every $`\varepsilon > 0` there is a radius $`R` such that eventually the
+mass outside the ball of radius $`R` about a basepoint is at most {lean}`ε`. -/
 theorem exists_measure_nndist_ge_le_of_tendsto (h : Tendsto μs L (𝓝 μ)) (x : X) {ε : ℝ≥0∞}
     (hε : 0 < ε) :
     ∃ R : ℝ≥0, ∀ᶠ i in L, (μs i : Measure X) {y | R ≤ nnDist x y} ≤ ε := by
@@ -268,7 +273,7 @@ theorem tendsto_of_forall_tendsto_integral_contDiff_hasCompactSupport
         (Function.notMem_support.mp (fun hs ↦ hx (hsub (subset_tsupport f hs)))).le)
 
 /-- Smooth compactly supported test functions control vague convergence of differences: if the
-integrals of `μs i` and `νs i` against every smooth compactly supported function become
+integrals of $`\mu s(i)` and $`\nu s(i)` against every smooth compactly supported function become
 asymptotically equal, then so do their integrals against every continuous compactly supported
 function. No tightness is needed. -/
 theorem tendsto_integral_sub_integral_of_forall_contDiff_hasCompactSupport
@@ -339,8 +344,8 @@ theorem eventually_measure_pos_of_tendsto_of_mem_support (h : Tendsto μs L (�
     (hpos.trans_le (le_liminf_measure_open_of_tendsto h hV))] with i hi
   exact hi.trans_le (measure_mono hVU)
 
-/-- If a weakly convergent filter of probability measures is eventually carried by a closed set `K`,
-then the limit measure is also carried by `K`. -/
+/-- If a weakly convergent filter of probability measures is eventually carried by a closed set
+{lean}`K`, then the limit measure is also carried by {lean}`K`. -/
 theorem measure_compl_eq_zero_of_tendsto [L.NeBot] {K : Set Ω} (hK : IsClosed K)
     (hμs : ∀ᶠ i in L, (μs i : Measure Ω) Kᶜ = 0) (hlim : Tendsto μs L (𝓝 μ)) :
     (μ : Measure Ω) Kᶜ = 0 := by
@@ -349,8 +354,8 @@ theorem measure_compl_eq_zero_of_tendsto [L.NeBot] {K : Set Ω} (hK : IsClosed K
   exact nonpos_iff_eq_zero.mp
     ((le_liminf_measure_open_of_tendsto hlim hK.isOpen_compl).trans_eq hli)
 
-/-- Weak convergence of probability measures eventually carried by `K` yields convergence within
-the closed set of probability measures carried by `closure K`. -/
+/-- Weak convergence of probability measures eventually carried by {lean}`K` yields convergence
+within the closed set of probability measures carried by {lean}`closure K`. -/
 theorem tendsto_nhdsWithin_closure_of_eventually_compl_eq_zero [L.NeBot] {K : Set Ω}
     (hμs : ∀ᶠ i in L, (μs i : Measure Ω) Kᶜ = 0) (hlim : Tendsto μs L (𝓝 μ)) :
     (μ : Measure Ω) (closure K)ᶜ = 0 ∧

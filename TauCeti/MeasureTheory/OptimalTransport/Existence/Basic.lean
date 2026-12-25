@@ -10,54 +10,59 @@ public import TauCeti.MeasureTheory.OptimalTransport.Compactness
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Basic
 -- Proof-only: continuity of `ENNReal.rpow` in its base, for the `p`-Wasserstein cost.
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of an optimal transport plan
 
-The primal Kantorovich problem minimises `π ↦ ∫⁻ z, c z ∂π` over the couplings of two fixed
-probability measures. This file proves that the minimum is attained for a lower semicontinuous
-cost: the infimum defining `TauCeti.transportCost` is a minimum, realised by a plan satisfying
-`TauCeti.IsOptimalCoupling`.
+The primal Kantorovich problem minimises $`\pi \mapsto \int^{-} c(z) \, \partial\pi(z)` over the
+couplings of two fixed probability measures. This file proves that the minimum is attained for a
+lower semicontinuous cost: the infimum defining {name}`TauCeti.transportCost` is a minimum, realised
+by a plan satisfying {name}`TauCeti.IsOptimalCoupling`.
 
 The proof is the direct method of the calculus of variations, with both of its ingredients already
 isolated. The feasible set is weakly compact and nonempty
-(`TauCeti.isCompact_setOfPred_isCoupling`, the product plan), and the objective is weakly lower
-semicontinuous (`TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`); a lower semicontinuous
-function on a nonempty compact set attains its infimum.
+({name}`TauCeti.isCompact_setOfPred_isCoupling`, the product plan), and the objective is weakly
+lower semicontinuous ({name}`TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`); a lower
+semicontinuous function on a nonempty compact set attains its infimum.
 
 Nothing here needs the minimum to be finite. If every plan has infinite cost — which happens, for
-instance, when `c` is `∞` off the diagonal and the two marginals are mutually singular — the
-theorem still produces an optimal plan, of cost `∞`; existence and finiteness are separate
+instance, when $`c` is $`\infty` off the diagonal and the two marginals are mutually singular — the
+theorem still produces an optimal plan, of cost $`\infty`; existence and finiteness are separate
 questions.
 
 The cost is only assumed lower semicontinuous, not continuous, and this is the point: the costs of
-interest, such as `edist` raised to a power or the `{0, ∞}`-valued indicator of a closed constraint
-set, are lower semicontinuous, and lower semicontinuity is exactly what guarantees attainment of
-the infimum on the compact set of couplings.
+interest, such as {name}`edist` raised to a power or the $`\{0, \infty\}`-valued indicator of a
+closed constraint set, are lower semicontinuous, and lower semicontinuity is exactly what guarantees
+attainment of the infimum on the compact set of couplings.
 
 ## Main statements
 
-* `TauCeti.exists_isOptimalCoupling_of_isTightMeasureSet` — an optimal plan exists whenever both
-  marginals are tight;
-* `TauCeti.exists_isOptimalCoupling` — its Polish specialisation, where tightness is automatic;
-* `TauCeti.exists_coupling_isOptimalCoupling` — the same statement with the plan delivered as an
-  element of the bundled type `TauCeti.Coupling`;
-* `TauCeti.isCompact_setOfPred_isOptimalCoupling` — the optimal plans themselves form a weakly
-  compact set;
-* `TauCeti.transportCost_iSup_eq_iSup` — minimization over a compact coupling set supplied by
-  tight marginals commutes with an increasing supremum of lower-semicontinuous costs;
-* `TauCeti.transportCost_eq_iSup_transportCost_lscApprox` — transport cost commutes with the
-  canonical monotone approximation of a lower-semicontinuous cost;
-* `TauCeti.exists_isOptimalCoupling_edist` and `TauCeti.exists_isOptimalCoupling_edist_rpow` — the
-  basic instances: the Kantorovich–Rubinstein cost `edist`, and the `p`-Wasserstein cost
-  `edist ^ p`, admit optimal plans on a Polish space.
+* {forward}`TauCeti.exists_isOptimalCoupling_of_isTightMeasureSet` — an optimal plan exists whenever
+  both marginals are tight;
+* {forward}`TauCeti.exists_isOptimalCoupling` — its Polish specialisation, where tightness is
+  automatic;
+* {forward}`TauCeti.exists_coupling_isOptimalCoupling` — the same statement with the plan delivered
+  as an element of the bundled type {name}`TauCeti.Coupling`;
+* {forward}`TauCeti.isCompact_setOfPred_isOptimalCoupling` — the optimal plans themselves form a
+  weakly compact set;
+* {forward}`TauCeti.transportCost_iSup_eq_iSup` — minimization over a compact coupling set supplied
+  by tight marginals commutes with an increasing supremum of lower-semicontinuous costs;
+* {forward}`TauCeti.transportCost_eq_iSup_transportCost_lscApprox` — transport cost commutes with
+  the canonical monotone approximation of a lower-semicontinuous cost;
+* {forward}`TauCeti.exists_isOptimalCoupling_edist` and
+  {forward}`TauCeti.exists_isOptimalCoupling_edist_rpow` — the basic instances: the
+  Kantorovich–Rubinstein cost {name}`edist`, and the $`p`-Wasserstein cost {name}`edist` raised to
+  the power $`p`, admit optimal plans on a Polish space.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Theorem 4.1 — existence of an
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Theorem 4.1 — existence of an
   optimal coupling for a lower semicontinuous cost on Polish spaces.
-* C. Villani, *Topics in Optimal Transportation*, AMS 2003, Theorem 1.3.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Springer 2015, Chapter 1 — the
+* C. Villani, _Topics in Optimal Transportation_, AMS 2003, Theorem 1.3.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Springer 2015, Chapter 1 — the
   direct method for the Kantorovich problem.
 
 -/
@@ -81,10 +86,10 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
   [TopologicalSpace.MetrizableSpace Y] [MeasurableSpace Y] [BorelSpace Y]
   [SecondCountableTopologyEither X Y] {c : X × Y → ℝ≥0∞}
 
-/-- **Primal attainment for a lower semicontinuous cost.** If both marginals are tight, the
-transport cost of `μ` and `ν` is attained: some coupling `π` satisfies
-`∫⁻ z, c z ∂π = transportCost c μ ν`. No finiteness is assumed or concluded — the optimal value may
-be `∞`. -/
+/-- *Primal attainment for a lower semicontinuous cost.* If both marginals are tight, the transport
+cost of {lean}`μ` and {lean}`ν` is attained: some coupling $`\pi` satisfies
+$`\int^{-} c(z) \, \partial\pi(z) = \operatorname{transportCost}(c, \mu, \nu)`. No finiteness is
+assumed or concluded — the optimal value may be $`\infty`. -/
 theorem exists_isOptimalCoupling_of_isTightMeasureSet {μ : Measure X} [IsProbabilityMeasure μ]
     {ν : Measure Y} [IsProbabilityMeasure ν] (hμ : IsTightMeasureSet {μ})
     (hν : IsTightMeasureSet {ν}) (hc : LowerSemicontinuous c) :
@@ -101,10 +106,10 @@ theorem exists_isOptimalCoupling_of_isTightMeasureSet {μ : Measure X} [IsProbab
   have hσprob : IsProbabilityMeasure σ := hσ.isProbabilityMeasure
   exact isMinOn_iff.mp hπmin ⟨σ, hσprob⟩ hσ
 
-/-- **The optimal plans form a compact set.** An optimal plan is a coupling whose cost is at most
-the transport cost, the reverse inequality being automatic; so the optimal set is the intersection
-of the compact set of couplings with a weakly closed sublevel set of the cost functional. Together
-with `TauCeti.exists_isOptimalCoupling_of_isTightMeasureSet`, which makes it nonempty, this is the
+/-- *The optimal plans form a compact set.* An optimal plan is a coupling whose cost is at most the
+transport cost, the reverse inequality being automatic; so the optimal set is the intersection of
+the compact set of couplings with a weakly closed sublevel set of the cost functional. Together with
+{name}`TauCeti.exists_isOptimalCoupling_of_isTightMeasureSet`, which makes it nonempty, this is the
 compactness a selection argument runs on. -/
 theorem isCompact_setOfPred_isOptimalCoupling {μ : Measure X} [IsProbabilityMeasure μ]
     {ν : Measure Y} [IsProbabilityMeasure ν] (hμ : IsTightMeasureSet {μ})
@@ -135,9 +140,9 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
   [SecondCountableTopologyEither X Y]
   {μ : Measure X} {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **Monotone convergence of optimal transport costs for tight marginals.** The transport cost
+/-- *Monotone convergence of optimal transport costs for tight marginals.* The transport cost
 of the pointwise supremum of an increasing sequence of lower-semicontinuous costs is the supremum
-of their transport costs. No finiteness assumption is made: both sides may be `∞`.
+of their transport costs. No finiteness assumption is made: both sides may be $`\infty`.
 
 Tightness is load-bearing because it makes the fixed-marginal coupling set compact. Without
 compactness, an escaping sequence of approximate minimizers can make the supremum of the minima
@@ -198,7 +203,7 @@ variable {X Y : Type*} [PseudoMetricSpace X] [T0Space X]
 /-- For tight marginals on metrizable spaces, the transport costs of the canonical
 bounded-continuous approximations of a lower-semicontinuous cost increase to the transport cost
 of the original cost. This is the minimization counterpart of
-`TauCeti.lintegral_eq_iSup_lintegral_lscApprox`. -/
+{name}`TauCeti.lintegral_eq_iSup_lintegral_lscApprox`. -/
 theorem transportCost_eq_iSup_transportCost_lscApprox
     (hμ : IsTightMeasureSet {μ}) (hν : IsTightMeasureSet {ν})
     (hc : LowerSemicontinuous c) :
@@ -214,13 +219,13 @@ end TightPseudoMetric
 
 section Polish
 
-/-! The Polish specialisation is stated for Mathlib's `PolishSpace`, the topological notion: second
-countable and completely metrizable, with no distance chosen. -/
+/-! The Polish specialisation is stated for Mathlib's {name}`PolishSpace`, the topological notion:
+second countable and completely metrizable, with no distance chosen. -/
 
 variable {X Y : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
   [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y] {c : X × Y → ℝ≥0∞}
 
-/-- **Primal attainment on Polish spaces.** Every finite Borel measure on a Polish space is tight,
+/-- *Primal attainment on Polish spaces.* Every finite Borel measure on a Polish space is tight,
 so a lower semicontinuous cost always admits an optimal transport plan between two probability
 measures there. -/
 theorem exists_isOptimalCoupling (μ : Measure X) [IsProbabilityMeasure μ] (ν : Measure Y)
@@ -242,7 +247,7 @@ theorem exists_coupling_isOptimalCoupling (μ : ProbabilityMeasure X) (ν : Prob
   exact ⟨⟨⟨π, hπprob⟩, hπ.toIsCoupling⟩, hπ⟩
 
 /-- On a Polish space with a compatible extended pseudometric, the Kantorovich–Rubinstein cost
-`edist` admits an optimal transport plan between any two probability measures. The chosen
+{name}`edist` admits an optimal transport plan between any two probability measures. The chosen
 extended pseudometric need not be complete. -/
 theorem exists_isOptimalCoupling_edist {X : Type*} [PseudoEMetricSpace X] [PolishSpace X]
     [MeasurableSpace X] [BorelSpace X] (μ ν : Measure X)
@@ -250,10 +255,10 @@ theorem exists_isOptimalCoupling_edist {X : Type*} [PseudoEMetricSpace X] [Polis
     ∃ π, IsOptimalCoupling (fun z : X × X ↦ edist z.1 z.2) π μ ν :=
   exists_isOptimalCoupling μ ν continuous_edist.lowerSemicontinuous
 
-/-- The cost `edist ^ p` underlying the `p`-Wasserstein distance admits an optimal transport plan
-on a Polish space with a compatible extended pseudometric, without completeness of that chosen
-pseudometric. The exponent is unrestricted because `ENNReal.rpow` is continuous for every real
-exponent; the case the Wasserstein distances use is `1 ≤ p`. -/
+/-- The cost {name}`edist` raised to the power $`p` underlying the {lean}`p`-Wasserstein distance
+admits an optimal transport plan on a Polish space with a compatible extended pseudometric, without
+completeness of that chosen pseudometric. The exponent is unrestricted because {name}`ENNReal.rpow`
+is continuous for every real exponent; the case the Wasserstein distances use is $`1 \le p`. -/
 theorem exists_isOptimalCoupling_edist_rpow {X : Type*} [PseudoEMetricSpace X] [PolishSpace X]
     [MeasurableSpace X] [BorelSpace X] (μ ν : Measure X)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (p : ℝ) :

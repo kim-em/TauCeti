@@ -18,50 +18,57 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Interlacing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The share of the Pieri cone in a slab
 
-Vectors `ν` are real functions on pairs `(b, j)`, with `b : Fin k` and `j` a *letter*, an element
-of `ZMod N`. Fix `P > 1`, a sign `v j` for each letter (`+` where `v j` is true) and put
-`q = P ^ N`.
+Vectors $`\nu` are real functions on pairs $`(b, j)`, with {forward_lean}`(b : Fin k)` and $`j` a
+_letter_, an element of {forward_lean}`ZMod N`. Fix $`P > 1`, a sign $`v(j)` for each letter ($`+`
+where $`v(j)` is true) and put $`q = P^N`.
 
-* The *step map* `TauCeti.pieriStepMap v P 1` sends `ν` to the vector `β` of signed steps
-  `β (b, j) = ± (P * ν (b, j + 1) - ν (b, j))`, with the sign `v j`. More generally,
-  `TauCeti.pieriStepMap v P σ` twists the step at `j` by a permutation `σ j` of `Fin k`.
-* The *Pieri cone* `TauCeti.pieriCone v P` is the set of `ν` satisfying Pieri's inequalities
-  `P * ν (b + 1, j + 1) ≤ ν (b, j)` where `v j` is true and `ν (b + 1, j) ≤ P * ν (b, j + 1)`
-  where it is false: one half of the interlacing inequalities between `ν` and `P` times its shift
-  by one letter.
-* The *slab* `TauCeti.degreeSlab k D` of `D : ZMod N → ℝ` is the set of `β ≥ 0` whose degree
-  `∑ b, β (b, j)` lies in `[D j - 1, D j]` for every letter `j`.
+* The _step map_ {forward}`TauCeti.pieriStepMap` applied to $`v`, $`P` and $`1` sends $`\nu` to the
+  vector $`\beta` of signed steps $`\beta(b, j) = \pm (P \cdot \nu(b, j + 1) - \nu(b, j))`, with the
+  sign $`v(j)`. More generally, {forward_lean}`TauCeti.pieriStepMap v P σ` twists the step at $`j`
+  by a permutation $`\sigma j` of {forward_lean}`Fin k`.
+* The _Pieri cone_ {forward}`TauCeti.pieriCone` of $`v` and $`P` is the set of $`\nu` satisfying
+  Pieri's inequalities $`P \cdot \nu(b + 1, j + 1) \le \nu(b, j)` where $`v(j)` is true and
+  $`\nu(b + 1, j) \le P \cdot \nu(b, j + 1)` where it is false: one half of the interlacing
+  inequalities between $`\nu` and $`P` times its shift by one letter.
+* The _slab_ {forward_lean}`TauCeti.degreeSlab k D` of {forward_lean}`(D : ZMod N → ℝ)` is the set
+  of $`\beta \ge 0` whose degree $`\sum_b \beta(b, j)` lies in $`[D(j) - 1, D(j)]` for every letter
+  $`j`.
 
 ## Main results
 
-* `TauCeti.prod_mul_volume_real_inter_degreeSlab`: if `Ω` is a set whose preimage under the
-  step map is the Pieri cone, then
-  `∏ l < k, (q ^ (l + 1) - 1) / (q - 1) * vol (Ω ∩ degreeSlab k D) = vol (degreeSlab k D)`.
-  So `Ω` fills the share `∏ l < k, (q - 1) / (q ^ (l + 1) - 1)` of the slab, the inverse of the
-  number of complete flags in `𝔽_q ^ k` when `q` is a prime power.
-* `TauCeti.volume_real_inter_degreeSlab_eq_signed_sum`: the same share as a signed sum over
-  permutations `τ` of `Fin k` of the inverses of `|det (1 - τ / q)|`.
-* `TauCeti.det_pieriStepMap_ne_zero`, `TauCeti.pieriStepMap_bijective`: for `|P| ≠ 1` every
-  twisted step map has nonzero determinant and, when the letter type is finite, is bijective.
+* {forward}`TauCeti.prod_mul_volume_real_inter_degreeSlab`: if $`\Omega` is a set whose preimage
+  under the step map is the Pieri cone, then
+  $`\prod_{l < k} \frac{q^{l + 1} - 1}{q - 1} \cdot \operatorname{vol}(\Omega \cap \operatorname{degreeSlab}(k, D)) = \operatorname{vol}(\operatorname{degreeSlab}(k, D))`.
+  So $`\Omega` fills the share {forward_lean}`∏ l < k, (q - 1) / (q ^ (l + 1) - 1)` of the slab, the
+  inverse of the number of complete flags in $`\mathbb{F}_q^k` when $`q` is a prime power.
+* {forward}`TauCeti.volume_real_inter_degreeSlab_eq_signed_sum`: the same share as a signed sum over
+  permutations $`\tau` of {forward_lean}`Fin k` of the inverses of $`|\det (1 - \tau / q)|`.
+* {forward}`TauCeti.det_pieriStepMap_ne_zero`, {forward}`TauCeti.pieriStepMap_bijective`: for
+  $`|P| \ne 1` every twisted step map has nonzero determinant and, when the letter type is finite,
+  is bijective.
 
 ## The argument
 
-For a vector `ν`, sorting each block `b ↦ ν (b, j)` decreasingly, the interlacing inequalities
-between consecutive blocks are a determinant of indicators
-(`Matrix.det_interlacing_indicator`). Expanding these determinants over the permutations, the
+For a vector $`\nu`, sorting each block $`b \mapsto \nu (b, j)` decreasingly, the interlacing
+inequalities between consecutive blocks are a determinant of indicators
+({name}`Matrix.det_interlacing_indicator`). Expanding these determinants over the permutations, the
 indicator of the Pieri cone (together with positivity of the steps) becomes a signed sum over
-families `σ` of permutations of the indicators that the twisted steps `pieriStepMap v P σ ν` are
-all positive. Each of these sets is the preimage of a part of the slab under a linear map, whose
-volume is the volume of that part divided by `|det (pieriStepMap v P σ)|`, and this determinant
-is `det (1 - σ' / q)` for the product `σ'` of the `σ j`, up to a factor that does not depend on
-`σ`. Integrating the pointwise identity gives the share of the cone as a signed sum that depends
-only on `k` and `q`. It is then computed for a single letter, where the step map is the homothety
-of ratio `q - 1` and the cone in the slab is the preimage of the slab under a triangular map of
-determinant `∏ l < k, (q ^ (l + 1) - 1) / (q - 1)`.
+families $`\sigma` of permutations of the indicators that the twisted steps
+$`\operatorname{pieriStepMap}(v, P, \sigma, \nu)` are all positive. Each of these sets is the
+preimage of a part of the slab under a linear map, whose volume is the volume of that part divided
+by $`|\det(\operatorname{pieriStepMap}(v, P, \sigma))|`, and this determinant is
+$`\det (1 - \sigma' / q)` for the product $`\sigma'` of the $`\sigma j`, up to a factor that does
+not depend on $`\sigma`. Integrating the pointwise identity gives the share of the cone as a signed
+sum that depends only on $`k` and $`q`. It is then computed for a single letter, where the step map
+is the homothety of ratio $`q - 1` and the cone in the slab is the preimage of the slab under a
+triangular map of determinant {forward_lean}`∏ l < k, (q ^ (l + 1) - 1) / (q - 1)`.
 
 The share is used to bound the dimension of forms of bounded defect, where a count of exponents
 in a cone becomes a volume.
@@ -69,15 +76,16 @@ in a cone becomes a volume.
 ## Provenance
 
 The definitions, the statements and the route of the proofs are adapted from grh-lean
-(https://github.com/lsernau/grh-lean, file `src/New/UpperBound/ElementaryDivisors/PieriCone.lean`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): `New.permStep`, `New.pieriCone`, `New.degreeSlab`,
-`New.exists_det_permStep_eq`, `New.sum_sign_indicator_pos_eq_indicator_pieriCone`,
-`New.volume_real_inter_degreeSlab_eq_signed_sum` and `New.prod_mul_volume_real_inter_degreeSlab`.
-Here the Pieri cone is defined by its inequalities rather than through the step map, the
-hypothesis on `Ω` is an equality of sets, and the first factor of the signed sum is computed.
+(https://github.com/lsernau/grh-lean, file
+[src/New/UpperBound/ElementaryDivisors/PieriCone.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/UpperBound/ElementaryDivisors/PieriCone.lean),
+Apache 2.0, Copyright 2026 Anthropic, PBC): New.permStep, New.pieriCone, New.degreeSlab, the
+source's lemma on the determinant of the twisted step map, the source's lemma on the signed sum of
+indicators of positive steps, the source's signed-sum volume theorem and the source's product volume
+theorem. Here the Pieri cone is defined by its inequalities rather than through the step map, the
+hypothesis on $`\Omega` is an equality of sets, and the first factor of the signed sum is computed.
 As related work on volumes of interlacing regions grh-lean cites P. J. Forrester and J. Zhang,
-*Corank-1 projections and the randomised Horn problem* (2021), after A. C. Dixon (1905) and
-G. W. Anderson (1991).
+_Corank-1 projections and the randomised Horn problem_ (2021), after A. C. Dixon (1905) and G. W.
+Anderson (1991).
 -/
 
 public section
@@ -92,9 +100,10 @@ section Defs
 
 variable {T : Type*}
 
-/-- The step map twisted by permutations `σ j` of `Fin k`, one for each letter `j`: the linear map
-`ν ↦ β` with `β (b, j) = ± (P * ν (b, j + 1) - ν (σ j b, j))`, the sign being `+` if `v j` is
-true and `-` otherwise. For `σ = 1` it is the step map of the Pieri cone. -/
+/-- The step map twisted by permutations $`\sigma j` of {lean}`Fin k`, one for each letter $`j`: the
+linear map $`\nu \mapsto \beta` with
+$`\beta(b, j) = \pm (P \cdot \nu(b, j + 1) - \nu(\sigma(j, b), j))`, the sign being $`+` if $`v(j)`
+is true and $`-` otherwise. For $`\sigma = 1` it is the step map of the Pieri cone. -/
 noncomputable def pieriStepMap [Add T] [One T] (v : T → Bool) (P : ℝ) (σ : T → Perm (Fin k)) :
     Module.End ℝ (Fin k × T → ℝ) :=
   LinearMap.pi fun x : Fin k × T ↦
@@ -109,9 +118,9 @@ theorem pieriStepMap_apply [Add T] [One T] (v : T → Bool) (P : ℝ) (σ : T �
   rw [pieriStepMap, LinearMap.pi_apply]
   split_ifs <;> simp
 
-/-- The Pieri cone: the vectors `ν` such that, for every letter `j` and all `b`, `b' = b + 1` in
-`Fin k`, `P * ν (b', j + 1) ≤ ν (b, j)` if `v j` is true and `ν (b', j) ≤ P * ν (b, j + 1)`
-otherwise. -/
+/-- The Pieri cone: the vectors $`\nu` such that, for every letter $`j` and all $`b`, $`b' = b + 1`
+in {lean}`Fin k`, $`P \cdot \nu(b', j + 1) \le \nu(b, j)` if $`v(j)` is true and
+$`\nu(b', j) \le P \cdot \nu(b, j + 1)` otherwise. -/
 def pieriCone [Add T] [One T] (v : T → Bool) (P : ℝ) : Set (Fin k × T → ℝ) :=
   {ν | ∀ (j : T) (b b' : Fin k), b.val + 1 = b'.val →
     if v j then P * ν (b', j + 1) ≤ ν (b, j) else ν (b', j) ≤ P * ν (b, j + 1)}
@@ -133,8 +142,8 @@ theorem isClosed_pieriCone [Add T] [One T] (v : T → Bool) (P : ℝ) :
   · exact isClosed_le (by fun_prop) (by fun_prop)
   · exact isClosed_le (by fun_prop) (by fun_prop)
 
-/-- The slab: the vectors `β ≥ 0` whose degree `∑ b, β (b, j)` lies in `[D j - 1, D j]` for every
-letter `j`. -/
+/-- The slab: the vectors $`\beta \ge 0` whose degree $`\sum_b \beta(b, j)` lies in
+$`[D(j) - 1, D(j)]` for every letter $`j`. -/
 def degreeSlab (k : ℕ) (D : T → ℝ) : Set (Fin k × T → ℝ) :=
   {β | 0 ≤ β ∧ ∀ j : T, ∑ b : Fin k, β (b, j) ∈ Icc (D j - 1) (D j)}
 
@@ -164,7 +173,7 @@ section StepMap
 
 variable {T : Type*} [AddGroup T] [One T]
 
-/-- For `|P| ≠ 1` every twisted step map `pieriStepMap v P σ` has nonzero determinant. -/
+/-- For $`|P| \ne 1` every twisted step map {lean}`pieriStepMap v P σ` has nonzero determinant. -/
 theorem det_pieriStepMap_ne_zero (v : T → Bool) {P : ℝ} (hP : |P| ≠ 1) (σ : T → Perm (Fin k)) :
     LinearMap.det (pieriStepMap v P σ) ≠ 0 := by
   by_cases h_fin : Module.Finite ℝ (Fin k × T → ℝ)
@@ -198,8 +207,8 @@ theorem det_pieriStepMap_ne_zero (v : T → Bool) {P : ℝ} (hP : |P| ≠ 1) (σ
     exact mul_le_mul_of_nonneg_left (norm_le_pi_norm ν _) (abs_nonneg P)
   exact hP (mul_right_cancel₀ (norm_pos_iff.2 h_ne).ne' (by linarith))
 
-/-- For `|P| ≠ 1` and a finite letter type `T`, every twisted step map `pieriStepMap v P σ` is
-bijective. -/
+/-- For $`|P| \ne 1` and a finite letter type {lean}`T`, every twisted step map
+{lean}`pieriStepMap v P σ` is bijective. -/
 theorem pieriStepMap_bijective [Finite T] (v : T → Bool) {P : ℝ} (hP : |P| ≠ 1)
     (σ : T → Perm (Fin k)) : Function.Bijective (pieriStepMap v P σ) := by
   have hdet : IsUnit (LinearMap.det (pieriStepMap v P σ)) :=
@@ -217,9 +226,9 @@ private lemma abs_ne_one_of_one_lt {P : ℝ} (hP : 1 < P) : |P| ≠ 1 := by
   rw [abs_of_pos (zero_lt_one.trans hP)]
   exact hP.ne'
 
-/-- Let `P ≠ 0` and `q = P ^ (m + 1)`. Up to a factor that does not depend on `σ`, the
-determinant of `pieriStepMap v P σ` is `det (1 - σ' / q)`, where `σ' = σ 0 * ⋯ * σ m` acts by
-permuting coordinates. -/
+/-- Let $`P \ne 0` and $`q = P^{m + 1}`. Up to a factor that does not depend on $`\sigma`, the
+determinant of $`\operatorname{pieriStepMap}(v, P, \sigma)` is $`\det (1 - \sigma' / q)`, where
+$`\sigma' = \sigma(0) \cdot \cdots \cdot \sigma(m)` acts by permuting coordinates. -/
 private lemma exists_det_pieriStepMap_eq (v : Fin (m + 1) → Bool) {P : ℝ} (hP : P ≠ 0) :
     ∃ c : ℝ, ∀ σ : Fin (m + 1) → Perm (Fin k),
       LinearMap.det (pieriStepMap v P σ) =
@@ -268,16 +277,17 @@ private lemma exists_det_pieriStepMap_eq (v : Fin (m + 1) → Bool) {P : ℝ} (h
 
 variable (v : Fin (m + 1) → Bool) (P : ℝ)
 
-/-- The set of `ν` whose steps `pieriStepMap v P 1 ν` have degrees in `[D j - 1, D j]` and such
-that, after block `j` of `ν` is rearranged by `τ j`, the image under `pieriStepMap v P σ` has
-positive entries and lies in `Y`. -/
+/-- The set of $`\nu` whose steps $`\operatorname{pieriStepMap}(v, P, 1, \nu)` have degrees in
+$`[D(j) - 1, D(j)]` and such that, after block $`j` of $`\nu` is rearranged by $`\tau j`, the image
+under {lean}`pieriStepMap v P σ` has positive entries and lies in {lean}`Y`. -/
 private def positiveStepSet (D : Fin (m + 1) → ℝ) (σ τ : Fin (m + 1) → Perm (Fin k))
     (Y : Set (Fin k × Fin (m + 1) → ℝ)) : Set (Fin k × Fin (m + 1) → ℝ) :=
   {ν | (∀ j, ∑ b : Fin k, pieriStepMap v P 1 ν (b, j) ∈ Icc (D j - 1) (D j)) ∧
     (∀ j b, 0 < pieriStepMap v P σ (ν ∘ prodCongrLeft τ) (b, j)) ∧
       pieriStepMap v P σ (ν ∘ prodCongrLeft τ) ∈ Y}
 
-/-- The linear map `ν ↦ pieriStepMap v P σ (ν ∘ prodCongrLeft τ)`. -/
+/-- The linear map
+{lean}`fun ν : Fin k × Fin (m + 1) → ℝ ↦ pieriStepMap v P σ (ν ∘ prodCongrLeft τ)`. -/
 private noncomputable def twistedStep (σ τ : Fin (m + 1) → Perm (Fin k)) :
     Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
   pieriStepMap v P σ * toLin' (Perm.permMatrix ℝ (prodCongrLeft τ))
@@ -286,9 +296,9 @@ private lemma twistedStep_apply (σ τ : Fin (m + 1) → Perm (Fin k)) (ν : Fin
     twistedStep v P σ τ ν = pieriStepMap v P σ (ν ∘ prodCongrLeft τ) := by
   simp [twistedStep, permMatrix_mulVec]
 
-/-- The set `positiveStepSet v P D σ τ Y` is the preimage under `twistedStep v P σ τ` of the
-part of `Y ∩ degreeSlab k D` off the coordinate hyperplanes: the degrees do not see `σ` and
-`τ`. -/
+/-- The set {lean}`positiveStepSet v P D σ τ Y` is the preimage under {lean}`twistedStep v P σ τ` of
+the part of {lean}`Y ∩ degreeSlab k D` off the coordinate hyperplanes: the degrees do not see
+{lean}`σ` and {lean}`τ`. -/
 private lemma positiveStepSet_eq_preimage (D : Fin (m + 1) → ℝ)
     (σ τ : Fin (m + 1) → Perm (Fin k)) (Y : Set (Fin k × Fin (m + 1) → ℝ)) :
     positiveStepSet v P D σ τ Y =
@@ -309,8 +319,9 @@ private lemma positiveStepSet_eq_preimage (D : Fin (m + 1) → ℝ)
   · rintro ⟨⟨h_mem, h_nonneg, h_sum⟩, h_ne⟩
     exact ⟨h_sum, fun j b ↦ (h_nonneg (b, j)).lt_of_ne' (h_ne (b, j)), h_mem⟩
 
-/-- Change of variables for `P > 1`: the volume of `positiveStepSet v P D σ τ Y` is the volume of
-`Y ∩ degreeSlab k D` divided by `|det (pieriStepMap v P σ)|`. -/
+/-- Change of variables for $`P > 1`: the volume of {lean}`positiveStepSet v P D σ τ Y` is the
+volume of {lean}`Y ∩ degreeSlab k D` divided by
+$`|\det(\operatorname{pieriStepMap}(v, P, \sigma))|`. -/
 private lemma volume_positiveStepSet (hP : 1 < P) (D : Fin (m + 1) → ℝ)
     (σ τ : Fin (m + 1) → Perm (Fin k)) (Y : Set (Fin k × Fin (m + 1) → ℝ)) :
     volume (positiveStepSet v P D σ τ Y) =
@@ -325,17 +336,17 @@ private lemma volume_positiveStepSet (hP : 1 < P) (D : Fin (m + 1) → ℝ)
   simp [twistedStep, abs_unit_intCast, abs_inv]
 
 open Classical in
-/-- The matrix of indicators of positive steps at the letter `j`: its `(b', b)` entry is `1` if
-the step at `(b, j)` is positive for a twist sending `b` to `b'` (the transposition serves only
-as some permutation sending `b` to `b'`), and `0` otherwise. -/
+/-- The matrix of indicators of positive steps at the letter {lean}`j`: its $`(b', b)` entry is $`1`
+if the step at $`(b, j)` is positive for a twist sending $`b` to $`b'` (the transposition serves
+only as some permutation sending $`b` to $`b'`), and $`0` otherwise. -/
 private noncomputable def positiveStepMatrix (ν : Fin k × Fin (m + 1) → ℝ) (j : Fin (m + 1)) :
     Matrix (Fin k) (Fin k) ℝ :=
   of fun b' b ↦ if 0 < pieriStepMap v P (fun _ ↦ .swap b b') ν (b, j) then 1 else 0
 
-/-- Let `P ≥ 0` and let `τ i` sort block `i` of `ν` decreasingly, giving `ν'`. Reindexed by the
-sorting permutations, the matrix of indicators of positive steps at the letter `j` has
-determinant `1` if the steps of `ν'` at `j` are positive and `ν'` satisfies Pieri's inequalities
-at `j`, and `0` otherwise: an interlacing determinant. -/
+/-- Let $`P \ge 0` and let $`\tau i` sort block $`i` of {lean}`ν` decreasingly, giving $`\nu'`.
+Reindexed by the sorting permutations, the matrix of indicators of positive steps at the letter
+{lean}`j` has determinant $`1` if the steps of $`\nu'` at {lean}`j` are positive and $`\nu'`
+satisfies Pieri's inequalities at {lean}`j`, and $`0` otherwise: an interlacing determinant. -/
 private lemma det_reindex_positiveStepMatrix (hP : 0 ≤ P) {ν : Fin k × Fin (m + 1) → ℝ}
     {τ : Fin (m + 1) → Perm (Fin k)}
     (h_anti : ∀ j : Fin (m + 1), Antitone fun b : Fin k ↦ ν (τ j b, j)) (j : Fin (m + 1)) :
@@ -360,10 +371,10 @@ private lemma det_reindex_positiveStepMatrix (hP : 0 ≤ P) {ν : Fin k × Fin (
     simp [hv]
 
 open Classical in
-/-- Let `P ≥ 0` and let `τ j` sort block `j` of `ν` decreasingly. The signs of
-`σ 0 * ⋯ * σ m`, summed over the families `σ` for which all steps `pieriStepMap v P σ ν` are
-positive, add up to `1` if the steps of the sorted vector `ν'` are positive and `ν'` lies in the
-Pieri cone, and to `0` otherwise. -/
+/-- Let $`P \ge 0` and let $`\tau j` sort block $`j` of {lean}`ν` decreasingly. The signs of
+$`\sigma(0) \cdot \cdots \cdot \sigma(m)`, summed over the families $`\sigma` for which all steps
+$`\operatorname{pieriStepMap}(v, P, \sigma, \nu)` are positive, add up to $`1` if the steps of the
+sorted vector $`\nu'` are positive and $`\nu'` lies in the Pieri cone, and to $`0` otherwise. -/
 private lemma sum_sign_indicator_pos_eq_indicator_pieriCone (hP : 0 ≤ P)
     {ν : Fin k × Fin (m + 1) → ℝ} {τ : Fin (m + 1) → Perm (Fin k)}
     (h_anti : ∀ j : Fin (m + 1), Antitone fun b : Fin k ↦ ν (τ j b, j)) :
@@ -407,10 +418,12 @@ private lemma measurableSet_positiveStepSet (D : Fin (m + 1) → ℝ)
   exact (twistedStep v P σ τ).continuous_of_finiteDimensional.measurable
     ((hY.inter (isClosed_degreeSlab k D).measurableSet).inter h_walls)
 
-/-- Counting in two ways at a point `ν`, for `P ≥ 0` and a set `Ω` whose preimage under the step
-map is the Pieri cone: the number of families `τ` with `ν ∈ positiveStepSet v P D 1 τ Ω` equals
-the number of families `σ` with `ν ∈ positiveStepSet v P D σ 1 univ`, each counted with the sign
-of `σ 0 * ⋯ * σ m`. Only the family `τ` sorting every block of `ν` can count on the left. -/
+/-- Counting in two ways at a point {lean}`ν`, for $`P \ge 0` and a set {lean}`Ω` whose preimage
+under the step map is the Pieri cone: the number of families $`\tau` with
+$`\nu \in \operatorname{positiveStepSet}(v, P, D, 1, \tau, \Omega)` equals the number of families
+$`\sigma` with $`\nu \in \operatorname{positiveStepSet}(v, P, D, \sigma, 1, \operatorname{univ})`,
+each counted with the sign of $`\sigma(0) \cdot \cdots \cdot \sigma(m)`. Only the family $`\tau`
+sorting every block of {lean}`ν` can count on the left. -/
 private lemma sum_indicator_positiveStepSet (hP : 0 ≤ P) (D : Fin (m + 1) → ℝ)
     {Ω : Set (Fin k × Fin (m + 1) → ℝ)} (hΩ : pieriStepMap v P 1 ⁻¹' Ω = pieriCone v P)
     (ν : Fin k × Fin (m + 1) → ℝ) :
@@ -465,7 +478,7 @@ private lemma sum_indicator_positiveStepSet (hP : 0 ≤ P) (D : Fin (m + 1) → 
   · simp only [indicator_apply, positiveStepSet, Set.mem_ofPred_eq, h_deg, false_and, ite_false,
       sum_const_zero]
 
-/-- The sets `positiveStepSet v P D σ τ Y` have finite volume, as they lie over the slab. -/
+/-- The sets {lean}`positiveStepSet v P D σ τ Y` have finite volume, as they lie over the slab. -/
 private lemma volume_positiveStepSet_ne_top (hP : 1 < P) (D : Fin (m + 1) → ℝ)
     (σ τ : Fin (m + 1) → Perm (Fin k)) (Y : Set (Fin k × Fin (m + 1) → ℝ)) :
     volume (positiveStepSet v P D σ τ Y) ≠ ⊤ := by
@@ -473,8 +486,8 @@ private lemma volume_positiveStepSet_ne_top (hP : 1 < P) (D : Fin (m + 1) → �
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     ((isBounded_degreeSlab k D).subset inter_subset_right).measure_lt_top.ne
 
-/-- If the preimage of `Ω` under the step map is the Pieri cone, the sets
-`positiveStepSet v P D 1 τ Ω` are measurable, whether or not `Ω` is. -/
+/-- If the preimage of {lean}`Ω` under the step map is the Pieri cone, the sets
+{lean}`positiveStepSet v P D 1 τ Ω` are measurable, whether or not {lean}`Ω` is. -/
 private lemma measurableSet_positiveStepSet_of_preimage_eq (D : Fin (m + 1) → ℝ)
     (τ : Fin (m + 1) → Perm (Fin k)) {Ω : Set (Fin k × Fin (m + 1) → ℝ)}
     (hΩ : pieriStepMap v P 1 ⁻¹' Ω = pieriCone v P) :
@@ -488,7 +501,7 @@ private lemma measurableSet_positiveStepSet_of_preimage_eq (D : Fin (m + 1) → 
   exact (measurableSet_positiveStepSet v P D 1 τ MeasurableSet.univ).inter <|
     (isClosed_pieriCone v P).measurableSet.preimage (by fun_prop)
 
-/-- The pointwise count `sum_indicator_positiveStepSet`, integrated over `ν`. -/
+/-- The pointwise count {name}`sum_indicator_positiveStepSet`, integrated over $`\nu`. -/
 private lemma sum_volume_real_positiveStepSet (hP : 1 < P) (D : Fin (m + 1) → ℝ)
     {Ω : Set (Fin k × Fin (m + 1) → ℝ)} (hΩ : pieriStepMap v P 1 ⁻¹' Ω = pieriCone v P) :
     ∑ τ : Fin (m + 1) → Perm (Fin k), volume.real (positiveStepSet v P D 1 τ Ω) =
@@ -508,7 +521,7 @@ private lemma sum_volume_real_positiveStepSet (hP : 1 < P) (D : Fin (m + 1) → 
   · exact fun τ _ ↦ (integrableOn_const (volume_positiveStepSet_ne_top v P hP D 1 τ Ω))
       |>.integrable_indicator (h_meas_Ω τ)
 
-/-- The share of `Ω` in the slab as a signed sum, for letters in `Fin (m + 1)`. -/
+/-- The share of {lean}`Ω` in the slab as a signed sum, for letters in {lean}`Fin (m + 1)`. -/
 private lemma volume_real_inter_degreeSlab_eq_signed_sum_aux (hP : 1 < P) (D : Fin (m + 1) → ℝ)
     {Ω : Set (Fin k × Fin (m + 1) → ℝ)} (hΩ : pieriStepMap v P 1 ⁻¹' Ω = pieriCone v P) :
     volume.real (Ω ∩ degreeSlab k D) =
@@ -554,8 +567,8 @@ section OneLetter
 
 /-! ### The case of one letter -/
 
-/-- The slab of one letter, the nonnegative vectors of `ℝ ^ k` with sum at most `1`, has positive
-volume. -/
+/-- The slab of one letter, the nonnegative vectors of $`\mathbb{R}^k` with sum at most $`1`, has
+positive volume. -/
 private lemma volume_real_degreeSlab_one_pos (k : ℕ) :
     0 < volume.real (degreeSlab k (1 : ZMod 1 → ℝ)) := by
   let a : Fin k × ZMod 1 → ℝ := fun _ ↦ (k : ℝ)⁻¹
@@ -567,16 +580,17 @@ private lemma volume_real_degreeSlab_one_pos (k : ℕ) :
   exact h_box_pos.trans_le
     (measureReal_mono h_box (isBounded_degreeSlab k (1 : ZMod 1 → ℝ)).measure_lt_top.ne)
 
-/-- The entry `β (b, 0)` of a vector `β` of one letter, read as `0` for `b ≥ k`. -/
+/-- The entry $`\beta (b, 0)` of a vector $`\beta` of one letter, read as $`0` for $`b \ge k`. -/
 private noncomputable def oneCoord (k b : ℕ) : (Fin k × ZMod 1 → ℝ) →ₗ[ℝ] ℝ :=
   if h : b < k then .proj (⟨b, h⟩, 0) else 0
 
 private lemma oneCoord_apply (b : Fin k) (β : Fin k × ZMod 1 → ℝ) : oneCoord k b β = β (b, 0) := by
   simp [oneCoord]
 
-/-- For `q ≥ 0`, a vector `β` of one letter is nonnegative and satisfies `q * β (b + 1) ≤ β b`
-for all `b < k - 1` if and only if `q * β (b + 1) ≤ β b` for all `b < k`, with `β k` read as `0`:
-nonnegativity descends from the last entry. -/
+/-- For $`q \ge 0`, a vector {lean}`β` of one letter is nonnegative and satisfies
+$`q \cdot \beta(b + 1) \le \beta(b)` for all $`b < k - 1` if and only if
+$`q \cdot \beta(b + 1) \le \beta(b)` for all $`b < k`, with $`\beta k` read as $`0`: nonnegativity
+descends from the last entry. -/
 private lemma pieri_and_nonneg_iff {q : ℝ} (hq : 0 ≤ q) (β : Fin k × ZMod 1 → ℝ) :
     ((∀ b b' : Fin k, b.val + 1 = b' → q * β (b', 0) ≤ β (b, 0)) ∧ 0 ≤ β) ↔
       ∀ b : Fin k, q * oneCoord k (b + 1) β ≤ β (b, 0) := by
@@ -593,11 +607,12 @@ private lemma pieri_and_nonneg_iff {q : ℝ} (hq : 0 ≤ q) (β : Fin k × ZMod 
       · simpa [oneCoord, hb] using ih ⟨b + 1, hb⟩ (Nat.lt_succ_self b)
       · simp [oneCoord, hb]
 
-/-- For one letter with the sign `+` and `q > 1`, the cone of the vectors with
-`q * β (b + 1) ≤ β b` fills the fraction `∏ l < k, (q - 1) / (q ^ (l + 1) - 1)` of the simplex
-`degreeSlab k 1` of vectors `β ≥ 0` in `ℝ ^ k` with `∑ b, β b ≤ 1`: on the nonnegative part of the
-cone, the rescaled steps `d b * (β b - q * β (b + 1))` with `d b = (q ^ (b + 1) - 1) / (q - 1)`
-are triangular coordinates that keep the degree. -/
+/-- For one letter with the sign $`+` and $`q > 1`, the cone of the vectors with
+$`q \cdot \beta(b + 1) \le \beta(b)` fills the fraction {lean}`∏ l < k, (q - 1) / (q ^ (l + 1) - 1)`
+of the simplex {lean}`degreeSlab k 1` of vectors $`\beta \ge 0` in $`\mathbb{R}^k` with
+$`\sum_b \beta(b) \le 1`: on the nonnegative part of the cone, the rescaled steps
+$`d(b) \cdot (\beta(b) - q \cdot \beta(b + 1))` with $`d b = (q^{b + 1} - 1) / (q - 1)` are
+triangular coordinates that keep the degree. -/
 private lemma volume_real_pieriCone_inter_degreeSlab_one (k : ℕ) {q : ℝ} (hq : 1 < q) :
     volume.real (pieriCone (fun _ : ZMod 1 ↦ true) q ∩ degreeSlab k (1 : ZMod 1 → ℝ)) =
       (∏ l : Fin k, (q ^ (l.val + 1) - 1) / (q - 1))⁻¹ *
@@ -643,7 +658,7 @@ private lemma volume_real_pieriCone_inter_degreeSlab_one (k : ℕ) {q : ℝ} (hq
 
 end OneLetter
 
-/-- The determinant of `1 - c • id` on `ℝ ^ k` is `(1 - c) ^ k`. -/
+/-- The determinant of $`1 - c \cdot id` on $`\mathbb{R}^k` is $`(1 - c)^k`. -/
 private lemma det_one_sub_smul_funLeft_one (c : ℝ) :
     LinearMap.det (1 - c • funLeft ℝ ℝ ⇑(1 : Perm (Fin k))) = (1 - c) ^ k := by
   have h_eq : (1 : Module.End ℝ (Fin k → ℝ)) - c • funLeft ℝ ℝ ⇑(1 : Perm (Fin k)) =
@@ -652,11 +667,12 @@ private lemma det_one_sub_smul_funLeft_one (c : ℝ) :
     simp [sub_mul]
   rw [h_eq, LinearMap.det_smul, LinearMap.det_id, Module.finrank_fin_fun, mul_one]
 
-/-- **The share of the Pieri cone in a slab, as a signed sum.** Let `P > 1`, `N ≥ 1` and
-`q = P ^ N`, and let `Ω` be a set whose preimage under the step map is the Pieri cone. Then `Ω`
-fills the fraction `(1 - 1 / q) ^ k / k ! * ∑ τ, sign τ / |det (1 - τ / q)|` of the slab
-`degreeSlab k D`, where the permutation `τ` of `Fin k` acts on `ℝ ^ k` by permuting coordinates.
-In particular the share depends only on `k` and `q`. -/
+/-- *The share of the Pieri cone in a slab, as a signed sum.* Let $`P > 1`, $`N \ge 1` and
+$`q = P^N`, and let {lean}`Ω` be a set whose preimage under the step map is the Pieri cone. Then
+{lean}`Ω` fills the fraction
+$`(1 - 1 / q)^k / k! \cdot \sum_\tau \operatorname{sign}(\tau) / |\det(1 - \tau / q)|` of the slab
+{lean}`degreeSlab k D`, where the permutation $`\tau` of {lean}`Fin k` acts on $`\mathbb{R}^k` by
+permuting coordinates. In particular the share depends only on {lean}`k` and $`q`. -/
 theorem volume_real_inter_degreeSlab_eq_signed_sum {N : ℕ} [NeZero N] {v : ZMod N → Bool}
     {P : ℝ} (hP : 1 < P) (D : ZMod N → ℝ) {Ω : Set (Fin k × ZMod N → ℝ)}
     (hΩ : pieriStepMap v P 1 ⁻¹' Ω = pieriCone v P) :
@@ -672,11 +688,11 @@ theorem volume_real_inter_degreeSlab_eq_signed_sum {N : ℕ} [NeZero N] {v : ZMo
   rw [det_one_sub_smul_funLeft_one, abs_of_nonneg (pow_nonneg h_nonneg k)] at h
   exact h
 
-/-- **The share of the Pieri cone in a slab.** Let `P > 1`, `N ≥ 1` and `q = P ^ N`, let
-`v j` be a sign for each letter `j : ZMod N`, and let `Ω` be a set whose preimage under the step
-map `pieriStepMap v P 1` is the Pieri cone `pieriCone v P`. Then
-`∏ l < k, (q ^ (l + 1) - 1) / (q - 1)` times the volume of `Ω ∩ degreeSlab k D` is the volume of
-the slab `degreeSlab k D`. -/
+/-- *The share of the Pieri cone in a slab.* Let $`P > 1`, $`N \ge 1` and $`q = P^N`, let $`v(j)` be
+a sign for each letter {forward_lean}`(j : ZMod N)`, and let {lean}`Ω` be a set whose preimage under
+the step map {lean}`pieriStepMap v P 1` is the Pieri cone {lean}`pieriCone v P`. Then
+{forward_lean}`∏ l < k, (q ^ (l + 1) - 1) / (q - 1)` times the volume of {lean}`Ω ∩ degreeSlab k D`
+is the volume of the slab {lean}`degreeSlab k D`. -/
 theorem prod_mul_volume_real_inter_degreeSlab {N : ℕ} [NeZero N] {v : ZMod N → Bool} {P : ℝ}
     (hP : 1 < P) (D : ZMod N → ℝ) {Ω : Set (Fin k × ZMod N → ℝ)}
     (hΩ : pieriStepMap v P 1 ⁻¹' Ω = pieriCone v P) :

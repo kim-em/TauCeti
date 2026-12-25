@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Finite.Basic
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Analysis.Convex.AffineOn
 
+set_option doc.verso true
+
 /-!
 # Finite multi-marginal duality and complementary slackness
 
@@ -24,8 +26,8 @@ finite-dimensional minimax argument then proves strong duality and attainment of
 In particular, a feasible plan and feasible potentials are simultaneously optimal exactly when
 every configuration carrying mass saturates the dual constraint.
 
-The finite coupling model and its bridge to the measure-theoretic `TauCeti.MultiCoupling` API live
-in `TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Finite.Basic`.
+The finite coupling model and its bridge to the measure-theoretic {name}`TauCeti.MultiCoupling` API
+live in {module}`TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Finite.Basic`.
 
 This completes the finite linear-programming part of multi-marginal duality. The index type is
 assumed nonempty for strong duality: with no marginals the dual has no variables and cannot
@@ -33,12 +35,12 @@ represent an arbitrary cost on the one-point empty product.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Springer, 2009, Chapter 1, for the
+* C. Villani, _Optimal Transport: Old and New_, Springer, 2009, Chapter 1, for the
   multi-marginal Kantorovich problem and its marginal-potential dual.
-* M. Sion, *On general minimax theorems*, Pacific J. Math. 8 (1958), 171--176, through
-  `Mathlib.Topology.Sion`.
-* `TauCeti.MeasureTheory.OptimalTransport.Finite.Duality`, for the two-marginal gap and
-  minimax and complementary-slackness arguments generalized here to a finite family.
+* M. Sion, _On general minimax theorems_, Pacific J. Math. 8 (1958), 171--176, through
+  {module}`Mathlib.Topology.Sion`.
+* {module -checked}`TauCeti.MeasureTheory.OptimalTransport.Finite.Duality`, for the two-marginal gap
+  and minimax and complementary-slackness arguments generalized here to a finite family.
 -/
 
 public section
@@ -166,7 +168,7 @@ theorem FiniteMultiCoupling.cost_sub_finiteMultiDualValue (π : FiniteMultiCoupl
   rw [FiniteMultiCoupling.cost_def, ← π.sum_mul_mass_eq_finiteMultiDualValue φ]
   simp only [sub_mul, Finset.sum_sub_distrib]
 
-/-- **Finite multi-marginal weak duality.** Every feasible family of potentials has value at
+/-- *Finite multi-marginal weak duality.* Every feasible family of potentials has value at
 most the cost of every feasible plan. -/
 theorem FiniteMultiCoupling.finiteMultiDualValue_le_cost (π : FiniteMultiCoupling μ)
     {c : (∀ i, X i) → ℝ} {φ : ∀ i, X i → ℝ} (hφ : FiniteMultiDualFeasible c φ) :
@@ -176,7 +178,7 @@ theorem FiniteMultiCoupling.finiteMultiDualValue_le_cost (π : FiniteMultiCoupli
   exact Finset.sum_nonneg fun x _ ↦
     mul_nonneg (sub_nonneg.2 (hφ x)) ENNReal.toReal_nonneg
 
-/-- **Finite multi-marginal complementary slackness.** A feasible plan and feasible family of
+/-- *Finite multi-marginal complementary slackness.* A feasible plan and feasible family of
 potentials have the same value exactly when every configuration carrying mass saturates the
 dual constraint. -/
 theorem FiniteMultiCoupling.cost_eq_finiteMultiDualValue_iff (π : FiniteMultiCoupling μ)
@@ -316,7 +318,7 @@ private theorem continuous_multiCostFun (c : (∀ i, X i) → ℝ) :
     Continuous (multiCostFun c) := by
   exact continuous_finsetSum _ fun x _ ↦ continuous_const.mul (continuous_apply x)
 
-/-- **Finite multi-marginal primal attainment.** Every real cost has a minimizing coupling on
+/-- *Finite multi-marginal primal attainment.* Every real cost has a minimizing coupling on
 a nonempty finite family of finite spaces. -/
 theorem FiniteMultiCoupling.exists_forall_cost_le (c : (∀ i, X i) → ℝ)
     (μ : ∀ i, PMF (X i)) :
@@ -332,21 +334,21 @@ end Attainment
 /-! ### Dual attainment
 
 Shifting the potentials by constants of total zero changes neither dual feasibility nor the dual
-value, so an arbitrary feasible family may first be *normalised*: subtract from each potential its
+value, so an arbitrary feasible family may first be _normalised_: subtract from each potential its
 maximum and return the accumulated total to one coordinate, after which no potential exceeds a
-bound `M` for the cost. A normalised family is then *confined to a box*: at a marginal point of
+bound $`M` for the cost. A normalised family is then _confined to a box_: at a marginal point of
 zero weight the potential may be lowered outright, and at a point of positive weight that weight
 turns a lower bound for the dual value into a lower bound for the potential. Families of value at
-least `-M` therefore have representatives in a compact box, where the dual value is attained. -/
+least $`-M` therefore have representatives in a compact box, where the dual value is attained. -/
 
 section DualAttainment
 
 variable [Fintype ι] [∀ i, Fintype (X i)] [Nonempty ι]
 attribute [local instance] Classical.decEq
 
-/-- **Normalising a dual-feasible family.** Subtracting from each potential its maximum and
+/-- *Normalising a dual-feasible family.* Subtracting from each potential its maximum and
 returning the accumulated total to one coordinate preserves dual feasibility and the dual value,
-and leaves every potential below any bound `M` for the cost. -/
+and leaves every potential below any bound {lean}`M` for the cost. -/
 private theorem exists_normalized_of_feasible {c : (∀ i, X i) → ℝ} {M : ℝ}
     (hM : ∀ z, |c z| ≤ M) {φ : ∀ i, X i → ℝ} (hφ : FiniteMultiDualFeasible c φ) :
     ∃ ψ, FiniteMultiDualFeasible c ψ ∧
@@ -388,7 +390,8 @@ private theorem exists_normalized_of_feasible {c : (∀ i, X i) → ℝ} {M : �
   · exact (hψ_nonbase i hi x).trans hM0
 
 omit [∀ i, Fintype (X i)] in
-/-- A bound `B` dominating `(card ι + 2) * M` for `M ≥ 0` also dominates `M`. -/
+/-- A bound {lean}`B` dominating $`(\operatorname{card} \iota + 2) \cdot M` for $`M \ge 0` also
+dominates {lean}`M`. -/
 private theorem le_of_card_add_two_mul_le {M B : ℝ} (hM0 : 0 ≤ M)
     (hD : (Fintype.card ι + 2 : ℝ) * M ≤ B) : M ≤ B := by
   have _ : (1 : ℝ) ≤ (Fintype.card ι : ℝ) :=
@@ -396,8 +399,8 @@ private theorem le_of_card_add_two_mul_le {M B : ℝ} (hM0 : 0 ≤ M)
   nlinarith
 
 omit [∀ i, Fintype (X i)] [Nonempty ι] in
-/-- If every term of a finite sum over `ι` is at most `M ≥ 0`, the sum is at most the `i`-th term
-plus `card ι * M`. -/
+/-- If every term of a finite sum over {lean}`ι` is at most $`M \ge 0`, the sum is at most the
+{lean}`i`-th term plus $`\operatorname{card} \iota \cdot M`. -/
 private theorem sum_le_apply_add_card_mul {f : ι → ℝ} {M : ℝ} (hM0 : 0 ≤ M)
     (hf : ∀ j, f j ≤ M) (i : ι) :
     ∑ j, f j ≤ f i + (Fintype.card ι : ℝ) * M := by
@@ -407,8 +410,8 @@ private theorem sum_le_apply_add_card_mul {f : ι → ℝ} {M : ℝ} (hM0 : 0 �
   linarith [Finset.add_sum_erase Finset.univ f (Finset.mem_univ i)]
 
 omit [Nonempty ι] in
-/-- Each marginal contributes at most `M` to the dual value, so, when the dual value is at least
-`-M`, it contributes at least `-(card ι * M + M)`. -/
+/-- Each marginal contributes at most {lean}`M` to the dual value, so, when the dual value is at
+least $`-M`, it contributes at least $`-(\operatorname{card} \iota \cdot M + M)`. -/
 private theorem neg_le_sum_toReal_mul {M : ℝ} (hM0 : 0 ≤ M) {ψ : ∀ i, X i → ℝ}
     (hψ_le : ∀ i x, ψ i x ≤ M) (hval : -M ≤ finiteMultiDualValue μ ψ) (i : ι) :
     -((Fintype.card ι : ℝ) * M + M) ≤ ∑ x, ((μ i) x).toReal * ψ i x := by
@@ -433,9 +436,10 @@ private theorem neg_le_of_toReal_ne_zero {M B : ℝ} (hM0 : 0 ≤ M) {ψ : ∀ i
   nlinarith
 
 omit [Nonempty ι] [∀ i, Fintype (X i)] in
-/-- For a cost bounded in absolute value by `M`, dual feasibility survives replacing a feasible
-family `ψ` by a family `χ` bounded above by `M` that agrees with `ψ` at the points of positive
-weight and equals `-B` at those of zero weight, once `(card ι + 1) * M ≤ B`. -/
+/-- For a cost bounded in absolute value by {lean}`M`, dual feasibility survives replacing a
+feasible family {lean}`ψ` by a family {lean}`χ` bounded above by {lean}`M` that agrees with
+{lean}`ψ` at the points of positive weight and equals $`-B` at those of zero weight, once
+$`(\operatorname{card} \iota + 1) \cdot M \le B`. -/
 private theorem finiteMultiDualFeasible_of_replace {c : (∀ i, X i) → ℝ} {M B : ℝ}
     (hM : ∀ z, |c z| ≤ M) (hM0 : 0 ≤ M) (hB : ((Fintype.card ι : ℝ) + 1) * M ≤ B)
     {ψ χ : ∀ i, X i → ℝ} (hψfeas : FiniteMultiDualFeasible c ψ) (hχ_le : ∀ i x, χ i x ≤ M)
@@ -452,10 +456,11 @@ private theorem finiteMultiDualFeasible_of_replace {c : (∀ i, X i) → ℝ} {M
   · have hχψ : ∀ i, χ i (z i) = ψ i (z i) := fun i ↦ hpos i (z i) fun hi ↦ hz ⟨i, hi⟩
     simpa only [hχψ] using hψfeas z
 
-/-- **Confining a normalised family to a box.** A dual-feasible family bounded above by a cost
-bound `M` and of dual value at least `-M` agrees in value with one confined to the box of radius
-`B`, provided `B` dominates `(card ι + 2) * M` and its quotients by the positive marginal
-weights. At a marginal point of zero weight the potential is simply replaced by `-B`. -/
+/-- *Confining a normalised family to a box.* A dual-feasible family bounded above by a cost bound
+{lean}`M` and of dual value at least $`-M` agrees in value with one confined to the box of radius
+{lean}`B`, provided {lean}`B` dominates $`(\operatorname{card} \iota + 2) \cdot M` and its quotients
+by the positive marginal weights. At a marginal point of zero weight the potential is simply
+replaced by $`-B`. -/
 private theorem exists_bounded_of_normalized {c : (∀ i, X i) → ℝ} {M B : ℝ}
     (hM : ∀ z, |c z| ≤ M) (hD : (Fintype.card ι + 2 : ℝ) * M ≤ B)
     (hquot : ∀ i x, ((μ i) x).toReal ≠ 0 →
@@ -497,7 +502,8 @@ private theorem exists_bounded_of_normalized {c : (∀ i, X i) → ℝ} {M B : �
   exact ⟨χ, hχfeas, hχvalue, fun i x ↦ abs_le.2 ⟨hχ_lower i x, (hχ_le i x).trans hMB⟩⟩
 
 omit [∀ i, Fintype (X i)] in
-/-- A box radius dominating `(card ι + 2) * M` and its quotients by the positive weights. -/
+/-- A box radius dominating $`(\operatorname{card} \iota + 2) \cdot M` and its quotients by the
+positive weights. -/
 private theorem exists_box_radius [∀ i, Finite (X i)] (μ : ∀ i, PMF (X i)) (M : ℝ) :
     ∃ B : ℝ, (Fintype.card ι + 2 : ℝ) * M ≤ B ∧ ∀ i x, ((μ i) x).toReal ≠ 0 →
       (Fintype.card ι + 2 : ℝ) * M / ((μ i) x).toReal ≤ B := by
@@ -517,7 +523,7 @@ private theorem exists_box_radius [∀ i, Finite (X i)] (μ : ∀ i, PMF (X i)) 
     exact (le_max_right _ _).trans hbq
 
 omit [Nonempty ι] in
-/-- The dual-feasible families of value at least `-M` in the box of radius `B` form a compact
+/-- The dual-feasible families of value at least $`-M` in the box of radius {lean}`B` form a compact
 set. -/
 private theorem isCompact_dualFeasible_box (c : (∀ i, X i) → ℝ) (μ : ∀ i, PMF (X i))
     (M B : ℝ) :
@@ -540,9 +546,9 @@ private theorem isCompact_dualFeasible_box (c : (∀ i, X i) → ℝ) (μ : ∀ 
   intro φ hφ i _ x _
   exact abs_le.1 (hφ.2.2 i x)
 
-/-- For a cost bounded in absolute value by `M`, there is a dual-feasible family with dual value
-`-M` lying in the box of radius `B`, once `M ≤ B` (for example `-M` at one index and `0` at the
-others). -/
+/-- For a cost bounded in absolute value by {lean}`M`, there is a dual-feasible family with dual
+value $`-M` lying in the box of radius {lean}`B`, once $`M \le B` (for example $`-M` at one index
+and $`0` at the others). -/
 private theorem exists_dualFeasible_value_eq_neg {c : (∀ i, X i) → ℝ} {M B : ℝ}
     (hM : ∀ z, |c z| ≤ M) (hM0 : 0 ≤ M) (hMB : M ≤ B) :
     ∃ base : ∀ i, X i → ℝ, FiniteMultiDualFeasible c base ∧
@@ -565,7 +571,7 @@ private theorem exists_dualFeasible_value_eq_neg {c : (∀ i, X i) → ℝ} {M B
       exact hMB
     · simp [hi, hM0.trans hMB]
 
-/-- **Finite multi-marginal dual attainment.** Every real cost on a nonempty finite family of
+/-- *Finite multi-marginal dual attainment.* Every real cost on a nonempty finite family of
 finite spaces has a maximizing feasible family of marginal potentials. -/
 theorem exists_forall_finiteMultiDualValue_le (c : (∀ i, X i) → ℝ)
     (μ : ∀ i, PMF (X i)) :
@@ -749,7 +755,7 @@ private theorem iInf_multiLagrangian (c : (∀ i, X i) → ℝ) (μ : ∀ i, PMF
         Finset.sum_le_sum fun z _ ↦ mul_le_mul_of_nonneg_right (hz₀ z) (hf.1 z)
     linarith
 
-/-- **Minimax for the Lagrangian.** The infimum over the standard simplex and the supremum over
+/-- *Minimax for the Lagrangian.* The infimum over the standard simplex and the supremum over
 all potentials of the Lagrangian commute (Sion's minimax theorem). -/
 private theorem iInf_iSup_multiLagrangian_eq (c : (∀ i, X i) → ℝ) (μ : ∀ i, PMF (X i)) :
     (⨅ f ∈ multiStdSimplexSet, ⨆ ψ ∈ (Set.univ : Set (∀ i, X i → ℝ)),
@@ -775,7 +781,7 @@ private theorem iInf_iSup_multiLagrangian_eq (c : (∀ i, X i) → ℝ) (μ : �
         multiLagrangian_affine_right c μ f φ ψ a b hab).2.quasiconcaveOn.monotone_comp
       (g := Real.toEReal) EReal.coe_strictMono.monotone
 
-/-- **Finite multi-marginal Kantorovich duality.** For a nonempty finite family of finite
+/-- *Finite multi-marginal Kantorovich duality.* For a nonempty finite family of finite
 spaces, the primal and dual problems have the same value and both attain it. -/
 theorem exists_cost_eq_finiteMultiDualValue (c : (∀ i, X i) → ℝ)
     (μ : ∀ i, PMF (X i)) [Nonempty ι] :

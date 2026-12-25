@@ -11,65 +11,70 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.Analysis.Normed.Group.WeightedVariance
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Borel
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.FrechetMean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein barycenters on the real line
 
-On `ℝ`, the quadratic Wasserstein distance of two probability laws is the `L²(0, 1)` distance of
-their quantile functions, and a monotone function on `(0, 1)` is, almost everywhere, the quantile
-function of the law into which it pushes the uniform law. Averaging quantile functions therefore
-averages laws: for weights `w i ≥ 0` summing to `1`, the
-weighted quadratic Wasserstein cost `ν ↦ ∑ i, w i * W₂(ν, μ i) ^ 2` is minimized by the law
-`TauCeti.quantileBarycenter w μ` whose quantile function is `∑ i, w i * (μ i).quantile`.
+On $`\mathbb{R}`, the quadratic Wasserstein distance of two probability laws is the $`L^2(0, 1)`
+distance of their quantile functions, and a monotone function on $`(0, 1)` is, almost everywhere,
+the quantile function of the law into which it pushes the uniform law. Averaging quantile functions
+therefore averages laws: for weights $`w i \ge 0` summing to $`1`, the weighted quadratic
+Wasserstein cost $`\nu \mapsto \sum_i w(i)\, W_2(\nu, \mu(i))^2` is minimized by the law
+{forward_lean}`TauCeti.quantileBarycenter w μ` whose quantile function is
+$`\sum_i w(i)\, \operatorname{quantile}(\mu(i))`.
 
 More precisely, the weighted variance decomposition applied pointwise to quantile functions gives,
-for every probability law `ν` on `ℝ`,
+for every probability law $`\nu` on $`\mathbb{R}`,
 
-`∑ i, w i * W₂(ν, μ i) ^ 2 = W₂(ν, β) ^ 2 + ∑ i, w i * W₂(β, μ i) ^ 2`
+$`\sum_i w(i)\, W_2(\nu, \mu(i))^2 = W_2(\nu, \beta)^2 + \sum_i w(i)\, W_2(\beta, \mu(i))^2`
 
-with `β = quantileBarycenter w μ`, as an identity in `[0, ∞]` with no moment hypotheses. Hence
-`β` minimizes the weighted cost, and when that minimum is finite it is the only minimizer. In the
-quadratic Wasserstein space `P₂ (ℝ)` this identifies the Fréchet barycenter of the finitely
-supported law `∑ i, w i • δ_{μ i}`: it exists, is unique, and its quantile function is
-`∑ i, w i * (μ i).quantile` almost everywhere.
+with $`\beta = \operatorname{quantileBarycenter}(w, \mu)`, as an identity in $`[0, \infty]` with no
+moment hypotheses. Hence $`\beta` minimizes the weighted cost, and when that minimum is finite it is
+the only minimizer. In the quadratic Wasserstein space $`P_2 (\mathbb{R})` this identifies the
+Fréchet barycenter of the finitely supported law $`\sum_i w(i)\, \delta_{\mu(i)}`: it exists, is
+unique, and its quantile function is $`\sum_i w(i)\, \operatorname{quantile}(\mu(i))` almost
+everywhere.
 
-At every exponent `1 ≤ p ≤ ∞`, the quantile barycenter of two laws with weights `1 - s` and `s`
-moves at constant speed: interpolations at times `s` and `r` are at distance
-`|s - r| W_p(μ₀, μ₁)`. So quantile interpolation is an explicit geodesic segment in `P_p(ℝ)`.
-The barycenter theory of two weighted points in geodesic spaces,
-`TauCeti.MeasureTheory.Measure.FrechetMean.TwoPoint`, then shows that for `1 < p < ∞` the
-interpolation at the barycentric time `τ = TauCeti.twoPointBarycenterTime p t` is a `p`-Fréchet
-barycenter of `(1 - t) δ_{μ₀} + t δ_{μ₁}`.
+At every exponent $`1 \le p \le \infty`, the quantile barycenter of two laws with weights $`1 - s`
+and $`s` moves at constant speed: interpolations at times $`s` and $`r` are at distance
+$`|s - r| W_p(\mu_0, \mu_1)`. So quantile interpolation is an explicit geodesic segment in
+$`P_p(\mathbb{R})`. The barycenter theory of two weighted points in geodesic spaces,
+{module}`TauCeti.MeasureTheory.Measure.FrechetMean.TwoPoint`, then shows that for $`1 < p < \infty`
+the interpolation at the barycentric time {forward_lean}`τ = TauCeti.twoPointBarycenterTime p t` is
+a $`p`-Fréchet barycenter of $`(1 - t) \delta_{\mu_0} + t \delta_{\mu_1}`.
 
 ## Main definitions
 
-* `TauCeti.quantileBarycenter w μ` — the law of `∑ i, w i * (μ i).quantile U` for `U` uniform on
-  `(0, 1)`.
+* {forward_lean}`TauCeti.quantileBarycenter w μ` — the law of
+  $`\sum_i w(i)\, \operatorname{quantile}(\mu(i))(U)` for $`U` uniform on $`(0, 1)`.
 
 ## Main statements
 
-* `TauCeti.quantile_quantileBarycenter_ae` — the quantile function of the quantile barycenter is
-  the weighted average of the quantile functions.
-* `TauCeti.sum_mul_wassersteinEDist_sq_eq_add` — the barycentric decomposition of the weighted
-  quadratic cost.
-* `TauCeti.sum_mul_wassersteinEDist_sq_quantileBarycenter_le` and
-  `TauCeti.sum_mul_wassersteinEDist_sq_le_iff_eq_quantileBarycenter` — the quantile barycenter is
-  a minimizer, and the only one when the minimum is finite.
-* `TauCeti.isFrechetBarycenter_two_iff_quantile_ae_eq` and
-  `TauCeti.existsUnique_isFrechetBarycenter_two` — the Fréchet barycenter of finitely many laws in
-  `P₂ (ℝ)` is unique and has the averaged quantile function.
-* `TauCeti.wassersteinEDist_quantileBarycenter_pair` and
-  `TauCeti.exists_isGeodesicSegment_quantileBarycenter` — quantile interpolation of two laws is a
-  `W_p` geodesic.
-* `TauCeti.isFrechetBarycenter_of_coe_eq_quantileBarycenter_twoPointBarycenterTime` — the
-  quantile interpolation of two laws at the barycentric time is a `p`-Fréchet barycenter of the
+* {forward}`TauCeti.quantile_quantileBarycenter_ae` — the quantile function of the quantile
+  barycenter is the weighted average of the quantile functions.
+* {forward}`TauCeti.sum_mul_wassersteinEDist_sq_eq_add` — the barycentric decomposition of the
+  weighted quadratic cost.
+* {forward}`TauCeti.sum_mul_wassersteinEDist_sq_quantileBarycenter_le` and
+  {forward}`TauCeti.sum_mul_wassersteinEDist_sq_le_iff_eq_quantileBarycenter` — the quantile
+  barycenter is a minimizer, and the only one when the minimum is finite.
+* {forward}`TauCeti.isFrechetBarycenter_two_iff_quantile_ae_eq` and
+  {forward}`TauCeti.existsUnique_isFrechetBarycenter_two` — the Fréchet barycenter of finitely many
+  laws in $`P_2 (\mathbb{R})` is unique and has the averaged quantile function.
+* {forward}`TauCeti.wassersteinEDist_quantileBarycenter_pair` and
+  {forward}`TauCeti.exists_isGeodesicSegment_quantileBarycenter` — quantile interpolation of two
+  laws is a $`W_p` geodesic.
+* {forward}`TauCeti.isFrechetBarycenter_of_coe_eq_quantileBarycenter_twoPointBarycenterTime` — the
+  quantile interpolation of two laws at the barycentric time is a $`p`-Fréchet barycenter of the
   two weighted laws.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904--924.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, Chapter 2,
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, Chapter 2,
   for the quantile description of one-dimensional transport.
 -/
 
@@ -84,15 +89,16 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **quantile barycenter** of the laws `μ i` with weights `w i`: the law of
-`∑ i, w i * (μ i).quantile U` for `U` uniform on the open unit interval. When the weights sum to
-`1` and the `μ i` are probability measures, it minimizes the weighted quadratic Wasserstein cost
-to the `μ i`, and its quantile function is the weighted average of theirs. -/
+/-- The *quantile barycenter* of the laws $`\mu i` with weights $`w(i)`: the law of
+$`\sum_i w(i)\, \operatorname{quantile}(\mu(i))(U)` for $`U` uniform on the open unit interval. When
+the weights sum to $`1` and the $`\mu i` are probability measures, it minimizes the weighted
+quadratic Wasserstein cost to the $`\mu i`, and its quantile function is the weighted average of
+theirs. -/
 def quantileBarycenter (w : ι → ℝ≥0) (μ : ι → Measure ℝ) : Measure ℝ :=
   (volume.restrict (Ioo (0 : ℝ) 1)).map fun t ↦ ∑ i, (w i : ℝ) * (μ i).quantile t
 
 /-- The quantile barycenter is the law of the weighted average of the quantile functions under the
-uniform law on `(0, 1)`. -/
+uniform law on $`(0, 1)`. -/
 theorem quantileBarycenter_def (w : ι → ℝ≥0) (μ : ι → Measure ℝ) :
     quantileBarycenter w μ =
       (volume.restrict (Ioo (0 : ℝ) 1)).map fun t ↦ ∑ i, (w i : ℝ) * (μ i).quantile t := by
@@ -113,8 +119,8 @@ theorem quantile_quantileBarycenter_ae (w : ι → ℝ≥0) (μ : ι → Measure
   refine Measure.quantile_map_volume_Ioo_ae fun s hs t ht hst ↦ Finset.sum_le_sum fun i _ ↦ ?_
   exact mul_le_mul_of_nonneg_left ((μ i).monotoneOn_quantile hs ht hst) (w i).val_nonneg
 
-/-- A probability law on `ℝ` is the quantile barycenter exactly when its quantile function is the
-weighted average of the quantile functions, at almost every level. -/
+/-- A probability law on $`\mathbb{R}` is the quantile barycenter exactly when its quantile function
+is the weighted average of the quantile functions, at almost every level. -/
 theorem eq_quantileBarycenter_iff {w : ι → ℝ≥0} {μ : ι → Measure ℝ} {ν : Measure ℝ}
     [IsProbabilityMeasure ν] :
     ν = quantileBarycenter w μ ↔ ν.quantile =ᵐ[volume.restrict (Ioo (0 : ℝ) 1)]
@@ -135,10 +141,10 @@ section Wasserstein
 variable {w : ι → ℝ≥0} (hw : ∑ i, w i = 1) (μ : ι → Measure ℝ) [∀ i, IsProbabilityMeasure (μ i)]
 include hw
 
-/-- **The one-dimensional quadratic barycenter decomposition.** For weights summing to `1`, the
-weighted quadratic Wasserstein cost of any probability law `ν` to the laws `μ i` splits as the
-squared distance from `ν` to the quantile barycenter plus the weighted cost of the barycenter
-itself. The identity holds in `[0, ∞]`, without moment hypotheses. -/
+/-- *The one-dimensional quadratic barycenter decomposition.* For weights summing to $`1`, the
+weighted quadratic Wasserstein cost of any probability law {lean}`ν` to the laws $`\mu i` splits as
+the squared distance from {lean}`ν` to the quantile barycenter plus the weighted cost of the
+barycenter itself. The identity holds in $`[0, \infty]`, without moment hypotheses. -/
 theorem sum_mul_wassersteinEDist_sq_eq_add (ν : Measure ℝ) [IsProbabilityMeasure ν] :
     ∑ i, (w i : ℝ≥0∞) * wassersteinEDist 2 ν (μ i) ^ 2 =
       wassersteinEDist 2 ν (quantileBarycenter w μ) ^ 2 +
@@ -156,9 +162,9 @@ theorem sum_mul_wassersteinEDist_sq_eq_add (ν : Measure ℝ) [IsProbabilityMeas
     lintegral_finsetSum' _ fun i _ ↦ by fun_prop] at hpt
   simpa only [lintegral_const_mul' _ _ ENNReal.coe_ne_top] using hpt
 
-/-- **The quantile barycenter minimizes the weighted quadratic cost.** For weights summing to `1`,
-no probability law on `ℝ` has a smaller weighted quadratic Wasserstein cost to the laws `μ i` than
-their quantile barycenter. -/
+/-- *The quantile barycenter minimizes the weighted quadratic cost.* For weights summing to $`1`, no
+probability law on $`\mathbb{R}` has a smaller weighted quadratic Wasserstein cost to the laws
+$`\mu i` than their quantile barycenter. -/
 theorem sum_mul_wassersteinEDist_sq_quantileBarycenter_le (ν : Measure ℝ)
     [IsProbabilityMeasure ν] :
     ∑ i, (w i : ℝ≥0∞) * wassersteinEDist 2 (quantileBarycenter w μ) (μ i) ^ 2 ≤
@@ -166,9 +172,9 @@ theorem sum_mul_wassersteinEDist_sq_quantileBarycenter_le (ν : Measure ℝ)
   rw [sum_mul_wassersteinEDist_sq_eq_add hw μ ν]
   exact le_add_self
 
-/-- **Uniqueness of the one-dimensional quadratic barycenter.** For weights summing to `1`, if the
+/-- *Uniqueness of the one-dimensional quadratic barycenter.* For weights summing to $`1`, if the
 weighted quadratic Wasserstein cost of the quantile barycenter is finite, then a probability law on
-`ℝ` costs at most as much exactly when it is the quantile barycenter. -/
+$`\mathbb{R}` costs at most as much exactly when it is the quantile barycenter. -/
 theorem sum_mul_wassersteinEDist_sq_le_iff_eq_quantileBarycenter
     (hfin : ∑ i, (w i : ℝ≥0∞) * wassersteinEDist 2 (quantileBarycenter w μ) (μ i) ^ 2 ≠ ∞)
     (ν : Measure ℝ) [IsProbabilityMeasure ν] :
@@ -185,7 +191,7 @@ end Wasserstein
 
 section FrechetBarycenter
 
-/-! ### Barycenters in `P₂ (ℝ)` -/
+/-! ### Barycenters in $`P_2 (\mathbb{R})` -/
 
 variable {w : ι → ℝ≥0} (hw : ∑ i, w i = 1) (μ : ι → WassersteinSpace 2 ℝ)
 include hw
@@ -204,7 +210,8 @@ theorem hasFiniteMoment_quantileBarycenter :
   simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_ofNat] using
     WassersteinSpace.sum_mul_wassersteinEDist_rpow_ne_top (w := w) μ (μ i₀)
 
-/-- The quantile barycenter of finitely many laws in `P₂ (ℝ)`, as an element of `P₂ (ℝ)`. -/
+/-- The quantile barycenter of finitely many laws in $`P_2 (\mathbb{R})`, as an element of
+$`P_2 (\mathbb{R})`. -/
 private theorem exists_coe_eq_quantileBarycenter : ∃ b : WassersteinSpace 2 ℝ,
     ((b : ProbabilityMeasure ℝ) : Measure ℝ) =
       quantileBarycenter w fun i ↦ ((μ i : ProbabilityMeasure ℝ) : Measure ℝ) :=
@@ -214,9 +221,10 @@ private theorem exists_coe_eq_quantileBarycenter : ∃ b : WassersteinSpace 2 �
     (hasFiniteMoment_quantileBarycenter hw μ),
     congrArg ProbabilityMeasure.toMeasure (WassersteinSpace.coe_mk _ _)⟩
 
-/-- **The one-dimensional quadratic Wasserstein barycenter.** For weights summing to `1`, a law
-`ν` with finite second moment is a quadratic Fréchet barycenter in `P₂ (ℝ)` of the finitely
-supported law `∑ i, w i • δ_{μ i}` exactly when it is the quantile barycenter of the `μ i`. -/
+/-- *The one-dimensional quadratic Wasserstein barycenter.* For weights summing to $`1`, a law
+{lean}`ν` with finite second moment is a quadratic Fréchet barycenter in $`P_2 (\mathbb{R})` of the
+finitely supported law $`\sum_i w(i)\, \delta_{\mu(i)}` exactly when it is the quantile barycenter
+of the $`\mu i`. -/
 theorem isFrechetBarycenter_two_iff_eq_quantileBarycenter (ν : WassersteinSpace 2 ℝ) :
     IsFrechetBarycenter 2 (∑ i, w i • Measure.dirac (μ i)) ν ↔
       ((ν : ProbabilityMeasure ℝ) : Measure ℝ) =
@@ -235,19 +243,20 @@ theorem isFrechetBarycenter_two_iff_eq_quantileBarycenter (ν : WassersteinSpace
   · rw [h]
     exact sum_mul_wassersteinEDist_sq_quantileBarycenter_le hw μ' _
 
-/-- **The quantile formula for one-dimensional quadratic Wasserstein barycenters.** For weights
-summing to `1`, a law `ν` with finite second moment is a quadratic Fréchet barycenter in `P₂ (ℝ)` of
-the finitely supported law `∑ i, w i • δ_{μ i}` exactly when its quantile function is the weighted
-average `∑ i, w i * (μ i).quantile` of the quantile functions, at almost every level. -/
+/-- *The quantile formula for one-dimensional quadratic Wasserstein barycenters.* For weights
+summing to $`1`, a law {lean}`ν` with finite second moment is a quadratic Fréchet barycenter in
+$`P_2 (\mathbb{R})` of the finitely supported law $`\sum_i w(i)\, \delta_{\mu(i)}` exactly when its
+quantile function is the weighted average $`\sum_i w(i)\, \operatorname{quantile}(\mu(i))` of the
+quantile functions, at almost every level. -/
 theorem isFrechetBarycenter_two_iff_quantile_ae_eq (ν : WassersteinSpace 2 ℝ) :
     IsFrechetBarycenter 2 (∑ i, w i • Measure.dirac (μ i)) ν ↔
       ((ν : ProbabilityMeasure ℝ) : Measure ℝ).quantile =ᵐ[volume.restrict (Ioo (0 : ℝ) 1)]
         fun t ↦ ∑ i, (w i : ℝ) * ((μ i : ProbabilityMeasure ℝ) : Measure ℝ).quantile t :=
   (isFrechetBarycenter_two_iff_eq_quantileBarycenter hw μ ν).trans eq_quantileBarycenter_iff
 
-/-- **Existence and uniqueness of one-dimensional quadratic Wasserstein barycenters.** For weights
-summing to `1`, the finitely supported law `∑ i, w i • δ_{μ i}` on `P₂ (ℝ)` has exactly one
-quadratic Fréchet barycenter. -/
+/-- *Existence and uniqueness of one-dimensional quadratic Wasserstein barycenters.* For weights
+summing to $`1`, the finitely supported law $`\sum_i w(i)\, \delta_{\mu(i)}` on $`P_2 (\mathbb{R})`
+has exactly one quadratic Fréchet barycenter. -/
 theorem existsUnique_isFrechetBarycenter_two :
     ∃! ν : WassersteinSpace 2 ℝ,
       IsFrechetBarycenter 2 (∑ i, w i • Measure.dirac (μ i)) ν := by
@@ -264,8 +273,8 @@ section TwoLaws
 
 variable {p : ℝ≥0∞}
 
-/-- The quantile function of the quantile barycenter of two laws with weights `1 - s` and `s` is
-the interpolation `(1 - s) Q₀ + s Q₁` of their quantile functions. -/
+/-- The quantile function of the quantile barycenter of two laws with weights $`1 - s` and {lean}`s`
+is the interpolation $`(1 - s) Q_0 + s Q_1` of their quantile functions. -/
 private theorem quantile_quantileBarycenter_pair_ae {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
     (μ₀ μ₁ : Measure ℝ) :
     (quantileBarycenter ![(1 - s).toNNReal, s.toNNReal] ![μ₀, μ₁]).quantile
@@ -274,20 +283,20 @@ private theorem quantile_quantileBarycenter_pair_ae {s : ℝ} (hs : s ∈ Icc (0
     with u hu
   simp [hu, Real.coe_toNNReal _ hs.1, Real.coe_toNNReal _ (sub_nonneg.2 hs.2)]
 
-/-- At time `0` the quantile interpolation of two laws is the first law. -/
+/-- At time $`0` the quantile interpolation of two laws is the first law. -/
 private theorem quantileBarycenter_pair_zero (μ₀ μ₁ : Measure ℝ) [IsProbabilityMeasure μ₀] :
     quantileBarycenter ![(1 - 0 : ℝ).toNNReal, (0 : ℝ).toNNReal] ![μ₀, μ₁] = μ₀ :=
   (eq_quantileBarycenter_iff.2 (Filter.Eventually.of_forall fun u ↦ by simp)).symm
 
-/-- At time `1` the quantile interpolation of two laws is the second law. -/
+/-- At time $`1` the quantile interpolation of two laws is the second law. -/
 private theorem quantileBarycenter_pair_one (μ₀ μ₁ : Measure ℝ) [IsProbabilityMeasure μ₁] :
     quantileBarycenter ![(1 - 1 : ℝ).toNNReal, (1 : ℝ).toNNReal] ![μ₀, μ₁] = μ₁ :=
   (eq_quantileBarycenter_iff.2 (Filter.Eventually.of_forall fun u ↦ by simp)).symm
 
-/-- **Quantile interpolation is a constant-speed curve for every Wasserstein distance.** For
-`1 ≤ p ≤ ∞` and times `s, r ∈ [0, 1]`, the quantile interpolations of `μ₀` and `μ₁` at times `s`
-and `r`, whose quantile functions are `(1 - s) Q₀ + s Q₁` and `(1 - r) Q₀ + r Q₁`, are at
-`p`-Wasserstein distance `|s - r| W_p(μ₀, μ₁)`. -/
+/-- *Quantile interpolation is a constant-speed curve for every Wasserstein distance.* For
+$`1 \le p \le \infty` and times $`s, r \in [0, 1]`, the quantile interpolations of {lean}`μ₀` and
+{lean}`μ₁` at times {lean}`s` and {lean}`r`, whose quantile functions are $`(1 - s) Q_0 + s Q_1` and
+$`(1 - r) Q_0 + r Q_1`, are at {lean}`p`-Wasserstein distance $`|s - r| W_p(\mu_0, \mu_1)`. -/
 theorem wassersteinEDist_quantileBarycenter_pair (hp : 1 ≤ p) (μ₀ μ₁ : Measure ℝ)
     [IsProbabilityMeasure μ₀] [IsProbabilityMeasure μ₁] {s r : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
     (hr : r ∈ Icc (0 : ℝ) 1) :
@@ -307,9 +316,9 @@ theorem wassersteinEDist_quantileBarycenter_pair (hp : 1 ≤ p) (μ₀ μ₁ : M
 
 variable [Fact (1 ≤ p)]
 
-/-- **Quantile interpolation is a Wasserstein geodesic.** For `1 ≤ p ≤ ∞`, any two laws in
-`P_p(ℝ)` are joined by a geodesic segment whose point at each time `s ∈ [0, 1]` is the quantile
-interpolation, the law with quantile function `(1 - s) Q₀ + s Q₁`. -/
+/-- *Quantile interpolation is a Wasserstein geodesic.* For $`1 \le p \le \infty`, any two laws in
+$`P_p(\mathbb{R})` are joined by a geodesic segment whose point at each time $`s \in [0, 1]` is the
+quantile interpolation, the law with quantile function $`(1 - s) Q_0 + s Q_1`. -/
 theorem exists_isGeodesicSegment_quantileBarycenter (μ₀ μ₁ : WassersteinSpace p ℝ) :
     ∃ γ : ℝ → WassersteinSpace p ℝ, IsGeodesicSegment γ μ₀ μ₁ ∧
       ∀ s ∈ Icc (0 : ℝ) 1, ((γ s : ProbabilityMeasure ℝ) : Measure ℝ) =
@@ -348,10 +357,11 @@ theorem exists_isGeodesicSegment_quantileBarycenter (μ₀ μ₁ : WassersteinSp
       wassersteinEDist_quantileBarycenter_pair hp m₀ m₁ hs hr, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (abs_nonneg _)]
 
-/-- **The barycenter of two laws on the line at every finite exponent.** For `1 < p < ∞` and
-`t ∈ [0, 1]`, the law whose quantile function is `(1 - τ) Q₀ + τ Q₁`, where
-`τ = TauCeti.twoPointBarycenterTime p t`, is a `p`-Fréchet barycenter in `P_p(ℝ)` of
-`(1 - t) δ_{μ₀} + t δ_{μ₁}`. For `p = 2` the time `τ` is `t` itself. -/
+/-- *The barycenter of two laws on the line at every finite exponent.* For $`1 < p < \infty` and
+$`t \in [0, 1]`, the law whose quantile function is $`(1 - \tau) Q_0 + \tau Q_1`, where
+{forward_lean}`τ = TauCeti.twoPointBarycenterTime p t`, is a {lean}`p`-Fréchet barycenter in
+$`P_p(\mathbb{R})` of $`(1 - t) \delta_{\mu_0} + t \delta_{\mu_1}`. For $`p = 2` the time $`\tau` is
+{lean}`t` itself. -/
 theorem isFrechetBarycenter_of_coe_eq_quantileBarycenter_twoPointBarycenterTime
     (hp : 1 < p) (hp_top : p ≠ ∞) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
     (μ₀ μ₁ ν : WassersteinSpace p ℝ)

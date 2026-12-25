@@ -8,52 +8,58 @@ module
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.AEDisjoint
 import TauCeti.MeasureTheory.Measure.AESubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure-preserving homomorphisms of measure algebras, on representatives
 
-The measure algebra of a measure `μ` on `S` consists of the measurable sets of `S` modulo `μ`-null
-sets. Its measurable sets of finite measure form a Boolean ring under symmetric difference and
-intersection, carrying the measure. A measure-preserving homomorphism of these rings, from `μ` on
-`S` to `ν` on `T`, is determined by a choice of representatives: a map `θ : Set S → Set T`
-sending measurable sets of finite `μ`-measure to measurable sets.
+The measure algebra of a measure $`\mu` on $`S` consists of the measurable sets of $`S` modulo
+$`\mu`-null sets. Its measurable sets of finite measure form a Boolean ring under symmetric
+difference and intersection, carrying the measure. A measure-preserving homomorphism of these rings,
+from $`\mu` on $`S` to $`\nu` on $`T`, is determined by a choice of representatives: a map
+$`\theta : \operatorname{Set}(S) \to \operatorname{Set}(T)` sending measurable sets of finite
+$`\mu`-measure to measurable sets.
 
-`TauCeti.IsMeasureAlgebraHom θ μ ν` says that `θ` is such a map, through the single condition
-`ν (θ s ∩ θ t) = μ (s ∩ t)` for measurable sets `s` and `t` of finite measure. Taking `s = t`,
-the map preserves measure. It also preserves intersections, unions and, almost everywhere,
-disjointness, up to null sets; the conditions on representatives are therefore exactly those of a
-measure-preserving Boolean homomorphism of the rings of finite-measure sets modulo null sets
-(`TauCeti.isMeasureAlgebraHom_iff`). The values of `θ` on sets that are not measurable or have
-infinite measure play no role.
+{forward_lean}`TauCeti.IsMeasureAlgebraHom θ μ ν` says that $`\theta` is such a map, through the
+single condition $`\nu(\theta(s) \cap \theta(t)) = \mu(s \cap t)` for measurable sets $`s` and
+$`t` of finite measure. Taking $`s = t`, the map preserves measure. It also preserves intersections,
+unions and, almost everywhere, disjointness, up to null sets; the conditions on representatives are
+therefore exactly those of a measure-preserving Boolean homomorphism of the rings of finite-measure
+sets modulo null sets ({forward}`TauCeti.isMeasureAlgebraHom_iff`). The values of $`\theta` on sets
+that are not measurable or have infinite measure play no role.
 
-The basic example is the preimage map of a measure-preserving map `f : S → T`, which goes from `ν`
-to `μ` (`MeasureTheory.MeasurePreserving.isMeasureAlgebraHom_preimage`). A measure algebra
-isomorphism need not come from a point map in this way, but choosing representatives of its
-values always gives a map `θ` as above. Such maps act on `L¹`: the indicator class of `s` goes to
-the indicator class of `θ s`, which is the subject of `TauCeti.IsMeasureAlgebraHom.transportL1`.
+The basic example is the preimage map of a measure-preserving map $`f : S \to T`, which goes from
+$`\nu` to $`\mu` ({forward}`MeasureTheory.MeasurePreserving.isMeasureAlgebraHom_preimage`). A
+measure algebra isomorphism need not come from a point map in this way, but choosing representatives
+of its values always gives a map $`\theta` as above. Such maps act on $`L^1`: the indicator class of
+$`s` goes to the indicator class of $`\theta s`, which is the subject of
+{name (scope := "TauCeti.MeasureTheory.Function.L1Space.MeasureAlgebraHom")}`TauCeti.IsMeasureAlgebraHom.transportL1`.
 
 ## Main declarations
 
-* `TauCeti.IsMeasureAlgebraHom θ μ ν`: `θ` represents a measure-preserving homomorphism of
-  measure algebras from `μ` to `ν`.
-* `TauCeti.isMeasureAlgebraHom_iff`: equivalently, `θ` sends measurable sets of finite measure
-  to measurable sets of the same measure, and commutes with intersections up to null sets.
-* `TauCeti.IsMeasureAlgebraHom.ae_eq_iff`: the class of `θ s` modulo null sets depends only on,
-  and determines, the class of `s`.
-* `TauCeti.IsMeasureAlgebraHom.union_ae_eq`: compatibility with unions.
-* `TauCeti.IsMeasureAlgebraHom.exists_inverse`: a homomorphism that is onto up to null sets has an
-  inverse homomorphism.
-* `TauCeti.IsMeasureAlgebraHom.measure_univ_le`: a σ-finite target of a homomorphism that is onto
-  up to null sets has total mass at most that of the source.
-* `TauCeti.IsMeasureAlgebraHom.id`, `TauCeti.IsMeasureAlgebraHom.comp` and
-  `MeasureTheory.MeasurePreserving.isMeasureAlgebraHom_preimage`: identity, composition and
+* {forward_lean}`TauCeti.IsMeasureAlgebraHom θ μ ν`: $`\theta` represents a measure-preserving
+  homomorphism of measure algebras from $`\mu` to $`\nu`.
+* {forward}`TauCeti.isMeasureAlgebraHom_iff`: equivalently, $`\theta` sends measurable sets of
+  finite measure to measurable sets of the same measure, and commutes with intersections up to null
+  sets.
+* {forward}`TauCeti.IsMeasureAlgebraHom.ae_eq_iff`: the class of $`\theta s` modulo null sets
+  depends only on, and determines, the class of $`s`.
+* {forward}`TauCeti.IsMeasureAlgebraHom.union_ae_eq`: compatibility with unions.
+* {forward}`TauCeti.IsMeasureAlgebraHom.exists_inverse`: a homomorphism that is onto up to null sets
+  has an inverse homomorphism.
+* {forward}`TauCeti.IsMeasureAlgebraHom.measure_univ_le`: a σ-finite target of a homomorphism that
+  is onto up to null sets has total mass at most that of the source.
+* {forward}`TauCeti.IsMeasureAlgebraHom.id`, {forward}`TauCeti.IsMeasureAlgebraHom.comp` and
+  {forward}`MeasureTheory.MeasurePreserving.isMeasureAlgebraHom_preimage`: identity, composition and
   preimages along measure-preserving maps.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, Volume 3, Torres Fremlin, 2002, §321 (measure algebras) and
+* D. H. Fremlin, _Measure Theory_, Volume 3, Torres Fremlin, 2002, §321 (measure algebras) and
   §324 (homomorphisms of measure algebras).
-* P. R. Halmos, *Measure Theory*, Van Nostrand, 1950, §40 (measure rings).
+* P. R. Halmos, _Measure Theory_, Van Nostrand, 1950, §40 (measure rings).
 -/
 
 public section
@@ -66,10 +72,10 @@ namespace TauCeti
 variable {S T U : Type*} [MeasurableSpace S] [MeasurableSpace T] [MeasurableSpace U]
   {μ : Measure S} {ν : Measure T} {ρ : Measure U} {θ : Set S → Set T}
 
-/-- The map `θ` represents a measure-preserving homomorphism of measure algebras from `μ` to `ν`:
-it sends measurable sets of finite `μ`-measure to measurable sets, and the `ν`-measure of the
-intersection of two images is the `μ`-measure of the intersection. Only the values of `θ` on
-measurable sets of finite measure matter. -/
+/-- The map {lean}`θ` represents a measure-preserving homomorphism of measure algebras from
+{lean}`μ` to {lean}`ν`: it sends measurable sets of finite {lean}`μ`-measure to measurable sets, and
+the {lean}`ν`-measure of the intersection of two images is the {lean}`μ`-measure of the
+intersection. Only the values of {lean}`θ` on measurable sets of finite measure matter. -/
 structure IsMeasureAlgebraHom (θ : Set S → Set T) (μ : Measure S) (ν : Measure T) : Prop where
   /-- The image of a measurable set of finite measure is measurable. -/
   measurableSet ⦃s : Set S⦄ : MeasurableSet s → μ s ≠ ∞ → MeasurableSet (θ s)
@@ -100,8 +106,8 @@ theorem aedisjoint (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (ht : Measurable
   rw [AEDisjoint, hθ.measure_inter hs hμs ht hμt]
   exact hst
 
-/-- The image of `s` is almost contained in the image of `t` exactly when `s` is almost contained
-in `t`. -/
+/-- The image of {lean}`s` is almost contained in the image of {lean}`t` exactly when {lean}`s` is
+almost contained in {lean}`t`. -/
 theorem ae_subset_iff (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (ht : MeasurableSet t)
     (hμt : μ t ≠ ∞) : θ s ≤ᵐ[ν] θ t ↔ s ≤ᵐ[μ] t := by
   rw [ae_subset_iff_measure_inter_eq (hθ.measurableSet ht hμt).nullMeasurableSet
@@ -151,9 +157,10 @@ theorem union_ae_eq (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (ht : Measurabl
     (hθ.measure_ne_top hst hμst)).symm
   rw [hθ.measure_eq hst hμst, hmeas]
 
-/-- **Inverse of a measure algebra isomorphism.** If every measurable set of finite `ν`-measure
-agrees up to a null set with an image `θ s`, then `θ` represents an isomorphism of measure
-algebras: choosing such preimages gives a map `η` representing the inverse homomorphism. -/
+/-- *Inverse of a measure algebra isomorphism.* If every measurable set of finite {lean}`ν`-measure
+agrees up to a null set with an image $`\theta s`, then {lean}`θ` represents an isomorphism of
+measure algebras: choosing such preimages gives a map $`\eta` representing the inverse homomorphism.
+-/
 theorem exists_inverse
     (hsurj : ∀ t, MeasurableSet t → ν t ≠ ∞ → ∃ s, MeasurableSet s ∧ μ s ≠ ∞ ∧ θ s =ᵐ[ν] t) :
     ∃ η : Set T → Set S, IsMeasureAlgebraHom η ν μ ∧
@@ -169,9 +176,9 @@ theorem exists_inverse
     have hνθs := hθ.measure_ne_top hs hμs
     exact (hθ.ae_eq_iff (hηm _ hθs hνθs) (hημ _ hθs hνθs) hs hμs).1 (hθη _ hθs hνθs)
 
-/-- If every measurable set of finite `ν`-measure agrees up to a null set with an image `θ s`,
-then a σ-finite measure `ν` has total mass at most that of `μ`: every measurable set of finite
-`ν`-measure has the measure of a measurable subset of `S`. -/
+/-- If every measurable set of finite {lean}`ν`-measure agrees up to a null set with an image
+$`\theta s`, then a σ-finite measure {lean}`ν` has total mass at most that of {lean}`μ`: every
+measurable set of finite {lean}`ν`-measure has the measure of a measurable subset of {lean}`S`. -/
 theorem measure_univ_le [SigmaFinite ν]
     (hsurj : ∀ t, MeasurableSet t → ν t ≠ ∞ → ∃ s, MeasurableSet s ∧ μ s ≠ ∞ ∧ θ s =ᵐ[ν] t) :
     ν univ ≤ μ univ := by
@@ -184,10 +191,10 @@ theorem measure_univ_le [SigmaFinite ν]
 
 end IsMeasureAlgebraHom
 
-/-- **Characterization of measure-preserving homomorphisms of measure algebras.** A map `θ`
-represents a measure-preserving homomorphism of measure algebras from `μ` to `ν` if and only if
-it sends measurable sets of finite measure to measurable sets of the same measure and commutes with
-intersections of such sets up to null sets. -/
+/-- *Characterization of measure-preserving homomorphisms of measure algebras.* A map {lean}`θ`
+represents a measure-preserving homomorphism of measure algebras from {lean}`μ` to {lean}`ν` if and
+only if it sends measurable sets of finite measure to measurable sets of the same measure and
+commutes with intersections of such sets up to null sets. -/
 theorem isMeasureAlgebraHom_iff : IsMeasureAlgebraHom θ μ ν ↔
     (∀ ⦃s⦄, MeasurableSet s → μ s ≠ ∞ → MeasurableSet (θ s) ∧ ν (θ s) = μ s) ∧
       ∀ ⦃s t⦄, MeasurableSet s → μ s ≠ ∞ → MeasurableSet t → μ t ≠ ∞ →
@@ -215,8 +222,8 @@ end IsMeasureAlgebraHom
 
 end TauCeti
 
-/-- The preimage map of a measure-preserving map `f : S → T` from `μ` to `ν` is a
-measure-preserving homomorphism of measure algebras from `ν` to `μ`. -/
+/-- The preimage map of a measure-preserving map $`f : S \to T` from {lean}`μ` to {lean}`ν` is a
+measure-preserving homomorphism of measure algebras from {lean}`ν` to {lean}`μ`. -/
 theorem MeasureTheory.MeasurePreserving.isMeasureAlgebraHom_preimage
     {S T : Type*} [MeasurableSpace S] [MeasurableSpace T] {μ : Measure S} {ν : Measure T}
     {f : S → T} (hf : MeasurePreserving f μ ν) : TauCeti.IsMeasureAlgebraHom (f ⁻¹' ·) ν μ :=

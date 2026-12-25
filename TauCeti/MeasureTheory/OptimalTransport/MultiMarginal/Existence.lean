@@ -10,39 +10,44 @@ public import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Basic
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of optimal multi-marginal couplings
 
-The multi-marginal couplings of finitely many tight probability measures `μ i` on spaces `X i`
-(for instance, any probability measures on Polish spaces) form, under the separation hypotheses
-of Prokhorov's theorem, a weakly compact set of probability measures on the product `∀ i, X i`.
-If moreover the spaces `X i` are second countable metrizable Borel spaces, a lower semicontinuous
-cost `c : (∀ i, X i) → ℝ≥0∞` attains its infimum on it. This is the multi-marginal form of the
-existence theorem for optimal transport plans, and the argument is the same.
+The multi-marginal couplings of finitely many tight probability measures $`\mu i` on spaces $`X i`
+(for instance, any probability measures on Polish spaces) form, under the separation hypotheses of
+Prokhorov's theorem, a weakly compact set of probability measures on the product $`\forall i, X i`.
+If moreover the spaces $`X i` are second countable metrizable Borel spaces, a lower semicontinuous
+cost $`c : (\forall i, X i) \to [0, \infty]` attains its infimum on it. This is the multi-marginal
+form of the existence theorem for optimal transport plans, and the argument is the same.
 
-* *Closedness*: being a multi-coupling says that each coordinate pushforward `π.map (eval i)` is
-  `μ i`, and pushing forward along a continuous coordinate projection is weakly continuous.
-* *Tightness*: for `n` marginals, if `K i` is a compact set missing at most `ε / n` of the mass of
-  `μ i`, the compact box `univ.pi K` misses at most `ε` of the mass of every multi-coupling,
-  because the complement of the box is covered by the preimages of the complements of its sides.
-* *Compactness* then follows from Prokhorov's theorem, and existence of a minimizer from the lower
-  semicontinuity of `π ↦ ∫⁻ c ∂π` for the weak topology.
+* _Closedness_: being a multi-coupling says that each coordinate pushforward
+  {name}`MeasureTheory.ProbabilityMeasure.map` of π along {name}`Function.eval` $`i` is $`\mu i`,
+  and pushing forward along a continuous coordinate projection is weakly continuous.
+* _Tightness_: for $`n` marginals, if $`K i` is a compact set missing at most $`\varepsilon / n` of
+  the mass of $`\mu i`, the compact box {name}`Set.pi` {name}`Set.univ` $`K` misses at most
+  $`\varepsilon` of the mass of every multi-coupling, because the complement of the box is covered
+  by the preimages of the complements of its sides.
+* _Compactness_ then follows from Prokhorov's theorem, and existence of a minimizer from the lower
+  semicontinuity of $`\pi \mapsto \int c \, d\pi` for the weak topology.
 
-The index type is finite, and the minimum value may be `∞`.
+The index type is finite, and the minimum value may be $`\infty`.
 
 ## Main statements
 
-* `TauCeti.isClosed_setOfPred_isMultiCoupling`: the multi-couplings are weakly closed;
-* `TauCeti.isTightMeasureSet_setOfPred_isMultiCoupling`: the multi-couplings of tight measures
-  form a tight family;
-* `TauCeti.isCompact_setOfPred_isMultiCoupling`: Prokhorov's theorem for multi-couplings;
-* `TauCeti.exists_isMultiCoupling_isMinOn_lintegral`: a lower semicontinuous cost has an optimal
-  multi-coupling.
+* {forward}`TauCeti.isClosed_setOfPred_isMultiCoupling`: the multi-couplings are weakly closed;
+* {forward}`TauCeti.isTightMeasureSet_setOfPred_isMultiCoupling`: the multi-couplings of tight
+  measures form a tight family;
+* {forward}`TauCeti.isCompact_setOfPred_isMultiCoupling`: Prokhorov's theorem for multi-couplings;
+* {forward}`TauCeti.exists_isMultiCoupling_isMinOn_lintegral`: a lower semicontinuous cost has an
+  optimal multi-coupling.
 
 ## References
 
-* B. Pass, *Multi-marginal optimal transport: theory and applications*, ESAIM Math. Model. Numer.
+* B. Pass, _Multi-marginal optimal transport: theory and applications_, ESAIM Math. Model. Numer.
   Anal. 49 (2015), 1771--1790, Section 2, for existence of optimal multi-marginal plans.
 -/
 
@@ -55,9 +60,9 @@ namespace TauCeti
 
 variable {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, MeasurableSpace (X i)]
 
-/-- **The multi-couplings of probability measures are weakly closed.** The multi-coupling set is
-the intersection, over the coordinates `i`, of the preimages of `{μ i}` under the weakly continuous
-coordinate pushforwards. The `T1Space` hypotheses make these singletons closed. -/
+/-- *The multi-couplings of probability measures are weakly closed.* The multi-coupling set is the
+intersection, over the coordinates $`i`, of the preimages of $`\{\mu i\}` under the weakly
+continuous coordinate pushforwards. The {name}`T1Space` hypotheses make these singletons closed. -/
 theorem isClosed_setOfPred_isMultiCoupling [∀ i, OpensMeasurableSpace (X i)]
     [OpensMeasurableSpace (∀ i, X i)] [∀ i, T1Space (ProbabilityMeasure (X i))]
     (μ : ∀ i, ProbabilityMeasure (X i)) :
@@ -75,9 +80,9 @@ theorem isClosed_setOfPred_isMultiCoupling [∀ i, OpensMeasurableSpace (X i)]
     (ProbabilityMeasure.continuous_map_of_measurable (continuous_apply i)
       (measurable_pi_apply i))
 
-/-- **The multi-couplings of finitely many tight measures form a tight family.** A compact box
-`univ.pi K` misses, for every multi-coupling, at most the total mass that the marginals give the
-complements of its sides. No hypothesis beyond the topologies is needed. -/
+/-- *The multi-couplings of finitely many tight measures form a tight family.* A compact box
+{forward_lean}`univ.pi K` misses, for every multi-coupling, at most the total mass that the
+marginals give the complements of its sides. No hypothesis beyond the topologies is needed. -/
 theorem isTightMeasureSet_setOfPred_isMultiCoupling [Finite ι] {μ : ∀ i, Measure (X i)}
     (hμ : ∀ i, IsTightMeasureSet {μ i}) :
     IsTightMeasureSet {π : Measure (∀ i, X i) | Measure.IsMultiCoupling π μ} := by
@@ -103,7 +108,7 @@ theorem isTightMeasureSet_setOfPred_isMultiCoupling [Finite ι] {μ : ∀ i, Mea
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         exact ENNReal.mul_div_le
 
-/-- **Prokhorov's theorem for multi-couplings.** The multi-couplings of finitely many tight
+/-- *Prokhorov's theorem for multi-couplings.* The multi-couplings of finitely many tight
 probability measures form a weakly compact set: it is tight, hence relatively compact, and
 closed. -/
 theorem isCompact_setOfPred_isMultiCoupling [Finite ι] [∀ i, OpensMeasurableSpace (X i)]
@@ -115,11 +120,12 @@ theorem isCompact_setOfPred_isMultiCoupling [Finite ι] [∀ i, OpensMeasurableS
   rw [← (isClosed_setOfPred_isMultiCoupling μ).closure_eq]
   exact isCompact_closure_of_isTightMeasureSet (htight.subset (by rintro - ⟨π, hπ, rfl⟩; exact hπ))
 
-/-- **Existence of an optimal multi-coupling.** For finitely many tight probability measures on
-second countable metrizable Borel spaces, for instance Polish spaces, a lower semicontinuous cost
-`c : (∀ i, X i) → ℝ≥0∞` attains its infimum over the multi-couplings: some multi-coupling `γ`
-satisfies `∫⁻ c ∂γ ≤ ∫⁻ c ∂γ'` for every multi-coupling `γ'`. The minimum may be `∞`. The index
-type is nonempty, so that every multi-coupling is a probability measure. -/
+/-- *Existence of an optimal multi-coupling.* For finitely many tight probability measures on second
+countable metrizable Borel spaces, for instance Polish spaces, a lower semicontinuous cost
+{lean}`c : (∀ i, X i) → ℝ≥0∞` attains its infimum over the multi-couplings: some multi-coupling
+$`\gamma` satisfies $`\int c \, d\gamma \le \int c \, d\gamma'` for every multi-coupling $`\gamma'`.
+The minimum may be $`\infty`. The index type is nonempty, so that every multi-coupling is a
+probability measure. -/
 theorem exists_isMultiCoupling_isMinOn_lintegral [Finite ι] [Nonempty ι]
     [∀ i, TopologicalSpace.MetrizableSpace (X i)] [∀ i, SecondCountableTopology (X i)]
     [∀ i, BorelSpace (X i)] {μ : ∀ i, Measure (X i)} [∀ i, IsProbabilityMeasure (μ i)]

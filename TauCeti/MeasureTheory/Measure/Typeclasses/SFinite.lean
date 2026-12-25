@@ -8,12 +8,15 @@ module
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 public import Mathlib.Topology.Compactness.SigmaCompact
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # σ-finite restrictions, completions, and coordinate pushforwards
 
 A measure that is finite on compact sets is σ-finite on a σ-compact space
-(`MeasureTheory.SigmaFinite.of_isFiniteMeasureOnCompacts`). This file records the relative
+({name}`MeasureTheory.SigmaFinite.of_isFiniteMeasureOnCompacts`). This file records the relative
 version: such a measure has σ-finite restriction to every σ-compact set, even when the measure
 itself is not σ-finite. For instance, a Haar measure on a locally compact group that is not
 σ-compact is not σ-finite, but its restriction to a σ-compact open subgroup is, so Fubini's
@@ -21,8 +24,10 @@ theorem applies there. No separation or measurability assumptions on the space a
 compact sets are replaced by their measurable envelopes.
 
 The file also reduces almost-everywhere statements for an s-finite measure to its finite summands
-`sfiniteSeq μ n`, the s-finite counterpart of `ae_of_forall_measure_lt_top_ae_restrict`, and
-shows that s-finiteness, unlike σ-finiteness, passes to the trim of a measure to a sub-σ-algebra.
+$`\operatorname{sfiniteSeq}(\mu, n)`, the s-finite counterpart of
+{name (full := MeasureTheory.ae_of_forall_measure_lt_top_ae_restrict)}`ae_of_forall_measure_lt_top_ae_restrict`,
+and shows that s-finiteness, unlike σ-finiteness, passes to the trim of a measure to a
+sub-σ-algebra.
 
 For a σ-finite measure, there is a measurable map with σ-finite pushforward whose coordinates
 agree almost everywhere with the corresponding functions, separately for each index. The
@@ -30,37 +35,42 @@ construction uses a natural-number coordinate from a finite-measure exhaustion.
 
 ## Main results
 
-* `MeasureTheory.Measure.exists_ae_subset_biUnion_countable_of_nullMeasurableSet` gives a countable
-  subfamily that covers each null measurable set in the family almost everywhere.
+* {forward}`MeasureTheory.Measure.exists_ae_subset_biUnion_countable_of_nullMeasurableSet` gives a
+  countable subfamily that covers each null measurable set in the family almost everywhere.
 
-* `Measure.exists_sigmaFinite_map_coordinate_factorization`: a measurable map with σ-finite
-  pushforward and coordinatewise almost-everywhere agreement with a given family of functions.
-* `IsSigmaCompact.sigmaFinite_restrict`: a measure that is finite on compact sets has σ-finite
-  restriction to every σ-compact set.
-* `IsSigmaCompact.sigmaFinite_comap_subtype`: a measure that is finite on compact sets has σ-finite
-  pullback `μ.comap (↑)` to every measurable σ-compact set.
-* `Measure.sigmaFinite_restrict_iUnion`: the restriction to a countable union of finite-measure
-  sets is sigma-finite.
-* `Measure.sigmaFinite_restrict_iUnion_of_sigmaFinite`: the restriction to a countable union of
-  sets with sigma-finite restrictions is sigma-finite.
-* `sigmaFinite_iff_of_forall_apply_eq`: measures, possibly for different σ-algebras, with the same
-  value on every set are σ-finite together.
-* `Measure.sigmaFinite_completion_restrict_iff`: the completion of a measure has σ-finite
-  restriction to a set exactly when the measure does.
-* `sfinite_trim`: the trim of an s-finite measure to a sub-σ-algebra is s-finite.
-* `Measure.ae_iff_forall_ae_sfiniteSeq`: a property holds almost everywhere for an s-finite measure
-  if and only if it does for each finite summand `sfiniteSeq μ n`.
-* `TauCeti.ae_eq_of_forall_measure_inter_eq`: for a σ-finite measure, null measurable sets with the
-  same intersections with all sets of finite measure are a.e. equal.
-* `TauCeti.measure_inter_eq_zero_of_forall_measure_eq_zero_or_top`: a purely infinite measurable
-  set, all of whose measurable subsets have measure zero or infinity, meets every set with
-  σ-finite restriction in a null set.
+* {forward (full := MeasureTheory.Measure.exists_sigmaFinite_map_coordinate_factorization)}`Measure.exists_sigmaFinite_map_coordinate_factorization`:
+  a measurable map with σ-finite pushforward and coordinatewise almost-everywhere agreement with a
+  given family of functions.
+* {forward}`IsSigmaCompact.sigmaFinite_restrict`: a measure that is finite on compact sets has
+  σ-finite restriction to every σ-compact set.
+* {forward}`IsSigmaCompact.sigmaFinite_comap_subtype`: a measure that is finite on compact sets has
+  σ-finite pullback of $`\mu` along the subtype coercion (via {name}`MeasureTheory.Measure.comap`)
+  to every measurable σ-compact set.
+* {forward (full := MeasureTheory.Measure.sigmaFinite_restrict_iUnion)}`Measure.sigmaFinite_restrict_iUnion`:
+  the restriction to a countable union of finite-measure sets is sigma-finite.
+* {forward (full := MeasureTheory.Measure.sigmaFinite_restrict_iUnion_of_sigmaFinite)}`Measure.sigmaFinite_restrict_iUnion_of_sigmaFinite`:
+  the restriction to a countable union of sets with sigma-finite restrictions is sigma-finite.
+* {forward (full := MeasureTheory.sigmaFinite_iff_of_forall_apply_eq)}`sigmaFinite_iff_of_forall_apply_eq`:
+  measures, possibly for different σ-algebras, with the same value on every set are σ-finite
+  together.
+* {forward (full := MeasureTheory.Measure.sigmaFinite_completion_restrict_iff)}`Measure.sigmaFinite_completion_restrict_iff`:
+  the completion of a measure has σ-finite restriction to a set exactly when the measure does.
+* {forward (full := MeasureTheory.sfinite_trim)}`sfinite_trim`: the trim of an s-finite measure to a
+  sub-σ-algebra is s-finite.
+* {forward (full := MeasureTheory.Measure.ae_iff_forall_ae_sfiniteSeq)}`Measure.ae_iff_forall_ae_sfiniteSeq`:
+  a property holds almost everywhere for an s-finite measure if and only if it does for each finite
+  summand $`\operatorname{sfiniteSeq}(\mu, n)`.
+* {forward}`TauCeti.ae_eq_of_forall_measure_inter_eq`: for a σ-finite measure, null measurable sets
+  with the same intersections with all sets of finite measure are a.e. equal.
+* {forward}`TauCeti.measure_inter_eq_zero_of_forall_measure_eq_zero_or_top`: a purely infinite
+  measurable set, all of whose measurable subsets have measure zero or infinity, meets every set
+  with σ-finite restriction in a null set.
 
 ## References
 
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, `GM.MSp.isGrothendieck_of_standard`
-  (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's lemma that standard measurable spaces
+  are Grothendieck (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b`
 -/
 
 public section
@@ -71,8 +81,8 @@ open scoped ENNReal
 /-- For a σ-finite source measure, there is a measurable map with σ-finite pushforward whose
 coordinates agree almost everywhere with the given functions, separately for each index.
 
-Adapted from the coordinate construction in `GM.MSp.isGrothendieck_of_standard` in
-P. van den Bosch’s formalization. -/
+Adapted from the coordinate construction in the source's lemma that standard measurable spaces are
+Grothendieck in P. van den Bosch’s formalization. -/
 theorem MeasureTheory.Measure.exists_sigmaFinite_map_coordinate_factorization {α ι : Type*}
     {β : ι → Type*} [MeasurableSpace α] [∀ i, MeasurableSpace (β i)]
     (μ : Measure α) [SigmaFinite μ] (f : ∀ i, α → β i) (hf : ∀ i, AEMeasurable (f i) μ) :
@@ -147,8 +157,8 @@ theorem MeasureTheory.sigmaFinite_iff_of_forall_apply_eq {α : Type*} {m₁ m₂
       (by rintro _ ⟨n, rfl⟩; rw [← h]; exact measure_spanningSets_lt_top ν₁ n) (by simp)
   exact ⟨transfer _ _ h, transfer _ _ fun t ↦ (h t).symm⟩
 
-/-- The completion of `μ` has σ-finite restriction to a set exactly when `μ` does. The set need
-not be null measurable. -/
+/-- The completion of {lean}`μ` has σ-finite restriction to a set exactly when {lean}`μ` does. The
+set need not be null measurable. -/
 @[simp]
 theorem MeasureTheory.Measure.sigmaFinite_completion_restrict_iff {α : Type*}
     [MeasurableSpace α] {μ : Measure α} {s : Set α} :
@@ -164,7 +174,7 @@ instance MeasureTheory.sfinite_trim {α : Type*} {m m0 : MeasurableSpace α}
   infer_instance
 
 /-- A property holds almost everywhere for an s-finite measure if and only if it holds almost
-everywhere for each of its finite summands `sfiniteSeq μ n`. -/
+everywhere for each of its finite summands $`\operatorname{sfiniteSeq}(\mu, n)`. -/
 theorem MeasureTheory.Measure.ae_iff_forall_ae_sfiniteSeq {α : Type*} [MeasurableSpace α]
     {μ : Measure α} [SFinite μ] {q : α → Prop} :
     (∀ᵐ x ∂μ, q x) ↔ ∀ n, ∀ᵐ x ∂sfiniteSeq μ n, q x := by
@@ -179,8 +189,8 @@ theorem IsSigmaCompact.sigmaFinite_restrict [IsFiniteMeasureOnCompacts μ] {s : 
   obtain ⟨K, hK, rfl⟩ := hs
   exact μ.sigmaFinite_restrict_iUnion K fun n ↦ (hK n).measure_lt_top
 
-/-- A measure that is finite on compact sets has σ-finite pullback `μ.comap (↑)` to every measurable
-σ-compact set. -/
+/-- A measure that is finite on compact sets has σ-finite pullback of $`\mu` along the subtype
+coercion (via {name}`MeasureTheory.Measure.comap`) to every measurable σ-compact set. -/
 theorem IsSigmaCompact.sigmaFinite_comap_subtype [IsFiniteMeasureOnCompacts μ] {s : Set α}
     (hs : IsSigmaCompact s) (hsm : MeasurableSet s) :
     SigmaFinite (μ.comap ((↑) : s → α)) := by
@@ -208,8 +218,8 @@ theorem ae_eq_of_forall_measure_inter_eq {α : Type*} [MeasurableSpace α] {μ :
     exact measure_mono_null (fun x hx ↦ (hx.2.1.2 hx.1).elim) measure_empty
   exact ae_eq_set.2 ⟨diff_null hu hv h, diff_null hv hu fun E hE hμE ↦ (h E hE hμE).symm⟩
 
-/-- If every measurable subset of a measurable set `S₀` has measure zero or infinity, then so does
-every subset of `S₀`. -/
+/-- If every measurable subset of a measurable set {lean}`S₀` has measure zero or infinity, then so
+does every subset of {lean}`S₀`. -/
 theorem measure_eq_zero_or_top_of_subset {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {S₀ s : Set α} (hS₀ : MeasurableSet S₀)
     (h₀ : ∀ t ⊆ S₀, MeasurableSet t → μ t = 0 ∨ μ t = ∞) (hs : s ⊆ S₀) :
@@ -251,7 +261,7 @@ namespace MeasureTheory
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFinite μ]
 
 variable (μ) in
-/-- This extends Mathlib's `Measure.exists_ae_subset_biUnion_countable` to null measurable
+/-- This extends Mathlib's {name}`Measure.exists_ae_subset_biUnion_countable` to null measurable
 sets. For an s-finite measure, a countable subfamily of null measurable sets covers
 each member almost everywhere. The null set can depend on the member. -/
 theorem Measure.exists_ae_subset_biUnion_countable_of_nullMeasurableSet {ι : Type*}

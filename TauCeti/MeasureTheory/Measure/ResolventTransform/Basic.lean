@@ -18,40 +18,47 @@ import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import TauCeti.Basic.Complex.OfRealSub
 import Mathlib.Tactic.Positivity
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent transform on the real line
 
-For a finite measure on the real line, the imaginary part of its resolvent transform
-is the integral of the kernel `im z / ((x - re z)² + (im z)²) = im z ‖(x - z)⁻¹‖²`.
-This kernel is positive in the upper half-plane, so the imaginary part of the transform
-is strictly positive there for every nonzero finite measure. We also give uniform bounds
-away from the real axis, the continuity of the kernel there and its membership in every `Lᵖ`
-space of a finite measure (`MeasureTheory.memLp_resolvent_real`), the Lipschitz bound
-`‖m_μ(z) - m_μ(w)‖ ≤ ‖z - w‖ / (|Im z| |Im w|) · μ(ℝ)` from the resolvent identity, the
-continuity of the transform off the real axis
-(`MeasureTheory.continuousAt_resolventTransform_of_im_ne_zero`), and prove
-affine covariance under pushforward. No moment assumptions are needed. Conversely, off the real
-axis the transform of a measure `μ` without finite weighted mass `∫ (1 + x ^ 2)⁻¹ dμ` is `0`, since
-the kernel `‖(x - z)⁻¹‖` dominates `(1 + x ^ 2)⁻¹` up to a constant and so is not integrable.
+For a finite measure on the real line, the imaginary part of its resolvent transform is the integral
+of the kernel
+$`\operatorname{Im} z / ((x - \operatorname{Re} z)^2 + (\operatorname{Im} z)^2) = \operatorname{Im} z \, \|(x - z)^{-1}\|^2`.
+This kernel is positive in the upper half-plane, so the imaginary part of the transform is strictly
+positive there for every nonzero finite measure. We also give uniform bounds away from the real
+axis, the continuity of the kernel there and its membership in every $`L^p` space of a finite
+measure ({forward}`MeasureTheory.memLp_resolvent_real`), the Lipschitz bound
+$`\|m_{\mu}(z) - m_{\mu}(w)\| \le \|z - w\| / (|\operatorname{Im} z| |\operatorname{Im} w|) \cdot \mu(\mathbb{R})`
+from the resolvent identity, the continuity of the transform off the real axis
+({forward}`MeasureTheory.continuousAt_resolventTransform_of_im_ne_zero`), and prove affine
+covariance under pushforward. No moment assumptions are needed. Conversely, off the real axis the
+transform of a measure $`\mu` without finite weighted mass $`\int (1 + x^2)^{-1} \, d\mu` is $`0`,
+since the kernel $`\|(x - z)^{-1}\|` dominates $`(1 + x^2)^{-1}` up to a constant and so is not
+integrable.
 
-Off the real axis the transform is analytic with derivative `∫ (x - z)⁻² dμ(x)`, bounded by
-`|Im z|⁻² μ(ℝ)`, and its first-order Taylor expansion at `z` has remainder at most
-`‖w - z‖² / (|Im z|² |Im w|) · μ(ℝ)`; these bounds are uniform over all measures of a given mass.
-For real `t` the map `z ↦ z - t m_μ(z)` maps `{Im z > |t| μ(ℝ) + 1}` injectively into the upper
-half-plane, so two functions analytic in the upper half-plane that agree at the points
-`z - t m_μ(z)` agree there.
+Off the real axis the transform is analytic with derivative $`\int (x - z)^{-2} \, d\mu(x)`, bounded
+by $`|\operatorname{Im} z|^{-2} \mu(\mathbb{R})`, and its first-order Taylor expansion at $`z` has
+remainder at most
+$`\|w - z\|^2 / (|\operatorname{Im} z|^2 |\operatorname{Im} w|) \cdot \mu(\mathbb{R})`; these bounds
+are uniform over all measures of a given mass. For real $`t` the map $`z \mapsto z - t m_{\mu}(z)`
+maps $`\{\operatorname{Im} z > |t| \mu(\mathbb{R}) + 1\}` injectively into the upper half-plane, so
+two functions analytic in the upper half-plane that agree at the points $`z - t m_{\mu}(z)` agree
+there.
 
-For a function `h` integrable for a measure on the real line, the integrands `h(x) / (x - z)`
-(off the real axis) and `x h(x) / (1 + x ^ 2)` are integrable too
-(`TauCeti.integrable_div_ofReal_sub`, `TauCeti.integrable_div_one_add_sq_mul`).
+For a function $`h` integrable for a measure on the real line, the integrands $`h(x) / (x - z)`
+(off the real axis) and $`x h(x) / (1 + x^2)` are integrable too
+({forward}`TauCeti.integrable_div_ofReal_sub`, {forward}`TauCeti.integrable_div_one_add_sq_mul`).
 
-We use Mathlib's `MeasureTheory.resolventTransform`, with sign `(x - z)⁻¹`, not
-`(z - x)⁻¹`; the Stieltjes transform `∫ (z - x)⁻¹ dμ(x)` is its negative.
+We use Mathlib's {name}`MeasureTheory.resolventTransform`, with sign $`(x - z)^{-1}`, not
+$`(z - x)^{-1}`; the Stieltjes transform $`\int (z - x)^{-1} \, d\mu(x)` is its negative.
 
 ## References
 
-* Anderson, Guionnet and Zeitouni, *An Introduction to Random Matrices*, §2.4.1,
+* Anderson, Guionnet and Zeitouni, _An Introduction to Random Matrices_, §2.4.1,
   for the Stieltjes transform and its inversion (Theorem 2.4.3).
 -/
 
@@ -64,7 +71,7 @@ open scoped ComplexConjugate
 
 namespace Complex
 
-/-- The real resolvent kernel is `(x - z)⁻¹`. -/
+/-- The real resolvent kernel is $`(x - z)^{-1}`. -/
 theorem resolvent_real_eq_inv (z : ℂ) (x : ℝ) : resolvent (R := ℝ) z x = ((x : ℂ) - z)⁻¹ := by
   rw [resolvent, Ring.inverse_eq_inv', coe_algebraMap]
 
@@ -78,12 +85,12 @@ theorem inv_two_mul_add_resolvent_real_neg {z : ℂ} (x : ℝ) (hz : z ^ 2 ≠ (
   field_simp [hp, hm, sub_ne_zero.mpr hz.symm]
   ring
 
-/-- The imaginary part of the real resolvent kernel, with sign `(x - z)⁻¹`. -/
+/-- The imaginary part of the real resolvent kernel, with sign $`(x - z)^{-1}`. -/
 theorem im_resolvent_real (z : ℂ) (x : ℝ) :
     (resolvent z x).im = z.im / ((x - z.re) ^ 2 + z.im ^ 2) := by
   simp [resolvent, Ring.inverse_eq_inv', Complex.inv_im, Complex.normSq_apply, sq]
 
-/-- The imaginary part of the real resolvent kernel is `Im z |x - z|⁻²`. -/
+/-- The imaginary part of the real resolvent kernel is $`\operatorname{Im} z \, |x - z|^{-2}`. -/
 theorem im_resolvent_real_eq_mul_sq_norm (z : ℂ) (x : ℝ) :
     (resolvent z x).im = z.im * ‖resolvent z x‖ ^ 2 := by
   rw [im_resolvent_real, resolvent_real_eq_inv]
@@ -125,7 +132,7 @@ theorem norm_sub_inv_le_of_mem_ball {z w : ℂ}
     _ = 2 / |z.im| := by field_simp
 
 /-- As a function of the real input, the resolvent kernel is Lipschitz with constant
-`|Im z|⁻²`. -/
+$`|\operatorname{Im} z|^{-2}`. -/
 theorem lipschitzWith_resolvent_real {z : ℂ} (hz : z.im ≠ 0) :
     LipschitzWith (‖z.im‖₊⁻¹ ^ 2) (resolvent (R := ℝ) z) := by
   refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
@@ -176,8 +183,8 @@ theorem Measure.deriv_resolventTransform_conj (μ : Measure ℝ) (z : ℂ) :
   conv_lhs => rw [h, deriv_conj_conj]
   simp
 
-/-- The resolvent transform is `-∫ (z - x)⁻¹ dμ(x)`, the negative of the Cauchy–Stieltjes transform
-in the convention `(z - x)⁻¹`. -/
+/-- The resolvent transform is $`-\int (z - x)^{-1} \, d\mu(x)`, the negative of the
+Cauchy–Stieltjes transform in the convention $`(z - x)^{-1}`. -/
 theorem resolventTransform_eq_neg_integral_inv_sub (μ : Measure ℝ) (z : ℂ) :
     resolventTransform μ z = -∫ x : ℝ, (z - x)⁻¹ ∂μ := by
   rw [resolventTransform_apply, ← integral_neg]
@@ -194,8 +201,8 @@ theorem Measure.resolventTransform_sub (μ : Measure ℝ) {ν : Measure ℝ} [Is
   rw [← integral_add_measure (hz.mono_measure Measure.sub_le) (hz.mono_measure hν),
     Measure.sub_add_cancel_of_le hν]
 
-/-- At a nonreal point, the resolvent transform of a measure `μ` without finite weighted mass
-`∫ (1 + x ^ 2)⁻¹ dμ` is `0`, since the resolvent kernel is not integrable. -/
+/-- At a nonreal point, the resolvent transform of a measure {lean}`μ` without finite weighted mass
+$`\int (1 + x^2)^{-1} \, d\mu` is $`0`, since the resolvent kernel is not integrable. -/
 theorem resolventTransform_eq_zero_of_not_lintegral_lt_top {μ : Measure ℝ}
     (hμ : ¬∫⁻ x, ENNReal.ofReal (1 + x ^ 2)⁻¹ ∂μ < ⊤) {z : ℂ} (hz : z.im ≠ 0) :
     resolventTransform μ z = 0 := by
@@ -214,8 +221,8 @@ theorem resolventTransform_eq_zero_of_not_lintegral_lt_top {μ : Measure ℝ}
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
-/-- The resolvent transform of a finite measure on `ℝ` is continuous off the real axis, by
-Mathlib's `hasDerivAt_resolventTransform`. -/
+/-- The resolvent transform of a finite measure on $`\mathbb{R}` is continuous off the real axis, by
+Mathlib's {name}`hasDerivAt_resolventTransform`. -/
 theorem continuousAt_resolventTransform_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) :
     ContinuousAt (resolventTransform μ) z :=
   (hasDerivAt_resolventTransform z (Complex.notMem_image_ofReal_of_im_ne_zero hz)).continuousAt
@@ -229,16 +236,16 @@ theorem integrable_resolvent_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) :
 
 open scoped ENNReal in
 variable (μ) in
-/-- Off the real axis, the real resolvent kernel is in every `Lᵖ` space of a finite measure, since
-it is bounded by `|Im z|⁻¹`. -/
+/-- Off the real axis, the real resolvent kernel is in every $`L^p` space of a finite measure, since
+it is bounded by $`|\operatorname{Im} z|^{-1}`. -/
 theorem memLp_resolvent_real {z : ℂ} (hz : z.im ≠ 0) (p : ℝ≥0∞) :
     MemLp (resolvent (R := ℝ) z) p μ :=
   MemLp.of_bound (Complex.continuous_resolvent_real hz).aestronglyMeasurable |z.im|⁻¹
     (ae_of_all _ fun x ↦ Complex.norm_resolvent_real_le z x hz)
 
 open scoped ComplexOrder ENNReal in
-/-- At a nonreal parameter `z`, the resolvent transform of a finite measure averaged with its
-reflection equals `z` times the transform of its square pushforward at `z²`. -/
+/-- At a nonreal parameter {lean}`z`, the resolvent transform of a finite measure averaged with its
+reflection equals {lean}`z` times the transform of its square pushforward at $`z^2`. -/
 theorem Measure.resolventTransform_smul_add_smul_map_neg (μ : Measure ℝ) [IsFiniteMeasure μ]
     {z : ℂ} (hz : z.im ≠ 0) :
     resolventTransform ((2 : ℝ≥0∞)⁻¹ • μ + (2 : ℝ≥0∞)⁻¹ • μ.map (fun x ↦ -x)) z =
@@ -276,8 +283,8 @@ theorem im_resolventTransform_of_integrable {z : ℂ}
     using (integral_im h).symm
 
 /-- The imaginary part of the transform is the integral of the kernel
-`z.im / ((x - z.re)² + z.im²)`, which is the Poisson kernel without the factor `π⁻¹`
-when `0 < z.im`. -/
+$`\operatorname{Im} z / ((x - \operatorname{Re} z)^2 + (\operatorname{Im} z)^2)`, which is the
+Poisson kernel without the factor $`\pi^{-1}` when {lean}`0 < z.im`. -/
 theorem im_resolventTransform {z : ℂ} :
     (resolventTransform μ z).im =
       ∫ x, z.im / ((x - z.re) ^ 2 + z.im ^ 2) ∂μ := by
@@ -295,7 +302,7 @@ theorem norm_resolventTransform_le {z : ℂ} (hz : z.im ≠ 0) :
   exact norm_integral_le_of_norm_le_const
     (ae_of_all _ fun x => Complex.norm_resolvent_real_le z x hz)
 
-/-- Along the imaginary axis, `y ‖m_μ(i y)‖ ≤ μ(ℝ)` for `y > 0`. -/
+/-- Along the imaginary axis, $`y \|m_{\mu}(i y)\| \le \mu(\mathbb{R})` for $`y > 0`. -/
 theorem mul_norm_resolventTransform_ofReal_mul_I_le {y : ℝ} (hy : 0 < y) :
     y * ‖resolventTransform μ (y * I)‖ ≤ μ.real Set.univ := by
   have h := norm_resolventTransform_le (μ := μ) (z := y * I) (by simpa using hy.ne')
@@ -304,7 +311,8 @@ theorem mul_norm_resolventTransform_ofReal_mul_I_le {y : ℝ} (hy : 0 < y) :
     _ = μ.real Set.univ := by field_simp
 
 /-- The transform of a finite measure is Lipschitz away from the real axis:
-`‖m_μ(z) - m_μ(w)‖ ≤ ‖z - w‖ / (|Im z| |Im w|) · μ(ℝ)`. -/
+$`\|m_{\mu}(z) - m_{\mu}(w)\| \le \|z - w\| / (|\operatorname{Im} z| |\operatorname{Im} w|) \cdot \mu(\mathbb{R})`.
+-/
 theorem norm_resolventTransform_sub_le {z w : ℂ} (hz : z.im ≠ 0) (hw : w.im ≠ 0) :
     ‖resolventTransform μ z - resolventTransform μ w‖ ≤
       ‖z - w‖ / (|z.im| * |w.im|) * μ.real Set.univ := by
@@ -319,7 +327,7 @@ theorem norm_resolventTransform_sub_le {z w : ℂ} (hz : z.im ≠ 0) (hw : w.im 
   · exact Complex.norm_resolvent_real_le w x hw
 
 /-- The resolvent identity for the transform of a finite measure off the real axis:
-`m_μ(z) - m_μ(w) = (z - w) ∫ (x - z)⁻¹ (x - w)⁻¹ dμ(x)`. -/
+$`m_{\mu}(z) - m_{\mu}(w) = (z - w) \int (x - z)^{-1} (x - w)^{-1} \, d\mu(x)`. -/
 theorem resolventTransform_sub_resolventTransform {z w : ℂ} (hz : z.im ≠ 0) (hw : w.im ≠ 0) :
     resolventTransform μ z - resolventTransform μ w =
       (z - w) * ∫ x, resolvent z x * resolvent w x ∂μ := by
@@ -333,7 +341,7 @@ theorem resolventTransform_sub_resolventTransform {z w : ℂ} (hz : z.im ≠ 0) 
   ring
 
 /-- Off the real axis the transform of a finite measure is complex differentiable, with
-derivative `∫ (x - z)⁻² dμ(x)`. -/
+derivative $`\int (x - z)^{-2} \, d\mu(x)`. -/
 theorem hasDerivAt_resolventTransform_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) :
     HasDerivAt (resolventTransform μ) (∫ x, resolvent z x ^ 2 ∂μ) z :=
   hasDerivAt_resolventTransform z (Complex.notMem_image_ofReal_of_im_ne_zero hz)
@@ -361,7 +369,7 @@ theorem norm_deriv_resolventTransform_le {z : ℂ} (hz : z.im ≠ 0) :
   exact Complex.norm_resolvent_real_le z x hz
 
 /-- A uniform bound for the transform of a finite measure times its derivative away from the real
-axis: `‖m_μ(z) m_μ'(z)‖ ≤ |Im z|⁻³ μ(ℝ)²`. -/
+axis: $`\|m_{\mu}(z) m_{\mu}'(z)\| \le |\operatorname{Im} z|^{-3} \mu(\mathbb{R})^2`. -/
 theorem norm_resolventTransform_mul_deriv_le {z : ℂ} (hz : z.im ≠ 0) :
     ‖resolventTransform μ z * deriv (resolventTransform μ) z‖ ≤
       (|z.im|⁻¹) ^ 3 * μ.real Set.univ ^ 2 := by
@@ -372,7 +380,8 @@ theorem norm_resolventTransform_mul_deriv_le {z : ℂ} (hz : z.im ≠ 0) :
     _ = _ := by ring
 
 /-- The second-order Taylor remainder of the transform of a finite measure off the real axis:
-`‖m_μ(w) - m_μ(z) - (w - z) m_μ'(z)‖ ≤ ‖w - z‖² / (|Im z|² |Im w|) · μ(ℝ)`. -/
+$`\|m_{\mu}(w) - m_{\mu}(z) - (w - z) m_{\mu}'(z)\| \le \|w - z\|^2 / (|\operatorname{Im} z|^2 |\operatorname{Im} w|) \cdot \mu(\mathbb{R})`.
+-/
 theorem norm_resolventTransform_sub_sub_mul_deriv_le {z w : ℂ} (hz : z.im ≠ 0) (hw : w.im ≠ 0) :
     ‖resolventTransform μ w - resolventTransform μ z - (w - z) * deriv (resolventTransform μ) z‖
       ≤ ‖w - z‖ ^ 2 / (|z.im| ^ 2 * |w.im|) * μ.real Set.univ := by
@@ -402,7 +411,9 @@ theorem norm_resolventTransform_sub_sub_mul_deriv_le {z w : ℂ} (hz : z.im ≠ 
     _ = _ := by ring
 
 /-- The difference quotient of the transform of a finite measure off the real axis is close to its
-derivative: `‖(w - z)⁻¹ (m_μ(w) - m_μ(z)) - m_μ'(z)‖ ≤ ‖w - z‖ / (|Im z|² |Im w|) · μ(ℝ)`. -/
+derivative:
+$`\|(w - z)^{-1} (m_{\mu}(w) - m_{\mu}(z)) - m_{\mu}'(z)\| \le \|w - z\| / (|\operatorname{Im} z|^2 |\operatorname{Im} w|) \cdot \mu(\mathbb{R})`.
+-/
 theorem norm_slope_resolventTransform_sub_deriv_le {z w : ℂ} (hz : z.im ≠ 0) (hw : w.im ≠ 0)
     (hwz : w ≠ z) :
     ‖slope (resolventTransform μ) z w - deriv (resolventTransform μ) z‖ ≤
@@ -430,8 +441,9 @@ theorem im_resolventTransform_pos (hμ : μ ≠ 0) {z : ℂ} (hz : 0 < z.im) :
   · simpa [Function.support, ne_of_gt (hp _)] using (Measure.measure_univ_pos.mpr hμ)
   · simpa only [RCLike.im_eq_complex_im, Complex.im_resolvent_real] using hi.im
 
-/-- For the transform of a finite measure and real `t`, the point `z - t m_μ(z)` lies in the upper
-half-plane whenever `Im z > 0` and `|t| μ(ℝ) < (Im z)²`. -/
+/-- For the transform of a finite measure and real {lean}`t`, the point $`z - t m_{\mu}(z)` lies in
+the upper half-plane whenever $`\operatorname{Im} z > 0` and
+$`|t| \mu(\mathbb{R}) < (\operatorname{Im} z)^2`. -/
 theorem im_sub_mul_resolventTransform_pos {t : ℝ} {z : ℂ} (hz : 0 < z.im)
     (h : |t| * μ.real Set.univ < z.im ^ 2) : 0 < (z - t * resolventTransform μ z).im := by
   have hm := norm_resolventTransform_le (μ := μ) hz.ne'
@@ -446,8 +458,9 @@ theorem im_sub_mul_resolventTransform_pos {t : ℝ} {z : ℂ} (hz : 0 < z.im)
   simp only [sub_im, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]
   linarith
 
-/-- For the transform of a finite measure and real `t`, the map `z ↦ z - t m_μ(z)` is injective on
-pairs of points `a`, `b` of the upper half-plane with `|t| μ(ℝ) < Im a Im b`. -/
+/-- For the transform of a finite measure and real {lean}`t`, the map $`z \mapsto z - t m_{\mu}(z)`
+is injective on pairs of points {lean}`a`, {lean}`b` of the upper half-plane with
+$`|t| \mu(\mathbb{R}) < \operatorname{Im} a \operatorname{Im} b`. -/
 theorem eq_of_sub_mul_resolventTransform_eq {t : ℝ} {a b : ℂ} (ha : 0 < a.im) (hb : 0 < b.im)
     (h : |t| * μ.real Set.univ < a.im * b.im)
     (hab : a - t * resolventTransform μ a = b - t * resolventTransform μ b) : a = b := by
@@ -467,10 +480,10 @@ theorem eq_of_sub_mul_resolventTransform_eq {t : ℝ} {a b : ℂ} (ha : 0 < a.im
 
 variable (μ) in
 open Filter Topology in
-/-- Let `m_μ` be the transform of a finite measure and `t` real. If two functions analytic in the
-upper half-plane agree at every point `z - t m_μ(z)` of the upper half-plane with `z` in the upper
-half-plane, then they agree on the whole upper half-plane, since near `i ∞` the map
-`z ↦ z - t m_μ(z)` is continuous and injective. -/
+/-- Let $`m_{\mu}` be the transform of a finite measure and {lean}`t` real. If two functions
+analytic in the upper half-plane agree at every point $`z - t m_{\mu}(z)` of the upper half-plane
+with $`z` in the upper half-plane, then they agree on the whole upper half-plane, since near
+$`i \infty` the map $`z \mapsto z - t m_{\mu}(z)` is continuous and injective. -/
 theorem eqOn_of_eq_sub_mul_resolventTransform (t : ℝ) {f g : ℂ → ℂ}
     (hf : AnalyticOnNhd ℂ f {w : ℂ | 0 < w.im}) (hg : AnalyticOnNhd ℂ g {w : ℂ | 0 < w.im})
     (hfg : ∀ z : ℂ, 0 < z.im → 0 < (z - t * resolventTransform μ z).im →
@@ -544,14 +557,15 @@ end MeasureTheory
 
 namespace TauCeti
 
-/-- Off the real axis, `h(x) / (x - z)` is integrable for `h ∈ L¹(μ)`: `|x - z| ≥ |Im z|`. -/
+/-- Off the real axis, $`h(x) / (x - z)` is integrable for $`h \in L^1(\mu)`:
+$`|x - z| \ge |\operatorname{Im} z|`. -/
 theorem integrable_div_ofReal_sub {μ : Measure ℝ} {h : ℝ → ℂ} (hh : Integrable h μ) {z : ℂ}
     (hz : z.im ≠ 0) : Integrable (fun x : ℝ ↦ h x / ((x : ℂ) - z)) μ :=
   (hh.bdd_mul (Complex.continuous_resolvent_real hz).aestronglyMeasurable
     (.of_forall fun x ↦ Complex.norm_resolvent_real_le z x hz)).congr
       (.of_forall fun x ↦ by simp [resolvent, Ring.inverse_eq_inv', div_eq_mul_inv, mul_comm])
 
-/-- For `h ∈ L¹(μ)`, `x h(x) / (1 + x ^ 2)` is integrable, since `|x| / (1 + x ^ 2) ≤ 1`. -/
+/-- For $`h \in L^1(\mu)`, $`x h(x) / (1 + x^2)` is integrable, since $`|x| / (1 + x^2) \le 1`. -/
 theorem integrable_div_one_add_sq_mul {μ : Measure ℝ} {h : ℝ → ℂ} (hh : Integrable h μ) :
     Integrable (fun x : ℝ ↦ (x : ℂ) / (1 + (x : ℂ) ^ 2) * h x) μ := by
   refine hh.norm.mono' (((by fun_prop : Measurable fun x : ℝ ↦ (x : ℂ) / (1 + (x : ℂ) ^ 2))

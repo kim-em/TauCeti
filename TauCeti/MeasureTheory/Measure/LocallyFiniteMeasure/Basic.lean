@@ -8,35 +8,39 @@ module
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import TauCeti.MeasureTheory.Measure.Prod
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type of locally finite measures
 
-A locally finite measure on a topological space `S` is a measure that is finite on every compact
-set. Random measures and point processes on a locally compact Polish space take values in the
-type `TauCeti.LocallyFiniteMeasure S` of such measures, as in Kallenberg and Last–Penrose; this
-file sets up the type, its coercion to `Measure S`, its additive structure (superposition) and
-its measurable structure (inherited from measure evaluation), and does the same, apart from the
-measurable structure, for the marked measures below.
+A locally finite measure on a topological space $`S` is a measure that is finite on every compact
+set. Random measures and point processes on a locally compact Polish space take values in the type
+{forward}`TauCeti.LocallyFiniteMeasure` $`S` of such measures, as in Kallenberg and Last–Penrose;
+this file sets up the type, its coercion to {name}`MeasureTheory.Measure` $`S`, its additive
+structure (superposition) and its measurable structure (inherited from measure evaluation), and does
+the same, apart from the measurable structure, for the marked measures below.
 
-A marked locally finite measure on `S × E` is a measure whose projection to `S` is finite on
-compact sets, so the marks in `E` need no topology. On an `R1Space` with measurable open sets
-this says exactly that every cylinder `K ×ˢ univ` over a compact `K` has finite mass
-(`MeasureTheory.Measure.isFiniteMeasureOnCompacts_fst_iff`), and such a measure is bundled by
-`TauCeti.MarkedLocallyFiniteMeasure.mk'`. Its ground measure, the projection to `S`, is a
-locally finite measure (`TauCeti.MarkedLocallyFiniteMeasure.ground`).
+A marked locally finite measure on $`S \times E` is a measure whose projection to $`S` is finite on
+compact sets, so the marks in $`E` need no topology. On an {name}`R1Space` with measurable open sets
+this says exactly that every cylinder {forward_lean (ns := TauCeti)}`K ×ˢ (Set.univ : Set E)` over a
+compact $`K` has finite mass ({name}`MeasureTheory.Measure.isFiniteMeasureOnCompacts_fst_iff`), and
+such a measure is bundled by {forward}`TauCeti.MarkedLocallyFiniteMeasure.mk'`. Its ground measure,
+the projection to $`S`, is a locally finite measure
+({forward}`TauCeti.MarkedLocallyFiniteMeasure.ground`).
 
 ## Main definitions
 
-* `TauCeti.LocallyFiniteMeasure S`: measures on `S` finite on compact sets.
-* `TauCeti.MarkedLocallyFiniteMeasure S E`: measures on `S × E` with locally finite projection
-  to `S`.
-* `TauCeti.MarkedLocallyFiniteMeasure.ground`: the projection of a marked measure to `S`.
+* {forward}`TauCeti.LocallyFiniteMeasure` $`S`: measures on $`S` finite on compact sets.
+* {forward}`TauCeti.MarkedLocallyFiniteMeasure` $`S` $`E`: measures on $`S \times E` with locally
+  finite projection to $`S`.
+* {forward}`TauCeti.MarkedLocallyFiniteMeasure.ground`: the projection of a marked measure to $`S`.
 
 ## References
 
-* Olav Kallenberg, *Random Measures, Theory and Applications*, Springer, 2017, §1.1.
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Olav Kallenberg, _Random Measures, Theory and Applications_, Springer, 2017, §1.1.
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapters 2 and 6.
 -/
 
@@ -49,13 +53,13 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The type of measures on `S` that are finite on every compact set. -/
+/-- The type of measures on {lean}`S` that are finite on every compact set. -/
 @[expose] def LocallyFiniteMeasure (S : Type*) [TopologicalSpace S] [MeasurableSpace S] :
     Type _ :=
   {μ : Measure S // IsFiniteMeasureOnCompacts μ}
 
-/-- The type of measures on `S × E` whose projection to `S` is finite on every compact set: the
-marked locally finite measures, with marks in `E`. -/
+/-- The type of measures on $`S \times E` whose projection to {lean}`S` is finite on every compact
+set: the marked locally finite measures, with marks in {lean}`E`. -/
 @[expose] def MarkedLocallyFiniteMeasure (S E : Type*) [TopologicalSpace S] [MeasurableSpace S]
     [MeasurableSpace E] : Type _ :=
   {μ : Measure (S × E) // IsFiniteMeasureOnCompacts μ.fst}
@@ -131,7 +135,7 @@ end LocallyFiniteMeasure
 
 namespace MarkedLocallyFiniteMeasure
 
-/-- The underlying measure on `S × E` of a marked locally finite measure. -/
+/-- The underlying measure on $`S \times E` of a marked locally finite measure. -/
 @[coe] def toMeasure : MarkedLocallyFiniteMeasure S E → Measure (S × E) := Subtype.val
 
 instance : CoeOut (MarkedLocallyFiniteMeasure S E) (Measure (S × E)) := ⟨toMeasure⟩
@@ -140,8 +144,8 @@ instance (μ : MarkedLocallyFiniteMeasure S E) :
     IsFiniteMeasureOnCompacts (μ : Measure (S × E)).fst :=
   μ.property
 
-/-- A measure on `S × E` whose projection to `S` is finite on compact sets, as a marked locally
-finite measure. -/
+/-- A measure on $`S \times E` whose projection to {lean}`S` is finite on compact sets, as a marked
+locally finite measure. -/
 def mk (μ : Measure (S × E)) [IsFiniteMeasureOnCompacts μ.fst] :
     MarkedLocallyFiniteMeasure S E :=
   ⟨μ, ‹_›⟩
@@ -190,8 +194,9 @@ theorem toMeasure_nsmul (n : ℕ) (μ : MarkedLocallyFiniteMeasure S E) :
 instance : AddCommMonoid (MarkedLocallyFiniteMeasure S E) :=
   toMeasure_injective.addCommMonoid _ toMeasure_zero toMeasure_add fun _ _ ↦ toMeasure_nsmul _ _
 
-/-- A measure on `S × E` that is finite on every cylinder `K ×ˢ univ` over a compact set `K`, as
-a marked locally finite measure, on an `R1Space` with measurable open sets. -/
+/-- A measure on $`S \times E` that is finite on every cylinder {forward_lean}`K ×ˢ univ` over a
+compact set $`K`, as a marked locally finite measure, on an {name}`R1Space` with measurable open
+sets. -/
 def mk' [R1Space S] [OpensMeasurableSpace S] (μ : Measure (S × E))
     (hμ : ∀ K : Set S, IsCompact K → μ (K ×ˢ univ) < ∞) : MarkedLocallyFiniteMeasure S E :=
   ⟨μ, Measure.isFiniteMeasureOnCompacts_fst_iff.2 hμ⟩
@@ -206,8 +211,8 @@ theorem measure_prod_univ_lt_top (μ : MarkedLocallyFiniteMeasure S E) {K : Set 
     (hK : IsCompact K) : (μ : Measure (S × E)) (K ×ˢ univ) < ∞ :=
   Measure.measure_prod_univ_lt_top_of_isFiniteMeasureOnCompacts_fst hK
 
-/-- The ground measure of a marked locally finite measure: its projection to `S`, which forgets
-the marks. -/
+/-- The ground measure of a marked locally finite measure: its projection to {lean}`S`, which
+forgets the marks. -/
 def ground (μ : MarkedLocallyFiniteMeasure S E) : LocallyFiniteMeasure S :=
   LocallyFiniteMeasure.mk (μ : Measure (S × E)).fst
 

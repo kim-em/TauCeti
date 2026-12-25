@@ -9,16 +9,18 @@ public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 public import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Basic
 public import TauCeti.Probability.ProbabilityMassFunction.Finite
 
+set_option doc.verso true
+
 /-!
 # Finite multi-marginal couplings
 
 For finitely many finite spaces, a multi-marginal transport plan can be represented by a
 probability mass function on the dependent product whose coordinate pushforwards are prescribed.
 This file packages that finite model, its independent product coupling, its real-valued cost, and
-the bridge to the measure-theoretic `TauCeti.MultiCoupling` API.
+the bridge to the measure-theoretic {name}`TauCeti.MultiCoupling` API.
 
 These definitions supply the finite coupling infrastructure used by the finite multi-marginal
-duality in `TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Finite.Duality`.
+duality in {module -checked}`TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Finite.Duality`.
 -/
 
 public section

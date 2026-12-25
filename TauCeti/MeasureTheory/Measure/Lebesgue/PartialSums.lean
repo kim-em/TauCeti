@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Fin.PartialSums
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Partial sums preserve Lebesgue measure
 

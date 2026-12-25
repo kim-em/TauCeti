@@ -9,17 +9,21 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.Order.Interval.Set.Basic
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures on a countable upward well-founded order are determined by their upper rays
 
-Mathlib's `MeasureTheory.Measure.ext_of_Ici` says that a finite Borel measure on a second-countable
-linear order is determined by its values on the closed upper rays `Set.Ici a`. On a countable
-partial order with no infinite strictly ascending chains (`WellFoundedGT`), for instance any finite
-partial order, no topology is needed, and neither is a total order: the ray `Set.Ici a` is the
-point `a` together with the strictly larger points, so downward induction along the order recovers
-the mass of every singleton from the masses of the rays, and a measure on a countable space with
-measurable singletons is determined by its singletons.
+Mathlib's {name}`MeasureTheory.Measure.ext_of_Ici` says that a finite Borel measure on a
+second-countable linear order is determined by its values on the closed upper rays {name}`Set.Ici`
+$`a`. On a countable partial order with no infinite strictly ascending chains
+({name}`WellFoundedGT`), for instance any finite partial order, no topology is needed, and neither
+is a total order: the ray {name}`Set.Ici` $`a` is the point $`a` together with the strictly larger
+points, so downward induction along the order recovers the mass of every singleton from the masses
+of the rays, and a measure on a countable space with measurable singletons is determined by its
+singletons.
 
 The same downward induction shows that a family of finite measures on such an order, indexed by a
 measurable space, is measurable into the Giry σ-algebra once its evaluations on the upper rays are
@@ -30,11 +34,11 @@ probability that a random graph contains a fixed pattern, and on products of suc
 
 ## Main results
 
-* `MeasureTheory.Measure.ext_of_Ici_of_wellFoundedGT` — two measures on a countable
-  `WellFoundedGT` partial order with measurable singletons, the first of them finite, agree once
-  they agree on every `Set.Ici a`;
-* `Measurable.measure_of_Ici_of_wellFoundedGT` — a family of finite measures on such an order is
-  measurable once each of its upper-ray evaluations is.
+* {forward}`MeasureTheory.Measure.ext_of_Ici_of_wellFoundedGT` — two measures on a countable
+  {name}`WellFoundedGT` partial order with measurable singletons, the first of them finite, agree
+  once they agree on every {name}`Set.Ici` $`a`;
+* {forward}`Measurable.measure_of_Ici_of_wellFoundedGT` — a family of finite measures on such an
+  order is measurable once each of its upper-ray evaluations is.
 -/
 
 public section
@@ -45,8 +49,8 @@ variable {α : Type*} [Countable α] [PartialOrder α] [WellFoundedGT α] [Measu
   [MeasurableSingletonClass α]
 
 /-- Two measures on a countable partial order with no infinite strictly ascending chains and with
-measurable singletons are equal if they agree on all closed upper rays `Set.Ici a` and the first is
-finite. -/
+measurable singletons are equal if they agree on all closed upper rays {name}`Set.Ici` $`a` and the
+first is finite. -/
 theorem MeasureTheory.Measure.ext_of_Ici_of_wellFoundedGT (μ ν : Measure α)
     [IsFiniteMeasure μ] (h : ∀ a, μ (Ici a) = ν (Ici a)) : μ = ν := by
   refine Measure.ext_of_singleton fun a => ?_
@@ -65,7 +69,7 @@ theorem MeasureTheory.Measure.ext_of_Ici_of_wellFoundedGT (μ ν : Measure α)
 
 /-- A family of finite measures on a countable partial order with no infinite strictly ascending
 chains and with measurable singletons is measurable as soon as its value on every closed upper ray
-`Set.Ici a` depends measurably on the parameter. -/
+{name}`Set.Ici` $`a` depends measurably on the parameter. -/
 theorem Measurable.measure_of_Ici_of_wellFoundedGT {β : Type*} [MeasurableSpace β]
     {μ : β → Measure α} [∀ b, IsFiniteMeasure (μ b)]
     (h : ∀ a, Measurable fun b => μ b (Ici a)) : Measurable μ := by

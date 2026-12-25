@@ -8,55 +8,64 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Duality.CyclicalMonotonicity
 import TauCeti.MeasureTheory.OptimalTransport.CTransform.Analytic
 import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual attainment for costs with an integrable split upper bound
 
-Let `c : X × Y → ℝ≥0∞` be a lower semicontinuous cost on a product of Polish spaces, and suppose
-it has an integrable split upper bound: `c (x, y) ≤ ENNReal.ofReal (cX x + cY y)` (the positive
-part of `cX x + cY y`) with `cX ∈ L¹(μ)` and `cY ∈ L¹(ν)`. Then the Kantorovich dual problem
-between the probability measures `μ` and `ν` is attained by integrable potentials, and every
-optimal plan is concentrated on their contact set. In particular the cost is finite everywhere and
-the optimal cost is finite.
+Let $`c : X \times Y \to \mathbb{R}\ge0\infty` be a lower semicontinuous cost on a product of Polish
+spaces, and suppose it has an integrable split upper bound:
+$`c(x, y) \le \operatorname{ENNReal.ofReal}(\operatorname{cX}(x) + \operatorname{cY}(y))`
+(the positive part of $`\operatorname{cX}(x) + \operatorname{cY}(y)`) with
+$`\operatorname{cX} \in L^1(\mu)` and $`\operatorname{cY} \in L^1(\nu)`. Then the Kantorovich dual
+problem between the probability
+measures $`\mu` and $`\nu` is attained by integrable potentials, and every optimal plan is
+concentrated on their contact set. In particular the cost is finite everywhere and the optimal cost
+is finite.
 
-The potentials are feasible on a product `A ×ˢ B` of sets of full measure, not on all of
-`X × Y`. Nothing stronger holds in general: take `X = {0, 1}`, `μ = δ₀`, `Y = ℕ` with a law `ν`
-of full support and finite mean, `c (0, y) = y` and `c (1, y) = 0`. An optimal pair must have
-`ψ y = y - φ 0` for every `y`, and then no real value of `φ 1` satisfies `φ 1 + ψ y ≤ 0` for all
-`y`. Feasibility on `A ×ˢ B` is still enough for weak duality, because every coupling of `μ` and
-`ν` gives `A ×ˢ B` full measure.
+The potentials are feasible on a product {forward_lean}`A ×ˢ B` of sets of full measure, not on all
+of $`X \times Y`. Nothing stronger holds in general: take $`X = \{0, 1\}`, $`\mu = \delta_0`,
+$`Y = \mathbb{N}` with a law $`\nu` of full support and finite mean, $`c(0, y) = y` and
+$`c(1, y) = 0`. An optimal pair must have $`\psi y = y - \varphi 0` for every $`y`, and then no real
+value of $`\varphi 1` satisfies $`\varphi 1 + \psi y \le 0` for all $`y`. Feasibility on
+{forward_lean}`A ×ˢ B` is still enough for weak duality, because every coupling of $`\mu` and $`\nu`
+gives {forward_lean}`A ×ˢ B` full measure.
 
-The proof follows Villani's. Fix an optimal plan `π`. By
-`TauCeti.IsOptimalCoupling.exists_isCyclicallyMonotone_of_lowerSemicontinuous` it is concentrated
-on a Borel `c`-cyclically monotone set `S`. Rüschendorf's potential `φ₀` of `S` puts `S` inside
-its `c`-superdifferential, and `TauCeti.nullMeasurable_rockafellarPotential` makes it
-universally measurable. A Borel modification of `φ₀` on a full-measure set `A` and the
-`c`-transform of its restriction to `A` give the two potentials
-(`TauCeti.IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone`). Feasibility at fixed points
-`x₁ ∈ A` and `y₁ ∈ B` bounds them above by `c (x, y₁) - ψ y₁` and `c (x₁, y) - φ x₁`. Along `π` the
-two potentials add up to the cost, so each is also bounded below by minus the upper bound of the
-other. The split upper bound turns these two-sided estimates into integrability.
+The proof follows Villani's. Fix an optimal plan $`\pi`. By
+{name}`TauCeti.IsOptimalCoupling.exists_isCyclicallyMonotone_of_lowerSemicontinuous` it is
+concentrated on a Borel $`c`-cyclically monotone set $`S`. Rüschendorf's potential $`\varphi_0` of
+$`S` puts $`S` inside its $`c`-superdifferential, and
+{name}`TauCeti.nullMeasurable_rockafellarPotential` makes it universally measurable. A Borel
+modification of $`\varphi_0` on a full-measure set $`A` and the $`c`-transform of its restriction to
+$`A` give the two potentials
+({forward}`TauCeti.IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone`). Feasibility at fixed
+points $`x_1 \in A` and $`y_1 \in B` bounds them above by $`c (x, y_1) - \psi y_1` and
+$`c (x_1, y) - \varphi x_1`. Along $`\pi` the two potentials add up to the cost, so each is also
+bounded below by minus the upper bound of the other. The split upper bound turns these two-sided
+estimates into integrability.
 
 ## Main statements
 
-* `TauCeti.ofReal_kantorovichDualValue_le_transportCost_of_null_compl` — weak duality for
+* {forward}`TauCeti.ofReal_kantorovichDualValue_le_transportCost_of_null_compl` — weak duality for
   potentials feasible on a product of full-measure sets;
-* `TauCeti.IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone` — a coupling concentrated on a
-  Borel cyclically monotone set is certified by real potentials feasible on a product of
+* {forward}`TauCeti.IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone` — a coupling concentrated
+  on a Borel cyclically monotone set is certified by real potentials feasible on a product of
   full-measure sets;
-* `TauCeti.IsOptimalCoupling.exists_ae_mem_dualContactSet_of_le_add` — every optimal plan is
-  concentrated on the contact set of an integrable pair of potentials feasible on a product of
+* {forward}`TauCeti.IsOptimalCoupling.exists_ae_mem_dualContactSet_of_le_add` — every optimal plan
+  is concentrated on the contact set of an integrable pair of potentials feasible on a product of
   full-measure sets;
-* `TauCeti.exists_kantorovichDualValue_eq_of_le_add` — **dual attainment**: such a pair exists
-  whose dual value is the optimal transport cost.
+* {forward}`TauCeti.exists_kantorovichDualValue_eq_of_le_add` — *dual attainment*: such a pair
+  exists whose dual value is the optimal transport cost.
 
 ## References
 
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Theorem 5.10 (iii).
-* L. Ambrosio and A. Pratelli, *Existence and stability results in the `L¹` theory of optimal
-  transportation*, in *Optimal Transportation and Applications*, Lecture Notes in Math. 1813,
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Theorem 5.10 (iii).
+* L. Ambrosio and A. Pratelli, *Existence and stability results in the $`L^1` theory of optimal
+  transportation*, in _Optimal Transportation and Applications_, Lecture Notes in Math. 1813,
   Springer 2003, Theorem 3.2.
-* L. Rüschendorf, *On c-optimal random variables*, Statist. Probab. Lett. 27 (1996), 267--270.
+* L. Rüschendorf, _On c-optimal random variables_, Statist. Probab. Lett. 27 (1996), 267--270.
 -/
 
 public section
@@ -71,10 +80,10 @@ namespace TauCeti
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {c : X × Y → ℝ≥0∞}
 
-/-- **Weak duality for potentials feasible on a product of full-measure sets.** If integrable
-potentials satisfy `φ x + ψ y ≤ c (x, y)` for `x ∈ A` and `y ∈ B`, where `Aᶜ` is `μ`-null and
-`Bᶜ` is `ν`-null, then the positive part of their dual value is at most the transport cost:
-every coupling of `μ` and `ν` gives `A ×ˢ B` full measure. -/
+/-- *Weak duality for potentials feasible on a product of full-measure sets.* If integrable
+potentials satisfy $`\varphi x + \psi y \le c (x, y)` for $`x \in A` and $`y \in B`, where $`A^c` is
+{lean}`μ`-null and $`B^c` is {lean}`ν`-null, then the positive part of their dual value is at most
+the transport cost: every coupling of {lean}`μ` and {lean}`ν` gives {lean}`A ×ˢ B` full measure. -/
 theorem ofReal_kantorovichDualValue_le_transportCost_of_null_compl {φ : X → ℝ} {ψ : Y → ℝ}
     {A : Set X} {B : Set Y} (hA : μ Aᶜ = 0) (hB : ν Bᶜ = 0) (hφ : Integrable φ μ)
     (hψ : Integrable ψ ν) (hfeas : ∀ x ∈ A, ∀ y ∈ B, ENNReal.ofReal (φ x + ψ y) ≤ c (x, y)) :
@@ -94,10 +103,10 @@ variable [TopologicalSpace X] [PolishSpace X] [BorelSpace X] [TopologicalSpace Y
   [BorelSpace Y] [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {π : Measure (X × Y)}
 
 omit [IsProbabilityMeasure ν] in
-/-- **A Borel potential for a cyclically monotone set.** If a coupling `π` is concentrated on a
-Borel `r`-cyclically monotone set `S`, there are a potential `φ₀` with `S` inside its
-`r`-superdifferential, a Borel real function `φ`, and a measurable `μ`-full set `A` on which `φ₀`
-is the real number `φ`. -/
+/-- *A Borel potential for a cyclically monotone set.* If a coupling {lean}`π` is concentrated on a
+Borel {lean}`r`-cyclically monotone set {lean}`S`, there are a potential $`\varphi_0` with {lean}`S`
+inside its {lean}`r`-superdifferential, a Borel real function $`\varphi`, and a measurable
+{lean}`μ`-full set $`A` on which $`\varphi_0` is the real number $`\varphi`. -/
 private theorem IsCoupling.exists_borel_potential_of_isCyclicallyMonotone (hπ : IsCoupling π μ ν)
     {r : X × Y → ℝ} (hr : Measurable r) {S : Set (X × Y)} (hSmeas : MeasurableSet S)
     (hS : IsCyclicallyMonotone r S) (haeS : ∀ᵐ z ∂π, z ∈ S) :
@@ -144,13 +153,14 @@ private theorem IsCoupling.exists_borel_potential_of_isCyclicallyMonotone (hπ :
     rw [hx'.1, hφ, EReal.coe_toReal htop hx'.2]
   exact ⟨φ₀, φ, A, hsub, hAmeas, hμA, hg.ereal_toReal, hφA⟩
 
-/-- **Real contact potentials of a cyclically monotone set.** Let `r` be a measurable real cost
-on a product of Polish spaces, and let a coupling `π` of two probability measures be concentrated
-on a Borel `r`-cyclically monotone set `S`. Then there are potentials `φ` (Borel) and `ψ`
-(a.e.-measurable) and measurable sets `A`, `B` of full measure such that `φ x + ψ y ≤ r (x, y)`
-on `A ×ˢ B` and `φ x + ψ y = r (x, y)` for `π`-a.e. `(x, y)`. The potential `φ` is a Borel
-modification of Rüschendorf's potential `TauCeti.rockafellarPotential r S p`, and `ψ` is the
-`r`-transform of its restriction to `A`. -/
+/-- *Real contact potentials of a cyclically monotone set.* Let {lean}`r` be a measurable real cost
+on a product of Polish spaces, and let a coupling {lean}`π` of two probability measures be
+concentrated on a Borel {lean}`r`-cyclically monotone set {lean}`S`. Then there are potentials
+$`\varphi` (Borel) and $`\psi` (a.e.-measurable) and measurable sets $`A`, $`B` of full measure such
+that $`\varphi x + \psi y \le r (x, y)` on {forward_lean}`A ×ˢ B` and
+$`\varphi x + \psi y = r (x, y)` for {lean}`π`-a.e. $`(x, y)`. The potential $`\varphi` is a Borel
+modification of Rüschendorf's potential {forward_lean}`TauCeti.rockafellarPotential r S p`, and
+$`\psi` is the {lean}`r`-transform of its restriction to $`A`. -/
 theorem IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone (hπ : IsCoupling π μ ν)
     {r : X × Y → ℝ} (hr : Measurable r) {S : Set (X × Y)} (hSmeas : MeasurableSet S)
     (hS : IsCyclicallyMonotone r S) (haeS : ∀ᵐ z ∂π, z ∈ S) :
@@ -209,13 +219,13 @@ theorem IsCoupling.exists_ae_add_eq_of_isCyclicallyMonotone (hπ : IsCoupling π
   rwa [← hψ₀, hψB y hy, show g' x = φ x by simp [hg', hx], ← EReal.coe_add,
     EReal.coe_le_coe_iff] at hle
 
-/-- **Optimal plans are certified by integrable potentials.** Let `c` be a lower semicontinuous
+/-- *Optimal plans are certified by integrable potentials.* Let {lean}`c` be a lower semicontinuous
 cost on a product of Polish spaces with an integrable split upper bound
-`c (x, y) ≤ ENNReal.ofReal (cX x + cY y)`, and let `π` be an optimal coupling of two probability
-measures. Then there are integrable potentials `φ`, `ψ` and sets `A`, `B` of full measure such
-that the dual constraint `φ x + ψ y ≤ c (x, y)` holds on `A ×ˢ B` and `π` is concentrated on the
-contact set of `(φ, ψ)`. Feasibility cannot be required on all of `X × Y`; see the module
-docstring. -/
+{lean}`∀ x y, c (x, y) ≤ ENNReal.ofReal (cX x + cY y)`, and let {lean}`π` be an optimal coupling of
+two probability measures. Then there are integrable potentials $`\varphi`, $`\psi` and sets $`A`,
+$`B` of full measure such that the dual constraint $`\varphi x + \psi y \le c (x, y)` holds on
+{forward_lean}`A ×ˢ B` and {lean}`π` is concentrated on the contact set of $`(\varphi, \psi)`.
+Feasibility cannot be required on all of $`X \times Y`; see the module docstring. -/
 theorem IsOptimalCoupling.exists_ae_mem_dualContactSet_of_le_add (h : IsOptimalCoupling c π μ ν)
     (hc : LowerSemicontinuous c) {cX : X → ℝ} {cY : Y → ℝ} (hcX : Integrable cX μ)
     (hcY : Integrable cY ν) (hle : ∀ x y, c (x, y) ≤ ENNReal.ofReal (cX x + cY y)) :
@@ -264,12 +274,13 @@ theorem IsOptimalCoupling.exists_ae_mem_dualContactSet_of_le_add (h : IsOptimalC
     hsum.mono fun z hz ↦ mem_dualContactSet_of_toReal_eq (hctop z) hz.symm⟩
   exact (ENNReal.ofReal_le_ofReal (hfeas x hx y hy)).trans_eq (ENNReal.ofReal_toReal (hctop _))
 
-/-- **Kantorovich dual attainment for costs with an integrable split upper bound.** Let `c` be a
+/-- *Kantorovich dual attainment for costs with an integrable split upper bound.* Let {lean}`c` be a
 lower semicontinuous cost on a product of Polish spaces with
-`c (x, y) ≤ ENNReal.ofReal (cX x + cY y)` for integrable `cX` and `cY`. Then there are integrable
-potentials `φ`, `ψ`, feasible on a product `A ×ˢ B` of sets of full measure, whose dual value is
-the optimal transport cost. By `TauCeti.ofReal_kantorovichDualValue_le_transportCost_of_null_compl`
-no such pair has a larger value, so the dual problem over this class is attained. -/
+{lean}`∀ x y, c (x, y) ≤ ENNReal.ofReal (cX x + cY y)` for integrable {lean}`cX` and {lean}`cY`.
+Then there are integrable potentials $`\varphi`, $`\psi`, feasible on a product
+{forward_lean}`A ×ˢ B` of sets of full measure, whose dual value is the optimal transport cost. By
+{name}`TauCeti.ofReal_kantorovichDualValue_le_transportCost_of_null_compl` no such pair has a larger
+value, so the dual problem over this class is attained. -/
 theorem exists_kantorovichDualValue_eq_of_le_add (hc : LowerSemicontinuous c) {cX : X → ℝ}
     {cY : Y → ℝ} (hcX : Integrable cX μ) (hcY : Integrable cY ν)
     (hle : ∀ x y, c (x, y) ≤ ENNReal.ofReal (cX x + cY y)) :

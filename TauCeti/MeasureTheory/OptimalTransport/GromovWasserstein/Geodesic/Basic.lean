@@ -7,53 +7,60 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.DynamicPlan
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics of the Gromov–Wasserstein space
 
-Let `(X, μ, ωX)` and `(Y, ν, ωY)` be measured kernels with values in a metric space `Z`, and let
-`π` be a plan on `X × Y`. Suppose that for `π ⊗ π`-almost every pair `q = ((x, y), (x', y'))` the
-curve `t ↦ g q t` is a geodesic segment of `Z` from `ωX (x, x')` to `ωY (y, y')`. Then the
-kernels `q ↦ g q t` on the carrier `(X × Y, π)` interpolate between the two measured kernels:
+Let $`(X, \mu, \omega_X)` and $`(Y, \nu, \omega_Y)` be measured kernels with values in a metric
+space $`Z`, and let $`\pi` be a plan on $`X \times Y`. Suppose that for $`\pi \otimes \pi`-almost
+every pair $`q = ((x, y), (x', y'))` the curve $`t \mapsto g q t` is a geodesic segment of $`Z` from
+$`\omega_X(x, x')` to $`\omega_Y(y, y')`. Then the kernels $`q \mapsto g q t` on the carrier
+$`(X \times Y, \pi)` interpolate between the two measured kernels:
 
-`GW_p (g · s, g · t) ≤ |s - t| * dis_p (π)`,
+$`\operatorname{GW}_p(g(\cdot, s), g(\cdot, t)) \le |s - t| \cdot \operatorname{dis}_p(\pi)`,
 
-because along the diagonal plan of `π` the discrepancy at `q` is exactly `|s - t|` times the
-discrepancy `edist (ωX (x, x')) (ωY (y, y'))` of the endpoints. At time `0` the interpolating kernel
-is the pullback of `ωX` along the first projection, hence at distance `0` from `(X, μ, ωX)`, and
-at time `1` it is at distance `0` from `(Y, ν, ωY)`.
+because along the diagonal plan of $`\pi` the discrepancy at $`q` is exactly $`|s - t|` times the
+discrepancy $`\operatorname{edist}(\omega_X(x, x'), \omega_Y(y, y'))` of the endpoints. At time $`0`
+the interpolating kernel is the pullback of $`\omega_X` along the first projection, hence at
+distance $`0` from $`(X, \mu, \omega_X)`, and at time $`1` it is at distance $`0` from
+$`(Y, \nu, \omega_Y)`.
 
-When `π` is an optimal coupling, `dis_p (π) = GW_p (X, Y)`, so on the quotient
-`GromovWassersteinSpace p Z` the classes of these kernels trace a constant-speed geodesic from the
-class of `(X, μ, ωX)` to the class of `(Y, ν, ωY)`; the triangle inequality turns the displacement
-bound into an equality. This needs a choice of geodesics in `Z` along which the interpolating
-kernels are almost-everywhere strongly measurable. On a complete separable geodesic target,
-`MeasureTheory.Measure.exists_measurable_ae_mem_geodesicPaths` chooses these geodesics relative
-to the law of the pair of kernel values, without requiring a global Borel choice.
-The companion module `Geodesic.Bicombing` treats supplied Borel or continuous bicombings.
+When $`\pi` is an optimal coupling, $`\operatorname{dis}_p(\pi) = \operatorname{GW}_p(X, Y)`, so on
+the quotient {forward}`TauCeti.GromovWassersteinSpace` of $`p` and $`Z` the classes of these kernels
+trace a constant-speed geodesic from the class of $`(X, \mu, \omega_X)` to the class of
+$`(Y, \nu, \omega_Y)`; the triangle inequality turns the displacement bound into an equality. This
+needs a choice of geodesics in $`Z` along which the interpolating kernels are almost-everywhere
+strongly measurable. On a complete separable geodesic target,
+{name}`MeasureTheory.Measure.exists_measurable_ae_mem_geodesicPaths` chooses these geodesics
+relative to the law of the pair of kernel values, without requiring a global Borel choice. The
+companion module on bicombings treats supplied Borel or continuous bicombings.
 
-The exponent `1 ≤ p ≤ ∞` is arbitrary, including `p = ∞`.
+The exponent $`1 \le p \le \infty` is arbitrary, including $`p = \infty`.
 
 ## Main results
 
-* `TauCeti.gromovWassersteinEDist_le_of_ae_isGeodesicSegment`: the displacement bound between
-  interpolating kernels.
-* `TauCeti.gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_fst` and
-  `TauCeti.gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_snd` from
-  `GromovWasserstein.Basic` identify the endpoints of the interpolation up to distance `0`.
-* `TauCeti.GromovWassersteinSpace.isGeodesicSpace_of_ae_isGeodesicSegment`: the reduction
-  criterion: `GromovWassersteinSpace p Z` is a geodesic space as soon as every coupling carries an
-  almost everywhere strongly measurable family of geodesic segments.
-* `TauCeti.GromovWassersteinSpace.instIsGeodesicSpace`: over a complete separable geodesic target,
-  `GromovWassersteinSpace p Z` is a geodesic space.
+* {forward}`TauCeti.gromovWassersteinEDist_le_of_ae_isGeodesicSegment`: the displacement bound
+  between interpolating kernels.
+* {name}`TauCeti.gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_fst` and
+  {name}`TauCeti.gromovWassersteinEDist_eq_zero_of_ae_eq_comp_prodMap_snd` from
+  {module}`TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic` identify the endpoints of
+  the interpolation up to distance $`0`.
+* {forward}`TauCeti.GromovWassersteinSpace.isGeodesicSpace_of_ae_isGeodesicSegment`: the reduction
+  criterion: {forward}`TauCeti.GromovWassersteinSpace` of $`p` and $`Z` is a geodesic space as soon
+  as every coupling carries an almost everywhere strongly measurable family of geodesic segments.
+* {forward}`TauCeti.GromovWassersteinSpace.instIsGeodesicSpace`: over a complete separable geodesic
+  target, {forward}`TauCeti.GromovWassersteinSpace` of $`p` and $`Z` is a geodesic space.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Theorem 45, geodesics by interpolation over an optimal coupling.
   The distance here uses the full distortion, without their factor of one half.
 * K.-T. Sturm, *The space of spaces: curvature bounds and gradient flows on the space of metric
-  measure spaces*, Mem. Amer. Math. Soc. 290 (2023), for the scalar case `Z = ℝ`.
+  measure spaces*, Mem. Amer. Math. Soc. 290 (2023), for the scalar case $`Z = \mathbb{R}`.
 -/
 
 public section
@@ -70,7 +77,7 @@ variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [PseudoMetricSp
   {g : (X × Y) × (X × Y) → ℝ → Z} {p : ℝ≥0∞}
 
 /-- The discrepancy of the endpoint kernels is a.e. strongly measurable as soon as the
-interpolating kernels at times `0` and `1` are, since it is their distance. -/
+interpolating kernels at times $`0` and $`1` are, since it is their distance. -/
 private theorem aestronglyMeasurable_dist_of_ae_isGeodesicSegment
     (hg : ∀ᵐ q ∂(π.prod π), IsGeodesicSegment (g q) (ωX (q.1.1, q.2.1)) (ωY (q.1.2, q.2.2)))
     (hgm : ∀ t ∈ Icc (0 : ℝ) 1, AEStronglyMeasurable (fun q ↦ g q t) (π.prod π)) :
@@ -80,10 +87,11 @@ private theorem aestronglyMeasurable_dist_of_ae_isGeodesicSegment
   filter_upwards [hg] with q hq
   rw [hq.source, hq.target]
 
-/-- **The displacement of interpolating kernels.** If `g q` is, for `π ⊗ π`-almost every `q`, a
-geodesic segment from `ωX (q.1.1, q.2.1)` to `ωY (q.1.2, q.2.2)`, and the kernels `g · t` are a.e.
-strongly measurable, then the kernels at times `s, t ∈ [0, 1]` on the carrier `(X × Y, π)` are at
-Gromov–Wasserstein distance at most `|s - t|` times the distortion of `π`. -/
+/-- *The displacement of interpolating kernels.* If $`g(q)` is, for $`\pi \otimes \pi`-almost every
+$`q`, a geodesic segment from $`\omega_X(q_{1,1}, q_{2,1})` to $`\omega_Y(q_{1,2}, q_{2,2})`, and
+the kernels $`g \cdot t` are a.e. strongly measurable, then the kernels at times $`s, t \in [0, 1]`
+on the carrier $`(X \times Y, \pi)` are at Gromov–Wasserstein distance at most $`|s - t|` times the
+distortion of {lean}`π`. -/
 theorem gromovWassersteinEDist_le_of_ae_isGeodesicSegment [SFinite π]
     (hg : ∀ᵐ q ∂(π.prod π), IsGeodesicSegment (g q) (ωX (q.1.1, q.2.1)) (ωY (q.1.2, q.2.2)))
     (hgm : ∀ t ∈ Icc (0 : ℝ) 1, AEStronglyMeasurable (fun q ↦ g q t) (π.prod π)) {s t : ℝ}
@@ -109,9 +117,9 @@ theorem gromovWassersteinEDist_le_of_ae_isGeodesicSegment [SFinite π]
   simp only [id_eq, Pi.smul_apply, smul_eq_mul, eNorm_eq_self, edist_dist, hq.dist_eq s hs t ht,
     Real.eNorm_of_nonneg (mul_nonneg (abs_nonneg _) dist_nonneg)]
 
-/-- An interpolating kernel has finite `p`-size whenever the first kernel has finite `p`-size
-about `z` and the plan has finite distortion: each value lies within the endpoint discrepancy of
-the value of the first kernel. -/
+/-- An interpolating kernel has finite {lean}`p`-size whenever the first kernel has finite
+{lean}`p`-size about {lean}`z` and the plan has finite distortion: each value lies within the
+endpoint discrepancy of the value of the first kernel. -/
 private theorem memLp_edist_of_ae_isGeodesicSegment [SFinite π] (hp : 1 ≤ p)
     (hπ : IsCoupling π μ ν)
     (hg : ∀ᵐ q ∂(π.prod π), IsGeodesicSegment (g q) (ωX (q.1.1, q.2.1)) (ωY (q.1.2, q.2.2)))
@@ -192,11 +200,11 @@ theorem isGeodesicSpace_of_ae_isGeodesicSegment
         ← ENNReal.toReal_ofReal (sub_nonneg.2 hst), ← ENNReal.toReal_mul]
       exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hdis) hle
 
-/-- **The Gromov–Wasserstein space over a Polish geodesic target is geodesic.** Over a complete
-separable geodesic metric space `Z`, any two weak-isomorphism classes of measured kernels are
-joined by a geodesic segment of `GromovWassersteinSpace p Z`, for every `1 ≤ p ≤ ∞`. It is traced
-by interpolating the two kernels along geodesics of `Z` chosen measurably relative to an optimal
-coupling. -/
+/-- *The Gromov–Wasserstein space over a Polish geodesic target is geodesic.* Over a complete
+separable geodesic metric space {lean}`Z`, any two weak-isomorphism classes of measured kernels are
+joined by a geodesic segment of {lean}`GromovWassersteinSpace p Z`, for every $`1 \le p \le \infty`.
+It is traced by interpolating the two kernels along geodesics of {lean}`Z` chosen measurably
+relative to an optimal coupling. -/
 instance instIsGeodesicSpace [CompleteSpace Z] [SecondCountableTopology Z] [IsGeodesicSpace Z] :
     IsGeodesicSpace (GromovWassersteinSpace.{u} p Z) := by
   borelize Z

@@ -9,82 +9,89 @@ public import TauCeti.Data.Matrix.Scaling.Basic
 public import TauCeti.InformationTheory.KullbackLeibler.Variational
 public import TauCeti.MeasureTheory.OptimalTransport.Entropic.SchroedingerSystem
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for entropic optimal transport
 
-The entropically regularised transport problem `TauCeti.entropicTransportCost c ε μ ν` minimises
-`∫ c dπ + ε * klDiv π (μ ⊗ ν)` over the couplings `π` of `μ` and `ν`. Its dual problem maximises,
-over pairs of real potentials `φ` on `X` and `ψ` on `Y`, the value
+The entropically regularised transport problem
+{forward_lean}`TauCeti.entropicTransportCost c ε μ ν` minimises
+$`\int c \, d\pi + \varepsilon \cdot \operatorname{klDiv}(\pi, \mu \otimes \nu)` over the couplings
+$`\pi` of $`\mu` and $`\nu`. Its dual problem maximises, over pairs of real potentials $`\varphi` on
+$`X` and $`\psi` on $`Y`, the value
 
-`∫ φ dμ + ∫ ψ dν - ε * ∫ (exp ((φ(x) + ψ(y) - c(x, y)) / ε) - 1) d(μ ⊗ ν)`,
+$`\int \varphi \, d\mu + \int \psi \, d\nu - \varepsilon \cdot \int (\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon) - 1) \, d(\mu \otimes \nu)`,
 
-which is `TauCeti.entropicDualValue c ε μ ν φ ψ`. The Gibbs factor
-`exp ((φ(x) + ψ(y) - c(x, y)) / ε)`, which is `TauCeti.entropicGibbsFactor c ε φ ψ`, is read with
-`exp (-∞) = 0`, so it vanishes where the cost is infinite. Unlike the Kantorovich dual problem,
-the dual problem has no constraint: the condition `φ(x) + ψ(y) ≤ c(x, y)` is replaced by an
-exponential penalty.
+which is {forward_lean}`TauCeti.entropicDualValue c ε μ ν φ ψ`. The Gibbs factor
+$`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)`, which is
+{forward_lean}`TauCeti.entropicGibbsFactor c ε φ ψ`, is read with $`\exp (-\infty) = 0`, so it
+vanishes where the cost is infinite. Unlike the Kantorovich dual problem, the dual problem has no
+constraint: the condition $`\varphi(x) + \psi(y) \le c(x, y)` is replaced by an exponential penalty.
 
 Weak duality is the integrated Fenchel–Young inequality for relative entropy
-(`TauCeti.ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv`), applied to the coupling
-`π` and the Gibbs exponent `(φ(x) + ψ(y) - c(x, y)) / ε`, which is finite `π`-almost everywhere
-when `π` has finite cost. Its equality case says that a coupling of finite regularised cost and a
-pair of potentials have the same value exactly when the Gibbs factor is the density of the
-coupling against `μ ⊗ ν`, that is, when the potentials solve the Schrödinger system and the
-coupling is the corresponding Gibbs plan. For a bounded cost,
-`TauCeti.exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost` solves that system,
-so the dual problem is attained with no duality gap, and its maximisers are unique up to one
+({name}`TauCeti.ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv`), applied to the
+coupling $`\pi` and the Gibbs exponent $`(\varphi(x) + \psi(y) - c(x, y)) / \varepsilon`, which is
+finite $`\pi`-almost everywhere when $`\pi` has finite cost. Its equality case says that a coupling
+of finite regularised cost and a pair of potentials have the same value exactly when the Gibbs
+factor is the density of the coupling against $`\mu \otimes \nu`, that is, when the potentials solve
+the Schrödinger system and the coupling is the corresponding Gibbs plan. For a bounded cost,
+{name}`TauCeti.exists_isCoupling_lintegral_add_mul_klDiv_eq_entropicTransportCost` solves that
+system, so the dual problem is attained with no duality gap, and its maximisers are unique up to one
 additive constant.
 
 ## Main definitions
 
-* `TauCeti.entropicGibbsFactor c ε φ ψ`: the Gibbs factor `exp ((φ(x) + ψ(y) - c(x, y)) / ε)`,
-  read as `0` where the cost is infinite.
-* `TauCeti.entropicGibbsKernel c ε`: the Gibbs kernel `exp (-c(x, y) / ε)`, read as `0` where
-  the cost is infinite; every Gibbs factor is this kernel multiplied by the exponentials of the
-  two potentials.
-* `TauCeti.entropicDualValue c ε μ ν φ ψ`: the value of the dual problem at the potentials `φ`
-  and `ψ`.
+* {forward_lean}`TauCeti.entropicGibbsFactor c ε φ ψ`: the Gibbs factor
+  $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)`, read as $`0` where the cost is infinite.
+* {forward_lean}`TauCeti.entropicGibbsKernel c ε`: the Gibbs kernel
+  $`\exp (-c(x, y) / \varepsilon)`, read as $`0` where the cost is infinite; every Gibbs factor is
+  this kernel multiplied by the exponentials of the two potentials.
+* {forward_lean}`TauCeti.entropicDualValue c ε μ ν φ ψ`: the value of the dual problem at the
+  potentials $`\varphi` and $`\psi`.
 
 ## Main statements
 
-* `TauCeti.continuous_entropicGibbsKernel`, `TauCeti.continuous_of_continuous_entropicGibbsKernel`,
-  and `TauCeti.exists_le_of_continuous_entropicGibbsKernel`: continuity of a finite-valued cost at
-  positive temperature is equivalent to continuity of its Gibbs kernel, and on compact spaces gives
-  a finite upper bound on the cost.
-* `TauCeti.IsCoupling.ofReal_entropicDualValue_le_lintegral_add_mul_klDiv` and
-  `TauCeti.ofReal_entropicDualValue_le_entropicTransportCost`: weak duality, for a finite source
-  measure and an almost everywhere measurable cost.
-* `TauCeti.IsCoupling.entropicDualValue_eq_toReal_lintegral_add_mul_klDiv_iff`: complementary
-  slackness; a coupling of finite regularised cost and a pair of potentials have the same value
-  exactly when the coupling has the Gibbs factor as density against `μ ⊗ ν`.
-* `TauCeti.IsCoupling.exists_ae_eq_add_const_of_entropicDualValue_eq`: for a cost finite
-  `μ ⊗ ν`-almost everywhere, two pairs of potentials whose values equal the regularised cost of a
-  common coupling differ by one additive constant.
-* `TauCeti.exists_entropicDualValue_eq_toReal_entropicTransportCost` and
-  `TauCeti.isGreatest_entropicDualValue_integrable`: strong duality with dual attainment by bounded
-  measurable potentials, for a bounded measurable cost and probability measures.
-* `TauCeti.exists_ae_eq_add_const_of_entropicDualValue_eq_toReal_entropicTransportCost`: for a
-  bounded measurable cost, the dual maximisers are unique up to one additive constant.
+* {forward}`TauCeti.continuous_entropicGibbsKernel`,
+  {forward}`TauCeti.continuous_of_continuous_entropicGibbsKernel`, and
+  {forward}`TauCeti.exists_le_of_continuous_entropicGibbsKernel`: continuity of a finite-valued cost
+  at positive temperature is equivalent to continuity of its Gibbs kernel, and on compact spaces
+  gives a finite upper bound on the cost.
+* {forward}`TauCeti.IsCoupling.ofReal_entropicDualValue_le_lintegral_add_mul_klDiv` and
+  {forward}`TauCeti.ofReal_entropicDualValue_le_entropicTransportCost`: weak duality, for a finite
+  source measure and an almost everywhere measurable cost.
+* {forward}`TauCeti.IsCoupling.entropicDualValue_eq_toReal_lintegral_add_mul_klDiv_iff`:
+  complementary slackness; a coupling of finite regularised cost and a pair of potentials have the
+  same value exactly when the coupling has the Gibbs factor as density against $`\mu \otimes \nu`.
+* {forward}`TauCeti.IsCoupling.exists_ae_eq_add_const_of_entropicDualValue_eq`: for a cost finite
+  $`\mu \otimes \nu`-almost everywhere, two pairs of potentials whose values equal the regularised
+  cost of a common coupling differ by one additive constant.
+* {forward}`TauCeti.exists_entropicDualValue_eq_toReal_entropicTransportCost` and
+  {forward}`TauCeti.isGreatest_entropicDualValue_integrable`: strong duality with dual attainment by
+  bounded measurable potentials, for a bounded measurable cost and probability measures.
+* {forward}`TauCeti.exists_ae_eq_add_const_of_entropicDualValue_eq_toReal_entropicTransportCost`:
+  for a bounded measurable cost, the dual maximisers are unique up to one additive constant.
 
 ## Implementation notes
 
-The cost is extended-nonnegative, as for `TauCeti.entropicTransportCost`. The Gibbs factor is the
-indicator of the set `{z | c z ≠ ∞}` applied to `exp ((φ(x) + ψ(y) - (c z).toReal) / ε)`, which
-is the extended-real value `exp ((φ(x) + ψ(y) - c(x, y)) / ε)` everywhere. Both integrals in the
-dual value are Bochner integrals, so the theorems assume that the potentials are integrable and
-that the Gibbs factor is integrable against `μ ⊗ ν`.
+The cost is extended-nonnegative, as for {name}`TauCeti.entropicTransportCost`. The Gibbs factor is
+the indicator of the set $`\{z \mid c(z) \ne \infty\}` applied to
+$`\exp ((\varphi(x) + \psi(y) - \operatorname{toReal}(c(z))) / \varepsilon)`, which is the
+extended-real value $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` everywhere. Both
+integrals in the dual value are Bochner integrals, so the theorems assume that the potentials are
+integrable and that the Gibbs factor is integrable against $`\mu \otimes \nu`.
 
-The uniqueness of the potentials needs the cost to be finite `μ ⊗ ν`-almost everywhere: where the
-cost is infinite the Gibbs factor carries no information about the potentials.
+The uniqueness of the potentials needs the cost to be finite $`\mu \otimes \nu`-almost everywhere:
+where the cost is infinite the Gibbs factor carries no information about the potentials.
 
 ## References
 
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, Columbia University, 2021,
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, Columbia University, 2021,
   for the dual problem of entropic optimal transport and its relation to the Schrödinger
   potentials.
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11
-  (2019), Chapter 4, for the dual of the regularised problem with reference `μ ⊗ ν`.
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11
+  (2019), Chapter 4, for the dual of the regularised problem with reference $`\mu \otimes \nu`.
 -/
 
 public section
@@ -100,10 +107,10 @@ variable {X Y : Type*} {c : X × Y → ℝ≥0∞} {ε : ℝ≥0} {φ φ' : X �
 
 /-! ### The Gibbs factor -/
 
-/-- The Gibbs factor `exp ((φ(x) + ψ(y) - c(x, y)) / ε)` of the potentials `φ` and `ψ`, read with
-`exp (-∞) = 0`: it is `0` where the cost is infinite. A coupling and a pair of potentials close
-the entropic duality gap exactly when the Gibbs factor is the density of the coupling against
-`μ ⊗ ν`. -/
+/-- The Gibbs factor $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` of the potentials
+{lean}`φ` and {lean}`ψ`, read with $`\exp (-\infty) = 0`: it is $`0` where the cost is infinite. A
+coupling and a pair of potentials close the entropic duality gap exactly when the Gibbs factor is
+the density of the coupling against $`\mu \otimes \nu`. -/
 def entropicGibbsFactor (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (φ : X → ℝ) (ψ : Y → ℝ) : X × Y → ℝ :=
   {z | c z ≠ ∞}.indicator fun z ↦ Real.exp ((φ z.1 + ψ z.2 - (c z).toReal) / ε)
 
@@ -154,8 +161,8 @@ section Measurable
 
 variable [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
 
-/-- Replacing the potentials by `μ`- and `ν`-almost everywhere equal ones changes the Gibbs
-factor only on a `μ ⊗ ν`-null set. -/
+/-- Replacing the potentials by {lean}`μ`- and {lean}`ν`-almost everywhere equal ones changes the
+Gibbs factor only on a $`\mu \otimes \nu`-null set. -/
 theorem entropicGibbsFactor_congr_ae (hφ : φ =ᵐ[μ] φ') (hψ : ψ =ᵐ[ν] ψ') :
     entropicGibbsFactor c ε φ ψ =ᵐ[μ.prod ν] entropicGibbsFactor c ε φ' ψ' := by
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae hφ,
@@ -169,9 +176,9 @@ theorem measurable_entropicGibbsFactor (hc : Measurable c) (hφ : Measurable φ)
     (hψ : Measurable ψ) : Measurable (entropicGibbsFactor c ε φ ψ) :=
   Measurable.indicator (by fun_prop) (hc (measurableSet_singleton ∞).compl)
 
-/-- For finite measures, a measurable cost and measurable potentials bounded above by `Cφ` and
-`Cψ`, the Gibbs factor is integrable against `μ ⊗ ν`: it is at most `exp ((Cφ + Cψ) / ε)`, since
-the cost is nonnegative. -/
+/-- For finite measures, a measurable cost and measurable potentials bounded above by {lean}`Cφ` and
+{lean}`Cψ`, the Gibbs factor is integrable against $`\mu \otimes \nu`: it is at most
+{lean}`Real.exp ((Cφ + Cψ) / ε)`, since the cost is nonnegative. -/
 theorem integrable_entropicGibbsFactor_of_le [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hc : Measurable c) {Cφ Cψ : ℝ} (hφ : Measurable φ) (hψ : Measurable ψ)
     (hφC : ∀ x, φ x ≤ Cφ) (hψC : ∀ y, ψ y ≤ Cψ) :
@@ -190,10 +197,10 @@ end Measurable
 
 /-! ### The Gibbs kernel -/
 
-/-- The Gibbs kernel `exp (-c(x, y) / ε)` of the cost `c` at temperature `ε`, read with
-`exp (-∞) = 0`: it is `0` where the cost is infinite. It is the Gibbs factor of the zero
-potentials, and every Gibbs factor is the Gibbs kernel multiplied by the exponentials of the two
-potentials (`TauCeti.entropicGibbsFactor_apply`). -/
+/-- The Gibbs kernel $`\exp (-c(x, y) / \varepsilon)` of the cost {lean}`c` at temperature
+{lean}`ε`, read with $`\exp (-\infty) = 0`: it is $`0` where the cost is infinite. It is the Gibbs
+factor of the zero potentials, and every Gibbs factor is the Gibbs kernel multiplied by the
+exponentials of the two potentials ({forward}`TauCeti.entropicGibbsFactor_apply`). -/
 def entropicGibbsKernel (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (x : X) (y : Y) : ℝ :=
   entropicGibbsFactor c ε 0 0 (x, y)
 
@@ -203,7 +210,7 @@ theorem entropicGibbsKernel_def (x : X) (y : Y) :
     entropicGibbsKernel c ε x y = entropicGibbsFactor c ε 0 0 (x, y) :=
   (rfl)
 
-/-- Where the cost is finite, the Gibbs kernel is `exp (-c(x, y) / ε)`. -/
+/-- Where the cost is finite, the Gibbs kernel is $`\exp (-c(x, y) / \varepsilon)`. -/
 @[simp]
 theorem entropicGibbsKernel_of_ne_top {x : X} {y : Y} (hz : c (x, y) ≠ ∞) :
     entropicGibbsKernel c ε x y = Real.exp (-(c (x, y)).toReal / ε) := by
@@ -220,8 +227,8 @@ theorem entropicGibbsKernel_of_eq_top {x : X} {y : Y} (hz : c (x, y) = ∞) :
 theorem entropicGibbsKernel_nonneg (x : X) (y : Y) : 0 ≤ entropicGibbsKernel c ε x y :=
   entropicGibbsFactor_nonneg _
 
-/-- The Gibbs factor of the potentials `φ` and `ψ` is the Gibbs kernel multiplied by
-`exp (φ(x) / ε)` and `exp (ψ(y) / ε)`. -/
+/-- The Gibbs factor of the potentials {lean}`φ` and {lean}`ψ` is the Gibbs kernel multiplied by
+$`\exp (\varphi(x) / \varepsilon)` and $`\exp (\psi(y) / \varepsilon)`. -/
 theorem entropicGibbsFactor_apply (φ : X → ℝ) (ψ : Y → ℝ) (x : X) (y : Y) :
     entropicGibbsFactor c ε φ ψ (x, y) =
       Real.exp (φ x / ε) * entropicGibbsKernel c ε x y * Real.exp (ψ y / ε) := by
@@ -251,8 +258,8 @@ theorem continuous_entropicGibbsKernel [TopologicalSpace X] [TopologicalSpace Y]
   rw [h]
   exact ((ENNReal.continuousOn_toReal.comp_continuous hc hfin).neg.div_const _).rexp
 
-/-- When `c` avoids `∞` and `ε ≠ 0`, continuity of the Gibbs kernel `exp (-c / ε)` forces `c`
-itself to be continuous. -/
+/-- When {lean}`c` avoids $`\infty` and $`\varepsilon \ne 0`, continuity of the Gibbs kernel
+$`\exp (-c / \varepsilon)` forces {lean}`c` itself to be continuous. -/
 theorem continuous_of_continuous_entropicGibbsKernel [TopologicalSpace X] [TopologicalSpace Y]
     (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
     (hkc : Continuous (Function.uncurry (entropicGibbsKernel c ε))) : Continuous c := by
@@ -269,7 +276,7 @@ theorem continuous_of_continuous_entropicGibbsKernel [TopologicalSpace X] [Topol
   exact ENNReal.continuous_ofReal.comp (continuous_const.mul (hkc.log hne))
 
 /-- On compact spaces, a finite-valued cost whose Gibbs kernel is continuous at positive
-temperature is bounded above by a finite `ℝ≥0` constant. -/
+temperature is bounded above by a finite $`\mathbb{R}\ge0` constant. -/
 theorem exists_le_of_continuous_entropicGibbsKernel [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace Y] [CompactSpace Y] (hfin : ∀ z, c z ≠ ∞) (hε : ε ≠ 0)
     (hkc : Continuous (Function.uncurry (entropicGibbsKernel c ε))) : ∃ B : ℝ≥0, ∀ z, c z ≤ B :=
@@ -315,11 +322,13 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 
 /-! ### The dual value -/
 
-/-- The value of the dual problem of entropic optimal transport at the potentials `φ` and `ψ`:
-`∫ φ dμ + ∫ ψ dν - ε * ∫ (exp ((φ(x) + ψ(y) - c(x, y)) / ε) - 1) d(μ ⊗ ν)`, where the Gibbs factor
-`exp ((φ(x) + ψ(y) - c(x, y)) / ε)` is `TauCeti.entropicGibbsFactor c ε φ ψ`, which is `0` where
-the cost is infinite. The duality theorems assume a positive temperature `ε` and require both
-potentials and the Gibbs factor to be integrable. -/
+/-- The value of the dual problem of entropic optimal transport at the potentials {lean}`φ` and
+{lean}`ψ`:
+$`\int \varphi \, d\mu + \int \psi \, d\nu - \varepsilon \cdot \int (\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon) - 1) \, d(\mu \otimes \nu)`,
+where the Gibbs factor $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` is
+{lean}`TauCeti.entropicGibbsFactor c ε φ ψ`, which is $`0` where the cost is infinite. The duality
+theorems assume a positive temperature {lean}`ε` and require both potentials and the Gibbs factor to
+be integrable. -/
 def entropicDualValue (c : X × Y → ℝ≥0∞) (ε : ℝ≥0) (μ : Measure X) (ν : Measure Y) (φ : X → ℝ)
     (ψ : Y → ℝ) : ℝ :=
   kantorovichDualValue μ ν φ ψ - ε * ∫ z, (entropicGibbsFactor c ε φ ψ z - 1) ∂μ.prod ν
@@ -331,8 +340,8 @@ theorem entropicDualValue_def :
       kantorovichDualValue μ ν φ ψ - ε * ∫ z, (entropicGibbsFactor c ε φ ψ z - 1) ∂μ.prod ν :=
   (rfl)
 
-/-- The entropic dual value only depends on the `μ`- and `ν`-almost everywhere classes of the
-potentials. -/
+/-- The entropic dual value only depends on the {lean}`μ`- and {lean}`ν`-almost everywhere classes
+of the potentials. -/
 theorem entropicDualValue_congr_ae (hφ : φ =ᵐ[μ] φ') (hψ : ψ =ᵐ[ν] ψ') :
     entropicDualValue c ε μ ν φ ψ = entropicDualValue c ε μ ν φ' ψ' := by
   rw [entropicDualValue_def, entropicDualValue_def, kantorovichDualValue_def,
@@ -360,7 +369,7 @@ theorem entropicDualValue_comp_swap [SFinite μ] [SFinite ν] :
   ring
 
 /-- The Gibbs factor of a Gibbs coupling of probability laws is a probability density against
-`μ ⊗ ν`: its integral is `1`. -/
+$`\mu \otimes \nu`: its integral is $`1`. -/
 theorem IsCoupling.integral_entropicGibbsFactor_eq_one [IsProbabilityMeasure μ]
     (hπ : IsCoupling π μ ν)
     (hπeq : π = (μ.prod ν).withDensity fun z ↦
@@ -391,9 +400,9 @@ theorem IsCoupling.entropicDualValue_eq_of_eq_withDensity [IsProbabilityMeasure 
 
 /-! ### Weak duality and complementary slackness -/
 
-/-- Against a coupling `π`, the entropic dual value is `ε` times the variational objective
-`∫ f dπ - ∫ (exp f - 1) d(μ ⊗ ν)` of the Gibbs exponent `f = (φ ⊕ ψ - c) / ε`, plus the cost
-of `π`. -/
+/-- Against a coupling {lean}`π`, the entropic dual value is {lean}`ε` times the variational
+objective $`\int f \, d\pi - \int (\exp(f) - 1) \, d(\mu \otimes \nu)` of the Gibbs exponent
+$`f = (\varphi \oplus \psi - c) / \varepsilon`, plus the cost of {lean}`π`. -/
 private theorem IsCoupling.entropicDualValue_eq (hπ : IsCoupling π μ ν) (hε : ε ≠ 0)
     (hφ : Integrable φ μ) (hψ : Integrable ψ ν) (hc : Integrable (fun z ↦ (c z).toReal) π) :
     entropicDualValue c ε μ ν φ ψ =
@@ -405,7 +414,7 @@ private theorem IsCoupling.entropicDualValue_eq (hπ : IsCoupling π μ ν) (hε
   field_simp
   ring
 
-/-- **Weak duality for entropic optimal transport, against a fixed coupling.** For a finite source
+/-- *Weak duality for entropic optimal transport, against a fixed coupling.* For a finite source
 measure, an almost everywhere measurable cost and a positive temperature, the positive part of the
 entropic dual value of integrable potentials is at most the regularised cost of every coupling. -/
 theorem IsCoupling.ofReal_entropicDualValue_le_lintegral_add_mul_klDiv [IsFiniteMeasure μ]
@@ -429,7 +438,7 @@ theorem IsCoupling.ofReal_entropicDualValue_le_lintegral_add_mul_klDiv [IsFinite
   exact ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv
     ((ae_lt_top' hcπ hcost).mono fun _ hz ↦ hz.ne) hf hexp
 
-/-- **Weak duality for entropic optimal transport.** For a finite source measure, an almost
+/-- *Weak duality for entropic optimal transport.* For a finite source measure, an almost
 everywhere measurable cost and a positive temperature, the positive part of the entropic dual
 value of integrable potentials is at most the regularised transport cost. -/
 theorem ofReal_entropicDualValue_le_entropicTransportCost [IsFiniteMeasure μ]
@@ -439,7 +448,7 @@ theorem ofReal_entropicDualValue_le_entropicTransportCost [IsFiniteMeasure μ]
   le_entropicTransportCost fun _ hπ ↦
     hπ.ofReal_entropicDualValue_le_lintegral_add_mul_klDiv hc hε hφ hψ hexp
 
-/-- **Weak duality for entropic optimal transport, in real form.** When the regularised transport
+/-- *Weak duality for entropic optimal transport, in real form.* When the regularised transport
 cost is finite, it bounds the entropic dual value of integrable potentials. -/
 theorem entropicDualValue_le_toReal_entropicTransportCost [IsFiniteMeasure μ]
     (h : entropicTransportCost c ε μ ν ≠ ∞) (hc : AEMeasurable c (μ.prod ν)) (hε : ε ≠ 0)
@@ -449,11 +458,12 @@ theorem entropicDualValue_le_toReal_entropicTransportCost [IsFiniteMeasure μ]
   (ENNReal.ofReal_le_iff_le_toReal h).1
     (ofReal_entropicDualValue_le_entropicTransportCost hc hε hφ hψ hexp)
 
-/-- **Complementary slackness for entropic optimal transport.** Let `π` be a coupling of finite
-regularised cost, and `φ`, `ψ` integrable potentials with integrable Gibbs factor. Then the
-entropic dual value of `φ` and `ψ` equals the regularised cost of `π` exactly when `π` has density
-`exp ((φ(x) + ψ(y) - c(x, y)) / ε)` against `μ ⊗ ν`, read as `0` where the cost is infinite. By
-weak duality, `π` is then an optimal plan and `(φ, ψ)` a maximiser of the dual problem. -/
+/-- *Complementary slackness for entropic optimal transport.* Let {lean}`π` be a coupling of finite
+regularised cost, and {lean}`φ`, {lean}`ψ` integrable potentials with integrable Gibbs factor. Then
+the entropic dual value of {lean}`φ` and {lean}`ψ` equals the regularised cost of {lean}`π` exactly
+when {lean}`π` has density $`\exp ((\varphi(x) + \psi(y) - c(x, y)) / \varepsilon)` against
+$`\mu \otimes \nu`, read as $`0` where the cost is infinite. By weak duality, {lean}`π` is then an
+optimal plan and $`(\varphi, \psi)` a maximiser of the dual problem. -/
 theorem IsCoupling.entropicDualValue_eq_toReal_lintegral_add_mul_klDiv_iff [IsFiniteMeasure μ]
     (hπ : IsCoupling π μ ν) (hc : AEMeasurable c (μ.prod ν)) (hε : ε ≠ 0) (hφ : Integrable φ μ)
     (hψ : Integrable ψ ν) (hexp : Integrable (entropicGibbsFactor c ε φ ψ) (μ.prod ν))
@@ -483,10 +493,10 @@ theorem IsCoupling.entropicDualValue_eq_toReal_lintegral_add_mul_klDiv_iff [IsFi
     rw [h]
     ring
 
-/-- **Uniqueness of the entropic potentials.** For a nonzero finite source measure and a cost
-finite `μ ⊗ ν`-almost everywhere, two pairs of potentials whose entropic dual values both equal
-the finite regularised cost of a common coupling `π` differ by one additive constant, `μ`- and
-`ν`-almost everywhere: `φ = φ' + a` and `ψ = ψ' - a`. -/
+/-- *Uniqueness of the entropic potentials.* For a nonzero finite source measure and a cost finite
+$`\mu \otimes \nu`-almost everywhere, two pairs of potentials whose entropic dual values both equal
+the finite regularised cost of a common coupling {lean}`π` differ by one additive constant,
+{lean}`μ`- and {lean}`ν`-almost everywhere: $`\varphi = \varphi' + a` and $`\psi = \psi' - a`. -/
 theorem IsCoupling.exists_ae_eq_add_const_of_entropicDualValue_eq
     [IsFiniteMeasure μ] (hμ : μ ≠ 0) (hπ : IsCoupling π μ ν) (hc : AEMeasurable c (μ.prod ν))
     (hcfin : ∀ᵐ z ∂μ.prod ν, c z ≠ ∞) (hε : ε ≠ 0)
@@ -527,7 +537,7 @@ section Bounded
 
 variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {B : ℝ≥0}
 
-/-- **Strong entropic duality for a bounded cost, with attainment.** For probability measures, a
+/-- *Strong entropic duality for a bounded cost, with attainment.* For probability measures, a
 bounded measurable cost and a positive temperature, the dual problem is attained by bounded
 measurable potentials, with value the regularised transport cost. -/
 theorem exists_entropicDualValue_eq_toReal_entropicTransportCost (hc : Measurable c)
@@ -549,7 +559,7 @@ theorem exists_entropicDualValue_eq_toReal_entropicTransportCost (hc : Measurabl
   rwa [entropicGibbsFactor_eq_exp_of_forall_ne_top fun z ↦
     ne_top_of_le_ne_top ENNReal.coe_ne_top (hcB z)]
 
-/-- **Strong entropic duality for a bounded cost.** For probability measures, a bounded
+/-- *Strong entropic duality for a bounded cost.* For probability measures, a bounded
 measurable cost and a positive temperature, the regularised transport cost is the greatest
 entropic dual value of integrable potentials with integrable Gibbs factor. -/
 theorem isGreatest_entropicDualValue_integrable (hc : Measurable c) (hcB : ∀ z, c z ≤ B)
@@ -568,10 +578,10 @@ theorem isGreatest_entropicDualValue_integrable (hc : Measurable c) (hcB : ∀ z
   exact entropicDualValue_le_toReal_entropicTransportCost
     (entropicTransportCost_ne_top_of_ae_le (ae_of_all _ hcB) ε) hc.aemeasurable hε hφ' hψ' hexp'
 
-/-- **Uniqueness of the entropic dual maximisers for a bounded cost.** For probability measures,
+/-- *Uniqueness of the entropic dual maximisers for a bounded cost.* For probability measures,
 a bounded measurable cost and a positive temperature, two pairs of integrable potentials whose
 entropic dual values both equal the regularised transport cost differ by one additive constant,
-`μ`- and `ν`-almost everywhere. -/
+{lean}`μ`- and {lean}`ν`-almost everywhere. -/
 theorem exists_ae_eq_add_const_of_entropicDualValue_eq_toReal_entropicTransportCost
     (hc : Measurable c) (hcB : ∀ z, c z ≤ B) (hε : ε ≠ 0) (hφ : Integrable φ μ)
     (hψ : Integrable ψ ν) (hexp : Integrable (entropicGibbsFactor c ε φ ψ) (μ.prod ν))

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedMeasure
 public import TauCeti.MeasureTheory.OptimalTransport.Cost.Partial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relaxation under integrable marginal envelopes
@@ -22,9 +25,9 @@ The resulting quantitative completion estimate proves equality of the two primal
 This does not assert equality for arbitrary extended-valued Borel costs.
 
 The same envelope makes the cost uniformly integrable over all plans whose marginals are dominated
-by `μ` and `ν`, couplings included (`TauCeti.exists_forall_setLIntegral_le_of_le_split`): by
-Markov's inequality the region where the cost exceeds a level `R` has small mass for every such
-plan once `R` is large.
+by $`\mu` and $`\nu`, couplings included
+({forward}`TauCeti.exists_forall_setLIntegral_le_of_le_split`): by Markov's inequality the region
+where the cost exceeds a level $`R` has small mass for every such plan once $`R` is large.
 
 ## References
 
@@ -78,11 +81,11 @@ theorem exists_lintegral_le_mul_mass_add_of_le_split
     _ = (A + B : ℝ≥0) * ρ univ + η := by
       rw [ENNReal.coe_add, add_mul, ENNReal.add_halves]
 
-/-- **Envelope-dominated costs are uniformly integrable over plans with dominated marginals.** If
-the cost is bounded by a split envelope with finite marginal integrals, then for every `η > 0`
-there is a level `R` such that every plan whose marginals are dominated by `μ` and `ν`, in
-particular every coupling of `μ` and `ν`, spends at most `η` of its cost where the cost is at
-least `R`. -/
+/-- *Envelope-dominated costs are uniformly integrable over plans with dominated marginals.* If the
+cost is bounded by a split envelope with finite marginal integrals, then for every $`\eta > 0` there
+is a level $`R` such that every plan whose marginals are dominated by {lean}`μ` and {lean}`ν`, in
+particular every coupling of {lean}`μ` and {lean}`ν`, spends at most {lean}`η` of its cost where the
+cost is at least $`R`. -/
 theorem exists_forall_setLIntegral_le_of_le_split
     (ha : AEMeasurable a μ) (hb : AEMeasurable b ν)
     (haint : ∫⁻ x, a x ∂μ ≠ ∞) (hbint : ∫⁻ y, b y ∂ν ≠ ∞)
@@ -132,8 +135,8 @@ theorem exists_forall_setLIntegral_le_of_le_split
     _ = η := ENNReal.add_halves η
 
 /-- For an integrable split upper envelope, completion of a partial plan costs at most
-`C * ε + η`, with `C` depending only on the envelope and the positive error `η`.
-This estimate is uniform over all permitted deficits `ε`. -/
+$`C \cdot \varepsilon + \eta`, with $`C` depending only on the envelope and the positive error
+{lean}`η`. This estimate is uniform over all permitted deficits $`\varepsilon`. -/
 theorem exists_transportCost_le_partialTransportCost_add_of_le_split [IsFiniteMeasure μ]
     (hmass : μ univ = ν univ) (ha : AEMeasurable a μ) (hb : AEMeasurable b ν)
     (haint : ∫⁻ x, a x ∂μ ≠ ∞) (hbint : ∫⁻ y, b y ∂ν ≠ ∞)
@@ -144,10 +147,10 @@ theorem exists_transportCost_le_partialTransportCost_add_of_le_split [IsFiniteMe
     ha hb haint hbint hc hη
   exact ⟨C, fun _ ↦ transportCost_le_partialTransportCost_add_of_lintegral_le hmass hC⟩
 
-/-- **Relaxation preserves transport under an integrable split upper envelope.**
-For finite measures of equal mass, discarding arbitrarily small amounts of mass does not
-change the transport value if the cost is bounded by `a x + b y`, with both marginal
-integrals finite. No measurability hypothesis is imposed on the cost itself. -/
+/-- *Relaxation preserves transport under an integrable split upper envelope.* For finite measures
+of equal mass, discarding arbitrarily small amounts of mass does not change the transport value if
+the cost is bounded by {lean}`fun (x : X) (y : Y) => a x + b y`, with both marginal integrals
+finite. No measurability hypothesis is imposed on the cost itself. -/
 theorem relaxedTransportCost_eq_transportCost_of_le_split [IsFiniteMeasure μ]
     (hmass : μ univ = ν univ) (ha : AEMeasurable a μ) (hb : AEMeasurable b ν)
     (haint : ∫⁻ x, a x ∂μ ≠ ∞) (hbint : ∫⁻ y, b y ∂ν ≠ ∞)
@@ -157,8 +160,8 @@ theorem relaxedTransportCost_eq_transportCost_of_le_split [IsFiniteMeasure μ]
     le_relaxedTransportCost_of_forall_exists_le_add fun _ hη ↦
       exists_transportCost_le_partialTransportCost_add_of_le_split hmass ha hb haint hbint hc hη
 
-/-- **Relaxation preserves bounded-cost transport.** This is the constant-envelope case of
-`relaxedTransportCost_eq_transportCost_of_le_split`: for finite equal-mass measures and a
+/-- *Relaxation preserves bounded-cost transport.* This is the constant-envelope case of
+{name}`relaxedTransportCost_eq_transportCost_of_le_split`: for finite equal-mass measures and a
 uniformly bounded nonnegative cost, the relaxed and ordinary primal values coincide. -/
 theorem relaxedTransportCost_eq_transportCost_of_bounded [IsFiniteMeasure μ]
     (hmass : μ univ = ν univ) (C : NNReal) (hc : ∀ z, c z ≤ C) :

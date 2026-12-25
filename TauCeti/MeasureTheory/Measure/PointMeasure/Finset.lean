@@ -6,43 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite configurations as point measures
 
-A finite configuration `x : Finset S` is the point measure `∑_{ξ ∈ x} δ_ξ`,
-`TauCeti.PointMeasure.ofFinset x`. Conversely, the finite set of atoms of a point measure is
-`TauCeti.PointMeasure.toFinset ξ`, the local configuration
-`MeasureTheory.Measure.localConfig ξ univ`, which is `∅` when there are infinitely many atoms.
-These are the conversions between the finite configurations of the finite-volume Gibbs theory and
-the point measures of the general theory of point processes.
+A finite configuration {forward_lean (ns := TauCeti.PointMeasure)}`(x : Finset S)` is the point
+measure $`\sum_{\xi \in x} \delta_{\xi}`, {forward}`TauCeti.PointMeasure.ofFinset` of $`x`.
+Conversely, the finite set of atoms of a point measure is
+{forward_lean (ns := TauCeti.PointMeasure)}`TauCeti.PointMeasure.toFinset ξ`, the local
+configuration
+{forward_lean (ns := TauCeti.PointMeasure)}`MeasureTheory.Measure.localConfig ξ Set.univ`, which
+is $`\emptyset` when there are infinitely many atoms. These are the conversions between the finite
+configurations of the finite-volume Gibbs theory and the point measures of the general theory of
+point processes.
 
-For measurable singletons, the atoms of `ofFinset x` in a window `Δ` are the points of `x` in
-`Δ`. Conversely, on a standard Borel space, a simple point measure of finite total mass is the
-point measure of its atoms, by the atomic decomposition of integer-valued measures. Both
-hypotheses are needed: `n • δ_a` has the single atom `a`
-(`TauCeti.PointMeasure.toFinset_nsmul_dirac`), and a point measure with infinitely many atoms has
-`toFinset = ∅` (`TauCeti.PointMeasure.toFinset_eq_empty_of_infinite`).
+For measurable singletons, the atoms of {forward_lean (ns := TauCeti.PointMeasure)}`ofFinset x` in
+a window $`\Delta` are the points of $`x` in $`\Delta`. Conversely, on a standard Borel space, a
+simple point measure of finite total mass is the point measure of its atoms, by the atomic
+decomposition of integer-valued measures. Both hypotheses
+are needed: $`n \cdot \delta_a` has the single atom $`a`
+({forward}`TauCeti.PointMeasure.toFinset_nsmul_dirac`), and a point measure with infinitely many
+atoms has {forward}`TauCeti.PointMeasure.toFinset` equal to $`\emptyset`
+({forward}`TauCeti.PointMeasure.toFinset_eq_empty_of_infinite`).
 
 ## Main definitions
 
-* `TauCeti.PointMeasure.ofFinset`: the point measure of a finite configuration.
-* `TauCeti.PointMeasure.toFinset`: the finite set of atoms of a point measure.
+* {forward}`TauCeti.PointMeasure.ofFinset`: the point measure of a finite configuration.
+* {forward}`TauCeti.PointMeasure.toFinset`: the finite set of atoms of a point measure.
 
 ## Main statements
 
-* `TauCeti.PointMeasure.ofFinset_apply`: `(ofFinset x) A` is the number of points of `x` in a
-  measurable set `A`.
-* `TauCeti.PointMeasure.isSimple_ofFinset`: for measurable singletons, the point measure of a
-  configuration is simple.
-* `TauCeti.PointMeasure.localConfig_ofFinset`, `TauCeti.PointMeasure.toFinset_ofFinset`: for
-  measurable singletons, the atoms of `ofFinset x` in `Δ` are the points of `x` in `Δ`.
-* `TauCeti.PointMeasure.ofFinset_toFinset`: a simple point measure of finite total mass on a
-  standard Borel space is the point measure of its atoms.
+* {forward}`TauCeti.PointMeasure.ofFinset_apply`: $`(\operatorname{ofFinset}(x))(A)` is the number
+  of points of $`x` in a measurable set $`A`.
+* {forward}`TauCeti.PointMeasure.isSimple_ofFinset`: for measurable singletons, the point measure of
+  a configuration is simple.
+* {forward}`TauCeti.PointMeasure.localConfig_ofFinset`,
+  {forward}`TauCeti.PointMeasure.toFinset_ofFinset`: for measurable singletons, the atoms of
+  {forward_lean (ns := TauCeti.PointMeasure)}`ofFinset x` in $`\Delta` are the points of $`x` in
+  $`\Delta`.
+* {forward}`TauCeti.PointMeasure.ofFinset_toFinset`: a simple point measure of finite total mass on
+  a standard Borel space is the point measure of its atoms.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 6 (simple point processes and the atoms of point measures).
 -/
 
@@ -59,12 +69,12 @@ variable {S : Type*} [TopologicalSpace S] [MeasurableSpace S]
 
 /-! ### The point measure of a finite configuration -/
 
-/-- The point measure `∑_{ξ ∈ x} δ_ξ` of a finite configuration `x`. -/
+/-- The point measure $`\sum_{\xi \in x} \delta_{\xi}` of a finite configuration {lean}`x`. -/
 def ofFinset (x : Finset S) : PointMeasure S :=
   ∑ ξ ∈ x, PointMeasure.dirac ξ
 
-/-- The underlying measure of `ofFinset x` is the sum of the Dirac measures at the points
-of `x`. -/
+/-- The underlying measure of {lean}`ofFinset x` is the sum of the Dirac measures at the points
+of {lean}`x`. -/
 @[simp]
 theorem toMeasure_ofFinset (x : Finset S) :
     (ofFinset x : Measure S) = ∑ ξ ∈ x, Measure.dirac ξ := by
@@ -88,24 +98,27 @@ theorem ofFinset_union [DecidableEq S] {x y : Finset S} (h : Disjoint x y) :
     ofFinset (x ∪ y) = ofFinset x + ofFinset y := by
   simp [ofFinset, Finset.sum_union h]
 
-/-- The mass of `ofFinset x` in a measurable set is the number of points of `x` in it. -/
+/-- The mass of {lean}`ofFinset x` in a measurable set is the number of points of {lean}`x` in it.
+-/
 theorem ofFinset_apply (x : Finset S) {A : Set S} (hA : MeasurableSet A)
     [DecidablePred (· ∈ A)] : (ofFinset x : Measure S) A = (x.filter (· ∈ A)).card := by
   rw [toMeasure_ofFinset, _root_.sum_apply]
   simp [Measure.dirac_apply' _ hA, indicator_apply, Finset.sum_boole]
 
-/-- The count of `ofFinset x` in a measurable set is the number of points of `x` in it. -/
+/-- The count of {lean}`ofFinset x` in a measurable set is the number of points of {lean}`x` in it.
+-/
 theorem count_ofFinset (x : Finset S) {A : Set S} (hA : MeasurableSet A)
     [DecidablePred (· ∈ A)] : (ofFinset x).count A = (x.filter (· ∈ A)).card := by
   rw [count_eq_iff, ofFinset_apply x hA, ENat.toENNReal_coe]
 
-/-- The total count of `ofFinset x` is the number of points of `x`. -/
+/-- The total count of {lean}`ofFinset x` is the number of points of {lean}`x`. -/
 @[simp]
 theorem count_univ_ofFinset (x : Finset S) : (ofFinset x).count univ = x.card := by
   classical
   simp [count_ofFinset x MeasurableSet.univ]
 
-/-- For measurable singletons, the mass of `ofFinset x` at a point is `1` on `x` and `0` off it. -/
+/-- For measurable singletons, the mass of {lean}`ofFinset x` at a point is $`1` on {lean}`x` and
+$`0` off it. -/
 theorem ofFinset_apply_singleton [MeasurableSingletonClass S] (x : Finset S) (a : S)
     [Decidable (a ∈ x)] :
     (ofFinset x : Measure S) {a} = if a ∈ x then 1 else 0 := by
@@ -126,28 +139,28 @@ theorem isSimple_ofFinset [MeasurableSingletonClass S] (x : Finset S) :
 
 /-! ### The finite set of atoms of a point measure -/
 
-/-- The finite set of atoms of a point measure, the points of positive mass; it is `∅` when
-there are infinitely many atoms. It is the local configuration of `ξ` in the whole space. -/
+/-- The finite set of atoms of a point measure, the points of positive mass; it is $`\emptyset` when
+there are infinitely many atoms. It is the local configuration of {lean}`ξ` in the whole space. -/
 def toFinset (ξ : PointMeasure S) : Finset S :=
   (ξ : Measure S).localConfig univ
 
-/-- `toFinset ξ` is the local configuration of `ξ` in the whole space. -/
+/-- {lean}`toFinset ξ` is the local configuration of {lean}`ξ` in the whole space. -/
 theorem toFinset_def (ξ : PointMeasure S) : ξ.toFinset = (ξ : Measure S).localConfig univ :=
   (rfl)
 
-/-- With finitely many atoms, `toFinset ξ` consists of the points of positive mass. -/
+/-- With finitely many atoms, {lean}`toFinset ξ` consists of the points of positive mass. -/
 theorem mem_toFinset {ξ : PointMeasure S} (h : (ξ : Measure S).positiveSingletons.Finite)
     {a : S} : a ∈ ξ.toFinset ↔ (ξ : Measure S) {a} ≠ 0 := by
   rw [toFinset_def, Measure.mem_localConfig (by rwa [univ_inter])]
   simp
 
-/-- With finitely many atoms, `toFinset ξ` is the set of atoms. -/
+/-- With finitely many atoms, {lean}`toFinset ξ` is the set of atoms. -/
 theorem coe_toFinset {ξ : PointMeasure S} (h : (ξ : Measure S).positiveSingletons.Finite) :
     (ξ.toFinset : Set S) = (ξ : Measure S).positiveSingletons := by
   ext a
   simp [mem_toFinset h]
 
-/-- With infinitely many atoms, `toFinset ξ` is empty. -/
+/-- With infinitely many atoms, {lean}`toFinset ξ` is empty. -/
 theorem toFinset_eq_empty_of_infinite {ξ : PointMeasure S}
     (h : (ξ : Measure S).positiveSingletons.Infinite) : ξ.toFinset = ∅ :=
   Measure.localConfig_eq_empty_of_infinite (by rwa [univ_inter])
@@ -196,9 +209,9 @@ theorem ofFinset_toFinset [StandardBorelSpace S] {ξ : PointMeasure S}
 
 /-! ### Negative controls -/
 
-/-- For measurable singletons, a point of multiplicity `n ≠ 0` is a single atom. For `n ≥ 2` the
-point measure of the atoms of `n • δ_a` is `δ_a`, so the simplicity hypothesis of
-`TauCeti.PointMeasure.ofFinset_toFinset` cannot be dropped. -/
+/-- For measurable singletons, a point of multiplicity $`n \ne 0` is a single atom. For $`n \ge 2`
+the point measure of the atoms of $`n \cdot \delta_a` is $`\delta_a`, so the simplicity hypothesis
+of {name}`TauCeti.PointMeasure.ofFinset_toFinset` cannot be dropped. -/
 theorem toFinset_nsmul_dirac [MeasurableSingletonClass S] {n : ℕ} (hn : n ≠ 0) (a : S) :
     (n • PointMeasure.dirac a).toFinset = {a} := by
   rw [toFinset_def, toMeasure_nsmul, toMeasure_dirac, ← Nat.cast_smul_eq_nsmul ℝ≥0∞,

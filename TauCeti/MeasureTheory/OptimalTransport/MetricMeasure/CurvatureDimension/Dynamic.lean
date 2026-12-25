@@ -16,84 +16,92 @@ import TauCeti.MeasureTheory.OptimalTransport.Brenier
 import TauCeti.MeasureTheory.OptimalTransport.Cost.Quadratic
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InternalEnergy.DisplacementConvexity
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The curvature-dimension condition `CD(K, N)`
+# The curvature-dimension condition $`\operatorname{CD}(K, N)`
 
-Let `M` be a metric-measure space (`TauCeti.MetricMeasureSpace`): a complete separable metric
-space `X` with its Borel structure and a reference measure `m` finite on bounded sets. For a
-curvature bound `K : ℝ` and a dimension bound `N ≥ 1`, `M` satisfies Sturm's
-*curvature-dimension condition* `CD(K, N)` when `m` has full support and, for any two probability
-laws `μ₀ = ρ₀ m` and `μ₁ = ρ₁ m` with bounded support, some quadratic optimal dynamic plan `η`
-from `μ₀` to `μ₁`, with laws `μ_t = (e_t)_# η`, satisfies for every `t ∈ [0, 1]` and every
-`N' ≥ N`
+Let $`M` be a metric-measure space ({name}`TauCeti.MetricMeasureSpace`): a complete separable metric
+space $`X` with its Borel structure and a reference measure $`m` finite on bounded sets. For a
+curvature bound $`K : \mathbb{R}` and a dimension bound $`N \ge 1`, $`M` satisfies Sturm's
+_curvature-dimension condition_ $`\operatorname{CD}(K, N)` when $`m` has full support and, for any
+two probability laws $`\mu_0 = \rho_0 m` and $`\mu_1 = \rho_1 m` with bounded support, some
+quadratic optimal dynamic plan $`\eta` from $`\mu_0` to $`\mu_1`, with laws
+$`\mu_t = (e_t)_\# \eta`, satisfies for every $`t \in [0, 1]` and every $`N' \ge N`
 
-`S_{N'}(μ_t | m) ≤ -∫ [τ_{K,N'}^{(1-t)}(d(γ₀, γ₁)) ρ₀(γ₀)^{-1/N'} +
-  τ_{K,N'}^{(t)}(d(γ₀, γ₁)) ρ₁(γ₁)^{-1/N'}] dη(γ)`.
+$`S_{N'}(\mu_t | m) \le -\int \left[\tau_{K,N'}^{(1-t)}(d(\gamma_0, \gamma_1)) \rho_0(\gamma_0)^{-1/N'} + \tau_{K,N'}^{(t)}(d(\gamma_0, \gamma_1)) \rho_1(\gamma_1)^{-1/N'}\right] d\eta(\gamma)`.
 
-Here `S_{N'}(μ | m) = -∫ ρ^{1-1/N'} dm` is the Rényi entropy (`TauCeti.renyiEntropy`), taken over
-the absolutely continuous part of `μ`, and `τ_{K,N'}` is the distortion coefficient
-`TauCeti.distortionTau`. This is the synthetic form of the bounds `Ric ≥ K` and `dim ≤ N`: the
-coefficients compare the contraction of volume along the transport with the model space of
-constant curvature `K / (N - 1)`. The quantification over all `N' ≥ N` follows Sturm and makes the
-condition weaker as `N` grows; the condition weakens as `K` decreases since the coefficients
-increase with the curvature bound (`TauCeti.MetricMeasureSpace.DynamicCurvatureDimension.mono`).
+Here $`S_{N'}(\mu | m) = -\int \rho^{1-1/N'} \, dm` is the Rényi entropy
+({name}`TauCeti.renyiEntropy`), taken over the absolutely continuous part of $`\mu`, and
+$`\tau_{K,N'}` is the distortion coefficient {name}`TauCeti.distortionTau`. This is the synthetic
+form of the bounds $`\operatorname{Ric} \ge K` and $`\dim \le N`: the coefficients compare the
+contraction of volume along the transport with the model space of constant curvature $`K / (N - 1)`.
+The quantification over all $`N' \ge N` follows Sturm and makes the condition weaker as $`N` grows;
+the condition weakens as $`K` decreases since the coefficients increase with the curvature bound
+({forward}`TauCeti.MetricMeasureSpace.DynamicCurvatureDimension.mono`).
 
-The endpoint laws are those of Sturm's space `P_∞(X, m)`: absolutely continuous with respect to
-`m`, with bounded support. Sturm asks for an optimal coupling `q` and a geodesic `(μ_t)` of such
-laws, integrating the right side against `q`. Here, as in the dynamic formulation of
+The endpoint laws are those of Sturm's space $`P_{\infty}(X, m)`: absolutely continuous with respect
+to $`m`, with bounded support. Sturm asks for an optimal coupling $`q` and a geodesic $`(\mu_t)` of
+such laws, integrating the right side against $`q`. Here, as in the dynamic formulation of
 Cavalletti–Mondino, one dynamic plan concentrated on constant-speed geodesics carries both: its
-endpoint law is the coupling and its time marginals are the geodesic. The plan is not required to
-be unique or to be selected measurably in the endpoints, and the intermediate laws are not
-required to be absolutely continuous: as in `TauCeti.renyiEntropy`, the entropy ignores their
-singular part.
+endpoint law is the coupling and its time marginals are the geodesic. The plan is not required to be
+unique or to be selected measurably in the endpoints, and the intermediate laws are not required to
+be absolutely continuous: as in {name}`TauCeti.renyiEntropy`, the entropy ignores their singular
+part.
 
-In the flat case the coefficients are `τ_{0,N'}^{(s)}(θ) = s`, and since `μ₀ ≪ m` the right side
-is `(1 - t) S_{N'}(μ₀ | m) + t S_{N'}(μ₁ | m)`
-(`TauCeti.renyiEntropy_eq_neg_lintegral_rpow_neg`). So `CD(0, N)` is the convexity of every
-Rényi entropy `S_{N'}`, `N' ≥ N`, along a common optimal dynamic plan
-(`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff`).
+In the flat case the coefficients are $`\tau_{0,N'}^{(s)}(\theta) = s`, and since $`\mu_0 \ll m` the
+right side is $`(1 - t) S_{N'}(\mu_0 | m) + t S_{N'}(\mu_1 | m)`
+({name}`TauCeti.renyiEntropy_eq_neg_lintegral_rpow_neg`). So $`\operatorname{CD}(0, N)` is the
+convexity of every Rényi entropy $`S_{N'}`, $`N' \ge N`, along a common optimal dynamic plan
+({forward}`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff`).
 
-On a real inner product space of finite dimension `n ≥ 1` with an additive Haar measure, the
-Rényi integrand `U(r) = -r^{1-1/N'}` satisfies McCann's condition for `N' ≥ n`: here
-`sⁿ U(s⁻ⁿ) = -s^{n/N'}` is convex and nonincreasing. McCann's displacement convexity
-(`TauCeti.internalEnergy_map_smul_add_smul_gradient_le`) along the Brenier interpolation therefore
-gives `CD(0, N)` for every `N ≥ n`, and hence `CD(K, N)` for every `K ≤ 0`
-(`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_of_nonpos_of_finrank_le`). Conversely, for
-`N ≥ 1`, `CD(0, N)` forces `N ≥ n`, already on a finite-dimensional real normed space with an
-additive Haar measure: transporting the uniform law on the unit ball to the uniform
-law on a ball of radius `δ`, the law at time `1 / 2` is carried by the ball of radius
-`1 / 2 + 3 δ / 2`, so Hölder's bound `TauCeti.neg_rpow_mul_rpow_le_renyiEntropy` and the convexity
-inequality give `1 / 2 ≤ (1 / 2 + 3 δ / 2)^{n/N}`; letting `δ → 0` gives `n ≤ N`. Thus Haar
-measure satisfies `CD(0, N)` exactly when `N ≥ n`
-(`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff_finrank_le`).
+On a real inner product space of finite dimension $`n \ge 1` with an additive Haar measure, the
+Rényi integrand $`U(r) = -r^{1-1/N'}` satisfies McCann's condition for $`N' \ge n`: here
+$`s^n U(s^{-n}) = -s^{n/N'}` is convex and nonincreasing. McCann's displacement convexity
+({name}`TauCeti.internalEnergy_map_smul_add_smul_gradient_le`) along the Brenier interpolation
+therefore gives $`\operatorname{CD}(0, N)` for every $`N \ge n`, and hence
+$`\operatorname{CD}(K, N)` for every $`K \le 0`
+({forward}`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_of_nonpos_of_finrank_le`).
+Conversely, for $`N \ge 1`, $`\operatorname{CD}(0, N)` forces $`N \ge n`, already on a
+finite-dimensional real normed space with an additive Haar measure: transporting the uniform law on
+the unit ball to the uniform law on a ball of radius $`\delta`, the law at time $`1 / 2` is carried
+by the ball of radius $`1 / 2 + 3 \delta / 2`, so Hölder's bound
+{name}`TauCeti.neg_rpow_mul_rpow_le_renyiEntropy` and the convexity inequality give
+$`1 / 2 \le (1 / 2 + 3 \delta / 2)^{n/N}`; letting $`\delta \to 0` gives $`n \le N`. Thus Haar
+measure satisfies $`\operatorname{CD}(0, N)` exactly when $`N \ge n`
+({forward}`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff_finrank_le`).
 
 ## Main definitions
 
-* `TauCeti.MetricMeasureSpace.DynamicCurvatureDimension M K N`: the curvature-dimension condition
-  `CD(K, N)` of the metric-measure space `M`.
+* {forward}`TauCeti.MetricMeasureSpace.DynamicCurvatureDimension` applied to $`M`, $`K` and $`N`:
+  the curvature-dimension condition $`\operatorname{CD}(K, N)` of the metric-measure space $`M`.
 
 ## Main statements
 
-* `TauCeti.MetricMeasureSpace.DynamicCurvatureDimension.mono`: `CD(K, N)` implies `CD(K', N')` for
-  `K' ≤ K` and `N ≤ N'`.
-* `TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff`: `CD(0, N)` is the convexity of
-  the Rényi entropies `S_{N'}`, `N' ≥ N`, along a common optimal dynamic plan.
-* `TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_of_nonpos_of_finrank_le`: Haar measure on a
-  real inner product space of dimension `n ≥ 1` satisfies `CD(K, N)` for `K ≤ 0` and `N ≥ n`.
-* `TauCeti.MetricMeasureSpace.finrank_le_of_dynamicCurvatureDimension_zero`,
-  `TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff_finrank_le`: for `N ≥ 1`, Haar
-  measure on a real normed space of dimension `n` satisfies `CD(0, N)` only for `N ≥ n`, and, on an
-  inner product space with `n ≥ 1`, exactly then.
+* {forward}`TauCeti.MetricMeasureSpace.DynamicCurvatureDimension.mono`: $`\operatorname{CD}(K, N)`
+  implies $`\operatorname{CD}(K', N')` for $`K' \le K` and $`N \le N'`.
+* {forward}`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff`:
+  $`\operatorname{CD}(0, N)` is the convexity of the Rényi entropies $`S_{N'}`, $`N' \ge N`, along a
+  common optimal dynamic plan.
+* {forward}`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_of_nonpos_of_finrank_le`: Haar
+  measure on a real inner product space of dimension $`n \ge 1` satisfies $`\operatorname{CD}(K, N)`
+  for $`K \le 0` and $`N \ge n`.
+* {forward}`TauCeti.MetricMeasureSpace.finrank_le_of_dynamicCurvatureDimension_zero`,
+  {forward}`TauCeti.MetricMeasureSpace.dynamicCurvatureDimension_zero_iff_finrank_le`: for
+  $`N \ge 1`, Haar measure on a real normed space of dimension $`n` satisfies
+  $`\operatorname{CD}(0, N)` only for $`N \ge n`, and, on an inner product space with $`n \ge 1`,
+  exactly then.
 
 ## References
 
-* K.-T. Sturm, *On the geometry of metric measure spaces. II*, Acta Math. 196 (2006), 133–177,
+* K.-T. Sturm, _On the geometry of metric measure spaces. II_, Acta Math. 196 (2006), 133–177,
   Definition 1.3 and Proposition 1.6.
-* F. Cavalletti and A. Mondino, *Optimal maps in essentially non-branching spaces*, Commun.
+* F. Cavalletti and A. Mondino, _Optimal maps in essentially non-branching spaces_, Commun.
   Contemp. Math. 19 (2017), 1750007, §2.
-* R. J. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153–179.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapters 17 and 29.
+* R. J. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153–179.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapters 17 and 29.
 -/
 
 public section
@@ -110,16 +118,17 @@ namespace MetricMeasureSpace
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [CompleteSpace X]
   [SecondCountableTopology X] [BorelSpace X] {M : MetricMeasureSpace X} {K K' N N' : ℝ}
 
-/-- The **curvature-dimension condition** `CD(K, N)` of Sturm for the metric-measure space `M`:
-the reference measure `m` has full support, and any two probability laws `μ₀ = ρ₀ m`,
-`μ₁ = ρ₁ m` with bounded support are joined by a quadratic optimal dynamic plan `η` such that, for
-every time `t` and every `N' ≥ N`, the Rényi entropy of the law `μ_t` at time `t` satisfies
-`S_{N'}(μ_t | m) ≤ -∫ [τ_{K,N'}^{(1-t)}(d(γ₀, γ₁)) ρ₀(γ₀)^{-1/N'} +
-τ_{K,N'}^{(t)}(d(γ₀, γ₁)) ρ₁(γ₁)^{-1/N'}] dη(γ)`.
+/-- The *curvature-dimension condition* $`\operatorname{CD}(K, N)` of Sturm for the metric-measure
+space {lean}`M`: the reference measure $`m` has full support, and any two probability laws
+$`\mu_0 = \rho_0 m`, $`\mu_1 = \rho_1 m` with bounded support are joined by a quadratic optimal
+dynamic plan $`\eta` such that, for every time $`t` and every $`N' \ge N`, the Rényi entropy of the
+law $`\mu_t` at time $`t` satisfies
+$`S_{N'}(\mu_t | m) \le -\int \left[\tau_{K,N'}^{(1-t)}(d(\gamma_0, \gamma_1)) \rho_0(\gamma_0)^{-1/N'} + \tau_{K,N'}^{(t)}(d(\gamma_0, \gamma_1)) \rho_1(\gamma_1)^{-1/N'}\right] d\eta(\gamma)`.
 
-It is meaningful for `N ≥ 1`. This is the dynamic-plan form of the condition, with full support
-of the reference measure; `TauCeti.MetricMeasureSpace.CurvatureDimension` is the form with an
-optimal coupling and a `W₂`-geodesic. -/
+It is meaningful for $`N \ge 1`. This is the dynamic-plan form of the condition, with full support
+of the reference measure;
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.CurvatureDimension.Basic")}`TauCeti.MetricMeasureSpace.CurvatureDimension`
+is the form with an optimal coupling and a $`W_2`-geodesic. -/
 structure DynamicCurvatureDimension (M : MetricMeasureSpace X) (K N : ℝ) : Prop where
   /-- The reference measure has full support. -/
   support_eq_univ : M.support = univ
@@ -135,9 +144,9 @@ structure DynamicCurvatureDimension (M : MetricMeasureSpace X) (K N : ℝ) : Pro
             distortionTau K N' t (dist (γ 0) (γ 1)) *
               (μ₁ : Measure X).rnDeriv M.reference (γ 1) ^ (-N'⁻¹) ∂η : ℝ≥0∞) : EReal)
 
-/-- `CD(K, N)` implies `CD(K', N')` whenever `K' ≤ K` and `N ≤ N'`: the distortion coefficients
-increase with the curvature bound, and the condition already quantifies over all larger
-dimension bounds. -/
+/-- $`\operatorname{CD}(K, N)` implies $`\operatorname{CD}(K', N')` whenever $`K' \le K` and
+$`N \le N'`: the distortion coefficients increase with the curvature bound, and the condition
+already quantifies over all larger dimension bounds. -/
 theorem DynamicCurvatureDimension.mono (h : M.DynamicCurvatureDimension K N) (hK : K' ≤ K)
     (hN : N ≤ N') :
     M.DynamicCurvatureDimension K' N' := by
@@ -183,11 +192,10 @@ private theorem neg_lintegral_distortionTau_zero {μ₀ μ₁ : ProbabilityMeasu
     renyiEntropy_eq_neg_lintegral_rpow_neg hN' h₁]
   exact EReal.neg_coe_ennreal_ofReal_mul_add_ofReal_mul (sub_nonneg.2 t.property.2) t.property.1 _ _
 
-/-- **The flat curvature-dimension condition.** For `N > 0`, `CD(0, N)` holds exactly when the
-reference measure has full support and any two absolutely continuous laws with bounded support
-are joined by a quadratic optimal dynamic plan along which every Rényi entropy `S_{N'}`,
-`N' ≥ N`, is convex:
-`S_{N'}(μ_t | m) ≤ (1 - t) S_{N'}(μ₀ | m) + t S_{N'}(μ₁ | m)`. -/
+/-- *The flat curvature-dimension condition.* For $`N > 0`, $`\operatorname{CD}(0, N)` holds exactly
+when the reference measure has full support and any two absolutely continuous laws with bounded
+support are joined by a quadratic optimal dynamic plan along which every Rényi entropy $`S_{N'}`,
+$`N' \ge N`, is convex: $`S_{N'}(\mu_t | m) \le (1 - t) S_{N'}(\mu_0 | m) + t S_{N'}(\mu_1 | m)`. -/
 theorem dynamicCurvatureDimension_zero_iff (hN : 0 < N) :
     M.DynamicCurvatureDimension 0 N ↔ M.support = univ ∧
       ∀ ⦃μ₀ μ₁ : ProbabilityMeasure X⦄,
@@ -212,14 +220,14 @@ section NormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {M : MetricMeasureSpace E} [M.reference.IsAddHaarMeasure]
 
-/-- The uniform law on a closed ball of positive radius about `0`. -/
+/-- The uniform law on a closed ball of positive radius about $`0`. -/
 private theorem exists_coe_eq_cond_closedBall {r : ℝ} (hr : 0 < r) :
     ∃ μ : ProbabilityMeasure E, (μ : Measure E) = M.reference[|closedBall 0 r] :=
   ⟨⟨_, cond_isProbabilityMeasure_of_finite (measure_closedBall_pos _ _ hr).ne'
     (M.finite_bounded _ isBounded_closedBall).ne⟩, rfl⟩
 
-/-- Since `m(B_r)^{1/N} = r^{n/N} m(B_1)^{1/N}` for an additive Haar measure `m` on a space of
-dimension `n`, the bound `c m(B_1)^{1/N} ≤ m(B_r)^{1/N}` gives `c ≤ r^{n/N}`. -/
+/-- Since $`m(B_r)^{1/N} = r^{n/N} m(B_1)^{1/N}` for an additive Haar measure $`m` on a space of
+dimension $`n`, the bound $`c m(B_1)^{1/N} \le m(B_r)^{1/N}` gives $`c \le r^{n/N}`. -/
 private theorem le_rpow_of_ofReal_mul_le_measure_closedBall_rpow {c r : ℝ} (hr : 0 < r)
     (hN : 0 < N)
     (h : ENNReal.ofReal c * M.reference (closedBall 0 1) ^ N⁻¹ ≤
@@ -240,10 +248,11 @@ private theorem le_rpow_of_ofReal_mul_le_measure_closedBall_rpow {c r : ℝ} (hr
       ← Real.rpow_mul hr.le, div_eq_mul_inv]
   rwa [hpow, ENNReal.ofReal_le_ofReal_iff (by positivity)] at h'
 
-/-- Under `CD(0, N)` with `N ≥ 1`, transporting the uniform law on the unit ball to the uniform law
-on the ball of radius `δ` gives `1 / 2 ≤ (1 / 2 + 3 δ / 2)^{n/N}`. At time `1 / 2` the law is
-carried by the ball of radius `1 / 2 + 3 δ / 2`, which bounds its Rényi entropy below, while the
-convexity inequality bounds it above by half the entropy of the uniform law on the unit ball. -/
+/-- Under $`\operatorname{CD}(0, N)` with $`N \ge 1`, transporting the uniform law on the unit ball
+to the uniform law on the ball of radius {lean}`δ` gives $`1 / 2 \le (1 / 2 + 3 \delta / 2)^{n/N}`.
+At time $`1 / 2` the law is carried by the ball of radius $`1 / 2 + 3 \delta / 2`, which bounds its
+Rényi entropy below, while the convexity inequality bounds it above by half the entropy of the
+uniform law on the unit ball. -/
 private theorem half_le_rpow_of_dynamicCurvatureDimension_zero
     (h : M.DynamicCurvatureDimension 0 N) (hN : 1 ≤ N) {δ : ℝ} (hδ : 0 < δ) :
     1 / 2 ≤ (1 / 2 + 3 / 2 * δ) ^ ((finrank ℝ E : ℝ) / N) := by
@@ -294,8 +303,9 @@ private theorem half_le_rpow_of_dynamicCurvatureDimension_zero
     EReal.coe_ennreal_le_coe_ennreal_iff] at key
   exact le_rpow_of_ofReal_mul_le_measure_closedBall_rpow hr hN₀ key
 
-/-- **`CD(0, N)` forces `N ≥ n` for Haar measure.** If an additive Haar reference measure on a
-real normed space of finite dimension `n` satisfies `CD(0, N)` with `N ≥ 1`, then `N ≥ n`. -/
+/-- *$`\operatorname{CD}(0, N)` forces $`N \ge n` for Haar measure.* If an additive Haar reference
+measure on a real normed space of finite dimension $`n` satisfies $`\operatorname{CD}(0, N)` with
+$`N \ge 1`, then $`N \ge n`. -/
 theorem finrank_le_of_dynamicCurvatureDimension_zero (h : M.DynamicCurvatureDimension 0 N)
     (hN : 1 ≤ N) : (finrank ℝ E : ℝ) ≤ N := by
   have hlim : Filter.Tendsto (fun δ : ℝ ↦ (1 / 2 + 3 / 2 * δ) ^ ((finrank ℝ E : ℝ) / N))
@@ -317,10 +327,11 @@ section Euclidean
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {M : MetricMeasureSpace E} [M.reference.IsAddHaarMeasure]
 
-/-- **Haar measure satisfies `CD(0, N)` for `N ≥ n`.** On a real inner product space of finite
-dimension `n ≥ 1`, an additive Haar reference measure satisfies `CD(0, N)` for every `N ≥ n`. The
-dynamic plan is the Brenier interpolation, along which every Rényi entropy `S_{N'}`, `N' ≥ n`, is
-convex by McCann's displacement convexity. -/
+/-- *Haar measure satisfies $`\operatorname{CD}(0, N)` for $`N \ge n`.* On a real inner product
+space of finite dimension $`n \ge 1`, an additive Haar reference measure satisfies
+$`\operatorname{CD}(0, N)` for every $`N \ge n`. The dynamic plan is the Brenier interpolation,
+along which every Rényi entropy $`S_{N'}`, $`N' \ge n`, is convex by McCann's displacement
+convexity. -/
 theorem dynamicCurvatureDimension_zero_of_finrank_le [Nontrivial E] (hN : (finrank ℝ E : ℝ) ≤ N) :
     M.DynamicCurvatureDimension 0 N := by
   have hn : (1 : ℝ) ≤ finrank ℝ E := Nat.one_le_cast.2 finrank_pos
@@ -361,16 +372,16 @@ theorem dynamicCurvatureDimension_zero_of_finrank_le [Nontrivial E] (hN : (finra
     map_graphPlan (measurable_gradient _).aemeasurable (by fun_prop), hν]
   simpa only [← renyiEntropy_def] using key
 
-/-- **Haar measure satisfies `CD(K, N)` for `K ≤ 0` and `N ≥ n`.** On a real inner product space
-of finite dimension `n ≥ 1`, an additive Haar reference measure satisfies `CD(K, N)` for every
-`K ≤ 0` and `N ≥ n`. -/
+/-- *Haar measure satisfies $`\operatorname{CD}(K, N)` for $`K \le 0` and $`N \ge n`.* On a real
+inner product space of finite dimension $`n \ge 1`, an additive Haar reference measure satisfies
+$`\operatorname{CD}(K, N)` for every $`K \le 0` and $`N \ge n`. -/
 theorem dynamicCurvatureDimension_of_nonpos_of_finrank_le [Nontrivial E] (hK : K ≤ 0)
     (hN : (finrank ℝ E : ℝ) ≤ N) : M.DynamicCurvatureDimension K N :=
   (dynamicCurvatureDimension_zero_of_finrank_le hN).mono hK le_rfl
 
-/-- **Haar measure satisfies `CD(0, N)` exactly when `N ≥ n`.** On a real inner product space of
-finite dimension `n ≥ 1`, an additive Haar reference measure satisfies `CD(0, N)`, for `N ≥ 1`, if
-and only if `N ≥ n`. -/
+/-- *Haar measure satisfies $`\operatorname{CD}(0, N)` exactly when $`N \ge n`.* On a real inner
+product space of finite dimension $`n \ge 1`, an additive Haar reference measure satisfies
+$`\operatorname{CD}(0, N)`, for $`N \ge 1`, if and only if $`N \ge n`. -/
 theorem dynamicCurvatureDimension_zero_iff_finrank_le [Nontrivial E] (hN : 1 ≤ N) :
     M.DynamicCurvatureDimension 0 N ↔ (finrank ℝ E : ℝ) ≤ N :=
   ⟨fun h ↦ finrank_le_of_dynamicCurvatureDimension_zero h hN,

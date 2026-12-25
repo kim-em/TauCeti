@@ -15,48 +15,54 @@ import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Sobolev.Mollification.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test functions for the continuity equation
 
-The definition `TauCeti.IsContinuityEquation` tests the continuity equation
-`∂ₜ μₜ + div (vₜ μₜ) = 0` on `(a, b)` only against smooth compactly supported functions
-`φ : ℝ × E → ℝ` with support in `(a, b) × E`. The functions built in practice from a solution are
-seldom of this kind: composing with the flow of a `C¹` velocity field gives only `C¹` functions,
-and convolving with an everywhere positive kernel, or testing against a bounded function of space
-alone, gives functions without compact support in space. This file shows that the distributional
-identity
+The definition {name}`TauCeti.IsContinuityEquation` tests the continuity equation
+$`\partial_t \mu_t + \operatorname{div}(v_t \mu_t) = 0` on $`(a, b)` only against smooth compactly
+supported functions $`\varphi : \mathbb{R} \times E \to \mathbb{R}` with support in
+$`(a, b) \times E`. The functions built in practice from a solution are seldom of this kind:
+composing with the flow of a $`C^1` velocity field gives only $`C^1` functions, and convolving with
+an everywhere positive kernel, or testing against a bounded function of space alone, gives functions
+without compact support in space. This file shows that the distributional identity
 
-`∫_a^b ∫ (∂ₜ φ (t, x) + ⟨∇ₓ φ (t, x), vₜ x⟩) dμₜ(x) dt = 0`
+$`\int_a^b \int (\partial_t \varphi(t, x) + \langle \nabla_x \varphi(t, x), v_t(x) \rangle) \, d\mu_t(x) \, dt = 0`
 
-holds for every `C¹` function `φ` with bounded derivative and support in `(a, b) × E`, with no
-compactness of the support in space. Such a `φ` is automatically bounded, since it vanishes at the
-time `a`; the integrability built into `TauCeti.IsContinuityEquation` of the total mass and of
-`‖vₜ‖` against `μₜ dt` is exactly what makes the identity absolutely convergent.
+holds for every $`C^1` function $`\varphi` with bounded derivative and support in
+$`(a, b) \times E`, with no compactness of the support in space. Such a $`\varphi` is automatically
+bounded, since it vanishes at the time $`a`; the integrability built into
+{name}`TauCeti.IsContinuityEquation` of the total mass and of $`\|v_t\|` against $`\mu_t dt` is
+exactly what makes the identity absolutely convergent.
 
-The proof has two approximation steps, each closed by dominated convergence. A `C¹` compactly
+The proof has two approximation steps, each closed by dominated convergence. A $`C^1` compactly
 supported test function is the limit of its convolutions with shrinking normalized smooth bumps,
-which are smooth, compactly supported, have support in `(a, b) × E` once the bump is small, and
-have derivatives converging pointwise with a uniform bound. A `C¹` test function with bounded
-derivative is the limit of its products with the spatial cut-offs `x ↦ χ (x / R)` for a fixed bump
-`χ` equal to `1` near `0`, whose derivatives are of size `1 / R`.
+which are smooth, compactly supported, have support in $`(a, b) \times E` once the bump is small,
+and have derivatives converging pointwise with a uniform bound. A $`C^1` test function with bounded
+derivative is the limit of its products with the spatial cut-offs $`x \mapsto \chi (x / R)` for a
+fixed bump $`\chi` equal to $`1` near $`0`, whose derivatives are of size $`1 / R`.
 
 ## Main results
 
-* `TauCeti.IsContinuityEquation.integral_integral_fderiv_eq_zero_of_hasCompactSupport`: the
-  continuity equation holds against every `C¹` compactly supported test function with support in
-  `(a, b) × E`.
-* `TauCeti.IsContinuityEquation.integral_integral_fderiv_eq_zero_of_norm_fderiv_le`: it holds
-  against every `C¹` test function with bounded derivative and support in `(a, b) × E`.
-* `TauCeti.IsContinuityEquation.integral_deriv_mul_integral_eq_neg`: for a bounded `C¹` function
-  `u` of time and space with bounded derivative, the weak time derivative of `t ↦ ∫ u (t, ·) dμₜ`
-  on `(a, b)` is `t ↦ ∫ (∂ₜ u + ⟨∇ₓ u, vₜ⟩) dμₜ`.
+* {forward}`TauCeti.IsContinuityEquation.integral_integral_fderiv_eq_zero_of_hasCompactSupport`: the
+  continuity equation holds against every $`C^1` compactly supported test function with support in
+  $`(a, b) \times E`.
+* {forward}`TauCeti.IsContinuityEquation.integral_integral_fderiv_eq_zero_of_norm_fderiv_le`: it
+  holds against every $`C^1` test function with bounded derivative and support in
+  $`(a, b) \times E`.
+* {forward}`TauCeti.IsContinuityEquation.integral_deriv_mul_integral_eq_neg`: for a bounded $`C^1`
+  function $`u` of time and space with bounded derivative, the weak time derivative of
+  $`t \mapsto \int u(t, \cdot) \, d\mu_t` on $`(a, b)` is
+  $`t \mapsto \int (\partial_t u + \langle \nabla_x u, v_t \rangle) \, d\mu_t`.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §8.1, equations (8.1.3) and (8.1.4).
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §4.1.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §4.1.
 -/
 
 public section
@@ -71,10 +77,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
 
 namespace IsContinuityEquation
 
-/-- **Dominated convergence for test functions.** If `C¹` compactly supported functions `ψ n`
-have derivatives converging pointwise to those of `φ`, with a bound `C (1 + ‖w‖)` on their values
-at the space-time velocity `(1, w)`, then the integrals of the continuity equation against `ψ n`
-converge to the integral against `φ`. -/
+/-- *Dominated convergence for test functions.* If $`C^1` compactly supported functions $`\psi n`
+have derivatives converging pointwise to those of {lean}`φ`, with a bound $`C (1 + \|w\|)` on their
+values at the space-time velocity $`(1, w)`, then the integrals of the continuity equation against
+$`\psi n` converge to the integral against {lean}`φ`. -/
 private lemma tendsto_integral_integral_fderiv (h : IsContinuityEquation μ v a b)
     {ψ : ℕ → ℝ × E → ℝ} (hψ : ∀ n, ContDiff ℝ 1 (ψ n)) (hψc : ∀ n, HasCompactSupport (ψ n))
     {φ : ℝ × E → ℝ} {C : ℝ} (hbound : ∀ n q (w : E), ‖fderiv ℝ (ψ n) q (1, w)‖ ≤ C * (1 + ‖w‖))
@@ -106,9 +112,10 @@ private lemma tendsto_integral_integral_fderiv (h : IsContinuityEquation μ v a 
     ((h.integrableOn_measureReal_univ.add h.integrableOn_integral_norm).const_mul C)
     (fun n ↦ hinner.mono fun t ht ↦ ht.1 n) (hinner.mono fun t ht ↦ ht.2)
 
-/-- The continuity equation holds against every `C¹` compactly supported test function with
-support in `(a, b) × E`, not only against smooth ones. For test functions without compact support
-see `TauCeti.IsContinuityEquation.integral_integral_fderiv_eq_zero_of_norm_fderiv_le`. -/
+/-- The continuity equation holds against every $`C^1` compactly supported test function with
+support in $`(a, b) \times E`, not only against smooth ones. For test functions without compact
+support see
+{forward}`TauCeti.IsContinuityEquation.integral_integral_fderiv_eq_zero_of_norm_fderiv_le`. -/
 theorem integral_integral_fderiv_eq_zero_of_hasCompactSupport (h : IsContinuityEquation μ v a b)
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ Ioo a b ×ˢ univ) :
@@ -162,9 +169,10 @@ theorem integral_integral_fderiv_eq_zero_of_hasCompactSupport (h : IsContinuityE
     exact ContDiffBump.convolution_tendsto_right_of_continuous hrOut
       (hDφ.clm_apply continuous_const) q
 
-/-- **Test functions with bounded derivative.** The continuity equation holds against every `C¹`
-test function `φ` with bounded derivative and support in `(a, b) × E`, with no compactness of the
-support in space. Such a `φ` is bounded, since it vanishes at the time `a`. -/
+/-- *Test functions with bounded derivative.* The continuity equation holds against every $`C^1`
+test function {lean}`φ` with bounded derivative and support in $`(a, b) \times E`, with no
+compactness of the support in space. Such a {lean}`φ` is bounded, since it vanishes at the time
+{lean}`a`. -/
 theorem integral_integral_fderiv_eq_zero_of_norm_fderiv_le (h : IsContinuityEquation μ v a b)
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 1 φ) {C : ℝ} (hC : ∀ q, ‖fderiv ℝ φ q‖ ≤ C)
     (hφs : tsupport φ ⊆ Ioo a b ×ˢ univ) :
@@ -206,12 +214,15 @@ theorem integral_integral_fderiv_eq_zero_of_norm_fderiv_le (h : IsContinuityEqua
     simp_rw [hderiv]
     exact χ.tendsto_cutoff_fderiv_add hs q.2 w _ _
 
-/-- **The weak time derivative of `t ↦ ∫ u (t, ·) dμₜ`.** For a bounded `C¹` function `u` of
-time and space with bounded derivative, the function `t ↦ ∫ u (t, x) dμₜ(x)` has weak derivative
-`t ↦ ∫ (∂ₜ u (t, x) + ⟨∇ₓ u (t, x), vₜ x⟩) dμₜ(x)` on `(a, b)`, the integrand being written as the
-space-time derivative `fderiv ℝ u (t, x)` applied to `(1, v t x)`: for every `C¹` function `η` with
-support in `(a, b)`,
-`∫_a^b η' (t) ∫ u (t, x) dμₜ(x) dt = - ∫_a^b η (t) ∫ fderiv ℝ u (t, x) (1, vₜ x) dμₜ(x) dt`. -/
+/-- *The weak time derivative of $`t \mapsto \int u(t, \cdot) \, d\mu_t`.* For a bounded $`C^1`
+function {lean}`u` of time and space with bounded derivative, the function
+$`t \mapsto \int u(t, x) \, d\mu_t(x)` has weak derivative
+$`t \mapsto \int (\partial_t u(t, x) + \langle \nabla_x u(t, x), v_t(x) \rangle) \, d\mu_t(x)` on
+$`(a, b)`, the integrand being written as the space-time derivative
+$`\operatorname{fderiv}(\mathbb{R}, u, (t, x))` applied to $`(1, v(t, x))`: for every $`C^1`
+function {lean}`η` with support in $`(a, b)`,
+$`\int_a^b \eta'(t) \int u(t, x) \, d\mu_t(x) \, dt = - \int_a^b \eta(t) \int \operatorname{fderiv}(\mathbb{R}, u, (t, x))(1, v_t(x)) \, d\mu_t(x) \, dt`.
+-/
 theorem integral_deriv_mul_integral_eq_neg (h : IsContinuityEquation μ v a b) {η : ℝ → ℝ}
     (hη : ContDiff ℝ 1 η) (hηs : tsupport η ⊆ Ioo a b) {u : ℝ × E → ℝ} (hu : ContDiff ℝ 1 u)
     {M M' : ℝ} (huM : ∀ q, ‖u q‖ ≤ M) (hDu : ∀ q, ‖fderiv ℝ u q‖ ≤ M') :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Prod
 
+set_option doc.verso true
+
 /-!
 # Simultaneous visits under a relation
 
@@ -24,7 +26,7 @@ open scoped ENNReal
 namespace MeasureTheory
 
 /-- If the exceptional sets are small enough relative to the fiber
-bounds and the volume of `S`, some pair avoids both. -/
+bounds and the volume of {lean}`S`, some pair avoids both. -/
 theorem exists_pair_of_fiber_bounds {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν]
     {E : Set (α × β)} (he : MeasurableSet E) {S A : Set α} {B : Set β}

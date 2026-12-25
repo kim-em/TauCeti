@@ -8,32 +8,37 @@ module
 public import TauCeti.MeasureTheory.Measure.FactorialMeasure
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 import TauCeti.MeasureTheory.Measure.PointMeasure.Tuple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial powers of point measures
 
-The `n`th factorial power `ξ⁽ⁿ⁾` of a point measure `ξ` (`MeasureTheory.Measure.factorialMeasure`)
-counts the ordered `n`-tuples of distinct points of `ξ`, a point of mass `m` counting as `m`
-separate points. On a product `B_{c 0} × ⋯ × B_{c (n - 1)}` of disjoint windows of finite mass it is
-the factorial count moment `∏ⱼ ξ(Bⱼ)^{(nⱼ)}` (`TauCeti.PointMeasure.factorialCountMoment`), where
-`nⱼ` is the number of indices `i` with `c i = j`: the `nⱼ` entries in the window `Bⱼ` are an
-injective tuple of the `ξ(Bⱼ)` points there. This identity is what turns the factorial moment
-measures `B ↦ 𝔼 N⁽ⁿ⁾(B)` of a point process into the factorial moments of its counts.
+The $`n`th factorial power $`\xi^{(n)}` of a point measure $`\xi`
+({name}`MeasureTheory.Measure.factorialMeasure`) counts the ordered $`n`-tuples of distinct points
+of $`\xi`, a point of mass $`m` counting as $`m` separate points. On a product
+$`B_{c 0} \times \cdots \times B_{c (n - 1)}` of disjoint windows of finite mass it is the factorial
+count moment $`\prod_j \xi(B_j)^{(n_j)}` ({name}`TauCeti.PointMeasure.factorialCountMoment`), where
+$`n_j` is the number of indices $`i` with $`c(i) = j`: the $`n_j` entries in the window $`B_j` are
+an injective tuple of the $`\xi(B_j)` points there. This identity is what turns the factorial moment
+measures $`B \mapsto \mathbb{E} N^{(n)}(B)` of a point process into the factorial moments of its
+counts.
 
-The proof restricts `ξ` to the union `W` of the windows, which is a finite integer-valued measure
-and hence, on a standard Borel space, a finite sum of point masses; the factorial powers commute
-with the restriction to `Wⁿ`, and the injective tuples into disjoint windows are counted cell by
-cell.
+The proof restricts $`\xi` to the union $`W` of the windows, which is a finite integer-valued
+measure and hence, on a standard Borel space, a finite sum of point masses; the factorial powers
+commute with the restriction to $`W^n`, and the injective tuples into disjoint windows are counted
+cell by cell.
 
 ## Main statements
 
-* `TauCeti.PointMeasure.factorialMeasure_pi_eq_factorialCountMoment`: on products of disjoint
-  measurable windows of finite mass, the factorial power of a point measure is the factorial
-  count moment.
+* {forward}`TauCeti.PointMeasure.factorialMeasure_pi_eq_factorialCountMoment`: on products of
+  disjoint measurable windows of finite mass, the factorial power of a point measure is the
+  factorial count moment.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   (4.6)–(4.7), p. 28.
 -/
 
@@ -48,11 +53,12 @@ namespace TauCeti.PointMeasure
 
 variable {S : Type*} [TopologicalSpace S] [MeasurableSpace S]
 
-/-- **Factorial powers on disjoint windows.** On the product `B_{c 0} × ⋯ × B_{c (n - 1)}` of
-pairwise disjoint measurable windows of finite mass, the `n`th factorial power of an s-finite point
-measure `ξ` on a standard Borel space is the factorial count moment `∏ⱼ ξ(Bⱼ)^{(nⱼ)}`, where `nⱼ` is
-the number of indices `i` with `c i = j`. Disjointness is needed: for `ξ = 3δ_a + δ_b`,
-`ξ⁽²⁾({a, b} × {a}) = 9` while `ξ({a, b}) ξ({a}) = 12`. -/
+/-- *Factorial powers on disjoint windows.* On the product
+$`B_{c 0} \times \cdots \times B_{c (n - 1)}` of pairwise disjoint measurable windows of finite
+mass, the {lean}`n`th factorial power of an s-finite point measure {lean}`ξ` on a standard Borel
+space is the factorial count moment $`\prod_j \xi(B_j)^{(n_j)}`, where $`n_j` is the number of
+indices $`i` with $`c(i) = j`. Disjointness is needed: for $`\xi = 3\delta_a + \delta_b`,
+$`\xi^{(2)}(\{a, b\} \times \{a\}) = 9` while $`\xi(\{a, b\})\,\xi(\{a\}) = 12`. -/
 theorem factorialMeasure_pi_eq_factorialCountMoment [StandardBorelSpace S]
     (ξ : PointMeasure S) [SFinite (ξ : Measure S)] {κ : Type*} [Fintype κ] [DecidableEq κ]
     {B : κ → Set S} (hB : ∀ j, MeasurableSet (B j)) (hfin : ∀ j, (ξ : Measure S) (B j) ≠ ∞)

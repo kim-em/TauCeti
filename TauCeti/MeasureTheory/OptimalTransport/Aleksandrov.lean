@@ -7,73 +7,87 @@ module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Brenier
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brenier and Aleksandrov solutions of the Monge–Ampère equation
 
-Between absolutely continuous probability laws `μ = (ρ.restrict X).withDensity f` and
-`ν = (ρ.restrict Y).withDensity g` at finite quadratic transport cost on a finite-dimensional real
-inner product space `E`, Brenier's theorem represents any optimal quadratic transport map `T` almost
-everywhere by the gradient `∇ u` of a convex potential `u : E → EReal`, which solves the weighted
-(weak, or Brenier) Monge–Ampère equation `MA_{u,ν} = μ`.
+Between absolutely continuous probability laws $`\mu = f \, \rho|_X` and $`\nu = g \, \rho|_Y` at
+finite quadratic transport cost on a finite-dimensional real inner product space $`E`, Brenier's
+theorem represents any optimal quadratic transport map $`T` almost everywhere by the gradient
+$`\nabla u` of a convex potential $`u : E \to` {name}`EReal`, which solves the weighted (weak, or
+Brenier) Monge–Ampère equation $`\operatorname{MA}_{u,\nu} = \mu`.
 
-Passing from the weak equation `MA_{u,ν} = μ` to the unweighted Aleksandrov Monge–Ampère equation
+Passing from the weak equation $`\operatorname{MA}_{u,\nu} = \mu` to the unweighted Aleksandrov
+Monge–Ampère equation
 
-  `det D²u = f / (g ∘ ∇u)` on `X`, i.e. `(MA_u)|_X = (f / g ∘ ∇u) ρ|_X`,
+  $`\det D^2u = f / (g \circ \nabla u)` on $`X`, i.e.
+  $`(\operatorname{MA}_u)|_X = (f / g \circ \nabla u) \, \rho|_X`,
 
 splits into an unconditional half and a geometric half:
 
-* **Unconditional Aleksandrov subsolution.** With no convexity, openness, or measurability
-  assumption on `X` or `Y`, every optimal quadratic transport map `T` is represented `μ`-almost
-  everywhere by the gradient of a convex potential `u` satisfying both the weak equation
-  `MA_{u,ν} = μ` and the lower density bound `(f / g ∘ ∇u) ρ|_X ≤ MA_u`
-  (`TauCeti.exists_withDensity_div_le_mongeAmpereMeasure_of_isKantorovichOptimalTransportMap`).
-* **Convex target gives an Aleksandrov solution.** When `X` is open with `f ≠ 0` almost everywhere
-  on `X` and `Y` is convex with `0 < g` almost everywhere on `Y`, `T` is represented
-  `ρ.restrict X`-almost everywhere by a convex potential `u` with `X ⊆ interior {x | u x ≠ ⊤}`,
-  `∂u(x) ⊆ closure Y` everywhere, and `MA_u = (f / g ∘ ∇u) ρ|_X`
-  (`TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isKantorovichOptimalTransportMap`).
-  When `X` and `Y` are also bounded, quadratic transport cost is automatically finite, giving
+* *Unconditional Aleksandrov subsolution.* With no convexity, openness, or measurability assumption
+  on $`X` or $`Y`, every optimal quadratic transport map $`T` is represented $`\mu`-almost
+  everywhere by the gradient of a convex potential $`u` satisfying both the weak equation
+  $`\operatorname{MA}_{u,\nu} = \mu` and the lower density bound
+  $`(f / g \circ \nabla u) \, \rho|_X \le \operatorname{MA}_u`
+  ({forward}`TauCeti.exists_withDensity_div_le_mongeAmpereMeasure_of_isKantorovichOptimalTransportMap`).
+* *Convex target gives an Aleksandrov solution.* When $`X` is open with $`f \ne 0` almost everywhere
+  on $`X` and $`Y` is convex with $`0 < g` almost everywhere on $`Y`, $`T` is represented
+  $`\rho|_X`-almost everywhere by a convex potential $`u` with
+  $`X \subseteq \operatorname{interior}\{x \mid u(x) \ne \top\}`,
+  $`\partial u(x) \subseteq \operatorname{closure}(Y)` everywhere, and
+  $`\operatorname{MA}_u = (f / g \circ \nabla u) \, \rho|_X`
+  ({forward}`TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isKantorovichOptimalTransportMap`).
+  When $`X` and $`Y` are also bounded, quadratic transport cost is automatically finite, giving
   unconditional existence of an optimal Brenier–Aleksandrov potential without assuming a prior
-  optimal map or finite cost (`TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isBounded`),
-  while universality across all transporting convex gradients holds without boundedness by
-  `TauCeti.subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div`.
-  Under uniform density bounds `lam ≤ f ≤ Lam` on `X` and `m ≤ g ≤ M` on `Y`, any optimal map is
-  represented by a potential satisfying the two-sided Aleksandrov Monge–Ampère pinch
-  `(lam / M) • ρ|_Ω ≤ MA_u^Ω ≤ (Lam / m) • ρ|_Ω` on every open convex subdomain `Ω ⊆ X`, with
-  `MA_u ≤ (Lam / m) • ρ|_X` on all of `E`
-  (`TauCeti.exists_mongeAmpereMeasure_ite_bounds_of_isKantorovichOptimalTransportMap`).
-* **Sharpness of target convexity.** On `ℝ`, transporting the uniform law on `X = (-1, 1)` to the
-  uniform law on the disconnected target `Y = (-2, -1) ∪ (1, 2)` has optimal convex potential
-  `u(x) = x ^ 2 / 2 + |x|`. It solves the weak equation `MA_{u,ν} = μ` and the unconditional lower
-  bound `volume|_X ≤ MA_u`, yet `∂u(0) = [-1, 1]` gives an atom `MA_u({0}) = 2`, so `(MA_u)|_X` is
-  not absolutely continuous with respect to Lebesgue measure and `∂u(X)` is not contained in
-  `closure Y`
-  (`TauCeti.isKantorovichOptimalTransportMap_sq_div_two_add_abs_and_not_absolutelyContinuous`).
+  optimal map or finite cost
+  ({forward}`TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isBounded`), while universality
+  across all transporting convex gradients holds without boundedness by
+  {name}`TauCeti.subgradientImage_subset_and_restrict_mongeAmpereMeasure_eq_withDensity_div`. Under
+  uniform density bounds $`\mathrm{lam} \le f \le \mathrm{Lam}` on $`X` and $`m \le g \le M` on
+  $`Y`, any optimal map is represented by a potential satisfying the two-sided Aleksandrov
+  Monge–Ampère pinch
+  $`(\mathrm{lam} / M) \cdot \rho|_\Omega \le \operatorname{MA}_u^\Omega \le (\mathrm{Lam} / m) \cdot \rho|_\Omega`
+  on every open convex subdomain $`\Omega \subseteq X`, with
+  $`\operatorname{MA}_u \le (\mathrm{Lam} / m) \cdot \rho|_X` on all of $`E`
+  ({forward}`TauCeti.exists_mongeAmpereMeasure_ite_bounds_of_isKantorovichOptimalTransportMap`).
+* *Sharpness of target convexity.* On $`\mathbb{R}`, transporting the uniform law on $`X = (-1, 1)`
+  to the uniform law on the disconnected target $`Y = (-2, -1) \cup (1, 2)` has optimal convex
+  potential $`u(x) = x^2 / 2 + |x|`. It solves the weak equation $`\operatorname{MA}_{u,\nu} = \mu`
+  and the unconditional lower bound $`\operatorname{volume}|_X \le \operatorname{MA}_u`, yet
+  $`\partial u(0) = [-1, 1]` gives an atom $`\operatorname{MA}_u(\{0\}) = 2`, so
+  $`(\operatorname{MA}_u)|_X` is not absolutely continuous with respect to Lebesgue measure and
+  $`\partial u(X)` is not contained in $`\operatorname{closure}(Y)`
+  ({forward}`TauCeti.isKantorovichOptimalTransportMap_sq_div_two_add_abs_and_not_absolutelyContinuous`).
 
 ## Main statements
 
-* `TauCeti.exists_withDensity_div_le_mongeAmpereMeasure_of_isKantorovichOptimalTransportMap` —
-  unconditional Aleksandrov subsolution potential representing an optimal quadratic map;
-* `TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isKantorovichOptimalTransportMap` —
-  convex-target Aleksandrov solution potential representing an optimal quadratic map on an open
-  source `X`;
-* `TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isBounded` — unconditional existence of
-  an optimal Brenier–Aleksandrov potential between bounded open `X` and bounded convex `Y`;
-* `TauCeti.exists_mongeAmpereMeasure_ite_bounds_of_isKantorovichOptimalTransportMap` — two-sided
-  Aleksandrov Monge–Ampère pinch on open convex subdomains `Ω ⊆ X` for pinched densities;
-* `TauCeti.subdifferential_sq_div_two_add_abs_zero`,
-  `TauCeti.mongeAmpereMeasure_sq_div_two_add_abs_singleton_zero`, and
-  `TauCeti.isKantorovichOptimalTransportMap_sq_div_two_add_abs_and_not_absolutelyContinuous` —
-  1D split-interval sharpness counterexample when target convexity is dropped.
+* {forward}`TauCeti.exists_withDensity_div_le_mongeAmpereMeasure_of_isKantorovichOptimalTransportMap`
+  — unconditional Aleksandrov subsolution potential representing an optimal quadratic map;
+* {forward}`TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isKantorovichOptimalTransportMap`
+  — convex-target Aleksandrov solution potential representing an optimal quadratic map on an open
+  source $`X`;
+* {forward}`TauCeti.exists_mongeAmpereMeasure_eq_withDensity_div_of_isBounded` — unconditional
+  existence of an optimal Brenier–Aleksandrov potential between bounded open $`X` and bounded convex
+  $`Y`;
+* {forward}`TauCeti.exists_mongeAmpereMeasure_ite_bounds_of_isKantorovichOptimalTransportMap` —
+  two-sided Aleksandrov Monge–Ampère pinch on open convex subdomains $`\Omega \subseteq X` for
+  pinched densities;
+* {forward}`TauCeti.subdifferential_sq_div_two_add_abs_zero`,
+  {forward}`TauCeti.mongeAmpereMeasure_sq_div_two_add_abs_singleton_zero`, and
+  {forward}`TauCeti.isKantorovichOptimalTransportMap_sq_div_two_add_abs_and_not_absolutelyContinuous`
+  — 1D split-interval sharpness counterexample when target convexity is dropped.
 
 ## References
 
-* L. A. Caffarelli, *The regularity of mappings with a convex potential*, J. Amer. Math. Soc. 5
+* L. A. Caffarelli, _The regularity of mappings with a convex potential_, J. Amer. Math. Soc. 5
   (1992), 99–104.
-* A. Figalli, *The Monge–Ampère Equation and Its Applications*, Zurich Lectures in Advanced
+* A. Figalli, _The Monge–Ampère Equation and Its Applications_, Zurich Lectures in Advanced
   Mathematics, EMS, 2017, §4.6.
-* C. Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, AMS, 2003,
+* C. Villani, _Topics in Optimal Transportation_, Graduate Studies in Mathematics 58, AMS, 2003,
   §4.1–4.2.
 -/
 
@@ -91,13 +105,14 @@ section FiniteDimensional
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {ρ : Measure E} [ρ.IsAddHaarMeasure]
 
-/-- **Every optimal quadratic transport map is represented by an Aleksandrov subsolution.** Let `X`
-and `Y` be arbitrary subsets of `E` (neither need be open, convex, bounded, or measurable), let
-`μ = (ρ.restrict X).withDensity f` be a probability measure, and let
-`ν = (ρ.restrict Y).withDensity g` have finite quadratic transport cost from `μ`. Any optimal
-quadratic transport map `T` from `μ` to `ν` agrees `μ`-almost everywhere with the gradient of a
-convex, lower semicontinuous `u : E → EReal` (never `⊥`) solving the weak equation `MA_{u,ν} = μ`
-and the unconditional Aleksandrov lower bound `(f / g ∘ ∇u) ρ|_X ≤ MA_u`. -/
+/-- *Every optimal quadratic transport map is represented by an Aleksandrov subsolution.* Let
+{lean}`X` and {lean}`Y` be arbitrary subsets of {lean}`E` (neither need be open, convex, bounded, or
+measurable), let $`\mu = f \, \rho|_X` be a probability measure, and let $`\nu = g \, \rho|_Y` have
+finite quadratic transport cost from $`\mu`. Any optimal quadratic transport map {lean}`T` from
+$`\mu` to $`\nu` agrees $`\mu`-almost everywhere with the gradient of a convex, lower semicontinuous
+$`u : E \to` {name}`EReal` (never {lean}`(⊥ : EReal)`) solving the weak equation
+$`\operatorname{MA}_{u,\nu} = \mu` and the unconditional Aleksandrov lower bound
+$`(f / g \circ \nabla u) \, \rho|_X \le \operatorname{MA}_u`. -/
 theorem exists_withDensity_div_le_mongeAmpereMeasure_of_isKantorovichOptimalTransportMap
     {X Y : Set E} {f g : E → ℝ≥0∞} {T : E → E}
     (hf : AEMeasurable f (ρ.restrict X)) (hg : Measurable g)
@@ -130,14 +145,16 @@ theorem exists_withDensity_div_le_mongeAmpereMeasure_of_isKantorovichOptimalTran
   exact ⟨u, hconv, hlsc, hbot, huniq T hT, hopt, hMA,
     withDensity_div_le_mongeAmpereMeasure hconv hbot hf hg hdom hopt.toHasLaw⟩
 
-/-- **Optimal quadratic transport into a convex target is represented by an Aleksandrov solution.**
-Let `X` be open and `Y` convex (neither need be bounded, and `Y` need not be open, closed, or Borel
-measurable), let `μ = (ρ.restrict X).withDensity f` be a probability measure with `f ≠ 0` almost
-everywhere on `X`, and let `ν = (ρ.restrict Y).withDensity g` have `g ≠ 0` almost everywhere on
-`Y` and finite quadratic transport cost from `μ`. Any optimal quadratic transport map `T` from `μ`
-to `ν` agrees `ρ.restrict X`-almost everywhere with the gradient of a convex, lower semicontinuous
-`u : E → EReal` (never `⊥`) satisfying `X ⊆ interior {x | u x ≠ ⊤}`, `∂u(x) ⊆ closure Y` for all
-`x`, and the global Aleksandrov equation `MA_u = (f / g ∘ ∇u) ρ|_X`. -/
+/-- *Optimal quadratic transport into a convex target is represented by an Aleksandrov solution.*
+Let {lean}`X` be open and {lean}`Y` convex (neither need be bounded, and {lean}`Y` need not be open,
+closed, or Borel measurable), let $`\mu = f \, \rho|_X` be a probability measure with $`f \ne 0`
+almost everywhere on {lean}`X`, and let $`\nu = g \, \rho|_Y` have $`g \ne 0` almost everywhere on
+{lean}`Y` and finite quadratic transport cost from $`\mu`. Any optimal quadratic transport map
+{lean}`T` from $`\mu` to $`\nu` agrees {lean}`ρ.restrict X`-almost everywhere with the gradient of a
+convex, lower semicontinuous $`u : E \to` {name}`EReal` (never {lean}`(⊥ : EReal)`) satisfying
+$`X \subseteq \operatorname{interior}\{x \mid u(x) \ne \top\}`,
+$`\partial u(x) \subseteq \operatorname{closure}(Y)` for all $`x`, and the global Aleksandrov
+equation $`\operatorname{MA}_u = (f / g \circ \nabla u) \, \rho|_X`. -/
 theorem exists_mongeAmpereMeasure_eq_withDensity_div_of_isKantorovichOptimalTransportMap
     {X Y : Set E} {f g : E → ℝ≥0∞} {T : E → E} (hX : IsOpen X) (hY : Convex ℝ Y)
     (hf : AEMeasurable f (ρ.restrict X)) (hg : Measurable g)
@@ -197,13 +214,16 @@ theorem exists_mongeAmpereMeasure_eq_withDensity_div_of_isKantorovichOptimalTran
   · rw [← withDensity_mul₀ hf (hg.inv.comp (measurable_gradient _)).aemeasurable]
     exact withDensity_congr_ae (.of_forall fun _ => (div_eq_mul_inv _ _).symm)
 
-/-- **Existence of an optimal Aleksandrov solution on bounded domains.** Let `X` be bounded and open
-and `Y` bounded and convex, with probability densities `μ = (ρ.restrict X).withDensity f` (`f ≠ 0`
-almost everywhere on `X`) and `ν = (ρ.restrict Y).withDensity g` (`g ≠ 0` almost everywhere on `Y`).
-Then the quadratic transport cost from `μ` to `ν` is finite automatically, and there exists a
-convex, lower semicontinuous `u : E → EReal` (never `⊥`) whose gradient is Kantorovich-optimal from
-`μ` to `ν`, with `X ⊆ interior {x | u x ≠ ⊤}`, `∂u(x) ⊆ closure Y` for all `x`, and
-`MA_u = (f / g ∘ ∇u) ρ|_X`. -/
+/-- *Existence of an optimal Aleksandrov solution on bounded domains.* Let {lean}`X` be bounded and
+open and {lean}`Y` bounded and convex, with probability densities $`\mu = f \, \rho|_X` ($`f \ne 0`
+almost everywhere on {lean}`X`) and $`\nu = g \, \rho|_Y` ($`g \ne 0` almost everywhere on
+{lean}`Y`). Then the quadratic transport cost from $`\mu` to $`\nu` is finite automatically, and
+there exists a convex, lower semicontinuous $`u : E \to` {name}`EReal` (never {lean}`(⊥ : EReal)`)
+whose gradient is Kantorovich-optimal from $`\mu` to $`\nu`, with
+$`X \subseteq \operatorname{interior}\{x \mid u(x) \ne \top\}`,
+$`\partial u(x) \subseteq \operatorname{closure}(Y)` for all $`x`, and
+$`\operatorname{MA}_u = (f / g \circ \nabla u) \, \rho|_X`.
+-/
 theorem exists_mongeAmpereMeasure_eq_withDensity_div_of_isBounded
     {X Y : Set E} {f g : E → ℝ≥0∞} (hX : IsOpen X) (hXb : Bornology.IsBounded X)
     (hY : Convex ℝ Y) (hYb : Bornology.IsBounded Y)
@@ -229,17 +249,20 @@ theorem exists_mongeAmpereMeasure_eq_withDensity_div_of_isBounded
       hX hY hf hg hfpos hgpos hfin hopt₀
   exact ⟨u, hconv, hlsc, hbot, hopt, hXD, hsubcl, hMA⟩
 
-/-- **Two-sided Aleksandrov Monge–Ampère pinch for optimal quadratic transport maps.** Let `X` be
-bounded and open, `Y` bounded and convex, `0 < lam`, and `0 < m`, with `lam ≤ f ≤ Lam` almost
-everywhere on `X` and `m ≤ g ≤ M` almost everywhere on `Y`, where `μ = (ρ.restrict X).withDensity f`
-is a probability measure. Any optimal quadratic transport map `T` from `μ` to
-`ν = (ρ.restrict Y).withDensity g` agrees `ρ.restrict X`-almost everywhere with the gradient of a
-convex, lower semicontinuous `u : E → EReal` (never `⊥`) satisfying `0 < lam / M`,
-`X ⊆ interior {x | u x ≠ ⊤}`, `∂u(x) ⊆ closure Y`, the two-sided bounds
-`(lam / M) • ρ|_X ≤ MA_u` and `MA_u ≤ (Lam / m) • ρ|_X` (both on all of `E`: the
-Monge–Ampère measure of `u` lives on `X`), and the localised two-sided Aleksandrov pinch
-`((lam / M : ℝ≥0) : ℝ≥0∞) • ρ.restrict Ω ≤ MA_u^Ω ≤ ((Lam / m : ℝ≥0) : ℝ≥0∞) • ρ.restrict Ω` on
-every open convex subdomain `Ω ⊆ X`. -/
+/-- *Two-sided Aleksandrov Monge–Ampère pinch for optimal quadratic transport maps.* Let {lean}`X`
+be bounded and open, {lean}`Y` bounded and convex, {lean}`0 < lam`, and $`0 < m`, with
+$`\mathrm{lam} \le f \le \mathrm{Lam}` almost everywhere on {lean}`X` and $`m \le g \le M` almost
+everywhere on {lean}`Y`, where $`\mu = f \, \rho|_X` is a probability measure. Any optimal quadratic
+transport map {lean}`T` from $`\mu` to $`\nu = g \, \rho|_Y` agrees {lean}`ρ.restrict X`-almost
+everywhere with the gradient of a convex, lower semicontinuous $`u : E \to` {name}`EReal` (never
+{lean}`(⊥ : EReal)`) satisfying {lean}`0 < lam / M`,
+$`X \subseteq \operatorname{interior}\{x \mid u(x) \ne \top\}`,
+$`\partial u(x) \subseteq \operatorname{closure}(Y)`, the two-sided bounds
+$`(\mathrm{lam} / M) \cdot \rho|_X \le \operatorname{MA}_u` and
+$`\operatorname{MA}_u \le (\mathrm{Lam} / m) \cdot \rho|_X` (both on all of {lean}`E`: the
+Monge–Ampère measure of $`u` lives on {lean}`X`), and the localised two-sided Aleksandrov pinch
+$`(\mathrm{lam} / M) \cdot \rho|_\Omega \le \operatorname{MA}_u^\Omega \le (\mathrm{Lam} / m) \cdot \rho|_\Omega`
+on every open convex subdomain $`\Omega \subseteq X`. -/
 theorem exists_mongeAmpereMeasure_ite_bounds_of_isKantorovichOptimalTransportMap
     {X Y : Set E} {f g : E → ℝ≥0∞} {T : E → E} {lam Lam m M : ℝ≥0}
     (hX : IsOpen X) (hXb : Bornology.IsBounded X)
@@ -312,7 +335,7 @@ end FiniteDimensional
 
 section NonconvexCounterexample
 
-/-- The potential `x ↦ x ^ 2 / 2 + |x|` on `ℝ` has convex real epigraph. -/
+/-- The potential $`x \mapsto x^2 / 2 + |x|` on $`\mathbb{R}` has convex real epigraph. -/
 private lemma convex_epigraph_sq_div_two_add_abs :
     Convex ℝ {p : ℝ × ℝ | ((p.1 ^ 2 / 2 + |p.1| : ℝ) : EReal) ≤ p.2} := by
   have h : ConvexOn ℝ univ (fun x : ℝ => (2⁻¹ : ℝ) • x ^ 2 + ‖x‖) :=
@@ -320,15 +343,16 @@ private lemma convex_epigraph_sq_div_two_add_abs :
   simpa only [smul_eq_mul, inv_mul_eq_div, Real.norm_eq_abs, EReal.coe_le_coe_iff, mem_univ,
     true_and] using h.convex_epigraph
 
-/-- On `ℝ`, `y` belongs to `∂u(x)` for `u(x') = x' ^ 2 / 2 + |x'|` if and only if
-`(x ^ 2 / 2 + |x|) + y * (x' - x) ≤ x' ^ 2 / 2 + |x'|` for every `x'`. -/
+/-- On $`\mathbb{R}`, {lean}`y` belongs to $`\partial u(x)` for $`u(x') = x'^2 / 2 + |x'|` if and
+only if $`(x^2 / 2 + |x|) + y \cdot (x' - x) \le x'^2 / 2 + |x'|` for every $`x'`. -/
 private lemma mem_subdifferential_sq_div_two_add_abs_iff {x y : ℝ} :
     y ∈ subdifferential (innerₗ ℝ) (fun x' : ℝ => ((x' ^ 2 / 2 + |x'| : ℝ) : EReal)) x ↔
       ∀ x' : ℝ, (x ^ 2 / 2 + |x|) + y * (x' - x) ≤ x' ^ 2 / 2 + |x'| := by
   simpa only [innerₗ_apply_apply, RCLike.inner_apply, conj_trivial] using
     mem_subdifferential_coe_iff (innerₗ ℝ) (fun t : ℝ => t ^ 2 / 2 + |t|) (x := x) (y := y)
 
-/-- At `0`, the subdifferential of `u(x) = x ^ 2 / 2 + |x|` on `ℝ` is the interval `[-1, 1]`. -/
+/-- At $`0`, the subdifferential of $`u(x) = x^2 / 2 + |x|` on $`\mathbb{R}` is the interval
+$`[-1, 1]`. -/
 theorem subdifferential_sq_div_two_add_abs_zero :
     subdifferential (innerₗ ℝ) (fun x : ℝ => ((x ^ 2 / 2 + |x| : ℝ) : EReal)) 0 =
       Icc (-1 : ℝ) 1 := by
@@ -349,8 +373,8 @@ theorem subdifferential_sq_div_two_add_abs_zero :
         mul_le_mul_of_nonneg_right (abs_le.2 ⟨hy₁, hy₂⟩) (abs_nonneg x)
     nlinarith [sq_nonneg x]
 
-/-- The unweighted Aleksandrov Monge–Ampère measure of `u(x) = x ^ 2 / 2 + |x|` on `ℝ` charges the
-origin with mass `2`, so it has a nontrivial singular atom. -/
+/-- The unweighted Aleksandrov Monge–Ampère measure of $`u(x) = x^2 / 2 + |x|` on $`\mathbb{R}`
+charges the origin with mass $`2`, so it has a nontrivial singular atom. -/
 theorem mongeAmpereMeasure_sq_div_two_add_abs_singleton_zero :
     mongeAmpereMeasure (volume : Measure ℝ)
       (fun x : ℝ => ((x ^ 2 / 2 + |x| : ℝ) : EReal)) {0} = 2 := by
@@ -363,8 +387,8 @@ theorem mongeAmpereMeasure_sq_div_two_add_abs_singleton_zero :
     Real.volume_Icc]
   norm_num
 
-/-- Away from `0`, `x ↦ x ^ 2 / 2 + |x|` is differentiable and its gradient is `x + 1` for `x > 0`
-and `x - 1` for `x < 0`. -/
+/-- Away from $`0`, $`x \mapsto x^2 / 2 + |x|` is differentiable and its gradient is $`x + 1` for
+$`x > 0` and $`x - 1` for $`x < 0`. -/
 private lemma differentiableAt_and_gradient_sq_div_two_add_abs {x : ℝ} (hx : x ≠ 0) :
     DifferentiableAt ℝ (fun x' : ℝ => (((x' ^ 2 / 2 + |x'| : ℝ) : EReal)).toReal) x ∧
       (∇ fun x' : ℝ => (((x' ^ 2 / 2 + |x'| : ℝ) : EReal)).toReal) x =
@@ -399,8 +423,8 @@ private lemma differentiableAt_and_gradient_sq_div_two_add_abs {x : ℝ} (hx : x
     · exact gradient_toReal_eq_of_mem_subdifferential hsub
         (.of_forall fun _ => EReal.coe_ne_top _) hdiff
 
-/-- The gradient of `x ↦ x ^ 2 / 2 + |x|` pushes `volume|_{(-1, 1)}` to
-`volume|_{(-2, -1) ∪ (1, 2)}`. -/
+/-- The gradient of $`x \mapsto x^2 / 2 + |x|` pushes $`\operatorname{volume}|_{(-1, 1)}` to
+$`\operatorname{volume}|_{(-2, -1) \cup (1, 2)}`. -/
 private lemma map_gradient_sq_div_two_add_abs_restrict_Ioo :
     Measure.map (∇ fun x' : ℝ => (((x' ^ 2 / 2 + |x'| : ℝ) : EReal)).toReal)
       (volume.restrict (Ioo (-1 : ℝ) 1)) =
@@ -435,7 +459,7 @@ private lemma map_gradient_sq_div_two_add_abs_restrict_Ioo :
       measurableSet_Ioo]
 
 /-- Probability and Kantorovich-optimality properties for the 1D split-interval potential
-`u(x) = x ^ 2 / 2 + |x|`. -/
+$`u(x) = x^2 / 2 + |x|`. -/
 private lemma isProbabilityMeasure_and_optimal_sq_div_two_add_abs :
     let X : Set ℝ := Ioo (-1 : ℝ) 1
     let Y : Set ℝ := Ioo (-2 : ℝ) (-1) ∪ Ioo 1 2
@@ -483,15 +507,15 @@ private lemma isProbabilityMeasure_and_optimal_sq_div_two_add_abs :
   exact ⟨hprobμ, hprobν, hlaw, isKantorovichOptimalTransportMap_gradient hμ2 hν2
     convex_epigraph_sq_div_two_add_abs (fun _ => EReal.coe_ne_bot _) hdiff hlaw⟩
 
-/-- **Sharpness of target convexity for Aleksandrov solutions.** Let `X = (-1, 1)` and
-`Y = (-2, -1) ∪ (1, 2)` on `ℝ`, with uniform probability laws
-`μ = (volume.restrict X).withDensity (fun _ => 2⁻¹)` and
-`ν = (volume.restrict Y).withDensity (fun _ => 2⁻¹)` (so both densities equal `1 / 2` on their
-domains), and let `u(x) = x ^ 2 / 2 + |x|`. Then `u` is convex and never `⊥`, its gradient is a
-Kantorovich-optimal quadratic transport map from `μ` to `ν`, `u` solves the weak (Brenier) equation
-`MA_{u,ν} = μ` and satisfies the unconditional lower bound `volume.restrict X ≤ MA_u`, yet
-`∂u(X)` is not contained in `closure Y` and `(MA_u).restrict X` is not absolutely continuous with
-respect to Lebesgue measure (it has an atom of mass `2` at `0`). -/
+/-- *Sharpness of target convexity for Aleksandrov solutions.* Let $`X = (-1, 1)` and
+$`Y = (-2, -1) \cup (1, 2)` on $`\mathbb{R}`, with uniform probability laws
+$`\mu = 2^{-1} \, \operatorname{volume}|_X` and $`\nu = 2^{-1} \, \operatorname{volume}|_Y` (so both
+densities equal $`1 / 2` on their domains), and let $`u(x) = x^2 / 2 + |x|`. Then $`u` is convex and
+never {lean}`(⊥ : EReal)`, its gradient is a Kantorovich-optimal quadratic transport map from $`\mu`
+to $`\nu`, $`u` solves the weak (Brenier) equation $`\operatorname{MA}_{u,\nu} = \mu` and satisfies
+the unconditional lower bound $`\operatorname{volume}|_X \le \operatorname{MA}_u`, yet
+$`\partial u(X)` is not contained in $`\operatorname{closure}(Y)` and $`(\operatorname{MA}_u)|_X` is
+not absolutely continuous with respect to Lebesgue measure (it has an atom of mass $`2` at $`0`). -/
 theorem isKantorovichOptimalTransportMap_sq_div_two_add_abs_and_not_absolutelyContinuous :
     let X : Set ℝ := Ioo (-1 : ℝ) 1
     let Y : Set ℝ := Ioo (-2 : ℝ) (-1) ∪ Ioo 1 2

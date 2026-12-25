@@ -18,27 +18,35 @@ import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.Order.FiniteFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral integration on self-adjoint matrices
 
-Use `exists_lintegral_selfAdjoint_spectral` to integrate a nonnegative test against Frobenius
-volume, or `exists_volume_eq_smul_map_selfAdjointConj_diagonal` to express that volume as a
-pushforward. The ordered diagonal ranges over the strictly decreasing chamber, and its frame
-is integrated against Haar probability. For a conjugation-invariant test the Haar average equals
-the test on the diagonal, so only the ordered-eigenvalue integral remains.
-The marginal formula `exists_lintegral_orderedEigenvalues_eq` gives this integral directly for
-tests of the ordered eigenvalues.
+Use
+{forward (full := TauCeti.exists_lintegral_selfAdjoint_spectral)}`exists_lintegral_selfAdjoint_spectral`
+to integrate a nonnegative test against Frobenius volume, or
+{forward (full := TauCeti.exists_volume_eq_smul_map_selfAdjointConj_diagonal)}`exists_volume_eq_smul_map_selfAdjointConj_diagonal`
+to express that volume as a pushforward. The ordered diagonal ranges over the strictly decreasing
+chamber, and its frame is integrated against Haar probability. For a conjugation-invariant test the
+Haar average equals the test on the diagonal, so only the ordered-eigenvalue integral remains. The
+marginal formula
+{forward (full := TauCeti.exists_lintegral_orderedEigenvalues_eq)}`exists_lintegral_orderedEigenvalues_eq`
+gives this integral directly for tests of the ordered eigenvalues.
 
 Weighting Frobenius volume by a function of the ordered eigenvalues weights the chamber factor of
 this decomposition by the same function, with an unchanged constant
-(`exists_withDensity_comp_orderedEigenvalues_eq_smul_map`). Conversely,
-`map_orderedEigenvalues_map_selfAdjointConj_diagonal` recovers a measure carried by the decreasing
-tuples as the ordered eigenvalue law of its pushforward under `(d, U) ↦ U diag(d) U⋆`, which is
-measurable by `measurable_selfAdjointConj_selfAdjointDiagonal`.
+({forward (full := TauCeti.exists_withDensity_comp_orderedEigenvalues_eq_smul_map)}`exists_withDensity_comp_orderedEigenvalues_eq_smul_map`).
+Conversely,
+{forward (full := TauCeti.map_orderedEigenvalues_map_selfAdjointConj_diagonal)}`map_orderedEigenvalues_map_selfAdjointConj_diagonal`
+recovers a measure carried by the decreasing tuples as the ordered eigenvalue law of its pushforward
+under $`(d, U) \mapsto U \operatorname{diag}(d) U^\star`, which is measurable by
+{forward (full := TauCeti.measurable_selfAdjointConj_selfAdjointDiagonal)}`measurable_selfAdjointConj_selfAdjointDiagonal`.
 
 The spectral Jacobian and Haar disintegration are those of Anderson, Guionnet and Zeitouni,
-*An Introduction to Random Matrices* (2010), proof of Theorem 2.5.2.
+_An Introduction to Random Matrices_ (2010), proof of Theorem 2.5.2.
 -/
 
 public section
@@ -155,8 +163,8 @@ private theorem measurable_vandermonde_weight :
   (by fun_prop : Continuous fun d : Fin n → ℝ ↦
     |(vandermonde d).det| ^ Module.finrank ℝ 𝕜).measurable.ennreal_ofReal
 
-/-- The map `(d, U) ↦ U diag(d) U⋆` from real tuples and unitary frames to self-adjoint matrices
-is measurable. -/
+/-- The map $`(d, U) \mapsto U \operatorname{diag}(d) U^\star` from real tuples and unitary frames
+to self-adjoint matrices is measurable. -/
 theorem measurable_selfAdjointConj_selfAdjointDiagonal :
     Measurable fun p : (Fin n → ℝ) × Frames ↦
       selfAdjointConj p.2 (selfAdjointDiagonal (𝕜 := 𝕜) p.1) :=
@@ -314,10 +322,10 @@ theorem exists_lintegral_selfAdjoint_spectral :
   rw [h, lintegral_smul_measure, smul_eq_mul,
     lintegral_map_spectral ((aemeasurable_smul_measure_iff hc.1.ne').mp hf)]
 
-/-- The ordered eigenvalues of `U diag(d) U⋆` recover `d` when `d` is decreasing. So if a
-measure on real tuples is carried by the decreasing tuples, the ordered eigenvalues of
-`U diag(d) U⋆`, with `(d, U)` drawn from its product with Haar probability on unitary frames,
-have that measure as their law. -/
+/-- The ordered eigenvalues of $`U \operatorname{diag}(d) U^\star` recover $`d` when $`d` is
+decreasing. So if a measure on real tuples is carried by the decreasing tuples, the ordered
+eigenvalues of $`U \operatorname{diag}(d) U^\star`, with $`(d, U)` drawn from its product with Haar
+probability on unitary frames, have that measure as their law. -/
 theorem map_orderedEigenvalues_map_selfAdjointConj_diagonal {M : Measure (Fin n → ℝ)}
     (hM : ∀ᵐ d ∂M, Antitone d) :
     (((M.prod (haarProb Frames)).map fun p ↦ selfAdjointConj p.2 (selfAdjointDiagonal p.1)).map
@@ -330,12 +338,12 @@ theorem map_orderedEigenvalues_map_selfAdjointConj_diagonal {M : Measure (Fin n 
     simp only [Function.comp_apply, orderedEigenvalues_selfAdjointConj,
       orderedEigenvalues_selfAdjointDiagonal hp]), Measure.map_fst_prod, measure_univ, one_smul]
 
-/-- Weighting Frobenius volume by a function `h` of the ordered eigenvalues weights the chamber
-factor of its spectral decomposition by `h`. The weighted volume is a positive finite multiple,
-independent of `h`, of the pushforward under `(d, U) ↦ U diag(d) U⋆` of the product of Lebesgue
-measure on the strictly decreasing chamber with density `h(d)` times the absolute Vandermonde
-determinant to power one over the reals and two over the complexes, and of Haar probability on
-unitary frames. -/
+/-- Weighting Frobenius volume by a function $`h` of the ordered eigenvalues weights the chamber
+factor of its spectral decomposition by $`h`. The weighted volume is a positive finite multiple,
+independent of $`h`, of the pushforward under $`(d, U) \mapsto U \operatorname{diag}(d) U^\star` of
+the product of Lebesgue measure on the strictly decreasing chamber with density $`h(d)` times the
+absolute Vandermonde determinant to power one over the reals and two over the complexes, and of Haar
+probability on unitary frames. -/
 theorem exists_withDensity_comp_orderedEigenvalues_eq_smul_map :
     ∃ c : ℝ≥0∞, c ∈ Ioo 0 ⊤ ∧ ∀ h : (Fin n → ℝ) → ℝ≥0∞, Measurable h →
       ((volume : Measure Herm).withDensity fun A ↦ h (orderedEigenvalues A)) =

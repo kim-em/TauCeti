@@ -8,36 +8,43 @@ module
 public import TauCeti.MeasureTheory.Measure.ProductKernel
 import TauCeti.Probability.Moments.CompactDeterminacy
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixing measure is identified by the i.i.d. mixture
 
-The map `π ↦ π.bind (P ↦ P^{⊗ℕ})`, sending a measure on `ProbabilityMeasure α` to the law of a
-sequence drawn i.i.d. from a `π`-random probability measure, is injective on finite measures. This
-is the uniqueness of the mixing law in de Finetti's representation of exchangeable sequences
-(`TauCeti.Probability.mixedIID_mixingLaw_unique`).
+The map $`\pi \mapsto \operatorname{bind}(\pi, P \mapsto P^{\otimes \mathbb{N}})`, sending a measure
+on $`\operatorname{ProbabilityMeasure}(\alpha)` to the law of a sequence drawn i.i.d. from a
+$`\pi`-random probability measure, is injective on finite measures. This is the uniqueness of the
+mixing law in de Finetti's representation of exchangeable sequences
+({name (scope := "TauCeti.Probability.Exchangeability.MixedIID.Mixture")}`TauCeti.Probability.mixedIID_mixingLaw_unique`).
 
 ## Main results
 
-* `Measure.ext_of_bind_infinitePi_eq` — two finite measures on `ProbabilityMeasure α` inducing the
-  same mixture are equal.
+* {forward (full := TauCeti.MeasureTheory.Measure.ext_of_bind_infinitePi_eq)}`Measure.ext_of_bind_infinitePi_eq`
+  — two finite measures on $`\operatorname{ProbabilityMeasure}(\alpha)` inducing the same mixture
+  are equal.
 
 ## Implementation
 
 Evaluating the mixture on a finite-dimensional rectangle gives the mixed moment
-`∫⁻ P, ∏ i, P (B i) ∂π` of the evaluation maps. Nothing forces the sets `B i` to be distinct, so
-listing `B j` exactly `m j` times turns the rectangle identity into one for the mixed monomial
-`∏ j, (P (B j)) ^ m j` — this is the whole of the passage from rectangles to moments, and it is
-where the argument gains its strength.
+$`\int^{-} \prod_{i} P(B(i)) \,\partial\pi(P)` of the evaluation maps. Nothing forces the sets
+$`B(i)` to be distinct, so listing $`B(j)` exactly $`m(j)` times turns the rectangle identity into
+one for the mixed monomial $`\prod_{j} P(B(j))^{m(j)}` — this is the whole of the passage from
+rectangles to moments, and it is where the argument gains its strength.
 
 From there the two imported ingredients finish it. A finite evaluation family takes values in the
-compact box `[0,1]^k`, so `Measure.ext_of_forall_integral_monomial_eq_of_support` identifies its
-law from those monomials; and `Measure.ext_of_forall_map_probabilityMeasure_eval_eq` promotes
-agreement of every finite evaluation law to equality of the measures.
+compact box $`[0,1]^k`, so
+{name (full := TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support)}`Measure.ext_of_forall_integral_monomial_eq_of_support`
+identifies its law from those monomials; and
+{name (full := TauCeti.MeasureTheory.Measure.ext_of_forall_map_probabilityMeasure_eval_eq)}`Measure.ext_of_forall_map_probabilityMeasure_eval_eq`
+promotes agreement of every finite evaluation law to equality of the measures.
 
-Only `π₁` is assumed finite. Every infinite product of probability measures is a probability
+Only $`\pi_1` is assumed finite. Every infinite product of probability measures is a probability
 measure, so the mixture has the same total mass as its mixing measure, and equality of the two
-mixtures transfers finiteness to `π₂`.
+mixtures transfers finiteness to $`\pi_2`.
 -/
 public section
 
@@ -62,9 +69,9 @@ private theorem lintegral_prod_eq_of_bind_eq
     ∫⁻ P, ∏ i, (P : Measure α) (B i) ∂π₁ = ∫⁻ P, ∏ i, (P : Measure α) (B i) ∂π₂ := by
   rw [← map_prefixProj_bind_infinitePi_pi π₁ B hB, ← map_prefixProj_bind_infinitePi_pi π₂ B hB, h]
 
-/-- The monomial form. Since `lintegral_prod_eq_of_bind_eq` allows repetitions in the family,
-listing `B j` exactly `m j` times turns the rectangle identity into one for the mixed monomial
-`∏ j, (P (B j)) ^ m j`. -/
+/-- The monomial form. Since {name}`lintegral_prod_eq_of_bind_eq` allows repetitions in the family,
+listing $`B(j)` exactly $`m(j)` times turns the rectangle identity into one for the mixed monomial
+$`\prod_{j} P(B(j))^{m(j)}`. -/
 private theorem lintegral_prod_pow_eq_of_bind_eq
     (h : (π₁.bind fun P => Measure.infinitePi fun _ : ℕ => (P : Measure α))
       = π₂.bind fun P => Measure.infinitePi fun _ : ℕ => (P : Measure α))
@@ -87,8 +94,9 @@ private theorem lintegral_prod_pow_eq_of_bind_eq
     simp
   simpa only [hprod] using lintegral_prod_eq_of_bind_eq h B' hB'm
 
-/-- The `ℝ≥0∞`-valued mixed monomial is `ENNReal.ofReal` of its real-valued counterpart; a
-probability measure's values are finite, so `toReal` passes through the product. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued mixed monomial is {name}`ENNReal.ofReal` of its real-valued
+counterpart; a probability measure's values are finite, so {name}`ENNReal.toReal` passes through the
+product. -/
 private theorem toReal_prod_pow (P : ProbabilityMeasure α) {k : ℕ} (B : Fin k → Set α)
     (m : Fin k → ℕ) : (∏ j, ((P : Measure α) (B j)) ^ m j).toReal = ∏ j, (P (B j) : ℝ) ^ m j := by
   rw [ENNReal.toReal_prod]
@@ -96,9 +104,9 @@ private theorem toReal_prod_pow (P : ProbabilityMeasure α) {k : ℕ} (B : Fin k
   rw [← ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure, ← ENNReal.coe_pow,
     ENNReal.coe_toReal, NNReal.coe_pow]
 
-/-- **The evaluation family lands in the unit box.** The pushforward of any measure on
-`ProbabilityMeasure α` along `P ↦ (P (B 0), …, P (B (k-1)))` gives measure zero to the complement
-of `[0, 1] ^ k`. -/
+/-- *The evaluation family lands in the unit box.* The pushforward of any measure on
+{lean}`ProbabilityMeasure α` along $`P \mapsto (P (B 0), \ldots, P (B (k-1)))` gives measure zero to
+the complement of $`[0, 1]^k`. -/
 private theorem map_eval_family_compl_pi_Icc_eq_zero {k : ℕ} (B : Fin k → Set α)
     (hB : ∀ j, MeasurableSet (B j)) (π : Measure (ProbabilityMeasure α)) :
     (π.map fun P : ProbabilityMeasure α => fun j => (P (B j) : ℝ))
@@ -110,9 +118,9 @@ private theorem map_eval_family_compl_pi_Icc_eq_zero {k : ℕ} (B : Fin k → Se
   exact Filter.Eventually.of_forall fun P j _ =>
     ⟨(P (B j)).coe_nonneg, by exact_mod_cast (P.apply_le_one (B j))⟩
 
-/-- **A monomial moment of the evaluation family is a mixed moment of the set measures.** The
-integral of `∏ j, x j ^ m j` against the pushforward along `P ↦ (P (B 0), …)` is
-`(∫⁻ P, ∏ j, P (B j) ^ m j).toReal`. -/
+/-- *A monomial moment of the evaluation family is a mixed moment of the set measures.* The
+integral of $`\prod_{j} x(j)^{m(j)}` against the pushforward along $`P \mapsto (P (B 0), \ldots)` is
+{lean}`(∫⁻ P, ∏ j, ((P : Measure α) (B j)) ^ m j ∂π).toReal`. -/
 private theorem integral_prod_pow_map_eq_toReal_lintegral {k : ℕ} (B : Fin k → Set α)
     (hB : ∀ j, MeasurableSet (B j)) (m : Fin k → ℕ) (π : Measure (ProbabilityMeasure α)) :
     ∫ x, ∏ j, x j ^ m j ∂(π.map fun P : ProbabilityMeasure α => fun j => (P (B j) : ℝ))
@@ -129,12 +137,13 @@ private theorem integral_prod_pow_map_eq_toReal_lintegral {k : ℕ} (B : Fin k �
     exact Filter.Eventually.of_forall fun P =>
       ENNReal.prod_lt_top fun j _ => (ENNReal.pow_ne_top (measure_ne_top _ _)).lt_top
 
-/-- **The i.i.d. mixture determines the mixing measure.** If two finite measures on
-`ProbabilityMeasure α` induce the same mixture `π.bind (P ↦ P^{⊗ℕ})`, they are equal.
+/-- *The i.i.d. mixture determines the mixing measure.* If two finite measures on
+{lean}`ProbabilityMeasure α` induce the same mixture
+$`\operatorname{bind}(\pi, P \mapsto P^{\otimes \mathbb{N}})`, they are equal.
 
 The mixture's finite-dimensional rectangle probabilities are the mixed moments of the evaluation
 maps, and repetitions in the rectangle turn those into mixed monomials. Each finite evaluation
-family lands in the compact box `[0,1]^k`, so multivariate moment determinacy identifies its law,
+family lands in the compact box $`[0,1]^k`, so multivariate moment determinacy identifies its law,
 and finite evaluation laws determine the measure. -/
 theorem Measure.ext_of_bind_infinitePi_eq [IsFiniteMeasure π₁]
     (h : (π₁.bind fun P => Measure.infinitePi fun _ : ℕ => (P : Measure α))

@@ -10,42 +10,45 @@ import TauCeti.MeasureTheory.OuterMeasure.SymmDiff
 import TauCeti.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.GroupWithZero.Idempotent
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-one criteria and almost surely constant maps
 
-A set under a finite measure has mass `0` or `1` if it admits arbitrarily close pairs of
+A set under a finite measure has mass $`0` or $`1` if it admits arbitrarily close pairs of
 approximants whose intersection mass factors. No measurability of these sets is required.
 This is the approximation step of the Hewitt–Savage zero-one law and of dissociated-array
 ergodicity.
 
-A zero-one measure gives every measurable set mass `0` or `1`. Mathlib's
-`MeasureTheory.IsZeroOneMeasure.exists_eq_dirac` identifies such a measure with a Dirac mass, but
-only when the carrier is standard Borel. This file records the form that survives on an arbitrary
-carrier: a measurable map *into* a standard Borel space is almost surely constant, because its
-pushforward is again a zero-one probability measure and is therefore Dirac.
+A zero-one measure gives every measurable set mass $`0` or $`1`. Mathlib's
+{name}`MeasureTheory.IsZeroOneMeasure.exists_eq_dirac` identifies such a measure with a Dirac mass,
+but only when the carrier is standard Borel. This file records the form that survives on an
+arbitrary carrier: a measurable map _into_ a standard Borel space is almost surely constant, because
+its pushforward is again a zero-one probability measure and is therefore Dirac.
 
 The carrier itself needs no Borel structure, so this applies to a space that carries a measurable
-map into a standard Borel space without being one — for instance `ProbabilityMeasure α` for a
-countably generated `α`, which
-`TauCeti.MeasureTheory.IsZeroOneMeasure.exists_eq_dirac_probabilityMeasure` evaluates into a
-countable power of `ℝ≥0∞`.
+map into a standard Borel space without being one — for instance
+$`\operatorname{ProbabilityMeasure}(\alpha)` for a countably generated $`\alpha`, which
+{name (scope := "TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext")}`TauCeti.MeasureTheory.IsZeroOneMeasure.exists_eq_dirac_probabilityMeasure`
+evaluates into a countable power of $`\mathbb{R}\ge0\infty`.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.measure_eq_zero_or_one_of_forall_exists_symmDiff_lt_inter_eq_mul`:
+* {forward}`TauCeti.MeasureTheory.measure_eq_zero_or_one_of_forall_exists_symmDiff_lt_inter_eq_mul`:
   arbitrarily close factoring approximants force a zero-one set.
 
-* `TauCeti.MeasureTheory.IsZeroOneMeasure.exists_ae_eq_const`: under a zero-one measure, an
+* {forward}`TauCeti.MeasureTheory.IsZeroOneMeasure.exists_ae_eq_const`: under a zero-one measure, an
   almost-everywhere measurable map into a standard Borel space agrees almost everywhere with a
   single value.
 
 ## References
 
-* Edwin Hewitt and Leonard J. Savage, *Symmetric measures on Cartesian products*, Transactions of
-  the American Mathematical Society **80** (1955), 470–501, <https://doi.org/10.2307/1992999>.
+* Edwin Hewitt and Leonard J. Savage, _Symmetric measures on Cartesian products_, Transactions of
+  the American Mathematical Society *80* (1955), 470–501, {url}`https://doi.org/10.2307/1992999`.
 
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1.
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1.
 -/
 
 public section
@@ -60,8 +63,8 @@ namespace TauCeti
 
 namespace MeasureTheory
 
-/-- Two approximants within `e ≤ 1` of `s` whose intersection mass factors force
-`|μ s - (μ s)²| ≤ e (2 μ s + 3)`. -/
+/-- Two approximants within $`e \le 1` of {lean}`s` whose intersection mass factors force
+$`|\mu s - (\mu s)^2| \le e (2 \mu s + 3)`. -/
 private theorem abs_toReal_sub_mul_self_le_of_symmDiff_le
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     {t t' s : Set Ω} {e : ℝ} (he : e ≤ 1) (h1 : μ.real (symmDiff t s) ≤ e)
@@ -94,9 +97,9 @@ private theorem abs_toReal_sub_mul_self_le_of_symmDiff_le
     _ ≤ 2 * e + e * (2 * μ.real s + e) := by rw [abs_sub_comm]; linarith
     _ ≤ e * (2 * μ.real s + 3) := by nlinarith [ENNReal.toReal_nonneg (a := μ s)]
 
-/-- **Arbitrarily close factoring approximants force a zero-one set.** Suppose that for every
-`ε > 0`, the set `s` is within `ε` in symmetric-difference measure of two sets `t` and `t'`
-whose intersection mass factors. Then `s` has measure `0` or `1`.
+/-- *Arbitrarily close factoring approximants force a zero-one set.* Suppose that for every
+$`\varepsilon > 0`, the set {lean}`s` is within $`\varepsilon` in symmetric-difference measure of
+two sets $`t` and $`t'` whose intersection mass factors. Then {lean}`s` has measure $`0` or $`1`.
 
 The sets need not be measurable, and the approximants need not have the same measure; only the
 displayed factorization of their intersection is used. -/
@@ -132,11 +135,11 @@ theorem measure_eq_zero_or_one_of_forall_exists_symmDiff_lt_inter_eq_mul {Ω : T
   · exact Or.inl (((ENNReal.toReal_eq_zero_iff (μ s)).mp h0).resolve_right hfin)
   · exact Or.inr ((ENNReal.toReal_eq_one_iff (μ s)).mp h1)
 
-/-- **A zero-one law is almost surely constant along a measurable map.** The pushforward of a
-nonzero zero-one measure along `f` is again a zero-one probability measure; on a standard Borel
-space it is therefore a Dirac mass at some `q`, and `f` equals `q` almost everywhere.
+/-- *A zero-one law is almost surely constant along a measurable map.* The pushforward of a nonzero
+zero-one measure along {lean}`f` is again a zero-one probability measure; on a standard Borel space
+it is therefore a Dirac mass at some $`q`, and {lean}`f` equals $`q` almost everywhere.
 
-The carrier `Ω` needs no topological or Borel structure of its own, and `f` need only be
+The carrier {lean}`Ω` needs no topological or Borel structure of its own, and {lean}`f` need only be
 almost-everywhere measurable. -/
 theorem IsZeroOneMeasure.exists_ae_eq_const {Ω β : Type*} [MeasurableSpace Ω] [MeasurableSpace β]
     [StandardBorelSpace β] {π : Measure Ω} [NeZero π] [_root_.MeasureTheory.IsZeroOneMeasure π]

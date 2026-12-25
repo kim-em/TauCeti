@@ -9,23 +9,27 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # The real volume of the unit ball
 
 Mathlib computes the volume of a ball in a finite-dimensional real inner product space as an
-extended nonnegative real (`InnerProductSpace.volume_ball`). This file records the real volume of
-the unit ball in the form `π ^ (d / 2) / Γ(d / 2 + 1)`, where `d` is the dimension, which is the
-form used in normalizing constants. It also shows that every finite-dimensional real inner
-product space has a closed ball of volume one about the origin, that a ball of radius `r > 0` in
-a space of dimension `2 * g` has real volume `(π r²)^g / g!`, that a closed ball of
-radius `r` in a one-dimensional space has volume `2 * r`, as does a ball of radius `r ≥ 0` (in
-particular, balls and closed balls of radius `r` in `EuclideanSpace ℝ (Fin 1)` have volume `2 * r`),
-that a ball of radius `r` in a two-dimensional space has real volume `π * r ^ 2`, that a ball of
-radius `r` in `EuclideanSpace ℝ (Fin 3)` has real volume `r ^ 3 * (π * 4 / 3)`, that a ball of
-radius `r` in `ℝ × ℝ`, a square of side `2 * r` for the sup norm, has real volume `(2 * r) ^ 2`,
-that a disc of radius `r` in `ℂ` has real volume `π * r ^ 2`, so that a constant `c` on it has `L²`
-norm `‖c‖ₑ r √π` and a part `r₁ ≤ |w - a| ≤ r₂` of an annulus with `r₂ ≤ R` has real volume at most
-`π * R ^ 2`, and that a closed unit disc in `ℂ` has volume `π`.
+extended nonnegative real ({name}`InnerProductSpace.volume_ball`). This file records the real volume
+of the unit ball in the form $`\pi^{d / 2} / \Gamma(d / 2 + 1)`, where $`d` is the dimension, which
+is the form used in normalizing constants. It also shows that every finite-dimensional real inner
+product space has a closed ball of volume one about the origin, that a ball of radius $`r > 0` in a
+space of dimension $`2 \cdot g` has real volume $`(\pi r^2)^g / g!`, that a closed ball of radius
+$`r` in a one-dimensional space has volume $`2 \cdot r`, as does a ball of radius $`r \ge 0` (in
+particular, balls and closed balls of radius $`r` in {lean}`EuclideanSpace ℝ (Fin 1)` have volume
+$`2 \cdot r`), that a ball of radius $`r` in a two-dimensional space has real volume
+$`\pi \cdot r^2`, that a ball of radius $`r` in {lean}`EuclideanSpace ℝ (Fin 3)` has real volume
+$`r^3 \cdot (\pi \cdot 4 / 3)`, that a ball of radius $`r` in $`\mathbb{R} \times \mathbb{R}`, a
+square of side $`2 \cdot r` for the sup norm, has real volume $`(2 \cdot r)^2`, that a disc of
+radius $`r` in $`\mathbb{C}` has real volume $`\pi \cdot r^2`, so that a constant $`c` on it has
+$`L^2` norm $`\|c\|_e \, r \sqrt{\pi}` and a part $`r_1 \le |w - a| \le r_2` of an annulus with
+$`r_2 \le R` has real volume at most $`\pi \cdot R^2`, and that a closed unit disc in $`\mathbb{C}`
+has volume $`\pi`.
 -/
 
 public section
@@ -37,8 +41,8 @@ open MeasureTheory Metric Module Real Set
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- The real volume of the unit ball of a real inner product space of dimension `d` is
-`π ^ (d / 2) / Γ(d / 2 + 1)`. -/
+/-- The real volume of the unit ball of a real inner product space of dimension $`d` is
+$`\pi^{d / 2} / \Gamma(d / 2 + 1)`. -/
 theorem volume_real_unitBall :
     volume.real (ball (0 : V) 1) =
       π ^ ((finrank ℝ V : ℝ) / 2) / Gamma (finrank ℝ V / 2 + 1) := by
@@ -75,9 +79,10 @@ theorem exists_volume_closedBall_eq_one : ∃ ρ : ℝ, 0 < ρ ∧ volume (close
   rw [Measure.addHaar_closedBall volume 0 (by positivity), hpow, hinv,
     ENNReal.inv_mul_cancel (measure_ball_pos volume 0 one_pos).ne' measure_ball_lt_top.ne]
 
-/-- In a real inner product space of dimension `2 * g`, such as `ℂ^g`, a ball of radius `r > 0`
-has real volume `(π r²)^g / g!`. Unlike `InnerProductSpace.volume_ball_of_dim_even`, this includes
-the zero space, where the ball is everything and has volume one. -/
+/-- In a real inner product space of dimension $`2 \cdot g`, such as $`\mathbb{C}^g`, a ball of
+radius $`r > 0` has real volume $`(\pi r^2)^g / g!`. Unlike
+{name}`InnerProductSpace.volume_ball_of_dim_even`, this includes the zero space, where the ball is
+everything and has volume one. -/
 theorem volume_real_ball_of_finrank_eq_two_mul {g : ℕ} (h : finrank ℝ V = 2 * g) (x : V)
     {r : ℝ} (hr : 0 < r) : volume.real (ball x r) = (π * r ^ 2) ^ g / (g.factorial : ℝ) := by
   rcases subsingleton_or_nontrivial V with hV | hV
@@ -90,22 +95,22 @@ theorem volume_real_ball_of_finrank_eq_two_mul {g : ℕ} (h : finrank ℝ V = 2 
     ENNReal.toReal_ofReal hr.le, ENNReal.toReal_ofReal hc]
   ring
 
-/-- In a one-dimensional real inner product space, a closed ball of radius `r ≥ 0` has volume
-`2 * r`. -/
+/-- In a one-dimensional real inner product space, a closed ball of radius $`r \ge 0` has volume
+$`2 \cdot r`. -/
 theorem volume_real_closedBall_of_finrank_eq_one (h : finrank ℝ V = 1) (x : V) {r : ℝ}
     (hr : 0 ≤ r) : volume.real (closedBall x r) = 2 * r := by
   rw [measureReal_def, InnerProductSpace.volume_closedBall_of_dim_odd (k := 0) h, h]
   simp [ENNReal.toReal_ofReal hr, mul_comm]
 
-/-- In a one-dimensional real inner product space, a ball of radius `r ≥ 0` has real volume
-`2 * r`. -/
+/-- In a one-dimensional real inner product space, a ball of radius $`r \ge 0` has real volume
+$`2 \cdot r`. -/
 theorem volume_real_ball_of_finrank_eq_one (h : finrank ℝ V = 1) (x : V) {r : ℝ}
     (hr : 0 ≤ r) : volume.real (ball x r) = 2 * r := by
   rw [measureReal_def, InnerProductSpace.volume_ball_of_dim_odd (k := 0) h, h]
   simp [ENNReal.toReal_ofReal hr, mul_comm]
 
-/-- In a two-dimensional real inner product space, a ball of radius `r ≥ 0` has real volume
-`π * r ^ 2`. -/
+/-- In a two-dimensional real inner product space, a ball of radius $`r \ge 0` has real volume
+$`\pi \cdot r^2`. -/
 theorem volume_real_ball_of_finrank_eq_two (h : finrank ℝ V = 2) (x : V) {r : ℝ}
     (hr : 0 ≤ r) : volume.real (ball x r) = π * r ^ 2 := by
   have : Nontrivial V := nontrivial_of_finrank_eq_succ h
@@ -118,21 +123,23 @@ namespace EuclideanSpace
 
 open MeasureTheory Metric
 
-/-- The ball of radius `r` in `ℝ¹ = EuclideanSpace ℝ (Fin 1)` has length `2r` (and is empty for
-`r ≤ 0`). -/
+/-- The ball of radius {lean}`r` in $`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ (Fin 1)` has length
+$`2r` (and is empty for $`r \le 0`). -/
 @[simp]
 theorem volume_ball_fin_one (x : EuclideanSpace ℝ (Fin 1)) (r : ℝ) :
     volume (ball x r) = ENNReal.ofReal (2 * r) := by
   rw [InnerProductSpace.volume_ball_of_dim_odd (k := 0) (by simp) x, ENNReal.ofReal_mul zero_le_two]
   simp [mul_comm]
 
-/-- The closed ball of radius `r` in `ℝ¹ = EuclideanSpace ℝ (Fin 1)` has length `2r`. -/
+/-- The closed ball of radius {lean}`r` in $`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ (Fin 1)` has
+length $`2r`. -/
 @[simp]
 theorem volume_closedBall_fin_one (x : EuclideanSpace ℝ (Fin 1)) (r : ℝ) :
     volume (closedBall x r) = ENNReal.ofReal (2 * r) := by
   rw [Measure.addHaar_closedBall_eq_addHaar_ball, volume_ball_fin_one]
 
-/-- A ball of radius `r ≥ 0` in `ℝ³ = EuclideanSpace ℝ (Fin 3)` has real volume `r³ · 4π / 3`. -/
+/-- A ball of radius $`r \ge 0` in $`\mathbb{R}^3` = {lean}`EuclideanSpace ℝ (Fin 3)` has real
+volume $`r^3 \cdot 4\pi / 3`. -/
 theorem volume_real_ball_fin_three (x : EuclideanSpace ℝ (Fin 3)) {r : ℝ} (hr : 0 ≤ r) :
     volume.real (ball x r) = r ^ 3 * (Real.pi * 4 / 3) := by
   rw [measureReal_def, volume_ball_fin_three, ENNReal.toReal_mul, ENNReal.toReal_pow,
@@ -144,8 +151,8 @@ namespace Real
 
 open MeasureTheory Metric
 
-/-- A ball of radius `r ≥ 0` in `ℝ × ℝ`, a square of side `2 * r` for the sup norm, has real volume
-`(2 * r) ^ 2`. -/
+/-- A ball of radius $`r \ge 0` in $`\mathbb{R} \times \mathbb{R}`, a square of side $`2 \cdot r`
+for the sup norm, has real volume $`(2 \cdot r)^2`. -/
 theorem volume_real_ball_prod (z : ℝ × ℝ) {r : ℝ} (hr : 0 ≤ r) :
     volume.real (ball z r) = (2 * r) ^ 2 := by
   rw [← ball_prod_same, Measure.volume_eq_prod, measureReal_prod_prod]
@@ -157,17 +164,17 @@ namespace Complex
 
 open MeasureTheory Metric Real
 
-/-- A disc of radius `r ≥ 0` in `ℂ` has real volume `π * r ^ 2`. -/
+/-- A disc of radius $`r \ge 0` in $`\mathbb{C}` has real volume $`\pi \cdot r^2`. -/
 theorem volume_real_ball (a : ℂ) {r : ℝ} (hr : 0 ≤ r) : volume.real (ball a r) = π * r ^ 2 := by
   simp [Measure.real, Complex.volume_ball, ENNReal.toReal_ofReal hr, mul_comm]
 
-/-- A closed disc of radius `r ≥ 0` in `ℂ` has real volume `π * r ^ 2`. -/
+/-- A closed disc of radius $`r \ge 0` in $`\mathbb{C}` has real volume $`\pi \cdot r^2`. -/
 theorem volume_real_closedBall (a : ℂ) {r : ℝ} (hr : 0 ≤ r) :
     volume.real (closedBall a r) = π * r ^ 2 := by
   simp [Measure.real, Complex.volume_closedBall, ENNReal.toReal_ofReal hr, mul_comm]
 
-/-- A part `r₁ ≤ |w - a| ≤ r₂` of an annulus in `ℂ` with `r₂ ≤ R` has real volume at most
-`π * R ^ 2`. -/
+/-- A part $`r_1 \le |w - a| \le r_2` of an annulus in $`\mathbb{C}` with $`r_2 \le R` has real
+volume at most $`\pi \cdot R^2`. -/
 theorem volume_real_setOf_le_norm_sub_le_le (a : ℂ) {r₁ r₂ R : ℝ} (hR : r₂ ≤ R) :
     volume.real {w : ℂ | r₁ ≤ ‖w - a‖ ∧ ‖w - a‖ ≤ r₂} ≤ π * R ^ 2 := by
   rcases lt_or_ge R 0 with hR0 | hR0
@@ -181,14 +188,14 @@ theorem volume_real_setOf_le_norm_sub_le_le (a : ℂ) {r₁ r₂ R : ℝ} (hR : 
   rw [mem_closedBall, dist_eq_norm]
   exact hw.2.trans hR
 
-/-- A closed unit disc in `ℂ` has volume `π`. -/
+/-- A closed unit disc in $`\mathbb{C}` has volume $`\pi`. -/
 theorem volume_closedBall_one (z : ℂ) : volume (closedBall z 1) = ENNReal.ofReal π := by
   rw [Complex.volume_closedBall, ENNReal.ofReal_one, one_pow, one_mul, ← ENNReal.ofReal_coe_nnreal,
     NNReal.coe_real_pi]
 
-/-- The `L²` norm of a constant `c` on the closed disc of radius `R` in `ℂ` is `‖c‖ₑ R √π`, the
-square root of the disc area `π R²` times `‖c‖ₑ`. For `R < 0` the disc is empty and both sides
-vanish. -/
+/-- The $`L^2` norm of a constant {lean}`c` on the closed disc of radius {lean}`R` in $`\mathbb{C}`
+is $`\|c\|_e \, R \sqrt{\pi}`, the square root of the disc area $`\pi R^2` times {lean}`‖c‖ₑ`. For
+$`R < 0` the disc is empty and both sides vanish. -/
 theorem eLpNorm_two_indicator_closedBall_const {E : Type*} [TopologicalSpace E]
     [ESeminormedAddMonoid E] (a : ℂ) (c : E) (R : ℝ) :
     eLpNorm ((closedBall a R).indicator fun _ ↦ c) 2 volume = ‖c‖ₑ * ENNReal.ofReal (R * √π) := by

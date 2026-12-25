@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Vague convergence from open and compact comparisons
 
@@ -20,9 +22,9 @@ Layer cake reduces to convergence on almost every positive superlevel set.
 ## References
 
 * The layer-cake argument follows
-  `MeasureTheory.lintegral_le_liminf_lintegral_of_forall_isOpen_measure_le_liminf_measure`
-  in `Mathlib.MeasureTheory.Measure.Portmanteau`.
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Chapter 1
+  {name (scope := "Mathlib.MeasureTheory.Measure.Portmanteau")}`MeasureTheory.lintegral_le_liminf_lintegral_of_forall_isOpen_measure_le_liminf_measure`
+  in {module -checked}`Mathlib.MeasureTheory.Measure.Portmanteau`.
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Chapter 1
   (weak convergence of Radon measures).
 -/
 

@@ -10,63 +10,72 @@ public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Space
 import TauCeti.MeasureTheory.Constructions.UnitInterval.GridApproximation
 import TauCeti.MeasureTheory.Measure.UnitIntervalMap
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite uniform kernels and separability of the Gromov–Wasserstein space
 
-A *finite uniform kernel* is a measured kernel on `n` equally weighted points: the carrier
-`Fin n` with the uniform probability measure and an arbitrary kernel `ω : Fin n × Fin n → Z`. This
-file shows that for a finite exponent these kernels are dense among all finite-`p` measured
-kernels, with kernel values in any prescribed dense subset of the target `Z`. Consequently, when
-`Z` is separable and `1 ≤ p < ∞`, so are the presentations and the Gromov–Wasserstein space
-`GromovWassersteinSpace p Z`.
+A _finite uniform kernel_ is a measured kernel on $`n` equally weighted points: the carrier
+{forward_lean}`Fin n` with the uniform probability measure and an arbitrary kernel
+{forward_lean (ns := TauCeti)}`(ω : Fin n × Fin n → Z)`. This file shows that for a finite exponent
+these kernels are dense among all finite-$`p` measured kernels, with kernel values in any prescribed
+dense subset of the target $`Z`. Consequently, when $`Z` is separable and $`1 \le p < \infty`, so
+are the presentations and the Gromov–Wasserstein space {forward}`TauCeti.GromovWassersteinSpace` of
+$`p` and $`Z`.
 
-The density proof parametrizes a standard Borel probability space `(X, μ)` by a
-measure-preserving map `g : I → X` from the unit interval
-(`MeasureTheory.Measure.exists_measurePreserving_from_unitInterval`) and approximates the
-pulled-back kernel `ω ∘ (g × g)` on the unit square by a grid step function
-(`TauCeti.unitInterval.exists_eLpNorm_edist_comp_prodMap_cellFin_lt`). A grid step function on
-`n` equal cells is the pullback of a finite uniform kernel along the cell index map, which is
+The density proof parametrizes a standard Borel probability space $`(X, \mu)` by a
+measure-preserving map $`g : I \to X` from the unit interval
+({name}`MeasureTheory.Measure.exists_measurePreserving_from_unitInterval`) and approximates the
+pulled-back kernel $`\omega \circ (g \times g)` on the unit square by a grid step function
+({name}`TauCeti.unitInterval.exists_eLpNorm_edist_comp_prodMap_cellFin_lt`). A grid step function on
+$`n` equal cells is the pullback of a finite uniform kernel along the cell index map, which is
 measure preserving onto the uniform measure, so the common-parametrization bound
-`TauCeti.gromovWassersteinEDist_le_eLpNorm` turns the `Lᵖ` estimate into a
+{name}`TauCeti.gromovWassersteinEDist_le_eLpNorm` turns the $`L^p` estimate into a
 Gromov–Wasserstein estimate.
 
-Density of finite kernels needs a finite exponent. At `p = ∞`, take the kernel
-`(x, y) ↦ if x < y then 1 else 0` on `([0, 1], volume)` and a coupling `π` of `volume` with a law
-on finitely many points. Some point `y` of the finite carrier has `π ([0, 1] × {y}) > 0`, and the
-slice measure `π (· × {y}) ≤ volume` is atomless, so `π ⊗ π` gives positive measure both to the
-pairs `((x, y), (x', y))` with `x < x'` and to those with `x > x'`. The first kernel takes the
-values `1` and `0` there and the finite kernel the single value at `(y, y)`, so the distortion is at
-least `1 / 2`.
+Density of finite kernels needs a finite exponent. At $`p = \infty`, take the kernel
+$`(x, y) \mapsto \begin{cases} 1 & x < y \\ 0 & \text{otherwise} \end{cases}` on
+$`([0, 1], \operatorname{volume})` and a coupling $`\pi` of
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` with a law on finitely many points. Some
+point $`y` of the finite carrier has $`\pi([0, 1] \times \{y\}) > 0`, and the slice measure
+$`\pi(\cdot \times \{y\}) \le \operatorname{volume}` is atomless, so $`\pi \otimes \pi` gives
+positive measure both to the pairs $`((x, y), (x', y))` with $`x < x'` and to those with $`x > x'`.
+The first kernel takes the values $`1` and $`0` there and the finite kernel the single value at
+$`(y, y)`, so the distortion is at least $`1 / 2`.
 
 ## Main definitions
 
-* `TauCeti.GromovWassersteinPresentation.finiteUniform n ω`: the presentation of the measured
-  kernel on `n` equally weighted points with kernel `ω`, its carrier lifted to the carrier
-  universe.
+* {forward}`TauCeti.GromovWassersteinPresentation.finiteUniform`, applied to $`n` and $`\omega`:
+  the presentation of the measured kernel on $`n` equally weighted points with kernel $`\omega`,
+  its carrier lifted to the carrier universe.
 
 ## Main statements
 
-* `TauCeti.exists_gromovWassersteinEDist_uniformOn_lt`: for `p ≠ ∞`, every finite-`p` measured
-  kernel on a standard Borel probability space is within any positive Gromov–Wasserstein distance
-  of a finite uniform kernel with values in a given dense set.
-* `TauCeti.GromovWassersteinPresentation.areWeaklyIsomorphicKernels_finiteUniform`,
-  `TauCeti.GromovWassersteinPresentation.gromovWassersteinEDist_finiteUniform_left` and
-  `TauCeti.GromovWassersteinPresentation.gromovWassersteinEDist_finiteUniform_right`: the
-  presentation `finiteUniform n ω` is weakly isomorphic to the uniform law on `Fin n` with kernel
-  `ω`, and has the same Gromov–Wasserstein distances.
-* `TauCeti.GromovWassersteinPresentation.exists_edist_finiteUniform_lt`: every presentation is
-  within any positive distance of a finite uniform kernel with values in a given dense set.
-* `TauCeti.GromovWassersteinSpace.dense_finiteUniform`: the classes of these kernels are dense in
-  the Gromov–Wasserstein space.
-* `TauCeti.GromovWassersteinPresentation.separableSpace` and
-  `TauCeti.GromovWassersteinSpace.separableSpace`: over a separable target and for `p ≠ ∞`, the
-  presentations and the Gromov–Wasserstein space are separable. The instances
-  `instSeparableSpace` read `p ≠ ∞` off a `Fact`.
+* {forward}`TauCeti.exists_gromovWassersteinEDist_uniformOn_lt`: for $`p \ne \infty`, every
+  finite-$`p` measured kernel on a standard Borel probability space is within any positive
+  Gromov–Wasserstein distance of a finite uniform kernel with values in a given dense set.
+* {forward}`TauCeti.GromovWassersteinPresentation.areWeaklyIsomorphicKernels_finiteUniform`,
+  {forward}`TauCeti.GromovWassersteinPresentation.gromovWassersteinEDist_finiteUniform_left` and
+  {forward}`TauCeti.GromovWassersteinPresentation.gromovWassersteinEDist_finiteUniform_right`: the
+  presentation {forward}`TauCeti.GromovWassersteinPresentation.finiteUniform` on $`n` points with
+  kernel $`\omega` is weakly isomorphic to the uniform law on {forward_lean}`Fin n`
+  with kernel $`\omega`, and has the same Gromov–Wasserstein distances.
+* {forward}`TauCeti.GromovWassersteinPresentation.exists_edist_finiteUniform_lt`: every presentation
+  is within any positive distance of a finite uniform kernel with values in a given dense set.
+* {forward}`TauCeti.GromovWassersteinSpace.dense_finiteUniform`: the classes of these kernels are
+  dense in the Gromov–Wasserstein space.
+* {forward}`TauCeti.GromovWassersteinPresentation.separableSpace` and
+  {forward}`TauCeti.GromovWassersteinSpace.separableSpace`: over a separable target and for
+  $`p \ne \infty`, the presentations and the Gromov–Wasserstein space are separable. The instances
+  {forward}`TauCeti.GromovWassersteinPresentation.instSeparableSpace` and
+  {forward}`TauCeti.GromovWassersteinSpace.instSeparableSpace` read $`p \ne \infty` off a
+  {name}`Fact`.
 
 ## References
 
-* M. Bauer, F. Mémoli, T. Needham and M. Nishino, *The Z-Gromov–Wasserstein distance*,
+* M. Bauer, F. Mémoli, T. Needham and M. Nishino, _The Z-Gromov–Wasserstein distance_,
   J. Mach. Learn. Res. 26 (2025), Propositions 36 and 38, for density of finite kernels and
   separability over a separable target. The proof here goes through the unit interval instead.
 -/
@@ -82,11 +91,12 @@ namespace TauCeti
 
 universe u v w
 
-/-- **Density of finite uniform kernels** (compare Bauer–Mémoli–Needham–Nishino, Propositions 36
-and 38). For a finite exponent `p`, every measured kernel `(X, μ, ω)` on a standard Borel
-probability space, with finite `p`-th moment about some point, is within any positive
-Gromov–Wasserstein distance of the uniform law on some `Fin n` with a kernel whose values lie in a
-prescribed dense subset `D` of the target. The target need not be separable or complete. -/
+/-- *Density of finite uniform kernels* (compare Bauer–Mémoli–Needham–Nishino, Propositions 36 and
+38). For a finite exponent {lean}`p`, every measured kernel $`(X, \mu, \omega)` on a standard Borel
+probability space, with finite {lean}`p`-th moment about some point, is within any positive
+Gromov–Wasserstein distance of the uniform law on some {forward_lean}`Fin n` with a kernel whose
+values lie in a prescribed dense subset {lean}`D` of the target. The target need not be separable or
+complete. -/
 theorem exists_gromovWassersteinEDist_uniformOn_lt {X Z : Type*} [MeasurableSpace X]
     [StandardBorelSpace X] [PseudoMetricSpace Z] {p : ℝ≥0∞} (hp : p ≠ ∞) (μ : Measure X)
     [IsProbabilityMeasure μ] {ω : X × X → Z} (hω : AEStronglyMeasurable ω (μ.prod μ)) {z₀ : Z}
@@ -107,8 +117,8 @@ namespace GromovWassersteinPresentation
 
 variable {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z]
 
-/-- The **finite uniform kernel** with kernel `ω`: the carrier `Fin n`, lifted to the carrier
-universe, with the uniform probability measure and the kernel `ω`. -/
+/-- The *finite uniform kernel* with kernel {lean}`ω`: the carrier {lean}`Fin n`, lifted to the
+carrier universe, with the uniform probability measure and the kernel {lean}`ω`. -/
 -- Implicit reduction lets the projected carrier and measurable structure elaborate together.
 @[implicit_reducible]
 def finiteUniform (n : ℕ) [NeZero n] (ω : Fin n × Fin n → Z) :
@@ -127,7 +137,8 @@ section FiniteUniform
 
 variable (n : ℕ) [NeZero n] (ω : Fin n × Fin n → Z)
 
-/-- A finite uniform kernel is weakly isomorphic to the uniform law on `Fin n` with kernel `ω`. -/
+/-- A finite uniform kernel is weakly isomorphic to the uniform law on {lean}`Fin n` with kernel
+{lean}`ω`. -/
 theorem areWeaklyIsomorphicKernels_finiteUniform :
     AreWeaklyIsomorphicKernels (finiteUniform.{u} (p := p) n ω).measure
       (finiteUniform.{u} (p := p) n ω).kernel (ProbabilityTheory.uniformOn univ) ω :=
@@ -136,7 +147,7 @@ theorem areWeaklyIsomorphicKernels_finiteUniform :
     StronglyMeasurable.of_discrete.aestronglyMeasurable
 
 /-- The Gromov–Wasserstein distance from a finite uniform kernel is the distance from the uniform
-law on `Fin n` with kernel `ω`. -/
+law on {lean}`Fin n` with kernel {lean}`ω`. -/
 @[simp]
 theorem gromovWassersteinEDist_finiteUniform_left (K : GromovWassersteinPresentation.{w} p Z) :
     gromovWassersteinEDist p (finiteUniform.{u} (p := p) n ω).measure
@@ -147,7 +158,7 @@ theorem gromovWassersteinEDist_finiteUniform_left (K : GromovWassersteinPresenta
     StronglyMeasurable.of_discrete.aestronglyMeasurable K.aestronglyMeasurable_kernel
 
 /-- The Gromov–Wasserstein distance to a finite uniform kernel is the distance to the uniform law
-on `Fin n` with kernel `ω`. -/
+on {lean}`Fin n` with kernel {lean}`ω`. -/
 @[simp]
 theorem gromovWassersteinEDist_finiteUniform_right (K : GromovWassersteinPresentation.{w} p Z) :
     gromovWassersteinEDist p K.measure K.kernel (finiteUniform.{u} (p := p) n ω).measure
@@ -159,10 +170,10 @@ theorem gromovWassersteinEDist_finiteUniform_right (K : GromovWassersteinPresent
 
 end FiniteUniform
 
-/-- **Density of finite uniform kernels** (compare Bauer–Mémoli–Needham–Nishino, Propositions 36
-and 38). For a finite exponent `1 ≤ p < ∞`, every finite-`p` presentation is within any positive
-Gromov–Wasserstein distance of a finite uniform kernel whose values lie in a prescribed dense
-subset `D` of the target. The target need not be separable or complete. -/
+/-- *Density of finite uniform kernels* (compare Bauer–Mémoli–Needham–Nishino, Propositions 36 and
+38). For a finite exponent $`1 \le p < \infty`, every finite-{lean}`p` presentation is within any
+positive Gromov–Wasserstein distance of a finite uniform kernel whose values lie in a prescribed
+dense subset {lean}`D` of the target. The target need not be separable or complete. -/
 theorem exists_edist_finiteUniform_lt [Fact (1 ≤ p)] (hp : p ≠ ∞) {D : Set Z} (hD : Dense D)
     (K : GromovWassersteinPresentation.{u} p Z) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ (n : ℕ) (_ : NeZero n) (ω : Fin n × Fin n → Z), (∀ ij, ω ij ∈ D) ∧
@@ -172,8 +183,8 @@ theorem exists_edist_finiteUniform_lt [Fact (1 ≤ p)] (hp : p ≠ ∞) {D : Set
     K.aestronglyMeasurable_kernel hz₀ hD hε
   exact ⟨n, hn, ω, hωD, by rwa [edist_eq, gromovWassersteinEDist_finiteUniform_right]⟩
 
-/-- **Separability of measured kernels** (compare Bauer–Mémoli–Needham–Nishino, Propositions 36
-and 38). Over a separable target and for a finite exponent `1 ≤ p < ∞`, the finite-`p`
+/-- *Separability of measured kernels* (compare Bauer–Mémoli–Needham–Nishino, Propositions 36
+and 38). Over a separable target and for a finite exponent $`1 \le p < \infty`, the finite-{lean}`p`
 presentations form a separable pseudometric space. -/
 theorem separableSpace [Fact (1 ≤ p)] [SeparableSpace Z] (hp : p ≠ ∞) :
     SeparableSpace (GromovWassersteinPresentation.{u} p Z) := by
@@ -188,7 +199,7 @@ theorem separableSpace [Fact (1 ≤ p)] [SeparableSpace Z] (hp : p ≠ ∞) :
     ⟨⟨m, fun ij ↦ ⟨ω ij, hωD ij⟩⟩, by simp⟩⟩
 
 /-- The separability of presentations as an instance, reading the finiteness of the exponent off
-a `Fact`, as the pseudometric reads off `Fact (1 ≤ p)`. -/
+a {name}`Fact`, as the pseudometric reads off {lean}`Fact (1 ≤ p)`. -/
 instance instSeparableSpace [Fact (1 ≤ p)] [Fact (p ≠ ∞)] [SeparableSpace Z] :
     SeparableSpace (GromovWassersteinPresentation.{u} p Z) :=
   separableSpace Fact.out
@@ -199,9 +210,9 @@ namespace GromovWassersteinSpace
 
 variable {p : ℝ≥0∞} {Z : Type v} [MetricSpace Z] [Fact (1 ≤ p)]
 
-/-- **Density of finite uniform kernels in the Gromov–Wasserstein space.** For a finite exponent,
-the classes of finite uniform kernels with values in a dense subset `D` of the target are dense in
-`GromovWassersteinSpace p Z`. -/
+/-- *Density of finite uniform kernels in the Gromov–Wasserstein space.* For a finite exponent, the
+classes of finite uniform kernels with values in a dense subset {lean}`D` of the target are dense in
+{lean}`GromovWassersteinSpace p Z`. -/
 theorem dense_finiteUniform (hp : p ≠ ∞) {D : Set Z} (hD : Dense D) :
     Dense {x : GromovWassersteinSpace.{u} p Z | ∃ (n : ℕ) (_ : NeZero n)
       (ω : Fin n × Fin n → Z), (∀ ij, ω ij ∈ D) ∧
@@ -214,8 +225,8 @@ theorem dense_finiteUniform (hp : p ≠ ∞) {D : Set Z} (hD : Dense D) :
   rw [Metric.mem_eball, edist_comm]
   exact (isometry_mk.edist_eq K _).trans_lt hlt
 
-/-- **Separability of the Gromov–Wasserstein space** (compare Bauer–Mémoli–Needham–Nishino,
-Propositions 36 and 38). Over a separable target and for a finite exponent `1 ≤ p < ∞`, the
+/-- *Separability of the Gromov–Wasserstein space* (compare Bauer–Mémoli–Needham–Nishino,
+Propositions 36 and 38). Over a separable target and for a finite exponent $`1 \le p < \infty`, the
 Gromov–Wasserstein space is separable. -/
 theorem separableSpace [SeparableSpace Z] (hp : p ≠ ∞) :
     SeparableSpace (GromovWassersteinSpace.{u} p Z) :=
@@ -223,7 +234,7 @@ theorem separableSpace [SeparableSpace Z] (hp : p ≠ ∞) :
   mk_surjective.denseRange.separableSpace isometry_mk.continuous
 
 /-- The separability of the Gromov–Wasserstein space as an instance, reading the finiteness of the
-exponent off a `Fact`. -/
+exponent off a {name}`Fact`. -/
 instance instSeparableSpace [Fact (p ≠ ∞)] [SeparableSpace Z] :
     SeparableSpace (GromovWassersteinSpace.{u} p Z) :=
   separableSpace Fact.out

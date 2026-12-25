@@ -11,6 +11,8 @@ import TauCeti.Topology.EMetricSpace.MetricCoupling.Infimum
 public import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.TransportationDistance.Basic
 
+set_option doc.verso true
+
 /-!
 # Distortion is bounded by twice the transportation distance
 
@@ -40,7 +42,7 @@ variable [MeasurableSpace X] [MeasurableSpace Y]
   [OpensMeasurableSpace (X × X)] [OpensMeasurableSpace (Y × Y)] [OpensMeasurableSpace (X × Y)]
 
 /-- The distortion of a probability plan between distance kernels is at most twice its
-transportation cost in any metric coupling, for all exponents `1 ≤ p ≤ ∞`. -/
+transportation cost in any metric coupling, for all exponents $`1 \le p \le \infty`. -/
 theorem gromovWassersteinDistortion_edist_le_two_mul_eLpNorm {f : X → Y → ℝ≥0∞}
     (hf : IsMetricCoupling f) (π : Measure (X × Y)) [IsProbabilityMeasure π] {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
@@ -122,8 +124,8 @@ private theorem abs_dist_sub_dist_le_of_mem_support [SFinite π] {r : ℝ} (hr :
 variable [OpensMeasurableSpace A] [OpensMeasurableSpace B]
   [SecondCountableTopology A] [SecondCountableTopology B]
 
-/-- If a probability coupling has infinity-distortion at most `2 * r` with `0 < r`, then the
-Sturm distance at exponent infinity is at most `r`. -/
+/-- If a probability coupling has infinity-distortion at most $`2 \cdot r` with $`0 < r`, then the
+Sturm distance at exponent infinity is at most {lean}`r`. -/
 private theorem sturmEDist_top_le_of_distortion_le [IsProbabilityMeasure π] (hπ : IsCoupling π μ ν)
     {r : ℝ} (hr : 0 < r) (hD : gromovWassersteinDistortion ∞ (fun z : A × A ↦ dist z.1 z.2)
       (fun z : B × B ↦ dist z.1 z.2) π ≤ ENNReal.ofReal (2 * r)) :

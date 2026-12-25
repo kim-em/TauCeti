@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.Analysis.Bochner.CharFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of a law from convergent characteristic functions
@@ -18,21 +21,23 @@ The representing probability measure is unique, and the original sequence conver
 In particular, constructing approximating laws and computing their characteristic-function limit
 suffices to construct a limiting law; a candidate measure need not be supplied in advance.
 
-`exists_probabilityMeasure_of_tendsto_charFun` supplies this existence form of Lévy's continuity
-theorem. It complements Mathlib's `ProbabilityMeasure.tendsto_of_tendsto_charFun`, whose input
-already includes a limiting probability measure. The proof uses Mathlib's
-`isTightMeasureSet_of_tendsto_charFun` and `isCompact_closure_of_isTightMeasureSet` to obtain a
-weak cluster limit, identifies its characteristic function by bounded-continuous integration,
-and then applies Mathlib's convergence and characteristic-function uniqueness theorems.
+{forward (full := TauCeti.exists_probabilityMeasure_of_tendsto_charFun)}`exists_probabilityMeasure_of_tendsto_charFun`
+supplies this existence form of Lévy's continuity theorem. It complements Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun)}`ProbabilityMeasure.tendsto_of_tendsto_charFun`,
+whose input already includes a limiting probability measure. The proof uses Mathlib's
+{name (full := MeasureTheory.isTightMeasureSet_of_tendsto_charFun)}`isTightMeasureSet_of_tendsto_charFun`
+and {name}`isCompact_closure_of_isTightMeasureSet` to obtain a weak cluster limit, identifies its
+characteristic function by bounded-continuous integration, and then applies Mathlib's convergence
+and characteristic-function uniqueness theorems.
 
-`exists_finiteMeasure_of_tendsto_charFun` is the same statement for finite measures. The masses
-are the values of the characteristic functions at zero, so they converge; when the limit mass is
-positive, the normalized measures converge by the probability case, and otherwise the measures
-tend to zero.
+{forward (full := TauCeti.exists_finiteMeasure_of_tendsto_charFun)}`exists_finiteMeasure_of_tendsto_charFun`
+is the same statement for finite measures. The masses are the values of the characteristic functions
+at zero, so they converge; when the limit mass is positive, the normalized measures converge by the
+probability case, and otherwise the measures tend to zero.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, third edition, Wiley, 1995, section 29
+* P. Billingsley, _Probability and Measure_, third edition, Wiley, 1995, section 29
   (the continuity theorem for characteristic functions).
 -/
 
@@ -46,7 +51,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Lévy's continuity theorem, including existence.** If the characteristic functions of a
+/-- *Lévy's continuity theorem, including existence.* If the characteristic functions of a
 sequence of probability measures converge pointwise to a function continuous at zero, there is
 a unique probability measure with that characteristic function, and the sequence converges
 weakly to it. Continuity is required only at zero; normalization of the limit follows from the
@@ -75,8 +80,8 @@ theorem exists_probabilityMeasure_of_tendsto_charFun {μ : ℕ → ProbabilityMe
   · intro ν hν
     exact ProbabilityMeasure.toMeasure_injective (Measure.ext_of_charFun (hν.1.trans hchar.symm))
 
-/-- The case of positive limit mass in `exists_finiteMeasure_of_tendsto_charFun`: the normalized
-measures converge by the probability case. -/
+/-- The case of positive limit mass in {forward}`exists_finiteMeasure_of_tendsto_charFun`: the
+normalized measures converge by the probability case. -/
 private theorem exists_finiteMeasure_of_tendsto_charFun_of_pos {μ : ℕ → FiniteMeasure E}
     {f : E → ℂ} (hf : ContinuousAt f 0)
     (h : ∀ t, Tendsto (fun n ↦ charFun (μ n) t) atTop (𝓝 (f t))) {m : NNReal} (hm : 0 < m)
@@ -114,7 +119,7 @@ private theorem exists_finiteMeasure_of_tendsto_charFun_of_pos {μ : ℕ → Fin
       FiniteMeasure.toMeasure_smul, ProbabilityMeasure.toMeasure_comp_toFiniteMeasure_eq_toMeasure,
       smul_smul, inv_mul_cancel₀ hm.ne', one_smul]
 
-/-- **Lévy's continuity theorem for finite measures, including existence.** If the
+/-- *Lévy's continuity theorem for finite measures, including existence.* If the
 characteristic functions of a sequence of finite measures converge pointwise to a function
 continuous at zero, there is a unique finite measure with that characteristic function, and the
 sequence converges weakly to it. -/

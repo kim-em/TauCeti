@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.Convex.FourPoint
 public import TauCeti.MeasureTheory.OptimalTransport.Finite.Monotone
 
+set_option doc.verso true
+
 /-!
 # Finite monotone transport for power-distance costs
 
-For probability weights on two finite linear orders, let `x` and `y` give weakly increasing
+For probability weights on two finite linear orders, let $`x` and $`y` give weakly increasing
 real support locations. The monotone transportation matrix minimizes the expected cost
-`|x i - y j| ^ p` for every real exponent `1 ≤ p`. Moreover, any matrix reaches that monotone
+$`|x i - y j|^p` for every real exponent $`1 \le p`. Moreover, any matrix reaches that monotone
 matrix by finitely many minimum-mass uncrossing steps. The same sequence and endpoint work
 for all such exponents, and every uncrossing step weakly decreases each power-distance cost.
 
-The four-point inequality is `TauCeti.abs_sub_rpow_add_abs_sub_rpow_le`; the generic Monge-cost
-comparison is reused from the finite uncrossing API. The terminating sequence is supplied
-separately by `TauCeti.MeasureTheory.OptimalTransport.Finite.Uncrossing.Termination`.
-Rectangular matrices, zero weights, and repeated support locations are allowed.
-No uniqueness of power-cost optimizers is asserted: in particular `p = 1` can have other
-optimizers even at strictly ordered support locations.
+The four-point inequality is {name}`TauCeti.abs_sub_rpow_add_abs_sub_rpow_le`; the generic
+Monge-cost comparison is reused from the finite uncrossing API. The terminating sequence is supplied
+separately by
+{module -checked}`TauCeti.MeasureTheory.OptimalTransport.Finite.Uncrossing.Termination`. Rectangular
+matrices, zero weights, and repeated support locations are allowed. No uniqueness of power-cost
+optimizers is asserted: in particular $`p = 1` can have other optimizers even at strictly ordered
+support locations.
 
 ## References
 
-* C. Villani, *Topics in Optimal Transportation*, AMS 2003, §2.2.
-* F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser 2015, §2.2.
+* C. Villani, _Topics in Optimal Transportation_, AMS 2003, §2.2.
+* F. Santambrogio, _Optimal Transport for Applied Mathematicians_, Birkhäuser 2015, §2.2.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace TauCeti.TransportMatrix
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [LinearOrder ι] [LinearOrder κ]
   {μ : PMF ι} {ν : PMF κ} {x : ι → ℝ} {y : κ → ℝ}
 
-/-- A monotone transportation matrix minimizes every power-distance cost with `1 ≤ p` on
+/-- A monotone transportation matrix minimizes every power-distance cost with $`1 \le p` on
 weakly increasing real support locations. The support locations need not be distinct. -/
 theorem IsMonotone.forall_cost_abs_sub_rpow_le {A : TransportMatrix μ ν} (hA : A.IsMonotone)
     (hx : Monotone x) (hy : Monotone y) {p : ℝ} (hp : 1 ≤ p) :
@@ -46,7 +49,7 @@ theorem IsMonotone.forall_cost_abs_sub_rpow_le {A : TransportMatrix μ ν} (hA :
   exact hA.forall_cost_le _ fun {_ _ _ _} hi hj ↦
     abs_sub_rpow_add_abs_sub_rpow_le hp (hx hi.le) (hy hj.le)
 
-/-- Every uncrossing step weakly decreases every power-distance cost with `1 ≤ p` on weakly
+/-- Every uncrossing step weakly decreases every power-distance cost with $`1 \le p` on weakly
 increasing real support locations. -/
 theorem UncrossStep.cost_abs_sub_rpow_le {A B : TransportMatrix μ ν} (h : A.UncrossStep B)
     (hx : Monotone x) (hy : Monotone y) {p : ℝ} (hp : 1 ≤ p) :

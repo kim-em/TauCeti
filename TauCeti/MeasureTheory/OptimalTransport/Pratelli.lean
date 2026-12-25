@@ -8,35 +8,38 @@ module
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Allocation
 public import TauCeti.MeasureTheory.OptimalTransport.Monge
 public import TauCeti.MeasureTheory.OptimalTransport.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monge's infimum equals Kantorovich's minimum for continuous costs
 
-Let `X` and `Y` be second-countable spaces with standard Borel structures, for instance Polish
-spaces, with `Y` nonempty, and let `c : X × Y → [0, ∞]` be continuous, possibly unbounded and
-possibly infinite. For a finite atomless source measure `μ`, Pratelli's Theorem B says that the
-Monge infimum over transport maps equals the Kantorovich infimum over couplings. Neither a moment
-condition nor an integrable envelope of the cost is needed, and the Monge infimum need not be
-attained.
+Let $`X` and $`Y` be second-countable spaces with standard Borel structures, for instance Polish
+spaces, with $`Y` nonempty, and let $`c : X \times Y \to [0, \infty]` be continuous, possibly
+unbounded and possibly infinite. For a finite atomless source measure $`\mu`, Pratelli's Theorem B
+says that the Monge infimum over transport maps equals the Kantorovich infimum over couplings.
+Neither a moment condition nor an integrable envelope of the cost is needed, and the Monge infimum
+need not be attained.
 
 ## Construction
 
-Fix a coupling `π` of finite cost and `ε > 0`. Enumerate countable bases `tX` and `tY` of the two
-topologies. The first `n` basic sets partition each space into finitely many cells, and the
-products of these cells are the level-`n` cell rectangles. Call a rectangle good if `c` oscillates
-by at most `ε` on it. By continuity, every point where `c` is finite lies in a good rectangle at
-some level. Keep each point in the first good rectangle containing it. The source sides of the
-kept rectangles form a graded laminar family, so the allocation theorem
-`MeasureTheory.Measure.exists_disjoint_subset_measure_eq_of_laminar` gives disjoint source sets
-`Z i` with the masses `π` puts on the pieces. Transporting `μ` on `Z i` to the second marginal
-of the corresponding piece of `π` produces a map, and inside each good rectangle its cost
-exceeds that of `π` by at most `ε` per unit mass.
+Fix a coupling $`\pi` of finite cost and $`\varepsilon > 0`. Enumerate countable bases $`tX` and
+$`tY` of the two topologies. The first $`n` basic sets partition each space into finitely many
+cells, and the products of these cells are the level-$`n` cell rectangles. Call a rectangle good if
+$`c` oscillates by at most $`\varepsilon` on it. By continuity, every point where $`c` is finite
+lies in a good rectangle at some level. Keep each point in the first good rectangle containing it.
+The source sides of the kept rectangles form a graded laminar family, so the allocation theorem
+{name}`MeasureTheory.Measure.exists_disjoint_subset_measure_eq_of_laminar` gives disjoint source
+sets $`Z(i)` with the masses $`\pi` puts on the pieces. Transporting $`\mu` on $`Z(i)` to the second
+marginal of the corresponding piece of $`\pi` produces a map, and inside each good rectangle its
+cost exceeds that of $`\pi` by at most $`\varepsilon` per unit mass.
 
 ## Main statements
 
-* `TauCeti.IsCoupling.exists_hasLaw_transportMapCost_le` — for an atomless finite source, a
+* {forward}`TauCeti.IsCoupling.exists_hasLaw_transportMapCost_le` — for an atomless finite source, a
   nonempty target type and a continuous cost, transport maps approach the cost of every coupling;
-* `TauCeti.mongeCost_eq_transportCost_of_continuous` — **Pratelli's theorem**: the Monge and
+* {forward}`TauCeti.mongeCost_eq_transportCost_of_continuous` — *Pratelli's theorem*: the Monge and
   Kantorovich values agree for continuous costs, atomless finite sources and a nonempty target
   type.
 
@@ -62,10 +65,11 @@ section Code
 variable {X : Type*}
 
 open Classical in
-/-- The pattern of membership of `x` in the first `n` sets of the sequence `t`. The nonempty
-fibres of `code t n` are the nonempty cells of Mathlib's partition `memPartition t n`. The label
-is used instead of the cell because it ranges over the finite type `Fin n → Bool`: cells of all
-levels are then indexed by a countable type, and every function of the label is measurable. -/
+/-- The pattern of membership of {lean}`x` in the first {lean}`n` sets of the sequence {lean}`t`.
+The nonempty fibres of {lean}`code t n` are the nonempty cells of Mathlib's partition
+{lean}`memPartition t n`. The label is used instead of the cell because it ranges over the finite
+type {lean}`Fin n → Bool`: cells of all levels are then indexed by a countable type, and every
+function of the label is measurable. -/
 private def code (t : ℕ → Set X) (n : ℕ) (x : X) : Fin n → Bool :=
   fun k ↦ decide (x ∈ t k)
 
@@ -98,8 +102,9 @@ private theorem preimage_code_subset_or_disjoint {t : ℕ → Set X} {i j : Σ n
   · exact Or.inr (disjoint_left.2 fun x (hxi : code t i.1 x = i.2)
       (hxj : code t j.1 x = j.2) ↦ h ⟨x, hxj, hxi⟩)
 
-/-- If `t` enumerates a basis of the topology, then every neighbourhood of `x` contains all the
-points sharing the membership pattern of `x` in sufficiently many of the sets `t k`. -/
+/-- If {lean}`t` enumerates a basis of the topology, then every neighbourhood of {lean}`x` contains
+all the points sharing the membership pattern of {lean}`x` in sufficiently many of the sets $`t(k)`.
+-/
 private theorem exists_forall_code_eq_imp_mem [TopologicalSpace X] {t : ℕ → Set X}
     (ht : TopologicalSpace.IsTopologicalBasis (range t)) {x : X} {U : Set X} (hU : U ∈ 𝓝 x) :
     ∃ n, ∀ x', code t n x' = code t n x → x' ∈ U := by
@@ -115,20 +120,23 @@ section Rectangles
 
 variable {X Y : Type*} (c : X × Y → ℝ≥0∞) (tX : ℕ → Set X) (tY : ℕ → Set Y) (ε : ℝ≥0∞)
 
-/-- The pair of membership patterns of the two coordinates of `z`: it determines the level-`n`
-cell rectangle containing `z`. -/
+/-- The pair of membership patterns of the two coordinates of {lean}`z`: it determines the
+level-{lean}`n` cell rectangle containing {lean}`z`. -/
 private def cellCode (n : ℕ) (z : X × Y) : (Fin n → Bool) × (Fin n → Bool) :=
   (code tX n z.1, code tY n z.2)
 
-/-- The codes of the level-`n` cell rectangles on which `c` oscillates by at most `ε`. -/
+/-- The codes of the level-{lean}`n` cell rectangles on which {lean}`c` oscillates by at most
+{lean}`ε`. -/
 private def goodCodes (n : ℕ) : Set ((Fin n → Bool) × (Fin n → Bool)) :=
   {p | ∀ w w', cellCode tX tY n w = p → cellCode tX tY n w' = p → c w ≤ c w' + ε}
 
-/-- The union of the level-`n` cell rectangles on which `c` oscillates by at most `ε`. -/
+/-- The union of the level-{lean}`n` cell rectangles on which {lean}`c` oscillates by at most
+{lean}`ε`. -/
 private def good (n : ℕ) : Set (X × Y) := cellCode tX tY n ⁻¹' goodCodes c tX tY ε n
 
-/-- The piece of the decomposition indexed by a level `i.1` and a source cell code `i.2`: the
-points whose source has code `i.2` and whose first good cell rectangle has level `i.1`. -/
+/-- The piece of the decomposition indexed by a level {lean}`i.1` and a source cell code
+{lean}`i.2`: the points whose source has code {lean}`i.2` and whose first good cell rectangle has
+level {lean}`i.1`. -/
 private def piece (i : Σ n, Fin n → Bool) : Set (X × Y) :=
   (code tX i.1 ⁻¹' {i.2}) ×ˢ univ ∩ disjointed (good c tX tY ε) i.1
 
@@ -192,7 +200,7 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)} {c : X × Y → ℝ≥0∞}
 
 /-- The source sides of the pieces have room for their masses: the pieces whose source cell lies
-inside a given one are disjoint subsets of that cell times `Y`. -/
+inside a given one are disjoint subsets of that cell times {lean}`Y`. -/
 private theorem IsCoupling.measure_piece_add_tsum_le (hπ : IsCoupling π μ ν) {tX : ℕ → Set X}
     {tY : ℕ → Set Y} (htX : ∀ k, MeasurableSet (tX k)) (htY : ∀ k, MeasurableSet (tY k))
     (ε : ℝ≥0∞) (i : Σ n, Fin n → Bool) :
@@ -215,8 +223,8 @@ private theorem IsCoupling.measure_piece_add_tsum_le (hπ : IsCoupling π μ ν)
     _ = μ (code tX i.1 ⁻¹' {i.2}) :=
         hπ.measure_prod_univ (measurable_code htX i.1 (measurableSet_singleton i.2))
 
-/-- On the source set allocated to a piece, the glued map costs at most the cost of `π` on that
-piece, plus `ε` per unit mass. -/
+/-- On the source set allocated to a piece, the glued map costs at most the cost of {lean}`π` on
+that piece, plus {lean}`ε` per unit mass. -/
 private theorem setLIntegral_le_of_measurePreserving (hc : Measurable c) {tX : ℕ → Set X}
     {tY : ℕ → Set Y} (htX : ∀ k, MeasurableSet (tX k)) (htY : ∀ k, MeasurableSet (tY k))
     {ε : ℝ≥0∞} {i : Σ n, Fin n → Bool} {Z : Set X} (hZm : MeasurableSet Z)
@@ -271,8 +279,8 @@ variable {X Y : Type*} [TopologicalSpace X] [SecondCountableTopology X] [Measura
   {μ : Measure X} {ν : Measure Y} {π : Measure (X × Y)} {c : X × Y → ℝ≥0∞}
   [IsFiniteMeasure μ] [NullSingletonClass μ]
 
-/-- For a coupling of finite cost and every `ε > 0`, some transport map costs at most the cost of
-the coupling plus `ε` per unit mass. -/
+/-- For a coupling of finite cost and every $`\varepsilon > 0`, some transport map costs at most the
+cost of the coupling plus {lean}`ε` per unit mass. -/
 private theorem IsCoupling.exists_hasLaw_transportMapCost_le_add_mul (hπ : IsCoupling π μ ν)
     (hc : Continuous c) (hπc : ∫⁻ z, c z ∂π ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ T : X → Y, HasLaw T ν μ ∧ transportMapCost c μ T ≤ ∫⁻ z, c z ∂π + ε * μ univ := by
@@ -311,11 +319,11 @@ private theorem IsCoupling.exists_hasLaw_transportMapCost_le_add_mul (hπ : IsCo
         exact add_le_add (setLIntegral_le_lintegral _ _)
           (mul_le_mul' le_rfl (measure_mono (subset_univ _)))
 
-/-- **Transport maps approach every coupling.** For an atomless finite source measure, a nonempty
-target type and a continuous cost `c : X × Y → [0, ∞]` on second-countable standard Borel spaces,
-the cost of every coupling `π` is approached from above by the costs of transport maps: for every
-`η > 0` some transport map costs at most `∫⁻ c ∂π + η`. No integrability of the cost is
-assumed. -/
+/-- *Transport maps approach every coupling.* For an atomless finite source measure, a nonempty
+target type and a continuous cost $`c : X \times Y \to [0, \infty]` on second-countable standard
+Borel spaces, the cost of every coupling {lean}`π` is approached from above by the costs of
+transport maps: for every $`\eta > 0` some transport map costs at most {lean}`∫⁻ z, c z ∂π + η`. No
+integrability of the cost is assumed. -/
 theorem IsCoupling.exists_hasLaw_transportMapCost_le (hπ : IsCoupling π μ ν) (hc : Continuous c)
     {η : ℝ≥0∞} (hη : 0 < η) :
     ∃ T : X → Y, HasLaw T ν μ ∧ transportMapCost c μ T ≤ ∫⁻ z, c z ∂π + η := by
@@ -330,10 +338,10 @@ theorem IsCoupling.exists_hasLaw_transportMapCost_le (hπ : IsCoupling π μ ν)
       (ε := η / μ univ) (ENNReal.div_pos_iff.2 ⟨hη.ne', measure_ne_top _ _⟩).ne'
     exact ⟨T, hT, hle.trans_eq (by rw [ENNReal.div_mul_cancel hμ (measure_ne_top _ _)])⟩
 
-/-- **Pratelli's theorem.** For an atomless finite source measure, a nonempty target type and a
-continuous cost `c : X × Y → [0, ∞]` on second-countable standard Borel spaces, for instance
-Polish spaces, the Monge and Kantorovich values agree, whether finite or not. The cost may be
-unbounded and take the value `∞`, and the Monge infimum need not be attained. -/
+/-- *Pratelli's theorem.* For an atomless finite source measure, a nonempty target type and a
+continuous cost $`c : X \times Y \to [0, \infty]` on second-countable standard Borel spaces, for
+instance Polish spaces, the Monge and Kantorovich values agree, whether finite or not. The cost may
+be unbounded and take the value $`\infty`, and the Monge infimum need not be attained. -/
 theorem mongeCost_eq_transportCost_of_continuous (hc : Continuous c) :
     mongeCost c μ ν = transportCost c μ ν := by
   refine le_antisymm (le_transportCost fun π hπ ↦ ?_) (transportCost_le_mongeCost c μ ν)

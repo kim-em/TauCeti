@@ -12,37 +12,40 @@ public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import TauCeti.MeasureTheory.Integral.CompactlySupported
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity sets and compact sets under vague convergence
 
-Locally finite measures `μs i` converge vaguely to `μ` if `∫ f ∂μs i → ∫ f ∂μ` for every
-continuous compactly supported real function `f`. Unlike weak convergence of finite measures,
-this allows measures with infinite total mass. This file proves the two parts of the
-portmanteau theorem that survive localization:
+Locally finite measures $`\mu_s(i)` converge vaguely to $`\mu` if
+$`\int f \, d\mu_s(i) \to \int f \, d\mu` for every continuous compactly supported real function
+$`f`. Unlike weak convergence of finite measures, this allows measures with infinite total mass.
+This file proves the two parts of the portmanteau theorem that survive localization:
 
 * the masses converge on relatively compact measurable sets whose boundary has zero limit mass
-  (`MeasureTheory.Measure.tendsto_measure_of_null_frontier_of_tendsto_integral_compactlySupported`);
-* the mass of a compact set is upper semicontinuous, `limsup μs i K ≤ μ K`
-  (`MeasureTheory.Measure.limsup_measure_le_of_tendsto_integral_compactlySupported`).
+  ({forward}`MeasureTheory.Measure.tendsto_measure_of_null_frontier_of_tendsto_integral_compactlySupported`);
+* the mass of a compact set is upper semicontinuous, $`\limsup_i \mu_s(i)(K) \le \mu(K)`
+  ({forward}`MeasureTheory.Measure.limsup_measure_le_of_tendsto_integral_compactlySupported`).
 
 Both reduce to the portmanteau theorem for finite measures: weighting by a nonnegative compactly
-supported continuous function `χ` turns vague convergence into weak convergence of the finite
-measures `χ μs i`
-(`MeasureTheory.Measure.tendsto_withDensity_ofReal_of_tendsto_integral_compactlySupported`), and
-these agree with `μs i` on the set when `χ` is a cutoff equal to one there
-(`MeasureTheory.withDensity_apply_eq_self_of_eqOn_one`).
+supported continuous function $`\chi` turns vague convergence into weak convergence of the finite
+measures $`\chi \, \mu_s(i)`
+({forward}`MeasureTheory.Measure.tendsto_withDensity_ofReal_of_tendsto_integral_compactlySupported`),
+and these agree with $`\mu_s(i)` on the set when $`\chi` is a cutoff equal to one there
+({name}`MeasureTheory.withDensity_apply_eq_self_of_eqOn_one`).
 
-In the other direction, a mass bound on an open neighbourhood `V` of a compact set `K` passes to
-the limit measure of `K` (`IsCompact.measure_le_of_tendsto_integral`). This holds on a locally
-compact space with measurable open sets, with `R1Space` in place of Hausdorffness, for a limit
-measure that is finite on compact sets; nothing is required of the approximating measures. It
-tests against a compactly supported cutoff whose integral lies between the masses of `K` and of
-`V` (`IsCompact.exists_compactlySupported_measure_le_integral_le`).
+In the other direction, a mass bound on an open neighbourhood $`V` of a compact set $`K` passes to
+the limit measure of $`K` ({forward}`IsCompact.measure_le_of_tendsto_integral`). This holds on a
+locally compact space with measurable open sets, with {name}`R1Space` in place of Hausdorffness, for
+a limit measure that is finite on compact sets; nothing is required of the approximating measures.
+It tests against a compactly supported cutoff whose integral lies between the masses of $`K` and of
+$`V` ({name}`IsCompact.exists_compactlySupported_measure_le_integral_le`).
 
 ## References
 
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Chapter 1 (weak convergence
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Chapter 1 (weak convergence
   of Radon measures).
 -/
 
@@ -59,9 +62,9 @@ variable {X ι : Type*} [MeasurableSpace X] [TopologicalSpace X] [BorelSpace X]
   [∀ i, IsLocallyFiniteMeasure (μs i)] [IsLocallyFiniteMeasure μ]
 
 omit [T2Space X] [LocallyCompactSpace X] [HasOuterApproxClosed X] in
-/-- **Localization of vague convergence.** Weighting by a nonnegative compactly supported
-continuous function `χ` turns vague convergence of locally finite measures into weak convergence
-of the finite measures `χ μs i`. -/
+/-- *Localization of vague convergence.* Weighting by a nonnegative compactly supported continuous
+function {lean}`χ` turns vague convergence of locally finite measures into weak convergence of the
+finite measures $`\chi \, \mu_s(i)`. -/
 theorem tendsto_withDensity_ofReal_of_tendsto_integral_compactlySupported
     (h : ∀ f : C_c(X, ℝ), Tendsto (fun i ↦ ∫ x, f x ∂μs i) l (𝓝 (∫ x, f x ∂μ)))
     (χ : C(X, ℝ)) (hχc : HasCompactSupport χ) (hχ0 : ∀ x, 0 ≤ χ x) :
@@ -97,7 +100,7 @@ theorem tendsto_measure_of_null_frontier_of_tendsto_integral_compactlySupported
         fun x ↦ (hχrange x).1)
       ((withDensity_absolutelyContinuous μ _) hboundary)
 
-/-- **Portmanteau theorem for compact sets under vague convergence.** The limit superior of the
+/-- *Portmanteau theorem for compact sets under vague convergence.* The limit superior of the
 masses of a compact set is at most its mass for the limit measure. The measures need not have
 finite total mass. -/
 theorem limsup_measure_le_of_tendsto_integral_compactlySupported

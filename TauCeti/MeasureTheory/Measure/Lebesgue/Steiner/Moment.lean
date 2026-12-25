@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Steiner.Basic
 public import TauCeti.MeasureTheory.Measure.Lebesgue.SecondMoment
 import TauCeti.MeasureTheory.Integral.Lebesgue.Radial
 
+set_option doc.verso true
+
 /-!
 # Second moments under Steiner symmetrization
 

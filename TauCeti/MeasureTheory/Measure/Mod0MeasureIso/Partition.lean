@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Dynamics.Ergodic.MeasurePreserving
 public import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing mod-zero measure isomorphisms
@@ -17,7 +20,7 @@ to a mod-zero isomorphism of the original measures.
 
 ## Main declaration
 
-* `TauCeti.Mod0MeasureIso.ofPartitions`: gluing along countable partitions.
+* {forward}`TauCeti.Mod0MeasureIso.ofPartitions`: gluing along countable partitions.
 -/
 
 public noncomputable section

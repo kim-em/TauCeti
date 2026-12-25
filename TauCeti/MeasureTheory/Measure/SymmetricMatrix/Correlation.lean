@@ -19,79 +19,91 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Order.Prod.Lex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Correlation coordinates and the reference Lebesgue measure for correlation matrices
 
-A correlation matrix is a positive-semidefinite symmetric matrix with unit diagonal. The
-correlation matrices form a subset of the affine space of unit-diagonal symmetric matrices, and
-a unit-diagonal symmetric matrix is determined by its strictly lower entries `R i j`, `j < i`,
-which may be chosen freely: `TauCeti.correlationMatrix p x` reconstructs the unit-diagonal
-symmetric matrix with coordinates `x : TauCeti.strictLowerTriangle p → ℝ` by symmetry and ones
-on the diagonal. It is a correlation matrix exactly when it is positive semidefinite. This is a
-continuous affine closed embedding of the coordinate space into the symmetric matrices whose
-range is exactly the unit-diagonal matrices; the continuous linear map
-`TauCeti.correlationCoordinates p` reading off the strictly lower entries inverts it there.
+A correlation matrix is a positive-semidefinite symmetric matrix with unit diagonal. The correlation
+matrices form a subset of the affine space of unit-diagonal symmetric matrices, and a unit-diagonal
+symmetric matrix is determined by its strictly lower entries $`R(i, j)`, $`j < i`, which may be
+chosen freely: {forward_lean}`TauCeti.correlationMatrix p x` reconstructs the unit-diagonal
+symmetric matrix with coordinates {forward_lean}`(x : TauCeti.strictLowerTriangle p → ℝ)` by
+symmetry and ones on the diagonal. It is a correlation matrix exactly when it is positive
+semidefinite. This is a continuous affine closed embedding of the coordinate space into the
+symmetric matrices whose range is exactly the unit-diagonal matrices; the continuous linear map
+{forward_lean}`TauCeti.correlationCoordinates p` reading off the strictly lower entries inverts it
+there.
 
 Pushing coordinate Lebesgue measure forward along this embedding gives
-`TauCeti.correlationLebesgue p`, the reference measure for laws of random correlation matrices
-such as the LKJ distributions. It measures the whole affine space of unit-diagonal symmetric
-matrices, not only the positive-semidefinite ones: positivity is imposed separately, for instance
-by the support of a density. It is concentrated on the unit-diagonal matrices, it is invariant
-under simultaneous permutation of rows and columns and under sign changes of the coordinate axes,
-and in dimensions zero and one it is the Dirac measure at the identity.
+{forward_lean}`TauCeti.correlationLebesgue p`, the reference measure for laws of random correlation
+matrices such as the LKJ distributions. It measures the whole affine space of unit-diagonal
+symmetric matrices, not only the positive-semidefinite ones: positivity is imposed separately, for
+instance by the support of a density. It is concentrated on the unit-diagonal matrices, it is
+invariant under simultaneous permutation of rows and columns and under sign changes of the
+coordinate axes, and in dimensions zero and one it is the Dirac measure at the identity.
 
 The positive-definite correlation matrices correspond to the coordinate region
-`TauCeti.posDefCorrelationRegion p`. It is open, convex and contains the origin (the identity
-matrix), and all its coordinates lie in `(-1, 1)`, so it has positive finite volume. Its closure
-is the region of positive-semidefinite correlation matrices, and its frontier, the
+{forward_lean}`TauCeti.posDefCorrelationRegion p`. It is open, convex and contains the origin (the
+identity matrix), and all its coordinates lie in $`(-1, 1)`, so it has positive finite volume. Its
+closure is the region of positive-semidefinite correlation matrices, and its frontier, the
 positive-semidefinite correlation matrices with zero determinant, is Lebesgue-null.
 
 Partial correlations parametrize this region: the forward map
-`TauCeti.correlationCoordinatesOfPartialCorrelation` is a bijection from the open cube
-`(-1, 1) ^ J` onto `TauCeti.posDefCorrelationRegion p`, and its inverse takes the Cholesky factor
-of a positive-definite correlation matrix and reads off its partial correlations with
-`Matrix.partialCorrelationOfCholesky` (`TauCeti.partialCorrelationOfCorrelationCoordinates`).
+{forward}`TauCeti.correlationCoordinatesOfPartialCorrelation` is a bijection from the open cube
+$`(-1, 1)^J` onto {forward_lean}`TauCeti.posDefCorrelationRegion p`, and its inverse takes the
+Cholesky factor of a positive-definite correlation matrix and reads off its partial correlations
+with {name}`Matrix.partialCorrelationOfCholesky`
+({forward}`TauCeti.partialCorrelationOfCorrelationCoordinates`).
 
 ## Main declarations
 
-* `TauCeti.correlationMatrix` — the unit-diagonal symmetric matrix with prescribed strictly lower
-  entries, as a continuous affine map.
-* `TauCeti.correlationCoordinates` — the strictly lower entries of a symmetric matrix.
-* `TauCeti.range_correlationMatrix` — the range is the unit-diagonal symmetric matrices.
-* `TauCeti.isClosedEmbedding_correlationMatrix`, `TauCeti.measurableEmbedding_correlationMatrix`.
-* `TauCeti.correlationLebesgue` — Lebesgue measure on the unit-diagonal symmetric matrices, the
-  reference measure for random correlation matrices.
-* `TauCeti.correlationLebesgue_of_le_one` — in dimension at most one it is the Dirac measure at
-  the identity.
-* `TauCeti.map_correlationMatrix_withDensity` — densities with respect to it, read in
+* {forward}`TauCeti.correlationMatrix` — the unit-diagonal symmetric matrix with prescribed strictly
+  lower entries, as a continuous affine map.
+* {forward}`TauCeti.correlationCoordinates` — the strictly lower entries of a symmetric matrix.
+* {forward}`TauCeti.range_correlationMatrix` — the range is the unit-diagonal symmetric matrices.
+* {forward}`TauCeti.isClosedEmbedding_correlationMatrix`,
+  {forward}`TauCeti.measurableEmbedding_correlationMatrix`.
+* {forward}`TauCeti.correlationLebesgue` — Lebesgue measure on the unit-diagonal symmetric matrices,
+  the reference measure for random correlation matrices.
+* {forward}`TauCeti.correlationLebesgue_of_le_one` — in dimension at most one it is the Dirac
+  measure at the identity.
+* {forward}`TauCeti.map_correlationMatrix_withDensity` — densities with respect to it, read in
   coordinates.
-* `TauCeti.map_symmetricCongruenceLinearMap_permMatrix_correlationLebesgue`,
-  `TauCeti.map_symmetricCongruenceLinearMap_diagonal_correlationLebesgue` — invariance under
-  permutation and sign-change conjugation.
-* `TauCeti.posDefCorrelationRegion` — the coordinates of positive-definite correlation matrices.
-* `TauCeti.correlationCoordinatesOfPartialCorrelation` — the continuous partial-correlation
+* {forward}`TauCeti.map_symmetricCongruenceLinearMap_permMatrix_correlationLebesgue`,
+  {forward}`TauCeti.map_symmetricCongruenceLinearMap_diagonal_correlationLebesgue` — invariance
+  under permutation and sign-change conjugation.
+* {forward}`TauCeti.posDefCorrelationRegion` — the coordinates of positive-definite correlation
+  matrices.
+* {forward}`TauCeti.correlationCoordinatesOfPartialCorrelation` — the continuous partial-correlation
   forward map, smooth and injective on the open cube, with values in the positive-definite region.
-* `TauCeti.abs_det_fderiv_correlationCoordinatesOfPartialCorrelation` — the exact Jacobian of
-  the partial-correlation forward map on the open cube.
-* `TauCeti.coe_correlationMatrix_correlationCoordinatesOfPartialCorrelation` — reconstruction of
-  partial-correlation Gram matrices from their correlation coordinates on the closed cube.
-* `TauCeti.bijOn_correlationCoordinatesOfPartialCorrelation`,
-  `TauCeti.image_correlationCoordinatesOfPartialCorrelation` — the forward map is a bijection from
-  the open cube onto the positive-definite region.
-* `TauCeti.map_withDensity_correlationCoordinatesOfPartialCorrelation` — the change of variables
-  to partial correlations, as an identity of measures.
-* `TauCeti.setIntegral_comp_correlationCoordinatesOfPartialCorrelation`,
-  `TauCeti.integrableOn_comp_correlationCoordinatesOfPartialCorrelation_iff` — integration over
-  the positive-definite region in partial-correlation coordinates.
-* `TauCeti.partialCorrelationOfCorrelationCoordinates`,
-  `TauCeti.invOn_partialCorrelationOfCorrelationCoordinates` — the inverse of the forward map,
-  which reads the partial correlations off the Cholesky factor and maps the region into the open
-  cube; it is measurable (`TauCeti.measurable_partialCorrelationOfCorrelationCoordinates`).
-* `TauCeti.volume_posDefCorrelationRegion_pos`, `TauCeti.volume_posDefCorrelationRegion_lt_top`.
-* `TauCeti.closure_posDefCorrelationRegion` — the closure is the positive-semidefinite region.
-* `TauCeti.frontier_posDefCorrelationRegion`, `TauCeti.volume_frontier_posDefCorrelationRegion` —
-  the frontier is the singular positive-semidefinite region, and it is null.
+* {forward}`TauCeti.abs_det_fderiv_correlationCoordinatesOfPartialCorrelation` — the exact Jacobian
+  of the partial-correlation forward map on the open cube.
+* {forward}`TauCeti.coe_correlationMatrix_correlationCoordinatesOfPartialCorrelation` —
+  reconstruction of partial-correlation Gram matrices from their correlation coordinates on the
+  closed cube.
+* {forward}`TauCeti.bijOn_correlationCoordinatesOfPartialCorrelation`,
+  {forward}`TauCeti.image_correlationCoordinatesOfPartialCorrelation` — the forward map is a
+  bijection from the open cube onto the positive-definite region.
+* {forward}`TauCeti.map_withDensity_correlationCoordinatesOfPartialCorrelation` — the change of
+  variables to partial correlations, as an identity of measures.
+* {forward}`TauCeti.setIntegral_comp_correlationCoordinatesOfPartialCorrelation`,
+  {forward}`TauCeti.integrableOn_comp_correlationCoordinatesOfPartialCorrelation_iff` — integration
+  over the positive-definite region in partial-correlation coordinates.
+* {forward}`TauCeti.partialCorrelationOfCorrelationCoordinates`,
+  {forward}`TauCeti.invOn_partialCorrelationOfCorrelationCoordinates` — the inverse of the forward
+  map, which reads the partial correlations off the Cholesky factor and maps the region into the
+  open cube; it is measurable
+  ({forward}`TauCeti.measurable_partialCorrelationOfCorrelationCoordinates`).
+* {forward}`TauCeti.volume_posDefCorrelationRegion_pos`,
+  {forward}`TauCeti.volume_posDefCorrelationRegion_lt_top`.
+* {forward}`TauCeti.closure_posDefCorrelationRegion` — the closure is the positive-semidefinite
+  region.
+* {forward}`TauCeti.frontier_posDefCorrelationRegion`,
+  {forward}`TauCeti.volume_frontier_posDefCorrelationRegion` — the frontier is the singular
+  positive-semidefinite region, and it is null.
 
 ## References
 
@@ -110,8 +122,8 @@ namespace TauCeti
 
 variable (p : ℕ)
 
-/-- The unit-diagonal symmetric matrix with strictly lower entries `x`: its entry at `(i, j)`,
-`j < i`, and at `(j, i)` is `x (i, j)`. It is an affine map of the coordinates, and its value is a
+/-- The unit-diagonal symmetric matrix with strictly lower entries $`x`: its entry at $`(i, j)`,
+$`j < i`, and at $`(j, i)` is $`x(i, j)`. It is an affine map of the coordinates, and its value is a
 correlation matrix exactly when it is positive semidefinite. -/
 def correlationMatrix :
     (strictLowerTriangle p → ℝ) →ᴬ[ℝ] selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) where
@@ -139,28 +151,28 @@ def correlationMatrix :
 
 variable {p}
 
-/-- The matrix `TauCeti.correlationMatrix p x` has ones on the diagonal. -/
+/-- The matrix {lean}`TauCeti.correlationMatrix p x` has ones on the diagonal. -/
 @[simp]
 theorem coe_correlationMatrix_apply_self (x : strictLowerTriangle p → ℝ) (i : Fin p) :
     (correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ) i i = 1 := by
   simp [correlationMatrix]
 
-/-- A strictly lower entry of `TauCeti.correlationMatrix p x` is its coordinate. -/
+/-- A strictly lower entry of {lean}`TauCeti.correlationMatrix p x` is its coordinate. -/
 @[simp]
 theorem coe_correlationMatrix_apply_of_gt (x : strictLowerTriangle p → ℝ) {i j : Fin p}
     (h : j < i) :
     (correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ) i j = x ⟨(i, j), h⟩ := by
   simp [correlationMatrix, coe_symmetricCoordinates_symm_apply_of_ge p _ h.le, h]
 
-/-- A strictly upper entry of `TauCeti.correlationMatrix p x` is the coordinate at the reflected
-position. -/
+/-- A strictly upper entry of {lean}`TauCeti.correlationMatrix p x` is the coordinate at the
+reflected position. -/
 @[simp]
 theorem coe_correlationMatrix_apply_of_lt (x : strictLowerTriangle p → ℝ) {i j : Fin p}
     (h : i < j) :
     (correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ) i j = x ⟨(j, i), h⟩ := by
   simp [correlationMatrix, coe_symmetricCoordinates_symm_apply_of_le p _ h.le, h]
 
-/-- An off-diagonal entry of `TauCeti.correlationMatrix p x` is the coordinate at the sorted
+/-- An off-diagonal entry of {lean}`TauCeti.correlationMatrix p x` is the coordinate at the sorted
 position. -/
 theorem coe_correlationMatrix_apply_of_ne (x : strictLowerTriangle p → ℝ) {i j : Fin p}
     (h : i ≠ j) :
@@ -180,8 +192,8 @@ theorem coe_correlationMatrix_zero :
   · simp
   · simp [h, h.ne']
 
-/-- Scaling the coordinates by `c` moves `TauCeti.correlationMatrix p x` towards the identity:
-`R (c • x) = c • R x + (1 - c) • 1`. -/
+/-- Scaling the coordinates by {lean}`c` moves {lean}`TauCeti.correlationMatrix p x` towards the
+identity: $`R (c \cdot x) = c \cdot R x + (1 - c) \cdot 1`. -/
 theorem coe_correlationMatrix_smul (c : ℝ) (x : strictLowerTriangle p → ℝ) :
     (correlationMatrix p (c • x) : Matrix (Fin p) (Fin p) ℝ) =
       c • (correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ) + (1 - c) • 1 := by
@@ -193,7 +205,7 @@ theorem coe_correlationMatrix_smul (c : ℝ) (x : strictLowerTriangle p → ℝ)
 
 variable (p) in
 /-- The strictly lower entries of a symmetric matrix, as a continuous linear map. On the
-unit-diagonal matrices it inverts `TauCeti.correlationMatrix`. -/
+unit-diagonal matrices it inverts {name}`TauCeti.correlationMatrix`. -/
 def correlationCoordinates :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) →L[ℝ] (strictLowerTriangle p → ℝ) :=
   LinearMap.toContinuousLinearMap
@@ -222,8 +234,8 @@ variable (p) in
 theorem correlationMatrix_injective : Function.Injective (correlationMatrix p) :=
   (leftInverse_correlationCoordinates_correlationMatrix p).injective
 
-/-- A unit-diagonal symmetric matrix is the value of `TauCeti.correlationMatrix` at its strictly
-lower entries. -/
+/-- A unit-diagonal symmetric matrix is the value of {name}`TauCeti.correlationMatrix` at its
+strictly lower entries. -/
 theorem correlationMatrix_correlationCoordinates
     {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hA : ∀ i, (A : Matrix (Fin p) (Fin p) ℝ) i i = 1) :
@@ -236,7 +248,7 @@ theorem correlationMatrix_correlationCoordinates
   · simp [h]
 
 variable (p) in
-/-- The range of `TauCeti.correlationMatrix p` is exactly the set of unit-diagonal symmetric
+/-- The range of {lean}`TauCeti.correlationMatrix p` is exactly the set of unit-diagonal symmetric
 matrices. -/
 theorem range_correlationMatrix :
     range (correlationMatrix p) = {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -247,15 +259,15 @@ theorem range_correlationMatrix :
   simp
 
 variable (p) in
-/-- The map `TauCeti.correlationMatrix p` is a closed embedding: an affine homeomorphism onto the
-closed set of unit-diagonal symmetric matrices. -/
+/-- The map {lean}`TauCeti.correlationMatrix p` is a closed embedding: an affine homeomorphism onto
+the closed set of unit-diagonal symmetric matrices. -/
 theorem isClosedEmbedding_correlationMatrix : IsClosedEmbedding (correlationMatrix p) :=
   (leftInverse_correlationCoordinates_correlationMatrix p).isClosedEmbedding
     (correlationCoordinates p).continuous (correlationMatrix p).continuous
 
 variable (p) in
-/-- The map `TauCeti.correlationMatrix p` is a measurable embedding of the coordinate space into the
-symmetric matrices. -/
+/-- The map {lean}`TauCeti.correlationMatrix p` is a measurable embedding of the coordinate space
+into the symmetric matrices. -/
 theorem measurableEmbedding_correlationMatrix : MeasurableEmbedding (correlationMatrix p) :=
   (isClosedEmbedding_correlationMatrix p).measurableEmbedding
 
@@ -263,8 +275,8 @@ theorem measurableEmbedding_correlationMatrix : MeasurableEmbedding (correlation
 
 variable (p) in
 /-- Lebesgue measure on the affine space of unit-diagonal symmetric matrices: the pushforward of
-Lebesgue measure on the strictly lower coordinates along `TauCeti.correlationMatrix p`. It does not
-impose positive semidefiniteness; it is the reference measure against which laws of random
+Lebesgue measure on the strictly lower coordinates along {lean}`TauCeti.correlationMatrix p`. It
+does not impose positive semidefiniteness; it is the reference measure against which laws of random
 correlation matrices are described, with positivity imposed separately. -/
 def correlationLebesgue : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :=
   (volume : Measure (strictLowerTriangle p → ℝ)).map (correlationMatrix p)
@@ -274,14 +286,15 @@ theorem measurePreserving_correlationMatrix :
     MeasurePreserving (correlationMatrix p) volume (correlationLebesgue p) :=
   ⟨(correlationMatrix p).continuous.measurable, rfl⟩
 
-/-- The measure of a set `s` of symmetric matrices is the volume of the coordinates `x` with
-`TauCeti.correlationMatrix p x ∈ s`, that is, of the unit-diagonal matrices in `s`. -/
+/-- The measure of a set {lean}`s` of symmetric matrices is the volume of the coordinates $`x` with
+{lean}`fun x ↦ TauCeti.correlationMatrix p x ∈ s`, that is, of the unit-diagonal matrices in
+{lean}`s`. -/
 theorem correlationLebesgue_apply (s : Set (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))) :
     correlationLebesgue p s = volume (correlationMatrix p ⁻¹' s) :=
   (measurableEmbedding_correlationMatrix p).map_apply _ _
 
-/-- A density with respect to `TauCeti.correlationLebesgue p` is the image of the same density,
-read in strictly lower correlation coordinates, with respect to Lebesgue measure. -/
+/-- A density with respect to {lean}`TauCeti.correlationLebesgue p` is the image of the same
+density, read in strictly lower correlation coordinates, with respect to Lebesgue measure. -/
 theorem map_correlationMatrix_withDensity
     {g : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) → ℝ≥0∞} (hg : Measurable g) :
     ((volume : Measure (strictLowerTriangle p → ℝ)).withDensity fun x ↦
@@ -292,7 +305,7 @@ theorem map_correlationMatrix_withDensity
     (by rw [withDensity_one]; rfl) (ae_of_all _ fun _ ↦ one_mul _)
 
 variable (p) in
-/-- `TauCeti.correlationLebesgue p`-almost every symmetric matrix has unit diagonal. -/
+/-- {lean}`TauCeti.correlationLebesgue p`-almost every symmetric matrix has unit diagonal. -/
 theorem ae_correlationLebesgue_diag_eq_one :
     ∀ᵐ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ∂correlationLebesgue p,
       ∀ i, (A : Matrix (Fin p) (Fin p) ℝ) i i = 1 := by
@@ -303,7 +316,7 @@ instance correlationLebesgueSigmaFinite : SigmaFinite (correlationLebesgue p) :=
   (measurableEmbedding_correlationMatrix p).sigmaFinite_map
 
 /-- In dimension at most one there are no strictly lower coordinates, and
-`TauCeti.correlationLebesgue p` is the Dirac measure at the identity. -/
+{lean}`TauCeti.correlationLebesgue p` is the Dirac measure at the identity. -/
 theorem correlationLebesgue_of_le_one (hp : p ≤ 1) :
     correlationLebesgue p = Measure.dirac ⟨1, IsSelfAdjoint.one _⟩ := by
   have : IsEmpty (strictLowerTriangle p) :=
@@ -327,7 +340,7 @@ theorem mem_posDefCorrelationRegion {x : strictLowerTriangle p → ℝ} :
 
 variable (p) in
 /-- The positive-definite correlation region is the preimage of the positive-definite symmetric
-matrices under `TauCeti.correlationMatrix p`. -/
+matrices under {lean}`TauCeti.correlationMatrix p`. -/
 theorem preimage_correlationMatrix_setOf_posDef :
     correlationMatrix p ⁻¹' {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef} =
@@ -357,7 +370,7 @@ theorem zero_mem_posDefCorrelationRegion : (0 : strictLowerTriangle p → ℝ) �
 
 /-- The strictly lower coordinates of the Gram matrix constructed from partial correlations.
 On the open cube this maps into the positive-definite correlation region. Outside the cube,
-it retains the square-root totalization of `TauCeti.partialCorrelationGram`. -/
+it retains the square-root totalization of {name}`TauCeti.partialCorrelationGram`. -/
 def correlationCoordinatesOfPartialCorrelation (z : strictLowerTriangle p → ℝ) :
     strictLowerTriangle p → ℝ :=
   correlationCoordinates p
@@ -793,8 +806,8 @@ private theorem abs_det_fderiv_correlationCoordinatesOfPartialCorrelation_eq_pre
     (Finset.prod_pos fun kl hkl ↦ Real.sqrt_pos.2 <| sub_pos.2 <|
       (sq_lt_one_iff_abs_lt_one _).2 (hz kl))
 
-/-- **Jacobian of the partial-correlation map.** For zero-based column `j`, each partial
-correlation contributes the factor `√(1 - z²)` with exponent `p - j - 2`. -/
+/-- *Jacobian of the partial-correlation map.* For zero-based column $`j`, each partial
+correlation contributes the factor $`\sqrt{1 - z^2}` with exponent $`p - j - 2`. -/
 theorem abs_det_fderiv_correlationCoordinatesOfPartialCorrelation
     {z : strictLowerTriangle p → ℝ} (hz : ∀ ij, |z ij| < 1) :
     |(fderiv ℝ (correlationCoordinatesOfPartialCorrelation (p := p)) z).det| =
@@ -837,8 +850,8 @@ theorem correlationCoordinatesOfPartialCorrelation_partialCorrelationOfCholesky_
 
 open scoped Classical in
 /-- The inverse of the partial-correlation forward map: the partial correlations read off the
-Cholesky factor of the correlation matrix with coordinates `x`. Outside the positive-definite
-correlation region, where there is no Cholesky factor, it is `0`. -/
+Cholesky factor of the correlation matrix with coordinates {lean}`x`. Outside the positive-definite
+correlation region, where there is no Cholesky factor, it is $`0`. -/
 def partialCorrelationOfCorrelationCoordinates (x : strictLowerTriangle p → ℝ) :
     strictLowerTriangle p → ℝ :=
   if hx : x ∈ posDefCorrelationRegion p then
@@ -871,7 +884,7 @@ theorem measurable_partialCorrelationOfCorrelationCoordinates :
   exact Measurable.dite (hP.comp hL.measurable) measurable_const
     (measurableSet_posDefCorrelationRegion p)
 
-/-- Outside the positive-definite correlation region, the inverse map is `0`. -/
+/-- Outside the positive-definite correlation region, the inverse map is $`0`. -/
 @[simp]
 theorem partialCorrelationOfCorrelationCoordinates_of_notMem {x : strictLowerTriangle p → ℝ}
     (hx : x ∉ posDefCorrelationRegion p) : partialCorrelationOfCorrelationCoordinates x = 0 := by
@@ -931,8 +944,8 @@ theorem image_correlationCoordinatesOfPartialCorrelation :
     correlationCoordinatesOfPartialCorrelation ''
         {z : strictLowerTriangle p → ℝ | ∀ ij, |z ij| < 1} = posDefCorrelationRegion p :=
   bijOn_correlationCoordinatesOfPartialCorrelation.image_eq
-/-- Every off-diagonal entry of a positive-definite correlation matrix lies in `(-1, 1)`: its
-`2 × 2` principal minor `1 - x (i, j) ^ 2` is positive. -/
+/-- Every off-diagonal entry of a positive-definite correlation matrix lies in $`(-1, 1)`: its
+$`2 \times 2` principal minor $`1 - x (i, j)^2` is positive. -/
 theorem abs_lt_one_of_mem_posDefCorrelationRegion {x : strictLowerTriangle p → ℝ}
     (hx : x ∈ posDefCorrelationRegion p) (ij : strictLowerTriangle p) : |x ij| < 1 := by
   obtain ⟨⟨i, j⟩, hij⟩ := ij
@@ -948,7 +961,7 @@ theorem abs_lt_one_of_mem_posDefCorrelationRegion {x : strictLowerTriangle p →
   constructor <;> nlinarith
 
 variable (p) in
-/-- The positive-definite region lies in the open cube `(-1, 1) ^ J`. -/
+/-- The positive-definite region lies in the open cube $`(-1, 1)^J`. -/
 theorem posDefCorrelationRegion_subset_pi :
     posDefCorrelationRegion p ⊆ univ.pi fun _ => Ioo (-1) 1 :=
   fun _ hx ij _ => abs_lt.1 (abs_lt_one_of_mem_posDefCorrelationRegion hx ij)
@@ -970,8 +983,8 @@ theorem volume_posDefCorrelationRegion_lt_top : volume (posDefCorrelationRegion 
   (isBounded_posDefCorrelationRegion p).measure_lt_top
 
 variable (p) in
-/-- The positive-definite correlation matrices have `TauCeti.correlationLebesgue` measure equal
-to the volume of their coordinate region. -/
+/-- The positive-definite correlation matrices have {name}`TauCeti.correlationLebesgue` measure
+equal to the volume of their coordinate region. -/
 theorem correlationLebesgue_setOf_posDef :
     correlationLebesgue p {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef} =
@@ -1030,10 +1043,10 @@ private theorem hasFDerivWithinAt_correlationCoordinatesOfPartialCorrelation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Change of variables to partial correlations, integrability.** A function is integrable on
-the positive-definite correlation region exactly when its composite with the partial-correlation
-forward map, weighted by the Jacobian `∏ √(1 - z ij ^ 2) ^ (p - j - 2)` (zero-based column `j`),
-is integrable on the open cube. -/
+/-- *Change of variables to partial correlations, integrability.* A function is integrable on the
+positive-definite correlation region exactly when its composite with the partial-correlation forward
+map, weighted by the Jacobian $`\prod \sqrt{1 - z(ij)^2}^{\,p - j - 2}` (zero-based column $`j`), is
+integrable on the open cube. -/
 theorem integrableOn_comp_correlationCoordinatesOfPartialCorrelation_iff
     (g : (strictLowerTriangle p → ℝ) → E) :
     IntegrableOn (fun z ↦ (∏ ij : strictLowerTriangle p,
@@ -1048,10 +1061,10 @@ theorem integrableOn_comp_correlationCoordinatesOfPartialCorrelation_iff
   refine integrableOn_congr_fun (fun z hz ↦ ?_) isOpen_setOf_forall_abs_lt_one.measurableSet
   rw [abs_det_fderiv_correlationCoordinatesOfPartialCorrelation hz]
 
-/-- **Change of variables to partial correlations.** The integral of a function over the
+/-- *Change of variables to partial correlations.* The integral of a function over the
 positive-definite correlation region is the integral over the open cube of its composite with the
-partial-correlation forward map, weighted by the Jacobian `∏ √(1 - z ij ^ 2) ^ (p - j - 2)`
-(zero-based column `j`). -/
+partial-correlation forward map, weighted by the Jacobian $`\prod \sqrt{1 - z(ij)^2}^{\,p - j - 2}`
+(zero-based column $`j`). -/
 theorem setIntegral_comp_correlationCoordinatesOfPartialCorrelation
     (g : (strictLowerTriangle p → ℝ) → E) :
     ∫ z in {z | ∀ ij, |z ij| < 1}, (∏ ij : strictLowerTriangle p,
@@ -1068,8 +1081,8 @@ theorem setIntegral_comp_correlationCoordinatesOfPartialCorrelation
 
 /-! ### Measure-level change of variables to partial correlations -/
 
-/-- **Change of variables to partial correlations.** Lebesgue measure on the open cube, weighted
-by the Jacobian `∏ √(1 - z ij ^ 2) ^ (p - j - 2)` (zero-based column `j`), is sent by the
+/-- *Change of variables to partial correlations.* Lebesgue measure on the open cube, weighted
+by the Jacobian $`\prod \sqrt{1 - z(ij)^2}^{\,p - j - 2}` (zero-based column $`j`), is sent by the
 partial-correlation forward map to Lebesgue measure on the positive-definite correlation
 region. -/
 theorem map_withDensity_correlationCoordinatesOfPartialCorrelation :
@@ -1096,8 +1109,8 @@ multiplied by signs.
 Such signed permutations of the coordinates preserve Lebesgue measure. -/
 
 /-- A measurable self-map of the symmetric matrices that acts on the values of
-`TauCeti.correlationMatrix` through a permutation and sign change of the coordinates preserves
-`TauCeti.correlationLebesgue`. -/
+{name}`TauCeti.correlationMatrix` through a permutation and sign change of the coordinates preserves
+{name}`TauCeti.correlationLebesgue`. -/
 private theorem map_correlationLebesgue_of_signedPerm
     {f : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) →
       selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -1114,8 +1127,8 @@ private theorem map_correlationLebesgue_of_signedPerm
   rw [correlationLebesgue, Measure.map_map hf hR, hcomp, ← Measure.map_map hR hg.measurable,
     hg.map_eq]
 
-/-- The action of a permutation of the indices on the strictly lower positions: `(i, j)` goes to
-the sorted pair `(max (σ i) (σ j), min (σ i) (σ j))`. -/
+/-- The action of a permutation of the indices on the strictly lower positions: $`(i, j)` goes to
+the sorted pair $`(\max(\sigma(i), \sigma(j)), \min(\sigma(i), \sigma(j)))`. -/
 private def permStrictLower (σ : Equiv.Perm (Fin p)) (ij : strictLowerTriangle p) :
     strictLowerTriangle p :=
   ⟨(max (σ ij.val.1) (σ ij.val.2), min (σ ij.val.1) (σ ij.val.2)),
@@ -1132,7 +1145,7 @@ private theorem permStrictLower_inv (σ : Equiv.Perm (Fin p)) (ij : strictLowerT
   · simp [permStrictLower, max_eq_left h.le, min_eq_right h.le, max_eq_left hij.le,
       min_eq_right hij.le]
 
-/-- `TauCeti.permStrictLower` as a permutation of the strictly lower positions. -/
+/-- {name}`TauCeti.permStrictLower` as a permutation of the strictly lower positions. -/
 private def permStrictLowerEquiv (σ : Equiv.Perm (Fin p)) :
     strictLowerTriangle p ≃ strictLowerTriangle p where
   toFun := permStrictLower σ
@@ -1141,8 +1154,8 @@ private def permStrictLowerEquiv (σ : Equiv.Perm (Fin p)) :
   right_inv ij := by simpa using permStrictLower_inv σ⁻¹ ij
 
 variable (p) in
-/-- `TauCeti.correlationLebesgue` is invariant under simultaneous permutation of rows and columns:
-conjugation by a permutation matrix preserves it. -/
+/-- {name}`TauCeti.correlationLebesgue` is invariant under simultaneous permutation of rows and
+columns: conjugation by a permutation matrix preserves it. -/
 theorem map_symmetricCongruenceLinearMap_permMatrix_correlationLebesgue
     (σ : Equiv.Perm (Fin p)) :
     (correlationLebesgue p).map (Matrix.symmetricCongruenceLinearMap (σ.permMatrix ℝ)) =
@@ -1161,8 +1174,8 @@ theorem map_symmetricCongruenceLinearMap_permMatrix_correlationLebesgue
     permStrictLowerEquiv, permStrictLower]
 
 variable (p) in
-/-- `TauCeti.correlationLebesgue` is invariant under sign changes of the coordinate axes:
-conjugation by a diagonal matrix with entries `±1` preserves it. -/
+/-- {name}`TauCeti.correlationLebesgue` is invariant under sign changes of the coordinate axes:
+conjugation by a diagonal matrix with entries $`\pm1` preserves it. -/
 theorem map_symmetricCongruenceLinearMap_diagonal_correlationLebesgue {s : Fin p → ℝ}
     (hs : ∀ i, |s i| = 1) :
     (correlationLebesgue p).map (Matrix.symmetricCongruenceLinearMap (Matrix.diagonal s)) =

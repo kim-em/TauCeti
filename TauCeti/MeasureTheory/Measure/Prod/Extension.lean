@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A product measure as an extension of its first factor
 
-The product `μ.prod ν` extends `μ` by a new coordinate distributed by `ν`, and the old coordinate
-is read through `Prod.fst`. A cylinder `Prod.fst ⁻¹' s` over any set `s` of the old space has
-mass `μ s * ν univ` (`MeasureTheory.Measure.prod_preimage_fst`), so an extension by a probability
-measure keeps the mass of every old event. Extending by the Dirac measure at `y` is the image of
-`μ` under `x ↦ (x, y)` (`MeasureTheory.Measure.prod_dirac_eq_map`). Unlike Mathlib's
-`MeasureTheory.Measure.prod_dirac`, this needs no s-finiteness of `μ`.
+The product $`\mu \otimes \nu` extends $`\mu` by a new coordinate distributed by $`\nu`, and the old
+coordinate is read through {name}`Prod.fst`. A cylinder {forward_lean}`Prod.fst ⁻¹' s` over any set
+$`s` of the old space has mass $`\mu(s) \cdot \nu(\operatorname{univ})`
+({forward}`MeasureTheory.Measure.prod_preimage_fst`), so an extension by a probability measure keeps
+the mass of every old event. Extending by the Dirac measure at $`y` is the image of $`\mu` under
+$`x \mapsto (x, y)` ({forward}`MeasureTheory.Measure.prod_dirac_eq_map`). Unlike Mathlib's
+{name}`MeasureTheory.Measure.prod_dirac`, this needs no s-finiteness of $`\mu`.
 -/
 
 public section
@@ -24,15 +28,16 @@ namespace MeasureTheory.Measure
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
-/-- **An extension keeps the old events.** The product measure `μ.prod ν` gives the cylinder
-`Prod.fst ⁻¹' s` over any set `s` the mass `μ s * ν univ`. No measurability of `s` is needed. -/
+/-- *An extension keeps the old events.* The product measure {lean}`μ.prod ν` gives the cylinder
+{lean}`Prod.fst ⁻¹' s` over any set {lean}`s` the mass $`\mu(s) \cdot \nu(\operatorname{univ})`. No
+measurability of {lean}`s` is needed. -/
 theorem prod_preimage_fst (μ : Measure α) (ν : Measure β) [SFinite ν] (s : Set α) :
     μ.prod ν (Prod.fst ⁻¹' s) = μ s * ν Set.univ := by
   rw [← Set.prod_univ, prod_prod]
 
-/-- **Extending by a point is the graph embedding.** The product of a measure `μ` with the Dirac
-measure at `y` is the image of `μ` under `x ↦ (x, y)`. This is Mathlib's
-`MeasureTheory.Measure.prod_dirac` without its s-finiteness assumption on `μ`. -/
+/-- *Extending by a point is the graph embedding.* The product of a measure {lean}`μ` with the Dirac
+measure at {lean}`y` is the image of {lean}`μ` under $`x \mapsto (x, y)`. This is Mathlib's
+{name}`MeasureTheory.Measure.prod_dirac` without its s-finiteness assumption on {lean}`μ`. -/
 theorem prod_dirac_eq_map (μ : Measure α) (y : β) :
     μ.prod (dirac y) = μ.map (fun x ↦ (x, y)) := by
   -- `prod_apply` needs only the second factor `dirac y` to be s-finite.

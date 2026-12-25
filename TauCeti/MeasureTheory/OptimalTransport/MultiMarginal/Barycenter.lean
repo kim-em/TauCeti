@@ -12,101 +12,107 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Space
 import TauCeti.MeasureTheory.Measure.FrechetMean.Selection
 import TauCeti.MeasureTheory.OptimalTransport.MultiMarginal.Existence
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.FrechetMean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wasserstein barycenters as a multi-marginal problem
 
-Let `μ j` be finitely many probability laws on a metric space `X` and `w j` nonnegative weights
-summing to `1`. The `p`-Wasserstein barycenter problem minimizes
-`ν ↦ ∑ j, w j * W_p(ν, μ j) ^ p` over probability laws `ν`. It is equivalent to the multi-marginal
-transport problem of the laws `μ j` for the cost
+Let $`\mu j` be finitely many probability laws on a metric space $`X` and $`w(j)` nonnegative
+weights summing to $`1`. The $`p`-Wasserstein barycenter problem minimizes
+$`\nu \mapsto \sum_j w(j) \, W_p(\nu, \mu(j))^p` over probability laws $`\nu`. It is equivalent to
+the multi-marginal transport problem of the laws $`\mu j` for the cost
 
-`c x = inf_z ∑ j, w j * d(z, x j) ^ p`,
+$`c(x) = \inf_z \sum_j w(j) \, d(z, x(j))^p`,
 
-the least value of the `p`-Fréchet power functional of the weighted law `∑ j, w j • δ_{x j}` of a
-configuration `x : J → X`. If `T` is a measurable map sending each configuration to a minimizer,
-the law of `T` under a multi-coupling `γ` costs at most `∫ c dγ`, because `(T x, x j)_# γ` couples
-it with `μ j`; conversely, gluing optimal plans out of any law `ν` gives a multi-coupling of cost
-at most that of `ν`. So the law of `T` under an optimal multi-coupling is a barycenter.
+the least value of the $`p`-Fréchet power functional of the weighted law
+$`\sum_j w(j) \cdot \delta_{x(j)}` of a configuration $`x : J \to X`. If $`T` is a measurable map
+sending each configuration to a minimizer, the law of $`T` under a multi-coupling $`\gamma` costs at
+most $`\int c \, d\gamma`, because $`(T(x), x(j))_\# \gamma` couples it with $`\mu j`; conversely,
+gluing optimal plans out of any law $`\nu` gives a multi-coupling of cost at most that of $`\nu`. So
+the law of $`T` under an optimal multi-coupling is a barycenter.
 
-For `1 ≤ p < ∞` the cost `c` is continuous, so on a Polish metric space an optimal multi-coupling
-exists. On a proper metric space the pointwise barycenter map `T` can moreover be chosen
-measurably (`TauCeti.exists_measurable_isFrechetBarycenter_sum_smul_dirac`). Hence every law on
-the Wasserstein space `P_p(X)` with finitely many atoms has a Fréchet barycenter. This is the
-finitely supported case of Le Gouic and Loubes' existence theorem. `P_p(X)` need not be proper,
-and no properness of it is used; the compactness used is that of the multi-couplings of finitely
-many laws.
+For $`1 \le p < \infty` the cost $`c` is continuous, so on a Polish metric space an optimal
+multi-coupling exists. On a proper metric space the pointwise barycenter map $`T` can moreover be
+chosen measurably ({name}`TauCeti.exists_measurable_isFrechetBarycenter_sum_smul_dirac`). Hence
+every law on the Wasserstein space $`P_p(X)` with finitely many atoms has a Fréchet barycenter. This
+is the finitely supported case of Le Gouic and Loubes' existence theorem. $`P_p(X)` need not be
+proper, and no properness of it is used; the compactness used is that of the multi-couplings of
+finitely many laws.
 
-In the quadratic Euclidean case the pointwise barycenter is the weighted mean. Let `E` be a real
-inner product space, `μ i` finitely many probability laws on `E` and `w i`
-nonnegative weights summing to `1`. The quadratic Wasserstein barycenter problem minimizes
+In the quadratic Euclidean case the pointwise barycenter is the weighted mean. Let $`E` be a real
+inner product space, $`\mu i` finitely many probability laws on $`E` and $`w(i)`
+nonnegative weights summing to $`1`. The quadratic Wasserstein barycenter problem minimizes
 
-`ν ↦ ∑ i, w i * W₂(ν, μ i) ^ 2`
+$`\nu \mapsto \sum_i w(i) \, W_2(\nu, \mu(i))^2`
 
-over probability laws `ν`. Writing `m x = ∑ j, w j • x j` for the weighted mean of a configuration
-`x : ι → E`, the multi-marginal problem minimizes
+over probability laws $`\nu`. Writing $`m(x) = \sum_j w(j) \cdot x(j)` for the weighted mean of a
+configuration $`x : \iota \to E`, the multi-marginal problem minimizes
 
-`γ ↦ ∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ(x)`
+$`\gamma \mapsto \int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma(x)`
 
-over the multi-marginal couplings `γ` of the family `μ`. The two problems are equivalent.
+over the multi-marginal couplings $`\gamma` of the family $`\mu`. The two problems are equivalent.
 
-* Every multi-coupling `γ` yields the candidate law `γ.map m`, whose barycentric cost is at most
-  the multi-marginal cost of `γ`: the plan `(m x, x i)_# γ` couples `γ.map m` with `μ i`.
-* Conversely, for every probability law `ν`, gluing optimal plans from `ν` to each `μ i` along
-  their common marginal `ν` gives a multi-coupling `γ` with
-  `∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ + W₂(ν, γ.map m) ^ 2 ≤ ∑ i, w i * W₂(ν, μ i) ^ 2`.
-  This is the weighted variance decomposition `Finset.sum_mul_edist_sq_eq` integrated against the
-  glued plan.
+* Every multi-coupling $`\gamma` yields the candidate law $`m_\# \gamma`, whose barycentric cost is
+  at most the multi-marginal cost of $`\gamma`: the plan $`(m(x), x(i))_\# \gamma` couples
+  $`m_\# \gamma` with $`\mu i`.
+* Conversely, for every probability law $`\nu`, gluing optimal plans from $`\nu` to each $`\mu i`
+  along their common marginal $`\nu` gives a multi-coupling $`\gamma` with
+  $`\int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma + W_2(\nu, m_\# \gamma)^2 \le \sum_i w(i) \, W_2(\nu, \mu(i))^2`.
+  This is the weighted variance decomposition {name}`Finset.sum_mul_edist_sq_eq` integrated against
+  the glued plan.
 
 Hence the two infima agree, the weighted mean of an optimal multi-coupling is a barycenter, and
-every barycenter of finite cost is the weighted mean of an optimal multi-coupling. These
-statements take their values in `[0, ∞]` and need no moment hypotheses. For laws of finite second
-moment they identify the quadratic Fréchet barycenters in the Wasserstein space `P₂ (E)` of the
-finitely supported law `∑ i, w i • δ_{μ i}`.
+every barycenter of finite cost is the weighted mean of an optimal multi-coupling. These statements
+take their values in $`[0, \infty]` and need no moment hypotheses. For laws of finite second moment
+they identify the quadratic Fréchet barycenters in the Wasserstein space $`P_2 (E)` of the finitely
+supported law $`\sum_i w(i) \cdot \delta_{\mu(i)}`.
 
-The space `E` is assumed separable throughout. The first comparison holds in any separable real
-normed space, while the gluing step and the separation of laws by `W₂` use the inner product and
+The space $`E` is assumed separable throughout. The first comparison holds in any separable real
+normed space, while the gluing step and the separation of laws by $`W_2` use the inner product and
 completeness.
 
 ## Main statements
 
-* `TauCeti.sum_mul_wassersteinEDist_rpow_map_le` — the barycentric cost of the law of a measurable
-  map `T` under a multi-coupling is at most `∫ ∑ j, w j * d(T x, x j) ^ p dγ`.
-* `TauCeti.exists_isMultiCoupling_lintegral_iInf_le` — on a Polish space, every probability law
-  costs at least the multi-marginal cost of some multi-coupling.
-* `TauCeti.isMinOn_sum_mul_wassersteinEDist_rpow_map` — the law of a measurable choice of pointwise
-  barycenters under an optimal multi-coupling is a barycenter.
-* `TauCeti.exists_isMultiCoupling_isMinOn_lintegral_iInf` — on a Polish space, the multi-marginal
-  problem is attained.
-* `TauCeti.iInf_sum_mul_wassersteinEDist_rpow_eq` — on a proper space, the multi-marginal problem
-  has the same value as the barycenter problem.
-* `TauCeti.WassersteinSpace.exists_isFrechetBarycenter_sum_smul_dirac` — on a proper space, every
-  law `∑ j, w j • δ_{μ j}` on `P_p(X)` has a Fréchet barycenter.
-* `TauCeti.WassersteinSpace.exists_ae_isFrechetBarycenter_sum_smul_dirac` — conversely, every such
-  barycenter is the first marginal of a joint law with a multi-coupling of the laws `μ j`, under
-  which almost every point is a pointwise barycenter of its configuration.
-* `TauCeti.sum_mul_wassersteinEDist_sq_map_le` — the barycentric cost of the weighted mean of a
-  multi-coupling is at most its multi-marginal cost.
-* `TauCeti.exists_isMultiCoupling_lintegral_add_wassersteinEDist_sq_le` — every probability law
-  is dominated, in the sense above, by the weighted mean of some multi-coupling.
-* `TauCeti.iInf_sum_mul_wassersteinEDist_sq_eq` — the barycentric and multi-marginal infima
+* {forward}`TauCeti.sum_mul_wassersteinEDist_rpow_map_le` — the barycentric cost of the law of a
+  measurable map $`T` under a multi-coupling is at most
+  $`\int \sum_j w(j) \, d(T(x), x(j))^p \, d\gamma`.
+* {forward}`TauCeti.exists_isMultiCoupling_lintegral_iInf_le` — on a Polish space, every probability
+  law costs at least the multi-marginal cost of some multi-coupling.
+* {forward}`TauCeti.isMinOn_sum_mul_wassersteinEDist_rpow_map` — the law of a measurable choice of
+  pointwise barycenters under an optimal multi-coupling is a barycenter.
+* {forward}`TauCeti.exists_isMultiCoupling_isMinOn_lintegral_iInf` — on a Polish space, the
+  multi-marginal problem is attained.
+* {forward}`TauCeti.iInf_sum_mul_wassersteinEDist_rpow_eq` — on a proper space, the multi-marginal
+  problem has the same value as the barycenter problem.
+* {forward}`TauCeti.WassersteinSpace.exists_isFrechetBarycenter_sum_smul_dirac` — on a proper space,
+  every law $`\sum_j w(j) \cdot \delta_{\mu(j)}` on $`P_p(X)` has a Fréchet barycenter.
+* {forward}`TauCeti.WassersteinSpace.exists_ae_isFrechetBarycenter_sum_smul_dirac` — conversely,
+  every such barycenter is the first marginal of a joint law with a multi-coupling of the laws
+  $`\mu j`, under which almost every point is a pointwise barycenter of its configuration.
+* {forward}`TauCeti.sum_mul_wassersteinEDist_sq_map_le` — the barycentric cost of the weighted mean
+  of a multi-coupling is at most its multi-marginal cost.
+* {forward}`TauCeti.exists_isMultiCoupling_lintegral_add_wassersteinEDist_sq_le` — every probability
+  law is dominated, in the sense above, by the weighted mean of some multi-coupling.
+* {forward}`TauCeti.iInf_sum_mul_wassersteinEDist_sq_eq` — the barycentric and multi-marginal infima
   coincide.
-* `TauCeti.isMinOn_sum_mul_wassersteinEDist_sq_map` — the weighted mean of an optimal
+* {forward}`TauCeti.isMinOn_sum_mul_wassersteinEDist_sq_map` — the weighted mean of an optimal
   multi-coupling is a barycenter.
-* `TauCeti.exists_isMinOn_lintegral_map_eq` — a barycenter of finite cost is the weighted mean of
-  an optimal multi-coupling.
-* `TauCeti.isFrechetBarycenter_two_iff_exists_isMinOn_lintegral_map_eq` — in `P₂ (E)`, the
-  quadratic Fréchet barycenters of `∑ i, w i • δ_{μ i}` are exactly the weighted means of the
-  optimal multi-couplings of the laws `μ i`.
+* {forward}`TauCeti.exists_isMinOn_lintegral_map_eq` — a barycenter of finite cost is the weighted
+  mean of an optimal multi-coupling.
+* {forward}`TauCeti.isFrechetBarycenter_two_iff_exists_isMinOn_lintegral_map_eq` — in $`P_2 (E)`,
+  the quadratic Fréchet barycenters of $`\sum_i w(i) \cdot \delta_{\mu(i)}` are exactly the weighted
+  means of the optimal multi-couplings of the laws $`\mu i`.
 
 ## References
 
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Relat. Fields 168 (2017), 901--917, Theorem 8, for the existence of barycenters
   of finitely supported laws through the multi-marginal problem on a proper space.
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904--924, Section 4, for the multi-marginal formulation of the barycenter problem.
-* W. Gangbo and A. Święch, *Optimal maps for the multidimensional Monge--Kantorovich problem*,
+* W. Gangbo and A. Święch, _Optimal maps for the multidimensional Monge--Kantorovich problem_,
   Comm. Pure Appl. Math. 51 (1998), 23--45, for the multi-marginal quadratic transport problem.
 -/
 
@@ -124,11 +130,11 @@ section General
 variable {J X : Type*} [Fintype J] [PseudoEMetricSpace X] [MeasurableSpace X] {w : J → ℝ≥0}
   {p : ℝ≥0∞}
 
-/-- **The law of a measurable selection is a competitor for the barycenter.** For every
-multi-marginal coupling `γ` of the laws `μ j` and every measurable map `T : (J → X) → X`, the
-weighted `p`-Wasserstein cost of the law of `T` under `γ` is at most
-`∫ ∑ j, w j * d(T x, x j) ^ p dγ`: the law of `(T x, x j)` under `γ` couples the law of `T` with
-`μ j`. -/
+/-- *The law of a measurable selection is a competitor for the barycenter.* For every multi-marginal
+coupling {lean}`γ` of the laws $`\mu j` and every measurable map $`T : (J \to X) \to X`, the
+weighted {lean}`p`-Wasserstein cost of the law of {lean}`T` under {lean}`γ` is at most
+$`\int \sum_j w(j) \, d(T(x), x(j))^p \, d\gamma`: the law of $`(T(x), x(j))` under {lean}`γ`
+couples the law of {lean}`T` with $`\mu j`. -/
 theorem sum_mul_wassersteinEDist_rpow_map_le (hd : Measurable fun z : X × X ↦ edist z.1 z.2)
     (hp0 : p ≠ 0) (hp : p ≠ ∞) {μ : J → Measure X} {γ : Measure (J → X)}
     (hγ : Measure.IsMultiCoupling γ μ) {T : (J → X) → X} (hT : Measurable T) :
@@ -148,7 +154,7 @@ theorem sum_mul_wassersteinEDist_rpow_map_le (hd : Measurable fun z : X × X ↦
 
 end General
 
-/-- For weights summing to `1`, the weighted mean of a multi-coupling of probability laws is a
+/-- For weights summing to $`1`, the weighted mean of a multi-coupling of probability laws is a
 probability law. -/
 private theorem isProbabilityMeasure_map_sum_smul {ι E : Type*} [Fintype ι] [AddCommMonoid E]
     [SMul ℝ E] [MeasurableSpace E] {w : ι → ℝ≥0} (hw : ∑ i, w i = 1) {μ : ι → Measure E}
@@ -163,11 +169,12 @@ section NormedSpace
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {w : ι → ℝ≥0}
 
-/-- **The weighted mean of a multi-coupling is a competitor for the barycenter.** For every
-multi-marginal coupling `γ` of the laws `μ i`, the weighted quadratic Wasserstein cost of the law
-of the weighted mean `m x = ∑ j, w j • x j` under `γ` is at most the multi-marginal cost
-`∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ`. This needs neither an inner product nor normalized weights:
-it is the case `T = m`, `p = 2` of `TauCeti.sum_mul_wassersteinEDist_rpow_map_le`. -/
+/-- *The weighted mean of a multi-coupling is a competitor for the barycenter.* For every
+multi-marginal coupling {lean}`γ` of the laws $`\mu i`, the weighted quadratic Wasserstein cost of
+the law of the weighted mean $`m(x) = \sum_j w(j) \cdot x(j)` under {lean}`γ` is at most the
+multi-marginal cost $`\int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma`. This needs neither an inner
+product nor normalized weights: it is the case $`T = m`, $`p = 2` of
+{name}`TauCeti.sum_mul_wassersteinEDist_rpow_map_le`. -/
 theorem sum_mul_wassersteinEDist_sq_map_le {μ : ι → Measure E} {γ : Measure (ι → E)}
     (hγ : Measure.IsMultiCoupling γ μ) :
     ∑ i, (w i : ℝ≥0∞) * wassersteinEDist 2 (γ.map fun x ↦ ∑ j, (w j : ℝ) • x j) (μ i) ^ 2 ≤
@@ -178,9 +185,9 @@ theorem sum_mul_wassersteinEDist_sq_map_le {μ : ι → Measure E} {γ : Measure
 
 end NormedSpace
 
-/-- Gluing optimal plans from `ν` to each `μ j` along their common first marginal `ν` gives a
-joint law `Γ` of a point and a multi-coupling of the laws `μ j` whose `j`th pair has cost
-`W_p(ν, μ j) ^ p`. -/
+/-- Gluing optimal plans from {lean}`ν` to each $`\mu j` along their common first marginal {lean}`ν`
+gives a joint law $`\Gamma` of a point and a multi-coupling of the laws $`\mu j` whose $`j`th pair
+has cost $`W_p(\nu, \mu j)^p`. -/
 private theorem exists_glue_wassersteinEDist_rpow_eq {J X : Type*} [Finite J]
     [PseudoEMetricSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] {p : ℝ≥0∞}
     (hp0 : p ≠ 0) (hp : p ≠ ∞) (μ : J → Measure X) [∀ j, IsProbabilityMeasure (μ j)]
@@ -206,9 +213,10 @@ section InnerProductSpace
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {w : ι → ℝ≥0}
 
-/-- The weighted variance decomposition, integrated against a joint law `Γ` of a point `y` and a
-configuration `x`: the weighted quadratic cost from `y` to the `x i` splits as the quadratic cost
-from `y` to the weighted mean `m x` plus the multi-marginal cost of the law of `x`. -/
+/-- The weighted variance decomposition, integrated against a joint law {lean}`Γ` of a point $`y`
+and a configuration $`x`: the weighted quadratic cost from $`y` to the $`x(i)` splits as the
+quadratic cost from $`y` to the weighted mean $`m(x)` plus the multi-marginal cost of the law of
+$`x`. -/
 private theorem sum_mul_lintegral_edist_sq_eq_add (hw : ∑ i, w i = 1) (Γ : Measure (E × (ι → E))) :
     ∑ i, (w i : ℝ≥0∞) * ∫⁻ q, edist q.1 (q.2 i) ^ 2 ∂Γ =
       ∫⁻ q, edist q.1 (∑ j, (w j : ℝ) • q.2 j) ^ 2 ∂Γ +
@@ -221,14 +229,16 @@ private theorem sum_mul_lintegral_edist_sq_eq_add (hw : ∑ i, w i = 1) (Γ : Me
 
 variable [CompleteSpace E]
 
-/-- **Every law is dominated by the weighted mean of a multi-coupling.** For weights summing to
-`1` and every probability law `ν`, there is a multi-marginal coupling `γ` of the laws `μ i` whose
-multi-marginal cost, plus the squared `W₂` distance from `ν` to the law of the weighted mean
-`m x = ∑ j, w j • x j` under `γ`, is at most the weighted quadratic Wasserstein cost of `ν`.
+/-- *Every law is dominated by the weighted mean of a multi-coupling.* For weights summing to $`1`
+and every probability law {lean}`ν`, there is a multi-marginal coupling $`\gamma` of the laws
+$`\mu i` whose multi-marginal cost, plus the squared $`W_2` distance from {lean}`ν` to the law of
+the weighted mean $`m(x) = \sum_j w(j) \cdot x(j)` under $`\gamma`, is at most the weighted
+quadratic Wasserstein cost of {lean}`ν`.
 
-The coupling glues optimal plans from `ν` to each `μ i` along `ν`; the inequality is the weighted
-variance decomposition `∑ i, w i * ‖y - x i‖ ^ 2 = ‖y - m x‖ ^ 2 + ∑ i, w i * ‖m x - x i‖ ^ 2`
-integrated against the glued plan. -/
+The coupling glues optimal plans from {lean}`ν` to each $`\mu i` along {lean}`ν`; the inequality is
+the weighted variance decomposition
+$`\sum_i w(i) \, \|y - x(i)\|^2 = \|y - m(x)\|^2 + \sum_i w(i) \, \|m(x) - x(i)\|^2` integrated
+against the glued plan. -/
 theorem exists_isMultiCoupling_lintegral_add_wassersteinEDist_sq_le (hw : ∑ i, w i = 1)
     (μ : ι → Measure E) [∀ i, IsProbabilityMeasure (μ i)] (ν : Measure E)
     [IsProbabilityMeasure ν] :
@@ -261,10 +271,12 @@ theorem exists_isMultiCoupling_lintegral_add_wassersteinEDist_sq_le (hw : ∑ i,
   rw [sum_mul_lintegral_edist_sq_eq_add hw Γ, add_comm]
   gcongr
 
-/-- **The barycentric and multi-marginal problems have the same value.** For weights summing to
-`1`, the infimum over probability laws `ν` of the weighted quadratic Wasserstein cost
-`∑ i, w i * W₂(ν, μ i) ^ 2` equals the infimum over multi-marginal couplings `γ` of the laws `μ i`
-of the multi-marginal cost `∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ`, where `m x = ∑ j, w j • x j`. -/
+/-- *The barycentric and multi-marginal problems have the same value.* For weights summing to $`1`,
+the infimum over probability laws $`\nu` of the weighted quadratic Wasserstein cost
+$`\sum_i w(i) \, W_2(\nu, \mu(i))^2` equals the infimum over multi-marginal couplings $`\gamma` of
+the laws $`\mu i` of the multi-marginal cost $`\int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma`,
+where $`m(x) = \sum_j w(j) \cdot x(j)`.
+-/
 theorem iInf_sum_mul_wassersteinEDist_sq_eq (hw : ∑ i, w i = 1) (μ : ι → Measure E)
     [∀ i, IsProbabilityMeasure (μ i)] :
     ⨅ (ν : Measure E) (_ : IsProbabilityMeasure ν),
@@ -277,11 +289,11 @@ theorem iInf_sum_mul_wassersteinEDist_sq_eq (hw : ∑ i, w i = 1) (μ : ι → M
   · obtain ⟨γ, hγ, hle⟩ := exists_isMultiCoupling_lintegral_add_wassersteinEDist_sq_le hw μ ν
     exact (iInf₂_le γ hγ).trans (le_self_add.trans hle)
 
-/-- **The weighted mean of an optimal multi-coupling is a barycenter.** For weights summing to
-`1`, if a multi-marginal coupling `γ` of the laws `μ i` minimizes the multi-marginal cost
-`∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ`, then the law of the weighted mean `m x = ∑ j, w j • x j`
-under `γ` minimizes the weighted quadratic Wasserstein cost `ν ↦ ∑ i, w i * W₂(ν, μ i) ^ 2` among
-probability laws. -/
+/-- *The weighted mean of an optimal multi-coupling is a barycenter.* For weights summing to $`1`,
+if a multi-marginal coupling {lean}`γ` of the laws $`\mu i` minimizes the multi-marginal cost
+$`\int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma`, then the law of the weighted mean
+$`m(x) = \sum_j w(j) \cdot x(j)` under {lean}`γ` minimizes the weighted quadratic Wasserstein cost
+$`\nu \mapsto \sum_i w(i) \, W_2(\nu, \mu(i))^2` among probability laws. -/
 theorem isMinOn_sum_mul_wassersteinEDist_sq_map (hw : ∑ i, w i = 1) {μ : ι → Measure E}
     [∀ i, IsProbabilityMeasure (μ i)] {γ : Measure (ι → E)} (hγ : Measure.IsMultiCoupling γ μ)
     (hmin : IsMinOn
@@ -294,11 +306,12 @@ theorem isMinOn_sum_mul_wassersteinEDist_sq_map (hw : ∑ i, w i = 1) {μ : ι �
   exact (sum_mul_wassersteinEDist_sq_map_le hγ).trans
     ((isMinOn_iff.1 hmin γ' hγ').trans (le_self_add.trans hle))
 
-/-- **A barycenter of finite cost is the weighted mean of an optimal multi-coupling.** For weights
-summing to `1`, if a probability law `ν` minimizes the weighted quadratic Wasserstein cost
-`∑ i, w i * W₂(ν, μ i) ^ 2` among probability laws, and that minimum is finite, then `ν` is the
-law of the weighted mean `m x = ∑ j, w j • x j` under some multi-marginal coupling `γ` of the laws
-`μ i` that minimizes the multi-marginal cost `∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ`. -/
+/-- *A barycenter of finite cost is the weighted mean of an optimal multi-coupling.* For weights
+summing to $`1`, if a probability law {lean}`ν` minimizes the weighted quadratic Wasserstein cost
+$`\sum_i w(i) \, W_2(\nu, \mu(i))^2` among probability laws, and that minimum is finite, then
+{lean}`ν` is the law of the weighted mean $`m(x) = \sum_j w(j) \cdot x(j)` under some multi-marginal
+coupling $`\gamma` of the laws $`\mu i` that minimizes the multi-marginal cost
+$`\int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma`. -/
 theorem exists_isMinOn_lintegral_map_eq (hw : ∑ i, w i = 1) {μ : ι → Measure E}
     [∀ i, IsProbabilityMeasure (μ i)] {ν : Measure E} [IsProbabilityMeasure ν]
     (hν : IsMinOn (fun ν' ↦ ∑ i, (w i : ℝ≥0∞) * wassersteinEDist 2 ν' (μ i) ^ 2)
@@ -327,13 +340,14 @@ theorem exists_isMinOn_lintegral_map_eq (hw : ∑ i, w i = 1) {μ : ι → Measu
     exact (eq_of_wassersteinEDist_eq_zero two_ne_zero ν _
       (pow_eq_zero_iff two_ne_zero |>.1 h0)).symm
 
-/-! ### Barycenters in `P₂ (E)` -/
+/-! ### Barycenters in $`P_2 (E)` -/
 
-/-- **Quadratic Wasserstein barycenters are weighted means of optimal multi-couplings.** For
-weights summing to `1` and laws `μ i` of finite second moment, a law `ν` of finite second moment
-is a quadratic Fréchet barycenter in `P₂ (E)` of the finitely supported law `∑ i, w i • δ_{μ i}`
-exactly when it is the law of the weighted mean `m x = ∑ j, w j • x j` under a multi-marginal
-coupling `γ` of the laws `μ i` minimizing the multi-marginal cost `∫ ∑ i, w i * ‖m x - x i‖ ^ 2 dγ`.
+/-- *Quadratic Wasserstein barycenters are weighted means of optimal multi-couplings.* For weights
+summing to $`1` and laws $`\mu i` of finite second moment, a law {lean}`ν` of finite second moment
+is a quadratic Fréchet barycenter in $`P_2 (E)` of the finitely supported law
+$`\sum_i w(i) \cdot \delta_{\mu(i)}` exactly when it is the law of the weighted mean
+$`m(x) = \sum_j w(j) \cdot x(j)` under a multi-marginal coupling $`\gamma` of the laws $`\mu i`
+minimizing the multi-marginal cost $`\int \sum_i w(i) \, \|m(x) - x(i)\|^2 \, d\gamma`.
 -/
 theorem isFrechetBarycenter_two_iff_exists_isMinOn_lintegral_map_eq (hw : ∑ i, w i = 1)
     (μ : ι → WassersteinSpace 2 E) (ν : WassersteinSpace 2 E) :
@@ -365,21 +379,23 @@ end InnerProductSpace
 /-! ### Barycenters in proper metric spaces
 
 For a general exponent and a general metric space the weighted mean is replaced by a pointwise
-barycenter: the multi-marginal cost of a configuration `x : J → X` is the least value
-`inf_z ∑ j, w j * d(z, x j) ^ p` of the Fréchet power functional of the weighted law
-`∑ j, w j • δ_{x j}`, and a barycenter of the laws `μ j` is the law of a measurable choice of its
-minimizers under an optimal multi-coupling. -/
+barycenter: the multi-marginal cost of a configuration $`x : J \to X` is the least value
+$`\inf_z \sum_j w(j) \, d(z, x(j))^p` of the Fréchet power functional of the weighted law
+$`\sum_j w(j) \cdot \delta_{x(j)}`, and a barycenter of the laws $`\mu j` is the law of a measurable
+choice of its minimizers under an optimal multi-coupling. -/
 
 section Polish
 
 variable {J X : Type*} [Fintype J] [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [CompleteSpace X] {w : J → ℝ≥0} {p : ℝ≥0∞}
 
-/-- **Every law is dominated by a multi-coupling.** On a Polish metric space, for every
-probability law `ν` there is a multi-marginal coupling `γ` of the laws `μ j` whose multi-marginal
-cost `∫ inf_z ∑ j, w j * d(z, x j) ^ p dγ` is at most the weighted `p`-Wasserstein cost
-`∑ j, w j * W_p(ν, μ j) ^ p` of `ν`. The coupling glues optimal plans from `ν` to each `μ j`
-along `ν`, and the infimum is bounded by its value at the glued `ν`-coordinate. -/
+/-- *Every law is dominated by a multi-coupling.* On a Polish metric space, for every probability
+law {lean}`ν` there is a multi-marginal coupling $`\gamma` of the laws $`\mu j` whose multi-marginal
+cost $`\int \inf_z \sum_j w(j) \, d(z, x(j))^p \, d\gamma` is at most the weighted
+{lean}`p`-Wasserstein cost $`\sum_j w(j) \, W_p(\nu, \mu(j))^p` of {lean}`ν`. The coupling glues
+optimal plans from {lean}`ν` to each $`\mu j` along {lean}`ν`, and the infimum is bounded by its
+value at the glued {lean}`ν`-coordinate.
+-/
 theorem exists_isMultiCoupling_lintegral_iInf_le (hp0 : p ≠ 0) (hp : p ≠ ∞) (μ : J → Measure X)
     [∀ j, IsProbabilityMeasure (μ j)] (ν : Measure X) [IsProbabilityMeasure ν] :
     ∃ γ : Measure (J → X), Measure.IsMultiCoupling γ μ ∧
@@ -399,12 +415,13 @@ theorem exists_isMultiCoupling_lintegral_iInf_le (hp0 : p ≠ 0) (hp : p ≠ ∞
     _ ≤ ∫⁻ q, ∑ j, (w j : ℝ≥0∞) * edist q.1 (q.2 j) ^ p.toReal ∂Γ :=
         lintegral_mono fun q ↦ iInf_le _ q.1
 
-/-- **A measurable choice of barycenters of an optimal multi-coupling is a barycenter.** On a
-Polish metric space, let `γ` be a multi-marginal coupling of the laws `μ j` minimizing the
-multi-marginal cost `∫ inf_z ∑ j, w j * d(z, x j) ^ p dγ`, and let `T : (J → X) → X` be a
-measurable map sending each configuration `x` to a `p`-Fréchet barycenter of
-`∑ j, w j • δ_{x j}`. Then the law of `T` under `γ` minimizes the weighted `p`-Wasserstein cost
-`ν ↦ ∑ j, w j * W_p(ν, μ j) ^ p` among probability laws. -/
+/-- *A measurable choice of barycenters of an optimal multi-coupling is a barycenter.* On a Polish
+metric space, let {lean}`γ` be a multi-marginal coupling of the laws $`\mu j` minimizing the
+multi-marginal cost $`\int \inf_z \sum_j w(j) \, d(z, x(j))^p \, d\gamma`, and let
+$`T : (J \to X) \to X` be a measurable map sending each configuration $`x` to a {lean}`p`-Fréchet
+barycenter of $`\sum_j w(j) \cdot \delta_{x(j)}`. Then the law of {lean}`T` under {lean}`γ`
+minimizes the weighted {lean}`p`-Wasserstein cost $`\nu \mapsto \sum_j w(j) \, W_p(\nu, \mu(j))^p`
+among probability laws. -/
 theorem isMinOn_sum_mul_wassersteinEDist_rpow_map (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {μ : J → Measure X} [∀ j, IsProbabilityMeasure (μ j)] {γ : Measure (J → X)}
     (hγ : Measure.IsMultiCoupling γ μ)
@@ -420,11 +437,11 @@ theorem isMinOn_sum_mul_wassersteinEDist_rpow_map (hp0 : p ≠ 0) (hp : p ≠ �
   simp only [(hTb _).sum_mul_edist_rpow_eq_iInf]
   exact (isMinOn_iff.1 hmin γ' hγ').trans hle
 
-/-- **The multi-marginal problem has a solution.** On a Polish metric space, for `1 ≤ p` and
-weights summing to `1`, some multi-marginal coupling of the laws `μ j` minimizes the
-multi-marginal cost `∫ inf_z ∑ j, w j * d(z, x j) ^ p dγ`. The cost is continuous by
-`TauCeti.continuous_iInf_frechetPower_sum_smul_dirac`, so this is an instance of
-`TauCeti.exists_isMultiCoupling_isMinOn_lintegral`. -/
+/-- *The multi-marginal problem has a solution.* On a Polish metric space, for $`1 \le p` and
+weights summing to $`1`, some multi-marginal coupling of the laws $`\mu j` minimizes the
+multi-marginal cost $`\int \inf_z \sum_j w(j) \, d(z, x(j))^p \, d\gamma`. The cost is continuous by
+{name}`TauCeti.continuous_iInf_frechetPower_sum_smul_dirac`, so this is an instance of
+{name}`TauCeti.exists_isMultiCoupling_isMinOn_lintegral`. -/
 theorem exists_isMultiCoupling_isMinOn_lintegral_iInf (hp : 1 ≤ p)
     (hw : ∑ j, w j = 1) (μ : J → Measure X) [∀ j, IsProbabilityMeasure (μ j)] :
     ∃ γ : Measure (J → X), Measure.IsMultiCoupling γ μ ∧
@@ -445,12 +462,13 @@ section Proper
 variable {J X : Type*} [Fintype J] [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [ProperSpace X] {w : J → ℝ≥0} {p : ℝ≥0∞}
 
-/-- **The barycentric and multi-marginal problems have the same value.** On a proper metric
-space, for `1 ≤ p ≤ ∞` and weights summing to `1`, the infimum over probability laws `ν` of
-`∑ j, w j * W_p(ν, μ j) ^ p.toReal` equals the infimum over multi-marginal couplings `γ` of the
-laws `μ j` of `∫ inf_z ∑ j, w j * d(z, x j) ^ p.toReal dγ`. At `p = ∞` we have `p.toReal = 0`, so
-this is a convention-level identity, not a statement about an `∞`-Wasserstein barycenter: every
-power is `1` and both sides equal `1`. -/
+/-- *The barycentric and multi-marginal problems have the same value.* On a proper metric space, for
+$`1 \le p \le \infty` and weights summing to $`1`, the infimum over probability laws $`\nu` of
+$`\sum_j w(j) \, W_p(\nu, \mu(j))^{\operatorname{toReal}(p)}` equals the infimum over multi-marginal
+couplings $`\gamma` of the laws $`\mu j` of
+$`\int \inf_z \sum_j w(j) \, d(z, x(j))^{\operatorname{toReal}(p)} \, d\gamma`. At $`p = \infty` we
+have {lean}`p.toReal = 0`, so this is a convention-level identity, not a statement about an
+$`\infty`-Wasserstein barycenter: every power is $`1` and both sides equal $`1`. -/
 theorem iInf_sum_mul_wassersteinEDist_rpow_eq (hp : 1 ≤ p) (hw : ∑ j, w j = 1)
     (μ : J → Measure X) [∀ j, IsProbabilityMeasure (μ j)] :
     ⨅ (ν : Measure X) (_ : IsProbabilityMeasure ν),
@@ -484,11 +502,12 @@ theorem iInf_sum_mul_wassersteinEDist_rpow_eq (hp : 1 ≤ p) (hw : ∑ j, w j = 
   · obtain ⟨γ, hγ, hle⟩ := exists_isMultiCoupling_lintegral_iInf_le (w := w) hp0 hp_top μ ν
     exact (iInf₂_le γ hγ).trans hle
 
-/-- **Existence of Wasserstein barycenters of finitely many laws** (Le Gouic–Loubes). On a proper
-metric space, for `1 ≤ p < ∞` and weights summing to `1`, every finitely supported law
-`∑ j, w j • δ_{μ j}` on the Wasserstein space `P_p(X)` has a `p`-Fréchet barycenter in `P_p(X)`.
-By `TauCeti.isMinOn_sum_mul_wassersteinEDist_rpow_map`, one is the law of a measurable choice of
-pointwise barycenters under an optimal multi-coupling of the laws `μ j`. -/
+/-- *Existence of Wasserstein barycenters of finitely many laws* (Le Gouic–Loubes). On a proper
+metric space, for $`1 \le p < \infty` and weights summing to $`1`, every finitely supported law
+$`\sum_j w(j) \cdot \delta_{\mu(j)}` on the Wasserstein space $`P_p(X)` has a {lean}`p`-Fréchet
+barycenter in $`P_p(X)`. By {name}`TauCeti.isMinOn_sum_mul_wassersteinEDist_rpow_map`, one is the
+law of a measurable choice of pointwise barycenters under an optimal multi-coupling of the laws
+$`\mu j`. -/
 theorem WassersteinSpace.exists_isFrechetBarycenter_sum_smul_dirac [Fact (1 ≤ p)]
     (hp_top : p ≠ ∞) (hw : ∑ j, w j = 1) (μ : J → WassersteinSpace p X) :
     ∃ ν : WassersteinSpace p X, IsFrechetBarycenter p (∑ j, w j • Measure.dirac (μ j)) ν := by
@@ -516,12 +535,12 @@ theorem WassersteinSpace.exists_isFrechetBarycenter_sum_smul_dirac [Fact (1 ≤ 
   exact isMinOn_iff.1 hνmin _
     (inferInstance : IsProbabilityMeasure ((z : ProbabilityMeasure X) : Measure X))
 
-/-- **Every Wasserstein barycenter is a mixture of pointwise barycenters.** On a proper metric
-space, for `1 ≤ p < ∞` and weights summing to `1`, let `ν` be a `p`-Fréchet barycenter in `P_p(X)`
-of the finitely supported law `∑ j, w j • δ_{μ j}`. Then `ν` is the first marginal of a joint law
-`Γ` of a point and a configuration, whose second marginal is a multi-coupling of the laws `μ j`,
-such that for `Γ`-almost every pair `(y, x)` the point `y` is a `p`-Fréchet barycenter of the
-weighted law `∑ j, w j • δ_{x j}`. -/
+/-- *Every Wasserstein barycenter is a mixture of pointwise barycenters.* On a proper metric space,
+for $`1 \le p < \infty` and weights summing to $`1`, let {lean}`ν` be a {lean}`p`-Fréchet barycenter
+in $`P_p(X)` of the finitely supported law $`\sum_j w(j) \cdot \delta_{\mu(j)}`. Then {lean}`ν` is
+the first marginal of a joint law $`\Gamma` of a point and a configuration, whose second marginal is
+a multi-coupling of the laws $`\mu j`, such that for $`\Gamma`-almost every pair $`(y, x)` the point
+$`y` is a {lean}`p`-Fréchet barycenter of the weighted law $`\sum_j w(j) \cdot \delta_{x(j)}`. -/
 theorem WassersteinSpace.exists_ae_isFrechetBarycenter_sum_smul_dirac [Fact (1 ≤ p)]
     (hp_top : p ≠ ∞) (hw : ∑ j, w j = 1) {μ : J → WassersteinSpace p X}
     {ν : WassersteinSpace p X} (hν : IsFrechetBarycenter p (∑ j, w j • Measure.dirac (μ j)) ν) :

@@ -16,6 +16,9 @@ import Mathlib.Probability.Kernel.MeasurableIntegral
 import Mathlib.Topology.ContinuousMap.Weierstrass
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Probability.Kernel.ProbabilityMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of measure-valued maps
@@ -25,37 +28,38 @@ of measures.
 
 ## Main results
 
-* `MeasureTheory.Measure.measurable_sum` — countable superposition is measurable for the
+* {forward}`MeasureTheory.Measure.measurable_sum` — countable superposition is measurable for the
   evaluation sigma-algebra on measures.
-* `MeasureTheory.Measure.measurable_restrict` — restricting a measure to a fixed measurable set is
-  measurable for the evaluation sigma-algebra.
-* `MeasureTheory.Measure.measurableSet_setOf_forall_ne_top` — the measures finite on each set of
-  a countable family of measurable sets form a measurable set.
-* `Measurable.measure_of_isPiSystem_of_iUnion` — measurability on a generating π-system
+* {forward}`MeasureTheory.Measure.measurable_restrict` — restricting a measure to a fixed measurable
+  set is measurable for the evaluation sigma-algebra.
+* {forward}`MeasureTheory.Measure.measurableSet_setOf_forall_ne_top` — the measures finite on each
+  set of a countable family of measurable sets form a measurable set.
+* {forward}`Measurable.measure_of_isPiSystem_of_iUnion` — measurability on a generating π-system
   suffices for measures finite on each set of a fixed countable cover by π-system sets,
   without finite total mass.
-* `TauCeti.MeasureTheory.measurable_sum_smul_dirac` — a countable mixture of Dirac measures at
-  fixed atoms is measurable when each weight is measurable.
-* `TauCeti.MeasureTheory.measurable_sum_dirac` — the counting measure of a countable tuple is
-  measurable in the tuple, with repeated entries counted separately.
-* `TauCeti.MeasureTheory.measurable_probabilityMeasure_map` — pushing forward along a fixed
-  measurable map is measurable on `ProbabilityMeasure`.
-* `TauCeti.MeasureTheory.measurable_map_of_measurable_uncurry` — pushing a fixed s-finite measure
-  forward along a jointly measurable family of maps is measurable in the parameter.
-* `TauCeti.MeasureTheory.measurable_map_finiteMeasure_of_measurable_uncurry` — jointly varying a
-  finite measure and the map that pushes it forward is measurable, with a probability-measure
-  specialization.
-* `MeasureTheory.StronglyMeasurable.integral_probabilityMeasure` — integrating a fixed strongly
-  measurable function is strongly measurable in the probability measure.
-* `MeasureTheory.measurableSet_isLocallyFiniteMeasure` and
-  `MeasureTheory.measurableSet_isFiniteMeasureOnCompacts` — local finiteness is a measurable
-  condition on measures on a weakly locally compact, σ-compact space.
-* `MeasureTheory.measurable_integral_continuousMap_Icc_of_measurable_integral_pow` — if the
-  moments of a family of finite measures on `[l, u]` are measurable, so are all integrals of
+* {forward}`TauCeti.MeasureTheory.measurable_sum_smul_dirac` — a countable mixture of Dirac measures
+  at fixed atoms is measurable when each weight is measurable.
+* {forward}`TauCeti.MeasureTheory.measurable_sum_dirac` — the counting measure of a countable tuple
+  is measurable in the tuple, with repeated entries counted separately.
+* {forward}`TauCeti.MeasureTheory.measurable_probabilityMeasure_map` — pushing forward along a fixed
+  measurable map is measurable on
+  {forward_lean (ns := MeasureTheory.StronglyMeasurable)}`ProbabilityMeasure`.
+* {forward}`TauCeti.MeasureTheory.measurable_map_of_measurable_uncurry` — pushing a fixed s-finite
+  measure forward along a jointly measurable family of maps is measurable in the parameter.
+* {forward}`TauCeti.MeasureTheory.measurable_map_finiteMeasure_of_measurable_uncurry` — jointly
+  varying a finite measure and the map that pushes it forward is measurable, with a
+  probability-measure specialization.
+* {forward}`MeasureTheory.StronglyMeasurable.integral_probabilityMeasure` — integrating a fixed
+  strongly measurable function is strongly measurable in the probability measure.
+* {forward}`MeasureTheory.measurableSet_isLocallyFiniteMeasure` and
+  {forward}`MeasureTheory.measurableSet_isFiniteMeasureOnCompacts` — local finiteness is a
+  measurable condition on measures on a weakly locally compact, σ-compact space.
+* {forward}`MeasureTheory.measurable_integral_continuousMap_Icc_of_measurable_integral_pow` — if the
+  moments of a family of finite measures on $`[l, u]` are measurable, so are all integrals of
   continuous functions (Weierstrass approximation).
-* `MeasureTheory.measurable_measure_of_measurable_integral_boundedContinuousFunction` — a family
-  of finite measures is Giry-measurable once the integrals of bounded continuous functions are
-  measurable.
+* {forward}`MeasureTheory.measurable_measure_of_measurable_integral_boundedContinuousFunction` — a
+  family of finite measures is Giry-measurable once the integrals of bounded continuous functions
+  are measurable.
 -/
 
 public section
@@ -85,7 +89,7 @@ theorem measurable_restrict {X : Type*} [MeasurableSpace X] {s : Set X}
   simpa only [restrict_apply hA] using measurable_coe (hA.inter hs)
 
 /-- The measures that are finite on each set of a countable family of measurable sets form a
-measurable set of the Giry space `Measure X`. -/
+measurable set of the Giry space {lean}`Measure X`. -/
 theorem measurableSet_setOf_forall_ne_top {X : Type*} [MeasurableSpace X] {C : ℕ → Set X}
     (hC : ∀ n, MeasurableSet (C n)) : MeasurableSet {μ : Measure X | ∀ n, μ (C n) ≠ ∞} := by
   simp only [Set.ofPred_forall]
@@ -103,11 +107,12 @@ theorem measurable_singleton_evals {ι : Type*} [MeasurableSpace ι]
     Measurable fun ξ : Measure ι => fun i => ξ {i} :=
   measurable_pi_iff.2 fun i => Measure.measurable_coe (measurableSet_singleton i)
 
-/-- A countable mixture of Dirac measures at fixed atoms `g i` is measurable in the weights.
+/-- A countable mixture of Dirac measures at fixed atoms $`g(i)` is measurable in the weights.
 
 Evaluating on a measurable set turns the measure into the sum
-`∑' i, f b i * 1_{g i ∈ s}`, and a `tsum` of measurable functions is measurable. The atoms are
-indexed by a countable type of their own, so the ambient space `α` may be uncountable. -/
+$`\sum_{i} f(b, i) \cdot 1_{g(i) \in s}`, and a {name}`tsum` of measurable functions is measurable.
+The atoms are indexed by a countable type of their own, so the ambient space {lean}`α` may be
+uncountable. -/
 theorem measurable_sum_smul_dirac {β ι α : Type*} [MeasurableSpace β] [MeasurableSpace α]
     [Countable ι] {f : β → ι → ℝ≥0∞} {g : ι → α}
     (hf : ∀ i, Measurable fun b => f b i) :
@@ -125,14 +130,14 @@ theorem measurable_sum_dirac {ι α : Type*} [Countable ι] [MeasurableSpace α]
     (Measurable.of_eval fun i => Measure.measurable_dirac.comp (measurable_pi_apply i))
 
 /-- Pushing a probability measure forward along a fixed measurable map is measurable for the Giry
-structure that `ProbabilityMeasure` inherits as a subtype of `Measure`. -/
+structure that {name}`ProbabilityMeasure` inherits as a subtype of {name}`Measure`. -/
 theorem measurable_probabilityMeasure_map {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {f : α → β} (hf : Measurable f) :
     Measurable fun P : ProbabilityMeasure α => P.map f :=
   ((Measure.measurable_map f hf).comp measurable_subtypeVal).subtype_mk
 
-/-- Pushing a fixed s-finite measure forward along a jointly measurable family of maps `f a` is
-measurable in the parameter `a`. -/
+/-- Pushing a fixed s-finite measure forward along a jointly measurable family of maps $`f(a)` is
+measurable in the parameter $`a`. -/
 theorem measurable_map_of_measurable_uncurry {α β γ : Type*} [MeasurableSpace α]
     [MeasurableSpace β] [MeasurableSpace γ] {ν : Measure β} [SFinite ν] {f : α → β → γ}
     (hf : Measurable (Function.uncurry f)) :
@@ -146,8 +151,8 @@ theorem measurable_map_of_measurable_uncurry {α β γ : Type*} [MeasurableSpace
 /-- Pushing a finite measure forward along a jointly measurable family of maps is jointly
 measurable in the measure and the parameter.
 
-This complements `Measure.measurable_map`, where the map is fixed, and
-`measurable_map_of_measurable_uncurry`, where the measure is fixed. -/
+This complements {name}`Measure.measurable_map`, where the map is fixed, and
+{name}`measurable_map_of_measurable_uncurry`, where the measure is fixed. -/
 theorem measurable_map_finiteMeasure_of_measurable_uncurry
     {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
     {f : γ → α → β} (hf : Measurable (Function.uncurry f)) :
@@ -162,7 +167,7 @@ theorem measurable_map_finiteMeasure_of_measurable_uncurry
   simp [Measure.dirac_prod, Measure.map_map hf measurable_prodMk_left, Function.comp_def]
 
 /-- The probability-measure specialization of
-`measurable_map_finiteMeasure_of_measurable_uncurry`. -/
+{name}`measurable_map_finiteMeasure_of_measurable_uncurry`. -/
 theorem measurable_probabilityMeasure_map_of_measurable_uncurry
     {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
     {f : γ → α → β} (hf : Measurable (Function.uncurry f)) :
@@ -178,7 +183,7 @@ end TauCeti
 
 /-- Integrating a fixed strongly measurable function is strongly measurable in the probability
 measure: it is the integral against the tautological kernel
-`TauCeti.Probability.samplingKernel`. -/
+{name}`TauCeti.Probability.samplingKernel`. -/
 @[fun_prop]
 theorem MeasureTheory.StronglyMeasurable.integral_probabilityMeasure {α E : Type*}
     [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E] {f : α → E}
@@ -191,7 +196,7 @@ open Set
 
 /-- Measurability on a generating π-system suffices for a family of measures finite on each set
 of a fixed countable cover by sets of that π-system. The measures need not have finite total
-mass. This extends `Measurable.measure_of_isPiSystem` by restricting to each covering set. -/
+mass. This extends {name}`Measurable.measure_of_isPiSystem` by restricting to each covering set. -/
 theorem Measurable.measure_of_isPiSystem_of_iUnion
     {α β : Type*} [MeasurableSpace α] [mβ : MeasurableSpace β]
     {μ : α → Measure β} {C : Set (Set β)} {B : ℕ → Set β}
@@ -265,8 +270,9 @@ open scoped BoundedContinuousFunction NNReal
 
 namespace MeasureTheory
 
-/-- If the moments `a ↦ ∫ x, x ^ n ∂ν a` of a family of finite measures on `[l, u]` are
-measurable, then so is `a ↦ ∫ x, g x ∂ν a` for every continuous `g`. -/
+/-- If the moments $`a \mapsto \int x^n \, \partial\nu(a)` of a family of finite measures on
+$`[l, u]` are measurable, then so is $`a \mapsto \int g(x) \, \partial\nu(a)` for every continuous
+{lean}`g`. -/
 theorem measurable_integral_continuousMap_Icc_of_measurable_integral_pow {α : Type*} {l u : ℝ}
     [MeasurableSpace α] {ν : α → Measure ↥(Set.Icc l u)} [∀ a, IsFiniteMeasure (ν a)]
     (hmom : ∀ n : ℕ, Measurable fun a => ∫ x, ((x : ℝ)) ^ n ∂(ν a))
@@ -300,7 +306,7 @@ theorem measurable_integral_continuousMap_Icc_of_measurable_integral_pow {α : T
 
 /-- A family of finite measures on a Borel space in which closed sets are approximated from above
 by bounded continuous functions is measurable for the Giry σ-algebra as soon as
-`a ↦ ∫ x, g x ∂ν a` is measurable for every bounded continuous `g`. -/
+$`a \mapsto \int g(x) \, \partial\nu(a)` is measurable for every bounded continuous $`g`. -/
 theorem measurable_measure_of_measurable_integral_boundedContinuousFunction {α X : Type*}
     [MeasurableSpace α] [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
     [HasOuterApproxClosed X] {ν : α → Measure X} [∀ a, IsFiniteMeasure (ν a)]
