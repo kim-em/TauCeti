@@ -15,86 +15,96 @@ import TauCeti.MeasureTheory.Function.AEEqOfLIntegral.Mul
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
 -- Non-public: equality of process laws is reduced to their finite-dimensional laws.
 import Mathlib.Probability.Process.FiniteDimensionalLaws
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row exchangeable arrays and the factorization of their directing measure
 
-An array `Y : ι × ℕ → Ω → α` is **row exchangeable** when its law is unchanged by permuting the
-entries of each row separately: for every family `π : ι → Equiv.Perm ℕ` of time permutations, one
-for each row, the array `(a, k) ↦ Y (a, π a k)` has the law of `Y`. This is the symmetry of the
-array of successors of a Markov exchangeable process, and it is stronger than asking that each row
-be exchangeable on its own, because the permutations may be chosen independently.
+An array $`Y : \iota \times \mathbb{N} \to \Omega \to \alpha` is *row exchangeable* when its law is
+unchanged by permuting the entries of each row separately: for every family
+$`\pi : \iota \to \operatorname{Perm}(\mathbb{N})`
+of time permutations, one for each row, the array $`(a, k) \mapsto Y(a, \pi(a)(k))` has the law of
+$`Y`. This is the symmetry of the array of successors of a Markov exchangeable process, and it is
+stronger than asking that each row be exchangeable on its own, because the permutations may be
+chosen independently.
 
-Reading an array column by column gives the process `arrayCol Y : ℕ → Ω → (ι → α)`, whose
-`k`-th value is the vector of the `k`-th entries of all rows. Row exchangeability contains the
-diagonal case `π = fun _ => σ`, so `arrayCol Y` is a fully exchangeable process valued in
-`ι → α`, which for countable `ι` and standard Borel `α` is again standard Borel. De Finetti's
-theorem therefore hands the columns a directing measure `λ : Ω → ProbabilityMeasure (ι → α)`.
+Reading an array column by column gives the process
+$`\operatorname{arrayCol}(Y) : \mathbb{N} \to \Omega \to (\iota \to \alpha)`, whose $`k`-th value is
+the vector of the $`k`-th entries of all rows. Row exchangeability contains the diagonal case
+{forward_lean}`π = fun _ => σ`, so
+{forward_lean (ns := TauCeti.Probability.RowExchangeable)}`arrayCol Y` is a fully exchangeable
+process valued in $`\iota \to \alpha`, which for countable $`\iota` and standard Borel $`\alpha` is
+again standard Borel. De Finetti's theorem therefore hands the columns a directing measure
+$`\lambda : \Omega \to \operatorname{ProbabilityMeasure}(\iota \to \alpha)`.
 
 The theorem of this file is that the extra, off-diagonal part of the symmetry makes that directing
-measure **factor over the rows**: almost surely, its mass on a finite box
-`{x | ∀ a ∈ F, x a ∈ B a}` is the product over `a ∈ F` of its one-row masses. So conditionally on
-the directing measure distinct rows are independent, while the entries are identically distributed
-within each row. This is the mixture-of-independent-i.i.d.-rows form that the Diaconis–Freedman
-representation of Markov exchangeable processes consumes.
+measure *factor over the rows*: almost surely, its mass on a finite box
+$`\{x \mid \forall a \in F,\ x(a) \in B(a)\}` is the product over $`a \in F` of its one-row masses.
+So conditionally on the directing measure distinct rows are independent, while the entries are
+identically distributed within each row. This is the mixture-of-independent-i.i.d.-rows form that
+the Diaconis–Freedman representation of Markov exchangeable processes consumes.
 
 ## Main definition
 
-* `TauCeti.Probability.RowExchangeable`: invariance of the array law under independent
+* {forward}`TauCeti.Probability.RowExchangeable`: invariance of the array law under independent
   permutations of the individual rows.
 
-The symmetry-free column process `TauCeti.Probability.arrayCol` and its measurability API live
-in `TauCeti.Probability.Process.Array`.
+The symmetry-free column process {name}`TauCeti.Probability.arrayCol` and its measurability API live
+in {module}`TauCeti.Probability.Process.Array`.
 
 ## Main results
 
-* `TauCeti.Probability.RowExchangeable.fullyExchangeable_row` and
-  `TauCeti.Probability.RowExchangeable.fullyExchangeable_arrayCol`: each row, and the column
-  process, is fully exchangeable;
-* `TauCeti.Probability.rowExchangeable_iff_forall_prodCongrRight_mem_finitary`: it suffices to
-  check families of row permutations that move only finitely many cells altogether;
-* `TauCeti.Probability.RowExchangeable.map_values`: closure under coordinatewise pushforward;
-* `TauCeti.Probability.RowExchangeable.measure_setOf_forall_pair_eq`: the combinatorial core —
-  the probability that each row of a finite set lands in its own target set at two prescribed
+* {forward}`TauCeti.Probability.RowExchangeable.fullyExchangeable_row` and
+  {forward}`TauCeti.Probability.RowExchangeable.fullyExchangeable_arrayCol`: each row, and the
+  column process, is fully exchangeable;
+* {forward}`TauCeti.Probability.rowExchangeable_iff_forall_prodCongrRight_mem_finitary`: it suffices
+  to check families of row permutations that move only finitely many cells altogether;
+* {forward}`TauCeti.Probability.RowExchangeable.map_values`: closure under coordinatewise
+  pushforward;
+* {forward}`TauCeti.Probability.RowExchangeable.measure_setOf_forall_pair_eq`: the combinatorial
+  core — the probability that each row of a finite set lands in its own target set at two prescribed
   times does not depend on which two times are prescribed;
-* `TauCeti.Probability.RowExchangeable.ae_apply_pi_union`: the directing measure of the column
-  process is almost surely multiplicative across disjoint sets of rows;
-* `TauCeti.Probability.RowExchangeable.ae_apply_pi_eq_prod` and
-  `TauCeti.Probability.RowExchangeable.exists_directing_pi_eq_prod`: the resulting product formula
-  over a finite set of rows, at a given witness and at the witness de Finetti supplies;
-* `TauCeti.Probability.RowExchangeable.measure_setOf_forall_mem_eq_lintegral_prod`: the mass of an
-  event reading finitely many pairwise distinct cells is the mixture of the product of the row
-  marginals' masses — the form in which a consumer reads a finite block of array entries.
+* {forward}`TauCeti.Probability.RowExchangeable.ae_apply_pi_union`: the directing measure of the
+  column process is almost surely multiplicative across disjoint sets of rows;
+* {forward}`TauCeti.Probability.RowExchangeable.ae_apply_pi_eq_prod` and
+  {forward}`TauCeti.Probability.RowExchangeable.exists_directing_pi_eq_prod`: the resulting product
+  formula over a finite set of rows, at a given witness and at the witness de Finetti supplies;
+* {forward}`TauCeti.Probability.RowExchangeable.measure_setOf_forall_mem_eq_lintegral_prod`: the
+  mass of an event reading finitely many pairwise distinct cells is the mixture of the product of
+  the row marginals' masses — the form in which a consumer reads a finite block of array entries.
 
 ## Implementation
 
 The multiplicativity is proved by a second-moment argument that never leaves the world of finite
-blocks. Write `C` and `D` for the boxes cut out by two disjoint finite sets of rows. The mixture
+blocks. Write $`C` and $`D` for the boxes cut out by two disjoint finite sets of rows. The mixture
 identity turns each of
 
-```text
+```
 ∫ λ(C ∩ D)²,      ∫ λ(C ∩ D) · λ(C) · λ(D),      ∫ λ(C)² · λ(D)²
 ```
 
-into the probability of an array event in which **every** row involved is tested at exactly two
-times — times that differ from term to term. Row exchangeability moves those times back to `0` and
-`1` one row at a time, so the three integrals coincide, and the integral of
-`(λ(C ∩ D) - λ(C) · λ(D))²` vanishes.
+into the probability of an array event in which *every* row involved is tested at exactly two
+times — times that differ from term to term. Row exchangeability moves those times back to $`0` and
+$`1` one row at a time, so the three integrals coincide, and the integral of
+$`(\lambda(C \cap D) - \lambda(C) \cdot \lambda(D))^2` vanishes.
 
-Only the mixture identity `MixedIIDWith` is used, not the joint-law disintegration: the argument
-tests the directing measure against nothing but block probabilities, so the factorization theorem
-needs no standard Borel structure at all. That hypothesis enters exactly once, in the de Finetti
-wrapper at the end, which is what produces a witness in the first place. Countability of the row
-index is present throughout, since it is what makes an array with a.e. measurable entries an a.e.
-measurable map into `ι × ℕ → α`.
+Only the mixture identity {name}`TauCeti.Probability.MixedIIDWith` is used, not the joint-law
+disintegration: the argument tests the directing measure against nothing but block probabilities, so
+the factorization theorem needs no standard Borel structure at all. That hypothesis enters exactly
+once, in the de Finetti wrapper at the end, which is what produces a witness in the first place.
+Countability of the row index is present throughout, since it is what makes an array with a.e.
+measurable entries an a.e. measurable map into $`\iota \times \mathbb{N} \to \alpha`.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable sequences
-rather than arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable sequences rather than arrays.
 -/
 
 public section
@@ -111,7 +121,7 @@ namespace Probability
 
 variable {Ω α ι : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [Countable ι]
 
-/-- **Row exchangeability.** The law of the array is invariant under permuting the entries of each
+/-- *Row exchangeability.* The law of the array is invariant under permuting the entries of each
 row by a permutation of time chosen separately for that row.
 
 Taking one and the same permutation in every row recovers the exchangeability of the columns; the
@@ -132,9 +142,9 @@ theorem rowExchangeable_def :
   Iff.rfl
 
 omit [Countable ι] in
-/-- **It suffices to check row exchangeability for permutation families of finite total support.**
-For a finite base measure, invariance under every family `π` that moves only finitely many cells
-`(a, k)` implies invariance under arbitrary row-wise permutations. -/
+/-- *It suffices to check row exchangeability for permutation families of finite total support.*
+For a finite base measure, invariance under every family $`\pi` that moves only finitely many cells
+$`(a, k)` implies invariance under arbitrary row-wise permutations. -/
 theorem rowExchangeable_iff_forall_prodCongrRight_mem_finitary [IsFiniteMeasure μ] :
     RowExchangeable μ Y ↔
       ∀ π : ι → Equiv.Perm ℕ,
@@ -176,7 +186,7 @@ theorem rowExchangeable_iff_forall_prodCongrRight_mem_finitary [IsFiniteMeasure 
       rw [Measure.map_of_not_aemeasurable_of_ne_zero hπ hμ,
         Measure.map_of_not_aemeasurable_of_ne_zero hY hμ]
 
-/-- **Each row of a row exchangeable array is fully exchangeable.** -/
+/-- *Each row of a row exchangeable array is fully exchangeable.* -/
 theorem RowExchangeable.fullyExchangeable_row (h : RowExchangeable μ Y)
     (hY : ∀ p, AEMeasurable (Y p) μ) (a : ι) :
     FullyExchangeable μ fun k => Y (a, k) := by
@@ -194,8 +204,8 @@ theorem RowExchangeable.fullyExchangeable_row (h : RowExchangeable μ Y)
   have hπa : π a = σ := by simp [hπ]
   simpa [Function.comp_def, pathLaw, hπa] using hmap
 
-/-- **The column process of a row exchangeable array is fully exchangeable.** This is the diagonal
-case `π = fun _ => σ` of the definition. -/
+/-- *The column process of a row exchangeable array is fully exchangeable.* This is the diagonal
+case {forward_lean}`π = fun _ => σ` of the definition. -/
 theorem RowExchangeable.fullyExchangeable_arrayCol (h : RowExchangeable μ Y)
     (hY : ∀ p, AEMeasurable (Y p) μ) :
     FullyExchangeable μ (arrayCol Y) := by
@@ -221,7 +231,7 @@ theorem RowExchangeable.fullyExchangeable_arrayCol (h : RowExchangeable μ Y)
   rw [pathLaw, hleft, hright]
   simpa [Function.comp_def] using hmap
 
-/-- **Row exchangeability is closed under row-wise coordinatewise pushforward.** Applying a
+/-- *Row exchangeability is closed under row-wise coordinatewise pushforward.* Applying a
 measurable map, allowed to depend on the row, to every entry leaves the array row exchangeable. -/
 theorem RowExchangeable.map_values {β : Type*} [MeasurableSpace β] (h : RowExchangeable μ Y)
     (hY : ∀ p, AEMeasurable (Y p) μ) {f : ι → α → β} (hf : ∀ a, Measurable (f a)) :
@@ -238,7 +248,7 @@ theorem RowExchangeable.map_values {β : Type*} [MeasurableSpace β] (h : RowExc
       (AEMeasurable.of_eval fun p => hY p)] at hmap
   simpa [Function.comp_def] using hmap
 
-/-- **The exchangeability of the columns.** -/
+/-- *The exchangeability of the columns.* -/
 theorem RowExchangeable.exchangeable_arrayCol (h : RowExchangeable μ Y)
     (hY : ∀ p, AEMeasurable (Y p) μ) :
     Exchangeable μ (arrayCol Y) :=
@@ -261,7 +271,7 @@ private theorem measurableSet_pairEventPath (F : Finset ι) {B₀ B₁ : ι → 
     ((measurable_pi_apply _) (hB₀ a ‹a ∈ F›)).inter
       ((measurable_pi_apply _) (hB₁ a ‹a ∈ F›))
 
-/-- **The two-time pattern lemma.** Under row exchangeability the probability that every row of a
+/-- *The two-time pattern lemma.* Under row exchangeability the probability that every row of a
 finite set lands in two specified target sets at two prescribed times is the same for all choices
 of the two times, so long as the two times chosen in each row of that set are distinct.
 
@@ -343,9 +353,9 @@ section Factorization
 
 variable {lam : Ω → ProbabilityMeasure (ι → α)}
 
-/-- **Multiplicativity of the directing measure across disjoint sets of rows.** If the columns of a
-row exchangeable array are mixed i.i.d. with mixing representative `lam`, then almost surely `lam`
-gives the box over `F ∪ G` the product of the masses of its two halves.
+/-- *Multiplicativity of the directing measure across disjoint sets of rows.* If the columns of a
+row exchangeable array are mixed i.i.d. with mixing representative {lean}`lam`, then almost surely
+{lean}`lam` gives the box over $`F \cup G` the product of the masses of its two halves.
 
 The proof is the second-moment computation described in the module docstring: the three integrals
 that make up the mean square of the difference are, by the two-block pattern lemma, one and the
@@ -404,10 +414,10 @@ theorem RowExchangeable.ae_apply_pi_union [IsFiniteMeasure μ] (h : RowExchangea
     ((hm _ hCm).mul (hm _ hDm)).aemeasurable (measure_ne_top μ _) hT1 hT2
     (by simpa only [mul_assoc] using hT3)
 
-/-- **The directing measure of a row exchangeable array factors over the rows.** For a finite set
-`F` of rows and measurable target sets `B`, the mass that the mixing representative of the columns
-gives to the box `{x | ∀ a ∈ F, x a ∈ B a}` is almost surely the product of the masses it gives to
-the individual rows. -/
+/-- *The directing measure of a row exchangeable array factors over the rows.* For a finite set
+{lean}`F` of rows and measurable target sets {lean}`B`, the mass that the mixing representative of
+the columns gives to the box $`\{x \mid \forall a \in F,\ x(a) \in B(a)\}` is almost surely the
+product of the masses it gives to the individual rows. -/
 theorem RowExchangeable.ae_apply_pi_eq_prod [IsFiniteMeasure μ] (h : RowExchangeable μ Y)
     (hlam : MixedIIDWith μ (arrayCol Y) lam)
     {B : ι → Set α} (F : Finset ι) (hB : ∀ a ∈ F, MeasurableSet (B a)) :
@@ -426,8 +436,8 @@ theorem RowExchangeable.ae_apply_pi_eq_prod [IsFiniteMeasure μ] (h : RowExchang
         ih (fun b hb => hB b (Finset.mem_insert_of_mem hb))] with ω h1 h2
       rw [hcoe, h1, h2, Finset.prod_insert ha, Finset.coe_singleton, Set.singleton_pi']
 
-/-- **Distinct cells of a row exchangeable array are conditionally independent given the mixing
-representative of its columns.** The joint mass of finitely many *pairwise distinct* cells landing
+/-- *Distinct cells of a row exchangeable array are conditionally independent given the mixing
+representative of its columns.* The joint mass of finitely many _pairwise distinct_ cells landing
 in prescribed measurable sets is the mixture, over the mixing representative, of the product of the
 masses that its individual row marginals give those sets.
 
@@ -436,8 +446,8 @@ of the array, no two of them the same cell, has the mass of an independent produ
 representative is integrated out. Distinctness is essential — a repeated cell is read twice and is
 of course not independent of itself.
 
-The cells are grouped by their column index, where the mixture identity of the columns applies,
-and the row factorization `TauCeti.Probability.RowExchangeable.ae_apply_pi_eq_prod` splits each
+The cells are grouped by their column index, where the mixture identity of the columns applies, and
+the row factorization {name}`TauCeti.Probability.RowExchangeable.ae_apply_pi_eq_prod` splits each
 column's contribution into one factor per row it constrains. Injectivity enters twice: it makes the
 cells in a single column pairwise distinct as rows, and it makes the two nested products a single
 product over cells. -/
@@ -486,7 +496,7 @@ theorem RowExchangeable.measure_setOf_forall_mem_eq_lintegral_prod [IsFiniteMeas
   refine Finset.prod_congr rfl fun t ht => ?_
   rw [← (Finset.mem_filter.1 ht).2, htarget t]
 
-/-- **De Finetti for a row exchangeable array.** Over a countable row index and a standard
+/-- *De Finetti for a row exchangeable array.* Over a countable row index and a standard
 Borel state space, the columns of a row exchangeable array are conditionally i.i.d., and their
 directing measure almost surely factors over the rows: conditionally on it, the rows are
 independent as well as identically distributed within each row. -/

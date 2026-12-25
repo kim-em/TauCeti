@@ -7,35 +7,42 @@ module
 
 public import TauCeti.NumericalAnalysis.Galerkin.FiniteElementPrecision
 public import TauCeti.Probability.Malliavin.Isonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian laws of finite-element weights
 
 In the finite-element approximation of the stochastic partial differential equation
-`(κ² - Δ)^{α/2} x = 𝒲` driven by white noise `𝒲`, the field is approximated by
-`∑ᵢ wᵢ ψᵢ` for basis functions `ψᵢ`, and the weights `w` solve the linear system `K w = (𝒲 ψᵢ)ᵢ`,
-where `K = κ² C + G` is built from the mass matrix `C` and the stiffness matrix `G`. Modelling
-white noise as an isonormal process `W` on a real inner product space `H`, the right-hand side
-`(W ψᵢ)ᵢ` is centred Gaussian with the Gram matrix of the `ψᵢ` as covariance, so the weights are
-Gaussian with an explicit precision. Iterating the equation with the mass matrix multiplies the
-precision on the left by `K C⁻¹` and on the right by `C⁻¹ K`, `Q_{α+2} = K C⁻¹ Q_α C⁻¹ K`,
-which is the recursion defining `TauCeti.femPrecision K C α`. This identifies
-`femPrecision K C α` as the precision of the weights of the order-`α` approximation, the
-Gaussian Markov random field that replaces the Matérn field.
+$`(\kappa^2 - \Delta)^{\alpha/2} x = \mathcal{W}` driven by white noise $`\mathcal{W}`, the field is
+approximated by $`\sum_i w_i \psi_i` for basis functions $`\psi_i`, and the weights $`w` solve the
+linear system $`K w = (\mathcal{W} \psi_i)_i`, where $`K = \kappa^2 C + G` is built from the mass
+matrix $`C` and the stiffness matrix $`G`. Modelling white noise as an isonormal process $`W` on a
+real inner product space $`H`, the right-hand side $`(W \psi_i)_i` is centred Gaussian with the Gram
+matrix of the $`\psi_i` as covariance, so the weights are Gaussian with an explicit precision.
+Iterating the equation with the mass matrix multiplies the precision on the left by $`K C^{-1}` and
+on the right by $`C^{-1} K`, $`Q_{\alpha+2} = K C^{-1} Q_{\alpha} C^{-1} K`, which is the recursion
+defining $`\operatorname{femPrecision}(K, C, \alpha)`. This identifies
+$`\operatorname{femPrecision}(K, C, \alpha)` as the precision of the weights of the order-$`\alpha`
+approximation, the Gaussian Markov random field that replaces the Matérn field.
 
 ## Main results
 
-* `TauCeti.IsIsonormal.hasLaw_galerkinWeights`: for symmetric `K`, the weights
-  `K⁻¹ (W ψᵢ)ᵢ` have law `N(0, K⁻¹ M K⁻¹)`, where `M` is the Gram matrix of `ψ`.
-* `TauCeti.IsIsonormal.hasLaw_galerkinWeights_gram`: when the system matrix is the Gram matrix
-  `M` of the test vectors themselves, the weights have law `N(0, M⁻¹)`, that is `N(0, Q₁⁻¹)`
-  for `Q₁ = K = M`. This is the least-squares approximation: take `ψᵢ = (κ² - Δ)^{1/2} φᵢ` for
-  basis functions `φᵢ`, so that `gram ℝ ψ = K`.
-* `TauCeti.IsIsonormal.hasLaw_galerkinWeights_femPrecision_two`: for linearly independent `ψ`,
-  so that the mass matrix `C = M` is invertible (the Galerkin approximation), the weights have
-  law `N(0, Q₂⁻¹)` with `Q₂ = K C⁻¹ K`.
-* `TauCeti.Probability.hasLaw_femPrecision_add_two`: **the iterated equation**. For symmetric
-  `K` and `C` with `C` invertible, if `w ~ N(0, Q_α⁻¹)` then `K⁻¹ C w ~ N(0, Q_{α+2}⁻¹)`.
+* {forward}`TauCeti.IsIsonormal.hasLaw_galerkinWeights`: for symmetric $`K`, the weights
+  $`K^{-1} (W \psi_i)_i` have law $`N(0, K^{-1} M K^{-1})`, where $`M` is the Gram matrix of
+  $`\psi`.
+* {forward}`TauCeti.IsIsonormal.hasLaw_galerkinWeights_gram`: when the system matrix is the Gram
+  matrix $`M` of the test vectors themselves, the weights have law $`N(0, M^{-1})`, that is
+  $`N(0, Q_1^{-1})` for $`Q_1 = K = M`. This is the least-squares approximation: take
+  $`\psi_i = (\kappa^2 - \Delta)^{1/2} \varphi_i` for basis functions $`\varphi_i`, so that
+  $`\operatorname{gram}(\mathbb{R}, \psi) = K`.
+* {forward}`TauCeti.IsIsonormal.hasLaw_galerkinWeights_femPrecision_two`: for linearly independent
+  $`\psi`, so that the mass matrix $`C = M` is invertible (the Galerkin approximation), the weights
+  have law $`N(0, Q_2^{-1})` with $`Q_2 = K C^{-1} K`.
+* {forward}`TauCeti.Probability.hasLaw_femPrecision_add_two`: *the iterated equation*. For symmetric
+  $`K` and $`C` with $`C` invertible, if $`w \sim N(0, Q_{\alpha}^{-1})` then
+  $`K^{-1} C w \sim N(0, Q_{\alpha+2}^{-1})`.
 
 ## References
 
@@ -58,10 +65,11 @@ namespace IsIsonormal
 variable {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [MeasurableSpace Ω]
   {P : Measure Ω} {W : H → Ω → ℝ}
 
-/-- **Galerkin weights are Gaussian.** For an isonormal process `W` on `H`, vectors `ψ i ∈ H`
-with Gram matrix `M = gram ℝ ψ`, and a symmetric matrix `K`, the weights `K⁻¹ (W (ψ i))ᵢ` have
-law `N(0, K⁻¹ M K⁻¹)`. For singular `K` both sides are the point mass at `0`, through Mathlib's
-junk inverse `K⁻¹ = 0`. -/
+/-- *Galerkin weights are Gaussian.* For an isonormal process {lean}`W` on {lean}`H`, vectors
+$`\psi i \in H` with Gram matrix $`M = \operatorname{gram}(\mathbb{R}, \psi)`, and a symmetric
+matrix {lean}`K`, the weights $`K^{-1} (W (\psi i))_i` have law $`N(0, K^{-1} M K^{-1})`. For
+singular {lean}`K` both sides are the point mass at $`0`, through Mathlib's junk inverse
+$`K^{-1} = 0`. -/
 theorem hasLaw_galerkinWeights (hW : IsIsonormal W P) (ψ : ι → H) {K : Matrix ι ι ℝ}
     (hK : K.IsSymm) :
     HasLaw (fun ω ↦ K⁻¹ *ᵥ fun i ↦ W (ψ i) ω)
@@ -69,9 +77,10 @@ theorem hasLaw_galerkinWeights (hW : IsIsonormal W P) (ψ : ι → H) {K : Matri
   simpa [transpose_nonsing_inv, hK.eq] using
     (hW.hasLaw_gaussianLaw_gram ψ).mulVec_gaussianLaw (posSemidef_gram ℝ ψ) K⁻¹
 
-/-- **The least-squares weights.** When the system matrix is the Gram matrix `M` of `ψ` itself,
-the weights `M⁻¹ (W (ψ i))ᵢ` have law `N(0, M⁻¹)`: their precision is `Q₁ = K = M`. No linear
-independence of `ψ` is needed, since for singular `M` both sides are the point mass at `0`. -/
+/-- *The least-squares weights.* When the system matrix is the Gram matrix $`M` of {lean}`ψ` itself,
+the weights $`M^{-1} (W (\psi i))_i` have law $`N(0, M^{-1})`: their precision is $`Q_1 = K = M`. No
+linear independence of {lean}`ψ` is needed, since for singular $`M` both sides are the point mass at
+$`0`. -/
 theorem hasLaw_galerkinWeights_gram (hW : IsIsonormal W P) (ψ : ι → H) :
     HasLaw (fun ω ↦ (gram ℝ ψ)⁻¹ *ᵥ fun i ↦ W (ψ i) ω)
       (Probability.gaussianLaw 0 (gram ℝ ψ)⁻¹) P := by
@@ -80,9 +89,10 @@ theorem hasLaw_galerkinWeights_gram (hW : IsIsonormal W P) (ψ : ι → H) :
   · rwa [nonsing_inv_mul _ hM, Matrix.one_mul] at h
   · simpa [nonsing_inv_apply_not_isUnit _ hM] using h
 
-/-- **The Galerkin weights.** For linearly independent `ψ`, whose Gram matrix is the invertible
-mass matrix `C = gram ℝ ψ`, and a symmetric matrix `K`, the weights `K⁻¹ (W (ψ i))ᵢ` have law
-`N(0, Q₂⁻¹)`, where `Q₂ = K C⁻¹ K` is `TauCeti.femPrecision K C 2`. -/
+/-- *The Galerkin weights.* For linearly independent {lean}`ψ`, whose Gram matrix is the invertible
+mass matrix $`C = \operatorname{gram}(\mathbb{R}, \psi)`, and a symmetric matrix {lean}`K`, the
+weights $`K^{-1} (W (\psi i))_i` have law $`N(0, Q_2^{-1})`, where $`Q_2 = K C^{-1} K` is
+{name}`TauCeti.femPrecision` applied to {lean}`K`, $`C` and $`2`. -/
 theorem hasLaw_galerkinWeights_femPrecision_two (hW : IsIsonormal W P) {ψ : ι → H}
     (hψ : LinearIndependent ℝ ψ) {K : Matrix ι ι ℝ} (hK : K.IsSymm) :
     HasLaw (fun ω ↦ K⁻¹ *ᵥ fun i ↦ W (ψ i) ω)
@@ -97,10 +107,11 @@ end IsIsonormal
 
 namespace Probability
 
-/-- **The iterated equation.** For symmetric `K` and `C` with `C` invertible, if `w` has law
-`N(0, Q_α⁻¹)` for the finite-element precision `Q_α = TauCeti.femPrecision K C α`, then
-`K⁻¹ C w` has law `N(0, Q_{α+2}⁻¹)`. No definiteness is assumed: when `Q_α⁻¹` is not positive
-semidefinite, both laws are the point mass at `0`. -/
+/-- *The iterated equation.* For symmetric {lean}`K` and {lean}`C` with {lean}`C` invertible, if
+{lean}`w` has law $`N(0, Q_{\alpha}^{-1})` for the finite-element precision $`Q_{\alpha}` =
+{lean}`TauCeti.femPrecision K C α`, then $`K^{-1} C w` has law $`N(0, Q_{\alpha+2}^{-1})`. No
+definiteness is assumed: when $`Q_{\alpha}^{-1}` is not positive semidefinite, both laws are the
+point mass at $`0`. -/
 theorem hasLaw_femPrecision_add_two {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {K C : Matrix ι ι ℝ} (hK : K.IsSymm) (hC : C.IsSymm) (hCdet : IsUnit C.det) {α : ℕ}
     {w : Ω → ι → ℝ} (hw : HasLaw w (gaussianLaw 0 (femPrecision K C α)⁻¹) P) :

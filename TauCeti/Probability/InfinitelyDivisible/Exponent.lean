@@ -9,54 +9,60 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import TauCeti.Probability.InfinitelyDivisible.LevyTriplet
 public import TauCeti.Data.Real.Truncation
 import TauCeti.Analysis.SpecialFunctions.Exp.ImaginaryTaylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lévy–Khintchine exponent of a triplet
 
-For a Lévy–Khintchine triplet `T = (b, σ², ν)` with truncation `x * 1_{|x| ≤ 1}`, the
-Lévy–Khintchine exponent is
-`ψ(t) = i b t - σ² t² / 2 + ∫ (e^{itx} - 1 - i t x 1_{|x| ≤ 1}) dν(x)`,
-and a law `μ` on `ℝ` has triplet `T` when its characteristic function is `exp ∘ ψ`.
+For a Lévy–Khintchine triplet $`T = (b, \sigma^2, \nu)` with truncation $`x \cdot 1_{|x| \le 1}`,
+the Lévy–Khintchine exponent is
+$`\psi(t) = i b t - \sigma^2 t^2 / 2 + \int (e^{itx} - 1 - i t x 1_{|x| \le 1}) \, d\nu(x)`, and a
+law $`\mu` on $`\mathbb{R}` has triplet $`T` when its characteristic function is $`\exp \circ \psi`.
 
-The integrand `levyIntegrand t x = e^{itx} - 1 - i t x 1_{|x| ≤ 1}`, written with the truncation
-`Real.truncate 1 x = x 1_{|x| ≤ 1}`, is at most
-`(t² / 2 + 2) min 1 x²` in norm: on `|x| ≤ 1` it is the second-order Taylor remainder of
-`e^{itx}`, at most `t² x² / 2`, and on `|x| > 1` it is `e^{itx} - 1`, at most `2`. Hence it is
-integrable against every measure that integrates `min 1 x²`, in particular against the Lévy
+The integrand $`\operatorname{levyIntegrand}(t, x) = e^{itx} - 1 - i t x 1_{|x| \le 1}`, written
+with the truncation {name}`Real.truncate`, $`\operatorname{truncate}(1, x) = x 1_{|x| \le 1}`, is at
+most $`(t^2 / 2 + 2) \min 1 x^2` in norm: on $`|x| \le 1` it is the second-order Taylor remainder of
+$`e^{itx}`, at most $`t^2 x^2 / 2`, and on $`|x| > 1` it is $`e^{itx} - 1`, at most $`2`. Hence it
+is integrable against every measure that integrates $`\min 1 x^2`, in particular against the Lévy
 measure of a triplet, and the exponent is continuous by dominated convergence.
 
 ## Main definitions
 
-* `TauCeti.levyIntegrand t x`: the integrand `e^{itx} - 1 - i t x 1_{|x| ≤ 1}`.
-* `TauCeti.LevyTriplet.exponent T t`: the Lévy–Khintchine exponent `ψ(t)` of `T`.
-* `TauCeti.HasLevyTriplet μ T`: `charFun μ t = exp (ψ(t))` for every `t`.
+* {forward_lean}`TauCeti.levyIntegrand t x`: the integrand $`e^{itx} - 1 - i t x 1_{|x| \le 1}`.
+* {forward_lean}`TauCeti.LevyTriplet.exponent T t`: the Lévy–Khintchine exponent $`\psi(t)` of $`T`.
+* {forward_lean}`TauCeti.HasLevyTriplet μ T`: $`\operatorname{charFun}(\mu, t) = \exp(\psi(t))` for
+  every $`t`.
 
 ## Main results
 
-* `TauCeti.norm_levyIntegrand_le`: `‖levyIntegrand t x‖ ≤ (t² / 2 + 2) min 1 x²`.
-* `TauCeti.integrable_levyIntegrand`: the integrand is integrable against every measure
-  integrating `min 1 x²`, and `TauCeti.LevyTriplet.integrable_levyIntegrand` against the Lévy
-  measure of a triplet.
-* `TauCeti.LevyTriplet.exponent_zero`, `TauCeti.LevyTriplet.exponent_neg`,
-  `TauCeti.LevyTriplet.continuous_exponent`: `ψ(0) = 0`, `ψ(-t) = conj ψ(t)`, and `ψ` is
-  continuous.
-* `TauCeti.LevyTriplet.exponent_smul`: the exponent of `c • T` is `c` times the exponent of `T`.
-* `TauCeti.LevyTriplet.exponent_eq_of_isFiniteMeasure`: for a finite Lévy measure, the exponent
-  with the truncation term integrated separately.
-* `TauCeti.HasLevyTriplet.isProbabilityMeasure`: a measure with a triplet is a probability
+* {forward}`TauCeti.norm_levyIntegrand_le`:
+  $`\|\operatorname{levyIntegrand}(t, x)\| \le (t^2 / 2 + 2) \min 1 x^2`.
+* {forward}`TauCeti.integrable_levyIntegrand`: the integrand is integrable against every measure
+  integrating $`\min 1 x^2`, and {forward}`TauCeti.LevyTriplet.integrable_levyIntegrand` against the
+  Lévy measure of a triplet.
+* {forward}`TauCeti.LevyTriplet.exponent_zero`, {forward}`TauCeti.LevyTriplet.exponent_neg`,
+  {forward}`TauCeti.LevyTriplet.continuous_exponent`: $`\psi(0) = 0`,
+  $`\psi(-t) = \overline{\psi(t)}`, and $`\psi` is continuous.
+* {forward}`TauCeti.LevyTriplet.exponent_smul`: the exponent of $`c \cdot T` is $`c` times the
+  exponent of $`T`.
+* {forward}`TauCeti.LevyTriplet.exponent_eq_of_isFiniteMeasure`: for a finite Lévy measure, the
+  exponent with the truncation term integrated separately.
+* {forward}`TauCeti.HasLevyTriplet.isProbabilityMeasure`: a measure with a triplet is a probability
   measure.
-* `TauCeti.HasLevyTriplet.measure_eq`: a triplet determines its law.
+* {forward}`TauCeti.HasLevyTriplet.measure_eq`: a triplet determines its law.
 
 The integrand bound, the integrability and the properties of the exponent are adapted from the
-`lean-CKMA` project (https://github.com/bjbraams/lean-CKMA), file
-`CKMA/Probability/InfinitelyDivisible/Exponent.lean`.
+lean-CKMA project (https://github.com/bjbraams/lean-CKMA), file
+CKMA/Probability/InfinitelyDivisible/Exponent.lean.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Corollary 7.6,
-  p. 151: the source of the truncation `1_{|x| ≤ 1}` used here.
-* A. Klenke, *Probability Theory*, 2nd ed., Springer, 2014, Definition 16.16 and Theorem 16.17.
-  Klenke truncates with `1_{|x| < 1}`; the two drifts differ by `∫_{|x| = 1} x dν`.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Corollary 7.6,
+  p. 151: the source of the truncation $`1_{|x| \le 1}` used here.
+* A. Klenke, _Probability Theory_, 2nd ed., Springer, 2014, Definition 16.16 and Theorem 16.17.
+  Klenke truncates with $`1_{|x| < 1}`; the two drifts differ by $`\int_{|x| = 1} x \, d\nu`.
 -/
 
 public section
@@ -68,22 +74,23 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The Lévy–Khintchine integrand `e^{itx} - 1 - i t x 1_{|x| ≤ 1}` at frequency `t` and jump
-size `x`, with the truncation `Real.truncate 1 x = x 1_{|x| ≤ 1}`. -/
+/-- The Lévy–Khintchine integrand $`e^{itx} - 1 - i t x 1_{|x| \le 1}` at frequency {lean}`t` and
+jump size {lean}`x`, with the truncation {name}`Real.truncate`,
+$`\operatorname{truncate}(1, x) = x 1_{|x| \le 1}`. -/
 def levyIntegrand (t x : ℝ) : ℂ :=
   cexp (t * x * I) - 1 - (t : ℂ) * (Real.truncate 1 x : ℂ) * I
 
-/-- Unfolding `levyIntegrand`. -/
+/-- Unfolding {name}`levyIntegrand`. -/
 theorem levyIntegrand_def (t x : ℝ) :
     levyIntegrand t x = cexp (t * x * I) - 1 - (t : ℂ) * (Real.truncate 1 x : ℂ) * I :=
   (rfl)
 
-/-- The Lévy–Khintchine integrand vanishes at frequency `0`. -/
+/-- The Lévy–Khintchine integrand vanishes at frequency $`0`. -/
 @[simp]
 theorem levyIntegrand_zero_left (x : ℝ) : levyIntegrand 0 x = 0 := by
   simp [levyIntegrand_def]
 
-/-- The Lévy–Khintchine integrand vanishes at jump size `0`. -/
+/-- The Lévy–Khintchine integrand vanishes at jump size $`0`. -/
 @[simp]
 theorem levyIntegrand_zero_right (t : ℝ) : levyIntegrand t 0 = 0 := by
   simp [levyIntegrand_def]
@@ -110,7 +117,7 @@ theorem continuous_levyIntegrand_left (x : ℝ) : Continuous fun t : ℝ ↦ lev
   simp only [levyIntegrand_def]
   fun_prop
 
-/-- The Lévy–Khintchine integrand is continuous in the jump size away from `|x| = 1`. -/
+/-- The Lévy–Khintchine integrand is continuous in the jump size away from $`|x| = 1`. -/
 @[fun_prop]
 theorem continuousAt_levyIntegrand_right (t : ℝ) {x : ℝ} (hx : |x| ≠ 1) :
     ContinuousAt (levyIntegrand t) x := by
@@ -118,8 +125,8 @@ theorem continuousAt_levyIntegrand_right (t : ℝ) {x : ℝ} (hx : |x| ≠ 1) :
   have := Real.continuousAt_truncate hx
   fun_prop
 
-/-- **Quadratic bound for the Lévy–Khintchine integrand**:
-`‖e^{itx} - 1 - i t x 1_{|x| ≤ 1}‖ ≤ (t² / 2 + 2) min 1 x²`. -/
+/-- *Quadratic bound for the Lévy–Khintchine integrand*:
+$`\|e^{itx} - 1 - i t x 1_{|x| \le 1}\| \le (t^2 / 2 + 2) \min 1 x^2`. -/
 theorem norm_levyIntegrand_le (t x : ℝ) :
     ‖levyIntegrand t x‖ ≤ (t ^ 2 / 2 + 2) * min 1 (x ^ 2) := by
   have ht : 0 ≤ t ^ 2 / 2 := by positivity
@@ -140,15 +147,15 @@ theorem norm_levyIntegrand_le (t x : ℝ) :
       _ = 2 := by rw [← ofReal_mul, norm_exp_ofReal_mul_I, norm_one]; norm_num
       _ ≤ t ^ 2 / 2 + 2 := by linarith
 
-/-- A measure `ν` with `∫⁻ min 1 x² dν < ∞` integrates `min 1 x²`. -/
+/-- A measure {lean}`ν` with $`\int^{-} \min 1 x^2 \, d\nu < \infty` integrates $`\min 1 x^2`. -/
 theorem integrable_min_one_sq {ν : Measure ℝ}
     (hν : ∫⁻ x, ENNReal.ofReal (min 1 (x ^ 2)) ∂ν < ∞) :
     Integrable (fun x : ℝ ↦ min 1 (x ^ 2)) ν :=
   (lintegral_ofReal_ne_top_iff_integrable (by fun_prop)
     (ae_of_all _ fun x ↦ le_min zero_le_one (sq_nonneg x))).1 hν.ne
 
-/-- The Lévy–Khintchine integrand is integrable against every measure `ν` with
-`∫⁻ min 1 x² dν < ∞`. -/
+/-- The Lévy–Khintchine integrand is integrable against every measure {lean}`ν` with
+$`\int^{-} \min 1 x^2 \, d\nu < \infty`. -/
 theorem integrable_levyIntegrand {ν : Measure ℝ}
     (hν : ∫⁻ x, ENNReal.ofReal (min 1 (x ^ 2)) ∂ν < ∞) (t : ℝ) :
     Integrable (levyIntegrand t) ν :=
@@ -156,8 +163,8 @@ theorem integrable_levyIntegrand {ν : Measure ℝ}
     (measurable_levyIntegrand t).aestronglyMeasurable
     (ae_of_all _ (norm_levyIntegrand_le t))
 
-/-- For every measure `ν` with `∫⁻ min 1 x² dν < ∞`, the integral of the Lévy–Khintchine
-integrand against `ν` is continuous in the frequency. -/
+/-- For every measure {lean}`ν` with $`\int^{-} \min 1 x^2 \, d\nu < \infty`, the integral of the
+Lévy–Khintchine integrand against {lean}`ν` is continuous in the frequency. -/
 theorem continuous_integral_levyIntegrand {ν : Measure ℝ}
     (hν : ∫⁻ x, ENNReal.ofReal (min 1 (x ^ 2)) ∂ν < ∞) :
     Continuous fun t : ℝ ↦ ∫ x, levyIntegrand t x ∂ν := by
@@ -179,7 +186,7 @@ theorem continuous_integral_levyIntegrand {ν : Measure ℝ}
 
 namespace LevyTriplet
 
-/-- The Lévy measure of a triplet integrates `min 1 x²`. -/
+/-- The Lévy measure of a triplet integrates $`\min 1 x^2`. -/
 theorem integrable_min_one_sq (T : LevyTriplet) :
     Integrable (fun x : ℝ ↦ min 1 (x ^ 2)) T.levyMeasure :=
   TauCeti.integrable_min_one_sq T.lintegral_min_lt_top
@@ -190,23 +197,23 @@ theorem integrable_levyIntegrand (T : LevyTriplet) (t : ℝ) :
   TauCeti.integrable_levyIntegrand T.lintegral_min_lt_top t
 
 /-- The Lévy–Khintchine exponent
-`ψ(t) = i b t - σ² t² / 2 + ∫ (e^{itx} - 1 - i t x 1_{|x| ≤ 1}) dν(x)` of a triplet
-`T = (b, σ², ν)`. -/
+$`\psi(t) = i b t - \sigma^2 t^2 / 2 + \int (e^{itx} - 1 - i t x 1_{|x| \le 1}) \, d\nu(x)` of a
+triplet $`T = (b, \sigma^2, \nu)`. -/
 def exponent (T : LevyTriplet) (t : ℝ) : ℂ :=
   T.drift * t * I - (T.gaussVar : ℂ) * t ^ 2 / 2 + ∫ x, levyIntegrand t x ∂T.levyMeasure
 
-/-- Unfolding `LevyTriplet.exponent`. -/
+/-- Unfolding {name}`LevyTriplet.exponent`. -/
 theorem exponent_def (T : LevyTriplet) (t : ℝ) :
     T.exponent t =
       T.drift * t * I - (T.gaussVar : ℂ) * t ^ 2 / 2 + ∫ x, levyIntegrand t x ∂T.levyMeasure :=
   (rfl)
 
-/-- The Lévy–Khintchine exponent vanishes at frequency `0`. -/
+/-- The Lévy–Khintchine exponent vanishes at frequency $`0`. -/
 @[simp]
 theorem exponent_zero (T : LevyTriplet) : T.exponent 0 = 0 := by
   simp [exponent_def]
 
-/-- The Lévy–Khintchine exponent at `-t` is the conjugate of the exponent at `t`. -/
+/-- The Lévy–Khintchine exponent at $`-t` is the conjugate of the exponent at {lean}`t`. -/
 @[simp]
 theorem exponent_neg (T : LevyTriplet) (t : ℝ) :
     T.exponent (-t) = starRingEnd ℂ (T.exponent t) := by
@@ -220,8 +227,8 @@ theorem continuous_exponent (T : LevyTriplet) : Continuous T.exponent :=
   (by fun_prop : Continuous fun t : ℝ ↦ T.drift * t * I - (T.gaussVar : ℂ) * t ^ 2 / 2).add
     (continuous_integral_levyIntegrand T.lintegral_min_lt_top)
 
-/-- **The exponent of a scaled triplet.** The Lévy–Khintchine exponent of `c • T` is `c` times
-the exponent of `T`, by linearity of the integral. -/
+/-- *The exponent of a scaled triplet.* The Lévy–Khintchine exponent of $`c \cdot T` is {lean}`c`
+times the exponent of {lean}`T`, by linearity of the integral. -/
 @[simp]
 theorem exponent_smul (c : ℝ≥0) (T : LevyTriplet) (u : ℝ) :
     (c • T).exponent u = c * T.exponent u := by
@@ -230,9 +237,10 @@ theorem exponent_smul (c : ℝ≥0) (T : LevyTriplet) (u : ℝ) :
   push_cast
   ring
 
-/-- **Finite Lévy measures.** When the Lévy measure `ν` of `T = (b, σ², ν)` is finite, the
+/-- *Finite Lévy measures.* When the Lévy measure $`\nu` of $`T = (b, \sigma^2, \nu)` is finite, the
 truncation term integrates separately and
-`ψ(t) = i (b - ∫ x 1_{|x| ≤ 1} dν) t - σ² t² / 2 + ∫ (e^{itx} - 1) dν(x)`. -/
+$`\psi(t) = i (b - \int x 1_{|x| \le 1} \, d\nu) t - \sigma^2 t^2 / 2 + \int (e^{itx} - 1) \, d\nu(x)`.
+-/
 theorem exponent_eq_of_isFiniteMeasure (T : LevyTriplet) [IsFiniteMeasure T.levyMeasure]
     (t : ℝ) :
     T.exponent t = ((T.drift - ∫ x, Real.truncate 1 x ∂T.levyMeasure : ℝ) : ℂ) * t * I -
@@ -251,7 +259,7 @@ theorem exponent_eq_of_isFiniteMeasure (T : LevyTriplet) [IsFiniteMeasure T.levy
   ring
 
 /-- The normalized symmetric second difference cancels the drift and the truncation term.
-For fixed `h`, the remaining jump integrand is `O(x²)` at the origin. -/
+For fixed {lean}`h`, the remaining jump integrand is $`O(x^2)` at the origin. -/
 theorem exponent_sub_add_div_two (T : LevyTriplet) (t h : ℝ) :
     T.exponent t - (T.exponent (t + h) + T.exponent (t - h)) / 2 =
       (T.gaussVar : ℂ) / 2 * ↑(h ^ 2) +
@@ -273,31 +281,32 @@ theorem exponent_sub_add_div_two (T : LevyTriplet) (t h : ℝ) :
 
 end LevyTriplet
 
-/-- A measure `μ` on `ℝ` has Lévy–Khintchine triplet `T` when its characteristic function is
-`exp ∘ ψ` for the Lévy–Khintchine exponent `ψ` of `T`. -/
+/-- A measure {lean}`μ` on $`\mathbb{R}` has Lévy–Khintchine triplet {lean}`T` when its
+characteristic function is $`\exp \circ \psi` for the Lévy–Khintchine exponent $`\psi` of {lean}`T`.
+-/
 def HasLevyTriplet (μ : Measure ℝ) (T : LevyTriplet) : Prop :=
   ∀ t, charFun μ t = cexp (T.exponent t)
 
-/-- Unfolding `HasLevyTriplet`. -/
+/-- Unfolding {name}`HasLevyTriplet`. -/
 theorem hasLevyTriplet_iff {μ : Measure ℝ} {T : LevyTriplet} :
     HasLevyTriplet μ T ↔ ∀ t, charFun μ t = cexp (T.exponent t) :=
   (Iff.rfl)
 
-/-- A measure with a Lévy–Khintchine triplet has characteristic function `exp ∘ ψ`. -/
+/-- A measure with a Lévy–Khintchine triplet has characteristic function $`\exp \circ \psi`. -/
 theorem HasLevyTriplet.charFun_eq {μ : Measure ℝ} {T : LevyTriplet} (h : HasLevyTriplet μ T)
     (t : ℝ) : charFun μ t = cexp (T.exponent t) :=
   h t
 
 /-- A measure with a Lévy–Khintchine triplet is a probability measure, since its total mass is
-`charFun μ 0 = exp (ψ(0)) = 1`. -/
+$`\operatorname{charFun}(\mu, 0) = \exp(\psi(0)) = 1`. -/
 theorem HasLevyTriplet.isProbabilityMeasure {μ : Measure ℝ} {T : LevyTriplet}
     (h : HasLevyTriplet μ T) : IsProbabilityMeasure μ := by
   have h0 : μ Set.univ = 1 := by
     simpa [measureReal_def, ENNReal.toReal_eq_one_iff] using h.charFun_eq 0
   exact ⟨h0⟩
 
-/-- **Uniqueness.** A Lévy–Khintchine triplet determines its law: two measures with the same
-triplet have the same characteristic function `exp ∘ ψ`, hence are equal. -/
+/-- *Uniqueness.* A Lévy–Khintchine triplet determines its law: two measures with the same
+triplet have the same characteristic function $`\exp \circ \psi`, hence are equal. -/
 theorem HasLevyTriplet.measure_eq {μ ν : Measure ℝ} {T : LevyTriplet} (hμ : HasLevyTriplet μ T)
     (hν : HasLevyTriplet ν T) : μ = ν := by
   have := hμ.isProbabilityMeasure

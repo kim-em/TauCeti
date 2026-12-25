@@ -14,42 +14,46 @@ import TauCeti.Combinatorics.WeightedDigraph.MarkovChainTree
 import TauCeti.Dynamics.Ergodic.NaturalExtension.Markov
 import TauCeti.MeasureTheory.Constructions.Cylinder.FullShift
 import TauCeti.Probability.Kernel.Matrix.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stationary Markov chains on `ℤ`
+# Stationary Markov chains on $`\mathbb{Z}`
 
-For a finite set `E` of states and a matrix `P` on `E`, a measure `μ` on the two-sided paths
-`ℤ → E` is a stationary Markov chain with transition matrix `P` if there is a stationary
-probability vector `α` of `P`, that is `α ≥ 0`, `∑ x, α x = 1` and `α P = α`, such that
+For a finite set $`E` of states and a matrix $`P` on $`E`, a measure $`\mu` on the two-sided paths
+$`\mathbb{Z} \to E` is a stationary Markov chain with transition matrix $`P` if there is a
+stationary probability vector $`\alpha` of $`P`, that is $`\alpha \ge 0`, $`\sum_x \alpha(x) = 1`
+and $`\alpha P = \alpha`, such that
 
-`μ (ω i = x 0, …, ω (i + n) = x n) = α (x 0) P (x 0, x 1) ⋯ P (x (n - 1), x n)`
+$`\mu (\omega i = x 0, \ldots, \omega (i + n) = x n) = \alpha (x 0) P (x 0, x 1) \cdots P (x (n - 1), x n)`
 
-for every time `i`, every length `n` and all states `x 0, …, x n`. Such a measure is a
-probability measure, invariant under the shift. An irreducible stochastic matrix has exactly
-one stationary Markov chain: its stationary vector is unique, the chain exists as the two-sided
-stationary law `TauCeti.markovChainLawTwoSided` of the Markov kernel of `P`, and a finite measure
-on `ℤ → E` is determined by the masses of the events above.
+for every time $`i`, every length $`n` and all states $`x 0, \ldots, x n`. Such a measure is a
+probability measure, invariant under the shift. An irreducible stochastic matrix has exactly one
+stationary Markov chain: its stationary vector is unique, the chain exists as the two-sided
+stationary law {name}`TauCeti.markovChainLawTwoSided` of the Markov kernel of $`P`, and a finite
+measure on $`\mathbb{Z} \to E` is determined by the masses of the events above.
 
 ## Main definitions
 
-* `TauCeti.IsStationaryMarkovChain P μ`: `μ` is a stationary Markov chain on `ℤ` with transition
-  matrix `P`.
+* {forward}`TauCeti.IsStationaryMarkovChain` P μ: $`\mu` is a stationary Markov chain on
+  $`\mathbb{Z}` with transition matrix $`P`.
 
 ## Main results
 
-* `TauCeti.IsStationaryMarkovChain.isProbabilityMeasure`,
-  `TauCeti.IsStationaryMarkovChain.measurePreserving_shift`: a stationary Markov chain is a
+* {forward}`TauCeti.IsStationaryMarkovChain.isProbabilityMeasure`,
+  {forward}`TauCeti.IsStationaryMarkovChain.measurePreserving_shift`: a stationary Markov chain is a
   shift-invariant probability measure.
-* `TauCeti.exists_isProbabilityMeasure_forall_setOf_add_eq`: every stationary probability vector
-  of a stochastic matrix is the vector of a stationary Markov chain.
-* `TauCeti.existsUnique_isStationaryMarkovChain_of_isIrreducible`: an irreducible stochastic
-  matrix has exactly one stationary Markov chain.
-* `TauCeti.existsUnique_isStationaryMarkovChain`: a stochastic matrix with strictly positive
-  entries has exactly one stationary Markov chain.
+* {forward}`TauCeti.exists_isProbabilityMeasure_forall_setOf_add_eq`: every stationary probability
+  vector of a stochastic matrix is the vector of a stationary Markov chain.
+* {forward}`TauCeti.existsUnique_isStationaryMarkovChain_of_isIrreducible`: an irreducible
+  stochastic matrix has exactly one stationary Markov chain.
+* {forward}`TauCeti.existsUnique_isStationaryMarkovChain`: a stochastic matrix with strictly
+  positive entries has exactly one stationary Markov chain.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd edition, de Gruyter, 2011,
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd edition, de Gruyter, 2011,
   Chapter 3, (3.3), p. 45.
 -/
 
@@ -62,10 +66,10 @@ namespace TauCeti
 
 variable {E : Type*} [Fintype E] [MeasurableSpace E]
 
-/-- A measure `μ` on `ℤ → E` is a **stationary Markov chain** with transition matrix `P` if there
-is a stationary probability vector `α` of `P` such that every event prescribing the states
-`x 0, …, x n` at the consecutive times `i, …, i + n` has probability
-`α (x 0) P (x 0, x 1) ⋯ P (x (n - 1), x n)` (Georgii, (3.3)). -/
+/-- A measure {lean}`μ` on $`\mathbb{Z} \to E` is a *stationary Markov chain* with transition matrix
+{lean}`P` if there is a stationary probability vector $`\alpha` of {lean}`P` such that every event
+prescribing the states $`x 0, \ldots, x n` at the consecutive times $`i, \ldots, i + n` has
+probability $`\alpha (x 0) P (x 0, x 1) \cdots P (x (n - 1), x n)` (Georgii, (3.3)). -/
 def IsStationaryMarkovChain (P : Matrix E E ℝ) (μ : Measure (ℤ → E)) : Prop :=
   ∃ α : E → ℝ, (∀ x, 0 ≤ α x) ∧ ∑ x, α x = 1 ∧ α ᵥ* P = α ∧
     ∀ (i : ℤ) (n : ℕ) (x : Fin (n + 1) → E),
@@ -83,8 +87,8 @@ theorem isStationaryMarkovChain_iff {P : Matrix E E ℝ} {μ : Measure (ℤ → 
 
 variable [MeasurableSingletonClass E] {P : Matrix E E ℝ}
 
-/-- A stationary Markov chain is a probability measure: the events `ω 0 = x` partition the
-path space, and their probabilities `α x` sum to `1`. -/
+/-- A stationary Markov chain is a probability measure: the events $`\omega 0 = x` partition the
+path space, and their probabilities $`\alpha x` sum to $`1`. -/
 theorem IsStationaryMarkovChain.isProbabilityMeasure {μ : Measure (ℤ → E)}
     (h : IsStationaryMarkovChain P μ) : IsProbabilityMeasure μ := by
   obtain ⟨α, hα₀, hα₁, -, hμ⟩ := h
@@ -118,11 +122,11 @@ theorem IsStationaryMarkovChain.measurePreserving_shift {μ : Measure (ℤ → E
       add_assoc]
   rw [Measure.map_apply (measurable_shift 1) hmeas, hset, hμ, hμ]
 
-/-- **Existence of the stationary chain of a stationary vector.** For a stochastic matrix `P`
-on a finite set and a stationary probability vector `α` of `P`, there is a probability measure
-on `ℤ → E` under which the states `x 0, …, x n` at the consecutive times `i, …, i + n` have
-probability `α (x 0) P (x 0, x 1) ⋯ P (x (n - 1), x n)`: the two-sided stationary law of the
-Markov kernel of `P` with initial law `α`. -/
+/-- *Existence of the stationary chain of a stationary vector.* For a stochastic matrix {lean}`P` on
+a finite set and a stationary probability vector {lean}`α` of {lean}`P`, there is a probability
+measure on $`\mathbb{Z} \to E` under which the states $`x 0, \ldots, x n` at the consecutive times
+$`i, \ldots, i + n` have probability $`\alpha (x 0) P (x 0, x 1) \cdots P (x (n - 1), x n)`: the
+two-sided stationary law of the Markov kernel of {lean}`P` with initial law {lean}`α`. -/
 theorem exists_isProbabilityMeasure_forall_setOf_add_eq (hP : ∀ x y, 0 ≤ P x y)
     (hs : ∀ x, ∑ y, P x y = 1) {α : E → ℝ} (hα : ∀ x, 0 ≤ α x) (hα₁ : ∑ x, α x = 1)
     (hαP : α ᵥ* P = α) :
@@ -172,7 +176,7 @@ theorem exists_isProbabilityMeasure_forall_setOf_add_eq (hP : ∀ x y, 0 ≤ P x
     ENNReal.ofReal]
 
 /-- An irreducible stochastic matrix with nonnegative entries on a finite nonempty set has
-exactly one stationary Markov chain on `ℤ`. -/
+exactly one stationary Markov chain on $`\mathbb{Z}`. -/
 theorem existsUnique_isStationaryMarkovChain_of_isIrreducible [Nonempty E] (P : Matrix E E ℝ)
     (hs : ∀ x, ∑ y, P x y = 1) (hirr : P.IsIrreducible) :
     ∃! μ : Measure (ℤ → E), IsProbabilityMeasure μ ∧ IsStationaryMarkovChain P μ := by
@@ -189,9 +193,9 @@ theorem existsUnique_isStationaryMarkovChain_of_isIrreducible [Nonempty E] (P : 
   refine measure_ext_of_forall_setOf_add_eq fun i n x ↦ ?_
   rw [hνw, hμw, (hα β).1 ⟨hβ₀, hβ₁, hβP⟩]
 
-/-- **The stationary Markov chain of a positive stochastic matrix.** A stochastic matrix with
+/-- *The stationary Markov chain of a positive stochastic matrix.* A stochastic matrix with
 strictly positive entries on a finite nonempty set has exactly one stationary Markov chain on
-`ℤ` (Georgii, p. 45). -/
+$`\mathbb{Z}` (Georgii, p. 45). -/
 theorem existsUnique_isStationaryMarkovChain [Nonempty E] (P : Matrix E E ℝ)
     (hP : ∀ x y, 0 < P x y) (hs : ∀ x, ∑ y, P x y = 1) :
     ∃! μ : Measure (ℤ → E), IsProbabilityMeasure μ ∧ IsStationaryMarkovChain P μ := by

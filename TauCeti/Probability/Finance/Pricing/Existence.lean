@@ -9,68 +9,84 @@ public import TauCeti.Probability.Finance.Pricing.Operator
 public import TauCeti.Probability.Finance.WeightedLogSpot
 import TauCeti.Analysis.PDE.Parabolic.Holder.Line
 import TauCeti.Probability.Finance.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of prices of linear growth with Hölder local volatility
 
-Write `a = σ² / 2` for the local variance rate in log-spot coordinates `y = log s`, and let `r` be
-the short rate. If `a` and `r` are bounded parabolic Hölder fields on `ℝ × [t₀, t₁]`, of exponent
-`0 < α < 1`, and `a` is bounded below by a positive constant, then the terminal-value problem for
-the weighted log-spot pricing operator `P` is well posed in `C_b^{2+α,1+α/2}`: the terminal-data map
-`v ↦ (P v, v(·, t₁))` is an isomorphism of Banach spaces onto `C_b^{α,α/2} × C_b^{2,α}`
-(`TauCeti.Finance.isInvertible_weightedLogSpotPricingOperatorL_prod_spatialTraceL`). Uniqueness
-holds even without ellipticity
-(`TauCeti.Finance.injective_weightedLogSpotPricingOperatorL_prod_spatialTraceL`); the point here is
-existence, together with the boundedness of the solution operator.
+Write $`a = \sigma^2 / 2` for the local variance rate in log-spot coordinates $`y = \log s`, and let
+$`r` be the short rate. If $`a` and $`r` are bounded parabolic Hölder fields on
+$`\mathbb{R} \times [t_0, t_1]`, of exponent $`0 < \alpha < 1`, and $`a` is bounded below by a
+positive constant, then the terminal-value problem for the weighted log-spot pricing operator $`P`
+is well posed in $`C_b^{2+\alpha,1+\alpha/2}`: the terminal-data map
+$`v \mapsto (P v, v(\cdot, t_1))` is an isomorphism of Banach spaces onto
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`
+({forward}`TauCeti.Finance.isInvertible_weightedLogSpotPricingOperatorL_prod_spatialTraceL`).
+Uniqueness holds even without ellipticity
+({name}`TauCeti.Finance.injective_weightedLogSpotPricingOperatorL_prod_spatialTraceL`); the point
+here is existence, together with the boundedness of the solution operator.
 
-In spot coordinates, this constructs the classical price of a payoff `h` with
-`y ↦ h (exp y) / (1 + exp y)` in `C_b^{2,α}`. There is exactly one `v ∈ C_b^{2+α,1+α/2}` whose
-price `C(s, t) = (1 + s) v(log s, t)` (`TauCeti.Finance.weightedLogSpotPrice`) solves the pricing
-equation
+In spot coordinates, this constructs the classical price of a payoff $`h` with
+$`y \mapsto h(\exp(y)) / (1 + \exp(y))` in $`C_b^{2,\alpha}`. There is exactly one
+$`v \in C_b^{2+\alpha,1+\alpha/2}` whose price $`C(s, t) = (1 + s) v(\log s, t)`
+({name}`TauCeti.Finance.weightedLogSpotPrice`) solves the pricing equation
 
-`C_t + a(log s, t) s² C_ss + r(log s, t) (s C_s - C) = 0`
+$`C_t + a(\log s, t) s^2 C_{ss} + r(\log s, t) (s C_s - C) = 0`
 
-for every spot `s > 0` and every `t ∈ [t₀, t₁]`, with one-sided time derivatives at the endpoints,
-and has terminal value `C(s, t₁) = h(s)`
-(`TauCeti.Finance.existsUnique_pde_weightedLogSpotPrice_eq_zero`). For a local volatility
-`σ(s, t)` the second-order term is `σ² s² / 2 C_ss`. The rate may depend on the spot as well; the
-financial short rate is the special case of a field constant in space. The price has linear
-growth together with its dollar delta, `|C| + |s C_s| ≤ A (1 + s)`
-(`TauCeti.Finance.abs_weightedLogSpotPrice_le`,
-`TauCeti.Finance.abs_mul_deriv_weightedLogSpotPrice_le`), the growth class of the comparison
+for every spot $`s > 0` and every $`t \in [t_0, t_1]`, with one-sided time derivatives at the
+endpoints, and has terminal value $`C(s, t_1) = h(s)`
+({forward}`TauCeti.Finance.existsUnique_pde_weightedLogSpotPrice_eq_zero`). For a local volatility
+$`\sigma(s, t)` the second-order term is $`\sigma^2 s^2 / 2 \, C_{ss}`. The rate may depend on the
+spot as well; the financial short rate is the special case of a field constant in space. The price
+has linear growth together with its dollar delta, $`|C| + |s C_s| \le A (1 + s)`
+({name}`TauCeti.Finance.abs_weightedLogSpotPrice_le`,
+{name}`TauCeti.Finance.abs_mul_deriv_weightedLogSpotPrice_le`), the growth class of the comparison
 principle in spot coordinates.
 
 The proof transports the variable-coefficient Cauchy problem
-(`TauCeti.ParabolicC2HolderSpace.isInvertible_backwardParabolicOperatorL_prod_spatialTraceL_real`)
-to the conjugated coefficients of the weighted operator. Only the lower bound on `a` is a
+({name}`TauCeti.ParabolicC2HolderSpace.isInvertible_backwardParabolicOperatorL_prod_spatialTraceL_real`)
+to the conjugated coefficients of the weighted operator. Only the lower bound on $`a` is a
 hypothesis: the conjugated first- and zeroth-order coefficients are bounded Hölder fields by
-construction, whatever the sign of `r`.
+construction, whatever the sign of $`r`.
 
 ## Terminal-data isomorphism, solution operator, and classical solvability
 
-This file packages `v ↦ (P v, v(·, t₁))` as a Banach-space isomorphism
-(`weightedLogSpotTerminalDataCLE`, with underlying product map
-`weightedLogSpotTerminalDataCLE_toContinuousLinearMap`) via `realTerminalDataCLE`, and proves
-uniform operator-norm Schauder bounds for `t₁ - t₀ ≤ T₀`, `δ ≤ a`, `‖a‖, ‖r‖ ≤ K`
-(`exists_norm_weightedLogSpotTerminalDataCLE_symm_le`), Lipschitz dependence on `(a, r)`
-(`exists_norm_weightedLogSpotTerminalDataCLE_symm_sub_le`), and the pointwise exponential bound with
-forcing `|u(y, t)| ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`
-(`abs_weightedLogSpotTerminalDataCLE_symm_apply_le`). At zero forcing this yields the
-homogeneous terminal solution operator `weightedLogSpotTerminalSolutionL`, its discounted supremum
-bound (`abs_weightedLogSpotTerminalSolutionL_le_exp_mul`), its spot-PDE identities in all three
-time-derivative conventions, and its discounted linear-growth bound. Finally, `halfSqVolatility`,
-`HolderSpace.ofHolderSpaceTime`, and `HolderSpace.ofHolderTime` lift log-spot `α`-Hölder / time
-`(α / 2)`-Hölder coefficients to `C_b^{α,α/2}`, giving
-`exists_weightedLogSpotPrice_terminal_and_pde` and `eq_weightedLogSpotPrice_of_pde_of_terminal`.
+This file packages $`v \mapsto (P v, v(\cdot, t_1))` as a Banach-space isomorphism
+({forward (full := TauCeti.Finance.weightedLogSpotTerminalDataCLE)}`weightedLogSpotTerminalDataCLE`,
+with underlying product map
+{forward (full := TauCeti.Finance.weightedLogSpotTerminalDataCLE_toContinuousLinearMap)}`weightedLogSpotTerminalDataCLE_toContinuousLinearMap`)
+via {name (full := TauCeti.ParabolicC2HolderSpace.realTerminalDataCLE)}`realTerminalDataCLE`, and
+proves uniform operator-norm Schauder bounds for $`t_1 - t_0 \le T_0`, $`\delta \le a`,
+$`\|a\|, \|r\| \le K`
+({forward (full := TauCeti.Finance.exists_norm_weightedLogSpotTerminalDataCLE_symm_le)}`exists_norm_weightedLogSpotTerminalDataCLE_symm_le`),
+Lipschitz dependence on $`(a, r)`
+({forward (full := TauCeti.Finance.exists_norm_weightedLogSpotTerminalDataCLE_symm_sub_le)}`exists_norm_weightedLogSpotTerminalDataCLE_symm_sub_le`),
+and the pointwise exponential bound with forcing
+$`|u(y, t)| \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`
+({forward (full := TauCeti.Finance.abs_weightedLogSpotTerminalDataCLE_symm_apply_le)}`abs_weightedLogSpotTerminalDataCLE_symm_apply_le`).
+At zero forcing this yields the homogeneous terminal solution operator
+{forward (full := TauCeti.Finance.weightedLogSpotTerminalSolutionL)}`weightedLogSpotTerminalSolutionL`,
+its discounted supremum bound
+({forward (full := TauCeti.Finance.abs_weightedLogSpotTerminalSolutionL_le_exp_mul)}`abs_weightedLogSpotTerminalSolutionL_le_exp_mul`),
+its spot-PDE identities in all three time-derivative conventions, and its discounted linear-growth
+bound. Finally, {forward (full := TauCeti.Finance.halfSqVolatility)}`halfSqVolatility`,
+{name (full := TauCeti.HolderSpace.ofHolderSpaceTime)}`HolderSpace.ofHolderSpaceTime`, and
+{name (full := TauCeti.HolderSpace.ofHolderTime)}`HolderSpace.ofHolderTime` lift log-spot
+$`\alpha`-Hölder / time $`(\alpha / 2)`-Hölder coefficients to $`C_b^{\alpha,\alpha/2}`, giving
+{forward (full := TauCeti.Finance.exists_weightedLogSpotPrice_terminal_and_pde)}`exists_weightedLogSpotPrice_terminal_and_pde`
+and
+{forward (full := TauCeti.Finance.eq_weightedLogSpotPrice_of_pde_of_terminal)}`eq_weightedLogSpotPrice_of_pde_of_terminal`.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964,
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964,
   Chapter 2, Section 4.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Hölder Spaces*, AMS, 1996,
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Hölder Spaces_, AMS, 1996,
   Chapter 8.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* P. Wilmott, S. Howison, J. Dewynne, *The Mathematics of Financial Derivatives*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* P. Wilmott, S. Howison, J. Dewynne, _The Mathematics of Financial Derivatives_,
   Cambridge University Press, 1995, §5.4.
 -/
 
@@ -90,9 +106,10 @@ section TerminalDataCLE
 
 open ContinuousLinearMap
 
-/-- **The terminal-data isomorphism of the weighted log-spot pricing operator.** For `0 < α < 1`,
-`t₀ < t₁`, and `a, r ∈ C_b^{α,α/2}(ℝ × [t₀, t₁])` with `a` uniformly positive, `u ↦ (P u, u(·, t₁))`
-as a Banach-space isomorphism onto `C_b^{α,α/2}(ℝ × [t₀, t₁]) × C_b^{2,α}(ℝ)`. -/
+/-- *The terminal-data isomorphism of the weighted log-spot pricing operator.* For
+$`0 < \alpha < 1`, $`t_0 < t_1`, and $`a, r \in C_b^{\alpha,\alpha/2}(\mathbb{R} \times [t_0, t_1])`
+with {lean}`a` uniformly positive, $`u \mapsto (P u, u(\cdot, t_1))` as a Banach-space isomorphism
+onto $`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [t_0, t_1]) \times C_b^{2,\alpha}(\mathbb{R})`. -/
 def weightedLogSpotTerminalDataCLE (hα₀ : 0 < α) (hα₁ : α < 1) (ht : t₀ < t₁)
     (a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ) (ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p, lam ≤ a p) :
     ParabolicC2HolderSpace α ℝ ℝ ht ≃L[ℝ]
@@ -102,7 +119,7 @@ def weightedLogSpotTerminalDataCLE (hα₀ : 0 < α) (hα₁ : α < 1) (ht : t�
     (ha.elim fun lam h ↦
       ⟨lam, h.1, fun p ↦ (weightedLogSpotSecondOrderCoeff_apply_mul a p).symm ▸ h.2 p⟩)
 
-/-- `weightedLogSpotTerminalDataCLE` is `realTerminalDataCLE` at the weighted log-spot
+/-- {name}`weightedLogSpotTerminalDataCLE` is {name}`realTerminalDataCLE` at the weighted log-spot
 coefficient fields. -/
 private theorem weightedLogSpotTerminalDataCLE_eq {hα₀ : 0 < α} {hα₁ : α < 1} {ht : t₀ < t₁}
     {a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ} {δ : ℝ} (hδ : 0 < δ) (ha : ∀ p, δ ≤ a p) :
@@ -143,17 +160,18 @@ variable {hα₀ : 0 < α} {hα₁ : α < 1} {a r : HolderSpace α (slab (E := �
       (slabMk x ⟨t₁, right_mem_Icc.2 ht.le⟩) = d.2 x := by
   rw [← spatialTraceL_apply, spatialTraceL_weightedLogSpotTerminalDataCLE_symm_apply]
 
-/-- The underlying continuous linear map of `weightedLogSpotTerminalDataCLE` is the product of
-`weightedLogSpotPricingOperatorL` and the terminal spatial trace. -/
+/-- The underlying continuous linear map of {name}`weightedLogSpotTerminalDataCLE` is the product of
+{name}`weightedLogSpotPricingOperatorL` and the terminal spatial trace. -/
 theorem weightedLogSpotTerminalDataCLE_toContinuousLinearMap :
     (weightedLogSpotTerminalDataCLE hα₀ hα₁ ht a r ha).toContinuousLinearMap =
       (weightedLogSpotPricingOperatorL (ht := ht) hα₁.le a r).prod
         (spatialTraceL ⟨t₁, right_mem_Icc.2 ht.le⟩) :=
   ContinuousLinearMap.ext fun u ↦ by simp
 
-/-- **Pointwise exponential bound for the weighted log-spot solution operator.** If `r ≥ -γ` with
-`0 ≤ γ`, `|f| ≤ K` and `|g| ≤ M`, then the solution `u` of `P u = f`, `u(·, t₁) = g` satisfies
-`|u(y, t)| ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`. For a nonnegative short rate, `γ = 0`. -/
+/-- *Pointwise exponential bound for the weighted log-spot solution operator.* If $`r \ge -\gamma`
+with $`0 \le \gamma`, $`|f| \le K` and $`|g| \le M`, then the solution $`u` of $`P u = f`,
+$`u(\cdot, t_1) = g` satisfies $`|u(y, t)| \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`. For a
+nonnegative short rate, $`\gamma = 0`. -/
 theorem abs_weightedLogSpotTerminalDataCLE_symm_apply_le {γ M K : ℝ}
     (hr : ∀ p, -γ ≤ r p) (hγ : 0 ≤ γ)
     (d : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ × CkHolderSpace 2 α ℝ ℝ)
@@ -188,10 +206,11 @@ private theorem norm_weightedCoeffs_le {α : ℝ≥0} {t₀ t₁ : ℝ} (hα : �
     push_cast
     linarith [K.coe_nonneg]
 
-/-- **Uniform Schauder estimate for the weighted log-spot terminal-value problem.** For `0 < α < 1`,
-`0 < δ`, a coefficient bound `K` and a horizon bound `T₀`, the solution operators of the weighted
-log-spot terminal-value problems on `ℝ × [t₀, t₁]` with `t₁ - t₀ ≤ T₀`, `δ ≤ a`, `‖a‖ ≤ K` and
-`‖r‖ ≤ K` are uniformly bounded in operator norm. -/
+/-- *Uniform Schauder estimate for the weighted log-spot terminal-value problem.* For
+$`0 < \alpha < 1`, $`0 < \delta`, a coefficient bound {lean}`K` and a horizon bound {lean}`T₀`, the
+solution operators of the weighted log-spot terminal-value problems on
+$`\mathbb{R} \times [t_0, t_1]` with $`t_1 - t_0 \le T_0`, $`\delta \le a`, $`\|a\| \le K` and
+$`\|r\| \le K` are uniformly bounded in operator norm. -/
 theorem exists_norm_weightedLogSpotTerminalDataCLE_symm_le {α : ℝ≥0} (hα₀ : 0 < α) (hα₁ : α < 1)
     {δ : ℝ} (hδ : 0 < δ) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {t₀ t₁ : ℝ} (ht : t₀ < t₁), t₁ - t₀ ≤ T₀ →
@@ -207,9 +226,9 @@ theorem exists_norm_weightedLogSpotTerminalDataCLE_symm_le {α : ℝ≥0} (hα�
     (weightedLogSpotFirstOrderCoeff hα₁.le a r) (weightedLogSpotZerothOrderCoeff hα₁.le r)
     (fun p ↦ (weightedLogSpotSecondOrderCoeff_apply_mul a p).symm ▸ ha p) h2 h1 h0
 
-/-- **Lipschitz dependence of the weighted log-spot solution operator on `(a, r)`.** Under the
-bounds of `exists_norm_weightedLogSpotTerminalDataCLE_symm_le`, the solution operators for `(a, r)`
-and `(a', r')` differ in operator norm by at most `C (‖a - a'‖ + ‖r - r'‖)`. -/
+/-- *Lipschitz dependence of the weighted log-spot solution operator on $`(a, r)`.* Under the bounds
+of {name}`exists_norm_weightedLogSpotTerminalDataCLE_symm_le`, the solution operators for $`(a, r)`
+and $`(a', r')` differ in operator norm by at most $`C (\|a - a'\| + \|r - r'\|)`. -/
 theorem exists_norm_weightedLogSpotTerminalDataCLE_symm_sub_le {α : ℝ≥0} (hα₀ : 0 < α)
     (hα₁ : α < 1) {δ : ℝ} (hδ : 0 < δ) (K T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {t₀ t₁ : ℝ} (ht : t₀ < t₁), t₁ - t₀ ≤ T₀ →
@@ -261,10 +280,12 @@ theorem exists_norm_weightedLogSpotTerminalDataCLE_symm_sub_le {α : ℝ≥0} (h
 
 end TerminalDataCLE
 
-/-- **The weighted terminal-value problem is well posed.** For `0 < α < 1`, a local variance rate
-`a ≥ lam > 0` and a rate `r` in `C_b^{α,α/2}(ℝ × [t₀, t₁])`, the terminal-data map
-`v ↦ (P v, v(·, t₁))` of the weighted log-spot pricing operator `P` is an isomorphism of Banach
-spaces from `C_b^{2+α,1+α/2}` onto `C_b^{α,α/2} × C_b^{2,α}`. -/
+/-- *The weighted terminal-value problem is well posed.* For $`0 < \alpha < 1`, a local variance
+rate $`a \ge \operatorname{lam} > 0` and a rate {lean}`r` in
+$`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [t_0, t_1])`, the terminal-data map
+$`v \mapsto (P v, v(\cdot, t_1))` of the weighted log-spot pricing operator $`P` is an isomorphism
+of Banach spaces from $`C_b^{2+\alpha,1+\alpha/2}` onto
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}`. -/
 theorem isInvertible_weightedLogSpotPricingOperatorL_prod_spatialTraceL (hα₀ : 0 < α)
     (hα₁ : α < 1) {a : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ}
     (r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ) {lam : ℝ} (hlam : 0 < lam)
@@ -274,13 +295,14 @@ theorem isInvertible_weightedLogSpotPricingOperatorL_prod_spatialTraceL (hα₀ 
   ⟨weightedLogSpotTerminalDataCLE hα₀ hα₁ ht a r ⟨lam, hlam, ha⟩,
     weightedLogSpotTerminalDataCLE_toContinuousLinearMap⟩
 
-/-- **Existence and uniqueness of the classical price in the weighted Hölder class.** Let
-`0 < α < 1`, let the local variance rate `a = σ² / 2 ≥ lam > 0` and the rate `r` be fields in
-`C_b^{α,α/2}(ℝ × [t₀, t₁])` in log-spot coordinates, and let the payoff `h` satisfy
-`h (exp y) / (1 + exp y) = g y` for some `g ∈ C_b^{2,α}`. Then exactly one
-`v ∈ C_b^{2+α,1+α/2}` has a price `C(s, t) = (1 + s) v(log s, t)` that solves
-`C_t + a(log s, t) s² C_ss + r(log s, t) (s C_s - C) = 0` for all `s > 0` and `t ∈ [t₀, t₁]` and
-satisfies `C(s, t₁) = h(s)` for all `s > 0`. -/
+/-- *Existence and uniqueness of the classical price in the weighted Hölder class.* Let
+$`0 < \alpha < 1`, let the local variance rate $`a = \sigma^2 / 2 \ge \operatorname{lam} > 0` and
+the rate {lean}`r` be fields in $`C_b^{\alpha,\alpha/2}(\mathbb{R} \times [t_0, t_1])` in log-spot
+coordinates, and let the payoff {lean}`h` satisfy $`h(\exp(y)) / (1 + \exp(y)) = g(y)` for some
+$`g \in C_b^{2,\alpha}`. Then exactly one $`v \in C_b^{2+\alpha,1+\alpha/2}` has a price
+$`C(s, t) = (1 + s) v(\log s, t)` that solves
+$`C_t + a(\log s, t) s^2 C_{ss} + r(\log s, t) (s C_s - C) = 0` for all $`s > 0` and
+$`t \in [t_0, t_1]` and satisfies $`C(s, t_1) = h(s)` for all $`s > 0`. -/
 theorem existsUnique_pde_weightedLogSpotPrice_eq_zero (hα₀ : 0 < α) (hα₁ : α < 1)
     {a : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ} (r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ)
     {lam : ℝ} (hlam : 0 < lam) (ha : ∀ p, lam ≤ a p) {h : ℝ → ℝ} (g : CkHolderSpace 2 α ℝ ℝ)
@@ -320,8 +342,9 @@ section TerminalSolution
 
 open ContinuousLinearMap
 
-/-- **The homogeneous terminal solution operator.** Sends `g ∈ C_b^{2,α}(ℝ)` to the unique
-`u ∈ C_b^{2+α,1+α/2}(ℝ × [t₀, t₁])` solving `P u = 0` with `u(·, t₁) = g`. -/
+/-- *The homogeneous terminal solution operator.* Sends $`g \in C_b^{2,\alpha}(\mathbb{R})` to the
+unique $`u \in C_b^{2+\alpha,1+\alpha/2}(\mathbb{R} \times [t_0, t_1])` solving $`P u = 0` with
+$`u(\cdot, t_1) = g`. -/
 def weightedLogSpotTerminalSolutionL (hα₀ : 0 < α) (hα₁ : α < 1) (ht : t₀ < t₁)
     (a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ) (ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p, lam ≤ a p) :
     CkHolderSpace 2 α ℝ ℝ →L[ℝ] ParabolicC2HolderSpace α ℝ ℝ ht :=
@@ -358,8 +381,9 @@ theorem weightedLogSpotTerminalSolutionL_apply (g : CkHolderSpace 2 α ℝ ℝ) 
 
 end TerminalSolutionEval
 
-/-- **Discounted supremum bound for the terminal solution.** When `r ≥ -γ` with `0 ≤ γ` and
-`|g y| ≤ M` on `ℝ`, the solution satisfies `|u p| ≤ exp (γ (t₁ - t)) M` on the whole slab. -/
+/-- *Discounted supremum bound for the terminal solution.* When $`r \ge -\gamma` with
+$`0 \le \gamma` and $`|g y| \le M` on $`\mathbb{R}`, the solution satisfies
+$`|u p| \le \exp (\gamma (t_1 - t)) M` on the whole slab. -/
 theorem abs_weightedLogSpotTerminalSolutionL_le_exp_mul {hα₀ : 0 < α} {hα₁ : α < 1}
     {a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ} {ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p, lam ≤ a p}
     {γ M : ℝ} (hr : ∀ p, -γ ≤ r p) (hγ : 0 ≤ γ) {g : CkHolderSpace 2 α ℝ ℝ} (hg : ∀ y, |g y| ≤ M)
@@ -376,7 +400,8 @@ end TerminalSolution
 section HalfSq
 variable {X : Type*} [MetricSpace X]
 
-/-- Half the squared volatility `(1 / 2) σ²`, built in the Banach algebra `HolderSpace α X ℝ`. -/
+/-- Half the squared volatility $`(1 / 2) \sigma^2`, built in the Banach algebra
+{lean}`HolderSpace α X ℝ`. -/
 def halfSqVolatility (σ : HolderSpace α X ℝ) : HolderSpace α X ℝ := (1 / 2 : ℝ) • (σ * σ)
 
 theorem halfSqVolatility_def (σ : HolderSpace α X ℝ) :
@@ -405,8 +430,8 @@ section SolutionSpotPDE
 variable {hα₀ : 0 < α} {hα₁ : α < 1} {a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ}
   {ha : ∃ lam : ℝ, 0 < lam ∧ ∀ p, lam ≤ a p}
 
-/-- The reconstructed price of `weightedLogSpotTerminalSolutionL` solves the spot pricing PDE on
-`(0, ∞) × [t₀, t₁]` with time derivative within `[t₀, t₁]`. -/
+/-- The reconstructed price of {name}`weightedLogSpotTerminalSolutionL` solves the spot pricing PDE
+on $`(0, \infty) \times [t_0, t_1]` with time derivative within $`[t_0, t_1]`. -/
 theorem pde_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL (g : CkHolderSpace 2 α ℝ ℝ)
     {s : ℝ} (hs : 0 < s) (t : Icc t₀ t₁) :
     derivWithin (weightedLogSpotPrice (weightedLogSpotTerminalSolutionL hα₀ hα₁ ht a r ha g) s)
@@ -420,9 +445,9 @@ theorem pde_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL (g : CkHolderS
     weightedLogSpotPricingOperatorL_weightedLogSpotTerminalSolutionL, HolderSpace.zero_apply,
     mul_zero]
 
-/-- Pre-maturity (`t ∈ [t₀, t₁)`) version of
-`pde_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL`, with time derivative within
-`[t₀, ∞)`. -/
+/-- Pre-maturity ($`t \in [t_0, t_1)`) version of
+{name}`pde_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL`, with time derivative within
+$`[t_0, \infty)`. -/
 theorem pde_weightedLogSpotPrice_Ici_weightedLogSpotTerminalSolutionL (g : CkHolderSpace 2 α ℝ ℝ)
     {s t : ℝ} (hs : 0 < s) (ht' : t ∈ Ico t₀ t₁) :
     derivWithin (weightedLogSpotPrice (weightedLogSpotTerminalSolutionL hα₀ hα₁ ht a r ha g) s)
@@ -439,8 +464,8 @@ theorem pde_weightedLogSpotPrice_Ici_weightedLogSpotTerminalSolutionL (g : CkHol
     weightedLogSpotPricingOperatorL_weightedLogSpotTerminalSolutionL, HolderSpace.zero_apply,
     mul_zero]
 
-/-- Open-horizon (`t ∈ (t₀, t₁)`) version of
-`pde_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL`, with ordinary time derivative. -/
+/-- Open-horizon ($`t \in (t_0, t_1)`) version of
+{name}`pde_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL`, with ordinary time derivative. -/
 theorem pde_weightedLogSpotPrice_Ioo_weightedLogSpotTerminalSolutionL (g : CkHolderSpace 2 α ℝ ℝ)
     {s t : ℝ} (hs : 0 < s) (ht' : t ∈ Ioo t₀ t₁) :
     deriv (weightedLogSpotPrice (weightedLogSpotTerminalSolutionL hα₀ hα₁ ht a r ha g) s) t +
@@ -456,8 +481,9 @@ theorem pde_weightedLogSpotPrice_Ioo_weightedLogSpotTerminalSolutionL (g : CkHol
     weightedLogSpotPricingOperatorL_weightedLogSpotTerminalSolutionL, HolderSpace.zero_apply,
     mul_zero]
 
-/-- Discounted linear-growth bound on `weightedLogSpotPrice (weightedLogSpotTerminalSolutionL ...)`
-when `r ≥ -γ` with `0 ≤ γ` and `|g y| ≤ M`. -/
+/-- Discounted linear-growth bound on
+{lean}`weightedLogSpotPrice (weightedLogSpotTerminalSolutionL hα₀ hα₁ ht a r ha g)` when
+$`r \ge -\gamma` with $`0 \le \gamma` and $`|g y| \le M`. -/
 theorem abs_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL_le_exp_mul_mul
     {γ M : ℝ} (hr : ∀ p, -γ ≤ r p) (hγ : 0 ≤ γ) {g : CkHolderSpace 2 α ℝ ℝ}
     (hg : ∀ y, |g y| ≤ M) {s : ℝ} (hs : 0 ≤ s) (t : Icc t₀ t₁) :
@@ -469,11 +495,13 @@ theorem abs_weightedLogSpotPrice_weightedLogSpotTerminalSolutionL_le_exp_mul_mul
     (by positivity)
 end SolutionSpotPDE
 
-/-- **Existence of classical linear-growth prices under log-spot coefficient regularity.** For
-`0 < α < 1`, `t₀ < t₁`, `0 < δ ≤ σ(s, t)² ≤ Λ`, log-spot `α`-Hölder / time `(α / 2)`-Hölder `σ`,
-time `(α / 2)`-Hölder `r`, and payoff `h` with `y ↦ h(e^y) / (1 + e^y)` equal to `g ∈ C_b^{2,α}`,
-there exists `u ∈ C_b^{2+α,1+α/2}` with terminal trace `g` whose price `weightedLogSpotPrice u`
-equals `h` at `t₁` and solves the spot PDE in all three time-derivative conventions. -/
+/-- *Existence of classical linear-growth prices under log-spot coefficient regularity.* For
+$`0 < \alpha < 1`, $`t_0 < t_1`, $`0 < \delta \le \sigma(s, t)^2 \le \Lambda`, log-spot
+{lean}`α`-Hölder / time $`(\alpha / 2)`-Hölder {lean}`σ`, time $`(\alpha / 2)`-Hölder {lean}`r`, and
+payoff {lean}`h` with $`y \mapsto h(e^y) / (1 + e^y)` equal to $`g \in C_b^{2,\alpha}`, there exists
+$`u \in C_b^{2+\alpha,1+\alpha/2}` with terminal trace {lean}`g` whose price
+{forward_lean}`weightedLogSpotPrice u` equals {lean}`h` at {lean}`t₁` and solves the spot PDE in all
+three time-derivative conventions. -/
 theorem exists_weightedLogSpotPrice_terminal_and_pde (hα₀ : 0 < α) (hα₁ : α < 1) (ht : t₀ < t₁)
     {δ Λ : ℝ} (hδ : 0 < δ) {K Hσ Hr : ℝ≥0} {σ : ℝ → ℝ → ℝ} {r h : ℝ → ℝ}
     {g : CkHolderSpace 2 α ℝ ℝ}
@@ -528,11 +556,11 @@ theorem exists_weightedLogSpotPrice_terminal_and_pde (hα₀ : 0 < α) (hα₁ :
       (ht := ht) (hα₀ := hα₀) (hα₁ := hα₁) (a := a) (r := rH) (ha := ha) g hs ht'
     rwa [ha_eval hs (Ioo_subset_Icc_self ht'), hr_eval (Ioo_subset_Icc_self ht')] at h
 
-/-- **Uniqueness of the reconstructed spot price in the classical linear-growth class.** On
-`[t₀, t₁]` (`t₀ < t₁`), for bounded `σ² ≤ Λ` and `|r| ≤ R` on `(t₀, t₁)`, any classical function
-`C` with `|C(s, t)| ≤ A (1 + s)` having the same pricing operator on `(0, ∞) × (t₀, t₁)` and the
-same terminal value at `t₁` on `(0, ∞)` as `weightedLogSpotPrice u` equals it on
-`(0, ∞) × [t₀, t₁]`. -/
+/-- *Uniqueness of the reconstructed spot price in the classical linear-growth class.* On
+$`[t_0, t_1]` ($`t_0 < t_1`), for bounded $`\sigma^2 \le \Lambda` and $`|r| \le R` on $`(t_0, t_1)`,
+any classical function {lean}`C` with $`|C(s, t)| \le A (1 + s)` having the same pricing operator on
+$`(0, \infty) \times (t_0, t_1)` and the same terminal value at {lean}`t₁` on $`(0, \infty)` as
+{lean}`weightedLogSpotPrice u` equals it on $`(0, \infty) \times [t_0, t_1]`. -/
 theorem eq_weightedLogSpotPrice_of_pde_of_terminal {Λ R A : ℝ} {σ : ℝ → ℝ → ℝ} {r : ℝ → ℝ}
     (u : ParabolicC2HolderSpace α ℝ ℝ ht) {C : ℝ → ℝ → ℝ}
     (hσ : ∀ ⦃s⦄, 0 < s → ∀ ⦃t⦄, t ∈ Ioo t₀ t₁ → σ s t ^ 2 ≤ Λ)

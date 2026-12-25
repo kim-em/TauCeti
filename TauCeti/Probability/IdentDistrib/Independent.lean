@@ -9,6 +9,8 @@ public import TauCeti.Probability.IdentDistrib.CondExp
 public import Mathlib.Probability.Independence.Conditional
 import TauCeti.Probability.Independence.Conditional
 
+set_option doc.verso true
+
 /-!
 # Joint conditional laws of conditionally independent variables
 
@@ -25,7 +27,7 @@ arbitrary.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, pp. 324–328.
 -/
 

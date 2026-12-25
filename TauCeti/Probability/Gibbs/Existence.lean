@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Probability.Gibbs.Closed
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and uniqueness of Gibbs measures by compactness
 
-Let `γ` be a quasilocal specification on a subshift `X` of configurations `I → S`, over a
-countable index set and a countable discrete alphabet. For a boundary condition `ω` and finite
-volumes `Λ` growing to all of `I`, every weak cluster point of the finite-volume Gibbs measures
-`γ_Λ (· | ω)` is Gibbs: if `μ` is a weak cluster point, then `μ γ_Δ = μ` for every finite `Δ`,
-because `γ_Λ γ_Δ = γ_Λ` once `Δ ⊆ Λ` and each DLR equation on a cylinder event is a weakly
-closed condition (`TauCeti.Specification.isGibbs_of_mapClusterPt`).
+Let $`\gamma` be a quasilocal specification on a subshift $`X` of configurations $`I \to S`, over a
+countable index set and a countable discrete alphabet. For a boundary condition $`\omega` and finite
+volumes $`\Lambda` growing to all of $`I`, every weak cluster point of the finite-volume Gibbs
+measures $`\gamma_{\Lambda} (\cdot | \omega)` is Gibbs: if $`\mu` is a weak cluster point, then
+$`\mu \gamma_{\Delta} = \mu` for every finite $`\Delta`, because
+$`\gamma_{\Lambda} \gamma_{\Delta} = \gamma_{\Lambda}` once $`\Delta \subseteq \Lambda` and each DLR
+equation on a cylinder event is a weakly closed condition
+({forward}`TauCeti.Specification.isGibbs_of_mapClusterPt`).
 
-For a finite alphabet the probability measures on `X` form a compact space, so a nonempty
-subshift carries a Gibbs probability measure
-(`TauCeti.Specification.exists_isGibbs_of_isQuasilocal`). Uniqueness is then insensitivity to
-the boundary condition: there is at most one Gibbs probability measure `μ` exactly when, for
-every boundary condition `ω` and every sequence of finite volumes `Λ_n` tending to `I`,
-`γ_{Λ_n} (C | ω) → μ(C)` for every cylinder event `C`
-(`TauCeti.Specification.isGibbs_unique_iff_tendsto`). One direction is the compactness argument;
-for the other, any Gibbs `ν` satisfies `ν(C) = ∫ γ_{Λ_n} (C | ω) dν(ω)`, which tends to `μ(C)`
-by dominated convergence (`TauCeti.Specification.IsGibbs.eq_of_ae_tendsto`).
+For a finite alphabet the probability measures on $`X` form a compact space, so a nonempty subshift
+carries a Gibbs probability measure
+({forward}`TauCeti.Specification.exists_isGibbs_of_isQuasilocal`). Uniqueness is then insensitivity
+to the boundary condition: there is at most one Gibbs probability measure $`\mu` exactly when, for
+every boundary condition $`\omega` and every sequence of finite volumes $`\Lambda_n` tending to
+$`I`, $`\gamma_{\Lambda_n} (C | \omega) \to \mu(C)` for every cylinder event $`C`
+({forward}`TauCeti.Specification.isGibbs_unique_iff_tendsto`). One direction is the compactness
+argument; for the other, any Gibbs $`\nu` satisfies
+$`\nu(C) = \int \gamma_{\Lambda_n} (C | \omega) \, d\nu(\omega)`, which tends to $`\mu(C)` by
+dominated convergence ({forward}`TauCeti.Specification.IsGibbs.eq_of_ae_tendsto`).
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Theorem 6.26, p. 284, and Lemma 6.30, p. 287.
-* D. Ruelle, *Thermodynamic Formalism*, 2nd ed., Cambridge University Press, 2004,
+* D. Ruelle, _Thermodynamic Formalism_, 2nd ed., Cambridge University Press, 2004,
   Theorem 1.9, p. 18.
 -/
 
@@ -45,9 +51,10 @@ namespace TauCeti.Specification
 variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace S] [MeasurableSpace S]
   {X : Subshift Γ I S} {γ : Specification X}
 
-/-- **Uniqueness from convergence of the finite-volume kernels.** If, along a sequence of finite
-volumes `Λ_n`, the masses `γ_{Λ_n} (C | ω)` of every cylinder event `C` converge to `μ(C)` for
-`ν`-almost every `ω`, then a Gibbs probability measure `ν` is `μ`. -/
+/-- *Uniqueness from convergence of the finite-volume kernels.* If, along a sequence of finite
+volumes $`\Lambda_n`, the masses $`\gamma_{\Lambda_n} (C | \omega)` of every cylinder event $`C`
+converge to $`\mu(C)` for {lean}`ν`-almost every $`\omega`, then a Gibbs probability measure
+{lean}`ν` is {lean}`μ`. -/
 theorem IsGibbs.eq_of_ae_tendsto {μ ν : Measure X} [IsProbabilityMeasure ν]
     (hν : γ.IsGibbs ν) (Λ : ℕ → Finset I)
     (h : ∀ (s : Finset I) (t : Set (s → S)), MeasurableSet t → ∀ᵐ ω ∂ν,
@@ -76,10 +83,10 @@ theorem IsGibbs.eq_of_ae_tendsto {μ ν : Measure X} [IsProbabilityMeasure ν]
 
 variable [Countable I] [DiscreteTopology S] [DiscreteMeasurableSpace S]
 
-/-- **Weak limit points of finite-volume Gibbs measures are Gibbs.** For a quasilocal
-specification on a subshift over a countable discrete alphabet, a boundary condition `ω` and
-finite volumes `Λ i` tending to `I` along a filter `l`, every weak cluster point of the
-finite-volume Gibbs measures `γ_{Λ i} (· | ω)` is a Gibbs measure. -/
+/-- *Weak limit points of finite-volume Gibbs measures are Gibbs.* For a quasilocal specification on
+a subshift over a countable discrete alphabet, a boundary condition {lean}`ω` and finite volumes
+$`\Lambda i` tending to {lean}`I` along a filter {lean}`l`, every weak cluster point of the
+finite-volume Gibbs measures $`\gamma_{\Lambda i} (\cdot | \omega)` is a Gibbs measure. -/
 theorem isGibbs_of_mapClusterPt [Countable S] (hγ : γ.IsQuasilocal) {ι : Type*}
     {l : Filter ι} {Λ : ι → Finset I} (hΛ : Tendsto Λ l atTop) (ω : X)
     {μ : ProbabilityMeasure X}
@@ -98,7 +105,7 @@ theorem isGibbs_of_mapClusterPt [Countable S] (hγ : γ.IsQuasilocal) {ι : Type
 
 variable [Finite S]
 
-/-- **Existence of Gibbs measures.** A quasilocal specification on a nonempty subshift over a
+/-- *Existence of Gibbs measures.* A quasilocal specification on a nonempty subshift over a
 countable index set and a finite alphabet has a Gibbs probability measure. -/
 theorem exists_isGibbs_of_isQuasilocal [Nonempty X] (hγ : γ.IsQuasilocal) :
     ∃ μ : Measure X, IsProbabilityMeasure μ ∧ γ.IsGibbs μ := by
@@ -107,9 +114,9 @@ theorem exists_isGibbs_of_isQuasilocal [Nonempty X] (hγ : γ.IsQuasilocal) :
   exact ⟨μ, inferInstance, isGibbs_of_mapClusterPt hγ tendsto_id _ hμ⟩
 
 /-- If a quasilocal specification on a subshift over a finite alphabet has at most the Gibbs
-probability measure `μ`, then for every boundary condition `ω` and finite volumes `Λ i` tending
-to `I` along a filter, the finite-volume Gibbs measures `γ_{Λ i} (· | ω)` converge weakly
-to `μ`. -/
+probability measure {lean}`μ`, then for every boundary condition {lean}`ω` and finite volumes
+$`\Lambda i` tending to {lean}`I` along a filter, the finite-volume Gibbs measures
+$`\gamma_{\Lambda i} (\cdot | \omega)` converge weakly to {lean}`μ`. -/
 theorem tendsto_toProbabilityMeasure_kernel_of_forall_eq (hγ : γ.IsQuasilocal)
     {μ : ProbabilityMeasure X}
     (huniq : ∀ ν : ProbabilityMeasure X, γ.IsGibbs (ν : Measure X) → ν = μ) {ι : Type*}
@@ -117,11 +124,11 @@ theorem tendsto_toProbabilityMeasure_kernel_of_forall_eq (hγ : γ.IsQuasilocal)
     Tendsto (fun i => (γ.kernel (Λ i) ω).toProbabilityMeasure) l (𝓝 μ) :=
   tendsto_nhds_of_unique_mapClusterPt fun _ hν => huniq _ (isGibbs_of_mapClusterPt hγ hΛ ω hν)
 
-/-- **Uniqueness of the Gibbs measure as boundary insensitivity.** For a quasilocal specification
-on a subshift over a countable index set and a finite alphabet, every Gibbs probability measure
-equals `μ` (on a nonempty subshift: `μ` is the only Gibbs probability measure) if and only if,
-for every boundary condition `ω` and every sequence of finite volumes `Λ_n` tending to `I`,
-`γ_{Λ_n} (C | ω) → μ(C)` for every cylinder event `C`. -/
+/-- *Uniqueness of the Gibbs measure as boundary insensitivity.* For a quasilocal specification on a
+subshift over a countable index set and a finite alphabet, every Gibbs probability measure equals
+{lean}`μ` (on a nonempty subshift: {lean}`μ` is the only Gibbs probability measure) if and only if,
+for every boundary condition $`\omega` and every sequence of finite volumes $`\Lambda_n` tending to
+{lean}`I`, $`\gamma_{\Lambda_n} (C | \omega) \to \mu(C)` for every cylinder event $`C`. -/
 theorem isGibbs_unique_iff_tendsto (hγ : γ.IsQuasilocal) (μ : Measure X) :
     (∀ ν : Measure X, IsProbabilityMeasure ν → γ.IsGibbs ν → ν = μ) ↔
       ∀ (ω : X) (Λ : ℕ → Finset I), Tendsto Λ atTop atTop →

@@ -9,13 +9,16 @@ public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Probability.ConditionalProbability
 public import TauCeti.Probability.Independence.BlockWindows
 import TauCeti.Probability.ConditionalProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Failure probabilities for cyclic windows of independent blocks
 
-A window consists of a starting block and its next `m` neighbours in `Fin n`, with addition
-wrapping at `n`. For disjoint blocks of independent coordinates with success probabilities
-at least `q`, the chance that some entire window fails is at most `n * (1 - q)^m` even
+A window consists of a starting block and its next $`m` neighbours in {forward_lean}`Fin n`, with
+addition wrapping at $`n`. For disjoint blocks of independent coordinates with success probabilities
+at least $`q`, the chance that some entire window fails is at most $`n \cdot (1 - q)^m` even
 conditional on an event that reads one coordinate.
 -/
 
@@ -29,9 +32,9 @@ namespace ProbabilityTheory
 variable {Ω ι : Type*} [MeasurableSpace Ω] {β : ι → Type*} [∀ i, MeasurableSpace (β i)]
   {μ : Measure Ω} {X : ∀ i, Ω → β i} {n m : ℕ}
 
-/-- The probability that `A` occurs and some cyclic window of `m + 1` blocks has no success is
-at most `P(A) * n * (1 - q)^m`. The event `A` reads one coordinate, which may lie outside
-all the blocks. -/
+/-- The probability that {lean}`A` occurs and some cyclic window of $`m + 1` blocks has no success
+is at most $`P(A) \cdot n \cdot (1 - q)^m`. The event {lean}`A` reads one coordinate, which may lie
+outside all the blocks. -/
 theorem iIndepFun.measureReal_inter_exists_cyclic_window_failure_le
     (hX : iIndepFun X μ) (hm : m + 1 ≤ n) {B : Fin n → Set ι} {E : Fin n → Set Ω}
     (hB : Pairwise (Function.onFun Disjoint B)) (hmX : ∀ j, ∀ k ∈ B j, Measurable (X k))
@@ -68,7 +71,7 @@ theorem iIndepFun.measureReal_inter_exists_cyclic_window_failure_le
     _ = _ := by simp [mul_left_comm]
 
 /-- Conditional on an event reading one coordinate, the chance that some cyclic window of
-`m + 1` blocks has no success is at most `n * (1 - q)^m`. The estimate includes the zero
+$`m + 1` blocks has no success is at most $`n \cdot (1 - q)^m`. The estimate includes the zero
 conditional measure when the conditioning event has probability zero. -/
 theorem iIndepFun.cond_real_exists_cyclic_window_failure_le
     (hX : iIndepFun X μ) (hm : m + 1 ≤ n) {B : Fin n → Set ι} {E : Fin n → Set Ω}

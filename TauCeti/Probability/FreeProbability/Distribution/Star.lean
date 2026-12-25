@@ -9,15 +9,17 @@ public import Mathlib.Algebra.Star.Pi
 public import TauCeti.Algebra.Star.StarPolynomial
 public import TauCeti.Probability.FreeProbability.Distribution.Basic
 
+set_option doc.verso true
+
 /-!
 # Star distributions
 
-The star distribution of a family `a` in a star algebra with a linear functional `φ` is the
-functional `p ↦ φ (p(a))` on noncommutative star polynomials. It records the moments of all
-ordered words in the variables and their adjoints, and it is exactly the joint algebraic
-distribution of the doubled family `StarPolynomial.withStar a` of the variables and their
-adjoints. Equality of star distributions is therefore equivalent to equality of all these word
-moments, including the empty word.
+The star distribution of a family $`a` in a star algebra with a linear functional $`\varphi` is the
+functional $`p \mapsto \varphi (p(a))` on noncommutative star polynomials. It records the moments of
+all ordered words in the variables and their adjoints, and it is exactly the joint algebraic
+distribution of the doubled family {name}`TauCeti.StarPolynomial.withStar` of $`a`, made of the
+variables and their adjoints. Equality of star distributions is therefore equivalent to equality of
+all these word moments, including the empty word.
 
 The transport formulas parallel those for joint distributions: star algebra homomorphisms,
 relabeling and subfamilies, adjoint families, and substitution of star polynomials. In particular,
@@ -27,12 +29,12 @@ distribution determines the joint algebraic distribution, and for selfadjoint fa
 carry the same information. For two functionals on the same algebra, equality of star
 distributions is equivalent to agreement on the generated star subalgebra.
 
-No positivity is built in: a functional that commutes with `star`, is nonnegative on elements
-`star x * x`, or is tracial transfers that property to its star distributions.
+No positivity is built in: a functional that commutes with {name}`star`, is nonnegative on elements
+$`\operatorname{star}(x) \cdot x`, or is tracial transfers that property to its star distributions.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 1.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 1.
 -/
 
 public section
@@ -45,8 +47,8 @@ variable {R A B ι κ : Type*} [CommSemiring R] [StarRing R]
   [Semiring A] [Algebra R A] [StarRing A] [StarModule R A]
   [Semiring B] [Algebra R B] [StarRing B] [StarModule R B]
 
-/-- The star distribution of `a` with respect to `φ`: evaluate a star polynomial at `a`, then
-apply `φ`. Normalization and positivity are separate conditions. -/
+/-- The star distribution of {lean}`a` with respect to {lean}`φ`: evaluate a star polynomial at
+{lean}`a`, then apply {lean}`φ`. Normalization and positivity are separate conditions. -/
 noncomputable def starDistribution (φ : A →ₗ[R] R) (a : ι → A) :
     StarPolynomial R ι →ₗ[R] R :=
   φ.comp (lift (R := R) a : StarPolynomial R ι →ₐ[R] A).toLinearMap
@@ -61,8 +63,8 @@ theorem starDistribution_def (φ : A →ₗ[R] R) (a : ι → A) :
 theorem starDistribution_apply (φ : A →ₗ[R] R) (a : ι → A) (p : StarPolynomial R ι) :
     starDistribution φ a p = φ (lift a p) := (rfl)
 
-/-- The star distribution of `a` is the joint algebraic distribution of the variables and their
-adjoints, read through the identification of star polynomials with the free algebra. -/
+/-- The star distribution of {lean}`a` is the joint algebraic distribution of the variables and
+their adjoints, read through the identification of star polynomials with the free algebra. -/
 theorem starDistribution_eq_jointDistribution_comp (φ : A →ₗ[R] R) (a : ι → A) :
     starDistribution φ a =
       (jointDistribution φ (withStar a)).comp (toFreeAlgebra R ι).toLinearMap := by
@@ -71,7 +73,7 @@ theorem starDistribution_eq_jointDistribution_comp (φ : A →ₗ[R] R) (a : ι 
 
 /-- Evaluating the star distribution on a word in the generators gives the ordered moment of
 the corresponding word in the variables and their adjoints. For the empty word this is
-`φ 1`. -/
+{lean}`φ 1`. -/
 theorem starDistribution_list_prod (φ : A →ₗ[R] R) (a : ι → A) (w : List (ι × Bool)) :
     starDistribution φ a (w.map (withStar (X (R := R)))).prod = φ (w.map (withStar a)).prod := by
   simp [map_list_prod, List.map_map, Function.comp_def]
@@ -199,14 +201,14 @@ theorem starDistribution_eq_iff_eqOn_adjoin {φ ψ : A →ₗ[R] R} {a : ι → 
     ext p
     simpa using h ⟨p, rfl⟩
 
-/-- A functional commuting with `star` has star distributions commuting with `star`. -/
+/-- A functional commuting with {name}`star` has star distributions commuting with {name}`star`. -/
 theorem starDistribution_star {φ : A →ₗ[R] R} (hφ : ∀ x, φ (star x) = star (φ x))
     (a : ι → A) (p : StarPolynomial R ι) :
     starDistribution φ a (star p) = star (starDistribution φ a p) := by
   simp [map_star, hφ]
 
-/-- A functional that is nonnegative on every `star x * x` has star distributions with the
-same property. -/
+/-- A functional that is nonnegative on every $`\operatorname{star}(x) \cdot x` has star
+distributions with the same property. -/
 theorem starDistribution_star_mul_self_nonneg [LE R] {φ : A →ₗ[R] R}
     (hφ : ∀ x, 0 ≤ φ (star x * x)) (a : ι → A) (p : StarPolynomial R ι) :
     0 ≤ starDistribution φ a (star p * p) := by

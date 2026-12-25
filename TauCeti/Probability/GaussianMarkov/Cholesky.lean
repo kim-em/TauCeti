@@ -12,32 +12,35 @@ public import TauCeti.Probability.Distributions.Gaussian.Coordinate
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Independence
 import TauCeti.Probability.Independence.Conditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning a Gaussian vector on its future through a factor of the precision
 
-Let `x ~ N(μ, Q⁻¹)` on `ι → ℝ`, where the sites `ι` are linearly ordered and the precision factors
-as `Q = L Lᵀ` with `L` lower triangular and invertible. The *future* of a site `i` is the set of
-sites `j > i`. Row `i` of `Lᵀ (x - μ)` reads
-`L_{ii} (x_i - μ_i) + ∑_{j > i} L_{ji} (x_j - μ_j) = z_i`, where `z = Lᵀ (x - μ)` is standard
-Gaussian, and `z_i` is independent of the future of `i` because `Lᵀ Q⁻¹ = L⁻¹` is lower
-triangular. Hence the conditional law of `x_i` given its future is
-`N(μ_i - L_{ii}⁻¹ ∑_{j > i} L_{ji} (x_j - μ_j), L_{ii}⁻²)`.
+Let $`x \sim N(\mu, Q^{-1})` on $`\iota \to \mathbb{R}`, where the sites $`\iota` are linearly
+ordered and the precision factors as $`Q = L L^T` with $`L` lower triangular and invertible. The
+_future_ of a site $`i` is the set of sites $`j > i`. Row $`i` of $`L^T (x - \mu)` reads
+$`L_{ii} (x_i - \mu_i) + \sum_{j > i} L_{ji} (x_j - \mu_j) = z_i`, where $`z = L^T (x - \mu)` is
+standard Gaussian, and $`z_i` is independent of the future of $`i` because $`L^T Q^{-1} = L^{-1}` is
+lower triangular. Hence the conditional law of $`x_i` given its future is
+$`N(\mu_i - L_{ii}^{-1} \sum_{j > i} L_{ji} (x_j - \mu_j), L_{ii}^{-2})`.
 
-For the lower Cholesky factor of `Q` this is the representation of a Gaussian Markov random field
-that sparse Cholesky sampling and evaluation work with: `x` is generated backwards from its last
+For the lower Cholesky factor of $`Q` this is the representation of a Gaussian Markov random field
+that sparse Cholesky sampling and evaluation work with: $`x` is generated backwards from its last
 coordinate, each coordinate given its successors.
 
 ## Main results
 
-* `TauCeti.Probability.condDistrib_gaussianLaw_future`: the conditional law of `x_i` given its
-  future, for any invertible lower-triangular `L` with `L Lᵀ = Q`.
-* `TauCeti.Probability.condDistrib_cholesky_future`: the same for the lower Cholesky factor
-  `TauCeti.cholesky` of a positive-definite precision (Rue–Held, Theorem 2.7).
+* {forward}`TauCeti.Probability.condDistrib_gaussianLaw_future`: the conditional law of $`x_i` given
+  its future, for any invertible lower-triangular $`L` with $`L L^T = Q`.
+* {forward}`TauCeti.Probability.condDistrib_cholesky_future`: the same for the lower Cholesky factor
+  {name}`TauCeti.cholesky` of a positive-definite precision (Rue–Held, Theorem 2.7).
 
 ## References
 
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Theorem 2.7, p. 35.
 -/
 
@@ -54,9 +57,9 @@ section Innovation
 
 variable {ι : Type*} [Fintype ι] {L Q : Matrix ι ι ℝ}
 
-/-- The innovation `z_i = (Lᵀ (x - μ))_i` of `x ~ N(μ, Q⁻¹)`, for invertible `L` with
-`Lᵀ Q⁻¹ = L⁻¹` and `Q⁻¹` positive semidefinite (both consequences of `L Lᵀ = Q`), is standard
-Gaussian. -/
+/-- The innovation $`z_i = (L^T (x - \mu))_i` of $`x \sim N(\mu, Q^{-1})`, for invertible {lean}`L`
+with $`L^T Q^{-1} = L^{-1}` and $`Q^{-1}` positive semidefinite (both consequences of $`L L^T = Q`),
+is standard Gaussian. -/
 private theorem hasLaw_innovation [DecidableEq ι] (hdet : IsUnit L.det)
     (hTQ : Lᵀ * Q⁻¹ = L⁻¹) (hS : Q⁻¹.PosSemidef) (μ : ι → ℝ) (i : ι) :
     HasLaw (fun x ↦ ∑ j, L j i * (x j - μ j)) (gaussianReal 0 1) (gaussianLaw μ Q⁻¹) := by
@@ -75,10 +78,10 @@ private theorem hasLaw_innovation [DecidableEq ι] (hdet : IsUnit L.det)
   rw [hfun]
   simpa only [inner_zero_right, WithLp.ofLp_toLp, hv, Real.toNNReal_one] using h
 
-/-- For lower-triangular invertible `L` with `Lᵀ Q⁻¹ = L⁻¹` and `Q⁻¹` positive semidefinite (both
-consequences of `L Lᵀ = Q`), the innovation `z_i = (Lᵀ (x - μ))_i` of `x ~ N(μ, Q⁻¹)` is
-independent of the coordinates `x_j`, `j > i`: their covariance `(Lᵀ Q⁻¹)_{ij} = (L⁻¹)_{ij}`
-vanishes. -/
+/-- For lower-triangular invertible {lean}`L` with $`L^T Q^{-1} = L^{-1}` and $`Q^{-1}` positive
+semidefinite (both consequences of $`L L^T = Q`), the innovation $`z_i = (L^T (x - \mu))_i` of
+$`x \sim N(\mu, Q^{-1})` is independent of the coordinates $`x_j`, $`j > i`: their covariance
+$`(L^T Q^{-1})_{ij} = (L^{-1})_{ij}` vanishes. -/
 private theorem indepFun_innovation_future [LinearOrder ι] (hL : L.IsLowerTriangular)
     (hdet : IsUnit L.det) (hTQ : Lᵀ * Q⁻¹ = L⁻¹) (hS : Q⁻¹.PosSemidef) (μ : ι → ℝ) (i : ι) :
     IndepFun (fun x ↦ ∑ j, L j i * (x j - μ j)) ({j | i < j} : Finset ι).restrict
@@ -111,10 +114,11 @@ end Innovation
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **Conditioning on the future.** Let the sites be linearly ordered and let `Q = L Lᵀ` with `L`
-lower triangular and invertible. Under `N(μ, Q⁻¹)`, the conditional law of `x_i` given the
-coordinates `x_j`, `j > i`, is `N(μ_i - L_{ii}⁻¹ ∑_{j > i} L_{ji} (x_j - μ_j), L_{ii}⁻²)`, almost
-everywhere for the law of those coordinates. -/
+/-- *Conditioning on the future.* Let the sites be linearly ordered and let $`Q = L L^T` with
+{lean}`L` lower triangular and invertible. Under $`N(\mu, Q^{-1})`, the conditional law of $`x_i`
+given the coordinates $`x_j`, $`j > i`, is
+$`N(\mu_i - L_{ii}^{-1} \sum_{j > i} L_{ji} (x_j - \mu_j), L_{ii}^{-2})`, almost everywhere for the
+law of those coordinates. -/
 theorem condDistrib_gaussianLaw_future {L Q : Matrix ι ι ℝ} (hL : L.IsLowerTriangular)
     (hdet : IsUnit L.det) (hLQ : L * Lᵀ = Q) (μ : ι → ℝ) (i : ι) :
     ∀ᵐ y ∂(gaussianLaw μ Q⁻¹).map ({j | i < j} : Finset ι).restrict,
@@ -162,11 +166,11 @@ theorem condDistrib_gaussianLaw_future {L Q : Matrix ι ι ℝ} (hL : L.IsLowerT
   ext
   simp [inv_pow, sq_nonneg]
 
-/-- **Conditioning on the future through the Cholesky factor** (Rue–Held, Theorem 2.7). Let `L`
-be the lower Cholesky factor of a positive-definite precision `Q` indexed by `Fin n`. Under
-`N(μ, Q⁻¹)`, the conditional law of `x_i` given the coordinates `x_j`, `j > i`, is
-`N(μ_i - L_{ii}⁻¹ ∑_{j > i} L_{ji} (x_j - μ_j), L_{ii}⁻²)`, almost everywhere for the law of those
-coordinates. -/
+/-- *Conditioning on the future through the Cholesky factor* (Rue–Held, Theorem 2.7). Let $`L` be
+the lower Cholesky factor of a positive-definite precision {lean}`Q` indexed by {lean}`Fin n`. Under
+$`N(\mu, Q^{-1})`, the conditional law of $`x_i` given the coordinates $`x_j`, $`j > i`, is
+$`N(\mu_i - L_{ii}^{-1} \sum_{j > i} L_{ji} (x_j - \mu_j), L_{ii}^{-2})`, almost everywhere for the
+law of those coordinates. -/
 theorem condDistrib_cholesky_future {n : ℕ} (Q : PosDefMatrix n) (μ : Fin n → ℝ) (i : Fin n) :
     ∀ᵐ y ∂(gaussianLaw μ Q.val⁻¹).map ({j | i < j} : Finset (Fin n)).restrict,
       condDistrib (fun x : Fin n → ℝ ↦ x i) ({j | i < j} : Finset (Fin n)).restrict

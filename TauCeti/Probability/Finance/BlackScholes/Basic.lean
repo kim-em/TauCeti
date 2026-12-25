@@ -10,71 +10,83 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TauCeti.Probability.Distributions.Gaussian.Smooth
 import TauCeti.Probability.Distributions.Tilted
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Black–Scholes call and put prices as risk-neutral expectations
 
-In the constant-coefficient Black–Scholes market with interest rate `r` and volatility `σ`, the
-spot price after a remaining maturity `τ ≥ 0`, started from spot `s`, has under the risk-neutral
-measure the law of
+In the constant-coefficient Black–Scholes market with interest rate $`r` and volatility $`\sigma`,
+the spot price after a remaining maturity $`\tau \ge 0`, started from spot $`s`, has under the
+risk-neutral measure the law of
 
-`S_τ = s * exp ((r - σ² / 2) * τ + σ * √τ * Z)`,  `Z ∼ N(0, 1)`.
+$`S_{\tau} = s \cdot \exp ((r - \sigma^2 / 2) \cdot \tau + \sigma \cdot \sqrt{\tau} \cdot Z)`,
+$`Z \sim N(0, 1)`.
 
-This file works in that standard Gaussian coordinate. It defines `S_τ` as a function of `Z`
-(`TauCeti.BlackScholes.terminalSpot`), the discounted risk-neutral expectation
-`exp (-r τ) * E[h (S_τ)]` of a payoff `h` (`TauCeti.BlackScholes.riskNeutralPrice`), and the
-closed-form Black–Scholes prices
+This file works in that standard Gaussian coordinate. It defines $`S_{\tau}` as a function of $`Z`
+({forward}`TauCeti.BlackScholes.terminalSpot`), the discounted risk-neutral expectation
+$`\exp(-r(\tau)) \cdot E[h(S_{\tau})]` of a payoff $`h`
+({forward}`TauCeti.BlackScholes.riskNeutralPrice`), and the closed-form Black–Scholes prices
 
-`C = s Φ(d₊) - K e^{-rτ} Φ(d₋)`,  `P = K e^{-rτ} Φ(-d₋) - s Φ(-d₊)`,
+$`C = s \Phi(d_+) - K e^{-r\tau} \Phi(d_-)`,  $`P = K e^{-r\tau} \Phi(-d_-) - s \Phi(-d_+)`,
 
-with `d₊ = (log (s / K) + (r + σ² / 2) τ) / (σ √τ)` and `d₋ = d₊ - σ √τ`, where `Φ` is the
-cumulative distribution function `cdf (gaussianReal 0 1)` of the standard Gaussian law.
+with $`d_+ = (\log (s / K) + (r + \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau})` and
+$`d_- = d_+ - \sigma \sqrt{\tau}`, where $`\Phi` is the cumulative distribution function
+$`\operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` of the standard Gaussian law.
 
-The main results identify the two: the risk-neutral price of the call payoff `(x - K)⁺` is `C`
-and that of the put payoff `(K - x)⁺` is `P`, for `s, K, σ, τ > 0`. Along the way the discounted
-stock has risk-neutral price `s`, and the closed forms satisfy put–call parity
-`C - P = s - K e^{-rτ}`.
+The main results identify the two: the risk-neutral price of the call payoff $`(x - K)^+` is $`C`
+and that of the put payoff $`(K - x)^+` is $`P`, for $`s, K, \sigma, \tau > 0`. Along the way the
+discounted stock has risk-neutral price $`s`, and the closed forms satisfy put–call parity
+$`C - P = s - K e^{-r\tau}`.
 
-The computation splits the call payoff on the in-the-money event `{-d₋ < Z}`. The strike part is
+The computation splits the call payoff on the in-the-money event $`\{-d_- < Z\}`. The strike part is
 a Gaussian tail; the stock part is an exponentially weighted Gaussian tail, which is evaluated by
-exponential tilting `N(0, 1) ↦ N(σ √τ, 1)`
-(`TauCeti.Probability.setIntegral_exp_mul_gaussianReal`), the change to the stock numéraire.
+exponential tilting $`N(0, 1) \mapsto N(\sigma \sqrt{\tau}, 1)`
+({name}`TauCeti.Probability.setIntegral_exp_mul_gaussianReal`), the change to the stock numéraire.
 
 ## Main declarations
 
-* `TauCeti.BlackScholes.terminalSpot` — the risk-neutral terminal spot as a function of the
+* {forward}`TauCeti.BlackScholes.terminalSpot` — the risk-neutral terminal spot as a function of the
   standard Gaussian coordinate.
-* `TauCeti.BlackScholes.riskNeutralPrice` — the discounted risk-neutral expectation of a payoff.
-* `TauCeti.BlackScholes.dPlus`, `TauCeti.BlackScholes.dMinus` — the Black–Scholes `d₊`, `d₋`.
-* `TauCeti.BlackScholes.dPlus_neg_volatility` — `d₊` is odd in the volatility.
-* `TauCeti.BlackScholes.mul_gaussianPDFReal_dPlus` — the density identity
-  `s φ(d₊) = K e^{-rτ} φ(d₋)`, where `φ` is the standard Gaussian density.
-* `TauCeti.BlackScholes.callPrice`, `TauCeti.BlackScholes.putPrice` — the closed-form prices.
-* `TauCeti.BlackScholes.callPrice_of_mul_sqrt_eq_zero`,
-  `TauCeti.BlackScholes.putPrice_of_mul_sqrt_eq_zero` — the call and put prices are
-  `(s - K e^{-rτ}) / 2` and `(K e^{-rτ} - s) / 2` when `σ √τ = 0`.
-* `TauCeti.BlackScholes.riskNeutralPrice_id` — the discounted stock is priced at `s`.
-* `TauCeti.BlackScholes.callPrice_sub_putPrice` — put–call parity.
-* `TauCeti.BlackScholes.callPrice_volatility_zero`,
-  `TauCeti.BlackScholes.putPrice_volatility_zero` — at `σ = 0` the closed-form formulas evaluate,
-  through Lean's convention `x / 0 = 0`, to `(s - K e^{-rτ}) / 2` and `(K e^{-rτ} - s) / 2`.
-* `TauCeti.BlackScholes.callPrice_strike_zero`,
-  `TauCeti.BlackScholes.putPrice_strike_zero` — at `K = 0` the closed-form formulas are linear in
-  the spot through Lean's convention `log (s / 0) = 0`.
-* `TauCeti.BlackScholes.riskNeutralPrice_call` — the risk-neutral price of a call is `callPrice`.
-* `TauCeti.BlackScholes.riskNeutralPrice_put` — the risk-neutral price of a put is `putPrice`.
-* `TauCeti.BlackScholes.callPrice_nonneg`, `TauCeti.BlackScholes.callPrice_le`,
-  `TauCeti.BlackScholes.putPrice_nonneg`, `TauCeti.BlackScholes.putPrice_le_mul_cdf`,
-  `TauCeti.BlackScholes.putPrice_le` — the no-arbitrage bounds `0 ≤ C ≤ s` and
-  `0 ≤ P ≤ K e^{-rτ} Φ(-d₋) ≤ K e^{-rτ}`.
-* `ContDiffAt.callPrice`, `ContDiffAt.putPrice` — smooth composition of the closed forms
-  with spot and remaining maturity wherever `s ≠ 0` and `τ > 0`.
+* {forward}`TauCeti.BlackScholes.riskNeutralPrice` — the discounted risk-neutral expectation of a
+  payoff.
+* {forward}`TauCeti.BlackScholes.dPlus`, {forward}`TauCeti.BlackScholes.dMinus` — the Black–Scholes
+  $`d_+`, $`d_-`.
+* {forward}`TauCeti.BlackScholes.dPlus_neg_volatility` — $`d_+` is odd in the volatility.
+* {forward}`TauCeti.BlackScholes.mul_gaussianPDFReal_dPlus` — the density identity
+  $`s \varphi(d_+) = K e^{-r\tau} \varphi(d_-)`, where $`\varphi` is the standard Gaussian density.
+* {forward}`TauCeti.BlackScholes.callPrice`, {forward}`TauCeti.BlackScholes.putPrice` — the
+  closed-form prices.
+* {forward}`TauCeti.BlackScholes.callPrice_of_mul_sqrt_eq_zero`,
+  {forward}`TauCeti.BlackScholes.putPrice_of_mul_sqrt_eq_zero` — the call and put prices are
+  $`(s - K e^{-r\tau}) / 2` and $`(K e^{-r\tau} - s) / 2` when $`\sigma \sqrt{\tau} = 0`.
+* {forward}`TauCeti.BlackScholes.riskNeutralPrice_id` — the discounted stock is priced at $`s`.
+* {forward}`TauCeti.BlackScholes.callPrice_sub_putPrice` — put–call parity.
+* {forward}`TauCeti.BlackScholes.callPrice_volatility_zero`,
+  {forward}`TauCeti.BlackScholes.putPrice_volatility_zero` — at $`\sigma = 0` the closed-form
+  formulas evaluate, through Lean's convention $`x / 0 = 0`, to $`(s - K e^{-r\tau}) / 2` and
+  $`(K e^{-r\tau} - s) / 2`.
+* {forward}`TauCeti.BlackScholes.callPrice_strike_zero`,
+  {forward}`TauCeti.BlackScholes.putPrice_strike_zero` — at $`K = 0` the closed-form formulas are
+  linear in the spot through Lean's convention $`\log (s / 0) = 0`.
+* {forward}`TauCeti.BlackScholes.riskNeutralPrice_call` — the risk-neutral price of a call is
+  {forward_lean (ns := TauCeti.BlackScholes)}`callPrice`.
+* {forward}`TauCeti.BlackScholes.riskNeutralPrice_put` — the risk-neutral price of a put is
+  {forward_lean (ns := TauCeti.BlackScholes)}`putPrice`.
+* {forward}`TauCeti.BlackScholes.callPrice_nonneg`, {forward}`TauCeti.BlackScholes.callPrice_le`,
+  {forward}`TauCeti.BlackScholes.putPrice_nonneg`,
+  {forward}`TauCeti.BlackScholes.putPrice_le_mul_cdf`, {forward}`TauCeti.BlackScholes.putPrice_le` —
+  the no-arbitrage bounds $`0 \le C \le s` and
+  $`0 \le P \le K e^{-r\tau} \Phi(-d_-) \le K e^{-r\tau}`.
+* {forward}`ContDiffAt.callPrice`, {forward}`ContDiffAt.putPrice` — smooth composition of the closed
+  forms with spot and remaining maturity wherever $`s \ne 0` and $`\tau > 0`.
 
 ## References
 
-* F. Black, M. Scholes, *The pricing of options and corporate liabilities*, J. Polit. Econ. 81
+* F. Black, M. Scholes, _The pricing of options and corporate liabilities_, J. Polit. Econ. 81
   (1973), 637–654.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.5.
 -/
 
@@ -90,13 +102,14 @@ variable {s r σ K τ : ℝ}
 
 /-! ### The risk-neutral terminal spot and the pricing functional -/
 
-/-- The risk-neutral spot price after remaining maturity `τ`, started from spot `s`, in a market
-with interest rate `r` and volatility `σ`, written as a function of a standard Gaussian
-coordinate `z`: `s * exp ((r - σ² / 2) * τ + σ * √τ * z)`. -/
+/-- The risk-neutral spot price after remaining maturity {lean}`τ`, started from spot {lean}`s`, in
+a market with interest rate {lean}`r` and volatility {lean}`σ`, written as a function of a standard
+Gaussian coordinate {lean}`z`:
+$`s \cdot \exp ((r - \sigma^2 / 2) \cdot \tau + \sigma \cdot \sqrt{\tau} \cdot z)`. -/
 def terminalSpot (s r σ τ z : ℝ) : ℝ :=
   s * exp ((r - σ ^ 2 / 2) * τ + σ * √τ * z)
 
-/-- Unfolding lemma for `terminalSpot`. -/
+/-- Unfolding lemma for {name}`terminalSpot`. -/
 theorem terminalSpot_def (s r σ τ z : ℝ) :
     terminalSpot s r σ τ z = s * exp ((r - σ ^ 2 / 2) * τ + σ * √τ * z) :=
   (rfl)
@@ -121,7 +134,7 @@ theorem measurable_terminalSpot (s r σ τ : ℝ) : Measurable (terminalSpot s r
   unfold terminalSpot
   fun_prop
 
-/-- The terminal spot as a constant times the exponential `exp (σ √τ z)`. -/
+/-- The terminal spot as a constant times the exponential $`\exp(\sigma(\sqrt{\tau}, z))`. -/
 private theorem terminalSpot_eq_mul_exp (s r σ τ z : ℝ) :
     terminalSpot s r σ τ z = s * exp ((r - σ ^ 2 / 2) * τ) * exp (σ * √τ * z) := by
   rw [terminalSpot_def, exp_add]
@@ -133,9 +146,9 @@ theorem integrable_terminalSpot (s r σ τ : ℝ) :
   rw [funext (terminalSpot_eq_mul_exp s r σ τ)]
   exact (integrable_exp_mul_gaussianReal (σ * √τ)).const_mul _
 
-/-- **Change to the stock numéraire.** Over any set `A` of Gaussian coordinates, the terminal
-spot integrates to its forward value `s * exp (r τ)` times the mass of `A` under the shifted law
-`N(σ √τ, 1)`. -/
+/-- *Change to the stock numéraire.* Over any set {lean}`A` of Gaussian coordinates, the terminal
+spot integrates to its forward value $`s \cdot \exp(r(\tau))` times the mass of {lean}`A` under the
+shifted law $`N(\sigma \sqrt{\tau}, 1)`. -/
 theorem setIntegral_terminalSpot (s r σ : ℝ) (hτ : 0 ≤ τ) (A : Set ℝ) :
     ∫ z in A, terminalSpot s r σ τ z ∂gaussianReal 0 1 =
       s * exp (r * τ) * (gaussianReal (σ * √τ) 1).real A := by
@@ -146,13 +159,14 @@ theorem setIntegral_terminalSpot (s r σ : ℝ) (hτ : 0 ≤ τ) (A : Set ℝ) :
   rw [← mul_assoc, mul_assoc s, ← exp_add]
   ring_nf
 
-/-- The discounted risk-neutral expectation `exp (-r τ) * E[h (S_τ)]` of a payoff `h` of the
-terminal spot `S_τ = terminalSpot s r σ τ Z`, `Z ∼ N(0, 1)`. For a non-integrable payoff the
-Bochner integral, and hence this value, is zero. -/
+/-- The discounted risk-neutral expectation $`\exp(-r(\tau)) \cdot E[h(S_{\tau})]` of a payoff
+{lean}`h` of the terminal spot $`S_{\tau} = \operatorname{terminalSpot}(s, r, \sigma, \tau, Z)`,
+$`Z \sim N(0, 1)`. For a non-integrable payoff the Bochner integral, and hence this value, is zero.
+-/
 def riskNeutralPrice (h : ℝ → ℝ) (s r σ τ : ℝ) : ℝ :=
   exp (-r * τ) * ∫ z, h (terminalSpot s r σ τ z) ∂gaussianReal 0 1
 
-/-- Unfolding lemma for `riskNeutralPrice`. -/
+/-- Unfolding lemma for {name}`riskNeutralPrice`. -/
 theorem riskNeutralPrice_def (h : ℝ → ℝ) (s r σ τ : ℝ) :
     riskNeutralPrice h s r σ τ =
       exp (-r * τ) * ∫ z, h (terminalSpot s r σ τ z) ∂gaussianReal 0 1 :=
@@ -178,7 +192,7 @@ theorem riskNeutralPrice_nonneg {h : ℝ → ℝ} (hh : ∀ x, 0 ≤ h x) (s r �
   exact mul_nonneg (exp_pos _).le (integral_nonneg fun z => hh _)
 
 /-- The stock itself, as a payoff, is priced at the current spot: the discounted risk-neutral
-expectation `exp (-r τ) * E[S_τ]` of the terminal spot equals `s`. -/
+expectation $`\exp(-r(\tau)) \cdot E[S_{\tau}]` of the terminal spot equals {lean}`s`. -/
 theorem riskNeutralPrice_id (s r σ : ℝ) (hτ : 0 ≤ τ) : riskNeutralPrice id s r σ τ = s := by
   simp only [riskNeutralPrice_def, id_eq]
   rw [← setIntegral_univ, setIntegral_terminalSpot s r σ hτ,
@@ -187,44 +201,46 @@ theorem riskNeutralPrice_id (s r σ : ℝ) (hτ : 0 ≤ τ) : riskNeutralPrice i
 
 /-! ### The Black–Scholes formulas -/
 
-/-- The Black–Scholes quantity `d₊ = (log (s / K) + (r + σ² / 2) τ) / (σ √τ)`. -/
+/-- The Black–Scholes quantity
+$`d_+ = (\log (s / K) + (r + \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau})`. -/
 def dPlus (s r σ K τ : ℝ) : ℝ :=
   (log (s / K) + (r + σ ^ 2 / 2) * τ) / (σ * √τ)
 
-/-- Unfolding lemma for `dPlus`. -/
+/-- Unfolding lemma for {name}`dPlus`. -/
 theorem dPlus_def (s r σ K τ : ℝ) :
     dPlus s r σ K τ = (log (s / K) + (r + σ ^ 2 / 2) * τ) / (σ * √τ) :=
   (rfl)
 
-/-- Changing the sign of the volatility changes the sign of `d₊`: `σ` enters `d₊` through `σ²` and
-through the factor `σ` of the denominator. -/
+/-- Changing the sign of the volatility changes the sign of $`d_+`: {lean}`σ` enters $`d_+` through
+$`\sigma^2` and through the factor {lean}`σ` of the denominator. -/
 theorem dPlus_neg_volatility (s r σ K τ : ℝ) : dPlus s r (-σ) K τ = -dPlus s r σ K τ := by
   rw [dPlus_def, dPlus_def, neg_sq, neg_mul, div_neg]
 
-/-- The Black–Scholes quantity `d₋ = d₊ - σ √τ`. -/
+/-- The Black–Scholes quantity $`d_- = d_+ - \sigma \sqrt{\tau}`. -/
 def dMinus (s r σ K τ : ℝ) : ℝ :=
   dPlus s r σ K τ - σ * √τ
 
-/-- Unfolding lemma for `dMinus`. -/
+/-- Unfolding lemma for {name}`dMinus`. -/
 theorem dMinus_def (s r σ K τ : ℝ) : dMinus s r σ K τ = dPlus s r σ K τ - σ * √τ :=
   (rfl)
 
-/-- The Gaussian coordinate `d₊` is jointly measurable in spot and remaining maturity. -/
+/-- The Gaussian coordinate $`d_+` is jointly measurable in spot and remaining maturity. -/
 theorem measurable_dPlus (r σ K : ℝ) :
     Measurable (fun p : ℝ × ℝ => dPlus p.1 r σ K p.2) := by
   simp only [dPlus_def]
   exact ((measurable_fst.div_const K).log.add
     (measurable_const.mul measurable_snd)).div (measurable_const.mul measurable_snd.sqrt)
 
-/-- The Gaussian coordinate `d₋` is jointly measurable in spot and remaining maturity. -/
+/-- The Gaussian coordinate $`d_-` is jointly measurable in spot and remaining maturity. -/
 theorem measurable_dMinus (r σ K : ℝ) :
     Measurable (fun p : ℝ × ℝ => dMinus p.1 r σ K p.2) := by
   simp only [dMinus_def]
   exact (measurable_dPlus r σ K).sub (measurable_const.mul measurable_snd.sqrt)
 
-/-- `d₋ = (log (s / K) + (r - σ² / 2) τ) / (σ √τ)`, for every `τ`: if `σ √τ ≠ 0` then `τ > 0`,
-since `√τ = 0` for `τ ≤ 0`. Lean subtlety: when `σ √τ = 0` (that is, `σ = 0` or `τ ≤ 0`) both sides
-are `0`, by Lean's convention `x / 0 = 0`. -/
+/-- $`d_- = (\log (s / K) + (r - \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau})`, for every {lean}`τ`:
+if $`\sigma \sqrt{\tau} \ne 0` then $`\tau > 0`, since $`\sqrt{\tau} = 0` for $`\tau \le 0`. Lean
+subtlety: when $`\sigma \sqrt{\tau} = 0` (that is, $`\sigma = 0` or $`\tau \le 0`) both sides are
+$`0`, by Lean's convention $`x / 0 = 0`. -/
 theorem dMinus_eq (s r σ K τ : ℝ) :
     dMinus s r σ K τ = (log (s / K) + (r - σ ^ 2 / 2) * τ) / (σ * √τ) := by
   rw [dMinus_def, dPlus_def]
@@ -235,8 +251,8 @@ theorem dMinus_eq (s r σ K τ : ℝ) :
     rw [eq_div_iff h, sub_mul, div_mul_cancel₀ _ h]
     linear_combination -1 * hsq
 
-/-- For `s, K > 0` and `σ √τ ≠ 0`, `d₋` vanishes exactly at the spot `K e^{(σ² / 2 - r) τ}`, where
-`d₊ = σ √τ`. -/
+/-- For $`s, K > 0` and $`\sigma \sqrt{\tau} \ne 0`, $`d_-` vanishes exactly at the spot
+$`K e^{(\sigma^2 / 2 - r) \tau}`, where $`d_+ = \sigma \sqrt{\tau}`. -/
 theorem dMinus_eq_zero_iff (hs : 0 < s) (hK : 0 < K) (hστ : σ * √τ ≠ 0) :
     dMinus s r σ K τ = 0 ↔ s = K * exp ((σ ^ 2 / 2 - r) * τ) := by
   rw [dMinus_eq, div_eq_zero_iff, or_iff_left hστ]
@@ -248,14 +264,15 @@ theorem dMinus_eq_zero_iff (hs : 0 < s) (hK : 0 < K) (hστ : σ * √τ ≠ 0) 
     rw [mul_div_cancel_left₀ _ hK.ne', log_exp]
     ring
 
-/-- For `s, K > 0` and `σ √τ ≠ 0`, `d₊ = σ √τ` exactly at the spot `K e^{(σ² / 2 - r) τ}`. -/
+/-- For $`s, K > 0` and $`\sigma \sqrt{\tau} \ne 0`, $`d_+ = \sigma \sqrt{\tau}` exactly at the spot
+$`K e^{(\sigma^2 / 2 - r) \tau}`. -/
 theorem dPlus_eq_mul_sqrt_iff (hs : 0 < s) (hK : 0 < K) (hστ : σ * √τ ≠ 0) :
     dPlus s r σ K τ = σ * √τ ↔ s = K * exp ((σ ^ 2 / 2 - r) * τ) := by
   rw [← dMinus_eq_zero_iff hs hK hστ, dMinus_def, sub_eq_zero]
 
 /-! ### The density identity -/
 
-/-- The standard Gaussian density at `d₋` is `φ(d₊) (s / K) e^{rτ}`. -/
+/-- The standard Gaussian density at $`d_-` is $`\varphi(d_+) (s / K) e^{r\tau}`. -/
 private theorem gaussianPDFReal_dMinus (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     gaussianPDFReal 0 1 (dMinus s r σ K τ) =
       gaussianPDFReal 0 1 (dPlus s r σ K τ) * (s / K) * exp (r * τ) := by
@@ -273,47 +290,50 @@ private theorem gaussianPDFReal_dMinus (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0
   rw [hexp]
   ring
 
-/-- The Black–Scholes density identity `s φ(d₊) = K e^{-rτ} φ(d₋)`, where `φ` is the standard
-Gaussian density. It expresses that `d₊² - d₋² = 2 (log (s / K) + r τ)`. -/
+/-- The Black–Scholes density identity $`s \varphi(d_+) = K e^{-r\tau} \varphi(d_-)`, where
+$`\varphi` is the standard Gaussian density. It expresses that
+$`d_+^2 - d_-^2 = 2 (\log (s / K) + r \tau)`. -/
 theorem mul_gaussianPDFReal_dPlus (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     s * gaussianPDFReal 0 1 (dPlus s r σ K τ) =
       K * exp (-r * τ) * gaussianPDFReal 0 1 (dMinus s r σ K τ) := by
   rw [gaussianPDFReal_dMinus hs hK hσ hτ, neg_mul, exp_neg]
   field_simp
 
-/-- The closed-form Black–Scholes price `s Φ(d₊) - K e^{-rτ} Φ(d₋)` of a European call with
-strike `K` and remaining maturity `τ`, where `Φ = cdf (gaussianReal 0 1)`. -/
+/-- The closed-form Black–Scholes price $`s \Phi(d_+) - K e^{-r\tau} \Phi(d_-)` of a European call
+with strike {lean}`K` and remaining maturity {lean}`τ`, where
+{forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 def callPrice (s r σ K τ : ℝ) : ℝ :=
   s * cdf (gaussianReal 0 1) (dPlus s r σ K τ) -
     K * exp (-r * τ) * cdf (gaussianReal 0 1) (dMinus s r σ K τ)
 
-/-- Unfolding lemma for `callPrice`. -/
+/-- Unfolding lemma for {name}`callPrice`. -/
 theorem callPrice_def (s r σ K τ : ℝ) :
     callPrice s r σ K τ = s * cdf (gaussianReal 0 1) (dPlus s r σ K τ) -
       K * exp (-r * τ) * cdf (gaussianReal 0 1) (dMinus s r σ K τ) :=
   (rfl)
 
-/-- Without a diffusion term (`σ √τ = 0`) both `d₊` and `d₋` vanish, and the call price is the
-affine function `(s - K e^{-rτ}) / 2` of the spot. -/
+/-- Without a diffusion term ($`\sigma \sqrt{\tau} = 0`) both $`d_+` and $`d_-` vanish, and the call
+price is the affine function $`(s - K e^{-r\tau}) / 2` of the spot. -/
 theorem callPrice_of_mul_sqrt_eq_zero (h : σ * √τ = 0) :
     callPrice s r σ K τ = (s - K * exp (-r * τ)) / 2 := by
   simp only [callPrice_def, dMinus_def, dPlus_def, h, div_zero, sub_zero,
     TauCeti.Probability.cdf_gaussianReal_self 0 one_ne_zero]
   ring
 
-/-- The closed-form Black–Scholes price `K e^{-rτ} Φ(-d₋) - s Φ(-d₊)` of a European put with
-strike `K` and remaining maturity `τ`, where `Φ = cdf (gaussianReal 0 1)`. -/
+/-- The closed-form Black–Scholes price $`K e^{-r\tau} \Phi(-d_-) - s \Phi(-d_+)` of a European put
+with strike {lean}`K` and remaining maturity {lean}`τ`, where
+{forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 def putPrice (s r σ K τ : ℝ) : ℝ :=
   K * exp (-r * τ) * cdf (gaussianReal 0 1) (-dMinus s r σ K τ) -
     s * cdf (gaussianReal 0 1) (-dPlus s r σ K τ)
 
-/-- Unfolding lemma for `putPrice`. -/
+/-- Unfolding lemma for {name}`putPrice`. -/
 theorem putPrice_def (s r σ K τ : ℝ) :
     putPrice s r σ K τ = K * exp (-r * τ) * cdf (gaussianReal 0 1) (-dMinus s r σ K τ) -
       s * cdf (gaussianReal 0 1) (-dPlus s r σ K τ) :=
   (rfl)
 
-/-- **Put–call parity** for the closed-form prices: `C - P = s - K e^{-rτ}`. -/
+/-- *Put–call parity* for the closed-form prices: $`C - P = s - K e^{-r\tau}`. -/
 theorem callPrice_sub_putPrice (s r σ K τ : ℝ) :
     callPrice s r σ K τ - putPrice s r σ K τ = s - K * exp (-r * τ) := by
   rw [callPrice_def, putPrice_def, TauCeti.Probability.cdf_gaussianReal_zero_one_neg,
@@ -325,46 +345,48 @@ theorem putPrice_eq_callPrice (s r σ K τ : ℝ) :
     putPrice s r σ K τ = callPrice s r σ K τ - s + K * exp (-r * τ) := by
   linear_combination -callPrice_sub_putPrice s r σ K τ
 
-/-- Without a diffusion term (`σ √τ = 0`) both `d₊` and `d₋` vanish, and the put price is the
-affine function `(K e^{-rτ} - s) / 2` of the spot. -/
+/-- Without a diffusion term ($`\sigma \sqrt{\tau} = 0`) both $`d_+` and $`d_-` vanish, and the put
+price is the affine function $`(K e^{-r\tau} - s) / 2` of the spot. -/
 theorem putPrice_of_mul_sqrt_eq_zero (h : σ * √τ = 0) :
     putPrice s r σ K τ = (K * exp (-r * τ) - s) / 2 := by
   rw [putPrice_eq_callPrice, callPrice_of_mul_sqrt_eq_zero h]
   ring
 
-/-- At `σ = 0` the closed-form call formula evaluates to `(s - K e^{-rτ}) / 2`: through Lean's
-convention `x / 0 = 0` both `d₊` and `d₋` are `0`. This is a value of the formula, not the price of
-a call on a stock without volatility (which is the discounted intrinsic value). -/
+/-- At $`\sigma = 0` the closed-form call formula evaluates to $`(s - K e^{-r\tau}) / 2`: through
+Lean's convention $`x / 0 = 0` both $`d_+` and $`d_-` are $`0`. This is a value of the formula, not
+the price of a call on a stock without volatility (which is the discounted intrinsic value). -/
 @[simp] theorem callPrice_volatility_zero (s r K τ : ℝ) :
     callPrice s r 0 K τ = (s - K * exp (-r * τ)) / 2 :=
   callPrice_of_mul_sqrt_eq_zero (zero_mul _)
 
-/-- At `σ = 0` the closed-form put formula evaluates to `(K e^{-rτ} - s) / 2`: through Lean's
-convention `x / 0 = 0` both `d₊` and `d₋` are `0`. This is a value of the formula, not the price of
-a put on a stock without volatility (which is the discounted intrinsic value). -/
+/-- At $`\sigma = 0` the closed-form put formula evaluates to $`(K e^{-r\tau} - s) / 2`: through
+Lean's convention $`x / 0 = 0` both $`d_+` and $`d_-` are $`0`. This is a value of the formula, not
+the price of a put on a stock without volatility (which is the discounted intrinsic value). -/
 @[simp] theorem putPrice_volatility_zero (s r K τ : ℝ) :
     putPrice s r 0 K τ = (K * exp (-r * τ) - s) / 2 :=
   putPrice_of_mul_sqrt_eq_zero (zero_mul _)
 
-/-- At `K = 0` the closed-form call formula evaluates to `s Φ(((r + σ² / 2) τ) / (σ √τ))`, linear
-in the spot: through Lean's convention `log (s / 0) = log 0 = 0`, `d₊` does not depend on the spot
-and the strike term vanishes. This is a value of the formula, not the price of a zero-strike call
-(which is `s` for `s ≥ 0`). -/
+/-- At $`K = 0` the closed-form call formula evaluates to
+$`s \Phi(((r + \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau}))`, linear in the spot: through Lean's
+convention $`\log (s / 0) = \log 0 = 0`, $`d_+` does not depend on the spot and the strike term
+vanishes. This is a value of the formula, not the price of a zero-strike call (which is {lean}`s`
+for $`s \ge 0`). -/
 @[simp] theorem callPrice_strike_zero (s r σ τ : ℝ) :
     callPrice s r σ 0 τ = s * cdf (gaussianReal 0 1) ((r + σ ^ 2 / 2) * τ / (σ * √τ)) := by
   rw [callPrice_def, dPlus_def, div_zero, log_zero, zero_add, zero_mul, zero_mul, sub_zero]
 
-/-- At `K = 0` the closed-form put formula evaluates to `-s Φ(-((r + σ² / 2) τ) / (σ √τ))`, linear
-in the spot: through Lean's convention `log (s / 0) = log 0 = 0`, `d₊` does not depend on the spot
-and the strike term vanishes. This is a value of the formula, not the price of a zero-strike put
-(which is `0` for `s ≥ 0`). -/
+/-- At $`K = 0` the closed-form put formula evaluates to
+$`-s \Phi(-((r + \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau}))`, linear in the spot: through Lean's
+convention $`\log (s / 0) = \log 0 = 0`, $`d_+` does not depend on the spot and the strike term
+vanishes. This is a value of the formula, not the price of a zero-strike put (which is $`0` for
+$`s \ge 0`). -/
 @[simp] theorem putPrice_strike_zero (s r σ τ : ℝ) :
     putPrice s r σ 0 τ = -(s * cdf (gaussianReal 0 1) (-((r + σ ^ 2 / 2) * τ / (σ * √τ)))) := by
   rw [putPrice_def, dPlus_def, div_zero, log_zero, zero_add, zero_mul, zero_mul, zero_sub]
 
 /-! ### Risk-neutral prices of calls and puts -/
 
-/-- The call finishes in the money exactly on the event `{-d₋ < Z}`. -/
+/-- The call finishes in the money exactly on the event $`\{-d_- < Z\}`. -/
 theorem lt_terminalSpot_iff (hs : 0 < s) (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 < τ) (z : ℝ) :
     K < terminalSpot s r σ τ z ↔ -dMinus s r σ K τ < z := by
   have ha : 0 < σ * √τ := mul_pos hσ (sqrt_pos.2 hτ)
@@ -376,14 +398,15 @@ theorem lt_terminalSpot_iff (hs : 0 < s) (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 < 
           log_div hs.ne' hK.ne']
         constructor <;> intro h <;> linarith
 
-/-- The strike leg of the call: the in-the-money event `{-d₋ < Z}` has probability `Φ(d₋)`. -/
+/-- The strike leg of the call: the in-the-money event $`\{-d_- < Z\}` has probability $`\Phi(d_-)`.
+-/
 private theorem measureReal_Ioi_neg_dMinus (s r σ K τ : ℝ) :
     (gaussianReal 0 1).real (Ioi (-dMinus s r σ K τ)) =
       cdf (gaussianReal 0 1) (dMinus s r σ K τ) := by
   simp [TauCeti.Probability.measureReal_Ioi_gaussianReal_eq_cdf _ one_ne_zero]
 
-/-- The stock leg of the call: on the in-the-money event `{-d₋ < Z}` the terminal spot integrates
-to `s e^{rτ} Φ(d₊)`. -/
+/-- The stock leg of the call: on the in-the-money event $`\{-d_- < Z\}` the terminal spot
+integrates to $`s e^{r\tau} \Phi(d_+)`. -/
 private theorem setIntegral_Ioi_neg_dMinus_terminalSpot (s r σ K : ℝ) (hτ : 0 ≤ τ) :
     ∫ z in Ioi (-dMinus s r σ K τ), terminalSpot s r σ τ z ∂gaussianReal 0 1 =
       s * exp (r * τ) * cdf (gaussianReal 0 1) (dPlus s r σ K τ) := by
@@ -392,8 +415,8 @@ private theorem setIntegral_Ioi_neg_dMinus_terminalSpot (s r σ K : ℝ) (hτ : 
   congr 2
   simp
 
-/-- **The Black–Scholes call formula.** The discounted risk-neutral expectation of the call payoff
-`(S_τ - K)⁺` is `s Φ(d₊) - K e^{-rτ} Φ(d₋)`. -/
+/-- *The Black–Scholes call formula.* The discounted risk-neutral expectation of the call payoff
+$`(S_{\tau} - K)^+` is $`s \Phi(d_+) - K e^{-r\tau} \Phi(d_-)`. -/
 theorem riskNeutralPrice_call (hs : 0 < s) (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 < τ) :
     riskNeutralPrice (fun x => (x - K)⁺) s r σ τ = callPrice s r σ K τ := by
   -- The payoff is `S_τ - K` on the in-the-money event `{-d₋ < Z}` and zero off it.
@@ -413,8 +436,8 @@ theorem riskNeutralPrice_call (hs : 0 < s) (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 
   have hexp : exp (-r * τ) * exp (r * τ) = 1 := by rw [← exp_add]; simp
   linear_combination (s * cdf (gaussianReal 0 1) (dPlus s r σ K τ)) * hexp
 
-/-- **The Black–Scholes put formula.** The discounted risk-neutral expectation of the put payoff
-`(K - S_τ)⁺` is `K e^{-rτ} Φ(-d₋) - s Φ(-d₊)`. -/
+/-- *The Black–Scholes put formula.* The discounted risk-neutral expectation of the put payoff
+$`(K - S_{\tau})^+` is $`K e^{-r\tau} \Phi(-d_-) - s \Phi(-d_+)`. -/
 theorem riskNeutralPrice_put (hs : 0 < s) (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 < τ) :
     riskNeutralPrice (fun x => (K - x)⁺) s r σ τ = putPrice s r σ K τ := by
   -- `(K - x)⁺ = (x - K)⁺ - (x - K)`, so put–call parity reduces the put to the call.
@@ -473,13 +496,13 @@ theorem callPrice_le (hs : 0 ≤ s) (hK : 0 ≤ K) : callPrice s r σ K τ ≤ s
     (cdf_nonneg (gaussianReal 0 1) (dMinus s r σ K τ))
   linarith
 
-/-- The Black–Scholes put price is at most its strike leg `K e^{-rτ} Φ(-d₋)`. -/
+/-- The Black–Scholes put price is at most its strike leg $`K e^{-r\tau} \Phi(-d_-)`. -/
 theorem putPrice_le_mul_cdf (hs : 0 ≤ s) :
     putPrice s r σ K τ ≤ K * exp (-r * τ) * cdf (gaussianReal 0 1) (-dMinus s r σ K τ) := by
   rw [putPrice_def]
   linarith [mul_nonneg hs (cdf_nonneg (gaussianReal 0 1) (-dPlus s r σ K τ))]
 
-/-- The Black–Scholes put price is at most the discounted strike `K e^{-rτ}`. -/
+/-- The Black–Scholes put price is at most the discounted strike $`K e^{-r\tau}`. -/
 theorem putPrice_le (hs : 0 ≤ s) (hK : 0 ≤ K) : putPrice s r σ K τ ≤ K * exp (-r * τ) :=
   (putPrice_le_mul_cdf hs).trans (mul_le_of_le_one_right (mul_nonneg hK (exp_pos _).le)
     (cdf_le_one _ _))
@@ -496,9 +519,9 @@ namespace ContDiffAt
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f g : E → ℝ} {x : E} {r σ K : ℝ}
 
-/-- The Black–Scholes normal argument is smooth under composition wherever the spot is nonzero
-and the remaining maturity is positive (the degenerate cases `σ = 0` and `K = 0` hold through the
-conventions `x / 0 = 0` and `log 0 = 0`). -/
+/-- The Black–Scholes normal argument is smooth under composition wherever the spot is nonzero and
+the remaining maturity is positive (the degenerate cases $`\sigma = 0` and $`K = 0` hold through the
+conventions $`x / 0 = 0` and $`\log 0 = 0`). -/
 @[fun_prop]
 theorem dPlus {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n f x) (hg : ContDiffAt ℝ n g x)
     (hs : f x ≠ 0) (hτ : 0 < g x) :

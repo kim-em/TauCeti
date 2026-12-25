@@ -13,51 +13,57 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
 import TauCeti.Probability.Finance.BlackScholes.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma and vega of convex claims
 
-A claim whose payoff `h` is convex in the spot has a price `C(s, t)` which is convex in the spot at
-every earlier time, and which increases with the volatility. In terms of the Greeks: the gamma
-`Γ = ∂²C/∂s²` and the vega `V = ∂C/∂σ` are nonnegative. These signs enter the first-order theory
-of feedback prices from dynamic hedging: the source of the first-order correction of a claim's
-price is minus its gamma times a weighted sum of the gammas of the hedged claims, and the
-first-order shift of the implied volatility is a ratio of integrals against the vega.
+A claim whose payoff $`h` is convex in the spot has a price $`C(s, t)` which is convex in the spot
+at every earlier time, and which increases with the volatility. In terms of the Greeks: the gamma
+$`\Gamma = \partial^2 C/\partial s^2` and the vega $`V = \partial C/\partial\sigma` are nonnegative.
+These signs enter the first-order theory of feedback prices from dynamic hedging: the source of the
+first-order correction of a claim's price is minus its gamma times a weighted sum of the gammas of
+the hedged claims, and the first-order shift of the implied volatility is a ratio of integrals
+against the vega.
 
 Both follow from the minimum principle for backward equations of pricing type
-(`TauCeti.Finance.nonneg_of_pde_nonpos_of_terminal_nonneg`), applied to the equations that the
+({name}`TauCeti.Finance.nonneg_of_pde_nonpos_of_terminal_nonneg`), applied to the equations that the
 Greeks satisfy, and neither uses a closed form for the price:
 
-* Differentiating the Black–Scholes equation `C_t + σ² s² / 2 C_ss + r (s C_s - C) = 0` twice in
-  the spot, for a volatility `σ(t)` and a rate `r(t)` depending only on time, gives the equation
-  `Γ_t + σ² s² / 2 Γ_ss + (2 σ² + r) s Γ_s + (σ² + r) Γ = 0` for the gamma
-  (`TauCeti.BlackScholes.pde_deriv_deriv_of_residual_eq_zero`). It has bounded coefficients, so
-  a gamma of two-ended polynomial growth which is nonnegative at maturity stays nonnegative
-  (`TauCeti.BlackScholes.deriv_deriv_nonneg_of_residual_eq_zero`); for a convex differentiable
-  payoff the gamma is nonnegative at maturity
-  (`TauCeti.BlackScholes.deriv_deriv_nonneg_of_convexOn`).
+* Differentiating the Black–Scholes equation
+  $`C_t + \frac{\sigma^2 s^2}{2} C_{ss} + r (s C_s - C) = 0` twice in the spot, for a volatility
+  $`\sigma(t)` and a rate $`r(t)` depending only on time, gives the equation
+  $`\Gamma_t + \frac{\sigma^2 s^2}{2} \Gamma_{ss} + (2 \sigma^2 + r) s \Gamma_s + (\sigma^2 + r) \Gamma = 0`
+  for the gamma ({forward}`TauCeti.BlackScholes.pde_deriv_deriv_of_residual_eq_zero`). It has
+  bounded coefficients, so a gamma of two-ended polynomial growth which is nonnegative at maturity
+  stays nonnegative ({forward}`TauCeti.BlackScholes.deriv_deriv_nonneg_of_residual_eq_zero`); for a
+  convex differentiable payoff the gamma is nonnegative at maturity
+  ({forward}`TauCeti.BlackScholes.deriv_deriv_nonneg_of_convexOn`).
 * Differentiating in the volatility gives the Black–Scholes equation for the vega with the source
-  `-σ s² Γ` (`TauCeti.BlackScholes.residual_deriv_eq_neg_mul_deriv_deriv`). For `σ ≥ 0` and
-  `Γ ≥ 0` the source is nonpositive, so a vega of two-ended polynomial growth which is
-  nonnegative at maturity, for instance zero when the payoff does not depend on the volatility,
-  stays nonnegative (`TauCeti.BlackScholes.deriv_volatility_nonneg_of_residual_eq_zero`).
+  $`-\sigma s^2 \Gamma` ({name}`TauCeti.BlackScholes.residual_deriv_eq_neg_mul_deriv_deriv`). For
+  $`\sigma \ge 0` and $`\Gamma \ge 0` the source is nonpositive, so a vega of two-ended polynomial
+  growth which is nonnegative at maturity, for instance zero when the payoff does not depend on the
+  volatility, stays nonnegative
+  ({forward}`TauCeti.BlackScholes.deriv_volatility_nonneg_of_residual_eq_zero`).
 
-The growth class `|u| ≤ A (s ^ p + s ^ (-p))` of the minimum principle contains gammas which blow
-up like `1 / s` at zero spot, so no condition at `s = 0` is imposed.
+The growth class $`|u| \le A (s^p + s^{-p})` of the minimum principle contains gammas which blow
+up like $`1 / s` at zero spot, so no condition at $`s = 0` is imposed.
 
 ## Main declarations
 
-* `TauCeti.BlackScholes.pde_deriv_deriv_of_residual_eq_zero`: the equation for the gamma.
-* `TauCeti.BlackScholes.deriv_deriv_nonneg_of_convexOn`: the gamma of a convex claim is
+* {forward}`TauCeti.BlackScholes.pde_deriv_deriv_of_residual_eq_zero`: the equation for the gamma.
+* {forward}`TauCeti.BlackScholes.deriv_deriv_nonneg_of_convexOn`: the gamma of a convex claim is
   nonnegative.
-* `TauCeti.BlackScholes.deriv_volatility_nonneg_of_residual_eq_zero`: the vega of a claim with
-  nonnegative gamma is nonnegative.
+* {forward}`TauCeti.BlackScholes.deriv_volatility_nonneg_of_residual_eq_zero`: the vega of a claim
+  with nonnegative gamma is nonnegative.
 
 ## References
 
 * R. Sircar, G. Papanicolaou, *General Black–Scholes models accounting for increased market
   volatility from hedging strategies*, Applied Mathematical Finance 5 (1998), 45–82, §4.
-* P. Wilmott, S. Howison, J. Dewynne, *The Mathematics of Financial Derivatives*, Cambridge
+* P. Wilmott, S. Howison, J. Dewynne, _The Mathematics of Financial Derivatives_, Cambridge
   University Press, 1995.
 -/
 
@@ -73,8 +79,9 @@ section Gamma
 
 variable {C : ℝ → ℝ → ℝ} {σ r : ℝ → ℝ} {t₀ T : ℝ}
 
-/-- Differentiating twice in the spot `x` an identity `e₀ + a x² d₂ + b (x d₁ - d₀) = 0` which
-holds near `s`, where `dₖ₊₁` is the derivative of `dₖ` and `eₖ₊₁` that of `eₖ`. -/
+/-- Differentiating twice in the spot $`x` an identity $`e_0 + a x^2 d_2 + b (x d_1 - d_0) = 0`
+which holds near {lean}`s`, where $`d_{k+1}` is the derivative of $`d_k` and $`e_{k+1}` that of
+$`e_k`. -/
 private theorem add_mul_add_mul_eq_zero_of_eventually {d₀ d₁ d₂ d₃ d₄ e₀ e₁ : ℝ → ℝ}
     {e₂ a b s : ℝ} (hd₀ : ∀ᶠ x in 𝓝 s, HasDerivAt d₀ (d₁ x) x)
     (hd₁ : ∀ᶠ x in 𝓝 s, HasDerivAt d₁ (d₂ x) x) (hd₂ : ∀ᶠ x in 𝓝 s, HasDerivAt d₂ (d₃ x) x)
@@ -99,12 +106,13 @@ private theorem add_mul_add_mul_eq_zero_of_eventually {d₀ d₁ d₂ d₃ d₄ 
   simp only [id] at this
   linear_combination this
 
-/-- **The equation for gamma.** If `C` is jointly `C⁴` and solves the Black–Scholes equation
-`C_t + σ(t)² s² / 2 C_ss + r(t) (s C_s - C) = 0` for `s > 0`, `t₀ < t < T`, with volatility `σ(t)`
-and rate `r(t)` depending only on time, then its gamma `Γ = C_ss` solves
-`Γ_t + σ(t)² s² / 2 Γ_ss + (2 σ(t)² + r(t)) s Γ_s + (σ(t)² + r(t)) Γ = 0` there. This is not the
-Black–Scholes equation: differentiating twice in the spot changes the first- and zeroth-order
-coefficients. -/
+/-- *The equation for gamma.* If {lean}`C` is jointly $`C^4` and solves the Black–Scholes equation
+$`C_t + \frac{\sigma(t)^2 s^2}{2} C_{ss} + r(t) (s C_s - C) = 0` for $`s > 0`, $`t_0 < t < T`, with
+volatility $`\sigma(t)` and rate $`r(t)` depending only on time, then its gamma $`\Gamma = C_{ss}`
+solves
+$`\Gamma_t + \frac{\sigma(t)^2 s^2}{2} \Gamma_{ss} + (2 \sigma(t)^2 + r(t)) s \Gamma_s + (\sigma(t)^2 + r(t)) \Gamma = 0`
+there. This is not the Black–Scholes equation: differentiating twice in the spot changes the first-
+and zeroth-order coefficients. -/
 theorem pde_deriv_deriv_of_residual_eq_zero
     (hC : ∀ ⦃s⦄, 0 < s → ∀ ⦃t⦄, t ∈ Ioo t₀ T → ContDiffAt ℝ 4 (Function.uncurry C) (s, t))
     (hpde : ∀ ⦃s⦄, 0 < s → ∀ ⦃t⦄, t ∈ Ioo t₀ T → residual (r t) (σ t) C s t = 0)
@@ -156,12 +164,12 @@ theorem pde_deriv_deriv_of_residual_eq_zero
   simp only [hg, iteratedFDerivAlong_nil, Function.uncurry_apply_pair]
   linear_combination hres
 
-/-- **Gamma stays nonnegative.** Let the volatility `σ(t)` and the rate `r(t)` satisfy `σ² ≤ Λ`
-and `|r| ≤ R` for `t₀ < t < T`, and let `C` be jointly `C⁴` and solve the Black–Scholes equation
-`C_t + σ(t)² s² / 2 C_ss + r(t) (s C_s - C) = 0` for `s > 0`, `t₀ < t < T`. If its gamma
-`Γ = C_ss` is continuous on `s > 0`, `t₀ ≤ t ≤ T`, satisfies the two-ended growth bound
-`-Γ ≤ A (s ^ p + s ^ (-p))` there, and is nonnegative at maturity, then `Γ ≥ 0` for `s > 0` and
-`t₀ ≤ t ≤ T`. -/
+/-- *Gamma stays nonnegative.* Let the volatility $`\sigma(t)` and the rate $`r(t)` satisfy
+$`\sigma^2 \le \Lambda` and $`|r| \le R` for $`t_0 < t < T`, and let {lean}`C` be jointly $`C^4` and
+solve the Black–Scholes equation $`C_t + \frac{\sigma(t)^2 s^2}{2} C_{ss} + r(t) (s C_s - C) = 0`
+for $`s > 0`, $`t_0 < t < T`. If its gamma $`\Gamma = C_{ss}` is continuous on $`s > 0`,
+$`t_0 \le t \le T`, satisfies the two-ended growth bound $`-\Gamma \le A (s^p + s^{-p})` there, and
+is nonnegative at maturity, then $`\Gamma \ge 0` for $`s > 0` and $`t_0 \le t \le T`. -/
 theorem deriv_deriv_nonneg_of_residual_eq_zero {Λ R A p : ℝ}
     (hσ : ∀ ⦃t⦄, t ∈ Ioo t₀ T → σ t ^ 2 ≤ Λ) (hr : ∀ ⦃t⦄, t ∈ Ioo t₀ T → |r t| ≤ R)
     (hC : ∀ ⦃s⦄, 0 < s → ∀ ⦃t⦄, t ∈ Ioo t₀ T → ContDiffAt ℝ 4 (Function.uncurry C) (s, t))
@@ -186,12 +194,14 @@ theorem deriv_deriv_nonneg_of_residual_eq_zero {Λ R A p : ℝ}
   · exact (((hC hs ht).contDiffAt_iterate_deriv_fst (m := 1) (k := 2) (by norm_num)).comp
       (f := fun u : ℝ ↦ (s, u)) t (by fun_prop)).differentiableAt one_ne_zero
 
-/-- **Gamma of a convex claim is nonnegative.** Let the volatility `σ(t)` and the rate `r(t)`
-satisfy `σ² ≤ Λ` and `|r| ≤ R` for `t₀ < t < T`, and let `C` be jointly `C⁴` and solve the
-Black–Scholes equation `C_t + σ(t)² s² / 2 C_ss + r(t) (s C_s - C) = 0` for `s > 0`,
-`t₀ < t < T`, with a payoff `C(·, T)` which is convex and differentiable on `s > 0`. If its gamma
-`Γ = C_ss` is continuous on `s > 0`, `t₀ ≤ t ≤ T` and satisfies the two-ended growth bound
-`-Γ ≤ A (s ^ p + s ^ (-p))` there, then `Γ ≥ 0` for `s > 0` and `t₀ ≤ t ≤ T`. -/
+/-- *Gamma of a convex claim is nonnegative.* Let the volatility $`\sigma(t)` and the rate $`r(t)`
+satisfy $`\sigma^2 \le \Lambda` and $`|r| \le R` for $`t_0 < t < T`, and let {lean}`C` be jointly
+$`C^4` and solve the Black–Scholes equation
+$`C_t + \frac{\sigma(t)^2 s^2}{2} C_{ss} + r(t) (s C_s - C) = 0` for $`s > 0`, $`t_0 < t < T`, with
+a payoff $`C(\cdot, T)` which is convex and differentiable on $`s > 0`. If its gamma
+$`\Gamma = C_{ss}` is continuous on $`s > 0`, $`t_0 \le t \le T` and satisfies the two-ended growth
+bound $`-\Gamma \le A (s^p + s^{-p})` there, then $`\Gamma \ge 0` for $`s > 0` and
+$`t_0 \le t \le T`. -/
 theorem deriv_deriv_nonneg_of_convexOn {Λ R A p : ℝ}
     (hσ : ∀ ⦃t⦄, t ∈ Ioo t₀ T → σ t ^ 2 ≤ Λ) (hr : ∀ ⦃t⦄, t ∈ Ioo t₀ T → |r t| ≤ R)
     (hC : ∀ ⦃s⦄, 0 < s → ∀ ⦃t⦄, t ∈ Ioo t₀ T → ContDiffAt ℝ 4 (Function.uncurry C) (s, t))
@@ -215,14 +225,15 @@ section Vega
 
 variable {C : ℝ → ℝ → ℝ → ℝ} {r : ℝ → ℝ} {σ t₀ T R A p : ℝ}
 
-/-- **Vega is nonnegative where gamma is.** Let `C(v, s, t)` be the price at volatility `v`, with
-a rate `r(t)` satisfying `|r| ≤ R` for `t₀ < t < T`, and let `σ ≥ 0`. Suppose that near every
-`(σ, s, t)` with `s > 0`, `t₀ < t < T` the family is jointly `C³` and solves the Black–Scholes
-equation with volatility `v` for `v` near `σ`, and that its gamma `∂ₛₛC(σ, ·, ·)` is nonnegative
-there. If the vega `V = ∂_v C(σ, ·, ·)` is continuous on `s > 0`, `t₀ ≤ t ≤ T`, satisfies the
-two-ended growth bound `-V ≤ A (s ^ p + s ^ (-p))` there and is nonnegative at maturity (for
-instance zero, when the payoff does not depend on the volatility), then `V ≥ 0` for `s > 0` and
-`t₀ ≤ t ≤ T`. -/
+/-- *Vega is nonnegative where gamma is.* Let $`C(v, s, t)` be the price at volatility $`v`, with a
+rate $`r(t)` satisfying $`|r| \le R` for $`t_0 < t < T`, and let $`\sigma \ge 0`. Suppose that near
+every $`(\sigma, s, t)` with $`s > 0`, $`t_0 < t < T` the family is jointly $`C^3` and solves the
+Black–Scholes equation with volatility $`v` for $`v` near {lean}`σ`, and that its gamma
+$`\partial_{ss} C(\sigma, \cdot, \cdot)` is nonnegative there. If the vega
+$`V = \partial_v C(\sigma, \cdot, \cdot)` is continuous on $`s > 0`, $`t_0 \le t \le T`, satisfies
+the two-ended growth bound $`-V \le A (s^p + s^{-p})` there and is nonnegative at maturity (for
+instance zero, when the payoff does not depend on the volatility), then $`V \ge 0` for $`s > 0` and
+$`t_0 \le t \le T`. -/
 theorem deriv_volatility_nonneg_of_residual_eq_zero (hσ : 0 ≤ σ)
     (hr : ∀ ⦃t⦄, t ∈ Ioo t₀ T → |r t| ≤ R)
     (hC : ∀ ⦃s⦄, 0 < s → ∀ ⦃t⦄, t ∈ Ioo t₀ T →

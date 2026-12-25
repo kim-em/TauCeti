@@ -8,42 +8,48 @@ module
 public import TauCeti.Probability.Finance.Arbitrage
 public import TauCeti.Probability.BrownianMotion.Geometric.Basic
 public import TauCeti.Probability.BrownianMotion.Girsanov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No arbitrage with simple strategies in the Black–Scholes market
 
-The Black–Scholes market on the horizon `[0, T]` has a stock
-`S_t = s exp ((μ - σ² / 2) t + σ W_t)` driven by a Brownian motion `W` relative to a filtration
-`ℱ` under the physical measure `P`, and a bond `β_t = e^{r t}`. With the market price of risk
-`κ = (μ - r) / σ`, the risk-neutral measure is `Q = P.tilted (-κ W_T ·)`, whose density with
-respect to `P` is `exp (-κ W_T - κ² T / 2)`. It has the same null sets as `P`.
+The Black–Scholes market on the horizon $`[0, T]` has a stock
+$`S_t = s \exp ((\mu - \sigma^2 / 2) t + \sigma W_t)` driven by a Brownian motion $`W` relative to a
+filtration $`\mathcal{F}` under the physical measure $`P`, and a bond $`\beta_t = e^{r t}`. With the
+market price of risk $`\kappa = (\mu - r) / \sigma`, the risk-neutral measure is $`Q`, the measure
+{name}`MeasureTheory.Measure.tilted` of $`P` by $`-\kappa W_T`, whose density with respect to $`P`
+is $`\exp(-\kappa(W_T) - \kappa^2(T) / 2)`. It has the same null sets as $`P`.
 
-Up to the horizon the discounted stock `S_t / β_t` is a `Q`-martingale
-(`condExp_discounted_geometricBrownianMotion_tilted`): by Girsanov's theorem the stock is the
-geometric Brownian motion with drift `r` driven by the `Q`-Brownian motion `W_t + κ t`. Along
-trading dates up to `T` this gives the martingale hypotheses of the general results of
-`TauCeti.Probability.Finance.Arbitrage`
-(`stronglyMeasurable_integrable_condExp_discounted_geometricBrownianMotion_tilted`), which then
-apply to every self-financing simple strategy trading at dates up to `T` whose stock holdings
-`a j` are chosen at the start of their intervals and whose trades in the discounted stock have
-`Q`-integrable gains:
+Up to the horizon the discounted stock $`S_t / \beta_t` is a $`Q`-martingale
+({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.condExp_discounted_geometricBrownianMotion_tilted)}`condExp_discounted_geometricBrownianMotion_tilted`):
+by Girsanov's theorem the stock is the geometric Brownian motion with drift $`r` driven by the
+$`Q`-Brownian motion $`W_t + \kappa t`. Along trading dates up to $`T` this gives the martingale
+hypotheses of the general results of {module}`TauCeti.Probability.Finance.Arbitrage`
+({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.stronglyMeasurable_integrable_condExp_discounted_geometricBrownianMotion_tilted)}`stronglyMeasurable_integrable_condExp_discounted_geometricBrownianMotion_tilted`),
+which then apply to every self-financing simple strategy trading at dates up to $`T` whose stock
+holdings $`a(j)` are chosen at the start of their intervals and whose trades in the discounted stock
+have $`Q`-integrable gains:
 
-* no such strategy is an arbitrage under `P` (`not_isArbitrage_geometricBrownianMotion`);
-* if moreover its discounted initial cost is `Q`-integrable and known at the first trading date,
-  its discounted wealth `V_{τ k} / β_{τ k}` at each trading date `τ k` is
-  `E_Q[V / β_{τ_last} | ℱ (τ k)]`, where `V` is its terminal wealth at the last trading date
-  `τ_last` (`condExp_discounted_wealth_geometricBrownianMotion`), so the terminal wealth
-  determines the wealth at every trading date.
+* no such strategy is an arbitrage under $`P`
+  ({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.not_isArbitrage_geometricBrownianMotion)}`not_isArbitrage_geometricBrownianMotion`);
+* if moreover its discounted initial cost is $`Q`-integrable and known at the first trading date,
+  its discounted wealth $`V_{\tau k} / \beta_{\tau k}` at each trading date $`\tau k` is
+  $`E_Q[V / \beta_{\tau_{\mathrm{last}}} \mid \mathcal{F}(\tau k)]`, where $`V` is its terminal
+  wealth at the last trading date $`\tau_{\mathrm{last}}`
+  ({forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.condExp_discounted_wealth_geometricBrownianMotion)}`condExp_discounted_wealth_geometricBrownianMotion`),
+  so the terminal wealth determines the wealth at every trading date.
 
 General self-financing strategies, whose gains are stochastic integrals, are not treated here.
 
-All declarations are in the namespace `TauCeti.Probability.IsFilteredPreBrownianReal`.
+All declarations are in the namespace {name}`TauCeti.Probability.IsFilteredPreBrownianReal`.
 
 ## References
 
 * J. M. Harrison, S. R. Pliska, *Martingales and stochastic integrals in the theory of continuous
   trading*, Stochastic Process. Appl. 11 (1981), 215–260, §2–§3.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.4 and §5.4.3.
 -/
 
@@ -59,17 +65,18 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {W : ℝ≥0 → Ω → ℝ} {σ : ℝ} {T : ℝ≥0}
 
-/-- Up to the horizon `T`, the stock is integrable under the risk-neutral measure
-`P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`. -/
+/-- Up to the horizon {lean}`T`, the stock is integrable under the risk-neutral measure
+$`P` tilted by $`-\kappa W_T`, $`\kappa = (\mu - r) / \sigma`. -/
 theorem integrable_geometricBrownianMotion_tilted (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : σ ≠ 0) {t : ℝ≥0} (htT : t ≤ T) :
     Integrable (geometricBrownianMotion s μ σ W t) (P.tilted fun ω ↦ -((μ - r) / σ) * W T ω) := by
   simp_rw [funext (geometricBrownianMotion_eq_riskNeutral s μ r hσ htT (W := W))]
   exact (hW.sub_mul_min_tilted_mul_eval _ T).integrable_geometricBrownianMotion s r σ t
 
-/-- **The discounted stock is a risk-neutral martingale.** For `u ≤ t ≤ T`, the conditional
-expectation given `ℱ u` of the discounted stock `S_t / e^{r t}` under the risk-neutral measure
-`P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`, is the discounted stock `S_u / e^{r u}`. -/
+/-- *The discounted stock is a risk-neutral martingale.* For $`u \le t \le T`, the conditional
+expectation given {lean}`ℱ u` of the discounted stock $`S_t / e^{r t}` under the risk-neutral
+measure $`P` tilted by $`-\kappa W_T`, $`\kappa = (\mu - r) / \sigma`, is the discounted stock
+$`S_u / e^{r u}`. -/
 theorem condExp_discounted_geometricBrownianMotion_tilted (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : σ ≠ 0) {u t : ℝ≥0} (hut : u ≤ t) (htT : t ≤ T) :
     (P.tilted fun ω ↦ -((μ - r) / σ) * W T ω)[
@@ -81,11 +88,13 @@ theorem condExp_discounted_geometricBrownianMotion_tilted (hW : IsFilteredPreBro
   exact ((hW.sub_mul_min_tilted_mul_eval _ T).martingale_discounted_geometricBrownianMotion
     s r σ).condExp_ae_eq hut
 
-/-- **The discounted stock is a risk-neutral martingale along trading dates.** For dates
-`τ 0 ≤ ⋯ ≤ τ n ≤ T`, the discounted stock `S / β`, `β_t = e^{r t}`, is `ℱ (τ j)`-measurable and
-integrable under the risk-neutral measure `Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`, at each
-date `τ j`, and `E_Q[S_{τ (j + 1)} / β_{τ (j + 1)} | ℱ (τ j)] = S_{τ j} / β_{τ j}`. These are the
-martingale hypotheses of `TauCeti.Finance.IsSelfFinancing.not_isArbitrage`. -/
+/-- *The discounted stock is a risk-neutral martingale along trading dates.* For dates
+$`\tau 0 \le \cdots \le \tau n \le T`, the discounted stock $`S / \beta`, $`\beta_t = e^{r t}`, is
+$`\mathcal{F}(\tau j)`-measurable and integrable under the risk-neutral measure
+$`Q = P.\operatorname{tilted}(\omega \mapsto -\kappa W_T(\omega))`,
+$`\kappa = (\mu - r) / \sigma`, at each date $`\tau j`, and
+$`E_Q[S_{\tau (j + 1)} / \beta_{\tau (j + 1)} \mid \mathcal{F}(\tau j)] = S_{\tau j} / \beta_{\tau j}`.
+These are the martingale hypotheses of {name}`TauCeti.Finance.IsSelfFinancing.not_isArbitrage`. -/
 theorem stronglyMeasurable_integrable_condExp_discounted_geometricBrownianMotion_tilted
     (hW : IsFilteredPreBrownianReal ℱ W P) (s μ r : ℝ) (hσ : σ ≠ 0) {τ : ℕ → ℝ≥0} {n : ℕ}
     (hτ : MonotoneOn τ (Set.Iic n)) (hτT : τ n ≤ T) :
@@ -108,12 +117,13 @@ theorem stronglyMeasurable_integrable_condExp_discounted_geometricBrownianMotion
   · exact hW.condExp_discounted_geometricBrownianMotion_tilted s μ r hσ
       (hτ (Set.mem_Iic.2 hj.le) (Set.mem_Iic.2 hj) (Nat.le_succ j)) (hτT' (j + 1) hj)
 
-/-- **No arbitrage with simple strategies in the Black–Scholes market.** Let the stock have drift
-`μ` and volatility `σ ≠ 0`, let the bond be `e^{r t}`, and let `Q = P.tilted (-κ W_T ·)`,
-`κ = (μ - r) / σ`, be the risk-neutral measure for the horizon `T`. No self-financing simple
-strategy trading at dates `τ 0 ≤ ⋯ ≤ τ (n + 1) ≤ T`, whose stock holdings `a j` are chosen at
-`τ j` and whose trades in the discounted stock have `Q`-integrable gains, is an arbitrage under
-`P`. -/
+/-- *No arbitrage with simple strategies in the Black–Scholes market.* Let the stock have drift
+{lean}`μ` and volatility $`\sigma \ne 0`, let the bond be $`e^{r t}`, and let $`Q`, the measure
+{name}`MeasureTheory.Measure.tilted` of $`P` by $`-\kappa W_T`, $`\kappa = (\mu - r) / \sigma`, be
+the risk-neutral measure for the horizon {lean}`T`. No self-financing simple strategy trading at
+dates $`\tau 0 \le \cdots \le \tau (n + 1) \le T`, whose stock holdings $`a(j)` are chosen at
+$`\tau j` and whose trades in the discounted stock have $`Q`-integrable gains, is an arbitrage under
+{lean}`P`. -/
 theorem not_isArbitrage_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : σ ≠ 0) {τ : ℕ → ℝ≥0} {n : ℕ} {a b : ℕ → Ω → ℝ}
     (h : IsSelfFinancing τ (n + 1) a b (geometricBrownianMotion s μ σ W) fun t _ ↦ exp (r * t))
@@ -137,11 +147,11 @@ theorem not_isArbitrage_geometricBrownianMotion (hW : IsFilteredPreBrownianReal 
     (fun _ _ _ ↦ exp_pos _) hXm hXi hX ha
     (fun j hj ↦ by simpa only [Pi.mul_def, Pi.sub_def, Pi.div_def] using hint j hj)
 
-/-- **The wealth of a simple strategy in the Black–Scholes market.** Under the hypotheses of
-`TauCeti.Probability.IsFilteredPreBrownianReal.not_isArbitrage_geometricBrownianMotion`, if moreover
-the discounted initial cost is integrable under `Q` and known at `τ 0`, then for every `k ≤ n` the
-discounted cost of the portfolio formed at `τ k` is the risk-neutral conditional expectation given
-`ℱ (τ k)` of the discounted terminal wealth. -/
+/-- *The wealth of a simple strategy in the Black–Scholes market.* Under the hypotheses of
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.not_isArbitrage_geometricBrownianMotion`, if
+moreover the discounted initial cost is integrable under $`Q` and known at {lean}`τ 0`, then for
+every $`k \le n` the discounted cost of the portfolio formed at {lean}`τ k` is the risk-neutral
+conditional expectation given {lean}`ℱ (τ k)` of the discounted terminal wealth. -/
 theorem condExp_discounted_wealth_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : σ ≠ 0) {τ : ℕ → ℝ≥0} {n k : ℕ} {a b : ℕ → Ω → ℝ}
     (h : IsSelfFinancing τ (n + 1) a b (geometricBrownianMotion s μ σ W) fun t _ ↦ exp (r * t))

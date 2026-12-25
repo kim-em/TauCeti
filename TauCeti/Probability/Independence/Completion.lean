@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import TauCeti.Probability.Process.Filtration.AmbientNullAugmentation
 import TauCeti.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 
+set_option doc.verso true
+
 /-!
 # Independence and completion
 
@@ -50,7 +52,7 @@ theorem Indep.eventuallyMeasurableSpace_left (h : Indep m₁ m₂ P) :
     Indep (eventuallyMeasurableSpace m₁ (ae P)) m₂ P :=
   h.symm.eventuallyMeasurableSpace_right.symm
 
-/-- Replacing the map in the first `comap` sigma-algebra by an almost-everywhere equal map
+/-- Replacing the map in the first {name}`comap` sigma-algebra by an almost-everywhere equal map
 preserves independence. -/
 theorem Indep.comap_congr_left {α : Type*} [MeasurableSpace α] {f g : Ω → α}
     (h : Indep (.comap f inferInstance) m₂ P) (hfg : f =ᵐ[P] g) :
@@ -59,7 +61,7 @@ theorem Indep.comap_congr_left {α : Type*} [MeasurableSpace α] {f g : Ω → �
     rw [TauCeti.eventuallyMeasurableSpace_comap_congr f g hfg]
     exact le_eventuallyMeasurableSpace
 
-/-- Replacing the map in the second `comap` sigma-algebra by an almost-everywhere equal map
+/-- Replacing the map in the second {name}`comap` sigma-algebra by an almost-everywhere equal map
 preserves independence. -/
 theorem Indep.comap_congr_right {α : Type*} [MeasurableSpace α] {f g : Ω → α}
     (h : Indep m₁ (.comap f inferInstance) P) (hfg : f =ᵐ[P] g) :

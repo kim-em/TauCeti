@@ -14,9 +14,9 @@ set_option doc.verso true
 /-!
 # A nonrecurrent Markov exchangeable process
 
-The deterministic path `false, true, true, …` is a Markov chain and hence Markov exchangeable,
-but it visits {name}`false` only once. Thus recurrence is a genuine additional hypothesis in the
-Diaconis–Freedman representation theorem.
+The deterministic path {name}`false`, {name}`true`, {name}`true`, … is a Markov chain and hence
+Markov exchangeable, but it visits {name}`false` only once. Thus recurrence is a genuine additional
+hypothesis in the Diaconis–Freedman representation theorem.
 
 ## References
 
@@ -38,8 +38,9 @@ namespace Probability
 
 section AbsorbedWalk
 
-/-- The deterministic path `false, true, true, …`, on the one-point sample space. It is the
-Markov chain that leaves {name}`false` at time $`1` and is then absorbed at {name}`true`. -/
+/-- The deterministic path {name}`false`, {name}`true`, {name}`true`, …, on the one-point sample
+space. It is the Markov chain that leaves {name}`false` at time $`1` and is then absorbed at
+{name}`true`. -/
 def absorbedWalk : ℕ → Unit → Bool := fun n _ => decide (n ≠ 0)
 
 @[simp]
@@ -96,7 +97,9 @@ theorem absorbedWalk_markovExchangeable :
 
 /-- *The absorbed walk is not recurrent*: it visits {name}`false` only at time $`0`. Together with
 {name}`absorbedWalk_markovExchangeable` this shows that recurrence is a genuine extra hypothesis on
-a Markov exchangeable process, in contrast with `Exchangeable.recurrent`. -/
+a Markov exchangeable process, in contrast with
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.Basic")}`TauCeti.Probability.Exchangeable.recurrent`.
+-/
 theorem not_recurrent_absorbedWalk : ¬ Recurrent (Measure.dirac ()) absorbedWalk := by
   intro h
   rw [recurrent_def, MeasureTheory.ae_dirac_eq, Filter.eventually_pure] at h

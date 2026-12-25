@@ -14,6 +14,8 @@ import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Bounded biorthogonal tests for integrable coordinates
 
@@ -24,20 +26,20 @@ coordinate is one, and independence makes the
 other pairings vanish. Each test has the smallest possible essential supremum among all tests
 whose pairing with its coordinate is one.
 
-These tests recover coefficients of finite random sums at the `L¹` endpoint without requiring
+These tests recover coefficients of finite random sums at the $`L^1` endpoint without requiring
 a second moment. The construction works over the real or complex field and for arbitrary
-index sets. The tests constructed here satisfy `TauCeti.BiorthogonalAt` at exponent one. That
+index sets. The tests constructed here satisfy {name}`TauCeti.BiorthogonalAt` at exponent one. That
 structure, recording the conjugate-exponent integrability and moment identities needed for
-coefficient duality, its Kronecker-delta lemma `TauCeti.BiorthogonalAt.integral_mul_conj`, and
-the characterization of linear independence in `Lᵖ` are all in
-`TauCeti.MeasureTheory.Function.Lp.Biorthogonal.Basic`.
+coefficient duality, its Kronecker-delta lemma {name}`TauCeti.BiorthogonalAt.integral_mul_conj`, and
+the characterization of linear independence in $`L^p` are all in
+{module}`TauCeti.MeasureTheory.Function.Lp.Biorthogonal.Basic`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.4 and its proof, pp. 29–33.
 
-The norm-minimality argument uses `TauCeti.enorm_integral_smul_le`.
+The norm-minimality argument uses {name}`TauCeti.enorm_integral_smul_le`.
 -/
 
 public noncomputable section

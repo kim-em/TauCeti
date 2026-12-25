@@ -8,43 +8,49 @@ module
 public import TauCeti.Probability.GaltonWatson.Kernel
 public import TauCeti.MeasureTheory.Measure.Tilted
 public import Mathlib.Probability.Distributions.Poisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tilted law of a weight sequence
 
-For weights `w : ℕ → ℝ≥0∞` and `t ∈ [0, ∞]`, let `Φ(t) = ∑ w_k t^k`. The *tilted law*
-`TauCeti.Probability.tiltedLaw w t` is the measure on `ℕ` with mass `w_k t^k / Φ(t)` at `k`. When
-`0 < Φ(t) < ∞` it is a probability measure and an offspring law for Bienaymé–Galton–Watson (BGW)
-trees. If additionally `0 < t < ∞`, then for sizes with positive conditioning probability its
-size-conditioned BGW trees are the simply generated trees of `w` (Janson, Lemmas 4.1 and 4.2);
-that identification needs simply generated laws and is not part of this file.
+For weights $`w : \mathbb{N} \to \mathbb{R}\ge0\infty` and $`t \in [0, \infty]`, let
+$`\Phi(t) = \sum w_k t^k`. The _tilted law_ {forward_lean}`TauCeti.Probability.tiltedLaw w t` is the
+measure on $`\mathbb{N}` with mass $`w_k t^k / \Phi(t)` at $`k`. When $`0 < \Phi(t) < \infty` it is
+a probability measure and an offspring law for Bienaymé–Galton–Watson (BGW) trees. If additionally
+$`0 < t < \infty`, then for sizes with positive conditioning probability its size-conditioned BGW
+trees are the simply generated trees of $`w` (Janson, Lemmas 4.1 and 4.2); that identification needs
+simply generated laws and is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.Probability.tiltedLaw w t`: the law `k ↦ w_k t^k / Φ(t)`; it is the zero measure when
-  `Φ(t)` is `0` or `∞`.
-* `TauCeti.Probability.tiltedLaw_def`: the defining sum-of-Dirac-masses formula.
-* `TauCeti.Probability.tiltedLaw_singleton`: the mass of the law at a singleton.
+* {forward_lean}`TauCeti.Probability.tiltedLaw w t`: the law $`k \mapsto w_k t^k / \Phi(t)`; it is
+  the zero measure when $`\Phi(t)` is $`0` or $`\infty`.
+* {forward}`TauCeti.Probability.tiltedLaw_def`: the defining sum-of-Dirac-masses formula.
+* {forward}`TauCeti.Probability.tiltedLaw_singleton`: the mass of the law at a singleton.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_tiltedLaw`: for `0 < Φ(t) < ∞` it is a probability
-  measure.
-* `TauCeti.Probability.offspringMean_tiltedLaw`: its mean is the series
-  `Ψ(t) = ∑ k w_k t^k / Φ(t)` in `[0, ∞]` (Janson, (3.6) and (4.9)). It may be `∞` when `Φ(t)` is
-  finite, for instance for `w_k = (k + 1)⁻²` at `t = 1`, where no derivative of `Φ` exists.
-* `TauCeti.Probability.tiltedLaw_eq_tilted`: for finite weights and `t > 0`, it is Mathlib's
-  exponential tilt `Measure.tilted` of the weight measure `∑ w_k δ_k` by `k ↦ k log t`.
-* `TauCeti.Probability.tiltedLaw_inv_factorial`: the weights `1/k!` tilted at `r` give the
-  Poisson law of rate `r`.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_tiltedLaw`: for $`0 < \Phi(t) < \infty` it is a
+  probability measure.
+* {forward}`TauCeti.Probability.offspringMean_tiltedLaw`: its mean is the series
+  $`\Psi(t) = \sum k w_k t^k / \Phi(t)` in $`[0, \infty]` (Janson, (3.6) and (4.9)). It may be
+  $`\infty` when $`\Phi(t)` is finite, for instance for $`w_k = (k + 1)^{-2}` at $`t = 1`, where no
+  derivative of $`\Phi` exists.
+* {forward}`TauCeti.Probability.tiltedLaw_eq_tilted`: for finite weights and $`t > 0`, it is
+  Mathlib's exponential tilt {name (full := MeasureTheory.Measure.tilted)}`Measure.tilted` of the
+  weight measure $`\sum w_k \delta_k` by $`k \mapsto k \log t`.
+* {forward}`TauCeti.Probability.tiltedLaw_inv_factorial`: the weights $`1/k!` tilted at $`r` give
+  the Poisson law of rate $`r`.
 
 ## References
 
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, Probability Surveys 9 (2012), (3.6), Lemmas 4.1 and 4.2, pp. 7–11.
 * Ported in part from random-trees-lean v1.0.1 (I. Kortchemski), modules
-  `BGW.Probability.WeightedFinite` (laws of normalized weights) and
-  `BGW.Probability.BridgeConvergence.TiltedA2` (exponentially tilted step laws).
+  BGW.Probability.WeightedFinite (laws of normalized weights) and
+  BGW.Probability.BridgeConvergence.TiltedA2 (exponentially tilted step laws).
 -/
 
 public section
@@ -56,23 +62,24 @@ open scoped ENNReal NNReal Nat
 
 namespace TauCeti.Probability
 
-/-- The tilted law of the weights `w` at `t`: the measure on `ℕ` with mass `w_k t^k / Φ(t)` at
-`k`, where `Φ(t) = ∑ w_j t^j`. It is the zero measure when `Φ(t)` is `0` or `∞`. -/
+/-- The tilted law of the weights {lean}`w` at {lean}`t`: the measure on $`\mathbb{N}` with mass
+$`w_k t^k / \Phi(t)` at $`k`, where $`\Phi(t) = \sum w_j t^j`. It is the zero measure when
+$`\Phi(t)` is $`0` or $`\infty`. -/
 def tiltedLaw (w : ℕ → ℝ≥0∞) (t : ℝ≥0∞) : Measure ℕ :=
   Measure.sum fun k ↦ (w k * t ^ k / ∑' j, w j * t ^ j) • Measure.dirac k
 
-/-- The defining formula of `tiltedLaw`. -/
+/-- The defining formula of {name}`tiltedLaw`. -/
 theorem tiltedLaw_def (w : ℕ → ℝ≥0∞) (t : ℝ≥0∞) :
     tiltedLaw w t =
       Measure.sum fun k ↦ (w k * t ^ k / ∑' j, w j * t ^ j) • Measure.dirac k := (rfl)
 
-/-- The mass of the tilted law at `k` is `w_k t^k / Φ(t)`. -/
+/-- The mass of the tilted law at {lean}`k` is $`w_k t^k / \Phi(t)`. -/
 @[simp]
 theorem tiltedLaw_singleton (w : ℕ → ℝ≥0∞) (t : ℝ≥0∞) (k : ℕ) :
     tiltedLaw w t {k} = w k * t ^ k / ∑' j, w j * t ^ j := by
   rw [tiltedLaw_def, Measure.sum_smul_dirac_singleton]
 
-/-- When `0 < Φ(t) < ∞`, the tilted law is a probability measure. -/
+/-- When $`0 < \Phi(t) < \infty`, the tilted law is a probability measure. -/
 theorem isProbabilityMeasure_tiltedLaw (w : ℕ → ℝ≥0∞) {t : ℝ≥0∞}
     (hΦ : ∑' k, w k * t ^ k ≠ 0) (hΦ' : ∑' k, w k * t ^ k ≠ ∞) :
     IsProbabilityMeasure (tiltedLaw w t) := by
@@ -81,16 +88,17 @@ theorem isProbabilityMeasure_tiltedLaw (w : ℕ → ℝ≥0∞) {t : ℝ≥0∞}
   simp only [div_eq_mul_inv]
   rw [ENNReal.tsum_mul_right, ENNReal.mul_inv_cancel hΦ hΦ']
 
-/-- The mean of the tilted law is the series `Ψ(t) = ∑ k w_k t^k / Φ(t)` in `[0, ∞]`. It needs no
-hypothesis, and may be `∞` while `Φ(t)` is finite. -/
+/-- The mean of the tilted law is the series $`\Psi(t) = \sum k w_k t^k / \Phi(t)` in
+$`[0, \infty]`. It needs no hypothesis, and may be $`\infty` while $`\Phi(t)` is finite. -/
 theorem offspringMean_tiltedLaw (w : ℕ → ℝ≥0∞) (t : ℝ≥0∞) :
     (tiltedLaw w t).offspringMean = (∑' k, k * w k * t ^ k) / ∑' k, w k * t ^ k := by
   rw [Measure.offspringMean_eq_tsum]
   simp only [tiltedLaw_singleton, div_eq_mul_inv, ← mul_assoc]
   rw [ENNReal.tsum_mul_right]
 
-/-- For finite weights and `t > 0`, the tilted law is Mathlib's exponential tilt of the weight
-measure `∑ w_k δ_k` by `k ↦ k log t`. When `Φ(t) = ∞` both sides are the zero measure. -/
+/-- For finite weights and $`t > 0`, the tilted law is Mathlib's exponential tilt of the weight
+measure $`\sum w_k \delta_k` by $`k \mapsto k \log t`. When $`\Phi(t) = \infty` both sides are the
+zero measure. -/
 theorem tiltedLaw_eq_tilted (w : ℕ → ℝ≥0) {t : ℝ} (ht : 0 < t) :
     tiltedLaw (fun k ↦ w k) (ENNReal.ofReal t) =
       (Measure.sum fun k ↦ (w k : ℝ≥0∞) • Measure.dirac k).tilted
@@ -140,8 +148,8 @@ theorem tiltedLaw_eq_tilted (w : ℕ → ℝ≥0) {t : ℝ} (ht : 0 < t) :
     rw [hΦ, tsum_eq_zero_of_not_summable hs]
     simp
 
-/-- The weights `1/k!` tilted at `r` give the Poisson law of rate `r`, since `Φ(r) = e^r`. At
-`r = 0` both sides are the point mass at `0`. -/
+/-- The weights $`1/k!` tilted at {lean}`r` give the Poisson law of rate {lean}`r`, since
+$`\Phi(r) = e^r`. At $`r = 0` both sides are the point mass at $`0`. -/
 theorem tiltedLaw_inv_factorial (r : ℝ≥0) :
     tiltedLaw (fun k ↦ ((k ! : ℝ≥0∞))⁻¹) r = poissonMeasure r := by
   have hterm (k : ℕ) : ((k ! : ℝ≥0∞))⁻¹ * (r : ℝ≥0∞) ^ k =

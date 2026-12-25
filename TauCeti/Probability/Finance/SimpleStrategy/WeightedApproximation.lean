@@ -10,6 +10,8 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.Lebesgue.Subsequence
 import Mathlib.MeasureTheory.Measure.WithDensityFinite
 
+set_option doc.verso true
+
 /-!
 # Pathwise weighted approximation of stock holdings
 
@@ -21,19 +23,20 @@ mass is required; neither is required to have finite expectation. The approximat
 remain measurable at the left trading endpoints for the original filtration.
 
 For stock diffusion gains the weight is the squared diffusion coefficient. For drift gains,
-one can use the weight `|D| / (1 + |H|)`; weighted Cauchy–Schwarz then controls the drift L¹
-error using the finite pathwise integral of `(1 + |H|) |D|`. Adding these two weights permits
+one can use the weight $`|D| / (1 + |H|)`; weighted Cauchy–Schwarz then controls the drift L¹
+error using the finite pathwise integral of $`(1 + |H|) |D|`. Adding these two weights permits
 one sequence of elementary holdings to control both stock-gains terms.
 
-The construction restricts to sample events on which the total weighted mass and energy are
-bounded, trims the resulting finite measures to the predictable sigma algebra, and uses
-`Filtration.exists_simpleHolding_eLpNorm_sub_lt`. Subsequence extraction gives almost-sure
-convergence of the pathwise errors. These sample events need not be known at time zero:
-they are used only to measure approximation errors, never to gate the holdings.
+The construction restricts to sample events on which the total weighted mass and energy are bounded,
+trims the resulting finite measures to the predictable sigma algebra, and uses
+{name (full := MeasureTheory.Filtration.exists_simpleHolding_eLpNorm_sub_lt)}`Filtration.exists_simpleHolding_eLpNorm_sub_lt`.
+Subsequence extraction gives almost-sure convergence of the pathwise errors. These sample events
+need not be known at time zero: they are used only to measure approximation errors, never to gate
+the holdings.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 

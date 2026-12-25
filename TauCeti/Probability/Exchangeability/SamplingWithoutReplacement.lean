@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Exchangeability.ExchangeableAtMonotone
 public import TauCeti.Probability.PopulationSampling.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite exchangeability as sampling without replacement
@@ -15,31 +18,36 @@ This file identifies every shorter marginal of a finite exchangeable process wit
 without replacement from its observed finite population.
 
 The general sampling laws and their collision bounds live in
-`TauCeti.Probability.PopulationSampling.Finite`. Given a population law `ρ : Measure (κ → α)`,
-`sampleWithoutReplacement ρ` first draws `x ∼ ρ`, independently draws a uniform injective
-selection `k : ι → κ`, and returns `x ∘ k`.
+{module}`TauCeti.Probability.PopulationSampling.Finite`. Given a population law
+$`\rho : \operatorname{Measure}(\kappa \to \alpha)`,
+$`\operatorname{sampleWithoutReplacement}(\rho)` first draws $`x \sim \rho`, independently draws a
+uniform injective selection $`k : \iota \to \kappa`, and returns $`x \circ k`.
 
-The main theorem says that if the first `n` coordinates of a process are exchangeable, then
-sampling `m ≤ n` entries without replacement from that random `n`-tuple has exactly the original
-`m`-prefix law. This is the representation half of the finite de Finetti argument: the companion
+The main theorem says that if the first $`n` coordinates of a process are exchangeable, then
+sampling $`m \le n` entries without replacement from that random $`n`-tuple has exactly the original
+$`m`-prefix law. This is the representation half of the finite de Finetti argument: the companion
 with-replacement law is the product of the empirical measure, and the collision estimate in
-`TauCeti.Probability.UniformSampling` then controls their difference.
+{module}`TauCeti.Probability.UniformSampling` then controls their difference.
 
-The proof averages the exchangeable law over all injective selections. Every selection has the
-same law by `ExchangeableAt.blockLaw_eq_prefixLaw_of_injective`, so the average has that law too.
+The proof averages the exchangeable law over all injective selections. Every selection has the same
+law by
+{name (full := TauCeti.Probability.ExchangeableAt.blockLaw_eq_prefixLaw_of_injective)}`ExchangeableAt.blockLaw_eq_prefixLaw_of_injective`,
+so the average has that law too.
 
 ## Main declarations
 
-* `ExchangeableAt.sampleWithoutReplacement_eq_prefixLaw` — the finite exchangeable
-  without-replacement representation.
+* {forward (full := TauCeti.Probability.ExchangeableAt.sampleWithoutReplacement_eq_prefixLaw)}`ExchangeableAt.sampleWithoutReplacement_eq_prefixLaw`
+  — the finite exchangeable without-replacement representation.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764.
 
-No material is adapted from `cameronfreer/exchangeability`; its three de Finetti routes concern
-infinite exchangeable sequences rather than quantitative finite approximation.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability); its three de
+Finetti routes concern infinite exchangeable sequences rather than quantitative finite
+approximation.
 -/
 
 public section
@@ -54,13 +62,13 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **Finite exchangeability is sampling without replacement.** If the first `n` coordinates are
-exchangeable, then drawing `m ≤ n` distinct positions uniformly from that random `n`-tuple has
-exactly the law of the first `m` coordinates.
+/-- *Finite exchangeability is sampling without replacement.* If the first {lean}`n` coordinates are
+exchangeable, then drawing $`m \le n` distinct positions uniformly from that random {lean}`n`-tuple
+has exactly the law of the first {lean}`m` coordinates.
 
 This is an equality of measures, not merely an eventwise bound. The later finite de Finetti bound
-compares its left-hand side with sampling *with* replacement, using the collision estimate in
-`UniformSampling.lean`. -/
+compares its left-hand side with sampling _with_ replacement, using the collision estimate in
+{module}`TauCeti.Probability.UniformSampling`. -/
 theorem ExchangeableAt.sampleWithoutReplacement_eq_prefixLaw
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} {m n : ℕ} (h : ExchangeableAt μ X n) (hmn : m ≤ n)

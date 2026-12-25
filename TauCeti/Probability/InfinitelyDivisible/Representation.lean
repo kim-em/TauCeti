@@ -16,56 +16,64 @@ import TauCeti.Probability.InfinitelyDivisible.Existence
 import TauCeti.Probability.InfinitelyDivisible.Poisson
 import TauCeti.Probability.InfinitelyDivisible.Root
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lévy–Khintchine representation of infinitely divisible laws
 
-Every infinitely divisible law on `ℝ` has a Lévy–Khintchine triplet.
+Every infinitely divisible law on $`\mathbb{R}` has a Lévy–Khintchine triplet.
 
 The proof passes to the limit in the exponents through the finite measures
-`T.sincMeasure = (σ² / 6) δ₀ + (1 - sinc x) ν(dx)` of `TauCeti.LevyTriplet.sincMeasure`.
+$`\operatorname{sincMeasure}(T) = (\sigma^2 / 6) \delta_0 + (1 - \operatorname{sinc}(x))\, \nu(dx)`
+of {name}`TauCeti.LevyTriplet.sincMeasure`.
 
-* **A bounded continuous kernel.** Dividing the Lévy–Khintchine integrand with the continuous
-  truncation `max (-1) (min x 1)` by `1 - sinc x` gives a function `sincLevyKernel t` of `x`
-  which extends continuously by `-3 t²` to `x = 0` and is bounded, since `1 - sinc x` is at least
-  `min 1 (x²) / 14`. Every exponent is a drift term plus the integral of this kernel against the
-  sinc measure (`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`).
-* **Closure under locally uniform limits.** If the exponents of triplets `T n` converge locally
-  uniformly to `ψ`, then the characteristic functions of their sinc measures, which are averaged
+* *A bounded continuous kernel.* Dividing the Lévy–Khintchine integrand with the continuous
+  truncation {forward_lean}`max (-1) (min x 1)` by $`1 - \operatorname{sinc}(x)` gives a function
+  {forward_lean (ns := TauCeti.LevyTriplet)}`sincLevyKernel t` of $`x` which extends continuously by
+  $`-3 t^2` to $`x = 0` and is bounded, since $`1 - \operatorname{sinc}(x)` is at least
+  $`\min 1 (x^2) / 14`. Every exponent is a drift term plus the integral of this kernel against the
+  sinc measure ({forward}`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`).
+* *Closure under locally uniform limits.* If the exponents of triplets $`T(n)` converge locally
+  uniformly to $`\psi`, then the characteristic functions of their sinc measures, which are averaged
   second differences of the exponents, converge to a continuous function. Lévy's continuity theorem
-  for finite measures gives a weak limit `κ`, the integrals of the kernel converge, and so do the
-  drifts. The triplet whose sinc measure is `κ` then has exponent `ψ`
-  (`TauCeti.LevyTriplet.exists_exponent_eq_of_tendstoLocallyUniformly`).
-* **Representation.** If `ν n` is the `n`-th root of an infinitely divisible law `μ`, then
-  `n (φ_{ν n} - 1)` is the exponent of the compound Poisson triplet with jump measure
-  `n • ν n` (`TauCeti.LevyTriplet.exponent_compoundPoisson`), and it tends to
-  `distLog (charFun μ)` locally uniformly
-  (`TauCeti.IsInfinitelyDivisible.tendstoLocallyUniformly_mul_charFun_root_sub_one`), so
-  `distLog (charFun μ)` is an exponent (`TauCeti.IsInfinitelyDivisible.exists_hasLevyTriplet`).
+  for finite measures gives a weak limit $`\kappa`, the integrals of the kernel converge, and so do
+  the drifts. The triplet whose sinc measure is $`\kappa` then has exponent $`\psi`
+  ({forward}`TauCeti.LevyTriplet.exists_exponent_eq_of_tendstoLocallyUniformly`).
+* *Representation.* If $`\nu n` is the $`n`-th root of an infinitely divisible law $`\mu`, then
+  $`n (\varphi_{\nu n} - 1)` is the exponent of the compound Poisson triplet with jump measure
+  $`n \cdot \nu n` ({name}`TauCeti.LevyTriplet.exponent_compoundPoisson`), and it tends to
+  $`\operatorname{distLog}(\operatorname{charFun}(\mu))` locally uniformly
+  ({name}`TauCeti.IsInfinitelyDivisible.tendstoLocallyUniformly_mul_charFun_root_sub_one`), so
+  $`\operatorname{distLog}(\operatorname{charFun}(\mu))` is an exponent
+  ({forward}`TauCeti.IsInfinitelyDivisible.exists_hasLevyTriplet`).
 
 ## Main results
 
-* `TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`: an exponent as the integral of
-  `sincLevyKernel t` against the sinc measure, plus a drift.
-* `TauCeti.LevyTriplet.tendsto_charFun_sincMeasure`: locally uniform convergence of exponents
-  gives pointwise convergence of the characteristic functions of the sinc measures.
-* `TauCeti.LevyTriplet.exists_exponent_eq_of_tendstoLocallyUniformly`: a locally uniform limit of
-  Lévy–Khintchine exponents is a Lévy–Khintchine exponent.
-* `TauCeti.IsInfinitelyDivisible.exists_hasLevyTriplet`: every infinitely divisible law on `ℝ`
-  has a Lévy–Khintchine triplet.
-* `TauCeti.isInfinitelyDivisible_iff_exists_hasLevyTriplet`: a law on `ℝ` is infinitely divisible
-  if and only if it has a triplet.
+* {forward}`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`: an exponent as the integral of
+  {forward_lean (ns := TauCeti.LevyTriplet)}`sincLevyKernel t` against the sinc measure, plus a
+  drift.
+* {forward}`TauCeti.LevyTriplet.tendsto_charFun_sincMeasure`: locally uniform convergence of
+  exponents gives pointwise convergence of the characteristic functions of the sinc measures.
+* {forward}`TauCeti.LevyTriplet.exists_exponent_eq_of_tendstoLocallyUniformly`: a locally uniform
+  limit of Lévy–Khintchine exponents is a Lévy–Khintchine exponent.
+* {forward}`TauCeti.IsInfinitelyDivisible.exists_hasLevyTriplet`: every infinitely divisible law on
+  $`\mathbb{R}` has a Lévy–Khintchine triplet.
+* {forward}`TauCeti.isInfinitelyDivisible_iff_exists_hasLevyTriplet`: a law on $`\mathbb{R}` is
+  infinitely divisible if and only if it has a triplet.
 
-The same theorem is proved in B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>),
-`CKMA/Probability/InfinitelyDivisible/Existence.lean`
-(`exists_levyTriplet_of_isInfinitelyDivisible`), by a bounded continuous kernel with a continuous
-cutoff against the weighted measures `n min 1 (x²) ν n (dx)`, whose tightness it proves directly.
+The same theorem is proved in B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`),
+[CKMA/Probability/InfinitelyDivisible/Existence.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Probability/InfinitelyDivisible/Existence.lean)
+(the source's existence theorem for Lévy triplets of infinitely divisible laws), by a bounded
+continuous kernel with a continuous cutoff against the weighted measures
+$`n \min 1 (x^2) \nu n (dx)`, whose tightness it proves directly.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Theorem 16.17, p. 376.
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Theorem II.5, p. 32.
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Theorem II.5, p. 32.
 -/
 
 public section
@@ -77,27 +85,28 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The Lévy–Khintchine integrand with the continuous truncation `max (-1) (min x 1)`, divided by
-`1 - sinc x` and extended continuously by `-3 t²` at `x = 0`. Its integral against the sinc
-measure of a triplet is the exponent up to a drift term
-(`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`). -/
+/-- The Lévy–Khintchine integrand with the continuous truncation {lean}`max (-1) (min x 1)`, divided
+by $`1 - \operatorname{sinc}(x)` and extended continuously by $`-3 t^2` at $`x = 0`. Its integral
+against the sinc measure of a triplet is the exponent up to a drift term
+({forward}`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`). -/
 def sincLevyKernel (t x : ℝ) : ℂ :=
   if x = 0 then -3 * t ^ 2 else
     (cexp (t * x * I) - 1 - t * (max (-1) (min x 1) : ℝ) * I) / (1 - Real.sinc x : ℝ)
 
-/-- The kernel at jump size `0` is `-3 t²`. -/
+/-- The kernel at jump size $`0` is $`-3 t^2`. -/
 @[simp]
 theorem sincLevyKernel_zero_right (t : ℝ) : sincLevyKernel t 0 = -3 * t ^ 2 := by
   simp only [sincLevyKernel, ↓reduceIte]
 
-/-- The kernel away from jump size `0`. -/
+/-- The kernel away from jump size $`0`. -/
 theorem sincLevyKernel_of_ne_zero (t : ℝ) {x : ℝ} (hx : x ≠ 0) :
     sincLevyKernel t x =
       (cexp (t * x * I) - 1 - t * (max (-1) (min x 1) : ℝ) * I) / (1 - Real.sinc x : ℝ) := by
   simp only [sincLevyKernel, hx, ↓reduceIte]
 
-/-- Away from the origin, multiplying the kernel by `1 - sinc x` gives the Lévy–Khintchine
-integrand, corrected by the difference of the continuous truncation and `truncate 1`. -/
+/-- Away from the origin, multiplying the kernel by $`1 - \operatorname{sinc}(x)` gives the
+Lévy–Khintchine integrand, corrected by the difference of the continuous truncation and
+$`\operatorname{truncate}(1)`. -/
 theorem one_sub_sinc_mul_sincLevyKernel (t : ℝ) {x : ℝ} (hx : x ≠ 0) :
     ((1 - Real.sinc x : ℝ) : ℂ) * sincLevyKernel t x =
       levyIntegrand t x - t * (max (-1) (min x 1) - Real.truncate 1 x : ℝ) * I := by
@@ -106,7 +115,7 @@ theorem one_sub_sinc_mul_sincLevyKernel (t : ℝ) {x : ℝ} (hx : x ≠ 0) :
   push_cast
   ring
 
-/-- The kernel is bounded in the jump size `x`, uniformly for `t` in compact sets. -/
+/-- The kernel is bounded in the jump size {lean}`x`, uniformly for {lean}`t` in compact sets. -/
 theorem norm_sincLevyKernel_le (t x : ℝ) :
     ‖sincLevyKernel t x‖ ≤ 14 * (t ^ 2 / 2 + |t| + 2) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -135,7 +144,7 @@ theorem norm_sincLevyKernel_le (t x : ℝ) :
     nlinarith
   exact le_of_mul_le_mul_right hmul hpos
 
-/-- The kernel is continuous in the jump size, including at `x = 0`. -/
+/-- The kernel is continuous in the jump size, including at $`x = 0`. -/
 theorem continuous_sincLevyKernel (t : ℝ) : Continuous (sincLevyKernel t) := by
   rw [continuous_iff_continuousAt]
   intro x₀
@@ -174,16 +183,17 @@ theorem sincLevyKernelBCF_apply (t x : ℝ) : sincLevyKernelBCF t x = sincLevyKe
 
 namespace LevyTriplet
 
-/-- The difference of the continuous truncation and `truncate 1` is integrable against a Lévy
-measure. -/
+/-- The difference of the continuous truncation and $`\operatorname{truncate}(1)` is integrable
+against a Lévy measure. -/
 theorem integrable_max_neg_min_sub_truncate_one (T : LevyTriplet) :
     Integrable (fun x ↦ max (-1) (min x 1) - Real.truncate 1 x) T.levyMeasure :=
   T.integrable_min_one_sq.mono' (by fun_prop) (ae_of_all _ fun x ↦ by
     simpa using Real.abs_max_neg_min_sub_truncate_one_le x)
 
-/-- **The exponent through the sinc measure.** For every triplet `T = (b, σ², ν)`,
-`ψ(t) = i b' t + ∫ sincLevyKernel t x d(T.sincMeasure)`, where the drift
-`b' = b + ∫ (max (-1) (min x 1) - truncate 1 x) dν` belongs to the continuous truncation. -/
+/-- *The exponent through the sinc measure.* For every triplet $`T = (b, \sigma^2, \nu)`,
+$`\psi(t) = i b' t + \int \operatorname{sincLevyKernel}(t, x)\, d\operatorname{sincMeasure}(T)`,
+where the drift $`b' = b + \int (\max(-1, \min(x, 1)) - \operatorname{truncate}(1, x))\, d\nu`
+belongs to the continuous truncation. -/
 theorem exponent_eq_integral_sincLevyKernel (T : LevyTriplet) (t : ℝ) :
     T.exponent t =
       (T.drift + ∫ x, (max (-1) (min x 1) - Real.truncate 1 x) ∂T.levyMeasure) * t * I +
@@ -205,7 +215,7 @@ theorem exponent_eq_integral_sincLevyKernel (T : LevyTriplet) (t : ℝ) :
   push_cast
   ring
 
-/-- The imaginary part of the exponent minus the sinc-kernel integral at frequency `1` is
+/-- The imaginary part of the exponent minus the sinc-kernel integral at frequency $`1` is
 the drift for the continuous truncation. -/
 theorem im_exponent_one_sub_integral_sincLevyKernel (T : LevyTriplet) :
     (T.exponent 1 - ∫ x, sincLevyKernel 1 x ∂T.sincMeasure).im =
@@ -213,8 +223,8 @@ theorem im_exponent_one_sub_integral_sincLevyKernel (T : LevyTriplet) :
   simp only [exponent_eq_integral_sincLevyKernel, add_sub_cancel_right, ofReal_one,
     mul_one, mul_I_im, add_re, ofReal_re]
 
-/-- The triplet whose sinc measure is a given finite measure `κ` and whose drift for the
-continuous truncation is `b`. -/
+/-- The triplet whose sinc measure is a given finite measure {lean}`κ` and whose drift for the
+continuous truncation is {lean}`b`. -/
 private def ofSincMeasure (b : ℝ) (κ : Measure ℝ) [IsFiniteMeasure κ] : LevyTriplet where
   drift := b - ∫ x, (max (-1) (min x 1) - Real.truncate 1 x)
     ∂κ.withDensity fun x ↦ ENNReal.ofReal (1 - Real.sinc x)⁻¹
@@ -266,8 +276,8 @@ private theorem exponent_ofSincMeasure (b : ℝ) (κ : Measure ℝ) [IsFiniteMea
     sub_add_cancel _ _
   rw [exponent_eq_integral_sincLevyKernel, sincMeasure_ofSincMeasure, ← ofReal_add, hb]
 
-/-- If the exponents of triplets `T n` converge locally uniformly to `ψ`, the characteristic
-functions of their sinc measures converge to the averaged second differences of `ψ`. -/
+/-- If the exponents of triplets $`T(n)` converge locally uniformly to {lean}`ψ`, the characteristic
+functions of their sinc measures converge to the averaged second differences of {lean}`ψ`. -/
 theorem tendsto_charFun_sincMeasure {T : ℕ → LevyTriplet} {ψ : ℝ → ℂ}
     (h : TendstoLocallyUniformly (fun n ↦ (T n).exponent) ψ atTop) (t : ℝ) :
     Tendsto (fun n ↦ charFun (T n).sincMeasure t) atTop
@@ -321,9 +331,9 @@ theorem tendsto_exponent_of_tendsto_sincFiniteMeasure {T : ℕ → LevyTriplet}
   refine ((Tendsto.mul_const _ ?_).mul_const _).add hK
   simpa only [Function.comp_def, ofReal_add] using (continuous_ofReal.tendsto _).comp hβ
 
-/-- If the exponents converge locally uniformly to `ψ` and the sinc measures converge weakly to
-`κ`, the drifts for the continuous truncation converge to the imaginary part of `ψ 1` minus the
-kernel integral against `κ` at frequency `1`. -/
+/-- If the exponents converge locally uniformly to {lean}`ψ` and the sinc measures converge weakly
+to {lean}`κ`, the drifts for the continuous truncation converge to the imaginary part of {lean}`ψ 1`
+minus the kernel integral against {lean}`κ` at frequency $`1`. -/
 theorem tendsto_drift_add_of_tendstoLocallyUniformly {T : ℕ → LevyTriplet}
     {ψ : ℝ → ℂ} {κ : FiniteMeasure ℝ}
     (h : TendstoLocallyUniformly (fun n ↦ (T n).exponent) ψ atTop)
@@ -337,7 +347,7 @@ theorem tendsto_drift_add_of_tendstoLocallyUniformly {T : ℕ → LevyTriplet}
   exact ((continuous_im.tendsto _).comp ((h.tendsto_at 1).sub hK)).congr fun n ↦
     (T n).im_exponent_one_sub_integral_sincLevyKernel
 
-/-- **Closure of Lévy–Khintchine exponents.** A locally uniform limit of Lévy–Khintchine
+/-- *Closure of Lévy–Khintchine exponents.* A locally uniform limit of Lévy–Khintchine
 exponents is the exponent of a triplet. -/
 theorem exists_exponent_eq_of_tendstoLocallyUniformly {T : ℕ → LevyTriplet} {ψ : ℝ → ℂ}
     (h : TendstoLocallyUniformly (fun n ↦ (T n).exponent) ψ atTop) :
@@ -359,7 +369,7 @@ theorem exists_exponent_eq_of_tendstoLocallyUniformly {T : ℕ → LevyTriplet} 
 
 end LevyTriplet
 
-/-- **The Lévy–Khintchine representation.** Every infinitely divisible law on `ℝ` has a
+/-- *The Lévy–Khintchine representation.* Every infinitely divisible law on $`\mathbb{R}` has a
 Lévy–Khintchine triplet. -/
 theorem IsInfinitelyDivisible.exists_hasLevyTriplet {μ : Measure ℝ} (h : IsInfinitelyDivisible μ) :
     ∃ T : LevyTriplet, HasLevyTriplet μ T := by
@@ -387,7 +397,8 @@ theorem IsInfinitelyDivisible.exists_hasLevyTriplet {μ : Measure ℝ} (h : IsIn
   refine ⟨S, hasLevyTriplet_iff.2 fun t ↦ ?_⟩
   rw [hS, cexp_distLog continuous_charFun_of_opensMeasurableSpace (by simp) h.charFun_ne_zero]
 
-/-- A law on `ℝ` is infinitely divisible if and only if it has a Lévy–Khintchine triplet. -/
+/-- A law on $`\mathbb{R}` is infinitely divisible if and only if it has a Lévy–Khintchine triplet.
+-/
 theorem isInfinitelyDivisible_iff_exists_hasLevyTriplet {μ : Measure ℝ} :
     IsInfinitelyDivisible μ ↔ ∃ T : LevyTriplet, HasLevyTriplet μ T :=
   ⟨IsInfinitelyDivisible.exists_hasLevyTriplet, fun ⟨_, hT⟩ ↦ hT.isInfinitelyDivisible⟩

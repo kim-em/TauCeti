@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.FreeProbability.CentralLimit
 public import TauCeti.Probability.FreeProbability.Law.Convergence
 
+set_option doc.verso true
+
 /-!
 # Weak convergence in the free central limit theorem
 
@@ -23,8 +25,8 @@ neither operator-norm convergence nor almost-sure convergence.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Theorem 8.10.
-* P. Billingsley, *Probability and Measure*, 3rd ed., Theorem 30.2.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Theorem 8.10.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Theorem 30.2.
 -/
 
 public section
@@ -57,9 +59,9 @@ private theorem tendsto_law_inv_sqrt_smul_sum_of_tendsto_moments
       Complex.ofReal_inv, Measure.coe_toProbabilityMeasure, PositiveLinearMap.coe_toLinearMap] using
       hmom n
 
-/-- **The weak free central limit theorem.** Centered free selfadjoint elements whose moments
-are uniformly bounded in each degree and whose average variance tends to `v ≥ 0` have
-normalized-sum laws converging weakly to `semicircleReal 0 v`. No common compact support of the
+/-- *The weak free central limit theorem.* Centered free selfadjoint elements whose moments are
+uniformly bounded in each degree and whose average variance tends to $`v \ge 0` have normalized-sum
+laws converging weakly to $`\operatorname{semicircleReal}(0, v)`. No common compact support of the
 approximating laws is required. -/
 theorem tendsto_law_inv_sqrt_smul_sum_semicircleReal
     (h : IsFreelyIndependentElements φ.toLinearMap a) (hφ : φ 1 = 1)
@@ -75,10 +77,10 @@ theorem tendsto_law_inv_sqrt_smul_sum_semicircleReal
   exact tendsto_law_inv_sqrt_smul_sum_of_tendsto_moments hφ ha
     (h.tendsto_apply_inv_sqrt_smul_sum_pow_semicircleReal hφ hcen hbdd hvar)
 
-/-- **The weak free central limit theorem for identically distributed elements.** If centered
-free selfadjoint elements have the same scalar moments and variance `v ≥ 0`, the laws of their
-normalized sums converge weakly to `semicircleReal 0 v`. Equality of scalar moments suffices;
-no trace or faithfulness is needed. -/
+/-- *The weak free central limit theorem for identically distributed elements.* If centered free
+selfadjoint elements have the same scalar moments and variance $`v \ge 0`, the laws of their
+normalized sums converge weakly to $`\operatorname{semicircleReal}(0, v)`. Equality of scalar
+moments suffices; no trace or faithfulness is needed. -/
 theorem tendsto_law_inv_sqrt_smul_sum_of_apply_pow_eq
     (h : IsFreelyIndependentElements φ.toLinearMap a) (hφ : φ 1 = 1)
     (ha : ∀ j, IsSelfAdjoint (a j))

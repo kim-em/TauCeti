@@ -11,6 +11,8 @@ public import TauCeti.Analysis.InnerProductSpace.BorelCalculus.DiagonalMeasure
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.RealImaginaryPart
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 
+set_option doc.verso true
+
 /-!
 # Scalar laws and GNS spectral measures
 
@@ -20,15 +22,16 @@ complex spectrum of the represented operator; pushing it forward by the real par
 law on the real line. In particular, the canonical GNS representation and its cyclic vector
 recover the C⋆-algebraic law, without a faithfulness assumption on the functional.
 
-The comparison uses `ContinuousLinearMap.diagMeasure`, the scalar spectral measure characterized
-by integration of the continuous functional calculus, and `PositiveLinearMap.eq_law_iff`, the
-corresponding characterization of the scalar law. The GNS representation can have a smaller
-spectrum than the original element; equality of the measures does not assert equality of spectra.
+The comparison uses {name}`ContinuousLinearMap.diagMeasure`, the scalar spectral measure
+characterized by integration of the continuous functional calculus, and
+{name}`PositiveLinearMap.eq_law_iff`, the corresponding characterization of the scalar law. The GNS
+representation can have a smaller spectrum than the original element; equality of the measures does
+not assert equality of spectra.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, §VII.2.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, §VII.2.
 -/
 
 public section

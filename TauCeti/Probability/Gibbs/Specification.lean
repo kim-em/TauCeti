@@ -18,73 +18,89 @@ import TauCeti.MeasureTheory.Constructions.Cylinder.Events
 import TauCeti.MeasureTheory.Integral.Bind
 import TauCeti.Probability.MarkovRandomField.Brook
 import Mathlib.MeasureTheory.Function.FactorsThrough
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specifications and Gibbs measures on a subshift
 
-Let `X` be a subshift of configurations `I → S` (`TauCeti.Subshift`). A *specification* on `X`
-(`TauCeti.Specification X`) is a family of Markov kernels `γ_Λ`, indexed by the finite sets
-`Λ ⊆ I`, where `γ_Λ (· | ω)` is the law of a configuration resampled inside `Λ` given the
-configuration `ω` outside `Λ`. Formally:
+Let $`X` be a subshift of configurations $`I \to S` ({name}`TauCeti.Subshift`). A _specification_ on
+$`X` ({forward}`TauCeti.Specification` of $`X`) is a family of Markov kernels $`\gamma_{\Lambda}`,
+indexed by the finite sets $`\Lambda \subseteq I`, where $`\gamma_{\Lambda} (\cdot | \omega)` is the
+law of a configuration resampled inside $`\Lambda` given the configuration $`\omega` outside
+$`\Lambda`. Formally:
 
-* `γ_Λ` is a kernel from `X` with the exterior σ-algebra `𝓕_{Λᶜ}` (`TauCeti.Subshift.exterior`)
-  to `X` with the trace of the product σ-algebra, so `ω ↦ γ_Λ (C | ω)` depends only on the
-  coordinates of `ω` outside `Λ`;
-* each `γ_Λ` is proper (Mathlib's `ProbabilityTheory.Kernel.IsProper`):
-  `γ_Λ (C ∩ B | ω) = 1_B(ω) γ_Λ (C | ω)` for exterior events `B`, so `γ_Λ (· | ω)` keeps the
-  configuration outside `Λ`;
-* the family is consistent: `γ_Λ ∘ₖ γ_Δ = γ_Δ` for `Λ ⊆ Δ`, that is, resampling `Δ` and then
-  `Λ` is resampling `Δ`.
+* $`\gamma_{\Lambda}` is a kernel from $`X` with the exterior σ-algebra $`\mathcal{F}_{\Lambda^c}`
+  ({name}`TauCeti.Subshift.exterior`) to $`X` with the trace of the product σ-algebra, so
+  $`\omega \mapsto \gamma_{\Lambda} (C | \omega)` depends only on the coordinates of $`\omega`
+  outside $`\Lambda`;
+* each $`\gamma_{\Lambda}` is proper (Mathlib's {name}`ProbabilityTheory.Kernel.IsProper`):
+  $`\gamma_{\Lambda} (C \cap B | \omega) = 1_B(\omega) \gamma_{\Lambda} (C | \omega)` for exterior
+  events $`B`, so $`\gamma_{\Lambda} (\cdot | \omega)` keeps the configuration outside $`\Lambda`;
+* the family is consistent: $`\gamma_{\Lambda} \circ_k \gamma_{\Delta} = \gamma_{\Delta}` for
+  $`\Lambda \subseteq \Delta`, that is, resampling $`\Delta` and then $`\Lambda` is resampling
+  $`\Delta`.
 
 The finite-region kernels on the full shift are finite sums of point masses
-(`Specification.kernel_eq_sum_updateFinset`). Positive single-site kernels determine the
-specification (`Specification.eq_of_kernel_singleton_eq`, Georgii, Comment (3.2)); this also
-provides the uniqueness step for positive homogeneous Markov specifications.
+({forward (full := TauCeti.Specification.kernel_eq_sum_updateFinset)}`Specification.kernel_eq_sum_updateFinset`).
+Positive single-site kernels determine the specification
+({forward (full := TauCeti.Specification.eq_of_kernel_singleton_eq)}`Specification.eq_of_kernel_singleton_eq`,
+Georgii, Comment (3.2)); this also provides the uniqueness step for positive homogeneous Markov
+specifications.
 
-A measure `μ` is Gibbs for `γ` (`TauCeti.Specification.IsGibbs`) when `μ.bind γ_Λ = μ` for every
-finite `Λ`. These are the DLR equations of statistical mechanics: for probability measures,
-`μ` is Gibbs iff each `γ_Λ (C | ·)` is a version of the conditional probability of `C` given the
-configuration outside `Λ` (`TauCeti.Specification.isGibbs_iff_ae_eq_condExp`). By consistency it
-suffices to check the equations on a cofinal family of finite sets
-(`TauCeti.Specification.isGibbs_of_forall_exists_subset`), and for a finite measure it
-suffices to check `∫ γ_Λ (C | ω) dμ(ω) = μ(C)` on the measurable cylinder events `C`
-(`TauCeti.Specification.isGibbs_iff_forall_lintegral_eq`).
+A measure $`\mu` is Gibbs for $`\gamma` ({forward}`TauCeti.Specification.IsGibbs`) when
+$`\operatorname{bind}(\mu, \gamma_{\Lambda}) = \mu` for every finite $`\Lambda`. These are the DLR
+equations of statistical mechanics: for probability measures, $`\mu` is Gibbs iff each
+$`\gamma_{\Lambda} (C | \cdot)` is a version of the conditional probability of $`C` given the
+configuration outside $`\Lambda` ({forward}`TauCeti.Specification.isGibbs_iff_ae_eq_condExp`). By
+consistency it suffices to check the equations on a cofinal family of finite sets
+({forward}`TauCeti.Specification.isGibbs_of_forall_exists_subset`), and for a finite measure it
+suffices to check $`\int \gamma_{\Lambda}(C \mid \omega) \, d\mu(\omega) = \mu(C)` on the measurable
+cylinder events $`C` ({forward}`TauCeti.Specification.isGibbs_iff_forall_lintegral_eq`).
 
-The Gibbs probability measures form a convex set (`TauCeti.Specification.convex_gibbsMeasures`),
-as do the invariant ones (`TauCeti.Specification.gibbsInvariant`, a subset of Tau Ceti's convex
-set `TauCeti.MeasureTheory.invariantMeasuresOfMeasureUnivEq` of invariant probability measures).
-An invariant measure on all configurations that is carried by `X` pulls back to an invariant
-measure on `X` of the same mass
-(`TauCeti.Subshift.comap_val_mem_invariantMeasuresOfMeasureUnivEq`).
-The kernels of the specifications built from finite-volume laws `ν ω` on the configurations are
-their pull-backs `ω ↦ (ν ω).comap Subtype.val` to a measurable subshift
-(`TauCeti.Subshift.comapValKernel`). Such a kernel is proper as soon as each `ν ω` is carried by
-the configurations equal to `ω` off `Λ` (`TauCeti.Subshift.isProper_comapValKernel`).
-For an equivariant specification the action of `Γ` preserves the Gibbs measures
-(`TauCeti.Specification.IsGibbs.map_smul`).
-A specification is quasilocal (`TauCeti.Specification.IsQuasilocal`) when the mass
-`γ_Λ (C | ω)` of every cylinder event `C` is a continuous function of `ω`. A specification on the
-full shift is uniformly quasilocal (`TauCeti.Specification.IsUniformlyQuasilocal`) when each such
-mass is a quasilocal function of `ω` (`TauCeti.IsQuasilocalFun`): it is determined up to `ε` by
-the spins of `ω` in a finite set. Whether a specification is uniformly quasilocal does not depend
-on the topology of the spin space, which is needed only to form the full shift. Over a discrete
-spin space a uniformly quasilocal specification is quasilocal
-(`TauCeti.Specification.IsUniformlyQuasilocal.isQuasilocal`), and over a finite discrete spin
-space the two notions agree (`TauCeti.Specification.isUniformlyQuasilocal_iff_isQuasilocal`), by
-compactness of the configuration space. This is Georgii's quasilocality of a specification,
-Definition (2.23), read on cylinder events.
-Reweighting a Gibbs measure by a density measurable for every exterior σ-algebra, such as a
-tail-measurable density, gives a Gibbs measure (`TauCeti.Specification.IsGibbs.withDensity`);
-this is the step of the face property of invariant Gibbs measures that involves the
-specification.
+The Gibbs probability measures form a convex set
+({forward}`TauCeti.Specification.convex_gibbsMeasures`), as do the invariant ones
+({forward}`TauCeti.Specification.gibbsInvariant`, a subset of Tau Ceti's convex set
+{name}`TauCeti.MeasureTheory.invariantMeasuresOfMeasureUnivEq` of invariant probability measures).
+An invariant measure on all configurations that is carried by $`X` pulls back to an invariant
+measure on $`X` of the same mass
+({forward}`TauCeti.Subshift.comap_val_mem_invariantMeasuresOfMeasureUnivEq`). The kernels of the
+specifications built from finite-volume laws $`\nu \omega` on the configurations are their
+pull-backs $`\omega \mapsto \nu(\omega)` pulled back along {name}`Subtype.val` by
+{name}`MeasureTheory.Measure.comap` to a measurable subshift
+({forward}`TauCeti.Subshift.comapValKernel`). Such a kernel is proper as soon as each $`\nu \omega`
+is carried by the configurations equal to $`\omega` off $`\Lambda`
+({forward}`TauCeti.Subshift.isProper_comapValKernel`). For an equivariant specification the action
+of $`\Gamma` preserves the Gibbs measures ({forward}`TauCeti.Specification.IsGibbs.map_smul`). A
+specification is quasilocal ({forward}`TauCeti.Specification.IsQuasilocal`) when the mass
+$`\gamma_{\Lambda} (C | \omega)` of every cylinder event $`C` is a continuous function of $`\omega`.
+A specification on the full shift is uniformly quasilocal
+({forward}`TauCeti.Specification.IsUniformlyQuasilocal`) when each such mass is a quasilocal
+function of $`\omega` ({name}`TauCeti.IsQuasilocalFun`): it is determined up to $`\varepsilon` by
+the spins of $`\omega` in a finite set. Whether a specification is uniformly quasilocal does not
+depend on the topology of the spin space, which is needed only to form the full shift. Over a
+discrete spin space a uniformly quasilocal specification is quasilocal
+({forward}`TauCeti.Specification.IsUniformlyQuasilocal.isQuasilocal`), and over a finite discrete
+spin space the two notions agree
+({forward}`TauCeti.Specification.isUniformlyQuasilocal_iff_isQuasilocal`), by compactness of the
+configuration space. This is Georgii's quasilocality of a specification, Definition (2.23), read on
+cylinder events. Reweighting a Gibbs measure by a density measurable for every exterior σ-algebra,
+such as a tail-measurable density, gives a Gibbs measure
+({forward}`TauCeti.Specification.IsGibbs.withDensity`); this is the step of the face property of
+invariant Gibbs measures that involves the specification.
 
-The definition follows Georgii, *Gibbs measures and phase transitions* (2nd ed., 2011),
-Chapter 1, and Sheffield, *Random surfaces* (Astérisque 304, 2005), Section 1.1.2.
-Its shape, with kernels `Kernel[cylinderEvents Λᶜ]` and the consistency equation
-`(γ Λ).comap id _ ∘ₖ γ Δ = γ Δ`, is that of the specifications of the GibbsMeasure project of
-Yaël Dillies and Matteo Cipollina (`github.com/YaelDillies/gibbs-measure`, file
-`GibbsMeasure/Specification.lean`), which live on the full product space; here they live on a
-subshift, and the Markov property and properness are fields of the structure.
+The definition follows Georgii, _Gibbs measures and phase transitions_ (2nd ed., 2011), Chapter 1,
+and Sheffield, _Random surfaces_ (Astérisque 304, 2005), Section 1.1.2. Its shape, with kernels
+$`\operatorname{Kernel}[\operatorname{cylinderEvents}(\Lambda^c)]` and the consistency equation
+$`\operatorname{comap}(\gamma(\Lambda), \operatorname{id}) \circ_k \gamma(\Delta) = \gamma(\Delta)`,
+is that of the specifications of the GibbsMeasure project of Yaël Dillies and Matteo Cipollina
+([github.com/YaelDillies/gibbs-measure][gibbsmeasure], file
+[GibbsMeasure/Specification.lean](https://github.com/YaelDillies/gibbs-measure/blob/main/GibbsMeasure/Specification.lean)),
+which live on the full product space; here they live on a subshift, and the Markov property and
+properness are fields of the structure.
+
+[gibbsmeasure]: https://github.com/YaelDillies/gibbs-measure
 -/
 
 public section
@@ -96,9 +112,9 @@ namespace TauCeti
 
 variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace S] [MeasurableSpace S]
 
-/-- An invariant measure of mass `c` on the configurations, carried by a subshift `X`, pulls back
-to an invariant measure of mass `c` on `X`, for an action on configurations given by
-`(g • ω) i = ω (g⁻¹ • i)`. -/
+/-- An invariant measure of mass {lean}`c` on the configurations, carried by a subshift {lean}`X`,
+pulls back to an invariant measure of mass {lean}`c` on {lean}`X`, for an action on configurations
+given by $`(g \cdot \omega) i = \omega (g^{-1} \cdot i)`. -/
 theorem Subshift.comap_val_mem_invariantMeasuresOfMeasureUnivEq [OpensMeasurableSpace (I → S)]
     {X : Subshift Γ I S} [SMul Γ (I → S)]
     (hσ : ∀ (g : Γ) (ω : I → S) i, (g • ω) i = ω (g⁻¹ • i)) {c : ℝ≥0∞} {μ : Measure (I → S)}
@@ -119,10 +135,12 @@ namespace Subshift
 variable {X : Subshift Γ I S}
 
 variable (X) in
-/-- The kernel on a measurable subshift `X` that pulls a family `ν ω` of measures on the
-configurations back to `X`, `ω ↦ (ν ω).comap Subtype.val`, built with `Kernel.comapRight`. It is
-measurable for the exterior σ-algebra of `Λ` as soon as each mass `ν ω (A)` of a measurable set
-is. The kernels of the specifications built from finite-volume laws are of this form. -/
+/-- The kernel on a measurable subshift {lean}`X` that pulls a family $`\nu \omega` of measures on
+the configurations back to {lean}`X`, $`\omega \mapsto \nu(\omega)` pulled back along
+{name}`Subtype.val` by {name}`MeasureTheory.Measure.comap`, built with {name}`Kernel.comapRight`. It
+is measurable for the exterior σ-algebra of {lean}`Λ` as soon as each mass $`\nu \omega (A)` of a
+measurable set is. The kernels of the specifications built from finite-volume laws are of this form.
+-/
 noncomputable def comapValKernel (hX : MeasurableSet (X : Set (I → S))) (Λ : Set I)
     (ν : (I → S) → Measure (I → S))
     (hν : ∀ ⦃A : Set (I → S)⦄, MeasurableSet A → Measurable[X.exterior Λ] fun ω : X ↦ ν ω.val A) :
@@ -133,35 +151,38 @@ noncomputable def comapValKernel (hX : MeasurableSet (X : Set (I → S))) (Λ : 
 variable {hX : MeasurableSet (X : Set (I → S))} {Λ : Set I} {ν : (I → S) → Measure (I → S)}
   {hν : ∀ ⦃A : Set (I → S)⦄, MeasurableSet A → Measurable[X.exterior Λ] fun ω : X ↦ ν ω.val A}
 
-/-- The measure `X.comapValKernel hX Λ ν hν ω` is the pull-back of `ν ω` to `X`. -/
+/-- The measure {lean}`X.comapValKernel hX Λ ν hν ω` is the pull-back of {lean}`ν ω` to {lean}`X`.
+-/
 theorem comapValKernel_apply_eq_comap (ω : X) :
     X.comapValKernel hX Λ ν hν ω = (ν ω.val).comap Subtype.val :=
   (rfl)
 
-/-- The kernel `X.comapValKernel hX Λ ν hν` gives a set `C ⊆ X` the `ν ω`-mass of its image. -/
+/-- The kernel {lean}`X.comapValKernel hX Λ ν hν` gives a set $`C \subseteq X` the {lean}`ν ω`-mass
+of its image. -/
 @[simp]
 theorem comapValKernel_apply (ω : X) (C : Set X) :
     X.comapValKernel hX Λ ν hν ω C = ν ω.val (Subtype.val '' C) :=
   (MeasurableEmbedding.subtypeVal hX).comap_apply _ _
 
-/-- If `ν ω` is carried by `X`, pushing the measure `X.comapValKernel hX Λ ν hν ω` forward along
-the inclusion of `X` into the configurations gives `ν ω` back. -/
+/-- If {lean}`ν ω` is carried by {lean}`X`, pushing the measure {lean}`X.comapValKernel hX Λ ν hν ω`
+forward along the inclusion of {lean}`X` into the configurations gives {lean}`ν ω` back. -/
 theorem map_val_comapValKernel {ω : X} (hω : ∀ᵐ x ∂ν ω.val, x ∈ X) :
     (X.comapValKernel hX Λ ν hν ω).map Subtype.val = ν ω.val := by
   have hemb : MeasurableEmbedding (Subtype.val : X → I → S) := .subtypeVal hX
   rw [comapValKernel_apply_eq_comap, hemb.map_comap, Subtype.range_coe,
     Measure.restrict_eq_self_of_ae_mem hω]
 
-/-- If `ν ω` is carried by `X`, integrating against `X.comapValKernel hX Λ ν hν ω` is integrating
-against `ν ω`. -/
+/-- If {lean}`ν ω` is carried by {lean}`X`, integrating against {lean}`X.comapValKernel hX Λ ν hν ω`
+is integrating against {lean}`ν ω`. -/
 theorem lintegral_comapValKernel {ω : X} (hω : ∀ᵐ x ∂ν ω.val, x ∈ X) (f : (I → S) → ℝ≥0∞) :
     ∫⁻ x, f x.val ∂X.comapValKernel hX Λ ν hν ω = ∫⁻ x, f x ∂ν ω.val := by
   have hemb : MeasurableEmbedding (Subtype.val : X → I → S) := .subtypeVal hX
   rw [← map_val_comapValKernel (hX := hX) (hν := hν) hω, hemb.lintegral_map]
 
-/-- **Properness of a pulled-back kernel.** If each `ν ω` is carried by the configurations equal to
-`ω` off `Λ`, the kernel `X.comapValKernel hX Λ ν hν` is proper: an exterior event of `Λ` holds
-`ν ω`-almost surely when it holds for `ω`, and fails `ν ω`-almost surely otherwise. -/
+/-- *Properness of a pulled-back kernel.* If each $`\nu \omega` is carried by the configurations
+equal to $`\omega` off {lean}`Λ`, the kernel {lean}`X.comapValKernel hX Λ ν hν` is proper: an
+exterior event of {lean}`Λ` holds $`\nu \omega`-almost surely when it holds for $`\omega`, and fails
+$`\nu \omega`-almost surely otherwise. -/
 theorem isProper_comapValKernel (h : ∀ ω : X, ν ω.val {x | ∀ i ∉ Λ, x i = ω.val i}ᶜ = 0) :
     (X.comapValKernel hX Λ ν hν).IsProper := by
   refine (Kernel.isProper_iff_inter_eq_indicator_mul (X.exterior_le Λ)).2 fun A _ B hB ω ↦ ?_
@@ -181,18 +202,22 @@ theorem isProper_comapValKernel (h : ∀ ω : X, ν ω.val {x | ∀ i ∉ Λ, x 
 
 end Subshift
 
-/-- A specification on a subshift `X`: a family, indexed by the finite sets `Λ`, of Markov kernels
-`γ_Λ` measurable for the exterior σ-algebra `𝓕_{Λᶜ}` on the source, each proper, and consistent:
-`γ_Λ ∘ₖ γ_Δ = γ_Δ` for `Λ ⊆ Δ`, with `γ_Λ` read as a kernel for the full σ-algebra on its
-source. -/
+/-- A specification on a subshift {lean}`X`: a family, indexed by the finite sets $`\Lambda`, of
+Markov kernels $`\gamma_{\Lambda}` measurable for the exterior σ-algebra $`\mathcal{F}_{\Lambda^c}`
+on the source, each proper, and consistent:
+$`\gamma_{\Lambda} \circ_k \gamma_{\Delta} = \gamma_{\Delta}` for $`\Lambda \subseteq \Delta`, with
+$`\gamma_{\Lambda}` read as a kernel for the full σ-algebra on its source. -/
 structure Specification (X : Subshift Γ I S) where
-  /-- The kernel `γ_Λ` of a finite set `Λ`. -/
+  /-- The kernel $`\gamma_{\Lambda}` of a finite set {lean}`Λ`. -/
   kernel (Λ : Finset I) : Kernel[X.exterior Λ] X X
   /-- Each kernel is Markov. -/
   isMarkovKernel (Λ : Finset I) : IsMarkovKernel (kernel Λ)
-  /-- Each kernel is proper: `γ_Λ (C ∩ B | ω) = 1_B(ω) γ_Λ (C | ω)` for exterior events `B`. -/
+  /-- Each kernel is proper:
+  $`\gamma_{\Lambda} (C \cap B | \omega) = 1_B(\omega) \gamma_{\Lambda} (C | \omega)` for exterior
+  events $`B`. -/
   isProper (Λ : Finset I) : (kernel Λ).IsProper
-  /-- Consistency: resampling `Δ` and then `Λ ⊆ Δ` is resampling `Δ`. -/
+  /-- Consistency: resampling {lean}`Δ` and then $`\Lambda \subseteq \Delta` is resampling
+  {lean}`Δ`. -/
   comp_eq ⦃Λ Δ : Finset I⦄ (h : Λ ⊆ Δ) :
     (kernel Λ).comap id (measurable_id'' (X.exterior_le Λ)) ∘ₖ kernel Δ = kernel Δ
 
@@ -216,14 +241,14 @@ instance (Λ : Finset I) : IsMarkovKernel (γ.kernel Λ) :=
 theorem measurable_kernel (Λ : Finset I) : Measurable (γ.kernel Λ) :=
   (γ.kernel Λ).measurable.mono (X.exterior_le Λ) le_rfl
 
-/-- The mass `γ_Λ (C | ω)` of a measurable set is a measurable function of `ω` for the full
-σ-algebra. -/
+/-- The mass $`\gamma_{\Lambda} (C | \omega)` of a measurable set is a measurable function of
+$`\omega` for the full σ-algebra. -/
 theorem measurable_kernel_apply (Λ : Finset I) {C : Set X} (hC : MeasurableSet C) :
     Measurable fun ω => γ.kernel Λ ω C :=
   ((γ.kernel Λ).measurable_coe hC).mono (X.exterior_le Λ) le_rfl
 
-/-- The kernel `γ_Λ (· | ω)` of a specification depends only on the boundary condition `ω` off
-`Λ`. -/
+/-- The kernel $`\gamma_{\Lambda} (\cdot | \omega)` of a specification depends only on the boundary
+condition {lean}`ω` off {lean}`Λ`. -/
 theorem kernel_eq_of_forall_notMem_eq (Λ : Finset I) {ω ω' : X}
     (h : ∀ k ∉ Λ, ω.val k = ω'.val k) : γ.kernel Λ ω = γ.kernel Λ ω' := by
   ext C hC
@@ -240,14 +265,15 @@ theorem kernel_apply_inter (Λ : Finset I) {C B : Set X} (hC : MeasurableSet C)
     γ.kernel Λ ω (C ∩ B) = B.indicator 1 ω * γ.kernel Λ ω C :=
   (γ.isProper Λ).inter_eq_indicator_mul (X.exterior_le Λ) hC hB ω
 
-/-- The kernel `γ_Λ (· | ω)` gives an exterior event mass `1` if `ω` lies in it and `0`
-otherwise. -/
+/-- The kernel $`\gamma_{\Lambda} (\cdot | \omega)` gives an exterior event mass $`1` if {lean}`ω`
+lies in it and $`0` otherwise. -/
 theorem kernel_apply_of_measurableSet_exterior (Λ : Finset I) {B : Set X}
     (hB : MeasurableSet[X.exterior Λ] B) (ω : X) : γ.kernel Λ ω B = B.indicator 1 ω := by
   simpa using γ.kernel_apply_inter Λ MeasurableSet.univ hB ω
 
-/-- The single-site kernel at `y` gives `{x}` the mass of the spin `x.val i` at `x` if
-`y` agrees with `x` off `i`, and zero otherwise. -/
+/-- The single-site kernel at {lean}`y` gives {lean}`({x} : Set X)` the mass of the spin
+{lean}`x.val i` at {lean}`x` if {lean}`y` agrees with {lean}`x` off {lean}`i`, and zero otherwise.
+-/
 theorem kernel_singleton_apply_singleton [Countable I] [MeasurableSingletonClass S] (i : I)
     (y x : X) :
     γ.kernel {i} y {x} =
@@ -263,8 +289,9 @@ theorem kernel_singleton_apply_singleton [Countable I] [MeasurableSingletonClass
       γ.kernel_eq_of_forall_notMem_eq {i} hy]
   · rw [indicator_of_notMem hy, indicator_of_notMem hy, zero_mul]
 
-/-- **The single-site equations of a specification.** For `i ∈ Λ`, consistency gives
-`γ_Λ ({x} | ω) = γ_{{i}} (σ_i = x_i | x) γ_Λ (σ = x off i | ω)`. -/
+/-- *The single-site equations of a specification.* For $`i \in \Lambda`, consistency gives
+$`\gamma_{\Lambda}(\{x\} \mid \omega) = \gamma_{\{i\}}(\sigma_i = x_i \mid x) \, \gamma_{\Lambda}(\sigma = x \text{ off } i \mid \omega)`.
+-/
 theorem kernel_apply_singleton_eq_mul [Countable I] [MeasurableSingletonClass S]
     {Λ : Finset I} {i : I} (hi : i ∈ Λ) (ω x : X) :
     γ.kernel Λ ω {x} = γ.kernel {i} x {σ | σ.val i = x.val i} *
@@ -282,8 +309,9 @@ section SingleSite
 variable [Countable I] [DiscreteMeasurableSpace S]
   (γ : Specification (⊤ : Subshift Γ I S))
 
-/-- **A kernel of a specification over a finite spin space.** The kernel `γ_Λ (· | ω)` is
-carried by the finitely many configurations that agree with `ω` off `Λ`. -/
+/-- *A kernel of a specification over a finite spin space.* The kernel
+$`\gamma_{\Lambda} (\cdot | \omega)` is carried by the finitely many configurations that agree with
+{lean}`ω` off {lean}`Λ`. -/
 theorem kernel_eq_sum_updateFinset [DecidableEq I] [Fintype S] (Λ : Finset I)
     (ω : (⊤ : Subshift Γ I S)) :
     γ.kernel Λ ω = ∑ ζ : Λ → S,
@@ -323,9 +351,9 @@ theorem kernel_eq_sum_updateFinset [DecidableEq I] [Fintype S] (Λ : Finset I)
   · simp [hζ]
   · simp [hζ, inter_singleton_eq_empty.2 hζ]
 
-/-- **A positive specification is determined by its single-site kernels.** Over a finite spin
+/-- *A positive specification is determined by its single-site kernels.* Over a finite spin
 space, two specifications on the full shift with the same single-site kernels, which give
-positive mass to every event `σ_i = s`, are equal (Georgii, Comment (3.2)). -/
+positive mass to every event $`\sigma_i = s`, are equal (Georgii, Comment (3.2)). -/
 theorem eq_of_kernel_singleton_eq [Finite S] {γ γ' : Specification (⊤ : Subshift Γ I S)}
     (h : ∀ i, γ.kernel {i} = γ'.kernel {i})
     (hpos : ∀ i ω s, γ.kernel {i} ω {σ | σ.val i = s} ≠ 0) : γ = γ' := by
@@ -379,9 +407,10 @@ theorem eq_of_kernel_singleton_eq [Finite S] {γ γ' : Specification (⊤ : Subs
   rw [γ.kernel_eq_sum_updateFinset, γ'.kernel_eq_sum_updateFinset]
   exact Finset.sum_congr rfl fun ζ _ ↦ by rw [← hπ, ← hπ γ', hw]
 
-/-- **The single-site kernel of a specification on the full shift.** The kernel `γ_{{i}} (· | ω)`
-is the law of the configuration obtained from `ω` by replacing its spin at `i` with a random spin
-`s`, of law `γ_{{i}} (σ_i = s | ω)`. -/
+/-- *The single-site kernel of a specification on the full shift.* The kernel
+$`\gamma_{\{i\}}(\cdot \mid \omega)` is the law of the configuration obtained from {lean}`ω` by
+replacing its spin at {lean}`i` with a random spin $`s`, of law
+$`\gamma_{\{i\}}(\sigma_i = s \mid \omega)`. -/
 theorem kernel_singleton_eq_sum [Fintype S] [DecidableEq I] (i : I) (ω : (⊤ : Subshift Γ I S)) :
     γ.kernel {i} ω = ∑ s : S, γ.kernel {i} ω {η | η.val i = s} •
       Measure.dirac (⟨Function.update ω.val i s, Subshift.mem_top _⟩ : (⊤ : Subshift Γ I S)) := by
@@ -402,8 +431,8 @@ theorem kernel_singleton_eq_sum [Fintype S] [DecidableEq I] (i : I) (ω : (⊤ :
 
 end SingleSite
 
-/-- Consistency of a specification, for measures: resampling `Δ` and then `Λ ⊆ Δ` is
-resampling `Δ`. -/
+/-- Consistency of a specification, for measures: resampling {lean}`Δ` and then
+$`\Lambda \subseteq \Delta` is resampling {lean}`Δ`. -/
 theorem bind_bind_kernel_of_subset {Λ Δ : Finset I} (h : Λ ⊆ Δ) (μ : Measure X) :
     (μ.bind (γ.kernel Δ)).bind (γ.kernel Λ) = μ.bind (γ.kernel Δ) := by
   rw [Measure.bind_bind (γ.measurable_kernel Δ).aemeasurable
@@ -419,8 +448,9 @@ instance (μ : Measure X) [IsProbabilityMeasure μ] (Λ : Finset I) :
     IsProbabilityMeasure (μ.bind (γ.kernel Λ)) :=
   ⟨by simp [Measure.bind_apply MeasurableSet.univ (γ.measurable_kernel Λ).aemeasurable]⟩
 
-/-- A measure `μ` is Gibbs for a specification `γ` when `μ.bind γ_Λ = μ` for every finite `Λ`:
-resampling any finite set according to `γ` leaves `μ` unchanged. -/
+/-- A measure {lean}`μ` is Gibbs for a specification {lean}`γ` when
+$`\operatorname{bind}(\mu, \gamma_{\Lambda}) = \mu` for every finite $`\Lambda`: resampling any
+finite set according to {lean}`γ` leaves {lean}`μ` unchanged. -/
 def IsGibbs (μ : Measure X) : Prop :=
   ∀ Λ : Finset I, μ.bind (γ.kernel Λ) = μ
 
@@ -432,15 +462,16 @@ theorem isGibbs_iff : γ.IsGibbs μ ↔ ∀ Λ : Finset I, μ.bind (γ.kernel Λ
 theorem IsGibbs.bind_kernel (hμ : γ.IsGibbs μ) (Λ : Finset I) : μ.bind (γ.kernel Λ) = μ :=
   hμ Λ
 
-/-- A measure is Gibbs iff it is invariant (Mathlib's `ProbabilityTheory.Kernel.Invariant`) under
-every kernel `γ_Λ`, read as a kernel for the full σ-algebra on its source. -/
+/-- A measure is Gibbs iff it is invariant (Mathlib's {name}`ProbabilityTheory.Kernel.Invariant`)
+under every kernel $`\gamma_{\Lambda}`, read as a kernel for the full σ-algebra on its source. -/
 theorem isGibbs_iff_invariant :
     γ.IsGibbs μ ↔
       ∀ Λ : Finset I, ((γ.kernel Λ).comap id (measurable_id'' (X.exterior_le Λ))).Invariant μ := by
   simp only [isGibbs_iff, Kernel.Invariant, Kernel.coe_comap, Function.comp_id]
 
-/-- By consistency, a measure is Gibbs as soon as the equations `μ.bind γ_Δ = μ` hold for a
-cofinal family of finite sets `Δ`. -/
+/-- By consistency, a measure is Gibbs as soon as the equations
+$`\operatorname{bind}(\mu, \gamma_{\Delta}) = \mu` hold for a cofinal family of finite sets
+$`\Delta`. -/
 theorem isGibbs_of_forall_exists_subset
     (h : ∀ Λ : Finset I, ∃ Δ, Λ ⊆ Δ ∧ μ.bind (γ.kernel Δ) = μ) : γ.IsGibbs μ := by
   intro Λ
@@ -448,28 +479,32 @@ theorem isGibbs_of_forall_exists_subset
   calc μ.bind (γ.kernel Λ) = (μ.bind (γ.kernel Δ)).bind (γ.kernel Λ) := by rw [hΔ]
     _ = μ := by rw [γ.bind_bind_kernel_of_subset hΛΔ, hΔ]
 
-/-- **The DLR equations.** For a Gibbs measure `μ`, the integral of `γ_Λ (C | ·)` over an
-exterior event `B` is `μ (C ∩ B)`. -/
+/-- *The DLR equations.* For a Gibbs measure {lean}`μ`, the integral of
+$`\gamma_{\Lambda} (C | \cdot)` over an exterior event {lean}`B` is {lean}`μ (C ∩ B)`. -/
 theorem IsGibbs.setLIntegral_kernel (hμ : γ.IsGibbs μ) (Λ : Finset I) {C B : Set X}
     (hC : MeasurableSet C) (hB : MeasurableSet[X.exterior Λ] B) :
     ∫⁻ ω in B, γ.kernel Λ ω C ∂μ = μ (C ∩ B) := by
   rw [(γ.isProper Λ).setLIntegral_eq_comp (X.exterior_le Λ) hC hB, hμ Λ]
 
-/-- For a Gibbs measure `μ`, the integral of `γ_Λ (C | ·)` is `μ C`. -/
+/-- For a Gibbs measure {lean}`μ`, the integral of $`\gamma_{\Lambda} (C | \cdot)` is {lean}`μ C`.
+-/
 theorem IsGibbs.lintegral_kernel (hμ : γ.IsGibbs μ) (Λ : Finset I) {C : Set X}
     (hC : MeasurableSet C) : ∫⁻ ω, γ.kernel Λ ω C ∂μ = μ C := by
   simpa using hμ.setLIntegral_kernel Λ hC (@MeasurableSet.univ _ (X.exterior Λ))
 
 /-- A Gibbs measure is preserved by integrating an integrable function against a kernel of the
-specification: `∫ (∫ h dγ_Λ (· | ω)) dμ(ω) = ∫ h dμ`. -/
+specification:
+$`\int \left(\int h \, d\gamma_{\Lambda}(\cdot \mid \omega)\right) d\mu(\omega) = \int h \, d\mu`.
+-/
 theorem IsGibbs.integral_integral_kernel (hμ : γ.IsGibbs μ) (Λ : Finset I) {h : X → ℝ}
     (hh : Integrable h μ) :
     ∫ ω, ∫ η, h η ∂(γ.kernel Λ ω) ∂μ = ∫ ω, h ω ∂μ := by
   rw [← hμ.bind_kernel Λ] at hh
   rw [← Measure.integral_bind (γ.measurable_kernel Λ).aemeasurable hh, hμ.bind_kernel Λ]
 
-/-- **The DLR equations on cylinder events.** A finite measure is Gibbs for `γ` iff
-`∫ γ_Λ (C | ω) dμ(ω) = μ(C)` for every finite `Λ` and every measurable cylinder `C`. -/
+/-- *The DLR equations on cylinder events.* A finite measure is Gibbs for {lean}`γ` iff
+$`\int \gamma_{\Lambda}(C \mid \omega) \, d\mu(\omega) = \mu(C)` for every finite $`\Lambda` and
+every measurable cylinder $`C`. -/
 theorem isGibbs_iff_forall_lintegral_eq [IsFiniteMeasure μ] :
     γ.IsGibbs μ ↔ ∀ (Λ : Finset I), ∀ A ∈ measurableCylinders (fun _ : I => S),
       ∫⁻ ω, γ.kernel Λ ω ((↑) ⁻¹' A) ∂μ = μ ((↑) ⁻¹' A) := by
@@ -485,10 +520,10 @@ theorem isGibbs_iff_forall_lintegral_eq [IsFiniteMeasure μ] :
     rw [preimage_univ] at this
     rw [Measure.bind_apply MeasurableSet.univ (γ.measurable_kernel Λ).aemeasurable, this]
 
-/-- **Gibbs measures are those whose conditional probabilities are given by the specification.**
-A finite measure `μ` is Gibbs for `γ` iff for every finite `Λ` and every measurable `C`, the
-function `γ_Λ (C | ·)` is a version of the conditional expectation of `1_C` given the exterior
-σ-algebra `𝓕_{Λᶜ}`. -/
+/-- *Gibbs measures are those whose conditional probabilities are given by the specification.* A
+finite measure {lean}`μ` is Gibbs for {lean}`γ` iff for every finite $`\Lambda` and every measurable
+$`C`, the function $`\gamma_{\Lambda} (C | \cdot)` is a version of the conditional expectation of
+$`1_C` given the exterior σ-algebra $`\mathcal{F}_{\Lambda^c}`. -/
 theorem isGibbs_iff_ae_eq_condExp [IsFiniteMeasure μ] :
     γ.IsGibbs μ ↔ ∀ (Λ : Finset I) (C : Set X), MeasurableSet C →
       (fun ω => (γ.kernel Λ ω).real C) =ᵐ[μ] μ[C.indicator 1 | X.exterior Λ] := by
@@ -533,9 +568,10 @@ theorem IsGibbs.add (hμ : γ.IsGibbs μ) (hν : γ.IsGibbs ν) : γ.IsGibbs (μ
 theorem IsGibbs.smul (hμ : γ.IsGibbs μ) (c : ℝ≥0∞) : γ.IsGibbs (c • μ) :=
   isGibbs_iff_invariant.2 fun Λ => (isGibbs_iff_invariant.1 hμ Λ).smul c
 
-/-- **Reweighting by an exterior density, one finite set at a time.** If `μ.bind γ_Λ = μ` and `f`
-is measurable for the exterior σ-algebra `𝓕_{Λᶜ}`, then `f • μ` also satisfies
-`(f • μ).bind γ_Λ = f • μ`. -/
+/-- *Reweighting by an exterior density, one finite set at a time.* If
+$`\operatorname{bind}(\mu, \gamma_{\Lambda}) = \mu` and {lean}`f` is measurable for the exterior
+σ-algebra $`\mathcal{F}_{\Lambda^c}`, then $`f \cdot \mu` also satisfies
+$`\operatorname{bind}(f \cdot \mu, \gamma_{\Lambda}) = f \cdot \mu`. -/
 theorem bind_kernel_withDensity {Λ : Finset I} (hμ : μ.bind (γ.kernel Λ) = μ) {f : X → ℝ≥0∞}
     (hf : Measurable[X.exterior Λ] f) :
     (μ.withDensity f).bind (γ.kernel Λ) = μ.withDensity f := by
@@ -556,8 +592,9 @@ theorem bind_kernel_withDensity {Λ : Finset I} (hμ : μ.bind (γ.kernel Λ) = 
   congr 1 with ω
   by_cases hω : ω ∈ C <;> simp [hω]
 
-/-- **Reweighting by a tail density.** If `μ` is Gibbs and `f` is measurable for the exterior
-σ-algebra of every finite set, as a tail-measurable density is, then `f • μ` is Gibbs. -/
+/-- *Reweighting by a tail density.* If {lean}`μ` is Gibbs and {lean}`f` is measurable for the
+exterior σ-algebra of every finite set, as a tail-measurable density is, then $`f \cdot \mu` is
+Gibbs. -/
 theorem IsGibbs.withDensity (hμ : γ.IsGibbs μ) {f : X → ℝ≥0∞}
     (hf : ∀ Λ : Finset I, Measurable[X.exterior Λ] f) : γ.IsGibbs (μ.withDensity f) :=
   fun Λ => bind_kernel_withDensity (hμ Λ) (hf Λ)
@@ -569,12 +606,13 @@ theorem isGibbs_zero : γ.IsGibbs 0 :=
 
 variable (γ)
 
-/-- The Gibbs measures `𝒢(γ)` of a specification: the probability measures that are Gibbs. -/
+/-- The Gibbs measures $`\mathcal{G}(\gamma)` of a specification: the probability measures that are
+Gibbs. -/
 def gibbsMeasures : Set (Measure X) :=
   {μ | IsProbabilityMeasure μ ∧ γ.IsGibbs μ}
 
-/-- The invariant Gibbs measures `𝒢_inv(γ)`: the invariant probability measures that are
-Gibbs. -/
+/-- The invariant Gibbs measures $`\mathcal{G}_{\mathrm{inv}}(\gamma)`: the invariant probability
+measures that are Gibbs. -/
 def gibbsInvariant : Set (Measure X) :=
   {μ | μ ∈ invariantMeasuresOfMeasureUnivEq Γ X 1 ∧ γ.IsGibbs μ}
 
@@ -607,9 +645,10 @@ theorem convex_gibbsInvariant : Convex ℝ≥0∞ γ.gibbsInvariant := by
   exact ⟨convex_invariantMeasuresOfMeasureUnivEq hμ hν ha hb hab,
     (hγμ.smul a).add (hγν.smul b)⟩
 
-/-- A specification is equivariant when moving the boundary condition by `g` moves the resampled
-law: `γ_{g • Λ} (g • C | g • ω) = γ_Λ (C | ω)`, stated as the push-forward of `γ_Λ (· | ω)` by
-`g` being `γ_{g • Λ} (· | g • ω)`. -/
+/-- A specification is equivariant when moving the boundary condition by $`g` moves the resampled
+law: $`\gamma_{g \cdot \Lambda} (g \cdot C | g \cdot \omega) = \gamma_{\Lambda} (C | \omega)`,
+stated as the push-forward of $`\gamma_{\Lambda} (\cdot | \omega)` by $`g` being
+$`\gamma_{g \cdot \Lambda} (\cdot | g \cdot \omega)`. -/
 def IsEquivariant [DecidableEq I] : Prop :=
   ∀ (g : Γ) (Λ : Finset I) (ω : X), (γ.kernel Λ ω).map (g • ·) = γ.kernel (g • Λ) (g • ω)
 
@@ -620,7 +659,7 @@ theorem isEquivariant_iff [DecidableEq I] :
       ∀ (g : Γ) (Λ : Finset I) (ω : X), (γ.kernel Λ ω).map (g • ·) = γ.kernel (g • Λ) (g • ω) :=
   Iff.rfl
 
-/-- For an equivariant specification, the action of `Γ` preserves the Gibbs measures. -/
+/-- For an equivariant specification, the action of {lean}`Γ` preserves the Gibbs measures. -/
 theorem IsGibbs.map_smul [DecidableEq I] (hγ : γ.IsEquivariant) (hμ : γ.IsGibbs μ) (g : Γ) :
     γ.IsGibbs (μ.map (g • ·)) := by
   intro Λ
@@ -630,15 +669,15 @@ theorem IsGibbs.map_smul [DecidableEq I] (hγ : γ.IsEquivariant) (hμ : γ.IsGi
   rw [Measure.bind_map hg.aemeasurable (γ.measurable_kernel Λ).aemeasurable, funext hk,
     ← Measure.map_bind (γ.measurable_kernel _).aemeasurable hg.aemeasurable, hμ]
 
-/-- For an equivariant specification, the action of `Γ` preserves `𝒢(γ)`. -/
+/-- For an equivariant specification, the action of {lean}`Γ` preserves $`\mathcal{G}(\gamma)`. -/
 theorem map_smul_mem_gibbsMeasures [DecidableEq I] (hγ : γ.IsEquivariant)
     (hμ : μ ∈ γ.gibbsMeasures) (g : Γ) : μ.map (g • ·) ∈ γ.gibbsMeasures :=
   have := hμ.1
   ⟨inferInstance, hμ.2.map_smul hγ g⟩
 
 variable (γ) in
-/-- A specification is quasilocal when the mass `γ_Λ (C | ω)` of every cylinder event `C` is a
-continuous function of the boundary condition `ω`. -/
+/-- A specification is quasilocal when the mass $`\gamma_{\Lambda} (C | \omega)` of every cylinder
+event $`C` is a continuous function of the boundary condition $`\omega`. -/
 def IsQuasilocal : Prop :=
   ∀ (Λ s : Finset I) (t : Set (s → S)), MeasurableSet t →
     Continuous fun ω : X => γ.kernel Λ ω ((↑) ⁻¹' cylinder (α := fun _ : I => S) s t)
@@ -650,14 +689,15 @@ theorem isQuasilocal_iff :
 
 end Specification
 
-/-! ### Uniform quasilocality on the full shift -/
+/-! ## Uniform quasilocality on the full shift -/
 
 namespace Specification
 
 variable (γ : Specification (⊤ : Subshift Γ I S))
 
-/-- A specification on the full shift is uniformly quasilocal when the mass `γ_Λ(C | ω)` of every
-measurable cylinder event `C` is a quasilocal function of the boundary condition `ω`. -/
+/-- A specification on the full shift is uniformly quasilocal when the mass
+$`\gamma_{\Lambda}(C | \omega)` of every measurable cylinder event $`C` is a quasilocal function of
+the boundary condition $`\omega`. -/
 def IsUniformlyQuasilocal : Prop :=
   ∀ (Λ s : Finset I) (t : Set (s → S)), MeasurableSet t →
     IsQuasilocalFun fun ω : I → S ↦
@@ -672,7 +712,7 @@ theorem isUniformlyQuasilocal_iff :
   Iff.rfl
 
 /-- Over a discrete spin space, a uniformly quasilocal specification on the full shift is
-quasilocal: each quasilocal mass `γ_Λ(C | ω)` is continuous in `ω`. -/
+quasilocal: each quasilocal mass $`\gamma_{\Lambda}(C | \omega)` is continuous in $`\omega`. -/
 theorem IsUniformlyQuasilocal.isQuasilocal [DiscreteTopology S] (h : γ.IsUniformlyQuasilocal) :
     γ.IsQuasilocal := by
   refine isQuasilocal_iff.2 fun Λ s t ht ↦ ?_
@@ -682,9 +722,10 @@ theorem IsUniformlyQuasilocal.isQuasilocal [DiscreteTopology S] (h : γ.IsUnifor
   exact (ENNReal.continuous_ofReal.comp hc).congr fun ω ↦
     ENNReal.ofReal_toReal (measure_ne_top _ _)
 
-/-- **Agreement with continuity.** Over a finite discrete spin space, a specification on the full
-shift is uniformly quasilocal if and only if it is quasilocal, that is, the mass `γ_Λ(C | ω)` of
-every measurable cylinder event `C` is continuous in `ω`. -/
+/-- *Agreement with continuity.* Over a finite discrete spin space, a specification on the full
+shift is uniformly quasilocal if and only if it is quasilocal, that is, the mass
+$`\gamma_{\Lambda}(C | \omega)` of every measurable cylinder event $`C` is continuous in $`\omega`.
+-/
 theorem isUniformlyQuasilocal_iff_isQuasilocal [Finite S] [DiscreteTopology S] :
     γ.IsUniformlyQuasilocal ↔ γ.IsQuasilocal := by
   refine ⟨IsUniformlyQuasilocal.isQuasilocal, fun h ↦ isUniformlyQuasilocal_iff.2

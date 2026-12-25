@@ -10,45 +10,50 @@ public import TauCeti.Probability.GaltonWatson.Extinction
 public import TauCeti.Probability.GaltonWatson.Immigration
 public import TauCeti.Probability.Process.PathLaw.Filtration
 import TauCeti.Probability.MarkovChain.Reachability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Size-biased offspring sums and the size-biased Galton–Watson process
 
-For `n + 1` parents, the size-biased offspring count is the sum of the ordinary offspring
-of `n` parents and one size-biased offspring variable. The transition-mass formula
-`MeasureTheory.Measure.gwKernel_conv_weighted_apply_singleton` expresses this as a change of
-measure by the next population size divided by its mean. It uses `Measure.weighted` and
-remains valid when the offspring mean is zero or infinite, in which cases both sides are zero.
+For $`n + 1` parents, the size-biased offspring count is the sum of the ordinary offspring of $`n`
+parents and one size-biased offspring variable. The transition-mass formula
+{forward}`MeasureTheory.Measure.gwKernel_conv_weighted_apply_singleton` expresses this as a change
+of measure by the next population size divided by its mean. It uses
+{name (full := MeasureTheory.Measure.weighted)}`Measure.weighted` and remains valid when the
+offspring mean is zero or infinite, in which cases both sides are zero.
 
-Write `m` for the offspring mean of `ν` and `ν̂` for the size-biased offspring law
-`ν.weighted (fun k ↦ k)`, with mass `k ν {k} / m` at `k`. Since `ν̂` lives on `k ≥ 1`, its image
-`ν̂ - 1` under `k ↦ k - 1` is again a law on `ℕ`. Multiplying the single-generation identity
-along a path, the factors `z (i + 1) / (m z i)` telescope to `z n / m ^ n`: one plus the
-Galton–Watson process with offspring law `ν` and immigration law `ν̂ - 1`, started with no
-individuals, has on the first `n + 1` coordinates the law of the Galton–Watson process started
-at `1` reweighted by `Z n / m ^ n`. This identifies the change of measure on path space given by
-the nonnegative martingale `Z n / m ^ n` with a process with immigration, which is how the
-`L log L` criterion of Kesten and Stigum is read off from the growth of processes with
-immigration.
+Write $`m` for the offspring mean of $`\nu` and $`\hat{\nu}` for the size-biased offspring law
+{name}`MeasureTheory.Measure.weighted` of ν by the weight k ↦ k, with mass $`k \, \nu(\{k\}) / m` at
+$`k`. Since $`\hat{\nu}` lives on $`k \ge 1`, its image $`\hat{\nu} - 1` under $`k \mapsto k - 1` is
+again a law on $`\mathbb{N}`. Multiplying the single-generation identity along a path, the factors
+$`z(i + 1) / (m \, z(i))` telescope to $`z n / m^n`: one plus the Galton–Watson process with
+offspring law $`\nu` and immigration law $`\hat{\nu} - 1`, started with no individuals, has on the
+first $`n + 1` coordinates the law of the Galton–Watson process started at $`1` reweighted by
+$`Z n / m^n`. This identifies the change of measure on path space given by the nonnegative
+martingale $`Z n / m^n` with a process with immigration, which is how the $`L \log L` criterion of
+Kesten and Stigum is read off from the growth of processes with immigration.
 
 ## Main results
 
-* `MeasureTheory.Measure.gwKernel_conv_weighted_apply_singleton`: from `n + 1` parents, one of
-  them size-biased, the next generation has `k` individuals with probability
-  `k ν^{*(n + 1)} {k} / ((n + 1) m)`.
-* `MeasureTheory.Measure.immigrationKernel_map_weighted_sub_one_apply_singleton`: the same
-  identity for one step of the process with immigration `ν̂ - 1`, from `a + 1` to `b + 1`
+* {forward}`MeasureTheory.Measure.gwKernel_conv_weighted_apply_singleton`: from $`n + 1` parents,
+  one of them size-biased, the next generation has $`k` individuals with probability
+  $`k \, \nu^{*(n + 1)}(\{k\}) / ((n + 1) m)`.
+* {forward}`MeasureTheory.Measure.immigrationKernel_map_weighted_sub_one_apply_singleton`: the same
+  identity for one step of the process with immigration $`\hat{\nu} - 1`, from $`a + 1` to $`b + 1`
   individuals of the shifted process.
-* `MeasureTheory.Measure.markovChainLaw_immigrationKernel_map_add_one_apply`: on every set of
-  paths depending only on the coordinates `0, …, n`, the law of one plus the process with
-  immigration `ν̂ - 1` is `∫⁻ x in s, x n / m ^ n` against the Galton–Watson law started at `1`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_immigrationKernel_map_add_one_apply`: on every set
+  of paths depending only on the coordinates $`0, \ldots, n`, the law of one plus the process with
+  immigration $`\hat{\nu} - 1` is $`\int^{-}_{x \in s} x(n) / m^n` against the Galton–Watson law
+  started at $`1`.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press,
   2016, (12.1)–(12.2), §12.1 and Exercise 12.12(c).
-* R. Lyons, R. Pemantle and Y. Peres, Conceptual proofs of `L log L` criteria for mean behavior
-  of branching processes, *Annals of Probability* 23 (1995), 1125–1138.
+* R. Lyons, R. Pemantle and Y. Peres, Conceptual proofs of $`L \log L` criteria for mean behavior
+  of branching processes, _Annals of Probability_ 23 (1995), 1125–1138.
 -/
 
 public section
@@ -80,11 +85,11 @@ theorem gwKernel_conv_weighted_apply_singleton (ν : Measure ℕ) [IsProbability
   exact hk.symm
 
 /-- One step of the Galton–Watson process whose immigration law is the size-biased offspring law
-shifted down by one: from `a` individuals, its next generation has `b` individuals (equivalently,
-one plus the process moves from `a + 1` to `b + 1`) with the probability that the ordinary process
-moves from `a + 1` to `b + 1`, multiplied by `b + 1` and divided by the mean total offspring count
-`(a + 1) m`. Zero and infinite offspring means are allowed; then the immigration law is zero and so
-are both sides. -/
+shifted down by one: from {lean}`a` individuals, its next generation has {lean}`b` individuals
+(equivalently, one plus the process moves from $`a + 1` to $`b + 1`) with the probability that the
+ordinary process moves from $`a + 1` to $`b + 1`, multiplied by $`b + 1` and divided by the mean
+total offspring count $`(a + 1) m`. Zero and infinite offspring means are allowed; then the
+immigration law is zero and so are both sides. -/
 theorem immigrationKernel_map_weighted_sub_one_apply_singleton (ν : Measure ℕ)
     [IsProbabilityMeasure ν] (a b : ℕ) :
     ν.immigrationKernel ((ν.weighted fun k : ℕ ↦ (k : ℝ≥0)).map (· - 1)) a {b} =
@@ -103,9 +108,10 @@ section PathLaw
 
 variable {ν ρ : Measure ℕ} [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ]
 
-/-- Along a path `w` of positive population sizes started at `1`, the transition masses of the
-process with immigration `ν̂ - 1`, read on `w - 1`, multiply to `w n / m ^ n` times the transition
-masses of the Galton–Watson process along `w`: the weights `w (i + 1) / (m w i)` telescope. -/
+/-- Along a path {lean}`w` of positive population sizes started at $`1`, the transition masses of
+the process with immigration $`\hat{\nu} - 1`, read on $`w - 1`, multiply to $`w n / m^n` times the
+transition masses of the Galton–Watson process along {lean}`w`: the weights
+$`w(i + 1) / (m \, w(i))` telescope. -/
 private theorem prod_immigrationKernel_map_weighted_sub_one_apply_singleton
     (hm0 : ν.offspringMean ≠ 0) (hm : ν.offspringMean ≠ ∞) {n : ℕ} {w : Fin (n + 1) → ℕ}
     (hw : ∀ i, w i ≠ 0) (hw0 : w 0 = 1) :
@@ -137,9 +143,9 @@ private theorem prod_immigrationKernel_map_weighted_sub_one_apply_singleton
   rw [div_eq_mul_inv, mul_right_comm, ← div_eq_mul_inv, ENNReal.eq_div_iff (pow_ne_zero _ hm0)
     (ENNReal.pow_ne_top hm), hprod]
 
-/-- A Galton–Watson path that has died out cannot come back to life: if a path `w` of length
-`n + 1` passes through `0`, then either it ends at `0` or the Galton–Watson process started at
-`1` gives it no mass. -/
+/-- A Galton–Watson path that has died out cannot come back to life: if a path {lean}`w` of length
+$`n + 1` passes through $`0`, then either it ends at $`0` or the Galton–Watson process started at
+$`1` gives it no mass. -/
 private theorem natCast_last_mul_markovChainLaw_gwKernel_map_prefix_apply_singleton
     {n : ℕ} {w : Fin (n + 1) → ℕ} {i : Fin (n + 1)} (hi : w i = 0) :
     (w (Fin.last n) : ℝ≥0∞) *
@@ -156,9 +162,9 @@ private theorem natCast_last_mul_markovChainLaw_gwKernel_map_prefix_apply_single
   rw [Fin.val_last] at hxn
   exact ⟨i, n, Nat.lt_succ_iff.1 i.isLt, by rw [hx i, hi], by rw [hxn]; exact hn⟩
 
-/-- The finite path masses behind `markovChainLaw_immigrationKernel_map_add_one_apply`: one plus
-the process with immigration `ν̂ - 1` gives a path `w` of length `n + 1` the mass that the
-Galton–Watson process started at `1` gives it, multiplied by `w n / m ^ n`. -/
+/-- The finite path masses behind {forward}`markovChainLaw_immigrationKernel_map_add_one_apply`: one
+plus the process with immigration $`\hat{\nu} - 1` gives a path {lean}`w` of length $`n + 1` the
+mass that the Galton–Watson process started at $`1` gives it, multiplied by $`w n / m^n`. -/
 private theorem map_prefix_map_add_one_apply_singleton
     (hρ : ρ = (ν.weighted fun k : ℕ ↦ (k : ℝ≥0)).map (· - 1))
     (hm0 : ν.offspringMean ≠ 0) (hm : ν.offspringMean ≠ ∞) (n : ℕ) (w : Fin (n + 1) → ℕ) :
@@ -197,15 +203,16 @@ private theorem map_prefix_map_add_one_apply_singleton
     rw [hpre, measure_empty, div_eq_mul_inv, mul_right_comm,
       natCast_last_mul_markovChainLaw_gwKernel_map_prefix_apply_singleton hi, zero_mul]
 
-/-- **The size-biased Galton–Watson process.** Let the offspring law `ν` have mean `m`, and let
-the immigration law `ρ` be the size-biased offspring law `ν̂`, with mass `k ν {k} / m` at `k`,
-shifted down by one. Then one plus the Galton–Watson process with offspring law `ν` and
-immigration law `ρ` has, on the first `n + 1` coordinates, the law of the Galton–Watson process
-started at `1` reweighted by `x n / m ^ n`: for every set `s` of paths depending only on the
-coordinates `0, …, n`, its probability is `∫⁻ x in s, x n / m ^ n`.
+/-- *The size-biased Galton–Watson process.* Let the offspring law {lean}`ν` have mean $`m`, and let
+the immigration law {lean}`ρ` be the size-biased offspring law $`\hat{\nu}`, with mass
+$`k \, \nu(\{k\}) / m` at $`k`, shifted down by one. Then one plus the Galton–Watson process with
+offspring law {lean}`ν` and immigration law {lean}`ρ` has, on the first $`n + 1` coordinates, the
+law of the Galton–Watson process started at $`1` reweighted by $`x n / m^n`: for every set {lean}`s`
+of paths depending only on the coordinates $`0, \ldots, n`, its probability is
+$`\int^{-}_{x \in s} x(n) / m^n`.
 
-So `x n / m ^ n` is a density of this law with respect to the Galton–Watson law on the first
-`n + 1` coordinates. Since `ρ` is a probability measure, `m` is positive and finite. -/
+So $`x n / m^n` is a density of this law with respect to the Galton–Watson law on the first
+$`n + 1` coordinates. Since {lean}`ρ` is a probability measure, $`m` is positive and finite. -/
 theorem markovChainLaw_immigrationKernel_map_add_one_apply
     (hρ : ρ = (ν.weighted fun k : ℕ ↦ (k : ℝ≥0)).map (· - 1)) (n : ℕ) {s : Set (ℕ → ℕ)}
     (hs : MeasurableSet[Filtration.piLE n] s) :

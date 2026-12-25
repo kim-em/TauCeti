@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Independence.Sign
 import TauCeti.MeasureTheory.Function.LpSeminorm.ComplexSign
 
+set_option doc.verso true
+
 /-!
 # Contraction of independent symmetric vector summands
 
 For independent random vectors in a complex normed space, all but one of whose laws are
-invariant under negation, multiplying the summands by complex scalars of modulus at most `M`
-increases the extended `Lᵖ` norm by at most `(π / 2) * M`, for `1 ≤ p ≤ ∞`.
+invariant under negation, multiplying the summands by complex scalars of modulus at most $`M`
+increases the extended $`L^p` norm by at most $`(\pi / 2) \cdot M`, for $`1 \le p \le \infty`.
 The exceptional summand may have an arbitrary law, and no moment assumption is needed.
 
 The key identity is invariance of the norm of the sum under deterministic sign changes.
@@ -39,10 +41,11 @@ variable {Ω ι E : Type*} [MeasurableSpace Ω] [Fintype ι]
   [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure Ω} {Z : ι → Ω → E}
 
-/-- **Complex contraction with one arbitrary summand.** For independent random vectors whose
-laws, except possibly at `j`, are invariant under negation, coefficients bounded by `M` give
-an extended `Lᵖ` bound with factor `(π / 2) * M`, for `1 ≤ p ≤ ∞`. The exceptional coefficient
-is subject to the same modulus bound; its random vector need not be symmetric. -/
+/-- *Complex contraction with one arbitrary summand.* For independent random vectors whose laws,
+except possibly at {lean}`j`, are invariant under negation, coefficients bounded by {lean}`M` give
+an extended $`L^p` bound with factor $`(\pi / 2) \cdot M`, for $`1 \le p \le \infty`. The
+exceptional coefficient is subject to the same modulus bound; its random vector need not be
+symmetric. -/
 theorem iIndepFun.eLpNorm_sum_smul_le_pi_div_two_mul_of_isNegInvariant_of_ne
     [NormedSpace ℂ E] (hind : iIndepFun Z μ)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)

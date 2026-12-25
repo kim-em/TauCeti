@@ -9,44 +9,48 @@ public import TauCeti.Probability.Gibbs.Specification
 public import Mathlib.Probability.ConditionalProbability
 import TauCeti.Probability.Process.Tail.Subshift
 import Mathlib.Dynamics.Ergodic.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The face property of invariant Gibbs measures
 
-Let a group `Γ` act on a countable index set `I` so that every finite subset of `I` can be moved
-off every finite subset by some element of `Γ`, as an infinite group acting properly does
-(`TauCeti.Probability.exists_forall_smul_notMem_of_proper`), and let `γ` be a specification on a
-subshift `X` of configurations `I → S`. The invariant Gibbs measures `𝒢_inv(γ)`
-(`TauCeti.Specification.gibbsInvariant`) form a face of the convex set `𝔓_inv(X)` of invariant
-probability measures (`TauCeti.Specification.isExtreme_gibbsInvariant`): if a convex combination
-with positive weights of two invariant probability measures is Gibbs, then so are both. Hence, for
-any group, an invariant Gibbs measure is an extreme point of `𝒢_inv(γ)` if and only if it
-is ergodic (`TauCeti.Specification.mem_extremePoints_gibbsInvariant_iff_ergodicSMul`), and
-conditioning an invariant Gibbs measure on a null-measurable, almost invariant event of positive
-mass gives an invariant Gibbs measure (`TauCeti.Specification.cond_mem_gibbsInvariant`). No
-equivariance of `γ` and no hypothesis on the alphabet `S` is needed: only the invariance of the
-measures and the displacement property of the action enter.
+Let a group $`\Gamma` act on a countable index set $`I` so that every finite subset of $`I` can be
+moved off every finite subset by some element of $`\Gamma`, as an infinite group acting properly
+does ({name}`TauCeti.Probability.exists_forall_smul_notMem_of_proper`), and let $`\gamma` be a
+specification on a subshift $`X` of configurations $`I \to S`. The invariant Gibbs measures
+$`\mathcal{G}_{\mathrm{inv}}(\gamma)` ({name}`TauCeti.Specification.gibbsInvariant`) form a face of
+the convex set $`\mathfrak{P}_{\mathrm{inv}}(X)` of invariant probability measures
+({forward}`TauCeti.Specification.isExtreme_gibbsInvariant`): if a convex combination with positive
+weights of two invariant probability measures is Gibbs, then so are both. Hence, for any group, an
+invariant Gibbs measure is an extreme point of $`\mathcal{G}_{\mathrm{inv}}(\gamma)` if and only if
+it is ergodic ({forward}`TauCeti.Specification.mem_extremePoints_gibbsInvariant_iff_ergodicSMul`),
+and conditioning an invariant Gibbs measure on a null-measurable, almost invariant event of positive
+mass gives an invariant Gibbs measure ({forward}`TauCeti.Specification.cond_mem_gibbsInvariant`). No
+equivariance of $`\gamma` and no hypothesis on the alphabet $`S` is needed: only the invariance of
+the measures and the displacement property of the action enter.
 
-All three come from one statement, `TauCeti.Specification.IsGibbs.of_absolutelyContinuous`: an
-invariant finite measure absolutely continuous with respect to an invariant finite Gibbs measure is
-Gibbs. Its density is almost invariant, hence almost everywhere equal to a function measurable
-for every exterior σ-algebra (`TauCeti.Subshift.exists_forall_measurable_exterior_ae_eq`), and
+All three come from one statement, {forward}`TauCeti.Specification.IsGibbs.of_absolutelyContinuous`:
+an invariant finite measure absolutely continuous with respect to an invariant finite Gibbs measure
+is Gibbs. Its density is almost invariant, hence almost everywhere equal to a function measurable
+for every exterior σ-algebra ({name}`TauCeti.Subshift.exists_forall_measurable_exterior_ae_eq`), and
 reweighting a Gibbs measure by such a density gives a Gibbs measure
-(`TauCeti.Specification.IsGibbs.withDensity`).
+({name}`TauCeti.Specification.IsGibbs.withDensity`).
 
 ## Main statements
 
-* `TauCeti.Specification.IsGibbs.of_absolutelyContinuous`: an invariant finite measure absolutely
-  continuous with respect to an invariant finite Gibbs measure is Gibbs.
-* `TauCeti.Specification.isExtreme_gibbsInvariant`: the face property.
-* `TauCeti.Specification.mem_extremePoints_gibbsInvariant_iff_ergodicSMul`: an invariant Gibbs
-  measure is extreme among the invariant Gibbs measures if and only if it is ergodic.
-* `TauCeti.Specification.cond_mem_gibbsInvariant`: conditioning on an invariant event.
+* {forward}`TauCeti.Specification.IsGibbs.of_absolutelyContinuous`: an invariant finite measure
+  absolutely continuous with respect to an invariant finite Gibbs measure is Gibbs.
+* {forward}`TauCeti.Specification.isExtreme_gibbsInvariant`: the face property.
+* {forward}`TauCeti.Specification.mem_extremePoints_gibbsInvariant_iff_ergodicSMul`: an invariant
+  Gibbs measure is extreme among the invariant Gibbs measures if and only if it is ergodic.
+* {forward}`TauCeti.Specification.cond_mem_gibbsInvariant`: conditioning on an invariant event.
 
 ## References
 
-* H.-O. Georgii, *Gibbs measures and phase transitions* (2nd ed., 2011), Theorem 14.15.
-* S. Sheffield, *Random surfaces*, Astérisque 304 (2005), Lemma 3.2.2.
+* H.-O. Georgii, _Gibbs measures and phase transitions_ (2nd ed., 2011), Theorem 14.15.
+* S. Sheffield, _Random surfaces_, Astérisque 304 (2005), Lemma 3.2.2.
 -/
 
 public section
@@ -62,11 +66,11 @@ namespace Specification
 variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [Countable I] [TopologicalSpace S]
   [MeasurableSpace S] {X : Subshift Γ I S} {γ : Specification X} {μ ν : Measure X}
 
-/-- **Absolutely continuous invariant measures of an invariant Gibbs measure are Gibbs.** If every
+/-- *Absolutely continuous invariant measures of an invariant Gibbs measure are Gibbs.* If every
 finite subset of the countable index set can be moved off every finite subset by the group, then an
-invariant finite measure `ν` absolutely continuous with respect to an invariant finite Gibbs
-measure `μ` is Gibbs: its density with respect to `μ` is almost invariant, hence almost everywhere
-equal to a function measurable for every exterior σ-algebra. -/
+invariant finite measure {lean}`ν` absolutely continuous with respect to an invariant finite Gibbs
+measure {lean}`μ` is Gibbs: its density with respect to {lean}`μ` is almost invariant, hence almost
+everywhere equal to a function measurable for every exterior σ-algebra. -/
 theorem IsGibbs.of_absolutelyContinuous
     (hmove : ∀ F Λ : Finset I, ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ)
     [IsFiniteMeasure μ] [SMulInvariantMeasure Γ X μ] [IsFiniteMeasure ν]
@@ -79,11 +83,11 @@ theorem IsGibbs.of_absolutelyContinuous
 
 variable (γ)
 
-/-- **The face property** of invariant Gibbs measures. If every finite subset of the countable
-index set can be moved off every finite subset by the group, then for any specification `γ` on a
-subshift, equivariant or not, the invariant Gibbs measures `𝒢_inv(γ)` form a face of the invariant
-probability measures: if a convex combination with positive weights of two invariant probability
-measures is Gibbs, both are. -/
+/-- *The face property* of invariant Gibbs measures. If every finite subset of the countable index
+set can be moved off every finite subset by the group, then for any specification {lean}`γ` on a
+subshift, equivariant or not, the invariant Gibbs measures $`\mathcal{G}_{\mathrm{inv}}(\gamma)`
+form a face of the invariant probability measures: if a convex combination with positive weights of
+two invariant probability measures is Gibbs, both are. -/
 theorem isExtreme_gibbsInvariant (hmove : ∀ F Λ : Finset I, ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ) :
     IsExtreme ℝ≥0∞ (invariantMeasuresOfMeasureUnivEq Γ X 1) γ.gibbsInvariant where
   subset _ h := (mem_gibbsInvariant_iff.1 h).1
@@ -97,7 +101,7 @@ theorem isExtreme_gibbsInvariant (hmove : ∀ F Λ : Finset I, ∃ g : Γ, ∀ i
     exact mem_gibbsInvariant_iff.2 ⟨hμ₁, hγμ.of_absolutelyContinuous hmove
       ((Measure.absolutelyContinuous_smul ha.ne').add_right _)⟩
 
-/-- **Ergodic invariant Gibbs measures are the extreme ones.** If the group `Γ` can move
+/-- *Ergodic invariant Gibbs measures are the extreme ones.* If the group {lean}`Γ` can move
 every finite subset of the countable index set off every finite subset, then an invariant Gibbs
 measure is an extreme point of the invariant Gibbs measures if and only if it is ergodic. -/
 theorem mem_extremePoints_gibbsInvariant_iff_ergodicSMul
@@ -110,7 +114,7 @@ theorem mem_extremePoints_gibbsInvariant_iff_ergodicSMul
 
 variable {γ}
 
-/-- **Conditioning on an invariant event.** If every finite subset of the countable index set can be
+/-- *Conditioning on an invariant event.* If every finite subset of the countable index set can be
 moved off every finite subset by the group, then an invariant Gibbs measure conditioned on a
 null-measurable, almost invariant event of positive mass is an invariant Gibbs measure. -/
 theorem cond_mem_gibbsInvariant (hmove : ∀ F Λ : Finset I, ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ)

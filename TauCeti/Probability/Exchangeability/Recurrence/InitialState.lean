@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Exchangeability.Recurrence.RowExchangeable
 public import TauCeti.Probability.Exchangeability.MarkovExchangeable.Conditioning
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Diaconis--Freedman representation with a random initial state
@@ -14,37 +17,37 @@ public import TauCeti.Probability.Exchangeability.MarkovExchangeable.Conditionin
 The Diaconis--Freedman theorem concerns a Markov exchangeable process that almost surely returns to
 its initial state infinitely often. Its representation as a mixture of Markov chains is first
 available when the initial state is fixed
-(`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain_of_ae_initial_eq`). Conditioning on an
-initial state of positive probability preserves Markov exchangeability, turns the returns to the
+({name}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain_of_ae_initial_eq`). Conditioning on
+an initial state of positive probability preserves Markov exchangeability, turns the returns to the
 initial state into returns to that fixed state, and gives the fixed start, so the process is a
 mixture of Markov chains under each such conditional law. The state space is countable, so these
 conditional mixtures glue along the partition by the initial state
-(`TauCeti.Probability.mixedMarkovChain_of_forall_cond`) into a single mixture of Markov chains
+({name}`TauCeti.Probability.mixedMarkovChain_of_forall_cond`) into a single mixture of Markov chains
 under the original law.
 
-Together with the easy direction `TauCeti.Probability.MixedMarkovChain.markovExchangeable`, this is
-the theorem of Diaconis and Freedman: a process that returns to its initial state infinitely often
-is Markov exchangeable if and only if it is a mixture of Markov chains.
+Together with the easy direction {name}`TauCeti.Probability.MixedMarkovChain.markovExchangeable`,
+this is the theorem of Diaconis and Freedman: a process that returns to its initial state infinitely
+often is Markov exchangeable if and only if it is a mixture of Markov chains.
 
-The return hypothesis is the case `k = 0` of `TauCeti.Probability.Recurrent`, which asks every
-visited state to be visited infinitely often; for a Markov exchangeable process under a finite
+The return hypothesis is the case $`k = 0` of {name}`TauCeti.Probability.Recurrent`, which asks
+every visited state to be visited infinitely often; for a Markov exchangeable process under a finite
 measure, started at a fixed state, the two agree
-(`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`).
+({name (scope := "TauCeti.Probability.Exchangeability.Recurrence.Excursion")}`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`).
 
 ## Main results
 
-* `TauCeti.Probability.MarkovExchangeable.mixedMarkovChain_cond_initial`: the conditional
+* {forward}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain_cond_initial`: the conditional
   representation at a positive-probability initial state.
-* `TauCeti.Probability.MarkovExchangeable.mixedMarkovChain`: **the Diaconis--Freedman
-  representation theorem**, a Markov exchangeable process that returns to its initial state
+* {forward}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain`: *the Diaconis--Freedman
+  representation theorem*, a Markov exchangeable process that returns to its initial state
   infinitely often is a mixture of Markov chains.
-* `TauCeti.Probability.markovExchangeable_iff_mixedMarkovChain`: for a process that returns to its
-  initial state infinitely often, Markov exchangeability and being a mixture of Markov chains are
-  equivalent.
+* {forward}`TauCeti.Probability.markovExchangeable_iff_mixedMarkovChain`: for a process that returns
+  to its initial state infinitely often, Markov exchangeability and being a mixture of Markov chains
+  are equivalent.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115--130.
 * N. Halberstam and T. Hutchcroft, "Proof of the Diaconis--Freedman conjecture on
   partially-exchangeable processes", arXiv:2405.20276 (2024), §1, which restates the
@@ -62,7 +65,7 @@ namespace TauCeti.Probability
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
   {μ : Measure Ω} {X : ℕ → Ω → α} {a : α}
 
-/-- **The conditional Diaconis--Freedman representation at an initial state.** If a Markov
+/-- *The conditional Diaconis--Freedman representation at an initial state.* If a Markov
 exchangeable process almost surely returns to its initial state infinitely often, then each
 positive-probability initial state yields a mixture of Markov chains under the conditional law. -/
 theorem MarkovExchangeable.mixedMarkovChain_cond_initial [IsFiniteMeasure μ]
@@ -82,13 +85,13 @@ theorem MarkovExchangeable.mixedMarkovChain_cond_initial [IsFiniteMeasure μ]
     exact Nat.frequently_atTop_iff_infinite.1 hω
   exact h.cond_initial.mixedMarkovChain_of_ae_initial_eq hret' h0
 
-/-- **The Diaconis--Freedman representation theorem.** A Markov exchangeable process that almost
+/-- *The Diaconis--Freedman representation theorem.* A Markov exchangeable process that almost
 surely returns to its initial state infinitely often is a mixture of Markov chains. The initial
 state may be random: the representations conditional on the individual initial states are glued
 into a single pair of mixing witnesses. The measure is assumed finite.
 
-The return hypothesis is the case `k = 0` of `TauCeti.Probability.Recurrent`, so every recurrent
-Markov exchangeable process is covered. -/
+The return hypothesis is the case $`k = 0` of {name}`TauCeti.Probability.Recurrent`, so every
+recurrent Markov exchangeable process is covered. -/
 theorem MarkovExchangeable.mixedMarkovChain [IsFiniteMeasure μ]
     (h : MarkovExchangeable μ X) (hret : ∀ᵐ ω ∂μ, ∃ᶠ n in atTop, X n ω = X 0 ω) :
     MixedMarkovChain μ X := by
@@ -120,7 +123,7 @@ theorem MarkovExchangeable.mixedMarkovChain [IsFiniteMeasure μ]
   rw [hcond]
   exact h.mixedMarkovChain_cond_initial hret (by rwa [← measure_congr hfib])
 
-/-- **The Diaconis--Freedman theorem.** A process that almost surely returns to its initial state
+/-- *The Diaconis--Freedman theorem.* A process that almost surely returns to its initial state
 infinitely often is Markov exchangeable if and only if it is a mixture of Markov chains. -/
 theorem markovExchangeable_iff_mixedMarkovChain [IsFiniteMeasure μ]
     (hret : ∀ᵐ ω ∂μ, ∃ᶠ n in atTop, X n ω = X 0 ω) :

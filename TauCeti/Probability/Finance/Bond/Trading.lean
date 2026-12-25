@@ -10,23 +10,25 @@ public import TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon
 public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 
+set_option doc.verso true
+
 /-!
 # Pathwise integration against the money-market account
 
 On a finite horizon with continuous short rate, the money-market account has bounded
 variation. Its finite-horizon Stieltjes measure is exactly the signed measure with
-Lebesgue density `r(t) β(t)`, and its variation has density `|r(t) β(t)|`.
+Lebesgue density $`r(t) \beta(t)`, and its variation has density $`|r(t) \beta(t)|`.
 Thus arbitrary bond holdings, not just simple holdings, gain the ordinary time integral
 of their interest income. Rates and holdings may have either sign; no moment assumption
 on a random holding is involved in these pathwise identities.
 
-The measure is constructed using `BoundedVariationOn.vectorMeasureIcc`, so it has no
+The measure is constructed using {name}`BoundedVariationOn.vectorMeasureIcc`, so it has no
 initial-time atom and uses no information outside the declared horizon. Integration uses
-`MeasureTheory.VectorMeasure.integral_mul_withDensityᵥ`.
+{name}`MeasureTheory.VectorMeasure.integral_mul_withDensityᵥ`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 
@@ -62,7 +64,7 @@ theorem boundedVariationOn_bondPrice (hr : ContinuousOn r (Icc 0 T)) (hT : 0 ≤
   simpa only [uIcc_of_le hT] using
     (absolutelyContinuousOnInterval_bondPrice hr hT β₀).boundedVariationOn
 
-/-- The bond's Stieltjes measure on `(0,T]` is the signed measure with density `r β`.
+/-- The bond's Stieltjes measure on $`(0,T]` is the signed measure with density $`r \beta`.
 In particular this identification does not require the interest rate to be nonnegative. -/
 theorem vectorMeasureIcc_bondPrice (hr : ContinuousOn r (Icc 0 T)) (hT : 0 ≤ T)
     (β₀ : ℝ) :
@@ -95,7 +97,7 @@ theorem variation_vectorMeasureIcc_bondPrice (hr : ContinuousOn r (Icc 0 T))
   rw [vectorMeasureIcc_bondPrice hr hT, Measure.variation_withDensityᵥ hint]
 
 /-- A bond holding is integrable exactly when its holding weighted by the absolute
-interest-income density is Lebesgue integrable. No measurability outside `(0,T]` is needed. -/
+interest-income density is Lebesgue integrable. No measurability outside $`(0,T]` is needed. -/
 theorem integrable_vectorMeasureIcc_bondPrice_iff (hr : ContinuousOn r (Icc 0 T))
     (hT : 0 ≤ T) (β₀ : ℝ) (b : ℝ → ℝ) :
     ((boundedVariationOn_bondPrice hr hT β₀).vectorMeasureIcc hT).Integrable b ↔

@@ -12,57 +12,67 @@ import TauCeti.MeasureTheory.Measure.FiniteMeasure.UniformIntegrable
 import TauCeti.Probability.Distributions.CompoundPoisson.Transforms
 import TauCeti.Probability.InfinitelyDivisible.Existence
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace exponent of an infinitely divisible law without negative jumps
 
-The Laplace exponent of a measure `μ` on `ℝ` is `ψ_μ(s) = log ∫ e^{-s x} μ(dx)` (`logLaplace`),
-Mathlib's cumulant-generating function `cgf id μ (-s)`. For a Lévy–Khintchine triplet
-`T = (b, σ², ν)` define
+The Laplace exponent of a measure $`\mu` on $`\mathbb{R}` is
+$`\psi_{\mu}(s) = \log \int e^{-s x} \, \mu(dx)`
+({forward (full := TauCeti.logLaplace)}`logLaplace`), Mathlib's cumulant-generating function
+{name}`ProbabilityTheory.cgf` applied to $`\operatorname{id}`, $`\mu` and $`-s` (written id, μ and
+s). For a Lévy–Khintchine triplet $`T = (b, \sigma^2, \nu)` define
 
-`ψ_T(s) = -b s + σ² s² / 2 + ∫ (e^{-s x} - 1 + s x 1_{|x| ≤ 1}) ν(dx)` (`tripletLogLaplace`).
+$`\psi_T(s) = -b s + \sigma^2 s^2 / 2 + \int (e^{-s x} - 1 + s x 1_{|x| \le 1}) \, \nu(dx)`
+({forward (full := TauCeti.tripletLogLaplace)}`tripletLogLaplace`).
 
-If `ν` is carried by `[0, ∞)`, so that the law `μ` with triplet `T` has no negative jumps, then for
-every `s ≥ 0` the integrand is bounded by `(s² + 1) min 1 x²`, the exponential `e^{-s x}` is
-`μ`-integrable, and `ψ_μ(s) = ψ_T(s)`. Formally, `ψ_T(s)` is the Lévy–Khintchine exponent of `T`
-at the imaginary frequency `i s`. It is the Laplace exponent on which the fluctuation theory of
-spectrally positive Lévy processes rests.
+If $`\nu` is carried by $`[0, \infty)`, so that the law $`\mu` with triplet $`T` has no negative
+jumps, then for every $`s \ge 0` the integrand is bounded by $`(s^2 + 1) \min 1 x^2`, the
+exponential $`e^{-s x}` is $`\mu`-integrable, and $`\psi_{\mu}(s) = \psi_T(s)`. Formally,
+$`\psi_T(s)` is the Lévy–Khintchine exponent of $`T` at the imaginary frequency $`i s`. It is the
+Laplace exponent on which the fluctuation theory of spectrally positive Lévy processes rests.
 
-The proof approximates `T` by the triplets `T_k` whose Lévy measures are the restrictions of `ν` to
-`{x | (k + 1)⁻¹ ≤ |x|}`. These are finite, so the law with triplet `T_k` is a Gaussian law convolved
-with a compound Poisson law, and its Laplace transform is `exp ψ_{T_k}` by direct computation. The
-laws converge weakly to `μ` by Lévy's continuity theorem, and the transforms at `2 s` are bounded
-uniformly in `k`, which is enough to pass the unbounded integrand `e^{-s x}` to the limit
-(`TauCeti.tendsto_lintegral_ofReal_exp_mul_of_bound`, which rests on
-`TauCeti.tendsto_lintegral_of_rpow_bound`). This limit passage adapts the one for totally skewed
-stable laws in `TauCeti.Probability.tendsto_mgf_stableCompensatedPoissonMeasure_invTwoPow`.
+The proof approximates $`T` by the triplets $`T_k` whose Lévy measures are the restrictions of
+$`\nu` to $`\{x \mid (k + 1)^{-1} \le |x|\}`. These are finite, so the law with triplet $`T_k` is a
+Gaussian law convolved with a compound Poisson law, and its Laplace transform is $`\exp \psi_{T_k}`
+by direct computation. The laws converge weakly to $`\mu` by Lévy's continuity theorem, and the
+transforms at $`2 s` are bounded uniformly in $`k`, which is enough to pass the unbounded integrand
+$`e^{-s x}` to the limit ({name}`TauCeti.tendsto_lintegral_ofReal_exp_mul_of_bound`, which rests on
+{name}`TauCeti.tendsto_lintegral_of_rpow_bound`). This limit passage adapts the one for totally
+skewed stable laws in
+{name (scope := "TauCeti.Probability.Distributions.Stable.Laplace")}`TauCeti.Probability.tendsto_mgf_stableCompensatedPoissonMeasure_invTwoPow`.
 
-The sign condition on `ν` cannot be dropped: for `C` compound Poisson with exponential jumps of
-mean `1`, the law of `1 - C` has `∫ e^{-s x} μ(dx) = ∞` for every `s ≥ 1`.
+The sign condition on $`\nu` cannot be dropped: for $`C` compound Poisson with exponential jumps of
+mean $`1`, the law of $`1 - C` has $`\int e^{-s x} \, \mu(dx) = \infty` for every $`s \ge 1`.
 
 ## Main definitions
 
-* `TauCeti.logLaplace μ s`: the Laplace exponent `log ∫ e^{-s x} μ(dx)`.
-* `TauCeti.levyLaplaceIntegrand s x`: the integrand `e^{-s x} - 1 + s x 1_{|x| ≤ 1}`.
-* `TauCeti.tripletLogLaplace T s`: the Laplace exponent `ψ_T(s)` of a triplet.
+* {forward_lean}`TauCeti.logLaplace μ s`: the Laplace exponent $`\log \int e^{-s x} \, \mu(dx)`.
+* {forward_lean}`TauCeti.levyLaplaceIntegrand s x`: the integrand
+  $`e^{-s x} - 1 + s x 1_{|x| \le 1}`.
+* {forward_lean}`TauCeti.tripletLogLaplace T s`: the Laplace exponent $`\psi_T(s)` of a triplet.
 
 ## Main results
 
-* `TauCeti.LevyTriplet.integrable_levyLaplaceIntegrand`: the integrand is `ν`-integrable for
-  `s ≥ 0` when `ν` is carried by `[0, ∞)`.
-* `TauCeti.tripletLogLaplace_smul`: `ψ_{c • T} = c ψ_T`.
-* `TauCeti.tripletLogLaplace_eq_of_isFiniteMeasure`: the form of `ψ_T` for a finite Lévy measure
-  carried by `[0, ∞)`, with the truncation term integrated separately.
-* `TauCeti.HasLevyTriplet.integrable_exp_neg_mul`: `e^{-s x}` is integrable for `s ≥ 0`.
-* `TauCeti.HasLevyTriplet.mgf_id_neg`: `∫ e^{-s x} μ(dx) = exp ψ_T(s)` for `s ≥ 0`.
-* `TauCeti.HasLevyTriplet.logLaplace_eq`: `ψ_μ(s) = ψ_T(s)` for `s ≥ 0`.
+* {forward}`TauCeti.LevyTriplet.integrable_levyLaplaceIntegrand`: the integrand is $`\nu`-integrable
+  for $`s \ge 0` when $`\nu` is carried by $`[0, \infty)`.
+* {forward}`TauCeti.tripletLogLaplace_smul`: $`\psi_{c \cdot T} = c \psi_T`.
+* {forward}`TauCeti.tripletLogLaplace_eq_of_isFiniteMeasure`: the form of $`\psi_T` for a finite
+  Lévy measure carried by $`[0, \infty)`, with the truncation term integrated separately.
+* {forward}`TauCeti.HasLevyTriplet.integrable_exp_neg_mul`: $`e^{-s x}` is integrable for
+  $`s \ge 0`.
+* {forward}`TauCeti.HasLevyTriplet.mgf_id_neg`: $`\int e^{-s x} \, \mu(dx) = \exp \psi_T(s)` for
+  $`s \ge 0`.
+* {forward}`TauCeti.HasLevyTriplet.logLaplace_eq`: $`\psi_{\mu}(s) = \psi_T(s)` for $`s \ge 0`.
 
 ## References
 
-* A. E. Kyprianou, *Fluctuations of Lévy Processes with Applications*, 2nd ed., Springer, 2014,
-  §8.1, (8.1)–(8.2), pp. 231–232 (for the dual process `-X`, with truncation `1_{|x| < 1}`).
-* J. Bertoin, *Lévy Processes*, Cambridge University Press, 1996, §VII.1.
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* A. E. Kyprianou, _Fluctuations of Lévy Processes with Applications_, 2nd ed., Springer, 2014,
+  §8.1, (8.1)–(8.2), pp. 231–232 (for the dual process $`-X`, with truncation $`1_{|x| < 1}`).
+* J. Bertoin, _Lévy Processes_, Cambridge University Press, 1996, §VII.1.
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, Theorem 25.17.
 -/
 
@@ -77,33 +87,34 @@ namespace TauCeti
 
 variable {μ : Measure ℝ} {T : LevyTriplet} {s : ℝ}
 
-/-- The **Laplace exponent** `ψ_μ(s) = log ∫ e^{-s x} μ(dx)` of a measure `μ` on `ℝ`. It is
-Mathlib's cumulant-generating function at `-s`, so it takes the junk value `0` when `e^{-s x}` is
-not `μ`-integrable. The sign convention is that of a process without negative jumps: Kyprianou and
-Bertoin write the same function as `log E e^{s Y}` for the dual process `Y = -X`. -/
+/-- The *Laplace exponent* $`\psi_{\mu}(s) = \log \int e^{-s x} \, \mu(dx)` of a measure {lean}`μ`
+on $`\mathbb{R}`. It is Mathlib's cumulant-generating function at $`-s`, so it takes the junk value
+$`0` when $`e^{-s x}` is not {lean}`μ`-integrable. The sign convention is that of a process without
+negative jumps: Kyprianou and Bertoin write the same function as $`\log E e^{s Y}` for the dual
+process $`Y = -X`. -/
 def logLaplace (μ : Measure ℝ) (s : ℝ) : ℝ :=
   cgf id μ (-s)
 
-/-- Unfolding `logLaplace`. -/
+/-- Unfolding {name}`logLaplace`. -/
 theorem logLaplace_def (μ : Measure ℝ) (s : ℝ) : logLaplace μ s = cgf id μ (-s) :=
   (rfl)
 
-/-- The Laplace exponent is the logarithm of the moment-generating function at `-s`. -/
+/-- The Laplace exponent is the logarithm of the moment-generating function at $`-s`. -/
 theorem logLaplace_eq_log_mgf (μ : Measure ℝ) (s : ℝ) :
     logLaplace μ s = Real.log (mgf id μ (-s)) := by
   rw [logLaplace_def, cgf]
 
-/-- The Laplace exponent of a probability measure vanishes at `0`. -/
+/-- The Laplace exponent of a probability measure vanishes at $`0`. -/
 @[simp]
 theorem logLaplace_zero (μ : Measure ℝ) [IsZeroOrProbabilityMeasure μ] : logLaplace μ 0 = 0 := by
   rw [logLaplace_def, neg_zero, cgf_zero]
 
-/-- The integrand `e^{-s x} - 1 + s x 1_{|x| ≤ 1}` of the Laplace exponent of a triplet, the
-Lévy–Khintchine integrand at the imaginary frequency `i s`. -/
+/-- The integrand $`e^{-s x} - 1 + s x 1_{|x| \le 1}` of the Laplace exponent of a triplet, the
+Lévy–Khintchine integrand at the imaginary frequency $`i s`. -/
 def levyLaplaceIntegrand (s x : ℝ) : ℝ :=
   Real.exp (-s * x) - 1 + s * Real.truncate 1 x
 
-/-- Unfolding `levyLaplaceIntegrand`. -/
+/-- Unfolding {name}`levyLaplaceIntegrand`. -/
 theorem levyLaplaceIntegrand_def (s x : ℝ) :
     levyLaplaceIntegrand s x = Real.exp (-s * x) - 1 + s * Real.truncate 1 x :=
   (rfl)
@@ -115,8 +126,8 @@ theorem measurable_levyLaplaceIntegrand (s : ℝ) : Measurable (levyLaplaceInteg
   have := Real.measurable_truncate 1
   fun_prop
 
-/-- For `s ≥ 0` and a nonnegative jump size `x`, the absolute value of the Laplace integrand is at
-most `(s² + 1) min 1 x²`. -/
+/-- For $`s \ge 0` and a nonnegative jump size {lean}`x`, the absolute value of the Laplace
+integrand is at most $`(s^2 + 1) \min 1 x^2`. -/
 theorem abs_levyLaplaceIntegrand_le {x : ℝ} (hs : 0 ≤ s) (hx : 0 ≤ x) :
     |levyLaplaceIntegrand s x| ≤ (s ^ 2 + 1) * min 1 (x ^ 2) := by
   -- For `x ≤ 1`, `0 ≤ e^{-y} - 1 + y ≤ y²` with `y = s x`; for `x > 1` the integrand is
@@ -142,20 +153,20 @@ theorem abs_levyLaplaceIntegrand_le {x : ℝ} (hs : 0 ≤ s) (hx : 0 ≤ x) :
     rw [abs_le]
     constructor <;> nlinarith [Real.exp_pos (-s * x), sq_nonneg s]
 
-/-- The Laplace integrand vanishes at the rate `0`. -/
+/-- The Laplace integrand vanishes at the rate $`0`. -/
 @[simp]
 theorem levyLaplaceIntegrand_zero_left (x : ℝ) : levyLaplaceIntegrand 0 x = 0 := by
   simp [levyLaplaceIntegrand_def]
 
-/-- The Laplace integrand vanishes at jump size `0`. -/
+/-- The Laplace integrand vanishes at jump size $`0`. -/
 @[simp]
 theorem levyLaplaceIntegrand_zero_right (s : ℝ) : levyLaplaceIntegrand s 0 = 0 := by
   simp [levyLaplaceIntegrand_def]
 
 namespace LevyTriplet
 
-/-- If the Lévy measure of `T` is carried by `[0, ∞)`, then for every `s ≥ 0` the Laplace
-integrand is integrable against it, being dominated by `(s² + 1) min 1 x²`. -/
+/-- If the Lévy measure of {lean}`T` is carried by $`[0, \infty)`, then for every $`s \ge 0` the
+Laplace integrand is integrable against it, being dominated by $`(s^2 + 1) \min 1 x^2`. -/
 theorem integrable_levyLaplaceIntegrand (T : LevyTriplet) (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x)
     (hs : 0 ≤ s) : Integrable (levyLaplaceIntegrand s) T.levyMeasure :=
   (T.integrable_min_one_sq.const_mul (s ^ 2 + 1)).mono' (by fun_prop)
@@ -165,26 +176,26 @@ theorem integrable_levyLaplaceIntegrand (T : LevyTriplet) (hν : ∀ᵐ x ∂T.l
 
 end LevyTriplet
 
-/-- The **Laplace exponent of a triplet** `T = (b, σ², ν)`,
-`ψ_T(s) = -b s + σ² s² / 2 + ∫ (e^{-s x} - 1 + s x 1_{|x| ≤ 1}) ν(dx)`. It is the Laplace
-exponent of the law with triplet `T` for `s ≥ 0` when `ν` is carried by `[0, ∞)`
-(`TauCeti.HasLevyTriplet.logLaplace_eq`); otherwise its integral can diverge and the Bochner
-integral then takes the value `0`. -/
+/-- The *Laplace exponent of a triplet* $`T = (b, \sigma^2, \nu)`,
+$`\psi_T(s) = -b s + \sigma^2 s^2 / 2 + \int (e^{-s x} - 1 + s x 1_{|x| \le 1}) \, \nu(dx)`. It is
+the Laplace exponent of the law with triplet {lean}`T` for $`s \ge 0` when $`\nu` is carried by
+$`[0, \infty)` ({forward}`TauCeti.HasLevyTriplet.logLaplace_eq`); otherwise its integral can diverge
+and the Bochner integral then takes the value $`0`. -/
 def tripletLogLaplace (T : LevyTriplet) (s : ℝ) : ℝ :=
   -T.drift * s + T.gaussVar * s ^ 2 / 2 + ∫ x, levyLaplaceIntegrand s x ∂T.levyMeasure
 
-/-- Unfolding `tripletLogLaplace`. -/
+/-- Unfolding {name}`tripletLogLaplace`. -/
 theorem tripletLogLaplace_def (T : LevyTriplet) (s : ℝ) :
     tripletLogLaplace T s =
       -T.drift * s + T.gaussVar * s ^ 2 / 2 + ∫ x, levyLaplaceIntegrand s x ∂T.levyMeasure :=
   (rfl)
 
-/-- The Laplace exponent of a triplet vanishes at `0`. -/
+/-- The Laplace exponent of a triplet vanishes at $`0`. -/
 @[simp]
 theorem tripletLogLaplace_zero (T : LevyTriplet) : tripletLogLaplace T 0 = 0 := by
   simp [tripletLogLaplace_def]
 
-/-- The Laplace exponent of `c • T` is `c` times that of `T`. -/
+/-- The Laplace exponent of $`c \cdot T` is {lean}`c` times that of {lean}`T`. -/
 @[simp]
 theorem tripletLogLaplace_smul (c : ℝ≥0) (T : LevyTriplet) (s : ℝ) :
     tripletLogLaplace (c • T) s = c * tripletLogLaplace T s := by
@@ -193,7 +204,7 @@ theorem tripletLogLaplace_smul (c : ℝ≥0) (T : LevyTriplet) (s : ℝ) :
     NNReal.coe_mul]
   ring
 
-/-- For a finite Lévy measure carried by `[0, ∞)` and `s ≥ 0`, `e^{-s x}` is integrable
+/-- For a finite Lévy measure carried by $`[0, \infty)` and $`s \ge 0`, $`e^{-s x}` is integrable
 against the Lévy measure. -/
 private theorem integrable_exp_neg_mul_levyMeasure [IsFiniteMeasure T.levyMeasure]
     (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x) (hs : 0 ≤ s) :
@@ -202,9 +213,10 @@ private theorem integrable_exp_neg_mul_levyMeasure [IsFiniteMeasure T.levyMeasur
     rw [Real.norm_of_nonneg (Real.exp_pos _).le]
     exact Real.exp_le_one_iff.2 (by nlinarith))
 
-/-- **Finite Lévy measures.** When the Lévy measure `ν` of `T = (b, σ², ν)` is finite and carried
-by `[0, ∞)`, the truncation term integrates separately and, for `s ≥ 0`,
-`ψ_T(s) = -(b - ∫ x 1_{|x| ≤ 1} dν) s + σ² s² / 2 + ∫ (e^{-s x} - 1) dν(x)`. -/
+/-- *Finite Lévy measures.* When the Lévy measure $`\nu` of $`T = (b, \sigma^2, \nu)` is finite and
+carried by $`[0, \infty)`, the truncation term integrates separately and, for $`s \ge 0`,
+$`\psi_T(s) = -\left(b - \int x 1_{|x| \le 1} \, d\nu\right) s + \sigma^2 s^2 / 2 + \int (e^{-s x} - 1) \, d\nu(x)`.
+-/
 theorem tripletLogLaplace_eq_of_isFiniteMeasure [IsFiniteMeasure T.levyMeasure]
     (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x) (hs : 0 ≤ s) :
     tripletLogLaplace T s = -(T.drift - ∫ x, Real.truncate 1 x ∂T.levyMeasure) * s +
@@ -221,8 +233,9 @@ theorem tripletLogLaplace_eq_of_isFiniteMeasure [IsFiniteMeasure T.levyMeasure]
   rw [hadd, integral_const_mul]
   ring
 
-/-- For a finite Lévy measure carried by `[0, ∞)`, the law with triplet `T` is a Gaussian law
-convolved with a compound Poisson law, and its Laplace transform is computed factor by factor. -/
+/-- For a finite Lévy measure carried by $`[0, \infty)`, the law with triplet {lean}`T` is a
+Gaussian law convolved with a compound Poisson law, and its Laplace transform is computed factor by
+factor. -/
 private theorem mgf_id_neg_of_isFiniteMeasure (h : HasLevyTriplet μ T)
     [IsFiniteMeasure T.levyMeasure] (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x) (hs : 0 ≤ s) :
     mgf id μ (-s) = Real.exp (tripletLogLaplace T s) := by
@@ -267,7 +280,7 @@ private theorem tripletLogLaplace_restrict_le (hν : ∀ᵐ x ∂T.levyMeasure, 
   exact (integral_mono hint.restrict hint.abs.restrict fun x ↦ le_abs_self _).trans
     (setIntegral_le_integral hint.abs (ae_of_all _ fun x ↦ abs_nonneg _))
 
-/-- The Laplace exponents of the truncated triplets converge to that of `T`. -/
+/-- The Laplace exponents of the truncated triplets converge to that of {lean}`T`. -/
 private theorem tendsto_tripletLogLaplace_restrict (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x)
     (hs : 0 ≤ s) :
     Tendsto (fun k : ℕ ↦ tripletLogLaplace (T.restrict {x | ((k : ℝ) + 1)⁻¹ ≤ |x|}) s) atTop
@@ -276,9 +289,10 @@ private theorem tendsto_tripletLogLaplace_restrict (hν : ∀ᵐ x ∂T.levyMeas
   exact tendsto_const_nhds.add
     (T.tendsto_integral_restrict_levyMeasure (T.integrable_levyLaplaceIntegrand hν hs))
 
-/-- The Laplace transform as an extended integral: `∫⁻ e^{-s x} dμ = exp ψ_T(s)`. The laws of the
-truncated triplets converge weakly to `μ`, their transforms at `s` converge to `exp ψ_T(s)`, and
-their transforms at `2 s` are bounded, which makes `e^{-s x}` uniformly integrable along them. -/
+/-- The Laplace transform as an extended integral: $`\int^{-} e^{-s x} \, d\mu = \exp \psi_T(s)`.
+The laws of the truncated triplets converge weakly to {lean}`μ`, their transforms at {lean}`s`
+converge to $`\exp \psi_T(s)`, and their transforms at $`2 s` are bounded, which makes $`e^{-s x}`
+uniformly integrable along them. -/
 private theorem lintegral_exp_neg_mul (h : HasLevyTriplet μ T)
     (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x) (hs : 0 ≤ s) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (-s * x)) ∂μ =
@@ -319,17 +333,17 @@ private theorem lintegral_exp_neg_mul (h : HasLevyTriplet μ T)
   exact tendsto_nhds_unique hlin ((ENNReal.continuous_ofReal.comp Real.continuous_exp).tendsto _
     |>.comp (tendsto_tripletLogLaplace_restrict hν hs))
 
-/-- **No negative jumps give exponential moments.** If the Lévy measure of `T` is carried by
-`[0, ∞)`, then the law with triplet `T` integrates `e^{-s x}` for every `s ≥ 0`. -/
+/-- *No negative jumps give exponential moments.* If the Lévy measure of {lean}`T` is carried by
+$`[0, \infty)`, then the law with triplet {lean}`T` integrates $`e^{-s x}` for every $`s \ge 0`. -/
 theorem HasLevyTriplet.integrable_exp_neg_mul (h : HasLevyTriplet μ T)
     (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x) (hs : 0 ≤ s) :
     Integrable (fun x ↦ Real.exp (-s * x)) μ :=
   ⟨by fun_prop, (hasFiniteIntegral_iff_ofReal (ae_of_all _ fun _ ↦ (Real.exp_pos _).le)).2
     ((lintegral_exp_neg_mul h hν hs).trans_lt ENNReal.ofReal_lt_top)⟩
 
-/-- **The Laplace transform of a law without negative jumps.** If the Lévy measure of `T` is
-carried by `[0, ∞)`, then the law with triplet `T` has `∫ e^{-s x} μ(dx) = exp ψ_T(s)` for every
-`s ≥ 0`. -/
+/-- *The Laplace transform of a law without negative jumps.* If the Lévy measure of {lean}`T` is
+carried by $`[0, \infty)`, then the law with triplet {lean}`T` has
+$`\int e^{-s x} \, \mu(dx) = \exp \psi_T(s)` for every $`s \ge 0`. -/
 theorem HasLevyTriplet.mgf_id_neg (h : HasLevyTriplet μ T) (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x)
     (hs : 0 ≤ s) : mgf id μ (-s) = Real.exp (tripletLogLaplace T s) := by
   rw [← ENNReal.ofReal_eq_ofReal_iff mgf_nonneg (Real.exp_pos _).le,
@@ -337,9 +351,9 @@ theorem HasLevyTriplet.mgf_id_neg (h : HasLevyTriplet μ T) (hν : ∀ᵐ x ∂T
     ofReal_mgf_eq_lintegral (by simpa only [id_eq] using h.integrable_exp_neg_mul hν hs)]
   simp only [id_eq]
 
-/-- **The Laplace exponent of a law without negative jumps.** If the Lévy measure of `T` is
-carried by `[0, ∞)`, then the law with triplet `T` has Laplace exponent `ψ_μ(s) = ψ_T(s)` for every
-`s ≥ 0`. -/
+/-- *The Laplace exponent of a law without negative jumps.* If the Lévy measure of {lean}`T` is
+carried by $`[0, \infty)`, then the law with triplet {lean}`T` has Laplace exponent
+$`\psi_{\mu}(s) = \psi_T(s)` for every $`s \ge 0`. -/
 theorem HasLevyTriplet.logLaplace_eq (h : HasLevyTriplet μ T)
     (hν : ∀ᵐ x ∂T.levyMeasure, 0 ≤ x) (hs : 0 ≤ s) : logLaplace μ s = tripletLogLaplace T s := by
   rw [logLaplace_eq_log_mgf, h.mgf_id_neg hν hs, Real.log_exp]

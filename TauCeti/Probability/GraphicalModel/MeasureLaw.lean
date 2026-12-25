@@ -9,13 +9,16 @@ public import Mathlib.Probability.Independence.Conditional
 public import TauCeti.Probability.GraphicalModel.CondIndep
 import TauCeti.Data.Finset.Pi
 import TauCeti.Probability.Independence.Conditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional independence for finite measures on configurations
 
-`TauCeti.GraphicalModel.ofNNReal_margin_measure_singleton` identifies point-mass margins with
-restriction-fiber masses. For a finite measure with measurable coordinate singletons,
-`TauCeti.GraphicalModel.condIndep_iff_condIndepFun` identifies the point-mass conditional
+{forward}`TauCeti.GraphicalModel.ofNNReal_margin_measure_singleton` identifies point-mass margins
+with restriction-fiber masses. For a finite measure with measurable coordinate singletons,
+{forward}`TauCeti.GraphicalModel.condIndep_iff_condIndepFun` identifies the point-mass conditional
 independence identity with conditional independence of the coordinate restrictions, without
 requiring disjoint coordinate sets.
 -/
@@ -46,8 +49,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Finty
   simp only [ENNReal.coe_toNNReal (measure_ne_top μ _), sum_measure_singleton, hfiber]
 
 /-- For a finite measure on finite configurations with measurable coordinate singletons,
-the point-mass identity `CondIndep` is Mathlib conditional independence of the restrictions.
-No disjointness of `A`, `B`, and `S` is required. -/
+the point-mass identity {name}`CondIndep` is Mathlib conditional independence of the restrictions.
+No disjointness of {lean}`A`, {lean}`B`, and {lean}`S` is required. -/
 theorem condIndep_iff_condIndepFun [∀ v, MeasurableSpace (X v)]
     [∀ v, MeasurableSingletonClass (X v)] {μ : Measure (∀ v, X v)} [IsFiniteMeasure μ]
     {A B S : Finset V} :

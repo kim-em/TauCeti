@@ -16,49 +16,58 @@ import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.PowOf
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free convolution of two symmetric Bernoulli laws is the arcsine law
 
-Let `β = (δ₋₁ + δ₁) / 2` be the symmetric Bernoulli law, the Rademacher law
-`TauCeti.Probability.rademacherMeasure`. Its classical self-convolution is
-`¼ δ₋₂ + ½ δ₀ + ¼ δ₂` (`TauCeti.Probability.rademacherMeasure_conv_rademacherMeasure`), while its
-free self-convolution `β ⊞ β` is the absolutely continuous arcsine law on `[-2, 2]`: the image of
-the arcsine law on `[0, 1]` under `t ↦ 4 t - 2`, of density `π⁻¹ (4 - x²)^(-1/2)` on `(-2, 2)`
-(`TauCeti.Probability.arcsineMeasure_map_four_mul_sub_two_eq_withDensity`).
+Let $`\beta = (\delta_{-1} + \delta_1) / 2` be the symmetric Bernoulli law, the Rademacher law
+{name}`TauCeti.Probability.rademacherMeasure`. Its classical self-convolution is
+$`\frac14 \delta_{-2} + \frac12 \delta_0 + \frac14 \delta_2`
+({name}`TauCeti.Probability.rademacherMeasure_conv_rademacherMeasure`), while its free
+self-convolution $`\beta \boxplus \beta` is the absolutely continuous arcsine law on $`[-2, 2]`: the
+image of the arcsine law on $`[0, 1]` under $`t \mapsto 4 t - 2`, of density
+$`\pi^{-1} (4 - x^2)^{-1/2}` on $`(-2, 2)`
+({name (scope := "TauCeti.Probability.Distributions.Arcsine.PDF")}`TauCeti.Probability.arcsineMeasure_map_four_mul_sub_two_eq_withDensity`).
 
-The proof is algebraic, through the moment–cumulant functional equation `C(z M(z)) = M(z)`
-relating the moment series `M` and the free cumulant series `C` of a law. The moment series of
-`β` is `M_β = (1 - z²)⁻¹`, and substituting it shows that `C_β² = C_β + z²`, so that `2 C_β - 1`
-is the square root `√(1 + 4 z²) = 1 + 2 ∑ₙ (-1)ⁿ Cₙ z^(2n+2)` with constant coefficient `1`, built
-from the Catalan numbers `Cₙ` (`TauCeti.sqrtOneAddFour`). On the other side, the moments `a_n` of
-the arcsine law on `[-2, 2]` satisfy `(n + 2) a_{n+2} = 4 (n + 1) a_n`
-(`TauCeti.Probability.mul_integral_pow_add_two_map_arcsineMeasure_four_mul_sub_two`), which is
-the differential equation `(1 - 4 z²) M' = 4 z M` for their moment series `M`; hence
-`M² (1 - 4 z²) = 1`. Substituting `z M` into `√(1 + 4 z²)` therefore gives a square root of
-`1 + 4 z² M² = M²` with constant coefficient `1`, that is `M` itself, so `√(1 + 4 z²)` is also
-the free cumulant series of the arcsine law. Free cumulants add under `⊞`, so `β ⊞ β` and the
-arcsine law have the same free cumulants, and compactly supported laws with the same free
-cumulants coincide. Reading off coefficients gives `κ_{2n+2}(β) = (-1)ⁿ Cₙ` and
-`κ_{2n+2} = 2 (-1)ⁿ Cₙ` for the arcsine law, and all odd free cumulants vanish.
+The proof is algebraic, through the moment–cumulant functional equation $`C(z M(z)) = M(z)` relating
+the moment series $`M` and the free cumulant series $`C` of a law. The moment series of $`\beta` is
+$`M_{\beta} = (1 - z^2)^{-1}`, and substituting it shows that $`C_{\beta}^2 = C_{\beta} + z^2`, so
+that $`2 C_{\beta} - 1` is the square root $`\sqrt{1 + 4 z^2} = 1 + 2 \sum_n (-1)^n C_n z^{2n+2}`
+with constant coefficient $`1`, built from the Catalan numbers $`C_n`
+({name}`TauCeti.sqrtOneAddFour`). On the other side, the moments $`a_n` of the arcsine law on
+$`[-2, 2]` satisfy $`(n + 2) a_{n+2} = 4 (n + 1) a_n`
+({name}`TauCeti.Probability.mul_integral_pow_add_two_map_arcsineMeasure_four_mul_sub_two`), which is
+the differential equation $`(1 - 4 z^2) M' = 4 z M` for their moment series $`M`; hence
+$`M^2 (1 - 4 z^2) = 1`. Substituting $`z M` into $`\sqrt{1 + 4 z^2}` therefore gives a square root
+of $`1 + 4 z^2 M^2 = M^2` with constant coefficient $`1`, that is $`M` itself, so
+$`\sqrt{1 + 4 z^2}` is also the free cumulant series of the arcsine law. Free cumulants add under
+$`\boxplus`, so $`\beta \boxplus \beta` and the arcsine law have the same free cumulants, and
+compactly supported laws with the same free cumulants coincide. Reading off coefficients gives
+$`\kappa_{2n+2}(\beta) = (-1)^n C_n` and $`\kappa_{2n+2} = 2 (-1)^n C_n` for the arcsine law, and
+all odd free cumulants vanish.
 
 ## Main results
 
-* `MeasureTheory.Measure.freeCumulantSeries_rademacherMeasure` and
-  `MeasureTheory.Measure.freeCumulantSeries_map_arcsineMeasure`: the free cumulant series `C` of
-  `β` satisfies `2 C - 1 = √(1 + 4 z²)`, and `√(1 + 4 z²)` is that of the arcsine law on `[-2, 2]`.
-* `MeasureTheory.Measure.freeCumulant_rademacherMeasure_two_mul_add_two` and
-  `MeasureTheory.Measure.freeCumulant_rademacherMeasure_two_mul_add_one`: the free cumulants of `β`.
-* `MeasureTheory.Measure.freeCumulant_map_arcsineMeasure_two_mul_add_two` and
-  `MeasureTheory.Measure.freeCumulant_map_arcsineMeasure_two_mul_add_one`: the free cumulants of
-  the arcsine law on `[-2, 2]`.
-* `MeasureTheory.Measure.rademacherMeasure_freeConv_rademacherMeasure`: `β ⊞ β` is the arcsine
-  law on `[-2, 2]`.
+* {forward}`MeasureTheory.Measure.freeCumulantSeries_rademacherMeasure` and
+  {forward}`MeasureTheory.Measure.freeCumulantSeries_map_arcsineMeasure`: the free cumulant series
+  $`C` of $`\beta` satisfies $`2 C - 1 = \sqrt{1 + 4 z^2}`, and $`\sqrt{1 + 4 z^2}` is that of the
+  arcsine law on $`[-2, 2]`.
+* {forward}`MeasureTheory.Measure.freeCumulant_rademacherMeasure_two_mul_add_two` and
+  {forward}`MeasureTheory.Measure.freeCumulant_rademacherMeasure_two_mul_add_one`: the free
+  cumulants of $`\beta`.
+* {forward}`MeasureTheory.Measure.freeCumulant_map_arcsineMeasure_two_mul_add_two` and
+  {forward}`MeasureTheory.Measure.freeCumulant_map_arcsineMeasure_two_mul_add_one`: the free
+  cumulants of the arcsine law on $`[-2, 2]`.
+* {forward}`MeasureTheory.Measure.rademacherMeasure_freeConv_rademacherMeasure`:
+  $`\beta \boxplus \beta` is the arcsine law on $`[-2, 2]`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Example 12.8.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, Example 3.4.4.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Example 12.8.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, Example 3.4.4.
 -/
 
 public section
@@ -69,8 +78,8 @@ open MeasureTheory PowerSeries Real Set TauCeti TauCeti.Probability
 
 namespace MeasureTheory.Measure
 
-/-- The free cumulant series `C` of the symmetric Bernoulli law satisfies `C² = C + z²`: its
-moment series is `M = (1 - z²)⁻¹`, and `C(z M) = M` then forces the quadratic equation. -/
+/-- The free cumulant series {name}`C` of the symmetric Bernoulli law satisfies $`C^2 = C + z^2`:
+its moment series is $`M = (1 - z^2)^{-1}`, and $`C(z M) = M` then forces the quadratic equation. -/
 private theorem freeCumulantSeries_rademacherMeasure_sq :
     freeCumulantSeries (fun p : Polynomial ℝ ↦ ∫ x, p.eval x ∂rademacherMeasure)
         Polynomial.X ^ 2 =
@@ -96,8 +105,8 @@ private theorem freeCumulantSeries_rademacherMeasure_sq :
   have := eq_freeCumulantSeries_of_subst_eq Polynomial.X hφ key
   linear_combination this
 
-/-- The moment series `M` of the arcsine law on `[-2, 2]` satisfies `M² (1 - 4 z²) = 1`, since
-`M' = 4 z (z M' + M)`, that is `(1 - 4 z²) M' = 4 z M`, by the moment recursion. -/
+/-- The moment series $`M` of the arcsine law on $`[-2, 2]` satisfies $`M^2 (1 - 4 z^2) = 1`, since
+$`M' = 4 z (z M' + M)`, that is $`(1 - 4 z^2) M' = 4 z M`, by the moment recursion. -/
 private theorem momentSeries_map_arcsineMeasure_sq_mul :
     momentSeries (fun p : Polynomial ℝ ↦
         ∫ x, p.eval x ∂arcsineMeasure.map (fun t ↦ 4 * t - 2))
@@ -129,8 +138,9 @@ private theorem momentSeries_map_arcsineMeasure_sq_mul :
     map_ofNat] at hode ⊢
   linear_combination (2 * M) * hode
 
-/-- The free cumulant series `C` of the symmetric Bernoulli law satisfies
-`2 C - 1 = √(1 + 4 z²) = 1 + 2 ∑ₙ (-1)ⁿ Cₙ z^(2n+2)`, with `Cₙ` the Catalan numbers. -/
+/-- The free cumulant series {name}`C` of the symmetric Bernoulli law satisfies
+$`2 C - 1 = \sqrt{1 + 4 z^2} = 1 + 2 \sum_n (-1)^n C_n z^{2n+2}`, with $`C_n` the Catalan numbers.
+-/
 theorem freeCumulantSeries_rademacherMeasure :
     freeCumulantSeries (fun p : Polynomial ℝ ↦ ∫ x, p.eval x ∂rademacherMeasure) Polynomial.X +
       freeCumulantSeries (fun p : Polynomial ℝ ↦ ∫ x, p.eval x ∂rademacherMeasure)
@@ -139,9 +149,9 @@ theorem freeCumulantSeries_rademacherMeasure :
   refine eq_expand_map_sqrtOneAddFour 2 two_ne_zero (by simp) ?_
   linear_combination 4 * freeCumulantSeries_rademacherMeasure_sq
 
-/-- The free cumulant series of the arcsine law on `[-2, 2]` is
-`√(1 + 4 z²) = 1 + 2 ∑ₙ (-1)ⁿ Cₙ z^(2n+2)`: substituting `z M(z)` into it squares to
-`1 + 4 z² M(z)² = M(z)²`. -/
+/-- The free cumulant series of the arcsine law on $`[-2, 2]` is
+$`\sqrt{1 + 4 z^2} = 1 + 2 \sum_n (-1)^n C_n z^{2n+2}`: substituting $`z M(z)` into it squares to
+$`1 + 4 z^2 M(z)^2 = M(z)^2`. -/
 theorem freeCumulantSeries_map_arcsineMeasure :
     freeCumulantSeries (fun p : Polynomial ℝ ↦
         ∫ x, p.eval x ∂arcsineMeasure.map (fun t ↦ 4 * t - 2)) Polynomial.X =
@@ -165,9 +175,9 @@ theorem freeCumulantSeries_map_arcsineMeasure :
   · rw [hS]
     linear_combination (-1 : ℝ⟦X⟧) * hMα
 
-/-- **The free cumulants of the arcsine law** on `[-2, 2]` in even degree are twice the signed
-Catalan numbers, `κ_{2n+2} = 2 (-1)ⁿ Cₙ`; they are the coefficients of its free cumulant series
-`√(1 + 4 z²)` (`MeasureTheory.Measure.freeCumulantSeries_map_arcsineMeasure`). -/
+/-- *The free cumulants of the arcsine law* on $`[-2, 2]` in even degree are twice the signed
+Catalan numbers, $`\kappa_{2n+2} = 2 (-1)^n C_n`; they are the coefficients of its free cumulant
+series $`\sqrt{1 + 4 z^2}` ({name}`MeasureTheory.Measure.freeCumulantSeries_map_arcsineMeasure`). -/
 @[simp]
 theorem freeCumulant_map_arcsineMeasure_two_mul_add_two (n : ℕ) :
     (arcsineMeasure.map (fun t ↦ 4 * t - 2)).freeCumulant (2 * n + 2) =
@@ -177,7 +187,7 @@ theorem freeCumulant_map_arcsineMeasure_two_mul_add_two (n : ℕ) :
   push_cast
   ring
 
-/-- The free cumulants of the arcsine law on `[-2, 2]` in odd degree vanish. -/
+/-- The free cumulants of the arcsine law on $`[-2, 2]` in odd degree vanish. -/
 @[simp]
 theorem freeCumulant_map_arcsineMeasure_two_mul_add_one (n : ℕ) :
     (arcsineMeasure.map (fun t ↦ 4 * t - 2)).freeCumulant (2 * n + 1) = 0 := by
@@ -185,8 +195,8 @@ theorem freeCumulant_map_arcsineMeasure_two_mul_add_one (n : ℕ) :
     coeff_expand_of_not_dvd _ _ _ (by omega)]
 
 /-- In every positive degree, twice the free cumulant of the symmetric Bernoulli law is the free
-cumulant of the arcsine law on `[-2, 2]`: the coefficients of
-`2 C_β - 1 = √(1 + 4 z²) = C_α`. -/
+cumulant of the arcsine law on $`[-2, 2]`: the coefficients of
+$`2 C_{\beta} - 1 = \sqrt{1 + 4 z^2} = C_{\alpha}`. -/
 private theorem freeCumulant_rademacherMeasure_add_freeCumulant_rademacherMeasure {n : ℕ}
     (hn : n ≠ 0) :
     rademacherMeasure.freeCumulant n + rademacherMeasure.freeCumulant n =
@@ -196,8 +206,8 @@ private theorem freeCumulant_rademacherMeasure_add_freeCumulant_rademacherMeasur
     ite_eq_right hn, sub_zero, ← freeCumulantSeries_map_arcsineMeasure,
     coeff_freeCumulantSeries_eq_freeCumulant] at h
 
-/-- **The free cumulants of the symmetric Bernoulli law** `(δ₋₁ + δ₁) / 2` in even degree are the
-signed Catalan numbers: `κ_{2n+2} = (-1)ⁿ Cₙ`. -/
+/-- *The free cumulants of the symmetric Bernoulli law* $`(\delta_{-1} + \delta_1) / 2` in even
+degree are the signed Catalan numbers: $`\kappa_{2n+2} = (-1)^n C_n`. -/
 @[simp]
 theorem freeCumulant_rademacherMeasure_two_mul_add_two (n : ℕ) :
     rademacherMeasure.freeCumulant (2 * n + 2) = (-1 : ℝ) ^ n * catalan n := by
@@ -206,7 +216,8 @@ theorem freeCumulant_rademacherMeasure_two_mul_add_two (n : ℕ) :
   rw [freeCumulant_map_arcsineMeasure_two_mul_add_two] at h
   linear_combination h / 2
 
-/-- The free cumulants of the symmetric Bernoulli law `(δ₋₁ + δ₁) / 2` in odd degree vanish. -/
+/-- The free cumulants of the symmetric Bernoulli law $`(\delta_{-1} + \delta_1) / 2` in odd degree
+vanish. -/
 @[simp]
 theorem freeCumulant_rademacherMeasure_two_mul_add_one (n : ℕ) :
     rademacherMeasure.freeCumulant (2 * n + 1) = 0 := by
@@ -215,11 +226,12 @@ theorem freeCumulant_rademacherMeasure_two_mul_add_one (n : ℕ) :
   rw [freeCumulant_map_arcsineMeasure_two_mul_add_one] at h
   linear_combination h / 2
 
-/-- **The free convolution of two symmetric Bernoulli laws is the arcsine law.** For the
-symmetric Bernoulli law `β = (δ₋₁ + δ₁) / 2`, the free convolution `β ⊞ β` is the arcsine law on
-`[-2, 2]`, the image of the arcsine law on `[0, 1]` under `t ↦ 4 t - 2`, of density
-`π⁻¹ (4 - x²)^(-1/2)` on `(-2, 2)`
-(`TauCeti.Probability.arcsineMeasure_map_four_mul_sub_two_eq_withDensity`). -/
+/-- *The free convolution of two symmetric Bernoulli laws is the arcsine law.* For the symmetric
+Bernoulli law $`\beta = (\delta_{-1} + \delta_1) / 2`, the free convolution $`\beta \boxplus \beta`
+is the arcsine law on $`[-2, 2]`, the image of the arcsine law on $`[0, 1]` under
+$`t \mapsto 4 t - 2`, of density $`\pi^{-1} (4 - x^2)^{-1/2}` on $`(-2, 2)`
+({name (scope := "TauCeti.Probability.Distributions.Arcsine.PDF")}`TauCeti.Probability.arcsineMeasure_map_four_mul_sub_two_eq_withDensity`).
+-/
 @[simp]
 theorem rademacherMeasure_freeConv_rademacherMeasure :
     rademacherMeasure.freeConv rademacherMeasure = arcsineMeasure.map (fun t ↦ 4 * t - 2) := by

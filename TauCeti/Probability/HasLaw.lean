@@ -19,6 +19,9 @@ import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 import TauCeti.MeasureTheory.Measure.AEMeasurable
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning laws, source atoms, connected sources and almost-sure limits
@@ -37,11 +40,11 @@ almost everywhere measurable map whose level set at a point has mass one, under 
 zero or a probability measure, has the Dirac law at that point.
 
 Connectedness of the source is a second obstruction, this time to continuous maps. A map that is
-continuous on a set `s` carrying `μ`, with every point of `s` in the support of `μ`, sends all of
-`s` into the support of its law. If `s` is moreover preconnected, the law cannot charge
+continuous on a set $`s` carrying $`\mu`, with every point of $`s` in the support of $`\mu`, sends
+all of $`s` into the support of its law. If $`s` is moreover preconnected, the law cannot charge
 both of two disjoint closed sets that together carry it. So no transport map from a law with
-connected support onto a law split into two separated pieces is continuous on that support, which
-is the topological reason why optimal transport maps onto disconnected targets are discontinuous.
+connected support onto a law split into two separated pieces is continuous on that support, which is
+the topological reason why optimal transport maps onto disconnected targets are discontinuous.
 
 Adjoining a coordinate with an s-finite measure to a random variable gives the pair the product
 measure. Completing the source measure preserves every random variable's law, finite-dimensional
@@ -57,71 +60,75 @@ representations.
 
 ## Main results
 
-* `TauCeti.Probability.hasLaw_pi_iff` — a finite product law is equivalent to independence
+* {forward}`TauCeti.Probability.hasLaw_pi_iff` — a finite product law is equivalent to independence
   and the prescribed marginal laws;
-* `ProbabilityTheory.HasLaw.isProbabilityMeasure_of_pi` — if a random vector has the product law
-  `μ ^ ι` of a σ-finite `μ` under a probability measure and `ι` is nonempty, then `μ` is a
-  probability measure;
-* `MeasurableEquiv.hasLaw_map_iff` — laws transport in both directions along a measurable
+* {forward}`ProbabilityTheory.HasLaw.isProbabilityMeasure_of_pi` — if a random vector has the
+  product law $`\mu^{\iota}` of a σ-finite $`\mu` under a probability measure and $`\iota` is
+  nonempty, then $`\mu` is a probability measure;
+* {forward}`MeasurableEquiv.hasLaw_map_iff` — laws transport in both directions along a measurable
   equivalence;
-* `ProbabilityTheory.HasLaw.ae` — almost-everywhere properties of a law transfer to any random
-  variable with that law, without requiring the property to be measurable;
-* `ProbabilityTheory.HasLaw.integrable_comp_iff` — integrability of a measurable observable is
-  equivalent under a random variable and its law;
-* `ProbabilityTheory.HasLaw.eLpNorm_eq_enorm_mul_of_map_mul` — a random variable whose law is
-  `μ` scaled by `c` has `Lᵖ` norm `‖c‖ₑ` times that of `μ`;
-* `ProbabilityTheory.HasLaw.measureReal_le_eq_cdf` — the threshold probability of a real random
-  variable is the cdf of its law;
-* `ProbabilityTheory.HasLaw.cond` — conditioning transports a prescribed law;
-* `ProbabilityTheory.HasLaw.cond_of_restrict`,
-  `ProbabilityTheory.HasLaw.of_restrict_inter_of_ae_mem`, and
-  `ProbabilityTheory.HasLaw.of_restrict_of_ae_mem` — normalizing a scalar-multiple restricted law
-  under conditional probability and removing almost-surely holding events from the restriction;
-* `ProbabilityTheory.HasLaw.aemeasurable_of_ae_eq_comp` — a map almost everywhere equal to an
-  a.e. measurable map composed with a random variable of the right law is a.e. measurable;
-* `ProbabilityTheory.HasLaw.measure_singleton_le` — the law of `T` gives `{T x}` at least the
-  mass the source gives `{x}`, with `ProbabilityTheory.HasLaw.measure_singleton_eq_zero` and
-  `TauCeti.Probability.not_hasLaw_of_measure_singleton_ne_zero` its reading for a law that is
-  null on singletons;
-* `ProbabilityTheory.HasLaw.prod_extension` — adjoining a coordinate with an s-finite measure to
-  a random variable gives the pair the product measure;
-* `ProbabilityTheory.HasLaw.natFloor_of_map_natCast`,
-  `ProbabilityTheory.HasLaw.ae_exists_nat_eq_of_map_natCast` — real random variables whose law is
-  pushed forward from `ℕ` along `Nat.cast` recover that `ℕ`-law under `Nat.floor` and are almost
-  surely natural-valued;
-* `ProbabilityTheory.IndepFun.hasLaw_apply_bind` — applying an indexed family to an independent
-  selector and noise variable gives a measure bind;
-* `ProbabilityTheory.HasLaw.eval_bind` — evaluating a countable family at an independent selector
-  gives the bind of its component laws;
-* `AEMeasurable.exists_map_restrict_eq_smul_dirac_of_atom` — the image of a finite positive
+* {forward}`ProbabilityTheory.HasLaw.ae` — almost-everywhere properties of a law transfer to any
+  random variable with that law, without requiring the property to be measurable;
+* {forward}`ProbabilityTheory.HasLaw.integrable_comp_iff` — integrability of a measurable observable
+  is equivalent under a random variable and its law;
+* {forward}`ProbabilityTheory.HasLaw.eLpNorm_eq_enorm_mul_of_map_mul` — a random variable whose law
+  is $`\mu` scaled by $`c` has $`L^p` norm $`\|c\|_e` times that of $`\mu`;
+* {forward}`ProbabilityTheory.HasLaw.measureReal_le_eq_cdf` — the threshold probability of a real
+  random variable is the cdf of its law;
+* {forward}`ProbabilityTheory.HasLaw.cond` — conditioning transports a prescribed law;
+* {forward}`ProbabilityTheory.HasLaw.cond_of_restrict`,
+  {forward}`ProbabilityTheory.HasLaw.of_restrict_inter_of_ae_mem`, and
+  {forward}`ProbabilityTheory.HasLaw.of_restrict_of_ae_mem` — normalizing a scalar-multiple
+  restricted law under conditional probability and removing almost-surely holding events from the
+  restriction;
+* {forward}`ProbabilityTheory.HasLaw.aemeasurable_of_ae_eq_comp` — a map almost everywhere equal to
+  an a.e. measurable map composed with a random variable of the right law is a.e. measurable;
+* {forward}`ProbabilityTheory.HasLaw.measure_singleton_le` — the law of $`T` gives $`\{T(x)\}` at
+  least the mass the source gives $`\{x\}`, with
+  {forward}`ProbabilityTheory.HasLaw.measure_singleton_eq_zero` and
+  {forward}`TauCeti.Probability.not_hasLaw_of_measure_singleton_ne_zero` its reading for a law that
+  is null on singletons;
+* {forward}`ProbabilityTheory.HasLaw.prod_extension` — adjoining a coordinate with an s-finite
+  measure to a random variable gives the pair the product measure;
+* {forward}`ProbabilityTheory.HasLaw.natFloor_of_map_natCast`,
+  {forward}`ProbabilityTheory.HasLaw.ae_exists_nat_eq_of_map_natCast` — real random variables whose
+  law is pushed forward from $`\mathbb{N}` along {name}`Nat.cast` recover that $`\mathbb{N}`-law
+  under {name}`Nat.floor` and are almost surely natural-valued;
+* {forward}`ProbabilityTheory.IndepFun.hasLaw_apply_bind` — applying an indexed family to an
+  independent selector and noise variable gives a measure bind;
+* {forward}`ProbabilityTheory.HasLaw.eval_bind` — evaluating a countable family at an independent
+  selector gives the bind of its component laws;
+* {name}`AEMeasurable.exists_map_restrict_eq_smul_dirac_of_atom` — the image of a finite positive
   measurable atom under an a.e.-measurable map to a standard Borel space is a point mass;
-* `ProbabilityTheory.HasLaw.exists_measure_atom_le_measure_singleton` — a law receiving such an
-  atom has a singleton of at least the atom's mass;
-* `TauCeti.Probability.hasLaw_dirac_source_iff` — an a.e. measurable map has law `ν` under
-  `Measure.dirac x` exactly when `ν` is the Dirac measure at its value at `x`;
-* `TauCeti.Probability.not_hasLaw_dirac_source_of_forall_ne_dirac` — no map at all has a
+* {forward}`ProbabilityTheory.HasLaw.exists_measure_atom_le_measure_singleton` — a law receiving
+  such an atom has a singleton of at least the atom's mass;
+* {forward}`TauCeti.Probability.hasLaw_dirac_source_iff` — an a.e. measurable map has law $`\nu`
+  under {name}`MeasureTheory.Measure.dirac` at $`x` exactly when $`\nu` is the Dirac measure at its
+  value at $`x`;
+* {forward}`TauCeti.Probability.not_hasLaw_dirac_source_of_forall_ne_dirac` — no map at all has a
   non-Dirac law under a Dirac measure;
-* `TauCeti.Probability.hasLaw_dirac_of_prob_eq_one` — an a.e. measurable map whose level set
-  `{T = y}` has mass one, under a measure that is zero or a probability measure, has law
-  `Measure.dirac y`;
-* `ProbabilityTheory.HasLaw.exists_mem_of_measure_univ_lt_add` finds a point of the source set
-  mapped into the target event when their masses sum to more than the total mass.
-* `ProbabilityTheory.HasLaw.mapsTo_support_of_continuousOn` — a map continuous on a carrier of
-  `μ` inside its support sends that carrier into the support of its law;
-* `ProbabilityTheory.HasLaw.measure_eq_zero_or_measure_eq_zero_of_continuousOn` — a map
+* {forward}`TauCeti.Probability.hasLaw_dirac_of_prob_eq_one` — an a.e. measurable map whose level
+  set $`\{T = y\}` has mass one, under a measure that is zero or a probability measure, has law
+  {name}`MeasureTheory.Measure.dirac` at $`y`;
+* {forward}`ProbabilityTheory.HasLaw.exists_mem_of_measure_univ_lt_add` finds a point of the source
+  set mapped into the target event when their masses sum to more than the total mass.
+* {forward}`ProbabilityTheory.HasLaw.mapsTo_support_of_continuousOn` — a map continuous on a carrier
+  of $`\mu` inside its support sends that carrier into the support of its law;
+* {forward}`ProbabilityTheory.HasLaw.measure_eq_zero_or_measure_eq_zero_of_continuousOn` — a map
   continuous on a preconnected such carrier has a law that does not charge both of two disjoint
   closed sets carrying it;
-* `ProbabilityTheory.hasLaw_pi_iff_forall_finset_restrict` — finite-dimensional marginal
+* {forward}`ProbabilityTheory.hasLaw_pi_iff_forall_finset_restrict` — finite-dimensional marginal
   characterization of path-space laws on finite measure spaces;
-* `ProbabilityTheory.HasLaw.of_ae_tendsto` and
-  `ProbabilityTheory.HasLaw.of_ae_tendsto_metrizable` — almost-sure limits along countably
+* {forward}`ProbabilityTheory.HasLaw.of_ae_tendsto` and
+  {forward}`ProbabilityTheory.HasLaw.of_ae_tendsto_metrizable` — almost-sure limits along countably
   generated nontrivial filters preserve a common law on a finite measure space.
 
-Mathlib's `ProbabilityTheory.hasLaw_dirac_iff` and `ProbabilityTheory.hasLaw_dirac_of_ae_eq` are
-statements for a Dirac *target*, and so is `TauCeti.Probability.hasLaw_dirac_of_prob_eq_one`.
-`TauCeti.Probability.hasLaw_dirac_source_iff` and
-`TauCeti.Probability.not_hasLaw_dirac_source_of_forall_ne_dirac` are about a Dirac *source*, which
-is what `dirac_source` records in their names.
+Mathlib's {name}`ProbabilityTheory.hasLaw_dirac_iff` and
+{name}`ProbabilityTheory.hasLaw_dirac_of_ae_eq` are statements for a Dirac _target_, and so is
+{forward}`TauCeti.Probability.hasLaw_dirac_of_prob_eq_one`.
+{forward}`TauCeti.Probability.hasLaw_dirac_source_iff` and
+{forward}`TauCeti.Probability.not_hasLaw_dirac_source_of_forall_ne_dirac` are about a Dirac
+_source_, which is what {lit}`dirac_source` records in their names.
 -/
 
 public section
@@ -151,8 +158,8 @@ theorem hasLaw_pi_iff {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
   · rintro ⟨hind, hentry⟩
     exact hind.hasLaw_pi hentry
 
-/-- If a random vector has the product law `μ ^ ι` of a σ-finite law `μ` under a probability
-measure and `ι` is nonempty, then `μ` is a probability measure. -/
+/-- If a random vector has the product law $`\mu^{\iota}` of a σ-finite law {lean}`μ` under a
+probability measure and {lean}`ι` is nonempty, then {lean}`μ` is a probability measure. -/
 theorem _root_.ProbabilityTheory.HasLaw.isProbabilityMeasure_of_pi {Ω ι E : Type*}
     [MeasurableSpace Ω] [Fintype ι] [Nonempty ι] [MeasurableSpace E] {μ : Measure E}
     [SigmaFinite μ] {P : Measure Ω} [IsProbabilityMeasure P] {Z : Ω → ι → E}
@@ -183,8 +190,9 @@ protected theorem _root_.ProbabilityTheory.HasLaw.ae (hT : HasLaw T ν μ) {p : 
     (hp : ∀ᵐ y ∂ν, p y) : ∀ᵐ x ∂μ, p (T x) :=
   ae_of_ae_map hT.aemeasurable (hT.map_eq ▸ hp)
 
-/-- If the mass of `A` and the mass of `B` under the law of `T` sum to more than the total
-mass, some point of `A` maps into `B`. The source set need not be measurable. -/
+/-- If the mass of {lean}`A` and the mass of {lean}`B` under the law of {lean}`T` sum to more than
+the total mass, some point of {lean}`A` maps into {lean}`B`. The source set need not be measurable.
+-/
 theorem _root_.ProbabilityTheory.HasLaw.exists_mem_of_measure_univ_lt_add
     (hT : HasLaw T ν μ) {A : Set X} {B : Set Y} (hB : MeasurableSet B)
     (h : μ Set.univ < μ A + ν B) : ∃ x ∈ A, T x ∈ B := by
@@ -194,7 +202,8 @@ theorem _root_.ProbabilityTheory.HasLaw.exists_mem_of_measure_univ_lt_add
   rw [← hpre, ← measure_union₀ (hT.aemeasurable.nullMeasurable hB) hd.aedisjoint] at h
   exact h.not_ge (measure_mono (Set.subset_univ _))
 
-/-- The probability that a real random variable is at most `x` is the cdf of its law at `x`. -/
+/-- The probability that a real random variable is at most {lean}`x` is the cdf of its law at
+{lean}`x`. -/
 theorem _root_.ProbabilityTheory.HasLaw.measureReal_le_eq_cdf
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
     {ν : Measure ℝ} [IsProbabilityMeasure ν] (hX : HasLaw X ν P) (x : ℝ) :
@@ -213,8 +222,8 @@ theorem _root_.ProbabilityTheory.HasLaw.integrable_comp_iff
   exact (integrable_map_measure hf hX.aemeasurable).symm
 
 open scoped ENNReal in
-/-- If `X` has the law of `μ` scaled by `c`, then the `Lᵖ` norm of `X` is `‖c‖ₑ` times the `Lᵖ`
-norm of `μ`. -/
+/-- If {lean}`X` has the law of {lean}`μ` scaled by {lean}`c`, then the $`L^p` norm of {lean}`X` is
+{lean}`‖c‖ₑ` times the $`L^p` norm of {lean}`μ`. -/
 theorem _root_.ProbabilityTheory.HasLaw.eLpNorm_eq_enorm_mul_of_map_mul
     {Ω 𝕜 : Type*} [MeasurableSpace Ω] {P : Measure Ω} [NormedDivisionRing 𝕜]
     [SecondCountableTopology 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] {X : Ω → 𝕜} {μ : Measure 𝕜}
@@ -242,9 +251,9 @@ section Restrict
 open Set
 open scoped ENNReal
 
-/-- A scalar-multiple law `P S • ν` under `P.restrict S` normalizes to law `ν` under the
-conditional probability measure `ProbabilityTheory.cond P S` whenever `S` has positive finite
-measure. -/
+/-- A scalar-multiple law {lean}`P S • ν` under {lean}`P.restrict S` normalizes to law {lean}`ν`
+under the conditional probability measure {lean}`ProbabilityTheory.cond P S` whenever {lean}`S` has
+positive finite measure. -/
 theorem _root_.ProbabilityTheory.HasLaw.cond_of_restrict {Ω β : Type*} [MeasurableSpace Ω]
     [MeasurableSpace β] {P : Measure Ω} {ν : Measure β} {Z : Ω → β} {S : Set Ω}
     (h : HasLaw Z (P S • ν) (P.restrict S)) (hS₀ : P S ≠ 0) (hSₜ : P S ≠ ∞) :
@@ -286,8 +295,8 @@ theorem _root_.ProbabilityTheory.HasLaw.identDistrib_nnreal
   simpa only [Function.comp_def, Real.toNNReal_coe] using
     (hX.identDistrib hY).comp measurable_real_toNNReal
 
-/-- Taking the natural floor of a real random variable whose law is the pushforward of a measure `μ`
-on `ℕ` along `Nat.cast` recovers the law `μ` on `ℕ`. -/
+/-- Taking the natural floor of a real random variable whose law is the pushforward of a measure
+{lean}`μ` on $`\mathbb{N}` along {name}`Nat.cast` recovers the law {lean}`μ` on $`\mathbb{N}`. -/
 theorem _root_.ProbabilityTheory.HasLaw.natFloor_of_map_natCast
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {μ : Measure ℕ}
     (hX : HasLaw X (μ.map (Nat.cast : ℕ → ℝ)) P) :
@@ -299,8 +308,8 @@ theorem _root_.ProbabilityTheory.HasLaw.natFloor_of_map_natCast
   simpa only [Function.comp_def, hmap] using
     (hasLaw_map Nat.measurable_floor.aemeasurable).comp hX
 
-/-- A real random variable whose law is the pushforward of a measure on `ℕ` along `Nat.cast` almost
-surely takes natural-number values. -/
+/-- A real random variable whose law is the pushforward of a measure on $`\mathbb{N}` along
+{name}`Nat.cast` almost surely takes natural-number values. -/
 theorem _root_.ProbabilityTheory.HasLaw.ae_exists_nat_eq_of_map_natCast
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {μ : Measure ℕ}
     (hX : HasLaw X (μ.map (Nat.cast : ℕ → ℝ)) P) :
@@ -330,9 +339,9 @@ section Atom
 
 variable [StandardBorelSpace Y]
 
-/-- **A source atom constrains the law.** If `A` is a positive finite-mass measurable atom of
-`μ`, then every law of a map from `μ` to a standard Borel space has a singleton of mass at least
-`μ A`. -/
+/-- *A source atom constrains the law.* If {lean}`A` is a positive finite-mass measurable atom of
+{lean}`μ`, then every law of a map from {lean}`μ` to a standard Borel space has a singleton of mass
+at least {lean}`μ A`. -/
 theorem _root_.ProbabilityTheory.HasLaw.exists_measure_atom_le_measure_singleton
     (h : HasLaw T ν μ) {A : Set X} (hAfin : μ A ≠ ⊤) (hAatom : μ.IsAtom A) :
     ∃ y : Y, μ A ≤ ν {y} := by
@@ -355,10 +364,10 @@ theorem not_hasLaw_of_measure_atom [NullSingletonClass ν] {A : Set X} (hAfin : 
 
 end Atom
 
-/-- **A source point mass constrains the law.** A map moves all the mass of `{x}` to the single
-point `T x`, so its law weighs `{T x}` at least as much as the source weighs `{x}`. No
+/-- *A source point mass constrains the law.* A map moves all the mass of $`\{x\}` to the single
+point {lean}`T x`, so its law weighs $`\{T(x)\}` at least as much as the source weighs $`\{x\}`. No
 measurability of the singletons is needed: the bound comes from
-`MeasureTheory.Measure.le_map_apply_image`, which only uses a.e. measurability of the map. -/
+{name}`MeasureTheory.Measure.le_map_apply_image`, which only uses a.e. measurability of the map. -/
 theorem _root_.ProbabilityTheory.HasLaw.measure_singleton_le (h : HasLaw T ν μ) (x : X) :
     μ {x} ≤ ν {T x} := by
   simpa only [Set.image_singleton, h.map_eq] using Measure.le_map_apply_image h.aemeasurable {x}
@@ -368,8 +377,8 @@ theorem _root_.ProbabilityTheory.HasLaw.measure_singleton_eq_zero [NullSingleton
     (h : HasLaw T ν μ) (x : X) : μ {x} = 0 :=
   nonpos_iff_eq_zero.1 ((h.measure_singleton_le x).trans_eq (measure_singleton _))
 
-/-- Adjoining a coordinate with an s-finite measure `ν` to a random variable with law `μ` gives
-the pair the product measure. -/
+/-- Adjoining a coordinate with an s-finite measure {lean}`ν` to a random variable with law
+{lean}`μ` gives the pair the product measure. -/
 theorem _root_.ProbabilityTheory.HasLaw.prod_extension {Ω α E : Type*}
     [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSpace E] {X : Ω → α}
     {μ : Measure α} {P : Measure Ω} {ν : Measure E} [SFinite ν]
@@ -465,41 +474,41 @@ theorem _root_.ProbabilityTheory.HasLaw.eval_bind
     · exact (hZ.aemeasurable.nullMeasurableSet_preimage (measurableSet_singleton i)).inter
         ((hY' i hi).aemeasurable.nullMeasurableSet_preimage hs)
 
-/-- **A nonzero source singleton has no transport onto a law that is null on singletons.** This
+/-- *A nonzero source singleton has no transport onto a law that is null on singletons.* This
 is the basic infeasibility of the Monge problem: no map can push such a source measure onto such
 a target measure. -/
 theorem not_hasLaw_of_measure_singleton_ne_zero [NullSingletonClass ν] {x : X}
     (hx : μ {x} ≠ 0) (T : X → Y) : ¬HasLaw T ν μ :=
   fun h ↦ hx (h.measure_singleton_eq_zero x)
 
-/-- A map almost everywhere equal to `T ∘ s`, where `s` has law `μ` and `T` is `μ`-almost
-everywhere measurable, is almost everywhere measurable. -/
+/-- A map almost everywhere equal to $`T \circ s`, where {lean}`s` has law {lean}`μ` and {lean}`T`
+is {lean}`μ`-almost everywhere measurable, is almost everywhere measurable. -/
 theorem _root_.ProbabilityTheory.HasLaw.aemeasurable_of_ae_eq_comp {Ω : Type*}
     [MeasurableSpace Ω] {m : Measure Ω} {s : Ω → X} {U : Ω → Y} (hs : HasLaw s μ m)
     (hT : AEMeasurable T μ) (h : U =ᵐ[m] T ∘ s) : AEMeasurable U m :=
   ((hasLaw_map hT).comp hs).aemeasurable.congr h.symm
 
 /-- An a.e. measurable map transports a Dirac measure exactly onto the Dirac measure at its
-value. The a.e. measurability is exactly what `ProbabilityTheory.HasLaw` already asks for. -/
+value. The a.e. measurability is exactly what {name}`ProbabilityTheory.HasLaw` already asks for. -/
 theorem hasLaw_dirac_source_iff {x : X} (hT : AEMeasurable T (Measure.dirac x)) :
     HasLaw T ν (Measure.dirac x) ↔ ν = Measure.dirac (T x) := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨hT, ?_⟩⟩
   · rw [← h.map_eq, Measure.map_dirac_of_aemeasurable hT]
   · rw [Measure.map_dirac_of_aemeasurable hT, h]
 
-/-- **A Dirac source admits no non-Dirac law.** No map at all pushes a Dirac measure onto a
+/-- *A Dirac source admits no non-Dirac law.* No map at all pushes a Dirac measure onto a
 measure that is not itself a Dirac measure: a map carries its own a.e. measurability along with
 the law it is claimed to have. -/
 theorem not_hasLaw_dirac_source_of_forall_ne_dirac (hν : ∀ y : Y, ν ≠ Measure.dirac y) (x : X) :
     ¬HasLaw T ν (Measure.dirac x) :=
   fun h ↦ hν (T x) ((hasLaw_dirac_source_iff h.aemeasurable).1 h)
 
-/-- An a.e. measurable map whose level set `{T = y}` has mass one has the Dirac measure at `y` as
-its law. This is the analogue of `ProbabilityTheory.hasLaw_dirac_of_ae_eq` with the almost sure
-equality `T =ᵐ[μ] fun _ ↦ y` replaced by `μ {T = y} = 1`. Singletons of `Y` need not be
-measurable, so `{T = y}` need not be a measurable event and `μ` is evaluated on it as an outer
-measure. The measure is only assumed to be zero or a probability measure; the hypothesis `h` rules
-out the zero measure. -/
+/-- An a.e. measurable map whose level set $`\{T = y\}` has mass one has the Dirac measure at
+{lean}`y` as its law. This is the analogue of {name}`ProbabilityTheory.hasLaw_dirac_of_ae_eq` with
+the almost sure equality {lean}`T =ᵐ[μ] fun _ ↦ y` replaced by $`\mu(\{T = y\}) = 1`. Singletons of
+{lean}`Y` need not be measurable, so $`\{T = y\}` need not be a measurable event and {lean}`μ` is
+evaluated on it as an outer measure. The measure is only assumed to be zero or a probability
+measure; the hypothesis {lean}`h` rules out the zero measure. -/
 theorem hasLaw_dirac_of_prob_eq_one [IsZeroOrProbabilityMeasure μ] {y : Y}
     (hT : AEMeasurable T μ) (h : μ {x | T x = y} = 1) : HasLaw T (Measure.dirac y) μ :=
   ⟨hT, Measure.eq_dirac_of_measure_singleton_eq_one <|
@@ -509,9 +518,10 @@ section Topology
 
 variable [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
 
-/-- **A continuous transport map sends its domain into the support of its law.** Let `T` be
-continuous on a set `s` carrying `μ` and contained in the support of `μ`. Then `T` maps all of
-`s`, not merely almost all of it, into the support of the law `ν` of `T`. -/
+/-- *A continuous transport map sends its domain into the support of its law.* Let {lean}`T` be
+continuous on a set {lean}`s` carrying {lean}`μ` and contained in the support of {lean}`μ`. Then
+{lean}`T` maps all of {lean}`s`, not merely almost all of it, into the support of the law {lean}`ν`
+of {lean}`T`. -/
 theorem _root_.ProbabilityTheory.HasLaw.mapsTo_support_of_continuousOn (h : HasLaw T ν μ)
     (hμs : ∀ᵐ x ∂μ, x ∈ s) (hsμ : s ⊆ μ.support) (hT : ContinuousOn T s) :
     Set.MapsTo T s ν.support := by
@@ -526,9 +536,10 @@ theorem _root_.ProbabilityTheory.HasLaw.mapsTo_support_of_continuousOn (h : HasL
 
 variable [OpensMeasurableSpace Y]
 
-/-- **A continuous map from a connected source cannot split its law.** Let `T` be continuous on
-a preconnected set `s` carrying `μ` and contained in the support of `μ`. If the law `ν` of `T` is
-carried by the union of two disjoint closed sets, then it does not charge one of them. -/
+/-- *A continuous map from a connected source cannot split its law.* Let {lean}`T` be continuous on
+a preconnected set {lean}`s` carrying {lean}`μ` and contained in the support of {lean}`μ`. If the
+law {lean}`ν` of {lean}`T` is carried by the union of two disjoint closed sets, then it does not
+charge one of them. -/
 theorem _root_.ProbabilityTheory.HasLaw.measure_eq_zero_or_measure_eq_zero_of_continuousOn
     (h : HasLaw T ν μ) (hs : IsPreconnected s) (hμs : ∀ᵐ x ∂μ, x ∈ s) (hsμ : s ⊆ μ.support)
     (hT : ContinuousOn T s) {A B : Set Y} (hA : IsClosed A) (hB : IsClosed B)
@@ -552,8 +563,10 @@ end Topology
 section Projective
 
 /-- For an almost-everywhere measurable sample-path map on a finite measure space, having path law
-`ρ` is equivalent to every finite-dimensional restriction `I.restrict (X · ω)` having law
-`ρ.map I.restrict`. Finiteness of `ρ` need not be assumed separately. -/
+{lean}`ρ` is equivalent to every finite-dimensional restriction
+{lean}`fun (I : Finset T) (ω : Ω) ↦ I.restrict (X · ω)` having law
+{lean}`fun I : Finset T ↦ ρ.map I.restrict`. Finiteness of {lean}`ρ` need not be assumed separately.
+-/
 theorem _root_.ProbabilityTheory.hasLaw_pi_iff_forall_finset_restrict
     {T Ω : Type*} {𝓧 : T → Type*} [MeasurableSpace Ω] [∀ t, MeasurableSpace (𝓧 t)]
     {μ : Measure Ω} [IsFiniteMeasure μ] {ρ : Measure (∀ t, 𝓧 t)} {X : (t : T) → Ω → 𝓧 t}

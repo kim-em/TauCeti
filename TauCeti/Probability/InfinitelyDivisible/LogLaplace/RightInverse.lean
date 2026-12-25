@@ -10,58 +10,70 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.MonotoneContinuity
 import TauCeti.Probability.Moments.Convex
 import TauCeti.Probability.Ruin.AdjustmentCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shape of the Laplace exponent and its right inverse
 
-Let `μ` be a probability measure on `ℝ` such that `e^{-s x}` is `μ`-integrable for every `s ≥ 0`,
-and which charges `(-∞, 0)`. Its Laplace exponent `ψ(s) = log ∫ e^{-s x} μ(dx)`
-(`TauCeti.logLaplace`) is then convex and continuous on `[0, ∞)`, vanishes at `0`, and tends to
-`+∞`. This is the shape of the Laplace exponent `ψ` of `X₁` for a spectrally positive Lévy process
-`X`, where `E e^{-s X_t} = e^{t ψ(s)}`.
+Let $`\mu` be a probability measure on $`\mathbb{R}` such that $`e^{-s x}` is $`\mu`-integrable for
+every $`s \ge 0`, and which charges $`(-\infty, 0)`. Its Laplace exponent
+$`\psi(s) = \log \int e^{-s x} \, \mu(dx)` ({name}`TauCeti.logLaplace`) is then convex and
+continuous on $`[0, \infty)`, vanishes at $`0`, and tends to $`+\infty`. This is the shape of the
+Laplace exponent $`\psi` of $`X_1` for a spectrally positive Lévy process $`X`, where
+$`E e^{-s X_t} = e^{t \psi(s)}`.
 
-Such a `ψ` has a right inverse on `[0, ∞)`, its largest root
+Such a $`\psi` has a right inverse on $`[0, \infty)`, its largest root
 
-`Φ(q) = sup {s ≥ 0 | ψ(s) = q}` (`TauCeti.logLaplaceRightInv`).
+$`\Phi(q) = \sup \{s \ge 0 \mid \psi(s) = q\}` ({forward}`TauCeti.logLaplaceRightInv`).
 
-For `q ≥ 0` the supremum is attained, so `ψ(Φ(q)) = q`; `Φ` is continuous and strictly increasing
-on `[0, ∞)`; `ψ` is strictly increasing on `[Φ(0), ∞)`, where `Φ(ψ(s)) = s`; and `Φ(0) > 0`
-exactly when `ψ` takes a negative value. For a spectrally positive Lévy process, `Φ` is the exponent
-in the Laplace transform of the first passage time `T_x` below `-x`,
-`E[e^{-q T_x}; T_x < ∞] = e^{-x Φ(q)}`.
+For $`q \ge 0` the supremum is attained, so $`\psi(\Phi(q)) = q`; $`\Phi` is continuous and strictly
+increasing on $`[0, \infty)`; $`\psi` is strictly increasing on $`[\Phi(0), \infty)`, where
+$`\Phi(\psi(s)) = s`; and $`\Phi(0) > 0` exactly when $`\psi` takes a negative value. For a
+spectrally positive Lévy process, $`\Phi` is the exponent in the Laplace transform of the first
+passage time $`T_x` below $`-x`, $`E[e^{-q T_x}; T_x < \infty] = e^{-x \Phi(q)}`.
 
-Taking the largest root matters: for the process `N_t - t/2`, `N` a Poisson process of rate `1`,
-`ψ(s) = s/2 + e^{-s} - 1` vanishes at `0` and at `Φ(0) ≈ 1.5936`, and `P(T_x < ∞) = e^{-x Φ(0)}`.
+Taking the largest root matters: for the process $`N_t - t/2`, $`N` a Poisson process of rate $`1`,
+$`\psi(s) = s/2 + e^{-s} - 1` vanishes at $`0` and at $`\Phi(0) \approx 1.5936`, and
+$`P(T_x < \infty) = e^{-x \Phi(0)}`.
 
-Convexity is Hölder's inequality (`TauCeti.convexOn_cgf`), and the growth comes from the mass below
-`0`. That `ψ` cannot vanish on a nontrivial interval `[0, Φ(0)]` without becoming negative is the
-strict convexity of the moment-generating function, in the form that the moment-generating function
-is below `1` strictly between `0` and an adjustment coefficient
-(`TauCeti.Probability.mgf_lt_one_of_mgf_eq_one`).
+Convexity is Hölder's inequality ({name}`TauCeti.convexOn_cgf`), and the growth comes from the mass
+below $`0`. That $`\psi` cannot vanish on a nontrivial interval $`[0, \Phi(0)]` without becoming
+negative is the strict convexity of the moment-generating function, in the form that the
+moment-generating function is below $`1` strictly between $`0` and an adjustment coefficient
+({name}`TauCeti.Probability.mgf_lt_one_of_mgf_eq_one`).
 
 ## Main definitions
 
-* `TauCeti.logLaplaceRightInv μ q`: the largest root `sup {s ≥ 0 | ψ_μ(s) = q}`.
+* {forward_lean}`TauCeti.logLaplaceRightInv μ q`: the largest root
+  $`\sup \{s \ge 0 \mid \psi_\mu(s) = q\}`.
 
 ## Main results
 
-* `TauCeti.convexOn_logLaplace`, `TauCeti.continuousOn_logLaplace`: `ψ` is convex and continuous
-  on `[0, ∞)`.
-* `TauCeti.tendsto_logLaplace_atTop_iff`: `ψ → ∞` iff `μ` charges `(-∞, 0)`.
-* `TauCeti.logLaplace_logLaplaceRightInv`: `ψ(Φ(q)) = q` for `q ≥ 0`.
-* `TauCeti.le_logLaplaceRightInv_of_logLaplace_le`: `ψ(s) ≤ q` implies `s ≤ Φ(q)`.
-* `TauCeti.logLaplaceRightInv_le_iff`: `Φ(q) ≤ s ↔ Φ(0) ≤ s ∧ q ≤ ψ(s)` for `q ≥ 0`.
-* `TauCeti.strictMonoOn_logLaplace`: `ψ` is strictly increasing on `[Φ(0), ∞)`.
-* `TauCeti.strictMonoOn_logLaplaceRightInv`, `TauCeti.continuousOn_logLaplaceRightInv`: `Φ` is
-  strictly increasing and continuous on `[0, ∞)`.
-* `TauCeti.logLaplaceRightInv_logLaplace`: `Φ(ψ(s)) = s` for `s ≥ Φ(0)`.
-* `TauCeti.logLaplaceRightInv_zero_pos_iff`: `Φ(0) > 0` iff `ψ(s) < 0` for some `s > 0`.
+* {forward}`TauCeti.convexOn_logLaplace`, {forward}`TauCeti.continuousOn_logLaplace`: $`\psi` is
+  convex and continuous on $`[0, \infty)`.
+* {forward}`TauCeti.tendsto_logLaplace_atTop_iff`: $`\psi \to \infty` iff $`\mu` charges
+  $`(-\infty, 0)`.
+* {forward}`TauCeti.logLaplace_logLaplaceRightInv`: $`\psi(\Phi(q)) = q` for $`q \ge 0`.
+* {forward}`TauCeti.le_logLaplaceRightInv_of_logLaplace_le`: $`\psi(s) \le q` implies
+  $`s \le \Phi(q)`.
+* {forward}`TauCeti.logLaplaceRightInv_le_iff`:
+  $`\Phi(q) \le s \leftrightarrow \Phi(0) \le s \land q \le \psi(s)` for $`q \ge 0`.
+* {forward}`TauCeti.strictMonoOn_logLaplace`: $`\psi` is strictly increasing on
+  $`[\Phi(0), \infty)`.
+* {forward}`TauCeti.strictMonoOn_logLaplaceRightInv`,
+  {forward}`TauCeti.continuousOn_logLaplaceRightInv`: $`\Phi` is strictly increasing and continuous
+  on $`[0, \infty)`.
+* {forward}`TauCeti.logLaplaceRightInv_logLaplace`: $`\Phi(\psi(s)) = s` for $`s \ge \Phi(0)`.
+* {forward}`TauCeti.logLaplaceRightInv_zero_pos_iff`: $`\Phi(0) > 0` iff $`\psi(s) < 0` for some
+  $`s > 0`.
 
 ## References
 
-* A. E. Kyprianou, *Fluctuations of Lévy Processes with Applications*, 2nd ed., Springer, 2014,
-  §8.1, pp. 231–232, and Theorem 3.12, p. 85 (for the dual process `-X`).
-* J. Bertoin, *Lévy Processes*, Cambridge University Press, 1996, §VII.1.
+* A. E. Kyprianou, _Fluctuations of Lévy Processes with Applications_, 2nd ed., Springer, 2014,
+  §8.1, pp. 231–232, and Theorem 3.12, p. 85 (for the dual process $`-X`).
+* J. Bertoin, _Lévy Processes_, Cambridge University Press, 1996, §VII.1.
 -/
 
 public section
@@ -76,8 +88,8 @@ variable {μ : Measure ℝ} {q s : ℝ}
 
 /-! ### The shape of the Laplace exponent -/
 
-/-- The Laplace exponent is convex on `[0, ∞)` when `e^{-s x}` is `μ`-integrable for all
-`s ≥ 0`. -/
+/-- The Laplace exponent is convex on $`[0, \infty)` when $`e^{-s x}` is {lean}`μ`-integrable for
+all $`s \ge 0`. -/
 theorem convexOn_logLaplace (hint : ∀ s, 0 ≤ s → Integrable (fun x ↦ Real.exp (-s * x)) μ) :
     ConvexOn ℝ (Ici 0) (logLaplace μ) := by
   refine ⟨convex_Ici 0, fun s hs t ht a b ha hb hab ↦ ?_⟩
@@ -86,8 +98,8 @@ theorem convexOn_logLaplace (hint : ∀ s, 0 ≤ s → Integrable (fun x ↦ Rea
   simp only [logLaplace_def, smul_eq_mul] at h ⊢
   rwa [neg_add, ← mul_neg, ← mul_neg]
 
-/-- The Laplace exponent is continuous on `[0, ∞)` when `e^{-s x}` is `μ`-integrable for all
-`s ≥ 0`, including at the boundary point `0`. -/
+/-- The Laplace exponent is continuous on $`[0, \infty)` when $`e^{-s x}` is {lean}`μ`-integrable
+for all $`s \ge 0`, including at the boundary point $`0`. -/
 theorem continuousOn_logLaplace
     (hint : ∀ s, 0 ≤ s → Integrable (fun x ↦ Real.exp (-s * x)) μ) :
     ContinuousOn (logLaplace μ) (Ici 0) := by
@@ -106,8 +118,8 @@ theorem continuousOn_logLaplace
   rw [funext (logLaplace_eq_log_mgf μ)]
   exact hmgf.log (mgf_pos' hμ.out (hint s hs)).ne'
 
-/-- If `μ` charges `(-∞, 0)` and `e^{-s x}` is `μ`-integrable for all `s ≥ 0`, then the Laplace
-exponent tends to `+∞`. -/
+/-- If {lean}`μ` charges $`(-\infty, 0)` and $`e^{-s x}` is {lean}`μ`-integrable for all $`s \ge 0`,
+then the Laplace exponent tends to $`+\infty`. -/
 theorem tendsto_logLaplace_atTop
     (hint : ∀ s, 0 ≤ s → Integrable (fun x ↦ Real.exp (-s * x)) μ) (hneg : μ (Iio 0) ≠ 0) :
     Tendsto (logLaplace μ) atTop atTop := by
@@ -142,9 +154,9 @@ theorem tendsto_logLaplace_atTop
     _ ≤ Real.log (mgf id μ (-s)) := Real.log_le_log (by positivity) hlower
     _ = logLaplace μ s := (logLaplace_eq_log_mgf μ s).symm
 
-/-- **Growth of the Laplace exponent.** When `e^{-s x}` is `μ`-integrable for all `s ≥ 0`, the
-Laplace exponent tends to `+∞` iff `μ` charges `(-∞, 0)`. Otherwise `e^{-s x} ≤ 1` `μ`-almost
-everywhere and `ψ` is bounded above on `[0, ∞)`. -/
+/-- *Growth of the Laplace exponent.* When $`e^{-s x}` is {lean}`μ`-integrable for all $`s \ge 0`,
+the Laplace exponent tends to $`+\infty` iff {lean}`μ` charges $`(-\infty, 0)`. Otherwise
+$`e^{-s x} \le 1` {lean}`μ`-almost everywhere and $`\psi` is bounded above on $`[0, \infty)`. -/
 theorem tendsto_logLaplace_atTop_iff
     (hint : ∀ s, 0 ≤ s → Integrable (fun x ↦ Real.exp (-s * x)) μ) :
     Tendsto (logLaplace μ) atTop atTop ↔ μ (Iio 0) ≠ 0 := by
@@ -166,13 +178,14 @@ theorem tendsto_logLaplace_atTop_iff
 
 /-! ### The right inverse -/
 
-/-- The **right inverse of the Laplace exponent**, its largest root
-`Φ(q) = sup {s ≥ 0 | ψ_μ(s) = q}`. The supremum of an empty or unbounded set is the junk value `0`;
-for `q ≥ 0` neither occurs under the hypotheses of `TauCeti.logLaplace_logLaplaceRightInv`. -/
+/-- The *right inverse of the Laplace exponent*, its largest root
+$`\Phi(q) = \sup \{s \ge 0 \mid \psi_\mu(s) = q\}`. The supremum of an empty or unbounded set is the
+junk value $`0`; for $`q \ge 0` neither occurs under the hypotheses of
+{forward}`TauCeti.logLaplace_logLaplaceRightInv`. -/
 def logLaplaceRightInv (μ : Measure ℝ) (q : ℝ) : ℝ :=
   sSup {s | 0 ≤ s ∧ logLaplace μ s = q}
 
-/-- Unfolding `logLaplaceRightInv`. -/
+/-- Unfolding {name}`logLaplaceRightInv`. -/
 theorem logLaplaceRightInv_def (μ : Measure ℝ) (q : ℝ) :
     logLaplaceRightInv μ q = sSup {s | 0 ≤ s ∧ logLaplace μ s = q} :=
   (rfl)
@@ -187,7 +200,7 @@ section RightInverse
 variable (hint : ∀ s, 0 ≤ s → Integrable (fun x ↦ Real.exp (-s * x)) μ) (hneg : μ (Iio 0) ≠ 0)
 include hint hneg
 
-/-- Every level `q ≥ ψ(s)` is attained by `ψ` at or after `s ≥ 0`. -/
+/-- Every level $`q \ge \psi(s)` is attained by $`\psi` at or after $`s \ge 0`. -/
 private theorem exists_le_logLaplace_eq (hs : 0 ≤ s) (h : logLaplace μ s ≤ q) :
     ∃ t, s ≤ t ∧ logLaplace μ t = q := by
   obtain ⟨b, hqb, hsb⟩ :=
@@ -202,7 +215,8 @@ private theorem bddAbove_setOf_logLaplace_eq :
   obtain ⟨b, hb⟩ := eventually_atTop.1 ((tendsto_logLaplace_atTop hint hneg).eventually_gt_atTop q)
   exact ⟨b, fun s hs ↦ le_of_not_ge fun hbs ↦ (hb s hbs).ne' hs.2⟩
 
-/-- **Largest root.** If `ψ(s) ≤ q`, then `s ≤ Φ(q)`: `ψ` exceeds `q` beyond `Φ(q)`. -/
+/-- *Largest root.* If $`\psi(s) \le q`, then $`s \le \Phi(q)`: $`\psi` exceeds {lean}`q` beyond
+$`\Phi(q)`. -/
 theorem le_logLaplaceRightInv_of_logLaplace_le (h : logLaplace μ s ≤ q) :
     s ≤ logLaplaceRightInv μ q := by
   rcases lt_or_ge s 0 with hs | hs
@@ -212,7 +226,7 @@ theorem le_logLaplaceRightInv_of_logLaplace_le (h : logLaplace μ s ≤ q) :
 
 variable [IsProbabilityMeasure μ]
 
-/-- **`ψ ∘ Φ = id` on `[0, ∞)`**: the supremum defining `Φ(q)` is attained. -/
+/-- *$`\psi \circ \Phi = id` on $`[0, \infty)`*: the supremum defining $`\Phi(q)` is attained. -/
 theorem logLaplace_logLaplaceRightInv (hq : 0 ≤ q) :
     logLaplace μ (logLaplaceRightInv μ q) = q := by
   obtain ⟨t, ht, hqt⟩ := exists_le_logLaplace_eq hint hneg le_rfl (by simpa using hq)
@@ -220,7 +234,7 @@ theorem logLaplace_logLaplaceRightInv (hq : 0 ≤ q) :
     (continuousOn_logLaplace hint).preimage_isClosed_of_isClosed isClosed_Ici isClosed_singleton
   exact (hclosed.csSup_mem ⟨t, ht, hqt⟩ (bddAbove_setOf_logLaplace_eq hint hneg)).2
 
-/-- The Laplace exponent is strictly increasing on `[Φ(0), ∞)`. -/
+/-- The Laplace exponent is strictly increasing on $`[\Phi(0), \infty)`. -/
 theorem strictMonoOn_logLaplace :
     StrictMonoOn (logLaplace μ) (Ici (logLaplaceRightInv μ 0)) := by
   have h0 := logLaplace_logLaplaceRightInv hint hneg le_rfl
@@ -237,7 +251,8 @@ theorem strictMonoOn_logLaplace :
   rw [h0]
   exact hpos ha'
 
-/-- **Characterization of `Φ`.** For `q ≥ 0`, `Φ(q) ≤ s` iff `Φ(0) ≤ s` and `q ≤ ψ(s)`. -/
+/-- *Characterization of $`\Phi`.* For $`q \ge 0`, $`\Phi(q) \le s` iff $`\Phi(0) \le s` and
+$`q \le \psi(s)`. -/
 theorem logLaplaceRightInv_le_iff (hq : 0 ≤ q) :
     logLaplaceRightInv μ q ≤ s ↔ logLaplaceRightInv μ 0 ≤ s ∧ q ≤ logLaplace μ s := by
   have hq' := logLaplace_logLaplaceRightInv hint hneg hq
@@ -249,14 +264,14 @@ theorem logLaplaceRightInv_le_iff (hq : 0 ≤ q) :
     exact (strictMonoOn_logLaplace hint hneg).monotoneOn h0q (h0q.trans h) h
   · exact ((strictMonoOn_logLaplace hint hneg) h0 h0q hlt).not_ge (by rwa [hq'])
 
-/-- **`Φ ∘ ψ = id` on `[Φ(0), ∞)`.** -/
+/-- *$`\Phi \circ \psi = id` on $`[\Phi(0), \infty)`.* -/
 theorem logLaplaceRightInv_logLaplace (hs : logLaplaceRightInv μ 0 ≤ s) :
     logLaplaceRightInv μ (logLaplace μ s) = s := by
   have hψ : 0 ≤ logLaplace μ s := ((logLaplaceRightInv_le_iff hint hneg le_rfl).1 hs).2
   exact le_antisymm ((logLaplaceRightInv_le_iff hint hneg hψ).2 ⟨hs, le_rfl⟩)
     (le_logLaplaceRightInv_of_logLaplace_le hint hneg le_rfl)
 
-/-- The right inverse `Φ` is strictly increasing on `[0, ∞)`. -/
+/-- The right inverse $`\Phi` is strictly increasing on $`[0, \infty)`. -/
 theorem strictMonoOn_logLaplaceRightInv : StrictMonoOn (logLaplaceRightInv μ) (Ici 0) := by
   intro q hq r hr hqr
   refine lt_of_le_of_ne (le_logLaplaceRightInv_of_logLaplace_le hint hneg ?_) fun h ↦ ?_
@@ -267,7 +282,7 @@ theorem strictMonoOn_logLaplaceRightInv : StrictMonoOn (logLaplaceRightInv μ) (
       at this
     exact hqr.ne this
 
-/-- The right inverse `Φ` is continuous on `[0, ∞)`. -/
+/-- The right inverse $`\Phi` is continuous on $`[0, \infty)`. -/
 theorem continuousOn_logLaplaceRightInv : ContinuousOn (logLaplaceRightInv μ) (Ici 0) := by
   have hmono := strictMonoOn_logLaplaceRightInv hint hneg
   intro q hq
@@ -294,8 +309,9 @@ theorem continuousOn_logLaplaceRightInv : ContinuousOn (logLaplaceRightInv μ) (
     exact ⟨le_max_left _ _, hy⟩
   exact (continuousAt_iff_continuous_left_right.2 ⟨hleft, hright⟩).continuousWithinAt
 
-/-- **Positivity of `Φ(0)`.** The largest root `Φ(0)` of `ψ` is positive iff `ψ` takes a negative
-value on `(0, ∞)`: `ψ` cannot vanish on a nontrivial interval `[0, Φ(0)]`. -/
+/-- *Positivity of $`\Phi(0)`.* The largest root $`\Phi(0)` of $`\psi` is positive iff $`\psi` takes
+a negative value on $`(0, \infty)`: $`\psi` cannot vanish on a nontrivial interval $`[0, \Phi(0)]`.
+-/
 theorem logLaplaceRightInv_zero_pos_iff :
     0 < logLaplaceRightInv μ 0 ↔ ∃ s, 0 < s ∧ logLaplace μ s < 0 := by
   refine ⟨fun hpos ↦ ?_, fun ⟨s, hs, hψ⟩ ↦

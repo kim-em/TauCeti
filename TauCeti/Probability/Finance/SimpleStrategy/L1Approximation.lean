@@ -9,29 +9,31 @@ public import TauCeti.Probability.Finance.SimpleStrategy.Approximation
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Integral.Lebesgue.Subsequence
 
+set_option doc.verso true
+
 /-!
 # Approximation of integrable predictable holdings
 
-For a finite predictable measure with no initial-time mass, every integrable real process
-admits L¹ approximation by bounded holdings on finite deterministic grids. Each height is
-measurable at the left endpoint. No square integrability of the original process is needed.
-This applies to expected absolute-variation measures for finite-variation trading gains.
-The ambient form accepts a finite measure on the product sigma-algebra and a strongly
-predictable process, and transfers the predictable statement through `Measure.trim`.
-For s-finite time and sample measures, an integrable real weight, and no time atom at zero,
-one sequence converges both in weighted product L¹ and almost surely in weighted pathwise
-time L¹. Weights may depend on time and sample and vanish on sets; no continuity of the
-holding is required. For finite measures, weight one gives unweighted approximation.
+For a finite predictable measure with no initial-time mass, every integrable real process admits L¹
+approximation by bounded holdings on finite deterministic grids. Each height is measurable at the
+left endpoint. No square integrability of the original process is needed. This applies to expected
+absolute-variation measures for finite-variation trading gains. The ambient form accepts a finite
+measure on the product sigma-algebra and a strongly predictable process, and transfers the
+predictable statement through {name (full := MeasureTheory.Measure.trim)}`Measure.trim`. For
+s-finite time and sample measures, an integrable real weight, and no time atom at zero, one sequence
+converges both in weighted product L¹ and almost surely in weighted pathwise time L¹. Weights may
+depend on time and sample and vanish on sets; no continuity of the holding is required. For finite
+measures, weight one gives unweighted approximation.
 
-The construction uses Mathlib's simple-function approximation, then the finite-grid L²
-approximation in `TauCeti.Probability.Finance.SimpleStrategy.Approximation`. Simple functions
-are square integrable under a finite measure, and the finite-measure L²-to-L¹ comparison
-`TauCeti.MeasureTheory.tendsto_eLpNorm_one_of_tendsto_eLpNorm` controls the second
+The construction uses Mathlib's simple-function approximation, then the finite-grid L² approximation
+in {module}`TauCeti.Probability.Finance.SimpleStrategy.Approximation`. Simple functions are square
+integrable under a finite measure, and the finite-measure L²-to-L¹ comparison
+{name}`TauCeti.MeasureTheory.tendsto_eLpNorm_one_of_tendsto_eLpNorm` controls the second
 approximation. The grids need not be nested.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 (elementary predictable processes).
 -/
 
@@ -88,7 +90,7 @@ theorem exists_seq_simpleHolding_tendsto_eLpNorm_one
         (fun p ↦ g k p - H p.1 p.2)) 1 μ := by congr 1; ext p; simp
     _ ≤ _ := eLpNorm_add_le le_rfl
 
-/-- Ambient form of `exists_seq_simpleHolding_tendsto_eLpNorm_one`: for a finite measure on
+/-- Ambient form of {name}`exists_seq_simpleHolding_tendsto_eLpNorm_one`: for a finite measure on
 the product sigma-algebra without initial-time mass, every integrable strongly predictable
 process is an L¹ limit of bounded finite-grid holdings with left-measurable heights. -/
 theorem exists_seq_simpleHolding_tendsto_eLpNorm_one_of_isStronglyPredictable

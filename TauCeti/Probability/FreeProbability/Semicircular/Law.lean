@@ -8,36 +8,44 @@ module
 public import TauCeti.Probability.Distributions.Semicircle.Moments
 public import TauCeti.Probability.FreeProbability.Law.Basic
 public import TauCeti.Probability.FreeProbability.Semicircular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of a semicircular element
 
-Let `φ` be a positive linear functional on a C⋆-algebra `A` and `a` a selfadjoint element of `A`.
-The element `a` is semicircular of variance `v ≥ 0` for `φ` exactly when its law `μ_a` is the
-centred semicircle law `semicircleReal 0 v`, the measure with density `(2π v)⁻¹ √(4v - t²)` on
-`[-2√v, 2√v]` for `v > 0` and the Dirac mass at `0` for `v = 0`. Both are determined by their
-moments, which agree. More generally, `μ_a = semicircleReal c v` if and only if `a - c • 1` is
-semicircular of variance `v`, equivalently if and only if `φ 1 = 1`, `φ a = c`, `κ₂(a, a) = v`,
-and `κ_n(a, …, a) = 0` for `n ≥ 3`.
+Let $`\varphi` be a positive linear functional on a C⋆-algebra $`A` and $`a` a selfadjoint element
+of $`A`. The element $`a` is semicircular of variance $`v \ge 0` for $`\varphi` exactly when its law
+$`\mu_a` is the centred semicircle law $`\operatorname{semicircleReal}(0, v)`, the measure with
+density $`(2\pi v)^{-1} \sqrt{4v - t^2}` on $`[-2\sqrt{v}, 2\sqrt{v}]` for $`v > 0` and the Dirac
+mass at $`0` for $`v = 0`. Both are determined by their moments, which agree. More generally,
+$`\mu_a = \operatorname{semicircleReal}(c, v)` if and only if $`a - c \cdot 1` is semicircular of
+variance $`v`, equivalently if and only if $`\varphi 1 = 1`, $`\varphi a = c`,
+$`\kappa_2(a, a) = v`, and $`\kappa_n(a, \ldots, a) = 0` for $`n \ge 3`.
 
-Every variance `v ≥ 0` is realized: in the commutative C⋆-algebra `C([-2√v, 2√v], ℂ)` with
-integration against the semicircle law, the coordinate function is semicircular of variance `v`.
+Every variance $`v \ge 0` is realized: in the commutative C⋆-algebra
+$`C([-2\sqrt{v}, 2\sqrt{v}], \mathbb{C})` with integration against the semicircle law, the
+coordinate function is semicircular of variance $`v`.
 
 ## Main results
 
-* `PositiveLinearMap.law_eq_semicircleReal_iff` — for selfadjoint `a`, `μ_a = semicircleReal 0 v`
-  if and only if `a` is semicircular of variance `v`.
-* `PositiveLinearMap.law_smul_add_algebraMap_of_isSemicircular` — affine images `r • a + c • 1` of
-  a semicircular element have law `semicircleReal c (r ^ 2 * v)`.
-* `PositiveLinearMap.law_eq_semicircleReal_iff_isSemicircular_sub` and
-  `PositiveLinearMap.law_eq_semicircleReal_iff_freeCumulant` — characterization of general
-  centre/variance semicircle laws `semicircleReal c v` via `a - c • 1` and via free cumulants.
-* `TauCeti.isSemicircular_integralPositiveLinearMap_semicircleReal` — a commutative
-  realization of a semicircular element of any variance `v ≥ 0`.
+* {forward}`PositiveLinearMap.law_eq_semicircleReal_iff` — for selfadjoint $`a`,
+  $`\mu_a = \operatorname{semicircleReal}(0, v)` if and only if $`a` is semicircular of variance
+  $`v`.
+* {forward}`PositiveLinearMap.law_smul_add_algebraMap_of_isSemicircular` — affine images
+  $`r \cdot a + c \cdot 1` of a semicircular element have law
+  $`\operatorname{semicircleReal}(c, r^2 \cdot v)`.
+* {forward}`PositiveLinearMap.law_eq_semicircleReal_iff_isSemicircular_sub` and
+  {forward}`PositiveLinearMap.law_eq_semicircleReal_iff_freeCumulant` — characterization of general
+  centre/variance semicircle laws $`\operatorname{semicircleReal}(c, v)` via $`a - c \cdot 1` and
+  via free cumulants.
+* {forward}`TauCeti.isSemicircular_integralPositiveLinearMap_semicircleReal` — a commutative
+  realization of a semicircular element of any variance $`v \ge 0`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 2 and 11.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 2 and 11.
 -/
 
 public section
@@ -50,9 +58,9 @@ namespace PositiveLinearMap
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (φ : A →ₚ[ℂ] ℂ)
   {a : A}
 
-/-- *The law of a semicircular element*: a selfadjoint element `a` of a C⋆-algebra has the centred
-semicircle law of variance `v` with respect to `φ` if and only if it is semicircular of variance
-`v` for `φ`. -/
+/-- _The law of a semicircular element_: a selfadjoint element {lean}`a` of a C⋆-algebra has the
+centred semicircle law of variance {lean}`v` with respect to {lean}`φ` if and only if it is
+semicircular of variance {lean}`v` for {lean}`φ`. -/
 theorem law_eq_semicircleReal_iff (ha : IsSelfAdjoint a) (v : ℝ≥0) :
     law φ a = semicircleReal 0 v ↔ IsSemicircular φ.toLinearMap a ((v : ℝ) : ℂ) := by
   rw [eq_comm, eq_law_iff_forall_integral_pow ha isCompact_Icc
@@ -62,8 +70,8 @@ theorem law_eq_semicircleReal_iff (ha : IsSelfAdjoint a) (v : ℝ≥0) :
   refine forall_congr' fun n => ?_
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n <;> simp [eq_comm]
 
-/-- An affine image `r • a + c • 1` of a selfadjoint semicircular element of variance `v` has the
-semicircle law `semicircleReal c (r ^ 2 * v)`. -/
+/-- An affine image $`r \cdot a + c \cdot 1` of a selfadjoint semicircular element of variance
+{lean}`v` has the semicircle law {forward_lean}`semicircleReal c (r ^ 2 * v)`. -/
 theorem law_smul_add_algebraMap_of_isSemicircular (ha : IsSelfAdjoint a) {v : ℝ≥0}
     (h : IsSemicircular φ.toLinearMap a ((v : ℝ) : ℂ)) (r c : ℝ) :
     law φ (r • a + algebraMap ℝ A c) = semicircleReal c (Real.toNNReal (r ^ 2) * v) := by
@@ -72,15 +80,16 @@ theorem law_smul_add_algebraMap_of_isSemicircular (ha : IsSelfAdjoint a) {v : �
   rw [law_smul_add_algebraMap φ ha r c, (law_eq_semicircleReal_iff φ ha v).2 h, hfun,
     map_affine_semicircleReal, mul_zero, add_zero]
 
-/-- Shifting a selfadjoint semicircular element of variance `v` by `c • 1` yields the semicircle
-law `semicircleReal c v`. -/
+/-- Shifting a selfadjoint semicircular element of variance {lean}`v` by $`c \cdot 1` yields the
+semicircle law {lean}`semicircleReal c v`. -/
 theorem law_add_algebraMap_of_isSemicircular (ha : IsSelfAdjoint a) {v : ℝ≥0}
     (h : IsSemicircular φ.toLinearMap a ((v : ℝ) : ℂ)) (c : ℝ) :
     law φ (a + algebraMap ℝ A c) = semicircleReal c v := by
   simpa using law_smul_add_algebraMap_of_isSemicircular φ ha h 1 c
 
-/-- A selfadjoint element `a` has the semicircle law `semicircleReal c v` of centre `c` and
-variance `v` if and only if `a - c • 1` is semicircular of variance `v`. -/
+/-- A selfadjoint element {lean}`a` has the semicircle law {lean}`semicircleReal c v` of centre
+{lean}`c` and variance {lean}`v` if and only if $`a - c \cdot 1` is semicircular of variance
+{lean}`v`. -/
 theorem law_eq_semicircleReal_iff_isSemicircular_sub (ha : IsSelfAdjoint a) (c : ℝ) (v : ℝ≥0) :
     law φ a = semicircleReal c v ↔
       IsSemicircular φ.toLinearMap (a - algebraMap ℝ A c) ((v : ℝ) : ℂ) := by
@@ -96,9 +105,10 @@ theorem law_eq_semicircleReal_iff_isSemicircular_sub (ha : IsSelfAdjoint a) (c :
     simp
   · simpa using law_add_algebraMap_of_isSemicircular φ ha' hsub c
 
-/-- A selfadjoint element `a` of a C⋆-algebra has the semicircle law `semicircleReal c v` of
-centre `c` and variance `v` with respect to `φ` if and only if `φ 1 = 1`, `φ a = c`, and the higher
-free cumulants of `a` satisfy `κ₂(a, a) = v` and `κ_n(a, …, a) = 0` for `n ≥ 3`. -/
+/-- A selfadjoint element {lean}`a` of a C⋆-algebra has the semicircle law
+{lean}`semicircleReal c v` of centre {lean}`c` and variance {lean}`v` with respect to {lean}`φ` if
+and only if {lean}`φ 1 = 1`, {lean}`φ a = c`, and the higher free cumulants of {lean}`a` satisfy
+$`\kappa_2(a, a) = v` and $`\kappa_n(a, \ldots, a) = 0` for $`n \ge 3`. -/
 theorem law_eq_semicircleReal_iff_freeCumulant (ha : IsSelfAdjoint a) (c : ℝ) (v : ℝ≥0) :
     law φ a = semicircleReal c v ↔
       φ 1 = 1 ∧ φ a = c ∧
@@ -134,9 +144,10 @@ end PositiveLinearMap
 
 namespace TauCeti
 
-/-- *Semicircular elements of every variance exist*: in the commutative C⋆-algebra of complex
-continuous functions on `K = [-2√v, 2√v]`, with the state given by integration against the
-semicircle law of variance `v`, the coordinate function `x ↦ x` is semicircular of variance `v`. -/
+/-- _Semicircular elements of every variance exist_: in the commutative C⋆-algebra of complex
+continuous functions on $`K = [-2\sqrt{v}, 2\sqrt{v}]`, with the state given by integration against
+the semicircle law of variance {lean}`v`, the coordinate function $`x \mapsto x` is semicircular of
+variance {lean}`v`. -/
 theorem isSemicircular_integralPositiveLinearMap_semicircleReal (v : ℝ≥0) :
     IsSemicircular (ContinuousMap.integralPositiveLinearMap ((semicircleReal 0 v).comap
         ((↑) : Set.Icc (-(2 * √(v : ℝ))) (2 * √(v : ℝ)) → ℝ))).toLinearMap

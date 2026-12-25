@@ -11,42 +11,49 @@ import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.ConvergenceOfTypes
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Modulus
 import TauCeti.Probability.InfinitelyDivisible.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Size constraints on infinitely divisible laws
 
-The characteristic function `φ` of an infinitely divisible law `μ` on `ℝ` cannot decay faster
-than a Gaussian, and `μ` cannot have bounded support unless it is a point mass.
+The characteristic function $`\varphi` of an infinitely divisible law $`\mu` on $`\mathbb{R}` cannot
+decay faster than a Gaussian, and $`\mu` cannot have bounded support unless it is a point mass.
 
-* **Doubling.** `‖φ(t)‖ ^ 4 ≤ ‖φ(2t)‖` for every `t`. For every `n` the function `‖φ‖ ^ (2 / n)`
-  is the characteristic function of a probability law (the symmetrised `n`-th root), so the
-  doubling inequality `1 - ψ(2t)² ≤ 4 (1 - ψ(t)²)` of characteristic functions applies to it;
-  letting `n → ∞` gives `-log ‖φ(2t)‖ ≤ -4 log ‖φ(t)‖`.
-* **A Gaussian lower bound.** Some `γ > 0` has `exp (-γ t²) / 2 ≤ ‖φ(t)‖` for all `t`: iterate the
-  doubling inequality from an interval `[-δ, δ]` on which `‖φ‖ ≥ 1/2`.
-* **No bounded support.** If `μ` is carried by `[-R, R]`, then every `n`-th root of `μ` is carried
-  by `[-R/n, R/n]`, so its characteristic function has modulus at least `1 - (tR/n)² / 2`, and
-  `‖φ(t)‖ ≥ (1 - (tR/n)² / 2) ^ n ≥ 1 - (tR)² / (2n)`. Letting `n → ∞` gives `‖φ‖ = 1`, so `μ` is
-  a point mass.
-* **Consequence.** For `α > 2`, `exp (-|t| ^ α)` is not a characteristic function: if it were, the
-  law would be infinitely divisible (its `n`-th roots are rescaled copies), and the function decays
-  faster than every Gaussian.
+* *Doubling.* $`\|\varphi(t)\|^4 \le \|\varphi(2t)\|` for every $`t`. For every $`n` the function
+  $`\|\varphi\|^{2 / n}` is the characteristic function of a probability law (the symmetrised
+  $`n`-th root), so the doubling inequality $`1 - \psi(2t)^2 \le 4 (1 - \psi(t)^2)` of
+  characteristic functions applies to it; letting $`n \to \infty` gives
+  $`-\log \|\varphi(2t)\| \le -4 \log \|\varphi(t)\|`.
+* *A Gaussian lower bound.* Some $`\gamma > 0` has $`\exp (-\gamma t^2) / 2 \le \|\varphi(t)\|` for
+  all $`t`: iterate the doubling inequality from an interval $`[-\delta, \delta]` on which
+  $`\|\varphi\| \ge 1/2`.
+* *No bounded support.* If $`\mu` is carried by $`[-R, R]`, then every $`n`-th root of $`\mu` is
+  carried by $`[-R/n, R/n]`, so its characteristic function has modulus at least
+  $`1 - (tR/n)^2 / 2`, and $`\|\varphi(t)\| \ge (1 - (tR/n)^2 / 2)^n \ge 1 - (tR)^2 / (2n)`. Letting
+  $`n \to \infty` gives $`\|\varphi\| = 1`, so $`\mu` is a point mass.
+* *Consequence.* For $`\alpha > 2`, $`\exp (-|t|^{\alpha})` is not a characteristic function: if it
+  were, the law would be infinitely divisible (its $`n`-th roots are rescaled copies), and the
+  function decays faster than every Gaussian.
 
 ## Main results
 
-* `TauCeti.IsInfinitelyDivisible.norm_charFun_pow_four_le`: `‖φ(t)‖ ^ 4 ≤ ‖φ(2t)‖`.
-* `TauCeti.IsInfinitelyDivisible.exists_norm_charFun_ge`: some `γ > 0` has
-  `exp (-γ t²) / 2 ≤ ‖φ(t)‖` for all `t`.
-* `TauCeti.ae_abs_le_div_of_iidSumLaw_compl_Icc`: if the sum of `n` independent draws from `ν`
-  is carried by `[-R, R]`, then `ν` is carried by `[-R / n, R / n]`.
-* `TauCeti.IsInfinitelyDivisible.isDegenerate_of_measure_compl_Icc`: an infinitely divisible law
-  carried by `[-R, R]` is a point mass.
-* `TauCeti.charFun_ne_exp_neg_abs_rpow`: for `α > 2`, `t ↦ exp (-|t| ^ α)` is not the
-  characteristic function of a measure on `ℝ`.
+* {forward}`TauCeti.IsInfinitelyDivisible.norm_charFun_pow_four_le`:
+  $`\|\varphi(t)\|^4 \le \|\varphi(2t)\|`.
+* {forward}`TauCeti.IsInfinitelyDivisible.exists_norm_charFun_ge`: some $`\gamma > 0` has
+  $`\exp (-\gamma t^2) / 2 \le \|\varphi(t)\|` for all $`t`.
+* {forward}`TauCeti.ae_abs_le_div_of_iidSumLaw_compl_Icc`: if the sum of $`n` independent draws from
+  $`\nu` is carried by $`[-R, R]`, then $`\nu` is carried by $`[-R / n, R / n]`.
+* {forward}`TauCeti.IsInfinitelyDivisible.isDegenerate_of_measure_compl_Icc`: an infinitely
+  divisible law carried by $`[-R, R]` is a point mass.
+* {forward}`TauCeti.charFun_ne_exp_neg_abs_rpow`: for $`\alpha > 2`,
+  $`t \mapsto \exp (-|t|^{\alpha})` is not the characteristic function of a measure on
+  $`\mathbb{R}`.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Corollary 16.11, p. 371, Example 16.2(x), p. 368, and Exercise 16.1.1, p. 381.
 -/
 
@@ -58,8 +65,8 @@ open MeasureTheory Filter Set Topology Complex
 
 namespace TauCeti
 
-/-- **Doubling.** The characteristic function `φ` of an infinitely divisible law on `ℝ` satisfies
-`‖φ(t)‖ ^ 4 ≤ ‖φ(2t)‖`. -/
+/-- *Doubling.* The characteristic function $`\varphi` of an infinitely divisible law on
+$`\mathbb{R}` satisfies $`\|\varphi(t)\|^4 \le \|\varphi(2t)\|`. -/
 theorem IsInfinitelyDivisible.norm_charFun_pow_four_le {μ : Measure ℝ}
     (hμ : IsInfinitelyDivisible μ) (t : ℝ) : ‖charFun μ t‖ ^ 4 ≤ ‖charFun μ (2 * t)‖ := by
   have ha : 0 < ‖charFun μ t‖ := norm_pos_iff.2 (hμ.charFun_ne_zero t)
@@ -105,8 +112,9 @@ theorem IsInfinitelyDivisible.norm_charFun_pow_four_le {μ : Measure ℝ}
   push_cast
   linarith
 
-/-- **A Gaussian lower bound.** The characteristic function `φ` of an infinitely divisible law on
-`ℝ` satisfies `exp (-γ t²) / 2 ≤ ‖φ(t)‖` for some `γ > 0` and all `t`. -/
+/-- *A Gaussian lower bound.* The characteristic function $`\varphi` of an infinitely divisible law
+on $`\mathbb{R}` satisfies $`\exp (-\gamma t^2) / 2 \le \|\varphi(t)\|` for some $`\gamma > 0` and
+all $`t`. -/
 theorem IsInfinitelyDivisible.exists_norm_charFun_ge {μ : Measure ℝ}
     (hμ : IsInfinitelyDivisible μ) :
     ∃ γ > 0, ∀ t, Real.exp (-γ * t ^ 2) / 2 ≤ ‖charFun μ t‖ := by
@@ -160,9 +168,9 @@ theorem IsInfinitelyDivisible.exists_norm_charFun_ge {μ : Measure ℝ}
   rw [div_lt_iff₀ hδ] at hk
   exact (half_le_self (Real.exp_pos _).le).trans (key k t h hk.le)
 
-/-- **Roots of a law with bounded support.** If the sum of `n ≥ 1` independent draws from a
-σ-finite measure `ν` on `ℝ` is carried by `[-R, R]`, then `ν` is carried by `[-R / n, R / n]`:
-`n` draws above `R / n` sum to more than `R`. -/
+/-- *Roots of a law with bounded support.* If the sum of $`n \ge 1` independent draws from a
+σ-finite measure {lean}`ν` on $`\mathbb{R}` is carried by $`[-R, R]`, then {lean}`ν` is carried by
+$`[-R / n, R / n]`: {lean}`n` draws above $`R / n` sum to more than {lean}`R`. -/
 theorem ae_abs_le_div_of_iidSumLaw_compl_Icc {ν : Measure ℝ} [SigmaFinite ν] {n : ℕ} (hn : 0 < n)
     {R : ℝ} (hR : iidSumLaw ν n (Icc (-R) R)ᶜ = 0) : ∀ᵐ x ∂ν, |x| ≤ R / n := by
   have hn' : (0 : ℝ) < n := Nat.cast_pos.2 hn
@@ -188,8 +196,8 @@ theorem ae_abs_le_div_of_iidSumLaw_compl_Icc {ν : Measure ℝ} [SigmaFinite ν]
   · exact Or.inl h
   · exact Or.inr (lt_neg_of_lt_neg h)
 
-/-- **No bounded support.** An infinitely divisible law on `ℝ` carried by `[-R, R]` is a point
-mass. -/
+/-- *No bounded support.* An infinitely divisible law on $`\mathbb{R}` carried by $`[-R, R]` is a
+point mass. -/
 theorem IsInfinitelyDivisible.isDegenerate_of_measure_compl_Icc {μ : Measure ℝ}
     (hμ : IsInfinitelyDivisible μ) {R : ℝ} (hR : μ (Icc (-R) R)ᶜ = 0) : IsDegenerate μ := by
   have := hμ.isProbabilityMeasure
@@ -220,9 +228,9 @@ theorem IsInfinitelyDivisible.isDegenerate_of_measure_compl_Icc {μ : Measure �
       (tendsto_const_div_atTop_nhds_zero_nat ((t * R) ^ 2 / 2))
   exact le_of_tendsto hlim ((eventually_gt_atTop 0).mono key)
 
-/-- For `α > 2`, `t ↦ exp (-|t| ^ α)` is not the characteristic function of a measure on `ℝ`:
-such a law would be infinitely divisible, with the rescaled laws as roots, and its characteristic
-function decays faster than every Gaussian. -/
+/-- For $`\alpha > 2`, $`t \mapsto \exp (-|t|^{\alpha})` is not the characteristic function of a
+measure on $`\mathbb{R}`: such a law would be infinitely divisible, with the rescaled laws as roots,
+and its characteristic function decays faster than every Gaussian. -/
 theorem charFun_ne_exp_neg_abs_rpow (μ : Measure ℝ) {α : ℝ} (hα : 2 < α) :
     charFun μ ≠ fun t ↦ cexp (-((|t| ^ α : ℝ) : ℂ)) := by
   intro hφ

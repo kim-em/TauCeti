@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import TauCeti.Probability.FreeProbability.Cumulant.Series
 public import TauCeti.Probability.FreeProbability.FreeProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Algebraic realization of scalar free cumulants
 
@@ -18,13 +20,13 @@ indeterminate for a normalized linear functional on the polynomial algebra. No p
 is asserted: arbitrary algebraic cumulants need not come from a positive functional.
 This realizes formal identities as identities of algebraic random variables.
 
-The construction uses the moment–cumulant equation and `PowerSeries.substInvOfIsUnit`,
-then extends the resulting moments using `Polynomial.basisMonomials`. Simultaneous free
-realizations use `TauCeti.freeProductExpectation` on the free product of polynomial algebras.
+The construction uses the moment–cumulant equation and {name}`PowerSeries.substInvOfIsUnit`,
+then extends the resulting moments using {name}`Polynomial.basisMonomials`. Simultaneous free
+realizations use {name}`TauCeti.freeProductExpectation` on the free product of polynomial algebras.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 11
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 11
   and 16 (algebraic distributions and the moment–cumulant functional equation).
 -/
 
@@ -39,7 +41,7 @@ namespace PowerSeries
 variable {R : Type*} [CommRing R]
 
 /-- Every scalar cumulant series with constant coefficient one has a normalized algebraic
-realization on `R[X]`. This does not assert positivity or boundedness. -/
+realization on $`R[X]`. This does not assert positivity or boundedness. -/
 theorem exists_polynomial_freeCumulantSeries_eq (f : R⟦X⟧) (hf : constantCoeff f = 1) :
     ∃ φ : Polynomial R →ₗ[R] R, φ 1 = 1 ∧ freeCumulantSeries φ Polynomial.X = f := by
   classical

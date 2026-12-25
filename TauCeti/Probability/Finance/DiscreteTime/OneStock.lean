@@ -6,34 +6,38 @@ Authors: Bastiaan J Braams
 module
 
 public import TauCeti.Probability.Finance.DiscreteTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-stock market with a bond
 
-A market with one stock of price `S t` and a bond of positive price `β t` trades at the dates
-`0, 1, …, n + 1`. In the discrete-time framework of `TauCeti.Finance.NoArbitrage` the stock is
-measured in units of the bond, so the market has the one discounted price `S / β`. The other
-description is by self-financing strategies `(a, b)` that hold `a j` shares of stock and `b j`
-bonds over `(j, j + 1]` (`TauCeti.Finance.IsSelfFinancing`). The two notions of arbitrage agree:
-the discounted market has no arbitrage up to `n + 1` exactly when no self-financing strategy with
-stock holdings `a j` known at `j` is an arbitrage from its initial cost to its terminal wealth.
+A market with one stock of price $`S(t)` and a bond of positive price $`\beta t` trades at the dates
+$`0, 1, \ldots, n + 1`. In the discrete-time framework of {name}`TauCeti.Finance.NoArbitrage` the
+stock is measured in units of the bond, so the market has the one discounted price $`S / \beta`. The
+other description is by self-financing strategies $`(a, b)` that hold $`a(j)` shares of stock and
+$`b(j)` bonds over $`(j, j + 1]` ({name}`TauCeti.Finance.IsSelfFinancing`). The two notions of
+arbitrage agree: the discounted market has no arbitrage up to $`n + 1` exactly when no
+self-financing strategy with stock holdings $`a(j)` known at $`j` is an arbitrage from its initial
+cost to its terminal wealth.
 
-No finiteness of `Ω`, no assumption on `P`, and no measurability of `S`, `β` or the bond holdings
-`b` are needed. The proof measures an arbitrage by a self-financing strategy in bonds, where its
-terminal wealth is its initial cost plus the gains from the discounted stock
-(`TauCeti.Finance.IsSelfFinancing.isArbitrage_iff_discounted`), and completes adapted stock
-holdings to a self-financing strategy of zero cost with `TauCeti.Finance.selfFinancingBond`.
+No finiteness of $`\Omega`, no assumption on $`P`, and no measurability of $`S`, $`\beta` or the
+bond holdings $`b` are needed. The proof measures an arbitrage by a self-financing strategy in
+bonds, where its terminal wealth is its initial cost plus the gains from the discounted stock
+({name}`TauCeti.Finance.IsSelfFinancing.isArbitrage_iff_discounted`), and completes adapted stock
+holdings to a self-financing strategy of zero cost with {name}`TauCeti.Finance.selfFinancingBond`.
 
 ## Main results
 
-* `TauCeti.Finance.noArbitrage_div_iff_forall_isSelfFinancing`: no arbitrage of the discounted
-  market is no arbitrage by self-financing strategies; the two directions are
-  `TauCeti.Finance.IsSelfFinancing.not_isArbitrage_of_noArbitrage_div` and
-  `TauCeti.Finance.noArbitrage_div_of_forall_isSelfFinancing`.
+* {forward}`TauCeti.Finance.noArbitrage_div_iff_forall_isSelfFinancing`: no arbitrage of the
+  discounted market is no arbitrage by self-financing strategies; the two directions are
+  {forward}`TauCeti.Finance.IsSelfFinancing.not_isArbitrage_of_noArbitrage_div` and
+  {forward}`TauCeti.Finance.noArbitrage_div_of_forall_isSelfFinancing`.
 
 ## References
 
-* C. Cuchiero, *Mathematical Finance in Discrete Time*, lecture notes, University of Vienna,
+* C. Cuchiero, _Mathematical Finance in Discrete Time_, lecture notes, University of Vienna,
   Proposition 2.1.9 and Remarks 2.1.11 and 2.2.2.
 -/
 
@@ -45,9 +49,9 @@ namespace TauCeti.Finance
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtration ℕ mΩ}
 
-/-- **The one-stock market, first direction.** If the market with the discounted price `S / β`
-has no arbitrage up to `n + 1`, then no self-financing strategy with stock holdings `a j` known at
-`j` is an arbitrage from its initial cost to its terminal wealth. -/
+/-- *The one-stock market, first direction.* If the market with the discounted price $`S / \beta`
+has no arbitrage up to $`n + 1`, then no self-financing strategy with stock holdings $`a(j)` known
+at $`j` is an arbitrage from its initial cost to its terminal wealth. -/
 theorem IsSelfFinancing.not_isArbitrage_of_noArbitrage_div {S β a b : ℕ → Ω → ℝ} {n : ℕ}
     (hβ : ∀ t ≤ n + 1, ∀ ω, 0 < β t ω)
     (hNA : NoArbitrage P ℱ (fun t ω (_ : Fin 1) ↦ S t ω / β t ω) (n + 1))
@@ -85,9 +89,9 @@ theorem IsSelfFinancing.not_isArbitrage_of_noArbitrage_div {S β a b : ℕ → �
     filter_upwards [hae] with ω hω
     simp only [hω]
 
-/-- **The one-stock market, second direction.** If no self-financing strategy with stock holdings
-`a j` known at `j` is an arbitrage from its initial cost to its terminal wealth, then the market
-with the discounted price `S / β` has no arbitrage up to `n + 1`. -/
+/-- *The one-stock market, second direction.* If no self-financing strategy with stock holdings
+$`a(j)` known at $`j` is an arbitrage from its initial cost to its terminal wealth, then the market
+with the discounted price $`S / \beta` has no arbitrage up to $`n + 1`. -/
 theorem noArbitrage_div_of_forall_isSelfFinancing {S β : ℕ → Ω → ℝ} {n : ℕ}
     (hβ : ∀ t ≤ n + 1, ∀ ω, 0 < β t ω)
     (h : ∀ a b : ℕ → Ω → ℝ, (∀ j < n + 1, StronglyMeasurable[ℱ j] (a j)) →
@@ -114,11 +118,11 @@ theorem noArbitrage_div_of_forall_isSelfFinancing {S β : ℕ → Ω → ℝ} {n
   · rw [hcost, mul_zero, zero_add, gains_one_asset]
     rfl -- `S / β` is the pointwise quotient
 
-/-- **The one-stock market.** For a stock `S` and a positive bond `β` up to the date `n + 1`, the
-market with the discounted price `S / β` has no arbitrage up to `n + 1` if and only if no
-self-financing strategy `(a, b)` trading at the dates `0, 1, …, n + 1`, with stock holdings `a j`
-known at `j`, is an arbitrage from its initial cost `a 0 S 0 + b 0 β 0` to its terminal wealth
-`a n S (n + 1) + b n β (n + 1)`. -/
+/-- *The one-stock market.* For a stock {lean}`S` and a positive bond {lean}`β` up to the date
+$`n + 1`, the market with the discounted price $`S / \beta` has no arbitrage up to $`n + 1` if and
+only if no self-financing strategy $`(a, b)` trading at the dates $`0, 1, \ldots, n + 1`, with stock
+holdings $`a(j)` known at $`j`, is an arbitrage from its initial cost $`a 0 S 0 + b 0 \beta 0` to
+its terminal wealth $`a n S (n + 1) + b n \beta (n + 1)`. -/
 theorem noArbitrage_div_iff_forall_isSelfFinancing {S β : ℕ → Ω → ℝ} {n : ℕ}
     (hβ : ∀ t ≤ n + 1, ∀ ω, 0 < β t ω) :
     NoArbitrage P ℱ (fun t ω (_ : Fin 1) ↦ S t ω / β t ω) (n + 1) ↔

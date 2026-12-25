@@ -8,41 +8,45 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import TauCeti.Probability.GraphicalModel.UndirectedMarkov
 import TauCeti.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorization of a law according to an undirected graph
 
-Let `p` be a law on finitely many variables with finite state spaces, indexed by the vertices of
-a simple graph `G`. The law *factorizes* according to `G` (`SimpleGraph.Factorizes`) when it is a
-product, over the complete sets `C` of `G`, of nonnegative functions `ψ C` that depend only on the
-variables in `C`. This is the form in which graphical models are usually specified, and the
-Hammersley–Clifford theorem shows that for positive laws it is equivalent to the Markov
-properties of `SimpleGraph.IsGlobalMarkov` and its relatives.
+Let $`p` be a law on finitely many variables with finite state spaces, indexed by the vertices of a
+simple graph $`G`. The law _factorizes_ according to $`G` ({forward}`SimpleGraph.Factorizes`) when
+it is a product, over the complete sets $`C` of $`G`, of nonnegative functions $`\psi C` that depend
+only on the variables in $`C`. This is the form in which graphical models are usually specified, and
+the Hammersley–Clifford theorem shows that for positive laws it is equivalent to the Markov
+properties of {name}`SimpleGraph.IsGlobalMarkov` and its relatives.
 
-This file proves the direction that holds for every law: a law that factorizes according to `G`
-is globally Markov for `G`. The input from probability is the factorization criterion of
-conditional independence, `TauCeti.GraphicalModel.condIndep_of_eq_mul`: if `p = f * g` with `f` a
-function of the variables in `A ∪ S` and `g` a function of those in `B ∪ S`, and `A ∩ B ⊆ S`,
-then `A ⊥ B | S`. The input from graph theory is that, if `S` separates `A` from `B`,
-every complete set lies either in `A' ∪ S`, where `A'` is the set of vertices reached from `A` by
-walks avoiding `S`, or outside `A'`.
+This file proves the direction that holds for every law: a law that factorizes according to $`G` is
+globally Markov for $`G`. The input from probability is the factorization criterion of conditional
+independence, {name}`TauCeti.GraphicalModel.condIndep_of_eq_mul`: if $`p = f \cdot g` with $`f` a
+function of the variables in $`A \cup S` and $`g` a function of those in $`B \cup S`, and
+$`A \cap B \subseteq S`, then $`A \bot B | S`. The input from graph theory is that, if $`S`
+separates $`A` from $`B`, every complete set lies either in $`A' \cup S`, where $`A'` is the set of
+vertices reached from $`A` by walks avoiding $`S`, or outside $`A'`.
 
 ## Main definitions
 
-* `SimpleGraph.Factorizes G p`: `p` is a product of functions of the complete sets of `G`.
+* {forward}`SimpleGraph.Factorizes` of $`G` and $`p`: $`p` is a product of functions of the complete
+  sets of $`G`.
 
 ## Main statements
 
-* `SimpleGraph.Factorizes.isGlobalMarkov`: a law that factorizes according to `G` is globally
-  Markov for `G`.
-* `SimpleGraph.factorizes_iff_exists_maximal`: the products over the complete sets and over the
-  maximal complete sets give the same laws.
+* {forward}`SimpleGraph.Factorizes.isGlobalMarkov`: a law that factorizes according to $`G` is
+  globally Markov for $`G`.
+* {forward}`SimpleGraph.factorizes_iff_exists_maximal`: the products over the complete sets and over
+  the maximal complete sets give the same laws.
 
 ## References
 
-* R. Evans, *Graphical Models*, lecture notes, University of Oxford, Michaelmas 2018, version of
+* R. Evans, _Graphical Models_, lecture notes, University of Oxford, Michaelmas 2018, version of
   January 17, 2019: Definitions 4.8 and 4.9 and Theorem 4.10.
-* S. L. Lauritzen, *Graphical Models*, Oxford University Press, 1996, §3.2.1, Proposition 3.8.
+* S. L. Lauritzen, _Graphical Models_, Oxford University Press, 1996, §3.2.1, Proposition 3.8.
 -/
 
 public section
@@ -59,8 +63,9 @@ open TauCeti.GraphicalModel
 variable {V : Type*} [Fintype V] {X : V → Type*}
 
 open Classical in
-/-- The law `p` *factorizes* according to `G` when it is a product, over the complete sets `C` of
-`G`, of nonnegative functions `ψ C` that depend only on the variables in `C`. -/
+/-- The law {lean}`p` _factorizes_ according to {lean}`G` when it is a product, over the complete
+sets $`C` of {lean}`G`, of nonnegative functions $`\psi C` that depend only on the variables in
+$`C`. -/
 def Factorizes (G : SimpleGraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
   ∃ ψ : Finset V → (∀ v, X v) → ℝ≥0, (∀ C, DependsOn (ψ C) (C : Set V)) ∧
     ∀ x, p x = ∏ C ∈ univ.filter (fun C : Finset V => G.IsClique (C : Set V)), ψ C x
@@ -73,8 +78,8 @@ theorem factorizes_def : G.Factorizes p ↔
       ∀ x, p x = ∏ C ∈ univ.filter (fun C : Finset V => G.IsClique (C : Set V)), ψ C x :=
   Iff.rfl
 
-/-- A product over the sets satisfying a predicate `P` that only complete sets satisfy is a
-product over all sets, with factor `1` off `P`, in particular on every set that is not
+/-- A product over the sets satisfying a predicate {lean}`P` that only complete sets satisfy is a
+product over all sets, with factor $`1` off {lean}`P`, in particular on every set that is not
 complete. -/
 private theorem exists_prod_univ_of_prod_filter {P : Finset V → Prop} [DecidablePred P]
     (hP : ∀ C, P C → G.IsClique (C : Set V)) {ψ : Finset V → (∀ v, X v) → ℝ≥0}
@@ -90,8 +95,8 @@ private theorem exists_prod_univ_of_prod_filter {P : Finset V → Prop} [Decidab
     refine prod_congr rfl fun C _ => ?_
     by_cases hC : P C <;> simp [hC]
 
-/-- `p` factorizes according to `G` exactly when it is a product over all sets `C` of functions
-`ψ C` of the variables in `C`, with `ψ C = 1` when `C` is not complete. -/
+/-- {lean}`p` factorizes according to {lean}`G` exactly when it is a product over all sets $`C` of
+functions $`\psi C` of the variables in $`C`, with $`\psi C = 1` when $`C` is not complete. -/
 theorem factorizes_iff_exists_prod_univ : G.Factorizes p ↔
     ∃ ψ : Finset V → (∀ v, X v) → ℝ≥0, (∀ C, DependsOn (ψ C) (C : Set V)) ∧
       (∀ C : Finset V, ¬G.IsClique (C : Set V) → ψ C = 1) ∧ ∀ x, p x = ∏ C, ψ C x := by
@@ -108,9 +113,9 @@ theorem factorizes_iff_exists_prod_univ : G.Factorizes p ↔
     exact hC (by rw [h1 C hn, Pi.one_apply])
 
 open Classical in
-/-- The products over the complete sets and over the maximal complete sets of `G` give the same
-laws: `p` factorizes according to `G` exactly when it is a product, over the maximal complete
-sets `C` of `G`, of functions `ψ C` of the variables in `C`. -/
+/-- The products over the complete sets and over the maximal complete sets of {lean}`G` give the
+same laws: {lean}`p` factorizes according to {lean}`G` exactly when it is a product, over the
+maximal complete sets $`C` of {lean}`G`, of functions $`\psi C` of the variables in $`C`. -/
 theorem factorizes_iff_exists_maximal : G.Factorizes p ↔
     ∃ ψ : Finset V → (∀ v, X v) → ℝ≥0, (∀ C, DependsOn (ψ C) (C : Set V)) ∧
       ∀ x, p x = ∏ C ∈ univ.filter (fun C : Finset V => Maximal G.IsClique (C : Set V)),
@@ -147,7 +152,7 @@ theorem factorizes_iff_exists_maximal : G.Factorizes p ↔
   · rintro ⟨ψ, hψ, hp⟩
     exact exists_prod_univ_of_prod_filter (fun _ h => h.prop) hψ hp
 
-/-- A law that factorizes according to `G` factorizes according to every graph with more
+/-- A law that factorizes according to {lean}`G` factorizes according to every graph with more
 edges, which has more complete sets. -/
 theorem Factorizes.mono (h : G.Factorizes p) (hGH : G ≤ H) : H.Factorizes p := by
   obtain ⟨ψ, hψ, h1, hp⟩ := factorizes_iff_exists_prod_univ.1 h
@@ -168,8 +173,8 @@ theorem factorizes_top : (⊤ : SimpleGraph V).Factorizes p := by
     · exact (dependsOn_const 1).mono (Set.empty_subset _)
   · simp [apply_ite (fun f : (∀ v, X v) → ℝ≥0 => f x)]
 
-/-- A multiple of a law that factorizes according to `G` factorizes according to `G`: the
-constant is absorbed into the factor of the empty set, which is complete. -/
+/-- A multiple of a law that factorizes according to {lean}`G` factorizes according to {lean}`G`:
+the constant is absorbed into the factor of the empty set, which is complete. -/
 theorem Factorizes.smul (h : G.Factorizes p) (c : ℝ≥0) : G.Factorizes (c • p) := by
   classical
   obtain ⟨ψ, hψ, h1, hp⟩ := factorizes_iff_exists_prod_univ.1 h
@@ -189,8 +194,8 @@ theorem Factorizes.smul (h : G.Factorizes p) (c : ℝ≥0) : G.Factorizes (c •
 
 variable [DecidableEq V]
 
-/-- A law that factorizes according to `G` is globally Markov for `G`. This direction needs no
-positivity; for positive laws the converse is the Hammersley–Clifford theorem. -/
+/-- A law that factorizes according to {lean}`G` is globally Markov for {lean}`G`. This direction
+needs no positivity; for positive laws the converse is the Hammersley–Clifford theorem. -/
 theorem Factorizes.isGlobalMarkov [∀ v, Fintype (X v)] [∀ v, DecidableEq (X v)]
     (h : G.Factorizes p) : G.IsGlobalMarkov p := by
   classical

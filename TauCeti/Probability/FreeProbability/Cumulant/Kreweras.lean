@@ -7,50 +7,56 @@ module
 
 public import TauCeti.Combinatorics.NoncrossingPartition.Interlace
 public import TauCeti.Probability.FreeProbability.Cumulant.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and free cumulants of products of free families
 
-Let `φ : A →ₗ[R] R` be a normalised linear functional, and let `(aₓ)` and `(bₓ)` be two words
-indexed by a finite set `s = {x₁ < ⋯ < xₙ}` of positions, with letters in two freely independent
-subalgebras. The moments of the alternating product `a_{x₁} b_{x₁} ⋯ a_{xₙ} b_{xₙ}` are given by
-the free cumulants of the first word and the block moments of the second, glued along the
-Kreweras complement:
+Let $`\varphi`, an $`R`-linear map from $`A` to $`R`, be a normalised linear functional, and let
+$`(a_x)` and $`(b_x)` be two words indexed by a finite set $`s = \{x_1 < \cdots < x_n\}` of
+positions, with letters in two freely independent subalgebras. The moments of the alternating
+product $`a_{x_1} b_{x_1} \cdots a_{x_n} b_{x_n}` are given by the free cumulants of the first word
+and the block moments of the second, glued along the Kreweras complement:
 
-`φ (a_{x₁} b_{x₁} ⋯ a_{xₙ} b_{xₙ}) = ∑_{π ∈ NC(s)} κ_π(a) φ_{K(π)}(b)`.
+$`\varphi(a_{x_1} b_{x_1} \cdots a_{x_n} b_{x_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_\pi(a) \varphi_{K(\pi)}(b)`.
 
-Apply the moment–cumulant formula to the interlaced word `a_{x₁}, b_{x₁}, …, a_{xₙ}, b_{xₙ}`.
-By freeness, only noncrossing partitions of the interlaced positions that do not mix the two words
-contribute; these are the interlaced partitions of a noncrossing partition `π` of the `a`-letters
-and a noncrossing partition `π'` of the `b`-letters with `π' ≤ K(π)`. Summing the cumulants of
-`b` over `π' ≤ K(π)` gives the block moment `φ_{K(π)}(b)`.
+Apply the moment–cumulant formula to the interlaced word
+$`a_{x_1}, b_{x_1}, \ldots, a_{x_n}, b_{x_n}`. By freeness, only noncrossing partitions of the
+interlaced positions that do not mix the two words contribute; these are the interlaced partitions
+of a noncrossing partition $`\pi` of the $`a`-letters and a noncrossing partition $`\pi'` of the
+$`b`-letters with $`\pi' \le K(\pi)`. Summing the cumulants of $`b` over $`\pi' \le K(\pi)` gives
+the block moment $`\varphi_{K(\pi)}(b)`.
 
 The free cumulants of the alternating product are glued from the free cumulants of both words:
 
-`κ_s(a_{x₁} b_{x₁}, …, a_{xₙ} b_{xₙ}) = ∑_{π ∈ NC(s)} κ_π(a) κ_{K(π)}(b)`.
+$`\kappa_s(a_{x_1} b_{x_1}, \ldots, a_{x_n} b_{x_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_\pi(a) \kappa_{K(\pi)}(b)`.
 
 By the formula for free cumulants with products as arguments, the left-hand side is the sum of the
 cumulants of the noncrossing partitions of the interlaced positions whose join with the pairs
-`{(x, false), (x, true)}` is the partition into one part. Again only the interlaced partitions of
-`π` and `π' ≤ K(π)` contribute, and among them the join condition singles out `π' = K(π)`
-(`TauCeti.NoncrossingPartition.sup_interlacePairs_eq_top_iff`).
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}` is the partition into one part. Again only the
+interlaced partitions of $`\pi` and $`\pi' \le K(\pi)` contribute, and among them the join condition
+singles out $`\pi' = K(\pi)` ({name}`TauCeti.NoncrossingPartition.sup_interlacePairs_eq_top_iff`).
 
-No traciality is needed. For `s = ∅` both sides are `1`, and for `s = {x}` the cumulant formula is
-`φ (a_x b_x) = φ (a_x) φ (b_x)`.
+No traciality is needed. For $`s = \emptyset` both sides are $`1`, and for $`s = \{x\}` the cumulant
+formula is $`\varphi(a_x b_x) = \varphi(a_x) \varphi(b_x)`.
 
 ## Main results
 
-* `TauCeti.IsFreelyIndependent.apply_prod_mul_eq_sum_partitionCumulant_mul_partitionMoment` —
-  `φ (a_{x₁} b_{x₁} ⋯ a_{xₙ} b_{xₙ}) = ∑_{π ∈ NC(s)} κ_π(a) φ_{K(π)}(b)` for words with letters in
-  two distinct members of a free family of subalgebras.
-* `TauCeti.IsFreelyIndependent.apply_prod_ofFn_mul_eq_sum_partitionCumulant_mul_partitionMoment`
-  — the same formula for `φ (a₁ b₁ ⋯ aₙ bₙ)`, summing over `NC(n)`.
-* `TauCeti.IsFreelyIndependent.freeCumulant_mul_eq_sum_partitionCumulant_mul_partitionCumulant` —
-  `κ_s(a_{x₁} b_{x₁}, …, a_{xₙ} b_{xₙ}) = ∑_{π ∈ NC(s)} κ_π(a) κ_{K(π)}(b)`.
+* {forward}`TauCeti.IsFreelyIndependent.apply_prod_mul_eq_sum_partitionCumulant_mul_partitionMoment`
+  —
+  $`\varphi(a_{x_1} b_{x_1} \cdots a_{x_n} b_{x_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_\pi(a) \varphi_{K(\pi)}(b)`
+  for words with letters in two distinct members of a free family of subalgebras.
+* {forward}`TauCeti.IsFreelyIndependent.apply_prod_ofFn_mul_eq_sum_partitionCumulant_mul_partitionMoment`
+  — the same formula for $`\varphi(a_1 b_1 \cdots a_n b_n)`, summing over $`\operatorname{NC}(n)`.
+* {forward}`TauCeti.IsFreelyIndependent.freeCumulant_mul_eq_sum_partitionCumulant_mul_partitionCumulant`
+  —
+  $`\kappa_s(a_{x_1} b_{x_1}, \ldots, a_{x_n} b_{x_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_\pi(a) \kappa_{K(\pi)}(b)`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Theorem 14.4.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Theorem 14.4.
 * A. Nica, R. Speicher, *On the multiplication of free N-tuples of noncommutative random
   variables*, Amer. J. Math. 118 (1996), 799–837.
 -/
@@ -64,12 +70,12 @@ namespace TauCeti
 variable {R A ι α : Type*} [CommRing R] [Semiring A] [Algebra R A] [LinearOrder α]
   {φ : A →ₗ[R] R} {B : ι → Subalgebra R A} {s : Finset α}
 
-/-- The interlaced word of `a` and `b`: the letter `a x` at the position `(x, false)` and the letter
-`b x` at the bar `(x, true)` after it. -/
+/-- The interlaced word of {lean}`a` and {lean}`b`: the letter $`a(x)` at the position
+{forward_lean}`(x, false)` and the letter $`b(x)` at the bar {forward_lean}`(x, true)` after it. -/
 private def interlaceWord (a b : α → A) (p : α ×ₗ Bool) : A :=
   bif (ofLex p).2 then b (ofLex p).1 else a (ofLex p).1
 
-/-- Grouping the interlaced word along the first coordinate gives the letters `a x * b x`. -/
+/-- Grouping the interlaced word along the first coordinate gives the letters {lean}`a x * b x`. -/
 private theorem fiberProd_interlaceWord (a b : α → A) {x : α} (hx : x ∈ s) :
     fiberProd (interlaceWord a b) s.interlace (fun p => (ofLex p).1) x = a x * b x := by
   rw [fiberProd_def, filter_interlace_fst_eq hx, sort_pair _
@@ -78,8 +84,8 @@ private theorem fiberProd_interlaceWord (a b : α → A) {x : α} (hx : x ∈ s)
     (fun h => Bool.noConfusion (Prod.mk.inj (toLex.injective h)).2)]
   simp [interlaceWord]
 
-/-- The product of the interlaced word along the interlaced positions of `s` is the product of the
-letters `a x * b x` along `s`. -/
+/-- The product of the interlaced word along the interlaced positions of {lean}`s` is the product of
+the letters $`a(x) \cdot b(x)` along {lean}`s`. -/
 private theorem prod_map_sort_interlace (a b : α → A) :
     (s.interlace.sort.map (interlaceWord a b)).prod = (s.sort.map fun x => a x * b x).prod := by
   -- Group the interlaced positions along their first coordinate.
@@ -99,18 +105,18 @@ private theorem freeCumulant_interlaceWord_image (a b : α → A) (β : Bool) (X
   funext x
   cases β <;> simp [interlaceWord]
 
-/-- The product of the free cumulants of the interlaced word over the parts of `P.interlace Q` is
-the product of the free cumulants of `a` over the parts of `P` times that of `b` over the parts of
-`Q`. -/
+/-- The product of the free cumulants of the interlaced word over the parts of {lean}`P.interlace Q`
+is the product of the free cumulants of {lean}`a` over the parts of {lean}`P` times that of
+{lean}`b` over the parts of {lean}`Q`. -/
 private theorem prod_freeCumulant_interlace (a b : α → A) (P Q : Finpartition s) :
     ∏ C ∈ (P.interlace Q).parts, freeCumulant φ (interlaceWord a b) C =
       (∏ X ∈ P.parts, freeCumulant φ a X) * ∏ X ∈ Q.parts, freeCumulant φ b X := by
   simp only [Finpartition.prod_parts_interlace, freeCumulant_interlaceWord_image,
     Bool.cond_false, Bool.cond_true]
 
-/-- If the letters of `a` and `b` lie in two distinct members of a free family, a noncrossing
-partition of the interlaced positions contributes to the moment–cumulant formula of the interlaced
-word only if none of its parts meets both the positions and the bars. -/
+/-- If the letters of {lean}`a` and {lean}`b` lie in two distinct members of a free family, a
+noncrossing partition of the interlaced positions contributes to the moment–cumulant formula of the
+interlaced word only if none of its parts meets both the positions and the bars. -/
 private theorem forall_mem_part_snd_eq_of_prod_ne_zero (h : IsFreelyIndependent φ B)
     (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : α → A} (ha : ∀ x ∈ s, a x ∈ B i)
     (hb : ∀ x ∈ s, b x ∈ B j) {σ : Finpartition s.interlace}
@@ -129,10 +135,11 @@ private theorem forall_mem_part_snd_eq_of_prod_ne_zero (h : IsFreelyIndependent 
   · revert hne
     cases (ofLex p).2 <;> cases (ofLex q).2 <;> simp [hij, hij.symm]
 
-/-- *Moments of products of free families*: if the letters of `a` and `b` lie in two distinct
-members `B i`, `B j` of a free family of subalgebras, for a normalised `φ`, then
-`φ (a_{x₁} b_{x₁} ⋯ a_{xₙ} b_{xₙ}) = ∑_{π ∈ NC(s)} κ_π(a) φ_{K(π)}(b)` for `s = {x₁ < ⋯ < xₙ}`,
-where `K(π)` is the Kreweras complement of `π`. -/
+/-- _Moments of products of free families_: if the letters of {lean}`a` and {lean}`b` lie in two
+distinct members {lean}`B i`, {lean}`B j` of a free family of subalgebras, for a normalised
+{lean}`φ`, then
+$`\varphi(a_{x_1} b_{x_1} \cdots a_{x_n} b_{x_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_\pi(a) \varphi_{K(\pi)}(b)`
+for $`s = \{x_1 < \cdots < x_n\}`, where $`K(\pi)` is the Kreweras complement of $`\pi`. -/
 theorem IsFreelyIndependent.apply_prod_mul_eq_sum_partitionCumulant_mul_partitionMoment
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : α → A}
     (ha : ∀ x ∈ s, a x ∈ B i) (hb : ∀ x ∈ s, b x ∈ B j) :
@@ -176,10 +183,11 @@ theorem IsFreelyIndependent.apply_prod_mul_eq_sum_partitionCumulant_mul_partitio
     rwa [← Subtype.coe_le_coe, NoncrossingPartition.coe_kreweras]
   · exact (prod_freeCumulant_interlace a b _ _).symm
 
-/-- *Free cumulants of products of free families*: if the letters of `a` and `b` lie in two
-distinct members `B i`, `B j` of a free family of subalgebras, for a normalised `φ`, then
-`κ_s(a_{x₁} b_{x₁}, …, a_{xₙ} b_{xₙ}) = ∑_{π ∈ NC(s)} κ_π(a) κ_{K(π)}(b)` for
-`s = {x₁ < ⋯ < xₙ}`, where `K(π)` is the Kreweras complement of `π`. -/
+/-- _Free cumulants of products of free families_: if the letters of {lean}`a` and {lean}`b` lie in
+two distinct members {lean}`B i`, {lean}`B j` of a free family of subalgebras, for a normalised
+{lean}`φ`, then
+$`\kappa_s(a_{x_1} b_{x_1}, \ldots, a_{x_n} b_{x_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_\pi(a) \kappa_{K(\pi)}(b)`
+for $`s = \{x_1 < \cdots < x_n\}`, where $`K(\pi)` is the Kreweras complement of $`\pi`. -/
 theorem IsFreelyIndependent.freeCumulant_mul_eq_sum_partitionCumulant_mul_partitionCumulant
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : α → A}
     (ha : ∀ x ∈ s, a x ∈ B i) (hb : ∀ x ∈ s, b x ∈ B j) :
@@ -225,9 +233,11 @@ theorem IsFreelyIndependent.freeCumulant_mul_eq_sum_partitionCumulant_mul_partit
     exact (prod_freeCumulant_interlace a b P Q).symm.trans_ne (hPQ ▸ hne)
   · rw [Subtype.coe_mk, hPQ, ← hQK]
 
-/-- *Moments of products of free families*, for words `a₁, …, aₙ` and `b₁, …, bₙ` with letters in
-two distinct members `B i`, `B j` of a free family of subalgebras and a normalised `φ`:
-`φ (a₁ b₁ ⋯ aₙ bₙ) = ∑_{π ∈ NC(n)} κ_π(a) φ_{K(π)}(b)`. -/
+/-- _Moments of products of free families_, for words $`a_1, \ldots, a_n` and $`b_1, \ldots, b_n`
+with letters in two distinct members {lean}`B i`, {lean}`B j` of a free family of subalgebras and a
+normalised {lean}`φ`:
+$`\varphi(a_1 b_1 \cdots a_n b_n) = \sum_{\pi \in \operatorname{NC}(n)} \kappa_\pi(a) \varphi_{K(\pi)}(b)`.
+-/
 theorem IsFreelyIndependent.apply_prod_ofFn_mul_eq_sum_partitionCumulant_mul_partitionMoment
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {n : ℕ}
     {a b : Fin n → A} (ha : ∀ k, a k ∈ B i) (hb : ∀ k, b k ∈ B j) :

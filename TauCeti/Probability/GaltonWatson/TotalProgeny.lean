@@ -12,54 +12,59 @@ public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.MeasureTheory.Constructions.BorelSpace.ENat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of the total progeny of a Galton–Watson process
 
-The total progeny of a sequence `x : ℕ → ℕ` of generation sizes is `∑ₙ xₙ`, taken in `ℕ∞`
-(`TauCeti.Probability.totalProgeny`); it is `⊤` exactly when infinitely many generations are
-nonempty (`TauCeti.Probability.totalProgeny_eq_top_iff`). This file proves Dwass's formula for
-its law: for a Galton–Watson process with offspring law `ν` and every `k ≥ 1`,
+The total progeny of a sequence $`x : \mathbb{N} \to \mathbb{N}` of generation sizes is
+$`\sum_n x_n`, taken in {lean}`ℕ∞` ({forward}`TauCeti.Probability.totalProgeny`); it is
+{lean}`(⊤ : ℕ∞)` exactly when infinitely many generations are nonempty
+({forward}`TauCeti.Probability.totalProgeny_eq_top_iff`). This file proves Dwass's formula for its
+law: for a Galton–Watson process with offspring law $`\nu` and every $`k \ge 1`,
 
-  `k P(T = k) = ν^{*k}{k - 1}`,
+  $`k\, P(T = k) = \nu^{*k}\{k - 1\}`,
 
-the probability that `k` independent offspring numbers add up to `k - 1`. More generally, for the
-chain started from `j ≤ k` individuals, `k P_j(T = k) = j ν^{*k}{k - j}`. For Poisson offspring
-of mean `c` this is Borel's law `P(T = k) = e^{-ck} (ck)^{k-1} / k!`.
+the probability that $`k` independent offspring numbers add up to $`k - 1`. More generally, for the
+chain started from $`j \le k` individuals, $`k\, P_j(T = k) = j\, \nu^{*k}\{k - j\}`. For Poisson
+offspring of mean $`c` this is Borel's law $`P(T = k) = e^{-ck} (ck)^{k-1} / k!`.
 
 ## Main definitions
 
-* `TauCeti.Probability.totalProgeny x`: the total progeny `∑ₙ xₙ ∈ ℕ∞` of a sequence of
-  generation sizes.
+* {forward_lean}`TauCeti.Probability.totalProgeny x`: the total progeny $`\sum_n x_n` in {lean}`ℕ∞`
+  of a sequence of generation sizes.
 
 ## Main results
 
-* `MeasureTheory.Measure.natCast_mul_markovChainLaw_gwKernel_totalProgeny_eq`: Dwass's formula
-  `k P_j(T = k) = j ν^{*k}{k - j}` for the chain started from `j ≤ k` individuals.
-* `MeasureTheory.Measure.markovChainLaw_gwKernel_totalProgeny_eq_tsum`: the first-step
-  decomposition `P_j(T = k) = ∑ₘ ν^{*j}{m} P_m(T = k - j)` for `j ≤ k`.
-* `MeasureTheory.Measure.IsGaltonWatson.natCast_mul_measure_totalProgeny_eq`: the law of the
-  total progeny of a Galton–Watson process, `k P(T = k) = ν^{*k}{k - 1}` for `k ≥ 1`.
-* `MeasureTheory.Measure.IsGaltonWatson.measure_totalProgeny_eq_of_poissonMeasure`: Borel's law
-  for Poisson offspring.
+* {forward}`MeasureTheory.Measure.natCast_mul_markovChainLaw_gwKernel_totalProgeny_eq`: Dwass's
+  formula $`k\, P_j(T = k) = j\, \nu^{*k}\{k - j\}` for the chain started from $`j \le k`
+  individuals.
+* {forward}`MeasureTheory.Measure.markovChainLaw_gwKernel_totalProgeny_eq_tsum`: the first-step
+  decomposition $`P_j(T = k) = \sum_m \nu^{*j}\{m\}\, P_m(T = k - j)` for $`j \le k`.
+* {forward}`MeasureTheory.Measure.IsGaltonWatson.natCast_mul_measure_totalProgeny_eq`: the law of
+  the total progeny of a Galton–Watson process, $`k\, P(T = k) = \nu^{*k}\{k - 1\}` for $`k \ge 1`.
+* {forward}`MeasureTheory.Measure.IsGaltonWatson.measure_totalProgeny_eq_of_poissonMeasure`: Borel's
+  law for Poisson offspring.
 
 ## Implementation notes
 
 The proof works at the level of generation sizes rather than through a random-walk coding of the
-tree. Write `a_j(k) = P_j(T = k)`. The Markov property at time
-`1` gives `a_j(k) = ∑ₘ ν^{*j}{m} a_m(k - j)` for `j ≤ k`, while `a_j(k) = 0` for `j > k` and the
-chain started from `0` stays at `0`. The claim `k a_j(k) = j ν^{*k}{k - j}` then follows by strong
-induction on `k`: the induction hypothesis turns `(k - j) a_j(k)` into the mass at `k - j` of the
-convolution of the size-biased measure `m ν^{*j}{m}` with `ν^{*(k-j)}`, and the Leibniz rule for
-size-biasing convolutions shows that `k` times this mass is `j (k - j) ν^{*k}{k - j}`; this is the
-exchangeability identity `E[S_j 1{S_k = n}] = (j / k) n P(S_k = n)` for sums of independent
-offspring numbers.
+tree. Write $`a_j(k) = P_j(T = k)`. The Markov property at time $`1` gives
+$`a_j(k) = \sum_m \nu^{*j}\{m\}\, a_m(k - j)` for $`j \le k`, while $`a_j(k) = 0` for $`j > k` and
+the chain started from $`0` stays at $`0`. The claim $`k\, a_j(k) = j\, \nu^{*k}\{k - j\}` then
+follows by strong induction on $`k`: the induction hypothesis turns $`(k - j) a_j(k)` into the mass
+at $`k - j` of the convolution of the size-biased measure $`m\, \nu^{*j}\{m\}` with
+$`\nu^{\cdot(k-j)}`, and the Leibniz rule for size-biasing convolutions shows that $`k` times this
+mass is $`j (k - j)\, \nu^{*k}\{k - j\}`; this is the exchangeability identity
+$`E[S_j 1\{S_k = n\}] = (j / k)\, n\, P(S_k = n)` for sums of independent offspring numbers.
 
 ## References
 
-* R. van der Hofstad, *Random Graphs and Complex Networks, Volume 1*, Cambridge University Press
+* R. van der Hofstad, _Random Graphs and Complex Networks, Volume 1_, Cambridge University Press
   (2017), Theorem 3.13.
-* M. Dwass, *The total progeny in a branching process and a related random walk*, J. Appl. Probab.
+* M. Dwass, _The total progeny in a branching process and a related random walk_, J. Appl. Probab.
   6 (1969), 682–686.
 -/
 
@@ -72,14 +77,14 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- The **total progeny** `∑ₙ xₙ` of a sequence `x` of generation sizes, in `ℕ∞`. It is `⊤` exactly
-when infinitely many generations are nonempty. -/
+/-- The *total progeny* $`\sum_n x_n` of a sequence {lean}`x` of generation sizes, in {lean}`ℕ∞`. It
+is {lean}`(⊤ : ℕ∞)` exactly when infinitely many generations are nonempty. -/
 def totalProgeny (x : ℕ → ℕ) : ℕ∞ :=
   ∑' n, (x n : ℕ∞)
 
 theorem totalProgeny_def (x : ℕ → ℕ) : totalProgeny x = ∑' n, (x n : ℕ∞) := (rfl)
 
-/-- The total progeny of the zero sequence is `0`. -/
+/-- The total progeny of the zero sequence is $`0`. -/
 @[simp]
 theorem totalProgeny_zero : totalProgeny 0 = 0 := by
   simp [totalProgeny_def]
@@ -89,14 +94,15 @@ theorem totalProgeny_zero : totalProgeny 0 = 0 := by
 theorem totalProgeny_eq_zero_iff {x : ℕ → ℕ} : totalProgeny x = 0 ↔ x = 0 := by
   simp [totalProgeny_def, tsum_eq_zero_iff, funext_iff]
 
-/-- The total progeny is at most `c` exactly when every partial sum of the generation sizes is. -/
+/-- The total progeny is at most {lean}`c` exactly when every partial sum of the generation sizes
+is. -/
 theorem totalProgeny_le_iff {x : ℕ → ℕ} {c : ℕ∞} :
     totalProgeny x ≤ c ↔ ∀ N, ((∑ n ∈ Finset.range N, x n : ℕ) : ℕ∞) ≤ c := by
   simp_rw [totalProgeny_def, Nat.cast_sum]
   exact ⟨fun h N => (sum_le_tsum _).trans h,
     CompleteLattice.summable.tsum_le_of_sum_range_le⟩
 
-/-- The total progeny is `⊤` exactly when infinitely many generations are nonempty. -/
+/-- The total progeny is {lean}`(⊤ : ℕ∞)` exactly when infinitely many generations are nonempty. -/
 theorem totalProgeny_eq_top_iff {x : ℕ → ℕ} :
     totalProgeny x = ⊤ ↔ (Function.support x).Infinite := by
   refine ⟨fun h hfin => ?_, fun h => ENat.eq_top_iff_forall_ge.2 fun m => ?_⟩
@@ -109,8 +115,8 @@ theorem totalProgeny_eq_top_iff {x : ℕ → ℕ} :
           simpa [Nat.one_le_iff_ne_zero] using hts hn
       _ ≤ totalProgeny x := by rw [totalProgeny_def]; exact sum_le_tsum t
 
-/-- If all generations from `N` on are empty, the total progeny is the finite sum of the first
-`N` generation sizes. -/
+/-- If all generations from {lean}`N` on are empty, the total progeny is the finite sum of the first
+{lean}`N` generation sizes. -/
 theorem totalProgeny_eq_sum_range {x : ℕ → ℕ} {N : ℕ} (h : ∀ n ≥ N, x n = 0) :
     totalProgeny x = (∑ n ∈ Finset.range N, x n : ℕ) := by
   rw [totalProgeny_def, Nat.cast_sum]
@@ -149,19 +155,19 @@ open TauCeti.Probability
 
 variable {ν : Measure ℕ}
 
-/-! ### The total progeny of the chain started from `j` individuals -/
+/-! ### The total progeny of the chain started from $`j` individuals -/
 
 variable [IsProbabilityMeasure ν]
 
-/-- The chain started from no individuals stays at `0`, so its total progeny is `0`. -/
+/-- The chain started from no individuals stays at $`0`, so its total progeny is $`0`. -/
 theorem markovChainLaw_dirac_zero_gwKernel_totalProgeny_eq (c : ℕ∞) :
     markovChainLaw (dirac 0) ν.gwKernel {x | totalProgeny x = c} = if c = 0 then 1 else 0 := by
   rw [markovChainLaw_dirac_of_apply_eq_dirac gwKernel_zero,
     dirac_apply' _ (measurableSet_totalProgeny_eq c), Set.indicator_apply]
   simp [← Pi.zero_def, eq_comm]
 
-/-- Started from `j` individuals, the total progeny is at least `j`: it equals `k < j` with
-probability `0`. -/
+/-- Started from {lean}`j` individuals, the total progeny is at least {lean}`j`: it equals $`k < j`
+with probability $`0`. -/
 theorem markovChainLaw_gwKernel_totalProgeny_eq_zero_of_lt {j k : ℕ} (hkj : k < j) :
     markovChainLaw (dirac j) ν.gwKernel {x | totalProgeny x = k} = 0 := by
   refine measure_mono_null ?_ (ae_iff.1 (markovChainLaw_dirac_ae_apply_zero ν.gwKernel j))
@@ -170,9 +176,9 @@ theorem markovChainLaw_gwKernel_totalProgeny_eq_zero_of_lt {j k : ℕ} (hkj : k 
   rw [hx0, Set.mem_ofPred.1 hx] at h
   exact absurd (Nat.cast_le.1 h) (not_le.2 hkj)
 
-/-- **First-step decomposition of the total progeny.** For `j ≤ k`, the chain started from `j`
-individuals has total progeny `k` exactly when the chain from the next generation has total
-progeny `k - j`, so `P_j(T = k) = ∑ₘ ν^{*j}{m} P_m(T = k - j)`. -/
+/-- *First-step decomposition of the total progeny.* For $`j \le k`, the chain started from
+{lean}`j` individuals has total progeny {lean}`k` exactly when the chain from the next generation
+has total progeny $`k - j`, so $`P_j(T = k) = \sum_m \nu^{*j}\{m\}\, P_m(T = k - j)`. -/
 theorem markovChainLaw_gwKernel_totalProgeny_eq_tsum {j k : ℕ} (hjk : j ≤ k) :
     markovChainLaw (dirac j) ν.gwKernel {x | totalProgeny x = k} =
       ∑' m, ν.convolutionPower j {m} *
@@ -189,9 +195,10 @@ theorem markovChainLaw_gwKernel_totalProgeny_eq_tsum {j k : ℕ} (hjk : j ≤ k)
     gwKernel_apply, lintegral_countable']
   exact tsum_congr fun m => mul_comm _ _
 
-/-- **Dwass's formula from `j` individuals.** For the Galton–Watson chain started from `j ≤ k`
-individuals, `k P_j(T = k) = j ν^{*k}{k - j}`: for `k ≥ 1`, up to the factor `j / k`, the total
-progeny is `k` with the probability that `k` independent offspring numbers add up to `k - j`. -/
+/-- *Dwass's formula from {lean}`j` individuals.* For the Galton–Watson chain started from
+$`j \le k` individuals, $`k\, P_j(T = k) = j\, \nu^{*k}\{k - j\}`: for $`k \ge 1`, up to the factor
+$`j / k`, the total progeny is {lean}`k` with the probability that {lean}`k` independent offspring
+numbers add up to $`k - j`. -/
 theorem natCast_mul_markovChainLaw_gwKernel_totalProgeny_eq {j k : ℕ} (hjk : j ≤ k) :
     (k : ℝ≥0∞) * markovChainLaw (dirac j) ν.gwKernel {x | totalProgeny x = k} =
       j * ν.convolutionPower k {k - j} := by
@@ -237,18 +244,18 @@ theorem natCast_mul_markovChainLaw_gwKernel_totalProgeny_eq {j k : ℕ} (hjk : j
 
 variable {Ω : Type*} [MeasurableSpace Ω] {Z : ℕ → Ω → ℕ} {μ : Measure Ω}
 
-/-- **The law of the total progeny** (Dwass). For a Galton–Watson process with offspring law `ν`
-and `k ≥ 1`, `k P(T = k) = ν^{*k}{k - 1}`: the probability that `k` independent offspring
-numbers add up to `k - 1`. The hypothesis `k ≥ 1` is needed: at `k = 0` the left side is `0`
-and the right side is `1`. -/
+/-- *The law of the total progeny* (Dwass). For a Galton–Watson process with offspring law {lean}`ν`
+and $`k \ge 1`, $`k\, P(T = k) = \nu^{*k}\{k - 1\}`: the probability that {lean}`k` independent
+offspring numbers add up to $`k - 1`. The hypothesis $`k \ge 1` is needed: at $`k = 0` the left side
+is $`0` and the right side is $`1`. -/
 theorem IsGaltonWatson.natCast_mul_measure_totalProgeny_eq (h : IsGaltonWatson ν Z μ) {k : ℕ}
     (hk : 1 ≤ k) :
     (k : ℝ≥0∞) * μ {ω | totalProgeny (fun n => Z n ω) = k} = ν.convolutionPower k {k - 1} := by
   rw [(isGaltonWatson_iff.1 h).measure_eq (measurableSet_totalProgeny_eq _),
     natCast_mul_markovChainLaw_gwKernel_totalProgeny_eq hk, Nat.cast_one, one_mul]
 
-/-- **Borel's law.** For a Galton–Watson process with Poisson offspring of mean `c`, the total
-progeny is `k ≥ 1` with probability `e^{-ck} (ck)^{k-1} / k!`. -/
+/-- *Borel's law.* For a Galton–Watson process with Poisson offspring of mean {lean}`c`, the total
+progeny is $`k \ge 1` with probability $`e^{-ck} (ck)^{k-1} / k!`. -/
 theorem IsGaltonWatson.measure_totalProgeny_eq_of_poissonMeasure {c : ℝ≥0}
     (h : IsGaltonWatson (poissonMeasure c) Z μ) {k : ℕ} (hk : 1 ≤ k) :
     μ {ω | totalProgeny (fun n => Z n ω) = k} =

@@ -8,33 +8,37 @@ module
 public import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Int
 public import Mathlib.Probability.IdentDistrib
 import Mathlib.Probability.Independence.CharacteristicFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion for sums of independent integer random variables
 
 The inversion formula on the integers,
-`MeasureTheory.measureReal_singleton_eq_integral_charFun_map_intCast`, expresses the masses of an
-integer law through its characteristic function. Since the characteristic function of a sum of
+{name}`MeasureTheory.measureReal_singleton_eq_integral_charFun_map_intCast`, expresses the masses of
+an integer law through its characteristic function. Since the characteristic function of a sum of
 independent random variables is the product of those of the summands, the probability that a sum
-`S = ∑ i ∈ s, X i` of independent integer random variables takes the value `k` is the `k`-th
-Fourier coefficient of that product. For a sum `Sₙ = X 0 + ⋯ + X (n - 1)` of independent
-identically distributed integer random variables it reads
-`P(Sₙ = k) = (2π)⁻¹ ∫_{-π}^{π} exp(-i t k) φ(t)ⁿ dt`, with `φ` the characteristic function of
-`X 0`: this is the starting point of the Fourier-analytic proof of the local limit theorem for
-lattice laws.
+$`S = \sum_{i \in s} X i` of independent integer random variables takes the value $`k` is the
+$`k`-th Fourier coefficient of that product. For a sum $`S_n = X 0 + \cdots + X (n - 1)` of
+independent identically distributed integer random variables it reads
+$`P(S_n = k) = (2\pi)^{-1} \int_{-\pi}^{\pi} \exp(-i t k) \varphi(t)^n dt`, with $`\varphi` the
+characteristic function of $`X 0`: this is the starting point of the Fourier-analytic proof of the
+local limit theorem for lattice laws.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_sum_eq_integral_prod_charFun`: inversion for a sum of
-  independent integer random variables.
-* `ProbabilityTheory.iIndepFun.measureReal_sum_range_eq_integral_charFun_pow`: inversion for a sum
-  of independent identically distributed integer random variables, and
-  `ProbabilityTheory.iIndepFun.measureReal_sum_range_le_integral_norm_charFun_pow`, the bound
-  `P(Sₙ = k) ≤ (2π)⁻¹ ∫_{-π}^{π} ‖φ(t)‖ⁿ dt` it gives, uniformly in `k`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_eq_integral_prod_charFun`: inversion for a
+  sum of independent integer random variables.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_range_eq_integral_charFun_pow`: inversion
+  for a sum of independent identically distributed integer random variables, and
+  {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_range_le_integral_norm_charFun_pow`, the
+  bound $`P(S_n = k) \le (2\pi)^{-1} \int_{-\pi}^{\pi} \|\varphi(t)\|^n dt` it gives, uniformly in
+  $`k`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Exercise 3.3.2 (ii).
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Exercise 3.3.2 (ii).
 -/
 
 public section
@@ -47,8 +51,8 @@ open MeasureTheory
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
 
-/-- **Inversion for a sum of independent integer random variables.** For independent
-integer-valued `X i`, `i ∈ s`, the probability that `∑ i ∈ s, X i = k` is the `k`-th Fourier
+/-- *Inversion for a sum of independent integer random variables.* For independent integer-valued
+$`X i`, $`i \in s`, the probability that {lean}`∑ i ∈ s, X i = k` is the {lean}`k`-th Fourier
 coefficient of the product of the characteristic functions of the laws of the summands. -/
 theorem iIndepFun.measureReal_sum_eq_integral_prod_charFun {X : ι → Ω → ℤ} {s : Finset ι}
     (mX : ∀ i ∈ s, AEMeasurable (X i) P) (hX : iIndepFun (s.restrict X) P) (k : ℤ) :
@@ -74,9 +78,10 @@ theorem iIndepFun.measureReal_sum_eq_integral_prod_charFun {X : ι → Ω → �
   refine Finset.prod_congr rfl fun i hi ↦ ?_
   rw [AEMeasurable.map_map_of_aemeasurable hcast.aemeasurable (mX i hi), Function.comp_def]
 
-/-- **Inversion for a sum of independent identically distributed integer random variables.** If
-the `X i` are independent and distributed as `X 0`, with `φ` the characteristic function of the
-law of `X 0`, then `P(X 0 + ⋯ + X (n - 1) = k) = (2π)⁻¹ ∫_{-π}^{π} exp(-i t k) φ(t)ⁿ dt`. -/
+/-- *Inversion for a sum of independent identically distributed integer random variables.* If the
+$`X i` are independent and distributed as {lean}`X 0`, with $`\varphi` the characteristic function
+of the law of {lean}`X 0`, then
+$`P(X 0 + \cdots + X (n - 1) = k) = (2\pi)^{-1} \int_{-\pi}^{\pi} \exp(-i t k) \varphi(t)^n dt`. -/
 theorem iIndepFun.measureReal_sum_range_eq_integral_charFun_pow {X : ℕ → Ω → ℤ}
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (n : ℕ) (k : ℤ) :
     (P.real {ω | ∑ i ∈ Finset.range n, X i ω = k} : ℂ) = (2 * π : ℂ)⁻¹ * ∫ t in -π..π,
@@ -85,9 +90,10 @@ theorem iIndepFun.measureReal_sum_range_eq_integral_charFun_pow {X : ℕ → Ω 
     (fun i _ ↦ (hident i).aemeasurable_fst)]
   simp [(hident _).map_eq]
 
-/-- The local probabilities of a sum of independent identically distributed integer random
-variables are bounded through the modulus of the characteristic function `φ` of `X 0`:
-`P(X 0 + ⋯ + X (n - 1) = k) ≤ (2π)⁻¹ ∫_{-π}^{π} ‖φ(t)‖ⁿ dt` for every `k`. -/
+/-- The local probabilities of a sum of independent identically distributed integer random variables
+are bounded through the modulus of the characteristic function $`\varphi` of {lean}`X 0`:
+$`P(X 0 + \cdots + X (n - 1) = k) \le (2\pi)^{-1} \int_{-\pi}^{\pi} \|\varphi(t)\|^n dt` for every
+{lean}`k`. -/
 theorem iIndepFun.measureReal_sum_range_le_integral_norm_charFun_pow {X : ℕ → Ω → ℤ}
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (n : ℕ) (k : ℤ) :
     P.real {ω | ∑ i ∈ Finset.range n, X i ω = k} ≤ (2 * π)⁻¹ * ∫ t in -π..π,

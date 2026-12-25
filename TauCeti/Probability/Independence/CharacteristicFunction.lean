@@ -7,35 +7,40 @@ module
 
 public import Mathlib.Probability.Independence.CharacteristicFunction
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Esseen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small balls of sums of independent random variables
 
-The characteristic function of a sum of independent real random variables is the product of
-the characteristic functions of the summands. Combined with Esseen's concentration inequality
-`MeasureTheory.measureReal_closedBall_le_integral_norm_charFun`, this bounds the probability that
-the sum lies within `ε` of any point by `(24 / 23) ^ 2 * ε` times the integral over
-`[-ε⁻¹, ε⁻¹]` of the product of the moduli of those characteristic functions. The bound is
-stated for a finite set of indices `s`
-(`ProbabilityTheory.iIndepFun.measureReal_abs_finsetSum_sub_le_le_integral_prod_norm_charFun`)
+The characteristic function of a sum of independent real random variables is the product of the
+characteristic functions of the summands. Combined with Esseen's concentration inequality
+{name}`MeasureTheory.measureReal_closedBall_le_integral_norm_charFun`, this bounds the probability
+that the sum lies within $`\varepsilon` of any point by $`(24 / 23)^2 \cdot \varepsilon` times the
+integral over $`[-\varepsilon^{-1}, \varepsilon^{-1}]` of the product of the moduli of those
+characteristic functions. The bound is stated for a finite set of indices $`s`
+({forward}`ProbabilityTheory.iIndepFun.measureReal_abs_finsetSum_sub_le_le_integral_prod_norm_charFun`)
 and for a finite index type
-(`ProbabilityTheory.iIndepFun.measureReal_abs_sum_sub_le_le_integral_prod_norm_charFun`).
+({forward}`ProbabilityTheory.iIndepFun.measureReal_abs_sum_sub_le_le_integral_prod_norm_charFun`).
 
-For a weighted sum `∑ i ∈ s, a i * ξ i`, the factors are the characteristic functions of the
-`ξ i` evaluated at `a i * t`
-(`ProbabilityTheory.iIndepFun.measureReal_abs_finsetSum_mul_sub_le_le_integral_prod_norm_charFun`,
-and `ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_integral_prod_norm_charFun`
+For a weighted sum $`\sum_{i \in s} a(i) \cdot \xi(i)`, the factors are the characteristic functions
+of the $`\xi i` evaluated at $`a(i) \cdot t`
+({forward}`ProbabilityTheory.iIndepFun.measureReal_abs_finsetSum_mul_sub_le_le_integral_prod_norm_charFun`,
+and
+{forward}`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_integral_prod_norm_charFun`
 over a finite index type). The bound is small when the product
-`∏ i ∈ s, ‖charFun (P.map (ξ i)) (a i * t)‖` is small for most `t` in `[-ε⁻¹, ε⁻¹]`; for general
-summand laws nothing more is claimed. For symmetric signs `ξ i`, each factor is
-`|cos (a i * t)|`, which is close to one only when `a i * t` is close to a multiple of `π`, so the
-product is small at every `t` for which `t • a` is far from the lattice of multiples of `π` in
-Euclidean distance. This is how Rudelson and Vershynin bound small-ball probabilities through the
-arithmetic structure of `a`.
+$`\prod_{i \in s} \lVert \operatorname{charFun}(\operatorname{map}(\xi(i), P))(a(i) \cdot t) \rVert`
+is small for most $`t` in $`[-\varepsilon^{-1}, \varepsilon^{-1}]`; for general summand laws nothing
+more is claimed. For symmetric signs $`\xi i`, each factor is $`|\cos(a(i) \cdot t)|`, which is
+close to one only when $`a(i) \cdot t` is close to a multiple of $`\pi`, so the product is small at
+every $`t` for which $`t \cdot a` is far from the lattice of multiples of $`\pi` in Euclidean
+distance. This is how Rudelson and Vershynin bound small-ball probabilities through the arithmetic
+structure of $`a`.
 
 ## References
 
-* C.-G. Esseen, *On the Kolmogorov–Rogozin inequality for the concentration function*,
+* C.-G. Esseen, _On the Kolmogorov–Rogozin inequality for the concentration function_,
   Z. Wahrscheinlichkeitstheorie verw. Gebiete 5 (1966), 210–216.
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), §4.
@@ -49,10 +54,11 @@ namespace ProbabilityTheory
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **Esseen's inequality for independent sums.** For a finite set `s` of indices and independent
-real random variables `X i`, `i ∈ s`, the probability that `∑ i ∈ s, X i` lies within `ε > 0` of
-`v` is at most `(24 / 23) ^ 2 * ε` times the integral over `[-ε⁻¹, ε⁻¹]` of the product of the
-moduli of the characteristic functions of the `X i`. -/
+/-- *Esseen's inequality for independent sums.* For a finite set {lean}`s` of indices and
+independent real random variables $`X(i)`, $`i \in s`, the probability that {lean}`∑ i ∈ s, X i`
+lies within $`\varepsilon > 0` of {lean}`v` is at most $`(24 / 23)^2 \cdot \varepsilon` times the
+integral over $`[-\varepsilon^{-1}, \varepsilon^{-1}]` of the product of the moduli of the
+characteristic functions of the $`X(i)`. -/
 theorem iIndepFun.measureReal_abs_finsetSum_sub_le_le_integral_prod_norm_charFun
     {X : ι → Ω → ℝ} {s : Finset ι} (hX : iIndepFun (s.restrict X) P)
     (hmeas : ∀ i ∈ s, AEMeasurable (X i) P) (v : ℝ) {ε : ℝ} (hε : 0 < ε) :
@@ -67,9 +73,10 @@ theorem iIndepFun.measureReal_abs_finsetSum_sub_le_le_integral_prod_norm_charFun
   refine (measureReal_closedBall_le_integral_norm_charFun v hε).trans_eq ?_
   simp [hX.charFun_map_fun_finsetSum_eq_prod hmeas, Finset.prod_apply, norm_prod]
 
-/-- **Esseen's inequality for independent sums** over a finite index type: the probability that
-`∑ i, X i` lies within `ε > 0` of `v` is at most `(24 / 23) ^ 2 * ε` times the integral over
-`[-ε⁻¹, ε⁻¹]` of the product of the moduli of the characteristic functions of the `X i`. -/
+/-- *Esseen's inequality for independent sums* over a finite index type: the probability that
+{lean}`∑ i, X i` lies within $`\varepsilon > 0` of {lean}`v` is at most
+$`(24 / 23)^2 \cdot \varepsilon` times the integral over $`[-\varepsilon^{-1}, \varepsilon^{-1}]` of
+the product of the moduli of the characteristic functions of the $`X(i)`. -/
 theorem iIndepFun.measureReal_abs_sum_sub_le_le_integral_prod_norm_charFun [Fintype ι]
     {X : ι → Ω → ℝ} (hX : iIndepFun X P) (hmeas : ∀ i, AEMeasurable (X i) P) (v : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
@@ -78,11 +85,12 @@ theorem iIndepFun.measureReal_abs_sum_sub_le_le_integral_prod_norm_charFun [Fint
   (hX.restrict _).measureReal_abs_finsetSum_sub_le_le_integral_prod_norm_charFun
     (fun i _ ↦ hmeas i) v hε
 
-/-- **Esseen's inequality for independent weighted sums.** For a finite set `s` of indices,
-independent real random variables `ξ i`, `i ∈ s`, and real weights `a i`, the probability that
-`∑ i ∈ s, a i * ξ i` lies within `ε > 0` of `v` is at most `(24 / 23) ^ 2 * ε` times the
-integral over `[-ε⁻¹, ε⁻¹]` of `∏ i ∈ s, ‖φ i (a i * t)‖`, where `φ i` is the characteristic
-function of `ξ i`. -/
+/-- *Esseen's inequality for independent weighted sums.* For a finite set {lean}`s` of indices,
+independent real random variables $`\xi i`, $`i \in s`, and real weights $`a(i)`, the probability
+that $`\sum_{i \in s} a(i) \cdot \xi(i)` lies within $`\varepsilon > 0` of {lean}`v` is at most
+$`(24 / 23)^2 \cdot \varepsilon` times the integral over $`[-\varepsilon^{-1}, \varepsilon^{-1}]` of
+$`\prod_{i \in s} \lVert \varphi(i)(a(i) \cdot t) \rVert`, where $`\varphi i` is the characteristic
+function of $`\xi i`. -/
 theorem iIndepFun.measureReal_abs_finsetSum_mul_sub_le_le_integral_prod_norm_charFun
     {ξ : ι → Ω → ℝ} {s : Finset ι} (hξ : iIndepFun (s.restrict ξ) P)
     (hmeas : ∀ i ∈ s, AEMeasurable (ξ i) P) (a : ι → ℝ) (v : ℝ) {ε : ℝ} (hε : 0 < ε) :
@@ -97,10 +105,11 @@ theorem iIndepFun.measureReal_abs_finsetSum_mul_sub_le_le_integral_prod_norm_cha
     Finset.prod_congr rfl fun i hi ↦ ?_)
   rw [charFun_map_mul_comp (hmeas i hi)]
 
-/-- **Esseen's inequality for independent weighted sums** over a finite index type: the
-probability that `∑ i, a i * ξ i` lies within `ε > 0` of `v` is at most `(24 / 23) ^ 2 * ε`
-times the integral over `[-ε⁻¹, ε⁻¹]` of `∏ i, ‖φ i (a i * t)‖`, where `φ i` is the characteristic
-function of `ξ i`. -/
+/-- *Esseen's inequality for independent weighted sums* over a finite index type: the probability
+that $`\sum_{i} a(i) \cdot \xi(i)` lies within $`\varepsilon > 0` of {lean}`v` is at most
+$`(24 / 23)^2 \cdot \varepsilon` times the integral over $`[-\varepsilon^{-1}, \varepsilon^{-1}]` of
+$`\prod_{i} \lVert \varphi(i)(a(i) \cdot t) \rVert`, where $`\varphi i` is the characteristic
+function of $`\xi i`. -/
 theorem iIndepFun.measureReal_abs_sum_mul_sub_le_le_integral_prod_norm_charFun [Fintype ι]
     {ξ : ι → Ω → ℝ} (hξ : iIndepFun ξ P) (hmeas : ∀ i, AEMeasurable (ξ i) P) (a : ι → ℝ)
     (v : ℝ) {ε : ℝ} (hε : 0 < ε) :

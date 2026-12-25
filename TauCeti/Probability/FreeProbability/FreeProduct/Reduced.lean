@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.StarAlgebra.GNS.Bounded
 public import TauCeti.Probability.FreeProbability.FreeProduct.Positive
 
+set_option doc.verso true
+
 /-!
 # The reduced C⋆-free product associated to states
 
@@ -23,8 +25,8 @@ vacuum state or injectivity of the factor maps is asserted here.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §§1.2–1.5.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 7.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §§1.2–1.5.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 7.
 -/
 
 public section
@@ -224,14 +226,15 @@ theorem continuous_state : Continuous (state φ hφ) :=
   (continuous_const.inner ((ContinuousLinearMap.apply ℂ _ (vacuum φ hφ)).continuous.comp
     continuous_subtypeVal)).congr fun T => (state_apply φ hφ T).symm
 
-/-- The vacuum state of `S * T` pairs the vacuum with `S` applied to `T` applied to the
-vacuum. -/
+/-- The vacuum state of $`S \cdot T` pairs the vacuum with {lean}`S` applied to {lean}`T` applied to
+the vacuum. -/
 theorem state_mul (S T : algebra φ hφ) :
     state φ hφ (S * T) = ⟪vacuum φ hφ, (S : HilbertSpace φ hφ →L[ℂ] HilbertSpace φ hφ)
       ((T : HilbertSpace φ hφ →L[ℂ] HilbertSpace φ hφ) (vacuum φ hφ))⟫_ℂ := by
   rw [state_apply, MulMemClass.coe_mul, mul_apply_eq_comp]
 
-/-- The vacuum state of `star T * T` is the squared norm of `T` applied to the vacuum. -/
+/-- The vacuum state of {lean}`star T * T` is the squared norm of {lean}`T` applied to the vacuum.
+-/
 theorem state_star_mul_self (T : algebra φ hφ) :
     state φ hφ (star T * T) =
       (‖(T : HilbertSpace φ hφ →L[ℂ] HilbertSpace φ hφ) (vacuum φ hφ)‖ : ℂ) ^ 2 := by

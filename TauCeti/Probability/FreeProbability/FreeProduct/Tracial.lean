@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Probability.FreeProbability.FreeProduct.Reduced
 public import TauCeti.Probability.FreeProbability.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traciality of the reduced free product state
 
-A normalised functional that makes a family of subalgebras free and restricts to a trace on each
-of them is tracial on the closure of the algebra they generate
-(`TauCeti.IsFreelyIndependent.apply_mul_comm_of_topologicalClosure_iSup_eq_top`). This file
-applies this to the vacuum state of the reduced C⋆-free product. The intrinsic C⋆-algebraic form
-is `PositiveLinearMap.apply_mul_comm_of_isFreelyIndependent`.
+A normalised functional that makes a family of subalgebras free and restricts to a trace on each of
+them is tracial on the closure of the algebra they generate
+({name}`TauCeti.IsFreelyIndependent.apply_mul_comm_of_topologicalClosure_iSup_eq_top`). This file
+applies this to the vacuum state of the reduced C⋆-free product. The intrinsic C⋆-algebraic form is
+{name (scope := "TauCeti.Probability.FreeProbability.Tracial")}`PositiveLinearMap.apply_mul_comm_of_isFreelyIndependent`.
 
-* `TauCeti.ReducedFreeProduct.state_mul_comm`: the vacuum state of the reduced C⋆-free product of
-  tracial states is tracial.
-* `TauCeti.ReducedFreeProduct.eq_zero_of_state_star_mul_self_eq_zero`: the vacuum state of the
-  reduced C⋆-free product of tracial states is faithful, even when the factor states are not,
-  because a tracial vector state is faithful on an operator algebra for which its vector is
-  cyclic.
+* {forward}`TauCeti.ReducedFreeProduct.state_mul_comm`: the vacuum state of the reduced C⋆-free
+  product of tracial states is tracial.
+* {forward}`TauCeti.ReducedFreeProduct.eq_zero_of_state_star_mul_self_eq_zero`: the vacuum state of
+  the reduced C⋆-free product of tracial states is faithful, even when the factor states are not,
+  because a tracial vector state is faithful on an operator algebra for which its vector is cyclic.
 
 Faithfulness of the vacuum state for faithful, not necessarily tracial, factor states is Dykema's
 theorem, which needs the reduced-word structure of the free product Hilbert space and is not
@@ -30,9 +32,9 @@ proved here.
 
 ## References
 
-* K. J. Dykema, *Faithfulness of free product states*, J. Funct. Anal. 154 (1998), 323–329.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, Chapter 1.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 6.
+* K. J. Dykema, _Faithfulness of free product states_, J. Funct. Anal. 154 (1998), 323–329.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, Chapter 1.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 6.
 -/
 
 public section

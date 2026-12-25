@@ -10,6 +10,8 @@ public import TauCeti.Probability.GaltonWatson.Kernel
 public import TauCeti.Probability.GeneratingFunction.Endpoint
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
+set_option doc.verso true
+
 /-!
 # The critical Galton–Watson generating function
 
@@ -19,7 +21,7 @@ variance and the point mass at one.
 
 The comparison of the factorial moment with the extended variance adapts the algebra in
 [Axiom Math's variance formula][variance]. The reciprocal difference
-`(1 - f(s))⁻¹ - (1 - s)⁻¹` is used in the classical generating-function proof of
+$`(1 - f(s))^{-1} - (1 - s)^{-1}` is used in the classical generating-function proof of
 Kolmogorov's survival estimate. See [Kesten, Ney and Spitzer (1966), §2][kesten-ney-spitzer]
 for the finite-variance argument.
 
@@ -62,7 +64,7 @@ theorem evariance_eq_lintegral_descFactorial_two_of_offspringMean_eq_one {ν : M
     lintegral_add_left (by fun_prop), ← Measure.offspringMean_def, hmean] at h
   exact ((ENNReal.add_left_inj (by simp : (1 : ℝ≥0∞) ≠ ∞)).mp h).symm
 
-/-- At criticality the generating function lies above the identity on `[-1, 1]`. -/
+/-- At criticality the generating function lies above the identity on $`[-1, 1]`. -/
 theorem self_le_pgf_of_offspringMean_eq_one {ν : Measure ℕ}
     [IsProbabilityMeasure ν] (hmean : ν.offspringMean = 1) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) :
     s ≤ pgf id ν s := by
@@ -70,7 +72,7 @@ theorem self_le_pgf_of_offspringMean_eq_one {ν : Measure ℕ}
   have hk := integrable_natCast_of_offspringMean_eq_one hmean
   simpa only [hm, pgf_one, probReal_univ, one_mul, add_sub_cancel] using tangent_one_le_pgf hk hs
 
-/-- The reciprocal defect of a critical PGF is nonnegative on `(-1, 1]`. -/
+/-- The reciprocal defect of a critical PGF is nonnegative on $`(-1, 1]`. -/
 theorem inv_one_sub_pgf_sub_inv_one_sub_nonneg_of_offspringMean_eq_one {ν : Measure ℕ}
     [IsProbabilityMeasure ν] (hmean : ν.offspringMean = 1) {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 1) :
     0 ≤ (1 - pgf id ν s)⁻¹ - (1 - s)⁻¹ := by
@@ -82,7 +84,7 @@ theorem inv_one_sub_pgf_sub_inv_one_sub_nonneg_of_offspringMean_eq_one {ν : Mea
       (sub_le_sub_left (self_le_pgf_of_offspringMean_eq_one hmean ⟨hs.1.le, hs.2⟩) 1)
   · simp only [pgf_one, probReal_univ, sub_self, le_refl]
 
-/-- For a mean-one offspring law, the second-order PGF remainder divided by `(1 - s)²`
+/-- For a mean-one offspring law, the second-order PGF remainder divided by $`(1 - s)^2`
 converges from the left to half its extended variance. -/
 theorem tendsto_ofReal_pgf_quadratic_of_offspringMean_eq_one {ν : Measure ℕ}
     [IsProbabilityMeasure ν] (hmean : ν.offspringMean = 1) :

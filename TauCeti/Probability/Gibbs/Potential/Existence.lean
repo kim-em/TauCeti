@@ -13,43 +13,47 @@ import TauCeti.Probability.Gibbs.Potential.Compactness
 import TauCeti.Probability.Gibbs.Potential.MarginalBounds
 import TauCeti.Probability.Gibbs.Potential.Quasilocal
 import TauCeti.Dynamics.SymbolicDynamics.Subshift.LocalConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and compactness of Gibbs measures
 
-Let `Φ` be an absolutely summable potential with bounded measurable energies on a countable set
-of sites, with spins in a standard Borel space `E` carrying a finite nonzero a priori measure
-`ρ`. Its Gibbs measures on the full shift form a nonempty set, compact for the topology of local
+Let $`\Phi` be an absolutely summable potential with bounded measurable energies on a countable set
+of sites, with spins in a standard Borel space $`E` carrying a finite nonzero a priori measure
+$`\rho`. Its Gibbs measures on the full shift form a nonempty set, compact for the topology of local
 convergence (Georgii, Theorem (4.23)(a)).
 
 Compactness: the Gibbs set is closed, since the specification is uniformly quasilocal, and it
-lies in the compact closure of the Gibbs measures of the one-element family `{Φ}`
-(`TauCeti.Potential.isCompact_closure_iUnion_gibbsMeasures`).
+lies in the compact closure of the Gibbs measures of the one-element family $`\{\Phi\}`
+({name}`TauCeti.Potential.isCompact_closure_iUnion_gibbsMeasures`).
 
-Existence: fix a configuration `ω₀`. For `D ⊆ Λ` the finite-volume Gibbs distribution
-`γ_Λ(· | ω₀)` is invariant under `γ_D`, so its marginal on `D` has the same bound
-`exp (2 ∑_{i ∈ D} ‖Φ‖_i)` times the normalized product of `ρ` as the conditional laws
-(`TauCeti.Potential.map_restrict_le_of_bind_kernel_eq`). Along an ultrafilter finer than the
-filter of large finite sets these bounds hold eventually for every `D`, so the measures
-`γ_Λ(· | ω₀)` converge locally
-(`TauCeti.Subshift.exists_tendsto_localConvergence_of_eventually_map_restrict_le`), and their
-limit is Gibbs as a local cluster point of `δ_{ω₀} γ_Λ`
-(`TauCeti.Specification.isGibbs_of_mapClusterPt_bind`).
+Existence: fix a configuration $`\omega_0`. For $`D \subseteq \Lambda` the finite-volume Gibbs
+distribution $`\gamma_{\Lambda}(\cdot | \omega_0)` is invariant under $`\gamma_D`, so its marginal
+on $`D` has the same bound $`\exp (2 \sum_{i \in D} \|\Phi\|_i)` times the normalized product of
+$`\rho` as the conditional laws ({name}`TauCeti.Potential.map_restrict_le_of_bind_kernel_eq`). Along
+an ultrafilter finer than the filter of large finite sets these bounds hold eventually for every
+$`D`, so the measures $`\gamma_{\Lambda}(\cdot | \omega_0)` converge locally
+({name}`TauCeti.Subshift.exists_tendsto_localConvergence_of_eventually_map_restrict_le`), and their
+limit is Gibbs as a local cluster point of $`\delta_{\omega_0} \gamma_{\Lambda}`
+({name}`TauCeti.Specification.isGibbs_of_mapClusterPt_bind`).
 
 ## Main results
 
-* `TauCeti.Potential.gibbsSet_nonempty`: there is a Gibbs measure.
-* `TauCeti.Potential.isCompact_gibbsSet`: the Gibbs set is compact for local convergence.
-* `TauCeti.Potential.gibbsSet_nonempty_isCompact`: the two together.
+* {forward}`TauCeti.Potential.gibbsSet_nonempty`: there is a Gibbs measure.
+* {forward}`TauCeti.Potential.isCompact_gibbsSet`: the Gibbs set is compact for local convergence.
+* {forward}`TauCeti.Potential.gibbsSet_nonempty_isCompact`: the two together.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Theorem (4.23)(a), p. 72.
-* B. Braams, `lean-MSSS`, file `MSSS/Lattice/Gibbs/Existence.lean`,
-  <https://github.com/bjbraams/lean-MSSS>: `gibbsSet_nonempty_convex_compact` there proves
-  existence by ultrafilter limits of dominated finite-volume laws; the argument here follows
-  that route on Tau Ceti's full shift and its local-convergence API.
+* B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS), file
+  MSSS/Lattice/Gibbs/Existence.lean, {url}`https://github.com/bjbraams/lean-MSSS`: the source's
+  theorem that the Gibbs set is nonempty, convex and compact there proves existence by ultrafilter
+  limits of dominated finite-volume laws; the argument here follows that route on Tau Ceti's full
+  shift and its local-convergence API.
 -/
 
 open Filter MeasureTheory Set
@@ -59,7 +63,7 @@ namespace TauCeti.Potential
 variable {I E Γ : Type*} [DecidableEq I] [Countable I] [Group Γ] [MulAction Γ I]
   [TopologicalSpace E] [MeasurableSpace E] [StandardBorelSpace E]
 
-/-- **Existence of Gibbs measures** (Georgii, Theorem (4.23)(a)): for a standard Borel spin space,
+/-- *Existence of Gibbs measures* (Georgii, Theorem (4.23)(a)): for a standard Borel spin space,
 a finite nonzero a priori measure and an absolutely summable potential with bounded measurable
 energies, there is a Gibbs measure on the full shift. -/
 public theorem gibbsSet_nonempty (Φ : Potential I E) (ρ : Measure E) [IsFiniteMeasure ρ]
@@ -99,7 +103,7 @@ public theorem gibbsSet_nonempty (Φ : Potential I E) (ρ : Measure E) [IsFinite
   funext Λ
   exact Subtype.ext (hdirac Λ)
 
-/-- **Compactness of the Gibbs set** (Georgii, Theorem (4.23)(a)): for a standard Borel spin
+/-- *Compactness of the Gibbs set* (Georgii, Theorem (4.23)(a)): for a standard Borel spin
 space, a finite nonzero a priori measure and an absolutely summable potential with bounded
 measurable energies, the Gibbs measures on the full shift form a compact set for local
 convergence. -/
@@ -119,7 +123,7 @@ public theorem isCompact_gibbsSet (Φ : Potential I E) (ρ : Measure E) [IsFinit
   rw [mem_iUnion]
   exact ⟨(), by rwa [Specification.preimage_gibbsMeasures]⟩
 
-/-- **Existence and compactness of Gibbs measures** (Georgii, Theorem (4.23)(a)): for a standard
+/-- *Existence and compactness of Gibbs measures* (Georgii, Theorem (4.23)(a)): for a standard
 Borel spin space, a finite nonzero a priori measure and an absolutely summable potential with
 bounded measurable energies, the Gibbs measures on the full shift form a nonempty set, compact
 for local convergence. -/

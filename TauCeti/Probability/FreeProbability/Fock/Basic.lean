@@ -9,56 +9,69 @@ public import TauCeti.Analysis.InnerProductSpace.FullFockSpace.Wick
 public import TauCeti.Probability.FreeProbability.Circular
 public import TauCeti.Probability.FreeProbability.StarIndependence
 public import TauCeti.Probability.FreeProbability.WeakClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free probability on full Fock space
 
 Combining the Fock-space vacuum Wick formula
-(`TauCeti.FullFockSpace.vacuumState_prod_ofFn_creation_add_annihilation`) with the algebraic Wick
-characterization of semicircular systems (`TauCeti.isSemicircularSystem_iff_apply_prod_ofFn`)
-identifies the joint free cumulants of left creation and left annihilation operators on
-`FullFockSpace 𝕜 H` under `(vacuumState 𝕜 H).toLinearMap`:
+({name}`TauCeti.FullFockSpace.vacuumState_prod_ofFn_creation_add_annihilation`) with the algebraic
+Wick characterization of semicircular systems
+({name}`TauCeti.isSemicircularSystem_iff_apply_prod_ofFn`) identifies the joint free cumulants of
+left creation and left annihilation operators on $`\operatorname{FullFockSpace}(\mathbb{k}, H)`
+under the linear map underlying {name}`TauCeti.FullFockSpace.vacuumState` on
+$`\operatorname{FullFockSpace}(\mathbb{k}, H)`:
 
-* For any families `f, g : ι → H`, the operators `creation 𝕜 (f i) + annihilation 𝕜 (g i)` form an
-  algebraic semicircular system with covariance `Matrix.of fun i j => ⟪g i, f j⟫_𝕜`. Consequently,
-  along any nonempty finite ordered index set `s`, all free cumulants of order `#s ≠ 2` vanish and
-  `κ₂(ℓ(f i) + ℓ(g i)*, ℓ(f j) + ℓ(g j)*) = ⟪g i, f j⟫_𝕜`.
-* Specializing to `g = f`, the self-adjoint field operators `field 𝕜 (f i)` form a semicircular
-  system with Gram covariance `⟪f i, f j⟫_𝕜`, each `field 𝕜 h` is semicircular of variance
-  `‖h‖ ^ 2`, and `field 𝕜 ∘ f` is freely independent if and only if the vectors `f i` are pairwise
-  orthogonal.
-* Over `ℂ`, for orthogonal unit vectors `e₁, e₂ : H`, both Voiculescu's operator
-  `creation ℂ e₁ + annihilation ℂ e₂` and `(√2)⁻¹ • (field ℂ e₁ + I • field ℂ e₂)` are standard
-  circular elements.
-* For any family of pairwise orthogonal subsets `S : ι → Set H`, the generated unital
-  `⋆`-subalgebras `StarAlgebra.adjoin 𝕜 (creation 𝕜 '' S i)`—and hence their norm closures, weak
-  operator closures, and generated field subalgebras—are freely independent for the vacuum
-  functional. In particular, `creation 𝕜 ∘ v` is `⋆`-freely independent if and only if the vectors
-  `v i` are pairwise orthogonal.
+* For any families $`f, g : \iota \to H`, the operators
+  $`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` form
+  an algebraic semicircular system with covariance
+  $`\left(\langle g(i), f(j)\rangle_{\mathbb{k}}\right)_{i,j}`. Consequently, along any nonempty
+  finite ordered index set $`s`, all free cumulants of order $`\#s \ne 2` vanish and
+  $`\kappa_2(\ell(f(i)) + \ell(g(i))^*, \ell(f(j)) + \ell(g(j))^*) = \langle g(i), f(j)\rangle_{\mathbb{k}}`.
+* Specializing to $`g = f`, the self-adjoint field operators
+  $`\operatorname{field}(\mathbb{k}, f(i))` form a semicircular system with Gram covariance
+  $`\langle f(i), f(j)\rangle_{\mathbb{k}}`, each $`\operatorname{field}(\mathbb{k}, h)` is
+  semicircular of variance $`\|h\|^2`, and $`\operatorname{field}(\mathbb{k}) \circ f` is freely
+  independent if and only if the vectors $`f(i)` are pairwise orthogonal.
+* Over $`\mathbb{C}`, for orthogonal unit vectors $`e_1, e_2 : H`, both Voiculescu's operator
+  $`\operatorname{creation}(\mathbb{C}, e_1) + \operatorname{annihilation}(\mathbb{C}, e_2)` and
+  $`(\sqrt{2})^{-1} \cdot (\operatorname{field}(\mathbb{C}, e_1) + I \cdot \operatorname{field}(\mathbb{C}, e_2))`
+  are standard circular elements.
+* For any family of pairwise orthogonal subsets $`S : \iota \to \operatorname{Set}(H)`, the
+  generated unital $`\star`-subalgebras
+  $`\operatorname{StarAlgebra.adjoin}(\mathbb{k}, \operatorname{creation}(\mathbb{k})[S(i)])`—and
+  hence their norm closures, weak operator closures, and generated field subalgebras—are freely
+  independent for the vacuum functional. In particular,
+  $`\operatorname{creation}(\mathbb{k}) \circ v` is $`\star`-freely independent if and only if
+  the vectors $`v(i)` are pairwise orthogonal.
 
-No completeness assumption on `H` is needed anywhere in this file.
+No completeness assumption on $`H` is needed anywhere in this file.
 
 ## Main results
 
-* `TauCeti.FullFockSpace.isSemicircularSystem_creation_add_annihilation` and
-  `TauCeti.FullFockSpace.freeCumulant_vacuumState_creation_add_annihilation`: semicircular-system
-  structure and joint free cumulants of `creation 𝕜 (f i) + annihilation 𝕜 (g i)`.
-* `TauCeti.FullFockSpace.isSemicircularSystem_field`, `TauCeti.FullFockSpace.isSemicircular_field`,
-  and `TauCeti.FullFockSpace.isFreelyIndependentElements_field_iff`: semicircular systems of field
-  operators and equivalence of freeness with orthogonality.
-* `TauCeti.FullFockSpace.isCircular_creation_add_annihilation` and
-  `TauCeti.FullFockSpace.isCircular_field_add_I_smul_field`: Fock-space circular operators.
-* `TauCeti.FullFockSpace.isFreelyIndependent_starAlgebra_adjoin_creation`,
-  `TauCeti.FullFockSpace.isFreelyIndependent_topologicalClosure_starAlgebra_adjoin_creation`,
-  `TauCeti.FullFockSpace.isFreelyIndependent_weakOperatorClosure_starAlgebra_adjoin_creation`, and
-  `TauCeti.FullFockSpace.isStarFreelyIndependentElements_creation_iff`: `⋆`-freeness from
-  orthogonality on full Fock space.
+* {forward}`TauCeti.FullFockSpace.isSemicircularSystem_creation_add_annihilation` and
+  {forward}`TauCeti.FullFockSpace.freeCumulant_vacuumState_creation_add_annihilation`:
+  semicircular-system structure and joint free cumulants of
+  $`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))`.
+* {forward}`TauCeti.FullFockSpace.isSemicircularSystem_field`,
+  {forward}`TauCeti.FullFockSpace.isSemicircular_field`, and
+  {forward}`TauCeti.FullFockSpace.isFreelyIndependentElements_field_iff`: semicircular systems of
+  field operators and equivalence of freeness with orthogonality.
+* {forward}`TauCeti.FullFockSpace.isCircular_creation_add_annihilation` and
+  {forward}`TauCeti.FullFockSpace.isCircular_field_add_I_smul_field`: Fock-space circular operators.
+* {forward}`TauCeti.FullFockSpace.isFreelyIndependent_starAlgebra_adjoin_creation`,
+  {forward}`TauCeti.FullFockSpace.isFreelyIndependent_topologicalClosure_starAlgebra_adjoin_creation`,
+  {forward}`TauCeti.FullFockSpace.isFreelyIndependent_weakOperatorClosure_starAlgebra_adjoin_creation`,
+  and {forward}`TauCeti.FullFockSpace.isStarFreelyIndependentElements_creation_iff`:
+  $`\star`-freeness from orthogonality on full Fock space.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, CRM Monograph Series, Vol. 1,
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, CRM Monograph Series, Vol. 1,
   American Mathematical Society, 1992, §2.6.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, London Mathematical
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, London Mathematical
   Society Lecture Note Series, Vol. 335, Cambridge University Press, 2006, Lectures 7, 8, and 15.
 -/
 
@@ -80,9 +93,10 @@ section Cumulants
 variable {𝕜 : Type u} {H : Type v} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   {ι α : Type*} [LinearOrder α]
 
-/-- For any two families `f, g : ι → H`, the operators `creation 𝕜 (f i) + annihilation 𝕜 (g i)`
-form an algebraic semicircular system for `(vacuumState 𝕜 H).toLinearMap` with covariance
-`Matrix.of fun i j => ⟪g i, f j⟫_𝕜`. -/
+/-- For any two families $`f, g : \iota \to H`, the operators
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` form an
+algebraic semicircular system for {lean}`(vacuumState 𝕜 H).toLinearMap` with covariance
+{lean}`Matrix.of fun i j => ⟪g i, f j⟫_𝕜`. -/
 theorem isSemicircularSystem_creation_add_annihilation (f g : ι → H) :
     IsSemicircularSystem (vacuumState 𝕜 H).toLinearMap
       (fun i => creation 𝕜 (f i) + annihilation 𝕜 (g i))
@@ -90,8 +104,10 @@ theorem isSemicircularSystem_creation_add_annihilation (f g : ι → H) :
   isSemicircularSystem_iff_apply_prod_ofFn.2 fun w =>
     vacuumState_prod_ofFn_creation_add_annihilation (f ∘ w) (g ∘ w)
 
-/-- Joint free cumulant of `creation 𝕜 (f i) + annihilation 𝕜 (g i)` along a nonempty finite
-ordered set `s`: only order-two cumulants can be nonzero, given by `⟪g (min s), f (max s)⟫_𝕜`. -/
+/-- Joint free cumulant of
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` along a
+nonempty finite ordered set {lean}`s`: only order-two cumulants can be nonzero, given by
+$`\langle g(\min s), f(\max s)\rangle_{\mathbb{k}}`. -/
 theorem freeCumulant_vacuumState_creation_add_annihilation {s : Finset α} (hs : s.Nonempty)
     (f g : α → H) :
     freeCumulant (vacuumState 𝕜 H).toLinearMap
@@ -99,7 +115,9 @@ theorem freeCumulant_vacuumState_creation_add_annihilation {s : Finset α} (hs :
       if #s = 2 then ⟪g (s.min' hs), f (s.max' hs)⟫_𝕜 else 0 := by
   simpa using (isSemicircularSystem_creation_add_annihilation f g).freeCumulant_comp id hs
 
-/-- Second free cumulant of `creation 𝕜 (f x) + annihilation 𝕜 (g x)` on `{i, j}` with `i < j`. -/
+/-- Second free cumulant of
+$`\operatorname{creation}(\mathbb{k}, f(x)) + \operatorname{annihilation}(\mathbb{k}, g(x))` on
+{lean}`({i, j} : Finset α)` with $`i < j`. -/
 theorem freeCumulant_vacuumState_creation_add_annihilation_pair {i j : α} (hij : i < j)
     (f g : α → H) :
     freeCumulant (vacuumState 𝕜 H).toLinearMap
@@ -108,8 +126,9 @@ theorem freeCumulant_vacuumState_creation_add_annihilation_pair {i j : α} (hij 
   rw [freeCumulant_vacuumState_creation_add_annihilation ⟨i, mem_insert_self i _⟩]
   simp [card_pair hij.ne, min_eq_left hij.le, max_eq_right hij.le]
 
-/-- Every joint free cumulant of `creation 𝕜 (f i) + annihilation 𝕜 (g i)` of positive order
-`#s ≠ 2` vanishes. -/
+/-- Every joint free cumulant of
+$`\operatorname{creation}(\mathbb{k}, f(i)) + \operatorname{annihilation}(\mathbb{k}, g(i))` of
+positive order {lean}`#s ≠ 2` vanishes. -/
 theorem freeCumulant_vacuumState_creation_add_annihilation_eq_zero {s : Finset α} (hs : s.Nonempty)
     (hcard : #s ≠ 2) (f g : α → H) :
     freeCumulant (vacuumState 𝕜 H).toLinearMap
@@ -117,38 +136,39 @@ theorem freeCumulant_vacuumState_creation_add_annihilation_eq_zero {s : Finset �
   rw [freeCumulant_vacuumState_creation_add_annihilation hs]
   simp [hcard]
 
-/-- Self-adjoint field operators `field 𝕜 (f i)` form a semicircular system for
-`(vacuumState 𝕜 H).toLinearMap` with Gram covariance `Matrix.of fun i j => ⟪f i, f j⟫_𝕜`. -/
+/-- Self-adjoint field operators $`\operatorname{field}(\mathbb{k}, f(i))` form a semicircular
+system for {lean}`(vacuumState 𝕜 H).toLinearMap` with Gram covariance
+{lean}`Matrix.of fun i j => ⟪f i, f j⟫_𝕜`. -/
 theorem isSemicircularSystem_field (f : ι → H) :
     IsSemicircularSystem (vacuumState 𝕜 H).toLinearMap
       (fun i => field 𝕜 (f i)) (Matrix.of fun i j => ⟪f i, f j⟫_𝕜) := by
   simp_rw [field_def]
   exact isSemicircularSystem_creation_add_annihilation f f
 
-/-- Joint free cumulant of self-adjoint field operators `field 𝕜 (f i)` along a nonempty finite
-ordered set `s`. -/
+/-- Joint free cumulant of self-adjoint field operators $`\operatorname{field}(\mathbb{k}, f(i))`
+along a nonempty finite ordered set {lean}`s`. -/
 theorem freeCumulant_vacuumState_field {s : Finset α} (hs : s.Nonempty) (f : α → H) :
     freeCumulant (vacuumState 𝕜 H).toLinearMap (fun i => field 𝕜 (f i)) s =
       if #s = 2 then ⟪f (s.min' hs), f (s.max' hs)⟫_𝕜 else 0 := by
   simp_rw [field_def]
   exact freeCumulant_vacuumState_creation_add_annihilation hs f f
 
-/-- Every field operator `field 𝕜 h` is semicircular of variance `(‖h‖ ^ 2 : 𝕜)` for
-`(vacuumState 𝕜 H).toLinearMap`. -/
+/-- Every field operator {lean}`field 𝕜 h` is semicircular of variance $`(\|h\|^2 : \mathbb{k})` for
+{lean}`(vacuumState 𝕜 H).toLinearMap`. -/
 theorem isSemicircular_field (h : H) :
     IsSemicircular (vacuumState 𝕜 H).toLinearMap (field 𝕜 h) (‖h‖ ^ 2 : 𝕜) := by
   simpa [inner_self_eq_norm_sq_to_K] using
     (isSemicircularSystem_field fun _ : Unit => h).isSemicircular ()
 
-/-- A family of field operators `field 𝕜 (f i)` is freely independent for the vacuum functional if
-and only if the vectors `f i` are pairwise orthogonal. -/
+/-- A family of field operators $`\operatorname{field}(\mathbb{k}, f(i))` is freely independent for
+the vacuum functional if and only if the vectors $`f(i)` are pairwise orthogonal. -/
 theorem isFreelyIndependentElements_field_iff {f : ι → H} :
     IsFreelyIndependentElements (vacuumState 𝕜 H).toLinearMap (fun i => field 𝕜 (f i)) ↔
       ∀ i j, i ≠ j → ⟪f i, f j⟫_𝕜 = 0 := by
   simpa using (isSemicircularSystem_field f).isFreelyIndependentElements_iff
 
-/-- Because field operators are self-adjoint, their `⋆`-free independence is likewise equivalent to
-pairwise orthogonality of the underlying vectors. -/
+/-- Because field operators are self-adjoint, their $`\star`-free independence is likewise
+equivalent to pairwise orthogonality of the underlying vectors. -/
 theorem isStarFreelyIndependentElements_field_iff {f : ι → H} :
     IsStarFreelyIndependentElements (vacuumState 𝕜 H).toLinearMap (fun i => field 𝕜 (f i)) ↔
       ∀ i j, i ≠ j → ⟪f i, f j⟫_𝕜 = 0 := by
@@ -162,9 +182,10 @@ section Circular
 
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
-/-- **Voiculescu's circular operator** on complex full Fock space: for orthogonal unit vectors
-`e₁, e₂ : H`, `creation ℂ e₁ + annihilation ℂ e₂` (`ℓ(e₁) + ℓ(e₂)*`) is a standard circular element
-for `(vacuumState ℂ H).toLinearMap`. -/
+/-- *Voiculescu's circular operator* on complex full Fock space: for orthogonal unit vectors
+$`e_1, e_2 : H`, {lean}`creation ℂ e₁ + annihilation ℂ e₂`
+($`\mathcal{l}(e_1) + \mathcal{l}(e_2)^*`) is a standard circular element for
+{lean}`(vacuumState ℂ H).toLinearMap`. -/
 theorem isCircular_creation_add_annihilation {e₁ e₂ : H} (he₁ : ‖e₁‖ = 1) (he₂ : ‖e₂‖ = 1)
     (horth : ⟪e₁, e₂⟫_ℂ = 0) :
     IsCircular (vacuumState ℂ H).toLinearMap (creation ℂ e₁ + annihilation ℂ e₂) := by
@@ -183,9 +204,10 @@ theorem isCircular_creation_add_annihilation {e₁ e₂ : H} (he₁ : ‖e₁‖
     fin_cases i <;> fin_cases j <;> simp [horth, h21, inner_self_eq_norm_sq_to_K, he₁, he₂]
   rwa [hop, hcov] at hsys
 
-/-- For orthogonal unit vectors `e₁, e₂ : H` in a complex inner product space, the normalized
-combination `(√2)⁻¹ • (field ℂ e₁ + I • field ℂ e₂)` is a standard circular element for
-`(vacuumState ℂ H).toLinearMap`. -/
+/-- For orthogonal unit vectors $`e_1, e_2 : H` in a complex inner product space, the normalized
+combination
+$`(\sqrt{2})^{-1} \cdot (\operatorname{field}(\mathbb{C}, e_1) + I \cdot \operatorname{field}(\mathbb{C}, e_2))`
+is a standard circular element for {lean}`(vacuumState ℂ H).toLinearMap`. -/
 theorem isCircular_field_add_I_smul_field {e₁ e₂ : H} (he₁ : ‖e₁‖ = 1) (he₂ : ‖e₂‖ = 1)
     (horth : ⟪e₁, e₂⟫_ℂ = 0) :
     IsCircular (vacuumState ℂ H).toLinearMap
@@ -205,8 +227,9 @@ section OrthogonalIndependence
 variable {𝕜 : Type u} {H : Type v} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   {ι : Type*}
 
-/-- Every generator in `creation 𝕜 '' S ∪ star (creation 𝕜 '' S)` is of the form
-`creation 𝕜 f + annihilation 𝕜 g` with each of `f`, `g` either `0` or in `S`. -/
+/-- Every generator in {lean}`creation 𝕜 '' S ∪ star (creation 𝕜 '' S)` is of the form
+$`\operatorname{creation}(\mathbb{k}, f) + \operatorname{annihilation}(\mathbb{k}, g)` with each of
+$`f`, $`g` either $`0` or in {lean}`S`. -/
 private theorem exists_creation_add_annihilation_of_mem_union {S : Set H}
     {T : FullFockSpace 𝕜 H →L[𝕜] FullFockSpace 𝕜 H}
     (hT : T ∈ creation 𝕜 '' S ∪ star (creation 𝕜 '' S)) :
@@ -218,9 +241,10 @@ private theorem exists_creation_add_annihilation_of_mem_union {S : Set H}
     have h := congrArg star hTy
     simpa using h.symm
 
-/-- **Orthogonality implies `⋆`-freeness on full Fock space**: if `S : ι → Set H` is a family of
-pairwise orthogonal subsets of `H`, then the unital `⋆`-subalgebras generated by the creation
-operators `creation 𝕜 '' S i` are freely independent for `(vacuumState 𝕜 H).toLinearMap`. -/
+/-- *Orthogonality implies $`\star`-freeness on full Fock space*: if {lean}`S : ι → Set H` is a
+family of pairwise orthogonal subsets of {lean}`H`, then the unital $`\star`-subalgebras generated
+by the creation operators $`\operatorname{creation}(\mathbb{k}) '' S(i)` are freely independent for
+{lean}`(vacuumState 𝕜 H).toLinearMap`. -/
 theorem isFreelyIndependent_starAlgebra_adjoin_creation {S : ι → Set H}
     (horth : ∀ ⦃i j⦄, i ≠ j → ∀ x ∈ S i, ∀ y ∈ S j, ⟪x, y⟫_𝕜 = 0) :
     IsFreelyIndependent (vacuumState 𝕜 H).toLinearMap
@@ -250,8 +274,8 @@ theorem isFreelyIndependent_starAlgebra_adjoin_creation {S : ι → Set H}
     exact horth h01 _ hg0 _ hf1
   · rfl
 
-/-- Norm closures of the unital `⋆`-subalgebras generated by creation operators on pairwise
-orthogonal sets `S i` are freely independent for `(vacuumState 𝕜 H).toLinearMap`. -/
+/-- Norm closures of the unital $`\star`-subalgebras generated by creation operators on pairwise
+orthogonal sets $`S(i)` are freely independent for {lean}`(vacuumState 𝕜 H).toLinearMap`. -/
 theorem isFreelyIndependent_topologicalClosure_starAlgebra_adjoin_creation {S : ι → Set H}
     (horth : ∀ ⦃i j⦄, i ≠ j → ∀ x ∈ S i, ∀ y ∈ S j, ⟪x, y⟫_𝕜 = 0) :
     IsFreelyIndependent (vacuumState 𝕜 H).toLinearMap
@@ -259,8 +283,8 @@ theorem isFreelyIndependent_topologicalClosure_starAlgebra_adjoin_creation {S : 
   (isFreelyIndependent_starAlgebra_adjoin_creation horth).topologicalClosure
     vacuumState_one continuous_vacuumState
 
-/-- Weak operator closures of the unital `⋆`-subalgebras generated by creation operators on
-pairwise orthogonal sets `S i` are freely independent for the vacuum vector functional. -/
+/-- Weak operator closures of the unital $`\star`-subalgebras generated by creation operators on
+pairwise orthogonal sets $`S(i)` are freely independent for the vacuum vector functional. -/
 theorem isFreelyIndependent_weakOperatorClosure_starAlgebra_adjoin_creation {S : ι → Set H}
     (horth : ∀ ⦃i j⦄, i ≠ j → ∀ x ∈ S i, ∀ y ∈ S j, ⟪x, y⟫_𝕜 = 0) :
     IsFreelyIndependent
@@ -271,8 +295,8 @@ theorem isFreelyIndependent_weakOperatorClosure_starAlgebra_adjoin_creation {S :
     vacuumState_one (vacuum : FullFockSpace 𝕜 H) vacuumState_apply).2
     (isFreelyIndependent_starAlgebra_adjoin_creation horth)
 
-/-- Unital subalgebras generated by field operators on pairwise orthogonal sets `S i` are freely
-independent for `(vacuumState 𝕜 H).toLinearMap`. -/
+/-- Unital subalgebras generated by field operators on pairwise orthogonal sets $`S(i)` are freely
+independent for {lean}`(vacuumState 𝕜 H).toLinearMap`. -/
 theorem isFreelyIndependent_adjoin_field {S : ι → Set H}
     (horth : ∀ ⦃i j⦄, i ≠ j → ∀ x ∈ S i, ∀ y ∈ S j, ⟪x, y⟫_𝕜 = 0) :
     IsFreelyIndependent (vacuumState 𝕜 H).toLinearMap
@@ -286,8 +310,9 @@ theorem isFreelyIndependent_adjoin_field {S : ι → Set H}
     add_mem hmem (star_mem hmem)
   rwa [star_creation, ← field_def] at hadd
 
-/-- A family of left creation operators `creation 𝕜 (v i)` is `⋆`-freely independent for the vacuum
-functional if and only if the vectors `v i` are pairwise orthogonal. -/
+/-- A family of left creation operators $`\operatorname{creation}(\mathbb{k}, v(i))` is
+$`\star`-freely independent for the vacuum functional if and only if the vectors $`v(i)` are
+pairwise orthogonal. -/
 theorem isStarFreelyIndependentElements_creation_iff {v : ι → H} :
     IsStarFreelyIndependentElements (vacuumState 𝕜 H).toLinearMap (fun i => creation 𝕜 (v i)) ↔
       ∀ i j, i ≠ j → ⟪v i, v j⟫_𝕜 = 0 := by

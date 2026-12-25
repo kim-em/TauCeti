@@ -11,12 +11,14 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 import TauCeti.Probability.Distributions.Rademacher.Realization
 
+set_option doc.verso true
+
 /-!
 # Moment convergence of sign and Gaussian series
 
 For a series with deterministic vector coefficients and independent real signs or
 standard real Gaussians, convergence in one positive finite moment implies convergence
-in every positive finite moment, and the limit belongs to each corresponding `Lᵖ` space.
+in every positive finite moment, and the limit belongs to each corresponding $`L^p` space.
 The limit is specified in advance; completeness and separability of the normed target
 are unnecessary. Real scalars can also act on a complex normed space.
 
@@ -26,7 +28,7 @@ finite-subsum comparison criterion isolates this step for other coefficient laws
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorems 6.4.2–6.4.4, pp. 34–37.
 -/
 
@@ -79,7 +81,7 @@ variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace
   {μ : Measure Ω} {a : ℕ → Ω → ℝ} {S : Ω → E} {p q : ℝ}
 
 /-- A real-sign series converging in one positive finite moment converges in every
-positive finite moment, with its specified limit in the corresponding `Lᵖ` space.
+positive finite moment, with its specified limit in the corresponding $`L^p` space.
 This includes quasi-norm exponents below one and incomplete target spaces. -/
 theorem memLp_and_tendsto_eLpNorm_partialSum_sub_of_hasLaw_rademacherMeasure
     (hi : iIndepFun a μ) (ha : ∀ i, HasLaw (a i) TauCeti.Probability.rademacherMeasure μ)

@@ -9,45 +9,50 @@ public import TauCeti.Probability.Finance.DiscreteTime.MartingaleMeasure
 public import TauCeti.Geometry.Convex.Cone.Alternative
 public import TauCeti.MeasureTheory.Integral.Bochner.Dirac
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first fundamental theorem of asset pricing in discrete time
 
-For a market of finitely many assets with discounted prices `X` on a finite sample space,
-trading at the dates `0, 1, …, T`, this file proves the **first fundamental theorem of asset
-pricing** (`TauCeti.Finance.noArbitrage_iff_nonempty_equivMartingaleMeasures`): if each price
-`X t` is `ℱ t`-measurable for `t ≤ T`, the market has no arbitrage under a probability measure
-`P` if and only if there is an equivalent martingale measure. The direction from a measure to no
-arbitrage is `TauCeti.Finance.noArbitrage_of_mem_equivMartingaleMeasures`; this file proves the
-existence of the measure (`TauCeti.Finance.nonempty_equivMartingaleMeasures_of_noArbitrage`),
-which needs only `P ≠ 0`.
+For a market of finitely many assets with discounted prices $`X` on a finite sample space, trading
+at the dates $`0, 1, \ldots, T`, this file proves the *first fundamental theorem of asset pricing*
+({forward}`TauCeti.Finance.noArbitrage_iff_nonempty_equivMartingaleMeasures`): if each price $`X(t)`
+is $`\mathcal{F} t`-measurable for $`t \le T`, the market has no arbitrage under a probability
+measure $`P` if and only if there is an equivalent martingale measure. The direction from a measure
+to no arbitrage is {name}`TauCeti.Finance.noArbitrage_of_mem_equivMartingaleMeasures`; this file
+proves the existence of the measure
+({forward}`TauCeti.Finance.nonempty_equivMartingaleMeasures_of_noArbitrage`), which needs only
+$`P \ne 0`.
 
 The measure is built without a separating hyperplane. On the finitely many points of positive
-`P`-mass, the terminal gains of adapted holdings form a subspace of `ℝ^n`
-(`TauCeti.Finance.chargedGains`); absence of arbitrage says exactly that this subspace meets
-the nonnegative orthant only at `0` (`TauCeti.Finance.eq_zero_of_mem_chargedGains_of_nonneg`).
-Stiemke's theorem (`Submodule.exists_pos_dotProduct_eq_zero_iff`) then gives strictly positive
-weights orthogonal to every gain. Normalised, they define a measure `Q` charging exactly the
-points of positive `P`-mass, so `Q` and `P` have the same null sets. Testing orthogonality against
-the holding of one unit of one asset over one period on one event of `ℱ t` gives
-`∫_A X (t + 1) dQ = ∫_A X t dQ`, the martingale property. This step holds for any nonnegative
-weights at finitely many points that are orthogonal to the gains
-(`TauCeti.Finance.martingale_sum_smul_dirac_of_dotProduct_eq_zero`).
+$`P`-mass, the terminal gains of adapted holdings form a subspace of $`\mathbb{R}^n`
+({forward}`TauCeti.Finance.chargedGains`); absence of arbitrage says exactly that this subspace
+meets the nonnegative orthant only at $`0`
+({forward}`TauCeti.Finance.eq_zero_of_mem_chargedGains_of_nonneg`). Stiemke's theorem
+({name}`Submodule.exists_pos_dotProduct_eq_zero_iff`) then gives strictly positive weights
+orthogonal to every gain. Normalised, they define a measure $`Q` charging exactly the points of
+positive $`P`-mass, so $`Q` and $`P` have the same null sets. Testing orthogonality against the
+holding of one unit of one asset over one period on one event of $`\mathcal{F} t` gives
+$`\int_A X(t + 1)\, dQ = \int_A X(t)\, dQ`, the martingale property. This step holds for any
+nonnegative weights at finitely many points that are orthogonal to the gains
+({forward}`TauCeti.Finance.martingale_sum_smul_dirac_of_dotProduct_eq_zero`).
 
 No point needs positive mass, singletons need not be measurable, and the filtration is
 arbitrary.
 
 ## References
 
-* C. Cuchiero, *Mathematical Finance in Discrete Time*, lecture notes, University of Vienna,
+* C. Cuchiero, _Mathematical Finance in Discrete Time_, lecture notes, University of Vienna,
   §2.2 (Theorem 2.2.16, with Theorem 2.2.9 and Lemma 2.2.15).
-* M. R. Grasselli, *Lectures on the Foundations of Mathematical Finance*, Fields Institute,
+* M. R. Grasselli, _Lectures on the Foundations of Mathematical Finance_, Fields Institute,
   winter 2010, notes by E. Ha and W. Mnif,
   https://av.fields.utoronto.ca/programs/scientific/09-10/finance/courses/foundations1.pdf,
   §1.2 (Theorem 1.2.7).
 * J. M. Harrison, S. R. Pliska, *Martingales and stochastic integrals in the theory of continuous
   trading*, Stochastic Process. Appl. 11 (1981), 215–260.
-* E. Stiemke, *Über positive Lösungen homogener linearer Gleichungen*, Math. Ann. 76 (1915),
+* E. Stiemke, _Über positive Lösungen homogener linearer Gleichungen_, Math. Ann. 76 (1915),
   340–342.
 -/
 
@@ -63,7 +68,7 @@ namespace TauCeti.Finance
 variable {Ω : Type*} {d : ℕ} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → Fin d → ℝ} {T : ℕ}
 
-/-- The restrictions to the points of positive `P`-mass of the terminal gains of adapted
+/-- The restrictions to the points of positive {lean}`P`-mass of the terminal gains of adapted
 holdings, as a subspace of the functions on those points. -/
 def chargedGains (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → Fin d → ℝ) (T : ℕ) :
     Submodule ℝ ({ω // P {ω} ≠ 0} → ℝ) where
@@ -77,7 +82,7 @@ def chargedGains (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω →
     rintro c _ ⟨H, hH, rfl⟩
     exact ⟨c • H, hH.smul c, by ext; simp [gains_smul]⟩
 
-/-- Unfolding lemma for `TauCeti.Finance.chargedGains`. -/
+/-- Unfolding lemma for {name}`TauCeti.Finance.chargedGains`. -/
 theorem mem_chargedGains_iff {v : {ω // P {ω} ≠ 0} → ℝ} :
     v ∈ chargedGains P ℱ X T ↔
       ∃ H : ℕ → Ω → Fin d → ℝ, StronglyAdapted ℱ H ∧ v = fun c : {ω // P {ω} ≠ 0} ↦ gains X H T c :=
@@ -95,7 +100,8 @@ theorem eq_zero_of_mem_chargedGains_of_nonneg [Finite Ω] (hNA : NoArbitrage P �
   exact (pos_iff_ne_zero.2 c.property).trans_le
     (measure_mono (Set.singleton_subset_iff.2 ((hv0 c).lt_of_ne' hc)))
 
-/-- Gains of one unit of the asset `i` held over the period `(t, t + 1]` on an event `A`. -/
+/-- Gains of one unit of the asset {lean}`i` held over the period $`(t, t + 1]` on an event
+{lean}`A`. -/
 private theorem gains_ite_indicator_single {t : ℕ} (ht : t < T) (A : Set Ω)
     (i : Fin d) (ω : Ω) :
     gains X (fun k ↦ if k = t then A.indicator fun _ ↦ Pi.single i 1 else 0) T ω =
@@ -103,10 +109,10 @@ private theorem gains_ite_indicator_single {t : ℕ} (ht : t < T) (A : Set Ω)
   rw [gains_eq_sum_dotProduct, sum_eq_single_of_mem t (mem_range.2 ht) fun k _ hk ↦ by simp [hk]]
   by_cases hω : ω ∈ A <;> simp [hω, single_dotProduct]
 
-/-- **Martingale measures from orthogonal weights.** On a finite sample space, let each price
-`X t` be `ℱ t`-measurable for `t ≤ T`. If weights `q ≥ 0` at finitely many points `x i` are
-orthogonal to the terminal gains at those points of all adapted holdings, then the prices stopped
-at `T` form a martingale under `∑ i, q i • δ_{x i}`. -/
+/-- *Martingale measures from orthogonal weights.* On a finite sample space, let each price $`X(t)`
+be $`\mathcal{F} t`-measurable for $`t \le T`. If weights $`q \ge 0` at finitely many points $`x(i)`
+are orthogonal to the terminal gains at those points of all adapted holdings, then the prices
+stopped at {lean}`T` form a martingale under $`\sum_i q(i) \cdot \delta_{x(i)}`. -/
 theorem martingale_sum_smul_dirac_of_dotProduct_eq_zero [Finite Ω] {ι : Type*} [Fintype ι]
     (hX : ∀ t ≤ T, StronglyMeasurable[ℱ t] (X t)) (x : ι → Ω) {q : ι → ℝ≥0}
     (hq : ∀ H : ℕ → Ω → Fin d → ℝ, StronglyAdapted ℱ H →
@@ -143,9 +149,9 @@ theorem martingale_sum_smul_dirac_of_dotProduct_eq_zero [Finite Ω] {ι : Type*}
   simp only [hsub, mul_sub, sum_sub_distrib] at horth
   linarith
 
-/-- **Existence of an equivalent martingale measure.** On a finite sample space, if each price
-`X t` is `ℱ t`-measurable for `t ≤ T` and the market has no arbitrage under a nonzero measure
-`P`, then there is an equivalent martingale measure. -/
+/-- *Existence of an equivalent martingale measure.* On a finite sample space, if each price $`X(t)`
+is $`\mathcal{F} t`-measurable for $`t \le T` and the market has no arbitrage under a nonzero
+measure {lean}`P`, then there is an equivalent martingale measure. -/
 theorem nonempty_equivMartingaleMeasures_of_noArbitrage [Finite Ω] [NeZero P]
     (hX : ∀ t ≤ T, StronglyMeasurable[ℱ t] (X t)) (hNA : NoArbitrage P ℱ X T) :
     (equivMartingaleMeasures P ℱ X T).Nonempty := by
@@ -181,9 +187,9 @@ theorem nonempty_equivMartingaleMeasures_of_noArbitrage [Finite Ω] [NeZero P]
     refine (measure_null_iff_singleton s.to_countable).2 fun ω hω ↦ not_not.1 fun h ↦ ?_
     exact TauCeti.sum_smul_dirac_apply_ne_zero_of_mem (mem_univ ⟨ω, h⟩) (hq _).ne' hω hQs
 
-/-- **The first fundamental theorem of asset pricing.** On a finite sample space, for a
-probability measure `P` and prices with `X t` `ℱ t`-measurable for `t ≤ T`, the market has no
-arbitrage up to `T` if and only if there is an equivalent martingale measure. -/
+/-- *The first fundamental theorem of asset pricing.* On a finite sample space, for a probability
+measure {lean}`P` and prices with $`X(t)` $`\mathcal{F} t`-measurable for $`t \le T`, the market has
+no arbitrage up to {lean}`T` if and only if there is an equivalent martingale measure. -/
 theorem noArbitrage_iff_nonempty_equivMartingaleMeasures [Finite Ω] [IsProbabilityMeasure P]
     (hX : ∀ t ≤ T, StronglyMeasurable[ℱ t] (X t)) :
     NoArbitrage P ℱ X T ↔ (equivMartingaleMeasures P ℱ X T).Nonempty :=

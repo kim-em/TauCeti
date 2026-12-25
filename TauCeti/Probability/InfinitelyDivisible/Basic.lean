@@ -19,72 +19,83 @@ import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Wiener
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.ZeroFree
 import TauCeti.MeasureTheory.Measure.LevyConvergence
 import TauCeti.Probability.Independence.ConvolutionPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitely divisible laws
 
-The law of the sum of `n` independent draws from a measure `μ` on an additive monoid is
-`TauCeti.iidSumLaw μ n`, the push-forward of the product law `Measure.pi` under the sum map. A
-probability law `μ` is *infinitely divisible* (`TauCeti.IsInfinitelyDivisible`) when for every
-`n ≥ 1` it is `iidSumLaw ν n` for some probability law `ν` on the same space, an `n`-th root of
-`μ`.
+The law of the sum of $`n` independent draws from a measure $`\mu` on an additive monoid is
+$`\operatorname{iidSumLaw}(\mu, n)`, the push-forward of the product law
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` under the sum map. A probability law $`\mu` is
+_infinitely divisible_ ({forward}`TauCeti.IsInfinitelyDivisible`) when for every $`n \ge 1` it is
+$`\operatorname{iidSumLaw}(\nu, n)` for some probability law $`\nu` on the same space, an $`n`-th
+root of $`\mu`.
 
-On a real inner product space the characteristic function of `iidSumLaw ν n` is `(charFun ν)ⁿ`.
-The zero-free result below holds in finite dimensions; convolution and affine closure follow
-from convolution-power algebra.
+On a real inner product space the characteristic function of $`\operatorname{iidSumLaw}(\nu, n)` is
+$`\operatorname{charFun}(\nu)^n`. The zero-free result below holds in finite dimensions; convolution
+and affine closure follow from convolution-power algebra.
 
-* **No zeros (finite dimensions).** If `ν` is an `(n + 1)`-st root of `μ`, the law of `x - y`
-  under `ν ⊗ ν` has characteristic function `‖charFun μ‖ ^ (2 / (n + 1))`. These functions tend
-  to the indicator of `{charFun μ ≠ 0}`, which equals `1` near `0`. Lévy's continuity theorem
+* *No zeros (finite dimensions).* If $`\nu` is an $`(n + 1)`-st root of $`\mu`, the law of $`x - y`
+  under $`\nu \otimes \nu` has characteristic function
+  $`\|\operatorname{charFun}(\mu)\|^{2 / (n + 1)}`. These functions tend to the indicator of
+  $`\{\operatorname{charFun}(\mu) \ne 0\}`, which equals $`1` near $`0`. Lévy's continuity theorem
   makes the limit a characteristic function, hence continuous. Connectedness of the
-  finite-dimensional space implies that `charFun μ` has no zeros.
-* **Convolution and affine images.** Roots of `μ` and `ν` convolve to roots of `μ ∗ ν`, and an
-  affine image of a root, with the translation divided by `n`, is a root of the affine image.
-* **Weak limits.** On `ℝ`, the same symmetrization shows that the limit `μ₀` of infinitely
-  divisible laws has a characteristic function without zeros. The `n`-th roots of the laws have
-  characteristic functions `exp (distLog (charFun μₖ) / n)`, and these converge to
-  `exp (distLog (charFun μ₀) / n)` by the continuity of the distinguished logarithm. By Lévy's
-  continuity theorem this limit is the characteristic function of an `n`-th root of `μ₀`.
+  finite-dimensional space implies that $`\operatorname{charFun}(\mu)` has no zeros.
+* *Convolution and affine images.* Roots of $`\mu` and $`\nu` convolve to roots of $`\mu * \nu`, and
+  an affine image of a root, with the translation divided by $`n`, is a root of the affine image.
+* *Weak limits.* On $`\mathbb{R}`, the same symmetrization shows that the limit $`\mu_0` of
+  infinitely divisible laws has a characteristic function without zeros. The $`n`-th roots of the
+  laws have characteristic functions
+  $`\exp(\operatorname{distLog}(\operatorname{charFun}(\mu_k)) / n)`, and these converge to
+  $`\exp(\operatorname{distLog}(\operatorname{charFun}(\mu_0)) / n)` by the continuity of the
+  distinguished logarithm. By Lévy's continuity theorem this limit is the characteristic function of
+  an $`n`-th root of $`\mu_0`.
 
 ## Main definitions
 
-* `TauCeti.iidSumLaw μ n`: the law of the sum of `n` independent draws from `μ`.
-* `TauCeti.IsInfinitelyDivisible μ`: `μ` is a probability law with an `n`-th root for every
-  `n ≥ 1`.
+* $`\operatorname{iidSumLaw}(\mu, n)`: the law of the sum of $`n` independent draws from $`\mu`.
+* $`\operatorname{IsInfinitelyDivisible}(\mu)`: $`\mu` is a probability law with an $`n`-th root for
+  every $`n \ge 1`.
 
 ## Main results
 
-* `TauCeti.isInfinitelyDivisible_of_forall_iidSumLaw_eq`: a law with a probability `n`-th root
-  for every `n ≥ 1` is infinitely divisible.
-* `TauCeti.iidSumLaw_eq_convolutionPower`, `TauCeti.charFun_iidSumLaw`: for a finite measure,
-  `iidSumLaw μ n` is the `n`-th convolution power of `μ`; for a σ-finite measure its
-  characteristic function is `(charFun μ)ⁿ`.
-* `TauCeti.IsInfinitelyDivisible.charFun_ne_zero`: the characteristic function of an infinitely
-  divisible law on a finite-dimensional real inner product space has no zeros.
-* `TauCeti.iidSumLaw_map_smul_add`: for a finite measure, `iidSumLaw` of the image under
-  `x ↦ a • x + b` is the image of `iidSumLaw μ n` under `x ↦ a • x + n • b`.
-* `TauCeti.measure_pow_le_iidSumLaw`: if every sum of `n` points of `s` lies in `t`, then
-  `iidSumLaw μ n t ≥ μ s ^ n` for a σ-finite measure `μ`.
-* `TauCeti.IsInfinitelyDivisible.conv`, `TauCeti.IsInfinitelyDivisible.map_smul_add`: convolutions
-  and affine images of infinitely divisible laws are infinitely divisible.
-* `TauCeti.IsInfinitelyDivisible.charFun_root`: an `n`-th root of an infinitely divisible law
-  `μ` on `ℝ` has characteristic function `exp (distLog (charFun μ) / n)`.
-* `TauCeti.isInfinitelyDivisible_of_tendsto`: a weak limit of infinitely divisible laws on `ℝ` is
-  infinitely divisible.
+* {forward}`TauCeti.isInfinitelyDivisible_of_forall_iidSumLaw_eq`: a law with a probability $`n`-th
+  root for every $`n \ge 1` is infinitely divisible.
+* {forward}`TauCeti.iidSumLaw_eq_convolutionPower`, {forward}`TauCeti.charFun_iidSumLaw`: for a
+  finite measure, $`\operatorname{iidSumLaw}(\mu, n)` is the $`n`-th convolution power of $`\mu`;
+  for a σ-finite measure its characteristic function is $`\operatorname{charFun}(\mu)^n`.
+* {forward}`TauCeti.IsInfinitelyDivisible.charFun_ne_zero`: the characteristic function of an
+  infinitely divisible law on a finite-dimensional real inner product space has no zeros.
+* {forward}`TauCeti.iidSumLaw_map_smul_add`: for a finite measure,
+  {forward (full := TauCeti.iidSumLaw)}`iidSumLaw` of the image under $`x \mapsto a \cdot x + b` is
+  the image of $`\operatorname{iidSumLaw}(\mu, n)` under $`x \mapsto a \cdot x + n \cdot b`.
+* {forward}`TauCeti.measure_pow_le_iidSumLaw`: if every sum of $`n` points of $`s` lies in $`t`,
+  then $`\operatorname{iidSumLaw}(\mu, n)(t) \ge \mu(s)^n` for a σ-finite measure $`\mu`.
+* {forward}`TauCeti.IsInfinitelyDivisible.conv`,
+  {forward}`TauCeti.IsInfinitelyDivisible.map_smul_add`: convolutions and affine images of
+  infinitely divisible laws are infinitely divisible.
+* {forward}`TauCeti.IsInfinitelyDivisible.charFun_root`: an $`n`-th root of an infinitely divisible
+  law $`\mu` on $`\mathbb{R}` has characteristic function
+  $`\exp(\operatorname{distLog}(\operatorname{charFun}(\mu)) / n)`.
+* {forward}`TauCeti.isInfinitelyDivisible_of_tendsto`: a weak limit of infinitely divisible laws on
+  $`\mathbb{R}` is infinitely divisible.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Definition 16.1, Exercise 16.1.2 and Corollary 16.9.
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Theorems II.1–II.3.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Probability Theory and Stochastic
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Theorems II.1–II.3.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Probability Theory and Stochastic
   Modelling 99, Springer, 2021, Theorem 7.7(i), p. 152.
 
-The proof that the characteristic function has no zeros and the characteristic function of a
-root follow `CKMA/Probability/InfinitelyDivisible/CharRoot.lean`
-(`charFun_ne_zero_of_isInfinitelyDivisible`, `charFun_convolutionRoot`) of the CKMA project,
-https://github.com/bjbraams/lean-CKMA, which defines infinite divisibility through convolution
-powers.
+The proof that the characteristic function has no zeros and the characteristic function of a root
+follow
+[CKMA/Probability/InfinitelyDivisible/CharRoot.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Probability/InfinitelyDivisible/CharRoot.lean)
+({lit}`charFun_ne_zero_of_isInfinitelyDivisible`, {lit}`charFun_convolutionRoot`) of the
+CKMA project, https://github.com/bjbraams/lean-CKMA, which defines infinite divisibility
+through convolution powers.
 -/
 
 public section
@@ -101,8 +112,8 @@ section Defs
 
 variable {α : Type*} [MeasurableSpace α] [AddCommMonoid α]
 
-/-- The law of the sum of `n` independent draws from `μ`: the push-forward of the product law
-`Measure.pi` under the sum map. For `n = 0` it is the point mass at `0`. -/
+/-- The law of the sum of {lean}`n` independent draws from {lean}`μ`: the push-forward of the
+product law {name}`Measure.pi` under the sum map. For $`n = 0` it is the point mass at $`0`. -/
 def iidSumLaw (μ : Measure α) (n : ℕ) : Measure α :=
   (Measure.pi fun _ : Fin n ↦ μ).map fun x ↦ ∑ i, x i
 
@@ -110,7 +121,7 @@ theorem iidSumLaw_def (μ : Measure α) (n : ℕ) :
     iidSumLaw μ n = (Measure.pi fun _ : Fin n ↦ μ).map fun x ↦ ∑ i, x i :=
   (rfl)
 
-/-- The sum of no draws is `0`. -/
+/-- The sum of no draws is $`0`. -/
 @[simp]
 theorem iidSumLaw_zero (μ : Measure α) : iidSumLaw μ 0 = Measure.dirac 0 := by
   simp [iidSumLaw_def, Measure.pi_of_empty (fun _ : Fin 0 ↦ μ)]
@@ -124,7 +135,8 @@ theorem iidSumLaw_one (μ : Measure α) : iidSumLaw μ 1 = μ := by
     simp [MeasurableEquiv.funUnique_apply]
   · congr 1
 
-/-- For a finite measure `μ`, `iidSumLaw μ n` is the `n`-th convolution power of `μ`. -/
+/-- For a finite measure {lean}`μ`, {lean}`iidSumLaw μ n` is the {lean}`n`-th convolution power of
+{lean}`μ`. -/
 theorem iidSumLaw_eq_convolutionPower [MeasurableAdd₂ α] (μ : Measure α) [IsFiniteMeasure μ]
     (n : ℕ) : iidSumLaw μ n = μ.convolutionPower n := by
   simpa only [iidSumLaw_def, Fintype.card_fin] using
@@ -141,8 +153,8 @@ instance isProbabilityMeasure_iidSumLaw (μ : Measure α) [IsProbabilityMeasure 
   rw [iidSumLaw_def]
   infer_instance
 
-/-- A law is **infinitely divisible** when it is a probability law and, for every `n ≥ 1`, it is
-the law of the sum of `n` independent identically distributed summands with values in the same
+/-- A law is *infinitely divisible* when it is a probability law and, for every $`n \ge 1`, it is
+the law of the sum of $`n` independent identically distributed summands with values in the same
 space. -/
 def IsInfinitelyDivisible (μ : Measure α) : Prop :=
   IsProbabilityMeasure μ ∧
@@ -158,13 +170,13 @@ theorem IsInfinitelyDivisible.isProbabilityMeasure {μ : Measure α}
     (h : IsInfinitelyDivisible μ) : IsProbabilityMeasure μ :=
   h.1
 
-/-- An infinitely divisible law has a probability `n`-th root for every `n ≥ 1`. -/
+/-- An infinitely divisible law has a probability {lean}`n`-th root for every $`n \ge 1`. -/
 theorem IsInfinitelyDivisible.exists_iidSumLaw_eq {μ : Measure α} (h : IsInfinitelyDivisible μ)
     {n : ℕ} (hn : 0 < n) : ∃ ν : Measure α, IsProbabilityMeasure ν ∧ iidSumLaw ν n = μ :=
   h.2 n hn
 
-/-- A law with a probability `n`-th root `ν n` for every `n ≥ 1` is infinitely divisible; it is a
-probability law because it is `ν 1`. -/
+/-- A law with a probability $`n`-th root $`\nu n` for every $`n \ge 1` is infinitely divisible; it
+is a probability law because it is {lean}`ν 1`. -/
 theorem isInfinitelyDivisible_of_forall_iidSumLaw_eq {μ : Measure α} {ν : ℕ → Measure α}
     [∀ n, IsProbabilityMeasure (ν n)] (hν : ∀ n, 0 < n → iidSumLaw (ν n) n = μ) :
     IsInfinitelyDivisible μ := by
@@ -172,8 +184,8 @@ theorem isInfinitelyDivisible_of_forall_iidSumLaw_eq {μ : Measure α} {ν : ℕ
   rw [← hν 1 one_pos, iidSumLaw_one]
   infer_instance
 
-/-- **Convolution.** The convolution of two infinitely divisible laws is infinitely divisible:
-the convolutions of their `n`-th roots are `n`-th roots of the convolution. -/
+/-- *Convolution.* The convolution of two infinitely divisible laws is infinitely divisible:
+the convolutions of their $`n`-th roots are $`n`-th roots of the convolution. -/
 theorem IsInfinitelyDivisible.conv [MeasurableAdd₂ α]
     {μ ν : Measure α} (hμ : IsInfinitelyDivisible μ) (hν : IsInfinitelyDivisible ν) :
     IsInfinitelyDivisible (μ ∗ ν) := by
@@ -185,9 +197,9 @@ theorem IsInfinitelyDivisible.conv [MeasurableAdd₂ α]
   refine ⟨μ' ∗ ν', inferInstance, ?_⟩
   simp only [iidSumLaw_eq_convolutionPower, Measure.convolutionPower_conv]
 
-/-- **Affine images of sums.** The law of the sum of `n` independent draws from the image of a
-finite measure `μ` under `x ↦ a • x + b` is the image of `iidSumLaw μ n` under
-`x ↦ a • x + n • b`. -/
+/-- *Affine images of sums.* The law of the sum of {lean}`n` independent draws from the image of a
+finite measure {lean}`μ` under $`x \mapsto a \cdot x + b` is the image of {lean}`iidSumLaw μ n`
+under $`x \mapsto a \cdot x + n \cdot b`. -/
 theorem iidSumLaw_map_smul_add [MeasurableAdd₂ α]
     {M : Type*} [DistribSMul M α] [MeasurableConstSMul M α]
     (μ : Measure α) [IsFiniteMeasure μ] (a : M) (b : α) (n : ℕ) :
@@ -195,8 +207,9 @@ theorem iidSumLaw_map_smul_add [MeasurableAdd₂ α]
   rw [iidSumLaw_eq_convolutionPower, iidSumLaw_eq_convolutionPower,
     Measure.convolutionPower_map_smul_add]
 
-/-- If every sum of `n` points of `s` lies in `t`, the law of the sum of `n` independent draws
-from a σ-finite measure `μ` gives `t` at least the mass `μ s ^ n`. -/
+/-- If every sum of {lean}`n` points of {lean}`s` lies in {lean}`t`, the law of the sum of {lean}`n`
+independent draws from a σ-finite measure {lean}`μ` gives {lean}`t` at least the mass
+{lean}`μ s ^ n`. -/
 theorem measure_pow_le_iidSumLaw [MeasurableAdd₂ α] (μ : Measure α) [SigmaFinite μ] {n : ℕ}
     {s t : Set α} (h : ∀ x : Fin n → α, (∀ i, x i ∈ s) → ∑ i, x i ∈ t) :
     μ s ^ n ≤ iidSumLaw μ n t := by
@@ -215,9 +228,9 @@ section NormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [SecondCountableTopology E]
 
-/-- **Affine images.** The image of an infinitely divisible law under `x ↦ a • x + b` is
-infinitely divisible: the image of an `n`-th root under `x ↦ a • x + n⁻¹ • b` is an `n`-th root
-of it. -/
+/-- *Affine images.* The image of an infinitely divisible law under $`x \mapsto a \cdot x + b` is
+infinitely divisible: the image of an $`n`-th root under $`x \mapsto a \cdot x + n^{-1} \cdot b` is
+an $`n`-th root of it. -/
 theorem IsInfinitelyDivisible.map_smul_add
     {μ : Measure E} (h : IsInfinitelyDivisible μ) (a : ℝ) (b : E) :
     IsInfinitelyDivisible (μ.map fun x ↦ a • x + b) := by
@@ -235,16 +248,16 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E]
 
-/-- The characteristic function of `iidSumLaw μ n` for a σ-finite measure `μ` is
-`(charFun μ)ⁿ`. For an infinite measure both sides are `0` when `n ≥ 1`. -/
+/-- The characteristic function of {lean}`iidSumLaw μ n` for a σ-finite measure {lean}`μ` is
+$`\operatorname{charFun}(\mu)^n`. For an infinite measure both sides are $`0` when $`n \ge 1`. -/
 @[simp]
 theorem charFun_iidSumLaw [SecondCountableTopology E] (μ : Measure E) [SigmaFinite μ]
     (n : ℕ) (t : E) : charFun (iidSumLaw μ n) t = charFun μ t ^ n := by
   rw [iidSumLaw_def, charFun_map_sum_pi_eq_pow, Fintype.card_fin]
 
-/-- For an infinitely divisible law `μ` and every `n`, the function `‖charFun μ‖ ^ (2 / (n + 1))`
-is a characteristic function: that of the law of `x - y` under `ν ⊗ ν`, for an `(n + 1)`-st root
-`ν` of `μ`. -/
+/-- For an infinitely divisible law {lean}`μ` and every {lean}`n`, the function
+$`\|\operatorname{charFun}(\mu)\|^{2 / (n + 1)}` is a characteristic function: that of the law of
+$`x - y` under $`\nu \otimes \nu`, for an $`(n + 1)`-st root $`\nu` of {lean}`μ`. -/
 theorem IsInfinitelyDivisible.exists_charFun_eq_norm_rpow [SecondCountableTopology E]
     {μ : Measure E} (h : IsInfinitelyDivisible μ) (n : ℕ) :
     ∃ ρ : ProbabilityMeasure E,
@@ -264,7 +277,7 @@ theorem IsInfinitelyDivisible.exists_charFun_eq_norm_rpow [SecondCountableTopolo
 
 variable [FiniteDimensional ℝ E]
 
-/-- **No zeros.** The characteristic function of an infinitely divisible law on a
+/-- *No zeros.* The characteristic function of an infinitely divisible law on a
 finite-dimensional real inner product space has no zeros. -/
 theorem IsInfinitelyDivisible.charFun_ne_zero {μ : Measure E} (h : IsInfinitelyDivisible μ)
     (t : E) : charFun μ t ≠ 0 :=
@@ -291,17 +304,18 @@ theorem charFun_ne_zero_of_tendsto {μ : ℕ → ProbabilityMeasure E} {μ₀ : 
 
 end InnerProductSpace
 
-/-- **Roots.** If an infinitely divisible law `μ` on `ℝ` is the law of the sum of `n ≥ 1`
-independent draws from a probability law `ν`, then the characteristic function of `ν` is
-`exp (distLog (charFun μ) / n)`, where `distLog (charFun μ)` is the continuous logarithm of
-`charFun μ` vanishing at `0`. -/
+/-- *Roots.* If an infinitely divisible law {lean}`μ` on $`\mathbb{R}` is the law of the sum of
+$`n \ge 1` independent draws from a probability law {lean}`ν`, then the characteristic function of
+{lean}`ν` is $`\exp(\operatorname{distLog}(\operatorname{charFun}(\mu)) / n)`, where
+{lean}`distLog (charFun μ)` is the continuous logarithm of {lean}`charFun μ` vanishing at $`0`. -/
 theorem IsInfinitelyDivisible.charFun_root {μ ν : Measure ℝ} (hμ : IsInfinitelyDivisible μ)
     [IsProbabilityMeasure ν] {n : ℕ} (hn : 0 < n) (hν : iidSumLaw ν n = μ) (t : ℝ) :
     charFun ν t = cexp (distLog (charFun μ) t / n) :=
   congrFun (eq_cexp_distLog_div hμ.charFun_ne_zero continuous_charFun_of_opensMeasurableSpace
     (by simp) hn.ne' fun s ↦ by rw [← charFun_iidSumLaw, hν]) t
 
-/-- **Weak limits.** A weak limit of infinitely divisible laws on `ℝ` is infinitely divisible. -/
+/-- *Weak limits.* A weak limit of infinitely divisible laws on $`\mathbb{R}` is infinitely
+divisible. -/
 theorem isInfinitelyDivisible_of_tendsto {μ : ℕ → ProbabilityMeasure ℝ}
     {μ₀ : ProbabilityMeasure ℝ} (h : Tendsto μ atTop (𝓝 μ₀))
     (hμ : ∀ n, IsInfinitelyDivisible (μ n : Measure ℝ)) :

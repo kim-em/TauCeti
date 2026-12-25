@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Probability.BrownianMotion.Geometric.Basic
 public import TauCeti.Probability.Finance.BlackScholes.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Black–Scholes prices as expectations under geometric Brownian motion
 
-`TauCeti.BlackScholes.riskNeutralPrice h s r σ τ` is defined as a Gaussian integral: the
-discounted expectation of `h (terminalSpot s r σ τ Z)` for a standard Gaussian coordinate `Z`.
-This file identifies it with an expectation over a probability space carrying a Brownian motion
-`W`. The geometric Brownian motion `S_t = s * exp ((r - σ² / 2) t + σ W_t)` with drift equal to
-the interest rate `r` has, at time `t`, the law of `terminalSpot s r σ t Z`, so
+{forward_lean}`TauCeti.BlackScholes.riskNeutralPrice h s r σ τ` is defined as a Gaussian integral:
+the discounted expectation of $`h(\operatorname{terminalSpot}(s, r, \sigma, \tau, Z))` for a
+standard Gaussian coordinate $`Z`. This file identifies it with an expectation over a probability
+space carrying a Brownian motion $`W`. The geometric Brownian motion
+$`S_t = s \cdot \exp((r - \sigma^2 / 2)(t) + \sigma(W_t))` with drift equal to the interest rate
+$`r` has, at time $`t`, the law of $`\operatorname{terminalSpot}(s, r, \sigma, t, Z)`, so
 
-`riskNeutralPrice h s r σ t = e^{-r t} E[h (S_t)]`.
+$`\operatorname{riskNeutralPrice}(h, s, r, \sigma, t) = e^{-r t} E[h(S_t)]`.
 
-In the Black–Scholes market `W` is a Brownian motion under the risk-neutral measure, and `S` is
-the stock price under that measure. Together with `TauCeti.BlackScholes.riskNeutralPrice_call`
-and `TauCeti.BlackScholes.riskNeutralPrice_put`, this gives the closed-form call and put prices
-as the discounted expected payoffs `e^{-r t} E[(S_t - K)⁺]` and `e^{-r t} E[(K - S_t)⁺]`. The
-discounted stock `e^{-r t} S_t` is a martingale by
-`TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_geometricBrownianMotion`.
+In the Black–Scholes market $`W` is a Brownian motion under the risk-neutral measure, and $`S` is
+the stock price under that measure. Together with {name}`TauCeti.BlackScholes.riskNeutralPrice_call`
+and {name}`TauCeti.BlackScholes.riskNeutralPrice_put`, this gives the closed-form call and put
+prices as the discounted expected payoffs $`e^{-r t} E[(S_t - K)^+]` and $`e^{-r t} E[(K - S_t)^+]`.
+The discounted stock $`e^{-r t} S_t` is a martingale by
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_geometricBrownianMotion`.
 
 ## Main declarations
 
-* `ProbabilityTheory.IsPreBrownianReal.hasLaw_geometricBrownianMotion_terminalSpot`: `S_t` has
-  the law of `terminalSpot s r σ t Z`, `Z ∼ N(0, 1)`.
-* `ProbabilityTheory.IsPreBrownianReal.riskNeutralPrice_eq_integral_geometricBrownianMotion`:
-  `riskNeutralPrice h s r σ t = e^{-r t} E[h (S_t)]`.
-* `ProbabilityTheory.IsPreBrownianReal.callPrice_eq_integral_geometricBrownianMotion`,
-  `ProbabilityTheory.IsPreBrownianReal.putPrice_eq_integral_geometricBrownianMotion`: the
+* {forward}`ProbabilityTheory.IsPreBrownianReal.hasLaw_geometricBrownianMotion_terminalSpot`: $`S_t`
+  has the law of $`\operatorname{terminalSpot}(s, r, \sigma, t, Z)`, $`Z \sim N(0, 1)`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.riskNeutralPrice_eq_integral_geometricBrownianMotion`:
+  $`\operatorname{riskNeutralPrice}(h, s, r, \sigma, t) = e^{-r t} E[h(S_t)]`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.callPrice_eq_integral_geometricBrownianMotion`,
+  {forward}`ProbabilityTheory.IsPreBrownianReal.putPrice_eq_integral_geometricBrownianMotion`: the
   Black–Scholes call and put prices are the discounted expected payoffs.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.5.
 -/
 
@@ -54,8 +58,8 @@ namespace ProbabilityTheory.IsPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
   {s r σ K : ℝ} {t : ℝ≥0}
 
-/-- A geometric Brownian motion with drift `r` has at time `t` the law of the risk-neutral
-terminal spot `terminalSpot s r σ t Z`, `Z ∼ N(0, 1)`. -/
+/-- A geometric Brownian motion with drift {lean}`r` has at time {lean}`t` the law of the
+risk-neutral terminal spot {forward_lean}`terminalSpot s r σ t Z`, $`Z \sim N(0, 1)`. -/
 theorem hasLaw_geometricBrownianMotion_terminalSpot (hB : IsPreBrownianReal B P) (s r σ : ℝ)
     (t : ℝ≥0) :
     HasLaw (geometricBrownianMotion s r σ B t) ((gaussianReal 0 1).map (terminalSpot s r σ t))
@@ -78,9 +82,9 @@ theorem hasLaw_geometricBrownianMotion_terminalSpot (hB : IsPreBrownianReal B P)
   rw [hS]
   exact hG.comp (hB.hasLaw_eval t)
 
-/-- **Risk-neutral prices as expectations.** The risk-neutral price of a payoff `h` at remaining
-maturity `t` is the discounted expectation `e^{-r t} E[h (S_t)]` of the payoff of the geometric
-Brownian motion `S` with drift `r`. -/
+/-- *Risk-neutral prices as expectations.* The risk-neutral price of a payoff {lean}`h` at remaining
+maturity {lean}`t` is the discounted expectation $`e^{-r t} E[h (S_t)]` of the payoff of the
+geometric Brownian motion $`S` with drift {lean}`r`. -/
 theorem riskNeutralPrice_eq_integral_geometricBrownianMotion (hB : IsPreBrownianReal B P)
     {h : ℝ → ℝ} (hh : AEStronglyMeasurable h (P.map (geometricBrownianMotion s r σ B t))) :
     riskNeutralPrice h s r σ t =
@@ -90,18 +94,18 @@ theorem riskNeutralPrice_eq_integral_geometricBrownianMotion (hB : IsPreBrownian
   rw [riskNeutralPrice_def, ← integral_map (measurable_terminalSpot s r σ t).aemeasurable hh]
   exact congrArg _ (hS.integral_comp hh).symm
 
-/-- **The Black–Scholes call price as an expectation.** For `s, σ, K > 0` and maturity `t > 0`,
-the call price is the discounted expected payoff `e^{-r t} E[(S_t - K)⁺]` of the geometric
-Brownian motion `S` with drift `r`. -/
+/-- *The Black–Scholes call price as an expectation.* For $`s, \sigma, K > 0` and maturity $`t > 0`,
+the call price is the discounted expected payoff $`e^{-r t} E[(S_t - K)^+]` of the geometric
+Brownian motion $`S` with drift {lean}`r`. -/
 theorem callPrice_eq_integral_geometricBrownianMotion (hB : IsPreBrownianReal B P) (hs : 0 < s)
     (hσ : 0 < σ) (hK : 0 < K) (ht : 0 < t) :
     callPrice s r σ K t = exp (-r * t) * ∫ ω, (geometricBrownianMotion s r σ B t ω - K)⁺ ∂P := by
   rw [← riskNeutralPrice_call hs hσ hK (NNReal.coe_pos.2 ht),
     hB.riskNeutralPrice_eq_integral_geometricBrownianMotion (by fun_prop)]
 
-/-- **The Black–Scholes put price as an expectation.** For `s, σ, K > 0` and maturity `t > 0`,
-the put price is the discounted expected payoff `e^{-r t} E[(K - S_t)⁺]` of the geometric
-Brownian motion `S` with drift `r`. -/
+/-- *The Black–Scholes put price as an expectation.* For $`s, \sigma, K > 0` and maturity $`t > 0`,
+the put price is the discounted expected payoff $`e^{-r t} E[(K - S_t)^+]` of the geometric
+Brownian motion $`S` with drift {lean}`r`. -/
 theorem putPrice_eq_integral_geometricBrownianMotion (hB : IsPreBrownianReal B P) (hs : 0 < s)
     (hσ : 0 < σ) (hK : 0 < K) (ht : 0 < t) :
     putPrice s r σ K t = exp (-r * t) * ∫ ω, (K - geometricBrownianMotion s r σ B t ω)⁺ ∂P := by

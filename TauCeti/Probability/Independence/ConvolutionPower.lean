@@ -9,11 +9,13 @@ public import Mathlib.Probability.Independence.InfinitePi
 public import TauCeti.MeasureTheory.Group.Convolution.Power
 import TauCeti.MeasureTheory.Constructions.Pi
 
+set_option doc.verso true
+
 /-!
 # Laws of finite sums of independent random variables
 
 This file identifies the law of a finite sum of independent random variables with common law
-`μ` as the corresponding convolution power of `μ`.
+$`\mu` as the corresponding convolution power of $`\mu`.
 
 An independent natural-valued count gives the mixture of these convolution powers. This is
 the random-sum construction underlying compound Poisson laws; the count may have any law,
@@ -33,8 +35,8 @@ variable {Ω ι α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [AddCommMo
   [MeasurableAdd₂ α] {P : Measure Ω}
   {μ : Measure α} {X : ι → Ω → α}
 
-/-- A finite sum of independent random variables with common law `μ` has law the corresponding
-convolution power of `μ`. -/
+/-- A finite sum of independent random variables with common law {lean}`μ` has law the corresponding
+convolution power of {lean}`μ`. -/
 theorem iIndepFun.hasLaw_finset_sum_convolutionPower (hindep : iIndepFun X P)
     (hX : ∀ i, HasLaw (X i) μ P) (s : Finset ι) :
     HasLaw (∑ i ∈ s, X i) (μ.convolutionPower s.card) P := by
@@ -52,7 +54,7 @@ theorem iIndepFun.hasLaw_finset_sum_convolutionPower (hindep : iIndepFun X P)
       simpa [Finset.sum_insert hi, Finset.card_insert_of_notMem hi,
         Measure.convolutionPower_succ, add_comm] using hsum
 
-/-- The sum of a finite independent family with common law `μ` has law the convolution power
+/-- The sum of a finite independent family with common law {lean}`μ` has law the convolution power
 indexed by the cardinality of the family. -/
 theorem iIndepFun.hasLaw_sum_convolutionPower [Fintype ι] (hindep : iIndepFun X P)
     (hX : ∀ i, HasLaw (X i) μ P) :

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Finance.SimpleStrategy.Basic
 public import TauCeti.Probability.Process.Predictable.Measure
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Square energy of elementary holdings
 
@@ -20,12 +22,12 @@ allow repeated dates and empty grids, and impose no moment or filtration hypothe
 These identities connect finite-grid stochastic-integral estimates to the actual
 lower-integral energy used in predictable approximation and localization. In particular,
 no divergent Bochner integral is interpreted as zero energy. Left-measurable heights
-in `Lᵖ` also give an elementary holding in the predictable `Lᵖ` space on each finite
+in $`L^p` also give an elementary holding in the predictable $`L^p` space on each finite
 horizon; this membership result does not require the grid to be monotone.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 
@@ -95,7 +97,7 @@ theorem integral_sq_simpleHolding_timeMeasure {τ : ℕ → ℝ≥0}
   simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, toReal_eNorm, Real.norm_eq_abs, sq_abs,
     TauCeti.Probability.toReal_timeMeasure_Ioc_of_le t hle]
 
-/-- Left-measurable `Lᵖ` heights give predictable `Lᵖ` holdings on every finite horizon.
+/-- Left-measurable $`L^p` heights give predictable $`L^p` holdings on every finite horizon.
 No order condition on the grid, boundedness, or finiteness of the sample measure is needed. -/
 theorem memLp_simpleHolding_predictableMeasure {τ : ℕ → ℝ≥0} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} [SFinite P] {p : ℝ≥0∞}

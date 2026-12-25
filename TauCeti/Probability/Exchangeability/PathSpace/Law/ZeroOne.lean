@@ -42,8 +42,8 @@ and the de Finetti mixture representation
 collapses to a single product.
 
 Working at the mixing-law level avoids needing a general "measurable into
-{name}`MeasureTheory.ProbabilityMeasure` $`\alpha` implies almost everywhere constant" interface: the Giry-specific Dirac theorem is exactly the tool
-for this situation. Note that
+{name}`MeasureTheory.ProbabilityMeasure` $`\alpha` implies almost everywhere constant" interface:
+the Giry-specific Dirac theorem is exactly the tool for this situation. Note that
 {name (full := TauCeti.Probability.mixedIID_mixingLaw_unique)}`mixedIID_mixingLaw_unique` alone does
 _not_ give the converse — uniqueness of the mixing law is not the same as its being a point mass.
 -/

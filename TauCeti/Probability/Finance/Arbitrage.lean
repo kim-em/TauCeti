@@ -7,50 +7,54 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import TauCeti.Probability.Finance.SimpleStrategy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arbitrage and martingale measures for simple strategies
 
-A trade with initial cost `v` and terminal wealth `V` is an **arbitrage** under a probability
-measure `P` (`TauCeti.Finance.IsArbitrage`) if it costs nothing almost surely, never ends with a
-loss almost surely, and ends with a gain with positive probability. The notion depends only on
-the null sets of `P` (`TauCeti.Finance.isArbitrage_iff_of_absolutelyContinuous`) and not on the
-unit of account (`TauCeti.Finance.isArbitrage_mul_iff`); in particular an arbitrage by a
-self-financing strategy can be measured in bonds
-(`TauCeti.Finance.IsSelfFinancing.isArbitrage_iff_discounted`). An arbitrage with integrable
-terminal wealth has positive expected terminal wealth
-(`TauCeti.Finance.IsArbitrage.integral_pos`).
+A trade with initial cost $`v` and terminal wealth $`V` is an *arbitrage* under a probability
+measure $`P` ({forward}`TauCeti.Finance.IsArbitrage`) if it costs nothing almost surely, never ends
+with a loss almost surely, and ends with a gain with positive probability. The notion depends only
+on the null sets of $`P` ({forward}`TauCeti.Finance.isArbitrage_iff_of_absolutelyContinuous`) and
+not on the unit of account ({forward}`TauCeti.Finance.isArbitrage_mul_iff`); in particular an
+arbitrage by a self-financing strategy can be measured in bonds
+({forward}`TauCeti.Finance.IsSelfFinancing.isArbitrage_iff_discounted`). An arbitrage with
+integrable terminal wealth has positive expected terminal wealth
+({forward}`TauCeti.Finance.IsArbitrage.integral_pos`).
 
-This file proves the easy half of the fundamental theorem of asset pricing for the simple
-strategies of `TauCeti.Probability.Finance.SimpleStrategy.Basic`. Suppose that, under a measure `Q`,
-the discounted stock price `X = S / β` is a martingale along the trading dates `τ 0, …, τ n`:
-each `X (τ j)` is integrable and `ℱ (τ j)`-measurable, and `E_Q[X (τ (j + 1)) | ℱ (τ j)] = X (τ j)`.
-Then for a stock holding `a j` chosen at `τ j` with integrable trading gains:
+This file proves the easy half of the fundamental theorem of asset pricing for the simple strategies
+of {module}`TauCeti.Probability.Finance.SimpleStrategy.Basic`. Suppose that, under a measure $`Q`,
+the discounted stock price $`X = S / \beta` is a martingale along the trading dates
+$`\tau 0, \ldots, \tau n`: each $`X(\tau(j))` is integrable and $`\mathcal{F}(\tau(j))`-measurable,
+and $`E_Q[X (\tau (j + 1)) | \mathcal{F} (\tau j)] = X (\tau j)`. Then for a stock holding $`a(j)`
+chosen at $`\tau j` with integrable trading gains:
 
-* the gains `∫ a dX` are a `Q`-martingale along the trading dates
-  (`TauCeti.Finance.condExp_simpleGains`) with mean zero
-  (`TauCeti.Finance.integral_simpleGains`);
-* if moreover the discounted initial cost is `Q`-integrable and known at `τ 0`, the discounted
+* the gains $`\int a \, dX` are a $`Q`-martingale along the trading dates
+  ({forward}`TauCeti.Finance.condExp_simpleGains`) with mean zero
+  ({forward}`TauCeti.Finance.integral_simpleGains`);
+* if moreover the discounted initial cost is $`Q`-integrable and known at $`\tau 0`, the discounted
   wealth of a self-financing strategy at each trading date is the conditional expectation of its
-  discounted terminal wealth (`TauCeti.Finance.IsSelfFinancing.condExp_discounted_wealth`), so the
-  terminal wealth determines the wealth at every trading date;
-* if moreover `Q` and `P` have the same null sets and the bond price is positive, no
-  self-financing strategy is an arbitrage under `P`
-  (`TauCeti.Finance.IsSelfFinancing.not_isArbitrage`).
+  discounted terminal wealth ({forward}`TauCeti.Finance.IsSelfFinancing.condExp_discounted_wealth`),
+  so the terminal wealth determines the wealth at every trading date;
+* if moreover $`Q` and $`P` have the same null sets and the bond price is positive, no
+  self-financing strategy is an arbitrage under $`P`
+  ({forward}`TauCeti.Finance.IsSelfFinancing.not_isArbitrage`).
 
-More generally, if the wealth `V` of any trading strategy, measured in units of a numeraire `N`
-that is positive at the later date, is a supermartingale under a measure `Q` with the same null
-sets as `P`, then trading between two dates is not an arbitrage under `P`
-(`MeasureTheory.Supermartingale.not_isArbitrage`). In particular this applies when the wealth in
-units of `N` is a `Q`-martingale; then, at every earlier date `t` at which `N_t` is almost surely
-nonzero, the wealth is also determined by its terminal value through the conditional pricing
-formula `V_t = N_t E_Q[V_T / N_T | ℱ_t]` (`MeasureTheory.Martingale.ae_eq_mul_condExp_div`),
-which gives the law of one price at such dates
-(`MeasureTheory.Martingale.ae_eq_of_ae_eq_of_div`), both in
-`TauCeti/Probability/Martingale/Basic.lean`.
+More generally, if the wealth $`V` of any trading strategy, measured in units of a numeraire $`N`
+that is positive at the later date, is a supermartingale under a measure $`Q` with the same null
+sets as $`P`, then trading between two dates is not an arbitrage under $`P`
+({forward}`MeasureTheory.Supermartingale.not_isArbitrage`). In particular this applies when the
+wealth in units of $`N` is a $`Q`-martingale; then, at every earlier date $`t` at which $`N_t` is
+almost surely nonzero, the wealth is also determined by its terminal value through the conditional
+pricing formula $`V_t = N_t E_Q[V_T / N_T | \mathcal{F}_t]`
+({name}`MeasureTheory.Martingale.ae_eq_mul_condExp_div`), which gives the law of one price at such
+dates ({name}`MeasureTheory.Martingale.ae_eq_of_ae_eq_of_div`), both in
+{module}`TauCeti.Probability.Martingale.Basic`.
 
 No integrability of the holdings themselves is assumed beyond that of each trading gain
-`a j (X (τ (j + 1)) - X (τ j))`, and apart from the integrability and measurability of the
+$`a(j) (X(\tau(j + 1)) - X(\tau(j)))`, and apart from the integrability and measurability of the
 discounted initial cost in the wealth representation, the bond holdings need no integrability or
 measurability at all.
 
@@ -58,9 +62,9 @@ measurability at all.
 
 * J. M. Harrison, S. R. Pliska, *Martingales and stochastic integrals in the theory of continuous
   trading*, Stochastic Process. Appl. 11 (1981), 215–260, §2–§3.
-* H. Föllmer, A. Schied, *Stochastic Finance: An Introduction in Discrete Time*, 4th ed.,
+* H. Föllmer, A. Schied, _Stochastic Finance: An Introduction in Discrete Time_, 4th ed.,
   de Gruyter, 2016, §5.2.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.4.3.
 -/
 
@@ -76,13 +80,13 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P Q : Measure Ω} {v V c₀
 
 /-! ### Arbitrage -/
 
-/-- A trade with initial cost `v` and terminal wealth `V` is an **arbitrage** under `P` if it
-costs nothing almost surely, its terminal wealth is nonnegative almost surely, and its terminal
-wealth is positive with positive probability. -/
+/-- A trade with initial cost {lean}`v` and terminal wealth {lean}`V` is an *arbitrage* under
+{lean}`P` if it costs nothing almost surely, its terminal wealth is nonnegative almost surely, and
+its terminal wealth is positive with positive probability. -/
 def IsArbitrage (P : Measure Ω) (v V : Ω → ℝ) : Prop :=
   v =ᵐ[P] 0 ∧ 0 ≤ᵐ[P] V ∧ 0 < P {ω | 0 < V ω}
 
-/-- Unfolding lemma for `IsArbitrage`. -/
+/-- Unfolding lemma for {name}`IsArbitrage`. -/
 theorem isArbitrage_iff :
     IsArbitrage P v V ↔ v =ᵐ[P] 0 ∧ 0 ≤ᵐ[P] V ∧ 0 < P {ω | 0 < V ω} :=
   Iff.rfl
@@ -113,10 +117,10 @@ theorem isArbitrage_mul_iff (hc₀ : ∀ᵐ ω ∂P, c₀ ω ≠ 0) (hc : ∀ᵐ
     measure_congr hV']
   exact and_congr (Filter.eventually_congr hv) (and_congr_left' (Filter.eventually_congr hV))
 
-/-- **Arbitrage measured in bonds.** For a self-financing strategy `(a, b)` against a bond price
-`β` that is positive on `[τ 0, τ (n + 1)]`, an arbitrage from the initial cost to the terminal
-wealth is the same as an arbitrage from the discounted initial cost to the discounted initial cost
-plus the gains from the discounted stock `S / β`. -/
+/-- *Arbitrage measured in bonds.* For a self-financing strategy $`(a, b)` against a bond price
+{lean}`β` that is positive on {lean}`[τ 0, τ (n + 1)]`, an arbitrage from the initial cost to the
+terminal wealth is the same as an arbitrage from the discounted initial cost to the discounted
+initial cost plus the gains from the discounted stock $`S / \beta`. -/
 theorem IsSelfFinancing.isArbitrage_iff_discounted [LinearOrder ι] {τ : ℕ → ι} {n : ℕ}
     {a b : ℕ → Ω → ℝ} {S β : ι → Ω → ℝ} (h : IsSelfFinancing τ (n + 1) a b S β)
     (hτ : MonotoneOn τ (Set.Iic (n + 1)))
@@ -149,10 +153,10 @@ section Gains
 variable [LinearOrder ι] {ℱ : Filtration ι mΩ} {τ : ℕ → ι} {n k m : ℕ} {a : ℕ → Ω → ℝ}
   {X : ι → Ω → ℝ} [IsFiniteMeasure Q]
 
-/-- **Gains from trading a martingale form a martingale.** If `X` is a `Q`-martingale along the
-trading dates of a simple strategy whose holdings `a j` are chosen at `τ j` and whose trades have
-integrable gains, then for `k ≤ m ≤ n` the conditional expectation given `ℱ (τ k)` of the gains up
-to `τ m` is the gains up to `τ k`. -/
+/-- *Gains from trading a martingale form a martingale.* If {lean}`X` is a {lean}`Q`-martingale
+along the trading dates of a simple strategy whose holdings $`a(j)` are chosen at $`\tau j` and
+whose trades have integrable gains, then for $`k \le m \le n` the conditional expectation given
+{lean}`ℱ (τ k)` of the gains up to {lean}`τ m` is the gains up to {lean}`τ k`. -/
 theorem condExp_simpleGains (hτ : MonotoneOn τ (Set.Iic n))
     (hXm : ∀ j ≤ n, StronglyMeasurable[ℱ (τ j)] (X (τ j)))
     (hXi : ∀ j ≤ n, Integrable (X (τ j)) Q)
@@ -193,9 +197,9 @@ theorem condExp_simpleGains (hτ : MonotoneOn τ (Set.Iic n))
   rw [h₁, Pi.add_apply, h₂, condExp_of_stronglyMeasurable (ℱ.le _) hGk hGki, Finset.sum_apply,
     sum_eq_zero h₃, add_zero]
 
-/-- **Gains from trading a martingale have mean zero.** Under the hypotheses of
-`TauCeti.Finance.condExp_simpleGains`, the gains up to every trading date `τ m` have
-`Q`-expectation zero. -/
+/-- *Gains from trading a martingale have mean zero.* Under the hypotheses of
+{name}`TauCeti.Finance.condExp_simpleGains`, the gains up to every trading date {lean}`τ m` have
+{lean}`Q`-expectation zero. -/
 theorem integral_simpleGains (hτ : MonotoneOn τ (Set.Iic n))
     (hXm : ∀ j ≤ n, StronglyMeasurable[ℱ (τ j)] (X (τ j)))
     (hXi : ∀ j ≤ n, Integrable (X (τ j)) Q)
@@ -216,13 +220,13 @@ section SelfFinancing
 variable [LinearOrder ι] {ℱ : Filtration ι mΩ} {τ : ℕ → ι} {n k : ℕ} {a b : ℕ → Ω → ℝ}
   {S β : ι → Ω → ℝ} [IsFiniteMeasure Q]
 
-/-- **The discounted wealth process is a martingale.** Let the discounted stock price `S / β` be a
-`Q`-martingale along the trading dates of a self-financing simple strategy whose stock holdings
-`a j` are chosen at `τ j` and whose trades in the discounted stock have integrable gains, and let
-the discounted initial cost be integrable and known at `τ 0`. Then for every `k ≤ n` the discounted
-cost of the portfolio formed at `τ k` is the conditional expectation given `ℱ (τ k)` of the
-discounted terminal wealth. In particular the terminal wealth determines the wealth at every
-trading date. -/
+/-- *The discounted wealth process is a martingale.* Let the discounted stock price $`S / \beta` be
+a {lean}`Q`-martingale along the trading dates of a self-financing simple strategy whose stock
+holdings $`a(j)` are chosen at $`\tau j` and whose trades in the discounted stock have integrable
+gains, and let the discounted initial cost be integrable and known at {lean}`τ 0`. Then for every
+$`k \le n` the discounted cost of the portfolio formed at {lean}`τ k` is the conditional expectation
+given {lean}`ℱ (τ k)` of the discounted terminal wealth. In particular the terminal wealth
+determines the wealth at every trading date. -/
 theorem IsSelfFinancing.condExp_discounted_wealth (h : IsSelfFinancing τ (n + 1) a b S β)
     (hτ : MonotoneOn τ (Set.Iic (n + 1))) (hβ : ∀ t ∈ Set.Icc (τ 0) (τ (n + 1)), ∀ ω, β t ω ≠ 0)
     (hvm : StronglyMeasurable[ℱ (τ 0)]
@@ -257,11 +261,11 @@ theorem IsSelfFinancing.condExp_discounted_wealth (h : IsSelfFinancing τ (n + 1
     condExp_simpleGains hτ hXm hXi hX ha hint (by omega : k ≤ n + 1) le_rfl] with ω h₁ h₂
   rw [h₁, Pi.add_apply, Pi.add_apply, h₂, condExp_of_stronglyMeasurable (ℱ.le _) hvk hvi]
 
-/-- **No arbitrage under an equivalent martingale measure.** Let `Q` have the same null sets as
-`P`, let the bond price be positive and let the discounted stock price `S / β` be a `Q`-martingale
-along the trading dates. Then no self-financing simple strategy whose stock holdings `a j` are
-chosen at `τ j` and whose trades in the discounted stock have `Q`-integrable gains is an
-arbitrage under `P`. -/
+/-- *No arbitrage under an equivalent martingale measure.* Let {lean}`Q` have the same null sets as
+{lean}`P`, let the bond price be positive and let the discounted stock price $`S / \beta` be a
+{lean}`Q`-martingale along the trading dates. Then no self-financing simple strategy whose stock
+holdings $`a(j)` are chosen at $`\tau j` and whose trades in the discounted stock have
+{lean}`Q`-integrable gains is an arbitrage under {lean}`P`. -/
 theorem IsSelfFinancing.not_isArbitrage (hPQ : P ≪ Q) (hQP : Q ≪ P)
     (h : IsSelfFinancing τ (n + 1) a b S β) (hτ : MonotoneOn τ (Set.Iic (n + 1)))
     (hβ : ∀ t ∈ Set.Icc (τ 0) (τ (n + 1)), ∀ ω, 0 < β t ω)
@@ -300,10 +304,10 @@ open TauCeti.Finance
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P Q : Measure Ω} [Preorder ι]
   {ℱ : Filtration ι mΩ} {V N : ι → Ω → ℝ} {i j : ι}
 
-/-- **No arbitrage under an equivalent supermartingale measure.** If the wealth `V` of a strategy,
-measured in units of a numeraire `N` that is positive at the later date `j`, is a supermartingale
-under a measure `Q` equivalent to `P`, then trading from `i` to `j ≥ i` is not an arbitrage under
-`P`. -/
+/-- *No arbitrage under an equivalent supermartingale measure.* If the wealth {lean}`V` of a
+strategy, measured in units of a numeraire {lean}`N` that is positive at the later date {lean}`j`,
+is a supermartingale under a measure {lean}`Q` equivalent to {lean}`P`, then trading from {lean}`i`
+to $`j \ge i` is not an arbitrage under {lean}`P`. -/
 theorem Supermartingale.not_isArbitrage [SigmaFiniteFiltration Q ℱ]
     (hV : Supermartingale (V / N) ℱ Q) (hPQ : P ≪ Q) (hQP : Q ≪ P) (hN : ∀ᵐ ω ∂P, 0 < N j ω)
     (hij : i ≤ j) : ¬IsArbitrage P (V i) (V j) := fun h ↦ by

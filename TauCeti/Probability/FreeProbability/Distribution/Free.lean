@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.FreeProbability.Distribution.Basic
 public import TauCeti.Probability.FreeProbability.Variables
 
+set_option doc.verso true
+
 /-!
 # Joint distributions of free families
 
@@ -17,13 +19,13 @@ distribution exactly when their one-variable moments agree. Consequently, polyno
 expressions in free families have distributions independent of the chosen realization.
 
 The comparison pulls both functionals back to the same free algebra and uses
-`IsFreelyIndependentElements.eq_of_adjoin_range_eq_top`. No isomorphism between the ambient
-algebras, positivity, or traciality is required. Normalization is imposed separately, so the
-empty family is covered as well.
+{name (full := TauCeti.IsFreelyIndependentElements.eq_of_adjoin_range_eq_top)}`IsFreelyIndependentElements.eq_of_adjoin_range_eq_top`.
+No isomorphism between the ambient algebras, positivity, or traciality is required. Normalization is
+imposed separately, so the empty family is covered as well.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 5.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 5.
 -/
 
 public section

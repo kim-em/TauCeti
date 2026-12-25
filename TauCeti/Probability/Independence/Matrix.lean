@@ -11,6 +11,9 @@ public import TauCeti.Probability.HasLaw
 import Mathlib.LinearAlgebra.Matrix.RowCol
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Independence.DisjointBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product laws and independence for random matrices
@@ -22,8 +25,8 @@ independent rows, replacing a row by zero leaves a matrix independent of the rem
 is the form used when conditioning on all rows but one. Adding a constant matrix keeps the rows
 independent. The index types need not be finite.
 
-For finite index types, `TauCeti.Probability.hasLaw_map_pi_matrix_iff` characterizes reshaped
-product laws by entry independence and marginal laws.
+For finite index types, {forward}`TauCeti.Probability.hasLaw_map_pi_matrix_iff` characterizes
+reshaped product laws by entry independence and marginal laws.
 -/
 
 public section
@@ -109,7 +112,7 @@ theorem matrix_row {Ω m n R : Type*} [MeasurableSpace Ω]
     (TauCeti.measurePreserving_piCurry μ).hasLaw.comp hflat
   exact (TauCeti.Probability.hasLaw_pi_iff.mp hrows).1
 
-/-- Adding a constant matrix `M` to a random matrix with mutually independent rows leaves its
+/-- Adding a constant matrix {lean}`M` to a random matrix with mutually independent rows leaves its
 rows mutually independent, even for infinite index types. -/
 theorem row_add {Ω m n R : Type*} [MeasurableSpace Ω] [MeasurableSpace R] [Add R]
     [MeasurableAdd R] {P : Measure Ω} {X : Ω → Matrix m n R}

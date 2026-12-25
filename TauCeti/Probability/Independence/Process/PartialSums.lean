@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
 import TauCeti.Probability.Independence.DisjointBlocks
 
+set_option doc.verso true
+
 /-!
 # Independent increments of partial sums
 

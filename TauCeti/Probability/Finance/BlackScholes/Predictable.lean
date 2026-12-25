@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Probability.Process.Predictable.Basic
 public import TauCeti.Probability.Finance.BlackScholes.Hedge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predictable Black–Scholes delta hedges
 
 The stock and bond holdings of the Black–Scholes call and put delta hedges are predictable
 when evaluated along a predictable positive spot process. The statements use the
-existing spot derivative and `TauCeti.BlackScholes.hedgeBondHolding`, on the entire interval
+existing spot derivative and {name}`TauCeti.BlackScholes.hedgeBondHolding`, on the entire interval
 before maturity, and extend each holding by zero at and after maturity. No terminal limit of
 the delta is required, including at the strike. Continuous adapted spot processes satisfy the
 predictability assumption by
-`MeasureTheory.StronglyAdapted.isStronglyPredictable_of_continuous`.
+{name}`MeasureTheory.StronglyAdapted.isStronglyPredictable_of_continuous`.
 
 The bond price may be any deterministic Borel function; continuous positive bonds are a
 special case. These results supply predictable holdings for stochastic integration. They do
 not assert integrability or self-financing.
 
-The public theorems in `MeasureTheory.IsStronglyPredictable` are `deriv_callPrice_spot`,
-`deriv_putPrice_spot`, `hedgeBondHolding_callPrice`, and `hedgeBondHolding_putPrice`.
+The public theorems in {name}`MeasureTheory.IsStronglyPredictable` are
+{forward (full := MeasureTheory.IsStronglyPredictable.deriv_callPrice_spot)}`deriv_callPrice_spot`,
+{forward (full := MeasureTheory.IsStronglyPredictable.deriv_putPrice_spot)}`deriv_putPrice_spot`,
+{forward (full := MeasureTheory.IsStronglyPredictable.hedgeBondHolding_callPrice)}`hedgeBondHolding_callPrice`,
+and
+{forward (full := MeasureTheory.IsStronglyPredictable.hedgeBondHolding_putPrice)}`hedgeBondHolding_putPrice`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5.
 -/
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Detecting equality in law through inducing maps
 

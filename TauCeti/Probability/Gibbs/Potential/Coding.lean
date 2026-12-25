@@ -9,22 +9,28 @@ public import Mathlib.Probability.Independence.Basic
 public import TauCeti.Probability.Gibbs.Potential.SingleSite
 import TauCeti.Data.Finset.Update
 import TauCeti.MeasureTheory.Measure.PiWithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coding lemma for Gibbs distributions
 
-Let `Φ` be a nearest-neighbour potential (`TauCeti.Potential.IsNearestNeighbour`) for a graph `G`
-on the sites, with an a priori measure `ρ` on the spin space, and let `Λ` be a finite independent
-set of `G` (a *coding set*). Given the configuration `ω` outside `Λ`, the spins in `Λ` are
-independent under the Gibbs distribution `γ_Λ(· | ω)`, each with its single-site law
-`TauCeti.Potential.singleSiteLaw`: the Gibbs distribution in `Λ` is the image of the product of
-the single-site laws under `ζ ↦ ζ ω_{Λᶜ}`.
+Let $`\Phi` be a nearest-neighbour potential ({name}`TauCeti.Potential.IsNearestNeighbour`) for a
+graph $`G` on the sites, with an a priori measure $`\rho` on the spin space, and let $`\Lambda` be a
+finite independent set of $`G` (a _coding set_). Given the configuration $`\omega` outside
+$`\Lambda`, the spins in $`\Lambda` are independent under the Gibbs distribution
+$`\gamma_{\Lambda}(\cdot | \omega)`, each with its single-site law
+{name}`TauCeti.Potential.singleSiteLaw`: the Gibbs distribution in $`\Lambda` is the image of the
+product of the single-site laws under $`\zeta \mapsto \zeta \omega_{\Lambda^c}`.
 
-The reason is that a set with nonzero energy is a clique of `G` and meets `Λ` in at most one site,
-so `H_Λ(ζ ω_{Λᶜ}) = ∑_{i ∈ Λ} H_{{i}}(ζ_i ω_{-i})`
-(`TauCeti.Potential.IsNearestNeighbour.hamiltonian_updateFinset_eq_sum`). The Boltzmann weight
-factorises over the sites of `Λ`, hence so does the partition function, and the density of
-`γ_Λ(· | ω)` with respect to `ρ^Λ` is the product of the single-site densities.
+The reason is that a set with nonzero energy is a clique of $`G` and meets $`\Lambda` in at most one
+site, so
+$`H_{\Lambda}(\zeta \omega_{\Lambda^c}) = \sum_{i \in \Lambda} H_{\{i\}}(\zeta_i \omega_{-i})`
+({name}`TauCeti.Potential.IsNearestNeighbour.hamiltonian_updateFinset_eq_sum`). The Boltzmann weight
+factorises over the sites of $`\Lambda`, hence so does the partition function, and the density of
+$`\gamma_{\Lambda}(\cdot | \omega)` with respect to $`\rho^{\Lambda}` is the product of the
+single-site densities.
 
 This is the factorisation that the coding estimator of Besag rests on: on a coding set the
 conditional likelihood of the spins given the rest of the configuration is the product of the
@@ -32,22 +38,26 @@ single-site conditional likelihoods.
 
 ## Main statements
 
-* `TauCeti.Potential.partitionFunctionWith_eq_prod_of_isIndepSet`: `Z_Λ(ω) = ∏_{i ∈ Λ} Z_{{i}}(ω)`.
-* `TauCeti.Potential.gibbsDistributionWith_eq_map_pi_of_isIndepSet`: the coding lemma,
-  `γ_Λ(· | ω)` is the image of `∏_{i ∈ Λ} π_i(· | ω)` under `ζ ↦ ζ ω_{Λᶜ}`.
-* `TauCeti.Potential.map_restrict_gibbsDistributionWith_of_isIndepSet`: the joint law of the spins
-  in `Λ` under `γ_Λ(· | ω)` is the product of the single-site laws.
-* `TauCeti.Potential.iIndepFun_gibbsDistributionWith_of_isIndepSet` and
-  `TauCeti.Potential.map_eval_gibbsDistributionWith_of_isIndepSet`: the spins in `Λ` are
-  independent under `γ_Λ(· | ω)`, and the spin at `i ∈ Λ` has the single-site law at `i`.
-* `TauCeti.Potential.gibbsKernelWith_eq_map_pi_of_isIndepSet`: the coding lemma for the kernels
-  of the Gibbsian specification on the full shift.
+* {forward}`TauCeti.Potential.partitionFunctionWith_eq_prod_of_isIndepSet`:
+  $`Z_{\Lambda}(\omega) = \prod_{i \in \Lambda} Z_{\{i\}}(\omega)`.
+* {forward}`TauCeti.Potential.gibbsDistributionWith_eq_map_pi_of_isIndepSet`: the coding lemma,
+  $`\gamma_{\Lambda}(\cdot | \omega)` is the image of $`\prod_{i \in \Lambda} \pi_i(\cdot | \omega)`
+  under $`\zeta \mapsto \zeta \omega_{\Lambda^c}`.
+* {forward}`TauCeti.Potential.map_restrict_gibbsDistributionWith_of_isIndepSet`: the joint law of
+  the spins in $`\Lambda` under $`\gamma_{\Lambda}(\cdot | \omega)` is the product of the
+  single-site laws.
+* {forward}`TauCeti.Potential.iIndepFun_gibbsDistributionWith_of_isIndepSet` and
+  {forward}`TauCeti.Potential.map_eval_gibbsDistributionWith_of_isIndepSet`: the spins in $`\Lambda`
+  are independent under $`\gamma_{\Lambda}(\cdot | \omega)`, and the spin at $`i \in \Lambda` has
+  the single-site law at $`i`.
+* {forward}`TauCeti.Potential.gibbsKernelWith_eq_map_pi_of_isIndepSet`: the coding lemma for the
+  kernels of the Gibbsian specification on the full shift.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §6.1, p. 211.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer (2010), §5.4.3, p. 194.
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer (2010), §5.4.3, p. 194.
 -/
 
 public section
@@ -62,9 +72,9 @@ namespace TauCeti.Potential
 variable {I E : Type*} [MeasurableSpace E] [DecidableEq I] {Φ : Potential I E}
   {ρ : Measure E} {G : SimpleGraph I} {Λ : Finset I}
 
-/-- On an independent set, the Boltzmann weight `exp (-H_Λ(ζ ω_{Λᶜ}))` of an admissible
-nearest-neighbour potential is the product over `i ∈ Λ` of the single-site weights
-`exp (-H_{{i}}(ζ_i ω_{-i}))`. -/
+/-- On an independent set, the Boltzmann weight $`\exp (-H_{\Lambda}(\zeta \omega_{\Lambda^c}))` of
+an admissible nearest-neighbour potential is the product over $`i \in \Lambda` of the single-site
+weights $`\exp (-H_{\{i\}}(\zeta_i \omega_{-i}))`. -/
 private theorem ofReal_exp_neg_hamiltonian_updateFinset_eq_prod (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : I → E) (ζ : Λ → E) :
     ENNReal.ofReal (Real.exp (-Φ.hamiltonian Λ (updateFinset ω Λ ζ))) =
@@ -74,9 +84,9 @@ private theorem ofReal_exp_neg_hamiltonian_updateFinset_eq_prod (hΦ : Φ.IsAdmi
 
 variable [Countable I] (ρ) [SigmaFinite ρ]
 
-/-- **The partition function of an independent set factorises.** For an admissible
-nearest-neighbour potential and an independent set `Λ` of the graph,
-`Z_Λ(ω) = ∏_{i ∈ Λ} Z_{{i}}(ω)`. -/
+/-- *The partition function of an independent set factorises.* For an admissible
+nearest-neighbour potential and an independent set {lean}`Λ` of the graph,
+$`Z_{\Lambda}(\omega) = \prod_{i \in \Lambda} Z_{\{i\}}(\omega)`. -/
 theorem partitionFunctionWith_eq_prod_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : I → E) :
     Φ.partitionFunctionWith ρ Λ ω = ∏ i ∈ Λ, Φ.partitionFunctionWith ρ {i} ω := by
@@ -88,10 +98,11 @@ theorem partitionFunctionWith_eq_prod_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
 
 variable [NeZero ρ]
 
-/-- **The coding lemma.** For an admissible nearest-neighbour potential and a finite independent
-set `Λ` of the graph, the Gibbs distribution `γ_Λ(· | ω)` is the image of the product of the
-single-site laws `π_i(· | ω)`, `i ∈ Λ`, under `ζ ↦ ζ ω_{Λᶜ}`: given the configuration off `Λ`, the
-spins in `Λ` are independent with their single-site laws. -/
+/-- *The coding lemma.* For an admissible nearest-neighbour potential and a finite independent set
+{lean}`Λ` of the graph, the Gibbs distribution $`\gamma_{\Lambda}(\cdot | \omega)` is the image of
+the product of the single-site laws $`\pi_i(\cdot | \omega)`, $`i \in \Lambda`, under
+$`\zeta \mapsto \zeta \omega_{\Lambda^c}`: given the configuration off {lean}`Λ`, the spins in
+{lean}`Λ` are independent with their single-site laws. -/
 theorem gibbsDistributionWith_eq_map_pi_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : I → E) :
     Φ.gibbsDistributionWith ρ Λ ω =
@@ -124,9 +135,9 @@ theorem gibbsDistributionWith_eq_map_pi_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     ofReal_exp_neg_hamiltonian_updateFinset_eq_prod hΦ hnn hΛ, ← Finset.prod_mul_distrib]
   simp only [Pi.smul_apply, smul_eq_mul, w]
 
-/-- **The joint law of the spins in a coding set.** For an admissible nearest-neighbour potential
-and a finite independent set `Λ` of the graph, the spins in `Λ` have the product of the
-single-site laws as their joint law under `γ_Λ(· | ω)`. -/
+/-- *The joint law of the spins in a coding set.* For an admissible nearest-neighbour potential
+and a finite independent set {lean}`Λ` of the graph, the spins in {lean}`Λ` have the product of the
+single-site laws as their joint law under $`\gamma_{\Lambda}(\cdot | \omega)`. -/
 theorem map_restrict_gibbsDistributionWith_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : I → E) :
     (Φ.gibbsDistributionWith ρ Λ ω).map (Finset.restrict Λ) =
@@ -137,9 +148,9 @@ theorem map_restrict_gibbsDistributionWith_of_isIndepSet (hΦ : Φ.IsAdmissible 
     show Λ.restrict ∘ updateFinset ω Λ = id from funext fun ζ ↦ restrict_updateFinset ω ζ,
     Measure.map_id]
 
-/-- **The single-site marginal on a coding set.** For an admissible nearest-neighbour potential, a
-finite independent set `Λ` of the graph and `i ∈ Λ`, the spin at `i` has the single-site law at
-`i` under `γ_Λ(· | ω)`. -/
+/-- *The single-site marginal on a coding set.* For an admissible nearest-neighbour potential, a
+finite independent set {lean}`Λ` of the graph and $`i \in \Lambda`, the spin at {lean}`i` has the
+single-site law at {lean}`i` under $`\gamma_{\Lambda}(\cdot | \omega)`. -/
 theorem map_eval_gibbsDistributionWith_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : I → E) {i : I}
     (hi : i ∈ Λ) :
@@ -153,9 +164,9 @@ theorem map_eval_gibbsDistributionWith_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
       funext fun ζ ↦ updateFinset_apply_of_mem hi,
     (measurePreserving_eval (fun j : Λ ↦ Φ.singleSiteLaw ρ j ω) ⟨i, hi⟩).map_eq]
 
-/-- **Conditional independence on a coding set.** For an admissible nearest-neighbour potential
-and a finite independent set `Λ` of the graph, the spins at the sites of `Λ` are independent under
-`γ_Λ(· | ω)`. -/
+/-- *Conditional independence on a coding set.* For an admissible nearest-neighbour potential and a
+finite independent set {lean}`Λ` of the graph, the spins at the sites of {lean}`Λ` are independent
+under $`\gamma_{\Lambda}(\cdot | \omega)`. -/
 theorem iIndepFun_gibbsDistributionWith_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : I → E) :
     iIndepFun (fun (i : Λ) (x : I → E) ↦ x i) (Φ.gibbsDistributionWith ρ Λ ω) := by
@@ -166,9 +177,10 @@ theorem iIndepFun_gibbsDistributionWith_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
 
 variable (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace E]
 
-/-- **The coding lemma on the full shift.** For an admissible nearest-neighbour potential and a
-finite independent set `Λ` of the graph, the kernel `γ_Λ(· | ω)` of the Gibbsian specification is
-the image of the product of the single-site laws `π_i(· | ω)`, `i ∈ Λ`, under `ζ ↦ ζ ω_{Λᶜ}`. -/
+/-- *The coding lemma on the full shift.* For an admissible nearest-neighbour potential and a finite
+independent set {lean}`Λ` of the graph, the kernel $`\gamma_{\Lambda}(\cdot | \omega)` of the
+Gibbsian specification is the image of the product of the single-site laws $`\pi_i(\cdot | \omega)`,
+$`i \in \Lambda`, under $`\zeta \mapsto \zeta \omega_{\Lambda^c}`. -/
 theorem gibbsKernelWith_eq_map_pi_of_isIndepSet (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I)) (ω : (⊤ : Subshift Γ I E)) :
     gibbsKernelWith Γ hΦ Λ ω =

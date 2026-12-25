@@ -9,83 +9,90 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Probability.Process.Predictable.Basic
 public import TauCeti.Probability.Martingale.Basic
 public import TauCeti.Order.Interval.Set.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple trading strategies and the self-financing formula
 
-A market has a stock with price process `S` and a bond with price process `β`. A *simple
-strategy* trades only at finitely many dates `τ 0 ≤ τ 1 ≤ ⋯ ≤ τ n`: on the interval
-`(τ j, τ (j + 1)]` it holds `a j` shares of stock and `b j` shares of bond, chosen at time `τ j`.
-Only the dates `τ 0, …, τ n` matter, so monotonicity is assumed on indices up to `n` only.
-As a process, the stock holding is
+A market has a stock with price process $`S` and a bond with price process $`\beta`. A *simple
+strategy* trades only at finitely many dates $`\tau 0 \le \tau 1 \le \cdots \le \tau n`: on the
+interval $`(\tau j, \tau (j + 1)]` it holds $`a j` shares of stock and $`b j` shares of bond, chosen
+at time $`\tau j`. Only the dates $`\tau 0, \ldots, \tau n` matter, so monotonicity is assumed on
+indices up to $`n` only. As a process, the stock holding is
 
-`a_t = ∑_{j < n} a j · 1_{(τ j, τ (j + 1)]}(t)`  (`TauCeti.Finance.simpleHolding`),
+$`a_t = \sum_{j < n} a j \cdot 1_{(\tau j, \tau (j + 1)]}(t)`
+({forward}`TauCeti.Finance.simpleHolding`),
 
-which is predictable when each `a j` is `ℱ (τ j)`-measurable
-(`TauCeti.Finance.isStronglyPredictable_simpleHolding`). Its gains from trading in a price process
-`X` up to time `t` are the elementary integral
+which is predictable when each $`a j` is $`\mathcal{F} (\tau j)`-measurable
+({forward}`TauCeti.Finance.isStronglyPredictable_simpleHolding`). Its gains from trading in a price
+process $`X` up to time $`t` are the elementary integral
 
-`∫₀ᵗ a dX = ∑_{j < n} a j · (X (τ (j + 1) ⊓ t) - X (τ j ⊓ t))`  (`TauCeti.Finance.simpleGains`),
+$`\int_0^t a \, dX = \sum_{j < n} a j \cdot (X (\tau (j + 1) \sqcap t) - X (\tau j \sqcap t))`
+({forward}`TauCeti.Finance.simpleGains`),
 
-an adapted process when `X` is adapted and each `a j` is `ℱ (τ j)`-measurable
-(`TauCeti.Finance.stronglyAdapted_simpleGains`), and a martingale when moreover `X` is a
+an adapted process when $`X` is adapted and each $`a j` is $`\mathcal{F} (\tau j)`-measurable
+({forward}`TauCeti.Finance.stronglyAdapted_simpleGains`), and a martingale when moreover $`X` is a
 martingale and each trade has integrable gains at every time
-(`MeasureTheory.Martingale.simpleGains`), in particular when the positions are bounded
-(`MeasureTheory.Martingale.simpleGains_of_bdd`). At a rebalancing date the gains are the discrete
-transform `∑_{i < j} a i · (X (τ (i + 1)) - X (τ i))`
-(`TauCeti.Finance.simpleGains_apply_eq_sum`); so they are known at that date when `X` is known at
-each trading date (`TauCeti.Finance.stronglyMeasurable_simpleGains`), and integrable when each
-trade has integrable gains (`TauCeti.Finance.integrable_simpleGains`). After the last date they
-stay at their terminal value (`TauCeti.Finance.simpleGains_of_ge`); at any time `t` they are the
-discrete transform over the grid clipped at `t` (`TauCeti.Finance.simpleGains_eq_sum_ite_le`),
-and they have continuous paths along continuous price paths
-(`TauCeti.Finance.continuous_simpleGains`). When a real-time price path
-is the indefinite integral of a rate `X'`, as a deterministic bond is, the gains are the time
-integral `∫ a_u X'_u du` (`TauCeti.Finance.simpleGains_eq_integral`).
+({forward}`MeasureTheory.Martingale.simpleGains`), in particular when the positions are bounded
+({forward}`MeasureTheory.Martingale.simpleGains_of_bdd`). At a rebalancing date the gains are the
+discrete transform $`\sum_{i < j} a i \cdot (X (\tau (i + 1)) - X (\tau i))`
+({forward}`TauCeti.Finance.simpleGains_apply_eq_sum`); so they are known at that date when $`X` is
+known at each trading date ({forward}`TauCeti.Finance.stronglyMeasurable_simpleGains`), and
+integrable when each trade has integrable gains ({forward}`TauCeti.Finance.integrable_simpleGains`).
+After the last date they stay at their terminal value
+({forward}`TauCeti.Finance.simpleGains_of_ge`); at any time $`t` they are the discrete transform
+over the grid clipped at $`t` ({forward}`TauCeti.Finance.simpleGains_eq_sum_ite_le`), and they have
+continuous paths along continuous price paths ({forward}`TauCeti.Finance.continuous_simpleGains`).
+When a real-time price path is the indefinite integral of a rate $`X'`, as a deterministic bond is,
+the gains are the time integral $`\int a_u X'_u \, du`
+({forward}`TauCeti.Finance.simpleGains_eq_integral`).
 
-The strategy is *self-financing* (`TauCeti.Finance.IsSelfFinancing`) when every rebalancing is
-paid for by the old position: at each date `τ (j + 1)` with `j + 1 < n`, the new portfolio costs
-what the old one is worth, `a (j + 1) S + b (j + 1) β = a j S + b j β`. Equivalently, at the start
-of each interval the portfolio costs the initial cost plus the gains so far
-(`TauCeti.Finance.isSelfFinancing_iff_forall_lt`); in particular the final portfolio is worth the
-initial cost plus the total discrete gains at the last date
-(`TauCeti.Finance.IsSelfFinancing.terminal_wealth_eq`). For a strictly increasing partition, the
-**simple-strategy formula** says that self-financing holds exactly when the wealth
-`V_t = a_t S_t + b_t β_t` satisfies
+The strategy is _self-financing_ ({forward}`TauCeti.Finance.IsSelfFinancing`) when every rebalancing
+is paid for by the old position: at each date $`\tau (j + 1)` with $`j + 1 < n`, the new portfolio
+costs what the old one is worth, $`a (j + 1) S + b (j + 1) \beta = a j S + b j \beta`. Equivalently,
+at the start of each interval the portfolio costs the initial cost plus the gains so far
+({forward}`TauCeti.Finance.isSelfFinancing_iff_forall_lt`); in particular the final portfolio is
+worth the initial cost plus the total discrete gains at the last date
+({forward}`TauCeti.Finance.IsSelfFinancing.terminal_wealth_eq`). For a strictly increasing
+partition, the *simple-strategy formula* says that self-financing holds exactly when the wealth
+$`V_t = a_t S_t + b_t \beta_t` satisfies
 
-`V_t = V₀ + ∫₀ᵗ a dS + ∫₀ᵗ b dβ`  for all `t ∈ (τ 0, τ n]`,
+$`V_t = V_0 + \int_0^t a \, dS + \int_0^t b \, d\beta`  for all $`t \in (\tau 0, \tau n]`,
 
-where `V₀ = a 0 S (τ 0) + b 0 β (τ 0)` is the initial cost
-(`TauCeti.Finance.isSelfFinancing_iff_forall_mem_Ioc`). This is the continuous-time
+where $`V_0 = a 0 S (\tau 0) + b 0 \beta (\tau 0)` is the initial cost
+({forward}`TauCeti.Finance.isSelfFinancing_iff_forall_mem_Ioc`). This is the continuous-time
 self-financing equation, specialized to a simple strategy whose stochastic integrals are
 elementary sums. A variant with closed intervals needs only a monotone partition
-(`TauCeti.Finance.isSelfFinancing_iff_forall_mem_Icc`).
+({forward}`TauCeti.Finance.isSelfFinancing_iff_forall_mem_Icc`).
 
 Self-financing does not depend on the unit of account: multiplying both prices by a process that
-does not vanish at the rebalancing dates preserves it (`TauCeti.Finance.isSelfFinancing_mul_iff`).
-In particular, when the bond price does not vanish on `[τ 0, τ n]`, the discounted wealth of a
-self-financing strategy, measured in bond shares, is the initial discounted cost plus the gains
-from the discounted stock `S / β` alone (`TauCeti.Finance.isSelfFinancing_iff_discounted`); in
-particular so is its discounted terminal wealth
-(`TauCeti.Finance.IsSelfFinancing.discounted_terminal_wealth_eq`).
-The bond holding is therefore determined by the stock holding and the initial capital `v`: when
-the bond price does not vanish at the trading dates, `TauCeti.Finance.selfFinancingBond` completes
-any stock holding to a self-financing strategy of initial cost `v`, uniquely
-(`TauCeti.Finance.IsSelfFinancing.eq_selfFinancingBond`), and the completed bond holding is again
-chosen at the start of each interval (`TauCeti.Finance.stronglyMeasurable_selfFinancingBond`).
-Self-financing strategies are closed under sums and scaling (`TauCeti.Finance.IsSelfFinancing.add`,
-`TauCeti.Finance.IsSelfFinancing.smul`).
+does not vanish at the rebalancing dates preserves it
+({forward}`TauCeti.Finance.isSelfFinancing_mul_iff`). In particular, when the bond price does not
+vanish on $`[\tau 0, \tau n]`, the discounted wealth of a self-financing strategy, measured in bond
+shares, is the initial discounted cost plus the gains from the discounted stock $`S / \beta` alone
+({forward}`TauCeti.Finance.isSelfFinancing_iff_discounted`); in particular so is its discounted
+terminal wealth ({forward}`TauCeti.Finance.IsSelfFinancing.discounted_terminal_wealth_eq`). The bond
+holding is therefore determined by the stock holding and the initial capital $`v`: when the bond
+price does not vanish at the trading dates, {forward}`TauCeti.Finance.selfFinancingBond` completes
+any stock holding to a self-financing strategy of initial cost $`v`, uniquely
+({forward}`TauCeti.Finance.IsSelfFinancing.eq_selfFinancingBond`), and the completed bond holding is
+again chosen at the start of each interval
+({forward}`TauCeti.Finance.stronglyMeasurable_selfFinancingBond`). Self-financing strategies are
+closed under sums and scaling ({forward}`TauCeti.Finance.IsSelfFinancing.add`,
+{forward}`TauCeti.Finance.IsSelfFinancing.smul`).
 
-All identities here are pathwise, for every `ω`, and the time index is any linear order (the real
-line for `TauCeti.Finance.simpleGains_eq_integral`). The elementary integral is the value that the
-stochastic integral of a simple predictable integrand takes; approximation of general strategies
-by simple ones is not addressed here.
+All identities here are pathwise, for every $`\omega`, and the time index is any linear order (the
+real line for {forward}`TauCeti.Finance.simpleGains_eq_integral`). The elementary integral is the
+value that the stochastic integral of a simple predictable integrand takes; approximation of general
+strategies by simple ones is not addressed here.
 
 ## References
 
-* H. Föllmer, A. Schied, *Stochastic Finance: An Introduction in Discrete Time*, 4th ed.,
+* H. Föllmer, A. Schied, _Stochastic Finance: An Introduction in Discrete Time_, 4th ed.,
   de Gruyter, 2016, §5.1.
-* P. E. Protter, *Stochastic Integration and Differential Equations*, 2nd ed., Springer, 2005,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, 2nd ed., Springer, 2005,
   §II.2.
 -/
 
@@ -106,25 +113,25 @@ section Gains
 
 variable [LinearOrder ι]
 
-/-- The holding process of a simple strategy that holds `a j` units on the interval
-`(τ j, τ (j + 1)]`, for `j < n`, and nothing outside `(τ 0, τ n]`:
-`a_t = ∑_{j < n} a j · 1_{(τ j, τ (j + 1)]}(t)`. -/
+/-- The holding process of a simple strategy that holds $`a j` units on the interval
+$`(\tau j, \tau (j + 1)]`, for $`j < n`, and nothing outside $`(\tau 0, \tau n]`:
+$`a_t = \sum_{j < n} a j \cdot 1_{(\tau j, \tau (j + 1)]}(t)`. -/
 def simpleHolding (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → ℝ) (t : ι) (ω : Ω) : ℝ :=
   ∑ j ∈ range n, (Set.Ioc (τ j) (τ (j + 1))).indicator (fun _ ↦ a j ω) t
 
-/-- Unfolding lemma for `simpleHolding`. -/
+/-- Unfolding lemma for {name}`simpleHolding`. -/
 theorem simpleHolding_def (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → ℝ) (t : ι) (ω : Ω) :
     simpleHolding τ n a t ω =
       ∑ j ∈ range n, (Set.Ioc (τ j) (τ (j + 1))).indicator (fun _ ↦ a j ω) t :=
   (rfl)
 
-/-- The gains from trading a price process `X` with a simple strategy holding `a j` units on
-`(τ j, τ (j + 1)]`: the elementary integral
-`∫₀ᵗ a dX = ∑_{j < n} a j · (X (τ (j + 1) ⊓ t) - X (τ j ⊓ t))`. -/
+/-- The gains from trading a price process {lean}`X` with a simple strategy holding $`a j` units on
+$`(\tau j, \tau (j + 1)]`: the elementary integral
+$`\int_0^t a \, dX = \sum_{j < n} a j \cdot (X (\tau (j + 1) \sqcap t) - X (\tau j \sqcap t))`. -/
 def simpleGains (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → ℝ) (X : ι → Ω → ℝ) (t : ι) (ω : Ω) : ℝ :=
   ∑ j ∈ range n, a j ω * (X (min (τ (j + 1)) t) ω - X (min (τ j) t) ω)
 
-/-- Unfolding lemma for `simpleGains`. -/
+/-- Unfolding lemma for {name}`simpleGains`. -/
 theorem simpleGains_def (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → ℝ) (X : ι → Ω → ℝ) (t : ι) (ω : Ω) :
     simpleGains τ n a X t ω =
       ∑ j ∈ range n, a j ω * (X (min (τ (j + 1)) t) ω - X (min (τ j) t) ω) :=
@@ -156,7 +163,8 @@ theorem simpleGains_congr_price {X Y : ι → Ω → ℝ} (ω : Ω)
   have hj := mem_range.mp hj
   rw [hXY _ hj, hXY _ (by omega)]
 
-/-- Elementary holdings depend only on the dates up to `n` and the positions before `n`. -/
+/-- Elementary holdings depend only on the dates up to {lean}`n` and the positions before {lean}`n`.
+-/
 theorem simpleHolding_congr {τ ρ : ℕ → ι} {a b : ℕ → Ω → ℝ} {ω : Ω}
     (hτ : ∀ j ≤ n, τ j = ρ j) (ha : ∀ j < n, a j ω = b j ω) (t : ι) :
     simpleHolding τ n a t ω = simpleHolding ρ n b t ω := by
@@ -165,7 +173,7 @@ theorem simpleHolding_congr {τ ρ : ℕ → ι} {a b : ℕ → Ω → ℝ} {ω 
   have hj' := mem_range.mp hj
   rw [hτ j hj'.le, hτ (j + 1) hj', ha j hj']
 
-/-- Elementary gains depend only on the dates up to `n` and the positions before `n`. -/
+/-- Elementary gains depend only on the dates up to {lean}`n` and the positions before {lean}`n`. -/
 theorem simpleGains_congr {τ ρ : ℕ → ι} {a b : ℕ → Ω → ℝ} {ω : Ω}
     (hτ : ∀ j ≤ n, τ j = ρ j) (ha : ∀ j < n, a j ω = b j ω) (X : ι → Ω → ℝ) (t : ι) :
     simpleGains τ n a X t ω = simpleGains ρ n b X t ω := by
@@ -174,8 +182,8 @@ theorem simpleGains_congr {τ ρ : ℕ → ι} {a b : ℕ → Ω → ℝ} {ω : 
   have hj' := mem_range.mp hj
   rw [hτ j hj'.le, hτ (j + 1) hj', ha j hj']
 
-/-- On the interval `(τ j, τ (j + 1)]` of a partition monotone up to `n`, the simple holding is
-`a j`. -/
+/-- On the interval $`(\tau j, \tau (j + 1)]` of a partition monotone up to {lean}`n`, the simple
+holding is {lean}`a j`. -/
 theorem simpleHolding_of_mem_Ioc (hτ : MonotoneOn τ (Set.Iic n)) (hj : j < n)
     (ht : t ∈ Set.Ioc (τ j) (τ (j + 1))) (ω : Ω) : simpleHolding τ n a t ω = a j ω := by
   rw [simpleHolding_def, sum_eq_single_of_mem j (mem_range.2 hj), Set.indicator_of_mem ht]
@@ -183,7 +191,8 @@ theorem simpleHolding_of_mem_Ioc (hτ : MonotoneOn τ (Set.Iic n)) (hj : j < n)
   exact Set.indicator_of_notMem
     (hτ.notMem_Ioc_of_mem_Ioc_of_ne (mem_range.1 hi) hj hij ht) _
 
-/-- Outside `(τ 0, τ n]` a simple strategy over a partition monotone up to `n` holds nothing. -/
+/-- Outside $`(\tau 0, \tau n]` a simple strategy over a partition monotone up to {lean}`n` holds
+nothing. -/
 @[simp]
 theorem simpleHolding_of_notMem_Ioc (hτ : MonotoneOn τ (Set.Iic n))
     (ht : t ∉ Set.Ioc (τ 0) (τ n)) (ω : Ω) : simpleHolding τ n a t ω = 0 := by
@@ -191,8 +200,8 @@ theorem simpleHolding_of_notMem_Ioc (hτ : MonotoneOn τ (Set.Iic n))
   exact Set.Ioc_subset_Ioc (hτ (Nat.zero_le n) (mem_range.1 hi).le (Nat.zero_le i))
     (hτ (mem_range.1 hi) Set.self_mem_Iic (mem_range.1 hi)) hit
 
-/-- Over a partition monotone up to `n`, a simple strategy whose positions are bounded in norm
-by `C` at a sample point `ω` holds at most `max C 0` there at every time. -/
+/-- Over a partition monotone up to {lean}`n`, a simple strategy whose positions are bounded in norm
+by {lean}`C` at a sample point {lean}`ω` holds at most {lean}`max C 0` there at every time. -/
 theorem norm_simpleHolding_le (hτ : MonotoneOn τ (Set.Iic n)) (t : ι) (ω : Ω) {C : ℝ}
     (haC : ∀ j < n, ‖a j ω‖ ≤ C) :
     ‖simpleHolding τ n a t ω‖ ≤ max C 0 := by
@@ -202,7 +211,7 @@ theorem norm_simpleHolding_le (hτ : MonotoneOn τ (Set.Iic n)) (t : ι) (ω : �
     exact (haC j hj).trans (le_max_left _ _)
   · simp [simpleHolding_of_notMem_Ioc hτ ht]
 
-/-- The gains over a partition monotone up to `n` vanish up to its first date. -/
+/-- The gains over a partition monotone up to {lean}`n` vanish up to its first date. -/
 @[simp]
 theorem simpleGains_of_le (hτ : MonotoneOn τ (Set.Iic n)) (ht : t ≤ τ 0) (X : ι → Ω → ℝ)
     (ω : Ω) : simpleGains τ n a X t ω = 0 := by
@@ -211,7 +220,7 @@ theorem simpleGains_of_le (hτ : MonotoneOn τ (Set.Iic n)) (ht : t ≤ τ 0) (X
   have h₁ : t ≤ τ (i + 1) := ht.trans (hτ (Nat.zero_le n) (mem_range.1 hi) (Nat.zero_le _))
   simp [h₀, h₁]
 
-/-- After the last date of a partition monotone up to `n`, the gains stay at their terminal
+/-- After the last date of a partition monotone up to {lean}`n`, the gains stay at their terminal
 value. -/
 theorem simpleGains_of_ge (hτ : MonotoneOn τ (Set.Iic n)) (ht : τ n ≤ t) (X : ι → Ω → ℝ)
     (ω : Ω) : simpleGains τ n a X t ω = simpleGains τ n a X (τ n) ω := by
@@ -220,8 +229,9 @@ theorem simpleGains_of_ge (hτ : MonotoneOn τ (Set.Iic n)) (ht : τ n ≤ t) (X
   have h₁ : τ (i + 1) ≤ τ n := hτ (mem_range.1 hi) Set.self_mem_Iic (mem_range.1 hi)
   simp [h₀, h₁, h₀.trans ht, h₁.trans ht]
 
-/-- At time `t`, the gains over a partition monotone up to `n` are the discrete transform over
-the grid clipped at `t`, with the positions on intervals starting after `t` discarded. -/
+/-- At time {lean}`t`, the gains over a partition monotone up to {lean}`n` are the discrete
+transform over the grid clipped at {lean}`t`, with the positions on intervals starting after
+{lean}`t` discarded. -/
 theorem simpleGains_eq_sum_ite_le (hτ : MonotoneOn τ (Set.Iic n)) (X : ι → Ω → ℝ) (t : ι)
     (ω : Ω) :
     simpleGains τ n a X t ω = ∑ i ∈ range n, (if τ i ≤ t then a i else 0) ω *
@@ -248,8 +258,8 @@ theorem simpleGains_const (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → ℝ) (
     simpleGains τ n a (fun _ ↦ x) t ω = 0 := by
   simp [simpleGains_def]
 
-/-- Inside the interval `[τ j, τ (j + 1)]` of a partition monotone up to `n`, the gains grow by
-the position `a j` times the price change since `τ j`. -/
+/-- Inside the interval {lean}`[τ j, τ (j + 1)]` of a partition monotone up to {lean}`n`, the gains
+grow by the position {lean}`a j` times the price change since {lean}`τ j`. -/
 theorem simpleGains_of_mem_Icc (hτ : MonotoneOn τ (Set.Iic n)) (hj : j < n)
     (ht : t ∈ Set.Icc (τ j) (τ (j + 1))) (X : ι → Ω → ℝ) (ω : Ω) :
     simpleGains τ n a X t ω = simpleGains τ n a X (τ j) ω + a j ω * (X t ω - X (τ j) ω) := by
@@ -268,8 +278,8 @@ theorem simpleGains_of_mem_Icc (hτ : MonotoneOn τ (Set.Iic n)) (hj : j < n)
       have h₁ : τ (j + 1) ≤ τ (i + 1) := hτ hj (mem_range.1 hi) (Nat.succ_le_succ hij.le)
       simp [ht.2.trans h₀, ht.2.trans h₁, hjj.trans h₀, hjj.trans h₁]
 
-/-- At a rebalancing date `τ j`, `j ≤ n`, of a partition monotone up to `n`, the gains are the
-discrete transform `∑_{i < j} a i · (X (τ (i + 1)) - X (τ i))`. -/
+/-- At a rebalancing date {lean}`τ j`, $`j \le n`, of a partition monotone up to {lean}`n`, the
+gains are the discrete transform $`\sum_{i < j} a i \cdot (X (\tau (i + 1)) - X (\tau i))`. -/
 theorem simpleGains_apply_eq_sum (hτ : MonotoneOn τ (Set.Iic n)) (hj : j ≤ n) (X : ι → Ω → ℝ)
     (ω : Ω) :
     simpleGains τ n a X (τ j) ω = ∑ i ∈ range j, a i ω * (X (τ (i + 1)) ω - X (τ i) ω) := by
@@ -323,7 +333,8 @@ theorem simpleHolding_mul_left (τ : ℕ → ι) (n : ℕ) (ξ : Ω → ℝ) (a 
   refine sum_congr rfl fun j _ ↦ ?_
   by_cases ht : t ∈ Set.Ioc (τ j) (τ (j + 1)) <;> simp [ht]
 
-/-- Shifting every grid date up to `max (τ i) u` restricts `simpleHolding` to `(u, ∞)`. -/
+/-- Shifting every grid date up to $`\max(\tau(i), u)` restricts {name}`simpleHolding` to
+$`(u, \infty)`. -/
 theorem simpleHolding_max_eq (u : ι) (s : ι) (ω : Ω) :
     simpleHolding (fun i ↦ max (τ i) u) n a s ω =
       (Set.Ioi u).indicator (fun _ ↦ simpleHolding τ n a s ω) s := by
@@ -334,8 +345,8 @@ theorem simpleHolding_max_eq (u : ι) (s : ι) (ω : Ω) :
       fun ⟨h2, h1, h3⟩ ↦ ⟨⟨h1, h2⟩, Or.inl h3⟩⟩
   by_cases hs : u < s <;> simp [simpleHolding_def, Set.indicator_apply, hmem, hs]
 
-/-- Shifting every grid date up to `max (τ i) u` gives the post-`u` gains increment against any
-price path `X`. -/
+/-- Shifting every grid date up to $`\max(\tau(i), u)` gives the post-{lean}`u` gains increment
+against any price path {lean}`X`. -/
 theorem simpleGains_max_eq (u : ι) (X : ι → Ω → ℝ) (t : ι) (ω : Ω) :
     simpleGains (fun i ↦ max (τ i) u) n a X t ω =
       simpleGains τ n a X t ω - simpleGains τ n a X (min u t) ω := by
@@ -369,7 +380,7 @@ section Measurability
 
 variable {mΩ : MeasurableSpace Ω} {ℱ : Filtration ι mΩ}
 
-/-- A simple holding whose position on `(τ j, τ (j + 1)]` is chosen at time `τ j` is
+/-- A simple holding whose position on $`(\tau j, \tau (j + 1)]` is chosen at time $`\tau j` is
 predictable. -/
 theorem isStronglyPredictable_simpleHolding [OrderBot ι]
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j)) :
@@ -381,8 +392,8 @@ theorem isStronglyPredictable_simpleHolding [OrderBot ι]
   exact Finset.stronglyMeasurable_fun_sum _ fun j hj ↦
     ℱ.stronglyMeasurable_indicator_Ioc_predictable _ _ (ha j (mem_range.1 hj))
 
-/-- For every sample `ω`, a simple holding is measurable in time whenever its trading intervals
-are measurable. -/
+/-- For every sample {lean}`ω`, a simple holding is measurable in time whenever its trading
+intervals are measurable. -/
 theorem measurable_simpleHolding [MeasurableSpace ι]
     (hI : ∀ j < n, MeasurableSet (Set.Ioc (τ j) (τ (j + 1)))) (ω : Ω) :
     Measurable (fun t ↦ simpleHolding τ n a t ω) := by
@@ -390,8 +401,8 @@ theorem measurable_simpleHolding [MeasurableSpace ι]
   exact Finset.measurable_sum _ fun j hj ↦
     measurable_const.indicator (hI j (Finset.mem_range.mp hj))
 
-/-- The gains of a simple strategy over a partition monotone up to `n`, with each position chosen
-at the start of its interval, are adapted when the price is. -/
+/-- The gains of a simple strategy over a partition monotone up to {lean}`n`, with each position
+chosen at the start of its interval, are adapted when the price is. -/
 theorem stronglyAdapted_simpleGains (hτ : MonotoneOn τ (Set.Iic n))
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j)) (hX : StronglyAdapted ℱ X) :
     StronglyAdapted ℱ (simpleGains τ n a X) := by
@@ -408,8 +419,8 @@ theorem stronglyAdapted_simpleGains (hτ : MonotoneOn τ (Set.Iic n))
     rw [min_eq_right (ht.trans (hτ (mem_range.1 hj).le (mem_range.1 hj) (Nat.le_succ j))),
       min_eq_right ht, sub_self, mul_zero]
 
-/-- The gains of a simple strategy up to a trading date `τ m` are known at `τ m` when the traded
-price is known at each trading date and the holdings `a j` are chosen at `τ j`. -/
+/-- The gains of a simple strategy up to a trading date {lean}`τ m` are known at {lean}`τ m` when
+the traded price is known at each trading date and the holdings $`a j` are chosen at $`\tau j`. -/
 theorem stronglyMeasurable_simpleGains {m : ℕ} (hτ : MonotoneOn τ (Set.Iic n))
     (hXm : ∀ j ≤ n, StronglyMeasurable[ℱ (τ j)] (X (τ j)))
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j)) (hm : m ≤ n) :
@@ -421,8 +432,8 @@ theorem stronglyMeasurable_simpleGains {m : ℕ} (hτ : MonotoneOn τ (Set.Iic n
   exact ((ha i (him.trans hm)).mono (hle i (by omega))).mul
     (((hXm _ (him.trans hm)).mono (hle _ him)).sub ((hXm i (by omega)).mono (hle i (by omega))))
 
-/-- A position chosen at `τ j` and discarded when its interval starts after `t` is known at the
-clipped date `min (τ j) t`. -/
+/-- A position chosen at {lean}`τ j` and discarded when its interval starts after {lean}`t` is known
+at the clipped date {lean}`min (τ j) t`. -/
 theorem stronglyMeasurable_ite_le_min (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j))
     (t : ι) (hj : j < n) :
     StronglyMeasurable[ℱ (min (τ j) t)] (if τ j ≤ t then a j else 0) := by
@@ -439,10 +450,11 @@ theorem integrable_simpleGains {m : ℕ} {Q : Measure Ω} (hτ : MonotoneOn τ (
   simp_rw [funext (simpleGains_apply_eq_sum hτ hm X)]
   exact integrable_finsetSum _ fun i hi ↦ hint i ((mem_range.1 hi).trans_le hm)
 
-/-- **The gains of a simple strategy from trading a martingale form a martingale.** If `X` is a
-martingale, the position `a j` held on `(τ j, τ (j + 1)]` is chosen at time `τ j`, and the gains
-`a j · (X (τ (j + 1) ⊓ t) - X (τ j ⊓ t))` of each trade are integrable at every time `t`, then the
-elementary integral `t ↦ ∫₀ᵗ a dX` is a martingale. -/
+/-- *The gains of a simple strategy from trading a martingale form a martingale.* If {lean}`X` is a
+martingale, the position $`a j` held on $`(\tau j, \tau (j + 1)]` is chosen at time $`\tau j`, and
+the gains $`a j \cdot (X (\tau (j + 1) \sqcap t) - X (\tau j \sqcap t))` of each trade are
+integrable at every time $`t`, then the elementary integral $`t \mapsto \int_0^t a \, dX` is a
+martingale. -/
 theorem _root_.MeasureTheory.Martingale.simpleGains {Q : Measure Ω} [SigmaFiniteFiltration Q ℱ]
     (hX : Martingale X ℱ Q) (hτ : MonotoneOn τ (Set.Iic n))
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j))
@@ -481,11 +493,11 @@ end Gains
 
 /-! ### Gains along absolutely continuous price paths -/
 
-/-- If a real-time price path is the indefinite integral of a rate `X'` on `[a, t]`, so that
-`dX = X' du` there, the elementary integral of a simple strategy starting no earlier than `a` is
-the time integral `∫ₐᵗ b_u X'_u du` of its holding `b` against that rate. This is the case of a
-deterministic bond, or of a stock with zero volatility. The identity is pathwise: the hypotheses
-concern the single path `ω`. -/
+/-- If a real-time price path is the indefinite integral of a rate {lean}`X'` on $`[a, t]`, so that
+$`dX = X' \, du` there, the elementary integral of a simple strategy starting no earlier than
+{lean}`a` is the time integral $`\int_a^t b_u X'_u \, du` of its holding {lean}`b` against that
+rate. This is the case of a deterministic bond, or of a stock with zero volatility. The identity is
+pathwise: the hypotheses concern the single path {lean}`ω`. -/
 theorem simpleGains_eq_integral {τ : ℕ → ℝ} {X X' : ℝ → Ω → ℝ} {a t : ℝ}
     (hτ : MonotoneOn τ (Set.Iic n)) (ha : a ≤ τ 0) (ω : Ω)
     (hX' : IntegrableOn (X' · ω) (Set.Icc a t))
@@ -537,15 +549,15 @@ theorem simpleGains_eq_integral {τ : ℕ → ℝ} {X X' : ℝ → Ω → ℝ} {
 
 /-! ### Self-financing strategies -/
 
-/-- A simple strategy holding `a j` shares of stock and `b j` shares of bond on
-`(τ j, τ (j + 1)]` is **self-financing** for the prices `S` and `β` if every rebalancing is paid
-for by the old position: at each date `τ (j + 1)` with `j + 1 < n`, the new portfolio costs what
-the old one is worth. -/
+/-- A simple strategy holding $`a j` shares of stock and $`b j` shares of bond on
+$`(\tau j, \tau (j + 1)]` is *self-financing* for the prices {lean}`S` and {lean}`β` if every
+rebalancing is paid for by the old position: at each date $`\tau (j + 1)` with $`j + 1 < n`, the new
+portfolio costs what the old one is worth. -/
 def IsSelfFinancing (τ : ℕ → ι) (n : ℕ) (a b : ℕ → Ω → ℝ) (S β : ι → Ω → ℝ) : Prop :=
   ∀ j, j + 1 < n → ∀ ω, a (j + 1) ω * S (τ (j + 1)) ω + b (j + 1) ω * β (τ (j + 1)) ω =
     a j ω * S (τ (j + 1)) ω + b j ω * β (τ (j + 1)) ω
 
-/-- Unfolding lemma for `IsSelfFinancing`. -/
+/-- Unfolding lemma for {name}`IsSelfFinancing`. -/
 theorem isSelfFinancing_iff :
     IsSelfFinancing τ n a b S β ↔ ∀ j, j + 1 < n → ∀ ω,
       a (j + 1) ω * S (τ (j + 1)) ω + b (j + 1) ω * β (τ (j + 1)) ω =
@@ -572,9 +584,9 @@ theorem IsSelfFinancing.smul (h : IsSelfFinancing τ n a b S β) (c : ℝ) :
   simp only [Pi.smul_apply, smul_eq_mul]
   linear_combination c * h j hj ω
 
-/-- **The terminal wealth** of a self-financing strategy: the final portfolio `(a n, b n)`, valued
-at the last date `τ (n + 1)`, is worth the initial cost plus the discrete gains from trading the
-stock and the bond. -/
+/-- *The terminal wealth* of a self-financing strategy: the final portfolio {lean}`(a n, b n)`,
+valued at the last date {lean}`τ (n + 1)`, is worth the initial cost plus the discrete gains from
+trading the stock and the bond. -/
 theorem IsSelfFinancing.terminal_wealth_eq (h : IsSelfFinancing τ (n + 1) a b S β) (ω : Ω) :
     a n ω * S (τ (n + 1)) ω + b n ω * β (τ (n + 1)) ω =
       a 0 ω * S (τ 0) ω + b 0 ω * β (τ 0) ω +
@@ -587,7 +599,7 @@ theorem IsSelfFinancing.terminal_wealth_eq (h : IsSelfFinancing τ (n + 1) a b S
     linear_combination ih (fun j hj ω ↦ h j (by omega) ω) + h n (by omega) ω
 
 /-- Self-financing does not depend on the unit of account: multiplying both prices by a process
-that does not vanish at the rebalancing dates `τ (j + 1)`, `j + 1 < n`, preserves it. -/
+that does not vanish at the rebalancing dates $`\tau (j + 1)`, $`j + 1 < n`, preserves it. -/
 theorem isSelfFinancing_mul_iff (hN : ∀ j, j + 1 < n → ∀ ω, N (τ (j + 1)) ω ≠ 0) :
     IsSelfFinancing τ n a b (S * N) (β * N) ↔ IsSelfFinancing τ n a b S β := by
   refine forall₂_congr fun j hj ↦ forall_congr' fun ω ↦ ?_
@@ -605,8 +617,8 @@ section Formula
 
 variable [LinearOrder ι]
 
-/-- On `[τ j, τ (j + 1)]`, the wealth formula for the portfolio `(a j, b j)` reduces to its value
-at `τ j`. -/
+/-- On {lean}`[τ j, τ (j + 1)]`, the wealth formula for the portfolio {lean}`(a j, b j)` reduces to
+its value at {lean}`τ j`. -/
 private theorem wealth_eq_iff_of_mem_Icc (hτ : MonotoneOn τ (Set.Iic n)) (hj : j < n)
     (ht : t ∈ Set.Icc (τ j) (τ (j + 1))) (ω : Ω) :
     a j ω * S t ω + b j ω * β t ω = a 0 ω * S (τ 0) ω + b 0 ω * β (τ 0) ω +
@@ -616,9 +628,9 @@ private theorem wealth_eq_iff_of_mem_Icc (hτ : MonotoneOn τ (Set.Iic n)) (hj :
   rw [simpleGains_of_mem_Icc hτ hj ht, simpleGains_of_mem_Icc hτ hj ht]
   constructor <;> intro h <;> linarith
 
-/-- A strategy over a partition monotone up to `n` is self-financing exactly when each of its
-portfolios `(a j, b j)` costs, at the start `τ j` of its interval, the initial cost plus the gains
-so far. -/
+/-- A strategy over a partition monotone up to {lean}`n` is self-financing exactly when each of its
+portfolios $`(a j, b j)` costs, at the start $`\tau j` of its interval, the initial cost plus the
+gains so far. -/
 theorem isSelfFinancing_iff_forall_lt (hτ : MonotoneOn τ (Set.Iic n)) :
     IsSelfFinancing τ n a b S β ↔ ∀ j < n, ∀ ω,
       a j ω * S (τ j) ω + b j ω * β (τ j) ω = a 0 ω * S (τ 0) ω + b 0 ω * β (τ 0) ω +
@@ -643,9 +655,10 @@ theorem isSelfFinancing_iff_forall_lt (hτ : MonotoneOn τ (Set.Iic n)) :
     rw [step j hj a S ω, step j hj b β ω] at h₁
     linarith
 
-/-- **The simple-strategy formula**, closed-interval form: a strategy over a partition monotone up
-to `n` is self-financing exactly when, on each interval `[τ j, τ (j + 1)]`, the value of the
-portfolio `(a j, b j)` is the initial cost plus the gains from trading the stock and the bond. -/
+/-- *The simple-strategy formula*, closed-interval form: a strategy over a partition monotone up to
+{lean}`n` is self-financing exactly when, on each interval $`[\tau j, \tau (j + 1)]`, the value of
+the portfolio $`(a j, b j)` is the initial cost plus the gains from trading the stock and the bond.
+-/
 theorem isSelfFinancing_iff_forall_mem_Icc (hτ : MonotoneOn τ (Set.Iic n)) :
     IsSelfFinancing τ n a b S β ↔ ∀ j < n, ∀ ω, ∀ t ∈ Set.Icc (τ j) (τ (j + 1)),
       a j ω * S t ω + b j ω * β t ω = a 0 ω * S (τ 0) ω + b 0 ω * β (τ 0) ω +
@@ -656,10 +669,11 @@ theorem isSelfFinancing_iff_forall_mem_Icc (hτ : MonotoneOn τ (Set.Iic n)) :
   · have hjj : τ j ≤ τ (j + 1) := hτ hj.le hj (Nat.le_succ j)
     exact (wealth_eq_iff_of_mem_Icc hτ hj ⟨le_rfl, hjj⟩ ω).1 (h _ ⟨le_rfl, hjj⟩)
 
-/-- **The simple-strategy formula**: a strategy over a partition strictly increasing up to `n` is
-self-financing exactly when its wealth `V_t = a_t S_t + b_t β_t` satisfies
-`V_t = V₀ + ∫₀ᵗ a dS + ∫₀ᵗ b dβ` throughout `(τ 0, τ n]`, where `V₀ = a 0 S (τ 0) + b 0 β (τ 0)`
-is the initial cost and the integrals are the elementary gains. -/
+/-- *The simple-strategy formula*: a strategy over a partition strictly increasing up to {lean}`n`
+is self-financing exactly when its wealth $`V_t = a_t S_t + b_t \beta_t` satisfies
+$`V_t = V_0 + \int_0^t a \, dS + \int_0^t b \, d\beta` throughout $`(\tau 0, \tau n]`, where
+$`V_0 = a 0 S (\tau 0) + b 0 \beta (\tau 0)` is the initial cost and the integrals are the
+elementary gains. -/
 theorem isSelfFinancing_iff_forall_mem_Ioc (hτ : StrictMonoOn τ (Set.Iic n)) :
     IsSelfFinancing τ n a b S β ↔ ∀ ω, ∀ t ∈ Set.Ioc (τ 0) (τ n),
       simpleHolding τ n a t ω * S t ω + simpleHolding τ n b t ω * β t ω =
@@ -683,10 +697,11 @@ theorem isSelfFinancing_iff_forall_mem_Ioc (hτ : StrictMonoOn τ (Set.Iic n)) :
     exact (wealth_eq_iff_of_mem_Icc hτ.monotoneOn hj ht ω).2
       ((wealth_eq_iff_of_mem_Icc hτ.monotoneOn hj (Set.Ioc_subset_Icc_self hmem) ω).1 hend)
 
-/-- **The discounted simple-strategy formula**: when the bond price does not vanish on
-`[τ 0, τ n]`, a strategy over a partition monotone up to `n` is self-financing exactly when, on
-each interval `[τ j, τ (j + 1)]`, the discounted value of the portfolio `(a j, b j)` is the
-discounted initial cost plus the gains from trading the discounted stock `S / β`. -/
+/-- *The discounted simple-strategy formula*: when the bond price does not vanish on
+{lean}`[τ 0, τ n]`, a strategy over a partition monotone up to {lean}`n` is self-financing exactly
+when, on each interval $`[\tau j, \tau (j + 1)]`, the discounted value of the portfolio
+$`(a j, b j)` is the discounted initial cost plus the gains from trading the discounted stock
+$`S / \beta`. -/
 theorem isSelfFinancing_iff_discounted (hτ : MonotoneOn τ (Set.Iic n))
     (hβ : ∀ t ∈ Set.Icc (τ 0) (τ n), ∀ ω, β t ω ≠ 0) :
     IsSelfFinancing τ n a b S β ↔ ∀ j < n, ∀ ω, ∀ t ∈ Set.Icc (τ j) (τ (j + 1)),
@@ -712,10 +727,10 @@ theorem isSelfFinancing_iff_discounted (hτ : MonotoneOn τ (Set.Iic n))
   simp only [Pi.div_apply, add_div, mul_div_assoc, div_self (hβ t ht₀ ω),
     div_self (hβ _ (hdate 0 (Nat.zero_le n)) ω), mul_one, add_zero]
 
-/-- **The discounted terminal wealth** of a self-financing strategy, when the bond price does not
-vanish on `[τ 0, τ (n + 1)]`: the final portfolio `(a n, b n)`, valued at the last date
-`τ (n + 1)` in bond shares, is worth the discounted initial cost plus the gains from trading the
-discounted stock `S / β`. -/
+/-- *The discounted terminal wealth* of a self-financing strategy, when the bond price does not
+vanish on {lean}`[τ 0, τ (n + 1)]`: the final portfolio {lean}`(a n, b n)`, valued at the last date
+{lean}`τ (n + 1)` in bond shares, is worth the discounted initial cost plus the gains from trading
+the discounted stock $`S / \beta`. -/
 theorem IsSelfFinancing.discounted_terminal_wealth_eq (h : IsSelfFinancing τ (n + 1) a b S β)
     (hτ : MonotoneOn τ (Set.Iic (n + 1))) (hβ : ∀ t ∈ Set.Icc (τ 0) (τ (n + 1)), ∀ ω, β t ω ≠ 0)
     (ω : Ω) :
@@ -729,18 +744,18 @@ end Formula
 
 /-! ### The self-financing bond holding -/
 
-/-- The bond holding that completes the stock holding `a` to a self-financing strategy with
-initial cost `v`, when the bond price does not vanish at the trading dates: on
-`(τ j, τ (j + 1)]` it is the discounted wealth at `τ j`, namely the discounted initial capital plus
-the discrete gains from the discounted stock, minus the discounted value of the stock position
-`a j`. -/
+/-- The bond holding that completes the stock holding {lean}`a` to a self-financing strategy with
+initial cost {lean}`v`, when the bond price does not vanish at the trading dates: on
+$`(\tau j, \tau (j + 1)]` it is the discounted wealth at {lean}`τ j`, namely the discounted initial
+capital plus the discrete gains from the discounted stock, minus the discounted value of the stock
+position {lean}`a j`. -/
 def selfFinancingBond (τ : ℕ → ι) (v : Ω → ℝ) (a : ℕ → Ω → ℝ) (S β : ι → Ω → ℝ) (j : ℕ)
     (ω : Ω) : ℝ :=
   v ω / β (τ 0) ω +
       ∑ i ∈ range j, a i ω * (S (τ (i + 1)) ω / β (τ (i + 1)) ω - S (τ i) ω / β (τ i) ω) -
     a j ω * (S (τ j) ω / β (τ j) ω)
 
-/-- Unfolding lemma for `selfFinancingBond`. -/
+/-- Unfolding lemma for {name}`selfFinancingBond`. -/
 theorem selfFinancingBond_def (τ : ℕ → ι) (v : Ω → ℝ) (a : ℕ → Ω → ℝ) (S β : ι → Ω → ℝ)
     (j : ℕ) (ω : Ω) :
     selfFinancingBond τ v a S β j ω = v ω / β (τ 0) ω +
@@ -748,16 +763,16 @@ theorem selfFinancingBond_def (τ : ℕ → ι) (v : Ω → ℝ) (a : ℕ → Ω
       a j ω * (S (τ j) ω / β (τ j) ω) :=
   (rfl)
 
-/-- The strategy completed by `selfFinancingBond` costs `v` initially, when the initial bond price
-does not vanish. -/
+/-- The strategy completed by {name}`selfFinancingBond` costs {lean}`v` initially, when the initial
+bond price does not vanish. -/
 theorem mul_add_mul_selfFinancingBond_zero (hβ : ∀ ω, β (τ 0) ω ≠ 0) (ω : Ω) :
     a 0 ω * S (τ 0) ω + selfFinancingBond τ v a S β 0 ω * β (τ 0) ω = v ω := by
   rw [selfFinancingBond_def]
   field_simp [hβ ω]
   simp
 
-/-- The strategy completed by `selfFinancingBond` is self-financing, when the bond price does not
-vanish at the trading dates `τ j`, `j < n`. -/
+/-- The strategy completed by {name}`selfFinancingBond` is self-financing, when the bond price does
+not vanish at the trading dates {lean}`τ j`, $`j < n`. -/
 theorem isSelfFinancing_selfFinancingBond (hβ : ∀ j < n, ∀ ω, β (τ j) ω ≠ 0) :
     IsSelfFinancing τ n a (selfFinancingBond τ v a S β) S β := by
   intro j hj ω
@@ -765,9 +780,9 @@ theorem isSelfFinancing_selfFinancingBond (hβ : ∀ j < n, ∀ ω, β (τ j) ω
   field_simp [hβ j (by omega) ω, hβ (j + 1) hj ω, hβ 0 (by omega) ω]
   ring
 
-/-- A self-financing strategy with stock holding `a` and initial cost `v` has the bond holding
-`selfFinancingBond τ v a S β` on every interval `(τ j, τ (j + 1)]`, `j < n`, when the bond price
-does not vanish at the dates `τ 0, …, τ j`. -/
+/-- A self-financing strategy with stock holding {lean}`a` and initial cost {lean}`v` has the bond
+holding {lean}`selfFinancingBond τ v a S β` on every interval $`(\tau j, \tau (j + 1)]`, $`j < n`,
+when the bond price does not vanish at the dates $`\tau 0, \ldots, \tau j`. -/
 theorem IsSelfFinancing.eq_selfFinancingBond (h : IsSelfFinancing τ n a b S β)
     (hβ : ∀ i ≤ j, ∀ ω, β (τ i) ω ≠ 0) (hv : ∀ ω, a 0 ω * S (τ 0) ω + b 0 ω * β (τ 0) ω = v ω)
     (hj : j < n) (ω : Ω) : b j ω = selfFinancingBond τ v a S β j ω := by
@@ -784,7 +799,7 @@ theorem IsSelfFinancing.eq_selfFinancingBond (h : IsSelfFinancing τ n a b S β)
       β (τ (j + 1)) ω * ih (fun i hi ↦ hβ i (by omega)) (by omega)
 
 /-- The bond holding completing a stock holding chosen at the start of each interval is again
-chosen at the start of its interval, when the initial capital is known at `τ 0` and the prices
+chosen at the start of its interval, when the initial capital is known at {lean}`τ 0` and the prices
 are adapted. -/
 theorem stronglyMeasurable_selfFinancingBond [Preorder ι] {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ι mΩ}

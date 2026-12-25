@@ -11,81 +11,96 @@ public import TauCeti.MeasureTheory.Integral.ContinuousMap
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of a selfadjoint element in a C⋆-probability space
 
-Let `A` be a unital C⋆-algebra, `φ : A →ₚ[ℂ] ℂ` a positive linear functional and `a ∈ A`
-selfadjoint. The functional `f ↦ φ (f(a))` on real continuous functions on `spectrum ℝ a` is
-positive, because the continuous functional calculus sends nonnegative functions to positive
-elements. By the Riesz–Markov–Kakutani theorem it is integration against a unique finite Borel
-measure. Pushed forward to `ℝ`, this is the **law** (or distribution) `μ_a` of `a`:
+Let $`A` be a unital C⋆-algebra, $`\varphi` from $`A` to $`\mathbb{C}`, a positive linear functional
+and $`a \in A` selfadjoint. The functional $`f \mapsto \varphi (f(a))` on real continuous functions
+on $`\operatorname{spectrum}(\mathbb{R}, a)` is positive, because the continuous functional calculus
+sends nonnegative functions to positive elements. By the Riesz–Markov–Kakutani theorem it is
+integration against a unique finite Borel measure. Pushed forward to $`\mathbb{R}`, this is the
+*law* (or distribution) $`\mu_a` of $`a`:
 
-`φ (f(a)) = ∫ f dμ_a` for every `f` continuous on `spectrum ℝ a`.
+$`\varphi(f(a)) = \int f \, d\mu_a` for every $`f` continuous on
+$`\operatorname{spectrum}(\mathbb{R}, a)`.
 
-It is concentrated on the compact set `spectrum ℝ a`, has total mass `φ 1`, so it is a probability
-measure when `φ` is a state, and its moments are the moments `φ (a ^ n)` of `a`. The law turns
-statements about a single selfadjoint noncommutative random variable into statements about a
-compactly supported measure on the line, which is how free convolutions and free limit theorems
-are formulated analytically.
+It is concentrated on the compact set $`\operatorname{spectrum}(\mathbb{R}, a)`, has total mass
+$`\varphi 1`, so it is a probability measure when $`\varphi` is a state, and its moments are the
+moments $`\varphi (a^n)` of $`a`. The law turns statements about a single selfadjoint noncommutative
+random variable into statements about a compactly supported measure on the line, which is how free
+convolutions and free limit theorems are formulated analytically.
 
-Conversely, the law is determined by the moments: a compactly supported finite measure whose
-moments are the `φ (a ^ n)` is `μ_a`, so two selfadjoint elements, possibly in different
+Conversely, the law is determined by the moments: a compactly supported finite measure whose moments
+are the $`\varphi (a^n)` is $`\mu_a`, so two selfadjoint elements, possibly in different
 C⋆-algebras, have the same law exactly when they have the same moments. And every compactly
-supported finite measure `μ` on `ℝ` is a law, realized in a commutative C⋆-algebra: if `μ` is
-concentrated on the compact set `K`, it is the law of the coordinate `x ↦ x` in `C(K, ℂ)` with
-respect to integration against `μ` on `K`, which is a state when `μ` is a probability measure. So
-the laws of selfadjoint elements with respect to states are exactly the compactly supported
-probability measures on `ℝ`.
+supported finite measure $`\mu` on $`\mathbb{R}` is a law, realized in a commutative C⋆-algebra: if
+$`\mu` is concentrated on the compact set $`K`, it is the law of the coordinate $`x \mapsto x` in
+$`C(K, \mathbb{C})` with respect to integration against $`\mu` on $`K`, which is a state when $`\mu`
+is a probability measure. So the laws of selfadjoint elements with respect to states are exactly the
+compactly supported probability measures on $`\mathbb{R}`.
 
 ## Main declarations
 
-* `PositiveLinearMap.law φ a`: the law of `a` with respect to `φ`, a finite measure on `ℝ`; it is
-  the zero measure when `a` is not selfadjoint.
-* `PositiveLinearMap.ofReal_integral_law`: `∫ f dμ_a = φ (cfc f a)`.
-* `PositiveLinearMap.eq_law_iff`: `μ_a` is the only finite measure on `ℝ` with this property for
-  continuous `f`.
-* `PositiveLinearMap.law_compl_spectrum`: `μ_a` is concentrated on `spectrum ℝ a`.
-* `PositiveLinearMap.support_law_subset_spectrum`, `PositiveLinearMap.isCompact_support_law`:
-  the support of `μ_a` is a compact subset of `spectrum ℝ a`.
-* `PositiveLinearMap.integrable_law`: every `f` continuous on `spectrum ℝ a` is `μ_a`-integrable.
-* `PositiveLinearMap.isProbabilityMeasure_law`: `μ_a` is a probability measure when `φ 1 = 1`.
-* `PositiveLinearMap.ofReal_integral_pow_law`, `PositiveLinearMap.ofReal_integral_id_law`: the
-  moments of `μ_a` are `φ (a ^ n)`, and its mean is `φ a`.
-* `PositiveLinearMap.isSelfAdjoint_of_integral_id_law_ne_zero`,
-  `PositiveLinearMap.isUnit_apply_of_integral_id_law_ne_zero`: an element whose law has nonzero
-  mean is selfadjoint, with unit mean `φ a`.
-* `PositiveLinearMap.law_cfc`, `PositiveLinearMap.law_aeval`,
-  `PositiveLinearMap.law_smul_add_algebraMap`: the law of `g(a)`, of `p(a)` for a real
-  polynomial `p`, and of `r • a + c` is the pushforward of `μ_a` along `g`, `p` and `x ↦ r x + c`.
-* `PositiveLinearMap.eq_law_iff_forall_integral_pow`: a compactly supported finite measure is
-  `μ_a` exactly when its moments are the `φ (a ^ n)`.
-* `PositiveLinearMap.law_eq_law_iff_forall_apply_pow`: two selfadjoint elements have the same law
-  exactly when they have the same moments.
-* `PositiveLinearMap.law_integralPositiveLinearMap_realToRCLike`: in `C(X, ℂ)` for a compact
-  space `X`, the law of a real function `g` with respect to integration against `ν` is the
-  pushforward of `ν` along `g`.
-* `PositiveLinearMap.law_integralPositiveLinearMap_comap_restrict_id`: every finite measure on
-  `ℝ` concentrated on a compact set `K` is the law of the coordinate `x ↦ x` in `C(K, ℂ)`.
-* `IsSelfAdjoint.nonneg_of_spectrum_subset_support`: a selfadjoint element whose spectrum lies
-  in the support of a measure on `[0, ∞)` is positive.
+* {forward}`PositiveLinearMap.law` φ a: the law of $`a` with respect to $`\varphi`, a finite measure
+  on $`\mathbb{R}`; it is the zero measure when $`a` is not selfadjoint.
+* {forward}`PositiveLinearMap.ofReal_integral_law`:
+  $`\int f \, d\mu_a = \varphi(\operatorname{cfc}(f, a))`.
+* {forward}`PositiveLinearMap.eq_law_iff`: $`\mu_a` is the only finite measure on $`\mathbb{R}` with
+  this property for continuous $`f`.
+* {forward}`PositiveLinearMap.law_compl_spectrum`: $`\mu_a` is concentrated on
+  $`\operatorname{spectrum}(\mathbb{R}, a)`.
+* {forward}`PositiveLinearMap.support_law_subset_spectrum`,
+  {forward}`PositiveLinearMap.isCompact_support_law`: the support of $`\mu_a` is a compact subset of
+  $`\operatorname{spectrum}(\mathbb{R}, a)`.
+* {forward}`PositiveLinearMap.integrable_law`: every $`f` continuous on
+  $`\operatorname{spectrum}(\mathbb{R}, a)` is $`\mu_a`-integrable.
+* {forward}`PositiveLinearMap.isProbabilityMeasure_law`: $`\mu_a` is a probability measure when
+  $`\varphi 1 = 1`.
+* {forward}`PositiveLinearMap.ofReal_integral_pow_law`,
+  {forward}`PositiveLinearMap.ofReal_integral_id_law`: the moments of $`\mu_a` are $`\varphi (a^n)`,
+  and its mean is $`\varphi a`.
+* {forward}`PositiveLinearMap.isSelfAdjoint_of_integral_id_law_ne_zero`,
+  {forward}`PositiveLinearMap.isUnit_apply_of_integral_id_law_ne_zero`: an element whose law has
+  nonzero mean is selfadjoint, with unit mean $`\varphi a`.
+* {forward}`PositiveLinearMap.law_cfc`, {forward}`PositiveLinearMap.law_aeval`,
+  {forward}`PositiveLinearMap.law_smul_add_algebraMap`: the law of $`g(a)`, of $`p(a)` for a real
+  polynomial $`p`, and of $`r \cdot a + c` is the pushforward of $`\mu_a` along $`g`, $`p` and
+  $`x \mapsto r x + c`.
+* {forward}`PositiveLinearMap.eq_law_iff_forall_integral_pow`: a compactly supported finite measure
+  is $`\mu_a` exactly when its moments are the $`\varphi (a^n)`.
+* {forward}`PositiveLinearMap.law_eq_law_iff_forall_apply_pow`: two selfadjoint elements have the
+  same law exactly when they have the same moments.
+* {forward}`PositiveLinearMap.law_integralPositiveLinearMap_realToRCLike`: in $`C(X, \mathbb{C})`
+  for a compact space $`X`, the law of a real function $`g` with respect to integration against
+  $`\nu` is the pushforward of $`\nu` along $`g`.
+* {forward}`PositiveLinearMap.law_integralPositiveLinearMap_comap_restrict_id`: every finite measure
+  on $`\mathbb{R}` concentrated on a compact set $`K` is the law of the coordinate $`x \mapsto x` in
+  $`C(K, \mathbb{C})`.
+* {forward}`IsSelfAdjoint.nonneg_of_spectrum_subset_support`: a selfadjoint element whose spectrum
+  lies in the support of a measure on $`[0, \infty)` is positive.
 
 ## Implementation notes
 
-The construction follows `ContinuousLinearMap.diagMeasure` in
-`TauCeti/Analysis/InnerProductSpace/BorelCalculus/DiagonalMeasure.lean`, which applies the same
-Riesz–Markov–Kakutani step to a vector state of a normal operator on a Hilbert space.
+The construction follows
+{name (scope := "TauCeti.Analysis.InnerProductSpace.BorelCalculus.DiagonalMeasure")}`ContinuousLinearMap.diagMeasure`
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.BorelCalculus.DiagonalMeasure`, which
+applies the same Riesz–Markov–Kakutani step to a vector state of a normal operator on a Hilbert
+space.
 
-Moment determinacy is `TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support`, the
+Moment determinacy is {name}`TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support`, the
 Stone–Weierstrass argument on a compact set containing both supports. The realization in
-`C(X, ℂ)` is identified with the pushforward through its moments rather than through the
+$`C(X, \mathbb{C})` is identified with the pushforward through its moments rather than through the
 continuous functional calculus, so it uses only powers of the element.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, London Math. Soc.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, London Math. Soc.
   Lecture Note Ser. 335, Cambridge University Press (2006), Lecture 3.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, CRM Monograph Ser. 1,
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, CRM Monograph Ser. 1,
   Amer. Math. Soc. (1992), §1.1.
 -/
 
@@ -101,8 +116,9 @@ namespace PositiveLinearMap
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (φ : A →ₚ[ℂ] ℂ)
   {a : A}
 
-/-- The positive functional `g ↦ Re φ (g(a))` on real continuous functions on the spectrum of a
-selfadjoint element `a`, whose Riesz–Markov–Kakutani measure is the law of `a` on the spectrum. -/
+/-- The positive functional $`g \mapsto \operatorname{Re} \varphi (g(a))` on real continuous
+functions on the spectrum of a selfadjoint element {lean}`a`, whose Riesz–Markov–Kakutani measure is
+the law of {lean}`a` on the spectrum. -/
 private def lawFunctional (ha : IsSelfAdjoint a) : C_c(spectrum ℝ a, ℝ) →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀
     { toFun g := (φ (cfcHom ha g.toContinuousMap)).re
@@ -122,16 +138,17 @@ private def lawFunctional (ha : IsSelfAdjoint a) : C_c(spectrum ℝ a, ℝ) →�
         simpa using hg x
       exact (Complex.nonneg_iff.mp (φ.map_nonneg hT)).1
 
-/-- The law of a selfadjoint element on its spectrum, before pushing forward to `ℝ`. -/
+/-- The law of a selfadjoint element on its spectrum, before pushing forward to $`\mathbb{R}`. -/
 private def spectrumLaw (ha : IsSelfAdjoint a) : Measure (spectrum ℝ a) :=
   RealRMK.rieszMeasure (lawFunctional φ ha)
 
 open scoped Classical in
-/-- The **law** `μ_a` of an element `a` of a C⋆-algebra with respect to a positive linear
-functional `φ`: for selfadjoint `a`, the finite Borel measure on `ℝ`, concentrated on
-`spectrum ℝ a` (`law_compl_spectrum`), with `∫ f dμ_a = φ (cfc f a)` for every `f` continuous on
-the spectrum (`ofReal_integral_law`), and characterized by this property (`eq_law_iff`). For `a`
-not selfadjoint it is the zero measure (`law_of_not_isSelfAdjoint`). -/
+/-- The *law* $`\mu_a` of an element {lean}`a` of a C⋆-algebra with respect to a positive linear
+functional {lean}`φ`: for selfadjoint {lean}`a`, the finite Borel measure on $`\mathbb{R}`,
+concentrated on {lean}`spectrum ℝ a` ({forward}`law_compl_spectrum`), with
+$`\int f \, d\mu_a = \varphi(\operatorname{cfc}(f, a))` for every $`f` continuous on the spectrum
+({forward}`ofReal_integral_law`), and characterized by this property ({forward}`eq_law_iff`). For
+{lean}`a` not selfadjoint it is the zero measure ({forward}`law_of_not_isSelfAdjoint`). -/
 def law (φ : A →ₚ[ℂ] ℂ) (a : A) : Measure ℝ :=
   if ha : IsSelfAdjoint a then (spectrumLaw φ ha).map Subtype.val else 0
 
@@ -153,7 +170,7 @@ instance (a : A) : IsFiniteMeasure (law φ a) := by
   · rw [law_of_not_isSelfAdjoint φ ha]
     infer_instance
 
-/-- The law `μ_a` is concentrated on the spectrum of `a`. -/
+/-- The law $`\mu_a` is concentrated on the spectrum of {lean}`a`. -/
 @[simp]
 theorem law_compl_spectrum (a : A) : law φ a (spectrum ℝ a)ᶜ = 0 := by
   by_cases ha : IsSelfAdjoint a
@@ -162,32 +179,33 @@ theorem law_compl_spectrum (a : A) : law φ a (spectrum ℝ a)ᶜ = 0 := by
     simp
   · simp [law_of_not_isSelfAdjoint φ ha]
 
-/-- The law `μ_a` is concentrated on the spectrum of `a`, as a restriction. -/
+/-- The law $`\mu_a` is concentrated on the spectrum of {lean}`a`, as a restriction. -/
 @[simp]
 theorem restrict_spectrum_law (a : A) : (law φ a).restrict (spectrum ℝ a) = law φ a :=
   Measure.restrict_eq_self_of_ae_mem (ae_iff.mpr (law_compl_spectrum φ a))
 
-/-- The support of the law `μ_a` is contained in the spectrum of `a`. -/
+/-- The support of the law $`\mu_a` is contained in the spectrum of {lean}`a`. -/
 theorem support_law_subset_spectrum (a : A) : (law φ a).support ⊆ spectrum ℝ a :=
   Measure.support_subset_of_isClosed (spectrum.isClosed ℝ a) (mem_ae_iff.2 (law_compl_spectrum φ a))
 
-/-- The law `μ_a` has compact support. -/
+/-- The law $`\mu_a` has compact support. -/
 theorem isCompact_support_law (a : A) : IsCompact (law φ a).support :=
   (ContinuousFunctionalCalculus.isCompact_spectrum a).of_isClosed_subset Measure.isClosed_support
     (support_law_subset_spectrum φ a)
 
-/-- The law of a positive element is concentrated on `[0, ∞)`. -/
+/-- The law of a positive element is concentrated on $`[0, \infty)`. -/
 theorem ae_nonneg_law (ha : 0 ≤ a) : ∀ᵐ x ∂(law φ a), 0 ≤ x := by
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 (law_compl_spectrum φ a)] with x hx
   exact spectrum_nonneg_of_nonneg ha (by simpa using hx)
 
-/-- Every function continuous on the spectrum of `a` is integrable against the law `μ_a`. -/
+/-- Every function continuous on the spectrum of {lean}`a` is integrable against the law $`\mu_a`.
+-/
 theorem integrable_law (a : A) (f : ℝ → ℝ)
     (hf : ContinuousOn f (spectrum ℝ a) := by cfc_cont_tac) : Integrable f (law φ a) := by
   rw [← restrict_spectrum_law]
   exact hf.integrableOn_compact (ContinuousFunctionalCalculus.isCompact_spectrum a)
 
-/-- Every power `x ^ n` is integrable against the law `μ_a`. -/
+/-- Every power $`x^n` is integrable against the law $`\mu_a`. -/
 theorem integrable_pow_law (a : A) (n : ℕ) : Integrable (· ^ n) (law φ a) :=
   integrable_law φ a (· ^ n)
 
@@ -202,9 +220,9 @@ private lemma ofReal_integral_spectrumLaw (ha : IsSelfAdjoint a) (g : C(spectrum
     ((IsSelfAdjoint.all g).map (cfcHom ha)).map' φ
   exact Complex.conj_eq_iff_re.mp hsa.star_eq
 
-/-- Integration against the law `μ_a` of an element `a` computes `φ` on the continuous
-functional calculus: `∫ f dμ_a = φ (f(a))` for `f` continuous on the spectrum of `a`. For `a` not
-selfadjoint both sides vanish. -/
+/-- Integration against the law $`\mu_a` of an element {lean}`a` computes {lean}`φ` on the
+continuous functional calculus: $`\int f \, d\mu_a = \varphi(f(a))` for {lean}`f` continuous on the
+spectrum of {lean}`a`. For {lean}`a` not selfadjoint both sides vanish. -/
 theorem ofReal_integral_law (f : ℝ → ℝ)
     (hf : ContinuousOn f (spectrum ℝ a) := by cfc_cont_tac) :
     ((∫ x, f x ∂(law φ a) : ℝ) : ℂ) = φ (cfc f a) := by
@@ -216,8 +234,8 @@ theorem ofReal_integral_law (f : ℝ → ℝ)
   · simp [law_of_not_isSelfAdjoint φ ha, cfc_apply_of_not_predicate a ha]
 
 variable {φ} in
-/-- The law `μ_a` of an element `a` is the unique finite measure on `ℝ` that
-represents `f ↦ φ (f(a))` on continuous functions. -/
+/-- The law $`\mu_a` of an element {lean}`a` is the unique finite measure on $`\mathbb{R}` that
+represents $`f \mapsto \varphi (f(a))` on continuous functions. -/
 theorem eq_law_iff {μ : Measure ℝ} [IsFiniteMeasure μ] :
     μ = law φ a ↔
       ∀ f : ℝ → ℝ, Continuous f → ((∫ x, f x ∂μ : ℝ) : ℂ) = φ (cfc f a) := by
@@ -225,7 +243,7 @@ theorem eq_law_iff {μ : Measure ℝ} [IsFiniteMeasure μ] :
   refine Measure.ext_of_integral_eq_on_compactlySupported fun g ↦ Complex.ofReal_injective ?_
   rw [h g g.continuous, ofReal_integral_law φ g]
 
-/-- The total mass of the law of a selfadjoint element is `φ 1`. -/
+/-- The total mass of the law of a selfadjoint element is {lean}`φ 1`. -/
 theorem ofReal_law_real_univ (ha : IsSelfAdjoint a) :
     (((law φ a).real Set.univ : ℝ) : ℂ) = φ 1 := by
   simpa [cfc_const_one ℝ a] using ofReal_integral_law (a := a) φ (fun _ ↦ 1)
@@ -238,36 +256,37 @@ theorem isProbabilityMeasure_law (hφ : φ 1 = 1) (ha : IsSelfAdjoint a) :
   rw [hφ, Complex.ofReal_eq_one] at h
   rw [← ofReal_measureReal, h, ENNReal.ofReal_one]
 
-/-- The polynomial moments of the law of a selfadjoint element `a` are the corresponding values
-of `φ`: `∫ p dμ_a = φ (p(a))`. -/
+/-- The polynomial moments of the law of a selfadjoint element {lean}`a` are the corresponding
+values of {lean}`φ`: $`\int p \, d\mu_a = \varphi(p(a))`. -/
 theorem ofReal_integral_eval_law (ha : IsSelfAdjoint a) (p : ℝ[X]) :
     ((∫ x, p.eval x ∂(law φ a) : ℝ) : ℂ) = φ (aeval a p) := by
   rw [ofReal_integral_law φ (fun x ↦ p.eval x), cfc_polynomial p a]
 
-/-- The moments of the law of a selfadjoint element `a` are the moments of `a`:
-`∫ x ^ n dμ_a = φ (a ^ n)`. -/
+/-- The moments of the law of a selfadjoint element {lean}`a` are the moments of {lean}`a`:
+$`\int x^n \, d\mu_a = \varphi(a^n)`. -/
 theorem ofReal_integral_pow_law (ha : IsSelfAdjoint a) (n : ℕ) :
     ((∫ x, x ^ n ∂(law φ a) : ℝ) : ℂ) = φ (a ^ n) := by
   rw [ofReal_integral_law φ (· ^ n), cfc_pow_id a n]
 
-/-- The mean of the law of a selfadjoint element `a` is `φ a`: `∫ x dμ_a = φ a`. -/
+/-- The mean of the law of a selfadjoint element {lean}`a` is {lean}`φ a`:
+$`\int x \, d\mu_a = \varphi(a)`. -/
 theorem ofReal_integral_id_law (ha : IsSelfAdjoint a) :
     ((∫ x, x ∂(law φ a) : ℝ) : ℂ) = φ a := by
   simpa using ofReal_integral_pow_law φ ha 1
 
-/-- An element whose law has nonzero mean is selfadjoint: the law of any other element is `0`. -/
+/-- An element whose law has nonzero mean is selfadjoint: the law of any other element is $`0`. -/
 theorem isSelfAdjoint_of_integral_id_law_ne_zero (h : ∫ x, x ∂(law φ a) ≠ 0) :
     IsSelfAdjoint a := by
   by_contra ha
   simp [law_of_not_isSelfAdjoint φ ha] at h
 
-/-- An element whose law has nonzero mean has unit mean `φ a`. -/
+/-- An element whose law has nonzero mean has unit mean {lean}`φ a`. -/
 theorem isUnit_apply_of_integral_id_law_ne_zero (h : ∫ x, x ∂(law φ a) ≠ 0) : IsUnit (φ a) := by
   rw [← ofReal_integral_id_law φ (isSelfAdjoint_of_integral_id_law_ne_zero φ h)]
   simpa using h
 
-/-- The law of `g(a)`, for `a` selfadjoint and `g` continuous on its spectrum, is the
-pushforward of the law of `a` along `g`. -/
+/-- The law of $`g(a)`, for {lean}`a` selfadjoint and {lean}`g` continuous on its spectrum, is the
+pushforward of the law of {lean}`a` along {lean}`g`. -/
 theorem law_cfc (ha : IsSelfAdjoint a) (g : ℝ → ℝ)
     (hg : ContinuousOn g (spectrum ℝ a) := by cfc_cont_tac) :
     law φ (cfc g a) = (law φ a).map g := by
@@ -278,37 +297,37 @@ theorem law_cfc (ha : IsSelfAdjoint a) (g : ℝ → ℝ)
   rw [integral_map hgm hf.aestronglyMeasurable, ← cfc_comp f g a]
   exact ofReal_integral_law φ (f ∘ g) (hf.comp_continuousOn hg)
 
-/-- The law of `p(a)`, for `a` selfadjoint and `p` a real polynomial, is the pushforward of the
-law of `a` along `p`. -/
+/-- The law of $`p(a)`, for {lean}`a` selfadjoint and {lean}`p` a real polynomial, is the
+pushforward of the law of {lean}`a` along {lean}`p`. -/
 theorem law_aeval (ha : IsSelfAdjoint a) (p : ℝ[X]) :
     law φ (aeval a p) = (law φ a).map (fun x ↦ p.eval x) := by
   rw [← cfc_polynomial p a, law_cfc φ ha (fun x ↦ p.eval x)]
 
-/-- The law of the affine image `r • a + c` of a selfadjoint element `a` is the pushforward of
-the law of `a` along `x ↦ r * x + c`. -/
+/-- The law of the affine image $`r \cdot a + c` of a selfadjoint element {lean}`a` is the
+pushforward of the law of {lean}`a` along $`x \mapsto r \cdot x + c`. -/
 theorem law_smul_add_algebraMap (ha : IsSelfAdjoint a) (r c : ℝ) :
     law φ (r • a + algebraMap ℝ A c) = (law φ a).map (fun x ↦ r * x + c) := by
   rw [← cfc_const_mul_id r a, ← cfc_add_const c _ a, law_cfc φ ha (fun x ↦ r * x + c)]
 
-/-- The law of `r • a`, for a selfadjoint element `a`, is the pushforward of the law of `a` along
-`x ↦ r * x`. -/
+/-- The law of $`r \cdot a`, for a selfadjoint element {lean}`a`, is the pushforward of the law of
+{lean}`a` along $`x \mapsto r \cdot x`. -/
 theorem law_smul (ha : IsSelfAdjoint a) (r : ℝ) : law φ (r • a) = (law φ a).map (r * ·) := by
   simpa using law_smul_add_algebraMap φ ha r 0
 
-/-- The law of `a ^ n`, for a selfadjoint element `a`, is the pushforward of the law of `a` along
-`x ↦ x ^ n`. -/
+/-- The law of $`a^n`, for a selfadjoint element {lean}`a`, is the pushforward of the law of
+{lean}`a` along $`x \mapsto x^n`. -/
 theorem law_pow (ha : IsSelfAdjoint a) (n : ℕ) : law φ (a ^ n) = (law φ a).map (· ^ n) := by
   rw [← cfc_pow_id (R := ℝ) a n ha, law_cfc φ ha (· ^ n)]
 
-/-- If a selfadjoint element `a` has law `μ ∘ √⁻¹` for a measure `μ` concentrated on `[0, ∞)`,
-then `a ^ 2` has law `μ`. -/
+/-- If a selfadjoint element {lean}`a` has law $`\mu \circ \sqrt{\cdot}^{-1}` for a measure
+{lean}`μ` concentrated on $`[0, \infty)`, then $`a^2` has law {lean}`μ`. -/
 theorem law_sq_of_law_eq_map_sqrt (ha : IsSelfAdjoint a) {μ : Measure ℝ} (hμ₀ : ∀ᵐ x ∂μ, 0 ≤ x)
     (hlaw : law φ a = μ.map Real.sqrt) : law φ (a ^ 2) = μ := by
   rw [law_pow φ ha 2, hlaw, Measure.map_map (by fun_prop) Real.continuous_sqrt.measurable]
   conv_rhs => rw [← Measure.map_id (μ := μ)]
   exact Measure.map_congr (hμ₀.mono fun x hx => Real.sq_sqrt hx)
 
-/-- For a state `φ`, the law of a real scalar `c` is the point mass `δ_c`. -/
+/-- For a state {lean}`φ`, the law of a real scalar {lean}`c` is the point mass $`\delta_c`. -/
 theorem law_algebraMap (hφ : φ 1 = 1) (c : ℝ) : law φ (algebraMap ℝ A c) = Measure.dirac c := by
   have := isProbabilityMeasure_law φ hφ (IsSelfAdjoint.zero A)
   simpa [Measure.map_const] using law_smul_add_algebraMap φ (IsSelfAdjoint.zero A) 0 c
@@ -316,13 +335,13 @@ theorem law_algebraMap (hφ : φ 1 = 1) (c : ℝ) : law φ (algebraMap ℝ A c) 
 /-! ### Moment determinacy -/
 
 variable {φ} in
-/-- **Moment determinacy of the law.** A finite measure on `ℝ` concentrated on a compact set is
-the law `μ_a` of a selfadjoint element `a` exactly when its moments are the moments of `a`:
-`∫ x ^ n dμ = φ (a ^ n)` for every `n`.
+/-- *Moment determinacy of the law.* A finite measure on $`\mathbb{R}` concentrated on a compact set
+is the law $`\mu_a` of a selfadjoint element {lean}`a` exactly when its moments are the moments of
+{lean}`a`: $`\int x^n \, d\mu = \varphi(a^n)` for every $`n`.
 
-The support hypothesis cannot be dropped: the moments are Bochner integrals, which are `0` for
-non-integrable integrands, so a heavy-tailed `μ` can match the moments of `a` without being
-`μ_a`. -/
+The support hypothesis cannot be dropped: the moments are Bochner integrals, which are $`0` for
+non-integrable integrands, so a heavy-tailed {lean}`μ` can match the moments of {lean}`a` without
+being $`\mu_a`. -/
 theorem eq_law_iff_forall_integral_pow (ha : IsSelfAdjoint a) {μ : Measure ℝ} [IsFiniteMeasure μ]
     {K : Set ℝ} (hK : IsCompact K) (hμ : μ Kᶜ = 0) :
     μ = law φ a ↔ ∀ n : ℕ, ((∫ x, x ^ n ∂μ : ℝ) : ℂ) = φ (a ^ n) := by
@@ -336,7 +355,7 @@ theorem eq_law_iff_forall_integral_pow (ha : IsSelfAdjoint a) {μ : Measure ℝ}
 
 /-- Two selfadjoint elements, possibly in different C⋆-algebras and with respect to different
 positive functionals, have the same law exactly when they have the same moments:
-`μ_a = μ_b ↔ ∀ n, φ (a ^ n) = ψ (b ^ n)`. -/
+$`\mu_a = \mu_b \iff \forall n, \varphi(a^n) = \psi(b^n)`. -/
 theorem law_eq_law_iff_forall_apply_pow {B : Type*} [CStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] (ψ : B →ₚ[ℂ] ℂ) {b : B} (ha : IsSelfAdjoint a) (hb : IsSelfAdjoint b) :
     law φ a = law ψ b ↔ ∀ n : ℕ, φ (a ^ n) = ψ (b ^ n) := by
@@ -351,9 +370,9 @@ section Realization
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X]
 
-/-- In the commutative C⋆-algebra `C(X, ℂ)` of a compact space `X`, the law of a real continuous
-function `g` with respect to integration against a finite measure `ν` is the pushforward `ν ∘ g⁻¹`
-of `ν` along `g`. -/
+/-- In the commutative C⋆-algebra $`C(X, \mathbb{C})` of a compact space {name}`X`, the law of a
+real continuous function {lean}`g` with respect to integration against a finite measure {lean}`ν` is
+the pushforward $`\nu \circ g^{-1}` of {lean}`ν` along {lean}`g`. -/
 theorem law_integralPositiveLinearMap_realToRCLike (ν : Measure X) [IsFiniteMeasure ν]
     (g : C(X, ℝ)) :
     law (ContinuousMap.integralPositiveLinearMap ν) (g.realToRCLike ℂ) = ν.map g := by
@@ -366,10 +385,11 @@ theorem law_integralPositiveLinearMap_realToRCLike (ν : Measure X) [IsFiniteMea
       ContinuousMap.integralPositiveLinearMap_apply, ← integral_complex_ofReal]
     simp
 
-/-- **Realization of compactly supported laws.** A finite measure `μ` on `ℝ` concentrated on a
-compact set `K` is the law of the coordinate function `x ↦ x` in the commutative C⋆-algebra
-`C(K, ℂ)`, with respect to integration against `μ` on `K`. This functional is a state when `μ` is
-a probability measure (`ContinuousMap.integralPositiveLinearMap_one`). -/
+/-- *Realization of compactly supported laws.* A finite measure {lean}`μ` on $`\mathbb{R}`
+concentrated on a compact set {lean}`K` is the law of the coordinate function $`x \mapsto x` in the
+commutative C⋆-algebra $`C(K, \mathbb{C})`, with respect to integration against {lean}`μ` on
+{lean}`K`. This functional is a state when {lean}`μ` is a probability measure
+({name}`ContinuousMap.integralPositiveLinearMap_one`). -/
 theorem law_integralPositiveLinearMap_comap_restrict_id {K : Set ℝ} [CompactSpace K]
     {μ : Measure ℝ} [IsFiniteMeasure μ] (hμ : μ Kᶜ = 0) :
     law (ContinuousMap.integralPositiveLinearMap (μ.comap ((↑) : K → ℝ)))
@@ -384,8 +404,8 @@ end Realization
 end PositiveLinearMap
 
 /-- A selfadjoint element whose spectrum lies in the support of a measure concentrated on
-`[0, ∞)` is positive. With the law of the element in place of the measure, this is a converse to
-`PositiveLinearMap.ae_nonneg_law`. -/
+$`[0, \infty)` is positive. With the law of the element in place of the measure, this is a converse
+to {name}`PositiveLinearMap.ae_nonneg_law`. -/
 theorem IsSelfAdjoint.nonneg_of_spectrum_subset_support {A : Type*} [TopologicalSpace A] [Ring A]
     [StarRing A] [PartialOrder A] [StarOrderedRing A] [Algebra ℝ A]
     [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A} (ha : IsSelfAdjoint a)

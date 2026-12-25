@@ -11,34 +11,40 @@ public import TauCeti.Probability.Distributions.Gibbs.Basic
 public import TauCeti.Probability.Kernel.Glauber
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Probability.Distributions.Gibbs.Glauber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ising law of a finite graph
 
-Let `G` be a simple graph on a finite type `V`. A configuration `x : V → Bool` has the spin
-`TauCeti.spin x v`, equal to `-1` when `x v` is true and `1` otherwise. The Ising law
-`SimpleGraph.isingGibbs G β` at inverse temperature `β` is the Gibbs law `TauCeti.gibbs` of the
-Ising energy `TauCeti.ising (-(1 / 2) • G.adjMatrix ℝ) 0`, which counts each edge once. Its
-Glauber dynamics redraws the spin at a uniform vertex `v` with the probability
-`(1 + tanh (β * G.neighborSum x v)) / 2` of the spin `1`.
+Let $`G` be a simple graph on a finite type $`V`. A configuration
+$`x : V \to \operatorname{Bool}` has the spin {forward_lean}`TauCeti.spin x v`, equal to $`-1` when
+$`x(v)` is true and $`1` otherwise. The Ising law {forward}`SimpleGraph.isingGibbs` of $`G` at
+inverse temperature $`\beta` is the Gibbs law {name}`TauCeti.gibbs` of the Ising energy
+{name}`TauCeti.ising` with coupling matrix $`-(1/2)` times the real {name}`SimpleGraph.adjMatrix`
+of $`G` and field $`0`, which counts each edge once. Its Glauber dynamics
+redraws the spin at a uniform vertex $`v` with the probability
+$`(1 + \tanh(\beta \cdot \operatorname{neighborSum}(G, x, v))) / 2` of the spin $`1`.
 
 ## Main definitions
 
-* `SimpleGraph.isingGibbs`: the Ising law of a finite simple graph, with no external field.
+* {forward}`SimpleGraph.isingGibbs`: the Ising law of a finite simple graph, with no external field.
 
 ## Main statements
 
-* `SimpleGraph.isingGibbs_singleton_pos`: every configuration has positive mass.
-* `SimpleGraph.isingGibbs_singleton`: the mass of a configuration.
-* `SimpleGraph.cond_isingGibbs_pi_compl_singleton`: the conditional law of the spin at `v` given the
-  other spins, with the probability `(1 + tanh (β * G.neighborSum x v)) / 2` of the spin `1`.
-* `SimpleGraph.glauber_isingGibbs_apply`: **the heat-bath formula**. The Glauber dynamics of the
-  Ising law picks a uniform vertex `v` and gives it the spin `1` with probability
-  `(1 + tanh (β * G.neighborSum x v)) / 2`, for every real `β`.
+* {forward}`SimpleGraph.isingGibbs_singleton_pos`: every configuration has positive mass.
+* {forward}`SimpleGraph.isingGibbs_singleton`: the mass of a configuration.
+* {forward}`SimpleGraph.cond_isingGibbs_pi_compl_singleton`: the conditional law of the spin at $`v`
+  given the other spins, with the probability
+  $`(1 + \tanh(\beta \cdot \operatorname{neighborSum}(G, x, v))) / 2` of the spin $`1`.
+* {forward}`SimpleGraph.glauber_isingGibbs_apply`: *the heat-bath formula*. The Glauber dynamics of
+  the Ising law picks a uniform vertex $`v` and gives it the spin $`1` with probability
+  $`(1 + \tanh(\beta \cdot \operatorname{neighborSum}(G, x, v))) / 2`, for every real $`\beta`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov chains and mixing times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov chains and mixing times_,
   second edition, American Mathematical Society, 2017, Section 3.3.5 and (15.1).
 -/
 
@@ -53,9 +59,10 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 /-! ### The Ising law -/
 
-/-- The Ising law of a finite simple graph `G` at inverse temperature `β`, with no external
-field: the Gibbs law of the energy `ising (-(1 / 2) • A) 0`, where `A` is the adjacency matrix of
-`G`. It gives `x` a mass proportional to `exp (β * ∑ v, spin x v * G.neighborSum x v / 2)`. -/
+/-- The Ising law of a finite simple graph {lean}`G` at inverse temperature {lean}`β`, with no
+external field: the Gibbs law of the energy $`\operatorname{ising}(-(1 / 2) \cdot A, 0)`, where $`A`
+is the adjacency matrix of {lean}`G`. It gives $`x` a mass proportional to
+$`\exp(\beta \sum_v \operatorname{spin}(x, v) \cdot \operatorname{neighborSum}(G, x, v) / 2)`. -/
 noncomputable def isingGibbs [MeasurableSpace (V → Bool)] (β : ℝ) : Measure (V → Bool) :=
   gibbs (ising (-(1 / 2 : ℝ) • G.adjMatrix ℝ) 0) β
 
@@ -73,8 +80,8 @@ theorem isingGibbs_singleton_pos [MeasurableSpace (V → Bool)] (β : ℝ) (x : 
   gibbs_pos_of_mem _ β (Set.mem_singleton x)
 
 /-- The mass of a configuration under the Ising law: it is proportional to
-`exp (β * (∑ v, spin x v * G.neighborSum x v) / 2)`, the exponential of `β` times the sum over
-the edges of the products of the spins at their ends. -/
+{lean}`exp (β * (∑ v, spin x v * G.neighborSum x v) / 2)`, the exponential of {lean}`β` times the
+sum over the edges of the products of the spins at their ends. -/
 theorem isingGibbs_singleton [DecidableEq V] [MeasurableSpace (V → Bool)]
     [MeasurableSingletonClass (V → Bool)] (β : ℝ) (x : V → Bool) :
     G.isingGibbs β {x} = ENNReal.ofReal (exp (β * (∑ v, spin x v * G.neighborSum x v) / 2) /
@@ -87,9 +94,9 @@ theorem isingGibbs_singleton [DecidableEq V] [MeasurableSpace (V → Bool)]
 
 /-! ### The heat-bath formula -/
 
-/-- **The heat-bath probabilities.** Under the Ising law, given the spins off `v`, the spin at
-`v` is `1` with probability `(1 + tanh (β S(x, v))) / 2` and `-1` with probability
-`(1 - tanh (β S(x, v))) / 2`. -/
+/-- *The heat-bath probabilities.* Under the Ising law, given the spins off {lean}`v`, the spin at
+{lean}`v` is $`1` with probability $`(1 + \tanh(\beta S(x, v))) / 2` and $`-1` with probability
+$`(1 - \tanh(\beta S(x, v))) / 2`. -/
 theorem cond_isingGibbs_pi_compl_singleton [DecidableEq V]
     [MeasurableSpace (V → Bool)]
     [MeasurableSingletonClass (V → Bool)] (β : ℝ) (x : V → Bool) (v : V) :
@@ -109,10 +116,11 @@ theorem cond_isingGibbs_pi_compl_singleton [DecidableEq V]
   simp only [sigmoid_def, neg_sub, exp_sub]
   congr 3 <;> rw [one_add_div (exp_pos _).ne', inv_div, add_comm]
 
-/-- **The heat-bath formula**: the Glauber dynamics of the Ising law picks a uniform vertex `v`
-and gives it the spin `1` (the value `false`) with probability `(1 + tanh (β * S)) / 2` and the
-spin `-1` (the value `true`) with probability `(1 - tanh (β * S)) / 2`, where
-`S = G.neighborSum x v`. Every real `β` is allowed. -/
+/-- *The heat-bath formula*: the Glauber dynamics of the Ising law picks a uniform vertex $`v` and
+gives it the spin $`1` (the value {name}`false`) with probability
+{forward_lean}`(1 + tanh (β * S)) / 2` and the spin $`-1` (the value {name}`true`) with probability
+{forward_lean}`(1 - tanh (β * S)) / 2`, where $`S` is {forward_lean}`G.neighborSum x v`. Every real
+{lean}`β` is allowed. -/
 theorem glauber_isingGibbs_apply [DecidableEq V] [MeasurableSpace (V → Bool)]
     [MeasurableSingletonClass (V → Bool)] (β : ℝ) (x : V → Bool) :
     (G.isingGibbs β).glauber x = (Fintype.card V : ℝ≥0∞)⁻¹ • ∑ v : V,

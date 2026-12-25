@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Measure.AEMeasurable
 public import TauCeti.MeasureTheory.Measure.CharacteristicFunction.CramerWold
 public import TauCeti.Probability.IdentDistrib.Embedding
 
+set_option doc.verso true
+
 /-!
 # Identifying strongly measurable laws by scalar projections
 
@@ -21,7 +23,7 @@ both laws. This form of the Cramér–Wold device applies to prescribed weak lim
 
 ## References
 
-* H. Cramér and H. Wold, *Some theorems on distribution functions*, J. London Math. Soc. **11**
+* H. Cramér and H. Wold, _Some theorems on distribution functions_, J. London Math. Soc. *11*
   (1936), 290–294.
 -/
 

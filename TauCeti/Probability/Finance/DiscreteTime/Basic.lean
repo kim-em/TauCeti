@@ -7,28 +7,33 @@ module
 
 public import TauCeti.MeasureTheory.Function.L1Space.Finite
 public import TauCeti.Probability.Finance.Arbitrage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete-time markets with finitely many assets
 
-Holdings `H s` are chosen at time `s` and held over `(s, s + 1]`. The discounted gains
-`gains X H t` sum the elementary integrals `simpleGains` over the assets. They are also the
-sum of the scalar products of holdings with price increments. Gains are linear in holdings,
-known at the current trading date, and depend only on prices and holdings up to that date.
+Holdings $`H(s)` are chosen at time $`s` and held over $`(s, s + 1]`. The discounted gains
+{forward_lean (ns := TauCeti.Finance.NoArbitrage)}`gains X H t` sum the elementary integrals
+{name (full := TauCeti.Finance.simpleGains)}`simpleGains` over the assets. They are also the sum of
+the scalar products of holdings with price increments. Gains are linear in holdings, known at the
+current trading date, and depend only on prices and holdings up to that date.
 
-`NoArbitrage P ℱ X T` excludes adapted holdings whose terminal gains are an `IsArbitrage`
-of zero cost. Equivalently, every almost surely nonnegative terminal gain vanishes almost
-surely. The definition uses the null sets of `P`, so zero-mass states do not create arbitrage.
-No finiteness of the sample space or probability assumption is needed for this basic API.
+{forward_lean (ns := TauCeti.Finance.NoArbitrage)}`NoArbitrage P ℱ X T` excludes adapted holdings
+whose terminal gains are an {forward_lean (ns := TauCeti.Finance.NoArbitrage)}`IsArbitrage` of zero
+cost. Equivalently, every almost surely nonnegative terminal gain vanishes almost surely. The
+definition uses the null sets of $`P`, so zero-mass states do not create arbitrage. No finiteness of
+the sample space or probability assumption is needed for this basic API.
 
 On a finite sample space, the gains of adapted holdings in prices known at their dates are
-integrable under every finite measure (`TauCeti.Finance.integrable_gains`). Martingale measures
-and the pricing of attainable claims are in
-`TauCeti.Probability.Finance.DiscreteTime.MartingaleMeasure`.
+integrable under every finite measure ({forward}`TauCeti.Finance.integrable_gains`). Martingale
+measures and the pricing of attainable claims are in
+{module -checked}`TauCeti.Probability.Finance.DiscreteTime.MartingaleMeasure`.
 
 ## References
 
-* Christa Cuchiero, *Mathematical Finance in discrete time*, lecture notes, University of
+* Christa Cuchiero, _Mathematical Finance in discrete time_, lecture notes, University of
   Vienna, June 2016, Definition 2.2.1 and the discrete stochastic integral in §2.2.
 -/
 
@@ -42,8 +47,8 @@ namespace TauCeti.Finance
 
 variable {Ω : Type*} {d : ℕ}
 
-/-- Discounted gains of `d` assets up to time `t`. The holding `H s` is held over
-`(s, s + 1]`; each coordinate is Tau Ceti's elementary integral on the integer grid. -/
+/-- Discounted gains of {lean}`d` assets up to time {lean}`t`. The holding $`H(s)` is held over
+$`(s, s + 1]`; each coordinate is Tau Ceti's elementary integral on the integer grid. -/
 def gains (X H : ℕ → Ω → Fin d → ℝ) (t : ℕ) (ω : Ω) : ℝ :=
   ∑ i, simpleGains id t (fun s ω ↦ H s ω i) (fun s ω ↦ X s ω i) t ω
 
@@ -119,14 +124,14 @@ theorem gains_one_asset (X H : ℕ → Ω → Fin 1 → ℝ) (t : ℕ) (ω : Ω)
     gains X (H - K) t = gains X H t - gains X K t := by
   simp only [sub_eq_add_neg, gains_add, gains_neg]
 
-/-- Only holdings strictly before `t` affect the gains at `t`. -/
+/-- Only holdings strictly before {lean}`t` affect the gains at {lean}`t`. -/
 theorem gains_congr_holdings {X H K : ℕ → Ω → Fin d → ℝ} {t : ℕ}
     (h : ∀ s < t, H s = K s) : gains X H t = gains X K t := by
   ext ω
   simp only [gains_eq_sum]
   exact sum_congr rfl fun s hs ↦ by rw [h s (mem_range.mp hs)]
 
-/-- Only prices up to and including `t` affect the gains at `t`. -/
+/-- Only prices up to and including {lean}`t` affect the gains at {lean}`t`. -/
 theorem gains_congr_price {X Y H : ℕ → Ω → Fin d → ℝ} {t : ℕ}
     (h : ∀ s ≤ t, X s = Y s) : gains X H t = gains Y H t := by
   ext ω
@@ -134,7 +139,7 @@ theorem gains_congr_price {X Y H : ℕ → Ω → Fin d → ℝ} {t : ℕ}
   refine sum_congr rfl fun s hs ↦ ?_
   rw [h (s + 1) (mem_range.mp hs), h s (mem_range.mp hs).le]
 
-/-- Up to a horizon `T`, the gains are those of the prices stopped at `T`. -/
+/-- Up to a horizon {lean}`T`, the gains are those of the prices stopped at {lean}`T`. -/
 theorem gains_eq_gains_stopped (X H : ℕ → Ω → Fin d → ℝ) {t T : ℕ} (htT : t ≤ T) :
     gains X H t = gains (fun s ↦ X (min s T)) H t :=
   gains_congr_price fun s hs ↦ by rw [min_eq_left (hs.trans htT)]
@@ -149,8 +154,8 @@ theorem gains_ae_eq_zero_of_ae_eq {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   rw [gains_eq_sum]
   exact sum_eq_zero fun s hs ↦ by simp [hω s hs]
 
-/-- Up to a horizon `n`, the gains at `t ≤ n` are the elementary integrals of the strategy that
-trades at the dates `0, 1, …, n`, evaluated at `t`. -/
+/-- Up to a horizon {lean}`n`, the gains at $`t \le n` are the elementary integrals of the strategy
+that trades at the dates $`0, 1, \ldots, n`, evaluated at {lean}`t`. -/
 theorem gains_eq_sum_simpleGains (X H : ℕ → Ω → Fin d → ℝ) {t n : ℕ} (htn : t ≤ n) :
     gains X H t = ∑ i, simpleGains id n (fun s ω ↦ H s ω i) (fun s ω ↦ X s ω i) t := by
   ext ω
@@ -160,8 +165,8 @@ theorem gains_eq_sum_simpleGains (X H : ℕ → Ω → Fin d → ℝ) {t n : ℕ
       le_rfl _ ω).trans (simpleGains_apply_eq_sum (τ := id) (a := fun s ω ↦ H s ω i)
         (monotone_id.monotoneOn _) htn (fun s ω ↦ X s ω i) ω).symm
 
-/-- Up to `T`, gains equal the sum of the coordinatewise elementary integrals against
-the stopped prices, evaluated at `t`. -/
+/-- Up to {lean}`T`, gains equal the sum of the coordinatewise elementary integrals against
+the stopped prices, evaluated at {lean}`t`. -/
 theorem gains_eq_sum_simpleGains_stopped (X H : ℕ → Ω → Fin d → ℝ) {t T : ℕ} (ht : t ≤ T) :
     gains X H t = (∑ i, simpleGains id T (fun s ω ↦ H s ω i) (fun s ω ↦ X (min s T) ω i)) t := by
   rw [gains_eq_gains_stopped X H ht, gains_eq_sum_simpleGains _ _ ht, Finset.sum_apply]

@@ -10,28 +10,32 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 import TauCeti.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining independent information to a relative conditional expectation
 
-Let `m₁` and `m₂` be sub-σ-algebras of the ambient σ-algebra that are independent under `μ`, and
-let `m ≤ m₁`. If `f` is known to `m₁` and σ-integrable with respect to `m`, then a relative
-conditional expectation (`TauCeti.IsRelativeCondExp`) of `f` with respect to `m` is also one with
-respect to `m ⊔ m₂`. This is the analogue, for functions that are only integrable on the pieces of
-a countable `m`-measurable cover, of `ProbabilityTheory.Indep.condExp_sup_eq`. On each piece it
-follows from the comparison of set integrals
-`ProbabilityTheory.Indep.setIntegral_eq_of_measurableSet_sup`.
+Let $`m_1` and $`m_2` be sub-σ-algebras of the ambient σ-algebra that are independent under $`\mu`,
+and let $`m \le m_1`. If $`f` is known to $`m_1` and σ-integrable with respect to $`m`, then a
+relative conditional expectation ({name}`TauCeti.IsRelativeCondExp`) of $`f` with respect to $`m` is
+also one with respect to $`m \sqcup m_2`. This is the analogue, for functions that are only
+integrable on the pieces of a countable $`m`-measurable cover, of
+{name (scope := "TauCeti.Probability.Independence.CondExp")}`ProbabilityTheory.Indep.condExp_sup_eq`.
+On each piece it follows from the comparison of set integrals
+{name}`ProbabilityTheory.Indep.setIntegral_eq_of_measurableSet_sup`.
 
 ## Main declarations
 
-* `TauCeti.IsRelativeCondExp.sup_of_indep`: adjoining independent information does not change a
-  relative conditional expectation.
+* {forward}`TauCeti.IsRelativeCondExp.sup_of_indep`: adjoining independent information does not
+  change a relative conditional expectation.
 
 ## References
 
-* D. Williams, *Probability with Martingales*, Cambridge University Press, 1991, §9.7(k)
+* D. Williams, _Probability with Martingales_, Cambridge University Press, 1991, §9.7(k)
   (dropping an independent σ-algebra from the conditioning).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Chapter 2 (conditional expectations of Banach-valued functions).
 -/
 
@@ -44,12 +48,13 @@ namespace TauCeti.IsRelativeCondExp
 variable {Ω E : Type*} {m m₁ m₂ mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Adjoining independent information to a relative conditional expectation.** Let `m₁` and
-`m₂` be sub-σ-algebras of the ambient σ-algebra that are independent under `μ`, and let
-`m ≤ m₁`. Let `f` be σ-integrable with respect to `m` and almost everywhere strongly
-`m₁`-measurable, with relative conditional expectation `g` with respect to `m`. Then `g` is also a
-relative conditional expectation of `f` with respect to `m ⊔ m₂`. One may take `m₁ = σ(f₀) ⊔ m`
-for a strongly measurable representative `f₀` of `f`. -/
+/-- *Adjoining independent information to a relative conditional expectation.* Let {lean}`m₁` and
+{lean}`m₂` be sub-σ-algebras of the ambient σ-algebra that are independent under {lean}`μ`, and let
+$`m \le m_1`. Let {lean}`f` be σ-integrable with respect to {lean}`m` and almost everywhere strongly
+{lean}`m₁`-measurable, with relative conditional expectation {lean}`g` with respect to {lean}`m`.
+Then {lean}`g` is also a relative conditional expectation of {lean}`f` with respect to
+$`m \sqcup m_2`. One may take $`m_1 = \sigma(f_0) \sqcup m` for a strongly measurable representative
+$`f_0` of {lean}`f`. -/
 theorem sup_of_indep {hm : m ≤ mΩ} {f g : Ω → E}
     (h : IsRelativeCondExp hm μ f g) (hf : SigmaIntegrable m f μ) (hind : Indep m₁ m₂ μ)
     (hm₁ : m ≤ m₁) (h₁ : m₁ ≤ mΩ) (h₂ : m₂ ≤ mΩ) (hfm : AEStronglyMeasurable[m₁] f μ) :

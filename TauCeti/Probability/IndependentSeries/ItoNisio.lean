@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.IndependentSeries.LevyEquivalence
 public import TauCeti.Probability.IndependentSeries.TightConvergence
 
+set_option doc.verso true
+
 /-!
 # The Itô–Nisio theorem for independent symmetric series
 
@@ -28,8 +30,8 @@ convergence in probability. Lévy's equivalence theorem upgrades it to almost su
 ## References
 
 * K. Itô and M. Nisio, *On the convergence of sums of independent Banach space valued
-  random variables*, Osaka J. Math. **5** (1968), 35–48, Theorems 3.1 and 4.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+  random variables*, Osaka J. Math. *5* (1968), 35–48, Theorems 3.1 and 4.1.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 6.4.5.
 -/
 
@@ -44,7 +46,7 @@ namespace ProbabilityTheory.iIndepFun
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure Ω} {Z : ℕ → Ω → E} {S : Ω → E}
 
-/-- **Itô–Nisio, convergence in probability.** Independent symmetric partial sums converge
+/-- *Itô–Nisio, convergence in probability.* Independent symmetric partial sums converge
 in probability to a specified a.e. strongly measurable vector exactly when every continuous
 real linear functional converges in probability to its evaluation at that vector.
 The target normed space need not be complete. -/
@@ -58,7 +60,7 @@ theorem tendstoInMeasure_partialSum_iff_dual
   refine ⟨fun h L ↦ h.uniformContinuous_comp L.uniformContinuous, fun hc ↦ ?_⟩
   exact hi.tendstoInMeasure_partialSum_of_dual hZ hs hS hc
 
-/-- **Itô–Nisio, almost sure convergence versus scalar convergence in probability.**
+/-- *Itô–Nisio, almost sure convergence versus scalar convergence in probability.*
 The scalar exceptional sets and rates may depend on the continuous linear functional. -/
 theorem ae_tendsto_partialSum_iff_dual_tendstoInMeasure
     (hi : iIndepFun Z μ) (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
@@ -73,7 +75,7 @@ theorem ae_tendsto_partialSum_iff_dual_tendstoInMeasure
     (fun n ↦ aestronglyMeasurable_partialSum (fun i _ ↦ hZ i)),
     hi.ae_tendsto_partialSum_of_tendstoInMeasure_of_aestronglyMeasurable hZ⟩
 
-/-- **Itô–Nisio, almost sure scalar tests.** Almost sure norm convergence of independent
+/-- *Itô–Nisio, almost sure scalar tests.* Almost sure norm convergence of independent
 symmetric partial sums to one specified random vector is equivalent to almost sure
 convergence to its evaluation separately for each continuous real linear functional. -/
 theorem ae_tendsto_partialSum_iff_dual_ae_tendsto

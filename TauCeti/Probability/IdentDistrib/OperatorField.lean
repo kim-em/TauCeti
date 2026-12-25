@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.IdentDistrib.Borel
 public import Mathlib.Analysis.Normed.Operator.Prod
 
+set_option doc.verso true
+
 /-!
 # Predictable operator fields preserve conditional laws
 
@@ -25,7 +27,7 @@ without imposing separability on the input or output Banach space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, pp. 319–328.
 -/
 

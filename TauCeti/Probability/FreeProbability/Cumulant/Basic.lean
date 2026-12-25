@@ -9,89 +9,103 @@ public import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 public import TauCeti.Combinatorics.NoncrossingPartition.Interval
 public import TauCeti.Data.Finset.Sort
 import TauCeti.Algebra.BigOperators.Group.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cumulants
 
-Let `φ : A → R` be a function on a monoid `A` (in free probability, a linear functional on an
-algebra `A`, used through its coercion to a function), and let `a : α → A` assign an element of
-`A` to each position of a linear order `α`. For a finite set `s` of positions and a finite
-partition `P` of `s`, the *block moment* `φ_P(a)` is the product over the parts `B` of `P` of the
-moments `φ (a_{b₁} * ⋯ * a_{bₖ})`, where `b₁ < ⋯ < bₖ` lists `B` in increasing order.
+Let $`\varphi : A \to R` be a function on a monoid $`A` (in free probability, a linear functional on
+an algebra $`A`, used through its coercion to a function), and let $`a : \alpha \to A` assign an
+element of $`A` to each position of a linear order $`\alpha`. For a finite set $`s` of positions and
+a finite partition $`P` of $`s`, the _block moment_ $`\varphi_P(a)` is the product over the parts
+$`B` of $`P` of the moments $`\varphi(a_{b_1} \cdot \cdots \cdot a_{b_k})`, where
+$`b_1 < \cdots < b_k` lists $`B` in increasing order.
 
-The *free cumulants* are obtained from the block moments by Möbius inversion on the lattice
-`NC(s)` of noncrossing partitions of `s`: for `π ∈ NC(s)`,
-`κ_π(a) = ∑_{σ ≤ π} μ(σ, π) φ_σ(a)`, where `μ` is the Möbius function of `NC(s)`, and the free
-cumulant of the word `(a_i)_{i ∈ s}` is `κ_s(a) = κ_{1_s}(a)` for the partition `1_s` of `s` into
-one part. Equivalently, the cumulants are the unique family satisfying the moment–cumulant formula
-`φ_π(a) = ∑_{σ ≤ π} κ_σ(a)`; in particular, for nonempty `s`,
-`φ (a_{i₁} * ⋯ * a_{iₙ}) = ∑_{π ∈ NC(s)} κ_π(a)` where `i₁ < ⋯ < iₙ` lists `s`. Taking
-`s = Finset.univ : Finset (Fin n)` gives the cumulants `κ_n(a₁, …, aₙ)` of free probability.
+The _free cumulants_ are obtained from the block moments by Möbius inversion on the lattice
+$`\operatorname{NC}(s)` of noncrossing partitions of $`s`: for $`\pi \in \operatorname{NC}(s)`,
+$`\kappa_{\pi}(a) = \sum_{\sigma \le \pi} \mu(\sigma, \pi) \varphi_{\sigma}(a)`, where $`\mu` is the
+Möbius function of $`\operatorname{NC}(s)`, and the free cumulant of the word $`(a_i)_{i \in s}` is
+$`\kappa_s(a) = \kappa_{1_s}(a)` for the partition $`1_s` of $`s` into one part. Equivalently, the
+cumulants are the unique family satisfying the moment–cumulant formula
+$`\varphi_{\pi}(a) = \sum_{\sigma \le \pi} \kappa_{\sigma}(a)`; in particular, for nonempty $`s`,
+$`\varphi(a_{i_1} \cdots a_{i_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_{\pi}(a)` where
+$`i_1 < \cdots < i_n` lists $`s`. Taking $`s` equal to {name}`Finset.univ` of type
+$`\operatorname{Finset}(\operatorname{Fin}(n))` gives the cumulants $`\kappa_n(a_1, \ldots, a_n)` of
+free probability.
 
-The cumulant of a noncrossing partition is the product of the cumulants of the words read along
-its parts, `κ_π(a) = ∏_{B ∈ π} κ_B(a)`. This follows by induction from the factorisation of the
-lower interval `[0_s, π]` of `NC(s)` as the product of the lattices `NC(B)` over the parts `B` of
-`π`, and turns the moment–cumulant formula into its usual multiplicative form
-`φ (a_{i₁} * ⋯ * a_{iₙ}) = ∑_{π ∈ NC(s)} ∏_{B ∈ π} κ_B(a)`.
+The cumulant of a noncrossing partition is the product of the cumulants of the words read along its
+parts, $`\kappa_{\pi}(a) = \prod_{B \in \pi} \kappa_B(a)`. This follows by induction from the
+factorisation of the lower interval $`[0_s, \pi]` of $`\operatorname{NC}(s)` as the product of the
+lattices $`\operatorname{NC}(B)` over the parts $`B` of $`\pi`, and turns the moment–cumulant
+formula into its usual multiplicative form
+$`\varphi(a_{i_1} \cdots a_{i_n}) = \sum_{\pi \in \operatorname{NC}(s)} \prod_{B \in \pi} \kappa_B(a)`.
 
-When `φ 1 = 1`, a free cumulant of order at least two vanishes as soon as one of its arguments
-is the unit. In the moment–cumulant formula for such a word, the partitions in which the unit forms
-a part on its own reproduce the moment of the word with the unit deleted, and in every remaining
-partition other than `1_s` the part through the unit gives a shorter cumulant with a unit
+When $`\varphi 1 = 1`, a free cumulant of order at least two vanishes as soon as one of its
+arguments is the unit. In the moment–cumulant formula for such a word, the partitions in which the
+unit forms a part on its own reproduce the moment of the word with the unit deleted, and in every
+remaining partition other than $`1_s` the part through the unit gives a shorter cumulant with a unit
 argument.
 
-Apart from that vanishing result, no normalisation `φ 1 = 1` is assumed; positivity and
-traciality are never assumed. For `s = ∅` the cumulant
-`κ_∅(a)` is the empty product `1`; it carries no meaning, since free cumulants are indexed by
-`n ≥ 1`.
+Apart from that vanishing result, no normalisation $`\varphi 1 = 1` is assumed; positivity and
+traciality are never assumed. For $`s = \emptyset` the cumulant $`\kappa_{\emptyset}(a)` is the
+empty product $`1`; it carries no meaning, since free cumulants are indexed by $`n \ge 1`.
 
 ## Main definitions
 
-* `TauCeti.partitionMoment φ a P` — the block moment `φ_P(a)` of a finite partition `P`.
-* `TauCeti.partitionCumulant φ a π` — the free cumulant `κ_π(a)` of a noncrossing partition `π`,
-  defined by Möbius inversion on `NC(s)`.
-* `TauCeti.freeCumulant φ a s` — the free cumulant `κ_s(a)` of the word `(a_i)_{i ∈ s}`.
+* {forward}`TauCeti.partitionMoment` applied to φ, a and P — the block moment $`\varphi_P(a)` of a
+  finite partition $`P`.
+* {forward}`TauCeti.partitionCumulant` applied to φ, a and π — the free cumulant $`\kappa_{\pi}(a)`
+  of a noncrossing partition $`\pi`, defined by Möbius inversion on $`\operatorname{NC}(s)`.
+* {forward}`TauCeti.freeCumulant` applied to φ, a and s — the free cumulant $`\kappa_s(a)` of the
+  word $`(a_i)_{i \in s}`.
 
 ## Main results
 
-* `TauCeti.sum_Iic_partitionCumulant` — the moment–cumulant formula
-  `∑_{σ ≤ π} κ_σ(a) = φ_π(a)`, and `TauCeti.eq_partitionCumulant_of_forall_sum_Iic` — the
-  cumulants are the only family satisfying it.
-* `TauCeti.apply_prod_eq_sum_partitionCumulant` and
-  `TauCeti.apply_prod_ofFn_eq_sum_partitionCumulant` — a moment is the sum of the cumulants over
-  all noncrossing partitions.
-* `TauCeti.freeCumulant_eq_sum_mu_mul_partitionMoment` — the cumulant is the sum of the block
-  moments weighted by `μ(π, 1_s)`.
-* `TauCeti.partitionCumulant_eq_of_orderIso` and `TauCeti.freeCumulant_eq_of_orderIso` — free
-  cumulants transport along order isomorphisms of noncrossing partition lattices that match block
-  moments.
-* `TauCeti.partitionCumulant_eq_prod_freeCumulant` — the cumulants are multiplicative,
-  `κ_π(a) = ∏_{B ∈ π} κ_B(a)`; hence `TauCeti.apply_prod_eq_sum_prod_freeCumulant` and
-  `TauCeti.apply_prod_ofFn_eq_sum_prod_freeCumulant` — a moment is the sum over all noncrossing
-  partitions of the products of the cumulants along their parts.
-* `TauCeti.apply_pow_card_eq_sum_prod_freeCumulant` — the same for the powers of one element, and
-  `TauCeti.freeCumulant_const_eq_of_forall_apply_pow` — conversely, a sequence `c` that produces
-  the moments of an element through this formula is its sequence of free cumulants.
-* `TauCeti.freeCumulant_eq_of_forall_apply_prod_eq_sum_prod` — more generally, a function on the
-  subsets of `s` that satisfies this multiplicative formula for every nonempty subset is the
+* {forward}`TauCeti.sum_Iic_partitionCumulant` — the moment–cumulant formula
+  $`\sum_{\sigma \le \pi} \kappa_{\sigma}(a) = \varphi_{\pi}(a)`, and
+  {forward}`TauCeti.eq_partitionCumulant_of_forall_sum_Iic` — the cumulants are the only family
+  satisfying it.
+* {forward}`TauCeti.apply_prod_eq_sum_partitionCumulant` and
+  {forward}`TauCeti.apply_prod_ofFn_eq_sum_partitionCumulant` — a moment is the sum of the cumulants
+  over all noncrossing partitions.
+* {forward}`TauCeti.freeCumulant_eq_sum_mu_mul_partitionMoment` — the cumulant is the sum of the
+  block moments weighted by $`\mu(\pi, 1_s)`.
+* {forward}`TauCeti.partitionCumulant_eq_of_orderIso` and
+  {forward}`TauCeti.freeCumulant_eq_of_orderIso` — free cumulants transport along order isomorphisms
+  of noncrossing partition lattices that match block moments.
+* {forward}`TauCeti.partitionCumulant_eq_prod_freeCumulant` — the cumulants are multiplicative,
+  $`\kappa_{\pi}(a) = \prod_{B \in \pi} \kappa_B(a)`; hence
+  {forward}`TauCeti.apply_prod_eq_sum_prod_freeCumulant` and
+  {forward}`TauCeti.apply_prod_ofFn_eq_sum_prod_freeCumulant` — a moment is the sum over all
+  noncrossing partitions of the products of the cumulants along their parts.
+* {forward}`TauCeti.apply_pow_card_eq_sum_prod_freeCumulant` — the same for the powers of one
+  element, and {forward}`TauCeti.freeCumulant_const_eq_of_forall_apply_pow` — conversely, a sequence
+  $`c` that produces the moments of an element through this formula is its sequence of free
+  cumulants.
+* {forward}`TauCeti.freeCumulant_eq_of_forall_apply_prod_eq_sum_prod` — more generally, a function
+  on the subsets of $`s` that satisfies this multiplicative formula for every nonempty subset is the
   family of free cumulants.
-* `TauCeti.freeCumulant_singleton` and `TauCeti.freeCumulant_pair` — the first two cumulants are
-  the mean `φ a_i` and the covariance `φ (a_i * a_j) - φ a_i * φ a_j`.
-* `TauCeti.freeCumulant_const_of_card_eq_two` — the second free cumulant of a constant word is
-  the variance `φ (x ^ 2) - φ x ^ 2`.
-* `TauCeti.freeCumulant_eq_zero_of_apply_eq_one` — if `φ 1 = 1`, the free cumulant of a word of
-  length at least two with a unit argument vanishes.
-* `TauCeti.sum_prod_freeCumulant_mul_eq_sum_erase_of_apply_eq_one` — a unit letter can be deleted
-  from the multiplicative moment–cumulant sum, weighted by a function of the number of parts.
-* `TauCeti.partitionMoment_const` — the block moment of a constant word `(x, …, x)` is the
-  product of the moments `φ (x ^ #B)` over the parts `B`.
-* `TauCeti.partitionMoment_congr`, `TauCeti.partitionCumulant_congr` and
-  `TauCeti.freeCumulant_congr` — block moments and cumulants depend only on the letters at the
-  positions of `s`.
+* {forward}`TauCeti.freeCumulant_singleton` and {forward}`TauCeti.freeCumulant_pair` — the first two
+  cumulants are the mean $`\varphi a_i` and the covariance
+  $`\varphi(a_i \cdot a_j) - \varphi(a_i) \cdot \varphi(a_j)`.
+* {forward}`TauCeti.freeCumulant_const_of_card_eq_two` — the second free cumulant of a constant word
+  is the variance $`\varphi (x^2) - \varphi x^2`.
+* {forward}`TauCeti.freeCumulant_eq_zero_of_apply_eq_one` — if $`\varphi 1 = 1`, the free cumulant
+  of a word of length at least two with a unit argument vanishes.
+* {forward}`TauCeti.sum_prod_freeCumulant_mul_eq_sum_erase_of_apply_eq_one` — a unit letter can be
+  deleted from the multiplicative moment–cumulant sum, weighted by a function of the number of
+  parts.
+* {forward}`TauCeti.partitionMoment_const` — the block moment of a constant word $`(x, \ldots, x)`
+  is the product of the moments $`\varphi(x^{\# B})` over the parts $`B`.
+* {forward}`TauCeti.partitionMoment_congr`, {forward}`TauCeti.partitionCumulant_congr` and
+  {forward}`TauCeti.freeCumulant_congr` — block moments and cumulants depend only on the letters at
+  the positions of $`s`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 10 and 11
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 10 and 11
   (Proposition 11.15 for the vanishing of cumulants with a unit argument).
 * R. Speicher, *Multiplicative functions on the lattice of non-crossing partitions and free
   convolution*, Math. Ann. 298 (1994), 611–628.
@@ -109,9 +123,10 @@ section Moment
 
 variable [CommMonoid R] [Monoid A]
 
-/-- The *block moment* `φ_P(a)` of a finite partition `P` of a set `s` of positions: the product
-over the parts `B` of `P` of `φ (a_{b₁} * ⋯ * a_{bₖ})`, where `b₁ < ⋯ < bₖ` lists `B` in
-increasing order. -/
+/-- The _block moment_ $`\varphi_P(a)` of a finite partition {lean}`P` of a set {lean}`s` of
+positions: the product over the parts $`B` of {lean}`P` of
+$`\varphi(a_{b_1} \cdot \cdots \cdot a_{b_k})`, where $`b_1 < \cdots < b_k` lists $`B` in increasing
+order. -/
 def partitionMoment (φ : A → R) (a : α → A) (P : Finpartition s) : R :=
   ∏ B ∈ P.parts, φ ((B.sort.map a).prod)
 
@@ -120,15 +135,16 @@ theorem partitionMoment_def (φ : A → R) (a : α → A) (P : Finpartition s) :
     partitionMoment φ a P = ∏ B ∈ P.parts, φ ((B.sort.map a).prod) := by
   rw [partitionMoment]
 
-/-- The block moment `φ_P(a)` depends only on the letters of `a` at the positions of `s`. -/
+/-- The block moment $`\varphi_P(a)` depends only on the letters of {lean}`a` at the positions of
+{lean}`s`. -/
 theorem partitionMoment_congr (φ : A → R) {a b : α → A} (h : Set.EqOn a b s) (P : Finpartition s) :
     partitionMoment φ a P = partitionMoment φ b P := by
   rw [partitionMoment_def, partitionMoment_def]
   refine prod_congr rfl fun B hB => ?_
   rw [List.map_congr_left fun x hx => h (P.le hB ((mem_sort _).1 hx))]
 
-/-- The block moment of a constant word `(x, …, x)` is the product over the parts `B` of the
-moments `φ (x ^ #B)`. -/
+/-- The block moment of a constant word $`(x, \ldots, x)` is the product over the parts $`B` of the
+moments $`\varphi(x^{\# B})`. -/
 @[simp]
 theorem partitionMoment_const (φ : A → R) (x : A) (P : Finpartition s) :
     partitionMoment φ (fun _ => x) P = ∏ B ∈ P.parts, φ (x ^ #B) := by
@@ -154,9 +170,9 @@ section Cumulant
 
 variable [CommRing R] [Monoid A]
 
-/-- The *free cumulant* `κ_π(a)` of a noncrossing partition `π` of `s`, defined by Möbius
-inversion of the block moments on the lattice of noncrossing partitions:
-`κ_π(a) = ∑_{σ ≤ π} μ(σ, π) φ_σ(a)`. -/
+/-- The _free cumulant_ $`\kappa_{\pi}(a)` of a noncrossing partition {lean}`π` of {lean}`s`,
+defined by Möbius inversion of the block moments on the lattice of noncrossing partitions:
+$`\kappa_{\pi}(a) = \sum_{\sigma \le \pi} \mu(\sigma, \pi) \varphi_{\sigma}(a)`. -/
 def partitionCumulant (φ : A → R) (a : α → A) (π : NoncrossingPartition s) : R :=
   ∑ σ ∈ Iic π, mu R σ π * partitionMoment φ a σ.val
 
@@ -165,9 +181,10 @@ theorem partitionCumulant_def (φ : A → R) (a : α → A) (π : NoncrossingPar
     partitionCumulant φ a π = ∑ σ ∈ Iic π, mu R σ π * partitionMoment φ a σ.val := by
   rw [partitionCumulant]
 
-/-- The *free cumulant* `κ_s(a)` of the word `(a_i)_{i ∈ s}`: the cumulant of the partition of
-`s` into one part. For `s = Finset.univ : Finset (Fin n)` with `n ≥ 1` this is the `n`-th free
-cumulant `κ_n(a₁, …, aₙ)`; for `s = ∅` it is the meaningless value `1`. -/
+/-- The _free cumulant_ $`\kappa_s(a)` of the word $`(a_i)_{i \in s}`: the cumulant of the partition
+of {lean}`s` into one part. For $`s` equal to {name}`Finset.univ` of type
+$`\operatorname{Finset}(\operatorname{Fin}(n))` with $`n \ge 1` this is the $`n`-th free cumulant
+$`\kappa_n(a_1, \ldots, a_n)`; for $`s = \emptyset` it is the meaningless value $`1`. -/
 def freeCumulant (φ : A → R) (a : α → A) (s : Finset α) : R :=
   partitionCumulant φ a (⊤ : NoncrossingPartition s)
 
@@ -176,27 +193,29 @@ theorem freeCumulant_def (φ : A → R) (a : α → A) (s : Finset α) :
     freeCumulant φ a s = partitionCumulant φ a (⊤ : NoncrossingPartition s) := by
   rw [freeCumulant]
 
-/-- The free cumulant `κ_π(a)` depends only on the letters of `a` at the positions of `s`. -/
+/-- The free cumulant $`\kappa_{\pi}(a)` depends only on the letters of {lean}`a` at the positions
+of {lean}`s`. -/
 theorem partitionCumulant_congr (φ : A → R) {a b : α → A} (h : Set.EqOn a b s)
     (π : NoncrossingPartition s) : partitionCumulant φ a π = partitionCumulant φ b π := by
   simp_rw [partitionCumulant_def, partitionMoment_congr φ h]
 
-/-- The free cumulant `κ_s(a)` depends only on the letters of `a` at the positions of `s`. -/
+/-- The free cumulant $`\kappa_s(a)` depends only on the letters of {lean}`a` at the positions of
+{lean}`s`. -/
 theorem freeCumulant_congr (φ : A → R) {a b : α → A} (h : Set.EqOn a b s) :
     freeCumulant φ a s = freeCumulant φ b s := by
   rw [freeCumulant_def, freeCumulant_def, partitionCumulant_congr φ h]
 
 variable (φ : A → R) (a : α → A)
 
-/-- The *moment–cumulant formula*: the block moment of a noncrossing partition `π` is the sum of
-the free cumulants of the noncrossing partitions refining `π`. -/
+/-- The _moment–cumulant formula_: the block moment of a noncrossing partition {lean}`π` is the sum
+of the free cumulants of the noncrossing partitions refining {lean}`π`. -/
 theorem sum_Iic_partitionCumulant (π : NoncrossingPartition s) :
     ∑ σ ∈ Iic π, partitionCumulant φ a σ = partitionMoment φ a π.val := by
   simp_rw [partitionCumulant_def]
   exact sum_Iic_sum_Iic_mu_mul (fun σ : NoncrossingPartition s => partitionMoment φ a σ.val) π
 
 /-- The free cumulants are the only family satisfying the moment–cumulant formula
-`∑_{σ ≤ π} c_σ = φ_π(a)`. -/
+$`\sum_{\sigma \le \pi} c_{\sigma} = \varphi_{\pi}(a)`. -/
 theorem eq_partitionCumulant_of_forall_sum_Iic (c : NoncrossingPartition s → R)
     (hc : ∀ π, ∑ σ ∈ Iic π, c σ = partitionMoment φ a π.val) : c = partitionCumulant φ a := by
   funext π
@@ -210,8 +229,9 @@ theorem partitionCumulant_bot :
     partitionCumulant φ a (⊥ : NoncrossingPartition s) = ∏ i ∈ s, φ (a i) := by
   simp [partitionCumulant_def]
 
-/-- The free cumulant of a word is the sum over the noncrossing partitions `π` of its block
-moments weighted by the Möbius function, `κ_s(a) = ∑_{π ∈ NC(s)} μ(π, 1_s) φ_π(a)`. -/
+/-- The free cumulant of a word is the sum over the noncrossing partitions $`\pi` of its block
+moments weighted by the Möbius function,
+$`\kappa_s(a) = \sum_{\pi \in \operatorname{NC}(s)} \mu(\pi, 1_s) \varphi_{\pi}(a)`. -/
 theorem freeCumulant_eq_sum_mu_mul_partitionMoment (s : Finset α) :
     freeCumulant φ a s =
       ∑ π : NoncrossingPartition s, mu R π ⊤ * partitionMoment φ a π.val := by
@@ -230,36 +250,38 @@ theorem freeCumulant_const_eq_of_apply_pow_eq {x y : A}
   intro B _
   simpa using h #B
 
-/-- The *moment–cumulant formula* for a word: a moment of a nonempty word is the sum of its free
-cumulants over all noncrossing partitions, `φ (a_{i₁} * ⋯ * a_{iₙ}) = ∑_{π ∈ NC(s)} κ_π(a)` for
-`s = {i₁ < ⋯ < iₙ}`. -/
+/-- The _moment–cumulant formula_ for a word: a moment of a nonempty word is the sum of its free
+cumulants over all noncrossing partitions,
+$`\varphi(a_{i_1} \cdots a_{i_n}) = \sum_{\pi \in \operatorname{NC}(s)} \kappa_{\pi}(a)` for
+$`s = \{i_1 < \cdots < i_n\}`. -/
 theorem apply_prod_eq_sum_partitionCumulant (hs : s.Nonempty) :
     φ ((s.sort.map a).prod) = ∑ π : NoncrossingPartition s, partitionCumulant φ a π := by
   rw [← partitionMoment_top φ a hs, ← NoncrossingPartition.coe_top, ← Iic_top,
     sum_Iic_partitionCumulant]
 
-/-- The moment–cumulant formula for a word `a₁, …, aₙ` with `n ≥ 1`:
-`φ (a₁ * ⋯ * aₙ) = ∑_{π ∈ NC(n)} κ_π(a₁, …, aₙ)`. -/
+/-- The moment–cumulant formula for a word $`a_1, \ldots, a_n` with $`n \ge 1`:
+$`\varphi(a_1 \cdots a_n) = \sum_{\pi \in \operatorname{NC}(n)} \kappa_{\pi}(a_1, \ldots, a_n)`. -/
 theorem apply_prod_ofFn_eq_sum_partitionCumulant {n : ℕ} (hn : n ≠ 0) (a : Fin n → A) :
     φ (List.ofFn a).prod =
       ∑ π : NoncrossingPartition (univ : Finset (Fin n)), partitionCumulant φ a π := by
   have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
   rw [← apply_prod_eq_sum_partitionCumulant φ a univ_nonempty, Fin.sort_univ, List.ofFn_eq_map]
 
-/-- The free cumulant of the empty word is the empty product `1`. -/
+/-- The free cumulant of the empty word is the empty product $`1`. -/
 @[simp]
 theorem freeCumulant_empty : freeCumulant φ a ∅ = 1 := by
   rw [freeCumulant_def, Subsingleton.elim (⊤ : NoncrossingPartition (∅ : Finset α)) ⊥,
     partitionCumulant_bot, prod_empty]
 
-/-- The first free cumulant is the mean, `κ₁(a_i) = φ a_i`. -/
+/-- The first free cumulant is the mean, $`\kappa_1(a_i) = \varphi a_i`. -/
 @[simp]
 theorem freeCumulant_singleton (i : α) : freeCumulant φ a {i} = φ (a i) := by
   rw [freeCumulant_def, Subsingleton.elim (⊤ : NoncrossingPartition ({i} : Finset α)) ⊥,
     partitionCumulant_bot, prod_singleton]
 
-/-- The second free cumulant is the covariance, `κ₂(a_i, a_j) = φ (a_i * a_j) - φ a_i * φ a_j`
-for positions `i < j`. -/
+/-- The second free cumulant is the covariance,
+$`\kappa_2(a_i, a_j) = \varphi(a_i \cdot a_j) - \varphi(a_i) \cdot \varphi(a_j)` for positions
+$`i < j`. -/
 theorem freeCumulant_pair {i j : α} (hij : i < j) :
     freeCumulant φ a {i, j} = φ (a i * a j) - φ (a i) * φ (a j) := by
   have := apply_prod_eq_sum_partitionCumulant φ a (insert_nonempty i {j})
@@ -270,7 +292,7 @@ theorem freeCumulant_pair {i j : α} (hij : i < j) :
   rw [freeCumulant_def, this, add_sub_cancel_left]
 
 /-- The second free cumulant of a constant word is the variance of its letter,
-`κ₂(x, x) = φ (x ^ 2) - φ x ^ 2`. -/
+$`\kappa_2(x, x) = \varphi (x^2) - \varphi x^2`. -/
 theorem freeCumulant_const_of_card_eq_two (x : A) {B : Finset α} (hB : #B = 2) :
     freeCumulant φ (fun _ => x) B = φ (x ^ 2) - φ x ^ 2 := by
   obtain ⟨i, j, hij, rfl⟩ := card_eq_two.1 hB
@@ -278,8 +300,9 @@ theorem freeCumulant_const_of_card_eq_two (x : A) {B : Finset α} (hB : #B = 2) 
   · rw [freeCumulant_pair _ _ h, sq, sq]
   · rw [pair_comm, freeCumulant_pair _ _ h, sq, sq]
 
-/-- The free cumulants are *multiplicative*: the free cumulant of a noncrossing partition is the
-product of the free cumulants of the words read along its parts, `κ_π(a) = ∏_{B ∈ π} κ_B(a)`. -/
+/-- The free cumulants are _multiplicative_: the free cumulant of a noncrossing partition is the
+product of the free cumulants of the words read along its parts,
+$`\kappa_{\pi}(a) = \prod_{B \in \pi} \kappa_B(a)`. -/
 theorem partitionCumulant_eq_prod_freeCumulant (π : NoncrossingPartition s) :
     partitionCumulant φ a π = ∏ B ∈ π.val.parts, freeCumulant φ a B := by
   -- Strong induction on `#s`, and for fixed `s` well-founded induction on `π ∈ NC(s)`.
@@ -309,40 +332,44 @@ theorem partitionCumulant_eq_prod_freeCumulant (π : NoncrossingPartition s) :
       Finpartition.parts_top (π.val.nonempty_of_mem_parts hB).ne_empty, prod_singleton,
       freeCumulant_def]
 
-/-- The *moment–cumulant formula* in multiplicative form: the block moment of a noncrossing
-partition `π` is the sum, over the noncrossing partitions `σ` refining `π`, of the products of
-the free cumulants along the parts of `σ`. -/
+/-- The _moment–cumulant formula_ in multiplicative form: the block moment of a noncrossing
+partition {lean}`π` is the sum, over the noncrossing partitions $`\sigma` refining {lean}`π`, of the
+products of the free cumulants along the parts of $`\sigma`. -/
 theorem partitionMoment_eq_sum_prod_freeCumulant (π : NoncrossingPartition s) :
     partitionMoment φ a π.val = ∑ σ ∈ Iic π, ∏ B ∈ σ.val.parts, freeCumulant φ a B := by
   simp_rw [← sum_Iic_partitionCumulant, partitionCumulant_eq_prod_freeCumulant]
 
-/-- The *moment–cumulant formula* for a nonempty word in multiplicative form:
-`φ (a_{i₁} * ⋯ * a_{iₙ}) = ∑_{π ∈ NC(s)} ∏_{B ∈ π} κ_B(a)` for `s = {i₁ < ⋯ < iₙ}`. -/
+/-- The _moment–cumulant formula_ for a nonempty word in multiplicative form:
+$`\varphi(a_{i_1} \cdots a_{i_n}) = \sum_{\pi \in \operatorname{NC}(s)} \prod_{B \in \pi} \kappa_B(a)`
+for $`s = \{i_1 < \cdots < i_n\}`. -/
 theorem apply_prod_eq_sum_prod_freeCumulant (hs : s.Nonempty) :
     φ ((s.sort.map a).prod) =
       ∑ π : NoncrossingPartition s, ∏ B ∈ π.val.parts, freeCumulant φ a B := by
   simp_rw [apply_prod_eq_sum_partitionCumulant φ a hs, partitionCumulant_eq_prod_freeCumulant]
 
-/-- The *moment–cumulant formula* for a word `a₁, …, aₙ` with `n ≥ 1` in multiplicative form:
-`φ (a₁ * ⋯ * aₙ) = ∑_{π ∈ NC(n)} ∏_{B ∈ π} κ_B(a₁, …, aₙ)`. -/
+/-- The _moment–cumulant formula_ for a word $`a_1, \ldots, a_n` with $`n \ge 1` in multiplicative
+form:
+$`\varphi(a_1 \cdots a_n) = \sum_{\pi \in \operatorname{NC}(n)} \prod_{B \in \pi} \kappa_B(a_1, \ldots, a_n)`.
+-/
 theorem apply_prod_ofFn_eq_sum_prod_freeCumulant {n : ℕ} (hn : n ≠ 0) (a : Fin n → A) :
     φ (List.ofFn a).prod =
       ∑ π : NoncrossingPartition (univ : Finset (Fin n)), ∏ B ∈ π.val.parts, freeCumulant φ a B
           := by
   simp_rw [apply_prod_ofFn_eq_sum_partitionCumulant φ hn a, partitionCumulant_eq_prod_freeCumulant]
 
-/-- The *moment–cumulant formula* for the powers of a single element: for nonempty `s`,
-`φ (x ^ #s) = ∑_{π ∈ NC(s)} ∏_{B ∈ π} κ_B(x, …, x)`. -/
+/-- The _moment–cumulant formula_ for the powers of a single element: for nonempty {lean}`s`,
+$`\varphi(x^{\# s}) = \sum_{\pi \in \operatorname{NC}(s)} \prod_{B \in \pi} \kappa_B(x, \ldots, x)`.
+-/
 theorem apply_pow_card_eq_sum_prod_freeCumulant (x : A) (hs : s.Nonempty) :
     φ (x ^ #s) = ∑ π : NoncrossingPartition s, ∏ B ∈ π.val.parts, freeCumulant φ (fun _ => x) B
         := by
   simpa [List.map_const', List.prod_replicate] using
     apply_prod_eq_sum_prod_freeCumulant φ (fun _ => x) hs
 
-/-- The free cumulants of a single element are determined by its moments: if the moments of `x`
-are given by the moment–cumulant formula for a sequence `c`, that is
-`φ (x ^ #t) = ∑_{π ∈ NC(t)} ∏_{B ∈ π} c #B` for every nonempty `t ⊆ s`, then
-`κ_s(x, …, x) = c #s`. -/
+/-- The free cumulants of a single element are determined by its moments: if the moments of
+{lean}`x` are given by the moment–cumulant formula for a sequence {lean}`c`, that is
+$`\varphi(x^{\# t}) = \sum_{\pi \in \operatorname{NC}(t)} \prod_{B \in \pi} c(\# B)` for every
+nonempty $`t \subseteq s`, then $`\kappa_s(x, \ldots, x) = c(\# s)`. -/
 theorem freeCumulant_const_eq_of_forall_apply_pow {x : A} (c : ℕ → R) (hs : s.Nonempty)
     (h : ∀ t ⊆ s, t.Nonempty →
       φ (x ^ #t) = ∑ π : NoncrossingPartition t, ∏ B ∈ π.val.parts, c #B) :
@@ -357,8 +384,10 @@ theorem freeCumulant_const_eq_of_forall_apply_pow {x : A} (c : ℕ → R) (hs : 
     Finpartition.parts_top hs.ne_empty, prod_singleton]
 
 /-- The free cumulants are determined by the multiplicative moment–cumulant formula: if a function
-`f` on the subsets of `s` satisfies `φ (a_{i₁} * ⋯ * a_{iₖ}) = ∑_{π ∈ NC(X)} ∏_{C ∈ π} f C` for
-every nonempty `X = {i₁ < ⋯ < iₖ} ⊆ s`, then `κ_s(a) = f s` for nonempty `s`. -/
+{lean}`f` on the subsets of {lean}`s` satisfies
+$`\varphi(a_{i_1} \cdots a_{i_k}) = \sum_{\pi \in \operatorname{NC}(X)} \prod_{C \in \pi} f(C)` for
+every nonempty $`X = \{i_1 < \cdots < i_k\} \subseteq s`, then $`\kappa_s(a) = f s` for nonempty
+{lean}`s`. -/
 theorem freeCumulant_eq_of_forall_apply_prod_eq_sum_prod (f : Finset α → R)
     (hf : ∀ X ⊆ s, X.Nonempty →
       φ ((X.sort.map a).prod) = ∑ π : NoncrossingPartition X, ∏ C ∈ π.val.parts, f C)
@@ -374,9 +403,10 @@ theorem freeCumulant_eq_of_forall_apply_prod_eq_sum_prod (f : Finset α → R)
   dsimp only
   rw [NoncrossingPartition.coe_top, Finpartition.parts_top hs.ne_empty, prod_singleton]
 
-/-- In the multiplicative moment–cumulant formula for `s`, weighted by a function `w` of the number
-of parts, the noncrossing partitions having `{i}` as a part contribute the formula for `s.erase i`
-with the weight shifted by one, when `φ 1 = 1` and the letter at `i` is the unit. -/
+/-- In the multiplicative moment–cumulant formula for {lean}`s`, weighted by a function {lean}`w` of
+the number of parts, the noncrossing partitions having {lean}`({i} : Finset α)` as a part contribute
+the formula for {lean}`s.erase i` with the weight shifted by one, when {lean}`φ 1 = 1` and the
+letter at {lean}`i` is the unit. -/
 private theorem sum_filter_singleton_mem_parts_prod_freeCumulant_mul (h1 : φ 1 = 1) {i : α}
     (hai : a i = 1) (hi : i ∈ s) (w : ℕ → R) :
     ∑ π ∈ univ.filter fun π : NoncrossingPartition s => {i} ∈ π.val.parts,
@@ -389,9 +419,10 @@ private theorem sum_filter_singleton_mem_parts_prod_freeCumulant_mul (h1 : φ 1 
     freeCumulant_singleton, hai, h1, one_mul,
     card_erase_add_one π.property]
 
-/-- In the multiplicative moment–cumulant formula for a set `s` of at least two positions, the
-noncrossing partitions not having `{i}` as a part contribute only `κ_s(a)`, provided every
-cumulant `κ_t(a)` with `i ∈ t ⊂ s` and `1 < #t` vanishes. -/
+/-- In the multiplicative moment–cumulant formula for a set {lean}`s` of at least two positions, the
+noncrossing partitions not having {lean}`({i} : Finset α)` as a part contribute only $`\kappa_s(a)`,
+provided every cumulant $`\kappa_t(a)` with $`i \in t \subset s` and {forward_lean}`1 < #t`
+vanishes. -/
 private theorem sum_filter_singleton_notMem_parts_prod_freeCumulant {i : α} (hi : i ∈ s)
     (hs : 1 < #s) (hvan : ∀ t ⊂ s, i ∈ t → 1 < #t → freeCumulant φ a t = 0) :
     ∑ π ∈ univ.filter fun π : NoncrossingPartition s => {i} ∉ π.val.parts,
@@ -415,9 +446,9 @@ private theorem sum_filter_singleton_notMem_parts_prod_freeCumulant {i : α} (hi
         exact absurd hpart (mem_filter.1 hπ).2
       · exact one_lt_card_iff_nontrivial.2 hnt
 
-/-- A free cumulant of order at least two vanishes as soon as one of its arguments is the unit,
-for a normalised `φ`: if `φ 1 = 1`, `i ∈ s`, `a i = 1` and `s` has at least two elements, then
-`κ_s(a) = 0`. -/
+/-- A free cumulant of order at least two vanishes as soon as one of its arguments is the unit, for
+a normalised {lean}`φ`: if {lean}`φ 1 = 1`, $`i \in s`, {lean}`a i = 1` and {lean}`s` has at least
+two elements, then $`\kappa_s(a) = 0`. -/
 theorem freeCumulant_eq_zero_of_apply_eq_one (h1 : φ 1 = 1) {i : α} (hai : a i = 1)
     (hi : i ∈ s) (hs : 1 < #s) : freeCumulant φ a s = 0 := by
   induction hn : #s using Nat.strong_induction_on generalizing s with | _ n ih =>
@@ -441,8 +472,9 @@ theorem freeCumulant_eq_zero_of_apply_eq_one (h1 : φ 1 = 1) {i : α} (hai : a i
   exact add_eq_left.1 h.symm
 
 /-- A unit letter can be deleted from the multiplicative moment–cumulant sum weighted by a function
-`w` of the number of parts: if `φ 1 = 1`, `i ∈ s` and `a i = 1`, then
-`∑_{π ∈ NC(s)} κ_π(a) w(#π) = ∑_{τ ∈ NC(s ∖ {i})} κ_τ(a) w(#τ + 1)`. -/
+{lean}`w` of the number of parts: if {lean}`φ 1 = 1`, $`i \in s` and {lean}`a i = 1`, then
+$`\sum_{\pi \in \operatorname{NC}(s)} \kappa_{\pi}(a) w(\#\pi) = \sum_{\tau \in \operatorname{NC}(s \setminus \{i\})} \kappa_{\tau}(a) w(\#\tau + 1)`.
+-/
 theorem sum_prod_freeCumulant_mul_eq_sum_erase_of_apply_eq_one (h1 : φ 1 = 1) {i : α}
     (hai : a i = 1) (hi : i ∈ s) (w : ℕ → R) :
     ∑ π : NoncrossingPartition s, (∏ B ∈ π.val.parts, freeCumulant φ a B) * w #π.val.parts =
@@ -465,9 +497,10 @@ section OrderIso
 variable [CommRing R] [Monoid A] (φ : A → R) {β : Type*} [LinearOrder β] {t : Finset β}
   {a : α → A} {b : β → A}
 
-/-- Free cumulants transport along an order isomorphism `e : NC(s) ≃o NC(t)` that matches the
-block moments of two words: if `φ_π(a) = φ_{e π}(b)` for every `π`, then
-`κ_π(a) = κ_{e π}(b)`. -/
+/-- Free cumulants transport along an order isomorphism
+$`e \colon \operatorname{NC}(s) \simeq_o \operatorname{NC}(t)` that matches the block moments of two
+words: if $`\varphi_{\pi}(a) = \varphi_{e \pi}(b)` for every {lean}`π`, then
+$`\kappa_{\pi}(a) = \kappa_{e \pi}(b)`. -/
 theorem partitionCumulant_eq_of_orderIso (e : NoncrossingPartition s ≃o NoncrossingPartition t)
     (h : ∀ π, partitionMoment φ a π.val = partitionMoment φ b (e π).val)
     (π : NoncrossingPartition s) : partitionCumulant φ a π = partitionCumulant φ b (e π) := by
@@ -476,8 +509,8 @@ theorem partitionCumulant_eq_of_orderIso (e : NoncrossingPartition s ≃o Noncro
   rw [h, ← sum_Iic_partitionCumulant φ b (e π)]
   exact Finset.sum_equiv e.toEquiv (fun σ => by simp) fun _ _ => rfl
 
-/-- Free cumulants of two words agree when an order isomorphism `NC(s) ≃o NC(t)` matches their
-block moments. -/
+/-- Free cumulants of two words agree when an order isomorphism
+$`\operatorname{NC}(s) \simeq_o \operatorname{NC}(t)` matches their block moments. -/
 theorem freeCumulant_eq_of_orderIso (e : NoncrossingPartition s ≃o NoncrossingPartition t)
     (h : ∀ π, partitionMoment φ a π.val = partitionMoment φ b (e π).val) :
     freeCumulant φ a s = freeCumulant φ b t := by

@@ -6,50 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Gibbs.Potential.APriori
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasilocality of the Gibbsian specification of a potential
 
-Let `Φ` be a potential on the configurations `I → E`, over a measurable spin space `E` with an a
-priori measure `ρ`, and let `γ_Λ(· | ω)` be its Gibbs distributions
-(`TauCeti.Potential.gibbsDistributionWith`). If every Hamiltonian `H_Λ` is quasilocal
-(`TauCeti.IsQuasilocalFun`), the Gibbsian specification of `Φ` is uniformly quasilocal: every
-cylinder probability `ω ↦ γ_Λ(C | ω)` is a quasilocal function of the boundary condition.
+Let $`\Phi` be a potential on the configurations $`I \to E`, over a measurable spin space $`E` with
+an a priori measure $`\rho`, and let $`\gamma_{\Lambda}(\cdot | \omega)` be its Gibbs distributions
+({name}`TauCeti.Potential.gibbsDistributionWith`). If every Hamiltonian $`H_{\Lambda}` is quasilocal
+({name}`TauCeti.IsQuasilocalFun`), the Gibbsian specification of $`\Phi` is uniformly quasilocal:
+every cylinder probability $`\omega \mapsto \gamma_{\Lambda}(C | \omega)` is a quasilocal function
+of the boundary condition.
 
-The estimate behind it is a comparison of two Gibbs distributions in the same volume `Λ`
-(`TauCeti.Potential.gibbsDistributionWith_apply_le_mul`): if the energies `H_Λ(ζ ω_{Λᶜ})` and
-`H_Λ(ζ η_{Λᶜ})` differ by at most `δ` for every `ζ`, the Boltzmann weights differ by a factor
-`e^{±δ}`, so the partition functions do, and `γ_Λ(A | η) ≤ e^{2δ} γ_Λ(A | ω)` for every event `A`
-that does not distinguish `ζ ω_{Λᶜ}` from `ζ η_{Λᶜ}`. Since the Gibbs distributions have mass at
-most `1`, this gives
-`|γ_Λ(A | ω) - γ_Λ(A | η)| ≤ e^{2δ} - 1`
-(`TauCeti.Potential.abs_toReal_gibbsDistributionWith_sub_le`).
+The estimate behind it is a comparison of two Gibbs distributions in the same volume $`\Lambda`
+({forward}`TauCeti.Potential.gibbsDistributionWith_apply_le_mul`): if the energies
+$`H_{\Lambda}(\zeta \omega_{\Lambda^c})` and $`H_{\Lambda}(\zeta \eta_{\Lambda^c})` differ by at
+most $`\delta` for every $`\zeta`, the Boltzmann weights differ by a factor $`e^{\pm\delta}`, so the
+partition functions do, and
+$`\gamma_{\Lambda}(A | \eta) \le e^{2\delta} \gamma_{\Lambda}(A | \omega)` for every event $`A` that
+does not distinguish $`\zeta \omega_{\Lambda^c}` from $`\zeta \eta_{\Lambda^c}`. Since the Gibbs
+distributions have mass at most $`1`, this gives
+$`|\gamma_{\Lambda}(A | \omega) - \gamma_{\Lambda}(A | \eta)| \le e^{2\delta} - 1`
+({forward}`TauCeti.Potential.abs_toReal_gibbsDistributionWith_sub_le`).
 
 ## Main statements
 
-The specifications live on the full shift, which needs a topology on `E` to be formed; the
+The specifications live on the full shift, which needs a topology on $`E` to be formed; the
 statements below hold for an arbitrary one, which plays no other role.
 
-* `TauCeti.Potential.isUniformlyQuasilocal_gibbsSpecificationWith`: the Gibbsian specification of
-  an admissible potential with quasilocal Hamiltonians, on countably many sites and for a
-  σ-finite nonzero a priori measure, is uniformly quasilocal.
-* `TauCeti.Potential.IsAbsSummable.isUniformlyQuasilocal_gibbsSpecificationWith`: so is the
+* {forward}`TauCeti.Potential.isUniformlyQuasilocal_gibbsSpecificationWith`: the Gibbsian
+  specification of an admissible potential with quasilocal Hamiltonians, on countably many sites and
+  for a σ-finite nonzero a priori measure, is uniformly quasilocal.
+* {forward}`TauCeti.Potential.IsAbsSummable.isUniformlyQuasilocal_gibbsSpecificationWith`: so is the
   Gibbsian specification of an absolutely summable potential with bounded measurable energies,
   for a finite nonzero a priori measure, since its Hamiltonians are quasilocal
-  (`TauCeti.Potential.IsAbsSummable.isQuasilocalFun_hamiltonian`).
+  ({name}`TauCeti.Potential.IsAbsSummable.isQuasilocalFun_hamiltonian`).
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   (2.11)–(2.13), pp. 28–29, and Proposition (2.24)(b), p. 32.
 
 ## Related work
 
-M. Cipollina's GibbsMeasure (`github.com/or4nge19/GibbsMeasure`) proves Georgii's
+M. Cipollina's GibbsMeasure ([github.com/or4nge19/GibbsMeasure][GibbsMeasure]) proves Georgii's
 Proposition (2.24)(b) for its Gibbsian specification of an admissible potential over a σ-finite a
-priori measure, on `S → E` and for its quasilocality of specifications on all quasilocal functions
-(`isQuasilocal_gibbsSpecificationOfSigmaFiniteAdmissible`). Here the specification lives on the
-full shift and quasilocality is read on cylinder events. No code from that project is used.
+priori measure, on $`S \to E` and for its quasilocality of specifications on all quasilocal
+functions (the source's quasilocality theorem for its Gibbsian specification of a σ-finite
+admissible potential). Here the specification lives on the full shift and quasilocality is read on
+cylinder events. No code from that project is used.
+
+[GibbsMeasure]: https://github.com/or4nge19/GibbsMeasure
 -/
 
 public section
@@ -61,10 +70,12 @@ namespace TauCeti.Potential
 
 variable {I E : Type*} [MeasurableSpace E] [DecidableEq I] {Φ : Potential I E} (ρ : Measure E)
 
-/-- **Comparison of Gibbs distributions.** If, for every configuration `ζ` of the spins in `Λ`,
-the energies `H_Λ(ζ ω_{Λᶜ})` and `H_Λ(ζ η_{Λᶜ})` differ by at most `δ`, then
-`γ_Λ(A | η) ≤ e^{2δ} γ_Λ(A | ω)` for every measurable `A` that contains `ζ ω_{Λᶜ}` exactly when it
-contains `ζ η_{Λᶜ}`. -/
+/-- *Comparison of Gibbs distributions.* If, for every configuration $`\zeta` of the spins in
+{lean}`Λ`, the energies $`H_{\Lambda}(\zeta \omega_{\Lambda^c})` and
+$`H_{\Lambda}(\zeta \eta_{\Lambda^c})` differ by at most {lean}`δ`, then
+$`\gamma_{\Lambda}(A | \eta) \le e^{2\delta} \gamma_{\Lambda}(A | \omega)` for every measurable
+{lean}`A` that contains $`\zeta \omega_{\Lambda^c}` exactly when it contains
+$`\zeta \eta_{\Lambda^c}`. -/
 theorem gibbsDistributionWith_apply_le_mul {Λ : Finset I} {ω η : I → E} {δ : ℝ}
     (hH : ∀ ζ : Λ → E,
       |Φ.hamiltonian Λ (updateFinset ω Λ ζ) - Φ.hamiltonian Λ (updateFinset η Λ ζ)| ≤ δ)
@@ -108,10 +119,12 @@ theorem gibbsDistributionWith_apply_le_mul {Λ : Finset I} {ω η : I → E} {δ
       rw [two_mul, Real.exp_add, ENNReal.ofReal_mul (Real.exp_pos _).le]
       ring
 
-/-- **Quasilocality estimate for Gibbs distributions.** If the energies `H_Λ(ζ ω_{Λᶜ})` and
-`H_Λ(ζ η_{Λᶜ})` differ by at most `δ` for every `ζ`, then
-`|γ_Λ(A | ω) - γ_Λ(A | η)| ≤ e^{2δ} - 1` for every measurable `A` that contains `ζ ω_{Λᶜ}` exactly
-when it contains `ζ η_{Λᶜ}`. -/
+/-- *Quasilocality estimate for Gibbs distributions.* If the energies
+$`H_{\Lambda}(\zeta \omega_{\Lambda^c})` and $`H_{\Lambda}(\zeta \eta_{\Lambda^c})` differ by at
+most {lean}`δ` for every $`\zeta`, then
+$`|\gamma_{\Lambda}(A | \omega) - \gamma_{\Lambda}(A | \eta)| \le e^{2\delta} - 1` for every
+measurable {lean}`A` that contains $`\zeta \omega_{\Lambda^c}` exactly when it contains
+$`\zeta \eta_{\Lambda^c}`. -/
 theorem abs_toReal_gibbsDistributionWith_sub_le {Λ : Finset I} {ω η : I → E} {δ : ℝ}
     (hH : ∀ ζ : Λ → E,
       |Φ.hamiltonian Λ (updateFinset ω Λ ζ) - Φ.hamiltonian Λ (updateFinset η Λ ζ)| ≤ δ)
@@ -142,10 +155,10 @@ section Specification
 variable [Countable I] [SigmaFinite ρ] [NeZero ρ] (Γ : Type*) [Group Γ] [MulAction Γ I]
   [TopologicalSpace E] {ρ}
 
-/-- **Quasilocality of Gibbsian specifications.** For an admissible potential whose Hamiltonians
-are quasilocal, on countably many sites and for a σ-finite nonzero a priori measure, the Gibbsian
-specification is uniformly quasilocal: the mass `γ_Λ(C | ω)` of every measurable cylinder event
-`C` is a quasilocal function of the boundary condition `ω`. -/
+/-- *Quasilocality of Gibbsian specifications.* For an admissible potential whose Hamiltonians are
+quasilocal, on countably many sites and for a σ-finite nonzero a priori measure, the Gibbsian
+specification is uniformly quasilocal: the mass $`\gamma_{\Lambda}(C | \omega)` of every measurable
+cylinder event $`C` is a quasilocal function of the boundary condition $`\omega`. -/
 theorem isUniformlyQuasilocal_gibbsSpecificationWith (hΦ : Φ.IsAdmissible ρ)
     (hH : ∀ Λ : Finset I, IsQuasilocalFun (Φ.hamiltonian Λ)) :
     (gibbsSpecificationWith Γ hΦ).IsUniformlyQuasilocal := by
@@ -177,7 +190,7 @@ theorem isUniformlyQuasilocal_gibbsSpecificationWith (hΦ : Φ.IsAdmissible ρ)
 end Specification
 
 variable {ρ} in
-/-- **Quasilocality of the specification of an absolutely summable potential.** For a finite
+/-- *Quasilocality of the specification of an absolutely summable potential.* For a finite
 nonzero a priori measure on countably many sites, the Gibbsian specification of an absolutely
 summable potential with bounded measurable energies is uniformly quasilocal. -/
 theorem IsAbsSummable.isUniformlyQuasilocal_gibbsSpecificationWith [Countable I]

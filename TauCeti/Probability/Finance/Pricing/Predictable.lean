@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Process.Predictable.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
+set_option doc.verso true
+
 /-!
 # Predictable representatives of classical delta hedges
 
-For a price `C(s,t)`, the delta hedge holds `C_s(S_t,t)` stock shares and
-`(C(S_t,t) - S_t C_s(S_t,t)) / β_t` bond shares. If the price and its delta are jointly
+For a price $`C(s,t)`, the delta hedge holds $`C_s(S_t,t)` stock shares and
+$`(C(S_t,t) - S_t C_s(S_t,t)) / \beta_t` bond shares. If the price and its delta are jointly
 continuous at positive spot before maturity, these holdings have predictable representatives
 along an adapted stock with almost surely left-continuous, positive paths. Continuity of the
 stock paths, as in a diffusion market, is sufficient.
@@ -25,11 +27,11 @@ at zero spot is required. The bond may be any deterministic Borel function. Pred
 alone implies neither integrability nor self-financing.
 
 The construction uses the raw-filtration representative selection in
-`MeasureTheory.StronglyAdapted.exists_isStronglyPredictable_indist_of_ae_isLeftContinuous`.
+{name}`MeasureTheory.StronglyAdapted.exists_isStronglyPredictable_indist_of_ae_isLeftContinuous`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5 and §5.2.
 -/
 

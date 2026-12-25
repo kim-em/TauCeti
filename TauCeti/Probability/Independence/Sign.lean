@@ -11,27 +11,31 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.Probability.IdentDistribIndep
 
 import Mathlib.Analysis.RCLike.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of symmetric laws under sign changes
 
 Independent random variables whose laws are symmetric have a joint law that coordinatewise sign
-changes leave unchanged. When the joint law of random scalars `rᵢ` has this invariance, so does the
-`Lᵖ` norm of every weighted sum `∑ i, rᵢ • xᵢ`, for every exponent including `∞`.
+changes leave unchanged. When the joint law of random scalars $`r_i` has this invariance, so does
+the $`L^p` norm of every weighted sum $`\sum_i r_i \cdot x_i`, for every exponent including
+$`\infty`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.identDistrib_pi_neg_ite`: a fixed selection of sign flips
+* {forward}`ProbabilityTheory.iIndepFun.identDistrib_pi_neg_ite`: a fixed selection of sign flips
   preserves the joint law of a countable independent sign-symmetric family.
-* `ProbabilityTheory.iIndepFun.identDistrib_neg_finsetSum`: finite subsums of an independent
-  sign-symmetric family remain sign-symmetric.
-* `ProbabilityTheory.iIndepFun.map_units_smul_eq`: the joint law of independent random
+* {forward}`ProbabilityTheory.iIndepFun.identDistrib_neg_finsetSum`: finite subsums of an
+  independent sign-symmetric family remain sign-symmetric.
+* {forward}`ProbabilityTheory.iIndepFun.map_units_smul_eq`: the joint law of independent random
   variables is invariant under sign changes at coordinates with symmetric laws.
-* `ProbabilityTheory.iIndepFun.eLpNorm_sum_units_smul_eq_of_isNegInvariant_of_ne`:
+* {forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_units_smul_eq_of_isNegInvariant_of_ne`:
   sign changes preserve the norm of an independent vector sum when every coordinate
   whose sign differs from a reference coordinate has a law invariant under negation.
-* `TauCeti.eLpNorm_sum_units_smul_smul_eq_of_map_units_smul_eq`: if the joint law of random
-  scalars is invariant under a sign change, so is the `Lᵖ` norm of a sum of vectors weighted by
+* {forward}`TauCeti.eLpNorm_sum_units_smul_smul_eq_of_map_units_smul_eq`: if the joint law of random
+  scalars is invariant under a sign change, so is the $`L^p` norm of a sum of vectors weighted by
   them.
 -/
 
@@ -106,8 +110,8 @@ section VectorSum
 variable {E : Type*} [Fintype ι] [NormedAddCommGroup E] [MeasurableSpace E]
   [BorelSpace E] {μ : Measure Ω} {Z : ι → Ω → E}
 
-/-- Sign changes preserve the extended `Lᵖ` norm of a sum of independent random vectors
-when every coordinate whose sign differs from the sign at `j` has a law invariant
+/-- Sign changes preserve the extended $`L^p` norm of a sum of independent random vectors
+when every coordinate whose sign differs from the sign at {lean}`j` has a law invariant
 under negation. This holds for every exponent, including those below one and infinity,
 and does not require finite moments. -/
 theorem _root_.ProbabilityTheory.iIndepFun.eLpNorm_sum_units_smul_eq_of_isNegInvariant_of_ne
@@ -143,8 +147,8 @@ theorem _root_.ProbabilityTheory.iIndepFun.eLpNorm_sum_units_smul_eq_of_isNegInv
 
 end VectorSum
 
-/-- If changing the signs of random scalars `rᵢ` by `εᵢ` does not change their joint law, then it
-does not change the `Lᵖ` norm of `∑ i, rᵢ • xᵢ` for any vectors `xᵢ`. -/
+/-- If changing the signs of random scalars $`r_i` by $`\varepsilon_i` does not change their joint
+law, then it does not change the $`L^p` norm of $`\sum_i r_i \cdot x_i` for any vectors $`x_i`. -/
 theorem eLpNorm_sum_units_smul_smul_eq_of_map_units_smul_eq [Fintype ι] {𝕜 E : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {μ : Measure Ω} {r : ι → Ω → 𝕜}
     (hr : ∀ i, AEMeasurable (r i) μ) {ε : ι → ℤˣ}

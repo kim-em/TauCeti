@@ -13,47 +13,51 @@ public import TauCeti.Probability.Recurrent.Basic
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 -- Non-public: recurrence of exchangeable processes is used only inside a proof.
 import TauCeti.Probability.Exchangeability.Recurrence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeability of excursions
 
-For a Markov exchangeable process started at `a₀` that returns to `a₀` infinitely often, the
+For a Markov exchangeable process started at $`a_0` that returns to $`a_0` infinitely often, the
 excursion process is exchangeable. Prescribing its first excursions is a finite-path event;
 reordering the excursions preserves the initial state and transition counts of that path, hence
 its mass. The measurable excursion process and the event identity live in
-`TauCeti.Probability.Process.Excursion.Basic`.
+{module}`TauCeti.Probability.Process.Excursion.Basic`.
 
-The returns to `a₀` make the event comparison two-way. The deterministic absorbed walk in
-`TauCeti.Probability.Exchangeability.Recurrence.AbsorbedWalk` shows that Markov
+The returns to $`a_0` make the event comparison two-way. The deterministic absorbed walk in
+{module -checked}`TauCeti.Probability.Exchangeability.Recurrence.AbsorbedWalk` shows that Markov
 exchangeability alone does not ensure them. De Finetti's theorem can then be applied
 to the exchangeable excursion process, as in
-`TauCeti.Probability.Exchangeability.Recurrence.Representation`.
+{module -checked}`TauCeti.Probability.Exchangeability.Recurrence.Representation`.
 
 Returning to the initial state infinitely often is the recurrence hypothesis of the
 Diaconis–Freedman theorem. For a Markov exchangeable process under a finite measure, started at a
-fixed state, it implies recurrence in the sense of `TauCeti.Probability.Recurrent`, that every
+fixed state, it implies recurrence in the sense of {name}`TauCeti.Probability.Recurrent`, that every
 state the process visits is visited infinitely often
-(`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`).
+({forward}`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`).
 
 For a recurrent Markov chain itself the excursions are not merely exchangeable but i.i.d.
-(`TauCeti.Probability.Process.Excursion.MarkovChain`); in the language of de Finetti's theorem,
-their directing measure is the constant excursion law.
+({module}`TauCeti.Probability.Process.Excursion.MarkovChain`); in the language of de Finetti's
+theorem, their directing measure is the constant excursion law.
 
 ## Main results
 
-* `TauCeti.Probability.MarkovExchangeable.measure_setOf_excursionPrefix_eq_of_perm`: reordering a
-  list of excursions does not change its probability.
-* `TauCeti.Probability.MarkovExchangeable.exchangeable_excursionProcess`: the excursions of a
-  Markov exchangeable process that returns to its initial state infinitely often are exchangeable.
-* `TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`: under a finite measure, a
-  Markov exchangeable process started at a fixed state and returning to it infinitely often visits
-  each of its states infinitely often.
-* `TauCeti.Probability.conditionallyIIDWith_excursionProcess`: the excursions of a recurrent
-  Markov chain are conditionally i.i.d. with the constant excursion law as directing measure.
+* {forward}`TauCeti.Probability.MarkovExchangeable.measure_setOf_excursionPrefix_eq_of_perm`:
+  reordering a list of excursions does not change its probability.
+* {forward}`TauCeti.Probability.MarkovExchangeable.exchangeable_excursionProcess`: the excursions of
+  a Markov exchangeable process that returns to its initial state infinitely often are exchangeable.
+* {forward}`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`: under a finite
+  measure, a Markov exchangeable process started at a fixed state and returning to it infinitely
+  often visits each of its states infinitely often.
+* {forward}`TauCeti.Probability.conditionallyIIDWith_excursionProcess`: the excursions of a
+  recurrent Markov chain are conditionally i.i.d. with the constant excursion law as directing
+  measure.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 * N. Halberstam and T. Hutchcroft, "Proof of the Diaconis–Freedman conjecture on
   partially-exchangeable processes", arXiv:2405.20276 (2024), §1, which restates the
@@ -73,10 +77,10 @@ namespace Probability
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
   {μ : Measure Ω} {X : ℕ → Ω → α} {a₀ : α}
 
-/-- **Reordering a list of excursions does not change the probability that a Markov exchangeable
-process traverses it**, when the process starts at `a₀` and returns to `a₀` infinitely often. No
-hypothesis on the list is needed: excursions never visit the base state, so if some entry of `bs`
-does, both events are empty. -/
+/-- *Reordering a list of excursions does not change the probability that a Markov exchangeable
+process traverses it*, when the process starts at {lean}`a₀` and returns to {lean}`a₀` infinitely
+often. No hypothesis on the list is needed: excursions never visit the base state, so if some entry
+of {lean}`bs` does, both events are empty. -/
 theorem MarkovExchangeable.measure_setOf_excursionPrefix_eq_of_perm (h : MarkovExchangeable μ X)
     (hret : ∀ᵐ ω ∂μ, {n | X n ω = a₀}.Infinite) (h0 : ∀ᵐ ω ∂μ, X 0 ω = a₀)
     {bs bs' : List (List α)} (hperm : bs.Perm bs') :
@@ -125,8 +129,8 @@ private theorem setOf_forall_excursion_eq {m : ℕ} (v : Fin m → List α) :
     have hi : i.val < (excursionPrefix (fun n => X n ω) a₀ m).length := by simp
     simpa using List.getElem_of_eq hv hi
 
-/-- **The excursion process of a Markov exchangeable process is exchangeable**, when the process
-starts at `a₀` and returns to `a₀` infinitely often.
+/-- *The excursion process of a Markov exchangeable process is exchangeable*, when the process
+starts at {lean}`a₀` and returns to {lean}`a₀` infinitely often.
 
 Its finite-dimensional laws are permutation invariant because each of them is the mass of a finite
 path, and reordering the excursions of a path preserves both its initial state and its transition
@@ -161,11 +165,11 @@ end Exchangeable
 
 /-! ## Recurrence from returns to the initial state -/
 
-/-- **A Markov exchangeable process that returns to its initial state infinitely often is
-recurrent.** Under a finite measure, if the process starts at `a₀` and returns to `a₀` infinitely
+/-- *A Markov exchangeable process that returns to its initial state infinitely often is recurrent.*
+Under a finite measure, if the process starts at {lean}`a₀` and returns to {lean}`a₀` infinitely
 often almost surely, then almost surely it visits each of its states infinitely often. The
 hypothesis is the recurrence hypothesis of the Diaconis–Freedman theorem; the conclusion is
-`TauCeti.Probability.Recurrent`, which asks this of every visited state. -/
+{name}`TauCeti.Probability.Recurrent`, which asks this of every visited state. -/
 theorem MarkovExchangeable.recurrent_of_ae_initial_eq [IsFiniteMeasure μ]
     (h : MarkovExchangeable μ X) (hret : ∀ᵐ ω ∂μ, {n | X n ω = a₀}.Infinite)
     (h0 : ∀ᵐ ω ∂μ, X 0 ω = a₀) : Recurrent μ X := by
@@ -184,7 +188,7 @@ theorem MarkovExchangeable.recurrent_of_ae_initial_eq [IsFiniteMeasure μ]
 
 /-! ## The excursions of a recurrent Markov chain -/
 
-/-- **The excursions of a recurrent Markov chain are i.i.d.**: independent, and each distributed as
+/-- *The excursions of a recurrent Markov chain are i.i.d.*: independent, and each distributed as
 the first excursion. The constant directing measure is the excursion law, so this is genuine
 independence and not only a mixture identity. -/
 theorem conditionallyIIDWith_excursionProcess [Countable α] [MeasurableSingletonClass α]

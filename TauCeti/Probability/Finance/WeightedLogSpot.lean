@@ -9,21 +9,25 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Trace
 import TauCeti.Probability.Finance.LogSpot
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prices reconstructed from bounded weighted log-spot maps
 
-A bounded parabolic Hölder map `u(y,t)` represents a price of linear growth by
-`C(s,t) = (1+s) u(log s,t)` for positive spot. `weightedLogSpotPrice` performs this
-reconstruction, using the canonical clamped extension in time. It preserves continuity
-on the closed time slab, twice continuous spatial differentiability, and joint continuity
-of the first and second spot derivatives and of the within-slab time derivative on
-`(0, ∞) × [a, b]`, with explicit linear-growth bounds for both the price and its dollar
-delta `s C_s` as well as their combined exposure `|C| + |s C_s|`.
+A bounded parabolic Hölder map $`u(y,t)` represents a price of linear growth by
+$`C(s,t) = (1+s)\, u(\log s, t)` for positive spot.
+{forward (full := TauCeti.Finance.weightedLogSpotPrice)}`weightedLogSpotPrice` performs this
+reconstruction, using the canonical clamped extension in time. It preserves continuity on the closed
+time slab, twice continuous spatial differentiability, and joint continuity of the first and second
+spot derivatives and of the within-slab time derivative on $`(0, \infty) \times [a, b]`, with
+explicit linear-growth bounds for both the price and its dollar delta $`s C_s` as well as their
+combined exposure $`|C| + |s C_s|`.
 
-Before maturity (`t ∈ [a, b)`), the within-slab time derivative agrees with the time
-derivative within `[a, ∞)` (the right derivative at `t = a`), and on the open horizon
-(`t ∈ (a, b)`) with the ordinary time derivative. The pricing-operator identity transports
+Before maturity ($`t \in [a, b)`), the within-slab time derivative agrees with the time
+derivative within $`[a, \infty)` (the right derivative at $`t = a`), and on the open horizon
+($`t \in (a, b)`) with the ordinary time derivative. The pricing-operator identity transports
 the backward equation for the bounded map to the financial pricing equation. This is a
 change-of-variables result, not an existence or stochastic replication theorem. In
 particular, no ellipticity or moment hypotheses are needed here. Terminal data are
@@ -31,7 +35,7 @@ transported pointwise, without a smoothness claim at zero spot.
 
 ## References
 
-* P. Wilmott, S. Howison, J. Dewynne, *The Mathematics of Financial Derivatives*,
+* P. Wilmott, S. Howison, J. Dewynne, _The Mathematics of Financial Derivatives_,
   Cambridge University Press, 1995, §5.4.
 -/
 
@@ -46,7 +50,7 @@ namespace TauCeti.Finance
 
 variable {α : ℝ≥0} {a b : ℝ} {hab : a < b}
 
-/-- The price represented by a bounded weighted log-spot map. Time is clamped to `[a,b]`;
+/-- The price represented by a bounded weighted log-spot map. Time is clamped to $`[a,b]`;
 the financial interpretation of this total function is restricted to positive spots. -/
 def weightedLogSpotPrice (u : ParabolicC2HolderSpace α ℝ ℝ hab) (s t : ℝ) : ℝ :=
   (1 + s) * timeExtension hab.le u (log s) t
@@ -237,7 +241,7 @@ theorem weightedLogSpotPrice_terminal (u : ParabolicC2HolderSpace α ℝ ℝ hab
   exact mul_div_cancel₀ _ (by positivity)
 
 /-- The financial pricing operator is the bounded weighted log-spot operator multiplied by
-`1+s`. Time differentiation is within the closed slab, so the identity uses the recorded
+$`1+s`. Time differentiation is within the closed slab, so the identity uses the recorded
 derivative fields even at endpoints. Rate and volatility values are arbitrary. -/
 theorem pde_weightedLogSpotPrice (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     {s : ℝ} (hs : 0 < s) (t : Icc a b) (σ r : ℝ) :
@@ -341,7 +345,7 @@ theorem continuousOn_deriv_deriv_weightedLogSpotPrice_spot
   rw [weightedLogSpotPrice_eq_projIcc u t, deriv_deriv_weightedLogSpotPrice_spot u hs]
 
 /-- The within-slab time derivative of the reconstructed price is jointly continuous on
-`(0, ∞) × [a, b]`. -/
+$`(0, \infty) \times [a, b]`. -/
 theorem continuousOn_derivWithin_weightedLogSpotPrice_time
     (u : ParabolicC2HolderSpace α ℝ ℝ hab) :
     ContinuousOn (fun p : ℝ × ℝ ↦ derivWithin (weightedLogSpotPrice u p.1) (Icc a b) p.2)
@@ -357,8 +361,9 @@ theorem continuousOn_derivWithin_weightedLogSpotPrice_time
   dsimp only
   rw [derivWithin_weightedLogSpotPrice_time u s ⟨t, ht⟩, projIcc_of_mem hab.le ht]
 
-/-- Strictly before maturity (`t ∈ [a, b)`), the reconstructed price has a time derivative within
-`[a, ∞)` given by the recorded time-derivative field, including the right derivative at `t = a`. -/
+/-- Strictly before maturity ($`t \in [a, b)`), the reconstructed price has a time derivative within
+$`[a, \infty)` given by the recorded time-derivative field, including the right derivative at
+$`t = a`. -/
 theorem hasDerivWithinAt_Ici_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     (s : ℝ) {t : ℝ} (ht : t ∈ Ico a b) :
     HasDerivWithinAt (weightedLogSpotPrice u s)
@@ -366,8 +371,8 @@ theorem hasDerivWithinAt_Ici_weightedLogSpotPrice_time (u : ParabolicC2HolderSpa
   (hasDerivWithinAt_weightedLogSpotPrice_time u s ⟨t, Ico_subset_Icc_self ht⟩).congr_set
     (Icc_eventuallyEq_Ici ht.2)
 
-/-- Strictly before maturity (`t ∈ [a, b)`), the time derivative within `[a, ∞)` agrees with the
-within-slab time derivative. -/
+/-- Strictly before maturity ($`t \in [a, b)`), the time derivative within $`[a, \infty)` agrees
+with the within-slab time derivative. -/
 theorem derivWithin_Ici_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     (s : ℝ) {t : ℝ} (ht : t ∈ Ico a b) :
     derivWithin (weightedLogSpotPrice u s) (Ici a) t =
@@ -375,7 +380,8 @@ theorem derivWithin_Ici_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α
   ((derivWithin_congr_set (Icc_eventuallyEq_Ici ht.2)).symm.trans
     (derivWithin_weightedLogSpotPrice_time u s ⟨t, Ico_subset_Icc_self ht⟩))
 
-/-- The time derivative within `[a, ∞)` is jointly continuous on `(0, ∞) × [a, b)`. -/
+/-- The time derivative within $`[a, \infty)` is jointly continuous on $`(0, \infty) \times [a, b)`.
+-/
 theorem continuousOn_derivWithin_Ici_weightedLogSpotPrice_time
     (u : ParabolicC2HolderSpace α ℝ ℝ hab) :
     ContinuousOn (fun p : ℝ × ℝ ↦ derivWithin (weightedLogSpotPrice u p.1) (Ici a) p.2)
@@ -384,7 +390,7 @@ theorem continuousOn_derivWithin_Ici_weightedLogSpotPrice_time
     (prod_mono_right Ico_subset_Icc_self)).congr fun _ hp ↦
       (derivWithin_congr_set (Icc_eventuallyEq_Ici hp.2.2)).symm
 
-/-- On the open horizon `t ∈ (a, b)`, the reconstructed price has an ordinary time derivative
+/-- On the open horizon $`t \in (a, b)`, the reconstructed price has an ordinary time derivative
 given by the recorded time-derivative field. -/
 theorem hasDerivAt_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     (s : ℝ) {t : ℝ} (ht : t ∈ Ioo a b) :
@@ -393,23 +399,24 @@ theorem hasDerivAt_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α ℝ 
   (hasDerivWithinAt_weightedLogSpotPrice_time u s ⟨t, Ioo_subset_Icc_self ht⟩).hasDerivAt
     (Icc_mem_nhds ht.1 ht.2)
 
-/-- On the open horizon `t ∈ (a, b)`, the reconstructed price is differentiable in time. -/
+/-- On the open horizon $`t \in (a, b)`, the reconstructed price is differentiable in time. -/
 theorem differentiableAt_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     (s : ℝ) {t : ℝ} (ht : t ∈ Ioo a b) :
     DifferentiableAt ℝ (weightedLogSpotPrice u s) t :=
   (hasDerivAt_weightedLogSpotPrice_time u s ht).differentiableAt
 
-/-- On the open horizon `t ∈ (a, b)`, the ordinary time derivative equals
-`(1 + s) ∂ₜu(log s, t)`. -/
+/-- On the open horizon $`t \in (a, b)`, the ordinary time derivative equals
+$`(1 + s)\, \partial_t u(\log s, t)`. -/
 theorem deriv_weightedLogSpotPrice_time (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     (s : ℝ) {t : ℝ} (ht : t ∈ Ioo a b) :
     deriv (weightedLogSpotPrice u s) t =
       (1 + s) * timeDerivL u (slabMk (log s) ⟨t, Ioo_subset_Icc_self ht⟩) :=
   (hasDerivAt_weightedLogSpotPrice_time u s ht).deriv
 
-/-- **Combined linear-growth bound for price and dollar delta.** For `s ≥ 0` and all `t : ℝ`,
-`|C(s, t)| + |s C_s(s, t)| ≤ 2 ‖u‖ (1 + s)`. The factor `2` is sharp (attained as `s → ∞` by
-`u ≡ 1`, for which `C(s, t) = 1 + s` and `s C_s(s, t) = s`). -/
+/-- *Combined linear-growth bound for price and dollar delta.* For $`s \ge 0` and all
+$`t : \mathbb{R}`, $`|C(s, t)| + |s C_s(s, t)| \le 2 \|u\| (1 + s)`. The factor $`2` is sharp
+(attained as $`s \to \infty` by $`u \equiv 1`, for which $`C(s, t) = 1 + s` and $`s C_s(s, t) = s`).
+-/
 theorem abs_weightedLogSpotPrice_add_abs_mul_deriv_le (u : ParabolicC2HolderSpace α ℝ ℝ hab)
     {s : ℝ} (hs : 0 ≤ s) (t : ℝ) :
     |weightedLogSpotPrice u s t| + |s * deriv (fun x ↦ weightedLogSpotPrice u x t) s| ≤

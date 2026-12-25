@@ -10,23 +10,27 @@ public import TauCeti.Probability.Distributions.Gaussian.Conditional.Coordinate
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Precision
 
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning Gaussian vectors in canonical parametrization
 
-The **canonical parametrization** `TauCeti.Probability.gaussianCanonical b Q = N(Q⁻¹ b, Q⁻¹)` of
-a Gaussian vector on `ι → ℝ`, by a precision matrix `Q` and a linear term `b`, is the
-parametrization in which Gaussian Markov random fields are naturally described: conditioning on a
-block of coordinates keeps the canonical form, with parameters read off the blocks of `Q`.
+The *canonical parametrization* $`\operatorname{gaussianCanonical}(b, Q) = N(Q^{-1} b, Q^{-1})` of a
+Gaussian vector on $`\iota \to \mathbb{R}`, by a precision matrix $`Q` and a linear term $`b`, is
+the parametrization in which Gaussian Markov random fields are naturally described: conditioning on
+a block of coordinates keeps the canonical form, with parameters read off the blocks of $`Q`.
 
 ## Main results
 
-* `TauCeti.Probability.condDistrib_gaussianCanonical` — for `x ~ N_C(b, Q)` on `ι ⊕ ι'`, the
-  conditional law of the `ι`-block given the `ι'`-block `y` is `N_C(b_ι - Q_{ιι'} y, Q_{ιι})`.
+* {forward}`TauCeti.Probability.condDistrib_gaussianCanonical` — for $`x \sim N_C(b, Q)` on
+  $`\iota \oplus \iota'`, the conditional law of the $`\iota`-block given the $`\iota'`-block $`y`
+  is $`N_C(b_\iota - Q_{\iota\iota'} y, Q_{\iota\iota})`.
 
 ## References
 
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Theorem 2.5, p. 26, and Lemma 2.1, p. 27.
 -/
 
@@ -41,10 +45,10 @@ namespace TauCeti.Probability
 
 variable {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
-/-- **Conditioning in canonical form.** For `x ~ N_C(b, Q)` on the split index set `ι ⊕ ι'` with
-`Q` positive definite, the conditional law of the `ι`-block given the `ι'`-block `y` is
-`N_C(b_ι - Q_{ιι'} y, Q_{ιι})`, almost everywhere for the law of the `ι'`-block. Either block may
-be empty. -/
+/-- *Conditioning in canonical form.* For $`x \sim N_C(b, Q)` on the split index set
+$`\iota \oplus \iota'` with {lean}`Q` positive definite, the conditional law of the {lean}`ι`-block
+given the {lean}`ι'`-block $`y` is $`N_C(b_\iota - Q_{\iota\iota'} y, Q_{\iota\iota})`, almost
+everywhere for the law of the {lean}`ι'`-block. Either block may be empty. -/
 theorem condDistrib_gaussianCanonical (b : ι ⊕ ι' → ℝ) {Q : Matrix (ι ⊕ ι') (ι ⊕ ι') ℝ}
     (hQ : Q.PosDef) :
     ∀ᵐ y ∂(gaussianCanonical b Q).map (fun x ↦ x ∘ Sum.inr),

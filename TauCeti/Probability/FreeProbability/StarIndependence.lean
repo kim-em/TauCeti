@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.FreeProbability.Distribution.Star
 public import TauCeti.Probability.FreeProbability.Variables
 
+set_option doc.verso true
+
 /-!
 # Star-free families and their distributions
 
@@ -27,9 +29,10 @@ realizations with matching individual star distributions.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 1 and 5.
-* Formal ingredients: star-polynomial evaluation `StarPolynomial.lift` and algebraic freeness
-  uniqueness `IsFreelyIndependent.eqOn_iSup`.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 1 and 5.
+* Formal ingredients: star-polynomial evaluation
+  {name (full := TauCeti.StarPolynomial.lift)}`StarPolynomial.lift` and algebraic freeness
+  uniqueness {name (full := TauCeti.IsFreelyIndependent.eqOn_iSup)}`IsFreelyIndependent.eqOn_iSup`.
 -/
 
 public section

@@ -11,6 +11,9 @@ public import TauCeti.Probability.Process.TimeMeasure
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-endpoint approximation in expected square energy
@@ -28,12 +31,12 @@ empty grids are allowed. All energies use the native finite-horizon time-product
 
 Pathwise, on a single sample path that is measurable, bounded on the horizon and left-continuous at
 its positive times, the left-sampled holdings converge to the path in square energy on the horizon
-(`TauCeti.Finance.tendsto_lintegral_enorm_simpleHolding_sub_sq`). This needs no integrability in
-the sample, and yields convergence of the square energies in probability.
+({forward}`TauCeti.Finance.tendsto_lintegral_enorm_simpleHolding_sub_sq`). This needs no
+integrability in the sample, and yields convergence of the square energies in probability.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2–§3.3.
 -/
 
@@ -102,9 +105,9 @@ theorem tendsto_simpleHolding_of_continuousWithinAt
     ⟨hsample, .of_forall fun k ↦ (htj k).1.le⟩)
   exact hlim.congr fun k ↦ (simpleHolding_of_mem_Ioc (hgrid k) (hj k) (htj k) ω).symm
 
-/-- **Pathwise left-endpoint approximation.** On a single sample path that is measurable in time,
+/-- *Pathwise left-endpoint approximation.* On a single sample path that is measurable in time,
 bounded on the horizon and left-continuous at its positive times, left-sampled holdings converge
-to the path in square energy on `(0, T]` along every vanishing-mesh family of grids. No other
+to the path in square energy on $`(0, T]` along every vanishing-mesh family of grids. No other
 sample point and no integrability in the sample is involved. -/
 theorem tendsto_lintegral_enorm_simpleHolding_sub_sq
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {N : ι → ℕ} {grid : ι → ℕ → ℝ≥0}

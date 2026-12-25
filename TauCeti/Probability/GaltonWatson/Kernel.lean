@@ -12,68 +12,75 @@ public import Mathlib.NumberTheory.FrobeniusNumber
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.NumberTheory.FrobeniusNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generation kernel of a Galton–Watson process
 
-An offspring law is a measure `ν` on `ℕ`: each individual of a generation independently has a
-number of children with law `ν`, and these children form the next generation. This file defines
-the mean `MeasureTheory.Measure.offspringMean ν` of an offspring law, taken in `[0, ∞]` as a lower
-integral so that it exists for every law, its span `MeasureTheory.Measure.offspringSpan ν`, the
-largest integer dividing every value it charges, and the transition kernel
-`MeasureTheory.Measure.gwKernel ν` of the number of individuals, which sends a generation of `n`
-individuals to the `n`-fold convolution power of `ν`. For a probability measure `ν` it is a Markov
-kernel, the kernel of the Galton–Watson branching process.
+An offspring law is a measure $`\nu` on $`\mathbb{N}`: each individual of a generation independently
+has a number of children with law $`\nu`, and these children form the next generation. This file
+defines the mean {forward_lean}`MeasureTheory.Measure.offspringMean ν` of an offspring law, taken in
+$`[0, \infty]` as a lower integral so that it exists for every law, its span
+{forward_lean}`MeasureTheory.Measure.offspringSpan ν`, the largest integer dividing every value it
+charges, and the transition kernel {forward_lean}`MeasureTheory.Measure.gwKernel ν` of the number of
+individuals, which sends a generation of $`n` individuals to the $`n`-fold convolution power of
+$`\nu`. For a probability measure $`\nu` it is a Markov kernel, the kernel of the Galton–Watson
+branching process.
 
 The results are the branching property of the kernel, of all its powers and of the path law of the
-chain, `0` being absorbing, and the generating function of one generation. Together with the shape
-of the offspring generating function on `[0, 1]` (`TauCeti.Probability.convexOn_pgf`,
-`TauCeti.Probability.tendsto_ofReal_deriv_pgf_nhdsLT_one`), they are the inputs of the analysis of
-the moments and the extinction of the process.
+chain, $`0` being absorbing, and the generating function of one generation. Together with the shape
+of the offspring generating function on $`[0, 1]` ({name}`TauCeti.Probability.convexOn_pgf`,
+{name}`TauCeti.Probability.tendsto_ofReal_deriv_pgf_nhdsLT_one`), they are the inputs of the
+analysis of the moments and the extinction of the process.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.offspringMean ν`: the mean `∑ k, k ν {k}` in `[0, ∞]`.
-* `MeasureTheory.Measure.offspringSpan ν`: the largest `d` dividing every `k` with `ν {k} ≠ 0`,
-  with the junk value `0` when `ν` charges no `k ≠ 0`.
-* `MeasureTheory.Measure.gwKernel ν`: the kernel `n ↦ ν.convolutionPower n` on `ℕ`.
+* {forward_lean}`MeasureTheory.Measure.offspringMean ν`: the mean $`\sum_k k \, \nu(\{k\})` in
+  $`[0, \infty]`.
+* {forward_lean}`MeasureTheory.Measure.offspringSpan ν`: the largest $`d` dividing every $`k` with
+  $`\nu(\{k\}) \ne 0`, with the junk value $`0` when $`\nu` charges no $`k \ne 0`.
+* {forward_lean}`MeasureTheory.Measure.gwKernel ν`: the kernel
+  $`n \mapsto \operatorname{convolutionPower}(\nu, n)` on $`\mathbb{N}`.
 
 ## Main results
 
-* `MeasureTheory.Measure.offspringSpan_eq_setGcd`: the span is the `Nat.setGcd` of the charged
-  values.
-* `MeasureTheory.Measure.dvd_offspringSpan_iff`: `d` divides the span exactly when it divides every
-  charged value, so the span is the greatest common divisor of the charged values.
-* `MeasureTheory.Measure.eventually_dvd_offspringSpan`: the span is already determined by the
-  charged values up to a finite level.
-* `MeasureTheory.Measure.offspringMean_eq_zero_iff`: the mean is zero exactly when the law gives
-  zero mass to positive offspring.
-* `MeasureTheory.Measure.eq_dirac_zero_of_offspringMean_eq_zero`: a probability offspring law of
-  mean zero is the point mass at zero.
-* `MeasureTheory.Measure.gwKernel_one`: one individual has offspring with law `ν`.
-* `MeasureTheory.Measure.gwKernel_add`, `MeasureTheory.Measure.gwKernel_pow_apply_add`: the
-  branching property, `κ (j + k) = κ j ∗ κ k` for the kernel `κ` and all its powers.
-* `MeasureTheory.Measure.gwKernel_pow_apply`: after `n` generations, `j` individuals have the
-  descendants of `j` independent individuals.
-* `MeasureTheory.Measure.gwKernel_pow_apply_zero`: the state `0` is absorbing.
-* `MeasureTheory.Measure.markovChainLaw_conv_gwKernel`,
-  `MeasureTheory.Measure.markovChainLaw_dirac_add_gwKernel`: the branching property of the path
-  law, the chain started from `j + k` individuals being the sum of independent chains started from
-  `j` and from `k`.
-* `MeasureTheory.Measure.pgf_gwKernel`: on `[-1, 1]`, the generating function of the offspring
-  of `n` individuals is `f s ^ n`, where `f` is the generating function of `ν`.
-* `TauCeti.Probability.pgf_lt_one_of_offspringMean_ne_zero`,
-  `TauCeti.Probability.iterate_pgf_zero_mem_Ico`,
-  `TauCeti.Probability.one_sub_iterate_pgf_zero_pos`: for an offspring law of nonzero mean,
-  `f s < 1` for `|s| < 1`, the iterates `f^[n] 0` lie in `[0, 1)`, and `1 - f^[n] 0` is positive.
+* {forward}`MeasureTheory.Measure.offspringSpan_eq_setGcd`: the span is the {name}`Nat.setGcd` of
+  the charged values.
+* {forward}`MeasureTheory.Measure.dvd_offspringSpan_iff`: $`d` divides the span exactly when it
+  divides every charged value, so the span is the greatest common divisor of the charged values.
+* {forward}`MeasureTheory.Measure.eventually_dvd_offspringSpan`: the span is already determined by
+  the charged values up to a finite level.
+* {forward}`MeasureTheory.Measure.offspringMean_eq_zero_iff`: the mean is zero exactly when the law
+  gives zero mass to positive offspring.
+* {forward}`MeasureTheory.Measure.eq_dirac_zero_of_offspringMean_eq_zero`: a probability offspring
+  law of mean zero is the point mass at zero.
+* {forward}`MeasureTheory.Measure.gwKernel_one`: one individual has offspring with law $`\nu`.
+* {forward}`MeasureTheory.Measure.gwKernel_add`,
+  {forward}`MeasureTheory.Measure.gwKernel_pow_apply_add`: the branching property,
+  $`\kappa (j + k) = \kappa j * \kappa k` for the kernel $`\kappa` and all its powers.
+* {forward}`MeasureTheory.Measure.gwKernel_pow_apply`: after $`n` generations, $`j` individuals have
+  the descendants of $`j` independent individuals.
+* {forward}`MeasureTheory.Measure.gwKernel_pow_apply_zero`: the state $`0` is absorbing.
+* {forward}`MeasureTheory.Measure.markovChainLaw_conv_gwKernel`,
+  {forward}`MeasureTheory.Measure.markovChainLaw_dirac_add_gwKernel`: the branching property of the
+  path law, the chain started from $`j + k` individuals being the sum of independent chains started
+  from $`j` and from $`k`.
+* {forward}`MeasureTheory.Measure.pgf_gwKernel`: on $`[-1, 1]`, the generating function of the
+  offspring of $`n` individuals is $`f s^n`, where $`f` is the generating function of $`\nu`.
+* {forward}`TauCeti.Probability.pgf_lt_one_of_offspringMean_ne_zero`,
+  {forward}`TauCeti.Probability.iterate_pgf_zero_mem_Ico`,
+  {forward}`TauCeti.Probability.one_sub_iterate_pgf_zero_pos`: for an offspring law of nonzero mean,
+  $`f(s) < 1` for $`|s| < 1`, the iterates $`f^n 0` lie in $`[0, 1)`, and $`1 - f^n 0` is positive.
 
 ## References
 
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, arXiv:1112.0510v1 (2011), (3.3), p. 7 (the span of an offspring law).
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press (2016),
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press (2016),
   Section 5.1.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press
   (2019), Section 4.3.4.
 -/
 
@@ -88,8 +95,8 @@ namespace MeasureTheory.Measure
 
 variable {ν : Measure ℕ}
 
-/-- The mean of an offspring law `ν` on `ℕ`, the lower integral `∑ k, k ν {k}`, taken in `[0, ∞]`
-so that it is defined for every law. -/
+/-- The mean of an offspring law {lean}`ν` on $`\mathbb{N}`, the lower integral
+$`\sum_k k \, \nu(\{k\})`, taken in $`[0, \infty]` so that it is defined for every law. -/
 def offspringMean (ν : Measure ℕ) : ℝ≥0∞ :=
   ∫⁻ k, (k : ℝ≥0∞) ∂ν
 
@@ -105,7 +112,7 @@ theorem offspringMean_eq_zero_iff : ν.offspringMean = 0 ↔ ν {0}ᶜ = 0 := by
 theorem offspringMean_eq_tsum (ν : Measure ℕ) : ν.offspringMean = ∑' k : ℕ, k * ν {k} := by
   rw [offspringMean_def, lintegral_countable']
 
-/-- The point mass at `n` has mean `n`. -/
+/-- The point mass at {lean}`n` has mean {lean}`n`. -/
 @[simp]
 theorem offspringMean_dirac (n : ℕ) : (dirac n).offspringMean = n := by
   rw [offspringMean_def, lintegral_dirac]
@@ -123,8 +130,9 @@ theorem offspringMean_eq_ofReal_integral (h : Integrable (fun k : ℕ => (k : �
     (Filter.Eventually.of_forall fun k => Nat.cast_nonneg k)]
   simp
 
-/-- The real integral of the identity on `ℕ` is the real part of its lower integral in `[0, ∞]`.
-No integrability is needed: if the lower integral is infinite, both sides are the junk value `0`. -/
+/-- The real integral of the identity on $`\mathbb{N}` is the real part of its lower integral in
+$`[0, \infty]`. No integrability is needed: if the lower integral is infinite, both sides are the
+junk value $`0`. -/
 theorem integral_natCast_eq_toReal_lintegral (ν : Measure ℕ) :
     ∫ k, (k : ℝ) ∂ν = (∫⁻ k, (k : ℝ≥0∞) ∂ν).toReal := by
   rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall fun k => Nat.cast_nonneg k)
@@ -137,44 +145,47 @@ theorem offspringMean_lt_top_iff : ν.offspringMean < ∞ ↔ Integrable (fun k 
     (Filter.Eventually.of_forall fun k => Nat.cast_nonneg k)]
   simp [Measurable.aestronglyMeasurable (measurable_of_countable _)]
 
-/-- The span of an offspring law `ν` on `ℕ`: the largest `d` dividing every `k` with `ν {k} ≠ 0`.
-When `ν` charges no `k ≠ 0` (for instance `ν = δ₀`, or `ν = 0`), every `d` qualifies and the
-supremum takes the junk value `0`. For a law charging `0` and some `k ≠ 0` it is also the largest
-`d` dividing every difference of charged values; for other laws the two can differ (the law
-uniform on `{1, 3}` has span `1`, and its charged values differ by multiples of `2`). -/
+/-- The span of an offspring law {lean}`ν` on $`\mathbb{N}`: the largest $`d` dividing every $`k`
+with $`\nu(\{k\}) \ne 0`. When {lean}`ν` charges no $`k \ne 0` (for instance $`\nu = \delta_0`, or
+$`\nu = 0`), every $`d` qualifies and the supremum takes the junk value $`0`. For a law charging
+$`0` and some $`k \ne 0` it is also the largest $`d` dividing every difference of charged values;
+for other laws the two can differ (the law uniform on $`\{1, 3\}` has span $`1`, and its charged
+values differ by multiples of $`2`). -/
 def offspringSpan (ν : Measure ℕ) : ℕ :=
   sSup {d : ℕ | ∀ k : ℕ, ν {k} ≠ 0 → d ∣ k}
 
 theorem offspringSpan_def (ν : Measure ℕ) :
     ν.offspringSpan = sSup {d : ℕ | ∀ k : ℕ, ν {k} ≠ 0 → d ∣ k} := (rfl)
 
-/-- The span of `ν` is the greatest common divisor `Nat.setGcd` of the values `ν` charges. -/
+/-- The span of {lean}`ν` is the greatest common divisor {name}`Nat.setGcd` of the values {lean}`ν`
+charges. -/
 theorem offspringSpan_eq_setGcd (ν : Measure ℕ) :
     ν.offspringSpan = Nat.setGcd {k : ℕ | ν {k} ≠ 0} := by
   rw [offspringSpan_def, Nat.setGcd_eq_sSup]
   simp only [Set.mem_ofPred_eq]
 
-/-- A natural number divides the span of `ν` exactly when it divides every value charged by `ν`.
-No hypothesis is needed: when `ν` charges no `k ≠ 0`, both sides hold for every `d`. -/
+/-- A natural number divides the span of {lean}`ν` exactly when it divides every value charged by
+{lean}`ν`. No hypothesis is needed: when {lean}`ν` charges no $`k \ne 0`, both sides hold for every
+{lean}`d`. -/
 theorem dvd_offspringSpan_iff {d : ℕ} : d ∣ ν.offspringSpan ↔ ∀ k : ℕ, ν {k} ≠ 0 → d ∣ k := by
   rw [offspringSpan_eq_setGcd, Nat.dvd_setGcd_iff]
   simp only [Set.mem_ofPred_eq]
 
-/-- The span of `ν` divides every value charged by `ν`. -/
+/-- The span of {lean}`ν` divides every value charged by {lean}`ν`. -/
 theorem offspringSpan_dvd {k : ℕ} (hk : ν {k} ≠ 0) : ν.offspringSpan ∣ k := by
   rw [offspringSpan_eq_setGcd]
   exact Nat.setGcd_dvd_of_mem hk
 
-/-- The span of `ν` is `0` exactly when `ν` charges no `k ≠ 0`. -/
+/-- The span of {lean}`ν` is $`0` exactly when {lean}`ν` charges no $`k \ne 0`. -/
 theorem offspringSpan_eq_zero_iff : ν.offspringSpan = 0 ↔ ∀ k : ℕ, ν {k} ≠ 0 → k = 0 := by
   simp only [offspringSpan_eq_setGcd, Nat.setGcd_eq_zero_iff, Set.subset_def,
     Set.mem_ofPred_eq, Set.mem_singleton_iff]
 
-/-- The span of `ν` is positive when `ν` charges some `k ≠ 0`. -/
+/-- The span of {lean}`ν` is positive when {lean}`ν` charges some $`k \ne 0`. -/
 theorem offspringSpan_pos {k : ℕ} (hk0 : k ≠ 0) (hk : ν {k} ≠ 0) : 0 < ν.offspringSpan :=
   Nat.pos_of_dvd_of_pos (offspringSpan_dvd hk) (Nat.pos_of_ne_zero hk0)
 
-/-- The point mass at `n` has span `n`. -/
+/-- The point mass at {lean}`n` has span {lean}`n`. -/
 @[simp]
 theorem offspringSpan_dirac (n : ℕ) : (dirac n).offspringSpan = n := by
   apply Nat.dvd_antisymm
@@ -184,15 +195,15 @@ theorem offspringSpan_dirac (n : ℕ) : (dirac n).offspringSpan = n := by
     obtain rfl : n = k := by simpa using hk
     exact dvd_rfl
 
-/-- The span of `ν` is already determined by the values `ν` charges up to some level: for all
-large `K`, every `e` dividing each charged `k ≤ K` divides the span. -/
+/-- The span of {lean}`ν` is already determined by the values {lean}`ν` charges up to some level:
+for all large $`K`, every $`e` dividing each charged $`k \le K` divides the span. -/
 theorem eventually_dvd_offspringSpan :
     ∀ᶠ K : ℕ in Filter.atTop, ∀ e : ℕ, (∀ k ≤ K, ν {k} ≠ 0 → e ∣ k) → e ∣ ν.offspringSpan := by
   rw [offspringSpan_eq_setGcd]
   filter_upwards [Nat.eventually_dvd_setGcd {k : ℕ | ν {k} ≠ 0}] with K hK e he
   exact hK e fun k hk hkK ↦ he k hkK hk
 
-/-- A nonzero offspring mean makes the PGF strictly below one on `(-1, 1)`. -/
+/-- A nonzero offspring mean makes the PGF strictly below one on $`(-1, 1)`. -/
 theorem _root_.TauCeti.Probability.pgf_lt_one_of_offspringMean_ne_zero [IsProbabilityMeasure ν]
     (hm : ν.offspringMean ≠ 0) {s : ℝ} (hs : |s| < 1) :
     pgf id ν s < 1 := by
@@ -216,8 +227,8 @@ theorem _root_.TauCeti.Probability.pgf_lt_one_of_offspringMean_ne_zero [IsProbab
     smul_eq_mul, one_mul] at h
   exact sub_pos.mp h
 
-/-- For an offspring law of nonzero mean, the iterates `f^[n] 0` of its generating function lie in
-`[0, 1)`. -/
+/-- For an offspring law of nonzero mean, the iterates $`f^n 0` of its generating function lie in
+$`[0, 1)`. -/
 theorem _root_.TauCeti.Probability.iterate_pgf_zero_mem_Ico [IsProbabilityMeasure ν]
     (hm : ν.offspringMean ≠ 0) (n : ℕ) : (pgf id ν)^[n] 0 ∈ Set.Ico (0 : ℝ) 1 := by
   refine ⟨(iterate_pgf_zero_mem_Icc ν n).1, ?_⟩
@@ -228,14 +239,14 @@ theorem _root_.TauCeti.Probability.iterate_pgf_zero_mem_Ico [IsProbabilityMeasur
     exact pgf_lt_one_of_offspringMean_ne_zero hm
       (abs_lt.mpr ⟨by linarith [(iterate_pgf_zero_mem_Icc ν n).1], ih⟩)
 
-/-- For an offspring law of nonzero mean, `1 - f^[n] 0` is positive. -/
+/-- For an offspring law of nonzero mean, $`1 - f^n 0` is positive. -/
 theorem _root_.TauCeti.Probability.one_sub_iterate_pgf_zero_pos [IsProbabilityMeasure ν]
     (hm : ν.offspringMean ≠ 0) (n : ℕ) : 0 < 1 - (pgf id ν)^[n] 0 :=
   sub_pos.2 (iterate_pgf_zero_mem_Ico hm n).2
 
-/-- The generation kernel of the Galton–Watson process with offspring law `ν`: from a generation
-of `n` individuals, each of whom has offspring independently with law `ν`, the next generation has
-the law of the `n`-fold convolution power of `ν`. -/
+/-- The generation kernel of the Galton–Watson process with offspring law {lean}`ν`: from a
+generation of $`n` individuals, each of whom has offspring independently with law {lean}`ν`, the
+next generation has the law of the $`n`-fold convolution power of {lean}`ν`. -/
 def gwKernel (ν : Measure ℕ) : Kernel ℕ ℕ :=
   Kernel.ofFunOfCountable fun n => ν.convolutionPower n
 
@@ -248,7 +259,8 @@ instance [IsProbabilityMeasure ν] : IsMarkovKernel ν.gwKernel :=
 instance (n : ℕ) : SFinite (ν.gwKernel n) := by
   rw [gwKernel_apply]; infer_instance
 
-/-- If every individual has exactly `m` children, `n` individuals have `n * m` children. -/
+/-- If every individual has exactly {lean}`m` children, {lean}`n` individuals have $`n \cdot m`
+children. -/
 theorem gwKernel_dirac (m n : ℕ) : (dirac m).gwKernel n = dirac (n * m) := by
   rw [gwKernel_apply, convolutionPower_dirac, smul_eq_mul]
 
@@ -256,17 +268,18 @@ theorem gwKernel_dirac (m n : ℕ) : (dirac m).gwKernel n = dirac (n * m) := by
 theorem gwKernel_zero : ν.gwKernel 0 = dirac 0 := by
   rw [gwKernel_apply, convolutionPower_zero]
 
-/-- A single individual has offspring with law `ν`. -/
+/-- A single individual has offspring with law {lean}`ν`. -/
 theorem gwKernel_one [SFinite ν] : ν.gwKernel 1 = ν := by
   rw [gwKernel_apply, convolutionPower_one]
 
-/-- The branching property of one generation: the offspring of `j + k` individuals have the law of
-the sum of independent offspring of `j` and of `k` individuals. -/
+/-- The branching property of one generation: the offspring of $`j + k` individuals have the law of
+the sum of independent offspring of {lean}`j` and of {lean}`k` individuals. -/
 theorem gwKernel_add (j k : ℕ) : ν.gwKernel (j + k) = ν.gwKernel j ∗ ν.gwKernel k := by
   simp only [gwKernel_apply, convolutionPower_add]
 
-/-- The branching property after `n` generations: the descendants in generation `n` of `j + k`
-individuals have the law of the sum of independent descendants of `j` and of `k` individuals. -/
+/-- The branching property after {lean}`n` generations: the descendants in generation {lean}`n` of
+$`j + k` individuals have the law of the sum of independent descendants of {lean}`j` and of
+{lean}`k` individuals. -/
 theorem gwKernel_pow_apply_add (n j k : ℕ) :
     (ν.gwKernel ^ n) (j + k) = (ν.gwKernel ^ n) j ∗ (ν.gwKernel ^ n) k := by
   induction n with
@@ -275,29 +288,29 @@ theorem gwKernel_pow_apply_add (n j k : ℕ) :
     simp only [Nat.add_comm n 1, Kernel.pow_add, pow_one, Kernel.comp_apply]
     rw [ih, bind_conv_bind (K := ν.gwKernel) gwKernel_add]
 
-/-- The state `0` is absorbing: a population with no individuals stays extinct. -/
+/-- The state $`0` is absorbing: a population with no individuals stays extinct. -/
 @[simp]
 theorem gwKernel_pow_apply_zero (n : ℕ) : (ν.gwKernel ^ n) 0 = dirac 0 :=
   Kernel.pow_apply_eq_dirac_of_apply_eq_dirac gwKernel_zero n
 
-/-- After `n` generations, the descendants of `j` individuals have the law of the sum of `j`
-independent copies of the descendants of one individual. -/
+/-- After {lean}`n` generations, the descendants of {lean}`j` individuals have the law of the sum of
+{lean}`j` independent copies of the descendants of one individual. -/
 theorem gwKernel_pow_apply (n j : ℕ) :
     (ν.gwKernel ^ n) j = ((ν.gwKernel ^ n) 1).convolutionPower j := by
   induction j with
   | zero => simp
   | succ j ih => rw [gwKernel_pow_apply_add, ih, convolutionPower_succ]
 
-/-- On `[-1, 1]` the generating function of the offspring of `n` individuals is the `n`th power
-of the offspring generating function `f`. -/
+/-- On $`[-1, 1]` the generating function of the offspring of {lean}`n` individuals is the
+{lean}`n`th power of the offspring generating function $`f`. -/
 theorem pgf_gwKernel [IsFiniteMeasure ν] (n : ℕ) {t : ℝ} (ht : |t| ≤ 1) :
     pgf id (ν.gwKernel n) t = pgf id ν t ^ n := by
   rw [gwKernel_apply, pgf_convolutionPower_of_abs_le_one ν n ht]
 
-/-- The branching property of the whole process: the sum of independent Galton–Watson chains
-with initial laws `ρ` and `σ` is a Galton–Watson chain with initial law `ρ ∗ σ`. The convolution on
-the right is taken in the path space `ℕ → ℕ`, so it is the law of the sum of the two paths under
-the product of their laws. -/
+/-- The branching property of the whole process: the sum of independent Galton–Watson chains with
+initial laws {lean}`ρ` and {lean}`σ` is a Galton–Watson chain with initial law $`\rho * \sigma`. The
+convolution on the right is taken in the path space $`\mathbb{N} \to \mathbb{N}`, so it is the law
+of the sum of the two paths under the product of their laws. -/
 theorem markovChainLaw_conv_gwKernel [IsProbabilityMeasure ν] (ρ σ : Measure ℕ)
     [IsFiniteMeasure ρ] [IsFiniteMeasure σ] :
     markovChainLaw (ρ ∗ σ) ν.gwKernel =
@@ -342,8 +355,8 @@ theorem markovChainLaw_conv_gwKernel [IsProbabilityMeasure ν] (ρ σ : Measure 
     rw [hpair'] at h1
     rw [h1, hP, hQ, this, h2]
 
-/-- The chain started from `j + k` individuals has the law of the sum of independent chains started
-from `j` and from `k` individuals. -/
+/-- The chain started from $`j + k` individuals has the law of the sum of independent chains started
+from {lean}`j` and from {lean}`k` individuals. -/
 theorem markovChainLaw_dirac_add_gwKernel [IsProbabilityMeasure ν] (j k : ℕ) :
     markovChainLaw (dirac (j + k)) ν.gwKernel =
       markovChainLaw (dirac j) ν.gwKernel ∗ markovChainLaw (dirac k) ν.gwKernel := by

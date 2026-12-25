@@ -8,42 +8,51 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import TauCeti.Probability.Finance.DiscreteTime.Basic
 public import TauCeti.Probability.Martingale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale measures and the pricing of attainable claims
 
-For discounted prices `X` of `d` assets, a reference measure `P`, a filtration `ℱ` and a horizon
-`T`, the martingale measures are the probability measures `Q ≪ P` under which the price process
-stopped at `T`, `t ↦ X (min t T)`, is a martingale; the equivalent martingale measures are those
-with also `P ≪ Q`. Prices after `T` play no role.
+For discounted prices $`X` of $`d` assets, a reference measure $`P`, a filtration $`\mathcal{F}` and
+a horizon $`T`, the martingale measures are the probability measures $`Q \ll P` under which the
+price process stopped at $`T`, $`t \mapsto X(\min(t, T))`, is a martingale; the equivalent
+martingale measures are those with also $`P \ll Q`. Prices after $`T` play no role.
 
 ## Main definitions
 
-* `TauCeti.Finance.martingaleMeasures P ℱ X T`: the absolutely continuous martingale measures.
-* `TauCeti.Finance.equivMartingaleMeasures P ℱ X T`: the equivalent martingale measures.
+* {forward_lean}`TauCeti.Finance.martingaleMeasures P ℱ X T`: the absolutely continuous martingale
+  measures.
+* {forward_lean}`TauCeti.Finance.equivMartingaleMeasures P ℱ X T`: the equivalent martingale
+  measures.
 
 ## Main results
 
-* `TauCeti.Finance.convex_martingaleMeasures`, `TauCeti.Finance.convex_equivMartingaleMeasures`:
-  both sets are convex for the `ℝ≥0`-module structure of measures.
-* `TauCeti.Finance.martingale_sum_simpleGains`, `TauCeti.Finance.condExp_gains_of_martingale`: on
-  a finite sample space, if the prices stopped at `T` are a martingale, the gains of adapted
-  holdings up to `T` form a martingale, so `Q[gains X H T | ℱ t] = gains X H t` for `t ≤ T`.
-* `TauCeti.Finance.integral_eq_and_condExp_eq_of_attainable`: on a finite sample space, if a claim
-  `f` equals `a + gains X H T` almost surely under `P` for adapted holdings `H`, then under every
-  martingale measure `Q` its mean is `a`, and its conditional expectation given `ℱ t` is
-  `a + gains X H t` for every `t ≤ T`. Neither absence of arbitrage, nor `P ≪ Q`, nor
-  measurability of `f` is assumed.
-* `TauCeti.Finance.noArbitrage_of_mem_equivMartingaleMeasures`: on a finite sample space, an
-  equivalent martingale measure excludes arbitrage, the easy half of the first fundamental
+* {forward}`TauCeti.Finance.convex_martingaleMeasures`,
+  {forward}`TauCeti.Finance.convex_equivMartingaleMeasures`: both sets are convex for the
+  $`\mathbb{R}\ge0`-module structure of measures.
+* {forward}`TauCeti.Finance.martingale_sum_simpleGains`,
+  {forward}`TauCeti.Finance.condExp_gains_of_martingale`: on a finite sample space, if the prices
+  stopped at $`T` are a martingale, the gains of adapted holdings up to $`T` form a martingale, so
+  $`Q[\operatorname{gains}(X, H, T) \mid \mathcal{F}(t)] = \operatorname{gains}(X, H, t)` for
+  $`t \le T`.
+* {forward}`TauCeti.Finance.integral_eq_and_condExp_eq_of_attainable`: on a finite sample space, if
+  a claim $`f` equals {forward_lean (ns := TauCeti.Finance)}`a + gains X H T` almost surely under
+  $`P` for adapted holdings $`H`, then under every martingale measure $`Q` its mean is $`a`, and its
+  conditional expectation given $`\mathcal{F} t` is
+  {forward_lean (ns := TauCeti.Finance)}`a + gains X H t` for every $`t \le T`. Neither absence of
+  arbitrage, nor $`P \ll Q`, nor measurability of $`f` is assumed.
+* {forward}`TauCeti.Finance.noArbitrage_of_mem_equivMartingaleMeasures`: on a finite sample space,
+  an equivalent martingale measure excludes arbitrage, the easy half of the first fundamental
   theorem of asset pricing (the converse is in
-  `TauCeti.Probability.Finance.DiscreteTime.FundamentalTheorem`).
+  {module -checked}`TauCeti.Probability.Finance.DiscreteTime.FundamentalTheorem`).
 
 ## References
 
-* Christa Cuchiero, *Mathematical Finance in discrete time*, lecture notes, University of
+* Christa Cuchiero, _Mathematical Finance in discrete time_, lecture notes, University of
   Vienna, draft version June 2016, Definition 2.2.13, Lemma 2.2.14 and Corollary 2.2.18.
-* Mihaly Ruszkai Grasselli, *Lectures on the Foundations of Mathematical Finance*, Fields
+* Mihaly Ruszkai Grasselli, _Lectures on the Foundations of Mathematical Finance_, Fields
   Institute, winter 2010, notes by E. Ha and W. Mnif, Corollary 1.2.8.
 -/
 
@@ -59,13 +68,13 @@ namespace TauCeti.Finance
 variable {Ω : Type*} {d : ℕ} {mΩ : MeasurableSpace Ω} {P Q : Measure Ω}
   {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → Fin d → ℝ} {T : ℕ}
 
-/-- The martingale measures: the probability measures `Q ≪ P` under which the discounted price
-process stopped at the horizon `T` is a martingale for `ℱ`. -/
+/-- The martingale measures: the probability measures $`Q \ll P` under which the discounted price
+process stopped at the horizon {lean}`T` is a martingale for {lean}`ℱ`. -/
 def martingaleMeasures (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → Fin d → ℝ)
     (T : ℕ) : Set (Measure Ω) :=
   {Q | IsProbabilityMeasure Q ∧ Q ≪ P ∧ Martingale (fun t ↦ X (min t T)) ℱ Q}
 
-/-- The equivalent martingale measures: the martingale measures `Q` with also `P ≪ Q`. -/
+/-- The equivalent martingale measures: the martingale measures $`Q` with also $`P \ll Q`. -/
 def equivMartingaleMeasures (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → Fin d → ℝ)
     (T : ℕ) : Set (Measure Ω) :=
   {Q | Q ∈ martingaleMeasures P ℱ X T ∧ P ≪ Q}
@@ -137,10 +146,10 @@ theorem convex_equivMartingaleMeasures : Convex ℝ≥0 (equivMartingaleMeasures
   · exact hPQ₁ h₁
   · exact hPQ₁ h₁
 
-/-- On a finite sample space, if the prices stopped at the horizon `T` are a martingale, then
-for adapted holdings `H` the coordinatewise elementary integrals up to `T` against the stopped
-prices sum to a martingale. Up to `T` this process is the gains process
-(`TauCeti.Finance.gains_eq_sum_simpleGains_stopped`). -/
+/-- On a finite sample space, if the prices stopped at the horizon {lean}`T` are a martingale, then
+for adapted holdings {lean}`H` the coordinatewise elementary integrals up to {lean}`T` against the
+stopped prices sum to a martingale. Up to {lean}`T` this process is the gains process
+({name}`TauCeti.Finance.gains_eq_sum_simpleGains_stopped`). -/
 theorem martingale_sum_simpleGains [Finite Ω] [SigmaFiniteFiltration Q ℱ]
     (hX : Martingale (fun t ↦ X (min t T)) ℱ Q) {H : ℕ → Ω → Fin d → ℝ}
     (hH : StronglyAdapted ℱ H) :
@@ -154,9 +163,9 @@ theorem martingale_sum_simpleGains [Finite Ω] [SigmaFiniteFiltration Q ℱ]
   obtain ⟨C, hC⟩ := (Set.finite_range fun ω ↦ |H j ω i|).bddAbove
   exact ⟨C, ae_of_all _ fun ω ↦ hC ⟨ω, rfl⟩⟩
 
-/-- On a finite sample space, if the prices stopped at the horizon `T` are a martingale, the
-gains of adapted holdings up to `T` have, given `ℱ t` for `t ≤ T`, the conditional expectation
-`gains X H t`. -/
+/-- On a finite sample space, if the prices stopped at the horizon {lean}`T` are a martingale, the
+gains of adapted holdings up to {lean}`T` have, given {lean}`ℱ t` for $`t \le T`, the conditional
+expectation {lean}`gains X H t`. -/
 theorem condExp_gains_of_martingale [Finite Ω] [SigmaFiniteFiltration Q ℱ]
     (hX : Martingale (fun t ↦ X (min t T)) ℱ Q) {H : ℕ → Ω → Fin d → ℝ}
     (hH : StronglyAdapted ℱ H) {t : ℕ} (ht : t ≤ T) :
@@ -164,10 +173,12 @@ theorem condExp_gains_of_martingale [Finite Ω] [SigmaFiniteFiltration Q ℱ]
   rw [gains_eq_sum_simpleGains_stopped X H le_rfl, gains_eq_sum_simpleGains_stopped X H ht]
   exact (martingale_sum_simpleGains hX hH).condExp_ae_eq ht
 
-/-- **Pricing attainable claims.** On a finite sample space, let `Q` be a martingale measure and
-let the claim `f` equal `a + gains X H T` `P`-almost surely for adapted holdings `H`. Then the
-`Q`-mean of `f` is `a`, and `Q[f | ℱ t] = a + gains X H t` `Q`-almost surely for every `t ≤ T`.
-Neither absence of arbitrage, nor `P ≪ Q`, nor measurability of `f` is assumed. -/
+/-- *Pricing attainable claims.* On a finite sample space, let {lean}`Q` be a martingale measure and
+let the claim {lean}`f` equal {forward_lean}`a + gains X H T` {lean}`P`-almost surely for adapted
+holdings {lean}`H`. Then the {lean}`Q`-mean of {lean}`f` is {lean}`a`, and
+$`Q[f \mid \mathcal{F}(t)] = a + \operatorname{gains}(X, H, t)` {lean}`Q`-almost surely for every
+$`t \le T`. Neither absence of arbitrage, nor $`P \ll Q`, nor measurability of {lean}`f` is assumed.
+-/
 theorem integral_eq_and_condExp_eq_of_attainable [Finite Ω]
     (hQ : Q ∈ martingaleMeasures P ℱ X T) {f : Ω → ℝ} {a : ℝ} {H : ℕ → Ω → Fin d → ℝ}
     (hH : StronglyAdapted ℱ H) (hf : f =ᵐ[P] fun ω ↦ a + gains X H T ω) :
@@ -188,10 +199,11 @@ theorem integral_eq_and_condExp_eq_of_attainable [Finite Ω]
   rw [← integral_condExp (ℱ.le 0), integral_congr_ae (hcond 0 (Nat.zero_le T))]
   simp
 
-/-- **An equivalent martingale measure excludes arbitrage.** On a finite sample space, if some
+/-- *An equivalent martingale measure excludes arbitrage.* On a finite sample space, if some
 equivalent martingale measure exists, then no adapted holdings have terminal gains that are an
 arbitrage. The converse is
-`TauCeti.Finance.nonempty_equivMartingaleMeasures_of_noArbitrage`. -/
+{name (scope := "TauCeti.Probability.Finance.DiscreteTime.FundamentalTheorem")}`TauCeti.Finance.nonempty_equivMartingaleMeasures_of_noArbitrage`.
+-/
 theorem noArbitrage_of_mem_equivMartingaleMeasures [Finite Ω]
     (hQ : Q ∈ equivMartingaleMeasures P ℱ X T) : NoArbitrage P ℱ X T := by
   refine noArbitrage_def.2 fun H hH harb ↦ ?_

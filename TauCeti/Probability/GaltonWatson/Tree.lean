@@ -8,40 +8,47 @@ module
 public import Mathlib.Probability.ProductMeasure
 public import TauCeti.Combinatorics.Tree.Plane.LocalTopology
 public import TauCeti.Combinatorics.Tree.Plane.Lukasiewicz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bienaymé–Galton–Watson tree
 
-Let `ν` be an offspring law on `ℕ`. Give every Ulam–Harris address `u : List ℕ` an independent
-number of children `d u` of law `ν`, and keep only the addresses that are actually reached from the
-root: this is `TauCeti.prune d`, a random locally finite plane tree. Its law
-`MeasureTheory.Measure.bgwLaw ν` is the law of the Bienaymé–Galton–Watson (BGW) tree with offspring
-law `ν` (Neveu's construction). The space `TauCeti.LocallyFiniteTree` carries the σ-algebra
-induced by the product σ-algebra on `List ℕ → ℕ`.
+Let $`\nu` be an offspring law on $`\mathbb{N}`. Give every Ulam–Harris address $`u` of type
+{lean}`List ℕ` an independent number of children $`d(u)` of law $`\nu`, and keep only the addresses
+that are actually reached from the root: this is {forward_lean}`TauCeti.prune d`, a random locally
+finite plane tree. Its law {forward_lean}`MeasureTheory.Measure.bgwLaw ν` is the law of the
+Bienaymé–Galton–Watson (BGW) tree with offspring law $`\nu` (Neveu's construction). The space
+{name}`TauCeti.LocallyFiniteTree` carries the σ-algebra induced by the product σ-algebra on
+{lean}`List ℕ → ℕ`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.bgwLaw ν`: the image under `TauCeti.prune` of the product measure
-  `Measure.infinitePi fun _ : List ℕ ↦ ν`.
+* {forward_lean}`MeasureTheory.Measure.bgwLaw ν`: the image under {name}`TauCeti.prune` of the
+  product measure
+  {forward_lean (ns := MeasureTheory.Measure)}`Measure.infinitePi fun _ : List ℕ ↦ ν`.
 
 ## Main statements
 
-* `MeasureTheory.Measure.bgwLaw_truncate`: the cylinder formula. For a finite plane tree `t` of
-  height at most `h`, the truncation of the BGW tree at height `h` is `t` with probability
-  `∏ ν {k_u(t)}`, the product over the vertices `u` of `t` of depth less than `h`.
-* `MeasureTheory.Measure.bgwLaw_singleton`: a finite plane tree `t` has probability
-  `∏_{u ∈ t} ν {k_u(t)}`, the product over its depth-first word of numbers of children.
-* `MeasureTheory.Measure.map_rootDegree_bgwLaw`: the root of the BGW tree has `ν` children.
-* `MeasureTheory.Measure.bgwLaw_dirac`: with deterministic offspring number `b`, the BGW tree is
-  the complete `b`-ary tree.
+* {forward}`MeasureTheory.Measure.bgwLaw_truncate`: the cylinder formula. For a finite plane tree
+  $`t` of height at most $`h`, the truncation of the BGW tree at height $`h` is $`t` with
+  probability $`\prod \nu(\{k_u(t)\})`, the product over the vertices $`u` of $`t` of depth less
+  than $`h`.
+* {forward}`MeasureTheory.Measure.bgwLaw_singleton`: a finite plane tree $`t` has probability
+  $`\prod_{u \in t} \nu(\{k_u(t)\})`, the product over its depth-first word of numbers of children.
+* {forward}`MeasureTheory.Measure.map_rootDegree_bgwLaw`: the root of the BGW tree has $`\nu`
+  children.
+* {forward}`MeasureTheory.Measure.bgwLaw_dirac`: with deterministic offspring number $`b`, the BGW
+  tree is the complete $`b`-ary tree.
 
 ## References
 
-* J. Neveu, *Arbres et processus de Galton–Watson*, Ann. Inst. H. Poincaré Probab. Statist. 22
+* J. Neveu, _Arbres et processus de Galton–Watson_, Ann. Inst. H. Poincaré Probab. Statist. 22
   (1986), 199–207, §3, proof of the Proposition, pp. 202–203.
-* J.-F. Le Gall, *Random trees and applications*, Probab. Surveys 2 (2005), Propositions 1.3
+* J.-F. Le Gall, _Random trees and applications_, Probab. Surveys 2 (2005), Propositions 1.3
   and 1.4.
-* R. Abraham, J.-F. Delmas, *An introduction to Galton–Watson trees and their local limits*,
+* R. Abraham, J.-F. Delmas, _An introduction to Galton–Watson trees and their local limits_,
   arXiv:1506.05571, §2.2, (10) and (11), p. 6.
 -/
 
@@ -53,13 +60,13 @@ namespace MeasureTheory.Measure
 
 open TauCeti TauCeti.LocallyFiniteTree
 
-/-- The law of the Bienaymé–Galton–Watson tree with offspring law `ν`: every address receives an
-independent number of children of law `ν`, and `TauCeti.prune` keeps the addresses that are
-reached from the root. -/
+/-- The law of the Bienaymé–Galton–Watson tree with offspring law {lean}`ν`: every address receives
+an independent number of children of law {lean}`ν`, and {name}`TauCeti.prune` keeps the addresses
+that are reached from the root. -/
 noncomputable def bgwLaw (ν : Measure ℕ) : Measure LocallyFiniteTree :=
   (infinitePi fun _ : List ℕ ↦ ν).map prune
 
-/-- Unfolding `MeasureTheory.Measure.bgwLaw`. -/
+/-- Unfolding {name}`MeasureTheory.Measure.bgwLaw`. -/
 theorem bgwLaw_def (ν : Measure ℕ) : bgwLaw ν = (infinitePi fun _ : List ℕ ↦ ν).map prune :=
   (rfl)
 
@@ -68,10 +75,11 @@ instance (ν : Measure ℕ) [IsProbabilityMeasure ν] : IsProbabilityMeasure (bg
   rw [bgwLaw]
   infer_instance
 
-/-- **Cylinder formula.** For a finite plane tree `t` of height at most `h`, the truncation of the
-BGW tree at height `h` is `t` with probability `∏ ν {k_u(t)}`, the product over the vertices `u` of
-`t` of depth less than `h`, listed in depth-first order. The vertices at depth `h` contribute no
-factor: the truncation does not see their numbers of children. -/
+/-- *Cylinder formula.* For a finite plane tree {lean}`t` of height at most {lean}`h`, the
+truncation of the BGW tree at height {lean}`h` is {lean}`t` with probability
+$`\prod \nu(\{k_u(t)\})`, the product over the vertices $`u` of {lean}`t` of depth less than
+{lean}`h`, listed in depth-first order. The vertices at depth {lean}`h` contribute no factor: the
+truncation does not see their numbers of children. -/
 theorem bgwLaw_truncate (ν : Measure ℕ) [IsProbabilityMeasure ν] {h : ℕ} {t : PlaneTree Unit}
     (ht : t.height ≤ h) :
     bgwLaw ν {T : LocallyFiniteTree | T.truncate h = t} =
@@ -84,9 +92,9 @@ theorem bgwLaw_truncate (ν : Measure ℕ) [IsProbabilityMeasure ν] {h : ℕ} {
     hpre, infinitePi_pi _ fun _ _ ↦ measurableSet_singleton _,
     List.prod_toFinset _ (t.nodup_vertices.filter _)]
 
-/-- A finite plane tree `t` is the BGW tree with probability `∏_{u ∈ t} ν {k_u(t)}`, the product
-over the depth-first word `t.degrees` of numbers of children of its vertices (Le Gall, Proposition
-1.4; Abraham–Delmas, (11)). -/
+/-- A finite plane tree {lean}`t` is the BGW tree with probability
+$`\prod_{u \in t} \nu(\{k_u(t)\})`, the product over the depth-first word {lean}`t.degrees` of
+numbers of children of its vertices (Le Gall, Proposition 1.4; Abraham–Delmas, (11)). -/
 theorem bgwLaw_singleton (ν : Measure ℕ) [IsProbabilityMeasure ν] (t : PlaneTree Unit) :
     bgwLaw ν {t.toLocallyFinite} = (t.degrees.map fun k ↦ ν {k}).prod := by
   have hset : ({t.toLocallyFinite} : Set LocallyFiniteTree) =
@@ -98,14 +106,15 @@ theorem bgwLaw_singleton (ν : Measure ℕ) [IsProbabilityMeasure ν] (t : Plane
   rw [hset, bgwLaw_truncate ν (Nat.le_succ _), hfilter, PlaneTree.degrees_eq_map_degreeAt,
     List.map_map, Function.comp_def]
 
-/-- The root of the BGW tree has a number of children of law `ν`. -/
+/-- The root of the BGW tree has a number of children of law {lean}`ν`. -/
 theorem map_rootDegree_bgwLaw (ν : Measure ℕ) [IsProbabilityMeasure ν] :
     (bgwLaw ν).map rootDegree = ν := by
   have h : rootDegree ∘ prune = fun d : List ℕ → ℕ ↦ d [] := funext rootDegree_prune
   rw [bgwLaw, map_map measurable_rootDegree measurable_prune, h]
   exact infinitePi_map_eval _ []
 
-/-- With the deterministic offspring number `b`, the BGW tree is the complete `b`-ary tree. -/
+/-- With the deterministic offspring number {lean}`b`, the BGW tree is the complete {lean}`b`-ary
+tree. -/
 @[simp]
 theorem bgwLaw_dirac (b : ℕ) : bgwLaw (dirac b) = dirac (prune fun _ ↦ b) := by
   rw [bgwLaw, infinitePi_dirac (fun _ : List ℕ ↦ b), map_dirac' measurable_prune]

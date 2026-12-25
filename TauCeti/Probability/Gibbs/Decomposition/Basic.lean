@@ -10,48 +10,56 @@ import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cylinder
 import TauCeti.Probability.Gibbs.Tail
 import TauCeti.Probability.Kernel.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extremal decomposition of Gibbs measures
 
-Let `γ` be a specification on a subshift `X` of configurations `I → S`, over a countable index set
-and a finite alphabet, and let `𝓣 = ⨅_Λ 𝓕_{Λᶜ}` be the tail σ-algebra. This file shows that every
-Gibbs probability measure is a mixture of extreme ones, with one mixing kernel for all of them.
+Let $`\gamma` be a specification on a subshift $`X` of configurations $`I \to S`, over a countable
+index set and a finite alphabet, and let $`\mathcal{T} = \inf_\Lambda \mathcal{F}_{\Lambda^c}` be
+the tail σ-algebra. This file shows that every Gibbs probability measure is a mixture of extreme
+ones, with one mixing kernel for all of them.
 
-* `TauCeti.Specification.IsGibbs.ae_isGibbs_condExpKernel`: for a finite Gibbs measure `μ`, the
-  regular conditional law `μ(· | 𝓣)(ω)` is Gibbs for `μ`-almost every `ω`. This holds more
-  generally for a countable discrete alphabet.
-* `TauCeti.Specification.exists_extremalDecomposition`: there is a kernel `Q`, measurable for the
-  tail σ-algebra, such that for every Gibbs probability measure `μ`, the measure `Q ω` is an extreme
-  point of the Gibbs probability measures `𝒢(γ)` for `μ`-almost every `ω`, and
-  `μ(B) = ∫ Q ω (B) dμ(ω)` for every measurable `B`. Under an extreme Gibbs measure `ν`,
-  the kernel equals `ν` almost surely; thus it can recover the mixing law from a mixture.
-* `TauCeti.Specification.IsGibbs.ae_mem_extremePoints_condExpKernel`: in particular, the
+* {forward}`TauCeti.Specification.IsGibbs.ae_isGibbs_condExpKernel`: for a finite Gibbs measure
+  $`\mu`, the regular conditional law $`\mu(\cdot | \mathcal{T})(\omega)` is Gibbs for $`\mu`-almost
+  every $`\omega`. This holds more generally for a countable discrete alphabet.
+* {forward}`TauCeti.Specification.exists_extremalDecomposition`: there is a kernel $`Q`, measurable
+  for the tail σ-algebra, such that for every Gibbs probability measure $`\mu`, the measure
+  $`Q \omega` is an extreme point of the Gibbs probability measures $`\mathcal{G}(\gamma)` for
+  $`\mu`-almost every $`\omega`, and $`\mu(B) = \int Q(\omega)(B) \, d\mu(\omega)` for every
+  measurable $`B`. Under an extreme Gibbs measure $`\nu`, the kernel equals $`\nu` almost surely;
+  thus it can recover the mixing law from a mixture.
+* {forward}`TauCeti.Specification.IsGibbs.ae_mem_extremePoints_condExpKernel`: in particular, the
   conditional law of a Gibbs probability measure given the tail is almost surely extreme.
 
 ## Implementation notes
 
-Fix an increasing sequence of finite volumes `Λ_n` tending to `I`. The kernel `Q ω` is the weak
-limit of the finite-volume Gibbs measures `γ_{Λ_n}(· | ω)` where that limit exists, and `0`
-elsewhere. On a cylinder event `C` its value is `limsup_n γ_{Λ_n}(C | ω)` on the set where the
-limit exists. That set is the set where the masses of the countably many cylinder events converge:
-the space of probability measures on `X` is compact, and a cluster point of the sequence has the
-limiting masses on cylinder events. Both are measurable for every `𝓕_{Λ_kᶜ}`, since dropping the
-first `k` volumes changes neither, so `Q` is tail-measurable.
+Fix an increasing sequence of finite volumes $`\Lambda_n` tending to $`I`. The kernel $`Q \omega` is
+the weak limit of the finite-volume Gibbs measures $`\gamma_{\Lambda_n}(\cdot | \omega)` where that
+limit exists, and $`0` elsewhere. On a cylinder event $`C` its value is
+$`\limsup_n \gamma_{\Lambda_n}(C | \omega)` on the set where the limit exists. That set is the set
+where the masses of the countably many cylinder events converge: the space of probability measures
+on $`X` is compact, and a cluster point of the sequence has the limiting masses on cylinder events.
+Both are measurable for every $`\mathcal{F}_{\Lambda_k^c}`, since dropping the first $`k` volumes
+changes neither, so $`Q` is tail-measurable.
 
-For a Gibbs probability measure `μ`, the kernels converge to `μ(· | 𝓣)(ω)` for `μ`-almost every
-`ω` (`TauCeti.Specification.IsGibbs.ae_tendsto_kernel_condExpKernel`), so `Q` is a version of the
-conditional law given the tail, simultaneously for all Gibbs measures. This makes `Q ω`
-tail-trivial: for almost every `ω`, the measure `Q ω` is Gibbs, and `Q η = Q ω` for
-`Q ω`-almost every `η` because `Q` is tail-measurable. Applying the conditional-law property to the
-Gibbs measure `Q ω` itself, every tail event `T` has `Q η (T) = 1_T(η)` for `Q ω`-almost every
-`η`, so `Q ω (T) = 1_T(η)` is `0` or `1`.
+For a Gibbs probability measure $`\mu`, the kernels converge to $`\mu(\cdot | \mathcal{T})(\omega)`
+for $`\mu`-almost every $`\omega`
+({name}`TauCeti.Specification.IsGibbs.ae_tendsto_kernel_condExpKernel`), so $`Q` is a version of the
+conditional law given the tail, simultaneously for all Gibbs measures. This makes $`Q \omega`
+tail-trivial: for almost every $`\omega`, the measure $`Q \omega` is Gibbs, and $`Q \eta = Q \omega`
+for $`Q \omega`-almost every $`\eta` because $`Q` is tail-measurable. Applying the conditional-law
+property to the Gibbs measure $`Q \omega` itself, every tail event $`T` has
+$`Q \eta (T) = 1_T(\eta)` for $`Q \omega`-almost every $`\eta`, so $`Q \omega (T) = 1_T(\eta)` is
+$`0` or $`1`.
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Propositions 6.69 and 6.70 and Theorem 6.72, pp. 315–318.
-* H.-O. Georgii, *Gibbs measures and phase transitions*, 2nd ed., de Gruyter (2011), Theorem 7.26.
+* H.-O. Georgii, _Gibbs measures and phase transitions_, 2nd ed., de Gruyter (2011), Theorem 7.26.
 -/
 
 public section
@@ -65,17 +73,18 @@ namespace TauCeti.Specification
 variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace S] [MeasurableSpace S]
   {X : Subshift Γ I S} {γ : Specification X} {μ : Measure X}
 
-/-- Along an increasing sequence of volumes, `γ_{Λ (n + k)} (A | ·)` is measurable for
-`𝓕_{Λ_kᶜ}`. -/
+/-- Along an increasing sequence of volumes, $`\gamma_{\Lambda (n + k)} (A | \cdot)` is measurable
+for $`\mathcal{F}_{\Lambda_k^c}`. -/
 private theorem measurable_kernel_apply_shift {Λ : ℕ → Finset I} (hmono : Monotone Λ)
     {A : Set X} (hA : MeasurableSet A) (n k : ℕ) :
     Measurable[X.exterior (Λ k : Set I)] fun ω => γ.kernel (Λ (n + k)) ω A :=
   ((γ.kernel (Λ (n + k))).measurable_coe hA).mono
     (X.exterior_anti (Finset.coe_subset.2 (hmono (Nat.le_add_left k n)))) le_rfl
 
-/-- Along an increasing sequence of volumes, the `limsup` of the masses `γ_{Λ n} (A | ω)` is
-measurable for the intersection of the exterior σ-algebras: dropping the first `k` volumes does not
-change it, and `γ_{Λ (n + k)} (A | ·)` is measurable for `𝓕_{Λ_kᶜ}`. -/
+/-- Along an increasing sequence of volumes, the {name}`limsup` of the masses
+$`\gamma_{\Lambda n} (A | \omega)` is measurable for the intersection of the exterior σ-algebras:
+dropping the first $`k` volumes does not change it, and $`\gamma_{\Lambda (n + k)} (A | \cdot)` is
+measurable for $`\mathcal{F}_{\Lambda_k^c}`. -/
 private theorem measurable_limsup_kernel_apply {Λ : ℕ → Finset I} (hmono : Monotone Λ)
     {A : Set X} (hA : MeasurableSet A) :
     Measurable[⨅ n, X.exterior (Λ n : Set I)]
@@ -88,8 +97,9 @@ private theorem measurable_limsup_kernel_apply {Λ : ℕ → Finset I} (hmono : 
     exact Measurable.limsup (mδ := X.exterior (Λ k : Set I))
       (fun n => measurable_kernel_apply_shift hmono hA n k) hT
 
-/-- Along an increasing sequence of volumes, the set where the masses `γ_{Λ n} (A | ω)` converge
-is measurable for the intersection of the exterior σ-algebras. -/
+/-- Along an increasing sequence of volumes, the set where the masses
+$`\gamma_{\Lambda n} (A | \omega)` converge is measurable for the intersection of the exterior
+σ-algebras. -/
 private theorem measurableSet_exists_tendsto_kernel_apply {Λ : ℕ → Finset I}
     (hmono : Monotone Λ) {A : Set X} (hA : MeasurableSet A) :
     MeasurableSet[⨅ n, X.exterior (Λ n : Set I)]
@@ -100,9 +110,9 @@ private theorem measurableSet_exists_tendsto_kernel_apply {Λ : ℕ → Finset I
     let := X.exterior (Λ k : Set I)
     exact measurableSet_exists_tendsto fun n => measurable_kernel_apply_shift hmono hA n k
 
-/-- **The conditional laws given the tail are Gibbs.** For a finite Gibbs measure `μ` on a subshift
-over a countable index set and a countable discrete alphabet, the regular conditional law of `μ`
-given the tail σ-algebra is a Gibbs measure at `μ`-almost every configuration. -/
+/-- *The conditional laws given the tail are Gibbs.* For a finite Gibbs measure {lean}`μ` on a
+subshift over a countable index set and a countable discrete alphabet, the regular conditional law
+of {lean}`μ` given the tail σ-algebra is a Gibbs measure at {lean}`μ`-almost every configuration. -/
 theorem IsGibbs.ae_isGibbs_condExpKernel [IsFiniteMeasure μ]
     [Countable I] [Countable S] [DiscreteTopology S] [DiscreteMeasurableSpace S]
     (hμ : γ.IsGibbs μ) :
@@ -160,8 +170,8 @@ theorem IsGibbs.ae_isGibbs_condExpKernel [IsFiniteMeasure μ]
 variable [Countable I] [Finite S] [DiscreteTopology S] [DiscreteMeasurableSpace S]
 
 open Classical in
-/-- The weak limit of the finite-volume Gibbs measures `γ_{Λ n} (· | ω)` where it exists, and `0`
-elsewhere. -/
+/-- The weak limit of the finite-volume Gibbs measures $`\gamma_{\Lambda n} (\cdot | \omega)` where
+it exists, and $`0` elsewhere. -/
 private noncomputable def limitMeasure (γ : Specification X) (Λ : ℕ → Finset I) (ω : X) :
     Measure X :=
   if h : ∃ ν : ProbabilityMeasure X,
@@ -184,8 +194,8 @@ private theorem isFiniteMeasure_limitMeasure (Λ : ℕ → Finset I) (ω : X) :
   unfold limitMeasure
   split <;> infer_instance
 
-/-- On a cylinder event, the weak limit of the finite-volume Gibbs measures is the `limsup` of
-their masses where the limit exists, and `0` elsewhere. -/
+/-- On a cylinder event, the weak limit of the finite-volume Gibbs measures is the {name}`limsup` of
+their masses where the limit exists, and $`0` elsewhere. -/
 private theorem limitMeasure_apply_cylinder (Λ : ℕ → Finset I) {A : Set (I → S)}
     (hA : A ∈ measurableCylinders fun _ : I => S) :
     (fun ω => limitMeasure γ Λ ω ((↑) ⁻¹' A)) =
@@ -207,9 +217,9 @@ private theorem limitMeasure_apply_cylinder (Λ : ℕ → Finset I) {A : Set (I 
     · exact absurd h' hω
     · rfl
 
-/-- Along an increasing sequence of volumes tending to `I`, the weak limit of the finite-volume
-Gibbs measures, where it exists, is a measurable function of the boundary condition for the tail
-σ-algebra. -/
+/-- Along an increasing sequence of volumes tending to {lean}`I`, the weak limit of the
+finite-volume Gibbs measures, where it exists, is a measurable function of the boundary condition
+for the tail σ-algebra. -/
 private theorem measurable_limitMeasure {Λ : ℕ → Finset I} (hmono : Monotone Λ)
     (hΛ : Tendsto Λ atTop atTop) :
     Measurable[⨅ D : Finset I, X.exterior D] (limitMeasure γ Λ) := by
@@ -247,16 +257,17 @@ private theorem measurable_limitMeasure {Λ : ℕ → Finset I} (hmono : Monoton
     rw [h]
     exact (measurable_limsup_kernel_apply hmono MeasurableSet.univ).indicator hE
 
-/-- For a finite Gibbs measure `μ`, the weak limit of the finite-volume Gibbs measures is, at
-`μ`-almost every boundary condition, the conditional law of `μ` given the tail. -/
+/-- For a finite Gibbs measure {lean}`μ`, the weak limit of the finite-volume Gibbs measures is, at
+{lean}`μ`-almost every boundary condition, the conditional law of {lean}`μ` given the tail. -/
 private theorem IsGibbs.ae_limitMeasure_eq [IsFiniteMeasure μ] (hμ : γ.IsGibbs μ)
     {Λ : ℕ → Finset I} (hmono : Monotone Λ) (hΛ : Tendsto Λ atTop atTop) :
     ∀ᵐ ω ∂μ, limitMeasure γ Λ ω = condExpKernel μ (⨅ D : Finset I, X.exterior D) ω := by
   filter_upwards [hμ.ae_tendsto_kernel_condExpKernel hmono hΛ] with ω hω
   rw [limitMeasure_eq hω, Measure.coe_toProbabilityMeasure]
 
-/-- For a finite Gibbs measure `μ` and a tail event `T`, the weak limit of the finite-volume Gibbs
-measures gives `T` mass `1_T(ω)` at `μ`-almost every `ω`. -/
+/-- For a finite Gibbs measure {lean}`μ` and a tail event {lean}`T`, the weak limit of the
+finite-volume Gibbs measures gives {lean}`T` mass $`1_T(\omega)` at {lean}`μ`-almost every
+$`\omega`. -/
 private theorem IsGibbs.ae_limitMeasure_apply_eq_indicator [IsFiniteMeasure μ] (hμ : γ.IsGibbs μ)
     {Λ : ℕ → Finset I} (hmono : Monotone Λ) (hΛ : Tendsto Λ atTop atTop) {T : Set X}
     (hT : MeasurableSet[⨅ D : Finset I, X.exterior D] T) :
@@ -265,8 +276,8 @@ private theorem IsGibbs.ae_limitMeasure_apply_eq_indicator [IsFiniteMeasure μ] 
     Probability.ae_condExpKernel_apply_eq_indicator (μ := μ) X.iInf_exterior_le hT] with ω h₁ h₂
   rw [h₁, h₂]
 
-/-- For a finite Gibbs measure `μ`, the weak limit of the finite-volume Gibbs measures is an
-extreme Gibbs probability measure at `μ`-almost every boundary condition. -/
+/-- For a finite Gibbs measure {lean}`μ`, the weak limit of the finite-volume Gibbs measures is an
+extreme Gibbs probability measure at {lean}`μ`-almost every boundary condition. -/
 private theorem IsGibbs.ae_limitMeasure_mem_extremePoints [IsFiniteMeasure μ]
     (hμ : γ.IsGibbs μ) {Λ : ℕ → Finset I} (hmono : Monotone Λ) (hΛ : Tendsto Λ atTop atTop) :
     ∀ᵐ ω ∂μ, limitMeasure γ Λ ω ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures := by
@@ -300,12 +311,12 @@ private theorem IsGibbs.ae_limitMeasure_mem_extremePoints [IsFiniteMeasure μ]
   rw [hη₁] at hη₂
   by_cases hηT : η ∈ T <;> simp [hη₂, hηT]
 
-/-- **The extremal decomposition.** On a subshift over a countable index set and a finite alphabet,
-there is one kernel `Q`, measurable for the tail σ-algebra, that decomposes every finite Gibbs
-measure `μ`, in particular every Gibbs probability measure, into extreme ones: `Q ω` is an extreme
-point of the Gibbs probability measures for `μ`-almost every `ω`, and `μ(B) = ∫ Q ω (B) dμ(ω)` for
-every measurable `B`. Under each extreme Gibbs measure `ν`, the kernel equals `ν` almost
-surely. -/
+/-- *The extremal decomposition.* On a subshift over a countable index set and a finite alphabet,
+there is one kernel $`Q`, measurable for the tail σ-algebra, that decomposes every finite Gibbs
+measure $`\mu`, in particular every Gibbs probability measure, into extreme ones: $`Q \omega` is an
+extreme point of the Gibbs probability measures for $`\mu`-almost every $`\omega`, and
+$`\mu(B) = \int Q(\omega)(B) \, d\mu(\omega)` for every measurable $`B`. Under each extreme Gibbs
+measure $`\nu`, the kernel equals $`\nu` almost surely. -/
 theorem exists_extremalDecomposition (γ : Specification X) :
     ∃ Q : Kernel[⨅ D : Finset I, X.exterior D] X X,
       (∀ μ : Measure X, IsFiniteMeasure μ → γ.IsGibbs μ →
@@ -329,10 +340,10 @@ theorem exists_extremalDecomposition (γ : Specification X) :
         (fun B hB => htriv B (MeasurableSpace.measurableSet_iInf.1 hB))] with ω h₁ h₂
     simpa only [Kernel.coe_mk] using h₁.trans h₂
 
-/-- **Almost every conditional law given the tail is extreme.** For a finite Gibbs measure `μ` on
-a subshift over a countable index set and a finite alphabet, the regular conditional law of
-`μ` given the tail σ-algebra is an extreme point of the Gibbs probability measures at `μ`-almost
-every configuration. -/
+/-- *Almost every conditional law given the tail is extreme.* For a finite Gibbs measure {lean}`μ`
+on a subshift over a countable index set and a finite alphabet, the regular conditional law of
+{lean}`μ` given the tail σ-algebra is an extreme point of the Gibbs probability measures at
+{lean}`μ`-almost every configuration. -/
 theorem IsGibbs.ae_mem_extremePoints_condExpKernel [IsFiniteMeasure μ] (hμ : γ.IsGibbs μ) :
     ∀ᵐ ω ∂μ, condExpKernel μ (⨅ D : Finset I, X.exterior D) ω ∈
       extremePoints ℝ≥0∞ γ.gibbsMeasures := by

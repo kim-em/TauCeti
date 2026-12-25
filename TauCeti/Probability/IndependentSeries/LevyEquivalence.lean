@@ -11,41 +11,45 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Probability.IndependentSeries.LevyOttaviani
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy's equivalence theorem: convergence in probability
 
-For the partial sums `S n = ∑ i < n, X i` of independent random variables, convergence in
+For the partial sums $`S(n) = \sum_{i < n} X(i)` of independent random variables, convergence in
 probability already implies almost sure convergence, to the same limit. This fails for general
 sequences of random variables, where convergence in probability only gives an almost surely
 convergent subsequence; independence of the summands upgrades it to the whole sequence.
 
-The variables take values in a seminormed group `E`, so the statements cover real random
-variables as well as Banach-space-valued ones. The key estimate is the Lévy–Ottaviani
-inequality `ProbabilityTheory.iIndepFun.mul_measureReal_exists_two_mul_lt_norm_partialSum_le`,
-applied to the shifted family `X m, X (m + 1), …`: if all increments `S l - S k` with
-`m ≤ k ≤ l` exceed `ε` in norm with probability at most `δ ≤ 1 / 2`, then the probability that
-some `S k` with `k ≥ m` lies more than `2 * ε` away from `S m` is at most `2 * δ`. For partial
-sums that are Cauchy in probability, the oscillation of `S` beyond time `m` therefore tends to
-`0` in probability as `m → ∞`, so almost every path is Cauchy. The limit in probability is then
-identified along an almost surely convergent subsequence. No completeness of `E` and no
-measurability of the limit is needed.
+The variables take values in a seminormed group $`E`, so the statements cover real random variables
+as well as Banach-space-valued ones. The key estimate is the Lévy–Ottaviani inequality
+{name}`ProbabilityTheory.iIndepFun.mul_measureReal_exists_two_mul_lt_norm_partialSum_le`, applied to
+the shifted family $`X m, X (m + 1), \ldots`: if all increments $`S(l) - S(k)` with $`m \le k \le l`
+exceed $`\varepsilon` in norm with probability at most $`\delta \le 1 / 2`, then the probability
+that some $`S(k)` with $`k \ge m` lies more than $`2 \cdot \varepsilon` away from $`S(m)` is at most
+$`2 \cdot \delta`. For partial sums that are Cauchy in probability, the oscillation of $`S` beyond
+time $`m` therefore tends to $`0` in probability as $`m \to \infty`, so almost every path is Cauchy.
+The limit in probability is then identified along an almost surely convergent subsequence. No
+completeness of $`E` and no measurability of the limit is needed.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.ae_cauchySeq_partialSum_of_tendsto_measure`: if the partial sums
-  of independent summands are Cauchy in probability, almost every path of partial sums is a
-  Cauchy sequence; `ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendsto_measure`
-  is the resulting almost sure convergence of the series when `E` is complete.
-* `ProbabilityTheory.iIndepFun.ae_tendsto_partialSum_of_tendstoInMeasure`: if the partial sums
-  of independent summands converge in probability to `g`, they converge to `g` almost surely.
-* `ProbabilityTheory.iIndepFun.ae_tendsto_partialSum_of_tendstoInMeasure_of_aestronglyMeasurable`:
-  the same implication for a.e. strongly measurable summands, without jointly measurable
-  addition on the ambient space; the limit's strong measurability follows from convergence.
+* {forward}`ProbabilityTheory.iIndepFun.ae_cauchySeq_partialSum_of_tendsto_measure`: if the partial
+  sums of independent summands are Cauchy in probability, almost every path of partial sums is a
+  Cauchy sequence;
+  {forward}`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendsto_measure` is the
+  resulting almost sure convergence of the series when $`E` is complete.
+* {forward}`ProbabilityTheory.iIndepFun.ae_tendsto_partialSum_of_tendstoInMeasure`: if the partial
+  sums of independent summands converge in probability to $`g`, they converge to $`g` almost surely.
+* {forward}`ProbabilityTheory.iIndepFun.ae_tendsto_partialSum_of_tendstoInMeasure_of_aestronglyMeasurable`:
+  the same implication for a.e. strongly measurable summands, without jointly measurable addition on
+  the ambient space; the limit's strong measurability follows from convergence.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition (version of 11 January 2019),
+* R. Durrett, _Probability: Theory and Examples_, 5th edition (version of 11 January 2019),
   Exercise 2.5.10, p. 91.
 * Kiyosi Itô and Makiko Nisio, *On the convergence of sums of independent Banach space valued
   random variables*, Osaka J. Math. 5 (1968), 35–48, doi:10.18910/11410; Theorem 3.1, p. 37,
@@ -64,8 +68,9 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
 namespace ProbabilityTheory.iIndepFun
 
-/-- If the partial sums are Cauchy in probability, then for every `ε > 0` almost every path of
-partial sums eventually stays within `2 * ε` of `S m`, for some time `m`. -/
+/-- If the partial sums are Cauchy in probability, then for every $`\varepsilon > 0` almost every
+path of partial sums eventually stays within $`2 \cdot \varepsilon` of $`S(m)`, for some time $`m`.
+-/
 private theorem ae_exists_forall_norm_partialSum_sub_le (hind : iIndepFun X μ)
     (hX : ∀ i, AEMeasurable (X i) μ)
     (hC : ∀ ε, 0 < ε → Tendsto (fun p : ℕ × ℕ ↦
@@ -102,11 +107,11 @@ private theorem ae_exists_forall_norm_partialSum_sub_le (hind : iIndepFun X μ)
   by_contra! hk'
   exact hm ⟨k, hk, hk'⟩
 
-/-- **Partial sums that are Cauchy in probability are almost surely Cauchy.** Let `X` be an
+/-- *Partial sums that are Cauchy in probability are almost surely Cauchy.* Let {lean}`X` be an
 independent family of almost everywhere measurable random variables in a seminormed group, with
-partial sums `S n = ∑ i < n, X i`. If for every `ε > 0` the probability that `S k` and `S l` are
-at least `ε` apart tends to `0` as `k, l → ∞`, then almost every sequence `n ↦ S n ω` is a Cauchy
-sequence. -/
+partial sums $`S(n) = \sum_{i < n} X(i)`. If for every $`\varepsilon > 0` the probability that
+$`S(k)` and $`S(l)` are at least $`\varepsilon` apart tends to $`0` as $`k, l \to \infty`, then
+almost every sequence $`n \mapsto S n \omega` is a Cauchy sequence. -/
 theorem ae_cauchySeq_partialSum_of_tendsto_measure (hind : iIndepFun X μ)
     (hX : ∀ i, AEMeasurable (X i) μ)
     (hC : ∀ ε, 0 < ε → Tendsto (fun p : ℕ × ℕ ↦
@@ -123,7 +128,8 @@ theorem ae_cauchySeq_partialSum_of_tendsto_measure (hind : iIndepFun X μ)
   linarith [hm k hk]
 
 /-- Partial sums of independent summands in a complete seminormed group that are Cauchy in
-probability converge almost surely: for almost every `ω` the series `∑ X i ω` converges. -/
+probability converge almost surely: for almost every $`\omega` the series $`\sum_i X(i)(\omega)`
+converges. -/
 theorem ae_exists_tendsto_partialSum_of_tendsto_measure [CompleteSpace E]
     (hind : iIndepFun X μ) (hX : ∀ i, AEMeasurable (X i) μ)
     (hC : ∀ ε, 0 < ε → Tendsto (fun p : ℕ × ℕ ↦
@@ -131,10 +137,10 @@ theorem ae_exists_tendsto_partialSum_of_tendsto_measure [CompleteSpace E]
     ∀ᵐ ω ∂μ, ∃ l, Tendsto (fun n ↦ partialSum X n ω) atTop (𝓝 l) :=
   (hind.ae_cauchySeq_partialSum_of_tendsto_measure hX hC).mono fun _ ↦ cauchySeq_tendsto_of_complete
 
-/-- **Lévy's equivalence theorem, convergence in probability.** Let `X` be an independent family
+/-- *Lévy's equivalence theorem, convergence in probability.* Let {lean}`X` be an independent family
 of almost everywhere measurable random variables in a seminormed group, with partial sums
-`S n = ∑ i < n, X i`. If `S n` converges in probability to `g`, then `S n → g` almost surely.
-No measurability of `g` is assumed. -/
+$`S(n) = \sum_{i < n} X(i)`. If $`S(n)` converges in probability to {lean}`g`, then $`S n \to g`
+almost surely. No measurability of {lean}`g` is assumed. -/
 theorem ae_tendsto_partialSum_of_tendstoInMeasure (hind : iIndepFun X μ)
     (hX : ∀ i, AEMeasurable (X i) μ) {g : Ω → E}
     (h : TendstoInMeasure μ (partialSum X) atTop g) :

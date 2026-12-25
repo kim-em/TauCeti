@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Finance.SimpleStrategy.WeightedApproximation
 
+set_option doc.verso true
+
 /-!
 # Finite-grid approximation without a moment bound
 
@@ -16,13 +18,14 @@ random path norm is required. In particular the time measure may be the absolute
 of a deterministic bond, including intervals on which the bond is constant.
 
 The sample measure need only be s-finite. The construction uses
-`IsStronglyPredictable.exists_seq_simpleHolding_ae_tendsto_lintegral_mul_enorm_sub_sq`
-with weight `(1 + ‖H‖ₑ)⁻¹`. Weighted Cauchy–Schwarz converts its pathwise square-energy
-convergence to L¹ convergence. The grids need not be nested or share their last date.
+{name (full := MeasureTheory.IsStronglyPredictable.exists_seq_simpleHolding_ae_tendsto_lintegral_mul_enorm_sub_sq)}`IsStronglyPredictable.exists_seq_simpleHolding_ae_tendsto_lintegral_mul_enorm_sub_sq`
+with weight $`(1 + \|H\|_e)^{-1}`. Weighted Cauchy–Schwarz converts its pathwise
+square-energy convergence
+to L¹ convergence. The grids need not be nested or share their last date.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 

@@ -9,36 +9,41 @@ public import TauCeti.Probability.GaltonWatson.CriticalPGF
 public import TauCeti.Probability.GaltonWatson.Extinction
 import TauCeti.Analysis.SpecificLimits.Cesaro.ENNReal
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov's estimate for critical Galton–Watson processes
 
-Let `ν` be an offspring law of mean one, with generating function `f = pgf id ν` and extended
-variance `σ² = E (L - 1)² ∈ [0, ∞]`. A Galton–Watson process `Z` with offspring law `ν` survives
-to generation `n` with probability `P(Z n > 0) = 1 - f^[n] 0`, and **Kolmogorov's estimate** says
-that `n P(Z n > 0) → 2 / σ²` in `[0, ∞]`. No moment beyond the mean is assumed: the limit is `0`
-when `σ² = ∞`, and it is `∞` for the point mass at one, where `σ² = 0` and `Z n = 1`.
+Let $`\nu` be an offspring law of mean one, with generating function
+{forward_lean (ns := TauCeti.Probability)}`f = pgf id ν` and extended variance
+$`\sigma^2 = E (L - 1)^2 \in [0, \infty]`. A Galton–Watson process $`Z` with offspring law $`\nu`
+survives to generation $`n` with probability $`P(Z n > 0) = 1 - f^n 0`, and *Kolmogorov's estimate*
+says that $`n P(Z n > 0) \to 2 / \sigma^2` in $`[0, \infty]`. No moment beyond the mean is assumed:
+the limit is $`0` when $`\sigma^2 = \infty`, and it is $`\infty` for the point mass at one, where
+$`\sigma^2 = 0` and $`Z n = 1`.
 
 The proof is the classical generating-function argument. With
-`φ(s) = (1 - f s)⁻¹ - (1 - s)⁻¹`, the identity `(1 - f^[n] 0)⁻¹ = 1 + ∑ k < n, φ(f^[k] 0)`
-telescopes. Unless `ν` is the point mass at one, `f^[k] 0` increases to the extinction
-probability `1`, so `φ(f^[k] 0) → σ² / 2`, and so do the Cesàro means of these terms; inverting
-gives the estimate.
+$`\varphi(s) = (1 - f s)^{-1} - (1 - s)^{-1}`, the identity
+$`(1 - f^n 0)^{-1} = 1 + \sum_{k < n} \varphi(f^k 0)` telescopes. Unless $`\nu` is the point mass at
+one, $`f^k 0` increases to the extinction probability $`1`, so $`\varphi(f^k 0) \to \sigma^2 / 2`,
+and so do the Cesàro means of these terms; inverting gives the estimate.
 
 ## Main results
 
-* `TauCeti.Probability.tendsto_natCast_mul_one_sub_iterate_pgf_zero`: for a mean-one offspring
-  law, `n (1 - f^[n] 0) → 2 / σ²` in `[0, ∞]`.
-* `MeasureTheory.Measure.IsGaltonWatson.tendsto_mul_measure_pos`: Kolmogorov's estimate
-  `n P(Z n > 0) → 2 / σ²` for a critical Galton–Watson process.
+* {forward}`TauCeti.Probability.tendsto_natCast_mul_one_sub_iterate_pgf_zero`: for a mean-one
+  offspring law, $`n (1 - f^n 0) \to 2 / \sigma^2` in $`[0, \infty]`.
+* {forward}`MeasureTheory.Measure.IsGaltonWatson.tendsto_mul_measure_pos`: Kolmogorov's estimate
+  $`n P(Z n > 0) \to 2 / \sigma^2` for a critical Galton–Watson process.
 
 ## References
 
 * H. Kesten, P. Ney and F. Spitzer, *The Galton–Watson process with mean one and finite
   variance*, Theory Probab. Appl. 11 (1966), 513–540, §2.
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press (2016),
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press (2016),
   Theorem 12.7 (i).
-* A. N. Kolmogorov, *Zur Lösung einer biologischen Aufgabe*, Izv. NII Mat. Mekh. Tomsk. Univ. 2
+* A. N. Kolmogorov, _Zur Lösung einer biologischen Aufgabe_, Izv. NII Mat. Mekh. Tomsk. Univ. 2
   (1938), 1–6.
 -/
 
@@ -51,7 +56,7 @@ namespace TauCeti.Probability
 
 variable {ν : Measure ℕ} [IsProbabilityMeasure ν]
 
-/-- For a mean-one offspring law, the reciprocal defects `(1 - f (f^[k] 0))⁻¹ - (1 - f^[k] 0)⁻¹`
+/-- For a mean-one offspring law, the reciprocal defects $`(1 - f (f^k 0))^{-1} - (1 - f^k 0)^{-1}`
 along the iterates of the generating function tend to half the extended variance. -/
 private theorem tendsto_ofReal_inv_one_sub_pgf_iterate_sub (hmean : ν.offspringMean = 1) :
     Tendsto (fun k ↦ ENNReal.ofReal ((1 - pgf id ν ((pgf id ν)^[k] 0))⁻¹ -
@@ -67,10 +72,10 @@ private theorem tendsto_ofReal_inv_one_sub_pgf_iterate_sub (hmean : ν.offspring
     exact hlim.comp (tendsto_iterate_pgf_zero_nhdsLT_one
       (hmean.trans_ne one_ne_zero) hmean.le h1)
 
-/-- **Kolmogorov's estimate**, generating-function form. For an offspring law `ν` of mean one with
-generating function `f`, `n (1 - f^[n] 0)` tends to `2 / σ²` in `[0, ∞]`, where `σ²` is the
-extended variance of `ν`. The limit is `0` when `σ² = ∞` and `∞` when `ν` is the point mass at
-one. -/
+/-- *Kolmogorov's estimate*, generating-function form. For an offspring law {lean}`ν` of mean one
+with generating function $`f`, $`n (1 - f^n 0)` tends to $`2 / \sigma^2` in $`[0, \infty]`, where
+$`\sigma^2` is the extended variance of {lean}`ν`. The limit is $`0` when $`\sigma^2 = \infty` and
+$`\infty` when {lean}`ν` is the point mass at one. -/
 theorem tendsto_natCast_mul_one_sub_iterate_pgf_zero (hmean : ν.offspringMean = 1) :
     Tendsto (fun n : ℕ ↦ (n : ℝ≥0∞) * ENNReal.ofReal (1 - (pgf id ν)^[n] 0)) atTop
       (𝓝 (2 / eVar[(fun k : ℕ ↦ (k : ℝ)); ν])) := by
@@ -112,10 +117,11 @@ open TauCeti.Probability
 variable {ν : Measure ℕ} [IsProbabilityMeasure ν] {Ω : Type*} [MeasurableSpace Ω]
   {Z : ℕ → Ω → ℕ} {μ : Measure Ω}
 
-/-- **Kolmogorov's estimate.** For a critical Galton–Watson process `Z`, whose offspring law `ν`
-has mean one, `n P(Z n > 0)` tends to `2 / σ²` in `[0, ∞]`, where `σ² = E (L - 1)²` is the extended
-variance of `ν`. No moment beyond the mean is assumed: the limit is `0` when `σ² = ∞`, and `∞`
-when `ν` is the point mass at one. -/
+/-- *Kolmogorov's estimate.* For a critical Galton–Watson process {lean}`Z`, whose offspring law
+{lean}`ν` has mean one, $`n P(Z n > 0)` tends to $`2 / \sigma^2` in $`[0, \infty]`, where
+$`\sigma^2 = E (L - 1)^2` is the extended variance of {lean}`ν`. No moment beyond the mean is
+assumed: the limit is $`0` when $`\sigma^2 = \infty`, and $`\infty` when {lean}`ν` is the point mass
+at one. -/
 theorem IsGaltonWatson.tendsto_mul_measure_pos (h : IsGaltonWatson ν Z μ)
     (hmean : ν.offspringMean = 1) :
     Tendsto (fun n : ℕ ↦ (n : ℝ≥0∞) * μ {ω | 0 < Z n ω}) atTop

@@ -8,23 +8,28 @@ module
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
 public import TauCeti.Probability.Finance.BlackScholes.Greeks
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the Black–Scholes residual in a parameter
 
-For a family of prices `C(ρ, s, t)` depending on a parameter `ρ`, such as the volatility or the
-scale of a feedback, the Black–Scholes residual
-`C_t + σ² s² / 2 C_ss + r (s C_s - C)` (`TauCeti.BlackScholes.residual`) of `C(ρ, ·, ·)` can be
-differentiated in `ρ` under the spot and time derivatives when the family is jointly `C³`
-(`TauCeti.BlackScholes.hasDerivAt_residual`): its derivative is the residual of the parameter
-derivative `∂_ρ C`. The commutation of the derivatives is expressed through iterated directional
-derivatives (`TauCeti.BlackScholes.residual_deriv_eq_iteratedFDerivAlong`), as is the residual of
-a single price (`TauCeti.BlackScholes.residual_eq_iteratedFDerivAlong`).
+For a family of prices $`C(\rho, s, t)` depending on a parameter $`\rho`, such as the volatility or
+the scale of a feedback, the Black–Scholes residual
+$`C_t + \frac{\sigma^2 s^2}{2} C_{ss} + r (s C_s - C)` ({name}`TauCeti.BlackScholes.residual`) of
+$`C(\rho, \cdot, \cdot)` can be differentiated in $`\rho` under the spot and time derivatives when
+the family is jointly $`C^3` ({forward}`TauCeti.BlackScholes.hasDerivAt_residual`): its derivative
+is the residual of the parameter derivative $`\partial_\rho C`. The commutation of the derivatives
+is expressed through iterated directional derivatives
+({forward}`TauCeti.BlackScholes.residual_deriv_eq_iteratedFDerivAlong`), as is the residual of a
+single price ({forward}`TauCeti.BlackScholes.residual_eq_iteratedFDerivAlong`).
 
-When the volatility itself is the parameter and every member of the family solves the
-Black–Scholes equation with its own volatility, this gives the equation for the vega
-`V = ∂C/∂σ`: it solves the Black–Scholes equation with the source `-σ s² Γ`, where `Γ` is the gamma
-(`TauCeti.BlackScholes.residual_deriv_eq_neg_mul_deriv_deriv`).
+When the volatility itself is the parameter and every member of the family solves the Black–Scholes
+equation with its own volatility, this gives the equation for the vega
+$`V = \partial C/\partial\sigma`: it solves the Black–Scholes equation with the source
+$`-\sigma s^2 \Gamma`, where $`\Gamma` is the gamma
+({forward}`TauCeti.BlackScholes.residual_deriv_eq_neg_mul_deriv_deriv`).
 
 ## References
 
@@ -40,9 +45,9 @@ namespace TauCeti.BlackScholes
 
 variable {C : ℝ → ℝ → ℝ → ℝ} {r σ ρ x t : ℝ}
 
-/-- The Black–Scholes residual of a price `C(y, u)` which is jointly `C²` at `(x, t)`, written with
-iterated directional derivatives of `C` at `(x, t)`: along `(0, 1)` for the time derivative and
-along `(1, 0)` for the spot derivatives. -/
+/-- The Black–Scholes residual of a price $`C(y, u)` which is jointly $`C^2` at $`(x, t)`, written
+with iterated directional derivatives of {lean}`C` at $`(x, t)`: along $`(0, 1)` for the time
+derivative and along $`(1, 0)` for the spot derivatives. -/
 theorem residual_eq_iteratedFDerivAlong {C : ℝ → ℝ → ℝ}
     (hC : ContDiffAt ℝ 2 (Function.uncurry C) (x, t)) :
     residual r σ C x t = iteratedFDerivAlong ℝ [(0, 1)] (Function.uncurry C) (x, t) +
@@ -59,9 +64,10 @@ theorem residual_eq_iteratedFDerivAlong {C : ℝ → ℝ → ℝ}
   rw [residual_def, ht, hx.deriv_eq, hx.self_of_nhds,
     (hC.hasDerivAt_iteratedFDerivAlong_slice_left [(1, 0)] (by norm_num)).deriv]
 
-/-- For parameters `ρ'` near `ρ`, the spot and time derivatives of a family `C(ρ', y, u)` which is
-`C²` at `(ρ, x, t)` are iterated directional derivatives at `(ρ', x, t)`, so the Black–Scholes
-residual of `C(ρ', ·, ·)` at `(x, t)` is written with them. -/
+/-- For parameters $`\rho'` near {lean}`ρ`, the spot and time derivatives of a family
+$`C(\rho', y, u)` which is $`C^2` at $`(\rho, x, t)` are iterated directional derivatives at
+$`(\rho', x, t)`, so the Black–Scholes residual of $`C(\rho', \cdot, \cdot)` at $`(x, t)` is written
+with them. -/
 private theorem eventually_residual_eq
     (hC : ContDiffAt ℝ 2 (fun q : ℝ × ℝ × ℝ ↦ C q.1 q.2.1 q.2.2) (ρ, x, t)) :
     ∀ᶠ ρ' in 𝓝 ρ, deriv (deriv fun y ↦ C ρ' y t) x =
@@ -84,10 +90,11 @@ private theorem eventually_residual_eq
   have hq' : ContDiffAt ℝ 2 (Function.uncurry (C ρ')) (x, t) := hq.comp (x, t) (by fun_prop)
   rw [residual_eq_iteratedFDerivAlong hq', Function.uncurry_def, h₀, h₁, h₂]
 
-/-- The Black–Scholes residual of the parameter derivative `(y, u) ↦ ∂_ρ C(ρ, y, u)` of a family
-`C(ρ, y, u)` which is `C³` at `(ρ, x, t)`, written with iterated directional derivatives along
-lists headed by the parameter direction `(1, 0, 0)`: the parameter derivative is the outermost
-one, taken after the spot and time derivatives. -/
+/-- The Black–Scholes residual of the parameter derivative
+$`(y, u) \mapsto \partial_\rho C(\rho, y, u)` of a family $`C(\rho, y, u)` which is $`C^3` at
+$`(\rho, x, t)`, written with iterated directional derivatives along lists headed by the parameter
+direction $`(1, 0, 0)`: the parameter derivative is the outermost one, taken after the spot and time
+derivatives. -/
 theorem residual_deriv_eq_iteratedFDerivAlong
     (hC : ContDiffAt ℝ 3 (fun q : ℝ × ℝ × ℝ ↦ C q.1 q.2.1 q.2.2) (ρ, x, t)) :
     residual r σ (fun y u ↦ deriv (fun ρ' ↦ C ρ' y u) ρ) x t =
@@ -130,10 +137,11 @@ theorem residual_deriv_eq_iteratedFDerivAlong
   rw [residual_def, h₂.deriv, h₁₁.deriv, h₁.deriv, h₀, hA _ (by simp),
     hA _ (by simp), hA _ (by simp)]
 
-/-- **The derivative of the Black–Scholes residual in a parameter.** For a family of prices
-`C(ρ, y, u)` which is jointly `C³` in `(ρ, y, u)` at `(ρ, x, t)`, the residual of `C(ρ', ·, ·)` at
-`(x, t)` is differentiable in `ρ'` at `ρ`, with derivative the residual of the parameter derivative
-`∂_ρ C(ρ, ·, ·)`: the derivative in the parameter commutes with the spot and time derivatives. -/
+/-- *The derivative of the Black–Scholes residual in a parameter.* For a family of prices
+$`C(\rho, y, u)` which is jointly $`C^3` in $`(\rho, y, u)` at $`(\rho, x, t)`, the residual of
+$`C(\rho', \cdot, \cdot)` at $`(x, t)` is differentiable in $`\rho'` at {lean}`ρ`, with derivative
+the residual of the parameter derivative $`\partial_\rho C(\rho, \cdot, \cdot)`: the derivative in
+the parameter commutes with the spot and time derivatives. -/
 theorem hasDerivAt_residual
     (hC : ContDiffAt ℝ 3 (fun q : ℝ × ℝ × ℝ ↦ C q.1 q.2.1 q.2.2) (ρ, x, t)) :
     HasDerivAt (fun ρ' ↦ residual r σ (C ρ') x t)
@@ -147,11 +155,12 @@ theorem hasDerivAt_residual
   rw [h.2]
   simp
 
-/-- **The equation for vega.** Let `C(v, y, u)` be a family of prices, jointly `C³` in `(v, y, u)`
-at `(σ, x, t)`, such that for volatilities `v` near `σ` the price `C(v, ·, ·)` solves the
-Black–Scholes equation with volatility `v` at `(x, t)`. Then the vega `∂_v C(σ, ·, ·)` satisfies the
-Black–Scholes equation with volatility `σ` at `(x, t)` with the source `-σ x² Γ`, where
-`Γ = ∂ₓₓC(σ, x, t)` is the gamma. -/
+/-- *The equation for vega.* Let $`C(v, y, u)` be a family of prices, jointly $`C^3` in $`(v, y, u)`
+at $`(\sigma, x, t)`, such that for volatilities $`v` near {lean}`σ` the price $`C(v, \cdot, \cdot)`
+solves the Black–Scholes equation with volatility $`v` at $`(x, t)`. Then the vega
+$`\partial_v C(\sigma, \cdot, \cdot)` satisfies the Black–Scholes equation with volatility {lean}`σ`
+at $`(x, t)` with the source $`-\sigma x^2 \Gamma`, where $`\Gamma = \partial_{xx} C(\sigma, x, t)`
+is the gamma. -/
 theorem residual_deriv_eq_neg_mul_deriv_deriv
     (hC : ContDiffAt ℝ 3 (fun q : ℝ × ℝ × ℝ ↦ C q.1 q.2.1 q.2.2) (σ, x, t))
     (hres : ∀ᶠ v in 𝓝 σ, residual r v (C v) x t = 0) :

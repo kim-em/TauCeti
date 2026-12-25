@@ -12,6 +12,9 @@ import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.ProductMeasure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of disjoint coordinate restrictions of an infinite product
@@ -26,24 +29,25 @@ conditionally independent process is split into observed and unobserved coordina
 When one of two factors has no atoms, the two corresponding coordinates of a product sample are
 moreover almost surely different, so a sample can be used to order the indices it is attached to.
 For a finite product of σ-finite measures with null singletons, almost every sample has pairwise
-distinct coordinates (`TauCeti.Probability.ae_injective_pi`).
+distinct coordinates ({forward}`TauCeti.Probability.ae_injective_pi`).
 A product law pushed forward coordinatewise by measurable maps gives the product of the
 pushed-forward marginal laws, and independent random variables with a common law keep their joint
 law when they are reindexed along an injective map.
 
 On the product of a probability space with an infinite product of probability measures, the first
 factor and the coordinates of the second factor are independent
-(`TauCeti.Probability.iIndep_comap_fst_comap_eval_prod_infinitePi`). The first factor may carry any
-σ-algebra, so an arbitrary, possibly non-measurable, random object on the first factor and the
-coordinates of the second factor are mutually independent
-(`TauCeti.Probability.iIndepFun_option_rec_prod_infinitePi`). This extends a probability space by a
-whole family of new independent coordinates at once (Tao, *Topics in random matrix theory*,
-§1.1.2); Mathlib's `ProbabilityTheory.indepFun_prod₀` and Tau Ceti's
-`ProbabilityTheory.HasLaw.prod_extension` handle one new coordinate.
+({forward}`TauCeti.Probability.iIndep_comap_fst_comap_eval_prod_infinitePi`). The first factor may
+carry any σ-algebra, so an arbitrary, possibly non-measurable, random object on the first factor and
+the coordinates of the second factor are mutually independent
+({forward}`TauCeti.Probability.iIndepFun_option_rec_prod_infinitePi`). This extends a probability
+space by a whole family of new independent coordinates at once (Tao, _Topics in random matrix
+theory_, §1.1.2); Mathlib's {name}`ProbabilityTheory.indepFun_prod₀` and Tau Ceti's
+{name (scope := "TauCeti.Probability.HasLaw")}`ProbabilityTheory.HasLaw.prod_extension` handle one
+new coordinate.
 
 ## References
 
-* T. Tao, *Topics in random matrix theory*, Graduate Studies in Mathematics 132, AMS, 2012,
+* T. Tao, _Topics in random matrix theory_, Graduate Studies in Mathematics 132, AMS, 2012,
   §1.1.2 (extension of the sample space).
 -/
 
@@ -79,9 +83,9 @@ theorem iIndepFun.map_fun_comp_eq_map_fun {Ω ι β : Type*} [MeasurableSpace Ω
       ((measurable_pi_iff.mpr fun i => measurable_pi_apply (g i)).comp_aemeasurable hX)).map_eq,
     (h.hasLaw_infinitePi hlaw hX).map_eq]
 
-/-- The probability that independent random variables with a common law `μ` lie jointly in a set
-`A` is the measure of `A` under the product of copies of `μ`, for a set `A` that is null
-measurable for that product. -/
+/-- The probability that independent random variables with a common law {lean}`μ` lie jointly in a
+set {lean}`A` is the measure of {lean}`A` under the product of copies of {lean}`μ`, for a set
+{lean}`A` that is null measurable for that product. -/
 theorem iIndepFun.measure_preimage_eq_infinitePi {Ω ι β : Type*} [Countable ι]
     [MeasurableSpace Ω] [MeasurableSpace β] {P : Measure Ω} {X : ι → Ω → β} {μ : Measure β}
     (h : iIndepFun X P) (hlaw : ∀ i, HasLaw (X i) μ P) {A : Set (ι → β)}
@@ -97,8 +101,8 @@ end ProbabilityTheory
 
 namespace MeasureTheory.Measure
 
-/-- The coordinates of a sample from the power `Measure.infinitePi fun _ => μ` of a probability
-law `μ` are identically distributed, each with law `μ`. -/
+/-- The coordinates of a sample from the power {lean}`Measure.infinitePi fun _ => μ` of a
+probability law {lean}`μ` are identically distributed, each with law {lean}`μ`. -/
 theorem identDistrib_eval_infinitePi {ι β : Type*} [MeasurableSpace β] (μ : Measure β)
     [IsProbabilityMeasure μ] (i j : ι) :
     IdentDistrib (fun x : ι → β => x i) (fun x => x j) (Measure.infinitePi fun _ => μ)
@@ -176,9 +180,10 @@ theorem infinitePi_map_pair_comp {ι κ₁ κ₂ β : Type*} [MeasurableSpace β
     (Measurable.of_eval fun b => measurable_pi_apply _).aemeasurable,
     Measure.map_infinitePi_infinitePi_of_inj hg]
 
-/-- **Two coordinates of a product are almost surely distinct when one law is atomless.** Under a
-product of probability laws on a space with a measurable diagonal, two distinct coordinates `i` and
-`j` of a sample almost surely take different values as soon as the law at `j` has no atoms. -/
+/-- *Two coordinates of a product are almost surely distinct when one law is atomless.* Under a
+product of probability laws on a space with a measurable diagonal, two distinct coordinates
+{lean}`i` and {lean}`j` of a sample almost surely take different values as soon as the law at
+{lean}`j` has no atoms. -/
 theorem ae_eval_ne_eval_infinitePi {ι β : Type*} [MeasurableSpace β] [MeasurableEq β]
     (P : ι → Measure β) [∀ i, IsProbabilityMeasure (P i)] {i j : ι} [NullSingletonClass (P j)]
     (hij : i ≠ j) :
@@ -206,7 +211,7 @@ theorem ae_injective_infinitePi {ι β : Type*} [Countable ι] [MeasurableSpace 
 
 /-- A finite product sample of σ-finite measures with null singletons has pairwise distinct
 coordinates almost everywhere. Each factor is equivalent to a probability measure with null
-singletons, so this reduces to `TauCeti.Probability.ae_injective_infinitePi`. -/
+singletons, so this reduces to {name}`TauCeti.Probability.ae_injective_infinitePi`. -/
 theorem ae_injective_pi {ι β : Type*} [Fintype ι] [MeasurableSpace β] [MeasurableEq β]
     (P : ι → Measure β) [∀ i, SigmaFinite (P i)] [∀ i, NullSingletonClass (P i)] :
     ∀ᵐ x ∂Measure.pi P, Function.Injective x := by
@@ -232,10 +237,10 @@ open scoped ENNReal
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- On the product of a probability space with an infinite product `P` of probability measures,
-the first factor and the coordinates of the second factor are independent. The first factor may
-carry any σ-algebra `m`, not necessarily contained in the one on which `μ` is defined, because
-`MeasureTheory.Measure.prod_prod` holds for arbitrary rectangles. -/
+/-- On the product of a probability space with an infinite product {lean}`P` of probability
+measures, the first factor and the coordinates of the second factor are independent. The first
+factor may carry any σ-algebra {lean}`m`, not necessarily contained in the one on which {lean}`μ` is
+defined, because {name}`MeasureTheory.Measure.prod_prod` holds for arbitrary rectangles. -/
 theorem iIndep_comap_fst_comap_eval_prod_infinitePi {ι : Type*} {X : ι → Type*}
     [mX : ∀ i, MeasurableSpace (X i)] [IsProbabilityMeasure μ] (P : ∀ i, Measure (X i))
     [∀ i, IsProbabilityMeasure (P i)] :
@@ -290,10 +295,11 @@ theorem iIndep_comap_fst_comap_eval_prod_infinitePi {ι : Type*} {X : ι → Typ
     ← insertNone_eraseNone]
   simp only [prod_insertNone, Option.elim_none, Option.elim_some]
 
-/-- **Extension by a family of new coordinates.** On `Ω × ∀ i, β (some i)` with the measure
-`μ.prod (Measure.infinitePi ν)`, the old random object `X ∘ Prod.fst`, indexed by `none`, and the
-new coordinates `z.2 i`, indexed by `some i`, are mutually independent. The function `X` need not
-be measurable. The index type `ι` is arbitrary, so this adds countably many (or more) independent
+/-- *Extension by a family of new coordinates.* On {lean}`Ω × ∀ i, β (some i)` with the measure
+{lean}`μ.prod (Measure.infinitePi ν)`, the old random object {lean}`X ∘ Prod.fst`, indexed by
+{name}`none`, and the new coordinates {lean}`fun (z : Ω × ∀ i, β (some i)) (i : ι) => z.2 i`,
+indexed by {forward_lean}`some i`, are mutually independent. The function {lean}`X` need not be
+measurable. The index type {lean}`ι` is arbitrary, so this adds countably many (or more) independent
 coordinates in one step. -/
 theorem iIndepFun_option_rec_prod_infinitePi [IsProbabilityMeasure μ] {ι : Type*}
     {β : Option ι → Type*} [mβ : ∀ o, MeasurableSpace (β o)] {X : Ω → β none}

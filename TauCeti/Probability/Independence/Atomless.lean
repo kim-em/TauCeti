@@ -8,28 +8,34 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Probability.Independence.InfinitePi
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent families on an atomless standard Borel space
 
-Mathlib's `ProbabilityTheory.exists_hasLaw_indepFun` builds independent random variables with
-prescribed laws on the product space of those laws. When only countably many standard Borel laws
-are prescribed, such a family already lives on any fixed atomless standard Borel probability
-space, for instance the unit interval with Lebesgue measure: the countable product of the laws is
-again a standard Borel probability law, and it is the image of the atomless space under a
-measurable map (`MeasureTheory.Measure.exists_measurePreserving_of_nullSingleton`). The
-coordinates of that map are the required random variables.
+Mathlib's
+{name (scope := "Mathlib.Probability.HasLawExists")}`ProbabilityTheory.exists_hasLaw_indepFun`
+builds independent random variables with prescribed laws on the product space of those laws. When
+only countably many standard Borel laws are prescribed, such a family already lives on any fixed
+atomless standard Borel probability space, for instance the unit interval with Lebesgue measure: the
+countable product of the laws is again a standard Borel probability law, and it is the image of the
+atomless space under a measurable map
+({name}`MeasureTheory.Measure.exists_measurePreserving_of_nullSingleton`). The coordinates of that
+map are the required random variables.
 
 This lets constructions that need an independent sequence, such as Gaussian sequences spanning
-Hilbert spaces inside `Lᵖ`, be carried out inside the `Lᵖ` space of one fixed atomless measure.
+Hilbert spaces inside $`L^p`, be carried out inside the $`L^p` space of one fixed atomless measure.
 
 ## Main results
 
-* `MeasureTheory.Measure.exists_hasLaw_iIndepFun_of_nullSingleton`: on an atomless standard Borel
-  probability space, any countable family of standard Borel probability laws is the family of
+* {forward}`MeasureTheory.Measure.exists_hasLaw_iIndepFun_of_nullSingleton`: on an atomless standard
+  Borel probability space, any countable family of standard Borel probability laws is the family of
   laws of an independent family of measurable random variables.
-* `MeasureTheory.Measure.exists_hasLaw_iIndepFun_Lp_of_nullSingleton`: the same for a law with
-  finite `p`-th moment on a normed group, with the random variables taken as elements of `Lᵖ`.
+* {forward}`MeasureTheory.Measure.exists_hasLaw_iIndepFun_Lp_of_nullSingleton`: the same for a law
+  with finite $`p`-th moment on a normed group, with the random variables taken as elements of
+  $`L^p`.
 -/
 
 public section
@@ -39,9 +45,10 @@ open scoped ENNReal
 
 namespace MeasureTheory.Measure
 
-/-- **Independent families on an atomless space.** On an atomless standard Borel probability space
-`(Ω, P)`, every countable family of probability laws `μ i` on standard Borel spaces is the family
-of laws of an independent family of measurable random variables `X i : Ω → 𝓧 i`. -/
+/-- *Independent families on an atomless space.* On an atomless standard Borel probability space
+$`(\Omega, P)`, every countable family of probability laws $`\mu i` on standard Borel spaces is the
+family of laws of an independent family of measurable random variables
+$`X i : \Omega \to \mathcal{X} i`. -/
 theorem exists_hasLaw_iIndepFun_of_nullSingleton {Ω ι : Type*} [MeasurableSpace Ω]
     [StandardBorelSpace Ω] [Countable ι] (P : Measure Ω) [IsProbabilityMeasure P]
     [NullSingletonClass P] {𝓧 : ι → Type*} [∀ i, MeasurableSpace (𝓧 i)]
@@ -55,9 +62,9 @@ theorem exists_hasLaw_iIndepFun_of_nullSingleton {Ω ι : Type*} [MeasurableSpac
   rw [iIndepFun_iff_hasLaw_Pi_infinitePi (fun i ↦ (hX i).hasLaw) hT.measurable.aemeasurable]
   exact hT.hasLaw
 
-/-- **Independent copies in `Lᵖ`.** On an atomless standard Borel probability space `(Ω, P)`, a
-law `γ` on a standard Borel normed group with finite `p`-th moment is the common law of an
-independent family `g i ∈ Lᵖ(P)` indexed by any countable type. -/
+/-- *Independent copies in $`L^p`.* On an atomless standard Borel probability space $`(\Omega, P)`,
+a law {lean}`γ` on a standard Borel normed group with finite {lean}`p`-th moment is the common law
+of an independent family $`g i \in L^p(P)` indexed by any countable type. -/
 theorem exists_hasLaw_iIndepFun_Lp_of_nullSingleton {Ω : Type*} [MeasurableSpace Ω]
     [StandardBorelSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] [NullSingletonClass P]
     (ι : Type*) [Countable ι] {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]

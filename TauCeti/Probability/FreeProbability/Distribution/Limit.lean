@@ -9,6 +9,8 @@ public import TauCeti.Probability.FreeProbability.Distribution.Convergence
 public import Mathlib.Topology.Algebra.Star
 public import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso true
+
 /-!
 # Limits of star distributions
 
@@ -16,13 +18,13 @@ If every word moment of a family converges, the limits define a unique linear fu
 noncommutative star polynomials. The ambient algebras may vary with the approximation parameter.
 Normalization, positivity on squares and traciality pass to this functional. In particular,
 expected star-moment limits of random matrices have an algebraic positive tracial realization,
-even when no bounded C*-realization is available.
+even when no bounded C\*-realization is available.
 
 No topology or boundedness on the ambient algebras is required.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 1 and 4.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 1 and 4.
 -/
 
 public section

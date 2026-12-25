@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Probability.Finance.Bond.Basic
 public import TauCeti.Probability.Finance.SimpleStrategy.L1Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predictable approximation in absolute bond variation
 
-The absolute variation of the money-market account has density `|r β|`. Every predictable
+The absolute variation of the money-market account has density $`|r \beta|`. Every predictable
 holding integrable for the expected absolute-variation measure admits approximation in that
 measure's L¹ norm by bounded finite-grid holdings, chosen at the left endpoints. Thus the
 approximations preserve the information constraint of trading and control precisely the
 absolute-income error, even when the rate vanishes or changes sign.
 
-On a finite horizon with continuous short rate and finite sample measure, one sequence
-also converges almost surely in pathwise absolute-variation L¹. This simultaneous
-convergence is provided by
-`exists_seq_simpleHolding_tendsto_eLpNorm_one_and_ae_tendsto_lintegral_bondPrice`.
+On a finite horizon with continuous short rate and finite sample measure, one sequence also
+converges almost surely in pathwise absolute-variation L¹. This simultaneous convergence is provided
+by
+{forward (full := TauCeti.Finance.exists_seq_simpleHolding_tendsto_eLpNorm_one_and_ae_tendsto_lintegral_bondPrice)}`exists_seq_simpleHolding_tendsto_eLpNorm_one_and_ae_tendsto_lintegral_bondPrice`.
 
 The weight is the absolute-variation density identified by
-`variation_vectorMeasureIcc_bondPrice` in `TauCeti.Probability.Finance.Bond.Trading`, and
-`Filtration.exists_seq_simpleHolding_tendsto_eLpNorm_one_and_ae_tendsto_lintegral` supplies
-the simultaneous approximation theorem. The hypothesis is expected absolute-variation
-integrability; no square moment, path continuity or boundedness of the holding is assumed.
-The result constructs approximations, and does not assert a self-financing identity or a
-stochastic stock integral.
+{name (scope := "TauCeti.Probability.Finance.Bond.Trading")}`variation_vectorMeasureIcc_bondPrice`
+in {module -checked}`TauCeti.Probability.Finance.Bond.Trading`, and
+{name (full := MeasureTheory.Filtration.exists_seq_simpleHolding_tendsto_eLpNorm_one_and_ae_tendsto_lintegral)}`Filtration.exists_seq_simpleHolding_tendsto_eLpNorm_one_and_ae_tendsto_lintegral`
+supplies the simultaneous approximation theorem. The hypothesis is expected absolute-variation
+integrability; no square moment, path continuity or boundedness of the holding is assumed. The
+result constructs approximations, and does not assert a self-financing identity or a stochastic
+stock integral.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 
@@ -48,8 +52,8 @@ namespace TauCeti.Finance
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P]
   {ℱ : Filtration ℝ≥0 mΩ} {r : ℝ → ℝ} {β₀ : ℝ} {T : ℝ≥0}
 
-/-- On the finite horizon `[0, T]`, with continuous short rate `r` and finite sample measure
-`P`, bounded finite-grid bond holdings approximate every predictable holding with finite
+/-- On the finite horizon $`[0, T]`, with continuous short rate {lean}`r` and finite sample measure
+{lean}`P`, bounded finite-grid bond holdings approximate every predictable holding with finite
 expected absolute interest income. Convergence holds in expected absolute bond variation
 and almost surely in pathwise absolute bond variation, for the same sequence. Trading
 heights are measurable at the left endpoints. Zero rates and a zero horizon are allowed. -/

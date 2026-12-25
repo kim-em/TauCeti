@@ -9,32 +9,36 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.IdentDistrib
 public import TauCeti.Probability.Exchangeability.Family
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.Probability.Exchangeability.IID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sample mean of an exchangeable family
 
-Let `ξ i`, `i ∈ ι`, be a finite exchangeable family of strongly measurable random variables with
-values in a real normed space `E`, and let `M = (card ι)⁻¹ ∑ i, ξ i` be its sample mean. Swapping
-two coordinates `i` and `j` preserves the joint law of the family and fixes `M`, so `(ξ i, M)` and
-`(ξ j, M)` have the same law
-(`TauCeti.Probability.ExchangeableFamily.identDistrib_prod_sampleMean`). Consequently each
+Let $`\xi i`, $`i \in \iota`, be a finite exchangeable family of strongly measurable random
+variables with values in a real normed space $`E`, and let
+$`M = (\operatorname{card} \iota)^{-1} \sum_i \xi i` be its sample mean. Swapping two coordinates
+$`i` and $`j` preserves the joint law of the family and fixes $`M`, so $`(\xi i, M)` and
+$`(\xi j, M)` have the same law
+({forward}`TauCeti.Probability.ExchangeableFamily.identDistrib_prod_sampleMean`). Consequently each
 coordinate conditions to the mean,
 
-`𝔼(ξ j | σ(M)) = M`,
+$`\mathbb{E}(\xi j | \sigma(M)) = M`,
 
-as soon as one coordinate is σ-integrable with respect to `σ(M)`
-(`TauCeti.Probability.ExchangeableFamily.isRelativeCondExp_sampleMean`); this applies in
-particular to i.i.d. families (`ProbabilityTheory.iIndepFun.isRelativeCondExp_sampleMean`).
+as soon as one coordinate is σ-integrable with respect to $`\sigma(M)`
+({forward}`TauCeti.Probability.ExchangeableFamily.isRelativeCondExp_sampleMean`); this applies in
+particular to i.i.d. families ({forward}`ProbabilityTheory.iIndepFun.isRelativeCondExp_sampleMean`).
 
-The space `E` need not be separable, and then addition need not be measurable for the product
-σ-algebra on `ι → E`. The coordinates take values in the closure `S` of the union of their
+The space $`E` need not be separable, and then addition need not be measurable for the product
+σ-algebra on $`\iota \to E`. The coordinates take values in the closure $`S` of the union of their
 ranges, which is separable, so the sample mean is a measurable function of the coordinates as
-elements of `S`; the joint law of the family in `ι → S` is determined by its law in `ι → E`, since
-the inclusion is a measurable embedding.
+elements of $`S`; the joint law of the family in $`\iota \to S` is determined by its law in
+$`\iota \to E`, since the inclusion is a measurable embedding.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.6, 2.6.36–2.6.39 (independence and the sample mean for σ-integrable
   functions).
 -/
@@ -48,10 +52,10 @@ namespace TauCeti.Probability
 variable {Ω E ι : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [mE : MeasurableSpace E] [BorelSpace E] [Fintype ι] {ξ : ι → Ω → E}
 
-/-- **Every coordinate of an exchangeable family has the same joint law with the sample mean.**
+/-- *Every coordinate of an exchangeable family has the same joint law with the sample mean.*
 For a finite exchangeable family of strongly measurable random variables with values in a real
-normed space, the pairs `(ξ i, M)` and `(ξ j, M)` are identically distributed, where
-`M = (card ι)⁻¹ ∑ k, ξ k`. The space need not be separable. -/
+normed space, the pairs $`(\xi i, M)` and $`(\xi j, M)` are identically distributed, where
+$`M = (\operatorname{card} \iota)^{-1} \sum_k \xi k`. The space need not be separable. -/
 theorem ExchangeableFamily.identDistrib_prod_sampleMean [IsFiniteMeasure μ]
     (h : ExchangeableFamily μ ξ) (hξ : ∀ i, StronglyMeasurable (ξ i)) (i j : ι) :
     IdentDistrib (fun ω ↦ (ξ i ω, (Fintype.card ι : ℝ)⁻¹ • ∑ k, ξ k ω))
@@ -93,11 +97,13 @@ theorem ExchangeableFamily.identDistrib_prod_sampleMean [IsFiniteMeasure μ]
   rw [hj]
   exact hid.comp hψ
 
-/-- **In an exchangeable family each coordinate conditions to the sample mean.** Let `ξ` be a
+/-- *In an exchangeable family each coordinate conditions to the sample mean.* Let {lean}`ξ` be a
 finite exchangeable family of strongly measurable random variables with values in a real normed
-space, with sample mean `M = (card ι)⁻¹ ∑ k, ξ k`. If one coordinate `ξ i₀` is σ-integrable with
-respect to `σ(M)`, then every coordinate `ξ j` is σ-integrable with respect to `σ(M)` and `M` is a
-relative conditional expectation of `ξ j` given `σ(M)`. -/
+space, with sample mean $`M = (\operatorname{card} \iota)^{-1} \sum_k \xi k`. If one coordinate
+{lean}`ξ i₀` is σ-integrable with respect to $`\sigma(M)`, then every coordinate {lean}`ξ j` is
+σ-integrable with respect to $`\sigma(M)` and {lean}`M` is a relative conditional expectation of
+{lean}`ξ j` given $`\sigma(M)`.
+-/
 theorem ExchangeableFamily.isRelativeCondExp_sampleMean [IsFiniteMeasure μ] {M : Ω → E}
     {hm : mE.comap M ≤ mΩ} (h : ExchangeableFamily μ ξ) (hξ : ∀ i, StronglyMeasurable (ξ i))
     (hMξ : M = (Fintype.card ι : ℝ)⁻¹ • ∑ i, ξ i) {i₀ : ι}
@@ -114,11 +120,12 @@ theorem ExchangeableFamily.isRelativeCondExp_sampleMean [IsFiniteMeasure μ] {M 
   rw [hM]
   exact h.identDistrib_prod_sampleMean hξ k i₀
 
-/-- **In an i.i.d. family each coordinate conditions to the sample mean.** Let `ξ` be a finite
-family of independent, identically distributed, strongly measurable random variables with values
-in a real normed space, with sample mean `M = (card ι)⁻¹ ∑ k, ξ k`. If one coordinate `ξ i₀` is
-σ-integrable with respect to `σ(M)`, then every coordinate `ξ j` is σ-integrable with respect to
-`σ(M)` and `M` is a relative conditional expectation of `ξ j` given `σ(M)`. -/
+/-- *In an i.i.d. family each coordinate conditions to the sample mean.* Let {lean}`ξ` be a finite
+family of independent, identically distributed, strongly measurable random variables with values in
+a real normed space, with sample mean $`M = (\operatorname{card} \iota)^{-1} \sum_k \xi k`. If one
+coordinate {lean}`ξ i₀` is σ-integrable with respect to $`\sigma(M)`, then every coordinate
+{lean}`ξ j` is σ-integrable with respect to $`\sigma(M)` and {lean}`M` is a relative conditional
+expectation of {lean}`ξ j` given $`\sigma(M)`. -/
 theorem _root_.ProbabilityTheory.iIndepFun.isRelativeCondExp_sampleMean {M : Ω → E}
     {hm : mE.comap M ≤ mΩ} (hind : iIndepFun ξ μ) {i₀ : ι}
     (hident : ∀ i, IdentDistrib (ξ i) (ξ i₀) μ μ) (hξ : ∀ i, StronglyMeasurable (ξ i))

@@ -6,48 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.MarketImpact.FeedbackVolatility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Feedback prices in residual-cash coordinates
 
-For a claim of strike `K` maturing at `T`, with price `C(x, t)` and constant short rate `r`, the
-*residual-cash price* (`TauCeti.Finance.residualCashPrice`) is
+For a claim of strike $`K` maturing at $`T`, with price $`C(x, t)` and constant short rate $`r`, the
+_residual-cash price_ ({forward}`TauCeti.Finance.residualCashPrice`) is
 
-`P(x, t) = C(x, t) - x + K e^{-r (T - t)}`,
+$`P(x, t) = C(x, t) - x + K e^{-r (T - t)}`,
 
 the value of the claim after selling one share and lending the discounted strike. For the
-Black–Scholes call `C(x, t) = TauCeti.BlackScholes.callPrice x r σ K (T - t)` it is, by put–call
-parity (`TauCeti.BlackScholes.putPrice_eq_callPrice`), the Black–Scholes put
-`TauCeti.BlackScholes.putPrice x r σ K (T - t)`. For `σ > 0`, `K > 0` and `T - t > 0` this put
-vanishes far out of the money (`TauCeti.BlackScholes.tendsto_putPrice_spot_atTop`). A price
-vanishing at zero spot has residual-cash price `K e^{-r (T - t)}` there. The coordinate change
-shifts the delta by one and keeps the gamma: `∂ₓC = ∂ₓP + 1`, `∂ₓₓC = ∂ₓₓP` and
-`∂ₜC = ∂ₜP - r K e^{-r (T - t)}`.
+Black–Scholes call $`C(x, t) =` {forward_lean}`TauCeti.BlackScholes.callPrice x r σ K (T - t)` it
+is, by put–call parity ({name}`TauCeti.BlackScholes.putPrice_eq_callPrice`), the Black–Scholes put
+{forward_lean}`TauCeti.BlackScholes.putPrice x r σ K (T - t)`. For $`\sigma > 0`, $`K > 0` and
+$`T - t > 0` this put vanishes far out of the money
+({name (scope := "TauCeti.Probability.Finance.BlackScholes.Limits")}`TauCeti.BlackScholes.tendsto_putPrice_spot_atTop`).
+A price vanishing at zero spot has residual-cash price $`K e^{-r (T - t)}` there. The coordinate
+change shifts the delta by one and keeps the gamma: $`\partial_x C = \partial_x P + 1`,
+$`\partial_{xx} C = \partial_{xx} P` and $`\partial_t C = \partial_t P - r K e^{-r (T - t)}`.
 
-Program traders hedging finitely many claims `i` with weights `qᵢ(t)` demand `H = ∑ᵢ qᵢ ∂ₓCᵢ`,
-which in residual-cash coordinates is `∑ᵢ qᵢ (1 + ∂ₓPᵢ)`. The static portfolio `x - K e^{-r(T-t)}`
-solves the feedback pricing equation for every demand, so the feedback residual of `Cᵢ` equals
-that of `Pᵢ` under the rewritten demand
-(`TauCeti.Finance.linearFeedbackResidual_eq_residualCashPrice`). If moreover every spot delta
-`∂ₓPⱼ` is differentiable at `x`, the rewritten demand has spot derivative `∑ⱼ qⱼ ∂ₓₓPⱼ` there, and
-with `Q = ∑ᵢ qᵢ` the feedback equation of `Pᵢ` at `(x, t)` expands to
+Program traders hedging finitely many claims $`i` with weights $`q_i(t)` demand
+$`H = \sum_i q_i \partial_x C_i`, which in residual-cash coordinates is
+$`\sum_i q_i (1 + \partial_x P_i)`. The static portfolio $`x - K e^{-r(T-t)}` solves the feedback
+pricing equation for every demand, so the feedback residual of $`C_i` equals that of $`P_i` under
+the rewritten demand ({forward}`TauCeti.Finance.linearFeedbackResidual_eq_residualCashPrice`). If
+moreover every spot delta $`\partial_x P_j` is differentiable at $`x`, the rewritten demand has spot
+derivative $`\sum_j q_j \partial_{xx} P_j` there, and with $`Q = \sum_i q_i` the feedback equation
+of $`P_i` at $`(x, t)` expands to
 
-`∂ₜPᵢ + (σ x (1 - Q - ∑ⱼ qⱼ ∂ₓPⱼ) / (1 - Q - ∑ⱼ qⱼ (∂ₓPⱼ + x ∂ₓₓPⱼ)))² ∂ₓₓPᵢ / 2 +
-  r (x ∂ₓPᵢ - Pᵢ) = 0`.
+$`\partial_t P_i + \left(\frac{\sigma x (1 - Q - \sum_j q_j \partial_x P_j)}{1 - Q - \sum_j q_j (\partial_x P_j + x \partial_{xx} P_j)}\right)^2 \frac{\partial_{xx} P_i}{2} + r (x \partial_x P_i - P_i) = 0`.
 
-The coefficient starts from the baseline `1 - Q`, the total program-trader weight; for `n` claims
-with weights `ρ / n` this is `1 - ρ`, and with weights `ρ` it is `1 - n ρ`. For constant weights
-the aggregate `S = ∑ᵢ qᵢ Pᵢ` therefore solves a closed scalar feedback equation with demand
-`Q + ∂ₓS` (`TauCeti.Finance.linearFeedbackResidual_sum_mul_residualCashPrice`); time-dependent
-weights add the terms `∑ᵢ qᵢ' Pᵢ` (`TauCeti.Finance.linearFeedbackResidual_sum_mul`). The coordinate
-change preserves these residual equations; it does not turn the nonlinear call pricing operator
-into a put pricing operator.
+The coefficient starts from the baseline $`1 - Q`, the total program-trader weight; for $`n` claims
+with weights $`\rho / n` this is $`1 - \rho`, and with weights $`\rho` it is $`1 - n \rho`. For
+constant weights the aggregate $`S = \sum_i q_i P_i` therefore solves a closed scalar feedback
+equation with demand $`Q + \partial_x S`
+({forward}`TauCeti.Finance.linearFeedbackResidual_sum_mul_residualCashPrice`); time-dependent
+weights add the terms $`\sum_i q_i' P_i` ({name}`TauCeti.Finance.linearFeedbackResidual_sum_mul`).
+The coordinate change preserves these residual equations; it does not turn the nonlinear call
+pricing operator into a put pricing operator.
 
 ## References
 
 * R. Sircar, G. Papanicolaou, *General Black–Scholes models accounting for increased market
   volatility from hedging strategies*, Applied Mathematical Finance 5 (1998), 45–82, §5.1,
-  (5.1)–(5.4); the weights in (5.4) enter through their total mass `Q`.
+  (5.1)–(5.4); the weights in (5.4) enter through their total mass $`Q`.
 -/
 
 public section
@@ -60,8 +65,8 @@ namespace TauCeti.Finance
 
 /-! ### The residual-cash price -/
 
-/-- The residual-cash price `C(x, t) - x + K e^{-r (T - t)}` of a spot-first price `C(x, t)`
-of a claim with strike `K` maturing at `T`, for the short rate `r`. -/
+/-- The residual-cash price $`C(x, t) - x + K e^{-r (T - t)}` of a spot-first price $`C(x, t)`
+of a claim with strike {lean}`K` maturing at {lean}`T`, for the short rate {lean}`r`. -/
 def residualCashPrice (r T K : ℝ) (C : ℝ → ℝ → ℝ) (x t : ℝ) : ℝ :=
   C x t - x + K * exp (-r * (T - t))
 
@@ -83,7 +88,7 @@ theorem hasDerivAt_residualCashPrice_spot {C' : ℝ} (hC : HasDerivAt (fun y ↦
   (hC.sub (hasDerivAt_id x)).add_const _
 
 /-- The time derivative of the residual-cash price is the time derivative of the price plus the
-interest `r K e^{-r (T - t)}` on the discounted strike. -/
+interest $`r K e^{-r (T - t)}` on the discounted strike. -/
 theorem hasDerivAt_residualCashPrice_time {C' : ℝ} (hC : HasDerivAt (fun u ↦ C x u) C' t) :
     HasDerivAt (fun u ↦ residualCashPrice r T K C x u) (C' + r * K * exp (-r * (T - t))) t := by
   have he : HasDerivAt (fun u ↦ -r * (T - u)) r t := by
@@ -99,7 +104,7 @@ theorem deriv_residualCashPrice_spot (hC : DifferentiableAt ℝ (fun y ↦ C y t
   (hasDerivAt_residualCashPrice_spot hC.hasDerivAt).deriv
 
 /-- The residual-cash price has the same gamma as the price, where the price is differentiable in
-the spot near `x`. -/
+the spot near {lean}`x`. -/
 theorem deriv_deriv_residualCashPrice_spot
     (hC : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (fun y ↦ C y t) y) :
     deriv (deriv fun y ↦ residualCashPrice r T K C y t) x = deriv (deriv fun y ↦ C y t) x := by
@@ -118,8 +123,9 @@ theorem deriv_residualCashPrice_time (hC : DifferentiableAt ℝ (fun u ↦ C x u
 
 variable {ι : Type*} [Fintype ι] {σ : ℝ}
 
-/-- The residual-cash demand `∑ⱼ qⱼ(t) (1 + ∂ₓPⱼ)` agrees near `x` with the hedging demand
-`∑ⱼ qⱼ(t) ∂ₓCⱼ` when every price is differentiable in the spot near `x`. -/
+/-- The residual-cash demand $`\sum_j q_j(t) (1 + \partial_x P_j)` agrees near {lean}`x` with the
+hedging demand $`\sum_j q_j(t) \partial_x C_j` when every price is differentiable in the spot near
+{lean}`x`. -/
 private theorem residualCashDemand_eventuallyEq {q : ι → ℝ → ℝ} {K : ι → ℝ}
     {C : ι → ℝ → ℝ → ℝ} (hCx : ∀ j, ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (fun y ↦ C j y t) y) :
     (fun y ↦ ∑ j, q j t * deriv (fun z ↦ C j z t) y) =ᶠ[𝓝 x]
@@ -127,11 +133,11 @@ private theorem residualCashDemand_eventuallyEq {q : ι → ℝ → ℝ} {K : ι
   filter_upwards [eventually_all.2 hCx] with y hy
   exact Finset.sum_congr rfl fun j _ ↦ by rw [deriv_residualCashPrice_spot (hy j), add_sub_cancel]
 
-/-- **The feedback system in residual-cash coordinates.** For prices `Cⱼ` of claims with strikes
-`Kⱼ` maturing at `T`, differentiable in the spot near `x`, and with `Cᵢ` differentiable in time at
-`(x, t)`, the feedback residual of claim `i` under the
-demand `∑ⱼ qⱼ(t) ∂ₓCⱼ` equals the feedback residual of its residual-cash price `Pᵢ` under the same
-demand written as `∑ⱼ qⱼ(t) (1 + ∂ₓPⱼ)`. -/
+/-- *The feedback system in residual-cash coordinates.* For prices $`C_j` of claims with strikes
+$`K_j` maturing at {lean}`T`, differentiable in the spot near {lean}`x`, and with $`C_i`
+differentiable in time at $`(x, t)`, the feedback residual of claim {lean}`i` under the demand
+$`\sum_j q_j(t) \partial_x C_j` equals the feedback residual of its residual-cash price $`P_i` under
+the same demand written as $`\sum_j q_j(t) (1 + \partial_x P_j)`. -/
 theorem linearFeedbackResidual_eq_residualCashPrice {q : ι → ℝ → ℝ} {K : ι → ℝ}
     {C : ι → ℝ → ℝ → ℝ} (i : ι) (hCt : DifferentiableAt ℝ (fun u ↦ C i x u) t)
     (hCx : ∀ j, ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (fun y ↦ C j y t) y) :
@@ -148,13 +154,13 @@ theorem linearFeedbackResidual_eq_residualCashPrice {q : ι → ℝ → ℝ} {K 
     residualCashPrice_def]
   ring
 
-/-- **The aggregate residual-cash equation.** For constant program-trader weights `qⱼ`, total
-weight `Q = ∑ⱼ qⱼ`, and prices `Cⱼ` differentiable in time at `(x, t)` and in the spot near `x`
-with spot derivatives differentiable at `x`, the aggregate residual-cash price
-`S = ∑ⱼ qⱼ Pⱼ` has, under the closed demand `Q + ∂ₓS`, the feedback residual
-`∑ᵢ qᵢ Rᵢ`, where `Rᵢ` is the feedback residual of claim `i` under the hedging demand
-`∑ⱼ qⱼ ∂ₓCⱼ`. In particular, when every claim solves its feedback equation at `(x, t)`, so does
-`S`, for a coefficient whose baseline is `1 - Q`. -/
+/-- *The aggregate residual-cash equation.* For constant program-trader weights $`q_j`, total weight
+$`Q = \sum_j q_j`, and prices $`C_j` differentiable in time at $`(x, t)` and in the spot near
+{lean}`x` with spot derivatives differentiable at {lean}`x`, the aggregate residual-cash price
+$`S = \sum_j q_j P_j` has, under the closed demand $`Q + \partial_x S`, the feedback residual
+$`\sum_i q_i R_i`, where $`R_i` is the feedback residual of claim $`i` under the hedging demand
+$`\sum_j q_j \partial_x C_j`. In particular, when every claim solves its feedback equation at
+$`(x, t)`, so does $`S`, for a coefficient whose baseline is $`1 - Q`. -/
 theorem linearFeedbackResidual_sum_mul_residualCashPrice {q : ι → ℝ} {K : ι → ℝ}
     {C : ι → ℝ → ℝ → ℝ} (hCt : ∀ j, DifferentiableAt ℝ (fun u ↦ C j x u) t)
     (hCx : ∀ j, ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (fun y ↦ C j y t) y)

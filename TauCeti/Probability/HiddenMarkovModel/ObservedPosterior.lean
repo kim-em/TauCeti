@@ -8,15 +8,17 @@ module
 public import TauCeti.Probability.HiddenMarkovModel.PathLaw
 public import TauCeti.Probability.Kernel.CondDistrib.RadonNikodym
 
+set_option doc.verso true
+
 /-!
 # Posterior probabilities under the observation law
 
-For each finite record, the posterior mass of a hidden record is the Radon–Nikodym derivative of
-its observed subprobability measure with respect to the actual law of the observed record.
-The identity holds simultaneously for all hidden records and allows arbitrary observation
-spaces and emission references. In the density formulation of the smoothing problem, identifying
-both measures against a common σ-finite reference turns this derivative into the ratio of
-joint density to likelihood by `Measure.rnDeriv_eq_div`.
+For each finite record, the posterior mass of a hidden record is the Radon–Nikodym derivative of its
+observed subprobability measure with respect to the actual law of the observed record. The identity
+holds simultaneously for all hidden records and allows arbitrary observation spaces and emission
+references. In the density formulation of the smoothing problem, identifying both measures against a
+common σ-finite reference turns this derivative into the ratio of joint density to likelihood by
+{name (full := MeasureTheory.Measure.rnDeriv_eq_div)}`Measure.rnDeriv_eq_div`.
 -/
 
 public section

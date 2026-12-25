@@ -10,12 +10,15 @@ public import Mathlib.MeasureTheory.Measure.Trim
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Measure.Prod
 
+set_option doc.verso true
+
 /-!
 # Equality of conditional laws
 
-`CondIdentDistrib m f g μ` says that `f` and `g` have the same law on every event of the
-sub-σ-algebra `m`. This formulation of tangency does not require regular conditional
-distributions or a standard Borel target. On a σ-finite conditioning level it suffices to
+{forward}`TauCeti.CondIdentDistrib`, applied to $`m`, $`f`, $`g` and $`\mu`, says that $`f` and
+$`g` have the same law under $`\mu` on every event of the sub-σ-algebra $`m`.
+This formulation of tangency does not require regular conditional distributions or a standard
+Borel target. On a σ-finite conditioning level it suffices to
 test events of finite measure.
 
 Adjoining a past-measurable parameter preserves this property. Consequently measurable
@@ -29,7 +32,7 @@ conditioning event and zero conditional expectation.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, 4.4.4–4.4.6, pp. 321–323.
 -/
 
@@ -44,9 +47,10 @@ variable {Ω α β γ : Type*} {m mΩ : MeasurableSpace Ω}
   [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
   {μ : Measure Ω} {f g k : Ω → α}
 
-/-- Equality of conditional laws given `m`, expressed by equality of the laws restricted to
-each `m`-measurable event. Measurability of the variables is included through `IdentDistrib`.
-For martingale increments, `m` is the preceding level of the filtration. -/
+/-- Equality of conditional laws given {lean}`m`, expressed by equality of the laws restricted to
+each {lean}`m`-measurable event. Measurability of the variables is included through
+{name}`IdentDistrib`. For martingale increments, {lean}`m` is the preceding level of the filtration.
+-/
 def CondIdentDistrib (m : MeasurableSpace Ω) (f g : Ω → α) (μ : @Measure Ω mΩ) : Prop :=
   letI := mΩ
   ∀ s, MeasurableSet[m] s → IdentDistrib f g (μ.restrict s) (μ.restrict s)

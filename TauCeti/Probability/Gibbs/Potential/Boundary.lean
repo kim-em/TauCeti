@@ -12,12 +12,14 @@ import TauCeti.MeasureTheory.Measure.Domination
 import TauCeti.Probability.Gibbs.Potential.Quasilocal
 import TauCeti.Probability.Gibbs.Tail
 
+set_option doc.verso true
+
 /-!
 # Uniqueness under bounded boundary interaction
 
-Suppose a cofinal family of finite windows have a common bound `D` on the change of their
+Suppose a cofinal family of finite windows have a common bound $`D` on the change of their
 Hamiltonian when only exterior spins change. Then any two Gibbs probabilities dominate
-each other up to a factor `exp (2 * D)`. The comparison starts on cylinders inside the
+each other up to a factor $`\exp (2 \cdot D)`. The comparison starts on cylinders inside the
 window, since the finite-volume distributions can be singular on exterior events.
 
 Conditioning on a positive tail event preserves the Gibbs property. Absolute continuity
@@ -28,9 +30,9 @@ endpoints contribute to the energy difference, giving a bound independent of the
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems* (2017),
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_ (2017),
   Theorem 6.40, Corollary 6.41 and Lemma 6.43, pp. 295–296, and proof on p. 319.
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions* (2011), (8.38).
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_ (2011), (8.38).
 -/
 
 public section
@@ -87,7 +89,7 @@ theorem le_smul_of_isGibbs_of_boundary_bounded [DecidableEq I]
 
 variable (Γ) [Finite E] [Nonempty E] [MeasurableSingletonClass E] [DiscreteTopology E]
 
-/-- **Uniqueness under bounded boundary interaction.** For finite spins, an absolutely
+/-- *Uniqueness under bounded boundary interaction.* For finite spins, an absolutely
 summable potential has exactly one Gibbs probability if every finite set lies in a window
 where changing the exterior changes the energy by at most a common constant. -/
 theorem existsUnique_isGibbs_of_boundary_bounded (hΦ : Φ.IsAbsSummable) {D : ℝ}
@@ -107,8 +109,8 @@ theorem existsUnique_isGibbs_of_boundary_bounded (hΦ : Φ.IsAbsSummable) {D : �
   obtain ⟨_, hx⟩ := Specification.mem_gibbsMeasures_iff.1 hξ
   exact Measure.absolutelyContinuous_of_le_smul (le_smul_of_isGibbs_of_boundary_bounded hk hx hD)
 
-/-- **One-dimensional uniqueness** (Friedli–Velenik, Theorem 6.40). It suffices to bound
-the boundary interaction uniformly on the intervals `[-n, n]`. -/
+/-- *One-dimensional uniqueness* (Friedli–Velenik, Theorem 6.40). It suffices to bound
+the boundary interaction uniformly on the intervals $`[-n, n]`. -/
 theorem existsUnique_isGibbs_of_boundary_bounded_int [MulAction Γ ℤ] {Ψ : Potential ℤ E}
     (hΨ : Ψ.IsAbsSummable) {D : ℝ}
     (hD : ∀ (n : ℕ) (ω η : ℤ → E), (∀ i ∈ Finset.Icc (-(n : ℤ)) n, ω i = η i) →
@@ -122,7 +124,7 @@ theorem existsUnique_isGibbs_of_boundary_bounded_int [MulAction Γ ℤ] {Ψ : Po
   have : i.natAbs ≤ n := Finset.le_sup (f := Int.natAbs) hi
   omega
 
-/-- **Uniqueness for bounded finite-range interactions on the integer line**
+/-- *Uniqueness for bounded finite-range interactions on the integer line*
 (Friedli–Velenik, Corollary 6.41, with a uniform energy bound). -/
 theorem existsUnique_isGibbs_of_finiteRange_int [MulAction Γ ℤ] {Ψ : Potential ℤ E} {R : ℕ}
     (hR : ∀ B ω, (∃ i ∈ B, ∃ j ∈ B, (R : ℤ) < |i - j|) → Ψ B ω = 0)

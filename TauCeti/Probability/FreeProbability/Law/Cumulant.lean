@@ -14,63 +14,71 @@ import TauCeti.Probability.FreeProbability.Cumulant.Exponential
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.Bounded
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cumulants of a measure
 
-The free cumulants `κ_n(μ)` of a measure `μ` on `ℝ` are the free cumulants of the variable `x`
-for the moment functional `p ↦ ∫ p dμ` on real polynomials: they are computed from the moments
-`m_k(μ) = ∫ x ^ k dμ` by Möbius inversion on the lattice of noncrossing partitions, and conversely
-`m_n(μ) = ∑_{π ∈ NC(n)} ∏_{B ∈ π} κ_{|B|}(μ)`. In particular `κ₁(μ)` is the mean and `κ₂(μ)` the
-variance of `μ`.
+The free cumulants $`\kappa_n(\mu)` of a measure $`\mu` on $`\mathbb{R}` are the free cumulants of
+the variable $`x` for the moment functional $`p \mapsto \int p \, d\mu` on real polynomials: they
+are computed from the moments $`m_k(\mu) = \int x^k \, d\mu` by Möbius inversion on the lattice of
+noncrossing partitions, and conversely
+$`m_n(\mu) = \sum_{\pi \in \mathrm{NC}(n)} \prod_{B \in \pi} \kappa_{|B|}(\mu)`. In particular
+$`\kappa_1(\mu)` is the mean and $`\kappa_2(\mu)` the variance of $`\mu`.
 
-For a selfadjoint element `a` of a C⋆-algebra with a positive functional `φ`, the free cumulants
-of the law `μ_a` are those of `a`, so that they do not depend on the realization of a law. Since
-free cumulants are additive on free elements, they linearize free additive convolution:
-`κ_n(μ ⊞ ν) = κ_n(μ) + κ_n(ν)` and `κ_n(μ^{⊞N}) = N κ_n(μ)` for `n ≥ 1`. A compactly supported
-probability measure is determined by its free cumulants, so these identities compute free
-convolutions; for instance the semicircle laws, whose only nonzero cumulants are the mean and the
-variance, form a semigroup:
-`semicircleReal c v ⊞ semicircleReal d w = semicircleReal (c + d) (v + w)`.
+For a selfadjoint element $`a` of a C⋆-algebra with a positive functional $`\varphi`, the free
+cumulants of the law $`\mu_a` are those of $`a`, so that they do not depend on the realization of a
+law. Since free cumulants are additive on free elements, they linearize free additive convolution:
+$`\kappa_n(\mu \boxplus \nu) = \kappa_n(\mu) + \kappa_n(\nu)` and
+$`\kappa_n(\mu^{\boxplus N}) = N \kappa_n(\mu)` for $`n \ge 1`. A compactly supported probability
+measure is determined by its free cumulants, so these identities compute free convolutions; for
+instance the semicircle laws, whose only nonzero cumulants are the mean and the variance, form a
+semigroup:
+$`\operatorname{semicircleReal}(c, v) \boxplus \operatorname{semicircleReal}(d, w) = \operatorname{semicircleReal}(c + d, v + w)`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.freeCumulant μ n`: the `n`-th free cumulant `κ_n(μ)` of `μ`.
+* {forward_lean}`MeasureTheory.Measure.freeCumulant μ n`: the $`n`-th free cumulant $`\kappa_n(\mu)`
+  of $`\mu`.
 
 ## Main results
 
-* `MeasureTheory.Measure.coeff_rSeries_eq_freeCumulant`: the free cumulants `κ_{n+1}(μ)` are the
-  coefficients of the R-series of `μ`.
-* `MeasureTheory.Measure.integral_pow_card_eq_sum_prod_freeCumulant`: the moment–cumulant
-  formula `m_n(μ) = ∑_{π ∈ NC(n)} ∏_{B ∈ π} κ_{|B|}(μ)`.
-* `MeasureTheory.Measure.freeCumulant_eq_sum_mu_mul_prod_integral_pow`: its inversion
-  `κ_n(μ) = ∑_{π ∈ NC(n)} μ(π, 1_n) ∏_{B ∈ π} m_{|B|}(μ)`.
-* `MeasureTheory.Measure.abs_freeCumulant_le`: the free cumulants of a probability measure
-  concentrated on `[-r, r]` satisfy `|κ_n(μ)| ≤ (16 r) ^ n`.
-* `PositiveLinearMap.ofReal_freeCumulant_law`: `κ_n(μ_a) = κ_n(a, …, a)`.
-* `MeasureTheory.Measure.ext_of_forall_freeCumulant_eq`: compactly supported probability
+* {forward}`MeasureTheory.Measure.coeff_rSeries_eq_freeCumulant`: the free cumulants
+  $`\kappa_{n+1}(\mu)` are the coefficients of the R-series of $`\mu`.
+* {forward}`MeasureTheory.Measure.integral_pow_card_eq_sum_prod_freeCumulant`: the moment–cumulant
+  formula $`m_n(\mu) = \sum_{\pi \in \mathrm{NC}(n)} \prod_{B \in \pi} \kappa_{|B|}(\mu)`.
+* {forward}`MeasureTheory.Measure.freeCumulant_eq_sum_mu_mul_prod_integral_pow`: its inversion
+  $`\kappa_n(\mu) = \sum_{\pi \in \mathrm{NC}(n)} \mu(\pi, 1_n) \prod_{B \in \pi} m_{|B|}(\mu)`.
+* {forward}`MeasureTheory.Measure.abs_freeCumulant_le`: the free cumulants of a probability measure
+  concentrated on $`[-r, r]` satisfy $`|\kappa_n(\mu)| \le (16 r)^n`.
+* {forward}`PositiveLinearMap.ofReal_freeCumulant_law`: $`\kappa_n(\mu_a) = \kappa_n(a, \ldots, a)`.
+* {forward}`MeasureTheory.Measure.ext_of_forall_freeCumulant_eq`: compactly supported probability
   measures with the same free cumulants are equal.
-* `MeasureTheory.Measure.freeCumulant_freeConv`: `κ_n(μ ⊞ ν) = κ_n(μ) + κ_n(ν)`.
-* `MeasureTheory.Measure.freeCumulant_freeConvPow`: `κ_n(μ^{⊞N}) = N κ_n(μ)`.
-* `MeasureTheory.Measure.freeCumulant_map_const_mul` and
-  `MeasureTheory.Measure.freeCumulant_map_add_const`: the free cumulants of dilations and
+* {forward}`MeasureTheory.Measure.freeCumulant_freeConv`:
+  $`\kappa_n(\mu \boxplus \nu) = \kappa_n(\mu) + \kappa_n(\nu)`.
+* {forward}`MeasureTheory.Measure.freeCumulant_freeConvPow`:
+  $`\kappa_n(\mu^{\boxplus N}) = N \kappa_n(\mu)`.
+* {forward}`MeasureTheory.Measure.freeCumulant_map_const_mul` and
+  {forward}`MeasureTheory.Measure.freeCumulant_map_add_const`: the free cumulants of dilations and
   translations.
-* `MeasureTheory.Measure.freeCumulant_dirac` and
-  `MeasureTheory.Measure.freeCumulant_semicircleReal`: the free cumulants of point masses and of
-  semicircle laws.
-* `MeasureTheory.Measure.semicircleReal_freeConv_semicircleReal` and
-  `MeasureTheory.Measure.freeConvPow_semicircleReal`: free convolutions of semicircle laws.
+* {forward}`MeasureTheory.Measure.freeCumulant_dirac` and
+  {forward}`MeasureTheory.Measure.freeCumulant_semicircleReal`: the free cumulants of point masses
+  and of semicircle laws.
+* {forward}`MeasureTheory.Measure.semicircleReal_freeConv_semicircleReal` and
+  {forward}`MeasureTheory.Measure.freeConvPow_semicircleReal`: free convolutions of semicircle laws.
 
 ## Implementation notes
 
-Defining `κ_n(μ)` through the moment functional on `ℝ[X]`, rather than through a chosen operator
-realization of `μ`, makes the definition independent of choices and meaningful for every measure;
-for a measure without finite moments the Bochner integrals, and hence the cumulants, are junk
-values. As for free cumulants of words, `κ₀(μ) = 1` carries no meaning.
+Defining $`\kappa_n(\mu)` through the moment functional on $`\mathbb{R}[X]`, rather than through a
+chosen operator realization of $`\mu`, makes the definition independent of choices and meaningful
+for every measure; for a measure without finite moments the Bochner integrals, and hence the
+cumulants, are junk values. As for free cumulants of words, $`\kappa_0(\mu) = 1` carries no meaning.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 11 and 12.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 11 and 12.
 -/
 
 public section
@@ -85,76 +93,79 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℝ)
 
-/-- The **free cumulant** `κ_n(μ)` of a measure `μ` on `ℝ`: the free cumulant of the constant
-word `(x, …, x)` of length `n` for the moment functional `p ↦ ∫ p dμ` on real polynomials. For a
-selfadjoint element `a` of a C⋆-algebra it is the free cumulant `κ_n(a, …, a)` of `a` whenever `μ`
-is the law of `a` (`PositiveLinearMap.ofReal_freeCumulant_law`). The value `κ₀(μ) = 1` carries no
-meaning (`freeCumulant_zero`). -/
+/-- The *free cumulant* $`\kappa_n(\mu)` of a measure {lean}`μ` on $`\mathbb{R}`: the free cumulant
+of the constant word $`(x, \ldots, x)` of length {lean}`n` for the moment functional
+$`p \mapsto \int p \, d\mu` on real polynomials. For a selfadjoint element $`a` of a C⋆-algebra it
+is the free cumulant $`\kappa_n(a, \ldots, a)` of $`a` whenever {lean}`μ` is the law of $`a`
+({forward}`PositiveLinearMap.ofReal_freeCumulant_law`). The value $`\kappa_0(\mu) = 1` carries no
+meaning ({forward}`freeCumulant_zero`). -/
 def freeCumulant (n : ℕ) : ℝ :=
   TauCeti.freeCumulant (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) (fun _ : Fin n => (X : ℝ[X])) univ
 
-/-- The free cumulants of `μ` are the coefficients of the free cumulant series of `x` for the
-moment functional of `μ`. -/
+/-- The free cumulants of {lean}`μ` are the coefficients of the free cumulant series of $`x` for the
+moment functional of {lean}`μ`. -/
 theorem coeff_freeCumulantSeries_eq_freeCumulant (n : ℕ) :
     coeff n (freeCumulantSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X) = μ.freeCumulant n := by
   rw [coeff_freeCumulantSeries, freeCumulant]
 
-/-- The free cumulants `κ_{n+1}(μ)` of `μ` are the coefficients of the R-series of `x` for the
-moment functional of `μ`. -/
+/-- The free cumulants $`\kappa_{n+1}(\mu)` of {lean}`μ` are the coefficients of the R-series of
+$`x` for the moment functional of {lean}`μ`. -/
 theorem coeff_rSeries_eq_freeCumulant (n : ℕ) :
     coeff n (rSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X) = μ.freeCumulant (n + 1) := by
   rw [coeff_rSeries, freeCumulant]
 
-/-- The moment series of `x` for the moment functional of `μ` has the moments `∫ xⁿ dμ` of `μ` as
-coefficients. -/
+/-- The moment series of $`x` for the moment functional of {lean}`μ` has the moments
+$`\int x^n \, d\mu` of {lean}`μ` as coefficients. -/
 theorem momentSeries_eq_mk :
     momentSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X = PowerSeries.mk fun n => ∫ x, x ^ n ∂μ := by
   ext n
   simp [coeff_momentSeries]
 
-/-- The free cumulant of the constant word `(x, …, x)` along a finite set `s` of positions, for
-the moment functional of `μ`, is `κ_{#s}(μ)`. -/
+/-- The free cumulant of the constant word $`(x, \ldots, x)` along a finite set {lean}`s` of
+positions, for the moment functional of {lean}`μ`, is $`\kappa_{\#s}(\mu)`. -/
 theorem freeCumulant_const_X {α : Type*} [LinearOrder α] (s : Finset α) :
     TauCeti.freeCumulant (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) (fun _ => X) s =
       μ.freeCumulant #s := by
   rw [freeCumulant_const_eq_coeff_freeCumulantSeries, coeff_freeCumulantSeries_eq_freeCumulant]
 
-/-- The free cumulant `κ₀(μ)` of the empty word is `1`. -/
+/-- The free cumulant $`\kappa_0(\mu)` of the empty word is $`1`. -/
 @[simp]
 theorem freeCumulant_zero : μ.freeCumulant 0 = 1 := by
   rw [freeCumulant, univ_eq_empty, freeCumulant_empty]
 
-/-- The first free cumulant of `μ` is its mean `∫ x dμ`. -/
+/-- The first free cumulant of {lean}`μ` is its mean $`\int x \, d\mu`. -/
 @[simp]
 theorem freeCumulant_one : μ.freeCumulant 1 = ∫ x, x ∂μ := by
   rw [← coeff_freeCumulantSeries_eq_freeCumulant, coeff_one_freeCumulantSeries]
   simp
 
-/-- The second free cumulant of `μ` is its variance `∫ x ^ 2 dμ - (∫ x dμ) ^ 2`. -/
+/-- The second free cumulant of {lean}`μ` is its variance
+$`\int x^2 \, d\mu - \left(\int x \, d\mu\right)^2`. -/
 theorem freeCumulant_two : μ.freeCumulant 2 = ∫ x, x ^ 2 ∂μ - (∫ x, x ∂μ) ^ 2 := by
   rw [← coeff_freeCumulantSeries_eq_freeCumulant, coeff_two_freeCumulantSeries]
   simp
 
-/-- **The moment–cumulant formula for a measure.** For a nonempty finite set `s` of positions,
-`∫ x ^ #s dμ = ∑_{π ∈ NC(s)} ∏_{B ∈ π} κ_{#B}(μ)`. -/
+/-- *The moment–cumulant formula for a measure.* For a nonempty finite set {lean}`s` of positions,
+$`\int x^{\#s} \, d\mu = \sum_{\pi \in \mathrm{NC}(s)} \prod_{B \in \pi} \kappa_{\#B}(\mu)`. -/
 theorem integral_pow_card_eq_sum_prod_freeCumulant {α : Type*} [LinearOrder α] {s : Finset α}
     (hs : s.Nonempty) :
     ∫ x, x ^ #s ∂μ = ∑ π : NoncrossingPartition s, ∏ B ∈ π.val.parts, μ.freeCumulant #B := by
   simpa only [eval_pow, eval_X, freeCumulant_const_X] using
     apply_pow_card_eq_sum_prod_freeCumulant (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X hs
 
-/-- **Free cumulants in terms of moments.** The free cumulant `κ_n(μ)` is the sum over the
-noncrossing partitions `π` of `{0, …, n - 1}` of the Möbius function `μ(π, 1_n)` of the lattice of
-noncrossing partitions times the product of the moments `∫ x ^ #B dμ` over the blocks `B` of `π`.
-In particular `κ_n(μ)` is a polynomial in the moments of `μ` of order at most `n`. -/
+/-- *Free cumulants in terms of moments.* The free cumulant $`\kappa_n(\mu)` is the sum over the
+noncrossing partitions $`\pi` of $`\{0, \ldots, n - 1\}` of the Möbius function $`\mu(\pi, 1_n)` of
+the lattice of noncrossing partitions times the product of the moments $`\int x^{\#B} \, d\mu` over
+the blocks $`B` of $`\pi`. In particular $`\kappa_n(\mu)` is a polynomial in the moments of
+{lean}`μ` of order at most {lean}`n`. -/
 theorem freeCumulant_eq_sum_mu_mul_prod_integral_pow (n : ℕ) :
     μ.freeCumulant n = ∑ π : NoncrossingPartition (univ : Finset (Fin n)),
       IncidenceAlgebra.mu ℝ π ⊤ * ∏ B ∈ π.val.parts, ∫ x, x ^ #B ∂μ := by
   rw [freeCumulant, freeCumulant_eq_sum_mu_mul_partitionMoment]
   simp only [partitionMoment_const, eval_pow, eval_X]
 
-/-- **Growth of free cumulants.** The free cumulants of a probability measure concentrated on
-`[-r, r]` satisfy `|κ_n(μ)| ≤ (16 r) ^ n`. -/
+/-- *Growth of free cumulants.* The free cumulants of a probability measure concentrated on
+$`[-r, r]` satisfy $`|\kappa_n(\mu)| \le (16 r)^n`. -/
 theorem abs_freeCumulant_le {μ : Measure ℝ} [IsProbabilityMeasure μ] {r : ℝ}
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) (n : ℕ) : |μ.freeCumulant n| ≤ (16 * r) ^ n := by
   have h := norm_freeCumulant_const_le_pow (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X
@@ -162,8 +173,8 @@ theorem abs_freeCumulant_le {μ : Measure ℝ} [IsProbabilityMeasure μ] {r : �
       simpa using abs_integral_pow_le hμ k
   rwa [freeCumulant_const_X, card_univ, Fintype.card_fin, Real.norm_eq_abs] at h
 
-/-- **Free cumulants determine compactly supported laws.** Two compactly supported probability
-measures on `ℝ` with the same free cumulants `κ_n` for `n ≥ 1` are equal. -/
+/-- *Free cumulants determine compactly supported laws.* Two compactly supported probability
+measures on $`\mathbb{R}` with the same free cumulants $`\kappa_n` for $`n \ge 1` are equal. -/
 theorem ext_of_forall_freeCumulant_eq {μ ν : Measure ℝ} [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hμ : IsCompact μ.support) (hν : IsCompact ν.support)
     (h : ∀ n, n ≠ 0 → μ.freeCumulant n = ν.freeCumulant n) : μ = ν := by
@@ -181,16 +192,16 @@ theorem ext_of_forall_freeCumulant_eq {μ ν : Measure ℝ} [IsProbabilityMeasur
         h #B (π.val.nonempty_of_mem_parts hB).card_ne_zero).trans
         (integral_pow_card_eq_sum_prod_freeCumulant ν hs).symm)
 
-/-- The moment functional of the point mass `δ_c` gives `x` the moments of the scalar `c` for
-evaluation at `c`. -/
+/-- The moment functional of the point mass $`\delta_c` gives $`x` the moments of the scalar
+{lean}`c` for evaluation at {lean}`c`. -/
 theorem momentSeries_dirac (c : ℝ) :
     momentSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂dirac c) X =
       momentSeries (leval c) (algebraMap ℝ ℝ[X] c) := by
   ext k
   simp
 
-/-- The free cumulants of the point mass `δ_c` are `κ₁(δ_c) = c` and `κ_n(δ_c) = 0` for
-`n ≥ 2`. -/
+/-- The free cumulants of the point mass $`\delta_c` are $`\kappa_1(\delta_c) = c` and
+$`\kappa_n(\delta_c) = 0` for $`n \ge 2`. -/
 @[simp]
 theorem freeCumulant_dirac (c : ℝ) {n : ℕ} (hn : n ≠ 0) :
     (dirac c).freeCumulant n = if n = 1 then c else 0 := by
@@ -200,8 +211,8 @@ theorem freeCumulant_dirac (c : ℝ) {n : ℕ} (hn : n ≠ 0) :
     rSeries_algebraMap (by simp), PowerSeries.coeff_C]
   simp
 
-/-- **Free cumulants under dilations.** Dilating a measure by `r` multiplies its `n`-th free
-cumulant by `r ^ n`: `κ_n(μ ∘ (r ·)⁻¹) = r ^ n κ_n(μ)`. -/
+/-- *Free cumulants under dilations.* Dilating a measure by {lean}`r` multiplies its {lean}`n`-th
+free cumulant by $`r^n`: $`\kappa_n(\mu \circ (r \cdot)^{-1}) = r^n \kappa_n(\mu)`. -/
 @[simp]
 theorem freeCumulant_map_const_mul (r : ℝ) (n : ℕ) :
     (μ.map (r * ·)).freeCumulant n = r ^ n * μ.freeCumulant n := by
@@ -225,7 +236,7 @@ theorem freeCumulant_map_const_mul (r : ℝ) (n : ℕ) :
     coeff_freeCumulantSeries, freeCumulant_smul ψ (fun _ => r) (fun _ => X)]
   simp
 
-/-- The free cumulants `κ_n` of the zero measure vanish for `n ≥ 1`. -/
+/-- The free cumulants $`\kappa_n` of the zero measure vanish for $`n \ge 1`. -/
 @[simp]
 theorem freeCumulant_zero_measure {n : ℕ} (hn : n ≠ 0) : (0 : Measure ℝ).freeCumulant n = 0 := by
   simpa [zero_pow hn] using freeCumulant_map_const_mul (0 : Measure ℝ) 0 n
@@ -237,9 +248,9 @@ namespace PositiveLinearMap
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (φ : A →ₚ[ℂ] ℂ)
   {a : A}
 
-/-- **The free cumulants of a law are those of its realizations.** For a selfadjoint element `a`
-of a C⋆-algebra, the free cumulants of its law `μ_a` with respect to a positive functional `φ`
-are the free cumulants `κ_n(a, …, a)` of `a` for `φ`. -/
+/-- *The free cumulants of a law are those of its realizations.* For a selfadjoint element {lean}`a`
+of a C⋆-algebra, the free cumulants of its law $`\mu_a` with respect to a positive functional
+{lean}`φ` are the free cumulants $`\kappa_n(a, \ldots, a)` of {lean}`a` for {lean}`φ`. -/
 theorem ofReal_freeCumulant_law (ha : IsSelfAdjoint a) (n : ℕ) :
     ((law φ a).freeCumulant n : ℂ) = freeCumulant φ.toLinearMap (fun _ : Fin n => a) univ := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -257,8 +268,9 @@ end PositiveLinearMap
 
 namespace MeasureTheory.Measure
 
-/-- **Free cumulants linearize free convolution.** For compactly supported probability measures
-`μ` and `ν` on `ℝ` and `n ≥ 1`, `κ_n(μ ⊞ ν) = κ_n(μ) + κ_n(ν)`. -/
+/-- *Free cumulants linearize free convolution.* For compactly supported probability measures
+{lean}`μ` and {lean}`ν` on $`\mathbb{R}` and $`n \ge 1`,
+$`\kappa_n(\mu \boxplus \nu) = \kappa_n(\mu) + \kappa_n(\nu)`. -/
 theorem freeCumulant_freeConv {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : IsCompact μ.support) (hν : IsCompact ν.support) {n : ℕ} (hn : n ≠ 0) :
     (μ.freeConv ν).freeCumulant n = μ.freeCumulant n + ν.freeCumulant n := by
@@ -274,8 +286,8 @@ theorem freeCumulant_freeConv {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [I
     ofReal_freeCumulant_law φ (ha 0), ofReal_freeCumulant_law φ (ha 1)]
   exact hfree.freeCumulant_add hφ (by decide) univ_nonempty
 
-/-- **Free cumulants of free convolution powers.** For a compactly supported probability measure
-`μ` on `ℝ` and `n ≥ 1`, `κ_n(μ^{⊞N}) = N κ_n(μ)`. -/
+/-- *Free cumulants of free convolution powers.* For a compactly supported probability measure
+{lean}`μ` on $`\mathbb{R}` and $`n \ge 1`, $`\kappa_n(\mu^{\boxplus N}) = N \kappa_n(\mu)`. -/
 theorem freeCumulant_freeConvPow {μ : Measure ℝ} [IsProbabilityMeasure μ]
     (hμ : IsCompact μ.support) {n : ℕ} (hn : n ≠ 0) (N : ℕ) :
     (μ.freeConvPow N).freeCumulant n = N * μ.freeCumulant n := by
@@ -287,17 +299,18 @@ theorem freeCumulant_freeConvPow {μ : Measure ℝ} [IsProbabilityMeasure μ]
     push_cast
     ring
 
-/-- **Free cumulants under translations.** Translating a compactly supported probability measure
-by `c` shifts its mean by `c` and leaves its other free cumulants unchanged: for `n ≥ 1`,
-`κ_n(μ ∘ (· + c)⁻¹) = κ_n(μ) + c` if `n = 1` and `κ_n(μ)` otherwise. -/
+/-- *Free cumulants under translations.* Translating a compactly supported probability measure by
+{lean}`c` shifts its mean by {lean}`c` and leaves its other free cumulants unchanged: for
+$`n \ge 1`, $`\kappa_n(\mu \circ (\cdot + c)^{-1}) = \kappa_n(\mu) + c` if $`n = 1` and
+$`\kappa_n(\mu)` otherwise. -/
 theorem freeCumulant_map_add_const {μ : Measure ℝ} [IsProbabilityMeasure μ]
     (hμ : IsCompact μ.support) (c : ℝ) {n : ℕ} (hn : n ≠ 0) :
     (μ.map (· + c)).freeCumulant n = μ.freeCumulant n + if n = 1 then c else 0 := by
   rw [← freeConv_dirac μ hμ, freeCumulant_freeConv hμ (isCompact_support_dirac c) hn,
     freeCumulant_dirac c hn]
 
-/-- The free cumulants of the semicircle law of centre `c` and variance `v` are `κ₁ = c`,
-`κ₂ = v` and `κ_n = 0` for `n ≥ 3`. -/
+/-- The free cumulants of the semicircle law of centre {lean}`c` and variance {lean}`v` are
+$`\kappa_1 = c`, $`\kappa_2 = v` and $`\kappa_n = 0` for $`n \ge 3`. -/
 @[simp]
 theorem freeCumulant_semicircleReal (c : ℝ) (v : ℝ≥0) {n : ℕ} (hn : n ≠ 0) :
     (semicircleReal c v).freeCumulant n = if n = 1 then c else if n = 2 then (v : ℝ) else 0 := by
@@ -312,8 +325,9 @@ theorem freeCumulant_semicircleReal (c : ℝ) (v : ℝ≥0) {n : ℕ} (hn : n �
   rw [← hlaw (), ofReal_freeCumulant_law φ (ha ()), hκ n (by omega)]
   split_ifs <;> simp
 
-/-- **Semicircle laws form a semigroup under free convolution.**
-`semicircleReal c v ⊞ semicircleReal d w = semicircleReal (c + d) (v + w)`. -/
+/-- *Semicircle laws form a semigroup under free convolution.*
+$`\operatorname{semicircleReal}(c, v) \boxplus \operatorname{semicircleReal}(d, w) = \operatorname{semicircleReal}(c + d, v + w)`.
+-/
 @[simp]
 theorem semicircleReal_freeConv_semicircleReal (c d : ℝ) (v w : ℝ≥0) :
     (semicircleReal c v).freeConv (semicircleReal d w) = semicircleReal (c + d) (v + w) := by
@@ -327,7 +341,7 @@ theorem semicircleReal_freeConv_semicircleReal (c d : ℝ) (v w : ℝ≥0) :
   split_ifs <;> simp
 
 /-- The free convolution powers of a semicircle law are semicircle laws:
-`(semicircleReal c v)^{⊞N} = semicircleReal (N c) (N v)`. -/
+{lean}`(semicircleReal c v).freeConvPow N = semicircleReal (N * c) (N * v)`. -/
 @[simp]
 theorem freeConvPow_semicircleReal (c : ℝ) (v : ℝ≥0) (N : ℕ) :
     (semicircleReal c v).freeConvPow N = semicircleReal (N * c) (N * v) := by

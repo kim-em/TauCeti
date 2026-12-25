@@ -13,30 +13,34 @@ import Mathlib.Probability.Process.FiniteDimensionalLaws
 import Mathlib.MeasureTheory.Integral.Indicator
 -- Non-public: recurrence from returns to the initial state is used only in a proof.
 import TauCeti.Probability.Exchangeability.Recurrence.Excursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The visited successor array of a recurrent Markov exchangeable process is row exchangeable
 
 Diaconis and Freedman represent a recurrent Markov exchangeable process as a mixture of Markov
-chains by passing to its **successor array**, whose `(a, k)`-entry is the state reached right after
-the `k`-th visit to `a`. `TauCeti/Probability/Exchangeability/DiaconisFreedman.lean` supplies the
-change of variables that turns a row exchangeable array recording those successors back into a
-mixture of Markov chains. This file supplies the missing hypothesis of that change of variables:
-for a recurrent Markov exchangeable process, the **visited successor array**
-`TauCeti.Probability.visitedSuccessorProcess`, whose rows at unvisited states are constant, is row
-exchangeable. Under a finite measure, a Markov exchangeable process started at a fixed state that
-returns to it infinitely often is recurrent
-(`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`), so the Diaconis--Freedman
-representation of such a process follows.
+chains by passing to its *successor array*, whose $`(a, k)`-entry is the state reached right after
+the $`k`-th visit to $`a`. {module}`TauCeti.Probability.Exchangeability.DiaconisFreedman` supplies
+the change of variables that turns a row exchangeable array recording those successors back into a
+mixture of Markov chains. This file supplies the missing hypothesis of that change of variables: for
+a recurrent Markov exchangeable process, the *visited successor array*
+{name}`TauCeti.Probability.visitedSuccessorProcess`, whose rows at unvisited states are constant, is
+row exchangeable. Under a finite measure, a Markov exchangeable process started at a fixed state
+that returns to it infinitely often is recurrent
+({name}`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`), so the
+Diaconis--Freedman representation of such a process follows.
 
 ## The argument
 
 Permuting the entries of each row and following the reordered rows rebuilds a finite path with the
 same initial state and the same transition counts, provided the permutations obey the last-exit
-condition — that is what `TauCeti.pathOfReindexedSuccessors` and the finite reconstruction lemmas
-of `TauCeti/Combinatorics/Enumerative/LastExit.lean` establish. Markov exchangeability equates the
-masses of two such words, so a prefix law is invariant under a last-exit-admissible reindexing
-(`TauCeti.Probability.MarkovExchangeable.measure_setOf_eqOn_pathOfReindexedSuccessors`).
+condition — that is what {name}`TauCeti.pathOfReindexedSuccessors` and the finite reconstruction
+lemmas of {module}`TauCeti.Combinatorics.Enumerative.LastExit` establish. Markov exchangeability
+equates the masses of two such words, so a prefix law is invariant under a last-exit-admissible
+reindexing
+({forward}`TauCeti.Probability.MarkovExchangeable.measure_setOf_eqOn_pathOfReindexedSuccessors`).
 
 Row exchangeability is the limit of that finite statement. Fix a finitely supported family of row
 permutations and a finite family of cells. Over a horizon at which every relevant row the prefix
@@ -49,35 +53,35 @@ the array event.
 
 ## Why the unvisited rows are reset
 
-`TauCeti/Probability/Exchangeability/Recurrence/UnvisitedRow.lean` exhibits a recurrent Markov
-exchangeable process whose plain successor array is *not* row exchangeable: an unattained state
-has junk visit times, so its whole row is tied to the cell `(x 0, 0)`, and permuting the row of
-`x 0` breaks the tie. Recurrence constrains only the states a process does attain, so for the plain
-array one needs every state to be attained
-(`TauCeti.Probability.MarkovExchangeable.rowExchangeable_successorProcess`). The visited successor
-array agrees with the successor array on every visited row, which is all the change of variables
-reads, and carries no such tie.
+{module -checked}`TauCeti.Probability.Exchangeability.Recurrence.UnvisitedRow` exhibits a recurrent
+Markov exchangeable process whose plain successor array is _not_ row exchangeable: an unattained
+state has junk visit times, so its whole row is tied to the cell $`(x(0), 0)`, and permuting the row
+of $`x(0)` breaks the tie. Recurrence constrains only the states a process does attain, so for the
+plain array one needs every state to be attained
+({forward}`TauCeti.Probability.MarkovExchangeable.rowExchangeable_successorProcess`). The visited
+successor array agrees with the successor array on every visited row, which is all the change of
+variables reads, and carries no such tie.
 
 ## Main results
 
-* `TauCeti.Probability.MarkovExchangeable.measure_setOf_eqOn_pathOfReindexedSuccessors` — a finite
-  path and its last-exit reconstruction are equally likely.
-* `TauCeti.Probability.MarkovExchangeable.rowExchangeable_visitedSuccessorProcess` — **the visited
-  successor array of a recurrent Markov exchangeable process is row exchangeable.**
-* `TauCeti.Probability.MarkovExchangeable.rowExchangeable_successorProcess` — the plain successor
-  array is row exchangeable when every state is almost surely attained.
-* `TauCeti.Probability.MarkovExchangeable.mixedMarkovChain_of_ae_initial_eq` — **the
-  Diaconis--Freedman representation at a fixed start**: a Markov exchangeable process started at a
+* {forward}`TauCeti.Probability.MarkovExchangeable.measure_setOf_eqOn_pathOfReindexedSuccessors` — a
+  finite path and its last-exit reconstruction are equally likely.
+* {forward}`TauCeti.Probability.MarkovExchangeable.rowExchangeable_visitedSuccessorProcess` — *the
+  visited successor array of a recurrent Markov exchangeable process is row exchangeable.*
+* {forward}`TauCeti.Probability.MarkovExchangeable.rowExchangeable_successorProcess` — the plain
+  successor array is row exchangeable when every state is almost surely attained.
+* {forward}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain_of_ae_initial_eq` — *the
+  Diaconis--Freedman representation at a fixed start*: a Markov exchangeable process started at a
   fixed state and returning to it infinitely often is a mixture of Markov chains. Conditioning on
   the initial state removes the fixed start
-  (`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain`).
+  ({name (scope := "TauCeti.Probability.Exchangeability.Recurrence.InitialState")}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain`).
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115--130.
 * S. Fortini, L. Ladelli, G. Petris, and E. Regazzini, "On mixtures of distributions of Markov
-  chains", *Stochastic Processes and their Applications* 100 (2002), 147--165, Lemma 1(b).
+  chains", _Stochastic Processes and their Applications_ 100 (2002), 147--165, Lemma 1(b).
 -/
 
 public section
@@ -194,17 +198,18 @@ private theorem visitedSuccessorArray_wordSeq_reindexWord {π : α → Equiv.Per
     visitedSuccessorArray_eq_successorArray_of_mem_range ((exists_wordSeq_eq_iff u a).2 hpos)]
   exact successorArray_wordSeq_reindexWord h hk
 
-/-- The words over which a last-exit reindexing by `π` is legitimate and the entries of the visited
-successor array at the cells of `F` are determined: every row that the word visits and that
-carries a cell moved by `π` or a cell of `F` has already consumed that cell and its `π`-image. -/
+/-- The words over which a last-exit reindexing by {lean}`π` is legitimate and the entries of the
+visited successor array at the cells of {lean}`F` are determined: every row that the word visits and
+that carries a cell moved by {lean}`π` or a cell of {lean}`F` has already consumed that cell and its
+{lean}`π`-image. -/
 private def HorizonWords (π : α → Equiv.Perm ℕ) (F : Finset (α × ℕ)) (m : ℕ) :
     Set (Fin (m + 1) → α) :=
   {u | ∀ p : α × ℕ, π p.1 p.2 ≠ p.2 ∨ p ∈ F →
     visitCount (wordSeq u) p.1 (m + 1) = 0 ∨
       (p.2 + 1 < visitCount (wordSeq u) p.1 m ∧ π p.1 p.2 + 1 < visitCount (wordSeq u) p.1 m)}
 
-/-- The words whose visited successor array takes the values `g` at the cells of `F` reindexed by
-`ρ`. -/
+/-- The words whose visited successor array takes the values {lean}`g` at the cells of {lean}`F`
+reindexed by {lean}`ρ`. -/
 private def CellWords (ρ : α → ℕ → ℕ) (F : Finset (α × ℕ)) (m : ℕ) (g : F → α) :
     Set (Fin (m + 1) → α) :=
   {u | ∀ p : F,
@@ -265,8 +270,8 @@ private theorem reindexWord_reindexWord_symm (hu : u ∈ HorizonWords π F m) :
     (lastExitAdmissible_symm_of_mem_horizonWords hu)
   simpa only [Equiv.symm_symm] using hmain
 
-/-- **The last-exit reconstruction pairs the words realizing the reindexed cell values with those
-realizing the original ones.** -/
+/-- *The last-exit reconstruction pairs the words realizing the reindexed cell values with those
+realizing the original ones.* -/
 private def reindexEquiv (π : α → Equiv.Perm ℕ) (F : Finset (α × ℕ)) (m : ℕ) (g : F → α) :
     (HorizonWords π F m ∩ CellWords (fun a k ↦ π a k) F m g : Set (Fin (m + 1) → α)) ≃
       (HorizonWords π F m ∩ CellWords (fun _ k ↦ k) F m g : Set (Fin (m + 1) → α)) where
@@ -286,10 +291,12 @@ private def reindexEquiv (π : α → Equiv.Perm ℕ) (F : Finset (α × ℕ)) (
     Subtype.ext (reindexWord_symm_reindexWord (lastExitAdmissible_of_mem_horizonWords u.property.1))
   right_inv v := Subtype.ext (reindexWord_reindexWord_symm v.property.1)
 
-/-- **Along a recurrent sequence, each row of a finite set of cells is eventually either never
-visited or visited often enough.** For a finite set `S` of cells of the successor array, every long
-enough prefix either never visits the row of a cell `p ∈ S` (and then no term of the sequence is in
-that row), or has visited it more than `p.2 + 1` and more than `π p.1 p.2 + 1` times. -/
+/-- *Along a recurrent sequence, each row of a finite set of cells is eventually either never
+visited or visited often enough.* For a finite set {lean}`S` of cells of the successor array, every
+long enough prefix either never visits the row of a cell $`p \in S` (and then no term of the
+sequence is in that row), or has visited it more than $`p_2 + 1` and more than $`\pi(p_1)(p_2) + 1`
+times.
+-/
 private theorem eventually_forall_mem_ne_or_lt_visitCount {x : ℕ → α}
     (hio : ∀ k, {n | x n = x k}.Infinite) {S : Set (α × ℕ)} (hS : S.Finite) :
     ∀ᶠ m : ℕ in atTop, ∀ p ∈ S,
@@ -304,10 +311,11 @@ private theorem eventually_forall_mem_ne_or_lt_visitCount {x : ℕ → α}
     omega
   · exact Eventually.of_forall fun _ ↦ Or.inl (not_exists.1 hvis)
 
-/-- **Along a recurrent sequence, the horizon cell words of its prefixes eventually describe the
-visited successor array itself.** Each relevant row is either never visited, and then no prefix
+/-- *Along a recurrent sequence, the horizon cell words of its prefixes eventually describe the
+visited successor array itself.* Each relevant row is either never visited, and then no prefix
 visits it, or visited infinitely often, and then every long enough prefix has consumed its relevant
-cells; either way the prefix reads the visited successor array at the cells of `F` correctly. -/
+cells; either way the prefix reads the visited successor array at the cells of {lean}`F` correctly.
+-/
 private theorem eventually_prefix_mem_iff {x : ℕ → α} (hio : ∀ k, {n | x n = x k}.Infinite)
     (hπ : {p : α × ℕ | π p.1 p.2 ≠ p.2}.Finite) {ρ : α → ℕ → ℕ}
     (hρ : ∀ p : F, ρ (p : α × ℕ).1 (p : α × ℕ).2 = (p : α × ℕ).2 ∨
@@ -349,8 +357,8 @@ section Prefix
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] {μ : Measure Ω} {X : ℕ → Ω → α}
 
-/-- A finite path event of the process is a prefix-law singleton: the bounded-`ℕ` reading of
-`TauCeti.Probability.prefixLaw_singleton_eq_measure`. -/
+/-- A finite path event of the process is a prefix-law singleton: the bounded-$`\mathbb{N}` reading
+of {name}`TauCeti.Probability.prefixLaw_singleton_eq_measure`. -/
 private theorem measure_setOf_eqOn [MeasurableSingletonClass α]
     (hX : ∀ i, AEMeasurable (X i) μ) (w : ℕ → α) (m : ℕ) :
     μ {ω | ∀ i ≤ m, X i ω = w i} = prefixLaw μ X (m + 1) {fun i : Fin (m + 1) ↦ w i.val} := by
@@ -359,12 +367,12 @@ private theorem measure_setOf_eqOn [MeasurableSingletonClass α]
     ⟨fun hω i ↦ hω i.val (Nat.lt_succ_iff.1 i.isLt),
       fun hω i hi ↦ hω ⟨i, Nat.lt_succ_of_le hi⟩⟩)
 
-/-- **A finite path and its last-exit reconstruction are equally likely under a Markov
-exchangeable process.** Rebuilding a prefix from row-permuted successor entries preserves the
+/-- *A finite path and its last-exit reconstruction are equally likely under a Markov
+exchangeable process.* Rebuilding a prefix from row-permuted successor entries preserves the
 initial state and every transition count, so Markov exchangeability equates the two masses.
 
 This is the probabilistic half of the successor-array argument; the finite reconstruction itself
-is `TauCeti.pathOfReindexedSuccessors`. -/
+is {name}`TauCeti.pathOfReindexedSuccessors`. -/
 theorem MarkovExchangeable.measure_setOf_eqOn_pathOfReindexedSuccessors
     (h : MarkovExchangeable μ X) {π : α → Equiv.Perm ℕ} {w : ℕ → α} {m : ℕ}
     (hadm : LastExitAdmissible π w m) :
@@ -397,8 +405,8 @@ private theorem prefixLaw_horizonWords_inter_cellWords (h : MarkovExchangeable �
     (fun w ↦ reindexWord_zero π w.val)
     (fun w ↦ transitionCount_reindexWord (lastExitAdmissible_of_mem_horizonWords w.property.1))
 
-/-- **The mass of an event of the visited successor array is the limit of the masses of its
-horizon prefix events**, because along almost every path of a recurrent process those events
+/-- *The mass of an event of the visited successor array is the limit of the masses of its
+horizon prefix events*, because along almost every path of a recurrent process those events
 eventually coincide with it. -/
 private theorem tendsto_prefixLaw_horizonWords_inter_cellWords [IsFiniteMeasure μ]
     (h : MarkovExchangeable μ X) (hrec : Recurrent μ X) {π : α → Equiv.Perm ℕ}
@@ -432,15 +440,15 @@ private theorem tendsto_prefixLaw_horizonWords_inter_cellWords [IsFiniteMeasure 
       MeasurableSet.of_discrete]
   rfl
 
-/-- **The visited successor array of a recurrent Markov exchangeable process is row
-exchangeable.** Its law is unchanged when the entries of each row are permuted, with a permutation
+/-- *The visited successor array of a recurrent Markov exchangeable process is row
+exchangeable.* Its law is unchanged when the entries of each row are permuted, with a permutation
 chosen separately for each row.
 
-Together with `TauCeti.Probability.mixedMarkovChain_of_rowExchangeable` this is the
-Diaconis--Freedman representation. No state needs to be attained: the rows of the states the
-process never visits are constant, so the obstruction exhibited by
-`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess` for the plain
-successor array does not arise. -/
+Together with {name}`TauCeti.Probability.mixedMarkovChain_of_rowExchangeable` this is the
+Diaconis--Freedman representation. No state needs to be attained: the rows of the states the process
+never visits are constant, so the obstruction exhibited by
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.UnvisitedRow")}`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess`
+for the plain successor array does not arise. -/
 -- The `haveI` in the statement supplies the `Countable α` that `RowExchangeable` takes as an
 -- instance from `h` itself, so that a caller holding `h` needs no ambient discrete-state instance.
 theorem MarkovExchangeable.rowExchangeable_visitedSuccessorProcess [IsFiniteMeasure μ]
@@ -475,12 +483,13 @@ theorem MarkovExchangeable.rowExchangeable_visitedSuccessorProcess [IsFiniteMeas
       fun m ↦ prefixLaw_horizonWords_inter_cellWords h π F m g)
     (tendsto_prefixLaw_horizonWords_inter_cellWords h hrec hsupp fun _ ↦ Or.inl rfl)
 
-/-- **The successor array of a recurrent Markov exchangeable process that almost surely attains
-every state is row exchangeable.** Almost surely it coincides with the visited successor array.
+/-- *The successor array of a recurrent Markov exchangeable process that almost surely attains
+every state is row exchangeable.* Almost surely it coincides with the visited successor array.
 
 The hypothesis that every state is almost surely attained is not decorative:
-`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess` is a recurrent Markov
-exchangeable process without it whose successor array is not row exchangeable. -/
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.UnvisitedRow")}`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess`
+is a recurrent Markov exchangeable process without it whose successor array is not row exchangeable.
+-/
 theorem MarkovExchangeable.rowExchangeable_successorProcess [IsFiniteMeasure μ]
     (h : MarkovExchangeable μ X) (hrec : Recurrent μ X)
     (hvis : ∀ᵐ ω ∂μ, ∀ a : α, ∃ n, X n ω = a) :
@@ -500,10 +509,11 @@ theorem MarkovExchangeable.rowExchangeable_successorProcess [IsFiniteMeasure μ]
   · filter_upwards [hae] with ω hω
     exact funext hω
 
-/-- **The Diaconis--Freedman representation theorem at a fixed start.** A Markov exchangeable
-process that starts almost surely at a fixed state `a₀` and almost surely returns to `a₀`
+/-- *The Diaconis--Freedman representation theorem at a fixed start.* A Markov exchangeable process
+that starts almost surely at a fixed state {lean}`a₀` and almost surely returns to {lean}`a₀`
 infinitely often is a mixture of Markov chains.
-`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain` removes the fixed start. -/
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.InitialState")}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain`
+removes the fixed start. -/
 theorem MarkovExchangeable.mixedMarkovChain_of_ae_initial_eq [IsProbabilityMeasure μ] {a₀ : α}
     (h : MarkovExchangeable μ X) (hret : ∀ᵐ ω ∂μ, {n | X n ω = a₀}.Infinite)
     (h0 : ∀ᵐ ω ∂μ, X 0 ω = a₀) :

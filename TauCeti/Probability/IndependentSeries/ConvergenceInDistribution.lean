@@ -15,6 +15,9 @@ import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Concentration
 import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.Tight.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy's equivalence theorem for convergence in distribution
@@ -26,13 +29,12 @@ the limiting law. The limiting law may be realized on a different probability sp
 symmetry condition is needed.
 
 For independent summands in a finite-dimensional real inner product space it suffices that the
-characteristic functions of the partial sums converge to nonzero values on a neighbourhood of
-zero. There the
-characteristic function of a late block is a quotient of two quantities with the same nonzero
-limit. Positive definiteness propagates the limit `1` to every frequency. The concentration
-estimate `TauCeti.tendsto_iSup_measure_norm_gt_of_tendsto_iSup_norm_one_sub_charFun` then gives
-the Cauchy condition in probability used in
-`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendsto_measure`. This settles
+characteristic functions of the partial sums converge to nonzero values on a neighbourhood of zero.
+There the characteristic function of a late block is a quotient of two quantities with the same
+nonzero limit. Positive definiteness propagates the limit $`1` to every frequency. The concentration
+estimate {name}`TauCeti.tendsto_iSup_measure_norm_gt_of_tendsto_iSup_norm_one_sub_charFun` then
+gives the Cauchy condition in probability used in
+{name}`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendsto_measure`. This settles
 real-valued series.
 
 In a real Banach space, let the summands be independent and almost everywhere strongly
@@ -48,22 +50,22 @@ measurable, and it has the limiting law by uniqueness of limits in distribution.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendsto_charFun`: for independent
-  summands in a finite-dimensional real inner product space, local convergence of the
+* {forward}`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendsto_charFun`: for
+  independent summands in a finite-dimensional real inner product space, local convergence of the
   characteristic functions to nonzero values implies almost sure convergence.
-* `ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendstoInDistribution`: for
+* {forward}`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendstoInDistribution`: for
   independent summands in a separable real Banach space, convergence in law implies almost sure
   convergence.
-* `ProbabilityTheory.iIndepFun.exists_identDistrib_ae_tendsto_partialSum_of_tendstoInDistribution`:
+* {forward}`ProbabilityTheory.iIndepFun.exists_identDistrib_ae_tendsto_partialSum_of_tendstoInDistribution`:
   for independent, almost everywhere strongly measurable summands in a real Banach space,
-  convergence in law of the partial sums to the law of `Y` gives a strongly measurable almost sure
-  limit with the law of `Y`.
+  convergence in law of the partial sums to the law of $`Y` gives a strongly measurable almost sure
+  limit with the law of $`Y`.
 
 ## References
 
 * K. Itô and M. Nisio, *On the convergence of sums of independent Banach space valued random
   variables*, Osaka J. Math. 5 (1968), 35–48, Theorem 3.1, pp. 37–39, doi:10.18910/11410.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_, Springer,
   2017, Theorem 6.4.1.
 -/
 
@@ -107,7 +109,7 @@ private theorem tendsto_charFun_map_partialSum_sub_of_ne_zero [SecondCountableTo
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Local characteristic-function criterion for independent series.** If the characteristic
+/-- *Local characteristic-function criterion for independent series.* If the characteristic
 functions of the partial sums converge pointwise to nonzero values near the origin, then the
 series converges almost surely. No continuity of the pointwise limit is assumed. -/
 theorem ae_exists_tendsto_partialSum_of_tendsto_charFun
@@ -148,11 +150,11 @@ theorem ae_exists_tendsto_partialSum_of_tendsto_charFun
   rw [heq]
   exact hω
 
-/-- The finite-dimensional case of Lévy's equivalence theorem for convergence in distribution:
-the characteristic function of the limit law is continuous and equal to `1` at the origin, so the
-local characteristic-function criterion applies. The general theorem
-`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendstoInDistribution` uses its
-real-valued case. -/
+/-- The finite-dimensional case of Lévy's equivalence theorem for convergence in distribution: the
+characteristic function of the limit law is continuous and equal to $`1` at the origin, so the local
+characteristic-function criterion applies. The general theorem
+{forward}`ProbabilityTheory.iIndepFun.ae_exists_tendsto_partialSum_of_tendstoInDistribution` uses
+its real-valued case. -/
 private theorem ae_exists_tendsto_partialSum_of_tendstoInDistribution_of_finiteDimensional
     [IsProbabilityMeasure μ] (hind : iIndepFun X μ) {Ω' : Type*} [MeasurableSpace Ω']
     {μ' : Measure Ω'} [IsProbabilityMeasure μ'] {Z : Ω' → E}
@@ -216,9 +218,9 @@ private theorem tendstoInMeasure_dual_partialSum_sub [IsProbabilityMeasure μ]
   simpa [partialSum_comp, ← prod_atTop_atTop_eq, Real.dist_eq] using
     hlim.tendsto_measure_dist_ge_prod hε
 
-/-- **Lévy's equivalence theorem, convergence in distribution.** If the partial sums of
-independent random variables in a separable real Banach space converge in law to `Y`, then they
-converge almost surely. The random variable `Y` can live on a different probability space.
+/-- *Lévy's equivalence theorem, convergence in distribution.* If the partial sums of independent
+random variables in a separable real Banach space converge in law to {lean}`Y`, then they converge
+almost surely. The random variable {lean}`Y` can live on a different probability space.
 
 The partial-sum laws converge in a Polish space and are therefore uniformly tight, and so are the
 laws of the differences of two partial sums. Tightness lets continuous linear functionals detect
@@ -247,7 +249,7 @@ theorem ae_exists_tendsto_partialSum_of_tendstoInDistribution
   simpa [dist_eq_norm] using tendstoInMeasure_iff_norm.1 hconv ε hε
 
 /-- The almost sure convergence in a general Banach space, by reduction to the closed separable
-subspace `F` that almost surely contains every summand, and hence the limit in law. -/
+subspace $`F` that almost surely contains every summand, and hence the limit in law. -/
 private theorem ae_exists_tendsto_partialSum_of_tendstoInDistribution_of_aestronglyMeasurable
     [CompleteSpace E] [IsProbabilityMeasure μ] (hind : iIndepFun X μ)
     (hX : ∀ i, AEStronglyMeasurable (X i) μ) {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'}
@@ -280,12 +282,12 @@ private theorem ae_exists_tendsto_partialSum_of_tendstoInDistribution_of_aestron
     (hind.comp (fun _ ↦ r) fun _ ↦ hr) h', hSF] with ω ⟨l, hl⟩ hω
   exact ⟨l, ((continuous_subtypeVal.tendsto l).comp hl).congr hω⟩
 
-/-- **The Itô–Nisio theorem for convergence in law.** Let `X 0, X 1, …` be independent, almost
-everywhere strongly measurable random vectors in a real Banach space. If their partial sums
-converge in law to a random vector `Y`, possibly defined on a different probability space, then
-the partial sums converge almost surely to a strongly measurable random vector `S` on the original
-space, and `S` has the law of `Y`. No moment or symmetry condition is needed, and `E` need not be
-separable. -/
+/-- *The Itô–Nisio theorem for convergence in law.* Let $`X 0, X 1, \ldots` be independent, almost
+everywhere strongly measurable random vectors in a real Banach space. If their partial sums converge
+in law to a random vector {lean}`Y`, possibly defined on a different probability space, then the
+partial sums converge almost surely to a strongly measurable random vector $`S` on the original
+space, and $`S` has the law of {lean}`Y`. No moment or symmetry condition is needed, and {lean}`E`
+need not be separable. -/
 theorem exists_identDistrib_ae_tendsto_partialSum_of_tendstoInDistribution [CompleteSpace E]
     [IsProbabilityMeasure μ] (hind : iIndepFun X μ) (hX : ∀ i, AEStronglyMeasurable (X i) μ)
     {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'} [IsProbabilityMeasure μ'] {Y : Ω' → E}

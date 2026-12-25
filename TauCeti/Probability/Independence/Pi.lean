@@ -8,36 +8,41 @@ module
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.Independence.Process.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of coordinate families and product laws
 
-Let `(Xᵢ, Yᵢ)` be an independent family of pairs of random variables, and suppose that
-within each pair `Xᵢ` and `Yᵢ` are independent. Then the whole family `(Xᵢ)ᵢ` is independent of
-the whole family `(Yᵢ)ᵢ`. This is how the past and the future increments of a process with several
+Let $`(X_i, Y_i)` be an independent family of pairs of random variables, and suppose that within
+each pair $`X_i` and $`Y_i` are independent. Then the whole family $`(X_i)_i` is independent of the
+whole family $`(Y_i)_i`. This is how the past and the future increments of a process with several
 independent coordinates, each with independent increments, are seen to be independent.
 
 For a finite family the proof compares laws: the joint law of the pairs is the product of the laws
-of the `Xᵢ` and the `Yᵢ`, and Mathlib's `MeasureTheory.measurePreserving_arrowProdEquivProdArrow`
-rearranges it into the product of the two coordinate laws. Mathlib's
-`ProbabilityTheory.IndepFun.process_indepFun_process₀` reduces an arbitrary family to finite ones.
+of the $`X_i` and the $`Y_i`, and Mathlib's
+{name}`MeasureTheory.measurePreserving_arrowProdEquivProdArrow` rearranges it into the product of
+the two coordinate laws. Mathlib's {name}`ProbabilityTheory.IndepFun.process_indepFun_process₀`
+reduces an arbitrary family to finite ones.
 
-Conversely, whenever a measurable equivalence `e : E ≃ᵐ (∀ i, α i)` over a finite index type
-pushes a measure `μ` forward to a product of probability measures `Measure.pi ν`, having law `μ`
-is equivalent to the `e`-coordinates being mutually independent with marginal laws `ν i`.
+Conversely, whenever a measurable equivalence $`e : E \simeq_m \prod_{i} \alpha(i)` over a finite
+index type pushes a measure $`\mu` forward to the product
+{name}`MeasureTheory.Measure.pi` $`\nu` of probability measures, having law $`\mu` is equivalent
+to the $`e`-coordinates being mutually independent with marginal laws $`\nu i`.
 
-In the same way, a linear combination `∑ i ∈ s, a i * X i` of independent variables over a
-finite set `s` has the image of the product of the marginal laws under the linear form
-`z ↦ ∑ i, a i * z i`.
+In the same way, a linear combination $`\sum_{i \in s} a(i) X(i)` of independent variables over a
+finite set $`s` has the image of the product of the marginal laws under the linear form
+$`z \mapsto \sum_{i} a(i) z(i)`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.indepFun_pi_of_indepFun`
-* `ProbabilityTheory.Kernel.indepFun_select_iff_range`: independence of a selection of
+* {forward}`ProbabilityTheory.iIndepFun.indepFun_pi_of_indepFun`
+* {forward}`ProbabilityTheory.Kernel.indepFun_select_iff_range`: independence of a selection of
   coordinates only depends on the set of selected coordinates.
-* `ProbabilityTheory.Kernel.indepFun_select_select_iff_range`: the same for two selections.
-* `ProbabilityTheory.iIndepFun.hasLaw_sum_mul`
-* `TauCeti.Probability.hasLaw_iff_iIndepFun_of_map_eq_pi`
+* {forward}`ProbabilityTheory.Kernel.indepFun_select_select_iff_range`: the same for two selections.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul`
+* {forward}`TauCeti.Probability.hasLaw_iff_iIndepFun_of_map_eq_pi`
 -/
 
 public section
@@ -71,8 +76,8 @@ private theorem iIndepFun.indepFun_pi_of_indepFun_of_finite [Finite ι] {X : ι 
   -- `arrowProdEquivProdArrow` sends a family of pairs to its two coordinate families
   rfl
 
-/-- If the pairs `(X i, Y i)` form an independent family and `X i` is independent of `Y i` for
-every `i`, then the family `(X i)ᵢ` is independent of the family `(Y i)ᵢ`. -/
+/-- If the pairs $`(X(i), Y(i))` form an independent family and $`X(i)` is independent of $`Y(i)`
+for every $`i`, then the family $`(X i)_i` is independent of the family $`(Y i)_i`. -/
 theorem iIndepFun.indepFun_pi_of_indepFun {X : ι → Ω → α} {Y : ι → Ω → β}
     (hX : ∀ i, AEMeasurable (X i) P) (hY : ∀ i, AEMeasurable (Y i) P)
     (h : iIndepFun (fun i ω ↦ (X i ω, Y i ω)) P) (hXY : ∀ i, IndepFun (X i) (Y i) P) :
@@ -86,9 +91,9 @@ theorem iIndepFun.indepFun_pi_of_indepFun {X : ι → Ω → α} {Y : ι → Ω 
   exact hK.comp (φ := fun x (i : I) ↦ x ⟨i, Finset.mem_union_left J i.property⟩)
     (ψ := fun y (j : J) ↦ y ⟨j, Finset.mem_union_right I j.property⟩) (by fun_prop) (by fun_prop)
 
-/-- Independence of a family of selected coordinates `F ω (p k)` from `G` only depends on the
-set of selected coordinates: it is equivalent to the same statement indexed by the range of `p`.
-Stated for kernels, this covers both independence and conditional independence. -/
+/-- Independence of a family of selected coordinates $`F(\omega, p(k))` from {lean}`G` only depends
+on the set of selected coordinates: it is equivalent to the same statement indexed by the range of
+{lean}`p`. Stated for kernels, this covers both independence and conditional independence. -/
 theorem Kernel.indepFun_select_iff_range {α' Ω' β' γ δ κ : Type*} {_ : MeasurableSpace α'}
     {_ : MeasurableSpace Ω'} [MeasurableSpace γ] [MeasurableSpace δ] {K : Kernel α' Ω'}
     {μ : Measure α'} {F : Ω' → β' → γ} {G : Ω' → δ} (p : κ → β') :
@@ -106,8 +111,8 @@ theorem Kernel.indepFun_select_iff_range {α' Ω' β' γ δ κ : Type*} {_ : Mea
     exact h.comp (φ := fun w k ↦ w ⟨p k, Set.mem_range_self k⟩) (ψ := id) (by fun_prop)
       measurable_id
 
-/-- Independence of two families of selected coordinates `F ω (p k)` and `F ω (q t)` only
-depends on the two sets of selected coordinates. Stated for kernels, this covers both
+/-- Independence of two families of selected coordinates $`F(\omega, p(k))` and $`F(\omega, q(t))`
+only depends on the two sets of selected coordinates. Stated for kernels, this covers both
 independence and conditional independence. -/
 theorem Kernel.indepFun_select_select_iff_range {α' Ω' β' γ κ τ : Type*}
     {_ : MeasurableSpace α'} {_ : MeasurableSpace Ω'} [MeasurableSpace γ] {K : Kernel α' Ω'}
@@ -128,9 +133,9 @@ theorem indepFun_select_select_iff_range {Ω' β' γ κ τ : Type*}
     Kernel.indepFun_select_select_iff_range (K := Kernel.const Unit μ)
       (μ := Measure.dirac ()) F p q
 
-/-- **Laws of linear combinations of independent variables.** If the variables indexed by `s` are
-independent with laws `μ i`, then `∑ i ∈ s, a i * X i` has the image of the product law
-`Measure.pi fun i : s ↦ μ i` under `z ↦ ∑ i : s, a i * z i`. -/
+/-- *Laws of linear combinations of independent variables.* If the variables indexed by {lean}`s`
+are independent with laws $`\mu i`, then $`\sum_{i \in s} a(i) X(i)` has the image of the product
+law {lean}`Measure.pi fun i : s ↦ μ i` under {lean}`fun z : s → R ↦ ∑ i : s, a i * z i`. -/
 theorem iIndepFun.hasLaw_sum_mul {R : Type*} [Semiring R] [MeasurableSpace R] [MeasurableMul R]
     [MeasurableAdd₂ R] {X : ι → Ω → R} {μ : ι → Measure R} {s : Finset ι}
     (hInd : iIndepFun (s.restrict X) P) (hLaw : ∀ i ∈ s, HasLaw (X i) (μ i) P) (a : ι → R) :
@@ -153,11 +158,11 @@ namespace TauCeti.Probability
 
 open ProbabilityTheory
 
-/-- **Product-law equivalence through a measurable coordinate equivalence.** If a measurable
-equivalence `e : E ≃ᵐ (∀ i, α i)` over a finite index type `ι` pushes a measure `μ` forward to a
-product of probability measures `Measure.pi ν`, then a random variable `H` on a probability space
-has law `μ` if and only if its coordinates `i ↦ e (H ·) i` are mutually independent with marginal
-laws `ν i`. -/
+/-- *Product-law equivalence through a measurable coordinate equivalence.* If a measurable
+equivalence {lean}`e : E ≃ᵐ (∀ i, α i)` over a finite index type {lean}`ι` pushes a measure
+{lean}`μ` forward to a product of probability measures {lean}`Measure.pi ν`, then a random variable
+{lean}`H` on a probability space has law {lean}`μ` if and only if its coordinates
+$`i \mapsto e (H \cdot) i` are mutually independent with marginal laws $`\nu i`. -/
 theorem hasLaw_iff_iIndepFun_of_map_eq_pi {Ω E ι : Type*} {α : ι → Type*}
     [MeasurableSpace Ω] [MeasurableSpace E] [Fintype ι] [∀ i, MeasurableSpace (α i)]
     {P : Measure Ω} [IsProbabilityMeasure P] {μ : Measure E} {ν : ∀ i, Measure (α i)}

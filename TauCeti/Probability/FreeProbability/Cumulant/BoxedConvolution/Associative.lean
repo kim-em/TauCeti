@@ -9,6 +9,8 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import TauCeti.Probability.FreeProbability.Cumulant.BoxedConvolution.Basic
 public import TauCeti.Probability.FreeProbability.Cumulant.Realization
 
+set_option doc.verso true
+
 /-!
 # Associativity of scalar boxed convolution
 
@@ -19,7 +21,7 @@ invertibility assumptions on the linear coefficients.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 17
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 17
   (boxed convolution and its algebraic realization).
 -/
 

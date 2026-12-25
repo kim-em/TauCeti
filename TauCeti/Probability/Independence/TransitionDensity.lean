@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.PartialSums
 public import TauCeti.Probability.Independence.HasLawWithDensity
 public import TauCeti.MeasureTheory.Integral.TransitionDensity
 
+set_option doc.verso true
+
 /-!
 # Transition densities from independent increments
 
@@ -17,17 +19,17 @@ joint law. Passing to cumulative sums has Jacobian one: the density at a value t
 product of the increment densities evaluated at successive differences, with the deterministic
 initial value adjoined. No stationarity or Gaussian assumption is needed.
 
-The finite-history theorem applies to process evaluations on a grid. Zero increments means
-a singleton time-zero grid and an empty tuple of positive-time coordinates, not an empty
-full history. The peeled test-function formula requires at least one positive-time coordinate.
-Rectangle probabilities also have a fully iterated form, with zero and successor rules in
-`TauCeti.MeasureTheory.Integral.TransitionDensity`. Initial-coordinate rectangles are integrated
-against the Dirac law rather than a nonexistent time-zero density.
-The underlying change of coordinates is `TauCeti.partialSumsLinearEquiv`.
+The finite-history theorem applies to process evaluations on a grid. Zero increments means a
+singleton time-zero grid and an empty tuple of positive-time coordinates, not an empty full history.
+The peeled test-function formula requires at least one positive-time coordinate. Rectangle
+probabilities also have a fully iterated form, with zero and successor rules in
+{module}`TauCeti.MeasureTheory.Integral.TransitionDensity`. Initial-coordinate rectangles are
+integrated against the Dirac law rather than a nonexistent time-zero density. The underlying change
+of coordinates is {name}`TauCeti.partialSumsLinearEquiv`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 2, finite-dimensional distributions of processes with independent increments.
 -/
 
@@ -42,7 +44,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {n : ℕ} {X : Fin n → Ω → ℝ} {p : Fin n → ℝ → ℝ≥0∞}
 
 /-- Independent real increments with measurable Lebesgue densities give the successive-
-difference density for their cumulative values, starting at any deterministic `a`.
+difference density for their cumulative values, starting at any deterministic {lean}`a`.
 The empty tuple is allowed. -/
 theorem hasLaw_add_partialSumsLinearEquiv_withDensity (hind : iIndepFun X P)
     (hX : ∀ i, HasLaw (X i) (volume.withDensity (p i)) P)
@@ -64,7 +66,7 @@ theorem hasLaw_add_partialSumsLinearEquiv_withDensity (hind : iIndepFun X P)
 variable {V : Fin (n + 1) → Ω → ℝ} {a : ℝ}
 
 /-- The finite-dimensional transition density of a real process with independent increments
-on a grid. The initial value need only equal `a` almost surely; individual values need not
+on a grid. The initial value need only equal {lean}`a` almost surely; individual values need not
 be literally measurable on an incomplete sample space. -/
 theorem hasLaw_succ_withDensity_of_sub
     (hind : iIndepFun (fun i : Fin n ↦ fun ω ↦ V i.succ ω - V i.castSucc ω) P)
@@ -165,8 +167,9 @@ theorem lintegral_comp_eq_lintegral_mul_lintegral_cons_mul_prod_of_hasLaw_withDe
   rw [hind.lintegral_comp_eq_lintegral_cons_mul_prod_of_hasLaw_withDensity hinc hp hzero hF]
   exact TauCeti.lintegral_mul_prod_sub_cons_succ hp a (hF.comp (by fun_prop))
 
-/-- The Borel-rectangle probability is the fully iterated transition-density integral.
-The zero-increment case reduces to one by `transitionRectangleLIntegral_zero`. -/
+/-- The Borel-rectangle probability is the fully iterated transition-density integral. The
+zero-increment case reduces to one by
+{name (full := TauCeti.transitionRectangleLIntegral_zero)}`transitionRectangleLIntegral_zero`. -/
 theorem measure_setOf_forall_succ_mem_eq_transitionRectangleLIntegral
     (hind : iIndepFun (fun i : Fin n ↦ fun ω ↦ V i.succ ω - V i.castSucc ω) P)
     (hinc : ∀ i : Fin n, HasLaw (fun ω ↦ V i.succ ω - V i.castSucc ω)

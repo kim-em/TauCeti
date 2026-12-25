@@ -8,50 +8,56 @@ module
 public import TauCeti.Probability.GaltonWatson.Extinction
 public import TauCeti.Probability.GeneratingFunction.Endpoint
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ratios of survival probabilities of a Bienaymé–Galton–Watson process
 
-Let `ν` be an offspring law, a probability measure on `ℕ`, with generating function
-`f = pgf id ν` and mean `m = ν.offspringMean` in `[0, ∞]`, and let `Z` be a Bienaymé–Galton–Watson
-(BGW) process with offspring law `ν` started from one individual. The probability that the
-process survives to generation `n` is `q n = P(Z n > 0) = 1 - f^[n] 0`, and these satisfy
-`q (n + 1) = 1 - f (1 - q n)`.
+Let $`\nu` be an offspring law, a probability measure on $`\mathbb{N}`, with generating function
+{forward_lean (ns := TauCeti.Probability)}`f = pgf id ν` and mean $`m` =
+{name}`MeasureTheory.Measure.offspringMean` of $`\nu` in $`[0, \infty]`, and let $`Z` be a
+Bienaymé–Galton–Watson (BGW) process with offspring law $`\nu` started from one individual. The
+probability that the process survives to generation $`n` is $`q n = P(Z n > 0) = 1 - f^n 0`, and
+these satisfy $`q(n + 1) = 1 - f(1 - q(n))`.
 
-When `m ≤ 1`, the successive ratios `q (n + 1) / q n` tend to `m`. If `0 < m ≤ 1` and `ν` is not
-the point mass at `1`, the process dies out almost surely, so `q n → 0`, and `q (n + 1) / q n` is
-the left secant `(f 1 - f s) / (1 - s)` of `f` at `s = f^[n] 0`, which tends to `m` as `s ↑ 1`.
-For the point mass at `0`, the iterates reach `1` at the first step and the formalized ratio is
-eventually `0 / 0 = 0` in Lean. When `m > 0`, every `q n` is positive. Under `0 < m ≤ 1`, for each
-fixed `k` the ratios `q (n + k) / q n` tend to `m ^ k` and `q n / q (n + k)` to `m ^ (-k)`. This is
-the analytic step of the proof of Kesten's theorem on the BGW tree conditioned to survive, critical
-or subcritical.
+When $`m \le 1`, the successive ratios $`q(n + 1) / q(n)` tend to $`m`. If $`0 < m \le 1` and $`\nu`
+is not the point mass at $`1`, the process dies out almost surely, so $`q n \to 0`, and
+$`q(n + 1) / q(n)` is the left secant $`(f(1) - f(s)) / (1 - s)` of $`f` at $`s = f^n 0`, which
+tends to $`m` as $`s \uparrow 1`. For the point mass at $`0`, the iterates reach $`1` at the first
+step and the formalized ratio is eventually $`0 / 0 = 0` in Lean. When $`m > 0`, every $`q(n)` is
+positive. Under $`0 < m \le 1`, for each fixed $`k` the ratios $`q(n + k) / q(n)` tend to $`m^k` and
+$`q(n) / q(n + k)` to $`m^{-k}`. This is the analytic step of the proof of Kesten's theorem on the
+BGW tree conditioned to survive, critical or subcritical.
 
-The hypothesis `m ≤ 1` cannot be dropped: for `ν = ½ δ_1 + ½ δ_2` there is no extinction, every
-`q n` is `1`, and the ratios tend to `1`, not to `m = 3 / 2`.
+The hypothesis $`m \le 1` cannot be dropped: for
+$`\nu = \tfrac{1}{2} \delta_1 + \tfrac{1}{2} \delta_2` there is no extinction, every $`q(n)` is
+$`1`, and the ratios tend to $`1`, not to $`m = 3 / 2`.
 
 ## Main results
 
-* `TauCeti.Probability.tendsto_one_sub_iterate_pgf_zero_succ_div`: if `m ≤ 1`, then
-  `(1 - f^[n + 1] 0) / (1 - f^[n] 0) → m`.
-* `TauCeti.Probability.tendsto_one_sub_iterate_pgf_zero_add_div`: if `0 < m ≤ 1`, then
-  `(1 - f^[n + k] 0) / (1 - f^[n] 0) → m ^ k`.
-* `MeasureTheory.Measure.IsGaltonWatson.tendsto_measureReal_pos_succ_div`,
-  `MeasureTheory.Measure.IsGaltonWatson.tendsto_measureReal_pos_add_div`,
-  `MeasureTheory.Measure.IsGaltonWatson.tendsto_measureReal_pos_div_add`: the same limits
-  for the survival probabilities `P(Z n > 0)` of a BGW process.
+* {forward}`TauCeti.Probability.tendsto_one_sub_iterate_pgf_zero_succ_div`: if $`m \le 1`, then
+  $`(1 - f^{[n + 1]}(0)) / (1 - f^{[n]}(0)) \to m`.
+* {forward}`TauCeti.Probability.tendsto_one_sub_iterate_pgf_zero_add_div`: if $`0 < m \le 1`, then
+  $`(1 - f^{[n + k]}(0)) / (1 - f^{[n]}(0)) \to m^k`.
+* {forward}`MeasureTheory.Measure.IsGaltonWatson.tendsto_measureReal_pos_succ_div`,
+  {forward}`MeasureTheory.Measure.IsGaltonWatson.tendsto_measureReal_pos_add_div`,
+  {forward}`MeasureTheory.Measure.IsGaltonWatson.tendsto_measureReal_pos_div_add`: the same limits
+  for the survival probabilities $`P(Z(n) > 0)` of a BGW process.
 
 ## References
 
-* H. Kesten, *Subdiffusive behavior of random walk on a random cluster*, Ann. Inst. H. Poincaré
+* H. Kesten, _Subdiffusive behavior of random walk on a random cluster_, Ann. Inst. H. Poincaré
   Probab. Statist. 22 (1986), 425–487, (1.13)–(1.15), pp. 429–430.
 * R. Abraham and J.-F. Delmas, *An introduction to Bienaymé–Galton–Watson trees and their local
-  limits*, arXiv:1506.05571v3, §3.3.1, Lemma 3.13 (with `n₁ = +∞`) and its proof, p. 21.
+  limits*, arXiv:1506.05571v3, §3.3.1, Lemma 3.13 (with $`n_1 = +\infty`) and its proof, p. 21.
 * The ratio limit is ported from random-trees-lean v1.0.1
   (https://github.com/igor-kortchemski/random-trees-lean), modules
-  `BGW.LocallyFinite.SubcriticalSurvival` (`survival_ratio_tendsto`, `offspringSlope_tendsto`),
-  `BGW.LocallyFinite.CriticalSurvival` and `BGW.StableTrees.SurvivalDynamics`
-  (`tendsto_survivalProb_succ_div`).
+  BGW.LocallyFinite.SubcriticalSurvival (the source's survival-ratio limit lemma, the source's
+  offspring-slope limit lemma), BGW.LocallyFinite.CriticalSurvival and
+  BGW.StableTrees.SurvivalDynamics (the source's lemma on the ratio of successive survival
+  probabilities).
 -/
 
 public section
@@ -63,7 +69,7 @@ namespace TauCeti.Probability
 
 variable {ν : Measure ℕ} [IsProbabilityMeasure ν]
 
-/-- If the offspring mean is `0`, the successive survival ratio tends to `0`. -/
+/-- If the offspring mean is $`0`, the successive survival ratio tends to $`0`. -/
 private theorem tendsto_one_sub_iterate_pgf_zero_succ_div_of_offspringMean_zero
     (hm0 : ν.offspringMean = 0) :
     Tendsto (fun n ↦ (1 - (pgf id ν)^[n + 1] 0) / (1 - (pgf id ν)^[n] 0)) atTop
@@ -81,8 +87,8 @@ private theorem tendsto_one_sub_iterate_pgf_zero_succ_div_of_offspringMean_zero
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   simp [hs]
 
-/-- **Ratio of successive survival probabilities.** If the offspring mean `m` is at most `1`, then
-`(1 - f^[n + 1] 0) / (1 - f^[n] 0)` tends to `m`. -/
+/-- *Ratio of successive survival probabilities.* If the offspring mean $`m` is at most $`1`, then
+{forward_lean}`(1 - f^[n + 1] 0) / (1 - f^[n] 0)` tends to $`m`. -/
 theorem tendsto_one_sub_iterate_pgf_zero_succ_div (hm : ν.offspringMean ≤ 1) :
     Tendsto (fun n ↦ (1 - (pgf id ν)^[n + 1] 0) / (1 - (pgf id ν)^[n] 0)) atTop
       (𝓝 ν.offspringMean.toReal) := by
@@ -109,8 +115,8 @@ theorem tendsto_one_sub_iterate_pgf_zero_succ_div (hm : ν.offspringMean ≤ 1) 
     simp only [Function.comp_def]
     rw [ENNReal.toReal_ofReal (hnonneg n), Function.iterate_succ_apply']
 
-/-- **Ratio of survival probabilities `k` generations apart.** If the offspring mean `m`
-satisfies `0 < m ≤ 1`, then `(1 - f^[n + k] 0) / (1 - f^[n] 0)` tends to `m ^ k`. -/
+/-- *Ratio of survival probabilities {lean}`k` generations apart.* If the offspring mean $`m`
+satisfies $`0 < m \le 1`, then {forward_lean}`(1 - f^[n + k] 0) / (1 - f^[n] 0)` tends to $`m^k`. -/
 theorem tendsto_one_sub_iterate_pgf_zero_add_div (hm0 : ν.offspringMean ≠ 0)
     (hm : ν.offspringMean ≤ 1) (k : ℕ) :
     Tendsto (fun n ↦ (1 - (pgf id ν)^[n + k] 0) / (1 - (pgf id ν)^[n] 0)) atTop
@@ -136,16 +142,16 @@ namespace MeasureTheory.Measure
 variable {ν : Measure ℕ} [IsProbabilityMeasure ν]
   {Ω : Type*} [MeasurableSpace Ω] {Z : ℕ → Ω → ℕ} {μ : Measure Ω}
 
-/-- **Ratio of successive survival probabilities** of a BGW process: if the offspring mean `m` is
-at most `1`, then `P(Z (n + 1) > 0) / P(Z n > 0)` tends to `m`. -/
+/-- *Ratio of successive survival probabilities* of a BGW process: if the offspring mean $`m` is
+at most $`1`, then $`P(Z(n + 1) > 0) / P(Z(n) > 0)` tends to $`m`. -/
 theorem IsGaltonWatson.tendsto_measureReal_pos_succ_div (h : IsGaltonWatson ν Z μ)
     (hm : ν.offspringMean ≤ 1) :
     Tendsto (fun n ↦ μ.real {ω | 0 < Z (n + 1) ω} / μ.real {ω | 0 < Z n ω}) atTop
       (𝓝 ν.offspringMean.toReal) := by
   simpa only [h.measureReal_pos] using tendsto_one_sub_iterate_pgf_zero_succ_div hm
 
-/-- **Ratio of survival probabilities `k` generations apart** of a BGW process: if the offspring
-mean `m` satisfies `0 < m ≤ 1`, then `P(Z (n + k) > 0) / P(Z n > 0)` tends to `m ^ k`. -/
+/-- *Ratio of survival probabilities {lean}`k` generations apart* of a BGW process: if the offspring
+mean $`m` satisfies $`0 < m \le 1`, then $`P(Z(n + k) > 0) / P(Z(n) > 0)` tends to $`m^k`. -/
 theorem IsGaltonWatson.tendsto_measureReal_pos_add_div (h : IsGaltonWatson ν Z μ)
     (hm0 : ν.offspringMean ≠ 0) (hm : ν.offspringMean ≤ 1) (k : ℕ) :
     Tendsto (fun n ↦ μ.real {ω | 0 < Z (n + k) ω} / μ.real {ω | 0 < Z n ω}) atTop
@@ -153,8 +159,8 @@ theorem IsGaltonWatson.tendsto_measureReal_pos_add_div (h : IsGaltonWatson ν Z 
   simpa only [h.measureReal_pos] using
     tendsto_one_sub_iterate_pgf_zero_add_div hm0 hm k
 
-/-- **The survival ratio in Kesten's theorem**: if the offspring mean `m` of a BGW process
-satisfies `0 < m ≤ 1`, then `P(Z n > 0) / P(Z (n + k) > 0)` tends to `m ^ (-k)`. -/
+/-- *The survival ratio in Kesten's theorem*: if the offspring mean $`m` of a BGW process
+satisfies $`0 < m \le 1`, then $`P(Z(n) > 0) / P(Z(n + k) > 0)` tends to $`m^{-k}`. -/
 theorem IsGaltonWatson.tendsto_measureReal_pos_div_add (h : IsGaltonWatson ν Z μ)
     (hm0 : ν.offspringMean ≠ 0) (hm : ν.offspringMean ≤ 1) (k : ℕ) :
     Tendsto (fun n ↦ μ.real {ω | 0 < Z n ω} / μ.real {ω | 0 < Z (n + k) ω}) atTop

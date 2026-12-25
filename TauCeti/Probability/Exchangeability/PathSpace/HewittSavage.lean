@@ -60,10 +60,11 @@ trivial.
 * {forward (full := TauCeti.Probability.exchangeableSigma_trivial_of_infinitePi)}`exchangeableSigma_trivial_of_infinitePi`
   — the zero-one law for the i.i.d. product law $`P^{\otimes\mathbb{N}}` itself.
 
-Everything else in this file is `private` proof infrastructure: the block permutation, the
-reindexed-cylinder change of variables, the cylinder approximation, and the disjoint-block product
-formula. The final approximation squeeze — arbitrarily close factoring approximants force measure
-$`0` or $`1` — is delegated to the shared zero-one criterion
+Everything else in this file is {name (full := Lean.Parser.Command.private)}`private` proof
+infrastructure: the block permutation, the reindexed-cylinder change of variables, the cylinder
+approximation, and the disjoint-block product formula. The final approximation squeeze —
+arbitrarily close factoring approximants force measure $`0` or $`1` — is delegated to the shared
+zero-one criterion
 {name}`TauCeti.MeasureTheory.measure_eq_zero_or_one_of_forall_exists_symmDiff_lt_inter_eq_mul`.
 
 ## The argument

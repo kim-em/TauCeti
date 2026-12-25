@@ -7,47 +7,55 @@ module
 
 public import TauCeti.LinearAlgebra.FreeProduct.ReducedWords
 public import TauCeti.Probability.FreeProbability.StarIndependence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free-product expectation
 
-Given unital `R`-algebras `A i` over a commutative ring `R` equipped with normalized `R`-linear
-functionals `φ i : A i →ₗ[R] R` (`φ i 1 = 1`), the reduced-word decomposition
-`LinearAlgebra.FreeProduct.equivReducedWords` splits `LinearAlgebra.FreeProduct R A` into its empty
-word summand `R` and the centered alternating tensor summands of positive length. Projecting onto
-the empty-word summand defines the canonical free-product expectation
-`TauCeti.freeProductExpectation φ hφ : LinearAlgebra.FreeProduct R A →ₗ[R] R`.
+Given unital $`R`-algebras $`A_i` over a commutative ring $`R` equipped with normalized $`R`-linear
+functionals $`\varphi_i`, an $`R`-linear map from $`A_i` to $`R` ($`\varphi i 1 = 1`), the
+reduced-word decomposition {name}`LinearAlgebra.FreeProduct.equivReducedWords` splits
+{name}`LinearAlgebra.FreeProduct` of $`R` and $`A` into its empty word summand $`R` and the centered
+alternating tensor summands of positive length. Projecting onto the empty-word summand defines the
+canonical free-product expectation {forward}`TauCeti.freeProductExpectation` φ hφ, an $`R`-linear
+map from {name}`LinearAlgebra.FreeProduct` of $`R` and $`A` to $`R`.
 
-This functional is normalized, extends `φ i` along each canonical factor embedding
-`LinearAlgebra.FreeProduct.ι R A i`, makes the factor subalgebras `(ι R A i).range` freely
-independent, and is the unique normalized linear functional with these properties. Consequently,
-any family of factor elements `i ↦ ι R A i (a i)` is freely independent (and star-freely
-independent in the star setting), with individual algebraic and star distributions matching those in
-the factors. Moreover, `freeProductExpectation φ hφ` is tracial whenever every `φ i` is tracial,
-and commutes with `star` whenever every `φ i` commutes with `star`.
+This functional is normalized, extends $`\varphi i` along each canonical factor embedding
+{name}`LinearAlgebra.FreeProduct.ι` of $`R`, $`A` and $`i`, makes the factor subalgebras (the range
+of {name (full := LinearAlgebra.FreeProduct.ι)}`ι` of $`R`, $`A` and $`i`) freely independent, and
+is the unique normalized linear functional with these properties. Consequently, any family of factor
+elements $`i \mapsto \iota(R, A, i)(a(i))`, with {name (full := LinearAlgebra.FreeProduct.ι)}`ι` the
+factor embedding is freely independent (and star-freely independent in the star setting), with
+individual algebraic and star distributions matching those in the factors. Moreover,
+{forward}`TauCeti.freeProductExpectation` φ hφ is tracial whenever every $`\varphi i` is tracial,
+and commutes with {name}`star` whenever every $`\varphi i` commutes with {name}`star`.
 
 ## Main definitions
 
-* `TauCeti.freeProductExpectation φ hφ` — the universal free-product linear functional on
-  `LinearAlgebra.FreeProduct R A` extending normalized functionals `φ i`.
+* {forward}`TauCeti.freeProductExpectation` φ hφ — the universal free-product linear functional on
+  {name}`LinearAlgebra.FreeProduct` of $`R` and $`A` extending normalized functionals $`\varphi i`.
 
 ## Main results
 
-* `TauCeti.isFreelyIndependent_freeProductExpectation` and
-  `TauCeti.existsUnique_freeProductExpectation` — freeness of the factor subalgebras and uniqueness
-  of the free-product expectation.
-* `TauCeti.freeProductExpectation_star`, `TauCeti.isStarFreelyIndependentElements_ι`, and
-  `TauCeti.freeProductExpectation_mul_comm` — star preservation, star-freeness of factor elements,
-  and traciality of the free-product expectation.
+* {forward}`TauCeti.isFreelyIndependent_freeProductExpectation` and
+  {forward}`TauCeti.existsUnique_freeProductExpectation` — freeness of the factor subalgebras and
+  uniqueness of the free-product expectation.
+* {forward}`TauCeti.freeProductExpectation_star`,
+  {forward}`TauCeti.isStarFreelyIndependentElements_ι`, and
+  {forward}`TauCeti.freeProductExpectation_mul_comm` — star preservation, star-freeness of factor
+  elements, and traciality of the free-product expectation.
 
 ## References
 
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §§1.2–1.5, Proposition 2.5.3.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 5–7.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §§1.2–1.5, Proposition 2.5.3.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 5–7.
 
-Uniqueness of `freeProductExpectation` uses `TauCeti.IsFreelyIndependent.eq_of_iSup_eq_top` together
-with `LinearAlgebra.FreeProduct.iSup_range_ι`, and traciality uses
-`TauCeti.IsFreelyIndependent.apply_mul_comm_of_iSup_eq_top`.
+Uniqueness of {forward (full := TauCeti.freeProductExpectation)}`freeProductExpectation` uses
+{name}`TauCeti.IsFreelyIndependent.eq_of_iSup_eq_top` together with
+{name}`LinearAlgebra.FreeProduct.iSup_range_ι`, and traciality uses
+{name}`TauCeti.IsFreelyIndependent.apply_mul_comm_of_iSup_eq_top`.
 -/
 
 public section
@@ -61,9 +69,10 @@ open LinearAlgebra.FreeProduct
 variable {I R : Type*} [DecidableEq I] [CommRing R]
   {A : I → Type*} [∀ i, Ring (A i)] [∀ i, Algebra R (A i)]
 
-/-- The canonical free-product expectation on `LinearAlgebra.FreeProduct R A` associated to a family
-of normalized `R`-linear functionals `φ i : A i →ₗ[R] R` (`φ i 1 = 1`): it projects onto the scalar
-summand indexed by the empty reduced word `ReducedWord.nil`. -/
+/-- The canonical free-product expectation on {lean}`LinearAlgebra.FreeProduct R A` associated to a
+family of normalized {lean}`R`-linear functionals $`\varphi_i`, an $`R`-linear map from $`A_i` to
+$`R` ($`\varphi i 1 = 1`): it projects onto the scalar summand indexed by the empty reduced word
+{name}`ReducedWord.nil`. -/
 noncomputable def freeProductExpectation (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) :
     LinearAlgebra.FreeProduct R A →ₗ[R] R :=
   (wordTensorNilEquiv φ).toLinearMap.comp
@@ -80,15 +89,15 @@ theorem freeProductExpectation_one (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, �
     freeProductExpectation φ hφ 1 = 1 := by
   simpa using freeProductExpectation_algebraMap φ hφ 1
 
-/-- Every reduced-word tensor product of nonempty word `w ≠ .nil` lies in the kernel of
-`freeProductExpectation`. -/
+/-- Every reduced-word tensor product of nonempty word {lean}`w ≠ .nil` lies in the kernel of
+{name}`freeProductExpectation`. -/
 theorem freeProductExpectation_wordMul_eq_zero_of_ne_nil (φ : ∀ i, A i →ₗ[R] R)
     (hφ : ∀ i, φ i 1 = 1) {w : ReducedWord I} (hw : w ≠ .nil) (z : WordTensor φ w) :
     freeProductExpectation φ hφ (wordMul φ w z) = 0 := by
   simp [freeProductExpectation, DirectSum.component.of, hw]
 
-/-- `freeProductExpectation` vanishes on `reducedWordSubmodule φ w` for every nonempty reduced word
-`w ≠ .nil`. -/
+/-- {name}`freeProductExpectation` vanishes on {lean}`reducedWordSubmodule φ w` for every nonempty
+reduced word {lean}`w ≠ .nil`. -/
 theorem freeProductExpectation_eq_zero_of_mem_reducedWordSubmodule
     (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     {w : ReducedWord I} (hw : w ≠ .nil) {x : LinearAlgebra.FreeProduct R A}
@@ -110,8 +119,9 @@ theorem freeProductExpectation_comp_ι (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ 
   intro a
   simp
 
-/-- The canonical factor subalgebras `(ι R A i).range` are freely independent in
-`LinearAlgebra.FreeProduct R A` with respect to `freeProductExpectation φ hφ`. -/
+/-- The canonical factor subalgebras (the range of {name (full := LinearAlgebra.FreeProduct.ι)}`ι`
+of $`R`, $`A` and $`i`) are freely independent in {lean}`LinearAlgebra.FreeProduct R A` with respect
+to {lean}`freeProductExpectation φ hφ`. -/
 theorem isFreelyIndependent_freeProductExpectation
     (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) :
     IsFreelyIndependent (freeProductExpectation φ hφ) fun i ↦ (ι R A i).range := by
@@ -139,8 +149,8 @@ theorem isFreelyIndependent_freeProductExpectation
     (list_prod_mem_reducedWordSubmodule φ l halt' hker)
 
 /-- Uniqueness of the free-product expectation: any normalized linear functional on
-`LinearAlgebra.FreeProduct R A` that extends every `φ i` and makes the factor subalgebras freely
-independent equals `freeProductExpectation φ hφ`. -/
+{lean}`LinearAlgebra.FreeProduct R A` that extends every $`\varphi i` and makes the factor
+subalgebras freely independent equals {lean}`freeProductExpectation φ hφ`. -/
 theorem eq_freeProductExpectation {φ : ∀ i, A i →ₗ[R] R} (hφ : ∀ i, φ i 1 = 1)
     {ψ : LinearAlgebra.FreeProduct R A →ₗ[R] R} (hψ : ψ 1 = 1)
     (hfree : IsFreelyIndependent ψ fun i ↦ (ι R A i).range)
@@ -152,7 +162,7 @@ theorem eq_freeProductExpectation {φ : ∀ i, A i →ₗ[R] R} (hφ : ∀ i, φ
   rw [hext, freeProductExpectation_ι]
 
 /-- Existence and uniqueness of the universal free-product expectation on
-`LinearAlgebra.FreeProduct R A`. -/
+{lean}`LinearAlgebra.FreeProduct R A`. -/
 theorem existsUnique_freeProductExpectation (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) :
     ∃! ψ : LinearAlgebra.FreeProduct R A →ₗ[R] R,
       ψ 1 = 1 ∧ IsFreelyIndependent ψ (fun i ↦ (ι R A i).range) ∧
@@ -162,8 +172,8 @@ theorem existsUnique_freeProductExpectation (φ : ∀ i, A i →ₗ[R] R) (hφ :
   rintro ψ ⟨hψ, hfree, hext⟩
   exact eq_freeProductExpectation hφ hψ hfree fun i a ↦ LinearMap.congr_fun (hext i) a
 
-/-- Any family of elements chosen one from each factor of `LinearAlgebra.FreeProduct R A` is freely
-independent with respect to `freeProductExpectation φ hφ`. -/
+/-- Any family of elements chosen one from each factor of {lean}`LinearAlgebra.FreeProduct R A` is
+freely independent with respect to {lean}`freeProductExpectation φ hφ`. -/
 theorem isFreelyIndependentElements_ι (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     (a : ∀ i, A i) :
     IsFreelyIndependentElements (freeProductExpectation φ hφ) fun i ↦ ι R A i (a i) := by
@@ -171,8 +181,8 @@ theorem isFreelyIndependentElements_ι (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ 
   exact (isFreelyIndependent_freeProductExpectation φ hφ).mono fun i ↦
     Algebra.adjoin_le <| Set.singleton_subset_iff.2 (AlgHom.mem_range_self (ι R A i) (a i))
 
-/-- Embedding a family of elements from the `i`-th factor into `LinearAlgebra.FreeProduct R A`
-preserves their joint algebraic distribution. -/
+/-- Embedding a family of elements from the {lean}`i`-th factor into
+{lean}`LinearAlgebra.FreeProduct R A` preserves their joint algebraic distribution. -/
 theorem jointDistribution_freeProductExpectation_comp_ι
     (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) {κ : Type*} (i : I) (f : κ → A i) :
     jointDistribution (freeProductExpectation φ hφ) (fun k ↦ ι R A i (f k)) =
@@ -180,8 +190,9 @@ theorem jointDistribution_freeProductExpectation_comp_ι
   simpa [Function.comp_def] using
     (jointDistribution_map (freeProductExpectation φ hφ) (ι R A i) f).symm
 
-/-- **Traciality of the free-product expectation.** If each normalized functional `φ i` is tracial
-on `A i`, then `freeProductExpectation φ hφ` is tracial on `LinearAlgebra.FreeProduct R A`. -/
+/-- *Traciality of the free-product expectation.* If each normalized functional $`\varphi i` is
+tracial on $`A_i`, then {lean}`freeProductExpectation φ hφ` is tracial on
+{lean}`LinearAlgebra.FreeProduct R A`. -/
 theorem freeProductExpectation_mul_comm (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     (htr : ∀ i (a b : A i), φ i (a * b) = φ i (b * a))
     (x y : LinearAlgebra.FreeProduct R A) :
@@ -196,8 +207,8 @@ section Star
 
 variable [StarRing R] [∀ i, StarRing (A i)] [∀ i, StarModule R (A i)]
 
-/-- If each normalized functional `φ i` commutes with `star`, then `freeProductExpectation φ hφ`
-commutes with `star`. -/
+/-- If each normalized functional $`\varphi i` commutes with {name}`star`, then
+{lean}`freeProductExpectation φ hφ` commutes with {name}`star`. -/
 theorem freeProductExpectation_star (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     (hstar : ∀ i (a : A i), φ i (star a) = star (φ i a))
     (x : LinearAlgebra.FreeProduct R A) :
@@ -221,7 +232,7 @@ theorem freeProductExpectation_star (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, 
     rw [map_add, star_add, map_add, map_add, star_add, hv₁, hv₂]
 
 /-- Any family of elements chosen one from each factor of a star free product is star-freely
-independent with respect to `freeProductExpectation φ hφ`. -/
+independent with respect to {lean}`freeProductExpectation φ hφ`. -/
 theorem isStarFreelyIndependentElements_ι (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1)
     (a : ∀ i, A i) :
     IsStarFreelyIndependentElements (freeProductExpectation φ hφ) fun i ↦ ι R A i (a i) := by
@@ -233,8 +244,8 @@ theorem isStarFreelyIndependentElements_ι (φ : ∀ i, A i →ₗ[R] R) (hφ : 
   · exact AlgHom.mem_range_self (ι R A i) (a i)
   · exact AlgHom.mem_range_self (ι R A i) (star (a i))
 
-/-- Embedding a family of elements from the `i`-th factor into a star free product preserves their
-joint star distribution. -/
+/-- Embedding a family of elements from the {lean}`i`-th factor into a star free product preserves
+their joint star distribution. -/
 theorem starDistribution_freeProductExpectation_comp_ι
     (φ : ∀ i, A i →ₗ[R] R) (hφ : ∀ i, φ i 1 = 1) {κ : Type*} (i : I) (f : κ → A i) :
     starDistribution (freeProductExpectation φ hφ) (fun k ↦ ι R A i (f k)) =

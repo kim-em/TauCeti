@@ -9,55 +9,62 @@ public import TauCeti.Probability.BrownianMotion.Girsanov
 public import TauCeti.Probability.Finance.BlackScholes.Extension
 public import TauCeti.Probability.Finance.BlackScholes.GeometricBrownianMotion
 public import TauCeti.Probability.Independence.CondExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Black–Scholes prices as conditional risk-neutral expectations
 
-In a market with interest rate `r`, the price at time `u` of a claim paying `H` at a later time
-`t` is the discounted conditional expectation `e^{-r (t - u)} E_Q[H | ℱ_u]` under a risk-neutral
-measure `Q`. This file evaluates it for a claim `H = h (S_t)` on the Black–Scholes stock, and
-identifies it with `TauCeti.BlackScholes.riskNeutralPrice` at the current spot `S_u` and the
-remaining maturity `t - u`:
+In a market with interest rate $`r`, the price at time $`u` of a claim paying $`H` at a later time
+$`t` is the discounted conditional expectation $`e^{-r (t - u)} E_Q[H | \mathcal{F}_u]` under a
+risk-neutral measure $`Q`. This file evaluates it for a claim $`H = h (S_t)` on the Black–Scholes
+stock, and identifies it with {name}`TauCeti.BlackScholes.riskNeutralPrice` at the current spot
+$`S_u` and the remaining maturity $`t - u`:
 
-`e^{-r (t - u)} E_Q[h (S_t) | ℱ_u] = riskNeutralPrice h S_u r σ (t - u)`  almost surely.
+$`e^{-r (t - u)} E_Q[h(S_t) | \mathcal{F}_u]` equals {name}`TauCeti.BlackScholes.riskNeutralPrice`
+at $`h`, $`S_u`, $`r`, $`\sigma`, $`t - u` almost surely.
 
 For the call and put payoffs these are the extended Black–Scholes prices
-`TauCeti.BlackScholes.callValue` and `TauCeti.BlackScholes.putValue`, so the closed-form price
-at the current spot is the value process of the option at every time `u ≤ t`, and equals the
-payoff at `u = t`.
+{name}`TauCeti.BlackScholes.callValue` and {name}`TauCeti.BlackScholes.putValue`, so the closed-form
+price at the current spot is the value process of the option at every time $`u \le t`, and equals
+the payoff at $`u = t`.
 
-The key input is the **Markov property** of geometric Brownian motion
-`S_t = s exp ((μ - σ² / 2) t + σ W_t)`: for `u ≤ t`,
-`S_t = S_u exp ((μ - σ² / 2) (t - u) + σ (W_t - W_u))`, where `S_u` is known at time `u` and the
-increment `W_t - W_u ∼ N(0, t - u)` is independent of `ℱ_u`. Conditioning therefore freezes `S_u`
-and integrates the increment out
-(`TauCeti.Probability.condExp_comp_prodMk_ae_eq_integral_of_indep`).
+The key input is the *Markov property* of geometric Brownian motion
+$`S_t = s \exp ((\mu - \sigma^2 / 2) t + \sigma W_t)`: for $`u \le t`,
+$`S_t = S_u \exp ((\mu - \sigma^2 / 2) (t - u) + \sigma (W_t - W_u))`, where $`S_u` is known at time
+$`u` and the increment $`W_t - W_u \sim N(0, t - u)` is independent of $`\mathcal{F}_u`.
+Conditioning therefore freezes $`S_u` and integrates the increment out
+({name}`TauCeti.Probability.condExp_comp_prodMk_ae_eq_integral_of_indep`).
 
-The results are stated twice. First for a stock with drift `r` under a measure for which `W` is a
-Brownian motion relative to `ℱ`. Then for the Black–Scholes market itself: the stock has drift
-`μ` under the physical measure `P`, the market price of risk is `κ = (μ - r) / σ`, and the
-risk-neutral measure is `Q = P.tilted (-κ W_T ·)`, with density `exp (-κ W_T - κ² T / 2)`. By
-Girsanov's theorem `W_t + κ t` is a Brownian motion under `Q` up to the horizon `T`, and the
-stock is the geometric Brownian motion with drift `r` driven by it. The conditional expectations
-are under `Q`, and the identities hold `Q`-almost surely (as `Q` and `P` are equivalent, this is
-the same as `P`-almost surely).
+The results are stated twice. First for a stock with drift $`r` under a measure for which $`W` is a
+Brownian motion relative to $`\mathcal{F}`. Then for the Black–Scholes market itself: the stock has
+drift $`\mu` under the physical measure $`P`, the market price of risk is
+$`\kappa = (\mu - r) / \sigma`, and the risk-neutral measure is $`Q` (the measure
+{name}`MeasureTheory.Measure.tilted` of $`P` by $`\omega \mapsto -\kappa W_T(\omega)`), with density
+$`\exp(-\kappa(W_T) - \kappa^2(T) / 2)`. By Girsanov's theorem $`W_t + \kappa t` is a Brownian
+motion under $`Q` up to the horizon $`T`, and the stock is the geometric Brownian motion with drift
+$`r` driven by it. The conditional expectations are under $`Q`, and the identities hold $`Q`-almost
+surely (as $`Q` and $`P` are equivalent, this is the same as $`P`-almost surely).
 
 ## Main declarations
 
-All declarations are in the namespace `TauCeti.Probability.IsFilteredPreBrownianReal`.
+All declarations are in the namespace {name}`TauCeti.Probability.IsFilteredPreBrownianReal`.
 
-* `condExp_comp_geometricBrownianMotion`: the Markov property of geometric Brownian motion.
-* `riskNeutralPrice_eq_condExp_geometricBrownianMotion`,
-  `callValue_eq_condExp_geometricBrownianMotion`, `putValue_eq_condExp_geometricBrownianMotion`:
-  conditional prices for a stock with drift `r`.
-* `riskNeutralPrice_eq_condExp_tilted_geometricBrownianMotion`,
-  `callValue_eq_condExp_tilted_geometricBrownianMotion`,
-  `putValue_eq_condExp_tilted_geometricBrownianMotion`: conditional prices under the risk-neutral
-  measure of the Black–Scholes market.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.condExp_comp_geometricBrownianMotion)}`condExp_comp_geometricBrownianMotion`:
+  the Markov property of geometric Brownian motion.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.riskNeutralPrice_eq_condExp_geometricBrownianMotion)}`riskNeutralPrice_eq_condExp_geometricBrownianMotion`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.callValue_eq_condExp_geometricBrownianMotion)}`callValue_eq_condExp_geometricBrownianMotion`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.putValue_eq_condExp_geometricBrownianMotion)}`putValue_eq_condExp_geometricBrownianMotion`:
+  conditional prices for a stock with drift $`r`.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.riskNeutralPrice_eq_condExp_tilted_geometricBrownianMotion)}`riskNeutralPrice_eq_condExp_tilted_geometricBrownianMotion`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.callValue_eq_condExp_tilted_geometricBrownianMotion)}`callValue_eq_condExp_tilted_geometricBrownianMotion`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.putValue_eq_condExp_tilted_geometricBrownianMotion)}`putValue_eq_condExp_tilted_geometricBrownianMotion`:
+  conditional prices under the risk-neutral measure of the Black–Scholes market.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   Lemma 2.3.4 (the Independence Lemma) and §5.2.4–§5.2.5.
 -/
 
@@ -75,9 +82,10 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtrat
 
 /-! ### The Markov property of geometric Brownian motion -/
 
-/-- **Markov property of geometric Brownian motion.** For `u ≤ t` and a measurable `h` with
-`h (S_t)` integrable, the conditional expectation of `h (S_t)` given `ℱ_u` is the Gaussian
-expectation of `h` at the terminal spot started from `S_u` with remaining maturity `t - u`. -/
+/-- *Markov property of geometric Brownian motion.* For $`u \le t` and a measurable {lean}`h` with
+$`h (S_t)` integrable, the conditional expectation of $`h (S_t)` given $`\mathcal{F}_u` is the
+Gaussian expectation of {lean}`h` at the terminal spot started from $`S_u` with remaining maturity
+$`t - u`. -/
 theorem condExp_comp_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ σ : ℝ) (hh : Measurable h) (hut : u ≤ t)
     (hint : Integrable (fun ω ↦ h (geometricBrownianMotion s μ σ W t ω)) P) :
@@ -113,12 +121,12 @@ theorem condExp_comp_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ
   simp only [hF_def, terminalSpot_def, hτ]
   ring_nf
 
-/-! ### Conditional prices for a stock with drift `r` -/
+/-! ### Conditional prices for a stock with drift $`r` -/
 
-/-- **Conditional risk-neutral price.** If `W` is a Brownian motion relative to `ℱ` and the stock
-`S` is the geometric Brownian motion with drift `r`, then for `u ≤ t` the discounted conditional
-expectation `e^{-r (t - u)} E[h (S_t) | ℱ_u]` is the risk-neutral price of `h` at the spot `S_u`
-and remaining maturity `t - u`. -/
+/-- *Conditional risk-neutral price.* If {lean}`W` is a Brownian motion relative to {lean}`ℱ` and
+the stock $`S` is the geometric Brownian motion with drift {lean}`r`, then for $`u \le t` the
+discounted conditional expectation $`e^{-r (t - u)} E[h (S_t) | \mathcal{F}_u]` is the risk-neutral
+price of {lean}`h` at the spot $`S_u` and remaining maturity $`t - u`. -/
 theorem riskNeutralPrice_eq_condExp_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r σ : ℝ) (hh : Measurable h) (hut : u ≤ t)
     (hint : Integrable (fun ω ↦ h (geometricBrownianMotion s r σ W t ω)) P) :
@@ -127,9 +135,10 @@ theorem riskNeutralPrice_eq_condExp_geometricBrownianMotion (hW : IsFilteredPreB
   filter_upwards [hW.condExp_comp_geometricBrownianMotion s r σ hh hut hint] with ω hω
   rw [hω, riskNeutralPrice_def]
 
-/-- **The call value process.** For a stock with drift `r` driven by a Brownian motion relative
-to `ℱ`, and `u ≤ t`, the extended Black–Scholes call price at the spot `S_u` and remaining
-maturity `t - u` is the discounted conditional expected payoff `e^{-r (t - u)} E[(S_t - K)⁺ | ℱ_u]`.
+/-- *The call value process.* For a stock with drift {lean}`r` driven by a Brownian motion relative
+to {lean}`ℱ`, and $`u \le t`, the extended Black–Scholes call price at the spot $`S_u` and remaining
+maturity $`t - u` is the discounted conditional expected payoff
+$`e^{-r (t - u)} E[(S_t - K)^+ | \mathcal{F}_u]`.
 -/
 theorem callValue_eq_condExp_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r : ℝ) (hσ : 0 < σ) (hK : 0 < K) (hut : u ≤ t) :
@@ -146,9 +155,10 @@ theorem callValue_eq_condExp_geometricBrownianMotion (hW : IsFilteredPreBrownian
   rw [← hω, riskNeutralPrice_call_eq_callValue hσ hK
     (sub_nonneg.2 (NNReal.coe_le_coe.2 hut))]
 
-/-- **The put value process.** For a stock with drift `r` driven by a Brownian motion relative
-to `ℱ`, and `u ≤ t`, the extended Black–Scholes put price at the spot `S_u` and remaining
-maturity `t - u` is the discounted conditional expected payoff `e^{-r (t - u)} E[(K - S_t)⁺ | ℱ_u]`.
+/-- *The put value process.* For a stock with drift {lean}`r` driven by a Brownian motion relative
+to {lean}`ℱ`, and $`u \le t`, the extended Black–Scholes put price at the spot $`S_u` and remaining
+maturity $`t - u` is the discounted conditional expected payoff
+$`e^{-r (t - u)} E[(K - S_t)^+ | \mathcal{F}_u]`.
 -/
 theorem putValue_eq_condExp_geometricBrownianMotion (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r : ℝ) (hσ : 0 < σ) (hK : 0 < K) (hut : u ≤ t) :
@@ -167,11 +177,13 @@ theorem putValue_eq_condExp_geometricBrownianMotion (hW : IsFilteredPreBrownianR
 
 /-! ### Conditional prices under the risk-neutral measure -/
 
-/-- **Conditional risk-neutral price in the Black–Scholes market.** Let the stock `S` have drift
-`μ` and volatility `σ ≠ 0` under `P`, let `κ = (μ - r) / σ` be the market price of risk and
-`Q = P.tilted (-κ W_T ·)` the risk-neutral measure for the horizon `T`. For `u ≤ T` the discounted
-conditional expectation `e^{-r (T - u)} E_Q[h (S_T) | ℱ_u]` is the risk-neutral price of `h` at the
-spot `S_u` and remaining maturity `T - u`. -/
+/-- *Conditional risk-neutral price in the Black–Scholes market.* Let the stock $`S` have drift
+{lean}`μ` and volatility $`\sigma \ne 0` under {lean}`P`, let $`\kappa = (\mu - r) / \sigma` be the
+market price of risk and $`Q` the risk-neutral measure for the horizon {lean}`T`: the
+{name (full := MeasureTheory.Measure.tilted)}`tilted` measure of {lean}`P` by
+$`\omega \mapsto -\kappa W_T(\omega)`. For $`u \le T` the discounted conditional expectation
+$`e^{-r (T - u)} E_Q[h (S_T) | \mathcal{F}_u]` is the risk-neutral price of {lean}`h` at the spot
+$`S_u` and remaining maturity $`T - u`. -/
 theorem riskNeutralPrice_eq_condExp_tilted_geometricBrownianMotion
     (hW : IsFilteredPreBrownianReal ℱ W P) (s μ r : ℝ) (hσ : σ ≠ 0) (hh : Measurable h)
     (huT : u ≤ T) (hint : Integrable (fun ω ↦ h (geometricBrownianMotion s μ σ W T ω))
@@ -185,11 +197,12 @@ theorem riskNeutralPrice_eq_condExp_tilted_geometricBrownianMotion
   exact (hW.sub_mul_min_tilted_mul_eval _ T).riskNeutralPrice_eq_condExp_geometricBrownianMotion
     s r σ hh huT hint
 
-/-- **The call value process in the Black–Scholes market.** For a stock with drift `μ` and
-volatility `σ > 0` under `P`, and `u ≤ T`, the extended Black–Scholes call price at the spot `S_u`
-and remaining maturity `T - u` is the discounted conditional expected payoff
-`e^{-r (T - u)} E_Q[(S_T - K)⁺ | ℱ_u]` under the risk-neutral measure
-`Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`. -/
+/-- *The call value process in the Black–Scholes market.* For a stock with drift {lean}`μ` and
+volatility $`\sigma > 0` under {lean}`P`, and $`u \le T`, the extended Black–Scholes call price at
+the spot $`S_u` and remaining maturity $`T - u` is the discounted conditional expected payoff
+$`e^{-r (T - u)} E_Q[(S_T - K)^+ | \mathcal{F}_u]` under the risk-neutral measure
+$`Q`, the {name (full := MeasureTheory.Measure.tilted)}`tilted` measure of {lean}`P` by
+$`\omega \mapsto -\kappa W_T(\omega)`, where $`\kappa = (\mu - r) / \sigma`. -/
 theorem callValue_eq_condExp_tilted_geometricBrownianMotion
     (hW : IsFilteredPreBrownianReal ℱ W P) (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K)
     (huT : u ≤ T) :
@@ -202,11 +215,12 @@ theorem callValue_eq_condExp_tilted_geometricBrownianMotion
   exact (hW.sub_mul_min_tilted_mul_eval _ T).callValue_eq_condExp_geometricBrownianMotion
     s r hσ hK huT
 
-/-- **The put value process in the Black–Scholes market.** For a stock with drift `μ` and
-volatility `σ > 0` under `P`, and `u ≤ T`, the extended Black–Scholes put price at the spot `S_u`
-and remaining maturity `T - u` is the discounted conditional expected payoff
-`e^{-r (T - u)} E_Q[(K - S_T)⁺ | ℱ_u]` under the risk-neutral measure
-`Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`. -/
+/-- *The put value process in the Black–Scholes market.* For a stock with drift {lean}`μ` and
+volatility $`\sigma > 0` under {lean}`P`, and $`u \le T`, the extended Black–Scholes put price at
+the spot $`S_u` and remaining maturity $`T - u` is the discounted conditional expected payoff
+$`e^{-r (T - u)} E_Q[(K - S_T)^+ | \mathcal{F}_u]` under the risk-neutral measure
+$`Q`, the {name (full := MeasureTheory.Measure.tilted)}`tilted` measure of {lean}`P` by
+$`\omega \mapsto -\kappa W_T(\omega)`, where $`\kappa = (\mu - r) / \sigma`. -/
 theorem putValue_eq_condExp_tilted_geometricBrownianMotion
     (hW : IsFilteredPreBrownianReal ℱ W P) (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K)
     (huT : u ≤ T) :

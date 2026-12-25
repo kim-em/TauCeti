@@ -7,51 +7,59 @@ module
 
 public import TauCeti.Probability.HiddenMarkovModel.Forward
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word probabilities of a hidden Markov model and the rank of its Hankel matrix
 
-For a hidden Markov model `M : HMM S Y` and a finite word `w : List Y` of observations,
-`M.wordProb w` is `1` for the empty word and the likelihood of the observations `w` (padded after
-its end by its first letter) for a nonempty word. For a model with emission mass functions it is
-the probability that the first `w.length` observations spell `w`.
+For a hidden Markov model $`M : \operatorname{HMM}(S, Y)` and a finite word
+{forward_lean}`(w : List Y)` of observations, {forward}`TauCeti.HMM.wordProb` of $`M` at $`w` is
+$`1` for the empty word and the likelihood of the observations $`w` (padded after its end by its
+first letter) for a nonempty word. For a model with emission mass functions it is the probability
+that the first {forward_lean}`(w : List Y).length` observations spell $`w`.
 
-A word probability splits at every cut of the word (`wordProb_append`):
-`wordProb (u ++ v) = ∑' s, prefixDensity u s * suffixDensity v s`, where
+A word probability splits at every cut of the word
+({forward (full := TauCeti.HMM.wordProb_append)}`wordProb_append`):
+$`\operatorname{wordProb}(u \mathbin{+\!\!+} v) = \sum_{s} \operatorname{prefixDensity}(u, s) \cdot \operatorname{suffixDensity}(v, s)`,
+where
 
-* `M.prefixDensity u s` is the density of the word `u` jointly with the state `s` at the time
-  after `u`: `prefixDensity [] = init` and
-  `prefixDensity (u ++ [a]) s' = ∑' s, prefixDensity u s * dens s a * trans s s'`;
-* `M.suffixDensity v s` is the density of the word `v` read from the state `s`:
-  `suffixDensity [] s = 1` and
-  `suffixDensity (a :: v) s = dens s a * ∑' s', trans s s' * suffixDensity v s'`.
+* $`\operatorname{prefixDensity}_M(u, s)` is the density of the word $`u` jointly with the state
+  $`s` at the time after $`u`: $`\operatorname{prefixDensity}([]) = \operatorname{init}` and
+  $`\operatorname{prefixDensity}(u \mathbin{+\!\!+} [a], s') = \sum_{s} \operatorname{prefixDensity}(u, s) \cdot \operatorname{dens}(s, a) \cdot \operatorname{trans}(s, s')`;
+* $`\operatorname{suffixDensity}_M(v, s)` is the density of the word $`v` read from the state $`s`:
+  $`\operatorname{suffixDensity}([], s) = 1` and
+  $`\operatorname{suffixDensity}(a :: v, s) = \operatorname{dens}(s, a) \cdot \sum_{s'} \operatorname{trans}(s, s') \cdot \operatorname{suffixDensity}(v, s')`.
 
-On a finite state space this writes every finite submatrix `(i, j) ↦ wordProb (u i ++ v j)` of the
-Hankel matrix of word probabilities as the product of a matrix with columns indexed by the states
-and a matrix with rows indexed by the states, so its rank is at most the number of states
-(`rank_hankel_le`). The prefix densities are the state vectors on which the letters act linearly
-(`prefixDensity_concat`), which is what bounds the length of the words needed to decide whether
-two models have the same law of observations.
+On a finite state space this writes every finite submatrix
+$`(i, j) \mapsto \operatorname{wordProb}(u(i) \mathbin{+\!\!+} v(j))` of the Hankel matrix of word
+probabilities as the product of a matrix with columns indexed by the states and a matrix with rows
+indexed by the states, so its rank is at most the number of states
+({forward (full := TauCeti.HMM.rank_hankel_le)}`rank_hankel_le`). The prefix densities are the state
+vectors on which the letters act linearly
+({forward (full := TauCeti.HMM.prefixDensity_concat)}`prefixDensity_concat`), which is what bounds
+the length of the words needed to decide whether two models have the same law of observations.
 
 ## Main definitions
 
-* `TauCeti.HMM.wordProb`: the probability of a finite word of observations.
-* `TauCeti.HMM.prefixDensity`: the density of a word jointly with the state after it.
-* `TauCeti.HMM.suffixDensity`: the density of a word read from a given state.
+* {forward}`TauCeti.HMM.wordProb`: the probability of a finite word of observations.
+* {forward}`TauCeti.HMM.prefixDensity`: the density of a word jointly with the state after it.
+* {forward}`TauCeti.HMM.suffixDensity`: the density of a word read from a given state.
 
 ## Main statements
 
-* `TauCeti.HMM.wordProb_ofFn`: the word probability of the first `n + 1` observations of a
-  sequence is its likelihood at horizon `n`.
-* `TauCeti.HMM.wordProb_append`: the word probability of `u ++ v` is the sum over the states of
-  the prefix density of `u` times the suffix density of `v`.
-* `TauCeti.HMM.rank_hankel_le`: on a finite state space, every finite submatrix of the Hankel
-  matrix of word probabilities has rank at most the number of states.
+* {forward}`TauCeti.HMM.wordProb_ofFn`: the word probability of the first $`n + 1` observations of a
+  sequence is its likelihood at horizon $`n`.
+* {forward}`TauCeti.HMM.wordProb_append`: the word probability of $`u ++ v` is the sum over the
+  states of the prefix density of $`u` times the suffix density of $`v`.
+* {forward}`TauCeti.HMM.rank_hankel_le`: on a finite state space, every finite submatrix of the
+  Hankel matrix of word probabilities has rank at most the number of states.
 
 ## References
 
 * U. Faigle and A. Schönhuth, *Efficient tests for equivalence of hidden Markov processes and
-  quantum random walks*, IEEE Trans. Inform. Theory **57** (2011), 1746–1753, Section 2,
+  quantum random walks*, IEEE Trans. Inform. Theory *57* (2011), 1746–1753, Section 2,
   (10)–(12).
 -/
 
@@ -69,27 +77,27 @@ variable {S Y : Type*} [MeasurableSpace Y] (M : HMM S Y)
 
 /-! ### Word probabilities -/
 
-/-- The probability of the finite word `w` of observations: `1` for the empty word, and for
-`a :: w` the likelihood at horizon `w.length` of the sequence that lists `a :: w` and then
-repeats `a`. For a model with emission mass functions it is the probability that the first
-observations spell the word. -/
+/-- The probability of the finite word $`w` of observations: $`1` for the empty word, and for
+$`a :: w` the likelihood at horizon {forward_lean}`(w : List Y).length` of the sequence that lists
+$`a :: w` and then repeats $`a`. For a model with emission mass functions it is the probability that
+the first observations spell the word. -/
 def wordProb : List Y → ℝ≥0∞
   | [] => 1
   | a :: w => M.likelihood (fun i ↦ (a :: w).getD i a) w.length
 
-/-- The empty word has probability `1`. -/
+/-- The empty word has probability $`1`. -/
 @[simp]
 theorem wordProb_nil : M.wordProb [] = 1 :=
   (rfl)
 
-/-- The probability of a nonempty word `a :: w` is the likelihood at horizon `w.length` of the
-sequence that lists `a :: w` and then repeats `a`. -/
+/-- The probability of a nonempty word $`a :: w` is the likelihood at horizon {lean}`w.length` of
+the sequence that lists $`a :: w` and then repeats {lean}`a`. -/
 theorem wordProb_cons (a : Y) (w : List Y) :
     M.wordProb (a :: w) = M.likelihood (fun i ↦ (a :: w).getD i a) w.length :=
   (rfl)
 
-/-- The probability of the word of the first `n + 1` observations of a sequence `y` is the
-likelihood of `y` at horizon `n`. -/
+/-- The probability of the word of the first $`n + 1` observations of a sequence {lean}`y` is the
+likelihood of {lean}`y` at horizon {lean}`n`. -/
 theorem wordProb_ofFn (y : ℕ → Y) (n : ℕ) :
     M.wordProb (List.ofFn fun i : Fin (n + 1) ↦ y i) = M.likelihood y n := by
   rw [List.ofFn_succ, wordProb_cons, List.length_ofFn]
@@ -107,14 +115,17 @@ theorem wordProb_ne_top [Finite S] (w : List Y) : M.wordProb w ≠ ∞ := by
 
 /-! ### Prefix and suffix densities -/
 
-/-- The density of the word `u` jointly with the state at the time after `u`:
-`prefixDensity [] = init` and
-`prefixDensity (u ++ [a]) s' = ∑' s, prefixDensity u s * dens s a * trans s s'`. -/
+/-- The density of the word {lean}`u` jointly with the state at the time after {lean}`u`:
+$`\operatorname{prefixDensity}([]) = \operatorname{init}` and
+$`\operatorname{prefixDensity}(u \mathbin{+\!\!+} [a], s') = \sum_{s} \operatorname{prefixDensity}(u, s) \cdot \operatorname{dens}(s, a) \cdot \operatorname{trans}(s, s')`.
+-/
 def prefixDensity (u : List Y) : S → ℝ≥0∞ :=
   u.foldl (fun g a s' ↦ ∑' s, g s * M.dens s a * M.trans s s') M.init
 
-/-- The density of the word `v` read from the state `s`: `suffixDensity [] s = 1` and
-`suffixDensity (a :: v) s = dens s a * ∑' s', trans s s' * suffixDensity v s'`. -/
+/-- The density of the word $`v` read from the state $`s`:
+$`\operatorname{suffixDensity}([], s) = 1` and
+$`\operatorname{suffixDensity}(a :: v, s) = \operatorname{dens}(s, a) \cdot \sum_{s'} \operatorname{trans}(s, s') \cdot \operatorname{suffixDensity}(v, s')`.
+-/
 def suffixDensity : List Y → S → ℝ≥0∞
   | [], _ => 1
   | a :: v, s => M.dens s a * ∑' s', M.trans s s' * suffixDensity v s'
@@ -124,29 +135,29 @@ def suffixDensity : List Y → S → ℝ≥0∞
 theorem prefixDensity_nil : M.prefixDensity [] = M.init :=
   (rfl)
 
-/-- Appending a letter `a` to a word moves its prefix density one step: the density of the last
-state is weighted by the emission density at `a`, and the state then moves by the transition
-law. -/
+/-- Appending a letter {lean}`a` to a word moves its prefix density one step: the density of the
+last state is weighted by the emission density at {lean}`a`, and the state then moves by the
+transition law. -/
 @[simp]
 theorem prefixDensity_concat (u : List Y) (a : Y) (s' : S) :
     M.prefixDensity (u ++ [a]) s' = ∑' s, M.prefixDensity u s * M.dens s a * M.trans s s' := by
   simp [prefixDensity]
 
-/-- The suffix density of the empty word is `1`. -/
+/-- The suffix density of the empty word is $`1`. -/
 @[simp]
 theorem suffixDensity_nil (s : S) : M.suffixDensity [] s = 1 :=
   (rfl)
 
-/-- Reading a letter `a` from the state `s` weighs the emission density of `s` at `a`; the rest
-of the word is read from the next state. -/
+/-- Reading a letter {lean}`a` from the state {lean}`s` weighs the emission density of {lean}`s` at
+{lean}`a`; the rest of the word is read from the next state. -/
 @[simp]
 theorem suffixDensity_cons (a : Y) (v : List Y) (s : S) :
     M.suffixDensity (a :: v) s = M.dens s a * ∑' s', M.trans s s' * M.suffixDensity v s' :=
   (rfl)
 
-/-- The forward variable at time `t` moved by the transition law and paired with the suffix
-density of a word `w` that lists the observations after time `t` is the likelihood at horizon
-`t + w.length`. -/
+/-- The forward variable at time {lean}`t` moved by the transition law and paired with the suffix
+density of a word {lean}`w` that lists the observations after time {lean}`t` is the likelihood at
+horizon {lean}`t + w.length`. -/
 private theorem tsum_forward_mul_suffixDensity (y : ℕ → Y) (w : List Y) (t : ℕ)
     (hw : ∀ (i : ℕ) (hi : i < w.length), y (t + 1 + i) = w[i]) :
     ∑' s, M.forward y t s * ∑' s', M.trans s s' * M.suffixDensity w s' =
@@ -167,8 +178,8 @@ private theorem tsum_forward_mul_suffixDensity (y : ℕ → Y) (w : List Y) (t :
     refine tsum_congr fun s'' ↦ tsum_congr fun s ↦ ?_
     ring
 
-/-- The probability of a word `v` is the sum over the states of the initial probability times
-the suffix density of `v`. -/
+/-- The probability of a word {lean}`v` is the sum over the states of the initial probability times
+the suffix density of {lean}`v`. -/
 theorem wordProb_eq_tsum_init_mul_suffixDensity (v : List Y) :
     M.wordProb v = ∑' s, M.init s * M.suffixDensity v s := by
   cases v with
@@ -178,8 +189,8 @@ theorem wordProb_eq_tsum_init_mul_suffixDensity (v : List Y) :
       ← M.tsum_forward_mul_suffixDensity _ w 0 fun i hi ↦ by simp [Nat.add_comm 1 i, hi]]
     simp [mul_assoc]
 
-/-- **The splitting of a word probability.** The probability of `u ++ v` is the sum over the
-states of the prefix density of `u` times the suffix density of `v`. -/
+/-- *The splitting of a word probability.* The probability of $`u ++ v` is the sum over the
+states of the prefix density of {lean}`u` times the suffix density of {lean}`v`. -/
 theorem wordProb_append (u v : List Y) :
     M.wordProb (u ++ v) = ∑' s, M.prefixDensity u s * M.suffixDensity v s := by
   induction u using List.reverseRecOn generalizing v with
@@ -219,10 +230,10 @@ theorem suffixDensity_ne_top [Finite S] (v : List Y) (s : S) : M.suffixDensity v
 
 /-! ### The Hankel rank -/
 
-/-- **The Hankel rank bound.** On a finite state space, for any families `u` and `v` of words, the
-real matrix `(i, j) ↦ wordProb (u i ++ v j)` has rank at most the number of states: it is the
-product of the matrix of prefix densities of the `u i` and the matrix of suffix densities of the
-`v j`. -/
+/-- *The Hankel rank bound.* On a finite state space, for any families {lean}`u` and {lean}`v` of
+words, the real matrix $`(i, j) \mapsto \operatorname{wordProb}(u(i) \mathbin{+\!\!+} v(j))` has
+rank at most the number of states: it is the product of the matrix of prefix densities of the
+$`u(i)` and the matrix of suffix densities of the $`v(j)`. -/
 theorem rank_hankel_le [Fintype S] {I J : Type*} [Finite J] (u : I → List Y) (v : J → List Y) :
     (Matrix.of fun i j ↦ (M.wordProb (u i ++ v j)).toReal).rank ≤ Fintype.card S := by
   have h : (Matrix.of fun i j ↦ (M.wordProb (u i ++ v j)).toReal) =

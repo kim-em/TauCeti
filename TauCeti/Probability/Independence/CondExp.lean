@@ -12,56 +12,63 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Function.FactorsThrough
 import Mathlib.Probability.ConditionalExpectation
 import TauCeti.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning a function of a known and an independent variable
 
-Let `m` be a sub-σ-algebra, `X` an `m`-measurable random variable and `Y` a random variable
-independent of `m`. Given the information in `m`, the value of `X` is known while `Y` keeps its
-law, so the conditional expectation of `f (X, Y)` is obtained by freezing `X` and integrating `Y`
+Let $`m` be a sub-σ-algebra, $`X` an $`m`-measurable random variable and $`Y` a random variable
+independent of $`m`. Given the information in $`m`, the value of $`X` is known while $`Y` keeps its
+law, so the conditional expectation of $`f(X, Y)` is obtained by freezing $`X` and integrating $`Y`
 out:
 
-`E[f (X, Y) | m] = (fun x ↦ E[f (x, Y)]) ∘ X`  almost everywhere.
+$`E[f(X, Y) \mid m] = (x \mapsto E[f(x, Y)]) \circ X`  almost everywhere.
 
 This is the computation behind every Markov property of a process with independent increments:
 the state at a later time is a function of the present state, which is known, and of an increment
 independent of the past.
 
-The proof checks the defining property on each event `A` of `m`: restricted to `A`, the joint law
-of `X` and `Y` is the product of the restricted law of `X` and the law of `Y`, and Fubini's
-theorem integrates `Y` out first.
+The proof checks the defining property on each event $`A` of $`m`: restricted to $`A`, the joint law
+of $`X` and $`Y` is the product of the restricted law of $`X` and the law of $`Y`, and Fubini's
+theorem integrates $`Y` out first.
 
-Information independent of what is already known cannot improve a prediction: let `m₁` and `m₂`
-be sub-σ-algebras of the ambient σ-algebra that are independent under `μ`, and let `m ≤ m₁`. If
-`f` is known to `m₁`, then `E[f | m ⊔ m₂] = E[f | m]` `μ`-almost everywhere. No finiteness of `μ`
-is assumed. The proof compares set integrals over the π-system of intersections generating
-`m ⊔ m₂` (`ProbabilityTheory.Indep.setIntegral_eq_of_measurableSet_sup`). The analogue for
-relative conditional expectations is `TauCeti.IsRelativeCondExp.sup_of_indep`, in a separate
-module.
+Information independent of what is already known cannot improve a prediction: let $`m_1` and $`m_2`
+be sub-σ-algebras of the ambient σ-algebra that are independent under $`\mu`, and let $`m \le m_1`.
+If $`f` is known to $`m_1`, then $`E[f | m \sqcup m_2] = E[f | m]` $`\mu`-almost everywhere. No
+finiteness of $`\mu` is assumed. The proof compares set integrals over the π-system of intersections
+generating $`m \sqcup m_2` ({name}`ProbabilityTheory.Indep.setIntegral_eq_of_measurableSet_sup`).
+The analogue for relative conditional expectations is
+{name (scope := "TauCeti.Probability.Independence.RelativeCondExp")}`TauCeti.IsRelativeCondExp.sup_of_indep`,
+in a separate module.
 
 ## Main declarations
 
-* `TauCeti.Probability.map_restrict_prodMk_eq_prod_of_indep`: on an event of `m`, the joint law
-  of `X` and `Y` is a product measure.
-* `TauCeti.Probability.condExp_comp_prodMk_ae_eq_integral_of_indep`: the conditional expectation
-  of `f (X, Y)` given `m`.
-* `TauCeti.Probability.integral_comp_prodMk_eq_integral_integral_of_indep`: its expectation,
-  with `Y` integrated out first.
-* `ProbabilityTheory.Indep.condExp_eq_of_le_of_stronglyMeasurable_sup`: extra information
+* {forward}`TauCeti.Probability.map_restrict_prodMk_eq_prod_of_indep`: on an event of $`m`, the
+  joint law of $`X` and $`Y` is a product measure.
+* {forward}`TauCeti.Probability.condExp_comp_prodMk_ae_eq_integral_of_indep`: the conditional
+  expectation of $`f(X, Y)` given $`m`.
+* {forward}`TauCeti.Probability.integral_comp_prodMk_eq_integral_integral_of_indep`: its
+  expectation, with $`Y` integrated out first.
+* {forward}`ProbabilityTheory.Indep.condExp_eq_of_le_of_stronglyMeasurable_sup`: extra information
   independent of the future does not change the conditional prediction of a past/future observable.
-* `ProbabilityTheory.Indep.condExp_sup_eq`: **adjoining independent information.** For
-  sub-σ-algebras `m ≤ m₁` and `m₂` of the ambient σ-algebra with `m₁` and `m₂` independent, if
-  `f` is known to `m₁`, then `μ[f | m ⊔ m₂] = μ[f | m]` `μ`-almost everywhere.
-* `ProbabilityTheory.Indep.condExp_smul_sup_eq`, `ProbabilityTheory.Indep.condExp_smul_eq`,
-  `ProbabilityTheory.Indep.condExp_smul_sup_sub_eq`: **conditioning a product with an
-  independent bounded factor.** If `a` is known to `m₁` and `g` is bounded and known to `m₂`, then
-  `μ[a • g | m ⊔ m₂] = μ[a | m] • g` and `μ[a • g | m] = μ[a | m] • E g`.
+* {forward}`ProbabilityTheory.Indep.condExp_sup_eq`: *adjoining independent information.* For
+  sub-σ-algebras $`m \le m_1` and $`m_2` of the ambient σ-algebra with $`m_1` and $`m_2`
+  independent, if $`f` is known to $`m_1`, then $`\mu[f | m \sqcup m_2] = \mu[f | m]` $`\mu`-almost
+  everywhere.
+* {forward}`ProbabilityTheory.Indep.condExp_smul_sup_eq`,
+  {forward}`ProbabilityTheory.Indep.condExp_smul_eq`,
+  {forward}`ProbabilityTheory.Indep.condExp_smul_sup_sub_eq`: *conditioning a product with an
+  independent bounded factor.* If $`a` is known to $`m_1` and $`g` is bounded and known to $`m_2`,
+  then $`\mu[a \cdot g | m \sqcup m_2] = \mu[a | m] \cdot g` and
+  $`\mu[a \cdot g | m] = \mu[a | m] \cdot E g`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   Lemma 2.3.4 (the Independence Lemma).
-* D. Williams, *Probability with Martingales*, Cambridge University Press, 1991, §9.7(k)
+* D. Williams, _Probability with Martingales_, Cambridge University Press, 1991, §9.7(k)
   (dropping an independent σ-algebra from the conditioning).
 -/
 
@@ -77,8 +84,9 @@ variable {Ω α β E : Type*} {m mΩ : MeasurableSpace Ω} {mα : MeasurableSpac
   {mβ : MeasurableSpace β} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → α} {Y : Ω → β}
 
-/-- Restricted to an event `A` of `m`, the joint law of an `m`-measurable `X` and of a `Y`
-independent of `m` is the product of the law of `X` under `μ.restrict A` and the law of `Y`. -/
+/-- Restricted to an event {lean}`A` of {lean}`m`, the joint law of an {lean}`m`-measurable
+{lean}`X` and of a {lean}`Y` independent of {lean}`m` is the product of the law of {lean}`X` under
+{lean}`μ.restrict A` and the law of {lean}`Y`. -/
 theorem map_restrict_prodMk_eq_prod_of_indep (hm : m ≤ mΩ) (hX : Measurable[m] X)
     (hY : Measurable Y) (hindep : Indep (mβ.comap Y) m μ) {A : Set Ω} (hA : MeasurableSet[m] A) :
     (μ.restrict A).map (fun ω ↦ (X ω, Y ω)) = ((μ.restrict A).map X).prod (μ.map Y) := by
@@ -91,9 +99,9 @@ theorem map_restrict_prodMk_eq_prod_of_indep (hm : m ≤ mΩ) (hX : Measurable[m
   congr 1
   ac_rfl
 
-/-- **Freezing the known variable.** If `X` is `m`-measurable and `Y` is independent of `m`, the
-conditional expectation of `f (X, Y)` given `m` is almost everywhere the integral of
-`y ↦ f (X ω, y)` against the law of `Y`. -/
+/-- *Freezing the known variable.* If {lean}`X` is {lean}`m`-measurable and {lean}`Y` is independent
+of {lean}`m`, the conditional expectation of $`f(X, Y)` given {lean}`m` is almost everywhere the
+integral of $`y \mapsto f(X(\omega), y)` against the law of {lean}`Y`. -/
 theorem condExp_comp_prodMk_ae_eq_integral_of_indep (hm : m ≤ mΩ) (hX : Measurable[m] X)
     (hY : Measurable Y) (hindep : Indep (mβ.comap Y) m μ) {f : α × β → E}
     (hf : StronglyMeasurable f) (hint : Integrable (fun ω ↦ f (X ω, Y ω)) μ) :
@@ -117,9 +125,9 @@ theorem condExp_comp_prodMk_ae_eq_integral_of_indep (hm : m ≤ mΩ) (hX : Measu
     (fun A hA _ ↦ (key A hA).1) (fun A hA _ ↦ (key A hA).2)
     (hg.comp_measurable hX).aestronglyMeasurable).symm
 
-/-- **Integrating out an independent variable.** If `X` is `m`-measurable and `Y` is independent
-of `m`, the expectation of `f (X, Y)` is the expectation of `y ↦ f (X ω, y)` integrated against
-the law of `Y`. -/
+/-- *Integrating out an independent variable.* If {lean}`X` is {lean}`m`-measurable and {lean}`Y` is
+independent of {lean}`m`, the expectation of $`f(X, Y)` is the expectation of
+$`y \mapsto f(X(\omega), y)` integrated against the law of {lean}`Y`. -/
 theorem integral_comp_prodMk_eq_integral_integral_of_indep (hm : m ≤ mΩ) (hX : Measurable[m] X)
     (hY : Measurable Y) (hindep : Indep (mβ.comap Y) m μ) {f : α × β → E}
     (hf : StronglyMeasurable f) (hint : Integrable (fun ω ↦ f (X ω, Y ω)) μ) :
@@ -134,9 +142,9 @@ namespace ProbabilityTheory.Indep
 variable {Ω E : Type*} {m₁ m₂ m₃ mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [IsFiniteMeasure μ] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- If `m₂` is independent of `m₃`, then an integrable observable of `m₁ ⊔ m₃`, with
-`m₁ ≤ m₂`, has the same conditional expectation given `m₂` as given `m₁`.
-Thus the extra information in `m₂` does not help predict such an observable. -/
+/-- If {lean}`m₂` is independent of {lean}`m₃`, then an integrable observable of $`m_1 \sqcup m_3`,
+with $`m_1 \le m_2`, has the same conditional expectation given {lean}`m₂` as given {lean}`m₁`. Thus
+the extra information in {lean}`m₂` does not help predict such an observable. -/
 theorem condExp_eq_of_le_of_stronglyMeasurable_sup (h : Indep m₂ m₃ μ)
     (h₁₂ : m₁ ≤ m₂) (h₂ : m₂ ≤ mΩ) (h₃ : m₃ ≤ mΩ) {f : Ω → E}
     (hf : StronglyMeasurable[m₁ ⊔ m₃] f) (hint : Integrable f μ) :
@@ -168,12 +176,13 @@ variable {Ω E : Type*} {m m₁ m₂ mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
 open scoped ENNReal in
-/-- **Adjoining independent information.** Let `m₁` and `m₂` be sub-σ-algebras of the ambient
-σ-algebra that are independent under `μ`, let `m ≤ m₁`, and let `f` be almost everywhere strongly
-`m₁`-measurable. Then conditioning `f` on `m ⊔ m₂` gives `μ`-almost everywhere the same result as
-conditioning on `m`. One may take `m₁ = σ(f₀) ⊔ m` for a strongly measurable representative `f₀`
-of `f`. The measure `μ` need not be finite: if it has infinite total mass, an integrable `f`
-vanishes almost everywhere (`ProbabilityTheory.Indep.ae_eq_zero_of_measure_univ_eq_top`). -/
+/-- *Adjoining independent information.* Let {lean}`m₁` and {lean}`m₂` be sub-σ-algebras of the
+ambient σ-algebra that are independent under {lean}`μ`, let $`m \le m_1`, and let {lean}`f` be
+almost everywhere strongly {lean}`m₁`-measurable. Then conditioning {lean}`f` on $`m \sqcup m_2`
+gives {lean}`μ`-almost everywhere the same result as conditioning on {lean}`m`. One may take
+$`m_1 = \sigma(f_0) \sqcup m` for a strongly measurable representative $`f_0` of {lean}`f`. The
+measure {lean}`μ` need not be finite: if it has infinite total mass, an integrable {lean}`f`
+vanishes almost everywhere ({name}`ProbabilityTheory.Indep.ae_eq_zero_of_measure_univ_eq_top`). -/
 theorem condExp_sup_eq (h : Indep m₁ m₂ μ) (hm : m ≤ m₁) (h₁ : m₁ ≤ mΩ) (h₂ : m₂ ≤ mΩ)
     {f : Ω → E} (hf : AEStronglyMeasurable[m₁] f μ) :
     μ[f | m ⊔ m₂] =ᵐ[μ] μ[f | m] := by
@@ -196,10 +205,10 @@ section Smul
 
 variable {a : Ω → ℝ} {g : Ω → E}
 
-/-- **Conditioning on the information of an independent factor.** Let `m ≤ m₁`, let `a` be
-integrable and `m₁`-measurable, and let `g` be bounded and measurable for a σ-algebra `m₂`
-independent of `m₁`. Given `m ⊔ m₂`, the factor `g` is known and the best prediction of `a` is
-still `E[a | m]`. -/
+/-- *Conditioning on the information of an independent factor.* Let $`m \le m_1`, let {lean}`a` be
+integrable and {lean}`m₁`-measurable, and let {lean}`g` be bounded and measurable for a σ-algebra
+{lean}`m₂` independent of {lean}`m₁`. Given $`m \sqcup m_2`, the factor {lean}`g` is known and the
+best prediction of {lean}`a` is still {forward_lean}`E[a | m]`. -/
 theorem condExp_smul_sup_eq (h : Indep m₁ m₂ μ) (hm : m ≤ m₁) (h₁ : m₁ ≤ mΩ) (h₂ : m₂ ≤ mΩ)
     (ha : AEStronglyMeasurable[m₁] a μ) (hai : Integrable a μ)
     (hg : AEStronglyMeasurable[m₂] g μ) (hgb : MemLp g ⊤ μ) :
@@ -209,9 +218,9 @@ theorem condExp_smul_sup_eq (h : Indep m₁ m₂ μ) (hm : m ≤ m₁) (h₁ : m
   filter_upwards [hpull, h.condExp_sup_eq hm h₁ h₂ ha] with ω hω₁ hω₂
   rw [hω₁, Pi.smul_apply', Pi.smul_apply', hω₂]
 
-/-- **Conditioning a product with an independent bounded factor.** Let `m ≤ m₁`, let `a` be
-integrable and `m₁`-measurable, and let `g` be bounded and measurable for a σ-algebra `m₂`
-independent of `m₁`. Then `E[a • g | m] = E[a | m] • E g`. -/
+/-- *Conditioning a product with an independent bounded factor.* Let $`m \le m_1`, let {lean}`a` be
+integrable and {lean}`m₁`-measurable, and let {lean}`g` be bounded and measurable for a σ-algebra
+{lean}`m₂` independent of {lean}`m₁`. Then $`E[a \cdot g | m] = E[a | m] \cdot E g`. -/
 theorem condExp_smul_eq [IsFiniteMeasure μ] (h : Indep m₁ m₂ μ) (hm : m ≤ m₁) (h₁ : m₁ ≤ mΩ)
     (h₂ : m₂ ≤ mΩ) (ha : AEStronglyMeasurable[m₁] a μ) (hai : Integrable a μ)
     (hg : AEStronglyMeasurable[m₂] g μ) (hgb : MemLp g ⊤ μ) :
@@ -232,9 +241,9 @@ theorem condExp_smul_eq [IsFiniteMeasure μ] (h : Indep m₁ m₂ μ) (hm : m �
   filter_upwards [htower, hsup, hpull, hindg] with ω hω₁ hω₂ hω₃ hω₄
   rw [← hω₁, hω₂, hω₃, Pi.smul_apply', hω₄]
 
-/-- **The conditional difference revealing an independent factor.** Under the hypotheses of
-`ProbabilityTheory.Indep.condExp_smul_eq`, adjoining `m₂` to `m` changes the conditional
-expectation of `a • g` by `E[a | m] • (g - E g)`. -/
+/-- *The conditional difference revealing an independent factor.* Under the hypotheses of
+{name}`ProbabilityTheory.Indep.condExp_smul_eq`, adjoining {lean}`m₂` to {lean}`m` changes the
+conditional expectation of $`a \cdot g` by $`E[a | m] \cdot (g - E g)`. -/
 theorem condExp_smul_sup_sub_eq [IsFiniteMeasure μ] (h : Indep m₁ m₂ μ) (hm : m ≤ m₁)
     (h₁ : m₁ ≤ mΩ) (h₂ : m₂ ≤ mΩ) (ha : AEStronglyMeasurable[m₁] a μ) (hai : Integrable a μ)
     (hg : AEStronglyMeasurable[m₂] g μ) (hgb : MemLp g ⊤ μ) :

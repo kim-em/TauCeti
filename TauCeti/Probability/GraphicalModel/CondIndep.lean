@@ -8,64 +8,72 @@ module
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Logic.Function.DependsOn
 public import Mathlib.Basic.NNReal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Margins and conditional independence of finite laws
 
-The variables are indexed by a finite type `V`, the variable at `v` takes values in a finite type
-`X v`, and a configuration is an element `x : ∀ v, X v`. A law is a function
-`p : (∀ v, X v) → ℝ≥0`; no normalization is imposed. Sets of variables are `Finset V`.
+The variables are indexed by a finite type $`V`, the variable at $`v` takes values in a finite type
+$`X(v)`, and a configuration is an element $`x : \forall v,\ X(v)`. A law is a function
+$`p : (\forall v,\ X(v)) \to \mathbb{R}_{\ge 0}`; no normalization is imposed. Sets of variables are
+{forward_lean}`Finset V`.
 
-The **margin** `margin p A x`, written `p(x_A)`, is the mass of the configurations that agree with
-`x` on `A`. On `A = ∅` it is the total mass of `p`, and on `A = univ` it is `p x`.
+The *margin* {forward}`TauCeti.GraphicalModel.margin` applied to $`p`, $`A` and $`x`, written
+$`p(x_A)`, is the mass of the configurations that agree with $`x` on $`A`. On $`A = \emptyset` it is
+the total mass of $`p`, and on $`A = \operatorname{univ}` it is $`p(x)`.
 
-The variables in `A` and in `B` are **conditionally independent given** those in `S`, written
-`A ⊥ B | S`, when `p(x_S) p(x_{A ∪ B ∪ S}) = p(x_{A ∪ S}) p(x_{B ∪ S})` for every configuration
-`x`. This identity between finite sums is the definition by conditional densities with the
-denominators cleared: it needs no division, so it is also defined at configurations of mass
-zero. The sets need not be disjoint, and `S = ∅` gives independence, scaled by the total mass.
+The variables in $`A` and in $`B` are *conditionally independent given* those in $`S`, written
+$`A \bot B | S`, when $`p(x_S) p(x_{A \cup B \cup S}) = p(x_{A \cup S}) p(x_{B \cup S})` for every
+configuration $`x`. This identity between finite sums is the definition by conditional densities
+with the denominators cleared: it needs no division, so it is also defined at configurations of mass
+zero. The sets need not be disjoint, and $`S = \emptyset` gives independence, scaled by the total
+mass.
 
 ## Main definitions
 
-* `TauCeti.GraphicalModel.margin`: the margin `p(x_A)` of a law on a set of variables.
-* `TauCeti.GraphicalModel.CondIndep`: the conditional independence `A ⊥ B | S` under a law.
+* {forward}`TauCeti.GraphicalModel.margin`: the margin $`p(x_A)` of a law on a set of variables.
+* {forward}`TauCeti.GraphicalModel.CondIndep`: the conditional independence $`A \bot B | S` under a
+  law.
 
 ## Main statements
 
-* `TauCeti.GraphicalModel.margin_empty`, `TauCeti.GraphicalModel.margin_univ`: the margin on no
-  variable is the total mass, and the margin on all variables is the law itself.
-* `TauCeti.GraphicalModel.margin_univ_erase`: the margin on all variables but `i` sums the law over
-  the values of variable `i`.
-* `TauCeti.GraphicalModel.margin_update_of_notMem`: the margin on `A` does not see a change of a
-  variable outside `A`.
-* `TauCeti.GraphicalModel.margin_anti`: the margin does not increase when the set of variables
-  grows.
-* `TauCeti.GraphicalModel.margin_eq_zero_of_subset`: a margin that vanishes on `A` vanishes on
-  every larger set of variables.
-* `TauCeti.GraphicalModel.margin_union_eq_iff`: adding `A` to `T` does not change the margin at
-  `x` exactly when, given the variables in `T`, those in `A` almost surely take their values at
-  `x`.
-* `TauCeti.GraphicalModel.sum_margin_eq_margin_sdiff`: summing the margin on `T` over the values
-  of the variables in `A ⊆ T` gives the margin on `T \ A`.
-* `TauCeti.GraphicalModel.condIndep_comm`: `A ⊥ B | S` if and only if `B ⊥ A | S`.
-* `TauCeti.GraphicalModel.condIndep_sdiff_iff`: `A ⊥ B | S` only depends on the variables of `A`
-  and `B` outside `S`.
-* `TauCeti.GraphicalModel.condIndep_of_subset`: if `A ⊆ S`, then `A ⊥ B | S` for every `B`.
-* `TauCeti.GraphicalModel.condIndep_of_forall_notMem`: to prove `A ⊥ B | S`, it suffices to
-  treat the case of a variable of `A` and a variable of `B` outside `S`.
-* `TauCeti.GraphicalModel.condIndep_of_subsingleton`: variables with at most one value are
+* {forward}`TauCeti.GraphicalModel.margin_empty`, {forward}`TauCeti.GraphicalModel.margin_univ`: the
+  margin on no variable is the total mass, and the margin on all variables is the law itself.
+* {forward}`TauCeti.GraphicalModel.margin_univ_erase`: the margin on all variables but $`i` sums the
+  law over the values of variable $`i`.
+* {forward}`TauCeti.GraphicalModel.margin_update_of_notMem`: the margin on $`A` does not see a
+  change of a variable outside $`A`.
+* {forward}`TauCeti.GraphicalModel.margin_anti`: the margin does not increase when the set of
+  variables grows.
+* {forward}`TauCeti.GraphicalModel.margin_eq_zero_of_subset`: a margin that vanishes on $`A`
+  vanishes on every larger set of variables.
+* {forward}`TauCeti.GraphicalModel.margin_union_eq_iff`: adding $`A` to $`T` does not change the
+  margin at $`x` exactly when, given the variables in $`T`, those in $`A` almost surely take their
+  values at $`x`.
+* {forward}`TauCeti.GraphicalModel.sum_margin_eq_margin_sdiff`: summing the margin on $`T` over the
+  values of the variables in $`A \subseteq T` gives the margin on $`T \setminus A`.
+* {forward}`TauCeti.GraphicalModel.condIndep_comm`: $`A \bot B | S` if and only if $`B \bot A | S`.
+* {forward}`TauCeti.GraphicalModel.condIndep_sdiff_iff`: $`A \bot B | S` only depends on the
+  variables of $`A` and $`B` outside $`S`.
+* {forward}`TauCeti.GraphicalModel.condIndep_of_subset`: if $`A \subseteq S`, then $`A \bot B | S`
+  for every $`B`.
+* {forward}`TauCeti.GraphicalModel.condIndep_of_forall_notMem`: to prove $`A \bot B | S`, it
+  suffices to treat the case of a variable of $`A` and a variable of $`B` outside $`S`.
+* {forward}`TauCeti.GraphicalModel.condIndep_of_subsingleton`: variables with at most one value are
   conditionally independent of all variables, given any set.
-* `TauCeti.GraphicalModel.condIndep_of_determined`: variables that are almost surely functions
-  of those in `S` are conditionally independent of all variables, given `S`.
-* `TauCeti.GraphicalModel.condIndep_smul_iff`: conditional independence does not change when the
-  law is multiplied by a nonzero constant.
-* `TauCeti.GraphicalModel.condIndep_self_iff`: `A ⊥ A | S` holds if and only if at each
-  configuration `p(x_{A ∪ S})` is `0` or `p(x_S)`, so that the variables in `A` are almost surely
-  determined by those in `S`.
+* {forward}`TauCeti.GraphicalModel.condIndep_of_determined`: variables that are almost surely
+  functions of those in $`S` are conditionally independent of all variables, given $`S`.
+* {forward}`TauCeti.GraphicalModel.condIndep_smul_iff`: conditional independence does not change
+  when the law is multiplied by a nonzero constant.
+* {forward}`TauCeti.GraphicalModel.condIndep_self_iff`: $`A \bot A | S` holds if and only if at each
+  configuration $`p(x_{A \cup S})` is $`0` or $`p(x_S)`, so that the variables in $`A` are almost
+  surely determined by those in $`S`.
 
 ## References
 
-* R. Evans, *Graphical Models*, lecture notes, University of Oxford, Michaelmas 2018, version of
+* R. Evans, _Graphical Models_, lecture notes, University of Oxford, Michaelmas 2018, version of
   January 17, 2019: Definition 2.2, Theorem 2.4 (iv) and Theorem 2.6.
 -/
 
@@ -83,14 +91,15 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Finty
 
 /-! ### Margins -/
 
-/-- The margin of the law `p` on the set `A` of variables at the configuration `x`: the mass of
-the configurations that agree with `x` on `A`. On `A = ∅` it is the total mass of `p`. -/
+/-- The margin of the law {lean}`p` on the set {lean}`A` of variables at the configuration
+{lean}`x`: the mass of the configurations that agree with {lean}`x` on {lean}`A`. On
+$`A = \emptyset` it is the total mass of {lean}`p`. -/
 def margin (p : (∀ v, X v) → ℝ≥0) (A : Finset V) (x : ∀ v, X v) : ℝ≥0 :=
   ∑ y ∈ univ.filter (fun y => ∀ v ∈ A, y v = x v), p y
 
 variable {p : (∀ v, X v) → ℝ≥0} {A B S T : Finset V} {x : ∀ v, X v}
 
-/-- The margin as a sum over the configurations that agree with `x` on `A`. -/
+/-- The margin as a sum over the configurations that agree with {lean}`x` on {lean}`A`. -/
 theorem margin_def :
     margin p A x = ∑ y ∈ univ.filter (fun y => ∀ v ∈ A, y v = x v), p y := (rfl)
 
@@ -104,7 +113,7 @@ theorem margin_empty : margin p ∅ x = ∑ y, p y := by
 theorem margin_univ : margin p univ x = p x := by
   simp [margin_def, ← funext_iff, filter_eq']
 
-/-- The margin on all coordinates other than `i` is the sum over updates at `i`. -/
+/-- The margin on all coordinates other than {lean}`i` is the sum over updates at {lean}`i`. -/
 theorem margin_univ_erase (π : (∀ i, X i) → ℝ≥0) (i : V) (x : ∀ i, X i) :
     margin π (univ.erase i) x = ∑ y, π (Function.update x i y) := by
   rw [margin_def]
@@ -121,13 +130,13 @@ theorem margin_univ_erase (π : (∀ i, X i) → ℝ≥0) (i : V) (x : ∀ i, X 
     apply Function.update_eq_iff.2
     exact ⟨rfl, fun j hj ↦ ((mem_filter.1 hz).2 j (mem_erase.2 ⟨hj, mem_univ _⟩)).symm⟩
 
-/-- The margin on `A` depends only on the values of the configuration on `A`. -/
+/-- The margin on {lean}`A` depends only on the values of the configuration on {lean}`A`. -/
 theorem dependsOn_margin : DependsOn (margin p A) (A : Set V) := fun x x' h => by
   simp only [margin_def]
   congr 1
   exact filter_congr fun y _ => forall₂_congr fun v hv => by rw [h v hv]
 
-/-- Changing the value of a variable outside `A` does not change the margin on `A`. -/
+/-- Changing the value of a variable outside {lean}`A` does not change the margin on {lean}`A`. -/
 @[simp]
 theorem margin_update_of_notMem {i : V} (hi : i ∉ A) (y : X i) :
     margin p A (Function.update x i y) = margin p A x :=
@@ -137,11 +146,11 @@ theorem margin_update_of_notMem {i : V} (hi : i ∉ A) (y : X i) :
 theorem margin_anti (h : A ⊆ B) : margin p B x ≤ margin p A x :=
   sum_le_sum_of_subset (monotone_filter_right _ fun _ _ hy v hv => hy v (h hv))
 
-/-- A margin that vanishes on `A` vanishes on every larger set of variables. -/
+/-- A margin that vanishes on {lean}`A` vanishes on every larger set of variables. -/
 theorem margin_eq_zero_of_subset (h : A ⊆ B) (h0 : margin p A x = 0) : margin p B x = 0 :=
   nonpos_iff_eq_zero.1 ((margin_anti h).trans_eq h0)
 
-/-- The law at `x` is at most each of its margins at `x`. -/
+/-- The law at {lean}`x` is at most each of its margins at {lean}`x`. -/
 theorem le_margin : p x ≤ margin p A x :=
   margin_univ (p := p) (x := x) ▸ margin_anti (subset_univ A)
 
@@ -150,8 +159,8 @@ theorem le_margin : p x ≤ margin p A x :=
 theorem margin_smul (c : ℝ≥0) : margin (c • p) A x = c * margin p A x := by
   simp [margin_def, mul_sum]
 
-/-- A margin of the law of constant mass `c` is `c` times the number of configurations that
-agree with `x` on `A`. -/
+/-- A margin of the law of constant mass {lean}`c` is {lean}`c` times the number of configurations
+that agree with {lean}`x` on {lean}`A`. -/
 theorem margin_const (c : ℝ≥0) :
     margin (fun _ => c) A x = #(univ.filter fun y : ∀ v, X v => ∀ v ∈ A, y v = x v) * c := by
   rw [margin_def, sum_const, nsmul_eq_mul]
@@ -165,9 +174,9 @@ theorem margin_union_of_subsingleton (h : ∀ v ∈ A, Subsingleton (X v)) :
   simp only [mem_union, or_imp, forall_and]
   exact and_iff_right fun v hv => @Subsingleton.elim _ (h v hv) _ _
 
-/-- The margin on `A ∪ T` is the margin on `T` exactly when every configuration of positive mass
-that agrees with `x` on `T` also agrees with `x` on `A`: given the variables in `T`, those in `A`
-almost surely take their values at `x`. -/
+/-- The margin on $`A \cup T` is the margin on {lean}`T` exactly when every configuration of
+positive mass that agrees with {lean}`x` on {lean}`T` also agrees with {lean}`x` on {lean}`A`: given
+the variables in {lean}`T`, those in {lean}`A` almost surely take their values at {lean}`x`. -/
 theorem margin_union_eq_iff : margin p (A ∪ T) x = margin p T x ↔
     ∀ y, (∀ v ∈ T, y v = x v) → p y ≠ 0 → ∀ v ∈ A, y v = x v := by
   have hunion : margin p (A ∪ T) x =
@@ -179,8 +188,9 @@ theorem margin_union_eq_iff : margin p (A ∪ T) x = margin p T x ↔
   simp only [mem_filter, mem_univ, true_and, and_imp]
   exact forall_congr' fun y => imp_congr_right fun _ => not_imp_comm
 
-/-- Summing out the variables in `A ⊆ T`: the sum of the margins on `T` over the configurations
-that agree with `x` outside `A` is the margin on `T \ A` at `x`. -/
+/-- Summing out the variables in $`A \subseteq T`: the sum of the margins on {lean}`T` over the
+configurations that agree with {lean}`x` outside {lean}`A` is the margin on {lean}`T \ A` at
+{lean}`x`. -/
 theorem sum_margin_eq_margin_sdiff (h : A ⊆ T) (x : ∀ v, X v) :
     ∑ y ∈ univ.filter (fun y => ∀ v ∉ A, y v = x v), margin p T y = margin p (T \ A) x := by
   -- Group the configurations agreeing with `x` on `T \ A` by their values on `A`.
@@ -207,8 +217,9 @@ theorem sum_margin_eq_margin_sdiff (h : A ⊆ T) (x : ∀ v, X v) :
 
 /-! ### Conditional independence -/
 
-/-- The variables in `A` and in `B` are conditionally independent given those in `S` under the
-law `p`: `p(x_S) p(x_{A ∪ B ∪ S}) = p(x_{A ∪ S}) p(x_{B ∪ S})` for every configuration `x`. -/
+/-- The variables in {lean}`A` and in {lean}`B` are conditionally independent given those in
+{lean}`S` under the law {lean}`p`:
+$`p(x_S) p(x_{A \cup B \cup S}) = p(x_{A \cup S}) p(x_{B \cup S})` for every configuration $`x`. -/
 def CondIndep (p : (∀ v, X v) → ℝ≥0) (A B S : Finset V) : Prop :=
   ∀ x, margin p S x * margin p (A ∪ B ∪ S) x = margin p (A ∪ S) x * margin p (B ∪ S) x
 
@@ -222,7 +233,7 @@ theorem CondIndep.symm (h : CondIndep p A B S) : CondIndep p B A S := fun x => b
   rw [union_comm B A, mul_comm (margin p (B ∪ S) x)]
   exact h x
 
-/-- `A ⊥ B | S` if and only if `B ⊥ A | S`. -/
+/-- $`A \bot B | S` if and only if $`B \bot A | S`. -/
 theorem condIndep_comm : CondIndep p A B S ↔ CondIndep p B A S :=
   ⟨CondIndep.symm, CondIndep.symm⟩
 
@@ -230,8 +241,8 @@ theorem condIndep_comm : CondIndep p A B S ↔ CondIndep p B A S :=
 theorem condIndep_of_subset (h : A ⊆ S) : CondIndep p A B S := fun x => by
   rw [union_right_comm, union_eq_right.2 h, union_comm S B]
 
-/-- To prove `A ⊥ B | S`, it suffices to treat the case of a variable `a ∈ A` and a variable
-`b ∈ B` outside `S`. -/
+/-- To prove $`A \bot B | S`, it suffices to treat the case of a variable $`a \in A` and a variable
+$`b \in B` outside {lean}`S`. -/
 theorem condIndep_of_forall_notMem
     (h : ∀ a ∈ A, a ∉ S → ∀ b ∈ B, b ∉ S → CondIndep p A B S) : CondIndep p A B S := by
   by_cases hA : A ⊆ S
@@ -242,7 +253,8 @@ theorem condIndep_of_forall_notMem
   obtain ⟨b, hb, hbS⟩ := not_subset.1 hB
   exact h a ha haS b hb hbS
 
-/-- Conditional independence given `S` only depends on the variables of `A` and `B` outside `S`. -/
+/-- Conditional independence given {lean}`S` only depends on the variables of {lean}`A` and
+{lean}`B` outside {lean}`S`. -/
 @[simp]
 theorem condIndep_sdiff_iff : CondIndep p (A \ S) (B \ S) S ↔ CondIndep p A B S := by
   have h : A \ S ∪ B \ S ∪ S = A ∪ B ∪ S := by
@@ -267,8 +279,9 @@ theorem condIndep_of_subsingleton (h : ∀ v ∈ A, Subsingleton (X v)) : CondIn
   fun x => by
     rw [union_assoc, margin_union_of_subsingleton h, margin_union_of_subsingleton h]
 
-/-- If any two configurations of positive mass that agree on `S` agree on `A`, so that the
-variables in `A` are almost surely functions of those in `S`, then `A ⊥ B | S` for every `B`. -/
+/-- If any two configurations of positive mass that agree on {lean}`S` agree on {lean}`A`, so that
+the variables in {lean}`A` are almost surely functions of those in {lean}`S`, then $`A \bot B | S`
+for every {lean}`B`. -/
 theorem condIndep_of_determined
     (h : ∀ y z, p y ≠ 0 → p z ≠ 0 → (∀ v ∈ S, y v = z v) → ∀ v ∈ A, y v = z v) :
     CondIndep p A B S := fun x => by
@@ -292,8 +305,9 @@ theorem condIndep_smul_iff {c : ℝ≥0} (hc : c ≠ 0) : CondIndep (c • p) A 
     simp only [margin_smul, mul_mul_mul_comm c]
     exact mul_right_inj' (mul_ne_zero hc hc)
 
-/-- `A ⊥ A | S` holds if and only if at every configuration the margin on `A ∪ S` is the margin
-on `S` or `0`: the variables in `A` are almost surely determined by those in `S`. -/
+/-- $`A \bot A | S` holds if and only if at every configuration the margin on $`A \cup S` is the
+margin on {lean}`S` or $`0`: the variables in {lean}`A` are almost surely determined by those in
+{lean}`S`. -/
 theorem condIndep_self_iff : CondIndep p A A S ↔
     ∀ x, margin p (A ∪ S) x = margin p S x ∨ margin p (A ∪ S) x = 0 :=
   forall_congr' fun x => by

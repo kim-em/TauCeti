@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.FreeProbability.Law.Basic
 public import TauCeti.Probability.Moments.WeakConvergence
 
+set_option doc.verso true
+
 /-!
 # Weak convergence of scalar laws
 
@@ -16,15 +18,15 @@ moments of a compactly supported probability measure implies weak convergence of
 The ambient algebras and states may vary with the parameter. No common bound on the norms of
 the elements, and hence no common compact support for their laws, is required.
 
-This connects `PositiveLinearMap.ofReal_integral_pow_law` to the method of moments
-`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow`. It allows algebraic
+This connects {name}`PositiveLinearMap.ofReal_integral_pow_law` to the method of moments
+{name}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow`. It allows algebraic
 moment limit theorems to yield weak convergence for C⋆-realizations without imposing
 traciality or faithfulness.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Theorem 30.2.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 3.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Theorem 30.2.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 3.
 -/
 
 public section

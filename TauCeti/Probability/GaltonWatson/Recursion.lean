@@ -10,26 +10,30 @@ import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.Independence.Prod
 import TauCeti.Probability.MarkovChain.Simulation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galton–Watson recursion with immigration
 
-A Galton–Watson process with immigration is usually described through family sizes: individual
-`i` of generation `n` has `L n i` children, and `y n` immigrants join these children, so that the
+A Galton–Watson process with immigration is usually described through family sizes: individual $`i`
+of generation $`n` has $`L(n, i)` children, and $`y(n)` immigrants join these children, so that the
 generation sizes satisfy
 
-`Z 0 = a`, `Z (n + 1) = L n 0 + ⋯ + L n (Z n - 1) + y n`.
+$`Z(0) = a`, $`Z(n + 1) = L(n, 0) + \cdots + L(n, Z(n) - 1) + y(n)`.
 
-This file defines that sequence, `TauCeti.Probability.gwRecursion L y a`, as a function of the
-array `L` of offspring counts, the sequence `y` of immigration counts and the initial size `a`,
-and proves that it realizes the Markov chain of
-`MeasureTheory.Measure.IsGaltonWatsonImmigration`: if all the counts are independent random
-variables, the offspring counts with law `ν` and the immigration counts with law `ρ`, then the
-path of the recursion has the law of the chain with kernel `ν.immigrationKernel ρ` started at `a`.
+This file defines that sequence, {forward_lean}`TauCeti.Probability.gwRecursion L y a`, as a
+function of the array $`L` of offspring counts, the sequence $`y` of immigration counts and the
+initial size $`a`, and proves that it realizes the Markov chain of
+{name}`MeasureTheory.Measure.IsGaltonWatsonImmigration`: if all the counts are independent random
+variables, the offspring counts with law $`\nu` and the immigration counts with law $`\rho`, then
+the path of the recursion has the law of the chain with kernel
+{forward_lean (ns := MeasureTheory)}`Measure.immigrationKernel ν ρ` started at $`a`.
 
 The immigrants of a generation are counted after the reproduction of that generation, as in
-`MeasureTheory.Measure.immigrationKernel`: the `y n` immigrants are added to the children of
-generation `n` and first reproduce in the following generation.
+{name}`MeasureTheory.Measure.immigrationKernel`: the $`y(n)` immigrants are added to the children of
+generation $`n` and first reproduce in the following generation.
 
 The recursion keeps the offspring counts and the immigration counts as separate arguments. On the
 product of the space of offspring arrays and the space of immigration sequences, each with its
@@ -40,39 +44,42 @@ recursion realizes the Galton–Watson process itself.
 
 ## Main definitions
 
-* `TauCeti.Probability.gwRecursion L y a`: the generation sizes obtained from the offspring counts
-  `L`, the immigration counts `y` and `a` initial individuals.
+* {forward_lean}`TauCeti.Probability.gwRecursion L y a`: the generation sizes obtained from the
+  offspring counts $`L`, the immigration counts $`y` and $`a` initial individuals.
 
 ## Main results
 
-* `TauCeti.Probability.gwRecursion_congr`: generation `n` depends only on the immigration counts
-  of the generations before `n` and on the offspring counts of their individuals.
-* `TauCeti.Probability.le_gwRecursion_succ`: generation `n + 1` contains the `y n` immigrants.
-* `TauCeti.Probability.gwRecursion_const`: with `c` children per individual and `b` immigrants
-  per generation, generation `n` has `a c ^ n + b (1 + c + ⋯ + c ^ (n - 1))` individuals.
-* `ProbabilityTheory.iIndepFun.hasLaw_gwRecursion`: for independent counts with laws `ν` and
-  `ρ`, the path of the recursion has the law of the chain with kernel `ν.immigrationKernel ρ`
-  started at `a`.
-* `ProbabilityTheory.iIndepFun.isGaltonWatsonImmigration_gwRecursion`,
-  `ProbabilityTheory.iIndepFun.isGaltonWatson_gwRecursion`: started from no individuals the
+* {forward}`TauCeti.Probability.gwRecursion_congr`: generation $`n` depends only on the immigration
+  counts of the generations before $`n` and on the offspring counts of their individuals.
+* {forward}`TauCeti.Probability.le_gwRecursion_succ`: generation $`n + 1` contains the $`y(n)`
+  immigrants.
+* {forward}`TauCeti.Probability.gwRecursion_const`: with $`c` children per individual and $`b`
+  immigrants per generation, generation $`n` has $`a c^n + b (1 + c + \cdots + c^{n - 1})`
+  individuals.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_gwRecursion`: for independent counts with laws $`\nu`
+  and $`\rho`, the path of the recursion has the law of the chain with kernel
+  {forward_lean (ns := MeasureTheory)}`Measure.immigrationKernel ν ρ` started at $`a`.
+* {forward}`ProbabilityTheory.iIndepFun.isGaltonWatsonImmigration_gwRecursion`,
+  {forward}`ProbabilityTheory.iIndepFun.isGaltonWatson_gwRecursion`: started from no individuals the
   recursion is a Galton–Watson process with immigration, and without immigration, started from
   one individual, it is a Galton–Watson process.
-* `MeasureTheory.Measure.hasLaw_gwRecursion_prod_infinitePi`: the realization on the product of the
-  space of offspring arrays and the space of immigration sequences.
+* {forward}`MeasureTheory.Measure.hasLaw_gwRecursion_prod_infinitePi`: the realization on the
+  product of the space of offspring arrays and the space of immigration sequences.
 
 ## Implementation notes
 
-The recursion is defined directly rather than through `TauCeti.Probability.randomizedChain`,
-which reads its initial state off the noise at time `0` and makes its `n`-th step with the noise
-at time `n + 1`: here the initial size is a parameter and step `n` uses `L n` and `y n`. The path
-law is nevertheless deduced from `TauCeti.Probability.hasLaw_randomizedChain`, since a sequence of
-independent identically distributed noises and its shift have the same law.
+The recursion is defined directly rather than through {name}`TauCeti.Probability.randomizedChain`,
+which reads its initial state off the noise at time $`0` and makes its $`n`-th step with the noise
+at time $`n + 1`: here the initial size is a parameter and step $`n` uses $`L(n, \cdot)` and
+$`y(n)`. The path law is nevertheless deduced from
+{name}`TauCeti.Probability.hasLaw_randomizedChain`, since a sequence of independent identically
+distributed noises and its shift have the same law.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press (2016),
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press (2016),
   Section 12.1 and the proof of Theorem 12.3.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press
   (2019), Section 4.3.4, for the recursion without immigration.
 -/
 
@@ -85,28 +92,28 @@ namespace TauCeti.Probability
 
 /-! ### The recursion -/
 
-/-- The **Galton–Watson recursion with immigration**: the sizes of the successive generations of a
-population started from `a` individuals, in which individual `i` of generation `n` has `L n i`
-children and `y n` immigrants join the children of generation `n`. Thus generation `0` has `a`
-individuals and generation `n + 1` has `L n 0 + ⋯ + L n (z - 1) + y n` individuals, where `z` is
-the size of generation `n`. The immigrants are counted after reproduction: they first reproduce in
-the following generation. -/
+/-- The *Galton–Watson recursion with immigration*: the sizes of the successive generations of a
+population started from {lean}`a` individuals, in which individual $`i` of generation $`n` has
+$`L(n, i)` children and $`y(n)` immigrants join the children of generation $`n`. Thus generation
+$`0` has {lean}`a` individuals and generation $`n + 1` has $`L n 0 + \cdots + L n (z - 1) + y n`
+individuals, where $`z` is the size of generation $`n`. The immigrants are counted after
+reproduction: they first reproduce in the following generation. -/
 def gwRecursion (L : ℕ → ℕ → ℕ) (y : ℕ → ℕ) (a : ℕ) : ℕ → ℕ
   | 0 => a
   | n + 1 => ∑ i ∈ range (gwRecursion L y a n), L n i + y n
 
-/-- Generation `0` consists of the initial individuals. -/
+/-- Generation $`0` consists of the initial individuals. -/
 @[simp]
 theorem gwRecursion_zero (L : ℕ → ℕ → ℕ) (y : ℕ → ℕ) (a : ℕ) : gwRecursion L y a 0 = a := (rfl)
 
-/-- Generation `n + 1` consists of the children of the individuals of generation `n` and of the
-immigrants `y n`. -/
+/-- Generation $`n + 1` consists of the children of the individuals of generation {lean}`n` and of
+the immigrants {lean}`y n`. -/
 @[simp]
 theorem gwRecursion_succ (L : ℕ → ℕ → ℕ) (y : ℕ → ℕ) (a n : ℕ) :
     gwRecursion L y a (n + 1) = ∑ i ∈ range (gwRecursion L y a n), L n i + y n := (rfl)
 
-/-- Generation `n` depends only on the immigration counts of the generations before `n` and on
-the offspring counts of the individuals of those generations. -/
+/-- Generation {lean}`n` depends only on the immigration counts of the generations before {lean}`n`
+and on the offspring counts of the individuals of those generations. -/
 theorem gwRecursion_congr {L L' : ℕ → ℕ → ℕ} {y y' : ℕ → ℕ} {a n : ℕ}
     (hL : ∀ k < n, ∀ i < gwRecursion L y a k, L k i = L' k i) (hy : ∀ k < n, y k = y' k) :
     gwRecursion L y a n = gwRecursion L' y' a n := by
@@ -117,13 +124,14 @@ theorem gwRecursion_congr {L L' : ℕ → ℕ → ℕ} {y y' : ℕ → ℕ} {a n
       ← ih (fun k hk => hL k (hk.trans n.lt_succ_self)) fun k hk => hy k (hk.trans n.lt_succ_self)]
     exact congrArg (· + y' n) (sum_congr rfl fun i hi => hL n n.lt_succ_self i (mem_range.1 hi))
 
-/-- Generation `n + 1` contains the immigrants `y n`. -/
+/-- Generation $`n + 1` contains the immigrants {lean}`y n`. -/
 theorem le_gwRecursion_succ (L : ℕ → ℕ → ℕ) (y : ℕ → ℕ) (a n : ℕ) :
     y n ≤ gwRecursion L y a (n + 1) :=
   Nat.le_add_left _ _
 
-/-- If every individual has exactly `c` children and exactly `b` immigrants arrive in every
-generation, then generation `n` has `a c ^ n + b (1 + c + ⋯ + c ^ (n - 1))` individuals. -/
+/-- If every individual has exactly {lean}`c` children and exactly {lean}`b` immigrants arrive in
+every generation, then generation {lean}`n` has $`a c^n + b (1 + c + \cdots + c^{n - 1})`
+individuals. -/
 theorem gwRecursion_const (a b c n : ℕ) :
     gwRecursion (fun _ _ => c) (fun _ => b) a n = a * c ^ n + b * ∑ i ∈ range n, c ^ i := by
   induction n with
@@ -155,7 +163,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {ν ρ : Measure �
 
 /-- The path law of the recursion when the pairs formed by the offspring counts and the
 immigration count of each generation are independent, each with the law of an independent
-sequence with law `ν` paired with an independent count with law `ρ`. -/
+sequence with law {lean}`ν` paired with an independent count with law {lean}`ρ`. -/
 private theorem hasLaw_gwRecursion_of_iIndepFun_prodMk {V : ℕ → Ω → (ℕ → ℕ) × ℕ}
     (hV : ∀ n, Measurable (V n)) (hindep : iIndepFun V μ)
     (hlaw : ∀ n, HasLaw (V n) ((Measure.infinitePi fun _ : ℕ => ν).prod ρ) μ) (a : ℕ) :
@@ -231,11 +239,11 @@ private theorem hasLaw_gwRecursion_of_measurable {L : ℕ → ℕ → Ω → ℕ
   exact hasLaw_gwRecursion_of_iIndepFun_prodMk
     (fun n => (measurable_pi_iff.2 (hLm n)).prodMk (hYm n)) hVindep hVlaw a
 
-/-- **The Galton–Watson recursion realizes the Markov chain.** Let the offspring counts `L n i`
-and the immigration counts `Y n` be random variables that are all mutually independent, the
-offspring counts with law `ν` and the immigration counts with law `ρ`. Then the path of the
-recursion started from `a` individuals has the law of the Markov chain with kernel
-`ν.immigrationKernel ρ` started at `a`. -/
+/-- *The Galton–Watson recursion realizes the Markov chain.* Let the offspring counts $`L(n, i)` and
+the immigration counts $`Y(n)` be random variables that are all mutually independent, the offspring
+counts with law {lean}`ν` and the immigration counts with law {lean}`ρ`. Then the path of the
+recursion started from {lean}`a` individuals has the law of the Markov chain with kernel
+{lean}`ν.immigrationKernel ρ` started at {lean}`a`. -/
 theorem _root_.ProbabilityTheory.iIndepFun.hasLaw_gwRecursion
     {L : ℕ → ℕ → Ω → ℕ} {Y : ℕ → Ω → ℕ}
     (hindep : iIndepFun (Sum.elim (fun p : ℕ × ℕ => L p.1 p.2) Y) μ)
@@ -256,7 +264,7 @@ theorem _root_.ProbabilityTheory.iIndepFun.hasLaw_gwRecursion
   exact congrArg₂ (gwRecursion · · a) (funext₂ hLω) (funext hYω)
 
 /-- The recursion started from no individuals, driven by independent offspring counts with law
-`ν` and independent immigration counts with law `ρ`, is a Galton–Watson process with
+{lean}`ν` and independent immigration counts with law {lean}`ρ`, is a Galton–Watson process with
 immigration. -/
 theorem _root_.ProbabilityTheory.iIndepFun.isGaltonWatsonImmigration_gwRecursion
     {L : ℕ → ℕ → Ω → ℕ} {Y : ℕ → Ω → ℕ}
@@ -267,7 +275,7 @@ theorem _root_.ProbabilityTheory.iIndepFun.isGaltonWatsonImmigration_gwRecursion
   Measure.isGaltonWatsonImmigration_iff.2 (hindep.hasLaw_gwRecursion hL hY 0)
 
 /-- The recursion without immigration started from one individual, driven by independent
-offspring counts with law `ν`, is a Galton–Watson process. -/
+offspring counts with law {lean}`ν`, is a Galton–Watson process. -/
 theorem _root_.ProbabilityTheory.iIndepFun.isGaltonWatson_gwRecursion {L : ℕ → ℕ → Ω → ℕ}
     (hindep : iIndepFun (fun p : ℕ × ℕ => L p.1 p.2) μ) (hL : ∀ n i, HasLaw (L n i) ν μ) :
     ν.IsGaltonWatson (fun n ω => gwRecursion (fun k i => L k i ω) 0 1 n) μ := by
@@ -285,10 +293,10 @@ theorem _root_.ProbabilityTheory.iIndepFun.isGaltonWatson_gwRecursion {L : ℕ �
   simp only [Measure.immigrationKernel_dirac_zero] at h
   exact Measure.isGaltonWatson_iff.2 h
 
-/-- **The realization on a product space.** On the product of the space of offspring arrays, with
-the product law of `ν`, and the space of immigration sequences, with the product law of `ρ`, the
-path of the recursion started from `a` individuals has the law of the Markov chain with kernel
-`ν.immigrationKernel ρ` started at `a`. -/
+/-- *The realization on a product space.* On the product of the space of offspring arrays, with the
+product law of {lean}`ν`, and the space of immigration sequences, with the product law of {lean}`ρ`,
+the path of the recursion started from {lean}`a` individuals has the law of the Markov chain with
+kernel {lean}`ν.immigrationKernel ρ` started at {lean}`a`. -/
 theorem _root_.MeasureTheory.Measure.hasLaw_gwRecursion_prod_infinitePi (ν ρ : Measure ℕ)
     [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ] (a : ℕ) :
     HasLaw (fun p : (ℕ → ℕ → ℕ) × (ℕ → ℕ) => gwRecursion p.1 p.2 a)

@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Gibbs.Potential.Specification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals against Gibbs distributions and kernels
 
-Every function is integrable against a finite-volume Gibbs distribution. Its Bochner integral
-is a finite Boltzmann-weighted sum (`TauCeti.Potential.integral_gibbsDistribution` and
-`TauCeti.Potential.integral_gibbsDistribution_eq_sum_updateFinset`). These integrals satisfy
-consistency under resampling a smaller volume
-(`TauCeti.Potential.integral_gibbsDistribution_gibbsDistribution`).
-`TauCeti.Potential.integral_gibbsKernel` transfers the formula to kernels on the full shift.
+Every function is integrable against a finite-volume Gibbs distribution. Its Bochner integral is a
+finite Boltzmann-weighted sum ({forward}`TauCeti.Potential.integral_gibbsDistribution` and
+{forward}`TauCeti.Potential.integral_gibbsDistribution_eq_sum_updateFinset`). These integrals
+satisfy consistency under resampling a smaller volume
+({forward}`TauCeti.Potential.integral_gibbsDistribution_gibbsDistribution`).
+{forward}`TauCeti.Potential.integral_gibbsKernel` transfers the formula to kernels on the full
+shift.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter, 2011, Section 2.1.
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter, 2011, Section 2.1.
 -/
 
 public section
@@ -46,8 +50,8 @@ theorem integrable_gibbsDistribution (Λ : Finset I) (ω : I → S) (f : (I → 
 
 variable [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- Integrating against `γ_Λ(· | ω)` is the weighted sum of the values at the configurations
-equal to `ω` off `Λ`. -/
+/-- Integrating against $`\gamma_{\Lambda}(\cdot | \omega)` is the weighted sum of the values at the
+configurations equal to {lean}`ω` off {lean}`Λ`. -/
 theorem integral_gibbsDistribution (Λ : Finset I) (ω : I → S) (f : (I → S) → E) :
     ∫ x, f x ∂Φ.gibbsDistribution Λ ω =
       ∑ x ∈ (Λ.finite_setOf_forall_notMem_eq ω).toFinset,
@@ -59,9 +63,10 @@ theorem integral_gibbsDistribution (Λ : Finset I) (ω : I → S) (f : (I → S)
   rw [integral_smul_measure, integral_dirac,
     ENNReal.toReal_ofReal (div_nonneg (Real.exp_pos _).le hZ.le)]
 
-/-- **Integrals against the Gibbs distribution as sums over the spins in `Λ`.** The integral of
-`f` under `γ_Λ(· | ω)` is the sum over `ζ : Λ → S` of `f (ζ ω_{Λᶜ})` with the Boltzmann weight
-`exp (-H_Λ(ζ ω_{Λᶜ})) / Z_Λ(ω)`. -/
+/-- *Integrals against the Gibbs distribution as sums over the spins in {lean}`Λ`.* The integral of
+{lean}`f` under $`\gamma_{\Lambda}(\cdot | \omega)` is the sum over $`\zeta : \Lambda \to S` of
+$`f(\zeta \omega_{\Lambda^c})` with the Boltzmann weight
+$`\exp (-H_{\Lambda}(\zeta \omega_{\Lambda^c})) / Z_{\Lambda}(\omega)`. -/
 theorem integral_gibbsDistribution_eq_sum_updateFinset [Fintype S] [DecidableEq I]
     (Λ : Finset I) (ω : I → S) (f : (I → S) → E) :
     ∫ x, f x ∂Φ.gibbsDistribution Λ ω = ∑ ζ : Λ → S,
@@ -71,8 +76,10 @@ theorem integral_gibbsDistribution_eq_sum_updateFinset [Fintype S] [DecidableEq 
 
 variable {Φ}
 
-/-- **Consistency of the Gibbs distributions, for integrals.** For an absolutely summable
-potential and `Λ ⊆ Δ`, `∫ (∫ f dγ_Λ(· | y)) dγ_Δ(y | ω) = ∫ f dγ_Δ(· | ω)`. -/
+/-- *Consistency of the Gibbs distributions, for integrals.* For an absolutely summable potential
+and $`\Lambda \subseteq \Delta`,
+$`\int \left(\int f \, d\gamma_{\Lambda}(\cdot | y)\right) d\gamma_{\Delta}(y | \omega) = \int f \, d\gamma_{\Delta}(\cdot | \omega)`.
+-/
 theorem integral_gibbsDistribution_gibbsDistribution (hΦ : Φ.IsAbsSummable) {Λ Δ : Finset I}
     (h : Λ ⊆ Δ) (ω : I → S) (f : (I → S) → E) :
     ∫ y, ∫ x, f x ∂Φ.gibbsDistribution Λ y ∂Φ.gibbsDistribution Δ ω =
@@ -99,8 +106,8 @@ variable {Φ} [Finite S] [MeasurableSpace S] [MeasurableSingletonClass S] [Count
   (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace S]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Integrating against `γ_Λ(· | ω)` on the full shift is integrating against the Gibbs
-distribution. -/
+/-- Integrating against $`\gamma_{\Lambda}(\cdot | \omega)` on the full shift is integrating against
+the Gibbs distribution. -/
 theorem integral_gibbsKernel (hΦ : Φ.IsAbsSummable) (Λ : Finset I) (ω : (⊤ : Subshift Γ I S))
     (f : (I → S) → E) :
     ∫ x, f x.val ∂gibbsKernel Γ hΦ Λ ω = ∫ x, f x ∂Φ.gibbsDistribution Λ ω.val := by

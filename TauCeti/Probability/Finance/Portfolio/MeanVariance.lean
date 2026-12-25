@@ -11,46 +11,50 @@ import TauCeti.Analysis.Matrix.EqualityConstrained
 import TauCeti.Analysis.Matrix.PosSemidef.EqualityConstrained
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.PosDef.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean-variance frontier
 
-For a finite type `ι` of assets with mean vector `μ : ι → ℝ` and covariance matrix
-`S : Matrix ι ι ℝ`, a portfolio is a weight vector `w : ι → ℝ` with `∑ i, w i = 1`; short sales
-are allowed, so the weights may be negative. Its mean is `μ ⬝ᵥ w` and its variance is
-`w ⬝ᵥ S *ᵥ w`. A frontier portfolio of mean `r` has the least variance among the portfolios of
-mean `r`.
+For a finite type $`\iota` of assets with mean vector $`\mu : \iota \to \mathbb{R}` and covariance
+matrix $`S : \operatorname{Matrix}(\iota, \iota, \mathbb{R})`, a portfolio is a weight vector
+$`w : \iota \to \mathbb{R}` with $`\sum_i w(i) = 1`; short sales are allowed, so the weights may be
+negative. Its mean is $`\mu \cdot w` and its variance is $`w \cdot S w`. A frontier portfolio of
+mean $`r` has the least variance among the portfolios of mean $`r`.
 
 ## Main definitions
 
-* `TauCeti.Finance.IsFeasible μ r w`: `∑ i, w i = 1` and `μ ⬝ᵥ w = r`.
-* `TauCeti.Finance.IsFrontier S μ r w`: `w` is feasible and `w ⬝ᵥ S *ᵥ w ≤ v ⬝ᵥ S *ᵥ v` for each
-  feasible `v`.
+* {forward}`TauCeti.Finance.IsFeasible` of $`\mu`, $`r`, $`w`: $`\sum_i w(i) = 1` and
+  $`\mu \cdot w = r`.
+* {forward}`TauCeti.Finance.IsFrontier` of $`S`, $`\mu`, $`r`, $`w`: $`w` is feasible and
+  $`w \cdot S w \le v \cdot S v` for each feasible $`v`.
 
 ## Main statements
 
-* `TauCeti.Finance.isFrontier_iff`: for positive semidefinite `S`, a feasible `w` is a frontier
-  portfolio if and only if `S *ᵥ w = a • 1 + c • μ` for some reals `a`, `c`.
-* `TauCeti.Finance.exists_isFrontier`: for positive semidefinite `S`, a frontier portfolio of
-  mean `r` exists when some portfolio has mean `r`.
-* `TauCeti.Finance.isFrontier_iff_forall`: for any `S`, a feasible `w` is a frontier portfolio
-  if and only if `d ⬝ᵥ (S + Sᵀ) *ᵥ w = 0` and `0 ≤ d ⬝ᵥ S *ᵥ d` for each direction `d` with
-  `∑ i, d i = 0` and `μ ⬝ᵥ d = 0`.
-* `TauCeti.Finance.IsFeasible.affineCombination`: each affine combination of two portfolios is
-  a portfolio.
-* `TauCeti.Finance.isFrontier_affineCombination`: the two-fund theorem. For any `S`, each affine
-  combination of two frontier portfolios is a frontier portfolio.
-* `TauCeti.Finance.IsFrontier.eq_of_posDef`: for positive definite `S`, any two frontier
+* {forward}`TauCeti.Finance.isFrontier_iff`: for positive semidefinite $`S`, a feasible $`w` is a
+  frontier portfolio if and only if $`S w = a \cdot 1 + c \cdot \mu` for some reals $`a`, $`c`.
+* {forward}`TauCeti.Finance.exists_isFrontier`: for positive semidefinite $`S`, a frontier portfolio
+  of mean $`r` exists when some portfolio has mean $`r`.
+* {forward}`TauCeti.Finance.isFrontier_iff_forall`: for any $`S`, a feasible $`w` is a frontier
+  portfolio if and only if $`d \cdot (S + S^T) w = 0` and $`0 \le d \cdot S d` for each direction
+  $`d` with $`\sum_i d(i) = 0` and $`\mu \cdot d = 0`.
+* {forward}`TauCeti.Finance.IsFeasible.affineCombination`: each affine combination of two portfolios
+  is a portfolio.
+* {forward}`TauCeti.Finance.isFrontier_affineCombination`: the two-fund theorem. For any $`S`, each
+  affine combination of two frontier portfolios is a frontier portfolio.
+* {forward}`TauCeti.Finance.IsFrontier.eq_of_posDef`: for positive definite $`S`, any two frontier
   portfolios of the same mean are equal.
-* `TauCeti.Finance.isFrontier_iff_eq_and_variance_of_posDef`: for positive definite `S` and linearly
-  independent `1` and `μ`, the frontier portfolio of mean `r` in closed form, and its variance
-  `(C r² - 2 B r + A) / D`.
+* {forward}`TauCeti.Finance.isFrontier_iff_eq_and_variance_of_posDef`: for positive definite $`S`
+  and linearly independent $`1` and $`\mu`, the frontier portfolio of mean $`r` in closed form, and
+  its variance $`(C r^2 - 2 B r + A) / D`.
 
 ## References
 
-* Martin Haugh, *Mean-variance optimization and the CAPM*, lecture notes for IEOR E4706,
+* Martin Haugh, _Mean-variance optimization and the CAPM_, lecture notes for IEOR E4706,
   Columbia University (2016), from the author's page
-  (<https://www.columbia.edu/~mh2078/FoundationsFE/MeanVariance-CAPM.pdf>): §1.1, problem (2)
+  ({url}`https://www.columbia.edu/~mh2078/FoundationsFE/MeanVariance-CAPM.pdf`): §1.1, problem (2)
   and Exercise 2, p. 2.
 -/
 
@@ -62,17 +66,17 @@ namespace TauCeti.Finance
 
 variable {ι : Type*} [Fintype ι]
 
-/-- A portfolio of mean `r`: its weights sum to `1` and its mean `μ ⬝ᵥ w` is `r`. The weights
-may be negative (short sales are allowed). -/
+/-- A portfolio of mean {lean}`r`: its weights sum to $`1` and its mean {lean}`μ ⬝ᵥ w` is {lean}`r`.
+The weights may be negative (short sales are allowed). -/
 def IsFeasible (μ : ι → ℝ) (r : ℝ) (w : ι → ℝ) : Prop :=
   ∑ i, w i = 1 ∧ μ ⬝ᵥ w = r
 
-/-- A frontier portfolio of mean `r`: a portfolio of mean `r` whose variance `w ⬝ᵥ S *ᵥ w` is at
-most the variance of each portfolio of mean `r`. -/
+/-- A frontier portfolio of mean {lean}`r`: a portfolio of mean {lean}`r` whose variance
+{lean}`w ⬝ᵥ S *ᵥ w` is at most the variance of each portfolio of mean {lean}`r`. -/
 def IsFrontier (S : Matrix ι ι ℝ) (μ : ι → ℝ) (r : ℝ) (w : ι → ℝ) : Prop :=
   IsFeasible μ r w ∧ ∀ v, IsFeasible μ r v → w ⬝ᵥ S *ᵥ w ≤ v ⬝ᵥ S *ᵥ v
 
-/-- Unfolding lemma for `IsFeasible`. -/
+/-- Unfolding lemma for {name}`IsFeasible`. -/
 @[simp]
 theorem isFeasible_iff {μ : ι → ℝ} {r : ℝ} {w : ι → ℝ} :
     IsFeasible μ r w ↔ ∑ i, w i = 1 ∧ μ ⬝ᵥ w = r :=
@@ -85,32 +89,32 @@ theorem isFrontier_iff_isMinOn {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r : ℝ
       IsFeasible μ r w ∧ IsMinOn (fun v ↦ v ⬝ᵥ S *ᵥ v) {v | IsFeasible μ r v} w :=
   Iff.rfl
 
-/-- The weights of a portfolio sum to `1`. -/
+/-- The weights of a portfolio sum to $`1`. -/
 @[grind →]
 theorem IsFeasible.sum_eq_one {μ : ι → ℝ} {r : ℝ} {w : ι → ℝ} (hw : IsFeasible μ r w) :
     ∑ i, w i = 1 :=
   hw.1
 
-/-- A portfolio of mean `r` has mean `r`. -/
+/-- A portfolio of mean {lean}`r` has mean {lean}`r`. -/
 @[grind →]
 theorem IsFeasible.dotProduct_eq {μ : ι → ℝ} {r : ℝ} {w : ι → ℝ} (hw : IsFeasible μ r w) :
     μ ⬝ᵥ w = r :=
   hw.2
 
-/-- A frontier portfolio of mean `r` has mean `r`. -/
+/-- A frontier portfolio of mean {lean}`r` has mean {lean}`r`. -/
 @[grind →]
 theorem IsFrontier.isFeasible {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r : ℝ} {w : ι → ℝ}
     (hw : IsFrontier S μ r w) : IsFeasible μ r w :=
   hw.1
 
-/-- The variance of a frontier portfolio of mean `r` is at most the variance of each portfolio
-of mean `r`. -/
+/-- The variance of a frontier portfolio of mean {lean}`r` is at most the variance of each portfolio
+of mean {lean}`r`. -/
 theorem IsFrontier.dotProduct_mulVec_le {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r : ℝ} {w v : ι → ℝ}
     (hw : IsFrontier S μ r w) (hv : IsFeasible μ r v) : w ⬝ᵥ S *ᵥ w ≤ v ⬝ᵥ S *ᵥ v :=
   hw.2 v hv
 
 /-- The two linear constraints of a portfolio as one matrix equation, with an arbitrary right
-side `![a, b]`. -/
+side {lean}`![a, b]`. -/
 private theorem constraints_mulVec_eq_iff {μ : ι → ℝ} {a b : ℝ} {w : ι → ℝ} :
     (of ![(1 : ι → ℝ), μ])ᵀᵀ *ᵥ w = ![a, b] ↔ ∑ i, w i = a ∧ μ ⬝ᵥ w = b := by
   rw [transpose_transpose, cons_mulVec, cons_mulVec, empty_mulVec, one_dotProduct]
@@ -121,8 +125,8 @@ private theorem isFeasible_iff_mulVec {μ : ι → ℝ} {r : ℝ} {w : ι → �
     IsFeasible μ r w ↔ (of ![(1 : ι → ℝ), μ])ᵀᵀ *ᵥ w = ![1, r] := by
   rw [isFeasible_iff, constraints_mulVec_eq_iff]
 
-/-- The variance as the function of `Matrix.isMinOn_dotProduct_mulVec_sub_iff` with linear
-term `0`. -/
+/-- The variance as the function of {name}`Matrix.isMinOn_dotProduct_mulVec_sub_iff` with linear
+term $`0`. -/
 private theorem isFrontier_iff_isMinOn_sub {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r : ℝ}
     {w : ι → ℝ} (hw : IsFeasible μ r w) :
     IsFrontier S μ r w ↔ IsMinOn (fun v ↦ v ⬝ᵥ S *ᵥ v - 2 * (v ⬝ᵥ 0))
@@ -130,9 +134,9 @@ private theorem isFrontier_iff_isMinOn_sub {S : Matrix ι ι ℝ} {μ : ι → �
   simp only [isFrontier_iff_isMinOn, dotProduct_zero, mul_zero, sub_zero, ← isFeasible_iff_mulVec,
     hw, true_and]
 
-/-- **Frontier portfolios for a positive semidefinite covariance matrix.** A portfolio `w` of
-mean `r` is a frontier portfolio if and only if `S *ᵥ w = a • 1 + c • μ` for some reals `a`
-and `c`. -/
+/-- *Frontier portfolios for a positive semidefinite covariance matrix.* A portfolio {lean}`w` of
+mean {lean}`r` is a frontier portfolio if and only if $`S w = a \cdot 1 + c \cdot \mu` for some
+reals $`a` and $`c`. -/
 theorem isFrontier_iff {S : Matrix ι ι ℝ} (hS : S.PosSemidef) {μ : ι → ℝ} {r : ℝ}
     {w : ι → ℝ} (hw : IsFeasible μ r w) :
     IsFrontier S μ r w ↔ ∃ a c : ℝ, S *ᵥ w = a • (1 : ι → ℝ) + c • μ := by
@@ -152,8 +156,8 @@ theorem isFrontier_iff {S : Matrix ι ι ℝ} (hS : S.PosSemidef) {μ : ι → �
     simp only [cons_val_zero, cons_val_one, neg_smul]
     abel
 
-/-- **Existence of frontier portfolios.** For a positive semidefinite covariance matrix, a
-frontier portfolio of mean `r` exists when some portfolio has mean `r`. -/
+/-- *Existence of frontier portfolios.* For a positive semidefinite covariance matrix, a
+frontier portfolio of mean {lean}`r` exists when some portfolio has mean {lean}`r`. -/
 theorem exists_isFrontier {S : Matrix ι ι ℝ} (hS : S.PosSemidef) {μ : ι → ℝ} {r : ℝ}
     (h : ∃ v, IsFeasible μ r v) : ∃ w, IsFrontier S μ r w := by
   obtain ⟨v, hv⟩ := h
@@ -163,9 +167,9 @@ theorem exists_isFrontier {S : Matrix ι ι ℝ} (hS : S.PosSemidef) {μ : ι �
   exact ⟨w, (isFrontier_iff_isMinOn_sub hwf).2
     ((hS.isMinOn_dotProduct_mulVec_sub_iff _ _ hw).2 ⟨m, hm⟩)⟩
 
-/-- **Frontier portfolios for an arbitrary matrix.** A portfolio `w` of mean `r` is a frontier
-portfolio if and only if, for each direction `d` with `∑ i, d i = 0` and `μ ⬝ᵥ d = 0`,
-`d ⬝ᵥ (S + Sᵀ) *ᵥ w = 0` and `0 ≤ d ⬝ᵥ S *ᵥ d`. -/
+/-- *Frontier portfolios for an arbitrary matrix.* A portfolio {lean}`w` of mean {lean}`r` is a
+frontier portfolio if and only if, for each direction $`d` with $`\sum_i d(i) = 0` and
+$`\mu \cdot d = 0`, $`d \cdot (S + S^T) w = 0` and $`0 \le d \cdot S d`. -/
 theorem isFrontier_iff_forall {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r : ℝ} {w : ι → ℝ} :
     IsFrontier S μ r w ↔ IsFeasible μ r w ∧ ∀ d, ∑ i, d i = 0 → μ ⬝ᵥ d = 0 →
       d ⬝ᵥ (S + Sᵀ) *ᵥ w = 0 ∧ 0 ≤ d ⬝ᵥ S *ᵥ d := by
@@ -190,8 +194,8 @@ theorem IsFeasible.affineCombination {μ : ι → ℝ} {r₁ r₂ : ℝ} {w₁ w
   · simp [Finset.sum_add_distrib, ← Finset.mul_sum, hs₁, hs₂]
   · simp [hm₁, hm₂]
 
-/-- **The two-fund theorem.** Each affine combination of two frontier portfolios is a frontier
-portfolio for the corresponding affine combination of their means. No hypothesis on `S` is
+/-- *The two-fund theorem.* Each affine combination of two frontier portfolios is a frontier
+portfolio for the corresponding affine combination of their means. No hypothesis on {lean}`S` is
 needed. -/
 theorem isFrontier_affineCombination {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r₁ r₂ : ℝ}
     {w₁ w₂ : ι → ℝ} (h₁ : IsFrontier S μ r₁ w₁) (h₂ : IsFrontier S μ r₂ w₂) (α : ℝ) :
@@ -200,7 +204,7 @@ theorem isFrontier_affineCombination {S : Matrix ι ι ℝ} {μ : ι → ℝ} {r
   refine ⟨h₁.1.affineCombination h₂.1 α, fun d hs hm ↦ ⟨?_, (h₁.2 d hs hm).2⟩⟩
   simp [mulVec_add, mulVec_smul, (h₁.2 d hs hm).1, (h₂.2 d hs hm).1]
 
-/-- **Uniqueness of frontier portfolios.** For a positive definite covariance matrix, two
+/-- *Uniqueness of frontier portfolios.* For a positive definite covariance matrix, two
 frontier portfolios of the same mean are equal. -/
 theorem IsFrontier.eq_of_posDef {S : Matrix ι ι ℝ} (hS : S.PosDef) {μ : ι → ℝ} {r : ℝ}
     {w₁ w₂ : ι → ℝ} (h₁ : IsFrontier S μ r w₁) (h₂ : IsFrontier S μ r w₂) : w₁ = w₂ := by
@@ -218,8 +222,8 @@ theorem IsFrontier.eq_of_posDef {S : Matrix ι ι ℝ} (hS : S.PosDef) {μ : ι 
   rw [star_trivial] at hpos
   linarith
 
-/-- The vector `S⁻¹ *ᵥ (a • 1 + c • μ)` is a frontier portfolio of mean `r` when it satisfies
-the two constraints, written with the entries of `S⁻¹`. -/
+/-- The vector {lean}`S⁻¹ *ᵥ (a • 1 + c • μ)` is a frontier portfolio of mean {lean}`r` when it
+satisfies the two constraints, written with the entries of $`S^{-1}`. -/
 private theorem isFrontier_inv_mulVec [DecidableEq ι] {S : Matrix ι ι ℝ} (hS : S.PosDef)
     {μ : ι → ℝ} {r a c : ℝ}
     (h₁ : a * ((1 : ι → ℝ) ⬝ᵥ S⁻¹ *ᵥ 1) + c * ((1 : ι → ℝ) ⬝ᵥ S⁻¹ *ᵥ μ) = 1)
@@ -236,11 +240,12 @@ private theorem isFrontier_inv_mulVec [DecidableEq ι] {S : Matrix ι ι ℝ} (h
   exact (isFrontier_iff hS.posSemidef hw).2
     ⟨a, c, mulVec_nonsing_inv_mulVec hS.det_pos.ne'.isUnit _⟩
 
-/-- **The nondegenerate mean-variance frontier.** Let `S` be positive definite and let `1` and
-`μ` be linearly independent. With `A = μ ⬝ᵥ S⁻¹ *ᵥ μ`, `B = 1 ⬝ᵥ S⁻¹ *ᵥ μ`,
-`C = 1 ⬝ᵥ S⁻¹ *ᵥ 1` and `D = A C - B²`, a vector `w` is a frontier portfolio of mean `r` if and
-only if `w = S⁻¹ *ᵥ (((A - B r) / D) • 1 + ((C r - B) / D) • μ)`, and its variance is then
-`(C r² - 2 B r + A) / D`. -/
+/-- *The nondegenerate mean-variance frontier.* Let {lean}`S` be positive definite and let $`1` and
+{lean}`μ` be linearly independent. With $`A = \mu \cdot S^{-1} \mu`, $`B = 1 \cdot S^{-1} \mu`,
+$`C = 1 \cdot S^{-1} 1` and $`D = A C - B^2`, a vector {lean}`w` is a frontier portfolio of mean
+{lean}`r` if and only if
+$`w = S^{-1} \left(\frac{A - B r}{D} \cdot 1 + \frac{C r - B}{D} \cdot \mu\right)`, and its variance
+is then $`(C r^2 - 2 B r + A) / D`. -/
 theorem isFrontier_iff_eq_and_variance_of_posDef [DecidableEq ι] {S : Matrix ι ι ℝ} (hS : S.PosDef)
     {μ : ι → ℝ} (hind : LinearIndependent ℝ ![(1 : ι → ℝ), μ]) (r : ℝ) (w : ι → ℝ) :
     let A := μ ⬝ᵥ (S⁻¹ *ᵥ μ)

@@ -8,45 +8,54 @@ module
 public import Mathlib.MeasureTheory.Measure.LevyConvergence
 public import TauCeti.Probability.Distributions.CompoundPoisson.InfinitelyDivisible
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of infinitely divisible laws and the compound Poisson approximation
 
-Let `μ` be an infinitely divisible law on `ℝ` with distinguished logarithm
-`ψ = distLog (charFun μ)`. A probability `n`-th root `ν` of `μ`, `n ≥ 1`, has characteristic
-function `exp (ψ / n)` (`TauCeti.IsInfinitelyDivisible.charFun_root`), so it is unique. If
-`ν n` is the `n`-th root of `μ` for every `n ≥ 1`, then `n (φ_{ν n}(t) - 1) = n (e^{ψ(t)/n} - 1)`
-tends to `ψ(t)`, and `exp (n (φ_{ν n}(t) - 1))` tends to `φ_μ(t)`. The latter is the
-characteristic function of the compound Poisson law with rate `n` and jump law `ν n`, that is,
-with jump measure `n • ν n`, and Lévy's continuity theorem makes `μ` the weak limit of these
-compound Poisson laws.
+Let $`\mu` be an infinitely divisible law on $`\mathbb{R}` with distinguished logarithm
+$`\psi = \operatorname{distLog}(\operatorname{charFun}(\mu))`. A probability $`n`-th root $`\nu` of
+$`\mu`, $`n \ge 1`, has characteristic function $`\exp (\psi / n)`
+({name}`TauCeti.IsInfinitelyDivisible.charFun_root`), so it is unique. If $`\nu n` is the $`n`-th
+root of $`\mu` for every $`n \ge 1`, then $`n (\varphi_{\nu n}(t) - 1) = n (e^{\psi(t)/n} - 1)`
+tends to $`\psi(t)`, and $`\exp (n (\varphi_{\nu n}(t) - 1))` tends to $`\varphi_{\mu}(t)`. The
+latter is the characteristic function of the compound Poisson law with rate $`n` and jump law
+$`\nu n`, that is, with jump measure $`n \cdot \nu n`, and Lévy's continuity theorem makes $`\mu`
+the weak limit of these compound Poisson laws.
 
 ## Main results
 
-* `TauCeti.IsInfinitelyDivisible.eq_of_iidSumLaw_eq`: an infinitely divisible law on `ℝ` has at
-  most one probability `n`-th root, for every `n ≥ 1`.
-* `TauCeti.IsInfinitelyDivisible.tendstoLocallyUniformly_mul_charFun_root_sub_one`: for the roots
-  `ν n` of `μ`, `n (φ_{ν n} - 1) → distLog (charFun μ)` locally uniformly.
-* `TauCeti.IsInfinitelyDivisible.tendsto_mul_charFun_root_sub_one`: in particular
-  `n (φ_{ν n}(t) - 1) → distLog (charFun μ) t` for every `t`.
-* `TauCeti.IsInfinitelyDivisible.tendsto_exp_charFun_root`: for the roots `ν n` of `μ`,
-  `exp (n (φ_{ν n}(t) - 1)) → φ_μ(t)`.
-* `TauCeti.IsInfinitelyDivisible.tendsto_compoundPoissonMeasure_root`: an infinitely divisible
-  law on `ℝ` is the weak limit of the compound Poisson laws with rate `n` and jump law its
-  `n`-th root.
+* {forward}`TauCeti.IsInfinitelyDivisible.eq_of_iidSumLaw_eq`: an infinitely divisible law on
+  $`\mathbb{R}` has at most one probability $`n`-th root, for every $`n \ge 1`.
+* {forward}`TauCeti.IsInfinitelyDivisible.tendstoLocallyUniformly_mul_charFun_root_sub_one`: for the
+  roots $`\nu n` of $`\mu`,
+  $`n (\varphi_{\nu n} - 1) \to \operatorname{distLog}(\operatorname{charFun}(\mu))` locally
+  uniformly.
+* {forward}`TauCeti.IsInfinitelyDivisible.tendsto_mul_charFun_root_sub_one`: in particular
+  $`n (\varphi_{\nu n}(t) - 1) \to \operatorname{distLog}(\operatorname{charFun}(\mu))(t)` for every
+  $`t`.
+* {forward}`TauCeti.IsInfinitelyDivisible.tendsto_exp_charFun_root`: for the roots $`\nu n` of
+  $`\mu`, $`\exp (n (\varphi_{\nu n}(t) - 1)) \to \varphi_{\mu}(t)`.
+* {forward}`TauCeti.IsInfinitelyDivisible.tendsto_compoundPoissonMeasure_root`: an infinitely
+  divisible law on $`\mathbb{R}` is the weak limit of the compound Poisson laws with rate $`n` and
+  jump law its $`n`-th root.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Theorems 16.5 and 16.6, p. 370.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Probability Theory and Stochastic
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Probability Theory and Stochastic
   Modelling 99, Springer, 2021, Corollary 7.4, p. 150.
 
-The limits are the route of `CKMA/Probability/InfinitelyDivisible/CharRoot.lean`
-(`charFun_convolutionRoot`) and `CKMA/Probability/InfinitelyDivisible/Existence.lean`
-(`tendsto_natCast_mul_charFun_sub_one`) of B. Braams, `lean-CKMA`,
-<https://github.com/bjbraams/lean-CKMA>, which works with convolution powers and its own
-logarithm of the characteristic function.
+The limits are the route of
+[CKMA/Probability/InfinitelyDivisible/CharRoot.lean](https://github.com/bjbraams/lean-CKMA/blob/HEAD/CKMA/Probability/InfinitelyDivisible/CharRoot.lean)
+(its lemma giving the characteristic function of the $`n`-th root) and
+[CKMA/Probability/InfinitelyDivisible/Existence.lean](https://github.com/bjbraams/lean-CKMA/blob/HEAD/CKMA/Probability/InfinitelyDivisible/Existence.lean)
+(its lemma on the limit of $`n (\varphi_{\mu^{1/n}}(t) - 1)`) of B. Braams,
+[lean-CKMA](https://github.com/bjbraams/lean-CKMA), {url}`https://github.com/bjbraams/lean-CKMA`,
+which works with convolution powers and its own logarithm of the characteristic function.
 -/
 
 public section
@@ -59,16 +68,17 @@ namespace TauCeti
 
 open Probability
 
-/-- **Uniqueness of roots.** An infinitely divisible law on `ℝ` has at most one probability
-`n`-th root for every `n ≥ 1`. -/
+/-- *Uniqueness of roots.* An infinitely divisible law on $`\mathbb{R}` has at most one probability
+{lean}`n`-th root for every $`n \ge 1`. -/
 theorem IsInfinitelyDivisible.eq_of_iidSumLaw_eq {μ ν ν' : Measure ℝ}
     (hμ : IsInfinitelyDivisible μ) [IsProbabilityMeasure ν] [IsProbabilityMeasure ν'] {n : ℕ}
     (hn : 0 < n) (hν : iidSumLaw ν n = μ) (hν' : iidSumLaw ν' n = μ) : ν = ν' :=
   Measure.ext_of_charFun <| funext fun t ↦ by
     rw [hμ.charFun_root hn hν, hμ.charFun_root hn hν']
 
-/-- If the probability law `ν n` on `ℝ` is an `n`-th root of `μ` for every `n ≥ 1`, then
-`n (φ_{ν n} - 1)` tends to the distinguished logarithm of `φ_μ` locally uniformly. -/
+/-- If the probability law $`\nu n` on $`\mathbb{R}` is an $`n`-th root of {lean}`μ` for every
+$`n \ge 1`, then $`n (\varphi_{\nu n} - 1)` tends to the distinguished logarithm of $`\varphi_{\mu}`
+locally uniformly. -/
 theorem IsInfinitelyDivisible.tendstoLocallyUniformly_mul_charFun_root_sub_one {μ : Measure ℝ}
     {ν : ℕ → Measure ℝ} [∀ n, IsProbabilityMeasure (ν n)]
     (hν : ∀ n, 0 < n → iidSumLaw (ν n) n = μ) :
@@ -106,18 +116,18 @@ theorem IsInfinitelyDivisible.tendstoLocallyUniformly_mul_charFun_root_sub_one {
         rw [div_lt_iff₀ hN, mul_comm]
         exact (div_lt_iff₀ hε).1 (Nat.lt_of_ceil_lt hn2)
 
-/-- If the probability law `ν n` on `ℝ` is an `n`-th root of `μ` for every `n ≥ 1`, so that `μ`
-is infinitely divisible, then `n (φ_{ν n}(t) - 1)` tends to the distinguished logarithm of `φ_μ`
-at `t`. -/
+/-- If the probability law $`\nu n` on $`\mathbb{R}` is an $`n`-th root of {lean}`μ` for every
+$`n \ge 1`, so that {lean}`μ` is infinitely divisible, then $`n (\varphi_{\nu n}(t) - 1)` tends to
+the distinguished logarithm of $`\varphi_{\mu}` at {lean}`t`. -/
 theorem IsInfinitelyDivisible.tendsto_mul_charFun_root_sub_one {μ : Measure ℝ}
     {ν : ℕ → Measure ℝ} [∀ n, IsProbabilityMeasure (ν n)]
     (hν : ∀ n, 0 < n → iidSumLaw (ν n) n = μ) (t : ℝ) :
     Tendsto (fun n : ℕ ↦ n * (charFun (ν n) t - 1)) atTop (𝓝 (distLog (charFun μ) t)) :=
   (tendstoLocallyUniformly_mul_charFun_root_sub_one hν).tendsto_at t
 
-/-- **Compound Poisson approximation.** If the probability law `ν n` on `ℝ` is an `n`-th root of
-`μ` for every `n ≥ 1`, so that `μ` is infinitely divisible, then `exp (n (φ_{ν n}(t) - 1))`
-tends to `φ_μ(t)`. -/
+/-- *Compound Poisson approximation.* If the probability law $`\nu n` on $`\mathbb{R}` is an $`n`-th
+root of {lean}`μ` for every $`n \ge 1`, so that {lean}`μ` is infinitely divisible, then
+$`\exp (n (\varphi_{\nu n}(t) - 1))` tends to $`\varphi_{\mu}(t)`. -/
 theorem IsInfinitelyDivisible.tendsto_exp_charFun_root {μ : Measure ℝ}
     {ν : ℕ → Measure ℝ} [∀ n, IsProbabilityMeasure (ν n)]
     (hν : ∀ n, 0 < n → iidSumLaw (ν n) n = μ) (t : ℝ) :
@@ -127,10 +137,10 @@ theorem IsInfinitelyDivisible.tendsto_exp_charFun_root {μ : Measure ℝ}
   rw [← cexp_distLog continuous_charFun_of_opensMeasurableSpace (by simp) hμ.charFun_ne_zero t]
   exact (tendsto_mul_charFun_root_sub_one hν t).cexp
 
-/-- **Compound Poisson approximation of laws.** If the probability law `ν n` on `ℝ` is an `n`-th
-root of `μ` for every `n ≥ 1`, so that `μ` is infinitely divisible, then `μ` is the weak limit
-of the compound Poisson laws with rate `n` and jump law `ν n`, that is, with jump measure
-`n • ν n`. -/
+/-- *Compound Poisson approximation of laws.* If the probability law $`\nu n` on $`\mathbb{R}` is an
+$`n`-th root of {lean}`μ` for every $`n \ge 1`, so that {lean}`μ` is infinitely divisible, then
+{lean}`μ` is the weak limit of the compound Poisson laws with rate $`n` and jump law $`\nu n`, that
+is, with jump measure $`n \cdot \nu n`. -/
 theorem IsInfinitelyDivisible.tendsto_compoundPoissonMeasure_root {μ : ProbabilityMeasure ℝ}
     {ν : ℕ → ProbabilityMeasure ℝ} (hν : ∀ n, 0 < n → iidSumLaw (ν n : Measure ℝ) n = μ) :
     Tendsto (β := ProbabilityMeasure ℝ)

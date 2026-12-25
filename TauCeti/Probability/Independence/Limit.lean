@@ -8,18 +8,21 @@ module
 public import Mathlib.Probability.Independence.BoundedContinuousFunction
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of an almost sure limit
 
 Independence from a fixed sigma-algebra is preserved under almost sure limits along a countably
 generated nontrivial filter, both for stochastic processes
-(`ProbabilityTheory.indep_comap_process_of_ae_tendsto`) and for single random variables
-(`ProbabilityTheory.indep_comap_of_ae_tendsto`). Using product bounded continuous test functions
-makes the process-level limit work for an arbitrary index type without moment assumptions, without
-second countability of the target spaces, and without `HasOuterApproxClosed` on product spaces. In
-particular, it allows future increments of a right-continuous process to remain independent after
-right-continuation of its filtration.
+({forward}`ProbabilityTheory.indep_comap_process_of_ae_tendsto`) and for single random variables
+({forward}`ProbabilityTheory.indep_comap_of_ae_tendsto`). Using product bounded continuous test
+functions makes the process-level limit work for an arbitrary index type without moment assumptions,
+without second countability of the target spaces, and without {name}`HasOuterApproxClosed` on
+product spaces. In particular, it allows future increments of a right-continuous process to remain
+independent after right-continuation of its filtration.
 -/
 
 public section
@@ -31,12 +34,12 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsZeroOrProbabilityMeasure P]
 
-/-- An almost sure coordinatewise limit along a countably generated nontrivial filter of
-stochastic processes eventually independent of a fixed sigma-algebra `m ≤ mΩ` under a zero or
-probability measure, taking values in Borel spaces with outer closed approximation, is independent
-of `m` provided the coordinates of the approximating processes are eventually a.e. measurable and
-those of the limit are a.e. measurable. Neither moments of the random variables nor second
-countability of the target spaces are required. -/
+/-- An almost sure coordinatewise limit along a countably generated nontrivial filter of stochastic
+processes eventually independent of a fixed sigma-algebra {lean}`m ≤ mΩ` under a zero or probability
+measure, taking values in Borel spaces with outer closed approximation, is independent of {lean}`m`
+provided the coordinates of the approximating processes are eventually a.e. measurable and those of
+the limit are a.e. measurable. Neither moments of the random variables nor second countability of
+the target spaces are required. -/
 theorem indep_comap_process_of_ae_tendsto {ι S : Type*} {E : S → Type*}
     [∀ s, TopologicalSpace (E s)] [∀ s, MeasurableSpace (E s)] [∀ s, BorelSpace (E s)]
     [∀ s, HasOuterApproxClosed (E s)] {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated]

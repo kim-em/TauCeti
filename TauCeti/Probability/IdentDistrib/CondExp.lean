@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.IdentDistrib.Conditional
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Indicator
 
+set_option doc.verso true
+
 /-!
 # Conditional laws and conditional probabilities
 
@@ -20,7 +22,7 @@ independence, which is expressed by products of conditional probabilities.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, pp. 321–328.
 -/
 

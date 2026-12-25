@@ -14,10 +14,12 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cylinder
 import TauCeti.Probability.Gibbs.Tail
 import TauCeti.Probability.Martingale.Convergence
 
+set_option doc.verso true
+
 /-!
 # Almost-sure limits of finite-volume Gibbs kernels
 
-Let `γ` be a specification on a subshift `X`. For a Gibbs measure `μ`, the finite-volume
+Let $`\gamma` be a specification on a subshift $`X`. For a Gibbs measure $`\mu`, the finite-volume
 kernels along an increasing exhaustion give the conditional probability of each measurable
 event given the tail σ-algebra in the almost-sure limit. For an extreme Gibbs probability
 measure, tail triviality makes this limit the unconditional probability of the event. For a
@@ -27,7 +29,7 @@ weakly almost surely to the regular conditional law given the tail.
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Theorem 6.63, p. 307.
 -/
 
@@ -117,7 +119,7 @@ theorem ae_tendsto_kernel_apply_of_mem_extremePoints [Countable I]
   rw [hω] at hlim
   exact (ENNReal.tendsto_toReal_iff (fun _ => measure_ne_top _ _) (measure_ne_top μ A)).1 hlim
 
-/-- **Extreme Gibbs measures are limits.** For a finite alphabet, along any increasing exhaustion
+/-- *Extreme Gibbs measures are limits.* For a finite alphabet, along any increasing exhaustion
 the finite-volume kernels converge to an extreme Gibbs probability measure on all cylinder
 events simultaneously for almost every boundary configuration. -/
 theorem ae_forall_tendsto_kernel_cylinder_of_mem_extremePoints [Countable I] [Finite S]

@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.DiscreteTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete markets
 
-A discrete-time market is complete up to the horizon `T` when every `ℱ T`-measurable claim
-is, almost surely, a constant initial capital plus the terminal gains of adapted holdings.
-The initial capital is a real number, not an `ℱ 0`-measurable function: with a nontrivial
-`ℱ 0` this is stronger than replication from `ℱ 0`-measurable wealth.
+A discrete-time market is complete up to the horizon $`T` when every $`\mathcal{F} T`-measurable
+claim is, almost surely, a constant initial capital plus the terminal gains of adapted holdings. The
+initial capital is a real number, not an $`\mathcal{F} 0`-measurable function: with a nontrivial
+$`\mathcal{F} 0` this is stronger than replication from $`\mathcal{F} 0`-measurable wealth.
 
 ## Main definitions
 
-* `TauCeti.Finance.IsCompleteMarket`: every claim known at the horizon is replicated almost
+* {forward}`TauCeti.Finance.IsCompleteMarket`: every claim known at the horizon is replicated almost
   surely from a constant initial capital.
 
 ## Main results
 
-* `TauCeti.Finance.IsCompleteMarket.of_absolutelyContinuous`: completeness passes from `P` to
-  any `Q ≪ P`, a measure with at least the null sets of `P`.
-* `TauCeti.Finance.isCompleteMarket_iff_of_absolutelyContinuous`: completeness depends only on
-  the null sets of the reference measure.
-* `TauCeti.Finance.not_isCompleteMarket_two_point`: with no trading time, a claim that differs
-  between two charged states is not attainable at a constant price.
+* {forward}`TauCeti.Finance.IsCompleteMarket.of_absolutelyContinuous`: completeness passes from $`P`
+  to any $`Q \ll P`, a measure with at least the null sets of $`P`.
+* {forward}`TauCeti.Finance.isCompleteMarket_iff_of_absolutelyContinuous`: completeness depends only
+  on the null sets of the reference measure.
+* {forward}`TauCeti.Finance.not_isCompleteMarket_two_point`: with no trading time, a claim that
+  differs between two charged states is not attainable at a constant price.
 
 ## References
 
-* Christa Cuchiero, *Mathematical Finance in discrete time*, lecture notes, University of
+* Christa Cuchiero, _Mathematical Finance in discrete time_, lecture notes, University of
   Vienna, June 2016, Definition 2.3.1.
 -/
 
@@ -49,8 +52,8 @@ section Complete
 
 variable {mΩ : MeasurableSpace Ω}
 
-/-- Completeness up to the horizon `T`: every `ℱ T`-measurable claim equals, almost surely,
-a constant initial capital plus the terminal gains of adapted holdings. -/
+/-- Completeness up to the horizon {lean}`T`: every {lean}`ℱ T`-measurable claim equals, almost
+surely, a constant initial capital plus the terminal gains of adapted holdings. -/
 def IsCompleteMarket (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → Fin d → ℝ)
     (T : ℕ) : Prop :=
   ∀ f : Ω → ℝ, StronglyMeasurable[ℱ T] f →
@@ -64,7 +67,7 @@ theorem isCompleteMarket_def {P : Measure Ω} {ℱ : Filtration ℕ mΩ} {X : �
       ∃ a : ℝ, ∃ H : ℕ → Ω → Fin d → ℝ, StronglyAdapted ℱ H ∧
         f =ᵐ[P] fun ω ↦ a + gains X H T ω := Iff.rfl
 
-/-- A replication almost surely under `P` is one almost surely under every `Q ≪ P`. -/
+/-- A replication almost surely under {lean}`P` is one almost surely under every $`Q \ll P`. -/
 theorem IsCompleteMarket.of_absolutelyContinuous {P Q : Measure Ω} {ℱ : Filtration ℕ mΩ}
     {X : ℕ → Ω → Fin d → ℝ} {T : ℕ} (h : IsCompleteMarket P ℱ X T) (hQP : Q ≪ P) :
     IsCompleteMarket Q ℱ X T := fun f hf ↦ by
@@ -88,8 +91,8 @@ end Complete
 /-! ### The price is a constant -/
 
 /-- With no trading period, a claim that takes different values on two charged states is not
-attainable from a constant capital, even when `ℱ 0` reveals the state. An `ℱ 0`-measurable
-initial capital would replicate it. -/
+attainable from a constant capital, even when {lean}`ℱ 0` reveals the state. An
+{lean}`ℱ 0`-measurable initial capital would replicate it. -/
 theorem not_isCompleteMarket_two_point {P : Measure Bool}
     {ℱ : Filtration ℕ (inferInstance : MeasurableSpace Bool)}
     (hℱ : MeasurableSet[ℱ 0] {true}) (hu : P {true} ≠ 0) (hd : P {false} ≠ 0)

@@ -10,35 +10,42 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Martingale.MaximalInequality.Basic
 import TauCeti.Probability.Ruin.ExponentialMartingale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal Chernoff bound for independent sums
 
-Let `X 0, X 1, …` be independent real random variables and
-`S k = TauCeti.Probability.partialSum X k = ∑ i < k, X i` their partial sums. For `t ≥ 0`,
-the process `exp (t S k) / ∏ i < k, E[exp (t X i)]` is a mean-one martingale for the natural
-filtration of the walk (`TauCeti.Probability.martingale_exp_mul_sum_div_prod_mgf`), so Doob's
-maximal inequality bounds the probability that some partial sum `S k`, `k ≤ n`, reaches `ε` by
-`exp (-t ε)` times any bound `B` on the partial products `∏ i < k, E[exp (t X i)]`, `k ≤ n`.
-When every factor is at most `1`, as for the increments in Lundberg's inequality, one may take
-`B = 1`. When every factor is at least `1`, as by Jensen's inequality for summands with
-`E[X i] ≥ 0`, the products increase, and the bound is the Chernoff bound for the last partial sum
-alone: `P(∃ k ≤ n, ε ≤ S k) ≤ exp (-t ε) E[exp (t S n)]`. Apart from the independence of the
-whole family, this maximal Chernoff bound constrains only the summands `X i` with `i < n`: the
-others need not even be measurable.
+Let $`X 0, X 1, \ldots` be independent real random variables and
+$`S(k) = \sum_{i < k} X(i)` their partial sums ({name}`TauCeti.Probability.partialSum`). For
+$`t \ge 0`, the process $`\exp(t S(k)) / \prod_{i < k} E[\exp(t X(i))]` is a mean-one
+martingale for the natural filtration of the walk
+({name}`TauCeti.Probability.martingale_exp_mul_sum_div_prod_mgf`), so Doob's
+maximal inequality bounds the probability that some partial sum $`S(k)`, $`k \le n`, reaches
+$`\varepsilon` by $`\exp(-t(\varepsilon))` times any bound $`B` on the partial products
+$`\prod_{i < k} E[\exp(t X(i))]`, $`k \le n`. When every factor is at most $`1`, as for the
+increments in Lundberg's inequality, one may take $`B = 1`. When every factor is at least $`1`, as
+by Jensen's inequality for summands with $`E[X i] \ge 0`, the products increase, and the bound is
+the Chernoff bound for the last partial sum alone:
+$`P(\exists k \le n, \varepsilon \le S(k)) \le \exp(-t \varepsilon) E[\exp(t S(n))]`. Apart from the
+independence of the whole family, this maximal Chernoff bound constrains only the summands $`X(i)`
+with $`i < n`: the others need not even be measurable.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_of_prod_mgf_le`:
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_of_prod_mgf_le`:
   Doob's inequality for the exponential martingale,
-  `P(∃ k ≤ n, ε ≤ S k) ≤ exp (-t ε) B` when `∏ i < k, E[exp (t X i)] ≤ B` for all `k ≤ n`;
-* `ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_mgf`: the maximal
-  Chernoff bound `P(∃ k ≤ n, ε ≤ S k) ≤ exp (-t ε) E[exp (t S n)]` for `t ≥ 0` and
-  `E[exp (t X i)] ≥ 1`.
+  $`P(\exists k \le n, \varepsilon \le S(k)) \le \exp(-t \varepsilon) B` when
+  $`\prod_{i < k} E[\exp(t X(i))] \le B` for all $`k \le n`;
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_mgf`: the
+  maximal Chernoff bound
+  $`P(\exists k \le n, \varepsilon \le S(k)) \le \exp(-t \varepsilon) E[\exp(t S(n))]` for
+  $`t \ge 0` and $`E[\exp(t(X, i))] \ge 1`.
 
 ## References
 
-* A. Kolmogoroff, *Über das Gesetz des iterierten Logarithmus*, Mathematische Annalen 101 (1929),
+* A. Kolmogoroff, _Über das Gesetz des iterierten Logarithmus_, Mathematische Annalen 101 (1929),
   126–135, §2, pp. 132–133, where his Hilfssatz V plays the role of Doob's maximal inequality.
 -/
 
@@ -53,12 +60,12 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {X : ℕ → Ω → ℝ}
 
-/-- **Doob's inequality for the exponential martingale of an independent sum.** Let `X` be a
-measurable independent family with every `exp (t X i)` integrable, where `0 ≤ t`, and let
-`B` bound the partial products `∏ i < k, E[exp (t X i)]` for `k ≤ n`. Then the probability that
-some partial sum `S k` with `k ≤ n` reaches `ε` is at most `exp (-t ε) B`. This is Doob's maximal
-inequality for the mean-one martingale `exp (t S k) / ∏ i < k, E[exp (t X i)]` at the level
-`exp (t ε) / B`. -/
+/-- *Doob's inequality for the exponential martingale of an independent sum.* Let {lean}`X` be a
+measurable independent family with every $`\exp(t(X, i))` integrable, where $`0 \le t`, and let
+{lean}`B` bound the partial products $`\prod_{i < k} E[\exp(t X(i))]` for $`k \le n`. Then the
+probability that some partial sum $`S(k)` with $`k \le n` reaches {lean}`ε` is at most
+$`\exp(-t(\varepsilon), B)`. This is Doob's maximal inequality for the mean-one martingale
+$`\exp(t S(k)) / \prod_{i < k} E[\exp(t X(i))]` at the level $`\exp(t(\varepsilon)) / B`. -/
 theorem measureReal_exists_partialSum_ge_le_exp_mul_of_prod_mgf_le (h_indep : iIndepFun X μ)
     (hXm : ∀ i, Measurable (X i)) {t : ℝ} (hexp : ∀ i, Integrable (fun ω ↦ exp (t * X i ω)) μ)
     (ht : 0 ≤ t) {n : ℕ} {B : ℝ} (hB : ∀ k ≤ n, ∏ i ∈ Finset.range k, mgf (X i) μ t ≤ B)
@@ -101,11 +108,11 @@ theorem measureReal_exists_partialSum_ge_le_exp_mul_of_prod_mgf_le (h_indep : iI
         simp only [c, neg_mul, exp_neg]
         field_simp
 
-/-- **The maximal Chernoff bound for independent sums.** Let `X` be an independent family,
-`n : ℕ` and `0 ≤ t`, and suppose that `1 ≤ E[exp (t X i)]` for every `i < n`, as holds by
-Jensen's inequality when `0 ≤ E[X i]`. Then the probability that some partial sum
-`S k = ∑ i < k, X i` with `k ≤ n` reaches `ε` is at most the Chernoff bound for `S n`:
-`P(∃ k ≤ n, ε ≤ S k) ≤ exp (-t ε) E[exp (t S n)]`. -/
+/-- *The maximal Chernoff bound for independent sums.* Let {lean}`X` be an independent family,
+$`n : \mathbb{N}` and $`0 \le t`, and suppose that $`1 \le E[\exp(t(X, i))]` for every $`i < n`, as
+holds by Jensen's inequality when $`0 \le E[X i]`. Then the probability that some partial sum
+$`S(k) = \sum_{i < k} X(i)` with $`k \le n` reaches {lean}`ε` is at most the Chernoff bound for
+$`S(n)`: $`P(\exists k \le n, \varepsilon \le S(k)) \le \exp(-t \varepsilon) E[\exp(t S(n))]`. -/
 theorem measureReal_exists_partialSum_ge_le_exp_mul_mgf (h_indep : iIndepFun X μ) {n : ℕ}
     {t : ℝ} (hmgf : ∀ i < n, 1 ≤ mgf (X i) μ t) (ht : 0 ≤ t) (ε : ℝ) :
     μ.real {ω | ∃ k ≤ n, ε ≤ partialSum X k ω} ≤ exp (-t * ε) * mgf (partialSum X n) μ t := by

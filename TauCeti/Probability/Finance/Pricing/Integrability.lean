@@ -10,22 +10,27 @@ public import TauCeti.MeasureTheory.Function.LocallyIntegrable
 public import TauCeti.Probability.Finance.WeightedLogSpot
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial-growth delta hedges on the full time horizon
 
-For a classical price `C(s,t)`, a uniform bound on `|C| + |s C_s|` by `A (1 + s^p)`
+For a classical price $`C(s,t)`, a uniform bound on $`|C| + |s C_s|` by $`A (1 + s^p)`
 controls both the price and the stock exposure along a positive continuous path up to
-maturity. Both belong to every time `Lᵖ`, including `L∞`, before maturity, even if
-`C_s` has no limit at maturity. The growth exponent may be any real number: positivity
+maturity. Both belong to every time $`L^p`, including $`L^\infty`, before maturity, even if
+$`C_s` has no limit at maturity. The growth exponent may be any real number: positivity
 on the closed horizon also bounds negative powers of the stock.
 
-Consequently the delta hedge has absolutely integrable stock drift and bond gains,
-and square-integrable stock diffusion, as soon as the stock coefficients have the
-corresponding time integrability. The bond price cancels from its gains coefficient,
-so it need only be nonzero, not continuous or bounded away from zero. Specializing to
-`weightedLogSpotPrice u` (`p = 1`, `A = 2 ‖u‖`) gives the corresponding pathwise `Lᵖ`
-and delta-hedge integrability bounds for any `u ∈ ParabolicC2HolderSpace α ℝ ℝ ht`.
+Consequently the delta hedge has absolutely integrable stock drift and bond gains, and
+square-integrable stock diffusion, as soon as the stock coefficients have the corresponding time
+integrability. The bond price cancels from its gains coefficient, so it need only be nonzero, not
+continuous or bounded away from zero. Specializing to
+{forward_lean (ns := TauCeti.Finance)}`weightedLogSpotPrice u` ($`p = 1`, $`A = 2 \|u\|`) gives the
+corresponding pathwise $`L^p` and delta-hedge integrability bounds for any $`u` in
+{name (full := TauCeti.ParabolicC2HolderSpace)}`ParabolicC2HolderSpace` with exponent $`\alpha`,
+real space and values, over a time interval $`a < b`.
 
 These are pathwise integrability inputs to a verification theorem. They do not assert
 predictability, stochastic integration, self-financing, or a true-martingale property.
@@ -35,7 +40,7 @@ is omitted, and no derivative or price value at that endpoint is used.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §4.5 and §6.4.
 -/
 
@@ -54,7 +59,7 @@ section PolynomialGrowth
 variable {C : ℝ → ℝ → ℝ} {S β μ σ r : ℝ → ℝ} {a T A p : ℝ}
 
 /-- A uniform polynomial-growth bound on the price and its delta exposure gives every
-finite-horizon time `Lᵖ` bound along a positive continuous stock path. Continuity of the
+finite-horizon time $`L^p` bound along a positive continuous stock path. Continuity of the
 price and its spot derivative is required only strictly before maturity. -/
 theorem memLp_price_path_and_delta_exposure_of_growth
     (hC : ContinuousOn (Function.uncurry C) (Ioi 0 ×ˢ Ico a T))
@@ -92,8 +97,8 @@ theorem memLp_price_path_and_delta_exposure_of_growth
 
 /-- The polynomial-growth delta hedge has integrable stock drift and bond gains and
 square-integrable stock diffusion on the full horizon before maturity. Only the actual
-coefficient integrability is assumed: the drift and rate may be merely time `L¹`, and
-the volatility merely time `L²`. The nonvanishing bond need not be measurable, since
+coefficient integrability is assumed: the drift and rate may be merely time $`L^1`, and
+the volatility merely time $`L^2`. The nonvanishing bond need not be measurable, since
 its value cancels from the bond gains. -/
 theorem integrable_delta_hedge_gains_of_growth
     (hC : ContinuousOn (Function.uncurry C) (Ioi 0 ×ˢ Ico a T))
@@ -138,8 +143,9 @@ private theorem weightedLogSpotPrice_growth_hypotheses (u : ParabolicC2HolderSpa
     fun _ hs t _ ↦ by
       simpa only [rpow_one] using abs_weightedLogSpotPrice_add_abs_mul_deriv_le u hs.le t⟩
 
-/-- Along any positive continuous stock trajectory on `[t₀, t₁]`, both `weightedLogSpotPrice u`
-and its dollar delta exposure belong to every `L^q` on `[t₀, t₁)` (including `q = ∞`). -/
+/-- Along any positive continuous stock trajectory on $`[t_0, t_1]`, both
+{lean}`weightedLogSpotPrice u` and its dollar delta exposure belong to every $`L^q` on $`[t_0, t_1)`
+(including $`q = \infty`). -/
 theorem memLp_price_path_and_delta_exposure_weightedLogSpotPrice
     (u : ParabolicC2HolderSpace α ℝ ℝ ht) {S : ℝ → ℝ}
     (hS : ContinuousOn S (Icc t₀ t₁)) (hpos : ∀ t ∈ Icc t₀ t₁, 0 < S t) (q : ℝ≥0∞) :
@@ -150,7 +156,7 @@ theorem memLp_price_path_and_delta_exposure_weightedLogSpotPrice
   exact memLp_price_path_and_delta_exposure_of_growth hC hCs hgrowth hS hpos q
 
 /-- Pathwise time-integrability of the stock drift, stock diffusion, and bond gains of the delta
-hedge built from any `u : ParabolicC2HolderSpace α ℝ ℝ ht`. -/
+hedge built from any {lean}`u : ParabolicC2HolderSpace α ℝ ℝ ht`. -/
 theorem integrable_delta_hedge_gains_weightedLogSpotPrice
     (u : ParabolicC2HolderSpace α ℝ ℝ ht) {S β μ σ r : ℝ → ℝ}
     (hS : ContinuousOn S (Icc t₀ t₁)) (hpos : ∀ t ∈ Icc t₀ t₁, 0 < S t)

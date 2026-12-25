@@ -10,17 +10,20 @@ public import TauCeti.Probability.GaussianMarkov.Canonical
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaussian conditioning on additive noise in canonical form
 
-With independent Gaussian noise of precision `R`, observing `X + E = y` updates the prior
-precision `Q` to `Q + R` and the canonical linear term `b` to `b + R *ᵥ y`.
-The update follows from `condDistrib_gaussianCanonical` for the joint Gaussian vector
-`(X, X + E)`.
+With independent Gaussian noise of precision $`R`, observing $`X + E = y` updates the prior
+precision $`Q` to $`Q + R` and the canonical linear term $`b` to $`b + R y`. The update follows
+from
+{name (full := TauCeti.Probability.condDistrib_gaussianCanonical)}`condDistrib_gaussianCanonical`
+for the joint Gaussian vector $`(X, X + E)`.
 
 ## References
 
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Lemma 2.2, p. 28.
 -/
 
@@ -118,9 +121,9 @@ private theorem hasLaw_prior_observation (b : ι → ℝ) (hQ : Q.PosDef) (hR : 
   funext ω
   simp [L, Matrix.toLpLin_toLp, fromBlocks_mulVec, Function.comp_def, Pi.add_apply]
 
-/-- If `X` has canonical parameters `(b, Q)` and `E` is independent centered Gaussian noise
-with precision `R`, the conditional law of `X` given `X + E = y` has canonical parameters
-`(b + R *ᵥ y, Q + R)`, almost everywhere for the law of `X + E`. -/
+/-- If {lean}`X` has canonical parameters $`(b, Q)` and {lean}`E` is independent centered Gaussian
+noise with precision {lean}`R`, the conditional law of {lean}`X` given $`X + E = y` has canonical
+parameters $`(b + R y, Q + R)`, almost everywhere for the law of $`X + E`. -/
 theorem condDistrib_add_gaussianCanonical [IsFiniteMeasure P] (b : ι → ℝ)
     (hQ : Q.PosDef) (hR : R.PosDef)
     (hX : HasLaw X (gaussianCanonical b Q) P) (hE : HasLaw E (gaussianLaw 0 R⁻¹) P)

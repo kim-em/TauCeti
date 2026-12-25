@@ -8,58 +8,66 @@ module
 public import Mathlib.Probability.Kernel.CondDistrib
 public import TauCeti.Probability.KalmanFilter.GaussianModel
 import TauCeti.Probability.Distributions.Gaussian.Conditional.Residual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kalman filter computes the conditional laws of the state
 
-In the linear Gaussian state-space model (`TauCeti.StateSpaceModel.IsLinearGaussianModel`) whose
-observation-noise covariances up to time `k` are positive definite, the conditional law of the
-state `x k` given the observations `y 0, …, y k` is the Gaussian law `N(x̂(k|k), P(k|k))` with
-the filtered mean and covariance of the Kalman filter, and the conditional law of the next state
-`x (k + 1)` given the same observations is `N(x̂(k+1|k), P(k+1|k))`, with the predicted mean and
-covariance. The means are evaluated at the observed window `t = (t 0, …, t k)`, read as an
-observation sequence by `Function.extend Fin.val t 0`; the filtered and predicted means do not
-read the values after time `k`.
+In the linear Gaussian state-space model ({name}`TauCeti.StateSpaceModel.IsLinearGaussianModel`)
+whose observation-noise covariances up to time $`k` are positive definite, the conditional law of
+the state $`x(k)` given the observations $`y 0, \ldots, y k` is the Gaussian law
+$`N(\hat{x}(k|k), P(k|k))` with the filtered mean and covariance of the Kalman filter, and the
+conditional law of the next state $`x(k + 1)` given the same observations is
+$`N(\hat{x}(k+1|k), P(k+1|k))`, with the predicted mean and covariance. The means are evaluated at
+the observed window $`t = (t 0, \ldots, t k)`, read as an observation sequence by
+{name}`Function.extend` applied to {name}`Fin.val`, $`t` and $`0`; the filtered and predicted means
+do not read the values after time $`k`.
 
 The proof goes through the errors of the filter. By the orthogonality principle
-(`TauCeti.StateSpaceModel.IsSecondOrderModel.filtError_orthogonal`), the filtering error
-`x k - x̂(k|k)` is centred, uncorrelated with every observation up to time `k`, and has covariance
-`P(k|k)`. It is jointly Gaussian with the observations, so it is independent of them and has law
-`N(0, P(k|k))`; the state is the filtered mean, an affine function of the observations, plus
-this independent error. The prediction error `x (k + 1) - x̂(k+1|k)` is treated in the same way.
+({name}`TauCeti.StateSpaceModel.IsSecondOrderModel.filtError_orthogonal`), the filtering error
+$`x(k) - \hat{x}(k|k)` is centred, uncorrelated with every observation up to time $`k`, and has
+covariance $`P(k|k)`. It is jointly Gaussian with the observations, so it is independent of them and
+has law $`N(0, P(k|k))`; the state is the filtered mean, an affine function of the observations,
+plus this independent error. The prediction error $`x(k + 1) - \hat{x}(k+1|k)` is treated in the
+same way.
 
 ## Main results
 
-* `TauCeti.StateSpaceModel.IsLinearGaussianModel.indepFun_filtError_obsWindow` and
-  `TauCeti.StateSpaceModel.IsLinearGaussianModel.hasLaw_filtError`: the filtering error is
-  independent of the observations up to time `k` and has law `N(0, P(k|k))`.
-* `TauCeti.StateSpaceModel.IsLinearGaussianModel.condDistrib_state_obsWindow`: **the Kalman
-  filter**, the conditional law of `x k` given the observations up to time `k` is
-  `N(x̂(k|k), P(k|k))`.
-* `TauCeti.StateSpaceModel.IsLinearGaussianModel.indepFun_predError_obsWindow` and
-  `TauCeti.StateSpaceModel.IsLinearGaussianModel.hasLaw_predError`: the prediction error
-  `x (k + 1) - x̂(k+1|k)` is independent of the observations up to time `k` and has law
-  `N(0, P(k+1|k))`.
-* `TauCeti.StateSpaceModel.IsLinearGaussianModel.condDistrib_succ_state_obsWindow`: the
-  conditional law of `x (k + 1)` given the observations up to time `k` is `N(x̂(k+1|k), P(k+1|k))`.
+* {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.indepFun_filtError_obsWindow` and
+  {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.hasLaw_filtError`: the filtering error is
+  independent of the observations up to time $`k` and has law $`N(0, P(k|k))`.
+* {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.condDistrib_state_obsWindow`: *the Kalman
+  filter*, the conditional law of $`x(k)` given the observations up to time $`k` is
+  $`N(\hat{x}(k|k), P(k|k))`.
+* {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.indepFun_predError_obsWindow` and
+  {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.hasLaw_predError`: the prediction error
+  $`x(k + 1) - \hat{x}(k+1|k)` is independent of the observations up to time $`k` and has law
+  $`N(0, P(k+1|k))`.
+* {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.condDistrib_succ_state_obsWindow`: the
+  conditional law of $`x(k + 1)` given the observations up to time $`k` is
+  $`N(\hat{x}(k+1|k), P(k+1|k))`.
 
 ## Implementation notes
 
-The orthogonality principle is proved in the second-order model, which asks every
-observation-noise covariance `R j` to be the covariance of `v j`; in the Gaussian model this
-holds when `R j` is positive semidefinite. The statements here assume positive definiteness only
-up to time `k`. They are reduced to the model in which every `R j` that is not positive
-semidefinite is replaced by `0`: both covariances give `v j` the point mass at `0` as its law, so
-the random sequences still form a linear Gaussian model, and the filter up to time `k` is
-unchanged.
+The orthogonality principle is proved in the second-order model, which asks every observation-noise
+covariance {forward_lean (ns := TauCeti.StateSpaceModel.IsLinearGaussianModel)}`R j` to be the
+covariance of $`v(j)`; in the Gaussian model this holds when
+{forward_lean (ns := TauCeti.StateSpaceModel.IsLinearGaussianModel)}`R j` is positive semidefinite.
+The statements here assume positive definiteness only up to time $`k`. They are reduced to the model
+in which every {forward_lean (ns := TauCeti.StateSpaceModel.IsLinearGaussianModel)}`R j` that is not
+positive semidefinite is replaced by $`0`: both covariances give $`v(j)` the point mass at $`0` as
+its law, so the random sequences still form a linear Gaussian model, and the filter up to time $`k`
+is unchanged.
 
 ## References
 
-* Brian D. O. Anderson and John B. Moore, *Optimal Filtering*, Prentice-Hall, 1979: §3.1,
+* Brian D. O. Anderson and John B. Moore, _Optimal Filtering_, Prentice-Hall, 1979: §3.1,
   pp. 38–40, equations (1.11) and (1.12), and step 2 of the derivation for the one-step
   prediction.
-* Simo Särkkä, *Bayesian Filtering and Smoothing*, Cambridge University Press, 2013,
-  Theorem 4.2. Its observations start at time `1`; here the first observation is `y 0`.
+* Simo Särkkä, _Bayesian Filtering and Smoothing_, Cambridge University Press, 2013,
+  Theorem 4.2. Its observations start at time $`1`; here the first observation is $`y(0)`.
 -/
 
 public section
@@ -80,8 +88,8 @@ variable {ι κ : Type*}
 /-! ### Discarding observation-noise covariances that are not positive semidefinite -/
 
 open scoped Classical in
-/-- The model `M` with every observation-noise covariance `R j` that is not positive semidefinite
-replaced by `0`. -/
+/-- The model {lean}`M` with every observation-noise covariance {forward_lean}`R j` that is not
+positive semidefinite replaced by $`0`. -/
 private def psdNoise (M : StateSpaceModel ι κ) : StateSpaceModel ι κ :=
   { M with R := fun j ↦ if (M.R j).PosSemidef then M.R j else 0 }
 
@@ -148,8 +156,9 @@ namespace IsLinearGaussianModel
 
 variable {P : Measure Ω} {x w : ℕ → Ω → EuclideanSpace ℝ ι} {y v : ℕ → Ω → EuclideanSpace ℝ κ}
 
-/-- A linear Gaussian model for `M` is one for `M.psdNoise`: an observation-noise covariance that
-is not positive semidefinite and `0` both give the noise the point mass at `0` as its law. -/
+/-- A linear Gaussian model for {lean}`M` is one for {lean}`M.psdNoise`: an observation-noise
+covariance that is not positive semidefinite and $`0` both give the noise the point mass at $`0` as
+its law. -/
 private theorem psdNoise (h : M.IsLinearGaussianModel P x y w v) :
     M.psdNoise.IsLinearGaussianModel P x y w v where
   __ := h
@@ -162,7 +171,7 @@ private theorem psdNoise (h : M.IsLinearGaussianModel P x y w v) :
       exact h.hasLaw_v k
 
 /-- The orthogonality principle for the filtering error in a linear Gaussian model whose
-observation-noise covariances up to time `k` are positive definite. -/
+observation-noise covariances up to time {lean}`k` are positive definite. -/
 private theorem filtError_orthogonal (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     ∫ ω, (x k ω - M.filtMean (fun j ↦ y j ω) k) ∂P = 0 ∧
@@ -179,7 +188,7 @@ private theorem filtError_orthogonal (h : M.IsLinearGaussianModel P x y w v) {k 
   simpa only [filtMean_psdNoise _ hpsd, filtCov_psdNoise hpsd] using this
 
 /-- The orthogonality principle for the prediction error in a linear Gaussian model whose
-observation-noise covariances up to time `k` are positive definite. -/
+observation-noise covariances up to time {lean}`k` are positive definite. -/
 private theorem predError_orthogonal (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     ∫ ω, (x (k + 1) ω - M.predMean (fun j ↦ y j ω) (k + 1)) ∂P = 0 ∧
@@ -197,11 +206,11 @@ private theorem predError_orthogonal (h : M.IsLinearGaussianModel P x y w v) {k 
   simpa only [predMean_psdNoise _ hpsd, predCov_psdNoise hpsd] using this
 
 omit [DecidableEq κ] in
-/-- The conditional law of `X` given the observations up to time `n`, from an estimate `μ` read
-off the observations by an affine map: if `X` and the observations are jointly Gaussian and the
-error `X - μ (y 0, …, y n)` is centred, uncorrelated with every `y i`, `i ≤ n`, and has
-covariance `S`, then the error is independent of the observations with law `N(0, S)`, and the
-conditional law of `X` given the window `t` is `N(μ t, S)`. -/
+/-- The conditional law of {lean}`X` given the observations up to time {lean}`n`, from an estimate
+{lean}`μ` read off the observations by an affine map: if {lean}`X` and the observations are jointly
+Gaussian and the error $`X - \mu(y(0), \ldots, y(n))` is centred, uncorrelated with every $`y(i)`,
+$`i \le n`, and has covariance {lean}`S`, then the error is independent of the observations with law
+$`N(0, S)`, and the conditional law of {lean}`X` given the window $`t` is $`N(\mu t, S)`. -/
 private theorem condDistrib_of_error [IsFiniteMeasure P] {n : ℕ} {X : Ω → EuclideanSpace ℝ ι}
     {μ : (ℕ → EuclideanSpace ℝ κ) → EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ}
     (hXW : HasGaussianLaw (fun ω ↦ (X ω, obsWindow y n ω)) P)
@@ -238,7 +247,7 @@ private theorem condDistrib_of_error [IsFiniteMeasure P] {n : ℕ} {X : Ω → E
   exact hXW.condDistrib_ae_eq_multivariateGaussian g h0 hcov horth
 
 /-- The filtering error and the conditional law of the state given the observations up to
-time `k`. -/
+time {lean}`k`. -/
 private theorem filtError_condDistrib [IsFiniteMeasure P] (h : M.IsLinearGaussianModel P x y w v)
     {k : ℕ} (hR : ∀ j ≤ k, (M.R j).PosDef) :
     IndepFun (fun ω ↦ x k ω - M.filtMean (fun j ↦ y j ω) k) (obsWindow y k) P ∧
@@ -251,7 +260,7 @@ private theorem filtError_condDistrib [IsFiniteMeasure P] (h : M.IsLinearGaussia
     (M.exists_affineMap_filtMean k) h0 hobs hcov
 
 /-- The prediction error and the conditional law of the next state given the observations up to
-time `k`. -/
+time {lean}`k`. -/
 private theorem predError_condDistrib [IsFiniteMeasure P] (h : M.IsLinearGaussianModel P x y w v)
     {k : ℕ} (hR : ∀ j ≤ k, (M.R j).PosDef) :
     IndepFun (fun ω ↦ x (k + 1) ω - M.predMean (fun j ↦ y j ω) (k + 1)) (obsWindow y k) P ∧
@@ -267,17 +276,17 @@ private theorem predError_condDistrib [IsFiniteMeasure P] (h : M.IsLinearGaussia
 
 /-! ### Filtering -/
 
-/-- In a linear Gaussian model whose observation-noise covariances up to time `k` are positive
-definite, the filtering error `x k - x̂(k|k)` is independent of the observations up to time
-`k`. -/
+/-- In a linear Gaussian model whose observation-noise covariances up to time {lean}`k` are positive
+definite, the filtering error $`x(k) - \hat{x}(k|k)` is independent of the observations up to time
+{lean}`k`. -/
 theorem indepFun_filtError_obsWindow (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     IndepFun (fun ω ↦ x k ω - M.filtMean (fun j ↦ y j ω) k) (obsWindow y k) P := by
   have := h.isProbabilityMeasure
   exact (h.filtError_condDistrib hR).1
 
-/-- In a linear Gaussian model whose observation-noise covariances up to time `k` are positive
-definite, the filtering error `x k - x̂(k|k)` has law `N(0, P(k|k))`. -/
+/-- In a linear Gaussian model whose observation-noise covariances up to time {lean}`k` are positive
+definite, the filtering error $`x(k) - \hat{x}(k|k)` has law $`N(0, P(k|k))`. -/
 theorem hasLaw_filtError (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     HasLaw (fun ω ↦ x k ω - M.filtMean (fun j ↦ y j ω) k)
@@ -285,11 +294,11 @@ theorem hasLaw_filtError (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
   have := h.isProbabilityMeasure
   exact (h.filtError_condDistrib hR).2.1
 
-/-- **The Kalman filter.** In a linear Gaussian model whose observation-noise covariances up to
-time `k` are positive definite, the conditional law of the state `x k` given the observations
-`(y 0, …, y k) = t` is the Gaussian law `N(x̂(k|k), P(k|k))`, with the filtered mean evaluated at
-the window `t` read as an observation sequence, for almost every `t` under the law of the
-observations. -/
+/-- *The Kalman filter.* In a linear Gaussian model whose observation-noise covariances up to time
+{lean}`k` are positive definite, the conditional law of the state {lean}`x k` given the observations
+$`(y 0, \ldots, y k) = t` is the Gaussian law $`N(\hat{x}(k|k), P(k|k))`, with the filtered mean
+evaluated at the window $`t` read as an observation sequence, for almost every $`t` under the law of
+the observations. -/
 theorem condDistrib_state_obsWindow [IsFiniteMeasure P] (h : M.IsLinearGaussianModel P x y w v)
     {k : ℕ} (hR : ∀ j ≤ k, (M.R j).PosDef) :
     ∀ᵐ t ∂P.map (obsWindow y k), condDistrib (x k) (obsWindow y k) P t =
@@ -298,17 +307,17 @@ theorem condDistrib_state_obsWindow [IsFiniteMeasure P] (h : M.IsLinearGaussianM
 
 /-! ### One-step prediction -/
 
-/-- In a linear Gaussian model whose observation-noise covariances up to time `k` are positive
-definite, the prediction error `x (k + 1) - x̂(k+1|k)` is independent of the observations up to
-time `k`. -/
+/-- In a linear Gaussian model whose observation-noise covariances up to time {lean}`k` are positive
+definite, the prediction error $`x(k + 1) - \hat{x}(k+1|k)` is independent of the observations up to
+time {lean}`k`. -/
 theorem indepFun_predError_obsWindow (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     IndepFun (fun ω ↦ x (k + 1) ω - M.predMean (fun j ↦ y j ω) (k + 1)) (obsWindow y k) P := by
   have := h.isProbabilityMeasure
   exact (h.predError_condDistrib hR).1
 
-/-- In a linear Gaussian model whose observation-noise covariances up to time `k` are positive
-definite, the prediction error `x (k + 1) - x̂(k+1|k)` has law `N(0, P(k+1|k))`. -/
+/-- In a linear Gaussian model whose observation-noise covariances up to time {lean}`k` are positive
+definite, the prediction error $`x(k + 1) - \hat{x}(k+1|k)` has law $`N(0, P(k+1|k))`. -/
 theorem hasLaw_predError (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     HasLaw (fun ω ↦ x (k + 1) ω - M.predMean (fun j ↦ y j ω) (k + 1))
@@ -316,11 +325,11 @@ theorem hasLaw_predError (h : M.IsLinearGaussianModel P x y w v) {k : ℕ}
   have := h.isProbabilityMeasure
   exact (h.predError_condDistrib hR).2.1
 
-/-- **One-step prediction.** In a linear Gaussian model whose observation-noise covariances up to
-time `k` are positive definite, the conditional law of the next state `x (k + 1)` given the
-observations `(y 0, …, y k) = t` is the Gaussian law `N(x̂(k+1|k), P(k+1|k))`, with the predicted
-mean evaluated at the window `t` read as an observation sequence, for almost every `t` under the
-law of the observations. -/
+/-- *One-step prediction.* In a linear Gaussian model whose observation-noise covariances up to time
+{lean}`k` are positive definite, the conditional law of the next state {lean}`x (k + 1)` given the
+observations $`(y 0, \ldots, y k) = t` is the Gaussian law $`N(\hat{x}(k+1|k), P(k+1|k))`, with the
+predicted mean evaluated at the window $`t` read as an observation sequence, for almost every $`t`
+under the law of the observations. -/
 theorem condDistrib_succ_state_obsWindow [IsFiniteMeasure P]
     (h : M.IsLinearGaussianModel P x y w v) {k : ℕ} (hR : ∀ j ≤ k, (M.R j).PosDef) :
     ∀ᵐ t ∂P.map (obsWindow y k), condDistrib (x (k + 1)) (obsWindow y k) P t =

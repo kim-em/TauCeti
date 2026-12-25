@@ -11,76 +11,86 @@ import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.MeasureTheory.Constructions.Cylinder.FullShift
 import TauCeti.MeasureTheory.Constructions.Cylinder.Partition
 import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimer specification
 
-Let `G` be a locally finite graph with countably many edges, `𝔛(G)` its subshift of dimer
-configurations (`SimpleGraph.dimerSubshift`) and `w` a positive weight on the edges. The dimer
-Boltzmann laws `γ^w_F(· | ω)` (`SimpleGraph.dimerBoltzmann`), restricted to `𝔛(G)`
-(`SimpleGraph.dimerKernel`), form a specification on `𝔛(G)` (`SimpleGraph.dimerSpecification`):
+Let $`G` be a locally finite graph with countably many edges, $`\mathfrak{X}(G)` its subshift of
+dimer configurations ({name}`SimpleGraph.dimerSubshift`) and $`w` a positive weight on the edges.
+The dimer Boltzmann laws $`\gamma^w_F(\cdot | \omega)` ({name}`SimpleGraph.dimerBoltzmann`),
+restricted to $`\mathfrak{X}(G)` ({forward}`SimpleGraph.dimerKernel`), form a specification on
+$`\mathfrak{X}(G)` ({forward}`SimpleGraph.dimerSpecification`):
 
-* the kernel `γ^w_F` is measurable for the exterior σ-algebra of `F`: its masses are finite sums,
-  over the configurations `η` on `F`, of measurable functions of the gluing of `η` to `ω` off `F`
-  (`SimpleGraph.dimerBoltzmann_apply_eq_sum_updateFinset`,
-  `TauCeti.Subshift.measurable_updateFinset_exterior`,
-  `SimpleGraph.measurable_dimerBoltzmann_apply`);
-* it is Markov (`SimpleGraph.isMarkovKernel_dimerKernel`), since `γ^w_F(· | ω)` is a probability
-  measure carried by dimer configurations (`SimpleGraph.restrict_dimerSubshift_dimerBoltzmann`);
-* it is proper (`SimpleGraph.isProper_dimerKernel`), since every member of the completion set
-  `Ω_F(ω)` agrees with `ω` off `F`;
-* the family is consistent, `γ^w_Λ ∘ γ^w_Δ = γ^w_Δ` for `Λ ⊆ Δ`
-  (`SimpleGraph.lintegral_dimerBoltzmann_dimerBoltzmann`, `SimpleGraph.dimerKernel_comp_eq`):
-  resampling `Λ` inside a configuration drawn from `γ^w_Δ(· | ω)` changes neither its weight on
-  `Δ ∖ Λ` nor the partition function of `Λ`, and the weights on `Λ` sum to that partition
-  function.
+* the kernel $`\gamma^w_F` is measurable for the exterior σ-algebra of $`F`: its masses are finite
+  sums, over the configurations $`\eta` on $`F`, of measurable functions of the gluing of $`\eta` to
+  $`\omega` off $`F` ({name}`SimpleGraph.dimerBoltzmann_apply_eq_sum_updateFinset`,
+  {name}`TauCeti.Subshift.measurable_updateFinset_exterior`,
+  {forward}`SimpleGraph.measurable_dimerBoltzmann_apply`);
+* it is Markov ({forward}`SimpleGraph.isMarkovKernel_dimerKernel`), since
+  $`\gamma^w_F(\cdot | \omega)` is a probability measure carried by dimer configurations
+  ({forward}`SimpleGraph.restrict_dimerSubshift_dimerBoltzmann`);
+* it is proper ({forward}`SimpleGraph.isProper_dimerKernel`), since every member of the completion
+  set $`\Omega_F(\omega)` agrees with $`\omega` off $`F`;
+* the family is consistent, $`\gamma^w_{\Lambda} \circ \gamma^w_{\Delta} = \gamma^w_{\Delta}` for
+  $`\Lambda \subseteq \Delta` ({name}`SimpleGraph.lintegral_dimerBoltzmann_dimerBoltzmann`,
+  {forward}`SimpleGraph.dimerKernel_comp_eq`): resampling $`\Lambda` inside a configuration drawn
+  from $`\gamma^w_{\Delta}(\cdot | \omega)` changes neither its weight on
+  $`\Delta \setminus \Lambda` nor the partition function of $`\Lambda`, and the weights on
+  $`\Lambda` sum to that partition function.
 
 The specification does not change under a gauge transformation of the weight
-(`SimpleGraph.dimerSpecification_gaugeWeight`).
+({forward}`SimpleGraph.dimerSpecification_gaugeWeight`).
 
-**Quasilocality.** For dimer configurations `ω₁`, `ω₂` agreeing on the edges outside `F` that
-share a vertex with an edge of `F`, and on the edges of a finite set `s` outside `F`, the laws
-`γ^w_F(· | ω₁)` and `γ^w_F(· | ω₂)` give every cylinder event over `s` the same mass
-(`SimpleGraph.dimerBoltzmann_cylinder_congr`): the completion sets of `ω₁` and `ω₂` have the same
-restrictions to `F`, and the weights only see `F`. As a locally finite graph has only finitely
-many edges sharing a vertex with an edge of `F`
-(`SimpleGraph.finite_setOf_exists_mem_and_mem`), the mass of a cylinder event is a locally
-constant function of `ω`, so `γ^w` is quasilocal (`SimpleGraph.isQuasilocal_dimerSpecification`).
-Hence its Gibbs measures and its invariant Gibbs measures form weakly compact sets
-(`SimpleGraph.isCompact_setOf_isGibbs_dimerSpecification`,
-`SimpleGraph.isCompact_setOf_mem_gibbsInvariant_dimerSpecification`).
+*Quasilocality.* For dimer configurations $`\omega_1`, $`\omega_2` agreeing on the edges outside
+$`F` that share a vertex with an edge of $`F`, and on the edges of a finite set $`s` outside $`F`,
+the laws $`\gamma^w_F(\cdot | \omega_1)` and $`\gamma^w_F(\cdot | \omega_2)` give every cylinder
+event over $`s` the same mass ({forward}`SimpleGraph.dimerBoltzmann_cylinder_congr`): the completion
+sets of $`\omega_1` and $`\omega_2` have the same restrictions to $`F`, and the weights only see
+$`F`. As a locally finite graph has only finitely many edges sharing a vertex with an edge of $`F`
+({name}`SimpleGraph.finite_setOf_exists_mem_and_mem`), the mass of a cylinder event is a locally
+constant function of $`\omega`, so $`\gamma^w` is quasilocal
+({forward}`SimpleGraph.isQuasilocal_dimerSpecification`). Hence its Gibbs measures and its invariant
+Gibbs measures form weakly compact sets
+({forward}`SimpleGraph.isCompact_setOf_isGibbs_dimerSpecification`,
+{forward}`SimpleGraph.isCompact_setOf_mem_gibbsInvariant_dimerSpecification`).
 
-**Gibbs measures are dimer Gibbs.** Let `ν` be a Gibbs probability measure of `γ^w`, `μ` its
-push-forward to the configurations, `F` a finite set of edges and `E` a finite set containing
-every edge that shares a vertex with an edge of `F`. By the DLR equation at `F` and the Boltzmann
-mass of a cylinder (`SimpleGraph.dimerBoltzmann_setOf_forall_mem_eq`),
-`μ[ω]_E = ∫_{[ω]_{E ∖ F}} w(ω ∩ F) / Z^w_F dν`. For dimer configurations `ω`, `ω'` agreeing off
-`F` the domains of integration agree, so `w(ω' ∩ F) · μ[ω]_E = w(ω ∩ F) · μ[ω']_E`: the
-push-forward is dimer Gibbs in cylinder form (`SimpleGraph.isDimerGibbs_map_val`).
+*Gibbs measures are dimer Gibbs.* Let $`\nu` be a Gibbs probability measure of $`\gamma^w`, $`\mu`
+its push-forward to the configurations, $`F` a finite set of edges and $`E` a finite set containing
+every edge that shares a vertex with an edge of $`F`. By the DLR equation at $`F` and the Boltzmann
+mass of a cylinder ({name}`SimpleGraph.dimerBoltzmann_setOf_forall_mem_eq`),
+$`\mu[\omega]_E = \int_{[\omega]_{E \setminus F}} w(\omega \cap F) / Z^w_F \, d\nu`. For dimer
+configurations $`\omega`, $`\omega'` agreeing off $`F` the domains of integration agree, so
+$`w(\omega' \cap F) \cdot \mu[\omega]_E = w(\omega \cap F) \cdot \mu[\omega']_E`: the push-forward
+is dimer Gibbs in cylinder form ({forward}`SimpleGraph.isDimerGibbs_map_val`).
 
-**Dimer Gibbs measures come from Gibbs measures.** Conversely, a dimer Gibbs measure `μ` is carried
-by `𝔛(G)`, so it is the push-forward of its pull-back `ν` to `𝔛(G)`
-(`SimpleGraph.IsDimerGibbs.map_comap_val`). By the DLR equations on cylinder events, and splitting
-a cylinder into the cylinders of the patterns on a window `E` containing every edge that shares a
-vertex with an edge of `F`, it suffices to show `∫ γ^w_F([ω]_E | η) dμ(η) = μ[ω]_E` for dimer
-configurations `ω`. The partition function `Z^w_F(η)` only depends on `η` near `F`
-(`SimpleGraph.dimerPartitionFunction_congr_of_isDimerConfiguration`), so the integrand is the
-constant `w(ω ∩ F) / Z^w_F(ω)` on `[ω]_{E ∖ F}` and `0` off it, and the cylinder identities summed
-over the completion set `Ω_F(ω)` give `w(ω ∩ F) / Z^w_F(ω) · μ[ω]_{E ∖ F} = μ[ω]_E`
-(`SimpleGraph.IsDimerGibbs.ofReal_mul_measure_setOf_forall_mem_notMem_eq`,
-`SimpleGraph.IsDimerGibbs.lintegral_dimerBoltzmann_setOf_forall_mem_eq`). Hence `ν` is Gibbs
-(`SimpleGraph.IsDimerGibbs.isGibbs_comap_val`), and a measure is dimer Gibbs iff it is the
-push-forward of a Gibbs probability measure of `γ^w`
-(`SimpleGraph.isDimerGibbs_iff_exists_isGibbs`). As the push-forward is weakly continuous, the
-dimer Gibbs probability measures form a weakly compact set
-(`SimpleGraph.isCompact_setOf_isDimerGibbs`).
+*Dimer Gibbs measures come from Gibbs measures.* Conversely, a dimer Gibbs measure $`\mu` is carried
+by $`\mathfrak{X}(G)`, so it is the push-forward of its pull-back $`\nu` to $`\mathfrak{X}(G)`
+({forward}`SimpleGraph.IsDimerGibbs.map_comap_val`). By the DLR equations on cylinder events, and
+splitting a cylinder into the cylinders of the patterns on a window $`E` containing every edge that
+shares a vertex with an edge of $`F`, it suffices to show
+$`\int \gamma^w_F([\omega]_E \mid \eta) \, d\mu(\eta) = \mu[\omega]_E` for dimer configurations
+$`\omega`. The partition function $`Z^w_F(\eta)` only depends on $`\eta` near $`F`
+({name}`SimpleGraph.dimerPartitionFunction_congr_of_isDimerConfiguration`), so the integrand is the
+constant $`w(\omega \cap F) / Z^w_F(\omega)` on $`[\omega]_{E \setminus F}` and $`0` off it, and the
+cylinder identities summed over the completion set $`\Omega_F(\omega)` give
+$`w(\omega \cap F) / Z^w_F(\omega) \cdot \mu[\omega]_{E \setminus F} = \mu[\omega]_E`
+({name}`SimpleGraph.IsDimerGibbs.ofReal_mul_measure_setOf_forall_mem_notMem_eq`,
+{forward}`SimpleGraph.IsDimerGibbs.lintegral_dimerBoltzmann_setOf_forall_mem_eq`). Hence $`\nu` is
+Gibbs ({forward}`SimpleGraph.IsDimerGibbs.isGibbs_comap_val`), and a measure is dimer Gibbs iff it
+is the push-forward of a Gibbs probability measure of $`\gamma^w`
+({forward}`SimpleGraph.isDimerGibbs_iff_exists_isGibbs`). As the push-forward is weakly continuous,
+the dimer Gibbs probability measures form a weakly compact set
+({forward}`SimpleGraph.isCompact_setOf_isDimerGibbs`).
 
 ## References
 
-* R. Kenyon, A. Okounkov, S. Sheffield, *Dimers and amoebae*, Ann. of Math. 163 (2006),
+* R. Kenyon, A. Okounkov, S. Sheffield, _Dimers and amoebae_, Ann. of Math. 163 (2006),
   Section 2.2.1.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Section 5.1.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge University Press (2021),
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Section 5.1.
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge University Press (2021),
   Definition 13.4.
 -/
 
@@ -103,8 +113,8 @@ variable [G.LocallyFinite] [Countable G.edgeSet] {Γ : Type*} [Group Γ] [MulAct
   {hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e}
 
 variable (Γ hΓ) in
-/-- The mass `γ^w_F(s | ω)` of a measurable set is measurable in `ω ∈ 𝔛(G)` for the exterior
-σ-algebra of `F`. -/
+/-- The mass $`\gamma^w_F(s | \omega)` of a measurable set is measurable in
+$`\omega \in \mathfrak{X}(G)` for the exterior σ-algebra of {lean}`F`. -/
 theorem measurable_dimerBoltzmann_apply (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     {s : Set (G.edgeSet → Bool)} (hs : MeasurableSet s) :
     Measurable[(G.dimerSubshift Γ hΓ).exterior F]
@@ -125,30 +135,32 @@ theorem measurable_dimerBoltzmann_apply (w : G.edgeSet → ℝ) (F : Finset G.ed
   exact (((measurable_dimerWeight w F).comp (hglue η)).div hZ).ennreal_ofReal
 
 variable (Γ hΓ) in
-/-- The kernel `γ^w_F` of the dimer specification: the Boltzmann law `γ^w_F(· | ω)` of a dimer
-configuration `ω`, as a measure on `𝔛(G)`, measurable in `ω` for the exterior σ-algebra of
-`F`. -/
+/-- The kernel $`\gamma^w_F` of the dimer specification: the Boltzmann law
+$`\gamma^w_F(\cdot | \omega)` of a dimer configuration $`\omega`, as a measure on
+$`\mathfrak{X}(G)`, measurable in $`\omega` for the exterior σ-algebra of {lean}`F`. -/
 def dimerKernel (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) :
     Kernel[(G.dimerSubshift Γ hΓ).exterior F] (G.dimerSubshift Γ hΓ) (G.dimerSubshift Γ hΓ) :=
   (G.dimerSubshift Γ hΓ).comapValKernel (G.dimerSubshift Γ hΓ).measurableSet_coe F
     (G.dimerBoltzmann w F) fun _ hs => measurable_dimerBoltzmann_apply Γ hΓ w F hs
 
-/-- The measure `γ^w_F(· | ω)` on `𝔛(G)` is the pullback of the Boltzmann law along the inclusion
-of `𝔛(G)` into the configurations. This holds by definition of `SimpleGraph.dimerKernel`. -/
+/-- The measure $`\gamma^w_F(\cdot | \omega)` on $`\mathfrak{X}(G)` is the pullback of the Boltzmann
+law along the inclusion of $`\mathfrak{X}(G)` into the configurations. This holds by definition of
+{name}`SimpleGraph.dimerKernel`. -/
 theorem dimerKernel_apply_eq_comap (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     (ω : G.dimerSubshift Γ hΓ) :
     dimerKernel Γ hΓ w F ω = (G.dimerBoltzmann w F ω.val).comap Subtype.val :=
   TauCeti.Subshift.comapValKernel_apply_eq_comap ω
 
-/-- The kernel `γ^w_F` gives a set `C ⊆ 𝔛(G)` the Boltzmann mass of its image. -/
+/-- The kernel $`\gamma^w_F` gives a set $`C \subseteq \mathfrak{X}(G)` the Boltzmann mass of its
+image. -/
 @[simp]
 theorem dimerKernel_apply (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : G.dimerSubshift Γ hΓ)
     (C : Set (G.dimerSubshift Γ hΓ)) :
     dimerKernel Γ hΓ w F ω C = G.dimerBoltzmann w F ω.val (Subtype.val '' C) :=
   TauCeti.Subshift.comapValKernel_apply ω C
 
-/-- The Boltzmann law `γ^w_F(· | ω)` is carried by the dimer configurations: restricting it to
-`𝔛(G)` does not change it. -/
+/-- The Boltzmann law $`\gamma^w_F(\cdot | \omega)` is carried by the dimer configurations:
+restricting it to $`\mathfrak{X}(G)` does not change it. -/
 theorem restrict_dimerSubshift_dimerBoltzmann (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     (ω : G.edgeSet → Bool) :
     (G.dimerBoltzmann w F ω).restrict (G.dimerSubshift Γ hΓ) = G.dimerBoltzmann w F ω := by
@@ -156,15 +168,16 @@ theorem restrict_dimerSubshift_dimerBoltzmann (w : G.edgeSet → ℝ) (F : Finse
   rw [ae_iff]
   simpa using dimerBoltzmann_setOf_not_isDimerConfiguration w F ω
 
-/-- Pushing `γ^w_F(· | ω)` forward along the inclusion of `𝔛(G)` into the configurations gives
-the Boltzmann law. -/
+/-- Pushing $`\gamma^w_F(\cdot | \omega)` forward along the inclusion of $`\mathfrak{X}(G)` into the
+configurations gives the Boltzmann law. -/
 theorem map_val_dimerKernel (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     (ω : G.dimerSubshift Γ hΓ) :
     (dimerKernel Γ hΓ w F ω).map Subtype.val = G.dimerBoltzmann w F ω.val :=
   TauCeti.Subshift.map_val_comapValKernel <| ae_iff.2 <| by
     simpa using dimerBoltzmann_setOf_not_isDimerConfiguration w F ω.val
 
-/-- Integrating against `γ^w_F(· | ω)` on `𝔛(G)` is integrating against the Boltzmann law. -/
+/-- Integrating against $`\gamma^w_F(\cdot | \omega)` on $`\mathfrak{X}(G)` is integrating against
+the Boltzmann law. -/
 theorem lintegral_dimerKernel (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     (ω : G.dimerSubshift Γ hΓ) (f : (G.edgeSet → Bool) → ℝ≥0∞) :
     ∫⁻ x, f x.val ∂dimerKernel Γ hΓ w F ω = ∫⁻ x, f x ∂G.dimerBoltzmann w F ω.val :=
@@ -172,7 +185,7 @@ theorem lintegral_dimerKernel (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     simpa using dimerBoltzmann_setOf_not_isDimerConfiguration w F ω.val) f
 
 variable (Γ hΓ) in
-/-- For a positive weight, the kernel `γ^w_F` is Markov. -/
+/-- For a positive weight, the kernel $`\gamma^w_F` is Markov. -/
 theorem isMarkovKernel_dimerKernel {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     (F : Finset G.edgeSet) : IsMarkovKernel (dimerKernel Γ hΓ w F) := by
   refine ⟨fun ω => ⟨?_⟩⟩
@@ -183,8 +196,9 @@ theorem isMarkovKernel_dimerKernel {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
   exact dimerBoltzmann_setOf_not_isDimerConfiguration w F ω.val
 
 variable (Γ hΓ) in
-/-- The kernel `γ^w_F` is proper: every member of the completion set agrees with `ω` off `F`, so
-an event of the exterior σ-algebra of `F` holds for it exactly when it holds for `ω`. -/
+/-- The kernel $`\gamma^w_F` is proper: every member of the completion set agrees with $`\omega` off
+{lean}`F`, so an event of the exterior σ-algebra of {lean}`F` holds for it exactly when it holds for
+$`\omega`. -/
 theorem isProper_dimerKernel (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) :
     (dimerKernel Γ hΓ w F).IsProper :=
   TauCeti.Subshift.isProper_comapValKernel fun ω => measure_mono_null
@@ -192,7 +206,9 @@ theorem isProper_dimerKernel (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) :
     (by rw [dimerBoltzmann_def]; exact TauCeti.finiteBoltzmannMeasure_compl_eq_zero _ _)
 
 variable (Γ hΓ) in
-/-- **Consistency of the dimer kernels**: `γ^w_Λ ∘ γ^w_Δ = γ^w_Δ` for `Λ ⊆ Δ`. -/
+/-- *Consistency of the dimer kernels*:
+$`\gamma^w_{\Lambda} \circ \gamma^w_{\Delta} = \gamma^w_{\Delta}` for $`\Lambda \subseteq \Delta`.
+-/
 theorem dimerKernel_comp_eq {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) {Λ Δ : Finset G.edgeSet}
     (h : Λ ⊆ Δ) :
     (dimerKernel Γ hΓ w Λ).comap id
@@ -207,8 +223,9 @@ theorem dimerKernel_comp_eq {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) {Λ Δ
       (by exact hemb.measurableSet_image' hA)]
 
 variable (Γ hΓ) in
-/-- **The dimer specification** `γ^w` of a positive weight `w` on the subshift `𝔛(G)` of dimer
-configurations: its kernel at a finite set `F` is the Boltzmann law `γ^w_F(· | ω)`. -/
+/-- *The dimer specification* $`\gamma^w` of a positive weight {lean}`w` on the subshift
+$`\mathfrak{X}(G)` of dimer configurations: its kernel at a finite set $`F` is the Boltzmann law
+$`\gamma^w_F(\cdot | \omega)`. -/
 def dimerSpecification {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) :
     TauCeti.Specification (G.dimerSubshift Γ hΓ) where
   kernel F := dimerKernel Γ hΓ w F
@@ -221,8 +238,8 @@ theorem dimerSpecification_kernel {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) 
     (dimerSpecification Γ hΓ hw).kernel F = dimerKernel Γ hΓ w F :=
   (rfl)
 
-/-- **Gauge invariance of the dimer specification.** For a positive `g`, the gauge transform
-`w(uv) g(u) g(v)` of the weight has the same specification. -/
+/-- *Gauge invariance of the dimer specification.* For a positive {lean}`g`, the gauge transform
+$`w(uv) g(u) g(v)` of the weight has the same specification. -/
 theorem dimerSpecification_gaugeWeight {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) {g : V → ℝ}
     (hg : ∀ v, 0 < g v) :
     dimerSpecification Γ hΓ (gaugeWeight_pos hw hg) = dimerSpecification Γ hΓ hw := by
@@ -232,9 +249,10 @@ theorem dimerSpecification_gaugeWeight {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < 
 /-! ### Quasilocality -/
 
 omit [G.LocallyFinite] [Countable G.edgeSet] in
-/-- **Locality of the Boltzmann law.** For dimer configurations `ω₁`, `ω₂` agreeing on the edges
-outside `F` that share a vertex with an edge of `F`, and on the edges of `s` outside `F`, the laws
-`γ^w_F(· | ω₁)` and `γ^w_F(· | ω₂)` give every cylinder event over `s` the same mass. -/
+/-- *Locality of the Boltzmann law.* For dimer configurations {lean}`ω₁`, {lean}`ω₂` agreeing on the
+edges outside {lean}`F` that share a vertex with an edge of {lean}`F`, and on the edges of {lean}`s`
+outside {lean}`F`, the laws $`\gamma^w_F(\cdot | \omega_1)` and $`\gamma^w_F(\cdot | \omega_2)` give
+every cylinder event over {lean}`s` the same mass. -/
 theorem dimerBoltzmann_cylinder_congr (w : G.edgeSet → ℝ) (F s : Finset G.edgeSet)
     {t : Set (s → Bool)} (ht : MeasurableSet t) {ω₁ ω₂ : G.edgeSet → Bool}
     (h₁ : G.IsDimerConfiguration ω₁) (h₂ : G.IsDimerConfiguration ω₂)
@@ -257,8 +275,8 @@ theorem dimerBoltzmann_cylinder_congr (w : G.edgeSet → ℝ) (F s : Finset G.ed
   simp only [indicator_apply, mem_cylinder, hC η, dimerWeight_updateFinset_congr w F ω₁ ω₂ η, hZ]
 
 variable (Γ hΓ) in
-/-- The mass of a set under `γ^w_F(· | ω)` on `𝔛(G)` is the Boltzmann mass of the set of
-configurations it is the trace of. -/
+/-- The mass of a set under $`\gamma^w_F(\cdot | \omega)` on $`\mathfrak{X}(G)` is the Boltzmann
+mass of the set of configurations it is the trace of. -/
 theorem dimerKernel_apply_preimage_val (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     (ω : G.dimerSubshift Γ hΓ) (A : Set (G.edgeSet → Bool)) :
     dimerKernel Γ hΓ w F ω (Subtype.val ⁻¹' A) = G.dimerBoltzmann w F ω.val A := by
@@ -267,9 +285,10 @@ theorem dimerKernel_apply_preimage_val (w : G.edgeSet → ℝ) (F : Finset G.edg
   simpa [compl_ofPred] using dimerBoltzmann_setOf_not_isDimerConfiguration w F ω.val
 
 variable (Γ hΓ) in
-/-- **The dimer specification is quasilocal.** The mass `γ^w_F(C | ω)` of a cylinder event `C`
-depends on `ω` only through the finitely many edges of `C` and the edges sharing a vertex with an
-edge of `F`, so it is a locally constant, hence continuous, function of `ω`. -/
+/-- *The dimer specification is quasilocal.* The mass $`\gamma^w_F(C | \omega)` of a cylinder event
+$`C` depends on $`\omega` only through the finitely many edges of $`C` and the edges sharing a
+vertex with an edge of $`F`, so it is a locally constant, hence continuous, function of $`\omega`.
+-/
 theorem isQuasilocal_dimerSpecification {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) :
     (dimerSpecification Γ hΓ hw).IsQuasilocal := by
   refine TauCeti.Specification.isQuasilocal_iff.2 fun F s t ht => ?_
@@ -312,10 +331,10 @@ section IsGibbs
 variable [G.LocallyFinite] [Countable G.edgeSet] {Γ : Type*} [Group Γ] [MulAction Γ G.edgeSet]
   {hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e}
 
-/-- **Gibbs measures of the dimer specification are dimer Gibbs.** The push-forward to the
-configurations of a Gibbs probability measure of `γ^w` on `𝔛(G)` is a probability measure carried
-by the dimer configurations and satisfies the cylinder identities
-`w(ω' ∩ F) · μ[ω]_E = w(ω ∩ F) · μ[ω']_E`. -/
+/-- *Gibbs measures of the dimer specification are dimer Gibbs.* The push-forward to the
+configurations of a Gibbs probability measure of $`\gamma^w` on $`\mathfrak{X}(G)` is a probability
+measure carried by the dimer configurations and satisfies the cylinder identities
+$`w(\omega' \cap F) \cdot \mu[\omega]_E = w(\omega \cap F) \cdot \mu[\omega']_E`. -/
 theorem isDimerGibbs_map_val {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     {ν : Measure (G.dimerSubshift Γ hΓ)} [IsProbabilityMeasure ν]
     (hν : (dimerSpecification Γ hΓ hw).IsGibbs ν) : G.IsDimerGibbs w (ν.map Subtype.val) := by
@@ -359,21 +378,21 @@ theorem isDimerGibbs_map_val {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
 
 omit [Countable G.edgeSet] in
 variable (Γ hΓ) in
-/-- A dimer Gibbs measure is carried by `𝔛(G)`. -/
+/-- A dimer Gibbs measure is carried by $`\mathfrak{X}(G)`. -/
 theorem IsDimerGibbs.ae_mem_dimerSubshift {w : G.edgeSet → ℝ} {μ : Measure (G.edgeSet → Bool)}
     (hμ : G.IsDimerGibbs w μ) : ∀ᵐ ω ∂μ, ω ∈ G.dimerSubshift Γ hΓ :=
   hμ.ae_isDimerConfiguration.mono fun _ => mem_dimerSubshift.2
 
 variable (Γ hΓ) in
-/-- A dimer Gibbs measure is carried by `𝔛(G)`: pulling it back to `𝔛(G)` and pushing forward
-along the inclusion gives it back. -/
+/-- A dimer Gibbs measure is carried by $`\mathfrak{X}(G)`: pulling it back to $`\mathfrak{X}(G)`
+and pushing forward along the inclusion gives it back. -/
 theorem IsDimerGibbs.map_comap_val {w : G.edgeSet → ℝ} {μ : Measure (G.edgeSet → Bool)}
     (hμ : G.IsDimerGibbs w μ) :
     (μ.comap (Subtype.val : G.dimerSubshift Γ hΓ → _)).map Subtype.val = μ :=
   TauCeti.Subshift.map_comap_val_of_ae_mem (hμ.ae_mem_dimerSubshift Γ hΓ)
 
 variable (Γ hΓ) in
-/-- The pull-back to `𝔛(G)` of a dimer Gibbs measure is a probability measure. -/
+/-- The pull-back to $`\mathfrak{X}(G)` of a dimer Gibbs measure is a probability measure. -/
 theorem IsDimerGibbs.isProbabilityMeasure_comap_val {w : G.edgeSet → ℝ}
     {μ : Measure (G.edgeSet → Bool)} (hμ : G.IsDimerGibbs w μ) :
     IsProbabilityMeasure (μ.comap (Subtype.val : G.dimerSubshift Γ hΓ → _)) := by
@@ -381,9 +400,10 @@ theorem IsDimerGibbs.isProbabilityMeasure_comap_val {w : G.edgeSet → ℝ}
   exact TauCeti.Subshift.isProbabilityMeasure_comap_val_of_ae_mem (hμ.ae_mem_dimerSubshift Γ hΓ)
 
 variable (Γ hΓ) in
-/-- **The DLR equation on a cylinder.** Let `μ` be dimer Gibbs for a positive `w`, `ω` a dimer
-configuration and `E` a finite set containing every edge sharing a vertex with an edge of `F`.
-Then integrating `γ^w_F([ω]_E | η)` against the pull-back of `μ` to `𝔛(G)` gives `μ[ω]_E`. -/
+/-- *The DLR equation on a cylinder.* Let {lean}`μ` be dimer Gibbs for a positive {lean}`w`,
+{lean}`ω` a dimer configuration and {lean}`E` a finite set containing every edge sharing a vertex
+with an edge of {lean}`F`. Then integrating $`\gamma^w_F([\omega]_E | \eta)` against the pull-back
+of {lean}`μ` to $`\mathfrak{X}(G)` gives $`\mu[\omega]_E`. -/
 theorem IsDimerGibbs.lintegral_dimerBoltzmann_setOf_forall_mem_eq {w : G.edgeSet → ℝ}
     (hw : ∀ e, 0 < w e) {μ : Measure (G.edgeSet → Bool)} (hμ : G.IsDimerGibbs w μ)
     {F E : Finset G.edgeSet}
@@ -419,8 +439,8 @@ theorem IsDimerGibbs.lintegral_dimerBoltzmann_setOf_forall_mem_eq {w : G.edgeSet
           hμ.ofReal_mul_measure_setOf_forall_mem_notMem_eq hw hE hω]
 
 variable (Γ hΓ) in
-/-- **Dimer Gibbs measures come from Gibbs measures.** The pull-back to `𝔛(G)` of a dimer Gibbs
-measure `μ` is a Gibbs measure of `γ^w`. -/
+/-- *Dimer Gibbs measures come from Gibbs measures.* The pull-back to $`\mathfrak{X}(G)` of a dimer
+Gibbs measure {lean}`μ` is a Gibbs measure of $`\gamma^w`. -/
 theorem IsDimerGibbs.isGibbs_comap_val {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     {μ : Measure (G.edgeSet → Bool)} (hμ : G.IsDimerGibbs w μ) :
     (dimerSpecification Γ hΓ hw).IsGibbs (μ.comap (Subtype.val : G.dimerSubshift Γ hΓ → _)) := by
@@ -459,9 +479,9 @@ theorem IsDimerGibbs.isGibbs_comap_val {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < 
       (dimerBoltzmann_setOf_not_isDimerConfiguration w F η.val)).trans lintegral_zero
 
 variable (Γ hΓ) in
-/-- **Dimer Gibbs measures are the push-forwards of Gibbs measures.** A measure on configurations
-is dimer Gibbs for a positive weight `w` iff it is the push-forward along the inclusion of a
-Gibbs probability measure of the dimer specification `γ^w` on `𝔛(G)`. -/
+/-- *Dimer Gibbs measures are the push-forwards of Gibbs measures.* A measure on configurations
+is dimer Gibbs for a positive weight {lean}`w` iff it is the push-forward along the inclusion of a
+Gibbs probability measure of the dimer specification $`\gamma^w` on $`\mathfrak{X}(G)`. -/
 theorem isDimerGibbs_iff_exists_isGibbs {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     {μ : Measure (G.edgeSet → Bool)} :
     G.IsDimerGibbs w μ ↔ ∃ ν : Measure (G.dimerSubshift Γ hΓ), IsProbabilityMeasure ν ∧
@@ -471,7 +491,7 @@ theorem isDimerGibbs_iff_exists_isGibbs {w : G.edgeSet → ℝ} (hw : ∀ e, 0 <
   rintro ⟨ν, _, hν, rfl⟩
   exact isDimerGibbs_map_val hw hν
 
-/-- **Dimer Gibbs measures form a weakly compact set.** For a positive weight, the dimer Gibbs
+/-- *Dimer Gibbs measures form a weakly compact set.* For a positive weight, the dimer Gibbs
 probability measures on configurations form a weakly compact set. -/
 theorem isCompact_setOf_isDimerGibbs {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) :
     IsCompact {μ : ProbabilityMeasure (G.edgeSet → Bool) | G.IsDimerGibbs w μ} := by

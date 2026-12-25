@@ -17,76 +17,86 @@ import TauCeti.MeasureTheory.Measure.Support.Bounded
 import TauCeti.Probability.Distributions.Semicircle.LocationScale
 import TauCeti.Probability.FreeProbability.Cumulant.Exponential
 import TauCeti.Probability.Moments.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The R-transform of a compactly supported measure
 
-Let `μ` be a probability measure on `ℝ` concentrated on `[-r, r]`, and let
-`G(ζ) = ∫ (ζ - x)⁻¹ dμ(x) = -m_μ(ζ)` be its Cauchy transform, the negative of its resolvent
-transform. The *R-transform* of `μ` is the value of its formal R-series,
+Let $`\mu` be a probability measure on $`\mathbb{R}` concentrated on $`[-r, r]`, and let
+$`G(\zeta) = \int (\zeta - x)^{-1} \, d\mu(x) = -m_{\mu}(\zeta)` be its Cauchy transform, the
+negative of its resolvent transform. The _R-transform_ of $`\mu` is the value of its formal
+R-series,
 
-`R_μ(w) = ∑ₙ κ_{n+1}(μ) wⁿ`,
+$`R_{\mu}(w) = \sum_n \kappa_{n+1}(\mu) w^n`,
 
-whose coefficients are the free cumulants of `μ`. The free cumulants grow at most like
-`|κₙ(μ)| ≤ (16 r) ^ n`, so the series converges for `16 r |w| < 1` and `R_μ` is analytic there,
-with the formal R-series as its Taylor series at `0`. This is the analytic-germ bridge between
-the formal and the analytic R-transforms.
+whose coefficients are the free cumulants of $`\mu`. The free cumulants grow at most like
+$`|\kappa_n(\mu)| \le (16 r)^n`, so the series converges for $`16 r |w| < 1` and $`R_{\mu}` is
+analytic there, with the formal R-series as its Taylor series at $`0`. This is the analytic-germ
+bridge between the formal and the analytic R-transforms.
 
-Voiculescu's characterization of the R-transform holds: `K(w) = w⁻¹ + R_μ(w)` is the inverse of
-`G` near infinity. Explicitly, `K(G(ζ)) = ζ` for every `|ζ| > 17 r`, and `G(K(w)) = w` for every
-`w ≠ 0` near `0`.
+Voiculescu's characterization of the R-transform holds: $`K(w) = w^{-1} + R_{\mu}(w)` is the inverse
+of $`G` near infinity. Explicitly, $`K(G(\zeta)) = \zeta` for every $`|\zeta| > 17 r`, and
+$`G(K(w)) = w` for every $`w \ne 0` near $`0`.
 
 Since the R-transform is analytic with the free cumulants as Taylor coefficients, it determines a
 compactly supported law. Free cumulants linearize free additive convolution, so R-transforms are
-additive: `R_{μ ⊞ ν}(w) = R_μ(w) + R_ν(w)` wherever the R-series of `μ` and `ν` both converge, in
-particular near `0`, and `R_{μ^{⊞N}} = N R_μ`. The semicircle law of centre `c` and variance `v`
-has `R(w) = c + v w`, a point mass `δ_a` has `R(w) = a`, dilating `μ` by `c` gives
-`R(w) = c R_μ(c w)`, and translating it by `c` adds `c` to `R_μ(w)` wherever the R-series of `μ`
-converges. The R-transforms of the free Poisson and Marchenko–Pastur laws are in
-`TauCeti.Probability.FreeProbability.FreePoisson.Law`.
+additive: $`R_{\mu \boxplus \nu}(w) = R_{\mu}(w) + R_{\nu}(w)` wherever the R-series of $`\mu` and
+$`\nu` both converge, in particular near $`0`, and $`R_{\mu^{\boxplus N}} = N R_{\mu}`. The
+semicircle law of centre $`c` and variance $`v` has $`R(w) = c + v w`, a point mass $`\delta_a` has
+$`R(w) = a`, dilating $`\mu` by $`c` gives $`R(w) = c R_{\mu}(c w)`, and translating it by $`c` adds
+$`c` to $`R_{\mu}(w)` wherever the R-series of $`\mu` converges. The R-transforms of the free
+Poisson and Marchenko–Pastur laws are in
+{module -checked}`TauCeti.Probability.FreeProbability.FreePoisson.Law`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.rTransform μ`: the R-transform `R_μ(w) = ∑ₙ κ_{n+1}(μ) wⁿ`.
+* {forward_lean}`MeasureTheory.Measure.rTransform μ`: the R-transform
+  $`R_{\mu}(w) = \sum_n \kappa_{n+1}(\mu) w^n`.
 
 ## Main results
 
-* `MeasureTheory.Measure.rTransform_def`, `MeasureTheory.Measure.rTransform_eq_tsum`,
-  `MeasureTheory.Measure.rTransform_zero` and `MeasureTheory.Measure.rTransform_zero_measure`:
-  the R-transform is the evaluation of the formal R-series, its value at `0` is the mean, and the
-  R-transform of the zero measure vanishes.
-* `MeasureTheory.Measure.hasSum_rTransform`, `MeasureTheory.Measure.norm_rTransform_le` and
-  `MeasureTheory.Measure.hasFPowerSeriesOnBall_rTransform`: the series converges for
-  `16 r |w| < 1`, and its Taylor series at `0` is the formal R-series.
-* `MeasureTheory.Measure.hasFPowerSeriesAt_rTransform` and
-  `MeasureTheory.Measure.analyticAt_rTransform`: the R-transform of a compactly supported
-  probability measure is analytic at `0`, with the formal R-series as its Taylor series.
-* `MeasureTheory.Measure.ext_of_rTransform_eventuallyEq`: R-transforms that agree near `0`
+* {forward}`MeasureTheory.Measure.rTransform_def`,
+  {forward}`MeasureTheory.Measure.rTransform_eq_tsum`,
+  {forward}`MeasureTheory.Measure.rTransform_zero` and
+  {forward}`MeasureTheory.Measure.rTransform_zero_measure`: the R-transform is the evaluation of the
+  formal R-series, its value at $`0` is the mean, and the R-transform of the zero measure vanishes.
+* {forward}`MeasureTheory.Measure.hasSum_rTransform`,
+  {forward}`MeasureTheory.Measure.norm_rTransform_le` and
+  {forward}`MeasureTheory.Measure.hasFPowerSeriesOnBall_rTransform`: the series converges for
+  $`16 r |w| < 1`, and its Taylor series at $`0` is the formal R-series.
+* {forward}`MeasureTheory.Measure.hasFPowerSeriesAt_rTransform` and
+  {forward}`MeasureTheory.Measure.analyticAt_rTransform`: the R-transform of a compactly supported
+  probability measure is analytic at $`0`, with the formal R-series as its Taylor series.
+* {forward}`MeasureTheory.Measure.ext_of_rTransform_eventuallyEq`: R-transforms that agree near $`0`
   determine compactly supported laws.
-* `MeasureTheory.Measure.inv_neg_resolventTransform_add_rTransform`: `K(G(ζ)) = ζ` for
-  `|ζ| > 17 r`.
-* `MeasureTheory.Measure.tendsto_neg_resolventTransform_cobounded_nhdsNE` and
-  `MeasureTheory.Measure.tendsto_inv_add_rTransform`: `G` maps a neighbourhood of infinity into a
-  punctured neighbourhood of `0`, and `K` maps a punctured neighbourhood of `0` into a
+* {forward}`MeasureTheory.Measure.inv_neg_resolventTransform_add_rTransform`: $`K(G(\zeta)) = \zeta`
+  for $`|\zeta| > 17 r`.
+* {forward}`MeasureTheory.Measure.tendsto_neg_resolventTransform_cobounded_nhdsNE` and
+  {forward}`MeasureTheory.Measure.tendsto_inv_add_rTransform`: $`G` maps a neighbourhood of infinity
+  into a punctured neighbourhood of $`0`, and $`K` maps a punctured neighbourhood of $`0` into a
   neighbourhood of infinity.
-* `MeasureTheory.Measure.eventually_neg_resolventTransform_inv_add_rTransform`: `G(K(w)) = w` for
-  `w ≠ 0` near `0`.
-* `MeasureTheory.Measure.rTransform_freeConv` and
-  `MeasureTheory.Measure.rTransform_freeConv_eventuallyEq`: `R_{μ ⊞ ν}(w) = R_μ(w) + R_ν(w)`
-  wherever both R-series converge, and so on a neighbourhood of `0`.
-* `MeasureTheory.Measure.rTransform_freeConvPow`: `R_{μ^{⊞N}} = N R_μ`.
-* `MeasureTheory.Measure.rTransform_semicircleReal`, `MeasureTheory.Measure.rTransform_dirac` and
-  `MeasureTheory.Measure.rTransform_map_const_mul`: R-transforms of semicircle laws, point masses
-  and dilations.
-* `MeasureTheory.Measure.rTransform_map_add_const`: translating `μ` by `c` adds `c` to `R_μ(w)`
-  wherever the R-series of `μ` converges.
+* {forward}`MeasureTheory.Measure.eventually_neg_resolventTransform_inv_add_rTransform`:
+  $`G(K(w)) = w` for $`w \ne 0` near $`0`.
+* {forward}`MeasureTheory.Measure.rTransform_freeConv` and
+  {forward}`MeasureTheory.Measure.rTransform_freeConv_eventuallyEq`:
+  $`R_{\mu \boxplus \nu}(w) = R_{\mu}(w) + R_{\nu}(w)` wherever both R-series converge, and so on a
+  neighbourhood of $`0`.
+* {forward}`MeasureTheory.Measure.rTransform_freeConvPow`: $`R_{\mu^{\boxplus N}} = N R_{\mu}`.
+* {forward}`MeasureTheory.Measure.rTransform_semicircleReal`,
+  {forward}`MeasureTheory.Measure.rTransform_dirac` and
+  {forward}`MeasureTheory.Measure.rTransform_map_const_mul`: R-transforms of semicircle laws, point
+  masses and dilations.
+* {forward}`MeasureTheory.Measure.rTransform_map_add_const`: translating $`\mu` by $`c` adds $`c` to
+  $`R_{\mu}(w)` wherever the R-series of $`\mu` converges.
 
 ## References
 
-* D. Voiculescu, *Addition of certain noncommuting random variables*, J. Funct. Anal. 66 (1986),
+* D. Voiculescu, _Addition of certain noncommuting random variables_, J. Funct. Anal. 66 (1986),
   323–346.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 12 and 16.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, §5.3.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 12 and 16.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, §5.3.
 -/
 
 public section
@@ -100,53 +110,57 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℝ} {r : ℝ}
 
-/-- The **R-transform** `R_μ(w) = ∑ₙ κ_{n+1}(μ) wⁿ` of a measure `μ` on `ℝ`: the value at `w ∈ ℂ`
-of the formal R-series of `x` for the moment functional `p ↦ ∫ p dμ`. For a probability measure
-`μ` concentrated on `[-r, r]` the series converges when `16 r |w| < 1`
-(`MeasureTheory.Measure.hasSum_rTransform`), and `w⁻¹ + R_μ(w)` inverts the Cauchy transform of
-`μ` near infinity. Where the series diverges, `R_μ(w)` is the junk value `0`. -/
+/-- The *R-transform* $`R_{\mu}(w) = \sum_n \kappa_{n+1}(\mu) w^n` of a measure {lean}`μ` on
+$`\mathbb{R}`: the value at $`w \in \mathbb{C}` of the formal R-series of $`x` for the moment
+functional $`p \mapsto \int p \, d\mu`. For a probability measure {lean}`μ` concentrated on
+$`[-r, r]` the series converges when $`16 r |w| < 1`
+({forward}`MeasureTheory.Measure.hasSum_rTransform`), and $`w^{-1} + R_{\mu}(w)` inverts the Cauchy
+transform of {lean}`μ` near infinity. Where the series diverges, $`R_{\mu}(w)` is the junk value
+$`0`. -/
 def rTransform (μ : Measure ℝ) (w : ℂ) : ℂ :=
   (rSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X).evalAt w
 
-/-- The R-transform of `μ` at `w` is the value at `w` of the formal R-series of `x` for the moment
-functional `p ↦ ∫ p dμ`. -/
+/-- The R-transform of {lean}`μ` at {lean}`w` is the value at {lean}`w` of the formal R-series of
+$`x` for the moment functional $`p \mapsto \int p \, d\mu`. -/
 theorem rTransform_def (μ : Measure ℝ) (w : ℂ) :
     μ.rTransform w = (rSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X).evalAt w := (rfl)
 
-/-- The R-transform is the sum `∑ₙ κ_{n+1}(μ) wⁿ`. -/
+/-- The R-transform is the sum $`\sum_n \kappa_{n+1}(\mu) w^n`. -/
 theorem rTransform_eq_tsum (μ : Measure ℝ) (w : ℂ) :
     μ.rTransform w = ∑' n, (μ.freeCumulant (n + 1) : ℂ) * w ^ n := by
   rw [rTransform, evalAt_def]
   exact tsum_congr fun n ↦ by rw [coeff_rSeries_eq_freeCumulant, Complex.real_smul]
 
-/-- The value of the R-transform at `0` is the mean `κ₁(μ) = ∫ x dμ`. -/
+/-- The value of the R-transform at $`0` is the mean $`\kappa_1(\mu) = \int x \, d\mu`. -/
 @[simp]
 theorem rTransform_zero (μ : Measure ℝ) : μ.rTransform 0 = ((∫ x, x ∂μ : ℝ) : ℂ) := by
   simp [rTransform, evalAt_at_zero, constantCoeff_rSeries]
 
-/-- The moment functional of a probability measure concentrated on `[-r, r]` satisfies
-`‖∫ xᵏ dμ‖ ≤ r ^ k`. -/
+/-- The moment functional of a probability measure concentrated on $`[-r, r]` satisfies
+$`\left\| \int x^k \, d\mu \right\| \le r^k`. -/
 private theorem norm_moment_le [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, |x| ≤ r) (k : ℕ) :
     ‖(fun p : ℝ[X] => ∫ x, p.eval x ∂μ) (Polynomial.X ^ k)‖ ≤ r ^ k := by
   simpa using abs_integral_pow_le hμ k
 
-/-- The terms of the R-series of `μ` at `w` are absolutely summable when `16 r |w| < 1`. -/
+/-- The terms of the R-series of {lean}`μ` at {lean}`w` are absolutely summable when
+$`16 r |w| < 1`.
+-/
 private theorem summable_norm_coeff_rSeries_smul_pow [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {w : ℂ} (hw : 16 * r * ‖w‖ < 1) :
     Summable fun n ↦ ‖coeff n (rSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) X) • w ^ n‖ :=
   (summable_norm_coeff_rSeries_mul_pow (fun k _ ↦ norm_moment_le hμ k) (z := ‖w‖)
     (by rwa [norm_norm])).congr fun n ↦ by rw [norm_mul, norm_pow, norm_norm, norm_smul, norm_pow]
 
-/-- **Convergence of the R-transform.** For a probability measure `μ` concentrated on `[-r, r]`
-and `16 r |w| < 1`, `R_μ(w) = ∑ₙ κ_{n+1}(μ) wⁿ` as a convergent series. -/
+/-- *Convergence of the R-transform.* For a probability measure {lean}`μ` concentrated on $`[-r, r]`
+and $`16 r |w| < 1`, $`R_{\mu}(w) = \sum_n \kappa_{n+1}(\mu) w^n` as a convergent series. -/
 theorem hasSum_rTransform [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {w : ℂ}
     (hw : 16 * r * ‖w‖ < 1) :
     HasSum (fun n ↦ (μ.freeCumulant (n + 1) : ℂ) * w ^ n) (μ.rTransform w) :=
   (hasSum_evalAt_of_summable_norm (summable_norm_coeff_rSeries_smul_pow hμ hw)).congr_fun
     fun n ↦ by rw [coeff_rSeries_eq_freeCumulant, Complex.real_smul]
 
-/-- **Bound on the R-transform.** For a probability measure `μ` concentrated on `[-r, r]` and
-`16 r |w| < 1`, `|R_μ(w)| ≤ 16 r / (1 - 16 r |w|)`. -/
+/-- *Bound on the R-transform.* For a probability measure {lean}`μ` concentrated on $`[-r, r]` and
+$`16 r |w| < 1`, $`|R_{\mu}(w)| \le 16 r / (1 - 16 r |w|)`. -/
 theorem norm_rTransform_le [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {w : ℂ}
     (hw : 16 * r * ‖w‖ < 1) : ‖μ.rTransform w‖ ≤ 16 * r / (1 - 16 * r * ‖w‖) := by
   have hr := nonneg_of_ae_abs_le hμ
@@ -158,9 +172,9 @@ theorem norm_rTransform_le [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, |x| 
         mul_le_mul_of_nonneg_right (abs_freeCumulant_le hμ (n + 1)) (by positivity)
     _ = 16 * r * (16 * r * ‖w‖) ^ n := by ring
 
-/-- **The analytic-germ bridge.** For a probability measure `μ` concentrated on `[-r, r]`, the
-R-transform is analytic on the disc `16 r |w| < 1`, and its power series at `0` is the formal
-R-series `∑ₙ κ_{n+1}(μ) wⁿ`. -/
+/-- *The analytic-germ bridge.* For a probability measure {lean}`μ` concentrated on $`[-r, r]`, the
+R-transform is analytic on the disc $`16 r |w| < 1`, and its power series at $`0` is the formal
+R-series $`\sum_n \kappa_{n+1}(\mu) w^n`. -/
 theorem hasFPowerSeriesOnBall_rTransform [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, |x| ≤ r) :
     HasFPowerSeriesOnBall μ.rTransform
       (FormalMultilinearSeries.ofScalars ℂ fun n ↦ (μ.freeCumulant (n + 1) : ℂ)) 0
@@ -177,7 +191,7 @@ theorem hasFPowerSeriesOnBall_rTransform [IsProbabilityMeasure μ] (hμ : ∀ᵐ
     _ = 1 := mul_inv_cancel₀ hpos.ne'
 
 /-- The R-transform of a compactly supported probability measure has the formal R-series
-`∑ₙ κ_{n+1}(μ) wⁿ` as its power series at `0`. -/
+$`\sum_n \kappa_{n+1}(\mu) w^n` as its power series at $`0`. -/
 theorem hasFPowerSeriesAt_rTransform [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) :
     HasFPowerSeriesAt μ.rTransform
       (FormalMultilinearSeries.ofScalars ℂ fun n ↦ (μ.freeCumulant (n + 1) : ℂ)) 0 := by
@@ -185,13 +199,13 @@ theorem hasFPowerSeriesAt_rTransform [IsProbabilityMeasure μ] (hμ : IsCompact 
   exact (hasFPowerSeriesOnBall_rTransform (r := r) (by simpa only [Real.norm_eq_abs] using hr))
     |>.hasFPowerSeriesAt
 
-/-- The R-transform of a compactly supported probability measure is analytic at `0`. -/
+/-- The R-transform of a compactly supported probability measure is analytic at $`0`. -/
 theorem analyticAt_rTransform [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) :
     AnalyticAt ℂ μ.rTransform 0 :=
   (hasFPowerSeriesAt_rTransform hμ).analyticAt
 
-/-- **R-transforms determine compactly supported laws.** Two compactly supported probability
-measures whose R-transforms agree near `0` are equal. -/
+/-- *R-transforms determine compactly supported laws.* Two compactly supported probability
+measures whose R-transforms agree near $`0` are equal. -/
 theorem ext_of_rTransform_eventuallyEq {ν : Measure ℝ} [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hμ : IsCompact μ.support) (hν : IsCompact ν.support)
     (h : μ.rTransform =ᶠ[𝓝 0] ν.rTransform) : μ = ν := by
@@ -203,7 +217,8 @@ theorem ext_of_rTransform_eventuallyEq {ν : Measure ℝ} [IsProbabilityMeasure 
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn
   exact_mod_cast congrFun heq m
 
-/-- The terms `m_n ζ^{-(n+1)}` of `z M(z)` at `z = ζ⁻¹` sum to `-m_μ(ζ)` when `r < |ζ|`. -/
+/-- The terms $`m_n \zeta^{-(n+1)}` of $`z M(z)` at $`z = \zeta^{-1}` sum to $`-m_{\mu}(\zeta)` when
+$`r < |\zeta|`. -/
 private theorem hasSum_coeff_X_mul_momentSeries_smul_pow [IsFiniteMeasure μ]
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {ζ : ℂ} (hζ : r < ‖ζ‖) :
     HasSum (fun n ↦ coeff n (PowerSeries.X *
@@ -220,7 +235,8 @@ private theorem hasSum_coeff_X_mul_momentSeries_smul_pow [IsFiniteMeasure μ]
   push_cast
   rfl
 
-/-- The terms of the moment series of `μ` at `z` satisfy `‖m_n zⁿ‖ ≤ (r |z|) ^ n`. -/
+/-- The terms of the moment series of {lean}`μ` at {lean}`z` satisfy $`\|m_n z^n\| \le (r |z|)^n`.
+-/
 private theorem norm_coeff_momentSeries_smul_pow_le [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) (z : ℂ) (n : ℕ) :
     ‖coeff n (momentSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) Polynomial.X) • z ^ n‖ ≤
@@ -228,7 +244,8 @@ private theorem norm_coeff_momentSeries_smul_pow_le [IsProbabilityMeasure μ]
   rw [norm_smul, norm_pow, Real.norm_eq_abs, coeff_momentSeries, mul_pow]
   exact mul_le_mul_of_nonneg_right (by simpa using abs_integral_pow_le hμ n) (by positivity)
 
-/-- For `r |z| < 1`, the terms of the moment series of `μ` at `z` are absolutely summable. -/
+/-- For $`r |z| < 1`, the terms of the moment series of {lean}`μ` at {lean}`z` are absolutely
+summable. -/
 private theorem summable_norm_coeff_momentSeries_smul_pow [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {z : ℂ} (hz : r * ‖z‖ < 1) :
     Summable fun n ↦
@@ -236,8 +253,8 @@ private theorem summable_norm_coeff_momentSeries_smul_pow [IsProbabilityMeasure 
   (summable_geometric_of_lt_one (mul_nonneg (nonneg_of_ae_abs_le hμ) (norm_nonneg z))
     hz).of_nonneg_of_le (fun _ ↦ norm_nonneg _) (norm_coeff_momentSeries_smul_pow_le hμ z)
 
-/-- For `17 r |z| < 1`, the terms of `z M(z)` at `z` are absolutely summable, with absolute sum at
-most `(17 / 16) |z|`. -/
+/-- For $`17 r |z| < 1`, the terms of $`z M(z)` at {lean}`z` are absolutely summable, with absolute
+sum at most $`(17 / 16) |z|`. -/
 private theorem tsum_norm_coeff_X_mul_momentSeries_smul_pow_le [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {z : ℂ} (hz : 17 * r * ‖z‖ < 1) :
     (Summable fun n ↦ ‖coeff n (PowerSeries.X *
@@ -262,8 +279,8 @@ private theorem tsum_norm_coeff_X_mul_momentSeries_smul_pow_le [IsProbabilityMea
   rw [tsum_geometric_of_lt_one (by norm_num) (by norm_num)]
   norm_num
 
-/-- For `16 r |u| < 1`, the free cumulant series `C(u) = 1 + u R(u)` of `μ` evaluates at `u` to
-`1 + u R_μ(u)`. -/
+/-- For $`16 r |u| < 1`, the free cumulant series $`C(u) = 1 + u R(u)` of {lean}`μ` evaluates at
+{lean}`u` to $`1 + u R_{\mu}(u)`. -/
 private theorem evalAt_freeCumulantSeries [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, |x| ≤ r)
     {u : ℂ} (hu : 16 * r * ‖u‖ < 1) :
     (freeCumulantSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) Polynomial.X).evalAt u =
@@ -277,7 +294,7 @@ private theorem evalAt_freeCumulantSeries [IsProbabilityMeasure μ] (hμ : ∀�
     evalAt_add_of_summable_norm h1u (summable_norm_coeff_mul_smul_pow hXu hRu),
     evalAt_mul_of_summable_norm hXu hRu, evalAt_one, evalAt_X, rTransform]
 
-/-- If `u = ζ⁻¹ (1 + u R)` with `ζ ≠ 0`, then `u⁻¹ + R = ζ`. -/
+/-- If $`u = \zeta^{-1} (1 + u R)` with $`\zeta \ne 0`, then $`u^{-1} + R = \zeta`. -/
 private theorem inv_add_eq_of_eq_inv_mul {u ζ R : ℂ} (hζ : ζ ≠ 0) (h : u = ζ⁻¹ * (1 + u * R)) :
     u⁻¹ + R = ζ := by
   have hu0 : u ≠ 0 := fun h0 ↦ inv_ne_zero hζ (by simpa [h0] using h.symm)
@@ -288,9 +305,9 @@ private theorem inv_add_eq_of_eq_inv_mul {u ζ R : ℂ} (hζ : ζ ≠ 0) (h : u 
   rw [mul_add, mul_inv_cancel₀ hu0]
   linear_combination -h2
 
-/-- **The R-transform inverts the Cauchy transform near infinity.** For a probability measure `μ`
-concentrated on `[-r, r]` and `|ζ| > 17 r`, the Cauchy transform `G(ζ) = -m_μ(ζ)` satisfies
-`G(ζ)⁻¹ + R_μ(G(ζ)) = ζ`. -/
+/-- *The R-transform inverts the Cauchy transform near infinity.* For a probability measure
+{lean}`μ` concentrated on $`[-r, r]` and $`|\zeta| > 17 r`, the Cauchy transform
+$`G(\zeta) = -m_{\mu}(\zeta)` satisfies $`G(\zeta)^{-1} + R_{\mu}(G(\zeta)) = \zeta`. -/
 theorem inv_neg_resolventTransform_add_rTransform [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ x ∂μ, |x| ≤ r) {ζ : ℂ} (hζ : 17 * r < ‖ζ‖) :
     (-resolventTransform μ ζ)⁻¹ + μ.rTransform (-resolventTransform μ ζ) = ζ := by
@@ -336,8 +353,8 @@ theorem inv_neg_resolventTransform_add_rTransform [IsProbabilityMeasure μ]
   rw [hsub] at hMz
   exact inv_add_eq_of_eq_inv_mul (norm_pos_iff.1 hζ0) hMz
 
-/-- The Cauchy transform `G = -m_μ` of a compactly supported probability measure `μ` tends to `0`
-at infinity through nonzero values. -/
+/-- The Cauchy transform $`G = -m_{\mu}` of a compactly supported probability measure {lean}`μ`
+tends to $`0` at infinity through nonzero values. -/
 theorem tendsto_neg_resolventTransform_cobounded_nhdsNE [IsProbabilityMeasure μ]
     (hμ : IsCompact μ.support) :
     Tendsto (fun ζ ↦ -resolventTransform μ ζ) (Bornology.cobounded ℂ) (𝓝[≠] 0) := by
@@ -354,8 +371,8 @@ theorem tendsto_neg_resolventTransform_cobounded_nhdsNE [IsProbabilityMeasure μ
   rw [h, inv_zero, zero_add] at hspec
   exact hspec.symm
 
-/-- `K(w) = w⁻¹ + R_μ(w)` tends to infinity as `w → 0`, for a compactly supported probability
-measure `μ`. -/
+/-- $`K(w) = w^{-1} + R_{\mu}(w)` tends to infinity as $`w \to 0`, for a compactly supported
+probability measure {lean}`μ`. -/
 theorem tendsto_inv_add_rTransform [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) :
     Tendsto (fun w ↦ w⁻¹ + μ.rTransform w) (𝓝[≠] 0) (Bornology.cobounded ℂ) := by
   rw [← tendsto_norm_atTop_iff_cobounded]
@@ -370,9 +387,9 @@ theorem tendsto_inv_add_rTransform [IsProbabilityMeasure μ] (hμ : IsCompact μ
   exact tendsto_atTop_mono' _ hb (tendsto_atTop_add_const_right _ _
     (tendsto_norm_atTop_iff_cobounded.2 tendsto_inv₀_nhdsNE_zero))
 
-/-- **The Cauchy transform inverts `w⁻¹ + R_μ(w)` near `0`.** For a compactly supported
-probability measure `μ` and every `w ≠ 0` close enough to `0`, the Cauchy transform `G = -m_μ`
-satisfies `G(w⁻¹ + R_μ(w)) = w`. -/
+/-- *The Cauchy transform inverts $`w^{-1} + R_{\mu}(w)` near $`0`.* For a compactly supported
+probability measure {lean}`μ` and every $`w \ne 0` close enough to $`0`, the Cauchy transform
+$`G = -m_{\mu}` satisfies $`G(w^{-1} + R_{\mu}(w)) = w`. -/
 theorem eventually_neg_resolventTransform_inv_add_rTransform [IsProbabilityMeasure μ]
     (hμ : IsCompact μ.support) :
     ∀ᶠ w in 𝓝[≠] (0 : ℂ), -resolventTransform μ (w⁻¹ + μ.rTransform w) = w := by
@@ -413,8 +430,9 @@ theorem eventually_neg_resolventTransform_inv_add_rTransform [IsProbabilityMeasu
   have : ‖w - u‖ = 0 := by nlinarith [norm_nonneg (w - u)]
   exact (sub_eq_zero.1 (norm_eq_zero.1 this)).symm
 
-/-- **Additivity of the R-transform.** For compactly supported probability measures `μ` and `ν`
-and a point `w` at which both R-series `∑ₙ κ_{n+1} wⁿ` converge, `R_{μ ⊞ ν}(w) = R_μ(w) + R_ν(w)`.
+/-- *Additivity of the R-transform.* For compactly supported probability measures {lean}`μ` and
+{lean}`ν` and a point {lean}`w` at which both R-series $`\sum_n \kappa_{n+1} w^n` converge,
+$`R_{\mu \boxplus \nu}(w) = R_{\mu}(w) + R_{\nu}(w)`.
 -/
 theorem rTransform_freeConv {ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : IsCompact μ.support) (hν : IsCompact ν.support) {w : ℂ}
@@ -428,8 +446,8 @@ theorem rTransform_freeConv {ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProb
     push_cast
     ring
 
-/-- **Additivity of the R-transform near `0`.** For compactly supported probability measures `μ`
-and `ν`, `R_{μ ⊞ ν} = R_μ + R_ν` on a neighbourhood of `0`. -/
+/-- *Additivity of the R-transform near $`0`.* For compactly supported probability measures
+{lean}`μ` and {lean}`ν`, $`R_{\mu \boxplus \nu} = R_{\mu} + R_{\nu}` on a neighbourhood of $`0`. -/
 theorem rTransform_freeConv_eventuallyEq {ν : Measure ℝ} [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hμ : IsCompact μ.support) (hν : IsCompact ν.support) :
     (μ.freeConv ν).rTransform =ᶠ[𝓝 0] μ.rTransform + ν.rTransform := by
@@ -438,8 +456,8 @@ theorem rTransform_freeConv_eventuallyEq {ν : Measure ℝ} [IsProbabilityMeasur
   simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul] at h₁ h₂
   exact rTransform_freeConv hμ hν h₁.summable h₂.summable
 
-/-- The R-transform of a free convolution power: `R_{μ^{⊞N}} = N R_μ` for a compactly supported
-probability measure `μ`. -/
+/-- The R-transform of a free convolution power: $`R_{\mu^{\boxplus N}} = N R_{\mu}` for a compactly
+supported probability measure {lean}`μ`. -/
 theorem rTransform_freeConvPow [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) (N : ℕ)
     (w : ℂ) : (μ.freeConvPow N).rTransform w = N * μ.rTransform w := by
   rw [rTransform_eq_tsum, rTransform_eq_tsum, ← tsum_mul_left]
@@ -448,7 +466,8 @@ theorem rTransform_freeConvPow [IsProbabilityMeasure μ] (hμ : IsCompact μ.sup
     push_cast
     ring
 
-/-- The R-transform of the semicircle law of centre `c` and variance `v` is `R(w) = c + v w`. -/
+/-- The R-transform of the semicircle law of centre {lean}`c` and variance {lean}`v` is
+$`R(w) = c + v w`. -/
 @[simp]
 theorem rTransform_semicircleReal (c : ℝ) (v : NNReal) (w : ℂ) :
     (semicircleReal c v).rTransform w = c + v * w := by
@@ -458,15 +477,15 @@ theorem rTransform_semicircleReal (c : ℝ) (v : NNReal) (w : ℂ) :
     simp only [Finset.mem_range, not_lt] at hn
     split_ifs <;> first | omega | simp
 
-/-- The R-transform of the point mass `δ_a` is the constant `a`. -/
+/-- The R-transform of the point mass $`\delta_a` is the constant {lean}`a`. -/
 @[simp]
 theorem rTransform_dirac (a : ℝ) (w : ℂ) : (dirac a).rTransform w = a := by
   rw [← semicircleReal_zero_var, rTransform_semicircleReal]
   simp
 
-/-- Translating a measure by `c` adds `c` to its R-transform: for a compactly supported
-probability measure `μ` and a point `w` at which its R-series converges,
-`R_{μ ∘ (· + c)⁻¹}(w) = R_μ(w) + c`. -/
+/-- Translating a measure by {lean}`c` adds {lean}`c` to its R-transform: for a compactly supported
+probability measure {lean}`μ` and a point {lean}`w` at which its R-series converges,
+$`R_{\mu \circ (\cdot + c)^{-1}}(w) = R_{\mu}(w) + c`. -/
 theorem rTransform_map_add_const [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) (c : ℝ)
     {w : ℂ} (hsμ : Summable fun n ↦ (μ.freeCumulant (n + 1) : ℂ) * w ^ n) :
     (μ.map (· + c)).rTransform w = μ.rTransform w + c := by
@@ -475,7 +494,8 @@ theorem rTransform_map_add_const [IsProbabilityMeasure μ] (hμ : IsCompact μ.s
   rw [freeCumulant_dirac c n.succ_ne_zero]
   split_ifs <;> simp_all
 
-/-- Dilating a measure by `c` dilates its R-transform: `R_{μ ∘ (c ·)⁻¹}(w) = c R_μ(c w)`. -/
+/-- Dilating a measure by {lean}`c` dilates its R-transform:
+$`R_{\mu \circ (c \cdot)^{-1}}(w) = c R_{\mu}(c w)`. -/
 @[simp]
 theorem rTransform_map_const_mul (μ : Measure ℝ) (c : ℝ) (w : ℂ) :
     (μ.map (c * ·)).rTransform w = c * μ.rTransform (c * w) := by

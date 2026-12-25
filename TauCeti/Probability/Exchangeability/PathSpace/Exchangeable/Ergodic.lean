@@ -19,9 +19,10 @@ An exchangeable path law is invariant under the group of finitely supported perm
 index, acting on path space as in {module}`TauCeti.Probability.Process.PathLaw.FinitaryAction`. This
 file identifies ergodicity of that action with triviality of the exchangeable σ-algebra:
 
-```
-(∀ s, MeasurableSet[exchangeableSigma α] s → ρ s = 0 ∨ ρ s = 1)
-  ↔  ErgodicSMul FinitaryPerm (ℕ → α) ρ
+```leanTerm
+fun (α : Type) [MeasurableSpace α] (ρ : MeasureTheory.Measure (ℕ → α)) =>
+  (∀ s, @MeasurableSet _ (TauCeti.Probability.exchangeableSigma α) s → ρ s = 0 ∨ ρ s = 1)
+    ↔ ErgodicSMul TauCeti.FinitaryPerm (ℕ → α) ρ
 ```
 
 ({forward (full := TauCeti.Probability.exchangeableSigma_trivial_iff_ergodicSMul)}`exchangeableSigma_trivial_iff_ergodicSMul`).

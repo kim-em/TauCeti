@@ -9,50 +9,57 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.Order.Fin.Clamp
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hidden Markov models and their joint densities
 
-A hidden Markov model `M : HMM S Y` has hidden states in a type `S` and observations in a
-measurable space `Y`. It consists of an initial law `M.init : PMF S`, a transition law
-`M.trans s : PMF S` for each state, a reference measure `M.ref` on `Y`, and for each state `s`
-the density `M.dens s : Y → ℝ≥0` of its emission law with respect to `M.ref`.
+A hidden Markov model $`M : \operatorname{HMM}(S, Y)` has hidden states in a type $`S` and
+observations in a measurable space $`Y`. It consists of an initial law {forward}`TauCeti.HMM.init`
+of $`M`, of type {name}`PMF` $`S`, a transition law {forward}`TauCeti.HMM.trans` of $`M` at $`s`, of
+type {name}`PMF` $`S` for each state, a reference measure {forward}`TauCeti.HMM.ref` of $`M` on
+$`Y`, and for each state $`s` the density $`\operatorname{dens}_M(s) : Y \to \mathbb{R}_{\ge 0}` of
+its emission law with respect to {forward}`TauCeti.HMM.ref` of $`M`.
 
-The **joint density** `M.jointDensity x y n` of a state path `x : ℕ → S` and an observation
-sequence `y : ℕ → Y` up to time `n` is
-`init (x 0) * dens (x 0) (y 0) * ∏ t < n, trans (x t) (x (t + 1)) * dens (x (t + 1)) (y (t + 1))`:
+The *joint density* $`\operatorname{jointDensity}_M(x, y, n)` of a state path
+$`x : \mathbb{N} \to S` and an observation sequence $`y : \mathbb{N} \to Y` up to time $`n` is
+$`\operatorname{init}(x(0)) \cdot \operatorname{dens}(x(0), y(0)) \cdot \prod_{t < n} \operatorname{trans}(x(t), x(t + 1)) \cdot \operatorname{dens}(x(t + 1), y(t + 1))`:
 the observation at each time is weighted by the state at that same time. It only depends on the
-states `x 0, …, x n` (`jointDensity_congr`). Summed over these finitely many states, that is over
-the state sequences `Fin (n + 1) → S`, it gives the likelihood of the observations up to time `n`;
-its maximum over the same state sequences is the value of a most probable state sequence.
+states $`x 0, \ldots, x n` ({forward (full := TauCeti.HMM.jointDensity_congr)}`jointDensity_congr`).
+Summed over these finitely many states, that is over the state sequences
+{forward_lean}`Fin (n + 1) → S`, it gives the likelihood of the observations up to time $`n`; its
+maximum over the same state sequences is the value of a most probable state sequence.
 
 ## Main definitions
 
-* `TauCeti.HMM`: hidden Markov models with emission densities.
-* `TauCeti.HMM.ofPMF`: the model with a discrete observation space, counting measure as reference
-  measure and emission laws given by probability mass functions.
-* `TauCeti.HMM.ofMeasure`: the model whose emission laws are given probability measures dominated
-  by a σ-finite reference measure, with their Radon–Nikodym derivatives as densities.
-* `TauCeti.HMM.jointDensity`: the joint density of a state path and an observation sequence.
+* {forward}`TauCeti.HMM`: hidden Markov models with emission densities.
+* {forward}`TauCeti.HMM.ofPMF`: the model with a discrete observation space, counting measure as
+  reference measure and emission laws given by probability mass functions.
+* {forward}`TauCeti.HMM.ofMeasure`: the model whose emission laws are given probability measures
+  dominated by a σ-finite reference measure, with their Radon–Nikodym derivatives as densities.
+* {forward}`TauCeti.HMM.jointDensity`: the joint density of a state path and an observation
+  sequence.
 
 ## Main statements
 
-* `TauCeti.HMM.jointDensity_succ`: the joint density at horizon `n + 1` is the joint density at
-  horizon `n` times one transition probability and one emission density.
-* `TauCeti.HMM.jointDensity_congr`: the joint density up to time `n` only depends on the states and
-  observations at times `≤ n`.
-* `TauCeti.HMM.measurable_jointDensity_clamp`: the joint density is a measurable function of the
-  finite observation record.
-* `TauCeti.HMM.jointDensity_snoc_clamp`: extending a finite state record by one state multiplies
-  its joint density by one transition probability and one emission density.
-* `TauCeti.HMM.withDensity_ofMeasure_dens`: every family of emission laws dominated by a σ-finite
-  measure is the family of emission laws of a model.
+* {forward}`TauCeti.HMM.jointDensity_succ`: the joint density at horizon $`n + 1` is the joint
+  density at horizon $`n` times one transition probability and one emission density.
+* {forward}`TauCeti.HMM.jointDensity_congr`: the joint density up to time $`n` only depends on the
+  states and observations at times $`\le n`.
+* {forward}`TauCeti.HMM.measurable_jointDensity_clamp`: the joint density is a measurable function
+  of the finite observation record.
+* {forward}`TauCeti.HMM.jointDensity_snoc_clamp`: extending a finite state record by one state
+  multiplies its joint density by one transition probability and one emission density.
+* {forward}`TauCeti.HMM.withDensity_ofMeasure_dens`: every family of emission laws dominated by a
+  σ-finite measure is the family of emission laws of a model.
 
 ## References
 
 * L. R. Rabiner, *A tutorial on hidden Markov models and selected applications in speech
-  recognition*, Proc. IEEE **77** (1989), equations (12)–(15).
-* R. van Handel, *Hidden Markov models*, lecture notes, Princeton University (2008),
+  recognition*, Proc. IEEE *77* (1989), equations (12)–(15).
+* R. van Handel, _Hidden Markov models_, lecture notes, Princeton University (2008),
   Definitions 1.6 and 1.9.
 -/
 
@@ -65,22 +72,23 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- A hidden Markov model with hidden states in `S` and observations in the measurable space `Y`:
-an initial law and a transition law on the states, and for each state an emission law on `Y`,
-given by its density with respect to a common reference measure. -/
+/-- A hidden Markov model with hidden states in {lean}`S` and observations in the measurable space
+{lean}`Y`: an initial law and a transition law on the states, and for each state an emission law on
+{lean}`Y`, given by its density with respect to a common reference measure. -/
 @[ext]
 structure HMM (S Y : Type*) [MeasurableSpace Y] where
-  /-- The law of the state at time `0`. -/
+  /-- The law of the state at time $`0`. -/
   init : PMF S
   /-- The law of the next state, from each state. -/
   trans : S → PMF S
   /-- The reference measure on the observations. -/
   ref : Measure Y
-  /-- The density with respect to `ref` of the law of the observation emitted in each state. -/
+  /-- The density with respect to {name (full := TauCeti.HMM.ref)}`ref` of the law of the
+  observation emitted in each state. -/
   dens : S → Y → ℝ≥0
   /-- Each emission density is measurable. -/
   measurable_dens : ∀ s, Measurable (dens s)
-  /-- Each emission density integrates to `1`, so that it is the density of a probability
+  /-- Each emission density integrates to $`1`, so that it is the density of a probability
   measure. -/
   lintegral_dens : ∀ s, ∫⁻ y, (dens s y : ℝ≥0∞) ∂ref = 1
 
@@ -96,9 +104,9 @@ section OfPMF
 
 variable [DiscreteMeasurableSpace Y]
 
-/-- The hidden Markov model with initial law `init`, transition laws `trans` and emission mass
-functions `emit` on a discrete observation space; its reference measure is counting measure and
-its emission densities are the mass functions. -/
+/-- The hidden Markov model with initial law {name}`init`, transition laws {name}`trans` and
+emission mass functions {lean}`emit` on a discrete observation space; its reference measure is
+counting measure and its emission densities are the mass functions. -/
 def ofPMF (init : PMF S) (trans : S → PMF S) (emit : S → PMF Y) : HMM S Y where
   init := init
   trans := trans
@@ -119,17 +127,18 @@ theorem ofPMF_trans : (ofPMF init trans emit).trans = trans := (rfl)
 @[simp]
 theorem ofPMF_ref : (ofPMF init trans emit).ref = Measure.count := (rfl)
 
-/-- The emission density of `ofPMF init trans emit` in the state `s` at `y` is the mass
-`emit s y`, truncated to `ℝ≥0`. -/
+/-- The emission density of {lean}`ofPMF init trans emit` in the state {lean}`s` at {lean}`y` is the
+mass {lean}`emit s y`, truncated to $`\mathbb{R}\ge0`. -/
 theorem ofPMF_dens (s : S) (y : Y) : (ofPMF init trans emit).dens s y = (emit s y).toNNReal :=
   (rfl)
 
-/-- The emission densities of `ofPMF init trans emit` are the emission mass functions. -/
+/-- The emission densities of {lean}`ofPMF init trans emit` are the emission mass functions. -/
 @[simp]
 theorem coe_ofPMF_dens (s : S) (y : Y) : ((ofPMF init trans emit).dens s y : ℝ≥0∞) = emit s y :=
   ENNReal.coe_toNNReal (PMF.apply_ne_top _ _)
 
-/-- The emission law of `ofPMF init trans emit` in the state `s` is the measure of `emit s`. -/
+/-- The emission law of {lean}`ofPMF init trans emit` in the state {lean}`s` is the measure of
+{lean}`emit s`. -/
 theorem withDensity_ofPMF_dens (s : S) :
     (ofPMF init trans emit).ref.withDensity (fun y ↦ ((ofPMF init trans emit).dens s y : ℝ≥0∞)) =
       (emit s).toMeasure := by
@@ -147,10 +156,11 @@ section OfMeasure
 variable (init : PMF S) (trans : S → PMF S) (ref : Measure Y) [SigmaFinite ref]
   (emit : S → Measure Y) [∀ s, IsProbabilityMeasure (emit s)] (hemit : ∀ s, emit s ≪ ref)
 
-/-- The hidden Markov model with initial law `init`, transition laws `trans`, reference measure
-`ref` and emission laws `emit`, each absolutely continuous with respect to `ref`. Its emission
-densities are the Radon–Nikodym derivatives `(emit s).rnDeriv ref`, which are finite almost
-everywhere, truncated to `ℝ≥0`. -/
+/-- The hidden Markov model with initial law {name}`init`, transition laws {name}`trans`, reference
+measure {name}`ref` and emission laws {lean}`emit`, each absolutely continuous with respect to
+{name}`ref`. Its emission densities are the Radon–Nikodym derivatives
+{lean}`fun s => (emit s).rnDeriv ref`, which are finite almost everywhere, truncated to
+$`\mathbb{R}\ge0`. -/
 def ofMeasure : HMM S Y where
   init := init
   trans := trans
@@ -170,22 +180,23 @@ theorem ofMeasure_trans : (ofMeasure init trans ref emit hemit).trans = trans :=
 @[simp]
 theorem ofMeasure_ref : (ofMeasure init trans ref emit hemit).ref = ref := (rfl)
 
-/-- The emission density of `ofMeasure init trans ref emit hemit` in the state `s` at `y` is the
-Radon–Nikodym derivative `(emit s).rnDeriv ref y`, truncated to `ℝ≥0`. -/
+/-- The emission density of {lean}`ofMeasure init trans ref emit hemit` in the state {lean}`s` at
+{lean}`y` is the Radon–Nikodym derivative {lean}`(emit s).rnDeriv ref y`, truncated to
+$`\mathbb{R}\ge0`. -/
 theorem ofMeasure_dens (s : S) (y : Y) :
     (ofMeasure init trans ref emit hemit).dens s y = ((emit s).rnDeriv ref y).toNNReal :=
   (rfl)
 
-/-- The emission densities of `ofMeasure init trans ref emit hemit` are the Radon–Nikodym
+/-- The emission densities of {lean}`ofMeasure init trans ref emit hemit` are the Radon–Nikodym
 derivatives of the emission laws, almost everywhere with respect to the reference measure. -/
 theorem coe_ofMeasure_dens_ae_eq (s : S) :
     (fun y ↦ ((ofMeasure init trans ref emit hemit).dens s y : ℝ≥0∞)) =ᵐ[ref]
       (emit s).rnDeriv ref :=
   (Measure.rnDeriv_ne_top (emit s) ref).mono fun _ h ↦ ENNReal.coe_toNNReal h
 
-/-- Every family of probability measures dominated by a σ-finite measure `ref` is the family of
-emission laws of a hidden Markov model with reference measure `ref`: the emission law in the state
-`s` of `ofMeasure init trans ref emit hemit` is `emit s`. -/
+/-- Every family of probability measures dominated by a σ-finite measure {name}`ref` is the family
+of emission laws of a hidden Markov model with reference measure {name}`ref`: the emission law in
+the state {lean}`s` of {lean}`ofMeasure init trans ref emit hemit` is {lean}`emit s`. -/
 theorem withDensity_ofMeasure_dens (s : S) :
     ref.withDensity (fun y ↦ ((ofMeasure init trans ref emit hemit).dens s y : ℝ≥0∞)) =
       emit s := by
@@ -198,21 +209,22 @@ end OfMeasure
 
 variable (M : HMM S Y)
 
-/-- The joint density of the state path `x` and the observation sequence `y` up to time `n`:
-`init (x 0) * dens (x 0) (y 0) * ∏ t < n, trans (x t) (x (t + 1)) * dens (x (t + 1)) (y (t + 1))`.
-It only depends on `x` and `y` at times `≤ n` (`jointDensity_congr`). -/
+/-- The joint density of the state path {lean}`x` and the observation sequence {lean}`y` up to time
+{lean}`n`:
+$`\operatorname{init}(x(0)) \cdot \operatorname{dens}(x(0), y(0)) \cdot \prod_{t < n} \operatorname{trans}(x(t), x(t + 1)) \cdot \operatorname{dens}(x(t + 1), y(t + 1))`.
+It only depends on {lean}`x` and {lean}`y` at times $`\le n` ({forward}`jointDensity_congr`). -/
 def jointDensity (x : ℕ → S) (y : ℕ → Y) (n : ℕ) : ℝ≥0∞ :=
   M.init (x 0) * M.dens (x 0) (y 0) *
     ∏ t ∈ range n, (M.trans (x t) (x (t + 1)) * M.dens (x (t + 1)) (y (t + 1)))
 
-/-- The defining formula of the joint density as a product over the time steps `t < n`. -/
+/-- The defining formula of the joint density as a product over the time steps $`t < n`. -/
 theorem jointDensity_def (x : ℕ → S) (y : ℕ → Y) (n : ℕ) :
     M.jointDensity x y n = M.init (x 0) * M.dens (x 0) (y 0) *
       ∏ t ∈ range n, (M.trans (x t) (x (t + 1)) * M.dens (x (t + 1)) (y (t + 1))) :=
   (rfl)
 
-/-- The joint density at horizon `0` weighs the observation at time `0` by the state at
-time `0`. -/
+/-- The joint density at horizon $`0` weighs the observation at time $`0` by the state at
+time $`0`. -/
 @[simp]
 theorem jointDensity_zero (x : ℕ → S) (y : ℕ → Y) :
     M.jointDensity x y 0 = M.init (x 0) * M.dens (x 0) (y 0) := by
@@ -226,9 +238,10 @@ theorem jointDensity_succ (x : ℕ → S) (y : ℕ → Y) (n : ℕ) :
       M.jointDensity x y n * M.trans (x n) (x (n + 1)) * M.dens (x (n + 1)) (y (n + 1)) := by
   simp only [jointDensity, prod_range_succ, mul_assoc]
 
-/-- The joint density is the probability `init (x 0) * ∏ t < n, trans (x t) (x (t + 1))` of the
-state path up to time `n` times the product of the emission densities `dens (x t) (y t)` for
-`t ≤ n`. -/
+/-- The joint density is the probability
+$`\operatorname{init}(x(0)) \cdot \prod_{t < n} \operatorname{trans}(x(t), x(t + 1))` of the state
+path up to time {lean}`n` times the product of the emission densities
+$`\operatorname{dens}(x(t), y(t))` for $`t \le n`. -/
 theorem jointDensity_eq_prod (x : ℕ → S) (y : ℕ → Y) (n : ℕ) :
     M.jointDensity x y n = M.init (x 0) * (∏ t ∈ range n, M.trans (x t) (x (t + 1))) *
       ∏ t ∈ range (n + 1), (M.dens (x t) (y t) : ℝ≥0∞) := by
@@ -239,8 +252,8 @@ theorem jointDensity_eq_prod (x : ℕ → S) (y : ℕ → Y) (n : ℕ) :
       prod_range_succ (fun t ↦ (M.dens (x t) (y t) : ℝ≥0∞)) (n + 1)]
     ring
 
-/-- The joint density up to time `n` only depends on the states and observations at times
-`≤ n`. -/
+/-- The joint density up to time {lean}`n` only depends on the states and observations at times
+$`\le n`. -/
 theorem jointDensity_congr {x x' : ℕ → S} {y y' : ℕ → Y} {n : ℕ} (hx : ∀ t ≤ n, x t = x' t)
     (hy : ∀ t ≤ n, y t = y' t) : M.jointDensity x y n = M.jointDensity x' y' n := by
   induction n with
@@ -269,15 +282,16 @@ theorem measurable_jointDensity (x : ℕ → S) (n : ℕ) :
   simp only [jointDensity_def]
   fun_prop
 
-/-- For a fixed state path and horizon `n`, the joint density is a measurable function of the
-observation record `w : Fin (n + 1) → Y`, read as the sequence `fun i ↦ w (Fin.clamp i n)`. -/
+/-- For a fixed state path and horizon {lean}`n`, the joint density is a measurable function of the
+observation record $`w` of type {lean}`Fin (n + 1) → Y`, read as the sequence
+$`i \mapsto w(\operatorname{clamp}(i, n))` with {name}`Fin.clamp`. -/
 theorem measurable_jointDensity_clamp (x : ℕ → S) (n : ℕ) :
     Measurable fun w : Fin (n + 1) → Y ↦ M.jointDensity x (fun i ↦ w (Fin.clamp i n)) n := by
   fun_prop
 
-/-- Extending a state record `x` of length `t + 1` by a state `s'` at time `t + 1` multiplies its
-joint density by the transition probability from the last state of `x` to `s'` and the emission
-density of `s'` at the observation at time `t + 1`. -/
+/-- Extending a state record {lean}`x` of length $`t + 1` by a state {lean}`s'` at time $`t + 1`
+multiplies its joint density by the transition probability from the last state of {lean}`x` to
+{lean}`s'` and the emission density of {lean}`s'` at the observation at time $`t + 1`. -/
 theorem jointDensity_snoc_clamp (y : ℕ → Y) (t : ℕ) (x : Fin (t + 1) → S) (s' : S) :
     M.jointDensity (fun i ↦ (Fin.snoc x s' : Fin (t + 1 + 1) → S) (Fin.clamp i (t + 1))) y (t + 1) =
       M.jointDensity (fun i ↦ x (Fin.clamp i t)) y t * M.trans (x (Fin.last t)) s' *

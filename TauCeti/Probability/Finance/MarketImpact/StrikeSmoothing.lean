@@ -15,42 +15,45 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Cumulative
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Call payoffs smoothed over the strike
 
-A basket of calls whose strikes are spread with a density `ζ` over `(0, ∞)` pays
+A basket of calls whose strikes are spread with a density $`\zeta` over $`(0, \infty)` pays
 
-`h(x) = ∫_{K > 0} (x - K)⁺ ζ(K) dK`
+$`h(x) = \int_{K > 0} (x - K)^+ \zeta(K) \, dK`
 
-at spot `x` (`TauCeti.Finance.strikeSmoothedCallPayoff`). Spreading the strike replaces the kink
-of a single call payoff by a payoff whose second derivative is the strike density, which is what
-makes these payoffs admissible terminal data for pricing equations that need smooth payoffs, such
-as the nonlinear pricing equation of market clearing with program trading.
+at spot $`x` ({forward}`TauCeti.Finance.strikeSmoothedCallPayoff`). Spreading the strike replaces
+the kink of a single call payoff by a payoff whose second derivative is the strike density, which is
+what makes these payoffs admissible terminal data for pricing equations that need smooth payoffs,
+such as the nonlinear pricing equation of market clearing with program trading.
 
-Only strikes below the spot contribute, so `h(x) = ∫_{0 < K ≤ x} (x - K) ζ(K) dK`
-(`TauCeti.Finance.strikeSmoothedCallPayoff_eq_setIntegral`). In particular `h` vanishes at and
-below zero, and beyond the strike support it is the affine function `x ∫ ζ - ∫ K ζ(K) dK` of the
-mass and the first moment of `ζ`
-(`TauCeti.Finance.strikeSmoothedCallPayoff_eq_mul_integral_Ioi_sub`).
+Only strikes below the spot contribute, so $`h(x) = \int_{0 < K \le x} (x - K) \zeta(K) \, dK`
+({forward}`TauCeti.Finance.strikeSmoothedCallPayoff_eq_setIntegral`). In particular $`h` vanishes at
+and below zero, and beyond the strike support it is the affine function
+$`x \int \zeta - \int K \zeta(K) \, dK` of the mass and the first moment of $`\zeta`
+({forward}`TauCeti.Finance.strikeSmoothedCallPayoff_eq_mul_integral_Ioi_sub`).
 
-Where `ζ` is integrable on `(0, x]`, `h(x)` is the second primitive `∫₀ˣ F` of `ζ`, where
-`F(u) = ∫_{0 < K ≤ u} ζ(K) dK` is the payoff of the same mixture of digital options
-(`TauCeti.Finance.strikeSmoothedCallPayoff_eq_intervalIntegral`). Assume only that `ζ` is locally
-integrable on `[0, ∞)`; it may take either sign. Then:
+Where $`\zeta` is integrable on $`(0, x]`, $`h(x)` is the second primitive $`\int_0^x F` of
+$`\zeta`, where $`F(u) = \int_{0 < K \le u} \zeta(K) \, dK` is the payoff of the same mixture of
+digital options ({forward}`TauCeti.Finance.strikeSmoothedCallPayoff_eq_intervalIntegral`). Assume
+only that $`\zeta` is locally integrable on $`[0, \infty)`; it may take either sign. Then:
 
-* `h` is differentiable everywhere, with delta `h'(x) = F(x)`
-  (`TauCeti.Finance.hasDerivAt_strikeSmoothedCallPayoff`);
-* at every positive spot where `ζ` is continuous, the gamma is the strike density,
-  `h''(x) = ζ(x)` (`TauCeti.Finance.deriv_deriv_strikeSmoothedCallPayoff`);
-* a density that is almost everywhere nonnegative on `(0, ∞)` gives a convex payoff
-  (`TauCeti.Finance.convexOn_strikeSmoothedCallPayoff`).
+* $`h` is differentiable everywhere, with delta $`h'(x) = F(x)`
+  ({forward}`TauCeti.Finance.hasDerivAt_strikeSmoothedCallPayoff`);
+* at every positive spot where $`\zeta` is continuous, the gamma is the strike density,
+  $`h''(x) = \zeta(x)` ({forward}`TauCeti.Finance.deriv_deriv_strikeSmoothedCallPayoff`);
+* a density that is almost everywhere nonnegative on $`(0, \infty)` gives a convex payoff
+  ({forward}`TauCeti.Finance.convexOn_strikeSmoothedCallPayoff`).
 
-The payoff is linear in the strike density: it commutes with scaling and negation of `ζ`
-(`TauCeti.Finance.strikeSmoothedCallPayoff_smul`, `TauCeti.Finance.strikeSmoothedCallPayoff_neg`),
-and at spot `x` it is additive in densities integrable on `(0, x]`
-(`TauCeti.Finance.strikeSmoothedCallPayoff_add`). Without nonnegativity the payoff therefore need
-not be convex: negating `ζ` negates `h`.
+The payoff is linear in the strike density: it commutes with scaling and negation of $`\zeta`
+({forward}`TauCeti.Finance.strikeSmoothedCallPayoff_smul`,
+{forward}`TauCeti.Finance.strikeSmoothedCallPayoff_neg`), and at spot $`x` it is additive in
+densities integrable on $`(0, x]` ({forward}`TauCeti.Finance.strikeSmoothedCallPayoff_add`). Without
+nonnegativity the payoff therefore need not be convex: negating $`\zeta` negates $`h`.
 
 ## References
 
@@ -69,8 +72,8 @@ namespace TauCeti.Finance
 
 variable {ζ : ℝ → ℝ} {x : ℝ}
 
-/-- The payoff `h(x) = ∫_{K > 0} (x - K)⁺ ζ(K) dK` at spot `x` of a basket of calls whose strikes
-are spread over `(0, ∞)` with density `ζ`. -/
+/-- The payoff $`h(x) = \int_{K > 0} (x - K)^+ \zeta(K) \, dK` at spot {lean}`x` of a basket of
+calls whose strikes are spread over $`(0, \infty)` with density {lean}`ζ`. -/
 def strikeSmoothedCallPayoff (ζ : ℝ → ℝ) (x : ℝ) : ℝ :=
   ∫ K in Ioi 0, (x - K)⁺ * ζ K
 
@@ -100,7 +103,8 @@ theorem strikeSmoothedCallPayoff_neg (ζ : ℝ → ℝ) :
   ext x
   simp [strikeSmoothedCallPayoff_def, integral_neg]
 
-/-- Only the strikes `0 < K ≤ x` contribute to the strike-smoothed call payoff at spot `x`. -/
+/-- Only the strikes $`0 < K \le x` contribute to the strike-smoothed call payoff at spot {lean}`x`.
+-/
 theorem strikeSmoothedCallPayoff_eq_setIntegral (ζ : ℝ → ℝ) (x : ℝ) :
     strikeSmoothedCallPayoff ζ x = ∫ K in Ioc 0 x, (x - K) * ζ K := by
   rw [strikeSmoothedCallPayoff_def,
@@ -111,8 +115,8 @@ theorem strikeSmoothedCallPayoff_eq_setIntegral (ζ : ℝ → ℝ) (x : ℝ) :
     have hxK : x < K := not_le.1 fun h => hK.2 ⟨hK.1, h⟩
     rw [posPart_eq_zero.2 (sub_nonpos.2 hxK.le), zero_mul]
 
-/-- The strike-smoothed call payoff at spot `x` is additive in strike densities that are
-integrable on `(0, x]`. -/
+/-- The strike-smoothed call payoff at spot {lean}`x` is additive in strike densities that are
+integrable on $`(0, x]`. -/
 theorem strikeSmoothedCallPayoff_add {ζ₁ ζ₂ : ℝ → ℝ} (hζ₁ : IntegrableOn ζ₁ (Ioc 0 x))
     (hζ₂ : IntegrableOn ζ₂ (Ioc 0 x)) :
     strikeSmoothedCallPayoff (ζ₁ + ζ₂) x =
@@ -130,8 +134,8 @@ theorem strikeSmoothedCallPayoff_of_nonpos (hx : x ≤ 0) : strikeSmoothedCallPa
   rw [strikeSmoothedCallPayoff_eq_setIntegral, Ioc_eq_empty (not_lt.2 hx),
     Measure.restrict_empty, integral_zero_measure]
 
-/-- The strike-smoothed call payoff at spot `x` is `x` times the strike mass below `x` minus the
-first strike moment below `x`. -/
+/-- The strike-smoothed call payoff at spot {lean}`x` is {lean}`x` times the strike mass below
+{lean}`x` minus the first strike moment below {lean}`x`. -/
 theorem strikeSmoothedCallPayoff_eq_mul_integral_Ioc_sub (hζ : IntegrableOn ζ (Ioc 0 x)) :
     strikeSmoothedCallPayoff ζ x = x * (∫ K in Ioc 0 x, ζ K) - ∫ K in Ioc 0 x, K * ζ K := by
   have hKζ : IntegrableOn (fun K => K * ζ K) (Ioc 0 x) :=
@@ -141,9 +145,9 @@ theorem strikeSmoothedCallPayoff_eq_mul_integral_Ioc_sub (hζ : IntegrableOn ζ 
     ← integral_sub (hζ.const_mul x) hKζ]
   exact setIntegral_congr_fun measurableSet_Ioc fun K _ => by ring
 
-/-- **Beyond the strike support** the strike-smoothed call payoff is affine: if the strike density
-vanishes above `x`, the payoff at `x` is `x` times the strike mass minus the first strike
-moment. -/
+/-- *Beyond the strike support* the strike-smoothed call payoff is affine: if the strike density
+vanishes above {lean}`x`, the payoff at {lean}`x` is {lean}`x` times the strike mass minus the first
+strike moment. -/
 theorem strikeSmoothedCallPayoff_eq_mul_integral_Ioi_sub (hζ : IntegrableOn ζ (Ioc 0 x))
     (hζx : EqOn ζ 0 (Ioi x)) :
     strikeSmoothedCallPayoff ζ x = x * (∫ K in Ioi 0, ζ K) - ∫ K in Ioi 0, K * ζ K := by
@@ -155,8 +159,8 @@ theorem strikeSmoothedCallPayoff_eq_mul_integral_Ioi_sub (hζ : IntegrableOn ζ 
     strikeSmoothedCallPayoff_eq_mul_integral_Ioc_sub hζ]
 
 /-- The strike-smoothed call payoff is the second primitive of the strike density: it is the
-integral from `0` to `x` of the payoff `u ↦ ∫_{0 < K ≤ u} ζ(K) dK` of the same mixture of
-digital options. -/
+integral from $`0` to {lean}`x` of the payoff $`u \mapsto \int_{0 < K \le u} \zeta(K) \, dK` of the
+same mixture of digital options. -/
 theorem strikeSmoothedCallPayoff_eq_intervalIntegral (hζ : IntegrableOn ζ (Ioc 0 x)) :
     strikeSmoothedCallPayoff ζ x = ∫ u in 0..x, ∫ K in Ioc 0 u, ζ K := by
   rcases le_or_gt x 0 with hx | hx
@@ -175,8 +179,8 @@ theorem strikeSmoothedCallPayoff_eq_intervalIntegral (hζ : IntegrableOn ζ (Ioc
   rw [uIcc_of_le hx.le] at hu
   exact intervalIntegral.integral_of_le hu.1
 
-/-- The **delta** of the strike-smoothed call payoff at any spot `x` is the payoff
-`∫_{0 < K ≤ x} ζ(K) dK` of the same mixture of digital options. -/
+/-- The *delta* of the strike-smoothed call payoff at any spot {lean}`x` is the payoff
+$`\int_{0 < K \le x} \zeta(K) \, dK` of the same mixture of digital options. -/
 theorem hasDerivAt_strikeSmoothedCallPayoff (hζ : LocallyIntegrableOn ζ (Ici 0)) (x : ℝ) :
     HasDerivAt (strikeSmoothedCallPayoff ζ) (∫ K in Ioc 0 x, ζ K) x := by
   have h : strikeSmoothedCallPayoff ζ = fun y => ∫ u in 0..y, ∫ K in Ioc 0 u, ζ K :=
@@ -191,7 +195,7 @@ theorem differentiable_strikeSmoothedCallPayoff (hζ : LocallyIntegrableOn ζ (I
   fun x => (hasDerivAt_strikeSmoothedCallPayoff hζ x).differentiableAt
 
 /-- The delta of the strike-smoothed call payoff is the digital-mixture payoff
-`x ↦ ∫_{0 < K ≤ x} ζ(K) dK`. -/
+$`x \mapsto \int_{0 < K \le x} \zeta(K) \, dK`. -/
 theorem deriv_strikeSmoothedCallPayoff (hζ : LocallyIntegrableOn ζ (Ici 0)) :
     deriv (strikeSmoothedCallPayoff ζ) = fun x => ∫ K in Ioc 0 x, ζ K :=
   funext fun x => (hasDerivAt_strikeSmoothedCallPayoff hζ x).deriv
@@ -212,13 +216,13 @@ theorem hasDerivAt_deriv_strikeSmoothedCallPayoff (hζ : LocallyIntegrableOn ζ 
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le hx.le).2 (hζ.integrableOn_Ioc_of_Ici x))
     hmeas hζx).congr_of_eventuallyEq hnear
 
-/-- The **gamma** of the strike-smoothed call payoff is the strike density: at every positive spot
-where `ζ` is continuous, `h''(x) = ζ(x)`. -/
+/-- The *gamma* of the strike-smoothed call payoff is the strike density: at every positive spot
+where {lean}`ζ` is continuous, $`h''(x) = \zeta(x)`. -/
 theorem deriv_deriv_strikeSmoothedCallPayoff (hζ : LocallyIntegrableOn ζ (Ici 0)) (hx : 0 < x)
     (hζx : ContinuousAt ζ x) : deriv (deriv (strikeSmoothedCallPayoff ζ)) x = ζ x :=
   (hasDerivAt_deriv_strikeSmoothedCallPayoff hζ hx hζx).deriv
 
-/-- A strike density that is almost everywhere nonnegative on `(0, ∞)` gives a convex
+/-- A strike density that is almost everywhere nonnegative on $`(0, \infty)` gives a convex
 strike-smoothed call payoff. -/
 theorem convexOn_strikeSmoothedCallPayoff (hζ : LocallyIntegrableOn ζ (Ici 0))
     (hζ0 : 0 ≤ᵐ[volume.restrict (Ioi 0)] ζ) :

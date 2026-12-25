@@ -8,32 +8,38 @@ module
 public import Mathlib.Probability.Independence.Basic
 import TauCeti.Data.Option.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.Sup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of a join of σ-algebras
 
-If `m₁` is independent of `m` and `m₂` is independent of `m₁ ⊔ m`, then the join `m₁ ⊔ m₂` is
-independent of `m`. The proof checks independence on the π-system of intersections generating the
-join.
+If $`m_1` is independent of $`m` and $`m_2` is independent of $`m_1 \sqcup m`, then the join
+$`m_1 \sqcup m_2` is independent of $`m`. The proof checks independence on the π-system of
+intersections generating the join.
 
-Independence is also preserved by joining across two independent blocks: if `m₁` is independent of
-`n₁`, `m₂` is independent of `n₂` and the block `m₁ ⊔ n₁` is independent of the block `m₂ ⊔ n₂`,
-then `m₁ ⊔ m₂` is independent of `n₁ ⊔ n₂`. Likewise two independent families of σ-algebras that
-are independent of each other can be joined index by index.
+Independence is also preserved by joining across two independent blocks: if $`m_1` is independent of
+$`n_1`, $`m_2` is independent of $`n_2` and the block $`m_1 \sqcup n_1` is independent of the block
+$`m_2 \sqcup n_2`, then $`m_1 \sqcup m_2` is independent of $`n_1 \sqcup n_2`. Likewise two
+independent families of σ-algebras that are independent of each other can be joined index by index.
 
-If `ℬ, 𝓛 0, 𝓛 1, …` are independent, then `ℬ` is independent of the join `⨆ i < j, 𝓛 i` of the
-first `j` of the `𝓛 i`, and `𝓛 j` is independent of `ℬ ⊔ ⨆ i < j, 𝓛 i`.
+If $`\mathcal{B}, \mathcal{L} 0, \mathcal{L} 1, \ldots` are independent, then $`\mathcal{B}` is
+independent of the join $`\bigsqcup_{i < j} \mathcal{L} i` of the first $`j` of the
+$`\mathcal{L} i`, and $`\mathcal{L} j` is independent of
+$`\mathcal{B} \sqcup \bigsqcup_{i < j} \mathcal{L} i`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Indep.sup_left`: if `m₁` is independent of `m` and `m₂` is independent of
-  `m₁ ⊔ m`, then `m₁ ⊔ m₂` is independent of `m`.
-* `ProbabilityTheory.Indep.sup_sup`: joining two independent pairs from independent blocks.
-* `ProbabilityTheory.iIndep.sup`: joining two independent families, independent of each other,
-  index by index.
-* `ProbabilityTheory.iIndep.indep_elim_none_iSup_lt`,
-  `ProbabilityTheory.iIndep.indep_sup_iSup_lt_elim_some`: independence of `ℬ`, of the first `j`
-  of the `𝓛 i` and of `𝓛 j`, for an independent family `ℬ, 𝓛 0, 𝓛 1, …`.
+* {forward}`ProbabilityTheory.Indep.sup_left`: if $`m_1` is independent of $`m` and $`m_2` is
+  independent of $`m_1 \sqcup m`, then $`m_1 \sqcup m_2` is independent of $`m`.
+* {forward}`ProbabilityTheory.Indep.sup_sup`: joining two independent pairs from independent blocks.
+* {forward}`ProbabilityTheory.iIndep.sup`: joining two independent families, independent of each
+  other, index by index.
+* {forward}`ProbabilityTheory.iIndep.indep_elim_none_iSup_lt`,
+  {forward}`ProbabilityTheory.iIndep.indep_sup_iSup_lt_elim_some`: independence of $`\mathcal{B}`,
+  of the first $`j` of the $`\mathcal{L} i` and of $`\mathcal{L} j`, for an independent family
+  $`\mathcal{B}, \mathcal{L} 0, \mathcal{L} 1, \ldots`.
 -/
 
 public section
@@ -44,8 +50,8 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- If `m₁` is independent of `m` and `m₂` is independent of `m₁ ⊔ m`, then the join `m₁ ⊔ m₂` is
-independent of `m`. -/
+/-- If {lean}`m₁` is independent of {lean}`m` and {lean}`m₂` is independent of $`m_1 \sqcup m`, then
+the join $`m_1 \sqcup m_2` is independent of {lean}`m`. -/
 theorem Indep.sup_left [IsZeroOrProbabilityMeasure μ] {m₁ m₂ m : MeasurableSpace Ω}
     (h₁ : Indep m₁ m μ) (h₂ : Indep m₂ (m₁ ⊔ m) μ) (hm₁ : m₁ ≤ mΩ) (hm₂ : m₂ ≤ mΩ)
     (hm : m ≤ mΩ) : Indep (m₁ ⊔ m₂) m μ := by
@@ -68,8 +74,9 @@ theorem Indep.sup_left [IsZeroOrProbabilityMeasure μ] {m₁ m₂ m : Measurable
     _ = μ (b ∩ a) * μ c := by rw [(Indep_iff _ _ _).1 h₂ b a hb ha', mul_assoc]
     _ = μ (a ∩ b) * μ c := by rw [Set.inter_comm]
 
-/-- If `m₁` is independent of `n₁`, `m₂` is independent of `n₂`, and the two blocks `m₁ ⊔ n₁` and
-`m₂ ⊔ n₂` are independent, then `m₁ ⊔ m₂` is independent of `n₁ ⊔ n₂`. -/
+/-- If {lean}`m₁` is independent of {lean}`n₁`, {lean}`m₂` is independent of {lean}`n₂`, and the two
+blocks $`m_1 \sqcup n_1` and $`m_2 \sqcup n_2` are independent, then $`m_1 \sqcup m_2` is
+independent of $`n_1 \sqcup n_2`. -/
 theorem Indep.sup_sup [IsZeroOrProbabilityMeasure μ] {m₁ m₂ n₁ n₂ : MeasurableSpace Ω}
     (h₁ : Indep m₁ n₁ μ) (h₂ : Indep m₂ n₂ μ) (h : Indep (m₁ ⊔ n₁) (m₂ ⊔ n₂) μ)
     (hm₁ : m₁ ≤ mΩ) (hm₂ : m₂ ≤ mΩ) (hn₁ : n₁ ≤ mΩ) (hn₂ : n₂ ≤ mΩ) :
@@ -83,8 +90,9 @@ theorem Indep.sup_sup [IsZeroOrProbabilityMeasure μ] {m₁ m₂ n₁ n₂ : Mea
     sup_le (le_sup_of_le_right le_sup_left) (sup_le (le_sup_of_le_right le_sup_right) le_sup_left)
   exact hm₁n.symm.sup_left (indep_of_indep_of_le_right hm₂n.symm hle) hm₁ hm₂ (sup_le hn₁ hn₂)
 
-/-- If `(m i)` and `(n i)` are independent families of σ-algebras and their joins `⨆ i, m i` and
-`⨆ i, n i` are independent, then the σ-algebras `m i ⊔ n i` are independent. -/
+/-- If {lean}`fun i ↦ m i` and {lean}`fun i ↦ n i` are independent families of σ-algebras and their
+joins {lean}`⨆ i, m i` and {lean}`⨆ i, n i` are independent, then the σ-algebras $`m i \sqcup n i`
+are independent. -/
 theorem iIndep.sup {ι : Type*} {m n : ι → MeasurableSpace Ω} (hm : iIndep m μ) (hn : iIndep n μ)
     (h : Indep (⨆ i, m i) (⨆ i, n i) μ) (hm_le : ∀ i, m i ≤ mΩ) (hn_le : ∀ i, n i ≤ mΩ) :
     iIndep (fun i ↦ m i ⊔ n i) μ := by
@@ -111,8 +119,8 @@ section OptionElim
 
 variable {ℬ : MeasurableSpace Ω} {𝓛 : ℕ → MeasurableSpace Ω}
 
-/-- If `ℬ, 𝓛 0, 𝓛 1, …` are independent, then `ℬ` is independent of the join `⨆ i < j, 𝓛 i` of
-the first `j` of the `𝓛 i`. -/
+/-- If $`\mathcal{B}, \mathcal{L} 0, \mathcal{L} 1, \ldots` are independent, then {lean}`ℬ` is
+independent of the join {lean}`⨆ i < j, 𝓛 i` of the first {lean}`j` of the $`\mathcal{L} i`. -/
 theorem iIndep.indep_elim_none_iSup_lt (h : iIndep (fun o : Option ℕ => o.elim ℬ 𝓛) μ)
     (hℬ : ℬ ≤ mΩ) (h𝓛 : ∀ i, 𝓛 i ≤ mΩ) (j : ℕ) : Indep ℬ (⨆ i < j, 𝓛 i) μ :=
   indep_of_indep_of_le (indep_iSup_of_disjoint (Option.elim_le hℬ h𝓛) h
@@ -120,8 +128,8 @@ theorem iIndep.indep_elim_none_iSup_lt (h : iIndep (fun o : Option ℕ => o.elim
     (le_iSup₂ (f := fun o _ => o.elim ℬ 𝓛) none (Set.mem_singleton _))
     (iSup₂_le fun i _ => le_iSup₂ (f := fun o _ => o.elim ℬ 𝓛) (some i) (by simp))
 
-/-- If `ℬ, 𝓛 0, 𝓛 1, …` are independent, then `𝓛 j` is independent of `ℬ` together with the
-first `j` of the `𝓛 i`. -/
+/-- If $`\mathcal{B}, \mathcal{L} 0, \mathcal{L} 1, \ldots` are independent, then {lean}`𝓛 j` is
+independent of {lean}`ℬ` together with the first {lean}`j` of the $`\mathcal{L} i`. -/
 theorem iIndep.indep_sup_iSup_lt_elim_some (h : iIndep (fun o : Option ℕ => o.elim ℬ 𝓛) μ)
     (hℬ : ℬ ≤ mΩ) (h𝓛 : ∀ i, 𝓛 i ≤ mΩ) (j : ℕ) : Indep (ℬ ⊔ ⨆ i < j, 𝓛 i) (𝓛 j) μ :=
   indep_of_indep_of_le (indep_iSup_of_disjoint (Option.elim_le hℬ h𝓛) h

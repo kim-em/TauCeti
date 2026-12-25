@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Random transformations preserving a law
 
@@ -27,7 +29,7 @@ namespace ProbabilityTheory.IndepFun
 variable {Ω A E : Type*} [MeasurableSpace Ω] [MeasurableSpace A] [MeasurableSpace E]
   {P : Measure Ω} [IsFiniteMeasure P] {U : Ω → A} {X : Ω → E}
 
-/-- An independent random transformation preserving the law of `X` preserves its joint law
+/-- An independent random transformation preserving the law of {lean}`X` preserves its joint law
 with the parameter. The invariance assumption is required only almost everywhere under
 the parameter law. All random variables may be measurable only up to null sets. -/
 theorem identDistrib_prodMk_of_map_eq (hind : IndepFun U X P)

@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Gibbs.Dimer.Specification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the dimer specification
 
-Let `G` be a locally finite graph with countably many edges and `Γ` a group acting on its edges
-through graph automorphisms, so that `Γ` acts on the subshift `𝔛(G)` of dimer configurations by
-`(g • ω)(e) = ω(g⁻¹ • e)`. Write `σ_g ω` for this action on all configurations.
+Let $`G` be a locally finite graph with countably many edges and $`\Gamma` a group acting on its
+edges through graph automorphisms, so that $`\Gamma` acts on the subshift $`\mathfrak{X}(G)` of
+dimer configurations by $`(g \cdot \omega)(e) = \omega(g^{-1} \cdot e)`. Write $`\sigma_g \omega`
+for this action on all configurations.
 
-Moving a configuration by `g` moves its completion set: `σ_g` maps `Ω_F(ω)` bijectively onto
-`Ω_{g • F}(σ_g ω)` (`SimpleGraph.dimerCompletionSet_smul`, with the sum form
-`SimpleGraph.sum_dimerCompletionSet_smul`). When the weight is invariant under
-`g`, `w (g • e) = w e`, the weight of `σ_g ω` on `g • F` is the weight of `ω` on `F`
-(`SimpleGraph.dimerWeight_smul`), so the partition functions agree
-(`SimpleGraph.dimerPartitionFunction_smul`) and `σ_g` carries the Boltzmann law `γ^w_F(· | ω)` to
-`γ^w_{g • F}(· | σ_g ω)` (`SimpleGraph.map_dimerBoltzmann_smul`). On `𝔛(G)` this says that the
-dimer specification of a `Γ`-invariant weight is equivariant
-(`SimpleGraph.isEquivariant_dimerSpecification`), so by
-`TauCeti.Specification.map_smul_mem_gibbsMeasures` the group `Γ` acts on its Gibbs probability
-measures.
+Moving a configuration by $`g` moves its completion set: $`\sigma_g` maps $`\Omega_F(\omega)`
+bijectively onto $`\Omega_{g \cdot F}(\sigma_g \omega)`
+({name}`SimpleGraph.dimerCompletionSet_smul`, with the sum form
+{name}`SimpleGraph.sum_dimerCompletionSet_smul`). When the weight is invariant under $`g`,
+$`w (g \cdot e) = w e`, the weight of $`\sigma_g \omega` on $`g \cdot F` is the weight of $`\omega`
+on $`F` ({forward}`SimpleGraph.dimerWeight_smul`), so the partition functions agree
+({forward}`SimpleGraph.dimerPartitionFunction_smul`) and $`\sigma_g` carries the Boltzmann law
+$`\gamma^w_F(\cdot | \omega)` to $`\gamma^w_{g \cdot F}(\cdot | \sigma_g \omega)`
+({forward}`SimpleGraph.map_dimerBoltzmann_smul`). On $`\mathfrak{X}(G)` this says that the dimer
+specification of a $`\Gamma`-invariant weight is equivariant
+({forward}`SimpleGraph.isEquivariant_dimerSpecification`), so by
+{name}`TauCeti.Specification.map_smul_mem_gibbsMeasures` the group $`\Gamma` acts on its Gibbs
+probability measures.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge University Press (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge University Press (2021),
   Definition 13.4.
 -/
 
@@ -43,8 +49,9 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {Γ : Type*} [Group Γ] [MulAction Γ G.edgeSet]
 
-/-- **Invariance of the weight.** For a weight invariant under `g`, the weight on `g • F` of the
-moved configuration `e ↦ ω (g⁻¹ • e)` is the weight of `ω` on `F`. -/
+/-- *Invariance of the weight.* For a weight invariant under {lean}`g`, the weight on $`g \cdot F`
+of the moved configuration $`e \mapsto \omega (g^{-1} \cdot e)` is the weight of {lean}`ω` on
+{lean}`F`. -/
 theorem dimerWeight_smul [DecidableEq G.edgeSet] {w : G.edgeSet → ℝ} (g : Γ)
     (hw : ∀ e, w (g • e) = w e) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     G.dimerWeight w (g • F) (fun e => ω (g⁻¹ • e)) = G.dimerWeight w F ω := by
@@ -52,8 +59,8 @@ theorem dimerWeight_smul [DecidableEq G.edgeSet] {w : G.edgeSet → ℝ} (g : Γ
   rw [Finset.prod_image fun _ _ _ _ h => smul_left_cancel g h]
   simp only [inv_smul_smul, hw]
 
-/-- For a weight invariant under `g`, the partition function of `g • F` at the moved configuration
-is the partition function of `F`. -/
+/-- For a weight invariant under {lean}`g`, the partition function of $`g \cdot F` at the moved
+configuration is the partition function of {lean}`F`. -/
 theorem dimerPartitionFunction_smul [DecidableEq G.edgeSet]
     (hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e) {w : G.edgeSet → ℝ} (g : Γ)
     (hw : ∀ e, w (g • e) = w e) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
@@ -62,9 +69,10 @@ theorem dimerPartitionFunction_smul [DecidableEq G.edgeSet]
   rw [dimerPartitionFunction_def, sum_dimerCompletionSet_smul hΓ]
   simp only [dimerWeight_smul g hw, dimerPartitionFunction_def]
 
-/-- **Equivariance of the Boltzmann laws.** For a weight invariant under `g`, moving
-configurations by `g` carries `γ^w_F(· | ω)` to `γ^w_{g • F}(· | σ_g ω)`, where
-`σ_g ω = (e ↦ ω (g⁻¹ • e))`. -/
+/-- *Equivariance of the Boltzmann laws.* For a weight invariant under {lean}`g`, moving
+configurations by {lean}`g` carries $`\gamma^w_F(\cdot | \omega)` to
+$`\gamma^w_{g \cdot F}(\cdot | \sigma_g \omega)`, where
+$`\sigma_g \omega = (e \mapsto \omega (g^{-1} \cdot e))`. -/
 theorem map_dimerBoltzmann_smul [DecidableEq G.edgeSet]
     (hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e) {w : G.edgeSet → ℝ} (g : Γ)
     (hw : ∀ e, w (g • e) = w e) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
@@ -82,8 +90,9 @@ theorem map_dimerBoltzmann_smul [DecidableEq G.edgeSet]
 variable [G.LocallyFinite] [Countable G.edgeSet]
 
 variable (Γ) in
-/-- **The dimer specification of an invariant weight is equivariant**: moving the boundary
-condition by `g` moves the resampled law, `γ^w_{g • F}(g • C | g • ω) = γ^w_F(C | ω)`. -/
+/-- *The dimer specification of an invariant weight is equivariant*: moving the boundary condition
+by {lean}`g` moves the resampled law,
+$`\gamma^w_{g \cdot F}(g \cdot C | g \cdot \omega) = \gamma^w_F(C | \omega)`. -/
 theorem isEquivariant_dimerSpecification [DecidableEq G.edgeSet]
     (hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e) {w : G.edgeSet → ℝ}
     (hw₀ : ∀ e, 0 < w e) (hw : ∀ (g : Γ) e, w (g • e) = w e) :

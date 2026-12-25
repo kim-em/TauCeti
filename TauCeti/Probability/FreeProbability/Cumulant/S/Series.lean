@@ -12,62 +12,77 @@ import Mathlib.RingTheory.PowerSeries.WellKnown
 import TauCeti.Probability.FreeProbability.Cumulant.Realization
 import TauCeti.RingTheory.PowerSeries.Subst.Inv
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal S-series of a power series and boxed convolution
 
-Over a commutative ring `R`, every formal power series `f : R⟦X⟧` with unit linear coefficient
-`coeff 1 f` determines a formal coordinate `f.toFormalCoordinate hf = f - C (constantCoeff f)` and
-hence a unit formal S-series
+Over a commutative ring $`R`, every formal power series
+{forward_lean (ns := PowerSeries)}`(f : R⟦X⟧)` with unit linear coefficient
+$`\operatorname{coeff}(1, f)` determines a formal coordinate
+$`\operatorname{toFormalCoordinate}(f, hf) = f - C(\operatorname{constantCoeff}(f))` and hence a
+unit formal S-series
 
-`f.boxedSSeries hf = (f - f(0))⁻¹ / X`,
+$`\operatorname{boxedSSeries}(f, hf) = (f - f(0))^{-1} / X`,
 
-where `(f - f(0))⁻¹` denotes the compositional inverse in `TauCeti.FormalCoordinate R` and division
-by `X` shifts coefficients; it is packaged as `f.boxedSSeriesUnit hf : R⟦X⟧ˣ` via
-`FormalCoordinate.unitsEquiv`. For a normalised linear functional `φ` and an element `a` of unit
-mean, the S-series `TauCeti.sSeries φ a ha` is the boxed S-series of `C_a`
-(`TauCeti.sSeries_eq_boxedSSeries_freeCumulantSeries`).
+where $`(f - f(0))^{-1}` denotes the compositional inverse in {name}`TauCeti.FormalCoordinate` $`R`
+and division by $`X` shifts coefficients; it is packaged as the unit
+$`\operatorname{boxedSSeriesUnit}(f, hf) \in R[\![X]\!]^\times`
+({forward}`PowerSeries.boxedSSeriesUnit`) via
+{name (full := TauCeti.FormalCoordinate.unitsEquiv)}`FormalCoordinate.unitsEquiv`. For a normalised
+linear functional $`\varphi` and an element $`a` of unit mean, the S-series {name}`TauCeti.sSeries`
+φ a ha, i.e. $`\operatorname{sSeries}(\varphi, a, ha)` is the boxed S-series of $`C_a`
+({forward}`TauCeti.sSeries_eq_boxedSSeries_freeCumulantSeries`).
 
-Combining universal algebraic realisation (`TauCeti.exists_freeProduct_freeCumulantSeries_eq`)
+Combining universal algebraic realisation ({name}`TauCeti.exists_freeProduct_freeCumulantSeries_eq`)
 with multiplicativity of the S-series for two free elements
-(`TauCeti.IsFreelyIndependentElements.sSeries_mul`) shows that `PowerSeries.boxedSSeries` converts
-scalar boxed convolution into Cauchy multiplication:
-`(f.boxedConvolution g).boxedSSeries _ = f.boxedSSeries hf * g.boxedSSeries hg` for arbitrary
-constant coefficients. Together with the compositional-inverse characterisation
-(`PowerSeries.eq_boxedSSeries_of_subst_X_mul_eq`), multiplicativity evaluates
-`PowerSeries.boxedSSeries` on the zeta series `∑_{n ≥ 0} Xⁿ` (`∑_{n ≥ 0} (-X)ⁿ`) and the Möbius
-series `∑_{n ≥ 0} (-1)^(n-1) C_(n-1) Xⁿ` (`1 + X`), recovering
-`sSeries φ a ha = (1 + X) * (momentSeries φ a).boxedSSeries _`.
+({name}`TauCeti.IsFreelyIndependentElements.sSeries_mul`) shows that
+{forward}`PowerSeries.boxedSSeries` converts scalar boxed convolution into Cauchy multiplication:
+$`\operatorname{boxedSSeries}(\operatorname{boxedConvolution}(f, g), \_) = \operatorname{boxedSSeries}(f, hf) \cdot \operatorname{boxedSSeries}(g, hg)`
+for arbitrary constant coefficients. Together with the compositional-inverse characterisation
+({forward}`PowerSeries.eq_boxedSSeries_of_subst_X_mul_eq`), multiplicativity evaluates
+{forward}`PowerSeries.boxedSSeries` on the zeta series $`\sum_{n \ge 0} X^n`
+($`\sum_{n \ge 0} (-X)^n`) and the Möbius series $`\sum_{n \ge 0} (-1)^{n-1} C_{n-1} X^n`
+($`1 + X`), recovering
+$`\operatorname{sSeries}(\varphi, a, ha) = (1 + X) \cdot \operatorname{boxedSSeries}(\operatorname{momentSeries}(\varphi, a), \_)`.
 
-Separately, the explicit inverse construction `PowerSeries.ofBoxedSSeriesUnit`, sending
-`u : R⟦X⟧ˣ` to the normalised series `1 + (X u)⁻¹` (where `(X u)⁻¹` denotes the compositional
-inverse of `X u`), inverts `PowerSeries.boxedSSeriesUnit` on normalised series and converts
-Cauchy multiplication in `R⟦X⟧ˣ` into boxed convolution (`PowerSeries.ofBoxedSSeriesUnit_mul`).
+Separately, the explicit inverse construction {forward}`PowerSeries.ofBoxedSSeriesUnit`, sending
+$`u \in R[\![X]\!]^\times` to the normalised series $`1 + (X u)^{-1}` (where $`(X u)^{-1}` denotes
+the compositional inverse of $`X u`), inverts {forward}`PowerSeries.boxedSSeriesUnit` on normalised
+series and converts Cauchy multiplication in $`R[\![X]\!]^\times` into boxed convolution
+({forward}`PowerSeries.ofBoxedSSeriesUnit_mul`).
 
 ## Main definitions
 
-* `PowerSeries.boxedSSeriesUnit`, `PowerSeries.boxedSSeries`: the formal S-series `(f - f(0))⁻¹ / X`
-  of `f` (with `(f - f(0))⁻¹` the compositional inverse of `f - C (constantCoeff f)`), as a unit of
-  `R⟦X⟧` and as a power series.
-* `PowerSeries.ofBoxedSSeriesUnit`: the inverse construction `u ↦ 1 + (X u)⁻¹` (with `(X u)⁻¹` the
-  compositional inverse of `X u`) producing a normalised series with prescribed boxed S-series unit
-  `u : R⟦X⟧ˣ`.
+* {forward}`PowerSeries.boxedSSeriesUnit`, {forward}`PowerSeries.boxedSSeries`: the formal S-series
+  $`(f - f(0))^{-1} / X` of $`f` (with $`(f - f(0))^{-1}` the compositional inverse of
+  $`f - C(\operatorname{constantCoeff}(f))`), as a unit of {forward_lean (ns := PowerSeries)}`R⟦X⟧`
+  and as a power series.
+* {forward}`PowerSeries.ofBoxedSSeriesUnit`: the inverse construction $`u \mapsto 1 + (X u)^{-1}`
+  (with $`(X u)^{-1}` the compositional inverse of $`X u`) producing a normalised series with
+  prescribed boxed S-series unit $`u \in R[\![X]\!]^\times`.
 
 ## Main results
 
-* `PowerSeries.boxedSSeries_boxedConvolution`, `PowerSeries.boxedSSeriesUnit_boxedConvolution`:
-  `boxedSSeries` turns boxed convolution into Cauchy multiplication.
-* `PowerSeries.ofBoxedSSeriesUnit_mul`: `ofBoxedSSeriesUnit` turns Cauchy multiplication in `R⟦X⟧ˣ`
-  into boxed convolution.
-* `PowerSeries.boxedSSeries_mk_one`, `PowerSeries.boxedSSeries_mobius`: boxed S-series of the zeta
-  and Möbius series.
-* `TauCeti.sSeries_eq_boxedSSeries_freeCumulantSeries`,
-  `TauCeti.sSeries_eq_one_add_X_mul_boxedSSeries_momentSeries`: expressions of `sSeries φ a ha` via
-  the boxed S-series of `freeCumulantSeries φ a` and `momentSeries φ a`.
+* {forward}`PowerSeries.boxedSSeries_boxedConvolution`,
+  {forward}`PowerSeries.boxedSSeriesUnit_boxedConvolution`:
+  {forward (full := PowerSeries.boxedSSeries)}`boxedSSeries` turns boxed convolution into Cauchy
+  multiplication.
+* {forward}`PowerSeries.ofBoxedSSeriesUnit_mul`:
+  {forward (full := PowerSeries.ofBoxedSSeriesUnit)}`ofBoxedSSeriesUnit` turns Cauchy multiplication
+  in $`R[\![X]\!]^\times` into boxed convolution.
+* {forward}`PowerSeries.boxedSSeries_mk_one`, {forward}`PowerSeries.boxedSSeries_mobius`: boxed
+  S-series of the zeta and Möbius series.
+* {forward}`TauCeti.sSeries_eq_boxedSSeries_freeCumulantSeries`,
+  {forward}`TauCeti.sSeries_eq_one_add_X_mul_boxedSSeries_momentSeries`: expressions of
+  $`\operatorname{sSeries}(\varphi, a, ha)` via the boxed S-series of
+  $`\operatorname{freeCumulantSeries}(\varphi, a)` and $`\operatorname{momentSeries}(\varphi, a)`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 17 and 18.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 17 and 18.
 * A. Nica, R. Speicher, *A "Fourier transform" for multiplicative functions on non-crossing
   partitions*, J. Algebraic Combin. 6 (1997), 141–160.
 -/
@@ -82,19 +97,20 @@ section SeriesSSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- The formal S-series `(f - f(0))⁻¹ / X` of a power series `f` with unit linear coefficient,
-where `(f - f(0))⁻¹` denotes the compositional inverse of `f - C (constantCoeff f)`, packaged as a
-unit of `R⟦X⟧`. -/
+/-- The formal S-series $`(f - f(0))^{-1} / X` of a power series {lean}`f` with unit linear
+coefficient, where $`(f - f(0))^{-1}` denotes the compositional inverse of
+{lean}`f - C (constantCoeff f)`, packaged as a unit of {lean}`R⟦X⟧`. -/
 noncomputable def boxedSSeriesUnit (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) : R⟦X⟧ˣ :=
   (f.toFormalCoordinate hf)⁻¹.unitsEquiv
 
 theorem boxedSSeriesUnit_def (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     f.boxedSSeriesUnit hf = (f.toFormalCoordinate hf)⁻¹.unitsEquiv := (rfl)
 
-/-- The formal S-series `(f - f(0))⁻¹ / X` of a power series `f` with unit linear coefficient,
-where `(f - f(0))⁻¹` denotes the compositional inverse of `f - C (constantCoeff f)`. For a
-normalised functional `φ`, the boxed S-series of `freeCumulantSeries φ a` coincides with
-`TauCeti.sSeries φ a ha`. -/
+/-- The formal S-series $`(f - f(0))^{-1} / X` of a power series {lean}`f` with unit linear
+coefficient, where $`(f - f(0))^{-1}` denotes the compositional inverse of
+{lean}`f - C (constantCoeff f)`. For a normalised functional $`\varphi`, the boxed S-series of
+$`\operatorname{freeCumulantSeries}(\varphi, a)` coincides with {name}`TauCeti.sSeries` φ a ha, i.e.
+$`\operatorname{sSeries}(\varphi, a, ha)`. -/
 noncomputable def boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) : R⟦X⟧ :=
   (f.boxedSSeriesUnit hf : R⟦X⟧)
 
@@ -102,8 +118,8 @@ noncomputable def boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) : R⟦X�
 theorem val_boxedSSeriesUnit (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     (f.boxedSSeriesUnit hf : R⟦X⟧) = f.boxedSSeries hf := (rfl)
 
-/-- Multiplying `f.boxedSSeries hf` by `X` recovers the compositional inverse of
-`f - C (constantCoeff f)`. -/
+/-- Multiplying {lean}`f.boxedSSeries hf` by {name}`X` recovers the compositional inverse of
+{lean}`f - C (constantCoeff f)`. -/
 theorem X_mul_boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     X * f.boxedSSeries hf =
       (f - C (constantCoeff f)).substInvOfIsUnit (by simpa [coeff_C] using hf) := by
@@ -112,21 +128,22 @@ theorem X_mul_boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
   exact substInvOfIsUnit_congr (toPowerSeries_toFormalCoordinate f hf) _ _
 
 /-- The boxed S-series as the coefficient shift of the compositional inverse of
-`f - C (constantCoeff f)`. -/
+{lean}`f - C (constantCoeff f)`. -/
 theorem boxedSSeries_eq_shift_substInvOfIsUnit (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     f.boxedSSeries hf = mk fun n =>
       coeff (n + 1) ((f - C (constantCoeff f)).substInvOfIsUnit (by simpa [coeff_C] using hf)) := by
   ext n
   rw [coeff_mk, ← X_mul_boxedSSeries, coeff_succ_X_mul]
 
-/-- The constant coefficient of `f.boxedSSeriesUnit hf` as a unit of `R` is `(coeff 1 f)⁻¹`. -/
+/-- The constant coefficient of {lean}`f.boxedSSeriesUnit hf` as a unit of {lean}`R` is
+$`\operatorname{coeff}(1, f)^{-1}`. -/
 @[simp]
 theorem units_map_constantCoeff_boxedSSeriesUnit (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     Units.map ↑(constantCoeff (R := R)) (f.boxedSSeriesUnit hf) = hf.unit⁻¹ := by
   rw [boxedSSeriesUnit, FormalCoordinate.units_map_constantCoeff_unitsEquiv, map_inv,
     linearCoeff_toFormalCoordinate]
 
-/-- The constant coefficient of `f.boxedSSeries hf` is the inverse of `coeff 1 f`. -/
+/-- The constant coefficient of {lean}`f.boxedSSeries hf` is the inverse of {lean}`coeff 1 f`. -/
 @[simp]
 theorem constantCoeff_boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     constantCoeff (f.boxedSSeries hf) = Ring.inverse (coeff 1 f) := by
@@ -134,13 +151,13 @@ theorem constantCoeff_boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
   rw [Units.coe_map] at h
   simpa [Ring.inverse_of_isUnit hf] using h
 
-/-- `f.boxedSSeries hf` is a unit of `R⟦X⟧`. -/
+/-- {lean}`f.boxedSSeries hf` is a unit of {lean}`R⟦X⟧`. -/
 @[simp]
 theorem isUnit_boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     IsUnit (f.boxedSSeries hf) :=
   (f.boxedSSeriesUnit hf).isUnit
 
-/-- The right compositional inverse equation `(f - f(0))(X * S_f) = X`. -/
+/-- The right compositional inverse equation $`(f - f(0))(X \cdot S_f) = X`. -/
 @[simp]
 theorem sub_C_constantCoeff_subst_X_mul_boxedSSeries (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     (f - C (constantCoeff f)).subst (X * f.boxedSSeries hf) = X := by
@@ -149,7 +166,7 @@ theorem sub_C_constantCoeff_subst_X_mul_boxedSSeries (f : R⟦X⟧) (hf : IsUnit
     ← FormalCoordinate.X_mul_val_unitsEquiv, ← boxedSSeriesUnit_def, val_boxedSSeriesUnit] at h
   exact h
 
-/-- The left compositional inverse equation `(X * S_f)(f - f(0)) = X`. -/
+/-- The left compositional inverse equation $`(X \cdot S_f)(f - f(0)) = X`. -/
 @[simp]
 theorem X_mul_boxedSSeries_subst_sub_C_constantCoeff (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     (X * f.boxedSSeries hf).subst (f - C (constantCoeff f)) = X := by
@@ -158,7 +175,7 @@ theorem X_mul_boxedSSeries_subst_sub_C_constantCoeff (f : R⟦X⟧) (hf : IsUnit
     ← FormalCoordinate.X_mul_val_unitsEquiv, ← boxedSSeriesUnit_def, val_boxedSSeriesUnit] at h
   exact h
 
-/-- `f.boxedSSeries hf` is uniquely determined by `(f - f(0))(X * S) = X`. -/
+/-- {lean}`f.boxedSSeries hf` is uniquely determined by $`(f - f(0))(X \cdot S) = X`. -/
 theorem eq_boxedSSeries_of_subst_X_mul_eq {f : R⟦X⟧} (hf : IsUnit (coeff 1 f)) {S : R⟦X⟧}
     (hS : (f - C (constantCoeff f)).subst (X * S) = X) :
     S = f.boxedSSeries hf := by
@@ -167,61 +184,61 @@ theorem eq_boxedSSeries_of_subst_X_mul_eq {f : R⟦X⟧} (hf : IsUnit (coeff 1 f
     (by simpa [coeff_C] using hf) (.of_constantCoeff_zero' (by simp)) hS).trans
     (X_mul_boxedSSeries f hf).symm
 
-/-- Characterisation of `f.boxedSSeries hf` by the right compositional inverse equation. -/
+/-- Characterisation of {lean}`f.boxedSSeries hf` by the right compositional inverse equation. -/
 theorem eq_boxedSSeries_iff {f : R⟦X⟧} (hf : IsUnit (coeff 1 f)) {S : R⟦X⟧} :
     S = f.boxedSSeries hf ↔ (f - C (constantCoeff f)).subst (X * S) = X :=
   ⟨by rintro rfl; exact sub_C_constantCoeff_subst_X_mul_boxedSSeries f hf,
     eq_boxedSSeries_of_subst_X_mul_eq hf⟩
 
-/-- `boxedSSeriesUnit` depends only on the positive-degree coefficients of `f`. -/
+/-- {name}`boxedSSeriesUnit` depends only on the positive-degree coefficients of {lean}`f`. -/
 theorem boxedSSeriesUnit_congr {f g : R⟦X⟧} (hf : IsUnit (coeff 1 f)) (hg : IsUnit (coeff 1 g))
     (h : ∀ k, k ≠ 0 → coeff k f = coeff k g) :
     f.boxedSSeriesUnit hf = g.boxedSSeriesUnit hg :=
   congrArg (fun φ => φ⁻¹.unitsEquiv) (toFormalCoordinate_congr hf hg h)
 
-/-- Adding a constant series on the left leaves `boxedSSeriesUnit` unchanged. -/
+/-- Adding a constant series on the left leaves {name}`boxedSSeriesUnit` unchanged. -/
 @[simp]
 theorem boxedSSeriesUnit_C_add (c : R) (f : R⟦X⟧) (hf : IsUnit (coeff 1 (C c + f))) :
     (C c + f).boxedSSeriesUnit hf = f.boxedSSeriesUnit (by simpa [coeff_C] using hf) := by
   simp_rw [boxedSSeriesUnit_def, toFormalCoordinate_C_add]
 
-/-- Adding a constant series on the right leaves `boxedSSeriesUnit` unchanged. -/
+/-- Adding a constant series on the right leaves {name}`boxedSSeriesUnit` unchanged. -/
 @[simp]
 theorem boxedSSeriesUnit_add_C (f : R⟦X⟧) (c : R) (hf : IsUnit (coeff 1 (f + C c))) :
     (f + C c).boxedSSeriesUnit hf = f.boxedSSeriesUnit (by simpa [coeff_C] using hf) := by
   simp_rw [boxedSSeriesUnit_def, toFormalCoordinate_add_C]
 
-/-- Subtracting a constant series leaves `boxedSSeriesUnit` unchanged. -/
+/-- Subtracting a constant series leaves {name}`boxedSSeriesUnit` unchanged. -/
 @[simp]
 theorem boxedSSeriesUnit_sub_C (f : R⟦X⟧) (c : R) (hf : IsUnit (coeff 1 (f - C c))) :
     (f - C c).boxedSSeriesUnit hf = f.boxedSSeriesUnit (by simpa [coeff_C] using hf) := by
   simp_rw [boxedSSeriesUnit_def, toFormalCoordinate_sub_C]
 
-/-- `boxedSSeries` depends only on the positive-degree coefficients of `f`. -/
+/-- {name}`boxedSSeries` depends only on the positive-degree coefficients of {lean}`f`. -/
 theorem boxedSSeries_congr {f g : R⟦X⟧} (hf : IsUnit (coeff 1 f)) (hg : IsUnit (coeff 1 g))
     (h : ∀ k, k ≠ 0 → coeff k f = coeff k g) :
     f.boxedSSeries hf = g.boxedSSeries hg :=
   congrArg Units.val (boxedSSeriesUnit_congr hf hg h)
 
-/-- Adding a constant series on the left leaves `boxedSSeries` unchanged. -/
+/-- Adding a constant series on the left leaves {name}`boxedSSeries` unchanged. -/
 @[simp]
 theorem boxedSSeries_C_add (c : R) (f : R⟦X⟧) (hf : IsUnit (coeff 1 (C c + f))) :
     (C c + f).boxedSSeries hf = f.boxedSSeries (by simpa [coeff_C] using hf) :=
   congrArg Units.val (boxedSSeriesUnit_C_add c f hf)
 
-/-- Adding a constant series on the right leaves `boxedSSeries` unchanged. -/
+/-- Adding a constant series on the right leaves {name}`boxedSSeries` unchanged. -/
 @[simp]
 theorem boxedSSeries_add_C (f : R⟦X⟧) (c : R) (hf : IsUnit (coeff 1 (f + C c))) :
     (f + C c).boxedSSeries hf = f.boxedSSeries (by simpa [coeff_C] using hf) :=
   congrArg Units.val (boxedSSeriesUnit_add_C f c hf)
 
-/-- Subtracting a constant series leaves `boxedSSeries` unchanged. -/
+/-- Subtracting a constant series leaves {name}`boxedSSeries` unchanged. -/
 @[simp]
 theorem boxedSSeries_sub_C (f : R⟦X⟧) (c : R) (hf : IsUnit (coeff 1 (f - C c))) :
     (f - C c).boxedSSeries hf = f.boxedSSeries (by simpa [coeff_C] using hf) :=
   congrArg Units.val (boxedSSeriesUnit_sub_C f c hf)
 
-/-- Base change commutes with `boxedSSeriesUnit`. -/
+/-- Base change commutes with {name}`boxedSSeriesUnit`. -/
 @[simp]
 theorem map_boxedSSeriesUnit {S : Type*} [CommRing S] (α : R →+* S) (f : R⟦X⟧)
     (hf : IsUnit (coeff 1 f)) :
@@ -229,21 +246,21 @@ theorem map_boxedSSeriesUnit {S : Type*} [CommRing S] (α : R →+* S) (f : R⟦
       (map α f).boxedSSeriesUnit (by simpa using hf.map α) := by
   simp_rw [boxedSSeriesUnit_def, FormalCoordinate.map_unitsEquiv, map_inv, map_toFormalCoordinate]
 
-/-- Base change commutes with `boxedSSeries`. -/
+/-- Base change commutes with {name}`boxedSSeries`. -/
 @[simp]
 theorem map_boxedSSeries {S : Type*} [CommRing S] (α : R →+* S) (f : R⟦X⟧)
     (hf : IsUnit (coeff 1 f)) :
     map α (f.boxedSSeries hf) = (map α f).boxedSSeries (by simpa using hf.map α) :=
   congrArg Units.val (map_boxedSSeriesUnit α f hf)
 
-/-- Rescaling `f` by a unit `c` multiplies `f.boxedSSeriesUnit` by `C c⁻¹`. -/
+/-- Rescaling {lean}`f` by a unit {lean}`c` multiplies {lean}`f.boxedSSeriesUnit` by $`C c^{-1}`. -/
 theorem boxedSSeriesUnit_rescale {c : R} (hc : IsUnit c) (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     (rescale c f).boxedSSeriesUnit (by simpa [coeff_rescale] using hc.mul hf) =
       Units.map ↑(C (R := R)) hc.unit⁻¹ * f.boxedSSeriesUnit hf := by
   simp_rw [boxedSSeriesUnit_def, toFormalCoordinate_rescale hc f hf, mul_inv_rev, ← map_inv,
     FormalCoordinate.unitsEquiv_homothety_mul]
 
-/-- Rescaling `f` by a unit `c` scales `f.boxedSSeries` by `c⁻¹`. -/
+/-- Rescaling {lean}`f` by a unit {lean}`c` scales {lean}`f.boxedSSeries` by $`c^{-1}`. -/
 theorem boxedSSeries_rescale {c : R} (hc : IsUnit c) (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     (rescale c f).boxedSSeries (by simpa [coeff_rescale] using hc.mul hf) =
       Ring.inverse c • f.boxedSSeries hf := by
@@ -266,7 +283,8 @@ theorem boxedSSeries_X : (X : R⟦X⟧).boxedSSeries (by simp) = 1 :=
 theorem boxedSSeriesUnit_X : (X : R⟦X⟧).boxedSSeriesUnit (by simp) = 1 :=
   Units.ext boxedSSeries_X
 
-/-- The boxed S-series of `c X` for a unit scalar `c` is the constant series `c⁻¹`. -/
+/-- The boxed S-series of {lean}`C c * X` for a unit scalar {lean}`c` is the constant series
+$`c^{-1}`. -/
 theorem boxedSSeries_C_mul_X {c : R} (hc : IsUnit c) :
     (C c * X).boxedSSeries (by simpa [coeff_C_mul] using hc) = C (Ring.inverse c) := by
   refine (boxedSSeries_congr _ (by simpa [coeff_rescale] using hc)
@@ -286,8 +304,8 @@ section MonoidBridge
 
 variable {R A : Type*} [CommRing R] [Monoid A]
 
-/-- For a normalised functional `φ`, the formal S-series `sSeries φ a ha` is the boxed S-series of
-the free cumulant series `freeCumulantSeries φ a`. -/
+/-- For a normalised functional {lean}`φ`, the formal S-series {lean}`sSeries φ a ha` is the boxed
+S-series of the free cumulant series {lean}`freeCumulantSeries φ a`. -/
 theorem sSeries_eq_boxedSSeries_freeCumulantSeries {φ : A → R} (hφ : φ 1 = 1) (a : A)
     (ha : IsUnit (φ a)) :
     sSeries φ a ha =
@@ -336,10 +354,10 @@ private theorem boxedSSeries_boxedConvolution_of_constantCoeff_eq_one {f g : R�
       (boxedSSeries_congr _ hf fun k _ => congrArg (coeff k) hfC)
       (boxedSSeries_congr _ hg fun k _ => congrArg (coeff k) hgC)))
 
-/-- *Multiplicativity of the formal S-series under boxed convolution*: for any two series `f` and
-`g` over a commutative ring `R` whose linear coefficients are units (with arbitrary constant
-coefficients), the boxed S-series of `f.boxedConvolution g` is the Cauchy product of the boxed
-S-series of `f` and of `g`. -/
+/-- _Multiplicativity of the formal S-series under boxed convolution_: for any two series {lean}`f`
+and {lean}`g` over a commutative ring {lean}`R` whose linear coefficients are units (with arbitrary
+constant coefficients), the boxed S-series of {lean}`f.boxedConvolution g` is the Cauchy product of
+the boxed S-series of {lean}`f` and of {lean}`g`. -/
 theorem boxedSSeries_boxedConvolution {f g : R⟦X⟧} (hf : IsUnit (coeff 1 f))
     (hg : IsUnit (coeff 1 g)) :
     (f.boxedConvolution g).boxedSSeries (by rw [coeff_one_boxedConvolution]; exact hf.mul hg) =
@@ -355,15 +373,15 @@ theorem boxedSSeries_boxedConvolution {f g : R⟦X⟧} (hf : IsUnit (coeff 1 f))
   rw [boxedSSeries_boxedConvolution_of_constantCoeff_eq_one (hN₀ f) (hN₀ g) hfN hgN]
   simp [N]
 
-/-- `boxedSSeriesUnit` converts boxed convolution into multiplication in `R⟦X⟧ˣ`. -/
+/-- {name}`boxedSSeriesUnit` converts boxed convolution into multiplication in {lean}`R⟦X⟧ˣ`. -/
 theorem boxedSSeriesUnit_boxedConvolution {f g : R⟦X⟧} (hf : IsUnit (coeff 1 f))
     (hg : IsUnit (coeff 1 g)) :
     (f.boxedConvolution g).boxedSSeriesUnit (by rw [coeff_one_boxedConvolution]; exact hf.mul hg) =
       f.boxedSSeriesUnit hf * g.boxedSSeriesUnit hg :=
   Units.ext (boxedSSeries_boxedConvolution hf hg)
 
-/-- The boxed S-series of the zeta series `∑_{n ≥ 0} Xⁿ` is the Cauchy inverse
-`(1 + X)⁻¹ = ∑_{n ≥ 0} (-X)ⁿ`. -/
+/-- The boxed S-series of the zeta series $`\sum_{n \ge 0} X^n` is the Cauchy inverse
+$`(1 + X)^{-1} = \sum_{n \ge 0} (-X)^n`. -/
 theorem boxedSSeries_mk_one :
     (mk 1 : R⟦X⟧).boxedSSeries (by simp) = mk fun n => (-1 : R) ^ n := by
   set S : R⟦X⟧ := mk fun n => (-1 : R) ^ n
@@ -387,7 +405,7 @@ theorem boxedSSeries_mk_one :
     _ = X * ((1 + X) * S) := mul_left_comm _ _ _
     _ = X := by rw [hS, mul_one]
 
-/-- The boxed S-series of the Möbius series `∑_{n ≥ 0} (-1)^(n-1) C_(n-1) Xⁿ` is `1 + X`. -/
+/-- The boxed S-series of the Möbius series $`\sum_{n \ge 0} (-1)^{n-1} C_{n-1} X^n` is $`1 + X`. -/
 theorem boxedSSeries_mobius :
     (mk fun n => (-1) ^ (n - 1) * (catalan (n - 1) : R)).boxedSSeries (by simp) = 1 + X := by
   set M := (mk fun n => (-1) ^ (n - 1) * (catalan (n - 1) : R)).boxedSSeries (by simp)
@@ -402,8 +420,8 @@ theorem boxedSSeries_mobius :
     rwa [boxedSSeries_boxedConvolution (by simp) (by simp), boxedSSeries_mk_one] at h
   exact (left_inv_eq_right_inv hS hconv).symm
 
-/-- Constructs the unique normalised power series `1 + (X u)⁻¹`, where `(X u)⁻¹` denotes the
-compositional inverse of `X u`, whose boxed S-series unit is a given `u : R⟦X⟧ˣ`. -/
+/-- Constructs the unique normalised power series $`1 + (X u)^{-1}`, where $`(X u)^{-1}` denotes the
+compositional inverse of $`X u`, whose boxed S-series unit is a given {lean}`u : R⟦X⟧ˣ`. -/
 noncomputable def ofBoxedSSeriesUnit (u : R⟦X⟧ˣ) : R⟦X⟧ :=
   1 + (FormalCoordinate.unitsEquiv.symm u)⁻¹.toPowerSeries
 
@@ -424,7 +442,7 @@ theorem coeff_one_ofBoxedSSeriesUnit (u : R⟦X⟧ˣ) :
   rw [ofBoxedSSeriesUnit, map_add, coeff_one, ite_eq_right one_ne_zero, zero_add, hval]
   exact (Ring.inverse_unit (Units.map (constantCoeff (R := R) : R⟦X⟧ →* R) u)).symm
 
-/-- The linear coefficient of `ofBoxedSSeriesUnit u` is a unit. -/
+/-- The linear coefficient of {lean}`ofBoxedSSeriesUnit u` is a unit. -/
 theorem isUnit_coeff_one_ofBoxedSSeriesUnit (u : R⟦X⟧ˣ) :
     IsUnit (coeff 1 (ofBoxedSSeriesUnit u)) := by
   simp [ofBoxedSSeriesUnit, coeff_one]
@@ -445,15 +463,16 @@ theorem boxedSSeries_ofBoxedSSeriesUnit (u : R⟦X⟧ˣ) :
     (ofBoxedSSeriesUnit u).boxedSSeries (isUnit_coeff_one_ofBoxedSSeriesUnit u) = (u : R⟦X⟧) :=
   congrArg Units.val (boxedSSeriesUnit_ofBoxedSSeriesUnit u)
 
-/-- `ofBoxedSSeriesUnit` recovers the positive-degree part of `f` shifted by constant term `1`. -/
+/-- {name}`ofBoxedSSeriesUnit` recovers the positive-degree part of {lean}`f` shifted by constant
+term $`1`. -/
 @[simp]
 theorem ofBoxedSSeriesUnit_boxedSSeriesUnit (f : R⟦X⟧) (hf : IsUnit (coeff 1 f)) :
     ofBoxedSSeriesUnit (f.boxedSSeriesUnit hf) = 1 + (f - C (constantCoeff f)) := by
   rw [ofBoxedSSeriesUnit, boxedSSeriesUnit, Equiv.symm_apply_apply, inv_inv,
     toPowerSeries_toFormalCoordinate]
 
-/-- On normalised series (`constantCoeff f = 1`), `ofBoxedSSeriesUnit` is a left inverse to
-`boxedSSeriesUnit`. -/
+/-- On normalised series ({lean}`constantCoeff f = 1`), {name}`ofBoxedSSeriesUnit` is a left inverse
+to {name}`boxedSSeriesUnit`. -/
 theorem ofBoxedSSeriesUnit_boxedSSeriesUnit_of_constantCoeff_eq_one {f : R⟦X⟧}
     (hf₀ : constantCoeff f = 1) (hf₁ : IsUnit (coeff 1 f)) :
     ofBoxedSSeriesUnit (f.boxedSSeriesUnit hf₁) = f := by
@@ -480,7 +499,8 @@ theorem ofBoxedSSeriesUnit_one : ofBoxedSSeriesUnit (1 : R⟦X⟧ˣ) = 1 + X := 
   rw [← boxedSSeriesUnit_one_add_X,
     ofBoxedSSeriesUnit_boxedSSeriesUnit_of_constantCoeff_eq_one (by simp)]
 
-/-- `ofBoxedSSeriesUnit` turns Cauchy multiplication in `R⟦X⟧ˣ` into boxed convolution. -/
+/-- {name}`ofBoxedSSeriesUnit` turns Cauchy multiplication in {lean}`R⟦X⟧ˣ` into boxed convolution.
+-/
 theorem ofBoxedSSeriesUnit_mul (u v : R⟦X⟧ˣ) :
     ofBoxedSSeriesUnit (u * v) =
       (ofBoxedSSeriesUnit u).boxedConvolution (ofBoxedSSeriesUnit v) :=
@@ -495,14 +515,15 @@ theorem ofBoxedSSeriesUnit_mul (u v : R⟦X⟧ˣ) :
           (isUnit_coeff_one_ofBoxedSSeriesUnit v),
         boxedSSeries_ofBoxedSSeriesUnit, boxedSSeries_ofBoxedSSeriesUnit, Units.val_mul])
 
-/-- Base change commutes with `ofBoxedSSeriesUnit`. -/
+/-- Base change commutes with {name}`ofBoxedSSeriesUnit`. -/
 @[simp]
 theorem map_ofBoxedSSeriesUnit {S : Type*} [CommRing S] (α : R →+* S) (u : R⟦X⟧ˣ) :
     map α (ofBoxedSSeriesUnit u) = ofBoxedSSeriesUnit (Units.map ↑(map α) u) := by
   rw [ofBoxedSSeriesUnit_def, ofBoxedSSeriesUnit_def, map_add, map_one,
     ← FormalCoordinate.toPowerSeries_map, map_inv, FormalCoordinate.map_unitsEquiv_symm]
 
-/-- Rescaling `ofBoxedSSeriesUnit u` by a unit `c` multiplies `u` by `C c⁻¹`. -/
+/-- Rescaling {lean}`ofBoxedSSeriesUnit u` by a unit {lean}`c` multiplies {lean}`u` by $`C c^{-1}`.
+-/
 theorem rescale_ofBoxedSSeriesUnit {c : R} (hc : IsUnit c) (u : R⟦X⟧ˣ) :
     rescale c (ofBoxedSSeriesUnit u) =
       ofBoxedSSeriesUnit (Units.map ↑(C (R := R)) hc.unit⁻¹ * u) := by
@@ -523,9 +544,10 @@ namespace TauCeti
 
 open PowerSeries
 
-/-- The formal S-series `sSeries φ a ha` equals `(1 + X)` times the boxed S-series of
-`momentSeries φ a`. For `φ 1 = 1` this reflects `C_a = M_a ⊠ μ` and `S_μ = 1 + X`. Both sides
-depend only on the positive-degree moments, so the identity itself needs no normalisation. -/
+/-- The formal S-series {lean}`sSeries φ a ha` equals $`(1 + X)` times the boxed S-series of
+{lean}`momentSeries φ a`. For {lean}`φ 1 = 1` this reflects $`C_a = M_a \boxtimes \mu` and
+$`S_{\mu} = 1 + X`. Both sides depend only on the positive-degree moments, so the identity itself
+needs no normalisation. -/
 theorem sSeries_eq_one_add_X_mul_boxedSSeries_momentSeries {R A : Type*} [CommRing R] [Monoid A]
     {φ : A → R} (a : A) (ha : IsUnit (φ a)) :
     sSeries φ a ha = (1 + X) * (momentSeries φ a).boxedSSeries (by simpa using ha) := by

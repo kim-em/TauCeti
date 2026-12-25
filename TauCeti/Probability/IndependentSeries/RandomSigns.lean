@@ -8,31 +8,35 @@ module
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import TauCeti.Probability.IndependentSeries.ThreeSeries
 import Mathlib.Analysis.PSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series with random signs
 
-Let `ε i` be independent random signs, each with the Rademacher law, so that `ε i = ±1` with
-probability `1 / 2` each, and let `a i` be real coefficients. The random series `∑ a i ε i`
-converges almost surely exactly when `∑ a i ^ 2 < ∞`, with no assumption on the coefficients.
-The terms `a i ε i` are centred with variance `a i ^ 2`, so this is the special case of the
-two-series theorem and of its converse for uniformly bounded summands from
-`TauCeti.Probability.IndependentSeries.ThreeSeries`.
+Let $`\varepsilon i` be independent random signs, each with the Rademacher law, so that
+$`\varepsilon i = \pm1` with probability $`1 / 2` each, and let $`a i` be real coefficients. The
+random series $`\sum a i \varepsilon i` converges almost surely exactly when $`\sum a i^2 < \infty`,
+with no assumption on the coefficients. The terms $`a i \varepsilon i` are centred with variance
+$`a i^2`, so this is the special case of the two-series theorem and of its converse for uniformly
+bounded summands from {module}`TauCeti.Probability.IndependentSeries.ThreeSeries`.
 
-For the coefficients `(i + 1) ^ (-α)` this says that `∑ ±(i + 1) ^ (-α)` converges almost surely
-exactly for `α > 1 / 2`, although it converges absolutely only for `α > 1`.
+For the coefficients $`(i + 1)^{-\alpha}` this says that $`\sum \pm(i + 1)^{-\alpha}` converges
+almost surely exactly for $`\alpha > 1 / 2`, although it converges absolutely only for
+$`\alpha > 1`.
 
 ## Main results
 
-* `TauCeti.Probability.ae_exists_tendsto_sum_mul_rademacher_iff`: a random-sign series
-  `∑ a i ε i` converges almost surely if and only if `∑ a i ^ 2 < ∞`.
-* `TauCeti.Probability.ae_exists_tendsto_sum_rpow_mul_rademacher_iff`: the series
-  `∑ (i + 1) ^ (-α) ε i` converges almost surely if and only if `1 / 2 < α`.
+* {forward}`TauCeti.Probability.ae_exists_tendsto_sum_mul_rademacher_iff`: a random-sign series
+  $`\sum a i \varepsilon i` converges almost surely if and only if $`\sum a i^2 < \infty`.
+* {forward}`TauCeti.Probability.ae_exists_tendsto_sum_rpow_mul_rademacher_iff`: the series
+  $`\sum (i + 1)^{-\alpha} \varepsilon i` converges almost surely if and only if $`1 / 2 < \alpha`.
 
 ## References
 
-* N. Moshayedi, *Lectures on Probability Theory*, arXiv:2010.16280, Example 8.12.
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Example 2.5.7.
+* N. Moshayedi, _Lectures on Probability Theory_, arXiv:2010.16280, Example 8.12.
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Example 2.5.7.
 -/
 
 public section
@@ -43,9 +47,9 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- **Series with random signs.** For independent random signs `ε i` with the Rademacher law and
-real coefficients `a i`, the series `∑ a i ε i` converges almost surely if and only if the
-squares `a i ^ 2` are summable. -/
+/-- *Series with random signs.* For independent random signs $`\varepsilon i` with the Rademacher
+law and real coefficients $`a i`, the series $`\sum a i \varepsilon i` converges almost surely if
+and only if the squares $`a i^2` are summable. -/
 theorem ae_exists_tendsto_sum_mul_rademacher_iff (ε : ℕ → Ω → ℝ) (hind : iIndepFun ε μ)
     (hε : ∀ i, HasLaw (ε i) rademacherMeasure μ) (a : ℕ → ℝ) :
     (∀ᵐ ω ∂μ, ∃ l, Tendsto (fun n ↦ ∑ i ∈ range n, a i * ε i ω) atTop (𝓝 l)) ↔
@@ -85,8 +89,9 @@ theorem ae_exists_tendsto_sum_mul_rademacher_iff (ε : ℕ → Ω → ℝ) (hind
       hXind hL2 ⟨0, by simp only [hmean, sum_const_zero, tendsto_const_nhds]⟩
       (by simpa only [hvar] using hsum)
 
-/-- **Random signs on a power sequence.** For independent random signs `ε i` with the Rademacher
-law, the series `∑ (i + 1) ^ (-α) ε i` converges almost surely if and only if `1 / 2 < α`. -/
+/-- *Random signs on a power sequence.* For independent random signs $`\varepsilon i` with the
+Rademacher law, the series $`\sum (i + 1)^{-\alpha} \varepsilon i` converges almost surely if and
+only if $`1 / 2 < \alpha`. -/
 theorem ae_exists_tendsto_sum_rpow_mul_rademacher_iff (ε : ℕ → Ω → ℝ) (hind : iIndepFun ε μ)
     (hε : ∀ i, HasLaw (ε i) rademacherMeasure μ) (α : ℝ) :
     (∀ᵐ ω ∂μ, ∃ l, Tendsto (fun n ↦ ∑ i ∈ range n, ((i : ℝ) + 1) ^ (-α) * ε i ω) atTop (𝓝 l)) ↔

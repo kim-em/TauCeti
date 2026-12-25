@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.FreeProbability.Distribution.Star
 public import Mathlib.Topology.Algebra.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Convergence of noncommutative distributions
 
@@ -27,9 +29,9 @@ assert convergence in operator norm or the existence of a bounded realization of
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 4 and 8.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 4 and 8.
 
-The polynomial test criterion uses Mathlib's `FreeAlgebra.basisFreeMonoid`.
+The polynomial test criterion uses Mathlib's {name}`FreeAlgebra.basisFreeMonoid`.
 -/
 
 public section

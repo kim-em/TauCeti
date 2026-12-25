@@ -49,8 +49,9 @@ theorem Contractable.recurrent (hX : Contractable μ X) (hX_meas : ∀ i, AEMeas
   recurrent_of_measurePreserving_shift hX_meas (hX.measurePreserving_shift hX_meas)
 
 /-- *An exchangeable process on a countable state space is recurrent.* Together with
-`Exchangeable.markovExchangeable` this says that the Diaconis–Freedman hypotheses hold for every
-exchangeable process on a countable state space. -/
+{name (scope := "TauCeti.Probability.Exchangeability.MarkovExchangeable")}`TauCeti.Probability.Exchangeable.markovExchangeable`
+this says that the Diaconis–Freedman hypotheses hold for every exchangeable process on a countable
+state space. -/
 theorem Exchangeable.recurrent (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     Recurrent μ X :=
   (hX.contractable hX_meas).recurrent hX_meas

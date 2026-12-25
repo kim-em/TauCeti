@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Independence.DisjointBlocks
 public import Mathlib.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
 # Failure probabilities in windows of independent blocks
 
-If each block has a success event, measurable in that block, a window of `m + 1` disjoint
-blocks offers at least `m` independent chances even after excluding the block that reads a
+If each block has a success event, measurable in that block, a window of $`m + 1` disjoint
+blocks offers at least $`m` independent chances even after excluding the block that reads a
 specified conditioning coordinate. Here a window is just a finite set of block indices.
 -/
 
@@ -26,9 +28,9 @@ namespace TauCeti.Probability
 variable {Ω ι κ : Type*} [MeasurableSpace Ω] {β : ι → Type*} [∀ i, MeasurableSpace (β i)]
   {μ : Measure Ω} {X : ∀ i, Ω → β i}
 
-/-- The probability that `A` occurs and no block in the window `s` succeeds is at most
-`P(A) * (1 - q)^m`. Each block has success probability at least `q`, and `A` depends on only
-one coordinate, which can affect at most one block in the window. -/
+/-- The probability that {lean}`A` occurs and no block in the window {lean}`s` succeeds is at most
+$`P(A) \cdot (1 - q)^m`. Each block has success probability at least {lean}`q`, and {lean}`A`
+depends on only one coordinate, which can affect at most one block in the window. -/
 theorem _root_.ProbabilityTheory.iIndepFun.measureReal_inter_biInter_compl_le_of_blockSigma
     (hX : iIndepFun X μ) {B : κ → Set ι} {E : κ → Set Ω} {s : Finset κ}
     (hB : (↑s : Set κ).PairwiseDisjoint B)

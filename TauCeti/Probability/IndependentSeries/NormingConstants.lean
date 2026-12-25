@@ -9,34 +9,39 @@ public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Analysis.SpecificLimits.Kronecker
 import TauCeti.Probability.IndependentSeries.TwoSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov's strong law with norming constants
 
-Let `X i` be independent square-integrable real random variables and let `b` be a monotone real
-sequence tending to infinity. If `∑ Var(X i) / (b i)² < ∞`, then the normalized centred sums
-`(∑_{i<n} (X i - E X i)) / b n` tend to `0` almost surely. For `b n = n` and identically
-distributed square-integrable `X i` this is a strong law of large numbers; slower norming
-sequences such as `b n = √n (log n)^(1/2 + δ)` give rates of convergence in the strong law.
+Let $`X(i)` be independent square-integrable real random variables and let $`b` be a monotone real
+sequence tending to infinity. If $`\sum_i \operatorname{Var}(X(i)) / (b(i))^2 < \infty`, then the
+normalized centred sums $`(\sum_{i<n} (X i - E X i)) / b n` tend to $`0` almost surely. For
+$`b(n) = n` and identically distributed square-integrable $`X(i)` this is a strong law of large
+numbers; slower norming sequences such as $`b n = \sqrt{n} (\log n)^{1/2 + \delta}` give rates of
+convergence in the strong law.
 
 The proof applies the centred two-series theorem
-(`TauCeti.Probability.ae_exists_tendsto_partialSum_sub_integral_of_summable_variance`) to the
-rescaled variables `X i / b i` and then Kronecker's lemma
-(`TauCeti.tendsto_sum_div_of_tendsto_sum_div`) pathwise. No positivity of `b` is needed: at the
-finitely many indices where `b i = 0`, both the rescaled variable and the summand
-`Var(X i) / (b i)²` are `0`.
+({name}`TauCeti.Probability.ae_exists_tendsto_partialSum_sub_integral_of_summable_variance`) to the
+rescaled variables $`X(i) / b(i)` and then Kronecker's lemma
+({name}`TauCeti.tendsto_sum_div_of_tendsto_sum_div`) pathwise. No positivity of $`b` is needed: at
+the finitely many indices where $`b(i) = 0`, both the rescaled variable and the summand
+$`\operatorname{Var}(X(i)) / (b(i))^2` are $`0`.
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_sum_sub_integral_div`: for independent square-integrable `X i`
-  and a monotone `b` tending to infinity with `∑ Var(X i) / (b i)² < ∞`, almost surely
-  `(∑_{i<n} (X i - E X i)) / b n → 0`.
+* {forward}`TauCeti.Probability.ae_tendsto_sum_sub_integral_div`: for independent square-integrable
+  $`X(i)` and a monotone $`b` tending to infinity with
+  $`\sum_i \operatorname{Var}(X(i)) / (b(i))^2 < \infty`, almost surely
+  $`(\sum_{i<n} (X i - E X i)) / b n \to 0`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Exercise 2.5.4 and the proof of
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Exercise 2.5.4 and the proof of
   Theorem 2.5.11.
-* N. Moshayedi, *Lectures on Probability Theory*, arXiv:2010.16280, Proposition 8.17.
+* N. Moshayedi, _Lectures on Probability Theory_, arXiv:2010.16280, Proposition 8.17.
 -/
 
 public section
@@ -47,9 +52,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Kolmogorov's strong law with norming constants.** Let `X i` be independent
-square-integrable real random variables and let `b` be monotone with `b n → ∞`. If
-`∑ Var(X i) / (b i)² < ∞`, then `(∑_{i<n} (X i - E X i)) / b n → 0` almost surely. -/
+/-- *Kolmogorov's strong law with norming constants.* Let $`X(i)` be independent square-integrable
+real random variables and let {lean}`b` be monotone with $`b n \to \infty`. If
+$`\sum_i \operatorname{Var}(X(i)) / (b(i))^2 < \infty`, then
+$`(\sum_{i<n} (X i - E X i)) / b n \to 0` almost surely. -/
 theorem ae_tendsto_sum_sub_integral_div (X : ℕ → Ω → ℝ) (hind : iIndepFun X μ)
     (hL2 : ∀ i, MemLp (X i) 2 μ) {b : ℕ → ℝ} (hb : Monotone b) (hb_top : Tendsto b atTop atTop)
     (hvar : Summable fun i ↦ variance (X i) μ / b i ^ 2) :

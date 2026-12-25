@@ -9,6 +9,8 @@ public import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Measure.ProductKernel
 
+set_option doc.verso true
+
 /-!
 # Integrating an independent random iid prefix
 

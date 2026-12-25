@@ -13,51 +13,59 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import TauCeti.Probability.Independence.DisjointBlocks
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Constructions.Pi.SwapCoords
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetrization inequality
 
-Let `X = (Xᵢ)` be a finite family of real random variables and `X'` an independent copy, all
-defined on one probability space and jointly independent, that is, the family `X ⊕ X'` indexed by
-`ι ⊕ ι` is `iIndepFun` and `Xᵢ`, `X'ᵢ` are identically distributed. Let `Φ : ℝ → ℝ` be convex, let
-the `Xᵢ` be integrable and centred, and let `Φ (∑ Xᵢ)` and `Φ (∑ (Xᵢ - X'ᵢ))` be integrable. Let
-`εᵢ` be signs, almost surely `±1`, whose vector is independent of the vector `(Xᵢ - X'ᵢ)ᵢ`. Then
-`E Φ(∑ Xᵢ) ≤ E Φ(∑ (Xᵢ - X'ᵢ)) = E Φ(∑ εᵢ (Xᵢ - X'ᵢ))`.
+Let $`X = (X_i)` be a finite family of real random variables and $`X'` an independent copy, all
+defined on one probability space and jointly independent, that is, the family $`X \oplus X'` indexed
+by $`\iota \oplus \iota` is {name}`ProbabilityTheory.iIndepFun` and $`X_i`, $`X'_i` are identically
+distributed. Let $`\Phi : \mathbb{R} \to \mathbb{R}` be convex, let the $`X_i` be integrable and
+centred, and let $`\Phi(\sum_i X_i)` and $`\Phi(\sum_i (X_i - X'_i))` be integrable. Let
+$`\varepsilon_i` be signs, almost surely $`\pm1`, whose vector is independent of the vector
+$`(X_i - X'_i)_i`. Then
+$`E\,\Phi(\sum_i X_i) \le E\,\Phi(\sum_i (X_i - X'_i)) = E\,\Phi(\sum_i \varepsilon_i (X_i - X'_i))`.
 
-The inequality is Jensen's inequality for the conditional expectation over `X'`; the equality
-holds because swapping `Xᵢ` and `X'ᵢ` preserves the joint law and negates `Xᵢ - X'ᵢ`.
+The inequality is Jensen's inequality for the conditional expectation over $`X'`; the equality
+holds because swapping $`X_i` and $`X'_i` preserves the joint law and negates $`X_i - X'_i`.
 
-The same comparison holds for concentration: if `f` lies in a closed ball of radius `r` with
-probability `p`, then `f x` and `f y` are within distance `2 r` of each other with probability at
-least `p²` for two independent samples `x` and `y`, by the triangle inequality.
+The same comparison holds for concentration: if $`f` lies in a closed ball of radius $`r` with
+probability $`p`, then $`f(x)` and $`f(y)` are within distance $`2r` of each other with probability
+at least $`p^2` for two independent samples $`x` and $`y`, by the triangle inequality.
 
 ## Main results
 
-* `ConvexOn.integral_comp_sum_le_integral_comp_sum_sub`: the desymmetrization inequality, which
-  only needs `X` to be independent of `X'` as vectors and `X'` to be centred.
-* `ProbabilityTheory.iIndepFun.map_fun_mul_sub_eq_of_identDistrib`: for fixed signs, the vector
-  `(sᵢ (Xᵢ - X'ᵢ))ᵢ` has the same law as `(Xᵢ - X'ᵢ)ᵢ`.
-* `ProbabilityTheory.IndepFun.map_fun_mul_sub_eq_of_identDistrib`: the same for signs independent
-  of the differences and almost surely equal to `±1`.
-* `ProbabilityTheory.IndepFun.integral_comp_sum_mul_sub_eq`: the resulting equality of
+* {forward}`ConvexOn.integral_comp_sum_le_integral_comp_sum_sub`: the desymmetrization inequality,
+  which only needs $`X` to be independent of $`X'` as vectors and $`X'` to be centred.
+* {forward}`ProbabilityTheory.iIndepFun.map_fun_mul_sub_eq_of_identDistrib`: for fixed signs, the
+  vector $`(s_i (X_i - X'_i))_i` has the same law as $`(X_i - X'_i)_i`.
+* {forward}`ProbabilityTheory.IndepFun.map_fun_mul_sub_eq_of_identDistrib`: the same for signs
+  independent of the differences and almost surely equal to $`\pm1`.
+* {forward}`ProbabilityTheory.IndepFun.integral_comp_sum_mul_sub_eq`: the resulting equality of
   expectations.
-* `ConvexOn.integral_comp_sum_le_integral_comp_sum_sub_prod`: the desymmetrization inequality at
-  the level of laws, for vector-valued coordinates of a sample with any law `μ` and an independent
-  copy with a centred law `ν`, `Φ` being a function on a Banach space. The real-valued
-  `ConvexOn.integral_comp_sum_le_integral_comp_sum_sub` is derived from it.
-* `TauCeti.Probability.integral_comp_smul_sub_eq_pi`: the sign invariance for vector-valued
-  coordinates of a finite product measure `Measure.pi ν` and an independent copy, derived from
-  `TauCeti.measurePreserving_swapCoordsEquiv`.
-* `ProbabilityTheory.measure_preimage_closedBall_sq_le_prod`: weak symmetrization for
-  concentration, `P(f(x) ∈ B(a, r))² ≤ P(dist (f x) (f y) ≤ 2 r)` for independent samples `x`, `y`.
-* `ConvexOn.symmetrization_inequality`: the full chain
-  `E Φ(∑ Xᵢ) ≤ E Φ(∑ (Xᵢ - X'ᵢ)) = E Φ(∑ εᵢ (Xᵢ - X'ᵢ))`, and
-  `ConvexOn.symmetrization_inequality_of_map_eq_rademacherMeasure` for Rademacher signs.
+* {forward}`ConvexOn.integral_comp_sum_le_integral_comp_sum_sub_prod`: the desymmetrization
+  inequality at the level of laws, for vector-valued coordinates of a sample with any law $`\mu` and
+  an independent copy with a centred law $`\nu`, $`\Phi` being a function on a Banach space. The
+  real-valued {forward}`ConvexOn.integral_comp_sum_le_integral_comp_sum_sub` is derived from it.
+* {forward}`TauCeti.Probability.integral_comp_smul_sub_eq_pi`: the sign invariance for vector-valued
+  coordinates of a finite product measure {name}`MeasureTheory.Measure.pi` of a family $`\nu` and
+  an independent copy, derived from
+  {name}`TauCeti.measurePreserving_swapCoordsEquiv`.
+* {forward}`ProbabilityTheory.measure_preimage_closedBall_sq_le_prod`: weak symmetrization for
+  concentration, $`P(f(x) \in B(a, r))^2 \le P(\operatorname{dist} (f x) (f y) \le 2 r)` for
+  independent samples $`x`, $`y`.
+* {forward}`ConvexOn.symmetrization_inequality`: the full chain
+  $`E\,\Phi(\sum_i X_i) \le E\,\Phi(\sum_i (X_i - X'_i)) = E\,\Phi(\sum_i \varepsilon_i (X_i - X'_i))`,
+  and {forward}`ConvexOn.symmetrization_inequality_of_map_eq_rademacherMeasure` for Rademacher
+  signs.
 
 ## References
 
-* [R. Vershynin, *High-Dimensional Probability*, Lemma 6.4.2]
-* [M. Ledoux, M. Talagrand, *Probability in Banach Spaces*, Lemma 6.3]
+* \[R. Vershynin, _High-Dimensional Probability_, Lemma 6.4.2\]
+* \[M. Ledoux, M. Talagrand, _Probability in Banach Spaces_, Lemma 6.3\]
 -/
 
 public section
@@ -71,10 +79,10 @@ variable {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMe
   {X X' : ι → Ω → ℝ}
 
 omit [IsProbabilityMeasure μ] in
-/-- Swapping the two coordinates `Xᵢ`, `X'ᵢ` of a jointly independent family of independent copies,
-for the indices `i` with `s i = -1`, does not change the law of the family `X ⊕ X'`, hence
-the vector `(sᵢ (Xᵢ - X'ᵢ))ᵢ` has the same law as `(Xᵢ - X'ᵢ)ᵢ` for a fixed sign pattern
-`s : ι → ℝ` with values in `{1, -1}`. -/
+/-- Swapping the two coordinates $`X_i`, $`X'_i` of a jointly independent family of independent
+copies, for the indices $`i` with $`s_i = -1`, does not change the law of the family $`X \oplus X'`,
+hence the vector $`(s_i (X_i - X'_i))_i` has the same law as $`(X_i - X'_i)_i` for a fixed sign
+pattern $`s : \iota \to \mathbb{R}` with values in $`\{1, -1\}`. -/
 theorem iIndepFun.map_fun_mul_sub_eq_of_identDistrib [Countable ι]
     (hind : iIndepFun (Sum.elim X X') μ) (hid : ∀ i, IdentDistrib (X i) (X' i) μ μ)
     (hX : ∀ i, Measurable (X i)) (hX' : ∀ i, Measurable (X' i))
@@ -112,9 +120,10 @@ theorem iIndepFun.map_fun_mul_sub_eq_of_identDistrib [Countable ι]
   rw [key, ← Measure.map_map hH hZ'm, hperm, Measure.map_map hH hZm]
   rfl
 
-/-- If `Sum.elim X X'` is independent, `Xᵢ` and `X'ᵢ` are identically distributed, and the signs
-`εᵢ` are independent of the differences `Xᵢ - X'ᵢ` as vectors and almost surely equal to `±1`,
-then the vector `(εᵢ (Xᵢ - X'ᵢ))ᵢ` has the same law as `(Xᵢ - X'ᵢ)ᵢ`. -/
+/-- If {lean}`Sum.elim X X'` is independent, $`X_i` and $`X'_i` are identically distributed, and the
+signs $`\varepsilon_i` are independent of the differences $`X_i - X'_i` as vectors and almost surely
+equal to $`\pm1`, then the vector $`(\varepsilon_i (X_i - X'_i))_i` has the same law as
+$`(X_i - X'_i)_i`. -/
 theorem IndepFun.map_fun_mul_sub_eq_of_identDistrib [Countable ι] {ε : ι → Ω → ℝ}
     (hindep : IndepFun (fun ω i ↦ ε i ω) (fun ω i ↦ X i ω - X' i ω) μ)
     (hind : iIndepFun (Sum.elim X X') μ) (hid : ∀ i, IdentDistrib (X i) (X' i) μ μ)
@@ -152,9 +161,11 @@ theorem IndepFun.map_fun_mul_sub_eq_of_identDistrib [Countable ι] {ε : ι → 
   exact ((measurePreserving_snd (μ := μ.map fun ω i ↦ ε i ω)
     (ν := μ.map fun ω i ↦ X i ω - X' i ω)).comp hmp).map_eq
 
-/-- For measurable `Φ`, if `Sum.elim X X'` is independent, `Xᵢ` and `X'ᵢ` are identically
-distributed, and the signs `εᵢ` are independent of the differences `Xᵢ - X'ᵢ` and almost surely
-equal to `±1`, then `E Φ(∑ εᵢ (Xᵢ - X'ᵢ)) = E Φ(∑ (Xᵢ - X'ᵢ))`. -/
+/-- For measurable {lean}`Φ`, if {lean}`Sum.elim X X'` is independent, $`X_i` and $`X'_i` are
+identically distributed, and the signs $`\varepsilon_i` are independent of the differences
+$`X_i - X'_i` and almost surely equal to $`\pm1`, then
+$`E\,\Phi(\sum_i \varepsilon_i (X_i - X'_i)) = E\,\Phi(\sum_i (X_i - X'_i))`.
+-/
 theorem IndepFun.integral_comp_sum_mul_sub_eq [Fintype ι] {ε : ι → Ω → ℝ} {Φ : ℝ → ℝ}
     (hindep : IndepFun (fun ω i ↦ ε i ω) (fun ω i ↦ X i ω - X' i ω) μ)
     (hind : iIndepFun (Sum.elim X X') μ) (hid : ∀ i, IdentDistrib (X i) (X' i) μ μ)
@@ -175,9 +186,9 @@ theorem IndepFun.integral_comp_sum_mul_sub_eq [Fintype ι] {ε : ι → Ω → �
         integral_map hD.aemeasurable hG.aestronglyMeasurable
 
 omit [IsProbabilityMeasure μ] in
-/-- **Weak symmetrization.** If `f` takes values in the closed ball of radius `r` about `a` with
-probability `p`, then for two independent samples `x` and `y` the values `f x` and `f y` lie at
-distance at most `2 r` with probability at least `p²`. -/
+/-- *Weak symmetrization.* If {lean}`f` takes values in the closed ball of radius {lean}`r` about
+{lean}`a` with probability $`p`, then for two independent samples $`x` and $`y` the values $`f(x)`
+and $`f(y)` lie at distance at most $`2r` with probability at least $`p^2`. -/
 theorem measure_preimage_closedBall_sq_le_prod {E : Type*} [PseudoMetricSpace E] [SFinite μ]
     (f : Ω → E) (a : E) (r : ℝ) :
     μ (f ⁻¹' Metric.closedBall a r) ^ 2 ≤ μ.prod μ {p | dist (f p.1) (f p.2) ≤ 2 * r} := by
@@ -192,10 +203,10 @@ open ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- Exchanging the coordinates `x i` and `y i` of a pair `(x, y)` drawn from
-`Measure.pi ν ⊗ Measure.pi ν`, for the indices `i` with `σ i = -1`, preserves the law of the pair.
-Hence the vector `(σ i • (x i - y i))ᵢ` has the same law as `(x i - y i)ᵢ`, and integrating any
-function `f` of it gives the same result. -/
+/-- Exchanging the coordinates $`x_i` and $`y_i` of a pair $`(x, y)` drawn from
+{lean}`(Measure.pi ν).prod (Measure.pi ν)`, for the indices $`i` with $`\sigma i = -1`, preserves
+the law of the pair. Hence the vector $`(\sigma i \cdot (x i - y i))_i` has the same law as
+$`(x i - y i)_i`, and integrating any function {lean}`f` of it gives the same result. -/
 theorem integral_comp_smul_sub_eq_pi {ι E F : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E]
     [MeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {ν : ι → Measure E}
     [∀ i, SigmaFinite (ν i)] {σ : ι → ℝ} (hσ : ∀ i, σ i = 1 ∨ σ i = -1) (f : (ι → E) → F) :
@@ -211,10 +222,12 @@ theorem integral_comp_smul_sub_eq_pi {ι E F : Type*} [Fintype ι] [AddCommGroup
 
 end TauCeti.Probability
 
-/-- **Desymmetrization** at the level of laws, for vector-valued coordinates: let `x` have law `μ`
-and let `y` be an independent copy with law `ν`, a probability measure whose coordinates are
-integrable with mean zero. Then for continuous convex `Φ` on a Banach space with `Φ (∑ i, x i)` and
-`Φ (∑ i, (x i - y i))` integrable, `∫ Φ(∑ i, x i) ∂μ ≤ ∫ Φ(∑ i, (x i - y i)) ∂(μ ⊗ ν)`. -/
+/-- *Desymmetrization* at the level of laws, for vector-valued coordinates: let $`x` have law
+{lean}`μ` and let $`y` be an independent copy with law {lean}`ν`, a probability measure whose
+coordinates are integrable with mean zero. Then for continuous convex {lean}`Φ` on a Banach space
+with $`\Phi(\sum_i x_i)` and $`\Phi(\sum_i (x_i - y_i))` integrable,
+$`\int \Phi(\sum_i x_i)\,\partial\mu \le \int \Phi(\sum_i (x_i - y_i))\,\partial(\mu \otimes \nu)`.
+-/
 theorem ConvexOn.integral_comp_sum_le_integral_comp_sum_sub_prod {ι E : Type*} [Fintype ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E]
     {μ ν : Measure (ι → E)} [SFinite μ] [IsProbabilityMeasure ν] {Φ : E → ℝ}
@@ -234,9 +247,9 @@ theorem ConvexOn.integral_comp_sum_le_integral_comp_sum_sub_prod {ι E : Type*} 
   exact hΦ.map_integral_le hΦc.continuousOn isClosed_univ (.of_forall fun _ ↦ mem_univ _)
     (integrable_finsetSum _ fun i _ ↦ (integrable_const (x i)).sub (hint i)) hx
 
-/-- **Desymmetrization.** If `X` is independent of `X'` as a vector and the `X'ᵢ` are integrable
-and centred, then for convex `Φ` with `Φ (∑ Xᵢ)` and `Φ (∑ (Xᵢ - X'ᵢ))` integrable,
-`E Φ(∑ Xᵢ) ≤ E Φ(∑ (Xᵢ - X'ᵢ))`. -/
+/-- *Desymmetrization.* If {lean}`X` is independent of {lean}`X'` as a vector and the $`X'_i` are
+integrable and centred, then for convex {lean}`Φ` with $`\Phi(\sum_i X_i)` and
+$`\Phi(\sum_i (X_i - X'_i))` integrable, $`E\,\Phi(\sum_i X_i) \le E\,\Phi(\sum_i (X_i - X'_i))`. -/
 theorem ConvexOn.integral_comp_sum_le_integral_comp_sum_sub {Ω ι : Type*} [MeasurableSpace Ω]
     [Fintype ι] {μ : Measure Ω} [IsProbabilityMeasure μ] {X X' : ι → Ω → ℝ} {Φ : ℝ → ℝ}
     (hΦ : ConvexOn ℝ univ Φ)
@@ -274,11 +287,13 @@ theorem ConvexOn.integral_comp_sum_le_integral_comp_sum_sub {Ω ι : Type*} [Mea
     _ = ∫ ω, Φ (∑ i, (X i ω - X' i ω)) ∂μ := by
         rw [← hprod, integral_map (hAm.prodMk hBm).aemeasurable hF.aestronglyMeasurable]
 
-/-- **The symmetrization inequality.** Let `X` and `X'` be jointly independent (the family
-`Sum.elim X X'` is `iIndepFun`) with `Xᵢ` and `X'ᵢ` identically distributed, and let the `Xᵢ`
-be integrable and centred. Let `εᵢ` be signs, almost surely equal to `±1` and independent of the
-vector `(Xᵢ - X'ᵢ)ᵢ`. Then for convex `Φ` with `Φ (∑ Xᵢ)` and `Φ (∑ (Xᵢ - X'ᵢ))` integrable,
-`E Φ(∑ Xᵢ) ≤ E Φ(∑ (Xᵢ - X'ᵢ)) = E Φ(∑ εᵢ (Xᵢ - X'ᵢ))`. -/
+/-- *The symmetrization inequality.* Let {lean}`X` and {lean}`X'` be jointly independent (the family
+{lean}`Sum.elim X X'` is {name}`iIndepFun`) with $`X_i` and $`X'_i` identically distributed, and let
+the $`X_i` be integrable and centred. Let $`\varepsilon_i` be signs, almost surely equal to $`\pm1`
+and independent of the vector $`(X_i - X'_i)_i`. Then for convex {lean}`Φ` with $`\Phi(\sum_i X_i)`
+and $`\Phi(\sum_i (X_i - X'_i))` integrable,
+$`E\,\Phi(\sum_i X_i) \le E\,\Phi(\sum_i (X_i - X'_i)) = E\,\Phi(\sum_i \varepsilon_i (X_i - X'_i))`.
+-/
 theorem ConvexOn.symmetrization_inequality {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X X' ε : ι → Ω → ℝ} {Φ : ℝ → ℝ}
     (hΦ : ConvexOn ℝ univ Φ) (hind : iIndepFun (Sum.elim X X') μ)
@@ -297,9 +312,10 @@ theorem ConvexOn.symmetrization_inequality {Ω ι : Type*} [MeasurableSpace Ω] 
   · rw [← (hid i).integral_eq, h0 i]
   · exact (hindep.integral_comp_sum_mul_sub_eq hind hid hX hX' hε hsign hΦc.measurable).symm
 
-/-- **The symmetrization inequality with Rademacher signs.** With the notation and hypotheses of
-`ConvexOn.symmetrization_inequality`, the signs `εᵢ` may be taken to have the Rademacher law
-`TauCeti.Probability.rademacherMeasure` and to be independent of the vector `(Xᵢ - X'ᵢ)ᵢ`. -/
+/-- *The symmetrization inequality with Rademacher signs.* With the notation and hypotheses of
+{name}`ConvexOn.symmetrization_inequality`, the signs $`\varepsilon_i` may be taken to have the
+Rademacher law {name}`TauCeti.Probability.rademacherMeasure` and to be independent of the vector
+$`(X_i - X'_i)_i`. -/
 theorem ConvexOn.symmetrization_inequality_of_map_eq_rademacherMeasure {Ω ι : Type*}
     [MeasurableSpace Ω] [Fintype ι] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X X' ε : ι → Ω → ℝ} {Φ : ℝ → ℝ}

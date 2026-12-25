@@ -9,43 +9,53 @@ public import Mathlib.Data.Finset.Update
 public import Mathlib.Logic.Function.DependsOn
 public import Mathlib.Topology.Algebra.Ring.Real
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasilocal functions of configurations
 
-A real function `f` of the configurations `I → S` is *quasilocal* (`TauCeti.IsQuasilocalFun`)
-when it is determined up to `ε` by finitely many spins: for every `ε > 0` there is a finite set
-`Δ` of sites such that `|f ω - f η| ≤ ε` whenever `ω` and `η` agree on `Δ`. No structure on the
-spin space `S` is needed. This is the regularity of Hamiltonians and of cylinder probabilities used
-for Gibbs measures over a general measurable spin space. The uniformly quasilocal specifications
-(`TauCeti.Specification.IsUniformlyQuasilocal`) are those whose cylinder probabilities are
-quasilocal; they are stated on the full shift, which uses an arbitrary topology on `S` only to be
-formed.
+A real function $`f` of the configurations $`I \to S` is _quasilocal_
+({forward}`TauCeti.IsQuasilocalFun`) when it is determined up to $`\varepsilon` by finitely many
+spins: for every $`\varepsilon > 0` there is a finite set $`\Delta` of sites such that
+$`|f \omega - f \eta| \le \varepsilon` whenever $`\omega` and $`\eta` agree on $`\Delta`. No
+structure on the spin space $`S` is needed. This is the regularity of Hamiltonians and of cylinder
+probabilities used for Gibbs measures over a general measurable spin space. The uniformly quasilocal
+specifications
+({name (scope := "TauCeti.Probability.Gibbs.Specification")}`TauCeti.Specification.IsUniformlyQuasilocal`)
+are those whose cylinder probabilities are quasilocal; they are stated on the full shift, which uses
+an arbitrary topology on $`S` only to be formed.
 
 ## Main statements
 
-* `DependsOn.isQuasilocalFun`: a function of the spins in a finite set of sites is quasilocal.
-* `TauCeti.IsQuasilocalFun.exists_abs_sub_updateFinset_le`: a quasilocal function is uniformly
-  approximated by freezing all spins outside a finite set.
-* `TauCeti.IsQuasilocalFun.continuous`: over a discrete spin space a quasilocal function is
+* {forward}`DependsOn.isQuasilocalFun`: a function of the spins in a finite set of sites is
+  quasilocal.
+* {forward}`TauCeti.IsQuasilocalFun.exists_abs_sub_updateFinset_le`: a quasilocal function is
+  uniformly approximated by freezing all spins outside a finite set.
+* {forward}`TauCeti.IsQuasilocalFun.continuous`: over a discrete spin space a quasilocal function is
   continuous for the product topology. Conversely, over a finite discrete spin space every
-  continuous function is quasilocal (`Continuous.isQuasilocalFun`), by compactness of the
+  continuous function is quasilocal ({forward}`Continuous.isQuasilocalFun`), by compactness of the
   configuration space, so that there quasilocality is continuity
-  (`TauCeti.isQuasilocalFun_iff_continuous`).
+  ({forward}`TauCeti.isQuasilocalFun_iff_continuous`).
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Definition (2.20), Remark (2.21) and (2.22), p. 31.
 
 ## Related work
 
-The local approximation by freezing spins is adapted from B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), `MSSS/Lattice/Gibbs/Existence.lean`.
+The local approximation by freezing spins is adapted from B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS) ({url}`https://github.com/bjbraams/lean-MSSS`),
+file MSSS/Lattice/Gibbs/Existence.lean.
 
-M. Cipollina's GibbsMeasure (`github.com/or4nge19/GibbsMeasure`) defines quasilocal functions on
-`S → E` in the same `ε`–`Δ` form (`IsQuasilocalFun`, in
-`GibbsMeasure/Specification/QuasilocalAlgebra.lean`). No code from that project is used.
+M. Cipollina's GibbsMeasure ([github.com/or4nge19/GibbsMeasure][GibbsMeasure]) defines quasilocal
+functions on $`S \to E` in the same $`\varepsilon`–$`\Delta` form
+({forward (full := TauCeti.IsQuasilocalFun)}`IsQuasilocalFun`, in
+file GibbsMeasure/Specification/QuasilocalAlgebra.lean). No code from that project is used.
+
+[GibbsMeasure]: https://github.com/or4nge19/GibbsMeasure
 -/
 
 public section
@@ -56,9 +66,9 @@ namespace TauCeti
 
 variable {I S : Type*}
 
-/-- A real function `f` of the configurations `I → S` is quasilocal when, for every `ε > 0`,
-there is a finite set `Δ` of sites such that `f` moves by at most `ε` between configurations that
-agree on `Δ`. -/
+/-- A real function {lean}`f` of the configurations $`I \to S` is quasilocal when, for every
+$`\varepsilon > 0`, there is a finite set $`\Delta` of sites such that {lean}`f` moves by at most
+$`\varepsilon` between configurations that agree on $`\Delta`. -/
 def IsQuasilocalFun (f : (I → S) → ℝ) : Prop :=
   ∀ ε > 0, ∃ Δ : Finset I, ∀ ω η : I → S, (∀ i ∈ Δ, ω i = η i) → |f ω - f η| ≤ ε
 
@@ -67,9 +77,10 @@ theorem isQuasilocalFun_iff {f : (I → S) → ℝ} :
       ∀ ε > 0, ∃ Δ : Finset I, ∀ ω η : I → S, (∀ i ∈ Δ, ω i = η i) → |f ω - f η| ≤ ε :=
   Iff.rfl
 
-/-- **Local approximation of a quasilocal function.** For a quasilocal function `f`, a
-configuration `ζ` and `δ > 0`, there is a finite set `Δ` such that `f` is uniformly within `δ` of
-the function that replaces the spins off `Δ` by those of `ζ`. -/
+/-- *Local approximation of a quasilocal function.* For a quasilocal function {lean}`f`, a
+configuration {lean}`ζ` and $`\delta > 0`, there is a finite set $`\Delta` such that {lean}`f` is
+uniformly within {lean}`δ` of the function that replaces the spins off $`\Delta` by those of
+{lean}`ζ`. -/
 theorem IsQuasilocalFun.exists_abs_sub_updateFinset_le [DecidableEq I] {f : (I → S) → ℝ}
     (hf : IsQuasilocalFun f) (ζ : I → S) {δ : ℝ} (hδ : 0 < δ) :
     ∃ Δ : Finset I, ∀ ω : I → S, |f ω - f (Function.updateFinset ζ Δ (Δ.restrict ω))| ≤ δ := by
@@ -84,8 +95,8 @@ theorem _root_.DependsOn.isQuasilocalFun {f : (I → S) → ℝ} {s : Set I} (hs
     exact hε.le⟩
 
 /-- Over a discrete spin space, a quasilocal function is continuous for the product topology: it
-moves by at most `ε` on the open set of configurations agreeing with a given one on a large enough
-finite set. -/
+moves by at most $`\varepsilon` on the open set of configurations agreeing with a given one on a
+large enough finite set. -/
 theorem IsQuasilocalFun.continuous [TopologicalSpace S] [DiscreteTopology S]
     {f : (I → S) → ℝ} (hf : IsQuasilocalFun f) : Continuous f := by
   refine Metric.continuous_iff'.2 fun ω ε hε ↦ ?_
@@ -96,9 +107,9 @@ theorem IsQuasilocalFun.continuous [TopologicalSpace S] [DiscreteTopology S]
   rw [Real.dist_eq]
   exact (hΔ η ω hη).trans_lt (half_lt_self hε)
 
-/-- Over a finite discrete spin space, a continuous function of the configurations is
-quasilocal: the configuration space is compact, so finitely many of the open sets on which `f`
-moves by less than `ε / 2`, each a set of configurations with prescribed spins on a finite set,
+/-- Over a finite discrete spin space, a continuous function of the configurations is quasilocal:
+the configuration space is compact, so finitely many of the open sets on which {lean}`f` moves by
+less than $`\varepsilon / 2`, each a set of configurations with prescribed spins on a finite set,
 cover it. -/
 theorem _root_.Continuous.isQuasilocalFun [TopologicalSpace S] [DiscreteTopology S] [Finite S]
     {f : (I → S) → ℝ} (hf : Continuous f) : IsQuasilocalFun f := by

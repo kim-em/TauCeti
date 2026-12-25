@@ -11,88 +11,107 @@ public import TauCeti.Probability.Gibbs.Potential.Specification
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.MeasureTheory.Constructions.Cylinder.Events
 import TauCeti.MeasureTheory.Integral.Marginal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gibbs distributions of a potential with an a priori measure
 
-Let `Φ` be a potential on the configurations `I → E` (`TauCeti.Potential`), where the spin space
-`E` is an arbitrary measurable space carrying an *a priori* (single-spin) measure `ρ`. For a finite
-volume `Λ` and a boundary condition `ω`, write `ζ ω_{Λᶜ}` for the configuration
-`Function.updateFinset ω Λ ζ` equal to `ζ : Λ → E` on `Λ` and to `ω` off `Λ`. Then:
+Let $`\Phi` be a potential on the configurations $`I \to E` ({name}`TauCeti.Potential`), where the
+spin space $`E` is an arbitrary measurable space carrying an _a priori_ (single-spin) measure
+$`\rho`. For a finite volume $`\Lambda` and a boundary condition $`\omega`, write
+$`\zeta \omega_{\Lambda^c}` for the configuration
+$`\operatorname{updateFinset}(\omega, \Lambda, \zeta)` equal to $`\zeta : \Lambda \to E` on
+$`\Lambda` and to $`\omega` off $`\Lambda`. Then:
 
-* the *partition function* (`TauCeti.Potential.partitionFunctionWith`) is
-  `Z_Λ(ω) = ∫ exp (-H_Λ(ζ ω_{Λᶜ})) ρ^Λ(dζ)`, a value in `ℝ≥0∞`, where `ρ^Λ` is the product
-  measure `MeasureTheory.Measure.pi`;
-* `Φ` is `ρ`-*admissible* (`TauCeti.Potential.IsAdmissible`) when its energies are measurable,
-  every Hamiltonian series converges, and every partition function is finite;
-* the *Gibbs distribution* in `Λ` with boundary condition `ω`
-  (`TauCeti.Potential.gibbsDistributionWith`) is the law of `ζ ω_{Λᶜ}` when `ζ` has density
-  `exp (-H_Λ(ζ ω_{Λᶜ})) / Z_Λ(ω)` with respect to `ρ^Λ`, that is, the image of Mathlib's
-  exponential tilt of `ρ^Λ` by `-H_Λ(ζ ω_{Λᶜ})`
-  (`TauCeti.Potential.gibbsDistributionWith_eq_map_tilted`). The finite-window marginal
-  has the corresponding scaled density with respect to `ρ^Λ`
-  (`TauCeti.Potential.map_restrict_gibbsDistributionWith`).
+* the _partition function_ ({forward}`TauCeti.Potential.partitionFunctionWith`) is
+  $`Z_{\Lambda}(\omega) = \int \exp(-H_{\Lambda}(\zeta \omega_{\Lambda^c})) \, \rho^{\Lambda}(d\zeta)`,
+  a value in $`\mathbb{R}\ge0\infty`, where $`\rho^{\Lambda}` is the product measure
+  {name}`MeasureTheory.Measure.pi`;
+* $`\Phi` is $`\rho`-_admissible_ ({forward}`TauCeti.Potential.IsAdmissible`) when its energies are
+  measurable, every Hamiltonian series converges, and every partition function is finite;
+* the _Gibbs distribution_ in $`\Lambda` with boundary condition $`\omega`
+  ({forward}`TauCeti.Potential.gibbsDistributionWith`) is the law of $`\zeta \omega_{\Lambda^c}`
+  when $`\zeta` has density $`\exp (-H_{\Lambda}(\zeta \omega_{\Lambda^c})) / Z_{\Lambda}(\omega)`
+  with respect to $`\rho^{\Lambda}`, that is, the image of Mathlib's exponential tilt of
+  $`\rho^{\Lambda}` by $`-H_{\Lambda}(\zeta \omega_{\Lambda^c})`
+  ({forward}`TauCeti.Potential.gibbsDistributionWith_eq_map_tilted`). The finite-window marginal has
+  the corresponding scaled density with respect to $`\rho^{\Lambda}`
+  ({forward}`TauCeti.Potential.map_restrict_gibbsDistributionWith`).
 
-For an admissible potential on countably many sites and a σ-finite nonzero `ρ`, these laws form
-the Gibbsian specification of `Φ` on the full shift
-(`TauCeti.Potential.gibbsSpecificationWith`), whose Gibbs measures are the measures `μ` with
-`∫ γ_Λ(A | ω) dμ(ω) = μ(A)` for every finite `Λ` and measurable `A`
-(`TauCeti.Potential.isGibbs_gibbsSpecificationWith_iff`):
+For an admissible potential on countably many sites and a σ-finite nonzero $`\rho`, these laws form
+the Gibbsian specification of $`\Phi` on the full shift
+({forward}`TauCeti.Potential.gibbsSpecificationWith`), whose Gibbs measures are the measures $`\mu`
+with $`\int \gamma_{\Lambda}(A \mid \omega) \, d\mu(\omega) = \mu(A)` for every finite $`\Lambda`
+and measurable $`A` ({forward}`TauCeti.Potential.isGibbs_gibbsSpecificationWith_iff`):
 
 * each Gibbs distribution is a probability measure
-  (`TauCeti.Potential.isProbabilityMeasure_gibbsDistributionWith`);
+  ({forward}`TauCeti.Potential.isProbabilityMeasure_gibbsDistributionWith`);
 * each Gibbs distribution keeps the boundary condition: an event depending only on the spins off
-  `Λ` has mass `1` if it holds for `ω` and `0` otherwise
-  (`TauCeti.Potential.gibbsDistributionWith_inter_eq_indicator_mul`), the properness of the
-  kernel `ω ↦ γ_Λ(· | ω)`;
-* the mass `γ_Λ(A | ω)` of a measurable set is measurable in `ω` for the σ-algebra of the spins
-  off `Λ` (`TauCeti.Potential.measurable_gibbsDistributionWith_apply`);
-* the family is consistent, `∫ γ_Λ(A | y) dγ_Δ(y | ω) = γ_Δ(A | ω)` for `Λ ⊆ Δ`
-  (`TauCeti.Potential.lintegral_gibbsDistributionWith_gibbsDistributionWith`): the weight
-  `exp (-H_Δ)` is `exp (-H_Λ)` times a factor that does not see the spins in `Λ`, so integrating
-  out the spins in `Λ` (Mathlib's `MeasureTheory.lmarginal`) gives the same function on both
-  sides, and `MeasureTheory.lmarginal_eq_of_subset` integrates out the rest of `Δ`.
+  $`\Lambda` has mass $`1` if it holds for $`\omega` and $`0` otherwise
+  ({forward}`TauCeti.Potential.gibbsDistributionWith_inter_eq_indicator_mul`), the properness of the
+  kernel $`\omega \mapsto \gamma_{\Lambda}(\cdot | \omega)`;
+* the mass $`\gamma_{\Lambda}(A | \omega)` of a measurable set is measurable in $`\omega` for the
+  σ-algebra of the spins off $`\Lambda`
+  ({forward}`TauCeti.Potential.measurable_gibbsDistributionWith_apply`);
+* the family is consistent,
+  $`\int \gamma_{\Lambda}(A \mid y) \, d\gamma_{\Delta}(y \mid \omega) = \gamma_{\Delta}(A \mid \omega)`
+  for $`\Lambda \subseteq \Delta`
+  ({forward}`TauCeti.Potential.lintegral_gibbsDistributionWith_gibbsDistributionWith`): the weight
+  $`\exp (-H_{\Delta})` is $`\exp (-H_{\Lambda})` times a factor that does not see the spins in
+  $`\Lambda`, so integrating out the spins in $`\Lambda` (Mathlib's {name}`MeasureTheory.lmarginal`)
+  gives the same function on both sides, and {name}`MeasureTheory.lmarginal_eq_of_subset` integrates
+  out the rest of $`\Delta`.
 
 Further:
 
 * for a finite a priori measure, an absolutely summable potential with bounded measurable energies
-  is admissible (`TauCeti.Potential.IsAbsSummable.isAdmissible`): `|H_Λ|` is bounded by
-  `∑_{i ∈ Λ} ∑_{B ∋ i} ‖Φ_B‖∞`, so `Z_Λ(ω)` is at most a constant times `ρ(E)^{|Λ|}`;
-* for a finite spin space with counting measure the partition function, the Gibbs
-  distribution, the Gibbs kernels and the specification are those of the finite-spin theory,
-  `TauCeti.Potential.partitionFunction`, `TauCeti.Potential.gibbsDistribution`,
-  `TauCeti.Potential.gibbsKernel` and `TauCeti.Potential.gibbsSpecification`
-  (`TauCeti.Potential.partitionFunctionWith_count`,
-  `TauCeti.Potential.gibbsDistributionWith_count`, `TauCeti.Potential.gibbsKernelWith_count`,
-  `TauCeti.Potential.gibbsSpecificationWith_count`), so the finite-spin theorems apply to them;
-  there every absolutely summable potential is admissible
-  (`TauCeti.Potential.IsAbsSummable.isAdmissible_count`);
-* in the empty volume the partition function is `1` and the Gibbs distribution is the point mass
-  at the boundary condition (`TauCeti.Potential.partitionFunctionWith_empty`,
-  `TauCeti.Potential.gibbsDistributionWith_empty`).
+  is admissible ({forward}`TauCeti.Potential.IsAbsSummable.isAdmissible`): $`|H_{\Lambda}|` is
+  bounded by $`\sum_{i \in \Lambda} \sum_{B \ni i} \|\Phi_B\|\infty`, so $`Z_{\Lambda}(\omega)` is
+  at most a constant times $`\rho(E)^{|\Lambda|}`;
+* for a finite spin space with counting measure the partition function, the Gibbs distribution, the
+  Gibbs kernels and the specification are those of the finite-spin theory,
+  {name}`TauCeti.Potential.partitionFunction`, {name}`TauCeti.Potential.gibbsDistribution`,
+  {name}`TauCeti.Potential.gibbsKernel` and {name}`TauCeti.Potential.gibbsSpecification`
+  ({forward}`TauCeti.Potential.partitionFunctionWith_count`,
+  {forward}`TauCeti.Potential.gibbsDistributionWith_count`,
+  {forward}`TauCeti.Potential.gibbsKernelWith_count`,
+  {forward}`TauCeti.Potential.gibbsSpecificationWith_count`), so the finite-spin theorems apply to
+  them; there every absolutely summable potential is admissible
+  ({forward}`TauCeti.Potential.IsAbsSummable.isAdmissible_count`);
+* in the empty volume the partition function is $`1` and the Gibbs distribution is the point mass
+  at the boundary condition ({forward}`TauCeti.Potential.partitionFunctionWith_empty`,
+  {forward}`TauCeti.Potential.gibbsDistributionWith_empty`).
 
 ## Implementation notes
 
-The Gibbs distribution is built as `Z_Λ(ω)⁻¹ • ((ρ^Λ).withDensity w).map (ζ ↦ ζ ω_{Λᶜ})` with the
-Boltzmann weight `w(ζ) = exp (-H_Λ(ζ ω_{Λᶜ}))`, so that its definition needs no hypothesis on `Φ`
-or `ρ`; for a potential that is not admissible it is a junk measure. The partition function lives
-in `ℝ≥0∞` because it is infinite for some potentials, for instance for the zero potential and
-Lebesgue measure on `ℝ`.
+The Gibbs distribution is built as
+$`Z_{\Lambda}(\omega)^{-1} \cdot ((\rho^{\Lambda}).\operatorname{withDensity} w).\operatorname{map}(\zeta \mapsto \zeta \omega_{\Lambda^c})`
+with the
+Boltzmann weight $`w(\zeta) = \exp (-H_{\Lambda}(\zeta \omega_{\Lambda^c}))`, so that its definition
+needs no hypothesis on $`\Phi` or $`\rho`; for a potential that is not admissible it is a junk
+measure. The partition function lives in $`\mathbb{R}\ge0\infty` because it is infinite for some
+potentials, for instance for the zero potential and Lebesgue measure on $`\mathbb{R}`.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Definition (2.2), Proposition (2.5), (2.6)–(2.9) and (2.11)–(2.14), pp. 27–29.
 
 ## Related work
 
-M. Cipollina's GibbsMeasure (`github.com/or4nge19/GibbsMeasure`) builds the Gibbsian
-specification of a potential admissible for a σ-finite nonzero a priori measure
-(`gibbsSpecificationOfSigmaFiniteAdmissible`, `GibbsMeasure/Potential/FiniteReference.lean`) on
-the full product space, with potentials carrying an inverse temperature. Here the potentials are
-Tau Ceti's, the finite-volume laws are measures on the configurations, and the finite-spin laws of
-`TauCeti.Potential.gibbsDistribution` are recovered for counting measure. No code from that
-project is used.
+M. Cipollina's GibbsMeasure ([github.com/or4nge19/GibbsMeasure][GibbsMeasure]) builds the Gibbsian
+specification of a potential admissible for a σ-finite nonzero a priori measure (the project's
+construction of the specification of a σ-finite admissible potential,
+[GibbsMeasure/Potential/FiniteReference.lean][FiniteReference]) on the full product space, with
+potentials carrying an inverse temperature. Here the potentials are Tau Ceti's, the finite-volume
+laws are measures on
+the configurations, and the finite-spin laws of {name}`TauCeti.Potential.gibbsDistribution` are
+recovered for counting measure. No code from that project is used.
+
+[GibbsMeasure]: https://github.com/or4nge19/GibbsMeasure
+[FiniteReference]: https://github.com/or4nge19/GibbsMeasure/blob/5700da95e1c31cca4a4f279adf65c754cbf65074/GibbsMeasure/Potential/FiniteReference.lean
 -/
 
 public section
@@ -108,11 +127,14 @@ variable {I E : Type*} [MeasurableSpace E] [DecidableEq I] (Φ : Potential I E) 
 
 /-! ### The partition function and the Gibbs distribution -/
 
-/-- The partition function `Z_Λ(ω) = ∫ exp (-H_Λ(ζ ω_{Λᶜ})) ρ^Λ(dζ)` of the potential `Φ` with a
-priori measure `ρ`, in the finite volume `Λ` with boundary condition `ω`. Here `ζ ω_{Λᶜ}` is the
-configuration `Function.updateFinset ω Λ ζ`, equal to `ζ` on `Λ` and to `ω` off `Λ`. As a
-function of `ω` it is the marginal `MeasureTheory.lmarginal` over the spins in `Λ` of the
-Boltzmann weight `exp (-H_Λ)`. -/
+/-- The partition function
+$`Z_{\Lambda}(\omega) = \int \exp(-H_{\Lambda}(\zeta \omega_{\Lambda^c})) \, \rho^{\Lambda}(d\zeta)`
+of the potential {lean}`Φ` with a priori measure {lean}`ρ`, in the finite volume {lean}`Λ` with
+boundary condition $`\omega`. Here $`\zeta \omega_{\Lambda^c}` is the configuration
+$`\operatorname{updateFinset}(\omega, \Lambda, \zeta)`, equal to $`\zeta` on {lean}`Λ` and to
+$`\omega` off {lean}`Λ`. As a function of $`\omega` it is the marginal
+{name}`MeasureTheory.lmarginal` over the spins in {lean}`Λ` of the Boltzmann weight
+$`\exp (-H_{\Lambda})`. -/
 def partitionFunctionWith (Λ : Finset I) : (I → E) → ℝ≥0∞ :=
   ∫⋯∫⁻_Λ, (fun x ↦ ENNReal.ofReal (Real.exp (-Φ.hamiltonian Λ x))) ∂fun _ ↦ ρ
 
@@ -127,8 +149,8 @@ theorem partitionFunctionWith_def (Λ : Finset I) (ω : I → E) :
         ∂Measure.pi fun _ ↦ ρ :=
   (rfl)
 
-/-- The potential `Φ` is admissible for the a priori measure `ρ` when every energy is measurable,
-every Hamiltonian series converges, and every partition function is finite. -/
+/-- The potential {lean}`Φ` is admissible for the a priori measure {lean}`ρ` when every energy is
+measurable, every Hamiltonian series converges, and every partition function is finite. -/
 structure IsAdmissible : Prop where
   /-- Every energy is measurable. -/
   measurable : ∀ B, Measurable (Φ B)
@@ -139,11 +161,13 @@ structure IsAdmissible : Prop where
   partitionFunctionWith_ne_top : ∀ (Λ : Finset I) (ω : I → E),
     Φ.partitionFunctionWith ρ Λ ω ≠ ∞
 
-/-- The Gibbs distribution `γ_Λ(· | ω)` of the potential `Φ` with a priori measure `ρ`, in the
-finite volume `Λ` with boundary condition `ω`: the law of the configuration `ζ ω_{Λᶜ}` when the
-spins `ζ` in `Λ` have density `exp (-H_Λ(ζ ω_{Λᶜ})) / Z_Λ(ω)` with respect to `ρ^Λ`. Its mass of
-a measurable set `A` is `Z_Λ(ω)⁻¹ ∫ 1_A(ζ ω_{Λᶜ}) exp (-H_Λ(ζ ω_{Λᶜ})) ρ^Λ(dζ)`
-(`TauCeti.Potential.gibbsDistributionWith_apply`). -/
+/-- The Gibbs distribution $`\gamma_{\Lambda}(\cdot | \omega)` of the potential {lean}`Φ` with a
+priori measure {lean}`ρ`, in the finite volume {lean}`Λ` with boundary condition {lean}`ω`: the law
+of the configuration $`\zeta \omega_{\Lambda^c}` when the spins $`\zeta` in {lean}`Λ` have density
+$`\exp (-H_{\Lambda}(\zeta \omega_{\Lambda^c})) / Z_{\Lambda}(\omega)` with respect to
+$`\rho^{\Lambda}`. Its mass of a measurable set $`A` is
+$`Z_{\Lambda}(\omega)^{-1} \int 1_A(\zeta \omega_{\Lambda^c}) \exp(-H_{\Lambda}(\zeta \omega_{\Lambda^c})) \, \rho^{\Lambda}(d\zeta)`
+({forward}`TauCeti.Potential.gibbsDistributionWith_apply`). -/
 def gibbsDistributionWith (Λ : Finset I) (ω : I → E) : Measure (I → E) :=
   (Φ.partitionFunctionWith ρ Λ ω)⁻¹ •
     ((Measure.pi fun _ : Λ ↦ ρ).withDensity fun ζ ↦
@@ -156,7 +180,7 @@ theorem gibbsDistributionWith_def (Λ : Finset I) (ω : I → E) :
           (updateFinset ω Λ) :=
   (rfl)
 
-/-- The marginal of the Gibbs distribution on the spins in the window `Λ` is the a priori
+/-- The marginal of the Gibbs distribution on the spins in the window {lean}`Λ` is the a priori
 product with the Boltzmann density, scaled by the inverse partition function. -/
 theorem map_restrict_gibbsDistributionWith (Λ : Finset I) (ω : I → E) :
     (Φ.gibbsDistributionWith ρ Λ ω).map (Λ.restrict (π := fun _ ↦ E)) =
@@ -169,19 +193,20 @@ theorem map_restrict_gibbsDistributionWith (Λ : Finset I) (ω : I → E) :
   rw [gibbsDistributionWith_def, Measure.map_smul _ hr.aemeasurable,
     Measure.map_map hr (measurable_updateFinset (X := fun _ ↦ E)), hrestrict, Measure.map_id]
 
-/-- The partition function in `Λ` depends on the boundary condition only off `Λ`. -/
+/-- The partition function in {lean}`Λ` depends on the boundary condition only off {lean}`Λ`. -/
 theorem partitionFunctionWith_congr {Λ : Finset I} {ω η : I → E} (h : ∀ i ∉ Λ, ω i = η i) :
     Φ.partitionFunctionWith ρ Λ ω = Φ.partitionFunctionWith ρ Λ η :=
   lmarginal_congr _ _ h
 
-/-- The Gibbs distribution in `Λ` depends on the boundary condition only off `Λ`. -/
+/-- The Gibbs distribution in {lean}`Λ` depends on the boundary condition only off {lean}`Λ`. -/
 theorem gibbsDistributionWith_congr {Λ : Finset I} {ω η : I → E} (h : ∀ i ∉ Λ, ω i = η i) :
     Φ.gibbsDistributionWith ρ Λ ω = Φ.gibbsDistributionWith ρ Λ η := by
   rw [gibbsDistributionWith_def, gibbsDistributionWith_def, Φ.partitionFunctionWith_congr ρ h,
     updateFinset_eq_of_eqOn_compl h]
 
-/-- **The mass of a set under the Gibbs distribution**:
-`γ_Λ(A | ω) = Z_Λ(ω)⁻¹ ∫ 1_A(ζ ω_{Λᶜ}) exp (-H_Λ(ζ ω_{Λᶜ})) ρ^Λ(dζ)` for measurable `A`. -/
+/-- *The mass of a set under the Gibbs distribution*:
+$`\gamma_{\Lambda}(A \mid \omega) = Z_{\Lambda}(\omega)^{-1} \int 1_A(\zeta \omega_{\Lambda^c}) \exp(-H_{\Lambda}(\zeta \omega_{\Lambda^c})) \, \rho^{\Lambda}(d\zeta)`
+for measurable {lean}`A`. -/
 theorem gibbsDistributionWith_apply (Λ : Finset I) (ω : I → E) {A : Set (I → E)}
     (hA : MeasurableSet A) :
     Φ.gibbsDistributionWith ρ Λ ω A = (Φ.partitionFunctionWith ρ Λ ω)⁻¹ *
@@ -205,8 +230,8 @@ theorem measurable_hamiltonian [Countable I] (hΦ : Φ.IsAdmissible ρ) (Λ : Fi
     Measurable (Φ.hamiltonian Λ) :=
   Potential.measurable_hamiltonian hΦ.measurable (hΦ.summable Λ)
 
-/-- On countably many sites, the Boltzmann weight `exp (-H_Λ)` of an admissible potential is
-measurable. -/
+/-- On countably many sites, the Boltzmann weight $`\exp (-H_{\Lambda})` of an admissible potential
+is measurable. -/
 theorem measurable_ofReal_exp_neg_hamiltonian [Countable I] (hΦ : Φ.IsAdmissible ρ)
     (Λ : Finset I) :
     Measurable fun x ↦ ENNReal.ofReal (Real.exp (-Φ.hamiltonian Λ x)) :=
@@ -230,9 +255,10 @@ theorem partitionFunctionWith_ne_zero [Countable I] [SigmaFinite ρ] [NeZero ρ]
 
 end IsAdmissible
 
-/-- The total mass of a Gibbs distribution is `Z_Λ(ω)⁻¹ Z_Λ(ω)`, which is `0` or `1`, whatever the
-potential and the a priori measure: the partition function is the total mass of the unnormalised
-measure, so this is Mathlib's `MeasureTheory.isZeroOrProbabilityMeasureSMul`. -/
+/-- The total mass of a Gibbs distribution is $`Z_{\Lambda}(\omega)^{-1} Z_{\Lambda}(\omega)`, which
+is $`0` or $`1`, whatever the potential and the a priori measure: the partition function is the
+total mass of the unnormalised measure, so this is Mathlib's
+{name}`MeasureTheory.isZeroOrProbabilityMeasureSMul`. -/
 instance isZeroOrProbabilityMeasure_gibbsDistributionWith (Λ : Finset I) (ω : I → E) :
     IsZeroOrProbabilityMeasure (Φ.gibbsDistributionWith ρ Λ ω) := by
   set ν := ((Measure.pi fun _ : Λ ↦ ρ).withDensity fun ζ ↦
@@ -245,7 +271,7 @@ instance isZeroOrProbabilityMeasure_gibbsDistributionWith (Λ : Finset I) (ω : 
   rw [gibbsDistributionWith_def, hZ]
   infer_instance
 
-/-- **Gibbs distributions are probability measures.** For a σ-finite nonzero a priori measure,
+/-- *Gibbs distributions are probability measures.* For a σ-finite nonzero a priori measure,
 the Gibbs distributions of an admissible potential on countably many sites are probability
 measures. -/
 theorem isProbabilityMeasure_gibbsDistributionWith [Countable I] [SigmaFinite ρ] [NeZero ρ]
@@ -257,9 +283,10 @@ theorem isProbabilityMeasure_gibbsDistributionWith [Countable I] [SigmaFinite ρ
   exact ENNReal.inv_mul_cancel (hΦ.partitionFunctionWith_ne_zero Λ ω)
     (hΦ.partitionFunctionWith_ne_top Λ ω)
 
-/-- **The Gibbs distribution is an exponential tilt.** For an admissible potential on countably
-many sites and a σ-finite nonzero a priori measure, `γ_Λ(· | ω)` is the image under
-`ζ ↦ ζ ω_{Λᶜ}` of Mathlib's exponential tilt of `ρ^Λ` by `ζ ↦ -H_Λ(ζ ω_{Λᶜ})`. -/
+/-- *The Gibbs distribution is an exponential tilt.* For an admissible potential on countably many
+sites and a σ-finite nonzero a priori measure, $`\gamma_{\Lambda}(\cdot | \omega)` is the image
+under $`\zeta \mapsto \zeta \omega_{\Lambda^c}` of Mathlib's exponential tilt of $`\rho^{\Lambda}`
+by $`\zeta \mapsto -H_{\Lambda}(\zeta \omega_{\Lambda^c})`. -/
 theorem gibbsDistributionWith_eq_map_tilted [Countable I] [SigmaFinite ρ] [NeZero ρ]
     {Φ : Potential I E} (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) (ω : I → E) :
     Φ.gibbsDistributionWith ρ Λ ω = ((Measure.pi fun _ : Λ ↦ ρ).tilted fun ζ ↦
@@ -283,8 +310,9 @@ theorem gibbsDistributionWith_eq_map_tilted [Countable I] [SigmaFinite ρ] [NeZe
   rw [ENNReal.ofReal_div_of_pos (ENNReal.toReal_pos hZ₀ hZ), ENNReal.ofReal_toReal hZ,
     div_eq_mul_inv, mul_comm]
 
-/-- **Integrals against the Gibbs distribution.** For an admissible potential on countably many
-sites and a measurable `f`, `∫ f dγ_Λ(· | ω) = Z_Λ(ω)⁻¹ ∫ exp (-H_Λ(ζ ω_{Λᶜ})) f(ζ ω_{Λᶜ}) ρ^Λ(dζ)`.
+/-- *Integrals against the Gibbs distribution.* For an admissible potential on countably many sites
+and a measurable {lean}`f`,
+$`\int f \, d\gamma_{\Lambda}(\cdot \mid \omega) = Z_{\Lambda}(\omega)^{-1} \int \exp(-H_{\Lambda}(\zeta \omega_{\Lambda^c})) f(\zeta \omega_{\Lambda^c}) \, \rho^{\Lambda}(d\zeta)`.
 -/
 theorem lintegral_gibbsDistributionWith [Countable I] {Φ : Potential I E}
     (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) (ω : I → E) {f : (I → E) → ℝ≥0∞}
@@ -302,9 +330,11 @@ theorem lintegral_gibbsDistributionWith [Countable I] {Φ : Potential I E}
 
 /-! ### The Gibbs distribution keeps the boundary condition -/
 
-/-- **Properness of the Gibbs distributions.** An event `B` depending only on the spins off `Λ`
-(measurable for `cylinderEvents Λᶜ`) holds `γ_Λ(· | ω)`-almost surely when it holds for `ω`, and
-fails almost surely otherwise: `γ_Λ(A ∩ B | ω) = 1_B(ω) γ_Λ(A | ω)` for every set `A`. -/
+/-- *Properness of the Gibbs distributions.* An event {lean}`B` depending only on the spins off
+{lean}`Λ` (measurable for $`\operatorname{cylinderEvents}(\Lambda^c)`) holds
+$`\gamma_{\Lambda}(\cdot | \omega)`-almost surely when it holds for {lean}`ω`, and fails almost
+surely otherwise: $`\gamma_{\Lambda}(A \cap B | \omega) = 1_B(\omega) \gamma_{\Lambda}(A | \omega)`
+for every set {lean}`A`. -/
 theorem gibbsDistributionWith_inter_eq_indicator_mul {Λ : Finset I} {B : Set (I → E)}
     (hB : MeasurableSet[cylinderEvents (Λ : Set I)ᶜ] B) (ω : I → E) (A : Set (I → E)) :
     Φ.gibbsDistributionWith ρ Λ ω (A ∩ B) = B.indicator 1 ω * Φ.gibbsDistributionWith ρ Λ ω A := by
@@ -331,16 +361,16 @@ section Measurability
 variable [SigmaFinite ρ] {Φ ρ}
 
 /-- The partition function of an admissible potential is measurable in the boundary condition
-for the σ-algebra of the spins off `Λ`. -/
+for the σ-algebra of the spins off {lean}`Λ`. -/
 theorem IsAdmissible.measurable_partitionFunctionWith [Countable I] (hΦ : Φ.IsAdmissible ρ)
     (Λ : Finset I) :
     Measurable[cylinderEvents (Λ : Set I)ᶜ] (Φ.partitionFunctionWith ρ Λ) := by
   rw [partitionFunctionWith_eq_lmarginal]
   exact (hΦ.measurable_ofReal_exp_neg_hamiltonian Λ).lmarginal_cylinderEvents _ Λ
 
-/-- **Measurability of the Gibbs distributions.** For an admissible potential, the mass
-`γ_Λ(A | ω)` of a measurable set is measurable in the boundary condition `ω` for the σ-algebra of
-the spins off `Λ`. -/
+/-- *Measurability of the Gibbs distributions.* For an admissible potential, the mass
+$`\gamma_{\Lambda}(A | \omega)` of a measurable set is measurable in the boundary condition
+$`\omega` for the σ-algebra of the spins off {lean}`Λ`. -/
 theorem measurable_gibbsDistributionWith_apply [Countable I] (hΦ : Φ.IsAdmissible ρ)
     (Λ : Finset I) {A : Set (I → E)} (hA : MeasurableSet A) :
     Measurable[cylinderEvents (Λ : Set I)ᶜ] fun ω ↦ Φ.gibbsDistributionWith ρ Λ ω A := by
@@ -354,10 +384,12 @@ end Measurability
 
 /-! ### Consistency -/
 
-/-- **Consistency of the Gibbs distributions.** For an admissible potential on countably many
-sites, a σ-finite nonzero a priori measure and `Λ ⊆ Δ`, resampling `Λ` from `γ_Λ` inside a
-configuration drawn from `γ_Δ(· | ω)` gives `γ_Δ(· | ω)` back:
-`∫ γ_Λ(A | y) dγ_Δ(y | ω) = γ_Δ(A | ω)` for measurable `A`. -/
+/-- *Consistency of the Gibbs distributions.* For an admissible potential on countably many sites, a
+σ-finite nonzero a priori measure and $`\Lambda \subseteq \Delta`, resampling {lean}`Λ` from
+$`\gamma_{\Lambda}` inside a configuration drawn from $`\gamma_{\Delta}(\cdot | \omega)` gives
+$`\gamma_{\Delta}(\cdot | \omega)` back:
+$`\int \gamma_{\Lambda}(A \mid y) \, d\gamma_{\Delta}(y \mid \omega) = \gamma_{\Delta}(A \mid \omega)`
+for measurable {lean}`A`. -/
 theorem lintegral_gibbsDistributionWith_gibbsDistributionWith [Countable I] [SigmaFinite ρ]
     [NeZero ρ] {Φ : Potential I E} (hΦ : Φ.IsAdmissible ρ) {Λ Δ : Finset I} (h : Λ ⊆ Δ)
     (ω : I → E) {A : Set (I → E)} (hA : MeasurableSet A) :
@@ -409,7 +441,7 @@ theorem lintegral_gibbsDistributionWith_gibbsDistributionWith [Countable I] [Sig
 /-! ### Absolutely summable potentials are admissible -/
 
 variable {ρ} in
-/-- **Absolutely summable potentials are admissible.** For a finite a priori measure, an
+/-- *Absolutely summable potentials are admissible.* For a finite a priori measure, an
 absolutely summable potential with bounded measurable energies is admissible. -/
 theorem IsAbsSummable.isAdmissible [IsFiniteMeasure ρ] {Φ : Potential I E}
     (hΦ : Φ.IsAbsSummable) (hm : ∀ B, Measurable (Φ B))
@@ -430,8 +462,9 @@ section Count
 
 variable [Finite E] [MeasurableSingletonClass E]
 
-/-- **Agreement with finite spins: the partition function.** For a finite spin space with counting
-measure, `Z_Λ(ω)` is the finite-spin partition function `TauCeti.Potential.partitionFunction`. -/
+/-- *Agreement with finite spins: the partition function.* For a finite spin space with counting
+measure, $`Z_{\Lambda}(\omega)` is the finite-spin partition function
+{name}`TauCeti.Potential.partitionFunction`. -/
 theorem partitionFunctionWith_count (Λ : Finset I) (ω : I → E) :
     Φ.partitionFunctionWith Measure.count Λ ω = ENNReal.ofReal (Φ.partitionFunction Λ ω) := by
   cases nonempty_fintype E
@@ -439,9 +472,9 @@ theorem partitionFunctionWith_count (Λ : Finset I) (ω : I → E) :
     ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ (Real.exp_pos _).le]
   simp [Measure.pi_singleton]
 
-/-- **Agreement with finite spins: the Gibbs distribution.** For a finite spin space with counting
-measure, `γ_Λ(· | ω)` is the finite-spin Gibbs distribution
-`TauCeti.Potential.gibbsDistribution`. -/
+/-- *Agreement with finite spins: the Gibbs distribution.* For a finite spin space with counting
+measure, $`\gamma_{\Lambda}(\cdot | \omega)` is the finite-spin Gibbs distribution
+{name}`TauCeti.Potential.gibbsDistribution`. -/
 theorem gibbsDistributionWith_count (Λ : Finset I) (ω : I → E) :
     Φ.gibbsDistributionWith Measure.count Λ ω = Φ.gibbsDistribution Λ ω := by
   cases nonempty_fintype E
@@ -466,7 +499,7 @@ theorem IsAbsSummable.isAdmissible_count {Φ : Potential I E} (hΦ : Φ.IsAbsSum
 
 end Count
 
-/-- In the empty volume the partition function is `1`. -/
+/-- In the empty volume the partition function is $`1`. -/
 @[simp]
 theorem partitionFunctionWith_empty (ω : I → E) : Φ.partitionFunctionWith ρ ∅ ω = 1 := by
   simp [partitionFunctionWith_eq_lmarginal]
@@ -488,8 +521,9 @@ section Specification
 variable [Countable I] [SigmaFinite ρ] {Φ ρ}
   (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace E]
 
-/-- The kernel `γ_Λ` of an admissible potential on the full shift: the Gibbs distribution
-`γ_Λ(· | ω)` with a priori measure `ρ`, measurable in `ω` for the exterior σ-algebra of `Λ`. -/
+/-- The kernel $`\gamma_{\Lambda}` of an admissible potential on the full shift: the Gibbs
+distribution $`\gamma_{\Lambda}(\cdot | \omega)` with a priori measure {lean}`ρ`, measurable in
+$`\omega` for the exterior σ-algebra of {lean}`Λ`. -/
 def gibbsKernelWith (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) :
     Kernel[(⊤ : Subshift Γ I E).exterior Λ] (⊤ : Subshift Γ I E) (⊤ : Subshift Γ I E) :=
   (⊤ : Subshift Γ I E).comapValKernel Subshift.measurableSet_coe_top Λ
@@ -497,28 +531,28 @@ def gibbsKernelWith (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) :
       rw [Subshift.exterior_def]
       exact (measurable_gibbsDistributionWith_apply hΦ Λ hA).comp (comap_measurable _)
 
-/-- The kernel `γ_Λ` gives a set of configurations the Gibbs mass of its image. -/
+/-- The kernel $`\gamma_{\Lambda}` gives a set of configurations the Gibbs mass of its image. -/
 @[simp]
 theorem gibbsKernelWith_apply (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) (ω : (⊤ : Subshift Γ I E))
     (C : Set (⊤ : Subshift Γ I E)) :
     gibbsKernelWith Γ hΦ Λ ω C = Φ.gibbsDistributionWith ρ Λ ω.val (Subtype.val '' C) :=
   Subshift.comapValKernel_apply ω C
 
-/-- The kernel `γ_Λ` gives the trace of a set of configurations its Gibbs mass. -/
+/-- The kernel $`\gamma_{\Lambda}` gives the trace of a set of configurations its Gibbs mass. -/
 theorem gibbsKernelWith_apply_preimage (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I)
     (ω : (⊤ : Subshift Γ I E)) (A : Set (I → E)) :
     gibbsKernelWith Γ hΦ Λ ω (Subtype.val ⁻¹' A) = Φ.gibbsDistributionWith ρ Λ ω.val A := by
   rw [gibbsKernelWith_apply, image_preimage_eq_inter_range, Subtype.range_coe_subtype]
   simp
 
-/-- Pushing `γ_Λ(· | ω)` forward along the inclusion of the full shift into the configurations
-gives the Gibbs distribution. -/
+/-- Pushing $`\gamma_{\Lambda}(\cdot | \omega)` forward along the inclusion of the full shift into
+the configurations gives the Gibbs distribution. -/
 theorem map_val_gibbsKernelWith (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) (ω : (⊤ : Subshift Γ I E)) :
     (gibbsKernelWith Γ hΦ Λ ω).map Subtype.val = Φ.gibbsDistributionWith ρ Λ ω.val :=
   Subshift.map_val_comapValKernel (ae_of_all _ Subshift.mem_top)
 
-/-- Integrating against `γ_Λ(· | ω)` on the full shift is integrating against the Gibbs
-distribution. -/
+/-- Integrating against $`\gamma_{\Lambda}(\cdot | \omega)` on the full shift is integrating against
+the Gibbs distribution. -/
 theorem lintegral_gibbsKernelWith (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I)
     (ω : (⊤ : Subshift Γ I E)) (f : (I → E) → ℝ≥0∞) :
     ∫⁻ x, f x.val ∂gibbsKernelWith Γ hΦ Λ ω = ∫⁻ x, f x ∂Φ.gibbsDistributionWith ρ Λ ω.val :=
@@ -530,8 +564,9 @@ instance isMarkovKernel_gibbsKernelWith [NeZero ρ] (hΦ : Φ.IsAdmissible ρ) (
     rw [← preimage_univ, gibbsKernelWith_apply_preimage,
       (isProbabilityMeasure_gibbsDistributionWith ρ hΦ Λ ω.val).measure_univ]⟩⟩
 
-/-- The kernel `γ_Λ` is proper: an event of the exterior σ-algebra of `Λ` holds
-`γ_Λ(· | ω)`-almost surely when it holds for `ω`, and fails almost surely otherwise. -/
+/-- The kernel $`\gamma_{\Lambda}` is proper: an event of the exterior σ-algebra of {lean}`Λ` holds
+$`\gamma_{\Lambda}(\cdot | \omega)`-almost surely when it holds for $`\omega`, and fails almost
+surely otherwise. -/
 theorem isProper_gibbsKernelWith (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) :
     (gibbsKernelWith Γ hΦ Λ).IsProper := by
   refine (Kernel.isProper_iff_inter_eq_indicator_mul
@@ -542,7 +577,8 @@ theorem isProper_gibbsKernelWith (hΦ : Φ.IsAdmissible ρ) (Λ : Finset I) :
     Φ.gibbsDistributionWith_inter_eq_indicator_mul ρ hB, ← indicator_comp_right Subtype.val,
     Pi.one_comp]
 
-/-- **Consistency of the Gibbs kernels**: `γ_Λ ∘ γ_Δ = γ_Δ` for `Λ ⊆ Δ`. -/
+/-- *Consistency of the Gibbs kernels*: $`\gamma_{\Lambda} \circ \gamma_{\Delta} = \gamma_{\Delta}`
+for $`\Lambda \subseteq \Delta`. -/
 theorem gibbsKernelWith_comp_eq [NeZero ρ] (hΦ : Φ.IsAdmissible ρ) {Λ Δ : Finset I} (h : Λ ⊆ Δ) :
     (gibbsKernelWith Γ hΦ Λ).comap id
         (measurable_id'' ((⊤ : Subshift Γ I E).exterior_le Λ)) ∘ₖ gibbsKernelWith Γ hΦ Δ =
@@ -555,8 +591,9 @@ theorem gibbsKernelWith_comp_eq [NeZero ρ] (hΦ : Φ.IsAdmissible ρ) {Λ Δ : 
   rw [lintegral_gibbsKernelWith Γ hΦ Δ ω fun y ↦ Φ.gibbsDistributionWith ρ Λ y (Subtype.val '' A),
     lintegral_gibbsDistributionWith_gibbsDistributionWith ρ hΦ h _ hA']
 
-/-- **The Gibbsian specification** of a potential `Φ` admissible for the a priori measure `ρ`, on
-the full shift: its kernel at a finite set `Λ` is the Gibbs distribution `γ_Λ(· | ω)`. -/
+/-- *The Gibbsian specification* of a potential {lean}`Φ` admissible for the a priori measure
+{lean}`ρ`, on the full shift: its kernel at a finite set $`\Lambda` is the Gibbs distribution
+$`\gamma_{\Lambda}(\cdot | \omega)`. -/
 def gibbsSpecificationWith [NeZero ρ] (hΦ : Φ.IsAdmissible ρ) :
     Specification (⊤ : Subshift Γ I E) where
   kernel Λ := gibbsKernelWith Γ hΦ Λ
@@ -569,9 +606,10 @@ theorem gibbsSpecificationWith_kernel [NeZero ρ] (hΦ : Φ.IsAdmissible ρ) (Λ
     (gibbsSpecificationWith Γ hΦ).kernel Λ = gibbsKernelWith Γ hΦ Λ :=
   (rfl)
 
-/-- **The DLR equations of an admissible potential.** A measure `μ` on the full shift is Gibbs for
-the specification of `Φ` iff `∫ γ_Λ(A | ω) dμ(ω) = μ(A)` for every finite `Λ` and measurable
-`A`. -/
+/-- *The DLR equations of an admissible potential.* A measure {lean}`μ` on the full shift is Gibbs
+for the specification of {lean}`Φ` iff
+$`\int \gamma_{\Lambda}(A \mid \omega) \, d\mu(\omega) = \mu(A)` for every finite $`\Lambda` and
+measurable $`A`. -/
 theorem isGibbs_gibbsSpecificationWith_iff [NeZero ρ] (hΦ : Φ.IsAdmissible ρ)
     {μ : Measure (⊤ : Subshift Γ I E)} :
     (gibbsSpecificationWith Γ hΦ).IsGibbs μ ↔ ∀ (Λ : Finset I) (A : Set (⊤ : Subshift Γ I E)),
@@ -581,17 +619,17 @@ theorem isGibbs_gibbsSpecificationWith_iff [NeZero ρ] (hΦ : Φ.IsAdmissible ρ
   rw [Measure.bind_apply hA ((gibbsSpecificationWith Γ hΦ).measurable_kernel Λ).aemeasurable]
   simp only [gibbsSpecificationWith_kernel, gibbsKernelWith_apply]
 
-/-- **Agreement with finite spins: the Gibbs kernels.** For a finite spin space with counting
+/-- *Agreement with finite spins: the Gibbs kernels.* For a finite spin space with counting
 measure, the Gibbs kernels of an absolutely summable potential are the finite-spin kernels
-`TauCeti.Potential.gibbsKernel`. -/
+{name}`TauCeti.Potential.gibbsKernel`. -/
 theorem gibbsKernelWith_count [Finite E] [MeasurableSingletonClass E] (hΦ : Φ.IsAbsSummable)
     (Λ : Finset I) : gibbsKernelWith Γ hΦ.isAdmissible_count Λ = gibbsKernel Γ hΦ Λ :=
   Kernel.ext fun ω ↦ Measure.ext fun C _ ↦ by
     rw [gibbsKernelWith_apply, gibbsKernel_apply, gibbsDistributionWith_count]
 
-/-- **Agreement with finite spins: the specification.** For a finite nonempty spin space with
+/-- *Agreement with finite spins: the specification.* For a finite nonempty spin space with
 counting measure, the Gibbsian specification of an absolutely summable potential is the
-finite-spin specification `TauCeti.Potential.gibbsSpecification`. -/
+finite-spin specification {name}`TauCeti.Potential.gibbsSpecification`. -/
 theorem gibbsSpecificationWith_count [Finite E] [Nonempty E] [MeasurableSingletonClass E]
     (hΦ : Φ.IsAbsSummable) :
     gibbsSpecificationWith Γ hΦ.isAdmissible_count = gibbsSpecification Γ hΦ :=

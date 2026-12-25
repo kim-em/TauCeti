@@ -11,46 +11,72 @@ public import TauCeti.Probability.FreeProbability.Distribution.Star
 import Mathlib.Analysis.CStarAlgebra.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.TFAE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Algebraic and bounded GNS realizations of `⋆`-distributions
+# Algebraic and bounded GNS realizations of $`\star`-distributions
 
-Given a positive linear functional `φ : StarPositiveFunctional (StarPolynomial ℂ ι)` on the
-noncommutative `⋆`-polynomials, the GNS construction produces two distinct levels of operator
-realization:
+Given a positive linear functional
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`(φ : StarPositiveFunctional (StarPolynomial ℂ ι))`
+on the noncommutative $`\star`-polynomials, the GNS construction produces two distinct levels of
+operator realization:
 
-1. **Algebraic pre-Hilbert realization.** Without any boundedness hypothesis, `φ.GNS` is a complex
-   inner product space carrying `φ.representation : StarPolynomial ℂ ι →ₐ[ℂ] Module.End ℂ φ.GNS`
-   and the cyclic vector `φ.cyclicVector` (a unit vector when `φ 1 = 1`). Each generator pair
-   `φ.representation (X i)` and `φ.representation (star (X i))` consists of formal adjoints on
-   `φ.GNS`, and the pre-Hilbert vector functional `φ.algebraicPositiveLinearMap` recovers `φ` on all
-   `⋆`-polynomials.
-2. **Bounded C⋆-realization.** Fixing `R : ι → ℝ` with `0 ≤ R i`, left multiplication by `X i` on
-   `φ.GNS` is bounded with norm at most `R i` if and only if
-   `φ (star p * star (X i) * X i * p) ≤ (R i : ℂ) ^ 2 * φ (star p * p)` for every
-   `p : StarPolynomial ℂ ι`, which is automatically equivalent to the adjoint-generator inequality
-   `φ (star p * X i * star (X i) * p) ≤ (R i : ℂ) ^ 2 * φ (star p * p)`. Because the generators
-   `X i` generate `StarPolynomial ℂ ι` as a `⋆`-algebra, continuity of `φ.leftMul (X i)` for every
-   `i` extends `φ.representation` to a unital `⋆`-representation
-   `φ.starPolynomialRepresentation hX : StarPolynomial ℂ ι →⋆ₐ[ℂ] (φ.HilbertGNS →L[ℂ] φ.HilbertGNS)`
-   into bounded operators on the completed Hilbert space `φ.HilbertGNS`, with both
-   `‖φ.starPolynomialRepresentation hX (X i)‖ ≤ R i` and
-   `‖φ.starPolynomialRepresentation hX (star (X i))‖ ≤ R i`, realizing `φ` as the `⋆`-distribution
-   of `i ↦ φ.starPolynomialRepresentation hX (X i)` under `φ.hilbertPositiveLinearMap`.
+1. *Algebraic pre-Hilbert realization.* Without any boundedness hypothesis,
+   $`\operatorname{GNS}(\varphi)` is a complex inner product space carrying
+   the algebra homomorphism
+   {name}`TauCeti.StarPositiveFunctional.representation` from
+   {forward_lean (ns := TauCeti.StarPositiveFunctional)}`StarPolynomial ℂ ι` to the linear
+   endomorphisms of $`\operatorname{GNS}(\varphi)`, and the cyclic vector
+   {name}`TauCeti.StarPositiveFunctional.cyclicVector` (a unit vector
+   when $`\varphi 1 = 1`). Each generator pair $`\operatorname{representation}(\varphi, X(i))` and
+   $`\operatorname{representation}(\varphi, \operatorname{star}(X(i)))` consists of formal
+   adjoints on $`\operatorname{GNS}(\varphi)`, and the pre-Hilbert vector functional
+   {name}`TauCeti.StarPositiveFunctional.algebraicPositiveLinearMap`
+   recovers $`\varphi` on all $`\star`-polynomials.
+2. *Bounded C⋆-realization.* Fixing $`R : \iota \to \mathbb{R}` with $`0 \le R i`, left
+   multiplication by $`X(i)` on $`\operatorname{GNS}(\varphi)` is bounded with norm at most $`R(i)`
+   if and only if
+   $`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(X(i)) \cdot X(i) \cdot p) \le R(i)^2 \cdot \varphi(\operatorname{star}(p) \cdot p)`
+   for every $`p` in {forward_lean (ns := TauCeti.StarPositiveFunctional)}`StarPolynomial ℂ ι`,
+   which is automatically equivalent to the adjoint-generator inequality
+   $`\varphi(\operatorname{star}(p) \cdot X(i) \cdot \operatorname{star}(X(i)) \cdot p) \le R(i)^2 \cdot \varphi(\operatorname{star}(p) \cdot p)`.
+   Because the generators $`X(i)` generate
+   {forward_lean (ns := TauCeti.StarPositiveFunctional)}`StarPolynomial ℂ ι` as a $`\star`-algebra,
+   continuity of $`\operatorname{leftMul}(\varphi, X(i))` for every $`i` extends
+   {name}`TauCeti.StarPositiveFunctional.representation`
+   to a unital $`\star`-representation
+   {forward}`TauCeti.StarPositiveFunctional.starPolynomialRepresentation`
+   of $`\varphi` and $`hX`, a
+   $`\star`-algebra homomorphism from
+   {forward_lean (ns := TauCeti.StarPositiveFunctional)}`StarPolynomial ℂ ι` into the continuous
+   linear operators on the completed Hilbert space
+   {name}`TauCeti.StarPositiveFunctional.HilbertGNS`, with both
+   $`\|\operatorname{starPolynomialRepresentation}(\varphi, hX, X(i))\| \le R(i)` and
+   $`\|\operatorname{starPolynomialRepresentation}(\varphi, hX, \operatorname{star}(X(i)))\| \le R(i)`,
+   realizing $`\varphi` as the $`\star`-distribution of
+   $`i \mapsto \operatorname{starPolynomialRepresentation}(\varphi, hX, X(i))` under
+   {name}`TauCeti.StarPositiveFunctional.hilbertPositiveLinearMap`.
 
-Conversely, any realization of `φ` as the `⋆`-distribution of a family `c` in a C⋆-algebra under a
-positive linear functional with `‖c i‖ ≤ R i` forces the generator inequalities. Together these
-yield `StarPositiveFunctional.boundedGNS_TFAE` and
-`StarPositiveFunctional.exists_cstar_starDistribution_eq_iff`. Finally,
-`exists_starPositiveFunctional_apply_one_not_continuous_leftMul_X` exhibits an explicit normalized
-positive functional on `StarPolynomial ℂ ι` whose generator left multiplications are unbounded,
-showing that positivity and normalization alone do not imply C⋆-realizability.
+Conversely, any realization of $`\varphi` as the $`\star`-distribution of a family $`c` in a
+C⋆-algebra under a positive linear functional with $`\|c i\| \le R i` forces the generator
+inequalities. Together these yield
+{forward (full := TauCeti.StarPositiveFunctional.boundedGNS_TFAE)}`StarPositiveFunctional.boundedGNS_TFAE`
+and
+{forward (full := TauCeti.StarPositiveFunctional.exists_cstar_starDistribution_eq_iff)}`StarPositiveFunctional.exists_cstar_starDistribution_eq_iff`.
+Finally,
+{forward (full := TauCeti.exists_starPositiveFunctional_apply_one_not_continuous_leftMul_X)}`exists_starPositiveFunctional_apply_one_not_continuous_leftMul_X`
+exhibits an explicit normalized positive functional on
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`StarPolynomial ℂ ι` whose generator left
+multiplications are unbounded, showing that positivity and normalization alone do not imply
+C⋆-realizability.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 4.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
-* K. Schmüdgen, *Unbounded Operator Algebras and Representation Theory*, §8.6.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 4.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
+* K. Schmüdgen, _Unbounded Operator Algebras and Representation Theory_, §8.6.
 -/
 
 public section
@@ -66,8 +92,8 @@ section PullbackDistribution
 
 variable {A ι : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
 
-/-- The `⋆`-distribution of a family `a : ι → A` with respect to a positive functional `ψ`, bundled
-as a `StarPositiveFunctional` on `StarPolynomial ℂ ι`. -/
+/-- The $`\star`-distribution of a family $`a : \iota \to A` with respect to a positive functional
+{lean}`ψ`, bundled as a {name}`StarPositiveFunctional` on {lean}`StarPolynomial ℂ ι`. -/
 def starDistributionPositiveFunctional (ψ : StarPositiveFunctional A) (a : ι → A) :
     StarPositiveFunctional (StarPolynomial ℂ ι) :=
   ψ.comp (StarPolynomial.lift a)
@@ -103,8 +129,9 @@ section AlgebraicRealization
 
 variable {ι : Type*} (φ : StarPositiveFunctional (StarPolynomial ℂ ι))
 
-/-- Free-algebra evaluation of the formal-adjoint generator pair `φ.representation ∘ withStar X`
-recovers `φ.representation` on every `⋆`-polynomial. -/
+/-- Free-algebra evaluation of the formal-adjoint generator pair
+{lean}`φ.representation ∘ withStar X` recovers {lean}`φ.representation` on every
+$`\star`-polynomial. -/
 theorem freeAlgebraLift_representation_withStar (p : StarPolynomial ℂ ι) :
     FreeAlgebra.lift ℂ (φ.representation ∘ withStar (X (R := ℂ) (ι := ι)))
       (toFreeAlgebra ℂ ι p) = φ.representation p := by
@@ -115,9 +142,9 @@ theorem freeAlgebraLift_representation_withStar (p : StarPolynomial ℂ ι) :
   | mul p q hp hq => simp only [map_mul, hp, hq]
   | add p q hp hq => simp only [map_add, hp, hq]
 
-/-- Every positive functional on `StarPolynomial ℂ ι` is realized algebraically on its pre-Hilbert
-GNS space `φ.GNS` as the joint distribution of the formal-adjoint pair family
-`φ.representation ∘ withStar X` under `φ.algebraicPositiveLinearMap`. -/
+/-- Every positive functional on {lean}`StarPolynomial ℂ ι` is realized algebraically on its
+pre-Hilbert GNS space {lean}`φ.GNS` as the joint distribution of the formal-adjoint pair family
+{lean}`φ.representation ∘ withStar X` under {lean}`φ.algebraicPositiveLinearMap`. -/
 @[simp]
 theorem jointDistribution_algebraicPositiveLinearMap_comp_toFreeAlgebra :
     (jointDistribution φ.algebraicPositiveLinearMap.toLinearMap
@@ -126,8 +153,9 @@ theorem jointDistribution_algebraicPositiveLinearMap_comp_toFreeAlgebra :
   ext p
   simp [jointDistribution_apply, φ.freeAlgebraLift_representation_withStar]
 
-/-- For a positive functional `ψ` and family `a`, the algebraic GNS representation of
-`starDistributionPositiveFunctional ψ a` realizes the joint distribution of `withStar a`. -/
+/-- For a positive functional {lean}`ψ` and family {lean}`a`, the algebraic GNS representation of
+{lean}`starDistributionPositiveFunctional ψ a` realizes the joint distribution of
+{lean}`withStar a`. -/
 theorem jointDistribution_algebraicPositiveLinearMap_starDistribution {A : Type*} [Ring A]
     [Algebra ℂ A] [StarRing A] [StarModule ℂ A] (ψ : StarPositiveFunctional A) (a : ι → A) :
     jointDistribution
@@ -150,15 +178,16 @@ section BoundedRealization
 
 variable {ι : Type*} (φ : StarPositiveFunctional (StarPolynomial ℂ ι))
 
-/-- If left multiplication by every generator `X i` is continuous on `φ.GNS`, then left
-multiplication by every `⋆`-polynomial is continuous on `φ.GNS`. -/
+/-- If left multiplication by every generator
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`X (R := ℂ) i` is continuous on {lean}`φ.GNS`,
+then left multiplication by every $`\star`-polynomial is continuous on {lean}`φ.GNS`. -/
 theorem continuous_leftMul_of_X (hX : ∀ i, Continuous (φ.leftMul (X i)))
     (p : StarPolynomial ℂ ι) : Continuous (φ.leftMul p) :=
   φ.continuous_leftMul_of_adjoin_eq_top StarPolynomial.adjoin_range_X
     (by rintro _ ⟨i, rfl⟩; exact hX i) p
 
-/-- Continuity of GNS left multiplication on all `⋆`-polynomials is equivalent to continuity on the
-generators `X i`. -/
+/-- Continuity of GNS left multiplication on all $`\star`-polynomials is equivalent to continuity on
+the generators {forward_lean (ns := TauCeti.StarPositiveFunctional)}`X (R := ℂ) i`. -/
 theorem continuous_leftMul_forall_iff_X :
     (∀ p : StarPolynomial ℂ ι, Continuous (φ.leftMul p)) ↔
       ∀ i : ι, Continuous (φ.leftMul (X i)) :=
@@ -170,8 +199,9 @@ theorem boundedSubalgebra_eq_top_iff_X :
   simp_rw [φ.mem_boundedSubalgebra]
   exact φ.continuous_leftMul_forall_iff_X
 
-/-- The unital `⋆`-representation of `StarPolynomial ℂ ι` by bounded operators on the completed GNS
-Hilbert space `φ.HilbertGNS`, constructed from continuity of generator left multiplications. -/
+/-- The unital $`\star`-representation of {lean}`StarPolynomial ℂ ι` by bounded operators on the
+completed GNS Hilbert space {lean}`φ.HilbertGNS`, constructed from continuity of generator left
+multiplications. -/
 def starPolynomialRepresentation (hX : ∀ i, Continuous (φ.leftMul (X i))) :
     StarPolynomial ℂ ι →⋆ₐ[ℂ] (φ.HilbertGNS →L[ℂ] φ.HilbertGNS) :=
   φ.boundedRepresentation (φ.continuous_leftMul_of_X hX)
@@ -203,8 +233,8 @@ theorem starPolynomialRepresentation_hilbertCyclicVector (hX : ∀ i, Continuous
     φ.starPolynomialRepresentation hX p φ.hilbertCyclicVector = φ.hilbertClassMap p :=
   φ.boundedRepresentation_hilbertCyclicVector (φ.continuous_leftMul_of_X hX) p
 
-/-- The cyclic vector `φ.hilbertCyclicVector` has dense orbit under
-`φ.starPolynomialRepresentation hX`. -/
+/-- The cyclic vector {lean}`φ.hilbertCyclicVector` has dense orbit under
+{lean}`φ.starPolynomialRepresentation hX`. -/
 theorem denseRange_starPolynomialRepresentation_hilbertCyclicVector
     (hX : ∀ i, Continuous (φ.leftMul (X i))) :
     DenseRange (fun p => φ.starPolynomialRepresentation hX p φ.hilbertCyclicVector) :=
@@ -216,9 +246,9 @@ theorem lift_starPolynomialRepresentation_X (hX : ∀ i, Continuous (φ.leftMul 
       φ.starPolynomialRepresentation hX :=
   StarPolynomial.hom_ext fun i => by simp
 
-/-- Evaluating the bounded GNS `⋆`-representation at the positive vector functional
-`φ.hilbertPositiveLinearMap` recovers `φ` as the `⋆`-distribution of the bounded operator family
-`i ↦ φ.starPolynomialRepresentation hX (X i)`. -/
+/-- Evaluating the bounded GNS $`\star`-representation at the positive vector functional
+{lean}`φ.hilbertPositiveLinearMap` recovers {lean}`φ` as the $`\star`-distribution of the bounded
+operator family {lean}`fun i ↦ φ.starPolynomialRepresentation hX (X i)`. -/
 @[simp]
 theorem starDistribution_hilbertPositiveLinearMap (hX : ∀ i, Continuous (φ.leftMul (X i))) :
     starDistribution φ.hilbertPositiveLinearMap.toLinearMap
@@ -228,25 +258,31 @@ theorem starDistribution_hilbertPositiveLinearMap (hX : ∀ i, Continuous (φ.le
   rw [starDistribution_apply, φ.lift_starPolynomialRepresentation_X]
   exact φ.hilbertPositiveLinearMap_boundedRepresentation (φ.continuous_leftMul_of_X hX) p
 
-/-- The adjoint-generator inequality `φ (star p * X i * star (X i) * p) ≤ R² φ (star p * p)` for all
-`⋆`-polynomials `p` is equivalent to the generator inequality
-`φ (star p * star (X i) * X i * p) ≤ R² φ (star p * p)` for all `p`. -/
+/-- The adjoint-generator inequality
+$`\varphi(\operatorname{star}(p) \cdot X(i) \cdot \operatorname{star}(X(i)) \cdot p) \le R^2(\varphi, \operatorname{star}(p) \cdot p)`
+for all $`\star`-polynomials $`p` is equivalent to the generator inequality
+$`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(X(i)) \cdot X(i) \cdot p) \le R^2(\varphi, \operatorname{star}(p) \cdot p)`
+for all $`p`. -/
 theorem forall_apply_X_mul_star_X_le_iff (i : ι) (R : ℝ) :
     (∀ p : StarPolynomial ℂ ι, φ (star p * X i * star (X i) * p) ≤ (R : ℂ) ^ 2 * φ (star p * p)) ↔
       ∀ p : StarPolynomial ℂ ι,
         φ (star p * star (X i) * X i * p) ≤ (R : ℂ) ^ 2 * φ (star p * p) :=
   φ.forall_apply_star_mul_self_star_le_iff (X i) R
 
-/-- Generator quadratic-form inequalities `φ (star p * star (X i) * X i * p) ≤ R_i² φ (star p * p)`
-with `0 ≤ R i` give continuity of GNS left multiplication by each generator `X i`. -/
+/-- Generator quadratic-form inequalities
+$`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(X(i)) \cdot X(i) \cdot p) \le R_i^2(\varphi, \operatorname{star}(p) \cdot p)`
+with {lean}`0 ≤ R i` give continuity of GNS left multiplication by each generator
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`X (R := ℂ) i`. -/
 theorem continuous_leftMul_X_of_bound {R : ι → ℝ} (hR : ∀ i, 0 ≤ R i)
     (hbound : ∀ i (p : StarPolynomial ℂ ι),
       φ (star p * star (X i) * X i * p) ≤ (R i : ℂ) ^ 2 * φ (star p * p))
     (i : ι) : Continuous (φ.leftMul (X i)) :=
   (φ.continuous_leftMul_iff (X i)).mpr ⟨R i, hR i, hbound i⟩
 
-/-- For `0 ≤ R`, the operator norm of `φ.starPolynomialRepresentation hX (X i)` is at most `R` if
-and only if `φ (star p * star (X i) * X i * p) ≤ (R : ℂ) ^ 2 * φ (star p * p)` for all `p`. -/
+/-- For $`0 \le R`, the operator norm of {lean}`φ.starPolynomialRepresentation hX (X i)` is at most
+{lean}`R` if and only if
+$`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(X(i)) \cdot X(i) \cdot p) \le R^2 \cdot \varphi(\operatorname{star}(p) \cdot p)`
+for all $`p`. -/
 theorem norm_starPolynomialRepresentation_X_le_iff (hX : ∀ i, Continuous (φ.leftMul (X i)))
     {i : ι} {R : ℝ} (hR : 0 ≤ R) :
     ‖φ.starPolynomialRepresentation hX (X i)‖ ≤ R ↔
@@ -255,8 +291,8 @@ theorem norm_starPolynomialRepresentation_X_le_iff (hX : ∀ i, Continuous (φ.l
   rw [φ.starPolynomialRepresentation_X]
   exact φ.norm_hilbertLeftMul_le_iff (hX i) hR
 
-/-- Under the generator inequalities with constants `R i ≥ 0`, each represented generator has
-operator norm at most `R i`. -/
+/-- Under the generator inequalities with constants {lean}`R i ≥ 0`, each represented generator has
+operator norm at most {lean}`R i`. -/
 theorem norm_starPolynomialRepresentation_X_le {R : ι → ℝ} (hR : ∀ i, 0 ≤ R i)
     (hbound : ∀ i (p : StarPolynomial ℂ ι),
       φ (star p * star (X i) * X i * p) ≤ (R i : ℂ) ^ 2 * φ (star p * p))
@@ -265,8 +301,8 @@ theorem norm_starPolynomialRepresentation_X_le {R : ι → ℝ} (hR : ∀ i, 0 �
   (φ.norm_starPolynomialRepresentation_X_le_iff (φ.continuous_leftMul_X_of_bound hR hbound)
     (hR i)).mpr (hbound i)
 
-/-- Under the generator inequalities with constants `R i ≥ 0`, each represented adjoint generator
-`star (X i)` also has operator norm at most `R i`. -/
+/-- Under the generator inequalities with constants {lean}`R i ≥ 0`, each represented adjoint
+generator $`\operatorname{star}(X(i))` also has operator norm at most {lean}`R i`. -/
 theorem norm_starPolynomialRepresentation_star_X_le {R : ι → ℝ} (hR : ∀ i, 0 ≤ R i)
     (hbound : ∀ i (p : StarPolynomial ℂ ι),
       φ (star p * star (X i) * X i * p) ≤ (R i : ℂ) ^ 2 * φ (star p * p))
@@ -277,9 +313,10 @@ theorem norm_starPolynomialRepresentation_star_X_le {R : ι → ℝ} (hR : ∀ i
     ContinuousLinearMap.adjoint.norm_map]
   exact φ.norm_starPolynomialRepresentation_X_le hR hbound i
 
-/-- Any realization of `φ` as the `⋆`-distribution of a family `c` in a C⋆-algebra `C` under a
-positive linear map `ω` forces `φ (star p * star (X i) * X i * p) ≤ R² φ (star p * p)` whenever
-`‖c i‖ ≤ R`. -/
+/-- Any realization of {lean}`φ` as the $`\star`-distribution of a family {lean}`c` in a C⋆-algebra
+{lean}`C` under a positive linear map {lean}`ω` forces
+$`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(X(i)) \cdot X(i) \cdot p) \le R^2(\varphi, \operatorname{star}(p) \cdot p)`
+whenever {lean}`‖c i‖ ≤ R`. -/
 theorem apply_star_X_mul_le_of_cstar_starDistribution {C : Type*} [CStarAlgebra C] [PartialOrder C]
     [StarOrderedRing C] (ω : C →ₚ[ℂ] ℂ) (c : ι → C)
     (hφ : starDistribution ω.toLinearMap c = φ.toLinearMap) {i : ι} {R : ℝ} (hc : ‖c i‖ ≤ R)
@@ -288,9 +325,10 @@ theorem apply_star_X_mul_le_of_cstar_starDistribution {C : Type*} [CStarAlgebra 
   φ.apply_star_mul_self_le_of_cstar ω (StarPolynomial.lift c)
     (fun q => by simpa using LinearMap.congr_fun hφ q) (by simpa using hc) p
 
-/-- Any realization of `φ` as the `⋆`-distribution of a family `c` in a C⋆-algebra `C` under a
-positive linear map `ω` forces the adjoint-generator inequality
-`φ (star p * X i * star (X i) * p) ≤ R² φ (star p * p)` whenever `‖c i‖ ≤ R`. -/
+/-- Any realization of {lean}`φ` as the $`\star`-distribution of a family {lean}`c` in a C⋆-algebra
+{lean}`C` under a positive linear map {lean}`ω` forces the adjoint-generator inequality
+$`\varphi(\operatorname{star}(p) \cdot X(i) \cdot \operatorname{star}(X(i)) \cdot p) \le R^2(\varphi, \operatorname{star}(p) \cdot p)`
+whenever {lean}`‖c i‖ ≤ R`. -/
 theorem apply_X_mul_star_X_le_of_cstar_starDistribution {C : Type*} [CStarAlgebra C]
     [PartialOrder C] [StarOrderedRing C] (ω : C →ₚ[ℂ] ℂ) (c : ι → C)
     (hφ : starDistribution ω.toLinearMap c = φ.toLinearMap) {i : ι} {R : ℝ} (hc : ‖c i‖ ≤ R)
@@ -301,7 +339,7 @@ theorem apply_X_mul_star_X_le_of_cstar_starDistribution {C : Type*} [CStarAlgebr
       (fun q => by simpa using LinearMap.congr_fun hφ q)
       (a := star (X i)) (by simpa [norm_star] using hc) p
 
-/-- Characterization of bounded GNS realizations with prescribed generator norm bounds `R i ≥ 0`:
+/-- Characterization of bounded GNS realizations with prescribed generator norm bounds $`R i \ge 0`:
 generator inequalities, generator and adjoint-generator inequalities, boundedness of GNS left
 multiplication, bounded GNS Hilbert representations, Hilbert-space vector-functional realizations,
 and C⋆-algebra realizations are all equivalent. -/
@@ -346,9 +384,12 @@ theorem boundedGNS_TFAE {ι : Type u} (φ : StarPositiveFunctional (StarPolynomi
     exact φ.apply_star_X_mul_le_of_cstar_starDistribution ω c hdist (hnorm i) p
   tfae_finish
 
-/-- A positive functional `φ` on `StarPolynomial ℂ ι` is the `⋆`-distribution of some family in a
-unital C⋆-algebra under a positive linear functional if and only if each generator `X i` satisfies a
-quadratic-form inequality `φ (star p * star (X i) * X i * p) ≤ R_i² φ (star p * p)`. -/
+/-- A positive functional {lean}`φ` on {lean}`StarPolynomial ℂ ι` is the $`\star`-distribution of
+some family in a unital C⋆-algebra under a positive linear functional if and only if each generator
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`X (R := ℂ) i` satisfies a quadratic-form
+inequality
+$`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(X(i)) \cdot X(i) \cdot p) \le R_i^2(\varphi, \operatorname{star}(p) \cdot p)`.
+-/
 theorem exists_cstar_starDistribution_eq_iff {ι : Type u}
     (φ : StarPositiveFunctional (StarPolynomial ℂ ι)) :
     (∃ (C : Type u) (_ : CStarAlgebra C) (_ : PartialOrder C) (_ : StarOrderedRing C)
@@ -366,9 +407,9 @@ theorem exists_cstar_starDistribution_eq_iff {ι : Type u}
       φ.hilbertPositiveLinearMap, fun i => φ.starPolynomialRepresentation hX (X i),
       φ.starDistribution_hilbertPositiveLinearMap hX⟩
 
-/-- Normalized state version of `exists_cstar_starDistribution_eq_iff`: when `φ 1 = 1`, `φ` is the
-`⋆`-distribution of a family in a unital C⋆-algebra with respect to a normalized positive state
-(`ω 1 = 1`) if and only if the generator inequalities hold. -/
+/-- Normalized state version of {name}`exists_cstar_starDistribution_eq_iff`: when {lean}`φ 1 = 1`,
+{lean}`φ` is the $`\star`-distribution of a family in a unital C⋆-algebra with respect to a
+normalized positive state ($`\omega 1 = 1`) if and only if the generator inequalities hold. -/
 theorem exists_cstar_state_starDistribution_eq_iff {ι : Type u}
     (φ : StarPositiveFunctional (StarPolynomial ℂ ι)) (hφ₁ : φ 1 = 1) :
     (∃ (C : Type u) (_ : CStarAlgebra C) (_ : PartialOrder C) (_ : StarOrderedRing C)
@@ -391,12 +432,14 @@ end StarPositiveFunctional
 
 section Counterexample
 
-/-! ### Positivity alone does not imply boundedness
+/-! # Positivity alone does not imply boundedness
 
-For any index type `ι`, evaluating every generator `X i` at `n + 1` and averaging against the
-normalized geometric weights `2^{-(n + 1)}` yields a positive normalized functional `φ` on
-`StarPolynomial ℂ ι` for which left multiplication by every generator `X i` on `φ.GNS` is
-unbounded. -/
+For any index type $`\iota`, evaluating every generator
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`X (R := ℂ) i` at $`n + 1` and averaging
+against the normalized geometric weights $`2^{-(n + 1)}` yields a positive normalized functional
+$`\varphi` on {forward_lean}`StarPolynomial ℂ ι` for which left multiplication by every generator
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`X (R := ℂ) i` on
+$`\operatorname{GNS}(\varphi)` is unbounded. -/
 
 private def counterexampleEval {ι : Type*} (n : ℕ) : StarPolynomial ℂ ι →⋆ₐ[ℂ] ℂ :=
   StarPolynomial.lift fun _ => ((n + 1 : ℕ) : ℂ)
@@ -595,17 +638,18 @@ private theorem not_continuous_leftMul_unboundedPositiveFunctional {ι : Type*} 
   nlinarith
 
 /-- Positivity and normalization alone do not imply boundedness of GNS left multiplication: for
-every index type `ι`, there is a positive functional `φ` on `StarPolynomial ℂ ι` with `φ 1 = 1`
-such that `φ.leftMul (X i)` is discontinuous on `φ.GNS` for every `i : ι`. -/
+every index type {lean}`ι`, there is a positive functional $`\varphi` on {lean}`StarPolynomial ℂ ι`
+with $`\varphi 1 = 1` such that $`\operatorname{leftMul}(\varphi, X(i))` is discontinuous on
+$`\operatorname{GNS}(\varphi)` for every $`i : \iota`. -/
 theorem exists_starPositiveFunctional_apply_one_not_continuous_leftMul_X (ι : Type*) :
     ∃ φ : StarPositiveFunctional (StarPolynomial ℂ ι),
       φ 1 = 1 ∧ ∀ i : ι, ¬ Continuous (φ.leftMul (X i)) :=
   ⟨unboundedPositiveFunctional ι, unboundedPositiveFunctional_one ι,
     not_continuous_leftMul_unboundedPositiveFunctional⟩
 
-/-- Over any nonempty index type `ι`, there exists a normalized positive functional on
-`StarPolynomial ℂ ι` that cannot be realized as the `⋆`-distribution of any family in any unital
-C⋆-algebra (in any universe) with respect to a positive linear functional. -/
+/-- Over any nonempty index type {lean}`ι`, there exists a normalized positive functional on
+{lean}`StarPolynomial ℂ ι` that cannot be realized as the $`\star`-distribution of any family in any
+unital C⋆-algebra (in any universe) with respect to a positive linear functional. -/
 theorem exists_starPositiveFunctional_apply_one_not_exists_cstar_starDistribution
     (ι : Type*) [Nonempty ι] :
     ∃ φ : StarPositiveFunctional (StarPolynomial ℂ ι), φ 1 = 1 ∧

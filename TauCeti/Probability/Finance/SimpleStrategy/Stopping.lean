@@ -9,24 +9,31 @@ public import TauCeti.Probability.Finance.SimpleStrategy.Basic
 public import TauCeti.Probability.Process.StoppingApproximation
 import TauCeti.Probability.Finance.SimpleStrategy.Associativity
 import TauCeti.Probability.Finance.SimpleStrategy.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic stopping of simple trading strategies
 
-Stopping a left-measurable simple strategy on a nondecreasing grid at `dyadicCeilTime k ∘ τ` up to
-horizon `T`, where `τ` is a stopping time for the same filtration as the input strategy, produces a
-left-measurable simple strategy on a strictly increasing deterministic grid starting at `0`, with
-holding `1_{t ≤ dyadicCeilTime k (τ ω)}` times the original holding on `(0, T]` and gains equal
-to `stoppedProcess (simpleGains σ n a X) (dyadicCeilTime k ∘ τ) s` for all `s ≤ T`.
+Stopping a left-measurable simple strategy on a nondecreasing grid at
+{forward_lean (ns := TauCeti.Finance)}`dyadicCeilTime k ∘ τ` up to horizon $`T`, where $`\tau` is a
+stopping time for the same filtration as the input strategy, produces a left-measurable simple
+strategy on a strictly increasing deterministic grid starting at $`0`, with holding
+$`1_{t \le \operatorname{dyadicCeilTime}(k, \tau(\omega))}` times the original holding on $`(0, T]`
+and gains equal to
+$`\operatorname{stoppedProcess}(\operatorname{simpleGains}(\sigma, n, a, X), \operatorname{dyadicCeilTime}(k) \circ \tau, s)`
+for all $`s \le T`.
 
 ## Main results
 
-* `TauCeti.Finance.exists_simpleHolding_simpleGains_dyadicCeilTime`: common deterministic-grid
-  representation of a simple strategy stopped at `dyadicCeilTime k ∘ τ` on `(0, T]`.
+* {forward}`TauCeti.Finance.exists_simpleHolding_simpleGains_dyadicCeilTime`: common
+  deterministic-grid representation of a simple strategy stopped at
+  {forward_lean (ns := TauCeti.Finance)}`dyadicCeilTime k ∘ τ` on $`(0, T]`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 
@@ -118,10 +125,10 @@ private theorem simpleGains_dyadicStopHeight {G : ℝ≥0 → Ω → ℝ} {T s :
     by_cases hjr : j < r <;> simp [hjr, f]
 
 /-- Stopping a left-measurable simple strategy on a nondecreasing grid at the dyadic ceiling
-`dyadicCeilTime k ∘ τ` of a stopping time `τ` up to horizon `T` is represented on `(0, T]` by one
-strictly increasing deterministic grid starting at `0`, with left-measurable heights bounded
-pathwise by `⌈T * 2 ^ k⌉₊ * ∑ i ∈ range n, ‖a i ω‖` and gains at every `s ≤ T` equal to the
-stopped gains against any price path `X`. -/
+{lean}`dyadicCeilTime k ∘ τ` of a stopping time {lean}`τ` up to horizon {lean}`T` is represented on
+$`(0, T]` by one strictly increasing deterministic grid starting at $`0`, with left-measurable
+heights bounded pathwise by {lean}`fun ω => (⌈T * 2 ^ k⌉₊ : ℝ) * ∑ i ∈ range n, ‖a i ω‖` and gains
+at every $`s \le T` equal to the stopped gains against any price path $`X`. -/
 theorem exists_simpleHolding_simpleGains_dyadicCeilTime
     (hτ : IsStoppingTime ℱ τ) (k : ℕ) (T : ℝ≥0) {n : ℕ} {σ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hσ : MonotoneOn σ (Iic n)) (ha : ∀ i < n, StronglyMeasurable[ℱ (σ i)] (a i)) :

@@ -7,38 +7,47 @@ module
 
 public import TauCeti.Algebra.Star.StarPolynomial
 public import TauCeti.Analysis.StarAlgebra.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential word bounds for star distributions
 
-Let `φ` be a positive functional on the noncommutative star polynomials `StarPolynomial ℂ ι`,
-`0 ≤ φ (star p * p)`, for instance the star distribution of a family in a star algebra with
-respect to a positive functional. Positivity alone does not make the generators act boundedly on
-the GNS space of `φ`. This file shows that an exponential bound on the word moments does: if
+Let $`\varphi` be a positive functional on the noncommutative star polynomials
+{forward_lean (ns := TauCeti)}`StarPolynomial ℂ ι`,
+$`0 \le \varphi(\operatorname{star}(p) \cdot p)`, for instance the star distribution of a family in
+a star algebra with respect to a positive functional. Positivity alone does not make the generators
+act boundedly on the GNS space of $`\varphi`. This file shows that an exponential bound on the word
+moments does: if
 
-`‖φ (w)‖ ≤ C * R ^ length w`
+$`\|\varphi(w)\| \le C \cdot R^{\operatorname{length}(w)}`
 
-for some constant `C` and every word `w` in the generators `Xᵢ` and their adjoints `Xᵢ*`, then for
-every star polynomial `p` and every `i`,
+for some constant $`C` and every word $`w` in the generators $`X_i` and their adjoints $`X_i^*`,
+then for every star polynomial $`p` and every $`i`,
 
-`φ (p* Xᵢ* Xᵢ p) ≤ R ^ 2 * φ (p* p)` and `φ (p* Xᵢ Xᵢ* p) ≤ R ^ 2 * φ (p* p)`.
+$`\varphi(p^*(X_i^*, X_i, p)) \le R^2 \cdot \varphi(p^*(p))` and
+$`\varphi(p^*(X_i, X_i^*, p)) \le R^2 \cdot \varphi(p^*(p))`.
 
-These are the inequalities which say that left multiplication by `Xᵢ` and by `Xᵢ*` has norm at
-most `R` on the GNS space of `φ`, so that the GNS representation extends to bounded operators.
+These are the inequalities which say that left multiplication by $`X_i` and by $`X_i^*` has norm at
+most $`R` on the GNS space of $`\varphi`, so that the GNS representation extends to bounded
+operators.
 
-The proof expands `p` in words: the moments `φ (p* (Xᵢ* Xᵢ) ^ m p)` are finite sums of word moments
-of lengths `2 * m` plus a constant, so they grow at most like `D * (R ^ 2) ^ m` for a constant
-`D`. The iterated Cauchy–Schwarz inequality `LinearMap.map_star_mul_star_mul_mul_le_of_forall_pow`
-then removes the constant `D`.
+The proof expands $`p` in words: the moments $`\varphi (p^* (X_i^* X_i)^m p)` are finite sums of
+word moments of lengths $`2 \cdot m` plus a constant, so they grow at most like $`D \cdot (R^2)^m`
+for a constant $`D`. The iterated Cauchy–Schwarz inequality
+{name}`LinearMap.map_star_mul_star_mul_mul_le_of_forall_pow` then removes the constant $`D`.
 
 ## Main results
 
-* `TauCeti.map_star_mul_star_X_mul_X_mul_le` — `φ (p* Xᵢ* Xᵢ p) ≤ R ^ 2 * φ (p* p)`.
-* `TauCeti.map_star_mul_X_mul_star_X_mul_le` — `φ (p* Xᵢ Xᵢ* p) ≤ R ^ 2 * φ (p* p)`.
+* {forward}`TauCeti.map_star_mul_star_X_mul_X_mul_le` —
+  $`\varphi(p^*(X_i^*, X_i, p)) \le R^2 \cdot \varphi(p^*(p))`.
+* {forward}`TauCeti.map_star_mul_X_mul_star_X_mul_le` —
+  $`\varphi(p^*(X_i, X_i^*, p)) \le R^2 \cdot \varphi(p^*(p))`.
 
 ## References
 
-* K. Schmüdgen, *An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space*,
+* K. Schmüdgen, _An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space_,
   Graduate Texts in Mathematics 285, Springer, 2020, Chapter 4.
 -/
 
@@ -50,8 +59,9 @@ open StarPolynomial ComplexOrder
 
 variable {ι : Type*} {φ : StarPolynomial ℂ ι →ₗ[ℂ] ℂ} {C R : ℝ}
 
-/-- For the square `star g * g` of a letter `g`, the moment of `u * (star g * g) ^ m * v` for
-words `u` and `v` is the moment of a word of length `length u + 2 * m + length v`. -/
+/-- For the square $`\operatorname{star}(g) \cdot g` of a letter $`g`, the moment of
+$`u \cdot (\operatorname{star}(g) \cdot g)^m \cdot v` for words {lean}`u` and {lean}`v` is the
+moment of a word of length $`\operatorname{length}(u) + 2 \cdot m + \operatorname{length}(v)`. -/
 private theorem norm_map_list_prod_mul_pow_mul_list_prod_le
     (hR : ∀ w : List (ι × Bool), ‖φ (w.map (withStar X)).prod‖ ≤ C * R ^ w.length)
     (x : ι × Bool)
@@ -71,7 +81,8 @@ private theorem norm_map_list_prod_mul_pow_mul_list_prod_le
     simp only [List.length_append, List.length_cons, List.length_nil]
     ring
 
-/-- The moments `φ (u * (star g * g) ^ m * v)` grow at most like `D * (R ^ 2) ^ m`. -/
+/-- The moments $`\varphi(u \cdot (\operatorname{star}(g) \cdot g)^m \cdot v)` grow at most like
+$`D \cdot (R^2)^m`. -/
 private theorem exists_norm_map_mul_pow_mul_le
     (hR : ∀ w : List (ι × Bool), ‖φ (w.map (withStar X)).prod‖ ≤ C * R ^ w.length)
     (x : ι × Bool)
@@ -109,8 +120,8 @@ private theorem exists_norm_map_mul_pow_mul_le
     rw [mul_smul_comm, map_smul, smul_eq_mul, norm_mul, mul_assoc ‖r‖]
     exact mul_le_mul_of_nonneg_left (h m) (norm_nonneg r)
 
-/-- The bound `φ (p* g* g p) ≤ R ^ 2 * φ (p* p)` for a letter `g`, a generator or the adjoint of
-a generator. -/
+/-- The bound $`\varphi(p^*(g^*, g, p)) \le R^2 \cdot \varphi(p^*(p))` for a letter $`g`, a
+generator or the adjoint of a generator. -/
 private theorem map_star_mul_star_withStar_mul_withStar_mul_le
     (hφ : ∀ p, 0 ≤ φ (star p * p))
     (hR : ∀ w : List (ι × Bool), ‖φ (w.map (withStar X)).prod‖ ≤ C * R ^ w.length)
@@ -120,18 +131,21 @@ private theorem map_star_mul_star_withStar_mul_withStar_mul_le
   obtain ⟨D, hD⟩ := exists_norm_map_mul_pow_mul_le hR x (star p) p
   exact_mod_cast φ.map_star_mul_star_mul_mul_le_of_forall_pow hφ _ p (sq_nonneg R) hD
 
-/-- If a positive functional on the star polynomials satisfies `‖φ (w)‖ ≤ C * R ^ length w` on
-every word `w` in the generators and their adjoints, then `φ (p* Xᵢ* Xᵢ p) ≤ R ^ 2 * φ (p* p)` for
-every star polynomial `p`: left multiplication by `Xᵢ` has norm at most `R` on the GNS space. -/
+/-- If a positive functional on the star polynomials satisfies
+$`\|\varphi(w)\| \le C \cdot R^{\operatorname{length}(w)}` on every word $`w` in the generators and
+their adjoints, then $`\varphi(p^*(X_i^*, X_i, p)) \le R^2 \cdot \varphi(p^*(p))` for every star
+polynomial {lean}`p`: left multiplication by $`X_i` has norm at most {lean}`R` on the GNS space. -/
 theorem map_star_mul_star_X_mul_X_mul_le (hφ : ∀ p, 0 ≤ φ (star p * p))
     (hR : ∀ w : List (ι × Bool), ‖φ (w.map (withStar X)).prod‖ ≤ C * R ^ w.length)
     (i : ι) (p : StarPolynomial ℂ ι) :
     φ (star p * star (X i) * X i * p) ≤ (R : ℂ) ^ 2 * φ (star p * p) := by
   simpa using map_star_mul_star_withStar_mul_withStar_mul_le hφ hR (i, false) p
 
-/-- If a positive functional on the star polynomials satisfies `‖φ (w)‖ ≤ C * R ^ length w` on
-every word `w` in the generators and their adjoints, then `φ (p* Xᵢ Xᵢ* p) ≤ R ^ 2 * φ (p* p)` for
-every star polynomial `p`: left multiplication by `Xᵢ*` has norm at most `R` on the GNS space. -/
+/-- If a positive functional on the star polynomials satisfies
+$`\|\varphi(w)\| \le C \cdot R^{\operatorname{length}(w)}` on every word $`w` in the generators and
+their adjoints, then $`\varphi(p^*(X_i, X_i^*, p)) \le R^2 \cdot \varphi(p^*(p))` for every star
+polynomial {lean}`p`: left multiplication by $`X_i^*` has norm at most {lean}`R` on the GNS space.
+-/
 theorem map_star_mul_X_mul_star_X_mul_le (hφ : ∀ p, 0 ≤ φ (star p * p))
     (hR : ∀ w : List (ι × Bool), ‖φ (w.map (withStar X)).prod‖ ≤ C * R ^ w.length)
     (i : ι) (p : StarPolynomial ℂ ι) :

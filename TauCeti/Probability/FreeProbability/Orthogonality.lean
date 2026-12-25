@@ -10,6 +10,8 @@ public import TauCeti.Analysis.CStarAlgebra.GNS.Basic
 public import Mathlib.Algebra.Star.Subalgebra
 import TauCeti.Algebra.Star.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Inner products of reduced words
 
@@ -26,10 +28,10 @@ Hilbert tensor decomposition of free products into reduced words.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 7.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §1.5.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 7.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §1.5.
 
-The Hilbert-space interpretation uses Mathlib's `PositiveLinearMap.PreGNS` and its completion.
+The Hilbert-space interpretation uses Mathlib's {name}`PositiveLinearMap.PreGNS` and its completion.
 -/
 
 public section

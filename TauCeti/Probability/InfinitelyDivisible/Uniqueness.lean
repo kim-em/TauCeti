@@ -11,28 +11,32 @@ public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Sinc
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Lévy–Khintchine triplet
 
-For a triplet `T = (b, σ², ν)`, averaging minus one half of the symmetric second difference
+For a triplet $`T = (b, \sigma^2, \nu)`, averaging minus one half of the symmetric second difference
 of its exponent gives the characteristic function of the finite measure
-`T.sincMeasure = (σ² / 6) δ₀ + (1 - sinc x) ν(dx)`. The mass at zero recovers the Gaussian
-variance, and the reciprocal weight recovers the Lévy measure. This also expresses the
-characteristic function of a finite measure in terms of the exponent on a compact interval,
-as needed to study convergence of triplets. The link to the law is the distinguished
-logarithm identity used in `TauCeti.IsLevyProcessInLaw.charFun_map`, here stated for any
-measure with a triplet.
+$`\operatorname{sincMeasure}(T) = (\sigma^2 / 6) \delta_0 + (1 - \operatorname{sinc} x)\, \nu(dx)`.
+The mass at zero recovers the Gaussian variance, and the reciprocal weight recovers the Lévy
+measure. This also expresses the characteristic function of a finite measure in terms of the
+exponent on a compact interval, as needed to study convergence of triplets. The link to the law is
+the distinguished logarithm identity used in
+{name (scope := "TauCeti.Probability.LevyProcesses.Triplet")}`TauCeti.IsLevyProcessInLaw.charFun_map`,
+here stated for any measure with a triplet.
 
-* `TauCeti.LevyTriplet.sincFiniteMeasure` bundles the sinc measure as a finite measure.
-* `TauCeti.LevyTriplet.charFun_sincMeasure` gives the averaged difference formula.
-* `TauCeti.LevyTriplet.exponent_injective` recovers the entire triplet from the exponent.
-* `TauCeti.HasLevyTriplet.unique` states that a law has at most one triplet.
+* {forward}`TauCeti.LevyTriplet.sincFiniteMeasure` bundles the sinc measure as a finite measure.
+* {forward}`TauCeti.LevyTriplet.charFun_sincMeasure` gives the averaged difference formula.
+* {forward}`TauCeti.LevyTriplet.exponent_injective` recovers the entire triplet from the exponent.
+* {forward}`TauCeti.HasLevyTriplet.unique` states that a law has at most one triplet.
 
 ## References
 
-* V. V. Petrov, *Sums of Independent Random Variables*, Lemma II.2, p. 29.
-* A. Klenke, *Probability Theory*, 3rd ed., Theorem 16.17, p. 376.
+* V. V. Petrov, _Sums of Independent Random Variables_, Lemma II.2, p. 29.
+* A. Klenke, _Probability Theory_, 3rd ed., Theorem 16.17, p. 376.
 -/
 
 public section
@@ -60,8 +64,8 @@ theorem sincMeasure_def :
       T.levyMeasure.withDensity (fun x ↦ ENNReal.ofReal (1 - Real.sinc x)) :=
   (rfl)
 
-/-- The weight `1 - sinc x` is integrable against a Lévy measure, since it is at most
-`2 min 1 x²`. -/
+/-- The weight $`1 - \operatorname{sinc}(x)` is integrable against a Lévy measure, since it is at
+most $`2 \min 1 x^2`. -/
 theorem integrable_one_sub_sinc : Integrable (fun x ↦ 1 - Real.sinc x) T.levyMeasure := by
   refine (T.integrable_min_one_sq.const_mul 2).mono' (by fun_prop) (ae_of_all _ fun x ↦ ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.2 (Real.sinc_le_one x)),
@@ -90,8 +94,8 @@ theorem toMeasure_sincFiniteMeasure (T : LevyTriplet) :
     (T.sincFiniteMeasure : Measure ℝ) = T.sincMeasure :=
   (rfl)
 
-/-- An integral against the sinc measure: the atom at zero contributes `σ² g(0) / 6` and the
-jumps contribute `∫ (1 - sinc x) g(x) dν(x)`. -/
+/-- An integral against the sinc measure: the atom at zero contributes $`\sigma^2 g(0) / 6` and the
+jumps contribute $`\int (1 - \operatorname{sinc} x)\, g(x)\, d\nu(x)`. -/
 theorem integral_sincMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {g : ℝ → E} (hg : Integrable g T.sincMeasure) :
     ∫ x, g x ∂T.sincMeasure =
@@ -111,7 +115,7 @@ theorem sincMeasure_singleton_zero :
     T.sincMeasure {0} = (T.gaussVar : ℝ≥0∞) / 6 := by
   simp [sincMeasure_def, withDensity_apply, T.measure_zero, Measure.restrict_eq_zero.mpr]
 
-/-- Weighting by the real reciprocal of `1 - sinc x` discards the Gaussian atom
+/-- Weighting by the real reciprocal of $`1 - \operatorname{sinc}(x)` discards the Gaussian atom
 (the reciprocal is zero at zero) and recovers the entire Lévy measure. -/
 @[simp]
 theorem withDensity_inv_sincMeasure :
@@ -143,8 +147,8 @@ private theorem integrable_secondDifference (t : ℝ) :
   rw [abs_sub_comm, ← hRe]
   exact (abs_re_le_norm _).trans (norm_levyIntegrand_le h x)
 
-/-- The characteristic function of `sincMeasure` is the average over `0 ≤ h ≤ 1` of
-`ψ(t) - (ψ(t+h) + ψ(t-h)) / 2`, where `ψ` is the Lévy–Khintchine exponent. -/
+/-- The characteristic function of {name}`sincMeasure` is the average over $`0 \le h \le 1` of
+$`\psi(t) - (\psi(t+h) + \psi(t-h)) / 2`, where $`\psi` is the Lévy–Khintchine exponent. -/
 theorem charFun_sincMeasure (t : ℝ) :
     charFun T.sincMeasure t =
       ∫ h in (0 : ℝ)..1, T.exponent t - (T.exponent (t + h) + T.exponent (t - h)) / 2 := by
@@ -204,7 +208,7 @@ theorem HasLevyTriplet.distLog_charFun {μ : Measure ℝ} {T : LevyTriplet}
     (h : HasLevyTriplet μ T) : distLog (charFun μ) = T.exponent := by
   rw [funext h.charFun_eq, distLog_cexp T.continuous_exponent T.exponent_zero]
 
-/-- **Uniqueness of the Lévy–Khintchine triplet.** A law on the real line determines
+/-- *Uniqueness of the Lévy–Khintchine triplet.* A law on the real line determines
 its drift, Gaussian variance and Lévy measure for the fixed truncation. -/
 theorem HasLevyTriplet.unique {μ : Measure ℝ} {T S : LevyTriplet}
     (h : HasLevyTriplet μ T) (h' : HasLevyTriplet μ S) : T = S :=

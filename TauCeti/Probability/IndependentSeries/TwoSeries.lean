@@ -10,36 +10,39 @@ public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Probability.IndependentSeries.PartialSum
 import Mathlib.Probability.BorelCantelli
 import TauCeti.Probability.Martingale.Difference.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov's two-series theorem
 
-Let `X i` be independent square-integrable real random variables. If the series of variances
-`∑ Var(X i)` is finite, then the centred series `∑ (X i - E X i)` converges almost surely; if
-moreover the series of means `∑ E X i` converges, then the series `∑ X i` converges almost surely.
-It is the key input to the sufficiency half of Kolmogorov's three-series theorem, which applies it
-to truncated variables, and with Kronecker's lemma it gives the strong law of large numbers with
-norming constants.
+Let $`X_i` be independent square-integrable real random variables. If the series of variances
+$`\sum \operatorname{Var}(X_i)` is finite, then the centred series $`\sum (X_i - E X_i)` converges
+almost surely; if moreover the series of means $`\sum E X_i` converges, then the series $`\sum X_i`
+converges almost surely. It is the key input to the sufficiency half of Kolmogorov's three-series
+theorem, which applies it to truncated variables, and with Kronecker's lemma it gives the strong law
+of large numbers with norming constants.
 
-The centred terms `X (i + 1) - E X (i + 1)` are martingale differences for the natural filtration
-of the `X i`, and their second moments are the variances, so the series converges by the almost
-everywhere convergence of `L²`-bounded martingales
-(`TauCeti.MeasureTheory.exists_ae_tendsto_sum_range_of_summable_integral_sq`). No measurability of
-the `X i` is assumed beyond the almost everywhere strong measurability that square integrability
-provides: the statements pass to measurable modifications.
+The centred terms $`X_{i+1} - E X_{i+1}` are martingale differences for the natural filtration of
+the $`X_i`, and their second moments are the variances, so the series converges by the almost
+everywhere convergence of $`L^2`-bounded martingales
+({name}`TauCeti.MeasureTheory.exists_ae_tendsto_sum_range_of_summable_integral_sq`). No
+measurability of the $`X_i` is assumed beyond the almost everywhere strong measurability that square
+integrability provides: the statements pass to measurable modifications.
 
 ## Main results
 
-* `TauCeti.Probability.ae_exists_tendsto_partialSum_sub_integral_of_summable_variance`: for
-  independent square-integrable `X i` with `∑ Var(X i) < ∞`, the series `∑ (X i - E X i)`
-  converges almost surely.
-* `TauCeti.Probability.ae_exists_tendsto_partialSum_of_summable_variance`: the two-series
-  theorem; if moreover `∑ E X i` converges, then `∑ X i` converges almost surely.
+* {forward}`TauCeti.Probability.ae_exists_tendsto_partialSum_sub_integral_of_summable_variance`: for
+  independent square-integrable $`X_i` with $`\sum \operatorname{Var}(X_i) < \infty`, the series
+  $`\sum (X_i - E X_i)` converges almost surely.
+* {forward}`TauCeti.Probability.ae_exists_tendsto_partialSum_of_summable_variance`: the two-series
+  theorem; if moreover $`\sum E X_i` converges, then $`\sum X_i` converges almost surely.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Theorem 2.5.6.
-* N. Moshayedi, *Lectures on Probability Theory*, arXiv:2010.16280, Theorem 8.11.
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Theorem 2.5.6.
+* N. Moshayedi, _Lectures on Probability Theory_, arXiv:2010.16280, Theorem 8.11.
 -/
 
 public section
@@ -77,9 +80,9 @@ private theorem ae_exists_tendsto_partialSum_sub_integral_of_stronglyMeasurable 
   refine ⟨l + (X 0 ω - μ[X 0]), (tendsto_add_atTop_iff_nat 1).1 ?_⟩
   simpa only [partialSum_apply, sum_range_succ'] using hl.add_const (X 0 ω - μ[X 0])
 
-/-- **Kolmogorov's two-series theorem, centred form.** If independent square-integrable real
+/-- *Kolmogorov's two-series theorem, centred form.* If independent square-integrable real
 random variables have a finite series of variances, the series of their centred values
-`∑ (X i - E X i)` converges almost surely. -/
+$`\sum (X_i - E X_i)` converges almost surely. -/
 theorem ae_exists_tendsto_partialSum_sub_integral_of_summable_variance (X : ℕ → Ω → ℝ)
     (hind : iIndepFun X μ) (hL2 : ∀ i, MemLp (X i) 2 μ)
     (hvar : Summable fun i ↦ variance (X i) μ) :
@@ -94,8 +97,8 @@ theorem ae_exists_tendsto_partialSum_sub_integral_of_summable_variance (X : ℕ 
     ae_all_iff.2 hXX'] with ω ⟨l, hl⟩ hω
   exact ⟨l, by simpa only [partialSum_apply, hω, hmean] using hl⟩
 
-/-- **Kolmogorov's two-series theorem.** If independent square-integrable real random variables
-have a convergent series of means and a finite series of variances, the series `∑ X i` converges
+/-- *Kolmogorov's two-series theorem.* If independent square-integrable real random variables
+have a convergent series of means and a finite series of variances, the series $`\sum X_i` converges
 almost surely. -/
 theorem ae_exists_tendsto_partialSum_of_summable_variance (X : ℕ → Ω → ℝ)
     (hind : iIndepFun X μ) (hL2 : ∀ i, MemLp (X i) 2 μ)

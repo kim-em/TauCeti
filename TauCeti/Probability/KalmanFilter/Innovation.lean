@@ -7,59 +7,64 @@ module
 
 public import TauCeti.Probability.KalmanFilter.AffineEstimator
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The innovations of the Kalman filter
 
-The innovation of a linear state-space model at time `k` is the observation `y k` minus its
-prediction `C(k) x̂(k|k-1)` from the earlier observations through the Kalman filter. The
-innovations carry the same information as the observations: the innovations up to time `k` are
-an affine function of the observations up to time `k`, and conversely each observation `y k` is
-the innovation at time `k` plus an affine function of the earlier innovations. These statements
+The innovation of a linear state-space model at time $`k` is the observation $`y_k` minus its
+prediction $`C(k) \hat{x}(k|k-1)` from the earlier observations through the Kalman filter. The
+innovations carry the same information as the observations: the innovations up to time $`k` are
+an affine function of the observations up to time $`k`, and conversely each observation $`y_k` is
+the innovation at time $`k` plus an affine function of the earlier innovations. These statements
 are pure algebra about the recursion of the filter.
 
-In the second-order model (`TauCeti.StateSpaceModel.IsSecondOrderModel`) with positive definite
-observation-noise covariances, the innovations have mean zero, are pairwise uncorrelated, and the
-innovation at time `k` has covariance `C(k) P(k|k-1) C(k)ᵀ + R(k)`, the innovation covariance of
-the predicted covariance. The reason is that the innovation is `C(k) ε + v k`, where `ε` is the
-prediction error, which is uncorrelated with the earlier observations by the orthogonality
-principle; the earlier innovations are affine functions of these observations.
+In the second-order model ({name}`TauCeti.StateSpaceModel.IsSecondOrderModel`) with positive
+definite observation-noise covariances, the innovations have mean zero, are pairwise uncorrelated,
+and the innovation at time $`k` has covariance $`C(k) P(k|k-1) C(k)^T + R(k)`, the innovation
+covariance of the predicted covariance. The reason is that the innovation is
+$`C(k) \varepsilon + v k`, where $`\varepsilon` is the prediction error, which is uncorrelated with
+the earlier observations by the orthogonality principle; the earlier innovations are affine
+functions of these observations.
 
-In the linear Gaussian model (`TauCeti.StateSpaceModel.IsLinearGaussianModel`) the innovations up
-to any time are jointly Gaussian, as an affine function of the observations. Being uncorrelated,
-they are then mutually independent, and the innovation at time `k` has the centred Gaussian law
+In the linear Gaussian model ({name}`TauCeti.StateSpaceModel.IsLinearGaussianModel`) the innovations
+up to any time are jointly Gaussian, as an affine function of the observations. Being uncorrelated,
+they are then mutually independent, and the innovation at time $`k` has the centred Gaussian law
 with the innovation covariance. So the filter turns the correlated observations into a sequence of
 independent Gaussian vectors with known covariances.
 
 ## Main definitions
 
-* `TauCeti.StateSpaceModel.innovation M y k`: the innovation `y k - C(k) x̂(k|k-1)` at time `k`.
+* {forward}`TauCeti.StateSpaceModel.innovation` of $`M`, $`y` and $`k`: the innovation
+  $`y_k - C(k) \hat{x}(k|k-1)` at time $`k`.
 
 ## Main results
 
-* `TauCeti.StateSpaceModel.exists_affineMap_innovation` and
-  `TauCeti.StateSpaceModel.exists_affineMap_innovationWindow_obsWindow`: the innovations up to
-  time `n` are affine functions of the observations up to time `n`.
-* `TauCeti.StateSpaceModel.exists_affineMap_obs` and
-  `TauCeti.StateSpaceModel.exists_affineMap_obsWindow_innovationWindow`: the observation at time
-  `k` is the innovation at time `k` plus an affine function of the earlier innovations, and the
-  observations up to time `n` are an affine function of the innovations up to time `n`.
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.integral_innovation`,
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_innovation_self` and
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_innovation_innovation`: in the
+* {forward}`TauCeti.StateSpaceModel.exists_affineMap_innovation` and
+  {forward}`TauCeti.StateSpaceModel.exists_affineMap_innovationWindow_obsWindow`: the innovations up
+  to time $`n` are affine functions of the observations up to time $`n`.
+* {forward}`TauCeti.StateSpaceModel.exists_affineMap_obs` and
+  {forward}`TauCeti.StateSpaceModel.exists_affineMap_obsWindow_innovationWindow`: the observation at
+  time $`k` is the innovation at time $`k` plus an affine function of the earlier innovations, and
+  the observations up to time $`n` are an affine function of the innovations up to time $`n`.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.integral_innovation`,
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_innovation_self` and
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_innovation_innovation`: in the
   second-order model the innovations are centred, have the innovation covariances and are
   pairwise uncorrelated.
-* `TauCeti.StateSpaceModel.IsLinearGaussianModel.iIndepFun_innovation` and
-  `TauCeti.StateSpaceModel.IsLinearGaussianModel.hasLaw_innovation`: in the linear Gaussian model
-  the innovations are mutually independent, and the innovation at time `k` has law
-  `N(0, C(k) P(k|k-1) C(k)ᵀ + R(k))`.
+* {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.iIndepFun_innovation` and
+  {forward}`TauCeti.StateSpaceModel.IsLinearGaussianModel.hasLaw_innovation`: in the linear Gaussian
+  model the innovations are mutually independent, and the innovation at time $`k` has law
+  $`N(0, C(k) P(k|k-1) C(k)^T + R(k))`.
 
 ## References
 
-* Brian D. O. Anderson and John B. Moore, *Optimal Filtering*, Prentice-Hall, 1979: §5.3,
+* Brian D. O. Anderson and John B. Moore, _Optimal Filtering_, Prentice-Hall, 1979: §5.3,
   Theorem 3.1, for the innovations of a Gaussian sequence (their independence, and the equivalence
   of the innovations and the observations), and §5.4, p. 107, for the innovation covariance.
-* Simo Särkkä, *Bayesian Filtering and Smoothing*, Cambridge University Press, 2013,
+* Simo Särkkä, _Bayesian Filtering and Smoothing_, Cambridge University Press, 2013,
   Theorem 4.2, equation (4.19), for the Gaussian law of the innovation.
 -/
 
@@ -76,9 +81,9 @@ namespace StateSpaceModel
 variable {Ω : Type*} {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
   (M : StateSpaceModel ι κ)
 
-/-- The **innovation** `y k - C(k) x̂(k|k-1)` of the random observation sequence `y` at time `k`:
-the observation minus its prediction from the observations before time `k` by the Kalman
-filter of `M`. -/
+/-- The *innovation* $`y_k - C(k) \hat{x}(k|k-1)` of the random observation sequence {lean}`y` at
+time {lean}`k`: the observation minus its prediction from the observations before time {lean}`k` by
+the Kalman filter of {lean}`M`. -/
 def innovation (y : ℕ → Ω → EuclideanSpace ℝ κ) (k : ℕ) (ω : Ω) : EuclideanSpace ℝ κ :=
   y k ω - (M.C k).toEuclideanLin (M.predMean (fun j ↦ y j ω) k)
 
@@ -90,8 +95,8 @@ theorem innovation_def (k : ℕ) (ω : Ω) :
 
 /-! ### The innovations and the observations determine each other -/
 
-/-- The innovation at time `j` is an affine function of the observations up to any time
-`n ≥ j`. -/
+/-- The innovation at time {lean}`j` is an affine function of the observations up to any time
+$`n \ge j`. -/
 theorem exists_affineMap_innovation {j n : ℕ} (hjn : j ≤ n) :
     ∃ g : (Fin (n + 1) → EuclideanSpace ℝ κ) →ᵃ[ℝ] EuclideanSpace ℝ κ,
       ∀ ω, M.innovation y j ω = g (obsWindow y n ω) := by
@@ -105,7 +110,8 @@ theorem exists_affineMap_innovation {j n : ℕ} (hjn : j ≤ n) :
     congrArg p (funext fun i ↦ by simp [LinearMap.funLeft_apply])
   simp [innovation_def, hq, hp]
 
-/-- The innovations up to time `n` are an affine function of the observations up to time `n`. -/
+/-- The innovations up to time {lean}`n` are an affine function of the observations up to time
+{lean}`n`. -/
 theorem exists_affineMap_innovationWindow_obsWindow (n : ℕ) :
     ∃ G : (Fin (n + 1) → EuclideanSpace ℝ κ) →ᵃ[ℝ] (Fin (n + 1) → EuclideanSpace ℝ κ),
       ∀ ω, obsWindow (M.innovation y) n ω = G (obsWindow y n ω) := by
@@ -113,7 +119,8 @@ theorem exists_affineMap_innovationWindow_obsWindow (n : ℕ) :
     M.exists_affineMap_innovation y (Nat.lt_succ_iff.mp j.isLt)
   exact ⟨AffineMap.pi g, fun ω ↦ funext fun j ↦ by simp [AffineMap.pi_apply, hg]⟩
 
-/-- The observations before time `k` are an affine function of the innovations before time `k`. -/
+/-- The observations before time {lean}`k` are an affine function of the innovations before time
+{lean}`k`. -/
 private theorem exists_affineMap_obs_lt (k : ℕ) :
     ∃ G : (Fin k → EuclideanSpace ℝ κ) →ᵃ[ℝ] (Fin k → EuclideanSpace ℝ κ),
       ∀ ω (j : Fin k), y j ω = G (fun i : Fin k ↦ M.innovation y i ω) j := by
@@ -141,8 +148,8 @@ private theorem exists_affineMap_obs_lt (k : ℕ) :
     | cast i =>
       simp [AffineMap.pi_apply, hr, ← hG ω i]
 
-/-- The observation at time `k` is the innovation at time `k` plus an affine function of the
-innovations before time `k`. -/
+/-- The observation at time {lean}`k` is the innovation at time {lean}`k` plus an affine function of
+the innovations before time {lean}`k`. -/
 theorem exists_affineMap_obs (k : ℕ) :
     ∃ g : (Fin k → EuclideanSpace ℝ κ) →ᵃ[ℝ] EuclideanSpace ℝ κ,
       ∀ ω, y k ω = M.innovation y k ω + g fun j : Fin k ↦ M.innovation y j ω := by
@@ -154,7 +161,8 @@ theorem exists_affineMap_obs (k : ℕ) :
   simp [hpred]
   simp [innovation_def]
 
-/-- The observations up to time `n` are an affine function of the innovations up to time `n`. -/
+/-- The observations up to time {lean}`n` are an affine function of the innovations up to time
+{lean}`n`. -/
 theorem exists_affineMap_obsWindow_innovationWindow (n : ℕ) :
     ∃ G : (Fin (n + 1) → EuclideanSpace ℝ κ) →ᵃ[ℝ] (Fin (n + 1) → EuclideanSpace ℝ κ),
       ∀ ω, obsWindow y n ω = G (obsWindow (M.innovation y) n ω) := by
@@ -171,8 +179,8 @@ namespace IsSecondOrderModel
 variable [MeasurableSpace Ω] {P : Measure Ω} {M} {x w : ℕ → Ω → EuclideanSpace ℝ ι}
   {y v : ℕ → Ω → EuclideanSpace ℝ κ}
 
-/-- In a second-order model the innovation at time `k` is `C(k)` applied to the prediction error
-`x k - x̂(k|k-1)`, plus the observation noise `v k`. -/
+/-- In a second-order model the innovation at time {lean}`k` is $`C(k)` applied to the prediction
+error $`x_k - \hat{x}(k|k-1)`, plus the observation noise {lean}`v k`. -/
 private theorem innovation_eq (h : M.IsSecondOrderModel P x y w v) (k : ℕ) :
     M.innovation y k = fun ω ↦
       (M.C k).toEuclideanLin (x k ω - M.predMean (fun j ↦ y j ω) k) + v k ω := by
@@ -189,7 +197,7 @@ theorem memLp_innovation [IsFiniteMeasure P] (h : M.IsSecondOrderModel P x y w v
 variable [IsProbabilityMeasure P]
 
 /-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the innovation at time `k` has mean zero. -/
+time {lean}`k` are positive definite, the innovation at time {lean}`k` has mean zero. -/
 theorem integral_innovation (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ j < k, (M.R j).PosDef) : ∫ ω, M.innovation y k ω ∂P = 0 := by
   have hε := h.memLp_predError k
@@ -198,9 +206,9 @@ theorem integral_innovation (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     ((h.memLp_v k).integrable one_le_two), integral_toEuclideanLin _ (hε.integrable one_le_two),
     h.integral_predError k hR, h.integral_v k, map_zero, add_zero]
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the innovation at time `k` is uncorrelated with the observations
-before time `k`. -/
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`k` are positive definite, the innovation at time {lean}`k` is uncorrelated with the
+observations before time {lean}`k`. -/
 theorem hasCrossCov_innovation_obs (h : M.IsSecondOrderModel P x y w v) {i k : ℕ} (hik : i < k)
     (hR : ∀ j < k, (M.R j).PosDef) : HasCrossCov P (M.innovation y k) (y i) 0 := by
   rw [h.innovation_eq k]
@@ -209,8 +217,8 @@ theorem hasCrossCov_innovation_obs (h : M.IsSecondOrderModel P x y w v) {i k : �
     (h.hasCrossCov_obs_v hik).symm
 
 /-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the innovation at time `k` has covariance the innovation
-covariance `C(k) P(k|k-1) C(k)ᵀ + R(k)` of the predicted covariance. -/
+time {lean}`k` are positive definite, the innovation at time {lean}`k` has covariance the innovation
+covariance $`C(k) P(k|k-1) C(k)^T + R(k)` of the predicted covariance. -/
 theorem hasCrossCov_innovation_self (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ j < k, (M.R j).PosDef) :
     HasCrossCov P (M.innovation y k) (M.innovation y k)
@@ -227,9 +235,9 @@ theorem hasCrossCov_innovation_self (h : M.IsSecondOrderModel P x y w v) (k : �
     (HasCrossCov.add_right hv hCε hv (hεv.symm.map_right (M.C k)) hvR) using 1
   simp [innovationCov_def, Matrix.mul_assoc]
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, every innovation before time `k` is uncorrelated with the
-innovation at time `k`. -/
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`k` are positive definite, every innovation before time {lean}`k` is uncorrelated with the
+innovation at time {lean}`k`. -/
 private theorem hasCrossCov_innovation_innovation_of_lt (h : M.IsSecondOrderModel P x y w v)
     {j k : ℕ} (hjk : j < k) (hR : ∀ i < k, (M.R i).PosDef) :
     HasCrossCov P (M.innovation y k) (M.innovation y j) 0 := by
@@ -241,8 +249,8 @@ private theorem hasCrossCov_innovation_innovation_of_lt (h : M.IsSecondOrderMode
     (fun i ↦ by simpa using h.memLp_obs i)
     (fun i ↦ by simpa using h.hasCrossCov_innovation_obs i.isLt hR) g
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `max j k` are positive definite, the innovations at distinct times `j` and `k` are
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`max j k` are positive definite, the innovations at distinct times {lean}`j` and {lean}`k` are
 uncorrelated. -/
 theorem hasCrossCov_innovation_innovation (h : M.IsSecondOrderModel P x y w v) {j k : ℕ}
     (hjk : j ≠ k) (hR : ∀ i < max j k, (M.R i).PosDef) :
@@ -261,14 +269,14 @@ namespace IsLinearGaussianModel
 variable [MeasurableSpace Ω] {P : Measure Ω} {M} {x w : ℕ → Ω → EuclideanSpace ℝ ι}
   {y v : ℕ → Ω → EuclideanSpace ℝ κ}
 
-/-- In a linear Gaussian model the innovations up to time `n` are jointly Gaussian. -/
+/-- In a linear Gaussian model the innovations up to time {lean}`n` are jointly Gaussian. -/
 theorem hasGaussianLaw_obsWindow_innovation (h : M.IsLinearGaussianModel P x y w v) (n : ℕ) :
     HasGaussianLaw (obsWindow (M.innovation y) n) P := by
   obtain ⟨G, hG⟩ := M.exists_affineMap_innovationWindow_obsWindow y n
   rw [show obsWindow (M.innovation y) n = fun ω ↦ G (obsWindow y n ω) from funext hG]
   exact (h.hasGaussianLaw_states_obsWindow n).snd.map_affineMap G
 
-/-- **The innovations are independent.** In a linear Gaussian model whose observation-noise
+/-- *The innovations are independent.* In a linear Gaussian model whose observation-noise
 covariances are positive definite, the innovations are mutually independent. -/
 theorem iIndepFun_innovation (h : M.IsLinearGaussianModel P x y w v)
     (hR : ∀ k, (M.R k).PosDef) : iIndepFun (M.innovation y) P := by
@@ -288,9 +296,9 @@ theorem iIndepFun_innovation (h : M.IsLinearGaussianModel P x y w v)
   exact hX.iIndepFun_of_covariance_inner fun i j hij a b ↦ hasCrossCov_zero_iff.mp
     (h2.hasCrossCov_innovation_innovation (Subtype.coe_injective.ne hij) fun k _ ↦ hR k) a b
 
-/-- **The law of the innovation.** In a linear Gaussian model whose observation-noise covariances
-are positive definite, the innovation at time `k` has the centred Gaussian law with the innovation
-covariance `C(k) P(k|k-1) C(k)ᵀ + R(k)`. -/
+/-- *The law of the innovation.* In a linear Gaussian model whose observation-noise covariances are
+positive definite, the innovation at time {lean}`k` has the centred Gaussian law with the innovation
+covariance $`C(k) P(k|k-1) C(k)^T + R(k)`. -/
 theorem hasLaw_innovation (h : M.IsLinearGaussianModel P x y w v) (hR : ∀ k, (M.R k).PosDef)
     (k : ℕ) :
     HasLaw (M.innovation y k)

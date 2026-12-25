@@ -9,18 +9,21 @@ public import TauCeti.Probability.HiddenMarkovModel.Filter
 public import TauCeti.Probability.HiddenMarkovModel.PathLaw
 import TauCeti.Probability.HiddenMarkovModel.PrefixLaw
 import TauCeti.Probability.Kernel.CondDistrib.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conditional law of the current hidden state
 
 For a hidden Markov model with a nonempty countable discrete state space,
-`TauCeti.HMM.condDistrib_state_ae_eq_filter` identifies each filter weight with the conditional
-probability of the corresponding state given the observations through the current time.
-The equality holds almost surely under the path law for any measurable observation space
-and any emission reference measure.
+{forward}`TauCeti.HMM.condDistrib_state_ae_eq_filter` identifies each filter weight with the
+conditional probability of the corresponding state given the observations through the current time.
+The equality holds almost surely under the path law for any measurable observation space and any
+emission reference measure.
 
 The reduction to a σ-finite reference in
-`TauCeti.HMM.exists_sigmaFinite_ref_jointLaw_eq_jointDensity_eq` preserves the path law and
+{name}`TauCeti.HMM.exists_sigmaFinite_ref_jointLaw_eq_jointDensity_eq` preserves the path law and
 all joint densities, hence also the forward weights and likelihoods.
 
 The emission densities may vanish. At zero or infinite likelihood the filter is the zero
@@ -28,9 +31,9 @@ vector, while the conditional distribution still has total mass one.
 
 ## References
 
-* `ProbabilityTheory.condDistrib_apply_ae_eq_rnDeriv` and
-  `MeasureTheory.Measure.rnDeriv_eq_div` give the density ratio for a conditional probability.
-* R. van Handel, *Hidden Markov models*, Princeton University lecture notes (2008),
+* {name}`ProbabilityTheory.condDistrib_apply_ae_eq_rnDeriv` and
+  {name}`MeasureTheory.Measure.rnDeriv_eq_div` give the density ratio for a conditional probability.
+* R. van Handel, _Hidden Markov models_, Princeton University lecture notes (2008),
   Theorem 2.9 and Corollary 2.10, for strictly positive emission densities and a reference
   probability measure.
 -/
@@ -44,8 +47,8 @@ namespace TauCeti.HMM
 variable {S Y : Type*} [MeasurableSpace Y] (M : HMM S Y)
   [MeasurableSpace S] [DiscreteMeasurableSpace S] [Countable S]
 
-/-- The conditional probability that the state at time `t` is `s` given the observations
-from time `0` through `t` is almost surely the filter weight of `s`. -/
+/-- The conditional probability that the state at time {lean}`t` is {lean}`s` given the observations
+from time $`0` through {lean}`t` is almost surely the filter weight of {lean}`s`. -/
 theorem condDistrib_state_ae_eq_filter [Nonempty S] (t : ℕ) (s : S) :
     ∀ᵐ ω ∂M.jointLaw,
       condDistrib (fun ω ↦ (ω t).1) (fun ω (i : Fin (t + 1)) ↦ (ω i).2) M.jointLaw

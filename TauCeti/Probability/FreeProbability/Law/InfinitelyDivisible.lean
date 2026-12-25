@@ -12,43 +12,51 @@ import TauCeti.Probability.FreeProbability.Law.Arcsine
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.LinearAlgebra.Matrix.OfReal
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cumulants of freely infinitely divisible laws
 
-A compactly supported probability measure `μ` on `ℝ` is *freely infinitely divisible* when for
-every `N ≥ 1` it is the free convolution power `ν^{⊞N}` of a compactly supported probability
-measure `ν`. Since free cumulants linearize free convolution, `κ_n(ν) = κ_n(μ) / N` for `n ≥ 1`,
-and the moment–cumulant formula `m_n(ν) = ∑_{π ∈ NC(n)} ∏_{B ∈ π} κ_{|B|}(ν)` gives
+A compactly supported probability measure $`\mu` on $`\mathbb{R}` is _freely infinitely divisible_
+when for every $`N \ge 1` it is the free convolution power $`\nu^{\boxplus N}` of a compactly
+supported probability measure $`\nu`. Since free cumulants linearize free convolution,
+$`\kappa_n(\nu) = \kappa_n(\mu) / N` for $`n \ge 1`, and the moment–cumulant formula
+$`m_n(\nu) = \sum_{\pi \in NC(n)} \prod_{B \in \pi} \kappa_{|B|}(\nu)` gives
 
-`N m_n(ν) = ∑_{π ∈ NC(n)} N ^ (1 - #π) ∏_{B ∈ π} κ_{|B|}(μ) → κ_n(μ)` as `N → ∞`,
+$`N m_n(\nu) = \sum_{\pi \in NC(n)} N^{1 - \#\pi} \prod_{B \in \pi} \kappa_{|B|}(\mu) \to \kappa_n(\mu)`
+as $`N \to \infty`,
 
-because only the partition with one block survives in the limit. The moments of `ν` form a
+because only the partition with one block survives in the limit. The moments of $`\nu` form a
 positive semidefinite Hankel matrix, so the limit gives the necessity half of the *free
-Lévy–Khintchine theorem*: the free cumulants of `μ` are *conditionally positive*, that is, the
-shifted Hankel matrix `(κ_{i+j+2}(μ))_{i,j ∈ ℕ}` is positive semidefinite, or equivalently
-`∑_{i,j<r} star cᵢ * cⱼ * κ_{i+j+2}(μ) ≥ 0` for every `r` and `c ∈ ℂ^r`. Only infinitely many
-`N` are needed. In particular the even cumulants `κ_{2k+2}(μ)` are nonnegative, which rules out the
-Rademacher law `(δ₋₁ + δ₁) / 2`, whose fourth free cumulant is `-1`. The converse, which
-constructs the convolution roots from conditionally positive cumulants, is not proved here.
+Lévy–Khintchine theorem*: the free cumulants of $`\mu` are _conditionally positive_, that is, the
+shifted Hankel matrix $`(\kappa_{i+j+2}(\mu))_{i,j \in \mathbb{N}}` is positive semidefinite, or
+equivalently $`\sum_{i,j<r} \overline{c_i} c_j \kappa_{i+j+2}(\mu) \ge 0` for every $`r` and
+$`c \in \mathbb{C}^r`. Only infinitely many $`N` are needed. In particular the even cumulants
+$`\kappa_{2k+2}(\mu)` are nonnegative, which rules out the Rademacher law
+$`(\delta_{-1} + \delta_1) / 2`, whose fourth free cumulant is $`-1`. The converse, which constructs
+the convolution roots from conditionally positive cumulants, is not proved here.
 
 ## Main results
 
-* `MeasureTheory.Measure.tendsto_natCast_mul_integral_pow_of_freeConvPow_eq`: if
-  `ν_i^{⊞N_i} = μ` and `N_i → ∞`, then `N_i m_n(ν_i) → κ_n(μ)` for `n ≥ 1`.
-* `MeasureTheory.Measure.posSemidef_hankel_freeCumulant_of_frequently_freeConvPow_eq`: if `μ` is
-  a free convolution power `ν^{⊞N}` for infinitely many `N`, then `(κ_{i+j+2}(μ))_{i,j ∈ ℕ}` is
-  positive semidefinite.
-* `PositiveLinearMap.posSemidef_hankel_freeCumulant_of_frequently_exists_law_sum`: the same for
-  the free cumulants `κ_{i+j+2}(a, …, a)` of an element `a` of a C⋆-algebra with a positive
-  functional, when for infinitely many `N` the law of `a` is the law of a sum of `N` freely
-  independent identically distributed selfadjoint elements.
-* `TauCeti.Probability.not_frequently_exists_freeConvPow_eq_rademacherMeasure`: the Rademacher
-  law is not freely infinitely divisible, although its free convolution square is the arcsine law.
+* {forward}`MeasureTheory.Measure.tendsto_natCast_mul_integral_pow_of_freeConvPow_eq`: if
+  $`\nu_i^{\boxplus N_i} = \mu` and $`N_i \to \infty`, then $`N_i m_n(\nu_i) \to \kappa_n(\mu)` for
+  $`n \ge 1`.
+* {forward}`MeasureTheory.Measure.posSemidef_hankel_freeCumulant_of_frequently_freeConvPow_eq`: if
+  $`\mu` is a free convolution power $`\nu^{\boxplus N}` for infinitely many $`N`, then
+  $`(\kappa_{i+j+2}(\mu))_{i,j \in \mathbb{N}}` is positive semidefinite.
+* {forward}`PositiveLinearMap.posSemidef_hankel_freeCumulant_of_frequently_exists_law_sum`: the same
+  for the free cumulants $`\kappa_{i+j+2}(a, \ldots, a)` of an element $`a` of a C⋆-algebra with a
+  positive functional, when for infinitely many $`N` the law of $`a` is the law of a sum of $`N`
+  freely independent identically distributed selfadjoint elements.
+* {forward}`TauCeti.Probability.not_frequently_exists_freeConvPow_eq_rademacherMeasure`: the
+  Rademacher law is not freely infinitely divisible, although its free convolution square is the
+  arcsine law.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 13,
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 13,
   Theorem 13.16.
 -/
 
@@ -63,9 +71,10 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℝ}
 
-/-- The rescaled moments of a compactly supported probability measure `ν` through the free
-cumulants of its power `ν^{⊞N}`, `N ≥ 1`:
-`N m_n(ν) = ∑_{π ∈ NC(n)} N⁻¹ ^ (#π - 1) ∏_{B ∈ π} κ_{|B|}(ν^{⊞N})`. -/
+/-- The rescaled moments of a compactly supported probability measure {lean}`ν` through the free
+cumulants of its power $`\nu^{\boxplus N}`, $`N \ge 1`:
+$`N m_n(\nu) = \sum_{\pi \in NC(n)} (N^{-1})^{\#\pi - 1} \prod_{B \in \pi} \kappa_{|B|}(\nu^{\boxplus N})`.
+-/
 private theorem natCast_mul_integral_pow_eq_sum {ν : Measure ℝ} [IsProbabilityMeasure ν]
     (hν : IsCompact ν.support) {N : ℕ} (hN : N ≠ 0) {n : ℕ} (hn : n ≠ 0) :
     (N : ℝ) * ∫ x, x ^ n ∂ν = ∑ π : NoncrossingPartition (univ : Finset (Fin n)),
@@ -86,9 +95,10 @@ private theorem natCast_mul_integral_pow_eq_sum {ν : Measure ℝ} [IsProbabilit
   field_simp
   ring
 
-/-- **Free cumulants as limits of moments of convolution roots.** If `ν_i` are compactly
-supported probability measures with `ν_i^{⊞N_i} = μ` and `N_i → ∞`, then the rescaled moments of
-the roots converge to the free cumulants of `μ`: `N_i m_n(ν_i) → κ_n(μ)` for `n ≥ 1`. -/
+/-- *Free cumulants as limits of moments of convolution roots.* If $`\nu_i` are compactly supported
+probability measures with $`\nu_i^{\boxplus N_i} = \mu` and $`N_i \to \infty`, then the rescaled
+moments of the roots converge to the free cumulants of {lean}`μ`:
+$`N_i m_n(\nu_i) \to \kappa_n(\mu)` for $`n \ge 1`. -/
 theorem tendsto_natCast_mul_integral_pow_of_freeConvPow_eq {ι : Type*} {l : Filter ι}
     {N : ι → ℕ} (hN : Tendsto N l atTop) {ν : ι → Measure ℝ} [∀ i, IsProbabilityMeasure (ν i)]
     (hν : ∀ i, IsCompact (ν i).support) (hνμ : ∀ i, (ν i).freeConvPow (N i) = μ) {n : ℕ}
@@ -116,13 +126,13 @@ theorem tendsto_natCast_mul_integral_pow_of_freeConvPow_eq {ι : Type*} {l : Fil
   filter_upwards [hN.eventually_ne_atTop 0] with i hi
   rw [Function.comp_apply, natCast_mul_integral_pow_eq_sum (hν i) hi hn, hνμ i]
 
-/-- **Conditional positivity of the free cumulants of freely infinitely divisible laws.** If for
-infinitely many `N` the measure `μ` is a free convolution power `ν^{⊞N}`, then the shifted Hankel
-matrix of its free cumulants, `(κ_{i+j+2}(μ))_{i,j ∈ ℕ}`, is positive semidefinite:
-`∑_{i,j} cᵢ cⱼ κ_{i+j+2}(μ) ≥ 0` for every finitely supported real `c`. This is the necessity half
-of the free Lévy–Khintchine theorem. No assumption on `ν` is needed: a positive free convolution
-power of a measure that is not a compactly supported probability measure is `0`, whose free
-cumulants `κ_n`, `n ≥ 1`, vanish. -/
+/-- *Conditional positivity of the free cumulants of freely infinitely divisible laws.* If for
+infinitely many $`N` the measure {lean}`μ` is a free convolution power $`\nu^{\boxplus N}`, then the
+shifted Hankel matrix of its free cumulants, $`(\kappa_{i+j+2}(\mu))_{i,j \in \mathbb{N}}`, is
+positive semidefinite: $`\sum_{i,j} c_i c_j \kappa_{i+j+2}(\mu) \ge 0` for every finitely supported
+real $`c`. This is the necessity half of the free Lévy–Khintchine theorem. No assumption on $`\nu`
+is needed: a positive free convolution power of a measure that is not a compactly supported
+probability measure is $`0`, whose free cumulants $`\kappa_n`, $`n \ge 1`, vanish. -/
 theorem posSemidef_hankel_freeCumulant_of_frequently_freeConvPow_eq
     (h : ∃ᶠ N in atTop, ∃ ν : Measure ℝ, ν.freeConvPow N = μ) :
     (Matrix.of fun i j : ℕ => μ.freeCumulant (i + j + 2)).PosSemidef := by
@@ -159,14 +169,14 @@ end MeasureTheory.Measure
 
 namespace PositiveLinearMap
 
-/-- **Conditional positivity of the free cumulants of freely infinitely divisible elements.** Let
-`a` be an element of a C⋆-algebra with a positive functional `φ`. If for infinitely many `N` the
-law of `a` is the law of the sum of `N` freely independent selfadjoint elements with a common law
-in some C⋆-algebra with a state, then the shifted Hankel matrix of the free cumulants of `a`,
-`(κ_{i+j+2}(a, …, a))_{i,j ∈ ℕ}`, is positive semidefinite:
-`∑_{i,j} star cᵢ * cⱼ * κ_{i+j+2}(a, …, a) ≥ 0` for every finitely supported complex `c`. The
-hypothesis forces `a` to be selfadjoint, since the law of an element that is not selfadjoint is
-`0`. -/
+/-- *Conditional positivity of the free cumulants of freely infinitely divisible elements.* Let
+{lean}`a` be an element of a C⋆-algebra with a positive functional {lean}`φ`. If for infinitely many
+$`N` the law of {lean}`a` is the law of the sum of $`N` freely independent selfadjoint elements with
+a common law in some C⋆-algebra with a state, then the shifted Hankel matrix of the free cumulants
+of {lean}`a`, $`(\kappa_{i+j+2}(a, \ldots, a))_{i,j \in \mathbb{N}}`, is positive semidefinite:
+$`\sum_{i,j} \overline{c_i} c_j \kappa_{i+j+2}(a, \ldots, a) \ge 0` for every finitely supported
+complex $`c`. The hypothesis forces {lean}`a` to be selfadjoint, since the law of an element that is
+not selfadjoint is $`0`. -/
 theorem posSemidef_hankel_freeCumulant_of_frequently_exists_law_sum {A : Type*} [CStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] (φ : A →ₚ[ℂ] ℂ) {a : A}
     (h : ∃ᶠ N in atTop, ∃ (B : Type) (_ : CStarAlgebra B) (_ : PartialOrder B)
@@ -198,10 +208,10 @@ end PositiveLinearMap
 
 namespace TauCeti.Probability
 
-/-- **The Rademacher law is not freely infinitely divisible.** The law `(δ₋₁ + δ₁) / 2` is a free
-convolution power `ν^{⊞N}` for at most finitely many `N`: its fourth free cumulant is
-`κ₄ = m₄ - 2 m₂ ^ 2 = -1 < 0`, while the free cumulants of a freely infinitely divisible law have
-`κ₄ ≥ 0`. -/
+/-- *The Rademacher law is not freely infinitely divisible.* The law $`(\delta_{-1} + \delta_1) / 2`
+is a free convolution power $`\nu^{\boxplus N}` for at most finitely many $`N`: its fourth free
+cumulant is $`\kappa_4 = m_4 - 2 m_2^2 = -1 < 0`, while the free cumulants of a freely infinitely
+divisible law have $`\kappa_4 \ge 0`. -/
 theorem not_frequently_exists_freeConvPow_eq_rademacherMeasure :
     ¬ ∃ᶠ N in atTop, ∃ ν : Measure ℝ, ν.freeConvPow N = rademacherMeasure := fun h => by
   have hκ := (Measure.posSemidef_hankel_freeCumulant_of_frequently_freeConvPow_eq h).diag_nonneg

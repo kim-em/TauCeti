@@ -9,41 +9,45 @@ public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import TauCeti.Probability.ImportanceSampling.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Probability.Moments.Sample.Mean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Importance sampling: the sample size and the Kullback–Leibler divergence
 
-Chatterjee and Diaconis showed that importance sampling of a target `p` from a proposal `q` needs
-about `exp L` samples, where `L` is the Kullback–Leibler divergence of `p` from `q`, provided the
-log-likelihood ratio `log w` of the importance weight `w = dp/dq` (`TauCeti.isWeight p q`)
-concentrates near `L`. This file proves both halves of that statement.
+Chatterjee and Diaconis showed that importance sampling of a target $`p` from a proposal $`q` needs
+about $`\exp L` samples, where $`L` is the Kullback–Leibler divergence of $`p` from $`q`, provided
+the log-likelihood ratio $`\log w` of the importance weight $`w = dp/dq` ({name}`TauCeti.isWeight`
+of $`p` and $`q`) concentrates near $`L`. This file proves both halves of that statement.
 
-* `TauCeti.integral_abs_isEstimator_sub_le`: with `n ≥ exp (L + t)` pairwise independent samples
-  of law `q`, the importance sampling estimate of `∫ f dp` has mean absolute error at most
-  `‖f‖ (exp (-t / 4) + 2 √(p {log w > L + t / 2}))`, where `‖f‖ = √(∫ f² dp)` is the norm of `f`
-  in `L²(p)`.
-* `TauCeti.measureReal_isEstimator_one_ge_le`: with only `n ≤ exp (L - t)` samples of law `q`
-  (no independence is needed), the estimate of `∫ 1 dp = 1` reaches `1 - δ` with probability at
-  most `exp (-t / 2) + p {log w ≤ L - t / 2} / (1 - δ)`.
+* {forward}`TauCeti.integral_abs_isEstimator_sub_le`: with $`n \ge \exp (L + t)` pairwise
+  independent samples of law $`q`, the importance sampling estimate of $`\int f \, dp` has mean
+  absolute error at most $`\|f\| \left(\exp(-t / 4) + 2 \sqrt{p\{\log w > L + t / 2\}}\right)`,
+  where $`\|f\| = \sqrt{\int f^2 \, dp}` is the norm of $`f` in $`L^2(p)`.
+* {forward}`TauCeti.measureReal_isEstimator_one_ge_le`: with only $`n \le \exp (L - t)` samples of
+  law $`q` (no independence is needed), the estimate of $`\int 1 \, dp = 1` reaches $`1 - \delta`
+  with probability at most $`\exp(-t / 2) + p\{\log w \le L - t / 2\} / (1 - \delta)`.
 
-Both bounds are small when `t` is large and `log w` is concentrated near `L` under `p`. The
+Both bounds are small when $`t` is large and $`\log w` is concentrated near $`L` under $`p`. The
 divergence enters only through the level at which the weight is truncated, and the two bounds hold
-with any level `a` in place of `exp (L ± t / 2)` (any real `a` in the first, any `a > 0` in the
-second): `TauCeti.integral_abs_isEstimator_sub_le_sqrt_mul` and
-`TauCeti.measureReal_isEstimator_one_ge_le_div_add`. The first rests on
-`TauCeti.integral_abs_isEstimator_sub_le_sqrt`, which bounds the mean absolute error by the root
-of the second moment `∫ f² w dp` divided by `n`.
+with any level $`a` in place of $`\exp (L \pm t / 2)` (any real $`a` in the first, any $`a > 0` in
+the second): {forward}`TauCeti.integral_abs_isEstimator_sub_le_sqrt_mul` and
+{forward}`TauCeti.measureReal_isEstimator_one_ge_le_div_add`. The first rests on
+{forward}`TauCeti.integral_abs_isEstimator_sub_le_sqrt`, which bounds the mean absolute error by the
+root of the second moment $`\int f^2 w \, dp` divided by $`n`.
 
-The first bound splits `f` at the level `{w ≤ a}`: the truncated part has variance at most
-`a ‖f‖² / n`, and each appearance of the remainder costs at most `‖f‖ √(p {w > a})` by the
-Cauchy–Schwarz inequality. Only the support condition `p.withDensity (‖f ·‖ₑ) ≪ q`, which makes
-the estimate unbiased, is assumed in place of `p ≪ q`. The second bound is a union bound on the
-event that some sampled weight is at least `a`, together with Markov's inequality for the average
-of the truncated weights.
+The first bound splits $`f` at the level $`\{w \le a\}`: the truncated part has variance at most
+$`a \|f\|^2 / n`, and each appearance of the remainder costs at most $`\|f\| \sqrt{p\{w > a\}}` by
+the Cauchy–Schwarz inequality. Only the support condition $`p` with density $`\|f\|` (via
+{name}`MeasureTheory.Measure.withDensity`) is absolutely continuous with respect to $`q`, which
+makes the estimate unbiased, is assumed in place of $`p \ll q`. The second bound is a union bound on
+the event that some sampled weight is at least $`a`, together with Markov's inequality for the
+average of the truncated weights.
 
 ## References
 
-* Sourav Chatterjee and Persi Diaconis, *The sample size required in importance sampling*,
+* Sourav Chatterjee and Persi Diaconis, _The sample size required in importance sampling_,
   Ann. Appl. Probab. 28 (2018), 1099–1135, arXiv:1511.01437, Theorem 1.1 and its proof in
   Section 4.
 -/
@@ -59,10 +63,10 @@ variable {α Ω : Type*} [MeasurableSpace α] {mΩ : MeasurableSpace Ω} {p q : 
 
 /-! ### Enough samples: the mean absolute error -/
 
-/-- **Mean absolute error from the second moment.** Under the support condition, for
-`f w ∈ L²(q)` and `n ≠ 0` pairwise independent samples of law `q`, the importance sampling estimate
-of `∫ f dp` has mean absolute error at most `√((∫ f² w dp) / n)`, where `w` is the importance
-weight `dp/dq`. -/
+/-- *Mean absolute error from the second moment.* Under the support condition, for $`f w \in L^2(q)`
+and $`n \ne 0` pairwise independent samples of law {lean}`q`, the importance sampling estimate of
+$`\int f \, dp` has mean absolute error at most $`\sqrt{\left(\int f^2 w \, dp\right) / n}`, where
+$`w` is the importance weight $`dp/dq`. -/
 theorem integral_abs_isEstimator_sub_le_sqrt [SigmaFinite p] [IsProbabilityMeasure P]
     (hX : ∀ i, HasLaw (X i) q P) (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j)
     (hf : AEStronglyMeasurable f p) (hfq : p.withDensity (‖f ·‖ₑ) ≪ q)
@@ -86,7 +90,7 @@ theorem integral_abs_isEstimator_sub_le_sqrt [SigmaFinite p] [IsProbabilityMeasu
   linarith [sq_nonneg (∫ x, f x ∂p)]
 
 /-- Splitting the integrand: the mean absolute error of the importance sampling estimate for
-`f₁ + f₂` is at most that for `f₁` plus `2 ∫ |f₂| dp`. -/
+$`f_1 + f_2` is at most that for {lean}`f₁` plus $`2 \int |f_2| \, dp`. -/
 private theorem integral_abs_isEstimator_add_sub_le [SigmaFinite p] [IsProbabilityMeasure P]
     (hX : ∀ i, HasLaw (X i) q P) {f₁ f₂ : α → ℝ} (hf₁ : Integrable f₁ p)
     (hf₂ : Integrable f₂ p) (n : ℕ) :
@@ -118,9 +122,9 @@ private theorem integral_abs_isEstimator_add_sub_le [SigmaFinite p] [IsProbabili
         have h₂ : |∫ x, f₂ x ∂p| ≤ ∫ x, |f₂ x| ∂p := abs_integral_le_integral_abs
         linarith
 
-/-- The part `f₁` of `f` where the importance weight is at most `a ≥ 0` has second moment
-`∫ f₁² w dp ≤ a ∫ f² dp`, so its importance sampling estimate has mean absolute error at most
-`√(a / n) √(∫ f² dp)`. -/
+/-- The part $`f_1` of {lean}`f` where the importance weight is at most $`a \ge 0` has second moment
+$`\int f_1^2 w \, dp \le a \int f^2 \, dp`, so its importance sampling estimate has mean absolute
+error at most $`\sqrt{a / n} \sqrt{\int f^2 \, dp}`. -/
 private theorem integral_abs_isEstimator_indicator_le_sub_le [IsFiniteMeasure p]
     [IsProbabilityMeasure P] (hX : ∀ i, HasLaw (X i) q P)
     (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j) (hf : MemLp f 2 p)
@@ -165,10 +169,11 @@ private theorem integral_abs_isEstimator_indicator_le_sub_le [IsFiniteMeasure p]
             zero_pow two_ne_zero]
           positivity
 
-/-- **Mean absolute error of importance sampling at a truncation level.** Under the support
-condition, for `f ∈ L²(p)`, `n ≠ 0` pairwise independent samples of law `q` and any level `a`, the
-importance sampling estimate of `∫ f dp` has mean absolute error at most
-`√(∫ f² dp) (√(a / n) + 2 √(p {w > a}))`, where `w` is the importance weight `dp/dq`. -/
+/-- *Mean absolute error of importance sampling at a truncation level.* Under the support condition,
+for $`f \in L^2(p)`, $`n \ne 0` pairwise independent samples of law {lean}`q` and any level
+{lean}`a`, the importance sampling estimate of $`\int f \, dp` has mean absolute error at most
+$`\sqrt{\int f^2 \, dp} \left(\sqrt{a / n} + 2 \sqrt{p\{w > a\}}\right)`, where $`w` is the
+importance weight $`dp/dq`. -/
 theorem integral_abs_isEstimator_sub_le_sqrt_mul [IsFiniteMeasure p] [IsProbabilityMeasure P]
     (hX : ∀ i, HasLaw (X i) q P) (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j)
     (hf : MemLp f 2 p) (hfq : p.withDensity (‖f ·‖ₑ) ≪ q) (a : ℝ) {n : ℕ} (hn : n ≠ 0) :
@@ -201,11 +206,12 @@ theorem integral_abs_isEstimator_sub_le_sqrt_mul [IsFiniteMeasure p] [IsProbabil
         linarith
     _ = √(∫ x, f x ^ 2 ∂p) * (√(a / n) + 2 * √(p.real s)) := by ring
 
-/-- **Enough samples (Chatterjee–Diaconis).** Let `L` be the Kullback–Leibler divergence of `p`
-from `q`, read in `ℝ`. Under the support condition, for `f ∈ L²(p)` and `n ≥ exp (L + t)` pairwise
-independent samples of law `q`, the importance sampling estimate of `∫ f dp` has mean absolute
-error at most `√(∫ f² dp) (exp (-t / 4) + 2 √(p {log w > L + t / 2}))`, where `w` is the
-importance weight `dp/dq`. -/
+/-- *Enough samples (Chatterjee–Diaconis).* Let $`L` be the Kullback–Leibler divergence of {lean}`p`
+from {lean}`q`, read in $`\mathbb{R}`. Under the support condition, for $`f \in L^2(p)` and
+$`n \ge \exp (L + t)` pairwise independent samples of law {lean}`q`, the importance sampling
+estimate of $`\int f \, dp` has mean absolute error at most
+$`\sqrt{\int f^2 \, dp} \left(\exp(-t / 4) + 2 \sqrt{p\{\log w > L + t / 2\}}\right)`, where $`w` is
+the importance weight $`dp/dq`. -/
 theorem integral_abs_isEstimator_sub_le [IsFiniteMeasure p] [IsProbabilityMeasure P]
     (hX : ∀ i, HasLaw (X i) q P) (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j)
     (hf : MemLp f 2 p) (hfq : p.withDensity (‖f ·‖ₑ) ≪ q) {t : ℝ} {n : ℕ}
@@ -227,9 +233,9 @@ theorem integral_abs_isEstimator_sub_le [IsFiniteMeasure p] [IsProbabilityMeasur
 
 /-! ### Too few samples: the estimate of the total mass -/
 
-/-- Union bound: for a probability measure `p` and a level `a > 0`, the probability that one of the
-first `n` sampled importance weights is at least `a` is at most `n / a`, by Markov's inequality
-for each weight. -/
+/-- Union bound: for a probability measure {lean}`p` and a level $`a > 0`, the probability that one
+of the first {lean}`n` sampled importance weights is at least {lean}`a` is at most $`n / a`, by
+Markov's inequality for each weight. -/
 private theorem measureReal_biUnion_le_isWeight_le [IsProbabilityMeasure p]
     (hX : ∀ i, HasLaw (X i) q P) {a : ℝ} (ha : 0 < a) (n : ℕ) :
     P.real (⋃ i ∈ range n, {ω | a ≤ isWeight p q (X i ω)}) ≤ n / a := by
@@ -248,8 +254,8 @@ private theorem measureReal_biUnion_le_isWeight_le [IsProbabilityMeasure p]
     _ = n / a := by simp [div_eq_mul_inv]
 
 /-- Markov's inequality for the average of the importance weights truncated to a measurable set
-`S`: for a finite measure `p` and `δ < 1`, the average of `n` samples is at least `1 - δ` with
-probability at most `p S / (1 - δ)`. -/
+{lean}`S`: for a finite measure {lean}`p` and $`\delta < 1`, the average of {lean}`n` samples is at
+least $`1 - \delta` with probability at most $`p S / (1 - \delta)`. -/
 private theorem measureReal_le_average_indicator_isWeight_le [IsFiniteMeasure p]
     (hX : ∀ i, HasLaw (X i) q P) {S : Set α} (hS : MeasurableSet S) {δ : ℝ} (hδ : δ < 1)
     (n : ℕ) :
@@ -272,10 +278,10 @@ private theorem measureReal_le_average_indicator_isWeight_le [IsFiniteMeasure p]
   rw [le_div_iff₀ (sub_pos.2 hδ)]
   linarith
 
-/-- **Too few samples at a truncation level.** For a probability measure `p`, `n` samples of law
-`q` (not necessarily independent), a level `a > 0` and `δ < 1`, the importance sampling estimate
-of `∫ 1 dp = 1` is at least `1 - δ` with probability at most
-`n / a + p {0 < w < a} / (1 - δ)`, where `w` is the importance weight `dp/dq`. -/
+/-- *Too few samples at a truncation level.* For a probability measure {lean}`p`, {lean}`n` samples
+of law {lean}`q` (not necessarily independent), a level $`a > 0` and $`\delta < 1`, the importance
+sampling estimate of $`\int 1 \, dp = 1` is at least $`1 - \delta` with probability at most
+$`n / a + p\{0 < w < a\} / (1 - \delta)`, where $`w` is the importance weight $`dp/dq`. -/
 theorem measureReal_isEstimator_one_ge_le_div_add [IsProbabilityMeasure p]
     [IsFiniteMeasure P] (hX : ∀ i, HasLaw (X i) q P) {a δ : ℝ} (ha : 0 < a) (hδ : δ < 1)
     (n : ℕ) :
@@ -309,11 +315,12 @@ theorem measureReal_isEstimator_one_ge_le_div_add [IsProbabilityMeasure p]
         add_le_add (measureReal_biUnion_le_isWeight_le hX ha n)
           (measureReal_le_average_indicator_isWeight_le hX hS hδ n)
 
-/-- **Too few samples (Chatterjee–Diaconis).** Let `L` be the Kullback–Leibler divergence of `p`
-from `q`, read in `ℝ`. For a probability measure `p`, `n ≤ exp (L - t)` samples of law `q` (not
-necessarily independent) and `δ < 1`, the importance sampling estimate of `∫ 1 dp = 1` is at
-least `1 - δ` with probability at most `exp (-t / 2) + p {log w ≤ L - t / 2} / (1 - δ)`, where
-`w` is the importance weight `dp/dq`. -/
+/-- *Too few samples (Chatterjee–Diaconis).* Let $`L` be the Kullback–Leibler divergence of
+{lean}`p` from {lean}`q`, read in $`\mathbb{R}`. For a probability measure {lean}`p`,
+$`n \le \exp (L - t)` samples of law {lean}`q` (not necessarily independent) and $`\delta < 1`, the
+importance sampling estimate of $`\int 1 \, dp = 1` is at least $`1 - \delta` with probability at
+most $`\exp(-t / 2) + p\{\log w \le L - t / 2\} / (1 - \delta)`, where $`w` is the importance weight
+$`dp/dq`. -/
 theorem measureReal_isEstimator_one_ge_le [IsProbabilityMeasure p] [IsFiniteMeasure P]
     (hX : ∀ i, HasLaw (X i) q P) {t δ : ℝ} (hδ : δ < 1) {n : ℕ}
     (hn : n ≤ exp ((klDiv p q).toReal - t)) :

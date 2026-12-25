@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Finance.SimpleStrategy.Basic
 public import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common trading grids
@@ -16,15 +19,18 @@ trading dates. They can nevertheless be represented by one simple strategy: sort
 and add the active positions on each successive interval. Each new position is measurable at
 the left endpoint of its interval, since every position contributing to it was chosen earlier.
 
-`simpleHolding_eq_sum_indicator_Ioc` and `simpleGains_eq_sum_mul_sub` give the holdings and
-integrals on a supplied grid. `exists_simpleHolding_simpleGains_eq_sum` constructs one grid for
-any finite family, preserving both holdings and gains against every price path. It starts at the
-bottom time, increases strictly on its finite prefix, and uses only the bottom time and input
-endpoints. Empty and reversed input intervals are allowed. The new heights are bounded pointwise
-by the sum of the original absolute heights; thus boundedness and Lᵖ control survive refinement
-without additional moment assumptions.
-`exists_simpleHolding_simpleGains_eq_sub` specializes this to the difference of two simple
-strategies on monotone grids, subtracting both their holdings and their gains.
+{forward (full := TauCeti.Finance.simpleHolding_eq_sum_indicator_Ioc)}`simpleHolding_eq_sum_indicator_Ioc`
+and {forward (full := TauCeti.Finance.simpleGains_eq_sum_mul_sub)}`simpleGains_eq_sum_mul_sub` give
+the holdings and integrals on a supplied grid.
+{forward (full := TauCeti.Finance.exists_simpleHolding_simpleGains_eq_sum)}`exists_simpleHolding_simpleGains_eq_sum`
+constructs one grid for any finite family, preserving both holdings and gains against every price
+path. It starts at the bottom time, increases strictly on its finite prefix, and uses only the
+bottom time and input endpoints. Empty and reversed input intervals are allowed. The new heights are
+bounded pointwise by the sum of the original absolute heights; thus boundedness and Lᵖ control
+survive refinement without additional moment assumptions.
+{forward (full := TauCeti.Finance.exists_simpleHolding_simpleGains_eq_sub)}`exists_simpleHolding_simpleGains_eq_sub`
+specializes this to the difference of two simple strategies on monotone grids, subtracting both
+their holdings and their gains.
 
 A finite family of elementary predictable holdings can also be refined simultaneously while
 preserving each holding and its gains separately, not just their sum. Tagging each strategy with
@@ -33,17 +39,19 @@ holding at the new right endpoints preserves its individual almost-sure uniform 
 one compare bounded elementary stochastic-integral approximations on a common grid.
 
 This bridges finite sums of predictable rectangles and finite-grid trading strategies. For simple
-strategies on nondecreasing input grids, `exists_simpleHolding_simpleGains_eq_add` and
-`exists_simpleHolding_simpleGains_eq_sub` evaluate sums and differences of elementary
-stochastic-integral approximants on one common grid before applying an isometry or energy
-estimate. All equalities are pointwise, including at trading dates, with no regularity assumption
-on the price path.
+strategies on nondecreasing input grids,
+{forward (full := TauCeti.Finance.exists_simpleHolding_simpleGains_eq_add)}`exists_simpleHolding_simpleGains_eq_add`
+and
+{forward (full := TauCeti.Finance.exists_simpleHolding_simpleGains_eq_sub)}`exists_simpleHolding_simpleGains_eq_sub`
+evaluate sums and differences of elementary stochastic-integral approximants on one common grid
+before applying an isometry or energy estimate. All equalities are pointwise, including at trading
+dates, with no regularity assumption on the price path.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, 2nd ed., Springer, 2005,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, 2nd ed., Springer, 2005,
   §II.2.
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §§3.2 and 3.5.
 -/
 

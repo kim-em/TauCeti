@@ -11,60 +11,70 @@ public import TauCeti.Probability.FreeProbability.Law.Cumulant
 public import TauCeti.Probability.Moments.Determinacy
 import TauCeti.MeasureTheory.Function.PolynomialMemLp
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal S-series of a measure
 
-For a measure `μ` on `ℝ` with nonzero mean, the **formal S-series** `S_μ` is the formal S-series
-`TauCeti.sSeries` of the variable `x` for the moment functional `p ↦ ∫ p dμ` on real polynomials.
-Writing `ψ_μ(z) = ∑_{n ≥ 1} m_n(μ) zⁿ` for the reduced moment series, where `m_n(μ) = ∫ xⁿ dμ`,
+For a measure $`\mu` on $`\mathbb{R}` with nonzero mean, the *formal S-series* $`S_{\mu}` is the
+formal S-series {name}`TauCeti.sSeries` of the variable $`x` for the moment functional
+$`p \mapsto \int p \, d\mu` on real polynomials. Writing
+$`\psi_{\mu}(z) = \sum_{n \ge 1} m_n(\mu) z^n` for the reduced moment series, where
+$`m_n(\mu) = \int x^n \, d\mu`,
 
-`S_μ(z) = (1 + z) ψ_μ⁻¹(z) / z`,
+$`S_{\mu}(z) = (1 + z) \psi_{\mu}^{-1}(z) / z`,
 
-where `ψ_μ⁻¹` is the compositional inverse of `ψ_μ`. The definition only uses the Bochner integrals
-`∫ xⁿ dμ`, which are `0` for nonintegrable powers, so `S_μ` has this moment interpretation only when
-`μ` has finite moments of all orders. When `μ` is compactly supported, `ψ_μ` is the Taylor series
-at `0` of `z ↦ ∫ z x / (1 - z x) dμ(x)`, and `S_μ` is the Taylor series at `0` of the S-transform
-of `μ`. This file treats the formal series only: no convergence is asserted.
+where $`\psi_{\mu}^{-1}` is the compositional inverse of $`\psi_{\mu}`. The definition only uses the
+Bochner integrals $`\int x^n \, d\mu`, which are $`0` for nonintegrable powers, so $`S_{\mu}` has
+this moment interpretation only when $`\mu` has finite moments of all orders. When $`\mu` is
+compactly supported, $`\psi_{\mu}` is the Taylor series at $`0` of
+$`z \mapsto \int z x / (1 - z x) \, d\mu(x)`, and $`S_{\mu}` is the Taylor series at $`0` of the
+S-transform of $`\mu`. This file treats the formal series only: no convergence is asserted.
 
-For an element `a` of a C⋆-algebra with a positive functional `φ`, whose law `μ_a` has nonzero
-mean, the S-series of `μ_a` is the S-series of `a` for `φ`. So, when `φ` is a state (`φ 1 = 1`),
-multiplicativity of S-series on free variables shows that the S-series of a product `a b` of free
-elements whose laws have nonzero means is the product `S_{μ_a} S_{μ_b}`.
-For a state, freeness also makes the moments of `a b a` those of `a² b`, so the law of `a b a` has
-S-series `S_{μ_{a²}} S_{μ_b}`: for `a = p^(1/2)` with `p ≥ 0` this is the multiplicativity
-`S_{μ ⊠ ν} = S_μ S_ν` of S-series under free multiplicative convolution.
-Among probability measures with nonzero mean the S-series determines every moment-determinate
-measure, for instance every compactly supported one. It is
-computed for point masses, `S_{δ_c} = c⁻¹`, and for dilations, `S_{μ ∘ (c ·)⁻¹} = c⁻¹ S_μ`. The
-S-series of the Marchenko–Pastur laws is computed in
-`TauCeti.Probability.Distributions.MarchenkoPastur.SSeries`.
+For an element $`a` of a C⋆-algebra with a positive functional $`\varphi`, whose law $`\mu_a` has
+nonzero mean, the S-series of $`\mu_a` is the S-series of $`a` for $`\varphi`. So, when $`\varphi`
+is a state ($`\varphi 1 = 1`), multiplicativity of S-series on free variables shows that the
+S-series of a product $`a b` of free elements whose laws have nonzero means is the product
+$`S_{\mu_a} S_{\mu_b}`. For a state, freeness also makes the moments of $`a b a` those of $`a^2 b`,
+so the law of $`a b a` has S-series $`S_{\mu_{a^2}} S_{\mu_b}`: for $`a = p^{1/2}` with $`p \ge 0`
+this is the multiplicativity $`S_{\mu \boxtimes \nu} = S_{\mu} S_{\nu}` of S-series under free
+multiplicative convolution. Among probability measures with nonzero mean the S-series determines
+every moment-determinate measure, for instance every compactly supported one. It is computed for
+point masses, $`S_{\delta_c} = c^{-1}`, and for dilations,
+$`S_{\mu \circ (c \cdot)^{-1}} = c^{-1} S_{\mu}`. The S-series of the Marchenko–Pastur laws is
+computed in {module -checked}`TauCeti.Probability.Distributions.MarchenkoPastur.SSeries`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.sSeries μ hμ`: the formal S-series `S_μ` of a measure `μ` on `ℝ` with
-  nonzero mean.
+* {forward}`MeasureTheory.Measure.sSeries`: the formal S-series $`S_{\mu}` of a measure $`\mu` on
+  $`\mathbb{R}` with nonzero mean.
 
 ## Main results
 
-* `MeasureTheory.Measure.sSeries_eq_one_add_X_mul_boxedSSeries`: the moment expression
-  `S_μ = (1 + X) · M_μ.boxedSSeries` for the moment series `M_μ = ∑ m_n(μ) Xⁿ`.
-* `MeasureTheory.Measure.eq_sSeries_iff`: `X S_μ` is the compositional inverse of the reduced free
-  cumulant series `∑_{n ≥ 1} κ_n(μ) Xⁿ`.
-* `MeasureTheory.Measure.ext_of_sSeries_eq`: a measure with nonzero mean, the same total mass
-  and the same S-series as a moment-determinate measure `ν` is `ν`.
-* `PositiveLinearMap.map_ofReal_sSeries_law`: the S-series of the law `μ_a` is that of `a`.
-* `TauCeti.IsFreelyIndependentElements.sSeries_mul_eq_map_sSeries_law_mul`: for `a` and `b` free
-  for a state `φ` (`φ 1 = 1`), whose laws have nonzero means, `S_{ab} = S_{μ_a} S_{μ_b}`.
-* `TauCeti.IsFreelyIndependentElements.sSeries_law_mul_mul`: for `a` and `b` free for a state `φ`,
-  with `a` selfadjoint, `S_{μ_{a b a}} = S_{μ_{a²}} S_{μ_b}`.
-* `MeasureTheory.Measure.sSeries_dirac` and `MeasureTheory.Measure.sSeries_map_const_mul`:
-  `S_{δ_c} = c⁻¹` and `S_{μ ∘ (c ·)⁻¹} = c⁻¹ S_μ`.
+* {forward}`MeasureTheory.Measure.sSeries_eq_one_add_X_mul_boxedSSeries`: the moment expression
+  $`S_{\mu} = (1 + X)` times the {name}`PowerSeries.boxedSSeries` of $`M_{\mu}` for the moment
+  series $`M_{\mu} = \sum m_n(\mu) X^n`.
+* {forward}`MeasureTheory.Measure.eq_sSeries_iff`: $`X S_{\mu}` is the compositional inverse of the
+  reduced free cumulant series $`\sum_{n \ge 1} \kappa_n(\mu) X^n`.
+* {forward}`MeasureTheory.Measure.ext_of_sSeries_eq`: a measure with nonzero mean, the same total
+  mass and the same S-series as a moment-determinate measure $`\nu` is $`\nu`.
+* {forward}`PositiveLinearMap.map_ofReal_sSeries_law`: the S-series of the law $`\mu_a` is that of
+  $`a`.
+* {forward}`TauCeti.IsFreelyIndependentElements.sSeries_mul_eq_map_sSeries_law_mul`: for $`a` and
+  $`b` free for a state $`\varphi` ($`\varphi 1 = 1`), whose laws have nonzero means,
+  $`S_{ab} = S_{\mu_a} S_{\mu_b}`.
+* {forward}`TauCeti.IsFreelyIndependentElements.sSeries_law_mul_mul`: for $`a` and $`b` free for a
+  state $`\varphi`, with $`a` selfadjoint, $`S_{\mu_{a b a}} = S_{\mu_{a^2}} S_{\mu_b}`.
+* {forward}`MeasureTheory.Measure.sSeries_dirac` and
+  {forward}`MeasureTheory.Measure.sSeries_map_const_mul`: $`S_{\delta_c} = c^{-1}` and
+  $`S_{\mu \circ (c \cdot)^{-1}} = c^{-1} S_{\mu}`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 18.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §3.6.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 18.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §3.6.
 -/
 
 public section
@@ -78,12 +88,13 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℝ)
 
-/-- The **formal S-series** `S_μ` of a measure `μ` on `ℝ` with nonzero mean: the formal S-series
-`TauCeti.sSeries` of the variable `x` for the moment functional `p ↦ ∫ p dμ` on real polynomials,
-that is `S_μ(z) = (1 + z) ψ_μ⁻¹(z) / z` for the reduced moment series
-`ψ_μ(z) = ∑_{n ≥ 1} (∫ xⁿ dμ) zⁿ` and its compositional inverse `ψ_μ⁻¹`. A nonintegrable power
-`xⁿ` contributes the Bochner integral `0`, so this is the S-series of the moments of `μ` only when
-`μ` has finite moments of all orders. -/
+/-- The *formal S-series* $`S_{\mu}` of a measure {lean}`μ` on $`\mathbb{R}` with nonzero mean: the
+formal S-series {name}`TauCeti.sSeries` of the variable $`x` for the moment functional
+$`p \mapsto \int p \, d\mu` on real polynomials, that is
+$`S_{\mu}(z) = (1 + z) \psi_{\mu}^{-1}(z) / z` for the reduced moment series
+$`\psi_{\mu}(z) = \sum_{n \ge 1} \left(\int x^n \, d\mu\right) z^n` and its compositional inverse
+$`\psi_{\mu}^{-1}`. A nonintegrable power $`x^n` contributes the Bochner integral $`0`, so this is
+the S-series of the moments of {lean}`μ` only when {lean}`μ` has finite moments of all orders. -/
 def sSeries (hμ : ∫ x, x ∂μ ≠ 0) : ℝ⟦X⟧ :=
   TauCeti.sSeries (fun p : ℝ[X] => ∫ x, p.eval x ∂μ) Polynomial.X (by simpa using hμ.isUnit)
 
@@ -97,14 +108,16 @@ theorem constantCoeff_sSeries (hμ : ∫ x, x ∂μ ≠ 0) :
     constantCoeff (μ.sSeries hμ) = (∫ x, x ∂μ)⁻¹ := by
   simp [sSeries_def, Ring.inverse_eq_inv']
 
-/-- The S-series of a measure with nonzero mean is a unit of `ℝ⟦X⟧`. -/
+/-- The S-series of a measure with nonzero mean is a unit of {lean}`ℝ⟦X⟧`. -/
 @[simp]
 theorem isUnit_sSeries (hμ : ∫ x, x ∂μ ≠ 0) : IsUnit (μ.sSeries hμ) :=
   TauCeti.isUnit_sSeries _ _ _
 
-/-- **Moment expression of the S-series.** For a measure `μ` with nonzero mean,
-`S_μ = (1 + X) · M_μ.boxedSSeries`, where `M_μ = ∑_n m_n(μ) Xⁿ` is the moment series of `μ` and
-`X · M_μ.boxedSSeries` is the compositional inverse of `M_μ - m_0(μ)`. -/
+/-- *Moment expression of the S-series.* For a measure {lean}`μ` with nonzero mean,
+$`S_{\mu} = (1 + X)` times the {name}`PowerSeries.boxedSSeries` of $`M_{\mu}`, where
+$`M_{\mu} = \sum_n m_n(\mu) X^n` is the moment series of {lean}`μ` and $`X` times the
+{name}`PowerSeries.boxedSSeries` of $`M_{\mu}` is the compositional inverse of
+$`M_{\mu} - m_0(\mu)`. -/
 theorem sSeries_eq_one_add_X_mul_boxedSSeries (hμ : ∫ x, x ∂μ ≠ 0) :
     μ.sSeries hμ =
       (1 + X) * (PowerSeries.mk fun n => ∫ x, x ^ n ∂μ).boxedSSeries
@@ -113,9 +126,9 @@ theorem sSeries_eq_one_add_X_mul_boxedSSeries (hμ : ∫ x, x ∂μ ≠ 0) :
   congr 1
   exact boxedSSeries_congr _ _ fun k _ => by rw [momentSeries_eq_mk]
 
-/-- **Free cumulant characterization of the S-series.** For a measure `μ` with nonzero mean, a
-series `S` is the S-series of `μ` exactly when `X S` is a right compositional inverse of the
-reduced free cumulant series `∑_{n ≥ 1} κ_n(μ) Xⁿ`. -/
+/-- *Free cumulant characterization of the S-series.* For a measure {lean}`μ` with nonzero mean, a
+series {lean}`S` is the S-series of {lean}`μ` exactly when {lean}`X * S` is a right compositional
+inverse of the reduced free cumulant series $`\sum_{n \ge 1} \kappa_n(\mu) X^n`. -/
 theorem eq_sSeries_iff (hμ : ∫ x, x ∂μ ≠ 0) {S : ℝ⟦X⟧} :
     S = μ.sSeries hμ ↔ (PowerSeries.mk (μ.freeCumulant ·) - 1).subst (X * S) = X := by
   -- Both sides only involve the moments of positive degree, so we may pass to the moment
@@ -136,12 +149,12 @@ theorem eq_sSeries_iff (hμ : ∫ x, x ∂μ ≠ 0) {S : ℝ⟦X⟧} :
     rw [coeff_mk, coeff_freeCumulantSeries_eq_freeCumulant]
   rw [hS, TauCeti.eq_sSeries_iff _ (by simp [φ]), hC]
 
-/-- **The S-series determines moment-determinate laws.** A measure on `ℝ` with nonzero mean, the
-same total mass as a moment-determinate measure `ν`, for instance a compactly supported probability
-measure, and the same S-series as `ν`, is `ν`. The S-series only sees the moments of positive
-degree, and the total mass supplies the moment of degree `0`. The moments are then those of `ν`,
-and in particular finite: a nonintegrable even power would have Bochner integral `0`, whereas the
-even moments of `ν` are positive. -/
+/-- *The S-series determines moment-determinate laws.* A measure on $`\mathbb{R}` with nonzero mean,
+the same total mass as a moment-determinate measure {lean}`ν`, for instance a compactly supported
+probability measure, and the same S-series as {lean}`ν`, is {lean}`ν`. The S-series only sees the
+moments of positive degree, and the total mass supplies the moment of degree $`0`. The moments are
+then those of {lean}`ν`, and in particular finite: a nonintegrable even power would have Bochner
+integral $`0`, whereas the even moments of {lean}`ν` are positive. -/
 theorem ext_of_sSeries_eq {μ ν : Measure ℝ} (hν : ν.IsMomentDeterminate)
     (hmass : μ Set.univ = ν Set.univ) (hμ₀ : ∫ x, x ∂μ ≠ 0) (hν₀ : ∫ x, x ∂ν ≠ 0)
     (h : μ.sSeries hμ₀ = ν.sSeries hν₀) : μ = ν := by
@@ -153,15 +166,15 @@ theorem ext_of_sSeries_eq {μ ν : Measure ℝ} (hν : ν.IsMomentDeterminate)
   exact hν.eq_of_forall_integral_pow_eq (TauCeti.integrable_pow_of_forall_integral_pow_eq
     hν.integrable_pow (fun h0 => hν₀ (integral_eq_zero_of_ae h0)) hmom) hmom
 
-/-- **The S-series of a point mass.** For `c ≠ 0`, `S_{δ_c} = c⁻¹`. -/
+/-- *The S-series of a point mass.* For $`c \ne 0`, $`S_{\delta_c} = c^{-1}`. -/
 @[simp]
 theorem sSeries_dirac {c : ℝ} (hc : ∫ x, x ∂(dirac c) ≠ 0) : (dirac c).sSeries hc = C c⁻¹ := by
   have hc' : IsUnit c := by simpa using hc
   rw [sSeries_def, TauCeti.sSeries_congr _ _ (by simpa using hc') (momentSeries_dirac c),
     TauCeti.sSeries_algebraMap (by simp) c hc', Ring.inverse_eq_inv']
 
-/-- **The S-series of a dilation.** Dilating a measure of nonzero mean by a scalar `c ≠ 0`
-divides its S-series by `c`: `S_{μ ∘ (c ·)⁻¹} = c⁻¹ S_μ`. -/
+/-- *The S-series of a dilation.* Dilating a measure of nonzero mean by a scalar $`c \ne 0`
+divides its S-series by {lean}`c`: $`S_{\mu \circ (c \cdot)^{-1}} = c^{-1} S_{\mu}`. -/
 theorem sSeries_map_const_mul (hμ : ∫ x, x ∂μ ≠ 0) {c : ℝ}
     (hc : c ≠ 0) :
     (μ.map (c * ·)).sSeries (by
@@ -182,10 +195,10 @@ namespace PositiveLinearMap
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (φ : A →ₚ[ℂ] ℂ)
   {a : A}
 
-/-- **The S-series of a law is the S-series of its realizations.** For an element `a` of a
-C⋆-algebra with a positive functional `φ`, whose law `μ_a` has nonzero mean (so that `a` is
-selfadjoint), the S-series of `μ_a`, with coefficients taken in `ℂ`, is the S-series of `a` for
-`φ`. -/
+/-- *The S-series of a law is the S-series of its realizations.* For an element {lean}`a` of a
+C⋆-algebra with a positive functional {lean}`φ`, whose law $`\mu_a` has nonzero mean (so that
+{lean}`a` is selfadjoint), the S-series of $`\mu_a`, with coefficients taken in $`\mathbb{C}`, is
+the S-series of {lean}`a` for {lean}`φ`. -/
 theorem map_ofReal_sSeries_law (h : ∫ x, x ∂(law φ a) ≠ 0) :
     ((law φ a).sSeries h).map Complex.ofRealHom = TauCeti.sSeries φ.toLinearMap a
       (by simpa using isUnit_apply_of_integral_id_law_ne_zero φ h) := by
@@ -201,10 +214,10 @@ end PositiveLinearMap
 
 namespace TauCeti.IsFreelyIndependentElements
 
-/-- **The S-series of a product of free elements.** If `c i` and `c j`, for `i ≠ j`, are members
-of a freely independent family for a state `φ` on a C⋆-algebra, and their laws have nonzero means
-(so that they are selfadjoint), then the S-series of `c i * c j` is the product
-`S_{μ_{c i}} S_{μ_{c j}}` of the S-series of their laws. -/
+/-- *The S-series of a product of free elements.* If {lean}`c i` and {lean}`c j`, for $`i \ne j`,
+are members of a freely independent family for a state {lean}`φ` on a C⋆-algebra, and their laws
+have nonzero means (so that they are selfadjoint), then the S-series of {lean}`c i * c j` is the
+product $`S_{\mu_{c(i)}} S_{\mu_{c(j)}}` of the S-series of their laws. -/
 theorem sSeries_mul_eq_map_sSeries_law_mul {ι A : Type*} [CStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] {φ : A →ₚ[ℂ] ℂ} {c : ι → A}
     (h : IsFreelyIndependentElements φ.toLinearMap c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j)
@@ -216,12 +229,13 @@ theorem sSeries_mul_eq_map_sSeries_law_mul {ι A : Type*} [CStarAlgebra A] [Part
   rw [map_mul, map_ofReal_sSeries_law φ hmi, map_ofReal_sSeries_law φ hmj]
   exact h.sSeries_mul (by simpa using hφ) hij _ _
 
-/-- **The S-series of a free multiplicative convolution.** If `c i` and `c j`, for `i ≠ j`, are
-members of a freely independent family for a state `φ` on a C⋆-algebra, `c i` is selfadjoint, and
-the laws of `c i ^ 2` and `c j` have nonzero means, then
-`S_{μ_{c i * c j * c i}} = S_{μ_{c i ^ 2}} S_{μ_{c j}}`. When `c i = a ^ (1 / 2)` for some `a ≥ 0`,
-the law of `c i * c j * c i` is the free multiplicative convolution `μ_a ⊠ μ_{c j}`, so this is
-the multiplicativity `S_{μ ⊠ ν} = S_μ S_ν` of S-series. -/
+/-- *The S-series of a free multiplicative convolution.* If {lean}`c i` and {lean}`c j`, for
+$`i \ne j`, are members of a freely independent family for a state {lean}`φ` on a C⋆-algebra,
+{lean}`c i` is selfadjoint, and the laws of {lean}`c i ^ 2` and {lean}`c j` have nonzero means, then
+$`S_{\mu_{c(i) c(j) c(i)}} = S_{\mu_{c(i)^2}} S_{\mu_{c(j)}}`. When $`c i = a^{1 / 2}` for some
+$`a \ge 0`, the law of {lean}`c i * c j * c i` is the free multiplicative convolution
+$`\mu_a \boxtimes \mu_{c j}`, so this is the multiplicativity
+$`S_{\mu \boxtimes \nu} = S_{\mu} S_{\nu}` of S-series. -/
 theorem sSeries_law_mul_mul {ι A : Type*} [CStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] {φ : A →ₚ[ℂ] ℂ} {c : ι → A}
     (h : IsFreelyIndependentElements φ.toLinearMap c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j)

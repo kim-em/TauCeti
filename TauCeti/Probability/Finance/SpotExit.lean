@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Probability.Process.ExitExhaustion
 public import TauCeti.Probability.BrownianMotion.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expanding spot-domain exits
 
-`TauCeti.Probability.spotExitTime S n` is the first exit of the asset process `S` from
-`(1 / (n + 1), n + 1)`. These times increase with `n` and tend to infinity along every
-strictly positive continuous path. In particular, they exhaust every finite horizon almost
-surely for geometric Brownian motion with positive initial spot, including zero volatility.
+{forward_lean}`TauCeti.Probability.spotExitTime S n` is the first exit of the asset process $`S`
+from $`(1 / (n + 1), n + 1)`. These times increase with $`n` and tend to infinity along every
+strictly positive continuous path. In particular, they exhaust every finite horizon almost surely
+for geometric Brownian motion with positive initial spot, including zero volatility.
 
 The result supplies the pathwise exhaustion needed when removing bounded-spot localization
 from pricing identities. No stochastic integral or stopped pricing identity is asserted.
@@ -23,7 +26,7 @@ almost-sure continuity alone is not used to claim literal stopping on a raw filt
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §6.4, for localization in the Black–Scholes pricing argument.
 -/
 
@@ -38,12 +41,12 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {S : ℝ≥0 → Ω → ℝ} {ω : Ω}
 
-/-- The first exit of a spot process from `(1 / (n + 1), n + 1)`, with infinity when there
+/-- The first exit of a spot process from $`(1 / (n + 1), n + 1)`, with infinity when there
 is no exit. The index shift avoids a zero denominator. -/
 def spotExitTime (S : ℝ≥0 → Ω → ℝ) (n : ℕ) : Ω → WithTop ℝ≥0 :=
   fun ω ↦ Function.hittingAfter (S · ω) (Ioo ((n + 1 : ℝ)⁻¹) (n + 1))ᶜ 0
 
-/-- `spotExitTime` is the native first hitting time of the complement of the spot domain. -/
+/-- {name}`spotExitTime` is the native first hitting time of the complement of the spot domain. -/
 theorem spotExitTime_def (S : ℝ≥0 → Ω → ℝ) (n : ℕ) :
     spotExitTime S n = fun ω ↦ Function.hittingAfter (S · ω) (Ioo ((n + 1 : ℝ)⁻¹) (n + 1))ᶜ 0 :=
       (rfl)

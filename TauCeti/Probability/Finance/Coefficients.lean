@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Process.TimeAverage
 
+set_option doc.verso true
+
 /-!
 # Predictable representatives of nondegenerate market coefficients
 
@@ -27,12 +29,12 @@ modification or indistinguishability statement. Bounds outside the declared hori
 only the selected representatives, not the original coefficients.
 
 The representative construction uses
-`MeasureTheory.IsStronglyProgressive.exists_isStronglyPredictable_ae_prod`.
+{name}`MeasureTheory.IsStronglyProgressive.exists_isStronglyPredictable_ae_prod`.
 No stochastic integral or change of measure is constructed here.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2, for the drift/volatility/market-price-of-risk identity.
 -/
 
@@ -51,9 +53,9 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
 
 /-- Progressive market coefficients with uniformly nonzero bounded volatility and bounded
 market price of risk have predictable representatives satisfying these bounds everywhere.
-The selected market price of risk is the actual quotient `(μ' - r) / σ'`, not independent
+The selected market price of risk is the actual quotient $`(\mu' - r) / \sigma'`, not independent
 auxiliary data. Both coefficients, and hence that quotient, agree with their originals
-for time-product almost every point on `(0,T]`. The rate need only be Borel measurable. -/
+for time-product almost every point on $`(0,T]`. The rate need only be Borel measurable. -/
 theorem exists_isStronglyPredictable_marketCoefficients
     (hμ : IsStronglyProgressive ℱ μ) (hσ : IsStronglyProgressive ℱ σ)
     (hr : Measurable r) (hδ : 0 < δ) (hδC : δ ≤ C) (hK : 0 ≤ K)

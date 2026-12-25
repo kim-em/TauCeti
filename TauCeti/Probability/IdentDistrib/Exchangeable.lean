@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Probability.IdentDistrib.Borel
 
+set_option doc.verso true
+
 /-!
 # Conditional symmetry of exchangeable differences
 
-If the pairs `(f, g)` and `(g, f)` have the same conditional law given a past σ-algebra,
-they still have the same conditional law after revealing `f + g`. In particular `f - g`
+If the pairs $`(f, g)` and $`(g, f)` have the same conditional law given a past σ-algebra,
+they still have the same conditional law after revealing $`f + g`. In particular $`f - g`
 is conditionally symmetric given the past and the sum. Its integral on every event of
 this enlarged σ-algebra vanishes, and its conditional expectation is zero.
 
@@ -26,7 +28,7 @@ by restricting to essentially separable ranges, so nonseparable Banach spaces ar
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, Theorems 4.4.9–4.4.14, pp. 324–328.
 -/
 

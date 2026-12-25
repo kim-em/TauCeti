@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Independence.Conditional
 import Mathlib.Probability.Kernel.CondDistrib
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence under a pushforward
@@ -23,8 +26,8 @@ its disintegration along the conditioning function.
 
 ## Main results
 
-* `ProbabilityTheory.indepFun_map_iff_comp`
-* `ProbabilityTheory.condIndepFun_map_iff_comp`
+* {forward}`ProbabilityTheory.indepFun_map_iff_comp`
+* {forward}`ProbabilityTheory.condIndepFun_map_iff_comp`
 -/
 
 public section
@@ -59,10 +62,10 @@ section Conditional
 variable {β' : Type*} [MeasurableSpace β'] [StandardBorelSpace Ω] [StandardBorelSpace Ω']
   [StandardBorelSpace β] [Nonempty β] [StandardBorelSpace β'] [Nonempty β'] [IsFiniteMeasure μ]
 
-/-- **Conditional independence under an image measure.** Random variables `X` and `Y` on `Ω'`
-are conditionally independent given `W` under the image `μ.map g` exactly when `X ∘ g` and
-`Y ∘ g` are conditionally independent given `W ∘ g` under `μ`: both statements only see the joint
-law of `(W ∘ g, X ∘ g, Y ∘ g)` under `μ`. -/
+/-- *Conditional independence under an image measure.* Random variables {lean}`X` and {lean}`Y` on
+{lean}`Ω'` are conditionally independent given {lean}`W` under the image {lean}`μ.map g` exactly
+when $`X \circ g` and $`Y \circ g` are conditionally independent given $`W \circ g` under {lean}`μ`:
+both statements only see the joint law of $`(W \circ g, X \circ g, Y \circ g)` under {lean}`μ`. -/
 theorem condIndepFun_map_iff_comp {g : Ω → Ω'} (hg : Measurable g) {X : Ω' → β} {Y : Ω' → β'}
     {W : Ω' → γ} (hX : Measurable X) (hY : Measurable Y) (hW : Measurable W) :
     X ⟂ᵢ[W, hW; μ.map g] Y ↔ (X ∘ g) ⟂ᵢ[W ∘ g, hW.comp hg; μ] (Y ∘ g) := by

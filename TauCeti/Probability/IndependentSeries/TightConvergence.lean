@@ -11,6 +11,8 @@ public import TauCeti.Probability.IndependentSeries.Reflection
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.MeasureTheory.Function.AlmostCompactRange
 
+set_option doc.verso true
+
 /-!
 # Scalar convergence of symmetric series
 
@@ -21,15 +23,15 @@ functional.
 
 The normed target need not be complete or separable. Passing to the completion gives tightness
 of the specified limit law. The reflected-limit identity
-`ProbabilityTheory.iIndepFun.reflected_limit_law` supplies uniform tightness of the errors,
-and `MeasureTheory.IsTightMeasureSet.tendstoInMeasure_iff_dual` upgrades the scalar tests.
+{name}`ProbabilityTheory.iIndepFun.reflected_limit_law` supplies uniform tightness of the errors,
+and {name}`MeasureTheory.IsTightMeasureSet.tendstoInMeasure_iff_dual` upgrades the scalar tests.
 This gives the convergence-in-measure step in the Itô–Nisio theorem.
 
 ## References
 
 * K. Itô and M. Nisio, *On the convergence of sums of independent Banach space valued
-  random variables*, Osaka J. Math. **5** (1968), 35–48, Theorem 4.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+  random variables*, Osaka J. Math. *5* (1968), 35–48, Theorem 4.1.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 6.4.5.
 -/
 

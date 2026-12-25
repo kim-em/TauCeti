@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Probability.HiddenMarkovModel.WordProb
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence of hidden Markov models is decided by short words
 
-Two hidden Markov models `M : HMM S Y` and `M' : HMM S' Y` on finite state spaces with `r` and
-`r'` states have the same law of observations, that is, the same likelihood at every horizon
-along every observation sequence, as soon as their likelihoods agree at all horizons up to
-`r + r' - 2` (`likelihood_eq_of_forall_le`). In terms of word probabilities: they have the same
-word probabilities as soon as these agree on the words of length at most `r + r' - 1`
-(`wordProb_eq_of_forall_length_le`).
+Two hidden Markov models $`M : \operatorname{HMM}(S, Y)` and $`M' : \operatorname{HMM}(S', Y)` on
+finite state spaces with $`r` and $`r'` states have the same law of observations, that is, the same
+likelihood at every horizon along every observation sequence, as soon as their likelihoods agree at
+all horizons up to $`r + r' - 2`
+({forward (full := TauCeti.HMM.likelihood_eq_of_forall_le)}`likelihood_eq_of_forall_le`). In terms
+of word probabilities: they have the same word probabilities as soon as these agree on the words of
+length at most $`r + r' - 1`
+({forward (full := TauCeti.HMM.wordProb_eq_of_forall_length_le)}`wordProb_eq_of_forall_length_le`).
 
-The proof is linear algebra on the pairs `Γ u` of real prefix densities of a word `u` under the two
-models, in `(S → ℝ) × (S' → ℝ)`. Appending a letter acts on these pairs by a linear map, and the
-linear form `φ (g, g') = ∑ g - ∑ g'` sends `Γ u` to the difference of the word probabilities of
-`u`. The spans `U k` of the `Γ u` with `u.length ≤ k` increase with `k`; once two consecutive spans
-agree, all later spans agree. Under the hypothesis the spans up to `U (r + r' - 1)` lie in the
-kernel of `φ`, of dimension `r + r' - 1`, while `U 0` is a line, so two consecutive spans among
-them agree, and all `Γ u` lie in the kernel.
+The proof is linear algebra on the pairs $`\Gamma u` of real prefix densities of a word $`u` under
+the two models, in $`(S \to \mathbb{R}) \times (S' \to \mathbb{R})`. Appending a letter acts on
+these pairs by a linear map, and the linear form $`\varphi(g, g') = \sum g - \sum g'` sends
+$`\Gamma u` to the difference of the word probabilities of $`u`. The spans $`U(k)` of the
+$`\Gamma u` with $`\operatorname{length}(u) \le k` increase with $`k`; once two consecutive spans
+agree, all later spans agree. Under the hypothesis the spans up to $`U(r + r' - 1)` lie in the
+kernel of $`\varphi`, of dimension $`r + r' - 1`, while $`U(0)` is a line, so two consecutive spans
+among them agree, and all $`\Gamma u` lie in the kernel.
 
 ## Main statements
 
-* `TauCeti.HMM.wordProb_eq_of_forall_length_le`: two models on `r` and `r'` states with the same
-  word probabilities on the words of length at most `r + r' - 1` have the same word
+* {forward}`TauCeti.HMM.wordProb_eq_of_forall_length_le`: two models on $`r` and $`r'` states with
+  the same word probabilities on the words of length at most $`r + r' - 1` have the same word
   probabilities.
-* `TauCeti.HMM.likelihood_eq_of_forall_le`: two models on `r` and `r'` states whose likelihoods
-  agree at all horizons up to `r + r' - 2` agree at all horizons.
+* {forward}`TauCeti.HMM.likelihood_eq_of_forall_le`: two models on $`r` and $`r'` states whose
+  likelihoods agree at all horizons up to $`r + r' - 2` agree at all horizons.
 
 ## References
 
-* A. Paz, *Introduction to probabilistic automata*, Academic Press, 1971, Chapter 1.
+* A. Paz, _Introduction to probabilistic automata_, Academic Press, 1971, Chapter 1.
 * E. S. Allman, C. Matias and J. A. Rhodes, *Identifiability of parameters in latent structure
-  models with many observed variables*, Ann. Statist. **37** (2009), Section 6.1.
+  models with many observed variables*, Ann. Statist. *37* (2009), Section 6.1.
 * U. Faigle and A. Schönhuth, *Efficient tests for equivalence of hidden Markov processes and
-  quantum random walks*, IEEE Trans. Inform. Theory **57** (2011), Section 2.
+  quantum random walks*, IEEE Trans. Inform. Theory *57* (2011), Section 2.
 * M. Zubia and N. Jansen, *On the computational complexity of hidden Markov model
   identification*, arXiv:2610.09104 (2026), Section 4.
 -/
@@ -64,11 +70,12 @@ section PrefixVec
 
 variable [Fintype S] (M : HMM S Y)
 
-/-- The real prefix density of the word `u`. -/
+/-- The real prefix density of the word {lean}`u`. -/
 private def prefixVec (u : List Y) : S → ℝ :=
   fun s ↦ (M.prefixDensity u s).toReal
 
-/-- The real matrix of the letter `a`: `(s, s') ↦ dens s a * trans s s'`. -/
+/-- The real matrix of the letter {lean}`a`:
+{lean}`fun s s' ↦ (M.dens s a : ℝ) * (M.trans s s').toReal`. -/
 private def letterMatrix (a : Y) : Matrix S S ℝ :=
   Matrix.of fun s s' ↦ (M.dens s a : ℝ) * (M.trans s s').toReal
 
@@ -102,7 +109,7 @@ private def prefixPair (u : List Y) : (S → ℝ) × (S' → ℝ) :=
 private def letterMap (a : Y) : ((S → ℝ) × (S' → ℝ)) →ₗ[ℝ] (S → ℝ) × (S' → ℝ) :=
   (M.letterMatrix a).vecMulLinear.prodMap (M'.letterMatrix a).vecMulLinear
 
-/-- The letter `a` maps the pair of prefix vectors of `u` to that of `u ++ [a]`. -/
+/-- The letter {lean}`a` maps the pair of prefix vectors of {lean}`u` to that of $`u ++ [a]`. -/
 private theorem letterMap_prefixPair (u : List Y) (a : Y) :
     letterMap M M' a (prefixPair M M' u) = prefixPair M M' (u ++ [a]) := by
   simp [letterMap, prefixPair, prefixVec_concat]
@@ -115,36 +122,36 @@ private def massDiff : ((S → ℝ) × (S' → ℝ)) →ₗ[ℝ] ℝ where
   map_smul' c g := by simp only [Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_eq_mul,
     ← Finset.mul_sum, RingHom.id_apply]; ring
 
-/-- `massDiff` sends the pair of prefix vectors of a word to the difference of its two word
+/-- {name}`massDiff` sends the pair of prefix vectors of a word to the difference of its two word
 probabilities. -/
 private theorem massDiff_prefixPair (u : List Y) :
     massDiff (prefixPair M M' u) = (M.wordProb u).toReal - (M'.wordProb u).toReal := by
   simp [massDiff, prefixPair, sum_prefixVec]
 
-/-- The span of the pairs of prefix vectors of the words of length at most `k`. -/
+/-- The span of the pairs of prefix vectors of the words of length at most {lean}`k`. -/
 private def prefixSpan (k : ℕ) : Submodule ℝ ((S → ℝ) × (S' → ℝ)) :=
   Submodule.span ℝ (prefixPair M M' '' {u | u.length ≤ k})
 
 omit [Fintype S] [Fintype S'] in
-/-- The pair of prefix vectors of a word of length at most `k` lies in `U k`. -/
+/-- The pair of prefix vectors of a word of length at most {lean}`k` lies in $`U(k)`. -/
 private theorem prefixPair_mem_prefixSpan {k : ℕ} {u : List Y} (hu : u.length ≤ k) :
     prefixPair M M' u ∈ prefixSpan M M' k :=
   Submodule.subset_span ⟨u, hu, rfl⟩
 
 omit [Fintype S] [Fintype S'] in
-/-- `U k` lies in a subspace exactly when the pairs of prefix vectors of the words of length at
-most `k` do. -/
+/-- $`U(k)` lies in a subspace exactly when the pairs of prefix vectors of the words of length at
+most {lean}`k` do. -/
 private theorem prefixSpan_le_iff {k : ℕ} {p : Submodule ℝ ((S → ℝ) × (S' → ℝ))} :
     prefixSpan M M' k ≤ p ↔ ∀ u : List Y, u.length ≤ k → prefixPair M M' u ∈ p := by
   simp [prefixSpan, Submodule.span_le, Set.subset_def]
 
 omit [Fintype S] [Fintype S'] in
-/-- The spans `U k` increase with `k`. -/
+/-- The spans $`U(k)` increase with $`k`. -/
 private theorem prefixSpan_mono : Monotone (prefixSpan M M') := fun _ _ hkl ↦
   (prefixSpan_le_iff M M').2 fun _ hu ↦ prefixPair_mem_prefixSpan M M' (hu.trans hkl)
 
-/-- A letter maps the span of the words of length at most `k` into that of the words of length
-at most `k + 1`. -/
+/-- A letter maps the span of the words of length at most {lean}`k` into that of the words of length
+at most $`k + 1`. -/
 private theorem map_letterMap_prefixSpan_le (a : Y) (k : ℕ) :
     (prefixSpan M M' k).map (letterMap M M' a) ≤ prefixSpan M M' (k + 1) := by
   rw [prefixSpan, Submodule.map_span, Submodule.span_le]
@@ -187,7 +194,7 @@ private theorem prefixSpan_le_of_succ_le [Finite S] [Finite S'] {k : ℕ}
   · simpa [Nat.add_sub_cancel' hkj] using hle (j - k)
 
 omit [Fintype S] [Fintype S'] in
-/-- The span `U 0` is a line: it contains the pair of initial laws, which is not `0`. -/
+/-- The span $`U(0)` is a line: it contains the pair of initial laws, which is not $`0`. -/
 private theorem one_le_finrank_prefixSpan_zero [Finite S] [Finite S'] :
     1 ≤ finrank ℝ (prefixSpan M M' 0) := by
   obtain ⟨s, hs⟩ := M.init.support_nonempty
@@ -199,8 +206,8 @@ private theorem one_le_finrank_prefixSpan_zero [Finite S] [Finite S'] :
     ENNReal.toReal_eq_zero_iff] at this
   exact this.elim ((M.init.mem_support_iff s).1 hs) (M.init.apply_ne_top s)
 
-/-- On a nonempty first state space, the kernel of `massDiff` is a proper subspace, of dimension
-at most `r + r' - 1`. -/
+/-- On a nonempty first state space, the kernel of {name}`massDiff` is a proper subspace, of
+dimension at most $`r + r' - 1`. -/
 private theorem finrank_ker_massDiff_le [Nonempty S] :
     finrank ℝ (LinearMap.ker (massDiff (S := S) (S' := S'))) ≤
       Fintype.card S + Fintype.card S' - 1 := by
@@ -215,8 +222,8 @@ private theorem finrank_ker_massDiff_le [Nonempty S] :
   omega
 
 omit [Fintype S] [Fintype S'] in
-/-- If `U N` lies in a subspace of dimension at most `N`, two consecutive spans among
-`U 0, …, U N` agree, since `U 0` is a line. -/
+/-- If $`U(N)` lies in a subspace of dimension at most {lean}`N`, two consecutive spans among
+$`U 0, \ldots, U N` agree, since $`U(0)` is a line. -/
 private theorem exists_prefixSpan_succ_le [Finite S] [Finite S'] {N : ℕ}
     {p : Submodule ℝ ((S → ℝ) × (S' → ℝ))} (hN : prefixSpan M M' N ≤ p) (hp : finrank ℝ p ≤ N) :
     ∃ k, prefixSpan M M' (k + 1) ≤ prefixSpan M M' k ∧ k + 1 ≤ N := by
@@ -240,9 +247,9 @@ private theorem exists_prefixSpan_succ_le [Finite S] [Finite S'] {N : ℕ}
   have := hgrow N le_rfl
   omega
 
-/-- **Equivalence is decided by short words.** Two hidden Markov models on finite state spaces
-with `r` and `r'` states whose word probabilities agree on the words of length at most
-`r + r' - 1` have the same word probabilities. -/
+/-- *Equivalence is decided by short words.* Two hidden Markov models on finite state spaces
+with $`r` and $`r'` states whose word probabilities agree on the words of length at most
+$`r + r' - 1` have the same word probabilities. -/
 theorem wordProb_eq_of_forall_length_le
     (h : ∀ u : List Y, u.length ≤ Fintype.card S + Fintype.card S' - 1 →
       M.wordProb u = M'.wordProb u)
@@ -258,9 +265,9 @@ theorem wordProb_eq_of_forall_length_le
   rw [LinearMap.mem_ker, massDiff_prefixPair, sub_eq_zero] at this
   exact (ENNReal.toReal_eq_toReal_iff' (M.wordProb_ne_top u) (M'.wordProb_ne_top u)).1 this
 
-/-- **Equivalence is decided by short horizons.** Two hidden Markov models on finite state spaces
-with `r` and `r'` states whose likelihoods agree along every observation sequence at all horizons
-up to `r + r' - 2` agree along every observation sequence at all horizons. -/
+/-- *Equivalence is decided by short horizons.* Two hidden Markov models on finite state spaces
+with $`r` and $`r'` states whose likelihoods agree along every observation sequence at all horizons
+up to $`r + r' - 2` agree along every observation sequence at all horizons. -/
 theorem likelihood_eq_of_forall_le
     (h : ∀ n ≤ Fintype.card S + Fintype.card S' - 2, ∀ y, M.likelihood y n = M'.likelihood y n)
     (n : ℕ) (y : ℕ → Y) : M.likelihood y n = M'.likelihood y n := by

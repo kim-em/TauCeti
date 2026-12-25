@@ -11,49 +11,54 @@ public import Mathlib.Probability.Independence.Basic
 
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensorization of small-ball probabilities
 
-Suppose that random vectors `ζ k`, indexed by a finite type of cardinality `n` and possibly
-taking values in different spaces, have independent norms and all satisfy a small-ball bound that
-is linear in the radius at every radius `r ≥ ε`: `P(‖ζ k‖ < r) ≤ K r + a`. Then the probability
-that the sum of their squared norms is less than `ε ^ 2 * n` is bounded by an `n`-th power:
-`P(∑ k, ‖ζ k‖ ^ 2 < ε ^ 2 * n) ≤ (2 e (2 K ε + a)) ^ n`.
-For fixed parameters with `2 e (2 K ε + a) < 1`, the bound decays exponentially in `n`.
+Suppose that random vectors $`\zeta k`, indexed by a finite type of cardinality $`n` and possibly
+taking values in different spaces, have independent norms and all satisfy a small-ball bound that is
+linear in the radius at every radius $`r \ge \varepsilon`: $`P(\|\zeta k\| < r) \le K r + a`. Then
+the probability that the sum of their squared norms is less than $`\varepsilon^2 \cdot n` is bounded
+by an $`n`-th power:
+$`P\left(\sum_k \|\zeta k\|^2 < \varepsilon^2 \cdot n\right) \le (2 e (2 K \varepsilon + a))^n`. For
+fixed parameters with $`2 e (2 K \varepsilon + a) < 1`, the bound decays exponentially in $`n`.
 
-For `a = 0` this is the tensorization lemma of Rudelson and Vershynin, stated there for the
-independent nonnegative random variables `‖ζ k‖`; requiring the
-small-ball bound only at radii `r ≥ ε` recovers their lower threshold `ε₀`. The additive term `a`
-absorbs radius-independent error terms of small-ball estimates, such as the term `C / D` for a
-lower bound `D` on the least common denominator of the coefficients.
+For $`a = 0` this is the tensorization lemma of Rudelson and Vershynin, stated there for the
+independent nonnegative random variables $`\|\zeta k\|`; requiring the small-ball bound only at
+radii $`r \ge \varepsilon` recovers their lower threshold $`\varepsilon_0`. The additive term $`a`
+absorbs radius-independent error terms of small-ball estimates, such as the term $`C / D` for a
+lower bound $`D` on the least common denominator of the coefficients.
 
 The application to the image of a fixed vector under a matrix with independent rows is in
-`TauCeti.Probability.RandomMatrix.SmallBall`.
+{module -checked}`TauCeti.Probability.RandomMatrix.SmallBall`.
 
-A single-scale form needs the small-ball bound at one radius `s` only. If each `ζ k` satisfies
-`‖ζ k‖ ≤ s` with probability at most `q` and `r ≤ (m + 1) s ^ 2` with `0 ≤ s`, then
-`P(∑ k, ‖ζ k‖ ^ 2 ≤ r) ≤ C(n, n - m) q ^ (n - m)`: at most `m` of the vectors can have norm
-above `s`, and the binomial coefficient counts the choices of the others. Tao and Vu use this
-form for the rows of a random matrix, where only one scale is available.
+A single-scale form needs the small-ball bound at one radius $`s` only. If each $`\zeta k` satisfies
+$`\|\zeta k\| \le s` with probability at most $`q` and $`r \le (m + 1) s^2` with $`0 \le s`, then
+$`P\left(\sum_k \|\zeta k\|^2 \le r\right) \le \binom{n}{n - m} q^{n - m}`: at most $`m` of the
+vectors can have norm above $`s`, and the binomial coefficient counts the choices of the others. Tao
+and Vu use this form for the rows of a random matrix, where only one scale is available.
 
 The bound assumes only independence of the norms, not measurability, so it holds for outer
 probabilities of arbitrary random vectors, which need not themselves be independent.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_sum_norm_sq_lt_le`: tensorization of small-ball
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_norm_sq_lt_le`: tensorization of small-ball
   bounds for random vectors with independent norms.
-* `ProbabilityTheory.iIndepFun.measureReal_sum_norm_sq_lt_le'`: the same bound for independent
-  random vectors.
-* `ProbabilityTheory.iIndepFun.measure_sum_norm_sq_le_le`: the single-scale bound
-  `P(∑ k, ‖ζ k‖ ^ 2 ≤ r) ≤ C(n, n - m) q ^ (n - m)` for random vectors with independent norms.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_norm_sq_lt_le'`: the same bound for
+  independent random vectors.
+* {forward}`ProbabilityTheory.iIndepFun.measure_sum_norm_sq_le_le`: the single-scale bound
+  $`P\left(\sum_k \|\zeta k\|^2 \le r\right) \le \binom{n}{n - m} q^{n - m}` for random vectors with
+  independent norms.
 
 ## References
 
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), Lemma 2.2.
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, proof of Lemma 11.4, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -68,8 +73,9 @@ variable {Ω ι : Type*} {E : ι → Type*} [MeasurableSpace Ω] [Fintype ι]
   [∀ k, SeminormedAddCommGroup (E k)] {P : Measure Ω} {ζ : ∀ k, Ω → E k}
 
 omit [MeasurableSpace Ω] in
-/-- An outcome with `∑ k, ‖ζ k ω‖ ^ 2 < ε ^ 2 * n` lies in a product of balls of radii
-`(j k + 1) * ε`, for a grid point `j` with `∑ k, j k ^ 2 < n` and coordinates below `n`. -/
+/-- An outcome with $`\sum_k \|\zeta k(\omega)\|^2 < \varepsilon^2 \cdot n` lies in a product of
+balls of radii $`(j(k) + 1) \cdot \varepsilon`, for a grid point $`j` with $`\sum_k j(k)^2 < n` and
+coordinates below $`n`. -/
 private theorem setOf_sum_norm_sq_lt_subset_iUnion [DecidableEq ι] {ε : ℝ} (hε : 0 ≤ ε) :
     {ω | ∑ k, ‖ζ k ω‖ ^ 2 < ε ^ 2 * Fintype.card ι} ⊆
       ⋃ j ∈ (Fintype.piFinset fun _ : ι ↦ range (Fintype.card ι)).filter
@@ -103,8 +109,8 @@ private theorem setOf_sum_norm_sq_lt_subset_iUnion [DecidableEq ι] {ε : ℝ} (
     _ < Fintype.card ι := hsum
 
 omit [MeasurableSpace Ω] [∀ k, SeminormedAddCommGroup (E k)] in
-/-- The grid sum of products of the radius bounds `K * ((i + 1) * ε) + a` over grid points
-`j` with `∑ k, j k ^ 2 < n` is at most `(2 e (2 K ε + a)) ^ n`. -/
+/-- The grid sum of products of the radius bounds $`K \cdot ((i + 1) \cdot \varepsilon) + a` over
+grid points $`j` with $`\sum_k j(k)^2 < n` is at most $`(2 e (2 K \varepsilon + a))^n`. -/
 private theorem sum_filter_prod_le [DecidableEq ι] {ε K a : ℝ}
     (hb : ∀ i : ℕ, 0 ≤ K * ((i + 1) * ε) + a) :
     ∑ j ∈ (Fintype.piFinset fun _ : ι ↦ range (Fintype.card ι)).filter
@@ -156,10 +162,11 @@ private theorem sum_filter_prod_le [DecidableEq ι] {ε K a : ℝ}
       push_cast [b]
       ring
 
-/-- **Tensorization of small-ball probabilities.** Let `ζ k` be random vectors with
-independent norms, indexed by a finite type of cardinality `n`, and let `ε ≥ 0`. If each `ζ k`
-satisfies the linear small-ball bound `P(‖ζ k‖ < r) ≤ K * r + a` at every radius `r ≥ ε`, then
-`P(∑ k, ‖ζ k‖ ^ 2 < ε ^ 2 * n) ≤ (2 e (2 K ε + a)) ^ n`.
+/-- *Tensorization of small-ball probabilities.* Let $`\zeta k` be random vectors with independent
+norms, indexed by a finite type of cardinality $`n`, and let $`\varepsilon \ge 0`. If each
+$`\zeta k` satisfies the linear small-ball bound $`P(\|\zeta k\| < r) \le K \cdot r + a` at every
+radius $`r \ge \varepsilon`, then
+$`P\left(\sum_k \|\zeta k\|^2 < \varepsilon^2 \cdot n\right) \le (2 e (2 K \varepsilon + a))^n`.
 
 The random vectors may take values in different spaces, need not be measurable and need not be
 independent themselves; the probabilities are outer measures. -/
@@ -189,10 +196,11 @@ theorem measureReal_sum_norm_sq_lt_le (hind : iIndepFun (fun k ω ↦ ‖ζ k ω
       prod_le_prod₀ (fun _ _ ↦ measureReal_nonneg) fun k _ ↦ hsmall k _ (hr (j k))
     _ ≤ _ := sum_filter_prod_le fun i ↦ hb _ (hr i)
 
-/-- **Tensorization of small-ball probabilities** for independent random vectors `ζ k`, indexed
-by a finite type of cardinality `n`: if `ε ≥ 0` and each `ζ k` satisfies the linear small-ball
-bound `P(‖ζ k‖ < r) ≤ K * r + a` at every radius `r ≥ ε`, then
-`P(∑ k, ‖ζ k‖ ^ 2 < ε ^ 2 * n) ≤ (2 e (2 K ε + a)) ^ n`. -/
+/-- *Tensorization of small-ball probabilities* for independent random vectors $`\zeta k`, indexed
+by a finite type of cardinality $`n`: if $`\varepsilon \ge 0` and each $`\zeta k` satisfies the
+linear small-ball bound $`P(\|\zeta k\| < r) \le K \cdot r + a` at every radius
+$`r \ge \varepsilon`, then
+$`P\left(\sum_k \|\zeta k\|^2 < \varepsilon^2 \cdot n\right) \le (2 e (2 K \varepsilon + a))^n`. -/
 theorem measureReal_sum_norm_sq_lt_le' [∀ k, MeasurableSpace (E k)]
     [∀ k, OpensMeasurableSpace (E k)] (hind : iIndepFun ζ P) {ε K a : ℝ} (hε : 0 ≤ ε)
     (hsmall : ∀ k, ∀ r, ε ≤ r → P.real {ω | ‖ζ k ω‖ < r} ≤ K * r + a) :
@@ -202,8 +210,9 @@ theorem measureReal_sum_norm_sq_lt_le' [∀ k, MeasurableSpace (E k)]
     hsmall
 
 omit [MeasurableSpace Ω] in
-/-- If `∑ k, ‖ζ k ω‖ ^ 2 ≤ r` and `r ≤ (m + 1) s ^ 2` with `0 ≤ s`, then at most `m` of the
-vectors have norm above `s`, so at least `n - m` of them have norm at most `s`. -/
+/-- If {lean}`∑ k, ‖ζ k ω‖ ^ 2 ≤ r` and $`r \le (m + 1) s^2` with $`0 \le s`, then at most {lean}`m`
+of the vectors have norm above {lean}`s`, so at least $`n - m` of them have norm at most {lean}`s`.
+-/
 private theorem card_sub_le_card_filter_norm_le {ω : Ω} {r s : ℝ} {m : ℕ} (hs : 0 ≤ s)
     (hrs : r ≤ (m + 1) * s ^ 2) (hω : ∑ k, ‖ζ k ω‖ ^ 2 ≤ r) :
     Fintype.card ι - m ≤ (univ.filter fun k ↦ ‖ζ k ω‖ ≤ s).card := by
@@ -224,13 +233,14 @@ private theorem card_sub_le_card_filter_norm_le {ω : Ω} {r s : ℝ} {m : ℕ} 
     exact_mod_cast lt_of_mul_lt_mul_right h (by positivity)
   omega
 
-/-- **Single-scale tensorization of small-ball probabilities.** Let `ζ k` be random vectors
-with independent norms, indexed by a finite type of cardinality `n`, and let `0 ≤ s`. If each
-`ζ k` satisfies `‖ζ k‖ ≤ s` with probability at most `q` and `r ≤ (m + 1) s ^ 2`, then
-`P(∑ k, ‖ζ k‖ ^ 2 ≤ r) ≤ C(n, n - m) q ^ (n - m)`.
+/-- *Single-scale tensorization of small-ball probabilities.* Let $`\zeta k` be random vectors with
+independent norms, indexed by a finite type of cardinality $`n`, and let $`0 \le s`. If each
+$`\zeta k` satisfies $`\|\zeta k\| \le s` with probability at most {lean}`q` and
+$`r \le (m + 1) s^2`, then
+$`P\left(\sum_k \|\zeta k\|^2 \le r\right) \le \binom{n}{n - m} q^{n - m}`.
 
-Unlike `measureReal_sum_norm_sq_lt_le`, the small-ball bound is needed at the single radius `s`
-only. The random vectors need not be measurable; the probabilities are outer measures. -/
+Unlike {name}`measureReal_sum_norm_sq_lt_le`, the small-ball bound is needed at the single radius
+{lean}`s` only. The random vectors need not be measurable; the probabilities are outer measures. -/
 theorem measure_sum_norm_sq_le_le (hind : iIndepFun (fun k ω ↦ ‖ζ k ω‖) P) {r s : ℝ} {m : ℕ}
     (hs : 0 ≤ s) (hrs : r ≤ (m + 1) * s ^ 2) {q : ℝ≥0∞}
     (hq : ∀ k, P {ω | ‖ζ k ω‖ ≤ s} ≤ q) :

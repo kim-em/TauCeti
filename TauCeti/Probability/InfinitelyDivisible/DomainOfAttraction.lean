@@ -10,45 +10,50 @@ public import TauCeti.Probability.InfinitelyDivisible.Stable
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.ConvergenceOfTypes
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable laws as limits of normalized sums
 
-A probability law `μ` on `ℝ` lies in the *domain of attraction* of a law `ν`
-(`TauCeti.IsInDomainOfAttraction μ ν`) when, for some norming constants `a n > 0` and centering
-constants `b n`, the normalized sums `(S n - b n) / a n` converge in distribution to `ν`, where
-`S n` is the sum of `n` independent draws from `μ`. The draws are the coordinates of the product
-space `Fin n → ℝ` under `Measure.pi`.
+A probability law $`\mu` on $`\mathbb{R}` lies in the _domain of attraction_ of a law $`\nu`
+({forward}`TauCeti.IsInDomainOfAttraction` of $`\mu` and $`\nu`) when, for some norming constants
+$`a(n) > 0` and centering constants $`b(n)`, the normalized sums $`(S(n) - b(n)) / a(n)` converge in
+distribution to $`\nu`, where $`S(n)` is the sum of $`n` independent draws from $`\mu`. The draws
+are the coordinates of the product space {forward_lean}`Fin n → ℝ` under
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi`.
 
 The stable laws are exactly the nondegenerate laws with a nonempty domain of attraction. A stable
-law attracts itself: the stability relation `S n = a n X + b n` in law makes `(S n - b n) / a n`
-have the law of `X`. Conversely, if `(S n - b n) / a n → ν` and `k ≥ 1`, then `S (k n)` is the sum
-of `k` independent copies of `S n`, so an affine image of the law of `k` independent copies of
-`(S n - b n) / a n` converges to `ν`, while that law converges to the law of `k` independent draws
-from `ν`. The convergence of types theorem identifies the two limits up to an affine map, which is
-the stability relation for `k`.
+law attracts itself: the stability relation $`S(n) = a(n) X + b(n)` in law makes
+$`(S(n) - b(n)) / a(n)` have the law of $`X`. Conversely, if $`(S n - b n) / a n \to \nu` and
+$`k \ge 1`, then $`S(k n)` is the sum of $`k` independent copies of $`S(n)`, so an affine image of
+the law of $`k` independent copies of $`(S(n) - b(n)) / a(n)` converges to $`\nu`, while that law
+converges to the law of $`k` independent draws from $`\nu`. The convergence of types theorem
+identifies the two limits up to an affine map, which is the stability relation for $`k`.
 
 ## Main definitions
 
-* `TauCeti.IsInDomainOfAttraction μ ν`: `μ` lies in the domain of attraction of `ν`.
+* {forward}`TauCeti.IsInDomainOfAttraction` of $`\mu` and $`\nu`: $`\mu` lies in the domain of
+  attraction of $`\nu`.
 
 ## Main results
 
-* `TauCeti.isInDomainOfAttraction_iff_tendsto_charFun`: the domain of attraction in terms of
-  characteristic functions.
-* `TauCeti.IsStableLaw.isInDomainOfAttraction_self`: a stable law lies in its own domain of
+* {forward}`TauCeti.isInDomainOfAttraction_iff_tendsto_charFun`: the domain of attraction in terms
+  of characteristic functions.
+* {forward}`TauCeti.IsStableLaw.isInDomainOfAttraction_self`: a stable law lies in its own domain of
   attraction.
-* `TauCeti.IsInDomainOfAttraction.isStableLaw`: a nondegenerate law that attracts some law is
-  stable.
-* `TauCeti.isStableLaw_iff_exists_isInDomainOfAttraction`: a nondegenerate law is stable exactly
-  when its domain of attraction is nonempty.
+* {forward}`TauCeti.IsInDomainOfAttraction.isStableLaw`: a nondegenerate law that attracts some law
+  is stable.
+* {forward}`TauCeti.isStableLaw_iff_exists_isInDomainOfAttraction`: a nondegenerate law is stable
+  exactly when its domain of attraction is nonempty.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Definition 16.26 and Theorem 16.27, p. 387.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Theorem 3.8.8.
-* V. V. Petrov, *Sums of Independent Random Variables*, Ergebnisse der Mathematik 82, Springer,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Theorem 3.8.8.
+* V. V. Petrov, _Sums of Independent Random Variables_, Ergebnisse der Mathematik 82, Springer,
   1975, Theorem IV.10, p. 88.
 -/
 
@@ -63,28 +68,29 @@ namespace TauCeti
 
 variable {μ ν : Measure ℝ}
 
-/-- A law `μ` on `ℝ` lies in the **domain of attraction** of a law `ν` when there are norming
-constants `a n > 0` and centering constants `b n` such that `(S n - b n) / a n` converges in
-distribution to `ν`, where `S n` is the sum of `n` independent draws from `μ`. -/
+/-- A law {lean}`μ` on $`\mathbb{R}` lies in the *domain of attraction* of a law {lean}`ν` when
+there are norming constants $`a(n) > 0` and centering constants $`b(n)` such that
+$`(S(n) - b(n)) / a(n)` converges in distribution to {lean}`ν`, where $`S(n)` is the sum of $`n`
+independent draws from {lean}`μ`. -/
 def IsInDomainOfAttraction (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     Prop :=
   ∃ a b : ℕ → ℝ, (∀ n, 0 < a n) ∧
     TendstoInDistribution (fun n (x : Fin n → ℝ) ↦ (∑ i, x i - b n) / a n) atTop id
       (fun n ↦ Measure.pi fun _ : Fin n ↦ μ) ν
 
-/-- Unfolding of `TauCeti.IsInDomainOfAttraction`: `μ` lies in the domain of attraction of `ν`
-exactly when `(S n - b n) / a n` converges in distribution to `ν` for some `a n > 0` and
-`b n`. -/
+/-- Unfolding of {name}`TauCeti.IsInDomainOfAttraction`: {lean}`μ` lies in the domain of attraction
+of {lean}`ν` exactly when $`(S(n) - b(n)) / a(n)` converges in distribution to {lean}`ν` for some
+$`a(n) > 0` and $`b(n)`. -/
 theorem isInDomainOfAttraction_iff [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     IsInDomainOfAttraction μ ν ↔ ∃ a b : ℕ → ℝ, (∀ n, 0 < a n) ∧
       TendstoInDistribution (fun n (x : Fin n → ℝ) ↦ (∑ i, x i - b n) / a n) atTop id
         (fun n ↦ Measure.pi fun _ : Fin n ↦ μ) ν :=
   Iff.rfl
 
-/-- The characteristic function of the normalized sum `(S n - b) / a` of `n` independent draws
-from `μ` is `exp (-i (b / a) t) φ(t / a) ^ n`, where `φ` is the characteristic function of `μ`.
-The identity holds for every σ-finite `μ`, with the image of the product measure in place of a
-law. -/
+/-- The characteristic function of the normalized sum $`(S(n) - b) / a` of {lean}`n` independent
+draws from {lean}`μ` is $`\exp (-i (b / a) t) \varphi(t / a)^n`, where $`\varphi` is the
+characteristic function of {lean}`μ`. The identity holds for every σ-finite {lean}`μ`, with the
+image of the product measure in place of a law. -/
 theorem charFun_map_pi_sum_sub_div (μ : Measure ℝ) [SigmaFinite μ] (n : ℕ)
     (a b t : ℝ) :
     charFun ((Measure.pi fun _ : Fin n ↦ μ).map fun x ↦ (∑ i, x i - b) / a) t =
@@ -99,10 +105,10 @@ theorem charFun_map_pi_sum_sub_div (μ : Measure ℝ) [SigmaFinite μ] (n : ℕ)
   push_cast
   ring_nf
 
-/-- **The domain of attraction through characteristic functions.** `μ` lies in the domain of
-attraction of `ν` exactly when, for some `a n > 0` and `b n`,
-`exp (-i (b n / a n) t) φ(t / a n) ^ n → ψ(t)` for every `t`, where `φ` and `ψ` are the
-characteristic functions of `μ` and `ν`. -/
+/-- *The domain of attraction through characteristic functions.* {lean}`μ` lies in the domain of
+attraction of {lean}`ν` exactly when, for some $`a(n) > 0` and $`b(n)`,
+$`\exp (-i (b n / a n) t) \varphi(t / a n)^n \to \psi(t)` for every $`t`, where $`\varphi` and
+$`\psi` are the characteristic functions of {lean}`μ` and {lean}`ν`. -/
 theorem isInDomainOfAttraction_iff_tendsto_charFun [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] :
     IsInDomainOfAttraction μ ν ↔ ∃ a b : ℕ → ℝ, (∀ n, 0 < a n) ∧ ∀ t : ℝ,
@@ -113,9 +119,9 @@ theorem isInDomainOfAttraction_iff_tendsto_charFun [IsProbabilityMeasure μ]
     Measure.map_id]
   simp_rw [charFun_map_pi_sum_sub_div]
 
-/-- **Self-attraction.** A stable law lies in its own domain of attraction: if the sum `S n` of
-`n` independent draws has the law of `a n X + b n`, then `(S n - b n) / a n` has the law of
-`X`. -/
+/-- *Self-attraction.* A stable law lies in its own domain of attraction: if the sum $`S(n)` of
+$`n` independent draws has the law of $`a(n) X + b(n)`, then $`(S(n) - b(n)) / a(n)` has the law of
+$`X`. -/
 theorem IsStableLaw.isInDomainOfAttraction_self [IsProbabilityMeasure ν] (h : IsStableLaw ν) :
     IsInDomainOfAttraction ν ν := by
   have hab : ∀ n : ℕ, ∃ a > 0, ∃ b : ℝ, 0 < n →
@@ -135,9 +141,10 @@ theorem IsStableLaw.isInDomainOfAttraction_self [IsProbabilityMeasure ν] (h : I
   simp only
   rw [hb n hn, hat, ← mul_assoc, ← Complex.exp_add, hexp, Complex.exp_zero, one_mul]
 
-/-- The characteristic-function identity behind `TauCeti.IsInDomainOfAttraction.isStableLaw`:
-with `ψ n t = exp (-i (b n / a n) t) φ(t / a n) ^ n`, `c = a n / a (k n)` and
-`d = (k b n - b (k n)) / a (k n)`, one has `ψ n (c t) ^ k exp (i d t) = ψ (k n) t`. -/
+/-- The characteristic-function identity behind
+{forward}`TauCeti.IsInDomainOfAttraction.isStableLaw`: with
+$`\psi n t = \exp (-i (b n / a n) t) \varphi(t / a n)^n`, $`c = a(n) / a(k n)` and
+$`d = (k b(n) - b(k n)) / a(k n)`, one has $`\psi n (c t)^k \exp (i d t) = \psi (k n) t`. -/
 private theorem charFun_pow_mul_exp_eq (φ : ℝ → ℂ) {a : ℕ → ℝ} (ha : ∀ n, a n ≠ 0)
     (b : ℕ → ℝ) (k n : ℕ) (t : ℝ) :
     (cexp (-((b n : ℂ) / a n * ((a n / a (k * n) * t : ℝ) : ℂ)) * I) *
@@ -159,8 +166,8 @@ private theorem charFun_pow_mul_exp_eq (φ : ℝ → ℂ) {a : ℕ → ℝ} (ha 
   rw [mul_pow, ← Complex.exp_natCast_mul, ← pow_mul, harg, mul_comm n k, hexp]
   ring
 
-/-- **Limits of normalized sums are stable.** If `μ` lies in the domain of attraction of a
-nondegenerate law `ν`, then `ν` is stable. -/
+/-- *Limits of normalized sums are stable.* If {lean}`μ` lies in the domain of attraction of a
+nondegenerate law {lean}`ν`, then {lean}`ν` is stable. -/
 theorem IsInDomainOfAttraction.isStableLaw [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (h : IsInDomainOfAttraction μ ν) (hν : ¬ IsDegenerate ν) : IsStableLaw ν := by
   -- For `k ≥ 1`, an affine image of the law of `k` independent copies of `(S n - b n) / a n` is
@@ -206,7 +213,7 @@ theorem IsInDomainOfAttraction.isStableLaw [IsProbabilityMeasure μ] [IsProbabil
     ring
   rw [this, Complex.exp_zero, mul_one]
 
-/-- **Stable laws are exactly the limits of normalized sums.** A nondegenerate law is stable
+/-- *Stable laws are exactly the limits of normalized sums.* A nondegenerate law is stable
 exactly when it attracts some law. -/
 theorem isStableLaw_iff_exists_isInDomainOfAttraction [IsProbabilityMeasure ν]
     (hν : ¬ IsDegenerate ν) :

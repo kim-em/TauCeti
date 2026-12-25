@@ -6,20 +6,23 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.Gibbs.Potential.APriori
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-window domination for Gibbs measures
 
-If the Hamiltonian in a window lies between `-C` and `C`, the Gibbs distribution of its
-spins is bounded by `exp (2 * C)` times the normalized product of the a priori measure, the
-measure `TauCeti.Potential.aprioriMarginalBound`.
+If the Hamiltonian in a window lies between $`-C` and $`C`, the Gibbs distribution of its
+spins is bounded by $`\exp (2 \cdot C)` times the normalized product of the a priori measure, the
+measure {forward}`TauCeti.Potential.aprioriMarginalBound`.
 The same bound holds for every probability measure invariant under the kernel of the window, in
 particular for every Gibbs probability measure of the potential, since its marginal is the average
 of these conditional laws. The bound is uniform in the boundary configuration.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   (2.14), Corollary (4.13), and the proof of Theorem (4.23)(b).
 -/
 
@@ -30,15 +33,16 @@ namespace TauCeti.Potential
 
 variable {I E : Type*} [MeasurableSpace E] {ρ : Measure E} {D : Finset I}
 
-/-- The reference bound `exp (2 * C) • ((ρ ^ D) univ)⁻¹ • ρ ^ D` for the marginal on the window `D`
-of a Gibbs distribution whose Hamiltonian in `D` is at most `C` in absolute value: `exp (2 * C)`
-times the normalized product of the a priori measure. -/
+/-- The reference bound $`\exp(2 \cdot C) \bullet (\rho^D(\operatorname{univ}))^{-1} \bullet \rho^D`
+for the marginal on the window {lean}`D` of a Gibbs distribution whose Hamiltonian in {lean}`D` is
+at most {lean}`C` in absolute value: $`\exp (2 \cdot C)` times the normalized product of the a
+priori measure. -/
 public noncomputable def aprioriMarginalBound (ρ : Measure E) (D : Finset I) (C : ℝ) :
     Measure (D → E) :=
   ENNReal.ofReal (Real.exp (2 * C)) •
     (((Measure.pi fun _ : D ↦ ρ) univ)⁻¹ • Measure.pi fun _ : D ↦ ρ)
 
-/-- The reference bound is `exp (2 * C)` times the normalized product measure. -/
+/-- The reference bound is $`\exp (2 \cdot C)` times the normalized product measure. -/
 public theorem aprioriMarginalBound_def (ρ : Measure E) (D : Finset I) (C : ℝ) :
     aprioriMarginalBound ρ D C = ENNReal.ofReal (Real.exp (2 * C)) •
       (((Measure.pi fun _ : D ↦ ρ) univ)⁻¹ • Measure.pi fun _ : D ↦ ρ) :=
@@ -63,9 +67,9 @@ public theorem le_partitionFunctionWith_of_hamiltonian_le {ω : I → E} {C : �
   rw [partitionFunctionWith_def, ← lintegral_const]
   exact lintegral_mono fun ζ ↦ ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 (neg_le_neg (hH ζ)))
 
-/-- If the absolute Hamiltonian in `D` is bounded by `C` at a fixed boundary, the marginal
-of the Gibbs distribution there is dominated by `exp (2 * C)` times the normalized product
-reference measure. -/
+/-- If the absolute Hamiltonian in {lean}`D` is bounded by {lean}`C` at a fixed boundary, the
+marginal of the Gibbs distribution there is dominated by $`\exp (2 \cdot C)` times the normalized
+product reference measure. -/
 public theorem map_restrict_gibbsDistributionWith_le {ω : I → E} {C : ℝ}
     (hH : ∀ ζ : D → E, |Φ.hamiltonian D (updateFinset ω D ζ)| ≤ C) :
     (Φ.gibbsDistributionWith ρ D ω).map (D.restrict (π := fun _ ↦ E)) ≤
@@ -102,9 +106,9 @@ public theorem map_restrict_gibbsDistributionWith_le {ω : I → E} {C : ℝ}
       unfold P
       ac_rfl
 
-/-- A probability measure invariant under the kernel `γ_D` of an admissible potential has the same
-finite-window marginal bound on `D` as the conditional laws, when the Hamiltonian is bounded
-uniformly in the boundary: its marginal is the average of these conditional laws. -/
+/-- A probability measure invariant under the kernel $`\gamma_D` of an admissible potential has the
+same finite-window marginal bound on {lean}`D` as the conditional laws, when the Hamiltonian is
+bounded uniformly in the boundary: its marginal is the average of these conditional laws. -/
 public theorem map_restrict_le_of_bind_kernel_eq [Countable I]
     [SigmaFinite ρ] [NeZero ρ] {Γ : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace E]
     (hΦ : Φ.IsAdmissible ρ) {μ : Measure (⊤ : Subshift Γ I E)} [IsProbabilityMeasure μ]

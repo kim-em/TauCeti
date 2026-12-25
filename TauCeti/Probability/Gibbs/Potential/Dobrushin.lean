@@ -9,56 +9,64 @@ public import TauCeti.Probability.Gibbs.Dobrushin
 public import TauCeti.Probability.Gibbs.Potential.Specification
 import TauCeti.Analysis.SpecialFunctions.Artanh
 import TauCeti.Probability.Gibbs.Potential.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dobrushin's condition for the specification of a potential
 
-On the full shift over a countable site type `I`, for an absolutely summable potential `Φ`
-over a finite spin space, Dobrushin's interdependence
-coefficient `c_{ij}` of its Gibbsian specification is at most half the summed oscillations
-`δ(Φ_B) = sup |Φ_B(ω) - Φ_B(η)|` of the energies of the sets containing both `i` and `j`:
-`c_{ij} ≤ ½ ∑_{B ∋ i, j} δ(Φ_B)` (`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le`), and even
-`c_{ij} ≤ tanh (½ ∑_{B ∋ i, j} δ(Φ_B))` (`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le_tanh`).
-Since `c_{ii} = 0`, summing over `j` counts each set `B ∋ i` once for each of its other `|B| - 1`
-sites (`TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernel_le`), provided the weighted oscillation
-series `∑_{B ∋ i} (|B| - 1) δ(Φ_B)` is summable. These are the counting-measure cases of the
-bounds for an arbitrary a priori measure in `TauCeti.Probability.Gibbs.Potential.Oscillation`: the
-finite-spin kernels are the Gibbs kernels for the counting measure
-(`TauCeti.Potential.gibbsKernelWith_count`), and over finite spins every energy is bounded, so the
-extended oscillations there are the real ones.
+On the full shift over a countable site type $`I`, for an absolutely summable potential $`\Phi` over
+a finite spin space, Dobrushin's interdependence coefficient $`c_{ij}` of its Gibbsian specification
+is at most half the summed oscillations $`\delta(\Phi_B) = \sup |\Phi_B(\omega) - \Phi_B(\eta)|` of
+the energies of the sets containing both $`i` and $`j`:
+$`c_{ij} \le \frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)`
+({forward}`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le`), and even
+$`c_{ij} \le \tanh\left(\frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)\right)`
+({forward}`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le_tanh`). Since $`c_{ii} = 0`, summing over
+$`j` counts each set $`B \ni i` once for each of its other $`|B| - 1` sites
+({forward}`TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernel_le`), provided the weighted oscillation
+series $`\sum_{B \ni i} (|B| - 1) \delta(\Phi_B)` is summable. These are the counting-measure cases
+of the bounds for an arbitrary a priori measure in
+{module}`TauCeti.Probability.Gibbs.Potential.Oscillation`: the finite-spin kernels are the Gibbs
+kernels for the counting measure ({name}`TauCeti.Potential.gibbsKernelWith_count`), and over finite
+spins every energy is bounded, so the extended oscillations there are the real ones.
 
-For nonempty finite discrete spins and an absolutely summable potential, at high temperature
-this gives existence and uniqueness of the Gibbs measure on the full shift: if
-the weighted sup-norm series `∑_{B ∋ i} (|B| - 1) ‖Φ_B‖∞` is summable and bounded by a
-uniform `b` at every site, and `2 |β| b < 1`, then `δ(βΦ_B) ≤ 2 |β| ‖Φ_B‖∞`
-gives `∑_j c_{ij} ≤ |β| b < 1`, and Dobrushin's uniqueness theorem applies to the potential `βΦ`
-on the full shift
-(`TauCeti.Potential.existsUnique_isGibbs_of_highTemperature`).
+For nonempty finite discrete spins and an absolutely summable potential, at high temperature this
+gives existence and uniqueness of the Gibbs measure on the full shift: if the weighted sup-norm
+series $`\sum_{B \ni i} (|B| - 1) \|\Phi_B\|\infty` is summable and bounded by a uniform $`b` at
+every site, and $`2 |\beta| b < 1`, then $`\delta(\beta\Phi_B) \le 2 |\beta| \|\Phi_B\|_\infty`
+gives $`\sum_j c_{ij} \le |\beta| b < 1`, and Dobrushin's uniqueness theorem applies to the
+potential $`\beta\Phi` on the full shift
+({forward}`TauCeti.Potential.existsUnique_isGibbs_of_highTemperature`).
 
 ## Main statements
 
-* `TauCeti.Potential.dobrushinCoeff_gibbsKernel_le_tanh`:
-  `c_{ij} ≤ tanh (½ ∑_{B ∋ i, j} δ(Φ_B))`.
-* `TauCeti.Potential.dobrushinCoeff_gibbsKernel_le`: `c_{ij} ≤ ½ ∑_{B ∋ i, j} δ(Φ_B)`.
-* `TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernel_le`:
-  `∑_j c_{ij} ≤ ½ ∑_{B ∋ i} (|B| - 1) δ(Φ_B)`, assuming the weighted oscillation series
-  is summable at `i`.
-* `TauCeti.Potential.existsUnique_isGibbs_of_highTemperature`: uniqueness of the Gibbs measure
-  on the full shift for nonempty finite discrete spins and an absolutely summable potential
-  `Φ`, when the weighted sup-norm series is summable at every site, each sum is at most
-  a uniform real bound `b`, and `2 |β| b < 1`.
+* {forward}`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le_tanh`:
+  $`c_{ij} \le \tanh\left(\frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)\right)`.
+* {forward}`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le`:
+  $`c_{ij} \le \frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)`.
+* {forward}`TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernel_le`:
+  $`\sum_j c_{ij} \le \frac{1}{2} \sum_{B \ni i} (|B| - 1) \delta(\Phi_B)`, assuming the weighted
+  oscillation series is summable at $`i`.
+* {forward}`TauCeti.Potential.existsUnique_isGibbs_of_highTemperature`: uniqueness of the Gibbs
+  measure on the full shift for nonempty finite discrete spins and an absolutely summable potential
+  $`\Phi`, when the weighted sup-norm series is summable at every site, each sum is at most a
+  uniform real bound $`b`, and $`2 |\beta| b < 1`.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Proposition (8.8) and Example (8.13).
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press (2017), Section 6.5.
 
-The single-site estimate, now proved for an arbitrary a priori measure, is adapted from
-B. Braams, `lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>),
-`MSSS/Lattice/Gibbs/Dobrushin.lean` (`dobrushinCoeff_gibbsKernel_le`, `tsum_neighborOscillation`,
-`gibbsSet_subsingleton_of_oscillation`), with the log-odds estimate replaced by the Lipschitz bound
+The single-site estimate, now proved for an arbitrary a priori measure, is adapted from B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), the file MSSS/Lattice/Gibbs/Dobrushin.lean
+({forward (full := TauCeti.Potential.dobrushinCoeff_gibbsKernel_le)}`dobrushinCoeff_gibbsKernel_le`,
+the source's lemma on summed neighbor oscillations, the source's lemma that the Gibbs set is a
+subsingleton under an oscillation bound), with the log-odds estimate replaced by the Lipschitz bound
 of the sigmoid.
 -/
 
@@ -75,8 +83,8 @@ namespace Potential
 
 variable {I S : Type*} {Φ : Potential I S}
 
-/-- Over finite spins the extended oscillations of the sets containing `i` and `j` sum to the
-real sum of their oscillations, which converges. -/
+/-- Over finite spins the extended oscillations of the sets containing {lean}`i` and {lean}`j` sum
+to the real sum of their oscillations, which converges. -/
 private theorem tsum_oscENNReal_eq_ofReal_tsum_osc [Finite S] (hΦ : Φ.IsAbsSummable) (i j : I) :
     ∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.oscENNReal B =
       ENNReal.ofReal (∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.osc B) := by
@@ -93,10 +101,10 @@ section Dobrushin
 variable [Finite S] [MeasurableSpace S] [MeasurableSingletonClass S] [Countable I]
   (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace S]
 
-/-- **Dobrushin's coefficient of the specification of a potential on the full shift, sharp
-form**: `c_{ij}` is at most the hyperbolic tangent of half the summed oscillations of the energies
-of the sets containing both `i` and `j`. This is the counting-measure case of
-`TauCeti.Potential.dobrushinCoeff_gibbsKernelWith_le_tanh`. -/
+/-- *Dobrushin's coefficient of the specification of a potential on the full shift, sharp
+form*: $`c_{ij}` is at most the hyperbolic tangent of half the summed oscillations of the energies
+of the sets containing both {lean}`i` and {lean}`j`. This is the counting-measure case of
+{name}`TauCeti.Potential.dobrushinCoeff_gibbsKernelWith_le_tanh`. -/
 theorem dobrushinCoeff_gibbsKernel_le_tanh (hΦ : Φ.IsAbsSummable) (i j : I) :
     dobrushinCoeff (fun Λ ↦ ⇑(gibbsKernel Γ hΦ Λ)) i j ≤
       ENNReal.ofReal (Real.tanh ((1 / 2) * ∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.osc B)) := by
@@ -107,20 +115,20 @@ theorem dobrushinCoeff_gibbsKernel_le_tanh (hΦ : Φ.IsAbsSummable) (i j : I) :
     ENNReal.toReal_ofReal (tsum_nonneg fun _ ↦ Φ.osc_nonneg _)] at h
   rwa [one_div_mul_eq_div]
 
-/-- **Dobrushin's coefficient of the specification of a potential on the full shift**: `c_{ij}` is
+/-- *Dobrushin's coefficient of the specification of a potential on the full shift*: $`c_{ij}` is
 at most half
-the summed oscillations of the energies of the sets containing both `i` and `j`. -/
+the summed oscillations of the energies of the sets containing both {lean}`i` and {lean}`j`. -/
 theorem dobrushinCoeff_gibbsKernel_le (hΦ : Φ.IsAbsSummable) (i j : I) :
     dobrushinCoeff (fun Λ ↦ ⇑(gibbsKernel Γ hΦ Λ)) i j ≤
       ENNReal.ofReal ((1 / 2) * ∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.osc B) :=
   (dobrushinCoeff_gibbsKernel_le_tanh Γ hΦ i j).trans <| ENNReal.ofReal_le_ofReal <|
     Real.tanh_le_self <| mul_nonneg (by norm_num) <| tsum_nonneg fun _ ↦ Φ.osc_nonneg _
 
-/-- **Dobrushin's row sums for a potential on the full shift**:
-`∑_j c_{ij} ≤ ½ ∑_{B ∋ i} (|B| - 1) δ(Φ_B)`, since
-`c_{ii} = 0` and each set `B ∋ i` contains `|B| - 1` sites `j ≠ i`. The weighted oscillation
+/-- *Dobrushin's row sums for a potential on the full shift*:
+$`\sum_j c_{ij} \le \frac{1}{2} \sum_{B \ni i} (|B| - 1) \delta(\Phi_B)`, since
+$`c_{ii} = 0` and each set $`B \ni i` contains $`|B| - 1` sites $`j \ne i`. The weighted oscillation
 series on the right is assumed summable. This is the counting-measure case of
-`TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernelWith_le`. -/
+{name}`TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernelWith_le`. -/
 theorem tsum_dobrushinCoeff_gibbsKernel_le (hΦ : Φ.IsAbsSummable) (i : I)
     (hsum : Summable fun B : {B : Finset I // i ∈ B} ↦ (((B : Finset I).card : ℝ) - 1) * Φ.osc B) :
     ∑' j, dobrushinCoeff (fun Λ ↦ ⇑(gibbsKernel Γ hΦ Λ)) i j ≤
@@ -152,11 +160,11 @@ section HighTemperature
 variable [Finite S] [MeasurableSpace S] [Countable I]
   (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace S]
 
-/-- **Uniqueness of the Gibbs measure at high temperature.** Let `Φ` be an absolutely summable
+/-- *Uniqueness of the Gibbs measure at high temperature.* Let {lean}`Φ` be an absolutely summable
 potential on the full shift over countably many sites with nonempty finite discrete spins. Assume
-the weighted sup-norm series
-`∑_{B ∋ i} (|B| - 1) ‖Φ_B‖∞` is summable at every site, with each sum at most a uniform
-real bound `b`. If `2 |β| b < 1`, the potential `βΦ` has exactly one Gibbs probability measure. -/
+the weighted sup-norm series $`\sum_{B \ni i} (|B| - 1) \|\Phi_B\|\infty` is summable at every site,
+with each sum at most a uniform real bound {lean}`b`. If $`2 |\beta| b < 1`, the potential
+$`\beta\Phi` has exactly one Gibbs probability measure. -/
 theorem existsUnique_isGibbs_of_highTemperature [Nonempty S] [DiscreteMeasurableSpace S]
     [DiscreteTopology S] (hΦ : Φ.IsAbsSummable) {b β : ℝ}
     (hsum : ∀ i : I, Summable fun B : {B : Finset I // i ∈ B} ↦

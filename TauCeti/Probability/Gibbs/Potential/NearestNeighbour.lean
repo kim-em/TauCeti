@@ -8,27 +8,31 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import TauCeti.Probability.Gibbs.Potential
 import TauCeti.Data.Finset.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest-neighbour potentials
 
-A potential is *nearest-neighbour* for a graph `G` (`TauCeti.Potential.IsNearestNeighbour`) when
-the energy of every set that is not a clique of `G` vanishes. A clique that meets a volume `Λ`
-lies in `Λ` and its neighbours, so the Hamiltonian in `Λ` only sees the spins there
-(`TauCeti.Potential.IsNearestNeighbour.hamiltonian_eq`).
+A potential is _nearest-neighbour_ for a graph $`G`
+({forward}`TauCeti.Potential.IsNearestNeighbour`) when the energy of every set that is not a clique
+of $`G` vanishes. A clique that meets a volume $`\Lambda` lies in $`\Lambda` and its neighbours, so
+the Hamiltonian in $`\Lambda` only sees the spins there
+({forward}`TauCeti.Potential.IsNearestNeighbour.hamiltonian_eq`).
 
-A clique meets an independent set of `G` in at most one site. So for an independent `Λ`, every
-set with nonzero energy that meets `Λ` meets it in exactly one site, and the Hamiltonian in `Λ`
-is the sum of the single-site Hamiltonians
-(`TauCeti.Potential.IsNearestNeighbour.hamiltonian_eq_sum_hamiltonian_singleton`). Evaluated at
-the configuration `ζ ω_{Λᶜ}` equal to `ζ` on `Λ` and to `ω` off `Λ`, the summand at `i` sees only
-the spin `ζ i` among those in `Λ`
-(`TauCeti.Potential.IsNearestNeighbour.hamiltonian_updateFinset_eq_sum`); this is the
-factorisation behind the coding method.
+A clique meets an independent set of $`G` in at most one site. So for an independent $`\Lambda`,
+every set with nonzero energy that meets $`\Lambda` meets it in exactly one site, and the
+Hamiltonian in $`\Lambda` is the sum of the single-site Hamiltonians
+({forward}`TauCeti.Potential.IsNearestNeighbour.hamiltonian_eq_sum_hamiltonian_singleton`).
+Evaluated at the configuration $`\zeta \omega_{\Lambda^c}` equal to $`\zeta` on $`\Lambda` and to
+$`\omega` off $`\Lambda`, the summand at $`i` sees only the spin $`\zeta i` among those in
+$`\Lambda` ({forward}`TauCeti.Potential.IsNearestNeighbour.hamiltonian_updateFinset_eq_sum`); this
+is the factorisation behind the coding method.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011), (2.17),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011), (2.17),
   p. 30.
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §6.1.
@@ -42,8 +46,8 @@ namespace TauCeti.Potential
 
 variable {I E : Type*} (Φ : Potential I E)
 
-/-- A nearest-neighbour (Markov) potential for the graph `G`: the energy of every set that is
-not a clique of `G` vanishes. -/
+/-- A nearest-neighbour (Markov) potential for the graph {lean}`G`: the energy of every set that is
+not a clique of {lean}`G` vanishes. -/
 def IsNearestNeighbour (G : SimpleGraph I) : Prop :=
   ∀ (B : Finset I) (ω : I → E), ¬G.IsClique (B : Set I) → Φ B ω = 0
 
@@ -52,8 +56,9 @@ theorem isNearestNeighbour_iff (G : SimpleGraph I) :
   by rfl
 
 variable {Φ} in
-/-- **Locality of the Hamiltonian.** The Hamiltonian in `Λ` of a nearest-neighbour potential
-depends on the configuration only through the spins in `Λ` and at the neighbours of `Λ`. -/
+/-- *Locality of the Hamiltonian.* The Hamiltonian in {lean}`Λ` of a nearest-neighbour potential
+depends on the configuration only through the spins in {lean}`Λ` and at the neighbours of {lean}`Λ`.
+-/
 theorem IsNearestNeighbour.hamiltonian_eq {G : SimpleGraph I} (hΦ : Φ.IsNearestNeighbour G)
     {Λ : Finset I} {ω η : I → E} (h : ∀ j ∈ Λ, ω j = η j)
     (h' : ∀ i ∈ Λ, ∀ j, G.Adj i j → ω j = η j) :
@@ -71,10 +76,10 @@ theorem IsNearestNeighbour.hamiltonian_eq {G : SimpleGraph I} (hΦ : Φ.IsNeares
 
 variable {Φ}
 
-/-- **The Hamiltonian of an independent set splits.** For a nearest-neighbour potential and an
-independent set `Λ` of the graph, the Hamiltonian in `Λ` is the sum of the single-site
-Hamiltonians `H_{{i}}`, `i ∈ Λ`, wherever their series converge: a set with nonzero energy is a
-clique, and meets `Λ` in at most one site. -/
+/-- *The Hamiltonian of an independent set splits.* For a nearest-neighbour potential and an
+independent set {lean}`Λ` of the graph, the Hamiltonian in {lean}`Λ` is the sum of the single-site
+Hamiltonians $`H_{\{i\}}`, $`i \in \Lambda`, wherever their series converge: a set with nonzero
+energy is a clique, and meets {lean}`Λ` in at most one site. -/
 theorem IsNearestNeighbour.hamiltonian_eq_sum_hamiltonian_singleton {G : SimpleGraph I}
     (hΦ : Φ.IsNearestNeighbour G) {Λ : Finset I} (hΛ : G.IsIndepSet (Λ : Set I)) {ω : I → E}
     (h : ∀ i ∈ Λ, Summable fun B : {B : Finset I | ¬Disjoint B {i}} ↦ Φ B ω) :
@@ -104,9 +109,9 @@ theorem IsNearestNeighbour.hamiltonian_eq_sum_hamiltonian_singleton {G : SimpleG
 
 variable [DecidableEq I]
 
-/-- For a nearest-neighbour potential and an independent set `Λ` containing `i`, the single-site
-Hamiltonian `H_{{i}}` at `ζ ω_{Λᶜ}` sees only the spin `ζ i` among the spins in `Λ`: the
-neighbours of `i` lie outside `Λ`. -/
+/-- For a nearest-neighbour potential and an independent set {lean}`Λ` containing {lean}`i`, the
+single-site Hamiltonian $`H_{\{i\}}` at $`\zeta \omega_{\Lambda^c}` sees only the spin $`\zeta i`
+among the spins in {lean}`Λ`: the neighbours of {lean}`i` lie outside {lean}`Λ`. -/
 theorem IsNearestNeighbour.hamiltonian_singleton_updateFinset {G : SimpleGraph I}
     (hΦ : Φ.IsNearestNeighbour G) {Λ : Finset I} (hΛ : G.IsIndepSet (Λ : Set I)) {i : I}
     (hi : i ∈ Λ) (ω : I → E) (ζ : Λ → E) :
@@ -116,9 +121,11 @@ theorem IsNearestNeighbour.hamiltonian_singleton_updateFinset {G : SimpleGraph I
   · rw [Finset.mem_singleton.mp hk] at hj
     rw [updateFinset_apply_of_notMem fun hjΛ ↦ hΛ hi hjΛ hj.ne hj, update_of_ne hj.ne']
 
-/-- **The coding identity for the Hamiltonian.** For a nearest-neighbour potential and an
-independent set `Λ` of the graph, `H_Λ(ζ ω_{Λᶜ}) = ∑_{i ∈ Λ} H_{{i}}(ζ_i ω_{-i})`, where
-`ζ_i ω_{-i}` is `Function.update ω i (ζ i)`, wherever the single-site series converge. -/
+/-- *The coding identity for the Hamiltonian.* For a nearest-neighbour potential and an independent
+set {lean}`Λ` of the graph,
+$`H_\Lambda(\zeta \omega_{\Lambda^c}) = \sum_{i \in \Lambda} H_{\{i\}}(\zeta_i \omega_{-i})`, where
+$`\zeta_i \omega_{-i}` is {lean}`fun (i : Λ) ↦ Function.update ω i (ζ i)`, wherever the single-site
+series converge. -/
 theorem IsNearestNeighbour.hamiltonian_updateFinset_eq_sum {G : SimpleGraph I}
     (hΦ : Φ.IsNearestNeighbour G) {Λ : Finset I} (hΛ : G.IsIndepSet (Λ : Set I)) {ω : I → E}
     {ζ : Λ → E}

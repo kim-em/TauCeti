@@ -12,6 +12,8 @@ public import TauCeti.Probability.IdentDistrib.Dual
 public import TauCeti.Probability.IndependentSeries.PartialSum
 import TauCeti.Probability.Independence.Sign
 
+set_option doc.verso true
+
 /-!
 # Reflected limits of independent symmetric series
 
@@ -26,10 +28,10 @@ ambient real normed space need be neither complete nor separable.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, proof of Theorem 6.4.5.
 * K. Itô and M. Nisio, *On the convergence of sums of independent Banach space valued
-  random variables*, Osaka J. Math. **5** (1968), 35–48.
+  random variables*, Osaka J. Math. *5* (1968), 35–48.
 -/
 
 public section

@@ -11,6 +11,8 @@ import Mathlib.Probability.BorelCantelli
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.Independence.Basic
 
+set_option doc.verso true
+
 /-!
 # Borel–Cantelli for independent observations
 
@@ -27,8 +29,8 @@ open scoped ENNReal
 
 namespace ProbabilityTheory
 
-/-- **Borel–Cantelli for independent observations.** The probabilities of the events
-`X i ∈ s i` are summable if and only if almost surely only finitely many of them occur. -/
+/-- *Borel–Cantelli for independent observations.* The probabilities of the events
+$`X i \in s i` are summable if and only if almost surely only finitely many of them occur. -/
 theorem iIndepFun.summable_measureReal_preimage_iff {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {β : ℕ → Type*} [∀ i, MeasurableSpace (β i)] {X : ∀ i, Ω → β i}
     (hind : iIndepFun X μ) (hX : ∀ i, AEMeasurable (X i) μ)

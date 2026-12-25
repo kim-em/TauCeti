@@ -11,24 +11,25 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import TauCeti.Probability.FreeProbability.Distribution.Star
 public import TauCeti.Probability.FreeProbability.Semicircular.System
 
+set_option doc.verso true
+
 /-!
 # Circular elements
 
 A standard circular element has just two nonzero joint cumulants in the element and its
 adjoint: the second cumulants in the two alternating orders are both one. We express this
-using the existing semicircular-system predicate for the doubled family `(c, c*)`; here
+using the existing semicircular-system predicate for the doubled family $`(c, c^*)`; here
 semicircular systems are algebraic and their coordinates need not be selfadjoint.
 
-The linear change of coordinates `(x, y) ↦ ((x + iy)/√2, (x - iy)/√2)` turns two free
-variance-one selfadjoint semicircular elements into a circular element. Conversely the
-normalized real and imaginary parts of a circular element form a free variance-one
-semicircular pair. Thus the cumulant definition determines the entire star distribution,
-not only its second moments. Positivity and traciality of the ambient functional are not
-assumed.
+The linear change of coordinates $`(x, y) \mapsto ((x + iy)/\sqrt{2}, (x - iy)/\sqrt{2})` turns two
+free variance-one selfadjoint semicircular elements into a circular element. Conversely the
+normalized real and imaginary parts of a circular element form a free variance-one semicircular
+pair. Thus the cumulant definition determines the entire star distribution, not only its second
+moments. Positivity and traciality of the ambient functional are not assumed.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 15.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 15.
 -/
 
 public section
@@ -41,7 +42,7 @@ variable {A B : Type*} [Ring A] [Algebra ℂ A] [StarRing A]
   [Ring B] [Algebra ℂ B] [StarRing B]
   {φ : A →ₗ[ℂ] ℂ} {ψ : B →ₗ[ℂ] ℂ} {c : A} {d : B}
 
-/-- A standard circular element: the doubled family `(c, c*)` has only second joint
+/-- A standard circular element: the doubled family $`(c, c^*)` has only second joint
 cumulants, with covariance zero on the diagonal and one off the diagonal. -/
 abbrev IsCircular (φ : A →ₗ[ℂ] ℂ) (c : A) : Prop :=
   IsSemicircularSystem φ ![c, star c] !![0, 1; 1, 0]
@@ -105,7 +106,7 @@ private theorem circular_normalization :
   linear_combination -hs
 
 /-- Two free variance-one selfadjoint semicircular coordinates give a circular element
-`(x + iy)/√2`. The system hypothesis includes normalization and freeness. -/
+$`(x + iy)/\sqrt{2}`. The system hypothesis includes normalization and freeness. -/
 theorem IsSemicircularSystem.isCircular [StarModule ℂ A] {s : Fin 2 → A}
     (h : IsSemicircularSystem φ s (1 : Matrix (Fin 2) (Fin 2) ℂ))
     (hs : ∀ i, IsSelfAdjoint (s i)) :

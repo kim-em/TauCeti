@@ -6,59 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.BlackScholes.ConditionalPrice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discounted Black–Scholes value process is a martingale
 
-Let the stock `S_t = s exp ((r - σ² / 2) t + σ W_t)` have drift equal to the interest rate `r`,
-for a Brownian motion `W` relative to a filtration `ℱ`, and fix a maturity `T`. The time-`u`
-value of a claim paying `h (S_T)` at `T` is the risk-neutral price
-`V_u = riskNeutralPrice h S_u r σ (T - u)`, and its discounted value is `e^{-r u} V_u`. Stopped at
-`T`, that is evaluated at `min u T`, the discounted value process is a version of the closed
-martingale `E[e^{-r T} h (S_T) | ℱ_u]`. Hence it is a martingale relative to `ℱ` on the whole
-time axis, and it lies in `Lᵖ` whenever the discounted claim does (`1 ≤ p`).
+Let the stock $`S_t = s \exp ((r - \sigma^2 / 2) t + \sigma W_t)` have drift equal to the interest
+rate $`r`, for a Brownian motion $`W` relative to a filtration $`\mathcal{F}`, and fix a maturity
+$`T`. The time-$`u` value of a claim paying $`h (S_T)` at $`T` is the risk-neutral price
+$`V_u = \operatorname{riskNeutralPrice}(h, S_u, r, \sigma, T - u)`, and its discounted value is
+$`e^{-r u} V_u`. Stopped at $`T`, that is evaluated at $`\min(u, T)`, the discounted value process
+is a version of the closed martingale $`E[e^{-r T} h (S_T) | \mathcal{F}_u]`. Hence it is a
+martingale relative to $`\mathcal{F}` on the whole time axis, and it lies in $`L^p` whenever the
+discounted claim does ($`1 \le p`).
 
-For the call and put payoffs the value is the extended Black–Scholes price `C = callValue`,
-respectively `P = putValue`. Their discounted value processes `e^{-r u} C(S_u, T - u)` and
-`e^{-r u} P(S_u, T - u)`, stopped at `T`, are martingales, the call lies in every `Lᵖ` with
-`p < ∞`, and the put is bounded. The same holds in the Black–Scholes market itself, where the
-stock has an arbitrary drift `μ` under the physical measure `P`: the discounted value processes
-are martingales under the risk-neutral measure `Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`, and
-lie in the corresponding `Lᵖ(Q)`.
+For the call and put payoffs the value is the extended Black–Scholes price
+{forward_lean (ns := TauCeti.BlackScholes)}`C = callValue`, respectively
+{forward_lean (ns := TauCeti.BlackScholes)}`P = putValue`. Their discounted value processes
+$`e^{-r u} C(S_u, T - u)` and $`e^{-r u} P(S_u, T - u)`, stopped at $`T`, are martingales, the call
+lies in every $`L^p` with $`p < \infty`, and the put is bounded. The same holds in the Black–Scholes
+market itself, where the stock has an arbitrary drift $`\mu` under the physical measure $`P`: the
+discounted value processes are martingales under the risk-neutral measure $`Q = P` tilted by
+$`\omega \mapsto -\kappa W_T(\omega)` ({name}`MeasureTheory.Measure.tilted`),
+$`\kappa = (\mu - r) / \sigma`, and lie in the corresponding $`L^p(Q)`.
 
-Finally, along every path on which `W` is continuous at `T`, `C(S_t, T - t) → (S_T - K)⁺` and
-`P(S_t, T - t) → (K - S_T)⁺` as `t → T`, by joint continuity of the extended prices. For a Brownian
-motion with almost surely continuous paths the value processes therefore converge almost surely to
-the payoffs at maturity.
+Finally, along every path on which $`W` is continuous at $`T`, $`C(S_t, T - t) \to (S_T - K)^+` and
+$`P(S_t, T - t) \to (K - S_T)^+` as $`t \to T`, by joint continuity of the extended prices. For a
+Brownian motion with almost surely continuous paths the value processes therefore converge almost
+surely to the payoffs at maturity.
 
-With the bond `β_t = e^{r t}`, these are the true-martingale, square-integrability and
-terminal-convergence conditions on the discounted price `C(S_t, t) / β_t` that an admissible
+With the bond $`\beta_t = e^{r t}`, these are the true-martingale, square-integrability and
+terminal-convergence conditions on the discounted price $`C(S_t, t) / \beta_t` that an admissible
 replicating strategy for the call or put must satisfy. The stochastic integrability of the delta
 hedge against the stock is a separate condition and is not treated here.
 
 ## Main declarations
 
 All declarations about martingales are in the namespace
-`TauCeti.Probability.IsFilteredPreBrownianReal`.
+{name}`TauCeti.Probability.IsFilteredPreBrownianReal`.
 
-* `discounted_riskNeutralPrice_ae_eq_condExp`: the stopped discounted value process is a version
-  of `E[e^{-r T} h (S_T) | ℱ_u]`.
-* `martingale_discounted_riskNeutralPrice`, `memLp_discounted_riskNeutralPrice`: it is a
-  martingale, in `Lᵖ` with the claim.
-* `martingale_discounted_callValue`, `memLp_discounted_callValue`,
-  `martingale_discounted_putValue`, `memLp_discounted_putValue`: the call and put.
-* `martingale_discounted_callValue_tilted`, `memLp_discounted_callValue_tilted`,
-  `martingale_discounted_putValue_tilted`, `memLp_discounted_putValue_tilted`: the call and put in
-  the Black–Scholes market, under the risk-neutral measure.
-* `TauCeti.BlackScholes.tendsto_callValue_geometricBrownianMotion`,
-  `TauCeti.BlackScholes.tendsto_putValue_geometricBrownianMotion`: convergence to the payoffs at
-  maturity.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.discounted_riskNeutralPrice_ae_eq_condExp)}`discounted_riskNeutralPrice_ae_eq_condExp`:
+  the stopped discounted value process is a version of $`E[e^{-r T} h (S_T) | \mathcal{F}_u]`.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_riskNeutralPrice)}`martingale_discounted_riskNeutralPrice`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.memLp_discounted_riskNeutralPrice)}`memLp_discounted_riskNeutralPrice`:
+  it is a martingale, in $`L^p` with the claim.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_callValue)}`martingale_discounted_callValue`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.memLp_discounted_callValue)}`memLp_discounted_callValue`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_putValue)}`martingale_discounted_putValue`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.memLp_discounted_putValue)}`memLp_discounted_putValue`:
+  the call and put.
+* {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_callValue_tilted)}`martingale_discounted_callValue_tilted`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.memLp_discounted_callValue_tilted)}`memLp_discounted_callValue_tilted`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.martingale_discounted_putValue_tilted)}`martingale_discounted_putValue_tilted`,
+  {forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.memLp_discounted_putValue_tilted)}`memLp_discounted_putValue_tilted`:
+  the call and put in the Black–Scholes market, under the risk-neutral measure.
+* {forward}`TauCeti.BlackScholes.tendsto_callValue_geometricBrownianMotion`,
+  {forward}`TauCeti.BlackScholes.tendsto_putValue_geometricBrownianMotion`: convergence to the
+  payoffs at maturity.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5 and §5.2.
-* I. Karatzas, S. E. Shreve, *Methods of Mathematical Finance*, Springer, 1998, §1.4 and §2.4.
+* I. Karatzas, S. E. Shreve, _Methods of Mathematical Finance_, Springer, 1998, §1.4 and §2.4.
 -/
 
 public section
@@ -75,10 +87,12 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtrat
 
 /-! ### The value process of a claim on the terminal stock -/
 
-/-- **The value process as a closed martingale.** For a stock with drift `r` driven by a Brownian
-motion relative to `ℱ` and a claim `h (S_T)` with `h` measurable and `h (S_T)` integrable, the
-discounted value process `e^{-r u} riskNeutralPrice h S_u r σ (T - u)`, stopped at `T`, is at every
-time `u` a version of the conditional expectation `E[e^{-r T} h (S_T) | ℱ_u]`. -/
+/-- *The value process as a closed martingale.* For a stock with drift {lean}`r` driven by a
+Brownian motion relative to {lean}`ℱ` and a claim $`h (S_T)` with {lean}`h` measurable and
+$`h (S_T)` integrable, the discounted value process
+$`e^{-r u} \operatorname{riskNeutralPrice}(h, S_u, r, \sigma, T - u)` (see
+{name}`TauCeti.BlackScholes.riskNeutralPrice`), stopped at {lean}`T`, is at every time {lean}`u` a
+version of the conditional expectation $`E[e^{-r T} h (S_T) | \mathcal{F}_u]`. -/
 theorem discounted_riskNeutralPrice_ae_eq_condExp (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r σ : ℝ) (hh : Measurable h)
     (hint : Integrable (fun ω ↦ h (geometricBrownianMotion s r σ W T ω)) P) (u : ℝ≥0) :
@@ -105,10 +119,12 @@ theorem discounted_riskNeutralPrice_ae_eq_condExp (hW : IsFilteredPreBrownianRea
     rw [condExp_of_stronglyMeasurable (ℱ.le u) hm (hint.const_mul _), min_eq_right hTu]
     exact Eventually.of_forall fun ω ↦ by simp
 
-/-- **The discounted value process is a martingale.** For a stock with drift `r` driven by a
-Brownian motion relative to `ℱ` and a claim `h (S_T)` with `h` measurable and `h (S_T)` integrable,
-the discounted value process `e^{-r u} riskNeutralPrice h S_u r σ (T - u)`, stopped at `T`, is a
-martingale relative to `ℱ`. -/
+/-- *The discounted value process is a martingale.* For a stock with drift {lean}`r` driven by a
+Brownian motion relative to {lean}`ℱ` and a claim $`h (S_T)` with {lean}`h` measurable and
+$`h (S_T)` integrable, the discounted value process
+$`e^{-r u} \operatorname{riskNeutralPrice}(h, S_u, r, \sigma, T - u)` (see
+{name}`TauCeti.BlackScholes.riskNeutralPrice`), stopped at {lean}`T`, is a martingale relative to
+{lean}`ℱ`. -/
 theorem martingale_discounted_riskNeutralPrice (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r σ : ℝ) (hh : Measurable h)
     (hint : Integrable (fun ω ↦ h (geometricBrownianMotion s r σ W T ω)) P) :
@@ -123,9 +139,10 @@ theorem martingale_discounted_riskNeutralPrice (hW : IsFilteredPreBrownianReal �
       (ℱ.mono (min_le_left u T)) le_rfl
   exact (((measurable_riskNeutralPrice hh r σ _).comp hS).const_mul _).stronglyMeasurable
 
-/-- **Integrability of the value process.** If the claim `h (S_T)` lies in `Lᵖ`, `1 ≤ p`, then so
-does the discounted value process `e^{-r u} riskNeutralPrice h S_u r σ (T - u)`, stopped at `T`, at
-every time `u`. -/
+/-- *Integrability of the value process.* If the claim $`h (S_T)` lies in $`L^p`, $`1 \le p`, then
+so does the discounted value process
+$`e^{-r u} \operatorname{riskNeutralPrice}(h, S_u, r, \sigma, T - u)` (see
+{name}`TauCeti.BlackScholes.riskNeutralPrice`), stopped at {lean}`T`, at every time {lean}`u`. -/
 theorem memLp_discounted_riskNeutralPrice (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r σ : ℝ) (hh : Measurable h) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hmem : MemLp (fun ω ↦ h (geometricBrownianMotion s r σ W T ω)) p P) (u : ℝ≥0) :
@@ -155,9 +172,10 @@ private theorem putValue_min_eq_riskNeutralPrice (r : ℝ) (hσ : 0 < σ) (hK : 
   (riskNeutralPrice_put_eq_putValue hσ hK
     (sub_nonneg.2 (NNReal.coe_le_coe.2 (min_le_right u T)))).symm
 
-/-- **The discounted call value is a martingale.** For a stock with drift `r` and volatility
-`σ > 0` driven by a Brownian motion relative to `ℱ`, the discounted Black–Scholes call value
-`e^{-r u} C(S_u, T - u)`, stopped at the maturity `T`, is a martingale relative to `ℱ`. -/
+/-- *The discounted call value is a martingale.* For a stock with drift {lean}`r` and volatility
+$`\sigma > 0` driven by a Brownian motion relative to {lean}`ℱ`, the discounted Black–Scholes call
+value $`e^{-r u} C(S_u, T - u)`, stopped at the maturity {lean}`T`, is a martingale relative to
+{lean}`ℱ`. -/
 theorem martingale_discounted_callValue (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r : ℝ) (hσ : 0 < σ) (hK : 0 < K) :
     Martingale (fun u ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -168,9 +186,10 @@ theorem martingale_discounted_callValue (hW : IsFilteredPreBrownianReal ℱ W P)
     (by fun_prop : Continuous fun x : ℝ ↦ (x - K)⁺).measurable
     ((hW.integrable_geometricBrownianMotion s r σ T).sub (integrable_const K)).pos_part
 
-/-- **The discounted put value is a martingale.** For a stock with drift `r` and volatility
-`σ > 0` driven by a Brownian motion relative to `ℱ`, the discounted Black–Scholes put value
-`e^{-r u} P(S_u, T - u)`, stopped at the maturity `T`, is a martingale relative to `ℱ`. -/
+/-- *The discounted put value is a martingale.* For a stock with drift {lean}`r` and volatility
+$`\sigma > 0` driven by a Brownian motion relative to {lean}`ℱ`, the discounted Black–Scholes put
+value $`e^{-r u} P(S_u, T - u)`, stopped at the maturity {lean}`T`, is a martingale relative to
+{lean}`ℱ`. -/
 theorem martingale_discounted_putValue (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r : ℝ) (hσ : 0 < σ) (hK : 0 < K) :
     Martingale (fun u ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -181,10 +200,10 @@ theorem martingale_discounted_putValue (hW : IsFilteredPreBrownianReal ℱ W P)
     (by fun_prop : Continuous fun x : ℝ ↦ (K - x)⁺).measurable
     ((integrable_const K).sub (hW.integrable_geometricBrownianMotion s r σ T)).pos_part
 
-/-- **The discounted call value has finite moments.** For a stock with drift `r` and volatility
-`σ > 0` driven by a Brownian motion relative to `ℱ`, the discounted Black–Scholes call value
-`e^{-r u} C(S_u, T - u)`, stopped at the maturity `T`, lies in `Lᵖ` for every `p < ∞`; in
-particular it is square integrable. -/
+/-- *The discounted call value has finite moments.* For a stock with drift {lean}`r` and volatility
+$`\sigma > 0` driven by a Brownian motion relative to {lean}`ℱ`, the discounted Black–Scholes call
+value $`e^{-r u} C(S_u, T - u)`, stopped at the maturity {lean}`T`, lies in $`L^p` for every
+$`p < \infty`; in particular it is square integrable. -/
 theorem memLp_discounted_callValue (hW : IsFilteredPreBrownianReal ℱ W P)
     (s r : ℝ) (hσ : 0 < σ) (hK : 0 < K) {p : ℝ≥0∞} (hp : p ≠ ∞) (u : ℝ≥0) :
     MemLp (fun ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -200,10 +219,10 @@ theorem memLp_discounted_callValue (hW : IsFilteredPreBrownianReal ℱ W P)
   rw [posPart_def]
   exact sup_le (le_abs_self _) (abs_nonneg _)
 
-/-- **The discounted put value is bounded.** For a stock with nonnegative initial value `s`, drift
-`r` and volatility `σ > 0` driven by a Brownian motion relative to `ℱ`, the discounted
-Black–Scholes put value `e^{-r u} P(S_u, T - u)`, stopped at the maturity `T`, is bounded by
-`K e^{-r T}`, so it lies in `Lᵖ` for every `p`. -/
+/-- *The discounted put value is bounded.* For a stock with nonnegative initial value {lean}`s`,
+drift {lean}`r` and volatility $`\sigma > 0` driven by a Brownian motion relative to {lean}`ℱ`, the
+discounted Black–Scholes put value $`e^{-r u} P(S_u, T - u)`, stopped at the maturity {lean}`T`, is
+bounded by $`K e^{-r T}`, so it lies in $`L^p` for every {lean}`p`. -/
 theorem memLp_discounted_putValue (hW : IsFilteredPreBrownianReal ℱ W P) (hs : 0 ≤ s)
     (r : ℝ) (hσ : 0 < σ) (hK : 0 < K) (p : ℝ≥0∞) (u : ℝ≥0) :
     MemLp (fun ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -227,11 +246,12 @@ theorem memLp_discounted_putValue (hW : IsFilteredPreBrownianReal ℱ W P) (hs :
 
 /-! ### The call and the put under the risk-neutral measure of the Black–Scholes market -/
 
-/-- **The discounted call value is a risk-neutral martingale.** Let the stock have drift `μ` and
-volatility `σ > 0` under `P`, driven by a Brownian motion relative to `ℱ`, and let
-`Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`, be the risk-neutral measure for the maturity `T`.
-The discounted Black–Scholes call value `e^{-r u} C(S_u, T - u)`, stopped at `T`, is a martingale
-relative to `ℱ` under `Q`. -/
+/-- *The discounted call value is a risk-neutral martingale.* Let the stock have drift {lean}`μ` and
+volatility $`\sigma > 0` under {lean}`P`, driven by a Brownian motion relative to {lean}`ℱ`, and let
+$`Q = P` tilted by $`\omega \mapsto -\kappa W_T(\omega)` ({name}`MeasureTheory.Measure.tilted`),
+$`\kappa = (\mu - r) / \sigma`, be the risk-neutral measure for the maturity {lean}`T`. The
+discounted Black–Scholes call value $`e^{-r u} C(S_u, T - u)`, stopped at {lean}`T`, is a martingale
+relative to {lean}`ℱ` under $`Q`. -/
 theorem martingale_discounted_callValue_tilted (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K) :
     Martingale (fun u ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -240,11 +260,12 @@ theorem martingale_discounted_callValue_tilted (hW : IsFilteredPreBrownianReal �
   simp_rw [geometricBrownianMotion_eq_riskNeutral s μ r hσ.ne' (min_le_right _ T)]
   exact (hW.sub_mul_min_tilted_mul_eval _ T).martingale_discounted_callValue s r hσ hK
 
-/-- **The discounted put value is a risk-neutral martingale.** Let the stock have drift `μ` and
-volatility `σ > 0` under `P`, driven by a Brownian motion relative to `ℱ`, and let
-`Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`, be the risk-neutral measure for the maturity `T`.
-The discounted Black–Scholes put value `e^{-r u} P(S_u, T - u)`, stopped at `T`, is a martingale
-relative to `ℱ` under `Q`. -/
+/-- *The discounted put value is a risk-neutral martingale.* Let the stock have drift {lean}`μ` and
+volatility $`\sigma > 0` under {lean}`P`, driven by a Brownian motion relative to {lean}`ℱ`, and let
+$`Q = P` tilted by $`\omega \mapsto -\kappa W_T(\omega)` ({name}`MeasureTheory.Measure.tilted`),
+$`\kappa = (\mu - r) / \sigma`, be the risk-neutral measure for the maturity {lean}`T`. The
+discounted Black–Scholes put value $`e^{-r u} P(S_u, T - u)`, stopped at {lean}`T`, is a martingale
+relative to {lean}`ℱ` under $`Q`. -/
 theorem martingale_discounted_putValue_tilted (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K) :
     Martingale (fun u ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -253,10 +274,11 @@ theorem martingale_discounted_putValue_tilted (hW : IsFilteredPreBrownianReal �
   simp_rw [geometricBrownianMotion_eq_riskNeutral s μ r hσ.ne' (min_le_right _ T)]
   exact (hW.sub_mul_min_tilted_mul_eval _ T).martingale_discounted_putValue s r hσ hK
 
-/-- **The discounted call value has finite risk-neutral moments.** In the Black–Scholes market
-with stock drift `μ`, volatility `σ > 0` and risk-neutral measure `Q = P.tilted (-κ W_T ·)`,
-`κ = (μ - r) / σ`, the discounted call value `e^{-r u} C(S_u, T - u)`, stopped at `T`, lies in
-`Lᵖ(Q)` for every `p < ∞`. -/
+/-- *The discounted call value has finite risk-neutral moments.* In the Black–Scholes market with
+stock drift {lean}`μ`, volatility $`\sigma > 0` and risk-neutral measure $`Q = P` tilted by
+$`\omega \mapsto -\kappa W_T(\omega)` ({name}`MeasureTheory.Measure.tilted`),
+$`\kappa = (\mu - r) / \sigma`, the discounted call value $`e^{-r u} C(S_u, T - u)`, stopped at
+{lean}`T`, lies in $`L^p(Q)` for every $`p < \infty`. -/
 theorem memLp_discounted_callValue_tilted (hW : IsFilteredPreBrownianReal ℱ W P)
     (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K) {p : ℝ≥0∞} (hp : p ≠ ∞) (u : ℝ≥0) :
     MemLp (fun ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -265,10 +287,11 @@ theorem memLp_discounted_callValue_tilted (hW : IsFilteredPreBrownianReal ℱ W 
   simp_rw [geometricBrownianMotion_eq_riskNeutral s μ r hσ.ne' (min_le_right _ T)]
   exact (hW.sub_mul_min_tilted_mul_eval _ T).memLp_discounted_callValue s r hσ hK hp u
 
-/-- **The discounted put value is bounded under the risk-neutral measure.** In the Black–Scholes
-market with nonnegative initial stock value `s`, stock drift `μ`, volatility `σ > 0` and
-risk-neutral measure `Q = P.tilted (-κ W_T ·)`, `κ = (μ - r) / σ`, the discounted put value
-`e^{-r u} P(S_u, T - u)`, stopped at `T`, lies in `Lᵖ(Q)` for every `p`. -/
+/-- *The discounted put value is bounded under the risk-neutral measure.* In the Black–Scholes
+market with nonnegative initial stock value {lean}`s`, stock drift {lean}`μ`, volatility
+$`\sigma > 0` and risk-neutral measure $`Q = P` tilted by $`\omega \mapsto -\kappa W_T(\omega)`
+({name}`MeasureTheory.Measure.tilted`), $`\kappa = (\mu - r) / \sigma`, the discounted put value
+$`e^{-r u} P(S_u, T - u)`, stopped at {lean}`T`, lies in $`L^p(Q)` for every {lean}`p`. -/
 theorem memLp_discounted_putValue_tilted (hW : IsFilteredPreBrownianReal ℱ W P) (hs : 0 ≤ s)
     (μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K) (p : ℝ≥0∞) (u : ℝ≥0) :
     MemLp (fun ω ↦ exp (-r * (min u T : ℝ≥0)) *
@@ -287,9 +310,10 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {W : ℝ≥0 → Ω → ℝ} {σ K : ℝ} {T : ℝ≥0} {ω : Ω}
 
-/-- **The call value converges to the payoff at maturity.** Along a path on which the driving
-process `W` is continuous at the maturity `T`, the Black–Scholes call value `C(S_t, T - t)` of the
-geometric Brownian motion `S` (of any drift `μ`) tends to the payoff `(S_T - K)⁺` as `t → T`. -/
+/-- *The call value converges to the payoff at maturity.* Along a path on which the driving process
+{lean}`W` is continuous at the maturity {lean}`T`, the Black–Scholes call value $`C(S_t, T - t)` of
+the geometric Brownian motion $`S` (of any drift {lean}`μ`) tends to the payoff $`(S_T - K)^+` as
+$`t \to T`. -/
 theorem tendsto_callValue_geometricBrownianMotion (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K)
     (hW : ContinuousAt (fun t ↦ W t ω) T) :
     Tendsto (fun t ↦ callValue (geometricBrownianMotion s μ σ W t ω) r σ K (T - t)) (𝓝 T)
@@ -302,9 +326,10 @@ theorem tendsto_callValue_geometricBrownianMotion (s μ r : ℝ) (hσ : 0 < σ) 
   rw [Function.comp_apply, sub_self, callValue_maturity_zero] at h
   exact h
 
-/-- **The put value converges to the payoff at maturity.** Along a path on which the driving
-process `W` is continuous at the maturity `T`, the Black–Scholes put value `P(S_t, T - t)` of the
-geometric Brownian motion `S` (of any drift `μ`) tends to the payoff `(K - S_T)⁺` as `t → T`. -/
+/-- *The put value converges to the payoff at maturity.* Along a path on which the driving process
+{lean}`W` is continuous at the maturity {lean}`T`, the Black–Scholes put value $`P(S_t, T - t)` of
+the geometric Brownian motion $`S` (of any drift {lean}`μ`) tends to the payoff $`(K - S_T)^+` as
+$`t \to T`. -/
 theorem tendsto_putValue_geometricBrownianMotion (s μ r : ℝ) (hσ : 0 < σ) (hK : 0 < K)
     (hW : ContinuousAt (fun t ↦ W t ω) T) :
     Tendsto (fun t ↦ putValue (geometricBrownianMotion s μ σ W t ω) r σ K (T - t)) (𝓝 T)

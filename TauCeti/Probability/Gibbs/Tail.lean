@@ -12,62 +12,70 @@ import TauCeti.Probability.Martingale.Convergence
 import TauCeti.Probability.Process.Tail.Subshift
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gibbs measures and the tail σ-algebra
 
-Let `γ` be a specification on a subshift `X` of configurations `I → S`, with `I` countable. A
-*tail event* is an event of `X` that is measurable for the exterior σ-algebra `𝓕_{Λᶜ}`
-(`TauCeti.Subshift.exterior`) of every finite `Λ ⊆ I`, and a tail-measurable function is one that
-is `𝓕_{Λᶜ}`-measurable for every finite `Λ`. This file shows that a Gibbs measure is determined by
-its values on the tail events, and characterises the extreme points of the convex set
-`𝒢(γ)` of Gibbs probability measures (`TauCeti.Specification.gibbsMeasures`) as the Gibbs
-probability measures that are trivial on the tail.
+Let $`\gamma` be a specification on a subshift $`X` of configurations $`I \to S`, with $`I`
+countable. A _tail event_ is an event of $`X` that is measurable for the exterior σ-algebra
+$`\mathcal{F}_{\Lambda^c}` ({name}`TauCeti.Subshift.exterior`) of every finite
+$`\Lambda \subseteq I`, and a tail-measurable function is one that is
+$`\mathcal{F}_{\Lambda^c}`-measurable for every finite $`\Lambda`. This file shows that a Gibbs
+measure is determined by its values on the tail events, and characterises the extreme points of the
+convex set $`\mathcal{G}(\gamma)` of Gibbs probability measures
+({name}`TauCeti.Specification.gibbsMeasures`) as the Gibbs probability measures that are trivial on
+the tail.
 
 ## Main statements
 
-* `TauCeti.Specification.exists_tail_ae_eq_of_isGibbs_withDensity`: if `μ` is a finite Gibbs
-  measure and `f • μ` is a Gibbs measure, then `f` agrees `μ`-almost everywhere with a
-  tail-measurable function. This is the converse of `TauCeti.Specification.IsGibbs.withDensity`.
-* `TauCeti.Specification.eq_of_forall_tail_eq`: two finite Gibbs measures that agree on the tail
-  events are equal.
-* `TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_measure_eq_zero_or_one`: a Gibbs
-  probability measure is an extreme point of `𝒢(γ)` if and only if every tail event has measure
-  `0` or `1`.
-* `TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_exists_ae_eq_const`: a Gibbs
-  probability measure is an extreme point of `𝒢(γ)` if and only if every tail-measurable real
-  function is almost surely constant. The forward direction,
-  `TauCeti.Specification.exists_ae_eq_const_of_mem_extremePoints`, holds for functions into any
-  countably separated measurable space.
-* `TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_abs_measureReal_inter_sub_mul_le`: a
-  Gibbs probability measure is an extreme point of `𝒢(γ)` if and only if it has short-range
-  correlations: every event is asymptotically independent of the events outside large finite
-  sets.
-* `TauCeti.Specification.exists_tail_separating_of_mem_extremePoints`: two distinct extreme
+* {forward}`TauCeti.Specification.exists_tail_ae_eq_of_isGibbs_withDensity`: if $`\mu` is a finite
+  Gibbs measure and $`f \cdot \mu` is a Gibbs measure, then $`f` agrees $`\mu`-almost everywhere
+  with a tail-measurable function. This is the converse of
+  {name}`TauCeti.Specification.IsGibbs.withDensity`.
+* {forward}`TauCeti.Specification.eq_of_forall_tail_eq`: two finite Gibbs measures that agree on the
+  tail events are equal.
+* {forward}`TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_measure_eq_zero_or_one`: a
+  Gibbs probability measure is an extreme point of $`\mathcal{G}(\gamma)` if and only if every tail
+  event has measure $`0` or $`1`.
+* {forward}`TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_exists_ae_eq_const`: a Gibbs
+  probability measure is an extreme point of $`\mathcal{G}(\gamma)` if and only if every
+  tail-measurable real function is almost surely constant. The forward direction,
+  {forward}`TauCeti.Specification.exists_ae_eq_const_of_mem_extremePoints`, holds for functions into
+  any countably separated measurable space.
+* {forward}`TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_abs_measureReal_inter_sub_mul_le`:
+  a Gibbs probability measure is an extreme point of $`\mathcal{G}(\gamma)` if and only if it has
+  short-range correlations: every event is asymptotically independent of the events outside large
+  finite sets.
+* {forward}`TauCeti.Specification.exists_tail_separating_of_mem_extremePoints`: two distinct extreme
   Gibbs probability measures are carried by disjoint tail events.
 
 ## Implementation notes
 
 The first statement holds one finite set at a time
-(`TauCeti.Specification.condLExp_ae_eq_of_bind_kernel_withDensity`): if both `μ` and `f • μ` are
-invariant under `γ_Λ`, the conditional Lebesgue expectation `μ⁻[f | 𝓕_{Λᶜ}]` is a version of `f`,
-because integrating the `𝓕_{Λᶜ}`-measurable function `γ_Λ (C | ·)` against `f • μ` or against
-`μ⁻[f | 𝓕_{Λᶜ}] • μ` gives the same masses. The
+({forward}`TauCeti.Specification.condLExp_ae_eq_of_bind_kernel_withDensity`): if both $`\mu` and
+$`f \cdot \mu` are invariant under $`\gamma_{\Lambda}`, the conditional Lebesgue expectation
+$`\mu^-[f | \mathcal{F}_{\Lambda^c}]` is a version of $`f`, because integrating the
+$`\mathcal{F}_{\Lambda^c}`-measurable function $`\gamma_{\Lambda} (C | \cdot)` against
+$`f \cdot \mu` or against $`\mu^-[f | \mathcal{F}_{\Lambda^c}] \cdot \mu` gives the same masses. The
 versions for the finite sets of an exhaustion combine into one tail-measurable version
-(`TauCeti.Subshift.exists_forall_measurable_exterior_ae_eq_of_forall_exists`), with no martingale
-convergence. The extreme-point characterisation compares a Gibbs measure with the halves of a
-decomposition through the tail: conditioning on a tail event preserves the Gibbs property
-(`TauCeti.Specification.IsGibbs.cond`), and a Gibbs probability measure absolutely continuous with
-respect to a tail-trivial one agrees with it on the tail, hence everywhere. Short-range
-correlations follow from tail triviality and Lévy's downward theorem along an exhaustion of `I`
-(`MeasureTheory.exists_forall_abs_measureReal_inter_sub_mul_le_of_forall_zero_or_one_iInf`).
+({name}`TauCeti.Subshift.exists_forall_measurable_exterior_ae_eq_of_forall_exists`), with no
+martingale convergence. The extreme-point characterisation compares a Gibbs measure with the halves
+of a decomposition through the tail: conditioning on a tail event preserves the Gibbs property
+({forward}`TauCeti.Specification.IsGibbs.cond`), and a Gibbs probability measure absolutely
+continuous with respect to a tail-trivial one agrees with it on the tail, hence everywhere.
+Short-range correlations follow from tail triviality and Lévy's downward theorem along an exhaustion
+of $`I`
+({name}`MeasureTheory.exists_forall_abs_measureReal_inter_sub_mul_le_of_forall_zero_or_one_iInf`).
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Proposition 6.61, Theorem 6.58 and Lemma 6.62.
-* D. Ruelle, *Thermodynamic Formalism* (2nd ed., 2004), Theorem 1.11.
-* H.-O. Georgii, *Gibbs measures and phase transitions* (2nd ed., 2011), Theorem 7.7.
+* D. Ruelle, _Thermodynamic Formalism_ (2nd ed., 2004), Theorem 1.11.
+* H.-O. Georgii, _Gibbs measures and phase transitions_ (2nd ed., 2011), Theorem 7.7.
 -/
 
 public section
@@ -83,9 +91,10 @@ namespace Specification
 variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace S] [MeasurableSpace S]
   {X : Subshift Γ I S} {γ : Specification X} {μ ν : Measure X}
 
-/-- **Gibbs densities are exterior-measurable, one finite set at a time.** If a finite measure `μ`
-and its reweighting `f • μ` are both invariant under `γ_Λ`, then `f` agrees `μ`-almost everywhere
-with its conditional Lebesgue expectation `μ⁻[f | 𝓕_{Λᶜ}]` given the exterior σ-algebra. -/
+/-- *Gibbs densities are exterior-measurable, one finite set at a time.* If a finite measure
+{lean}`μ` and its reweighting $`f \cdot \mu` are both invariant under $`\gamma_{\Lambda}`, then
+{lean}`f` agrees {lean}`μ`-almost everywhere with its conditional Lebesgue expectation
+$`\mu^-[f | \mathcal{F}_{\Lambda^c}]` given the exterior σ-algebra. -/
 theorem condLExp_ae_eq_of_bind_kernel_withDensity [IsFiniteMeasure μ] {Λ : Finset I}
     (hμ : μ.bind (γ.kernel Λ) = μ) {f : X → ℝ≥0∞} (hf : AEMeasurable f μ)
     (hfμ : (μ.withDensity f).bind (γ.kernel Λ) = μ.withDensity f) :
@@ -109,9 +118,9 @@ theorem condLExp_ae_eq_of_bind_kernel_withDensity [IsFiniteMeasure μ] {Λ : Fin
     Measure.bind_apply hC (γ.measurable_kernel Λ).aemeasurable,
     hint ((γ.kernel Λ).measurable_coe hC)]
 
-/-- **Gibbs densities are tail-measurable.** If `μ` is a finite Gibbs measure and `f • μ` is Gibbs,
-then `f` agrees `μ`-almost everywhere with a function measurable for the exterior σ-algebra of
-every finite set. -/
+/-- *Gibbs densities are tail-measurable.* If {lean}`μ` is a finite Gibbs measure and $`f \cdot \mu`
+is Gibbs, then {lean}`f` agrees {lean}`μ`-almost everywhere with a function measurable for the
+exterior σ-algebra of every finite set. -/
 theorem exists_tail_ae_eq_of_isGibbs_withDensity [Countable I] [IsFiniteMeasure μ]
     (hμ : γ.IsGibbs μ) {f : X → ℝ≥0∞} (hf : AEMeasurable f μ)
     (hfμ : γ.IsGibbs (μ.withDensity f)) :
@@ -120,7 +129,7 @@ theorem exists_tail_ae_eq_of_isGibbs_withDensity [Countable I] [IsFiniteMeasure 
     ⟨_, measurable_condLExp _ μ f,
       condLExp_ae_eq_of_bind_kernel_withDensity (hμ.bind_kernel Λ) hf (hfμ.bind_kernel Λ)⟩
 
-/-- **The tail determines a Gibbs measure.** Two finite Gibbs measures that agree on every event
+/-- *The tail determines a Gibbs measure.* Two finite Gibbs measures that agree on every event
 measurable for the exterior σ-algebra of every finite set are equal. -/
 theorem eq_of_forall_tail_eq [Countable I] [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hμ : γ.IsGibbs μ) (hν : γ.IsGibbs ν)
@@ -149,7 +158,7 @@ theorem eq_of_forall_tail_eq [Countable I] [IsFiniteMeasure μ] [IsFiniteMeasure
       exact h s (MeasurableSpace.measurableSet_iInf.1 hs)
   rw [hfμ, withDensity_congr_ae hfg, ← hgν]
 
-/-- **Conditioning on a tail event.** A Gibbs measure conditioned on an event measurable for the
+/-- *Conditioning on a tail event.* A Gibbs measure conditioned on an event measurable for the
 exterior σ-algebra of every finite set is Gibbs. -/
 theorem IsGibbs.cond (hμ : γ.IsGibbs μ) {A : Set X}
     (hA : ∀ Λ : Finset I, MeasurableSet[X.exterior Λ] A) : γ.IsGibbs μ[|A] := by
@@ -176,9 +185,9 @@ theorem subsingleton_gibbsMeasures_of_absolutelyContinuous [Countable I]
     (prob_compl_eq_zero_iff hm).1 (hac κ hκ _ hcond hz)
   exact (hone μ hμ).trans (hone ν hν).symm
 
-/-- **Extreme Gibbs measures are the tail-trivial ones.** A Gibbs probability measure is an extreme
-point of the Gibbs probability measures `𝒢(γ)` if and only if every event measurable for the
-exterior σ-algebra of every finite set has measure `0` or `1`. -/
+/-- *Extreme Gibbs measures are the tail-trivial ones.* A Gibbs probability measure is an extreme
+point of the Gibbs probability measures $`\mathcal{G}(\gamma)` if and only if every event measurable
+for the exterior σ-algebra of every finite set has measure $`0` or $`1`. -/
 theorem mem_extremePoints_gibbsMeasures_iff_measure_eq_zero_or_one [Countable I]
     (hμ : μ ∈ γ.gibbsMeasures) :
     μ ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures ↔
@@ -218,10 +227,10 @@ theorem mem_extremePoints_gibbsMeasures_iff_measure_eq_zero_or_one [Countable I]
     exact ⟨key hν₁ ((Measure.absolutelyContinuous_smul ha.ne').add_right _),
       key hν₂ ((Measure.absolutelyContinuous_smul hb.ne').add_right' _)⟩
 
-/-- **Tail-measurable functions are constant under an extreme Gibbs measure.** If `μ` is an
-extreme point of the Gibbs probability measures `𝒢(γ)`, then every function into a nonempty
-countably separated measurable space that is measurable for the exterior σ-algebra of every
-finite set agrees `μ`-almost everywhere with a constant. -/
+/-- *Tail-measurable functions are constant under an extreme Gibbs measure.* If {lean}`μ` is an
+extreme point of the Gibbs probability measures $`\mathcal{G}(\gamma)`, then every function into a
+nonempty countably separated measurable space that is measurable for the exterior σ-algebra of every
+finite set agrees {lean}`μ`-almost everywhere with a constant. -/
 theorem exists_ae_eq_const_of_mem_extremePoints [Countable I] {Y : Type*} [Nonempty Y]
     [MeasurableSpace Y] [MeasurableSpace.CountablySeparated Y]
     (hμ : μ ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures) {f : X → Y}
@@ -237,10 +246,10 @@ theorem exists_ae_eq_const_of_mem_extremePoints [Countable I] {Y : Type*} [Nonem
   · exact .inr (measure_eq_zero_iff_ae_notMem.1 h)
   · exact .inl (ae_iff.2 ((prob_compl_eq_zero_iff hAm).2 h))
 
-/-- **Extreme Gibbs measures are the ones under which tail-measurable functions are constant.** A
-Gibbs probability measure `μ` is an extreme point of the Gibbs probability measures `𝒢(γ)` if and
-only if every real function measurable for the exterior σ-algebra of every finite set agrees
-`μ`-almost everywhere with a constant. -/
+/-- *Extreme Gibbs measures are the ones under which tail-measurable functions are constant.* A
+Gibbs probability measure {lean}`μ` is an extreme point of the Gibbs probability measures
+$`\mathcal{G}(\gamma)` if and only if every real function measurable for the exterior σ-algebra of
+every finite set agrees {lean}`μ`-almost everywhere with a constant. -/
 theorem mem_extremePoints_gibbsMeasures_iff_exists_ae_eq_const [Countable I]
     (hμ : μ ∈ γ.gibbsMeasures) :
     μ ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures ↔
@@ -262,9 +271,10 @@ theorem mem_extremePoints_gibbsMeasures_iff_exists_ae_eq_const [Countable I]
     filter_upwards [hc] with x hx hxA
     exact h1 (by simpa [Set.indicator_of_mem hxA] using hx.symm)
 
-/-- **Distinct extreme Gibbs measures are singular.** Two distinct extreme points of the Gibbs
-probability measures `𝒢(γ)` are carried by disjoint tail events: some event measurable for the
-exterior σ-algebra of every finite set has measure `0` for the first and `1` for the second. -/
+/-- *Distinct extreme Gibbs measures are singular.* Two distinct extreme points of the Gibbs
+probability measures $`\mathcal{G}(\gamma)` are carried by disjoint tail events: some event
+measurable for the exterior σ-algebra of every finite set has measure $`0` for the first and $`1`
+for the second. -/
 theorem exists_tail_separating_of_mem_extremePoints [Countable I]
     (hμ : μ ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures) (hν : ν ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures)
     (hne : μ ≠ ν) :
@@ -285,10 +295,12 @@ theorem exists_tail_separating_of_mem_extremePoints [Countable I]
       (prob_compl_eq_one_iff₀ hmeas.nullMeasurableSet).2 hνA⟩
   · exact absurd (hμA.trans hνA.symm) hAne
 
-/-- **Extreme Gibbs measures are the ones with short-range correlations.** A Gibbs probability
-measure `μ` is an extreme point of the Gibbs probability measures `𝒢(γ)` if and only if every
-measurable event `A` is asymptotically independent of the configuration far away: for every
-`ε > 0` some finite `Λ` has `|μ (A ∩ B) - μ A * μ B| ≤ ε` for every `𝓕_{Λᶜ}`-measurable `B`. -/
+/-- *Extreme Gibbs measures are the ones with short-range correlations.* A Gibbs probability measure
+{lean}`μ` is an extreme point of the Gibbs probability measures $`\mathcal{G}(\gamma)` if and only
+if every measurable event $`A` is asymptotically independent of the configuration far away: for
+every $`\varepsilon > 0` some finite $`\Lambda` has
+$`|\mu(A \cap B) - \mu(A) \mu(B)| \le \varepsilon` for every $`\mathcal{F}_{\Lambda^c}`-measurable
+$`B`. -/
 theorem mem_extremePoints_gibbsMeasures_iff_abs_measureReal_inter_sub_mul_le [Countable I]
     (hμ : μ ∈ γ.gibbsMeasures) :
     μ ∈ extremePoints ℝ≥0∞ γ.gibbsMeasures ↔

@@ -6,16 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.BlackScholes.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical regularity of Black–Scholes prices
 
-The closed-form call and put prices are jointly smooth in spot and remaining maturity wherever
-the spot is nonzero and the remaining maturity is positive (see `ContDiffAt.callPrice` and
-`ContDiffAt.putPrice`). The extended values `callValue` and `putValue` have the same regularity
-where spot and remaining maturity are positive, including in calendar time on `s > 0, t < T`.
-Consequently their spatial and time derivatives have the continuity required of classical
-solutions of the Black–Scholes equation and for applications of Itô's formula.
+The closed-form call and put prices are jointly smooth in spot and remaining maturity wherever the
+spot is nonzero and the remaining maturity is positive (see {name}`ContDiffAt.callPrice` and
+{name}`ContDiffAt.putPrice`). The extended values
+{forward (full := ContDiffAt.callValue)}`callValue` and
+{forward (full := ContDiffAt.putValue)}`putValue` have the same regularity where spot and remaining
+maturity are positive, including in calendar time on $`s > 0, t < T`. Consequently their spatial and
+time derivatives have the continuity required of classical solutions of the Black–Scholes equation
+and for applications of Itô's formula.
 
 Smoothness is only asserted before maturity and away from zero spot. In particular it does
 not assert differentiability of the terminal payoff at the strike. This file concerns
@@ -23,7 +28,7 @@ analytic regularity, not stochastic integrability or admissibility of a trading 
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5.
 -/
 

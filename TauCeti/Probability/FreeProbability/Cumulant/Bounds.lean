@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import TauCeti.Probability.FreeProbability.Cumulant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for free cumulants
 
-For `φ : A → R` with values in a normed commutative ring, a free cumulant of a constant word
-`(x, …, x)` along `s` is bounded in terms of bounds for the moments `φ (x ^ k)` with
-`0 < k ≤ #s` alone. Möbius inversion over the noncrossing partitions of `s` gives the explicit bound
-`∑_{π ∈ NC(s)} ‖μ(π, 1_s)‖ ∏_{B ∈ π} M #B`, which depends on `x` only through the moment bounds `M`.
-Families whose moments are bounded uniformly therefore have uniformly bounded cumulants, as used
-in the cumulant proof of the free central limit theorem.
+For $`\varphi : A \to R` with values in a normed commutative ring, a free cumulant of a constant
+word $`(x, \ldots, x)` along $`s` is bounded in terms of bounds for the moments $`\varphi (x^k)`
+with $`0 < k \le \#s` alone. Möbius inversion over the noncrossing partitions of $`s` gives the
+explicit bound $`\sum_{\pi \in \operatorname{NC}(s)} \|\mu(\pi, 1_s)\| \prod_{B \in \pi} M(\#B)`,
+which depends on $`x` only through the moment bounds $`M`. Families whose moments are bounded
+uniformly therefore have uniformly bounded cumulants, as used in the cumulant proof of the free
+central limit theorem.
 
 ## Main results
 
-* `TauCeti.norm_freeCumulant_const_le` — a free cumulant of a constant word is bounded by a
+* {forward}`TauCeti.norm_freeCumulant_const_le` — a free cumulant of a constant word is bounded by a
   constant depending only on bounds for the moments of its letter.
 -/
 
@@ -32,9 +36,11 @@ namespace TauCeti
 
 variable {R A α : Type*} [NormedCommRing R] [Monoid A] [LinearOrder α]
 
-/-- *Uniform bound for free cumulants*: if the positive-order moments of `x` up to `#s` satisfy
-`‖φ (x ^ k)‖ ≤ M k`, then the free cumulant of the constant word `(x, …, x)` along `s` is bounded
-by `∑_{π ∈ NC(s)} ‖μ(π, 1_s)‖ ∏_{B ∈ π} M #B`, which depends on `x` only through `M`. -/
+/-- _Uniform bound for free cumulants_: if the positive-order moments of {lean}`x` up to {lean}`#s`
+satisfy $`\|\varphi (x^k)\| \le M k`, then the free cumulant of the constant word $`(x, \ldots, x)`
+along {lean}`s` is bounded by
+$`\sum_{\pi \in \operatorname{NC}(s)} \|\mu(\pi, 1_s)\| \prod_{B \in \pi} M(\#B)`, which depends on
+{lean}`x` only through {lean}`M`. -/
 theorem norm_freeCumulant_const_le (φ : A → R) (x : A) {s : Finset α} {M : ℕ → ℝ}
     (hM : ∀ k, 0 < k → k ≤ #s → ‖φ (x ^ k)‖ ≤ M k) :
     ‖freeCumulant φ (fun _ => x) s‖ ≤

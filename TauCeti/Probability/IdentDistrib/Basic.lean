@@ -12,6 +12,9 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.MeasureTheory.Integral.Bochner.TailSum
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identically distributed random variables
@@ -22,12 +25,12 @@ family equals that constant, on one event for all indices at once. Likewise, if 
 is carried by a set, then almost surely every member of the family takes values in it.
 
 Two identically distributed variables, possibly defined on different spaces, have equal
-integrals after each is kept only where its norm is at most a common real level `R`. In
+integrals after each is kept only where its norm is at most a common real level $`R`. In
 particular, truncated variables recentred by their integrals use the same centring constant
 whenever the original variables have the same law.
 
 An integrable common law also gives an eventual almost-sure bound on real variables by
-their indices, so that `X n / n → 0` almost surely, and controls the prefix maxima of variables
+their indices, so that $`X n / n \to 0` almost surely, and controls the prefix maxima of variables
 with finite absolute moments.
 
 Convergence in probability to a constant depends only on the law of each variable. So if one
@@ -37,36 +40,37 @@ sample of an infinite product measure.
 
 ## Main results
 
-* `TauCeti.Probability.ae_forall_eq_of_identDistrib` — a countable family of random variables,
-  each identically distributed with an almost surely constant random variable, is almost surely
-  equal to that constant at every index simultaneously.
-* `TauCeti.Probability.ae_forall_mem_of_identDistrib` — a countable family of random variables,
-  each identically distributed with a random variable whose law is carried by a set `S`, almost
-  surely takes values in `S` at every index simultaneously.
-* `ProbabilityTheory.IdentDistrib.integral_indicator_setOf_norm_le_eq` — identically distributed
-  variables have equal integrals after cutting off the values of norm greater than `R`.
-* `ProbabilityTheory.IdentDistrib.integrableOn_preimage_iff` and
-  `ProbabilityTheory.IdentDistrib.setIntegral_preimage_eq` — if `(f, Y)` and `(g, Y')` have the
-  same joint law, then `f` and `g` have the same integrability and integrals over the events
-  `{Y ∈ B}` and `{Y' ∈ B}`.
-* `TauCeti.Probability.ae_eventually_le_natCast_of_identDistrib` — real variables with a common
-  integrable law are almost surely eventually at most their index.
-* `TauCeti.Probability.ae_eventually_forall_lt_norm_le_mul_of_identDistrib` — for variables with a
-  common law of finite `p`-th absolute moment, if the prefix length is eventually at most the
-  `p`-th power of a divergent scale, the maximal norm over the prefix divided by that scale tends
-  to zero almost surely.
-* `TauCeti.Probability.ae_tendsto_div_add_one_of_identDistrib` — for real variables with a common
-  law of finite `p`-th absolute moment and a normaliser with `n ≤ |a n| ^ p` eventually,
-  `X n / a (n + 1)` tends to zero almost surely.
-* `TauCeti.Probability.ae_tendsto_div_natCast_of_identDistrib` — for real variables with a common
-  integrable law, `X n / n` tends to zero almost surely.
-* `TauCeti.Probability.tendsto_measure_le_dist_of_identDistrib_of_ae_tendsto` — if `Y n` tends to
-  a constant almost surely, then every family `X n` with the laws of the `Y n`, on any measure
-  spaces, tends to that constant in probability.
-* `TauCeti.Probability.tendsto_measure_le_dist_of_hasLaw_pi_of_ae_tendsto_infinitePi` — if
-  functionals of finite coordinate blocks of one sample of `Measure.infinitePi μ` tend to a
-  constant almost surely, then the same functionals of any variables with the product laws of
-  those blocks tend to that constant in probability.
+* {forward}`TauCeti.Probability.ae_forall_eq_of_identDistrib` — a countable family of random
+  variables, each identically distributed with an almost surely constant random variable, is almost
+  surely equal to that constant at every index simultaneously.
+* {forward}`TauCeti.Probability.ae_forall_mem_of_identDistrib` — a countable family of random
+  variables, each identically distributed with a random variable whose law is carried by a set $`S`,
+  almost surely takes values in $`S` at every index simultaneously.
+* {forward}`ProbabilityTheory.IdentDistrib.integral_indicator_setOf_norm_le_eq` — identically
+  distributed variables have equal integrals after cutting off the values of norm greater than $`R`.
+* {forward}`ProbabilityTheory.IdentDistrib.integrableOn_preimage_iff` and
+  {forward}`ProbabilityTheory.IdentDistrib.setIntegral_preimage_eq` — if $`(f, Y)` and $`(g, Y')`
+  have the same joint law, then $`f` and $`g` have the same integrability and integrals over the
+  events $`\{Y \in B\}` and $`\{Y' \in B\}`.
+* {forward}`TauCeti.Probability.ae_eventually_le_natCast_of_identDistrib` — real variables with a
+  common integrable law are almost surely eventually at most their index.
+* {forward}`TauCeti.Probability.ae_eventually_forall_lt_norm_le_mul_of_identDistrib` — for variables
+  with a common law of finite $`p`-th absolute moment, if the prefix length is eventually at most
+  the $`p`-th power of a divergent scale, the maximal norm over the prefix divided by that scale
+  tends to zero almost surely.
+* {forward}`TauCeti.Probability.ae_tendsto_div_add_one_of_identDistrib` — for real variables with a
+  common law of finite $`p`-th absolute moment and a normaliser with $`n \le |a n|^p` eventually,
+  $`X(n) / a(n + 1)` tends to zero almost surely.
+* {forward}`TauCeti.Probability.ae_tendsto_div_natCast_of_identDistrib` — for real variables with a
+  common integrable law, $`X(n) / n` tends to zero almost surely.
+* {forward}`TauCeti.Probability.tendsto_measure_le_dist_of_identDistrib_of_ae_tendsto` — if $`Y(n)`
+  tends to a constant almost surely, then every family $`X(n)` with the laws of the $`Y(n)`, on any
+  measure spaces, tends to that constant in probability.
+* {forward}`TauCeti.Probability.tendsto_measure_le_dist_of_hasLaw_pi_of_ae_tendsto_infinitePi` — if
+  functionals of finite coordinate blocks of one sample of
+  {forward_lean (ns := MeasureTheory)}`Measure.infinitePi μ` tend to a constant almost surely, then
+  the same functionals of any variables with the product laws of those blocks tend to that constant
+  in probability.
 -/
 
 public section
@@ -75,10 +79,10 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- **Random variables identically distributed with an almost surely constant one are almost surely
-constant simultaneously.** If each `T i` of a countable family has the same law as `X`, and `X`
-equals `c` almost surely, then almost surely all of the `T i` equal `c`. The family and `X` may live
-on different measure spaces. -/
+/-- *Random variables identically distributed with an almost surely constant one are almost surely
+constant simultaneously.* If each $`T(i)` of a countable family has the same law as {lean}`X`, and
+{lean}`X` equals {lean}`c` almost surely, then almost surely all of the $`T(i)` equal {lean}`c`. The
+family and {lean}`X` may live on different measure spaces. -/
 theorem ae_forall_eq_of_identDistrib {ι : Sort*} [Countable ι] {Ω Ω' Z : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω'] [MeasurableSpace Z] [MeasurableSingletonClass Z]
     {P : Measure Ω} {Q : Measure Ω'} {T : ι → Ω → Z} {X : Ω' → Z}
@@ -86,10 +90,11 @@ theorem ae_forall_eq_of_identDistrib {ι : Sort*} [Countable ι] {Ω Ω' Z : Typ
     ∀ᵐ ω ∂P, ∀ i, T i ω = c :=
   ae_all_iff.2 fun i ↦ (hid i).symm.ae_mem_snd (measurableSet_singleton c) h
 
-/-- **Random variables identically distributed with one carried by a set all take values in it
-simultaneously.** If each `T i` of a countable family has the same law as `X`, and the law of `X`
-gives no mass to the complement of `S`, then almost surely all of the `T i` lie in `S`. The set
-`S` need not be measurable, and the family and `X` may live on different measure spaces. -/
+/-- *Random variables identically distributed with one carried by a set all take values in it
+simultaneously.* If each $`T(i)` of a countable family has the same law as {lean}`X`, and the law of
+{lean}`X` gives no mass to the complement of {lean}`S`, then almost surely all of the $`T(i)` lie in
+{lean}`S`. The set {lean}`S` need not be measurable, and the family and {lean}`X` may live on
+different measure spaces. -/
 theorem ae_forall_mem_of_identDistrib {ι : Sort*} [Countable ι] {Ω Ω' Z : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω'] [MeasurableSpace Z]
     {P : Measure Ω} {Q : Measure Ω'} {T : ι → Ω → Z} {X : Ω' → Z}
@@ -123,11 +128,11 @@ variable {Ω Ω' E : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [NormedAd
   [MeasurableSpace E] [BorelSpace E] {P : Measure Ω} {Q : Measure Ω'}
   {X : ℕ → Ω → E} {Y : Ω' → E}
 
-/-- If the prefix length is at most the `p`-th power of a divergent scale, its maximal
+/-- If the prefix length is at most the {lean}`p`-th power of a divergent scale, its maximal
 absolute entry divided by that scale tends to zero almost surely. The variables may be
-dependent and share a reference law on another space with finite `p`-th absolute moment.
+dependent and share a reference law on another space with finite {lean}`p`-th absolute moment.
 The tail-summability and Borel–Cantelli argument follows Mathlib's
-`ProbabilityTheory.strong_law_aux5`. -/
+{name (scope := "Mathlib.Probability.StrongLaw")}`ProbabilityTheory.strong_law_aux5`. -/
 theorem ae_eventually_forall_lt_norm_le_mul_of_identDistrib
     (hX : ∀ i, IdentDistrib (X i) Y P Q) {p : ℝ≥0} (hY : MemLp Y p Q)
     {m : ℕ → ℕ} {s : ℕ → ℝ} (hs : Tendsto s atTop atTop)
@@ -182,8 +187,8 @@ open scoped Topology
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω}
   {Q : Measure Ω'} {X : ℕ → Ω → ℝ} {Y : Ω' → ℝ}
 
-/-- For real variables with a common law with finite `p`-th moment and a normalising sequence `a`
-with `n ≤ |a n| ^ p` eventually, almost surely `X n / a (n + 1)` tends to `0`. -/
+/-- For real variables with a common law with finite {lean}`p`-th moment and a normalising sequence
+{lean}`a` with $`n \le |a n|^p` eventually, almost surely $`X(n) / a(n + 1)` tends to $`0`. -/
 theorem ae_tendsto_div_add_one_of_identDistrib (hX : ∀ i, IdentDistrib (X i) Y P Q)
     {p : ℝ≥0} (hY : MemLp Y p Q) {a : ℕ → ℝ}
     (ha : ∀ᶠ n : ℕ in atTop, (n : ℝ) ≤ |a n| ^ (p : ℝ)) :
@@ -216,7 +221,7 @@ theorem ae_tendsto_div_add_one_of_identDistrib (hX : ∀ i, IdentDistrib (X i) Y
   rw [div_lt_iff₀ (abs_pos.2 h0)]
   exact hXn.trans_lt (mul_lt_mul_of_pos_right (half_lt_self hε) (abs_pos.2 h0))
 
-/-- For real variables with a common integrable law, `X n / n` tends to `0` almost surely. The
+/-- For real variables with a common integrable law, $`X(n) / n` tends to $`0` almost surely. The
 variables may be dependent, and the reference law may be represented on another measure
 space. -/
 theorem ae_tendsto_div_natCast_of_identDistrib (hid : ∀ i, IdentDistrib (X i) Y P Q)
@@ -247,10 +252,11 @@ variable {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableS
   {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'} [IsFiniteMeasure Q]
   {X : ∀ n, Ω n → E} {Y : ℕ → Ω' → E}
 
-/-- **Convergence in probability to a constant through a coupling.** If `Y n` tends to `c`
-almost surely and each `X n` has the law of `Y n`, then `X n` tends to `c` in probability: for
-every `ε > 0`, the probability that `X n` is at distance at least `ε` from `c` tends to `0`. Each
-`X n` may live on its own measure space, with no joint law across `n`. -/
+/-- *Convergence in probability to a constant through a coupling.* If $`Y(n)` tends to {lean}`c`
+almost surely and each $`X(n)` has the law of $`Y(n)`, then $`X(n)` tends to {lean}`c` in
+probability: for every $`\varepsilon > 0`, the probability that $`X(n)` is at distance at least
+{lean}`ε` from {lean}`c` tends to $`0`. Each $`X(n)` may live on its own measure space, with no
+joint law across $`n`. -/
 theorem tendsto_measure_le_dist_of_identDistrib_of_ae_tendsto
     (hXY : ∀ n, IdentDistrib (X n) (Y n) (P n) Q) {c : E}
     (h : ∀ᵐ ω ∂Q, Tendsto (fun n ↦ Y n ω) atTop (𝓝 c)) {ε : ℝ} (hε : 0 < ε) :
@@ -264,12 +270,12 @@ theorem tendsto_measure_le_dist_of_identDistrib_of_ae_tendsto
     (g := fun _ ↦ c) (fun n ↦ measurable_edist_left.comp_aemeasurable (hXY n).aemeasurable_snd)
     h) ε hε
 
-/-- **Convergence in probability through an infinite product coupling.** Let `ω` have the
-product law `Measure.infinitePi μ`, and read the finitely many coordinates `ω (f n i)` along
-injective maps `f n : ι n → κ`. If functionals `F n` of these coordinates tend to `c` almost
-surely, then `F n (G n)` tends to `c` in probability for any `G n` with the product law
-`Measure.pi fun i ↦ μ (f n i)`. Each `G n` may live on its own measure space, with no joint law
-across `n`. -/
+/-- *Convergence in probability through an infinite product coupling.* Let $`\omega` have the
+product law {lean}`Measure.infinitePi μ`, and read the finitely many coordinates $`\omega(f(n, i))`
+along injective maps $`f n : \iota n \to \kappa`. If functionals $`F(n)` of these coordinates tend
+to {lean}`c` almost surely, then $`F(n)(G(n))` tends to {lean}`c` in probability for any $`G(n)`
+with the product law $`\prod_i \mu(f(n, i))`. Each $`G(n)` may live on its own measure space, with
+no joint law across $`n`. -/
 theorem tendsto_measure_le_dist_of_hasLaw_pi_of_ae_tendsto_infinitePi {κ : Type*}
     {α : κ → Type*} [∀ k, MeasurableSpace (α k)] {μ : ∀ k, Measure (α k)}
     [∀ k, IsProbabilityMeasure (μ k)] {ι : ℕ → Type*} [∀ n, Fintype (ι n)] {f : ∀ n, ι n → κ}
@@ -300,7 +306,7 @@ variable {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure α} {ν : Measure β} {f : α → E} {g : β → E}
 
 /-- Identically distributed variables have equal integrals after cutting off the values of
-norm greater than `R`. -/
+norm greater than {lean}`R`. -/
 theorem integral_indicator_setOf_norm_le_eq (h : IdentDistrib f g μ ν) (R : ℝ) :
     ∫ x, {x | ‖f x‖ ≤ R}.indicator f x ∂μ = ∫ x, {x | ‖g x‖ ≤ R}.indicator g x ∂ν := by
   simpa only [Function.comp_def, Set.indicator_apply, Set.mem_ofPred_eq, id_eq] using
@@ -310,10 +316,10 @@ end ProbabilityTheory.IdentDistrib
 
 /-! ### Restriction to events determined by a second variable
 
-If `(f, Y)` and `(g, Y')` have the same joint law, then restricting `f` to an event `{Y ∈ B}` and
-`g` to `{Y' ∈ B}` keeps them identically distributed. Their integrability and integrals over these
-events therefore agree; this is how equality of joint laws transfers conditional expectations given
-`Y`. -/
+If $`(f, Y)` and $`(g, Y')` have the same joint law, then restricting $`f` to an event
+$`\{Y \in B\}` and $`g` to $`\{Y' \in B\}` keeps them identically distributed. Their integrability
+and integrals over these events therefore agree; this is how equality of joint laws transfers
+conditional expectations given $`Y`. -/
 
 namespace ProbabilityTheory.IdentDistrib
 
@@ -321,8 +327,8 @@ variable {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [Measur
   [MeasurableSpace δ] {μ : Measure α} {ν : Measure β} {f : α → γ} {g : β → γ}
   {Y : α → δ} {Y' : β → δ}
 
-/-- If `(f, Y)` and `(g, Y')` are identically distributed, then so are the restrictions of `f` to
-`{Y ∈ B}` and of `g` to `{Y' ∈ B}`, extended by zero. -/
+/-- If $`(f, Y)` and $`(g, Y')` are identically distributed, then so are the restrictions of
+{lean}`f` to $`\{Y \in B\}` and of {lean}`g` to $`\{Y' \in B\}`, extended by zero. -/
 theorem indicator_preimage [Zero γ]
     (h : IdentDistrib (fun x ↦ (f x, Y x)) (fun x ↦ (g x, Y' x)) μ ν) {B : Set δ}
     (hB : MeasurableSet B) :
@@ -330,8 +336,8 @@ theorem indicator_preimage [Zero γ]
   h.comp (u := (Prod.snd ⁻¹' B).indicator Prod.fst)
     (measurable_fst.indicator (measurable_snd hB))
 
-/-- If `(f, Y)` and `(g, Y')` are identically distributed, then `f` is integrable on `{Y ∈ B}`
-exactly when `g` is integrable on `{Y' ∈ B}`. -/
+/-- If $`(f, Y)` and $`(g, Y')` are identically distributed, then {lean}`f` is integrable on
+$`\{Y \in B\}` exactly when {lean}`g` is integrable on $`\{Y' \in B\}`. -/
 theorem integrableOn_preimage_iff [NormedAddCommGroup γ] [BorelSpace γ]
     (h : IdentDistrib (fun x ↦ (f x, Y x)) (fun x ↦ (g x, Y' x)) μ ν) {B : Set δ}
     (hB : MeasurableSet B) :
@@ -340,8 +346,8 @@ theorem integrableOn_preimage_iff [NormedAddCommGroup γ] [BorelSpace γ]
     ← integrable_indicator_iff₀ (h.aemeasurable_snd.snd.nullMeasurable hB)]
   exact (h.indicator_preimage hB).integrable_iff
 
-/-- If `(f, Y)` and `(g, Y')` are identically distributed, then the integral of `f` over
-`{Y ∈ B}` equals the integral of `g` over `{Y' ∈ B}`. -/
+/-- If $`(f, Y)` and $`(g, Y')` are identically distributed, then the integral of {lean}`f` over
+$`\{Y \in B\}` equals the integral of {lean}`g` over $`\{Y' \in B\}`. -/
 theorem setIntegral_preimage_eq [NormedAddCommGroup γ] [NormedSpace ℝ γ] [BorelSpace γ]
     (h : IdentDistrib (fun x ↦ (f x, Y x)) (fun x ↦ (g x, Y' x)) μ ν) {B : Set δ}
     (hB : MeasurableSet B) :

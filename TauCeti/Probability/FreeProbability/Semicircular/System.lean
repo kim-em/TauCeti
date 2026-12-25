@@ -11,68 +11,77 @@ public import TauCeti.Probability.FreeProbability.Distribution.Basic
 public import TauCeti.Probability.FreeProbability.Semicircular.Basic
 import TauCeti.Analysis.StarAlgebra.GNS.Basic
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semicircular systems
 
-Let `φ : A →ₗ[R] R` be a linear functional on an algebra `A` over a commutative ring `R`. A family
-`s : ι → A` is a *semicircular system with covariance `C : Matrix ι ι R`* for `φ` when `φ` is
-normalised and the only nonvanishing joint free cumulants of positive order of the family are
-those of order two, given by the covariance: `κ₂(s i, s j) = C i j`, and
-`κ_n(s_{w 1}, …, s_{w n}) = 0` for every word `w` of length `n ≥ 1` with `n ≠ 2`.
-Equivalently, by the moment–cumulant formula and Möbius uniqueness, `s` satisfies the algebraic
-*Wick formula* over noncrossing pairings:
+Let $`\varphi` (an $`R`-linear map from $`A` to $`R`) be a linear functional on an algebra $`A` over
+a commutative ring $`R`. A family $`s : \iota \to A` is a _semicircular system with covariance
+{forward_lean (ns := TauCeti)}`(C : Matrix ι ι R)`_ for $`\varphi` when $`\varphi` is normalised and
+the only nonvanishing joint free cumulants of positive order of the family are those of order two,
+given by the covariance: $`\kappa_2(s i, s j) = C i j`, and
+$`\kappa_n(s_{w 1}, \ldots, s_{w n}) = 0` for every word $`w` of length $`n \ge 1` with $`n \ne 2`.
+Equivalently, by the moment–cumulant formula and Möbius uniqueness, $`s` satisfies the algebraic
+_Wick formula_ over noncrossing pairings:
 
-`φ (s (w 1) * ⋯ * s (w n)) = ∑_{P ∈ NC₂(n)} ∏_{(i, j) ∈ P} C (w i) (w j)`.
+$`\varphi(s(w(1)) \cdots s(w(n))) = \sum_{P \in \operatorname{NC}_2(n)} \prod_{(i, j) \in P} C(w(i), w(j))`.
 
-This is the free analogue of a centred Gaussian family with covariance `C`.
+This is the free analogue of a centred Gaussian family with covariance $`C`.
 
 The joint distribution of a semicircular system is determined by its covariance, and every member
-`s i` is semicircular of variance `C i i`. Real (or `R`-linear) changes of coordinates preserve
-semicircular systems: if `t k = ∑ i, M i k • s i`, then `t` is a semicircular system with covariance
-`Mᵀ * C * M`.
+$`s(i)` is semicircular of variance $`C(i, i)`. Real (or $`R`-linear) changes of coordinates
+preserve semicircular systems: if $`t(k) = \sum_i M(i, k) \cdot s(i)`, then $`t` is a semicircular
+system with covariance $`M^T \cdot C \cdot M`.
 
 Semicircularity of each member does not determine the joint distribution; for a semicircular
 system, freeness is the same as orthogonality. A semicircular system is freely independent exactly
 when its covariance is diagonal, and a family is a semicircular system with diagonal covariance
-`v` exactly when it is a free family of semicircular elements of variances `v i`. In particular,
+$`v` exactly when it is a free family of semicircular elements of variances $`v(i)`. In particular,
 a single element is a semicircular system exactly when it is semicircular.
 
-No positivity, symmetry of `C`, or traciality of `φ` is assumed in the algebraic theory; when
-`φ : A →ₚ[ℂ] ℂ` is a positive linear functional on a `StarOrderedRing` and the `s i` are
-self-adjoint, positivity forces any real covariance `C` to be symmetric and positive semidefinite
-(`TauCeti.IsSemicircularSystem.posSemidef_of_isSelfAdjoint`).
+No positivity, symmetry of $`C`, or traciality of $`\varphi` is assumed in the algebraic theory;
+when $`\varphi`, a positive linear map from $`A` to $`\mathbb{C}`, is a positive linear functional
+on a {name}`StarOrderedRing` and the $`s(i)` are self-adjoint, positivity forces any real covariance
+$`C` to be symmetric and positive semidefinite
+({forward}`TauCeti.IsSemicircularSystem.posSemidef_of_isSelfAdjoint`).
 
 ## Main definitions
 
-* `TauCeti.IsSemicircularSystem φ s C` — `s` is a semicircular system with covariance `C` for `φ`.
+* {forward}`TauCeti.IsSemicircularSystem` φ s C — $`s` is a semicircular system with covariance $`C`
+  for $`\varphi`.
 
 ## Main results
 
-* `TauCeti.IsSemicircularSystem.apply_eq_zero`, `TauCeti.IsSemicircularSystem.apply_mul` — the
-  members are centred, with second moments `φ (s i * s j) = C i j`.
-* `TauCeti.IsSemicircularSystem.apply_prod`, `TauCeti.IsSemicircularSystem.apply_prod_ofFn`, and
-  `TauCeti.isSemicircularSystem_iff_apply_prod_ofFn` — the algebraic Wick formula over noncrossing
-  pairings and its converse characterizing semicircular systems.
-* `TauCeti.IsSemicircularSystem.isSemicircular` — each member `s i` is semicircular of variance
-  `C i i`.
-* `TauCeti.IsSemicircularSystem.jointDistribution_eq` — the joint distribution of a semicircular
-  system is determined by its covariance.
-* `TauCeti.IsSemicircularSystem.comp` and `TauCeti.IsSemicircularSystem.sum_smul` — relabelling
-  and linear changes of coordinates, with covariances `C.submatrix e e` and `Mᵀ * C * M`.
-* `TauCeti.IsSemicircularSystem.isFreelyIndependentElements_iff` — a semicircular system is
+* {forward}`TauCeti.IsSemicircularSystem.apply_eq_zero`,
+  {forward}`TauCeti.IsSemicircularSystem.apply_mul` — the members are centred, with second moments
+  $`\varphi(s(i) \cdot s(j)) = C(i, j)`.
+* {forward}`TauCeti.IsSemicircularSystem.apply_prod`,
+  {forward}`TauCeti.IsSemicircularSystem.apply_prod_ofFn`, and
+  {forward}`TauCeti.isSemicircularSystem_iff_apply_prod_ofFn` — the algebraic Wick formula over
+  noncrossing pairings and its converse characterizing semicircular systems.
+* {forward}`TauCeti.IsSemicircularSystem.isSemicircular` — each member $`s(i)` is semicircular of
+  variance $`C(i, i)`.
+* {forward}`TauCeti.IsSemicircularSystem.jointDistribution_eq` — the joint distribution of a
+  semicircular system is determined by its covariance.
+* {forward}`TauCeti.IsSemicircularSystem.comp` and {forward}`TauCeti.IsSemicircularSystem.sum_smul`
+  — relabelling and linear changes of coordinates, with covariances
+  $`(i, j) \mapsto C(e(i), e(j))` and $`M^T \cdot C \cdot M`.
+* {forward}`TauCeti.IsSemicircularSystem.isFreelyIndependentElements_iff` — a semicircular system is
   freely independent exactly when its covariance is diagonal.
-* `TauCeti.isSemicircularSystem_diagonal_iff` — the semicircular systems with diagonal covariance
-  `v` are the free families of semicircular elements of variances `v i`.
-* `TauCeti.isSemicircularSystem_iff_isSemicircular` — a family indexed by a one-element type is a
-  semicircular system exactly when its member is semicircular.
-* `TauCeti.IsSemicircularSystem.posSemidef_of_isSelfAdjoint` — under a positive linear functional on
-  a `StarOrderedRing`, a real covariance of a self-adjoint semicircular system is symmetric and
-  positive semidefinite.
+* {forward}`TauCeti.isSemicircularSystem_diagonal_iff` — the semicircular systems with diagonal
+  covariance $`v` are the free families of semicircular elements of variances $`v(i)`.
+* {forward}`TauCeti.isSemicircularSystem_iff_isSemicircular` — a family indexed by a one-element
+  type is a semicircular system exactly when its member is semicircular.
+* {forward}`TauCeti.IsSemicircularSystem.posSemidef_of_isSelfAdjoint` — under a positive linear
+  functional on a {name}`StarOrderedRing`, a real covariance of a self-adjoint semicircular system
+  is symmetric and positive semidefinite.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Definition 8.15 and
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Definition 8.15 and
   Proposition 8.17 for semicircular families and their Wick formula, and Lecture 11 (Theorem 11.20
   for the generated-algebra test).
 -/
@@ -87,15 +96,15 @@ namespace TauCeti
 variable {R A B ι κ : Type*} [CommRing R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
   {φ : A →ₗ[R] R} {s : ι → A} {C : Matrix ι ι R}
 
-/-- A family `s` is a *semicircular system with covariance `C`* for the functional `φ` if `φ` is
-normalised and the only nonvanishing joint free cumulants of `s` of positive order are those of
-order two, `κ₂(s i, s j) = C i j`. -/
+/-- A family {lean}`s` is a _semicircular system with covariance {lean}`C`_ for the functional
+{lean}`φ` if {lean}`φ` is normalised and the only nonvanishing joint free cumulants of {lean}`s` of
+positive order are those of order two, $`\kappa_2(s i, s j) = C i j`. -/
 structure IsSemicircularSystem (φ : A →ₗ[R] R) (s : ι → A) (C : Matrix ι ι R) : Prop where
   /-- The functional is normalised. -/
   apply_one : φ 1 = 1
   /-- The second joint free cumulants are given by the covariance. -/
   freeCumulant_two (w : Fin 2 → ι) : freeCumulant φ (s ∘ w) univ = C (w 0) (w 1)
-  /-- The joint free cumulants of every order `n ≠ 2`, `n ≥ 1`, vanish. -/
+  /-- The joint free cumulants of every order $`n \ne 2`, $`n \ge 1`, vanish. -/
   freeCumulant_eq_zero {n : ℕ} (hn₀ : n ≠ 0) (hn₂ : n ≠ 2) (w : Fin n → ι) :
     freeCumulant φ (s ∘ w) univ = 0
 
@@ -106,7 +115,7 @@ theorem apply_eq_zero (h : IsSemicircularSystem φ s C) (i : ι) : φ (s i) = 0 
   simpa [univ_unique] using h.freeCumulant_eq_zero one_ne_zero (by decide) fun _ => i
 
 /-- The second moments of a semicircular system are given by its covariance,
-`φ (s i * s j) = C i j`. -/
+{lean}`φ (s i * s j) = C i j`. -/
 theorem apply_mul (h : IsSemicircularSystem φ s C) (i j : ι) : φ (s i * s j) = C i j := by
   have hκ := h.freeCumulant_two ![i, j]
   have huniv : (univ : Finset (Fin 2)) = {0, 1} := by decide
@@ -116,7 +125,7 @@ theorem apply_mul (h : IsSemicircularSystem φ s C) (i j : ι) : φ (s i * s j) 
 
 /-- The joint free cumulants of a semicircular system depend only on its covariance: two
 semicircular systems with the same covariance, possibly in different algebras, have the same joint
-free cumulant along every word `w`, including the empty word. -/
+free cumulant along every word {lean}`w`, including the empty word. -/
 theorem freeCumulant_comp_eq {φ' : B →ₗ[R] R} {t : ι → B} (h : IsSemicircularSystem φ s C)
     (h' : IsSemicircularSystem φ' t C) {n : ℕ} (w : Fin n → ι) :
     freeCumulant φ (s ∘ w) univ = freeCumulant φ' (t ∘ w) univ := by
@@ -126,7 +135,7 @@ theorem freeCumulant_comp_eq {φ' : B →ₗ[R] R} {t : ι → B} (h : IsSemicir
   · rw [h.freeCumulant_two, h'.freeCumulant_two]
   · rw [h.freeCumulant_eq_zero hn₀ hn₂, h'.freeCumulant_eq_zero hn₀ hn₂]
 
-/-- *The covariance determines the joint distribution*: two semicircular systems with the same
+/-- _The covariance determines the joint distribution_: two semicircular systems with the same
 covariance, possibly in different algebras, have the same joint distribution. -/
 theorem jointDistribution_eq {φ' : B →ₗ[R] R} {t : ι → B} (h : IsSemicircularSystem φ s C)
     (h' : IsSemicircularSystem φ' t C) : jointDistribution φ s = jointDistribution φ' t := by
@@ -141,7 +150,7 @@ theorem jointDistribution_eq {φ' : B →ₗ[R] R} {t : ι → B} (h : IsSemicir
     freeCumulant_eq_freeCumulant_comp_orderEmbOfFin φ' _ X]
   exact h.freeCumulant_comp_eq h' fun k => w[(X.orderEmbOfFin rfl k : ℕ)]
 
-/-- Each member `s i` of a semicircular system is semicircular of variance `C i i`. -/
+/-- Each member {lean}`s i` of a semicircular system is semicircular of variance {lean}`C i i`. -/
 theorem isSemicircular (h : IsSemicircularSystem φ s C) (i : ι) :
     IsSemicircular φ (s i) (C i i) := by
   refine (isSemicircular_iff_freeCumulant_const h.apply_one).2 fun n hn => ?_
@@ -149,17 +158,18 @@ theorem isSemicircular (h : IsSemicircularSystem φ s C) (i : ι) :
   · simpa [Function.comp_def] using h.freeCumulant_two fun _ => i
   · simpa [Function.comp_def, hn₂] using h.freeCumulant_eq_zero hn hn₂ fun _ => i
 
-/-- *Relabelling*: a relabelled family `s ∘ e`, in particular a subfamily, of a semicircular
-system with covariance `C` is a semicircular system with covariance `C.submatrix e e`. -/
+/-- _Relabelling_: a relabelled family $`s \circ e`, in particular a subfamily, of a semicircular
+system with covariance {lean}`C` is a semicircular system with covariance {lean}`C.submatrix e e`.
+-/
 theorem comp (h : IsSemicircularSystem φ s C) (e : κ → ι) :
     IsSemicircularSystem φ (s ∘ e) (C.submatrix e e) where
   apply_one := h.apply_one
   freeCumulant_two w := h.freeCumulant_two (e ∘ w)
   freeCumulant_eq_zero hn₀ hn₂ w := h.freeCumulant_eq_zero hn₀ hn₂ (e ∘ w)
 
-/-- *Linear changes of coordinates*: if `s` is a semicircular system with covariance `C` and `M`
-is a matrix, then the linear combinations `t k = ∑ i, M i k • s i` form a semicircular system with
-covariance `Mᵀ * C * M`. -/
+/-- _Linear changes of coordinates_: if {lean}`s` is a semicircular system with covariance {lean}`C`
+and {lean}`M` is a matrix, then the linear combinations $`t(k) = \sum_i M(i, k) \cdot s(i)` form a
+semicircular system with covariance $`M^T \cdot C \cdot M`. -/
 theorem sum_smul [Fintype ι] (h : IsSemicircularSystem φ s C) (M : Matrix ι κ R) :
     IsSemicircularSystem φ (fun k => ∑ i, M i k • s i) (Mᵀ * C * M) where
   apply_one := h.apply_one
@@ -175,7 +185,7 @@ theorem sum_smul [Fintype ι] (h : IsSemicircularSystem φ s C) (M : Matrix ι �
     rw [Function.comp_def, freeCumulant_sum_smul φ s]
     simp [h.freeCumulant_eq_zero hn₀ hn₂]
 
-/-- *Freeness is orthogonality*: a semicircular system is freely independent exactly when its
+/-- _Freeness is orthogonality_: a semicircular system is freely independent exactly when its
 covariance is diagonal. -/
 theorem isFreelyIndependentElements_iff (h : IsSemicircularSystem φ s C) :
     IsFreelyIndependentElements φ s ↔ ∀ i j, i ≠ j → C i j = 0 := by
@@ -189,9 +199,9 @@ theorem isFreelyIndependentElements_iff (h : IsSemicircularSystem φ s C) :
     fin_cases k <;> fin_cases k' <;> simp [h01]
   · exact h.freeCumulant_eq_zero (fun hn => (Fin.cast hn k).elim0) hn₂ w
 
-/-- Along any nonempty finite set `B` of positions in a linear order, the joint free cumulant of a
-semicircular system `s` with covariance `C` along `w : α → ι` is `C (w (min B)) (w (max B))` when
-`#B = 2` and `0` otherwise. -/
+/-- Along any nonempty finite set {lean}`B` of positions in a linear order, the joint free cumulant
+of a semicircular system {lean}`s` with covariance {lean}`C` along $`w : \alpha \to \iota` is
+$`C(w(\min B), w(\max B))` when {lean}`#B = 2` and $`0` otherwise. -/
 theorem freeCumulant_comp {α : Type*} [LinearOrder α] (h : IsSemicircularSystem φ s C)
     (w : α → ι) {B : Finset α} (hB : B.Nonempty) :
     freeCumulant φ (s ∘ w) B =
@@ -207,8 +217,9 @@ theorem freeCumulant_comp {α : Type*} [LinearOrder α] (h : IsSemicircularSyste
   · rw [freeCumulant_eq_freeCumulant_comp_orderEmbOfFin φ (s ∘ w) B, Function.comp_assoc,
       h.freeCumulant_eq_zero hB.card_pos.ne' hcard]
 
-/-- **Algebraic Wick formula** for a semicircular system along a finite ordered index set `t`:
-`φ (∏_{x ∈ t} s (w x)) = ∑_{P ∈ NC₂(t)} ∏_{(x, y) ∈ P} C (w x) (w y)`. -/
+/-- *Algebraic Wick formula* for a semicircular system along a finite ordered index set {lean}`t`:
+$`\varphi\left(\prod_{x \in t} s(w(x))\right) = \sum_{P \in \operatorname{NC}_2(t)} \prod_{(x, y) \in P} C(w(x), w(y))`.
+-/
 theorem apply_prod {α : Type*} [LinearOrder α] (h : IsSemicircularSystem φ s C) (t : Finset α)
     (w : α → ι) :
     φ ((t.sort.map (s ∘ w)).prod) =
@@ -224,7 +235,7 @@ theorem apply_prod {α : Type*} [LinearOrder α] (h : IsSemicircularSystem φ s 
     simp [card_pair hij.ne, min_eq_left hij.le, max_eq_right hij.le]
   · simp [h.freeCumulant_comp w hB, hcard]
 
-/-- **Algebraic Wick formula** for words indexed by `Fin n` in a semicircular system. -/
+/-- *Algebraic Wick formula* for words indexed by {lean}`Fin n` in a semicircular system. -/
 theorem apply_prod_ofFn (h : IsSemicircularSystem φ s C) {n : ℕ} (w : Fin n → ι) :
     φ (List.ofFn (s ∘ w)).prod =
       ∑ P : {P : NoncrossingPartition (univ : Finset (Fin n)) // P.val.IsPairing},
@@ -298,9 +309,10 @@ private theorem freeCumulant_eq_wickBlockWeight_of_apply_prod_ofFn
   refine prod_congr rfl fun B hB => ?_
   rw [← wickBlockWeight_image_orderEmbedding w e, Finpartition.image_filter_mem_of_mem_parts hB]
 
-/-- **Wick characterization of semicircular systems**: a family `s : ι → A` is a semicircular
-system with covariance `C` for `φ` if and only if every word `w : Fin n → ι` (including the empty
-word `n = 0`) satisfies the noncrossing-pairing Wick formula. -/
+/-- *Wick characterization of semicircular systems*: a family $`s : \iota \to A` is a semicircular
+system with covariance {lean}`C` for {lean}`φ` if and only if every word
+$`w : \operatorname{Fin}(n) \to \iota` (including the empty word $`n = 0`) satisfies the
+noncrossing-pairing Wick formula. -/
 theorem isSemicircularSystem_iff_apply_prod_ofFn :
     IsSemicircularSystem φ s C ↔
       ∀ {n : ℕ} (w : Fin n → ι),
@@ -324,9 +336,9 @@ theorem isSemicircularSystem_iff_apply_prod_ofFn :
     have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn₀⟩⟩
     simp [wickBlockWeight, hn₂]
 
-/-- *Free semicircular families*: a family `s` is a semicircular system with diagonal covariance
-`diagonal v` for `φ` exactly when `φ` is normalised and the `s i` are freely independent
-semicircular elements of variances `v i`. -/
+/-- _Free semicircular families_: a family {lean}`s` is a semicircular system with diagonal
+covariance {lean}`diagonal v` for {lean}`φ` exactly when {lean}`φ` is normalised and the $`s(i)` are
+freely independent semicircular elements of variances $`v(i)`. -/
 theorem isSemicircularSystem_diagonal_iff [DecidableEq ι] {v : ι → R} :
     IsSemicircularSystem φ s (diagonal v) ↔
       φ 1 = 1 ∧ IsFreelyIndependentElements φ s ∧ ∀ i, IsSemicircular φ (s i) (v i) := by
@@ -353,8 +365,8 @@ theorem isSemicircularSystem_diagonal_iff [DecidableEq ι] {v : ι → R} :
   · simp [Fin.forall_fin_two, h01]
   · simp [Fin.forall_fin_two, h01, diagonal_apply_ne v (Ne.symm h01)]
 
-/-- A single element is a semicircular system, with the `1 × 1` covariance given by its variance,
-exactly when it is semicircular. -/
+/-- A single element is a semicircular system, with the $`1 \times 1` covariance given by its
+variance, exactly when it is semicircular. -/
 theorem isSemicircularSystem_iff_isSemicircular [Unique ι] :
     IsSemicircularSystem φ s C ↔ IsSemicircular φ (s default) (C default default) := by
   classical
@@ -365,9 +377,9 @@ theorem isSemicircularSystem_iff_isSemicircular [Unique ι] :
   exact ⟨fun h => h.2.2 default, fun h => ⟨h.apply_one,
     isFreelyIndependentElements_of_subsingleton φ s, fun i => Unique.eq_default i ▸ h⟩⟩
 
-/-- If `s : ι → A` is a self-adjoint semicircular system with real covariance `C` for a positive
-linear functional `φ : A →ₚ[ℂ] ℂ` on a `StarOrderedRing`, then `C` is symmetric and positive
-semidefinite. -/
+/-- If $`s : \iota \to A` is a self-adjoint semicircular system with real covariance {lean}`C` for a
+positive linear functional {lean}`φ : A →ₚ[ℂ] ℂ` on a {name}`StarOrderedRing`, then {lean}`C` is
+symmetric and positive semidefinite. -/
 theorem IsSemicircularSystem.posSemidef_of_isSelfAdjoint {A ι : Type*} [Ring A] [PartialOrder A]
     [StarRing A] [StarOrderedRing A] [Algebra ℂ A] [StarModule ℂ A] {φ : A →ₚ[ℂ] ℂ}
     {s : ι → A} {C : Matrix ι ι ℝ}

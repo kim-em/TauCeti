@@ -10,73 +10,81 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pricing equation in log-spot coordinates
 
-For a stock with local volatility `σ` and a bond with short rate `r`, the price `C(s, t)` of a
-claim on the stock, as a function of the spot `s > 0` and calendar time `t`, solves the pricing
+For a stock with local volatility $`\sigma` and a bond with short rate $`r`, the price $`C(s, t)` of
+a claim on the stock, as a function of the spot $`s > 0` and calendar time $`t`, solves the pricing
 equation
 
-`C_t + σ² s² / 2 C_ss + r (s C_s - C) = 0`.
+$`C_t + \sigma^2 s^2 / 2 \, C_{ss} + r (s C_s - C) = 0`.
 
-Its spatial operator degenerates at `s = 0` and has coefficients growing with `s`. In the
-log-spot variable `y = log s`, with `C(s, t) = u(log s, t)`, it becomes
+Its spatial operator degenerates at $`s = 0` and has coefficients growing with $`s`. In the
+log-spot variable $`y = \log s`, with $`C(s, t) = u(\log s, t)`, it becomes
 
-`u_t + σ² / 2 u_yy + (r - σ² / 2) u_y - r u = 0`,
+$`u_t + \sigma^2 / 2 \, u_{yy} + (r - \sigma^2 / 2) u_y - r u = 0`,
 
-an equation on the whole line with diffusion `σ² / 2`, drift `r - σ² / 2` (the risk-neutral
-drift of the log-spot) and potential `-r`. These coefficients are bounded whenever `σ` and `r`
-are. The equation is backward parabolic, and whole-space parabolic existence and uniqueness
-theory applies to it, only under further hypotheses that this file does not impose: uniform
-ellipticity (`σ²` bounded below by a positive constant) and the regularity of the coefficients
-(for instance Hölder continuity) required by the existence theorem used. The identities proved
-here need neither: they are pointwise, assume only local differentiability of the price, and hold
-for arbitrary real `σ` and `r` (including `σ = 0`), which may be the values `σ(s, t)` and `r(t)`
-of a local volatility and a time-dependent rate at the point under consideration.
+an equation on the whole line with diffusion $`\sigma^2 / 2`, drift $`r - \sigma^2 / 2` (the
+risk-neutral drift of the log-spot) and potential $`-r`. These coefficients are bounded whenever
+$`\sigma` and $`r` are. The equation is backward parabolic, and whole-space parabolic existence and
+uniqueness theory applies to it, only under further hypotheses that this file does not impose:
+uniform ellipticity ($`\sigma^2` bounded below by a positive constant) and the regularity of the
+coefficients (for instance Hölder continuity) required by the existence theorem used. The identities
+proved here need neither: they are pointwise, assume only local differentiability of the price, and
+hold for arbitrary real $`\sigma` and $`r` (including $`\sigma = 0`), which may be the values
+$`\sigma(s, t)` and $`r(t)` of a local volatility and a time-dependent rate at the point under
+consideration.
 
-Both directions of the change of variables are stated: `TauCeti.Finance.pde_comp_log` transports a
-function of the log-spot to a function of the spot, and `TauCeti.Finance.pde_comp_exp` a function
-of the spot to a function of the log-spot. They rest on the chain rules `s ∂ₛ = ∂_y` and
-`s² ∂ₛ² = ∂_y² - ∂_y` (`TauCeti.mul_deriv_comp_log`, `TauCeti.sq_mul_deriv_deriv_comp_log`,
-`TauCeti.deriv_deriv_comp_exp`).
+Both directions of the change of variables are stated: {forward}`TauCeti.Finance.pde_comp_log`
+transports a function of the log-spot to a function of the spot, and
+{forward}`TauCeti.Finance.pde_comp_exp` a function of the spot to a function of the log-spot. They
+rest on the chain rules $`s \partial_s = \partial_y` and
+$`s^2 \partial_s^2 = \partial_y^2 - \partial_y` ({name}`TauCeti.mul_deriv_comp_log`,
+{name}`TauCeti.sq_mul_deriv_deriv_comp_log`, {name}`TauCeti.deriv_deriv_comp_exp`).
 
-A price of linear growth in the spot, `|C(s, t)| ≤ A (1 + s)`, becomes in log-spot coordinates a
-function `u` with `u / (1 + exp y)` bounded. The logarithm of the weight `1 + exp y` has bounded,
-Hölder continuous derivatives of every positive order: they are the derivatives of the sigmoid
-(`Real.iteratedDeriv_succ_log_one_add_exp`, `Real.memHolder_iteratedDeriv_sigmoid`).
+A price of linear growth in the spot, $`|C(s, t)| \le A (1 + s)`, becomes in log-spot coordinates a
+function $`u` with $`u / (1 + \exp y)` bounded. The logarithm of the weight $`1 + \exp y` has
+bounded, Hölder continuous derivatives of every positive order: they are the derivatives of the
+sigmoid
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Sigmoid")}`Real.iteratedDeriv_succ_log_one_add_exp`,
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Sigmoid")}`Real.memHolder_iteratedDeriv_sigmoid`).
 Dividing by this weight conjugates the log-spot operator to one with bounded coefficients: with
-`a = σ² / 2` and the sigmoid `q = e^y / (1 + e^y)`, the function `w = u / (1 + e^y)` satisfies
-`w_t + a w_yy + (r + a (2 q - 1)) w_y - r (1 - q) w = 0` exactly when `u` solves the log-spot
-equation (`TauCeti.Finance.pde_comp_exp_div_one_add_exp`).
+$`a = \sigma^2 / 2` and the sigmoid $`q = e^y / (1 + e^y)`, the function $`w = u / (1 + e^y)`
+satisfies $`w_t + a w_{yy} + (r + a (2 q - 1)) w_y - r (1 - q) w = 0` exactly when $`u` solves the
+log-spot equation ({forward}`TauCeti.Finance.pde_comp_exp_div_one_add_exp`).
 
-A function of two-ended polynomial growth, `|C(s, t)| ≤ A (s ^ p + s ^ (-p))`, becomes in log-spot
-coordinates a function `u` with `u / cosh (p y)` bounded, and the logarithmic derivative
-`p tanh (p y)` of this weight is bounded. For the more general backward operator
-`C_t + σ² s² / 2 C_ss + β s C_s + c C`, which is the pricing operator for `β = r` and `c = -r`,
-dividing by the weight gives, with `a = σ² / 2`, the operator
-`w_t + a w_yy + (β - a + 2 a p tanh (p y)) w_y + (c + (β - a) p tanh (p y) + a p²) w` for
-`w = u / cosh (p y)` (`TauCeti.Finance.pde_comp_exp_div_cosh`). Its coefficients are bounded
-whenever `σ`, `β` and `c` are. Both weighted forms are instances of the transport of this
-operator by an arbitrary nonvanishing twice differentiable weight `ω`, whose first- and
-zeroth-order coefficients involve `ω' / ω` and `ω'' / ω` (`TauCeti.Finance.pde_comp_exp_div`).
+A function of two-ended polynomial growth, $`|C(s, t)| \le A (s^p + s^{-p})`, becomes in log-spot
+coordinates a function $`u` with $`u / \operatorname{cosh}(p(y))` bounded, and the logarithmic
+derivative $`p \tanh(p y)` of this weight is bounded. For the more general backward operator
+$`C_t + \sigma^2 s^2 / 2 \, C_{ss} + \beta s C_s + c C`, which is the pricing operator for
+$`\beta = r` and $`c = -r`, dividing by the weight gives, with $`a = \sigma^2 / 2`, the operator
+$`w_t + a w_{yy} + (\beta - a + 2 a p \tanh(p y)) w_y + (c + (\beta - a) p \tanh(p y) + a p^2) w`
+for $`w = u / \operatorname{cosh}(p(y))` ({forward}`TauCeti.Finance.pde_comp_exp_div_cosh`). Its
+coefficients are bounded whenever $`\sigma`, $`\beta` and $`c` are. Both weighted forms are
+instances of the transport of this operator by an arbitrary nonvanishing twice differentiable weight
+$`\omega`, whose first- and zeroth-order coefficients involve $`\omega' / \omega` and
+$`\omega'' / \omega` ({forward}`TauCeti.Finance.pde_comp_exp_div`).
 
 ## Main declarations
 
-* `TauCeti.Finance.pde_comp_log`, `TauCeti.Finance.pde_comp_exp`: the pricing operator in
-  log-spot coordinates.
-* `TauCeti.Finance.pde_comp_exp_div`: a backward operator with general drift and potential in
-  log-spot coordinates divided by a general weight.
-* `TauCeti.Finance.pde_comp_exp_div_one_add_exp`: the pricing operator in log-spot coordinates
-  divided by the weight `1 + e^y`.
-* `TauCeti.Finance.pde_comp_exp_div_cosh`: a backward operator with general drift and potential
-  in log-spot coordinates divided by the weight `cosh (p y)`.
+* {forward}`TauCeti.Finance.pde_comp_log`, {forward}`TauCeti.Finance.pde_comp_exp`: the pricing
+  operator in log-spot coordinates.
+* {forward}`TauCeti.Finance.pde_comp_exp_div`: a backward operator with general drift and potential
+  in log-spot coordinates divided by a general weight.
+* {forward}`TauCeti.Finance.pde_comp_exp_div_one_add_exp`: the pricing operator in log-spot
+  coordinates divided by the weight $`1 + e^y`.
+* {forward}`TauCeti.Finance.pde_comp_exp_div_cosh`: a backward operator with general drift and
+  potential in log-spot coordinates divided by the weight $`\operatorname{cosh}(p(y))`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5 and §6.4.
-* P. Wilmott, S. Howison, J. Dewynne, *The Mathematics of Financial Derivatives*, Cambridge
+* P. Wilmott, S. Howison, J. Dewynne, _The Mathematics of Financial Derivatives_, Cambridge
   University Press, 1995, §5.4.
 -/
 
@@ -88,11 +96,11 @@ namespace TauCeti.Finance
 
 variable {s y : ℝ}
 
-/-- **The pricing equation in log-spot coordinates.** For `C(s, t) = u(log s, t)` at a spot
-`s ≠ 0`, the pricing operator `C_t + σ² s² / 2 C_ss + r (s C_s - C)` equals the log-spot operator
-`u_t + σ² / 2 u_yy + (r - σ² / 2) u_y - r u` at `y = log s`. The volatility `σ` and the rate `r`
-are arbitrary reals, so they may be the values of a local volatility and a time-dependent rate at
-`(s, t)`. -/
+/-- *The pricing equation in log-spot coordinates.* For $`C(s, t) = u(\log s, t)` at a spot
+$`s \ne 0`, the pricing operator $`C_t + \sigma^2 s^2 / 2 \, C_{ss} + r (s C_s - C)` equals the
+log-spot operator $`u_t + \sigma^2 / 2 \, u_{yy} + (r - \sigma^2 / 2) u_y - r u` at $`y = \log s`.
+The volatility {lean}`σ` and the rate {lean}`r` are arbitrary reals, so they may be the values of a
+local volatility and a time-dependent rate at $`(s, t)`. -/
 theorem pde_comp_log {u : ℝ → ℝ → ℝ} {t : ℝ} (σ r : ℝ)
     (hu' : DifferentiableAt ℝ (deriv fun y => u y t) (log s)) (hs : s ≠ 0) :
     deriv (fun t' => u (log s) t') t +
@@ -104,11 +112,12 @@ theorem pde_comp_log {u : ℝ → ℝ → ℝ} {t : ℝ} (σ r : ℝ)
   have h₂ := sq_mul_deriv_deriv_comp_log (v := fun y => u y t) hu' hs
   linear_combination σ ^ 2 / 2 * h₂ + r * h₁
 
-/-- **The pricing equation in log-spot coordinates.** For a function `C(s, t)` of the spot and
-`u(y, t) = C(e^y, t)`, the log-spot operator `u_t + σ² / 2 u_yy + (r - σ² / 2) u_y - r u` at `y`
-equals the pricing operator `C_t + σ² s² / 2 C_ss + r (s C_s - C)` at the spot `s = e^y`. The
-volatility `σ` and the rate `r` are arbitrary reals, so they may be the values of a local
-volatility and a time-dependent rate at `(e^y, t)`. -/
+/-- *The pricing equation in log-spot coordinates.* For a function $`C(s, t)` of the spot and
+$`u(y, t) = C(e^y, t)`, the log-spot operator
+$`u_t + \sigma^2 / 2 \, u_{yy} + (r - \sigma^2 / 2) u_y - r u` at {lean}`y` equals the pricing
+operator $`C_t + \sigma^2 s^2 / 2 \, C_{ss} + r (s C_s - C)` at the spot $`s = e^y`. The volatility
+{lean}`σ` and the rate {lean}`r` are arbitrary reals, so they may be the values of a local
+volatility and a time-dependent rate at $`(e^y, t)`. -/
 theorem pde_comp_exp {C : ℝ → ℝ → ℝ} {t : ℝ} (σ r : ℝ)
     (hC' : DifferentiableAt ℝ (deriv fun x => C x t) (exp y)) :
     deriv (fun t' => C (exp y) t') t + σ ^ 2 / 2 * deriv (deriv fun y => C (exp y) t) y +
@@ -120,16 +129,17 @@ theorem pde_comp_exp {C : ℝ → ℝ → ℝ} {t : ℝ} (σ r : ℝ)
     smul_eq_mul]
   ring
 
-/-- **A backward operator in weighted log-spot coordinates.** Let `ω` be a weight on the log-spot
-line, nonvanishing near `y` with derivative `ω'` there, and `ω'` differentiable at `y` with
-derivative `ω''`. For a
-function `C(s, t)` of the spot, differentiable in the spot near `e^y` with spot derivative
-differentiable at `e^y`, and `w(y, t) = C(e^y, t) / ω(y)`, the operator
+/-- *A backward operator in weighted log-spot coordinates.* Let {lean}`ω` be a weight on the
+log-spot line, nonvanishing near {lean}`y` with derivative {lean}`ω'` there, and {lean}`ω'`
+differentiable at {lean}`y` with derivative {lean}`ω''`. For a function $`C(s, t)` of the spot,
+differentiable in the spot near $`e^y` with spot derivative differentiable at $`e^y`, and
+$`w(y, t) = C(e^y, t) / \omega(y)`, the operator
 
-`w_t + a w_yy + (β - a + 2 a ω' / ω) w_y + (c + (β - a) ω' / ω + a ω'' / ω) w`
+$`w_t + a w_{yy} + (\beta - a + 2 a \omega' / \omega) w_y + (c + (\beta - a) \omega' / \omega + a \omega'' / \omega) w`
 
-with `a = σ² / 2` at `y` equals the operator `C_t + σ² s² / 2 C_ss + β s C_s + c C` at the spot
-`s = e^y`, divided by the weight `ω(y)`. -/
+with $`a = \sigma^2 / 2` at {lean}`y` equals the operator
+$`C_t + \sigma^2 s^2 / 2 \, C_{ss} + \beta s C_s + c C` at the spot $`s = e^y`, divided by the
+weight $`\omega(y)`. -/
 theorem pde_comp_exp_div {C : ℝ → ℝ → ℝ} {t : ℝ} {ω ω' : ℝ → ℝ} {ω'' : ℝ} (σ β c : ℝ)
     (hω : ∀ᶠ z in 𝓝 y, HasDerivAt ω (ω' z) z) (hω' : HasDerivAt ω' ω'' y)
     (hω₀ : ∀ᶠ z in 𝓝 y, ω z ≠ 0) (hC : ∀ᶠ x in 𝓝 (exp y), DifferentiableAt ℝ (fun x => C x t) x)
@@ -188,13 +198,13 @@ theorem pde_comp_exp_div {C : ℝ → ℝ → ℝ} {t : ℝ} {ω ω' : ℝ → �
   field_simp [hω₀.self_of_nhds]
   linear_combination -σ ^ 2 * e₂ - (2 * β - σ ^ 2) * e₁
 
-/-- **The pricing equation in weighted log-spot coordinates.** For a function `C(s, t)` of the
-spot, differentiable in the spot near `e^y` with spot derivative differentiable at `e^y`, and
-`w(y, t) = C(e^y, t) / (1 + e^y)`, the operator
-`w_t + a w_yy + (r + a (e^y - 1) / (e^y + 1)) w_y - r / (1 + e^y) w` with `a = σ² / 2` at `y`
-equals the pricing operator `C_t + σ² s² / 2 C_ss + r (s C_s - C)` at the spot `s = e^y`, divided
-by the weight `1 + e^y`. The coefficients of the weighted operator are bounded whenever `σ` and
-`r` are. -/
+/-- *The pricing equation in weighted log-spot coordinates.* For a function $`C(s, t)` of the spot,
+differentiable in the spot near $`e^y` with spot derivative differentiable at $`e^y`, and
+$`w(y, t) = C(e^y, t) / (1 + e^y)`, the operator
+$`w_t + a w_{yy} + (r + a (e^y - 1) / (e^y + 1)) w_y - r / (1 + e^y) \, w` with $`a = \sigma^2 / 2`
+at {lean}`y` equals the pricing operator $`C_t + \sigma^2 s^2 / 2 \, C_{ss} + r (s C_s - C)` at the
+spot $`s = e^y`, divided by the weight $`1 + e^y`. The coefficients of the weighted operator are
+bounded whenever {lean}`σ` and {lean}`r` are. -/
 theorem pde_comp_exp_div_one_add_exp {C : ℝ → ℝ → ℝ} {t : ℝ} (σ r : ℝ)
     (hC : ∀ᶠ x in 𝓝 (exp y), DifferentiableAt ℝ (fun x => C x t) x)
     (hC' : DifferentiableAt ℝ (deriv fun x => C x t) (exp y)) :
@@ -214,15 +224,17 @@ theorem pde_comp_exp_div_one_add_exp {C : ℝ → ℝ → ℝ} {t : ℝ} (σ r :
   have h₂ : exp y + 1 ≠ 0 := (add_pos (exp_pos y) one_pos).ne'
   refine Eq.trans ?_ (h.trans ?_) <;> field_simp <;> ring
 
-/-- **A general backward operator in weighted log-spot coordinates.** For a function `C(s, t)` of
-the spot, differentiable in the spot near `e^y` with spot derivative differentiable at `e^y`, and
-`w(y, t) = C(e^y, t) / cosh (p y)`, the operator
+/-- *A general backward operator in weighted log-spot coordinates.* For a function $`C(s, t)` of
+the spot, differentiable in the spot near $`e^y` with spot derivative differentiable at $`e^y`, and
+$`w(y, t) = C(e^y, t) / \operatorname{cosh}(p(y))`, the operator
 
-`w_t + a w_yy + (β - a + 2 a p tanh (p y)) w_y + (c + (β - a) p tanh (p y) + a p²) w`
+$`w_t + a w_{yy} + (\beta - a + 2 a p \tanh(p y)) w_y + (c + (\beta - a) p \tanh(p y) + a p^2) w`
 
-with `a = σ² / 2` at `y` equals the operator `C_t + σ² s² / 2 C_ss + β s C_s + c C` at the spot
-`s = e^y`, divided by the weight `cosh (p y)`. The weight is comparable to `s ^ p + s ^ (-p)`,
-and the coefficients of the weighted operator are bounded whenever `σ`, `β` and `c` are. -/
+with $`a = \sigma^2 / 2` at {lean}`y` equals the operator
+$`C_t + \sigma^2 s^2 / 2 \, C_{ss} + \beta s C_s + c C` at the spot $`s = e^y`, divided by the
+weight $`\operatorname{cosh}(p(y))`. The weight is comparable to $`s^p + s^{-p}`, and the
+coefficients of the weighted operator are bounded whenever {lean}`σ`, {lean}`β` and {lean}`c` are.
+-/
 theorem pde_comp_exp_div_cosh {C : ℝ → ℝ → ℝ} {t : ℝ} (σ β c p : ℝ)
     (hC : ∀ᶠ x in 𝓝 (exp y), DifferentiableAt ℝ (fun x => C x t) x)
     (hC' : DifferentiableAt ℝ (deriv fun x => C x t) (exp y)) :

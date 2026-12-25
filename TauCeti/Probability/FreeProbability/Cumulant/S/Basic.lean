@@ -8,35 +8,39 @@ module
 public import TauCeti.Probability.FreeProbability.Cumulant.Series
 import TauCeti.RingTheory.PowerSeries.Substitution
 import Mathlib.RingTheory.PowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal S-series
 
-For a normalized function `φ : A → R` on a monoid and an element `a` with unit mean, put
-`Ψ(z) = M(z) - 1`. Its formal S-series is
+For a normalized function $`\varphi : A \to R` on a monoid and an element $`a` with unit mean, put
+$`\Psi(z) = M(z) - 1`. Its formal S-series is
 
-`S(z) = (1 + z) Ψ⁻¹(z) / z`,
+$`S(z) = (1 + z) \Psi^{-1}(z) / z`,
 
-where the inverse is for substitution and division by `z` removes its zero constant
-coefficient. The moment–cumulant equation identifies this series with `C₀⁻¹(z) / z`, where
-`C₀(z) = C(z) - 1 = z R(z)`, so `z S(z)` is a two-sided compositional inverse of `C₀`, which
-characterizes `S`. In particular its constant coefficient is the inverse mean and
-it is a unit power series. These are formal identities over a commutative ring; they assert
-no analytic convergence. The identity and scalar laws `S_1(z) = 1`, `S_{c a}(z) = c⁻¹ S_a(z)`, and
-`S_{c · 1}(z) = c⁻¹` are `TauCeti.sSeries_one`, `TauCeti.sSeries_smul`, and
-`TauCeti.sSeries_algebraMap`; the multiplicativity `S_{ab} = S_a S_b` for free `a` and `b` is
-`TauCeti.IsFreelyIndependent.sSeries_mul`.
+where the inverse is for substitution and division by $`z` removes its zero constant coefficient.
+The moment–cumulant equation identifies this series with $`C_0^{-1}(z) / z`, where
+$`C_0(z) = C(z) - 1 = z R(z)`, so $`z S(z)` is a two-sided compositional inverse of $`C_0`, which
+characterizes $`S`. In particular its constant coefficient is the inverse mean and it is a unit
+power series. These are formal identities over a commutative ring; they assert no analytic
+convergence. The identity and scalar laws $`S_1(z) = 1`, $`S_{c a}(z) = c^{-1} S_a(z)`, and
+$`S_{c \cdot 1}(z) = c^{-1}` are {forward}`TauCeti.sSeries_one`, {forward}`TauCeti.sSeries_smul`,
+and {forward}`TauCeti.sSeries_algebraMap`; the multiplicativity $`S_{ab} = S_a S_b` for free $`a`
+and $`b` is
+{name (scope := "TauCeti.Probability.FreeProbability.Cumulant.S.Free")}`TauCeti.IsFreelyIndependent.sSeries_mul`.
 
 The definition also makes sense without normalization, following the convention for
-`momentSeries`; the interpretation as the inverse of `Ψ` and the cumulant comparison use
-`φ 1 = 1`. Requiring a unit mean is the ring-valued form of the nonzero-mean condition over
-a field.
+{name}`TauCeti.momentSeries`; the interpretation as the inverse of $`\Psi` and the cumulant
+comparison use $`\varphi 1 = 1`. Requiring a unit mean is the ring-valued form of the nonzero-mean
+condition over a field.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 16–18.
-* The formal construction uses Mathlib's `PowerSeries.substInvOfIsUnit` and its substitution
-  inverse laws, and `PowerSeries.eq_X_mul_shift_add_const` to remove a factor of `X`.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 16–18.
+* The formal construction uses Mathlib's {name}`PowerSeries.substInvOfIsUnit` and its substitution
+  inverse laws, and {name}`PowerSeries.eq_X_mul_shift_add_const` to remove a factor of $`X`.
 -/
 
 public section
@@ -51,31 +55,31 @@ section Monoid
 
 variable [Monoid A] (φ : A → R) (a : A)
 
-/-- A unit mean gives a unit linear coefficient of the reduced moment series `Ψ = M - 1`. -/
+/-- A unit mean gives a unit linear coefficient of the reduced moment series $`\Psi = M - 1`. -/
 theorem isUnit_coeff_one_momentSeries_sub_one (ha : IsUnit (φ a)) :
     IsUnit (coeff 1 (momentSeries φ a - 1)) := by
   simpa using ha
 
-/-- A unit mean gives a unit linear coefficient of `C₀ = C - 1`. -/
+/-- A unit mean gives a unit linear coefficient of $`C_0 = C - 1`. -/
 theorem isUnit_coeff_one_freeCumulantSeries_sub_one (ha : IsUnit (φ a)) :
     IsUnit (coeff 1 (freeCumulantSeries φ a - 1)) := by
   simpa [coeff_one_freeCumulantSeries] using ha
 
-/-- The formal S-series `(1 + X) Ψ⁻¹ / X` of an element with unit mean. For its usual
-interpretation as an inverse-transform expression, the functional must satisfy `φ 1 = 1`.
-The factor `X` is removed by shifting the coefficients of the compositional inverse. -/
+/-- The formal S-series $`(1 + X) \Psi^{-1} / X` of an element with unit mean. For its usual
+interpretation as an inverse-transform expression, the functional must satisfy {lean}`φ 1 = 1`.
+The factor {name}`X` is removed by shifting the coefficients of the compositional inverse. -/
 noncomputable def sSeries (ha : IsUnit (φ a)) : R⟦X⟧ :=
   (1 + X) * mk (fun n => coeff (n + 1)
     ((momentSeries φ a - 1).substInvOfIsUnit (isUnit_coeff_one_momentSeries_sub_one φ a ha)))
 
-/-- The defining expression for the formal S-series, with division by `X` written as a
+/-- The defining expression for the formal S-series, with division by {name}`X` written as a
 coefficient shift. -/
 theorem sSeries_def (ha : IsUnit (φ a)) :
     sSeries φ a ha = (1 + X) * mk (fun n => coeff (n + 1)
       ((momentSeries φ a - 1).substInvOfIsUnit
         (isUnit_coeff_one_momentSeries_sub_one φ a ha))) := (rfl)
 
-/-- Multiplication by `X` restores the compositional inverse in the definition of `S`. -/
+/-- Multiplication by {name}`X` restores the compositional inverse in the definition of $`S`. -/
 theorem X_mul_sSeries (ha : IsUnit (φ a)) :
     X * sSeries φ a ha = (1 + X) * (momentSeries φ a - 1).substInvOfIsUnit
       (isUnit_coeff_one_momentSeries_sub_one φ a ha) := by
@@ -97,7 +101,7 @@ theorem isUnit_sSeries (ha : IsUnit (φ a)) : IsUnit (sSeries φ a ha) := by
 
 variable {φ}
 
-/-- The cumulant expression for the S-series: `X S = C₀⁻¹`, where `C₀ = C - 1`. -/
+/-- The cumulant expression for the S-series: $`X S = C_0^{-1}`, where $`C_0 = C - 1`. -/
 theorem X_mul_sSeries_eq_substInvOfIsUnit (hφ : φ 1 = 1) (ha : IsUnit (φ a)) :
     X * sSeries φ a ha = (freeCumulantSeries φ a - 1).substInvOfIsUnit
       (isUnit_coeff_one_freeCumulantSeries_sub_one φ a ha) := by
@@ -119,7 +123,7 @@ theorem X_mul_sSeries_eq_substInvOfIsUnit (hφ : φ 1 = 1) (ha : IsUnit (φ a)) 
     freeCumulantSeries_subst_X_mul_momentSeries a hφ,
     subst_substInvOfIsUnit_right _ (by simp [hφ])]
 
-/-- The formal S-series agrees with `C₀⁻¹ / X`, with division expressed by a coefficient
+/-- The formal S-series agrees with $`C_0^{-1} / X`, with division expressed by a coefficient
 shift. This identifies the moment and cumulant definitions of the S-transform. -/
 theorem sSeries_eq_shift_substInvOfIsUnit (hφ : φ 1 = 1) (ha : IsUnit (φ a)) :
     sSeries φ a ha = mk (fun n => coeff (n + 1)
@@ -131,8 +135,8 @@ theorem sSeries_eq_shift_substInvOfIsUnit (hφ : φ 1 = 1) (ha : IsUnit (φ a)) 
   simpa using eq_X_mul_shift_add_const ((freeCumulantSeries φ a - 1).substInvOfIsUnit
     (isUnit_coeff_one_freeCumulantSeries_sub_one φ a ha))
 
-/-- A series is the S-series if multiplying it by `X` gives a right compositional inverse
-of `C₀ = C - 1`. -/
+/-- A series is the S-series if multiplying it by {name}`X` gives a right compositional inverse
+of $`C_0 = C - 1`. -/
 theorem eq_sSeries_of_subst_X_mul_eq (hφ : φ 1 = 1) (ha : IsUnit (φ a)) {S : R⟦X⟧}
     (hS : (freeCumulantSeries φ a - 1).subst (X * S) = X) : S = sSeries φ a ha := by
   apply X_mul_injective
@@ -141,21 +145,21 @@ theorem eq_sSeries_of_subst_X_mul_eq (hφ : φ 1 = 1) (ha : IsUnit (φ a)) {S : 
     (.of_constantCoeff_zero' (by simp)) hS).trans
       (X_mul_sSeries_eq_substInvOfIsUnit a hφ ha).symm
 
-/-- The right inverse equation `(C - 1)(X * S) = X`. -/
+/-- The right inverse equation $`(C - 1)(X \cdot S) = X`. -/
 @[simp]
 theorem freeCumulantSeries_sub_one_subst_X_mul_sSeries (hφ : φ 1 = 1) (ha : IsUnit (φ a)) :
     (freeCumulantSeries φ a - 1).subst (X * sSeries φ a ha) = X := by
   rw [X_mul_sSeries_eq_substInvOfIsUnit a hφ ha]
   exact (freeCumulantSeries φ a - 1).subst_substInvOfIsUnit_right (by simp) _
 
-/-- The left inverse equation `(X * S)(C - 1) = X`. -/
+/-- The left inverse equation $`(X \cdot S)(C - 1) = X`. -/
 @[simp]
 theorem X_mul_sSeries_subst_freeCumulantSeries_sub_one (hφ : φ 1 = 1) (ha : IsUnit (φ a)) :
     (X * sSeries φ a ha).subst (freeCumulantSeries φ a - 1) = X := by
   rw [X_mul_sSeries_eq_substInvOfIsUnit a hφ ha]
   exact (freeCumulantSeries φ a - 1).subst_substInvOfIsUnit_left (by simp) _
 
-/-- The S-series is characterized by the right inverse equation for `C - 1`. -/
+/-- The S-series is characterized by the right inverse equation for $`C - 1`. -/
 theorem eq_sSeries_iff (hφ : φ 1 = 1) (ha : IsUnit (φ a)) {S : R⟦X⟧} :
     S = sSeries φ a ha ↔ (freeCumulantSeries φ a - 1).subst (X * S) = X :=
   ⟨by rintro rfl; exact freeCumulantSeries_sub_one_subst_X_mul_sSeries a hφ ha,
@@ -173,7 +177,7 @@ theorem sSeries_congr {B : Type*} [Monoid B] {ψ : B → R} {b : B}
   congr 1
   exact congrArg (· - 1) h
 
-/-- The formal S-series of the identity element `1` for a normalised `φ` is `1`. -/
+/-- The formal S-series of the identity element $`1` for a normalised {lean}`φ` is $`1`. -/
 @[simp]
 theorem sSeries_one (hφ : φ 1 = 1) (h1 : IsUnit (φ 1)) :
     sSeries φ (1 : A) h1 = 1 :=
@@ -185,8 +189,8 @@ section Algebra
 
 variable [Semiring A] [Algebra R A] {φ : A →ₗ[R] R}
 
-/-- Rescaling a variable `a` of unit mean by a unit scalar `c` scales its formal S-series by the
-inverse of `c`: `S_{c a}(z) = c⁻¹ S_a(z)`. -/
+/-- Rescaling a variable {lean}`a` of unit mean by a unit scalar {lean}`c` scales its formal
+S-series by the inverse of {lean}`c`: $`S_{c a}(z) = c^{-1} S_a(z)`. -/
 theorem sSeries_smul (hφ : φ 1 = 1) {a : A} (ha : IsUnit (φ a)) {c : R} (hc : IsUnit c) :
     sSeries φ (c • a) (by simpa [smul_eq_mul] using hc.mul ha) =
       Ring.inverse c • sSeries φ a ha := by

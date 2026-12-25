@@ -11,48 +11,53 @@ public import TauCeti.Probability.GraphicalModel.Factorization
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FinCases
 import TauCeti.Probability.GraphicalModel.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moussouris' law on the four-cycle
 
-Moussouris' law `TauCeti.GraphicalModel.moussourisLaw` is the law on binary configurations
-`x : Fin 4 → Bool` of the four-cycle `0 - 1 - 2 - 3 - 0` with mass `1` on each of the eight
-configurations with `x 0 ≤ x 1 ≤ x 2 ≤ x 3` or `x 0 ≥ x 1 ≥ x 2 ≥ x 3`, and mass `0` on the other
-eight. It is globally Markov for the four-cycle, but it does not factorize according to the
-four-cycle. So the positivity hypothesis of the Hammersley-Clifford theorem
-(`SimpleGraph.IsPairwiseMarkov.factorizes_of_pos`) cannot be dropped even for globally Markov
-laws.
+Moussouris' law {forward}`TauCeti.GraphicalModel.moussourisLaw` is the law on binary configurations
+$`x : \operatorname{Fin} 4 \to \operatorname{Bool}` of the four-cycle $`0 - 1 - 2 - 3 - 0` with mass
+$`1` on each of the eight configurations with $`x 0 \le x 1 \le x 2 \le x 3` or
+$`x 0 \ge x 1 \ge x 2 \ge x 3`, and mass $`0` on the other eight. It is globally Markov for the
+four-cycle, but it does not factorize according to the four-cycle. So the positivity hypothesis of
+the Hammersley-Clifford theorem
+({name (scope := "TauCeti.Probability.GraphicalModel.HammersleyClifford")}`SimpleGraph.IsPairwiseMarkov.factorizes_of_pos`)
+cannot be dropped even for globally Markov laws.
 
 ## Main definitions
 
-* `TauCeti.GraphicalModel.moussourisLaw`: Moussouris' law on the four-cycle.
+* {forward}`TauCeti.GraphicalModel.moussourisLaw`: Moussouris' law on the four-cycle.
 
 ## Main statements
 
-* `TauCeti.GraphicalModel.moussourisLaw_eq_one_iff`: the eight configurations of mass `1`.
-* `TauCeti.GraphicalModel.condIndep_moussourisLaw_of_one_mem_of_three_mem`,
-  `TauCeti.GraphicalModel.condIndep_moussourisLaw_of_zero_mem_of_two_mem`: for Moussouris' law,
-  `A ⊥ B | S` whenever `A ∩ B ⊆ S` and `S` contains two opposite vertices.
-* `TauCeti.GraphicalModel.isGlobalMarkov_moussourisLaw`: Moussouris' law is globally Markov for
-  the four-cycle.
-* `TauCeti.GraphicalModel.not_factorizes_moussourisLaw`: Moussouris' law does not factorize
+* {forward}`TauCeti.GraphicalModel.moussourisLaw_eq_one_iff`: the eight configurations of mass $`1`.
+* {forward}`TauCeti.GraphicalModel.condIndep_moussourisLaw_of_one_mem_of_three_mem`,
+  {forward}`TauCeti.GraphicalModel.condIndep_moussourisLaw_of_zero_mem_of_two_mem`: for Moussouris'
+  law, $`A \bot B | S` whenever $`A \cap B \subseteq S` and $`S` contains two opposite vertices.
+* {forward}`TauCeti.GraphicalModel.isGlobalMarkov_moussourisLaw`: Moussouris' law is globally Markov
+  for the four-cycle.
+* {forward}`TauCeti.GraphicalModel.not_factorizes_moussourisLaw`: Moussouris' law does not factorize
   according to the four-cycle.
 
 ## Implementation notes
 
-If `S` separates `A` from `B` and neither `A` nor `B` is a subset of `S`, then a vertex `a ∈ A`
-and the opposite vertex `a + 2 ∈ B` lie outside `S`, and `a + 1`, `a + 3 ∈ S`. Given `x 1` and
-`x 3`, the law is the product of a function of `x 0`, `x 1`, `x 3` and a function of `x 1`, `x 2`,
-`x 3`, so the factorization criterion `TauCeti.GraphicalModel.condIndep_of_eq_mul` gives
-`A ⊥ B | S` whenever `1, 3 ∈ S` and `A ∩ B ⊆ S`; the case `0, 2 ∈ S` is the same. For the failure
-of factorization, the configuration `0010` has mass `0`, so one factor `ψ C` vanishes there; `C` is
-a complete set, and the values of `0010` on `C` are also those of a configuration of mass `1`.
+If $`S` separates $`A` from $`B` and neither $`A` nor $`B` is a subset of $`S`, then a vertex
+$`a \in A` and the opposite vertex $`a + 2 \in B` lie outside $`S`, and $`a + 1`, $`a + 3 \in S`.
+Given $`x(1)` and $`x(3)`, the law is the product of a function of $`x(0)`, $`x(1)`, $`x(3)` and a
+function of $`x(1)`, $`x(2)`, $`x(3)`, so the factorization criterion
+{name}`TauCeti.GraphicalModel.condIndep_of_eq_mul` gives $`A \bot B | S` whenever $`1, 3 \in S` and
+$`A \cap B \subseteq S`; the case $`0, 2 \in S` is the same. For the failure of factorization, the
+configuration $`0010` has mass $`0`, so one factor $`\psi C` vanishes there; $`C` is a complete set,
+and the values of $`0010` on $`C` are also those of a configuration of mass $`1`.
 
 ## References
 
-* R. Evans, *Graphical Models*, lecture notes, University of Oxford, Michaelmas 2018, version of
+* R. Evans, _Graphical Models_, lecture notes, University of Oxford, Michaelmas 2018, version of
   January 17, 2019.
-* J. Moussouris, *Gibbs and Markov random systems with constraints*, J. Statist. Phys. 10
+* J. Moussouris, _Gibbs and Markov random systems with constraints_, J. Statist. Phys. 10
   (1974), 11-33.
 -/
 
@@ -68,14 +73,14 @@ namespace TauCeti.GraphicalModel
 open SimpleGraph
 
 open Classical in
-/-- Moussouris' law on the four-cycle `0 - 1 - 2 - 3 - 0` with binary variables: mass `1` on
-each of the eight configurations `x` with `x 0 ≤ x 1 ≤ x 2 ≤ x 3` or `x 0 ≥ x 1 ≥ x 2 ≥ x 3`, and
-mass `0` elsewhere. -/
+/-- Moussouris' law on the four-cycle $`0 - 1 - 2 - 3 - 0` with binary variables: mass $`1` on each
+of the eight configurations $`x` with $`x 0 \le x 1 \le x 2 \le x 3` or
+$`x 0 \ge x 1 \ge x 2 \ge x 3`, and mass $`0` elsewhere. -/
 def moussourisLaw : (Fin 4 → Bool) → ℝ≥0 :=
   fun x => if Monotone x ∨ Antitone x then 1 else 0
 
 open Classical in
-/-- The value of Moussouris' law at a configuration `x`. -/
+/-- The value of Moussouris' law at a configuration {lean}`x`. -/
 theorem moussourisLaw_apply (x : Fin 4 → Bool) :
     moussourisLaw x = if Monotone x ∨ Antitone x then 1 else 0 :=
   (rfl)
@@ -98,14 +103,14 @@ theorem moussourisLaw_eq_ite (x : Fin 4 → Bool) : moussourisLaw x =
   rw [moussourisLaw_apply]
   exact if_congr (hm.or ha) rfl rfl
 
-/-- Moussouris' law has total mass `8`: eight configurations have mass `1`, the other eight have
-mass `0`. -/
+/-- Moussouris' law has total mass $`8`: eight configurations have mass $`1`, the other eight have
+mass $`0`. -/
 theorem sum_moussourisLaw : ∑ x, moussourisLaw x = 8 := by
   simp only [moussourisLaw_eq_ite, sum_boole]
   norm_cast
 
-/-- The eight configurations of mass `1` of Moussouris' law, written `x 0 x 1 x 2 x 3`: `0000`,
-`1000`, `1100`, `1110`, `1111`, `0111`, `0011` and `0001`. -/
+/-- The eight configurations of mass $`1` of Moussouris' law, written $`x(0)\,x(1)\,x(2)\,x(3)`:
+$`0000`, $`1000`, $`1100`, $`1110`, $`1111`, $`0111`, $`0011` and $`0001`. -/
 theorem moussourisLaw_eq_one_iff (x : Fin 4 → Bool) : moussourisLaw x = 1 ↔
     x ∈ ({![false, false, false, false], ![true, false, false, false], ![true, true, false, false],
       ![true, true, true, false], ![true, true, true, true], ![false, true, true, true],
@@ -114,8 +119,8 @@ theorem moussourisLaw_eq_one_iff (x : Fin 4 → Bool) : moussourisLaw x = 1 ↔
   revert x
   decide
 
-/-- Given `x 1` and `x 3`, Moussouris' law is the product of a function of `x 0`, `x 1`, `x 3`
-and a function of `x 1`, `x 2`, `x 3`. -/
+/-- Given {lean}`x 1` and {lean}`x 3`, Moussouris' law is the product of a function of {lean}`x 0`,
+{lean}`x 1`, {lean}`x 3` and a function of {lean}`x 1`, {lean}`x 2`, {lean}`x 3`. -/
 private theorem condIndep_moussourisLaw_zero_two {A B S : Finset (Fin 4)}
     (hAB : A ∩ B ⊆ S) (h0 : 0 ∈ A) (h2 : 2 ∈ B) (h1 : 1 ∈ S) (h3 : 3 ∈ S) :
     CondIndep moussourisLaw A B S := by
@@ -129,8 +134,8 @@ private theorem condIndep_moussourisLaw_zero_two {A B S : Finset (Fin 4)}
   · rw [moussourisLaw_eq_ite, ite_zero_mul_ite_zero, one_mul]
     exact if_congr (key _ _ _ _) rfl rfl
 
-/-- Given `x 0` and `x 2`, Moussouris' law is the product of a function of `x 0`, `x 1`, `x 2`
-and a function of `x 0`, `x 2`, `x 3`. -/
+/-- Given {lean}`x 0` and {lean}`x 2`, Moussouris' law is the product of a function of {lean}`x 0`,
+{lean}`x 1`, {lean}`x 2` and a function of {lean}`x 0`, {lean}`x 2`, {lean}`x 3`. -/
 private theorem condIndep_moussourisLaw_one_three {A B S : Finset (Fin 4)}
     (hAB : A ∩ B ⊆ S) (h1 : 1 ∈ A) (h3 : 3 ∈ B) (h0 : 0 ∈ S) (h2 : 2 ∈ S) :
     CondIndep moussourisLaw A B S := by
@@ -144,8 +149,8 @@ private theorem condIndep_moussourisLaw_one_three {A B S : Finset (Fin 4)}
   · rw [moussourisLaw_eq_ite, ite_zero_mul_ite_zero, one_mul]
     exact if_congr (key _ _ _ _) rfl rfl
 
-/-- For Moussouris' law, `A ⊥ B | S` whenever `1, 3 ∈ S` and `A ∩ B ⊆ S`; for example
-`{0} ⊥ {2} | {1, 3}`. -/
+/-- For Moussouris' law, $`A \bot B | S` whenever $`1, 3 \in S` and $`A \cap B \subseteq S`; for
+example $`\{0\} \bot \{2\} | \{1, 3\}`. -/
 theorem condIndep_moussourisLaw_of_one_mem_of_three_mem {A B S : Finset (Fin 4)}
     (hAB : A ∩ B ⊆ S) (h1 : 1 ∈ S) (h3 : 3 ∈ S) : CondIndep moussourisLaw A B S := by
   refine condIndep_of_forall_notMem fun a ha haS b hb hbS => ?_
@@ -159,8 +164,8 @@ theorem condIndep_moussourisLaw_of_one_mem_of_three_mem {A B S : Finset (Fin 4)}
   · exact condIndep_moussourisLaw_zero_two hAB ha hb h1 h3
   · exact (condIndep_moussourisLaw_zero_two hBA hb ha h1 h3).symm
 
-/-- For Moussouris' law, `A ⊥ B | S` whenever `0, 2 ∈ S` and `A ∩ B ⊆ S`; for example
-`{1} ⊥ {3} | {0, 2}`. -/
+/-- For Moussouris' law, $`A \bot B | S` whenever $`0, 2 \in S` and $`A \cap B \subseteq S`; for
+example $`\{1\} \bot \{3\} | \{0, 2\}`. -/
 theorem condIndep_moussourisLaw_of_zero_mem_of_two_mem {A B S : Finset (Fin 4)}
     (hAB : A ∩ B ⊆ S) (h0 : 0 ∈ S) (h2 : 2 ∈ S) : CondIndep moussourisLaw A B S := by
   refine condIndep_of_forall_notMem fun a ha haS b hb hbS => ?_
@@ -174,9 +179,9 @@ theorem condIndep_moussourisLaw_of_zero_mem_of_two_mem {A B S : Finset (Fin 4)}
   · exact condIndep_moussourisLaw_one_three hAB ha hb h0 h2
   · exact (condIndep_moussourisLaw_one_three hBA hb ha h0 h2).symm
 
-/-- In the four-cycle, if `S` separates `A` from `B`, then a vertex `a ∈ A` and a vertex `b ∈ B`
-outside `S` are opposite, `b = a + 2`, and the two other vertices `a + 1` and `a + 3` lie in
-`S`. -/
+/-- In the four-cycle, if {lean}`S` separates {lean}`A` from {lean}`B`, then a vertex $`a \in A` and
+a vertex $`b \in B` outside {lean}`S` are opposite, $`b = a + 2`, and the two other vertices
+$`a + 1` and $`a + 3` lie in {lean}`S`. -/
 theorem _root_.SimpleGraph.IsVertexSetSeparator.eq_add_two_and_mem_of_cycleGraph_four
     {S A B : Set (Fin 4)} {a b : Fin 4} (h : (cycleGraph 4).IsVertexSetSeparator S A B)
     (ha : a ∈ A) (hb : b ∈ B) (haS : a ∉ S) (hbS : b ∉ S) :
@@ -208,8 +213,8 @@ theorem isGlobalMarkov_moussourisLaw :
   · exact condIndep_moussourisLaw_of_one_mem_of_three_mem hAB h3 h1
   · exact condIndep_moussourisLaw_of_zero_mem_of_two_mem hAB h3 h1
 
-/-- The values of the configuration `0010` on a complete set of the four-cycle are also those of
-a configuration of mass `1` of Moussouris' law. -/
+/-- The values of the configuration $`0010` on a complete set of the four-cycle are also those of
+a configuration of mass $`1` of Moussouris' law. -/
 private theorem exists_moussourisLaw_eq_one_of_isClique {C : Finset (Fin 4)}
     (hC : (cycleGraph 4).IsClique (C : Set (Fin 4))) :
     ∃ y, moussourisLaw y = 1 ∧ ∀ v ∈ C, y v = ![false, false, true, false] v := by

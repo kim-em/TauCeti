@@ -11,56 +11,66 @@ import TauCeti.Analysis.SpecialFunctions.Artanh
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dobrushin's coefficients of a potential with an a priori measure
 
-Let `Φ` be a potential admissible for an a priori measure `ρ` on an arbitrary measurable spin
-space `E`, on countably many sites. Dobrushin's interdependence coefficient `c_{ij}` of its Gibbs
-kernels (`TauCeti.dobrushinCoeff` of `TauCeti.Potential.gibbsKernelWith`) is at most half the
-summed oscillations `δ(Φ_B)` (`TauCeti.Potential.oscENNReal`, `∞` for an unbounded energy) of the
-energies of the sets containing both `i` and `j`:
+Let $`\Phi` be a potential admissible for an a priori measure $`\rho` on an arbitrary measurable
+spin space $`E`, on countably many sites. Dobrushin's interdependence coefficient $`c_{ij}` of its
+Gibbs kernels ({name}`TauCeti.dobrushinCoeff` of {name}`TauCeti.Potential.gibbsKernelWith`) is at
+most half the summed oscillations $`\delta(\Phi_B)` ({name}`TauCeti.Potential.oscENNReal`, $`\infty`
+for an unbounded energy) of the energies of the sets containing both $`i` and $`j`:
 
-`c_{ij} ≤ ½ ∑_{B ∋ i, j} δ(Φ_B)`.
+$`c_{ij} \le \frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)`.
 
-The law of the spin at `i` under `γ_{{i}}(· | ω)` is the single-site law, with density
-proportional to `exp (-H_{{i}}(y ω_{-i}))` with respect to `ρ`. If `ω` and `ω'` differ only at
-`j`, the two energies `H_{{i}}(y ω_{-i})` and `H_{{i}}(y ω'_{-i})` differ by at most
-`δ = ∑_{B ∋ i, j} δ(Φ_B)` for every `y`, and an exponential tilt by a function of oscillation at
-most `2δ` moves the mass of every event by at most `tanh (δ / 2) ≤ δ / 2`
-(`TauCeti.abs_toReal_setLIntegral_exp_div_sub_le_tanh`). Only the sets containing both `i` and
-`j` enter, so the self-potential `Φ_{{i}}` does not, and it may be unbounded.
+The law of the spin at $`i` under $`\gamma_{\{i\}}(\cdot \mid \omega)` is the single-site law, with
+density proportional to $`\exp(-H_{\{i\}}(y \omega_{-i}))` with respect to $`\rho`. If $`\omega` and
+$`\omega'` differ only at $`j`, the two energies $`H_{\{i\}}(y \omega_{-i})` and
+$`H_{\{i\}}(y \omega'_{-i})` differ by at most $`\delta = \sum_{B \ni i, j} \delta(\Phi_B)` for
+every $`y`, and an exponential tilt by a function of oscillation at most $`2\delta` moves the mass
+of every event by at most $`\operatorname{tanh}(\delta / 2) \le \delta / 2`
+({name}`TauCeti.abs_toReal_setLIntegral_exp_div_sub_le_tanh`). Only the sets containing both $`i`
+and $`j` enter, so the self-potential $`\Phi_{\{i\}}` does not, and it may be unbounded.
 
-Since `c_{ii} = 0`, summing over `j` counts each set `B ∋ i` once for each of its other `|B| - 1`
-sites: `∑_j c_{ij} ≤ ½ ∑_{B ∋ i} (|B| - 1) δ(Φ_B)`. In `ℝ≥0∞` no summability is needed, and an
-unbounded self-potential contributes `0 · ∞ = 0`. This is the coefficient half of Georgii's
-criterion: when `sup_i ∑_{B ∋ i} (|B| - 1) δ(Φ_B) < 2`, so that the right side is uniformly below
-`1`, Dobrushin's condition `sup_i ∑_j c_{ij} < 1` holds.
+Since $`c_{ii} = 0`, summing over $`j` counts each set $`B \ni i` once for each of its other
+$`|B| - 1` sites: $`\sum_j c_{ij} \le \frac{1}{2} \sum_{B \ni i} (|B| - 1) \delta(\Phi_B)`. In
+$`\mathbb{R}\ge0\infty` no summability is needed, and an unbounded self-potential contributes
+$`0 \cdot \infty = 0`. This is the coefficient half of Georgii's criterion: when
+$`\sup_i \sum_{B \ni i} (|B| - 1) \delta(\Phi_B) < 2`, so that the right side is uniformly below
+$`1`, Dobrushin's condition $`\sup_i \sum_j c_{ij} < 1` holds.
 
 ## Main results
 
-* `TauCeti.Potential.abs_toReal_singleSiteLaw_sub_le_tanh`: the single-site laws at `i` for two
-  boundary conditions differing only at `j` are within `tanh (½ ∑_{B ∋ i, j} δ(Φ_B))` when the
-  sum is finite.
-* `TauCeti.Potential.dobrushinCoeff_gibbsKernelWith_le_tanh`: the sharp form
-  `c_{ij} ≤ tanh (½ ∑_{B ∋ i, j} δ(Φ_B))` when the sum is finite.
-* `TauCeti.Potential.dobrushinCoeff_gibbsKernelWith_le`: `c_{ij} ≤ ½ ∑_{B ∋ i, j} δ(Φ_B)`.
-* `TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernelWith_le`:
-  `∑_j c_{ij} ≤ ½ ∑_{B ∋ i} (|B| - 1) δ(Φ_B)`.
+* {forward}`TauCeti.Potential.abs_toReal_singleSiteLaw_sub_le_tanh`: the single-site laws at $`i`
+  for two boundary conditions differing only at $`j` are within
+  $`\operatorname{tanh}\left(\frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)\right)` when the sum is
+  finite.
+* {forward}`TauCeti.Potential.dobrushinCoeff_gibbsKernelWith_le_tanh`: the sharp form
+  $`c_{ij} \le \operatorname{tanh}\left(\frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)\right)` when
+  the sum is finite.
+* {forward}`TauCeti.Potential.dobrushinCoeff_gibbsKernelWith_le`:
+  $`c_{ij} \le \frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)`.
+* {forward}`TauCeti.Potential.tsum_dobrushinCoeff_gibbsKernelWith_le`:
+  $`\sum_j c_{ij} \le \frac{1}{2} \sum_{B \ni i} (|B| - 1) \delta(\Phi_B)`.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Proposition (8.8), pp. 143–144, and its proof.
 
-The argument adapts the finite-spin bound of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), `MSSS/Lattice/Gibbs/Dobrushin.lean`
-(`dobrushinCoeff_gibbsKernel_le`, `gibbsSet_subsingleton_of_oscillation`), with the finite
-Boltzmann sums replaced by integrals against the a priori measure. Its finite-spin case,
-`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le` of
-`TauCeti.Probability.Gibbs.Potential.Dobrushin`, is derived from the results here. M. Cipollina's
-GibbsMeasure (<https://github.com/or4nge19/GibbsMeasure>) proves a variant,
-`interdep_gibbsSpecificationOfSigmaFiniteAdmissible_le`; no code from that project is used.
+The argument adapts the finite-spin bound of B. Braams, lean-MSSS
+({url}`https://github.com/bjbraams/lean-MSSS`), file MSSS/Lattice/Gibbs/Dobrushin.lean (its bound on
+the Dobrushin coefficients of the Gibbs kernel, its uniqueness theorem for Gibbs measures under the
+oscillation condition), with the finite Boltzmann sums replaced by integrals against the a priori
+measure. Its finite-spin case,
+{name (scope := "TauCeti.Probability.Gibbs.Potential.Dobrushin")}`TauCeti.Potential.dobrushinCoeff_gibbsKernel_le`
+of {module -checked}`TauCeti.Probability.Gibbs.Potential.Dobrushin`, is derived from the results
+here. M. Cipollina's GibbsMeasure ({url}`https://github.com/or4nge19/GibbsMeasure`) proves a
+variant, a bound on the interdependence coefficients of its Gibbs specification for a σ-finite
+admissible potential; no code from that project is used.
 -/
 
 public section
@@ -74,9 +84,11 @@ namespace TauCeti.Potential
 
 variable {I E : Type*} [MeasurableSpace E] [DecidableEq I] {Φ : Potential I E} {ρ : Measure E}
 
-/-- **Single-site laws under a change of the boundary at one site.** For two boundary conditions
-`ω, ω'` that agree off `j`, the single-site laws at `i` give every measurable set masses within
-`tanh (½ ∑_{B ∋ i, j} δ(Φ_B))`, when this sum of extended oscillations is finite. -/
+/-- *Single-site laws under a change of the boundary at one site.* For two boundary conditions
+$`\omega, \omega'` that agree off {lean}`j`, the single-site laws at {lean}`i` give every measurable
+set masses within $`\operatorname{tanh}\left(\frac{1}{2} \sum_{B \ni i, j} \delta(\Phi_B)\right)`,
+when this sum of extended oscillations is finite.
+-/
 theorem abs_toReal_singleSiteLaw_sub_le_tanh (Φ : Potential I E) (ρ : Measure E) (i : I) {j : I}
     {ω ω' : I → E} (h : ∀ k, k ≠ j → ω k = ω' k)
     (hfin : ∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.oscENNReal B ≠ ∞) {A : Set E}
@@ -110,9 +122,9 @@ theorem abs_toReal_singleSiteLaw_sub_le_tanh (Φ : Potential I E) (ρ : Measure 
 
 variable [Countable I] [SigmaFinite ρ] (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace E]
 
-/-- **Dobrushin's coefficient of an admissible potential, sharp form**: `c_{ij}` is at most the
+/-- *Dobrushin's coefficient of an admissible potential, sharp form*: $`c_{ij}` is at most the
 hyperbolic tangent of half the summed extended oscillations of the energies of the sets
-containing both `i` and `j`, when that sum is finite. -/
+containing both {lean}`i` and {lean}`j`, when that sum is finite. -/
 theorem dobrushinCoeff_gibbsKernelWith_le_tanh (hΦ : Φ.IsAdmissible ρ) (i j : I)
     (hfin : ∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.oscENNReal B ≠ ∞) :
     dobrushinCoeff (fun Λ ↦ ⇑(gibbsKernelWith Γ hΦ Λ)) i j ≤
@@ -123,9 +135,9 @@ theorem dobrushinCoeff_gibbsKernelWith_le_tanh (hΦ : Φ.IsAdmissible ρ) (i j :
     gibbsKernelWith_singleton_apply_setOf_mem Γ hΦ i ω' hA]
   exact Φ.abs_toReal_singleSiteLaw_sub_le_tanh ρ i hωω' hfin hA
 
-/-- **Dobrushin's coefficient of an admissible potential** (Georgii, proof of
-Proposition (8.8)): `c_{ij}` is at most half the summed extended oscillations of the energies of
-the sets containing both `i` and `j`. -/
+/-- *Dobrushin's coefficient of an admissible potential* (Georgii, proof of
+Proposition (8.8)): $`c_{ij}` is at most half the summed extended oscillations of the energies of
+the sets containing both {lean}`i` and {lean}`j`. -/
 theorem dobrushinCoeff_gibbsKernelWith_le (hΦ : Φ.IsAdmissible ρ) (i j : I) :
     dobrushinCoeff (fun Λ ↦ ⇑(gibbsKernelWith Γ hΦ Λ)) i j ≤
       (∑' B : {B : Finset I // i ∈ B ∧ j ∈ B}, Φ.oscENNReal B) / 2 := by
@@ -141,9 +153,9 @@ theorem dobrushinCoeff_gibbsKernelWith_le (hΦ : Φ.IsAdmissible ρ) (i j : I) :
     _ = S / 2 := by
         rw [ENNReal.ofReal_div_of_pos two_pos, ENNReal.ofReal_toReal hS, ENNReal.ofReal_ofNat]
 
-/-- **Dobrushin's row sums for an admissible potential**:
-`∑_j c_{ij} ≤ ½ ∑_{B ∋ i} (|B| - 1) δ(Φ_B)`, since `c_{ii} = 0` and each set `B ∋ i` contains
-`|B| - 1` sites `j ≠ i`. -/
+/-- *Dobrushin's row sums for an admissible potential*:
+$`\sum_j c_{ij} \le \frac{1}{2} \sum_{B \ni i} (|B| - 1) \delta(\Phi_B)`, since $`c_{ii} = 0` and
+each set $`B \ni i` contains $`|B| - 1` sites $`j \ne i`. -/
 theorem tsum_dobrushinCoeff_gibbsKernelWith_le (hΦ : Φ.IsAdmissible ρ) (i : I) :
     ∑' j, dobrushinCoeff (fun Λ ↦ ⇑(gibbsKernelWith Γ hΦ Λ)) i j ≤
       (∑' B : {B : Finset I // i ∈ B},

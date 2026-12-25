@@ -11,20 +11,22 @@ public import TauCeti.Combinatorics.NoncrossingPartition.Norm
 public import TauCeti.Probability.FreeProbability.Cumulant.Bounds
 public import TauCeti.Probability.FreeProbability.Cumulant.Series
 
+set_option doc.verso true
+
 /-!
 # Exponential growth of free cumulants
 
-If `‖φ(a^k)‖ ≤ C^k` for positive `k`, then `‖κ_n(a, …, a)‖ ≤ (16 C)^n`. Möbius inversion has at most
-`4^n` terms, each Möbius coefficient has norm at most `4^n`, and each block moment product
-has norm at most `C^n`. The constant `16` is not claimed to be optimal.
+If $`\|\varphi(a^k)\| \le C^k` for positive $`k`, then $`\|\kappa_n(a, \ldots, a)\| \le (16 C)^n`.
+Möbius inversion has at most $`4^n` terms, each Möbius coefficient has norm at most $`4^n`, and each
+block moment product has norm at most $`C^n`. The constant $`16` is not claimed to be optimal.
 
 Consequently the native free cumulant and R-series converge absolutely whenever
-`16 C ‖z‖ < 1`. This supplies a disk of convergence without assuming positivity or a trace.
-The R-series uses the convention `R(z) = ∑ κ_(n+1) z^n`.
+$`16 C \|z\| < 1`. This supplies a disk of convergence without assuming positivity or a trace.
+The R-series uses the convention $`R(z) = \sum_{n} \kappa_{n+1} z^n`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 10–12.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 10–12.
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace TauCeti
 variable {R A α : Type*} [NormedCommRing R] [NormOneClass R] [Monoid A] [LinearOrder α]
 
 /-- Exponentially bounded positive-order moments give exponentially bounded free cumulants.
-The estimate includes the empty position set, whose cumulant is `1`. -/
+The estimate includes the empty position set, whose cumulant is $`1`. -/
 theorem norm_freeCumulant_const_le_pow (φ : A → R) (a : A) {s : Finset α} {C : ℝ}
     (hC : 0 ≤ C) (hm : ∀ k, 0 < k → k ≤ #s → ‖φ (a ^ k)‖ ≤ C ^ k) :
     ‖freeCumulant φ (fun _ => a) s‖ ≤ (16 * C) ^ #s := by

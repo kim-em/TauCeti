@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Finance.DiscreteTime.Superhedging
 
+set_option doc.verso true
+
 /-!
 # One-period markets
 
@@ -16,13 +18,13 @@ with a positive return creates no arbitrage when returns vanish in the charged s
 These examples distinguish start-of-period holdings and almost sure gains from strategies
 that know the next return or require nonnegativity at null states.
 
-In the trinomial market with returns `(1, 0, -1)` the call `(1, 0, 0)` has the superhedging
-prices `[1/2, ∞)`; with returns `1` and `2` on two states every real number is a superhedging
-price of every claim.
+In the trinomial market with returns $`(1, 0, -1)` the call $`(1, 0, 0)` has the superhedging prices
+$`[1/2, \infty)`; with returns $`1` and $`2` on two states every real number is a superhedging price
+of every claim.
 
 ## References
 
-* Christa Cuchiero, *Mathematical Finance in discrete time*, lecture notes, University of
+* Christa Cuchiero, _Mathematical Finance in discrete time_, lecture notes, University of
   Vienna, June 2016, §2.2.
 -/
 
@@ -52,7 +54,7 @@ theorem noArbitrage_two_point {P : Measure Bool}
   have hc0 : c 0 = 0 := by linarith
   exact .of_forall fun ω ↦ by simp [gains_one, hc, hc0]
 
-/-- A unit long position is an arbitrage when the two returns are `1` and `2`.
+/-- A unit long position is an arbitrage when the two returns are $`1` and $`2`.
 It is enough that the first state has positive mass. -/
 theorem not_noArbitrage_two_point_positive {P : Measure Bool}
     (ℱ : Filtration ℕ (inferInstance : MeasurableSpace Bool)) (hu : P {true} ≠ 0) :
@@ -70,7 +72,7 @@ theorem not_noArbitrage_two_point_positive {P : Measure Bool}
       subst ω
       norm_num [gains_one]))
 
-/-- Returns `(0, 0, 5)` create no arbitrage when the third state is null.
+/-- Returns $`(0, 0, 5)` create no arbitrage when the third state is null.
 Holdings may even know the state at time zero. -/
 theorem noArbitrage_three_point_null {P : Measure (Fin 3)}
     (ℱ : Filtration ℕ (inferInstance : MeasurableSpace (Fin 3))) (hnull : P {2} = 0) :
@@ -87,9 +89,9 @@ theorem noArbitrage_three_point_null {P : Measure (Fin 3)}
     exact hω hnull
   simp [hne]
 
-/-- In the trinomial market with price `1` at time zero, returns `1, 0, -1`, trivial initial
-information and charged outer states, the call `(X 1 - 1)⁺ = (1, 0, 0)` has the superhedging
-prices `[1/2, ∞)`. -/
+/-- In the trinomial market with price $`1` at time zero, returns $`1, 0, -1`, trivial initial
+information and charged outer states, the call $`(X 1 - 1)^+ = (1, 0, 0)` has the superhedging
+prices $`[1/2, \infty)`. -/
 theorem superhedgingPrices_trinomial_call {P : Measure (Fin 3)}
     {ℱ : Filtration ℕ (inferInstance : MeasurableSpace (Fin 3))} (hℱ : ℱ 0 = ⊥)
     (hP₀ : P {0} ≠ 0) (hP₂ : P {2} ≠ 0) :
@@ -115,7 +117,7 @@ theorem superhedgingPrices_trinomial_call {P : Measure (Fin 3)}
       ⟨fun _ _ _ ↦ 1 / 2, fun _ ↦ stronglyMeasurable_const, .of_forall fun ω ↦ ?_⟩
     fin_cases ω <;> simp [gains_one] <;> linarith
 
-/-- With returns `1` and `2` the long position is an arbitrage, and every real number is a
+/-- With returns $`1` and $`2` the long position is an arbitrage, and every real number is a
 superhedging price of every claim. -/
 theorem superhedgingPrices_two_point_positive (P : Measure Bool)
     (ℱ : Filtration ℕ (inferInstance : MeasurableSpace Bool)) (f : Bool → ℝ) :

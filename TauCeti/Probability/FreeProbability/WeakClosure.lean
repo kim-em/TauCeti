@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.FreeProbability.Topology
 public import Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology
 
+set_option doc.verso true
+
 /-!
 # Free independence and weak operator closure
 
 Free subalgebras of bounded operators remain free after weak operator closure for a normalized
-vector functional. We use Mathlib's `ContinuousLinearMapWOT` to take these closures, transporting
-both the subalgebras and the functional through its canonical algebra equivalence. No trace or
-faithfulness is needed. In particular the result applies to a trace represented by its GNS
+vector functional. We use Mathlib's {name}`ContinuousLinearMapWOT` to take these closures,
+transporting both the subalgebras and the functional through its canonical algebra equivalence. No
+trace or faithfulness is needed. In particular the result applies to a trace represented by its GNS
 vector; it does not assert that every normal state is weak-operator continuous in an arbitrary
 representation.
 
@@ -24,7 +26,7 @@ of the whole word-product map cannot be used.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 5.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 5.
 -/
 
 public section

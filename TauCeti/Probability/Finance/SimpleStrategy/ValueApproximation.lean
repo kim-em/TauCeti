@@ -10,28 +10,35 @@ public import TauCeti.Probability.Finance.SimpleStrategy.Basic
 public import TauCeti.Probability.Process.TimeMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-value approximation on a fixed trading grid
 
-Squaring an L⁴ holding gives an L² height, but not a bounded simple height.
-For measurable heights, composition with `dyadicSquareApprox` supplies explicit bounded
-simple heights on the same grid, using native `SimpleFunc.comp`. Left-measurable heights
-give predictable holdings through `isStronglyPredictable_simpleHolding`. The holding
-processes converge in finite-horizon time-product L²; convergence itself only needs L⁴
-heights. In particular this applies to squared Brownian values at the left endpoints.
-This value approximation is independent of time-mesh approximation and needs no
-regularity of paths or Brownian noise.
+Squaring an L⁴ holding gives an L² height, but not a bounded simple height. For measurable heights,
+composition with {forward_lean (ns := TauCeti.Finance)}`dyadicSquareApprox` supplies explicit
+bounded simple heights on the same grid, using native
+{name (full := MeasureTheory.SimpleFunc.comp)}`SimpleFunc.comp`. Left-measurable heights give
+predictable holdings through
+{name (full := TauCeti.Finance.isStronglyPredictable_simpleHolding)}`isStronglyPredictable_simpleHolding`.
+The holding processes converge in finite-horizon time-product L²; convergence itself only needs L⁴
+heights. In particular this applies to squared Brownian values at the left endpoints. This value
+approximation is independent of time-mesh approximation and needs no regularity of paths or Brownian
+noise.
 
-More generally, for `1 ≤ p`, `eLpNorm_simpleHolding_sub_le` bounds the Lᵖ error by the sum
-of height Lᵖ errors weighted by `ν (Ioc (τ j) (τ (j + 1))) ^ (1 / p).toReal`.
-Thus `tendsto_eLpNorm_simpleHolding_sub_of_tendsto`
-transports height convergence along any filter, for `1 ≤ p`, to any fixed finite grid
-of measurable finite-mass cells in an s-finite time measure.
+More generally, for $`1 \le p`,
+{forward (full := TauCeti.Finance.eLpNorm_simpleHolding_sub_le)}`eLpNorm_simpleHolding_sub_le`
+bounds the Lᵖ error by the sum of height Lᵖ errors weighted by $`\nu((\tau(j), \tau(j + 1)])^{1/p}`.
+Thus
+{forward (full := TauCeti.Finance.tendsto_eLpNorm_simpleHolding_sub_of_tendsto)}`tendsto_eLpNorm_simpleHolding_sub_of_tendsto`
+transports height convergence along any filter, for $`1 \le p`, to any fixed finite grid of
+measurable finite-mass cells in an s-finite time measure.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 (elementary predictable integrands).
 -/
 
@@ -44,8 +51,8 @@ open scoped Topology ENNReal NNReal
 
 namespace TauCeti.Finance
 
-/-- For `1 ≤ p`, the Lᵖ seminorm of a fixed-grid holding is bounded by the sum of height
-Lᵖ seminorms weighted by `ν (Ioc (τ j) (τ (j + 1))) ^ (1 / p).toReal`.
+/-- For $`1 \le p`, the Lᵖ seminorm of a fixed-grid holding is bounded by the sum of height
+Lᵖ seminorms weighted by $`\nu((\tau(j), \tau(j + 1)])^{1/p}`.
 Neither the grid nor the heights need be measurable globally;
 only the finitely many time cells must be measurable. -/
 theorem eLpNorm_simpleHolding_le
@@ -72,8 +79,8 @@ theorem eLpNorm_simpleHolding_le
   exact eLpNorm_comp_le_of_map_le_smul measurable_snd.aemeasurable
     (by simp [Measure.map_snd_prod]) p
 
-/-- For `1 ≤ p`, the fixed-grid Lᵖ error is bounded by the sum of height Lᵖ errors
-weighted by `ν (Ioc (τ j) (τ (j + 1))) ^ (1 / p).toReal`.
+/-- For $`1 \le p`, the fixed-grid Lᵖ error is bounded by the sum of height Lᵖ errors
+weighted by $`\nu((\tau(j), \tau(j + 1)])^{1/p}`.
 Neither the grid nor the heights need be measurable globally;
 only the finitely many time cells must be measurable. -/
 theorem eLpNorm_simpleHolding_sub_le

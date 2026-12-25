@@ -11,6 +11,8 @@ import TauCeti.Probability.FreeProbability.Orthogonality
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
+set_option doc.verso true
+
 /-!
 # Positivity of the free-product expectation
 
@@ -25,8 +27,8 @@ by the Schur product theorem.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 7.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §1.5.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 7.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §1.5.
 -/
 
 public section

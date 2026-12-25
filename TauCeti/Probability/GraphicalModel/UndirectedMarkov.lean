@@ -8,23 +8,26 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.SetSeparator
 public import TauCeti.Probability.GraphicalModel.Intersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Markov properties of an undirected graph
 
-Let `p` be a law on finitely many variables with finite state spaces, indexed by the vertices of
-a simple graph `G`. The graph is read as a list of conditional independences in three ways.
+Let $`p` be a law on finitely many variables with finite state spaces, indexed by the vertices of
+a simple graph $`G`. The graph is read as a list of conditional independences in three ways.
 
-* `p` is *pairwise Markov* for `G` when any two distinct non-adjacent variables are conditionally
-  independent given all the others: `{u} ⊥ {v} | V \ {u, v}`.
-* `p` is *locally Markov* for `G` when each variable is conditionally independent of the
-  variables other than itself and its neighbours, given its neighbours `N(v)`:
-  `{v} ⊥ V \ ({v} ∪ N(v)) | N(v)`.
-* `p` is *globally Markov* for `G` when `A ⊥ B | S` whenever `S` separates `A` from `B` in `G`.
-  Requiring this only for pairwise disjoint `A`, `B`, `S` gives the same property
-  (`SimpleGraph.isGlobalMarkov_iff_forall_disjoint`).
+* $`p` is _pairwise Markov_ for $`G` when any two distinct non-adjacent variables are conditionally
+  independent given all the others: $`\{u\} \perp \{v\} \mid V \setminus \{u, v\}`.
+* $`p` is _locally Markov_ for $`G` when each variable is conditionally independent of the
+  variables other than itself and its neighbours, given its neighbours $`N(v)`:
+  $`\{v\} \perp V \setminus (\{v\} \cup N(v)) \mid N(v)`.
+* $`p` is _globally Markov_ for $`G` when $`A \bot B | S` whenever $`S` separates $`A` from $`B` in
+  $`G`. Requiring this only for pairwise disjoint $`A`, $`B`, $`S` gives the same property
+  ({forward}`SimpleGraph.isGlobalMarkov_iff_forall_disjoint`).
 
-For every law the global property implies the local one, since the neighbours of `v` separate `v`
+For every law the global property implies the local one, since the neighbours of $`v` separate $`v`
 from the remaining vertices, and the local property implies the pairwise one, by weak union and
 decomposition. For a positive law the pairwise property implies the global one (Pearl and Paz),
 so the three properties agree. Without positivity neither implication reverses: the file ends
@@ -33,39 +36,40 @@ globally Markov.
 
 ## Main definitions
 
-* `SimpleGraph.IsPairwiseMarkov G p`: the pairwise Markov property.
-* `SimpleGraph.IsLocalMarkov G p`: the local Markov property.
-* `SimpleGraph.IsGlobalMarkov G p`: the global Markov property.
+* {forward}`SimpleGraph.IsPairwiseMarkov` $`G` $`p`: the pairwise Markov property.
+* {forward}`SimpleGraph.IsLocalMarkov` $`G` $`p`: the local Markov property.
+* {forward}`SimpleGraph.IsGlobalMarkov` $`G` $`p`: the global Markov property.
 
 ## Main statements
 
-* `SimpleGraph.IsGlobalMarkov.isLocalMarkov`: the global property implies the local one.
-* `SimpleGraph.IsLocalMarkov.isPairwiseMarkov`: the local property implies the pairwise one.
-* `SimpleGraph.IsPairwiseMarkov.isGlobalMarkov_of_pos`: for a positive law the pairwise property
-  implies the global one.
-* `TauCeti.GraphicalModel.exists_isPairwiseMarkov_and_not_isLocalMarkov`,
-  `TauCeti.GraphicalModel.exists_isLocalMarkov_and_not_isGlobalMarkov`: without positivity, the
-  pairwise property does not imply the local one, nor the local property the global one.
+* {forward}`SimpleGraph.IsGlobalMarkov.isLocalMarkov`: the global property implies the local one.
+* {forward}`SimpleGraph.IsLocalMarkov.isPairwiseMarkov`: the local property implies the pairwise
+  one.
+* {forward}`SimpleGraph.IsPairwiseMarkov.isGlobalMarkov_of_pos`: for a positive law the pairwise
+  property implies the global one.
+* {forward}`TauCeti.GraphicalModel.exists_isPairwiseMarkov_and_not_isLocalMarkov`,
+  {forward}`TauCeti.GraphicalModel.exists_isLocalMarkov_and_not_isGlobalMarkov`: without positivity,
+  the pairwise property does not imply the local one, nor the local property the global one.
 
 ## Implementation notes
 
 The proof that a positive pairwise Markov law is globally Markov follows Lauritzen's proof of
-Theorem 3.7, by induction on the number of vertices outside the separating set `S`. If a vertex
-`c` lies outside `A ∪ B ∪ S`, then `S ∪ {c}` still separates `A` from `B`, and `S ∪ A` separates
-`c` from `B` or `S ∪ B` separates `c` from `A`; the intersection property combines the two
-smaller instances. Otherwise `A`, `B`, `S` cover the vertices: if `A` (or `B`) has two disjoint
-nonempty parts, each part is separated from `B` by `S` together with the other part, and the
-intersection property combines them; if `A` and `B` are single vertices, the separation is the
-pairwise property.
+Theorem 3.7, by induction on the number of vertices outside the separating set $`S`. If a vertex
+$`c` lies outside $`A \cup B \cup S`, then $`S \cup \{c\}` still separates $`A` from $`B`, and
+$`S \cup A` separates $`c` from $`B` or $`S \cup B` separates $`c` from $`A`; the intersection
+property combines the two smaller instances. Otherwise $`A`, $`B`, $`S` cover the vertices: if $`A`
+(or $`B`) has two disjoint nonempty parts, each part is separated from $`B` by $`S` together with
+the other part, and the intersection property combines them; if $`A` and $`B` are single vertices,
+the separation is the pairwise property.
 
 ## References
 
-* R. Evans, *Graphical Models*, lecture notes, University of Oxford, Michaelmas 2018, version of
+* R. Evans, _Graphical Models_, lecture notes, University of Oxford, Michaelmas 2018, version of
   January 17, 2019: Definitions 4.4 and 4.6, Proposition 4.7 and Example 4.12.
-* S. L. Lauritzen, *Graphical Models*, Oxford University Press, 1996, §3.2.1, Proposition 3.4
+* S. L. Lauritzen, _Graphical Models_, Oxford University Press, 1996, §3.2.1, Proposition 3.4
   and Theorem 3.7.
-* J. Pearl and A. Paz, *Graphoids: graph-based logic for reasoning about relevance relations*,
-  in *Advances in Artificial Intelligence II*, North-Holland, 1987, 357–363.
+* J. Pearl and A. Paz, _Graphoids: graph-based logic for reasoning about relevance relations_,
+  in _Advances in Artificial Intelligence II_, North-Holland, 1987, 357–363.
 -/
 
 public section
@@ -80,18 +84,19 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Fintype (X v)]
   [∀ v, DecidableEq (X v)]
 
-/-- The law `p` is *pairwise Markov* for `G` when any two distinct non-adjacent variables are
-conditionally independent given all the other variables. -/
+/-- The law {lean}`p` is _pairwise Markov_ for {lean}`G` when any two distinct non-adjacent
+variables are conditionally independent given all the other variables. -/
 def IsPairwiseMarkov (G : SimpleGraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
   ∀ ⦃u v : V⦄, u ≠ v → ¬G.Adj u v → CondIndep p {u} {v} {u, v}ᶜ
 
-/-- The law `p` is *locally Markov* for `G` when each variable is conditionally independent of
-the variables other than itself and its neighbours, given its neighbours. -/
+/-- The law {lean}`p` is _locally Markov_ for {lean}`G` when each variable is conditionally
+independent of the variables other than itself and its neighbours, given its neighbours. -/
 def IsLocalMarkov (G : SimpleGraph V) [DecidableRel G.Adj] (p : (∀ v, X v) → ℝ≥0) : Prop :=
   ∀ v, CondIndep p {v} (insert v (G.neighborFinset v))ᶜ (G.neighborFinset v)
 
-/-- The law `p` is *globally Markov* for `G` when `A ⊥ B | S` whenever `S` separates `A` from `B`
-in `G`. The sets need not be disjoint; see `SimpleGraph.isGlobalMarkov_iff_forall_disjoint`. -/
+/-- The law {lean}`p` is _globally Markov_ for {lean}`G` when $`A \bot B | S` whenever $`S`
+separates $`A` from $`B` in {lean}`G`. The sets need not be disjoint; see
+{forward}`SimpleGraph.isGlobalMarkov_iff_forall_disjoint`. -/
 def IsGlobalMarkov (G : SimpleGraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
   ∀ ⦃A B S : Finset V⦄, G.IsVertexSetSeparator S A B → CondIndep p A B S
 
@@ -106,7 +111,7 @@ theorem isLocalMarkov_def [DecidableRel G.Adj] : G.IsLocalMarkov p ↔
   Iff.rfl
 
 /-- The finite local Markov property as the margin identity
-`p(x_∂i) p(x) = p(x_{i ∪ ∂i}) p(x_{-i})`, including at zero margins. -/
+$`p(x_{\partial i})\, p(x) = p(x_{i \cup \partial i})\, p(x_{-i})`, including at zero margins. -/
 theorem isLocalMarkov_iff_margin [DecidableRel G.Adj] : G.IsLocalMarkov p ↔ ∀ i x,
     margin p (G.neighborFinset i) x * p x =
       margin p (insert i (G.neighborFinset i)) x * margin p (univ.erase i) x := by
@@ -126,8 +131,8 @@ theorem isGlobalMarkov_def : G.IsGlobalMarkov p ↔
     ∀ ⦃A B S : Finset V⦄, G.IsVertexSetSeparator S A B → CondIndep p A B S :=
   Iff.rfl
 
-/-- The global Markov property holds as soon as `A ⊥ B | S` for pairwise disjoint `A`, `B`, `S`
-with `S` separating `A` from `B`. -/
+/-- The global Markov property holds as soon as $`A \bot B | S` for pairwise disjoint $`A`, $`B`,
+$`S` with $`S` separating $`A` from $`B`. -/
 theorem isGlobalMarkov_iff_forall_disjoint : G.IsGlobalMarkov p ↔
     ∀ ⦃A B S : Finset V⦄, Disjoint A B → Disjoint A S → Disjoint B S →
       G.IsVertexSetSeparator S A B → CondIndep p A B S := by
@@ -175,8 +180,8 @@ variable (hp : ∀ x, 0 < p x)
     G.IsVertexSetSeparator T A' B' → CondIndep p A' B' T)
 include hp ih
 
-/-- The induction step when `A` is the union of two disjoint nonempty parts: each part is
-separated from `B` by `S` together with the other part. -/
+/-- The induction step when $`A` is the union of two disjoint nonempty parts: each part is
+separated from {lean}`B` by {lean}`S` together with the other part. -/
 private theorem condIndep_of_union {A₁ A₂ : Finset V} (h₁ : A₁.Nonempty) (h₂ : A₂.Nonempty)
     (h₁₂ : Disjoint A₁ A₂) (hAS : Disjoint (A₁ ∪ A₂) S) (hBS : Disjoint B S)
     (hsep : G.IsVertexSetSeparator S ↑(A₁ ∪ A₂) B) : CondIndep p (A₁ ∪ A₂) B S := by
@@ -203,8 +208,9 @@ private theorem condIndep_of_union {A₁ A₂ : Finset V} (h₁ : A₁.Nonempty)
             Set.subset_union_left)
   exact (condIndep_union_of_pos hp h₁₂ k₁ k₂).symm
 
-/-- The induction step when a vertex `c` outside `A ∪ B ∪ S` is separated from `A` by `S ∪ B`:
-`A ⊥ B | S ∪ {c}` and `A ⊥ {c} | S ∪ B` give `A ⊥ (B ∪ {c}) | S`. -/
+/-- The induction step when a vertex {lean}`c` outside $`A \cup B \cup S` is separated from
+{lean}`A` by $`S \cup B`: $`A \perp B \mid S \cup \{c\}` and $`A \perp \{c\} \mid S \cup B` give
+$`A \perp (B \cup \{c\}) \mid S`. -/
 private theorem condIndep_of_notMem {c : V} (hB : B.Nonempty) (hcA : c ∉ A) (hcB : c ∉ B)
     (hcS : c ∉ S) (hAS : Disjoint A S) (hBS : Disjoint B S) (hsep : G.IsVertexSetSeparator S A B)
     (hc : G.IsVertexSetSeparator ↑(S ∪ B) {c} A) : CondIndep p A B S := by
@@ -274,7 +280,8 @@ private theorem IsPairwiseMarkov.condIndep_of_pos (h : G.IsPairwiseMarkov p) (hp
     exact condIndep_of_union hp ih (singleton_nonempty a) ⟨a', by simp [ha', haa'.symm]⟩
       (disjoint_singleton_left.2 (notMem_erase a A)) hAS hBS hsep
 
-/-- **Pearl–Paz.** A positive law that is pairwise Markov for `G` is globally Markov for `G`. -/
+/-- *Pearl–Paz.* A positive law that is pairwise Markov for {lean}`G` is globally Markov for
+{lean}`G`. -/
 theorem IsPairwiseMarkov.isGlobalMarkov_of_pos (h : G.IsPairwiseMarkov p) (hp : ∀ x, 0 < p x) :
     G.IsGlobalMarkov p := by
   refine isGlobalMarkov_iff_forall_disjoint.2 fun A B S _ hAS hBS hsep => ?_
@@ -290,11 +297,11 @@ namespace TauCeti.GraphicalModel
 
 /-! ### Without positivity neither implication reverses -/
 
-/-- A pairwise Markov law need not be locally Markov (Evans, Example 4.12). On the graph with
-edges `0 – 1`, `0 – 2`, `1 – 2`, `2 – 3`, let `X 2` and `X 3` be independent fair bits and
-`X 0 = X 1 = X 3`. The two missing edges ask `{0} ⊥ {3} | {1, 2}` and `{1} ⊥ {3} | {0, 2}`, which
-hold because each of `X 0`, `X 1`, `X 3` determines the others; the local property at `3` asks
-`{3} ⊥ {0, 1} | {2}`, which fails. -/
+/-- A pairwise Markov law need not be locally Markov (Evans, Example 4.12). On the graph with edges
+$`0 - 1`, $`0 - 2`, $`1 - 2`, $`2 - 3`, let $`X(2)` and $`X(3)` be independent fair bits and
+$`X(0) = X(1) = X(3)`. The two missing edges ask $`\{0\} \perp \{3\} \mid \{1, 2\}` and
+$`\{1\} \perp \{3\} \mid \{0, 2\}`, which hold because each of $`X(0)`, $`X(1)`, $`X(3)` determines
+the others; the local property at $`3` asks $`\{3\} \perp \{0, 1\} \mid \{2\}`, which fails. -/
 theorem exists_isPairwiseMarkov_and_not_isLocalMarkov :
     ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj) (p : (Fin 4 → Bool) → ℝ≥0),
       G.IsPairwiseMarkov p ∧ ¬G.IsLocalMarkov p := by
@@ -326,10 +333,10 @@ theorem exists_isPairwiseMarkov_and_not_isLocalMarkov :
     rw [← Nat.cast_mul, ← Nat.cast_mul, Nat.cast_inj] at this
     exact absurd this (by decide)
 
-/-- A locally Markov law need not be globally Markov. On the graph with the two edges `0 – 1` and
-`2 – 3`, let all four variables be copies of one fair bit. Each variable is determined by its
-only neighbour, so the law is locally Markov; but `∅` separates `{0}` from `{2}`, and `X 0 = X 2`
-is not independent of itself. -/
+/-- A locally Markov law need not be globally Markov. On the graph with the two edges $`0 - 1` and
+$`2 - 3`, let all four variables be copies of one fair bit. Each variable is determined by its only
+neighbour, so the law is locally Markov; but $`\emptyset` separates $`\{0\}` from $`\{2\}`, and
+$`X(0) = X(2)` is not independent of itself. -/
 theorem exists_isLocalMarkov_and_not_isGlobalMarkov :
     ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj) (p : (Fin 4 → Bool) → ℝ≥0),
       G.IsLocalMarkov p ∧ ¬G.IsGlobalMarkov p := by

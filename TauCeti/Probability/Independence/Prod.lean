@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent families on a product of two probability spaces
 
-Mathlib's `ProbabilityTheory.indepFun_prod` says that a random variable read off the first factor
-of a product of two probability spaces is independent of one read off the second factor. This file
-gives the corresponding statement for families: an independent family on the first factor and an
-independent family on the second factor form together, on the product space, one independent
+Mathlib's {name}`ProbabilityTheory.indepFun_prod` says that a random variable read off the first
+factor of a product of two probability spaces is independent of one read off the second factor. This
+file gives the corresponding statement for families: an independent family on the first factor and
+an independent family on the second factor form together, on the product space, one independent
 family indexed by the disjoint union of the two index types. No measurability of the random
 variables is needed.
 
@@ -22,9 +25,9 @@ probability space, is seen to be driven by one independent family on the product
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.sumElim_prod`: the family `Sum.elim` of an independent family on
-  the first factor and an independent family on the second factor is independent for the product
-  measure.
+* {forward}`ProbabilityTheory.iIndepFun.sumElim_prod`: the family {name}`Sum.elim` of an independent
+  family on the first factor and an independent family on the second factor is independent for the
+  product measure.
 -/
 
 public section
@@ -36,10 +39,11 @@ namespace ProbabilityTheory.iIndepFun
 variable {Ω Ω' ι κ E : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'}
   {mE : MeasurableSpace E} {P : Measure Ω} {P' : Measure Ω'} {X : ι → Ω → E} {Y : κ → Ω' → E}
 
-/-- An independent family `X` on a probability space `Ω` and an independent family `Y` on a
-probability space `Ω'` give one independent family on `Ω × Ω'` with the product measure, indexed
-by the disjoint union of the two index types: the member at `Sum.inl i` is `X i` of the first
-coordinate, and the member at `Sum.inr j` is `Y j` of the second coordinate. -/
+/-- An independent family {lean}`X` on a probability space {lean}`Ω` and an independent family
+{lean}`Y` on a probability space {lean}`Ω'` give one independent family on $`\Omega \times \Omega'`
+with the product measure, indexed by the disjoint union of the two index types: the member at
+{forward_lean}`Sum.inl i` is $`X(i)` of the first coordinate, and the member at
+{forward_lean}`Sum.inr j` is $`Y(j)` of the second coordinate. -/
 theorem sumElim_prod (hX : iIndepFun X P) (hY : iIndepFun Y P') :
     iIndepFun (Sum.elim (fun i (ω : Ω × Ω') => X i ω.1) (fun j ω => Y j ω.2)) (P.prod P') := by
   have := hX.isProbabilityMeasure

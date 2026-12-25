@@ -9,34 +9,39 @@ public import Mathlib.Algebra.Group.End
 public import TauCeti.Combinatorics.NoncrossingPartition.Rotate
 public import TauCeti.Data.List.Rotate
 public import TauCeti.Probability.FreeProbability.Cumulant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic invariance of free cumulants under a trace
 
 Free cumulants are defined from block moments by Möbius inversion on the lattice of noncrossing
-partitions, so they transport along any order isomorphism `NC(s) ≃o NC(t)` that matches the block
-moments of two words (`TauCeti.partitionCumulant_eq_of_orderIso` and
-`TauCeti.freeCumulant_eq_of_orderIso`).
+partitions, so they transport along any order isomorphism
+$`\operatorname{NC}(s) \simeq_o \operatorname{NC}(t)` that matches the block moments of two words
+({name}`TauCeti.partitionCumulant_eq_of_orderIso` and {name}`TauCeti.freeCumulant_eq_of_orderIso`).
 
-This file applies this to a *tracial* functional, `φ (x * y) = φ (y * x)`. Rotating the letters
-of a word `a₁, …, aₙ` to `a₂, …, aₙ, a₁`, that is precomposing `a` with `finRotate n`, changes each
-block moment `φ_π` into the block moment of the rotated partition `rotate n π`: a block `B` of `π`
-not containing the last position is read in the same order after rotation, and a block containing
-it has its last letter moved to the front, which does not change its moment under a trace. Hence
-the free cumulants of a trace are invariant under cyclic rotation of their arguments,
-`κ_n(a₂, …, aₙ, a₁) = κ_n(a₁, …, aₙ)`.
+This file applies this to a _tracial_ functional, $`\varphi(x \cdot y) = \varphi(y \cdot x)`.
+Rotating the letters of a word $`a_1, \ldots, a_n` to $`a_2, \ldots, a_n, a_1`, that is precomposing
+$`a` with {forward_lean}`finRotate n`, changes each block moment $`\varphi_{\pi}` into the block
+moment of the rotated partition $`\operatorname{rotate}(n, \pi)`: a block $`B` of $`\pi` not
+containing the last position is read in the same order after rotation, and a block containing it has
+its last letter moved to the front, which does not change its moment under a trace. Hence the free
+cumulants of a trace are invariant under cyclic rotation of their arguments,
+$`\kappa_n(a_2, \ldots, a_n, a_1) = \kappa_n(a_1, \ldots, a_n)`.
 
 ## Main results
 
-* `TauCeti.partitionMoment_comp_finRotate` and `TauCeti.partitionCumulant_comp_finRotate` — for a
-  tracial `φ`, rotating the word rotates the partition.
-* `TauCeti.freeCumulant_comp_finRotate` — free cumulants of a tracial `φ` are invariant under
-  cyclic rotation of their arguments, and `TauCeti.freeCumulant_comp_finRotate_pow` under every
-  power of the rotation.
+* {forward}`TauCeti.partitionMoment_comp_finRotate` and
+  {forward}`TauCeti.partitionCumulant_comp_finRotate` — for a tracial $`\varphi`, rotating the word
+  rotates the partition.
+* {forward}`TauCeti.freeCumulant_comp_finRotate` — free cumulants of a tracial $`\varphi` are
+  invariant under cyclic rotation of their arguments, and
+  {forward}`TauCeti.freeCumulant_comp_finRotate_pow` under every power of the rotation.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 11.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 11.
 -/
 
 public section
@@ -51,9 +56,9 @@ section Moment
 
 variable [CommMonoid R] {φ : A → R}
 
-/-- For a tracial `φ`, rotating the letters of a word `a₁, …, aₙ` to `a₂, …, aₙ, a₁` changes the
-block moment of a noncrossing partition `π` into the block moment of the rotated partition
-`rotate n π`. -/
+/-- For a tracial {lean}`φ`, rotating the letters of a word $`a_1, \ldots, a_n` to
+$`a_2, \ldots, a_n, a_1` changes the block moment of a noncrossing partition {lean}`π` into the
+block moment of the rotated partition $`\operatorname{rotate}(n, \pi)`. -/
 theorem partitionMoment_comp_finRotate (hφ : ∀ x y, φ (x * y) = φ (y * x)) (a : Fin n → A)
     (π : NoncrossingPartition (univ : Finset (Fin n))) :
     partitionMoment φ (a ∘ finRotate n) π.val =
@@ -70,22 +75,24 @@ section Cumulant
 
 variable [CommRing R] {φ : A → R}
 
-/-- For a tracial `φ`, rotating the letters of a word `a₁, …, aₙ` to `a₂, …, aₙ, a₁` changes the
-free cumulant of a noncrossing partition `π` into that of the rotated partition `rotate n π`. -/
+/-- For a tracial {lean}`φ`, rotating the letters of a word $`a_1, \ldots, a_n` to
+$`a_2, \ldots, a_n, a_1` changes the free cumulant of a noncrossing partition {lean}`π` into that of
+the rotated partition $`\operatorname{rotate}(n, \pi)`. -/
 theorem partitionCumulant_comp_finRotate (hφ : ∀ x y, φ (x * y) = φ (y * x)) (a : Fin n → A)
     (π : NoncrossingPartition (univ : Finset (Fin n))) :
     partitionCumulant φ (a ∘ finRotate n) π =
       partitionCumulant φ a (NoncrossingPartition.rotate n π) :=
   partitionCumulant_eq_of_orderIso φ _ (partitionMoment_comp_finRotate hφ a) π
 
-/-- **Cyclic invariance of free cumulants.** For a tracial `φ`, the free cumulants are invariant
-under cyclic rotation of their arguments, `κ_n(a₂, …, aₙ, a₁) = κ_n(a₁, …, aₙ)`. -/
+/-- *Cyclic invariance of free cumulants.* For a tracial {lean}`φ`, the free cumulants are invariant
+under cyclic rotation of their arguments,
+$`\kappa_n(a_2, \ldots, a_n, a_1) = \kappa_n(a_1, \ldots, a_n)`. -/
 theorem freeCumulant_comp_finRotate (hφ : ∀ x y, φ (x * y) = φ (y * x)) (a : Fin n → A) :
     freeCumulant φ (a ∘ finRotate n) univ = freeCumulant φ a univ :=
   freeCumulant_eq_of_orderIso φ _ (partitionMoment_comp_finRotate hφ a)
 
-/-- For a tracial `φ`, the free cumulants are invariant under every cyclic rotation of their
-arguments, `κ_n(a_{k+1}, …, aₙ, a₁, …, a_k) = κ_n(a₁, …, aₙ)`. -/
+/-- For a tracial {lean}`φ`, the free cumulants are invariant under every cyclic rotation of their
+arguments, $`\kappa_n(a_{k+1}, \ldots, a_n, a_1, \ldots, a_k) = \kappa_n(a_1, \ldots, a_n)`. -/
 theorem freeCumulant_comp_finRotate_pow (hφ : ∀ x y, φ (x * y) = φ (y * x)) (a : Fin n → A)
     (k : ℕ) : freeCumulant φ (a ∘ ⇑(finRotate n ^ k)) univ = freeCumulant φ a univ := by
   rw [Equiv.Perm.coe_pow]

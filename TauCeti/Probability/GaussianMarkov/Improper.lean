@@ -11,34 +11,39 @@ public import TauCeti.LinearAlgebra.Matrix.PseudoDet
 public import TauCeti.Probability.MarkovRandomField.FullConditional
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.LinearAlgebra.Matrix.QuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improper Gaussian densities
 
-An improper Gaussian Markov random field on a finite set of sites `ι` has a positive
-semidefinite precision matrix `Q` of rank `r < card ι`; it has no normalizable density, but the
-improper density `(2π)^{-r/2} (|Q|*)^{1/2} exp(−(x − μ)ᵀQ(x − μ)/2)` has Gaussian full
-conditionals at every site `i` with `Q i i > 0` and is invariant along the null space of `Q`.
-Here `|Q|*` is the generalized determinant, the product of the nonzero eigenvalues of `Q`.
-It is defined as `Matrix.pseudoDet` in `TauCeti.LinearAlgebra.Matrix.PseudoDet`.
+An improper Gaussian Markov random field on a finite set of sites $`\iota` has a positive
+semidefinite precision matrix $`Q` of rank $`r < \operatorname{card} \iota`; it has no normalizable
+density, but the improper density
+$`(2\pi)^{-r/2} (|Q|^{*})^{1/2} \exp(-(x - \mu)^{\top} Q (x - \mu)/2)` has Gaussian full
+conditionals at every site $`i` with $`Q_{ii} > 0` and is invariant along the null space of $`Q`.
+Here $`|Q|\cdot` is the generalized determinant, the product of the nonzero eigenvalues of $`Q`. It
+is defined as {name}`Matrix.pseudoDet` in {module}`TauCeti.LinearAlgebra.Matrix.PseudoDet`.
 
 ## Main definitions
 
-* `TauCeti.improperDensity μ Q`: the improper density
-  `(2π)^{-r/2} (|Q|*)^{1/2} exp(−(x − μ)ᵀQ(x − μ)/2)`, `r = rank Q`.
+* {forward}`TauCeti.improperDensity` with mean $`\mu` and precision $`Q`: the improper density
+  $`(2\pi)^{-r/2} (|Q|^{*})^{1/2} \exp(-(x - \mu)^{\top} Q (x - \mu)/2)`,
+  $`r = \operatorname{rank} Q`.
 
 ## Main results
 
-* `TauCeti.fullConditional_improperDensity`: for positive semidefinite `Q`, the full conditional
-  at `i` with `Q_{ii} > 0` is the density of
-  `N(μ_i − Q_{ii}⁻¹ ∑_{j ≠ i} Q_{ij}(x_j − μ_j), Q_{ii}⁻¹)`. If `Q_{ii} = 0`, the
+* {forward}`TauCeti.fullConditional_improperDensity`: for positive semidefinite $`Q`, the full
+  conditional at $`i` with $`Q_{ii} > 0` is the density of
+  $`N(\mu_i - Q_{ii}^{-1} \sum_{j \ne i} Q_{ij}(x_j - \mu_j), Q_{ii}^{-1})`. If $`Q_{ii} = 0`, the
   normalizer is infinite and both functions return zero by convention.
-* `TauCeti.improperDensity_add_of_mulVec_eq_zero`: for symmetric `Q` and `Q v = 0`, the improper
-  density is invariant under `x ↦ x + v`.
+* {forward}`TauCeti.improperDensity_add_of_mulVec_eq_zero`: for symmetric $`Q` and $`Q v = 0`, the
+  improper density is invariant under $`x \mapsto x + v`.
 
 ## References
 
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Definition 3.2 and (3.18), p. 93, and p. 94.
 -/
 
@@ -55,20 +60,20 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### The improper density -/
 
-/-- The **improper Gaussian density** of rank `r = rank Q`,
-`(2π)^{-r/2} (|Q|*)^{1/2} exp(−(x − μ)ᵀQ(x − μ)/2)`. -/
+/-- The *improper Gaussian density* of rank $`r = \operatorname{rank} Q`,
+$`(2\pi)^{-r/2} (|Q|^{*})^{1/2} \exp(-(x - \mu)^{\top} Q (x - \mu)/2)`. -/
 def improperDensity (μ : ι → ℝ) (Q : Matrix ι ι ℝ) (x : ι → ℝ) : ℝ≥0 :=
   ((2 * Real.pi) ^ (-(Q.rank : ℝ) / 2) * Real.sqrt (pseudoDet Q) *
     Real.exp (-((x - μ) ⬝ᵥ Q *ᵥ (x - μ)) / 2)).toNNReal
 
-/-- Unfolding `improperDensity`. -/
+/-- Unfolding {name}`improperDensity`. -/
 theorem improperDensity_def (μ : ι → ℝ) (Q : Matrix ι ι ℝ) (x : ι → ℝ) :
     improperDensity μ Q x = ((2 * Real.pi) ^ (-(Q.rank : ℝ) / 2) * Real.sqrt (pseudoDet Q) *
       Real.exp (-((x - μ) ⬝ᵥ Q *ᵥ (x - μ)) / 2)).toNNReal :=
   (rfl)
 
-/-- **Invariance along the null space**: for symmetric `Q` and `Q v = 0`, the improper density
-is unchanged by adding `v`. -/
+/-- *Invariance along the null space*: for symmetric {lean}`Q` and $`Q v = 0`, the improper density
+is unchanged by adding {lean}`v`. -/
 theorem improperDensity_add_of_mulVec_eq_zero (μ : ι → ℝ) {Q : Matrix ι ι ℝ}
     (hQ : Q.IsHermitian) {v : ι → ℝ} (hv : Q *ᵥ v = 0) (x : ι → ℝ) :
     improperDensity μ Q (x + v) = improperDensity μ Q x := by
@@ -78,11 +83,11 @@ theorem improperDensity_add_of_mulVec_eq_zero (μ : ι → ℝ) {Q : Matrix ι �
       hQ.isSymm.dotProduct_mulVec_comm (x := v), hv, dotProduct_zero, add_zero]
   rw [improperDensity_def, improperDensity_def, h]
 
-/-- **Full conditionals of an improper density**: for positive semidefinite `Q`, the full
-conditional at `i` with `Q_{ii} > 0` is the density of
-`N(μ_i − Q_{ii}⁻¹ ∑_{j ≠ i} Q_{ij}(x_j − μ_j), Q_{ii}⁻¹)`.
-If `Q_{ii} = 0`, column `i` of `Q` vanishes and the normalizer is infinite. Both
-`fullConditional` and Mathlib's `gaussianPDF` of variance `0` return zero by convention. -/
+/-- *Full conditionals of an improper density*: for positive semidefinite {lean}`Q`, the full
+conditional at {lean}`i` with $`Q_{ii} > 0` is the density of
+$`N(\mu_i - Q_{ii}^{-1} \sum_{j \ne i} Q_{ij}(x_j - \mu_j), Q_{ii}^{-1})`. If $`Q_{ii} = 0`, column
+{lean}`i` of {lean}`Q` vanishes and the normalizer is infinite. Both {name}`fullConditional` and
+Mathlib's {name}`gaussianPDF` of variance $`0` return zero by convention. -/
 theorem fullConditional_improperDensity (μ : ι → ℝ) {Q : Matrix ι ι ℝ} (hQ : Q.PosSemidef)
     {i : ι} (x : ι → ℝ) :
     fullConditional (E := fun _ ↦ ℝ) (fun _ ↦ volume) (improperDensity μ Q) i x =

@@ -6,42 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.SimpleStrategy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trading a mispriced static claim against its replication
 
-Suppose a self-financing simple stock/bond strategy costs `q` and replicates a terminal claim
-`H`. If the same claim can be traded statically at price `p`, hold `c` claims, sell `c` copies
-of the replicating strategy, and invest the initial surplus `c * (q - p)` in the bond.
-The combined trade costs zero and pays `c * (q - p) * β_T / β_0` at maturity.
+Suppose a self-financing simple stock/bond strategy costs $`q` and replicates a terminal claim
+$`H`. If the same claim can be traded statically at price $`p`, hold $`c` claims, sell $`c` copies
+of the replicating strategy, and invest the initial surplus $`c \cdot (q - p)` in the bond.
+The combined trade costs zero and pays $`c \cdot (q - p) \cdot \beta_T / \beta_0` at maturity.
 
-The stock and bond holdings are explicitly `(-c) • a` and
-`(-c) • b + (fun _ _ => c * (q - p) / B₀)`. Their properties are exposed separately:
-`IsSelfFinancing.staticClaim_offset` proves self-financing. Given bond measurability `hb`,
-`(hb.const_mul (-c)).add stronglyMeasurable_const` proves measurability of the offset bond
-holding; stock measurability follows from `StronglyMeasurable.const_mul`.
-`staticClaim_offset_initial_cost` and `staticClaim_offset_terminal_payoff` give the cash-flow
-identities. The claim is held separately
-until maturity: self-financing refers to the stock/bond part after its initial purchase, not to
-an assumed martingale property of the mispriced claim.
+The stock and bond holdings are explicitly $`(-c) \cdot a` and
+{forward_lean}`(-c) • b + (fun _ _ => c * (q - p) / B₀)`. Their properties are exposed separately:
+{forward (full := TauCeti.Finance.IsSelfFinancing.staticClaim_offset)}`IsSelfFinancing.staticClaim_offset`
+proves self-financing. Given bond measurability hb, {name}`MeasureTheory.StronglyMeasurable.add`
+(written add) of {name}`MeasureTheory.StronglyMeasurable.const_mul` applied to hb, as hb.const_mul
+at $`-c`, with {name}`MeasureTheory.stronglyMeasurable_const` (stronglyMeasurable_const) proves
+measurability of the offset bond holding; stock measurability follows from
+{name (full := MeasureTheory.StronglyMeasurable.const_mul)}`StronglyMeasurable.const_mul`.
+{forward (full := TauCeti.Finance.staticClaim_offset_initial_cost)}`staticClaim_offset_initial_cost`
+and
+{forward (full := TauCeti.Finance.staticClaim_offset_terminal_payoff)}`staticClaim_offset_terminal_payoff`
+give the cash-flow identities. The claim is held separately until maturity: self-financing refers to
+the stock/bond part after its initial purchase, not to an assumed martingale property of the
+mispriced claim.
 
-`exists_staticClaim_payoff` chooses the profitable sign when both `N` and `-N` units of the
-claim are permitted. For positive `N`, distinct prices, and positive deterministic initial and
-terminal bond prices, its constant payoff `N * |q - p| * β_T / β_0` is strictly positive.
-One such trade has only that fixed surplus. Unbounded sure profit requires scaling:
-`exists_staticClaim_profit_gt` assumes explicitly that every positive and negative integer
-claim position is permitted. Stock and bond positions are unrestricted. These payoff lemmas
-need only terminal replication; combine them with the separate initial-cost, self-financing,
-and measurability lemmas to obtain the corresponding zero-cost simple trades.
+{forward (full := TauCeti.Finance.exists_staticClaim_payoff)}`exists_staticClaim_payoff` chooses the
+profitable sign when both $`N` and $`-N` units of the claim are permitted. For positive $`N`,
+distinct prices, and positive deterministic initial and terminal bond prices, its constant payoff
+$`N \cdot |q - p| \cdot \beta_T / \beta_0` is strictly positive. One such trade has only that fixed
+surplus. Unbounded sure profit requires scaling:
+{forward (full := TauCeti.Finance.exists_staticClaim_profit_gt)}`exists_staticClaim_profit_gt`
+assumes explicitly that every positive and negative integer claim position is permitted. Stock and
+bond positions are unrestricted. These payoff lemmas need only terminal replication; combine them
+with the separate initial-cost, self-financing, and measurability lemmas to obtain the corresponding
+zero-cost simple trades.
 
 These are cash-flow constructions, not a completeness theorem or a stochastic-integral
 admissibility criterion. No integrability of the claim is needed because its payoff cancels
 against the replication almost surely. There is at least one holding interval; holdings at the
-last date mean the portfolio from the preceding interval, as in `SimpleStrategy`.
+last date mean the portfolio from the preceding interval, as in
+{module}`TauCeti.Probability.Finance.SimpleStrategy.Basic`.
 
 ## References
 
-* H. Föllmer, A. Schied, *Stochastic Finance: An Introduction in Discrete Time*, 4th ed.,
+* H. Föllmer, A. Schied, _Stochastic Finance: An Introduction in Discrete Time_, 4th ed.,
   de Gruyter, 2016, §5.3 (pricing attainable contingent claims); §5.1 for the strategy setup.
 -/
 
@@ -57,7 +68,7 @@ variable {Ω ι : Type*} {τ : ℕ → ι} {n : ℕ}
   {a b : ℕ → Ω → ℝ} {S β : ι → Ω → ℝ} {H : Ω → ℝ}
   {p q B₀ Bₜ : ℝ}
 
-/-- Selling `c` copies of a self-financing strategy and adding a constant bond position
+/-- Selling {lean}`c` copies of a self-financing strategy and adding a constant bond position
 preserves self-financing. The added bond position invests the claim/replication price surplus. -/
 theorem IsSelfFinancing.staticClaim_offset (hsf : IsSelfFinancing τ n a b S β) (c p q B₀ : ℝ) :
     IsSelfFinancing τ n ((-c) • a)
@@ -66,8 +77,8 @@ theorem IsSelfFinancing.staticClaim_offset (hsf : IsSelfFinancing τ n a b S β)
     isSelfFinancing_const 0 _
   simpa only [add_zero] using (hsf.smul (-c)).add hconst
 
-/-- The static claim and its offsetting stock/bond holdings have zero combined initial cost
-when the replication costs `q` and the initial bond price is the nonzero constant `B₀`. -/
+/-- The static claim and its offsetting stock/bond holdings have zero combined initial cost when the
+replication costs {lean}`q` and the initial bond price is the nonzero constant {lean}`B₀`. -/
 theorem staticClaim_offset_initial_cost
     (hB₀ : B₀ ≠ 0) (hβ₀ : ∀ ω, β (τ 0) ω = B₀)
     (hq : ∀ ω, a 0 ω * S (τ 0) ω + b 0 ω * β (τ 0) ω = q) (c p : ℝ) (ω : Ω) :
@@ -91,9 +102,10 @@ theorem staticClaim_offset_terminal_payoff {mΩ : MeasurableSpace Ω} {P : Measu
 
 variable {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- If both signs of an `N`-unit claim position are permitted, choose the sign that yields
-terminal surplus `N * |q - p| * Bₜ / B₀` almost surely. This is strictly positive when `N`,
-`B₀`, and `Bₜ` are positive and `p ≠ q`. The set `A` constrains only static claim positions. -/
+/-- If both signs of an {lean}`N`-unit claim position are permitted, choose the sign that yields
+terminal surplus $`N \cdot |q - p| \cdot B_t / B_0` almost surely. This is strictly positive when
+{lean}`N`, {lean}`B₀`, and {lean}`Bₜ` are positive and $`p \ne q`. The set {lean}`A` constrains only
+static claim positions. -/
 theorem exists_staticClaim_payoff
     (hβₜ : ∀ᵐ ω ∂P, β (τ (n + 1)) ω = Bₜ)
     (hH : ∀ᵐ ω ∂P, a n ω * S (τ (n + 1)) ω + b n ω * β (τ (n + 1)) ω = H ω)
@@ -114,9 +126,9 @@ theorem exists_staticClaim_payoff
 
 /-- With unrestricted positive and negative integer scaling of static claim positions, a
 mispricing relative to a simple replication gives terminal wealth exceeding any prescribed
-real bound almost surely. Combined with `staticClaim_offset_initial_cost` and
-`IsSelfFinancing.staticClaim_offset`, these are zero-cost self-financing offsets. The scaling
-premise is `hscale`; one fixed permitted trade does not imply unbounded profit. -/
+real bound almost surely. Combined with {name}`staticClaim_offset_initial_cost` and
+{name}`IsSelfFinancing.staticClaim_offset`, these are zero-cost self-financing offsets. The scaling
+premise is {lean}`hscale`; one fixed permitted trade does not imply unbounded profit. -/
 theorem exists_staticClaim_profit_gt
     (hB₀ : 0 < B₀) (hBₜ : 0 < Bₜ) (hβₜ : ∀ᵐ ω ∂P, β (τ (n + 1)) ω = Bₜ)
     (hH : ∀ᵐ ω ∂P, a n ω * S (τ (n + 1)) ω + b n ω * β (τ (n + 1)) ω = H ω)

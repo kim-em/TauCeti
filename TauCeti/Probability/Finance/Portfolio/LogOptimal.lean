@@ -18,44 +18,52 @@ import TauCeti.Analysis.Convex.StdSimplex.DotProduct
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-optimal portfolios and the Kuhn-Tucker conditions
 
-A market of one period with assets indexed by a finite type `ι` is a random vector
-`X : Ω → ι → ℝ` of nonnegative price relatives under a probability measure `P`. A portfolio is a
-point `b` of the probability simplex `TauCeti.simplex ι`, and its return is `b ⬝ᵥ X`.
+A market of one period with assets indexed by a finite type $`\iota` is a random vector
+$`X : \Omega \to \iota \to \mathbb{R}` of nonnegative price relatives under a probability measure
+$`P`. A portfolio is a point $`b` of the probability simplex {forward_lean}`TauCeti.simplex ι`, and
+its return is $`b \cdot X`.
 
-Since `Real.log 0 = 0` and the Bochner integral of a non-integrable function is `0`, growth rates
-are compared only between admissible portfolios: portfolios whose return is almost surely
-positive and whose logarithmic return relative to the total `∑ j, X j` is integrable.
+Since {lean}`Real.log 0 = 0` and the Bochner integral of a non-integrable function is $`0`, growth
+rates are compared only between admissible portfolios: portfolios whose return is almost surely
+positive and whose logarithmic return relative to the total $`\sum_j X(j)` is integrable.
 
 ## Main definitions
 
-* `TauCeti.Finance.relGrowthRate P X b`: the expectation of `log (b ⬝ᵥ X / ∑ j, X j)`.
-* `TauCeti.Finance.growthRate P X b`: the expectation of `log (b ⬝ᵥ X)`.
-* `TauCeti.Finance.IsAdmissible P X b`: `b` is a portfolio, its return is almost surely
-  positive, and its relative logarithmic return is integrable.
-* `TauCeti.Finance.IsLogOptimal P X b`: `b` is admissible, and its relative growth rate is at
-  least that of every admissible portfolio.
-* `TauCeti.Finance.score P X b j`: the expected score `E[X j / b ⬝ᵥ X]` of asset `j`, a lower
-  integral in `ℝ≥0∞`, where `x / 0 = ∞` for `x ≠ 0`.
+* {forward}`TauCeti.Finance.relGrowthRate` applied to $`P`, $`X`, $`b`: the expectation of
+  $`\log(b \cdot X / \sum_j X(j))`.
+* {forward}`TauCeti.Finance.growthRate` applied to $`P`, $`X`, $`b`: the expectation of
+  $`\log(b \cdot X)`.
+* {forward}`TauCeti.Finance.IsAdmissible` applied to $`P`, $`X`, $`b`: $`b` is a portfolio, its
+  return is almost surely positive, and its relative logarithmic return is integrable.
+* {forward}`TauCeti.Finance.IsLogOptimal` applied to $`P`, $`X`, $`b`: $`b` is admissible, and its
+  relative growth rate is at least that of every admissible portfolio.
+* {forward}`TauCeti.Finance.score` applied to $`P`, $`X`, $`b`, $`j`: the expected score
+  $`E[X(j) / b \cdot X]` of asset $`j`, a lower integral in $`\mathbb{R}\ge0\infty`, where
+  $`x / 0 = \infty` for $`x \ne 0`.
 
 ## Main statements
 
-* `TauCeti.Finance.isLogOptimal_iff_score_le_one`: if the price relatives are almost surely
-  nonnegative with almost surely positive total, then `b` is log-optimal if and only if `b` is a
-  portfolio and every score at `b` is at most `1`; at a log-optimal `b` the score of every asset
-  with `0 < b j` is `1` (the Kuhn-Tucker conditions).
-* `TauCeti.Finance.exists_isLogOptimal`: under the same hypotheses a log-optimal portfolio
+* {forward}`TauCeti.Finance.isLogOptimal_iff_score_le_one`: if the price relatives are almost surely
+  nonnegative with almost surely positive total, then $`b` is log-optimal if and only if $`b` is a
+  portfolio and every score at $`b` is at most $`1`; at a log-optimal $`b` the score of every asset
+  with $`0 < b(j)` is $`1` (the Kuhn-Tucker conditions).
+* {forward}`TauCeti.Finance.exists_isLogOptimal`: under the same hypotheses a log-optimal portfolio
   exists.
-* `TauCeti.Finance.ae_eq_of_isLogOptimal`: any two log-optimal portfolios have almost surely
-  equal returns; conversely `TauCeti.Finance.IsLogOptimal.of_ae_eq`: a portfolio with almost
-  surely the same return as a log-optimal portfolio is log-optimal.
-* `TauCeti.Finance.IsAdmissible.integral_log_dotProduct_div`: the difference of the relative
-  growth rates of two admissible portfolios is the expected logarithm of their return ratio.
-* `TauCeti.Finance.integral_dotProduct_div`: if every score at `b` is finite, then the expected
-  return ratio `b' ⬝ᵥ X / b ⬝ᵥ X` is the `b'`-weighted sum of the scores at `b`.
+* {forward}`TauCeti.Finance.ae_eq_of_isLogOptimal`: any two log-optimal portfolios have almost
+  surely equal returns; conversely {forward}`TauCeti.Finance.IsLogOptimal.of_ae_eq`: a portfolio
+  with almost surely the same return as a log-optimal portfolio is log-optimal.
+* {forward}`TauCeti.Finance.IsAdmissible.integral_log_dotProduct_div`: the difference of the
+  relative growth rates of two admissible portfolios is the expected logarithm of their return
+  ratio.
+* {forward}`TauCeti.Finance.integral_dotProduct_div`: if every score at $`b` is finite, then the
+  expected return ratio $`b' \cdot X / b \cdot X` is the $`b'`-weighted sum of the scores at $`b`.
 
 ## References
 
@@ -63,7 +71,7 @@ positive and whose logarithmic return relative to the total `∑ j, X j` is inte
   properties of log-optimum investment*, Annals of Probability 16 (1988), no. 2, 876-898,
   doi:10.1214/aop/1176991793. Definition (15) and Theorem 1, p. 881; existence and the
   uniqueness of the log-optimal return, p. 882 and Theorem 2, p. 883.
-* Leo Breiman, *Optimal gambling systems for favorable games*, Proceedings of the Fourth
+* Leo Breiman, _Optimal gambling systems for favorable games_, Proceedings of the Fourth
   Berkeley Symposium on Mathematical Statistics and Probability, vol. 1 (1961), 65-78.
   Proposition 1, p. 67, the uniqueness of the log-optimal return for finitely many outcomes.
 -/
@@ -79,12 +87,12 @@ namespace TauCeti.Finance
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
 
-/-- The growth rate of the portfolio `b` relative to the total of the price relatives: the
-expectation of `log (b ⬝ᵥ X / ∑ j, X j)`. -/
+/-- The growth rate of the portfolio {lean}`b` relative to the total of the price relatives: the
+expectation of $`\log(b \cdot X / \sum_j X(j))`. -/
 def relGrowthRate (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → ℝ) : ℝ :=
   ∫ ω, Real.log (b ⬝ᵥ X ω / ∑ j, X ω j) ∂P
 
-/-- The growth rate of the portfolio `b`: the expectation of `log (b ⬝ᵥ X)`. -/
+/-- The growth rate of the portfolio {lean}`b`: the expectation of $`\log(b \cdot X)`. -/
 def growthRate (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → ℝ) : ℝ :=
   ∫ ω, Real.log (b ⬝ᵥ X ω) ∂P
 
@@ -99,8 +107,8 @@ relative growth rate of every admissible portfolio. -/
 def IsLogOptimal (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → ℝ) : Prop :=
   IsAdmissible P X b ∧ ∀ b', IsAdmissible P X b' → relGrowthRate P X b' ≤ relGrowthRate P X b
 
-/-- The expected score `E[X j / b ⬝ᵥ X]` of the asset `j` at the portfolio `b`, a lower integral
-in `ℝ≥0∞`. -/
+/-- The expected score $`E[X(j) / b \cdot X]` of the asset {lean}`j` at the portfolio {lean}`b`, a
+lower integral in $`\mathbb{R}\ge0\infty`. -/
 def score (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → ℝ) (j : ι) : ℝ≥0∞ :=
   ∫⁻ ω, ENNReal.ofReal (X ω j) / ENNReal.ofReal (b ⬝ᵥ X ω) ∂P
 
@@ -112,7 +120,8 @@ theorem relGrowthRate_def (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → �
 theorem growthRate_def (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → ℝ) :
     growthRate P X b = ∫ ω, Real.log (b ⬝ᵥ X ω) ∂P := (rfl)
 
-/-- The score is the lower integral of `ofReal (X j) / ofReal (b ⬝ᵥ X)`. -/
+/-- The score is the lower integral of
+$`\operatorname{ofReal}(X(j)) / \operatorname{ofReal}(b \cdot X)`. -/
 theorem score_def (P : Measure Ω) (X : Ω → ι → ℝ) (b : ι → ℝ) (j : ι) :
     score P X b j = ∫⁻ ω, ENNReal.ofReal (X ω j) / ENNReal.ofReal (b ⬝ᵥ X ω) ∂P := (rfl)
 
@@ -164,8 +173,8 @@ private lemma aestronglyMeasurable_div_dotProduct (hXm : AEMeasurable X P) (j : 
   ((by fun_prop : Measurable fun x : ι → ℝ ↦ x j / b ⬝ᵥ x).comp_aemeasurable
     hXm).aestronglyMeasurable
 
-/-- Integrating `ofReal (b' ⬝ᵥ X) / ofReal (b ⬝ᵥ X)` gives the `b'`-weighted sum of the scores
-at `b`. -/
+/-- Integrating $`\operatorname{ofReal}(b' \cdot X) / \operatorname{ofReal}(b \cdot X)` gives the
+{lean}`b'`-weighted sum of the scores at {lean}`b`. -/
 theorem lintegral_ofReal_dotProduct_div (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb' : ∀ j, 0 ≤ b' j) :
     ∫⁻ ω, ENNReal.ofReal (b' ⬝ᵥ X ω) / ENNReal.ofReal (b ⬝ᵥ X ω) ∂P =
@@ -181,8 +190,8 @@ theorem lintegral_ofReal_dotProduct_div (hXm : AEMeasurable X P)
         rw [lintegral_finsetSum' _ fun j _ ↦ (aemeasurable_score_integrand hXm j).const_mul _]
         exact sum_congr rfl fun j _ ↦ lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
-/-- At a nonnegative vector `b` with almost surely positive return, the scores weighted by `b`
-sum to `1`. -/
+/-- At a nonnegative vector {lean}`b` with almost surely positive return, the scores weighted by
+{lean}`b` sum to $`1`. -/
 theorem sum_ofReal_mul_score [IsProbabilityMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : ∀ j, 0 ≤ b j) (hpos : ∀ᵐ ω ∂P, 0 < b ⬝ᵥ X ω) :
     ∑ j, ENNReal.ofReal (b j) * score P X b j = 1 := by
@@ -191,8 +200,8 @@ theorem sum_ofReal_mul_score [IsProbabilityMeasure P] (hXm : AEMeasurable X P)
         ENNReal.div_self (ENNReal.ofReal_pos.2 h).ne' ENNReal.ofReal_ne_top
     _ = 1 := by simp
 
-/-- Where the return of `b` is not positive, an asset with finite score at `b` almost surely has
-a nonpositive price relative. -/
+/-- Where the return of {lean}`b` is not positive, an asset with finite score at {lean}`b` almost
+surely has a nonpositive price relative. -/
 theorem ae_nonpos_of_score_ne_top (hXm : AEMeasurable X P) {j : ι} (hj : score P X b j ≠ ∞) :
     ∀ᵐ ω ∂P, b ⬝ᵥ X ω ≤ 0 → X ω j ≤ 0 := by
   filter_upwards [ae_lt_top' (aemeasurable_score_integrand hXm j) hj] with ω hlt hle
@@ -200,8 +209,8 @@ theorem ae_nonpos_of_score_ne_top (hXm : AEMeasurable X P) {j : ι} (hj : score 
   rw [ENNReal.ofReal_of_nonpos hle, ENNReal.div_zero (ENNReal.ofReal_pos.2 hne).ne'] at hlt
   exact lt_irrefl _ hlt
 
-/-- If every score at `b` is finite and the total of the price relatives is almost surely
-positive, then the return of `b` is almost surely positive. -/
+/-- If every score at {lean}`b` is finite and the total of the price relatives is almost surely
+positive, then the return of {lean}`b` is almost surely positive. -/
 theorem ae_pos_dotProduct_of_score_ne_top (hXm : AEMeasurable X P)
     (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j) (hscore : ∀ j, score P X b j ≠ ∞) :
     ∀ᵐ ω ∂P, 0 < b ⬝ᵥ X ω := by
@@ -210,8 +219,10 @@ theorem ae_pos_dotProduct_of_score_ne_top (hXm : AEMeasurable X P)
   by_contra! hle
   exact (sum_nonpos fun j _ ↦ h0 j hle).not_gt hS
 
-/-- If the score of asset `j` at `b` is finite, then almost surely `X j / b ⬝ᵥ X` is nonnegative
-and `ofReal (X j / b ⬝ᵥ X) = ofReal (X j) / ofReal (b ⬝ᵥ X)`. -/
+/-- If the score of asset {lean}`j` at {lean}`b` is finite, then almost surely $`X(j) / b \cdot X`
+is nonnegative and
+$`\operatorname{ofReal}(X(j) / b \cdot X) = \operatorname{ofReal}(X(j)) / \operatorname{ofReal}(b \cdot X)`.
+-/
 private lemma ae_ofReal_div_dotProduct (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) {j : ι} (hj : score P X b j ≠ ∞) :
     ∀ᵐ ω ∂P, 0 ≤ X ω j / b ⬝ᵥ X ω ∧
@@ -221,7 +232,8 @@ private lemma ae_ofReal_div_dotProduct (hXm : AEMeasurable X P)
   · exact ⟨div_nonneg (hω j) h.le, ENNReal.ofReal_div_of_pos h⟩
   · simp [le_antisymm (h0 h) (hω j)]
 
-/-- If the score of asset `j` at `b` is finite, then `X j / b ⬝ᵥ X` is integrable. -/
+/-- If the score of asset {lean}`j` at {lean}`b` is finite, then $`X(j) / b \cdot X` is integrable.
+-/
 theorem integrable_div_dotProduct (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     {j : ι} (hj : score P X b j ≠ ∞) : Integrable (fun ω ↦ X ω j / b ⬝ᵥ X ω) P := by
   have h := ae_ofReal_div_dotProduct hXm hX hj
@@ -230,7 +242,8 @@ theorem integrable_div_dotProduct (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P,
   rw [lintegral_congr_ae (h.mono fun _ h ↦ h.2), ← score_def]
   exact hj
 
-/-- If the score of asset `j` at `b` is finite, then it is the expectation of `X j / b ⬝ᵥ X`. -/
+/-- If the score of asset {lean}`j` at {lean}`b` is finite, then it is the expectation of
+$`X(j) / b \cdot X`. -/
 theorem integral_div_dotProduct (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     {j : ι} (hj : score P X b j ≠ ∞) :
     ∫ ω, X ω j / b ⬝ᵥ X ω ∂P = (score P X b j).toReal := by
@@ -239,7 +252,9 @@ theorem integral_div_dotProduct (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, �
     (aestronglyMeasurable_div_dotProduct hXm j), lintegral_congr_ae (h.mono fun _ h ↦ h.2),
     score_def]
 
-/-- If every score at `b` is finite, then the return ratio `b' ⬝ᵥ X / b ⬝ᵥ X` is integrable. -/
+/-- If every score at {lean}`b` is finite, then the return ratio $`b' \cdot X / b \cdot X` is
+integrable.
+-/
 theorem integrable_dotProduct_div (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     (hscore : ∀ j, score P X b j ≠ ∞) (b' : ι → ℝ) :
     Integrable (fun ω ↦ b' ⬝ᵥ X ω / b ⬝ᵥ X ω) P := by
@@ -247,8 +262,8 @@ theorem integrable_dotProduct_div (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P,
   exact integrable_finsetSum _ fun j _ ↦
     (integrable_div_dotProduct hXm hX (hscore j)).const_mul (b' j)
 
-/-- If every score at `b` is finite, then the expected return ratio `b' ⬝ᵥ X / b ⬝ᵥ X` is the
-`b'`-weighted sum of the scores at `b`. -/
+/-- If every score at {lean}`b` is finite, then the expected return ratio $`b' \cdot X / b \cdot X`
+is the {lean}`b'`-weighted sum of the scores at {lean}`b`. -/
 theorem integral_dotProduct_div (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     (hscore : ∀ j, score P X b j ≠ ∞) (b' : ι → ℝ) :
     ∫ ω, b' ⬝ᵥ X ω / b ⬝ᵥ X ω ∂P = ∑ j, b' j * (score P X b j).toReal := by
@@ -257,7 +272,7 @@ theorem integral_dotProduct_div (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, �
     (integrable_div_dotProduct hXm hX (hscore j)).const_mul (b' j)]
   simp only [integral_const_mul, integral_div_dotProduct hXm hX (hscore _)]
 
-/-- On the event where a portfolio `b` has positive return, the relative logarithmic returns
+/-- On the event where a portfolio {lean}`b` has positive return, the relative logarithmic returns
 of two portfolios differ by the logarithm of their return ratio. -/
 private lemma ae_eq_log_div_dotProduct (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : b ∈ simplex ι)
     (hpos : ∀ᵐ ω ∂P, 0 < b ⬝ᵥ X ω) (hpos' : ∀ᵐ ω ∂P, 0 < b' ⬝ᵥ X ω) :
@@ -268,16 +283,16 @@ private lemma ae_eq_log_div_dotProduct (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j
   rw [Real.log_div h'.ne' h.ne', Real.log_div h'.ne' hS.ne', Real.log_div h.ne' hS.ne']
   ring
 
-/-- For admissible portfolios `b` and `b'`, the logarithm of the return ratio
-`b' ⬝ᵥ X / b ⬝ᵥ X` is integrable. -/
+/-- For admissible portfolios {lean}`b` and {lean}`b'`, the logarithm of the return ratio
+$`b' \cdot X / b \cdot X` is integrable. -/
 theorem IsAdmissible.integrable_log_dotProduct_div (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     (hb : IsAdmissible P X b) (hb' : IsAdmissible P X b') :
     Integrable (fun ω ↦ Real.log (b' ⬝ᵥ X ω / b ⬝ᵥ X ω)) P :=
   (hb'.integrable.sub hb.integrable).congr
     (ae_eq_log_div_dotProduct hX hb.mem_simplex hb.ae_pos hb'.ae_pos).symm
 
-/-- For admissible portfolios `b` and `b'`, the difference of the relative growth rates is the
-expected logarithm of the return ratio `b' ⬝ᵥ X / b ⬝ᵥ X`. -/
+/-- For admissible portfolios {lean}`b` and {lean}`b'`, the difference of the relative growth rates
+is the expected logarithm of the return ratio $`b' \cdot X / b \cdot X`. -/
 theorem IsAdmissible.integral_log_dotProduct_div (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     (hb : IsAdmissible P X b) (hb' : IsAdmissible P X b') :
     ∫ ω, Real.log (b' ⬝ᵥ X ω / b ⬝ᵥ X ω) ∂P = relGrowthRate P X b' - relGrowthRate P X b := by
@@ -306,8 +321,8 @@ theorem IsAdmissible.mono [IsFiniteMeasure P] (hXm : AEMeasurable X P)
   rw [Real.norm_eq_abs, abs_of_nonpos hup, Pi.add_apply]
   linarith [neg_abs_le (Real.log c), neg_abs_le (Real.log (b ⬝ᵥ X ω / ∑ j, X ω j))]
 
-/-- If every score at the portfolio `b` is finite, the total of the price relatives is almost
-surely positive and `b` is a portfolio, then `b` is admissible. -/
+/-- If every score at the portfolio {lean}`b` is finite, the total of the price relatives is almost
+surely positive and {lean}`b` is a portfolio, then {lean}`b` is admissible. -/
 theorem isAdmissible_of_score_ne_top (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j) (hb : b ∈ simplex ι)
     (hscore : ∀ j, score P X b j ≠ ∞) : IsAdmissible P X b := by
@@ -322,8 +337,8 @@ theorem isAdmissible_of_score_ne_top (hXm : AEMeasurable X P)
   exact ⟨by linarith [Real.one_sub_inv_le_log_of_pos hy],
     (Real.log_nonpos hy.le ((div_le_one (h.trans_le hS)).2 hS)).trans (inv_pos.2 hy).le⟩
 
-/-- If every score at the portfolio `b` is at most `1` and the total of the price relatives is
-almost surely positive, then `b` is log-optimal. -/
+/-- If every score at the portfolio {lean}`b` is at most $`1` and the total of the price relatives
+is almost surely positive, then {lean}`b` is log-optimal. -/
 theorem isLogOptimal_of_score_le_one [IsProbabilityMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j) (hb : b ∈ simplex ι)
     (hscore : ∀ j, score P X b j ≤ 1) : IsLogOptimal P X b := by
@@ -346,9 +361,9 @@ theorem isLogOptimal_of_score_le_one [IsProbabilityMeasure P] (hXm : AEMeasurabl
     integral_const, probReal_univ, one_smul] at hmono
   linarith
 
-/-- At a log-optimal portfolio `b`, for `1 < t`, the expectation of
-`log (1 + (X j / b ⬝ᵥ X - 1) / t)` is at most `0`: this is the comparison of `b` with the
-portfolio `(1 - t⁻¹) • b + t⁻¹ • Pi.single j 1`. -/
+/-- At a log-optimal portfolio {lean}`b`, for $`1 < t`, the expectation of
+$`\log(1 + (X(j) / b \cdot X - 1) / t)` is at most $`0`: this is the comparison of {lean}`b` with
+the portfolio $`(1 - t^{-1}) b + t^{-1} e_j`, where $`e_j` is {name}`Pi.single` $`j` $`1`. -/
 private lemma integral_log_one_add_div_le [IsFiniteMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : IsLogOptimal P X b) (j : ι) {t : ℝ} (ht : 1 < t) :
     Integrable (fun ω ↦ Real.log (1 + (X ω j / b ⬝ᵥ X ω - 1) / t)) P ∧
@@ -377,9 +392,9 @@ private lemma integral_log_one_add_div_le [IsFiniteMeasure P] (hXm : AEMeasurabl
   rw [← integral_congr_ae heq, hb.isAdmissible.integral_log_dotProduct_div hX hadm]
   linarith [hb.relGrowthRate_le hadm]
 
-/-- At a log-optimal portfolio `b`, for every `n : ℕ` the function
-`(n + 2) * log (1 + (X j / b ⬝ᵥ X - 1) / (n + 2)) + 2` has lower integral of its positive part
-at most `2`. -/
+/-- At a log-optimal portfolio {lean}`b`, for every $`n : \mathbb{N}` the function
+$`(n + 2) \log(1 + (X(j) / b \cdot X - 1) / (n + 2)) + 2` has lower integral of its positive part
+at most $`2`. -/
 private lemma lintegral_ofReal_mul_log_add_two_le [IsProbabilityMeasure P]
     (hXm : AEMeasurable X P) (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : IsLogOptimal P X b) (j : ι)
     (n : ℕ) :
@@ -400,7 +415,7 @@ private lemma lintegral_ofReal_mul_log_add_two_le [IsProbabilityMeasure P]
     probReal_univ, one_smul]
   nlinarith
 
-/-- The Kuhn-Tucker inequalities: at a log-optimal portfolio every score is at most `1`. -/
+/-- The Kuhn-Tucker inequalities: at a log-optimal portfolio every score is at most $`1`. -/
 theorem IsLogOptimal.score_le_one [IsProbabilityMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : IsLogOptimal P X b) (j : ι) : score P X b j ≤ 1 := by
   set g : ℕ → Ω → ℝ≥0∞ := fun n ω ↦ ENNReal.ofReal (((n : ℝ) + 2) *
@@ -431,8 +446,8 @@ theorem IsLogOptimal.score_le_one [IsProbabilityMeasure P] (hXm : AEMeasurable X
       _ = 1 + 1 := by rw [ENNReal.ofReal_ofNat, one_add_one_eq_two]
   exact (ENNReal.add_le_add_iff_right ENNReal.one_ne_top).1 hle
 
-/-- The Kuhn-Tucker equalities: at a log-optimal portfolio `b`, every asset with `0 < b j` has
-score `1`. -/
+/-- The Kuhn-Tucker equalities: at a log-optimal portfolio {lean}`b`, every asset with
+{lean}`0 < b j` has score $`1`. -/
 theorem IsLogOptimal.score_eq_one [IsProbabilityMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : IsLogOptimal P X b) {j : ι} (hj : 0 < b j) :
     score P X b j = 1 := by
@@ -451,10 +466,10 @@ theorem IsLogOptimal.score_eq_one [IsProbabilityMeasure P] (hXm : AEMeasurable X
     ← ENNReal.ofReal_sum_of_nonneg fun i _ ↦ hb0 i, hb1, ENNReal.ofReal_one] at hlt'
   exact lt_irrefl _ hlt'
 
-/-- **The Kuhn-Tucker conditions for log-optimality.** If the price relatives are almost surely
-nonnegative and their total is almost surely positive, then `b` is log-optimal if and only if
-`b` is a portfolio and every score at `b` is at most `1`; at a log-optimal `b` every asset with
-`0 < b j` has score `1`. -/
+/-- *The Kuhn-Tucker conditions for log-optimality.* If the price relatives are almost surely
+nonnegative and their total is almost surely positive, then {lean}`b` is log-optimal if and only if
+{lean}`b` is a portfolio and every score at {lean}`b` is at most $`1`; at a log-optimal {lean}`b`
+every asset with $`0 < b(j)` has score $`1`. -/
 theorem isLogOptimal_iff_score_le_one [IsProbabilityMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j) :
     (IsLogOptimal P X b ↔ b ∈ simplex ι ∧ ∀ j, score P X b j ≤ 1) ∧
@@ -465,9 +480,9 @@ theorem isLogOptimal_iff_score_le_one [IsProbabilityMeasure P] (hXm : AEMeasurab
 
 /-! ### Existence and uniqueness of the log-optimal return -/
 
-/-- The negative relative logarithmic return `log ((∑ j, x j) / b ⬝ᵥ x)` of the portfolio `b` at
-the market vector `x`, in `ℝ≥0∞`: it is `∞` where the return vanishes and the total is positive,
-and it depends continuously on `b`. -/
+/-- The negative relative logarithmic return $`\log((\sum_j x(j)) / b \cdot x)` of the portfolio
+{lean}`b` at the market vector {lean}`x`, in $`\mathbb{R}\ge0\infty`: it is $`\infty` where the
+return vanishes and the total is positive, and it depends continuously on {lean}`b`. -/
 private def logLoss (b x : ι → ℝ) : ℝ≥0∞ :=
   (ENNReal.log (ENNReal.ofReal (∑ j, x j) / ENNReal.ofReal (b ⬝ᵥ x))).toENNReal
 
@@ -492,8 +507,8 @@ private lemma logLoss_of_nonpos {x : ι → ℝ} (hb : b ⬝ᵥ x ≤ 0) (hS : 0
   rw [logLoss, ENNReal.ofReal_of_nonpos hb, ENNReal.div_zero (ENNReal.ofReal_pos.2 hS).ne',
     ENNReal.log_top, EReal.toENNReal_top]
 
-/-- If the return of a portfolio is almost surely positive, then almost surely `logLoss` is minus
-the logarithm of the relative return, and this is nonnegative. -/
+/-- If the return of a portfolio is almost surely positive, then almost surely {name}`logLoss` is
+minus the logarithm of the relative return, and this is nonnegative. -/
 private lemma ae_logLoss_eq_ofReal (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : b ∈ simplex ι)
     (hpos : ∀ᵐ ω ∂P, 0 < b ⬝ᵥ X ω) :
     ∀ᵐ ω ∂P, logLoss b (X ω) = ENNReal.ofReal (-Real.log (b ⬝ᵥ X ω / ∑ j, X ω j)) ∧
@@ -504,7 +519,7 @@ private lemma ae_logLoss_eq_ofReal (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (h
   exact ⟨logLoss_of_pos h hS0, neg_nonneg.2 <|
     Real.log_nonpos (div_pos h hS0).le ((div_le_one hS0).2 hS)⟩
 
-/-- For an admissible portfolio the expected `logLoss` is finite, with real value minus the
+/-- For an admissible portfolio the expected {name}`logLoss` is finite, with real value minus the
 relative growth rate. -/
 private lemma IsAdmissible.lintegral_logLoss (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j)
     (hb : IsAdmissible P X b) :
@@ -516,7 +531,7 @@ private lemma IsAdmissible.lintegral_logLoss (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ 
     rw [← integral_eq_lintegral_of_nonneg_ae (heq.mono fun _ h ↦ h.2)
       hb.integrable.neg.aestronglyMeasurable, integral_neg, relGrowthRate_def]⟩
 
-/-- A portfolio with finite expected `logLoss` is admissible. -/
+/-- A portfolio with finite expected {name}`logLoss` is admissible. -/
 private lemma isAdmissible_of_lintegral_logLoss_ne_top (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j) (hb : b ∈ simplex ι)
     (hL : ∫⁻ ω, logLoss b (X ω) ∂P ≠ ∞) : IsAdmissible P X b := by
@@ -533,8 +548,8 @@ private lemma isAdmissible_of_lintegral_logLoss_ne_top (hXm : AEMeasurable X P)
   simp only [Pi.neg_apply]
   rwa [← lintegral_congr_ae (heq.mono fun _ h ↦ h.1)]
 
-/-- On the simplex, the expected `logLoss` attains its minimum: by Fatou's lemma it is lower
-semicontinuous, since `logLoss` is continuous in the portfolio, and the simplex is compact. -/
+/-- On the simplex, the expected {name}`logLoss` attains its minimum: by Fatou's lemma it is lower
+semicontinuous, since {name}`logLoss` is continuous in the portfolio, and the simplex is compact. -/
 private lemma exists_isMinOn_lintegral_logLoss [Nonempty ι] (hXm : AEMeasurable X P) :
     ∃ b ∈ simplex ι, ∀ b' ∈ simplex ι,
       ∫⁻ ω, logLoss b (X ω) ∂P ≤ ∫⁻ ω, logLoss b' (X ω) ∂P :=
@@ -544,7 +559,7 @@ private lemma exists_isMinOn_lintegral_logLoss [Nonempty ι] (hXm : AEMeasurable
       (ae_of_all _ fun ω ↦ (continuous_logLoss (X ω)).continuousAt.lowerSemicontinuousAt)
         ).lowerSemicontinuousWithinAt _
 
-/-- **Existence of a log-optimal portfolio.** If the price relatives are almost surely
+/-- *Existence of a log-optimal portfolio.* If the price relatives are almost surely
 nonnegative and their total is almost surely positive, then a log-optimal portfolio exists. -/
 theorem exists_isLogOptimal [IsFiniteMeasure P] [NeZero P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j) :
@@ -569,8 +584,9 @@ theorem exists_isLogOptimal [IsFiniteMeasure P] [NeZero P] (hXm : AEMeasurable X
   have heq := (hadm.lintegral_logLoss hX).2
   linarith [ENNReal.toReal_mono hfin' (hmin b' hb'.mem_simplex)]
 
-/-- For positive `u` and `v`, `log ((u + v) / 2 / u) - log (v / u) / 2` is nonnegative, and it
-vanishes only when `u = v`: the concavity of the logarithm at the midpoint of `u` and `v`. -/
+/-- For positive {lean}`u` and {lean}`v`, $`\log ((u + v) / 2 / u) - \log (v / u) / 2` is
+nonnegative, and it vanishes only when $`u = v`: the concavity of the logarithm at the midpoint of
+{lean}`u` and {lean}`v`. -/
 private lemma log_midpoint_div_sub_half_log_div {u v : ℝ} (hu : 0 < u) (hv : 0 < v) :
     0 ≤ Real.log ((u + v) / 2 / u) - Real.log (v / u) / 2 ∧
       (Real.log ((u + v) / 2 / u) - Real.log (v / u) / 2 = 0 → u = v) := by
@@ -589,7 +605,7 @@ private lemma log_midpoint_div_sub_half_log_div {u v : ℝ} (hu : 0 < u) (hv : 0
   linarith [strictConcaveOn_log_Ioi.2 hu hv hne (by norm_num : (0 : ℝ) < 1 / 2)
     (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)]
 
-/-- **Uniqueness of the log-optimal return.** Any two log-optimal portfolios have almost surely
+/-- *Uniqueness of the log-optimal return.* Any two log-optimal portfolios have almost surely
 equal returns. -/
 theorem ae_eq_of_isLogOptimal [IsFiniteMeasure P] (hXm : AEMeasurable X P)
     (hX : ∀ᵐ ω ∂P, ∀ j, 0 ≤ X ω j) (hb : IsLogOptimal P X b) (hb' : IsLogOptimal P X b') :

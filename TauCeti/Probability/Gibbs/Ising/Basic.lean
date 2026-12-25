@@ -8,53 +8,57 @@ module
 public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
 public import TauCeti.Combinatorics.SimpleGraph.LatticeGraph
 public import TauCeti.Probability.Gibbs.Potential.FKG
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ising model: potential, kernels and monotonicity in finite volume
 
-The Ising model on `ℤ^d` has spins `±1` at the sites `TauCeti.Site d = Fin d → ℤ`. Spins are
-encoded in `Bool` with `false` for `+1` and `true` for `-1`, the convention of `TauCeti.spin`, so
-that a
-configuration is a point of the full shift `TauCeti.IsingConfig d` over `Bool`, with `ℤ^d` acting
-by translation. With this encoding the order of `Bool` is the reverse of the order of the spins:
-a function nondecreasing in the spins is `Antitone`, and the all-plus configuration
-`TauCeti.plusConfig d` is the least configuration.
+The Ising model on $`\mathbb{Z}^d` has spins $`\pm1` at the sites
+{forward_lean}`TauCeti.Site d = Fin d → ℤ`. Spins are encoded in {name}`Bool` with {name}`false` for
+$`+1` and {name}`true` for $`-1`, the convention of {name}`TauCeti.spin`, so that a configuration is
+a point of the full shift {forward_lean}`TauCeti.IsingConfig d` over {name}`Bool`, with
+$`\mathbb{Z}^d` acting by translation. With this encoding the order of {name}`Bool` is the reverse
+of the order of the spins: a function nondecreasing in the spins is {name}`Antitone`, and the
+all-plus configuration {forward_lean}`TauCeti.plusConfig d` is the least configuration.
 
-The nearest-neighbour potential `TauCeti.isingPotential d β h` at inverse temperature `β` and
-field `h` has energy `-β σ_i σ_j` on the pairs `{i, j}` of sites at `ℓ¹` distance `1`, energy
-`-h σ_i` on the singletons and `0` elsewhere. It is absolutely summable, and for `β ≥ 0` its
-energies are submodular, so the finite-volume kernels `TauCeti.isingKernel d β h Λ` inherit the
-FKG and Holley inequalities of `TauCeti.Potential.gibbsDistribution`.
+The nearest-neighbour potential {forward_lean}`TauCeti.isingPotential d β h` at inverse temperature
+$`\beta` and field $`h` has energy $`-\beta \sigma_i \sigma_j` on the pairs $`\{i, j\}` of sites at
+$`\mathcal{l}^1` distance $`1`, energy $`-h \sigma_i` on the singletons and $`0` elsewhere. It is
+absolutely summable, and for $`\beta \ge 0` its energies are submodular, so the finite-volume
+kernels {forward_lean}`TauCeti.isingKernel d β h Λ` inherit the FKG and Holley inequalities of
+{name}`TauCeti.Potential.gibbsDistribution`.
 
 ## Main definitions
 
-* `TauCeti.Site`, `TauCeti.IsingConfig`, `TauCeti.plusConfig`.
-* `TauCeti.isingPotential`: the nearest-neighbour Ising potential.
-* `TauCeti.isingKernel`: its finite-volume Gibbs kernels on the full shift.
-* `TauCeti.IsIsingGibbs`: the Gibbs probability measures of the Ising model.
+* {forward}`TauCeti.Site`, {forward}`TauCeti.IsingConfig`, {forward}`TauCeti.plusConfig`.
+* {forward}`TauCeti.isingPotential`: the nearest-neighbour Ising potential.
+* {forward}`TauCeti.isingKernel`: its finite-volume Gibbs kernels on the full shift.
+* {forward}`TauCeti.IsIsingGibbs`: the Gibbs probability measures of the Ising model.
 
 ## Main results
 
-* `TauCeti.isAbsSummable_isingPotential`, `TauCeti.isSubmodular_isingPotential`.
-* `TauCeti.abs_hamiltonian_isingPotential_sub_le`: two configurations that agree on a finite volume
-  `Λ` have Ising energies in `Λ` that differ by at most `2 |β|` times the number of
-  nearest-neighbour pairs crossing the boundary of `Λ`.
-* `TauCeti.adj_and_eq_pair_of_isingPotential_ne_zero`: a set of nonzero energy containing two
-  distinct sites `i` and `j` is the nearest-neighbour pair `{i, j}`.
-* `TauCeti.isIsingGibbs_iff`: the Gibbs measures are the probability measures satisfying the
-  integrated DLR equations for the Ising kernels.
-* `TauCeti.isingKernel_fkg`: the FKG inequality `E[f] E[g] ≤ E[f g]` for functions nondecreasing
-  in the spins, under any boundary condition, for `β ≥ 0`.
-* `TauCeti.isingKernel_mono_boundary`: a boundary condition with more plus spins gives larger
-  expectations of functions nondecreasing in the spins.
-* `TauCeti.isingKernel_plus_antitone`: with the plus boundary condition, these expectations
+* {forward}`TauCeti.isAbsSummable_isingPotential`, {forward}`TauCeti.isSubmodular_isingPotential`.
+* {forward}`TauCeti.abs_hamiltonian_isingPotential_sub_le`: two configurations that agree on a
+  finite volume $`\Lambda` have Ising energies in $`\Lambda` that differ by at most $`2 |\beta|`
+  times the number of nearest-neighbour pairs crossing the boundary of $`\Lambda`.
+* {forward}`TauCeti.adj_and_eq_pair_of_isingPotential_ne_zero`: a set of nonzero energy containing
+  two distinct sites $`i` and $`j` is the nearest-neighbour pair $`\{i, j\}`.
+* {forward}`TauCeti.isIsingGibbs_iff`: the Gibbs measures are the probability measures satisfying
+  the integrated DLR equations for the Ising kernels.
+* {forward}`TauCeti.isingKernel_fkg`: the FKG inequality $`E[f] E[g] \le E[f g]` for functions
+  nondecreasing in the spins, under any boundary condition, for $`\beta \ge 0`.
+* {forward}`TauCeti.isingKernel_mono_boundary`: a boundary condition with more plus spins gives
+  larger expectations of functions nondecreasing in the spins.
+* {forward}`TauCeti.isingKernel_plus_antitone`: with the plus boundary condition, these expectations
   decrease as the volume grows.
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017: (6.26), p. 277; Theorem 3.21, p. 104; Lemma 3.22, p. 105; Lemma 3.23, p. 106.
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, Theorem 4.4,
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, Theorem 4.4,
   p. 60.
 -/
 
@@ -66,11 +70,11 @@ namespace TauCeti
 
 /-! ### Sites, configurations and spins -/
 
-/-- The sites of `ℤ^d`. -/
+/-- The sites of $`\mathbb{Z}^d`. -/
 abbrev Site (d : ℕ) : Type := Fin d → ℤ
 
-/-- The Ising configurations: the full shift over `ℤ^d` with spins in `Bool`, `ℤ^d` acting by
-translation. -/
+/-- The Ising configurations: the full shift over $`\mathbb{Z}^d` with spins in {name}`Bool`,
+$`\mathbb{Z}^d` acting by translation. -/
 abbrev IsingConfig (d : ℕ) : Type := (⊤ : Subshift (Multiplicative (Site d)) (Site d) Bool)
 
 /-- The all-plus configuration. -/
@@ -97,8 +101,8 @@ theorem plusConfig_le {d : ℕ} (ω : IsingConfig d) : plusConfig d ≤ ω := by
 /-! ### The potential -/
 
 open Classical in
-/-- The nearest-neighbour Ising potential at inverse temperature `β` and field `h`:
-`-β σ_i σ_j` on nearest-neighbour pairs, `-h σ_i` on singletons. -/
+/-- The nearest-neighbour Ising potential at inverse temperature {lean}`β` and field {lean}`h`:
+$`-\beta \sigma_i \sigma_j` on nearest-neighbour pairs, $`-h \sigma_i` on singletons. -/
 noncomputable def isingPotential (d : ℕ) (β h : ℝ) : Potential (Site d) Bool where
   toFun B ω :=
     if ∃ i j : Site d, B = {i, j} ∧ (latticeGraph d).Adj i j then -β * ∏ i ∈ B, spin ω i
@@ -125,12 +129,12 @@ theorem isingPotential_apply (B : Finset (Site d)) (ω : Site d → Bool) :
       else if ∃ i : Site d, B = {i} then -h * ∏ i ∈ B, spin ω i else 0 :=
   (rfl)
 
-/-- The energy of a nearest-neighbour pair is `-β σ_i σ_j`. -/
+/-- The energy of a nearest-neighbour pair is $`-\beta \sigma_i \sigma_j`. -/
 theorem isingPotential_pair {i j : Site d} (hij : (latticeGraph d).Adj i j) (ω : Site d → Bool) :
     isingPotential d β h {i, j} ω = -β * (spin ω i * spin ω j) := by
   rw [isingPotential_apply, ite_eq_left ⟨i, j, rfl, hij⟩, prod_pair hij.ne]
 
-/-- The energy of a singleton is `-h σ_i`. -/
+/-- The energy of a singleton is $`-h \sigma_i`. -/
 @[simp]
 theorem isingPotential_singleton (i : Site d) (ω : Site d → Bool) :
     isingPotential d β h {i} ω = -h * spin ω i := by
@@ -143,7 +147,7 @@ theorem isingPotential_singleton (i : Site d) (ω : Site d → Bool) :
   exact hs.ne rfl
 
 variable (d β h) in
-/-- A finite set of sites is a nearest-neighbour pair or a singleton, or has energy `0`. -/
+/-- A finite set of sites is a nearest-neighbour pair or a singleton, or has energy $`0`. -/
 theorem exists_eq_pair_or_exists_eq_singleton_or_isingPotential_eq_zero (B : Finset (Site d)) :
     (∃ i j : Site d, B = {i, j} ∧ (latticeGraph d).Adj i j) ∨ (∃ i : Site d, B = {i}) ∨
       isingPotential d β h B = 0 := by
@@ -154,7 +158,7 @@ theorem exists_eq_pair_or_exists_eq_singleton_or_isingPotential_eq_zero (B : Fin
   · refine Or.inr (Or.inr (funext fun ω ↦ ?_))
     rw [isingPotential_apply, ite_eq_right h₁, ite_eq_right h₂, Pi.zero_apply]
 
-/-- Two sites of a set of nonzero energy differ by at most `1` in every coordinate. -/
+/-- Two sites of a set of nonzero energy differ by at most $`1` in every coordinate. -/
 theorem abs_sub_le_one_of_isingPotential_ne_zero {B : Finset (Site d)}
     (hB : isingPotential d β h B ≠ 0) {x y : Site d} (hx : x ∈ B) (hy : y ∈ B) (k : Fin d) :
     |x k - y k| ≤ 1 := by
@@ -170,8 +174,8 @@ theorem abs_sub_le_one_of_isingPotential_ne_zero {B : Finset (Site d)}
     simp
   · exact absurd h₀ hB
 
-/-- A set of sites containing two distinct sites `i` and `j` has nonzero Ising energy only if
-it is the nearest-neighbour pair `{i, j}`. -/
+/-- A set of sites containing two distinct sites {lean}`i` and {lean}`j` has nonzero Ising energy
+only if it is the nearest-neighbour pair $`\{i, j\}`. -/
 theorem adj_and_eq_pair_of_isingPotential_ne_zero {B : Finset (Site d)}
     (hB : isingPotential d β h B ≠ 0) {i j : Site d} (hij : i ≠ j) (hi : i ∈ B) (hj : j ∈ B) :
     (latticeGraph d).Adj i j ∧ B = {i, j} := by
@@ -201,9 +205,9 @@ theorem isAbsSummable_isingPotential : (isingPotential d β h).IsAbsSummable := 
   have hk (k : Fin d) := abs_le.1 (abs_sub_le_one_of_isingPotential_ne_zero hne hx B.property k)
   exact Fintype.mem_piFinset.2 fun k ↦ mem_Icc.2 ⟨by linarith [(hk k).1], by linarith [(hk k).2]⟩
 
-/-- **The boundary effect for the Ising energy.** If two configurations agree on the finite volume
-`Λ`, their Ising energies in `Λ` differ by at most `2 |β|` times the number of nearest-neighbour
-pairs with one site in `Λ` and the other outside `Λ`. -/
+/-- *The boundary effect for the Ising energy.* If two configurations agree on the finite volume
+{lean}`Λ`, their Ising energies in {lean}`Λ` differ by at most $`2 |\beta|` times the number of
+nearest-neighbour pairs with one site in {lean}`Λ` and the other outside {lean}`Λ`. -/
 theorem abs_hamiltonian_isingPotential_sub_le {Λ : Finset (Site d)} {ω η : Site d → Bool}
     (hωη : ∀ i ∈ Λ, ω i = η i) :
     |(isingPotential d β h).hamiltonian Λ ω - (isingPotential d β h).hamiltonian Λ η| ≤
@@ -244,7 +248,7 @@ theorem abs_hamiltonian_isingPotential_sub_le {Λ : Finset (Site d)} {ω η : Si
   gcongr
 
 variable (d) in
-/-- For `β ≥ 0` the energies of the Ising potential are submodular: the model is
+/-- For $`\beta \ge 0` the energies of the Ising potential are submodular: the model is
 ferromagnetic. -/
 theorem isSubmodular_isingPotential (hβ : 0 ≤ β) (h : ℝ) (B : Finset (Site d)) :
     IsSubmodular (isingPotential d β h B) := by
@@ -308,7 +312,7 @@ theorem isIsingGibbs_iff {μ : Measure (IsingConfig d)} :
 
 /-! ### Monotonicity in finite volume -/
 
-/-- **The FKG inequality for the Ising model.** For `β ≥ 0`, any field and any boundary
+/-- *The FKG inequality for the Ising model.* For $`\beta \ge 0`, any field and any boundary
 condition, functions nondecreasing in the spins are positively correlated under the
 finite-volume kernel. -/
 theorem isingKernel_fkg (hβ : 0 ≤ β) (h : ℝ) (Λ : Finset (Site d)) (ω : IsingConfig d)
@@ -321,9 +325,9 @@ theorem isingKernel_fkg (hβ : 0 ≤ β) (h : ℝ) (Λ : Finset (Site d)) (ω : 
     (hf.comp_monotone fun _ _ hab ↦ Subtype.mk_le_mk.mpr hab)
     (hg.comp_monotone fun _ _ hab ↦ Subtype.mk_le_mk.mpr hab)
 
-/-- **Monotonicity in the boundary condition.** For `β ≥ 0`, a boundary condition with more
-plus spins (`η ≤ ω` in the order of `Bool`, where `false` is `+1`) gives larger expectations of
-functions nondecreasing in the spins. -/
+/-- *Monotonicity in the boundary condition.* For $`\beta \ge 0`, a boundary condition with more
+plus spins ($`\eta \le \omega` in the order of {name}`Bool`, where {name}`false` is $`+1`) gives
+larger expectations of functions nondecreasing in the spins. -/
 theorem isingKernel_mono_boundary (hβ : 0 ≤ β) (h : ℝ) (Λ : Finset (Site d))
     {η ω : IsingConfig d} (hηω : η ≤ ω) {f : IsingConfig d → ℝ} (hf : Antitone f) :
     ∫ x, f x ∂isingKernel d β h Λ ω ≤ ∫ x, f x ∂isingKernel d β h Λ η := by
@@ -333,9 +337,9 @@ theorem isingKernel_mono_boundary (hβ : 0 ≤ β) (h : ℝ) (Λ : Finset (Site 
     (Subtype.coe_le_coe.mpr hηω)
     (hf.comp_monotone fun _ _ hab ↦ Subtype.mk_le_mk.mpr hab)
 
-/-- **The plus boundary condition is antitone in the volume.** For `β ≥ 0` and `Λ₁ ⊆ Λ₂`, the
-expectation of a function nondecreasing in the spins under the plus kernel of `Λ₂` is at most
-that under the plus kernel of `Λ₁`. -/
+/-- *The plus boundary condition is antitone in the volume.* For $`\beta \ge 0` and
+$`\Lambda_1 \subseteq \Lambda_2`, the expectation of a function nondecreasing in the spins under the
+plus kernel of {lean}`Λ₂` is at most that under the plus kernel of {lean}`Λ₁`. -/
 theorem isingKernel_plus_antitone (hβ : 0 ≤ β) (h : ℝ) {Λ₁ Λ₂ : Finset (Site d)}
     (hΛ : Λ₁ ⊆ Λ₂) {f : IsingConfig d → ℝ} (hf : Antitone f) :
     ∫ x, f x ∂isingKernel d β h Λ₂ (plusConfig d) ≤

@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Probability.InfinitelyDivisible.Exponent
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine images of laws with a Lévy–Khintchine triplet
 
-If a law `μ` on `ℝ` has the Lévy–Khintchine triplet `T = (b, σ², ν)` and `a ≠ 0`, then the image
-of `μ` under `x ↦ a x + d` has the triplet `(b', a² σ², ν ∘ (a ·)⁻¹)` with drift
-`b' = a b + d + a ∫ x (1{|x| ≤ 1 / |a|} - 1{|x| ≤ 1}) dν`. The correction to the drift comes
-from the truncation `x 1{|x| ≤ 1}` in the Lévy–Khintchine integrand: the jump `a x` of the image
-is truncated where `|x| ≤ 1 / |a|`, and the jump `x` of `μ` where `|x| ≤ 1`. The integrand
-`x (1{|x| ≤ 1 / |a|} - 1{|x| ≤ 1})` vanishes near `0` and is bounded, so it is integrable against
-every Lévy measure.
+If a law $`\mu` on $`\mathbb{R}` has the Lévy–Khintchine triplet $`T = (b, \sigma^2, \nu)` and
+$`a \ne 0`, then the image of $`\mu` under $`x \mapsto a x + d` has the triplet
+$`(b', a^2 \sigma^2, \nu \circ (a \cdot)^{-1})` with drift
+$`b' = a b + d + a \int x \left(1\{|x| \le 1 / |a|\} - 1\{|x| \le 1\}\right) d\nu`. The correction
+to the drift comes from the truncation $`x 1\{|x| \le 1\}` in the Lévy–Khintchine integrand: the
+jump $`a x` of the image is truncated where $`|x| \le 1 / |a|`, and the jump $`x` of $`\mu` where
+$`|x| \le 1`. The integrand $`x \left(1\{|x| \le 1 / |a|\} - 1\{|x| \le 1\}\right)` vanishes near
+$`0` and is bounded, so it is integrable against every Lévy measure.
 
-The triplet of an `n`-fold convolution power, the other operation of Klenke's Lemma 16.24, is
-`TauCeti.HasLevyTriplet.iidSumLaw`.
+The triplet of an $`n`-fold convolution power, the other operation of Klenke's Lemma 16.24, is
+{name (scope := "TauCeti.Probability.InfinitelyDivisible.Existence")}`TauCeti.HasLevyTriplet.iidSumLaw`.
 
 ## Main definitions
 
-* `TauCeti.LevyTriplet.mapAffine T ha d`: the triplet of the image under `x ↦ a x + d` of a law
-  with triplet `T`, for `a ≠ 0`.
+* {forward}`TauCeti.LevyTriplet.mapAffine` applied to $`T`, $`ha` and $`d`: the triplet of the image
+  under $`x \mapsto a x + d` of a law with triplet $`T`, for $`a \ne 0`.
 
 ## Main results
 
-* `TauCeti.LevyTriplet.exponent_mapAffine`: its exponent at `t` is `ψ(a t) + i d t`.
-* `TauCeti.HasLevyTriplet.map_mul_add`: the image of a law with triplet `T` under `x ↦ a x + d`
-  has triplet `T.mapAffine ha d`.
-* `TauCeti.HasLevyTriplet.map_affine`: the same for `a > 0`, with the components spelled out.
+* {forward}`TauCeti.LevyTriplet.exponent_mapAffine`: its exponent at $`t` is $`\psi(a t) + i d t`.
+* {forward}`TauCeti.HasLevyTriplet.map_mul_add`: the image of a law with triplet $`T` under
+  $`x \mapsto a x + d` has triplet {forward}`TauCeti.LevyTriplet.mapAffine` applied to $`T`, $`ha`
+  and $`d`.
+* {forward}`TauCeti.HasLevyTriplet.map_affine`: the same for $`a > 0`, with the components spelled
+  out.
 
 ## References
 
-* A. Klenke, *Probability Theory*, 2nd ed., Springer, 2014, Lemma 16.24, p. 383. Klenke
-  truncates with `1{|x| < 1}`; here the truncation is `1{|x| ≤ 1}`.
+* A. Klenke, _Probability Theory_, 2nd ed., Springer, 2014, Lemma 16.24, p. 383. Klenke
+  truncates with $`1\{|x| < 1\}`; here the truncation is $`1\{|x| \le 1\}`.
 -/
 
 public section
@@ -49,9 +55,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The drift correction `x (1{|x| ≤ r} - 1{|x| ≤ 1})` of an affine image is bounded by a multiple
-of `min 1 x²` when `r > 0`: it vanishes for `|x| ≤ min 1 r` and is at most `max 1 r` in absolute
-value. -/
+/-- The drift correction $`x \left(1\{|x| \le r\} - 1\{|x| \le 1\}\right)` of an affine image is
+bounded by a multiple of $`\min 1 x^2` when $`r > 0`: it vanishes for {lean}`|x| ≤ min 1 r` and is
+at most {lean}`max 1 r` in absolute value. -/
 theorem abs_mul_indicator_sub_indicator_le {r : ℝ} (hr : 0 < r) (x : ℝ) :
     |x * ((Icc (-r) r).indicator 1 x - (Icc (-1) 1).indicator 1 x)| ≤
       max 1 r / min 1 r ^ 2 * min 1 (x ^ 2) := by
@@ -76,8 +82,8 @@ theorem abs_mul_indicator_sub_indicator_le {r : ℝ} (hr : 0 < r) (x : ℝ) :
     exact key h₂ (not_le.1 h₁) (min_le_right _ _) (le_max_left _ _)
   · simp only [sub_self, mul_zero, abs_zero]; positivity
 
-/-- The drift correction `x (1{|x| ≤ r} - 1{|x| ≤ 1})` is integrable against every measure
-integrating `min 1 x²`, for `r > 0`. -/
+/-- The drift correction $`x \left(1\{|x| \le r\} - 1\{|x| \le 1\}\right)` is integrable against
+every measure integrating $`\min 1 x^2`, for $`r > 0`. -/
 theorem integrable_mul_indicator_sub_indicator {ν : Measure ℝ}
     (hν : ∫⁻ x, ENNReal.ofReal (min 1 (x ^ 2)) ∂ν < ∞) {r : ℝ} (hr : 0 < r) :
     Integrable (fun x ↦ x * ((Icc (-r) r).indicator 1 x - (Icc (-1) 1).indicator 1 x)) ν :=
@@ -85,9 +91,9 @@ theorem integrable_mul_indicator_sub_indicator {ν : Measure ℝ}
     (by fun_prop (disch := measurability)) (ae_of_all _ fun x ↦ by
       rw [Real.norm_eq_abs]; exact abs_mul_indicator_sub_indicator_le hr x)
 
-/-- The Lévy–Khintchine integrand of a dilated jump:
-`e^{i t a x} - 1 - i t (a x) 1{|a x| ≤ 1}` is the integrand at frequency `a t` and jump `x`, minus
-`i t a x (1{|x| ≤ 1 / |a|} - 1{|x| ≤ 1})`. -/
+/-- The Lévy–Khintchine integrand of a dilated jump: $`e^{i t a x} - 1 - i t (a x) 1\{|a x| \le 1\}`
+is the integrand at frequency $`a t` and jump {lean}`x`, minus
+$`i t a x \left(1\{|x| \le 1 / |a|\} - 1\{|x| \le 1\}\right)`. -/
 theorem levyIntegrand_mul_right (a t x : ℝ) :
     levyIntegrand t (a * x) = levyIntegrand (a * t) x -
       ((t * a * (x * ((Icc (-|a|⁻¹) |a|⁻¹).indicator 1 x - (Icc (-1) 1).indicator 1 x)) : ℝ) :
@@ -103,8 +109,8 @@ theorem levyIntegrand_mul_right (a t x : ℝ) :
 
 namespace LevyTriplet
 
-/-- The image of a Lévy measure under `x ↦ a x` integrates `min 1 y²`, since
-`min 1 (a x)² ≤ max 1 a² min 1 x²`. -/
+/-- The image of a Lévy measure under $`x \mapsto a x` integrates $`\min 1 y^2`, since
+$`\min 1 (a x)^2 \le \max 1 a^2 \min 1 x^2`. -/
 theorem lintegral_min_map_mul_lt_top (T : LevyTriplet) (a : ℝ) :
     ∫⁻ y, ENNReal.ofReal (min 1 (y ^ 2)) ∂T.levyMeasure.map (a * ·) < ∞ := by
   rw [lintegral_map (by fun_prop) (by fun_prop)]
@@ -123,9 +129,10 @@ theorem lintegral_min_map_mul_lt_top (T : LevyTriplet) (a : ℝ) :
       rw [lintegral_const_mul _ (by fun_prop)]
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top T.lintegral_min_lt_top
 
-/-- The triplet of the image under `x ↦ a x + d` (`a ≠ 0`) of a law with triplet `T = (b, σ², ν)`:
-drift `a b + d + a ∫ x (1{|x| ≤ 1 / |a|} - 1{|x| ≤ 1}) dν`, Gaussian variance `a² σ²` and Lévy
-measure the image of `ν` under `x ↦ a x`. -/
+/-- The triplet of the image under $`x \mapsto a x + d` ($`a \ne 0`) of a law with triplet
+$`T = (b, \sigma^2, \nu)`: drift
+$`a b + d + a \int x \left(1\{|x| \le 1 / |a|\} - 1\{|x| \le 1\}\right) d\nu`, Gaussian variance
+$`a^2 \sigma^2` and Lévy measure the image of $`\nu` under $`x \mapsto a x`. -/
 def mapAffine (T : LevyTriplet) {a : ℝ} (ha : a ≠ 0) (d : ℝ) : LevyTriplet where
   drift := a * T.drift + d +
     a * ∫ x, x * ((Icc (-|a|⁻¹) |a|⁻¹).indicator 1 x - (Icc (-1) 1).indicator 1 x) ∂T.levyMeasure
@@ -140,29 +147,32 @@ def mapAffine (T : LevyTriplet) {a : ℝ} (ha : a ≠ 0) (d : ℝ) : LevyTriplet
 
 variable (T : LevyTriplet) {a : ℝ} (ha : a ≠ 0) (d : ℝ)
 
-/-- The drift of `T.mapAffine ha d` is `a b + d + a ∫ x (1{|x| ≤ 1 / |a|} - 1{|x| ≤ 1}) dν`. -/
+/-- The drift of {lean}`T.mapAffine ha d` is
+$`a b + d + a \int x \left(1\{|x| \le 1 / |a|\} - 1\{|x| \le 1\}\right) d\nu`.
+-/
 @[simp]
 theorem mapAffine_drift : (T.mapAffine ha d).drift = a * T.drift + d +
     a * ∫ x, x * ((Icc (-|a|⁻¹) |a|⁻¹).indicator 1 x - (Icc (-1) 1).indicator 1 x)
       ∂T.levyMeasure :=
   (rfl)
 
-/-- The Gaussian variance of `T.mapAffine ha d` is `a² σ²`, with `a²` as a nonnegative real. -/
+/-- The Gaussian variance of {lean}`T.mapAffine ha d` is $`a^2 \sigma^2`, with $`a^2` as a
+nonnegative real. -/
 theorem mapAffine_gaussVar :
     (T.mapAffine ha d).gaussVar = (a ^ 2).toNNReal * T.gaussVar :=
   (rfl)
 
-/-- The Gaussian variance of `T.mapAffine ha d` is `a² σ²`, as a real number. -/
+/-- The Gaussian variance of {lean}`T.mapAffine ha d` is $`a^2 \sigma^2`, as a real number. -/
 @[simp]
 theorem coe_mapAffine_gaussVar : ((T.mapAffine ha d).gaussVar : ℝ) = a ^ 2 * T.gaussVar := by
   rw [mapAffine_gaussVar, NNReal.coe_mul, Real.coe_toNNReal _ (sq_nonneg a)]
 
-/-- The Lévy measure of `T.mapAffine ha d` is the image of `ν` under `x ↦ a x`. -/
+/-- The Lévy measure of {lean}`T.mapAffine ha d` is the image of $`\nu` under $`x \mapsto a x`. -/
 @[simp]
 theorem mapAffine_levyMeasure : (T.mapAffine ha d).levyMeasure = T.levyMeasure.map (a * ·) :=
   (rfl)
 
-/-- The exponent of the affine-image triplet: `ψ'(t) = ψ(a t) + i d t`. -/
+/-- The exponent of the affine-image triplet: $`\psi'(t) = \psi(a t) + i d t`. -/
 @[simp]
 theorem exponent_mapAffine (t : ℝ) :
     (T.mapAffine ha d).exponent t = T.exponent (a * t) + d * t * I := by
@@ -188,18 +198,20 @@ namespace HasLevyTriplet
 
 variable {μ : Measure ℝ} {T : LevyTriplet}
 
-/-- **Affine images.** If `μ` has triplet `T` and `a ≠ 0`, the image of `μ` under `x ↦ a x + d`
-has triplet `T.mapAffine ha d`: Gaussian variance `a² σ²`, Lévy measure the image of `ν` under
-`x ↦ a x`, and drift `a b + d + a ∫ x (1{|x| ≤ 1 / |a|} - 1{|x| ≤ 1}) dν`. -/
+/-- *Affine images.* If {lean}`μ` has triplet {lean}`T` and $`a \ne 0`, the image of {lean}`μ` under
+$`x \mapsto a x + d` has triplet {lean}`T.mapAffine ha d`: Gaussian variance $`a^2 \sigma^2`, Lévy
+measure the image of $`\nu` under $`x \mapsto a x`, and drift
+$`a b + d + a \int x \left(1\{|x| \le 1 / |a|\} - 1\{|x| \le 1\}\right) d\nu`. -/
 theorem map_mul_add (h : HasLevyTriplet μ T) {a : ℝ} (ha : a ≠ 0) (d : ℝ) :
     HasLevyTriplet (μ.map fun x ↦ a * x + d) (T.mapAffine ha d) := hasLevyTriplet_iff.2 fun t ↦ by
   have hAffine : (fun x ↦ a * x + d) = fun x ↦ d + a * x := funext fun _ ↦ add_comm _ _
   rw [hAffine, Probability.charFun_map_affine, h.charFun_eq, LevyTriplet.exponent_mapAffine,
     Complex.exp_add, mul_comm]
 
-/-- **Affine images**, for `a > 0`. If `μ` has triplet `T = (b, σ², ν)` and `a > 0`, the image of
-`μ` under `x ↦ a x + d` has Gaussian variance `a² σ²`, Lévy measure the image of `ν` under
-`x ↦ a x`, and drift `a b + d + a ∫ x (1{|x| ≤ 1/a} - 1{|x| ≤ 1}) dν`. -/
+/-- *Affine images*, for $`a > 0`. If {lean}`μ` has triplet $`T = (b, \sigma^2, \nu)` and $`a > 0`,
+the image of {lean}`μ` under $`x \mapsto a x + d` has Gaussian variance $`a^2 \sigma^2`, Lévy
+measure the image of $`\nu` under $`x \mapsto a x`, and drift
+$`a b + d + a \int x \left(1\{|x| \le 1/a\} - 1\{|x| \le 1\}\right) d\nu`. -/
 theorem map_affine (h : HasLevyTriplet μ T) {a : ℝ} (ha : 0 < a) (d : ℝ) :
     ∃ T' : LevyTriplet, HasLevyTriplet (μ.map fun x ↦ a * x + d) T' ∧
       (T'.gaussVar : ℝ) = a ^ 2 * T.gaussVar ∧

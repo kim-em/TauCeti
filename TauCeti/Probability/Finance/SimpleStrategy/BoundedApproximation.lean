@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Finance.SimpleStrategy.Approximation
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Bound-preserving predictable grid approximation
 
-A predictable square-integrable process bounded almost everywhere by `K` admits finite-grid
-approximations whose left-endpoint-measurable heights are all bounded by the same `K`.
+A predictable square-integrable process bounded almost everywhere by $`K` admits finite-grid
+approximations whose left-endpoint-measurable heights are all bounded by the same $`K`.
 The heights satisfy this bound everywhere, even if the original bound holds only almost
-everywhere. For `K ≥ 0` the holding processes are therefore bounded by `K` at every time.
+everywhere. For $`K \ge 0` the holding processes are therefore bounded by $`K` at every time.
 A negative bound forces the zero measure and is handled by an empty grid.
 The grid may depend on the approximation accuracy.
 
@@ -25,13 +27,13 @@ supply uniform integrability. No Brownian motion or usual filtration conditions 
 for the approximation itself.
 
 The construction clips the heights of the existing finite-grid energy approximations using
-`Set.projIcc`. Its native nonexpansiveness ensures that clipping cannot increase the error
+{name}`Set.projIcc`. Its native nonexpansiveness ensures that clipping cannot increase the error
 against a target already lying in the interval. No stochastic integral or density measure is
 constructed here.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §§3.2 and 3.5.
 -/
 

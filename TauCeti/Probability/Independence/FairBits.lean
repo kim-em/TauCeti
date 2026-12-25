@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.HasLawExists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent fair bits
 
-`TauCeti.exists_independent_fair_bits` realizes a family of measurable independent Boolean
+{forward}`TauCeti.exists_independent_fair_bits` realizes a family of measurable independent Boolean
 variables, indexed by any type, on an auxiliary probability space. Each bit has probability
 one half of taking either value.
 -/

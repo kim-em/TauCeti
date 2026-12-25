@@ -7,18 +7,24 @@ module
 
 public import TauCeti.Probability.Exchangeability.Contractability
 public import TauCeti.Probability.Process.PathLaw.ProcessShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable laws are stationary
 
 This file records the stationarity bridge for exchangeable processes: a finitely exchangeable
-process has a shift-invariant path law.  The existing implication
-`Exchangeable.contractable` gives the exchangeability-to-contractability bridge.  The lemmas here
-first expose the shift-stationarity consequences at the natural `Contractable` level, then provide
-thin `Exchangeable`-named wrappers for downstream code that starts from exchangeability.
+process has a shift-invariant path law. The existing implication
+{name (full := TauCeti.Probability.Exchangeable.contractable)}`Exchangeable.contractable` gives the
+exchangeability-to-contractability bridge. The lemmas here first expose the shift-stationarity
+consequences at the natural {name (full := TauCeti.Probability.Contractable)}`Contractable` level,
+then provide thin {name (full := TauCeti.Probability.Exchangeable)}`Exchangeable`-named wrappers for
+downstream code that starts from exchangeability.
 
-The bridge is stated for the one-sided shift and its iterates.  The final `processShift` form
-packages the same invariance at the process-law level.
+The bridge is stated for the one-sided shift and its iterates. The final
+{forward_lean (ns := TauCeti.Probability.Contractable)}`processShift` form packages the same
+invariance at the process-law level.
 -/
 
 public section
@@ -54,7 +60,8 @@ theorem Contractable.pathLaw_preimage_shift_iterate {μ : Measure Ω} {X : ℕ �
     pathLaw μ X (((shift α)^[n]) ⁻¹' s) = pathLaw μ X s :=
   (hX.measurePreserving_shift_iterate hX_meas n).measure_preimage hs
 
-/-- The law of the `n`-step shifted process of a contractable process is the original path law. -/
+/-- The law of the {lean}`n`-step shifted process of a contractable process is the original path
+law. -/
 theorem Contractable.map_processShift_eq_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α}
     [IsFiniteMeasure μ] (hX : Contractable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ)
     (n : ℕ) :
@@ -69,7 +76,7 @@ theorem Contractable.map_prefixProj_shift_iterate_pathLaw_eq_prefixLaw {μ : Mea
   rw [map_prefixProj_shift_iterate_pathLaw μ hX_meas n m]
   exact hX m (fun i : Fin m => i.val + n) (fun _ _ h => Nat.add_lt_add_right h n)
 
-/-- **An exchangeable process has a shift-invariant path law.** -/
+/-- *An exchangeable process has a shift-invariant path law.* -/
 theorem Exchangeable.measurePreserving_shift {μ : Measure Ω} {X : ℕ → Ω → α}
     [IsFiniteMeasure μ] (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     MeasurePreserving (shift α) (pathLaw μ X) (pathLaw μ X) :=
@@ -96,7 +103,8 @@ theorem Exchangeable.pathLaw_preimage_shift_iterate {μ : Measure Ω} {X : ℕ �
     pathLaw μ X (((shift α)^[n]) ⁻¹' s) = pathLaw μ X s :=
   (hX.contractable hX_meas).pathLaw_preimage_shift_iterate hX_meas n hs
 
-/-- The law of the `n`-step shifted process of an exchangeable process is the original path law. -/
+/-- The law of the {lean}`n`-step shifted process of an exchangeable process is the original path
+law. -/
 theorem Exchangeable.map_processShift_eq_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α}
     [IsFiniteMeasure μ] (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ)
     (n : ℕ) :

@@ -10,58 +10,64 @@ public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Data.Finset.Powerset
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic criteria for independence
 
 A dependent family of random variables is independent if all but at most one coordinate are
 almost surely constant; no measurability assumption or restriction on the index type is needed
-(`TauCeti.Probability.iIndepFun_of_ae_eq_const_outside_subsingleton`).
+({forward}`TauCeti.Probability.iIndepFun_of_ae_eq_const_outside_subsingleton`).
 
-Under a zero or probability measure `P`, a random variable `Z` is independent of a sub-σ-algebra `m`
-whenever restricting `P` to every `m`-measurable event `A` (or `A ∩ F` for an almost-surely holding
-event `F`) gives `Z` the scalar-multiple law `P A • ν` (respectively `P (A ∩ F) • ν`): see
-`ProbabilityTheory.indep_comap_of_forall_hasLaw_restrict` and
-`ProbabilityTheory.indep_comap_of_forall_hasLaw_restrict_inter`.
+Under a zero or probability measure $`P`, a random variable $`Z` is independent of a sub-σ-algebra
+$`m` whenever restricting $`P` to every $`m`-measurable event $`A` (or $`A \cap F` for an
+almost-surely holding event $`F`) gives $`Z` the scalar-multiple law $`P A \cdot \nu` (respectively
+$`P (A \cap F) \cdot \nu`): see {forward}`ProbabilityTheory.indep_comap_of_forall_hasLaw_restrict`
+and {forward}`ProbabilityTheory.indep_comap_of_forall_hasLaw_restrict_inter`.
 
 Two independent random variables almost surely differ when the law of the second one has no
-point masses (`ProbabilityTheory.IndepFun.ae_ne`).
+point masses ({forward}`ProbabilityTheory.IndepFun.ae_ne`).
 
 Two independent functions force a finite measure to be zero or a probability measure
-(`ProbabilityTheory.IndepFun.isZeroOrProbabilityMeasure`), and under a measure of infinite total
-mass all their measurable cells and preimages have real mass zero
-(`ProbabilityTheory.IndepFun.measureReal_inter_preimage_eq_zero_of_measure_univ_eq_top`,
-`ProbabilityTheory.IndepFun.measureReal_preimage_eq_zero_of_measure_univ_eq_top`).
-A function into a nonempty countably separated measurable space that is independent of itself is
-almost everywhere constant, under any measure (`ProbabilityTheory.IndepFun.exists_ae_eq_const`).
-For an arbitrary codomain, a random variable whose law gives some set a finite mass other than `0`
-and `1` is not independent of itself (`ProbabilityTheory.HasLaw.not_indepFun_self`). For instance,
-the second coordinate of a product `P.prod ν` with the fair Bernoulli law `ν = (δ₀ + δ₁) / 2` on
-`ℝ` is not independent of itself
-(`TauCeti.Probability.not_indepFun_snd_snd_prod_half_smul_dirac_add_dirac`).
+({forward}`ProbabilityTheory.IndepFun.isZeroOrProbabilityMeasure`), and under a measure of infinite
+total mass all their measurable cells and preimages have real mass zero
+({forward}`ProbabilityTheory.IndepFun.measureReal_inter_preimage_eq_zero_of_measure_univ_eq_top`,
+{forward}`ProbabilityTheory.IndepFun.measureReal_preimage_eq_zero_of_measure_univ_eq_top`). A
+function into a nonempty countably separated measurable space that is independent of itself is
+almost everywhere constant, under any measure
+({forward}`ProbabilityTheory.IndepFun.exists_ae_eq_const`). For an arbitrary codomain, a random
+variable whose law gives some set a finite mass other than $`0` and $`1` is not independent of
+itself ({forward}`ProbabilityTheory.HasLaw.not_indepFun_self`). For instance, the second coordinate
+of a product $`P \otimes \nu` with the fair Bernoulli law $`\nu = (\delta_0 + \delta_1) / 2` on
+$`\mathbb{R}` is not independent of itself
+({forward}`TauCeti.Probability.not_indepFun_snd_snd_prod_half_smul_dirac_add_dirac`).
 
 An independent, identically distributed family admits a measurable version agreeing almost
 everywhere at each index, preserving independence and identical distribution
-(`ProbabilityTheory.iIndepFun.exists_measurable_ae_eq_of_identDistrib`). Without identical
-distribution, an independent family whose coordinates indexed by a set `s` are almost everywhere
-measurable agrees almost everywhere on `s` with a measurable independent family that is constant
-off `s` (`ProbabilityTheory.iIndepFun.exists_measurable_ae_eq`). Preimages of measurable sets
-under the coordinates of an independent family are independent events, whether or not the
-coordinates are measurable (`ProbabilityTheory.iIndepFun.iIndepSet_preimage`).
+({forward}`ProbabilityTheory.iIndepFun.exists_measurable_ae_eq_of_identDistrib`). Without identical
+distribution, an independent family whose coordinates indexed by a set $`s` are almost everywhere
+measurable agrees almost everywhere on $`s` with a measurable independent family that is constant
+off $`s` ({forward}`ProbabilityTheory.iIndepFun.exists_measurable_ae_eq`). Preimages of measurable
+sets under the coordinates of an independent family are independent events, whether or not the
+coordinates are measurable ({forward}`ProbabilityTheory.iIndepFun.iIndepSet_preimage`).
 
 Under a finite measure, two measurable random variables with countably many values are independent
-as soon as every cell `f ⁻¹' {a} ∩ g ⁻¹' {b}` has the product mass of `f ⁻¹' {a}` and `g ⁻¹' {b}`
-(`TauCeti.Probability.indepFun_of_measureReal_preimage_singleton_inter_eq_mul`).
+as soon as every cell {forward_lean}`f ⁻¹' {a} ∩ g ⁻¹' {b}` has the product mass of
+{forward_lean}`f ⁻¹' {a}` and {forward_lean}`g ⁻¹' {b}`
+({forward}`TauCeti.Probability.indepFun_of_measureReal_preimage_singleton_inter_eq_mul`).
 
-Independence within rows also gives a union bound for row counts. For a finite array of events
-whose rows consist of independent events of measure at most `p`, the measure that some row
-contains at least `q` occurring events is at most `p ^ q` times the sum over rows of the number of
-`q`-element subsets of the row indices (`TauCeti.Probability.measure_exists_le_card_filter_mem_le`).
-No separate `[IsProbabilityMeasure μ]` argument is needed: whenever some row is nonempty, its
-independence hypothesis already makes `μ` a probability measure. For rows of independent random
-variables of length at most `N`, the measure that some row has at least `q` entries of norm above
-`R` is at most `card ι * N ^ q * τ ^ q`, where `τ` bounds each entry tail
-(`TauCeti.Probability.measure_exists_le_card_filter_lt_norm_le`).
+Independence within rows also gives a union bound for row counts. For a finite array of events whose
+rows consist of independent events of measure at most $`p`, the measure that some row contains at
+least $`q` occurring events is at most $`p^q` times the sum over rows of the number of $`q`-element
+subsets of the row indices ({forward}`TauCeti.Probability.measure_exists_le_card_filter_mem_le`). No
+separate {forward_lean (ns := MeasureTheory)}`IsProbabilityMeasure μ` argument is needed: whenever
+some row is nonempty, its independence hypothesis already makes $`\mu` a probability measure. For
+rows of independent random variables of length at most $`N`, the measure that some row has at least
+$`q` entries of norm above $`R` is at most $`\operatorname{card} \iota \cdot N^q \cdot \tau^q`,
+where $`\tau` bounds each entry tail
+({forward}`TauCeti.Probability.measure_exists_le_card_filter_lt_norm_le`).
 -/
 
 public section
@@ -75,9 +81,9 @@ variable {Ω ι : Type*} {β : ι → Type*} [MeasurableSpace Ω]
   [∀ i, MeasurableSpace (β i)] {μ : Measure Ω}
 
 open scoped Classical in
-/-- If the intersection of `A` with any `q` distinct events in a row has mass at most `c`,
-the mass of `A` occurring together with at least `q` successes in some row is at most `c`
-times the total number of `q`-subsets of the rows. -/
+/-- If the intersection of {lean}`A` with any {lean}`q` distinct events in a row has mass at most
+{lean}`c`, the mass of {lean}`A` occurring together with at least {lean}`q` successes in some row is
+at most {lean}`c` times the total number of {lean}`q`-subsets of the rows. -/
 theorem measure_inter_exists_le_card_filter_mem_le {κ : ι → Type*} [Fintype ι]
     [∀ i, Fintype (κ i)] (A : Set Ω) (E : (i : ι) → κ i → Set Ω) (q : ℕ) {c : ℝ≥0∞}
     (hc : ∀ i (S : Finset (κ i)), S.card = q → μ (A ∩ ⋂ j ∈ S, E i j) ≤ c) :
@@ -99,8 +105,8 @@ theorem measure_inter_exists_le_card_filter_mem_le {κ : ι → Type*} [Fintype 
 
 open scoped Classical in
 /-- For a finite array of events, each row consisting of independent events with measures at
-most `p`, the measure that some row contains at least `q` occurring events is bounded by
-`p ^ q` times the sum, over rows, of the number of `q`-element subsets of entry indices
+most {lean}`p`, the measure that some row contains at least {lean}`q` occurring events is bounded by
+$`p^q` times the sum, over rows, of the number of {lean}`q`-element subsets of entry indices
 in that row. -/
 theorem measure_exists_le_card_filter_mem_le {κ : ι → Type*} [Fintype ι]
     [∀ i, Fintype (κ i)] (E : (i : ι) → κ i → Set Ω) (hE : ∀ i, iIndepSet (E i) μ)
@@ -184,10 +190,10 @@ open Set
 
 variable {Ω β : Type*} [MeasurableSpace β]
 
-/-- Under a zero or probability measure `P`, if restricting `P` to every event `A` of a
-sub-σ-algebra `m` gives `Z` the law `P A • ν`, then `Z` is independent of `m`. Measurability of `Z`
-in the ambient σ-algebra is not required beyond the almost-everywhere measurability carried by
-`HasLaw`. -/
+/-- Under a zero or probability measure {lean}`P`, if restricting {lean}`P` to every event $`A` of a
+sub-σ-algebra {lean}`m` gives {lean}`Z` the law $`P A \cdot \nu`, then {lean}`Z` is independent of
+{lean}`m`. Measurability of {lean}`Z` in the ambient σ-algebra is not required beyond the
+almost-everywhere measurability carried by {name}`HasLaw`. -/
 theorem indep_comap_of_forall_hasLaw_restrict {m mΩ : MeasurableSpace Ω} {P : Measure Ω}
     [IsZeroOrProbabilityMeasure P] {ν : Measure β} {Z : Ω → β} (hm : m ≤ mΩ)
     (h : ∀ A, MeasurableSet[m] A → HasLaw Z (P A • ν) (P.restrict A)) :
@@ -207,8 +213,9 @@ theorem indep_comap_of_forall_hasLaw_restrict {m mΩ : MeasurableSpace Ω} {P : 
     _ = Measure.map Z P C * P A := by rw [hZ.map_eq]
     _ = P (Z ⁻¹' C) * P A := by rw [Measure.map_apply_of_aemeasurable hZ.aemeasurable hC]
 
-/-- Under a zero or probability measure, restricted scalar-multiple laws on `A ∩ F` for every
-`m`-event `A` and an almost-surely holding event `F` imply that `Z` is independent of `m`. -/
+/-- Under a zero or probability measure, restricted scalar-multiple laws on $`A \cap F` for every
+{lean}`m`-event $`A` and an almost-surely holding event {lean}`F` imply that {lean}`Z` is
+independent of {lean}`m`. -/
 theorem indep_comap_of_forall_hasLaw_restrict_inter {m mΩ : MeasurableSpace Ω} {P : Measure Ω}
     [IsZeroOrProbabilityMeasure P] {ν : Measure β} {Z : Ω → β} {F : Set Ω} (hm : m ≤ mΩ)
     (hF : ∀ᵐ ω ∂P, ω ∈ F)
@@ -232,10 +239,10 @@ theorem iIndepFun.exists_measurable_ae_eq_of_identDistrib {Ω ι α : Type*}
       (hid i₀).aemeasurable_fst.identDistrib_mk,
     fun i ↦ (hid i).aemeasurable_fst.identDistrib_mk.symm⟩
 
-/-- An independent family whose coordinates with index in `s` are almost everywhere measurable
-admits a measurable independent family agreeing with it almost everywhere at each index of `s`
-and equal to the constant `c` at every index outside `s`. No measurability is assumed outside
-`s`. -/
+/-- An independent family whose coordinates with index in {lean}`s` are almost everywhere measurable
+admits a measurable independent family agreeing with it almost everywhere at each index of {lean}`s`
+and equal to the constant {lean}`c` at every index outside {lean}`s`. No measurability is assumed
+outside {lean}`s`. -/
 theorem iIndepFun.exists_measurable_ae_eq {Ω ι α : Type*} [MeasurableSpace Ω]
     [MeasurableSpace α] {P : Measure Ω} {X : ι → Ω → α} (hindep : iIndepFun X P) {s : Set ι}
     (hX : ∀ i ∈ s, AEMeasurable (X i) P) (c : α) :
@@ -279,7 +286,7 @@ theorem _root_.ProbabilityTheory.iIndepFun.indepFun_zero_succ {Ω : Type*} {β :
       fun n ↦ z ⟨n + 1, Nat.le_add_left 1 n⟩)
 
 /-- Two independent functions under a finite measure force the measure to be zero or a
-probability measure, since `μ univ = μ univ * μ univ`. -/
+probability measure, since {lean}`μ univ = μ univ * μ univ`. -/
 theorem IndepFun.isZeroOrProbabilityMeasure {Ω γ : Type*} {mΩ : MeasurableSpace Ω}
     [MeasurableSpace γ] {μ : Measure Ω} [IsFiniteMeasure μ] {f : Ω → β} {g : Ω → γ}
     (h : IndepFun f g μ) : IsZeroOrProbabilityMeasure μ := by
@@ -289,7 +296,8 @@ theorem IndepFun.isZeroOrProbabilityMeasure {Ω γ : Type*} {mΩ : MeasurableSpa
   exact (ENNReal.mul_eq_left h0 (measure_ne_top μ univ)).mp huniv.symm
 
 /-- Under a measure of infinite total mass, two independent functions have cells
-`f ⁻¹' s ∩ g ⁻¹' t` of real mass zero: every measurable preimage under `f` has mass `0` or `∞`. -/
+{lean}`f ⁻¹' s ∩ g ⁻¹' t` of real mass zero: every measurable preimage under {lean}`f` has mass $`0`
+or $`\infty`. -/
 theorem IndepFun.measureReal_inter_preimage_eq_zero_of_measure_univ_eq_top {Ω γ : Type*}
     {mΩ : MeasurableSpace Ω} [MeasurableSpace γ] {μ : Measure Ω} {f : Ω → β} {g : Ω → γ}
     (h : IndepFun f g μ) (hμ : μ univ = ∞) {s : Set β} {t : Set γ} (hs : MeasurableSet s)
@@ -300,7 +308,7 @@ theorem IndepFun.measureReal_inter_preimage_eq_zero_of_measure_univ_eq_top {Ω �
     ENNReal.toReal_mul_top, zero_mul]
 
 /-- Under a measure of infinite total mass, the measurable preimages under a function independent
-of another function have real mass zero. Apply it to `h.symm` for the second function. -/
+of another function have real mass zero. Apply it to {lean}`h.symm` for the second function. -/
 theorem IndepFun.measureReal_preimage_eq_zero_of_measure_univ_eq_top {Ω γ : Type*}
     {mΩ : MeasurableSpace Ω} [MeasurableSpace γ] {μ : Measure Ω} {f : Ω → β} {g : Ω → γ}
     (h : IndepFun f g μ) (hμ : μ univ = ∞) {s : Set β} (hs : MeasurableSet s) :
@@ -322,9 +330,9 @@ theorem IndepFun.ae_ne {Ω β : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpa
     hXY.map_prod_eq_prod_map_map hX hY, Measure.prod_apply measurableSet_diagonal]
   simp [hsec]
 
-/-- A function into a nonempty countably separated measurable space that is independent of itself
-is almost everywhere constant. No measurability of the function and no finiteness of the measure
-are needed: for a measurable `U`, independence gives `μ (f ⁻¹' U) * μ (f ⁻¹' Uᶜ) = 0`. -/
+/-- A function into a nonempty countably separated measurable space that is independent of itself is
+almost everywhere constant. No measurability of the function and no finiteness of the measure are
+needed: for a measurable $`U`, independence gives $`\mu(f^{-1}(U)) \cdot \mu(f^{-1}(U^c)) = 0`. -/
 theorem IndepFun.exists_ae_eq_const {Ω : Type*} {mΩ : MeasurableSpace Ω} [Nonempty β]
     [MeasurableSpace.CountablySeparated β] {μ : Measure Ω} {f : Ω → β} (h : IndepFun f f μ) :
     ∃ c, f =ᵐ[μ] fun _ ↦ c := by
@@ -336,9 +344,9 @@ theorem IndepFun.exists_ae_eq_const {Ω : Type*} {mΩ : MeasurableSpace Ω} [Non
   · exact .inr (measure_eq_zero_iff_ae_notMem.1 h0)
   · exact .inl ((measure_eq_zero_iff_ae_notMem.1 h0).mono fun _ hx ↦ not_not.1 hx)
 
-/-- A random variable whose law gives some set `s` a finite mass other than `0` and `1` is not
-independent of itself. The set `s` need not be measurable, and neither the codomain nor the
-measure is restricted. -/
+/-- A random variable whose law gives some set {lean}`s` a finite mass other than $`0` and $`1` is
+not independent of itself. The set {lean}`s` need not be measurable, and neither the codomain nor
+the measure is restricted. -/
 theorem HasLaw.not_indepFun_self {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
     {ν : Measure β} {Y : Ω → β} (hY : HasLaw Y ν μ) {s : Set β} (h0 : ν s ≠ 0) (h1 : ν s ≠ 1)
     (htop : ν s ≠ ∞) : ¬ IndepFun Y Y μ := by
@@ -354,9 +362,10 @@ end ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- For the fair Bernoulli law `ν = (δ₀ + δ₁) / 2` on `ℝ`, the new coordinate of `P.prod ν` is not
-independent of itself: the event `{snd = 0} ∩ {snd = 0}` has probability `1/2`, while
-independence would give `1/4`. -/
+/-- For the fair Bernoulli law $`\nu = (\delta_0 + \delta_1) / 2` on $`\mathbb{R}`, the new
+coordinate of $`P \otimes \nu` is not independent of itself: the event
+$`\{\operatorname{snd} = 0\} \cap \{\operatorname{snd} = 0\}` has probability $`1/2`, while
+independence would give $`1/4`. -/
 theorem not_indepFun_snd_snd_prod_half_smul_dirac_add_dirac {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} [IsProbabilityMeasure P] :
     ¬ IndepFun (Prod.snd : Ω × ℝ → ℝ) Prod.snd
@@ -368,10 +377,11 @@ theorem not_indepFun_snd_snd_prod_half_smul_dirac_add_dirac {Ω : Type*} {mΩ : 
 variable {Ω ι E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [SeminormedAddGroup E]
   [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- For a finite family of rows of random variables, each row independent and with at most `N`
-entries, the measure of the set where some row has at least `q` entries of norm strictly above
-`R` is at most `card ι * N ^ q * τ ^ q`, where `τ` bounds the measure of each entry exceeding `R`.
-The entries need not be measurable, so this bounds an outer measure in general. -/
+/-- For a finite family of rows of random variables, each row independent and with at most {lean}`N`
+entries, the measure of the set where some row has at least {lean}`q` entries of norm strictly above
+{lean}`R` is at most $`\operatorname{card} \iota \cdot N^q \cdot \tau^q`, where {lean}`τ` bounds the
+measure of each entry exceeding {lean}`R`. The entries need not be measurable, so this bounds an
+outer measure in general. -/
 theorem measure_exists_le_card_filter_lt_norm_le {κ : ι → Type*} [Fintype ι]
     [∀ i, Fintype (κ i)] {Y : (i : ι) → κ i → Ω → E} (hind : ∀ i, iIndepFun (Y i) μ) (R : ℝ)
     {τ : ℝ≥0∞} (htail : ∀ i j, μ {ω | R < ‖Y i j ω‖} ≤ τ) {N : ℕ}
@@ -402,8 +412,9 @@ variable {Ω α β : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeas
   [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]
   [Countable β] [MeasurableSpace β] [MeasurableSingletonClass β]
 
-/-- Two measurable random variables with countably many values are independent when the mass of
-each cell `f ⁻¹' {a} ∩ g ⁻¹' {b}` is the product of the masses of `f ⁻¹' {a}` and `g ⁻¹' {b}`. -/
+/-- Two measurable random variables with countably many values are independent when the mass of each
+cell {forward_lean}`f ⁻¹' {a} ∩ g ⁻¹' {b}` is the product of the masses of {forward_lean}`f ⁻¹' {a}`
+and {forward_lean}`g ⁻¹' {b}`. -/
 theorem indepFun_of_measureReal_preimage_singleton_inter_eq_mul {f : Ω → α} {g : Ω → β}
     (hf : Measurable f) (hg : Measurable g)
     (h : ∀ a b, μ.real (f ⁻¹' {a} ∩ g ⁻¹' {b}) = μ.real (f ⁻¹' {a}) * μ.real (g ⁻¹' {b})) :

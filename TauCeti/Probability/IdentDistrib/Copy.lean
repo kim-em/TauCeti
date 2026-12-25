@@ -9,6 +9,8 @@ public import TauCeti.Probability.IdentDistrib.Conditional
 public import TauCeti.Probability.Kernel.Randomization
 import TauCeti.Probability.Kernel.Composition.KernelLemmas
 
+set_option doc.verso true
+
 /-!
 # Common conditional copies
 
@@ -21,13 +23,13 @@ The joint-law calculation keeps the conditioning variable: given its value, the 
 variable and its copy have the product of two copies of the conditional law. The source
 and the conditioning space need not be standard Borel. Only the space being sampled has
 that assumption in the existence theorem. The sampler is supplied by Mathlib's
-`ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval`.
+{name}`ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, Theorems 4.4.9–4.4.14, pp. 324–328.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22.
 -/
 
 public noncomputable section

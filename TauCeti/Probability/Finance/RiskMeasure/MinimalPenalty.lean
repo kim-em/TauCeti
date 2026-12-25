@@ -10,62 +10,68 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import TauCeti.Analysis.Convex.Subdifferential.Nonempty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal penalty and the dual representations of convex and coherent risk measures
 
-For a risk measure `ρ` on positions `X : Ω → ℝ` and a probability measure `Q` on `Ω`, the
-*minimal penalty* `minimalPenalty ρ Q` is the supremum, in `EReal`, of the expected losses
-`E_Q[-X]` over the acceptable positions `X`. On a finite set of scenarios with the discrete
-σ-algebra, every convex risk measure is recovered from it:
-`ρ X = max_Q (E_Q[-X] - minimalPenalty ρ Q)`, the maximum over all probability measures being
-attained. For a coherent risk measure the penalty only takes the values `0` and `⊤`, and the
-representation becomes a maximum of expected losses over a set of probability measures;
-conversely, such a maximum is coherent.
+For a risk measure $`\rho` on positions $`X : \Omega \to \mathbb{R}` and a probability measure $`Q`
+on $`\Omega`, the _minimal penalty_ $`\operatorname{minimalPenalty}(\rho, Q)` is the supremum, in
+{name}`EReal`, of the expected losses $`E_Q[-X]` over the acceptable positions $`X`. On a finite set
+of scenarios with the discrete σ-algebra, every convex risk measure is recovered from it:
+$`\rho(X) = \max_Q(E_Q[-X] - \operatorname{minimalPenalty}(\rho, Q))`, the maximum over all
+probability measures being attained. For a coherent risk measure the penalty only takes the values
+$`0` and {lean}`(⊤ : EReal)`, and the representation becomes a maximum of expected losses over a set
+of probability measures; conversely, such a maximum is coherent.
 
 ## Main definitions
 
-* `TauCeti.Finance.minimalPenalty ρ Q`: the supremum of `E_Q[-X]` over `X ∈ acceptanceSet ρ`,
-  in `EReal`; it may be `⊤`.
+* {forward}`TauCeti.Finance.minimalPenalty` ρ Q: the supremum of $`E_Q[-X]` over
+  {forward_lean (ns := TauCeti.Finance.IsMonetaryRiskMeasure)}`X ∈ acceptanceSet ρ`, in
+  {name}`EReal`; it may be {lean}`(⊤ : EReal)`.
 
 ## Main results
 
-* `TauCeti.Finance.minimalPenalty_le_of_forall_sub_le`: the minimal penalty lies below every
-  penalty `a` with `E_Q[-X] - a ≤ ρ X` for all `X`; in particular below every penalty function
-  that represents `ρ`.
-* `TauCeti.Finance.IsMonetaryRiskMeasure.minimalPenalty_eq_iSup`: for a monetary `ρ`, the minimal
-  penalty is the supremum of `E_Q[-X] - ρ X` over all positions `X`, and it is at least `-ρ 0`
-  (`IsMonetaryRiskMeasure.neg_map_zero_le_minimalPenalty`), so it is never `⊥`. It is
-  nonpositive exactly when `E_Q[-Y] ≤ ρ Y` for every `Y`
-  (`IsMonetaryRiskMeasure.minimalPenalty_nonpos_iff`).
-* `TauCeti.Finance.IsMonetaryRiskMeasure.exists_probabilityMeasure_eq_integral_neg`: on a finite
-  set, a linear functional `ℓ` with `ρ X + ℓ (Y - X) ≤ ρ Y` for all `Y` is `Y ↦ E_Q[-Y]` for some
-  probability measure `Q`.
-* `TauCeti.Finance.isGreatest_sub_minimalPenalty`: on a finite set, for a convex risk measure
-  `ρ` and every position `X`, `ρ X` is the greatest value of `E_Q[-X] - minimalPenalty ρ Q` over
-  all probability measures `Q`.
-* `TauCeti.Finance.IsCoherentRiskMeasure.minimalPenalty_eq_zero_or_eq_top`: the minimal penalty
-  of a coherent risk measure is `0` or `⊤`.
-* `TauCeti.Finance.isGreatest_integral_of_isCoherent`: on a finite set, a coherent risk measure
-  `ρ` is the maximum of `E_Q[-X]` over the probability measures of nonpositive minimal penalty
-  (Artzner, Delbaen, Eber and Heath).
-* `TauCeti.Finance.isCoherent_sSup_integral`: conversely, the supremum of `E_Q[-X]` over a
+* {forward}`TauCeti.Finance.minimalPenalty_le_of_forall_sub_le`: the minimal penalty lies below
+  every penalty $`a` with $`E_Q[-X] - a \le \rho X` for all $`X`; in particular below every penalty
+  function that represents $`\rho`.
+* {forward}`TauCeti.Finance.IsMonetaryRiskMeasure.minimalPenalty_eq_iSup`: for a monetary $`\rho`,
+  the minimal penalty is the supremum of $`E_Q[-X] - \rho X` over all positions $`X`, and it is at
+  least $`-\rho 0`
+  ({forward (full := TauCeti.Finance.IsMonetaryRiskMeasure.neg_map_zero_le_minimalPenalty)}`IsMonetaryRiskMeasure.neg_map_zero_le_minimalPenalty`),
+  so it is never {lean}`(⊥ : EReal)`. It is nonpositive exactly when $`E_Q[-Y] \le \rho Y` for every
+  $`Y`
+  ({forward (full := TauCeti.Finance.IsMonetaryRiskMeasure.minimalPenalty_nonpos_iff)}`IsMonetaryRiskMeasure.minimalPenalty_nonpos_iff`).
+* {forward}`TauCeti.Finance.IsMonetaryRiskMeasure.exists_probabilityMeasure_eq_integral_neg`: on a
+  finite set, a linear functional $`\mathcal{l}` with $`\rho X + \mathcal{l} (Y - X) \le \rho Y` for
+  all $`Y` is $`Y \mapsto E_Q[-Y]` for some probability measure $`Q`.
+* {forward}`TauCeti.Finance.isGreatest_sub_minimalPenalty`: on a finite set, for a convex risk
+  measure $`\rho` and every position $`X`, $`\rho X` is the greatest value of
+  $`E_Q[-X] - \operatorname{minimalPenalty}(\rho, Q)` over all probability measures $`Q`.
+* {forward}`TauCeti.Finance.IsCoherentRiskMeasure.minimalPenalty_eq_zero_or_eq_top`: the minimal
+  penalty of a coherent risk measure is $`0` or {lean}`(⊤ : EReal)`.
+* {forward}`TauCeti.Finance.isGreatest_integral_of_isCoherent`: on a finite set, a coherent risk
+  measure $`\rho` is the maximum of $`E_Q[-X]` over the probability measures of nonpositive minimal
+  penalty (Artzner, Delbaen, Eber and Heath).
+* {forward}`TauCeti.Finance.isCoherent_sSup_integral`: conversely, the supremum of $`E_Q[-X]` over a
   nonempty set of probability measures is a coherent risk measure.
 
 ## Implementation notes
 
-The representation is proved from a continuous linear subgradient of `ρ` at `X`
-(`ConvexOn.exists_continuousLinearMap_add_le`, which applies since a monetary risk measure on a
-finite set is continuous). Monotonicity makes its coefficients nonpositive and cash invariance
-makes them sum to `-1`, so it is `Y ↦ E_Q[-Y]` for a probability measure `Q`, and the subgradient
-inequality says that `X` maximises `Y ↦ E_Q[-Y] - ρ Y`, that is, `Q` attains the maximum. No
-compactness argument on the probability simplex is needed.
+The representation is proved from a continuous linear subgradient of $`\rho` at $`X`
+({name}`ConvexOn.exists_continuousLinearMap_add_le`, which applies since a monetary risk measure on
+a finite set is continuous). Monotonicity makes its coefficients nonpositive and cash invariance
+makes them sum to $`-1`, so it is $`Y \mapsto E_Q[-Y]` for a probability measure $`Q`, and the
+subgradient inequality says that $`X` maximises $`Y \mapsto E_Q[-Y] - \rho Y`, that is, $`Q` attains
+the maximum. No compactness argument on the probability simplex is needed.
 
 ## References
 
-* H. Föllmer, A. Schied, *Convex and coherent risk measures*, in Encyclopedia of Quantitative
+* H. Föllmer, A. Schied, _Convex and coherent risk measures_, in Encyclopedia of Quantitative
   Finance, Wiley, 2010, the definition of the minimal penalty and (4.1)–(4.3) and (4.6).
-* P. Artzner, F. Delbaen, J.-M. Eber, D. Heath, *Coherent measures of risk*, Math. Finance 9
+* P. Artzner, F. Delbaen, J.-M. Eber, D. Heath, _Coherent measures of risk_, Math. Finance 9
   (1999), 203–228, Propositions 3.1 and 4.1.
 -/
 
@@ -79,9 +85,10 @@ namespace TauCeti.Finance
 variable {Ω : Type*} [MeasurableSpace Ω] {ρ : (Ω → ℝ) → ℝ} {X Y : Ω → ℝ}
   {Q : ProbabilityMeasure Ω}
 
-/-- The **minimal penalty** of `ρ` at a probability measure `Q`: the supremum of the expected
-losses `E_Q[-X]` over the acceptable positions `X`, in `EReal`. It is `⊤` when these expected
-losses are unbounded, and `⊥` when no position is acceptable. -/
+/-- The *minimal penalty* of {lean}`ρ` at a probability measure {lean}`Q`: the supremum of the
+expected losses $`E_Q[-X]` over the acceptable positions $`X`, in {name}`EReal`. It is
+{lean}`(⊤ : EReal)` when these expected losses are unbounded, and {lean}`(⊥ : EReal)` when no
+position is acceptable. -/
 noncomputable def minimalPenalty (ρ : (Ω → ℝ) → ℝ) (Q : ProbabilityMeasure Ω) : EReal :=
   ⨆ X ∈ acceptanceSet ρ, ((∫ ω, -X ω ∂(Q : Measure Ω) : ℝ) : EReal)
 
@@ -91,16 +98,16 @@ theorem le_minimalPenalty (hY : Y ∈ acceptanceSet ρ) :
   le_iSup₂ (f := fun Y (_ : Y ∈ acceptanceSet ρ) => ((∫ ω, -Y ω ∂(Q : Measure Ω) : ℝ) : EReal))
     Y hY
 
-/-- The minimal penalty is at most `c` exactly when the expected loss of every acceptable
+/-- The minimal penalty is at most {lean}`c` exactly when the expected loss of every acceptable
 position is. -/
 theorem minimalPenalty_le_iff {c : EReal} :
     minimalPenalty ρ Q ≤ c ↔
       ∀ Y ∈ acceptanceSet ρ, ((∫ ω, -Y ω ∂(Q : Measure Ω) : ℝ) : EReal) ≤ c :=
   iSup₂_le_iff
 
-/-- The minimal penalty is the least penalty: if `E_Q[-X] - a ≤ ρ X` for every position `X`, then
-`minimalPenalty ρ Q ≤ a`. In particular, if `ρ X = sup_Q (E_Q[-X] - α Q)` for every `X`, then
-`minimalPenalty ρ ≤ α`. -/
+/-- The minimal penalty is the least penalty: if $`E_Q[-X] - a \le \rho X` for every position $`X`,
+then {lean}`minimalPenalty ρ Q ≤ a`. In particular, if $`\rho(X) = \sup_Q(E_Q[-X] - \alpha(Q))` for
+every $`X`, then $`\operatorname{minimalPenalty}(\rho) \le \alpha`. -/
 theorem minimalPenalty_le_of_forall_sub_le {a : EReal}
     (h : ∀ X, ((∫ ω, -X ω ∂(Q : Measure Ω) : ℝ) : EReal) - a ≤ ρ X) : minimalPenalty ρ Q ≤ a := by
   refine minimalPenalty_le_iff.2 fun Y hY => ?_
@@ -108,7 +115,7 @@ theorem minimalPenalty_le_of_forall_sub_le {a : EReal}
     (h Y).trans (EReal.coe_nonpos.2 (mem_acceptanceSet.1 hY))
   simpa using (EReal.sub_le_iff_le_add (.inr EReal.zero_ne_top) (.inr EReal.zero_ne_bot)).1 h0
 
-/-- The expected loss of `t • X` is `t` times that of `X`. -/
+/-- The expected loss of $`t \cdot X` is {lean}`t` times that of {lean}`X`. -/
 private theorem integral_neg_smul (Q : ProbabilityMeasure Ω) (t : ℝ) (X : Ω → ℝ) :
     ∫ ω, -(t • X) ω ∂(Q : Measure Ω) = t * ∫ ω, -X ω ∂(Q : Measure Ω) := by
   simp only [Pi.smul_apply, smul_eq_mul, ← mul_neg]
@@ -118,8 +125,8 @@ section Finite
 
 variable [Finite Ω] [DiscreteMeasurableSpace Ω]
 
-/-- On a finite set, adding the constant `m` to a position lowers its expected loss under a
-probability measure by `m`. -/
+/-- On a finite set, adding the constant {lean}`m` to a position lowers its expected loss under a
+probability measure by {lean}`m`. -/
 private theorem integral_neg_add_const (Q : ProbabilityMeasure Ω) (X : Ω → ℝ) (m : ℝ) :
     ∫ ω, -(X + Function.const Ω m) ω ∂(Q : Measure Ω) = ∫ ω, -X ω ∂(Q : Measure Ω) - m := by
   simp only [Pi.add_apply, Function.const_apply, neg_add]
@@ -128,8 +135,8 @@ private theorem integral_neg_add_const (Q : ProbabilityMeasure Ω) (X : Ω → �
 
 namespace IsMonetaryRiskMeasure
 
-/-- For a monetary risk measure on a finite set, `E_Q[-X] - ρ X` is at most the minimal
-penalty, since `X + ρ X` is acceptable. -/
+/-- For a monetary risk measure on a finite set, $`E_Q[-X] - \rho X` is at most the minimal
+penalty, since $`X + \rho X` is acceptable. -/
 theorem integral_neg_sub_le_minimalPenalty (hρ : IsMonetaryRiskMeasure ρ)
     (Q : ProbabilityMeasure Ω) (X : Ω → ℝ) :
     ((∫ ω, -X ω ∂(Q : Measure Ω) - ρ X : ℝ) : EReal) ≤ minimalPenalty ρ Q := by
@@ -137,7 +144,7 @@ theorem integral_neg_sub_le_minimalPenalty (hρ : IsMonetaryRiskMeasure ρ)
   exact le_minimalPenalty (hρ.add_const_mem_acceptanceSet_iff.2 le_rfl)
 
 /-- For a monetary risk measure on a finite set, the minimal penalty is the supremum of
-`E_Q[-X] - ρ X` over all positions `X`. -/
+$`E_Q[-X] - \rho X` over all positions $`X`. -/
 theorem minimalPenalty_eq_iSup (hρ : IsMonetaryRiskMeasure ρ) (Q : ProbabilityMeasure Ω) :
     minimalPenalty ρ Q = ⨆ X, ((∫ ω, -X ω ∂(Q : Measure Ω) - ρ X : ℝ) : EReal) := by
   refine le_antisymm (minimalPenalty_le_iff.2 fun Y hY => ?_)
@@ -145,25 +152,27 @@ theorem minimalPenalty_eq_iSup (hρ : IsMonetaryRiskMeasure ρ) (Q : Probability
   exact (EReal.coe_le_coe_iff.2 (le_sub_self_iff _ |>.2 (mem_acceptanceSet.1 hY))).trans
     (le_iSup_of_le Y le_rfl)
 
-/-- For a monetary risk measure on a finite set, the minimal penalty is at least `-ρ 0`. -/
+/-- For a monetary risk measure on a finite set, the minimal penalty is at least $`-\rho 0`. -/
 theorem neg_map_zero_le_minimalPenalty (hρ : IsMonetaryRiskMeasure ρ)
     (Q : ProbabilityMeasure Ω) : ((-ρ 0 : ℝ) : EReal) ≤ minimalPenalty ρ Q := by
   simpa using hρ.integral_neg_sub_le_minimalPenalty Q 0
 
-/-- For a monetary risk measure on a finite set, the minimal penalty is never `⊥`. -/
+/-- For a monetary risk measure on a finite set, the minimal penalty is never {lean}`(⊥ : EReal)`.
+-/
 theorem minimalPenalty_ne_bot (hρ : IsMonetaryRiskMeasure ρ) (Q : ProbabilityMeasure Ω) :
     minimalPenalty ρ Q ≠ ⊥ :=
   ne_bot_of_le_ne_bot (EReal.coe_ne_bot _) (hρ.neg_map_zero_le_minimalPenalty Q)
 
-/-- For a monetary risk measure on a finite set, the minimal penalty of `Q` is nonpositive exactly
-when `E_Q[-Y] ≤ ρ Y` for every position `Y`. -/
+/-- For a monetary risk measure on a finite set, the minimal penalty of {lean}`Q` is nonpositive
+exactly when $`E_Q[-Y] \le \rho Y` for every position $`Y`. -/
 theorem minimalPenalty_nonpos_iff (hρ : IsMonetaryRiskMeasure ρ) :
     minimalPenalty ρ Q ≤ 0 ↔ ∀ Y, ∫ ω, -Y ω ∂(Q : Measure Ω) ≤ ρ Y := by
   rw [hρ.minimalPenalty_eq_iSup, iSup_le_iff]
   exact forall_congr' fun Y => by rw [← EReal.coe_zero, EReal.coe_le_coe_iff, sub_nonpos]
 
-/-- For a monetary risk measure on a finite set, `E_Q[-X] - minimalPenalty ρ Q ≤ ρ X` for every
-probability measure `Q` and every position `X`. -/
+/-- For a monetary risk measure on a finite set,
+$`E_Q[-X] - \operatorname{minimalPenalty}(\rho, Q) \le \rho(X)` for every probability measure
+{lean}`Q` and every position {lean}`X`. -/
 theorem integral_neg_sub_minimalPenalty_le (hρ : IsMonetaryRiskMeasure ρ)
     (Q : ProbabilityMeasure Ω) (X : Ω → ℝ) :
     ((∫ ω, -X ω ∂(Q : Measure Ω) : ℝ) : EReal) - minimalPenalty ρ Q ≤ ρ X := by
@@ -173,10 +182,10 @@ theorem integral_neg_sub_minimalPenalty_le (hρ : IsMonetaryRiskMeasure ρ)
     (.inl (EReal.coe_ne_top _))] at h
   rwa [add_comm]
 
-/-- On a finite set, a linear functional `ℓ` that supports a monetary risk measure at some
-position `X`, in the sense that `ρ X + ℓ (Y - X) ≤ ρ Y` for every `Y`, is the expected loss
-`Y ↦ E_Q[-Y]` under some probability measure `Q`: monotonicity makes the weights nonnegative and
-cash invariance makes them sum to `1`. -/
+/-- On a finite set, a linear functional {lean}`ℓ` that supports a monetary risk measure at some
+position {lean}`X`, in the sense that $`\rho X + \mathcal{l} (Y - X) \le \rho Y` for every $`Y`, is
+the expected loss $`Y \mapsto E_Q[-Y]` under some probability measure $`Q`: monotonicity makes the
+weights nonnegative and cash invariance makes them sum to $`1`. -/
 theorem exists_probabilityMeasure_eq_integral_neg (hρ : IsMonetaryRiskMeasure ρ)
     (ℓ : (Ω → ℝ) →ₗ[ℝ] ℝ) (h : ∀ Y, ρ X + ℓ (Y - X) ≤ ρ Y) :
     ∃ Q : ProbabilityMeasure Ω, ∀ Y, ℓ Y = ∫ ω, -Y ω ∂(Q : Measure Ω) := by
@@ -215,9 +224,10 @@ theorem exists_probabilityMeasure_eq_integral_neg (hρ : IsMonetaryRiskMeasure �
 
 end IsMonetaryRiskMeasure
 
-/-- **Dual representation of convex risk measures.** On a finite set with the discrete
-σ-algebra, for a convex risk measure `ρ` and every position `X`, `ρ X` is the greatest value of
-`E_Q[-X] - minimalPenalty ρ Q` over all probability measures `Q`: the supremum is attained. -/
+/-- *Dual representation of convex risk measures.* On a finite set with the discrete σ-algebra, for
+a convex risk measure {lean}`ρ` and every position {lean}`X`, {lean}`ρ X` is the greatest value of
+$`E_Q[-X] - \operatorname{minimalPenalty}(\rho, Q)` over all probability measures $`Q`: the supremum
+is attained. -/
 theorem isGreatest_sub_minimalPenalty (hρ : IsConvexRiskMeasure ρ) (X : Ω → ℝ) :
     IsGreatest (range fun Q : ProbabilityMeasure Ω =>
       ((∫ ω, -X ω ∂(Q : Measure Ω) : ℝ) : EReal) - minimalPenalty ρ Q) (ρ X) := by
@@ -244,8 +254,8 @@ theorem isGreatest_sub_minimalPenalty (hρ : IsConvexRiskMeasure ρ) (X : Ω →
 
 /-! ### Coherent risk measures -/
 
-/-- On a finite set, the minimal penalty of a coherent risk measure is `0` or `⊤`, since its
-acceptance set is a cone. -/
+/-- On a finite set, the minimal penalty of a coherent risk measure is $`0` or {lean}`(⊤ : EReal)`,
+since its acceptance set is a cone. -/
 theorem IsCoherentRiskMeasure.minimalPenalty_eq_zero_or_eq_top (hρ : IsCoherentRiskMeasure ρ)
     (Q : ProbabilityMeasure Ω) : minimalPenalty ρ Q = 0 ∨ minimalPenalty ρ Q = ⊤ := by
   have hm := hρ.isMonetaryRiskMeasure
@@ -263,9 +273,9 @@ theorem IsCoherentRiskMeasure.minimalPenalty_eq_zero_or_eq_top (hρ : IsCoherent
   rw [div_mul_cancel₀ _ hd.ne'] at h
   linarith [le_abs_self c]
 
-/-- **Artzner–Delbaen–Eber–Heath representation.** On a finite set with the discrete σ-algebra,
-for a coherent risk measure `ρ` and every position `X`, `ρ X` is the greatest value of `E_Q[-X]`
-over the probability measures `Q` of nonpositive (hence zero) minimal penalty. -/
+/-- *Artzner–Delbaen–Eber–Heath representation.* On a finite set with the discrete σ-algebra, for a
+coherent risk measure {lean}`ρ` and every position {lean}`X`, {lean}`ρ X` is the greatest value of
+$`E_Q[-X]` over the probability measures $`Q` of nonpositive (hence zero) minimal penalty. -/
 theorem isGreatest_integral_of_isCoherent (hρ : IsCoherentRiskMeasure ρ) (X : Ω → ℝ) :
     IsGreatest ((fun Q : ProbabilityMeasure Ω => ∫ ω, -X ω ∂(Q : Measure Ω)) ''
       {Q | minimalPenalty ρ Q ≤ 0}) (ρ X) := by
@@ -278,8 +288,8 @@ theorem isGreatest_integral_of_isCoherent (hρ : IsCoherentRiskMeasure ρ) (X : 
   refine ⟨Q, h0.le, ?_⟩
   simpa [h0] using hQ
 
-/-- On a finite set with the discrete σ-algebra, the supremum of the expected losses `E_Q[-X]`
-over a nonempty set `𝒬` of probability measures is a coherent risk measure. -/
+/-- On a finite set with the discrete σ-algebra, the supremum of the expected losses $`E_Q[-X]`
+over a nonempty set {lean}`𝒬` of probability measures is a coherent risk measure. -/
 theorem isCoherent_sSup_integral (𝒬 : Set (ProbabilityMeasure Ω)) (h𝒬 : 𝒬.Nonempty) :
     IsCoherentRiskMeasure fun X : Ω → ℝ =>
       sSup ((fun Q : ProbabilityMeasure Ω => ∫ ω, -X ω ∂(Q : Measure Ω)) '' 𝒬) := by

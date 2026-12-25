@@ -12,52 +12,59 @@ public import TauCeti.Probability.Process.TimeMeasure
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deterministic money-market account
 
-In a market with a deterministic short rate `r : ℝ → ℝ`, one share of the bond (the
-money-market account) started at price `β₀` is worth
+In a market with a deterministic short rate $`r : \mathbb{R} \to \mathbb{R}`, one share of the bond
+(the money-market account) started at price $`\beta_0` is worth
 
-`β_t = β₀ exp (∫₀ᵗ r_u du)`
+$`\beta_t = \beta_0 \exp\left(\int_0^t r_u \, du\right)`
 
-at time `t` (`TauCeti.Finance.bondPrice`). It is the riskless asset against which a stock is
-traded: a strategy holding `b_t` bond shares has bond wealth `b_t β_t`. Since `dβ = r β dt`,
-gains from the bond are ordinary time integrals against `r β`.
+at time $`t` ({forward}`TauCeti.Finance.bondPrice`). It is the riskless asset against which a stock
+is traded: a strategy holding $`b_t` bond shares has bond wealth $`b_t \beta_t`. Since
+$`d\beta = r \beta \, dt`, gains from the bond are ordinary time integrals against $`r \beta`.
 
 Between two dates the account grows by the exponential of the accumulated short rate, so
-`β_t / β_T = exp (-∫ₜᵀ r_u du)` is the discount factor from `T` back to `t`; for a constant rate
-this is the factor `e^{-r (T - t)}` of the Black–Scholes formulas.
+$`\beta_t / \beta_T = \exp\left(-\int_t^T r_u \, du\right)` is the discount factor from $`T` back to
+$`t`; for a constant rate this is the factor $`e^{-r (T - t)}` of the Black–Scholes formulas.
 
-On a horizon `[0, T]` on which the rate is continuous, the account solves `β' = r β`, in
+On a horizon $`[0, T]` on which the rate is continuous, the account solves $`\beta' = r \beta`, in
 differential and in integral form, and it is the unique continuous solution of that equation
-with initial value `β₀`. Uniqueness needs only a right derivative before `T` and makes no
+with initial value $`\beta_0`. Uniqueness needs only a right derivative before $`T` and makes no
 positivity assumption on the solution. None of the horizon statements needs the rate outside
-`[0, T]`.
+$`[0, T]`.
 
-Since `dβ = r β dt`, trading the bond is pathwise integration against a function of finite
-variation: for a simple bond holding `b` starting at a nonnegative date, the elementary integral
-`∫₀ᵗ b dβ` of `TauCeti.Finance.simpleGains` is the time integral `∫₀ᵗ b_u r_u β_u du`. This is the
-bond part `∫₀ᵗ b_u dβ_u` of the self-financing equation `V_t = V₀ + ∫₀ᵗ a_u dS_u + ∫₀ᵗ b_u dβ_u`.
+Since $`d\beta = r \beta \, dt`, trading the bond is pathwise integration against a function of
+finite variation: for a simple bond holding $`b` starting at a nonnegative date, the elementary
+integral $`\int_0^t b \, d\beta` of {name}`TauCeti.Finance.simpleGains` is the time integral
+$`\int_0^t b_u r_u \beta_u \, du`. This is the bond part $`\int_0^t b_u \, d\beta_u` of the
+self-financing equation $`V_t = V_0 + \int_0^t a_u \, dS_u + \int_0^t b_u \, d\beta_u`.
 
 ## Main declarations
 
-* `TauCeti.Finance.bondPrice`: the money-market account `β₀ exp (∫₀ᵗ r)`.
-* `TauCeti.Finance.bondPrice_eq_mul_exp_integral`, `TauCeti.Finance.bondPrice_div_bondPrice`:
-  growth and discounting between two dates.
-* `TauCeti.Finance.hasDerivAt_bondPrice`, `TauCeti.Finance.hasDerivWithinAt_bondPrice`: the
-  account accrues interest at the short rate, `β' = r β`.
-* `TauCeti.Finance.integral_mul_bondPrice`: the integral form `∫ₐᵇ r β = β_b - β_a`.
-* `TauCeti.Finance.eqOn_bondPrice_of_hasDerivWithinAt`: uniqueness of the account as the
-  solution of `β' = r β` on a finite horizon.
-* `TauCeti.Finance.simpleGains_bondPrice`: the gains `∫₀ᵗ b dβ` of a simple bond holding are
-  `∫₀ᵗ b_u r_u β_u du`.
+* {forward}`TauCeti.Finance.bondPrice`: the money-market account
+  $`\beta_0 \exp\left(\int_0^t r\right)`.
+* {forward}`TauCeti.Finance.bondPrice_eq_mul_exp_integral`,
+  {forward}`TauCeti.Finance.bondPrice_div_bondPrice`: growth and discounting between two dates.
+* {forward}`TauCeti.Finance.hasDerivAt_bondPrice`,
+  {forward}`TauCeti.Finance.hasDerivWithinAt_bondPrice`: the account accrues interest at the short
+  rate, $`\beta' = r \beta`.
+* {forward}`TauCeti.Finance.integral_mul_bondPrice`: the integral form
+  $`\int_a^b r \beta = \beta_b - \beta_a`.
+* {forward}`TauCeti.Finance.eqOn_bondPrice_of_hasDerivWithinAt`: uniqueness of the account as the
+  solution of $`\beta' = r \beta` on a finite horizon.
+* {forward}`TauCeti.Finance.simpleGains_bondPrice`: the gains $`\int_0^t b \, d\beta` of a simple
+  bond holding are $`\int_0^t b_u r_u \beta_u \, du`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §5.2.
-* I. Karatzas, S. E. Shreve, *Methods of Mathematical Finance*, Springer, 1998, §1.1.
+* I. Karatzas, S. E. Shreve, _Methods of Mathematical Finance_, Springer, 1998, §1.1.
 -/
 
 public section
@@ -71,8 +78,9 @@ namespace TauCeti.Finance
 
 variable {r : ℝ → ℝ} {β₀ a b t T : ℝ}
 
-/-- The deterministic money-market account: one bond share with initial price `β₀`, accruing
-interest at the short rate `r`, is worth `β₀ exp (∫₀ᵗ r_u du)` at time `t`. -/
+/-- The deterministic money-market account: one bond share with initial price {lean}`β₀`, accruing
+interest at the short rate {lean}`r`, is worth $`\beta_0 \exp\left(\int_0^t r_u \, du\right)` at
+time {lean}`t`. -/
 def bondPrice (r : ℝ → ℝ) (β₀ t : ℝ) : ℝ :=
   β₀ * exp (∫ u in 0..t, r u)
 
@@ -85,7 +93,7 @@ theorem bondPrice_def (r : ℝ → ℝ) (β₀ t : ℝ) :
 theorem bondPrice_zero (r : ℝ → ℝ) (β₀ : ℝ) : bondPrice r β₀ 0 = β₀ := by
   simp [bondPrice_def]
 
-/-- A constant short rate gives the account `β₀ e^{r t}`. -/
+/-- A constant short rate gives the account $`\beta_0 e^{r t}`. -/
 @[simp]
 theorem bondPrice_const (r β₀ t : ℝ) : bondPrice (fun _ ↦ r) β₀ t = β₀ * exp (r * t) := by
   simp [bondPrice_def, mul_comm]
@@ -109,33 +117,33 @@ theorem bondPrice_pos (hβ₀ : 0 < β₀) (r : ℝ → ℝ) (t : ℝ) : 0 < bon
 theorem bondPrice_eq_zero_iff : bondPrice r β₀ t = 0 ↔ β₀ = 0 := by
   simp [bondPrice_def]
 
-/-- The account at time `t` depends only on the short rate between `0` and `t`. -/
+/-- The account at time {lean}`t` depends only on the short rate between $`0` and {lean}`t`. -/
 theorem bondPrice_congr {ρ : ℝ → ℝ} (h : EqOn ρ r (uIcc 0 t)) (β₀ : ℝ) :
     bondPrice ρ β₀ t = bondPrice r β₀ t := by
   rw [bondPrice_def, bondPrice_def, intervalIntegral.integral_congr h]
 
 /-! ### Growth and discounting between two dates -/
 
-/-- Between two dates `a` and `b`, in either order, the account grows by the exponential of
-the short rate accumulated between them. -/
+/-- Between two dates {lean}`a` and {lean}`b`, in either order, the account grows by the exponential
+of the short rate accumulated between them. -/
 theorem bondPrice_eq_mul_exp_integral (h₀ : IntervalIntegrable r volume 0 a)
     (h : IntervalIntegrable r volume a b) (β₀ : ℝ) :
     bondPrice r β₀ b = bondPrice r β₀ a * exp (∫ u in a..b, r u) := by
   rw [bondPrice_def, bondPrice_def, mul_assoc, ← exp_add,
     intervalIntegral.integral_add_adjacent_intervals h₀ h]
 
-/-- The ratio of the account at two dates is the exponential of the short rate accumulated
-between them. With the dates `T` and `t ≤ T`, `β_t / β_T = exp (-∫ₜᵀ r)` is the discount factor
-from `T` back to `t`. -/
+/-- The ratio of the account at two dates is the exponential of the short rate accumulated between
+them. With the dates $`T` and $`t \le T`, $`\beta_t / \beta_T = \exp\left(-\int_t^T r\right)` is the
+discount factor from $`T` back to $`t`. -/
 theorem bondPrice_div_bondPrice (h₀ : IntervalIntegrable r volume 0 a)
     (h : IntervalIntegrable r volume a b) (hβ₀ : β₀ ≠ 0) :
     bondPrice r β₀ b / bondPrice r β₀ a = exp (∫ u in a..b, r u) := by
   rw [bondPrice_eq_mul_exp_integral h₀ h, mul_div_cancel_left₀ _ (by simpa using hβ₀)]
 
-/-! ### The account solves `β' = r β` -/
+/-! ### The account solves $`\beta' = r \beta` -/
 
 /-- For a continuous short rate, the account accrues interest at that rate:
-`β'(t) = r(t) β(t)`. -/
+$`\beta'(t) = r(t) \beta(t)`. -/
 theorem hasDerivAt_bondPrice (hr : Continuous r) (β₀ t : ℝ) :
     HasDerivAt (bondPrice r β₀) (r t * bondPrice r β₀ t) t := by
   have hi := (hr.integral_hasStrictDerivAt 0 t).hasDerivAt
@@ -160,16 +168,16 @@ theorem continuous_bondPrice (hr : Continuous r) (β₀ : ℝ) : Continuous (bon
 
 /-! ### The account on a finite horizon
 
-The horizon statements extend the rate continuously from `[0, T]`
-(`ContinuousOn.exists_continuous_eqOn_Icc`). By `bondPrice_congr` the extension gives the same
-account on `[0, T]`, so the statements for a continuous rate apply. -/
+The horizon statements extend the rate continuously from $`[0, T]`
+({name}`ContinuousOn.exists_continuous_eqOn_Icc`). By {forward}`bondPrice_congr` the extension gives
+the same account on $`[0, T]`, so the statements for a continuous rate apply. -/
 
 private theorem bondPrice_eq_of_eqOn {ρ : ℝ → ℝ} (hρ : EqOn ρ r (Icc 0 T)) (ht : t ∈ Icc 0 T)
     (β₀ : ℝ) : bondPrice ρ β₀ t = bondPrice r β₀ t :=
   bondPrice_congr (hρ.mono (uIcc_subset_Icc (left_mem_Icc.2 (ht.1.trans ht.2)) ht)) β₀
 
-/-- On a horizon `[0, T]` on which the short rate is continuous, the account accrues interest
-at that rate: `β'(t) = r(t) β(t)` for every `t ∈ [0, T]`, as a derivative within `[0, T]`.
+/-- On a horizon $`[0, T]` on which the short rate is continuous, the account accrues interest at
+that rate: $`\beta'(t) = r(t) \beta(t)` for every $`t \in [0, T]`, as a derivative within $`[0, T]`.
 The rate outside the horizon is irrelevant. -/
 theorem hasDerivWithinAt_bondPrice (hr : ContinuousOn r (Icc 0 T)) (β₀ : ℝ)
     (ht : t ∈ Icc 0 T) :
@@ -183,7 +191,7 @@ theorem continuousOn_bondPrice (hr : ContinuousOn r (Icc 0 T)) (β₀ : ℝ) :
     ContinuousOn (bondPrice r β₀) (Icc 0 T) :=
   fun _ ht ↦ (hasDerivWithinAt_bondPrice hr β₀ ht).continuousWithinAt
 
-/-- The bond's interest-income density is integrable on the finite horizon `[0, T]`
+/-- The bond's interest-income density is integrable on the finite horizon $`[0, T]`
 when the short rate is continuous there. -/
 theorem integrable_mul_bondPrice_timeMeasure {T : ℝ≥0}
     (hr : ContinuousOn r (Icc 0 (T : ℝ))) (β₀ : ℝ) :
@@ -196,9 +204,9 @@ theorem integrable_mul_bondPrice_timeMeasure {T : ℝ≥0}
     Ioc_subset_Icc_self
   simpa only [IntegrableOn, TauCeti.Probability.timeMeasure_restrict, min_self] using h
 
-/-- **The account in integral form.** On a horizon `[0, T]` on which the short rate is
+/-- *The account in integral form.* On a horizon $`[0, T]` on which the short rate is
 continuous, the interest accrued between two dates of the horizon is the change in the account:
-`∫ₐᵇ r_u β_u du = β_b - β_a`. -/
+$`\int_a^b r_u \beta_u \, du = \beta_b - \beta_a`. -/
 theorem integral_mul_bondPrice (hr : ContinuousOn r (Icc 0 T)) (β₀ : ℝ) (ha : a ∈ Icc 0 T)
     (hb : b ∈ Icc 0 T) :
     ∫ u in a..b, r u * bondPrice r β₀ u = bondPrice r β₀ b - bondPrice r β₀ a := by
@@ -212,9 +220,10 @@ theorem integral_mul_bondPrice (hr : ContinuousOn r (Icc 0 T)) (β₀ : ℝ) (ha
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ ↦ hasDerivAt_bondPrice hρc β₀ u)
     ((hρc.mul (continuous_bondPrice hρc β₀)).intervalIntegrable a b)
 
-/-- **Uniqueness of the money-market account.** On a horizon `[0, T]` on which the short rate is
-continuous, a function `B`, continuous on `[0, T]`, with `B 0 = β₀` and right derivative
-`r(t) B(t)` at every `t ∈ [0, T)` is the account `bondPrice r β₀` on `[0, T]`. -/
+/-- *Uniqueness of the money-market account.* On a horizon $`[0, T]` on which the short rate is
+continuous, a function {lean}`B`, continuous on $`[0, T]`, with {lean}`B 0 = β₀` and right
+derivative $`r(t) B(t)` at every $`t \in [0, T)` is the account {lean}`bondPrice r β₀` on $`[0, T]`.
+-/
 theorem eqOn_bondPrice_of_hasDerivWithinAt {B : ℝ → ℝ} (hr : ContinuousOn r (Icc 0 T))
     (hB : ContinuousOn B (Icc 0 T)) (hB₀ : B 0 = β₀)
     (hd : ∀ t ∈ Ico 0 T, HasDerivWithinAt B (r t * B t) (Ici t) t) :
@@ -236,9 +245,9 @@ theorem eqOn_bondPrice_of_hasDerivWithinAt {B : ℝ → ℝ} (hr : ContinuousOn 
 
 /-! ### Trading the bond -/
 
-/-- Trading the bond with a simple holding `b` whose first date is nonnegative gains the time
-integral of the holding against the interest rate: the elementary integral `∫₀ᵗ b dβ` is
-`∫₀ᵗ b_u r_u β_u du` whenever the short rate is continuous on `[0, t]`. -/
+/-- Trading the bond with a simple holding {lean}`b` whose first date is nonnegative gains the time
+integral of the holding against the interest rate: the elementary integral $`\int_0^t b \, d\beta`
+is $`\int_0^t b_u r_u \beta_u \, du` whenever the short rate is continuous on $`[0, t]`. -/
 theorem simpleGains_bondPrice {Ω : Type*} {τ : ℕ → ℝ} {n : ℕ} (hr : ContinuousOn r (Icc 0 t))
     (β₀ : ℝ) (hτ : MonotoneOn τ (Iic n)) (hτ₀ : 0 ≤ τ 0) (b : ℕ → Ω → ℝ) (ω : Ω) :
     simpleGains τ n b (fun s _ ↦ bondPrice r β₀ s) t ω =

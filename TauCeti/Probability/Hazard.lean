@@ -8,39 +8,44 @@ module
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import TauCeti.Probability.Cdf.Density
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Survival functions and hazard rates
 
-For a probability measure `μ` on `ℝ`, the survival function is `S = 1 - cdf μ`. When the cdf has
-derivative `f`, the hazard rate is `f / S` and the cumulative hazard is `-log S`. Both are only
-meaningful where survival is positive, and every identity below assumes positive survival on the
-interval it concerns; outside it the expressions keep the ordinary totalized division and logarithm.
+For a probability measure $`\mu` on $`\mathbb{R}`, the survival function is
+$`S = 1 - \operatorname{cdf}(\mu)`. When the cdf has derivative $`f`, the hazard rate is $`f / S`
+and the cumulative hazard is $`-\log S`. Both are only meaningful where survival is positive, and
+every identity below assumes positive survival on the interval it concerns; outside it the
+expressions keep the ordinary totalized division and logarithm.
 
 The central identity reconstructs an arbitrary survival function from the hazard rate,
-`S x = S a * exp (-∫ t in a..x, f t / S t)`, whenever `S` is absolutely continuous between `a`
-and `x`, positive there, and has derivative `-f` almost everywhere. It is the fundamental theorem
-of calculus for the logarithmic derivative of `S`.
+$`S(x) = S(a) \exp\left(-\int_a^x \frac{f(t)}{S(t)}\,dt\right)`, whenever $`S` is absolutely
+continuous between $`a` and $`x`, positive there, and has derivative $`-f` almost everywhere. It is
+the fundamental theorem of calculus for the logarithmic derivative of $`S`.
 
-These hypotheses hold for a law presented as `volume.withDensity (ENNReal.ofReal ∘ f)` with a
-nonnegative density `f`. The increment of its cdf over `a..b` is `∫ t in a..b, f t`, so its cdf is
-absolutely continuous on every compact interval, has derivative `f` almost everywhere by the
-Lebesgue differentiation theorem, and has derivative `f t` at every point `t` where `f` is
-continuous. For a law carried by `[0, ∞)` survival starts at one, so the cumulative hazard alone
-determines it: `S x = exp (-∫ t in 0..x, f t / S t)`.
+These hypotheses hold for a law presented as
+{forward_lean}`MeasureTheory.volume.withDensity (ENNReal.ofReal ∘ (f : ℝ → ℝ))` with a
+nonnegative density $`f`. The increment of its cdf over $`a..b` is $`\int_a^b f(t)\,dt`, so its cdf
+is absolutely continuous on every compact interval, has derivative $`f` almost everywhere by the
+Lebesgue differentiation theorem, and has derivative $`f(t)` at every point $`t` where $`f` is
+continuous. For a law carried by $`[0, \infty)` survival starts at one, so the cumulative hazard
+alone determines it: $`S(x) = \exp\left(-\int_0^x \frac{f(t)}{S(t)}\,dt\right)`.
 
 ## Main results
 
-* `TauCeti.Probability.intervalIntegrable_div_one_sub_cdf` — the hazard rate of a cdf is integrable
-  on an interval of positive survival;
-* `TauCeti.Probability.one_sub_cdf_eq_mul_exp_neg_integral` — the hazard reconstruction of the
-  survival function;
-* `TauCeti.Probability.hasDerivAt_neg_log_one_sub_cdf` — the cumulative hazard has the hazard rate
-  as its derivative wherever the cdf is differentiable and survival is positive;
-* `TauCeti.Probability.one_sub_cdf_eq_exp_neg_integral_of_eq_withDensity` and
-  `TauCeti.Probability.one_sub_cdf_eq_exp_neg_integral_rnDeriv` — survival is the exponential of
-  minus the cumulative hazard for a law on `[0, ∞)` with a density, or absolutely continuous with
-  respect to Lebesgue measure.
+* {forward}`TauCeti.Probability.intervalIntegrable_div_one_sub_cdf` — the hazard rate of a cdf is
+  integrable on an interval of positive survival;
+* {forward}`TauCeti.Probability.one_sub_cdf_eq_mul_exp_neg_integral` — the hazard reconstruction of
+  the survival function;
+* {forward}`TauCeti.Probability.hasDerivAt_neg_log_one_sub_cdf` — the cumulative hazard has the
+  hazard rate as its derivative wherever the cdf is differentiable and survival is positive;
+* {forward}`TauCeti.Probability.one_sub_cdf_eq_exp_neg_integral_of_eq_withDensity` and
+  {forward}`TauCeti.Probability.one_sub_cdf_eq_exp_neg_integral_rnDeriv` — survival is the
+  exponential of minus the cumulative hazard for a law on $`[0, \infty)` with a density, or
+  absolutely continuous with respect to Lebesgue measure.
 -/
 
 public section
@@ -53,9 +58,9 @@ variable {μ : Measure ℝ} {f : ℝ → ℝ} {a x : ℝ}
 
 /-! ### Hazard reconstruction -/
 
-/-- **Derivative of the cumulative hazard.** Where the cdf has derivative `d` and survival is
-positive, the cumulative hazard `-log (1 - cdf μ)` has derivative the hazard rate
-`d / (1 - cdf μ t)`. -/
+/-- *Derivative of the cumulative hazard.* Where the cdf has derivative {lean}`d` and survival is
+positive, the cumulative hazard $`-\log(1 - \operatorname{cdf}(\mu))` has derivative the hazard rate
+{lean}`d / (1 - cdf μ t)`. -/
 theorem hasDerivAt_neg_log_one_sub_cdf {t d : ℝ} (hd : HasDerivAt (cdf μ) d t)
     (ht : cdf μ t < 1) :
     HasDerivAt (fun s => -Real.log (1 - cdf μ s)) (d / (1 - cdf μ t)) t := by
@@ -72,10 +77,10 @@ private theorem ae_hasDerivAt_one_sub_cdf
   filter_upwards [hf] with t ht hmem
   exact (ht hmem).const_sub 1
 
-/-- **Integrability of the hazard rate.** If survival is positive on the interval between `a` and
-`x` and `f` is the derivative of the cdf almost everywhere, then the hazard rate
-`f / (1 - cdf μ)` is interval integrable on `a..x`: `f` is the derivative of a monotone function,
-and `1 / (1 - cdf μ)` is bounded there. -/
+/-- *Integrability of the hazard rate.* If survival is positive on the interval between {lean}`a`
+and {lean}`x` and {lean}`f` is the derivative of the cdf almost everywhere, then the hazard rate
+{lean}`f / (1 - cdf μ)` is interval integrable on $`a..x`: {lean}`f` is the derivative of a monotone
+function, and $`1 / (1 - \operatorname{cdf}(\mu))` is bounded there. -/
 theorem intervalIntegrable_div_one_sub_cdf (hS : ∀ t ∈ uIcc a x, cdf μ t < 1)
     (hf : ∀ᵐ t, t ∈ uIoc a x → HasDerivAt (cdf μ) (f t) t) :
     IntervalIntegrable (fun t => f t / (1 - cdf μ t)) volume a x := by
@@ -97,9 +102,10 @@ theorem intervalIntegrable_div_one_sub_cdf (hS : ∀ t ∈ uIcc a x, cdf μ t < 
   simpa only [div_eq_mul_inv] using
     (intervalIntegrable_iff.1 hint |>.mul_bdd hmeas hbound |> intervalIntegrable_iff.2)
 
-/-- **Hazard reconstruction of the survival function.** If the cdf is absolutely continuous on the
-interval between `a` and `x`, survival is positive there, and `f` is the derivative of the cdf
-almost everywhere, then `1 - cdf μ x = (1 - cdf μ a) * exp (-∫ t in a..x, f t / (1 - cdf μ t))`.
+/-- *Hazard reconstruction of the survival function.* If the cdf is absolutely continuous on the
+interval between {lean}`a` and {lean}`x`, survival is positive there, and {lean}`f` is the
+derivative of the cdf almost everywhere, then
+{lean}`1 - cdf μ x = (1 - cdf μ a) * Real.exp (-∫ t in a..x, f t / (1 - cdf μ t))`.
 -/
 theorem one_sub_cdf_eq_mul_exp_neg_integral (hac : AbsolutelyContinuousOnInterval (cdf μ) a x)
     (hS : ∀ t ∈ uIcc a x, cdf μ t < 1)
@@ -123,9 +129,9 @@ theorem intervalIntegrable_div_one_sub_cdf_of_eq_withDensity
   intervalIntegrable_div_one_sub_cdf hS
     ((ae_hasDerivAt_cdf_of_eq_withDensity hμ hfm hnn).mono fun _ ht _ => ht)
 
-/-- **Survival on the half-line from the cumulative hazard.** For a law with a nonnegative density
-`f` carried by `[0, ∞)`, survival at `x` is `exp (-∫ t in 0..x, f t / (1 - cdf μ t))`
-whenever it is positive. -/
+/-- *Survival on the half-line from the cumulative hazard.* For a law with a nonnegative density
+{lean}`f` carried by $`[0, \infty)`, survival at {lean}`x` is
+{lean}`Real.exp (-∫ t in (0 : ℝ)..x, f t / (1 - cdf μ t))` whenever it is positive. -/
 theorem one_sub_cdf_eq_exp_neg_integral_of_eq_withDensity
     (hμ : μ = volume.withDensity fun t => ENNReal.ofReal (f t)) (hfm : AEMeasurable f)
     (hnn : 0 ≤ᵐ[volume] f) (h0 : μ (Iio 0) = 0) (hSx : cdf μ x < 1) :
@@ -143,7 +149,7 @@ theorem one_sub_cdf_eq_exp_neg_integral_of_eq_withDensity
     ((ae_hasDerivAt_cdf_of_eq_withDensity hμ hfm hnn).mono fun _ ht _ => ht),
     one_sub_cdf_zero_eq_one h0, one_mul]
 
-/-- For a law with a nonnegative density carried by `[0, ∞)`, the integral of the hazard from
+/-- For a law with a nonnegative density carried by $`[0, \infty)`, the integral of the hazard from
 zero is the cumulative hazard wherever survival is positive. -/
 theorem integral_div_one_sub_cdf_of_eq_withDensity
     (hμ : μ = volume.withDensity fun t => ENNReal.ofReal (f t)) (hfm : AEMeasurable f)
@@ -154,9 +160,9 @@ theorem integral_div_one_sub_cdf_of_eq_withDensity
   rw [Real.log_exp] at h
   linarith
 
-/-- **Survival on the half-line for an absolutely continuous law.** For a law that is absolutely
-continuous with respect to Lebesgue measure and carried by `[0, ∞)`, survival at `x` is
-`exp (-∫ t in 0..x, h t)` whenever it is positive, where the hazard rate `h` is the
+/-- *Survival on the half-line for an absolutely continuous law.* For a law that is absolutely
+continuous with respect to Lebesgue measure and carried by $`[0, \infty)`, survival at {lean}`x` is
+$`\exp\left(-\int_0^x h(t)\,dt\right)` whenever it is positive, where the hazard rate $`h` is the
 Radon–Nikodym derivative divided by survival. -/
 theorem one_sub_cdf_eq_exp_neg_integral_rnDeriv (hac : μ ≪ volume) (h0 : μ (Iio 0) = 0)
     (hSx : cdf μ x < 1) :

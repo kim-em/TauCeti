@@ -8,14 +8,18 @@ module
 public import TauCeti.Probability.HiddenMarkovModel.Forward
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtering in hidden Markov models
 
-The filter normalizes the forward weights at the current time. Starting from this vector,
-one can predict the next state, weight by its emission density and normalize again
-(`filter_succ`). The successive normalizers recover the likelihood of the entire observation
-record (`likelihood_eq_prod_normalizer`).
+The filter normalizes the forward weights at the current time. Starting from this vector, one can
+predict the next state, weight by its emission density and normalize again
+({forward (full := TauCeti.HMM.filter_succ)}`filter_succ`). The successive normalizers recover the
+likelihood of the entire observation record
+({forward (full := TauCeti.HMM.likelihood_eq_prod_normalizer)}`likelihood_eq_prod_normalizer`).
 
 All identities are pointwise in the observations. The filter is the zero vector exactly at
 zero or infinite likelihood. A zero likelihood persists under extension of the record, whereas
@@ -26,9 +30,9 @@ for the recursion.
 ## References
 
 * L. R. Rabiner, *A tutorial on hidden Markov models and selected applications in speech
-  recognition*, Proc. IEEE **77** (1989), equations (91)–(103). The scaling coefficients there
+  recognition*, Proc. IEEE *77* (1989), equations (91)–(103). The scaling coefficients there
   are the reciprocals of the normalizers here.
-* R. van Handel, *Hidden Markov models*, lecture notes, Princeton University (2008),
+* R. van Handel, _Hidden Markov models_, lecture notes, Princeton University (2008),
   Corollary 2.10 and Algorithm 3.1.
 -/
 
@@ -42,8 +46,8 @@ namespace TauCeti.HMM
 
 variable {S Y : Type*} [MeasurableSpace Y] (M : HMM S Y)
 
-/-- The filter at time `t` is the forward weight of each state divided by the likelihood of the
-observations through time `t`. -/
+/-- The filter at time {lean}`t` is the forward weight of each state divided by the likelihood of
+the observations through time {lean}`t`. -/
 def filter (y : ℕ → Y) (t : ℕ) (s : S) : ℝ≥0∞ :=
   M.forward y t s / M.likelihood y t
 
@@ -79,7 +83,7 @@ theorem normalizer_succ (y : ℕ → Y) (t : ℕ) :
 
 /-! ### Total mass and exceptional records -/
 
-/-- The total mass of the filter, including the cases `0 / 0` and `∞ / ∞`. -/
+/-- The total mass of the filter, including the cases $`0 / 0` and $`\infty / \infty`. -/
 theorem tsum_filter_eq_div (y : ℕ → Y) (t : ℕ) :
     ∑' s, M.filter y t s = M.likelihood y t / M.likelihood y t := by
   simp only [filter_def, likelihood_def, div_eq_mul_inv, ENNReal.tsum_mul_right]
@@ -117,7 +121,8 @@ theorem forward_succ_div_likelihood (y : ℕ → Y) (t : ℕ) (s' : S) :
       (∑' s, M.filter y t s * M.trans s s') * M.dens s' (y (t + 1)) := by
   simp only [forward_succ, filter_def, ENNReal.div_eq_inv_mul, mul_assoc, ENNReal.tsum_mul_left]
 
-/-- The normalizer is the ratio of consecutive likelihoods, with the conventions of `ℝ≥0∞`. -/
+/-- The normalizer is the ratio of consecutive likelihoods, with the conventions of
+$`\mathbb{R}\ge0\infty`. -/
 theorem normalizer_succ_eq_div (y : ℕ → Y) (t : ℕ) :
     M.normalizer y (t + 1) = M.likelihood y (t + 1) / M.likelihood y t := by
   simp only [normalizer_succ, ← forward_succ_div_likelihood, div_eq_mul_inv,
@@ -161,8 +166,8 @@ theorem filter_succ (y : ℕ → Y) (t : ℕ) (ht : M.likelihood y t ≠ ∞) (s
   rw [filter_def, ← forward_succ_div_likelihood, normalizer_succ_eq_div,
     ENNReal.div_div_div_cancel_right h₀ ht]
 
-/-- The product of all normalizers through time `n` recovers the likelihood. It suffices that
-the likelihoods strictly before `n` are finite. -/
+/-- The product of all normalizers through time {lean}`n` recovers the likelihood. It suffices that
+the likelihoods strictly before {lean}`n` are finite. -/
 theorem likelihood_eq_prod_normalizer (y : ℕ → Y) (n : ℕ) (h : ∀ t < n, M.likelihood y t ≠ ∞) :
     M.likelihood y n = ∏ t ∈ Finset.range (n + 1), M.normalizer y t := by
   induction n with

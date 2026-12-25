@@ -7,50 +7,59 @@ module
 
 public import TauCeti.Combinatorics.NoncrossingPartition.Comap
 public import TauCeti.Probability.FreeProbability.Cumulant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cumulants with products as arguments
 
-Let `φ : A → R` be a function on a monoid, `a : α → A` a word indexed by a finite set `s` of
-positions in a linear order, and `f : α → β` a map to a linear order that is monotone on `s`. The
-fibres of `f` cut `s` into consecutive intervals; multiplying the letters of `a` along each fibre,
-in increasing order, gives the grouped word `fiberProd a s f`, indexed by the image `f '' s`. Let
-`σ_f ∈ NC(s)` be the partition of `s` into the fibres of `f`.
+Let $`\varphi : A \to R` be a function on a monoid, $`a : \alpha \to A` a word indexed by a finite
+set $`s` of positions in a linear order, and $`f : \alpha \to \beta` a map to a linear order that is
+monotone on $`s`. The fibres of $`f` cut $`s` into consecutive intervals; multiplying the letters of
+$`a` along each fibre, in increasing order, gives the grouped word {name}`TauCeti.fiberProd` applied
+to $`a`, $`s` and $`f`, indexed by the image $`f '' s`. Let $`\sigma_f \in \operatorname{NC}(s)` be
+the partition of $`s` into the fibres of $`f`.
 
 The free cumulants of the grouped word are sums of free cumulants of the original word: for every
-noncrossing partition `ρ` of `f '' s`,
-`κ_ρ(fiberProd a s f) = ∑_{π ∈ NC(s), π ⊔ σ_f = ρ̂} κ_π(a)`, where `ρ̂` is the pullback of `ρ`
-along `f` and the join is taken in `NC(s)`. For `ρ` the partition into one part this is the
-formula `κ_m(A₁, …, A_m) = ∑_{π ∈ NC(n), π ⊔ σ = 1_n} κ_π(a₁, …, aₙ)` for cumulants whose
-arguments `A_j` are products of consecutive letters, the key step towards the characterisation of
-freeness by the vanishing of mixed cumulants.
+noncrossing partition $`\rho` of $`f '' s`,
+$`\kappa_{\rho}(\operatorname{fiberProd}(a, s, f)) = \sum_{\pi \in \operatorname{NC}(s),\ \pi \sqcup \sigma_f = \hat{\rho}} \kappa_{\pi}(a)`,
+where $`\hat{\rho}` is the pullback of $`\rho` along $`f` and the join is taken in
+$`\operatorname{NC}(s)`. For $`\rho` the partition into one part this is the formula
+$`\kappa_m(A_1, \ldots, A_m) = \sum_{\pi \in \operatorname{NC}(n),\ \pi \sqcup \sigma = 1_n} \kappa_{\pi}(a_1, \ldots, a_n)`
+for cumulants whose arguments $`A_j` are products of consecutive letters, the key step towards the
+characterisation of freeness by the vanishing of mixed cumulants.
 
-The proof identifies the block moments of `ρ̂` with those of `ρ`, so that both sides satisfy the
-moment–cumulant formula on `NC(f '' s)`, and then uses that pulling back is an order isomorphism
-of `NC(f '' s)` onto the upper interval `[σ_f, 1_s]` of `NC(s)`.
+The proof identifies the block moments of $`\hat{\rho}` with those of $`\rho`, so that both sides
+satisfy the moment–cumulant formula on $`\operatorname{NC}(f '' s)`, and then uses that pulling back
+is an order isomorphism of $`\operatorname{NC}(f '' s)` onto the upper interval $`[\sigma_f, 1_s]`
+of $`\operatorname{NC}(s)`.
 
 ## Main definitions
 
-* `TauCeti.fiberProd a s f` — the word indexed by `f '' s` whose letter at `y` is the product, in
-  increasing order, of the letters of `a` at the positions of `s` over `y`.
+* {name}`TauCeti.fiberProd` applied to $`a`, $`s` and $`f` — the word indexed by $`f '' s` whose
+  letter at $`y` is the product, in increasing order, of the letters of $`a` at the positions of
+  $`s` over $`y`.
 
 ## Main results
 
-* `TauCeti.partitionMoment_comap` — the block moment of the pullback of a partition `P` of
-  `f '' s` is the block moment of `P` for the grouped word.
-* `TauCeti.partitionCumulant_fiberProd` — `κ_ρ(fiberProd a s f) = ∑_{π ⊔ σ_f = ρ̂} κ_π(a)`.
-* `TauCeti.freeCumulant_fiberProd` and `TauCeti.freeCumulant_fiberProd_eq_sum_prod` — the free
-  cumulant of the grouped word is `∑_{π ⊔ σ_f = 1_s} κ_π(a)`, and in multiplicative form
-  `∑_{π ⊔ σ_f = 1_s} ∏_{B ∈ π} κ_B(a)`.
-* `TauCeti.freeCumulant_comp_of_strictMonoOn` — for injective `f` no letters are grouped, so free
-  cumulants are invariant under increasing relabelling of the positions; in particular
-  `TauCeti.freeCumulant_eq_freeCumulant_comp_orderEmbOfFin` — every free cumulant is a cumulant
-  `κ_n` of a word indexed by `Fin n`.
+* {forward}`TauCeti.partitionMoment_comap` — the block moment of the pullback of a partition $`P` of
+  $`f '' s` is the block moment of $`P` for the grouped word.
+* {forward}`TauCeti.partitionCumulant_fiberProd` —
+  $`\kappa_{\rho}(\operatorname{fiberProd}(a, s, f)) = \sum_{\pi \sqcup \sigma_f = \hat{\rho}} \kappa_{\pi}(a)`.
+* {forward}`TauCeti.freeCumulant_fiberProd` and
+  {forward}`TauCeti.freeCumulant_fiberProd_eq_sum_prod` — the free cumulant of the grouped word is
+  $`\sum_{\pi \sqcup \sigma_f = 1_s} \kappa_{\pi}(a)`, and in multiplicative form
+  $`\sum_{\pi \sqcup \sigma_f = 1_s} \prod_{B \in \pi} \kappa_B(a)`.
+* {forward}`TauCeti.freeCumulant_comp_of_strictMonoOn` — for injective $`f` no letters are grouped,
+  so free cumulants are invariant under increasing relabelling of the positions; in particular
+  {forward}`TauCeti.freeCumulant_eq_freeCumulant_comp_orderEmbOfFin` — every free cumulant is a
+  cumulant $`\kappa_n` of a word indexed by {forward_lean}`Fin n`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Theorem 11.12.
-* M. Krawczyk, R. Speicher, *Combinatorics of free cumulants*, J. Combin. Theory Ser. A 90
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Theorem 11.12.
+* M. Krawczyk, R. Speicher, _Combinatorics of free cumulants_, J. Combin. Theory Ser. A 90
   (2000), 267–292.
 -/
 
@@ -66,13 +75,14 @@ section FiberProd
 
 variable [Monoid A] [DecidableEq β]
 
-/-- The word obtained from `a` by grouping along the fibres of `f`: its letter at `y` is the
-product `a_{x₁} * ⋯ * a_{xₖ}` over the positions `x₁ < ⋯ < xₖ` of `s` with `f xᵢ = y`. When `β` is
-linearly ordered and `f` is monotone on `s` these positions are consecutive in `s`. -/
+/-- The word obtained from {lean}`a` by grouping along the fibres of {lean}`f`: its letter at
+{lean}`y` is the product $`a_{x_1} \cdot \cdots \cdot a_{x_k}` over the positions
+$`x_1 < \cdots < x_k` of {lean}`s` with $`f x_i = y`. When {lean}`β` is linearly ordered and
+{lean}`f` is monotone on {lean}`s` these positions are consecutive in {lean}`s`. -/
 def fiberProd (a : α → A) (s : Finset α) (f : α → β) (y : β) : A :=
   ({x ∈ s | f x = y}.sort.map a).prod
 
-/-- Unfolding of the word grouped along the fibres of `f`. -/
+/-- Unfolding of the word grouped along the fibres of {lean}`f`. -/
 theorem fiberProd_def (a : α → A) (s : Finset α) (f : α → β) (y : β) :
     fiberProd a s f y = ({x ∈ s | f x = y}.sort.map a).prod := by
   rw [fiberProd]
@@ -85,9 +95,9 @@ section Moment
 
 variable [Monoid A]
 
-/-- For `f` monotone on `s`, the product of a word along the positions of `s` over a set `C` is
-the product of the word grouped along the fibres of `f` over the values of `f` at those
-positions. -/
+/-- For {lean}`f` monotone on {lean}`s`, the product of a word along the positions of {lean}`s` over
+a set {lean}`C` is the product of the word grouped along the fibres of {lean}`f` over the values of
+{lean}`f` at those positions. -/
 private theorem prod_map_sort_filter_eq (hf : MonotoneOn f s) (a : α → A) (C : Finset β) :
     ({x ∈ s | f x ∈ C}.sort.map a).prod =
       (({x ∈ s | f x ∈ C}.image f).sort.map (fiberProd a s f)).prod := by
@@ -100,8 +110,8 @@ private theorem prod_map_sort_filter_eq (hf : MonotoneOn f s) (a : α → A) (C 
 
 variable [CommMonoid R]
 
-/-- The block moment of the pullback along `f` of a partition `P` of `f '' s` is the block
-moment of `P` for the word grouped along the fibres of `f`. -/
+/-- The block moment of the pullback along {lean}`f` of a partition {lean}`P` of $`f '' s` is the
+block moment of {lean}`P` for the word grouped along the fibres of {lean}`f`. -/
 theorem partitionMoment_comap (φ : A → R) (a : α → A) (hf : MonotoneOn f s)
     (P : Finpartition (s.image f)) :
     partitionMoment φ a (P.comap f) = partitionMoment φ (fiberProd a s f) P := by
@@ -115,10 +125,10 @@ section Cumulant
 
 variable [CommRing R] [Monoid A] (φ : A → R) (a : α → A)
 
-/-- *Free cumulants with products as arguments*: the free cumulant of a noncrossing partition `ρ`
-of `f '' s` for the word grouped along the fibres of `f` is the sum of the free cumulants of the
-noncrossing partitions `π` of `s` whose join with the partition `σ_f` of `s` into the fibres of `f`
-is the pullback of `ρ`. -/
+/-- _Free cumulants with products as arguments_: the free cumulant of a noncrossing partition
+{lean}`ρ` of $`f '' s` for the word grouped along the fibres of {lean}`f` is the sum of the free
+cumulants of the noncrossing partitions $`\pi` of {lean}`s` whose join with the partition
+$`\sigma_f` of {lean}`s` into the fibres of {lean}`f` is the pullback of {lean}`ρ`. -/
 theorem partitionCumulant_fiberProd (hf : MonotoneOn f s)
     (ρ : NoncrossingPartition (s.image f)) :
     partitionCumulant φ (fiberProd a s f) ρ =
@@ -149,27 +159,29 @@ theorem partitionCumulant_fiberProd (hf : MonotoneOn f s)
       exact ⟨fun ⟨_, h⟩ => h.symm, fun h => ⟨h ▸ hρ₀ρ, h.symm⟩⟩,
     sum_singleton]
 
-/-- *Free cumulants with products as arguments*: the free cumulant of the word grouped along the
-fibres of `f` is the sum of the free cumulants of the noncrossing partitions `π` of `s` whose join
-with the partition `σ_f` of `s` into the fibres of `f` is the partition into one part,
-`κ(fiberProd a s f) = ∑_{π ⊔ σ_f = 1_s} κ_π(a)`. -/
+/-- _Free cumulants with products as arguments_: the free cumulant of the word grouped along the
+fibres of {lean}`f` is the sum of the free cumulants of the noncrossing partitions $`\pi` of
+{lean}`s` whose join with the partition $`\sigma_f` of {lean}`s` into the fibres of {lean}`f` is the
+partition into one part,
+$`\kappa(\operatorname{fiberProd}(a, s, f)) = \sum_{\pi \sqcup \sigma_f = 1_s} \kappa_{\pi}(a)`. -/
 theorem freeCumulant_fiberProd (hf : MonotoneOn f s) :
     freeCumulant φ (fiberProd a s f) (s.image f) =
       ∑ π : NoncrossingPartition s with π ⊔ NoncrossingPartition.comap hf ⊥ = ⊤,
         partitionCumulant φ a π := by
   rw [freeCumulant_def, partitionCumulant_fiberProd φ a hf, NoncrossingPartition.comap_top]
 
-/-- *Free cumulants with products as arguments*, in multiplicative form:
-`κ(fiberProd a s f) = ∑_{π ⊔ σ_f = 1_s} ∏_{B ∈ π} κ_B(a)`, where `σ_f` is the partition of `s`
-into the fibres of `f`. -/
+/-- _Free cumulants with products as arguments_, in multiplicative form:
+$`\kappa(\operatorname{fiberProd}(a, s, f)) = \sum_{\pi \sqcup \sigma_f = 1_s} \prod_{B \in \pi} \kappa_B(a)`,
+where $`\sigma_f` is the partition of {lean}`s` into the fibres of {lean}`f`. -/
 theorem freeCumulant_fiberProd_eq_sum_prod (hf : MonotoneOn f s) :
     freeCumulant φ (fiberProd a s f) (s.image f) =
       ∑ π : NoncrossingPartition s with π ⊔ NoncrossingPartition.comap hf ⊥ = ⊤,
         ∏ B ∈ π.val.parts, freeCumulant φ a B := by
   simp_rw [freeCumulant_fiberProd φ a hf, partitionCumulant_eq_prod_freeCumulant]
 
-/-- *Increasing relabelling*: for a map `e` that is strictly monotone on `s`, the free cumulant of
-the word `b ∘ e` along `s` is the free cumulant of `b` along the image `e '' s`. -/
+/-- _Increasing relabelling_: for a map {lean}`e` that is strictly monotone on {lean}`s`, the free
+cumulant of the word $`b \circ e` along {lean}`s` is the free cumulant of {lean}`b` along the image
+$`e '' s`. -/
 theorem freeCumulant_comp_of_strictMonoOn {e : α → β} (he : StrictMonoOn e s) (b : β → A) :
     freeCumulant φ (b ∘ e) s = freeCumulant φ b (s.image e) := by
   -- The fibres of `e` in `s` are singletons, so grouping along them changes nothing.
@@ -190,9 +202,9 @@ theorem freeCumulant_comp_of_strictMonoOn {e : α → β} (he : StrictMonoOn e s
   rw [freeCumulant_congr φ hb, freeCumulant_fiberProd φ (b ∘ e) he.monotoneOn, hσ]
   simp only [sup_bot_eq, filter_eq', mem_univ, ite_true, sum_singleton, freeCumulant_def]
 
-/-- Relabelling the positions of `s` increasingly by `Fin #s`: the free cumulant of `b` along `s`
-is the cumulant `κ_n` of the word `b ∘ s.orderEmbOfFin`, which lists the letters of `b` at the
-positions of `s` in increasing order. -/
+/-- Relabelling the positions of {lean}`s` increasingly by {lean}`Fin #s`: the free cumulant of
+{lean}`b` along {lean}`s` is the cumulant $`\kappa_n` of the word {lean}`b ∘ s.orderEmbOfFin rfl`,
+which lists the letters of {lean}`b` at the positions of {lean}`s` in increasing order. -/
 theorem freeCumulant_eq_freeCumulant_comp_orderEmbOfFin (b : α → A) (s : Finset α) :
     freeCumulant φ b s = freeCumulant φ (b ∘ s.orderEmbOfFin rfl) univ := by
   rw [freeCumulant_comp_of_strictMonoOn φ ((s.orderEmbOfFin rfl).strictMono.strictMonoOn _),

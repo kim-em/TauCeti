@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.DiscreteTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superhedging prices
 
-The superhedging prices of a claim `f` at the horizon `T` are the initial capitals `a` from
-which some adapted holdings `H` dominate the claim almost surely: `f ≤ a + gains X H T`.
-The set is closed upwards, shrinks as the claim grows, contains the price of every
-replication of the claim, and depends only on the null sets of the reference measure.
+The superhedging prices of a claim $`f` at the horizon $`T` are the initial capitals $`a` from which
+some adapted holdings $`H` dominate the claim almost surely:
+{forward_lean (ns := TauCeti.Finance)}`f ≤ a + gains X H T`. The set is closed upwards, shrinks as
+the claim grows, contains the price of every replication of the claim, and depends only on the null
+sets of the reference measure.
 
-For an American claim with a discounted payoff process `Z`, the superhedging prices are the
+For an American claim with a discounted payoff process $`Z`, the superhedging prices are the
 initial capitals from which some adapted holdings keep the wealth above the payoff at every date
-up to `T`, almost surely. The last date alone gives the European superhedging prices of `Z T`.
+up to $`T`, almost surely. The last date alone gives the European superhedging prices of $`Z(T)`.
 
 ## Main definitions
 
-* `TauCeti.Finance.superhedgingPrices`: the superhedging prices of a claim.
-* `TauCeti.Finance.americanSuperhedgingPrices`: the superhedging prices of an American claim.
+* {forward}`TauCeti.Finance.superhedgingPrices`: the superhedging prices of a claim.
+* {forward}`TauCeti.Finance.americanSuperhedgingPrices`: the superhedging prices of an American
+  claim.
 
 ## Main results
 
-* `TauCeti.Finance.superhedgingPrices_eq_of_absolutelyContinuous` and
-  `TauCeti.Finance.americanSuperhedgingPrices_eq_of_absolutelyContinuous`: the superhedging
+* {forward}`TauCeti.Finance.superhedgingPrices_eq_of_absolutelyContinuous` and
+  {forward}`TauCeti.Finance.americanSuperhedgingPrices_eq_of_absolutelyContinuous`: the superhedging
   prices depend only on the null sets of the reference measure.
-* `TauCeti.Finance.americanSuperhedgingPrices_subset_superhedgingPrices`: superhedging an
+* {forward}`TauCeti.Finance.americanSuperhedgingPrices_subset_superhedgingPrices`: superhedging an
   American claim superhedges its payoff at the horizon.
 
 ## References
 
-* Christa Cuchiero, *Mathematical Finance in discrete time*, lecture notes, University of
+* Christa Cuchiero, _Mathematical Finance in discrete time_, lecture notes, University of
   Vienna, June 2016, Remark 2.4.5.
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, §5.2.
 -/
 
@@ -51,8 +56,8 @@ namespace TauCeti.Finance
 variable {Ω : Type*} {d : ℕ} {mΩ : MeasurableSpace Ω} {P Q : Measure Ω}
   {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → Fin d → ℝ} {T : ℕ} {f g : Ω → ℝ} {a b : ℝ}
 
-/-- The superhedging prices of the claim `f`: the initial capitals from which some adapted
-holdings dominate `f` almost surely at the horizon `T`. -/
+/-- The superhedging prices of the claim {lean}`f`: the initial capitals from which some adapted
+holdings dominate {lean}`f` almost surely at the horizon {lean}`T`. -/
 def superhedgingPrices (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → Fin d → ℝ)
     (T : ℕ) (f : Ω → ℝ) : Set ℝ :=
   {a | ∃ H : ℕ → Ω → Fin d → ℝ, StronglyAdapted ℱ H ∧ f ≤ᵐ[P] fun ω ↦ a + gains X H T ω}
@@ -109,7 +114,7 @@ theorem mem_superhedgingPrices_of_ae_eq {H : ℕ → Ω → Fin d → ℝ} (hH :
     (hf : f =ᵐ[P] fun ω ↦ a + gains X H T ω) : a ∈ superhedgingPrices P ℱ X T f :=
   ⟨H, hH, hf.le⟩
 
-/-- A superhedge almost surely under `P` is one almost surely under every `Q ≪ P`. -/
+/-- A superhedge almost surely under {lean}`P` is one almost surely under every $`Q \ll P`. -/
 theorem superhedgingPrices_subset_of_absolutelyContinuous (hQP : Q ≪ P) :
     superhedgingPrices P ℱ X T f ⊆ superhedgingPrices Q ℱ X T f :=
   fun _ ⟨H, hH, hf⟩ ↦ ⟨H, hH, hQP.ae_le hf⟩
@@ -122,9 +127,9 @@ theorem superhedgingPrices_eq_of_absolutelyContinuous (hPQ : P ≪ Q) (hQP : Q �
 
 /-! ### American claims -/
 
-/-- The superhedging prices of an American claim with discounted payoff process `Z`: the initial
-capitals from which some adapted holdings keep the wealth above the payoff at every date up to
-`T`, almost surely (Kevei, §5.2). -/
+/-- The superhedging prices of an American claim with discounted payoff process {lean}`Z`: the
+initial capitals from which some adapted holdings keep the wealth above the payoff at every date up
+to {lean}`T`, almost surely (Kevei, §5.2). -/
 def americanSuperhedgingPrices (P : Measure Ω) (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → Fin d → ℝ)
     (T : ℕ) (Z : ℕ → Ω → ℝ) : Set ℝ :=
   {a | ∃ H : ℕ → Ω → Fin d → ℝ, StronglyAdapted ℱ H ∧
@@ -185,7 +190,8 @@ theorem americanSuperhedgingPrices_congr_ae {Z W : ℕ → Ω → ℝ}
   (americanSuperhedgingPrices_anti fun t ht ↦ (hZW t ht).symm.le).antisymm
     (americanSuperhedgingPrices_anti fun t ht ↦ (hZW t ht).le)
 
-/-- An American superhedge almost surely under `P` is one almost surely under every `Q ≪ P`. -/
+/-- An American superhedge almost surely under {lean}`P` is one almost surely under every
+$`Q \ll P`. -/
 theorem americanSuperhedgingPrices_subset_of_absolutelyContinuous {Z : ℕ → Ω → ℝ}
     (hQP : Q ≪ P) :
     americanSuperhedgingPrices P ℱ X T Z ⊆ americanSuperhedgingPrices Q ℱ X T Z :=

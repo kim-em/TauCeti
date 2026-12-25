@@ -13,43 +13,50 @@ import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Modulus
 import TauCeti.Probability.Independence.CharacteristicFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-ball probabilities through the least common denominator
 
-Let `ξ k` be independent real random variables with a common law `μ` satisfying the
-concentration bound `μ (ball v 1) ≤ 1 - b` for every `v`, and let `a` be a nonzero real
-vector. If the essential least common denominator `LCD_{α,γ}(a)` of `a`
-(`TauCeti.leastCommonDenominator`) is at least `L > 0`, then for every `ε ≥ 0` and every `v`,
+Let $`\xi k` be independent real random variables with a common law $`\mu` satisfying the
+concentration bound $`\mu(\operatorname{ball}(v, 1)) \le 1 - b` for every $`v`, and let $`a` be a
+nonzero real vector. If the essential least common denominator
+$`\operatorname{LCD}_{\alpha,\gamma}(a)` of $`a` ({name}`TauCeti.leastCommonDenominator`) is at
+least $`L > 0`, then for every $`\varepsilon \ge 0` and every $`v`,
 
-`P (|∑ k, a k * ξ k - v| ≤ ε) ≤ 16 π (ε + L⁻¹) / (γ ‖a‖ √b) + 4 exp (1 - α² b / 2)`
+$`P(|\sum_k a(k) \xi(k) - v| \le \varepsilon) \le 16 \pi (\varepsilon + L^{-1}) / (\gamma \|a\| \sqrt{b}) + 4 \exp(1 - \alpha^2 b / 2)`
 
-(`iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator`).
-So the less arithmetic structure the coefficients have, the more spread out the weighted sum is:
-for `ε ≥ L⁻¹` the small-ball probability is at most of order `ε / (γ ‖a‖ √b)`, up to the error
-`exp (1 - α² b / 2)`, which is exponentially small in `n` for `α` of order `√n` when `b` is
-bounded below by a positive constant. For an incompressible unit vector `a`,
-`TauCeti.IsIncompressibleVector.ofReal_sqrt_div_two_le_leastCommonDenominator` provides `L` of
-order `√n`. Applied to the coordinates of a random vector against a unit normal of an independent
-random hyperplane, this is how Rudelson and Vershynin bound the distance from a random vector to
-a random hyperplane, the key step in their lower bound for the least singular value of a square
-random matrix.
+({forward (full := ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator)}`iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator`).
+So the less arithmetic structure the coefficients have, the more spread out the weighted sum is: for
+$`\varepsilon \ge L^{-1}` the small-ball probability is at most of order
+$`\varepsilon / (\gamma \|a\| \sqrt{b})`, up to the error $`\exp(1 - \alpha^2(b) / 2)`, which is
+exponentially small in $`n` for $`\alpha` of order $`\sqrt{n}` when $`b` is bounded below by a
+positive constant. For an incompressible unit vector $`a`,
+{name}`TauCeti.IsIncompressibleVector.ofReal_sqrt_div_two_le_leastCommonDenominator` provides $`L`
+of order $`\sqrt{n}`. Applied to the coordinates of a random vector against a unit normal of an
+independent random hyperplane, this is how Rudelson and Vershynin bound the distance from a random
+vector to a random hyperplane, the key step in their lower bound for the least singular value of a
+square random matrix.
 
 The proof combines Esseen's inequality
-(`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_integral_prod_norm_charFun`) with
-the conditioning bound `Finset.prod_norm_charFun_le_setAverage_exp`, applied on the set of
-`|w| ≥ 1`, which carries mass at least `b` for the symmetrized law of `μ`
-(`TauCeti.le_measureReal_map_sub_prod_setOf_le_abs`). For a fixed `w` with `|w| ≥ 1`, the
-frequencies `t` at which `∑ k, (1 - cos (a k * t * w))` is small bring the dilation
-`(t w / (2π)) • a` close to an integer point, and the recurrence bound
-`TauCeti.volume_setOf_mem_Icc_exists_norm_smul_sub_le_le` controls their measure through the LCD.
+({name}`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_integral_prod_norm_charFun`)
+with the conditioning bound {name}`Finset.prod_norm_charFun_le_setAverage_exp`, applied on the set
+of $`|w| \ge 1`, which carries mass at least $`b` for the symmetrized law of $`\mu`
+({name}`TauCeti.le_measureReal_map_sub_prod_setOf_le_abs`). For a fixed $`w` with $`|w| \ge 1`, the
+frequencies $`t` at which $`\sum_k (1 - \cos(a(k) t w))` is small bring the dilation
+$`(t w / (2\pi)) \cdot a` close to an integer point, and the recurrence bound
+{name}`TauCeti.volume_setOf_mem_Icc_exists_norm_smul_sub_le_le` controls their measure through the
+LCD.
 
 ## References
 
-* M. Rudelson and R. Vershynin, *Smallest singular value of a random rectangular matrix*,
-  Comm. Pure Appl. Math. 62 (2009), Theorem 3.3, here in dimension `m = 1` and with explicit
-  constants. Their condition `ε ≥ 1 / LCD_{α,γ}(a)` is replaced by the term `L⁻¹` of the bound,
-  and their concentration hypothesis on closed balls is weakened to open balls.
+* M. Rudelson and R. Vershynin, _Smallest singular value of a random rectangular matrix_, Comm. Pure
+  Appl. Math. 62 (2009), Theorem 3.3, here in dimension $`m = 1` and with explicit constants. Their
+  condition $`\varepsilon \ge 1 / \operatorname{LCD}_{\alpha,\gamma}(a)` is replaced by the term
+  $`L^{-1}` of the bound, and their concentration hypothesis on closed balls is weakened to open
+  balls.
 * O. Friedland and S. Sodin, *Bounds on the concentration function in terms of Diophantine
   approximation*, C. R. Math. Acad. Sci. Paris 345 (2007), 513–518. Rudelson and Vershynin follow
   an argument communicated to them by Friedland and Sodin, and so does the proof here.
@@ -64,9 +71,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {α γ L : ℝ} {a : EuclideanSpace ℝ ι}
 
-/-- For `1 ≤ |w|`, `c > 0` and `r < 2 c α²`, the frequencies `t ∈ (-ε⁻¹, ε⁻¹]` at which
-`c * ∑ k, (1 - cos (a k * t * w)) < r` form a set of measure at most
-`(4 / (ε L) + 2π) * (√(r / (2c)) / (γ ‖a‖))`, where `L > 0` is at most the LCD of `a`. -/
+/-- For $`1 \le |w|`, $`c > 0` and $`r < 2 c \alpha^2`, the frequencies
+$`t \in (-\varepsilon^{-1}, \varepsilon^{-1}]` at which $`c \sum_k (1 - \cos(a(k) t w)) < r` form a
+set of measure at most $`(4 / (\varepsilon L) + 2\pi) \cdot (\sqrt{r / (2c)} / (\gamma \|a\|))`,
+where $`L > 0` is at most the LCD of {lean}`a`. -/
 private theorem volume_setOf_mul_sum_one_sub_cos_lt_inter_Ioc_le {ε c w r : ℝ} (hL : 0 < L)
     (hγ : 0 < γ) (ha : a ≠ 0) (hLa : ENNReal.ofReal L ≤ leastCommonDenominator α γ a)
     (hε : 0 < ε) (hc : 0 < c) (hw : 1 ≤ |w|) (hα : 0 < α) (hrα : r < 2 * c * α ^ 2) :
@@ -124,9 +132,11 @@ private theorem volume_setOf_mul_sum_one_sub_cos_lt_inter_Ioc_le {ε c w r : ℝ
         div_le_iff₀ (by positivity)]
       nlinarith [pi_pos]
 
-/-- For `1 ≤ |w|` and `j + 1 < 2 c α²`, the frequencies `t ∈ (-ε⁻¹, ε⁻¹]` at which
-`c * ∑ k, (1 - cos (a k * t * w)) < j + 1` form a set of measure at most
-`(4 / (ε L) + 2π) / (γ ‖a‖ √(2c)) * (3 / 2) ^ j`, where `L > 0` is at most the LCD of `a`. -/
+/-- For $`1 \le |w|` and $`j + 1 < 2 c \alpha^2`, the frequencies
+$`t \in (-\varepsilon^{-1}, \varepsilon^{-1}]` at which $`c \sum_k (1 - \cos(a(k) t w)) < j + 1`
+form a set of measure at most
+$`(4 / (\varepsilon L) + 2\pi) / (\gamma \|a\| \sqrt{2c}) \cdot (3 / 2)^j`, where $`L > 0` is at
+most the LCD of {lean}`a`. -/
 private theorem measureReal_setOf_mul_sum_one_sub_cos_lt_inter_Ioc_le {ε c w : ℝ} (hL : 0 < L)
     (hγ : 0 < γ) (ha : a ≠ 0) (hLa : ENNReal.ofReal L ≤ leastCommonDenominator α γ a)
     (hε : 0 < ε) (hw : 1 ≤ |w|) (hα : 0 < α) {j : ℕ}
@@ -153,10 +163,10 @@ private theorem measureReal_setOf_mul_sum_one_sub_cos_lt_inter_Ioc_le {ε c w : 
     _ = (4 / (ε * L) + 2 * π) / (γ * ‖a‖ * √(2 * c)) * (3 / 2) ^ j := by
         field_simp
 
-/-- For `1 ≤ |w|` and `c > 0`, the integral over `t ∈ (-ε⁻¹, ε⁻¹]` of
-`exp (-(c * ∑ k, (1 - cos (a k * t * w))))` is at most
-`4 (4 / (ε L) + 2π) / (γ ‖a‖ √(2c)) + (2 / ε) exp (1 - c α²)`, where `L > 0` is at most the LCD of
-`a`. -/
+/-- For $`1 \le |w|` and $`c > 0`, the integral over $`t \in (-\varepsilon^{-1}, \varepsilon^{-1}]`
+of $`\exp(-(c \sum_k (1 - \cos(a(k) t w))))` is at most
+$`4 (4 / (\varepsilon L) + 2\pi) / (\gamma \|a\| \sqrt{2c}) + (2 / \varepsilon) \exp (1 - c \alpha^2)`,
+where $`L > 0` is at most the LCD of {lean}`a`. -/
 private theorem setIntegral_exp_neg_mul_sum_one_sub_cos_le {ε c w : ℝ} (hL : 0 < L)
     (hγ : 0 < γ) (ha : a ≠ 0) (hLa : ENNReal.ofReal L ≤ leastCommonDenominator α γ a)
     (hε : 0 < ε) (hc : 0 < c) (hw : 1 ≤ |w|) (hα : 0 < α) :
@@ -198,10 +208,12 @@ private theorem setIntegral_exp_neg_mul_sum_one_sub_cos_le {ε c w : ℝ} (hL : 
         exact (geom_sum_Ico_le_of_lt_one (by norm_num) (by norm_num)).trans_eq (by norm_num)
     _ = _ := by ring
 
-/-- Let `ρ` be the law of `x - y` under `μ ⊗ μ`, with `p = ρ {w | 1 ≤ |w|} > 0`. The integral of
-`∏ k, ‖charFun μ (a k * t)‖` over `t ∈ [-ε⁻¹, ε⁻¹]` is at most
-`4 (4 / (ε L) + 2π) / (γ ‖a‖ √p) + (2 / ε) exp (1 - (p / 2) α²)`, where `L > 0` is at most the LCD
-of `a`. -/
+/-- Let $`\rho` be the law of $`x - y` under $`\mu \otimes \mu`, with
+$`p = \rho(\{w \mid 1 \le |w|\}) > 0`. The integral of
+$`\prod_k \|\operatorname{charFun}(\mu, a(k) t)\|` over
+$`t \in [-\varepsilon^{-1}, \varepsilon^{-1}]` is at most
+$`4 (4 / (\varepsilon L) + 2\pi) / (\gamma \|a\| \sqrt{p}) + (2 / \varepsilon) \exp (1 - (p / 2) \alpha^2)`,
+where $`L > 0` is at most the LCD of {lean}`a`. -/
 private theorem intervalIntegral_prod_norm_charFun_le {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {ε : ℝ} (hL : 0 < L) (hγ : 0 < γ) (ha : a ≠ 0)
     (hLa : ENNReal.ofReal L ≤ leastCommonDenominator α γ a) (hε : 0 < ε) (hα : 0 < α)
@@ -244,8 +256,8 @@ private theorem intervalIntegral_prod_norm_charFun_le {μ : Measure ℝ} [IsProb
         simpa only [setAverage_eq, smul_eq_mul, p] using setAverage_const hρA (measure_ne_top ρ A) B
 
 /-- The small-ball bound of
-`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator`
-for `ε > 0`, `b > 0` and `α > 0`. -/
+{forward}`ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator`
+for $`\varepsilon > 0`, $`b > 0` and $`\alpha > 0`. -/
 private theorem measureReal_abs_sum_mul_sub_le_le_of_pos {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {ξ : ι → Ω → ℝ} {μ : Measure ℝ} (hξ : iIndepFun ξ P)
     (hμ : ∀ k, HasLaw (ξ k) μ P) {b : ℝ} (hb : ∀ v, μ.real (ball v 1) ≤ 1 - b)
@@ -296,11 +308,13 @@ open TauCeti
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
 
-/-- **Small-ball probabilities through the least common denominator** (Rudelson–Vershynin).
-Let `ξ k` be independent real random variables with a common law `μ` whose open balls of radius
-`1` have mass at most `1 - b`. If `L > 0` is at most the least common denominator
-`LCD_{α,γ}(a)` of a nonzero vector `a` with `γ > 0`, then for every `ε ≥ 0` and every `v`,
-`P (|∑ k, a k * ξ k - v| ≤ ε) ≤ 16 π (ε + L⁻¹) / (γ ‖a‖ √b) + 4 exp (1 - α² b / 2)`. -/
+/-- *Small-ball probabilities through the least common denominator* (Rudelson–Vershynin). Let
+$`\xi k` be independent real random variables with a common law {lean}`μ` whose open balls of radius
+$`1` have mass at most $`1 - b`. If $`L > 0` is at most the least common denominator
+$`\operatorname{LCD}_{\alpha,\gamma}(a)` of a nonzero vector {lean}`a` with $`\gamma > 0`, then for
+every $`\varepsilon \ge 0` and every {lean}`v`,
+$`P(|\sum_k a(k) \xi(k) - v| \le \varepsilon) \le 16 \pi (\varepsilon + L^{-1}) / (\gamma \|a\| \sqrt{b}) + 4 \exp(1 - \alpha^2 b / 2)`.
+-/
 theorem iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator
     {ξ : ι → Ω → ℝ} {μ : Measure ℝ} (hξ : iIndepFun ξ P) (hμ : ∀ k, HasLaw (ξ k) μ P) {b : ℝ}
     (hb : ∀ v, μ.real (ball v 1) ≤ 1 - b) {a : EuclideanSpace ℝ ι} (ha : a ≠ 0)
@@ -335,9 +349,9 @@ theorem iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDeno
           ring
   · exact measureReal_abs_sum_mul_sub_le_le_of_pos hξ hμ hb hb0 ha hγ hL hLa hα' v hε
 
-/-- A unit normal of least common denominator at least `L` gives a small-ball bound
+/-- A unit normal of least common denominator at least {lean}`L` gives a small-ball bound
 for the distance from a fixed subspace. The common law after doubling the coordinates
-has mass at most `1 - b` in every open unit ball. -/
+has mass at most $`1 - b` in every open unit ball. -/
 theorem iIndepFun.measureReal_infDist_lt_le_of_ofReal_le_leastCommonDenominator
     {ξ : ι → Ω → ℝ} {μ : Measure ℝ} (hξ : iIndepFun ξ P)
     (hμ : ∀ r, HasLaw (ξ r) μ P)

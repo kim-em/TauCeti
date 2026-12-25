@@ -11,6 +11,8 @@ import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import Mathlib.MeasureTheory.Function.LpSeminorm.Trim
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 
+set_option doc.verso true
+
 /-!
 # Simultaneous drift and diffusion approximation of holdings
 
@@ -18,25 +20,26 @@ A stock holding must be approximated in two different norms: absolute drift vari
 uses L¹, whereas diffusion energy uses L². Approximating the drift and diffusion
 coefficients independently does not produce a single sequence of trading holdings.
 
-Let the first measure on the predictable sigma-algebra be finite and the second finite on
-bounded predictable rectangles, both with a null initial-time slice `{0} ×ˢ univ`. Then every
-almost-everywhere predictable holding in L¹ of the first and L² of the second has one sequence
-of bounded finite-grid approximants converging in both norms. The measures may be mutually
-singular or vanish; in particular no lower bound on the volatility or drift is needed. Each
-trading height is known at the left endpoint, and every grid starts at zero.
+Let the first measure on the predictable sigma-algebra be finite and the second finite on bounded
+predictable rectangles, both with a null initial-time slice $`\{0\} \times \operatorname{univ}`.
+Then every almost-everywhere predictable holding in L¹ of the first and L² of the second has one
+sequence of bounded finite-grid approximants converging in both norms. The measures may be mutually
+singular or vanish; in particular no lower bound on the volatility or drift is needed. Each trading
+height is known at the left endpoint, and every grid starts at zero.
 
-The construction uses Mathlib's `SimpleFunc.approxOn` quantizations in both norms,
-followed by the existing predictable L² grid density theorem for the sum measure.
-It does not require the original holding to be square integrable for the drift measure.
-For stock trading, use absolute drift density for the first measure and squared
-diffusion density for the second. The base measure may live on any sigma-algebra containing
-the predictable one, such as the time-product sigma-algebra, so the coefficients need not be
-predictable. Finiteness of the drift measure is an expected-variation hypothesis; almost-sure
-local integrability alone requires a separate localization argument.
+The construction uses Mathlib's
+{name (full := MeasureTheory.SimpleFunc.approxOn)}`SimpleFunc.approxOn` quantizations in both norms,
+followed by the existing predictable L² grid density theorem for the sum measure. It does not
+require the original holding to be square integrable for the drift measure. For stock trading, use
+absolute drift density for the first measure and squared diffusion density for the second. The base
+measure may live on any sigma-algebra containing the predictable one, such as the time-product
+sigma-algebra, so the coefficients need not be predictable. Finiteness of the drift measure is an
+expected-variation hypothesis; almost-sure local integrability alone requires a separate
+localization argument.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 
@@ -52,10 +55,10 @@ namespace MeasureTheory.Filtration
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} (ℱ : Filtration ℝ≥0 mΩ)
 
 /-- One sequence of bounded elementary holdings converges simultaneously in predictable
-L¹ for a finite measure `μ` and in predictable L² for a measure `ν` finite on bounded
+L¹ for a finite measure {lean}`μ` and in predictable L² for a measure {lean}`ν` finite on bounded
 predictable rectangles, provided both measures have null initial-time slices. These are the
 distinct drift-variation and diffusion-energy topologies for stock holdings. The holding need
-only be almost-everywhere predictable, and no L² hypothesis for `μ` is imposed. -/
+only be almost-everywhere predictable, and no L² hypothesis for {lean}`μ` is imposed. -/
 theorem exists_seq_simpleHolding_tendsto_eLpNorm_one_two
     (μ ν : @Measure (ℝ≥0 × Ω) ℱ.predictable) [IsFiniteMeasure μ]
     (hνfin : ∀ t, ν (Ioc 0 t ×ˢ (univ : Set Ω)) ≠ ∞)
@@ -135,17 +138,17 @@ theorem exists_seq_simpleHolding_tendsto_eLpNorm_one_two
     htotal 1 μ le_rfl (by simp) hdrift (hH₁.ae_eq hHG.1) hHG.1,
     htotal 2 ν one_le_two (by simp) hdiff hG₂ hHG.2⟩
 
-/-- Approximate one stock holding simultaneously in its drift and diffusion gains
-coefficients `D` and `V`: the products `D * (holding - H)` tend to zero in L¹ and
-`V * (holding - H)` in L². The measure `ρ` may live on any sigma-algebra containing the
-predictable one, such as the time-product sigma-algebra, so `D` and `V` need only be
-`ρ`-almost-everywhere strongly measurable there; for instance `D = μ S` and `V = σ S` with
-progressive `μ, σ`. The holding `H` must be almost everywhere predictable for the trace of `ρ`
-on the predictable sigma-algebra, and the initial-time slice must be `ρ`-null. The drift
-coefficient and gains need L¹, the diffusion gains L², and the diffusion coefficient only L²
-on bounded predictable rectangles; no nonvanishing, boundedness or continuity assumption on
-the coefficients is needed. This is an approximation theorem, not a construction of the
-stochastic integral. -/
+/-- Approximate one stock holding simultaneously in its drift and diffusion gains coefficients
+{lean}`D` and {lean}`V`: the products $`D \cdot (\operatorname{holding} - H)` tend to zero in L¹ and
+$`V \cdot (\operatorname{holding} - H)` in L². The measure {lean}`ρ` may live on any sigma-algebra
+containing the predictable one, such as the time-product sigma-algebra, so {lean}`D` and {lean}`V`
+need only be {lean}`ρ`-almost-everywhere strongly measurable there; for instance $`D = \mu S` and
+$`V = \sigma S` with progressive $`\mu, \sigma`. The holding {lean}`H` must be almost everywhere
+predictable for the trace of {lean}`ρ` on the predictable sigma-algebra, and the initial-time slice
+must be {lean}`ρ`-null. The drift coefficient and gains need L¹, the diffusion gains L², and the
+diffusion coefficient only L² on bounded predictable rectangles; no nonvanishing, boundedness or
+continuity assumption on the coefficients is needed. This is an approximation theorem, not a
+construction of the stochastic integral. -/
 theorem exists_seq_simpleHolding_tendsto_eLpNorm_mul_one_two
     {m : MeasurableSpace (ℝ≥0 × Ω)} (hm : ℱ.predictable ≤ m) (ρ : @Measure (ℝ≥0 × Ω) m)
     (hρ₀ : ρ ({0} ×ˢ (univ : Set Ω)) = 0)
@@ -228,7 +231,7 @@ theorem exists_seq_simpleHolding_tendsto_eLpNorm_mul_one_two
 simultaneously in its drift and diffusion gains coefficients. The coefficients need only be
 almost-everywhere strongly measurable for the time-product sigma-algebra, as progressive
 coefficients are, while the holding need only be almost-everywhere predictable for
-`ℱ.predictableMeasure P T`. The drift coefficient and gains need L¹, and the diffusion
+{lean}`ℱ.predictableMeasure P T`. The drift coefficient and gains need L¹, and the diffusion
 coefficient and gains need L². -/
 theorem exists_seq_simpleHolding_tendsto_eLpNorm_mul_one_two_timeMeasure
     (P : Measure Ω) [SFinite P] (T : ℝ≥0)

@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.MeasureTheory.Function.LpSeminorm.Truncation
 import TauCeti.MeasureTheory.Integral.Lebesgue.Norm
 import TauCeti.MeasureTheory.Integral.Lebesgue.Subsequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation by bounded finite-grid holdings
@@ -35,7 +38,7 @@ The errors use nonnegative lower integrals, so infinite energies are not replace
 default-valued Bochner integrals. Neither nesting nor a common height bound is asserted.
 
 The pathwise construction uses value truncations, the expected-energy density theorem
-`MeasureTheory.Filtration.exists_simpleHolding_eLpNorm_sub_lt_timeMeasure`, and summably
+{forward}`MeasureTheory.Filtration.exists_simpleHolding_eLpNorm_sub_lt_timeMeasure`, and summably
 small expected approximation errors. Value truncation requires no stopping times.
 No Brownian motion, usual filtration conditions or path regularity is assumed. The grids
 start at zero; their last date need not equal the observation horizon. Approximation is
@@ -44,7 +47,7 @@ not constructions of stochastic integrals.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2 (in particular §3.2.D for pathwise-energy approximation).
 -/
 

@@ -9,50 +9,57 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import TauCeti.Probability.Gibbs.Potential.Coding
 import TauCeti.Data.Finset.Update
 import TauCeti.Probability.Moments.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conditional weak law on a coding set
 
-Let `Φ` be an admissible nearest-neighbour potential (`TauCeti.Potential.IsNearestNeighbour`) for
-a graph `G` on the sites, with an a priori measure `ρ` on the spin space, and let `μ` be a Gibbs
-measure of its specification (`TauCeti.Potential.gibbsSpecificationWith`). On a finite independent
-set `Λ` of `G` (a *coding set*), take for each site `i` a bounded measurable function `h i` of the
-spin at `i` and of the spins at its neighbours, centred under the single-site laws:
-`∫ h_i(y ω_{-i}) π_i(dy | ω) = 0` for every boundary condition `ω`. Then the sum
-`∑_{i ∈ Λ} h i` is at most of order `√#Λ` in probability, uniformly over the Gibbs probability
-measures:
+Let $`\Phi` be an admissible nearest-neighbour potential
+({name}`TauCeti.Potential.IsNearestNeighbour`) for a graph $`G` on the sites, with an a priori
+measure $`\rho` on the spin space, and let $`\mu` be a Gibbs measure of its specification
+({name}`TauCeti.Potential.gibbsSpecificationWith`). On a finite independent set $`\Lambda` of $`G`
+(a _coding set_), take for each site $`i` a bounded measurable function $`h(i)` of the spin at $`i`
+and of the spins at its neighbours, centred under the single-site laws:
+$`\int h_i(y\, \omega_{-i})\, \pi_i(dy \mid \omega) = 0` for every boundary condition $`\omega`.
+Then the sum $`\sum_{i \in \Lambda} h i` is at most of order $`\sqrt{\#\Lambda}` in probability,
+uniformly over the Gibbs probability measures:
 
-`μ {t ≤ |∑_{i ∈ Λ} h i|} ≤ #Λ M² / t²`,
+$`\mu\{t \le |\sum_{i \in \Lambda} h(i)|\} \le \#\Lambda M^2 / t^2`,
 
-where `M` bounds the `h i` (`TauCeti.Potential.measure_le_abs_sum_le_of_isGibbs`). So along coding
-sets whose size tends to infinity, the averages `#Λ⁻¹ ∑_{i ∈ Λ} h i` tend to `0` in probability
-under every Gibbs measure (`TauCeti.Potential.tendstoInMeasure_codingAverage`). No uniqueness of
-the Gibbs measure and no ergodicity is needed. This weak law is what makes the coding contrasts of
-Besag's coding estimator converge: when they are bounded, the centred log-likelihood ratios of the
-coding sites are such functions `h i`.
+where $`M` bounds the $`h(i)` ({forward}`TauCeti.Potential.measure_le_abs_sum_le_of_isGibbs`). So
+along coding sets whose size tends to infinity, the averages
+$`\#\Lambda^{-1} \sum_{i \in \Lambda} h(i)` tend to $`0` in probability under every Gibbs measure
+({forward}`TauCeti.Potential.tendstoInMeasure_codingAverage`). No uniqueness of the Gibbs measure
+and no ergodicity is needed. This weak law is what makes the coding contrasts of Besag's coding
+estimator converge: when they are bounded, the centred log-likelihood ratios of the coding sites are
+such functions $`h(i)`.
 
 The reason is conditional independence. By the coding lemma
-(`TauCeti.Potential.gibbsDistributionWith_eq_map_pi_of_isIndepSet`), given the configuration `ω` off
-`Λ` the spins in `Λ` are independent with their single-site laws. The neighbours of a site of `Λ`
-lie off `Λ`, so given `ω` each `h i` is a function of the spin at `i` alone, and the summands are
-independent, centred and bounded by `M`. Chebyshev's inequality bounds the conditional probability
-`γ_Λ({t ≤ |∑_{i ∈ Λ} h i|} | ω)` by `#Λ M² / t²` for every `ω`
-(`TauCeti.Potential.gibbsDistributionWith_le_abs_sum_le`), and the DLR equations integrate this
-uniform bound against `μ`.
+({name}`TauCeti.Potential.gibbsDistributionWith_eq_map_pi_of_isIndepSet`), given the configuration
+$`\omega` off $`\Lambda` the spins in $`\Lambda` are independent with their single-site laws. The
+neighbours of a site of $`\Lambda` lie off $`\Lambda`, so given $`\omega` each $`h(i)` is a function
+of the spin at $`i` alone, and the summands are independent, centred and bounded by $`M`.
+Chebyshev's inequality bounds the conditional probability
+$`\gamma_\Lambda(\{t \le |\sum_{i \in \Lambda} h(i)|\} \mid \omega)` by $`\#\Lambda M^2 / t^2` for
+every $`\omega` ({forward}`TauCeti.Potential.gibbsDistributionWith_le_abs_sum_le`), and the DLR
+equations integrate this uniform bound against $`\mu`.
 
 ## Main statements
 
-* `TauCeti.Potential.gibbsDistributionWith_le_abs_sum_le`: Chebyshev's inequality for the sum over
-  a coding set under the Gibbs distribution with any boundary condition.
-* `TauCeti.Potential.measure_le_abs_sum_le_of_isGibbs`: the same bound under a Gibbs measure.
-* `TauCeti.Potential.tendstoInMeasure_codingAverage`: the conditional weak law, for coding sets
-  `Λ_n` with `#Λ_n → ∞`.
-* `TauCeti.Potential.tendstoInMeasure_codingAverage_inter`: its form for the sites of one coding
-  set `C` in growing windows `D_n`, the averages over `C ∩ D_n`.
+* {forward}`TauCeti.Potential.gibbsDistributionWith_le_abs_sum_le`: Chebyshev's inequality for the
+  sum over a coding set under the Gibbs distribution with any boundary condition.
+* {forward}`TauCeti.Potential.measure_le_abs_sum_le_of_isGibbs`: the same bound under a Gibbs
+  measure.
+* {forward}`TauCeti.Potential.tendstoInMeasure_codingAverage`: the conditional weak law, for coding
+  sets $`\Lambda_n` with $`\#\Lambda_n \to \infty`.
+* {forward}`TauCeti.Potential.tendstoInMeasure_codingAverage_inter`: its form for the sites of one
+  coding set $`C` in growing windows $`D_n`, the averages over $`C \cap D_n`.
 
 ## References
 
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer (2010), §5.4.3, pp. 194–195,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer (2010), §5.4.3, pp. 194–195,
   and Appendix C.
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §6.1, p. 211.
@@ -71,11 +78,12 @@ variable {I E : Type*} [MeasurableSpace E] [DecidableEq I] [Countable I] {Φ : P
   (ρ : Measure E) [SigmaFinite ρ] [NeZero ρ] {G : SimpleGraph I} {Λ : Finset I}
   {h : I → (I → E) → ℝ} {M t : ℝ}
 
-/-- **Chebyshev's inequality on a coding set.** Let `Φ` be an admissible nearest-neighbour
-potential and `Λ` a finite independent set of the graph. For functions `h i`, `i ∈ Λ`, of the spin
-at `i` and its neighbours, bounded by `M` and centred under the single-site laws with boundary
-condition `ω`, the Gibbs distribution `γ_Λ(· | ω)` gives `|∑_{i ∈ Λ} h i| ≥ t > 0` probability at
-most `#Λ M² / t²`. -/
+/-- *Chebyshev's inequality on a coding set.* Let {lean}`Φ` be an admissible nearest-neighbour
+potential and {lean}`Λ` a finite independent set of the graph. For functions $`h(i)`,
+$`i \in \Lambda`, of the spin at $`i` and its neighbours, bounded by {lean}`M` and centred under the
+single-site laws with boundary condition {lean}`ω`, the Gibbs distribution
+$`\gamma_{\Lambda}(\cdot | \omega)` gives $`|\sum_{i \in \Lambda} h i| \ge t > 0` probability at
+most $`\#\Lambda M^2 / t^2`. -/
 theorem gibbsDistributionWith_le_abs_sum_le (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I))
     (hmeas : ∀ i ∈ Λ, Measurable (h i))
@@ -120,11 +128,13 @@ theorem gibbsDistributionWith_le_abs_sum_le (hΦ : Φ.IsAdmissible ρ)
 
 variable (Γ : Type*) [Group Γ] [MulAction Γ I] [TopologicalSpace E]
 
-/-- **Chebyshev's inequality on a coding set, under a Gibbs measure.** Let `Φ` be an admissible
-nearest-neighbour potential and `Λ` a finite independent set of the graph. For functions `h i`,
-`i ∈ Λ`, of the spin at `i` and its neighbours, bounded by `M` and centred under the single-site
-laws with every boundary condition, every Gibbs measure `μ` of `Φ` satisfies
-`μ {t ≤ |∑_{i ∈ Λ} h i|} ≤ #Λ M² / t² · μ(univ)` for `t > 0`. -/
+/-- *Chebyshev's inequality on a coding set, under a Gibbs measure.* Let {lean}`Φ` be an admissible
+nearest-neighbour potential and {lean}`Λ` a finite independent set of the graph. For functions
+$`h(i)`, $`i \in \Lambda`, of the spin at $`i` and its neighbours, bounded by {lean}`M` and centred
+under the single-site laws with every boundary condition, every Gibbs measure {lean}`μ` of {lean}`Φ`
+satisfies
+$`\mu\{t \le |\sum_{i \in \Lambda} h(i)|\} \le \#\Lambda M^2 / t^2 \cdot \mu(\operatorname{univ})`
+for $`t > 0`. -/
 theorem measure_le_abs_sum_le_of_isGibbs (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) (hΛ : G.IsIndepSet (Λ : Set I))
     (hmeas : ∀ i ∈ Λ, Measurable (h i))
@@ -144,11 +154,12 @@ theorem measure_le_abs_sum_le_of_isGibbs (hΦ : Φ.IsAdmissible ρ)
   exact gibbsDistributionWith_le_abs_sum_le ρ hΦ hnn hΛ hmeas hloc hbdd
     (fun i hi ↦ hmean i hi ω.val) ht
 
-/-- **The conditional weak law on coding sets.** Let `Φ` be an admissible nearest-neighbour
-potential and `μ` a finite Gibbs measure of `Φ`. Let `h i` be bounded measurable functions of the
-spin at `i` and its neighbours, centred under the single-site laws with every boundary condition.
-Along finite independent sets `Λ_n` of the graph with `#Λ_n → ∞`, the averages
-`#Λ_n⁻¹ ∑_{i ∈ Λ_n} h i` tend to `0` in `μ`-measure. -/
+/-- *The conditional weak law on coding sets.* Let {lean}`Φ` be an admissible nearest-neighbour
+potential and {lean}`μ` a finite Gibbs measure of {lean}`Φ`. Let $`h(i)` be bounded measurable
+functions of the spin at $`i` and its neighbours, centred under the single-site laws with every
+boundary condition. Along finite independent sets $`\Lambda_n` of the graph with
+$`\#\Lambda_n \to \infty`, the averages $`\#\Lambda_n^{-1} \sum_{i \in \Lambda_n} h(i)` tend to $`0`
+in {lean}`μ`-measure. -/
 theorem tendstoInMeasure_codingAverage (hΦ : Φ.IsAdmissible ρ) (hnn : Φ.IsNearestNeighbour G)
     {ι : Type*} {l : Filter ι} {Λ : ι → Finset I} (hΛ : ∀ n, G.IsIndepSet (Λ n : Set I))
     (hcard : Tendsto (fun n ↦ #(Λ n)) l atTop) (hmeas : ∀ i, Measurable (h i))
@@ -179,12 +190,12 @@ theorem tendstoInMeasure_codingAverage (hΦ : Φ.IsAdmissible ρ) (hnn : Φ.IsNe
   congr 2
   field_simp
 
-/-- **The conditional weak law for a coding set in growing windows.** Let `Φ` be an admissible
-nearest-neighbour potential, `μ` a finite Gibbs measure of `Φ`, and `C` an independent set of the
-graph. Let `h i` be bounded measurable functions of the spin at `i` and its neighbours, centred
-under the single-site laws with every boundary condition. For windows `D_n` with
-`#(C ∩ D_n) → ∞`, the averages of the `h i` over the coding sites `C ∩ D_n` tend to `0` in
-`μ`-measure. -/
+/-- *The conditional weak law for a coding set in growing windows.* Let {lean}`Φ` be an admissible
+nearest-neighbour potential, {lean}`μ` a finite Gibbs measure of {lean}`Φ`, and {lean}`C` an
+independent set of the graph. Let $`h(i)` be bounded measurable functions of the spin at $`i` and
+its neighbours, centred under the single-site laws with every boundary condition. For windows $`D_n`
+with $`\#(C \cap D_n) \to \infty`, the averages of the $`h(i)` over the coding sites $`C \cap D_n`
+tend to $`0` in {lean}`μ`-measure. -/
 theorem tendstoInMeasure_codingAverage_inter (hΦ : Φ.IsAdmissible ρ)
     (hnn : Φ.IsNearestNeighbour G) {C : Set I} [DecidablePred (· ∈ C)] (hC : G.IsIndepSet C)
     {ι : Type*} {l : Filter ι} {D : ι → Finset I}

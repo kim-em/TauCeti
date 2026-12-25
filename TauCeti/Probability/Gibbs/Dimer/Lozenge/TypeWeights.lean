@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.HexGraph
 public import TauCeti.Probability.Gibbs.Dimer.Specification
 
+set_option doc.verso true
+
 /-!
 # Lozenge type weights give the uniform dimer specification
 
@@ -22,8 +24,8 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- A lozenge type weight assigns `w k` to the dual of a lattice edge of direction
-`k`. -/
+/-- A lozenge type weight assigns $`w(k)` to the dual of a lattice edge of direction
+$`k`. -/
 noncomputable def lozengeTypeWeight (w : Fin 3 → ℝ) (e : hexGraph.edgeSet) : ℝ :=
   w (TriEdge.equivHexGraphEdgeSet.symm e).k
 
@@ -37,9 +39,9 @@ theorem lozengeTypeWeight_pos {w : Fin 3 → ℝ} (hw : ∀ k, 0 < w k) (e : hex
   hw _
 
 /-- Positive type weights on the full hexagonal graph are gauge equivalent to unit weights.
-At a face based at `(x,y)`, use `A^x B^y` times the third weight on white faces and its reciprocal
+At a face based at $`(x,y)`, use $`A^x B^y` times the third weight on white faces and its reciprocal
 without the third weight on black faces. The shifts of the face bases produce the weight ratios
-`B` for direction `0` and `A⁻¹` for direction `1`. -/
+$`B` for direction $`0` and $`A^{-1}` for direction $`1`. -/
 theorem exists_gaugeWeight_one_eq_lozengeTypeWeight {w : Fin 3 → ℝ} (hw : ∀ k, 0 < w k) :
     ∃ g : TriFace → ℝ, (∀ f, 0 < g f) ∧ hexGraph.gaugeWeight 1 g = lozengeTypeWeight w := by
   let A := w 2 / w 1

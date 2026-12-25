@@ -11,33 +11,40 @@ import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representation independence of elementary trading gains
 
 The elementary integral depends on the holding process, not on its finite-grid
 presentation. In fact, equality Lebesgue-almost everywhere in time suffices, path by
-path, for equality of the gains against **any** price path. Different grids, repeated
+path, for equality of the gains against *any* price path. Different grids, repeated
 dates and empty strategies are allowed. No continuity, variation, measurability or
 moment hypothesis on the price is needed.
 
-`simpleGains_congr_on_horizon_of_ae_eq` is the finite-horizon statement.
-`simpleGains_congr_of_ae_eq` gives equality at all times from time-a.e. equality on the whole
-line. The half-line forms `simpleGains_congr_of_ae_eq_nnvolume` and
-`simpleGains_congr_of_ae_eq_nnvolume_prod` give the same conclusions in nonnegative time.
-The product-measure forms turn time-product-a.e. equality into equality
-of the gain processes outside one common sample-null set, either on a finite horizon
-or at all times. Thus elementary gains
-respect the equivalence of integrands used in stochastic-integral completion.
+{forward (full := TauCeti.Finance.simpleGains_congr_on_horizon_of_ae_eq)}`simpleGains_congr_on_horizon_of_ae_eq`
+is the finite-horizon statement.
+{forward (full := TauCeti.Finance.simpleGains_congr_of_ae_eq)}`simpleGains_congr_of_ae_eq` gives
+equality at all times from time-a.e. equality on the whole line. The half-line forms
+{forward (full := TauCeti.Finance.simpleGains_congr_of_ae_eq_nnvolume)}`simpleGains_congr_of_ae_eq_nnvolume`
+and
+{forward (full := TauCeti.Finance.simpleGains_congr_of_ae_eq_nnvolume_prod)}`simpleGains_congr_of_ae_eq_nnvolume_prod`
+give the same conclusions in nonnegative time. The product-measure forms turn time-product-a.e.
+equality into equality of the gain processes outside one common sample-null set, either on a finite
+horizon or at all times. Thus elementary gains respect the equivalence of integrands used in
+stochastic-integral completion.
 
-The proof interpolates the finitely many sampled price values by a polynomial using
-Mathlib's `Lagrange.interpolate`. The existing `simpleGains_eq_integral` then reduces
-representation independence to congruence of ordinary Lebesgue integrals. The
-interpolating polynomial is only a proof device; the actual price need not be smooth.
+The proof interpolates the finitely many sampled price values by a polynomial using Mathlib's
+{name}`Lagrange.interpolate`. The existing
+{name (full := TauCeti.Finance.simpleGains_eq_integral)}`simpleGains_eq_integral` then reduces
+representation independence to congruence of ordinary Lebesgue integrals. The interpolating
+polynomial is only a proof device; the actual price need not be smooth.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, §3.2, for elementary predictable integrands and their integrals.
 -/
 
@@ -93,7 +100,7 @@ theorem simpleGains_congr_on_horizon_of_ae_eq {c t : ℝ}
   exact hab.mono fun u hu ↦ congrArg (· * p.derivative.eval u) hu
 
 /-- Time-a.e. equal simple holdings have identical gains at every time, against any price.
-The exceptional time set can depend on the fixed sample `ω`. -/
+The exceptional time set can depend on the fixed sample {lean}`ω`. -/
 theorem simpleGains_congr_of_ae_eq (hτ : MonotoneOn τ (Set.Iic n))
     (hρ : MonotoneOn ρ (Set.Iic m))
     (ω : Ω) (hab : (fun u ↦ simpleHolding τ n a u ω) =ᵐ[volume]

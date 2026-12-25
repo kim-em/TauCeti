@@ -8,51 +8,59 @@ module
 public import TauCeti.Probability.Quantile
 import Mathlib.Probability.Distributions.Bernoulli
 import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Value at Risk
 
-For a law `μ` on `ℝ` and a level `t`, the **Value at Risk** `valueAtRisk μ t` is minus the upper
-`t`-quantile of `μ`. Applied to the law `P.map X` of a position `X : Ω → ℝ` (a discounted payoff,
-larger is better) under a probability measure `P`, it is the least amount of cash that, added to
-`X`, brings the probability of a loss down to at most `t`.
+For a law $`\mu` on $`\mathbb{R}` and a level $`t`, the *Value at Risk*
+{forward_lean (ns := TauCeti.Finance)}`valueAtRisk μ t` is minus the upper $`t`-quantile of $`\mu`.
+Applied to the law $`P \circ X^{-1}` (the pushforward {name}`MeasureTheory.Measure.map`) of a
+position $`X : \Omega \to \mathbb{R}` (a discounted payoff, larger is better) under a probability
+measure $`P`, it is the least amount of cash that, added to $`X`,
+brings the probability of a loss down to at most $`t`.
 
 ## Main definitions
 
-* `TauCeti.Finance.valueAtRisk μ t`: minus the upper `t`-quantile of the law `μ`.
+* {forward_lean}`TauCeti.Finance.valueAtRisk μ t`: minus the upper $`t`-quantile of the law $`\mu`.
 
 ## Main results
 
-* `TauCeti.Finance.valueAtRisk_le_iff`, `TauCeti.Finance.lt_valueAtRisk_iff`: for a probability
-  law and a level `0 < t < 1`, `VaR_t(μ) ≤ m` exactly when `μ (-∞, -m) ≤ t`;
-  `TauCeti.Finance.valueAtRisk_of_neg` and `TauCeti.Finance.valueAtRisk_of_one_le` give the junk
-  value `0` at levels `t < 0` and `t ≥ 1`.
-* `TauCeti.Finance.integrableOn_valueAtRisk_Ioo_zero`: if the negative part of the law is
-  integrable, Value at Risk is integrable over the levels `0 < s < t` for every `t < 1`.
-* `TauCeti.Finance.valueAtRisk_monotone_cash_homogeneous`: for a probability measure `P` and a
-  level `0 < t < 1`, Value at Risk of the law of an almost everywhere measurable position is
+* {forward}`TauCeti.Finance.valueAtRisk_le_iff`, {forward}`TauCeti.Finance.lt_valueAtRisk_iff`: for
+  a probability law and a level $`0 < t < 1`, $`\operatorname{VaR}_t(\mu) \le m` exactly when
+  $`\mu (-\infty, -m) \le t`; {forward}`TauCeti.Finance.valueAtRisk_of_neg` and
+  {forward}`TauCeti.Finance.valueAtRisk_of_one_le` give the junk value $`0` at levels $`t < 0` and
+  $`t \ge 1`.
+* {forward}`TauCeti.Finance.integrableOn_valueAtRisk_Ioo_zero`: if the negative part of the law is
+  integrable, Value at Risk is integrable over the levels $`0 < s < t` for every $`t < 1`.
+* {forward}`TauCeti.Finance.valueAtRisk_monotone_cash_homogeneous`: for a probability measure $`P`
+  and a level $`0 < t < 1`, Value at Risk of the law of an almost everywhere measurable position is
   antitone for almost sure order, cash invariant and positively homogeneous; the three parts are
-  also `TauCeti.Finance.valueAtRisk_map_le_of_ae_le`, `TauCeti.Finance.valueAtRisk_map_add_const`
-  and `TauCeti.Finance.valueAtRisk_map_smul`, the first and the last for every level `t > 0`.
-* `TauCeti.Finance.valueAtRisk_map_eq_sInf`: at every level `t > 0`, `valueAtRisk (P.map X) t`
-  is the least `m` with `P[X + m < 0] ≤ t`.
-* `TauCeti.Finance.exists_valueAtRisk_add_gt`: Value at Risk is not subadditive. At every level
-  `0 < t < 1` two independent defaults on a four-point space have
-  `VaR_t(X) + VaR_t(Y) < VaR_t(X + Y)`.
+  also {forward}`TauCeti.Finance.valueAtRisk_map_le_of_ae_le`,
+  {forward}`TauCeti.Finance.valueAtRisk_map_add_const` and
+  {forward}`TauCeti.Finance.valueAtRisk_map_smul`, the first and the last for every level $`t > 0`.
+* {forward}`TauCeti.Finance.valueAtRisk_map_eq_sInf`: at every level $`t > 0`,
+  $`\operatorname{VaR}_t` of the law of $`X` under $`P` is the least $`m` with
+  $`P[X + m < 0] \le t`.
+* {forward}`TauCeti.Finance.exists_valueAtRisk_add_gt`: Value at Risk is not subadditive. At every
+  level $`0 < t < 1` two independent defaults on a four-point space have
+  $`\operatorname{VaR}_t(X) + \operatorname{VaR}_t(Y) < \operatorname{VaR}_t(X + Y)`.
 
-The upper quantile is the junk value `0` at levels `t < 0` and `t ≥ 1`, and at `t = 0` for a law
-whose support is unbounded below, so the monetary properties are stated at the levels
-`0 < t < 1`. For a position that is
-not almost everywhere measurable, `P.map X` is a junk Dirac measure, so the statements assume
-`AEMeasurable X P`.
+The upper quantile is the junk value $`0` at levels $`t < 0` and $`t \ge 1`, and at $`t = 0` for a
+law whose support is unbounded below, so the monetary properties are stated at the levels
+$`0 < t < 1`. For a position that is not almost everywhere measurable,
+{name}`MeasureTheory.Measure.map` $`X` of $`P` is a junk Dirac measure, so the statements assume
+{name}`AEMeasurable` $`X` $`P`.
 
 ## References
 
-* P. Artzner, F. Delbaen, J.-M. Eber, D. Heath, *Coherent measures of risk*, Math. Finance 9
+* P. Artzner, F. Delbaen, J.-M. Eber, D. Heath, _Coherent measures of risk_, Math. Finance 9
   (1999), 203–228, Definition 3.3 and §3.3.
-* C. Acerbi, D. Tasche, *On the coherence of expected shortfall*, J. Banking Finance 26 (2002),
+* C. Acerbi, D. Tasche, _On the coherence of expected shortfall_, J. Banking Finance 26 (2002),
   1487–1503, Definitions 2.1 and 2.2.
-* H. Föllmer, A. Schied, *Convex and coherent risk measures*, in Encyclopedia of Quantitative
+* H. Föllmer, A. Schied, _Convex and coherent risk measures_, in Encyclopedia of Quantitative
   Finance, Wiley, 2010, p. 3.
 -/
 
@@ -62,36 +70,36 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Finance
 
-/-- **Value at Risk** at level `t` of a law `μ` on `ℝ`: minus the upper `t`-quantile of `μ`.
-It is the junk value `0` at levels `t < 0` and `t ≥ 1`. -/
+/-- *Value at Risk* at level {lean}`t` of a law {lean}`μ` on $`\mathbb{R}`: minus the upper
+{lean}`t`-quantile of {lean}`μ`. It is the junk value $`0` at levels $`t < 0` and $`t \ge 1`. -/
 noncomputable def valueAtRisk (μ : Measure ℝ) (t : ℝ) : ℝ :=
   -μ.upperQuantile t
 
-/-- Unfolding `valueAtRisk`. -/
+/-- Unfolding {name}`valueAtRisk`. -/
 theorem valueAtRisk_def (μ : Measure ℝ) (t : ℝ) : valueAtRisk μ t = -μ.upperQuantile t := by
   rw [valueAtRisk]
 
-/-- Value at Risk is the junk value `0` at levels `t < 0`. -/
+/-- Value at Risk is the junk value $`0` at levels $`t < 0`. -/
 theorem valueAtRisk_of_neg (μ : Measure ℝ) {t : ℝ} (ht : t < 0) : valueAtRisk μ t = 0 := by
   rw [valueAtRisk_def, Measure.upperQuantile_of_neg μ ht, neg_zero]
 
-/-- Value at Risk is the junk value `0` at levels `t ≥ 1`. -/
+/-- Value at Risk is the junk value $`0` at levels $`t \ge 1`. -/
 theorem valueAtRisk_of_one_le (μ : Measure ℝ) {t : ℝ} (ht : 1 ≤ t) : valueAtRisk μ t = 0 := by
   rw [valueAtRisk_def, Measure.upperQuantile_of_one_le μ ht, neg_zero]
 
-/-- For a probability law `μ` and a level `0 < t < 1`, `VaR_t(μ) ≤ m` exactly when
-`μ (-∞, -m) ≤ t`. -/
+/-- For a probability law {lean}`μ` and a level $`0 < t < 1`, $`\operatorname{VaR}_t(\mu) \le m`
+exactly when $`\mu (-\infty, -m) \le t`. -/
 theorem valueAtRisk_le_iff (μ : Measure ℝ) [IsProbabilityMeasure μ] {t : ℝ} (h0 : 0 < t)
     (h1 : t < 1) {m : ℝ} : valueAtRisk μ t ≤ m ↔ μ.real (Iio (-m)) ≤ t := by
   rw [valueAtRisk_def, neg_le, Measure.le_upperQuantile_iff μ h0 h1]
 
-/-- For a probability law `μ` and a level `0 < t < 1`, `m < VaR_t(μ)` exactly when
-`t < μ (-∞, -m)`. -/
+/-- For a probability law {lean}`μ` and a level $`0 < t < 1`, $`m < \operatorname{VaR}_t(\mu)`
+exactly when $`t < \mu (-\infty, -m)`. -/
 theorem lt_valueAtRisk_iff (μ : Measure ℝ) [IsProbabilityMeasure μ] {t : ℝ} (h0 : 0 < t)
     (h1 : t < 1) {m : ℝ} : m < valueAtRisk μ t ↔ t < μ.real (Iio (-m)) := by
   rw [valueAtRisk_def, lt_neg, Measure.upperQuantile_lt_iff μ h0 h1]
 
-/-- Value at Risk is antitone in the level on `(0, 1)`. -/
+/-- Value at Risk is antitone in the level on $`(0, 1)`. -/
 theorem antitoneOn_valueAtRisk (μ : Measure ℝ) : AntitoneOn (valueAtRisk μ) (Ioo 0 1) := by
   rw [funext (valueAtRisk_def μ)]
   exact (Measure.monotoneOn_upperQuantile μ).neg
@@ -103,7 +111,7 @@ theorem measurable_valueAtRisk (μ : Measure ℝ) : Measurable (valueAtRisk μ) 
   exact (Measure.measurable_upperQuantile μ).neg
 
 /-- If the negative part of a probability law is integrable, Value at Risk is integrable over the
-levels `0 < s < t` for every `t < 1`. -/
+levels $`0 < s < t` for every $`t < 1`. -/
 theorem integrableOn_valueAtRisk_Ioo_zero (μ : Measure ℝ) [IsZeroOrProbabilityMeasure μ] {t : ℝ}
     (hμ : Integrable (fun x : ℝ ↦ max (-x) 0) μ) (h1 : t < 1) :
     IntegrableOn (valueAtRisk μ) (Ioo 0 t) := by
@@ -115,8 +123,9 @@ theorem integrableOn_valueAtRisk_Ioo_zero (μ : Measure ℝ) [IsZeroOrProbabilit
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {t : ℝ} {X Y : Ω → ℝ}
 
-/-- Value at Risk is antitone for almost sure order: if `X ≤ Y` almost surely, then
-`VaR_t(Y) ≤ VaR_t(X)` at every level `t > 0` (at `t ≥ 1` both sides are the junk value `0`). -/
+/-- Value at Risk is antitone for almost sure order: if $`X \le Y` almost surely, then
+$`\operatorname{VaR}_t(Y) \le \operatorname{VaR}_t(X)` at every level $`t > 0` (at $`t \ge 1` both
+sides are the junk value $`0`). -/
 theorem valueAtRisk_map_le_of_ae_le [IsZeroOrProbabilityMeasure P] (h0 : 0 < t)
     (hX : AEMeasurable X P) (hY : AEMeasurable Y P) (h : X ≤ᵐ[P] Y) :
     valueAtRisk (P.map Y) t ≤ valueAtRisk (P.map X) t := by
@@ -133,7 +142,8 @@ theorem valueAtRisk_map_le_of_ae_le [IsZeroOrProbabilityMeasure P] (h0 : 0 < t)
   exact ENNReal.toReal_mono (measure_ne_top _ _)
     (measure_mono_ae (h.mono fun ω hω hy => lt_of_le_of_lt hω hy))
 
-/-- Value at Risk is cash invariant: `VaR_t(X + m) = VaR_t(X) - m` at every level `0 < t < 1`. -/
+/-- Value at Risk is cash invariant: $`\operatorname{VaR}_t(X + m) = \operatorname{VaR}_t(X) - m` at
+every level $`0 < t < 1`. -/
 theorem valueAtRisk_map_add_const [IsProbabilityMeasure P] (h0 : 0 < t) (h1 : t < 1)
     (hX : AEMeasurable X P) (m : ℝ) :
     valueAtRisk (P.map (X + Function.const Ω m)) t = valueAtRisk (P.map X) t - m := by
@@ -143,8 +153,9 @@ theorem valueAtRisk_map_add_const [IsProbabilityMeasure P] (h0 : 0 < t) (h1 : t 
     (fun _ _ h ↦ add_le_add_left h m) (continuous_add_const m) h0 h1]
   ring
 
-/-- Value at Risk is positively homogeneous: `VaR_t(c X) = c VaR_t(X)` for `c ≥ 0` at every level
-`t > 0` (at `t ≥ 1` both sides are the junk value `0`). -/
+/-- Value at Risk is positively homogeneous:
+$`\operatorname{VaR}_t(c X) = c \operatorname{VaR}_t(X)` for $`c \ge 0` at every level $`t > 0` (at
+$`t \ge 1` both sides are the junk value $`0`). -/
 theorem valueAtRisk_map_smul [IsProbabilityMeasure P] (h0 : 0 < t) (hX : AEMeasurable X P)
     {c : ℝ} (hc : 0 ≤ c) : valueAtRisk (P.map (c • X)) t = c * valueAtRisk (P.map X) t := by
   rcases lt_or_ge t 1 with h1 | h1
@@ -155,7 +166,7 @@ theorem valueAtRisk_map_smul [IsProbabilityMeasure P] (h0 : 0 < t) (hX : AEMeasu
   rw [valueAtRisk_def, valueAtRisk_def, hmap, Measure.upperQuantile_map_const_mul hc h0 h1,
     mul_neg]
 
-/-- On any probability space and at every level `0 < t < 1`, Value at Risk of the law of an
+/-- On any probability space and at every level $`0 < t < 1`, Value at Risk of the law of an
 almost everywhere measurable position is antitone for almost sure order, cash invariant and
 positively homogeneous. -/
 theorem valueAtRisk_monotone_cash_homogeneous (P : Measure Ω) [IsProbabilityMeasure P]
@@ -170,9 +181,9 @@ theorem valueAtRisk_monotone_cash_homogeneous (P : Measure Ω) [IsProbabilityMea
     fun _ hX m ↦ valueAtRisk_map_add_const h0 h1 hX m,
     fun _ hX _ hc ↦ valueAtRisk_map_smul h0 hX hc⟩
 
-/-- At every level `t > 0`, Value at Risk of the law of an almost everywhere measurable position
-`X` is the least constant `m` with `P[X + m < 0] ≤ t` (at `t ≥ 1` both sides are the junk
-value `0`). -/
+/-- At every level $`t > 0`, Value at Risk of the law of an almost everywhere measurable position
+{lean}`X` is the least constant $`m` with $`P[X + m < 0] \le t` (at $`t \ge 1` both sides are the
+junk value $`0`). -/
 theorem valueAtRisk_map_eq_sInf [IsProbabilityMeasure P] (h0 : 0 < t) (hX : AEMeasurable X P) :
     valueAtRisk (P.map X) t = sInf {m : ℝ | P.real {ω | X ω + m < 0} ≤ t} := by
   rcases lt_or_ge t 1 with h1 | h1
@@ -191,10 +202,10 @@ theorem valueAtRisk_map_eq_sInf [IsProbabilityMeasure P] (h0 : 0 < t) (hX : AEMe
 
 /-! ### Value at Risk is not subadditive -/
 
-/-- **Value at Risk is not subadditive**: at every level `0 < t < 1` there are a probability
+/-- *Value at Risk is not subadditive*: at every level $`0 < t < 1` there are a probability
 measure on a four-point space and two positions whose sum has larger Value at Risk than the sum
-of their Values at Risk. The positions are two independent defaults, each losing `1` with
-probability `t`: each alone has Value at Risk `0`, and their sum has Value at Risk `1`. -/
+of their Values at Risk. The positions are two independent defaults, each losing $`1` with
+probability {lean}`t`: each alone has Value at Risk $`0`, and their sum has Value at Risk $`1`. -/
 theorem exists_valueAtRisk_add_gt {t : ℝ} (h0 : 0 < t) (h1 : t < 1) :
     ∃ (P : Measure (Fin 2 × Fin 2)) (_ : IsProbabilityMeasure P) (X Y : Fin 2 × Fin 2 → ℝ),
       valueAtRisk (P.map X) t + valueAtRisk (P.map Y) t < valueAtRisk (P.map (X + Y)) t := by

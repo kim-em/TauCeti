@@ -11,39 +11,46 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Probability.Independence.InfinitePi
 import TauCeti.Probability.CentralLimitTheorem.Lindeberg
 import TauCeti.Probability.Independence.BorelCantelli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov's three-series theorem
 
 For independent real random variables, almost sure convergence can be tested using only the
-probabilities of large terms and the first two moments of the remaining terms. The series of
-means is tested in the given order, so conditionally convergent deterministic series are included.
-The cutoff `Real.truncate c` from `TauCeti.Data.Real.Truncation` keeps observations in the
-closed interval `[-c, c]` and replaces all others with zero.
+probabilities of large terms and the first two moments of the remaining terms. The series of means
+is tested in the given order, so conditionally convergent deterministic series are included. The
+cutoff {forward_lean}`Real.truncate c` from {module}`TauCeti.Data.Real.Truncation` keeps
+observations in the closed interval $`[-c, c]` and replaces all others with zero.
 
 The key to necessity is the bounded-summand central limit theorem
-`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le`. If the variance
-sum diverged, the centred sums divided by their standard deviations would approach the standard
-Gaussian in law. But the uncentred sums with the same scaling tend to zero almost surely.
+{name}`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le`. If the
+variance sum diverged, the centred sums divided by their standard deviations would approach the
+standard Gaussian in law. But the uncentred sums with the same scaling tend to zero almost surely.
 The resulting Gaussian limit for a sequence of constants is impossible.
 
 ## Main results
 
-* `summable_variance_of_ae_exists_tendsto_partialSum` shows that almost sure convergence
-  forces summability of the variances when the centred summands are uniformly bounded.
-* `ae_exists_tendsto_partialSum_iff_of_abs_le` gives the two-series criterion for uniformly
-  bounded summands.
-* `ThreeSeries X c μ` requires summable exceedance probabilities, convergence of the series
-  of truncated means in order, and summable variances of the truncated variables.
-* `ae_exists_tendsto_partialSum_iff_threeSeries` characterizes almost sure convergence by
-  `ThreeSeries X c μ` for any positive `c`.
-* `threeSeries_iff_threeSeries`: the three conditions are independent of the positive truncation
-  level, even without independence of the summands.
+* {forward (full := TauCeti.Probability.summable_variance_of_ae_exists_tendsto_partialSum)}`summable_variance_of_ae_exists_tendsto_partialSum`
+  shows that almost sure convergence forces summability of the variances when the centred summands
+  are uniformly bounded.
+* {forward (full := TauCeti.Probability.ae_exists_tendsto_partialSum_iff_of_abs_le)}`ae_exists_tendsto_partialSum_iff_of_abs_le`
+  gives the two-series criterion for uniformly bounded summands.
+* {forward_lean (ns := TauCeti.Probability)}`ThreeSeries X c μ` requires summable exceedance
+  probabilities, convergence of the series of truncated means in order, and summable variances of
+  the truncated variables.
+* {forward (full := TauCeti.Probability.ae_exists_tendsto_partialSum_iff_threeSeries)}`ae_exists_tendsto_partialSum_iff_threeSeries`
+  characterizes almost sure convergence by
+  {forward_lean (ns := TauCeti.Probability)}`ThreeSeries X c μ` for any positive $`c`.
+* {forward (full := TauCeti.Probability.threeSeries_iff_threeSeries)}`threeSeries_iff_threeSeries`:
+  the three conditions are independent of the positive truncation level, even without independence
+  of the summands.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Theorem 2.5.8 and Example 3.4.12.
-* N. Moshayedi, *Lectures on Probability Theory*, arXiv:2010.16280, Theorem 8.14.
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Theorem 2.5.8 and Example 3.4.12.
+* N. Moshayedi, _Lectures on Probability Theory_, arXiv:2010.16280, Theorem 8.14.
 -/
 
 public section
@@ -95,7 +102,7 @@ theorem summable_variance_of_ae_exists_tendsto_partialSum (X : ℕ → Ω → �
         Complex.norm_exp_ofReal_mul_I])
   norm_num [charFun_gaussianReal, Complex.norm_exp, Real.exp_eq_one_iff] at heq
 
-/-- **Two-series criterion for bounded summands.** A series of uniformly bounded independent
+/-- *Two-series criterion for bounded summands.* A series of uniformly bounded independent
 real random variables converges almost surely exactly when the means have convergent partial
 sums and the variances are summable. -/
 theorem ae_exists_tendsto_partialSum_iff_of_abs_le (X : ℕ → Ω → ℝ)
@@ -124,21 +131,21 @@ theorem ae_exists_tendsto_partialSum_iff_of_abs_le (X : ℕ → Ω → ℝ)
 
 open Real (truncate measurable_truncate abs_truncate_le truncate_of_abs_le)
 
-/-- Kolmogorov's three conditions at level `c`. The means of the truncated variables are
+/-- Kolmogorov's three conditions at level {lean}`c`. The means of the truncated variables are
 summed in order, whereas both the probabilities and the variances are nonnegative. -/
 def ThreeSeries (X : ℕ → Ω → ℝ) (c : ℝ) (μ : Measure Ω) : Prop :=
   (Summable fun i ↦ μ.real {ω | c < |X i ω|}) ∧
     (∃ m, Tendsto (fun n ↦ ∑ i ∈ range n, ∫ ω, truncate c (X i ω) ∂μ) atTop (𝓝 m)) ∧
       Summable fun i ↦ variance (fun ω ↦ truncate c (X i ω)) μ
 
-/-- The three numerical tests for convergence at level `c`. -/
+/-- The three numerical tests for convergence at level {lean}`c`. -/
 theorem threeSeries_iff {X : ℕ → Ω → ℝ} {c : ℝ} :
     ThreeSeries X c μ ↔
       (Summable fun i ↦ μ.real {ω | c < |X i ω|}) ∧
         (∃ m, Tendsto (fun n ↦ ∑ i ∈ range n, ∫ ω, truncate c (X i ω) ∂μ) atTop (𝓝 m)) ∧
           Summable fun i ↦ variance (fun ω ↦ truncate c (X i ω)) μ := Iff.rfl
 
-/-- **Kolmogorov's three-series theorem.** A series of independent real random variables
+/-- *Kolmogorov's three-series theorem.* A series of independent real random variables
 converges almost surely if and only if the three conditions hold at the given positive level.
 No moments of the original summands are required. -/
 theorem ae_exists_tendsto_partialSum_iff_threeSeries (X : ℕ → Ω → ℝ)
@@ -184,7 +191,7 @@ private theorem threeSeries_iff_map {X : ℕ → Ω → ℝ} (hX : ∀ i, AEMeas
     Set.preimage_ofPred_eq]
 
 /-- Kolmogorov's three conditions hold at one positive level if and only if they hold at any other
-positive level. Independence is not needed: the conditions only depend on the laws of the `X i`,
+positive level. Independence is not needed: the conditions only depend on the laws of the $`X(i)`,
 which independent coordinates on a product space realize. -/
 theorem threeSeries_iff_threeSeries [IsProbabilityMeasure μ] (X : ℕ → Ω → ℝ)
     (hX : ∀ i, AEMeasurable (X i) μ) {c d : ℝ} (hc : 0 < c) (hd : 0 < d) :

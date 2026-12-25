@@ -9,69 +9,78 @@ public import TauCeti.Probability.Finance.BlackScholes.Basic
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Probability.Distributions.Gaussian.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Black–Scholes Greeks and the Black–Scholes equation
 
 This file differentiates the closed-form Black–Scholes prices
-`C = s Φ(d₊) - K e^{-rτ} Φ(d₋)` and `P = K e^{-rτ} Φ(-d₋) - s Φ(-d₊)` of
-`TauCeti.Probability.Finance.BlackScholes.Basic` in the spot `s`, the remaining maturity `τ` and
-the volatility `σ`, and shows that both prices solve the Black–Scholes equation. Here `Φ` is the
-standard Gaussian cdf and `φ = gaussianPDFReal 0 1` its density.
+$`C = s \Phi(d_+) - K e^{-r\tau} \Phi(d_-)` and $`P = K e^{-r\tau} \Phi(-d_-) - s \Phi(-d_+)` of
+{module}`TauCeti.Probability.Finance.BlackScholes.Basic` in the spot $`s`, the remaining maturity
+$`\tau` and the volatility $`\sigma`, and shows that both prices solve the Black–Scholes equation.
+Here $`\Phi` is the standard Gaussian cdf and $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` its
+density.
 
-Everything rests on the identity `s φ(d₊) = K e^{-rτ} φ(d₋)`
-(`TauCeti.BlackScholes.mul_gaussianPDFReal_dPlus`, proved with the formulas), which says that
-the terms produced by differentiating `d₊` and `d₋` cancel. With it the Greeks of the call are
+Everything rests on the identity $`s \varphi(d_+) = K e^{-r\tau} \varphi(d_-)`
+({name}`TauCeti.BlackScholes.mul_gaussianPDFReal_dPlus`, proved with the formulas), which says that
+the terms produced by differentiating $`d_+` and $`d_-` cancel. With it the Greeks of the call are
 
-* delta `∂C/∂s = Φ(d₊)`, which lies in `(0, 1)`;
-* gamma `∂²C/∂s² = φ(d₊) / (s σ √τ)`, positive for `σ > 0`;
-* `∂C/∂τ = s φ(d₊) σ / (2 √τ) + r K e^{-rτ} Φ(d₋)`;
-* vega `∂C/∂σ = s φ(d₊) √τ`, which is positive.
+* delta $`\partial C/\partial s = \Phi(d_+)`, which lies in $`(0, 1)`;
+* gamma $`\partial^2 C/\partial s^2 = \varphi(d_+) / (s \sigma \sqrt{\tau})`, positive for
+  $`\sigma > 0`;
+* $`\partial C/\partial\tau = s \varphi(d_+) \sigma / (2 \sqrt{\tau}) + r K e^{-r\tau} \Phi(d_-)`;
+* vega $`\partial C/\partial\sigma = s \varphi(d_+) \sqrt{\tau}`, which is positive.
 
-The put has delta `-Φ(-d₊) ∈ (-1, 0)`, the same gamma and vega, and
-`∂P/∂τ = s φ(d₊) σ / (2 √τ) - r K e^{-rτ} Φ(-d₋)`.
+The put has delta $`-\Phi(-d_+) \in (-1, 0)`, the same gamma and vega, and
+$`\partial P/\partial\tau = s \varphi(d_+) \sigma / (2 \sqrt{\tau}) - r K e^{-r\tau} \Phi(-d_-)`.
 
-In calendar time `t = T - τ` both `V(s, t) = C(s, T - t)` and `V(s, t) = P(s, T - t)` satisfy
+In calendar time $`t = T - \tau` both $`V(s, t) = C(s, T - t)` and $`V(s, t) = P(s, T - t)` satisfy
 
-`∂V/∂t + σ² s² / 2 ∂²V/∂s² + r (s ∂V/∂s - V) = 0`
+$`\partial V/\partial t + \sigma^2 s^2 / 2 \, \partial^2 V/\partial s^2 + r (s \, \partial V/\partial s - V) = 0`
 
-for `s > 0` and `t ≠ T`: the Black–Scholes residual `TauCeti.BlackScholes.residual` vanishes
-(`TauCeti.BlackScholes.callPrice_pde`, `TauCeti.BlackScholes.putPrice_pde`). The formulas for
-the derivatives need `σ ≠ 0` and the signs of gamma need `σ > 0`. The equation holds for every
-`σ`: without a diffusion term (`σ √τ = 0`, that is `σ = 0` or `τ ≤ 0`) the closed-form formulas
-reduce, through Lean's conventions `x / 0 = 0` and `√τ = 0` for `τ ≤ 0`, to
-`(s - K e^{-rτ}) / 2` and `(K e^{-rτ} - s) / 2`
-(`TauCeti.BlackScholes.callPrice_of_mul_sqrt_eq_zero`,
-`TauCeti.BlackScholes.putPrice_of_mul_sqrt_eq_zero`), which satisfy
-`∂V/∂t + r (s ∂V/∂s - V) = 0`. So the equation also holds past the expiry, `t > T`; for `σ ≠ 0`
-the formulas generally jump at `t = T`, where the equation can fail, so
-`TauCeti.BlackScholes.callPrice_pde` and `TauCeti.BlackScholes.putPrice_pde` exclude `t = T`.
+for $`s > 0` and $`t \ne T`: the Black–Scholes residual {forward}`TauCeti.BlackScholes.residual`
+vanishes ({forward}`TauCeti.BlackScholes.callPrice_pde`,
+{forward}`TauCeti.BlackScholes.putPrice_pde`). The formulas for the derivatives need $`\sigma \ne 0`
+and the signs of gamma need $`\sigma > 0`. The equation holds for every $`\sigma`: without a
+diffusion term ($`\sigma \sqrt{\tau} = 0`, that is $`\sigma = 0` or $`\tau \le 0`) the closed-form
+formulas reduce, through Lean's conventions $`x / 0 = 0` and $`\sqrt{\tau} = 0` for $`\tau \le 0`,
+to $`(s - K e^{-r\tau}) / 2` and $`(K e^{-r\tau} - s) / 2`
+({name}`TauCeti.BlackScholes.callPrice_of_mul_sqrt_eq_zero`,
+{name}`TauCeti.BlackScholes.putPrice_of_mul_sqrt_eq_zero`), which satisfy
+$`\partial V/\partial t + r (s \partial V/\partial s - V) = 0`. So the equation also holds past the
+expiry, $`t > T`; for $`\sigma \ne 0` the formulas generally jump at $`t = T`, where the equation
+can fail, so {forward}`TauCeti.BlackScholes.callPrice_pde` and
+{forward}`TauCeti.BlackScholes.putPrice_pde` exclude $`t = T`.
 
 ## Main declarations
 
-* `TauCeti.BlackScholes.hasDerivAt_callPrice_spot` — the call delta.
-* `TauCeti.BlackScholes.hasDerivAt_deriv_callPrice_spot` — the call gamma.
-* `TauCeti.BlackScholes.hasDerivAt_callPrice_maturity` — the derivative of the call in `τ`.
-* `TauCeti.BlackScholes.hasDerivAt_callPrice_volatility` — the call vega.
-* `TauCeti.BlackScholes.deriv_callPrice_spot_mem_Ioo` — `0 < ∂C/∂s < 1`.
-* `TauCeti.BlackScholes.deriv_callPrice_spot_of_mul_sqrt_eq_zero`,
-  `TauCeti.BlackScholes.deriv_deriv_callPrice_spot_of_mul_sqrt_eq_zero` — without a diffusion
-  term (`σ √τ = 0`, for instance at `σ = 0`) the call formula has delta `1 / 2` and gamma `0`.
-* `TauCeti.BlackScholes.deriv_callPrice_spot_strike_zero`,
-  `TauCeti.BlackScholes.deriv_deriv_callPrice_spot_strike_zero` — at `K = 0` the call formula is
-  linear in the spot, with constant delta and gamma `0`.
-* The corresponding `putPrice` statements.
-* `TauCeti.BlackScholes.abs_callPrice_sub_callPrice_le` — the call is `1`-Lipschitz in the spot
-  on `s > 0` (for `τ > 0`, `σ ≠ 0`, `K > 0`).
-* `TauCeti.BlackScholes.residual` — the Black–Scholes residual.
-* `TauCeti.BlackScholes.callPrice_pde`, `TauCeti.BlackScholes.putPrice_pde` — the Black–Scholes
-  equation.
+* {forward}`TauCeti.BlackScholes.hasDerivAt_callPrice_spot` — the call delta.
+* {forward}`TauCeti.BlackScholes.hasDerivAt_deriv_callPrice_spot` — the call gamma.
+* {forward}`TauCeti.BlackScholes.hasDerivAt_callPrice_maturity` — the derivative of the call in
+  $`\tau`.
+* {forward}`TauCeti.BlackScholes.hasDerivAt_callPrice_volatility` — the call vega.
+* {forward}`TauCeti.BlackScholes.deriv_callPrice_spot_mem_Ioo` — $`0 < \partial C/\partial s < 1`.
+* {forward}`TauCeti.BlackScholes.deriv_callPrice_spot_of_mul_sqrt_eq_zero`,
+  {forward}`TauCeti.BlackScholes.deriv_deriv_callPrice_spot_of_mul_sqrt_eq_zero` — without a
+  diffusion term ($`\sigma \sqrt{\tau} = 0`, for instance at $`\sigma = 0`) the call formula has
+  delta $`1 / 2` and gamma $`0`.
+* {forward}`TauCeti.BlackScholes.deriv_callPrice_spot_strike_zero`,
+  {forward}`TauCeti.BlackScholes.deriv_deriv_callPrice_spot_strike_zero` — at $`K = 0` the call
+  formula is linear in the spot, with constant delta and gamma $`0`.
+* The corresponding {forward_lean (ns := TauCeti.BlackScholes)}`putPrice` statements.
+* {forward}`TauCeti.BlackScholes.abs_callPrice_sub_callPrice_le` — the call is $`1`-Lipschitz in the
+  spot on $`s > 0` (for $`\tau > 0`, $`\sigma \ne 0`, $`K > 0`).
+* {forward}`TauCeti.BlackScholes.residual` — the Black–Scholes residual.
+* {forward}`TauCeti.BlackScholes.callPrice_pde`, {forward}`TauCeti.BlackScholes.putPrice_pde` — the
+  Black–Scholes equation.
 
 ## References
 
-* F. Black, M. Scholes, *The pricing of options and corporate liabilities*, J. Polit. Econ. 81
+* F. Black, M. Scholes, _The pricing of options and corporate liabilities_, J. Polit. Econ. 81
   (1973), 637–654.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5.
 -/
 
@@ -86,9 +95,9 @@ namespace TauCeti.BlackScholes
 
 variable {s r σ K τ : ℝ}
 
-/-! ### Derivatives of `d₊` and `d₋` in the spot -/
+/-! ### Derivatives of $`d_+` and $`d_-` in the spot -/
 
-/-- The derivative of `d₊` in the spot is `1 / (s σ √τ)`. -/
+/-- The derivative of $`d_+` in the spot is $`1 / (s \sigma \sqrt{\tau})`. -/
 private theorem hasDerivAt_dPlus_spot (hs : s ≠ 0) (hK : K ≠ 0) :
     HasDerivAt (fun x => dPlus x r σ K τ) (1 / (s * (σ * √τ))) s := by
   have h := ((((hasDerivAt_id s).div_const K).log (div_ne_zero hs hK)).add_const
@@ -98,7 +107,7 @@ private theorem hasDerivAt_dPlus_spot (hs : s ≠ 0) (hK : K ≠ 0) :
   convert h using 1
   field_simp
 
-/-- The derivative of `d₋` in the spot is `1 / (s σ √τ)`. -/
+/-- The derivative of $`d_-` in the spot is $`1 / (s \sigma \sqrt{\tau})`. -/
 private theorem hasDerivAt_dMinus_spot (hs : s ≠ 0) (hK : K ≠ 0) :
     HasDerivAt (fun x => dMinus x r σ K τ) (1 / (s * (σ * √τ))) s := by
   simp only [dMinus_def]
@@ -106,7 +115,7 @@ private theorem hasDerivAt_dMinus_spot (hs : s ≠ 0) (hK : K ≠ 0) :
 
 /-! ### Greeks of the call -/
 
-/-- **Call delta.** The derivative of the Black–Scholes call price in the spot is `Φ(d₊)`. -/
+/-- *Call delta.* The derivative of the Black–Scholes call price in the spot is $`\Phi(d_+)`. -/
 theorem hasDerivAt_callPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     HasDerivAt (fun x => callPrice x r σ K τ) (cdf (gaussianReal 0 1) (dPlus s r σ K τ)) s := by
   have hp := (hasDerivAt_cdf_gaussianReal 0 one_ne_zero _).comp s
@@ -120,21 +129,21 @@ theorem hasDerivAt_callPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (h�
   · simp only [id_eq, Function.comp_apply]
     linear_combination (-1 / (s * (σ * √τ))) * mul_gaussianPDFReal_dPlus (r := r) hs hK hσ hτ
 
-/-- **Call delta.** The derivative of the Black–Scholes call price in the spot is `Φ(d₊)`. -/
+/-- *Call delta.* The derivative of the Black–Scholes call price in the spot is $`\Phi(d_+)`. -/
 @[simp]
 theorem deriv_callPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     deriv (fun x => callPrice x r σ K τ) s = cdf (gaussianReal 0 1) (dPlus s r σ K τ) :=
   (hasDerivAt_callPrice_spot hs hK hσ hτ).deriv
 
-/-- The call delta lies strictly between `0` and `1`. -/
+/-- The call delta lies strictly between $`0` and $`1`. -/
 theorem deriv_callPrice_spot_mem_Ioo (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     deriv (fun x => callPrice x r σ K τ) s ∈ Ioo 0 1 := by
   rw [deriv_callPrice_spot hs hK hσ hτ]
   exact ⟨cdf_gaussianReal_pos 0 one_ne_zero _,
     cdf_gaussianReal_lt_one 0 one_ne_zero _⟩
 
-/-- The Black–Scholes call price is `1`-Lipschitz in the spot on `s > 0`, for `τ > 0`, `σ ≠ 0`
-and `K > 0`. -/
+/-- The Black–Scholes call price is $`1`-Lipschitz in the spot on $`s > 0`, for $`\tau > 0`,
+$`\sigma \ne 0` and $`K > 0`. -/
 theorem abs_callPrice_sub_callPrice_le {x : ℝ} (hx : 0 < x) (hs : 0 < s) (hK : 0 < K)
     (hσ : σ ≠ 0) (hτ : 0 < τ) :
     |callPrice x r σ K τ - callPrice s r σ K τ| ≤ |x - s| := by
@@ -146,8 +155,8 @@ theorem abs_callPrice_sub_callPrice_le {x : ℝ} (hx : 0 < x) (hs : 0 < s) (hK :
       exact cdf_le_one _ _) hs hx
   simpa only [norm_eq_abs, one_mul] using h
 
-/-- **Call gamma.** The second derivative of the Black–Scholes call price in the spot is
-`φ(d₊) / (s σ √τ)`. -/
+/-- *Call gamma.* The second derivative of the Black–Scholes call price in the spot is
+$`\varphi(d_+) / (s \sigma \sqrt{\tau})`. -/
 theorem hasDerivAt_deriv_callPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     HasDerivAt (deriv fun x => callPrice x r σ K τ)
       (gaussianPDFReal 0 1 (dPlus s r σ K τ) / (s * (σ * √τ))) s := by
@@ -166,7 +175,7 @@ theorem deriv_deriv_callPrice_spot_pos (hs : 0 < s) (hK : 0 < K) (hσ : 0 < σ) 
   positivity
 
 /-- The derivative of the Black–Scholes call price in the remaining maturity is
-`s φ(d₊) σ / (2 √τ) + r K e^{-rτ} Φ(d₋)`. -/
+$`s \varphi(d_+) \sigma / (2 \sqrt{\tau}) + r K e^{-r\tau} \Phi(d_-)`. -/
 theorem hasDerivAt_callPrice_maturity (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     HasDerivAt (callPrice s r σ K)
       (s * gaussianPDFReal 0 1 (dPlus s r σ K τ) * σ / (2 * √τ) +
@@ -191,8 +200,8 @@ theorem hasDerivAt_callPrice_maturity (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0)
   · simp only [Function.comp_apply]
     linear_combination (σ * (1 / (2 * √τ)) - D) * mul_gaussianPDFReal_dPlus (r := r) hs hK hσ hτ
 
-/-- **Call vega.** The derivative of the Black–Scholes call price in the volatility is
-`s φ(d₊) √τ`. -/
+/-- *Call vega.* The derivative of the Black–Scholes call price in the volatility is
+$`s \varphi(d_+) \sqrt{\tau}`. -/
 theorem hasDerivAt_callPrice_volatility (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) :
     HasDerivAt (fun v => callPrice s r v K τ)
       (s * gaussianPDFReal 0 1 (dPlus s r σ K τ) * √τ) σ := by
@@ -230,7 +239,7 @@ theorem deriv_callPrice_volatility_pos (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0
 
 /-! ### Greeks of the put -/
 
-/-- **Put delta.** The derivative of the Black–Scholes put price in the spot is `-Φ(-d₊)`. -/
+/-- *Put delta.* The derivative of the Black–Scholes put price in the spot is $`-\Phi(-d_+)`. -/
 theorem hasDerivAt_putPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     HasDerivAt (fun x => putPrice x r σ K τ) (-cdf (gaussianReal 0 1) (-dPlus s r σ K τ)) s := by
   have h := ((hasDerivAt_callPrice_spot (r := r) hs hK hσ hτ).sub (hasDerivAt_id s)).add_const
@@ -241,21 +250,21 @@ theorem hasDerivAt_putPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ
   · rw [cdf_gaussianReal_zero_one_neg]
     ring
 
-/-- **Put delta.** The derivative of the Black–Scholes put price in the spot is `-Φ(-d₊)`. -/
+/-- *Put delta.* The derivative of the Black–Scholes put price in the spot is $`-\Phi(-d_+)`. -/
 @[simp]
 theorem deriv_putPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     deriv (fun x => putPrice x r σ K τ) s = -cdf (gaussianReal 0 1) (-dPlus s r σ K τ) :=
   (hasDerivAt_putPrice_spot hs hK hσ hτ).deriv
 
-/-- The put delta lies strictly between `-1` and `0`. -/
+/-- The put delta lies strictly between $`-1` and $`0`. -/
 theorem deriv_putPrice_spot_mem_Ioo (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     deriv (fun x => putPrice x r σ K τ) s ∈ Ioo (-1) 0 := by
   rw [deriv_putPrice_spot hs hK hσ hτ]
   exact ⟨neg_lt_neg (cdf_gaussianReal_lt_one 0 one_ne_zero _),
     neg_neg_of_pos (cdf_gaussianReal_pos 0 one_ne_zero _)⟩
 
-/-- **Put gamma.** The second derivative of the Black–Scholes put price in the spot is
-`φ(d₊) / (s σ √τ)`, the call gamma. -/
+/-- *Put gamma.* The second derivative of the Black–Scholes put price in the spot is
+$`\varphi(d_+) / (s \sigma \sqrt{\tau})`, the call gamma. -/
 theorem hasDerivAt_deriv_putPrice_spot (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     HasDerivAt (deriv fun x => putPrice x r σ K τ)
       (gaussianPDFReal 0 1 (dPlus s r σ K τ) / (s * (σ * √τ))) s := by
@@ -279,7 +288,7 @@ theorem deriv_deriv_putPrice_spot_pos (hs : 0 < s) (hK : 0 < K) (hσ : 0 < σ) (
   exact deriv_deriv_callPrice_spot_pos hs hK hσ hτ
 
 /-- The derivative of the Black–Scholes put price in the remaining maturity is
-`s φ(d₊) σ / (2 √τ) - r K e^{-rτ} Φ(-d₋)`. -/
+$`s \varphi(d_+) \sigma / (2 \sqrt{\tau}) - r K e^{-r\tau} \Phi(-d_-)`. -/
 theorem hasDerivAt_putPrice_maturity (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) (hτ : 0 < τ) :
     HasDerivAt (putPrice s r σ K)
       (s * gaussianPDFReal 0 1 (dPlus s r σ K τ) * σ / (2 * √τ) -
@@ -294,8 +303,8 @@ theorem hasDerivAt_putPrice_maturity (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) 
   · rw [cdf_gaussianReal_zero_one_neg]
     ring
 
-/-- **Put vega.** The derivative of the Black–Scholes put price in the volatility is
-`s φ(d₊) √τ`, the call vega. -/
+/-- *Put vega.* The derivative of the Black–Scholes put price in the volatility is
+$`s \varphi(d_+) \sqrt{\tau}`, the call vega. -/
 theorem hasDerivAt_putPrice_volatility (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0) :
     HasDerivAt (fun v => putPrice s r v K τ)
       (s * gaussianPDFReal 0 1 (dPlus s r σ K τ) * √τ) σ := by
@@ -314,39 +323,41 @@ theorem deriv_putPrice_volatility_pos (hs : 0 < s) (hK : 0 < K) (hσ : σ ≠ 0)
 
 /-! ### Delta and gamma at zero diffusion or zero strike -/
 
-/-- Without a diffusion term (`σ √τ = 0`, for instance at `σ = 0`), the closed-form call formula
-is the affine function `(s - K e^{-rτ}) / 2` of the spot (`callPrice_of_mul_sqrt_eq_zero`, through
-Lean's convention `x / 0 = 0`), so its delta is `1 / 2` at every spot. -/
+/-- Without a diffusion term ($`\sigma \sqrt{\tau} = 0`, for instance at $`\sigma = 0`), the
+closed-form call formula is the affine function $`(s - K e^{-r\tau}) / 2` of the spot
+({name}`callPrice_of_mul_sqrt_eq_zero`, through Lean's convention $`x / 0 = 0`), so its delta is
+$`1 / 2` at every spot. -/
 theorem deriv_callPrice_spot_of_mul_sqrt_eq_zero (h : σ * √τ = 0) :
     deriv (fun x => callPrice x r σ K τ) = fun _ => 1 / 2 := by
   ext x
   simp only [callPrice_of_mul_sqrt_eq_zero h]
   exact (((hasDerivAt_id x).sub_const _).div_const 2).deriv
 
-/-- Without a diffusion term (`σ √τ = 0`) the closed-form call formula is affine in the spot, so
-its gamma vanishes. -/
+/-- Without a diffusion term ($`\sigma \sqrt{\tau} = 0`) the closed-form call formula is affine in
+the spot, so its gamma vanishes. -/
 theorem deriv_deriv_callPrice_spot_of_mul_sqrt_eq_zero (h : σ * √τ = 0) :
     deriv (deriv fun x => callPrice x r σ K τ) s = 0 := by
   rw [deriv_callPrice_spot_of_mul_sqrt_eq_zero h, deriv_const]
 
-/-- Without a diffusion term (`σ √τ = 0`, for instance at `σ = 0`), the closed-form put formula
-is the affine function `(K e^{-rτ} - s) / 2` of the spot (`putPrice_of_mul_sqrt_eq_zero`, through
-Lean's convention `x / 0 = 0`), so its delta is `-1 / 2` at every spot. -/
+/-- Without a diffusion term ($`\sigma \sqrt{\tau} = 0`, for instance at $`\sigma = 0`), the
+closed-form put formula is the affine function $`(K e^{-r\tau} - s) / 2` of the spot
+({name}`putPrice_of_mul_sqrt_eq_zero`, through Lean's convention $`x / 0 = 0`), so its delta is
+$`-1 / 2` at every spot. -/
 theorem deriv_putPrice_spot_of_mul_sqrt_eq_zero (h : σ * √τ = 0) :
     deriv (fun x => putPrice x r σ K τ) = fun _ => -1 / 2 := by
   ext x
   simp only [putPrice_of_mul_sqrt_eq_zero h]
   exact (((hasDerivAt_id x).const_sub _).div_const 2).deriv
 
-/-- Without a diffusion term (`σ √τ = 0`) the closed-form put formula is affine in the spot, so
-its gamma vanishes. -/
+/-- Without a diffusion term ($`\sigma \sqrt{\tau} = 0`) the closed-form put formula is affine in
+the spot, so its gamma vanishes. -/
 theorem deriv_deriv_putPrice_spot_of_mul_sqrt_eq_zero (h : σ * √τ = 0) :
     deriv (deriv fun x => putPrice x r σ K τ) s = 0 := by
   rw [deriv_putPrice_spot_of_mul_sqrt_eq_zero h, deriv_const]
 
-/-- At `K = 0` the closed-form call formula is linear in the spot (`callPrice_strike_zero`,
-through Lean's convention `log (s / 0) = 0`), so its delta is the spot-independent constant
-`Φ(((r + σ² / 2) τ) / (σ √τ))`. -/
+/-- At $`K = 0` the closed-form call formula is linear in the spot ({name}`callPrice_strike_zero`,
+through Lean's convention $`\log (s / 0) = 0`), so its delta is the spot-independent constant
+$`\Phi(((r + \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau}))`. -/
 theorem deriv_callPrice_spot_strike_zero (r σ τ : ℝ) :
     deriv (fun x => callPrice x r σ 0 τ) =
       fun _ => cdf (gaussianReal 0 1) ((r + σ ^ 2 / 2) * τ / (σ * √τ)) := by
@@ -354,14 +365,14 @@ theorem deriv_callPrice_spot_strike_zero (r σ τ : ℝ) :
   simp only [callPrice_strike_zero]
   exact (hasDerivAt_mul_const _).deriv
 
-/-- At `K = 0` the closed-form call formula is linear in the spot, so its gamma vanishes. -/
+/-- At $`K = 0` the closed-form call formula is linear in the spot, so its gamma vanishes. -/
 theorem deriv_deriv_callPrice_spot_strike_zero (s r σ τ : ℝ) :
     deriv (deriv fun x => callPrice x r σ 0 τ) s = 0 := by
   rw [deriv_callPrice_spot_strike_zero, deriv_const]
 
-/-- At `K = 0` the closed-form put formula is linear in the spot (`putPrice_strike_zero`, through
-Lean's convention `log (s / 0) = 0`), so its delta is the spot-independent constant
-`-Φ(-((r + σ² / 2) τ) / (σ √τ))`. -/
+/-- At $`K = 0` the closed-form put formula is linear in the spot ({name}`putPrice_strike_zero`,
+through Lean's convention $`\log (s / 0) = 0`), so its delta is the spot-independent constant
+$`-\Phi(-((r + \sigma^2 / 2) \tau) / (\sigma \sqrt{\tau}))`. -/
 theorem deriv_putPrice_spot_strike_zero (r σ τ : ℝ) :
     deriv (fun x => putPrice x r σ 0 τ) =
       fun _ => -cdf (gaussianReal 0 1) (-((r + σ ^ 2 / 2) * τ / (σ * √τ))) := by
@@ -369,7 +380,7 @@ theorem deriv_putPrice_spot_strike_zero (r σ τ : ℝ) :
   simp only [putPrice_strike_zero]
   exact (hasDerivAt_mul_const _).neg.deriv
 
-/-- At `K = 0` the closed-form put formula is linear in the spot, so its gamma vanishes. -/
+/-- At $`K = 0` the closed-form put formula is linear in the spot, so its gamma vanishes. -/
 theorem deriv_deriv_putPrice_spot_strike_zero (s r σ τ : ℝ) :
     deriv (deriv fun x => putPrice x r σ 0 τ) s = 0 := by
   rw [deriv_putPrice_spot_strike_zero, deriv_const]
@@ -378,10 +389,10 @@ theorem deriv_deriv_putPrice_spot_strike_zero (s r σ τ : ℝ) :
 
 /-- The residual of the Black–Scholes equation
 
-`∂C/∂t + σ² s² / 2 ∂²C/∂s² + r (s ∂C/∂s - C)`
+$`\partial C/\partial t + \sigma^2 s^2 / 2 \, \partial^2 C/\partial s^2 + r (s \, \partial C/\partial s - C)`
 
-at spot `s` and calendar time `t`, for a spot-first price `C(s, t)`, short rate `r` and
-volatility `σ`. -/
+at spot {lean}`s` and calendar time {lean}`t`, for a spot-first price $`C(s, t)`, short rate
+{lean}`r` and volatility {lean}`σ`. -/
 def residual (r σ : ℝ) (C : ℝ → ℝ → ℝ) (s t : ℝ) : ℝ :=
   deriv (fun u => C s u) t + σ ^ 2 * s ^ 2 / 2 * deriv (deriv fun x => C x t) s +
     r * (s * deriv (fun x => C x t) s - C s t)
@@ -393,8 +404,8 @@ theorem residual_def (r σ : ℝ) (C : ℝ → ℝ → ℝ) (s t : ℝ) :
         r * (s * deriv (fun x => C x t) s - C s t) :=
   (rfl)
 
-/-- At zero volatility, or past the expiry `T`, the diffusion term `σ √(T - u)` of the closed
-forms vanishes for every calendar time `u` near `t`. -/
+/-- At zero volatility, or past the expiry {lean}`T`, the diffusion term $`\sigma \sqrt{T - u}` of
+the closed forms vanishes for every calendar time $`u` near {lean}`t`. -/
 private theorem eventually_mul_sqrt_sub_eq_zero {T t : ℝ} (hd : σ = 0 ∨ T < t) :
     ∀ᶠ u in 𝓝 t, σ * √(T - u) = 0 := by
   rcases hd with rfl | hd
@@ -402,10 +413,11 @@ private theorem eventually_mul_sqrt_sub_eq_zero {T t : ℝ} (hd : σ = 0 ∨ T <
   · filter_upwards [lt_mem_nhds hd] with u hu
     rw [sqrt_eq_zero_of_nonpos (by linarith), mul_zero]
 
-/-- **The Black–Scholes equation for the call.** In calendar time `t < T`, the call price
-`C(s, t) = callPrice s r σ K (T - t)` satisfies
-`∂C/∂t + σ² s² / 2 ∂²C/∂s² + r (s ∂C/∂s - C) = 0` at every spot `s > 0`. The closed form also
-satisfies it for `t > T`, where `√(T - t) = 0` makes it affine in the spot. -/
+/-- *The Black–Scholes equation for the call.* In calendar time $`t < T`, the call price
+$`C(s, t) = \operatorname{callPrice}(s, r, \sigma, K, T - t)` satisfies
+$`\partial C/\partial t + \sigma^2 s^2 / 2 \, \partial^2 C/\partial s^2 + r (s \, \partial C/\partial s - C) = 0`
+at every spot $`s > 0`. The closed form also satisfies it for $`t > T`, where $`\sqrt{T - t} = 0`
+makes it affine in the spot. -/
 theorem callPrice_pde (hs : 0 < s) (hK : 0 < K) {T t : ℝ} (ht : t ≠ T) :
     residual r σ (fun x u => callPrice x r σ K (T - u)) s t = 0 := by
   simp only [residual_def]
@@ -433,10 +445,11 @@ theorem callPrice_pde (hs : 0 < s) (hK : 0 < K) {T t : ℝ} (ht : t ≠ T) :
   field_simp
   ring
 
-/-- **The Black–Scholes equation for the put.** In calendar time `t < T`, the put price
-`P(s, t) = putPrice s r σ K (T - t)` satisfies
-`∂P/∂t + σ² s² / 2 ∂²P/∂s² + r (s ∂P/∂s - P) = 0` at every spot `s > 0`. The closed form also
-satisfies it for `t > T`, where `√(T - t) = 0` makes it affine in the spot. -/
+/-- *The Black–Scholes equation for the put.* In calendar time $`t < T`, the put price
+$`P(s, t) = \operatorname{putPrice}(s, r, \sigma, K, T - t)` satisfies
+$`\partial P/\partial t + \sigma^2 s^2 / 2 \, \partial^2 P/\partial s^2 + r (s \, \partial P/\partial s - P) = 0`
+at every spot $`s > 0`. The closed form also satisfies it for $`t > T`, where $`\sqrt{T - t} = 0`
+makes it affine in the spot. -/
 theorem putPrice_pde (hs : 0 < s) (hK : 0 < K) {T t : ℝ} (ht : t ≠ T) :
     residual r σ (fun x u => putPrice x r σ K (T - u)) s t = 0 := by
   simp only [residual_def]

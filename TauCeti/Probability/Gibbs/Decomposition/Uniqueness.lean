@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Probability.Gibbs.Decomposition.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of the extremal mixing law
 
-A measure on the extreme Gibbs probability measures is determined by its barycentre. Here a
-mixing law is a measure `ξ : Measure (Measure X)` almost surely carried by the extreme Gibbs
-probability measures, and its barycentre is `ξ.join`: on each measurable event `B`, this is
-`∫⁻ ν, ν B ∂ξ`.
+A measure on the extreme Gibbs probability measures is determined by its barycentre. Here a mixing
+law is a measure $`\xi : \operatorname{Measure}(\operatorname{Measure}(X))` almost surely carried by
+the extreme Gibbs probability measures, and its barycentre is $`\operatorname{join}(\xi)`: on each
+measurable event $`B`, this is $`\int^{-} \nu(B) \, \partial\xi(\nu)`.
 
-The universal tail kernel of `TauCeti.Specification.exists_extremalDecomposition` recovers the
-mixing law from its barycentre. Indeed, under any extreme Gibbs measure `ν` the kernel equals
-`ν` almost surely, so pushing `ν` forward gives `dirac ν`. Integrating this identity against the
-mixing law proves that pushing its barycentre forward recovers the original law. Consequently
-two extremal decompositions of the same Gibbs measure have the same weights.
+The universal tail kernel of {name}`TauCeti.Specification.exists_extremalDecomposition` recovers the
+mixing law from its barycentre. Indeed, under any extreme Gibbs measure $`\nu` the kernel equals
+$`\nu` almost surely, so pushing $`\nu` forward gives $`\operatorname{dirac}(\nu)`. Integrating this
+identity against the mixing law proves that pushing its barycentre forward recovers the original
+law. Consequently two extremal decompositions of the same Gibbs measure have the same weights.
 
 No probability or finiteness assumption on the mixing laws is required: normalization is needed
 only for their component measures, which are extreme Gibbs probability measures.
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Theorem 6.72, p. 318.
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011), Theorem 7.26.
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011), Theorem 7.26.
 -/
 
 public section
@@ -42,7 +44,7 @@ variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace S] [Meas
   {X : Subshift Γ I S} {γ : Specification X}
   [Countable I] [Finite S] [DiscreteTopology S] [DiscreteMeasurableSpace S]
 
-/-- **Uniqueness of the extremal mixing law.** Two measures almost surely carried by the extreme
+/-- *Uniqueness of the extremal mixing law.* Two measures almost surely carried by the extreme
 Gibbs probability measures have the same barycentre if and only if they are equal. In particular,
 the probability law of the extreme components in a Gibbs decomposition is unique. -/
 theorem join_eq_join_iff_of_ae_mem_extremePoints {ξ η : Measure (Measure X)}

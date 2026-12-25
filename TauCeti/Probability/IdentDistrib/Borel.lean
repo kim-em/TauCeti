@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.IdentDistrib.Conditional
 import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel substitutions of joint laws
@@ -22,12 +25,12 @@ Continuous substitutions with measurable fixed-input sections also preserve cond
 laws on sigma-finite conditioning levels, without separability assumptions.
 
 The measurable-extension argument follows
-`ProbabilityTheory.IdentDistrib.comp_of_measurable_borel_prod`, using Mathlib's joint
+{forward}`ProbabilityTheory.IdentDistrib.comp_of_measurable_borel_prod`, using Mathlib's joint
 measurability theorem for continuous substitutions with measurable sections.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, pp. 321–323.
 -/
 

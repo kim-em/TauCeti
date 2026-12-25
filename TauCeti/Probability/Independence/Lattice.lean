@@ -8,24 +8,27 @@ module
 public import Mathlib.MeasureTheory.Order.Lattice
 public import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws of finite infima and suprema of independent random variables
 
 For an independent family of random variables valued in a measurable semilattice, the pointwise
-infimum or supremum over a nonempty finite index type or a nonempty `s : Finset ι` has the
-pushforward of the product law along the corresponding coordinatewise extremum.
+infimum or supremum over a nonempty finite index type or a nonempty {forward_lean}`(s : Finset ι)`
+has the pushforward of the product law along the corresponding coordinatewise extremum.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.hasLaw_inf'` — law of the infimum over a nonempty finite index type
-  in a measurable inf-semilattice;
-* `ProbabilityTheory.iIndepFun.hasLaw_sup'` — law of the supremum over a nonempty finite index type
-  in a measurable sup-semilattice;
-* `ProbabilityTheory.iIndepFun.hasLaw_finset_inf'` — law of the infimum over a nonempty `Finset`
-  without a `Fintype` assumption on the ambient index type;
-* `ProbabilityTheory.iIndepFun.hasLaw_finset_sup'` — law of the supremum over a nonempty `Finset`
-  without a `Fintype` assumption on the ambient index type.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_inf'` — law of the infimum over a nonempty finite
+  index type in a measurable inf-semilattice;
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_sup'` — law of the supremum over a nonempty finite
+  index type in a measurable sup-semilattice;
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_finset_inf'` — law of the infimum over a nonempty
+  {name}`Finset` without a {name}`Fintype` assumption on the ambient index type;
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_finset_sup'` — law of the supremum over a nonempty
+  {name}`Finset` without a {name}`Fintype` assumption on the ambient index type.
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem iIndepFun.hasLaw_sup' {Ω ι α : Type*} {_ : MeasurableSpace Ω} [Finty
   (hasLaw_map (Finset.measurable_sup'' Finset.univ_nonempty fun i _ ↦
     measurable_pi_apply i).aemeasurable).comp (hindep.hasLaw_pi hX)
 
-/-- The infimum over a nonempty `Finset` of independent random variables in a measurable
+/-- The infimum over a nonempty {name}`Finset` of independent random variables in a measurable
 inf-semilattice has the pushforward of the subtype product law along the coordinatewise infimum. -/
 theorem iIndepFun.hasLaw_finset_inf' {Ω ι α : Type*} {_ : MeasurableSpace Ω}
     [MeasurableSpace α] [SemilatticeInf α] [MeasurableInf₂ α]
@@ -75,7 +78,7 @@ theorem iIndepFun.hasLaw_finset_inf' {Ω ι α : Type*} {_ : MeasurableSpace Ω}
     funext fun x ↦ eq_of_forall_le_iff fun _ ↦ by simp
   rwa [hdom, hcod] at hlaw
 
-/-- The supremum over a nonempty `Finset` of independent random variables in a measurable
+/-- The supremum over a nonempty {name}`Finset` of independent random variables in a measurable
 sup-semilattice has the pushforward of the subtype product law along the coordinatewise supremum. -/
 theorem iIndepFun.hasLaw_finset_sup' {Ω ι α : Type*} {_ : MeasurableSpace Ω}
     [MeasurableSpace α] [SemilatticeSup α] [MeasurableSup₂ α]

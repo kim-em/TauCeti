@@ -7,57 +7,65 @@ module
 
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import TauCeti.Probability.FreeProbability.Cumulant.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinearity of free cumulants
 
-Let `φ : A →ₗ[R] R` be a linear functional on an `R`-algebra `A`. Every position `i` of a finite
-set `s` lies in exactly one part of a finite partition `P` of `s`, and appears exactly once in
-the word read along that part. Hence the block moment `φ_P(a)` is linear in the entry `a i`,
-and so is the free cumulant `κ_π(a)`, which is a linear combination of block moments by
-Möbius inversion. In other words, the block moments and the free cumulants
-`κ_n(a₁, …, aₙ)` are multilinear functionals of their arguments.
+Let $`\varphi`, an $`R`-linear map from $`A` to $`R`, be a linear functional on an $`R`-algebra
+$`A`. Every position $`i` of a finite set $`s` lies in exactly one part of a finite partition $`P`
+of $`s`, and appears exactly once in the word read along that part. Hence the block moment
+$`\varphi_P(a)` is linear in the entry $`a(i)`, and so is the free cumulant $`\kappa_{\pi}(a)`,
+which is a linear combination of block moments by Möbius inversion. In other words, the block
+moments and the free cumulants $`\kappa_n(a_1, \ldots, a_n)` are multilinear functionals of their
+arguments.
 
-The additive laws only require an additive map from a semiring `A` to a commutative semiring
-`R` (a commutative ring for cumulants), without a common scalar algebra.
+The additive laws only require an additive map from a semiring $`A` to a commutative semiring
+$`R` (a commutative ring for cumulants), without a common scalar algebra.
 
 Multilinearity is the basic tool for computing with cumulants: it reduces cumulants of sums and
 scalar multiples to cumulants of the summands, for example when splitting each argument into its
-centred part and a multiple of `1`.
+centred part and a multiple of $`1`.
 
 ## Main definitions
 
-For a finite linear order `α` of positions, such as `Fin n`, the functionals on words indexed by
-all of `α` are bundled as multilinear maps `(α → A) → R`:
+For a finite linear order $`\alpha` of positions, such as {forward_lean}`Fin n`, the functionals on
+words indexed by all of $`\alpha` are bundled as multilinear maps $`(\alpha \to A) \to R`:
 
-* `TauCeti.partitionMomentMultilinear φ P` — the block moment `a ↦ φ_P(a)`;
-* `TauCeti.partitionCumulantMultilinear φ π` — the free cumulant `a ↦ κ_π(a)`;
-* `TauCeti.freeCumulantMultilinear φ` — the free cumulant `a ↦ κ_α(a)`; for `α = Fin n` with
-  `n ≥ 1` this is the `n`-th free cumulant `κ_n` as an element of
-  `MultilinearMap R (fun _ : Fin n => A) R`.
+* {forward}`TauCeti.partitionMomentMultilinear` applied to φ and P — the block moment
+  $`a \mapsto \varphi_P(a)`;
+* {forward}`TauCeti.partitionCumulantMultilinear` applied to φ and π — the free cumulant
+  $`a \mapsto \kappa_{\pi}(a)`;
+* {forward}`TauCeti.freeCumulantMultilinear` applied to φ — the free cumulant
+  $`a \mapsto \kappa_{\alpha}(a)`; for {forward_lean}`α = Fin n` with $`n \ge 1` this is the $`n`-th
+  free cumulant $`\kappa_n` as an $`R`-multilinear map $`A^n \to R`, an element of
+  {name}`MultilinearMap`.
 
 ## Main results
 
-* `TauCeti.partitionMoment_update_add`, `TauCeti.partitionMoment_update_smul` — the block moment
-  `φ_P(a)` is linear in each entry `a i` with `i ∈ s`.
-* `TauCeti.partitionCumulant_update_add`, `TauCeti.partitionCumulant_update_smul`,
-  `TauCeti.freeCumulant_update_add`, `TauCeti.freeCumulant_update_smul` — the free cumulants
-  `κ_π(a)` and `κ_s(a)` are linear in each entry `a i` with `i ∈ s`.
-* `TauCeti.freeCumulant_add_algebraMap` — for a normalised `φ`, free cumulants of order at least
-  two are invariant under adding scalars to their arguments, in particular under centring.
-* `TauCeti.freeCumulant_sum_smul` — the free cumulant of linear combinations of a family expands
-  as a sum over words in the family.
+* {forward}`TauCeti.partitionMoment_update_add`, {forward}`TauCeti.partitionMoment_update_smul` —
+  the block moment $`\varphi_P(a)` is linear in each entry $`a(i)` with $`i \in s`.
+* {forward}`TauCeti.partitionCumulant_update_add`, {forward}`TauCeti.partitionCumulant_update_smul`,
+  {forward}`TauCeti.freeCumulant_update_add`, {forward}`TauCeti.freeCumulant_update_smul` — the free
+  cumulants $`\kappa_{\pi}(a)` and $`\kappa_s(a)` are linear in each entry $`a(i)` with $`i \in s`.
+* {forward}`TauCeti.freeCumulant_add_algebraMap` — for a normalised $`\varphi`, free cumulants of
+  order at least two are invariant under adding scalars to their arguments, in particular under
+  centring.
+* {forward}`TauCeti.freeCumulant_sum_smul` — the free cumulant of linear combinations of a family
+  expands as a sum over words in the family.
 
 ## Implementation notes
 
 The linearity of a block moment in a single entry is proved by writing the word of the part
-containing that entry as a list, updated at one index via `List.Nodup.map_update`, and splitting
-its product with `List.prod_set`. This follows the proof of multilinearity of ordered products in
-Mathlib's `MultilinearMap.mkPiAlgebraFin`.
+containing that entry as a list, updated at one index via {name}`List.Nodup.map_update`, and
+splitting its product with {name}`List.prod_set`. This follows the proof of multilinearity of
+ordered products in Mathlib's {name}`MultilinearMap.mkPiAlgebraFin`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 11.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 11.
 -/
 
 public section
@@ -70,8 +78,9 @@ variable {R A α : Type*} [LinearOrder α] {s : Finset α}
 
 section Moment
 
-/-- Changing the entry at a position `i ∈ s` affects the block moment `φ_P(a)` only through the
-moment of the part of `P` containing `i`, in which `a i` appears exactly once. -/
+/-- Changing the entry at a position $`i \in s` affects the block moment $`\varphi_P(a)` only
+through the moment of the part of {lean}`P` containing {lean}`i`, in which {lean}`a i` appears
+exactly once. -/
 private theorem exists_partitionMoment_update [CommMonoid R] [Monoid A] (φ : A → R)
     (a : α → A) (P : Finpartition s) {i : α} (hi : i ∈ s) :
     ∃ (p q : A) (c : R), ∀ x : A, partitionMoment φ (update a i x) P = φ (p * x * q) * c := by
@@ -88,7 +97,7 @@ private theorem exists_partitionMoment_update [CommMonoid R] [Monoid A] (φ : A 
       (mem_erase.1 hB).1 (P.part_eq_of_mem (mem_erase.1 hB).2 ((mem_sort _).1 h)).symm
     rw [(sort_nodup _ _).map_update, ite_eq_right hiB]
 
-/-- The block moment `φ_P(a)` is additive in each entry `a i` with `i ∈ s`. -/
+/-- The block moment $`\varphi_P(a)` is additive in each entry {lean}`a i` with $`i \in s`. -/
 @[simp]
 theorem partitionMoment_update_add [CommSemiring R] [Semiring A] {F : Type*} [FunLike F A R]
     [AddHomClass F A R] (φ : F) (a : α → A) (P : Finpartition s) {i : α} (hi : i ∈ s)
@@ -98,7 +107,7 @@ theorem partitionMoment_update_add [CommSemiring R] [Semiring A] {F : Type*} [Fu
   obtain ⟨p, q, c, h⟩ := exists_partitionMoment_update φ a P hi
   simp [h, mul_add, add_mul]
 
-/-- The block moment `φ_P(a)` is homogeneous in each entry `a i` with `i ∈ s`. -/
+/-- The block moment $`\varphi_P(a)` is homogeneous in each entry {lean}`a i` with $`i \in s`. -/
 @[simp]
 theorem partitionMoment_update_smul [CommSemiring R] [Semiring A] [Algebra R A]
     (φ : A →ₗ[R] R) (a : α → A) (P : Finpartition s) {i : α} (hi : i ∈ s) (c : R) (x : A) :
@@ -116,7 +125,7 @@ section Additive
 
 variable [Semiring A] {F : Type*} [FunLike F A R] [AddHomClass F A R] (φ : F) (a : α → A)
 
-/-- The free cumulant `κ_π(a)` is additive in each entry `a i` with `i ∈ s`. -/
+/-- The free cumulant $`\kappa_{\pi}(a)` is additive in each entry {lean}`a i` with $`i \in s`. -/
 @[simp]
 theorem partitionCumulant_update_add (π : NoncrossingPartition s) {i : α} (hi : i ∈ s)
     (x y : A) :
@@ -125,7 +134,8 @@ theorem partitionCumulant_update_add (π : NoncrossingPartition s) {i : α} (hi 
   simp only [partitionCumulant_def, partitionMoment_update_add φ a _ hi, mul_add,
     sum_add_distrib]
 
-/-- The free cumulant `κ_s(a)` of a word is additive in each entry `a i` with `i ∈ s`. -/
+/-- The free cumulant $`\kappa_s(a)` of a word is additive in each entry {lean}`a i` with
+$`i \in s`. -/
 @[simp]
 theorem freeCumulant_update_add {i : α} (hi : i ∈ s) (x y : A) :
     freeCumulant φ (update a i (x + y)) s =
@@ -146,7 +156,8 @@ section Homogeneous
 
 variable [Semiring A] [Algebra R A] (φ : A →ₗ[R] R) (a : α → A)
 
-/-- The free cumulant `κ_π(a)` is homogeneous in each entry `a i` with `i ∈ s`. -/
+/-- The free cumulant $`\kappa_{\pi}(a)` is homogeneous in each entry {lean}`a i` with $`i \in s`.
+-/
 @[simp]
 theorem partitionCumulant_update_smul (π : NoncrossingPartition s) {i : α} (hi : i ∈ s)
     (c : R) (x : A) :
@@ -154,15 +165,17 @@ theorem partitionCumulant_update_smul (π : NoncrossingPartition s) {i : α} (hi
   simp only [partitionCumulant_def, partitionMoment_update_smul φ a _ hi, mul_sum,
     mul_left_comm c]
 
-/-- The free cumulant `κ_s(a)` of a word is homogeneous in each entry `a i` with `i ∈ s`. -/
+/-- The free cumulant $`\kappa_s(a)` of a word is homogeneous in each entry {lean}`a i` with
+$`i \in s`. -/
 @[simp]
 theorem freeCumulant_update_smul {i : α} (hi : i ∈ s) (c : R) (x : A) :
     freeCumulant φ (update a i (c • x)) s = c * freeCumulant φ (update a i x) s := by
   simp only [freeCumulant_def, partitionCumulant_update_smul φ a _ hi]
 
-/-- For a normalised `φ`, a free cumulant of order at least two is unchanged by adding scalar
-multiples of `1` to its arguments: `κ_s(a + c • 1) = κ_s(a)` when `φ 1 = 1` and `#s ≥ 2`. In
-particular, centring the letters `a x ↦ a x - φ (a x) • 1` does not change it. -/
+/-- For a normalised {lean}`φ`, a free cumulant of order at least two is unchanged by adding scalar
+multiples of $`1` to its arguments: $`\kappa_s(a + c \cdot 1) = \kappa_s(a)` when {lean}`φ 1 = 1`
+and {lean}`#s ≥ 2`. In particular, centring the letters $`a(x) \mapsto a(x) - \varphi(a(x)) \cdot 1`
+does not change it. -/
 theorem freeCumulant_add_algebraMap (hφ : φ 1 = 1) (c : α → R) (hs : 1 < #s) :
     freeCumulant φ (fun x => a x + algebraMap R A (c x)) s = freeCumulant φ a s := by
   classical
@@ -216,8 +229,8 @@ section Moment
 
 variable [CommSemiring R] [Semiring A] [Algebra R A] (φ : A →ₗ[R] R)
 
-/-- The block moment `a ↦ φ_P(a)` of a finite partition `P` of all positions of a finite linear
-order `α`, as a multilinear map. -/
+/-- The block moment $`a \mapsto \varphi_P(a)` of a finite partition {lean}`P` of all positions of a
+finite linear order {lean}`α`, as a multilinear map. -/
 def partitionMomentMultilinear (P : Finpartition (univ : Finset α)) :
     MultilinearMap (RingHom.id R) (fun _ : α => A) R :=
   MultilinearMap.mk' (fun a => partitionMoment φ a P)
@@ -236,23 +249,23 @@ section Cumulant
 
 variable [CommRing R] [Semiring A] [Algebra R A] (φ : A →ₗ[R] R)
 
-/-- The free cumulant `a ↦ κ_π(a)` of a noncrossing partition `π` of all positions of a finite
-linear order `α`, as a multilinear map. -/
+/-- The free cumulant $`a \mapsto \kappa_{\pi}(a)` of a noncrossing partition {lean}`π` of all
+positions of a finite linear order {lean}`α`, as a multilinear map. -/
 def partitionCumulantMultilinear (π : NoncrossingPartition (univ : Finset α)) :
     MultilinearMap (RingHom.id R) (fun _ : α => A) R :=
   MultilinearMap.mk' (fun a => partitionCumulant φ a π)
     (fun a _ x y => partitionCumulant_update_add φ a π (mem_univ _) x y)
     (fun a _ c x => partitionCumulant_update_smul φ a π (mem_univ _) c x)
 
-/-- Evaluating the bundled free cumulant of `π` at a word gives its free cumulant. -/
+/-- Evaluating the bundled free cumulant of {lean}`π` at a word gives its free cumulant. -/
 @[simp]
 theorem partitionCumulantMultilinear_apply (π : NoncrossingPartition (univ : Finset α))
     (a : α → A) : partitionCumulantMultilinear φ π a = partitionCumulant φ a π :=
   (rfl)
 
-/-- The free cumulant `a ↦ κ_α(a)` of the words indexed by a finite linear order `α`, as a
-multilinear map. For `α = Fin n` with `n ≥ 1` this is the `n`-th free cumulant
-`κ_n(a₁, …, aₙ)`. -/
+/-- The free cumulant $`a \mapsto \kappa_{\alpha}(a)` of the words indexed by a finite linear order
+{lean}`α`, as a multilinear map. For {forward_lean}`α = Fin n` with $`n \ge 1` this is the $`n`-th
+free cumulant $`\kappa_n(a_1, \ldots, a_n)`. -/
 def freeCumulantMultilinear : MultilinearMap (RingHom.id R) (fun _ : α => A) R :=
   partitionCumulantMultilinear φ ⊤
 
@@ -262,9 +275,9 @@ theorem freeCumulantMultilinear_apply (a : α → A) :
     freeCumulantMultilinear φ a = freeCumulant φ a univ := by
   rw [freeCumulantMultilinear, partitionCumulantMultilinear_apply, freeCumulant_def]
 
-/-- *Multilinear expansion*: the free cumulant of the linear combinations
-`m ↦ ∑ i, c m i • s i` is the sum, over all words `v` in the family `s`, of the product of the
-coefficients `c m (v m)` times the free cumulant of `s ∘ v`. -/
+/-- _Multilinear expansion_: the free cumulant of the linear combinations
+{lean}`fun m ↦ ∑ i, c m i • s i` is the sum, over all words $`v` in the family {lean}`s`, of the
+product of the coefficients $`c(m, v(m))` times the free cumulant of $`s \circ v`. -/
 theorem freeCumulant_sum_smul {ι : Type*} [DecidableEq α] [Fintype ι] (s : ι → A)
     (c : α → ι → R) :
     freeCumulant φ (fun m => ∑ i, c m i • s i) univ =

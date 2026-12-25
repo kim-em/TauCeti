@@ -6,32 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Finance.SimpleStrategy.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of elementary integration
 
-Integrating a simple holding against the gains of another simple holding multiplies
-these holdings. For different trading grids the product is a sum of positions on the
-intersections of their trading intervals. `simpleGains_simpleGains_eq_sum` gives the
-corresponding gains formula against an arbitrary price path, including observation
-times inside a trading interval. `simpleHolding_mul_eq_sum` identifies its integrand
-as the product holding, and `simpleGains_simpleGains` gives the common-grid form.
-When both holdings have heights chosen at the left endpoints of their intervals, the
-product is again such a simple holding on one common grid, whose gains are the iterated
-gains (`exists_simpleHolding_simpleGains_eq_mul`).
+Integrating a simple holding against the gains of another simple holding multiplies these holdings.
+For different trading grids the product is a sum of positions on the intersections of their trading
+intervals.
+{forward (full := TauCeti.Finance.simpleGains_simpleGains_eq_sum)}`simpleGains_simpleGains_eq_sum`
+gives the corresponding gains formula against an arbitrary price path, including observation times
+inside a trading interval.
+{forward (full := TauCeti.Finance.simpleHolding_mul_eq_sum)}`simpleHolding_mul_eq_sum` identifies
+its integrand as the product holding, and
+{forward (full := TauCeti.Finance.simpleGains_simpleGains)}`simpleGains_simpleGains` gives the
+common-grid form. When both holdings have heights chosen at the left endpoints of their intervals,
+the product is again such a simple holding on one common grid, whose gains are the iterated gains
+({forward (full := TauCeti.Finance.exists_simpleHolding_simpleGains_eq_mul)}`exists_simpleHolding_simpleGains_eq_mul`).
 
-The identities `simpleHolding_mul_eq_sum`, `simpleGains_simpleGains_eq_sum` and
-`simpleGains_simpleGains` are pathwise and need no regularity, measurability or integrability
-of the price or holdings. Nondecreasing grids may have repeated dates, and either
-grid may be empty. The common-grid product `exists_simpleHolding_simpleGains_eq_mul`
+The identities
+{forward (full := TauCeti.Finance.simpleHolding_mul_eq_sum)}`simpleHolding_mul_eq_sum`,
+{forward (full := TauCeti.Finance.simpleGains_simpleGains_eq_sum)}`simpleGains_simpleGains_eq_sum`
+and {forward (full := TauCeti.Finance.simpleGains_simpleGains)}`simpleGains_simpleGains` are
+pathwise and need no regularity, measurability or integrability of the price or holdings.
+Nondecreasing grids may have repeated dates, and either grid may be empty. The common-grid product
+{forward (full := TauCeti.Finance.exists_simpleHolding_simpleGains_eq_mul)}`exists_simpleHolding_simpleGains_eq_mul`
 assumes heights measurable at the left endpoints of their intervals. These are the elementary
 substitution identities used when extending integration by approximation and localization.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition,
   Springer, 2005, Chapter II, §2.
-* D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, third edition,
+* D. Revuz, M. Yor, _Continuous Martingales and Brownian Motion_, third edition,
   Springer, 1999, Chapter IV, §2.
 -/
 
@@ -66,7 +75,7 @@ private theorem clipped_increment_increment (f : ι → ℝ) {l u c d : ι}
   grind
 
 /-- Integrating one simple strategy against another's gains gives positions
-`b j * a i` on the intersections `(max (τ i) (ρ j), min (τ (i+1)) (ρ (j+1))]`.
+$`b(j) \cdot a(i)` on the intersections $`(\max (\tau i) (\rho j), \min (\tau (i+1)) (\rho (j+1))]`.
 Disjoint intervals contribute zero; an intersection reduced to a point also has
 zero gains. Both grids may be any nondecreasing grids, possibly with repeated dates
 or empty, and the observation time is arbitrary. -/
@@ -115,7 +124,7 @@ theorem simpleGains_simpleGains (hτ : MonotoneOn τ (Set.Iic n)) (t : ι) (ω :
 /-- The product of two simple holdings with heights chosen at the left endpoints of their
 intervals is one simple holding on a strictly increasing common grid starting at the bottom
 time, again with heights chosen at the left endpoints. Against every price path, its gains are
-the gains of the holding `(ρ, b)` against the gains of the holding `(τ, a)`. -/
+the gains of the holding $`(\rho, b)` against the gains of the holding $`(\tau, a)`. -/
 theorem exists_simpleHolding_simpleGains_eq_mul [OrderBot ι] {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ι mΩ) (hτ : MonotoneOn τ (Set.Iic n))
     (hρ : MonotoneOn ρ (Set.Iic m))

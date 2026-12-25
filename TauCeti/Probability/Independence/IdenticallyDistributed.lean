@@ -12,44 +12,50 @@ public import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Independence.ZeroOne
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent identically distributed families
 
-A family `X : ι → Ω → E` of random variables, indexed by any type, is *independent and identically
-distributed with law `P`* (`TauCeti.IsIndependentIdenticallyDistributed μ X P`) if every `X i` is
-measurable, the family is mutually independent under `μ`, and every `X i` has law `P`.
+A family $`X : \iota \to \Omega \to E` of random variables, indexed by any type, is *independent and
+identically distributed with law $`P`* ({forward}`TauCeti.IsIndependentIdenticallyDistributed`
+applied to $`\mu`, $`X` and $`P`) if every $`X(i)` is measurable, the family is mutually
+independent under $`\mu`, and every $`X(i)` has law $`P`.
 
-Measurable statistics `f ∘ X i` of an i.i.d. family are again i.i.d., with law `P.map f`; the
-members are pairwise independent and identically distributed (`ProbabilityTheory.IdentDistrib`),
-and the joint law of finitely many of them is the product `Measure.pi (fun _ ↦ P)`.
+Measurable statistics $`f \circ X i` of an i.i.d. family are again i.i.d., with law
+$`\operatorname{map}(f, P)`; the members are pairwise independent and identically distributed
+({name}`ProbabilityTheory.IdentDistrib`), and the joint law of finitely many of them is the product
+measure {name}`MeasureTheory.Measure.pi` of copies of $`P`.
 
 ## Main definitions
 
-* `TauCeti.IsIndependentIdenticallyDistributed μ X P`: `X` is an i.i.d. family with law `P`.
+* {forward}`TauCeti.IsIndependentIdenticallyDistributed` applied to $`\mu`, $`X` and $`P`: $`X` is
+  an i.i.d. family with law $`P`.
 
 ## Main results
 
-* `TauCeti.IsIndependentIdenticallyDistributed.comp`: measurable statistics of an i.i.d. family
-  are i.i.d.
-* `TauCeti.IsIndependentIdenticallyDistributed.hasLaw`: every member has the common law, as a
-  `ProbabilityTheory.HasLaw` statement.
-* `TauCeti.IsIndependentIdenticallyDistributed.indepFun`,
-  `TauCeti.IsIndependentIdenticallyDistributed.identDistrib`: pairwise independence and identical
-  distribution.
-* `TauCeti.IsIndependentIdenticallyDistributed.map_pi`,
-  `TauCeti.isIndependentIdenticallyDistributed_iff_map_eq_pi`,
-  `TauCeti.IsIndependentIdenticallyDistributed.map_fin`: the joint law of finitely many members
-  is `Measure.pi`.
-* `MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_pi`,
-  `MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_infinitePi`: the coordinates of
-  a product of copies of the same probability measure `P` are i.i.d. with law `P`.
-* `TauCeti.IsIndependentIdenticallyDistributed.measure_eq_zero_or_one_of_ae_eq`: if two distinct
-  members coincide almost surely, the law takes only the values `0` and `1`.
+* {forward}`TauCeti.IsIndependentIdenticallyDistributed.comp`: measurable statistics of an i.i.d.
+  family are i.i.d.
+* {forward}`TauCeti.IsIndependentIdenticallyDistributed.hasLaw`: every member has the common law, as
+  a {name}`ProbabilityTheory.HasLaw` statement.
+* {forward}`TauCeti.IsIndependentIdenticallyDistributed.indepFun`,
+  {forward}`TauCeti.IsIndependentIdenticallyDistributed.identDistrib`: pairwise independence and
+  identical distribution.
+* {forward}`TauCeti.IsIndependentIdenticallyDistributed.map_pi`,
+  {forward}`TauCeti.isIndependentIdenticallyDistributed_iff_map_eq_pi`,
+  {forward}`TauCeti.IsIndependentIdenticallyDistributed.map_fin`: the joint law of finitely many
+  members is {name (full := MeasureTheory.Measure.pi)}`Measure.pi`.
+* {forward}`MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_pi`,
+  {forward}`MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_infinitePi`: the
+  coordinates of a product of copies of the same probability measure $`P` are i.i.d. with law $`P`.
+* {forward}`TauCeti.IsIndependentIdenticallyDistributed.measure_eq_zero_or_one_of_ae_eq`: if two
+  distinct members coincide almost surely, the law takes only the values $`0` and $`1`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §2.2,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §2.2,
   Proposition 2.16 and the remark following it, pp. 15–16.
 -/
 
@@ -64,13 +70,14 @@ namespace TauCeti
 variable {Ω E F ι κ : Type*} [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSpace F]
   {μ : Measure Ω} {X : ι → Ω → E} {P : Measure E}
 
-/-- The family `X : ι → Ω → E` is *independent and identically distributed with law `P`* under
-`μ`: every `X i` is measurable, the family is mutually independent, and every `X i` has law `P`.
+/-- The family $`X : \iota \to \Omega \to E` is _independent and identically distributed with law
+{lean}`P`_ under {lean}`μ`: every $`X(i)` is measurable, the family is mutually independent, and
+every $`X(i)` has law {lean}`P`.
 -/
 def IsIndependentIdenticallyDistributed (μ : Measure Ω) (X : ι → Ω → E) (P : Measure E) : Prop :=
   (∀ i, Measurable (X i)) ∧ iIndepFun X μ ∧ ∀ i, μ.map (X i) = P
 
-/-- The defining property of `TauCeti.IsIndependentIdenticallyDistributed`. -/
+/-- The defining property of {name}`TauCeti.IsIndependentIdenticallyDistributed`. -/
 theorem isIndependentIdenticallyDistributed_def :
     IsIndependentIdenticallyDistributed μ X P ↔
       (∀ i, Measurable (X i)) ∧ iIndepFun X μ ∧ ∀ i, μ.map (X i) = P :=
@@ -91,7 +98,7 @@ theorem map_eq (h : IsIndependentIdenticallyDistributed μ X P) (i : ι) : μ.ma
   h.2.2 i
 
 /-- Every member of an i.i.d. family has the common law, in the form of
-`ProbabilityTheory.HasLaw`. -/
+{name}`ProbabilityTheory.HasLaw`. -/
 theorem hasLaw (h : IsIndependentIdenticallyDistributed μ X P) (i : ι) : HasLaw (X i) P μ :=
   ⟨(h.measurable i).aemeasurable, h.map_eq i⟩
 
@@ -110,7 +117,8 @@ theorem identDistrib (h : IsIndependentIdenticallyDistributed μ X P) (i j : ι)
     IdentDistrib (X i) (X j) μ μ :=
   (h.hasLaw i).identDistrib (h.hasLaw j)
 
-/-- Measurable statistics `f ∘ X i` of an i.i.d. family are i.i.d., with law `P.map f`. -/
+/-- Measurable statistics $`f \circ X i` of an i.i.d. family are i.i.d., with law {lean}`P.map f`.
+-/
 theorem comp (h : IsIndependentIdenticallyDistributed μ X P) {f : E → F} (hf : Measurable f) :
     IsIndependentIdenticallyDistributed μ (fun i ↦ f ∘ X i) (P.map f) :=
   ⟨fun i ↦ hf.comp (h.measurable i), h.iIndepFun.comp (fun _ ↦ f) fun _ ↦ hf,
@@ -127,14 +135,14 @@ theorem map_pi [Fintype ι] (h : IsIndependentIdenticallyDistributed μ X P) :
     μ.map (fun ω i ↦ X i ω) = Measure.pi fun _ : ι ↦ P :=
   (h.iIndepFun.hasLaw_pi h.hasLaw).map_eq
 
-/-- The joint law of the first `n` members `(X 0, …, X (n - 1))` of an i.i.d. sequence is the
-product of the common law. -/
+/-- The joint law of the first {lean}`n` members $`(X 0, \ldots, X (n - 1))` of an i.i.d. sequence
+is the product of the common law. -/
 theorem map_fin {X : ℕ → Ω → E} (h : IsIndependentIdenticallyDistributed μ X P) (n : ℕ) :
     μ.map (fun ω (i : Fin n) ↦ X i ω) = Measure.pi fun _ : Fin n ↦ P :=
   (h.precomp Fin.val_injective).map_pi
 
 /-- If two distinct members of an i.i.d. family agree almost surely, then their common law
-takes only the values `0` and `1`, even on nonmeasurable sets. -/
+takes only the values $`0` and $`1`, even on nonmeasurable sets. -/
 theorem measure_eq_zero_or_one_of_ae_eq (h : IsIndependentIdenticallyDistributed μ X P) {i j : ι}
     (hij : i ≠ j) (hX : X i =ᵐ[μ] X j) (s : Set E) : P s = 0 ∨ P s = 1 := by
   have := h.iIndepFun.isProbabilityMeasure
@@ -149,8 +157,10 @@ theorem measure_eq_zero_or_one_of_ae_eq (h : IsIndependentIdenticallyDistributed
 
 end IsIndependentIdenticallyDistributed
 
-/-- On a probability space, a finite family of measurable random variables is i.i.d. with law `P`,
-a σ-finite measure, if and only if its joint law is the product `Measure.pi (fun _ ↦ P)`. -/
+/-- On a probability space, a finite family of measurable random variables is i.i.d. with law
+{lean}`P`, a σ-finite measure, if and only if its joint law is the product
+{lean}`Measure.pi (fun _ : ι ↦ P)`.
+-/
 theorem isIndependentIdenticallyDistributed_iff_map_eq_pi [Fintype ι] [IsProbabilityMeasure μ]
     [SigmaFinite P] (hX : ∀ i, Measurable (X i)) :
     IsIndependentIdenticallyDistributed μ X P ↔
@@ -165,15 +175,15 @@ theorem isIndependentIdenticallyDistributed_iff_map_eq_pi [Fintype ι] [IsProbab
     (@Probability.hasLaw_pi_iff _ _ _ _ _ _ (fun _ ↦ P) hP _ _).1 hlaw
   exact ⟨hX, hind, fun i ↦ (hmarg i).map_eq⟩
 
-/-- The coordinates of a finite product `Measure.pi (fun _ ↦ P)` of a probability measure are
-i.i.d. with law `P`. -/
+/-- The coordinates of a finite product {lean}`Measure.pi (fun _ : ι ↦ P)` of a probability measure
+are i.i.d. with law {lean}`P`. -/
 theorem _root_.MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_pi [Fintype ι]
     (P : Measure E) [IsProbabilityMeasure P] :
     IsIndependentIdenticallyDistributed (Measure.pi fun _ : ι ↦ P) (fun i x ↦ x i) P :=
   (isIndependentIdenticallyDistributed_iff_map_eq_pi measurable_pi_apply).2 Measure.map_id
 
-/-- The coordinates of an arbitrary product `Measure.infinitePi (fun _ ↦ P)` of a probability
-measure are i.i.d. with law `P`. -/
+/-- The coordinates of an arbitrary product {lean}`Measure.infinitePi (fun _ ↦ P)` of a probability
+measure are i.i.d. with law {lean}`P`. -/
 theorem _root_.MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_infinitePi
     (P : Measure E) [IsProbabilityMeasure P] :
     IsIndependentIdenticallyDistributed (Measure.infinitePi fun _ : ι ↦ P) (fun i x ↦ x i) P :=

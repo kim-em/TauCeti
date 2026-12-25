@@ -14,39 +14,58 @@ public import Mathlib.Probability.UniformOn
 public import Mathlib.Data.ZMod.Basic
 -- Non-public: used only inside proofs — a mixed i.i.d. process is exchangeable.
 import TauCeti.Probability.Exchangeability.MixedIID.Implications
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A stationary process that is not exchangeable: the deterministic 3-cycle
 
 A stationary non-reversible finite-state Markov chain — for instance the deterministic 3-cycle
 with uniform stationary law — is shift-invariant but not exchangeable, since the law of
-`(X₀, X₁)` differs from that of `(X₁, X₀)`. This file works out that example, which keeps
+$`(X_0, X_1)` differs from that of $`(X_1, X_0)`. This file works out that example, which keeps
 stationarity, shift-invariance, and exchangeability distinct.
 
-Take the base space `Ω = ZMod 3` with its uniform probability law `threeCycleMeasure =
-ProbabilityTheory.uniformOn Set.univ`, and the deterministic rotation process `threeCycle n ω =
-ω + n`. Starting from a uniform state and stepping by the 3-cycle, the process is stationary:
-its path law is invariant under the one-sided shift
-(`threeCycle_measurePreserving_shift`), because shifting the sample path of `ω` gives the sample
-path of `ω + 1`, and the uniform law is translation invariant.
+Take the base space {forward_lean}`Ω = ZMod 3` with its uniform probability law
+{forward_lean (ns := TauCeti.Probability)}`threeCycleMeasure = ProbabilityTheory.uniformOn Set.univ`,
+and the deterministic rotation process
+{forward_lean (ns := TauCeti.Probability)}`threeCycle n ω = ω + n`. Starting from a uniform state
+and stepping by the 3-cycle, the process is stationary: its path law is invariant under the
+one-sided shift
+({forward (full := TauCeti.Probability.threeCycle_measurePreserving_shift)}`threeCycle_measurePreserving_shift`),
+because shifting the sample path of $`\omega` gives the sample path of $`\omega + 1`, and the
+uniform law is translation invariant.
 
 It is a deterministic Markov chain, hence a mixture of Markov chains
-(`threeCycle_mixedMarkovChain`) and so Markov exchangeable (`threeCycle_markovExchangeable`); since
-it is not exchangeable, this is also the example showing that `Exchangeable` is strictly stronger
-than `MarkovExchangeable`, and — through `threeCycle_not_mixedIID` — that `MixedIID` is strictly
-stronger than `MixedMarkovChain`.
+({forward (full := TauCeti.Probability.threeCycle_mixedMarkovChain)}`threeCycle_mixedMarkovChain`)
+and so Markov exchangeable
+({forward (full := TauCeti.Probability.threeCycle_markovExchangeable)}`threeCycle_markovExchangeable`);
+since it is not exchangeable, this is also the example showing that
+{name (full := TauCeti.Probability.Exchangeable)}`Exchangeable` is strictly stronger than
+{name (full := TauCeti.Probability.MarkovExchangeable)}`MarkovExchangeable`, and — through
+{forward (full := TauCeti.Probability.threeCycle_not_mixedIID)}`threeCycle_not_mixedIID` — that
+{name (full := TauCeti.Probability.MixedIID)}`MixedIID` is strictly stronger than
+{name (full := TauCeti.Probability.MixedMarkovChain)}`MixedMarkovChain`.
 
-It is, however, neither exchangeable (`threeCycle_not_exchangeable`) nor contractable
-(`threeCycle_not_contractable`): the pair `(X₀, X₁) = (ω, ω + 1)` lands in
-`{(0, 1), (1, 2), (2, 0)}`, so swapping the two coordinates — or reading off the pair `(X₀, X₂)`
-instead — produces a different two-dimensional law. This separates stationarity and
-shift-invariance from the symmetry notions.
+It is, however, neither exchangeable
+({forward (full := TauCeti.Probability.threeCycle_not_exchangeable)}`threeCycle_not_exchangeable`)
+nor contractable
+({forward (full := TauCeti.Probability.threeCycle_not_contractable)}`threeCycle_not_contractable`):
+the pair $`(X_0, X_1) = (\omega, \omega + 1)` lands in $`\{(0, 1), (1, 2), (2, 0)\}`, so swapping
+the two coordinates — or reading off the pair $`(X_0, X_2)` instead — produces a different
+two-dimensional law. This separates stationarity and shift-invariance from the symmetry notions.
 
-The example uses the basic API (`Exchangeable`, `Contractable`, `pathLaw`, `blockLaw`, `shift`)
-together with the `MarkovExchangeable` / `MixedMarkovChain` interface and `MixedIID`, and
-Mathlib's translation invariance of the counting measure on a group
-(`MeasureTheory.map_add_right_eq_self`) and its `MeasureTheory.diracProba`; it needs no material
-from `cameronfreer/exchangeability`.
+The example uses the basic API ({name (full := TauCeti.Probability.Exchangeable)}`Exchangeable`,
+{name (full := TauCeti.Probability.Contractable)}`Contractable`,
+{name (full := TauCeti.Probability.pathLaw)}`pathLaw`,
+{name (full := TauCeti.Probability.blockLaw)}`blockLaw`,
+{forward_lean (ns := TauCeti.Probability)}`shift`) together with the
+{name (full := TauCeti.Probability.MarkovExchangeable)}`MarkovExchangeable` /
+{name (full := TauCeti.Probability.MixedMarkovChain)}`MixedMarkovChain` interface and
+{name (full := TauCeti.Probability.MixedIID)}`MixedIID`, and Mathlib's translation invariance of the
+counting measure on a group ({name}`MeasureTheory.map_add_right_eq_self`) and its
+{name}`MeasureTheory.diracProba`; it needs no material from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability).
 -/
 
 public section
@@ -61,20 +80,23 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The deterministic 3-cycle process on `ZMod 3`: from state `ω`, the `n`-th coordinate is the
-`n`-fold rotation `ω + n`. -/
+/-- The deterministic 3-cycle process on {lean}`ZMod 3`: from state $`\omega`, the $`n`-th
+coordinate is the $`n`-fold rotation $`\omega + n`. -/
 abbrev threeCycle : ℕ → ZMod 3 → ZMod 3 := fun n ω => ω + (n : ZMod 3)
 
 @[simp]
 theorem threeCycle_apply (n : ℕ) (ω : ZMod 3) : threeCycle n ω = ω + (n : ZMod 3) :=
   rfl
 
-/-- The uniform probability law on `ZMod 3`, the stationary law of the 3-cycle. This is a `def`
-(not an `abbrev`) so that the `IsAddRightInvariant` instance below keys on `threeCycleMeasure`
-and stays scoped to this example, rather than leaking to the general `uniformOn Set.univ`. -/
+/-- The uniform probability law on {lean}`ZMod 3`, the stationary law of the 3-cycle. This is a
+{kw! (of := Lean.Parser.Command.definition)}`def` (not an
+{kw! (of := Lean.Parser.Command.abbrev)}`abbrev`) so that the
+{name (full := MeasureTheory.Measure.IsAddRightInvariant)}`IsAddRightInvariant` instance below keys
+on {name}`threeCycleMeasure` and stays scoped to this example, rather than leaking to the general
+{name (full := ProbabilityTheory.uniformOn)}`uniformOn` {name}`Set.univ`. -/
 @[expose] def threeCycleMeasure : Measure (ZMod 3) := uniformOn Set.univ
 
-/-- The stationary measure of the 3-cycle is the uniform law on `ZMod 3`. -/
+/-- The stationary measure of the 3-cycle is the uniform law on {lean}`ZMod 3`. -/
 @[simp]
 theorem threeCycleMeasure_def : threeCycleMeasure = uniformOn Set.univ :=
   rfl
@@ -83,7 +105,7 @@ theorem threeCycleMeasure_def : threeCycleMeasure = uniformOn Set.univ :=
 instance : IsProbabilityMeasure threeCycleMeasure :=
   isProbabilityMeasure_uniformOn Set.finite_univ Set.univ_nonempty
 
-/-- The uniform law on `ZMod 3` is invariant under right addition, supplying the translation
+/-- The uniform law on {lean}`ZMod 3` is invariant under right addition, supplying the translation
 invariance used in the shift-stationarity proof. -/
 instance : threeCycleMeasure.IsAddRightInvariant := by
   have h : (uniformOn (Set.univ : Set (ZMod 3))) = (3 : ℝ≥0∞)⁻¹ • Measure.count := by
@@ -95,14 +117,14 @@ instance : threeCycleMeasure.IsAddRightInvariant := by
   rw [h]
   infer_instance
 
-/-- The uniform law gives mass `3⁻¹` to each singleton. -/
+/-- The uniform law gives mass $`3^{-1}` to each singleton. -/
 theorem threeCycleMeasure_singleton (a : ZMod 3) : threeCycleMeasure {a} = 3⁻¹ := by
   unfold threeCycleMeasure
   rw [uniformOn_univ]
   simp [ZMod.card]
 
-/-- **The 3-cycle is stationary.** Its path law is preserved by the one-sided shift: shifting the
-sample path of `ω` yields the sample path of `ω + 1`, and the uniform law is translation
+/-- *The 3-cycle is stationary.* Its path law is preserved by the one-sided shift: shifting the
+sample path of $`\omega` yields the sample path of $`\omega + 1`, and the uniform law is translation
 invariant. -/
 theorem threeCycle_measurePreserving_shift :
     MeasurePreserving (shift (ZMod 3)) (pathLaw threeCycleMeasure threeCycle)
@@ -123,8 +145,8 @@ theorem threeCycle_measurePreserving_shift :
     pathLaw_def, hcomp, ← Measure.map_map hP hT,
     map_add_right_eq_self threeCycleMeasure 1, ← pathLaw_def]
 
-/-- The straight two-coordinate event `{X₀ = 0, X₁ = 1}` is realized only from the start state
-`0`. -/
+/-- The straight two-coordinate event $`\{X_0 = 0, X_1 = 1\}` is realized only from the start state
+$`0`. -/
 private theorem threeCycle_straight_event :
     {ω : ZMod 3 | ∀ i : Fin 2, threeCycle (i.val) ω ∈ (![{0}, {1}] : Fin 2 → Set (ZMod 3)) i}
       = {0} := by
@@ -134,8 +156,8 @@ private theorem threeCycle_straight_event :
   revert ω
   decide
 
-/-- The spread event `{X₀ = 0, X₂ = 1}` is unrealizable: it would need `ω = 0` and `ω + 2 = 1`
-simultaneously. -/
+/-- The spread event $`\{X_0 = 0, X_2 = 1\}` is unrealizable: it would need $`\omega = 0` and
+$`\omega + 2 = 1` simultaneously. -/
 private theorem threeCycle_spread_event :
     {ω : ZMod 3 | ∀ i : Fin 2,
         threeCycle ((![0, 2] : Fin 2 → ℕ) i) ω ∈
@@ -146,9 +168,9 @@ private theorem threeCycle_spread_event :
   revert ω
   decide
 
-/-- **The 3-cycle is not contractable.** The pair law `(X₀, X₂)` along the strictly increasing
-selection `0 < 2` differs from the prefix pair law `(X₀, X₁)`: on the rectangle `{X₀ = 0, X₁ = 1}`
-the prefix law has mass `3⁻¹` while the spread law has mass `0`. -/
+/-- *The 3-cycle is not contractable.* The pair law $`(X_0, X_2)` along the strictly increasing
+selection $`0 < 2` differs from the prefix pair law $`(X_0, X_1)`: on the rectangle
+$`\{X_0 = 0, X_1 = 1\}` the prefix law has mass $`3^{-1}` while the spread law has mass $`0`. -/
 theorem threeCycle_not_contractable : ¬ Contractable threeCycleMeasure threeCycle := by
   intro hC
   have h := hC.map_pair (i := 0) (j := 2) (by norm_num)
@@ -163,16 +185,16 @@ theorem threeCycle_not_contractable : ¬ Contractable threeCycleMeasure threeCyc
     threeCycleMeasure_singleton] at hval
   exact (ENNReal.inv_ne_zero.mpr (by norm_num)) hval.symm
 
-/-- **The 3-cycle is not exchangeable.** Its two-coordinate prefix law already fails the finite
-exchangeability symmetry: the pair `(X₀, X₁) = (ω, ω + 1)` ranges over
-`{(0, 1), (1, 2), (2, 0)}`, so the law of `(X₀, X₁)` differs from that of `(X₁, X₀)`. -/
+/-- *The 3-cycle is not exchangeable.* Its two-coordinate prefix law already fails the finite
+exchangeability symmetry: the pair $`(X_0, X_1) = (\omega, \omega + 1)` ranges over
+$`\{(0, 1), (1, 2), (2, 0)\}`, so the law of $`(X_0, X_1)` differs from that of $`(X_1, X_0)`. -/
 theorem threeCycle_not_exchangeable : ¬ Exchangeable threeCycleMeasure threeCycle := by
   intro hE
   exact threeCycle_not_contractable (hE.contractable (fun _ => Measurable.of_discrete.aemeasurable))
 
-/-- **The 3-cycle has the finite-dimensional laws of a Markov chain.** A path of length `n + 1` is
+/-- *The 3-cycle has the finite-dimensional laws of a Markov chain.* A path of length $`n + 1` is
 possible only if every step advances the state by one, in which case it is determined by its
-starting state and carries the uniform mass `3⁻¹`. -/
+starting state and carries the uniform mass $`3^{-1}`. -/
 theorem threeCycle_prefixLaw_singleton (n : ℕ) (w : Fin (n + 1) → ZMod 3) :
     prefixLaw threeCycleMeasure threeCycle (n + 1) {w} =
       3⁻¹ * ∏ i : Fin n, (if w i.succ = w i.castSucc + 1 then 1 else 0 : ℝ≥0∞) := by
@@ -219,7 +241,7 @@ theorem threeCycle_prefixLaw_singleton (n : ℕ) (w : Fin (n + 1) → ZMod 3) :
 def threeCycleInitial : ProbabilityMeasure (ZMod 3) :=
   ⟨threeCycleMeasure, inferInstance⟩
 
-/-- The measure underlying the bundled initial law is `threeCycleMeasure`. -/
+/-- The measure underlying the bundled initial law is {name}`threeCycleMeasure`. -/
 @[simp]
 theorem threeCycleInitial_toMeasure :
     (threeCycleInitial : Measure (ZMod 3)) = threeCycleMeasure := by
@@ -227,14 +249,14 @@ theorem threeCycleInitial_toMeasure :
 
 -- Not `@[simp]`: `threeCycleInitial_toMeasure` already simplifies this lemma's left-hand side, so
 -- the `simpNF` linter rejects the tag.
-/-- The bundled initial law gives mass `3⁻¹` to each singleton. -/
+/-- The bundled initial law gives mass $`3^{-1}` to each singleton. -/
 theorem threeCycleInitial_singleton (a : ZMod 3) :
     (threeCycleInitial : Measure (ZMod 3)) {a} = 3⁻¹ := by
   rw [threeCycleInitial_toMeasure]
   exact threeCycleMeasure_singleton a
 
-/-- The deterministic transition matrix of the 3-cycle, sending the state `a` to the point mass at
-its successor `a + 1`. -/
+/-- The deterministic transition matrix of the 3-cycle, sending the state {lean}`a` to the point
+mass at its successor $`a + 1`. -/
 def threeCycleStep (a : ZMod 3) : ProbabilityMeasure (ZMod 3) :=
   diracProba (a + 1)
 
@@ -254,7 +276,7 @@ theorem threeCycleStep_singleton (a b : ZMod 3) :
   rw [threeCycleStep_toMeasure, Measure.dirac_apply]
   simp [Set.indicator_apply, eq_comm]
 
-/-- **The 3-cycle is a mixture of Markov chains, with named witnesses** — degenerately, being a
+/-- *The 3-cycle is a mixture of Markov chains, with named witnesses* — degenerately, being a
 single Markov chain: the uniform initial law and the deterministic successor step reproduce its
 finite path laws. -/
 theorem threeCycle_mixedMarkovChainWith :
@@ -266,18 +288,19 @@ theorem threeCycle_mixedMarkovChainWith :
       exact congrArg _ (Finset.prod_congr rfl fun i _ =>
         (threeCycleStep_singleton (w i.castSucc) (w i.succ)).symm)
 
-/-- **The 3-cycle is a mixture of Markov chains.** With `threeCycle_not_mixedIID`, this shows that
-mixing over Markov chains is strictly more general than mixing over i.i.d. laws. -/
+/-- *The 3-cycle is a mixture of Markov chains.* With {forward}`threeCycle_not_mixedIID`, this shows
+that mixing over Markov chains is strictly more general than mixing over i.i.d. laws. -/
 theorem threeCycle_mixedMarkovChain : MixedMarkovChain threeCycleMeasure threeCycle :=
   MixedMarkovChain.of_witnesses threeCycle_mixedMarkovChainWith
 
-/-- **The 3-cycle is Markov exchangeable**, being a mixture of Markov chains: its finite path
+/-- *The 3-cycle is Markov exchangeable*, being a mixture of Markov chains: its finite path
 probabilities factor through the starting state and the transition counts. With
-`threeCycle_not_exchangeable`, this separates `MarkovExchangeable` from `Exchangeable`. -/
+{name}`threeCycle_not_exchangeable`, this separates {name}`MarkovExchangeable` from
+{name}`Exchangeable`. -/
 theorem threeCycle_markovExchangeable : MarkovExchangeable threeCycleMeasure threeCycle :=
   threeCycle_mixedMarkovChainWith.markovExchangeable
 
-/-- **The 3-cycle is not mixed i.i.d.**, since a mixed i.i.d. process is exchangeable and the
+/-- *The 3-cycle is not mixed i.i.d.*, since a mixed i.i.d. process is exchangeable and the
 3-cycle is not. -/
 theorem threeCycle_not_mixedIID : ¬ MixedIID threeCycleMeasure threeCycle :=
   fun h => threeCycle_not_exchangeable h.exchangeable

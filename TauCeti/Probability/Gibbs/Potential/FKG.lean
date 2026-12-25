@@ -8,37 +8,40 @@ module
 public import TauCeti.Combinatorics.SetFamily.FourFunctions
 public import TauCeti.Order.Lattice.Submodular
 public import TauCeti.Probability.Gibbs.Potential.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The FKG and Holley inequalities for the Gibbs distributions of a submodular potential
 
-Let `Φ` be an absolutely summable potential on the configurations `I → S` over a finite
-distributive lattice `S` of spins, and suppose that every interaction energy `Φ_B` is submodular
-for the pointwise order of configurations (`TauCeti.IsSubmodular`): the potential is *attractive*.
-Then every Hamiltonian `H_Λ` is submodular, the Boltzmann weight `exp (-H_Λ)` is
-log-supermodular, and the finite-volume Gibbs distributions `γ_Λ(· | ω)`
-(`TauCeti.Potential.gibbsDistribution`) are positively associated and monotone in the boundary
-condition.
+Let $`\Phi` be an absolutely summable potential on the configurations $`I \to S` over a finite
+distributive lattice $`S` of spins, and suppose that every interaction energy $`\Phi_B` is
+submodular for the pointwise order of configurations ({name}`TauCeti.IsSubmodular`): the potential
+is _attractive_. Then every Hamiltonian $`H_{\Lambda}` is submodular, the Boltzmann weight
+$`\exp (-H_{\Lambda})` is log-supermodular, and the finite-volume Gibbs distributions
+$`\gamma_{\Lambda}(\cdot | \omega)` ({name}`TauCeti.Potential.gibbsDistribution`) are positively
+associated and monotone in the boundary condition.
 
 ## Main results
 
-* `TauCeti.Potential.isSubmodular_hamiltonian`: the Hamiltonians of a potential with submodular
-  energies are submodular.
-* `TauCeti.Potential.integral_mul_integral_le_integral_mul_gibbsDistribution`: the FKG
-  inequality `E[f] E[g] ≤ E[f g]` under `γ_Λ(· | ω)`, for monotone `f` and `g`, and
-  `..._of_antitone` for antitone `f` and `g`.
-* `TauCeti.Potential.integral_gibbsDistribution_mono`: for monotone `f`, the expectation of `f`
-  under `γ_Λ(· | ω)` is monotone in the boundary condition `ω`;
-  `TauCeti.Potential.integral_gibbsDistribution_anti` is the antitone form.
-* `TauCeti.Potential.integral_gibbsDistribution_bot_mono_volume` and the antitone and
+* {forward}`TauCeti.Potential.isSubmodular_hamiltonian`: the Hamiltonians of a potential with
+  submodular energies are submodular.
+* {forward}`TauCeti.Potential.integral_mul_integral_le_integral_mul_gibbsDistribution`: the FKG
+  inequality $`E[f] E[g] \le E[f g]` under $`\gamma_{\Lambda}(\cdot | \omega)`, for monotone $`f`
+  and $`g`, and {name}`TauCeti.Potential` for antitone $`f` and $`g`.
+* {forward}`TauCeti.Potential.integral_gibbsDistribution_mono`: for monotone $`f`, the expectation
+  of $`f` under $`\gamma_{\Lambda}(\cdot | \omega)` is monotone in the boundary condition $`\omega`;
+  {forward}`TauCeti.Potential.integral_gibbsDistribution_anti` is the antitone form.
+* {forward}`TauCeti.Potential.integral_gibbsDistribution_bot_mono_volume` and the antitone and
   greatest-boundary variants: volume monotonicity at extremal boundary conditions.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter, 2011, Section 2.1.
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, Theorems 4.4
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter, 2011, Section 2.1.
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, Theorems 4.4
   and 4.11, pp. 60 and 63.
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Theorem 3.21 and Lemma 3.23, pp. 104 and 106.
 -/
 
@@ -68,7 +71,7 @@ theorem isSubmodular_hamiltonian (hΦ : Φ.IsAbsSummable) (hsub : ∀ B, IsSubmo
       (hΦ.hasSum_hamiltonian Λ (fun B _ ↦ Φ.bddAbove_range_abs_apply B) _))
 
 /-- The Boltzmann weights of a potential with submodular energies satisfy the four-functions
-condition between a boundary condition `ω` and a larger one `η`. -/
+condition between a boundary condition {lean}`ω` and a larger one {lean}`η`. -/
 theorem exp_neg_hamiltonian_mul_le [DecidableEq I] (hΦ : Φ.IsAbsSummable)
     (hsub : ∀ B, IsSubmodular (Φ B)) (Λ : Finset I) {ω η : I → S} (hωη : ω ≤ η) (a b : Λ → S) :
     Real.exp (-Φ.hamiltonian Λ (updateFinset ω Λ a)) *
@@ -90,8 +93,8 @@ section FKG
 variable {Φ} [DistribLattice S] [Finite S] [MeasurableSpace S] [Countable I]
   [MeasurableSingletonClass S]
 
-/-- **The FKG inequality for the Gibbs distributions of a potential with submodular energies**:
-monotone functions are positively correlated under `γ_Λ(· | ω)`. -/
+/-- *The FKG inequality for the Gibbs distributions of a potential with submodular energies*:
+monotone functions are positively correlated under $`\gamma_{\Lambda}(\cdot | \omega)`. -/
 theorem integral_mul_integral_le_integral_mul_gibbsDistribution (hΦ : Φ.IsAbsSummable)
     (hsub : ∀ B, IsSubmodular (Φ B)) (Λ : Finset I) (ω : I → S) {f g : (I → S) → ℝ}
     (hf : Monotone f) (hg : Monotone g) :
@@ -128,9 +131,9 @@ theorem integral_mul_integral_le_integral_mul_gibbsDistribution_of_antitone
   simpa only [integral_neg, neg_mul_neg] using
     integral_mul_integral_le_integral_mul_gibbsDistribution hΦ hsub Λ ω hf.neg hg.neg
 
-/-- **Monotonicity in the boundary condition** (Holley's inequality) for a potential with
-submodular energies: the expectation of a monotone function under `γ_Λ(· | ω)` is monotone in
-`ω`. -/
+/-- *Monotonicity in the boundary condition* (Holley's inequality) for a potential with submodular
+energies: the expectation of a monotone function under $`\gamma_{\Lambda}(\cdot | \omega)` is
+monotone in {lean}`ω`. -/
 theorem integral_gibbsDistribution_mono (hΦ : Φ.IsAbsSummable) (hsub : ∀ B, IsSubmodular (Φ B))
     (Λ : Finset I) {ω η : I → S} (hωη : ω ≤ η) {f : (I → S) → ℝ} (hf : Monotone f) :
     ∫ x, f x ∂Φ.gibbsDistribution Λ ω ≤ ∫ x, f x ∂Φ.gibbsDistribution Λ η := by
@@ -157,8 +160,8 @@ theorem integral_gibbsDistribution_mono (hΦ : Φ.IsAbsSummable) (hsub : ∀ B, 
       (div_nonneg (Real.exp_pos _).le (hZ ω).le)
   · exact sum_congr rfl fun ζ _ ↦ mul_comm _ _
 
-/-- Monotonicity in the boundary condition for a potential with submodular energies: the
-expectation of an antitone function under `γ_Λ(· | ω)` is antitone in `ω`. -/
+/-- Monotonicity in the boundary condition for a potential with submodular energies: the expectation
+of an antitone function under $`\gamma_{\Lambda}(\cdot | \omega)` is antitone in {lean}`ω`. -/
 theorem integral_gibbsDistribution_anti (hΦ : Φ.IsAbsSummable)
     (hsub : ∀ B, IsSubmodular (Φ B)) (Λ : Finset I) {ω η : I → S} (hωη : ω ≤ η)
     {f : (I → S) → ℝ} (hf : Antitone f) :

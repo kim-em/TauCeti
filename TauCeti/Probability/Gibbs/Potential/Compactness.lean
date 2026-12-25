@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Probability.Gibbs.Potential.MarginalBounds
 import TauCeti.Dynamics.SymbolicDynamics.Subshift.LocalConvergence
 
+set_option doc.verso true
+
 /-!
 # Relative compactness of Gibbs measures
 
@@ -20,15 +22,16 @@ Consequently their union has compact closure in the topology of local convergenc
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Theorem (4.23)(b), p. 72.
 
 ## Related formalization
 
-M. Cipollina's [GibbsMeasure at 5700da9](https://github.com/or4nge19/GibbsMeasure/blob/5700da9/GibbsMeasure/Potential/Existence.lean)
-gives the corresponding relative compactness result on the product space for an a priori
-probability measure. It is a statement reference. Here the specification is on Tau Ceti's
-full shift and the a priori measure may have any finite nonzero mass.
+M. Cipollina's [GibbsMeasure at
+5700da9](https://github.com/or4nge19/GibbsMeasure/blob/5700da9/GibbsMeasure/Potential/Existence.lean)
+gives the corresponding relative compactness result on the product space for an a priori probability
+measure. It is a statement reference. Here the specification is on Tau Ceti's full shift and the a
+priori measure may have any finite nonzero mass.
 -/
 
 open Filter MeasureTheory Set

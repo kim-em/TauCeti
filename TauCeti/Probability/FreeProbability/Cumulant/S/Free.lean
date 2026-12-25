@@ -9,57 +9,61 @@ public import TauCeti.Probability.FreeProbability.Cumulant.S.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Finset.Sort
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The S-series of a product of free elements
 
-Let `φ : A →ₗ[R] R` be a normalised linear functional on an algebra over a commutative ring, and
-let `a` and `b` lie in two different members of a freely independent family of subalgebras. If the
-means `φ a` and `φ b` are units, then so is `φ (a b) = φ a φ b`, and the formal S-series are
-multiplicative:
+Let $`\varphi`, an $`R`-linear map from $`A` to $`R`, be a normalised linear functional on an
+algebra over a commutative ring, and let $`a` and $`b` lie in two different members of a freely
+independent family of subalgebras. If the means $`\varphi a` and $`\varphi b` are units, then so is
+$`\varphi(a b) = \varphi(a) \varphi(b)`, and the formal S-series are multiplicative:
 
-`S_{ab}(z) = S_a(z) S_b(z)`.
+$`S_{ab}(z) = S_a(z) S_b(z)`.
 
-No traciality of `φ` is needed. Along the way, the moments of `a b` and `b a` agree,
-`φ ((a b)ⁿ) = φ ((b a)ⁿ)`, again without a trace.
+No traciality of $`\varphi` is needed. Along the way, the moments of $`a b` and $`b a` agree,
+$`\varphi ((a b)^n) = \varphi ((b a)^n)`, again without a trace.
 
-The proof expands the moments of the alternating words `a b a b ⋯` by the moment–cumulant formula
-according to the part through the first position. Mixed free cumulants vanish, so that part only
-contains positions of `a`, and the words between its consecutive positions, and after its last
-one, begin with `b`. Writing `M_{ab}` for the moment series of `a b`, `C_a` for the free cumulant
-series and `R_a` for the R-series of `a`, and
+The proof expands the moments of the alternating words $`a b a b \cdots` by the moment–cumulant
+formula according to the part through the first position. Mixed free cumulants vanish, so that part
+only contains positions of $`a`, and the words between its consecutive positions, and after its last
+one, begin with $`b`. Writing $`M_{ab}` for the moment series of $`a b`, $`C_a` for the free
+cumulant series and $`R_a` for the R-series of $`a`, and
 
-`P(z) = ∑_{m ≥ 0} φ ((b a)ᵐ b) zᵐ` and `Q(z) = ∑_{m ≥ 0} φ ((a b)ᵐ a) zᵐ`,
+$`P(z) = \sum_{m \ge 0} \varphi ((b a)^m b) z^m` and
+$`Q(z) = \sum_{m \ge 0} \varphi ((a b)^m a) z^m`,
 
 this gives the functional equations
 
-`M_{ab}(z) = C_a(z P(z))` and `Q(z) = R_a(z P(z)) M_{ba}(z)`,
+$`M_{ab}(z) = C_a(z P(z))` and $`Q(z) = R_a(z P(z)) M_{ba}(z)`,
 
-together with the same equations with `a` and `b` exchanged. With `u = z P` and `v = z Q` they
-give `u v = z (M_{ba} - 1) M_{ab} = z (M_{ab} - 1) M_{ba}`, whence `M_{ab} = M_{ba}`. Substituting
-the compositional inverse of `Ψ = M_{ab} - 1` turns `u` and `v` into the compositional inverses
-`z S_a` and `z S_b` of `C_a - 1` and `C_b - 1`, and `u v = z Ψ (1 + Ψ)` into
-`z² S_a S_b = z (1 + z) Ψ⁻¹ = z² S_{ab}`.
+together with the same equations with $`a` and $`b` exchanged. With $`u = z P` and $`v = z Q` they
+give $`u v = z (M_{ba} - 1) M_{ab} = z (M_{ab} - 1) M_{ba}`, whence $`M_{ab} = M_{ba}`. Substituting
+the compositional inverse of $`\Psi = M_{ab} - 1` turns $`u` and $`v` into the compositional
+inverses $`z S_a` and $`z S_b` of $`C_a - 1` and $`C_b - 1`, and $`u v = z \Psi (1 + \Psi)` into
+$`z^2 S_a S_b = z (1 + z) \Psi^{-1} = z^2 S_{ab}`.
 
 ## Main results
 
-* `TauCeti.IsFreelyIndependent.momentSeries_mul_comm` and
-  `TauCeti.IsFreelyIndependentElements.momentSeries_mul_comm` — `M_{ab} = M_{ba}` for free `a`
-  and `b`.
-* `TauCeti.IsFreelyIndependent.isUnit_apply_mul_of_ne` and
-  `TauCeti.IsFreelyIndependentElements.isUnit_apply_mul_of_ne` — `φ (a b)` is a unit for free `a`
-  and `b` with unit means, over a semiring.
-* `TauCeti.IsFreelyIndependent.sSeries_mul` and
-  `TauCeti.IsFreelyIndependentElements.sSeries_mul` — `S_{ab} = S_a S_b` for free `a` and `b`
-  with unit means, extended to duplicate-free finite products by
-  `TauCeti.IsFreelyIndependent.sSeries_list_prod` and
-  `TauCeti.IsFreelyIndependentElements.sSeries_list_prod`.
+* {forward}`TauCeti.IsFreelyIndependent.momentSeries_mul_comm` and
+  {forward}`TauCeti.IsFreelyIndependentElements.momentSeries_mul_comm` — $`M_{ab} = M_{ba}` for free
+  $`a` and $`b`.
+* {forward}`TauCeti.IsFreelyIndependent.isUnit_apply_mul_of_ne` and
+  {forward}`TauCeti.IsFreelyIndependentElements.isUnit_apply_mul_of_ne` — $`\varphi(a b)` is a unit
+  for free $`a` and $`b` with unit means, over a semiring.
+* {forward}`TauCeti.IsFreelyIndependent.sSeries_mul` and
+  {forward}`TauCeti.IsFreelyIndependentElements.sSeries_mul` — $`S_{ab} = S_a S_b` for free $`a` and
+  $`b` with unit means, extended to duplicate-free finite products by
+  {forward}`TauCeti.IsFreelyIndependent.sSeries_list_prod` and
+  {forward}`TauCeti.IsFreelyIndependentElements.sSeries_list_prod`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 18
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 18
   (the multiplicativity of the S-transform).
-* D. V. Voiculescu, *Multiplication of certain non-commuting random variables*,
+* D. V. Voiculescu, _Multiplication of certain non-commuting random variables_,
   J. Operator Theory 18 (1987), 223–235.
 -/
 
@@ -73,15 +77,15 @@ variable {R A ι : Type*} [CommRing R]
 
 /-! ### Alternating words -/
 
-/-- The alternating word `a, b, a, b, …`: the letter at an even position is `a`, and the letter
-at an odd position is `b`. -/
+/-- The alternating word $`a, b, a, b, \ldots`: the letter at an even position is {lean}`a`, and the
+letter at an odd position is {lean}`b`. -/
 private def altWord {M : Type*} (a b : M) (n : ℕ) : M := if Even n then a else b
 
 private theorem altWord_add_two_mul {M : Type*} (a b : M) (k n : ℕ) :
     altWord a b (k + 2 * n) = altWord a b k := by
   simp [altWord, Nat.even_add]
 
-/-- The product of the alternating word along `k, k + 1, …, k + 2n - 1`. -/
+/-- The product of the alternating word along $`k, k + 1, \ldots, k + 2n - 1`. -/
 private theorem prod_range'_two_mul {M : Type*} [Monoid M] (a b : M) (k n : ℕ) :
     ((List.range' k (2 * n)).map (altWord a b)).prod =
       (altWord a b k * altWord a b (k + 1)) ^ n := by
@@ -92,7 +96,7 @@ private theorem prod_range'_two_mul {M : Type*} [Monoid M] (a b : M) (k n : ℕ)
       List.prod_append, ih, pow_succ]
     simp [List.range'_succ, altWord_add_two_mul, add_right_comm k (2 * n) 1]
 
-/-- The product of the alternating word along `k, k + 1, …, k + 2n`. -/
+/-- The product of the alternating word along $`k, k + 1, \ldots, k + 2n`. -/
 private theorem prod_range'_two_mul_add_one {M : Type*} [Monoid M] (a b : M) (k n : ℕ) :
     ((List.range' k (2 * n + 1)).map (altWord a b)).prod =
       (altWord a b k * altWord a b (k + 1)) ^ n * altWord a b k := by
@@ -109,8 +113,8 @@ private def MixedVanish (φ : A →ₗ[R] R) (a b : A) : Prop :=
   ∀ ⦃s : Finset ℕ⦄ ⦃x y : ℕ⦄, x ∈ s → y ∈ s → Even x → ¬Even y →
     freeCumulant φ (altWord a b) s = 0
 
-/-- If `a ∈ B i` and `b ∈ B j` for `i ≠ j`, with `B` freely independent, then the mixed free
-cumulants of the alternating word vanish. -/
+/-- If {lean}`a ∈ B i` and {lean}`b ∈ B j` for $`i \ne j`, with {lean}`B` freely independent, then
+the mixed free cumulants of the alternating word vanish. -/
 private theorem mixedVanish {B : ι → Subalgebra R A} (h : IsFreelyIndependent φ B)
     (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A} (ha : a ∈ B i) (hb : b ∈ B j) :
     MixedVanish φ a b := fun _ _ _ hx hy hxe hyo => by
@@ -122,27 +126,27 @@ private theorem mixedVanish {B : ι → Subalgebra R A} (h : IsFreelyIndependent
 
 /-! ### The functional equations -/
 
-/-- The weight of the part through the first position: the coefficient of `g` at its size if all
-its positions are even, and `0` otherwise. -/
+/-- The weight of the part through the first position: the coefficient of {lean}`g` at its size if
+all its positions are even, and $`0` otherwise. -/
 private noncomputable def evenPartWeight (g : R⟦X⟧) (B : Finset ℕ) : R :=
   if ∀ y ∈ B, Even y then coeff #B g else 0
 
-/-- The sum over the noncrossing partitions of `t` in which the part through `0` has the weight
-`evenPartWeight g` and every other part has the free cumulant of the alternating word along it
-as its weight. -/
+/-- The sum over the noncrossing partitions of {lean}`t` in which the part through $`0` has the
+weight {lean}`evenPartWeight g` and every other part has the free cumulant of the alternating word
+along it as its weight. -/
 private noncomputable def firstPartSum (φ : A →ₗ[R] R) (a b : A) (g : R⟦X⟧) (t : Finset ℕ) :
     R :=
   ∑ P : NoncrossingPartition t,
     evenPartWeight g (P.val.part 0) * ∏ B ∈ P.val.parts with 0 ∉ B, freeCumulant φ (altWord a b) B
 
-/-- Extending a part by a position `y` outside it shifts its weight, or kills it if `y` is
-odd. -/
+/-- Extending a part by a position {lean}`y` outside it shifts its weight, or kills it if {lean}`y`
+is odd. -/
 private theorem evenPartWeight_insert (g : R⟦X⟧) {B : Finset ℕ} {y : ℕ} (hy : y ∉ B) :
     evenPartWeight g (insert y B) =
       if Even y then evenPartWeight (mk fun p => coeff (p + 1) g) B else 0 := by
   by_cases hye : Even y <;> simp [evenPartWeight, hye, card_insert_of_notMem hy]
 
-/-- On the empty set of positions, the sum is the constant coefficient of `g`. -/
+/-- On the empty set of positions, the sum is the constant coefficient of {lean}`g`. -/
 private theorem firstPartSum_empty (φ : A →ₗ[R] R) (a b : A) (g : R⟦X⟧) :
     firstPartSum φ a b g ∅ = coeff 0 g := by
   rw [firstPartSum, Fintype.sum_unique, Finpartition.parts_eq_empty_iff.2 rfl, filter_empty,
@@ -150,8 +154,8 @@ private theorem firstPartSum_empty (φ : A →ₗ[R] R) (a b : A) (g : R⟦X⟧)
       (notMem_empty 0)]
   simp [evenPartWeight]
 
-/-- The recursion by the last position `y` of the part through `0`: the positions before `y`
-carry a partition whose part through `0` is extended by `y`, and the positions after `y` carry an
+/-- The recursion by the last position $`y` of the part through $`0`: the positions before $`y`
+carry a partition whose part through $`0` is extended by $`y`, and the positions after $`y` carry an
 arbitrary noncrossing partition, whose total weight is a moment of the alternating word. -/
 private theorem firstPartSum_range_succ (hφ : φ 1 = 1) (a b : A) (g : R⟦X⟧) (L : ℕ) :
     firstPartSum φ a b g (range (L + 1)) =
@@ -200,8 +204,8 @@ private theorem firstPartSum_range_succ (hφ : φ 1 = 1) (a b : A) (g : R⟦X⟧
   · rfl
   · simp
 
-/-- On `0, …, 2n - 1`, the weighted sum is the `n`-th coefficient of `g(z P(z))`, where
-`P(z) = ∑_{m ≥ 0} φ ((b a)ᵐ b) zᵐ`. -/
+/-- On $`0, \ldots, 2n - 1`, the weighted sum is the {lean}`n`-th coefficient of $`g(z P(z))`, where
+$`P(z) = \sum_{m \ge 0} \varphi ((b a)^m b) z^m`. -/
 private theorem firstPartSum_range_two_mul (hφ : φ 1 = 1) (a b : A) (g : R⟦X⟧) (n : ℕ) :
     firstPartSum φ a b g (range (2 * n)) =
       coeff n (g.subst (X * mk fun m => φ ((b * a) ^ m * b))) := by
@@ -225,8 +229,9 @@ private theorem firstPartSum_range_two_mul (hφ : φ 1 = 1) (a b : A) (g : R⟦X
     prod_range'_two_mul_add_one]
   simp [altWord, Nat.even_add_one]
 
-/-- On `0, …, 2n`, the weighted sum is the `n`-th coefficient of `g₁(z P(z)) M_{ba}(z)`, where
-`g₁ = (g - g(0)) / z` and `P(z) = ∑_{m ≥ 0} φ ((b a)ᵐ b) zᵐ`. -/
+/-- On $`0, \ldots, 2n`, the weighted sum is the {lean}`n`-th coefficient of
+$`g_1(z P(z)) M_{ba}(z)`, where $`g_1 = (g - g(0)) / z` and
+$`P(z) = \sum_{m \ge 0} \varphi ((b a)^m b) z^m`. -/
 private theorem firstPartSum_range_two_mul_add_one (hφ : φ 1 = 1) (a b : A) (g : R⟦X⟧)
     (n : ℕ) :
     firstPartSum φ a b g (range (2 * n + 1)) =
@@ -243,9 +248,9 @@ private theorem firstPartSum_range_two_mul_add_one (hφ : φ 1 = 1) (a b : A) (g
     prod_range'_two_mul, coeff_momentSeries]
   simp [altWord, Nat.even_add_one]
 
-/-- If mixed free cumulants vanish, the moment of the alternating word along `0, …, L - 1` is the
-weighted sum for the free cumulant series of `a`: the part through `0` contains only positions of
-`a`. -/
+/-- If mixed free cumulants vanish, the moment of the alternating word along $`0, \ldots, L - 1` is
+the weighted sum for the free cumulant series of {lean}`a`: the part through $`0` contains only
+positions of {lean}`a`. -/
 private theorem apply_prod_range_eq_firstPartSum (hφ : φ 1 = 1) {a b : A}
     (hmix : MixedVanish φ a b) (L : ℕ) :
     φ (((List.range L).map (altWord a b)).prod) =
@@ -265,8 +270,8 @@ private theorem apply_prod_range_eq_firstPartSum (hφ : φ 1 = 1) {a b : A}
     obtain ⟨y, hy, hyo⟩ := he
     exact hmix (P.val.mem_part h0L) hy (by decide) (Nat.not_even_iff_odd.mpr hyo)
 
-/-- *The first functional equation*: `M_{ab}(z) = C_a(z P(z))` with
-`P(z) = ∑_{m ≥ 0} φ ((b a)ᵐ b) zᵐ`. -/
+/-- _The first functional equation_: $`M_{ab}(z) = C_a(z P(z))` with
+$`P(z) = \sum_{m \ge 0} \varphi ((b a)^m b) z^m`. -/
 private theorem momentSeries_mul_eq_subst (hφ : φ 1 = 1) {a b : A} (hmix : MixedVanish φ a b) :
     momentSeries φ (a * b) =
       (freeCumulantSeries φ a).subst (X * mk fun m => φ ((b * a) ^ m * b)) := by
@@ -276,15 +281,16 @@ private theorem momentSeries_mul_eq_subst (hφ : φ 1 = 1) {a b : A} (hmix : Mix
   simp [altWord]
 
 /-- When mixed free cumulants vanish, the first mixed moment factorises:
-`φ (a b) = φ a φ b`. -/
+$`\varphi(a b) = \varphi(a) \varphi(b)`. -/
 private theorem apply_mul_of_mixedVanish (hφ : φ 1 = 1) {a b : A} (hmix : MixedVanish φ a b) :
     φ (a * b) = φ a * φ b := by
   have h := congrArg (coeff 1) (momentSeries_mul_eq_subst hφ hmix)
   rw [coeff_momentSeries, pow_one, coeff_one_subst (by simp), coeff_one_freeCumulantSeries] at h
   simpa using h
 
-/-- *The second functional equation*: `Q(z) = R_a(z P(z)) M_{ba}(z)` with
-`P(z) = ∑_{m ≥ 0} φ ((b a)ᵐ b) zᵐ` and `Q(z) = ∑_{m ≥ 0} φ ((a b)ᵐ a) zᵐ`. -/
+/-- _The second functional equation_: $`Q(z) = R_a(z P(z)) M_{ba}(z)` with
+$`P(z) = \sum_{m \ge 0} \varphi ((b a)^m b) z^m` and
+$`Q(z) = \sum_{m \ge 0} \varphi ((a b)^m a) z^m`. -/
 private theorem mk_apply_mul_pow_mul_eq (hφ : φ 1 = 1) {a b : A} (hmix : MixedVanish φ a b) :
     (mk fun m => φ ((a * b) ^ m * a)) =
       (rSeries φ a).subst (X * mk fun m => φ ((b * a) ^ m * b)) * momentSeries φ (b * a) := by
@@ -297,7 +303,7 @@ private theorem mk_apply_mul_pow_mul_eq (hφ : φ 1 = 1) {a b : A} (hmix : Mixed
     prod_range'_two_mul_add_one]
   simp [altWord]
 
-/-- With `u = z P` and `v = z Q`, the functional equations give `u v = z M_{ab} (M_{ba} - 1)`. -/
+/-- With $`u = z P` and $`v = z Q`, the functional equations give $`u v = z M_{ab} (M_{ba} - 1)`. -/
 private theorem X_mul_mul_X_mul_eq (hφ : φ 1 = 1) {a b : A} (hba : MixedVanish φ b a) :
     (X * mk fun m => φ ((b * a) ^ m * b)) * (X * mk fun m => φ ((a * b) ^ m * a)) =
       X * momentSeries φ (a * b) * (momentSeries φ (b * a) - 1) := by
@@ -309,7 +315,7 @@ private theorem X_mul_mul_X_mul_eq (hφ : φ 1 = 1) {a b : A} (hba : MixedVanish
   rw [hC, mk_apply_mul_pow_mul_eq hφ hba]
   ring
 
-/-- The moment series of `a b` and `b a` agree when mixed cumulants vanish in both orders. -/
+/-- The moment series of $`a b` and $`b a` agree when mixed cumulants vanish in both orders. -/
 private theorem momentSeries_mul_comm_of_mixedVanish (hφ : φ 1 = 1) {a b : A}
     (hab : MixedVanish φ a b) (hba : MixedVanish φ b a) :
     momentSeries φ (a * b) = momentSeries φ (b * a) := by
@@ -318,7 +324,7 @@ private theorem momentSeries_mul_comm_of_mixedVanish (hφ : φ 1 = 1) {a b : A}
   rw [mul_assoc, mul_assoc] at h
   linear_combination -X_mul_injective h
 
-/-- `S_{ab} = S_a S_b` when mixed cumulants vanish in both orders. -/
+/-- $`S_{ab} = S_a S_b` when mixed cumulants vanish in both orders. -/
 private theorem sSeries_mul_of_mixedVanish (hφ : φ 1 = 1) {a b : A} (hab : MixedVanish φ a b)
     (hba : MixedVanish φ b a) (ha : IsUnit (φ a)) (hb : IsUnit (φ b))
     (hab' : IsUnit (φ (a * b))) :
@@ -363,9 +369,9 @@ private theorem sSeries_mul_of_mixedVanish (hφ : φ 1 = 1) {a b : A} (hab : Mix
 
 /-! ### Products of free elements -/
 
-/-- *The moments of `a b` and `b a` agree for free elements*: if `a ∈ B i` and `b ∈ B j` for
-`i ≠ j`, with `B` freely independent for a normalised `φ`, then `φ ((a b)ⁿ) = φ ((b a)ⁿ)` for
-every `n`. No traciality of `φ` is needed. -/
+/-- _The moments of $`a b` and $`b a` agree for free elements_: if {lean}`a ∈ B i` and
+{lean}`b ∈ B j` for $`i \ne j`, with {lean}`B` freely independent for a normalised {lean}`φ`, then
+$`\varphi ((a b)^n) = \varphi ((b a)^n)` for every $`n`. No traciality of {lean}`φ` is needed. -/
 theorem IsFreelyIndependent.momentSeries_mul_comm {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A}
     (ha : a ∈ B i) (hb : b ∈ B j) :
@@ -373,19 +379,19 @@ theorem IsFreelyIndependent.momentSeries_mul_comm {B : ι → Subalgebra R A}
   momentSeries_mul_comm_of_mixedVanish hφ (mixedVanish h hφ hij ha hb)
     (mixedVanish h hφ hij.symm hb ha)
 
-/-- *The moments of `c i * c j` and `c j * c i` agree for free elements*: if `c i` and `c j`, for
-`i ≠ j`, belong to a freely independent family for a normalised `φ`, then
-`φ ((c i * c j)ⁿ) = φ ((c j * c i)ⁿ)` for every `n`. -/
+/-- _The moments of {lean}`c i * c j` and {lean}`c j * c i` agree for free elements_: if {lean}`c i`
+and {lean}`c j`, for $`i \ne j`, belong to a freely independent family for a normalised {lean}`φ`,
+then $`\varphi((c(i) c(j))^n) = \varphi((c(j) c(i))^n)` for every $`n`. -/
 theorem IsFreelyIndependentElements.momentSeries_mul_comm {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) :
     momentSeries φ (c i * c j) = momentSeries φ (c j * c i) :=
   (isFreelyIndependentElements_iff.mp h).momentSeries_mul_comm hφ hij
     (Algebra.self_mem_adjoin_singleton R _) (Algebra.self_mem_adjoin_singleton R _)
 
-/-- The mean of a product of free elements with unit means is a unit: if `a ∈ B i` and `b ∈ B j`
-for `i ≠ j`, with `B` freely independent for a normalised `φ`, and `φ a` and `φ b` are units, then
-so is `φ (a b) = φ a φ b`. Unlike `IsFreelyIndependent.apply_mul_of_ne`, this holds over a
-semiring `A`. -/
+/-- The mean of a product of free elements with unit means is a unit: if {lean}`a ∈ B i` and
+{lean}`b ∈ B j` for $`i \ne j`, with {lean}`B` freely independent for a normalised {lean}`φ`, and
+{lean}`φ a` and {lean}`φ b` are units, then so is $`\varphi(a b) = \varphi(a) \varphi(b)`. Unlike
+{name}`IsFreelyIndependent.apply_mul_of_ne`, this holds over a semiring {lean}`A`. -/
 theorem IsFreelyIndependent.isUnit_apply_mul_of_ne {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A}
     (ha : a ∈ B i) (hb : b ∈ B j) (hua : IsUnit (φ a)) (hub : IsUnit (φ b)) :
@@ -393,19 +399,19 @@ theorem IsFreelyIndependent.isUnit_apply_mul_of_ne {B : ι → Subalgebra R A}
   rw [apply_mul_of_mixedVanish hφ (mixedVanish h hφ hij ha hb)]
   exact hua.mul hub
 
-/-- The mean of a product of two free elements with unit means is a unit: if `c i` and `c j`, for
-`i ≠ j`, belong to a freely independent family for a normalised `φ` and `φ (c i)` and `φ (c j)`
-are units, then so is `φ (c i * c j)`. -/
+/-- The mean of a product of two free elements with unit means is a unit: if {lean}`c i` and
+{lean}`c j`, for $`i \ne j`, belong to a freely independent family for a normalised {lean}`φ` and
+{lean}`φ (c i)` and {lean}`φ (c j)` are units, then so is {lean}`φ (c i * c j)`. -/
 theorem IsFreelyIndependentElements.isUnit_apply_mul_of_ne {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j)
     (hua : IsUnit (φ (c i))) (hub : IsUnit (φ (c j))) : IsUnit (φ (c i * c j)) :=
   (isFreelyIndependentElements_iff.mp h).isUnit_apply_mul_of_ne hφ hij
     (Algebra.self_mem_adjoin_singleton R _) (Algebra.self_mem_adjoin_singleton R _) hua hub
 
-/-- *Multiplicativity of the S-series*: if `a ∈ B i` and `b ∈ B j` for `i ≠ j`, with `B` freely
-independent for a normalised `φ`, and the means `φ a` and `φ b` are units, then
-`S_{ab} = S_a S_b`. The mean `φ (a b) = φ a φ b` of `a b` is then a unit too. No traciality of
-`φ` is needed. -/
+/-- _Multiplicativity of the S-series_: if {lean}`a ∈ B i` and {lean}`b ∈ B j` for $`i \ne j`, with
+{lean}`B` freely independent for a normalised {lean}`φ`, and the means {lean}`φ a` and {lean}`φ b`
+are units, then $`S_{ab} = S_a S_b`. The mean $`\varphi(a b) = \varphi(a) \varphi(b)` of $`a b` is
+then a unit too. No traciality of {lean}`φ` is needed. -/
 theorem IsFreelyIndependent.sSeries_mul {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A}
     (ha : a ∈ B i) (hb : b ∈ B j) (hua : IsUnit (φ a)) (hub : IsUnit (φ b)) :
@@ -414,9 +420,9 @@ theorem IsFreelyIndependent.sSeries_mul {B : ι → Subalgebra R A}
   sSeries_mul_of_mixedVanish hφ (mixedVanish h hφ hij ha hb) (mixedVanish h hφ hij.symm hb ha)
     hua hub _
 
-/-- *Multiplicativity of the S-series*: if `c i` and `c j`, for `i ≠ j`, belong to a freely
-independent family for a normalised `φ` and have unit means, then the S-series of `c i * c j` is
-the product of the S-series of `c i` and of `c j`. -/
+/-- _Multiplicativity of the S-series_: if {lean}`c i` and {lean}`c j`, for $`i \ne j`, belong to a
+freely independent family for a normalised {lean}`φ` and have unit means, then the S-series of
+{lean}`c i * c j` is the product of the S-series of {lean}`c i` and of {lean}`c j`. -/
 theorem IsFreelyIndependentElements.sSeries_mul {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j)
     (hua : IsUnit (φ (c i))) (hub : IsUnit (φ (c j))) :
@@ -425,10 +431,10 @@ theorem IsFreelyIndependentElements.sSeries_mul {c : ι → A}
   (isFreelyIndependentElements_iff.mp h).sSeries_mul hφ hij
     (Algebra.self_mem_adjoin_singleton R _) (Algebra.self_mem_adjoin_singleton R _) hua hub
 
-/-- *Multiplicativity of the formal S-series on finite products of free variables*: for a
-normalised `φ`, a freely independent family `B`, and a list `l : List (ι × A)` with pairwise
-distinct indices whose letters `p.2 ∈ B p.1` have unit means, the formal S-series of
-`(l.map Prod.snd).prod` is the product of the formal S-series of the letters. -/
+/-- _Multiplicativity of the formal S-series on finite products of free variables_: for a normalised
+{lean}`φ`, a freely independent family {lean}`B`, and a list {lean}`l : List (ι × A)` with pairwise
+distinct indices whose letters {lean}`∀ p ∈ l, p.2 ∈ B p.1` have unit means, the formal S-series of
+{lean}`(l.map Prod.snd).prod` is the product of the formal S-series of the letters. -/
 theorem IsFreelyIndependent.sSeries_list_prod {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {l : List (ι × A)}
     (hnodup : (l.map Prod.fst).Nodup) (hl : ∀ p ∈ l, p.2 ∈ B p.1)
@@ -450,9 +456,10 @@ theorem IsFreelyIndependent.sSeries_list_prod {B : ι → Subalgebra R A}
     simp only [List.attach_cons, List.map_cons, List.map_map, Function.comp_def, List.prod_cons]
     rw [ih hnodup.2 hl' hu']
 
-/-- *Multiplicativity of the formal S-series on finite products of free elements*: for a
-duplicate-free list `l` of indices of a freely independent family `c` with unit means under a
-normalised `φ`, the S-series of `(l.map c).prod` is the product of the S-series of the factors. -/
+/-- _Multiplicativity of the formal S-series on finite products of free elements_: for a
+duplicate-free list {lean}`l` of indices of a freely independent family {lean}`c` with unit means
+under a normalised {lean}`φ`, the S-series of {lean}`(l.map c).prod` is the product of the S-series
+of the factors. -/
 theorem IsFreelyIndependentElements.sSeries_list_prod {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {l : List ι} (hnodup : l.Nodup)
     (hu : ∀ i ∈ l, IsUnit (φ (c i))) :

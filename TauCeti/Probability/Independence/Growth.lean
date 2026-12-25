@@ -13,44 +13,46 @@ import TauCeti.MeasureTheory.Function.L1Space.HasFiniteIntegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 import TauCeti.Probability.IdentDistrib.Basic
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of independent identically distributed sequences
 
-For identically distributed real random variables `X 0, X 1, …` the ratios `X n / n` tend to `0`
-almost surely when `X 0` is integrable, without independence
-(`TauCeti.Probability.ae_tendsto_div_natCast_of_identDistrib`). Conversely, when the
-variables are independent and the positive part of `X 0` has infinite mean, almost surely
-`X n / n > C` for infinitely many `n`, simultaneously for every real `C`. So `X n / n → 0`
-almost surely exactly when `X 0` is integrable, and for nonnegative variables
-`limsup X n / n` is almost surely `0` or `∞` according as `E X 0` is finite or infinite.
+For identically distributed real random variables $`X 0, X 1, \ldots` the ratios $`X n / n` tend to
+$`0` almost surely when $`X 0` is integrable, without independence
+({name}`TauCeti.Probability.ae_tendsto_div_natCast_of_identDistrib`). Conversely, when the variables
+are independent and the positive part of $`X 0` has infinite mean, almost surely $`X n / n > C` for
+infinitely many $`n`, simultaneously for every real $`C`. So $`X n / n \to 0` almost surely exactly
+when $`X 0` is integrable, and for nonnegative variables $`\limsup(X, n) / n` is almost surely $`0`
+or $`\infty` according as $`E X 0` is finite or infinite.
 
-Applied to `log⁺ |X n|`, the dichotomy compares the growth of `|X n|` with geometric sequences:
-if `E log⁺ |X 0| < ∞`, almost surely `|X n| ≤ c ^ n` eventually for every `c > 1`, so
-`∑ X n / a ^ n` converges for every `a > 1`; if the variables are independent and
-`E log⁺ |X 0| = ∞`, almost surely `|X n| > C c ^ n` infinitely often for all real `C` and `c`.
-The first two of these statements need no independence.
-This is the form in which the dichotomy controls the immigration in a branching process with
-immigration (Seneta's theorem).
+Applied to $`\log^+ |X n|`, the dichotomy compares the growth of $`|X n|` with geometric sequences:
+if $`E \log^+ |X 0| < \infty`, almost surely $`|X n| \le c^n` eventually for every $`c > 1`, so
+$`\sum X n / a^n` converges for every $`a > 1`; if the variables are independent and
+$`E \log^+ |X 0| = \infty`, almost surely $`|X n| > C c^n` infinitely often for all real $`C` and
+$`c`. The first two of these statements need no independence. This is the form in which the
+dichotomy controls the immigration in a branching process with immigration (Seneta's theorem).
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.ae_frequently_lt_div_of_lintegral_ofReal_eq_top` — for
+* {forward}`ProbabilityTheory.iIndepFun.ae_frequently_lt_div_of_lintegral_ofReal_eq_top` — for
   independent, identically distributed variables whose positive part has infinite mean, almost
-  surely `C < X n / n` frequently for every `C`.
-* `ProbabilityTheory.iIndepFun.ae_frequently_lt_div_of_not_integrable` — the same for
+  surely $`C < X n / n` frequently for every $`C`.
+* {forward}`ProbabilityTheory.iIndepFun.ae_frequently_lt_div_of_not_integrable` — the same for
   nonnegative variables that are not integrable.
-* `ProbabilityTheory.iIndepFun.ae_tendsto_div_natCast_iff_integrable` — for independent,
-  identically distributed variables, `X n / n → 0` almost surely if and only if `X 0` is
+* {forward}`ProbabilityTheory.iIndepFun.ae_tendsto_div_natCast_iff_integrable` — for independent,
+  identically distributed variables, $`X n / n \to 0` almost surely if and only if $`X 0` is
   integrable.
-* `TauCeti.Probability.ae_eventually_abs_le_pow_of_integrable_posLog`,
-  `TauCeti.Probability.ae_summable_div_pow_of_integrable_posLog` and
-  `ProbabilityTheory.iIndepFun.ae_frequently_mul_pow_lt_abs_of_not_integrable_posLog` — the
+* {forward}`TauCeti.Probability.ae_eventually_abs_le_pow_of_integrable_posLog`,
+  {forward}`TauCeti.Probability.ae_summable_div_pow_of_integrable_posLog` and
+  {forward}`ProbabilityTheory.iIndepFun.ae_frequently_mul_pow_lt_abs_of_not_integrable_posLog` — the
   logarithmic forms.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   Lemma 12.1 and Exercise 12.2.
 -/
 
@@ -66,8 +68,9 @@ section IdentDistrib
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω}
   {Q : Measure Ω'} {X : ℕ → Ω → ℝ} {Y : Ω' → ℝ}
 
-/-- If `E log⁺ |Y| < ∞` for the common law `Y` of the `X n`, then almost surely `|X n| ≤ c ^ n`
-for all large `n`, simultaneously for every `c > 1`. The variables may be dependent. -/
+/-- If $`E \log^+ |Y| < \infty` for the common law {lean}`Y` of the $`X n`, then almost surely
+$`|X n| \le c^n` for all large $`n`, simultaneously for every $`c > 1`. The variables may be
+dependent. -/
 theorem ae_eventually_abs_le_pow_of_integrable_posLog (hid : ∀ i, IdentDistrib (X i) Y P Q)
     (hint : Integrable (fun ω ↦ Real.posLog (Y ω)) Q) :
     ∀ᵐ ω ∂P, ∀ c > (1 : ℝ), ∀ᶠ n : ℕ in atTop, |X n ω| ≤ c ^ n := by
@@ -87,8 +90,8 @@ theorem ae_eventually_abs_le_pow_of_integrable_posLog (hid : ∀ i, IdentDistrib
     _ ≤ Real.exp (n * Real.log c) := Real.exp_le_exp.2 (by linarith)
     _ = c ^ n := by rw [Real.exp_natCast_mul, Real.exp_log (one_pos.trans hc)]
 
-/-- If `E log⁺ |Y| < ∞` for the common law `Y` of the `X n`, then almost surely the series
-`∑ X n / a ^ n` is summable for every `a > 1`. The variables may be dependent. -/
+/-- If $`E \log^+ |Y| < \infty` for the common law {lean}`Y` of the $`X n`, then almost surely the
+series $`\sum X n / a^n` is summable for every $`a > 1`. The variables may be dependent. -/
 theorem ae_summable_div_pow_of_integrable_posLog (hid : ∀ i, IdentDistrib (X i) Y P Q)
     (hint : Integrable (fun ω ↦ Real.posLog (Y ω)) Q) :
     ∀ᵐ ω ∂P, ∀ a > (1 : ℝ), Summable fun n : ℕ ↦ X n ω / a ^ n := by
@@ -112,10 +115,10 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → ℝ}
 
-/-- **Growth of independent identically distributed variables with infinite mean.** If the
-variables `X n` are independent and identically distributed and the positive part of `X 0` has
-infinite mean, then almost surely `C < X n / n` for infinitely many `n`, simultaneously for every
-real `C`. -/
+/-- *Growth of independent identically distributed variables with infinite mean.* If the variables
+$`X n` are independent and identically distributed and the positive part of {lean}`X 0` has infinite
+mean, then almost surely $`C < X n / n` for infinitely many $`n`, simultaneously for every real
+$`C`. -/
 theorem ae_frequently_lt_div_of_lintegral_ofReal_eq_top (hindep : iIndepFun X P)
     (hid : ∀ i, IdentDistrib (X i) (X 0) P P)
     (htop : ∫⁻ ω, ENNReal.ofReal (X 0 ω) ∂P = ∞) :
@@ -156,10 +159,10 @@ theorem ae_frequently_lt_div_of_lintegral_ofReal_eq_top (hindep : iIndepFun X P)
     _ < ((k : ℝ) + 1) * n := by gcongr; linarith
     _ < X' n ω := hn
 
-/-- **Growth of nonnegative independent identically distributed variables with infinite mean.**
-If the variables `X n` are independent, identically distributed and nonnegative, and `X 0` is
-not integrable, then almost surely `C < X n / n` for infinitely many `n`, simultaneously for
-every real `C`. -/
+/-- *Growth of nonnegative independent identically distributed variables with infinite mean.*
+If the variables $`X n` are independent, identically distributed and nonnegative, and {lean}`X 0` is
+not integrable, then almost surely $`C < X n / n` for infinitely many $`n`, simultaneously for
+every real $`C`. -/
 theorem ae_frequently_lt_div_of_not_integrable (hindep : iIndepFun X P)
     (hid : ∀ i, IdentDistrib (X i) (X 0) P P) (hnonneg : 0 ≤ᵐ[P] X 0)
     (hint : ¬ Integrable (X 0) P) :
@@ -169,9 +172,9 @@ theorem ae_frequently_lt_div_of_not_integrable (hindep : iIndepFun X P)
   exact hint ((lintegral_ofReal_ne_top_iff_integrable
     (hid 0).aemeasurable_fst.aestronglyMeasurable hnonneg).1 h)
 
-/-- **The growth dichotomy for independent identically distributed variables.** For
-independent, identically distributed real variables, `X n / n` tends to `0` almost surely if and
-only if `X 0` is integrable. -/
+/-- *The growth dichotomy for independent identically distributed variables.* For
+independent, identically distributed real variables, $`X n / n` tends to $`0` almost surely if and
+only if {lean}`X 0` is integrable. -/
 theorem ae_tendsto_div_natCast_iff_integrable (hindep : iIndepFun X P)
     (hid : ∀ i, IdentDistrib (X i) (X 0) P P) :
     (∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ X n ω / n) atTop (𝓝 0)) ↔ Integrable (X 0) P := by
@@ -200,9 +203,9 @@ theorem ae_tendsto_div_natCast_iff_integrable (hindep : iIndepFun X P)
         |>.ae_frequently_lt_div_of_lintegral_ofReal_eq_top
           (fun i ↦ (hid i).comp measurable_neg) htop
 
-/-- If the `X n` are independent and identically distributed and `E log⁺ |X 0| = ∞`, then
-almost surely `C * c ^ n < |X n|` for infinitely many `n`, simultaneously for all real `C` and
-`c`. -/
+/-- If the $`X n` are independent and identically distributed and $`E \log^+ |X 0| = \infty`, then
+almost surely $`C \cdot c^n < |X n|` for infinitely many $`n`, simultaneously for all real $`C` and
+$`c`. -/
 theorem ae_frequently_mul_pow_lt_abs_of_not_integrable_posLog (hindep : iIndepFun X P)
     (hid : ∀ i, IdentDistrib (X i) (X 0) P P)
     (hint : ¬ Integrable (fun ω ↦ Real.posLog (X 0 ω)) P) :

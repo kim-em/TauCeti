@@ -13,20 +13,24 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Probability.Distributions.Gaussian.Conditional.Precision
 import TauCeti.Probability.Independence.Conditional
 import TauCeti.Probability.Independence.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of a triangular factor of the precision
 
-Let `x ~ N(μ, Q⁻¹)` on `ι → ℝ`, where the sites `ι` are linearly ordered and the precision factors
-as `Q = L Lᵀ` with `L` lower triangular and invertible, for instance the Cholesky factor of `Q`.
-For sites `i < j`, write `F(i, j)` for the sites `k > i` other than `j`. Then `L_{ji} = 0` exactly
-when `x_i` and `x_j` are conditionally independent given `x_{F(i, j)}`.
+Let $`x \sim N(\mu, Q^{-1})` on $`\iota \to \mathbb{R}`, where the sites $`\iota` are linearly
+ordered and the precision factors as $`Q = L L^T` with $`L` lower triangular and invertible, for
+instance the Cholesky factor of $`Q`. For sites $`i < j`, write $`F(i, j)` for the sites $`k > i`
+other than $`j`. Then $`L_{ji} = 0` exactly when $`x_i` and $`x_j` are conditionally independent
+given $`x_{F(i, j)}`.
 
-The coordinates `x_k`, `k ≥ i`, have precision `L' L'ᵀ`, where `L'` is the trailing block of `L`
-on those sites. The entry of `L' L'ᵀ` at `(i, j)` is `L_{ii} L_{ji}`, since row `i` of `L'` is zero
-off the diagonal, and `L_{ii} ≠ 0`. Applied to the law of these coordinates, the zero-precision
-criterion `TauCeti.Probability.condIndepFun_iff_precision_eq_zero` conditions on the sites `k ≥ i`
-other than `i` and `j`, which are those of `F(i, j)`.
+The coordinates $`x_k`, $`k \ge i`, have precision $`L' L'^T`, where $`L'` is the trailing block of
+$`L` on those sites. The entry of $`L' L'^T` at $`(i, j)` is $`L_{ii} L_{ji}`, since row $`i` of
+$`L'` is zero off the diagonal, and $`L_{ii} \ne 0`. Applied to the law of these coordinates, the
+zero-precision criterion {name}`TauCeti.Probability.condIndepFun_iff_precision_eq_zero` conditions
+on the sites $`k \ge i` other than $`i` and $`j`, which are those of $`F(i, j)`.
 
 In a sparse Cholesky factorization of the precision of a Gaussian Markov random field, the zeros
 of the factor are thus the conditional independences of each site and a later one given the
@@ -34,21 +38,21 @@ other later sites; they do not depend on the earlier ones.
 
 ## Main results
 
-* `TauCeti.Probability.map_restrict_gaussianLaw_inv_mul_transpose`: for `L` lower triangular and
-  invertible, the coordinates of `N(μ, (L Lᵀ)⁻¹)` in an upper set `U` of sites have the precision
-  `L_{UU} L_{UU}ᵀ`.
-* `TauCeti.Probability.apply_eq_zero_iff_condIndepFun_gaussianLaw`: for `Q = L Lᵀ` with `L`
-  lower triangular and invertible, `L_{ji} = 0` exactly when `x_i` and `x_j` are conditionally
-  independent given `x_{F(i, j)}`.
-* `TauCeti.Probability.cholesky_eq_zero_iff_condIndepFun`: the same for the Cholesky factor
-  `TauCeti.cholesky` of a positive definite precision (Rue–Held, Theorem 2.8).
+* {forward}`TauCeti.Probability.map_restrict_gaussianLaw_inv_mul_transpose`: for $`L` lower
+  triangular and invertible, the coordinates of $`N(\mu, (L L^T)^{-1})` in an upper set $`U` of
+  sites have the precision $`L_{UU} L_{UU}^T`.
+* {forward}`TauCeti.Probability.apply_eq_zero_iff_condIndepFun_gaussianLaw`: for $`Q = L L^T` with
+  $`L` lower triangular and invertible, $`L_{ji} = 0` exactly when $`x_i` and $`x_j` are
+  conditionally independent given $`x_{F(i, j)}`.
+* {forward}`TauCeti.Probability.cholesky_eq_zero_iff_condIndepFun`: the same for the Cholesky factor
+  {name}`TauCeti.cholesky` of a positive definite precision (Rue–Held, Theorem 2.8).
 
 ## References
 
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Theorem 2.8, (2.35), p. 42.
 * H. Rue and L. Held, Discrete spatial variation, chapter 12 of A. E. Gelfand, P. J. Diggle,
-  M. Fuentes and P. Guttorp (eds.), *Handbook of Spatial Statistics*, CRC Press, 2010,
+  M. Fuentes and P. Guttorp (eds.), _Handbook of Spatial Statistics_, CRC Press, 2010,
   Theorem 12.5, p. 186.
 -/
 
@@ -61,9 +65,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **Trailing coordinates of a Gaussian vector with precision `L Lᵀ`.** Let `L` be lower
-triangular and invertible and `U` an upper set of sites. The coordinates of `N(μ, (L Lᵀ)⁻¹)` in
-`U` have the Gaussian law with precision `L_{UU} L_{UU}ᵀ`. -/
+/-- *Trailing coordinates of a Gaussian vector with precision $`L L^T`.* Let {lean}`L` be lower
+triangular and invertible and {lean}`U` an upper set of sites. The coordinates of
+$`N(\mu, (L L^T)^{-1})` in {lean}`U` have the Gaussian law with precision $`L_{UU} L_{UU}^T`. -/
 theorem map_restrict_gaussianLaw_inv_mul_transpose {L : Matrix ι ι ℝ} (hL : L.IsLowerTriangular)
     (hdet : IsUnit L.det) (μ : ι → ℝ) {U : Finset ι} (hU : IsUpperSet (U : Set ι)) :
     (gaussianLaw μ (L * Lᵀ)⁻¹).map U.restrict = gaussianLaw (U.restrict μ)
@@ -74,10 +78,10 @@ theorem map_restrict_gaussianLaw_inv_mul_transpose {L : Matrix ι ι ℝ} (hL : 
   rw [map_restrict_gaussianLaw μ hS U, hL.submatrix_inv_mul_transpose_of_isUpperSet hdet
     Subtype.val_injective (by rwa [Subtype.range_coe_subtype])]
 
-/-- **Zeros of a triangular factor of the precision are conditional independences.** Let the
-sites be linearly ordered and let `Q = L Lᵀ` with `L` lower triangular and invertible. Under
-`N(μ, Q⁻¹)`, for sites `i < j`, `L_{ji} = 0` exactly when `x_i` and `x_j` are conditionally
-independent given the coordinates `x_k` with `i < k` and `k ≠ j`. -/
+/-- *Zeros of a triangular factor of the precision are conditional independences.* Let the sites be
+linearly ordered and let $`Q = L L^T` with {lean}`L` lower triangular and invertible. Under
+$`N(\mu, Q^{-1})`, for sites $`i < j`, $`L_{ji} = 0` exactly when $`x_i` and $`x_j` are
+conditionally independent given the coordinates $`x_k` with $`i < k` and $`k \ne j`. -/
 theorem apply_eq_zero_iff_condIndepFun_gaussianLaw {L Q : Matrix ι ι ℝ}
     (hL : L.IsLowerTriangular) (hdet : IsUnit L.det) (hLQ : L * Lᵀ = Q) (μ : ι → ℝ) {i j : ι}
     (hij : i < j) :
@@ -133,10 +137,10 @@ theorem apply_eq_zero_iff_condIndepFun_gaussianLaw {L Q : Matrix ι ι ℝ}
     (condIndepFun_iff_of_comap_eq ((Finset.measurable_restrict _).comp
       (Finset.measurable_restrict U)) (Finset.measurable_restrict F) hσ)
 
-/-- **Zeros of the Cholesky factor of the precision are conditional independences** (Rue–Held,
-Theorem 2.8). Let `L` be the lower Cholesky factor of a positive definite precision `Q` on
-`Fin n`. Under `N(μ, Q⁻¹)`, for `i < j`, `L_{ji} = 0` exactly when `x_i` and `x_j` are
-conditionally independent given the coordinates `x_k` with `i < k` and `k ≠ j`. -/
+/-- *Zeros of the Cholesky factor of the precision are conditional independences* (Rue–Held, Theorem
+2.8). Let $`L` be the lower Cholesky factor of a positive definite precision {lean}`Q` on
+{lean}`Fin n`. Under $`N(\mu, Q^{-1})`, for $`i < j`, $`L_{ji} = 0` exactly when $`x_i` and $`x_j`
+are conditionally independent given the coordinates $`x_k` with $`i < k` and $`k \ne j`. -/
 theorem cholesky_eq_zero_iff_condIndepFun {n : ℕ} (Q : PosDefMatrix n) (μ : Fin n → ℝ)
     {i j : Fin n} (hij : i < j) :
     (cholesky Q).val j i = 0 ↔ (fun x : Fin n → ℝ ↦ x i) ⟂ᵢ[({k | i < k ∧ k ≠ j} : Finset

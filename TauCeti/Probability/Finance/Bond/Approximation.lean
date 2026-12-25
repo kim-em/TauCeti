@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Finance.Bond.Trading
 public import TauCeti.MeasureTheory.VectorMeasure.Integral
 
+set_option doc.verso true
+
 /-!
 # Approximation of bond gains on the full horizon
 
@@ -23,12 +25,12 @@ The limit is the ordinary integral of interest income.
 Neither positivity of the short rate nor positivity of the initial bond price is required.
 
 The uniform estimate uses
-`MeasureTheory.VectorMeasure.tendstoUniformly_setIntegral_of_L1`; the elementary
-identification is `TauCeti.Finance.simpleGains_eq_setIntegral_vectorMeasureIcc_bondPrice`.
+{name}`MeasureTheory.VectorMeasure.tendstoUniformly_setIntegral_of_L1`; the elementary
+identification is {name}`TauCeti.Finance.simpleGains_eq_setIntegral_vectorMeasureIcc_bondPrice`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 
@@ -45,7 +47,7 @@ variable {Ω ι : Type*} {r : ℝ → ℝ} {β₀ T : ℝ}
   {l : Filter ι} {n : ι → ℕ} {τ : ι → ℕ → ℝ} {a : ι → ℕ → Ω → ℝ}
 
 /-- Approximation of a bond holding in full-horizon variation L¹ gives uniform convergence
-of its elementary gains to the integral of interest income `b r β`. This is a pathwise
+of its elementary gains to the integral of interest income $`b r \beta`. This is a pathwise
 statement: no measurability or moments in the sample variable are required. Convergence
 in variation L¹ permits arbitrary changes where the bond has zero variation. -/
 theorem tendstoUniformlyOn_simpleGains_bondPrice_of_L1

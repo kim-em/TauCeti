@@ -6,54 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.GraphicalModel.CondIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain rule and the factorization criterion for conditional independence
 
-For a law `p` on finitely many variables with finite state spaces, and any sets of variables
-`A`, `B`, `D`, `S`, the conditional independence `A ⊥ (B ∪ D) | S` holds if and only if
-`A ⊥ B | S` and `A ⊥ D | S ∪ B`. The forward direction contains *decomposition*
-(`A ⊥ (B ∪ D) | S` gives `A ⊥ B | S`) and *weak union* (it gives `A ⊥ D | S ∪ B`); the converse
-is *contraction*. No positivity and no disjointness of the sets is assumed.
+For a law $`p` on finitely many variables with finite state spaces, and any sets of variables $`A`,
+$`B`, $`D`, $`S`, the conditional independence $`A \bot (B \cup D) | S` holds if and only if
+$`A \bot B | S` and $`A \bot D | S \cup B`. The forward direction contains _decomposition_
+($`A \bot (B \cup D) | S` gives $`A \bot B | S`) and _weak union_ (it gives $`A \bot D | S \cup B`);
+the converse is _contraction_. No positivity and no disjointness of the sets is assumed.
 
 Together with symmetry, these are Dawid's axioms of conditional independence (the semi-graphoid
 axioms). The implications from the global to the local to the pairwise Markov property of a
 graph follow from them; the converse implications also need positivity and the intersection
 property.
 
-The *factorization criterion* says that if `p = f * g`, with `f` a function of the variables in
-`A ∪ S` and `g` a function of those in `B ∪ S`, and `A ∩ B ⊆ S`, then `A ⊥ B | S`; when moreover
-`A ∪ B ∪ S` contains every variable, this is a characterization.
+The _factorization criterion_ says that if $`p = f \cdot g`, with $`f` a function of the variables
+in $`A \cup S` and $`g` a function of those in $`B \cup S`, and $`A \cap B \subseteq S`, then
+$`A \bot B | S`; when moreover $`A \cup B \cup S` contains every variable, this is a
+characterization.
 
 ## Main statements
 
-* `TauCeti.GraphicalModel.CondIndep.mono_right`, `TauCeti.GraphicalModel.CondIndep.mono_left`:
-  decomposition, `A ⊥ C | S` gives `A ⊥ B | S` for `B ⊆ C`, and similarly on the left.
-* `TauCeti.GraphicalModel.condIndep_union_iff`: the chain rule, `A ⊥ (B ∪ D) | S` if and only if
-  `A ⊥ B | S` and `A ⊥ D | S ∪ B`.
-* `TauCeti.GraphicalModel.condIndep_of_eq_mul`: the factorization criterion, if `p = f * g` with
-  `f` a function of the variables in `A ∪ S` and `g` one of those in `B ∪ S`, and `A ∩ B ⊆ S`,
-  then `A ⊥ B | S`.
-* `TauCeti.GraphicalModel.condIndep_iff_exists_eq_mul`: when `A ∪ B ∪ S` contains every variable
-  and `A ∩ B ⊆ S`, `A ⊥ B | S` holds exactly when `p` is such a product.
+* {forward}`TauCeti.GraphicalModel.CondIndep.mono_right`,
+  {forward}`TauCeti.GraphicalModel.CondIndep.mono_left`: decomposition, $`A \bot C | S` gives
+  $`A \bot B | S` for $`B \subseteq C`, and similarly on the left.
+* {forward}`TauCeti.GraphicalModel.condIndep_union_iff`: the chain rule, $`A \bot (B \cup D) | S` if
+  and only if $`A \bot B | S` and $`A \bot D | S \cup B`.
+* {forward}`TauCeti.GraphicalModel.condIndep_of_eq_mul`: the factorization criterion, if
+  $`p = f \cdot g` with $`f` a function of the variables in $`A \cup S` and $`g` one of those in
+  $`B \cup S`, and $`A \cap B \subseteq S`, then $`A \bot B | S`.
+* {forward}`TauCeti.GraphicalModel.condIndep_iff_exists_eq_mul`: when $`A \cup B \cup S` contains
+  every variable and $`A \cap B \subseteq S`, $`A \bot B | S` holds exactly when $`p` is such a
+  product.
 
 ## Implementation notes
 
 Decomposition first sums the defining identity over the values of the dropped variables outside
-`A ∪ S`. The dropped variables in `A` are almost surely determined by those in `S`, so dropping
-them does not change the margins at configurations where `p(x_{A ∪ S})` is positive. Weak union
-and contraction multiply the defining identities by a margin, which is cancelled where it is
-positive; where it vanishes, both sides vanish.
+$`A \cup S`. The dropped variables in $`A` are almost surely determined by those in $`S`, so
+dropping them does not change the margins at configurations where $`p(x_{A \cup S})` is positive.
+Weak union and contraction multiply the defining identities by a margin, which is cancelled where it
+is positive; where it vanishes, both sides vanish.
 
-The factorization criterion is first proved when `A`, `B`, `S` partition the variables, by
-splitting the sum defining `p(x_S)` into a product of the two sums that the margins on `A ∪ S`
-and on `B ∪ S` leave; the general case enlarges `A` to the variables outside `B ∪ S`.
+The factorization criterion is first proved when $`A`, $`B`, $`S` partition the variables, by
+splitting the sum defining $`p(x_S)` into a product of the two sums that the margins on $`A \cup S`
+and on $`B \cup S` leave; the general case enlarges $`A` to the variables outside $`B \cup S`.
 
 ## References
 
-* R. Evans, *Graphical Models*, lecture notes, University of Oxford, Michaelmas 2018, version of
+* R. Evans, _Graphical Models_, lecture notes, University of Oxford, Michaelmas 2018, version of
   January 17, 2019: Theorem 2.4, Theorem 2.6, properties 2 to 4, and Remark 2.7.
-* A. P. Dawid, *Conditional independence in statistical theory*, J. Roy. Statist. Soc. Ser. B 41
+* A. P. Dawid, _Conditional independence in statistical theory_, J. Roy. Statist. Soc. Ser. B 41
   (1979), 1–31.
 -/
 
@@ -69,8 +75,9 @@ namespace TauCeti.GraphicalModel
 variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Fintype (X v)]
   [∀ v, DecidableEq (X v)] {p : (∀ v, X v) → ℝ≥0} {A B C D S : Finset V}
 
-/-- Decomposition when the dropped variables lie outside `A ∪ S`: the defining identity of
-`A ⊥ C | S`, summed over the values of the variables in `C \ B`, is that of `A ⊥ B | S`. -/
+/-- Decomposition when the dropped variables lie outside $`A \cup S`: the defining identity of
+$`A \bot C | S`, summed over the values of the variables in {lean}`C \ B`, is that of
+$`A \bot B | S`. -/
 private theorem CondIndep.mono_right_of_disjoint (h : CondIndep p A C S) (hBC : B ⊆ C)
     (hdisj : Disjoint (C \ B) (A ∪ S)) : CondIndep p A B S := condIndep_iff.2 fun x => by
   set F := univ.filter fun y : ∀ v, X v => ∀ v ∉ C \ B, y v = x v
@@ -99,7 +106,7 @@ private theorem CondIndep.mono_right_of_disjoint (h : CondIndep p A C S) (hBC : 
     _ = margin p (A ∪ S) x * margin p (B ∪ S) x := by
         rw [sum_margin_eq_margin_sdiff (sdiff_subset.trans subset_union_left), hBS]
 
-/-- Decomposition: if `A ⊥ C | S` and `B ⊆ C`, then `A ⊥ B | S`. -/
+/-- Decomposition: if $`A \bot C | S` and $`B \subseteq C`, then $`A \bot B | S`. -/
 theorem CondIndep.mono_right (h : CondIndep p A C S) (hBC : B ⊆ C) : CondIndep p A B S :=
   condIndep_iff.2 fun x => by
     -- The variables of `C` in `A ∪ S`: those in `A` are almost surely determined by `S`.
@@ -131,13 +138,13 @@ theorem CondIndep.mono_right (h : CondIndep p A C S) (hBC : B ⊆ C) : CondIndep
       have e₁ := condIndep_iff.1 h₁ x
       rwa [s₁, s₂, hFBS] at e₁
 
-/-- Decomposition on the left: if `C ⊥ A | S` and `B ⊆ C`, then `B ⊥ A | S`. -/
+/-- Decomposition on the left: if $`C \bot A | S` and $`B \subseteq C`, then $`B \bot A | S`. -/
 theorem CondIndep.mono_left (h : CondIndep p C A S) (hBC : B ⊆ C) : CondIndep p B A S :=
   (h.symm.mono_right hBC).symm
 
-/-- The chain rule for conditional independence: `A ⊥ (B ∪ D) | S` holds if and only if
-`A ⊥ B | S` and `A ⊥ D | S ∪ B`. The forward direction is decomposition and weak union, the
-converse is contraction. -/
+/-- The chain rule for conditional independence: $`A \bot (B \cup D) | S` holds if and only if
+$`A \bot B | S` and $`A \bot D | S \cup B`. The forward direction is decomposition and weak union,
+the converse is contraction. -/
 theorem condIndep_union_iff :
     CondIndep p A (B ∪ D) S ↔ CondIndep p A B S ∧ CondIndep p A D (S ∪ B) := by
   -- The sets of variables in the three identities, in a common form.
@@ -189,11 +196,12 @@ section Factorization
 
 variable {f g : (∀ v, X v) → ℝ≥0}
 
-/-- When every variable outside `A` lies in `B ∪ S`, a configuration `y` agreeing with `x` on
-`A ∪ S` and a configuration `z` agreeing with `x` on `B ∪ S` combine into the configuration equal
-to `z` on `A` and to `y` off `A`. So, for `f` a function of the variables in `A ∪ S` and `g` one of
-those in `B ∪ S`, the sum of `f * g` over the configurations agreeing with `x` on `S` is the
-product of the sum of `g` over the first kind and the sum of `f` over the second. -/
+/-- When every variable outside {lean}`A` lies in $`B \cup S`, a configuration $`y` agreeing with
+{lean}`x` on $`A \cup S` and a configuration $`z` agreeing with {lean}`x` on $`B \cup S` combine
+into the configuration equal to $`z` on {lean}`A` and to $`y` off {lean}`A`. So, for {lean}`f` a
+function of the variables in $`A \cup S` and {lean}`g` one of those in $`B \cup S`, the sum of
+$`f \cdot g` over the configurations agreeing with {lean}`x` on {lean}`S` is the product of the sum
+of {lean}`g` over the first kind and the sum of {lean}`f` over the second. -/
 private theorem sum_mul_sum_eq_sum_mul (hAB : Disjoint A B) (hAS : Disjoint A S)
     (hoff : ∀ v, v ∉ A → v ∈ B ∪ S) (hf : DependsOn f (A ∪ S : Set V))
     (hg : DependsOn g (B ∪ S : Set V)) (x : ∀ v, X v) :
@@ -246,8 +254,8 @@ private theorem sum_mul_sum_eq_sum_mul (hAB : Disjoint A B) (hAS : Disjoint A S)
         exacts [disjoint_left.1 hAB h' hv, disjoint_left.1 hAS h' hv]
       rw [piecewise_eq_of_notMem _ _ _ hvA]
 
-/-- The factorization criterion when `A`, `B`, `S` cover all the variables and `A` is disjoint
-from `B` and from `S`. -/
+/-- The factorization criterion when {lean}`A`, {lean}`B`, {lean}`S` cover all the variables and
+{lean}`A` is disjoint from {lean}`B` and from {lean}`S`. -/
 private theorem condIndep_of_eq_mul_of_partition (hAB : Disjoint A B) (hAS : Disjoint A S)
     (hcover : A ∪ B ∪ S = univ) (hf : DependsOn f (A ∪ S : Set V))
     (hg : DependsOn g (B ∪ S : Set V)) (hp : ∀ x, p x = f x * g x) : CondIndep p A B S :=
@@ -272,9 +280,9 @@ private theorem condIndep_of_eq_mul_of_partition (hAB : Disjoint A B) (hAS : Dis
     rw [hcover, margin_univ, hp, hmA, hmB, hmS]
     ring
 
-/-- The factorization criterion of conditional independence: if `p = f * g`, where `f` depends
-only on the variables in `A ∪ S` and `g` only on those in `B ∪ S`, and `A ∩ B ⊆ S`, then
-`A ⊥ B | S`. -/
+/-- The factorization criterion of conditional independence: if $`p = f \cdot g`, where {lean}`f`
+depends only on the variables in $`A \cup S` and {lean}`g` only on those in $`B \cup S`, and
+$`A \cap B \subseteq S`, then $`A \bot B | S`. -/
 theorem condIndep_of_eq_mul (hAB : A ∩ B ⊆ S) (hf : DependsOn f (A ∪ S : Set V))
     (hg : DependsOn g (B ∪ S : Set V)) (hp : ∀ x, p x = f x * g x) : CondIndep p A B S := by
   -- Enlarge `A` to all the variables outside `B ∪ S`, which `f` may also depend on.
@@ -297,9 +305,9 @@ theorem condIndep_of_eq_mul (hAB : A ∩ B ⊆ S) (hf : DependsOn f (A ∪ S : S
     (by simpa only [coe_sdiff, Set.sdiff_union_self] using hg) hp
   exact condIndep_sdiff_iff.1 (h.mono_left hA)
 
-/-- When `A ∪ B ∪ S` contains every variable and `A ∩ B ⊆ S`, the factorization criterion is a
-characterization: `A ⊥ B | S` holds exactly when `p = f * g` with `f` a function of the variables
-in `A ∪ S` and `g` one of those in `B ∪ S`. -/
+/-- When $`A \cup B \cup S` contains every variable and $`A \cap B \subseteq S`, the factorization
+criterion is a characterization: $`A \bot B | S` holds exactly when $`p = f \cdot g` with $`f` a
+function of the variables in $`A \cup S` and $`g` one of those in $`B \cup S`. -/
 theorem condIndep_iff_exists_eq_mul (hAB : A ∩ B ⊆ S) (hcover : A ∪ B ∪ S = univ) :
     CondIndep p A B S ↔ ∃ f g : (∀ v, X v) → ℝ≥0, DependsOn f (A ∪ S : Set V) ∧
       DependsOn g (B ∪ S : Set V) ∧ ∀ x, p x = f x * g x := by

@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Independence.Basic
 public import TauCeti.MeasureTheory.Integral.Bochner.Multilinear
 
+set_option doc.verso true
+
 /-!
 # Expectations of multilinear maps of independent random vectors
 
@@ -16,19 +18,21 @@ vectors is integrable. In Banach spaces its expectation is the map applied to th
 expectations. This extends the bilinear expectation identity to arbitrary finite families,
 including families whose coordinates take values in different spaces.
 
-The proofs adapt Mathlib's `ProbabilityTheory.IndepFun.integrable_bilin`,
-`ProbabilityTheory.IndepFun.integral_bilin` and
-`ProbabilityTheory.IndepFun.integral_bilin_comp_comp`, replacing the bilinear
-product-measure argument by its finite multilinear counterpart.
+The proofs adapt Mathlib's
+{name (scope := "Mathlib.Probability.Independence.Integration")}`ProbabilityTheory.IndepFun.integrable_bilin`,
+{name (scope := "Mathlib.Probability.Independence.Integration")}`ProbabilityTheory.IndepFun.integral_bilin`
+and
+{name (scope := "Mathlib.Probability.Independence.Integration")}`ProbabilityTheory.IndepFun.integral_bilin_comp_comp`,
+replacing the bilinear product-measure argument by its finite multilinear counterpart.
 
 The statements allow almost everywhere strongly measurable random vectors in nonseparable
 spaces. They use the joint product law and the multilinear Fubini formula
-`ContinuousMultilinearMap.integral_pi`. Independence supplies probability normalization,
+{name}`ContinuousMultilinearMap.integral_pi`. Independence supplies probability normalization,
 including for an empty family.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 2–8.
 -/
 

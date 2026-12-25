@@ -12,45 +12,54 @@ public import TauCeti.Probability.InfinitelyDivisible.Exponent
 import TauCeti.MeasureTheory.Measure.LevyConvergence
 import TauCeti.Probability.Distributions.CompoundPoisson.Intensity
 import TauCeti.Probability.InfinitelyDivisible.Root
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the law of a Lévy–Khintchine triplet
 
-Every Lévy–Khintchine triplet `T = (b, σ², ν)` is the triplet of a law on `ℝ`, and that law is
-infinitely divisible.
+Every Lévy–Khintchine triplet $`T = (b, \sigma^2, \nu)` is the triplet of a law on $`\mathbb{R}`,
+and that law is infinitely divisible.
 
-A Lévy measure gives finite mass to `{x | r ≤ |x|}` for every `r > 0`. When `ν` is finite, the
-law with triplet `T` is the convolution of the Gaussian law `N(b - ∫ x 1_{|x| ≤ 1} dν, σ²)` with
-the compound Poisson law with intensity `ν`. For a general `ν`, the triplets `T_k` with Lévy
-measure `ν` restricted to `{x | 1 / (k + 1) ≤ |x|}` have finite Lévy measures, their exponents
-converge pointwise to the exponent `ψ` of `T`, and Lévy's continuity theorem produces a law with
-characteristic function `exp ∘ ψ`. The law with triplet `n⁻¹ • T` is an `n`-th root of the law
-with triplet `T`, so that law is infinitely divisible.
+A Lévy measure gives finite mass to $`\{x \mid r \le |x|\}` for every $`r > 0`. When $`\nu` is
+finite, the law with triplet $`T` is the convolution of the Gaussian law
+$`N\left(b - \int x \, 1_{|x| \le 1} \, d\nu, \sigma^2\right)` with the compound Poisson law with
+intensity $`\nu`. For a general $`\nu`, the triplets $`T_k` with Lévy measure $`\nu` restricted to
+$`\{x \mid 1 / (k + 1) \le |x|\}` have finite Lévy measures, their exponents converge pointwise to
+the exponent $`\psi` of $`T`, and Lévy's continuity theorem produces a law with characteristic
+function $`\exp \circ \psi`. The law with triplet $`n^{-1} \cdot T` is an $`n`-th root of the law
+with triplet $`T`, so that law is infinitely divisible.
 
 ## Main results
 
-* `TauCeti.hasLevyTriplet_gaussianReal_conv_compoundPoissonMeasure`: for a finite Lévy measure,
-  the Gaussian law convolved with the compound Poisson law of the jumps has triplet `T`.
-* `TauCeti.LevyTriplet.tendsto_exponent_restrict`: the exponents of the truncated triplets
-  converge to that of `T`, as do the integrals against their Lévy measures
-  (`TauCeti.LevyTriplet.tendsto_integral_restrict_levyMeasure`).
-* `TauCeti.HasLevyTriplet.iidSumLaw`: the sum of `n` independent draws from a law with triplet
-  `T` has triplet `n • T`.
-* `TauCeti.HasLevyTriplet.isInfinitelyDivisible`: a law with a triplet is infinitely divisible.
-* `TauCeti.LevyTriplet.exists_hasLevyTriplet`: every triplet is the triplet of an infinitely
-  divisible law.
-* `TauCeti.HasLevyTriplet.of_iidSumLaw_eq`: the `n`-th root of a law with triplet `T` has triplet
-  `n⁻¹ • T`.
+* {forward}`TauCeti.hasLevyTriplet_gaussianReal_conv_compoundPoissonMeasure`: for a finite Lévy
+  measure, the Gaussian law convolved with the compound Poisson law of the jumps has triplet $`T`.
+* {forward}`TauCeti.LevyTriplet.tendsto_exponent_restrict`: the exponents of the truncated triplets
+  converge to that of $`T`, as do the integrals against their Lévy measures
+  ({forward}`TauCeti.LevyTriplet.tendsto_integral_restrict_levyMeasure`).
+* {forward}`TauCeti.HasLevyTriplet.iidSumLaw`: the sum of $`n` independent draws from a law with
+  triplet $`T` has triplet $`n \cdot T`.
+* {forward}`TauCeti.HasLevyTriplet.isInfinitelyDivisible`: a law with a triplet is infinitely
+  divisible.
+* {forward}`TauCeti.LevyTriplet.exists_hasLevyTriplet`: every triplet is the triplet of an
+  infinitely divisible law.
+* {forward}`TauCeti.HasLevyTriplet.of_iidSumLaw_eq`: the $`n`-th root of a law with triplet $`T` has
+  triplet $`n^{-1} \cdot T`.
 
-The truncation argument is adapted from B. Braams, `lean-CKMA`
-(<https://github.com/bjbraams/lean-CKMA>), file `CKMA/Probability/InfinitelyDivisible/Law.lean`
-(`exists_charFun_eq_exp_exponent`, `isInfinitelyDivisible_of_forall_charFun_eq_exp`).
+The truncation argument is adapted from B. Braams,
+[lean-CKMA](https://github.com/bjbraams/lean-CKMA) ({url}`https://github.com/bjbraams/lean-CKMA`),
+file [CKMA/Probability/InfinitelyDivisible/Law.lean][CKMA-Law] (the source's lemma that the
+exponent's exponential is a characteristic function, the source's infinite-divisibility
+criterion via characteristic functions).
+
+[CKMA-Law]: https://github.com/bjbraams/lean-CKMA/blob/a3d5c532c2c9fd026214083eb9b24938cc639f24/CKMA/Probability/InfinitelyDivisible/Law.lean
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Corollary 7.6,
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Corollary 7.6,
   p. 151.
-* A. Klenke, *Probability Theory*, 2nd ed., Springer, 2014, Theorem 16.17, p. 376.
+* A. Klenke, _Probability Theory_, 2nd ed., Springer, 2014, Theorem 16.17, p. 376.
 -/
 
 public section
@@ -62,9 +71,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **Finite Lévy measures.** If the Lévy measure `ν` of `T = (b, σ², ν)` is finite, the Gaussian
-law `N(b - ∫ x 1_{|x| ≤ 1} dν, σ²)` convolved with the compound Poisson law with intensity `ν`
-(rate `ν ℝ` and jump law `ν / ν ℝ`) has triplet `T`. -/
+/-- *Finite Lévy measures.* If the Lévy measure $`\nu` of $`T = (b, \sigma^2, \nu)` is finite, the
+Gaussian law $`N\left(b - \int x \, 1_{|x| \le 1} \, d\nu, \sigma^2\right)` convolved with the
+compound Poisson law with intensity $`\nu` (rate $`\nu \mathbb{R}` and jump law
+$`\nu / \nu \mathbb{R}`) has triplet {lean}`T`. -/
 theorem hasLevyTriplet_gaussianReal_conv_compoundPoissonMeasure (T : LevyTriplet)
     [IsFiniteMeasure T.levyMeasure] :
     HasLevyTriplet (gaussianReal (T.drift - ∫ x, Real.truncate 1 x ∂T.levyMeasure) T.gaussVar ∗
@@ -77,8 +87,9 @@ theorem hasLevyTriplet_gaussianReal_conv_compoundPoissonMeasure (T : LevyTriplet
   ring
 
 /-- Integrals against the Lévy measures of the truncated triplets
-`T.restrict {x | (k + 1)⁻¹ ≤ |x|}` converge to the integral against the Lévy measure of `T`, for
-every integrable `f`: the sets increase to `{0}ᶜ`, which carries the Lévy measure. -/
+{lean}`fun k : ℕ => T.restrict {x | ((k : ℝ) + 1)⁻¹ ≤ |x|}` converge to the integral against the
+Lévy measure of {lean}`T`, for every integrable {lean}`f`: the sets increase to
+{lean}`({0}ᶜ : Set ℝ)`, which carries the Lévy measure. -/
 theorem LevyTriplet.tendsto_integral_restrict_levyMeasure {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (T : LevyTriplet) {f : ℝ → E} (hf : Integrable f T.levyMeasure) :
     Tendsto (fun k : ℕ => ∫ x, f x ∂(T.restrict {x | ((k : ℝ) + 1)⁻¹ ≤ |x|}).levyMeasure)
@@ -102,8 +113,8 @@ theorem LevyTriplet.tendsto_integral_restrict_levyMeasure {E : Type*} [NormedAdd
   rwa [hU, Measure.restrict_eq_self_of_ae_mem
     (measure_eq_zero_iff_ae_notMem.1 T.measure_zero)] at h
 
-/-- The exponents of the triplets `(b, σ², ν|_{|x| ≥ 1 / (k + 1)})` converge to the exponent of
-`(b, σ², ν)`. -/
+/-- The exponents of the triplets $`(b, \sigma^2, \nu|_{|x| \ge 1 / (k + 1)})` converge to the
+exponent of $`(b, \sigma^2, \nu)`. -/
 theorem LevyTriplet.tendsto_exponent_restrict (T : LevyTriplet) (t : ℝ) :
     Tendsto (fun k : ℕ => (T.restrict {x | ((k : ℝ) + 1)⁻¹ ≤ |x|}).exponent t) atTop
       (𝓝 (T.exponent t)) := by
@@ -129,8 +140,8 @@ private theorem exists_hasLevyTriplet_aux (T : LevyTriplet) :
       exact (Complex.continuous_exp.tendsto _).comp (T.tendsto_exponent_restrict t)
   exact ⟨μ₀, hasLevyTriplet_iff.2 fun t => congrFun hμ₀ t⟩
 
-/-- The law of the sum of `n` independent draws from a law with triplet `T` has triplet
-`n • T`. -/
+/-- The law of the sum of {lean}`n` independent draws from a law with triplet {lean}`T` has triplet
+$`n \cdot T`. -/
 theorem HasLevyTriplet.iidSumLaw {μ : Measure ℝ} {T : LevyTriplet} (h : HasLevyTriplet μ T)
     (n : ℕ) : HasLevyTriplet (TauCeti.iidSumLaw μ n) ((n : ℝ≥0) • T) := by
   have := h.isProbabilityMeasure
@@ -138,7 +149,8 @@ theorem HasLevyTriplet.iidSumLaw {μ : Measure ℝ} {T : LevyTriplet} (h : HasLe
   rw [charFun_iidSumLaw, h.charFun_eq, LevyTriplet.exponent_smul, ← Complex.exp_natCast_mul]
   norm_cast
 
-/-- A law with triplet `T` has an `n`-th root with triplet `n⁻¹ • T`, for every `n ≥ 1`. -/
+/-- A law with triplet {lean}`T` has an {lean}`n`-th root with triplet $`n^{-1} \cdot T`, for every
+$`n \ge 1`. -/
 private theorem HasLevyTriplet.exists_iidSumLaw_eq {μ : Measure ℝ} {T : LevyTriplet}
     (h : HasLevyTriplet μ T) {n : ℕ} (hn : 0 < n) :
     ∃ ν : Measure ℝ, HasLevyTriplet ν ((n : ℝ≥0)⁻¹ • T) ∧ TauCeti.iidSumLaw ν n = μ := by
@@ -146,23 +158,23 @@ private theorem HasLevyTriplet.exists_iidSumLaw_eq {μ : Measure ℝ} {T : LevyT
   refine ⟨ν, hν, (hν.iidSumLaw n).measure_eq ?_⟩
   rwa [smul_smul, mul_inv_cancel₀ (by exact_mod_cast hn.ne'), one_smul]
 
-/-- **Triplets give infinite divisibility.** A law with a Lévy–Khintchine triplet `T` is
-infinitely divisible: for `n ≥ 1`, a law with triplet `n⁻¹ • T` is an `n`-th root. -/
+/-- *Triplets give infinite divisibility.* A law with a Lévy–Khintchine triplet {lean}`T` is
+infinitely divisible: for $`n \ge 1`, a law with triplet $`n^{-1} \cdot T` is an $`n`-th root. -/
 theorem HasLevyTriplet.isInfinitelyDivisible {μ : Measure ℝ} {T : LevyTriplet}
     (h : HasLevyTriplet μ T) : IsInfinitelyDivisible μ := by
   refine isInfinitelyDivisible_iff.2 ⟨h.isProbabilityMeasure, fun n hn => ?_⟩
   obtain ⟨ν, hν, hroot⟩ := h.exists_iidSumLaw_eq hn
   exact ⟨ν, hν.isProbabilityMeasure, hroot⟩
 
-/-- **Existence.** Every Lévy–Khintchine triplet is the triplet of an infinitely divisible
+/-- *Existence.* Every Lévy–Khintchine triplet is the triplet of an infinitely divisible
 law. -/
 theorem LevyTriplet.exists_hasLevyTriplet (T : LevyTriplet) :
     ∃ μ : Measure ℝ, IsInfinitelyDivisible μ ∧ HasLevyTriplet μ T :=
   let ⟨μ, hμ⟩ := exists_hasLevyTriplet_aux T
   ⟨μ, hμ.isInfinitelyDivisible, hμ⟩
 
-/-- **The triplet of a root.** If `μ` has triplet `T` and `ν` is an `n`-th root of `μ`, `n ≥ 1`,
-then `ν` has triplet `n⁻¹ • T`. -/
+/-- *The triplet of a root.* If {lean}`μ` has triplet {lean}`T` and {lean}`ν` is an {lean}`n`-th
+root of {lean}`μ`, $`n \ge 1`, then {lean}`ν` has triplet $`n^{-1} \cdot T`. -/
 theorem HasLevyTriplet.of_iidSumLaw_eq {μ ν : Measure ℝ} {T : LevyTriplet}
     (h : HasLevyTriplet μ T) [IsProbabilityMeasure ν] {n : ℕ} (hn : 0 < n)
     (hν : TauCeti.iidSumLaw ν n = μ) : HasLevyTriplet ν ((n : ℝ≥0)⁻¹ • T) := by

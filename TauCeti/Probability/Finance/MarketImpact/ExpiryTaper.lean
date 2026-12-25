@@ -13,48 +13,57 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth expiry tapers of program-trader hedging demand
 
-In the feedback model of Sircar and Papanicolaou, program traders hold `ρᵢ` delta hedges of
-claims `i` with prices `Cᵢ(x, t)` at spot `x` and time `t`. A hedge that is switched off abruptly
-at the maturity `Tᵢ` of its claim makes the program-trader demand, and through market clearing the
-asset price, jump at `Tᵢ`. Here each hedge is instead tapered off smoothly over
-`[Tᵢ - εᵢ, Tᵢ]` by the weight
+In the feedback model of Sircar and Papanicolaou, program traders hold $`\rho_i` delta hedges of
+claims $`i` with prices $`C_i(x, t)` at spot $`x` and time $`t`. A hedge that is switched off
+abruptly at the maturity $`T_i` of its claim makes the program-trader demand, and through market
+clearing the asset price, jump at $`T_i`. Here each hedge is instead tapered off smoothly over
+$`[T_i - \varepsilon_i, T_i]` by the weight
 
-`wᵢ(t) = θ((Tᵢ - t) / εᵢ) = 1 - θ((t - (Tᵢ - εᵢ)) / εᵢ)`
+$`w_i(t) = \theta((T_i - t) / \varepsilon_i) = 1 - \theta((t - (T_i - \varepsilon_i)) / \varepsilon_i)`
 
-(`TauCeti.Finance.expiryTaper`, `TauCeti.Finance.expiryTaper_eq_one_sub`), where `θ` is the smooth
-transition `Real.smoothTransition`, `θ(s) = e^(-1/s) / (e^(-1/s) + e^(-1/(1 - s)))` on `(0, 1)`,
-equal to `0` for `s ≤ 0` and to `1` for `s ≥ 1`. The program-trader demand is then
+({forward}`TauCeti.Finance.expiryTaper`, {forward}`TauCeti.Finance.expiryTaper_eq_one_sub`), where
+$`\theta` is the smooth transition {name}`Real.smoothTransition`,
+$`\theta(s) = e^{-1/s} / (e^{-1/s} + e^{-1/(1 - s)})` on $`(0, 1)`, equal to $`0` for $`s \le 0` and
+to $`1` for $`s \ge 1`. The program-trader demand is then
 
-`𝓗(x, t) = ∑ᵢ ρᵢ wᵢ(t) ∂ₓCᵢ(x, t)`
+$`\mathcal{H}(x, t) = \sum_i \rho_i w_i(t) \partial_x C_i(x, t)`
 
-(`TauCeti.Finance.taperedHedgeDemand`), specified on the whole time line, before, during and after
-every maturity. For `εᵢ > 0`:
+({forward}`TauCeti.Finance.taperedHedgeDemand`), specified on the whole time line, before, during
+and after every maturity. For $`\varepsilon_i > 0`:
 
-* `wᵢ` is smooth, takes values in `[0, 1]` and is nonincreasing; it equals `1` exactly on
-  `t ≤ Tᵢ - εᵢ` and `0` exactly on `t ≥ Tᵢ` (`TauCeti.Finance.expiryTaper_eq_one_iff`,
-  `TauCeti.Finance.expiryTaper_eq_zero_iff`);
-* every derivative of `wᵢ` of positive order vanishes outside `(Tᵢ - εᵢ, Tᵢ)`, in particular at
-  both joins `Tᵢ - εᵢ` and `Tᵢ` (`TauCeti.Finance.iteratedDeriv_expiryTaper_eq_zero_of_notMem_Ioo`);
-* at the midpoint `Tᵢ - εᵢ / 2` the weight is `1 / 2` and its derivative is `-2 / εᵢ`
-  (`TauCeti.Finance.expiryTaper_sub_half`, `TauCeti.Finance.deriv_expiryTaper_sub_half`);
-* `wᵢ(t)` vanishes faster than every power of `Tᵢ - t`
-  (`TauCeti.Finance.exists_expiryTaper_le_mul_abs_pow`), so a tapered hedge has zero terminal
-  trace even when the hedge ratio blows up polynomially at maturity, uniformly over the spot
-  (`TauCeti.Finance.tendstoUniformly_expiryTaper_mul`).
+* $`w_i` is smooth, takes values in $`[0, 1]` and is nonincreasing; it equals $`1` exactly on
+  $`t \le T_i - \varepsilon_i` and $`0` exactly on $`t \ge T_i`
+  ({forward}`TauCeti.Finance.expiryTaper_eq_one_iff`,
+  {forward}`TauCeti.Finance.expiryTaper_eq_zero_iff`);
+* every derivative of $`w_i` of positive order vanishes outside $`(T_i - \varepsilon_i, T_i)`, in
+  particular at both joins $`T_i - \varepsilon_i` and $`T_i`
+  ({forward}`TauCeti.Finance.iteratedDeriv_expiryTaper_eq_zero_of_notMem_Ioo`);
+* at the midpoint $`T_i - \varepsilon_i / 2` the weight is $`1 / 2` and its derivative is
+  $`-2 / \varepsilon_i` ({forward}`TauCeti.Finance.expiryTaper_sub_half`,
+  {forward}`TauCeti.Finance.deriv_expiryTaper_sub_half`);
+* $`w_i(t)` vanishes faster than every power of $`T_i - t`
+  ({forward}`TauCeti.Finance.exists_expiryTaper_le_mul_abs_pow`), so a tapered hedge has zero
+  terminal trace even when the hedge ratio blows up polynomially at maturity, uniformly over the
+  spot ({forward}`TauCeti.Finance.tendstoUniformly_expiryTaper_mul`).
 
 For the demand, settled claims drop out of the sum
-(`TauCeti.Finance.taperedHedgeDemand_eq_sum_filter`), the demand is untapered before every
-taper starts and zero after every maturity. Its spot derivative `𝓗ₓ = ∑ᵢ ρᵢ wᵢ Cᵢ,ₓₓ`, which
-enters the clearing margin `1 - 𝓗 - x 𝓗ₓ`, is
-`TauCeti.Finance.hasDerivAt_taperedHedgeDemand_spot`. Its time derivative, which enters the drift
-of the clearing price, includes the weight derivatives:
-`𝓗ₜ = ∑ᵢ ρᵢ (wᵢ' ∂ₓCᵢ + wᵢ ∂ₜ∂ₓCᵢ)` (`TauCeti.Finance.hasDerivAt_taperedHedgeDemand_time`).
+({forward}`TauCeti.Finance.taperedHedgeDemand_eq_sum_filter`), the demand is untapered before every
+taper starts and zero after every maturity. Its spot derivative
+$`\mathcal{H}_x = \sum_i \rho_i w_i C_{i,xx}`, which enters the clearing margin
+$`1 - \mathcal{H} - x \mathcal{H}_x`, is
+{forward}`TauCeti.Finance.hasDerivAt_taperedHedgeDemand_spot`. Its time derivative, which enters the
+drift of the clearing price, includes the weight derivatives:
+$`\mathcal{H}_t = \sum_i \rho_i (w_i' \partial_x C_i + w_i \partial_t \partial_x C_i)`
+({forward}`TauCeti.Finance.hasDerivAt_taperedHedgeDemand_time`).
 
-The taper only changes the demand; the terminal cash flow `hᵢ(X_{Tᵢ})` of each claim is not
+The taper only changes the demand; the terminal cash flow $`h_i(X_{T_i})` of each claim is not
 tapered.
 
 ## References
@@ -76,10 +85,11 @@ section Taper
 
 variable {T ε t : ℝ}
 
-/-- The smooth expiry taper `w(t) = θ((T - t) / ε)` of a hedge whose claim matures at `T`, where
-`θ` is `Real.smoothTransition`. For `ε > 0` it switches the hedge off over `[T - ε, T]`: it equals
-`1` up to `T - ε` and `0` from `T` on. For `ε ≠ 0` it is `1 - θ((t - (T - ε)) / ε)`
-(`expiryTaper_eq_one_sub`). -/
+/-- The smooth expiry taper $`w(t) = \theta((T - t) / \varepsilon)` of a hedge whose claim matures
+at {lean}`T`, where $`\theta` is {name}`Real.smoothTransition`. For $`\varepsilon > 0` it switches
+the hedge off over $`[T - \varepsilon, T]`: it equals $`1` up to $`T - \varepsilon` and $`0` from
+{lean}`T` on. For $`\varepsilon \ne 0` it is $`1 - \theta((t - (T - \varepsilon)) / \varepsilon)`
+({forward}`expiryTaper_eq_one_sub`). -/
 def expiryTaper (T ε t : ℝ) : ℝ :=
   smoothTransition ((T - t) / ε)
 
@@ -87,7 +97,7 @@ def expiryTaper (T ε t : ℝ) : ℝ :=
 theorem expiryTaper_def (T ε t : ℝ) : expiryTaper T ε t = smoothTransition ((T - t) / ε) :=
   (rfl)
 
-/-- The expiry taper is one minus the smooth transition started at `T - ε`. -/
+/-- The expiry taper is one minus the smooth transition started at $`T - \varepsilon`. -/
 theorem expiryTaper_eq_one_sub (hε : ε ≠ 0) :
     expiryTaper T ε t = 1 - smoothTransition ((t - (T - ε)) / ε) := by
   rw [expiryTaper_def, ← smoothTransition.one_sub]
@@ -111,23 +121,23 @@ theorem contDiff_expiryTaper {n : ℕ∞} (T ε : ℝ) : ContDiff ℝ n (expiryT
 theorem antitone_expiryTaper (T : ℝ) (hε : 0 ≤ ε) : Antitone (expiryTaper T ε) :=
   fun _ _ h ↦ smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) hε)
 
-/-- The expiry taper equals one exactly up to the start `T - ε` of the taper. -/
+/-- The expiry taper equals one exactly up to the start $`T - \varepsilon` of the taper. -/
 @[simp]
 theorem expiryTaper_eq_one_iff (hε : 0 < ε) : expiryTaper T ε t = 1 ↔ t ≤ T - ε := by
   rw [expiryTaper_def, smoothTransition.eq_one_iff_one_le, one_le_div hε]
   constructor <;> intro h <;> linarith
 
-/-- The expiry taper vanishes exactly from the maturity `T` on. -/
+/-- The expiry taper vanishes exactly from the maturity {lean}`T` on. -/
 @[simp]
 theorem expiryTaper_eq_zero_iff (hε : 0 < ε) : expiryTaper T ε t = 0 ↔ T ≤ t := by
   rw [expiryTaper_def, smoothTransition.zero_iff_nonpos, div_le_iff₀ hε, zero_mul, sub_nonpos]
 
-/-- The expiry taper equals one up to the start `T - ε` of the taper. -/
+/-- The expiry taper equals one up to the start $`T - \varepsilon` of the taper. -/
 @[simp]
 theorem expiryTaper_eq_one_of_le_sub (hε : 0 < ε) (ht : t ≤ T - ε) : expiryTaper T ε t = 1 :=
   (expiryTaper_eq_one_iff hε).2 ht
 
-/-- The expiry taper vanishes from the maturity `T` on. -/
+/-- The expiry taper vanishes from the maturity {lean}`T` on. -/
 @[simp]
 theorem expiryTaper_eq_zero_of_le (hε : 0 ≤ ε) (ht : T ≤ t) : expiryTaper T ε t = 0 :=
   smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith) hε)
@@ -136,19 +146,20 @@ theorem expiryTaper_eq_zero_of_le (hε : 0 ≤ ε) (ht : T ≤ t) : expiryTaper 
 theorem expiryTaper_pos (hε : 0 < ε) (ht : t < T) : 0 < expiryTaper T ε t :=
   smoothTransition.pos_of_pos (div_pos (by linarith) hε)
 
-/-- The expiry taper is less than one after the start `T - ε` of the taper. -/
+/-- The expiry taper is less than one after the start $`T - \varepsilon` of the taper. -/
 theorem expiryTaper_lt_one (hε : 0 ≤ ε) (ht : T - ε < t) : expiryTaper T ε t < 1 := by
   rcases hε.eq_or_lt with rfl | hε
   · simp [expiryTaper_def]
   exact smoothTransition.lt_one_of_lt_one ((div_lt_one hε).2 (by linarith))
 
-/-- The expiry taper is `1 / 2` at the midpoint `T - ε / 2` of the taper. -/
+/-- The expiry taper is $`1 / 2` at the midpoint $`T - \varepsilon / 2` of the taper. -/
 @[simp]
 theorem expiryTaper_sub_half (hε : ε ≠ 0) : expiryTaper T ε (T - ε / 2) = 1 / 2 := by
   rw [expiryTaper_def, show (T - (T - ε / 2)) / ε = 1 / 2 by field_simp; ring,
     smoothTransition.half]
 
-/-- The derivative of the expiry taper at `t` is `-θ'((T - t) / ε) / ε`. -/
+/-- The derivative of the expiry taper at {lean}`t` is
+$`-\theta'((T - t) / \varepsilon) / \varepsilon`. -/
 theorem hasDerivAt_expiryTaper (T ε t : ℝ) :
     HasDerivAt (expiryTaper T ε) (-(deriv smoothTransition ((T - t) / ε) / ε)) t := by
   have h : HasDerivAt (fun y ↦ (T - y) / ε) (-1 / ε) t :=
@@ -157,7 +168,8 @@ theorem hasDerivAt_expiryTaper (T ε t : ℝ) :
     deriv smoothTransition ((T - t) / ε) * (-1 / ε) by ring]
   exact h.smoothTransition
 
-/-- The derivative of the expiry taper at `t` is `-θ'((T - t) / ε) / ε`. -/
+/-- The derivative of the expiry taper at {lean}`t` is
+$`-\theta'((T - t) / \varepsilon) / \varepsilon`. -/
 theorem deriv_expiryTaper (T ε t : ℝ) :
     deriv (expiryTaper T ε) t = -(deriv smoothTransition ((T - t) / ε) / ε) :=
   (hasDerivAt_expiryTaper T ε t).deriv
@@ -166,15 +178,16 @@ theorem deriv_expiryTaper (T ε t : ℝ) :
 theorem deriv_expiryTaper_nonpos (T : ℝ) (hε : 0 ≤ ε) (t : ℝ) : deriv (expiryTaper T ε) t ≤ 0 :=
   (antitone_expiryTaper T hε).deriv_nonpos
 
-/-- The derivative of the expiry taper is `-2 / ε` at the midpoint `T - ε / 2` of the taper. -/
+/-- The derivative of the expiry taper is $`-2 / \varepsilon` at the midpoint $`T - \varepsilon / 2`
+of the taper. -/
 theorem deriv_expiryTaper_sub_half : deriv (expiryTaper T ε) (T - ε / 2) = -2 / ε := by
   rcases eq_or_ne ε 0 with rfl | hε
   · simp [deriv_expiryTaper]
   rw [deriv_expiryTaper, show (T - (T - ε / 2)) / ε = 1 / 2 by field_simp; ring,
     smoothTransition.deriv_half, neg_div]
 
-/-- Every derivative of positive order of the expiry taper vanishes outside `(T - ε, T)`, in
-particular at both ends `T - ε` and `T` of the taper. -/
+/-- Every derivative of positive order of the expiry taper vanishes outside $`(T - \varepsilon, T)`,
+in particular at both ends $`T - \varepsilon` and {lean}`T` of the taper. -/
 theorem iteratedDeriv_expiryTaper_eq_zero_of_notMem_Ioo (hε : 0 ≤ ε) {n : ℕ} (hn : n ≠ 0)
     (ht : t ∉ Ioo (T - ε) T) : iteratedDeriv n (expiryTaper T ε) t = 0 := by
   -- `expiryTaper T ε` is the smooth transition composed with the affine map `s ↦ ε⁻¹ (T - s)`.
@@ -191,7 +204,7 @@ theorem iteratedDeriv_expiryTaper_eq_zero_of_notMem_Ioo (hε : 0 ≤ ε) {n : �
   rwa [show expiryTaper T ε = fun s ↦ smoothTransition (ε⁻¹ * (T - s)) from
     funext fun s ↦ by rw [expiryTaper_def, div_eq_inv_mul]]
 
-/-- The expiry taper vanishes at the maturity `T` faster than every power of `T - t`. -/
+/-- The expiry taper vanishes at the maturity {lean}`T` faster than every power of $`T - t`. -/
 theorem exists_expiryTaper_le_mul_abs_pow (T ε : ℝ) (n : ℕ) :
     ∃ C, ∀ t, expiryTaper T ε t ≤ C * |T - t| ^ n := by
   obtain ⟨C₀, hθ⟩ := smoothTransition.exists_le_mul_abs_pow n
@@ -199,9 +212,9 @@ theorem exists_expiryTaper_le_mul_abs_pow (T ε : ℝ) (n : ℕ) :
   calc expiryTaper T ε t ≤ C₀ * |(T - t) / ε| ^ n := hθ _
     _ = C₀ / |ε| ^ n * |T - t| ^ n := by rw [abs_div, div_pow]; ring
 
-/-- **Zero terminal trace of a tapered hedge.** If `g x t` grows at most like a power of
-`1 / (T - t)` as `t ↑ T`, uniformly in `x`, then the tapered quantity `w(t) g x t` tends to zero
-as `t → T`, uniformly in `x`. -/
+/-- *Zero terminal trace of a tapered hedge.* If $`g(x, t)` grows at most like a power of
+$`1 / (T - t)` as $`t \uparrow T`, uniformly in $`x`, then the tapered quantity $`w(t)\, g(x, t)`
+tends to zero as $`t \to T`, uniformly in $`x`. -/
 theorem tendstoUniformly_expiryTaper_mul {X : Type*} (hε : 0 ≤ ε) {g : X → ℝ → ℝ} {M : ℝ}
     {m : ℕ} (hg : ∀ᶠ t in 𝓝[<] T, ∀ x, |g x t| ≤ M / (T - t) ^ m) :
     TendstoUniformly (fun t x ↦ expiryTaper T ε t * g x t) 0 (𝓝 T) := by
@@ -228,8 +241,8 @@ theorem tendstoUniformly_expiryTaper_mul {X : Type*} (hε : 0 ≤ ε) {g : X →
   · filter_upwards [self_mem_nhdsWithin] with t ht x
     simp [expiryTaper_eq_zero_of_le hε ht, hδ]
 
-/-- **Zero terminal trace of a tapered hedge**, pointwise: if `g t` grows at most like a power of
-`1 / (T - t)` as `t ↑ T`, then `w(t) g t` tends to zero as `t → T`. -/
+/-- *Zero terminal trace of a tapered hedge*, pointwise: if $`g(t)` grows at most like a power of
+$`1 / (T - t)` as $`t \uparrow T`, then $`w(t)\, g(t)` tends to zero as $`t \to T`. -/
 theorem tendsto_expiryTaper_mul (hε : 0 ≤ ε) {g : ℝ → ℝ} {M : ℝ} {m : ℕ}
     (hg : ∀ᶠ t in 𝓝[<] T, |g t| ≤ M / (T - t) ^ m) :
     Tendsto (fun t ↦ expiryTaper T ε t * g t) (𝓝 T) (𝓝 0) :=
@@ -242,9 +255,10 @@ section Demand
 
 variable {ι : Type*} [Fintype ι] (ρ T ε : ι → ℝ) (C : ι → ℝ → ℝ → ℝ)
 
-/-- The program-trader demand `𝓗(x, t) = ∑ᵢ ρᵢ wᵢ(t) ∂ₓCᵢ(x, t)` at spot `x` and time `t` of
-traders holding `ρᵢ` delta hedges of claims `i` with prices `Cᵢ(x, t)`, each hedge tapered off by
-the expiry taper `wᵢ = expiryTaper (T i) (ε i)` over `[Tᵢ - εᵢ, Tᵢ]`. -/
+/-- The program-trader demand $`\mathcal{H}(x, t) = \sum_i \rho_i w_i(t) \partial_x C_i(x, t)` at
+spot {lean}`x` and time {lean}`t` of traders holding $`\rho_i` delta hedges of claims $`i` with
+prices $`C_i(x, t)`, each hedge tapered off by the expiry taper
+$`w_i = \operatorname{expiryTaper}(T(i), \varepsilon(i))` over $`[T_i - \varepsilon_i, T_i]`. -/
 def taperedHedgeDemand (x t : ℝ) : ℝ :=
   ∑ i, ρ i * expiryTaper (T i) (ε i) t * deriv (fun y ↦ C i y t) x
 
@@ -272,14 +286,15 @@ theorem taperedHedgeDemand_eq_zero_of_forall_le (hε : ∀ i, 0 ≤ ε i) {t : �
   simp [taperedHedgeDemand_def, expiryTaper_eq_zero_of_le (hε _) (ht _)]
 
 /-- Before every taper starts the tapered hedging demand is the untapered delta-hedging demand
-`∑ᵢ ρᵢ ∂ₓCᵢ`. -/
+$`\sum_i \rho_i \partial_x C_i`. -/
 theorem taperedHedgeDemand_eq_sum_of_forall_le_sub (hε : ∀ i, 0 < ε i) {t : ℝ}
     (ht : ∀ i, t ≤ T i - ε i) (x : ℝ) :
     taperedHedgeDemand ρ T ε C x t = ∑ i, ρ i * deriv (fun y ↦ C i y t) x := by
   simp [taperedHedgeDemand_def, expiryTaper_eq_one_of_le_sub (hε _) (ht _)]
 
 /-- The spot derivative of the tapered hedging demand is the tapered gamma sum
-`𝓗ₓ = ∑ᵢ ρᵢ wᵢ(t) Γᵢ`, where `Γᵢ` is the spot derivative of the delta of claim `i`. -/
+$`\mathcal{H}_x = \sum_i \rho_i w_i(t) \Gamma_i`, where $`\Gamma_i` is the spot derivative of the
+delta of claim $`i`. -/
 theorem hasDerivAt_taperedHedgeDemand_spot {Γ : ι → ℝ} {x t : ℝ}
     (hC : ∀ i, HasDerivAt (fun y ↦ deriv (fun z ↦ C i z t) y) (Γ i) x) :
     HasDerivAt (fun y ↦ taperedHedgeDemand ρ T ε C y t)
@@ -287,9 +302,9 @@ theorem hasDerivAt_taperedHedgeDemand_spot {Γ : ι → ℝ} {x t : ℝ}
   simp only [taperedHedgeDemand_def]
   exact HasDerivAt.fun_sum fun i _ ↦ (hC i).const_mul _
 
-/-- The time derivative of the tapered hedging demand includes the derivatives of the expiry
-tapers: `𝓗ₜ = ∑ᵢ ρᵢ (wᵢ'(t) ∂ₓCᵢ + wᵢ(t) cᵢ)`, where `cᵢ` is the time derivative of the delta of
-claim `i`. -/
+/-- The time derivative of the tapered hedging demand includes the derivatives of the expiry tapers:
+$`\mathcal{H}_t = \sum_i \rho_i (w_i'(t) \partial_x C_i + w_i(t) c_i)`, where $`c_i` is the time
+derivative of the delta of claim $`i`. -/
 theorem hasDerivAt_taperedHedgeDemand_time {c : ι → ℝ} {x t : ℝ}
     (hC : ∀ i, HasDerivAt (fun τ ↦ deriv (fun y ↦ C i y τ) x) (c i) t) :
     HasDerivAt (fun τ ↦ taperedHedgeDemand ρ T ε C x τ)

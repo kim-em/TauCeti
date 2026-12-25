@@ -8,16 +8,18 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Function.L2Space
 
+set_option doc.verso true
+
 /-!
 # Weighted errors for stock gains
 
-A stock with drift coefficient `D` and diffusion coefficient `V` requires one holding
+A stock with drift coefficient $`D` and diffusion coefficient $`V` requires one holding
 approximation to converge in two different topologies: absolute drift variation and square
-diffusion energy. For a target holding `a`, use the single weight
-`w = |D| / (1 + |a|) + V²`. Its square-error integral controls both errors, even when the
+diffusion energy. For a target holding $`a`, use the single weight
+$`w = |D| / (1 + |a|) + V^2`. Its square-error integral controls both errors, even when the
 holding has only integrable drift gains rather than square-integrable drift gains.
 
-The drift estimate is Cauchy–Schwarz with the complementary weight `|D| (1 + |a|)`.
+The drift estimate is Cauchy–Schwarz with the complementary weight $`|D| (1 + |a|)`.
 This weight is integrable as soon as both the asset drift and the target drift gains are
 integrable. All results work for an arbitrary time measure, so they apply pathwise on a
 finite horizon without any expected-energy or expected-variation assumption. Signed and
@@ -29,7 +31,7 @@ energy, not each factor separately.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 
@@ -45,7 +47,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {a D V e : α → ℝ}
 
 /-- Integrable asset drift and squared diffusion, together with measurable target drift gains,
-give finite mass for `w = |D| / (1 + |a|) + V²`, without requiring measurable holdings
+give finite mass for $`w = |D| / (1 + |a|) + V^2`, without requiring measurable holdings
 separately. -/
 theorem integrable_abs_div_one_add_abs_add_sq (hD : Integrable D μ)
     (haD : AEStronglyMeasurable (fun x ↦ a x * D x) μ)

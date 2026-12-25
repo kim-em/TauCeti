@@ -7,50 +7,60 @@ module
 
 public import TauCeti.Probability.Distributions.Dirichlet.Basic
 import TauCeti.Probability.Distributions.Dirichlet.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant rebalanced portfolios and Cover's universal portfolio
 
-A market sequence on the assets `ι` is a sequence `x : ℕ → ι → ℝ` of price relatives: one unit
-invested in asset `j` in period `i` becomes `x i j` units. A portfolio `b` is a point of the
-probability simplex `TauCeti.simplex ι`. The *constant rebalanced portfolio* `b` invests the
-fraction `b j` of its wealth in asset `j` in every period, so that from initial wealth `1` it
-holds `crpWealth x n b = ∏ i < n, b ⬝ᵥ x i` after `n` periods.
+A market sequence on the assets $`\iota` is a sequence $`x : \mathbb{N} \to \iota \to \mathbb{R}` of
+price relatives: one unit invested in asset $`j` in period $`i` becomes $`x(i, j)` units. A
+portfolio $`b` is a point of the probability simplex {forward_lean}`TauCeti.simplex ι`. The
+_constant rebalanced portfolio_ $`b` invests the fraction $`b(j)` of its wealth in asset $`j` in
+every period, so that from initial wealth $`1` it holds
+$`\operatorname{crpWealth}(x, n, b) = \prod_{i < n} b \cdot x(i)` after $`n` periods.
 
-Cover's *universal portfolio* averages over all constant rebalanced portfolios with respect to the
-uniform law on the simplex, Tau Ceti's Dirichlet law `dirichletMeasure` with every parameter `1`.
-Its wealth after `n` periods is `universalWealth x n`, the average of `crpWealth x n b`, and in
-period `n` it holds the portfolio `universalPortfolio x n`, the average of the portfolios `b`
-weighted by the wealth `crpWealth x n b` they earned in the first `n` periods.
+Cover's _universal portfolio_ averages over all constant rebalanced portfolios with respect to the
+uniform law on the simplex, Tau Ceti's Dirichlet law {name}`TauCeti.Probability.dirichletMeasure`
+with every parameter $`1`. Its wealth after $`n` periods is $`\operatorname{universalWealth}(x, n)`,
+the average of $`\operatorname{crpWealth}(x, n, b)`, and in period $`n` it holds the portfolio
+$`\operatorname{universalPortfolio}(x, n)`, the average of the portfolios $`b` weighted by the
+wealth $`\operatorname{crpWealth}(x, n, b)` they earned in the first $`n` periods.
 
 ## Main definitions
 
-* `TauCeti.crpWealth x n b`: the wealth of the constant rebalanced portfolio `b` after `n`
-  periods.
-* `TauCeti.uniformSimplex ι`: the uniform law on the simplex, as a measure on
-  `EuclideanSpace ℝ ι`; it is the zero measure for empty `ι`.
-* `TauCeti.universalWealth x n`: the average of `crpWealth x n b` under `uniformSimplex ι`.
-* `TauCeti.universalPortfolio x n`: the universal portfolio of period `n`; it is the junk vector
-  `0` when `universalWealth x n = 0`.
+* {forward}`TauCeti.crpWealth` x n b: the wealth of the constant rebalanced portfolio $`b` after
+  $`n` periods.
+* {forward}`TauCeti.uniformSimplex` ι: the uniform law on the simplex, as a measure on
+  {forward_lean}`EuclideanSpace ℝ ι`; it is the zero measure for empty $`\iota`.
+* {forward}`TauCeti.universalWealth` x n: the average of $`\operatorname{crpWealth}(x, n, b)` under
+  {forward}`TauCeti.uniformSimplex` ι.
+* {forward}`TauCeti.universalPortfolio` x n: the universal portfolio of period $`n`; it is the junk
+  vector $`0` when $`\operatorname{universalWealth}(x, n) = 0`.
 
 ## Main results
 
-* `TauCeti.universalPortfolio_dotProduct`: the return of the universal portfolio in period `n`
-  is `universalWealth x (n + 1) / universalWealth x n`, for every market sequence.
-* `TauCeti.prod_universalPortfolio_eq`: for nonempty `ι` and price relatives that are
-  nonnegative in the periods before `n`, the wealth obtained by investing in the universal
-  portfolios of the periods `0, …, n - 1` is `universalWealth x n` (Cover, Lemma 1).
-* `TauCeti.integrable_crpWealth`, `TauCeti.integrable_mul_crpWealth`: the wealths `crpWealth x n b`
-  and the weighted weights `b j * crpWealth x n b` are integrable under `uniformSimplex ι`.
-* `TauCeti.universalPortfolio_mem_simplex`: for price relatives that are nonnegative in the
-  periods before `n` and positive universal wealth after `n` periods, the universal portfolio of
-  period `n` is a portfolio.
+* {forward}`TauCeti.universalPortfolio_dotProduct`: the return of the universal portfolio in period
+  $`n` is $`\operatorname{universalWealth}(x, n + 1) / \operatorname{universalWealth}(x, n)`, for
+  every market sequence.
+* {forward}`TauCeti.prod_universalPortfolio_eq`: for nonempty $`\iota` and price relatives that are
+  nonnegative in the periods before $`n`, the wealth obtained by investing in the universal
+  portfolios of the periods $`0, \ldots, n - 1` is $`\operatorname{universalWealth}(x, n)` (Cover,
+  Lemma 1).
+* {forward}`TauCeti.integrable_crpWealth`, {forward}`TauCeti.integrable_mul_crpWealth`: the wealths
+  $`\operatorname{crpWealth}(x, n, b)` and the weighted weights
+  $`b(j) \cdot \operatorname{crpWealth}(x, n, b)` are integrable under
+  {forward}`TauCeti.uniformSimplex` ι.
+* {forward}`TauCeti.universalPortfolio_mem_simplex`: for price relatives that are nonnegative in the
+  periods before $`n` and positive universal wealth after $`n` periods, the universal portfolio of
+  period $`n` is a portfolio.
 
 ## References
 
-* T. M. Cover, *Universal portfolios*, Mathematical Finance 1 (1991), 1–29, equation (3), p. 3,
+* T. M. Cover, _Universal portfolios_, Mathematical Finance 1 (1991), 1–29, equation (3), p. 3,
   and Lemma 1, p. 6.
-* A. Blum and A. Kalai, *Universal portfolios with and without transaction costs*, Machine
+* A. Blum and A. Kalai, _Universal portfolios with and without transaction costs_, Machine
   Learning 35 (1999), 193–205, equation (1), p. 5.
 -/
 
@@ -64,8 +74,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The wealth after `n` periods of the constant rebalanced portfolio `b` on the market sequence
-`x`, from initial wealth `1`: the product of the returns `b ⬝ᵥ x i` over the periods `i < n`. -/
+/-- The wealth after {lean}`n` periods of the constant rebalanced portfolio {lean}`b` on the market
+sequence {lean}`x`, from initial wealth $`1`: the product of the returns $`b \cdot x(i)` over the
+periods $`i < n`. -/
 def crpWealth (x : ℕ → ι → ℝ) (n : ℕ) (b : ι → ℝ) : ℝ :=
   ∏ i ∈ range n, b ⬝ᵥ x i
 
@@ -74,12 +85,13 @@ theorem crpWealth_def (x : ℕ → ι → ℝ) (n : ℕ) (b : ι → ℝ) :
     crpWealth x n b = ∏ i ∈ range n, b ⬝ᵥ x i :=
   (rfl)
 
-/-- Before the first period the wealth is the initial wealth `1`. -/
+/-- Before the first period the wealth is the initial wealth $`1`. -/
 @[simp]
 theorem crpWealth_zero (x : ℕ → ι → ℝ) (b : ι → ℝ) : crpWealth x 0 b = 1 := by
   rw [crpWealth_def, range_zero, prod_empty]
 
-/-- In period `n` the wealth of a constant rebalanced portfolio is multiplied by its return. -/
+/-- In period {lean}`n` the wealth of a constant rebalanced portfolio is multiplied by its return.
+-/
 theorem crpWealth_succ (x : ℕ → ι → ℝ) (n : ℕ) (b : ι → ℝ) :
     crpWealth x (n + 1) b = crpWealth x n b * (b ⬝ᵥ x n) := by
   rw [crpWealth_def, crpWealth_def, prod_range_succ]
@@ -90,15 +102,15 @@ theorem continuous_crpWealth (x : ℕ → ι → ℝ) (n : ℕ) : Continuous (cr
   simp only [funext (crpWealth_def x n), dotProduct]
   fun_prop
 
-/-- A portfolio with nonnegative weights earns nonnegative wealth after `n` periods on a market
-sequence whose price relatives in these periods are nonnegative. -/
+/-- A portfolio with nonnegative weights earns nonnegative wealth after {lean}`n` periods on a
+market sequence whose price relatives in these periods are nonnegative. -/
 theorem crpWealth_nonneg {x : ℕ → ι → ℝ} {n : ℕ} (hx : ∀ i < n, ∀ j, 0 ≤ x i j) {b : ι → ℝ}
     (hb : ∀ j, 0 ≤ b j) : 0 ≤ crpWealth x n b :=
   prod_nonneg fun i hi ↦ sum_nonneg fun j _ ↦ mul_nonneg (hb j) (hx i (mem_range.mp hi) j)
 
 variable (ι) in
-/-- The uniform law on the portfolio simplex: the Dirichlet law with every parameter `1`, a
-measure on `EuclideanSpace ℝ ι`. It is the zero measure for empty `ι`. -/
+/-- The uniform law on the portfolio simplex: the Dirichlet law with every parameter $`1`, a
+measure on {lean}`EuclideanSpace ℝ ι`. It is the zero measure for empty {lean}`ι`. -/
 abbrev uniformSimplex : Measure (EuclideanSpace ℝ ι) :=
   dirichletMeasure fun _ ↦ (1 : ℝ)
 
@@ -106,8 +118,9 @@ abbrev uniformSimplex : Measure (EuclideanSpace ℝ ι) :=
 instance [Nonempty ι] : IsProbabilityMeasure (uniformSimplex ι) :=
   isProbabilityMeasure_dirichletMeasure fun _ ↦ one_pos
 
-/-- The wealth after `n` periods of Cover's universal portfolio: the average of the wealths
-`crpWealth x n b` of the constant rebalanced portfolios under the uniform law on the simplex. -/
+/-- The wealth after {lean}`n` periods of Cover's universal portfolio: the average of the wealths
+$`\operatorname{crpWealth}(x, n, b)` of the constant rebalanced portfolios under the uniform law on
+the simplex. -/
 def universalWealth (x : ℕ → ι → ℝ) (n : ℕ) : ℝ :=
   ∫ b, crpWealth x n (fun j ↦ b j) ∂uniformSimplex ι
 
@@ -116,25 +129,25 @@ theorem universalWealth_def (x : ℕ → ι → ℝ) (n : ℕ) :
     universalWealth x n = ∫ b, crpWealth x n (fun j ↦ b j) ∂uniformSimplex ι :=
   (rfl)
 
-/-- Cover's universal portfolio for period `n` (counting from `0`): coordinate `j` is the
-average of `b j` weighted by the wealth `crpWealth x n b` earned in the first `n` periods. When
-`universalWealth x n = 0` it is the junk vector `0`. -/
+/-- Cover's universal portfolio for period {lean}`n` (counting from $`0`): coordinate {lean}`j` is
+the average of $`b(j)` weighted by the wealth $`\operatorname{crpWealth}(x, n, b)` earned in the
+first {lean}`n` periods. When {lean}`universalWealth x n = 0` it is the junk vector $`0`. -/
 def universalPortfolio (x : ℕ → ι → ℝ) (n : ℕ) (j : ι) : ℝ :=
   (∫ b, b j * crpWealth x n (fun k ↦ b k) ∂uniformSimplex ι) / universalWealth x n
 
-/-- Coordinate `j` of the universal portfolio is the wealth-weighted mean of `b j`. -/
+/-- Coordinate {lean}`j` of the universal portfolio is the wealth-weighted mean of $`b(j)`. -/
 theorem universalPortfolio_def (x : ℕ → ι → ℝ) (n : ℕ) (j : ι) :
     universalPortfolio x n j =
       (∫ b, b j * crpWealth x n (fun k ↦ b k) ∂uniformSimplex ι) / universalWealth x n :=
   (rfl)
 
-/-- Before the first period the universal wealth is the initial wealth `1`, on a nonempty set of
+/-- Before the first period the universal wealth is the initial wealth $`1`, on a nonempty set of
 assets. -/
 @[simp]
 theorem universalWealth_zero [Nonempty ι] (x : ℕ → ι → ℝ) : universalWealth x 0 = 1 := by
   simp [universalWealth_def]
 
-/-- Under the uniform law on the simplex, the constant rebalanced wealth after `n` periods is
+/-- Under the uniform law on the simplex, the constant rebalanced wealth after {lean}`n` periods is
 almost surely nonnegative on a market sequence whose price relatives in these periods are
 nonnegative. -/
 theorem ae_crpWealth_nonneg {x : ℕ → ι → ℝ} {n : ℕ} (hx : ∀ i < n, ∀ j, 0 ≤ x i j) :
@@ -142,7 +155,7 @@ theorem ae_crpWealth_nonneg {x : ℕ → ι → ℝ} {n : ℕ} (hx : ∀ i < n, 
   filter_upwards [ae_pos_dirichletMeasure] with b hb
   exact crpWealth_nonneg hx fun j ↦ (hb j).le
 
-/-- The universal wealth after `n` periods is nonnegative on a market sequence whose price
+/-- The universal wealth after {lean}`n` periods is nonnegative on a market sequence whose price
 relatives in these periods are nonnegative. -/
 theorem universalWealth_nonneg {x : ℕ → ι → ℝ} {n : ℕ} (hx : ∀ i < n, ∀ j, 0 ≤ x i j) :
     0 ≤ universalWealth x n :=
@@ -153,15 +166,15 @@ theorem integrable_crpWealth (x : ℕ → ι → ℝ) (n : ℕ) :
     Integrable (fun b : EuclideanSpace ℝ ι ↦ crpWealth x n (fun k ↦ b k)) (uniformSimplex ι) :=
   integrable_dirichletMeasure_of_continuousOn (by fun_prop)
 
-/-- The wealth-weighted weight `b j * crpWealth x n b` is integrable against the uniform law on
-the simplex. -/
+/-- The wealth-weighted weight $`b(j) \cdot \operatorname{crpWealth}(x, n, b)` is integrable against
+the uniform law on the simplex. -/
 theorem integrable_mul_crpWealth (x : ℕ → ι → ℝ) (n : ℕ) (j : ι) :
     Integrable (fun b : EuclideanSpace ℝ ι ↦ b j * crpWealth x n (fun k ↦ b k))
       (uniformSimplex ι) :=
   integrable_dirichletMeasure_of_continuousOn (by fun_prop)
 
-/-- Pairing the unnormalized universal portfolio with a vector `y` gives the average of
-`crpWealth x n b * (b ⬝ᵥ y)`. -/
+/-- Pairing the unnormalized universal portfolio with a vector {lean}`y` gives the average of
+$`\operatorname{crpWealth}(x, n, b) \, (b \cdot y)`. -/
 private theorem sum_integral_mul_crpWealth_mul (x : ℕ → ι → ℝ) (n : ℕ) (y : ι → ℝ) :
     ∑ j, (∫ b, b j * crpWealth x n (fun k ↦ b k) ∂uniformSimplex ι) * y j =
       ∫ b, crpWealth x n (fun k ↦ b k) * ((fun k ↦ b k) ⬝ᵥ y) ∂uniformSimplex ι := by
@@ -171,16 +184,16 @@ private theorem sum_integral_mul_crpWealth_mul (x : ℕ → ι → ℝ) (n : ℕ
   simp only [dotProduct, mul_sum]
   exact sum_congr rfl fun j _ ↦ by ring
 
-/-- The return of the universal portfolio in period `n` is the ratio
-`universalWealth x (n + 1) / universalWealth x n` of consecutive universal wealths, for every
-market sequence; both sides are `0` when `universalWealth x n = 0`. -/
+/-- The return of the universal portfolio in period {lean}`n` is the ratio
+{lean}`universalWealth x (n + 1) / universalWealth x n` of consecutive universal wealths, for every
+market sequence; both sides are $`0` when {lean}`universalWealth x n = 0`. -/
 theorem universalPortfolio_dotProduct (x : ℕ → ι → ℝ) (n : ℕ) :
     universalPortfolio x n ⬝ᵥ x n = universalWealth x (n + 1) / universalWealth x n := by
   simp only [dotProduct, universalPortfolio_def, div_mul_eq_mul_div, ← sum_div,
     sum_integral_mul_crpWealth_mul, universalWealth_def x (n + 1), crpWealth_succ]
 
-/-- On a market sequence whose price relatives before period `n` are nonnegative, a vanishing
-universal wealth after `n` periods stays `0` in the next period. -/
+/-- On a market sequence whose price relatives before period {lean}`n` are nonnegative, a vanishing
+universal wealth after {lean}`n` periods stays $`0` in the next period. -/
 private theorem universalWealth_succ_eq_zero {x : ℕ → ι → ℝ} {n : ℕ}
     (hx : ∀ i < n, ∀ j, 0 ≤ x i j) (h : universalWealth x n = 0) :
     universalWealth x (n + 1) = 0 := by
@@ -191,9 +204,9 @@ private theorem universalWealth_succ_eq_zero {x : ℕ → ι → ℝ} {n : ℕ}
   filter_upwards [hae] with b hb
   rw [crpWealth_succ, hb, Pi.zero_apply, zero_mul]
 
-/-- **Cover's Lemma 1.** On a nonempty set of assets and a market sequence with nonnegative price
-relatives in the periods before `n`, investing in the universal portfolios of the periods
-`0, …, n - 1` turns the initial wealth `1` into `universalWealth x n`. -/
+/-- *Cover's Lemma 1.* On a nonempty set of assets and a market sequence with nonnegative price
+relatives in the periods before {lean}`n`, investing in the universal portfolios of the periods
+$`0, \ldots, n - 1` turns the initial wealth $`1` into {lean}`universalWealth x n`. -/
 theorem prod_universalPortfolio_eq [Nonempty ι] (x : ℕ → ι → ℝ) (n : ℕ)
     (hx : ∀ i < n, ∀ j, 0 ≤ x i j) :
     ∏ i ∈ range n, universalPortfolio x i ⬝ᵥ x i = universalWealth x n := by
@@ -206,9 +219,9 @@ theorem prod_universalPortfolio_eq [Nonempty ι] (x : ℕ → ι → ℝ) (n : �
     · rw [h, zero_mul, universalWealth_succ_eq_zero hx' h]
     · exact mul_div_cancel₀ _ h
 
-/-- On a market sequence whose price relatives before period `n` are nonnegative, the universal
-portfolio of period `n` lies in the probability simplex whenever the universal wealth after `n`
-periods is positive. -/
+/-- On a market sequence whose price relatives before period {lean}`n` are nonnegative, the
+universal portfolio of period {lean}`n` lies in the probability simplex whenever the universal
+wealth after {lean}`n` periods is positive. -/
 theorem universalPortfolio_mem_simplex {x : ℕ → ι → ℝ} {n : ℕ} (hx : ∀ i < n, ∀ j, 0 ≤ x i j)
     (hpos : 0 < universalWealth x n) : universalPortfolio x n ∈ simplex ι := by
   rw [mem_simplex_iff]

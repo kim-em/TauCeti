@@ -7,38 +7,40 @@ module
 
 public import TauCeti.Probability.BrownianMotion.Geometric.Integrable
 public import TauCeti.Probability.Finance.BlackScholes.Predictable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected square energy of the Black–Scholes delta hedges
 
-For the stock `S_t = s exp ((μ - σ² / 2)t + σW_t)`, the Brownian gains coefficient of a
-stock holding `a` is `σ S a`, not `a` alone. The call and put delta hedges, set to zero at and
-after expiry, give predictable coefficients in `TauCeti.BrownianIntegrable`. Thus their
-expected square energy is finite on the full horizon, including arbitrarily close to expiry,
-where gamma can diverge. The result holds under any physical drift `μ`, not just `μ = r`.
+For the stock $`S_t = s \exp((\mu - \sigma^2 / 2)t + \sigma W_t)`, the Brownian gains coefficient of
+a stock holding $`a` is $`\sigma S a`, not $`a` alone. The call and put delta hedges, set to zero at
+and after expiry, give predictable coefficients in {name}`TauCeti.BrownianIntegrable`. Thus their
+expected square energy is finite on the full horizon, including arbitrarily close to expiry, where
+gamma can diverge. The result holds under any physical drift $`\mu`, not just $`\mu = r`.
 
-The driving process must be predictable with the pre-Brownian laws; neither path continuity
-nor increment independence from the filtration is needed. For filtered Brownian motion,
-an almost-surely continuous predictable indistinguishable version exists on the original raw
-filtration by
-`TauCeti.Probability.IsFilteredPreBrownianReal.exists_isStronglyPredictable_isBrownianReal_indist`.
-No usual-filtration assumption is required. The maturity slice is assigned zero explicitly;
-no terminal derivative of the payoff is assumed.
+The driving process must be predictable with the pre-Brownian laws; neither path continuity nor
+increment independence from the filtration is needed. For filtered Brownian motion, an almost-surely
+continuous predictable indistinguishable version exists on the original raw filtration by
+{name (scope := "TauCeti.Probability.BrownianMotion.Predictable")}`TauCeti.Probability.IsFilteredPreBrownianReal.exists_isStronglyPredictable_isBrownianReal_indist`.
+No usual-filtration assumption is required. The maturity slice is assigned zero explicitly; no
+terminal derivative of the payoff is assumed.
 
 These are expected-energy domain results, stronger than pathwise square integrability.
 They do not construct a stochastic integral or assert self-financing or replication.
 Together with the existing pathwise drift/bond integrability and value-process martingale
 results, they supply the integrability inputs for verification of the delta hedge.
 
-The general results `TauCeti.BrownianIntegrable.mul_deriv_callPrice_spot` and
-`TauCeti.BrownianIntegrable.mul_deriv_putPrice_spot` require only a positive spot process in
-the expected-energy domain and allow any constant prefactor. They use the bounded-delta
-formulas and `TauCeti.BrownianIntegrable.mul_of_bound`. The geometric Brownian specializations
-then use `ProbabilityTheory.IsPreBrownianReal.brownianIntegrable_geometricBrownianMotion`.
+The general results {forward}`TauCeti.BrownianIntegrable.mul_deriv_callPrice_spot` and
+{forward}`TauCeti.BrownianIntegrable.mul_deriv_putPrice_spot` require only a positive spot process
+in the expected-energy domain and allow any constant prefactor. They use the bounded-delta formulas
+and {name}`TauCeti.BrownianIntegrable.mul_of_bound`. The geometric Brownian specializations then use
+{name}`ProbabilityTheory.IsPreBrownianReal.brownianIntegrable_geometricBrownianMotion`.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5.
 -/
 
@@ -93,7 +95,7 @@ end TauCeti.BrownianIntegrable
 
 namespace ProbabilityTheory.IsPreBrownianReal
 
-/-- The call hedge's Brownian gains coefficient `σ S C_s`, extended by zero at and after
+/-- The call hedge's Brownian gains coefficient $`\sigma S C_s`, extended by zero at and after
 maturity, is predictable and has finite expected square energy on every finite horizon.
 The stock may have any physical drift. -/
 theorem brownianIntegrable_mul_deriv_callPrice_spot_geometricBrownianMotion
@@ -105,7 +107,7 @@ theorem brownianIntegrable_mul_deriv_callPrice_spot_geometricBrownianMotion
   (hW.brownianIntegrable_geometricBrownianMotion hp s μ σ).mul_deriv_callPrice_spot
     (fun t ω _ ↦ geometricBrownianMotion_pos hs μ σ W t ω) hK hσ r σ
 
-/-- The put hedge's Brownian gains coefficient `σ S P_s`, extended by zero at and after
+/-- The put hedge's Brownian gains coefficient $`\sigma S P_s`, extended by zero at and after
 maturity, is predictable and has finite expected square energy on every finite horizon.
 No bound on gamma at expiry is needed. -/
 theorem brownianIntegrable_mul_deriv_putPrice_spot_geometricBrownianMotion

@@ -13,39 +13,42 @@ import Mathlib.Topology.Order.IsLUB
 import TauCeti.MeasureTheory.Group.Arithmetic
 import TauCeti.Probability.Independence.Limit
 import TauCeti.Probability.Independence.Sup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Increments independent of the past
 
-A process `X` adapted to a filtration `ℱ` has *increments independent of the past* if every
-increment `X t - X s`, `s ≤ t`, is independent of `ℱ s`. This is how Brownian motion relative to a
-filtration is defined, and it is the form in which a change of measure delivers independence. This
-file derives the consequences that do not depend on the law of the increments.
+A process $`X` adapted to a filtration $`\mathcal{F}` has _increments independent of the past_ if
+every increment $`X(t) - X(s)`, $`s \le t`, is independent of $`\mathcal{F} s`. This is how Brownian
+motion relative to a filtration is defined, and it is the form in which a change of measure delivers
+independence. This file derives the consequences that do not depend on the law of the increments.
 
 ## Main declarations
 
-* `MeasureTheory.Adapted.indep_comap_sub_of_indep_comap_sub`: increments independent of the past
-  on `[s, u]` and on `[u, t]` give an increment independent of the past on `[s, t]`.
-* `MeasureTheory.Adapted.indepFun_sub_sub`: an increment independent of `ℱ u` is independent of
-  any earlier increment ending by time `u`.
-* `MeasureTheory.Adapted.hasIndepIncrements`: increments independent of the past are independent
-  increments in the sense of `ProbabilityTheory.HasIndepIncrements`.
-* `MeasureTheory.Adapted.indep_comap_sub_sup` and
-  `MeasureTheory.Adapted.indep_comap_add_sub_add_sup`: enlarging the filtration by an independent
-  one keeps increments independent of the past, and sums of two processes adapted to independent
-  filtrations inherit that property relative to the join of the filtrations.
-* `MeasureTheory.Adapted.indep_comap_sub_Ici` and
-  `MeasureTheory.Adapted.indep_comap_shift_sub`: increments independent of the past make the whole
-  future increment process `(X t - X s)_{t ≥ s}`, and on a canonically ordered additive index type
-  the shifted process `t ↦ X (s + t) - X s`, independent of `ℱ s`.
-* `MeasureTheory.Adapted.indep_comap_sub_rightCont`: almost-sure convergence along a single
-  sequence `u n > s` tending to `s` passes increment independence from `ℱ` to `ℱ.rightCont s`,
-  without pathwise right-continuity.
-* `MeasureTheory.Adapted.indep_comap_sub_Ioi_rightCont`,
-  `MeasureTheory.Adapted.indep_comap_sub_Ici_rightCont`, and
-  `MeasureTheory.Adapted.indep_comap_shift_sub_rightCont`: almost-sure right continuity at a single
-  time `s` passes future-increment independence from `ℱ` to the right-continuous slice
-  `ℱ.rightCont s`.
+* {forward}`MeasureTheory.Adapted.indep_comap_sub_of_indep_comap_sub`: increments independent of the
+  past on $`[s, u]` and on $`[u, t]` give an increment independent of the past on $`[s, t]`.
+* {forward}`MeasureTheory.Adapted.indepFun_sub_sub`: an increment independent of $`\mathcal{F} u` is
+  independent of any earlier increment ending by time $`u`.
+* {forward}`MeasureTheory.Adapted.hasIndepIncrements`: increments independent of the past are
+  independent increments in the sense of {name}`ProbabilityTheory.HasIndepIncrements`.
+* {forward}`MeasureTheory.Adapted.indep_comap_sub_sup` and
+  {forward}`MeasureTheory.Adapted.indep_comap_add_sub_add_sup`: enlarging the filtration by an
+  independent one keeps increments independent of the past, and sums of two processes adapted to
+  independent filtrations inherit that property relative to the join of the filtrations.
+* {forward}`MeasureTheory.Adapted.indep_comap_sub_Ici` and
+  {forward}`MeasureTheory.Adapted.indep_comap_shift_sub`: increments independent of the past make
+  the whole future increment process $`(X t - X s)_{t \ge s}`, and on a canonically ordered additive
+  index type the shifted process $`t \mapsto X (s + t) - X s`, independent of $`\mathcal{F} s`.
+* {forward}`MeasureTheory.Adapted.indep_comap_sub_rightCont`: almost-sure convergence along a single
+  sequence $`u(n) > s` tending to $`s` passes increment independence from $`\mathcal{F}` to
+  {name}`MeasureTheory.Filtration.rightCont` of ℱ at $`s`, without pathwise right-continuity.
+* {forward}`MeasureTheory.Adapted.indep_comap_sub_Ioi_rightCont`,
+  {forward}`MeasureTheory.Adapted.indep_comap_sub_Ici_rightCont`, and
+  {forward}`MeasureTheory.Adapted.indep_comap_shift_sub_rightCont`: almost-sure right continuity at
+  a single time $`s` passes future-increment independence from $`\mathcal{F}` to the
+  right-continuous slice {name}`MeasureTheory.Filtration.rightCont` of ℱ at $`s`.
 -/
 
 public section
@@ -60,9 +63,9 @@ open ProbabilityTheory
 variable {Ω ι E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [Preorder ι]
   {ℱ : Filtration ι mΩ} [MeasurableSpace E] {X : ι → Ω → E}
 
-/-- If the increment of an adapted process over `[s, u]` is independent of `ℱ s` and its
-increment over `[u, t]` is independent of `ℱ u`, then its increment over `[s, t]` is independent
-of `ℱ s`. -/
+/-- If the increment of an adapted process over $`[s, u]` is independent of {lean}`ℱ s` and its
+increment over $`[u, t]` is independent of {lean}`ℱ u`, then its increment over $`[s, t]` is
+independent of {lean}`ℱ s`. -/
 theorem indep_comap_sub_of_indep_comap_sub [AddGroup E] [MeasurableSub₂ E]
     [IsZeroOrProbabilityMeasure μ] (hX : Adapted ℱ X) {s u t : ι} (hsu : s ≤ u)
     (h₁ : Indep (.comap (X u - X s) inferInstance) (ℱ s) μ)
@@ -83,8 +86,9 @@ theorem comap_sub_le_iSup [Sub E] [MeasurableSub₂ E] (hX : Adapted ℱ X) (s t
     .comap (X t - X s) inferInstance ≤ ⨆ i, ℱ i :=
   (((hX t).mono (le_iSup ℱ t) le_rfl).sub ((hX s).mono (le_iSup ℱ s) le_rfl)).comap_le
 
-/-- An increment of an adapted process that is independent of the past `ℱ s` stays independent of
-the past when the filtration `ℱ` is enlarged by a filtration `𝒢` independent of it. -/
+/-- An increment of an adapted process that is independent of the past {lean}`ℱ s` stays independent
+of the past when the filtration {lean}`ℱ` is enlarged by a filtration {lean}`𝒢` independent of it.
+-/
 theorem indep_comap_sub_sup [Sub E] [MeasurableSub₂ E] [IsZeroOrProbabilityMeasure μ]
     {𝒢 : Filtration ι mΩ} (hX : Adapted ℱ X) (hind : Indep (⨆ i, ℱ i) (⨆ i, 𝒢 i) μ) {s t : ι}
     (h : Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) :
@@ -95,9 +99,10 @@ theorem indep_comap_sub_sup [Sub E] [MeasurableSub₂ E] [IsZeroOrProbabilityMea
     (hX.measurable.sub hX.measurable).comap_le bot_le (ℱ.le s) (𝒢.le s)
   rwa [sup_bot_eq] at hblock
 
-/-- If `X` is adapted to `ℱ` and `Y` to `𝒢`, the two filtrations are independent, and the
-increments of `X` and `Y` over `[s, t]` are independent of `ℱ s` and of `𝒢 s`, then the increment
-of `X + Y` over `[s, t]` is independent of `(ℱ ⊔ 𝒢) s`. -/
+/-- If {lean}`X` is adapted to {lean}`ℱ` and {lean}`Y` to {lean}`𝒢`, the two filtrations are
+independent, and the increments of {lean}`X` and {lean}`Y` over $`[s, t]` are independent of
+{lean}`ℱ s` and of {lean}`𝒢 s`, then the increment of $`X + Y` over $`[s, t]` is independent of
+$`(\mathcal{F} \sqcup \mathcal{G}) s`. -/
 theorem indep_comap_add_sub_add_sup [AddCommGroup E] [MeasurableSub₂ E]
     [IsZeroOrProbabilityMeasure μ] {𝒢 : Filtration ι mΩ} {Y : ι → Ω → E} (hX : Adapted ℱ X)
     (hY : Adapted 𝒢 Y) (hind : Indep (⨆ i, ℱ i) (⨆ i, 𝒢 i) μ) {s t : ι}
@@ -114,8 +119,8 @@ theorem indep_comap_add_sub_add_sup [AddCommGroup E] [MeasurableSub₂ E]
   rw [Pi.add_apply, Pi.add_apply, add_sub_add_comm]
   exact MeasurableSpace.comap_add_le_sup _ _
 
-/-- Increments of an adapted process over `(s, t]` and `(u, v]` are independent whenever
-`s ≤ u`, `t ≤ u`, and `X v - X u` is independent of `ℱ u`. -/
+/-- Increments of an adapted process over $`(s, t]` and $`(u, v]` are independent whenever
+$`s \le u`, $`t \le u`, and {lean}`X v - X u` is independent of {lean}`ℱ u`. -/
 theorem indepFun_sub_sub [Sub E] [MeasurableSub₂ E] (hX : Adapted ℱ X) {s t u v : ι}
     (hsu : s ≤ u) (htu : t ≤ u)
     (hindep : Indep (.comap (X v - X u) inferInstance) (ℱ u) μ) :
@@ -123,8 +128,8 @@ theorem indepFun_sub_sub [Sub E] [MeasurableSub₂ E] (hX : Adapted ℱ X) {s t 
   (IndepFun_iff_Indep _ _ _).mpr <| indep_of_indep_of_le_left hindep.symm
     ((hX.measurable_le htu).sub (hX.measurable_le hsu)).comap_le
 
-/-- A process adapted to `ℱ` whose increments `X t - X s`, `s ≤ t`, are independent of `ℱ s` has
-independent increments. -/
+/-- A process adapted to {lean}`ℱ` whose increments $`X(t) - X(s)`, $`s \le t`, are independent of
+$`\mathcal{F} s` has independent increments. -/
 theorem hasIndepIncrements [Sub E] [MeasurableSub₂ E] [IsProbabilityMeasure μ] (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) :
     HasIndepIncrements X μ := by
@@ -157,9 +162,9 @@ variable {Ω ι E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [LinearO
   {ℱ : Filtration ι mΩ} [MeasurableSpace E] [AddGroup E] [MeasurableSub₂ E]
   [IsZeroOrProbabilityMeasure μ] {X : ι → Ω → E}
 
-/-- If the increments of an adapted process are independent of the past, then for every finite
-set `J` of times after `s`, the increments `X t - X s`, `t ∈ J`, jointly generate a sigma-algebra
-independent of `ℱ s`. -/
+/-- If the increments of an adapted process are independent of the past, then for every finite set
+{lean}`J` of times after {lean}`s`, the increments $`X(t) - X(s)`, $`t \in J`, jointly generate a
+sigma-algebra independent of {lean}`ℱ s`. -/
 theorem indep_biSup_comap_sub (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ)
     (J : Finset ι) {s : ι} (hJ : ∀ t ∈ J, s ≤ t) :
@@ -187,7 +192,7 @@ theorem indep_biSup_comap_sub (hX : Adapted ℱ X)
     exact (MeasurableSpace.comap_add_le_sup _ _).trans (sup_le (hle.trans le_sup_right) le_sup_left)
 
 /-- If the increments of an adapted process are independent of the past, then the whole future
-increment process `(X t - X s)_{t ≥ s}` is independent of `ℱ s`. -/
+increment process $`(X t - X s)_{t \ge s}` is independent of {lean}`ℱ s`. -/
 theorem indep_comap_sub_Ici (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) (s : ι) :
     Indep (.comap (fun ω (t : Set.Ici s) ↦ X t ω - X s ω) inferInstance) (ℱ s) μ := by
@@ -203,8 +208,8 @@ theorem indep_comap_sub_Ici (hX : Adapted ℱ X)
   · exact iSup₂_le fun _ _ ↦ (hX.measurable.sub hX.measurable).comap_le
 
 /-- On a canonically ordered additive index type, if the increments of an adapted process are
-independent of the past, then the shifted increment process `t ↦ X (s + t) - X s` is
-independent of `ℱ s`. -/
+independent of the past, then the shifted increment process $`t \mapsto X (s + t) - X s` is
+independent of {lean}`ℱ s`. -/
 theorem indep_comap_shift_sub [Add ι] [CanonicallyOrderedAdd ι] (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) (s : ι) :
     Indep (.comap (fun ω t ↦ X (s + t) ω - X s ω) inferInstance) (ℱ s) μ := by
@@ -215,10 +220,10 @@ theorem indep_comap_shift_sub [Add ι] [CanonicallyOrderedAdd ι] (hX : Adapted 
   rw [hcomp, ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono (Measurable.of_eval fun t ↦ measurable_pi_apply _).comap_le
 
-/-- If the increments of an adapted process are independent of `ℱ` and at time `s` there exists a
-sequence `u n > s` converging to `s` along which `X (u n)` converges to `X s` almost surely, then
-the increment `X t - X s` (`s ≤ t`) is independent of the right-continuous past `ℱ.rightCont s`.
-No pathwise right-continuity hypothesis is needed. -/
+/-- If the increments of an adapted process are independent of {lean}`ℱ` and at time {lean}`s` there
+exists a sequence $`u(n) > s` converging to {lean}`s` along which $`X(u(n))` converges to
+{lean}`X s` almost surely, then the increment {lean}`X t - X s` ($`s \le t`) is independent of the
+right-continuous past {lean}`ℱ.rightCont s`. No pathwise right-continuity hypothesis is needed. -/
 theorem indep_comap_sub_rightCont [TopologicalSpace ι] [OrderTopology ι] [TopologicalSpace E]
     [ContinuousSub E] [BorelSpace E] [HasOuterApproxClosed E] {μ : Measure Ω}
     [IsProbabilityMeasure μ] (hX : Adapted ℱ X)
@@ -267,8 +272,8 @@ variable [TopologicalSpace ι] [OrderTopology ι] [DenselyOrdered ι] [FirstCoun
 
 /-- If an adapted process on a densely ordered first-countable time index into a Borel additive
 group with outer closed approximation and continuous subtraction has increments independent of the
-past and is almost surely right-continuous at `s`, then the strict future increment process
-`(X t - X s)_{t > s}` is independent of `ℱ.rightCont s`. -/
+past and is almost surely right-continuous at {lean}`s`, then the strict future increment process
+$`(X t - X s)_{t > s}` is independent of {lean}`ℱ.rightCont s`. -/
 theorem indep_comap_sub_Ioi_rightCont (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) {s : ι}
     (hcont : ∀ᵐ ω ∂μ, ContinuousWithinAt (X · ω) (Ioi s) s) :
@@ -295,8 +300,8 @@ theorem indep_comap_sub_Ioi_rightCont (hX : Adapted ℱ X)
 
 /-- If an adapted process on a densely ordered first-countable time index into a Borel additive
 group with outer closed approximation and continuous subtraction has increments independent of the
-past and is almost surely right-continuous at `s`, then the future increment process
-`(X t - X s)_{t ≥ s}` is independent of `ℱ.rightCont s`. -/
+past and is almost surely right-continuous at {lean}`s`, then the future increment process
+$`(X t - X s)_{t \ge s}` is independent of {lean}`ℱ.rightCont s`. -/
 theorem indep_comap_sub_Ici_rightCont (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) {s : ι}
     (hcont : ∀ᵐ ω ∂μ, ContinuousWithinAt (X · ω) (Ioi s) s) :
@@ -320,8 +325,8 @@ theorem indep_comap_sub_Ici_rightCont (hX : Adapted ℱ X)
 
 /-- On a densely ordered first-countable canonically ordered additive index type, if an adapted
 process into a Borel additive group with outer closed approximation and continuous subtraction has
-increments independent of the past and is almost surely right-continuous at `s`, then the shifted
-increment process `t ↦ X (s + t) - X s` is independent of `ℱ.rightCont s`. -/
+increments independent of the past and is almost surely right-continuous at {lean}`s`, then the
+shifted increment process $`t \mapsto X (s + t) - X s` is independent of {lean}`ℱ.rightCont s`. -/
 theorem indep_comap_shift_sub_rightCont [Add ι] [CanonicallyOrderedAdd ι] (hX : Adapted ℱ X)
     (hindep : ∀ ⦃s t : ι⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) μ) {s : ι}
     (hcont : ∀ᵐ ω ∂μ, ContinuousWithinAt (X · ω) (Ioi s) s) :

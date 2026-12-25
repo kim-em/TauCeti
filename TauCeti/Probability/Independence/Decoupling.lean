@@ -18,20 +18,25 @@ import TauCeti.Logic.Equiv.BitFlip
 import TauCeti.MeasureTheory.Constructions.Pi.SwapCoords
 import TauCeti.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Convex decoupling of off-diagonal order-two chaos
 
-Let `(Xᵢ)_{i : ι}` be a finite independent family in `E` with independent copy `(X'ᵢ)_{i : ι}`,
-and let `fᵢⱼ : E → E → ℝ` be jointly measurable kernels with vanishing diagonal
-(`f i i x y = 0`) such that for `i ≠ j`, `(Xᵢ, X'ⱼ)`-integrability holds and both one-variable
-slice integrals vanish almost everywhere under the coordinate laws (`E[fᵢⱼ x Xⱼ] = 0` for
-`P.map (Xᵢ)`-a.e. `x` and `E[fᵢⱼ Xᵢ y] = 0` for `P.map (Xⱼ)`-a.e. `y`). Then every convex function
-`Φ : ℝ → ℝ` for which both `Φ (∑ i, ∑ j, fᵢⱼ (Xᵢ) (Xⱼ))` and `Φ (4 * ∑ i, ∑ j, fᵢⱼ (Xᵢ) (X'ⱼ))`
-are integrable (with coupled integrability automatic when `0 ≤ Φ`) satisfies
-`E[Φ (∑ i, ∑ j, fᵢⱼ (Xᵢ) (Xⱼ))] ≤ E[Φ (4 * ∑ i, ∑ j, fᵢⱼ (Xᵢ) (X'ⱼ))]`
+Let $`(X_i)_{i : \iota}` be a finite independent family in $`E` with independent copy
+$`(X'_i)_{i : \iota}`, and let $`f_{ij} : E \to E \to \mathbb{R}` be jointly measurable kernels with
+vanishing diagonal ($`f(i, i, x, y) = 0`) such that for $`i \ne j`, $`(X_i, X'_j)`-integrability
+holds and both one-variable slice integrals vanish almost everywhere under the coordinate laws
+($`E[f_{ij} x X_j] = 0` for the pushforward of $`P` under $`X_i`-a.e. $`x` and
+$`E[f_{ij} X_i y] = 0` for the pushforward of $`P` under $`X_j`-a.e. $`y`). Then every convex
+function $`\Phi : \mathbb{R} \to \mathbb{R}` for which both
+$`\Phi\left(\sum_i \sum_j f_{ij}(X_i, X_j)\right)` and
+$`\Phi\left(4 \sum_i \sum_j f_{ij}(X_i, X'_j)\right)` are integrable (with coupled integrability
+automatic when $`0 \le \Phi`) satisfies
+$`E\left[\Phi\left(\sum_i \sum_j f_{ij}(X_i, X_j)\right)\right] \le E\left[\Phi\left(4 \sum_i \sum_j f_{ij}(X_i, X'_j)\right)\right]`
 (de la Peña–Giné 1999, Theorem 3.1.1; Vershynin 2018, Theorem 6.1.1). We prove this on finite
-product measures and for `iIndepFun` families, and specialize to MGFs of real and `RCLike`
-off-diagonal quadratic forms.
+product measures and for {name}`ProbabilityTheory.iIndepFun` families, and specialize to MGFs of
+real and {name}`RCLike` off-diagonal quadratic forms.
 -/
 
 public section
@@ -69,9 +74,9 @@ private theorem selector_avg_eq_one [Fintype ι] [DecidableEq ι] {i j : ι} (hi
   have h4g : 4 * ∑ δ, g δ = Fintype.card (ι → Bool) := by linarith
   rw [hsum4, h4g, inv_mul_cancel₀ hcard]
 
-/-- **Averaging over selectors.** A double sum with vanishing diagonal is the average, over all
-selectors `δ : ι → Bool`, of four times its part over the pairs `(i, j)` with `δ i = true` and
-`δ j = false`. -/
+/-- *Averaging over selectors.* A double sum with vanishing diagonal is the average, over all
+selectors $`\delta : \iota \to \mathrm{Bool}`, of four times its part over the pairs $`(i, j)` with
+$`\delta(i) = \mathrm{true}` and $`\delta(j) = \mathrm{false}`. -/
 private theorem sum_sum_eq_sum_selector [Fintype ι] [DecidableEq ι] (g : ι → ι → ℝ)
     (hg : ∀ i, g i i = 0) :
     ∑ i, ∑ j, g i j = ∑ δ : ι → Bool, (Fintype.card (ι → Bool) : ℝ)⁻¹ •
@@ -184,7 +189,7 @@ private theorem ae_le_convex_offDiag_pi {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn 
         ((TauCeti.measurePreserving_swapCoordsEquiv μ δ).integral_comp' F)
     simp only [hterm, ← Finset.sum_mul, hc_sum, one_mul, F]
 
-/-- **Convex decoupling on a finite product measure.** -/
+/-- *Convex decoupling on a finite product measure.* -/
 theorem integral_convex_offDiag_pi_le {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ Set.univ Φ)
     (hΦ_int : Integrable (fun z : ι → E ↦ Φ (∑ i, ∑ j, f i j (z i) (z j))) (Measure.pi μ))
     (hΦ_int_dec : Integrable (fun p : (ι → E) × (ι → E) ↦
@@ -196,8 +201,8 @@ theorem integral_convex_offDiag_pi_le {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn �
     hf_zero_right hf_zero_left hΦ_conv hΦ_int_dec
   exact (integral_mono_ae hΦ_int hM_int hle).trans_eq hM_eq
 
-/-- Integrability of the decoupled order-two sum for nonnegative convex `Φ` implies integrability of
-the coupled sum on `Measure.pi μ`. -/
+/-- Integrability of the decoupled order-two sum for nonnegative convex {lean}`Φ` implies
+integrability of the coupled sum on {lean}`Measure.pi μ`. -/
 theorem integrable_of_nonneg_convex_offDiag_pi {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ Set.univ Φ)
     (hΦ_nonneg : ∀ x, 0 ≤ Φ x) (hΦ_int_dec : Integrable (fun p : (ι → E) × (ι → E) ↦
       Φ (4 * ∑ i, ∑ j, f i j (p.1 i) (p.2 j))) ((Measure.pi μ).prod (Measure.pi μ))) :
@@ -211,7 +216,7 @@ theorem integrable_of_nonneg_convex_offDiag_pi {Φ : ℝ → ℝ} (hΦ_conv : Co
   refine hM_int.mono' hS_meas.aestronglyMeasurable ?_
   filter_upwards [hle] with z hz; rwa [Real.norm_of_nonneg (hΦ_nonneg _)]
 
-/-- **Convex decoupling on a finite product measure for nonnegative `Φ`.** -/
+/-- *Convex decoupling on a finite product measure for nonnegative {lean}`Φ`.* -/
 theorem integral_nonneg_convex_offDiag_pi_le {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ Set.univ Φ)
     (hΦ_nonneg : ∀ x, 0 ≤ Φ x) (hΦ_int_dec : Integrable (fun p : (ι → E) × (ι → E) ↦
       Φ (4 * ∑ i, ∑ j, f i j (p.1 i) (p.2 j))) ((Measure.pi μ).prod (Measure.pi μ))) :
@@ -279,7 +284,7 @@ private theorem pushforward_setup {Φ : ℝ → ℝ} (hΦ_cont : Continuous Φ)
   · rwa [← hmap2, integrable_map_measure hS2.aestronglyMeasurable hvec2]
   · rw [← hmap2, integral_map hvec2 hS2.aestronglyMeasurable]
 
-/-- **Convex decoupling for an independent family.** -/
+/-- *Convex decoupling for an independent family.* -/
 theorem integral_convex_offDiag_le {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ Set.univ Φ)
     (hΦ_int : Integrable (fun ω ↦ Φ (∑ i, ∑ j, f i j (X i ω) (X j ω))) P)
     (hΦ_int_dec : Integrable (fun p : Ω × Ω ↦
@@ -298,8 +303,8 @@ theorem integral_convex_offDiag_le {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ S
   exact integral_convex_offDiag_pi_le hf_meas hf_diag hf_int_μ hf_zr_μ hf_zl_μ
     hΦ_conv hΦ_pi hΦ_int_dec_pi
 
-/-- For nonnegative convex `Φ`, integrability of the decoupled statistic on `P.prod P` implies
-integrability of the coupled off-diagonal statistic on `P`. -/
+/-- For nonnegative convex {lean}`Φ`, integrability of the decoupled statistic on {lean}`P.prod P`
+implies integrability of the coupled off-diagonal statistic on {lean}`P`. -/
 theorem integrable_of_nonneg_convex_offDiag {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ Set.univ Φ)
     (hΦ_nonneg : ∀ x, 0 ≤ Φ x) (hΦ_int_dec : Integrable (fun p : Ω × Ω ↦
       Φ (4 * ∑ i, ∑ j, f i j (X i p.1) (X j p.2))) (P.prod P)) :
@@ -313,7 +318,7 @@ theorem integrable_of_nonneg_convex_offDiag {Φ : ℝ → ℝ} (hΦ_conv : Conve
   rwa [← hindep.map_fun_eq_pi_map hX,
     integrable_map_measure hS1.aestronglyMeasurable (AEMeasurable.of_eval hX)] at hpi
 
-/-- **Convex decoupling for an independent family and nonnegative `Φ`.** -/
+/-- *Convex decoupling for an independent family and nonnegative {lean}`Φ`.* -/
 theorem integral_nonneg_convex_offDiag_le {Φ : ℝ → ℝ} (hΦ_conv : ConvexOn ℝ Set.univ Φ)
     (hΦ_nonneg : ∀ x, 0 ≤ Φ x) (hΦ_int_dec : Integrable (fun p : Ω × Ω ↦
       Φ (4 * ∑ i, ∑ j, f i j (X i p.1) (X j p.2))) (P.prod P)) :
@@ -328,7 +333,7 @@ end General
 section QuadraticForms
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
 
-/-- **Exponential-moment decoupling for `RCLike` off-diagonal sesquilinear forms.** -/
+/-- *Exponential-moment decoupling for {name}`RCLike` off-diagonal sesquilinear forms.* -/
 theorem mgf_offDiag_re_star_dotProduct_mulVec_le {𝕜 : Type*} [RCLike 𝕜] {Z : ι → Ω → 𝕜}
     (hindep : iIndepFun Z P) (hZ_int : ∀ i, Integrable (Z i) P) (hZ_mean : ∀ i, ∫ ω, Z i ω ∂P = 0)
     {B : Matrix ι ι 𝕜} (hB_diag : ∀ i, B i i = 0) {t : ℝ} (hint_dec : Integrable (fun p : Ω × Ω ↦
@@ -373,7 +378,7 @@ theorem mgf_offDiag_re_star_dotProduct_mulVec_le {𝕜 : Type*} [RCLike 𝕜] {Z
   simpa only [Φ, ← hsesq] using hindep.integrable_of_nonneg_convex_offDiag
     (fun i ↦ (hZ_int i).aemeasurable) hf_meas hf_diag hf_int hf_zr hf_zl hΦ_conv hΦ_nonneg hint_dec'
 
-/-- **Exponential-moment decoupling for real off-diagonal quadratic forms.** -/
+/-- *Exponential-moment decoupling for real off-diagonal quadratic forms.* -/
 theorem mgf_offDiag_dotProduct_mulVec_le {X : ι → Ω → ℝ} (hindep : iIndepFun X P)
     (hX_int : ∀ i, Integrable (X i) P) (hX_mean : ∀ i, P[X i] = 0) {B : Matrix ι ι ℝ}
     (hB_diag : ∀ i, B i i = 0) {t : ℝ} (hint_dec : Integrable (fun p : Ω × Ω ↦

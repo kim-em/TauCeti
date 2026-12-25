@@ -8,14 +8,17 @@ module
 public import TauCeti.MeasureTheory.Measure.PiWithDensity
 public import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Product-density laws of independent families
 
-Finite independent families with densities have joint density equal to the product of
-those densities. The reference measures may be any sigma-finite measures.
-The joint product-density laws support pushforward and change-of-variables arguments on
-tuples; independence supplies finiteness of the coordinate laws. The central ingredients
-are `iIndepFun.hasLaw_pi` and `TauCeti.pi_withDensity₀`.
+Finite independent families with densities have joint density equal to the product of those
+densities. The reference measures may be any sigma-finite measures. The joint product-density laws
+support pushforward and change-of-variables arguments on tuples; independence supplies finiteness of
+the coordinate laws. The central ingredients are
+{name (full := ProbabilityTheory.iIndepFun.hasLaw_pi)}`iIndepFun.hasLaw_pi` and
+{name}`TauCeti.pi_withDensity₀`.
 -/
 
 public section

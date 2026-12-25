@@ -18,49 +18,53 @@ import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.Probability.IdentDistrib.Basic
 import TauCeti.Probability.Independence.Growth
 import TauCeti.Probability.IndependentSeries.TwoSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Marcinkiewicz–Zygmund strong law
 
-Let `X 0, X 1, …` be independent, identically distributed real random variables with partial
-sums `Sₙ = X 0 + ⋯ + X (n - 1)`, and let `0 < p < 2`. The **Marcinkiewicz–Zygmund strong law**
-says that `Sₙ / n ^ (1 / p) → 0` almost surely if and only if `E |X 0| ^ p < ∞` and, when
-`p ≥ 1`, `E X 0 = 0`. For `p = 1` this is the strong law of large numbers together with its
-converse. Smaller `p` need a weaker moment condition but a faster-growing norming sequence, and
-larger `p` give a rate of convergence in the strong law.
+Let $`X 0, X 1, \ldots` be independent, identically distributed real random variables with partial
+sums $`S_n = X 0 + \cdots + X (n - 1)`, and let $`0 < p < 2`. The *Marcinkiewicz–Zygmund strong law*
+says that $`S_n / n^{1 / p} \to 0` almost surely if and only if $`E |X 0|^p < \infty` and, when
+$`p \ge 1`, $`E X 0 = 0`. For $`p = 1` this is the strong law of large numbers together with its
+converse. Smaller $`p` need a weaker moment condition but a faster-growing norming sequence, and
+larger $`p` give a rate of convergence in the strong law.
 
-Necessity holds for every `p > 0`. Since `X n = S (n + 1) - S n`, almost sure convergence of
-`Sₙ / n ^ (1 / p)` to `0` forces `|X n| ^ p / n → 0` almost surely, and for independent
-identically distributed variables this happens only when `|X 0| ^ p` is integrable
-(`ProbabilityTheory.iIndepFun.ae_tendsto_div_natCast_iff_integrable`). For `p ≥ 1` the variable
-`X 0` is then integrable and `Sₙ / n` tends both to `E X 0`, by the strong law, and to `0`.
+Necessity holds for every $`p > 0`. Since $`X n = S_{n + 1} - S_n`, almost sure convergence of
+$`S_n / n^{1 / p}` to $`0` forces $`|X n|^p / n \to 0` almost surely, and for independent
+identically distributed variables this happens only when $`|X 0|^p` is integrable
+({name}`ProbabilityTheory.iIndepFun.ae_tendsto_div_natCast_iff_integrable`). For $`p \ge 1` the
+variable $`X 0` is then integrable and $`S_n / n` tends both to $`E X 0`, by the strong law, and to
+$`0`.
 
-For `p = 1` sufficiency is the strong law `ProbabilityTheory.strong_law_ae_real`. For
-sufficiency with `p ≠ 1`, truncate `X k` at the level `k ^ (1 / p)`. Integrability of
-`|X 0| ^ p` gives eventually `|X k| ^ p ≤ k`, so almost surely only finitely many terms are
-changed. The rescaled truncations `Y k / k ^ (1 / p)` are bounded and independent; their
-variances are summable, and so are their means, using `E X 0 = 0` when `p > 1`. Both sums are
-controlled by `E |X 0| ^ p` through the truncated `p`-series estimates of
-`TauCeti.Analysis.PSeries.Truncated`.
-Kolmogorov's two-series theorem makes `∑ Y k / k ^ (1 / p)` converge almost surely, hence also
-`∑ X k / k ^ (1 / p)`, and Kronecker's lemma turns this into `Sₙ / n ^ (1 / p) → 0`.
+For $`p = 1` sufficiency is the strong law {name}`ProbabilityTheory.strong_law_ae_real`. For
+sufficiency with $`p \ne 1`, truncate $`X k` at the level $`k^{1 / p}`. Integrability of
+$`|X 0|^p` gives eventually $`|X k|^p \le k`, so almost surely only finitely many terms are
+changed. The rescaled truncations $`Y k / k^{1 / p}` are bounded and independent; their
+variances are summable, and so are their means, using $`E X 0 = 0` when $`p > 1`. Both sums are
+controlled by $`E |X 0|^p` through the truncated $`p`-series estimates of
+{module}`TauCeti.Analysis.PSeries.Truncated`.
+Kolmogorov's two-series theorem makes $`\sum Y k / k^{1 / p}` converge almost surely, hence also
+$`\sum X k / k^{1 / p}`, and Kronecker's lemma turns this into $`S_n / n^{1 / p} \to 0`.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_abs_rpow_of_ae_tendsto_partialSum_div_rpow`: for `p > 0`, if
-  `Sₙ / n ^ (1 / p) → 0` almost surely, then `|X 0| ^ p` is integrable.
-* `TauCeti.Probability.integral_eq_zero_of_ae_tendsto_partialSum_div_rpow`: for `p ≥ 1`, if
-  `Sₙ / n ^ (1 / p) → 0` almost surely, then `E X 0 = 0`.
-* `TauCeti.Probability.ae_tendsto_partialSum_div_rpow_of_integrable`: for `0 < p < 2`, the
-  moment conditions imply `Sₙ / n ^ (1 / p) → 0` almost surely.
-* `TauCeti.Probability.ae_tendsto_partialSum_div_rpow_iff`: the Marcinkiewicz–Zygmund strong
-  law.
+* {forward}`TauCeti.Probability.integrable_abs_rpow_of_ae_tendsto_partialSum_div_rpow`: for
+  $`p > 0`, if $`S_n / n^{1 / p} \to 0` almost surely, then $`|X 0|^p` is integrable.
+* {forward}`TauCeti.Probability.integral_eq_zero_of_ae_tendsto_partialSum_div_rpow`: for $`p \ge 1`,
+  if $`S_n / n^{1 / p} \to 0` almost surely, then $`E X 0 = 0`.
+* {forward}`TauCeti.Probability.ae_tendsto_partialSum_div_rpow_of_integrable`: for $`0 < p < 2`, the
+  moment conditions imply $`S_n / n^{1 / p} \to 0` almost surely.
+* {forward}`TauCeti.Probability.ae_tendsto_partialSum_div_rpow_iff`: the Marcinkiewicz–Zygmund
+  strong law.
 
 ## References
 
-* J. Marcinkiewicz and A. Zygmund, *Sur les fonctions indépendantes*, Fund. Math. 29 (1937),
+* J. Marcinkiewicz and A. Zygmund, _Sur les fonctions indépendantes_, Fund. Math. 29 (1937),
   60–90.
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Theorem 2.5.12 and
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Theorem 2.5.12 and
   Exercise 2.5.2.
 -/
 
@@ -73,8 +77,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {p : ℝ}
 
-/-- **Necessity of the moment condition.** For independent identically distributed real random
-variables and `p > 0`, if `Sₙ / n ^ (1 / p) → 0` almost surely, then `E |X 0| ^ p < ∞`. -/
+/-- *Necessity of the moment condition.* For independent identically distributed real random
+variables and $`p > 0`, if $`S_n / n^{1 / p} \to 0` almost surely, then $`E |X 0|^p < \infty`. -/
 theorem integrable_abs_rpow_of_ae_tendsto_partialSum_div_rpow (X : ℕ → Ω → ℝ)
     (hind : iIndepFun X μ) (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 0 < p)
     (h : ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ ↦ partialSum X n ω / (n : ℝ) ^ (1 / p)) atTop (𝓝 0)) :
@@ -86,8 +90,8 @@ theorem integrable_abs_rpow_of_ae_tendsto_partialSum_div_rpow (X : ℕ → Ω �
   simpa only [Function.comp_apply, partialSum_succ, add_sub_cancel_left] using
     tendsto_abs_sub_rpow_div_of_tendsto_div_rpow hp hω
 
-/-- **Necessity of centring.** For independent identically distributed real random variables
-and `p ≥ 1`, if `Sₙ / n ^ (1 / p) → 0` almost surely, then `E X 0 = 0`. -/
+/-- *Necessity of centring.* For independent identically distributed real random variables
+and $`p \ge 1`, if $`S_n / n^{1 / p} \to 0` almost surely, then $`E X 0 = 0`. -/
 theorem integral_eq_zero_of_ae_tendsto_partialSum_div_rpow (X : ℕ → Ω → ℝ)
     (hind : iIndepFun X μ) (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 1 ≤ p)
     (h : ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ ↦ partialSum X n ω / (n : ℝ) ^ (1 / p)) atTop (𝓝 0)) :
@@ -114,19 +118,19 @@ theorem integral_eq_zero_of_ae_tendsto_partialSum_div_rpow (X : ℕ → Ω → �
     ((strong_law_ae_real X hint (fun _ _ hij ↦ hind.indepFun hij) hid).and hzero).exists
   exact tendsto_nhds_unique h₁ h₂
 
-/-- The level `k ^ (1 / p)` is exceeded by `|x|` exactly when `k` is exceeded by `|x| ^ p`. -/
+/-- The level $`k^{1 / p}` is exceeded by $`|x|` exactly when {lean}`k` is exceeded by $`|x|^p`. -/
 private theorem abs_le_natCast_rpow_one_div_iff (hp : 0 < p) (k : ℕ) (x : ℝ) :
     |x| ≤ (k : ℝ) ^ (1 / p) ↔ |x| ^ p ≤ k := by
   rw [one_div, Real.le_rpow_inv_iff_of_pos (abs_nonneg x) (Nat.cast_nonneg k) hp]
 
-/-- The quotient `|x| / k ^ (1 / p)` is `(|x| ^ p / k) ^ (1 / p)`. -/
+/-- The quotient $`|x| / k^{1 / p}` is $`(|x|^p / k)^{1 / p}`. -/
 private theorem abs_div_natCast_rpow_one_div (hp : 0 < p) (k : ℕ) (x : ℝ) :
     |x| / (k : ℝ) ^ (1 / p) = (|x| ^ p / k) ^ (1 / p) := by
   rw [Real.div_rpow (by positivity) (Nat.cast_nonneg k), one_div,
     Real.rpow_rpow_inv (abs_nonneg x) hp.ne']
 
-/-- The truncation of `x` at the level `k ^ (1 / p)`, rescaled by that level, has absolute value
-`(|x| ^ p / k) ^ (1 / p)` when `|x| ^ p ≤ k` and vanishes otherwise. -/
+/-- The truncation of {lean}`x` at the level $`k^{1 / p}`, rescaled by that level, has absolute
+value $`(|x|^p / k)^{1 / p}` when $`|x|^p \le k` and vanishes otherwise. -/
 private theorem abs_truncate_div_natCast_rpow (hp : 0 < p) (k : ℕ) (x : ℝ) :
     |truncate ((k : ℝ) ^ (1 / p)) x / (k : ℝ) ^ (1 / p)| =
       if |x| ^ p ≤ k then (|x| ^ p / k) ^ (1 / p) else 0 := by
@@ -136,8 +140,8 @@ private theorem abs_truncate_div_natCast_rpow (hp : 0 < p) (k : ℕ) (x : ℝ) :
       abs_div_natCast_rpow_one_div hp]
   · simp
 
-/-- The part of `x` discarded by the truncation at the level `k ^ (1 / p)`, rescaled by that
-level, has absolute value `(|x| ^ p / k) ^ (1 / p)` when `k < |x| ^ p` and vanishes otherwise. -/
+/-- The part of {lean}`x` discarded by the truncation at the level $`k^{1 / p}`, rescaled by that
+level, has absolute value $`(|x|^p / k)^{1 / p}` when $`k < |x|^p` and vanishes otherwise. -/
 private theorem abs_sub_truncate_div_natCast_rpow (hp : 0 < p) (k : ℕ) (x : ℝ) :
     |x - truncate ((k : ℝ) ^ (1 / p)) x| / (k : ℝ) ^ (1 / p) =
       if (k : ℝ) < |x| ^ p then (|x| ^ p / k) ^ (1 / p) else 0 := by
@@ -147,8 +151,8 @@ private theorem abs_sub_truncate_div_natCast_rpow (hp : 0 < p) (k : ℕ) (x : �
   · simp only [h, not_le.1 h, ↓reduceIte, sub_zero]
     exact abs_div_natCast_rpow_one_div hp k x
 
-/-- For `p < 2`, the squares of the rescaled truncations of `x` add up to at most a constant
-multiple of `|x| ^ p`. -/
+/-- For $`p < 2`, the squares of the rescaled truncations of {lean}`x` add up to at most a constant
+multiple of $`|x|^p`. -/
 private theorem sum_sq_truncate_div_natCast_rpow_le (hp : 0 < p) (hp2 : p < 2) (n : ℕ) (x : ℝ) :
     ∑ k ∈ range n, (truncate ((k : ℝ) ^ (1 / p)) x / (k : ℝ) ^ (1 / p)) ^ 2 ≤
       2 / p / (2 / p - 1) * |x| ^ p := by
@@ -164,16 +168,16 @@ private theorem sum_sq_truncate_div_natCast_rpow_le (hp : 0 < p) (hp2 : p < 2) (
   simp_rw [hterm, ← sum_filter]
   exact sum_range_filter_le_div_rpow_le (by rw [lt_div_iff₀ hp]; linarith) (by positivity) n
 
-/-- For `p < 1`, the absolute values of the rescaled truncations of `x` add up to at most a
-constant multiple of `|x| ^ p`. -/
+/-- For $`p < 1`, the absolute values of the rescaled truncations of {lean}`x` add up to at most a
+constant multiple of $`|x|^p`. -/
 private theorem sum_abs_truncate_div_natCast_rpow_le (hp : 0 < p) (hp1 : p < 1) (n : ℕ)
     (x : ℝ) : ∑ k ∈ range n, |truncate ((k : ℝ) ^ (1 / p)) x / (k : ℝ) ^ (1 / p)| ≤
       1 / p / (1 / p - 1) * |x| ^ p := by
   simp_rw [abs_truncate_div_natCast_rpow hp, ← sum_filter]
   exact sum_range_filter_le_div_rpow_le (by rw [lt_div_iff₀ hp]; linarith) (by positivity) n
 
-/-- For `p > 1`, the rescaled parts of `x` discarded by the truncations add up to at most a
-constant multiple of `|x| ^ p`. -/
+/-- For $`p > 1`, the rescaled parts of {lean}`x` discarded by the truncations add up to at most a
+constant multiple of $`|x|^p`. -/
 private theorem sum_abs_sub_truncate_div_natCast_rpow_le (hp : 1 < p) (n : ℕ) (x : ℝ) :
     ∑ k ∈ range n, |x - truncate ((k : ℝ) ^ (1 / p)) x| / (k : ℝ) ^ (1 / p) ≤
       |x| ^ p / (1 - 1 / p) := by
@@ -181,8 +185,8 @@ private theorem sum_abs_sub_truncate_div_natCast_rpow_le (hp : 1 < p) (n : ℕ) 
   exact sum_range_filter_lt_div_rpow_le (by positivity) ((div_lt_one (by linarith)).2 hp)
     (by positivity) n
 
-/-- For `p < 2`, the truncations of identically distributed `X k` at the levels `k ^ (1 / p)`,
-rescaled by these levels, have summable variances when `E |X 0| ^ p < ∞`. -/
+/-- For $`p < 2`, the truncations of identically distributed $`X k` at the levels $`k^{1 / p}`,
+rescaled by these levels, have summable variances when $`E |X 0|^p < \infty`. -/
 private theorem summable_variance_truncate_div_natCast_rpow [IsProbabilityMeasure μ]
     {X : ℕ → Ω → ℝ} (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 0 < p) (hp2 : p < 2)
     (hint : Integrable (fun ω ↦ |X 0 ω| ^ p) μ) :
@@ -200,9 +204,9 @@ private theorem summable_variance_truncate_div_natCast_rpow [IsProbabilityMeasur
       ((hid k).comp (hφ k)).variance_eq.trans_le
         (variance_le_expectation_sq ((hφ k).comp_aemeasurable hX0).aestronglyMeasurable)
 
-/-- For `p ≠ 1`, the truncations of identically distributed `X k` at the levels `k ^ (1 / p)`,
-rescaled by these levels, have absolutely summable means when `E |X 0| ^ p < ∞` and, for
-`p > 1`, `E X 0 = 0`. -/
+/-- For $`p \ne 1`, the truncations of identically distributed $`X k` at the levels $`k^{1 / p}`,
+rescaled by these levels, have absolutely summable means when $`E |X 0|^p < \infty` and, for
+$`p > 1`, $`E X 0 = 0`. -/
 private theorem summable_abs_integral_truncate_div_natCast_rpow [IsFiniteMeasure μ]
     {X : ℕ → Ω → ℝ} (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 0 < p) (hp1 : p ≠ 1)
     (hint : Integrable (fun ω ↦ |X 0 ω| ^ p) μ) (hmean : 1 ≤ p → μ[X 0] = 0) :
@@ -251,9 +255,9 @@ private theorem summable_abs_integral_truncate_div_natCast_rpow [IsFiniteMeasure
   gcongr
   exact abs_integral_le_integral_abs
 
-/-- If `E |X 0| ^ p < ∞` for identically distributed `X k`, then almost surely the truncation of
-`X k` at the level `k ^ (1 / p)` changes only finitely many terms, since eventually
-`|X k| ^ p ≤ k`. -/
+/-- If $`E |X 0|^p < \infty` for identically distributed $`X k`, then almost surely the truncation
+of $`X k` at the level $`k^{1 / p}` changes only finitely many terms, since eventually
+$`|X k|^p \le k`. -/
 private theorem ae_eventually_truncate_natCast_rpow_eq {X : ℕ → Ω → ℝ}
     (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 0 < p)
     (hint : Integrable (fun ω ↦ |X 0 ω| ^ p) μ) :
@@ -263,9 +267,9 @@ private theorem ae_eventually_truncate_natCast_rpow_eq {X : ℕ → Ω → ℝ}
     with ω hω
   exact hω.mono fun k hk ↦ truncate_of_abs_le ((abs_le_natCast_rpow_one_div_iff hp k _).2 hk)
 
-/-- **Sufficiency in the Marcinkiewicz–Zygmund strong law.** For independent identically
-distributed real random variables and `0 < p < 2`, if `E |X 0| ^ p < ∞` and, when `p ≥ 1`,
-`E X 0 = 0`, then `Sₙ / n ^ (1 / p) → 0` almost surely. -/
+/-- *Sufficiency in the Marcinkiewicz–Zygmund strong law.* For independent identically
+distributed real random variables and $`0 < p < 2`, if $`E |X 0|^p < \infty` and, when $`p \ge 1`,
+$`E X 0 = 0`, then $`S_n / n^{1 / p} \to 0` almost surely. -/
 theorem ae_tendsto_partialSum_div_rpow_of_integrable (X : ℕ → Ω → ℝ) (hind : iIndepFun X μ)
     (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 0 < p) (hp2 : p < 2)
     (hint : Integrable (fun ω ↦ |X 0 ω| ^ p) μ) (hmean : 1 ≤ p → μ[X 0] = 0) :
@@ -300,10 +304,10 @@ theorem ae_tendsto_partialSum_div_rpow_of_integrable (X : ℕ → Ω → ℝ) (h
       (Nat.cast_le.2 hab) (by positivity)) hc_top (s := l)
       (by simpa only [partialSum_apply] using hl)
 
-/-- **The Marcinkiewicz–Zygmund strong law.** For independent identically distributed real
-random variables and `0 < p < 2`, the normalized partial sums `Sₙ / n ^ (1 / p)` tend to `0`
-almost surely if and only if `E |X 0| ^ p < ∞` and, when `p ≥ 1`, `E X 0 = 0`. For `p = 1` this
-is the strong law of large numbers together with its converse. -/
+/-- *The Marcinkiewicz–Zygmund strong law.* For independent identically distributed real random
+variables and $`0 < p < 2`, the normalized partial sums $`S_n / n^{1 / p}` tend to $`0` almost
+surely if and only if $`E |X 0|^p < \infty` and, when $`p \ge 1`, $`E X 0 = 0`. For $`p = 1` this is
+the strong law of large numbers together with its converse. -/
 theorem ae_tendsto_partialSum_div_rpow_iff (X : ℕ → Ω → ℝ) (hind : iIndepFun X μ)
     (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ) (hp : 0 < p) (hp2 : p < 2) :
     (∀ᵐ ω ∂μ, Tendsto (fun n : ℕ ↦ partialSum X n ω / (n : ℝ) ^ (1 / p)) atTop (𝓝 0)) ↔

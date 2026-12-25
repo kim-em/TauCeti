@@ -14,55 +14,64 @@ import TauCeti.MeasureTheory.Measure.CharacteristicFunction.LocallyUniform
 import TauCeti.MeasureTheory.Measure.LevyConvergence
 import TauCeti.MeasureTheory.Measure.Portmanteau
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of infinitely divisible laws through their triplets
 
-Laws `μ n` with Lévy–Khintchine triplets `T n = (b n, σ² n, ν n)` converge weakly to a law with
-triplet `T₀ = (b₀, σ₀², ν₀)`, whose Lévy measure does not charge `{|x| = 1}`, exactly when
+Laws $`\mu n` with Lévy–Khintchine triplets $`T n = (b n, \sigma^2 n, \nu n)` converge weakly to a
+law with triplet $`T_0 = (b_0, \sigma_0^2, \nu_0)`, whose Lévy measure does not charge
+$`\{|x| = 1\}`, exactly when
 
-* the Lévy measures converge away from the origin (`TauCeti.TendstoAwayFromZero`): the integrals
-  of bounded continuous functions vanishing on a neighbourhood of `0` converge;
-* the truncated second moments `σ² + ∫_{|x| ≤ 1} x² dν` (`TauCeti.LevyTriplet.truncVar`)
-  converge;
+* the Lévy measures converge away from the origin ({forward}`TauCeti.TendstoAwayFromZero`): the
+  integrals of bounded continuous functions vanishing on a neighbourhood of $`0` converge;
+* the truncated second moments $`\sigma^2 + \int_{|x| \le 1} x^2 \, d\nu`
+  ({forward}`TauCeti.LevyTriplet.truncVar`) converge;
 * the drifts converge.
 
-The proof runs through the finite measures `T.sincMeasure = (σ² / 6) δ₀ + (1 - sinc x) ν(dx)` of
-`TauCeti.LevyTriplet.sincMeasure`. When `ν₀ {|x| = 1} = 0`, the first two conditions are equivalent
-to weak convergence of these measures (`TauCeti.LevyTriplet.tendsto_sincFiniteMeasure_iff`): near
-the origin `1 - sinc x` is `x² / 6` up to `o(x²)`, so there the sinc measures weigh a sixth of the
-truncated second moment, while away from the origin they are the Lévy measures with a bounded
-continuous density. Weak convergence of the laws gives locally uniform convergence of the
+The proof runs through the finite measures
+$`\operatorname{sincMeasure}(T) = (\sigma^2 / 6) \delta_0 + (1 - \operatorname{sinc}(x)) \, \nu(dx)`
+of {name}`TauCeti.LevyTriplet.sincMeasure`. When $`\nu_0 \{|x| = 1\} = 0`, the first two conditions
+are equivalent to weak convergence of these measures
+({forward}`TauCeti.LevyTriplet.tendsto_sincFiniteMeasure_iff`): near the origin
+$`1 - \operatorname{sinc}(x)` is $`x^2 / 6` up to $`o(x^2)`, so there the sinc measures weigh a
+sixth of the truncated second moment, while away from the origin they are the Lévy measures with a
+bounded continuous density. Weak convergence of the laws gives locally uniform convergence of the
 exponents, hence weak convergence of the sinc measures through their characteristic functions.
-Conversely, every exponent is a drift term plus the integral of a bounded continuous kernel
-against the sinc measure (`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`), so weak
-convergence of the sinc measures and of the drifts gives pointwise convergence of the
-characteristic functions. The hypothesis on `{|x| = 1}` enters through both truncations at
-level `1`: the truncated second moment `truncVar` needs convergence of the Lévy mass of
-`{|x| > 1}`, and the drift truncation `x 1{|x| ≤ 1}` needs convergence of the Lévy masses of
-`{x > 1}` and `{x < -1}`. These follow from the portmanteau theorem away from the origin
-(`TauCeti.TendstoAwayFromZero.tendsto_measureReal_of_null_frontier`).
+Conversely, every exponent is a drift term plus the integral of a bounded continuous kernel against
+the sinc measure ({name}`TauCeti.LevyTriplet.exponent_eq_integral_sincLevyKernel`), so weak
+convergence of the sinc measures and of the drifts gives pointwise convergence of the characteristic
+functions. The hypothesis on $`\{|x| = 1\}` enters through both truncations at level $`1`: the
+truncated second moment {forward (full := TauCeti.LevyTriplet.truncVar)}`truncVar` needs convergence
+of the Lévy mass of $`\{|x| > 1\}`, and the drift truncation $`x \mathbf{1}_{\{|x| \le 1\}}` needs
+convergence of the Lévy masses of $`\{x > 1\}` and $`\{x < -1\}`. These follow from the portmanteau
+theorem away from the origin
+({forward}`TauCeti.TendstoAwayFromZero.tendsto_measureReal_of_null_frontier`).
 
 ## Main definitions
 
-* `TauCeti.TendstoAwayFromZero ν ν₀`: the measures `ν n` converge to `ν₀` away from the origin.
-* `TauCeti.LevyTriplet.truncVar T`: the truncated second moment `σ² + ∫_{[-1, 1]} x² dν`.
+* {forward_lean}`TauCeti.TendstoAwayFromZero ν ν₀`: the measures $`\nu n` converge to $`\nu_0` away
+  from the origin.
+* {forward_lean}`TauCeti.LevyTriplet.truncVar T`: the truncated second moment
+  $`\sigma^2 + \int_{[-1, 1]} x^2 \, d\nu`.
 
 ## Main results
 
-* `TauCeti.TendstoAwayFromZero.tendsto_measureReal_of_null_frontier`: convergence away from the
-  origin gives convergence of the masses of the continuity sets of the limit that stay away from
+* {forward}`TauCeti.TendstoAwayFromZero.tendsto_measureReal_of_null_frontier`: convergence away from
+  the origin gives convergence of the masses of the continuity sets of the limit that stay away from
   the origin.
-* `TauCeti.LevyTriplet.tendsto_sincFiniteMeasure_iff`: when `ν₀ {|x| = 1} = 0`, weak convergence
-  of the sinc measures is convergence of the Lévy measures away from the origin together with
-  convergence of the truncated second moments.
-* `TauCeti.tendsto_iff_levyTriplet`: weak convergence of infinitely divisible laws through their
-  triplets.
+* {forward}`TauCeti.LevyTriplet.tendsto_sincFiniteMeasure_iff`: when $`\nu_0 \{|x| = 1\} = 0`, weak
+  convergence of the sinc measures is convergence of the Lévy measures away from the origin together
+  with convergence of the truncated second moments.
+* {forward}`TauCeti.tendsto_iff_levyTriplet`: weak convergence of infinitely divisible laws through
+  their triplets.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Theorem 7.7(ii),
-  p. 152, with the truncation level `h = 1`.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Theorem 7.7(ii),
+  p. 152, with the truncation level $`h = 1`.
 -/
 
 public section
@@ -74,15 +83,16 @@ open scoped ENNReal NNReal BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- Measures `ν n` on `ℝ` **converge to `ν₀` away from the origin** when `∫ f dν n → ∫ f dν₀` for
-every bounded continuous `f` vanishing on a neighbourhood of `0`. The measures may have infinite
-mass near `0`, as Lévy measures do. This replaces the vague convergence on `[-∞, ∞] ∖ {0}` of
-Kallenberg, *Foundations of Modern Probability*, Theorem 7.7, and avoids the extended line. -/
+/-- Measures $`\nu n` on $`\mathbb{R}` *converge to {lean}`ν₀` away from the origin* when
+$`\int f \, d(\nu n) \to \int f \, d\nu_0` for every bounded continuous $`f` vanishing on a
+neighbourhood of $`0`. The measures may have infinite mass near $`0`, as Lévy measures do. This
+replaces the vague convergence on $`[-\infty, \infty] \setminus \{0\}` of Kallenberg, _Foundations
+of Modern Probability_, Theorem 7.7, and avoids the extended line. -/
 def TendstoAwayFromZero (ν : ℕ → Measure ℝ) (ν₀ : Measure ℝ) : Prop :=
   ∀ f : ℝ →ᵇ ℝ, (∃ ε > 0, ∀ x, |x| < ε → f x = 0) →
     Tendsto (fun n ↦ ∫ x, f x ∂ν n) atTop (𝓝 (∫ x, f x ∂ν₀))
 
-/-- Unfolding `TauCeti.TendstoAwayFromZero`. -/
+/-- Unfolding {name}`TauCeti.TendstoAwayFromZero`. -/
 theorem tendstoAwayFromZero_iff {ν : ℕ → Measure ℝ} {ν₀ : Measure ℝ} :
     TendstoAwayFromZero ν ν₀ ↔ ∀ f : ℝ →ᵇ ℝ, (∃ ε > 0, ∀ x, |x| < ε → f x = 0) →
       Tendsto (fun n ↦ ∫ x, f x ∂ν n) atTop (𝓝 (∫ x, f x ∂ν₀)) :=
@@ -98,10 +108,10 @@ theorem tendsto_integral (h : TendstoAwayFromZero ν ν₀) {f : ℝ → ℝ} (h
     Tendsto (fun n ↦ ∫ x, f x ∂ν n) atTop (𝓝 (∫ x, f x ∂ν₀)) :=
   h (.ofNormedAddCommGroup f hf C hC) ⟨ε, hε, hf0⟩
 
-/-- **The portmanteau theorem away from the origin.** Let the measures `ν n` and `ν₀` be finite on
-`{x | r ≤ |x|}` for some `r > 0`. If `ν n → ν₀` away from the origin, then `ν n s → ν₀ s` for
-every measurable set `s` which lies in `{x | ρ ≤ |x|}` for some `ρ > r` and whose frontier is
-`ν₀`-null. -/
+/-- *The portmanteau theorem away from the origin.* Let the measures $`\nu n` and {lean}`ν₀` be
+finite on {lean}`{x | r ≤ |x|}` for some $`r > 0`. If $`\nu n \to \nu_0` away from the origin, then
+$`\nu n s \to \nu_0 s` for every measurable set {lean}`s` which lies in {lean}`{x | ρ ≤ |x|}` for
+some $`\rho > r` and whose frontier is {lean}`ν₀`-null. -/
 theorem tendsto_measureReal_of_null_frontier (h : TendstoAwayFromZero ν ν₀) {r ρ : ℝ} (hr : 0 < r)
     (hrρ : r < ρ) (hν : ∀ n, ν n {x | r ≤ |x|} ≠ ∞) (hν₀ : ν₀ {x | r ≤ |x|} ≠ ∞) {s : Set ℝ}
     (hs : MeasurableSet s) (hsρ : s ⊆ {x | ρ ≤ |x|}) (hfr : ν₀ (frontier s) = 0) :
@@ -158,13 +168,13 @@ section Triplet
 
 variable (T : LevyTriplet)
 
-/-- The **truncated second moment** `σ² + ∫_{[-1, 1]} x² dν` of a triplet `T = (b, σ², ν)`: the
-second moment of the part of the law built from the Gaussian component and the jumps of size at
-most `1`. -/
+/-- The *truncated second moment* $`\sigma^2 + \int_{[-1, 1]} x^2 \, d\nu` of a triplet
+$`T = (b, \sigma^2, \nu)`: the second moment of the part of the law built from the Gaussian
+component and the jumps of size at most $`1`. -/
 def truncVar : ℝ :=
   T.gaussVar + ∫ x in Icc (-1) 1, x ^ 2 ∂T.levyMeasure
 
-/-- Unfolding `TauCeti.LevyTriplet.truncVar`. -/
+/-- Unfolding {name}`TauCeti.LevyTriplet.truncVar`. -/
 theorem truncVar_def : T.truncVar = T.gaussVar + ∫ x in Icc (-1) 1, x ^ 2 ∂T.levyMeasure :=
   (rfl)
 
@@ -186,8 +196,8 @@ private theorem integrable_indicator_sq :
         simp [hx, this]
       · simp [hx, sq_nonneg])
 
-/-- The truncated second moment through the integrable weight `min 1 x²`:
-`σ² + ∫ min 1 x² dν - ν {x | 1 < |x|}`. -/
+/-- The truncated second moment through the integrable weight $`\min 1 x^2`:
+$`\sigma^2 + \int \min(1, x^2) \, d\nu - \nu \{x \mid 1 < |x|\}`. -/
 theorem truncVar_eq_integral_min_one_sq :
     T.truncVar = T.gaussVar + ∫ x, min 1 (x ^ 2) ∂T.levyMeasure -
       T.levyMeasure.real {x | 1 < |x|} := by
@@ -207,8 +217,8 @@ theorem truncVar_eq_integral_min_one_sq :
     integral_indicator measurableSet_Icc, integral_indicator_one hm]
   ring
 
-/-- The drift correction between the continuous truncation `max (-1) (min x 1)` and
-`truncate 1` is `ν {x > 1} - ν {x < -1}`. -/
+/-- The drift correction between the continuous truncation {forward_lean}`max (-1) (min x 1)` and
+$`\operatorname{truncate}(1)` is $`\nu \{x > 1\} - \nu \{x < -1\}`. -/
 theorem integral_max_neg_min_sub_truncate_one :
     ∫ x, (max (-1) (min x 1) - Real.truncate 1 x) ∂T.levyMeasure =
       T.levyMeasure.real (Ioi 1) - T.levyMeasure.real (Iio (-1)) := by
@@ -263,7 +273,8 @@ private theorem abs_div_one_sub_sinc_le {f : ℝ → ℝ} {C ε : ℝ} (hC : ∀
     _ ≤ C * (14 * (1 - Real.sinc x)) := by gcongr
     _ = 14 * C * (1 - Real.sinc x) := by ring
 
-/-- Away from the origin a Lévy measure is the sinc measure with density `(1 - sinc x)⁻¹`. -/
+/-- Away from the origin a Lévy measure is the sinc measure with density
+$`(1 - \operatorname{sinc}(x))^{-1}`. -/
 private theorem integral_div_one_sub_sinc {f : ℝ → ℝ} (hf : Continuous f) {C ε : ℝ}
     (hC : ∀ x, |f x| ≤ C) (hε : 0 < ε) (hf0 : ∀ x, |x| < ε → f x = 0) (S : LevyTriplet) :
     ∫ x, f x / (1 - Real.sinc x) ∂S.sincMeasure = ∫ x, f x ∂S.levyMeasure := by
@@ -275,8 +286,8 @@ private theorem integral_div_one_sub_sinc {f : ℝ → ℝ} (hf : Continuous f) 
   filter_upwards [compl_mem_ae_iff.mpr S.measure_zero] with x (hx : x ≠ 0)
   exact mul_div_cancel₀ (f x) (Real.one_sub_sinc_pos hx).ne'
 
-/-- The weight `min 1 x² / (1 - sinc x)`, extended by its limit `6` at the origin. Its integral
-against the sinc measure is `σ² + ∫ min 1 x² dν`. -/
+/-- The weight $`\min(1, x^2) / (1 - \operatorname{sinc}(x))`, extended by its limit $`6` at the
+origin. Its integral against the sinc measure is $`\sigma^2 + \int \min(1, x^2) \, d\nu`. -/
 private def truncVarKernel (x : ℝ) : ℝ :=
   if x = 0 then 6 else min 1 (x ^ 2) / (1 - Real.sinc x)
 
@@ -350,8 +361,9 @@ private theorem gaussVar_add_integral_sq_mul_le_truncVar (hχ : Continuous χ) (
     simp [hx, hχs x this]
 
 /-- The splitting of an integral against the sinc measure behind its convergence: a sixth of
-`φ 0` times the cut-off second moment `σ² + ∫ x² χ dν`, a part away from the origin, and an error
-which is small when `χ` is supported near the origin, where `1 - sinc x` is close to `x² / 6`. -/
+{lean}`φ 0` times the cut-off second moment $`\sigma^2 + \int x^2 \chi \, d\nu`, a part away from
+the origin, and an error which is small when {lean}`χ` is supported near the origin, where
+$`1 - \operatorname{sinc}(x)` is close to $`x^2 / 6`. -/
 private theorem integral_sincMeasure_eq (hχ : Continuous χ) (S : LevyTriplet) (φ : ℝ →ᵇ ℝ) :
     ∫ x, φ x ∂S.sincMeasure =
       φ 0 / 6 * (S.gaussVar + ∫ x, x ^ 2 * χ x ∂S.levyMeasure) +
@@ -385,8 +397,10 @@ private theorem integral_sincMeasure_eq (hχ : Continuous χ) (S : LevyTriplet) 
   rw [hsplit]
   ring
 
-/-- The error of `TauCeti.LevyTriplet.integral_sincMeasure_eq` is at most `η` times the cut-off
-second moment when `|φ x (1 - sinc x) - φ 0 x² / 6| ≤ η x²` on the support of `χ`. -/
+/-- The error of {name}`TauCeti.LevyTriplet.integral_sincMeasure_eq` is at most {lean}`η` times the
+cut-off second moment when
+$`|\varphi(x) (1 - \operatorname{sinc}(x)) - \varphi(0) x^2 / 6| \le \eta x^2` on the support of
+{lean}`χ`. -/
 private theorem abs_integral_error_le (hχ : Continuous χ) (S : LevyTriplet) (φ : ℝ → ℝ)
     {η δ : ℝ} (hη : 0 ≤ η) (hχδ : ∀ x, δ ≤ |x| → χ x = 0)
     (hφ : ∀ x, |x| < δ → |φ x * (1 - Real.sinc x) - φ 0 * x ^ 2 / 6| ≤ η * x ^ 2) :
@@ -404,7 +418,8 @@ private theorem abs_integral_error_le (hχ : Continuous χ) (S : LevyTriplet) (�
 
 end Cutoff
 
-/-- Near the origin `φ x (1 - sinc x)` is `φ 0 x² / 6` up to `o(x²)`. -/
+/-- Near the origin $`\varphi(x, 1 - \operatorname{sinc}(x))` is $`\varphi 0 x^2 / 6` up to
+$`o(x^2)`. -/
 private theorem exists_abs_mul_one_sub_sinc_sub_le {φ : ℝ → ℝ} (hφ : ContinuousAt φ 0) {η : ℝ}
     (hη : 0 < η) : ∃ δ, 0 < δ ∧ δ ≤ 1 ∧
       ∀ x, |x| < δ → |φ x * (1 - Real.sinc x) - φ 0 * x ^ 2 / 6| ≤ η * x ^ 2 := by
@@ -488,8 +503,8 @@ private theorem tendsto_truncVar_of_tendsto_sincFiniteMeasure
   exact hk.sub (tendsto_levyMeasure_real_one_lt_abs
     (tendstoAwayFromZero_of_tendsto_sincFiniteMeasure h) h1)
 
-/-- Convergence of the cut-off second moments `σ² + ∫ x² χ dν`, for a continuous `χ` equal to
-`1` near the origin and supported in `(-1, 1)`. -/
+/-- Convergence of the cut-off second moments $`\sigma^2 + \int x^2 \chi \, d\nu`, for a continuous
+{lean}`χ` equal to $`1` near the origin and supported in $`(-1, 1)`. -/
 private theorem tendsto_gaussVar_add_integral_sq_mul
     (hT : TendstoAwayFromZero (fun n ↦ (T n).levyMeasure) T₀.levyMeasure)
     (hv : Tendsto (fun n ↦ (T n).truncVar) atTop (𝓝 T₀.truncVar))
@@ -567,9 +582,9 @@ private theorem tendsto_sincFiniteMeasure_of_tendstoAwayFromZero
   rw [abs_le] at hEn hE₀
   constructor <;> linarith [hM.1, hM.2, hEn.1, hEn.2, hE₀.1, hE₀.2]
 
-/-- **Weak convergence of the sinc measures.** When the limiting Lévy measure does not charge
-`{|x| = 1}`, the sinc measures of triplets converge weakly exactly when the Lévy measures converge
-away from the origin and the truncated second moments converge. -/
+/-- *Weak convergence of the sinc measures.* When the limiting Lévy measure does not charge
+$`\{|x| = 1\}`, the sinc measures of triplets converge weakly exactly when the Lévy measures
+converge away from the origin and the truncated second moments converge. -/
 theorem tendsto_sincFiniteMeasure_iff (h1 : T₀.levyMeasure {x | |x| = 1} = 0) :
     Tendsto (fun n ↦ (T n).sincFiniteMeasure) atTop (𝓝 T₀.sincFiniteMeasure) ↔
       TendstoAwayFromZero (fun n ↦ (T n).levyMeasure) T₀.levyMeasure ∧
@@ -595,11 +610,11 @@ end Sequence
 
 end LevyTriplet
 
-/-- **Convergence of infinitely divisible laws.** Let the laws `μ n` and `μ₀` on `ℝ` have triplets
-`T n` and `T₀`, where the Lévy measure of `T₀` does not charge `{|x| = 1}`. Then `μ n → μ₀` weakly
-if and only if the Lévy measures converge away from the origin, the truncated second moments
-converge and the drifts converge (Kallenberg, *Foundations of Modern Probability*,
-Theorem 7.7(ii)). -/
+/-- *Convergence of infinitely divisible laws.* Let the laws $`\mu n` and {lean}`μ₀` on
+$`\mathbb{R}` have triplets $`T n` and {lean}`T₀`, where the Lévy measure of {lean}`T₀` does not
+charge $`\{|x| = 1\}`. Then $`\mu n \to \mu_0` weakly if and only if the Lévy measures converge away
+from the origin, the truncated second moments converge and the drifts converge (Kallenberg,
+_Foundations of Modern Probability_, Theorem 7.7(ii)). -/
 theorem tendsto_iff_levyTriplet {μ : ℕ → ProbabilityMeasure ℝ} {μ₀ : ProbabilityMeasure ℝ}
     {T : ℕ → LevyTriplet} {T₀ : LevyTriplet} (hT : ∀ n, HasLevyTriplet (μ n) (T n))
     (hT₀ : HasLevyTriplet μ₀ T₀) (h1 : T₀.levyMeasure {x | |x| = 1} = 0) :

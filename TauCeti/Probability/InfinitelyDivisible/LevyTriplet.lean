@@ -8,27 +8,33 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy–Khintchine triplets
 
-We define `LevyTriplet` on the real line, using Mathlib's measures and Lebesgue integral.
+We define {forward (full := TauCeti.LevyTriplet)}`LevyTriplet` on the real line, using Mathlib's
+measures and Lebesgue integral.
 
-For `c : ℝ≥0` and a triplet `T = (b, σ², ν)`, the triplet `c • T = (c b, c σ², c ν)` is again a
-triplet: `c ν` has no atom at `0`, and `∫ min 1 x² d(c ν) = c ∫ min 1 x² dν` is finite. This is
-the triplet of the law at time `c` of a Lévy process whose law at time `1` has triplet `T`.
+For $`c : \mathbb{R}\ge0` and a triplet $`T = (b, \sigma^2, \nu)`, the triplet
+$`c \cdot T = (c b, c \sigma^2, c \nu)` is again a triplet: $`c \nu` has no atom at $`0`, and
+$`\int \min(1, x^2)\, d(c \nu) = c \int \min(1, x^2)\, d\nu` is finite. This is the triplet of the
+law at time $`c` of a Lévy process whose law at time $`1` has triplet $`T`.
 
 ## Main definitions
 
-* `TauCeti.LevyTriplet`: a real Lévy–Khintchine triplet `(b, σ², ν)`.
-* `TauCeti.LevyTriplet.instMulAction`: the componentwise action of `ℝ≥0` on triplets.
-* `TauCeti.LevyTriplet.restrict T s`: the triplet `(b, σ², ν|_s)`.
+* {forward}`TauCeti.LevyTriplet`: a real Lévy–Khintchine triplet $`(b, \sigma^2, \nu)`.
+* {forward}`TauCeti.LevyTriplet.instMulAction`: the componentwise action of $`\mathbb{R}\ge0` on
+  triplets.
+* {forward_lean}`TauCeti.LevyTriplet.restrict T s`: the triplet $`(b, \sigma^2, \nu|_s)`.
 
 ## Main results
 
-* `TauCeti.LevyTriplet.measure_abs_ge_lt_top`: `ν {x | r ≤ |x|} < ∞` for `r > 0`, so that
-  `T.restrict {x | r ≤ |x|}` has a finite Lévy measure
-  (`TauCeti.LevyTriplet.isFiniteMeasure_restrict_levyMeasure`).
+* {forward}`TauCeti.LevyTriplet.measure_abs_ge_lt_top`: $`\nu(\{x \mid r \le |x|\}) < \infty` for
+  $`r > 0`, so that {forward_lean (ns := TauCeti)}`(T : LevyTriplet).restrict {x : ℝ | r ≤ |x|}` has
+  a finite Lévy measure ({forward}`TauCeti.LevyTriplet.isFiniteMeasure_restrict_levyMeasure`).
 -/
 
 public section
@@ -40,27 +46,27 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- A real Lévy–Khintchine triplet with truncation `x * 1_{|x| ≤ 1}`
-(Kallenberg, *Foundations of Modern Probability*, Corollary 7.6). The Lévy-measure
-conditions are those of Klenke, *Probability Theory*, Definition 16.16. -/
+/-- A real Lévy–Khintchine triplet with truncation $`x \cdot 1_{|x| \le 1}`
+(Kallenberg, _Foundations of Modern Probability_, Corollary 7.6). The Lévy-measure
+conditions are those of Klenke, _Probability Theory_, Definition 16.16. -/
 @[ext]
 structure LevyTriplet where
   /-- The drift coefficient for the chosen truncation. -/
   drift : ℝ
   /-- The Gaussian variance. -/
   gaussVar : ℝ≥0
-  /-- The jump measure on `ℝ`. -/
+  /-- The jump measure on $`\mathbb{R}`. -/
   levyMeasure : Measure ℝ
-  /-- The jump measure has no atom at `0`. This is independent of the moment bound:
-`δ₀` satisfies the bound but not this field. -/
+  /-- The jump measure has no atom at $`0`. This is independent of the moment bound:
+$`\delta_0` satisfies the bound but not this field. -/
   measure_zero : levyMeasure {0} = 0
-  /-- The jump measure integrates `min 1 (x ^ 2)`. Counting measure on the positive
-integers has no atom at `0` but violates this bound. -/
+  /-- The jump measure integrates $`\min 1 (x^2)`. Counting measure on the positive
+integers has no atom at $`0` but violates this bound. -/
   lintegral_min_lt_top : ∫⁻ x, ENNReal.ofReal (min 1 (x ^ 2)) ∂levyMeasure < ∞
 
 namespace LevyTriplet
 
-/-- The triplet `c • T = (c b, c σ², c ν)` of a nonnegative multiple. -/
+/-- The triplet $`c \cdot T = (c b, c \sigma^2, c \nu)` of a nonnegative multiple. -/
 instance : SMul ℝ≥0 LevyTriplet where
   smul c T :=
     { drift := c * T.drift
@@ -73,17 +79,17 @@ instance : SMul ℝ≥0 LevyTriplet where
 
 variable (c : ℝ≥0) (T : LevyTriplet)
 
-/-- The drift of `c • T` is `c` times the drift of `T`. -/
+/-- The drift of $`c \cdot T` is {lean}`c` times the drift of {lean}`T`. -/
 @[simp]
 theorem smul_drift : (c • T).drift = c * T.drift :=
   (rfl)
 
-/-- The Gaussian variance of `c • T` is `c` times the Gaussian variance of `T`. -/
+/-- The Gaussian variance of $`c \cdot T` is {lean}`c` times the Gaussian variance of {lean}`T`. -/
 @[simp]
 theorem smul_gaussVar : (c • T).gaussVar = c * T.gaussVar :=
   (rfl)
 
-/-- The Lévy measure of `c • T` is `c` times the Lévy measure of `T`. -/
+/-- The Lévy measure of $`c \cdot T` is {lean}`c` times the Lévy measure of {lean}`T`. -/
 @[simp]
 theorem smul_levyMeasure : (c • T).levyMeasure = c • T.levyMeasure :=
   (rfl)
@@ -93,8 +99,8 @@ instance instMulAction : MulAction ℝ≥0 LevyTriplet where
   one_smul T := by ext <;> simp
   mul_smul c d T := by ext <;> simp [mul_assoc, mul_smul]
 
-/-- A Lévy measure gives finite mass to `{x | r ≤ |x|}` for every `r > 0`, since `min 1 x²` is
-at least `min 1 r² > 0` there. -/
+/-- A Lévy measure gives finite mass to {lean}`{x | r ≤ |x|}` for every $`r > 0`, since
+$`\min 1 x^2` is at least $`\min 1 r^2 > 0` there. -/
 theorem measure_abs_ge_lt_top (T : LevyTriplet) {r : ℝ} (hr : 0 < r) :
     T.levyMeasure {x | r ≤ |x|} < ∞ := by
   have hpos : ENNReal.ofReal (min 1 (r ^ 2)) ≠ 0 :=
@@ -119,8 +125,8 @@ instance : SigmaFinite T.levyMeasure := by
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt (abs_pos.mpr hx)
     exact ⟨n, Or.inr hn.le⟩
 
-/-- The triplet `(b, σ², ν|_s)`: the Lévy measure of `T` restricted to `s`, with the same drift
-and Gaussian variance. -/
+/-- The triplet $`(b, \sigma^2, \nu|_s)`: the Lévy measure of {lean}`T` restricted to {lean}`s`,
+with the same drift and Gaussian variance. -/
 def restrict (T : LevyTriplet) (s : Set ℝ) : LevyTriplet where
   drift := T.drift
   gaussVar := T.gaussVar
@@ -131,22 +137,22 @@ def restrict (T : LevyTriplet) (s : Set ℝ) : LevyTriplet where
 
 variable (s : Set ℝ)
 
-/-- The drift of `T.restrict s` is the drift of `T`. -/
+/-- The drift of {lean}`T.restrict s` is the drift of {lean}`T`. -/
 @[simp]
 theorem restrict_drift : (T.restrict s).drift = T.drift :=
   (rfl)
 
-/-- The Gaussian variance of `T.restrict s` is the Gaussian variance of `T`. -/
+/-- The Gaussian variance of {lean}`T.restrict s` is the Gaussian variance of {lean}`T`. -/
 @[simp]
 theorem restrict_gaussVar : (T.restrict s).gaussVar = T.gaussVar :=
   (rfl)
 
-/-- The Lévy measure of `T.restrict s` is the restriction of the Lévy measure of `T`. -/
+/-- The Lévy measure of {lean}`T.restrict s` is the restriction of the Lévy measure of {lean}`T`. -/
 @[simp]
 theorem restrict_levyMeasure : (T.restrict s).levyMeasure = T.levyMeasure.restrict s :=
   (rfl)
 
-/-- Restricting a triplet to `{x | r ≤ |x|}`, `r > 0`, leaves a finite Lévy measure. -/
+/-- Restricting a triplet to {lean}`{x | r ≤ |x|}`, $`r > 0`, leaves a finite Lévy measure. -/
 theorem isFiniteMeasure_restrict_levyMeasure {r : ℝ} (hr : 0 < r) :
     IsFiniteMeasure (T.restrict {x | r ≤ |x|}).levyMeasure :=
   ⟨by

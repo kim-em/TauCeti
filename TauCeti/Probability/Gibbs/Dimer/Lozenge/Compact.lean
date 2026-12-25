@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Probability.Gibbs.Dimer.Lozenge.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak compactness of lozenge Gibbs measures
 
-The bijection `TauCeti.lozengeConfigEquiv` between configurations on the edges of the triangular
-lattice and on the edges of `hexGraph` is a homeomorphism for the product topologies
-(`TauCeti.lozengeConfigHomeomorph`). Push-forward along it identifies the lozenge Gibbs probability
-measures with the dimer Gibbs probability measures of `hexGraph` for unit weights
-(`TauCeti.setOf_isLozengeGibbs_eq_image`), and the invariant ones with the invariant dimer Gibbs
-measures (`TauCeti.setOf_mem_lozengeGibbsInvariant_eq_image`). Transporting
-`SimpleGraph.isCompact_setOf_isDimerGibbs` and `SimpleGraph.isCompact_setOf_mem_dimerGibbsInvariant`
-gives:
+The bijection {name}`TauCeti.lozengeConfigEquiv` between configurations on the edges of the
+triangular lattice and on the edges of {forward_lean (ns := TauCeti)}`hexGraph` is a homeomorphism
+for the product topologies ({forward}`TauCeti.lozengeConfigHomeomorph`). Push-forward along it
+identifies the lozenge Gibbs probability measures with the dimer Gibbs probability measures of
+{forward_lean (ns := TauCeti)}`hexGraph` for unit weights
+({forward}`TauCeti.setOf_isLozengeGibbs_eq_image`), and the invariant ones with the invariant dimer
+Gibbs measures ({forward}`TauCeti.setOf_mem_lozengeGibbsInvariant_eq_image`). Transporting
+{name}`SimpleGraph.isCompact_setOf_isDimerGibbs` and
+{name}`SimpleGraph.isCompact_setOf_mem_dimerGibbsInvariant` gives:
 
-* `TauCeti.isCompact_setOf_isLozengeGibbs`: the lozenge Gibbs probability measures form a weakly
-  compact set;
-* `TauCeti.isCompact_setOf_mem_lozengeGibbsInvariant`: so do the translation-invariant ones,
-  `𝒢_inv` for lozenge tilings.
+* {forward}`TauCeti.isCompact_setOf_isLozengeGibbs`: the lozenge Gibbs probability measures form a
+  weakly compact set;
+* {forward}`TauCeti.isCompact_setOf_mem_lozengeGibbsInvariant`: so do the translation-invariant
+  ones, $`\mathcal{G}_{\mathrm{inv}}` for lozenge tilings.
 
-Together with `TauCeti.convex_lozengeGibbsInvariant`, these are the inputs for the compactness and
-convexity of the slope fibres of `𝒢_inv`.
+Together with {name}`TauCeti.convex_lozengeGibbsInvariant`, these are the inputs for the compactness
+and convexity of the slope fibres of $`\mathcal{G}_{\mathrm{inv}}`.
 -/
 
 public section
@@ -37,7 +41,7 @@ open MeasureTheory Set SimpleGraph TauCeti.MeasureTheory
 
 namespace TauCeti
 
-/-- `lozengeConfigEquiv` as a homeomorphism for the product topologies: each coordinate of the
+/-- {name}`lozengeConfigEquiv` as a homeomorphism for the product topologies: each coordinate of the
 image is a coordinate of the argument. -/
 def lozengeConfigHomeomorph : (TriEdge → Bool) ≃ₜ (hexGraph.edgeSet → Bool) where
   toEquiv := lozengeConfigEquiv.toEquiv
@@ -59,7 +63,7 @@ def lozengeConfigHomeomorph : (TriEdge → Bool) ≃ₜ (hexGraph.edgeSet → Bo
   (rfl)
 
 /-- A set of probability measures on configurations on the edges of the triangular lattice is the
-image of its push-forward along `lozengeConfigEquiv` under push-forward along the inverse. -/
+image of its push-forward along {name}`lozengeConfigEquiv` under push-forward along the inverse. -/
 private theorem setOf_eq_image_map_symm (P : Measure (TriEdge → Bool) → Prop) :
     {μ : ProbabilityMeasure (TriEdge → Bool) | P μ} =
       (fun ν : ProbabilityMeasure (hexGraph.edgeSet → Bool) => ν.map lozengeConfigEquiv.symm) ''
@@ -76,8 +80,9 @@ private theorem setOf_eq_image_map_symm (P : Measure (TriEdge → Bool) → Prop
   · rintro ⟨ν, hν, rfl⟩
     rwa [ProbabilityMeasure.toMeasure_map]
 
-/-- The lozenge Gibbs probability measures are the push-forwards along `lozengeConfigEquiv.symm`
-of the dimer Gibbs probability measures of `hexGraph` for unit weights. -/
+/-- The lozenge Gibbs probability measures are the push-forwards along
+{lean}`lozengeConfigEquiv.symm` of the dimer Gibbs probability measures of {name}`hexGraph` for unit
+weights. -/
 theorem setOf_isLozengeGibbs_eq_image :
     {μ : ProbabilityMeasure (TriEdge → Bool) | IsLozengeGibbs μ} =
       (fun ν : ProbabilityMeasure (hexGraph.edgeSet → Bool) => ν.map lozengeConfigEquiv.symm) ''
@@ -88,7 +93,7 @@ theorem setOf_isLozengeGibbs_eq_image :
   rw [mem_ofPred_eq, mem_ofPred_eq, isLozengeGibbs_iff_isDimerGibbs,
     lozengeConfigEquiv.map_map_symm]
 
-/-- **Lozenge Gibbs measures form a weakly compact set.** -/
+/-- *Lozenge Gibbs measures form a weakly compact set.* -/
 theorem isCompact_setOf_isLozengeGibbs :
     IsCompact {μ : ProbabilityMeasure (TriEdge → Bool) | IsLozengeGibbs μ} := by
   rw [setOf_isLozengeGibbs_eq_image]
@@ -96,8 +101,8 @@ theorem isCompact_setOf_isLozengeGibbs :
     (ProbabilityMeasure.continuous_map lozengeConfigHomeomorph.symm.continuous)
 
 /-- The invariant lozenge Gibbs probability measures are the push-forwards along
-`lozengeConfigEquiv.symm` of the invariant dimer Gibbs probability measures of `hexGraph` for unit
-weights, `Multiplicative (ℤ × ℤ)` acting by translations. -/
+{lean}`lozengeConfigEquiv.symm` of the invariant dimer Gibbs probability measures of
+{name}`hexGraph` for unit weights, {lean}`Multiplicative (ℤ × ℤ)` acting by translations. -/
 theorem setOf_mem_lozengeGibbsInvariant_eq_image :
     letI := hexGraphConfigMulAction
     {μ : ProbabilityMeasure (TriEdge → Bool) | (μ : Measure (TriEdge → Bool)) ∈
@@ -118,7 +123,7 @@ theorem setOf_mem_lozengeGibbsInvariant_eq_image :
   simp only [measure_univ, and_true]
   exact and_comm
 
-/-- **Invariant lozenge Gibbs measures form a weakly compact set.** -/
+/-- *Invariant lozenge Gibbs measures form a weakly compact set.* -/
 theorem isCompact_setOf_mem_lozengeGibbsInvariant :
     IsCompact {μ : ProbabilityMeasure (TriEdge → Bool) |
       (μ : Measure (TriEdge → Bool)) ∈ lozengeGibbsInvariant} := by

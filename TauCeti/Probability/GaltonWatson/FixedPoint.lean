@@ -9,30 +9,34 @@ public import TauCeti.Probability.GaltonWatson.Kernel
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of the offspring generating function
 
-Let `ν` be an offspring law, a probability measure on `ℕ`, with generating function
-`f = pgf id ν` and mean `m = ν.offspringMean` in `[0, ∞]`. The probability that a Galton–Watson
-process with offspring law `ν` has died out by generation `n` is the iterate `f^[n] 0`, and its
-extinction probability is the limit of these iterates, which by
-`TauCeti.Probability.isLeast_iSup_iterate_pgf_zero` is the least fixed point of `f` in `[0, 1]`;
-the general fixed-point analysis of `f`, which does not involve the mean, is in
-`TauCeti.Probability.GeneratingFunction`. This file adds the step that involves `m`: because `f`
-is convex with `f 1 = 1` and its derivative increases to `m`, the least fixed point is `1` exactly
-when `m ≤ 1` and `ν` is not the point mass at `1`.
+Let $`\nu` be an offspring law, a probability measure on $`\mathbb{N}`, with generating function
+$`f = \operatorname{pgf}(\operatorname{id}, \nu)` and mean $`m =`
+{name}`MeasureTheory.Measure.offspringMean` of $`\nu` in $`[0, \infty]`. The probability that a
+Galton–Watson process with offspring law $`\nu` has died out by generation $`n` is the iterate
+$`f^n 0`, and its extinction probability is the limit of these iterates, which by
+{name}`TauCeti.Probability.isLeast_iSup_iterate_pgf_zero` is the least fixed point of $`f` in
+$`[0, 1]`; the general fixed-point analysis of $`f`, which does not involve the mean, is in
+{module}`TauCeti.Probability.GeneratingFunction`. This file adds the step that involves $`m`:
+because $`f` is convex with $`f(1) = 1` and its derivative increases to $`m`, the least fixed point
+is $`1` exactly when $`m \le 1` and $`\nu` is not the point mass at $`1`.
 
 ## Main results
 
-* `MeasureTheory.Measure.isLeast_pgf_eq_self_one_iff`: the least fixed point is `1` if and only if
-  `m ≤ 1` and `ν {1} ≠ 1`.
+* {forward}`MeasureTheory.Measure.isLeast_pgf_eq_self_one_iff`: the least fixed point is $`1` if and
+  only if $`m \le 1` and $`\nu(\{1\}) \ne 1`.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press (2016),
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press (2016),
   Section 5.1, Proposition 5.4 and Corollary 5.3.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press
   (2019), Section 4.3.4, Theorems 4.3.10 to 4.3.12.
 -/
 
@@ -47,8 +51,8 @@ namespace MeasureTheory.Measure
 
 variable (ν : Measure ℕ) [IsProbabilityMeasure ν]
 
-/-- Mean value theorem for the generating function `f` of a probability measure on `ℕ` on the
-interval `[t, 1]`, where `f 1 = 1`. -/
+/-- Mean value theorem for the generating function $`f` of a probability measure on $`\mathbb{N}` on
+the interval $`[t, 1]`, where $`f(1) = 1`. -/
 private theorem exists_deriv_pgf_eq {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
     ∃ c ∈ Ioo t 1, deriv (pgf id ν) c = (1 - pgf id ν t) / (1 - t) := by
   have hcont : ContinuousOn (pgf id ν) (Icc t 1) :=
@@ -57,8 +61,8 @@ private theorem exists_deriv_pgf_eq {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
     (analyticOnNhd_pgf ν).differentiableOn.mono (Ioo_subset_Ioo (by linarith) le_rfl)
   simpa using exists_deriv_eq_slope (pgf id ν) ht1 hcont hdiff
 
-/-- If `m > 1`, the generating function `f` of a probability measure on `ℕ` lies below the
-diagonal at some point of `[0, 1)`. -/
+/-- If $`m > 1`, the generating function $`f` of a probability measure on $`\mathbb{N}` lies below
+the diagonal at some point of $`[0, 1)`. -/
 private theorem exists_pgf_lt_self_of_one_lt_offspringMean (hm : 1 < ν.offspringMean) :
     ∃ t, 0 ≤ t ∧ t < 1 ∧ pgf id ν t < t := by
   -- the derivative tends to `m > 1`, so it exceeds `1` on some interval `(l, 1)`
@@ -74,9 +78,10 @@ private theorem exists_pgf_lt_self_of_one_lt_offspringMean (hm : 1 < ν.offsprin
   rw [hderiv, one_lt_div (by linarith)] at hc1
   exact ⟨t, le_max_right l 0, ht1, by linarith⟩
 
-/-- The least fixed point in `[0, 1]` of the generating function `f` of a probability measure `ν`
-on `ℕ` is `1` if and only if the mean `m` of `ν` is at most `1` and `ν` is not the point mass at
-`1`. When `ν {1} = 1`, `f` is the identity and its least fixed point is `0`. -/
+/-- The least fixed point in $`[0, 1]` of the generating function $`f` of a probability measure
+{lean}`ν` on $`\mathbb{N}` is $`1` if and only if the mean $`m` of {lean}`ν` is at most $`1` and
+{lean}`ν` is not the point mass at $`1`. When {lean}`ν {1} = 1`, $`f` is the identity and its least
+fixed point is $`0`. -/
 theorem isLeast_pgf_eq_self_one_iff :
     IsLeast {s : ℝ | 0 ≤ s ∧ s ≤ 1 ∧ pgf id ν s = s} 1 ↔ ν.offspringMean ≤ 1 ∧ ν {1} ≠ 1 := by
   constructor

@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso true
+
 /-!
 # Endpoint moments of probability-generating functions
 
@@ -183,7 +185,7 @@ private theorem integral_quadraticGeometric_eq {ν : Measure ℕ} [IsFiniteMeasu
     integral_mul_const]
   simp only [pgf_def, id_eq, one_pow]
 
-/-- The probability-generating function lies above its tangent at one on `[-1, 1]`, when the
+/-- The probability-generating function lies above its tangent at one on $`[-1, 1]`, when the
 first moment is finite. -/
 theorem tangent_one_le_pgf {ν : Measure ℕ}
     (hk : Integrable (fun k : ℕ ↦ (k : ℝ)) ν) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) :
@@ -213,7 +215,7 @@ theorem tangent_one_le_pgf {ν : Measure ℕ}
     exact mul_nonpos_of_nonneg_of_nonpos (integral_nonneg fun k ↦ Nat.cast_nonneg k)
       (sub_nonpos.mpr hs.2)
 
-/-- The quadratic PGF remainder divided by `(1 - s)²` converges from the left to half the
+/-- The quadratic PGF remainder divided by $`(1 - s)^2` converges from the left to half the
 extended second factorial moment, provided that the first moment is finite. -/
 theorem tendsto_ofReal_pgf_quadratic_nhdsLT_one {ν : Measure ℕ} [IsFiniteMeasure ν]
     (hk : Integrable (fun k : ℕ ↦ (k : ℝ)) ν) :

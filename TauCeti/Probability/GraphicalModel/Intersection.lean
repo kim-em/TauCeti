@@ -6,45 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.GraphicalModel.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intersection property of conditional independence
 
-For a *positive* law `p` on finitely many variables with finite state spaces, and sets of
-variables `A`, `B`, `D`, `S` with `B` and `D` disjoint, the conditional independences
-`A ⊥ B | S ∪ D` and `A ⊥ D | S ∪ B` give `A ⊥ (B ∪ D) | S`. This *intersection property* is the
-axiom that, added to Dawid's semi-graphoid axioms (symmetry, decomposition, weak union and
-contraction), makes conditional independence under a positive law a graphoid. It is what turns
-the pairwise Markov property of an undirected graph into the global one for positive laws.
+For a _positive_ law $`p` on finitely many variables with finite state spaces, and sets of variables
+$`A`, $`B`, $`D`, $`S` with $`B` and $`D` disjoint, the conditional independences
+$`A \bot B | S \cup D` and $`A \bot D | S \cup B` give $`A \bot (B \cup D) | S`. This _intersection
+property_ is the axiom that, added to Dawid's semi-graphoid axioms (symmetry, decomposition, weak
+union and contraction), makes conditional independence under a positive law a graphoid. It is what
+turns the pairwise Markov property of an undirected graph into the global one for positive laws.
 
 Neither hypothesis can be dropped: three copies of one bit satisfy both conditional
 independences but not the conclusion, and on two dependent bits with a positive law the choice
-`B = D` does the same.
+$`B = D` does the same.
 
 ## Main statements
 
-* `TauCeti.GraphicalModel.CondIndep.subsingleton_of_pos`: under a positive law, a variable in
-  `A ∩ B` outside `S` with `A ⊥ B | S` takes at most one value.
-* `TauCeti.GraphicalModel.condIndep_union_of_pos`: the intersection property.
-* `TauCeti.GraphicalModel.condIndep_union_iff_of_pos`: for a positive law and disjoint `B`, `D`,
-  `A ⊥ (B ∪ D) | S` holds if and only if `A ⊥ B | S ∪ D` and `A ⊥ D | S ∪ B`.
-* `TauCeti.GraphicalModel.exists_condIndep_and_not_condIndep_union`: positivity is needed.
-* `TauCeti.GraphicalModel.exists_pos_condIndep_and_not_condIndep`: disjointness is needed.
+* {forward}`TauCeti.GraphicalModel.CondIndep.subsingleton_of_pos`: under a positive law, a variable
+  in $`A \cap B` outside $`S` with $`A \bot B | S` takes at most one value.
+* {forward}`TauCeti.GraphicalModel.condIndep_union_of_pos`: the intersection property.
+* {forward}`TauCeti.GraphicalModel.condIndep_union_iff_of_pos`: for a positive law and disjoint
+  $`B`, $`D`, $`A \bot (B \cup D) | S` holds if and only if $`A \bot B | S \cup D` and
+  $`A \bot D | S \cup B`.
+* {forward}`TauCeti.GraphicalModel.exists_condIndep_and_not_condIndep_union`: positivity is needed.
+* {forward}`TauCeti.GraphicalModel.exists_pos_condIndep_and_not_condIndep`: disjointness is needed.
 
 ## Implementation notes
 
-The two hypotheses give, at every configuration `y`,
-`p(y_{A ∪ S ∪ D}) p(y_{S ∪ B}) = p(y_{A ∪ S ∪ B}) p(y_{S ∪ D})`, after cancelling the positive
-margin `p(y_{B ∪ S ∪ D})`. Summing over the values of the variables of `D` outside `A ∪ S` gives
-`A ⊥ B | S`; the variables of `D` inside `A` but outside `S` take a single value under a positive
-law, so they do not change the margin on `S`. Contraction then combines `A ⊥ B | S` with
-`A ⊥ D | S ∪ B`.
+The two hypotheses give, at every configuration $`y`,
+$`p(y_{A \cup S \cup D}) p(y_{S \cup B}) = p(y_{A \cup S \cup B}) p(y_{S \cup D})`, after cancelling
+the positive margin $`p(y_{B \cup S \cup D})`. Summing over the values of the variables of $`D`
+outside $`A \cup S` gives $`A \bot B | S`; the variables of $`D` inside $`A` but outside $`S` take a
+single value under a positive law, so they do not change the margin on $`S`. Contraction then
+combines $`A \bot B | S` with $`A \bot D | S \cup B`.
 
 ## References
 
-* R. Evans, *Graphical Models*, lecture notes, University of Oxford, Michaelmas 2018, version of
+* R. Evans, _Graphical Models_, lecture notes, University of Oxford, Michaelmas 2018, version of
   January 17, 2019: Theorem 2.6, property 5, and its proof.
-* J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, Morgan Kaufmann, 1988, §3.1.
+* J. Pearl, _Probabilistic Reasoning in Intelligent Systems_, Morgan Kaufmann, 1988, §3.1.
 -/
 
 public section
@@ -59,9 +63,9 @@ namespace TauCeti.GraphicalModel
 variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Fintype (X v)]
   [∀ v, DecidableEq (X v)] {p : (∀ v, X v) → ℝ≥0} {A B D S : Finset V}
 
-/-- Under a positive law, a variable shared by `A` and `B` but outside `S`, with `A ⊥ B | S`,
-takes at most one value: it is almost surely a function of the variables in `S`, and every value
-has positive mass. -/
+/-- Under a positive law, a variable shared by {lean}`A` and {lean}`B` but outside {lean}`S`, with
+$`A \bot B | S`, takes at most one value: it is almost surely a function of the variables in
+{lean}`S`, and every value has positive mass. -/
 theorem CondIndep.subsingleton_of_pos [Nonempty (∀ v, X v)] (h : CondIndep p A B S)
     (hp : ∀ x, 0 < p x) {v : V} (hvA : v ∈ A) (hvB : v ∈ B) (hvS : v ∉ S) :
     Subsingleton (X v) := by
@@ -75,8 +79,8 @@ theorem CondIndep.subsingleton_of_pos [Nonempty (∀ v, X v)] (h : CondIndep p A
     (fun w hw => by simp [ne_of_mem_of_not_mem hw hvS]) (hp _).ne' v (mem_singleton_self v)
   simpa using this.symm
 
-/-- The first half of the intersection property: under a positive law with `B`, `D` disjoint,
-`A ⊥ B | S ∪ D` and `A ⊥ D | S ∪ B` give `A ⊥ B | S`. -/
+/-- The first half of the intersection property: under a positive law with {lean}`B`, {lean}`D`
+disjoint, $`A \bot B | S \cup D` and $`A \bot D | S \cup B` give $`A \bot B | S`. -/
 private theorem CondIndep.of_union_of_pos (hp : ∀ x, 0 < p x) (hBD : Disjoint B D)
     (hB : CondIndep p A B (S ∪ D)) (hD : CondIndep p A D (S ∪ B)) : CondIndep p A B S :=
   condIndep_iff.2 fun x => by
@@ -114,16 +118,17 @@ private theorem CondIndep.of_union_of_pos (hp : ∀ x, 0 < p x) (hBD : Disjoint 
         (by simp [hv.2, disjoint_right.1 hBD hv.1.1])] at hsum
     rw [union_right_comm A B S, union_assoc, union_comm B S, mul_comm, ← hsum]
 
-/-- The intersection property of conditional independence: under a positive law, if `B` and `D`
-are disjoint, then `A ⊥ B | S ∪ D` and `A ⊥ D | S ∪ B` give `A ⊥ (B ∪ D) | S`. -/
+/-- The intersection property of conditional independence: under a positive law, if {lean}`B` and
+{lean}`D` are disjoint, then $`A \bot B | S \cup D` and $`A \bot D | S \cup B` give
+$`A \bot (B \cup D) | S`. -/
 theorem condIndep_union_of_pos (hp : ∀ x, 0 < p x) (hBD : Disjoint B D)
     (hB : CondIndep p A B (S ∪ D)) (hD : CondIndep p A D (S ∪ B)) :
     CondIndep p A (B ∪ D) S :=
   condIndep_union_iff.2 ⟨hB.of_union_of_pos hp hBD hD, hD⟩
 
-/-- Under a positive law, with `B` and `D` disjoint, `A ⊥ (B ∪ D) | S` holds if and only if
-`A ⊥ B | S ∪ D` and `A ⊥ D | S ∪ B`. The forward direction is weak union and holds for every law;
-the converse is the intersection property. -/
+/-- Under a positive law, with {lean}`B` and {lean}`D` disjoint, $`A \bot (B \cup D) | S` holds if
+and only if $`A \bot B | S \cup D` and $`A \bot D | S \cup B`. The forward direction is weak union
+and holds for every law; the converse is the intersection property. -/
 theorem condIndep_union_iff_of_pos (hp : ∀ x, 0 < p x) (hBD : Disjoint B D) :
     CondIndep p A (B ∪ D) S ↔ CondIndep p A B (S ∪ D) ∧ CondIndep p A D (S ∪ B) :=
   ⟨fun h => ⟨(condIndep_union_iff.1 (union_comm B D ▸ h)).2, (condIndep_union_iff.1 h).2⟩,
@@ -131,15 +136,17 @@ theorem condIndep_union_iff_of_pos (hp : ∀ x, 0 < p x) (hBD : Disjoint B D) :
 
 /-! ### Positivity and disjointness are needed -/
 
-/-- The margin of an `ℕ`-valued law is the cast of the corresponding sum in `ℕ`. -/
+/-- The margin of an $`\mathbb{N}`-valued law is the cast of the corresponding sum in $`\mathbb{N}`.
+-/
 private theorem margin_natCast (f : (∀ v, X v) → ℕ) (T : Finset V) (x : ∀ v, X v) :
     margin (fun y => (f y : ℝ≥0)) T x =
       ((∑ y ∈ univ.filter (fun y => ∀ v ∈ T, y v = x v), f y : ℕ) : ℝ≥0) := by
   rw [margin_def, Nat.cast_sum]
 
-/-- Positivity is needed in `condIndep_union_of_pos`: for three copies of one bit, with
-`A = {0}`, `B = {1}`, `D = {2}` and `S = ∅`, each variable is determined by each other one, so
-`{0} ⊥ {1} | {2}` and `{0} ⊥ {2} | {1}`, but `{0} ⊥ {1, 2} | ∅` fails. -/
+/-- Positivity is needed in {name}`condIndep_union_of_pos`: for three copies of one bit, with
+$`A = \{0\}`, $`B = \{1\}`, $`D = \{2\}` and $`S = \emptyset`, each variable is determined by each
+other one, so $`\{0\} \perp \{1\} \mid \{2\}` and $`\{0\} \perp \{2\} \mid \{1\}`, but
+$`\{0\} \perp \{1, 2\} \mid \emptyset` fails. -/
 theorem exists_condIndep_and_not_condIndep_union :
     ∃ p : (Fin 3 → Bool) → ℝ≥0, CondIndep p {0} {1} {2} ∧ CondIndep p {0} {2} {1} ∧
       ¬CondIndep p {0} ({1} ∪ {2}) ∅ := by
@@ -156,10 +163,10 @@ theorem exists_condIndep_and_not_condIndep_union :
     simp only [p, margin_natCast, ← Nat.cast_mul, Nat.cast_inj] at this
     exact absurd this (by decide)
 
-/-- Disjointness of `B` and `D` is needed in `condIndep_union_of_pos`: for the positive law on two
-bits with mass `2` on `00` and `11` and mass `1` on `01` and `10`, with `A = {0}`,
-`B = D = {1}` and `S = ∅`, both hypotheses read `{0} ⊥ {1} | {1}`, which holds, but
-`{0} ⊥ {1} | ∅` fails. -/
+/-- Disjointness of $`B` and $`D` is needed in {name}`condIndep_union_of_pos`: for the positive law
+on two bits with mass $`2` on $`00` and $`11` and mass $`1` on $`01` and $`10`, with $`A = \{0\}`,
+$`B = D = \{1\}` and $`S = \emptyset`, both hypotheses read $`\{0\} \perp \{1\} \mid \{1\}`, which
+holds, but $`\{0\} \perp \{1\} \mid \emptyset` fails. -/
 theorem exists_pos_condIndep_and_not_condIndep :
     ∃ p : (Fin 2 → Bool) → ℝ≥0, (∀ x, 0 < p x) ∧ CondIndep p {0} {1} {1} ∧
       ¬CondIndep p {0} {1} ∅ := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Gibbs.Potential
 
+set_option doc.verso true
+
 /-!
 # Finite-range potentials on the integer line
 
@@ -14,11 +16,11 @@ Finite range gives absolute summability because only finitely many interactions 
 at each site. For uniformly bounded interactions, changing spins outside an interval changes
 its Hamiltonian by a bounded amount independent of the interval. This estimate supplies the
 boundary bound for one-dimensional Gibbs uniqueness in
-`TauCeti.Probability.Gibbs.Potential.Boundary`.
+{module -checked}`TauCeti.Probability.Gibbs.Potential.Boundary`.
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems* (2017),
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_ (2017),
   Corollary 6.41, p. 295.
 -/
 
@@ -30,7 +32,7 @@ namespace TauCeti.Potential
 
 variable {S : Type*} {Ψ : Potential ℤ S} {R : ℕ}
 
-/-- An interaction of range `R` on the line has only finitely many nonzero terms at each site.
+/-- An interaction of range {lean}`R` on the line has only finitely many nonzero terms at each site.
 Consequently the series of sup norms is summable. -/
 theorem isAbsSummable_of_finiteRange_int
     (hR : ∀ B ω, (∃ i ∈ B, ∃ j ∈ B, (R : ℤ) < |i - j|) → Ψ B ω = 0) :
@@ -78,8 +80,8 @@ private theorem eq_of_notMem_boundary_powersets
     have hkj := abs_le.mp (hd k hk j hjB)
     omega
 
-/-- Uniform boundary estimate for bounded finite-range interactions on the line. There are
-at most `2 ^ (2 * R + 1)` contributing subsets per endpoint, each changing by at most `2 * M`. -/
+/-- Uniform boundary estimate for bounded finite-range interactions on the line. There are at most
+$`2^{2 \cdot R + 1}` contributing subsets per endpoint, each changing by at most $`2 \cdot M`. -/
 theorem abs_hamiltonian_sub_le_of_finiteRange_int
     (hR : ∀ B ω, (∃ i ∈ B, ∃ j ∈ B, (R : ℤ) < |i - j|) → Ψ B ω = 0)
     {M : ℝ} (hM : ∀ B ω, |Ψ B ω| ≤ M) {a b : ℤ} {ω η : ℤ → S}

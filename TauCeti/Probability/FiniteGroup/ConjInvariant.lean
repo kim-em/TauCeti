@@ -7,45 +7,51 @@ module
 
 public import TauCeti.MeasureTheory.Group.Convolution.Countable
 public import TauCeti.Probability.FiniteGroup.UpperBoundLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper bound lemma for measures constant on conjugacy classes
 
-Let `μ` be a measure on a finite group `G` whose masses `μ(g) = μ.real {g}` are constant on
-conjugacy classes. For an irreducible complex character `χ` write
-`μ̂(χ) = ∑_g μ(g) χ(g)` and `r_χ = μ̂(χ) / χ(1)`. The element `∑_g μ(g) g` of the group algebra is
-central, so it acts on an irreducible representation affording `χ` by the scalar `r_χ`
-(`Representation.sum_mul_character_mul_mul_character_one`). Two consequences are proved
-here.
+Let $`\mu` be a measure on a finite group $`G` whose masses $`\mu(g) = \mu(\{g\})` (the real-valued
+mass, {name}`MeasureTheory.Measure.real`) are constant on conjugacy classes. For an irreducible
+complex character $`\chi` write $`\hat{\mu}(\chi) = \sum_g \mu(g) \chi(g)` and
+$`r_{\chi} = \hat{\mu}(\chi) / \chi(1)`. The element $`\sum_g \mu(g) g` of the group algebra is
+central, so it acts on an irreducible representation affording $`\chi` by the scalar $`r_{\chi}`
+({name}`Representation.sum_mul_character_mul_mul_character_one`). Two consequences are proved here.
 
-* Convolution multiplies these scalars: `∑_g (ν ∗ₘ μ)(g) χ(g) · χ(1) = ν̂(χ) μ̂(χ)`
-  (`MeasureTheory.Measure.sum_measureReal_mconv_mul_irreducibleCharacter`), so the convolution
-  power `μ^{*t}` has `∑_g μ^{*t}(g) χ(g) = χ(1) r_χ^t`
-  (`MeasureTheory.Measure.sum_measureReal_mconvolutionPower_mul_irreducibleCharacter`).
-* The term of `χ` in the Plancherel sum is `|μ̂(χ)|²`
-  (`MeasureTheory.Measure.plancherelSum_eq_sum_sq_norm`).
+* Convolution multiplies these scalars:
+  $`\sum_g (\nu \ast \mu)(g) \chi(g) \cdot \chi(1) = \hat{\nu}(\chi) \hat{\mu}(\chi)`
+  ({forward}`MeasureTheory.Measure.sum_measureReal_mconv_mul_irreducibleCharacter`), so the
+  convolution power $`\mu^{\cdot t}` has $`\sum_g \mu^{\cdot t}(g) \chi(g) = \chi(1) r_{\chi}^t`
+  ({forward}`MeasureTheory.Measure.sum_measureReal_mconvolutionPower_mul_irreducibleCharacter`).
+* The term of $`\chi` in the Plancherel sum is $`|\hat{\mu}(\chi)|^2`
+  ({forward}`MeasureTheory.Measure.plancherelSum_eq_sum_sq_norm`).
 
 Together with Plancherel's identity and the upper bound lemma of Diaconis and Shahshahani
-(`MeasureTheory.Measure.card_mul_sum_sq_sub_inv_card_eq_plancherelSum`,
-`MeasureTheory.Measure.four_mul_sq_tvDist_div_two_le_re_plancherelSum`), they give, for a
-probability measure `μ` constant on conjugacy classes and every `t`,
+({name}`MeasureTheory.Measure.card_mul_sum_sq_sub_inv_card_eq_plancherelSum`,
+{name}`MeasureTheory.Measure.four_mul_sq_tvDist_div_two_le_re_plancherelSum`), they give, for a
+probability measure $`\mu` constant on conjugacy classes and every $`t`,
 
-`|G| ∑_g (μ^{*t}(g) − 1/|G|)² = ∑_{χ ≠ 1} χ(1)² |r_χ|^(2t)`
+$`|G| \sum_g (\mu^{\cdot t}(g) - 1/|G|)^2 = \sum_{\chi \ne 1} \chi(1)^2 |r_{\chi}|^{2t}`
 
-(`MeasureTheory.Measure.card_mul_sum_sq_mconvolutionPower_sub_inv_card_eq`) and the bound
-`4 ‖μ^{*t} − U‖² ≤ ∑_{χ ≠ 1} χ(1)² |r_χ|^(2t)` on the total variation distance to the uniform law
-(`MeasureTheory.Measure.four_mul_sq_tvDist_mconvolutionPower_div_two_le`). Here
-`‖μ^{*t} − U‖ = tvDist μ^{*t} U / 2` is the total variation distance normalized to lie in `[0, 1]`,
-and `μ^{*t}` is the law after `t` steps of the random walk on `G` driven by `μ`. The modulus
-`|r_χ|` is needed: `r_χ` need not be real, and on the cyclic group of order `3` with `μ` the point
-mass at a generator the squares `r_χ²` of the two nontrivial characters sum to `-1`.
+({forward}`MeasureTheory.Measure.card_mul_sum_sq_mconvolutionPower_sub_inv_card_eq`) and the bound
+$`4 \|\mu^{\cdot t} - U\|^2 \le \sum_{\chi \ne 1} \chi(1)^2 |r_{\chi}|^{2t}` on the total variation
+distance to the uniform law
+({forward}`MeasureTheory.Measure.four_mul_sq_tvDist_mconvolutionPower_div_two_le`). Here
+$`\|\mu^{\cdot t} - U\| = \operatorname{tvDist}(\mu^{\cdot t}, U) / 2` is the total variation
+distance normalized to lie in $`[0, 1]`, and $`\mu^{\cdot t}` is the law after $`t` steps of the
+random walk on $`G` driven by $`\mu`. The modulus $`|r_{\chi}|` is needed: $`r_{\chi}` need not be
+real, and on the cyclic group of order $`3` with $`\mu` the point mass at a generator the squares
+$`r_{\chi}^2` of the two nontrivial characters sum to $`-1`.
 
 ## References
 
-* L. Saloff-Coste, *Random walks on finite groups*, in H. Kesten (ed.), *Probability on discrete
+* L. Saloff-Coste, _Random walks on finite groups_, in H. Kesten (ed.), *Probability on discrete
   structures*, Encyclopaedia Math. Sci. 110, Springer, 2004, pp. 263–346: Theorem 9.1 on p. 326,
   with the scalar form of the Fourier transform of a central measure on p. 325.
-* P. Diaconis, *Group representations in probability and statistics*, IMS Lecture Notes 11
+* P. Diaconis, _Group representations in probability and statistics_, IMS Lecture Notes 11
   (1988), Chapter 3.
 -/
 
@@ -58,7 +64,7 @@ namespace MeasureTheory.Measure
 variable {G : Type*} [Group G] [Fintype G] [MeasurableSpace G]
 
 /-- The scalar action of a central element, read on the masses of a measure constant on conjugacy
-classes: `(∑_g ν(g) χ(x g)) χ(1) = ν̂(χ) χ(x)`. -/
+classes: $`(\sum_g \nu(g) \chi(x g)) \chi(1) = \hat{\nu}(\chi) \chi(x)`. -/
 private theorem sum_measureReal_mul_irreducibleCharacter_mul {ν : Measure G}
     (hν : ∀ g h, ν {h * g * h⁻¹} = ν {g}) (i : Fin (Nat.card (ConjClasses G))) (x : G) :
     (∑ g, (ν.real {g} : ℂ) * TauCeti.irreducibleCharacter ℂ i (x * g)) *
@@ -70,8 +76,9 @@ private theorem sum_measureReal_mul_irreducibleCharacter_mul {ν : Measure G}
   simpa using (TauCeti.irreducibleRepresentation ℂ i).sum_mul_character_mul_mul_character_one
     ⟨_, hf⟩ x
 
-/-- **The Plancherel sum of a measure constant on conjugacy classes**: the term of each nontrivial
-irreducible character `χ` is `|ν̂(χ)|²`, where `ν̂(χ) = ∑_g ν(g) χ(g)`. -/
+/-- *The Plancherel sum of a measure constant on conjugacy classes*: the term of each nontrivial
+irreducible character $`\chi` is $`|\hat{\nu}(\chi)|^2`, where
+$`\hat{\nu}(\chi) = \sum_g \nu(g) \chi(g)`. -/
 theorem plancherelSum_eq_sum_sq_norm (ν : Measure G) (hν : ∀ g h, ν {h * g * h⁻¹} = ν {g}) :
     open scoped Classical in
     plancherelSum ν = ∑ i with TauCeti.irreducibleCharacter ℂ i ≠ 1,
@@ -102,10 +109,11 @@ theorem plancherelSum_eq_sum_sq_norm (ν : Measure G) (hν : ∀ g h, ν {h * g 
 
 variable [MeasurableSingletonClass G]
 
-/-- **Convolution multiplies the Fourier coefficients of a measure constant on conjugacy classes.**
-For finite measures `ν` and `μ` on a finite group, with `μ` constant on conjugacy classes, and an
-irreducible character `χ`, `∑_g (ν ∗ₘ μ)(g) χ(g) · χ(1) = ν̂(χ) μ̂(χ)`, where
-`ν̂(χ) = ∑_g ν(g) χ(g)`. -/
+/-- *Convolution multiplies the Fourier coefficients of a measure constant on conjugacy classes.*
+For finite measures {lean}`ν` and {lean}`μ` on a finite group, with {lean}`μ` constant on conjugacy
+classes, and an irreducible character $`\chi`,
+$`\sum_g (\nu \ast \mu)(g) \chi(g) \cdot \chi(1) = \hat{\nu}(\chi) \hat{\mu}(\chi)`, where
+$`\hat{\nu}(\chi) = \sum_g \nu(g) \chi(g)`. -/
 theorem sum_measureReal_mconv_mul_irreducibleCharacter (ν μ : Measure G) [IsFiniteMeasure ν]
     [IsFiniteMeasure μ] (hμ : ∀ g h, μ {h * g * h⁻¹} = μ {g})
     (i : Fin (Nat.card (ConjClasses G))) :
@@ -129,9 +137,10 @@ theorem sum_measureReal_mconv_mul_irreducibleCharacter (ν μ : Measure G) [IsFi
         exact Finset.sum_congr rfl fun x _ => by ring
     _ = _ := by rw [h]; ring
 
-/-- **The Fourier coefficients of the convolution powers of a measure constant on conjugacy
-classes.** For a finite measure `μ` on a finite group, constant on conjugacy classes, and an
-irreducible character `χ`, `∑_g μ^{*t}(g) χ(g) = χ(1) r_χ^t` with `r_χ = ∑_g μ(g) χ(g) / χ(1)`. -/
+/-- *The Fourier coefficients of the convolution powers of a measure constant on conjugacy classes.*
+For a finite measure {lean}`μ` on a finite group, constant on conjugacy classes, and an irreducible
+character $`\chi`, $`\sum_g \mu^{\cdot t}(g) \chi(g) = \chi(1) r_{\chi}^t` with
+$`r_{\chi} = \sum_g \mu(g) \chi(g) / \chi(1)`. -/
 theorem sum_measureReal_mconvolutionPower_mul_irreducibleCharacter (μ : Measure G)
     [IsFiniteMeasure μ] (hμ : ∀ g h, μ {h * g * h⁻¹} = μ {g})
     (i : Fin (Nat.card (ConjClasses G))) (t : ℕ) :
@@ -153,10 +162,11 @@ theorem sum_measureReal_mconvolutionPower_mul_irreducibleCharacter (μ : Measure
     field_simp
 
 open scoped Classical in
-/-- **Plancherel's identity for the convolution powers of a measure constant on conjugacy
-classes.** For a probability measure `μ` on a finite group, constant on conjugacy classes, and
-every `t`, `|G| ∑_g (μ^{*t}(g) − 1/|G|)² = ∑_{χ ≠ 1} χ(1)² |r_χ|^(2t)`, the sum over the nontrivial
-irreducible characters with `r_χ = ∑_g μ(g) χ(g) / χ(1)`. -/
+/-- *Plancherel's identity for the convolution powers of a measure constant on conjugacy classes.*
+For a probability measure {lean}`μ` on a finite group, constant on conjugacy classes, and every
+{lean}`t`, $`|G| \sum_g (\mu^{\cdot t}(g) - 1/|G|)^2 = \sum_{\chi \ne 1} \chi(1)^2 |r_{\chi}|^{2t}`,
+the sum over the nontrivial irreducible characters with
+$`r_{\chi} = \sum_g \mu(g) \chi(g) / \chi(1)`. -/
 theorem card_mul_sum_sq_mconvolutionPower_sub_inv_card_eq (μ : Measure G)
     [IsProbabilityMeasure μ] (hμ : ∀ g h, μ {h * g * h⁻¹} = μ {g}) (t : ℕ) :
     (Fintype.card G : ℝ) * ∑ g, ((μ.mconvolutionPower t).real {g} - (Fintype.card G : ℝ)⁻¹) ^ 2 =
@@ -173,12 +183,13 @@ theorem card_mul_sum_sq_mconvolutionPower_sub_inv_card_eq (μ : Measure G)
   ring
 
 open scoped Classical in
-/-- **The upper bound lemma for the convolution powers of a measure constant on conjugacy
-classes.** For a probability measure `μ` on a finite group, constant on conjugacy classes, and
-every `t`, `4 ‖μ^{*t} − U‖² ≤ ∑_{χ ≠ 1} χ(1)² |r_χ|^(2t)`, the sum over the nontrivial irreducible
-characters with `r_χ = ∑_g μ(g) χ(g) / χ(1)`, where `U` is the uniform law and
-`‖μ^{*t} − U‖ = tvDist μ^{*t} U / 2` is the total variation distance normalized to lie in
-`[0, 1]`. -/
+/-- *The upper bound lemma for the convolution powers of a measure constant on conjugacy classes.*
+For a probability measure {lean}`μ` on a finite group, constant on conjugacy classes, and every
+{lean}`t`, $`4 \|\mu^{\cdot t} - U\|^2 \le \sum_{\chi \ne 1} \chi(1)^2 |r_{\chi}|^{2t}`, the sum
+over the nontrivial irreducible characters with $`r_{\chi} = \sum_g \mu(g) \chi(g) / \chi(1)`, where
+$`U` is the uniform law and $`\|\mu^{\cdot t} - U\| = \operatorname{tvDist}(\mu^{\cdot t}, U) / 2`
+is the total variation distance normalized to lie in $`[0, 1]`.
+-/
 theorem four_mul_sq_tvDist_mconvolutionPower_div_two_le (μ : Measure G) [IsProbabilityMeasure μ]
     (hμ : ∀ g h, μ {h * g * h⁻¹} = μ {g}) (t : ℕ) :
     4 * (tvDist (μ.mconvolutionPower t) (uniformOfFinset univ) / 2) ^ 2 ≤

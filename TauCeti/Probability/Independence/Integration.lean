@@ -17,63 +17,68 @@ import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Integral.PiSystem
 import TauCeti.MeasureTheory.MeasurableSpace.Sup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability and expectations of products and quadratic forms under independence
 
 A finite product of independent integrable variables is integrable
-(`ProbabilityTheory.iIndepFun.integrable_fun_prod`). Products of functions of members of an
+({forward}`ProbabilityTheory.iIndepFun.integrable_fun_prod`). Products of functions of members of an
 independent family that read disjoint sets of members are independent
-(`ProbabilityTheory.iIndepFun.indepFun_fun_prod_comp_of_disjoint`), so such a product has
+({forward}`ProbabilityTheory.iIndepFun.indepFun_fun_prod_comp_of_disjoint`), so such a product has
 expectation zero as soon as one member is read exactly once, through a factor of mean zero
-(`ProbabilityTheory.iIndepFun.integral_fun_prod_comp_eq_zero`). This is the vanishing of
-singleton edges in the moment method for random matrices.
-The product of independent square-integrable variables in a normed ring whose open sets
-are measurable is square integrable (`ProbabilityTheory.IndepFun.memLp_two_mul`).
-Conversely for sums: under a finite measure, if `Y` and `Z` are independent and a.e.
-measurable and `Y + Z` is in `Lᵖ` for some `p ∈ [0, ∞]` (essentially bounded for `p = ∞`), then
-`Y` is in `Lᵖ` (`ProbabilityTheory.IndepFun.memLp_left_of_memLp_add`). For independent real
-variables under any measure, if `exp (b (Y + Z)²)` is integrable then so is `exp (c Y²)` for every
-`c < b` (`ProbabilityTheory.IndepFun.integrable_exp_mul_sq_left_of_add`).
-A variable of mean zero is uncorrelated with every function of an independent variable
-(`ProbabilityTheory.IndepFun.integral_mul_comp_eq_zero`).
-For a finite family `W : ι → Ω → 𝕜` with `RCLike 𝕜`, integrable squared norms,
-and integrable, vanishing mixed second moments
-(or pairwise independent mean-zero square-integrable coordinates), and `A : Matrix ι ι 𝕜`,
-`star W ⬝ᵥ A *ᵥ W` is integrable with expectation `∑ i, A i i * E[‖W i‖ ^ 2]`
-(`TauCeti.integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_integral_eq_zero` and
-`TauCeti.integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_indepFun`).
-In particular, pairwise independent centered coordinates of second absolute moment one are
-self-biorthogonal: integrating one against the conjugate of another gives the Kronecker delta
-(`TauCeti.integral_mul_star_eq_ite_of_pairwise_indepFun`). Sign-symmetric unit scalars, over
-the real or complex field, are such coordinates
-(`TauCeti.integral_mul_star_eq_ite_of_identDistrib_neg`); being bounded, they serve as their
-own tests at every conjugate exponent pair (Hytönen–van Neerven–Veraar–Weis, *Analysis in
-Banach Spaces II*, Proposition 6.3.4 and Remark 6.3.6).
-The integral of a measurable function of two independent variables is the iterated integral
-against their laws (`ProbabilityTheory.IndepFun.lintegral_comp_prodMk_eq_lintegral_lintegral`).
-Independent sections also transfer probability bounds to an independent random parameter
-(`ProbabilityTheory.IndepFun.measureReal_preimage_le`).
+({forward}`ProbabilityTheory.iIndepFun.integral_fun_prod_comp_eq_zero`). This is the vanishing of
+singleton edges in the moment method for random matrices. The product of independent
+square-integrable variables in a normed ring whose open sets are measurable is square integrable
+({forward}`ProbabilityTheory.IndepFun.memLp_two_mul`). Conversely for sums: under a finite measure,
+if $`Y` and $`Z` are independent and a.e. measurable and $`Y + Z` is in $`L^p` for some
+$`p \in [0, \infty]` (essentially bounded for $`p = \infty`), then $`Y` is in $`L^p`
+({forward}`ProbabilityTheory.IndepFun.memLp_left_of_memLp_add`). For independent real variables
+under any measure, if $`\exp (b (Y + Z)^2)` is integrable then so is $`\exp(c(Y^2))` for every
+$`c < b` ({forward}`ProbabilityTheory.IndepFun.integrable_exp_mul_sq_left_of_add`). A variable of
+mean zero is uncorrelated with every function of an independent variable
+({forward}`ProbabilityTheory.IndepFun.integral_mul_comp_eq_zero`). For a finite family
+$`W : \iota \to \Omega \to \mathbb{k}` with {forward_lean}`RCLike 𝕜`, integrable squared norms, and
+integrable, vanishing mixed second moments (or pairwise independent mean-zero square-integrable
+coordinates), and {forward_lean (ns := TauCeti)}`(A : Matrix ι ι 𝕜)`,
+$`\operatorname{star}(W) \cdot A W` is integrable with expectation
+$`\sum_i A(i, i) \cdot E[\lVert W(i) \rVert^2]`
+({forward}`TauCeti.integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_integral_eq_zero` and
+{forward}`TauCeti.integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_indepFun`). In particular,
+pairwise independent centered coordinates of second absolute moment one are self-biorthogonal:
+integrating one against the conjugate of another gives the Kronecker delta
+({forward}`TauCeti.integral_mul_star_eq_ite_of_pairwise_indepFun`). Sign-symmetric unit scalars,
+over the real or complex field, are such coordinates
+({forward}`TauCeti.integral_mul_star_eq_ite_of_identDistrib_neg`); being bounded, they serve as
+their own tests at every conjugate exponent pair (Hytönen–van Neerven–Veraar–Weis, *Analysis in
+Banach Spaces II*, Proposition 6.3.4 and Remark 6.3.6). The integral of a measurable function of two
+independent variables is the iterated integral against their laws
+({forward}`ProbabilityTheory.IndepFun.lintegral_comp_prodMk_eq_lintegral_lintegral`). Independent
+sections also transfer probability bounds to an independent random parameter
+({forward}`ProbabilityTheory.IndepFun.measureReal_preimage_le`).
 
-For an independent family `Y`, the expectation of a finite product of functions of members of
-`Y`, several factors possibly reading the same member, is the product over the members of the
+For an independent family $`Y`, the expectation of a finite product of functions of members of
+$`Y`, several factors possibly reading the same member, is the product over the members of the
 expectations of the products of the factors reading them
-(`ProbabilityTheory.iIndepFun.integral_fun_prod_comp_fiberwise`). This is the factorization
+({forward}`ProbabilityTheory.iIndepFun.integral_fun_prod_comp_fiberwise`). This is the factorization
 used to evaluate expected products of entries of random matrices along trace words. When every
 member read is read at least twice, with moments controlled by the number of readings, the
 expected product is bounded accordingly
-(`ProbabilityTheory.iIndepFun.norm_integral_fun_prod_comp_le_of_no_singleton_fiber`).
+({forward}`ProbabilityTheory.iIndepFun.norm_integral_fun_prod_comp_le_of_no_singleton_fiber`).
 
-For sub-σ-algebras `m₁` and `m₂` of the ambient σ-algebra that are independent under `μ`, the
-integral over an event `A` of `m₁` of a function `f` that is almost everywhere strongly
-`m₂`-measurable factorises as `μ.real A • ∫ f`
-(`ProbabilityTheory.Indep.setIntegral_eq_smul_of_aestronglyMeasurable`), the form of Mathlib's
-`ProbabilityTheory.Indep.setIntegral_eq_smul` for a function known to `m₂` rather than a
-composition with a random variable. Consequently, if `m ≤ m₁`, two integrable functions known to
-`m₁` with the same integrals over the events of `m` have the same integrals over the events of
-`m ⊔ m₂` (`ProbabilityTheory.Indep.setIntegral_eq_of_measurableSet_sup`). Neither statement needs
-a finite measure; in fact, when `μ` has infinite total mass, every integrable function known to
-`m₁` vanishes almost everywhere (`ProbabilityTheory.Indep.ae_eq_zero_of_measure_univ_eq_top`).
+For sub-σ-algebras $`m_1` and $`m_2` of the ambient σ-algebra that are independent under $`\mu`, the
+integral over an event $`A` of $`m_1` of a function $`f` that is almost everywhere strongly
+$`m_2`-measurable factorises as $`\mu(A) \cdot \int f \, d\mu`
+({forward}`ProbabilityTheory.Indep.setIntegral_eq_smul_of_aestronglyMeasurable`), the form of
+Mathlib's {name}`ProbabilityTheory.Indep.setIntegral_eq_smul` for a function known to $`m_2` rather
+than a composition with a random variable. Consequently, if $`m \le m_1`, two integrable functions
+known to $`m_1` with the same integrals over the events of $`m` have the same integrals over the
+events of $`m \sqcup m_2` ({forward}`ProbabilityTheory.Indep.setIntegral_eq_of_measurableSet_sup`).
+Neither statement needs a finite measure; in fact, when $`\mu` has infinite total mass, every
+integrable function known to $`m_1` vanishes almost everywhere
+({forward}`ProbabilityTheory.Indep.ae_eq_zero_of_measure_univ_eq_top`).
 -/
 
 public section
@@ -118,9 +123,10 @@ theorem integrable_fun_prod {Ω ι E : Type*} [MeasurableSpace Ω] [Fintype ι]
     Integrable (fun ω ↦ ∏ i, X i ω) P :=
   h.integrable_finsetProd Finset.univ (fun i _ ↦ hX i)
 
-/-- Let `Y` be an independent family. Two finite products of measurable functions of members of
-`Y`, the first reading the members `e₁ s` and the second the members `e₂ t`, are independent when
-no member is read by both. A member may be read several times within one product. -/
+/-- Let {lean}`Y` be an independent family. Two finite products of measurable functions of members
+of {lean}`Y`, the first reading the members $`e_1 s` and the second the members $`e_2 t`, are
+independent when no member is read by both. A member may be read several times within one product.
+-/
 theorem indepFun_fun_prod_comp_of_disjoint {Ω κ ι₁ ι₂ β M : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [MeasurableSpace β] [CommMonoid M] [MeasurableSpace M] [MeasurableMul₂ M]
     [Fintype ι₁] [Fintype ι₂] {Y : κ → Ω → β} (hY : iIndepFun Y μ)
@@ -143,9 +149,9 @@ theorem indepFun_fun_prod_comp_of_disjoint {Ω κ ι₁ ι₂ β M : Type*} [Mea
     Finset.measurable_prod _ fun t _ ↦ (hg₂ t).comp (measurable_pi_apply _)
   exact (hY.indepFun_finset₀ S₁ S₂ hS hYm).comp hφ₁ hφ₂
 
-/-- **Singleton reads vanish.** Let `Y` be an independent family. If, in a finite product of
-measurable functions of members of `Y`, the member read by the factor `t` is read by no other
-factor, and that factor has mean zero, then the product has mean zero. No integrability is
+/-- *Singleton reads vanish.* Let {lean}`Y` be an independent family. If, in a finite product of
+measurable functions of members of {lean}`Y`, the member read by the factor {lean}`t` is read by no
+other factor, and that factor has mean zero, then the product has mean zero. No integrability is
 required. -/
 theorem integral_fun_prod_comp_eq_zero {Ω κ ι β 𝕜 : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [MeasurableSpace β] [RCLike 𝕜] [Fintype ι]
@@ -213,8 +219,8 @@ theorem memLp_two_star_mul {Ω R : Type*} [MeasurableSpace Ω] [NormedRing R]
   h.memLp_two_of_norm_le_mul hX hY (hX.star.aestronglyMeasurable.mul hY.aestronglyMeasurable)
     (.of_forall fun ω ↦ by simpa only [norm_star] using norm_mul_le (star (X ω)) (Y ω))
 
-/-- If `Y` and `Z` are independent under a finite measure and `Y + Z` is in `Lᵖ`, then `Y` is in
-`Lᵖ`. -/
+/-- If {lean}`Y` and {lean}`Z` are independent under a finite measure and $`Y + Z` is in $`L^p`,
+then {lean}`Y` is in $`L^p`. -/
 theorem memLp_left_of_memLp_add {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     {μ : Measure Ω} [IsFiniteMeasure μ] {Y Z : Ω → E} (h : Y ⟂ᵢ[μ] Z)
@@ -238,12 +244,12 @@ theorem memLp_left_of_memLp_add {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCo
   ext ω
   simp
 
-/-- If `Y` and `Z` are independent real variables and `exp (b (Y + Z)²)` is integrable, then
-`exp (c Y²)` is integrable for every `c < b`: a square-exponential moment of a sum passes to its
-independent summands, at any smaller rate. No finiteness of the measure is needed: the product of
-the independent factors `exp (c Y²)` and `exp (-b c Z² / (b - c))` is dominated by
-`exp (b (Y + Z)²)`, so Mathlib's `ProbabilityTheory.IndepFun.integrable_left_of_integrable_op`
-applies. -/
+/-- If {lean}`Y` and {lean}`Z` are independent real variables and $`\exp (b (Y + Z)^2)` is
+integrable, then $`\exp(c(Y^2))` is integrable for every $`c < b`: a square-exponential moment of a
+sum passes to its independent summands, at any smaller rate. No finiteness of the measure is needed:
+the product of the independent factors $`\exp(c(Y^2))` and $`\exp (-b c Z^2 / (b - c))` is dominated
+by $`\exp (b (Y + Z)^2)`, so Mathlib's
+{name}`ProbabilityTheory.IndepFun.integrable_left_of_integrable_op` applies. -/
 theorem integrable_exp_mul_sq_left_of_add {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {Y Z : Ω → ℝ} (h : Y ⟂ᵢ[μ] Z) (hY : AEMeasurable Y μ) (hZ : AEMeasurable Z μ) {b c : ℝ}
     (hYZ : Integrable (fun ω ↦ Real.exp (b * (Y ω + Z ω) ^ 2)) μ) (hcb : c < b) :
@@ -282,7 +288,7 @@ theorem integral_norm_mul_sq_eq_mul_integral {Ω R : Type*} [MeasurableSpace Ω]
     ((continuous_norm.pow 2).measurable.comp_aemeasurable hY).aestronglyMeasurable
 
 /-- A variable of mean zero is uncorrelated with every function of an independent variable:
-if `X ⟂ Y` and `E[X] = 0`, then `E[X g(Y)] = 0`. No integrability is required. -/
+if {lean}`X ⟂ᵢ[P] Y` and $`E[X] = 0`, then $`E[X g(Y)] = 0`. No integrability is required. -/
 theorem integral_mul_comp_eq_zero {Ω β 𝕜 : Type*} [MeasurableSpace Ω] [MeasurableSpace β]
     [RCLike 𝕜] {P : Measure Ω} {X : Ω → 𝕜} {Y : Ω → β} (h : IndepFun X Y P)
     (hX : AEMeasurable X P) (hY : AEMeasurable Y P) (h0 : P[X] = 0) {g : β → 𝕜}
@@ -445,9 +451,9 @@ end ProbabilityTheory.IndepFun
 
 namespace ProbabilityTheory.iIndepFun
 
-/-- **Expected products of functions of independent variables, grouped by fibers.**
-Only finitely many factors and members of the independent family are involved; `e` maps the
-factor indices in `s` to the member indices in `t`. Several factors may read the same member. -/
+/-- *Expected products of functions of independent variables, grouped by fibers.* Only finitely many
+factors and members of the independent family are involved; {lean}`e` maps the factor indices in
+{lean}`s` to the member indices in {lean}`t`. Several factors may read the same member. -/
 theorem integral_fun_prod_comp_fiberwise_of_maps_to {Ω κ ι β 𝕜 : Type*}
     [MeasurableSpace Ω] [MeasurableSpace β] [RCLike 𝕜] [DecidableEq κ]
     {P : Measure Ω} {Y : κ → Ω → β} (hY : iIndepFun Y P)
@@ -481,11 +487,11 @@ theorem integral_fun_prod_comp_fiberwise_of_maps_to {Ω κ ι β 𝕜 : Type*}
       rw [(Finset.mem_filter.1 hi).2]
     _ = _ := Finset.prod_fiberwise_of_maps_to he _
 
-/-- **Expected products of functions of independent variables.** Let `Y` be an independent
-family indexed by a finite type, and let the factors `φ i (Y (e i))` of a finite product read
-members of `Y`, several factors possibly reading the same member. The expectation of the product
-is the product, over the members `j`, of the expectations of the products of the factors reading
-`j`. -/
+/-- *Expected products of functions of independent variables.* Let {lean}`Y` be an independent
+family indexed by a finite type, and let the factors $`\varphi_i(Y(e(i)))` of a finite product read
+members of {lean}`Y`, several factors possibly reading the same member. The expectation of the
+product is the product, over the members $`j`, of the expectations of the products of the factors
+reading $`j`. -/
 theorem integral_fun_prod_comp_fiberwise {Ω κ ι β 𝕜 : Type*} [MeasurableSpace Ω]
     [MeasurableSpace β] [RCLike 𝕜] [Fintype κ] [DecidableEq κ] [Fintype ι]
     {P : Measure Ω} {Y : κ → Ω → β} (hY : iIndepFun Y P) (mY : ∀ j, AEMeasurable (Y j) P)
@@ -496,11 +502,11 @@ theorem integral_fun_prod_comp_fiberwise {Ω κ ι β 𝕜 : Type*} [MeasurableS
     (fun j _ ↦ mY j) (fun i _ ↦ hφ i)
 
 open Finset in
-/-- **Expected products of functions of independent variables, grouped by blocks.** Let `Y` be an
-independent family, and let the factors `φ i (Y (e i))` of a finite product be grouped into the
-blocks of a partition `Q` of the factor indices such that two factors reading the same member of
-`Y` lie in the same block. Then the expectation of the product is the product, over the blocks, of
-the expectations of the products of the factors in each block. -/
+/-- *Expected products of functions of independent variables, grouped by blocks.* Let {lean}`Y` be
+an independent family, and let the factors $`\varphi_i(Y(e(i)))` of a finite product be grouped into
+the blocks of a partition {lean}`Q` of the factor indices such that two factors reading the same
+member of {lean}`Y` lie in the same block. Then the expectation of the product is the product, over
+the blocks, of the expectations of the products of the factors in each block. -/
 theorem integral_fun_prod_comp_eq_prod_parts {Ω κ ι β 𝕜 : Type*} [MeasurableSpace Ω]
     [MeasurableSpace β] [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
     {P : Measure Ω} {Y : κ → Ω → β} (hY : iIndepFun Y P) {e : ι → κ}
@@ -532,14 +538,14 @@ theorem integral_fun_prod_comp_eq_prod_parts {Ω κ ι β 𝕜 : Type*} [Measura
   rw [hfib]
 
 open Finset in
-/-- **Expected products reading each member at least twice.** Let `Y` be an independent family,
-and let the factors `φ i (Y (e i))` of a finite product read each member they read at least
-twice, the members read being almost everywhere measurable and each `φ i` almost everywhere
-strongly measurable for the law of `Y (e i)`. If, for each factor `i`, the product
-of the norms of the `d` factors reading the member `Y (e i)` has integral at most
-`b ^ (d - 2) * c`, then the expected product has norm at most `c ^ m * b ^ (card ι - 2 * m)`,
-where `m` is the number of members read. This bounds the expected words of the moment method for
-random matrices with independent entries. -/
+/-- *Expected products reading each member at least twice.* Let {lean}`Y` be an independent family,
+and let the factors $`\varphi_i(Y(e(i)))` of a finite product read each member they read at least
+twice, the members read being almost everywhere measurable and each $`\varphi i` almost everywhere
+strongly measurable for the law of $`Y(e(i))`. If, for each factor $`i`, the product of the norms of
+the $`d` factors reading the member $`Y(e(i))` has integral at most $`b^{d - 2} \cdot c`, then the
+expected product has norm at most $`c^m \cdot b^{\operatorname{card} \iota - 2 \cdot m}`, where $`m`
+is the number of members read. This bounds the expected words of the moment method for random
+matrices with independent entries. -/
 theorem norm_integral_fun_prod_comp_le_of_no_singleton_fiber {Ω κ ι β 𝕜 : Type*}
     [MeasurableSpace Ω] [MeasurableSpace β] [RCLike 𝕜] [DecidableEq κ] [Fintype ι]
     {P : Measure Ω} {Y : κ → Ω → β} (hY : iIndepFun Y P) {e : ι → κ}
@@ -611,9 +617,9 @@ theorem integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_integral_eq_zero
     rw [integral_const_mul, horth hji.symm, mul_zero]
   · exact fun hi ↦ absurd (Finset.mem_univ i) hi
 
-/-- For pairwise independent mean-zero square-integrable `RCLike`-valued coordinates `W` and
-`A : Matrix ι ι 𝕜`, `star W ⬝ᵥ A *ᵥ W` is integrable with expectation
-`∑ i, A i i * E[‖W i‖ ^ 2]`. -/
+/-- For pairwise independent mean-zero square-integrable {name}`RCLike`-valued coordinates {lean}`W`
+and {lean}`A : Matrix ι ι 𝕜`, $`\operatorname{star}(W) \cdot A W` is integrable with expectation
+$`\sum_i A(i, i) \cdot E[\lVert W(i) \rVert^2]`. -/
 theorem integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_indepFun {Ω ι 𝕜 : Type*}
     [MeasurableSpace Ω] [Fintype ι] [RCLike 𝕜] {P : Measure Ω} {W : ι → Ω → 𝕜}
     (hindep : Pairwise fun i j ↦ W i ⟂ᵢ[P] W j) (hW_int : ∀ i, Integrable (W i) P)
@@ -685,9 +691,10 @@ namespace ProbabilityTheory.Indep
 
 variable {Ω E : Type*} {m m₁ m₂ mΩ : MeasurableSpace Ω} {μ : Measure Ω} [NormedAddCommGroup E]
 
-/-- If a σ-algebra `m₁` is independent of some `m₂` under a measure `μ` of infinite total mass,
-then every `m₁`-measurable set has measure `0` or `∞`. Hence an integrable function that is almost
-everywhere strongly `m₁`-measurable vanishes `μ`-almost everywhere. -/
+/-- If a σ-algebra {lean}`m₁` is independent of some {lean}`m₂` under a measure {lean}`μ` of
+infinite total mass, then every {lean}`m₁`-measurable set has measure $`0` or $`\infty`. Hence an
+integrable function that is almost everywhere strongly {lean}`m₁`-measurable vanishes
+{lean}`μ`-almost everywhere. -/
 theorem ae_eq_zero_of_measure_univ_eq_top (h : Indep m₁ m₂ μ) (hμ : μ Set.univ = ∞)
     {f : Ω → E} (hf : Integrable f μ) (hfm : AEStronglyMeasurable[m₁] f μ) : f =ᵐ[μ] 0 := by
   have hnull {t : Set Ω} (ht : MeasurableSet[m₁] t) (hfin : μ t < ∞) : μ t = 0 := by
@@ -706,11 +713,12 @@ theorem ae_eq_zero_of_measure_univ_eq_top (h : Indep m₁ m₂ μ) (hμ : μ Set
 
 variable [NormedSpace ℝ E]
 
-/-- Let `m₁` and `m₂` be independent sub-σ-algebras of the ambient σ-algebra. The integral over an
-`m₁`-measurable set `A` of a function `f` that is almost everywhere strongly `m₂`-measurable
-factorises: `∫_A f = μ.real A • ∫ f`. This is Mathlib's
-`ProbabilityTheory.Indep.setIntegral_eq_smul` applied to the identity map into `(Ω, m₂)` and a
-strongly measurable representative of `f`. -/
+/-- Let {lean}`m₁` and {lean}`m₂` be independent sub-σ-algebras of the ambient σ-algebra. The
+integral over an {lean}`m₁`-measurable set {lean}`A` of a function {lean}`f` that is almost
+everywhere strongly {lean}`m₂`-measurable factorises:
+$`\int_A f \, d\mu = \mu(A) \cdot \int f \, d\mu`. This is Mathlib's
+{name}`ProbabilityTheory.Indep.setIntegral_eq_smul` applied to the identity map into
+$`(\Omega, m_2)` and a strongly measurable representative of {lean}`f`. -/
 theorem setIntegral_eq_smul_of_aestronglyMeasurable (h : Indep m₁ m₂ μ) (h₁ : m₁ ≤ mΩ)
     (h₂ : m₂ ≤ mΩ) {A : Set Ω} (hA : MeasurableSet[m₁] A) {f : Ω → E}
     (hf : AEStronglyMeasurable[m₂] f μ) : ∫ x in A, f x ∂μ = μ.real A • ∫ x, f x ∂μ := by
@@ -719,10 +727,10 @@ theorem setIntegral_eq_smul_of_aestronglyMeasurable (h : Indep m₁ m₂ μ) (h�
   exact Indep.setIntegral_eq_smul (m𝓧 := m₂) (X := id) h₁ (by rwa [MeasurableSpace.comap_id])
     ⟨id, measurable_id'' h₂, .rfl⟩ hA hf.stronglyMeasurable_mk.aestronglyMeasurable
 
-/-- Let `m₁` and `m₂` be sub-σ-algebras of the ambient σ-algebra that are independent under `μ`,
-and let `m ≤ m₁`. Two integrable functions that are almost everywhere strongly `m₁`-measurable and
-have the same integral over every `m`-measurable set have the same integral over every
-`m ⊔ m₂`-measurable set. -/
+/-- Let {lean}`m₁` and {lean}`m₂` be sub-σ-algebras of the ambient σ-algebra that are independent
+under {lean}`μ`, and let $`m \le m_1`. Two integrable functions that are almost everywhere strongly
+{lean}`m₁`-measurable and have the same integral over every {lean}`m`-measurable set have the same
+integral over every $`m \sqcup m_2`-measurable set. -/
 theorem setIntegral_eq_of_measurableSet_sup (h : Indep m₁ m₂ μ) (hm : m ≤ m₁) (h₁ : m₁ ≤ mΩ)
     (h₂ : m₂ ≤ mΩ) {f g : Ω → E} (hf : Integrable f μ) (hg : Integrable g μ)
     (hfm : AEStronglyMeasurable[m₁] f μ) (hgm : AEStronglyMeasurable[m₁] g μ)

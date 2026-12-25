@@ -8,14 +8,16 @@ module
 public import TauCeti.Probability.FreeProbability.Circular
 public import TauCeti.Probability.FreeProbability.Cumulant.JointSeries
 
+set_option doc.verso true
+
 /-!
 # R-diagonal elements and their determining sequences
 
-An element is R-diagonal when its joint cumulants with its adjoint vanish except on
-nonempty even alternating words. There are two possible starting letters, and hence two
-sequences of possibly nonzero cumulants. These sequences determine the entire star
-distribution, without a positivity or trace assumption. The sequences here are indexed
-by `n : ℕ`, with entry `n` having order `2 * (n + 1)`; no unused order-zero entry is stored.
+An element is R-diagonal when its joint cumulants with its adjoint vanish except on nonempty even
+alternating words. There are two possible starting letters, and hence two sequences of possibly
+nonzero cumulants. These sequences determine the entire star distribution, without a positivity or
+trace assumption. The sequences here are indexed by $`n : \mathbb{N}`, with entry $`n` having order
+$`2 \cdot (n + 1)`; no unused order-zero entry is stored.
 
 We prove stability under adjoints and scalar multiplication and show that circular
 elements are R-diagonal. The two determining sequences need not agree: their equality
@@ -23,7 +25,7 @@ is an additional property, not part of R-diagonality.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 15.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 15.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {R A B : Type*} [CommRing R]
   [Semiring B] [Algebra R B] [StarRing B]
   {φ : A →ₗ[R] R} {ψ : B →ₗ[R] R} {a : A} {b : B}
 
-/-- The alternating Boolean word of length `n` starting with `c`, used to index
+/-- The alternating Boolean word of length {lean}`n` starting with {lean}`c`, used to index
 R-diagonal cumulants. -/
 def rDiagonalWord (c : Bool) (n : ℕ) (i : Fin n) : Bool :=
   if Even (i : ℕ) then c else !c
@@ -56,7 +58,7 @@ theorem not_rDiagonalWord (c : Bool) (n : ℕ) (i : Fin n) :
   split <;> simp
 
 /-- An R-diagonal element has a normalized functional and zero cumulants outside even
-alternating words in the element and its adjoint. `false` labels the element and `true`
+alternating words in the element and its adjoint. {name}`false` labels the element and {name}`true`
 its adjoint. The even alternating words are parametrized by their half-length and their
 starting label. -/
 structure IsRDiagonal (φ : A →ₗ[R] R) (a : A) : Prop where
@@ -68,9 +70,9 @@ structure IsRDiagonal (φ : A →ₗ[R] R) (a : A) : Prop where
       ∀ i, w i = rDiagonalWord c n i) :
     freeCumulant φ (fun i => if w i then star a else a) univ = 0
 
-/-- The two determining sequences of an element: entry `n` is its alternating cumulant
-of order `2 * (n + 1)`, starting with the element for `c = false` and its adjoint for
-`c = true`. This definition is meaningful without assuming R-diagonality. -/
+/-- The two determining sequences of an element: entry {lean}`n` is its alternating cumulant
+of order $`2 \cdot (n + 1)`, starting with the element for {lean}`c = false` and its adjoint for
+{lean}`c = true`. This definition is meaningful without assuming R-diagonality. -/
 def rDiagonalDeterminingSequence (φ : A →ₗ[R] R) (a : A) (c : Bool) (n : ℕ) : R :=
   freeCumulant φ (fun i : Fin (2 * (n + 1)) =>
     if rDiagonalWord c (2 * (n + 1)) i then star a else a) univ
@@ -93,8 +95,8 @@ theorem rDiagonalDeterminingSequence_star (φ : A →ₗ[R] R) (a : A) (c : Bool
   generalize rDiagonalWord c (2 * (n + 1)) i = d
   cases d <;> simp
 
-/-- Scaling multiplies the order-`2 * (n + 1)` determining cumulant by
-`(z * star z) ^ (n + 1)`, independently of the starting letter. -/
+/-- Scaling multiplies the order-$`2 \cdot (n + 1)` determining cumulant by
+{lean}`(z * star z) ^ (n + 1)`, independently of the starting letter. -/
 @[simp]
 theorem rDiagonalDeterminingSequence_smul [StarRing R] [StarModule R A]
     (φ : A →ₗ[R] R) (a : A) (z : R) (c : Bool) (n : ℕ) :
@@ -251,7 +253,7 @@ theorem IsCircular.isRDiagonal {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A]
         (fun i => if w i then (1 : Fin 2) else 0)
       simpa only [freeCumulant_boolWord] using hc
 
-/-- Both determining sequences of a standard circular element are `1, 0, 0, …`. -/
+/-- Both determining sequences of a standard circular element are $`1, 0, 0, \ldots`. -/
 @[simp]
 theorem IsCircular.rDiagonalDeterminingSequence {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A]
     {φ : A →ₗ[ℂ] ℂ} {a : A} (h : IsCircular φ a) (c : Bool) (n : ℕ) :

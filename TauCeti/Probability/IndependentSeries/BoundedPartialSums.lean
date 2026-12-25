@@ -12,45 +12,47 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 import Mathlib.Topology.Metrizable.Basic
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.Probability.IndependentSeries.LevyOttaviani
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness of independent partial sums in probability and almost surely
 
-For the partial sums `S n = ∑ i < n, X i` of independent random variables with values in a
-seminormed group, boundedness in probability is equivalent to almost sure boundedness of the
-whole path `n ↦ S n ω`. Almost sure boundedness implies boundedness in probability for any
-family of maps with almost everywhere measurable norms. The converse needs
-independence: for a general sequence, the moving indicators `n • 1_{I n}` of intervals `I n` of
-lengths tending to zero that sweep the unit interval infinitely often are bounded in
-probability, but almost surely unbounded.
+For the partial sums $`S(n) = \sum_{i < n} X(i)` of independent random variables with values in a
+seminormed group, boundedness in probability is equivalent to almost sure boundedness of the whole
+path $`n \mapsto S n \omega`. Almost sure boundedness implies boundedness in probability for any
+family of maps with almost everywhere measurable norms. The converse needs independence: for a
+general sequence, the moving indicators $`n \cdot 1_{I n}` of intervals $`I(n)` of lengths tending
+to zero that sweep the unit interval infinitely often are bounded in probability, but almost surely
+unbounded.
 
 No symmetry of the summands is assumed. Boundedness in probability bounds every increment
-`S l - S k` with `k, l` large in probability, and the Lévy–Ottaviani inequality
-`ProbabilityTheory.iIndepFun.measure_exists_two_mul_lt_norm_partialSum_sub_le` turns this into a
-bound in probability on the oscillation of the whole tail. In a nonseparable space the summands
+$`S(l) - S(k)` with $`k, l` large in probability, and the Lévy–Ottaviani inequality
+{name}`ProbabilityTheory.iIndepFun.measure_exists_two_mul_lt_norm_partialSum_sub_le` turns this into
+a bound in probability on the oscillation of the whole tail. In a nonseparable space the summands
 are first moved into one closed separable subgroup, where addition is jointly measurable for the
-Borel σ-algebra. The equivalence holds along `atTop` and along `⊤`, that is for bounds that hold
-eventually or for every index.
+Borel σ-algebra. The equivalence holds along {name}`Filter.atTop` and along {lean}`(⊤ : Filter ℕ)`,
+that is for bounds that hold eventually or for every index.
 
 This equivalence is the first step of the Hoffmann-Jørgensen–Kwapień criterion: in a Banach space
-containing no copy of `c₀`, independent symmetric series whose partial sums are bounded in
+containing no copy of $`c_0`, independent symmetric series whose partial sums are bounded in
 probability converge almost surely.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.ae_exists_forall_norm_partialSum_le_of_isBoundedInProbabilityAlong`:
-  partial sums of independent summands that are bounded in probability are almost surely
-  bounded.
-* `ProbabilityTheory.iIndepFun.isBoundedInProbabilityAlong_partialSum_iff`: partial sums of
+* {forward}`ProbabilityTheory.iIndepFun.ae_exists_forall_norm_partialSum_le_of_isBoundedInProbabilityAlong`:
+  partial sums of independent summands that are bounded in probability are almost surely bounded.
+* {forward}`ProbabilityTheory.iIndepFun.isBoundedInProbabilityAlong_partialSum_iff`: partial sums of
   independent summands are bounded in probability exactly when they are almost surely bounded.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_, Springer,
   2017, §6.4.
-* R. Durrett, *Probability: Theory and Examples*, 5th edition (version of 11 January 2019),
+* R. Durrett, _Probability: Theory and Examples_, 5th edition (version of 11 January 2019),
   Exercise 2.5.9, p. 91, for the Lévy–Ottaviani inequality.
-* S. Kwapień, *On Banach spaces containing c₀*, Studia Math. **52** (1974), 187–188.
+* S. Kwapień, _On Banach spaces containing c₀_, Studia Math. *52* (1974), 187–188.
 -/
 
 public section
@@ -112,11 +114,11 @@ private theorem ae_exists_forall_norm_partialSum_le_of_measurable [MeasurableSpa
         rw [← ENNReal.ofReal_coe_nnreal]
         exact ENNReal.ofReal_le_ofReal (by linarith [min_le_left ((η : ℝ) / 4) (1 / 4)])
 
-/-- **Bounded in probability implies almost surely bounded.** Let `X` be an independent family of
-almost everywhere strongly measurable summands in a seminormed group with its Borel σ-algebra,
-and `S n = ∑ i < n, X i`. If the partial sums are bounded in probability along a filter `l`
-with `atTop ≤ l`, for instance `atTop` or `⊤`, then almost every path `n ↦ S n ω` is
-bounded. -/
+/-- *Bounded in probability implies almost surely bounded.* Let {lean}`X` be an independent family
+of almost everywhere strongly measurable summands in a seminormed group with its Borel σ-algebra,
+and $`S(n) = \sum_{i < n} X(i)`. If the partial sums are bounded in probability along a filter
+{lean}`l` with {lean}`atTop ≤ l`, for instance {name}`atTop` or {lean}`(⊤ : Filter ℕ)`, then almost
+every path $`n \mapsto S n \omega` is bounded. -/
 theorem ae_exists_forall_norm_partialSum_le_of_isBoundedInProbabilityAlong [MeasurableSpace E]
     [BorelSpace E] (hind : iIndepFun X μ) (hX : ∀ i, AEStronglyMeasurable (X i) μ)
     (hl : atTop ≤ l) (hb : IsBoundedInProbabilityAlong (fun _ ↦ μ) (partialSum X) l) :
@@ -141,11 +143,12 @@ theorem ae_exists_forall_norm_partialSum_le_of_isBoundedInProbabilityAlong [Meas
     (fun i ↦ hr.comp_aemeasurable (hX i).aemeasurable) hbV, heq] with ω ⟨M, hM⟩ hω
   exact ⟨M, fun n ↦ by rw [← hω n, Submodule.norm_coe]; exact hM n⟩
 
-/-- **Partial sums of independent summands are bounded in probability exactly when they are
-almost surely bounded.** Let `X` be an independent family of almost everywhere strongly
-measurable summands in a seminormed group with its Borel σ-algebra, and `S n = ∑ i < n, X i`.
-Along any filter `l` with `atTop ≤ l`, for instance `atTop` or `⊤`, the partial sums are bounded
-in probability exactly when almost every path `n ↦ S n ω` is bounded. -/
+/-- *Partial sums of independent summands are bounded in probability exactly when they are almost
+surely bounded.* Let {lean}`X` be an independent family of almost everywhere strongly measurable
+summands in a seminormed group with its Borel σ-algebra, and $`S(n) = \sum_{i < n} X(i)`. Along any
+filter {lean}`l` with {lean}`atTop ≤ l`, for instance {name}`atTop` or {lean}`(⊤ : Filter ℕ)`, the
+partial sums are bounded in probability exactly when almost every path $`n \mapsto S n \omega` is
+bounded. -/
 theorem isBoundedInProbabilityAlong_partialSum_iff [MeasurableSpace E] [BorelSpace E]
     (hind : iIndepFun X μ) (hX : ∀ i, AEStronglyMeasurable (X i) μ) (hl : atTop ≤ l) :
     IsBoundedInProbabilityAlong (fun _ ↦ μ) (partialSum X) l ↔

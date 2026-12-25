@@ -10,58 +10,68 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import TauCeti.MeasureTheory.Measure.Dirac
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.MeasureTheory.Constructions.Cylinder.FullShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimer Boltzmann laws and dimer Gibbs measures
 
-Let `G` be a simple graph and `w` a positive weight on its edges. For a finite set `F` of edges
-and a configuration `ω : G.edgeSet → Bool`, the weight of `ω` on `F` is
-`w(ω ∩ F) = ∏_{e ∈ F, ω e = true} w e` (`SimpleGraph.dimerWeight`).
+Let $`G` be a simple graph and $`w` a positive weight on its edges. For a finite set $`F` of edges
+and a configuration $`\omega : \operatorname{edgeSet}(G) \to \operatorname{Bool}`, the weight of
+$`\omega` on $`F` is $`w(\omega \cap F) = \prod_{e \in F,\ \omega(e) = \mathrm{true}} w(e)`
+({forward}`SimpleGraph.dimerWeight`).
 
-* The **dimer Boltzmann law** `γ^w_F(· | ω)` (`SimpleGraph.dimerBoltzmann`) is the probability
-  measure on the completion set `Ω_F(ω)` of `ω` (the dimer configurations agreeing with `ω` off
-  `F`) with masses proportional to `w(ω' ∩ F)`. It depends on `ω` only off `F`
-  (`SimpleGraph.dimerBoltzmann_congr`), is a probability measure when `ω` is a dimer configuration
-  (`SimpleGraph.isProbabilityMeasure_dimerBoltzmann`) and is uniform on `Ω_F(ω)` for `w ≡ 1`
-  (`SimpleGraph.dimerBoltzmann_one`). These are the kernels of the dimer specification. Its
-  masses and the partition function are finite sums, over the configurations `η` on `F`, of
-  functions of the gluing of `η` to `ω` off `F`
-  (`SimpleGraph.dimerBoltzmann_apply_eq_sum_updateFinset`,
-  `SimpleGraph.dimerPartitionFunction_eq_sum_updateFinset`), and it is carried by dimer
-  configurations (`SimpleGraph.dimerBoltzmann_setOf_not_isDimerConfiguration`). If `E` contains
-  every edge sharing a vertex with an edge of `F`, then for dimer configurations `ω`, `η` it gives
-  the cylinder `[ω]_E` the mass `w(ω ∩ F) / Z^w_F(η)` when `η` agrees with `ω` on `E ∖ F`, and
-  `0` otherwise (`SimpleGraph.dimerBoltzmann_setOf_forall_mem_eq`). The laws are consistent:
-  for `Λ ⊆ Δ`, `∫ γ^w_Λ(A | ω'') dγ^w_Δ(ω'' | ω) = γ^w_Δ(A | ω)`
-  (`SimpleGraph.lintegral_dimerBoltzmann_dimerBoltzmann`), since resampling `Λ` changes neither
-  the weight on `Δ ∖ Λ` nor the partition function of `Λ`.
-* A measure `μ` on configurations is **dimer Gibbs** for `w` (`SimpleGraph.IsDimerGibbs`) when it
-  is a probability measure, the configurations that are not dimer configurations are `μ`-null,
-  and for dimer configurations `ω`, `ω'` agreeing off a finite set `F`, and every finite `E`
-  containing the edges that share a vertex with an edge of `F`, the cylinder identity
-  `w(ω' ∩ F) · μ[ω]_E = w(ω ∩ F) · μ[ω']_E` holds, `[ω]_E` being the cylinder of the
-  configurations agreeing with `ω` on `E`. This form needs no conditional probability. Summed
-  over the completion set `Ω_F(ω)`, the cylinder identities give
-  `w(ω ∩ F) / Z^w_F(ω) · μ[ω]_{E ∖ F} = μ[ω]_E`
-  (`SimpleGraph.IsDimerGibbs.ofReal_mul_measure_setOf_forall_mem_notMem_eq`). Separately, for
-  dimer configurations `Z^w_F(ω)` only depends on `ω` near `F`
-  (`SimpleGraph.dimerPartitionFunction_congr_of_isDimerConfiguration`).
+* The *dimer Boltzmann law* $`\gamma^w_F(\cdot | \omega)` ({forward}`SimpleGraph.dimerBoltzmann`) is
+  the probability measure on the completion set $`\Omega_F(\omega)` of $`\omega` (the dimer
+  configurations agreeing with $`\omega` off $`F`) with masses proportional to $`w(\omega' \cap F)`.
+  It depends on $`\omega` only off $`F` ({forward}`SimpleGraph.dimerBoltzmann_congr`), is a
+  probability measure when $`\omega` is a dimer configuration
+  ({forward}`SimpleGraph.isProbabilityMeasure_dimerBoltzmann`) and is uniform on $`\Omega_F(\omega)`
+  for $`w \equiv 1` ({forward}`SimpleGraph.dimerBoltzmann_one`). These are the kernels of the dimer
+  specification. Its masses and the partition function are finite sums, over the configurations
+  $`\eta` on $`F`, of functions of the gluing of $`\eta` to $`\omega` off $`F`
+  ({forward}`SimpleGraph.dimerBoltzmann_apply_eq_sum_updateFinset`,
+  {forward}`SimpleGraph.dimerPartitionFunction_eq_sum_updateFinset`), and it is carried by dimer
+  configurations ({forward}`SimpleGraph.dimerBoltzmann_setOf_not_isDimerConfiguration`). If $`E`
+  contains every edge sharing a vertex with an edge of $`F`, then for dimer configurations
+  $`\omega`, $`\eta` it gives the cylinder $`[\omega]_E` the mass $`w(\omega \cap F) / Z^w_F(\eta)`
+  when $`\eta` agrees with $`\omega` on $`E \setminus F`, and $`0` otherwise
+  ({forward}`SimpleGraph.dimerBoltzmann_setOf_forall_mem_eq`). The laws are consistent: for
+  $`\Lambda \subseteq \Delta`,
+  $`\int \gamma^w_\Lambda(A | \omega'') \, d\gamma^w_\Delta(\omega'' | \omega) = \gamma^w_\Delta(A | \omega)`
+  ({forward}`SimpleGraph.lintegral_dimerBoltzmann_dimerBoltzmann`), since resampling $`\Lambda`
+  changes neither the weight on $`\Delta \setminus \Lambda` nor the partition function of
+  $`\Lambda`.
+* A measure $`\mu` on configurations is *dimer Gibbs* for $`w` ({forward}`SimpleGraph.IsDimerGibbs`)
+  when it is a probability measure, the configurations that are not dimer configurations are
+  $`\mu`-null, and for dimer configurations $`\omega`, $`\omega'` agreeing off a finite set $`F`,
+  and every finite $`E` containing the edges that share a vertex with an edge of $`F`, the cylinder
+  identity $`w(\omega' \cap F) \cdot \mu[\omega]_E = w(\omega \cap F) \cdot \mu[\omega']_E` holds,
+  $`[\omega]_E` being the cylinder of the configurations agreeing with $`\omega` on $`E`. This form
+  needs no conditional probability. Summed over the completion set $`\Omega_F(\omega)`, the cylinder
+  identities give
+  $`w(\omega \cap F) / Z^w_F(\omega) \cdot \mu[\omega]_{E \setminus F} = \mu[\omega]_E`
+  ({forward}`SimpleGraph.IsDimerGibbs.ofReal_mul_measure_setOf_forall_mem_notMem_eq`). Separately,
+  for dimer configurations $`Z^w_F(\omega)` only depends on $`\omega` near $`F`
+  ({forward}`SimpleGraph.dimerPartitionFunction_congr_of_isDimerConfiguration`).
 
-**Gauge invariance.** Replacing `w(uv)` by `w(uv) g(u) g(v)` for a positive `g`
-(`SimpleGraph.gaugeWeight`) multiplies `w(ω ∩ F)` by the product of `g` over the vertices covered
-by the edges of `F` of value `true` (`SimpleGraph.dimerWeight_gaugeWeight`). For dimer
-configurations agreeing off `F` these vertices are the same: they are the endpoints of edges of
-`F` that are not covered by an edge outside `F` (`SimpleGraph.dimerCoveredVertices_eq`). So the
-Boltzmann laws (`SimpleGraph.dimerBoltzmann_gaugeWeight`) and the dimer Gibbs measures
-(`SimpleGraph.isDimerGibbs_gaugeWeight_iff`) do not change: weights are not determined by the
-specification.
+*Gauge invariance.* Replacing $`w(uv)` by $`w(uv) g(u) g(v)` for a positive $`g`
+({forward}`SimpleGraph.gaugeWeight`) multiplies $`w(\omega \cap F)` by the product of $`g` over the
+vertices covered by the edges of $`F` of value {name}`true`
+({forward}`SimpleGraph.dimerWeight_gaugeWeight`). For dimer configurations agreeing off $`F` these
+vertices are the same: they are the endpoints of edges of $`F` that are not covered by an edge
+outside $`F` ({name}`SimpleGraph.dimerCoveredVertices_eq`). So the Boltzmann laws
+({forward}`SimpleGraph.dimerBoltzmann_gaugeWeight`) and the dimer Gibbs measures
+({forward}`SimpleGraph.isDimerGibbs_gaugeWeight_iff`) do not change: weights are not determined by
+the specification.
 
 ## References
 
-* R. Kenyon, A. Okounkov, S. Sheffield, *Dimers and amoebae*, Ann. of Math. 163 (2006),
+* R. Kenyon, A. Okounkov, S. Sheffield, _Dimers and amoebae_, Ann. of Math. 163 (2006),
   Section 2.2.1.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Section 5.1.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge University Press (2021),
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Section 5.1.
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge University Press (2021),
   Definition 13.4.
 -/
 
@@ -78,8 +88,8 @@ variable {V : Type*} {G : SimpleGraph V}
 
 /-! ### Weights -/
 
-/-- The weight `w(ω ∩ F)` of a configuration `ω` on a finite set `F` of edges: the product of `w`
-over the edges of `F` of value `true`. -/
+/-- The weight $`w(\omega \cap F)` of a configuration {lean}`ω` on a finite set {lean}`F` of edges:
+the product of {lean}`w` over the edges of {lean}`F` of value {name}`true`. -/
 def dimerWeight (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) : ℝ :=
   ∏ e ∈ F with ω e = true, w e
 
@@ -96,28 +106,29 @@ theorem dimerWeight_one (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     G.dimerWeight 1 F ω = 1 :=
   Finset.prod_const_one
 
-/-- The weight on `F` of a configuration depends only on its values on `F`. -/
+/-- The weight on {lean}`F` of a configuration depends only on its values on {lean}`F`. -/
 theorem dimerWeight_congr (w : G.edgeSet → ℝ) {F : Finset G.edgeSet} {ω ω' : G.edgeSet → Bool}
     (h : ∀ e ∈ F, ω e = ω' e) : G.dimerWeight w F ω = G.dimerWeight w F ω' := by
   simp only [dimerWeight_def]
   exact Finset.prod_congr (Finset.filter_congr fun e he => by rw [h e he]) fun _ _ => rfl
 
-/-- The weight on `F` of the gluing of a configuration `η` on `F` to `ω` off `F` does not depend
-on `ω`. -/
+/-- The weight on {lean}`F` of the gluing of a configuration {lean}`η` on {lean}`F` to $`\omega` off
+{lean}`F` does not depend on $`\omega`. -/
 theorem dimerWeight_updateFinset_congr [DecidableEq G.edgeSet] (w : G.edgeSet → ℝ)
     (F : Finset G.edgeSet) (ω₁ ω₂ : G.edgeSet → Bool) (η : F → Bool) :
     G.dimerWeight w F (updateFinset ω₁ F η) = G.dimerWeight w F (updateFinset ω₂ F η) :=
   dimerWeight_congr w fun e he => by
     rw [updateFinset_apply_of_mem he, updateFinset_apply_of_mem he]
 
-/-- For `Λ ⊆ Δ`, the weight on `Δ` is the product of the weights on `Λ` and on `Δ ∖ Λ`. -/
+/-- For $`\Lambda \subseteq \Delta`, the weight on {lean}`Δ` is the product of the weights on
+{lean}`Λ` and on $`\Delta \setminus \Lambda`. -/
 theorem dimerWeight_eq_mul_sdiff [DecidableEq G.edgeSet] (w : G.edgeSet → ℝ)
     {Λ Δ : Finset G.edgeSet} (h : Λ ⊆ Δ) (ω : G.edgeSet → Bool) :
     G.dimerWeight w Δ ω = G.dimerWeight w Λ ω * G.dimerWeight w (Δ \ Λ) ω := by
   simp only [dimerWeight_def, Finset.prod_filter]
   rw [mul_comm, Finset.prod_sdiff h]
 
-/-- The weight on a finite set `F` is a measurable function of the configuration. -/
+/-- The weight on a finite set {lean}`F` is a measurable function of the configuration. -/
 theorem measurable_dimerWeight (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) :
     Measurable (G.dimerWeight w F) := by
   simp_rw [funext (dimerWeight_def w F), Finset.prod_filter]
@@ -128,8 +139,8 @@ theorem measurable_dimerWeight (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) :
 /-! ### The dimer Boltzmann law -/
 
 variable (G) in
-/-- The partition function `Z^w_F(ω)`: the total weight `∑ w(ω' ∩ F)` of the completion set
-`Ω_F(ω)`. -/
+/-- The partition function $`Z^w_F(\omega)`: the total weight $`\sum w(\omega' \cap F)` of the
+completion set $`\Omega_F(\omega)`. -/
 def dimerPartitionFunction (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     ℝ :=
   ∑ ω' ∈ (G.finite_dimerCompletionSet F ω).toFinset, G.dimerWeight w F ω'
@@ -140,17 +151,17 @@ theorem dimerPartitionFunction_def (w : G.edgeSet → ℝ) (F : Finset G.edgeSet
       ∑ ω' ∈ (G.finite_dimerCompletionSet F ω).toFinset, G.dimerWeight w F ω' :=
   (rfl)
 
-/-- The partition function of `F` at `ω` depends on `ω` only off `F`. -/
+/-- The partition function of {lean}`F` at $`\omega` depends on $`\omega` only off {lean}`F`. -/
 theorem dimerPartitionFunction_congr (w : G.edgeSet → ℝ) {F : Finset G.edgeSet}
     {ω₁ ω₂ : G.edgeSet → Bool} (h : ∀ e ∉ F, ω₁ e = ω₂ e) :
     G.dimerPartitionFunction w F ω₁ = G.dimerPartitionFunction w F ω₂ := by
   simp only [dimerPartitionFunction_def, dimerCompletionSet_congr h]
 
 variable (G) in
-/-- **The dimer Boltzmann law** `γ^w_F(· | ω)`: the measure on the completion set `Ω_F(ω)` with
-masses `w(ω' ∩ F) / Z^w_F(ω)` (Kenyon–Okounkov–Sheffield, *Dimers and amoebae*, §2.2.1), the
-finite Boltzmann measure `TauCeti.finiteBoltzmannMeasure` of `Ω_F(ω)` for the weight
-`w(· ∩ F)`. -/
+/-- *The dimer Boltzmann law* $`\gamma^w_F(\cdot | \omega)`: the measure on the completion set
+$`\Omega_F(\omega)` with masses $`w(\omega' \cap F) / Z^w_F(\omega)` (Kenyon–Okounkov–Sheffield,
+_Dimers and amoebae_, §2.2.1), the finite Boltzmann measure {name}`TauCeti.finiteBoltzmannMeasure`
+of $`\Omega_F(\omega)` for the weight $`w(\cdot \cap F)`. -/
 def dimerBoltzmann (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     Measure (G.edgeSet → Bool) :=
   finiteBoltzmannMeasure (G.finite_dimerCompletionSet F ω) (G.dimerWeight w F)
@@ -160,8 +171,8 @@ theorem dimerBoltzmann_def (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : 
       finiteBoltzmannMeasure (G.finite_dimerCompletionSet F ω) (G.dimerWeight w F) :=
   (rfl)
 
-/-- `γ^w_F(· | ω)` is the sum, over the completion set `Ω_F(ω)`, of the Dirac measures with
-masses `w(ω' ∩ F) / Z^w_F(ω)`. -/
+/-- $`\gamma^w_F(\cdot | \omega)` is the sum, over the completion set $`\Omega_F(\omega)`, of the
+Dirac measures with masses $`w(\omega' \cap F) / Z^w_F(\omega)`. -/
 theorem dimerBoltzmann_eq_sum (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
     (ω : G.edgeSet → Bool) :
     G.dimerBoltzmann w F ω = ∑ ω' ∈ (G.finite_dimerCompletionSet F ω).toFinset,
@@ -169,7 +180,7 @@ theorem dimerBoltzmann_eq_sum (w : G.edgeSet → ℝ) (F : Finset G.edgeSet)
         Measure.dirac ω' := by
   rw [dimerBoltzmann_def, finiteBoltzmannMeasure_def, dimerPartitionFunction_def]
 
-/-- The Boltzmann law `γ^w_F(· | ω)` depends on `ω` only off `F`. -/
+/-- The Boltzmann law $`\gamma^w_F(\cdot | \omega)` depends on $`\omega` only off {lean}`F`. -/
 theorem dimerBoltzmann_congr (w : G.edgeSet → ℝ) {F : Finset G.edgeSet}
     {ω₁ ω₂ : G.edgeSet → Bool} (h : ∀ e ∉ F, ω₁ e = ω₂ e) :
     G.dimerBoltzmann w F ω₁ = G.dimerBoltzmann w F ω₂ := by
@@ -183,8 +194,8 @@ theorem dimerPartitionFunction_pos {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
   Finset.sum_pos (fun ω' _ => dimerWeight_pos hw F ω')
     ⟨ω, (Finite.mem_toFinset _).2 (mem_dimerCompletionSet_self hω)⟩
 
-/-- For a positive weight and a dimer configuration `ω`, the Boltzmann masses
-`w(ω' ∩ F) / Z^w_F(ω)`, `ω' ∈ Ω_F(ω)`, sum to `1`. -/
+/-- For a positive weight and a dimer configuration {lean}`ω`, the Boltzmann masses
+$`w(\omega' \cap F) / Z^w_F(\omega)`, $`\omega' \in \Omega_F(\omega)`, sum to $`1`. -/
 theorem sum_dimerWeight_div_dimerPartitionFunction {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     (F : Finset G.edgeSet) {ω : G.edgeSet → Bool} (hω : G.IsDimerConfiguration ω) :
     ∑ ω' ∈ (G.finite_dimerCompletionSet F ω).toFinset,
@@ -192,8 +203,8 @@ theorem sum_dimerWeight_div_dimerPartitionFunction {w : G.edgeSet → ℝ} (hw :
   rw [← Finset.sum_div]
   exact div_self (dimerPartitionFunction_pos hw F hω).ne'
 
-/-- The mass of a measurable set `s` under `γ^w_F(· | ω)` is the normalized weight of the members
-of the completion set in `s`. -/
+/-- The mass of a measurable set {lean}`s` under $`\gamma^w_F(\cdot | \omega)` is the normalized
+weight of the members of the completion set in {lean}`s`. -/
 theorem dimerBoltzmann_apply (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool)
     {s : Set (G.edgeSet → Bool)} (hs : MeasurableSet s) :
     G.dimerBoltzmann w F ω s = ∑ ω' ∈ (G.finite_dimerCompletionSet F ω).toFinset,
@@ -203,8 +214,8 @@ theorem dimerBoltzmann_apply (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω 
   refine Finset.sum_congr rfl fun ω' _ => ?_
   by_cases hω' : ω' ∈ s <;> simp [hω']
 
-/-- For a positive weight and a dimer configuration `ω`, `γ^w_F(· | ω)` is a probability
-measure. -/
+/-- For a positive weight and a dimer configuration {lean}`ω`, $`\gamma^w_F(\cdot | \omega)` is a
+probability measure. -/
 theorem isProbabilityMeasure_dimerBoltzmann {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     (F : Finset G.edgeSet) {ω : G.edgeSet → Bool} (hω : G.IsDimerConfiguration ω) :
     IsProbabilityMeasure (G.dimerBoltzmann w F ω) := by
@@ -212,18 +223,19 @@ theorem isProbabilityMeasure_dimerBoltzmann {w : G.edgeSet → ℝ} (hw : ∀ e,
   exact isProbabilityMeasure_finiteBoltzmannMeasure _ (fun ω' _ => (dimerWeight_pos hw F ω').le)
     (dimerPartitionFunction_pos hw F hω)
 
-/-- For `w ≡ 1` the Boltzmann law is uniform on the completion set. -/
+/-- For $`w \equiv 1` the Boltzmann law is uniform on the completion set. -/
 theorem dimerBoltzmann_one (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     G.dimerBoltzmann 1 F ω = ((G.finite_dimerCompletionSet F ω).toFinset.card : ℝ≥0∞)⁻¹ •
       ∑ ω' ∈ (G.finite_dimerCompletionSet F ω).toFinset, Measure.dirac ω' := by
   rw [dimerBoltzmann_def, show G.dimerWeight 1 F = fun _ => 1 from funext (dimerWeight_one F)]
   exact finiteBoltzmannMeasure_const _ one_ne_zero
 
-/-! ### Sums over configurations on `F` -/
+/-! ### Sums over configurations on $`F` -/
 
-/-- **The Boltzmann masses as a sum over configurations on `F`.** The mass of a measurable set `s`
-under `γ^w_F(· | ω)` is the sum, over the configurations `η` on `F` whose gluing `ω_η` to `ω` off
-`F` is a dimer configuration, of `w(ω_η ∩ F) / Z^w_F(ω)` times `1_s(ω_η)`. -/
+/-- *The Boltzmann masses as a sum over configurations on {lean}`F`.* The mass of a measurable set
+{lean}`s` under $`\gamma^w_F(\cdot | \omega)` is the sum, over the configurations $`\eta` on
+{lean}`F` whose gluing $`\omega_{\eta}` to {lean}`ω` off {lean}`F` is a dimer configuration, of
+$`w(\omega_{\eta} \cap F) / Z^w_F(\omega)` times $`1_s(\omega_{\eta})`. -/
 theorem dimerBoltzmann_apply_eq_sum_updateFinset [DecidableEq G.edgeSet] (w : G.edgeSet → ℝ)
     (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) {s : Set (G.edgeSet → Bool)}
     (hs : MeasurableSet s)
@@ -233,7 +245,7 @@ theorem dimerBoltzmann_apply_eq_sum_updateFinset [DecidableEq G.edgeSet] (w : G.
         G.dimerPartitionFunction w F ω)) (updateFinset ω F η) := by
   rw [dimerBoltzmann_apply w F ω hs, sum_dimerCompletionSet_eq_sum_updateFinset]
 
-/-- The partition function as a sum over configurations on `F`. -/
+/-- The partition function as a sum over configurations on {lean}`F`. -/
 theorem dimerPartitionFunction_eq_sum_updateFinset [DecidableEq G.edgeSet] (w : G.edgeSet → ℝ)
     (F : Finset G.edgeSet) (ω : G.edgeSet → Bool)
     [DecidablePred fun η : F → Bool => G.IsDimerConfiguration (updateFinset ω F η)] :
@@ -241,9 +253,10 @@ theorem dimerPartitionFunction_eq_sum_updateFinset [DecidableEq G.edgeSet] (w : 
       G.dimerWeight w F (updateFinset ω F η) := by
   rw [dimerPartitionFunction_def, sum_dimerCompletionSet_eq_sum_updateFinset]
 
-/-- **Locality of the partition function.** For dimer configurations `ω₁`, `ω₂` agreeing on the
-edges outside `F` that share a vertex with an edge of `F`, `Z^w_F(ω₁) = Z^w_F(ω₂)`: their
-completion sets have the same restrictions to `F`. -/
+/-- *Locality of the partition function.* For dimer configurations {lean}`ω₁`, {lean}`ω₂` agreeing
+on the edges outside {lean}`F` that share a vertex with an edge of {lean}`F`,
+$`Z^w_F(\omega_1) = Z^w_F(\omega_2)`: their completion sets have the same restrictions to {lean}`F`.
+-/
 theorem dimerPartitionFunction_congr_of_isDimerConfiguration (w : G.edgeSet → ℝ)
     (F : Finset G.edgeSet)
     {ω₁ ω₂ : G.edgeSet → Bool} (h₁ : G.IsDimerConfiguration ω₁) (h₂ : G.IsDimerConfiguration ω₂)
@@ -263,7 +276,7 @@ theorem measurableSet_setOf_isDimerConfiguration [G.LocallyFinite] [Countable G.
     MeasurableSet {ω : G.edgeSet → Bool | G.IsDimerConfiguration ω} :=
   isClosed_setOf_isDimerConfiguration.measurableSet
 
-/-- The Boltzmann law `γ^w_F(· | ω)` is carried by dimer configurations. -/
+/-- The Boltzmann law $`\gamma^w_F(\cdot | \omega)` is carried by dimer configurations. -/
 theorem dimerBoltzmann_setOf_not_isDimerConfiguration [G.LocallyFinite] [Countable G.edgeSet]
     (w : G.edgeSet → ℝ) (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     G.dimerBoltzmann w F ω {ω' | ¬ G.IsDimerConfiguration ω'} = 0 := by
@@ -276,9 +289,10 @@ theorem dimerBoltzmann_setOf_not_isDimerConfiguration [G.LocallyFinite] [Countab
 
 /-! ### Cylinders -/
 
-/-- **The Boltzmann mass of a cylinder.** Let `E` contain every edge sharing a vertex with an edge
-of `F`. For dimer configurations `ω` and `η`, `γ^w_F(· | η)` gives the cylinder `[ω]_E` the mass
-`w(ω ∩ F) / Z^w_F(η)` if `η` agrees with `ω` on `E ∖ F`, and `0` otherwise. -/
+/-- *The Boltzmann mass of a cylinder.* Let {lean}`E` contain every edge sharing a vertex with an
+edge of {lean}`F`. For dimer configurations {lean}`ω` and {lean}`η`, $`\gamma^w_F(\cdot | \eta)`
+gives the cylinder $`[\omega]_E` the mass $`w(\omega \cap F) / Z^w_F(\eta)` if {lean}`η` agrees with
+{lean}`ω` on $`E \setminus F`, and $`0` otherwise. -/
 theorem dimerBoltzmann_setOf_forall_mem_eq (w : G.edgeSet → ℝ) {F E : Finset G.edgeSet}
     (hE : ∀ e ∈ F, ∀ e' : G.edgeSet, (∃ v, v ∈ (e : Sym2 V) ∧ v ∈ (e' : Sym2 V)) → e' ∈ E)
     {ω η : G.edgeSet → Bool} (hω : G.IsDimerConfiguration ω) (hη : G.IsDimerConfiguration η) :
@@ -328,9 +342,11 @@ theorem lintegral_dimerBoltzmann [Countable G.edgeSet] (w : G.edgeSet → ℝ) (
   rw [dimerBoltzmann_eq_sum, lintegral_finsetSum_measure]
   simp only [lintegral_smul_measure, lintegral_dirac, smul_eq_mul]
 
-/-- For `Λ ⊆ Δ` and `ω'` in the completion set of `ω` at `Δ`, resampling `Λ` inside the Boltzmann
-law of `Δ` gives back the Boltzmann mass of `ω'`:
-`∑_{ω'' ∈ Ω_Λ(ω')} γ^w_Δ({ω''} | ω) γ^w_Λ({ω'} | ω'') = γ^w_Δ({ω'} | ω)`. -/
+/-- For $`\Lambda \subseteq \Delta` and {lean}`ω'` in the completion set of {lean}`ω` at {lean}`Δ`,
+resampling {lean}`Λ` inside the Boltzmann law of {lean}`Δ` gives back the Boltzmann mass of
+{lean}`ω'`:
+$`\sum_{\omega'' \in \Omega_\Lambda(\omega')} \gamma^w_\Delta(\{\omega''\} | \omega) \, \gamma^w_\Lambda(\{\omega'\} | \omega'') = \gamma^w_\Delta(\{\omega'\} | \omega)`.
+-/
 private theorem sum_dimerCompletionSet_mul_eq {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e)
     {Λ Δ : Finset G.edgeSet} (h : Λ ⊆ Δ) (ω : G.edgeSet → Bool) {ω' : G.edgeSet → Bool}
     (hω' : G.IsDimerConfiguration ω') :
@@ -374,9 +390,11 @@ private theorem sum_dimerCompletionSet_mul_eq {w : G.edgeSet → ℝ} (hw : ∀ 
         simp only [K, a]
         field_simp
 
-/-- **Consistency of the Boltzmann laws.** For `Λ ⊆ Δ`, resampling `Λ` from `γ^w_Λ` inside a
-configuration drawn from `γ^w_Δ(· | ω)` gives `γ^w_Δ(· | ω)` back:
-`∫ γ^w_Λ(A | ω'') dγ^w_Δ(ω'' | ω) = γ^w_Δ(A | ω)`. -/
+/-- *Consistency of the Boltzmann laws.* For $`\Lambda \subseteq \Delta`, resampling {lean}`Λ` from
+$`\gamma^w_{\Lambda}` inside a configuration drawn from $`\gamma^w_{\Delta}(\cdot | \omega)` gives
+$`\gamma^w_{\Delta}(\cdot | \omega)` back:
+$`\int \gamma^w_\Lambda(A | \omega'') \, d\gamma^w_\Delta(\omega'' | \omega) = \gamma^w_\Delta(A | \omega)`.
+-/
 theorem lintegral_dimerBoltzmann_dimerBoltzmann [Countable G.edgeSet] {w : G.edgeSet → ℝ}
     (hw : ∀ e, 0 < w e) {Λ Δ : Finset G.edgeSet} (h : Λ ⊆ Δ) (ω : G.edgeSet → Bool)
     {A : Set (G.edgeSet → Bool)} (hA : MeasurableSet A) :
@@ -404,11 +422,12 @@ theorem lintegral_dimerBoltzmann_dimerBoltzmann [Countable G.edgeSet] {w : G.edg
 /-! ### Dimer Gibbs measures -/
 
 variable (G) in
-/-- **Dimer Gibbs measures** in cylinder form: `μ` is a probability measure on configurations, the
-configurations that are not dimer configurations are `μ`-null, and for dimer configurations `ω`,
-`ω'` agreeing off a finite set `F` of edges and every finite `E` containing each edge that shares
-a vertex with an edge of `F`, `w(ω' ∩ F) · μ[ω]_E = w(ω ∩ F) · μ[ω']_E`, where `[ω]_E` is the
-cylinder of the configurations agreeing with `ω` on `E`. -/
+/-- *Dimer Gibbs measures* in cylinder form: {lean}`μ` is a probability measure on configurations,
+the configurations that are not dimer configurations are {lean}`μ`-null, and for dimer
+configurations $`\omega`, $`\omega'` agreeing off a finite set $`F` of edges and every finite $`E`
+containing each edge that shares a vertex with an edge of $`F`,
+$`w(\omega' \cap F) \cdot \mu[\omega]_E = w(\omega \cap F) \cdot \mu[\omega']_E`, where
+$`[\omega]_E` is the cylinder of the configurations agreeing with $`\omega` on $`E`. -/
 def IsDimerGibbs (w : G.edgeSet → ℝ) (μ : Measure (G.edgeSet → Bool)) : Prop :=
   IsProbabilityMeasure μ ∧ μ {ω | ¬ G.IsDimerConfiguration ω} = 0 ∧
     ∀ (F E : Finset G.edgeSet) (ω ω' : G.edgeSet → Bool),
@@ -440,7 +459,9 @@ theorem IsDimerGibbs.ae_isDimerConfiguration {w : G.edgeSet → ℝ} {μ : Measu
     (h : G.IsDimerGibbs w μ) : ∀ᵐ ω ∂μ, G.IsDimerConfiguration ω :=
   ae_iff.2 h.measure_setOf_not_isDimerConfiguration
 
-/-- The cylinder identity `w(ω' ∩ F) · μ[ω]_E = w(ω ∩ F) · μ[ω']_E` of a dimer Gibbs measure. -/
+/-- The cylinder identity
+$`w(\omega' \cap F) \cdot \mu[\omega]_E = w(\omega \cap F) \cdot \mu[\omega']_E` of a dimer Gibbs
+measure. -/
 theorem IsDimerGibbs.cylinder {w : G.edgeSet → ℝ} {μ : Measure (G.edgeSet → Bool)}
     (h : G.IsDimerGibbs w μ) {F E : Finset G.edgeSet} {ω ω' : G.edgeSet → Bool}
     (hω : G.IsDimerConfiguration ω) (hω' : G.IsDimerConfiguration ω')
@@ -450,9 +471,10 @@ theorem IsDimerGibbs.cylinder {w : G.edgeSet → ℝ} {μ : Measure (G.edgeSet �
       ENNReal.ofReal (G.dimerWeight w F ω) * μ {η | ∀ e ∈ E, η e = ω' e} :=
   h.2.2 F E ω ω' hω hω' hF hE
 
-/-- **The cylinder identities, summed over a completion set.** Let `μ` be dimer Gibbs for a
-positive `w`, `ω` a dimer configuration and `E` a finite set containing every edge sharing a vertex
-with an edge of `F`. Then `w(ω ∩ F) / Z^w_F(ω) · μ[ω]_{E ∖ F} = μ[ω]_E`. -/
+/-- *The cylinder identities, summed over a completion set.* Let {lean}`μ` be dimer Gibbs for a
+positive {lean}`w`, {lean}`ω` a dimer configuration and {lean}`E` a finite set containing every edge
+sharing a vertex with an edge of {lean}`F`. Then
+$`w(\omega \cap F) / Z^w_F(\omega) \cdot \mu[\omega]_{E \setminus F} = \mu[\omega]_E`. -/
 theorem IsDimerGibbs.ofReal_mul_measure_setOf_forall_mem_notMem_eq {w : G.edgeSet → ℝ}
     (hw : ∀ e, 0 < w e) {μ : Measure (G.edgeSet → Bool)} (hμ : G.IsDimerGibbs w μ)
     {F E : Finset G.edgeSet}
@@ -510,7 +532,8 @@ theorem IsDimerGibbs.ofReal_mul_measure_setOf_forall_mem_notMem_eq {w : G.edgeSe
 /-! ### Gauge invariance -/
 
 variable (G) in
-/-- The gauge transform `w(uv) g(u) g(v)` of an edge weight `w` by a vertex function `g`. -/
+/-- The gauge transform $`w(uv) g(u) g(v)` of an edge weight {lean}`w` by a vertex function
+{lean}`g`. -/
 def gaugeWeight (w : G.edgeSet → ℝ) (g : V → ℝ) (e : G.edgeSet) : ℝ :=
   w e * Sym2.mul ((e : Sym2 V).map g)
 
@@ -525,8 +548,9 @@ theorem gaugeWeight_pos {w : G.edgeSet → ℝ} (hw : ∀ e, 0 < w e) {g : V →
   induction e using Sym2.ind with
   | _ u v => exact mul_pos (hw _) (by simpa using mul_pos (hg u) (hg v))
 
-/-- **The gauge factor.** For a dimer configuration, the gauge transform multiplies `w(ω ∩ F)` by
-the product of `g` over the vertices covered by the edges of `F` of value `true`. -/
+/-- *The gauge factor.* For a dimer configuration, the gauge transform multiplies
+$`w(\omega \cap F)` by the product of {lean}`g` over the vertices covered by the edges of {lean}`F`
+of value {name}`true`. -/
 theorem dimerWeight_gaugeWeight [DecidableEq V] (w : G.edgeSet → ℝ) (g : V → ℝ)
     (F : Finset G.edgeSet) {ω : G.edgeSet → Bool} (hω : G.IsDimerConfiguration ω) :
     G.dimerWeight (G.gaugeWeight w g) F ω =
@@ -546,9 +570,10 @@ theorem dimerWeight_gaugeWeight [DecidableEq V] (w : G.edgeSet → ℝ) (g : V �
     obtain ⟨_, _, huniq⟩ := isDimerConfiguration_iff.1 hω v
     exact (huniq e ⟨he.2, hv⟩).trans (huniq e' ⟨he'.2, hv'⟩).symm
 
-/-- For dimer configurations `ω` and `ω' ∈ Ω_F(ω)`, the gauge transform multiplies `w(ω' ∩ F)` by
-the product of `g` over the vertices covered by the edges of `F` of value `true` under `ω`: the
-gauge factor is the same across the completion set. -/
+/-- For dimer configurations {lean}`ω` and $`\omega' \in \Omega_F(\omega)`, the gauge transform
+multiplies $`w(\omega' \cap F)` by the product of {lean}`g` over the vertices covered by the edges
+of {lean}`F` of value {name}`true` under {lean}`ω`: the gauge factor is the same across the
+completion set. -/
 theorem dimerWeight_gaugeWeight_of_mem_dimerCompletionSet [DecidableEq V] (w : G.edgeSet → ℝ)
     (g : V → ℝ) {F : Finset G.edgeSet} {ω ω' : G.edgeSet → Bool}
     (hω : G.IsDimerConfiguration ω) (hω' : ω' ∈ G.dimerCompletionSet F ω) :
@@ -557,8 +582,8 @@ theorem dimerWeight_gaugeWeight_of_mem_dimerCompletionSet [DecidableEq V] (w : G
   rw [mem_dimerCompletionSet] at hω'
   rw [dimerWeight_gaugeWeight w g F hω'.1, dimerCoveredVertices_eq hω'.1 hω hω'.2]
 
-/-- **Gauge invariance of the Boltzmann laws.** For a positive `g`, the gauge transform of the
-weight has the same Boltzmann laws `γ^w_F(· | ω)`. -/
+/-- *Gauge invariance of the Boltzmann laws.* For a positive {lean}`g`, the gauge transform of the
+weight has the same Boltzmann laws $`\gamma^w_F(\cdot | \omega)`. -/
 theorem dimerBoltzmann_gaugeWeight (w : G.edgeSet → ℝ) {g : V → ℝ} (hg : ∀ v, 0 < g v)
     (F : Finset G.edgeSet) (ω : G.edgeSet → Bool) :
     G.dimerBoltzmann (G.gaugeWeight w g) F ω = G.dimerBoltzmann w F ω := by
@@ -581,8 +606,8 @@ theorem dimerBoltzmann_gaugeWeight (w : G.edgeSet → ℝ) {g : V → ℝ} (hg :
   refine Finset.sum_congr rfl fun ω' hω' => ?_
   rw [hweight ω' hω', hZ, mul_div_mul_right _ _ hc.ne']
 
-/-- **Gauge invariance of dimer Gibbs measures.** For a positive `g`, a measure is dimer Gibbs for
-the gauge transform of `w` exactly when it is dimer Gibbs for `w`. -/
+/-- *Gauge invariance of dimer Gibbs measures.* For a positive {lean}`g`, a measure is dimer Gibbs
+for the gauge transform of {lean}`w` exactly when it is dimer Gibbs for {lean}`w`. -/
 theorem isDimerGibbs_gaugeWeight_iff {w : G.edgeSet → ℝ} {g : V → ℝ} (hg : ∀ v, 0 < g v)
     {μ : Measure (G.edgeSet → Bool)} :
     G.IsDimerGibbs (G.gaugeWeight w g) μ ↔ G.IsDimerGibbs w μ := by

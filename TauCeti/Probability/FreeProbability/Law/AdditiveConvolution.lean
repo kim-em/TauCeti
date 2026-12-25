@@ -7,52 +7,60 @@ module
 
 public import TauCeti.Probability.FreeProbability.Law.Realization
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free additive convolution of compactly supported measures
 
-For compactly supported probability measures `μ` and `ν` on `ℝ`, the **free additive
-convolution** `μ ⊞ ν` is the law of `a + b`, where `a` and `b` are freely independent selfadjoint
-elements of a C⋆-algebra with a state, with laws `μ` and `ν`. Such elements exist, as the
-coordinate functions in a reduced free product of commutative C⋆-algebras, and the law of
-`a + b` depends only on `μ` and `ν`, because freeness determines the joint distribution of `a` and
-`b` from their individual moments.
+For compactly supported probability measures $`\mu` and $`\nu` on $`\mathbb{R}`, the *free additive
+convolution* $`\mu \boxplus \nu` is the law of $`a + b`, where $`a` and $`b` are freely independent
+selfadjoint elements of a C⋆-algebra with a state, with laws $`\mu` and $`\nu`. Such elements exist,
+as the coordinate functions in a reduced free product of commutative C⋆-algebras, and the law of
+$`a + b` depends only on $`\mu` and $`\nu`, because freeness determines the joint distribution of
+$`a` and $`b` from their individual moments.
 
-This file defines `μ ⊞ ν` as `MeasureTheory.Measure.freeConv μ ν` and proves the basic laws of
-the operation: it is again a compactly supported probability measure, with support in
-`[α + γ, β + δ]` when `μ` and `ν` are supported in `[α, β]` and `[γ, δ]`; it is commutative and
-associative; the point mass `δ_c` acts as the translation by `c`, so that `δ₀` is the identity;
-and it commutes with dilations and translations. The free convolution powers `μ^{⊞N}` are the
-laws of sums of `N` free copies of `μ`. The characterizing theorem
-`TauCeti.IsFreelyIndependentElements.law_add` computes the law of a sum of two free selfadjoint
-elements in any C⋆-probability space.
+This file defines $`\mu \boxplus \nu` as {forward_lean}`MeasureTheory.Measure.freeConv μ ν` and
+proves the basic laws of the operation: it is again a compactly supported probability measure, with
+support in $`[\alpha + \gamma, \beta + \delta]` when $`\mu` and $`\nu` are supported in
+$`[\alpha, \beta]` and $`[\gamma, \delta]`; it is commutative and associative; the point mass
+$`\delta_c` acts as the translation by $`c`, so that $`\delta_0` is the identity; and it commutes
+with dilations and translations. The free convolution powers $`\mu^{\boxplus N}` are the laws of
+sums of $`N` free copies of $`\mu`. The characterizing theorem
+{forward}`TauCeti.IsFreelyIndependentElements.law_add` computes the law of a sum of two free
+selfadjoint elements in any C⋆-probability space.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.freeConv`: the free additive convolution `μ ⊞ ν`.
-* `TauCeti.IsFreelyIndependentElements.law_add`: `μ_{a + b} = μ_a ⊞ μ_b` for free selfadjoint
-  `a` and `b`.
-* `MeasureTheory.Measure.freeConv_comm`, `MeasureTheory.Measure.freeConv_assoc`: commutativity
-  and associativity.
-* `MeasureTheory.Measure.freeConv_dirac`: `μ ⊞ δ_c` is the translate of `μ` by `c`.
-* `MeasureTheory.Measure.map_freeConv_const_mul`: compatibility with dilations.
-* `MeasureTheory.Measure.support_freeConv_subset_Icc`: the support bound.
-* `MeasureTheory.Measure.freeConvPow`: the free convolution powers `μ^{⊞N}`, with
-  `TauCeti.IsFreelyIndependentElements.law_sum`: the law of a sum of `N` free selfadjoint
-  elements with common law `μ` is `μ^{⊞N}`.
+* {forward}`MeasureTheory.Measure.freeConv`: the free additive convolution $`\mu \boxplus \nu`.
+* {forward}`TauCeti.IsFreelyIndependentElements.law_add`: $`\mu_{a + b} = \mu_a \boxplus \mu_b` for
+  free selfadjoint $`a` and $`b`.
+* {forward}`MeasureTheory.Measure.freeConv_comm`, {forward}`MeasureTheory.Measure.freeConv_assoc`:
+  commutativity and associativity.
+* {forward}`MeasureTheory.Measure.freeConv_dirac`: $`\mu \boxplus \delta_c` is the translate of
+  $`\mu` by $`c`.
+* {forward}`MeasureTheory.Measure.map_freeConv_const_mul`: compatibility with dilations.
+* {forward}`MeasureTheory.Measure.support_freeConv_subset_Icc`: the support bound.
+* {forward}`MeasureTheory.Measure.freeConvPow`: the free convolution powers $`\mu^{\boxplus N}`,
+  with {forward}`TauCeti.IsFreelyIndependentElements.law_sum`: the law of a sum of $`N` free
+  selfadjoint elements with common law $`\mu` is $`\mu^{\boxplus N}`.
 
 ## Implementation notes
 
-`freeConv μ ν` is chosen among the laws of `a + b` over free realizations of `μ` and `ν` on
-C⋆-algebras in `Type`. When `μ` or `ν` is not a compactly supported probability measure there is
-no such realization, and `freeConv μ ν = 0` by convention (`freeConv_of_not`, with the one-sided
-forms `freeConv_of_not_left` and `freeConv_of_not_right`). No notation is introduced, since `⊞`
-already denotes biproducts in Mathlib.
+{forward_lean (ns := MeasureTheory.Measure)}`freeConv μ ν` is chosen among the laws of $`a + b` over
+free realizations of $`\mu` and $`\nu` on C⋆-algebras in {lean}`Type`. When $`\mu` or $`\nu` is not
+a compactly supported probability measure there is no such realization, and
+{forward_lean (ns := MeasureTheory.Measure)}`freeConv μ ν = 0` by convention
+({forward (full := MeasureTheory.Measure.freeConv_of_not)}`freeConv_of_not`, with the one-sided
+forms {forward (full := MeasureTheory.Measure.freeConv_of_not_left)}`freeConv_of_not_left` and
+{forward (full := MeasureTheory.Measure.freeConv_of_not_right)}`freeConv_of_not_right`). No notation
+is introduced, since $`\boxplus` already denotes biproducts in Mathlib.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 12.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §3.1.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 12.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §3.1.
 -/
 
 public section
@@ -65,12 +73,13 @@ open scoped ComplexOrder
 namespace MeasureTheory.Measure
 
 open Classical in
-/-- The **free additive convolution** `μ ⊞ ν` of compactly supported probability measures `μ`
-and `ν` on `ℝ`: the law `μ_{a + b}` of the sum of freely independent selfadjoint elements `a` and
-`b` of a C⋆-algebra with a state, with laws `μ_a = μ` and `μ_b = ν`. Such elements exist
-(`TauCeti.exists_isFreelyIndependentElements_law_eq`), and `μ_{a + b}` does not depend on their
-choice (`TauCeti.IsFreelyIndependentElements.law_add`). If `μ` or `ν` is not a compactly
-supported probability measure, `freeConv μ ν = 0` (`freeConv_of_not`). -/
+/-- The *free additive convolution* $`\mu \boxplus \nu` of compactly supported probability measures
+{lean}`μ` and {lean}`ν` on $`\mathbb{R}`: the law $`\mu_{a + b}` of the sum of freely independent
+selfadjoint elements $`a` and $`b` of a C⋆-algebra with a state, with laws $`\mu_a = \mu` and
+$`\mu_b = \nu`. Such elements exist ({name}`TauCeti.exists_isFreelyIndependentElements_law_eq`), and
+$`\mu_{a + b}` does not depend on their choice
+({forward}`TauCeti.IsFreelyIndependentElements.law_add`). If {lean}`μ` or {lean}`ν` is not a
+compactly supported probability measure, {lean}`freeConv μ ν = 0` ({forward}`freeConv_of_not`). -/
 def freeConv (μ ν : Measure ℝ) : Measure ℝ :=
   if h : ∃ ρ : Measure ℝ, ∃ (A : Type) (_ : CStarAlgebra A) (_ : PartialOrder A)
       (_ : StarOrderedRing A) (φ : A →ₚ[ℂ] ℂ) (a : Fin 2 → A), φ 1 = 1 ∧
@@ -79,8 +88,8 @@ def freeConv (μ ν : Measure ℝ) : Measure ℝ :=
     h.choose
   else 0
 
-/-- The law of the sum of a free pair of selfadjoint elements is the free convolution of their
-laws. This is `TauCeti.IsFreelyIndependentElements.law_add` for the family `a` itself. -/
+/-- The law of the sum of a free pair of selfadjoint elements is the free convolution of their laws.
+This is {forward}`TauCeti.IsFreelyIndependentElements.law_add` for the family {lean}`a` itself. -/
 private theorem freeConv_law_law {A : Type*} [CStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] {φ : A →ₚ[ℂ] ℂ} (hφ : φ 1 = 1) {a : Fin 2 → A}
     (ha : ∀ i, IsSelfAdjoint (a i)) (h : IsFreelyIndependentElements φ.toLinearMap a) :
@@ -112,9 +121,9 @@ end MeasureTheory.Measure
 
 namespace TauCeti.IsFreelyIndependentElements
 
-/-- **The law of a sum of free elements is the free convolution of their laws.** If `c i` and
-`c j`, for `i ≠ j`, are selfadjoint members of a freely independent family for a state `φ` on a
-C⋆-algebra, then `μ_{c i + c j} = μ_{c i} ⊞ μ_{c j}`. -/
+/-- *The law of a sum of free elements is the free convolution of their laws.* If {lean}`c i` and
+{lean}`c j`, for $`i \ne j`, are selfadjoint members of a freely independent family for a state
+{lean}`φ` on a C⋆-algebra, then $`\mu_{c(i) + c(j)} = \mu_{c(i)} \boxplus \mu_{c(j)}`. -/
 theorem law_add {ι A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
     {φ : A →ₚ[ℂ] ℂ} {c : ι → A} (h : IsFreelyIndependentElements φ.toLinearMap c) (hφ : φ 1 = 1)
     {i j : ι} (hij : i ≠ j) (hi : IsSelfAdjoint (c i)) (hj : IsSelfAdjoint (c j)) :
@@ -145,8 +154,8 @@ private theorem exists_pair (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsP
     exists_isFreelyIndependentElements_law_eq ![μ, ν] (Fin.forall_fin_two.2 ⟨hμ, hν⟩)
   exact ⟨A, _, _, _, φ, a, hφ, ha, hfree, hlaw 0, hlaw 1, hspec 0, hspec 1⟩
 
-/-- `freeConv μ ν` is the zero measure unless `μ` and `ν` are both compactly supported
-probability measures. -/
+/-- {lean}`freeConv μ ν` is the zero measure unless {lean}`μ` and {lean}`ν` are both compactly
+supported probability measures. -/
 theorem freeConv_of_not {μ ν : Measure ℝ}
     (h : ¬(IsProbabilityMeasure μ ∧ IsCompact μ.support ∧ IsProbabilityMeasure ν ∧
       IsCompact ν.support)) :
@@ -156,13 +165,13 @@ theorem freeConv_of_not {μ ν : Measure ℝ}
   exact h ⟨isProbabilityMeasure_law φ hφ (ha 0), isCompact_support_law φ (a 0),
     isProbabilityMeasure_law φ hφ (ha 1), isCompact_support_law φ (a 1)⟩
 
-/-- `freeConv μ ν` is the zero measure unless `μ` is a compactly supported probability
+/-- {lean}`freeConv μ ν` is the zero measure unless {lean}`μ` is a compactly supported probability
 measure. -/
 theorem freeConv_of_not_left {μ ν : Measure ℝ}
     (h : ¬(IsProbabilityMeasure μ ∧ IsCompact μ.support)) : μ.freeConv ν = 0 :=
   freeConv_of_not fun ⟨h1, h2, _⟩ => h ⟨h1, h2⟩
 
-/-- `freeConv μ ν` is the zero measure unless `ν` is a compactly supported probability
+/-- {lean}`freeConv μ ν` is the zero measure unless {lean}`ν` is a compactly supported probability
 measure. -/
 theorem freeConv_of_not_right {μ ν : Measure ℝ}
     (h : ¬(IsProbabilityMeasure ν ∧ IsCompact ν.support)) : μ.freeConv ν = 0 :=
@@ -197,8 +206,9 @@ theorem isCompact_support_freeConv (μ ν : Measure ℝ) : IsCompact (μ.freeCon
     exact isCompact_support_law φ _
   · simp [freeConv_of_not h]
 
-/-- **Support bound.** If `μ` is supported in `[α, β]` and `ν` in `[γ, δ]`, then `μ ⊞ ν` is
-supported in `[α + γ, β + δ]`. -/
+/-- *Support bound.* If {lean}`μ` is supported in $`[\alpha, \beta]` and {lean}`ν` in
+$`[\gamma, \delta]`, then $`\mu \boxplus \nu` is supported in $`[\alpha + \gamma, \beta + \delta]`.
+-/
 theorem support_freeConv_subset_Icc {μ ν : Measure ℝ} {α β γ δ : ℝ}
     (hμ : μ.support ⊆ Set.Icc α β) (hν : ν.support ⊆ Set.Icc γ δ) :
     (μ.freeConv ν).support ⊆ Set.Icc (α + γ) (β + δ) := by
@@ -278,7 +288,7 @@ theorem freeConv_assoc (μ ν ρ : Measure ℝ) :
   have h2 : law φ (a 2) = ρ := hlaw 2
   rw [← h0, ← h1, ← h2, ← h01, ← h12, ← hl', ← hr', add_assoc]
 
-/-- The free convolution with a point mass `δ_c` is the translation by `c`. -/
+/-- The free convolution with a point mass $`\delta_c` is the translation by {lean}`c`. -/
 theorem freeConv_dirac (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : IsCompact μ.support)
     (c : ℝ) : μ.freeConv (dirac c) = μ.map (· + c) := by
   obtain ⟨A, _, _, _, φ, a, hφ, ha, -, hlaw, -⟩ :=
@@ -294,20 +304,22 @@ theorem freeConv_dirac (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : IsCom
   simpa [hlaw, law_algebraMap φ hφ, htrans] using
     (hfree.law_add hφ (by decide : (0 : Fin 2) ≠ 1) (ha ()) hc).symm
 
-/-- The free convolution of a point mass `δ_c` with `μ` is the translation of `μ` by `c`. -/
+/-- The free convolution of a point mass $`\delta_c` with {lean}`μ` is the translation of {lean}`μ`
+by {lean}`c`. -/
 theorem dirac_freeConv (c : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : IsCompact μ.support) : (dirac c).freeConv μ = μ.map (c + ·) := by
   rw [freeConv_comm, freeConv_dirac μ hμ c]
   simp_rw [add_comm _ c]
 
-/-- `δ₀` is a right identity for free convolution of compactly supported probability
+/-- $`\delta_0` is a right identity for free convolution of compactly supported probability
 measures. -/
 @[simp]
 theorem freeConv_dirac_zero (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) :
     μ.freeConv (dirac 0) = μ := by
   simp [freeConv_dirac μ hμ 0]
 
-/-- `δ₀` is a left identity for free convolution of compactly supported probability measures. -/
+/-- $`\delta_0` is a left identity for free convolution of compactly supported probability measures.
+-/
 @[simp]
 theorem dirac_zero_freeConv (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : IsCompact μ.support) :
     (dirac 0).freeConv μ = μ := by
@@ -318,7 +330,9 @@ theorem dirac_zero_freeConv (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : 
 theorem dirac_freeConv_dirac (x y : ℝ) : (dirac x).freeConv (dirac y) = dirac (x + y) := by
   rw [freeConv_dirac _ (isCompact_support_dirac x) y, map_dirac' (measurable_add_const y)]
 
-/-- Free convolution commutes with dilations: `(μ ⊞ ν) ∘ (r ·)⁻¹ = μ ∘ (r ·)⁻¹ ⊞ ν ∘ (r ·)⁻¹`. -/
+/-- Free convolution commutes with dilations:
+$`(\mu \boxplus \nu) \circ (r\,\cdot)^{-1} = \mu \circ (r\,\cdot)^{-1} \boxplus \nu \circ (r\,\cdot)^{-1}`.
+-/
 theorem map_freeConv_const_mul (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : IsCompact μ.support) (hν : IsCompact ν.support) (r : ℝ) :
     (μ.freeConv ν).map (r * ·) = (μ.map (r * ·)).freeConv (ν.map (r * ·)) := by
@@ -331,8 +345,8 @@ theorem map_freeConv_const_mul (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [
     ← hrfree.law_add hφ (by decide : (0 : Fin 2) ≠ 1) (hra 0) (hra 1), ← smul_add]
   exact (law_smul φ ((ha 0).add (ha 1)) r).symm
 
-/-- Free convolution commutes with translations: translating `μ ⊞ ν` by `c` is the free
-convolution of the translate of `μ` with `ν`. -/
+/-- Free convolution commutes with translations: translating $`\mu \boxplus \nu` by {lean}`c` is the
+free convolution of the translate of {lean}`μ` with {lean}`ν`. -/
 theorem map_freeConv_add_const (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hμ : IsCompact μ.support) (hν : IsCompact ν.support) (c : ℝ) :
     (μ.freeConv ν).map (· + c) = (μ.map (· + c)).freeConv ν := by
@@ -342,20 +356,21 @@ theorem map_freeConv_add_const (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
 
 /-! ### Free convolution powers -/
 
-/-- The **free convolution power** `μ^{⊞N}` of a measure `μ` on `ℝ`: the point mass `δ₀` for
-`N = 0`, and `μ^{⊞N} ⊞ μ` for `N + 1`. For a compactly supported probability measure `μ` it is
-the law of the sum of `N` freely independent selfadjoint elements with law `μ`
-(`TauCeti.IsFreelyIndependentElements.law_sum`). -/
+/-- The *free convolution power* $`\mu^{\boxplus N}` of a measure {lean}`μ` on $`\mathbb{R}`: the
+point mass $`\delta_0` for $`N = 0`, and $`\mu^{\boxplus N} \boxplus \mu` for $`N + 1`. For a
+compactly supported probability measure {lean}`μ` it is the law of the sum of $`N` freely
+independent selfadjoint elements with law {lean}`μ`
+({forward}`TauCeti.IsFreelyIndependentElements.law_sum`). -/
 def freeConvPow (μ : Measure ℝ) : ℕ → Measure ℝ
   | 0 => dirac 0
   | N + 1 => (freeConvPow μ N).freeConv μ
 
-/-- The free convolution power `μ^{⊞0}` is the point mass `δ₀`. -/
+/-- The free convolution power $`\mu^{\boxplus 0}` is the point mass $`\delta_0`. -/
 @[simp]
 theorem freeConvPow_zero (μ : Measure ℝ) : μ.freeConvPow 0 = dirac 0 := by
   rw [freeConvPow]
 
-/-- The free convolution power `μ^{⊞(N + 1)}` is `μ^{⊞N} ⊞ μ`. -/
+/-- The free convolution power $`\mu^{\boxplus (N + 1)}` is $`\mu^{\boxplus N} \boxplus \mu`. -/
 theorem freeConvPow_succ (μ : Measure ℝ) (N : ℕ) :
     μ.freeConvPow (N + 1) = (μ.freeConvPow N).freeConv μ := by
   rw [freeConvPow]
@@ -390,7 +405,8 @@ theorem freeConvPow_one {μ : Measure ℝ} [IsProbabilityMeasure μ] (hμ : IsCo
     μ.freeConvPow 1 = μ := by
   rw [freeConvPow_succ, freeConvPow_zero, dirac_zero_freeConv μ hμ]
 
-/-- The free convolution powers of a point mass are point masses: `δ_c^{⊞N} = δ_{N c}`. -/
+/-- The free convolution powers of a point mass are point masses:
+$`\delta_c^{\boxplus N} = \delta_{N c}`. -/
 @[simp]
 theorem freeConvPow_dirac (c : ℝ) (N : ℕ) : (dirac c).freeConvPow N = dirac (N * c) := by
   induction N with
@@ -402,8 +418,10 @@ theorem freeConvPow_dirac (c : ℝ) (N : ℕ) : (dirac c).freeConvPow N = dirac 
 theorem zero_freeConvPow_succ (N : ℕ) : (0 : Measure ℝ).freeConvPow (N + 1) = 0 := by
   rw [freeConvPow_succ, freeConv_zero]
 
-/-- Free convolution powers add exponents: `μ^{⊞(M + N)} = μ^{⊞M} ⊞ μ^{⊞N}`. When `μ` is not a
-compactly supported probability measure, both sides are `δ₀` for `M + N = 0` and `0` otherwise. -/
+/-- Free convolution powers add exponents:
+$`\mu^{\boxplus (M + N)} = \mu^{\boxplus M} \boxplus \mu^{\boxplus N}`. When {lean}`μ` is not a
+compactly supported probability measure, both sides are $`\delta_0` for $`M + N = 0` and $`0`
+otherwise. -/
 theorem freeConvPow_add (μ : Measure ℝ) (M N : ℕ) :
     μ.freeConvPow (M + N) = (μ.freeConvPow M).freeConv (μ.freeConvPow N) := by
   induction N with
@@ -425,9 +443,10 @@ namespace TauCeti.IsFreelyIndependentElements
 
 open Finset
 
-/-- **The law of a sum of identically distributed free elements is a free convolution power.**
-If the members `c i`, `i ∈ T`, of a freely independent family for a state `φ` on a C⋆-algebra are
-selfadjoint with common law `μ`, then `μ_{∑ i ∈ T, c i} = μ^{⊞#T}`. -/
+/-- *The law of a sum of identically distributed free elements is a free convolution power.* If the
+members $`c(i)`, $`i \in T`, of a freely independent family for a state {lean}`φ` on a C⋆-algebra
+are selfadjoint with common law {lean}`μ`, then $`\mu_{\sum_{i \in T} c(i)} = \mu^{\boxplus \# T}`.
+-/
 theorem law_sum {ι A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
     {φ : A →ₚ[ℂ] ℂ} {c : ι → A} (h : IsFreelyIndependentElements φ.toLinearMap c) (hφ : φ 1 = 1)
     {μ : Measure ℝ} {T : Finset ι} (hc : ∀ i ∈ T, IsSelfAdjoint (c i))

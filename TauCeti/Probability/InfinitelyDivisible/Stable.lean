@@ -14,46 +14,50 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Cauchy.Basic
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Sum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable laws
 
-A probability law `μ` on `ℝ` is *stable* (`TauCeti.IsStableLaw`) when it is not degenerate and,
-for every `n ≥ 1`, the sum of `n` independent draws from `μ` has the law of `a X + b` for some
-`a > 0` and `b`, where `X` has law `μ`. It is *stable with index `α`*
-(`TauCeti.IsStableLawWithIndex`) when one can take `a = n ^ (1 / α)`.
+A probability law $`\mu` on $`\mathbb{R}` is _stable_ ({forward}`TauCeti.IsStableLaw`) when it is
+not degenerate and, for every $`n \ge 1`, the sum of $`n` independent draws from $`\mu` has the law
+of $`a X + b` for some $`a > 0` and $`b`, where $`X` has law $`\mu`. It is _stable with index
+$`\alpha`_ ({forward}`TauCeti.IsStableLawWithIndex`) when one can take $`a = n^{1 / \alpha}`.
 
-A stable law is infinitely divisible: if `X₁ + ⋯ + Xₙ` has the law of `a X + b`, then `n`
-independent copies of `(X - b / n) / a` sum to a variable with the law of `X`.
+A stable law is infinitely divisible: if $`X_1 + \cdots + X_n` has the law of $`a X + b`, then $`n`
+independent copies of $`(X - b / n) / a` sum to a variable with the law of $`X`.
 
-In terms of the characteristic function `φ` of `μ`, the stability relation for `n`, `a`, `b`
-reads `φ(t) ^ n = exp (i b t) φ(a t)`. With it, a nondegenerate normal law is stable with index
-`2` and a nondegenerate Cauchy law is stable with index `1`.
+In terms of the characteristic function $`\varphi` of $`\mu`, the stability relation for $`n`, $`a`,
+$`b` reads $`\varphi(t)^n = \exp (i b t) \varphi(a t)`. With it, a nondegenerate normal law is
+stable with index $`2` and a nondegenerate Cauchy law is stable with index $`1`.
 
 ## Main definitions
 
-* `TauCeti.IsStableLaw μ`: `μ` is a stable law on `ℝ`.
-* `TauCeti.IsStableLawWithIndex α μ`: `μ` is a stable law on `ℝ` with index `α`.
+* {forward_lean}`TauCeti.IsStableLaw μ`: $`\mu` is a stable law on $`\mathbb{R}`.
+* {forward_lean}`TauCeti.IsStableLawWithIndex α μ`: $`\mu` is a stable law on $`\mathbb{R}` with
+  index $`\alpha`.
 
 ## Main results
 
-* `TauCeti.IsStableLaw.isInfinitelyDivisible`: a stable law is infinitely divisible.
-* `TauCeti.IsStableLawWithIndex.isStableLaw`: a law that is stable with an index is stable.
-* `TauCeti.iidSumLaw_eq_map_mul_add_iff_charFun`, `TauCeti.isStableLaw_iff_charFun`,
-  `TauCeti.isStableLawWithIndex_iff_charFun`: the stability relation in terms of the
-  characteristic function.
-* `TauCeti.not_isDegenerate_iidSumLaw`: the sum of `k ≥ 1` independent draws from a
+* {forward}`TauCeti.IsStableLaw.isInfinitelyDivisible`: a stable law is infinitely divisible.
+* {forward}`TauCeti.IsStableLawWithIndex.isStableLaw`: a law that is stable with an index is stable.
+* {forward}`TauCeti.iidSumLaw_eq_map_mul_add_iff_charFun`,
+  {forward}`TauCeti.isStableLaw_iff_charFun`, {forward}`TauCeti.isStableLawWithIndex_iff_charFun`:
+  the stability relation in terms of the characteristic function.
+* {forward}`TauCeti.not_isDegenerate_iidSumLaw`: the sum of $`k \ge 1` independent draws from a
   nondegenerate law is nondegenerate.
-* `TauCeti.isStableLawWithIndex_two_gaussianReal`: a normal law with nonzero variance is stable
-  with index `2`.
-* `TauCeti.isStableLawWithIndex_one_cauchyMeasure`: a Cauchy law with nonzero scale is stable
-  with index `1`.
+* {forward}`TauCeti.isStableLawWithIndex_two_gaussianReal`: a normal law with nonzero variance is
+  stable with index $`2`.
+* {forward}`TauCeti.isStableLawWithIndex_one_cauchyMeasure`: a Cauchy law with nonzero scale is
+  stable with index $`1`.
 
 ## References
 
-* A. Klenke, *Probability Theory: A Comprehensive Course*, 3rd ed., Universitext, Springer,
+* A. Klenke, _Probability Theory: A Comprehensive Course_, 3rd ed., Universitext, Springer,
   2020, Definition 16.20, pp. 382–383.
-* V. V. Petrov, *Sums of Independent Random Variables*, Ergebnisse der Mathematik 82, Springer,
+* V. V. Petrov, _Sums of Independent Random Variables_, Ergebnisse der Mathematik 82, Springer,
   1975, Chapter IV.
 -/
 
@@ -71,9 +75,9 @@ variable {μ : Measure ℝ} {α : ℝ}
 
 /-! ### Stable laws -/
 
-/-- A law on `ℝ` is **stable** (in the broad sense) when it is a nondegenerate probability law
-and, for every `n ≥ 1`, the sum of `n` independent draws from it has the law of `a X + b` for
-some `a > 0` and `b`. -/
+/-- A law on $`\mathbb{R}` is *stable* (in the broad sense) when it is a nondegenerate probability
+law and, for every $`n \ge 1`, the sum of $`n` independent draws from it has the law of $`a X + b`
+for some $`a > 0` and $`b`. -/
 def IsStableLaw (μ : Measure ℝ) : Prop :=
   IsProbabilityMeasure μ ∧ ¬ IsDegenerate μ ∧
     ∀ n : ℕ, 0 < n → ∃ a > 0, ∃ b : ℝ, iidSumLaw μ n = μ.map fun x ↦ a * x + b
@@ -91,14 +95,15 @@ theorem IsStableLaw.isProbabilityMeasure (h : IsStableLaw μ) : IsProbabilityMea
 theorem IsStableLaw.not_isDegenerate (h : IsStableLaw μ) : ¬ IsDegenerate μ :=
   h.2.1
 
-/-- The stability relation: for `n ≥ 1`, the sum of `n` independent draws from a stable law `μ`
-has the law of `a X + b` for some `a > 0` and `b`. -/
+/-- The stability relation: for $`n \ge 1`, the sum of {lean}`n` independent draws from a stable law
+{lean}`μ` has the law of $`a X + b` for some $`a > 0` and $`b`. -/
 theorem IsStableLaw.exists_iidSumLaw_eq_map (h : IsStableLaw μ) {n : ℕ} (hn : 0 < n) :
     ∃ a > 0, ∃ b : ℝ, iidSumLaw μ n = μ.map fun x ↦ a * x + b :=
   h.2.2 n hn
 
-/-- **A stable law is infinitely divisible**: if the sum of `n` independent draws from `μ` has
-the law of `a X + b` with `a > 0`, then the law of `(X - b / n) / a` is an `n`-th root of `μ`. -/
+/-- *A stable law is infinitely divisible*: if the sum of $`n` independent draws from {lean}`μ` has
+the law of $`a X + b` with $`a > 0`, then the law of $`(X - b / n) / a` is an $`n`-th root of
+{lean}`μ`. -/
 theorem IsStableLaw.isInfinitelyDivisible (h : IsStableLaw μ) : IsInfinitelyDivisible μ := by
   have := h.isProbabilityMeasure
   refine isInfinitelyDivisible_iff.2 ⟨h.isProbabilityMeasure, fun n hn ↦ ?_⟩
@@ -114,10 +119,10 @@ theorem IsStableLaw.isInfinitelyDivisible (h : IsStableLaw μ) : IsInfinitelyDiv
 
 /-! ### Stable laws with an index -/
 
-/-- A law on `ℝ` is **stable with index `α`** when it is a nondegenerate probability law and,
-for every `n ≥ 1`, the sum of `n` independent draws from it has the law of `n ^ (1 / α) X + b`
-for some `b`. The definition is stated for every real `α`; for `α = 0` the factor is
-`n ^ 0 = 1`. -/
+/-- A law on $`\mathbb{R}` is *stable with index {lean}`α`* when it is a nondegenerate probability
+law and, for every $`n \ge 1`, the sum of $`n` independent draws from it has the law of
+$`n^{1 / \alpha} X + b` for some $`b`. The definition is stated for every real {lean}`α`; for
+$`\alpha = 0` the factor is $`n^0 = 1`. -/
 def IsStableLawWithIndex (α : ℝ) (μ : Measure ℝ) : Prop :=
   IsProbabilityMeasure μ ∧ ¬ IsDegenerate μ ∧
     ∀ n : ℕ, 0 < n → ∃ b : ℝ, iidSumLaw μ n = μ.map fun x ↦ (n : ℝ) ^ α⁻¹ * x + b
@@ -137,22 +142,22 @@ theorem IsStableLawWithIndex.not_isDegenerate (h : IsStableLawWithIndex α μ) :
     ¬ IsDegenerate μ :=
   h.2.1
 
-/-- The stability relation with index `α`: for `n ≥ 1`, the sum of `n` independent draws from
-`μ` has the law of `n ^ (1 / α) X + b` for some `b`. -/
+/-- The stability relation with index {lean}`α`: for $`n \ge 1`, the sum of {lean}`n` independent
+draws from {lean}`μ` has the law of $`n^{1 / \alpha} X + b` for some $`b`. -/
 theorem IsStableLawWithIndex.exists_iidSumLaw_eq_map (h : IsStableLawWithIndex α μ) {n : ℕ}
     (hn : 0 < n) : ∃ b : ℝ, iidSumLaw μ n = μ.map fun x ↦ (n : ℝ) ^ α⁻¹ * x + b :=
   h.2.2 n hn
 
-/-- A law that is stable with index `α` is stable, with the factors `a = n ^ (1 / α)`. -/
+/-- A law that is stable with index {lean}`α` is stable, with the factors $`a = n^{1 / \alpha}`. -/
 theorem IsStableLawWithIndex.isStableLaw (h : IsStableLawWithIndex α μ) : IsStableLaw μ :=
   ⟨h.isProbabilityMeasure, h.not_isDegenerate, fun _ hn ↦
     ⟨_, Real.rpow_pos_of_pos (Nat.cast_pos.2 hn) _, h.exists_iidSumLaw_eq_map hn⟩⟩
 
 /-! ### The stability relation for characteristic functions -/
 
-/-- For a finite measure `μ` on `ℝ`, the sum of `n` independent draws from `μ` has the law of
-`a X + b` exactly when the characteristic function `φ` of `μ` satisfies
-`φ(t) ^ n = exp (i b t) φ(a t)` for all `t`. -/
+/-- For a finite measure {lean}`μ` on $`\mathbb{R}`, the sum of {lean}`n` independent draws from
+{lean}`μ` has the law of $`a X + b` exactly when the characteristic function $`\varphi` of {lean}`μ`
+satisfies $`\varphi(t)^n = \exp (i b t) \varphi(a t)` for all $`t`. -/
 theorem iidSumLaw_eq_map_mul_add_iff_charFun (μ : Measure ℝ) [IsFiniteMeasure μ] (n : ℕ)
     (a b : ℝ) :
     (iidSumLaw μ n = μ.map fun x ↦ a * x + b) ↔
@@ -163,9 +168,9 @@ theorem iidSumLaw_eq_map_mul_add_iff_charFun (μ : Measure ℝ) [IsFiniteMeasure
   · rw [← charFun_iidSumLaw, h, Probability.charFun_map_affine]
   · rw [charFun_iidSumLaw, h, Probability.charFun_map_affine]
 
-/-- A law on `ℝ` is stable exactly when it is a nondegenerate probability law whose
-characteristic function `φ` satisfies, for every `n ≥ 1`, `φ(t) ^ n = exp (i b t) φ(a t)` for
-some `a > 0` and `b`. -/
+/-- A law on $`\mathbb{R}` is stable exactly when it is a nondegenerate probability law whose
+characteristic function $`\varphi` satisfies, for every $`n \ge 1`,
+$`\varphi(t)^n = \exp (i b t) \varphi(a t)` for some $`a > 0` and $`b`. -/
 theorem isStableLaw_iff_charFun :
     IsStableLaw μ ↔ IsProbabilityMeasure μ ∧ ¬ IsDegenerate μ ∧
       ∀ n : ℕ, 0 < n → ∃ a > 0, ∃ b : ℝ,
@@ -173,9 +178,9 @@ theorem isStableLaw_iff_charFun :
   refine and_congr_right fun _ ↦ ?_
   simp_rw [iidSumLaw_eq_map_mul_add_iff_charFun]
 
-/-- A law on `ℝ` is stable with index `α` exactly when it is a nondegenerate probability law
-whose characteristic function `φ` satisfies, for every `n ≥ 1`,
-`φ(t) ^ n = exp (i b t) φ(n ^ (1 / α) t)` for some `b`. -/
+/-- A law on $`\mathbb{R}` is stable with index {lean}`α` exactly when it is a nondegenerate
+probability law whose characteristic function $`\varphi` satisfies, for every $`n \ge 1`,
+$`\varphi(t)^n = \exp (i b t) \varphi(n^{1 / \alpha} t)` for some $`b`. -/
 theorem isStableLawWithIndex_iff_charFun :
     IsStableLawWithIndex α μ ↔ IsProbabilityMeasure μ ∧ ¬ IsDegenerate μ ∧
       ∀ n : ℕ, 0 < n → ∃ b : ℝ,
@@ -183,8 +188,8 @@ theorem isStableLawWithIndex_iff_charFun :
   refine and_congr_right fun _ ↦ ?_
   simp_rw [iidSumLaw_eq_map_mul_add_iff_charFun]
 
-/-- The sum of `k ≥ 1` independent draws from a nondegenerate σ-finite measure on `ℝ` is
-nondegenerate. -/
+/-- The sum of $`k \ge 1` independent draws from a nondegenerate σ-finite measure on $`\mathbb{R}`
+is nondegenerate. -/
 theorem not_isDegenerate_iidSumLaw [SigmaFinite μ] (hμ : ¬ IsDegenerate μ) {k : ℕ} (hk : 0 < k) :
     ¬ IsDegenerate (iidSumLaw μ k) := by
   refine fun h ↦ hμ (isDegenerate_of_forall_norm_charFun_eq_one μ fun t ↦ ?_)
@@ -193,8 +198,9 @@ theorem not_isDegenerate_iidSumLaw [SigmaFinite μ] (hμ : ¬ IsDegenerate μ) {
 
 /-! ### Examples -/
 
-/-- A normal law with nonzero variance is stable with index `2`: its characteristic function
-`φ(t) = exp (i m t - v t² / 2)` satisfies `φ(t) ^ n = exp (i (n - √n) m t) φ(√n t)`. -/
+/-- A normal law with nonzero variance is stable with index $`2`: its characteristic function
+$`\varphi(t) = \exp(i(m, t) - v(t^2) / 2)` satisfies
+$`\varphi(t)^n = \exp (i (n - \sqrt{n}) m t) \varphi(\sqrt{n} t)`. -/
 theorem isStableLawWithIndex_two_gaussianReal (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     IsStableLawWithIndex 2 (gaussianReal m v) := by
   refine isStableLawWithIndex_iff.2 ⟨inferInstance, fun h ↦ ?_, fun n _ ↦
@@ -213,8 +219,8 @@ theorem isStableLawWithIndex_two_gaussianReal (m : ℝ) {v : ℝ≥0} (hv : v �
     · ext
       simp [hsq]
 
-/-- A Cauchy law with nonzero scale is stable with index `1`: its characteristic function
-`φ(t) = exp (i x₀ t - γ |t|)` satisfies `φ(t) ^ n = φ(n t)`. -/
+/-- A Cauchy law with nonzero scale is stable with index $`1`: its characteristic function
+$`\varphi(t) = \exp (i x_0 t - \gamma |t|)` satisfies $`\varphi(t)^n = \varphi(n t)`. -/
 theorem isStableLawWithIndex_one_cauchyMeasure (x₀ : ℝ) {γ : ℝ≥0} (hγ : γ ≠ 0) :
     IsStableLawWithIndex 1 (cauchyMeasure x₀ γ) := by
   refine isStableLawWithIndex_iff_charFun.2 ⟨inferInstance, fun h ↦ ?_, fun n _ ↦ ⟨0, fun t ↦ ?_⟩⟩

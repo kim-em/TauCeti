@@ -13,48 +13,52 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.ParametricFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistent reference demand
 
-A reference demand `D(x, y)` for an asset, as a function of its spot price `x > 0` and of the
-income `y > 0` of the reference traders, is *consistent* with exponent `γ`
-(`TauCeti.Finance.IsConsistentDemand`) if its partial derivatives satisfy
+A reference demand $`D(x, y)` for an asset, as a function of its spot price $`x > 0` and of the
+income $`y > 0` of the reference traders, is _consistent_ with exponent $`\gamma`
+({forward}`TauCeti.Finance.IsConsistentDemand`) if its partial derivatives satisfy
 
-`D_y / D_x = -γ x / y`
+$`D_y / D_x = -\gamma x / y`
 
-throughout the open positive quadrant. In the feedback model of Sircar and Papanicolaou this is
-the coefficient condition under which, without program trading, an income with percentage
-volatility `η` induces through market clearing an asset price with the constant percentage
-volatility `γ η` of the Black–Scholes model. This file treats only the analytic condition on `D`;
-no asset, income process or clearing equilibrium is constructed.
+throughout the open positive quadrant. In the feedback model of Sircar and Papanicolaou this is the
+coefficient condition under which, without program trading, an income with percentage volatility
+$`\eta` induces through market clearing an asset price with the constant percentage volatility
+$`\gamma \eta` of the Black–Scholes model. This file treats only the analytic condition on $`D`; no
+asset, income process or clearing equilibrium is constructed.
 
-The prototype is a demand `U (y ^ γ / x)` that depends on spot and income only through the
-invariant coordinate `y ^ γ / x` (`TauCeti.Finance.consistentDemand`), the linear demand
-`d₀ y ^ γ / x` being the case `U z = d₀ z`. The main result is that these are all consistent
-demands: for jointly `C¹` demand with negative spot derivative, the ratio identity holds on the
-quadrant if and only if `D = U (y ^ γ / x)` there for a `C¹` profile `U` with `U' > 0` on
-`(0, ∞)` (`TauCeti.Finance.isConsistentDemand_iff_exists_profile`).
+The prototype is a demand $`U (y^{\gamma} / x)` that depends on spot and income only through the
+invariant coordinate $`y^{\gamma} / x` ({forward}`TauCeti.Finance.consistentDemand`), the linear
+demand $`d_0 y^{\gamma} / x` being the case $`U z = d_0 z`. The main result is that these are all
+consistent demands: for jointly $`C^1` demand with negative spot derivative, the ratio identity
+holds on the quadrant if and only if $`D = U (y^{\gamma} / x)` there for a $`C^1` profile $`U` with
+$`U' > 0` on $`(0, \infty)` ({forward}`TauCeti.Finance.isConsistentDemand_iff_exists_profile`).
 
-* Away from zeros of `D_x`, the ratio identity is the first-order equation
-  `γ x D_x + y D_y = 0` (`TauCeti.Finance.isConsistentDemand_iff_of_deriv_ne_zero`), which says
-  that `D` is constant along the scaling orbits `s ↦ (c s ^ γ, s)` of the vector field
-  `γ x ∂_x + y ∂_y`. Each orbit meets the line `y = 1` exactly once, at spot `x / y ^ γ`, so a
-  differentiable solution is `D x y = D (x / y ^ γ) 1`, that is, `D = U (y ^ γ / x)` with profile
-  `U z = D z⁻¹ 1` (`TauCeti.Finance.eq_consistentDemand_of_scaling`). This holds for every real
-  `γ`; the profile on the line `x = 1` is `z ↦ D 1 (z ^ γ⁻¹)` when `γ ≠ 0`
-  (`TauCeti.Finance.consistentDemand_one_rpow_inv`).
-* The profile has derivative `U'(z) = -D_x(z⁻¹, 1) / z²`
-  (`TauCeti.Finance.hasDerivAt_profile_inv_one`), so negative spot derivative gives `U' > 0`;
-  strict monotonicity of `D` in spot alone would not give this derivative bound.
-* Conversely, every profile with nonvanishing derivative on `(0, ∞)` gives a consistent demand
-  (`TauCeti.Finance.isConsistentDemand_consistentDemand`), with `D_x = -(y ^ γ / x ²) U'` and
-  `D_y = γ y ^ (γ - 1) / x U'`; in particular `U' > 0` gives `D_x < 0` and, for `γ > 0`,
-  `D_y > 0`.
-* The profile of a consistent demand is unique on `(0, ∞)`
-  (`TauCeti.Finance.consistentDemand_eq_consistentDemand_iff`).
+* Away from zeros of $`D_x`, the ratio identity is the first-order equation
+  $`\gamma x D_x + y D_y = 0` ({forward}`TauCeti.Finance.isConsistentDemand_iff_of_deriv_ne_zero`),
+  which says that $`D` is constant along the scaling orbits $`s \mapsto (c s^{\gamma}, s)` of the
+  vector field $`\gamma x \partial_x + y \partial_y`. Each orbit meets the line $`y = 1` exactly
+  once, at spot $`x / y^{\gamma}`, so a differentiable solution is $`D x y = D (x / y^{\gamma}) 1`,
+  that is, $`D = U (y^{\gamma} / x)` with profile $`U z = D z^{-1} 1`
+  ({forward}`TauCeti.Finance.eq_consistentDemand_of_scaling`). This holds for every real $`\gamma`;
+  the profile on the line $`x = 1` is $`z \mapsto D(1, z^{\gamma^{-1}})` when $`\gamma \ne 0`
+  ({forward}`TauCeti.Finance.consistentDemand_one_rpow_inv`).
+* The profile has derivative $`U'(z) = -D_x(z^{-1}, 1) / z^2`
+  ({forward}`TauCeti.Finance.hasDerivAt_profile_inv_one`), so negative spot derivative gives
+  $`U' > 0`; strict monotonicity of $`D` in spot alone would not give this derivative bound.
+* Conversely, every profile with nonvanishing derivative on $`(0, \infty)` gives a consistent demand
+  ({forward}`TauCeti.Finance.isConsistentDemand_consistentDemand`), with
+  $`D_x = -(y^{\gamma} / x^2) U'` and $`D_y = \gamma y^{\gamma - 1} / x U'`; in particular $`U' > 0`
+  gives $`D_x < 0` and, for $`\gamma > 0`, $`D_y > 0`.
+* The profile of a consistent demand is unique on $`(0, \infty)`
+  ({forward}`TauCeti.Finance.consistentDemand_eq_consistentDemand_iff`).
 
-The characterization uses the ratio identity on the whole quadrant. It does not determine `D`
+The characterization uses the ratio identity on the whole quadrant. It does not determine $`D`
 from consistency on a single clearing level set, nor treat time- or state-dependent
 coefficients.
 
@@ -77,36 +81,37 @@ variable {γ x y : ℝ} {U V : ℝ → ℝ} {D E : ℝ → ℝ → ℝ}
 
 /-! ### Demand through the invariant coordinate -/
 
-/-- The reference demand `U (y ^ γ / x)` with profile `U`, at spot `x` and income `y`. It depends
-on spot and income only through the invariant coordinate `y ^ γ / x`. -/
+/-- The reference demand {lean}`U (y ^ γ / x)` with profile {lean}`U`, at spot {lean}`x` and income
+{lean}`y`. It depends on spot and income only through the invariant coordinate $`y^{\gamma} / x`. -/
 def consistentDemand (γ : ℝ) (U : ℝ → ℝ) (x y : ℝ) : ℝ :=
   U (y ^ γ / x)
 
-/-- Unfolding lemma for `consistentDemand`. -/
+/-- Unfolding lemma for {name}`consistentDemand`. -/
 theorem consistentDemand_def (γ : ℝ) (U : ℝ → ℝ) (x y : ℝ) :
     consistentDemand γ U x y = U (y ^ γ / x) :=
   (rfl)
 
-/-- At unit income and spot `z⁻¹` the demand is the profile value `U z`. -/
+/-- At unit income and spot $`z^{-1}` the demand is the profile value {lean}`U z`. -/
 @[simp]
 theorem consistentDemand_inv_one (γ : ℝ) (U : ℝ → ℝ) (z : ℝ) :
     consistentDemand γ U z⁻¹ 1 = U z := by
   simp [consistentDemand_def]
 
-/-- At unit spot and income `z ^ γ⁻¹` the demand is the profile value `U z`. -/
+/-- At unit spot and income {lean}`z ^ γ⁻¹` the demand is the profile value {lean}`U z`. -/
 theorem consistentDemand_one_rpow_inv (U : ℝ → ℝ) (hγ : γ ≠ 0) {z : ℝ} (hz : 0 ≤ z) :
     consistentDemand γ U 1 (z ^ γ⁻¹) = U z := by
   rw [consistentDemand_def, Real.rpow_inv_rpow hz hγ, div_one]
 
-/-- The profile of a demand through the invariant coordinate is unique on `(0, ∞)`: two profiles
-give the same demand on the open positive quadrant exactly when they agree on `(0, ∞)`. -/
+/-- The profile of a demand through the invariant coordinate is unique on $`(0, \infty)`: two
+profiles give the same demand on the open positive quadrant exactly when they agree on
+$`(0, \infty)`. -/
 theorem consistentDemand_eq_consistentDemand_iff :
     (∀ x y, 0 < x → 0 < y → consistentDemand γ U x y = consistentDemand γ V x y) ↔
       EqOn U V (Ioi 0) := by
   refine ⟨fun h z hz => ?_, fun h x y hx hy => h (by positivity : 0 < y ^ γ / x)⟩
   simpa using h z⁻¹ 1 (inv_pos.2 hz) one_pos
 
-/-- The spot derivative of `U (y ^ γ / x)` is `-(y ^ γ / x ²) U'(y ^ γ / x)`. -/
+/-- The spot derivative of {lean}`U (y ^ γ / x)` is $`-(y^{\gamma} / x^2) U'(y^{\gamma} / x)`. -/
 theorem hasDerivAt_consistentDemand_spot {u : ℝ} (hU : HasDerivAt U u (y ^ γ / x))
     (hx : x ≠ 0) :
     HasDerivAt (fun x' => consistentDemand γ U x' y) (-(y ^ γ / x ^ 2) * u) x := by
@@ -119,7 +124,8 @@ theorem hasDerivAt_consistentDemand_spot {u : ℝ} (hU : HasDerivAt U u (y ^ γ 
     rw [consistentDemand_def]
   · ring
 
-/-- The income derivative of `U (y ^ γ / x)` is `γ y ^ (γ - 1) / x · U'(y ^ γ / x)`. -/
+/-- The income derivative of {lean}`U (y ^ γ / x)` is
+$`\gamma y^{\gamma - 1} / x \cdot U'(y^{\gamma} / x)`. -/
 theorem hasDerivAt_consistentDemand_income {u : ℝ} (hU : HasDerivAt U u (y ^ γ / x))
     (hy : y ≠ 0 ∨ 1 ≤ γ) :
     HasDerivAt (consistentDemand γ U x) (γ * y ^ (γ - 1) / x * u) y := by
@@ -130,8 +136,8 @@ theorem hasDerivAt_consistentDemand_income {u : ℝ} (hU : HasDerivAt U u (y ^ �
     rw [consistentDemand_def]
   · ring
 
-/-- If the profile has positive derivative at `y ^ γ / x`, the spot derivative of the demand at
-`(x, y)` is negative. -/
+/-- If the profile has positive derivative at $`y^{\gamma} / x`, the spot derivative of the demand
+at $`(x, y)` is negative. -/
 theorem deriv_consistentDemand_spot_neg (hx : x ≠ 0) (hy : 0 < y)
     (hU : 0 < deriv U (y ^ γ / x)) :
     deriv (fun x' => consistentDemand γ U x' y) x < 0 := by
@@ -140,8 +146,8 @@ theorem deriv_consistentDemand_spot_neg (hx : x ≠ 0) (hy : 0 < y)
   have : 0 < y ^ γ / x ^ 2 := div_pos (Real.rpow_pos_of_pos hy γ) (by positivity)
   nlinarith
 
-/-- If the profile has positive derivative at `y ^ γ / x`, then for a positive exponent `γ` the
-income derivative of the demand at `(x, y)` is positive. -/
+/-- If the profile has positive derivative at $`y^{\gamma} / x`, then for a positive exponent
+{lean}`γ` the income derivative of the demand at $`(x, y)` is positive. -/
 theorem deriv_consistentDemand_income_pos (hγ : 0 < γ) (hx : 0 < x) (hy : 0 < y)
     (hU : 0 < deriv U (y ^ γ / x)) :
     0 < deriv (consistentDemand γ U x) y := by
@@ -152,17 +158,18 @@ theorem deriv_consistentDemand_income_pos (hγ : 0 < γ) (hx : 0 < x) (hy : 0 < 
 
 /-! ### The consistency relation -/
 
-/-- A reference demand `D x y`, at spot `x` and income `y`, is **consistent** with exponent `γ`
-if `D_y / D_x = -γ x / y` at every point of the open positive quadrant.
+/-- A reference demand $`D(x, y)`, at spot $`x` and income $`y`, is *consistent* with exponent
+{lean}`γ` if $`D_y / D_x = -\gamma x / y` at every point of the open positive quadrant.
 
-The partial derivatives are Mathlib's `deriv`, which is `0` where the demand is not
-differentiable, and the quotient is Lean's division, which is `0` where `D_x = 0`. So the identity
-is meaningful only where `D_x ≠ 0`, which every theorem about it here assumes; without that
-assumption, for `γ = 0` the predicate holds for any demand with `D_x ≡ 0`, such as `D x y = y`. -/
+The partial derivatives are Mathlib's {name}`deriv`, which is $`0` where the demand is not
+differentiable, and the quotient is Lean's division, which is $`0` where $`D_x = 0`. So the identity
+is meaningful only where $`D_x \ne 0`, which every theorem about it here assumes; without that
+assumption, for $`\gamma = 0` the predicate holds for any demand with $`D_x \equiv 0`, such as
+{lean}`∀ x y : ℝ, D x y = y`. -/
 def IsConsistentDemand (γ : ℝ) (D : ℝ → ℝ → ℝ) : Prop :=
   ∀ x y, 0 < x → 0 < y → deriv (D x) y / deriv (fun x' => D x' y) x = -γ * x / y
 
-/-- Unfolding lemma for `IsConsistentDemand`. -/
+/-- Unfolding lemma for {name}`IsConsistentDemand`. -/
 theorem isConsistentDemand_iff :
     IsConsistentDemand γ D ↔
       ∀ x y, 0 < x → 0 < y → deriv (D x) y / deriv (fun x' => D x' y) x = -γ * x / y :=
@@ -180,8 +187,8 @@ theorem IsConsistentDemand.congr (h : IsConsistentDemand γ D)
   exact h x y hx hy
 
 /-- Where the spot derivative does not vanish, consistency is the first-order equation
-`γ x D_x + y D_y = 0`: the demand is annihilated by the scaling vector field
-`γ x ∂_x + y ∂_y`. -/
+$`\gamma x D_x + y D_y = 0`: the demand is annihilated by the scaling vector field
+$`\gamma x \partial_x + y \partial_y`. -/
 theorem isConsistentDemand_iff_of_deriv_ne_zero
     (hDx : ∀ x y, 0 < x → 0 < y → deriv (fun x' => D x' y) x ≠ 0) :
     IsConsistentDemand γ D ↔
@@ -190,8 +197,8 @@ theorem isConsistentDemand_iff_of_deriv_ne_zero
   rw [div_eq_div_iff (hDx x y hx hy) hy.ne']
   constructor <;> intro h <;> linear_combination h
 
-/-- A profile with nonvanishing derivative on `(0, ∞)` gives a consistent demand, for every
-exponent `γ`. -/
+/-- A profile with nonvanishing derivative on $`(0, \infty)` gives a consistent demand, for every
+exponent {lean}`γ`. -/
 theorem isConsistentDemand_consistentDemand (hU : ∀ z, 0 < z → deriv U z ≠ 0) :
     IsConsistentDemand γ (consistentDemand γ U) := by
   intro x y hx hy
@@ -204,11 +211,12 @@ theorem isConsistentDemand_consistentDemand (hU : ∀ z, 0 < z → deriv U z ≠
 
 /-! ### Consistent demands factor through the invariant coordinate -/
 
-/-- **Constancy along scaling orbits.** A demand differentiable on the open positive quadrant and
-satisfying `γ x D_x + y D_y = 0` there is constant along the orbits `s ↦ (c s ^ γ, s)` of the
-scaling vector field. Following the orbit through `(x, y)` to unit income gives
-`D x y = D (x / y ^ γ) 1`, that is, `D` is the demand `U (y ^ γ / x)` with profile `U z = D z⁻¹ 1`.
-This holds for every real exponent `γ`. -/
+/-- *Constancy along scaling orbits.* A demand differentiable on the open positive quadrant and
+satisfying $`\gamma x D_x + y D_y = 0` there is constant along the orbits
+$`s \mapsto (c s^{\gamma}, s)` of the scaling vector field. Following the orbit through $`(x, y)` to
+unit income gives {lean}`D x y = D (x / y ^ γ) 1`, that is, {lean}`D` is the demand
+$`U (y^{\gamma} / x)` with profile $`U z = D z^{-1} 1`. This holds for every real exponent
+{lean}`γ`. -/
 theorem eq_consistentDemand_of_scaling
     (hD : ∀ x y, 0 < x → 0 < y → DifferentiableAt ℝ (uncurry D) (x, y))
     (hscale : ∀ x y, 0 < x → 0 < y →
@@ -247,23 +255,24 @@ theorem eq_consistentDemand_of_scaling
   rw [hconst, consistentDemand_def, inv_div]
 
 /-- A consistent demand, differentiable on the open positive quadrant with nonvanishing spot
-derivative there, is the demand `U (y ^ γ / x)` with profile `U z = D z⁻¹ 1`. -/
+derivative there, is the demand $`U (y^{\gamma} / x)` with profile $`U z = D z^{-1} 1`. -/
 theorem IsConsistentDemand.eq_consistentDemand (h : IsConsistentDemand γ D)
     (hD : ∀ x y, 0 < x → 0 < y → DifferentiableAt ℝ (uncurry D) (x, y))
     (hDx : ∀ x y, 0 < x → 0 < y → deriv (fun x' => D x' y) x ≠ 0) (hx : 0 < x) (hy : 0 < y) :
     D x y = consistentDemand γ (fun z => D z⁻¹ 1) x y :=
   eq_consistentDemand_of_scaling hD ((isConsistentDemand_iff_of_deriv_ne_zero hDx).1 h) hx hy
 
-/-- The profile `U z = D z⁻¹ 1` of a demand `D` has derivative `U'(z) = -D_x(z⁻¹, 1) / z²`
-wherever the demand at unit income is differentiable in spot at `z⁻¹`. -/
+/-- The profile $`U z = D z^{-1} 1` of a demand {lean}`D` has derivative
+$`U'(z) = -D_x(z^{-1}, 1) / z^2` wherever the demand at unit income is differentiable in spot at
+$`z^{-1}`. -/
 theorem hasDerivAt_profile_inv_one {z : ℝ} (hD : DifferentiableAt ℝ (fun x' => D x' 1) z⁻¹)
     (hz : z ≠ 0) :
     HasDerivAt (fun z => D z⁻¹ 1) (-deriv (fun x' => D x' 1) z⁻¹ / z ^ 2) z :=
   (hD.hasDerivAt.comp z (hasDerivAt_inv hz)).congr_deriv (by ring)
 
-/-- **Profile characterization of consistent demand.** A consistent demand that is `C¹` on the
-open positive quadrant with negative spot derivative there is `U (y ^ γ / x)` for a profile `U`
-that is `C¹` on `(0, ∞)` with positive derivative. -/
+/-- *Profile characterization of consistent demand.* A consistent demand that is $`C^1` on the open
+positive quadrant with negative spot derivative there is $`U (y^{\gamma} / x)` for a profile $`U`
+that is $`C^1` on $`(0, \infty)` with positive derivative. -/
 theorem IsConsistentDemand.exists_profile (h : IsConsistentDemand γ D)
     (hD : ContDiffOn ℝ 1 (uncurry D) (Ioi 0 ×ˢ Ioi 0))
     (hDx : ∀ x y, 0 < x → 0 < y → deriv (fun x' => D x' y) x < 0) :
@@ -280,10 +289,10 @@ theorem IsConsistentDemand.exists_profile (h : IsConsistentDemand γ D)
       (hdiff _ _ (inv_pos.2 hz) one_pos)).differentiableAt hz.ne').deriv]
     exact div_pos (neg_pos.2 (hDx _ _ (inv_pos.2 hz) one_pos)) (pow_pos hz 2)
 
-/-- **Consistent demands are exactly demands through the invariant coordinate.** For a demand
-that is `C¹` on the open positive quadrant with negative spot derivative there, the consistency
-relation `D_y / D_x = -γ x / y` holds on the quadrant if and only if `D = U (y ^ γ / x)` there for
-a profile `U` that is `C¹` on `(0, ∞)` with positive derivative. -/
+/-- *Consistent demands are exactly demands through the invariant coordinate.* For a demand that is
+$`C^1` on the open positive quadrant with negative spot derivative there, the consistency relation
+$`D_y / D_x = -\gamma x / y` holds on the quadrant if and only if $`D = U (y^{\gamma} / x)` there
+for a profile $`U` that is $`C^1` on $`(0, \infty)` with positive derivative. -/
 theorem isConsistentDemand_iff_exists_profile
     (hD : ContDiffOn ℝ 1 (uncurry D) (Ioi 0 ×ˢ Ioi 0))
     (hDx : ∀ x y, 0 < x → 0 < y → deriv (fun x' => D x' y) x < 0) :

@@ -8,50 +8,59 @@ module
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.LocalConvergence.Basic
 public import TauCeti.Probability.Gibbs.Closed
 import TauCeti.MeasureTheory.Integral.Bochner.SetwiseConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local limits of resampled measures are Gibbs
 
-Let `γ` be a specification on the full shift of configurations `I → S`, over an arbitrary
-measurable spin space `S`. The Gibbs set `γ.gibbsSet` is a subset of the probability measures,
-which carry the topology of local convergence `TauCeti.localConvergence`.
+Let $`\gamma` be a specification on the full shift of configurations $`I \to S`, over an arbitrary
+measurable spin space $`S`. The Gibbs set $`\operatorname{gibbsSet}(\gamma)` is a subset of the
+probability measures, which carry the topology of local convergence
+{name}`TauCeti.localConvergence`.
 
-The main result is Georgii's Theorem (4.17): for a uniformly quasilocal specification, a local
-limit of measures resampled in growing finite volumes is Gibbs. If measures `ν i`, not
-necessarily finite, are resampled by the kernels `γ_{Λ i}` of finite volumes `Λ i` tending to `I`
-along a nontrivial filter, and the masses of all cylinder events under `ν i γ_{Λ i}` converge to
-those under a finite measure `μ`, then `μ` is Gibbs. The proof passes to the limit in the
-consistency equation `ν_i γ_{Λ_i} γ_Λ (C) = ν_i γ_{Λ_i} (C)` for `Λ ⊆ Λ_i` and a cylinder event
-`C`: the integrand `γ_Λ (C | ·)` is uniformly approximated by functions of finitely many spins,
-whose integrals converge.
+The main result is Georgii's Theorem (4.17): for a uniformly quasilocal specification, a local limit
+of measures resampled in growing finite volumes is Gibbs. If measures $`\nu i`, not necessarily
+finite, are resampled by the kernels $`\gamma_{\Lambda i}` of finite volumes $`\Lambda i` tending to
+$`I` along a nontrivial filter, and the masses of all cylinder events under
+$`\nu i \gamma_{\Lambda i}` converge to those under a finite measure $`\mu`, then $`\mu` is Gibbs.
+The proof passes to the limit in the consistency equation
+$`\nu_i \gamma_{\Lambda_i} \gamma_{\Lambda} (C) = \nu_i \gamma_{\Lambda_i} (C)` for
+$`\Lambda \subseteq \Lambda_i` and a cylinder event $`C`: the integrand
+$`\gamma_{\Lambda} (C | \cdot)` is uniformly approximated by functions of finitely many spins, whose
+integrals converge.
 
 ## Main statements
 
-* `TauCeti.IsQuasilocalFun.tendsto_integral`: integrals of a bounded measurable quasilocal
+* {forward}`TauCeti.IsQuasilocalFun.tendsto_integral`: integrals of a bounded measurable quasilocal
   function converge along measures whose masses of cylinder events converge to those of a finite
   measure.
-* `TauCeti.Specification.isGibbs_of_tendsto`: for a uniformly quasilocal specification, a local
-  limit of measures each of which is eventually invariant under every kernel `γ_Λ` is Gibbs.
-* `TauCeti.Specification.isGibbs_of_tendsto_bind`: a local limit of measures `ν i γ_{Λ i}`,
-  with `Λ i` tending to `I`, is Gibbs (Georgii, Theorem (4.17)).
-* `TauCeti.Specification.isGibbs_of_mapClusterPt_bind`: for probability measures `ν i`, every
-  cluster point of the resampled measures `ν i γ_{Λ i}` for local convergence is Gibbs. Its
-  weak-topology counterpart `TauCeti.Specification.isGibbs_of_mapClusterPt` holds on any subshift
-  with countable `I` over a countable discrete spin space, under the weaker hypothesis that `γ` is
-  quasilocal, but only for the finite-volume Gibbs measures `γ_{Λ i}(· | ω)` with one fixed
-  boundary condition `ω`.
-* `TauCeti.Specification.isClosed_gibbsSet`: for a uniformly quasilocal specification the Gibbs
-  set is closed for local convergence.
+* {forward}`TauCeti.Specification.isGibbs_of_tendsto`: for a uniformly quasilocal specification, a
+  local limit of measures each of which is eventually invariant under every kernel
+  $`\gamma_{\Lambda}` is Gibbs.
+* {forward}`TauCeti.Specification.isGibbs_of_tendsto_bind`: a local limit of measures
+  $`\nu i \gamma_{\Lambda i}`, with $`\Lambda i` tending to $`I`, is Gibbs (Georgii, Theorem
+  (4.17)).
+* {forward}`TauCeti.Specification.isGibbs_of_mapClusterPt_bind`: for probability measures $`\nu i`,
+  every cluster point of the resampled measures $`\nu i \gamma_{\Lambda i}` for local convergence is
+  Gibbs. Its weak-topology counterpart
+  {name (scope := "TauCeti.Probability.Gibbs.Existence")}`TauCeti.Specification.isGibbs_of_mapClusterPt`
+  holds on any subshift with countable $`I` over a countable discrete spin space, under the weaker
+  hypothesis that $`\gamma` is quasilocal, but only for the finite-volume Gibbs measures
+  $`\gamma_{\Lambda i}(\cdot | \omega)` with one fixed boundary condition $`\omega`.
+* {forward}`TauCeti.Specification.isClosed_gibbsSet`: for a uniformly quasilocal specification the
+  Gibbs set is closed for local convergence.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter Studies in
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter Studies in
   Mathematics 9, de Gruyter (2011), Theorem (4.17), p. 67.
 
 The approximation of a quasilocal function by local ones and the passage to the limit in the
-integrals are adapted from B. Braams, `lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>),
-`MSSS/Lattice/Gibbs/Existence.lean` (`TendstoLocally.tendsto_integral_of_oscillation`), rewritten
-for the specifications and the cylinder events of Tau Ceti.
+integrals are adapted from B. Braams, lean-MSSS ({url}`https://github.com/bjbraams/lean-MSSS`), the
+file MSSS/Lattice/Gibbs/Existence.lean (the source's lemma on the convergence of integrals by
+oscillation bounds), rewritten for the specifications and the cylinder events of Tau Ceti.
 -/
 
 public section
@@ -63,10 +72,11 @@ namespace TauCeti
 
 variable {I S : Type*} [MeasurableSpace S]
 
-/-- **Integrals of quasilocal functions converge along local limits.** Let `f` be a bounded
-measurable quasilocal function of the configurations `I → S`. If the masses of all measurable
-cylinder events under measures `μs i` on a set `X` of configurations converge to those under a
-finite measure `μ` along a filter, then `∫ f dμs i` converges to `∫ f dμ`. -/
+/-- *Integrals of quasilocal functions converge along local limits.* Let {lean}`f` be a bounded
+measurable quasilocal function of the configurations $`I \to S`. If the masses of all measurable
+cylinder events under measures {lean}`μs` at indices $`i` on a set {lean}`X` of configurations
+converge to those under a finite measure {lean}`μ` along a filter, then $`\int f \, d\mu s(i)`
+converges to $`\int f \, d\mu`. -/
 theorem IsQuasilocalFun.tendsto_integral {f : (I → S) → ℝ} (hf : IsQuasilocalFun f)
     (hfm : Measurable f) {C : ℝ} (hC : ∀ ω, |f ω| ≤ C) {X : Set (I → S)} {ι : Type*}
     {l : Filter ι} {μs : ι → Measure X} {μ : Measure X} [IsFiniteMeasure μ]
@@ -94,10 +104,11 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace S]
 
 variable {γ : Specification (⊤ : Subshift Γ I S)}
 
-/-- **Local limits of eventually invariant measures are Gibbs.** Let `γ` be a uniformly
-quasilocal specification on the full shift, and let measures `μs i` be such that, for every
-finite `Λ`, eventually along a nontrivial filter `μs i γ_Λ = μs i`. If the masses of all
-measurable cylinder events under `μs i` converge to those under a finite measure `μ`, then `μ` is
+/-- *Local limits of eventually invariant measures are Gibbs.* Let {lean}`γ` be a uniformly
+quasilocal specification on the full shift, and let measures {lean}`μs` at indices $`i` be such
+that, for every finite {lean}`Λ`, eventually along a nontrivial filter
+$`\mu s(i) \gamma_{\Lambda} = \mu s(i)`. If the masses of all measurable cylinder events under
+{lean}`μs` at indices $`i` converge to those under a finite measure {lean}`μ`, then {lean}`μ` is
 Gibbs. -/
 theorem isGibbs_of_tendsto (hγ : γ.IsUniformlyQuasilocal) {ι : Type*} {l : Filter ι} [l.NeBot]
     {μs : ι → Measure (⊤ : Subshift Γ I S)} {μ : Measure (⊤ : Subshift Γ I S)}
@@ -136,10 +147,11 @@ theorem isGibbs_of_tendsto (hγ : γ.IsUniformlyQuasilocal) {ι : Type*} {l : Fi
   · exact ne_top_of_le_ne_top (measure_ne_top μ univ)
       ((lintegral_mono fun _ ↦ prob_le_one).trans_eq lintegral_one)
 
-/-- **Local limits are Gibbs** (Georgii, Theorem (4.17)). Let `γ` be a uniformly quasilocal
-specification on the full shift, let finite volumes `Λ i` tend to `I` along a nontrivial filter,
-and let `ν i` be measures. If the masses of all measurable cylinder events under the resampled
-measures `ν i γ_{Λ i}` converge to those under a finite measure `μ`, then `μ` is Gibbs. -/
+/-- *Local limits are Gibbs* (Georgii, Theorem (4.17)). Let {lean}`γ` be a uniformly quasilocal
+specification on the full shift, let finite volumes $`\Lambda i` tend to {lean}`I` along a
+nontrivial filter, and let $`\nu i` be measures. If the masses of all measurable cylinder events
+under the resampled measures $`\nu i \gamma_{\Lambda i}` converge to those under a finite measure
+{lean}`μ`, then {lean}`μ` is Gibbs. -/
 theorem isGibbs_of_tendsto_bind (γ : Specification (⊤ : Subshift Γ I S))
     (hq : γ.IsUniformlyQuasilocal) {ι : Type*} {l : Filter ι}
     [l.NeBot] {Λ : ι → Finset I} (hΛ : Tendsto Λ l atTop)
@@ -152,10 +164,10 @@ theorem isGibbs_of_tendsto_bind (γ : Specification (⊤ : Subshift Γ I S))
   isGibbs_of_tendsto hq (fun Δ ↦ (hΛ.eventually (eventually_ge_atTop Δ)).mono fun _ hi ↦
     γ.bind_bind_kernel_of_subset hi _) h
 
-/-- **Cluster points of resampled measures are Gibbs** (Georgii, Theorem (4.17)). Let `γ` be a
-uniformly quasilocal specification on the full shift, `ν i` probability measures and `Λ i` finite
-volumes tending to `I` along a filter. Every cluster point, for local convergence, of the
-resampled measures `ν_i γ_{Λ_i}` is Gibbs. -/
+/-- *Cluster points of resampled measures are Gibbs* (Georgii, Theorem (4.17)). Let {lean}`γ` be a
+uniformly quasilocal specification on the full shift, $`\nu i` probability measures and $`\Lambda i`
+finite volumes tending to {lean}`I` along a filter. Every cluster point, for local convergence, of
+the resampled measures $`\nu_i \gamma_{\Lambda_i}` is Gibbs. -/
 theorem isGibbs_of_mapClusterPt_bind (hγ : γ.IsUniformlyQuasilocal) {ι : Type*} {l : Filter ι}
     {Λ : ι → Finset I} (hΛ : Tendsto Λ l atTop) (ν : ι → Measure (⊤ : Subshift Γ I S))
     [∀ i, IsProbabilityMeasure (ν i)] {μ : ProbabilityMeasure (⊤ : Subshift Γ I S)}

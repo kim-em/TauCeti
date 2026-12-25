@@ -10,51 +10,54 @@ public import TauCeti.Probability.Process.Excursion.Reconstruction
 public import TauCeti.Probability.Exchangeability.Recurrence.Excursion
 -- Non-public: the mixture form of a path law is used only inside proofs.
 import TauCeti.Probability.Exchangeability.MixedIID.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov exchangeable processes as mixtures of processes with i.i.d. excursions
 
-`TauCeti.Probability.Process.Excursion.Reconstruction` establishes that the path law of a process
-started at `a₀` and returning to `a₀` infinitely often is the image of its excursion law under
-concatenation.  This file supplies the other half: for a **Markov exchangeable** process the
+{module}`TauCeti.Probability.Process.Excursion.Reconstruction` establishes that the path law of a
+process started at $`a_0` and returning to $`a_0` infinitely often is the image of its excursion law
+under concatenation. This file supplies the other half: for a *Markov exchangeable* process the
 excursion process is exchangeable, hence conditionally i.i.d., so that excursion law is a mixture.
 Combining the two gives the representation
 
-```text
-pathLaw μ X = (Measure.deFinettiBarycenter π).map (pathOfExcursions a₀)
-```
+$$`\operatorname{pathLaw}(\mu, X) = \operatorname{map}(\operatorname{pathOfExcursions}(a_0),
+\operatorname{deFinettiBarycenter}(\pi))`
 
-for a probability measure `π` on laws of finite words: draw an excursion law `P` from `π`, draw
-excursions i.i.d. from `P`, and concatenate them
-(`TauCeti.Probability.MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter`). The mixing
-law is carried on laws of words that almost surely avoid `a₀`
-(`TauCeti.Probability.MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter`, second
+for a probability measure $`\pi` on laws of finite words: draw an excursion law $`P` from $`\pi`,
+draw excursions i.i.d. from $`P`, and concatenate them
+({forward}`TauCeti.Probability.MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter`). The
+mixing law is carried on laws of words that almost surely avoid $`a_0`
+({forward}`TauCeti.Probability.MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter`, second
 conjunct), so the concatenated path really has the drawn words as its excursions.
 
-This is Diaconis and Freedman's decomposition step for Markov exchangeability: it exhibits a
-Markov exchangeable process that returns to its initial state infinitely often as a mixture of
-**regenerative** processes. What it does not yet say is that the random excursion law is the
-excursion law of a Markov chain, which is the remaining input of the Diaconis–Freedman
-representation `TauCeti.Probability.MixedMarkovChain`.
+This is Diaconis and Freedman's decomposition step for Markov exchangeability: it exhibits a Markov
+exchangeable process that returns to its initial state infinitely often as a mixture of
+*regenerative* processes. What it does not yet say is that the random excursion law is the excursion
+law of a Markov chain, which is the remaining input of the Diaconis–Freedman representation
+{name (scope := "TauCeti.Probability.Process.MixedMarkovChain")}`TauCeti.Probability.MixedMarkovChain`.
 
 ## Main results
 
-* `TauCeti.Probability.MarkovExchangeable.conditionallyIID_excursionProcess`: de Finetti applied to
-  the excursion process of a Markov exchangeable process that returns to its initial state
-  infinitely often.
-* `TauCeti.Probability.ConditionallyIIDWith.ae_measure_setOf_mem_eq_zero_of_excursionProcess`: a
-  directing measure of an excursion process almost surely charges no word through the base state.
-* `TauCeti.Probability.MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter`: **a Markov
-  exchangeable process that returns to its initial state infinitely often is a mixture of processes
-  with i.i.d. excursions.**
+* {forward}`TauCeti.Probability.MarkovExchangeable.conditionallyIID_excursionProcess`: de Finetti
+  applied to the excursion process of a Markov exchangeable process that returns to its initial
+  state infinitely often.
+* {forward}`TauCeti.Probability.ConditionallyIIDWith.ae_measure_setOf_mem_eq_zero_of_excursionProcess`:
+  a directing measure of an excursion process almost surely charges no word through the base state.
+* {forward}`TauCeti.Probability.MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter`: *a
+  Markov exchangeable process that returns to its initial state infinitely often is a mixture of
+  processes with i.i.d. excursions.*
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable rather than
-Markov exchangeable sequences.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -72,9 +75,9 @@ variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
 /-! ## De Finetti for the excursions -/
 
-/-- **De Finetti for the excursions of a Markov exchangeable process**, when the process starts at
-`a₀` and returns to `a₀` infinitely often. The excursions away from `a₀` are conditionally i.i.d.
-finite words.
+/-- *De Finetti for the excursions of a Markov exchangeable process*, when the process starts at
+{lean}`a₀` and returns to {lean}`a₀` infinitely often. The excursions away from {lean}`a₀` are
+conditionally i.i.d. finite words.
 
 The value space needs no hypothesis: over a countable state space the finite words form a countable
 discrete space, which is standard Borel and nonempty. -/
@@ -87,9 +90,9 @@ theorem MarkovExchangeable.conditionallyIID_excursionProcess [IsFiniteMeasure μ
   conditionallyIID_of_exchangeable (h.exchangeable_excursionProcess hret h0)
     (aemeasurable_excursionProcess h.aemeasurable a₀ (measurableSet_singleton a₀))
 
-/-- **A directing measure of an excursion process charges no word through the base state.** An
+/-- *A directing measure of an excursion process charges no word through the base state.* An
 excursion never visits the state it is an excursion from, so almost every mixing representative of
-the excursion process gives the words through `a₀` mass zero. -/
+the excursion process gives the words through {lean}`a₀` mass zero. -/
 theorem ConditionallyIIDWith.ae_measure_setOf_mem_eq_zero_of_excursionProcess
     [Countable α] [MeasurableSingletonClass α]
     {ν : Ω → ProbabilityMeasure (List α)}
@@ -126,15 +129,16 @@ theorem ConditionallyIIDWith.ae_measure_setOf_mem_eq_zero_of_excursionProcess
 
 /-! ## The representation -/
 
-/-- **A Markov exchangeable process that returns to its initial state infinitely often is a mixture
-of processes with i.i.d. excursions.** Its path law is obtained by drawing an excursion law `P`
-from a mixing law `π`, drawing excursions i.i.d. from `P`, and concatenating them. The mixing law
-is carried on laws that almost surely avoid the base state, so the concatenated path has the drawn
+/-- *A Markov exchangeable process that returns to its initial state infinitely often is a mixture
+of processes with i.i.d. excursions.* Its path law is obtained by drawing an excursion law $`P` from
+a mixing law $`\pi`, drawing excursions i.i.d. from $`P`, and concatenating them. The mixing law is
+carried on laws that almost surely avoid the base state, so the concatenated path has the drawn
 words as its excursions.
 
 This is the decomposition step of the Diaconis–Freedman representation. Identifying the random
 excursion law with the excursion law of a Markov chain, which upgrades this to
-`TauCeti.Probability.MixedMarkovChain`, is a separate statement. -/
+{name (scope := "TauCeti.Probability.Process.MixedMarkovChain")}`TauCeti.Probability.MixedMarkovChain`,
+is a separate statement. -/
 theorem MarkovExchangeable.exists_pathLaw_eq_map_deFinettiBarycenter [IsProbabilityMeasure μ]
     (h : MarkovExchangeable μ X) (hret : ∀ᵐ ω ∂μ, {n | X n ω = a₀}.Infinite)
     (h0 : ∀ᵐ ω ∂μ, X 0 ω = a₀) :

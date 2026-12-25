@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.IdentDistrib.Conditional
 
+set_option doc.verso true
+
 /-!
 # Independent copies given the joint past
 
@@ -17,12 +19,12 @@ The sample spaces and target measurable space are arbitrary; no regular conditio
 probability or standard Borel structure is needed.
 
 This realizes the conditional symmetry used in decoupling independent increments.
-Together with `TauCeti.CondIdentDistrib.comp_prodMk`, it permits applying the same
+Together with {name}`TauCeti.CondIdentDistrib.comp_prodMk`, it permits applying the same
 past-dependent measurable substitution to both increments before comparing their sums.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, Theorems 4.4.1–4.4.3, pp. 319–321.
 -/
 

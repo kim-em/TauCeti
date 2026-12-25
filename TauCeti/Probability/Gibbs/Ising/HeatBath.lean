@@ -10,24 +10,29 @@ public import Mathlib.Probability.Distributions.Uniform
 public import TauCeti.Probability.Gibbs.Ising.Glauber
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Probability.Distributions.Bernoulli.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monotone heat-bath update of the Ising model
 
-For the Ising law on a finite simple graph, the conditional probability of spin `+1` at `v`
-given the other spins is `(1 + tanh (β * G.neighborSum x v)) / 2`
-(`SimpleGraph.cond_isingGibbs_pi_compl_singleton`). The update `SimpleGraph.isingUpdate`
-sets that spin to `+1` when a uniform number in `[0, 1]` is at most this threshold.
+For the Ising law on a finite simple graph, the conditional probability of spin $`+1` at $`v` given
+the other spins is $`(1 + \tanh(\beta \cdot \operatorname{neighborSum}(G, x, v))) / 2`
+({name}`SimpleGraph.cond_isingGibbs_pi_compl_singleton`). The update
+{forward}`SimpleGraph.isingUpdate` sets that spin to $`+1` when a uniform number in $`[0, 1]` is at
+most this threshold.
 
-* `SimpleGraph.measurable_isingUpdate` and `SimpleGraph.map_isingUpdate` give a measurable
-  realization of the Glauber dynamics using a uniform vertex and an independent uniform number.
-* `SimpleGraph.monotone_isingUpdate` allows all starting configurations to use the same draws
-  while preserving their order for `0 ≤ β`. Since `true` represents spin `-1`, larger
-  configurations have smaller local fields.
+* {forward}`SimpleGraph.measurable_isingUpdate` and {forward}`SimpleGraph.map_isingUpdate` give a
+  measurable realization of the Glauber dynamics using a uniform vertex and an independent uniform
+  number.
+* {forward}`SimpleGraph.monotone_isingUpdate` allows all starting configurations to use the same
+  draws while preserving their order for $`0 \le \beta`. Since {name}`true` represents spin $`-1`,
+  larger configurations have smaller local fields.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society (2017), Section 3.3.5, (15.1) on p. 215, and Example 22.2 on pp. 305–306.
 -/
 
@@ -44,13 +49,13 @@ variable [DecidableEq V]
 
 /-! ### The monotone grand coupling -/
 
-/-- The heat-bath update driven by a site `v` and a number `u ∈ [0, 1]`: the spin at `v` becomes
-`1` (the value `false`) when `u ≤ (1 + tanh (β S(x, v))) / 2` and `-1` (the value `true`)
-otherwise; the other spins are kept. -/
+/-- The heat-bath update driven by a site $`v` and a number $`u \in [0, 1]`: the spin at $`v`
+becomes $`1` (the value {name}`false`) when $`u \le (1 + \tanh(\beta S(x, v))) / 2` and $`-1` (the
+value {name}`true`) otherwise; the other spins are kept. -/
 noncomputable def isingUpdate (β : ℝ) (x : V → Bool) (vu : V × unitInterval) : V → Bool :=
   update x vu.1 (decide ((1 + tanh (β * G.neighborSum x vu.1)) / 2 < (vu.2 : ℝ)))
 
-/-- The defining formula of `SimpleGraph.isingUpdate`. -/
+/-- The defining formula of {name}`SimpleGraph.isingUpdate`. -/
 theorem isingUpdate_def (β : ℝ) (x : V → Bool) (vu : V × unitInterval) :
     G.isingUpdate β x vu =
       update x vu.1 (decide ((1 + tanh (β * G.neighborSum x vu.1)) / 2 < (vu.2 : ℝ))) :=
@@ -69,14 +74,15 @@ theorem isingUpdate_apply_of_ne (β : ℝ) (x : V → Bool) (vu : V × unitInter
     {w : V} (h : w ≠ vu.1) : G.isingUpdate β x vu w = x w := by
   rw [isingUpdate_def, update_of_ne h]
 
-/-- The heat-bath update sets the spin `-1` exactly when `u` exceeds the heat-bath probability. -/
+/-- The heat-bath update sets the spin $`-1` exactly when {lean}`u` exceeds the heat-bath
+probability. -/
 theorem isingUpdate_eq_ite (β : ℝ) (x : V → Bool) (v : V) (u : unitInterval) :
     G.isingUpdate β x (v, u) = if (1 + tanh (β * G.neighborSum x v)) / 2 < (u : ℝ) then
       update x v true else update x v false := by
   by_cases h : (1 + tanh (β * G.neighborSum x v)) / 2 < (u : ℝ) <;> simp [isingUpdate_def, h]
 
-/-- For `β ≥ 0` every heat-bath update is monotone for the coordinatewise order on `V → Bool`
-(`false < true`, so a larger configuration has more spins `-1`). -/
+/-- For $`\beta \ge 0` every heat-bath update is monotone for the coordinatewise order on
+{lean}`V → Bool` ({lean}`false < true`, so a larger configuration has more spins $`-1`). -/
 theorem monotone_isingUpdate {β : ℝ} (hβ : 0 ≤ β) (vu : V × unitInterval) :
     Monotone fun x ↦ G.isingUpdate β x vu := by
   intro x y hxy
@@ -93,7 +99,7 @@ theorem monotone_isingUpdate {β : ℝ} (hβ : 0 ≤ β) (vu : V × unitInterval
 
 variable [MeasurableSpace (V → Bool)]
 
-/-- For fixed `x` and `v`, the heat-bath update is measurable in `u`. -/
+/-- For fixed {lean}`x` and {lean}`v`, the heat-bath update is measurable in $`u`. -/
 theorem measurable_isingUpdate_prodMk_left (β : ℝ) (x : V → Bool) (v : V) :
     Measurable fun u : unitInterval ↦ G.isingUpdate β x (v, u) := by
   simp_rw [isingUpdate_eq_ite]
@@ -105,8 +111,9 @@ theorem measurable_isingUpdate [MeasurableSpace V] [MeasurableSingletonClass V]
     (β : ℝ) (x : V → Bool) : Measurable (G.isingUpdate β x) :=
   measurable_from_prod_countable_right (G.measurable_isingUpdate_prodMk_left β x)
 
-/-- With `u` uniform in `[0, 1]`, the heat-bath update at `v` gives the spin `1` at `v` with
-probability `(1 + tanh (β S(x, v))) / 2` and the spin `-1` with the complementary probability. -/
+/-- With $`u` uniform in $`[0, 1]`, the heat-bath update at {lean}`v` gives the spin $`1` at
+{lean}`v` with probability $`(1 + \tanh(\beta S(x, v))) / 2` and the spin $`-1` with the
+complementary probability. -/
 theorem map_volume_isingUpdate (β : ℝ) (x : V → Bool) (v : V) :
     (volume : Measure unitInterval).map (fun u ↦ G.isingUpdate β x (v, u)) =
       ENNReal.ofReal ((1 + tanh (β * G.neighborSum x v)) / 2) • Measure.dirac (update x v false) +
@@ -125,9 +132,9 @@ theorem map_volume_isingUpdate (β : ℝ) (x : V → Bool) (v : V) :
 
 variable [MeasurableSingletonClass (V → Bool)]
 
-/-- **The heat-bath update realizes the Glauber dynamics.** With a uniform site and an
-independent uniform number in `[0, 1]`, the heat-bath update from `x` has law
-`(G.isingGibbs β).glauber x`, for every real `β`. -/
+/-- *The heat-bath update realizes the Glauber dynamics.* With a uniform site and an
+independent uniform number in $`[0, 1]`, the heat-bath update from {lean}`x` has law
+{lean}`(G.isingGibbs β).glauber x`, for every real {lean}`β`. -/
 theorem map_isingUpdate [MeasurableSpace V] [MeasurableSingletonClass V] (β : ℝ) (x : V → Bool) :
     ((Measure.uniformOfFinset (univ : Finset V)).prod (volume : Measure unitInterval)).map
       (G.isingUpdate β x) = (G.isingGibbs β).glauber x := by

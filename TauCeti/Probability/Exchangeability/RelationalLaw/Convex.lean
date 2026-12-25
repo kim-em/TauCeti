@@ -8,23 +8,30 @@ module
 public import TauCeti.Probability.Exchangeability.RelationalLaw.Basic
 public import Mathlib.Analysis.Convex.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convex set of exchangeable relational laws
 
-The exchangeable probability measures on relational configurations over `ℕ` form a convex set.
-This unbundled presentation of `InfiniteExchangeableRelationalLaw` allows extremality to be
-stated using `Set.extremePoints`. No countability assumption on the language is needed.
+The exchangeable probability measures on relational configurations over $`\mathbb{N}` form a convex
+set. This unbundled presentation of
+{forward_lean (ns := TauCeti.Probability.InfiniteExchangeableRelationalLaw)}`InfiniteExchangeableRelationalLaw`
+allows extremality to be stated using
+{name (scope := "Mathlib.Analysis.Convex.Extreme")}`Set.extremePoints`. No countability assumption
+on the language is needed.
 
 ## Main definitions
 
-* `TauCeti.Probability.exchangeableRelationalProbabilityMeasures` is the set of probability
+* {forward}`TauCeti.Probability.exchangeableRelationalProbabilityMeasures` is the set of probability
   measures invariant under every permutation of the vertices.
 
 ## Main results
 
-* `TauCeti.Probability.convex_exchangeableRelationalProbabilityMeasures` proves convexity.
-* `TauCeti.Probability.InfiniteExchangeableRelationalLaw.law_mem` places a bundled law in this set.
+* {forward}`TauCeti.Probability.convex_exchangeableRelationalProbabilityMeasures` proves convexity.
+* {forward}`TauCeti.Probability.InfiniteExchangeableRelationalLaw.law_mem` places a bundled law in
+  this set.
 -/
 
 public section
@@ -37,7 +44,8 @@ namespace TauCeti.Probability
 
 open RelationalConfiguration
 
-/-- The convex set of exchangeable probability measures on configurations of `L` over `ℕ`. -/
+/-- The convex set of exchangeable probability measures on configurations of {lean}`L` over
+$`\mathbb{N}`. -/
 def exchangeableRelationalProbabilityMeasures (L : Language) :
     Set (Measure (RelationalConfiguration L ℕ)) :=
   {μ | (∀ σ : Equiv.Perm ℕ, μ.map (restrict ⇑σ) = μ) ∧ IsProbabilityMeasure μ}

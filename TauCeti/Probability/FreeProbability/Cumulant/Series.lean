@@ -9,66 +9,78 @@ public import TauCeti.Combinatorics.NoncrossingPartition.PowerSeries
 public import TauCeti.Probability.FreeProbability.Cumulant.Free
 public import TauCeti.RingTheory.PowerSeries.Subst.Inv
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment series and the free cumulant series of one variable
 
-Let `φ : A → R` be a function on a monoid (in free probability, a linear functional on an
-algebra) and let `a ∈ A`. The *moment series* and the *free cumulant series* of `a` are the formal
-power series
+Let $`\varphi : A \to R` be a function on a monoid (in free probability, a linear functional on an
+algebra) and let $`a \in A`. The _moment series_ and the _free cumulant series_ of $`a` are the
+formal power series
 
-`M(z) = ∑_{n ≥ 0} φ (a ^ n) z ^ n` and `C(z) = 1 + ∑_{n ≥ 1} κ_n(a, …, a) z ^ n = 1 + z R(z)`,
+$`M(z) = \sum_{n \ge 0} \varphi (a^n) z^n` and
+$`C(z) = 1 + \sum_{n \ge 1} \kappa_n(a, \ldots, a) z^n = 1 + z R(z)`,
 
-where `R(z) = ∑_{n ≥ 0} κ_{n+1}(a, …, a) z ^ n` is the formal *R-series* of `a`, the formal
-counterpart of Voiculescu's R-transform. For a normalised `φ`, `φ 1 = 1`, they satisfy the
-functional equations
+where $`R(z) = \sum_{n \ge 0} \kappa_{n+1}(a, \ldots, a) z^n` is the formal _R-series_ of $`a`, the
+formal counterpart of Voiculescu's R-transform. For a normalised $`\varphi`, $`\varphi 1 = 1`, they
+satisfy the functional equations
 
-`M(z) = C(z M(z))` and `M(z) = 1 + z M(z) R(z M(z))`,
+$`M(z) = C(z M(z))` and $`M(z) = 1 + z M(z) R(z M(z))`,
 
-proved coefficientwise from the moment–cumulant formula, by the recurrence of noncrossing
-partitions by the part containing the first position. Conversely `C` is the only power series
-with `C(z M(z)) = M(z)`, and it is computed from `M` as `C = M ∘ (z M)⁻¹`, using Mathlib's
-compositional inverse `PowerSeries.substInvOfIsUnit` of `z M(z)`, whose linear coefficient is
-`φ 1 = 1`. These are formal identities: nothing is said about convergence or about the analytic
-R-transform of a measure.
+proved coefficientwise from the moment–cumulant formula, by the recurrence of noncrossing partitions
+by the part containing the first position. Conversely $`C` is the only power series with
+$`C(z M(z)) = M(z)`, and it is computed from $`M` as $`C = M \circ (z M)^{-1}`, using Mathlib's
+compositional inverse {name}`PowerSeries.substInvOfIsUnit` of $`z M(z)`, whose linear coefficient is
+$`\varphi 1 = 1`. These are formal identities: nothing is said about convergence or about the
+analytic R-transform of a measure.
 
 The R-series behaves additively: it is additive on elements of freely independent subalgebras,
-adding a scalar `c` to `a` adds the constant `c` to it, and rescaling `a` by `c` rescales `M` and
-`C` by `c`, so that `R_{c a}(z) = c R_a(c z)`. For normalised functionals, the free cumulant series
-and the moment series determine each other.
+adding a scalar $`c` to $`a` adds the constant $`c` to it, and rescaling $`a` by $`c` rescales $`M`
+and $`C` by $`c`, so that $`R_{c a}(z) = c R_a(c z)`. For normalised functionals, the free cumulant
+series and the moment series determine each other.
 
 ## Main definitions
 
-* `TauCeti.momentSeries φ a` — the moment series `M(z) = ∑_{n ≥ 0} φ (a ^ n) z ^ n`.
-* `TauCeti.freeCumulantSeries φ a` — the free cumulant series `C(z) = 1 + ∑_{n ≥ 1} κ_n z ^ n`.
-* `TauCeti.rSeries φ a` — the R-series `R(z) = ∑_{n ≥ 0} κ_{n+1} z ^ n`, with
-  `TauCeti.freeCumulantSeries_eq_one_add_X_mul_rSeries` stating `C(z) = 1 + z R(z)`.
+* {forward}`TauCeti.momentSeries` of $`\varphi` and $`a` — the moment series
+  $`M(z) = \sum_{n \ge 0} \varphi (a^n) z^n`.
+* {forward}`TauCeti.freeCumulantSeries` of $`\varphi` and $`a` — the free cumulant series
+  $`C(z) = 1 + \sum_{n \ge 1} \kappa_n z^n`.
+* {forward}`TauCeti.rSeries` of $`\varphi` and $`a` — the R-series
+  $`R(z) = \sum_{n \ge 0} \kappa_{n+1} z^n`, with
+  {forward}`TauCeti.freeCumulantSeries_eq_one_add_X_mul_rSeries` stating $`C(z) = 1 + z R(z)`.
 
 ## Main results
 
-* `TauCeti.apply_pow_eq_sum_prod_coeff_freeCumulantSeries` — the moment–cumulant formula for a
-  single variable, `φ (a ^ n) = ∑_{π ∈ NC(n)} ∏_{B ∈ π} κ_{|B|}(a, …, a)`.
-* `TauCeti.freeCumulantSeries_subst_X_mul_momentSeries` — the functional equation
-  `C(z M(z)) = M(z)`, and `TauCeti.momentSeries_eq_one_add_X_mul_momentSeries_mul_rSeries_subst`
-  — its R-series form `M(z) = 1 + z M(z) R(z M(z))`.
-* `TauCeti.eq_freeCumulantSeries_of_subst_eq` and
-  `TauCeti.freeCumulantSeries_eq_subst_substInvOfIsUnit` — the free cumulant series is the only
-  solution of `C(z M(z)) = M(z)`, namely `C = M ∘ (z M)⁻¹`.
-* `TauCeti.freeCumulantSeries_congr` — equal moment series give equal free cumulant series, and
-  `TauCeti.freeCumulantSeries_eq_iff_momentSeries_eq` — conversely for normalised functionals.
-* `TauCeti.IsFreelyIndependent.rSeries_sum` and `TauCeti.IsFreelyIndependent.rSeries_add` — the
-  R-series is additive on elements of freely independent subalgebras, with the element versions
-  `TauCeti.IsFreelyIndependentElements.rSeries_sum` and
-  `TauCeti.IsFreelyIndependentElements.rSeries_add`.
-* `TauCeti.rSeries_add_algebraMap`, `TauCeti.momentSeries_smul`,
-  `TauCeti.freeCumulantSeries_smul` and `TauCeti.rSeries_smul` — shifts and dilations.
+* {forward}`TauCeti.apply_pow_eq_sum_prod_coeff_freeCumulantSeries` — the moment–cumulant formula
+  for a single variable,
+  $`\varphi(a^n) = \sum_{\pi \in \operatorname{NC}(n)} \prod_{B \in \pi} \kappa_{|B|}(a, \ldots, a)`.
+* {forward}`TauCeti.freeCumulantSeries_subst_X_mul_momentSeries` — the functional equation
+  $`C(z M(z)) = M(z)`, and
+  {forward}`TauCeti.momentSeries_eq_one_add_X_mul_momentSeries_mul_rSeries_subst` — its R-series
+  form $`M(z) = 1 + z M(z) R(z M(z))`.
+* {forward}`TauCeti.eq_freeCumulantSeries_of_subst_eq` and
+  {forward}`TauCeti.freeCumulantSeries_eq_subst_substInvOfIsUnit` — the free cumulant series is the
+  only solution of $`C(z M(z)) = M(z)`, namely $`C = M \circ (z M)^{-1}`.
+* {forward}`TauCeti.freeCumulantSeries_congr` — equal moment series give equal free cumulant series,
+  and {forward}`TauCeti.freeCumulantSeries_eq_iff_momentSeries_eq` — conversely for normalised
+  functionals.
+* {forward}`TauCeti.IsFreelyIndependent.rSeries_sum` and
+  {forward}`TauCeti.IsFreelyIndependent.rSeries_add` — the R-series is additive on elements of
+  freely independent subalgebras, with the element versions
+  {forward}`TauCeti.IsFreelyIndependentElements.rSeries_sum` and
+  {forward}`TauCeti.IsFreelyIndependentElements.rSeries_add`.
+* {forward}`TauCeti.rSeries_add_algebraMap`, {forward}`TauCeti.momentSeries_smul`,
+  {forward}`TauCeti.freeCumulantSeries_smul` and {forward}`TauCeti.rSeries_smul` — shifts and
+  dilations.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 16 (the
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 16 (the
   functional relation between the moment series and the cumulant series of one variable) and
   Lecture 12 (the R-transform and its additivity on free variables, Theorem 12.7).
-* D. Voiculescu, *Addition of certain noncommuting random variables*, J. Funct. Anal. 66 (1986),
+* D. Voiculescu, _Addition of certain noncommuting random variables_, J. Funct. Anal. 66 (1986),
   323–346.
 -/
 
@@ -84,8 +96,8 @@ section MomentSeries
 
 variable [Semiring R] [Monoid A] (φ : A → R) (a : A)
 
-/-- The *moment series* `M(z) = ∑_{n ≥ 0} φ (a ^ n) z ^ n` of `a` with respect to `φ`. Its
-constant coefficient is `φ 1`, which is `1` for a normalised `φ`. -/
+/-- The _moment series_ $`M(z) = \sum_{n \ge 0} \varphi (a^n) z^n` of {lean}`a` with respect to
+{lean}`φ`. Its constant coefficient is {lean}`φ 1`, which is $`1` for a normalised {lean}`φ`. -/
 def momentSeries : R⟦X⟧ :=
   PowerSeries.mk fun n => φ (a ^ n)
 
@@ -94,14 +106,14 @@ def momentSeries : R⟦X⟧ :=
 theorem coeff_momentSeries (n : ℕ) : coeff n (momentSeries φ a) = φ (a ^ n) := by
   rw [momentSeries, coeff_mk]
 
-/-- The constant coefficient of the moment series is `φ 1`. -/
+/-- The constant coefficient of the moment series is {lean}`φ 1`. -/
 @[simp]
 theorem constantCoeff_momentSeries : constantCoeff (momentSeries φ a) = φ 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_momentSeries, pow_zero]
 
 end MomentSeries
 
-/-- Rescaling `a` by `c` rescales its moment series: `M_{c a}(z) = M_a(c z)`. -/
+/-- Rescaling {lean}`a` by {lean}`c` rescales its moment series: $`M_{c a}(z) = M_a(c z)`. -/
 theorem momentSeries_smul [CommSemiring R] [Semiring A] [Algebra R A] (φ : A →ₗ[R] R) (c : R)
     (a : A) : momentSeries φ (c • a) = rescale c (momentSeries φ a) := by
   ext n
@@ -113,19 +125,21 @@ section Monoid
 
 variable [Monoid A] (φ : A → R) (a : A)
 
-/-- The *free cumulant series* `C(z) = 1 + ∑_{n ≥ 1} κ_n(a, …, a) z ^ n` of `a` with respect to
-`φ`, whose `n`-th coefficient is the free cumulant of the constant word of length `n`. -/
+/-- The _free cumulant series_ $`C(z) = 1 + \sum_{n \ge 1} \kappa_n(a, \ldots, a) z^n` of {lean}`a`
+with respect to {lean}`φ`, whose $`n`-th coefficient is the free cumulant of the constant word of
+length $`n`. -/
 def freeCumulantSeries : R⟦X⟧ :=
   PowerSeries.mk fun n => freeCumulant φ (fun _ : Fin n => a) univ
 
-/-- The `n`-th coefficient of the free cumulant series is the free cumulant `κ_n(a, …, a)`. -/
+/-- The {lean}`n`-th coefficient of the free cumulant series is the free cumulant
+$`\kappa_n(a, \ldots, a)`. -/
 @[simp]
 theorem coeff_freeCumulantSeries (n : ℕ) :
     coeff n (freeCumulantSeries φ a) = freeCumulant φ (fun _ : Fin n => a) univ := by
   rw [freeCumulantSeries, coeff_mk]
 
-/-- The free cumulant of a constant word along any finite set `s` of positions in a linear order
-is the coefficient of the free cumulant series at `#s`. -/
+/-- The free cumulant of a constant word along any finite set {lean}`s` of positions in a linear
+order is the coefficient of the free cumulant series at {lean}`#s`. -/
 theorem freeCumulant_const_eq_coeff_freeCumulantSeries {α : Type*} [LinearOrder α]
     (s : Finset α) : freeCumulant φ (fun _ => a) s = coeff #s (freeCumulantSeries φ a) := by
   have h := freeCumulant_comp_of_strictMonoOn (s := univ) φ
@@ -133,55 +147,56 @@ theorem freeCumulant_const_eq_coeff_freeCumulantSeries {α : Type*} [LinearOrder
   simp only [image_orderEmbOfFin_univ, Function.comp_def] at h
   rw [coeff_freeCumulantSeries, ← h]
 
-/-- The constant coefficient of the free cumulant series is `1`. -/
+/-- The constant coefficient of the free cumulant series is $`1`. -/
 @[simp]
 theorem constantCoeff_freeCumulantSeries : constantCoeff (freeCumulantSeries φ a) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_freeCumulantSeries, univ_eq_empty,
     freeCumulant_empty]
 
-/-- The linear coefficient of the free cumulant series is the mean `κ₁(a) = φ a`. -/
+/-- The linear coefficient of the free cumulant series is the mean $`\kappa_1(a) = \varphi a`. -/
 theorem coeff_one_freeCumulantSeries : coeff 1 (freeCumulantSeries φ a) = φ a := by
   rw [coeff_freeCumulantSeries, univ_unique, freeCumulant_singleton]
 
 /-- The quadratic coefficient of the free cumulant series is the variance
-`κ₂(a, a) = φ (a ^ 2) - φ a ^ 2`. -/
+$`\kappa_2(a, a) = \varphi (a^2) - \varphi a^2`. -/
 theorem coeff_two_freeCumulantSeries :
     coeff 2 (freeCumulantSeries φ a) = φ (a ^ 2) - φ a ^ 2 := by
   rw [coeff_freeCumulantSeries, univ_fin2, freeCumulant_pair φ _ Fin.zero_lt_one, sq, sq]
 
-/-- The *R-series* `R(z) = ∑_{n ≥ 0} κ_{n+1}(a, …, a) z ^ n` of `a` with respect to `φ`, the
-formal R-transform, so that `C(z) = 1 + z R(z)`. -/
+/-- The _R-series_ $`R(z) = \sum_{n \ge 0} \kappa_{n+1}(a, \ldots, a) z^n` of {lean}`a` with respect
+to {lean}`φ`, the formal R-transform, so that $`C(z) = 1 + z R(z)`. -/
 def rSeries : R⟦X⟧ :=
   PowerSeries.mk fun n => freeCumulant φ (fun _ : Fin (n + 1) => a) univ
 
-/-- The `n`-th coefficient of the R-series is the free cumulant `κ_{n+1}(a, …, a)`. -/
+/-- The {lean}`n`-th coefficient of the R-series is the free cumulant $`\kappa_{n+1}(a, \ldots, a)`.
+-/
 @[simp]
 theorem coeff_rSeries (n : ℕ) :
     coeff n (rSeries φ a) = freeCumulant φ (fun _ : Fin (n + 1) => a) univ := by
   rw [rSeries, coeff_mk]
 
-/-- The constant coefficient of the R-series is the mean `φ a`. -/
+/-- The constant coefficient of the R-series is the mean {lean}`φ a`. -/
 @[simp]
 theorem constantCoeff_rSeries : constantCoeff (rSeries φ a) = φ a := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_rSeries, Nat.zero_add, univ_unique,
     freeCumulant_singleton]
 
-/-- The free cumulant series is `C(z) = 1 + z R(z)`. -/
+/-- The free cumulant series is $`C(z) = 1 + z R(z)`. -/
 theorem freeCumulantSeries_eq_one_add_X_mul_rSeries :
     freeCumulantSeries φ a = 1 + X * rSeries φ a := by
   ext (_ | n)
   · simp
   · simp [coeff_succ_X_mul]
 
-/-- The coefficient of the free cumulant series at `n + 1` is the coefficient of the R-series at
-`n`. -/
+/-- The coefficient of the free cumulant series at $`n + 1` is the coefficient of the R-series at
+{lean}`n`. -/
 theorem coeff_succ_freeCumulantSeries (n : ℕ) :
     coeff (n + 1) (freeCumulantSeries φ a) = coeff n (rSeries φ a) := by
   rw [coeff_freeCumulantSeries, coeff_rSeries]
 
 /-- The free cumulant series depends only on the moments of positive degree: if
-`φ (a ^ n) = ψ (b ^ n)` for every `n ≠ 0`, then `a` and `b` have the same free cumulants, since the
-blocks of a partition are nonempty. No normalisation is needed. -/
+$`\varphi (a^n) = \psi (b^n)` for every $`n \ne 0`, then {lean}`a` and {lean}`b` have the same free
+cumulants, since the blocks of a partition are nonempty. No normalisation is needed. -/
 theorem freeCumulantSeries_congr {B : Type*} [Monoid B] {ψ : B → R} {b : B}
     (h : ∀ n, n ≠ 0 → coeff n (momentSeries φ a) = coeff n (momentSeries ψ b)) :
     freeCumulantSeries φ a = freeCumulantSeries ψ b := by
@@ -201,9 +216,10 @@ theorem rSeries_congr {B : Type*} [Monoid B] {ψ : B → R} {b : B}
 
 variable {φ}
 
-/-- *The moment–cumulant formula for a single variable*: for a normalised `φ`, the moment
-`φ (a ^ #s)` is the sum over the noncrossing partitions `π` of a finite set `s` of positions of the
-products `∏_{B ∈ π} κ_{|B|}(a, …, a)` of the coefficients of the free cumulant series. -/
+/-- _The moment–cumulant formula for a single variable_: for a normalised {lean}`φ`, the moment
+{lean}`φ (a ^ #s)` is the sum over the noncrossing partitions $`\pi` of a finite set {lean}`s` of
+positions of the products $`\prod_{B \in \pi} \kappa_{|B|}(a, \ldots, a)` of the coefficients of the
+free cumulant series. -/
 theorem apply_pow_eq_sum_prod_coeff_freeCumulantSeries (hφ : φ 1 = 1) {α : Type*}
     [LinearOrder α] (s : Finset α) :
     φ (a ^ #s) =
@@ -215,16 +231,16 @@ theorem apply_pow_eq_sum_prod_coeff_freeCumulantSeries (hφ : φ 1 = 1) {α : Ty
   rw [← apply_prod_eq_sum_prod_freeCumulant φ (fun _ => a) hs]
   simp
 
-/-- *The moment–cumulant functional equation*: for a normalised `φ`, the moment series and the
-free cumulant series of `a` satisfy `C(z M(z)) = M(z)`. -/
+/-- _The moment–cumulant functional equation_: for a normalised {lean}`φ`, the moment series and the
+free cumulant series of {lean}`a` satisfy $`C(z M(z)) = M(z)`. -/
 theorem freeCumulantSeries_subst_X_mul_momentSeries (hφ : φ 1 = 1) :
     (freeCumulantSeries φ a).subst (X * momentSeries φ a) = momentSeries φ a :=
   NoncrossingPartition.subst_eq_of_forall_sum_prod_coeff_eq (α := ℕ)
     (constantCoeff_freeCumulantSeries φ a) fun s => by
       rw [coeff_momentSeries, apply_pow_eq_sum_prod_coeff_freeCumulantSeries a hφ]
 
-/-- *The functional equation of the R-series*: for a normalised `φ`,
-`M(z) = 1 + z M(z) R(z M(z))`. -/
+/-- _The functional equation of the R-series_: for a normalised {lean}`φ`,
+$`M(z) = 1 + z M(z) R(z M(z))`. -/
 theorem momentSeries_eq_one_add_X_mul_momentSeries_mul_rSeries_subst (hφ : φ 1 = 1) :
     momentSeries φ a =
       1 + X * momentSeries φ a * (rSeries φ a).subst (X * momentSeries φ a) := by
@@ -234,15 +250,15 @@ theorem momentSeries_eq_one_add_X_mul_momentSeries_mul_rSeries_subst (hφ : φ 1
     freeCumulantSeries_eq_one_add_X_mul_rSeries]
   rw [subst_add hM, subst_mul hM, subst_one, subst_X hM]
 
-/-- For a normalised `φ`, the linear coefficient of `z M(z)` is the unit `φ 1 = 1`, so that
-`z M(z)` has a compositional inverse. -/
+/-- For a normalised {lean}`φ`, the linear coefficient of $`z M(z)` is the unit {lean}`φ 1 = 1`, so
+that $`z M(z)` has a compositional inverse. -/
 theorem isUnit_coeff_one_X_mul_momentSeries (hφ : φ 1 = 1) :
     IsUnit (coeff 1 (X * momentSeries φ a)) := by
   rw [coeff_succ_X_mul, coeff_zero_eq_constantCoeff_apply, constantCoeff_momentSeries, hφ]
   exact isUnit_one
 
-/-- *Uniqueness of the free cumulant series*: for a normalised `φ`, every power series `C` with
-`C(z M(z)) = M(z)` is the free cumulant series. -/
+/-- _Uniqueness of the free cumulant series_: for a normalised {lean}`φ`, every power series
+{name}`C` with $`C(z M(z)) = M(z)` is the free cumulant series. -/
 theorem eq_freeCumulantSeries_of_subst_eq (hφ : φ 1 = 1) {C : R⟦X⟧}
     (h : C.subst (X * momentSeries φ a) = momentSeries φ a) : C = freeCumulantSeries φ a := by
   have h0 : constantCoeff (X * momentSeries φ a) = 0 := by simp
@@ -251,8 +267,8 @@ theorem eq_freeCumulantSeries_of_subst_eq (hφ : φ 1 = 1) {C : R⟦X⟧}
     ← (subst_eq_iff_eq_subst_substInvOfIsUnit h0 hu).mp
       (freeCumulantSeries_subst_X_mul_momentSeries a hφ)]
 
-/-- For a normalised `φ`, the free cumulant series is the moment series composed with the
-compositional inverse of `z M(z)`: `C = M ∘ (z M)⁻¹`. -/
+/-- For a normalised {lean}`φ`, the free cumulant series is the moment series composed with the
+compositional inverse of $`z M(z)`: $`C = M \circ (z M)^{-1}`. -/
 theorem freeCumulantSeries_eq_subst_substInvOfIsUnit (hφ : φ 1 = 1) :
     freeCumulantSeries φ a = (momentSeries φ a).subst
       ((X * momentSeries φ a).substInvOfIsUnit (isUnit_coeff_one_X_mul_momentSeries a hφ)) :=
@@ -272,7 +288,7 @@ theorem freeCumulantSeries_eq_iff_momentSeries_eq (hφ : φ 1 = 1) {B : Type*} [
   rw [card_univ, Fintype.card_fin] at ha hb
   rw [coeff_momentSeries, coeff_momentSeries, ha, hb, h]
 
-/-- For a normalised `φ`, the free cumulant series of `1` is `1 + X`. -/
+/-- For a normalised {lean}`φ`, the free cumulant series of $`1` is $`1 + X`. -/
 @[simp]
 theorem freeCumulantSeries_one (hφ : φ 1 = 1) :
     freeCumulantSeries φ (1 : A) = 1 + X := by
@@ -287,8 +303,8 @@ section Algebra
 
 variable [Semiring A] [Algebra R A] {φ : A →ₗ[R] R}
 
-/-- Rescaling `a` by `c` rescales its free cumulant series: `C_{c a}(z) = C_a(c z)`, since
-`κ_n` is multilinear. -/
+/-- Rescaling {lean}`a` by {lean}`c` rescales its free cumulant series: $`C_{c a}(z) = C_a(c z)`,
+since $`\kappa_n` is multilinear. -/
 theorem freeCumulantSeries_smul (φ : A →ₗ[R] R) (c : R) (a : A) :
     freeCumulantSeries φ (c • a) = rescale c (freeCumulantSeries φ a) := by
   ext n
@@ -297,8 +313,8 @@ theorem freeCumulantSeries_smul (φ : A →ₗ[R] R) (c : R) (a : A) :
     Fintype.card_fin, smul_eq_mul, RingHom.id_apply] at h
   rw [coeff_freeCumulantSeries, coeff_rescale, coeff_freeCumulantSeries, h]
 
-/-- For a normalised `φ`, adding the scalar `c` to `a` adds the constant `c` to its R-series:
-`R_{a + c}(z) = R_a(z) + c`. Only the mean `κ₁` changes. -/
+/-- For a normalised {lean}`φ`, adding the scalar {lean}`c` to {lean}`a` adds the constant {lean}`c`
+to its R-series: $`R_{a + c}(z) = R_a(z) + c`. Only the mean $`\kappa_1` changes. -/
 theorem rSeries_add_algebraMap (hφ : φ 1 = 1) (a : A) (c : R) :
     rSeries φ (a + algebraMap R A c) = rSeries φ a + PowerSeries.C c := by
   ext (_ | n)
@@ -307,28 +323,30 @@ theorem rSeries_add_algebraMap (hφ : φ 1 = 1) (a : A) (c : R) :
     exact freeCumulant_add_algebraMap φ (fun _ => a) hφ (fun _ => c)
       (by rw [card_univ, Fintype.card_fin]; omega)
 
-/-- Rescaling `a` by `c` transforms its R-series by `R_{c a}(z) = c R_a(c z)`. -/
+/-- Rescaling {lean}`a` by {lean}`c` transforms its R-series by $`R_{c a}(z) = c R_a(c z)`. -/
 theorem rSeries_smul (φ : A →ₗ[R] R) (c : R) (a : A) :
     rSeries φ (c • a) = c • rescale c (rSeries φ a) := by
   ext n
   simp [pow_succ', mul_assoc]
 
-/-- The R-series of `0` vanishes. -/
+/-- The R-series of $`0` vanishes. -/
 @[simp]
 theorem rSeries_zero : rSeries φ (0 : A) = 0 := by
   ext n
   rw [coeff_rSeries, ← freeCumulantMultilinear_apply,
     (freeCumulantMultilinear φ).map_coord_zero 0 rfl, map_zero]
 
-/-- For a normalised `φ`, the R-series of the scalar `c • 1` is the constant `c`: its only nonzero
-free cumulant is its mean. -/
+/-- For a normalised {lean}`φ`, the R-series of the scalar $`c \cdot 1` is the constant {lean}`c`:
+its only nonzero free cumulant is its mean. -/
 @[simp]
 theorem rSeries_algebraMap (hφ : φ 1 = 1) (c : R) :
     rSeries φ (algebraMap R A c) = PowerSeries.C c := by
   simpa using rSeries_add_algebraMap hφ 0 c
 
-/-- *The R-series is additive on free families*: if each `a k` lies in the subalgebra `B k`, with
-`B` freely independent for a normalised `φ`, then `R_{∑ k ∈ T, a k} = ∑ k ∈ T, R_{a k}`. -/
+/-- _The R-series is additive on free families_: if each $`a(k)` lies in the subalgebra $`B(k)`,
+with {lean}`B` freely independent for a normalised {lean}`φ`, then
+$`R_{\sum_{k \in T} a(k)} = \sum_{k \in T} R_{a(k)}`.
+-/
 theorem IsFreelyIndependent.rSeries_sum {ι : Type*} {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {T : Finset ι} {a : ι → A}
     (ha : ∀ k ∈ T, a k ∈ B k) :
@@ -337,8 +355,9 @@ theorem IsFreelyIndependent.rSeries_sum {ι : Type*} {B : ι → Subalgebra R A}
   rw [coeff_rSeries, map_sum, h.freeCumulant_sum hφ (fun k hk _ _ => ha k hk) univ_nonempty]
   simp
 
-/-- *The R-series is additive on two free subalgebras*: if `a ∈ B i` and `b ∈ B j` for `i ≠ j`,
-with `B` freely independent for a normalised `φ`, then `R_{a + b} = R_a + R_b`. -/
+/-- _The R-series is additive on two free subalgebras_: if {lean}`a ∈ B i` and {lean}`b ∈ B j` for
+$`i \ne j`, with {lean}`B` freely independent for a normalised {lean}`φ`, then
+$`R_{a + b} = R_a + R_b`. -/
 theorem IsFreelyIndependent.rSeries_add {ι : Type*} {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A}
     (ha : a ∈ B i) (hb : b ∈ B j) :
@@ -347,16 +366,17 @@ theorem IsFreelyIndependent.rSeries_add {ι : Type*} {B : ι → Subalgebra R A}
   rw [coeff_rSeries, map_add, h.freeCumulant_add hφ hij (fun _ _ => ha) (fun _ _ => hb)
     univ_nonempty, coeff_rSeries, coeff_rSeries]
 
-/-- *The R-series is additive on free elements*: if the elements `c k` are freely independent
-for a normalised `φ`, then `R_{∑ k ∈ T, c k} = ∑ k ∈ T, R_{c k}`. -/
+/-- _The R-series is additive on free elements_: if the elements $`c(k)` are freely independent
+for a normalised {lean}`φ`, then $`R_{\sum_{k \in T} c(k)} = \sum_{k \in T} R_{c(k)}`. -/
 theorem IsFreelyIndependentElements.rSeries_sum {ι : Type*} {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) (T : Finset ι) :
     rSeries φ (∑ k ∈ T, c k) = ∑ k ∈ T, rSeries φ (c k) :=
   (isFreelyIndependentElements_iff.mp h).rSeries_sum hφ fun k _ =>
     Algebra.self_mem_adjoin_singleton R (c k)
 
-/-- *The R-series is additive on two free elements*: if `c i` and `c j`, for `i ≠ j`, belong to a
-freely independent family for a normalised `φ`, then `R_{c i + c j} = R_{c i} + R_{c j}`. -/
+/-- _The R-series is additive on two free elements_: if {lean}`c i` and {lean}`c j`, for $`i \ne j`,
+belong to a freely independent family for a normalised {lean}`φ`, then
+$`R_{c i + c j} = R_{c i} + R_{c j}`. -/
 theorem IsFreelyIndependentElements.rSeries_add {ι : Type*} {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) :
     rSeries φ (c i + c j) = rSeries φ (c i) + rSeries φ (c j) :=

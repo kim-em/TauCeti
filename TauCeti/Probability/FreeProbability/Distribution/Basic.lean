@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.FreeAlgebra
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.Algebra.FreeAlgebra
 
+set_option doc.verso true
+
 /-!
 # Joint algebraic distributions
 
@@ -23,14 +25,14 @@ noncommutative polynomial substitutions. In particular, equal joint distribution
 equal after applying the same family of polynomials. For two functionals on the same algebra,
 equality of joint distributions is equivalent to agreement on the generated subalgebra.
 
-Normalization is separate: the value on `1` is the original functional's value on `1`.
+Normalization is separate: the value on $`1` is the original functional's value on $`1`.
 These are algebraic distributions; no involution or analytic scalar law is introduced here.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 4.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 4.
 
-The word-moment criterion uses Mathlib's `FreeAlgebra.basisFreeMonoid`.
+The word-moment criterion uses Mathlib's {name}`FreeAlgebra.basisFreeMonoid`.
 -/
 
 public section
@@ -40,8 +42,9 @@ namespace TauCeti
 variable {R A B ι κ : Type*} [CommSemiring R]
   [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 
-/-- The joint algebraic distribution of `a` with respect to `φ`: evaluate a noncommutative
-polynomial at `a`, then apply `φ`. Normalization and positivity are separate conditions. -/
+/-- The joint algebraic distribution of {lean}`a` with respect to {lean}`φ`: evaluate a
+noncommutative polynomial at {lean}`a`, then apply {lean}`φ`. Normalization and positivity are
+separate conditions. -/
 noncomputable def jointDistribution (φ : A →ₗ[R] R) (a : ι → A) :
     FreeAlgebra R ι →ₗ[R] R :=
   φ.comp (FreeAlgebra.lift R a).toLinearMap
@@ -55,7 +58,7 @@ theorem jointDistribution_apply (φ : A →ₗ[R] R) (a : ι → A) (p : FreeAlg
     jointDistribution φ a p = φ (FreeAlgebra.lift R a p) := (rfl)
 
 /-- Evaluating the distribution on a word gives its ordered moment. For the empty word this
-is `φ 1`. -/
+is {lean}`φ 1`. -/
 theorem jointDistribution_list_prod (φ : A →ₗ[R] R) (a : ι → A) (w : List ι) :
     jointDistribution φ a (w.map (FreeAlgebra.ι R)).prod = φ (w.map a).prod := by
   simp [map_list_prod, List.map_map, Function.comp_def]

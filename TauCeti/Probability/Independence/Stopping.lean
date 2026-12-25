@@ -13,47 +13,59 @@ import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Process.StoppedValue
 import TauCeti.Probability.Process.StoppingApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Law and independence of processes sampled at a stopping time
 
-Suppose a family of random variables `(U s)_{s}` shares a common law `ν` and each `U s` is
-independent of the filtration slice `ℱ s`. Sampling `U` at a stopping time `τ` preserves both
-properties without requiring ambient measurability beyond the almost-everywhere measurability
-carried by `HasLaw`: on every event `A ∈ hτ.measurableSpace`, the restriction to `A ∩ {τ ≠ ⊤}`
-pushes `stoppedValue U τ` forward to `P (A ∩ {τ ≠ ⊤}) • ν`. When `τ` is almost surely finite,
-`stoppedValue U τ` has law `ν` under a probability measure and is independent of
-`hτ.measurableSpace` under any zero or probability measure.
+Suppose a family of random variables $`(U s)_s` shares a common law $`\nu` and each $`U(s)` is
+independent of the filtration slice $`\mathcal{F} s`. Sampling $`U` at a stopping time $`\tau`
+preserves both properties without requiring ambient measurability beyond the almost-everywhere
+measurability carried by {name}`ProbabilityTheory.HasLaw`: on every event $`A` of the stopped
+σ-algebra {name}`MeasureTheory.IsStoppingTime.measurableSpace` of $`\tau`, the
+restriction to $`A \cap \{\tau \ne \top\}` pushes $`\operatorname{stoppedValue}(U, \tau)` forward to
+$`P(A \cap \{\tau \ne \top\}) \cdot \nu`. When $`\tau` is almost surely finite,
+$`\operatorname{stoppedValue}(U, \tau)` has law $`\nu` under a probability measure and is
+independent of that σ-algebra under any zero or probability measure.
 
-The countable-range case decomposes `A ∩ {τ ≠ ⊤}` along the countably many level sets `{τ = s}`,
-requiring neither a topology on time nor any regularity of `U`. For nonnegative real times,
-upward dyadic approximations pass the restricted law to right-continuous families taking values
-in a pseudo-metrizable Borel space, on arbitrary raw filtrations. Specializing `U s` to the
-shifted increment path `t ↦ X (s + t) ω - X s ω` gives the full path-space law and independence of
-the restarted increment process `t ↦ stoppedValue X (fun ω' ↦ τ ω' + t) ω - stoppedValue X τ ω`.
+The countable-range case decomposes $`A \cap \{\tau \ne \top\}` along the countably many level sets
+$`\{\tau = s\}`, requiring neither a topology on time nor any regularity of $`U`. For nonnegative
+real times, upward dyadic approximations pass the restricted law to right-continuous families taking
+values in a pseudo-metrizable Borel space, on arbitrary raw filtrations. Specializing $`U(s)` to the
+shifted increment path $`t \mapsto X (s + t) \omega - X s \omega` gives the full path-space law and
+independence of the restarted increment process
+$`t \mapsto \operatorname{stoppedValue}(X, \omega' \mapsto \tau(\omega') + t)(\omega) - \operatorname{stoppedValue}(X, \tau)(\omega)`.
 
 ## Main declarations
 
-* `IsStoppingTime.hasLaw_restrict_stoppedValue_of_countable_range`,
-  `IsStoppingTime.hasLaw_stoppedValue_of_countable_range`, and
-  `IsStoppingTime.indep_stoppedValue_of_countable_range`: law and independence at countable-range
-  stopping times over a partial order.
-* `IsStoppingTime.hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue_of_countable_range`,
-  `IsStoppingTime.hasLaw_stoppedValue_add_const_sub_stoppedValue_of_countable_range`, and
-  `IsStoppingTime.indep_stoppedValue_add_const_sub_stoppedValue_of_countable_range`: restarted
-  increment path laws and independence at countable-range stopping times.
-* `IsStoppingTime.hasLaw_restrict_stoppedValue`,
-  `IsStoppingTime.hasLaw_stoppedValue`, and
-  `IsStoppingTime.indep_stoppedValue`: law and independence for right-continuous families indexed
-  by `ℝ≥0` at arbitrary stopping times.
-* `IsStoppingTime.hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue`,
-  `IsStoppingTime.hasLaw_stoppedValue_add_const_sub_stoppedValue`, and
-  `IsStoppingTime.indep_stoppedValue_add_const_sub_stoppedValue`: restarted increment path laws and
-  independence for right-continuous group-valued processes indexed by `ℝ≥0`.
+* {forward (full := MeasureTheory.IsStoppingTime.hasLaw_restrict_stoppedValue_of_countable_range)}`IsStoppingTime.hasLaw_restrict_stoppedValue_of_countable_range`,
+  {forward (full := MeasureTheory.IsStoppingTime.hasLaw_stoppedValue_of_countable_range)}`IsStoppingTime.hasLaw_stoppedValue_of_countable_range`,
+  and
+  {forward (full := MeasureTheory.IsStoppingTime.indep_stoppedValue_of_countable_range)}`IsStoppingTime.indep_stoppedValue_of_countable_range`:
+  law and independence at countable-range stopping times over a partial order.
+* {forward (full := MeasureTheory.IsStoppingTime.hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue_of_countable_range)}`IsStoppingTime.hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue_of_countable_range`,
+  {forward (full := MeasureTheory.IsStoppingTime.hasLaw_stoppedValue_add_const_sub_stoppedValue_of_countable_range)}`IsStoppingTime.hasLaw_stoppedValue_add_const_sub_stoppedValue_of_countable_range`,
+  and
+  {forward (full := MeasureTheory.IsStoppingTime.indep_stoppedValue_add_const_sub_stoppedValue_of_countable_range)}`IsStoppingTime.indep_stoppedValue_add_const_sub_stoppedValue_of_countable_range`:
+  restarted increment path laws and independence at countable-range stopping times.
+* {forward (full := MeasureTheory.IsStoppingTime.hasLaw_restrict_stoppedValue)}`IsStoppingTime.hasLaw_restrict_stoppedValue`,
+  {forward (full := MeasureTheory.IsStoppingTime.hasLaw_stoppedValue)}`IsStoppingTime.hasLaw_stoppedValue`,
+  and
+  {forward (full := MeasureTheory.IsStoppingTime.indep_stoppedValue)}`IsStoppingTime.indep_stoppedValue`:
+  law and independence for right-continuous families indexed by $`\mathbb{R}\ge0` at arbitrary
+  stopping times.
+* {forward (full := MeasureTheory.IsStoppingTime.hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue)}`IsStoppingTime.hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue`,
+  {forward (full := MeasureTheory.IsStoppingTime.hasLaw_stoppedValue_add_const_sub_stoppedValue)}`IsStoppingTime.hasLaw_stoppedValue_add_const_sub_stoppedValue`,
+  and
+  {forward (full := MeasureTheory.IsStoppingTime.indep_stoppedValue_add_const_sub_stoppedValue)}`IsStoppingTime.indep_stoppedValue_add_const_sub_stoppedValue`:
+  restarted increment path laws and independence for right-continuous group-valued processes indexed
+  by $`\mathbb{R}\ge0`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §2.6.
 -/
 
@@ -118,9 +130,10 @@ private lemma hasLaw_restrict_stoppedValue_of_countable_range_of_measurable
   rw [← measure_biUnion hR hdisj fun s _ ↦ hslice_meas s, ← hdecomp, smul_apply, smul_eq_mul,
     mul_comm]
 
-/-- At a countable-range stopping time `τ`, if each `U s` has law `ν` and is independent of `ℱ s`,
-then on `A ∩ {τ ≠ ⊤}` for any `A ∈ hτ.measurableSpace` the stopped value `stoppedValue U τ` has
-law `P (A ∩ {τ ≠ ⊤}) • ν`. -/
+/-- At a countable-range stopping time {lean}`τ`, if each $`U(s)` has law {lean}`ν` and is
+independent of $`\mathcal{F} s`, then on $`A \cap \{\tau \ne \top\}` for any $`A` in the
+stopped σ-algebra {name}`MeasureTheory.IsStoppingTime.measurableSpace` the stopped value
+{lean}`stoppedValue U τ` has law $`P(A \cap \{\tau \ne \top\}) \cdot \nu`. -/
 theorem hasLaw_restrict_stoppedValue_of_countable_range (hτ : IsStoppingTime ℱ τ)
     (hc : (range τ).Countable) (hlaw : ∀ s, HasLaw (U s) ν P)
     (hind : ∀ s, Indep (.comap (U s) inferInstance) (ℱ s) P) {A : Set Ω}
@@ -150,8 +163,8 @@ theorem hasLaw_restrict_stoppedValue_of_countable_range (hτ : IsStoppingTime �
     rw [stoppedValue_of_eq h, stoppedValue_of_eq h]
     exact hω s ⟨ω, h⟩
 
-/-- At an almost-surely finite stopping time with countable range, a family sharing a law `ν` with
-each slice independent of `ℱ s` retains the law `ν`. -/
+/-- At an almost-surely finite stopping time with countable range, a family sharing a law {lean}`ν`
+with each slice independent of $`\mathcal{F} s` retains the law {lean}`ν`. -/
 theorem hasLaw_stoppedValue_of_countable_range [IsProbabilityMeasure P] (hτ : IsStoppingTime ℱ τ)
     (hc : (range τ).Countable) (hfin : ∀ᵐ ω ∂P, τ ω ≠ ⊤) (hlaw : ∀ s, HasLaw (U s) ν P)
     (hind : ∀ s, Indep (.comap (U s) inferInstance) (ℱ s) P) :
@@ -161,8 +174,8 @@ theorem hasLaw_stoppedValue_of_countable_range [IsProbabilityMeasure P] (hτ : I
   exact hrest.of_restrict_of_ae_mem hfin
 
 /-- Under a zero or probability measure, at an almost-surely finite stopping time with countable
-range, a family sharing a law `ν` with each slice independent of `ℱ s` has stopped value
-independent of `hτ.measurableSpace`. -/
+range, a family sharing a law {lean}`ν` with each slice independent of $`\mathcal{F} s` has stopped
+value independent of {lean}`hτ.measurableSpace`. -/
 theorem indep_stoppedValue_of_countable_range [IsZeroOrProbabilityMeasure P]
     (hτ : IsStoppingTime ℱ τ) (hc : (range τ).Countable) (hfin : ∀ᵐ ω ∂P, τ ω ≠ ⊤)
     (hlaw : ∀ s, HasLaw (U s) ν P)
@@ -171,10 +184,11 @@ theorem indep_stoppedValue_of_countable_range [IsZeroOrProbabilityMeasure P]
   indep_comap_of_forall_hasLaw_restrict_inter hτ.measurableSpace_le hfin fun _ hA ↦
     hτ.hasLaw_restrict_stoppedValue_of_countable_range hc hlaw hind hA
 
-/-- At a countable-range stopping time `τ`, if every deterministic shifted increment path
-`t ↦ X (s + t) ω - X s ω` shares a path-space law `ν` and is independent of `ℱ s`, then on
-`A ∩ {τ ≠ ⊤}` for any `A ∈ hτ.measurableSpace` the restarted increment path has law
-`P (A ∩ {τ ≠ ⊤}) • ν`. -/
+/-- At a countable-range stopping time {lean}`τ`, if every deterministic shifted increment path
+$`t \mapsto X (s + t) \omega - X s \omega` shares a path-space law {lean}`ν` and is independent of
+$`\mathcal{F} s`, then on $`A \cap \{\tau \ne \top\}` for any $`A` in the
+stopped σ-algebra {name}`MeasureTheory.IsStoppingTime.measurableSpace` the restarted increment path
+has law $`P(A \cap \{\tau \ne \top\}) \cdot \nu`. -/
 theorem hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue_of_countable_range
     {E : Type*} [Add ι] [MeasurableSpace E] [Sub E] {ν : Measure (ι → E)} {X : ι → Ω → E}
     (hτ : IsStoppingTime ℱ τ) (hc : (range τ).Countable)
@@ -191,8 +205,8 @@ theorem hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue_of_countable_ran
   exact stoppedValue_add_const_sub_stoppedValue (u := X) (τ := τ) t hω
 
 /-- At an almost-surely finite stopping time with countable range, if every deterministic shifted
-increment path `t ↦ X (s + t) ω - X s ω` shares a path-space law `ν` and is independent of `ℱ s`,
-then the restarted increment path retains the law `ν`. -/
+increment path $`t \mapsto X (s + t) \omega - X s \omega` shares a path-space law {lean}`ν` and is
+independent of $`\mathcal{F} s`, then the restarted increment path retains the law {lean}`ν`. -/
 theorem hasLaw_stoppedValue_add_const_sub_stoppedValue_of_countable_range
     {E : Type*} [Add ι] [MeasurableSpace E] [Sub E] [IsProbabilityMeasure P]
     {ν : Measure (ι → E)} {X : ι → Ω → E} (hτ : IsStoppingTime ℱ τ) (hc : (range τ).Countable)
@@ -208,9 +222,9 @@ theorem hasLaw_stoppedValue_add_const_sub_stoppedValue_of_countable_range
   exact hrest.of_restrict_of_ae_mem hfin
 
 /-- Under a zero or probability measure, at an almost-surely finite stopping time with countable
-range, if every deterministic shifted increment path `t ↦ X (s + t) ω - X s ω` shares a path-space
-law `ν` and is independent of `ℱ s`, then the restarted increment path is independent of
-`hτ.measurableSpace`. -/
+range, if every deterministic shifted increment path $`t \mapsto X (s + t) \omega - X s \omega`
+shares a path-space law {lean}`ν` and is independent of $`\mathcal{F} s`, then the restarted
+increment path is independent of {lean}`hτ.measurableSpace`. -/
 theorem indep_stoppedValue_add_const_sub_stoppedValue_of_countable_range
     {E : Type*} [Add ι] [MeasurableSpace E] [Sub E] [IsZeroOrProbabilityMeasure P]
     {ν : Measure (ι → E)} {X : ι → Ω → E} (hτ : IsStoppingTime ℱ τ) (hc : (range τ).Countable)
@@ -232,10 +246,11 @@ variable {Ω β : Type*} {mΩ : MeasurableSpace Ω} [TopologicalSpace β]
   {ℱ : Filtration ℝ≥0 mΩ} {P : Measure Ω} {ν : Measure β}
   {U : ℝ≥0 → Ω → β} {τ : Ω → WithTop ℝ≥0}
 
-/-- At an arbitrary stopping time `τ` on a filtration indexed by `ℝ≥0`, an almost-surely
-right-continuous family into a pseudo-metrizable Borel space with common law `ν` and slices
-independent of `ℱ s` has restricted law `P (A ∩ {τ ≠ ⊤}) • ν` on `A ∩ {τ ≠ ⊤}` for every
-`A ∈ hτ.measurableSpace`. -/
+/-- At an arbitrary stopping time {lean}`τ` on a filtration indexed by $`\mathbb{R}\ge0`, an
+almost-surely right-continuous family into a pseudo-metrizable Borel space with common law {lean}`ν`
+and slices independent of $`\mathcal{F} s` has restricted law
+$`P(A \cap \{\tau \ne \top\}) \cdot \nu` on $`A \cap \{\tau \ne \top\}` for every $`A` measurable
+for the stopping-time σ-algebra {name}`MeasureTheory.IsStoppingTime.measurableSpace` of $`\tau`. -/
 theorem hasLaw_restrict_stoppedValue [IsFiniteMeasure P] (hτ : IsStoppingTime ℱ τ)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous (fun t ↦ U t ω)) (hlaw : ∀ s, HasLaw (U s) ν P)
     (hind : ∀ s, Indep (.comap (U s) inferInstance) (ℱ s) P) {A : Set Ω}
@@ -262,9 +277,9 @@ theorem hasLaw_restrict_stoppedValue [IsFiniteMeasure P] (hτ : IsStoppingTime �
   exact TauCeti.tendsto_stoppedValue_dyadicCeilTime U τ ω hωA'.2
     ((isRightContinuous_iff_continuousWithinAt_Ici.1 hω) _)
 
-/-- At an almost-surely finite stopping time on a filtration indexed by `ℝ≥0`, an almost-surely
-right-continuous family into a pseudo-metrizable Borel space sharing law `ν` with slices
-independent of `ℱ s` retains law `ν`. -/
+/-- At an almost-surely finite stopping time on a filtration indexed by $`\mathbb{R}\ge0`, an
+almost-surely right-continuous family into a pseudo-metrizable Borel space sharing law {lean}`ν`
+with slices independent of $`\mathcal{F} s` retains law {lean}`ν`. -/
 theorem hasLaw_stoppedValue [IsProbabilityMeasure P] (hτ : IsStoppingTime ℱ τ)
     (hfin : ∀ᵐ ω ∂P, τ ω ≠ ⊤) (hrc : ∀ᵐ ω ∂P, IsRightContinuous (fun t ↦ U t ω))
     (hlaw : ∀ s, HasLaw (U s) ν P)
@@ -275,9 +290,9 @@ theorem hasLaw_stoppedValue [IsProbabilityMeasure P] (hτ : IsStoppingTime ℱ �
   exact hrest.of_restrict_of_ae_mem hfin
 
 /-- Under a zero or probability measure, at an almost-surely finite stopping time on a filtration
-indexed by `ℝ≥0`, an almost-surely right-continuous family into a pseudo-metrizable Borel space
-sharing law `ν` with slices independent of `ℱ s` has stopped value independent of
-`hτ.measurableSpace`. -/
+indexed by $`\mathbb{R}\ge0`, an almost-surely right-continuous family into a pseudo-metrizable
+Borel space sharing law {lean}`ν` with slices independent of $`\mathcal{F} s` has stopped value
+independent of {lean}`hτ.measurableSpace`. -/
 theorem indep_stoppedValue [IsZeroOrProbabilityMeasure P] (hτ : IsStoppingTime ℱ τ)
     (hfin : ∀ᵐ ω ∂P, τ ω ≠ ⊤) (hrc : ∀ᵐ ω ∂P, IsRightContinuous (fun t ↦ U t ω))
     (hlaw : ∀ s, HasLaw (U s) ν P)
@@ -286,11 +301,13 @@ theorem indep_stoppedValue [IsZeroOrProbabilityMeasure P] (hτ : IsStoppingTime 
   indep_comap_of_forall_hasLaw_restrict_inter hτ.measurableSpace_le hfin fun _ hA ↦
     hτ.hasLaw_restrict_stoppedValue hrc hlaw hind hA
 
-/-- At an arbitrary stopping time `τ` on a filtration indexed by `ℝ≥0`, for an almost-surely
-right-continuous process `X` into a second-countable pseudo-metrizable Borel additive group with
-continuous subtraction whose deterministic shifted increment paths share a law `ν` and are
-independent of `ℱ s`, restricting `P` to `A ∩ {τ ≠ ⊤}` for any `A ∈ hτ.measurableSpace` gives the
-restarted increment path law `P (A ∩ {τ ≠ ⊤}) • ν`. -/
+/-- At an arbitrary stopping time {lean}`τ` on a filtration indexed by $`\mathbb{R}\ge0`, for an
+almost-surely right-continuous process {lean}`X` into a second-countable pseudo-metrizable Borel
+additive group with continuous subtraction whose deterministic shifted increment paths share a law
+{lean}`ν` and are independent of $`\mathcal{F} s`, restricting {lean}`P` to
+$`A \cap \{\tau \ne \top\}` for any $`A` measurable for the stopping-time σ-algebra
+{name}`MeasureTheory.IsStoppingTime.measurableSpace` of $`\tau` gives the restarted increment path
+law $`P(A \cap \{\tau \ne \top\}) \cdot \nu`. -/
 theorem hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue
     {E : Type*} [TopologicalSpace E] [SecondCountableTopology E]
     [TopologicalSpace.PseudoMetrizableSpace E] [AddGroup E] [ContinuousSub E]
@@ -327,10 +344,11 @@ theorem hasLaw_restrict_stoppedValue_add_const_sub_stoppedValue
   ext i
   exact stoppedValue_add_const_sub_stoppedValue (u := X) (τ := τ) i.val hω
 
-/-- At an almost-surely finite stopping time on a filtration indexed by `ℝ≥0`, for an almost-surely
-right-continuous process `X` into a second-countable pseudo-metrizable Borel additive group with
-continuous subtraction whose deterministic shifted increment paths share a law `ν` and are
-independent of `ℱ s`, the restarted increment path retains the law `ν`. -/
+/-- At an almost-surely finite stopping time on a filtration indexed by $`\mathbb{R}\ge0`, for an
+almost-surely right-continuous process {lean}`X` into a second-countable pseudo-metrizable Borel
+additive group with continuous subtraction whose deterministic shifted increment paths share a law
+{lean}`ν` and are independent of $`\mathcal{F} s`, the restarted increment path retains the law
+{lean}`ν`. -/
 theorem hasLaw_stoppedValue_add_const_sub_stoppedValue
     {E : Type*} [TopologicalSpace E] [SecondCountableTopology E]
     [TopologicalSpace.PseudoMetrizableSpace E] [AddGroup E] [ContinuousSub E]
@@ -347,10 +365,10 @@ theorem hasLaw_stoppedValue_add_const_sub_stoppedValue
   exact hrest.of_restrict_of_ae_mem hfin
 
 /-- Under a zero or probability measure, at an almost-surely finite stopping time on a filtration
-indexed by `ℝ≥0`, for an almost-surely right-continuous process `X` into a second-countable
-pseudo-metrizable Borel additive group with continuous subtraction whose deterministic shifted
-increment paths share a law `ν` and are independent of `ℱ s`, the restarted increment path is
-independent of `hτ.measurableSpace`. -/
+indexed by $`\mathbb{R}\ge0`, for an almost-surely right-continuous process {lean}`X` into a
+second-countable pseudo-metrizable Borel additive group with continuous subtraction whose
+deterministic shifted increment paths share a law {lean}`ν` and are independent of $`\mathcal{F} s`,
+the restarted increment path is independent of {lean}`hτ.measurableSpace`. -/
 theorem indep_stoppedValue_add_const_sub_stoppedValue
     {E : Type*} [TopologicalSpace E] [SecondCountableTopology E]
     [TopologicalSpace.PseudoMetrizableSpace E] [AddGroup E] [ContinuousSub E]

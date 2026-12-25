@@ -12,67 +12,81 @@ import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Probability.Finance.LogSpot
 import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.WholeLine
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted log-spot pricing operator on parabolic Hölder spaces
 
-Write `a = σ² / 2`, and let `r` be the short rate. In log-spot coordinates the pricing
-operator is `∂ₜ + a ∂ᵧ² + (r - a) ∂ᵧ - r`. Conjugating by the weight `1 + exp y`
-turns prices of linear growth in the spot into bounded functions. This file constructs
-its coefficients as bounded parabolic Hölder fields and the resulting operator as a
-continuous linear map on `ParabolicC2HolderSpace`:
+Write $`a = \sigma^2 / 2`, and let $`r` be the short rate. In log-spot coordinates the pricing
+operator is $`\partial_t + a \partial_y^2 + (r - a) \partial_y - r`. Conjugating by the weight
+$`1 + \exp y` turns prices of linear growth in the spot into bounded functions. This file constructs
+its coefficients as bounded parabolic Hölder fields and the resulting operator as a continuous
+linear map on {forward_lean (ns := TauCeti.Finance)}`ParabolicC2HolderSpace`:
 
-`∂ₜ + a ∂ᵧ² + (r + a (2 sigmoid y - 1)) ∂ᵧ - r (1 - sigmoid y)`.
+$`\partial_t + a \partial_y^2 + (r + a (2 \operatorname{sigmoid}(y) - 1)) \partial_y - r (1 - \operatorname{sigmoid}(y))`.
 
-The second-order coefficient is unchanged, so a positive lower bound for `a` is preserved.
-The construction needs no ellipticity or sign assumption. Both `a` and `r` may be parabolic
+The second-order coefficient is unchanged, so a positive lower bound for $`a` is preserved.
+The construction needs no ellipticity or sign assumption. Both $`a` and $`r` may be parabolic
 Hölder fields, although the financial short rate is normally independent of space. The
 coefficient formulas and operator identity hold on the closed time slab, using within
 derivatives at its endpoints.
 
 The construction and conjugation identity use
-`ParabolicC2HolderSpace.weightFirstOrderCoeff` and
-`ParabolicC2HolderSpace.weightZerothOrderCoeff`, with the gradient and Hessian of
-`log (1 + exp y)`. The zeroth-order coefficient simplifies to an expression independent
-of `a`. Identification with the spot pricing equation uses `TauCeti.Finance.pde_comp_exp`.
+{name (full := TauCeti.ParabolicC2HolderSpace.weightFirstOrderCoeff)}`ParabolicC2HolderSpace.weightFirstOrderCoeff`
+and
+{name (full := TauCeti.ParabolicC2HolderSpace.weightZerothOrderCoeff)}`ParabolicC2HolderSpace.weightZerothOrderCoeff`,
+with the gradient and Hessian of $`\log(1 + \exp y)`. The zeroth-order coefficient simplifies to an
+expression independent of $`a`. Identification with the spot pricing equation uses
+{name}`TauCeti.Finance.pde_comp_exp`.
 
 ## Norm bounds and spot-PDE identities
 
-For `α ≤ 1`, the coefficients satisfy `‖A_w‖ ≤ ‖a‖`, `‖B_w‖ ≤ 5 ‖a‖ + ‖r‖`, and `‖C_w‖ ≤ 3 ‖r‖`
-(`norm_weightedLogSpot{Second,First,Zeroth}OrderCoeff_le`). The three spot-PDE identities
-`pde_weightedLogSpotPrice_{,Ici_,Ioo_}eq_mul_weightedLogSpotPricingOperatorL` transfer
-`weightedLogSpotPricingOperatorL` to `weightedLogSpotPrice u` (within `[t₀, t₁]`, within
-`[t₀, ∞)` on `[t₀, t₁)`, and ordinary `deriv` on `(t₀, t₁)`), feeding
-`existsUnique_pde_weightedLogSpotPrice_eq_zero` and the spot-PDE theorems in
-`Pricing/Existence.lean`.
+For $`\alpha \le 1`, the coefficients satisfy $`\|A_w\| \le \|a\|`, $`\|B_w\| \le 5 \|a\| + \|r\|`,
+and $`\|C_w\| \le 3 \|r\|`
+({forward}`TauCeti.Finance.norm_weightedLogSpotSecondOrderCoeff_le`,
+{forward}`TauCeti.Finance.norm_weightedLogSpotFirstOrderCoeff_le` and
+{forward}`TauCeti.Finance.norm_weightedLogSpotZerothOrderCoeff_le`). The three spot-PDE identities
+{forward}`TauCeti.Finance.pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL`,
+{forward}`TauCeti.Finance.pde_weightedLogSpotPrice_Ici_eq_mul_weightedLogSpotPricingOperatorL` and
+{forward}`TauCeti.Finance.pde_weightedLogSpotPrice_Ioo_eq_mul_weightedLogSpotPricingOperatorL`
+transfer
+{forward (full := TauCeti.Finance.weightedLogSpotPricingOperatorL)}`weightedLogSpotPricingOperatorL`
+to {forward_lean (ns := TauCeti.Finance)}`weightedLogSpotPrice u` (within $`[t_0, t_1]`, within
+$`[t_0, \infty)` on $`[t_0, t_1)`, and ordinary {name}`deriv` on $`(t_0, t_1)`), feeding
+{name (scope := "TauCeti.Probability.Finance.Pricing.Existence")}`TauCeti.Finance.existsUnique_pde_weightedLogSpotPrice_eq_zero`
+and the spot-PDE theorems in {module -checked}`TauCeti.Probability.Finance.Pricing.Existence`.
 
 ## The terminal-value problem
 
-For `a ≥ 0` the operator is degenerate parabolic, and the terminal-value problem
-`P u = g`, `u(·, t₁) = h` has at most one solution in `C_b^{2+α,1+α/2}`
-(`TauCeti.Finance.eq_of_weightedLogSpotPricingOperatorL_eq`): the terminal-data map
-`u ↦ (P u, u(·, t₁))` is injective
-(`TauCeti.Finance.injective_weightedLogSpotPricingOperatorL_prod_spatialTraceL`). Quantitatively,
-if the rate is bounded below, `r ≥ -γ` with `0 ≤ γ`, then
+For $`a \ge 0` the operator is degenerate parabolic, and the terminal-value problem $`P u = g`,
+$`u(\cdot, t_1) = h` has at most one solution in $`C_b^{2+\alpha,1+\alpha/2}`
+({forward}`TauCeti.Finance.eq_of_weightedLogSpotPricingOperatorL_eq`): the terminal-data map
+$`u \mapsto (P u, u(\cdot, t_1))` is injective
+({forward}`TauCeti.Finance.injective_weightedLogSpotPricingOperatorL_prod_spatialTraceL`).
+Quantitatively, if the rate is bounded below, $`r \ge -\gamma` with $`0 \le \gamma`, then
 
-`|u(y, t)| ≤ exp (γ (t₁ - t)) (sup |u(·, t₁)| + (t₁ - t) sup |P u|)`
+$`|u(y, t)| \le \exp (\gamma (t_1 - t)) (\sup |u(\cdot, t_1)| + (t_1 - t) \sup |P u|)`
 
-(`TauCeti.Finance.abs_le_exp_mul_mul_add_mul_of_abs_weightedLogSpotPricingOperatorL_le`). This is
-the supremum bound that turns a Schauder estimate with a lower-order term `‖u‖_∞` on its right
-side into an a priori estimate in terms of `P u` and the terminal trace alone. Only the lower
-bound on `r` enters: the zeroth-order coefficient `-r (1 - sigmoid y)` is then at most `γ`,
-since `0 < 1 - sigmoid y < 1`. For a nonnegative short rate the bound holds with `γ = 0`.
+({forward}`TauCeti.Finance.abs_le_exp_mul_mul_add_mul_of_abs_weightedLogSpotPricingOperatorL_le`).
+This is the supremum bound that turns a Schauder estimate with a lower-order term $`\|u\|_{\infty}`
+on its right side into an a priori estimate in terms of $`P u` and the terminal trace alone. Only
+the lower bound on $`r` enters: the zeroth-order coefficient $`-r(1 - \operatorname{sigmoid}(y))` is
+then at most $`\gamma`, since $`0 < 1 - \operatorname{sigmoid}(y) < 1`. For a nonnegative short rate
+the bound holds with $`\gamma = 0`.
 
-For a price `C(s, t) = (1 + s) u(log s, t)` the statements transfer through
-`TauCeti.Finance.weightedLogSpotPricingOperatorL_eq_spot`. In spot coordinates, uniqueness of
-classical prices of linear growth, for bounded volatility and a bounded rate depending on time
-only, is `TauCeti.Finance.eq_of_pde_eq_of_terminal_eq`.
+For a price $`C(s, t) = (1 + s) u(\log s, t)` the statements transfer through
+{forward}`TauCeti.Finance.weightedLogSpotPricingOperatorL_eq_spot`. In spot coordinates, uniqueness
+of classical prices of linear growth, for bounded volatility and a bounded rate depending on time
+only, is
+{name (scope := "TauCeti.Probability.Finance.Comparison")}`TauCeti.Finance.eq_of_pde_eq_of_terminal_eq`.
 
 ## References
 
-* P. Wilmott, S. Howison, J. Dewynne, *The Mathematics of Financial Derivatives*,
+* P. Wilmott, S. Howison, J. Dewynne, _The Mathematics of Financial Derivatives_,
   Cambridge University Press, 1995, §5.4.
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Prentice-Hall, 1964,
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Prentice-Hall, 1964,
   Chapter 2, Section 4.
 -/
 
@@ -91,9 +105,10 @@ variable {α : ℝ≥0} {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 private local instance : NormedAddCommGroup (ℝ →L[ℝ] ℝ) := inferInstance
 private local instance : NormedSpace ℝ (ℝ →L[ℝ] ℝ) := inferInstance
 /-- A local shortcut for the norm on Hessians on the line. Without it, instance search for the
-operator norm on `(ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ`, the coefficient space of the second-order term,
-fails, for the reason explained in `TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. It is not
-private, so that public statements may mention that coefficient space. -/
+operator norm on {lean}`(ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ`, the coefficient space of the second-order
+term, fails, for the reason explained in
+{Lean.Doc.module}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`.
+It is not private, so that public statements may mention that coefficient space. -/
 local instance : NormedAddCommGroup (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) := inferInstance
 /-- A local shortcut for scalar operations on Hessians on the line, needed for the same reason. -/
 local instance : NormedSpace ℝ (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) := inferInstance
@@ -103,13 +118,13 @@ private local instance : NormedAddCommGroup ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) �
 private local instance : NormedSpace ℝ ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ) := inferInstance
 
 /-- The second-order coefficient of the weighted log-spot pricing operator, acting on a spatial
-Hessian `H` by `a p * H 1 1`. -/
+Hessian $`H` by $`a(p) \cdot H(1, 1)`. -/
 def weightedLogSpotSecondOrderCoeff (a : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ) :
     HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] ℝ →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   (lsmul ℝ ℝ).compHolder₂ a (HolderSpace.const ((apply ℝ ℝ 1).comp (apply ℝ _ 1)))
 
 /-- The first-order coefficient of the weighted log-spot pricing operator, acting on a
-spatial gradient by multiplication by `r + a (2 sigmoid y - 1)`. -/
+spatial gradient by multiplication by $`r + a (2 \operatorname{sigmoid}(y) - 1)`. -/
 def weightedLogSpotFirstOrderCoeff (hα : α ≤ 1)
     (a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ) :
     HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] ℝ) →L[ℝ] ℝ) :=
@@ -118,7 +133,7 @@ def weightedLogSpotFirstOrderCoeff (hα : α ≤ 1)
     (logOneAddExpGrad hα)
 
 /-- The zeroth-order coefficient of the weighted log-spot pricing operator, acting by
-multiplication by `-r (1 - sigmoid y)`. -/
+multiplication by $`-r(1 - \operatorname{sigmoid}(y))`. -/
 def weightedLogSpotZerothOrderCoeff (hα : α ≤ 1)
     (r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ) :
     HolderSpace α (slab (E := ℝ) t₀ t₁) (ℝ →L[ℝ] ℝ) :=
@@ -128,7 +143,7 @@ def weightedLogSpotZerothOrderCoeff (hα : α ≤ 1)
 
 variable (hα : α ≤ 1) (a r : HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ)
 
-/-- Definitional unfolding of `weightedLogSpotSecondOrderCoeff`. -/
+/-- Definitional unfolding of {name}`weightedLogSpotSecondOrderCoeff`. -/
 theorem weightedLogSpotSecondOrderCoeff_def : weightedLogSpotSecondOrderCoeff a =
     (lsmul ℝ ℝ).compHolder₂ a
       (HolderSpace.const ((apply ℝ ℝ (1 : ℝ)).comp (apply ℝ (ℝ →L[ℝ] ℝ) (1 : ℝ)))) := (rfl)
@@ -137,8 +152,8 @@ theorem weightedLogSpotSecondOrderCoeff_def : weightedLogSpotSecondOrderCoeff a 
     (H : ℝ →L[ℝ] ℝ →L[ℝ] ℝ) : weightedLogSpotSecondOrderCoeff a p H = a p * H 1 1 := by
   simp [weightedLogSpotSecondOrderCoeff]
 
-/-- Evaluating `weightedLogSpotSecondOrderCoeff a p` on `ContinuousLinearMap.mul ℝ ℝ` recovers the
-scalar variance rate `a p`. -/
+/-- Evaluating {lean}`weightedLogSpotSecondOrderCoeff a p` on {lean}`ContinuousLinearMap.mul ℝ ℝ`
+recovers the scalar variance rate {lean}`a p`. -/
 theorem weightedLogSpotSecondOrderCoeff_apply_mul (p : slab (E := ℝ) t₀ t₁) :
     weightedLogSpotSecondOrderCoeff a p (ContinuousLinearMap.mul ℝ ℝ) = a p := by
   simp
@@ -186,7 +201,7 @@ theorem weightedLogSpotZerothOrderCoeff_sub
     simp only [weightedLogSpotZerothOrderCoeff_apply, HolderSpace.sub_apply, _root_.sub_apply]
     ring
 
-/-- The backward pricing operator after division by `1 + exp y`, as a bounded linear
+/-- The backward pricing operator after division by $`1 + \exp y`, as a bounded linear
 map from bounded order-two parabolic Hölder functions to parabolic Hölder functions. -/
 def weightedLogSpotPricingOperatorL :
     ParabolicC2HolderSpace α ℝ ℝ ht →L[ℝ] HolderSpace α (slab (E := ℝ) t₀ t₁) ℝ :=
@@ -212,7 +227,7 @@ theorem weightedLogSpotPricingOperatorL_apply (v : ParabolicC2HolderSpace α ℝ
         r p * (1 - sigmoid (p : ParabolicSpaceTime ℝ).space) * v p) := by
   simp [weightedLogSpotPricingOperatorL, sub_eq_add_neg]
 
-/-- Norm bound on `weightedLogSpotSecondOrderCoeff`: `‖A_w‖ ≤ ‖a‖`. -/
+/-- Norm bound on {name}`weightedLogSpotSecondOrderCoeff`: $`\|A_w\| \le \|a\|`. -/
 theorem norm_weightedLogSpotSecondOrderCoeff_le : ‖weightedLogSpotSecondOrderCoeff a‖ ≤ ‖a‖ := by
   have h11 : ‖(apply ℝ ℝ (1 : ℝ)).comp (apply ℝ (ℝ →L[ℝ] ℝ) (1 : ℝ))‖ ≤ 1 :=
     (opNorm_comp_le _ _).trans <| (mul_le_mul ((opNorm_apply_apply_le (1 : ℝ)).trans_eq norm_one)
@@ -221,7 +236,7 @@ theorem norm_weightedLogSpotSecondOrderCoeff_le : ‖weightedLogSpotSecondOrderC
   rw [weightedLogSpotSecondOrderCoeff_def]
   exact (norm_lsmul_compHolder₂_const_le a _).trans (mul_le_of_le_one_right (norm_nonneg a) h11)
 
-/-- Norm bound on `weightedLogSpotFirstOrderCoeff`: `‖B_w‖ ≤ 5 ‖a‖ + ‖r‖`. -/
+/-- Norm bound on {name}`weightedLogSpotFirstOrderCoeff`: $`\|B_w\| \le 5 \|a\| + \|r\|`. -/
 theorem norm_weightedLogSpotFirstOrderCoeff_le :
     ‖weightedLogSpotFirstOrderCoeff hα a r‖ ≤ 5 * ‖a‖ + ‖r‖ := by
   have hB : ‖(lsmul ℝ ℝ).compHolder₂ (r - a) (HolderSpace.const (apply ℝ ℝ (1 : ℝ)))‖ ≤
@@ -236,7 +251,7 @@ theorem norm_weightedLogSpotFirstOrderCoeff_le :
     norm_nonneg a, norm_nonneg (logOneAddExpGrad hα),
     norm_nonneg (weightedLogSpotSecondOrderCoeff a)]
 
-/-- Norm bound on `weightedLogSpotZerothOrderCoeff`: `‖C_w‖ ≤ 3 ‖r‖`. -/
+/-- Norm bound on {name}`weightedLogSpotZerothOrderCoeff`: $`\|C_w\| \le 3 \|r\|`. -/
 theorem norm_weightedLogSpotZerothOrderCoeff_le :
     ‖weightedLogSpotZerothOrderCoeff hα r‖ ≤ 3 * ‖r‖ := by
   have hsig : ‖HolderSpace.compSlabSpaceL (a := t₀) (b := t₁) (logOneAddExpGrad hα)‖ ≤ 2 :=
@@ -252,7 +267,7 @@ theorem norm_weightedLogSpotZerothOrderCoeff_le :
     (norm_nonneg _) (norm_nonneg r)).trans_eq (mul_comm _ _)
 
 /-- The bounded weighted operator is the classical backward log-spot pricing operator
-on `(1 + exp y) v`, divided by the weight. Within time derivatives include the endpoints. -/
+on $`(1 + \exp y) v`, divided by the weight. Within time derivatives include the endpoints. -/
 theorem one_add_exp_mul_weightedLogSpotPricingOperatorL
     (v : ParabolicC2HolderSpace α ℝ ℝ ht) (x : ℝ) (t : Icc t₀ t₁) :
     (1 + exp x) * weightedLogSpotPricingOperatorL hα a r v (slabMk x t) =
@@ -286,9 +301,9 @@ theorem one_add_exp_mul_weightedLogSpotPricingOperatorL
   -- The supplier uses the forward sign. Negate its identity and add twice the time identity.
   linear_combination -h - 2 * hd
 
-/-- For a price `C` represented by the bounded weighted function `v`, the constructed
-operator is the spot pricing equation divided by `1 + exp x`. The local volatility is
-specified only through `a = σ² / 2` at the point in question. -/
+/-- For a price {lean}`C` represented by the bounded weighted function {lean}`v`, the constructed
+operator is the spot pricing equation divided by $`1 + \exp x`. The local volatility is
+specified only through $`a = \sigma^2 / 2` at the point in question. -/
 theorem weightedLogSpotPricingOperatorL_eq_spot
     (v : ParabolicC2HolderSpace α ℝ ℝ ht) {C : ℝ → ℝ → ℝ}
     (hC : ∀ y (s : Icc t₀ t₁), C (exp y) s = (1 + exp y) * v (slabMk y s))
@@ -327,7 +342,7 @@ section TerminalValue
 
 variable {a r}
 
-/-- Read backward from `t₁`, the classical forward operator with the weighted coefficients is
+/-- Read backward from {lean}`t₁`, the classical forward operator with the weighted coefficients is
 the negated weighted pricing operator at the corresponding slab point. -/
 private theorem reverse_operator_eq (u : ParabolicC2HolderSpace α ℝ ℝ ht) {τ : ℝ}
     (h : τ ∈ Ioo 0 (t₁ - t₀)) (y : ℝ) :
@@ -348,10 +363,11 @@ private theorem reverse_operator_eq (u : ParabolicC2HolderSpace α ℝ ℝ ht) {
   simp only [space_slabMk]
   ring
 
-/-- **The one-sided a priori bound for the weighted terminal-value problem.** Let `a ≥ 0` and
-`r ≥ -γ` with `0 ≤ γ`. If `u ∈ C_b^{2+α,1+α/2}` on `ℝ × [t₀, t₁]` satisfies `P u ≥ -K` for the
-weighted log-spot pricing operator `P` and `u(·, t₁) ≤ M`, with `0 ≤ M` and `0 ≤ K`, then
-`u(y, t) ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`. -/
+/-- *The one-sided a priori bound for the weighted terminal-value problem.* Let $`a \ge 0` and
+$`r \ge -\gamma` with $`0 \le \gamma`. If $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R} \times [t_0, t_1]` satisfies $`P u \ge -K` for the weighted log-spot pricing operator
+$`P` and $`u(\cdot, t_1) \le M`, with $`0 \le M` and $`0 \le K`, then
+$`u(y, t) \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`. -/
 theorem le_exp_mul_mul_add_mul_of_le_weightedLogSpotPricingOperatorL (ha : ∀ p, 0 ≤ a p)
     {γ : ℝ} (hr : ∀ p, -γ ≤ r p) (hγ : 0 ≤ γ) {M K : ℝ} (hM : 0 ≤ M) (hK : 0 ≤ K)
     (u : ParabolicC2HolderSpace α ℝ ℝ ht)
@@ -439,10 +455,11 @@ theorem le_exp_mul_mul_add_mul_of_le_weightedLogSpotPricingOperatorL (ha : ∀ p
     rw [sub_sub_cancel, projIcc_val]
   simpa only [hτ, slabMk_space_slabTime] using key hp (p : ParabolicSpaceTime ℝ).space
 
-/-- **The a priori bound for the weighted terminal-value problem.** Let `a ≥ 0` and `r ≥ -γ`
-with `0 ≤ γ`. If `u ∈ C_b^{2+α,1+α/2}` on `ℝ × [t₀, t₁]` satisfies `|P u| ≤ K` for the weighted
-log-spot pricing operator `P` and `|u(·, t₁)| ≤ M`, then
-`|u(y, t)| ≤ exp (γ (t₁ - t)) (M + (t₁ - t) K)`. -/
+/-- *The a priori bound for the weighted terminal-value problem.* Let $`a \ge 0` and
+$`r \ge -\gamma` with $`0 \le \gamma`. If $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R} \times [t_0, t_1]` satisfies $`|P u| \le K` for the weighted log-spot pricing operator
+$`P` and $`|u(\cdot, t_1)| \le M`, then $`|u(y, t)| \le \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`.
+-/
 theorem abs_le_exp_mul_mul_add_mul_of_abs_weightedLogSpotPricingOperatorL_le
     (ha : ∀ p, 0 ≤ a p) {γ : ℝ} (hr : ∀ p, -γ ≤ r p) (hγ : 0 ≤ γ) {M K : ℝ}
     (u : ParabolicC2HolderSpace α ℝ ℝ ht)
@@ -460,9 +477,10 @@ theorem abs_le_exp_mul_mul_add_mul_of_abs_weightedLogSpotPricingOperatorL_le
   exact abs_le.2 ⟨neg_le.1 hge, le_exp_mul_mul_add_mul_of_le_weightedLogSpotPricingOperatorL hα
     ha hr hγ hM hK u (fun q ↦ (abs_le.1 (hP q)).1) (fun y ↦ (abs_le.1 (hterm y)).2) p⟩
 
-/-- **Uniqueness for the weighted terminal-value problem.** For `a ≥ 0`, an element of
-`C_b^{2+α,1+α/2}` on `ℝ × [t₀, t₁]` is determined by its image under the weighted log-spot pricing
-operator and its terminal trace `u(·, t₁)`. No lower bound on `r` is needed. -/
+/-- *Uniqueness for the weighted terminal-value problem.* For $`a \ge 0`, an element of
+$`C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R} \times [t_0, t_1]` is determined by its image under the
+weighted log-spot pricing operator and its terminal trace $`u(\cdot, t_1)`. No lower bound on
+{lean}`r` is needed. -/
 theorem eq_of_weightedLogSpotPricingOperatorL_eq (ha : ∀ p, 0 ≤ a p)
     {u v : ParabolicC2HolderSpace α ℝ ℝ ht}
     (hP : weightedLogSpotPricingOperatorL hα a r u = weightedLogSpotPricingOperatorL hα a r v)
@@ -477,8 +495,8 @@ theorem eq_of_weightedLogSpotPricingOperatorL_eq (ha : ∀ p, 0 ≤ a p)
     (fun y ↦ by simp [hterm]) p
   simpa [ParabolicC2HolderSpace.sub_apply, sub_eq_zero] using h
 
-/-- The terminal-data map `u ↦ (P u, u(·, t₁))` of the weighted log-spot pricing operator `P`
-is injective when `a ≥ 0`. -/
+/-- The terminal-data map $`u \mapsto (P u, u(\cdot, t_1))` of the weighted log-spot pricing
+operator $`P` is injective when $`a \ge 0`. -/
 theorem injective_weightedLogSpotPricingOperatorL_prod_spatialTraceL (ha : ∀ p, 0 ≤ a p) :
     Function.Injective ((weightedLogSpotPricingOperatorL (ht := ht) hα a r).prod
       (spatialTraceL ⟨t₁, right_mem_Icc.2 ht.le⟩)) := by
@@ -488,9 +506,9 @@ theorem injective_weightedLogSpotPricingOperatorL_prod_spatialTraceL (ha : ∀ p
     simpa [spatialTraceL_apply] using
       congrArg (fun f : CkHolderSpace 2 α ℝ ℝ ↦ f y) h.2
 
-/-- The classical spot pricing operator applied to `weightedLogSpotPrice u` at `(s, t)` equals
-`(1 + s)` times `weightedLogSpotPricingOperatorL` at `(log s, t)`, for arbitrary Hölder fields
-`a` and `r`. -/
+/-- The classical spot pricing operator applied to {lean}`weightedLogSpotPrice u` at $`(s, t)`
+equals $`(1 + s)` times {name}`weightedLogSpotPricingOperatorL` at $`(\log s, t)`, for arbitrary
+Hölder fields {lean}`a` and {lean}`r`. -/
 theorem pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL
     (u : ParabolicC2HolderSpace α ℝ ℝ ht) {s : ℝ} (hs : 0 < s) (t : Icc t₀ t₁) :
     derivWithin (weightedLogSpotPrice u s) (Icc t₀ t₁) t +
@@ -508,9 +526,9 @@ theorem pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL
   have e₁ := pde_weightedLogSpotPrice u hs t 1 (r (slabMk (log s) t))
   linear_combination (1 - 2 * a (slabMk (log s) t)) * e₀ + 2 * a (slabMk (log s) t) * e₁
 
-/-- Pre-maturity (`t ∈ [t₀, t₁)`) version of
-`pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL`, with derivative within
-`[t₀, ∞)`. -/
+/-- Pre-maturity ($`t \in [t_0, t_1)`) version of
+{name}`pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL`, with derivative within
+$`[t_0, \infty)`. -/
 theorem pde_weightedLogSpotPrice_Ici_eq_mul_weightedLogSpotPricingOperatorL
     (u : ParabolicC2HolderSpace α ℝ ℝ ht) {s t : ℝ} (hs : 0 < s) (ht' : t ∈ Ico t₀ t₁) :
     derivWithin (weightedLogSpotPrice u s) (Ici t₀) t +
@@ -524,8 +542,9 @@ theorem pde_weightedLogSpotPrice_Ici_eq_mul_weightedLogSpotPricingOperatorL
   exact pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL hα u hs
     ⟨t, Ico_subset_Icc_self ht'⟩
 
-/-- Open-horizon (`t ∈ (t₀, t₁)`) version of
-`pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL`, with ordinary derivative. -/
+/-- Open-horizon ($`t \in (t_0, t_1)`) version of
+{name}`pde_weightedLogSpotPrice_eq_mul_weightedLogSpotPricingOperatorL`, with ordinary derivative.
+-/
 theorem pde_weightedLogSpotPrice_Ioo_eq_mul_weightedLogSpotPricingOperatorL
     (u : ParabolicC2HolderSpace α ℝ ℝ ht) {s t : ℝ} (hs : 0 < s) (ht' : t ∈ Ioo t₀ t₁) :
     deriv (weightedLogSpotPrice u s) t +

@@ -9,31 +9,36 @@ public import TauCeti.Probability.Finance.MarketImpact.FeedbackVolatility
 import TauCeti.Probability.Finance.BlackScholes.Variation
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First variation of feedback prices
 
-Program traders hedging finitely many claims `i` at feedback scale `ρ`, with deterministic weights
-`w_j(t)`, demand `H = ρ ∑ⱼ wⱼ(t) ∂ₓCⱼ` units of the asset. The prices `C_i^ρ(x, t)` then solve the
-coupled feedback pricing equations
+Program traders hedging finitely many claims $`i` at feedback scale $`\rho`, with deterministic
+weights $`w_j(t)`, demand $`H = \rho \sum_j w_j(t) \partial_x C_j` units of the asset. The prices
+$`C_i^{\rho}(x, t)` then solve the coupled feedback pricing equations
 
-`∂ₜCᵢ + σ_fb² ∂ₓₓCᵢ / 2 + r (x ∂ₓCᵢ - Cᵢ) = 0`,  `σ_fb = σ x (1 - H) / (1 - H - x ∂ₓH)`,
+$`\partial_t C_i + \sigma_{fb}^2 \partial_{xx} C_i / 2 + r (x \partial_x C_i - C_i) = 0`,
+$`\sigma_{fb} = \sigma x (1 - H) / (1 - H - x \partial_x H)`,
 
-whose residuals are `TauCeti.Finance.linearFeedbackResidual`. At `ρ = 0` there is no feedback and
-each equation is the Black–Scholes equation. This file differentiates a smooth family of solutions
-in `ρ` at `ρ = 0`: the first variation `C_i¹ = ∂_ρ C_i^ρ |_{ρ=0}` solves the Black–Scholes equation
-with the source
+whose residuals are {name}`TauCeti.Finance.linearFeedbackResidual`. At $`\rho = 0` there is no
+feedback and each equation is the Black–Scholes equation. This file differentiates a smooth family
+of solutions in $`\rho` at $`\rho = 0`: the first variation
+$`C_i^1 = \partial_\rho C_i^{\rho} |_{\rho=0}` solves the Black–Scholes equation with the source
 
-`L_BS C_i¹ = -σ² x³ Γᵢ ∑ⱼ wⱼ(t) Γⱼ`,  `Γⱼ = ∂ₓₓCⱼ⁰`,
+$`L_{BS} C_i^1 = -\sigma^2 x^3 \Gamma_i \sum_j w_j(t) \Gamma_j`,  $`\Gamma_j = \partial_{xx} C_j^0`,
 
 which contains every cross-claim gamma term
-(`TauCeti.Finance.blackScholesResidual_deriv_eq_neg_mul_sum_of_linearFeedbackResidual`). For a
-single claim hedged with unit weight the source is the gamma square `-σ² x³ (∂ₓₓC⁰)²`
-(`TauCeti.Finance.blackScholesResidual_deriv_eq_neg_sq_of_linearFeedbackResidual`).
+({forward}`TauCeti.Finance.blackScholesResidual_deriv_eq_neg_mul_sum_of_linearFeedbackResidual`).
+For a single claim hedged with unit weight the source is the gamma square
+$`-\sigma^2 x^3 (\partial_{xx} C^0)^2`
+({forward}`TauCeti.Finance.blackScholesResidual_deriv_eq_neg_sq_of_linearFeedbackResidual`).
 
-The family is assumed jointly `C³` in `(ρ, x, t)` near `(0, x, t)`; this is what makes the
-derivative in `ρ` commute with the derivatives in `x` and `t`. No positive-margin hypothesis is
-needed: at `ρ = 0` the clearing denominator is `1`.
+The family is assumed jointly $`C^3` in $`(\rho, x, t)` near $`(0, x, t)`; this is what makes the
+derivative in $`\rho` commute with the derivatives in $`x` and $`t`. No positive-margin hypothesis
+is needed: at $`\rho = 0` the clearing denominator is $`1`.
 
 ## References
 
@@ -56,9 +61,10 @@ section FiniteFamily
 
 variable {ι : Type*} [Fintype ι] {r σ x t : ℝ} {w : ι → ℝ → ℝ} {F : ℝ → ι → ℝ → ℝ → ℝ} {i : ι}
 
-/-- Differentiating the feedback residual of claim `i` in the feedback scale `ρ` at `ρ = 0`, for a
-family of prices which is `C³` at `(0, x, t)` and solves the coupled feedback equation of claim `i`
-for `ρ` near `0`, with all derivatives written as iterated directional derivatives. -/
+/-- Differentiating the feedback residual of claim {lean}`i` in the feedback scale $`\rho` at
+$`\rho = 0`, for a family of prices which is $`C^3` at $`(0, x, t)` and solves the coupled feedback
+equation of claim {lean}`i` for $`\rho` near $`0`, with all derivatives written as iterated
+directional derivatives. -/
 private theorem iteratedFDerivAlong_feedback_eq_zero
     (hF : ∀ j, ContDiffAt ℝ 3 (fun p : ℝ × ℝ × ℝ ↦ F p.1 j p.2.1 p.2.2) (0, x, t))
     (hres : ∀ᶠ ρ in 𝓝 0, linearFeedbackResidual r σ
@@ -116,11 +122,13 @@ private theorem iteratedFDerivAlong_feedback_eq_zero
     pow_one, Nat.cast_ofNat] at hΦ'
   linear_combination hΦ'
 
-/-- **First variation of coupled feedback prices.** Let `C_j^ρ(x, t) = F ρ j x t` be a finite family
-of prices, jointly `C³` in `(ρ, x, t)` at `(0, x, t)`, such that for `ρ` near `0` claim `i` solves
-the feedback pricing equation at `(x, t)` with program-trader demand `ρ ∑ⱼ wⱼ(t) ∂ₓC_j^ρ`. Then the
-first variation `C_i¹ = ∂_ρ C_i^ρ |_{ρ=0}` satisfies the Black–Scholes equation at `(x, t)` with
-source `-σ² x³ Γᵢ ∑ⱼ wⱼ(t) Γⱼ`, where `Γⱼ = ∂ₓₓC_j⁰` are the gammas without feedback. -/
+/-- *First variation of coupled feedback prices.* Let $`C_j^{\rho}(x, t) = F \rho j x t` be a finite
+family of prices, jointly $`C^3` in $`(\rho, x, t)` at $`(0, x, t)`, such that for $`\rho` near $`0`
+claim {lean}`i` solves the feedback pricing equation at $`(x, t)` with program-trader demand
+$`\rho \sum_j w_j(t) \partial_x C_j^{\rho}`. Then the first variation
+$`C_i^1 = \partial_\rho C_i^{\rho} |_{\rho=0}` satisfies the Black–Scholes equation at $`(x, t)`
+with source $`-\sigma^2 x^3 \Gamma_i \sum_j w_j(t) \Gamma_j`, where
+$`\Gamma_j = \partial_{xx} C_j^0` are the gammas without feedback. -/
 theorem blackScholesResidual_deriv_eq_neg_mul_sum_of_linearFeedbackResidual
     (hF : ∀ j, ContDiffAt ℝ 3 (fun p : ℝ × ℝ × ℝ ↦ F p.1 j p.2.1 p.2.2) (0, x, t))
     (hres : ∀ᶠ ρ in 𝓝 0, linearFeedbackResidual r σ
@@ -137,10 +145,11 @@ theorem blackScholesResidual_deriv_eq_neg_mul_sum_of_linearFeedbackResidual
 
 end FiniteFamily
 
-/-- **First variation of a single feedback price.** Let `C^ρ(x, t) = F ρ x t` be jointly `C³` in
-`(ρ, x, t)` at `(0, x, t)` and, for `ρ` near `0`, solve at `(x, t)` the feedback pricing equation
-of a single claim hedged with demand `ρ ∂ₓC^ρ`. Then the first variation `C¹ = ∂_ρ C^ρ |_{ρ=0}`
-satisfies the Black–Scholes equation at `(x, t)` with the gamma-square source `-σ² x³ (∂ₓₓC⁰)²`. -/
+/-- *First variation of a single feedback price.* Let $`C^{\rho}(x, t) = F \rho x t` be jointly
+$`C^3` in $`(\rho, x, t)` at $`(0, x, t)` and, for $`\rho` near $`0`, solve at $`(x, t)` the
+feedback pricing equation of a single claim hedged with demand $`\rho \partial_x C^{\rho}`. Then the
+first variation $`C^1 = \partial_\rho C^{\rho} |_{\rho=0}` satisfies the Black–Scholes equation at
+$`(x, t)` with the gamma-square source $`-\sigma^2 x^3 (\partial_{xx} C^0)^2`. -/
 theorem blackScholesResidual_deriv_eq_neg_sq_of_linearFeedbackResidual {r σ x t : ℝ}
     {F : ℝ → ℝ → ℝ → ℝ}
     (hF : ContDiffAt ℝ 3 (fun p : ℝ × ℝ × ℝ ↦ F p.1 p.2.1 p.2.2) (0, x, t))

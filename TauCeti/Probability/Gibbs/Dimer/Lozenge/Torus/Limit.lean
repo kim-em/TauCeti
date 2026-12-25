@@ -10,64 +10,74 @@ public import TauCeti.Probability.Gibbs.Dimer.Lozenge.LocalLimit
 public import TauCeti.Combinatorics.Tiling.Lozenge.Torus.Boltzmann
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.Combinatorics.Tiling.Lozenge.Torus.Window
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus limits are translation-invariant Gibbs measures
 
-Let the torus sizes `n₁`, `n₂` tend to infinity, and let `μ_k` be the uniform measure
-`μ^{(a,b)}_{n₁,n₂}` on the torus tilings with an attainable height change `(a, b)`, all depending
-on `k`. If the `μ_k` converge locally around the origin to a measure `ν`, that is, the masses of
-all cylinders under `μ_k` converge to their masses under `ν`, then `ν` is a translation-invariant
-lozenge Gibbs measure (`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusHeightMeasure`);
-the existence of such a `ν` is not proved here. Every finite window fits in a
-box `[c, c + n₁ − 1) × [d, d + n₂ − 1)` once the torus is large enough, and then the cylinder
+Let the torus sizes $`n_1`, $`n_2` tend to infinity, and let $`\mu_k` be the uniform measure
+$`\mu^{(a,b)}_{n_1,n_2}` on the torus tilings with an attainable height change $`(a, b)`, all
+depending on $`k`. If the $`\mu_k` converge locally around the origin to a measure $`\nu`, that is,
+the masses of all cylinders under $`\mu_k` converge to their masses under $`\nu`, then $`\nu` is a
+translation-invariant lozenge Gibbs measure
+({forward}`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusHeightMeasure`); the existence
+of such a $`\nu` is not proved here. Every finite window fits in a box
+$`[c, c + n_1 - 1) \times [d, d + n_2 - 1)` once the torus is large enough, and then the cylinder
 identities of lozenge Gibbs measures hold for it exactly
-(`TauCeti.torusHeightMeasure_cylinder_eq`), so they pass to the limit
-(`TauCeti.isLozengeGibbs_of_localConvergence_of_eventually`); the torus measures are translation
-invariant, and so is the limit (`TauCeti.vaddInvariantMeasure_of_localConvergence`).
+({name}`TauCeti.torusHeightMeasure_cylinder_eq`), so they pass to the limit
+({name}`TauCeti.isLozengeGibbs_of_localConvergence_of_eventually`); the torus measures are
+translation invariant, and so is the limit
+({name}`TauCeti.vaddInvariantMeasure_of_localConvergence`).
 
-For `(s, t)` in the closed slope triangle this applies to `μ^{s,t}_n = μ^{(⌊ns⌋,⌊nt⌋)}_{n,n}`
-along any `n = φ k` tending to infinity
-(`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure`). The slope of the limit is
-`(s, t)` (`TauCeti.lozengeSlope_eq_of_localConvergence_torusMeasure`): the two slope coordinates are
-cylinder masses, and the slopes of `μ^{s,t}_n` tend to `(s, t)`. Since cylinders are clopen, every
-weak limit point (cluster point) of `(μ^{s,t}_n)_n` gives such cylinder limits along a filter, so it
-lies in `𝒢_inv` and has slope `(s, t)`
-(`TauCeti.mem_lozengeGibbsInvariant_and_lozengeSlope_eq_of_mapClusterPt_torusMeasure`). The space of
-probability measures on the compact space `TriEdge → Bool` is weakly compact, so a weak
-limit point exists, and the fibre of `𝒢_inv` over every `(s, t)` of the closed slope triangle is
-nonempty (`TauCeti.exists_mem_lozengeGibbsInvariant_lozengeSlope_eq`); with
-`TauCeti.isCompact_setOf_mem_lozengeGibbsInvariant_lozengeSlope_eq` and
-`TauCeti.convex_setOf_mem_lozengeGibbsInvariant_lozengeSlope_eq` it is nonempty, compact and
+For $`(s, t)` in the closed slope triangle this applies to
+$`\mu^{s,t}_n = \mu^{(\lfloor ns\rfloor,\lfloor nt\rfloor)}_{n,n}` along any $`n = \varphi k`
+tending to infinity ({forward}`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure`).
+The slope of the limit is $`(s, t)`
+({forward}`TauCeti.lozengeSlope_eq_of_localConvergence_torusMeasure`): the two slope coordinates are
+cylinder masses, and the slopes of $`\mu^{s,t}_n` tend to $`(s, t)`. Since cylinders are clopen,
+every weak limit point (cluster point) of $`(\mu^{s,t}_n)_n` gives such cylinder limits along a
+filter, so it lies in $`\mathcal{G}_{\mathrm{inv}}` and has slope $`(s, t)`
+({forward}`TauCeti.mem_lozengeGibbsInvariant_and_lozengeSlope_eq_of_mapClusterPt_torusMeasure`). The
+space of probability measures on the compact space {forward_lean (ns := TauCeti)}`TriEdge → Bool` is
+weakly compact, so a weak limit point exists, and the fibre of $`\mathcal{G}_{\mathrm{inv}}` over
+every $`(s, t)` of the closed slope triangle is nonempty
+({forward}`TauCeti.exists_mem_lozengeGibbsInvariant_lozengeSlope_eq`); with
+{name}`TauCeti.isCompact_setOf_mem_lozengeGibbsInvariant_lozengeSlope_eq` and
+{name}`TauCeti.convex_setOf_mem_lozengeGibbsInvariant_lozengeSlope_eq` it is nonempty, compact and
 convex. Ergodicity of the limit is not asserted.
 
-The same holds for the Boltzmann measures `μ^w_{n₁,n₂}` of positive type weights `w(e) = t(e.k)`
-on all torus tilings: they are mixtures of the measures `μ^{(a,b)}_{n₁,n₂}`, so they satisfy the
-same cylinder identities (`TauCeti.torusBoltzmannMeasure_cylinder_eq`), and their local limits and
-weak limit points as `n₁, n₂ → ∞` are translation-invariant lozenge Gibbs measures
-(`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusBoltzmannMeasure`,
-`TauCeti.mem_lozengeGibbsInvariant_of_mapClusterPt_torusBoltzmannMeasure`).
+The same holds for the Boltzmann measures $`\mu^w_{n_1,n_2}` of positive type weights
+$`w(e) = t(k(e))` on all torus tilings: they are mixtures of the measures $`\mu^{(a,b)}_{n_1,n_2}`,
+so they satisfy the same cylinder identities ({name}`TauCeti.torusBoltzmannMeasure_cylinder_eq`),
+and their local limits and weak limit points as $`n_1, n_2 \to \infty` are translation-invariant
+lozenge Gibbs measures
+({forward}`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusBoltzmannMeasure`,
+{forward}`TauCeti.mem_lozengeGibbsInvariant_of_mapClusterPt_torusBoltzmannMeasure`).
 
 ## Main statements
 
-* `TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusHeightMeasure`: a local limit of the
-  torus measures `μ^{(a,b)}_{n₁,n₂}` with `n₁, n₂ → ∞` is an invariant lozenge Gibbs measure.
-* `TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure`,
-  `TauCeti.lozengeSlope_eq_of_localConvergence_torusMeasure`: a local limit of `μ^{s,t}_{φ k}` with
-  `φ k → ∞` is an invariant lozenge Gibbs measure of slope `(s, t)`.
-* `TauCeti.mem_lozengeGibbsInvariant_and_lozengeSlope_eq_of_mapClusterPt_torusMeasure`: so is
-  every weak limit point of `(μ^{s,t}_n)_n`.
-* `TauCeti.exists_mem_lozengeGibbsInvariant_lozengeSlope_eq`: for every `(s, t)` in the closed
-  slope triangle there is an invariant lozenge Gibbs probability measure of slope `(s, t)`.
-* `TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusBoltzmannMeasure`,
-  `TauCeti.mem_lozengeGibbsInvariant_of_mapClusterPt_torusBoltzmannMeasure`: local limits and weak
-  limit points of the torus Boltzmann measures `μ^w_{n₁,n₂}` of type weights with `n₁, n₂ → ∞`
-  are invariant lozenge Gibbs measures.
+* {forward}`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusHeightMeasure`: a local limit
+  of the torus measures $`\mu^{(a,b)}_{n_1,n_2}` with $`n_1, n_2 \to \infty` is an invariant lozenge
+  Gibbs measure.
+* {forward}`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure`,
+  {forward}`TauCeti.lozengeSlope_eq_of_localConvergence_torusMeasure`: a local limit of
+  $`\mu^{s,t}_{\varphi k}` with $`\varphi k \to \infty` is an invariant lozenge Gibbs measure of
+  slope $`(s, t)`.
+* {forward}`TauCeti.mem_lozengeGibbsInvariant_and_lozengeSlope_eq_of_mapClusterPt_torusMeasure`: so
+  is every weak limit point of $`(\mu^{s,t}_n)_n`.
+* {forward}`TauCeti.exists_mem_lozengeGibbsInvariant_lozengeSlope_eq`: for every $`(s, t)` in the
+  closed slope triangle there is an invariant lozenge Gibbs probability measure of slope $`(s, t)`.
+* {forward}`TauCeti.mem_lozengeGibbsInvariant_of_localConvergence_torusBoltzmannMeasure`,
+  {forward}`TauCeti.mem_lozengeGibbsInvariant_of_mapClusterPt_torusBoltzmannMeasure`: local limits
+  and weak limit points of the torus Boltzmann measures $`\mu^w_{n_1,n_2}` of type weights with
+  $`n_1, n_2 \to \infty` are invariant lozenge Gibbs measures.
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Section 5.4.
-* R. Kenyon, A. Okounkov, S. Sheffield, *Dimers and amoebae*, Ann. of Math. 163 (2006),
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Section 5.4.
+* R. Kenyon, A. Okounkov, S. Sheffield, _Dimers and amoebae_, Ann. of Math. 163 (2006),
   Theorem 2.1 (the existence part).
 -/
 
@@ -77,8 +87,8 @@ open MeasureTheory Set Filter Topology SymbolicDynamics
 
 namespace TauCeti
 
-/-- Once the torus sizes are large, a finite window `E` lies in a box
-`[c, c + n₁ − 1) × [d, d + n₂ − 1)`, for one `c` and `d`. -/
+/-- Once the torus sizes are large, a finite window {lean}`E` lies in a box
+$`[c, c + n_1 - 1) \times [d, d + n_2 - 1)`, for one $`c` and $`d`. -/
 private theorem exists_eventually_mem_box {ι : Type*} {l : Filter ι} {n₁ n₂ : ι → ℕ}
     (hn₁ : Tendsto n₁ l atTop) (hn₂ : Tendsto n₂ l atTop) (E : Finset TriEdge) :
     ∃ c d : ℤ, ∀ᶠ k in l, ∀ e ∈ E,
@@ -93,10 +103,10 @@ private theorem exists_eventually_mem_box {ι : Type*} {l : Filter ι} {n₁ n�
   have := hR e he
   omega
 
-/-- A local limit of measures `μ k` with torus sizes `n₁ k`, `n₂ k` tending to infinity is a
-translation-invariant lozenge Gibbs measure if the `μ k` are translation invariant, eventually
+/-- A local limit of measures $`\mu k` with torus sizes $`n_1 k`, $`n_2 k` tending to infinity is a
+translation-invariant lozenge Gibbs measure if the $`\mu k` are translation invariant, eventually
 probability measures, carried by plane tilings, and satisfy the cylinder identities of lozenge Gibbs
-measures on windows in a box `[c, c + n₁ k − 1) × [d, d + n₂ k − 1)`. -/
+measures on windows in a box $`[c, c + n_1 k - 1) \times [d, d + n_2 k - 1)`. -/
 private theorem mem_lozengeGibbsInvariant_of_localConvergence_of_cylinder_eq {ι : Type*}
     {l : Filter ι} [l.NeBot] {n₁ n₂ : ι → ℕ} (hn₁ : Tendsto n₁ l atTop)
     (hn₂ : Tendsto n₂ l atTop) {μ : ι → Measure (TriEdge → Bool)}
@@ -120,10 +130,10 @@ private theorem mem_lozengeGibbsInvariant_of_localConvergence_of_cylinder_eq {ι
   have := hG.isProbabilityMeasure
   exact mem_lozengeGibbsInvariant_iff.2 ⟨hG, vaddInvariantMeasure_of_localConvergence hν⟩
 
-/-- **Torus limits are invariant lozenge Gibbs measures.** If the torus sizes `n₁`, `n₂` tend to
-infinity, the height changes `(a, b)` are eventually attainable, and the torus measures
-`μ^{(a,b)}_{n₁,n₂}` converge locally around the origin to `ν`, then `ν` is a translation-invariant
-lozenge Gibbs measure. -/
+/-- *Torus limits are invariant lozenge Gibbs measures.* If the torus sizes {lean}`n₁`, {lean}`n₂`
+tend to infinity, the height changes $`(a, b)` are eventually attainable, and the torus measures
+$`\mu^{(a,b)}_{n_1,n_2}` converge locally around the origin to {lean}`ν`, then {lean}`ν` is a
+translation-invariant lozenge Gibbs measure. -/
 theorem mem_lozengeGibbsInvariant_of_localConvergence_torusHeightMeasure {ι : Type*}
     {l : Filter ι} [l.NeBot] {n₁ n₂ a b : ι → ℕ} (hn₁ : Tendsto n₁ l atTop)
     (hn₂ : Tendsto n₂ l atTop) (hab : ∀ᶠ k in l, n₂ k * a k + n₁ k * b k ≤ n₁ k * n₂ k)
@@ -137,10 +147,10 @@ theorem mem_lozengeGibbsInvariant_of_localConvergence_torusHeightMeasure {ι : T
   filter_upwards [hab, hn₁.eventually_gt_atTop 0, hn₂.eventually_gt_atTop 0] with k hk h₁ h₂
   exact isProbabilityMeasure_torusHeightMeasure h₁ h₂ hk
 
-/-- **Torus limits of slope `(s, t)` are invariant lozenge Gibbs measures.** For `(s, t)` in the
-closed slope triangle, a `φ` tending to infinity along a filter `l`, and a measure `ν` to which
-the `μ^{s,t}_{φ k}` converge locally around the origin along `l`, `ν` is a translation-invariant
-lozenge Gibbs measure. -/
+/-- *Torus limits of slope $`(s, t)` are invariant lozenge Gibbs measures.* For $`(s, t)` in the
+closed slope triangle, a {lean}`φ` tending to infinity along a filter {lean}`l`, and a measure
+{lean}`ν` to which the $`\mu^{s,t}_{\varphi k}` converge locally around the origin along {lean}`l`,
+{lean}`ν` is a translation-invariant lozenge Gibbs measure. -/
 theorem mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure {s t : ℝ} (hs : 0 ≤ s)
     (ht : 0 ≤ t) (hst : s + t ≤ 1) {ι : Type*} {l : Filter ι} [l.NeBot] {φ : ι → ℕ}
     (hφ : Tendsto φ l atTop) {ν : Measure (TriEdge → Bool)}
@@ -151,9 +161,10 @@ theorem mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure {s t : ℝ} (
     (Eventually.of_forall fun k =>
       mul_natFloor_add_mul_natFloor_le_mul_self_of_add_le_one (φ k) hs ht hst) hν
 
-/-- **Torus limits of slope `(s, t)` have slope `(s, t)`.** For `(s, t)` in the closed slope
-triangle, a `φ` tending to infinity along a filter `l`, and a measure `ν` to which the
-`μ^{s,t}_{φ k}` converge locally around the origin along `l`, the slope of `ν` is `(s, t)`. -/
+/-- *Torus limits of slope $`(s, t)` have slope $`(s, t)`.* For $`(s, t)` in the closed slope
+triangle, a {lean}`φ` tending to infinity along a filter {lean}`l`, and a measure {lean}`ν` to which
+the $`\mu^{s,t}_{\varphi k}` converge locally around the origin along {lean}`l`, the slope of
+{lean}`ν` is $`(s, t)`. -/
 theorem lozengeSlope_eq_of_localConvergence_torusMeasure {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
     (hst : s + t ≤ 1) {ι : Type*} {l : Filter ι} [l.NeBot] {φ : ι → ℕ} (hφ : Tendsto φ l atTop)
     {ν : Measure (TriEdge → Bool)}
@@ -176,9 +187,9 @@ theorem lozengeSlope_eq_of_localConvergence_torusMeasure {s t : ℝ} (hs : 0 ≤
 
 /-! ### Weak limit points -/
 
-/-- A weak limit point `ν` of probability measures `μ k` along `l` that eventually equal the
-measures `m k` is a local limit around the origin of the `m k` along an ultrafilter finer than `l`,
-since cylinders are clopen. -/
+/-- A weak limit point {lean}`ν` of probability measures $`\mu k` along {lean}`l` that eventually
+equal the measures $`m(k)` is a local limit around the origin of the $`m(k)` along an ultrafilter
+finer than {lean}`l`, since cylinders are clopen. -/
 private theorem exists_ultrafilter_localConvergence_of_mapClusterPt {ι : Type*} {l : Filter ι}
     {μ : ι → ProbabilityMeasure (TriEdge → Bool)} {m : ι → Measure (TriEdge → Bool)}
     (hμ : ∀ᶠ k in l, (μ k : Measure (TriEdge → Bool)) = m k)
@@ -190,11 +201,11 @@ private theorem exists_ultrafilter_localConvergence_of_mapClusterPt {ι : Type*}
   filter_upwards [hμ.filter_mono hU] with k hk
   rw [hk]
 
-/-- **Weak limit points of torus measures are invariant Gibbs measures of slope `(s, t)`.** For
-`(s, t)` in the closed slope triangle, let `μ_n` be probability measures equal to `μ^{s,t}_n` for
-all large `n`. Every weak limit point `ν` of `(μ_n)_n` is a translation-invariant lozenge Gibbs
-measure of slope `(s, t)`: along an ultrafilter of large `n` on which `μ_n → ν`, the masses of the
-clopen cylinders converge. -/
+/-- *Weak limit points of torus measures are invariant Gibbs measures of slope $`(s, t)`.* For
+$`(s, t)` in the closed slope triangle, let $`\mu_n` be probability measures equal to $`\mu^{s,t}_n`
+for all large $`n`. Every weak limit point {lean}`ν` of $`(\mu_n)_n` is a translation-invariant
+lozenge Gibbs measure of slope $`(s, t)`: along an ultrafilter of large $`n` on which
+$`\mu_n \to \nu`, the masses of the clopen cylinders converge. -/
 theorem mem_lozengeGibbsInvariant_and_lozengeSlope_eq_of_mapClusterPt_torusMeasure {s t : ℝ}
     (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t ≤ 1) {μ : ℕ → ProbabilityMeasure (TriEdge → Bool)}
     (hμ : ∀ᶠ n in atTop, (μ n : Measure (TriEdge → Bool)) = torusMeasure n s t)
@@ -206,10 +217,10 @@ theorem mem_lozengeGibbsInvariant_and_lozengeSlope_eq_of_mapClusterPt_torusMeasu
   exact ⟨mem_lozengeGibbsInvariant_of_localConvergence_torusMeasure hs ht hst hφ hloc,
     lozengeSlope_eq_of_localConvergence_torusMeasure hs ht hst hφ hloc⟩
 
-/-- **The slope fibres of `𝒢_inv` are nonempty.** For every `(s, t)` in the closed slope triangle
-there is a translation-invariant lozenge Gibbs probability measure of slope `(s, t)`: a weak limit
-point of the torus measures `μ^{s,t}_n`, which exists because the space of probability measures on
-`TriEdge → Bool` is weakly compact. -/
+/-- *The slope fibres of $`\mathcal{G}_{\mathrm{inv}}` are nonempty.* For every $`(s, t)` in the
+closed slope triangle there is a translation-invariant lozenge Gibbs probability measure of slope
+$`(s, t)`: a weak limit point of the torus measures $`\mu^{s,t}_n`, which exists because the space
+of probability measures on {lean}`TriEdge → Bool` is weakly compact. -/
 theorem exists_mem_lozengeGibbsInvariant_lozengeSlope_eq {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
     (hst : s + t ≤ 1) :
     ∃ ν : ProbabilityMeasure (TriEdge → Bool),
@@ -225,10 +236,11 @@ theorem exists_mem_lozengeGibbsInvariant_lozengeSlope_eq {s t : ℝ} (hs : 0 ≤
 
 /-! ### Weighted torus limits -/
 
-/-- **Torus Boltzmann limits are invariant lozenge Gibbs measures.** For positive type weights `t`,
-torus sizes `n₁`, `n₂` tending to infinity along a non-trivial filter `l`, and a measure `ν` to
-which the Boltzmann measures `μ^w_{n₁,n₂}` of the weight `w(e) = t(e.k)` converge locally around the
-origin, `ν` is a translation-invariant lozenge Gibbs measure. -/
+/-- *Torus Boltzmann limits are invariant lozenge Gibbs measures.* For positive type weights
+{lean}`t`, torus sizes {lean}`n₁`, {lean}`n₂` tending to infinity along a non-trivial filter
+{lean}`l`, and a measure {lean}`ν` to which the Boltzmann measures $`\mu^w_{n_1,n_2}` of the weight
+$`w(e) = t(k(e))` converge locally around the origin, {lean}`ν` is a translation-invariant lozenge
+Gibbs measure. -/
 theorem mem_lozengeGibbsInvariant_of_localConvergence_torusBoltzmannMeasure {ι : Type*}
     {l : Filter ι} [l.NeBot] {n₁ n₂ : ι → ℕ} [∀ k, NeZero (n₁ k)] [∀ k, NeZero (n₂ k)]
     (hn₁ : Tendsto n₁ l atTop) (hn₂ : Tendsto n₂ l atTop) {t : Fin 3 → ℝ} (ht : ∀ j, 0 < t j)
@@ -242,11 +254,12 @@ theorem mem_lozengeGibbsInvariant_of_localConvergence_torusBoltzmannMeasure {ι 
     (fun _ => torusBoltzmannMeasure_setOf_not_isTiling _)
     (fun _ => torusBoltzmannMeasure_cylinder_eq t) hν
 
-/-- **Weak limit points of torus Boltzmann measures are invariant lozenge Gibbs measures.** For type
-weights `t` and torus sizes `n₁`, `n₂` tending to infinity along a filter `l`, let `μ_k` be
-probability measures equal to the Boltzmann measures `μ^w_{n₁ k, n₂ k}` of the weight
-`w(e) = t(e.k)` eventually along `l`, as they are for positive `t`. Every weak limit point `ν` of
-`μ` along `l` is a translation-invariant lozenge Gibbs measure. -/
+/-- *Weak limit points of torus Boltzmann measures are invariant lozenge Gibbs measures.* For type
+weights {lean}`t` and torus sizes {lean}`n₁`, {lean}`n₂` tending to infinity along a filter
+{lean}`l`, let $`\mu_k` be probability measures equal to the Boltzmann measures
+$`\mu^w_{n_1 k, n_2 k}` of the weight $`w(e) = t(k(e))` eventually along {lean}`l`, as they are for
+positive {lean}`t`. Every weak limit point {lean}`ν` of {lean}`μ` along {lean}`l` is a
+translation-invariant lozenge Gibbs measure. -/
 theorem mem_lozengeGibbsInvariant_of_mapClusterPt_torusBoltzmannMeasure {ι : Type*}
     {l : Filter ι} {n₁ n₂ : ι → ℕ} [∀ k, NeZero (n₁ k)] [∀ k, NeZero (n₂ k)]
     (hn₁ : Tendsto n₁ l atTop) (hn₂ : Tendsto n₂ l atTop) {t : Fin 3 → ℝ}

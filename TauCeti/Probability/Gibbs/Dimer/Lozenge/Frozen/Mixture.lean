@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Gibbs.Dimer.Lozenge.Corner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixtures of the frozen point masses and extreme points of slope fibres
 
-A measure carried by the three frozen tilings `M₁`, `M₂`, `M₃` (the configurations
-`fun e => decide (e.k = k)` of all edges of direction `k = 0, 1, 2`) is the mixture
-`∑ₖ μ {M_{k+1}} δ_{M_{k+1}}` of their point masses (`TauCeti.eq_sum_smul_dirac_decide_k_eq`).
-Each `M_{k+1}` is fixed by the translations, so such a measure is translation-invariant, and if it
-is a probability measure it lies in `𝒢_inv`
-(`TauCeti.mem_lozengeGibbsInvariant_of_ae_exists_eq_decide_k_eq`). Its weights are its edge
-densities, `μ {M_{k+1}} = μ {ω | ω ⟨0, k⟩ = true}`
-(`TauCeti.measure_singleton_decide_k_eq_of_ae_exists_eq_decide_k_eq`), so it is determined by its
-slope (`TauCeti.eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq`).
+A measure carried by the three frozen tilings $`M_1`, $`M_2`, $`M_3` (the configurations
+{forward_lean (ns := TauCeti)}`fun e : TriEdge => decide (e.k = k)` of all edges of direction
+$`k = 0, 1, 2`) is the mixture $`\sum_k \mu(\{M_{k+1}\}) \, \delta_{M_{k+1}}` of their point masses
+({forward}`TauCeti.eq_sum_smul_dirac_decide_k_eq`). Each $`M_{k+1}` is fixed by the translations, so
+such a measure is translation-invariant, and if it is a probability measure it lies in
+$`\mathcal{G}_{\mathrm{inv}}`
+({forward}`TauCeti.mem_lozengeGibbsInvariant_of_ae_exists_eq_decide_k_eq`). Its weights are its edge
+densities, $`\mu(\{M_{k+1}\}) = \mu(\{\omega \mid \omega(\langle 0, k \rangle) = \mathrm{true}\})`
+({forward}`TauCeti.measure_singleton_decide_k_eq_of_ae_exists_eq_decide_k_eq`), so it is determined
+by its slope ({forward}`TauCeti.eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq`).
 
-Hence such a probability measure is an extreme point of its slope fibre in `𝒢_inv`
-(`TauCeti.mem_extremePoints_setOf_lozengeSlope_eq_of_ae_exists_eq_decide_k_eq`): if it is a proper
-combination of two measures of the fibre, both are carried by the frozen tilings, so both equal it.
-If its slope `(s, t)` is not a corner of the slope triangle, some weight lies strictly between `0`
-and `1`, and the invariant event `{M_{k+1}}` shows that it is not ergodic
-(`TauCeti.not_ergodicVAdd_of_ae_exists_eq_decide_k_eq`). By the characterisation of the extreme
-points of `𝒢_inv` as the ergodic measures, the mixture `s δ_{M₁} + t δ_{M₂} + (1 − s − t) δ_{M₃}`
-is then an extreme point of the fibre over `(s, t)` but not of `𝒢_inv`, so no fibre over a
-non-corner slope is a face of `𝒢_inv` (`TauCeti.not_isExtreme_setOf_lozengeSlope_eq`): the
+Hence such a probability measure is an extreme point of its slope fibre in
+$`\mathcal{G}_{\mathrm{inv}}`
+({forward}`TauCeti.mem_extremePoints_setOf_lozengeSlope_eq_of_ae_exists_eq_decide_k_eq`): if it is a
+proper combination of two measures of the fibre, both are carried by the frozen tilings, so both
+equal it. If its slope $`(s, t)` is not a corner of the slope triangle, some weight lies strictly
+between $`0` and $`1`, and the invariant event $`\{M_{k+1}\}` shows that it is not ergodic
+({forward}`TauCeti.not_ergodicVAdd_of_ae_exists_eq_decide_k_eq`). By the characterisation of the
+extreme points of $`\mathcal{G}_{\mathrm{inv}}` as the ergodic measures, the mixture
+$`s \delta_{M_1} + t \delta_{M_2} + (1 - s - t) \delta_{M_3}` is then an extreme point of the fibre
+over $`(s, t)` but not of $`\mathcal{G}_{\mathrm{inv}}`, so no fibre over a non-corner slope is a
+face of $`\mathcal{G}_{\mathrm{inv}}` ({forward}`TauCeti.not_isExtreme_setOf_lozengeSlope_eq`): the
 existence of an ergodic Gibbs measure of a given slope does not follow from Krein–Milman on the
 fibre.
 
 ## Main statements
 
-* `TauCeti.eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq`: probability measures carried by the
-  frozen tilings are determined by their slopes.
-* `TauCeti.mem_extremePoints_setOf_lozengeSlope_eq_of_ae_exists_eq_decide_k_eq`: they are extreme
-  points of their slope fibres.
-* `TauCeti.not_ergodicVAdd_of_ae_exists_eq_decide_k_eq`: they are not ergodic unless their slope is
-  a corner.
-* `TauCeti.not_isExtreme_setOf_lozengeSlope_eq`: no slope fibre over a non-corner point of the
-  slope triangle is a face of `𝒢_inv`.
+* {forward}`TauCeti.eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq`: probability measures carried
+  by the frozen tilings are determined by their slopes.
+* {forward}`TauCeti.mem_extremePoints_setOf_lozengeSlope_eq_of_ae_exists_eq_decide_k_eq`: they are
+  extreme points of their slope fibres.
+* {forward}`TauCeti.not_ergodicVAdd_of_ae_exists_eq_decide_k_eq`: they are not ergodic unless their
+  slope is a corner.
+* {forward}`TauCeti.not_isExtreme_setOf_lozengeSlope_eq`: no slope fibre over a non-corner point of
+  the slope triangle is a face of $`\mathcal{G}_{\mathrm{inv}}`.
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009).
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009).
 -/
 
 public section
@@ -73,7 +79,7 @@ theorem ae_isTiling_of_ae_exists_eq_decide_k_eq
     ∀ᵐ ω ∂μ, IsTiling univ {e | ω e = true} :=
   (ae_isFrozenTiling_of_ae_exists_eq_decide_k_eq hμ).mono fun _ h => h.isTiling
 
-/-- **Measures carried by the frozen tilings are mixtures of their point masses.** -/
+/-- *Measures carried by the frozen tilings are mixtures of their point masses.* -/
 theorem eq_sum_smul_dirac_decide_k_eq
     (hμ : ∀ᵐ ω ∂μ, ∃ k : Fin 3, ω = fun e => decide (e.k = k)) :
     μ = ∑ k : Fin 3, μ {fun e : TriEdge => decide (e.k = k)} •
@@ -94,7 +100,7 @@ theorem vaddInvariantMeasure_of_ae_exists_eq_decide_k_eq
   subst hk
   rw [mem_preimage, vadd_decide_k_eq]
 
-/-- **Probability measures carried by the frozen tilings lie in `𝒢_inv`.** -/
+/-- *Probability measures carried by the frozen tilings lie in $`\mathcal{G}_{\mathrm{inv}}`.* -/
 theorem mem_lozengeGibbsInvariant_of_ae_exists_eq_decide_k_eq [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ ω ∂μ, ∃ k : Fin 3, ω = fun e => decide (e.k = k)) :
     μ ∈ lozengeGibbsInvariant :=
@@ -103,7 +109,7 @@ theorem mem_lozengeGibbsInvariant_of_ae_exists_eq_decide_k_eq [IsProbabilityMeas
     (ae_isFrozenTiling_of_ae_exists_eq_decide_k_eq hμ), this⟩
 
 /-- The weights of a measure carried by the frozen tilings are its edge densities:
-`μ {M_{k+1}} = μ {ω | ω ⟨0, k⟩ = true}`. -/
+$`\mu(\{M_{k+1}\}) = \mu(\{\omega \mid \omega(\langle 0, k \rangle) = \mathrm{true}\})`. -/
 theorem measure_singleton_decide_k_eq_of_ae_exists_eq_decide_k_eq
     (hμ : ∀ᵐ ω ∂μ, ∃ k : Fin 3, ω = fun e => decide (e.k = k)) (k : Fin 3) :
     μ {fun e : TriEdge => decide (e.k = k)} = μ {ω | ω ⟨0, k⟩ = true} := by
@@ -113,7 +119,7 @@ theorem measure_singleton_decide_k_eq_of_ae_exists_eq_decide_k_eq
   rw [mem_singleton_iff, decide_k_eq_injective.eq_iff]
   simp [eq_comm]
 
-/-- **Probability measures carried by the frozen tilings are determined by their slopes.** -/
+/-- *Probability measures carried by the frozen tilings are determined by their slopes.* -/
 theorem eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq {ν : Measure (TriEdge → Bool)}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : ∀ᵐ ω ∂μ, ∃ k : Fin 3, ω = fun e => decide (e.k = k))
@@ -139,9 +145,9 @@ theorem eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq {ν : Measure (TriEdge
     measure_singleton_decide_k_eq_of_ae_exists_eq_decide_k_eq hν, ← measureReal_eq_measureReal_iff]
   simpa [lozengeEdgeDensity_def] using hdens k
 
-/-- **Mixtures of frozen point masses are extreme in their slope fibres.** A probability measure
-carried by the frozen tilings is an extreme point of the set of the measures of `𝒢_inv` with the
-same slope. -/
+/-- *Mixtures of frozen point masses are extreme in their slope fibres.* A probability measure
+carried by the frozen tilings is an extreme point of the set of the measures of
+$`\mathcal{G}_{\mathrm{inv}}` with the same slope. -/
 theorem mem_extremePoints_setOf_lozengeSlope_eq_of_ae_exists_eq_decide_k_eq [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ ω ∂μ, ∃ k : Fin 3, ω = fun e => decide (e.k = k)) :
     μ ∈ extremePoints ℝ≥0∞
@@ -156,9 +162,9 @@ theorem mem_extremePoints_setOf_lozengeSlope_eq_of_ae_exists_eq_decide_k_eq [IsP
     at hμ'
   exact eq_of_ae_exists_eq_decide_k_eq_of_lozengeSlope_eq hμ'.1 hμ h₁.2
 
-/-- **Mixtures of frozen point masses of non-corner slope are not ergodic.** For a probability
+/-- *Mixtures of frozen point masses of non-corner slope are not ergodic.* For a probability
 measure carried by the frozen tilings whose slope is not a corner of the slope triangle, some
-event `{M_{k+1}}`, which is invariant, has probability strictly between `0` and `1`. -/
+event $`\{M_{k+1}\}`, which is invariant, has probability strictly between $`0` and $`1`. -/
 theorem not_ergodicVAdd_of_ae_exists_eq_decide_k_eq [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ ω ∂μ, ∃ k : Fin 3, ω = fun e => decide (e.k = k))
     (h₀ : lozengeSlope μ ≠ (1, 0)) (h₁ : lozengeSlope μ ≠ (0, 1)) (h₂ : lozengeSlope μ ≠ (0, 0)) :
@@ -186,7 +192,7 @@ theorem not_ergodicVAdd_of_ae_exists_eq_decide_k_eq [IsProbabilityMeasure μ]
 
 end Frozen
 
-/-- The edge densities of the mixture `∑ⱼ wⱼ δ_{M_{j+1}}` are its weights. -/
+/-- The edge densities of the mixture $`\sum_j w_j \, \delta_{M_{j+1}}` are its weights. -/
 @[simp] theorem lozengeEdgeDensity_sum_smul_dirac_decide_k_eq (w : Fin 3 → ℝ≥0) (k : Fin 3) :
     lozengeEdgeDensity (∑ j : Fin 3, w j • Measure.dirac fun e : TriEdge => decide (e.k = j)) k =
       w k := by
@@ -196,7 +202,7 @@ end Frozen
     ENNReal.smul_def]
   fin_cases k <;> simp
 
-/-- The mixture `∑ⱼ wⱼ δ_{M_{j+1}}` is carried by the frozen tilings. -/
+/-- The mixture $`\sum_j w_j \, \delta_{M_{j+1}}` is carried by the frozen tilings. -/
 theorem ae_exists_eq_decide_k_eq_sum_smul_dirac_decide_k_eq (w : Fin 3 → ℝ≥0) :
     ∀ᵐ ω ∂(∑ j : Fin 3, w j • Measure.dirac fun e : TriEdge => decide (e.k = j)),
       ∃ k : Fin 3, ω = fun e => decide (e.k = k) := by
@@ -206,10 +212,10 @@ theorem ae_exists_eq_decide_k_eq_sum_smul_dirac_decide_k_eq (w : Fin 3 → ℝ�
   rw [ae_dirac_eq]
   exact ⟨j, rfl⟩
 
-/-- **No slope fibre over a non-corner point is a face of `𝒢_inv`.** For `(s, t)` in the slope
-triangle other than its corners, the mixture `s δ_{M₁} + t δ_{M₂} + (1 − s − t) δ_{M₃}` is an
-extreme point of the fibre over `(s, t)` but is not ergodic, hence not an extreme point of
-`𝒢_inv`. -/
+/-- *No slope fibre over a non-corner point is a face of $`\mathcal{G}_{\mathrm{inv}}`.* For
+$`(s, t)` in the slope triangle other than its corners, the mixture
+$`s \delta_{M_1} + t \delta_{M_2} + (1 - s - t) \delta_{M_3}` is an extreme point of the fibre over
+$`(s, t)` but is not ergodic, hence not an extreme point of $`\mathcal{G}_{\mathrm{inv}}`. -/
 theorem not_isExtreme_setOf_lozengeSlope_eq {p : ℝ × ℝ} (hp : p ∈ slopeTriangle)
     (h₀ : p ≠ (1, 0)) (h₁ : p ≠ (0, 1)) (h₂ : p ≠ (0, 0)) :
     ¬ IsExtreme ℝ≥0∞ lozengeGibbsInvariant

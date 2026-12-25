@@ -6,56 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.GaltonWatson.Process
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galton–Watson processes with immigration
 
-A Galton–Watson process with offspring law `ν` and immigration law `ρ`, both measures on `ℕ`,
-is the Markov chain on `ℕ` in which each generation consists of the offspring of the previous
-one, every individual having children independently with law `ν`, together with an independent
-number of immigrants with law `ρ`. The process starts with no individuals. Its transition kernel
-`MeasureTheory.Measure.immigrationKernel ν ρ` sends `n` to `ν.convolutionPower n ∗ ρ`; without
-immigration (`ρ = dirac 0`) it is the generation kernel `MeasureTheory.Measure.gwKernel ν` of the
-Galton–Watson process.
+A Galton–Watson process with offspring law $`\nu` and immigration law $`\rho`, both measures on
+$`\mathbb{N}`, is the Markov chain on $`\mathbb{N}` in which each generation consists of the
+offspring of the previous one, every individual having children independently with law $`\nu`,
+together with an independent number of immigrants with law $`\rho`. The process starts with no
+individuals. Its transition kernel {forward_lean}`MeasureTheory.Measure.immigrationKernel ν ρ` sends
+$`n` to $`\operatorname{convolutionPower}(\nu, n) * \rho`; without immigration
+({forward_lean (ns := MeasureTheory.Measure.IsGaltonWatsonImmigration)}`ρ = dirac 0`) it is the
+generation kernel {forward_lean}`MeasureTheory.Measure.gwKernel ν` of the Galton–Watson process.
 
 The immigrants of a generation are counted after the reproduction of that generation: from the
-state `n`, the `n` individuals reproduce and the immigrants are added to their offspring, so that
+state $`n`, the $`n` individuals reproduce and the immigrants are added to their offspring, so that
 they first reproduce in the following generation.
 
-Write `m` for the offspring mean and `E Y` for the mean number of immigrants per generation. The
-mean of generation `n` is `E Y (1 + m + ⋯ + m ^ (n - 1))`, in `[0, ∞]` for all laws, and as a
-real number when `m` is finite. If every individual has exactly `a` children and exactly `b`
+Write $`m` for the offspring mean and $`E Y` for the mean number of immigrants per generation. The
+mean of generation $`n` is $`E Y (1 + m + \cdots + m^{n - 1})`, in $`[0, \infty]` for all laws, and
+as a real number when $`m` is finite. If every individual has exactly $`a` children and exactly $`b`
 immigrants arrive in each generation, the process is deterministic, equal to
-`b (1 + a + ⋯ + a ^ (n - 1))` in generation `n`.
+$`b (1 + a + \cdots + a^{n - 1})` in generation $`n`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.immigrationKernel ν ρ`: the kernel `n ↦ ν.convolutionPower n ∗ ρ` on
-  `ℕ`, a Markov kernel when `ν` and `ρ` are probability measures.
-* `MeasureTheory.Measure.IsGaltonWatsonImmigration ν ρ Z μ`: the path of `Z` has the law of the
-  chain with kernel `immigrationKernel ν ρ` started at `0`.
+* {forward_lean}`MeasureTheory.Measure.immigrationKernel ν ρ`: the kernel
+  $`n \mapsto \operatorname{convolutionPower}(\nu, n) * \rho` on $`\mathbb{N}`, a Markov kernel when
+  $`\nu` and $`\rho` are probability measures.
+* {forward}`MeasureTheory.Measure.IsGaltonWatsonImmigration` applied to ν, ρ, Z and μ: the path of
+  $`Z` has the law of the chain with kernel
+  {forward_lean (ns := MeasureTheory.Measure.IsGaltonWatsonImmigration)}`immigrationKernel ν ρ`
+  started at $`0`.
 
 ## Main results
 
-* `MeasureTheory.Measure.immigrationKernel_dirac_zero`: without immigration the kernel is the
-  generation kernel of the Galton–Watson process.
-* `MeasureTheory.Measure.hasLaw_immigrationKernel_apply`: from `x` individuals, the sum of the
-  first `x` coordinates of the first factor and the second factor, on the product of `infinitePi ν`
-  and `ρ`, has law `ν.immigrationKernel ρ x`; for a probability measure `ρ` these are `x`
-  independent offspring counts with law `ν` and an independent number of immigrants with law `ρ`.
-* `MeasureTheory.Measure.lintegral_immigrationKernel_pow_apply`: from `j` individuals, the mean
-  after `n` generations is `j m ^ n + E Y (1 + m + ⋯ + m ^ (n - 1))` in `[0, ∞]`.
-* `MeasureTheory.Measure.integral_immigrationKernel_pow_apply`: the same mean as a real number,
-  when `m` and `E Y` are finite.
-* `MeasureTheory.Measure.IsGaltonWatsonImmigration.lintegral_eq`,
-  `MeasureTheory.Measure.IsGaltonWatsonImmigration.integral_eq`: the mean of generation `n` of
-  the process with immigration.
-* `MeasureTheory.Measure.IsGaltonWatsonImmigration.ae_eq_of_dirac`: with deterministic offspring
-  and immigration, generation `n` is `b (1 + a + ⋯ + a ^ (n - 1))` almost surely.
+* {forward}`MeasureTheory.Measure.immigrationKernel_dirac_zero`: without immigration the kernel is
+  the generation kernel of the Galton–Watson process.
+* {forward}`MeasureTheory.Measure.hasLaw_immigrationKernel_apply`: from $`x` individuals, the sum of
+  the first $`x` coordinates of the first factor and the second factor, on the product of
+  {forward_lean (ns := MeasureTheory.Measure.IsGaltonWatsonImmigration)}`infinitePi ν` and $`\rho`,
+  has law $`\operatorname{immigrationKernel}(\nu, \rho, x)`; for a probability measure $`\rho` these
+  are $`x` independent offspring counts with law $`\nu` and an independent number of immigrants with
+  law $`\rho`.
+* {forward}`MeasureTheory.Measure.lintegral_immigrationKernel_pow_apply`: from $`j` individuals, the
+  mean after $`n` generations is $`j m^n + E Y (1 + m + \cdots + m^{n - 1})` in $`[0, \infty]`.
+* {forward}`MeasureTheory.Measure.integral_immigrationKernel_pow_apply`: the same mean as a real
+  number, when $`m` and $`E Y` are finite.
+* {forward}`MeasureTheory.Measure.IsGaltonWatsonImmigration.lintegral_eq`,
+  {forward}`MeasureTheory.Measure.IsGaltonWatsonImmigration.integral_eq`: the mean of generation
+  $`n` of the process with immigration.
+* {forward}`MeasureTheory.Measure.IsGaltonWatsonImmigration.ae_eq_of_dirac`: with deterministic
+  offspring and immigration, generation $`n` is $`b (1 + a + \cdots + a^{n - 1})` almost surely.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press (2016),
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press (2016),
   Section 12.1.
 -/
 
@@ -72,10 +81,11 @@ variable {ν ρ : Measure ℕ}
 
 /-! ### The kernel -/
 
-/-- The generation kernel of a Galton–Watson process with offspring law `ν` and immigration law
-`ρ`: from a generation of `n` individuals, each of whom has children independently with law `ν`,
-the next generation consists of their offspring together with an independent number of
-immigrants with law `ρ`, so it has the law `ν.convolutionPower n ∗ ρ`. -/
+/-- The generation kernel of a Galton–Watson process with offspring law {lean}`ν` and immigration
+law {lean}`ρ`: from a generation of $`n` individuals, each of whom has children independently with
+law {lean}`ν`, the next generation consists of their offspring together with an independent number
+of immigrants with law {lean}`ρ`, so it has the law
+$`\operatorname{convolutionPower}(\nu, n) * \rho`. -/
 def immigrationKernel (ν ρ : Measure ℕ) : Kernel ℕ ℕ :=
   Kernel.ofFunOfCountable fun n => ν.convolutionPower n ∗ ρ
 
@@ -95,14 +105,14 @@ theorem immigrationKernel_dirac_zero (ν : Measure ℕ) :
   ext1 n
   rw [immigrationKernel_apply, conv_dirac_zero, gwKernel_apply]
 
-/-- With exactly `b` immigrants in every generation, a step of the process with immigration is a
-step of the Galton–Watson process followed by the addition of `b` individuals. -/
+/-- With exactly {lean}`b` immigrants in every generation, a step of the process with immigration is
+a step of the Galton–Watson process followed by the addition of {lean}`b` individuals. -/
 theorem immigrationKernel_dirac_apply (ν : Measure ℕ) (b n : ℕ) :
     ν.immigrationKernel (dirac b) n = (ν.gwKernel n).map (· + b) := by
   rw [immigrationKernel_apply, conv_dirac, gwKernel_apply]
 
-/-- If every individual has exactly `a` children and exactly `b` immigrants arrive, a generation of
-`n` individuals is followed by one of `n * a + b` individuals. -/
+/-- If every individual has exactly {lean}`a` children and exactly {lean}`b` immigrants arrive, a
+generation of $`n` individuals is followed by one of $`n \cdot a + b` individuals. -/
 theorem immigrationKernel_dirac_dirac (a b : ℕ) :
     (dirac a).immigrationKernel (dirac b) =
       Kernel.deterministic (fun n => n * a + b) (measurable_of_countable _) := by
@@ -112,11 +122,13 @@ theorem immigrationKernel_dirac_dirac (a b : ℕ) :
 
 /-! ### The law of one generation -/
 
-/-- The law of one generation of the process with immigration: on `(ℕ → ℕ) × ℕ` with the measure
-`infinitePi ν × ρ`, the sum of the first `x` coordinates of the first factor and the second factor
-has law `ν.immigrationKernel ρ x`. When `ρ` is a probability measure, the first `x` coordinates
-are the independent offspring counts, with law `ν`, of `x` individuals and the second factor is an
-independent number of immigrants, with law `ρ`. -/
+/-- The law of one generation of the process with immigration: on
+$`(\mathbb{N} \to \mathbb{N}) \times \mathbb{N}` with the measure
+$`\operatorname{infinitePi}(\nu) \times \rho`, the sum of the first {lean}`x` coordinates of the
+first factor and the second factor has law {lean}`ν.immigrationKernel ρ x`. When {lean}`ρ` is a
+probability measure, the first {lean}`x` coordinates are the independent offspring counts, with law
+{lean}`ν`, of {lean}`x` individuals and the second factor is an independent number of immigrants,
+with law {lean}`ρ`. -/
 theorem hasLaw_immigrationKernel_apply (ν ρ : Measure ℕ) [IsProbabilityMeasure ν] (x : ℕ) :
     HasLaw (fun u : (ℕ → ℕ) × ℕ => ∑ i ∈ range x, u.1 i + u.2) (ν.immigrationKernel ρ x)
       ((Measure.infinitePi fun _ : ℕ => ν).prod ρ) := by
@@ -142,17 +154,17 @@ section Mean
 
 variable [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ]
 
-/-- From `j` individuals, the mean size of the next generation is `j m + E Y`, in `[0, ∞]`, where
-`m` is the offspring mean and `E Y` the mean number of immigrants. -/
+/-- From {lean}`j` individuals, the mean size of the next generation is $`j m + E Y`, in
+$`[0, \infty]`, where $`m` is the offspring mean and $`E Y` the mean number of immigrants. -/
 theorem lintegral_immigrationKernel_apply (j : ℕ) :
     ∫⁻ k, (k : ℝ≥0∞) ∂ν.immigrationKernel ρ j =
       j * ν.offspringMean + ∫⁻ k, (k : ℝ≥0∞) ∂ρ := by
   simpa [← gwKernel_apply, lintegral_gwKernel_apply] using lintegral_addMonoidHom_conv
     (ν.convolutionPower j) ρ (Nat.castAddMonoidHom ℝ≥0∞) (measurable_of_countable _)
 
-/-- From `j` individuals, the mean size of generation `n` is
-`j m ^ n + E Y (1 + m + ⋯ + m ^ (n - 1))`, in `[0, ∞]`, for all offspring and immigration laws;
-here `0 ^ 0 = 1`. -/
+/-- From {lean}`j` individuals, the mean size of generation {lean}`n` is
+$`j m^n + E Y (1 + m + \cdots + m^{n - 1})`, in $`[0, \infty]`, for all offspring and immigration
+laws; here $`0^0 = 1`. -/
 @[simp]
 theorem lintegral_immigrationKernel_pow_apply (n j : ℕ) :
     ∫⁻ k, (k : ℝ≥0∞) ∂(ν.immigrationKernel ρ ^ n) j =
@@ -167,9 +179,9 @@ theorem lintegral_immigrationKernel_pow_apply (n j : ℕ) :
       ih, lintegral_const, measure_univ, mul_one, Nat.add_comm 1 n, geom_sum_succ]
     ring
 
-/-- From `j` individuals, the mean size of generation `n`, as a real integral, is
-`j m ^ n + E Y (1 + m + ⋯ + m ^ (n - 1))` when the offspring and immigration means are finite;
-here `0 ^ 0 = 1`. -/
+/-- From {lean}`j` individuals, the mean size of generation {lean}`n`, as a real integral, is
+$`j m^n + E Y (1 + m + \cdots + m^{n - 1})` when the offspring and immigration means are finite;
+here $`0^0 = 1`. -/
 theorem integral_immigrationKernel_pow_apply (hν : Integrable (fun k : ℕ => (k : ℝ)) ν)
     (hρ : Integrable (fun k : ℕ => (k : ℝ)) ρ) (n j : ℕ) :
     ∫ k, (k : ℝ) ∂(ν.immigrationKernel ρ ^ n) j =
@@ -188,25 +200,25 @@ section Process
 
 variable {Ω : Type*} [MeasurableSpace Ω] {Z : ℕ → Ω → ℕ} {μ : Measure Ω}
 
-/-- `Z` is a **Galton–Watson process with immigration**, with offspring law `ν` and immigration
-law `ρ`: the path `ω ↦ (Z n ω)ₙ` has the law of the Markov chain with kernel
-`ν.immigrationKernel ρ` started at `0`. Each generation `Z (n + 1)` consists of the offspring of
-the `Z n` individuals of generation `n`, independently with law `ν`, together with an independent
-number of immigrants with law `ρ`. -/
+/-- {lean}`Z` is a *Galton–Watson process with immigration*, with offspring law {lean}`ν` and
+immigration law {lean}`ρ`: the path $`\omega \mapsto (Z n \omega)_n` has the law of the Markov chain
+with kernel {lean}`ν.immigrationKernel ρ` started at $`0`. Each generation $`Z(n + 1)` consists of
+the offspring of the $`Z(n)` individuals of generation $`n`, independently with law {lean}`ν`,
+together with an independent number of immigrants with law {lean}`ρ`. -/
 def IsGaltonWatsonImmigration (ν ρ : Measure ℕ) [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ]
     (Z : ℕ → Ω → ℕ) (μ : Measure Ω) : Prop :=
   HasLaw (fun ω n => Z n ω) (markovChainLaw (dirac 0) (ν.immigrationKernel ρ)) μ
 
 variable [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ]
 
-/-- Unfolding of `IsGaltonWatsonImmigration`: the path of `Z` has the law of the chain with kernel
-`ν.immigrationKernel ρ` started at `0`. -/
+/-- Unfolding of {name}`IsGaltonWatsonImmigration`: the path of {lean}`Z` has the law of the chain
+with kernel {lean}`ν.immigrationKernel ρ` started at $`0`. -/
 theorem isGaltonWatsonImmigration_iff :
     IsGaltonWatsonImmigration ν ρ Z μ ↔
       HasLaw (fun ω n => Z n ω) (markovChainLaw (dirac 0) (ν.immigrationKernel ρ)) μ :=
   Iff.rfl
 
-/-- The coordinate process on path space, under the path law of the chain started at `0`, is a
+/-- The coordinate process on path space, under the path law of the chain started at $`0`, is a
 Galton–Watson process with immigration. -/
 theorem isGaltonWatsonImmigration_coord :
     IsGaltonWatsonImmigration ν ρ (fun n x => x n)
@@ -219,25 +231,25 @@ theorem IsGaltonWatsonImmigration.isProbabilityMeasure (h : IsGaltonWatsonImmigr
     IsProbabilityMeasure μ :=
   HasLaw.isProbabilityMeasure h
 
-/-- Generation `n` of a Galton–Watson process with immigration has the law
-`(ν.immigrationKernel ρ ^ n) 0` of the chain started with no individuals. -/
+/-- Generation {lean}`n` of a Galton–Watson process with immigration has the law
+{lean}`(ν.immigrationKernel ρ ^ n) 0` of the chain started with no individuals. -/
 theorem IsGaltonWatsonImmigration.hasLaw (h : IsGaltonWatsonImmigration ν ρ Z μ) (n : ℕ) :
     HasLaw (Z n) ((ν.immigrationKernel ρ ^ n) 0) μ := by
   have h' := HasLaw.eval_markovChainLaw (dirac 0) (ν.immigrationKernel ρ)
     (isGaltonWatsonImmigration_iff.1 h) n
   rwa [dirac_bind (Kernel.measurable _)] at h'
 
-/-- The mean of generation `n` of a Galton–Watson process with immigration is
-`E Y (1 + m + ⋯ + m ^ (n - 1))`, in `[0, ∞]`, for all offspring and immigration laws. -/
+/-- The mean of generation {lean}`n` of a Galton–Watson process with immigration is
+$`E Y (1 + m + \cdots + m^{n - 1})`, in $`[0, \infty]`, for all offspring and immigration laws. -/
 theorem IsGaltonWatsonImmigration.lintegral_eq (h : IsGaltonWatsonImmigration ν ρ Z μ) (n : ℕ) :
     ∫⁻ ω, (Z n ω : ℝ≥0∞) ∂μ =
       (∫⁻ k, (k : ℝ≥0∞) ∂ρ) * ∑ i ∈ range n, ν.offspringMean ^ i := by
   rw [(h.hasLaw n).lintegral_comp (measurable_of_countable _).aemeasurable,
     lintegral_immigrationKernel_pow_apply, Nat.cast_zero, zero_mul, zero_add]
 
-/-- The mean of generation `n` of a Galton–Watson process with immigration whose offspring mean is
-finite, as a real integral, is `E Y (1 + m + ⋯ + m ^ (n - 1))`. The number of immigrants need not
-be integrable: if its mean is infinite, both sides are the junk value `0`. -/
+/-- The mean of generation {lean}`n` of a Galton–Watson process with immigration whose offspring
+mean is finite, as a real integral, is $`E Y (1 + m + \cdots + m^{n - 1})`. The number of immigrants
+need not be integrable: if its mean is infinite, both sides are the junk value $`0`. -/
 theorem IsGaltonWatsonImmigration.integral_eq (h : IsGaltonWatsonImmigration ν ρ Z μ)
     (hν : Integrable (fun k : ℕ => (k : ℝ)) ν) (n : ℕ) :
     ∫ ω, (Z n ω : ℝ) ∂μ = (∫ k, (k : ℝ) ∂ρ) * ∑ i ∈ range n, (∫ k, (k : ℝ) ∂ν) ^ i := by
@@ -247,9 +259,9 @@ theorem IsGaltonWatsonImmigration.integral_eq (h : IsGaltonWatsonImmigration ν 
   simp [h.lintegral_eq, integral_natCast_eq_toReal_lintegral, ← offspringMean_def,
     ENNReal.toReal_sum, hm]
 
-/-- If every individual has exactly `a` children and exactly `b` immigrants arrive in every
-generation, then almost surely generation `n` has `b (1 + a + ⋯ + a ^ (n - 1))` individuals, for
-every `n`. -/
+/-- If every individual has exactly {lean}`a` children and exactly {lean}`b` immigrants arrive in
+every generation, then almost surely generation $`n` has $`b (1 + a + \cdots + a^{n - 1})`
+individuals, for every $`n`. -/
 theorem IsGaltonWatsonImmigration.ae_eq_of_dirac {a b : ℕ}
     (h : IsGaltonWatsonImmigration (dirac a) (dirac b) Z μ) :
     ∀ᵐ ω ∂μ, ∀ n, Z n ω = b * ∑ i ∈ range n, a ^ i := by

@@ -8,43 +8,48 @@ module
 public import TauCeti.Combinatorics.NoncrossingPartition.BoxedConvolution
 public import TauCeti.Probability.FreeProbability.Cumulant.Kreweras
 public import TauCeti.Probability.FreeProbability.Cumulant.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boxed convolution of moment and free cumulant series
 
-The boxed convolution `PowerSeries.boxedConvolution` of two formal power series sums, over the
-noncrossing partitions `π` of `n` positions, the products of the coefficients of the first series
-at the part sizes of `π` and of the second series at the part sizes of its Kreweras complement
-`K(π)`. This file identifies the moment and free cumulant series of one variable, for a normalised
-functional `φ`, through boxed convolutions:
+The boxed convolution {name}`PowerSeries.boxedConvolution` of two formal power series sums, over the
+noncrossing partitions $`\pi` of $`n` positions, the products of the coefficients of the first
+series at the part sizes of $`\pi` and of the second series at the part sizes of its Kreweras
+complement $`K(\pi)`. This file identifies the moment and free cumulant series of one variable, for
+a normalised functional $`\varphi`, through boxed convolutions:
 
 * the moment series is the boxed convolution of the free cumulant series with the zeta series
-  `∑_{n ≥ 0} zⁿ`, which is the moment–cumulant formula `φ (aⁿ) = ∑_{π ∈ NC(n)} κ_π(a)`;
+  $`\sum_{n \ge 0} z^n`, which is the moment–cumulant formula
+  $`\varphi(a^n) = \sum_{\pi \in NC(n)} \kappa_\pi(a)`;
 * the free cumulant series is the boxed convolution of the moment series with the Möbius series
-  `∑_{n ≥ 0} (-1)^(n-1) C_(n-1) zⁿ`, which is the inverse formula
-  `κ_n(a) = ∑_{π ∈ NC(n)} μ(π, 1_n) φ_π(a)` with `μ(π, 1_n) = ∏_{B ∈ K(π)} (-1)^(|B|-1) C_(|B|-1)`;
-* for elements `a` and `b` of two different members of a free family of subalgebras, the free
-  cumulant series of `a b` is the boxed convolution of the free cumulant series of `a` and `b`,
-  and the moment series of `a b` is the boxed convolution of the free cumulant series of `a` with
-  the moment series of `b`. These are the one-variable forms of the formulas
-  `κ_n(ab, …, ab) = ∑_{π ∈ NC(n)} κ_π(a) κ_{K(π)}(b)` and
-  `φ ((ab)ⁿ) = ∑_{π ∈ NC(n)} κ_π(a) φ_{K(π)}(b)`.
+  $`\sum_{n \ge 0} (-1)^{n-1} C_{n-1} z^n`, which is the inverse formula
+  $`\kappa_n(a) = \sum_{\pi \in NC(n)} \mu(\pi, 1_n) \varphi_\pi(a)` with
+  $`\mu(\pi, 1_n) = \prod_{B \in K(\pi)} (-1)^{|B|-1} C_{|B|-1}`;
+* for elements $`a` and $`b` of two different members of a free family of subalgebras, the free
+  cumulant series of $`a b` is the boxed convolution of the free cumulant series of $`a` and $`b`,
+  and the moment series of $`a b` is the boxed convolution of the free cumulant series of $`a` with
+  the moment series of $`b`. These are the one-variable forms of the formulas
+  $`\kappa_n(ab, \ldots, ab) = \sum_{\pi \in NC(n)} \kappa_\pi(a) \kappa_{K(\pi)}(b)` and
+  $`\varphi((ab)^n) = \sum_{\pi \in NC(n)} \kappa_\pi(a) \varphi_{K(\pi)}(b)`.
 
 No traciality is needed.
 
 ## Main results
 
-* `TauCeti.boxedConvolution_freeCumulantSeries_mk_one` — `M_a = C_a ⊠ ζ`.
-* `TauCeti.boxedConvolution_momentSeries_mobius` — `C_a = M_a ⊠ μ`.
-* `TauCeti.IsFreelyIndependent.freeCumulantSeries_mul` — `C_{ab} = C_a ⊠ C_b` for `a`, `b` in two
-  different members of a free family of subalgebras, and
-  `TauCeti.IsFreelyIndependentElements.freeCumulantSeries_mul` for free elements.
-* `TauCeti.IsFreelyIndependent.momentSeries_mul` — `M_{ab} = C_a ⊠ M_b`, and
-  `TauCeti.IsFreelyIndependentElements.momentSeries_mul` for free elements.
+* {forward}`TauCeti.boxedConvolution_freeCumulantSeries_mk_one` — $`M_a = C_a \boxtimes \zeta`.
+* {forward}`TauCeti.boxedConvolution_momentSeries_mobius` — $`C_a = M_a \boxtimes \mu`.
+* {forward}`TauCeti.IsFreelyIndependent.freeCumulantSeries_mul` — $`C_{ab} = C_a \boxtimes C_b` for
+  $`a`, $`b` in two different members of a free family of subalgebras, and
+  {forward}`TauCeti.IsFreelyIndependentElements.freeCumulantSeries_mul` for free elements.
+* {forward}`TauCeti.IsFreelyIndependent.momentSeries_mul` — $`M_{ab} = C_a \boxtimes M_b`, and
+  {forward}`TauCeti.IsFreelyIndependentElements.momentSeries_mul` for free elements.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Theorem 14.4 and
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Theorem 14.4 and
   Lecture 17 (boxed convolution and the multiplication of free elements).
 -/
 
@@ -60,17 +65,17 @@ section Monoid
 
 variable [Monoid A] {φ : A → R} (a : A)
 
-/-- *Moments from free cumulants by boxed convolution*: for a normalised `φ`, the moment series
-of `a` is the boxed convolution of its free cumulant series with the zeta series
-`∑_{n ≥ 0} zⁿ`. -/
+/-- _Moments from free cumulants by boxed convolution_: for a normalised {lean}`φ`, the moment
+series of {lean}`a` is the boxed convolution of its free cumulant series with the zeta series
+$`\sum_{n \ge 0} z^n`. -/
 theorem boxedConvolution_freeCumulantSeries_mk_one (hφ : φ 1 = 1) :
     (freeCumulantSeries φ a).boxedConvolution (mk 1) = momentSeries φ a :=
   boxedConvolution_mk_one_eq_of_subst_eq (constantCoeff_freeCumulantSeries φ a)
     (freeCumulantSeries_subst_X_mul_momentSeries a hφ)
 
-/-- *Free cumulants from moments by boxed convolution*: for a normalised `φ`, the free cumulant
-series of `a` is the boxed convolution of its moment series with the Möbius series
-`∑_{n ≥ 0} (-1)^(n-1) C_(n-1) zⁿ`, where `C_k` is the `k`-th Catalan number. -/
+/-- _Free cumulants from moments by boxed convolution_: for a normalised {lean}`φ`, the free
+cumulant series of {lean}`a` is the boxed convolution of its moment series with the Möbius series
+$`\sum_{n \ge 0} (-1)^{n-1} C_{n-1} z^n`, where $`C_k` is the $`k`-th Catalan number. -/
 theorem boxedConvolution_momentSeries_mobius (hφ : φ 1 = 1) :
     (momentSeries φ a).boxedConvolution (mk fun n => (-1) ^ (n - 1) * (catalan (n - 1) : R)) =
       freeCumulantSeries φ a := by
@@ -89,9 +94,10 @@ section Algebra
 
 variable [Semiring A] [Algebra R A] {φ : A →ₗ[R] R} {ι : Type*}
 
-/-- *Free cumulants of a product of free elements*: if `a ∈ B i` and `b ∈ B j` for `i ≠ j`, with
-`B` freely independent for a normalised `φ`, then the free cumulant series of `a b` is the boxed
-convolution of the free cumulant series of `a` and of `b`. -/
+/-- _Free cumulants of a product of free elements_: if {lean}`a ∈ B i` and {lean}`b ∈ B j` for
+$`i \ne j`, with {lean}`B` freely independent for a normalised {lean}`φ`, then the free cumulant
+series of $`a b` is the boxed convolution of the free cumulant series of {lean}`a` and of {lean}`b`.
+-/
 theorem IsFreelyIndependent.freeCumulantSeries_mul {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A}
     (ha : a ∈ B i) (hb : b ∈ B j) :
@@ -105,9 +111,10 @@ theorem IsFreelyIndependent.freeCumulantSeries_mul {B : ι → Subalgebra R A}
       (a := fun _ => a) (b := fun _ => b) (fun _ _ => ha) (fun _ _ => hb)]
   simp only [partitionCumulant_eq_prod_freeCumulant, freeCumulant_const_eq_coeff_freeCumulantSeries]
 
-/-- *Moments of a product of free elements*: if `a ∈ B i` and `b ∈ B j` for `i ≠ j`, with `B`
-freely independent for a normalised `φ`, then the moment series of `a b` is the boxed convolution
-of the free cumulant series of `a` with the moment series of `b`. -/
+/-- _Moments of a product of free elements_: if {lean}`a ∈ B i` and {lean}`b ∈ B j` for $`i \ne j`,
+with {lean}`B` freely independent for a normalised {lean}`φ`, then the moment series of $`a b` is
+the boxed convolution of the free cumulant series of {lean}`a` with the moment series of {lean}`b`.
+-/
 theorem IsFreelyIndependent.momentSeries_mul {B : ι → Subalgebra R A}
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) {a b : A}
     (ha : a ∈ B i) (hb : b ∈ B j) :
@@ -122,9 +129,10 @@ theorem IsFreelyIndependent.momentSeries_mul {B : ι → Subalgebra R A}
   simp only [partitionCumulant_eq_prod_freeCumulant, freeCumulant_const_eq_coeff_freeCumulantSeries,
     partitionMoment_const, coeff_momentSeries]
 
-/-- *Free cumulants of a product of free elements*: if `c i` and `c j`, for `i ≠ j`, belong to a
-freely independent family for a normalised `φ`, then the free cumulant series of `c i * c j` is
-the boxed convolution of the free cumulant series of `c i` and of `c j`. -/
+/-- _Free cumulants of a product of free elements_: if {lean}`c i` and {lean}`c j`, for $`i \ne j`,
+belong to a freely independent family for a normalised {lean}`φ`, then the free cumulant series of
+{lean}`c i * c j` is the boxed convolution of the free cumulant series of {lean}`c i` and of
+{lean}`c j`. -/
 theorem IsFreelyIndependentElements.freeCumulantSeries_mul {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) :
     freeCumulantSeries φ (c i * c j) =
@@ -132,9 +140,10 @@ theorem IsFreelyIndependentElements.freeCumulantSeries_mul {c : ι → A}
   (isFreelyIndependentElements_iff.mp h).freeCumulantSeries_mul hφ hij
     (Algebra.self_mem_adjoin_singleton R _) (Algebra.self_mem_adjoin_singleton R _)
 
-/-- *Moments of a product of free elements*: if `c i` and `c j`, for `i ≠ j`, belong to a freely
-independent family for a normalised `φ`, then the moment series of `c i * c j` is the boxed
-convolution of the free cumulant series of `c i` with the moment series of `c j`. -/
+/-- _Moments of a product of free elements_: if {lean}`c i` and {lean}`c j`, for $`i \ne j`, belong
+to a freely independent family for a normalised {lean}`φ`, then the moment series of
+{lean}`c i * c j` is the boxed convolution of the free cumulant series of {lean}`c i` with the
+moment series of {lean}`c j`. -/
 theorem IsFreelyIndependentElements.momentSeries_mul {c : ι → A}
     (h : IsFreelyIndependentElements φ c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) :
     momentSeries φ (c i * c j) =

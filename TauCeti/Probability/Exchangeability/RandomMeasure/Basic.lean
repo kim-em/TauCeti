@@ -29,7 +29,8 @@ exchangeable arrays: their row-directing measure transforms equivariantly under 
 permutations, while its distribution is invariant.
 
 This file extracts the first exchangeable sequence carried by such a random measure: the path
-`P.coordinateMarginals` of one-coordinate pushforwards $`j \mapsto (x \mapsto x(j))_* P`, from
+{name (full := MeasureTheory.ProbabilityMeasure.coordinateMarginals)}`coordinateMarginals` of
+$`P`, made of one-coordinate pushforwards $`j \mapsto (x \mapsto x(j))_* P`, from
 {module}`TauCeti.Probability.Process.PathLaw.Marginals`. It is equivariant under reindexing of $`P`.
 Consequently, if a law $`\pi` on random path measures is invariant under pushforward by every
 coordinate permutation, then the coordinate marginals, viewed as a process on the probability space
@@ -37,7 +38,8 @@ $`\pi`, are exchangeable. De Finetti therefore resolves these random marginals, 
 measurable injective code {forward}`MeasureTheory.ProbabilityMeasure.codedCoordinateMarginals`, into
 a directing law and, in the probability case, into a measurable function of one global parameter and
 independent uniform variables indexed by the coordinates. The code is necessary because Mathlib does
-not equip the Giry measurable space on `ProbabilityMeasure α` with a standard-Borel instance.
+not equip the Giry measurable space on {name}`MeasureTheory.ProbabilityMeasure` $`\alpha` with a
+standard-Borel instance.
 
 The coordinate marginals do not in general determine $`P`; the companion block-marginal file carries
 out the same argument for the finite block marginals, which do.

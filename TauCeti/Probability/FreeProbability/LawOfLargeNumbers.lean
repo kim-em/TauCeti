@@ -9,24 +9,26 @@ public import TauCeti.Probability.FreeProbability.Cumulant.Free
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 
+set_option doc.verso true
+
 /-!
 # The free law of large numbers
 
 For freely independent elements with identical moments, the averages converge in moments to
-their common mean. Their cumulants of order `k ≥ 1` are exactly `N^(1-k)` times the cumulants
+their common mean. Their cumulants of order $`k \ge 1` are exactly $`N^{1-k}` times the cumulants
 of one summand. The moment–cumulant formula then gives the limit without positivity, a trace,
 selfadjointness, or a topology on the algebra.
 
 For free elements with equal first and second moments, the centered second moment is exactly
-the variance divided by `N`. For selfadjoint elements in a star-ordered algebra this also proves
+the variance divided by $`N`. For selfadjoint elements in a star-ordered algebra this also proves
 convergence in the state's GNS seminorm. This is
 not a claim of operator-norm convergence, and the state need not be faithful or tracial.
-The GNS seminorm is Mathlib's `PositiveLinearMap.PreGNS`, with its existing squared-norm
+The GNS seminorm is Mathlib's {name}`PositiveLinearMap.PreGNS`, with its existing squared-norm
 formula; no new representation or completion is constructed here.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 11–12
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 11–12
   (multilinearity and additivity of free cumulants).
 -/
 
@@ -42,8 +44,8 @@ section Algebraic
 variable {R A α : Type*} [Field R] [CharZero R] [Ring A] [Algebra R A] [LinearOrder α]
   {φ : A →ₗ[R] R} {a : ℕ → A}
 
-/-- The cumulant of order `#s` of an average of free elements with identical moments is
-`N^(1-#s)` times the corresponding cumulant of one summand. The set of positions is nonempty,
+/-- The cumulant of order {lean}`#s` of an average of free elements with identical moments is
+{lean}`N^(1-#s)` times the corresponding cumulant of one summand. The set of positions is nonempty,
 and the number of summands is positive. -/
 theorem IsFreelyIndependentElements.freeCumulant_inv_natCast_smul_sum
     (h : IsFreelyIndependentElements φ a) (hφ : φ 1 = 1)

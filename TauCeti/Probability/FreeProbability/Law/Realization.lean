@@ -10,16 +10,20 @@ public import TauCeti.Probability.FreeProbability.Law.Basic
 import TauCeti.Analysis.InnerProductSpace.Positive.VectorFunctional
 import TauCeti.Analysis.RCLike.ContinuousMap
 import TauCeti.Probability.FreeProbability.FreeProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free realizations of compactly supported laws
 
-Every family `(μ i)` of compactly supported probability measures on `ℝ` is the family of laws of
-freely independent selfadjoint elements of a C⋆-probability space. The elements are the
-coordinate functions `x ↦ x` in the commutative C⋆-algebras `C(supp μ i, ℂ)`, carried into the
-reduced free product of these algebras with respect to the states `f ↦ ∫ f dμ i`; the
-C⋆-probability space is the algebra of bounded operators on its GNS Hilbert space with the vacuum
-vector state. The spectrum of each element lies in the support of its law.
+Every family $`(\mu i)` of compactly supported probability measures on $`\mathbb{R}` is the family
+of laws of freely independent selfadjoint elements of a C⋆-probability space. The elements are the
+coordinate functions $`x \mapsto x` in the commutative C⋆-algebras
+$`C(\operatorname{supp}(\mu, i), \mathbb{C})`, carried into the reduced free product of these
+algebras with respect to the states $`f \mapsto \int f \, d\mu i`; the C⋆-probability space is the
+algebra of bounded operators on its GNS Hilbert space with the vacuum vector state. The spectrum of
+each element lies in the support of its law.
 
 Conversely, laws of free families do not depend on the realization: if two free families of
 selfadjoint elements, possibly in different C⋆-algebras, have the same individual laws, then
@@ -29,21 +33,21 @@ convolutions of compactly supported measures well defined.
 
 ## Main declarations
 
-* `PositiveLinearMap.law_lift_eq_law_lift_of_jointDistribution_eq`: equal joint distributions
-  give equal laws of selfadjoint polynomial evaluations.
-* `TauCeti.IsFreelyIndependentElements.law_lift_eq_law_lift`: free families with equal individual
-  laws give equal laws of selfadjoint polynomial evaluations.
-* `TauCeti.IsFreelyIndependentElements.apply_lift_eq_apply_lift`: free families with equal
+* {forward}`PositiveLinearMap.law_lift_eq_law_lift_of_jointDistribution_eq`: equal joint
+  distributions give equal laws of selfadjoint polynomial evaluations.
+* {forward}`TauCeti.IsFreelyIndependentElements.law_lift_eq_law_lift`: free families with equal
+  individual laws give equal laws of selfadjoint polynomial evaluations.
+* {forward}`TauCeti.IsFreelyIndependentElements.apply_lift_eq_apply_lift`: free families with equal
   individual laws give equal values of the states on all polynomial evaluations.
-* `TauCeti.IsFreelyIndependentElements.integral_id_law_mul_mul`: for free selfadjoint `a` and
-  `b`, the law of `a b a` has mean `∫ x dμ_{a²} · ∫ x dμ_b`.
-* `TauCeti.exists_isFreelyIndependentElements_law_eq`: free realization of a family of compactly
-  supported probability measures.
+* {forward}`TauCeti.IsFreelyIndependentElements.integral_id_law_mul_mul`: for free selfadjoint $`a`
+  and $`b`, the law of $`a b a` has mean $`\int x \, d\mu_{a^2} \cdot \int x \, d\mu_b`.
+* {forward}`TauCeti.exists_isFreelyIndependentElements_law_eq`: free realization of a family of
+  compactly supported probability measures.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 6 and 12.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §§1.5 and 3.1.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 6 and 12.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §§1.5 and 3.1.
 -/
 
 public section
@@ -76,10 +80,11 @@ namespace TauCeti
 
 open PositiveLinearMap
 
-/-- **Free families have realization-independent laws.** Let `a` and `b` be freely independent
-families of selfadjoint elements for states `φ` and `ψ` on possibly different C⋆-algebras, with
-`μ_{a i} = μ_{b i}` for every `i`. Then every noncommutative polynomial `p` whose evaluations on
-both families are selfadjoint has the same law: `μ_{p(a)} = μ_{p(b)}`. -/
+/-- *Free families have realization-independent laws.* Let {lean}`a` and {lean}`b` be freely
+independent families of selfadjoint elements for states {lean}`φ` and {lean}`ψ` on possibly
+different C⋆-algebras, with $`\mu_{a i} = \mu_{b i}` for every $`i`. Then every noncommutative
+polynomial {lean}`p` whose evaluations on both families are selfadjoint has the same law:
+$`\mu_{p(a)} = \mu_{p(b)}`. -/
 theorem IsFreelyIndependentElements.law_lift_eq_law_lift {A B ι : Type*} [CStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     {φ : A →ₚ[ℂ] ℂ} {ψ : B →ₚ[ℂ] ℂ} {a : ι → A} {b : ι → B}
@@ -93,11 +98,11 @@ theorem IsFreelyIndependentElements.law_lift_eq_law_lift {A B ι : Type*} [CStar
     (hfa.jointDistribution_eq_of_forall_pow hfb hφ hψ fun i =>
       (law_eq_law_iff_forall_apply_pow φ ψ (ha i) (hb i)).1 (hlaw i)) hpa hpb
 
-/-- **Free families have realization-independent mixed moments.** Let `a` and `b` be freely
-independent families of selfadjoint elements for states `φ` and `ψ` on possibly different
-C⋆-algebras, with `μ_{a i} = μ_{b i}` for every `i`. Then `φ (p(a)) = ψ (p(b))` for every
-noncommutative polynomial `p`, selfadjoint or not; for instance
-`φ ((a i * a j) ^ n) = ψ ((b i * b j) ^ n)`. -/
+/-- *Free families have realization-independent mixed moments.* Let {lean}`a` and {lean}`b` be
+freely independent families of selfadjoint elements for states {lean}`φ` and {lean}`ψ` on possibly
+different C⋆-algebras, with $`\mu_{a i} = \mu_{b i}` for every $`i`. Then
+$`\varphi (p(a)) = \psi (p(b))` for every noncommutative polynomial {lean}`p`, selfadjoint or not;
+for instance {lean}`∀ (i j : ι) (n : ℕ), φ ((a i * a j) ^ n) = ψ ((b i * b j) ^ n)`. -/
 theorem IsFreelyIndependentElements.apply_lift_eq_apply_lift {A B ι : Type*} [CStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     {φ : A →ₚ[ℂ] ℂ} {ψ : B →ₚ[ℂ] ℂ} {a : ι → A} {b : ι → B}
@@ -110,9 +115,10 @@ theorem IsFreelyIndependentElements.apply_lift_eq_apply_lift {A B ι : Type*} [C
     (hfa.jointDistribution_eq_of_forall_pow hfb hφ hψ fun i =>
       (law_eq_law_iff_forall_apply_pow φ ψ (ha i) (hb i)).1 (hlaw i)) p
 
-/-- **The mean of `a b a` for free selfadjoint `a` and `b`.** If `c i` and `c j`, for `i ≠ j`, are
-selfadjoint members of a freely independent family for a state `φ` on a C⋆-algebra, then the law
-of `c i * c j * c i` has mean `∫ x dμ_{c i ^ 2} · ∫ x dμ_{c j}`. -/
+/-- *The mean of $`a b a` for free selfadjoint $`a` and $`b`.* If {lean}`c i` and {lean}`c j`, for
+$`i \ne j`, are selfadjoint members of a freely independent family for a state {lean}`φ` on a
+C⋆-algebra, then the law of {lean}`c i * c j * c i` has mean
+$`\int x \, d\mu_{c i^2} \cdot \int x \, d\mu_{c j}`. -/
 theorem IsFreelyIndependentElements.integral_id_law_mul_mul {ι A : Type*} [CStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] {φ : A →ₚ[ℂ] ℂ} {c : ι → A}
     (h : IsFreelyIndependentElements φ.toLinearMap c) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j)
@@ -129,7 +135,7 @@ section Realization
 variable {I : Type u} (K : I → Set ℝ) [∀ i, CompactSpace (K i)] (μ : I → Measure ℝ)
   [∀ i, IsProbabilityMeasure (μ i)]
 
-/-- Integration against `μ i` on `C(K i, ℂ)`. -/
+/-- Integration against {lean}`μ i` on {lean}`C(K i, ℂ)`. -/
 private def factorState (i : I) : StarPositiveFunctional C(K i, ℂ) :=
   .ofPositiveLinearMap (ContinuousMap.integralPositiveLinearMap ((μ i).comap ((↑) : K i → ℝ)))
 
@@ -142,7 +148,7 @@ private theorem factorState_one (hK : ∀ i, μ i (K i)ᶜ = 0) (i : I) :
   (factorState_apply K μ i 1).trans
     (ContinuousMap.integralPositiveLinearMap_comap_subtypeVal_one (hK i))
 
-/-- The coordinate function `x ↦ x` on `K i`. -/
+/-- The coordinate function $`x \mapsto x` on {lean}`K i`. -/
 private def coord (i : I) : C(K i, ℂ) :=
   (ContinuousMap.restrict (K i) (ContinuousMap.id ℝ)).realToRCLike ℂ
 
@@ -150,10 +156,11 @@ omit [∀ i, CompactSpace (K i)] in
 private theorem isSelfAdjoint_coord (i : I) : IsSelfAdjoint (coord K i) :=
   ContinuousMap.isSelfAdjoint_realToRCLike ℂ
 
-/-- Star homomorphisms `f i : C(K i, ℂ) → B(H)` with free ranges for the vector state at a unit
-vector `ξ`, along which this vector state restricts to integration against `μ i`, realize the
-`μ i` by the images of the coordinate functions. Stated for an arbitrary Hilbert space so that
-the C⋆-algebra, order and ring instances on its bounded operators are inferred uniformly. -/
+/-- Star homomorphisms $`f i : C(K i, \mathbb{C}) \to B(H)` with free ranges for the vector state at
+a unit vector {lean}`ξ`, along which this vector state restricts to integration against $`\mu i`,
+realize the $`\mu i` by the images of the coordinate functions. Stated for an arbitrary Hilbert
+space so that the C⋆-algebra, order and ring instances on its bounded operators are inferred
+uniformly. -/
 private theorem exists_realization_of_starAlgHom {H : Type u} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (ξ : H) (hξ : ‖ξ‖ = 1)
     (f : ∀ i, C(K i, ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H))
@@ -180,8 +187,8 @@ private theorem exists_realization_of_starAlgHom {H : Type u} [NormedAddCommGrou
       ← spectrum.preimage_algebraMap ℂ (a := coord K i)]
     exact Set.preimage_mono (AlgHom.spectrum_apply_subset (f i) (coord K i))
 
-/-- Realization of the `μ i`, concentrated on the compact sets `K i`, by free coordinate
-functions in the reduced free product of the `C(K i, ℂ)`. -/
+/-- Realization of the $`\mu i`, concentrated on the compact sets $`K i`, by free coordinate
+functions in the reduced free product of the $`C(K i, \mathbb{C})`. -/
 private theorem exists_realization (hK : ∀ i, μ i (K i)ᶜ = 0) :
     ∃ (A : Type u) (_ : CStarAlgebra A) (_ : PartialOrder A) (_ : StarOrderedRing A)
       (φ : A →ₚ[ℂ] ℂ) (a : I → A), φ 1 = 1 ∧ (∀ i, IsSelfAdjoint (a i)) ∧
@@ -217,10 +224,10 @@ private theorem exists_realization (hK : ∀ i, μ i (K i)ᶜ = 0) :
 
 end Realization
 
-/-- **Free realization of compactly supported laws.** Every family `(μ i)` of compactly
-supported probability measures on `ℝ` is the family of laws of freely independent selfadjoint
-elements `a i` of a C⋆-algebra with a state `φ`, with the spectrum of each `a i` contained in the
-support of `μ i`. -/
+/-- *Free realization of compactly supported laws.* Every family $`(\mu i)` of compactly supported
+probability measures on $`\mathbb{R}` is the family of laws of freely independent selfadjoint
+elements $`a i` of a C⋆-algebra with a state $`\varphi`, with the spectrum of each $`a i` contained
+in the support of $`\mu i`. -/
 theorem exists_isFreelyIndependentElements_law_eq {I : Type u} (μ : I → Measure ℝ)
     [∀ i, IsProbabilityMeasure (μ i)] (hμ : ∀ i, IsCompact (μ i).support) :
     ∃ (A : Type u) (_ : CStarAlgebra A) (_ : PartialOrder A) (_ : StarOrderedRing A)

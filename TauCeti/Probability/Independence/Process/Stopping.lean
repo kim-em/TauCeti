@@ -9,6 +9,8 @@ public import TauCeti.Probability.Independence.Process.HasIndepIncrements
 public import TauCeti.Probability.Process.Restart
 public import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Restarting stationary count increments at a stopping time
 
@@ -24,7 +26,7 @@ This scalar event identity determines the next waiting time at successive Poisso
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press (2018), Chapter 7, the exponential interarrival characterization.
 -/
 
@@ -75,9 +77,9 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {N : ℝ≥0 → Ω → ℕ}
 
-/-- **The stopping-time restart identity for stationary independent count increments.**
-On the finite-time event, an increment of duration `t` after a stopping time has the same law
-as `N t`, independently of the stopped history for any subfiltration of the natural one.
+/-- *The stopping-time restart identity for stationary independent count increments.*
+On the finite-time event, an increment of duration {lean}`t` after a stopping time has the same law
+as {lean}`N t`, independently of the stopped history for any subfiltration of the natural one.
 The stopping time may be infinite; no fallback value at infinity enters the assertion. -/
 theorem HasIndepIncrements.measure_inter_stoppedValue_sub_preimage_eq_mul
     (hN : HasIndepIncrements N P) (hm : ∀ t, Measurable (N t))

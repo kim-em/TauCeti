@@ -7,50 +7,61 @@ module
 
 public import TauCeti.Probability.Gibbs.Existence
 import TauCeti.Algebra.Order.BigOperators.Sum.TotalVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dobrushin's uniqueness theorem
 
-For a family of kernels `κ` on a subshift, Dobrushin's interdependence coefficient
-`dobrushinCoeff κ i j` is the largest total variation distance between the laws of the spin at `i`
-under the single-site kernels `κ {i} ω` and `κ {i} ω'`, over boundary conditions `ω, ω'` that differ
-only at `j`. Dobrushin's uniqueness theorem (`Specification.existsUnique_isGibbs_of_dobrushin`)
+For a family of kernels $`\kappa` on a subshift, Dobrushin's interdependence coefficient
+{forward (full := TauCeti.dobrushinCoeff)}`dobrushinCoeff` κ i j is the largest total variation
+distance between the laws of the spin at $`i` under the single-site kernels $`\kappa(\{i\}, \omega)`
+and $`\kappa(\{i\}, \omega')`, over boundary conditions $`\omega, \omega'` that differ only at $`j`.
+Dobrushin's uniqueness theorem
+({forward (full := TauCeti.Specification.existsUnique_isGibbs_of_dobrushin)}`Specification.existsUnique_isGibbs_of_dobrushin`)
 says that a quasilocal specification on the full shift over a countable set of sites and a finite
-alphabet with `sup_i ∑_j c_{ij} < 1` has exactly one Gibbs probability measure.
+alphabet with $`\sup_i \sum_j c_{ij} < 1` has exactly one Gibbs probability measure.
 
 ## Main definitions
 
-* `TauCeti.siteOscillation h j`: the oscillation `δ_j(h)` of a function `h` at the site `j`.
-* `TauCeti.dobrushinCoeff κ i j`: Dobrushin's interdependence coefficient `c_{ij}`.
+* {forward}`TauCeti.siteOscillation` h j: the oscillation $`\delta_j(h)` of a function $`h` at the
+  site $`j`.
+* {forward}`TauCeti.dobrushinCoeff` κ i j: Dobrushin's interdependence coefficient $`c_{ij}`.
 
 ## Main results
 
-* `Specification.dobrushinCoeff_self`: the diagonal coefficient `c_{ii}` is zero for every
-  specification.
-* `Specification.siteOscillation_integral_kernel_singleton_le`: integrating against the
-  single-site kernel at `i` moves oscillation from `i` to the other sites with weights `c_{ij}`.
-* `ofReal_abs_sub_le_tsum_siteOscillation` and
-  `ofReal_abs_integral_sub_integral_le_tsum_siteOscillation`: `|h ω - h ω'|` and
-  `|∫ h dμ - ∫ h dν|` are at most `∑_j δ_j(h)`.
-* `Specification.IsQuasilocal.measure_preimage_cylinder_eq`: under Dobrushin's condition, two
-  Gibbs probability measures agree on cylinder events, since `|∫ h dμ - ∫ h dν| ≤ αⁿ ∑_j δ_j(h)`.
-* `Specification.existsUnique_isGibbs_of_dobrushin`: Dobrushin's uniqueness theorem.
+* {forward (full := TauCeti.Specification.dobrushinCoeff_self)}`Specification.dobrushinCoeff_self`:
+  the diagonal coefficient $`c_{ii}` is zero for every specification.
+* {forward (full := TauCeti.Specification.siteOscillation_integral_kernel_singleton_le)}`Specification.siteOscillation_integral_kernel_singleton_le`:
+  integrating against the single-site kernel at $`i` moves oscillation from $`i` to the other sites
+  with weights $`c_{ij}`.
+* {forward (full := TauCeti.ofReal_abs_sub_le_tsum_siteOscillation)}`ofReal_abs_sub_le_tsum_siteOscillation`
+  and
+  {forward (full := TauCeti.ofReal_abs_integral_sub_integral_le_tsum_siteOscillation)}`ofReal_abs_integral_sub_integral_le_tsum_siteOscillation`:
+  $`|h \omega - h \omega'|` and $`|\int h \, d\mu - \int h \, d\nu|` are at most
+  $`\sum_j \delta_j(h)`.
+* {forward (full := TauCeti.Specification.IsQuasilocal.measure_preimage_cylinder_eq)}`Specification.IsQuasilocal.measure_preimage_cylinder_eq`:
+  under Dobrushin's condition, two Gibbs probability measures agree on cylinder events, since
+  $`|\int h \, d\mu - \int h \, d\nu| \le \alpha^n \sum_j \delta_j(h)`.
+* {forward (full := TauCeti.Specification.existsUnique_isGibbs_of_dobrushin)}`Specification.existsUnique_isGibbs_of_dobrushin`:
+  Dobrushin's uniqueness theorem.
 
 ## Implementation notes
 
-The proof follows Friedli and Velenik: integrating a continuous function successively against
-the single-site kernels at the sites of a finite set preserves its integral against every Gibbs
-measure and multiplies the weights of the oscillations at those sites by at most `α`; comparing
+The proof follows Friedli and Velenik: integrating a continuous function successively against the
+single-site kernels at the sites of a finite set preserves its integral against every Gibbs measure
+and multiplies the weights of the oscillations at those sites by at most $`\alpha`; comparing
 integrals of indicators of cylinder events then shows that two Gibbs measures agree.
 
 The interdependence coefficient is defined for any subshift; the theorem is stated on the full
-shift `⊤`, where the single-site kernels are combinations of point masses.
+shift $`\top`, where the single-site kernels are combinations of point masses.
 
 ## References
 
-* S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+* S. Friedli and Y. Velenik, _Statistical Mechanics of Lattice Systems_, Cambridge University
   Press, 2017, Theorem 6.31.
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, de Gruyter, 2nd ed., 2011, Theorem 8.7.
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, de Gruyter, 2nd ed., 2011, Theorem 8.7.
 -/
 
 public section
@@ -68,31 +79,34 @@ section Oscillation
 
 variable {X : Subshift Γ I S}
 
-/-- The oscillation `δ_j(h)` of a real function `h` on a subshift at the site `j`: the largest
-change `|h ω - h ω'|` over pairs of configurations that differ only at `j`. -/
+/-- The oscillation $`\delta_j(h)` of a real function {lean}`h` on a subshift at the site {lean}`j`:
+the largest change $`|h \omega - h \omega'|` over pairs of configurations that differ only at
+{lean}`j`. -/
 def siteOscillation (h : X → ℝ) (j : I) : ℝ≥0∞ :=
   ⨆ (ω : X) (ω' : X) (_ : ∀ k, k ≠ j → ω.val k = ω'.val k), ENNReal.ofReal |h ω - h ω'|
 
-/-- Unfolding `siteOscillation`. -/
+/-- Unfolding {name}`siteOscillation`. -/
 theorem siteOscillation_def (h : X → ℝ) (j : I) :
     siteOscillation h j =
       ⨆ (ω : X) (ω' : X) (_ : ∀ k, k ≠ j → ω.val k = ω'.val k), ENNReal.ofReal |h ω - h ω'| :=
   (rfl)
 
-/-- Changing a configuration only at `j` changes `h` by at most `δ_j(h)`. -/
+/-- Changing a configuration only at {lean}`j` changes {lean}`h` by at most $`\delta_j(h)`. -/
 theorem ofReal_abs_sub_le_siteOscillation (h : X → ℝ) {j : I} {ω ω' : X}
     (hω : ∀ k, k ≠ j → ω.val k = ω'.val k) : ENNReal.ofReal |h ω - h ω'| ≤ siteOscillation h j :=
   le_iSup₂_of_le ω ω' <| le_iSup_of_le hω le_rfl
 
-/-- `δ_j(h) ≤ a` as soon as changing a configuration only at `j` changes `h` by at most `a`. -/
+/-- $`\delta_j(h) \le a` as soon as changing a configuration only at {lean}`j` changes {lean}`h` by
+at most {lean}`a`. -/
 theorem siteOscillation_le {h : X → ℝ} {j : I} {a : ℝ≥0∞}
     (ha : ∀ ω ω' : X, (∀ k, k ≠ j → ω.val k = ω'.val k) → ENNReal.ofReal |h ω - h ω'| ≤ a) :
     siteOscillation h j ≤ a :=
   iSup₂_le fun ω ω' ↦ iSup_le (ha ω ω')
 
-/-- **Oscillation bound on the full shift.** For a continuous function `h` on the full shift,
-`|h ω - h ω'| ≤ ∑_j δ_j(h)` for all configurations `ω, ω'`: change the coordinates of `ω` to those
-of `ω'` on larger and larger finite sets, one coordinate at a time. -/
+/-- *Oscillation bound on the full shift.* For a continuous function {lean}`h` on the full shift,
+$`|h \omega - h \omega'| \le \sum_j \delta_j(h)` for all configurations $`\omega, \omega'`: change
+the coordinates of {lean}`ω` to those of {lean}`ω'` on larger and larger finite sets, one coordinate
+at a time. -/
 theorem ofReal_abs_sub_le_tsum_siteOscillation {h : (⊤ : Subshift Γ I S) → ℝ} (hh : Continuous h)
     (ω ω' : (⊤ : Subshift Γ I S)) :
     ENNReal.ofReal |h ω - h ω'| ≤ ∑' j, siteOscillation h j := by
@@ -117,8 +131,8 @@ theorem ofReal_abs_sub_le_tsum_siteOscillation {h : (⊤ : Subshift Γ I S) → 
     (continuous_const.sub continuous_id).abs).continuousAt.tendsto.comp
       ((hh.tendsto ω').comp hlim)) fun F ↦ (hF F).trans (sum_le_tsum F)
 
-/-- The indicator of a cylinder event over a finite set `s` of sites has oscillation at most `1`
-at the sites of `s` and `0` elsewhere. -/
+/-- The indicator of a cylinder event over a finite set {lean}`s` of sites has oscillation at most
+$`1` at the sites of {lean}`s` and $`0` elsewhere. -/
 theorem siteOscillation_indicator_preimage_cylinder_le (s : Finset I) (t : Set (s → S)) (j : I) :
     siteOscillation ((Subtype.val ⁻¹' cylinder s t : Set X).indicator 1) j ≤
       (s : Set I).indicator 1 j := by
@@ -134,7 +148,8 @@ theorem siteOscillation_indicator_preimage_cylinder_le (s : Finset I) (t : Set (
     rw [Set.indicator_of_notMem (s := (s : Set I)) hj]
     by_cases hω₁ : ω ∈ C <;> simp [hω₁, ← this]
 
-/-- The oscillations of the indicator of a cylinder event over `s` add up to at most `|s|`. -/
+/-- The oscillations of the indicator of a cylinder event over {lean}`s` add up to at most $`|s|`.
+-/
 theorem tsum_siteOscillation_indicator_preimage_cylinder_le (s : Finset I) (t : Set (s → S)) :
     ∑' j, siteOscillation ((Subtype.val ⁻¹' cylinder s t : Set X).indicator 1) j ≤ s.card := by
   have hosc := siteOscillation_indicator_preimage_cylinder_le (X := X) s t
@@ -144,8 +159,8 @@ theorem tsum_siteOscillation_indicator_preimage_cylinder_le (s : Finset I) (t : 
     (Set.indicator_of_mem (s := (s : Set I)) hj _)).trans_eq ?_
   simp
 
-/-- **Comparison of two laws.** For probability measures `μ, ν` on the full shift and a
-continuous function `h`, `|∫ h dμ - ∫ h dν| ≤ ∑_j δ_j(h)`. -/
+/-- *Comparison of two laws.* For probability measures $`\mu, \nu` on the full shift and a
+continuous function {lean}`h`, $`|\int h \, d\mu - \int h \, d\nu| \le \sum_j \delta_j(h)`. -/
 theorem ofReal_abs_integral_sub_integral_le_tsum_siteOscillation
     [MeasurableSpace S] [Countable I] [Finite S] [DiscreteMeasurableSpace S] [DiscreteTopology S]
     (μ ν : Measure (⊤ : Subshift Γ I S))
@@ -181,31 +196,33 @@ section Coefficient
 
 variable {X : Subshift Γ I S}
 
-/-- **Dobrushin's interdependence coefficient** `c_{ij}` of a family of kernels `κ`: the largest
-distance `sup_A |p(A) - q(A)|`, over measurable `A ⊆ S`, between the laws `p` and `q` of the spin
-at `i` under the single-site kernels `κ {i} ω` and `κ {i} ω'` at `i`, over all pairs of boundary
-conditions `ω, ω'` that differ only at `j`. -/
+/-- *Dobrushin's interdependence coefficient* $`c_{ij}` of a family of kernels {lean}`κ`: the
+largest distance $`\sup_A |p(A) - q(A)|`, over measurable $`A \subseteq S`, between the laws $`p`
+and $`q` of the spin at {lean}`i` under the single-site kernels $`\kappa(\{i\}, \omega)` and
+$`\kappa(\{i\}, \omega')` at {lean}`i`, over all pairs of boundary conditions $`\omega, \omega'`
+that differ only at {lean}`j`.
+-/
 def dobrushinCoeff (κ : Finset I → X → Measure X) (i j : I) : ℝ≥0∞ :=
   ⨆ (ω : X) (ω' : X) (_ : ∀ k, k ≠ j → ω.val k = ω'.val k) (A : Set S) (_ : MeasurableSet A),
       ENNReal.ofReal |(κ {i} ω {x | x.val i ∈ A}).toReal - (κ {i} ω' {x | x.val i ∈ A}).toReal|
 
-/-- Unfolding `dobrushinCoeff`. -/
+/-- Unfolding {name}`dobrushinCoeff`. -/
 theorem dobrushinCoeff_def (κ : Finset I → X → Measure X) (i j : I) :
     dobrushinCoeff κ i j =
       ⨆ (ω : X) (ω' : X) (_ : ∀ k, k ≠ j → ω.val k = ω'.val k) (A : Set S) (_ : MeasurableSet A),
         ENNReal.ofReal |(κ {i} ω {x | x.val i ∈ A}).toReal - (κ {i} ω' {x | x.val i ∈ A}).toReal| :=
   (rfl)
 
-/-- The laws of the spin at `i` under the single-site kernels at two boundary conditions that
-differ only at `j` are at distance at most `c_{ij}`. -/
+/-- The laws of the spin at {lean}`i` under the single-site kernels at two boundary conditions that
+differ only at {lean}`j` are at distance at most $`c_{ij}`. -/
 theorem ofReal_abs_sub_le_dobrushinCoeff (κ : Finset I → X → Measure X) {i j : I} {ω ω' : X}
     (h : ∀ k, k ≠ j → ω.val k = ω'.val k) {A : Set S} (hA : MeasurableSet A) :
     ENNReal.ofReal |(κ {i} ω {x | x.val i ∈ A}).toReal - (κ {i} ω' {x | x.val i ∈ A}).toReal| ≤
       dobrushinCoeff κ i j :=
   le_iSup₂_of_le ω ω' <| le_iSup₂_of_le h A <| le_iSup_of_le hA le_rfl
 
-/-- `c_{ij} ≤ a` if every pair of boundary conditions differing only at `j` gives spin laws
-at `i` whose masses on every measurable event differ by at most `a`. -/
+/-- $`c_{ij} \le a` if every pair of boundary conditions differing only at {lean}`j` gives spin laws
+at {lean}`i` whose masses on every measurable event differ by at most {lean}`a`. -/
 theorem dobrushinCoeff_le {κ : Finset I → X → Measure X} {i j : I} {a : ℝ≥0∞}
     (ha : ∀ ω ω' : X, (∀ k, k ≠ j → ω.val k = ω'.val k) → ∀ A : Set S,
       MeasurableSet A → ENNReal.ofReal |(κ {i} ω {x | x.val i ∈ A}).toReal -
@@ -213,7 +230,7 @@ theorem dobrushinCoeff_le {κ : Finset I → X → Measure X} {i j : I} {a : ℝ
     dobrushinCoeff κ i j ≤ a :=
   iSup₂_le fun ω ω' ↦ iSup₂_le fun h A ↦ iSup_le (ha ω ω' h A)
 
-/-- For a family of probability measures, Dobrushin's coefficients are at most `1`. -/
+/-- For a family of probability measures, Dobrushin's coefficients are at most $`1`. -/
 theorem dobrushinCoeff_le_one {κ : Finset I → X → Measure X}
     (hκ : ∀ Λ ω, IsProbabilityMeasure (κ Λ ω)) (i j : I) : dobrushinCoeff κ i j ≤ 1 := by
   refine dobrushinCoeff_le fun ω ω' _ A _ ↦ ?_
@@ -228,7 +245,7 @@ end Coefficient
 namespace Specification
 
 /-- The diagonal Dobrushin coefficient of any specification on a subshift is zero:
-the kernel at `i` depends only on the boundary off `i`. -/
+the kernel at {lean}`i` depends only on the boundary off {lean}`i`. -/
 @[simp]
 theorem dobrushinCoeff_self {X : Subshift Γ I S} (γ : Specification X) (i : I) :
     dobrushinCoeff (fun Λ ↦ ⇑(γ.kernel Λ)) i i = 0 := by
@@ -241,15 +258,16 @@ section SingleSite
 variable [Countable I] [DiscreteMeasurableSpace S]
   (γ : Specification (⊤ : Subshift Γ I S))
 
-/-- The masses of the events `σ_i = s` under the single-site kernel at `i` add up to `1`. -/
+/-- The masses of the events $`\sigma_i = s` under the single-site kernel at {lean}`i` add up to
+$`1`. -/
 theorem sum_kernel_singleton_apply_eq_one [Fintype S] (i : I) (ω : (⊤ : Subshift Γ I S)) :
     ∑ s : S, γ.kernel {i} ω {η | η.val i = s} = 1 := by
   classical
   have h := congrArg (· univ) (γ.kernel_singleton_eq_sum i ω)
   simpa [sum_apply, smul_apply] using h.symm
 
-/-- The mass of the event `σ_i ∈ A`, for a finite set `A` of spins, is the sum of the masses of
-the events `σ_i = s`, `s ∈ A`. -/
+/-- The mass of the event $`\sigma_i \in A`, for a finite set {lean}`A` of spins, is the sum of the
+masses of the events $`\sigma_i = s`, $`s \in A`. -/
 theorem kernel_singleton_apply_setOf_mem [Finite S] (i : I) (ω : (⊤ : Subshift Γ I S))
     (A : Finset S) :
     γ.kernel {i} ω {η | η.val i ∈ A} = ∑ s ∈ A, γ.kernel {i} ω {η | η.val i = s} := by
@@ -263,9 +281,9 @@ theorem kernel_singleton_apply_setOf_mem [Finite S] (i : I) (ω : (⊤ : Subshif
   refine Finset.sum_congr rfl fun s _ ↦ ?_
   simp [Set.indicator_apply]
 
-/-- **Integrals against the single-site kernel**: `∫ h dγ_{{i}} (· | ω)` is the average of the
-values of `h` at the configurations obtained from `ω` by setting the spin at `i` to `s`, with
-weights `γ_{{i}} (σ_i = s | ω)`. -/
+/-- *Integrals against the single-site kernel*: $`\int h \, d\gamma_{\{i\}}(\cdot \mid \omega)` is
+the average of the values of {lean}`h` at the configurations obtained from {lean}`ω` by setting the
+spin at {lean}`i` to $`s`, with weights $`\gamma_{\{i\}}(\sigma_i = s \mid \omega)`. -/
 theorem integral_kernel_singleton [Fintype S] [DecidableEq I] (i : I) (ω : (⊤ : Subshift Γ I S))
     (h : (⊤ : Subshift Γ I S) → ℝ) :
     ∫ η, h η ∂(γ.kernel {i} ω) = ∑ s : S, (γ.kernel {i} ω {η | η.val i = s}).toReal *
@@ -274,8 +292,8 @@ theorem integral_kernel_singleton [Fintype S] [DecidableEq I] (i : I) (ω : (⊤
     (integrable_dirac eNorm_lt_top).smul_measure (measure_ne_top _ _)]
   simp [integral_smul_measure, integral_dirac]
 
-/-- An average of values `g s` with the weights `γ_{{i}} (σ_i = s | ω)` is bounded by any common
-bound of the `|g s|`. -/
+/-- An average of values $`g(s)` with the weights $`\gamma_{\{i\}}(\sigma_i = s \mid \omega)` is
+bounded by any common bound of the $`|g(s)|`. -/
 private theorem ofReal_abs_sum_mul_le [Fintype S] (i : I) (ω : (⊤ : Subshift Γ I S))
     {g : S → ℝ} {b : ℝ≥0∞}
     (hg : ∀ s, ENNReal.ofReal |g s| ≤ b) :
@@ -295,9 +313,10 @@ private theorem ofReal_abs_sum_mul_le [Fintype S] (i : I) (ω : (⊤ : Subshift 
     _ ≤ ∑ s, ENNReal.ofReal (p s) * b := Finset.sum_le_sum fun s _ ↦ by gcongr; exact hg s
     _ = b := by rw [← Finset.sum_mul, hp, one_mul]
 
-/-- **Total variation bound for single-site kernels.** For boundary conditions `ω, ω'` that differ
-only at `j` and values `f s` that differ by at most `D`, the averages of `f` with the weights
-`γ_{{i}} (σ_i = s | ω)` and `γ_{{i}} (σ_i = s | ω')` differ by at most `c_{ij} D`. -/
+/-- *Total variation bound for single-site kernels.* For boundary conditions $`\omega, \omega'` that
+differ only at {lean}`j` and values $`f(s)` that differ by at most {lean}`D`, the averages of
+{lean}`f` with the weights $`\gamma_{\{i\}}(\sigma_i = s \mid \omega)` and
+$`\gamma_{\{i\}}(\sigma_i = s \mid \omega')` differ by at most $`c_{ij} D`. -/
 private theorem ofReal_abs_sum_sub_mul_le [Fintype S] {i j : I} {ω ω' : (⊤ : Subshift Γ I S)}
     (hω : ∀ k, k ≠ j → ω.val k = ω'.val k) {f : S → ℝ} {D : ℝ≥0∞}
     (hf : ∀ s t, ENNReal.ofReal (f s - f t) ≤ D) :
@@ -337,9 +356,9 @@ private theorem ofReal_abs_sum_sub_mul_le [Fintype S] {i j : I} {ω ω' : (⊤ :
     (ENNReal.ofReal_le_iff_le_toReal hD).1 (hf s t))).trans_eq ?_
   rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hc, ENNReal.ofReal_toReal hD]
 
-/-- **Oscillation under a single-site kernel.** Integrating `h` against the single-site kernel at
-`i` gives a function whose oscillation at `j` is at most `δ_j(h)` (or `0` when `j = i`) plus
-`c_{ij} δ_i(h)`. -/
+/-- *Oscillation under a single-site kernel.* Integrating {lean}`h` against the single-site kernel
+at {lean}`i` gives a function whose oscillation at {lean}`j` is at most $`\delta_j(h)` (or $`0` when
+$`j = i`) plus $`c_{ij} \delta_i(h)`. -/
 theorem siteOscillation_integral_kernel_singleton_le [Finite S] [DecidableEq I]
     (i j : I) (h : (⊤ : Subshift Γ I S) → ℝ) :
     siteOscillation (fun ω ↦ ∫ η, h η ∂(γ.kernel {i} ω)) j ≤
@@ -407,10 +426,11 @@ theorem IsQuasilocal.continuous_integral_kernel_singleton (hγ : γ.IsQuasilocal
 
 variable [DiscreteTopology S]
 
-/-- **One sweep of single-site kernels.** Let `α` bound every row sum `∑_j c_{ij}`. For a
-quasilocal specification on the full shift, a continuous `h`, weights `a ≤ 1` and a list `l` of
-sites, there is a continuous `h'` with the same integral against every Gibbs probability measure and
-`∑_j δ_j(h') a_j ≤ ∑_j δ_j(h) b_j`, where `b_j = α` for `j ∈ l` and `b_j = a_j` otherwise. -/
+/-- *One sweep of single-site kernels.* Let {lean}`α` bound every row sum $`\sum_j c_{ij}`. For a
+quasilocal specification on the full shift, a continuous {lean}`h`, weights $`a \le 1` and a list
+{lean}`l` of sites, there is a continuous $`h'` with the same integral against every Gibbs
+probability measure and $`\sum_j \delta_j(h') a_j \le \sum_j \delta_j(h) b_j`, where $`b_j = \alpha`
+for $`j \in l` and $`b_j = a_j` otherwise. -/
 private theorem IsQuasilocal.exists_sweep [DecidableEq I] (hγ : γ.IsQuasilocal) {α : ℝ≥0∞}
     (hα : ∀ i, ∑' j, dobrushinCoeff (fun Λ ↦ ⇑(γ.kernel Λ)) i j ≤ α) (l : List I)
     {h : (⊤ : Subshift Γ I S) → ℝ} (hh : Continuous h) {a : I → ℝ≥0∞} (ha : a ≤ 1) :
@@ -461,10 +481,10 @@ private theorem IsQuasilocal.exists_sweep [DecidableEq I] (hγ : γ.IsQuasilocal
             funext j
             split_ifs <;> simp_all [b]
 
-/-- **A sweep over a finite set of sites.** Let `α` bound every row sum `∑_j c_{ij}`. For a
-quasilocal specification on the full shift, a continuous `h` and a finite set `F` of sites,
-there is a continuous `h'` with the same integral against every Gibbs probability measure and
-`∑_j δ_j(h') ≤ α ∑_j δ_j(h) + ∑_{j ∉ F} δ_j(h)`. -/
+/-- *A sweep over a finite set of sites.* Let {lean}`α` bound every row sum $`\sum_j c_{ij}`. For a
+quasilocal specification on the full shift, a continuous {lean}`h` and a finite set {lean}`F` of
+sites, there is a continuous $`h'` with the same integral against every Gibbs probability measure
+and $`\sum_j \delta_j(h') \le \alpha \sum_j \delta_j(h) + \sum_{j \notin F} \delta_j(h)`. -/
 theorem IsQuasilocal.exists_sweep_finset (hγ : γ.IsQuasilocal) {α : ℝ≥0∞}
     (hα : ∀ i, ∑' j, dobrushinCoeff (fun Λ ↦ ⇑(γ.kernel Λ)) i j ≤ α) (F : Finset I)
     {h : (⊤ : Subshift Γ I S) → ℝ} (hh : Continuous h) :
@@ -484,7 +504,7 @@ theorem IsQuasilocal.exists_sweep_finset (hγ : γ.IsQuasilocal) {α : ℝ≥0�
   refine tsum_le_tsum fun j ↦ ?_
   by_cases hj : j ∈ F <;> simp [hj, mul_comm]
 
-/-- Under Dobrushin's condition `sup_i ∑_j c_{ij} < 1`, two Gibbs probability measures of a
+/-- Under Dobrushin's condition $`\sup_i \sum_j c_{ij} < 1`, two Gibbs probability measures of a
 quasilocal specification on the full shift agree on every cylinder event. -/
 theorem IsQuasilocal.measure_preimage_cylinder_eq (hγ : γ.IsQuasilocal)
     (hc : (⨆ i, ∑' j, dobrushinCoeff (fun Λ ↦ ⇑(γ.kernel Λ)) i j) < 1)
@@ -539,9 +559,9 @@ theorem IsQuasilocal.measure_preimage_cylinder_eq (hγ : γ.IsQuasilocal)
 
 end Uniqueness
 
-/-- **Dobrushin's uniqueness theorem.** A quasilocal specification on the full shift over a
+/-- *Dobrushin's uniqueness theorem.* A quasilocal specification on the full shift over a
 countable set of sites and a finite alphabet whose interdependence coefficients satisfy
-`sup_i ∑_j c_{ij} < 1` has exactly one Gibbs probability measure. -/
+$`\sup_i \sum_j c_{ij} < 1` has exactly one Gibbs probability measure. -/
 theorem existsUnique_isGibbs_of_dobrushin [Countable I] [Finite S] [Nonempty S]
     [DiscreteMeasurableSpace S] [DiscreteTopology S] (γ : Specification (⊤ : Subshift Γ I S))
     (hq : γ.IsQuasilocal) (hc : (⨆ i, ∑' j, dobrushinCoeff (fun Λ ↦ ⇑(γ.kernel Λ)) i j) < 1) :

@@ -12,54 +12,62 @@ public import TauCeti.Probability.Distributions.Semicircle.Moments
 public import TauCeti.Probability.FreeProbability.Cumulant.Bounds
 public import TauCeti.Probability.FreeProbability.Cumulant.Free
 
+set_option doc.verso true
+
 /-!
 # The free central limit theorem
 
-Let `φ : A →ₗ[𝕜] 𝕜` be a normalised linear functional on an algebra over `𝕜 = ℝ` or `ℂ`, and let
-`a 0, a 1, …` be freely independent centred elements of `A`, `φ (a j) = 0`, whose moments
-`φ (a j ^ k)` are bounded uniformly in `j` for each `k`. The *free central limit theorem* states
-that the odd moments of the normalised sums `S_N = (√N)⁻¹ • (a 0 + ⋯ + a (N - 1))` tend to `0`,
-and, if the average variance `N⁻¹ ∑_{j < N} φ (a j ^ 2)` tends to `σ² ∈ 𝕜`, that the even moments
-tend to the Catalan moments:
+Let $`\varphi \colon A \to_{\Bbbk} \Bbbk` be a normalised linear functional on an algebra over
+$`\Bbbk = \mathbb{R}` or $`\mathbb{C}`, and let $`a(0), a(1), \ldots` be freely independent
+centred elements of $`A`, $`\varphi(a(j)) = 0`, whose moments $`\varphi(a(j)^k)` are bounded
+uniformly in $`j` for each $`k`. The _free central limit theorem_ states that the odd moments of
+the normalised sums $`S_N = (\sqrt{N})^{-1} \cdot (a(0) + \cdots + a(N - 1))` tend to $`0`, and,
+if the average variance $`N^{-1} \sum_{j < N} \varphi(a(j)^2)` tends to $`\sigma^2 \in \Bbbk`,
+that the even moments tend to the Catalan moments:
 
-`φ (S_N ^ (2k)) → σ² ^ k * catalan k` and `φ (S_N ^ (2k + 1)) → 0`.
+$`\varphi(S_N^{2k}) \to (\sigma^2)^k \cdot \operatorname{catalan}(k)` and
+$`\varphi(S_N^{2k + 1}) \to 0`.
 
-When `σ²` is a real number `v ≥ 0`, these limits are the moments of the centred semicircle law
-`semicircleReal 0 v`. For identically distributed variables (equal moments
-`φ (a j ^ k) = φ (a 0 ^ k)`) whose variance `φ (a 0 ^ 2)` is a real number `v ≥ 0`, the hypotheses
-reduce to centring of `a 0`, and the limit is the moment sequence of `semicircleReal 0 v`.
+When $`\sigma^2` is a real number $`v \ge 0`, these limits are the moments of the centred
+semicircle law {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 v`. For identically
+distributed variables (equal moments $`\varphi(a(j)^k) = \varphi(a(0)^k)`) whose variance
+$`\varphi(a(0)^2)` is a real number $`v \ge 0`, the hypotheses reduce to centring of $`a(0)`,
+and the limit is the moment sequence of
+{forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 v`.
 
 The proof is the cumulant proof. Since free cumulants are additive on free elements, the
 moment–cumulant formula gives
-`φ (S_N ^ n) = ∑_{π ∈ NC(n)} (√N)⁻¹ ^ n ∏_{B ∈ π} ∑_{j < N} κ_B(a j)`. A partition with a
-singleton part contributes nothing, because the first cumulants are the vanishing means. The
-cumulants are bounded uniformly in `j`, because each is a fixed polynomial in moments; so a
-partition all of whose parts have at least two positions and one of them at least three has at
-most `(n - 1) / 2` parts, and its term is `O((√N)⁻¹)`. Only the noncrossing pairings survive,
-each contributing `σ² ^ (n / 2)` in the limit, and there are `catalan k` of them for `n = 2k`
-and none for odd `n`.
+$`\varphi(S_N^n) = \sum_{\pi \in \mathrm{NC}(n)} ((\sqrt{N})^{-1})^n \prod_{B \in \pi} \sum_{j < N} \kappa_B(a(j))`.
+A partition with a singleton part contributes nothing, because the first cumulants are the
+vanishing means. The cumulants are bounded uniformly in $`j`, because each is a fixed polynomial
+in moments; so a partition all of whose parts have at least two positions and one of them at
+least three has at most $`(n - 1) / 2` parts, and its term is $`O((\sqrt{N})^{-1})`. Only the
+noncrossing pairings survive, each contributing $`(\sigma^2)^{n / 2}` in the limit, and there are
+$`\operatorname{catalan}(k)` of them for $`n = 2k` and none for odd $`n`.
 
-No positivity or traciality of `φ` is assumed, and the conclusion is convergence of moments; the
-weak convergence of laws in a C*-probability space, which would follow by the method of moments,
-is not stated here.
+No positivity or traciality of $`\varphi` is assumed, and the conclusion is convergence of
+moments; the weak convergence of laws in a $`C^*`-probability space, which would follow by the
+method of moments, is not stated here.
 
 ## Main results
 
-* `TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul` and
-  `TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul_add_one` —
-  the free central limit theorem: the even moments of `S_N` tend to `σ² ^ k * catalan k` and the
-  odd moments tend to `0`, the latter without any assumption on the variances.
-* `TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_semicircleReal` — for a
-  limiting variance `v ≥ 0`, the moments of `S_N` tend to those of `semicircleReal 0 v`.
-* `TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_of_apply_pow_eq`
-  — the same for identically distributed centred free elements of variance `v`.
+* {forward}`TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul` and
+  {forward}`TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul_add_one`
+  — the free central limit theorem: the even moments of $`S_N` tend to
+  $`(\sigma^2)^k \cdot \operatorname{catalan}(k)` and the odd moments tend to $`0`, the latter
+  without any assumption on the variances.
+* {forward}`TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_semicircleReal`
+  — for a limiting variance $`v \ge 0`, the moments of $`S_N` tend to those of
+  {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 v`.
+* {forward}`TauCeti.IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_of_apply_pow_eq`
+  — the same for identically distributed centred free elements of variance $`v`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Theorem 8.10 for the
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Theorem 8.10 for the
   free central limit theorem; the cumulant proof uses the moment–cumulant formula of Lecture 11
   and the additivity of free cumulants on free families of Lecture 12.
-* D. Voiculescu, *Symmetries of some reduced free product C*-algebras*, Lecture Notes in Math.
+* D. Voiculescu, _Symmetries of some reduced free product $`C^*`-algebras_, Lecture Notes in Math.
   1132 (1985), 556–588.
 -/
 
@@ -73,8 +81,8 @@ section CentralLimit
 
 variable {𝕜 A : Type*} [RCLike 𝕜] [Semiring A] [Algebra 𝕜 A] {φ : A →ₗ[𝕜] 𝕜} {a : ℕ → A}
 
-/-- In the moment–cumulant expansion of `φ (((√N)⁻¹ • ∑_{j < N} a j) ^ n)`, the term of a
-noncrossing partition `π` that is not a pairing tends to `0`. -/
+/-- In the moment–cumulant expansion of $`\varphi (((\sqrt{N})^{-1} \cdot \sum_{j < N} a j)^n)`, the
+term of a noncrossing partition {lean}`π` that is not a pairing tends to $`0`. -/
 private theorem tendsto_inv_sqrt_pow_mul_prod_sum_freeCumulant_of_not_isPairing
     (hcen : ∀ j, φ (a j) = 0) (hbdd : ∀ k, ∃ M, ∀ j, ‖φ (a j ^ k)‖ ≤ M) {n : ℕ}
     {π : NoncrossingPartition (univ : Finset (Fin n))} (hp : ¬π.val.IsPairing) :
@@ -124,8 +132,9 @@ private theorem tendsto_inv_sqrt_pow_mul_prod_sum_freeCumulant_of_not_isPairing
     _ = (√(N : ℝ))⁻¹ ^ (n - 2 * #π.val.parts) * ∏ B ∈ π.val.parts, C B := by
         rw [prod_mul_distrib, prod_const, ← mul_assoc, Real.inv_sqrt_pow_mul_pow hN' hlt.le]
 
-/-- In the moment–cumulant expansion of `φ (((√N)⁻¹ • ∑_{j < N} a j) ^ n)`, the term of a
-noncrossing partition `π` tends to `σ² ^ #π` if `π` is a pairing, and to `0` otherwise. -/
+/-- In the moment–cumulant expansion of $`\varphi (((\sqrt{N})^{-1} \cdot \sum_{j < N} a j)^n)`, the
+term of a noncrossing partition {lean}`π` tends to $`(\sigma^2)^{\#\pi}` if {lean}`π` is a pairing,
+and to $`0` otherwise. -/
 private theorem tendsto_inv_sqrt_pow_mul_prod_sum_freeCumulant (hcen : ∀ j, φ (a j) = 0)
     (hbdd : ∀ k, ∃ M, ∀ j, ‖φ (a j ^ k)‖ ≤ M) {σ2 : 𝕜}
     (hvar : Tendsto (fun N : ℕ => (N : 𝕜)⁻¹ * ∑ j ∈ range N, φ (a j ^ 2)) atTop (𝓝 σ2))
@@ -147,8 +156,8 @@ private theorem tendsto_inv_sqrt_pow_mul_prod_sum_freeCumulant (hcen : ∀ j, φ
   simpa only [hp, ↓reduceIte] using
     tendsto_inv_sqrt_pow_mul_prod_sum_freeCumulant_of_not_isPairing hcen hbdd hp
 
-/-- The free central limit theorem with the number of noncrossing pairings of `n` points in the
-limit. -/
+/-- The free central limit theorem with the number of noncrossing pairings of {lean}`n` points in
+the limit. -/
 private theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow
     (h : IsFreelyIndependentElements φ a) (hφ : φ 1 = 1) (hcen : ∀ j, φ (a j) = 0)
     (hbdd : ∀ k, ∃ M, ∀ j, ‖φ (a j ^ k)‖ ≤ M) {σ2 : 𝕜}
@@ -173,10 +182,11 @@ private theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow
     tendsto_inv_sqrt_pow_mul_prod_sum_freeCumulant hcen hbdd hvar π).congr fun N => ?_
   rw [smul_pow, map_smul, smul_eq_mul, h.apply_sum_pow_eq_sum_prod_sum_freeCumulant hφ, mul_sum]
 
-/-- *The free central limit theorem*, even moments: if the elements `a j` are freely independent
-for a normalised `φ`, centred, with moments `φ (a j ^ k)` bounded uniformly in `j` for each `k`,
-and with average variance `N⁻¹ ∑_{j < N} φ (a j ^ 2) → σ²`, then
-`φ (((√N)⁻¹ • ∑_{j < N} a j) ^ (2k)) → σ² ^ k * catalan k`. -/
+/-- _The free central limit theorem_, even moments: if the elements $`a(j)` are freely independent
+for a normalised {lean}`φ`, centred, with moments $`\varphi(a(j)^k)` bounded uniformly in $`j` for
+each {lean}`k`, and with average variance $`N^{-1} \sum_{j < N} \varphi(a(j)^2) \to \sigma^2`, then
+$`\varphi(((\sqrt{N})^{-1} \cdot \sum_{j < N} a(j))^{2k}) \to (\sigma^2)^k \cdot \operatorname{catalan}(k)`.
+-/
 theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul
     (h : IsFreelyIndependentElements φ a) (hφ : φ 1 = 1) (hcen : ∀ j, φ (a j) = 0)
     (hbdd : ∀ k, ∃ M, ∀ j, ‖φ (a j ^ k)‖ ≤ M) {σ2 : 𝕜}
@@ -187,9 +197,10 @@ theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul
   simpa [NoncrossingPartition.card_isPairing_fin_eq_catalan] using
     h.tendsto_apply_inv_sqrt_smul_sum_pow hφ hcen hbdd hvar (2 * k)
 
-/-- *The free central limit theorem*, odd moments: if the elements `a j` are freely independent
-for a normalised `φ`, centred, with moments `φ (a j ^ k)` bounded uniformly in `j` for each `k`,
-then `φ (((√N)⁻¹ • ∑_{j < N} a j) ^ (2k + 1)) → 0`. No convergence of the variances is needed. -/
+/-- _The free central limit theorem_, odd moments: if the elements $`a(j)` are freely independent
+for a normalised {lean}`φ`, centred, with moments $`\varphi(a(j)^k)` bounded uniformly in $`j` for
+each {lean}`k`, then $`\varphi (((\sqrt{N})^{-1} \cdot \sum_{j < N} a j)^{2k + 1}) \to 0`. No
+convergence of the variances is needed. -/
 theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul_add_one
     (h : IsFreelyIndependentElements φ a) (hφ : φ 1 = 1) (hcen : ∀ j, φ (a j) = 0)
     (hbdd : ∀ k, ∃ M, ∀ j, ‖φ (a j ^ k)‖ ≤ M) (k : ℕ) :
@@ -204,10 +215,11 @@ theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul_
   refine this.congr fun N => ?_
   rw [smul_pow, map_smul, smul_eq_mul, h.apply_sum_pow_eq_sum_prod_sum_freeCumulant hφ, mul_sum]
 
-/-- *The free central limit theorem*: if the elements `a j` are freely independent for a
-normalised `φ`, centred, with moments `φ (a j ^ k)` bounded uniformly in `j` for each `k`, and
-with average variance `N⁻¹ ∑_{j < N} φ (a j ^ 2) → v` for a real `v ≥ 0`, then the moments of
-`(√N)⁻¹ • ∑_{j < N} a j` tend to those of the centred semicircle law `semicircleReal 0 v`. -/
+/-- _The free central limit theorem_: if the elements $`a(j)` are freely independent for a
+normalised {lean}`φ`, centred, with moments $`\varphi(a(j)^k)` bounded uniformly in $`j` for each
+$`k`, and with average variance $`N^{-1} \sum_{j < N} \varphi(a(j)^2) \to v` for a real $`v \ge 0`,
+then the moments of $`(\sqrt{N})^{-1} \cdot \sum_{j < N} a j` tend to those of the centred
+semicircle law $`\operatorname{semicircleReal}(0, v)`. -/
 theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_semicircleReal
     (h : IsFreelyIndependentElements φ a) (hφ : φ 1 = 1) (hcen : ∀ j, φ (a j) = 0)
     (hbdd : ∀ k, ∃ M, ∀ j, ‖φ (a j ^ k)‖ ≤ M) {v : ℝ≥0}
@@ -220,10 +232,11 @@ theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_semicirc
   · simpa using h.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul hφ hcen hbdd hvar k
   · simpa using h.tendsto_apply_inv_sqrt_smul_sum_pow_two_mul_add_one hφ hcen hbdd k
 
-/-- *The free central limit theorem* for identically distributed elements: if the elements `a j`
-are freely independent for a normalised `φ` and have the moments of `a 0`, which is centred with
-variance `φ (a 0 ^ 2) = v`, then the moments of `(√N)⁻¹ • ∑_{j < N} a j` tend to those of the
-centred semicircle law `semicircleReal 0 v`. -/
+/-- _The free central limit theorem_ for identically distributed elements: if the elements $`a(j)`
+are freely independent for a normalised {lean}`φ` and have the moments of {lean}`a 0`, which is
+centred with variance $`\varphi (a 0^2) = v`, then the moments of
+$`(\sqrt{N})^{-1} \cdot \sum_{j < N} a j` tend to those of the centred semicircle law
+$`\operatorname{semicircleReal}(0, v)`. -/
 theorem IsFreelyIndependentElements.tendsto_apply_inv_sqrt_smul_sum_pow_of_apply_pow_eq
     (h : IsFreelyIndependentElements φ a) (hφ : φ 1 = 1)
     (hid : ∀ j k, φ (a j ^ k) = φ (a 0 ^ k)) (hcen : φ (a 0) = 0) {v : ℝ≥0}

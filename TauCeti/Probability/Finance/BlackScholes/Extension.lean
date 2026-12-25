@@ -7,60 +7,67 @@ module
 
 public import TauCeti.Probability.Finance.BlackScholes.Greeks
 import TauCeti.Probability.Finance.BlackScholes.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Black–Scholes prices on the closed pricing domain
 
-The closed-form Black–Scholes prices `callPrice` and `putPrice` of
-`TauCeti.Probability.Finance.BlackScholes.Basic` are only meaningful for spot `s > 0` and remaining
-maturity `τ > 0`: at `s = 0` or `τ = 0` the formulas for `d₊` and `d₋` divide by zero or take the
-logarithm of zero. This file extends both prices to every `(s, τ)` by the discounted intrinsic
-values
+The closed-form Black–Scholes prices {forward_lean (ns := TauCeti.BlackScholes)}`callPrice` and
+{forward_lean (ns := TauCeti.BlackScholes)}`putPrice` of
+{module}`TauCeti.Probability.Finance.BlackScholes.Basic` are only meaningful for spot $`s > 0` and
+remaining maturity $`\tau > 0`: at $`s = 0` or $`\tau = 0` the formulas for $`d_+` and $`d_-` divide
+by zero or take the logarithm of zero. This file extends both prices to every $`(s, \tau)` by the
+discounted intrinsic values
 
-`C(s, τ) = (s - K e^{-rτ})⁺`,  `P(s, τ) = (K e^{-rτ} - s)⁺`  off `{s > 0, τ > 0}`.
+$`C(s, \tau) = (s - K e^{-r\tau})^+`, $`P(s, \tau) = (K e^{-r\tau} - s)^+` off
+$`\{s > 0, \tau > 0\}`.
 
 On the boundary of the pricing domain these are the values the Black–Scholes problem prescribes:
-the payoffs `(s - K)⁺` and `(K - s)⁺` at maturity `τ = 0`, and, for a strike `K ≥ 0`,
-`C(0, τ) = 0` and `P(0, τ) = K e^{-rτ}` at zero spot.
+the payoffs $`(s - K)^+` and $`(K - s)^+` at maturity $`\tau = 0`, and, for a strike $`K \ge 0`,
+$`C(0, \tau) = 0` and $`P(0, \tau) = K e^{-r\tau}` at zero spot.
 
-For `σ > 0` and `K > 0` the extended prices are jointly continuous in `(s, τ)` on the whole plane,
-in particular on the closed domain `s ≥ 0`, `τ ≥ 0`; they satisfy put–call parity everywhere and
-the no-arbitrage bounds `0 ≤ C ≤ s` and `0 ≤ P ≤ K e^{-rτ}` for `s ≥ 0`; and in the interior they
-agree with the closed forms, so they solve the Black–Scholes equation there. For `K > 0` they also
-solve it before the expiry at every spot `s ≤ 0`, where they are the intrinsic values `0` and
-`K e^{-rτ} - s`. These are the
-continuity, growth and terminal conditions under which a solution of the Black–Scholes equation
-is compared with the closed-form price.
+For $`\sigma > 0` and $`K > 0` the extended prices are jointly continuous in $`(s, \tau)` on the
+whole plane, in particular on the closed domain $`s \ge 0`, $`\tau \ge 0`; they satisfy put–call
+parity everywhere and the no-arbitrage bounds $`0 \le C \le s` and $`0 \le P \le K e^{-r\tau}` for
+$`s \ge 0`; and in the interior they agree with the closed forms, so they solve the Black–Scholes
+equation there. For $`K > 0` they also solve it before the expiry at every spot $`s \le 0`, where
+they are the intrinsic values $`0` and $`K e^{-r\tau} - s`. These are the continuity, growth and
+terminal conditions under which a solution of the Black–Scholes equation is compared with the
+closed-form price.
 
-Continuity at an interior point is continuity of the closed forms
-(by `ContDiffAt.callPrice` and `ContDiffAt.continuousAt`). At a maturity point
-`(s₀, 0)` with `s₀ > 0` it combines the joint terminal limit
-`TauCeti.BlackScholes.tendsto_callPrice_terminal` from the side `τ > 0` with continuity of the
-intrinsic value from the side `τ ≤ 0`. At zero spot it is the squeeze `0 ≤ C ≤ s⁺`.
+Continuity at an interior point is continuity of the closed forms (by {name}`ContDiffAt.callPrice`
+and {name}`ContDiffAt.continuousAt`). At a maturity point $`(s_0, 0)` with $`s_0 > 0` it combines
+the joint terminal limit {name}`TauCeti.BlackScholes.tendsto_callPrice_terminal` from the side
+$`\tau > 0` with continuity of the intrinsic value from the side $`\tau \le 0`. At zero spot it is
+the squeeze $`0 \le C \le s^+`.
 
 ## Main declarations
 
-* `TauCeti.BlackScholes.callValue`, `TauCeti.BlackScholes.putValue`: the extended prices.
-* `TauCeti.BlackScholes.callValue_maturity_zero`,
-  `TauCeti.BlackScholes.putValue_maturity_zero`: the payoffs at maturity.
-* `TauCeti.BlackScholes.callValue_spot_zero`, `TauCeti.BlackScholes.putValue_spot_zero`: the
-  values at zero spot.
-* `TauCeti.BlackScholes.riskNeutralPrice_call_eq_callValue`,
-  `TauCeti.BlackScholes.riskNeutralPrice_put_eq_putValue`: the extended prices are the
-  risk-neutral prices of the payoffs at every remaining maturity `τ ≥ 0`.
-* `TauCeti.BlackScholes.callValue_sub_putValue`: put–call parity.
-* `TauCeti.BlackScholes.callValue_nonneg`, `TauCeti.BlackScholes.callValue_le`,
-  `TauCeti.BlackScholes.putValue_nonneg`, `TauCeti.BlackScholes.putValue_le`: the no-arbitrage
-  bounds `0 ≤ C ≤ s` and `0 ≤ P ≤ K e^{-rτ}`.
-* `TauCeti.BlackScholes.callValue_le_posPart`: the bound `C ≤ s⁺` at every spot.
-* `TauCeti.BlackScholes.continuous_callValue`, `TauCeti.BlackScholes.continuous_putValue`:
-  joint continuity of the extended prices in the spot and the remaining maturity.
-* `TauCeti.BlackScholes.callValue_pde`, `TauCeti.BlackScholes.putValue_pde`: the Black–Scholes
-  equation before the expiry, at every spot.
+* {forward}`TauCeti.BlackScholes.callValue`, {forward}`TauCeti.BlackScholes.putValue`: the extended
+  prices.
+* {forward}`TauCeti.BlackScholes.callValue_maturity_zero`,
+  {forward}`TauCeti.BlackScholes.putValue_maturity_zero`: the payoffs at maturity.
+* {forward}`TauCeti.BlackScholes.callValue_spot_zero`,
+  {forward}`TauCeti.BlackScholes.putValue_spot_zero`: the values at zero spot.
+* {forward}`TauCeti.BlackScholes.riskNeutralPrice_call_eq_callValue`,
+  {forward}`TauCeti.BlackScholes.riskNeutralPrice_put_eq_putValue`: the extended prices are the
+  risk-neutral prices of the payoffs at every remaining maturity $`\tau \ge 0`.
+* {forward}`TauCeti.BlackScholes.callValue_sub_putValue`: put–call parity.
+* {forward}`TauCeti.BlackScholes.callValue_nonneg`, {forward}`TauCeti.BlackScholes.callValue_le`,
+  {forward}`TauCeti.BlackScholes.putValue_nonneg`, {forward}`TauCeti.BlackScholes.putValue_le`: the
+  no-arbitrage bounds $`0 \le C \le s` and $`0 \le P \le K e^{-r\tau}`.
+* {forward}`TauCeti.BlackScholes.callValue_le_posPart`: the bound $`C \le s^+` at every spot.
+* {forward}`TauCeti.BlackScholes.continuous_callValue`,
+  {forward}`TauCeti.BlackScholes.continuous_putValue`: joint continuity of the extended prices in
+  the spot and the remaining maturity.
+* {forward}`TauCeti.BlackScholes.callValue_pde`, {forward}`TauCeti.BlackScholes.putValue_pde`: the
+  Black–Scholes equation before the expiry, at every spot.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer, 2004,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer, 2004,
   §4.5.
 -/
 
@@ -77,26 +84,27 @@ variable {s r σ K τ : ℝ}
 
 /-! ### The extended prices -/
 
-/-- The Black–Scholes call price on the whole `(s, τ)`-plane: the closed form `callPrice` for spot
-`s > 0` and remaining maturity `τ > 0`, and the discounted intrinsic value `(s - K e^{-rτ})⁺`
-elsewhere. It is the payoff `(s - K)⁺` at maturity and, for a strike `K ≥ 0`, `0` at zero spot. -/
+/-- The Black–Scholes call price on the whole $`(s, \tau)`-plane: the closed form {name}`callPrice`
+for spot $`s > 0` and remaining maturity $`\tau > 0`, and the discounted intrinsic value
+$`(s - K e^{-r\tau})^+` elsewhere. It is the payoff $`(s - K)^+` at maturity and, for a strike
+$`K \ge 0`, $`0` at zero spot. -/
 def callValue (s r σ K τ : ℝ) : ℝ :=
   if 0 < s ∧ 0 < τ then callPrice s r σ K τ else (s - K * exp (-r * τ))⁺
 
-/-- The Black–Scholes put price on the whole `(s, τ)`-plane: the closed form `putPrice` for spot
-`s > 0` and remaining maturity `τ > 0`, and the discounted intrinsic value `(K e^{-rτ} - s)⁺`
-elsewhere. It is the payoff `(K - s)⁺` at maturity and, for a strike `K ≥ 0`, `K e^{-rτ}` at zero
-spot. -/
+/-- The Black–Scholes put price on the whole $`(s, \tau)`-plane: the closed form {name}`putPrice`
+for spot $`s > 0` and remaining maturity $`\tau > 0`, and the discounted intrinsic value
+$`(K e^{-r\tau} - s)^+` elsewhere. It is the payoff $`(K - s)^+` at maturity and, for a strike
+$`K \ge 0`, $`K e^{-r\tau}` at zero spot. -/
 def putValue (s r σ K τ : ℝ) : ℝ :=
   if 0 < s ∧ 0 < τ then putPrice s r σ K τ else (K * exp (-r * τ) - s)⁺
 
-/-- Unfolding lemma for `callValue`. -/
+/-- Unfolding lemma for {name}`callValue`. -/
 theorem callValue_def (s r σ K τ : ℝ) :
     callValue s r σ K τ =
       if 0 < s ∧ 0 < τ then callPrice s r σ K τ else (s - K * exp (-r * τ))⁺ :=
   (rfl)
 
-/-- Unfolding lemma for `putValue`. -/
+/-- Unfolding lemma for {name}`putValue`. -/
 theorem putValue_def (s r σ K τ : ℝ) :
     putValue s r σ K τ =
       if 0 < s ∧ 0 < τ then putPrice s r σ K τ else (K * exp (-r * τ) - s)⁺ :=
@@ -122,18 +130,18 @@ theorem putValue_of_nonpos (h : s ≤ 0 ∨ τ ≤ 0) :
     putValue s r σ K τ = (K * exp (-r * τ) - s)⁺ :=
   ite_eq_right fun h' => h.elim h'.1.not_ge h'.2.not_ge
 
-/-- **Call payoff at maturity.** At `τ = 0` the extended call is the payoff `(s - K)⁺`. -/
+/-- *Call payoff at maturity.* At $`\tau = 0` the extended call is the payoff $`(s - K)^+`. -/
 @[simp]
 theorem callValue_maturity_zero (s r σ K : ℝ) : callValue s r σ K 0 = (s - K)⁺ := by
   simp [callValue_of_nonpos (Or.inr le_rfl)]
 
-/-- **Put payoff at maturity.** At `τ = 0` the extended put is the payoff `(K - s)⁺`. -/
+/-- *Put payoff at maturity.* At $`\tau = 0` the extended put is the payoff $`(K - s)^+`. -/
 @[simp]
 theorem putValue_maturity_zero (s r σ K : ℝ) : putValue s r σ K 0 = (K - s)⁺ := by
   simp [putValue_of_nonpos (Or.inr le_rfl)]
 
-/-- At every remaining maturity `τ ≥ 0`, including maturity itself, the risk-neutral price of the
-call payoff `(x - K)⁺` is the extended call price. -/
+/-- At every remaining maturity $`\tau \ge 0`, including maturity itself, the risk-neutral price of
+the call payoff $`(x - K)^+` is the extended call price. -/
 theorem riskNeutralPrice_call_eq_callValue (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 ≤ τ) :
     riskNeutralPrice (fun x ↦ (x - K)⁺) s r σ τ = callValue s r σ K τ := by
   rcases hτ.eq_or_lt with rfl | hτ
@@ -148,8 +156,8 @@ theorem riskNeutralPrice_call_eq_callValue (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 
     simp only [h0, integral_zero, mul_zero]
     exact (posPart_eq_zero.2 (by nlinarith [mul_pos hK (exp_pos (-r * τ))])).symm
 
-/-- At every remaining maturity `τ ≥ 0`, including maturity itself, the risk-neutral price of the
-put payoff `(K - x)⁺` is the extended put price. -/
+/-- At every remaining maturity $`\tau \ge 0`, including maturity itself, the risk-neutral price of
+the put payoff $`(K - x)^+` is the extended put price. -/
 theorem riskNeutralPrice_put_eq_putValue (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 ≤ τ) :
     riskNeutralPrice (fun x ↦ (K - x)⁺) s r σ τ = putValue s r σ K τ := by
   rcases hτ.eq_or_lt with rfl | hτ
@@ -169,21 +177,21 @@ theorem riskNeutralPrice_put_eq_putValue (hσ : 0 < σ) (hK : 0 < K) (hτ : 0 �
       probReal_univ, one_smul]
     linear_combination -hid
 
-/-- **Call boundary at zero spot.** For a nonnegative strike the extended call vanishes at zero
+/-- *Call boundary at zero spot.* For a nonnegative strike the extended call vanishes at zero
 spot. -/
 @[simp]
 theorem callValue_spot_zero (hK : 0 ≤ K) (r σ τ : ℝ) : callValue 0 r σ K τ = 0 := by
   rw [callValue_of_nonpos (Or.inl le_rfl), posPart_eq_zero, zero_sub, neg_nonpos]
   positivity
 
-/-- **Put boundary at zero spot.** For a nonnegative strike the extended put at zero spot is the
-discounted strike `K e^{-rτ}`. -/
+/-- *Put boundary at zero spot.* For a nonnegative strike the extended put at zero spot is the
+discounted strike $`K e^{-r\tau}`. -/
 @[simp]
 theorem putValue_spot_zero (hK : 0 ≤ K) (r σ τ : ℝ) : putValue 0 r σ K τ = K * exp (-r * τ) := by
   rw [putValue_of_nonpos (Or.inl le_rfl), sub_zero, posPart_eq_self]
   positivity
 
-/-- **Put–call parity** for the extended prices: `C - P = s - K e^{-rτ}` at every `(s, τ)`. -/
+/-- *Put–call parity* for the extended prices: $`C - P = s - K e^{-r\tau}` at every $`(s, \tau)`. -/
 theorem callValue_sub_putValue (s r σ K τ : ℝ) :
     callValue s r σ K τ - putValue s r σ K τ = s - K * exp (-r * τ) := by
   by_cases h : 0 < s ∧ 0 < τ
@@ -224,7 +232,7 @@ theorem callValue_le (hs : 0 ≤ s) (hK : 0 ≤ K) : callValue s r σ K τ ≤ s
     have : 0 ≤ K * exp (-r * τ) := by positivity
     exact sup_le (by linarith) hs
 
-/-- For a nonnegative strike the extended call is at most `s⁺` at every spot. -/
+/-- For a nonnegative strike the extended call is at most $`s^+` at every spot. -/
 theorem callValue_le_posPart (hK : 0 ≤ K) : callValue s r σ K τ ≤ s⁺ := by
   by_cases h : 0 < s ∧ 0 < τ
   · rw [posPart_eq_self.2 h.1.le]
@@ -242,15 +250,16 @@ theorem putValue_le (hs : 0 ≤ s) (hK : 0 ≤ K) : putValue s r σ K τ ≤ K *
 
 /-! ### Continuity -/
 
-/-- The discounted intrinsic value `(s - K e^{-rτ})⁺` is jointly continuous. -/
+/-- The discounted intrinsic value $`(s - K e^{-r\tau})^+` is jointly continuous. -/
 private theorem continuous_callIntrinsic (r K : ℝ) :
     Continuous fun p : ℝ × ℝ => (p.1 - K * exp (-r * p.2))⁺ := by
   simp only [posPart_def]
   fun_prop
 
-/-- **Joint continuity of the extended call.** For `σ > 0` and `K > 0` the extended Black–Scholes
-call is jointly continuous in the spot and the remaining maturity. In particular it is continuous
-on the closed pricing domain `s ≥ 0`, `τ ≥ 0`, up to zero spot and up to maturity. -/
+/-- *Joint continuity of the extended call.* For $`\sigma > 0` and $`K > 0` the extended
+Black–Scholes call is jointly continuous in the spot and the remaining maturity. In particular it is
+continuous on the closed pricing domain $`s \ge 0`, $`\tau \ge 0`, up to zero spot and up to
+maturity. -/
 theorem continuous_callValue (hσ : 0 < σ) (hK : 0 < K) :
     Continuous fun p : ℝ × ℝ => callValue p.1 r σ K p.2 := by
   refine continuous_iff_continuousAt.2 fun ⟨s, τ⟩ => ?_
@@ -288,9 +297,10 @@ theorem continuous_callValue (hσ : 0 < σ) (hK : 0 < K) :
     filter_upwards [(isOpen_Ioi.prod isOpen_Ioi).mem_nhds (mk_mem_prod hs hτ)] with p hp
     exact (callValue_of_pos hp.1 hp.2).symm
 
-/-- **Joint continuity of the extended put.** For `σ > 0` and `K > 0` the extended Black–Scholes
-put is jointly continuous in the spot and the remaining maturity. In particular it is continuous
-on the closed pricing domain `s ≥ 0`, `τ ≥ 0`, up to zero spot and up to maturity. -/
+/-- *Joint continuity of the extended put.* For $`\sigma > 0` and $`K > 0` the extended
+Black–Scholes put is jointly continuous in the spot and the remaining maturity. In particular it is
+continuous on the closed pricing domain $`s \ge 0`, $`\tau \ge 0`, up to zero spot and up to
+maturity. -/
 theorem continuous_putValue (hσ : 0 < σ) (hK : 0 < K) :
     Continuous fun p : ℝ × ℝ => putValue p.1 r σ K p.2 := by
   simp only [putValue_eq_callValue]
@@ -298,10 +308,11 @@ theorem continuous_putValue (hσ : 0 < σ) (hK : 0 < K) :
 
 /-! ### The Black–Scholes equation -/
 
-/-- **The Black–Scholes equation for the extended call.** In calendar time `t < T` and at every
-spot `s`, the extended call `C(s, t) = callValue s r σ K (T - t)` satisfies
-`∂C/∂t + σ² s² / 2 ∂²C/∂s² + r (s ∂C/∂s - C) = 0`. For `s > 0` this is `callPrice_pde`; at a spot
-`s ≤ 0` the extended call is the intrinsic value `0` at every maturity. -/
+/-- *The Black–Scholes equation for the extended call.* In calendar time $`t < T` and at every spot
+{lean}`s`, the extended call $`C(s, t) = \operatorname{callValue}(s, r, \sigma, K, T - t)` satisfies
+$`\frac{\partial C}{\partial t} + \frac{\sigma^2 s^2}{2} \frac{\partial^2 C}{\partial s^2} + r \left(s \frac{\partial C}{\partial s} - C\right) = 0`.
+For $`s > 0` this is {name}`callPrice_pde`; at a spot $`s \le 0` the extended call is the intrinsic
+value $`0` at every maturity. -/
 theorem callValue_pde (hK : 0 < K) {T t : ℝ} (ht : t < T) :
     residual r σ (fun x u => callValue x r σ K (T - u)) s t = 0 := by
   simp only [residual_def]
@@ -329,10 +340,12 @@ theorem callValue_pde (hK : 0 < K) {T t : ℝ} (ht : t < T) :
     simp
   · simp
 
-/-- **The Black–Scholes equation for the extended put.** In calendar time `t < T` and at every
-spot `s`, the extended put `P(s, t) = putValue s r σ K (T - t)` satisfies
-`∂P/∂t + σ² s² / 2 ∂²P/∂s² + r (s ∂P/∂s - P) = 0`. For `s > 0` this is `putPrice_pde`; at a spot
-`s ≤ 0` the extended put is the intrinsic value `K e^{-rτ} - s` at every maturity `τ`. -/
+/-- *The Black–Scholes equation for the extended put.* In calendar time $`t < T` and at every spot
+{lean}`s`, the extended put $`P(s, t) = \operatorname{putValue}(s, r, \sigma, K, T - t)` satisfies
+$`\frac{\partial P}{\partial t} + \frac{\sigma^2 s^2}{2} \frac{\partial^2 P}{\partial s^2} + r \left(s \frac{\partial P}{\partial s} - P\right) = 0`.
+For $`s > 0` this is {name}`putPrice_pde`; at a spot $`s \le 0` the extended put is the intrinsic
+value $`K e^{-r\tau} - s` at every maturity $`\tau`.
+-/
 theorem putValue_pde (hK : 0 < K) {T t : ℝ} (ht : t < T) :
     residual r σ (fun x u => putValue x r σ K (T - u)) s t = 0 := by
   simp only [residual_def]

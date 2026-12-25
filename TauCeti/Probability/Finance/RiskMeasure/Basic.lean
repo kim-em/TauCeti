@@ -9,62 +9,71 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monetary, convex and coherent risk measures and acceptance sets
 
-A *position* is a function `X : Ω → ℝ` on a type `Ω` of scenarios, read as a discounted payoff,
-so that larger is better. A *risk measure* is a function `ρ : (Ω → ℝ) → ℝ`, read as a capital
-requirement.
+A _position_ is a function $`X : \Omega \to \mathbb{R}` on a type $`\Omega` of scenarios, read as a
+discounted payoff, so that larger is better. A _risk measure_ is a function
+$`\rho : (\Omega \to \mathbb{R}) \to \mathbb{R}`, read as a capital requirement.
 
 ## Main definitions
 
-* `TauCeti.Finance.IsMonetaryRiskMeasure ρ`: `ρ` is antitone for the pointwise order and cash
-  invariant, `ρ (X + m) = ρ X - m` for every constant `m`.
-* `TauCeti.Finance.IsConvexRiskMeasure ρ`: a monetary risk measure that is convex.
-* `TauCeti.Finance.IsCoherentRiskMeasure ρ`: a convex risk measure that is positively
-  homogeneous, `ρ (t • X) = t * ρ X` for `t ≥ 0`.
-* `TauCeti.Finance.acceptanceSet ρ`: the positions `X` with `ρ X ≤ 0`.
-* `TauCeti.Finance.riskMeasureOf A`: the risk measure of a set `A` of positions,
-  `X ↦ sInf {m | X + m ∈ A}`.
+* {forward_lean}`TauCeti.Finance.IsMonetaryRiskMeasure ρ`: $`\rho` is antitone for the pointwise
+  order and cash invariant, $`\rho (X + m) = \rho X - m` for every constant $`m`.
+* {forward_lean}`TauCeti.Finance.IsConvexRiskMeasure ρ`: a monetary risk measure that is convex.
+* {forward_lean}`TauCeti.Finance.IsCoherentRiskMeasure ρ`: a convex risk measure that is positively
+  homogeneous, $`\rho(t \cdot X) = t \cdot \rho(X)` for $`t \ge 0`.
+* {forward_lean}`TauCeti.Finance.acceptanceSet ρ`: the positions $`X` with $`\rho X \le 0`.
+* {forward_lean}`TauCeti.Finance.riskMeasureOf A`: the risk measure of a set $`A` of positions,
+  $`X \mapsto \inf \{m \mid X + m \in A\}`.
 
 ## Main results
 
-* `TauCeti.Finance.IsMonetaryRiskMeasure.abs_sub_le`: a monetary risk measure is `1`-Lipschitz
-  for the supremum distance, `|ρ X - ρ Y| ≤ c` whenever `|X ω - Y ω| ≤ c` for all `ω`; on a
-  finite type it is `LipschitzWith 1` (`IsMonetaryRiskMeasure.lipschitzWith`) and continuous
-  (`IsMonetaryRiskMeasure.continuous`).
-* `TauCeti.Finance.IsMonetaryRiskMeasure.isLeast_setOf_add_const_mem_acceptanceSet` and
-  `TauCeti.Finance.IsMonetaryRiskMeasure.riskMeasureOf_acceptanceSet`: `ρ X` is the least
-  constant `m` that makes `X + m` acceptable, so `riskMeasureOf (acceptanceSet ρ) = ρ`.
-* `TauCeti.Finance.IsCoherentRiskMeasure.map_zero` and
-  `TauCeti.Finance.IsCoherentRiskMeasure.map_add_le_add`: a coherent risk measure vanishes at `0`
-  and is subadditive; conversely `TauCeti.Finance.IsMonetaryRiskMeasure.isCoherentRiskMeasure`: a
-  monetary risk measure that is positively homogeneous and subadditive is coherent.
-* `TauCeti.Finance.convexOn_iff_convex_acceptanceSet`: a monetary risk measure is convex exactly
-  when its acceptance set is convex.
-* `TauCeti.Finance.homogeneous_iff_cone_acceptanceSet`: a monetary risk measure is positively
-  homogeneous exactly when its acceptance set is a cone.
-* `TauCeti.Finance.riskMeasureOf_isMonetary_and_acceptanceSet_eq`: on a finite type, a set `A`
-  of positions that contains a constant, is closed under increase and makes every
-  `{m | X + m ∈ A}` bounded below defines a monetary risk measure `riskMeasureOf A`, whose
-  acceptance set is the closure of `A`. It is convex when `A` is convex
-  (`TauCeti.Finance.isConvexRiskMeasure_riskMeasureOf`) and coherent when `A` is moreover a cone
-  (`TauCeti.Finance.isCoherentRiskMeasure_riskMeasureOf`).
-* `TauCeti.Finance.riskMeasureOf_Ici_zero` and
-  `TauCeti.Finance.isCoherentRiskMeasure_neg_iInf`: the worst-case risk measure
-  `X ↦ -⨅ ω, X ω` is the risk measure of the nonnegative positions, and on a finite nonempty type
-  it is coherent.
+* {forward}`TauCeti.Finance.IsMonetaryRiskMeasure.abs_sub_le`: a monetary risk measure is
+  $`1`-Lipschitz for the supremum distance, $`|\rho X - \rho Y| \le c` whenever
+  $`|X \omega - Y \omega| \le c` for all $`\omega`; on a finite type it is {name}`LipschitzWith`
+  with constant $`1`
+  ({forward (full := TauCeti.Finance.IsMonetaryRiskMeasure.lipschitzWith)}`IsMonetaryRiskMeasure.lipschitzWith`)
+  and continuous
+  ({forward (full := TauCeti.Finance.IsMonetaryRiskMeasure.continuous)}`IsMonetaryRiskMeasure.continuous`).
+* {forward}`TauCeti.Finance.IsMonetaryRiskMeasure.isLeast_setOf_add_const_mem_acceptanceSet` and
+  {forward}`TauCeti.Finance.IsMonetaryRiskMeasure.riskMeasureOf_acceptanceSet`: $`\rho X` is the
+  least constant $`m` that makes $`X + m` acceptable, so
+  {forward_lean (ns := TauCeti.Finance.IsMonetaryRiskMeasure)}`riskMeasureOf (acceptanceSet ρ) = ρ`.
+* {forward}`TauCeti.Finance.IsCoherentRiskMeasure.map_zero` and
+  {forward}`TauCeti.Finance.IsCoherentRiskMeasure.map_add_le_add`: a coherent risk measure vanishes
+  at $`0` and is subadditive; conversely
+  {forward}`TauCeti.Finance.IsMonetaryRiskMeasure.isCoherentRiskMeasure`: a monetary risk measure
+  that is positively homogeneous and subadditive is coherent.
+* {forward}`TauCeti.Finance.convexOn_iff_convex_acceptanceSet`: a monetary risk measure is convex
+  exactly when its acceptance set is convex.
+* {forward}`TauCeti.Finance.homogeneous_iff_cone_acceptanceSet`: a monetary risk measure is
+  positively homogeneous exactly when its acceptance set is a cone.
+* {forward}`TauCeti.Finance.riskMeasureOf_isMonetary_and_acceptanceSet_eq`: on a finite type, a set
+  $`A` of positions that contains a constant, is closed under increase and makes every
+  $`\{m \mid X + m \in A\}` bounded below defines a monetary risk measure
+  {forward_lean (ns := TauCeti.Finance.IsMonetaryRiskMeasure)}`riskMeasureOf A`, whose acceptance
+  set is the closure of $`A`. It is convex when $`A` is convex
+  ({forward}`TauCeti.Finance.isConvexRiskMeasure_riskMeasureOf`) and coherent when $`A` is moreover
+  a cone ({forward}`TauCeti.Finance.isCoherentRiskMeasure_riskMeasureOf`).
+* {forward}`TauCeti.Finance.riskMeasureOf_Ici_zero` and
+  {forward}`TauCeti.Finance.isCoherentRiskMeasure_neg_iInf`: the worst-case risk measure
+  $`X \mapsto -\inf_{\omega} X(\omega)` is the risk measure of the nonnegative positions, and on a
+  finite nonempty type it is coherent.
 
 Risk measures here are real valued, and monotonicity is for the pointwise order on all functions
-`Ω → ℝ`. On an empty type every function is `0 = X + m`, so no function is a monetary risk
-measure there.
+$`\Omega \to \mathbb{R}`. On an empty type every function is $`0 = X + m`, so no function is a
+monetary risk measure there.
 
 ## References
 
-* H. Föllmer, A. Schied, *Convex and coherent risk measures*, in Encyclopedia of Quantitative
+* H. Föllmer, A. Schied, _Convex and coherent risk measures_, in Encyclopedia of Quantitative
   Finance, Wiley, 2010, Definitions 2.1, 2.2 and 2.3, and §3, (3.1)–(3.5).
-* P. Artzner, F. Delbaen, J.-M. Eber, D. Heath, *Coherent measures of risk*, Math. Finance 9
+* P. Artzner, F. Delbaen, J.-M. Eber, D. Heath, _Coherent measures of risk_, Math. Finance 9
   (1999), 203–228, Definition 2.4 and Propositions 2.1 and 2.2.
 -/
 
@@ -77,53 +86,53 @@ namespace TauCeti.Finance
 
 variable {Ω : Type*}
 
-/-- A **monetary risk measure**: a function of positions that is antitone for the pointwise
-order and cash invariant, `ρ (X + m) = ρ X - m` for every constant `m`. -/
+/-- A *monetary risk measure*: a function of positions that is antitone for the pointwise
+order and cash invariant, $`\rho (X + m) = \rho X - m` for every constant $`m`. -/
 def IsMonetaryRiskMeasure (ρ : (Ω → ℝ) → ℝ) : Prop :=
   Antitone ρ ∧ ∀ (X : Ω → ℝ) (m : ℝ), ρ (X + Function.const Ω m) = ρ X - m
 
-/-- A **convex risk measure**: a monetary risk measure that is a convex function. -/
+/-- A *convex risk measure*: a monetary risk measure that is a convex function. -/
 def IsConvexRiskMeasure (ρ : (Ω → ℝ) → ℝ) : Prop :=
   IsMonetaryRiskMeasure ρ ∧ ConvexOn ℝ Set.univ ρ
 
-/-- A **coherent risk measure**: a convex risk measure that is positively homogeneous,
-`ρ (t • X) = t * ρ X` for `t ≥ 0`. -/
+/-- A *coherent risk measure*: a convex risk measure that is positively homogeneous,
+$`\rho(t \cdot X) = t \cdot \rho(X)` for $`t \ge 0`. -/
 def IsCoherentRiskMeasure (ρ : (Ω → ℝ) → ℝ) : Prop :=
   IsConvexRiskMeasure ρ ∧ ∀ t : ℝ, 0 ≤ t → ∀ X : Ω → ℝ, ρ (t • X) = t * ρ X
 
-/-- The **acceptance set** of `ρ`: the positions `X` with `ρ X ≤ 0`, which need no added
+/-- The *acceptance set* of {lean}`ρ`: the positions $`X` with $`\rho X \le 0`, which need no added
 capital. -/
 def acceptanceSet (ρ : (Ω → ℝ) → ℝ) : Set (Ω → ℝ) :=
   {X | ρ X ≤ 0}
 
-/-- The **risk measure of a set `A` of positions**: the infimum of the constants `m` with
-`X + m ∈ A`. It is the junk value `0` when no constant or every constant works. -/
+/-- The *risk measure of a set {lean}`A` of positions*: the infimum of the constants $`m` with
+$`X + m \in A`. It is the junk value $`0` when no constant or every constant works. -/
 noncomputable def riskMeasureOf (A : Set (Ω → ℝ)) (X : Ω → ℝ) : ℝ :=
   sInf {m : ℝ | X + Function.const Ω m ∈ A}
 
 variable {ρ : (Ω → ℝ) → ℝ} {A : Set (Ω → ℝ)} {X Y : Ω → ℝ}
 
-/-- Unfolding `IsMonetaryRiskMeasure`. -/
+/-- Unfolding {name}`IsMonetaryRiskMeasure`. -/
 theorem isMonetaryRiskMeasure_iff : IsMonetaryRiskMeasure ρ ↔
     Antitone ρ ∧ ∀ (X : Ω → ℝ) (m : ℝ), ρ (X + Function.const Ω m) = ρ X - m :=
   Iff.rfl
 
-/-- Unfolding `IsConvexRiskMeasure`. -/
+/-- Unfolding {name}`IsConvexRiskMeasure`. -/
 theorem isConvexRiskMeasure_iff :
     IsConvexRiskMeasure ρ ↔ IsMonetaryRiskMeasure ρ ∧ ConvexOn ℝ Set.univ ρ :=
   Iff.rfl
 
-/-- Unfolding `IsCoherentRiskMeasure`. -/
+/-- Unfolding {name}`IsCoherentRiskMeasure`. -/
 theorem isCoherentRiskMeasure_iff : IsCoherentRiskMeasure ρ ↔
     IsConvexRiskMeasure ρ ∧ ∀ t : ℝ, 0 ≤ t → ∀ X : Ω → ℝ, ρ (t • X) = t * ρ X :=
   Iff.rfl
 
-/-- A position is acceptable exactly when `ρ X ≤ 0`. -/
+/-- A position is acceptable exactly when {lean}`ρ X ≤ 0`. -/
 @[simp]
 theorem mem_acceptanceSet : X ∈ acceptanceSet ρ ↔ ρ X ≤ 0 :=
   Iff.rfl
 
-/-- Unfolding `riskMeasureOf`. -/
+/-- Unfolding {name}`riskMeasureOf`. -/
 theorem riskMeasureOf_def (A : Set (Ω → ℝ)) (X : Ω → ℝ) :
     riskMeasureOf A X = sInf {m : ℝ | X + Function.const Ω m ∈ A} := by
   rw [riskMeasureOf]
@@ -134,23 +143,23 @@ namespace IsMonetaryRiskMeasure
 theorem antitone (hρ : IsMonetaryRiskMeasure ρ) : Antitone ρ :=
   hρ.1
 
-/-- Cash invariance: adding the constant `m` lowers a monetary risk measure by `m`. -/
+/-- Cash invariance: adding the constant {lean}`m` lowers a monetary risk measure by {lean}`m`. -/
 theorem map_add_const (hρ : IsMonetaryRiskMeasure ρ) (X : Ω → ℝ) (m : ℝ) :
     ρ (X + Function.const Ω m) = ρ X - m :=
   hρ.2 X m
 
-/-- A monetary risk measure at a constant position: `ρ m = ρ 0 - m`. -/
+/-- A monetary risk measure at a constant position: $`\rho m = \rho 0 - m`. -/
 theorem map_const (hρ : IsMonetaryRiskMeasure ρ) (m : ℝ) :
     ρ (Function.const Ω m) = ρ 0 - m := by
   simpa using hρ.map_add_const 0 m
 
-/-- If `X ≤ Y + c` pointwise, then `ρ Y - c ≤ ρ X`. -/
+/-- If $`X \le Y + c` pointwise, then {lean}`ρ Y - c ≤ ρ X`. -/
 theorem sub_le_of_le_add_const (hρ : IsMonetaryRiskMeasure ρ) {c : ℝ}
     (h : X ≤ Y + Function.const Ω c) : ρ Y - c ≤ ρ X :=
   hρ.map_add_const Y c ▸ hρ.antitone h
 
-/-- A monetary risk measure is `1`-Lipschitz for the supremum distance: if
-`|X ω - Y ω| ≤ c` for every `ω`, then `|ρ X - ρ Y| ≤ c`. -/
+/-- A monetary risk measure is $`1`-Lipschitz for the supremum distance: if
+$`|X \omega - Y \omega| \le c` for every $`\omega`, then {lean}`|ρ X - ρ Y| ≤ c`. -/
 theorem abs_sub_le (hρ : IsMonetaryRiskMeasure ρ) {c : ℝ} (h : ∀ ω, |X ω - Y ω| ≤ c) :
     |ρ X - ρ Y| ≤ c := by
   refine abs_sub_le_iff.2 ⟨?_, ?_⟩
@@ -163,7 +172,7 @@ theorem abs_sub_le (hρ : IsMonetaryRiskMeasure ρ) {c : ℝ} (h : ∀ ω, |X ω
     simp only [Pi.add_apply, Function.const_apply]
     linarith
 
-/-- On a finite type, a monetary risk measure is `1`-Lipschitz for the supremum distance. -/
+/-- On a finite type, a monetary risk measure is $`1`-Lipschitz for the supremum distance. -/
 theorem lipschitzWith [Fintype Ω] (hρ : IsMonetaryRiskMeasure ρ) : LipschitzWith 1 ρ :=
   LipschitzWith.of_le_add fun X Y =>
     sub_le_iff_le_add'.1 (le_abs_self _ |>.trans
@@ -174,13 +183,13 @@ theorem continuous [Finite Ω] (hρ : IsMonetaryRiskMeasure ρ) : Continuous ρ 
   have := Fintype.ofFinite Ω
   hρ.lipschitzWith.continuous
 
-/-- A position plus a constant `m` is acceptable for a monetary risk measure exactly when
-`ρ X ≤ m`. -/
+/-- A position plus a constant {lean}`m` is acceptable for a monetary risk measure exactly when
+{lean}`ρ X ≤ m`. -/
 theorem add_const_mem_acceptanceSet_iff (hρ : IsMonetaryRiskMeasure ρ) {m : ℝ} :
     X + Function.const Ω m ∈ acceptanceSet ρ ↔ ρ X ≤ m := by
   rw [mem_acceptanceSet, hρ.map_add_const, sub_nonpos]
 
-/-- For a monetary risk measure, `ρ X` is the least constant `m` that makes `X + m`
+/-- For a monetary risk measure, {lean}`ρ X` is the least constant $`m` that makes $`X + m`
 acceptable. -/
 theorem isLeast_setOf_add_const_mem_acceptanceSet (hρ : IsMonetaryRiskMeasure ρ) (X : Ω → ℝ) :
     IsLeast {m : ℝ | X + Function.const Ω m ∈ acceptanceSet ρ} (ρ X) := by
@@ -188,7 +197,7 @@ theorem isLeast_setOf_add_const_mem_acceptanceSet (hρ : IsMonetaryRiskMeasure �
     Set.ext fun _ => hρ.add_const_mem_acceptanceSet_iff
   exact this ▸ isLeast_Ici
 
-/-- For a monetary risk measure, the constants that make `X + m` acceptable are bounded
+/-- For a monetary risk measure, the constants that make $`X + m` acceptable are bounded
 below. -/
 theorem bddBelow_setOf_add_const_mem_acceptanceSet (hρ : IsMonetaryRiskMeasure ρ) (X : Ω → ℝ) :
     BddBelow {m : ℝ | X + Function.const Ω m ∈ acceptanceSet ρ} :=
@@ -199,7 +208,7 @@ theorem riskMeasureOf_acceptanceSet (hρ : IsMonetaryRiskMeasure ρ) :
     riskMeasureOf (acceptanceSet ρ) = ρ :=
   funext fun X => (hρ.isLeast_setOf_add_const_mem_acceptanceSet X).csInf_eq
 
-/-- The acceptance set of a monetary risk measure contains a constant, namely `ρ 0`. -/
+/-- The acceptance set of a monetary risk measure contains a constant, namely {lean}`ρ 0`. -/
 theorem const_mem_acceptanceSet (hρ : IsMonetaryRiskMeasure ρ) :
     Function.const Ω (ρ 0) ∈ acceptanceSet ρ := by
   simp [hρ.map_const]
@@ -279,7 +288,7 @@ theorem convexOn_iff_convex_acceptanceSet (hρ : IsMonetaryRiskMeasure ρ) :
   rwa [hcomb, hρ.add_const_mem_acceptanceSet_iff] at this
 
 /-- If the acceptance set of a monetary risk measure is closed under multiplication by a
-positive scalar `t`, then `ρ (t • X) ≤ t * ρ X`. -/
+positive scalar {lean}`t`, then {lean}`ρ (t • X) ≤ t * ρ X`. -/
 private theorem IsMonetaryRiskMeasure.map_smul_le (hρ : IsMonetaryRiskMeasure ρ) {t : ℝ}
     (hA : ∀ X ∈ acceptanceSet ρ, t • X ∈ acceptanceSet ρ) (X : Ω → ℝ) :
     ρ (t • X) ≤ t * ρ X := by
@@ -309,13 +318,14 @@ theorem homogeneous_iff_cone_acceptanceSet (hρ : IsMonetaryRiskMeasure ρ) :
 
 section riskMeasureOf
 
-/-- If `A` is closed under increase, so is the set of constants that make `X + m` lie in `A`. -/
+/-- If {lean}`A` is closed under increase, so is the set of constants that make $`X + m` lie in
+{lean}`A`. -/
 private theorem add_const_mem_of_le (hmono : ∀ X ∈ A, ∀ Y : Ω → ℝ, X ≤ Y → Y ∈ A) {m n : ℝ}
     (hm : X + Function.const Ω m ∈ A) (hmn : m ≤ n) : X + Function.const Ω n ∈ A :=
   hmono _ hm _ fun ω => by simpa using hmn
 
-/-- On a finite type, if `A` contains a constant and is closed under increase, then some
-constant `m` brings every position `X` into `A`. -/
+/-- On a finite type, if {lean}`A` contains a constant and is closed under increase, then some
+constant $`m` brings every position {lean}`X` into {lean}`A`. -/
 private theorem nonempty_setOf_add_const_mem [Finite Ω] (hconst : ∃ c : ℝ, Function.const Ω c ∈ A)
     (hmono : ∀ X ∈ A, ∀ Y : Ω → ℝ, X ≤ Y → Y ∈ A) (X : Ω → ℝ) :
     {m : ℝ | X + Function.const Ω m ∈ A}.Nonempty := by
@@ -326,8 +336,8 @@ private theorem nonempty_setOf_add_const_mem [Finite Ω] (hconst : ∃ c : ℝ, 
   simp only [Function.const_apply, Pi.add_apply]
   linarith
 
-/-- On a finite type, a set `A` of positions that contains a constant, makes every
-`{m | X + m ∈ A}` bounded below and is closed under increase defines a monetary risk
+/-- On a finite type, a set {lean}`A` of positions that contains a constant, makes every
+$`\{m \mid X + m \in A\}` bounded below and is closed under increase defines a monetary risk
 measure. -/
 theorem isMonetaryRiskMeasure_riskMeasureOf [Finite Ω]
     (hconst : ∃ c : ℝ, Function.const Ω c ∈ A)
@@ -344,8 +354,8 @@ theorem isMonetaryRiskMeasure_riskMeasureOf [Finite Ω]
     (singleton_nonempty _) (bddBelow_singleton (a := -m)), csInf_singleton, riskMeasureOf_def,
     ← sub_eq_add_neg]
 
-/-- Under the hypotheses of `isMonetaryRiskMeasure_riskMeasureOf`, the acceptance set of
-`riskMeasureOf A` is the closure of `A`. -/
+/-- Under the hypotheses of {name}`isMonetaryRiskMeasure_riskMeasureOf`, the acceptance set of
+{lean}`riskMeasureOf A` is the closure of {lean}`A`. -/
 theorem acceptanceSet_riskMeasureOf [Finite Ω] (hconst : ∃ c : ℝ, Function.const Ω c ∈ A)
     (hbdd : ∀ X : Ω → ℝ, BddBelow {m : ℝ | X + Function.const Ω m ∈ A})
     (hmono : ∀ X ∈ A, ∀ Y : Ω → ℝ, X ≤ Y → Y ∈ A) :
@@ -366,9 +376,9 @@ theorem acceptanceSet_riskMeasureOf [Finite Ω] (hconst : ∃ c : ℝ, Function.
   · rw [mem_acceptanceSet, riskMeasureOf_def]
     exact csInf_le (hbdd X) (by simpa using hX)
 
-/-- On a finite type, a set `A` of positions that contains a constant, makes every
-`{m | X + m ∈ A}` bounded below and is closed under increase defines a monetary risk measure
-`riskMeasureOf A`, whose acceptance set is the closure of `A`. -/
+/-- On a finite type, a set {lean}`A` of positions that contains a constant, makes every
+$`\{m \mid X + m \in A\}` bounded below and is closed under increase defines a monetary risk measure
+{lean}`riskMeasureOf A`, whose acceptance set is the closure of {lean}`A`. -/
 theorem riskMeasureOf_isMonetary_and_acceptanceSet_eq [Finite Ω]
     (hconst : ∃ c : ℝ, Function.const Ω c ∈ A)
     (hbdd : ∀ X : Ω → ℝ, BddBelow {m : ℝ | X + Function.const Ω m ∈ A})
@@ -377,8 +387,8 @@ theorem riskMeasureOf_isMonetary_and_acceptanceSet_eq [Finite Ω]
   ⟨isMonetaryRiskMeasure_riskMeasureOf hconst hbdd hmono,
     acceptanceSet_riskMeasureOf hconst hbdd hmono⟩
 
-/-- Under the hypotheses of `isMonetaryRiskMeasure_riskMeasureOf`, `riskMeasureOf A` is a convex
-risk measure when `A` is convex. -/
+/-- Under the hypotheses of {name}`isMonetaryRiskMeasure_riskMeasureOf`, {lean}`riskMeasureOf A` is
+a convex risk measure when {lean}`A` is convex. -/
 theorem isConvexRiskMeasure_riskMeasureOf [Finite Ω] (hconst : ∃ c : ℝ, Function.const Ω c ∈ A)
     (hbdd : ∀ X : Ω → ℝ, BddBelow {m : ℝ | X + Function.const Ω m ∈ A})
     (hmono : ∀ X ∈ A, ∀ Y : Ω → ℝ, X ≤ Y → Y ∈ A) (hA : Convex ℝ A) :
@@ -388,8 +398,8 @@ theorem isConvexRiskMeasure_riskMeasureOf [Finite Ω] (hconst : ∃ c : ℝ, Fun
   rw [acceptanceSet_riskMeasureOf hconst hbdd hmono]
   exact hA.closure
 
-/-- Under the hypotheses of `isMonetaryRiskMeasure_riskMeasureOf`, `riskMeasureOf A` is a
-coherent risk measure when `A` is a convex cone. -/
+/-- Under the hypotheses of {name}`isMonetaryRiskMeasure_riskMeasureOf`, {lean}`riskMeasureOf A` is
+a coherent risk measure when {lean}`A` is a convex cone. -/
 theorem isCoherentRiskMeasure_riskMeasureOf [Finite Ω]
     (hconst : ∃ c : ℝ, Function.const Ω c ∈ A)
     (hbdd : ∀ X : Ω → ℝ, BddBelow {m : ℝ | X + Function.const Ω m ∈ A})
@@ -405,21 +415,21 @@ end riskMeasureOf
 
 /-! ### The worst-case risk measure -/
 
-/-- A constant `m` makes a position nonnegative exactly when `-m` is a lower bound of it. -/
+/-- A constant {lean}`m` makes a position nonnegative exactly when $`-m` is a lower bound of it. -/
 private theorem mem_setOf_add_const_mem_Ici_zero {m : ℝ} :
     m ∈ {m : ℝ | X + Function.const Ω m ∈ Ici 0} ↔ ∀ ω, -m ≤ X ω := by
   simp only [mem_ofPred_eq, mem_Ici, Pi.le_def, Pi.zero_apply, Pi.add_apply, Function.const_apply]
   exact forall_congr' fun ω => by constructor <;> intro <;> linarith
 
 /-- For a position bounded below on a nonempty type, the constants that make it nonnegative are
-those at least `-⨅ ω, X ω`. -/
+those at least {lean}`-⨅ ω, X ω`. -/
 private theorem setOf_add_const_mem_Ici_zero [Nonempty Ω] (hX : BddBelow (range X)) :
     {m : ℝ | X + Function.const Ω m ∈ Ici 0} = Ici (-⨅ ω, X ω) := by
   ext m
   rw [mem_setOf_add_const_mem_Ici_zero, mem_Ici, neg_le, le_ciInf_iff hX]
 
-/-- The worst-case risk measure `X ↦ -⨅ ω, X ω` is the risk measure of the nonnegative
-positions. -/
+/-- The worst-case risk measure $`X \mapsto -\inf_{\omega} X(\omega)` is the risk measure of the
+nonnegative positions. -/
 theorem riskMeasureOf_Ici_zero (X : Ω → ℝ) : riskMeasureOf (Ici 0) X = -⨅ ω, X ω := by
   rw [riskMeasureOf_def]
   rcases isEmpty_or_nonempty Ω with hΩ | hΩ
@@ -435,7 +445,8 @@ theorem riskMeasureOf_Ici_zero (X : Ω → ℝ) : riskMeasureOf (Ici 0) X = -⨅
         hX ⟨_, forall_mem_range.2 (mem_setOf_add_const_mem_Ici_zero.1 hm)⟩
     rw [hempty, Real.sInf_empty, Real.iInf_of_not_bddBelow hX, neg_zero]
 
-/-- On a finite nonempty type, the worst-case risk measure `X ↦ -⨅ ω, X ω` is coherent. -/
+/-- On a finite nonempty type, the worst-case risk measure $`X \mapsto -\inf_{\omega} X(\omega)` is
+coherent. -/
 theorem isCoherentRiskMeasure_neg_iInf [Finite Ω] [Nonempty Ω] :
     IsCoherentRiskMeasure fun X : Ω → ℝ => -⨅ ω, X ω := by
   have hbdd (X : Ω → ℝ) : BddBelow {m : ℝ | X + Function.const Ω m ∈ Ici 0} := by

@@ -8,22 +8,25 @@ module
 public import TauCeti.Probability.Finance.Bond.Trading
 public import TauCeti.Probability.Finance.SimpleStrategy.PathwiseApproximation
 
+set_option doc.verso true
+
 /-!
 # Approximating pathwise-integrable bond holdings
 
 Predictable bond holdings can be approximated almost surely in absolute-variation L¹ by
 bounded finite-grid holdings. Only pathwise integrability is assumed: the absolute interest
 income need not have finite expectation. The time coordinate is nonnegative, so the bond's
-finite-horizon variation measure is pulled back along `ℝ≥0 → ℝ`.
+finite-horizon variation measure is pulled back along $`\mathbb{R}\ge0 \to \mathbb{R}`.
 
-By `variation_vectorMeasureIcc_bondPrice`, this is exactly the measure of absolute interest
-income, with density `|r β|` on `(0,T]`. Signed rates, zero-rate intervals and the zero horizon
-are allowed. The result constructs the approximating holdings; it does not assert
-self-financing or convergence of stock gains.
+By
+{name (full := TauCeti.Finance.variation_vectorMeasureIcc_bondPrice)}`variation_vectorMeasureIcc_bondPrice`,
+this is exactly the measure of absolute interest income, with density $`|r \beta|` on $`(0,T]`.
+Signed rates, zero-rate intervals and the zero horizon are allowed. The result constructs the
+approximating holdings; it does not assert self-financing or convergence of stock gains.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §5.2.
 -/
 

@@ -8,18 +8,20 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.Probability.Process.ContinuousAE
 
+set_option doc.verso true
+
 /-!
 # From trajectory identities to the pointwise pricing equation
 
-For a classical price `C(s,t)`, the pricing residual is
+For a classical price $`C(s,t)`, the pricing residual is
 
-`C_t + σ(s,t)² s² / 2 C_ss + r(t) (s C_s - C)`.
+$`C_t + \frac{\sigma(s,t)^2 s^2}{2} C_{ss} + r(t) (s C_s - C)`.
 
 If this residual vanishes Lebesgue-time times probability almost everywhere along a
-continuous positive process started at `(s,t)`, its continuity implies that it vanishes at
-`(s,t)`. Having such a process from every deterministic starting point therefore gives the
+continuous positive process started at $`(s,t)`, its continuity implies that it vanishes at
+$`(s,t)`. Having such a process from every deterministic starting point therefore gives the
 pointwise pricing equation on the entire pricing domain, including calendar time zero.
-Time derivatives are taken within `[0,∞)`, so at time zero they are right derivatives.
+Time derivatives are taken within $`[0,\infty)`, so at time zero they are right derivatives.
 The half-open time intervals impose no continuity of derivatives at maturity.
 
 This is only the continuity step in deriving a classical pricing equation. The along-path
@@ -29,7 +31,7 @@ initial trajectory cannot supply the all-start hypothesis of the final theorem.
 
 ## References
 
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §4.5 and §6.4.
 -/
 

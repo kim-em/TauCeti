@@ -12,63 +12,70 @@ public import TauCeti.Probability.Exchangeability.RowExchangeable
 public import TauCeti.Probability.Process.SuccessorArray
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A recurrent Markov exchangeable process whose successor array is not row exchangeable
 
-The Diaconis–Freedman representation of a Markov exchangeable process passes through its
-**successor array** `TauCeti.Probability.successorProcess`, whose `(a, k)`-entry is the state
-reached right after the `k`-th visit to `a`. The change of variables back from a row exchangeable
-array to a mixture of Markov chains is `TauCeti.Probability.mixedMarkovChain_of_rowExchangeable`,
+The Diaconis–Freedman representation of a Markov exchangeable process passes through its *successor
+array* {name}`TauCeti.Probability.successorProcess`, whose $`(a, k)`-entry is the state reached
+right after the $`k`-th visit to $`a`. The change of variables back from a row exchangeable array to
+a mixture of Markov chains is
+{name (scope := "TauCeti.Probability.Exchangeability.DiaconisFreedman")}`TauCeti.Probability.mixedMarkovChain_of_rowExchangeable`,
 and one array it accepts is that successor array. This file shows that recurrence and Markov
-exchangeability do not make the successor array row exchangeable, and exhibits an obstruction to
-it; that is why the Diaconis–Freedman representation
-`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain` passes through the visited successor
-array `TauCeti.Probability.visitedSuccessorProcess` instead, whose unvisited rows are constant.
+exchangeability do not make the successor array row exchangeable, and exhibits an obstruction to it;
+that is why the Diaconis–Freedman representation
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.InitialState")}`TauCeti.Probability.MarkovExchangeable.mixedMarkovChain`
+passes through the visited successor array {name}`TauCeti.Probability.visitedSuccessorProcess`
+instead, whose unvisited rows are constant.
 
-The obstruction is not the reordering of genuine transitions but the junk rows. A state the
-process never visits has no genuine successors, so every one of its visit times is `Nat.nth`'s
-junk index `0`; the whole row is therefore read off at time zero, every entry being `x 1`, and by
-`TauCeti.successorArray_eq_successorArray_zero_of_forall_ne` it is constant and equal to the cell
-`(x 0, 0)`. Every successor array therefore satisfies the tie
+The obstruction is not the reordering of genuine transitions but the junk rows. A state the process
+never visits has no genuine successors, so every one of its visit times is {name}`Nat.nth`'s junk
+index $`0`; the whole row is therefore read off at time zero, every entry being $`x_1`, and by
+{name}`TauCeti.successorArray_eq_successorArray_zero_of_forall_ne` it is constant and equal to the
+cell $`(x_0, 0)`. Every successor array therefore satisfies the tie
 
-```text
-successorArray x a k = successorArray x (x 0) 0    (a never visited)
-```
+$$`\operatorname{successorArray}(x, a, k) = \operatorname{successorArray}(x, x_0, 0) \qquad (a \text{ never visited})`
 
-whereas a permutation of the row `x 0` moves the right-hand side while leaving the left-hand side
-where it is. `TauCeti.Probability.Recurrent` constrains only the states a process *does* visit, so
-it does not exclude this.
+whereas a permutation of the row $`x_0` moves the right-hand side while leaving the left-hand side
+where it is. {name}`TauCeti.Probability.Recurrent` constrains only the states a process _does_
+visit, so it does not exclude this.
 
-To turn that into a counterexample take the three-letter alphabet `Fin 3` and let
-`spareStateProcess` be the sequence of coordinates of a fair coin sequence in the two letters `0`
-and `1`; the letter `2` is spare and is almost surely never taken. Being i.i.d. the process is
-exchangeable (`spareStateProcess_exchangeable`), hence Markov exchangeable
-(`spareStateProcess_markovExchangeable`) and recurrent (`spareStateProcess_recurrent`). Yet
-swapping the first two entries of the row of the letter `0` — a permutation family of finite
+To turn that into a counterexample take the three-letter alphabet {lean}`Fin 3` and let
+{forward (full := TauCeti.Probability.spareStateProcess)}`spareStateProcess` be the sequence of
+coordinates of a fair coin sequence in the two letters $`0` and $`1`; the letter $`2` is spare and
+is almost surely never taken. Being i.i.d. the process is exchangeable
+({forward (full := TauCeti.Probability.spareStateProcess_exchangeable)}`spareStateProcess_exchangeable`),
+hence Markov exchangeable
+({forward (full := TauCeti.Probability.spareStateProcess_markovExchangeable)}`spareStateProcess_markovExchangeable`)
+and recurrent
+({forward (full := TauCeti.Probability.spareStateProcess_recurrent)}`spareStateProcess_recurrent`).
+Yet swapping the first two entries of the row of the letter $`0` — a permutation family of finite
 support — changes the law of its successor array
-(`spareStateProcess_not_rowExchangeable_successorProcess`), because the swap breaks the tie above
-on the event that the path begins `0, 0, 1, 1` *and* never takes the spare letter. That event has
-probability `16⁻¹`, the probability of the opening alone, because avoiding the spare letter is
-almost sure.
+({forward (full := TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess)}`spareStateProcess_not_rowExchangeable_successorProcess`),
+because the swap breaks the tie above on the event that the path begins $`0, 0, 1, 1` _and_ never
+takes the spare letter. That event has probability $`16^{-1}`, the probability of the opening alone,
+because avoiding the spare letter is almost sure.
 
 Only one of the two cells the tie involves is one the consumer of the array reads:
-`TauCeti.eqOn_iff_successorArray_visitCell` describes a finite path event through the cells a
-reference path designates, and those lie in visited rows, so the spare row's cell `(2, 0)` is
-never among them, while the cell `(x 0, 0)` it is tied to is a genuine successor cell.
+{name}`TauCeti.eqOn_iff_successorArray_visitCell` describes a finite path event through the cells a
+reference path designates, and those lie in visited rows, so the spare row's cell $`(2, 0)` is
+never among them, while the cell $`(x_0, 0)` it is tied to is a genuine successor cell.
 
 ## Main results
 
-* `TauCeti.Probability.spareStateProcess_exchangeable`,
-  `TauCeti.Probability.spareStateProcess_markovExchangeable` and
-  `TauCeti.Probability.spareStateProcess_recurrent` — the example satisfies the Diaconis–Freedman
-  hypotheses.
-* `TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess` — its successor
-  array is nevertheless not row exchangeable.
+* {forward}`TauCeti.Probability.spareStateProcess_exchangeable`,
+  {forward}`TauCeti.Probability.spareStateProcess_markovExchangeable` and
+  {forward}`TauCeti.Probability.spareStateProcess_recurrent` — the example satisfies the
+  Diaconis–Freedman hypotheses.
+* {forward}`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess` — its
+  successor array is nevertheless not row exchangeable.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -84,8 +91,8 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The fair-coin law on the three-letter alphabet `Fin 3`: the uniform law of the two letters `0`
-and `1`, giving no mass to the spare letter `2`. -/
+/-- The fair-coin law on the three-letter alphabet {lean}`Fin 3`: the uniform law of the two letters
+$`0` and $`1`, giving no mass to the spare letter $`2`. -/
 def spareStateLaw : Measure (Fin 3) :=
   Measure.uniformOfFinset {0, 1}
 
@@ -99,7 +106,7 @@ instance : IsProbabilityMeasure spareStateLaw :=
 theorem spareStateLaw_singleton_two : spareStateLaw {(2 : Fin 3)} = 0 := by
   rw [spareStateLaw, Measure.uniformOfFinset_apply_singleton_of_notMem (by decide)]
 
-/-- Each of the two letters the process uses carries mass `2⁻¹`. -/
+/-- Each of the two letters the process uses carries mass $`2^{-1}`. -/
 @[simp]
 theorem spareStateLaw_singleton_of_ne_two {a : Fin 3} (ha : a ≠ 2) :
     spareStateLaw {a} = (2 : ℝ≥0∞)⁻¹ := by
@@ -107,7 +114,7 @@ theorem spareStateLaw_singleton_of_ne_two {a : Fin 3} (ha : a ≠ 2) :
   rw [spareStateLaw, Measure.uniformOfFinset_apply_singleton_of_mem hmem]
   norm_num
 
-/-- The law of the example: fair-coin i.i.d. sequences in the alphabet `Fin 3`. -/
+/-- The law of the example: fair-coin i.i.d. sequences in the alphabet {lean}`Fin 3`. -/
 def spareStateMeasure : Measure (ℕ → Fin 3) :=
   Measure.infinitePi fun _ : ℕ => spareStateLaw
 
@@ -115,7 +122,7 @@ instance : IsProbabilityMeasure spareStateMeasure := by
   rw [spareStateMeasure]
   infer_instance
 
-/-- The example's process: the coordinates of a fair-coin sequence in the alphabet `Fin 3`. -/
+/-- The example's process: the coordinates of a fair-coin sequence in the alphabet {lean}`Fin 3`. -/
 abbrev spareStateProcess : ℕ → (ℕ → Fin 3) → Fin 3 := fun n x => x n
 
 /-- Each coordinate of the example is measurable. -/
@@ -139,19 +146,19 @@ theorem spareStateProcess_identDistrib (n : ℕ) :
     (measurable_spareStateProcess 0).aemeasurable, by
       rw [spareStateMeasure_map_spareStateProcess, spareStateMeasure_map_spareStateProcess]⟩
 
-/-- **The example is exchangeable**, being i.i.d. -/
+/-- *The example is exchangeable*, being i.i.d. -/
 theorem spareStateProcess_exchangeable : Exchangeable spareStateMeasure spareStateProcess :=
   Exchangeable.of_iIndepFun_identDistrib spareStateProcess_iIndepFun
     spareStateProcess_identDistrib
 
-/-- **The example is Markov exchangeable**, the first Diaconis–Freedman hypothesis. -/
+/-- *The example is Markov exchangeable*, the first Diaconis–Freedman hypothesis. -/
 theorem spareStateProcess_markovExchangeable :
     MarkovExchangeable spareStateMeasure spareStateProcess :=
   spareStateProcess_exchangeable.markovExchangeable fun i =>
     (measurable_spareStateProcess i).aemeasurable
 
-/-- **The example is recurrent**, the second Diaconis–Freedman hypothesis. Recurrence constrains
-only the letters the process takes, and says nothing about the spare letter `2`. -/
+/-- *The example is recurrent*, the second Diaconis–Freedman hypothesis. Recurrence constrains
+only the letters the process takes, and says nothing about the spare letter $`2`. -/
 theorem spareStateProcess_recurrent : Recurrent spareStateMeasure spareStateProcess :=
   spareStateProcess_exchangeable.recurrent fun i => (measurable_spareStateProcess i).aemeasurable
 
@@ -175,7 +182,7 @@ private theorem measurableSet_avoidsTwo : MeasurableSet avoidsTwo := by
   exact MeasurableSet.iInter fun n =>
     (measurable_spareStateProcess n) (measurableSet_singleton _).compl
 
-/-- **The spare letter is almost surely never taken.** -/
+/-- *The spare letter is almost surely never taken.* -/
 private theorem spareStateMeasure_compl_avoidsTwo : spareStateMeasure avoidsTwoᶜ = 0 := by
   have hset : avoidsTwoᶜ = ⋃ n : ℕ, {x : ℕ → Fin 3 | x n = 2} := by
     ext x
@@ -184,10 +191,10 @@ private theorem spareStateMeasure_compl_avoidsTwo : spareStateMeasure avoidsTwo�
   exact measure_iUnion_null fun n =>
     (spareStateMeasure_setOf_apply_eq n 2).trans spareStateLaw_singleton_two
 
-/-- The prescribed opening of the sample path: `0, 0, 1, 1`. -/
+/-- The prescribed opening of the sample path: $`0, 0, 1, 1`. -/
 private def openingWord : ℕ → Fin 3 := fun i => if i ≤ 1 then 0 else 1
 
-/-- The cylinder of sequences opening with `0, 0, 1, 1`. -/
+/-- The cylinder of sequences opening with $`0, 0, 1, 1`. -/
 private def opening : Set (ℕ → Fin 3) :=
   Set.pi (↑({0, 1, 2, 3} : Finset ℕ)) fun i => {openingWord i}
 
@@ -195,7 +202,7 @@ private theorem mem_opening {x : ℕ → Fin 3} :
     x ∈ opening ↔ x 0 = 0 ∧ x 1 = 0 ∧ x 2 = 1 ∧ x 3 = 1 := by
   simp [opening, openingWord]
 
-/-- The opening has probability `16⁻¹`, in particular positive probability. -/
+/-- The opening has probability $`16^{-1}`, in particular positive probability. -/
 private theorem spareStateMeasure_opening : spareStateMeasure opening = (16 : ℝ≥0∞)⁻¹ := by
   rw [spareStateMeasure, opening,
     Measure.infinitePi_pi _ fun i _ => measurableSet_singleton (openingWord i)]
@@ -209,8 +216,8 @@ private theorem spareStateMeasure_opening : spareStateMeasure opening = (16 : �
   rw [← ENNReal.inv_pow]
   norm_num
 
-/-- The successor-array entries the opening pins down: the spare row's head is `0`, while the
-second entry of the row of `0` and the head of the row of `1` are both `1`. -/
+/-- The successor-array entries the opening pins down: the spare row's head is $`0`, while the
+second entry of the row of $`0` and the head of the row of $`1` are both $`1`. -/
 private theorem successorArray_of_mem_opening {x : ℕ → Fin 3} (hx : x ∈ opening)
     (h2 : x ∈ avoidsTwo) :
     successorArray x 2 0 = 0 ∧ successorArray x 0 1 = 1 ∧ successorArray x 1 0 = 1 := by
@@ -227,7 +234,7 @@ private theorem successorArray_of_mem_opening {x : ℕ → Fin 3} (hx : x ∈ op
       · rw [hx1]; decide
     rw [successorArray_def, visitTime_eq_iff.2 (Or.inl ⟨hx2, hcount⟩), hx3]
 
-/-- **The spare row is tied to the head of the row the path starts in.** For every sequence that
+/-- *The spare row is tied to the head of the row the path starts in.* For every sequence that
 avoids the spare letter, the spare row's head repeats one of the two heads that are genuinely
 read. -/
 private theorem successorArray_two_zero_eq {x : ℕ → Fin 3} (h2 : x ∈ avoidsTwo) :
@@ -239,8 +246,8 @@ private theorem successorArray_two_zero_eq {x : ℕ → Fin 3} (h2 : x ∈ avoid
   · exact Or.inl rfl
   · exact Or.inr rfl
 
-/-- The array event of the tie: the head of the spare row agrees with the head of the row of `0`
-or with the head of the row of `1`. -/
+/-- The array event of the tie: the head of the spare row agrees with the head of the row of $`0`
+or with the head of the row of $`1`. -/
 private def tiedSpareRow : Set (Fin 3 × ℕ → Fin 3) :=
   {A | A (2, 0) = A (0, 0) ∨ A (2, 0) = A (1, 0)}
 
@@ -254,7 +261,7 @@ private theorem measurableSet_tiedSpareRow : MeasurableSet tiedSpareRow := by
     (measurableSet_eq_fun (measurable_pi_apply (2, 0)) (measurable_pi_apply (1, 0)))
 
 /-- The family of row permutations that breaks the tie: swap the first two entries of the row of
-the letter `0`, and leave the other two rows alone. It moves only two cells. -/
+the letter $`0`, and leave the other two rows alone. It moves only two cells. -/
 private def swapRowZeroHead : Fin 3 → Equiv.Perm ℕ :=
   fun a => if a = 0 then Equiv.swap 0 1 else 1
 
@@ -273,18 +280,18 @@ private theorem measurable_successorProcess_reindex (π : Fin 3 → Equiv.Perm �
   simp only [successorProcess_apply]
   exact measurable_successorArray_apply p.1 (π p.1 p.2) (measurableSet_singleton p.1)
 
-/-- **The successor array of a recurrent Markov exchangeable process need not be row
-exchangeable.** Row exchangeability would move the head of the row of `0` while leaving the spare
-row where it is, and the two are tied by
-`TauCeti.successorArray_eq_successorArray_zero_of_forall_ne`. On the paths that open `0, 0, 1, 1`
-and never take the spare letter — an event of probability `16⁻¹`, since avoiding the spare letter
-is almost sure — the tie is broken, so the reindexed array does not almost surely satisfy an
-identity the original array almost surely satisfies.
+/-- *The successor array of a recurrent Markov exchangeable process need not be row exchangeable.*
+Row exchangeability would move the head of the row of $`0` while leaving the spare row where it is,
+and the two are tied by {name}`TauCeti.successorArray_eq_successorArray_zero_of_forall_ne`. On the
+paths that open $`0, 0, 1, 1` and never take the spare letter — an event of probability $`16^{-1}`,
+since avoiding the spare letter is almost sure — the tie is broken, so the reindexed array does not
+almost surely satisfy an identity the original array almost surely satisfies.
 
-Together with `spareStateProcess_markovExchangeable` and `spareStateProcess_recurrent` this shows
-that the row-exchangeability input of `TauCeti.Probability.mixedMarkovChain_of_rowExchangeable`
-cannot be obtained for the plain successor array from recurrence and Markov exchangeability
-alone. -/
+Together with {name}`spareStateProcess_markovExchangeable` and {name}`spareStateProcess_recurrent`
+this shows that the row-exchangeability input of
+{name (scope := "TauCeti.Probability.Exchangeability.DiaconisFreedman")}`TauCeti.Probability.mixedMarkovChain_of_rowExchangeable`
+cannot be obtained for the plain successor array from recurrence and Markov exchangeability alone.
+-/
 theorem spareStateProcess_not_rowExchangeable_successorProcess :
     ¬ RowExchangeable spareStateMeasure (successorProcess spareStateProcess) := by
   intro hrow

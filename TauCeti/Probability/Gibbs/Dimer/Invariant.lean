@@ -12,58 +12,67 @@ import TauCeti.MeasureTheory.Group.CountableAction
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Action
 import TauCeti.Probability.Gibbs.Extreme
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant and ergodic dimer Gibbs measures
 
-Let `G` be a locally finite graph with countably many edges, `Γ` a group acting on its edges
-through graph automorphisms, and let `Γ` act on configurations by `(g • ω)(e) = ω(g⁻¹ • e)`
-(Mathlib's `arrowAction`; here any action on `G.edgeSet → Bool` given by this formula). For a
-positive weight `w`, the invariant dimer Gibbs measures `𝒢_inv` (`SimpleGraph.dimerGibbsInvariant`)
-are the `Γ`-invariant probability measures on configurations that are dimer Gibbs
-(`SimpleGraph.IsDimerGibbs`). They form a convex set (`SimpleGraph.convex_dimerGibbsInvariant`).
+Let $`G` be a locally finite graph with countably many edges, $`\Gamma` a group acting on its edges
+through graph automorphisms, and let $`\Gamma` act on configurations by
+$`(g \cdot \omega)(e) = \omega(g^{-1} \cdot e)` (Mathlib's {name}`arrowAction`; here any action on
+$`G.\operatorname{edgeSet} \to \operatorname{Bool}` given by this formula). For a positive weight
+$`w`, the invariant dimer Gibbs measures $`\mathcal{G}_{\mathrm{inv}}`
+({forward}`SimpleGraph.dimerGibbsInvariant`) are the $`\Gamma`-invariant probability measures on
+configurations that are dimer Gibbs ({name}`SimpleGraph.IsDimerGibbs`). They form a convex set
+({forward}`SimpleGraph.convex_dimerGibbsInvariant`).
 
-**The face property** (`SimpleGraph.isExtreme_dimerGibbsInvariant`). If every finite set of edges
-can be moved off every finite set of edges by `Γ` (for instance when `Γ` is infinite and acts
-properly, `TauCeti.Probability.exists_forall_smul_notMem_of_proper`), then `𝒢_inv` is a face of
-the invariant probability measures: if `a μ₁ + b μ₂` with `a, b > 0` is an invariant dimer Gibbs
-measure and `μ₁`, `μ₂` are invariant probability measures, then `μ₁` is dimer Gibbs. The proof
-transports the face property of invariant Gibbs measures of a specification on a subshift
-(`TauCeti.Specification.isExtreme_gibbsInvariant`) through the inclusion of the subshift `𝔛(G)` of
-dimer configurations: `μ₁` and `μ₂` are carried by `𝔛(G)`, so they are the push-forwards of their
-pull-backs `ν₁`, `ν₂` (`TauCeti.Subshift.map_comap_val_of_ae_mem`), which are invariant
-probability measures on `𝔛(G)` (`TauCeti.Subshift.comap_val_mem_invariantMeasuresOfMeasureUnivEq`);
-the pull-back of `a μ₁ + b μ₂` is
-`a ν₁ + b ν₂` and is Gibbs for the dimer specification
-(`SimpleGraph.IsDimerGibbs.isGibbs_comap_val`), hence so is `ν₁`, and its push-forward `μ₁` is
-dimer Gibbs (`SimpleGraph.isDimerGibbs_map_val`).
+*The face property* ({forward}`SimpleGraph.isExtreme_dimerGibbsInvariant`). If every finite set of
+edges can be moved off every finite set of edges by $`\Gamma` (for instance when $`\Gamma` is
+infinite and acts properly,
+{name (scope := "TauCeti.Probability.Process.Tail.ProperAction")}`TauCeti.Probability.exists_forall_smul_notMem_of_proper`),
+then $`\mathcal{G}_{\mathrm{inv}}` is a face of the invariant probability measures: if
+$`a \mu_1 + b \mu_2` with $`a, b > 0` is an invariant dimer Gibbs measure and $`\mu_1`, $`\mu_2` are
+invariant probability measures, then $`\mu_1` is dimer Gibbs. The proof transports the face property
+of invariant Gibbs measures of a specification on a subshift
+({name}`TauCeti.Specification.isExtreme_gibbsInvariant`) through the inclusion of the subshift
+$`\mathfrak{X}(G)` of dimer configurations: $`\mu_1` and $`\mu_2` are carried by $`\mathfrak{X}(G)`,
+so they are the push-forwards of their pull-backs $`\nu_1`, $`\nu_2`
+({name}`TauCeti.Subshift.map_comap_val_of_ae_mem`), which are invariant probability measures on
+$`\mathfrak{X}(G)` ({name}`TauCeti.Subshift.comap_val_mem_invariantMeasuresOfMeasureUnivEq`); the
+pull-back of $`a \mu_1 + b \mu_2` is $`a \nu_1 + b \nu_2` and is Gibbs for the dimer specification
+({name}`SimpleGraph.IsDimerGibbs.isGibbs_comap_val`), hence so is $`\nu_1`, and its push-forward
+$`\mu_1` is dimer Gibbs ({name}`SimpleGraph.isDimerGibbs_map_val`).
 
-Consequently an invariant dimer Gibbs measure is extreme among the invariant dimer Gibbs measures
-if and only if it is ergodic (`SimpleGraph.mem_extremePoints_dimerGibbsInvariant_iff_ergodicSMul`),
-by `ErgodicSMul.iff_mem_extremePoints`; it is extreme among the invariant dimer Gibbs measures if
+Consequently an invariant dimer Gibbs measure is extreme among the invariant dimer Gibbs measures if
+and only if it is ergodic
+({forward}`SimpleGraph.mem_extremePoints_dimerGibbsInvariant_iff_ergodicSMul`), by
+{name}`ErgodicSMul.iff_mem_extremePoints`; it is extreme among the invariant dimer Gibbs measures if
 and only if it is extreme among all invariant probability measures
-(`SimpleGraph.mem_extremePoints_dimerGibbsInvariant_iff`), and if and only if every invariant
-event has measure `0` or `1`
-(`SimpleGraph.mem_extremePoints_dimerGibbsInvariant_iff_measure_eq_zero_or_one`). These are the
-two notions of ergodicity in the literature: extreme points of `𝒢_inv` (Gorin) and invariant Gibbs
-measures with trivial invariant events (Kenyon). Conditioning an invariant dimer Gibbs measure on an
-almost invariant event of positive measure gives an invariant dimer Gibbs measure
-(`SimpleGraph.cond_mem_dimerGibbsInvariant`), by the face property applied to the decomposition
-`μ = μ(t) μ[|t] + μ(tᶜ) μ[|tᶜ]` (`IsExtreme.cond_mem`).
+({forward}`SimpleGraph.mem_extremePoints_dimerGibbsInvariant_iff`), and if and only if every
+invariant event has measure $`0` or $`1`
+({forward}`SimpleGraph.mem_extremePoints_dimerGibbsInvariant_iff_measure_eq_zero_or_one`). These are
+the two notions of ergodicity in the literature: extreme points of $`\mathcal{G}_{\mathrm{inv}}`
+(Gorin) and invariant Gibbs measures with trivial invariant events (Kenyon). Conditioning an
+invariant dimer Gibbs measure on an almost invariant event of positive measure gives an invariant
+dimer Gibbs measure ({forward}`SimpleGraph.cond_mem_dimerGibbsInvariant`), by the face property
+applied to the decomposition $`\mu = \mu(t) \mu[|t] + \mu(t^c) \mu[|t^c]`
+({name}`IsExtreme.cond_mem`).
 
-**Compactness.** The dimer Gibbs probability measures form a weakly compact set
-(`SimpleGraph.isCompact_setOf_isDimerGibbs`): they are the push-forwards along the inclusion of
-`𝔛(G)` of the Gibbs measures of the quasilocal specification `γ^w`, a compact set. So do the
-invariant ones (`SimpleGraph.isCompact_setOf_mem_dimerGibbsInvariant`), the invariant probability
-measures being weakly closed, as `Γ` acts on configurations by continuous maps
-(`TauCeti.continuousConstSMul_of_smul_apply`).
+*Compactness.* The dimer Gibbs probability measures form a weakly compact set
+({name}`SimpleGraph.isCompact_setOf_isDimerGibbs`): they are the push-forwards along the inclusion
+of $`\mathfrak{X}(G)` of the Gibbs measures of the quasilocal specification $`\gamma^w`, a compact
+set. So do the invariant ones ({forward}`SimpleGraph.isCompact_setOf_mem_dimerGibbsInvariant`), the
+invariant probability measures being weakly closed, as $`\Gamma` acts on configurations by
+continuous maps ({name}`TauCeti.continuousConstSMul_of_smul_apply`).
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge University Press (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge University Press (2021),
   Definitions 13.4-13.6 and Lemma 13.7.
-* S. Sheffield, *Random surfaces*, Astérisque 304 (2005), Lemmas 3.2.1-3.2.2.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Section 5.3.
+* S. Sheffield, _Random surfaces_, Astérisque 304 (2005), Lemmas 3.2.1-3.2.2.
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Section 5.3.
 -/
 
 public section
@@ -78,8 +87,8 @@ namespace SimpleGraph
 variable {V : Type*} {G : SimpleGraph V}
 
 variable (G) in
-/-- The invariant dimer Gibbs measures `𝒢_inv`: the `Γ`-invariant probability measures on
-configurations that are dimer Gibbs for the weight `w`. -/
+/-- The invariant dimer Gibbs measures $`\mathcal{G}_{\mathrm{inv}}`: the {lean}`Γ`-invariant
+probability measures on configurations that are dimer Gibbs for the weight {lean}`w`. -/
 def dimerGibbsInvariant (Γ : Type*) [SMul Γ (G.edgeSet → Bool)] (w : G.edgeSet → ℝ) :
     Set (Measure (G.edgeSet → Bool)) :=
   {μ | μ ∈ invariantMeasuresOfMeasureUnivEq Γ (G.edgeSet → Bool) 1 ∧ G.IsDimerGibbs w μ}
@@ -104,10 +113,10 @@ theorem convex_dimerGibbsInvariant {Γ : Type*} [SMul Γ (G.edgeSet → Bool)]
 
 variable [G.LocallyFinite] [Countable G.edgeSet] {Γ : Type*} [Group Γ] [MulAction Γ G.edgeSet]
 
-/-- **The face property of invariant dimer Gibbs measures.** If every finite set of edges can be
-moved off every finite set of edges by `Γ`, then for a positive weight `w` the invariant dimer
-Gibbs measures form a face of the invariant probability measures on configurations, `Γ` acting on
-configurations by `(g • ω)(e) = ω(g⁻¹ • e)`. -/
+/-- *The face property of invariant dimer Gibbs measures.* If every finite set of edges can be moved
+off every finite set of edges by {lean}`Γ`, then for a positive weight {lean}`w` the invariant dimer
+Gibbs measures form a face of the invariant probability measures on configurations, {lean}`Γ` acting
+on configurations by $`(g \cdot \omega)(e) = \omega(g^{-1} \cdot e)`. -/
 theorem isExtreme_dimerGibbsInvariant
     (hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e) [SMul Γ (G.edgeSet → Bool)]
     (hσ : ∀ (g : Γ) (ω : G.edgeSet → Bool) e, (g • ω) e = ω (g⁻¹ • e)) {w : G.edgeSet → ℝ}
@@ -150,7 +159,7 @@ theorem isExtreme_dimerGibbsInvariant
     rw [← hmap₁]
     exact isDimerGibbs_map_val hw h₁.2
 
-/-- **Ergodic invariant dimer Gibbs measures are the extreme ones.** For a group `Γ` that
+/-- *Ergodic invariant dimer Gibbs measures are the extreme ones.* For a group {lean}`Γ` that
 moves every finite set of edges off every finite set of edges, and a positive weight, an invariant
 dimer Gibbs measure is an extreme point of the invariant dimer Gibbs measures if and only if it is
 ergodic. -/
@@ -166,10 +175,11 @@ theorem mem_extremePoints_dimerGibbsInvariant_iff_ergodicSMul
     ErgodicSMul.iff_mem_extremePoints]
   exact and_iff_right hμ
 
-/-- **Extreme in `𝒢_inv` iff extreme in `𝔓_inv`.** If every finite set of edges can be moved off
-every finite set of edges by `Γ`, then for a positive weight an invariant dimer Gibbs measure is
-an extreme point of the invariant dimer Gibbs measures if and only if it is an extreme point of
-all invariant probability measures on configurations. -/
+/-- *Extreme in $`\mathcal{G}_{\mathrm{inv}}` iff extreme in $`\mathfrak{P}_{\mathrm{inv}}`.* If
+every finite set of edges can be moved off every finite set of edges by {lean}`Γ`, then for a
+positive weight an invariant dimer Gibbs measure is an extreme point of the invariant dimer Gibbs
+measures if and only if it is an extreme point of all invariant probability measures on
+configurations. -/
 theorem mem_extremePoints_dimerGibbsInvariant_iff
     (hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e) [SMul Γ (G.edgeSet → Bool)]
     (hσ : ∀ (g : Γ) (ω : G.edgeSet → Bool) e, (g • ω) e = ω (g⁻¹ • e)) {w : G.edgeSet → ℝ}
@@ -180,10 +190,10 @@ theorem mem_extremePoints_dimerGibbsInvariant_iff
   rw [(isExtreme_dimerGibbsInvariant hΓ hσ hw hmove).extremePoints_eq]
   exact and_iff_right hμ
 
-/-- **Extreme invariant dimer Gibbs measures have trivial invariant events.** For a countable group
-`Γ` that moves every finite set of edges off every finite set of edges, and a positive weight, an
-invariant dimer Gibbs measure is an extreme point of the invariant dimer Gibbs measures if and
-only if every measurable `Γ`-invariant set of configurations has measure `0` or `1`. -/
+/-- *Extreme invariant dimer Gibbs measures have trivial invariant events.* For a countable group
+{lean}`Γ` that moves every finite set of edges off every finite set of edges, and a positive weight,
+an invariant dimer Gibbs measure is an extreme point of the invariant dimer Gibbs measures if and
+only if every measurable {lean}`Γ`-invariant set of configurations has measure $`0` or $`1`. -/
 theorem mem_extremePoints_dimerGibbsInvariant_iff_measure_eq_zero_or_one [Countable Γ]
     (hΓ : ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e) [MulAction Γ (G.edgeSet → Bool)]
     (hσ : ∀ (g : Γ) (ω : G.edgeSet → Bool) e, (g • ω) e = ω (g⁻¹ • e)) {w : G.edgeSet → ℝ}
@@ -201,8 +211,8 @@ theorem mem_extremePoints_dimerGibbsInvariant_iff_measure_eq_zero_or_one [Counta
   rw [Filter.eventuallyEmptyOrUniv_iff', ae_eq_empty,
     ae_eq_univ_iff_measure_eq ht.nullMeasurableSet, measure_univ]
 
-/-- **Conditioning on an invariant event.** If every finite set of edges can be moved off every
-finite set of edges by `Γ`, then for a positive weight an invariant dimer Gibbs measure
+/-- *Conditioning on an invariant event.* If every finite set of edges can be moved off every
+finite set of edges by {lean}`Γ`, then for a positive weight an invariant dimer Gibbs measure
 conditioned on a null measurable, almost invariant event of positive measure is an invariant
 dimer Gibbs measure. -/
 theorem cond_mem_dimerGibbsInvariant
@@ -216,9 +226,10 @@ theorem cond_mem_dimerGibbsInvariant
   have := TauCeti.measurableConstSMul_of_smul_apply hσ
   exact (isExtreme_dimerGibbsInvariant hΓ hσ hw hmove).cond_mem hμ ht htg ht₀
 
-/-- **Invariant dimer Gibbs measures form a weakly compact set.** For a positive weight, the
-invariant dimer Gibbs measures `𝒢_inv` form a weakly compact set of probability measures on
-configurations, `Γ` acting on configurations by `(g • ω)(e) = ω(g⁻¹ • e)`. -/
+/-- *Invariant dimer Gibbs measures form a weakly compact set.* For a positive weight, the invariant
+dimer Gibbs measures $`\mathcal{G}_{\mathrm{inv}}` form a weakly compact set of probability measures
+on configurations, {lean}`Γ` acting on configurations by
+$`(g \cdot \omega)(e) = \omega(g^{-1} \cdot e)`. -/
 theorem isCompact_setOf_mem_dimerGibbsInvariant [SMul Γ (G.edgeSet → Bool)]
     (hσ : ∀ (g : Γ) (ω : G.edgeSet → Bool) e, (g • ω) e = ω (g⁻¹ • e)) {w : G.edgeSet → ℝ}
     (hw : ∀ e, 0 < w e) :

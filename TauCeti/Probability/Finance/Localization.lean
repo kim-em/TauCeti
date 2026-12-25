@@ -8,45 +8,48 @@ module
 public import TauCeti.Probability.BrownianMotion.RunningMaximum
 public import TauCeti.Probability.Martingale.Local.UniformIntegrable
 public import TauCeti.MeasureTheory.Function.UniformIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing localization for prices of polynomial growth
 
-A price with a uniform bound `|C(s,t)| ≤ A (1 + s^q)` along a positive geometric Brownian
-stock converges in `Lᵖ`, for every `1 ≤ p < ∞`, to its continuous terminal extension, when
+A price with a uniform bound $`|C(s,t)| \le A (1 + s^q)` along a positive geometric Brownian
+stock converges in $`L^p`, for every $`1 \le p < \infty`, to its continuous terminal extension, when
 sampled at any sequence of random times in a finite horizon tending almost surely to expiry.
 In particular, this permits the removal of localization in square-integrable pricing identities,
 not just in expectations.
-The exponent `q` may be any real number, since positive geometric Brownian motion has maximal
-moments of negative orders as well. Mean-square convergence also implies `L¹` convergence on
+The exponent $`q` may be any real number, since positive geometric Brownian motion has maximal
+moments of negative orders as well. Mean-square convergence also implies $`L^1` convergence on
 the probability space.
 
 The intermediate uniform-integrability result allows an arbitrarily indexed family of different
-sampled prices with a common bound by `A (1 + S_t ^ q)`, at any real initial stock price.
-For nonpositive initial spot, this uses Mathlib's signed/zero `Real.rpow` conventions, not
-`|S_t| ^ q`; the bound can degenerate (for example, at zero spot and negative `q`).
+sampled prices with a common bound by $`A (1 + S_t^q)`, at any real initial stock price.
+For nonpositive initial spot, this uses Mathlib's signed/zero {name}`Real.rpow` conventions, not
+$`|S_t|^q`; the bound can degenerate (for example, at zero spot and negative $`q`).
 The times need not be
 stopping times or even measurable: only the sampled values must be almost everywhere strongly
 measurable. Continuity is required only at the terminal spot/time pair. No stochastic integral
 or martingale property is inferred from these moment and continuity assumptions.
 
-More generally, a strongly adapted local martingale bounded by `A (1 + S_(t ∧ T)^p)`
-for a geometric Brownian stock is a true martingale. Any real initial spot and exponent
-are allowed, with the same signed/zero real-power conventions as above. Neither path
-regularity of the local martingale, usual filtration conditions, nor deterministic Markov
-dependence are required. Apply this criterion to the discounted price stopped at maturity,
-absorbing the bounded deterministic discount factor into the growth constant. An Itô argument
-must first establish local martingality. Square integrability of measurable sampled values
-follows separately from `uniformIntegrable_polynomialGrowth_geometricBrownianMotion`
-with exponent `2` and a singleton index family.
+More generally, a strongly adapted local martingale bounded by $`A (1 + S_{t \land T}^p)` for a
+geometric Brownian stock is a true martingale. Any real initial spot and exponent are allowed, with
+the same signed/zero real-power conventions as above. Neither path regularity of the local
+martingale, usual filtration conditions, nor deterministic Markov dependence are required. Apply
+this criterion to the discounted price stopped at maturity, absorbing the bounded deterministic
+discount factor into the growth constant. An Itô argument must first establish local martingality.
+Square integrability of measurable sampled values follows separately from
+{forward (full := TauCeti.Probability.IsFilteredPreBrownianReal.uniformIntegrable_polynomialGrowth_geometricBrownianMotion)}`uniformIntegrable_polynomialGrowth_geometricBrownianMotion`
+with exponent $`2` and a singleton index family.
 
 The maximal-moment input is
-`IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top`.
+{name (full := TauCeti.Probability.IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top)}`IsFilteredPreBrownianReal.lintegral_iSup_rpow_geometricBrownianMotion_lt_top`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Methods of Mathematical Finance*, Springer, 1998, §2.4.
-* S. E. Shreve, *Stochastic Calculus for Finance II: Continuous-Time Models*, Springer,
+* I. Karatzas, S. E. Shreve, _Methods of Mathematical Finance_, Springer, 1998, §2.4.
+* S. E. Shreve, _Stochastic Calculus for Finance II: Continuous-Time Models_, Springer,
   2004, §6.4.
 -/
 
@@ -62,10 +65,10 @@ namespace TauCeti.Probability.IsFilteredPreBrownianReal
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {s μ σ A q : ℝ} {T : ℝ≥0}
 
-/-- A common polynomial-growth bound along geometric Brownian motion gives uniform `Lᵖ`
-integrability, for `1 ≤ p < ∞`, at any family of bounded random times. Any real initial spot and
-growth exponent are allowed; for nonpositive spot, `hbound` uses Mathlib's signed/zero
-`Real.rpow` conventions, not `|S_t| ^ q`, so it can degenerate rather than express polynomial
+/-- A common polynomial-growth bound along geometric Brownian motion gives uniform $`L^p`
+integrability, for $`1 \le p < \infty`, at any family of bounded random times. Any real initial spot
+and growth exponent are allowed; for nonpositive spot, {lean}`hbound` uses Mathlib's signed/zero
+{name}`Real.rpow` conventions, not $`|S_t|^q`, so it can degenerate rather than express polynomial
 growth in the absolute spot. The times need not be stopping times or measurable. -/
 theorem uniformIntegrable_polynomialGrowth_geometricBrownianMotion {ι : Type*}
     (hW : IsFilteredPreBrownianReal ℱ W P)
@@ -143,10 +146,10 @@ theorem uniformIntegrable_polynomialGrowth_geometricBrownianMotion {ι : Type*}
         exact le_iSup₂ (f := fun t _ ↦ ENNReal.ofReal
           (geometricBrownianMotion |s| μ σ W t ω ^ (q * p.toReal))) (τ i ω) ht
 
-/-- A polynomial-growth price with a continuous terminal extension converges in `Lᵖ`, for
-`1 ≤ p < ∞`, along bounded random times tending almost surely to maturity. Continuity is needed
-only at the terminal spot/time pair, within positive spot and the finite horizon. This includes
-negative polynomial exponents and localization times that are not monotone. -/
+/-- A polynomial-growth price with a continuous terminal extension converges in $`L^p`, for
+$`1 \le p < \infty`, along bounded random times tending almost surely to maturity. Continuity is
+needed only at the terminal spot/time pair, within positive spot and the finite horizon. This
+includes negative polynomial exponents and localization times that are not monotone. -/
 theorem tendsto_eLpNorm_polynomialGrowth_geometricBrownianMotion
     (hW : IsFilteredPreBrownianReal ℱ W P) (hcont : ∀ᵐ ω ∂P, Continuous (W · ω))
     (hs : 0 < s) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞)
@@ -184,8 +187,8 @@ theorem tendsto_eLpNorm_polynomialGrowth_geometricBrownianMotion
 
 /-- A strongly adapted local martingale with a uniform polynomial bound in a geometric
 Brownian stock stopped at maturity is a true martingale. No path regularity of the local
-martingale is required. Any real initial spot is allowed, with the signed/zero `Real.rpow`
-conventions of `uniformIntegrable_polynomialGrowth_geometricBrownianMotion`. -/
+martingale is required. Any real initial spot is allowed, with the signed/zero {name}`Real.rpow`
+conventions of {name}`uniformIntegrable_polynomialGrowth_geometricBrownianMotion`. -/
 theorem martingale_of_locally_martingale_of_geometricBrownianMotion_bound
     {X : ℝ≥0 → Ω → ℝ} {p : ℝ}
     (hW : IsFilteredPreBrownianReal ℱ W P)

@@ -9,49 +9,60 @@ public import TauCeti.Probability.Gibbs.Dimer.Lozenge.Slope.Basic
 public import TauCeti.Probability.Gibbs.Dimer.Lozenge.Frozen.Basic
 public import TauCeti.MeasureTheory.Constructions.FullShift.Shift
 import TauCeti.Dynamics.SymbolicDynamics.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariant Gibbs measures on the edge `t = 0` of the slope triangle
+# Invariant Gibbs measures on the edge $`t = 0` of the slope triangle
 
-Let `Φ₂` be the plane tilings with no lozenge of type 2 (`TauCeti.typeTwoFreeTilings`), the row
-tilings `M_ε`, and `rowCode ω = (x ↦ ω ⟨(x, 0), 0⟩)` the row code; the shift is
-`σ ε = (x ↦ ε (x − 1))`, which is `SymbolicDynamics.FullShift.shift (-1)`.
+Let $`\Phi_2` be the plane tilings with no lozenge of type 2 ({name}`TauCeti.typeTwoFreeTilings`),
+the row tilings $`M_{\varepsilon}`, and
+{forward_lean (ns := TauCeti)}`rowCode ω = fun x => ω ⟨(x, 0), 0⟩` the row code; the shift is
+$`\sigma \varepsilon = (x \mapsto \varepsilon (x - 1))`, which is
+{lean}`SymbolicDynamics.FullShift.shift (-1)`.
 
-A translation-invariant probability measure `μ` carried by plane tilings has slope `(s, 0)` if and
-only if it is carried by `Φ₂` and gives the edge `⟨0, 0⟩` probability `s`
-(`TauCeti.lozengeSlope_eq_mk_zero_iff`): density `0` of the direction `e₂` puts no edge of that
-direction in the tiling almost surely, by invariance and countability.
+A translation-invariant probability measure $`\mu` carried by plane tilings has slope $`(s, 0)` if
+and only if it is carried by $`\Phi_2` and gives the edge $`\langle0, 0\rangle` probability $`s`
+({forward}`TauCeti.lozengeSlope_eq_mk_zero_iff`): density $`0` of the direction $`e_2` puts no edge
+of that direction in the tiling almost surely, by invariance and countability.
 
-The push-forward along `rowCode` is then a bijection from the invariant lozenge Gibbs measures of
-slope `(s, 0)` onto the probability measures `ν` on `ℤ → Bool` preserved by `σ` with
-`ν {ε | ε 0 = true} = s` (`TauCeti.bijOn_map_rowCode`): on `Φ₂` the row code is inverted by
-`rowTiling` (`TauCeti.map_rowTiling_map_rowCode`), the translation by `e₁` becomes `σ` and the
-translation by `e₂` acts trivially, and every probability measure carried by `Φ₂` is lozenge Gibbs.
-Such a measure is ergodic under `ℤ²` exactly when its push-forward is ergodic under `σ`
-(`TauCeti.ergodicVAdd_iff_ergodic_map_rowCode`): on `Φ₂` the row code turns the translation by `w`
-into the shift by `-w.1` (`TauCeti.rowCode_vadd_of_mem_typeTwoFreeTilings`), and a `σ`-invariant
-set is invariant under every shift.
+The push-forward along {forward_lean (ns := TauCeti)}`rowCode` is then a bijection from the
+invariant lozenge Gibbs measures of slope $`(s, 0)` onto the probability measures $`\nu` on
+{lean}`ℤ → Bool` preserved by $`\sigma` with
+$`\nu\{\varepsilon \mid \varepsilon(0) = \mathrm{true}\} = s`
+({forward}`TauCeti.bijOn_map_rowCode`): on $`\Phi_2` the row code is inverted by
+{forward_lean (ns := TauCeti)}`rowTiling` ({forward}`TauCeti.map_rowTiling_map_rowCode`), the
+translation by $`e_1` becomes $`\sigma` and the translation by $`e_2` acts trivially, and every
+probability measure carried by $`\Phi_2` is lozenge Gibbs. Such a measure is ergodic under
+$`\mathbb{Z}^2` exactly when its push-forward is ergodic under $`\sigma`
+({forward}`TauCeti.ergodicVAdd_iff_ergodic_map_rowCode`): on $`\Phi_2` the row code turns the
+translation by $`w` into the shift by {forward_lean (ns := TauCeti)}`-(w : ℤ × ℤ).1`
+({name}`TauCeti.rowCode_vadd_of_mem_typeTwoFreeTilings`), and a $`\sigma`-invariant set is invariant
+under every shift.
 
-The row-code identities used here (`TauCeti.rowCode_vadd_mk_zero`,
-`TauCeti.preimage_rowTiling_preimage_vadd`) and the measurability of `Φ₂`
-(`TauCeti.measurableSet_typeTwoFreeTilings`) live with the row code, and the passage from `σ` to
-every shift is `MeasureTheory.MeasurePreserving.shift_zsmul`.
+The row-code identities used here ({name}`TauCeti.rowCode_vadd_mk_zero`,
+{name}`TauCeti.preimage_rowTiling_preimage_vadd`) and the measurability of $`\Phi_2`
+({name}`TauCeti.measurableSet_typeTwoFreeTilings`) live with the row code, and the passage from
+$`\sigma` to every shift is {name}`MeasureTheory.MeasurePreserving.shift_zsmul`.
 
 ## Main statements
 
-* `TauCeti.lozengeSlope_eq_mk_zero_iff`: characterisation of the measures of slope `(s, 0)`;
-  `TauCeti.lozengeSlope_eq_mk_zero_iff_of_mem_lozengeGibbsInvariant` for invariant Gibbs measures.
-* `TauCeti.bijOn_map_rowCode`: the push-forward along the row code is a bijection onto the
-  `σ`-invariant measures of density `s`.
-* `TauCeti.ergodicVAdd_iff_ergodic_map_rowCode`: it preserves and reflects ergodicity.
-* `TauCeti.slopeEdge_ergodicGibbs_equiv`: the two together, for the measures of slope `(s, 0)`.
-* `TauCeti.slopeEdgeHomeomorph`: the bijection is a homeomorphism for convergence in
-  distribution, with inverse the push-forward along `rowTiling`.
+* {forward}`TauCeti.lozengeSlope_eq_mk_zero_iff`: characterisation of the measures of slope
+  $`(s, 0)`; {forward}`TauCeti.lozengeSlope_eq_mk_zero_iff_of_mem_lozengeGibbsInvariant` for
+  invariant Gibbs measures.
+* {forward}`TauCeti.bijOn_map_rowCode`: the push-forward along the row code is a bijection onto the
+  $`\sigma`-invariant measures of density $`s`.
+* {forward}`TauCeti.ergodicVAdd_iff_ergodic_map_rowCode`: it preserves and reflects ergodicity.
+* {forward}`TauCeti.slopeEdge_ergodicGibbs_equiv`: the two together, for the measures of slope
+  $`(s, 0)`.
+* {forward}`TauCeti.slopeEdgeHomeomorph`: the bijection is a homeomorphism for convergence in
+  distribution, with inverse the push-forward along {forward_lean (ns := TauCeti)}`rowTiling`.
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Exercise 13.
-* S. Sheffield, *Random surfaces*, Astérisque 304 (2005), Theorem 9.5.1.
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Exercise 13.
+* S. Sheffield, _Random surfaces_, Astérisque 304 (2005), Theorem 9.5.1.
 -/
 
 public section
@@ -62,15 +73,15 @@ open MeasureTheory Set SymbolicDynamics.FullShift
 
 namespace TauCeti
 
-/-! ### Slopes on the edge `t = 0` -/
+/-! ### Slopes on the edge $`t = 0` -/
 
 section Slope
 
 variable {μ : Measure (TriEdge → Bool)} [IsProbabilityMeasure μ]
   [VAddInvariantMeasure (ℤ × ℤ) (TriEdge → Bool) μ]
 
-/-- A translation-invariant probability measure carried by plane tilings is carried by `Φ₂`
-exactly when the density of the direction `e₂` vanishes. -/
+/-- A translation-invariant probability measure carried by plane tilings is carried by $`\Phi_2`
+exactly when the density of the direction $`e_2` vanishes. -/
 theorem ae_mem_typeTwoFreeTilings_iff (hμ : ∀ᵐ ω ∂μ, IsTiling univ {e | ω e = true}) :
     (∀ᵐ ω ∂μ, ω ∈ typeTwoFreeTilings) ↔ lozengeEdgeDensity μ 1 = 0 := by
   rw [lozengeEdgeDensity_def, measureReal_eq_zero_iff]
@@ -90,9 +101,9 @@ theorem ae_mem_typeTwoFreeTilings_iff (hμ : ∀ᵐ ω ∂μ, IsTiling univ {e |
     filter_upwards [hμ, hall] with ω h1 h2
     exact mem_typeTwoFreeTilings.2 ⟨h1, h2⟩
 
-/-- **Slopes on the edge `t = 0`.** A translation-invariant probability measure carried by plane
-tilings has slope `(s, 0)` if and only if it is carried by `Φ₂` and contains the edge `⟨0, 0⟩`
-with probability `s`. -/
+/-- *Slopes on the edge $`t = 0`.* A translation-invariant probability measure carried by plane
+tilings has slope $`(s, 0)` if and only if it is carried by $`\Phi_2` and contains the edge
+$`\langle0, 0\rangle` with probability {lean}`s`. -/
 theorem lozengeSlope_eq_mk_zero_iff (hμ : ∀ᵐ ω ∂μ, IsTiling univ {e | ω e = true}) (s : ℝ) :
     lozengeSlope μ = (s, 0) ↔
       (∀ᵐ ω ∂μ, ω ∈ typeTwoFreeTilings) ∧ μ.real {ω | ω ⟨0, 0⟩ = true} = s := by
@@ -102,9 +113,9 @@ theorem lozengeSlope_eq_mk_zero_iff (hμ : ∀ᵐ ω ∂μ, IsTiling univ {e | �
 
 end Slope
 
-/-- `TauCeti.lozengeSlope_eq_mk_zero_iff` for an invariant lozenge Gibbs measure: it has slope
-`(s, 0)` if and only if it is carried by `Φ₂` and contains the edge `⟨0, 0⟩` with probability
-`s`. -/
+/-- {name}`TauCeti.lozengeSlope_eq_mk_zero_iff` for an invariant lozenge Gibbs measure: it has slope
+$`(s, 0)` if and only if it is carried by $`\Phi_2` and contains the edge $`\langle0, 0\rangle` with
+probability {lean}`s`. -/
 theorem lozengeSlope_eq_mk_zero_iff_of_mem_lozengeGibbsInvariant {μ : Measure (TriEdge → Bool)}
     (hμ : μ ∈ lozengeGibbsInvariant) (s : ℝ) :
     lozengeSlope μ = (s, 0) ↔
@@ -113,7 +124,7 @@ theorem lozengeSlope_eq_mk_zero_iff_of_mem_lozengeGibbsInvariant {μ : Measure (
   have := hG.isProbabilityMeasure
   exact lozengeSlope_eq_mk_zero_iff hG.ae_isTiling s
 
-/-- An invariant lozenge Gibbs measure of slope `(s, 0)` is carried by `Φ₂`. -/
+/-- An invariant lozenge Gibbs measure of slope $`(s, 0)` is carried by $`\Phi_2`. -/
 theorem ae_mem_typeTwoFreeTilings_of_lozengeSlope_eq_mk_zero {μ : Measure (TriEdge → Bool)}
     (hμ : μ ∈ lozengeGibbsInvariant) {s : ℝ} (hs : lozengeSlope μ = (s, 0)) :
     ∀ᵐ ω ∂μ, ω ∈ typeTwoFreeTilings :=
@@ -121,22 +132,24 @@ theorem ae_mem_typeTwoFreeTilings_of_lozengeSlope_eq_mk_zero {μ : Measure (TriE
 
 /-! ### The row code -/
 
-/-- On `Φ₂` the row tiling inverts the row code, so a measure carried by `Φ₂` is the push-forward
-along `rowTiling` of its push-forward along `rowCode`. -/
+/-- On $`\Phi_2` the row tiling inverts the row code, so a measure carried by $`\Phi_2` is the
+push-forward along {name}`rowTiling` of its push-forward along {name}`rowCode`. -/
 theorem map_rowTiling_map_rowCode {μ : Measure (TriEdge → Bool)}
     (hμ : ∀ᵐ ω ∂μ, ω ∈ typeTwoFreeTilings) : (μ.map rowCode).map rowTiling = μ := by
   rw [Measure.map_map continuous_rowTiling.measurable measurable_rowCode]
   conv_rhs => rw [← Measure.map_id (μ := μ)]
   exact Measure.map_congr (hμ.mono fun ω hω => rowTiling_rowCode_of_mem_typeTwoFreeTilings hω)
 
-/-- The push-forward along `rowCode` of the push-forward along `rowTiling` is the identity. -/
+/-- The push-forward along {name}`rowCode` of the push-forward along {name}`rowTiling` is the
+identity. -/
 @[simp] theorem map_rowCode_map_rowTiling (ν : Measure (ℤ → Bool)) :
     (ν.map rowTiling).map rowCode = ν := by
   rw [Measure.map_map measurable_rowCode continuous_rowTiling.measurable]
   have : rowCode ∘ rowTiling = id := funext rowCode_rowTiling
   rw [this, Measure.map_id]
 
-/-- The push-forward along `rowTiling` of a measure preserved by `σ` is translation-invariant. -/
+/-- The push-forward along {name}`rowTiling` of a measure preserved by $`\sigma` is
+translation-invariant. -/
 theorem vaddInvariantMeasure_map_rowTiling {ν : Measure (ℤ → Bool)}
     (h : MeasurePreserving (shift (-1)) ν ν) :
     VAddInvariantMeasure (ℤ × ℤ) (TriEdge → Bool) (ν.map rowTiling) := by
@@ -146,8 +159,8 @@ theorem vaddInvariantMeasure_map_rowTiling {ν : Measure (ℤ → Bool)}
     (measurable_const_vadd w)
   rw [rowTiling_vadd, shift_neg_eq]
 
-/-- The push-forward along `rowCode` of a translation-invariant measure is preserved by
-`σ = shift (-1)`. -/
+/-- The push-forward along {name}`rowCode` of a translation-invariant measure is preserved by
+{forward_lean}`σ = shift (-1)`. -/
 theorem measurePreserving_shift_map_rowCode (μ : Measure (TriEdge → Bool))
     [VAddInvariantMeasure (ℤ × ℤ) (TriEdge → Bool) μ] :
     MeasurePreserving (shift (-1)) (μ.map rowCode) (μ.map rowCode) := by
@@ -155,9 +168,10 @@ theorem measurePreserving_shift_map_rowCode (μ : Measure (TriEdge → Bool))
     (measurePreserving_vadd ((1, 0) : ℤ × ℤ) μ) (fun ω => ?_) (measurable_shift _)
   rw [rowCode_vadd_mk_zero, shift_neg_eq]
 
-/-- **The row code bijection.** For every `s`, the push-forward along the row code is a bijection
-from the invariant lozenge Gibbs measures of slope `(s, 0)` onto the probability measures on
-`ℤ → Bool` preserved by `σ = shift (-1)` in which `ε 0` holds with probability `s`. -/
+/-- *The row code bijection.* For every {lean}`s`, the push-forward along the row code is a
+bijection from the invariant lozenge Gibbs measures of slope $`(s, 0)` onto the probability measures
+on {lean}`ℤ → Bool` preserved by {forward_lean}`σ = shift (-1)` in which $`\varepsilon 0` holds with
+probability {lean}`s`. -/
 theorem bijOn_map_rowCode (s : ℝ) :
     BijOn (fun μ : Measure (TriEdge → Bool) => μ.map rowCode)
       {μ | μ ∈ lozengeGibbsInvariant ∧ lozengeSlope μ = (s, 0)}
@@ -191,9 +205,9 @@ theorem bijOn_map_rowCode (s : ℝ) :
 
 /-! ### Ergodicity -/
 
-/-- **Ergodicity on the edge `t = 0`.** A translation-invariant probability measure carried by
-`Φ₂` is ergodic under `ℤ²` exactly when its push-forward along the row code is ergodic under
-`σ = shift (-1)`. -/
+/-- *Ergodicity on the edge $`t = 0`.* A translation-invariant probability measure carried by
+$`\Phi_2` is ergodic under $`\mathbb{Z}^2` exactly when its push-forward along the row code is
+ergodic under {forward_lean}`σ = shift (-1)`. -/
 theorem ergodicVAdd_iff_ergodic_map_rowCode {μ : Measure (TriEdge → Bool)}
     [VAddInvariantMeasure (ℤ × ℤ) (TriEdge → Bool) μ] (hμ : ∀ᵐ ω ∂μ, ω ∈ typeTwoFreeTilings) :
     ErgodicVAdd (ℤ × ℤ) (TriEdge → Bool) μ ↔ Ergodic (shift (-1)) (μ.map rowCode) := by
@@ -219,10 +233,11 @@ theorem ergodicVAdd_iff_ergodic_map_rowCode {μ : Measure (TriEdge → Bool)}
     exact (hT.aeconst_preimage hs.nullMeasurableSet).1
       (herg.aeconst_set (continuous_rowTiling.measurable hs).nullMeasurableSet hA)
 
-/-- **The edge `t = 0` of the slope triangle.** For every `s`, the push-forward along the row code
-is a bijection from the invariant lozenge Gibbs measures of slope `(s, 0)` onto the probability
-measures on `ℤ → Bool` preserved by `σ = shift (-1)` in which `ε 0` holds with probability `s`,
-and such a Gibbs measure is ergodic under `ℤ²` exactly when its push-forward is ergodic under `σ`.
+/-- *The edge $`t = 0` of the slope triangle.* For every {lean}`s`, the push-forward along the row
+code is a bijection from the invariant lozenge Gibbs measures of slope $`(s, 0)` onto the
+probability measures on {lean}`ℤ → Bool` preserved by {forward_lean}`σ = shift (-1)` in which
+$`\varepsilon 0` holds with probability {lean}`s`, and such a Gibbs measure is ergodic under
+$`\mathbb{Z}^2` exactly when its push-forward is ergodic under $`\sigma`.
 -/
 theorem slopeEdge_ergodicGibbs_equiv (s : ℝ) :
     BijOn (fun μ : Measure (TriEdge → Bool) => μ.map rowCode)
@@ -238,13 +253,13 @@ theorem slopeEdge_ergodicGibbs_equiv (s : ℝ) :
 
 /-! ### The row code as a homeomorphism -/
 
-/-- **The row code bijection is a homeomorphism.** For every `s`, the push-forward along the row
+/-- *The row code bijection is a homeomorphism.* For every {lean}`s`, the push-forward along the row
 code is a homeomorphism, for the topologies of convergence in distribution, from the invariant
-lozenge Gibbs probability measures of slope `(s, 0)` onto the probability measures on `ℤ → Bool`
-preserved by `σ = shift (-1)` in which `ε 0` holds with probability `s`. Its inverse is the
-push-forward along `rowTiling`, and both are continuous since `rowCode` and `rowTiling` are. Both
-are restrictions of push-forwards of measures, so they are affine (`Measure.map_add`,
-`Measure.map_smul`). -/
+lozenge Gibbs probability measures of slope $`(s, 0)` onto the probability measures on
+{lean}`ℤ → Bool` preserved by {forward_lean}`σ = shift (-1)` in which $`\varepsilon 0` holds with
+probability {lean}`s`. Its inverse is the push-forward along {name}`rowTiling`, and both are
+continuous since {name}`rowCode` and {name}`rowTiling` are. Both are restrictions of push-forwards
+of measures, so they are affine ({name}`Measure.map_add`, {name}`Measure.map_smul`). -/
 def slopeEdgeHomeomorph (s : ℝ) :
     {μ : ProbabilityMeasure (TriEdge → Bool) //
       (μ : Measure (TriEdge → Bool)) ∈ lozengeGibbsInvariant ∧ lozengeSlope μ = (s, 0)} ≃ₜ

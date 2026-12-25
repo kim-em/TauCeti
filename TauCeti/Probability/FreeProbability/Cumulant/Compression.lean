@@ -8,33 +8,38 @@ module
 public import TauCeti.Probability.FreeProbability.Cumulant.Kreweras
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cumulants of compressions by a free idempotent
 
-Let `φ : A →ₗ[R] R` be a normalised linear functional on an algebra over a field, and let `p` be an
-idempotent with `t = φ p ≠ 0`. The corner `pAp` is a unital algebra with unit `p`
-(`IsIdempotentElem.Corner`), and `x ↦ φ x / t` is a normalised linear functional on it
-(`IsIdempotentElem.cornerFunctional`): this is the *compressed* probability space `(pAp, φ / t)`.
+Let $`\varphi`, an $`R`-linear map from $`A` to $`R`, be a normalised linear functional on an
+algebra over a field, and let $`p` be an idempotent with $`t = \varphi p \ne 0`. The corner $`pAp`
+is a unital algebra with unit $`p` ({name}`IsIdempotentElem.Corner`), and $`x \mapsto \varphi x / t`
+is a normalised linear functional on it ({name}`IsIdempotentElem.cornerFunctional`): this is the
+_compressed_ probability space $`(pAp, \varphi / t)`.
 
-If `p` is free from a family of elements `(aₓ)`, the free cumulants of the compressed elements
-`p aₓ p` in the compressed space are rescaled free cumulants of the original family:
+If $`p` is free from a family of elements $`(a_x)`, the free cumulants of the compressed elements
+$`p a_x p` in the compressed space are rescaled free cumulants of the original family:
 
-`κ_n^{pAp}(p a_{x₁} p, …, p a_{xₙ} p) = t ^ (n - 1) κ_n(a_{x₁}, …, a_{xₙ})`.
+$`\kappa_n^{pAp}(p a_{x_1} p, \ldots, p a_{x_n} p) = t^{n - 1} \kappa_n(a_{x_1}, \ldots, a_{x_n})`.
 
 No traciality is assumed.
 
 ## Main results
 
-* `TauCeti.IsFreelyIndependent.freeCumulant_cornerFunctional` — if `p` and the letters of `a` lie
-  in two distinct members of a free family of subalgebras, then
-  `κ_s^{pAp}(p a_{x₁} p, …, p a_{xₙ} p) = φ p ^ (#s - 1) κ_s(a)`.
-* `TauCeti.IsFreelyIndependent.cornerFunctional_prod_eq_sum_prod` — the moments of the compressed
-  word, `(φ p)⁻¹ φ (p a_{x₁} p ⋯ p a_{xₙ} p) = ∑_{π ∈ NC(s)} ∏_{C ∈ π} φ p ^ (#C - 1) κ_C(a)`.
+* {forward}`TauCeti.IsFreelyIndependent.freeCumulant_cornerFunctional` — if $`p` and the letters of
+  $`a` lie in two distinct members of a free family of subalgebras, then
+  $`\kappa_s^{pAp}(p a_{x_1} p, \ldots, p a_{x_n} p) = \varphi(p)^{\# s - 1} \kappa_s(a)`.
+* {forward}`TauCeti.IsFreelyIndependent.cornerFunctional_prod_eq_sum_prod` — the moments of the
+  compressed word,
+  $`\varphi(p)^{-1} \varphi(p a_{x_1} p \cdots p a_{x_n} p) = \sum_{\pi \in \operatorname{NC}(s)} \prod_{C \in \pi} \varphi(p)^{\# C - 1} \kappa_C(a)`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Theorem 14.10.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Theorem 14.10.
 * A. Nica, R. Speicher, *On the multiplication of free N-tuples of noncommutative random
   variables*, Amer. J. Math. 118 (1996), 799–837.
 -/
@@ -48,9 +53,11 @@ namespace TauCeti
 variable {R A ι α : Type*} [Field R] [Semiring A] [Algebra R A] [LinearOrder α]
   {φ : A →ₗ[R] R} {B : ι → Subalgebra R A} {s : Finset α} {p : A}
 
-/-- The moments of the alternating word `p a_{x₁} p ⋯ a_{xₙ} p` for `p` free from the letters of
-`a`, computed through a first position `m` of `s` carrying the unit letter:
-`φ (p a_{x₁} p ⋯ a_{xₙ} p) = ∑_{π ∈ NC(s ∖ {m})} φ p ^ (#s - #π) κ_π(a)`. -/
+/-- The moments of the alternating word $`p a_{x_1} p \cdots a_{x_n} p` for {lean}`p` free from the
+letters of {lean}`a`, computed through a first position {lean}`m` of {lean}`s` carrying the unit
+letter:
+$`\varphi(p a_{x_1} p \cdots a_{x_n} p) = \sum_{\pi \in \operatorname{NC}(s \setminus \{m\})} \varphi(p)^{\# s - \# \pi} \kappa_\pi(a)`.
+-/
 private theorem IsFreelyIndependent.apply_mul_prod_erase (h : IsFreelyIndependent φ B)
     (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) (hp : IsIdempotentElem p) (hpB : p ∈ B j)
     {a : α → A} (ha : ∀ x ∈ s, a x ∈ B i) {m : α} (hm : m ∈ s) (hmin : ∀ x ∈ s, m ≤ x)
@@ -79,8 +86,8 @@ private theorem IsFreelyIndependent.apply_mul_prod_erase (h : IsFreelyIndependen
     fun n => φ p ^ (#s + 1 - n)]
   simp_rw [partitionCumulant_eq_prod_freeCumulant, Nat.add_sub_add_right]
 
-/-- The compression formula for a word whose positions lie above a position `m` carrying the unit
-letter. -/
+/-- The compression formula for a word whose positions lie above a position {lean}`m` carrying the
+unit letter. -/
 private theorem IsFreelyIndependent.freeCumulant_cornerFunctional_of_lt
     (h : IsFreelyIndependent φ B) (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j)
     (hp : IsIdempotentElem p) (hpB : p ∈ B j) (hφp : φ p ≠ 0) {a : α → A}
@@ -116,12 +123,13 @@ private theorem IsFreelyIndependent.freeCumulant_cornerFunctional_of_lt
     pow_succ]
   field_simp
 
-/-- *Free cumulants of a compression by a free idempotent*: if `p` is an idempotent with
-`φ p ≠ 0`, and `p` and the letters of `a` lie in two distinct members `B j`, `B i` of a free family
-of subalgebras for a normalised `φ`, then the free cumulants of the compressed letters `p aₓ p` in
-the corner `pAp`, for the compressed functional `x ↦ φ x / φ p`, are
-`κ_s^{pAp}(p a_{x₁} p, …, p a_{xₙ} p) = φ p ^ (#s - 1) κ_s(a_{x₁}, …, a_{xₙ})`. No traciality is
-assumed. -/
+/-- _Free cumulants of a compression by a free idempotent_: if {lean}`p` is an idempotent with
+{lean}`φ p ≠ 0`, and {lean}`p` and the letters of {lean}`a` lie in two distinct members {lean}`B j`,
+{lean}`B i` of a free family of subalgebras for a normalised {lean}`φ`, then the free cumulants of
+the compressed letters $`p a_x p` in the corner $`pAp`, for the compressed functional
+$`x \mapsto \varphi x / \varphi p`, are
+$`\kappa_s^{pAp}(p a_{x_1} p, \ldots, p a_{x_n} p) = \varphi(p)^{\# s - 1} \kappa_s(a_{x_1}, \ldots, a_{x_n})`.
+No traciality is assumed. -/
 theorem IsFreelyIndependent.freeCumulant_cornerFunctional (h : IsFreelyIndependent φ B)
     (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) (hp : IsIdempotentElem p) (hpB : p ∈ B j)
     (hφp : φ p ≠ 0) {a : α → A} (ha : ∀ x ∈ s, a x ∈ B i) :
@@ -146,10 +154,11 @@ theorem IsFreelyIndependent.freeCumulant_cornerFunctional (h : IsFreelyIndepende
         rw [card_image_of_injective _ WithBot.coe_injective,
           freeCumulant_comp_of_strictMonoOn φ hmono a']
 
-/-- *Moments of a compression by a free idempotent*: under the hypotheses of
-`TauCeti.IsFreelyIndependent.freeCumulant_cornerFunctional`, the compressed functional on the
-product of the compressed letters `p a_{x₁} p ⋯ p a_{xₙ} p` is
-`∑_{π ∈ NC(s)} ∏_{C ∈ π} φ p ^ (#C - 1) κ_C(a)`, for nonempty `s`. -/
+/-- _Moments of a compression by a free idempotent_: under the hypotheses of
+{name}`TauCeti.IsFreelyIndependent.freeCumulant_cornerFunctional`, the compressed functional on the
+product of the compressed letters $`p a_{x_1} p \cdots p a_{x_n} p` is
+$`\sum_{\pi \in \operatorname{NC}(s)} \prod_{C \in \pi} \varphi(p)^{\# C - 1} \kappa_C(a)`, for
+nonempty {lean}`s`. -/
 theorem IsFreelyIndependent.cornerFunctional_prod_eq_sum_prod (h : IsFreelyIndependent φ B)
     (hφ : φ 1 = 1) {i j : ι} (hij : i ≠ j) (hp : IsIdempotentElem p) (hpB : p ∈ B j)
     (hφp : φ p ≠ 0) {a : α → A} (ha : ∀ x ∈ s, a x ∈ B i) (hs : s.Nonempty) :

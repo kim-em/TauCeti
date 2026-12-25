@@ -10,40 +10,48 @@ public import TauCeti.Probability.HiddenMarkovModel.PathLaw
 public import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Order.Fin.Clamp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-dimensional laws of a hidden Markov model
 
-Under the path law `M.jointLaw` of a hidden Markov model, the observations up to time `n` are
-conditionally independent given the states up to time `n`, and the `i`-th observation has the
-emission law of the `i`-th state. The independent emission laws of a state record form the Markov
-kernel `M.emitPiKernel ι` from `ι → S` to `ι → Y`. We prove:
+Under the path law {name (full := TauCeti.HMM.jointLaw)}`HMM.jointLaw` of a hidden Markov model
+$`M`, the observations up to time $`n` are conditionally independent given the states up to time
+$`n`, and the $`i`-th observation has the emission law of the $`i`-th state. The independent
+emission laws of a state record form the Markov kernel {forward}`TauCeti.HMM.emitPiKernel` (for the
+index type $`\iota`) from $`\iota \to S` to $`\iota \to Y`. We prove:
 
-* `TauCeti.HMM.jointLaw_restrict_map_obs`: on the event that the states up to time `n` are `x`, the
-  observations up to time `n` have the law `M.emitPiKernel _ x`, scaled by the probability
-  `M.init (x 0) * ∏ M.trans (x i) (x (i + 1))` of the event;
-* `TauCeti.HMM.jointLaw_map_prefix`: the joint law of the state record and the observation record
-  up to time `n` is the law of the state record composed with `M.emitPiKernel`; hence this kernel
-  is the conditional law of the observation record given the state record
-  (`TauCeti.HMM.condDistrib_obsRecord_states_ae_eq`).
+* {forward}`TauCeti.HMM.jointLaw_restrict_map_obs`: on the event that the states up to time $`n` are
+  $`x`, the observations up to time $`n` have the law {forward}`TauCeti.HMM.emitPiKernel` at
+  $`x`, scaled by the probability
+  $`\operatorname{init}_M(x(0)) \cdot \prod_i \operatorname{trans}_M(x(i), x(i + 1))` of
+  the event;
+* {forward}`TauCeti.HMM.jointLaw_map_prefix`: the joint law of the state record and the observation
+  record up to time $`n` is the law of the state record composed with
+  {forward}`TauCeti.HMM.emitPiKernel`; hence this kernel is the conditional law of the
+  observation record given the state record
+  ({forward}`TauCeti.HMM.condDistrib_obsRecord_states_ae_eq`).
 
-For a σ-finite reference measure, take the product `Measure.pi fun _ ↦ M.ref` as the reference
-measure on observation records. Then:
+For a σ-finite reference measure, take the product {name}`MeasureTheory.Measure.pi` of copies of
+{name (full := TauCeti.HMM.ref)}`HMM.ref` of $`M` as the reference measure on observation records.
+Then:
 
-* `TauCeti.HMM.jointLaw_prefix_apply`: the probability that the states up to time `n` are given
-  and the observation record lies in `B` is the integral of the joint density over `B`;
-* `TauCeti.HMM.jointLaw_state_obs_eq_lintegral_forward`: the probability that the state at time
-  `n` is `s` and the observation record lies in `B` is the integral of the forward variable over
-  `B`;
-* `TauCeti.HMM.jointLaw_map_obs`: the observation record has density the likelihood, which is
-  therefore finite almost everywhere (`TauCeti.HMM.ae_likelihood_lt_top`).
+* {forward}`TauCeti.HMM.jointLaw_prefix_apply`: the probability that the states up to time $`n` are
+  given and the observation record lies in $`B` is the integral of the joint density over $`B`;
+* {forward}`TauCeti.HMM.jointLaw_state_obs_eq_lintegral_forward`: the probability that the state at
+  time $`n` is $`s` and the observation record lies in $`B` is the integral of the forward variable
+  over $`B`;
+* {forward}`TauCeti.HMM.jointLaw_map_obs`: the observation record has density the likelihood, which
+  is therefore finite almost everywhere ({forward}`TauCeti.HMM.ae_likelihood_lt_top`).
 
 These are the finite-dimensional laws through which the filter, the smoothing laws and the
 posterior of the state path are identified with conditional laws.
 
 ## References
 
-* R. van Handel, *Hidden Markov models*, lecture notes, Princeton University (2008),
+* R. van Handel, _Hidden Markov models_, lecture notes, Princeton University (2008),
   Definition 1.6, Lemma 1.8 and the display before Definition 2.8.
 * L. R. Rabiner, *A tutorial on hidden Markov models and selected applications in speech
   recognition*, Proc. IEEE 77 (1989), equations (12)–(21).
@@ -63,8 +71,8 @@ namespace HMM
 variable {S Y : Type*} [MeasurableSpace S] [Countable S] [DiscreteMeasurableSpace S]
   [MeasurableSpace Y] (M : HMM S Y)
 
-/-- The emission kernel on records indexed by a finite type `ι`: from the state record `x`, the
-observations are independent and the `i`-th one has the emission law of the state `x i`. -/
+/-- The emission kernel on records indexed by a finite type {lean}`ι`: from the state record $`x`,
+the observations are independent and the $`i`-th one has the emission law of the state $`x(i)`. -/
 def emitPiKernel (ι : Type*) [Fintype ι] : Kernel (ι → S) (ι → Y) :=
   Kernel.ofFunOfCountable fun x ↦ Measure.pi fun i ↦ M.emitKernel (x i)
 
@@ -77,13 +85,13 @@ instance (ι : Type*) [Fintype ι] : IsMarkovKernel (M.emitPiKernel ι) :=
   ⟨fun x ↦ by rw [emitPiKernel_apply]; infer_instance⟩
 
 omit [Countable S] [DiscreteMeasurableSpace S] in
-/-- The observation record up to time `n` is measurable. -/
+/-- The observation record up to time {lean}`n` is measurable. -/
 private theorem measurable_obsRecord (n : ℕ) :
     Measurable fun (ω : ℕ → S × Y) (i : Fin (n + 1)) ↦ (ω i).2 := by
   fun_prop
 
-/-- The probability that the states up to time `n` are `x` and the observations lie in the box
-`univ.pi C`. -/
+/-- The probability that the states up to time {lean}`n` are {lean}`x` and the observations lie in
+the box {lean}`univ.pi C`. -/
 private theorem jointLaw_states_obs_pi (n : ℕ) (x : Fin (n + 1) → S) {C : Fin (n + 1) → Set Y}
     (hC : ∀ i, MeasurableSet (C i)) :
     M.jointLaw ((fun ω (i : Fin (n + 1)) ↦ (ω i).1) ⁻¹' {x} ∩
@@ -137,10 +145,11 @@ private theorem jointLaw_states_obs_pi (n : ℕ) (x : Fin (n + 1) → S) {C : Fi
       Fin.succ_last]
     ring
 
-/-- **The observations given a state record.** On the event that the states up to time `n` are
-`x`, the observations up to time `n` are distributed as independent draws from the emission laws of
-the states `x i`, scaled by the probability `M.init (x 0) * ∏ M.trans (x i) (x (i + 1))` of that
-event. -/
+/-- *The observations given a state record.* On the event that the states up to time {lean}`n` are
+{lean}`x`, the observations up to time {lean}`n` are distributed as independent draws from the
+emission laws of the states $`x(i)`, scaled by the probability
+$`\operatorname{init}_M(x(0)) \cdot \prod_i \operatorname{trans}_M(x(i), x(i + 1))` of that event.
+-/
 theorem jointLaw_restrict_map_obs (n : ℕ) (x : Fin (n + 1) → S) :
     (M.jointLaw.restrict ((fun ω (i : Fin (n + 1)) ↦ (ω i).1) ⁻¹' {x})).map
         (fun ω (i : Fin (n + 1)) ↦ (ω i).2) =
@@ -160,9 +169,9 @@ theorem jointLaw_restrict_map_obs (n : ℕ) (x : Fin (n + 1) → S) :
     exact hbox C fun i ↦ hC i (mem_univ i)
   · simpa using hbox (fun _ ↦ univ) fun _ ↦ MeasurableSet.univ
 
-/-- The probability that the states up to time `n` are `x` and the observations up to time `n` lie
-in a measurable set `B` is the probability of the state record times the probability of `B` under
-the independent emission laws of the states `x i`. -/
+/-- The probability that the states up to time {lean}`n` are {lean}`x` and the observations up to
+time {lean}`n` lie in a measurable set {lean}`B` is the probability of the state record times the
+probability of {lean}`B` under the independent emission laws of the states $`x(i)`. -/
 theorem jointLaw_states_obs_apply (n : ℕ) (x : Fin (n + 1) → S) {B : Set (Fin (n + 1) → Y)}
     (hB : MeasurableSet B) :
     M.jointLaw ((fun ω (i : Fin (n + 1)) ↦ (ω i).1) ⁻¹' {x} ∩
@@ -173,16 +182,16 @@ theorem jointLaw_states_obs_apply (n : ℕ) (x : Fin (n + 1) → S) {B : Set (Fi
   rw [inter_comm, ← Measure.restrict_apply (hO hB), ← Measure.map_apply hO hB,
     jointLaw_restrict_map_obs, smul_apply, smul_eq_mul]
 
-/-- The probability that the states up to time `n` are `x` is
-`M.init (x 0) * ∏ M.trans (x i) (x (i + 1))`. -/
+/-- The probability that the states up to time {lean}`n` are {lean}`x` is
+$`\operatorname{init}_M(x(0)) \cdot \prod_i \operatorname{trans}_M(x(i), x(i + 1))`. -/
 theorem jointLaw_states_apply (n : ℕ) (x : Fin (n + 1) → S) :
     M.jointLaw ((fun ω (i : Fin (n + 1)) ↦ (ω i).1) ⁻¹' {x}) =
       M.init (x 0) * ∏ i : Fin n, M.trans (x i.castSucc) (x i.succ) := by
   simpa using M.jointLaw_states_obs_apply n x MeasurableSet.univ
 
-/-- **The observations are conditionally independent given the states.** The joint law of the
-states and the observations up to time `n` is the law of the states composed with the kernel that
-draws the `i`-th observation from the emission law of the `i`-th state, independently. -/
+/-- *The observations are conditionally independent given the states.* The joint law of the states
+and the observations up to time {lean}`n` is the law of the states composed with the kernel that
+draws the $`i`-th observation from the emission law of the $`i`-th state, independently. -/
 theorem jointLaw_map_prefix (n : ℕ) :
     M.jointLaw.map (fun ω ↦ ((fun i : Fin (n + 1) ↦ (ω i).1), fun i : Fin (n + 1) ↦ (ω i).2)) =
       (M.jointLaw.map fun ω (i : Fin (n + 1)) ↦ (ω i).1) ⊗ₘ M.emitPiKernel (Fin (n + 1)) := by
@@ -207,19 +216,19 @@ theorem jointLaw_map_prefix (n : ℕ) :
   rw [hset, jointLaw_states_obs_apply M n x (measurable_prodMk_left hA), Measure.map_apply hX
     (measurableSet_singleton x), jointLaw_states_apply, mul_comm]
 
-/-- **The conditional law of the observations given the states.** Given the states up to time `n`,
-the observations up to time `n` are independent and the `i`-th has the emission law of the `i`-th
-state. -/
+/-- *The conditional law of the observations given the states.* Given the states up to time
+{lean}`n`, the observations up to time {lean}`n` are independent and the $`i`-th has the emission
+law of the $`i`-th state. -/
 theorem condDistrib_obsRecord_states_ae_eq [StandardBorelSpace Y] [Nonempty Y] (n : ℕ) :
     condDistrib (fun ω (i : Fin (n + 1)) ↦ (ω i).2) (fun ω (i : Fin (n + 1)) ↦ (ω i).1) M.jointLaw
       =ᵐ[M.jointLaw.map fun ω (i : Fin (n + 1)) ↦ (ω i).1] M.emitPiKernel (Fin (n + 1)) :=
   condDistrib_ae_eq_of_measure_eq_compProd (Measurable.aemeasurable (by fun_prop))
     (Measurable.aemeasurable (by fun_prop)) (M.jointLaw_map_prefix n)
 
-/-- **The finite-dimensional densities.** For a σ-finite reference measure, the probability that
-the states up to time `n` are those of the path `x` and the observations up to time `n` lie in a
-measurable set `B` is the integral over `B` of the joint density, with respect to the product of
-the reference measures. -/
+/-- *The finite-dimensional densities.* For a σ-finite reference measure, the probability that the
+states up to time {lean}`n` are those of the path {lean}`x` and the observations up to time
+{lean}`n` lie in a measurable set {lean}`B` is the integral over {lean}`B` of the joint density,
+with respect to the product of the reference measures. -/
 theorem jointLaw_prefix_apply [SigmaFinite M.ref] (n : ℕ) (x : ℕ → S)
     {B : Set (Fin (n + 1) → Y)} (hB : MeasurableSet B) :
     M.jointLaw ((fun ω (i : Fin (n + 1)) ↦ (ω i).1) ⁻¹' {fun i : Fin (n + 1) ↦ x i} ∩
@@ -237,9 +246,9 @@ theorem jointLaw_prefix_apply [SigmaFinite M.ref] (n : ℕ) (x : ℕ → S)
     ← Fin.prod_univ_eq_prod_range (fun t ↦ (M.dens (x t) (w (Fin.clamp t n)) : ℝ≥0∞))]
   simp
 
-/-- The probability that the state at time `n` is `s` and the observations up to time `n` lie in a
-measurable set `B` is the integral over `B` of the forward variable at `s`, with respect to the
-product of the reference measures. -/
+/-- The probability that the state at time {lean}`n` is {lean}`s` and the observations up to time
+{lean}`n` lie in a measurable set {lean}`B` is the integral over {lean}`B` of the forward variable
+at {lean}`s`, with respect to the product of the reference measures. -/
 theorem jointLaw_state_obs_eq_lintegral_forward [SigmaFinite M.ref] (n : ℕ) (s : S)
     {B : Set (Fin (n + 1) → Y)} (hB : MeasurableSet B) :
     M.jointLaw ((fun ω ↦ (ω n).1) ⁻¹' {s} ∩ (fun ω (i : Fin (n + 1)) ↦ (ω i).2) ⁻¹' B) =
@@ -267,9 +276,10 @@ theorem jointLaw_state_obs_eq_lintegral_forward [SigmaFinite M.ref] (n : ℕ) (s
   rw [hset, ← jointLaw_prefix_apply M n _ hB]
   simp [X, O]
 
-/-- **The density of the observations.** For a σ-finite reference measure, the observations up to
-time `n` have density `w ↦ M.likelihood (fun i ↦ w (Fin.clamp i n)) n` with respect to the product
-of the reference measures. -/
+/-- *The density of the observations.* For a σ-finite reference measure, the observations up to time
+{lean}`n` have density
+{lean}`fun (w : Fin (n + 1) → Y) ↦ M.likelihood (fun i ↦ w (Fin.clamp i n)) n` with respect to the
+product of the reference measures. -/
 theorem jointLaw_map_obs [SigmaFinite M.ref] (n : ℕ) :
     M.jointLaw.map (fun ω (i : Fin (n + 1)) ↦ (ω i).2) =
       (Measure.pi fun _ ↦ M.ref).withDensity
@@ -284,8 +294,8 @@ theorem jointLaw_map_obs [SigmaFinite M.ref] (n : ℕ) :
       M.forward (fun i ↦ w (Fin.clamp i n)) n s).aemeasurable]
   exact tsum_congr fun s ↦ by rw [inter_comm, M.jointLaw_state_obs_eq_lintegral_forward n s hB]
 
-/-- The likelihood of the observations up to time `n` is finite for almost every observation record,
-with respect to the product of the reference measures. -/
+/-- The likelihood of the observations up to time {lean}`n` is finite for almost every observation
+record, with respect to the product of the reference measures. -/
 theorem ae_likelihood_lt_top [SigmaFinite M.ref] (n : ℕ) :
     ∀ᵐ w ∂(Measure.pi fun _ ↦ M.ref), M.likelihood (fun i ↦ w (Fin.clamp i n)) n < ∞ := by
   refine ae_lt_top (by fun_prop) ?_

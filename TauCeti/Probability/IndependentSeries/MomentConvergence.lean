@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Probability.IndependentSeries.Reflection
 import TauCeti.Analysis.Normed.Module.Midpoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment convergence of independent symmetric series
 
 For independent sign-symmetric random vectors whose partial sums converge in probability,
-a uniform bound on their positive finite `p`-moment norms implies that the limit belongs
-to `Lᵖ` and that the partial sums converge in `Lᵖ`. This includes exponents below one,
+a uniform bound on their positive finite $`p`-moment norms implies that the limit belongs
+to $`L^p` and that the partial sums converge in $`L^p`. This includes exponents below one,
 and requires neither completeness nor separability of the normed target.
 
-In fact, membership of the limit in `Lᵖ` alone suffices. Reflecting a finite initial segment
-preserves the law of the limit. The resulting copies of its norm to the power `p` are
+In fact, membership of the limit in $`L^p` alone suffices. Reflecting a finite initial segment
+preserves the law of the limit. The resulting copies of its norm to the power $`p` are
 uniformly integrable and control the corresponding powers of the approximation errors.
-Vitali's convergence theorem at exponent one then gives convergence of the `p`-th powers.
+Vitali's convergence theorem at exponent one then gives convergence of the $`p`-th powers.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.tendsto_eLpNorm_partialSum_sub_of_memLp`: convergence in `Lᵖ`
-  when the limit belongs to `Lᵖ`.
-* `ProbabilityTheory.iIndepFun.memLp_and_tendsto_eLpNorm_partialSum_sub_of_bounded`: a
-  uniform bound on the `p`-moment norms of the partial sums gives both conclusions.
+* {forward}`ProbabilityTheory.iIndepFun.tendsto_eLpNorm_partialSum_sub_of_memLp`: convergence in
+  $`L^p` when the limit belongs to $`L^p`.
+* {forward}`ProbabilityTheory.iIndepFun.memLp_and_tendsto_eLpNorm_partialSum_sub_of_bounded`: a
+  uniform bound on the $`p`-moment norms of the partial sums gives both conclusions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 6.4.5.
 -/
 
@@ -46,8 +49,8 @@ variable {Ω E : Type*} [MeasurableSpace Ω]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure Ω} {Z : ℕ → Ω → E} {S : Ω → E} {p : ℝ≥0∞}
 
-/-- The `p`-th powers of the approximation errors of independent symmetric partial sums
-converging in probability to an `Lᵖ` limit are uniformly integrable. -/
+/-- The {lean}`p`-th powers of the approximation errors of independent symmetric partial sums
+converging in probability to an $`L^p` limit are uniformly integrable. -/
 private theorem unifIntegrable_norm_partialSum_sub_rpow
     (hi : iIndepFun Z μ) (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
     (hs : ∀ i, IdentDistrib (fun ω ↦ -Z i ω) (Z i) μ μ)
@@ -83,8 +86,8 @@ private theorem unifIntegrable_norm_partialSum_sub_rpow
     simpa only [midpoint_eq_smul_add, invOf_eq_inv, hmid, norm_neg] using
       TauCeti.norm_midpoint_rpow_le (S ω) (R n ω) ENNReal.toReal_nonneg)
 
-/-- Independent symmetric partial sums converging in probability to an `Lᵖ` random vector
-converge in `Lᵖ`, for every positive finite exponent, including exponents below one. -/
+/-- Independent symmetric partial sums converging in probability to an $`L^p` random vector
+converge in $`L^p`, for every positive finite exponent, including exponents below one. -/
 theorem tendsto_eLpNorm_partialSum_sub_of_memLp
     (hi : iIndepFun Z μ) (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
     (hs : ∀ i, IdentDistrib (fun ω ↦ -Z i ω) (Z i) μ μ)
@@ -118,9 +121,9 @@ theorem tendsto_eLpNorm_partialSum_sub_of_memLp
   simpa only [ENNReal.rpow_rpow_inv hpR.ne', ENNReal.zero_rpow_of_pos (inv_pos.2 hpR)]
     using hLp.ennrpow_const p.toReal⁻¹
 
-/-- **Moment strengthening of Itô–Nisio.** A uniform positive finite moment bound for
+/-- *Moment strengthening of Itô–Nisio.* A uniform positive finite moment bound for
 independent symmetric partial sums converging in probability gives membership of the
-limit in `Lᵖ` and convergence in `Lᵖ`. -/
+limit in $`L^p` and convergence in $`L^p`. -/
 theorem memLp_and_tendsto_eLpNorm_partialSum_sub_of_bounded
     (hi : iIndepFun Z μ) (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
     (hs : ∀ i, IdentDistrib (fun ω ↦ -Z i ω) (Z i) μ μ)

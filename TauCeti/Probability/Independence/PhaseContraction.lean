@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.IdentDistribIndep
 import TauCeti.MeasureTheory.Function.LpSeminorm.PhaseContraction
 
+set_option doc.verso true
+
 /-!
 # Contraction of independent field-symmetric summands
 
@@ -19,7 +21,7 @@ includes deletion of any selection of summands by taking coefficients zero or on
 First, phase changes preserve the norm of the sum: divide the phases by the phase at the
 exceptional coordinate and use independence. If the total norm is finite, reflecting a
 single coordinate recovers its integrability. This permits applying the deterministic
-phase contraction estimate in `Lᵖ`, including the essential supremum endpoint.
+phase contraction estimate in $`L^p`, including the essential supremum endpoint.
 
 ## References
 
@@ -75,10 +77,10 @@ theorem iIndepFun.eLpNorm_sum_smul_eq_of_phase_invariant_except_one
   rw [hfactor, eLpNorm_const_smul, ← ofReal_norm, hu j, ENNReal.ofReal_one, one_mul]
   exact heq.symm
 
-/-- **Contraction with one arbitrary summand.** Independent field-symmetric random vectors,
-except possibly at `j`, satisfy the `Lᵖ` contraction principle with constant one for
-`1 ≤ p ≤ ∞`. Every coefficient, including that at `j`, may have modulus at most `M`.
-No integrability of the summands or their sum is assumed. -/
+/-- *Contraction with one arbitrary summand.* Independent field-symmetric random vectors, except
+possibly at {lean}`j`, satisfy the $`L^p` contraction principle with constant one for
+$`1 \le p \le \infty`. Every coefficient, including that at {lean}`j`, may have modulus at most
+{lean}`M`. No integrability of the summands or their sum is assumed. -/
 theorem iIndepFun.eLpNorm_sum_smul_le_of_phase_invariant_except_one
     {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E]
     (hind : iIndepFun Z μ) (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)
