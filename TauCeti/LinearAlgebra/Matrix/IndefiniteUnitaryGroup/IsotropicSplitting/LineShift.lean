@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
 
+set_option doc.verso true
+
 /-!
 # Line shifts in a unitary unipotent radical
 
@@ -17,10 +19,11 @@ rows. The sign of this shear determines the character factor when exchanging the
 in a Fourier coefficient along the center.
 
 The application to partial means follows the exchange of line shifts in
-`New.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul` in
-[grh-lean, `Lib/SiegelWeil/SingularForms/CentreCoefficients.lean` at `72fead1`][centre].
+[New.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul][CentreCoefficients-524] in
+[grh-lean, {lit}`Lib/SiegelWeil/SingularForms/CentreCoefficients.lean` at {lit}`72fead1`][centre].
 
 [centre]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean
+[CentreCoefficients-524]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean#L524
 -/
 
 public section
@@ -35,7 +38,7 @@ variable {R n n₀ p : Type*} [CommRing R] [StarRing R]
   {A : Matrix n n R} {A₀ : Matrix n₀ n₀ R} (D : IsotropicSplitting A A₀ p)
   [Invertible (2 : R)] {j : Rˣ} (hj : star (j : R) = -j)
 
-/-- For an isotropic core column `u`, the translations with displacement `u * a` and
+/-- For an isotropic core column {lean}`u`, the translations with displacement $`u \cdot a` and
 zero corner form a homomorphism from the additive group of rows to the unitary group. -/
 noncomputable def lineShift {u : Matrix n₀ Unit R} (hu : uᴴ * A₀ * u = 0) :
     Multiplicative (Matrix Unit p R) →* unitaryGroupOf A where
@@ -49,14 +52,15 @@ noncomputable def lineShift {u : Matrix n₀ Unit R} (hu : uᴴ * A₀ * u = 0) 
     rw [unipotent_mul_unipotent]
     simp only [hcross, smul_zero, add_zero, toAdd_mul, Matrix.mul_add]
 
-/-- Read a shift as the unipotent with core displacement `u * a` and zero corner. -/
+/-- Read a shift as the unipotent with core displacement $`u \cdot a` and zero corner. -/
 @[simp] theorem lineShift_apply {u : Matrix n₀ Unit R} (hu : uᴴ * A₀ * u = 0)
     (a : Matrix Unit p R) :
     D.lineShift hj hu (Multiplicative.ofAdd a) = D.unipotent hj (u * a) 0 := (rfl)
 
-/-- Exchanging the shifts by rows `a` on `u` and `b` on `v`, in the order `v, u` to `u, v`,
-introduces the shear by `M - Mᴴ` for `M = -(bᴴ * a)`. The columns are normalized by
-`uᴴ * A₀ * v = 1`, so no scale factor accompanies the row pairing. -/
+/-- Exchanging the shifts by rows {lean}`a` on {lean}`u` and {lean}`b` on {lean}`v`, in the order
+$`v, u` to $`u, v`, introduces the shear by $`M - M^{\mathsf{H}}` for $`M = -(b^{\mathsf{H}} a)`.
+The columns are normalized by {lean}`uᴴ * A₀ * v = 1`, so no scale factor accompanies the row
+pairing. -/
 theorem lineShift_mul_lineShift_eq_shear_mul {u v : Matrix n₀ Unit R}
     (hu : uᴴ * A₀ * u = 0) (hv : vᴴ * A₀ * v = 0) (huv : uᴴ * A₀ * v = 1)
     (a b : Matrix Unit p R) :
@@ -79,9 +83,10 @@ theorem lineShift_mul_lineShift_eq_shear_mul {u v : Matrix n₀ Unit R}
     _ = _ := by
       simp only [D.commutatorElement_unipotent hj, hpair u v huv, hpair v u hvu]
 
-/-- If `f` transforms by `χ` under central shears and is invariant under the shift by `r`,
-then adding `r` to the inner line shift multiplies the value by `χ (-(bᴴ * r))`. In a partial
-mean over `b`, this is the Fourier multiplier when `χ` is the central character. -/
+/-- If {lean}`f` transforms by {lean}`χ` under central shears and is invariant under the shift by
+{lean}`r`, then adding {lean}`r` to the inner line shift multiplies the value by
+{lean}`χ (-(bᴴ * r))`. In a partial mean over {lean}`b`, this is the Fourier multiplier when
+{lean}`χ` is the central character. -/
 theorem apply_lineShift_mul_lineShift_add {u v : Matrix n₀ Unit R}
     (hu : uᴴ * A₀ * u = 0) (hv : vᴴ * A₀ * v = 0) (huv : uᴴ * A₀ * v = 1)
     {𝕜 : Type*} [Mul 𝕜] (f : unitaryGroupOf A → 𝕜) (χ : Matrix p p R → 𝕜)

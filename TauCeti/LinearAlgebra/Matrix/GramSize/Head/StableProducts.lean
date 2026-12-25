@@ -7,38 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GramSize.Near
 public import TauCeti.LinearAlgebra.Matrix.GramSize.StableProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heads give shallow units among the stable products
 
-Let `S` be a size for the split form `J = TauCeti.splitGram ϱ T`, where `T` is invertible, with
-frame vectors `e_b` along the flag `TauCeti.GramSize.splitFrameVec`, let `K` be a set of
-isometries of size `1`, and let `w_p = TauCeti.splitWeylElement j p T` be the Weyl element of the
-first `j` hyperbolic pairs with parameters `p`, and let `Q_j` be the group
-`TauCeti.partialUnitriangularSubgroup ϱ T j`. A point `z` is near at `j` if `ξ z ∈ K` for some
-`ξ ∈ Q_j` (`TauCeti.IsFloorNear`). For a set `C` of close pairs, `𝔡_a(x, y)` is the set
-`TauCeti.stableProducts J e C a x y`.
+Let $`S` be a size for the split form $`J` = {forward_lean}`TauCeti.splitGram ϱ T`, where $`T` is
+invertible, with frame vectors $`e_b` along the flag {name}`TauCeti.GramSize.splitFrameVec`, let
+$`K` be a set of isometries of size $`1`, and let $`w_p` =
+{forward_lean}`TauCeti.splitWeylElement j p T` be the Weyl element of the first $`j` hyperbolic
+pairs with parameters $`p`, and let $`Q_j` be the group
+$`\operatorname{partialUnitriangularSubgroup}(\varrho, T, j)`. A point $`z` is near at $`j` if
+$`\xi z \in K` for some $`\xi \in Q_j` ({name}`TauCeti.IsFloorNear`). For a set $`C` of close pairs,
+$`\mathfrak{d}_a(x, y)` is the set {name}`TauCeti.stableProducts` $`(J, e, C, a, x, y)`.
 
 ## Main results
 
-* `TauCeti.GramSize.IsHead.mem_stableProducts_of_isFloorNear`: if `p`, `q` are heads of length
-  `j` and `x`, `x y`, `w_p⁻¹ x`, `w_q⁻¹ x y` are near at `j`, then for `a < j` every `c` such that
-  multiplication by `c` maps pairs of vectors of size `8ϱ + 7` into `C` lies in `𝔡_a(x, y)`. The
-  proof reads the dual frame vectors at `x` and `x y` with
-  `TauCeti.GramSize.IsHead.lengthLeAt_eStar_of_isFloorNear` (`GramSize/Near.lean`).
-* `TauCeti.GramSize.IsHead.exists_unit_mem_stableProducts_of_isFloorNear`: if moreover for every
-  `i` some unit `c` with `c⁻¹` of size `i + 2` maps pairs of vectors of size `i` into `C`, then
-  for `a < j` the set `𝔡_a(x, y)` contains a unit whose inverse has size `10n`, `n = ϱ + 1`.
+* {forward}`TauCeti.GramSize.IsHead.mem_stableProducts_of_isFloorNear`: if $`p`, $`q` are heads of
+  length $`j` and $`x`, $`x y`, $`w_p^{-1} x`, $`w_q^{-1} x y` are near at $`j`, then for $`a < j`
+  every $`c` such that multiplication by $`c` maps pairs of vectors of size $`8\varrho + 7` into
+  $`C` lies in $`\mathfrak{d}_a(x, y)`. The proof reads the dual frame vectors at $`x` and $`x y`
+  with {name}`TauCeti.GramSize.IsHead.lengthLeAt_eStar_of_isFloorNear`
+  ({module}`TauCeti.LinearAlgebra.Matrix.GramSize.Near`).
+* {forward}`TauCeti.GramSize.IsHead.exists_unit_mem_stableProducts_of_isFloorNear`: if moreover for
+  every $`i` some unit $`c` with $`c^{-1}` of size $`i + 2` maps pairs of vectors of size $`i` into
+  $`C`, then for $`a < j` the set $`\mathfrak{d}_a(x, y)` contains a unit whose inverse has size
+  $`10n`, $`n = \varrho + 1`.
 
 ## Provenance
 
-These statements follow the Lean project grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, file `grh/src/New/Spanning/Frames/Depth.lean`
-(`New.Floors.Gauge.exists_unit_mem_stableProducts_of_isHead`). There the set `K`, the close pairs
+These statements follow the Lean project grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+[grh/src/New/Spanning/Frames/Depth.lean][Depth]
+(the source's lemma on units in the stable products of heads). There the set $`K`, the close pairs
 and the scaling of close pairs come from a gauge of a place datum, the last under the hypothesis
-that the inverse of the level has size `1`; here `K` is an arbitrary set of isometries of size
-`1`, and the scaling of close pairs is a hypothesis.
+that the inverse of the level has size $`1`; here $`K` is an arbitrary set of isometries of size
+$`1`, and the scaling of close pairs is a hypothesis.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Depth]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Depth.lean
 -/
 
 public section
@@ -56,10 +66,11 @@ local notation "⟪" x "⟫" =>
   (((x : unitaryGroupOf (splitGram ϱ T)) : GL (BesselIndex ϱ κ) A) :
     Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) A)
 
-/-- **Over two heads, scaled duals are stable.** Let `T` be invertible, let the elements of `K`
-have size `1`, let `p`, `q` be heads of length `j`, and let `x`, `x y`, `w_p⁻¹ x` and `w_q⁻¹ x y`
-be near at `j`. If multiplication by `c` maps every pair of vectors of size `8ϱ + 7` into the
-close pairs, then `c ∈ 𝔡_a(x, y)` for every `a < j`. -/
+/-- *Over two heads, scaled duals are stable.* Let {lean}`T` be invertible, let the elements of
+{lean}`K` have size $`1`, let {lean}`p`, {lean}`q` be heads of length {lean}`j`, and let {lean}`x`,
+$`x y`, $`w_p^{-1} x` and $`w_q^{-1} x y` be near at {lean}`j`. If multiplication by {lean}`c` maps
+every pair of vectors of size $`8\varrho + 7` into the close pairs, then
+$`c \in \mathfrak{d}_a(x, y)` for every $`a < j`. -/
 theorem IsHead.mem_stableProducts_of_isFloorNear (hT : IsUnit T)
     (hK : ∀ y ∈ K, ⟪y⟫ ∈ S.matsOfSize 1) (hp : S.IsHead j p) (hq : S.IsHead j q)
     {x y : unitaryGroupOf (splitGram ϱ T)} (hx : IsFloorNear K j x)
@@ -78,11 +89,13 @@ theorem IsHead.mem_stableProducts_of_isFloorNear (hT : IsUnit T)
   · rw [star_splitFrameVec_dotProduct_splitGram_mulVec a.is_lt]
     simp
 
-/-- **Heads keep the first frame vectors shallow.** Let `T` be invertible, let the elements of
-`K` have size `1`, let `p`, `q` be heads of length `j`, and let `x`, `x y`, `w_p⁻¹ x` and
-`w_q⁻¹ x y` be near at `j`. If for every `i` some unit `c` with `c⁻¹` of size `i + 2` maps every
-pair of vectors of size `i` into the close pairs, then for `a < j` the set `𝔡_a(x, y)` contains a
-unit whose inverse has size `10 (ϱ + 1)`. -/
+/-- *Heads keep the first frame vectors shallow.* Let {lean}`T` be invertible, let the elements of
+{lean}`K` have size $`1`, let {lean}`p`, {lean}`q` be heads of length {lean}`j`, and let {lean}`x`,
+$`x y`, $`w_p^{-1} x` and $`w_q^{-1} x y` be near at {lean}`j`. If for every $`i` some unit $`c`
+with $`c^{-1}` of size $`i + 2` maps every pair of vectors of size $`i` into the close pairs, then
+for $`a < j` the set $`\mathfrak{d}_a(x, y)` contains a unit whose inverse has size
+$`10 (\varrho + 1)`.
+-/
 theorem IsHead.exists_unit_mem_stableProducts_of_isFloorNear (hT : IsUnit T)
     (hK : ∀ y ∈ K, ⟪y⟫ ∈ S.matsOfSize 1) (hp : S.IsHead j p) (hq : S.IsHead j q)
     {x y : unitaryGroupOf (splitGram ϱ T)} (hx : IsFloorNear K j x)

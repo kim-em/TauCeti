@@ -11,20 +11,22 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso true
+
 /-!
 # Finite hermitian representation and embedding counts
 
-The representation count counts matrices `X` satisfying `Xᴴ * G * X = B`. The embedding count
-additionally requires injectivity of `X.mulVecLin`. These differ for degenerate source forms:
-the zero map can preserve a zero form but is not an embedding of a nonzero module.
+The representation count counts matrices $`X` satisfying $`X^{\mathsf{H}} \cdot G \cdot X = B`. The
+embedding count additionally requires injectivity of {name}`Matrix.mulVecLin` of $`X`. These
+differ for degenerate source forms: the zero map can preserve a zero form but is not an embedding
+of a nonzero module.
 
-The counts use `Nat.card`, which returns zero for an infinite solution set. The solution sets are
-finite for finite index types over a finite coefficient semiring.
-These counts are unchanged by invertible source and target coordinate changes. When `B.mulVecLin`
-is injective, every representation is injective, so the two counts agree. Empty sources have count
-one.
-Over a semiring with the strong rank condition, embeddings into a smaller dimensional target
-have count zero.
+The counts use {name}`Nat.card`, which returns zero for an infinite solution set. The solution sets
+are finite for finite index types over a finite coefficient semiring. These counts are unchanged by
+invertible source and target coordinate changes. When {name}`Matrix.mulVecLin` of $`B` is injective,
+every representation is injective, so the two counts agree. Empty sources have count one. Over a
+semiring with the strong rank condition, embeddings into a smaller dimensional target have count
+zero.
 
 The definitions apply to arbitrary Gram matrices over a commutative star semiring, without a
 hermitian hypothesis. For hermitian matrices they count the form-preserving maps used in local
@@ -38,27 +40,27 @@ namespace Matrix
 
 variable {R m n : Type*} [CommSemiring R] [StarRing R] [Fintype m]
 
-/-- The number of matrices representing the Gram matrix `B` in `G`, counting all
+/-- The number of matrices representing the Gram matrix {lean}`B` in {lean}`G`, counting all
 form-preserving maps, including noninjective ones. The count is zero if there are infinitely many
 solutions. -/
 noncomputable def hermitianRepresentationCount (G : Matrix m m R) (B : Matrix n n R) : ℕ :=
   Nat.card {X : Matrix m n R // Xᴴ * G * X = B}
 
 /-- The number of injective form-preserving maps from the coordinate module with Gram matrix
-`B` to the coordinate module with Gram matrix `G`. The count is zero if there are infinitely many
-such maps. -/
+{lean}`B` to the coordinate module with Gram matrix {lean}`G`. The count is zero if there are
+infinitely many such maps. -/
 noncomputable def hermitianEmbeddingCount [Fintype n]
     (G : Matrix m m R) (B : Matrix n n R) : ℕ :=
   Nat.card {X : Matrix m n R // Xᴴ * G * X = B ∧ Function.Injective X.mulVecLin}
 
-/-- The representation count is `Nat.card` of the Gram equation's solution subtype. -/
+/-- The representation count is {name}`Nat.card` of the Gram equation's solution subtype. -/
 theorem hermitianRepresentationCount_def (G : Matrix m m R) (B : Matrix n n R) :
     hermitianRepresentationCount G B = Nat.card {X : Matrix m n R // Xᴴ * G * X = B} :=
   (rfl)
 
 variable [Fintype n]
 
-/-- The embedding count is `Nat.card` of the solution subtype with injective linear maps. -/
+/-- The embedding count is {name}`Nat.card` of the solution subtype with injective linear maps. -/
 theorem hermitianEmbeddingCount_def (G : Matrix m m R) (B : Matrix n n R) :
     hermitianEmbeddingCount G B =
       Nat.card {X : Matrix m n R // Xᴴ * G * X = B ∧ Function.Injective X.mulVecLin} :=
@@ -109,7 +111,7 @@ theorem mulVecLin_injective_of_conjTranspose_mul_mul_eq (X : Matrix m n R)
   simp only [← hX, mulVecLin_mul, LinearMap.coe_comp] at hB
   exact hB.of_comp
 
-/-- The embedding and representation counts agree if `B.mulVecLin` is injective.
+/-- The embedding and representation counts agree if {lean}`B.mulVecLin` is injective.
 Over a ring this is equivalent to trivial kernel. -/
 theorem hermitianEmbeddingCount_eq_hermitianRepresentationCount
     (G : Matrix m m R) (B : Matrix n n R) (hB : Function.Injective B.mulVecLin) :
@@ -120,7 +122,7 @@ theorem hermitianEmbeddingCount_eq_hermitianRepresentationCount
 
 section Coordinates
 
-/-- Changing source coordinates by `Q` sends a representation `X` to `X * Q`. -/
+/-- Changing source coordinates by {lean}`Q` sends a representation $`X` to $`X \cdot Q`. -/
 def hermitianRepresentationEquivSource [DecidableEq n] (G : Matrix m m R) (B : Matrix n n R)
     (Q : (Matrix n n R)ˣ) :
     {X : Matrix m n R // Xᴴ * G * X = B} ≃
@@ -139,8 +141,8 @@ def hermitianRepresentationEquivSource [DecidableEq n] (G : Matrix m m R) (B : M
       left_inv := fun X ↦ Subtype.ext (by simp [Matrix.mul_assoc])
       right_inv := fun X ↦ Subtype.ext (by simp [Matrix.mul_assoc]) }
 
-/-- Changing target coordinates by `P` sends a representation `X` in `G` to `P⁻¹ * X`
-in `Pᴴ * G * P`. -/
+/-- Changing target coordinates by {lean}`P` sends a representation $`X` in {lean}`G` to
+$`P^{-1} \cdot X` in $`P^{\mathsf{H}} \cdot G \cdot P`. -/
 def hermitianRepresentationEquivTarget [DecidableEq m] (G : Matrix m m R) (B : Matrix n n R)
     (P : (Matrix m m R)ˣ) :
     {X : Matrix m n R // Xᴴ * G * X = B} ≃
@@ -163,7 +165,7 @@ theorem hermitianRepresentationEquivSource_apply_val [DecidableEq n]
     (hermitianRepresentationEquivSource G B Q X).val = X.val * Q.val :=
   (rfl)
 
-/-- The inverse source coordinate change acts by right multiplication by `Q⁻¹`. -/
+/-- The inverse source coordinate change acts by right multiplication by $`Q^{-1}`. -/
 @[simp]
 theorem hermitianRepresentationEquivSource_symm_apply_val [DecidableEq n]
     (G : Matrix m m R) (B : Matrix n n R) (Q : (Matrix n n R)ˣ)
@@ -172,7 +174,7 @@ theorem hermitianRepresentationEquivSource_symm_apply_val [DecidableEq n]
   (rfl)
 
 omit [Fintype n] in
-/-- Target coordinate change acts by left multiplication by `P⁻¹`. -/
+/-- Target coordinate change acts by left multiplication by $`P^{-1}`. -/
 @[simp]
 theorem hermitianRepresentationEquivTarget_apply_val [DecidableEq m]
     (G : Matrix m m R) (B : Matrix n n R) (P : (Matrix m m R)ˣ)
@@ -181,7 +183,7 @@ theorem hermitianRepresentationEquivTarget_apply_val [DecidableEq m]
   (rfl)
 
 omit [Fintype n] in
-/-- The inverse target coordinate change acts by left multiplication by `P`. -/
+/-- The inverse target coordinate change acts by left multiplication by {lean}`P`. -/
 @[simp]
 theorem hermitianRepresentationEquivTarget_symm_apply_val [DecidableEq m]
     (G : Matrix m m R) (B : Matrix n n R) (P : (Matrix m m R)ˣ)
@@ -230,7 +232,7 @@ theorem hermitianEmbeddingEquivSource_apply_val [DecidableEq n]
     (hermitianEmbeddingEquivSource G B Q X).val = X.val * Q.val := by
   simp [hermitianEmbeddingEquivSource, hermitianEmbeddingEquivOfRepresentationEquiv]
 
-/-- The inverse source coordinate change on embeddings multiplies on the right by `Q⁻¹`. -/
+/-- The inverse source coordinate change on embeddings multiplies on the right by $`Q^{-1}`. -/
 @[simp]
 theorem hermitianEmbeddingEquivSource_symm_apply_val [DecidableEq n]
     (G : Matrix m m R) (B : Matrix n n R) (Q : (Matrix n n R)ˣ)
@@ -239,7 +241,7 @@ theorem hermitianEmbeddingEquivSource_symm_apply_val [DecidableEq n]
     ((hermitianEmbeddingEquivSource G B Q).symm X).val = X.val * (Q⁻¹).val := by
   simp [hermitianEmbeddingEquivSource, hermitianEmbeddingEquivOfRepresentationEquiv]
 
-/-- Target coordinate change on embeddings multiplies on the left by `P⁻¹`. -/
+/-- Target coordinate change on embeddings multiplies on the left by $`P^{-1}`. -/
 @[simp]
 theorem hermitianEmbeddingEquivTarget_apply_val [DecidableEq m]
     (G : Matrix m m R) (B : Matrix n n R) (P : (Matrix m m R)ˣ)
@@ -247,7 +249,7 @@ theorem hermitianEmbeddingEquivTarget_apply_val [DecidableEq m]
     (hermitianEmbeddingEquivTarget G B P X).val = (P⁻¹).val * X.val := by
   simp [hermitianEmbeddingEquivTarget, hermitianEmbeddingEquivOfRepresentationEquiv]
 
-/-- The inverse target coordinate change on embeddings multiplies on the left by `P`. -/
+/-- The inverse target coordinate change on embeddings multiplies on the left by {lean}`P`. -/
 @[simp]
 theorem hermitianEmbeddingEquivTarget_symm_apply_val [DecidableEq m]
     (G : Matrix m m R) (B : Matrix n n R) (P : (Matrix m m R)ˣ)

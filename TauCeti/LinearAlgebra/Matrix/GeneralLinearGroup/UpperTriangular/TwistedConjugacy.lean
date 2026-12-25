@@ -33,41 +33,46 @@ set_option doc.verso true
 /-!
 # Twisted conjugacy in pro-$`p` Iwahori double cosets of $`\operatorname{GL}_m`
 
-Let $`K` be a valued field with valuation $`v : \operatorname{Valuation}(K, \Gamma_0)` whose value group is rank one
-(the instance {name}`MulArchimedean` on $`\Gamma_0^\times`) and whose valuation subring $`\mathcal{O}` is compact. Let $`m` be a finite
-linearly ordered index type, and let $`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the
-pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` for $`m` and 𝒪 of $`\operatorname{GL}_m(\mathcal{O})`: the
-integral invertible matrices that are upper unitriangular modulo the maximal ideal.
+Let $`K` be a valued field with valuation $`v : \operatorname{Valuation}(K, \Gamma_0)` whose value
+group is rank one (the instance {name}`MulArchimedean` on $`\Gamma_0^\times`) and whose valuation
+subring $`\mathcal{O}` is compact. Let $`m` be a finite linearly ordered index type, and let
+$`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the pro-$`p` Iwahori subgroup
+{name}`TauCeti.iwahoriOne` for $`m` and 𝒪 of $`\operatorname{GL}_m(\mathcal{O})`: the integral
+invertible matrices that are upper unitriangular modulo the maximal ideal.
 
 Given a surjective ring endomorphism $`\sigma` of $`K` preserving the valuation (including
-$`\sigma = \operatorname{id}_K` and Frobenius automorphisms), and a diagonal element $`t : m \to K^x` whose
-diagonal entries have strictly increasing valuations $`v(t(i)) < v(t(j))` for $`i < j`, every element
-$`g` of the double coset $`I_1 \cdot \operatorname{diag}(t) \cdot I_1` is $`\sigma`-conjugate by an
-element of $`I_1` to $`\operatorname{diag}(t \cdot d)` for some diagonal $`d` with
-$`\operatorname{diag}(d) \in I_1`:
+$`\sigma = \operatorname{id}_K` and Frobenius automorphisms), and a diagonal element
+$`t : m \to K^x` whose diagonal entries have strictly increasing valuations $`v(t(i)) < v(t(j))` for
+$`i < j`, every element $`g` of the double coset $`I_1 \cdot \operatorname{diag}(t) \cdot I_1` is
+$`\sigma`-conjugate by an element of $`I_1` to $`\operatorname{diag}(t \cdot d)` for some diagonal
+$`d` with $`\operatorname{diag}(d) \in I_1`:
 
 $`k^{-1} \cdot g \cdot \sigma(k) = \operatorname{diag}(t \cdot d)`.
 
 ## Method of proof
 
-Writing $`X k := \operatorname{diag}(t)^{-1} \cdot (k^{-1} \cdot g \cdot \sigma(k))` and $`H j := \operatorname{diag}(t)^{-j} I_1 \operatorname{diag}(t)^{j}`, the proof
-proceeds by successive approximation:
+Writing $`X k := \operatorname{diag}(t)^{-1} \cdot (k^{-1} \cdot g \cdot \sigma(k))` and
+$`H j := \operatorname{diag}(t)^{-j} I_1 \operatorname{diag}(t)^{j}`, the proof proceeds by
+successive approximation:
 
 * Starting from $`g = k_0 \cdot \operatorname{diag}(t) \cdot k_1` with $`k_0, k_1 \in I_1`, we have
   $`X k_0 \in H 0`.
 * Using the Iwahori factorization $`I_1 = U_1 \cdot L_1` from
-  {name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.IwasawaBruhat")}`TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular`, upper-triangular
-  elements of $`I_1`
-  stay in $`H j` for all $`j \ge 0` while lower-triangular elements of $`I_1` are contracted into
-  $`H(-1)` by $`\operatorname{diag}(t)^{-1} (\cdot) \operatorname{diag}(t)`. This widens the range $`[0, b]` to $`[0, b + 1]`.
-* Multiplying $`k` on the right by $`\operatorname{diag}(t) \cdot X k \cdot \operatorname{diag}(t)^{-1} \in I_1` shifts the range $`[-a, b + 1]`
-  down to $`[-(a + 1), b]`.
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.IwasawaBruhat")}`TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular`,
+  upper-triangular elements of $`I_1` stay in $`H j` for all $`j \ge 0` while lower-triangular
+  elements of $`I_1` are contracted into $`H(-1)` by
+  $`\operatorname{diag}(t)^{-1} (\cdot) \operatorname{diag}(t)`. This widens the range $`[0, b]` to
+  $`[0, b + 1]`.
+* Multiplying $`k` on the right by
+  $`\operatorname{diag}(t) \cdot X k \cdot \operatorname{diag}(t)^{-1} \in I_1` shifts the range
+  $`[-a, b + 1]` down to $`[-(a + 1), b]`.
 * Thus for every $`a, b : \mathbb{N}` there exists $`k \in I_1` with $`X k \in H j` for all
   $`-a \le j \le b`.
 * Since $`I_1` is open (hence closed) and compact in $`\operatorname{GL}_m(K)`, a cluster point
   $`k \in I_1` satisfies $`X k \in H j` for every $`j : \mathbb{Z}`.
-* By $`\Gamma_0^\times` being {name}`MulArchimedean` and strict monotonicity of $`i \mapsto v(t(i))`, the intersection
-  $`\bigcap j : \mathbb{Z}, H j` consists solely of diagonal matrices in $`I_1`.
+* By $`\Gamma_0^\times` being {name}`MulArchimedean` and strict monotonicity of
+  $`i \mapsto v(t(i))`, the intersection $`\bigcap j : \mathbb{Z}, H j` consists solely of diagonal
+  matrices in $`I_1`.
 
 ## Main results
 
@@ -81,8 +86,9 @@ proceeds by successive approximation:
   affine flag varieties*, Compositio Math. 146 (2010), Theorem 1.1.5.
 * The proof route follows [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0),
   [grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)
-  (`New.exists_inv_mul_mul_map_eq_diagGL_mul`); the formalization here is independent and works for
-  arbitrary finite linearly ordered index types and rank-one valued fields.
+  (its lemma that a twisted conjugate has the form diagonal times a factor); the formalization here
+  is independent and works for arbitrary finite linearly ordered index types and rank-one valued
+  fields.
 -/
 
 public section
@@ -106,7 +112,8 @@ private abbrev I1 (K : Type*) [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupW
 private abbrev conjI1 (t : m → Kˣ) (j : ℤ) : Subgroup (GL m K) :=
   (I1 K m).comap (MulAut.conj (GeneralLinearGroup.diagonal t) ^ j).toMonoidHom
 
-/-- The shifted twisted conjugate $`\operatorname{diag}(t)^{-1} \cdot (k^{-1} \cdot g \cdot \sigma(k))`. -/
+/-- The shifted twisted conjugate
+$`\operatorname{diag}(t)^{-1} \cdot (k^{-1} \cdot g \cdot \sigma(k))`. -/
 private abbrev twistedConj (t : m → Kˣ) (g : GL m K) (σ : K →+* K) (k : I1 K m) : GL m K :=
   (GeneralLinearGroup.diagonal t)⁻¹ * ((k : GL m K)⁻¹ * g * GeneralLinearGroup.map σ (k : GL m K))
 

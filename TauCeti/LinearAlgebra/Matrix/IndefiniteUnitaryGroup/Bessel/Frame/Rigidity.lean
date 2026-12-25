@@ -8,18 +8,23 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Rigidity of a column of a Bessel frame
 
-For the split form with middle block `diag(1, -N)`, with `N ≠ 0` and a star-preserving embedding
-of the coefficient ring in `ℂ`, a frame column with unchanged frame pairings and self-pairing can
-differ from the original only in the first isotropic block. The frame pairings determine the dual
-and `z` coordinates, and the self-pairing then forces the positive middle coordinates to vanish.
+For the split form with middle block $`\operatorname{diag}(1, -N)`, with $`N \ne 0` and a
+star-preserving embedding of the coefficient ring in $`\mathbb{C}`, a frame column with unchanged
+frame pairings and self-pairing can differ from the original only in the first isotropic block. The
+frame pairings determine the dual and $`z` coordinates, and the self-pairing then forces the
+positive middle coordinates to vanish.
 
-The rigidity step is `New.Filling.frameImage_inr_eq_of_frameProducts_eq` in
-`grh/src/New/Spanning/Unfolding/Packing.lean` of [lsernau/grh-lean][packing].
+The rigidity step is the source's rigidity lemma in
+[grh/src/New/Spanning/Unfolding/Packing.lean][Packing] of [lsernau/grh-lean][packing].
 
 [packing]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/Packing.lean
+
+[Packing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Packing.lean
 -/
 
 public section
@@ -29,8 +34,8 @@ open scoped ComplexOrder
 
 namespace Matrix
 
-/-- Only the dual and `z` coordinates contribute to pairing a column on the left with the
-standard frame, even when `N` is not self-adjoint. -/
+/-- Only the dual and $`z` coordinates contribute to pairing a column on the left with the
+standard frame, even when {lean}`N` is not self-adjoint. -/
 private theorem conjTranspose_mul_splitGram_apply_besselFrame_eq_zero
     {R κ ν : Type*} [NonAssocSemiring R] [Neg R] [StarAddMonoid R] [Fintype κ] [DecidableEq κ]
     {n : ℕ} {N : R} (d : Matrix (BesselIndex n κ) ν R) (j : ν)
@@ -42,10 +47,10 @@ private theorem conjTranspose_mul_splitGram_apply_besselFrame_eq_zero
     rw [besselFrame_castSucc, mul_apply_eq_vecMul, vecMul_splitGram_apply_inl]
     simp [hdual]
 
-/-- Over a ring admitting a star-preserving embedding in `ℂ`, a frame column with the same
-pairings with the frame and the same self-pairing as the identity column agrees with it outside
-the first isotropic block. The coefficient `N` in the middle block `diag(1, -N)` must be nonzero
-to detect the `z` coordinate. -/
+/-- Over a ring admitting a star-preserving embedding in $`\mathbb{C}`, a frame column with the same
+pairings with the frame and the same self-pairing as the identity column agrees with it outside the
+first isotropic block. The coefficient {lean}`N` in the middle block $`\operatorname{diag}(1, -N)`
+must be nonzero to detect the $`z` coordinate. -/
 theorem apply_inr_besselFrame_eq_one_of_frameGram_col_eq_frameGram_one
     {R κ : Type*} [Ring R] [Star R] [Fintype κ] [DecidableEq κ] {n : ℕ} {N : R}
     (g : Matrix (BesselIndex n κ) (BesselIndex n κ) R) (hN : N ≠ 0)

@@ -17,64 +17,70 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.LinearAlgebra.Matrix.Nilpotent.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of nilpotent endomorphisms under conjugation
 
-Let `κ` be a field with `q` elements and `V` a `κ`-vector space of dimension `n`. A nilpotent
-endomorphism `f` of `V` makes `V` a module `Module.AEval' f` over `κ[X]` on which `X` acts
-nilpotently, that is a module of length `n` over the power series ring `κ⟦t⟧`; conversely a
-`κ⟦t⟧`-module of length `n` is an `n`-dimensional `κ`-space on which `t` acts nilpotently. Two
-nilpotent endomorphisms give isomorphic modules exactly when they are conjugate, and the
-automorphisms of `Module.AEval' f` are the invertible endomorphisms commuting with `f`
-(`Module.AEval'.orbitRel_iff_nonempty_linearEquiv`, `Module.AEval'.stabilizerMulEquiv`). So the
-groupoid of `κ⟦t⟧`-modules of length `n` is the action groupoid of `GL(V)` acting by conjugation on
-the nilpotent endomorphisms of `V`, and its mass `∑_{[M]} 1 / |Aut M|` is the orbit mass of that
-action (`TauCeti.nilpotentMass`, `TauCeti.nilpotentMass_eq_finsum_inv_natCard_linearEquiv`).
+Let $`\kappa` be a field with $`q` elements and $`V` a $`\kappa`-vector space of dimension $`n`. A
+nilpotent endomorphism $`f` of $`V` makes $`V` a module `Module.AEval' f` over $`\kappa[X]` on which
+$`X` acts nilpotently, that is a module of length $`n` over the power series ring `κ⟦t⟧`; conversely
+a `κ⟦t⟧`-module of length $`n` is an $`n`-dimensional $`\kappa`-space on which $`t` acts
+nilpotently. Two nilpotent endomorphisms give isomorphic modules exactly when they are conjugate,
+and the automorphisms of `Module.AEval' f` are the invertible endomorphisms commuting with $`f`
+({name}`Module.AEval'.orbitRel_iff_nonempty_linearEquiv`, {name}`Module.AEval'.stabilizerMulEquiv`).
+So the groupoid of `κ⟦t⟧`-modules of length $`n` is the action groupoid of $`\operatorname{GL}(V)`
+acting by conjugation on the nilpotent endomorphisms of $`V`, and its mass
+$`\sum_{[M]} 1 / |\operatorname{Aut} M|` is the orbit mass of that action
+({forward}`TauCeti.nilpotentMass`,
+{forward}`TauCeti.nilpotentMass_eq_finsum_inv_natCard_linearEquiv`).
 
 By the class formula the mass is `|Nil(V)| / |GL(V)|`, and the Fine–Herstein count
-`|Nil(V)| = q ^ (n (n - 1))` (`TauCeti.natCard_isNilpotent_end`) evaluates it as
+`|Nil(V)| = q ^ (n (n - 1))` ({name}`TauCeti.natCard_isNilpotent_end`) evaluates it as
 
 `mₙ = ∑_{[M]} 1 / |Aut M| = q ^ (n (n - 1)) / |GLₙ(κ)| = q⁻ⁿ / (q⁻¹; q⁻¹)ₙ`,
 
 using `|GLₙ(κ)| = q ^ (n²) (q⁻¹; q⁻¹)ₙ`. Euler's expansion of the reciprocal of an infinite
-q-Pochhammer product (`TauCeti.hasSum_inv_tprod_one_sub_mul_pow`) then sums the masses of all
+q-Pochhammer product ({name}`TauCeti.hasSum_inv_tprod_one_sub_mul_pow`) then sums the masses of all
 lengths:
 
-`∑_{n ≥ 0} mₙ sⁿ = ∏_{i ≥ 1} (1 - q⁻ⁱ s)⁻¹` for `|s| < q`.
+$`\sum_{n \ge 0} m_n s^n = \prod_{i \ge 1} (1 - q^{-i} s)^{-1}` for $`|s| < q`.
 
-For a smooth curve `X` over `𝔽_q` and a closed point `x` of degree `d`, the completed local ring is
-`κ(x)⟦t⟧` with `|κ(x)| = q ^ d`, and a torsion sheaf of length `n` supported at `x` has degree
-`d n`. The torsion sheaves supported at `x` therefore have the mass series
-`∑_{n ≥ 0} mₙ(κ(x)) s^{d n} = ∏_{i ≥ 1} (1 - (q⁻ⁱ s)^d)⁻¹`
-(`TauCeti.hasSum_nilpotentMass_mul_pow_mul`), whose `i`-th factor is the Euler factor at `x` of
-the zeta function `Z_X` evaluated at `q⁻ⁱ s`. The product of these series over the closed points of
-`X` is the mass series `∑_l vol(Coh_{0,l}) s^l = ∏_{i ≥ 1} Z_X(q⁻ⁱ s)` of the torsion sheaves on `X`
-(Schiffmann, Theorem 4.1).
+For a smooth curve $`X` over $`\mathbb{F}_q` and a closed point $`x` of degree $`d`, the completed
+local ring is `κ(x)⟦t⟧` with $`|\kappa(x)| = q^d`, and a torsion sheaf of length $`n` supported at
+$`x` has degree `d n`. The torsion sheaves supported at $`x` therefore have the mass series
+$`\sum_{n \ge 0} m_n(\kappa(x)) s^{d n} = \prod_{i \ge 1} (1 - (q^{-i} s)^d)^{-1}`
+({forward}`TauCeti.hasSum_nilpotentMass_mul_pow_mul`), whose $`i`-th factor is the Euler factor at
+$`x` of the zeta function $`Z_X` evaluated at $`q^{-i} s`. The product of these series over the
+closed points of $`X` is the mass series `∑_l vol(Coh_{0,l}) s^l = ∏_{i ≥ 1} Z_X(q⁻ⁱ s)` of the
+torsion sheaves on $`X` (Schiffmann, Theorem 4.1).
 
 ## Main definitions
 
 * `TauCeti.nilpotentMass K V`: the mass `∑ 1 / |C(f)|` of the conjugacy classes of nilpotent
-  endomorphisms `f` of `V`, where `C(f)` is the centralizer of `f` in `GL(V)`.
+  endomorphisms $`f` of $`V`, where $`C(f)` is the centralizer of $`f` in $`\operatorname{GL}(V)`.
 
 ## Main results
 
-* `TauCeti.nilpotentMass_eq_finsum_inv_natCard_linearEquiv`: the mass is
+* {forward}`TauCeti.nilpotentMass_eq_finsum_inv_natCard_linearEquiv`: the mass is
   `∑ 1 / |Aut_{K[X]} (AEval' f)|` over the isomorphism classes of the modules `AEval' f`.
-* `TauCeti.orbitRel_nilpotentSubMulAction_iff`: two nilpotent endomorphisms are conjugate exactly
-  when their `K[X]`-modules are isomorphic.
-* `TauCeti.nilpotentMass_eq`: `mₙ = q ^ (n (n - 1)) / |GLₙ(K)|`.
-* `TauCeti.nilpotentMass_eq_qPochhammer`: `mₙ = q⁻ⁿ / (q⁻¹; q⁻¹)ₙ`.
-* `TauCeti.hasSum_nilpotentMass_mul_pow`: `∑_{n ≥ 0} mₙ sⁿ = ∏_{i ≥ 1} (1 - q⁻ⁱ s)⁻¹`.
-* `TauCeti.hasSum_nilpotentMass_mul_pow_mul`: the mass series of torsion sheaves supported at a
-  point of degree `d`.
+* {forward}`TauCeti.orbitRel_nilpotentSubMulAction_iff`: two nilpotent endomorphisms are conjugate
+  exactly when their $`K[X]`-modules are isomorphic.
+* {forward}`TauCeti.nilpotentMass_eq`: $`m_n = q^{n (n - 1)} / |\operatorname{GL}_n(K)|`.
+* {forward}`TauCeti.nilpotentMass_eq_qPochhammer`: `mₙ = q⁻ⁿ / (q⁻¹; q⁻¹)ₙ`.
+* {forward}`TauCeti.hasSum_nilpotentMass_mul_pow`:
+  $`\sum_{n \ge 0} m_n s^n = \prod_{i \ge 1} (1 - q^{-i} s)^{-1}`.
+* {forward}`TauCeti.hasSum_nilpotentMass_mul_pow_mul`: the mass series of torsion sheaves supported
+  at a point of degree $`d`.
 
 ## References
 
 * O. Schiffmann, *Indecomposable vector bundles and stable Higgs bundles over smooth projective
-  curves*, Ann. of Math. **183** (2016), 297–362, §4.2, Theorem 4.1, and Appendix A.
-* N. J. Fine and I. N. Herstein, *The probability that a matrix be nilpotent*, Illinois J. Math.
-  **2** (1958), 499–504.
+  curves*, Ann. of Math. *183* (2016), 297–362, §4.2, Theorem 4.1, and Appendix A.
+* N. J. Fine and I. N. Herstein, _The probability that a matrix be nilpotent_, Illinois J. Math.
+  *2* (1958), 499–504.
 -/
 
 public section
@@ -87,12 +93,13 @@ section Mass
 
 variable (K V : Type*) [CommSemiring K] [AddCommMonoid V] [Module K V]
 
-/-- **The mass of nilpotent endomorphisms**: the orbit mass `∑ 1 / |C(f)|` of the conjugation
-action of `GL(V)` on the nilpotent endomorphisms of `V`, the sum running over the conjugacy
-classes and `C(f)` being the centralizer of `f` in `GL(V)`. It is the mass of the groupoid of the
-`K[X]`-modules `AEval' f` with `f` nilpotent
-(`TauCeti.nilpotentMass_eq_finsum_inv_natCard_linearEquiv`); for a field `K` and a
-finite-dimensional `V` these are the torsion modules over `K⟦t⟧` with underlying space `V`. -/
+/-- *The mass of nilpotent endomorphisms*: the orbit mass `∑ 1 / |C(f)|` of the conjugation action
+of $`\operatorname{GL}(V)` on the nilpotent endomorphisms of {lean}`V`, the sum running over the
+conjugacy classes and $`C(f)` being the centralizer of $`f` in $`\operatorname{GL}(V)`. It is the
+mass of the groupoid of the $`K[X]`-modules `AEval' f` with $`f` nilpotent
+({forward}`TauCeti.nilpotentMass_eq_finsum_inv_natCard_linearEquiv`); for a field {lean}`K` and a
+finite-dimensional {lean}`V` these are the torsion modules over `K⟦t⟧` with underlying space
+{lean}`V`. -/
 noncomputable def nilpotentMass : ℚ :=
   orbitMass (ConjAct (Module.End K V)ˣ) (nilpotentSubMulAction (Module.End K V))
 
@@ -101,10 +108,10 @@ theorem nilpotentMass_def :
       orbitMass (ConjAct (Module.End K V)ˣ) (nilpotentSubMulAction (Module.End K V)) :=
   (rfl)
 
-/-- **The nilpotent mass as a mass of torsion modules.** The mass of the nilpotent endomorphisms
-of `V` is `∑ 1 / |Aut_{K[X]} (AEval' f)|`, the sum running over the conjugacy classes of nilpotent
-endomorphisms `f`, that is over the isomorphism classes of the `K[X]`-modules `AEval' f`
-(`Module.AEval'.orbitRel_iff_nonempty_linearEquiv`). -/
+/-- *The nilpotent mass as a mass of torsion modules.* The mass of the nilpotent endomorphisms of
+{lean}`V` is `∑ 1 / |Aut_{K[X]} (AEval' f)|`, the sum running over the conjugacy classes of
+nilpotent endomorphisms $`f`, that is over the isomorphism classes of the $`K[X]`-modules `AEval' f`
+({name}`Module.AEval'.orbitRel_iff_nonempty_linearEquiv`). -/
 theorem nilpotentMass_eq_finsum_inv_natCard_linearEquiv :
     nilpotentMass K V =
       ∑ᶠ ω : orbitRel.Quotient (ConjAct (Module.End K V)ˣ)
@@ -118,9 +125,9 @@ theorem nilpotentMass_eq_finsum_inv_natCard_linearEquiv :
   rw [Nat.card_congr (AEval'.stabilizerMulEquiv _).toEquiv]
 
 variable {K V} in
-/-- **Conjugate nilpotent endomorphisms are isomorphic torsion modules.** Two nilpotent
-endomorphisms lie in the same orbit of `GL(V)` exactly when their `K[X]`-modules are
-isomorphic. -/
+/-- *Conjugate nilpotent endomorphisms are isomorphic torsion modules.* Two nilpotent endomorphisms
+lie in the same orbit of $`\operatorname{GL}(V)` exactly when their $`K[X]`-modules are isomorphic.
+-/
 theorem orbitRel_nilpotentSubMulAction_iff {f g : nilpotentSubMulAction (Module.End K V)} :
     orbitRel (ConjAct (Module.End K V)ˣ) (nilpotentSubMulAction (Module.End K V)) f g ↔
       Nonempty (AEval' (f : Module.End K V) ≃ₗ[K[X]] AEval' (g : Module.End K V)) := by
@@ -133,8 +140,8 @@ section FiniteField
 
 variable (K V : Type*) [Field K] [AddCommGroup V] [Module K V] [Finite K] [FiniteDimensional K V]
 
-/-- **The nilpotent mass.** Over a field with `q` elements, the mass of the nilpotent
-endomorphisms of an `n`-dimensional space is `q ^ (n (n - 1)) / |GLₙ(K)|`. -/
+/-- *The nilpotent mass.* Over a field with $`q` elements, the mass of the nilpotent
+endomorphisms of an $`n`-dimensional space is $`q^{n (n - 1)} / |\operatorname{GL}_n(K)|`. -/
 theorem nilpotentMass_eq :
     nilpotentMass K V =
       (Nat.card K : ℚ) ^ (finrank K V * (finrank K V - 1)) /
@@ -158,8 +165,8 @@ theorem nilpotentMass_eq :
   rw [nilpotentMass_def, eq_div_iff (Nat.cast_ne_zero.2 Nat.card_pos.ne'), mul_comm]
   exact_mod_cast hcard
 
-/-- **The nilpotent mass as a q-Pochhammer quotient.** Over a field with `q` elements, the mass
-of the nilpotent endomorphisms of an `n`-dimensional space is `q⁻ⁿ / (q⁻¹; q⁻¹)ₙ`. -/
+/-- *The nilpotent mass as a q-Pochhammer quotient.* Over a field with $`q` elements, the mass
+of the nilpotent endomorphisms of an $`n`-dimensional space is `q⁻ⁿ / (q⁻¹; q⁻¹)ₙ`. -/
 theorem nilpotentMass_eq_qPochhammer :
     nilpotentMass K V =
       (Nat.card K : ℚ)⁻¹ ^ finrank K V /
@@ -189,10 +196,10 @@ section Series
 
 variable (K : Type*) [Field K] [Finite K] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **The generating series of nilpotent masses.** Over a field with `q` elements, for `|s| < q`,
-the masses `mₙ` of the nilpotent endomorphisms of `Kⁿ` satisfy
-`∑_{n ≥ 0} mₙ sⁿ = ∏_{i ≥ 1} (1 - q⁻ⁱ s)⁻¹`. This is Euler's expansion of the reciprocal of the
-infinite q-Pochhammer product `(q⁻¹ s; q⁻¹)_∞`. -/
+/-- *The generating series of nilpotent masses.* Over a field with $`q` elements, for $`|s| < q`,
+the masses $`m_n` of the nilpotent endomorphisms of $`K^n` satisfy
+$`\sum_{n \ge 0} m_n s^n = \prod_{i \ge 1} (1 - q^{-i} s)^{-1}`. This is Euler's expansion of the
+reciprocal of the infinite q-Pochhammer product `(q⁻¹ s; q⁻¹)_∞`. -/
 theorem hasSum_nilpotentMass_mul_pow {s : 𝕜} (hs : ‖s‖ < Nat.card K) :
     HasSum (fun n : ℕ ↦ (nilpotentMass K (Fin n → K) : 𝕜) * s ^ n)
       (∏' i : ℕ, (1 - (Nat.card K : 𝕜)⁻¹ ^ (i + 1) * s))⁻¹ := by
@@ -212,12 +219,12 @@ theorem hasSum_nilpotentMass_mul_pow {s : 𝕜} (hs : ‖s‖ < Nat.card K) :
   · congr 1
     exact tprod_congr fun i ↦ by ring
 
-/-- **The local factor of torsion masses at a point of degree `d`.** If `K` has `q ^ d`
-elements, then for `|s| < q`,
-`∑_{n ≥ 0} mₙ s^{d n} = ∏_{i ≥ 1} (1 - (q⁻ⁱ s)^d)⁻¹`. For a closed point `x` of degree `d` of a
-curve over `𝔽_q` with residue field `K`, a torsion sheaf of length `n` at `x` has degree `d n`,
-and each factor `(1 - (q⁻ⁱ s)^d)⁻¹` is the Euler factor at `x` of the zeta function of the curve
-evaluated at `q⁻ⁱ s`. -/
+/-- *The local factor of torsion masses at a point of degree {lean}`d`.* If {lean}`K` has $`q^d`
+elements, then for $`|s| < q`,
+$`\sum_{n \ge 0} m_n s^{d n} = \prod_{i \ge 1} (1 - (q^{-i} s)^d)^{-1}`. For a closed point $`x` of
+degree {lean}`d` of a curve over $`\mathbb{F}_q` with residue field {lean}`K`, a torsion sheaf of
+length $`n` at $`x` has degree `d n`, and each factor $`(1 - (q^{-i} s)^d)^{-1}` is the Euler factor
+at $`x` of the zeta function of the curve evaluated at $`q^{-i} s`. -/
 theorem hasSum_nilpotentMass_mul_pow_mul {q d : ℕ} (hK : Nat.card K = q ^ d) {s : 𝕜}
     (hs : ‖s‖ < q) :
     HasSum (fun n : ℕ ↦ (nilpotentMass K (Fin n → K) : 𝕜) * s ^ (d * n))

@@ -12,69 +12,100 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker product of a finite family of matrices
 
-This file defines `Matrix.kroneckerPi`, the Kronecker product of a finite family of matrices
-`A : ∀ s : S, Matrix (a s) (b s) R`, with entries `(β, α) ↦ ∏ s, A s (β s) (α s)`, and records
-its compatibility with matrix multiplication, action and pairings on pure coordinate tensors,
-the identity matrix, entrywise homomorphisms, transpose, conjugate transpose, single-factor
-coordinate updates and slicing, and the binary Kronecker product `⊗ₖ`.
+This file defines {forward}`Matrix.kroneckerPi`, the Kronecker product of a finite family of
+matrices $`A : \forall s : S, \operatorname{Matrix}(a(s), b(s), R)`, with entries
+$`(\beta, \alpha) \mapsto \prod_s A(s, \beta(s), \alpha(s))`, and records its compatibility with
+matrix multiplication, action and pairings on pure coordinate tensors, the identity matrix,
+entrywise homomorphisms, transpose, conjugate transpose, single-factor coordinate updates and
+slicing, and the binary Kronecker product $`\otimes_k`.
 
 ## Main definitions
 
-* `Matrix.kroneckerPi`: the Kronecker product of a finite family of matrices indexed by `S`.
+* {forward}`Matrix.kroneckerPi`: the Kronecker product of a finite family of matrices indexed by
+  $`S`.
 
 ## Main results
 
-* `Matrix.kroneckerPi_apply`: entry formula for `Matrix.kroneckerPi`.
-* `Matrix.kroneckerPi_mul`: `kroneckerPi` preserves matrix multiplication.
-* `Matrix.kroneckerPi_mulVec_prod`: `kroneckerPi` acts factorwise on pure coordinate tensors.
-* `Matrix.prod_dotProduct_kroneckerPi_mulVec_prod`: the corresponding pairing factors.
-* `Matrix.kroneckerPi_one`: `kroneckerPi` of identity matrices is the identity matrix.
-* `Matrix.kroneckerPi_diagonal`: `kroneckerPi` of diagonal matrices is diagonal.
-* `Matrix.trace_kroneckerPi`: the trace of `kroneckerPi` is the product of the factor traces.
-* `Matrix.kroneckerPi_smul`: scalar multiples pull out of `kroneckerPi` as the product of the
-  scalars.
-* `Matrix.map_kroneckerPi`: entrywise monoid homomorphisms push inside `kroneckerPi`.
-* `Matrix.transpose_kroneckerPi`: transpose pushes inside `kroneckerPi`.
-* `Matrix.conjTranspose_kroneckerPi`: conjugate transpose pushes inside `kroneckerPi`.
-* `Matrix.conjTranspose_kroneckerPi_mul_mul` and
-  `Matrix.star_dotProduct_kroneckerPi_mulVec_of_conjTranspose_mul_mul`: sesquilinear triple
-  products and Hermitian-form preservation factor coordinatewise through `kroneckerPi`.
-* `Matrix.kroneckerPi_submatrix`: taking a submatrix of each factor commutes with `kroneckerPi`.
-* `Matrix.kroneckerPi_unique`: over a `Unique` index type, `kroneckerPi A` is the submatrix of
-  `A default` along `Equiv.piUnique`.
-* `Matrix.reindex_kroneckerPi`: reindexing `kroneckerPi` along `Equiv.piCongrRight` pushes
-  inside `kroneckerPi`.
-* `Matrix.mul_kroneckerPi_update_one_apply`, `Matrix.kroneckerPi_update_one_mul_apply`,
-  `Matrix.mul_kroneckerPi_update_one_eq_slice_mul_apply`,
-  `Matrix.kroneckerPi_update_one_mul_eq_mul_slice_apply`,
-  `Matrix.mul_kroneckerPi_update_one_eq_iff_slice`, `Matrix.exists_kroneckerPi_ne_zero`, and
-  `Matrix.exists_eq_smul_kroneckerPi_of_slice`: right/left multiplication and intertwining by
-  a single-factor `kroneckerPi` equal to `1` away from `s₀` act entrywise and slicewise along the
-  `s₀`-th coordinate, and over a commutative group with zero `[CommGroupWithZero R]` a matrix whose
-  coordinate slices are scalar multiples of factors `B s` is a scalar multiple of `kroneckerPi B`.
-* `Matrix.reindex_kroneckerPi_finTwo`: reindexing a two-factor `kroneckerPi` by `piFinTwoEquiv`
-  recovers the binary Kronecker product `A 0 ⊗ₖ A 1`.
-* `Matrix.kroneckerPi_mulVec_comp_funUnique` and
-  `Matrix.star_comp_funUnique_dotProduct_kroneckerPi_mulVec_comp_funUnique`: over a `Unique`
-  index type, `kroneckerPi A` acts and pairs as the single factor `A default`.
-* `PiTensorProduct.toMatrix_map`: in the product bases, the matrix of a tensor product of linear
-  maps is the `kroneckerPi` of their matrices.
+* {forward}`Matrix.kroneckerPi_apply`: entry formula for {forward}`Matrix.kroneckerPi`.
+* {forward}`Matrix.kroneckerPi_mul`: {forward (full := Matrix.kroneckerPi)}`kroneckerPi` preserves
+  matrix multiplication.
+* {forward}`Matrix.kroneckerPi_mulVec_prod`: {forward (full := Matrix.kroneckerPi)}`kroneckerPi`
+  acts factorwise on pure coordinate tensors.
+* {forward}`Matrix.prod_dotProduct_kroneckerPi_mulVec_prod`: the corresponding pairing factors.
+* {forward}`Matrix.kroneckerPi_one`: {forward (full := Matrix.kroneckerPi)}`kroneckerPi` of identity
+  matrices is the identity matrix.
+* {forward}`Matrix.kroneckerPi_diagonal`: {forward (full := Matrix.kroneckerPi)}`kroneckerPi` of
+  diagonal matrices is diagonal.
+* {forward}`Matrix.trace_kroneckerPi`: the trace of
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi` is the product of the factor traces.
+* {forward}`Matrix.kroneckerPi_smul`: scalar multiples pull out of
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi` as the product of the scalars.
+* {forward}`Matrix.map_kroneckerPi`: entrywise monoid homomorphisms push inside
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi`.
+* {forward}`Matrix.transpose_kroneckerPi`: transpose pushes inside
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi`.
+* {forward}`Matrix.conjTranspose_kroneckerPi`: conjugate transpose pushes inside
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi`.
+* {forward}`Matrix.conjTranspose_kroneckerPi_mul_mul` and
+  {forward}`Matrix.star_dotProduct_kroneckerPi_mulVec_of_conjTranspose_mul_mul`: sesquilinear triple
+  products and Hermitian-form preservation factor coordinatewise through
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi`.
+* {forward}`Matrix.kroneckerPi_submatrix`: taking a submatrix of each factor commutes with
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi`.
+* {forward}`Matrix.kroneckerPi_unique`: over a {name}`Unique` index type,
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi` of $`A` is the submatrix of
+  $`A(\operatorname{default})` along {name}`Equiv.piUnique`.
+* {forward}`Matrix.reindex_kroneckerPi`: reindexing
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi` along {name}`Equiv.piCongrRight` pushes inside
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi`.
+* {forward}`Matrix.mul_kroneckerPi_update_one_apply`,
+  {forward}`Matrix.kroneckerPi_update_one_mul_apply`,
+  {forward}`Matrix.mul_kroneckerPi_update_one_eq_slice_mul_apply`,
+  {forward}`Matrix.kroneckerPi_update_one_mul_eq_mul_slice_apply`,
+  {forward}`Matrix.mul_kroneckerPi_update_one_eq_iff_slice`,
+  {forward}`Matrix.exists_kroneckerPi_ne_zero`, and
+  {forward}`Matrix.exists_eq_smul_kroneckerPi_of_slice`: right/left multiplication and intertwining
+  by a single-factor {forward (full := Matrix.kroneckerPi)}`kroneckerPi` equal to $`1` away from
+  $`s_0` act entrywise and slicewise along the $`s_0`-th coordinate, and over a commutative group
+  with zero {forward_lean}`[CommGroupWithZero R]` a matrix whose coordinate slices are scalar
+  multiples of factors $`B(s)` is a scalar multiple of
+  {forward_lean (ns := Matrix)}`kroneckerPi B`.
+* {forward}`Matrix.reindex_kroneckerPi_finTwo`: reindexing a two-factor
+  {forward (full := Matrix.kroneckerPi)}`kroneckerPi` by {name}`piFinTwoEquiv` recovers the binary
+  Kronecker product $`A(0) \otimes_k A(1)`.
+* {forward}`Matrix.kroneckerPi_mulVec_comp_funUnique` and
+  {forward}`Matrix.star_comp_funUnique_dotProduct_kroneckerPi_mulVec_comp_funUnique`: over a
+  {name}`Unique` index type, {forward (full := Matrix.kroneckerPi)}`kroneckerPi` of $`A` acts and
+  pairs as the single factor $`A(\operatorname{default})`.
+* {forward}`PiTensorProduct.toMatrix_map`: in the product bases, the matrix of a tensor product of
+  linear maps is the {forward (full := Matrix.kroneckerPi)}`kroneckerPi` of their matrices.
 
 ## Provenance
 
-`Matrix.kroneckerPi`, `Matrix.kroneckerPi_mul`, `Matrix.kroneckerPi_one`, and
-`Matrix.map_kroneckerPi` are adapted from `kroneckerPi`, `kroneckerPi_mul`, `kroneckerPi_one`,
-and `kroneckerPi_map` in `grh/src/Lib/General/Groups/BesselGroups.lean`
-(https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Groups/BesselGroups.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `[CommRing R]` and
-`Type`-valued index families to `[CommMonoid R]` / `[CommMonoidWithZero R]` / `[CommSemiring R]`,
-`[MonoidHomClass F R R']`, and universe-polymorphic `a b c : S → Type*`, and extended with
-`kroneckerPi_apply`, `transpose_kroneckerPi`, `conjTranspose_kroneckerPi`, `reindex_kroneckerPi`,
-and `reindex_kroneckerPi_finTwo`.
+{forward}`Matrix.kroneckerPi`, {forward}`Matrix.kroneckerPi_mul`, {forward}`Matrix.kroneckerPi_one`,
+and {forward}`Matrix.map_kroneckerPi` are adapted from
+{forward (full := Matrix.kroneckerPi)}`kroneckerPi`,
+{forward (full := Matrix.kroneckerPi_mul)}`kroneckerPi_mul`,
+{forward (full := Matrix.kroneckerPi_one)}`kroneckerPi_one`, and the source's entrywise-map lemma in
+grh/src/Lib/General/Groups/BesselGroups.lean
+(https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Groups/BesselGroups.lean) of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized from {forward_lean}`[CommRing R]` and {lean}`Type`-valued index families to
+{forward_lean}`[CommMonoid R]` / {forward_lean}`[CommMonoidWithZero R]` /
+{forward_lean}`[CommSemiring R]`, {name}`MonoidHomClass` on $`F`, $`R`, $`R'`, and
+universe-polymorphic $`a, b, c : S \to \operatorname{Type}*`, and extended with
+{forward (full := Matrix.kroneckerPi_apply)}`kroneckerPi_apply`,
+{forward (full := Matrix.transpose_kroneckerPi)}`transpose_kroneckerPi`,
+{forward (full := Matrix.conjTranspose_kroneckerPi)}`conjTranspose_kroneckerPi`,
+{forward (full := Matrix.reindex_kroneckerPi)}`reindex_kroneckerPi`, and
+{forward (full := Matrix.reindex_kroneckerPi_finTwo)}`reindex_kroneckerPi_finTwo`.
 -/
 
 public section
@@ -85,14 +116,14 @@ namespace Matrix
 
 variable {S : Type*} [Fintype S] {a b c : S → Type*}
 
-/-- The Kronecker product of a finite family of matrices `A s`: the entry at `(β, α)` is the
-product over `s` of the entries of `A s` at `(β s, α s)`. -/
+/-- The Kronecker product of a finite family of matrices $`A(s)`: the entry at $`(\beta, \alpha)` is
+the product over $`s` of the entries of $`A(s)` at $`(\beta s, \alpha s)`. -/
 def kroneckerPi {R : Type*} [CommMonoid R] (A : ∀ s : S, Matrix (a s) (b s) R) :
     Matrix (∀ s : S, a s) (∀ s : S, b s) R :=
   Matrix.of fun β α ↦ ∏ s : S, A s (β s) (α s)
 
-/-- Each entry `(β, α)` of `kroneckerPi A` is the product over `s` of the corresponding entries
-`A s (β s) (α s)` of the factor matrices. -/
+/-- Each entry $`(\beta, \alpha)` of {lean}`kroneckerPi A` is the product over $`s` of the
+corresponding entries $`A(s, \beta(s), \alpha(s))` of the factor matrices. -/
 @[simp]
 theorem kroneckerPi_apply {R : Type*} [CommMonoid R] (A : ∀ s : S, Matrix (a s) (b s) R)
     (β : ∀ s : S, a s) (α : ∀ s : S, b s) :
@@ -157,7 +188,7 @@ theorem trace_kroneckerPi {R : Type*} [CommSemiring R] [DecidableEq S] [∀ s : 
     Matrix.trace (kroneckerPi A) = ∏ s : S, Matrix.trace (A s) := by
   simp only [Matrix.trace, Matrix.diag, kroneckerPi_apply, Fintype.prod_sum]
 
-/-- Scalar multiples pull out of `kroneckerPi` as the product of the scalars. -/
+/-- Scalar multiples pull out of {name}`kroneckerPi` as the product of the scalars. -/
 @[simp]
 theorem kroneckerPi_smul {M R : Type*} [CommMonoid M] [CommMonoid R] [MulAction M R]
     [IsScalarTower M R R] (c : S → M) (A : ∀ s : S, Matrix (a s) (b s) R) :
@@ -165,7 +196,7 @@ theorem kroneckerPi_smul {M R : Type*} [CommMonoid M] [CommMonoid R] [MulAction 
   ext β α
   simp only [kroneckerPi_apply, Matrix.smul_apply, Finset.prod_smul]
 
-/-- Entrywise monoid homomorphisms push inside `kroneckerPi`. -/
+/-- Entrywise monoid homomorphisms push inside {name}`kroneckerPi`. -/
 @[simp]
 theorem map_kroneckerPi {R R' F : Type*} [CommMonoid R] [CommMonoid R']
     [FunLike F R R'] [MonoidHomClass F R R'] (A : ∀ s : S, Matrix (a s) (b s) R) (φ : F) :
@@ -173,14 +204,14 @@ theorem map_kroneckerPi {R R' F : Type*} [CommMonoid R] [CommMonoid R']
   ext β α
   simp only [kroneckerPi_apply, Matrix.map_apply, map_prod]
 
-/-- Transpose pushes inside `kroneckerPi`. -/
+/-- Transpose pushes inside {name}`kroneckerPi`. -/
 @[simp]
 theorem transpose_kroneckerPi {R : Type*} [CommMonoid R] (A : ∀ s : S, Matrix (a s) (b s) R) :
     (kroneckerPi A)ᵀ = kroneckerPi fun s : S ↦ (A s)ᵀ := by
   ext β α
   simp only [kroneckerPi_apply, Matrix.transpose_apply]
 
-/-- Conjugate transpose pushes inside `kroneckerPi`. -/
+/-- Conjugate transpose pushes inside {name}`kroneckerPi`. -/
 @[simp]
 theorem conjTranspose_kroneckerPi {R : Type*} [CommMonoid R] [StarMul R]
     (A : ∀ s : S, Matrix (a s) (b s) R) :
@@ -198,8 +229,8 @@ theorem conjTranspose_kroneckerPi_mul_mul {R : Type*} [CommSemiring R] [StarRing
       kroneckerPi fun s : S ↦ (A s)ᴴ * G s * B s := by
   rw [conjTranspose_kroneckerPi, ← kroneckerPi_mul, ← kroneckerPi_mul]
 
-/-- If each factor `A s` intertwines the Hermitian forms `G s` and `G' s`, then `kroneckerPi A`
-intertwines `kroneckerPi G` and `kroneckerPi G'`. -/
+/-- If each factor $`A(s)` intertwines the Hermitian forms $`G(s)` and $`G'(s)`, then
+{lean}`kroneckerPi A` intertwines {lean}`kroneckerPi G` and {lean}`kroneckerPi G'`. -/
 theorem star_dotProduct_kroneckerPi_mulVec_of_conjTranspose_mul_mul {R : Type*}
     [CommSemiring R] [StarRing R] [DecidableEq S]
     [∀ s : S, Fintype (a s)] [∀ s : S, Fintype (b s)]
@@ -211,7 +242,7 @@ theorem star_dotProduct_kroneckerPi_mulVec_of_conjTranspose_mul_mul {R : Type*}
   rw [← Matrix.star_dotProduct_conjTranspose_mul_mul_mulVec, conjTranspose_kroneckerPi_mul_mul]
   simp only [h]
 
-/-- Taking a submatrix of each factor commutes with `kroneckerPi`. -/
+/-- Taking a submatrix of each factor commutes with {name}`kroneckerPi`. -/
 theorem kroneckerPi_submatrix {R : Type*} [CommMonoid R] {a' b' : S → Type*}
     (e : ∀ s : S, a' s → a s) (f : ∀ s : S, b' s → b s) (A : ∀ s : S, Matrix (a s) (b s) R) :
     kroneckerPi (fun s : S ↦ (A s).submatrix (e s) (f s)) =
@@ -219,15 +250,15 @@ theorem kroneckerPi_submatrix {R : Type*} [CommMonoid R] {a' b' : S → Type*}
   ext α β
   simp [kroneckerPi_apply]
 
-/-- Over a `Unique` index type `S`, `kroneckerPi A` is the submatrix of `A default` along
-`Equiv.piUnique`. -/
+/-- Over a {name}`Unique` index type {lean}`S`, {lean}`kroneckerPi A` is the submatrix of
+{lean}`A default` along {name}`Equiv.piUnique`. -/
 theorem kroneckerPi_unique {R : Type*} [CommMonoid R] [Unique S]
     (A : ∀ s : S, Matrix (a s) (b s) R) :
     kroneckerPi A = (A default).submatrix (Equiv.piUnique a) (Equiv.piUnique b) := by
   ext α β
   simp [kroneckerPi_apply]
 
-/-- Reindexing the rows and columns of `kroneckerPi A` along `Equiv.piCongrRight` is the
+/-- Reindexing the rows and columns of {lean}`kroneckerPi A` along {name}`Equiv.piCongrRight` is the
 Kronecker product of the reindexed factor matrices. -/
 theorem reindex_kroneckerPi {R : Type*} [CommMonoid R] {a' b' : S → Type*}
     (eₐ : ∀ s : S, a s ≃ a' s) (e_b : ∀ s : S, b s ≃ b' s)
@@ -237,8 +268,8 @@ theorem reindex_kroneckerPi {R : Type*} [CommMonoid R] {a' b' : S → Type*}
   ext β α
   simp [kroneckerPi_apply]
 
-/-- Right-multiplying `T` by a Kronecker product that is `1` away from a single factor `s₀` acts
-only along the `s₀`-th column coordinate. -/
+/-- Right-multiplying {lean}`T` by a Kronecker product that is $`1` away from a single factor
+{lean}`s₀` acts only along the {lean}`s₀`-th column coordinate. -/
 theorem mul_kroneckerPi_update_one_apply {S R : Type*} [Fintype S] [DecidableEq S] [CommSemiring R]
     {a b : S → Type*} [∀ s, Fintype (b s)] [∀ s, DecidableEq (b s)]
     (T : Matrix (∀ s, a s) (∀ s, b s) R) (s₀ : S) (M : Matrix (b s₀) (b s₀) R)
@@ -265,8 +296,8 @@ theorem mul_kroneckerPi_update_one_apply {S R : Type*} [Fintype S] [DecidableEq 
     obtain ⟨s, hs, hxs⟩ := hne
     rw [kroneckerPi_apply, Finset.prod_eq_zero (Finset.mem_univ s) (by simp [hs, hxs]), mul_zero]
 
-/-- Left-multiplying `T` by a Kronecker product that is `1` away from a single factor `s₀` acts
-only along the `s₀`-th row coordinate. -/
+/-- Left-multiplying {lean}`T` by a Kronecker product that is $`1` away from a single factor
+{lean}`s₀` acts only along the {lean}`s₀`-th row coordinate. -/
 theorem kroneckerPi_update_one_mul_apply {S R : Type*} [Fintype S] [DecidableEq S] [CommSemiring R]
     {a b : S → Type*} [∀ s, Fintype (a s)] [∀ s, DecidableEq (a s)]
     (T : Matrix (∀ s, a s) (∀ s, b s) R) (s₀ : S) (L : Matrix (a s₀) (a s₀) R)
@@ -286,9 +317,9 @@ theorem kroneckerPi_update_one_mul_apply {S R : Type*} [Fintype S] [DecidableEq 
   rw [hmul, h]
   simp [mul_comm]
 
-/-- Right-multiplying `T` by a Kronecker product equal to `1` away from `s₀` agrees at `(i, j)`
-with right-multiplying the `s₀`-slice of `T` through `(i, j)` by `M`, evaluated at
-`(i s₀, j s₀)`. -/
+/-- Right-multiplying {lean}`T` by a Kronecker product equal to $`1` away from {lean}`s₀` agrees at
+$`(i, j)` with right-multiplying the {lean}`s₀`-slice of {lean}`T` through $`(i, j)` by {lean}`M`,
+evaluated at {lean}`(i s₀, j s₀)`. -/
 theorem mul_kroneckerPi_update_one_eq_slice_mul_apply {S R : Type*} [Fintype S] [DecidableEq S]
     [CommSemiring R] {a b : S → Type*} [∀ s, Fintype (b s)] [∀ s, DecidableEq (b s)]
     (T : Matrix (∀ s, a s) (∀ s, b s) R) (s₀ : S) (M : Matrix (b s₀) (b s₀) R)
@@ -299,9 +330,9 @@ theorem mul_kroneckerPi_update_one_eq_slice_mul_apply {S R : Type*} [Fintype S] 
   rw [mul_kroneckerPi_update_one_apply, Matrix.mul_apply]
   simp
 
-/-- Left-multiplying `T` by a Kronecker product equal to `1` away from `s₀` agrees at `(i, j)`
-with left-multiplying the `s₀`-slice of `T` through `(i, j)` by `L`, evaluated at
-`(i s₀, j s₀)`. -/
+/-- Left-multiplying {lean}`T` by a Kronecker product equal to $`1` away from {lean}`s₀` agrees at
+$`(i, j)` with left-multiplying the {lean}`s₀`-slice of {lean}`T` through $`(i, j)` by {lean}`L`,
+evaluated at {lean}`(i s₀, j s₀)`. -/
 theorem kroneckerPi_update_one_mul_eq_mul_slice_apply {S R : Type*} [Fintype S] [DecidableEq S]
     [CommSemiring R] {a b : S → Type*} [∀ s, Fintype (a s)] [∀ s, DecidableEq (a s)]
     (T : Matrix (∀ s, a s) (∀ s, b s) R) (s₀ : S) (L : Matrix (a s₀) (a s₀) R)
@@ -312,8 +343,9 @@ theorem kroneckerPi_update_one_mul_eq_mul_slice_apply {S R : Type*} [Fintype S] 
   rw [kroneckerPi_update_one_mul_apply, Matrix.mul_apply]
   simp
 
-/-- Intertwining single-factor Kronecker products (equal to `1` away from `s₀`) on the right by `M`
-and on the left by `L` is equivalent to every `s₀`-slice of `T` intertwining `M` and `L`. -/
+/-- Intertwining single-factor Kronecker products (equal to $`1` away from {lean}`s₀`) on the right
+by {lean}`M` and on the left by {lean}`L` is equivalent to every {lean}`s₀`-slice of {lean}`T`
+intertwining {lean}`M` and {lean}`L`. -/
 theorem mul_kroneckerPi_update_one_eq_iff_slice {S R : Type*} [Fintype S] [DecidableEq S]
     [CommSemiring R] {a b : S → Type*} [∀ s, Fintype (a s)] [∀ s, DecidableEq (a s)]
     [∀ s, Fintype (b s)] [∀ s, DecidableEq (b s)]
@@ -337,8 +369,8 @@ theorem mul_kroneckerPi_update_one_eq_iff_slice {S R : Type*} [Fintype S] [Decid
       kroneckerPi_update_one_mul_eq_mul_slice_apply]
     exact congrFun (congrFun (h i j) (i s₀)) (j s₀)
 
-/-- If every factor matrix `B s` is nonzero over a nontrivial commutative monoid with zero and no
-zero divisors, then `kroneckerPi B` has a nonzero entry. -/
+/-- If every factor matrix $`B(s)` is nonzero over a nontrivial commutative monoid with zero and no
+zero divisors, then {lean}`kroneckerPi B` has a nonzero entry. -/
 theorem exists_kroneckerPi_ne_zero {S R : Type*} [Fintype S] [CommMonoidWithZero R]
     [NoZeroDivisors R] [Nontrivial R] {a b : S → Type*}
     {B : ∀ s : S, Matrix (a s) (b s) R} (hB : ∀ s, B s ≠ 0) :
@@ -352,9 +384,10 @@ theorem exists_kroneckerPi_ne_zero {S R : Type*} [Fintype S] [CommMonoidWithZero
     rw [kroneckerPi_apply]
     exact Finset.prod_ne_zero_iff.mpr fun s _ ↦ hBk s⟩
 
-/-- **Slice criterion for scalar multiples of a Kronecker product.** Over a commutative group with
-zero `[CommGroupWithZero R]`, if every `s₀`-slice of `T : Matrix (∀ s, a s) (∀ s, b s) R` is a
-scalar multiple of `B s₀`, then `T = c • kroneckerPi B` for some `c : R`. -/
+/-- *Slice criterion for scalar multiples of a Kronecker product.* Over a commutative group with
+zero {lean}`[CommGroupWithZero R]`, if every $`s_0`-slice of
+{lean}`T : Matrix (∀ s, a s) (∀ s, b s) R` is a scalar multiple of $`B s_0`, then
+$`T = c \cdot \operatorname{kroneckerPi}(B)` for some $`c : R`. -/
 theorem exists_eq_smul_kroneckerPi_of_slice {S R : Type*} [Fintype S] [DecidableEq S]
     [CommGroupWithZero R] {a b : S → Type*}
     (B : ∀ s : S, Matrix (a s) (b s) R) (T : Matrix (∀ s, a s) (∀ s, b s) R)
@@ -381,24 +414,25 @@ theorem exists_eq_smul_kroneckerPi_of_slice {S R : Type*} [Fintype S] [Decidable
     have h0 := congrFun (congrFun hc (i s₀)) (j s₀)
     simpa [hs₀] using h0
 
-/-- Reindexing a two-factor `kroneckerPi` (indexed by `Fin 2`) along `piFinTwoEquiv` recovers the
-binary Kronecker product `A 0 ⊗ₖ A 1`. -/
+/-- Reindexing a two-factor {name}`kroneckerPi` (indexed by {lean}`Fin 2`) along
+{name}`piFinTwoEquiv` recovers the binary Kronecker product {lean}`A 0 ⊗ₖ A 1`. -/
 theorem reindex_kroneckerPi_finTwo {R : Type*} [CommMonoid R] {a b : Fin 2 → Type*}
     (A : ∀ s : Fin 2, Matrix (a s) (b s) R) :
     Matrix.reindex (piFinTwoEquiv a) (piFinTwoEquiv b) (kroneckerPi A) = A 0 ⊗ₖ A 1 := by
   ext ⟨i₀, i₁⟩ ⟨j₀, j₁⟩
   simp [Fin.prod_univ_two]
 
-/-- Over a `Unique` index type `S`, `kroneckerPi A` acts via `Equiv.funUnique S _` as the single
-factor matrix `A default`. -/
+/-- Over a {name}`Unique` index type {lean}`S`, {lean}`kroneckerPi A` acts via
+{lean}`Equiv.funUnique S _` as the single factor matrix {lean}`A default`. -/
 theorem kroneckerPi_mulVec_comp_funUnique {R α β : Type*} [CommSemiring R] [Unique S] [Fintype β]
     (A : S → Matrix α β R) (v : β → R) :
     kroneckerPi A *ᵥ (v ∘ Equiv.funUnique S β) = (A default *ᵥ v) ∘ Equiv.funUnique S α := by
   ext x
   exact Fintype.sum_equiv (Equiv.funUnique S β) _ _ fun y ↦ by simp [kroneckerPi_apply]
 
-/-- Over a `Unique` index type `S`, the Hermitian pairing of `kroneckerPi A` on vectors pulled back
-along `Equiv.funUnique S _` equals the single-factor pairing of `A default`. -/
+/-- Over a {name}`Unique` index type {lean}`S`, the Hermitian pairing of {lean}`kroneckerPi A` on
+vectors pulled back along {lean}`Equiv.funUnique S _` equals the single-factor pairing of
+{lean}`A default`. -/
 theorem star_comp_funUnique_dotProduct_kroneckerPi_mulVec_comp_funUnique {R α β : Type*}
     [CommSemiring R] [Star R] [Unique S] [Fintype α] [Fintype β]
     (A : S → Matrix α β R) (u : α → R) (v : β → R) :
@@ -416,10 +450,10 @@ variable {S R : Type*} [Fintype S] [DecidableEq S] [CommSemiring R] {a b : S →
   {M N : S → Type*} [∀ s, AddCommMonoid (M s)] [∀ s, Module R (M s)] [∀ s, AddCommMonoid (N s)]
   [∀ s, Module R (N s)]
 
-/-- **The matrix of a tensor product of linear maps is the Kronecker product of their matrices.**
-In the product bases `Basis.piTensorProduct`, the matrix of `PiTensorProduct.map f` is
-`Matrix.kroneckerPi` of the matrices of the `f s`. This is the family version of
-`TensorProduct.toMatrix_map`. -/
+/-- *The matrix of a tensor product of linear maps is the Kronecker product of their matrices.*
+In the product bases {name}`Basis.piTensorProduct`, the matrix of {lean}`PiTensorProduct.map f` is
+{name}`Matrix.kroneckerPi` of the matrices of the $`f(s)`. This is the family version of
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Matrix")}`TensorProduct.toMatrix_map`. -/
 theorem toMatrix_map (bM : ∀ s, Module.Basis (b s) R (M s)) (bN : ∀ s, Module.Basis (a s) R (N s))
     (f : ∀ s, M s →ₗ[R] N s) :
     LinearMap.toMatrix (Basis.piTensorProduct bM) (Basis.piTensorProduct bN)

@@ -9,40 +9,43 @@ public import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Basic
 import Mathlib.Data.Set.Card
 import Mathlib.Order.WellFounded
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Hermite normal form
 
-Two integer matrices in (column-style, upper) Hermite normal form with the same column lattice
-have the same number of columns and are equal. So a sublattice of `ℤ^m` has at most one basis in
-Hermite normal form, which can then serve as a canonical label for it: this is what makes the
+Two integer matrices in (column-style, upper) Hermite normal form with the same column lattice have
+the same number of columns and are equal. So a sublattice of $`\mathbb{Z}^m` has at most one basis
+in Hermite normal form, which can then serve as a canonical label for it: this is what makes the
 Hermite matrix of an integer matrix, or of an ideal of a number field in a fixed integral basis,
 well defined once it exists.
 
-Along the way the pivot data of a matrix `H` in Hermite normal form is read off its column lattice
-`L`: the pivot rows are the rows in which some vector of `L` has its lowest nonzero entry, and the
-pivot in a given row divides the entry in that row of every vector of `L` vanishing below it. In
-particular the pivot rows and the (positive) pivots depend only on `L`.
+Along the way the pivot data of a matrix $`H` in Hermite normal form is read off its column lattice
+$`L`: the pivot rows are the rows in which some vector of $`L` has its lowest nonzero entry, and the
+pivot in a given row divides the entry in that row of every vector of $`L` vanishing below it. In
+particular the pivot rows and the (positive) pivots depend only on $`L`.
 
 ## Main results
 
-* `Matrix.IsHermitePivotedBy.exists_mulVec_apply_pivot`: the lowest nonzero entry of a nonzero
-  vector `H *ᵥ c` lies in the pivot row of the last column with a nonzero coefficient, and is that
-  pivot times the coefficient.
-* `Matrix.IsHermitePivotedBy.mem_range_iff`: the pivot rows are the rows in which a vector of the
-  column lattice has its lowest nonzero entry.
-* `Matrix.IsHermitePivotedBy.pivot_dvd_of_mem_range_mulVecLin`: the pivot in row `p j` divides the
-  entry in that row of every lattice vector vanishing below it.
-* `Matrix.IsHermiteNormalForm.width_eq_of_range_mulVecLin_eq`: two matrices in Hermite normal form
-  with the same column lattice have the same number of columns.
-* `Matrix.IsHermiteNormalForm.eq_of_range_mulVecLin_eq`: two matrices in Hermite normal form with
-  the same column lattice are equal.
-* `Matrix.IsHermiteNormalForm.sigma_mk_eq_of_range_mulVecLin_eq`: both statements at once, as an
-  equality of pairs `⟨k, H⟩`.
+* {forward}`Matrix.IsHermitePivotedBy.exists_mulVec_apply_pivot`: the lowest nonzero entry of a
+  nonzero vector $`H c` lies in the pivot row of the last column with a nonzero coefficient, and
+  is that pivot times the coefficient.
+* {forward}`Matrix.IsHermitePivotedBy.mem_range_iff`: the pivot rows are the rows in which a vector
+  of the column lattice has its lowest nonzero entry.
+* {forward}`Matrix.IsHermitePivotedBy.pivot_dvd_of_mem_range_mulVecLin`: the pivot in row $`p(j)`
+  divides the entry in that row of every lattice vector vanishing below it.
+* {forward}`Matrix.IsHermiteNormalForm.width_eq_of_range_mulVecLin_eq`: two matrices in Hermite
+  normal form with the same column lattice have the same number of columns.
+* {forward}`Matrix.IsHermiteNormalForm.eq_of_range_mulVecLin_eq`: two matrices in Hermite normal
+  form with the same column lattice are equal.
+* {forward}`Matrix.IsHermiteNormalForm.sigma_mk_eq_of_range_mulVecLin_eq`: both statements at once,
+  as an equality of pairs $`\langle k, H\rangle`.
 
 ## References
 
-* Daniele Micciancio, *CSE 206A: Lattice Algorithms and Applications*, lecture 4 (Basic
+* Daniele Micciancio, _CSE 206A: Lattice Algorithms and Applications_, lecture 4 (Basic
   algorithms), Section 1: every lattice has a unique basis in Hermite normal form.
 -/
 
@@ -55,8 +58,8 @@ variable {m k k' : ℕ} {H : Matrix (Fin m) (Fin k) ℤ} {H' : Matrix (Fin m) (F
 
 namespace IsHermitePivotedBy
 
-/-- If the coefficients `c` vanish beyond column `l`, then the entry of `H *ᵥ c` in the pivot row
-of column `l` is the pivot times `c l`. -/
+/-- If the coefficients {lean}`c` vanish beyond column {lean}`l`, then the entry of {lean}`H *ᵥ c`
+in the pivot row of column {lean}`l` is the pivot times {lean}`c l`. -/
 theorem mulVec_apply_pivot (h : H.IsHermitePivotedBy p) {c : Fin k → ℤ} {l : Fin k}
     (hc : ∀ l', l < l' → c l' = 0) : (H *ᵥ c) (p l) = H (p l) l * c l := by
   simp only [mulVec, dotProduct]
@@ -65,8 +68,8 @@ theorem mulVec_apply_pivot (h : H.IsHermitePivotedBy p) {c : Fin k → ℤ} {l :
   · rw [h.eq_zero_of_lt l' (h.strictMono hlt), zero_mul]
   · rw [hc l' hlt, mul_zero]
 
-/-- If the coefficients `c` vanish beyond column `l`, then `H *ᵥ c` vanishes below the pivot row
-of column `l`. -/
+/-- If the coefficients {lean}`c` vanish beyond column {lean}`l`, then {lean}`H *ᵥ c` vanishes below
+the pivot row of column {lean}`l`. -/
 theorem mulVec_apply_eq_zero_of_lt (h : H.IsHermitePivotedBy p) {c : Fin k → ℤ} {l : Fin k}
     (hc : ∀ l', l < l' → c l' = 0) {i : Fin m} (hi : p l < i) : (H *ᵥ c) i = 0 := by
   simp only [mulVec, dotProduct]
@@ -75,9 +78,9 @@ theorem mulVec_apply_eq_zero_of_lt (h : H.IsHermitePivotedBy p) {c : Fin k → �
   · rw [h.eq_zero_of_lt l' ((h.strictMono.monotone hle).trans_lt hi), zero_mul]
   · rw [hc l' hlt, mul_zero]
 
-/-- For a nonzero coefficient vector `c`, let `l` be the last column with `c l ≠ 0`. Then `H *ᵥ c`
-vanishes below the pivot row of column `l`, and its entry in that row is the pivot times `c l`;
-in particular this is the lowest nonzero entry of `H *ᵥ c`. -/
+/-- For a nonzero coefficient vector {lean}`c`, let $`l` be the last column with $`c l \ne 0`. Then
+{lean}`H *ᵥ c` vanishes below the pivot row of column $`l`, and its entry in that row is the pivot
+times $`c(l)`; in particular this is the lowest nonzero entry of {lean}`H *ᵥ c`. -/
 theorem exists_mulVec_apply_pivot (h : H.IsHermitePivotedBy p) {c : Fin k → ℤ} (hc : c ≠ 0) :
     ∃ l, c l ≠ 0 ∧ (∀ l', l < l' → c l' = 0) ∧ (H *ᵥ c) (p l) = H (p l) l * c l ∧
       ∀ i, p l < i → (H *ᵥ c) i = 0 := by
@@ -89,8 +92,8 @@ theorem exists_mulVec_apply_pivot (h : H.IsHermitePivotedBy p) {c : Fin k → �
   exact ⟨l, (Finset.mem_filter.mp hl).2, hc', h.mulVec_apply_pivot hc',
     fun _ ↦ h.mulVec_apply_eq_zero_of_lt hc'⟩
 
-/-- If `H *ᵥ c` vanishes below row `i`, then `c` vanishes on every column whose pivot row lies
-below row `i`. -/
+/-- If {lean}`H *ᵥ c` vanishes below row {lean}`i`, then {lean}`c` vanishes on every column whose
+pivot row lies below row {lean}`i`. -/
 theorem eq_zero_of_mulVec_apply_eq_zero (h : H.IsHermitePivotedBy p) {c : Fin k → ℤ} {i : Fin m}
     (hv : ∀ i', i < i' → (H *ᵥ c) i' = 0) {l : Fin k} (hl : i < p l) : c l = 0 := by
   by_contra hcl
@@ -123,8 +126,8 @@ theorem range_eq_of_range_mulVecLin_eq (h : H.IsHermitePivotedBy p)
   ext i
   rw [h.mem_range_iff, h'.mem_range_iff, hHH']
 
-/-- The pivot of column `j` divides the entry in row `p j` of every vector of the column lattice
-vanishing below that row. -/
+/-- The pivot of column {lean}`j` divides the entry in row {lean}`p j` of every vector of the column
+lattice vanishing below that row. -/
 theorem pivot_dvd_of_mem_range_mulVecLin (h : H.IsHermitePivotedBy p) {v : Fin m → ℤ}
     (hv : v ∈ LinearMap.range H.mulVecLin) {j : Fin k} (hbelow : ∀ i, p j < i → v i = 0) :
     H (p j) j ∣ v (p j) := by
@@ -190,7 +193,7 @@ theorem width_eq_of_range_mulVecLin_eq (hH : H.IsHermiteNormalForm)
   simpa [Set.ncard_range_of_injective h.strictMono.injective,
     Set.ncard_range_of_injective h'.strictMono.injective] using hcard
 
-/-- **Uniqueness of the Hermite normal form.** Two matrices in Hermite normal form with the same
+/-- *Uniqueness of the Hermite normal form.* Two matrices in Hermite normal form with the same
 column lattice are equal. -/
 theorem eq_of_range_mulVecLin_eq {H' : Matrix (Fin m) (Fin k) ℤ} (hH : H.IsHermiteNormalForm)
     (hH' : H'.IsHermiteNormalForm)
@@ -201,7 +204,7 @@ theorem eq_of_range_mulVecLin_eq {H' : Matrix (Fin m) (Fin k) ℤ} (hH : H.IsHer
     (h.range_eq_of_range_mulVecLin_eq h' hHH')
   exact h.eq_of_range_mulVecLin_eq h' hHH'
 
-/-- **Uniqueness of the Hermite normal form.** Two matrices in Hermite normal form with the same
+/-- *Uniqueness of the Hermite normal form.* Two matrices in Hermite normal form with the same
 column lattice have the same number of columns and are equal. -/
 theorem sigma_mk_eq_of_range_mulVecLin_eq (hH : H.IsHermiteNormalForm)
     (hH' : H'.IsHermiteNormalForm)

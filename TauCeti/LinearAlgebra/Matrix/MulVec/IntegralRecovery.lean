@@ -12,10 +12,12 @@ import Mathlib.Algebra.GroupWithZero.Regular
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 
+set_option doc.verso true
+
 /-!
 # Simultaneous integrality from scaled matrix tests
 
-`Matrix.exists_smul_mem_of_mulVec_eq_smul` clears a family of vectors with one
+{forward}`Matrix.exists_smul_mem_of_mulVec_eq_smul` clears a family of vectors with one
 scalar, given a common denominator for their scaled matrix tests and an
 integer left inverse up to a scalar. In the theta-lift application the matrix
 is the dual pairing, the scalar in the left-inverse identity is the hook
@@ -24,20 +26,23 @@ subring for that test is the ring of integers for its embedding. The argument
 also applies at eligible primes dividing the hook number.
 
 This generalizes the local recovery and normalization argument of
-`New.Data.exists_lowerChain_integral_and_weylNormSq_le` in
-[lsernau/grh-lean, `New/Determinant/AuxiliaryForms/SpanningForms.lean`][source].
+[New.Data.exists\_lowerChain\_integral\_and\_weylNormSq\_le][SpanningForms-667] in
+[the file New/Determinant/AuxiliaryForms/SpanningForms.lean of lsernau/grh-lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
+[SpanningForms-667]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean#L667
 -/
 
 public section
 
 namespace Matrix
 
-/-- Let `A` and `B` be integer matrices with `B * A = h • 1`, where `h` is nonzero in `K`.
-If `A` sends each `value k` to `β • period k` over `K`, and `N` clears the periods in the
-respective subrings when `β ≠ 0`, then one unit `s` clears all the values. When `β ≠ 0`, the
-normalization satisfies `s * β = h * N`. The image of `h` need not be a unit in any subring. -/
+/-- Let {lean}`A` and {lean}`B` be integer matrices with $`B \cdot A = h \cdot 1`, where {lean}`h`
+is nonzero in {lean}`K`. If {lean}`A` sends each $`\operatorname{value}(k)` to
+$`\beta \cdot \operatorname{period}(k)` over {lean}`K`, and {lean}`N` clears the periods in the
+respective subrings when $`\beta \ne 0`, then one unit $`s` clears all the values. When
+$`\beta \ne 0`, the normalization satisfies $`s \cdot \beta = h \cdot N`. The image of {lean}`h`
+need not be a unit in any subring. -/
 theorem exists_smul_mem_of_mulVec_eq_smul {κ m n K : Type*} [Field K]
     [Fintype m] [Fintype n] [DecidableEq n] (A : Matrix m n ℤ) {B : Matrix n m ℤ}
     {h : ℤ} (hBA : B * A = h • 1) (hh : (h : K) ≠ 0) (S : κ → Subring K)

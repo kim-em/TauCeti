@@ -14,28 +14,34 @@ import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.RowCol
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal bases of unimodular hermitian matrices over a local ring
 
-Let `R` be a commutative local ring with an involution `star`. A hermitian matrix `b` over `R`
-whose determinant is a unit is the Gram matrix of a *unimodular* hermitian form on `R^n`. This
-file shows that such a form has an orthonormal basis, `kᴴ * b * k = 1`, as soon as
+Let $`R` be a commutative local ring with an involution {name}`star`. A hermitian matrix $`b` over
+$`R` whose determinant is a unit is the Gram matrix of a _unimodular_ hermitian form on $`R^n`. This
+file shows that such a form has an orthonormal basis, $`k^{H} b k = 1`, as soon as
 
-* some trace `s + star s` is a unit (for instance `s = 1` when `2` is a unit), and
-* every unit `u` with `star u = u` is a norm `star y * y`.
+* some trace $`s + \operatorname{star}(s)` is a unit (for instance $`s = 1` when $`2` is a unit),
+  and
+* every unit $`u` with $`\operatorname{star}(u) = u` is a norm $`\operatorname{star}(y) \cdot y`.
 
-Both conditions are necessary. Over `ℤ_[2]` with the trivial involution every `s + star s = 2 * s`
-lies in the maximal ideal, and the hyperbolic plane `!![0, 1; 1, 0]` represents no unit, while an
-orthonormal basis would make it represent `1`. Over `ℝ` with the trivial involution `-1` is not a
-norm, and the `1 × 1` matrix `!![-1]` is not congruent to `1`.
+Both conditions are necessary. Over $`\mathbb{Z}_2` with the trivial involution every
+{forward_lean}`s + star s = 2 * s` lies in the maximal ideal, and the hyperbolic plane
+{lean}`!![0, 1; 1, 0]` represents no unit, while an orthonormal basis would make it represent $`1`.
+Over $`\mathbb{R}` with the trivial involution $`-1` is not a norm, and the $`1 \times 1` matrix
+{lean}`!![-1]` is not congruent to $`1`.
 
 The proof is Gram–Schmidt. A unimodular form represents a unit by a vector with a coordinate equal
-to `1` (`Matrix.IsHermitian.exists_isUnit_star_dotProduct_mulVec`): a row of `b` contains a unit,
-and if no diagonal entry of the two rows involved is a unit, the trace condition produces a vector
-of unit norm in the plane they span. That unit is a norm, so the vector may be scaled to norm `1`,
-and the orthogonal complement is split off using
-`Matrix.conjTranspose_mul_fromBlocks_one₂₂_mul` from `Matrix/SchurComplement/Basic.lean`.
+to $`1` ({forward}`Matrix.IsHermitian.exists_isUnit_star_dotProduct_mulVec`): a row of $`b` contains
+a unit, and if no diagonal entry of the two rows involved is a unit, the trace condition produces a
+vector of unit norm in the plane they span. That unit is a norm, so the vector may be scaled to norm
+$`1`, and the orthogonal complement is split off using
+{name}`Matrix.conjTranspose_mul_fromBlocks_one₂₂_mul` from
+{module}`TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic`.
 
 The integral finite adeles of a CM field are not local, but they are a product of local rings and
 of pairs of rings exchanged by the involution, and the statement here is the local case of the
@@ -43,21 +49,22 @@ existence of orthonormal bases of unimodular hermitian forms over them.
 
 ## Main results
 
-* `Matrix.IsHermitian.exists_isUnit_star_dotProduct_mulVec`: over a local ring with a unit trace,
-  a hermitian form with a unit entry represents a unit, by a vector with a coordinate equal to `1`.
-* `Matrix.IsHermitian.exists_conjTranspose_mul_mul_eq_one`: over a local ring with a unit trace
-  whose conjugation-fixed units are norms, a unimodular hermitian matrix `b` satisfies
-  `kᴴ * b * k = 1` for some `k`, which is then invertible.
+* {forward}`Matrix.IsHermitian.exists_isUnit_star_dotProduct_mulVec`: over a local ring with a unit
+  trace, a hermitian form with a unit entry represents a unit, by a vector with a coordinate equal
+  to $`1`.
+* {forward}`Matrix.IsHermitian.exists_conjTranspose_mul_mul_eq_one`: over a local ring with a unit
+  trace whose conjugation-fixed units are norms, a unimodular hermitian matrix $`b` satisfies
+  $`k^{H} b k = 1` for some $`k`, which is then invertible.
 
 ## References
 
-* R. Jacobowitz, *Hermitian forms over local fields*, Amer. J. Math. 84 (1962), 441–465, for
+* R. Jacobowitz, _Hermitian forms over local fields_, Amer. J. Math. 84 (1962), 441–465, for
   unimodular hermitian lattices over local rings of integers.
-* M.-A. Knus, *Quadratic and Hermitian Forms over Rings*, Springer, 1991, for hermitian forms
+* M.-A. Knus, _Quadratic and Hermitian Forms over Rings_, Springer, 1991, for hermitian forms
   over local rings.
-* `grh-lean`, https://github.com/lsernau/grh-lean, file `src/Lib/Adelic/Witt/WittTheorem.lean`
-  (declaration `New.exists_orthonormal_Ô`); Apache 2.0, Copyright 2026 Anthropic, PBC. That
-  declaration states the result over the integral finite adeles of a CM field; the local
+* [grh-lean](https://github.com/lsernau/grh-lean), file src/Lib/Adelic/Witt/WittTheorem.lean
+  (declaration the source's orthonormal-basis theorem); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  That declaration states the result over the integral finite adeles of a CM field; the local
   statement and its proof here are independent of that code.
 -/
 
@@ -70,10 +77,10 @@ namespace Matrix
 variable {R : Type*} [CommRing R] [StarRing R] {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [DecidableEq n] in
-/-- **A hermitian form with a unit entry over a local ring represents a unit.**
-Let `R` be a local ring with an involution in which some trace `s + star s` is a unit. A
-hermitian matrix `b` with a unit entry takes a unit value `star v ⬝ᵥ b *ᵥ v` at a vector `v`
-with a coordinate equal to `1`. -/
+/-- *A hermitian form with a unit entry over a local ring represents a unit.* Let {lean}`R` be a
+local ring with an involution in which some trace {lean}`s + star s` is a unit. A hermitian matrix
+{lean}`b` with a unit entry takes a unit value $`\operatorname{star}(v) \cdot (b v)` at a vector
+$`v` with a coordinate equal to $`1`. -/
 theorem IsHermitian.exists_isUnit_star_dotProduct_mulVec [IsLocalRing R]
     {b : Matrix n n R} (hb : b.IsHermitian) (hentry : ∃ i j, IsUnit (b i j)) {s : R}
     (hs : IsUnit (s + star s)) :
@@ -106,10 +113,9 @@ theorem IsHermitian.exists_isUnit_star_dotProduct_mulVec [IsLocalRing R]
   rw [hval]
   exact TauCeti.isUnit_add_of_isUnit_of_not_isUnit hs hrest
 
-/-- **Normalizing a vector of unit norm.** If every conjugation-fixed unit is a norm, a vector `v`
-with a unit coordinate `v i` and unit norm for a hermitian `b` yields an invertible change of
-basis `P`
-after which the `i`-th basis vector has norm `1`. -/
+/-- *Normalizing a vector of unit norm.* If every conjugation-fixed unit is a norm, a vector
+{lean}`v` with a unit coordinate {lean}`v i` and unit norm for a hermitian {lean}`b` yields an
+invertible change of basis $`P` after which the {lean}`i`-th basis vector has norm $`1`. -/
 private theorem IsHermitian.exists_isUnit_det_and_conjTranspose_mul_mul_apply_self_eq_one
     {b : Matrix n n R} (hb : b.IsHermitian)
     (hnorm : ∀ u : R, IsUnit u → star u = u → ∃ y, star y * y = u) {i : n} {v : n → R}
@@ -136,9 +142,9 @@ private theorem IsHermitian.exists_isUnit_det_and_conjTranspose_mul_mul_apply_se
       (star z * z) * (star y * y) = (star z * star y) * (z * y) := by ac_rfl
       _ = 1 := by rw [hzy', hzy, mul_one]
 
-/-- **The block step of Gram–Schmidt.** If the `i`-th basis vector has norm `1` for a unimodular
-hermitian `b`, and the unimodular hermitian matrices on the complement of `i` have orthonormal
-bases, then so does `b`. -/
+/-- *The block step of Gram–Schmidt.* If the {lean}`i`-th basis vector has norm $`1` for a
+unimodular hermitian {lean}`b`, and the unimodular hermitian matrices on the complement of {lean}`i`
+have orthonormal bases, then so does {lean}`b`. -/
 private theorem IsHermitian.exists_conjTranspose_mul_mul_eq_one_of_apply_self_eq_one
     {b : Matrix n n R} (hb : b.IsHermitian) (hdet : IsUnit b.det) {i : n} (hi : b i i = 1)
     (ih : ∀ c : Matrix {j // j ≠ i} {j // j ≠ i} R, c.IsHermitian → IsUnit c.det →
@@ -173,10 +179,11 @@ private theorem IsHermitian.exists_conjTranspose_mul_mul_eq_one_of_apply_self_eq
   rw [conjTranspose_submatrix, hbc, submatrix_mul_equiv, submatrix_mul_equiv, hK,
     submatrix_one_equiv]
 
-/-- **Orthonormal bases of unimodular hermitian forms over a local ring.** Let `R` be a local
-ring with an involution in which some trace `s + star s` is a unit and every unit `u` with
-`star u = u` is a norm `star y * y`. Then every hermitian matrix `b` over `R` with unit
-determinant is congruent to the identity: `kᴴ * b * k = 1` for some invertible `k`. -/
+/-- *Orthonormal bases of unimodular hermitian forms over a local ring.* Let {lean}`R` be a local
+ring with an involution in which some trace {lean}`s + star s` is a unit and every unit $`u` with
+$`\operatorname{star}(u) = u` is a norm $`\operatorname{star}(y) \cdot y`. Then every hermitian
+matrix {lean}`b` over {lean}`R` with unit determinant is congruent to the identity: $`k^{H} b k = 1`
+for some invertible $`k`. -/
 theorem IsHermitian.exists_conjTranspose_mul_mul_eq_one [IsLocalRing R] {b : Matrix n n R}
     (hb : b.IsHermitian) (hdet : IsUnit b.det) {s : R} (hs : IsUnit (s + star s))
     (hnorm : ∀ u : R, IsUnit u → star u = u → ∃ y, star y * y = u) :

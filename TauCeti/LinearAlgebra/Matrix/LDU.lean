@@ -9,96 +9,111 @@ public import TauCeti.LinearAlgebra.Matrix.Block
 -- `TauCeti.unitDiagonalMatrixOfEntries` is a source of block unitriangular matrices.
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Block `LDU` factorization
+# Block $`LDU` factorization
 
-Let `M` be a square matrix over a commutative ring whose indices are ranked by a map `b` into a
-linear order, so that the indices fall into consecutive blocks `{i | b i = c}`. A *block `LDU`
-factorization* of `M` is an equation `M = L * D * U` in which `L` is block lower unitriangular,
-`D` is block diagonal and `U` is block upper unitriangular for `b`. When `b` is injective the blocks
-are single indices and this is the usual `LDU` factorization.
+Let $`M` be a square matrix over a commutative ring whose indices are ranked by a map $`b` into a
+linear order, so that the indices fall into consecutive blocks $`\{i \mid b(i) = c\}`. A *block
+$`LDU` factorization* of $`M` is an equation $`M = L \cdot D \cdot U` in which $`L` is block lower
+unitriangular, $`D` is block diagonal and $`U` is block upper unitriangular for $`b`. When $`b` is
+injective the blocks are single indices and this is the usual $`LDU` factorization.
 
-The *leading blocks* of `M` are its square blocks on the initial segments `{j | b j ≤ b i}`, and
-their determinants are the *leading block minors*. This file proves that `M` has a block `LDU`
-factorization with invertible middle factor exactly when every leading block minor is a unit, and
-that this factorization is then unique. The leading blocks of `L * D * U` are the products of the
-leading blocks of the factors, so its leading block minors are those of `D`; this is the
-direction from a factorization to the minors. Conversely, if the leading blocks on the strict
-initial segments `{j | b j < b i}` have unit determinants, row reduction by a block lower
-unitriangular matrix makes `M` block upper triangular, the same reduction applied to the columns
-makes it block lower triangular, and what is left in the middle is block diagonal. Uniqueness holds
-because a matrix that is at once block lower triangular with identity diagonal blocks after a
-block diagonal factor, and block upper triangular, is that block diagonal factor.
+The _leading blocks_ of $`M` are its square blocks on the initial segments
+$`\{j \mid b(j) \le b(i)\}`, and their determinants are the _leading block minors_. This file proves
+that $`M` has a block $`LDU` factorization with invertible middle factor exactly when every leading
+block minor is a unit, and that this factorization is then unique. The leading blocks of
+$`L \cdot D \cdot U` are the products of the leading blocks of the factors, so its leading block
+minors are those of $`D`; this is the direction from a factorization to the minors. Conversely, if
+the leading blocks on the strict initial segments $`\{j \mid b(j) < b(i)\}` have unit determinants,
+row reduction by a block lower unitriangular matrix makes $`M` block upper triangular, the same
+reduction applied to the columns makes it block lower triangular, and what is left in the middle is
+block diagonal. Uniqueness holds because a matrix that is at once block lower triangular with
+identity diagonal blocks after a block diagonal factor, and block upper triangular, is that block
+diagonal factor.
 
-On points this describes the *big cell* of `GLₙ` attached to the ranking: the matrices whose
-leading block minors are invertible are exactly the products of a block lower unitriangular, an
-invertible block diagonal and a block upper unitriangular matrix, and the three factors are
-unique. Ring homomorphisms preserve all three shapes (`Matrix.BlockUnitriangular.map` and
-`Matrix.BlockTriangular.map`), so by uniqueness the factorization commutes with any change of the
-coefficient ring. The leading blocks of a product `L * g * U` with `L` block lower triangular and
-`U` block upper triangular are the products of the leading blocks of the three factors
-(`Matrix.BlockTriangular.toSquareBlockProp_mul_of_toDual` and
-`Matrix.BlockTriangular.toSquareBlockProp_mul`, in `TauCeti.LinearAlgebra.Matrix.Block`), which is
-how membership in the big cell is read off a Bruhat normal form.
+On points this describes the _big cell_ of $`\operatorname{GL}_n` attached to the ranking: the
+matrices whose leading block minors are invertible are exactly the products of a block lower
+unitriangular, an invertible block diagonal and a block upper unitriangular matrix, and the three
+factors are unique. Ring homomorphisms preserve all three shapes
+({forward}`Matrix.BlockUnitriangular.map` and {name}`Matrix.BlockTriangular.map`), so by uniqueness
+the factorization commutes with any change of the coefficient ring. The leading blocks of a product
+$`L \cdot g \cdot U` with $`L` block lower triangular and $`U` block upper triangular are the
+products of the leading blocks of the three factors
+({name}`Matrix.BlockTriangular.toSquareBlockProp_mul_of_toDual` and
+{name}`Matrix.BlockTriangular.toSquareBlockProp_mul`, in
+{module}`TauCeti.LinearAlgebra.Matrix.Block`), which is how membership in the big cell is read off a
+Bruhat normal form.
 
 ## Main definitions
 
-* `Matrix.BlockUnitriangular`: block triangular with identity diagonal blocks, characterized by
-  `Matrix.blockUnitriangular_iff`, and for a linear order of the blocks by
-  `Matrix.blockUnitriangular_iff_forall_le`.
-* `Matrix.IsInCornerBlock`: matrices supported on the `(s, t)` block of a labelling `ε`, stable
-  under block-diagonal multiplication (`Matrix.IsInCornerBlock.mul_mul`).
+* {forward}`Matrix.BlockUnitriangular`: block triangular with identity diagonal blocks,
+  characterized by {forward}`Matrix.blockUnitriangular_iff`, and for a linear order of the blocks by
+  {forward}`Matrix.blockUnitriangular_iff_forall_le`.
+* {forward}`Matrix.IsInCornerBlock`: matrices supported on the $`(s, t)` block of a labelling
+  $`\varepsilon`, stable under block-diagonal multiplication
+  ({forward}`Matrix.IsInCornerBlock.mul_mul`).
 
 ## Main results
 
-* `Matrix.BlockUnitriangular.det_eq_one`, `Matrix.BlockUnitriangular.mul` and
-  `Matrix.BlockUnitriangular.inv`: block unitriangular matrices have determinant one and are
-  closed under products and inverses.
-* `TauCeti.blockUnitriangular_unitDiagonalMatrixOfEntries`: the unit diagonal matrix with
+* {forward}`Matrix.BlockUnitriangular.det_eq_one`, {forward}`Matrix.BlockUnitriangular.mul` and
+  {forward}`Matrix.BlockUnitriangular.inv`: block unitriangular matrices have determinant one and
+  are closed under products and inverses.
+* {forward}`TauCeti.blockUnitriangular_unitDiagonalMatrixOfEntries`: the unit diagonal matrix with
   prescribed entries above the diagonal blocks is block unitriangular.
-* `Matrix.submatrix_mul_of_apply_eq_one_apply`: if the columns `f b` of `A` agree with the
-  identity matrix outside the rows `f a` with `a < b`, the columns `f` of `B * A` only involve the
-  block of `A` on `f`.
-* `Matrix.BlockUnitriangular.mul_apply_of_covBy`: one step above the diagonal blocks, a product
-  of block unitriangular matrices has the sum of the entries of its factors.
-* `Matrix.mul_eq_of_blockUnitriangular_toDual`: a block diagonal matrix multiplied on the left by
-  a block lower unitriangular matrix is unchanged once the product is block upper triangular.
-* `Matrix.det_toSquareBlockProp_blockLDU`: the leading block minors of `L * D * U` are those of
-  `D`.
-* `Matrix.IsHermitian.exists_blockLDU`: a Hermitian matrix whose leading block minors are units
-  admits a symmetric block `LDU` factorization `G = Uᴴ * D * U` with `D` Hermitian block diagonal
-  and `U` block upper unitriangular.
-* `Matrix.det_submatrix_castLE_mul_mul`: for `Fin n`-indexed matrices, the leading principal
-  minors of `L * M * U` are those of `M` for lower unitriangular `L` and upper unitriangular `U`.
-* `Matrix.exists_blockUnitriangular_mul_blockTriangular`: block row reduction.
-* `Matrix.exists_blockLDU`: a block `LDU` factorization exists when the leading blocks on the
-  strict initial segments have unit determinants.
-* `Matrix.eq_of_blockLDU_eq`: uniqueness of the factorization with invertible middle factor.
-* `Matrix.IsInCornerBlock.blockUnitriangular_of_sub_one`,
-  `Matrix.IsInCornerBlock.det_eq_one_of_sub_one`: if `x - 1` lies in one corner block, `x` is block
-  unitriangular for every ranking putting `s` before `t`, and `x.det = 1` when `s ≠ t`.
-* `Matrix.exists_blockLDU_iff`: a block `LDU` factorization with invertible middle factor exists
-  exactly when all leading block minors are units.
+* {forward}`Matrix.submatrix_mul_of_apply_eq_one_apply`: if the columns $`f(b)` of $`A` agree with
+  the identity matrix outside the rows $`f(a)` with $`a < b`, the columns $`f` of $`B \cdot A` only
+  involve the block of $`A` on $`f`.
+* {forward}`Matrix.BlockUnitriangular.mul_apply_of_covBy`: one step above the diagonal blocks, a
+  product of block unitriangular matrices has the sum of the entries of its factors.
+* {forward}`Matrix.mul_eq_of_blockUnitriangular_toDual`: a block diagonal matrix multiplied on the
+  left by a block lower unitriangular matrix is unchanged once the product is block upper
+  triangular.
+* {forward}`Matrix.det_toSquareBlockProp_blockLDU`: the leading block minors of $`L \cdot D \cdot U`
+  are those of $`D`.
+* {forward}`Matrix.IsHermitian.exists_blockLDU`: a Hermitian matrix whose leading block minors are
+  units admits a symmetric block $`LDU` factorization $`G = U^{H} \cdot D \cdot U` with $`D`
+  Hermitian block diagonal and $`U` block upper unitriangular.
+* {forward}`Matrix.det_submatrix_castLE_mul_mul`: for {forward_lean}`Fin n`-indexed matrices, the
+  leading principal minors of $`L \cdot M \cdot U` are those of $`M` for lower unitriangular $`L`
+  and upper unitriangular $`U`.
+* {forward}`Matrix.exists_blockUnitriangular_mul_blockTriangular`: block row reduction.
+* {forward}`Matrix.exists_blockLDU`: a block $`LDU` factorization exists when the leading blocks on
+  the strict initial segments have unit determinants.
+* {forward}`Matrix.eq_of_blockLDU_eq`: uniqueness of the factorization with invertible middle
+  factor.
+* {forward}`Matrix.IsInCornerBlock.blockUnitriangular_of_sub_one`,
+  {forward}`Matrix.IsInCornerBlock.det_eq_one_of_sub_one`: if $`x - 1` lies in one corner block,
+  $`x` is block unitriangular for every ranking putting $`s` before $`t`, and $`\det(x) = 1` when
+  $`s \ne t`.
+* {forward}`Matrix.exists_blockLDU_iff`: a block $`LDU` factorization with invertible middle factor
+  exists exactly when all leading block minors are units.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, §3.5.
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, AMS (2003), Part II,
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, AMS (2003), Part II,
   Chapter 1.
 
 ## Provenance
 
-`Matrix.IsInCornerBlock`, `Matrix.IsInCornerBlock.mul_mul` and
-`Matrix.IsInCornerBlock.blockUnitriangular_of_sub_one` are adapted from `New.IsInCornerBlock`,
-`IsInCornerBlock.mul_mul` and `IsInCornerBlock.isBorelMatrix_and_diagChar_eq_one` in
-`src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean` of grh-lean
-(https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `ℂ` and `ℤˣ` to arbitrary rings and
-labellings and stated through `Matrix.BlockUnitriangular`.
+{forward}`Matrix.IsInCornerBlock`, {forward}`Matrix.IsInCornerBlock.mul_mul` and
+{forward}`Matrix.IsInCornerBlock.blockUnitriangular_of_sub_one` are adapted from the source's
+corner-block predicate, {forward (full := Matrix.IsInCornerBlock.mul_mul)}`IsInCornerBlock.mul_mul`
+and [`IsInCornerBlock.isBorelMatrix_and_diagChar_eq_one`][ModelFunction-338] in
+[src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean][ModelFunction] of grh-lean
+(https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh, Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from $`\mathbb{C}` and $`\mathbb{Z}^x` to arbitrary
+rings and labellings and stated through {forward}`Matrix.BlockUnitriangular`.
+
+[ModelFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean
+[ModelFunction-338]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean#L338
 -/
 
 public section
@@ -113,10 +128,10 @@ section Defs
 
 variable [Zero R] [One R] [LT α] {M : Matrix m m R} {b : m → α}
 
-/-- A square matrix is *block unitriangular* for a ranking `b` of its indices when it is block
-triangular for `b` (`Matrix.BlockTriangular`) and each of its diagonal blocks is the identity: its
-entry at `(i, j)` is that of the identity matrix whenever `b i = b j`. Ranking by `toDual ∘ b`
-instead of `b` gives the block lower unitriangular matrices. -/
+/-- A square matrix is _block unitriangular_ for a ranking {lean}`b` of its indices when it is block
+triangular for {lean}`b` ({name}`Matrix.BlockTriangular`) and each of its diagonal blocks is the
+identity: its entry at $`(i, j)` is that of the identity matrix whenever $`b(i) = b(j)`. Ranking by
+{lean}`toDual ∘ b` instead of {lean}`b` gives the block lower unitriangular matrices. -/
 def BlockUnitriangular (M : Matrix m m R) (b : m → α) : Prop :=
   M.BlockTriangular b ∧ ∀ ⦃i j⦄, b i = b j → M i j = (1 : Matrix m m R) i j
 
@@ -170,8 +185,8 @@ theorem BlockUnitriangular.submatrix {n : Type*} [DecidableEq n] (h : M.BlockUni
   ⟨h.1.submatrix, fun i j hij => by
     rw [submatrix_apply, h.2 hij, ← submatrix_one f hf, submatrix_apply]⟩
 
-/-- Restricting an upper unitriangular `(n + 1) × (n + 1)` matrix along `Fin.castSucc` keeps it
-upper unitriangular for the `ℕ`-valued ranking `Fin.val`. -/
+/-- Restricting an upper unitriangular $`(n + 1) \times (n + 1)` matrix along {name}`Fin.castSucc`
+keeps it upper unitriangular for the $`\mathbb{N}`-valued ranking {name}`Fin.val`. -/
 theorem BlockUnitriangular.submatrix_castSucc {n : ℕ} {M : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
     (h : M.BlockUnitriangular id) :
     (M.submatrix Fin.castSucc Fin.castSucc).BlockUnitriangular fun a ↦ (a : ℕ) :=
@@ -180,9 +195,9 @@ theorem BlockUnitriangular.submatrix_castSucc {n : ℕ} {M : Matrix (Fin (n + 1)
     ⟨fun _ _ hij ↦ h'.blockTriangular (Fin.castSucc_lt_castSucc_iff.2 hij),
       fun _ _ hij ↦ h'.apply_of_eq (congrArg _ (Fin.ext hij))⟩
 
-/-- Let `f` pick out some indices, ordered by a linear order on its domain. If each column `f b` of
-`A` agrees with the identity matrix outside the rows `f a` with `a < b`, then the block of `A` on
-the rows and columns `f` is unitriangular. -/
+/-- Let {lean}`f` pick out some indices, ordered by a linear order on its domain. If each column
+$`f(b)` of {lean}`A` agrees with the identity matrix outside the rows $`f(a)` with $`a < b`, then
+the block of {lean}`A` on the rows and columns {lean}`f` is unitriangular. -/
 theorem blockUnitriangular_submatrix_of_apply_eq_one_apply {ι : Type*} [LinearOrder ι]
     (A : Matrix m m R) {f : ι → m} (hf : Function.Injective f)
     (hA : ∀ k b, (∀ a, f a = k → b ≤ a) → A k (f b) = (1 : Matrix m m R) k (f b)) :
@@ -198,7 +213,7 @@ theorem BlockUnitriangular.toSquareBlockProp (h : M.BlockUnitriangular b) (p : m
     (M.toBlock p p).BlockUnitriangular (b ∘ Subtype.val) :=
   h.submatrix Subtype.val_injective
 
-/-- Applying a map of coefficients that preserves `0` and `1`, such as a ring homomorphism,
+/-- Applying a map of coefficients that preserves $`0` and $`1`, such as a ring homomorphism,
 entrywise keeps a matrix block unitriangular. -/
 theorem BlockUnitriangular.map {S F : Type*} [Zero S] [One S] [FunLike F R S] [ZeroHomClass F R S]
     [OneHomClass F R S] (f : F) (h : M.BlockUnitriangular b) : (M.map f).BlockUnitriangular b :=
@@ -244,9 +259,10 @@ section Mul
 
 variable [Fintype m] [NonAssocSemiring R] [LinearOrder α] {A B : Matrix m m R} {b : m → α}
 
-/-- Let `f` pick out some indices, ordered by a linear order on its domain. If each column `f b` of
-`A` agrees with the identity matrix outside the rows `f a` with `a < b`, then the columns `f` of a
-product `B * A` are computed through the block of `A` on the rows and columns `f`. -/
+/-- Let {lean}`f` pick out some indices, ordered by a linear order on its domain. If each column
+$`f(b)` of {lean}`A` agrees with the identity matrix outside the rows $`f(a)` with $`a < b`, then
+the columns {lean}`f` of a product $`B \cdot A` are computed through the block of {lean}`A` on the
+rows and columns {lean}`f`. -/
 theorem submatrix_mul_of_apply_eq_one_apply {l n ι : Type*} [Fintype ι] [LinearOrder ι]
     (B : Matrix l m R) (A : Matrix m m R) (g : n → l) {f : ι → m} (hf : Function.Injective f)
     (hA : ∀ k b, (∀ a, f a = k → b ≤ a) → A k (f b) = (1 : Matrix m m R) k (f b)) :
@@ -292,8 +308,8 @@ theorem BlockUnitriangular.mul_apply_of_covBy (hA : A.BlockUnitriangular b)
       · rw [hB.1 hjk, mul_zero]
       · rw [hB.2 hjk.symm, one_apply_ne hkj, mul_zero]
 
-/-- A block diagonal matrix `D`, multiplied on the left by a block lower unitriangular matrix, is
-unchanged as soon as the product is block upper triangular. -/
+/-- A block diagonal matrix {lean}`D`, multiplied on the left by a block lower unitriangular matrix,
+is unchanged as soon as the product is block upper triangular. -/
 theorem mul_eq_of_blockUnitriangular_toDual {Z D : Matrix m m R}
     (hZ : Z.BlockUnitriangular (toDual ∘ b)) (hD : D.BlockTriangular b)
     (hD' : D.BlockTriangular (toDual ∘ b)) (hZD : (Z * D).BlockTriangular b) : Z * D = D := by
@@ -326,9 +342,9 @@ theorem BlockUnitriangular.inv (h : M.BlockUnitriangular b) : M⁻¹.BlockUnitri
 
 /-! ### Row reduction and existence -/
 
-/-- The multipliers of block row reduction: row `i` holds, on the columns of rank below `b i`, the
-coefficients expressing minus row `i` of `M` on those columns through the rows of rank below
-`b i`, and vanishes elsewhere. -/
+/-- The multipliers of block row reduction: row $`i` holds, on the columns of rank below $`b(i)`,
+the coefficients expressing minus row $`i` of {lean}`M` on those columns through the rows of rank
+below $`b(i)`, and vanishes elsewhere. -/
 private noncomputable def rowMultiplier (b : m → α) (M : Matrix m m R) : Matrix m m R :=
   of fun i k => if h : b k < b i then
     -((fun j : {j // b j < b i} => M i j) ᵥ*
@@ -376,18 +392,19 @@ private theorem blockTriangular_one_add_rowMultiplier_mul (M : Matrix m m R)
     Finset.sum_congr rfl fun (k : {k // b k < b i}) _ => by
       rw [rowMultiplier_apply_of_lt M k.property, Subtype.coe_eta], hsum, add_neg_cancel]
 
-/-- **Block row reduction.** If, for every index `i`, the leading block of `M` on the indices of
-rank strictly below `b i` has a unit determinant, then some block lower unitriangular matrix `P`
-makes `P * M` block upper triangular. -/
+/-- *Block row reduction.* If, for every index $`i`, the leading block of {lean}`M` on the indices
+of rank strictly below $`b(i)` has a unit determinant, then some block lower unitriangular matrix
+$`P` makes $`P \cdot M` block upper triangular. -/
 theorem exists_blockUnitriangular_mul_blockTriangular (M : Matrix m m R)
     (hM : ∀ i, IsUnit (M.toBlock (fun j => b j < b i) (fun j => b j < b i)).det) :
     ∃ P : Matrix m m R, P.BlockUnitriangular (toDual ∘ b) ∧ (P * M).BlockTriangular b :=
   ⟨1 + rowMultiplier b M, blockUnitriangular_one_add_rowMultiplier M,
     blockTriangular_one_add_rowMultiplier_mul M hM⟩
 
-/-- **Existence of a block `LDU` factorization.** If, for every index `i`, the leading block of `M`
-on the indices of rank strictly below `b i` has a unit determinant, then `M = L * D * U` with `L`
-block lower unitriangular, `D` block diagonal and `U` block upper unitriangular for `b`. -/
+/-- *Existence of a block $`LDU` factorization.* If, for every index $`i`, the leading block of
+{lean}`M` on the indices of rank strictly below $`b(i)` has a unit determinant, then
+$`M = L \cdot D \cdot U` with $`L` block lower unitriangular, $`D` block diagonal and $`U` block
+upper unitriangular for {lean}`b`. -/
 theorem exists_blockLDU (M : Matrix m m R)
     (hM : ∀ i, IsUnit (M.toBlock (fun j => b j < b i) (fun j => b j < b i)).det) :
     ∃ L D U : Matrix m m R, L.BlockUnitriangular (toDual ∘ b) ∧ D.BlockTriangular b ∧
@@ -413,7 +430,7 @@ theorem exists_blockLDU (M : Matrix m m R)
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of the block `LDU` factorization.** Two block `LDU` factorizations of the same
+/-- *Uniqueness of the block $`LDU` factorization.* Two block $`LDU` factorizations of the same
 matrix with invertible middle factor coincide. -/
 theorem eq_of_blockLDU_eq {L D U L' D' U' : Matrix m m R}
     (hL : L.BlockUnitriangular (toDual ∘ b)) (hD : D.BlockTriangular b)
@@ -455,8 +472,9 @@ theorem eq_of_blockLDU_eq {L D U L' D' U' : Matrix m m R}
 
 /-! ### Leading block minors -/
 
-/-- **Leading block minors of a block `LDU` product.** On a set of indices that is down-closed for
-`b`, the square block of `L * D * U` has the same determinant as that of `D`. -/
+/-- *Leading block minors of a block $`LDU` product.* On a set of indices that is down-closed for
+{lean}`b`, the square block of $`L \cdot D \cdot U` has the same determinant as that of {lean}`D`.
+-/
 theorem det_toSquareBlockProp_blockLDU {L D U : Matrix m m R}
     (hL : L.BlockUnitriangular (toDual ∘ b)) (hU : U.BlockUnitriangular b) {p : m → Prop}
     [DecidablePred p] (hp : ∀ ⦃i j⦄, b j ≤ b i → p i → p j) :
@@ -464,8 +482,8 @@ theorem det_toSquareBlockProp_blockLDU {L D U : Matrix m m R}
   rw [hU.1.toSquareBlockProp_mul hp, hL.1.toSquareBlockProp_mul_of_toDual hp, det_mul, det_mul,
     (hL.toSquareBlockProp p).det_eq_one, (hU.toSquareBlockProp p).det_eq_one, one_mul, mul_one]
 
-/-- The leading principal submatrix of order `l` of a matrix indexed by `Fin n` is its square
-block on the indices below `l`, up to reindexing. -/
+/-- The leading principal submatrix of order {lean}`l` of a matrix indexed by {lean}`Fin n` is its
+square block on the indices below {lean}`l`, up to reindexing. -/
 theorem det_submatrix_castLE_eq_det_toSquareBlockProp {n l : ℕ} (M : Matrix (Fin n) (Fin n) R)
     (h : l ≤ n) :
     (M.submatrix (Fin.castLE h) (Fin.castLE h)).det =
@@ -474,8 +492,9 @@ theorem det_submatrix_castLE_eq_det_toSquareBlockProp {n l : ℕ} (M : Matrix (F
   refine congrArg det (ext fun i j => ?_)
   simp
 
-/-- **Leading principal minors of `L * M * U`.** For a lower unitriangular `L` and an upper
-unitriangular `U`, the leading principal minors of `L * M * U` are those of `M`. -/
+/-- *Leading principal minors of $`L \cdot M \cdot U`.* For a lower unitriangular {lean}`L` and an
+upper unitriangular {lean}`U`, the leading principal minors of $`L \cdot M \cdot U` are those of
+{lean}`M`. -/
 theorem det_submatrix_castLE_mul_mul {n l : ℕ} {L M U : Matrix (Fin n) (Fin n) R}
     (hL : L.BlockUnitriangular toDual) (hU : U.BlockUnitriangular id) (h : l ≤ n) :
     ((L * M * U).submatrix (Fin.castLE h) (Fin.castLE h)).det =
@@ -485,9 +504,9 @@ theorem det_submatrix_castLE_mul_mul {n l : ℕ} {L M U : Matrix (Fin n) (Fin n)
   exact det_toSquareBlockProp_blockLDU (b := id) hL hU fun i j hji hi =>
     (Fin.le_iff_val_le_val.1 hji).trans_lt hi
 
-/-- **Block `LDU` factorization and leading block minors.** A square matrix has a block `LDU`
+/-- *Block $`LDU` factorization and leading block minors.* A square matrix has a block $`LDU`
 factorization with invertible middle factor if and only if each of its leading block minors, the
-determinants of its square blocks on the initial segments `{j | b j ≤ b i}`, is a unit. -/
+determinants of its square blocks on the initial segments $`\{j \mid b(j) \le b(i)\}`, is a unit. -/
 theorem exists_blockLDU_iff (M : Matrix m m R) :
     (∀ i, IsUnit (M.toBlock (fun j => b j ≤ b i) (fun j => b j ≤ b i)).det) ↔
       ∃ L D U : Matrix m m R, L.BlockUnitriangular (toDual ∘ b) ∧ D.BlockTriangular b ∧
@@ -516,9 +535,9 @@ theorem exists_blockLDU_iff (M : Matrix m m R) :
     rw [det_toSquareBlockProp_blockLDU hL hU hp]
     exact hD.isUnit_det_toSquareBlockProp hDdet hp
 
-/-- **Hermitian block `LDU` factorization.** A Hermitian matrix whose leading block minors are
-units admits a symmetric block `LDU` factorization `G = Uᴴ * D * U` with `D` Hermitian block
-diagonal (with unit determinant) and `U` block upper unitriangular. -/
+/-- *Hermitian block $`LDU` factorization.* A Hermitian matrix whose leading block minors are units
+admits a symmetric block $`LDU` factorization $`G = U^{H} \cdot D \cdot U` with $`D` Hermitian block
+diagonal (with unit determinant) and $`U` block upper unitriangular. -/
 theorem IsHermitian.exists_blockLDU [StarRing R] {G : Matrix m m R} (hG : G.IsHermitian)
     (hminors : ∀ i, IsUnit (G.toBlock (fun j ↦ b j ≤ b i) (fun j ↦ b j ≤ b i)).det) :
     ∃ D U : Matrix m m R, D.BlockTriangular b ∧ D.BlockTriangular (toDual ∘ b) ∧
@@ -541,21 +560,22 @@ end CommRing
 section CornerBlock
 
 omit [DecidableEq m] in
-/-- A matrix `y` lies in the `(s, t)` **corner block** of a labelling `ε : m → β` if all its entries
-vanish except those in a row labelled `s` and a column labelled `t`. The block may be diagonal
-(`s = t`); the lemmas about `x - 1` below that need an off-diagonal block assume `s ≠ t`. -/
+/-- A matrix {lean}`y` lies in the $`(s, t)` *corner block* of a labelling
+$`\varepsilon : m \to \beta` if all its entries vanish except those in a row labelled {lean}`s` and
+a column labelled {lean}`t`. The block may be diagonal ($`s = t`); the lemmas about $`x - 1` below
+that need an off-diagonal block assume $`s \ne t`. -/
 def IsInCornerBlock {β : Type*} [Zero R] (y : Matrix m m R) (ε : m → β) (s t : β) : Prop :=
   ∀ i j : m, ¬(ε i = s ∧ ε j = t) → y i j = 0
 
 omit [DecidableEq m] in
-/-- Characterization of `Matrix.IsInCornerBlock`. -/
+/-- Characterization of {name}`Matrix.IsInCornerBlock`. -/
 theorem isInCornerBlock_iff {β : Type*} [Zero R] {y : Matrix m m R} {ε : m → β} {s t : β} :
     y.IsInCornerBlock ε s t ↔ ∀ i j : m, ¬(ε i = s ∧ ε j = t) → y i j = 0 :=
   Iff.rfl
 
 omit [DecidableEq m] in
 /-- A corner block is stable under left and right multiplication by matrices that are
-block-diagonal for `ε`. -/
+block-diagonal for {lean}`ε`. -/
 theorem IsInCornerBlock.mul_mul {β : Type*} [Fintype m] [Semiring R] {ε : m → β} {s t : β}
     {y p q : Matrix m m R} (hy : y.IsInCornerBlock ε s t)
     (hp : ∀ i j, ε i ≠ ε j → p i j = 0) (hq : ∀ i j, ε i ≠ ε j → q i j = 0) :
@@ -569,15 +589,16 @@ theorem IsInCornerBlock.mul_mul {β : Type*} [Fintype m] [Semiring R] {ε : m �
     · simp [hp i a hrow]
   simp only [Matrix.mul_apply, Finset.sum_mul, hterm, Finset.sum_const_zero]
 
-/-- If `x - 1` lies in the `(s, t)` corner block and the ranking `b` puts every `s`-labelled index
-strictly before every `t`-labelled index, then `x` is block unitriangular for `b`. -/
+/-- If $`x - 1` lies in the $`(s, t)` corner block and the ranking {lean}`b` puts every
+{lean}`s`-labelled index strictly before every {lean}`t`-labelled index, then {lean}`x` is block
+unitriangular for {lean}`b`. -/
 theorem IsInCornerBlock.blockUnitriangular_of_sub_one {β : Type*} [Preorder α] [Ring R]
     {ε : m → β} {s t : β} {b : m → α} {x : Matrix m m R} (hx : (x - 1).IsInCornerBlock ε s t)
     (hfirst : ∀ i j : m, ε i = s → ε j = t → b i < b j) : x.BlockUnitriangular b :=
   blockUnitriangular_of_apply_eq_one_apply_of_not_lt fun i j hij ↦ by
     simpa [sub_eq_zero] using hx i j fun ⟨hs, ht⟩ ↦ hij (hfirst i j hs ht)
 
-/-- If `x - 1` lies in an off-diagonal corner block (`s ≠ t`), then `x.det = 1`. -/
+/-- If $`x - 1` lies in an off-diagonal corner block ($`s \ne t`), then {lean}`x.det = 1`. -/
 theorem IsInCornerBlock.det_eq_one_of_sub_one {β : Type*} [Fintype m] [CommRing R] {ε : m → β}
     {s t : β} {x : Matrix m m R} (hx : (x - 1).IsInCornerBlock ε s t) (hst : s ≠ t) :
     x.det = 1 := by
@@ -591,8 +612,8 @@ end Matrix
 
 namespace TauCeti
 
-/-- A unit diagonal matrix whose prescribed entries lie above the diagonal blocks of `b` is block
-unitriangular: its entries in the diagonal blocks are those of the identity matrix. -/
+/-- A unit diagonal matrix whose prescribed entries lie above the diagonal blocks of {lean}`b` is
+block unitriangular: its entries in the diagonal blocks are those of the identity matrix. -/
 theorem blockUnitriangular_unitDiagonalMatrixOfEntries {ι α R : Type*} [DecidableEq ι] [Zero R]
     [One R] [Preorder α] {b : ι → α} {P : ι × ι → Prop} (hP : ∀ p, P p → b p.1 < b p.2)
     (f : {p : ι × ι // P p} → R) :

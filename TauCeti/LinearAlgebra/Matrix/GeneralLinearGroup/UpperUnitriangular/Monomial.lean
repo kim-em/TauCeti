@@ -7,28 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial matrices in the upper-unitriangular group
 
-The monomial matrix `P_σ diag(v)`, the product of the permutation matrix
-`TauCeti.permutationGL σ` and the invertible diagonal matrix
-`Matrix.GeneralLinearGroup.diagonal v`, has diagonal entry `v i` at `i` when `σ` fixes `i`, and
-`0` otherwise. Over a nontrivial ring it is therefore
-upper unitriangular only when it is the identity: the monomial matrices meet `Uₙ(R)` trivially.
+The monomial matrix $`P_{\sigma} \operatorname{diag}(v)`, the product of the permutation matrix
+{name}`TauCeti.permutationGL` of $`\sigma` and the invertible diagonal matrix
+{name}`Matrix.GeneralLinearGroup.diagonal` of $`v`, has diagonal entry $`v(i)` at $`i` when
+$`\sigma` fixes $`i`, and $`0` otherwise. Over a nontrivial ring it is therefore upper unitriangular
+only when it is the identity: the monomial matrices meet $`U_n(R)` trivially.
 
 ## Main results
 
-* `TauCeti.permutationGL_mul_diagGL_mem_upperUnitriangularGroup_iff`: `P_σ diag(v)` is upper
-  unitriangular if and only if `σ = 1` and `v = 1`.
-* `TauCeti.permutationGL_mem_upperUnitriangularGroup_iff`: a permutation matrix `P_σ` is upper
-  unitriangular if and only if `σ = 1`.
-* `TauCeti.diagGL_mem_upperUnitriangularGroup_iff`: an invertible diagonal matrix `diag(v)` is
-  upper unitriangular if and only if `v = 1`, over every ring.
+* {forward}`TauCeti.permutationGL_mul_diagGL_mem_upperUnitriangularGroup_iff`:
+  $`P_{\sigma} \operatorname{diag}(v)` is upper unitriangular if and only if $`\sigma = 1` and
+  $`v = 1`.
+* {forward}`TauCeti.permutationGL_mem_upperUnitriangularGroup_iff`: a permutation matrix
+  $`P_{\sigma}` is upper unitriangular if and only if $`\sigma = 1`.
+* {forward}`TauCeti.diagGL_mem_upperUnitriangularGroup_iff`: an invertible diagonal matrix
+  $`\operatorname{diag}(v)` is upper unitriangular if and only if $`v = 1`, over every ring.
 
-The three are simp lemmas of priority `high`. At the default priority the general simp lemma
-`TauCeti.UpperUnitriangularGroup.mem_iff` would rewrite their left-hand sides first, to a statement
-about the underlying matrix, and they would never apply.
+The three are simp lemmas of priority {syntax prio}`high`. At the default priority the general
+simp lemma {name}`TauCeti.UpperUnitriangularGroup.mem_iff` would rewrite their left-hand sides
+first, to a statement about the underlying matrix, and they would never apply.
 -/
 
 public section
@@ -37,7 +41,8 @@ namespace TauCeti
 
 variable {ι R : Type*} [Fintype ι] [LinearOrder ι] [Ring R]
 
-/-- An invertible diagonal matrix `diag(v)` is upper unitriangular if and only if `v = 1`. -/
+/-- An invertible diagonal matrix $`\operatorname{diag}(v)` is upper unitriangular if and only if
+$`v = 1`. -/
 @[simp high]
 theorem diagGL_mem_upperUnitriangularGroup_iff {v : ι → Rˣ} :
     Matrix.GeneralLinearGroup.diagonal v ∈ upperUnitriangularGroup ι R ↔ v = 1 := by
@@ -50,8 +55,8 @@ theorem diagGL_mem_upperUnitriangularGroup_iff {v : ι → Rˣ} :
 
 variable [Nontrivial R]
 
-/-- Over a nontrivial ring, the monomial matrix `P_σ diag(v)` is upper unitriangular if and only
-if it is the identity, that is, `σ = 1` and `v = 1`. -/
+/-- Over a nontrivial ring, the monomial matrix $`P_{\sigma} \operatorname{diag}(v)` is upper
+unitriangular if and only if it is the identity, that is, $`\sigma = 1` and $`v = 1`. -/
 @[simp high]
 theorem permutationGL_mul_diagGL_mem_upperUnitriangularGroup_iff {σ : Equiv.Perm ι}
     {v : ι → Rˣ} :
@@ -71,8 +76,8 @@ theorem permutationGL_mul_diagGL_mem_upperUnitriangularGroup_iff {σ : Equiv.Per
     rw [map_one, map_one, mul_one]
     exact one_mem _
 
-/-- Over a nontrivial ring, the permutation matrix `P_σ` is upper unitriangular if and only if
-`σ = 1`. -/
+/-- Over a nontrivial ring, the permutation matrix $`P_{\sigma}` is upper unitriangular if and only
+if $`\sigma = 1`. -/
 @[simp high]
 theorem permutationGL_mem_upperUnitriangularGroup_iff {σ : Equiv.Perm ι} :
     permutationGL σ ∈ upperUnitriangularGroup ι R ↔ σ = 1 := by

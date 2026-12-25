@@ -8,15 +8,17 @@ module
 public import TauCeti.LinearAlgebra.Matrix.EntryFiltration
 public import TauCeti.RingTheory.MvPolynomial.GaussFiltration
 
+set_option doc.verso true
+
 /-!
 # Two-sided Gauss bounds for ordered matrix products and their cofactors
 
 Suppose each factor has an entrywise Gauss bound for a chosen weight and its negative.
 When the intermediate shifts match, coefficients of an ordered product that survive modulo
-`w ^ k` lie in a weight interval centered at the endpoint difference. In the cofactor matrix
+$`w^k` lie in a weight interval centered at the endpoint difference. In the cofactor matrix
 the center is the sum of the initial row shifts minus the sum of the final column shifts,
 omitting the deleted row and column. The sum of the factor errors is charged once per
-surviving row, and `k - 1` is added once.
+surviving row, and $`k - 1` is added once.
 
 These are the two matrix cases of weight telescoping in the Frobenius substitution argument
 of [grh-lean, `FrobeniusFactors.lean`][frob].
@@ -35,8 +37,8 @@ variable {R σ n : Type*} [CommRing R] [Fintype n] [DecidableEq n] {l : ℕ}
   {A : Fin l → Matrix n n (MvPolynomial σ R)}
 
 /-- For an ordered product of polynomial matrices, opposite Gauss bounds on the factors
-confine the weight of an entry's coefficient not divisible by `w ^ k` to within the sum of the
-factor errors plus `k - 1` of its endpoint weight. -/
+confine the weight of an entry's coefficient not divisible by $`w^k` to within the sum of the
+factor errors plus $`k - 1` of its endpoint weight. -/
 theorem abs_weight_sub_le_of_not_dvd_coeff_list_prod_ofFn
     (hpos : ∀ s, A s ∈ entryFiltration (gaussFiltration (adicFiltration w) c)
       (u s.castSucc) (u s.succ) (-e s))

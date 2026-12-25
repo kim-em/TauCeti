@@ -23,6 +23,9 @@ import TauCeti.Data.Matrix.DotProduct
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix-vector multiplication
@@ -32,124 +35,134 @@ square-zero matrix annihilates every vector in two steps. This is the form in wh
 of a root operator reaches the vector it acts on.
 
 Over an ordered semiring, multiplication by an entrywise nonnegative matrix is monotone and
-preserves nonnegativity, a dot product with a vector of entries at least `1` bounds each
-coordinate of a nonnegative vector, and a matrix whose row `i` is strictly positive sends a nonzero
-nonnegative vector to one whose coordinate `i` is strictly positive.
+preserves nonnegativity, a dot product with a vector of entries at least $`1` bounds each
+coordinate of a nonnegative vector, and a matrix whose row $`i` is strictly positive sends a nonzero
+nonnegative vector to one whose coordinate $`i` is strictly positive.
 
-When row `i` of a matrix vanishes off the diagonal, coordinate `i` of a product with a vector only
-sees coordinate `i` of that vector. In particular such a matrix maps the coordinate hyperplane
-`{v | v i = 0}` into itself.
+When row $`i` of a matrix vanishes off the diagonal, coordinate $`i` of a product with a vector only
+sees coordinate $`i` of that vector. In particular such a matrix maps the coordinate hyperplane
+$`\{v \mid v(i) = 0\}` into itself.
 
 Subtracting a matrix from a constant diagonal matrix turns its eigenvector equation into a
 homogeneous linear system, with no multiplicative identity needed. The coordinate differences
-`(W *ᵥ x + b) i - (W *ᵥ x + b) j` of an affine map are themselves an affine map of `x`, with the
-row differences `W i - W j` as its matrix.
+$`(W x + b)(i) - (W x + b)(j)` of an affine map are themselves an affine map of $`x`, with the
+row differences $`W(i) - W(j)` as its matrix.
 
-If a map multiplies the error with respect to a point `z` by a matrix `A`, its `k`-th iterate
-multiplies that error by `A ^ k`; this is the error propagation of an affine iteration.
+If a map multiplies the error with respect to a point $`z` by a matrix $`A`, its $`k`-th iterate
+multiplies that error by $`A^k`; this is the error propagation of an affine iteration.
 
 An eigenvector of a matrix is an eigenvector of each of its powers, with the eigenvalue in any
-monoid of scalars whose action commutes with multiplication of the entries. So when `X ^ m` is a
-scalar matrix `c • 1`, every eigenvalue `ν` of `X` satisfies `ν ^ m = c`. If `A B = ζ • (B A)`,
-then `B` maps eigenvectors of `A` to eigenvectors, multiplying the eigenvalue by `ζ`.
+monoid of scalars whose action commutes with multiplication of the entries. So when $`X^m` is a
+scalar matrix $`c \cdot 1`, every eigenvalue $`\nu` of $`X` satisfies $`\nu^m = c`. If
+$`A B = \zeta \cdot (B A)`, then $`B` maps eigenvectors of $`A` to eigenvectors, multiplying the
+eigenvalue by $`\zeta`.
 
-For a matrix `Q` and a multiplicative map `σ`, the pairing `(σ ∘ x) ⬝ᵥ (Q *ᵥ y)` scales by
-`σ c * c` along a line. When `σ` is also additive, such as a ring endomorphism, this pairing is
-the `σ`-sesquilinear form of `Q`.
+For a matrix $`Q` and a multiplicative map $`\sigma`, the pairing $`(\sigma \circ x) \cdot (Q y)`
+scales by $`\sigma(c) \cdot c` along a line. When $`\sigma` is also additive, such as a ring
+endomorphism, this pairing is the $`\sigma`-sesquilinear form of $`Q`.
 
-Since `1 - Aᵏ = (1 - A) (1 + A + ⋯ + Aᵏ⁻¹)`, the image of `1 - Aᵏ` lies in the image of `1 - A`, so
-every power of `A` acts trivially on the quotient `Rⁿ / (1 - A) Rⁿ`.
+Since $`1 - A^k = (1 - A) (1 + A + \cdots + A^{k-1})`, the image of $`1 - A^k` lies in the image of
+$`1 - A`, so every power of $`A` acts trivially on the quotient $`R^n / (1 - A) R^n`.
 
 Casting the entries of an integer matrix and of an integer vector into a ring commutes with both
-matrix-vector and vector-matrix multiplication. Consequently, by Cramer's rule, if an integer
-square matrix `B` has determinant `±1`, the solution of `B z = v` for an integer vector `v` over
-any commutative ring is the integer vector `B⁻¹ v`.
+matrix-vector and vector-matrix multiplication. Consequently, by Cramer's rule, if an integer square
+matrix $`B` has determinant $`\pm1`, the solution of $`B z = v` for an integer vector $`v` over any
+commutative ring is the integer vector $`B^{-1} v`.
 
 A matrix invariant under row and column reindexing sends vectors invariant under the column
 permutation to vectors invariant under the row map.
 
 A right null vector whose last coordinate is a unit lets the submatrix omitting the last column
-reproduce every product `A *ᵥ x`.
+reproduce every product $`A x`.
 
-A `2 × 2` matrix acts linearly on pairs `K × K` by `Matrix.toLinProd` via
-`LinearEquiv.finTwoArrow`. Over a commutative ring without zero divisors, a `2 × 2` matrix fixing
-two vectors whose determinant is nonzero is the identity.
+A $`2 \times 2` matrix acts linearly on pairs $`K \times K` by {forward}`Matrix.toLinProd` via
+{name}`LinearEquiv.finTwoArrow`. Over a commutative ring without zero divisors, a $`2 \times 2`
+matrix fixing two vectors whose determinant is nonzero is the identity.
 
-When `C = ρ * M.map g` for a ring homomorphism `g`, any right kernel vector `a` of `M` transports
-to a right kernel vector `g ∘ a` of `C` (`Matrix.mulVec_comp_eq_zero_of_eq_mul_map`).
+When $`C = \rho \cdot g(M)` (with $`g` applied entrywise to $`M`) for a ring homomorphism $`g`, any
+right kernel vector $`a` of $`M` transports to a right kernel vector $`g \circ a` of $`C`
+({forward}`Matrix.mulVec_comp_eq_zero_of_eq_mul_map`).
 
-An entrywise ring isomorphism `σ : R₁ ≃+* R₂` intertwines `M.mulVecLin` with
-`(M.map σ).mulVecLin` via `LinearEquiv.piCongrRightₛₗ` (`Matrix.piCongrRightₛₗ_mulVecLin`).
+An entrywise ring isomorphism $`\sigma : R_1 \simeq_{+*} R_2` intertwines {name}`Matrix.mulVecLin`
+of $`M` with that of its entrywise image {name}`Matrix.map` under $`\sigma` via
+{name}`LinearEquiv.piCongrRightₛₗ`
+({forward}`Matrix.piCongrRightₛₗ_mulVecLin`).
 
 ## Main definitions
 
-* `Matrix.toLinProd`: the linear action of a `2 × 2` matrix on `K × K`.
+* {forward}`Matrix.toLinProd`: the linear action of a $`2 \times 2` matrix on $`K \times K`.
 
 ## Main results
 
-* `Matrix.mulVec_mulVec_eq_zero_of_sq_eq_zero`: a square-zero matrix annihilates every
+* {forward}`Matrix.mulVec_mulVec_eq_zero_of_sq_eq_zero`: a square-zero matrix annihilates every
   vector in two multiplications.
-* `Matrix.forall_mem_of_mulVec_eq_smul`: recover coordinates in an additive and multiplicative
-  subset using a scaled left inverse with entries in that subset.
-* `Matrix.mulVec_apply_eq_mul_of_forall_ne_eq_zero`: if row `i` of `A` vanishes off the diagonal,
-  then `(A *ᵥ v) i = A i i * v i`.
-* `Matrix.image_diagonal_mulVec_univ_pi`: a diagonal matrix scales each factor of a product set
-  by the corresponding diagonal entry.
-* `Matrix.submatrix_mulVec_apply`: reindexing the rows of `A` by `e` reindexes the entries of
-  `A *ᵥ v` by `e`.
-* `Matrix.mulVec_snoc_zero`: `A *ᵥ Fin.snoc v 0` is the product of `v` with the submatrix of `A`
-  omitting its last column.
-* `Matrix.mulVec_comp_of_submatrix_eq`: multiplying an `e₂`-invariant vector by an
-  `(e₁, e₂)`-invariant matrix yields an `e₁`-invariant vector.
-* `Matrix.diagonal_const_sub_mulVec_eq_zero_iff`: `(a - A) v = 0` for a constant diagonal `a`
-  is the eigenvector equation `A v = a • v`.
-* `Matrix.of_sub_mulVec_add_sub`: the coordinate differences `(W *ᵥ x + b) i - (W *ᵥ x + b) j`
-  are computed by the affine map with the rows `W i - W j` and the offsets `b i - b j`.
-* `Matrix.pow_mulVec_eq_pow_smul`: if `A v = μ • v`, then `A ^ k v = μ ^ k • v`.
-* `Matrix.iterate_sub_eq_pow_mulVec`: if `f y - z = A (y - z)` for all `y`, then
-  `f^[k] x - z = A ^ k (x - z)`.
-* `Matrix.mulVec_pow_mulVec_of_mul_eq_smul_mul`: if `A B = ζ • (B A)` and `A v = μ • v`, then
-  `A (B ^ m v) = (μ ζ ^ m) • B ^ m v`.
-* `Matrix.pow_eq_of_pow_eq_smul_one_of_mulVec_eq_smul`: if `X ^ m = c • 1` and `X v = ν • v`
-  with `v ≠ 0`, then `ν ^ m = c`.
-* `Matrix.mulVec_mono` and `Matrix.mulVec_nonneg`: multiplication by an entrywise nonnegative
-  matrix is monotone and preserves nonnegativity.
-* `Matrix.le_dotProduct_of_one_le`: a coordinate of a nonnegative vector is at most its dot
-  product with a vector whose entries are at least `1`.
-* `Matrix.mulVec_pos`: if row `i` of `A` is strictly positive, then `A` sends a nonzero
-  nonnegative vector to one whose coordinate `i` is strictly positive.
-* `Matrix.submatrix_id_castSucc_mulVec_eq_of_mulVec_eq_zero`: a right null vector with unit last
-  coordinate lets the submatrix omitting the last column reproduce `A *ᵥ x`.
-* `Matrix.comp_smul_dotProduct_mulVec_smul`: `h(c v, c v) = σ c * c * h(v, v)`.
-* `Matrix.forall_mem_sup_span_singleton_mulVec_eq_self`: if `A` fixes `S` and `x`, then `A` fixes
-  `S ⊔ (R ∙ x)`.
-* `Matrix.map_mulVecLin_pi_le_pi_iff`: `A` maps the vectors with coordinates in an ideal `I` on
-  `s` into those with coordinates in `I` on `t` exactly when `A_{ab} ∈ I` for `a ∈ t`, `b ∉ s`.
-* `Matrix.range_mulVecLin_one_sub_pow_le`: `(1 - Aᵏ) Rⁿ ⊆ (1 - A) Rⁿ`.
-* `Matrix.mk_pow_mulVec_quotient_range_one_sub` and `Matrix.mk_mulVec_quotient_range_one_sub`:
-  the powers of `A` act trivially on `Rⁿ / (1 - A) Rⁿ`.
-* `Matrix.map_intCast_mulVec` and `Matrix.map_intCast_vecMul`: casting integer entries commutes
-  with matrix-vector and vector-matrix multiplication.
-* `Matrix.map_intCast_mulVec_eq_intCast_iff`: Cramer's rule for an integer square matrix with
-  unit determinant and an integer right-hand side.
-* `Matrix.toLinProd_apply`: explicit coordinate formula for `Matrix.toLinProd M q`.
-* `Matrix.toLinProd_finTwoArrowEquiv`: transport of `Matrix.toLinProd` along
-  `finTwoArrowEquiv`.
-* `Matrix.eq_one_of_mulVec_eq_self_fin_two`: a `2 × 2` matrix fixing `![b, c]` and `![d, e]`
-  with `b * e - c * d ≠ 0` is the identity.
-* `Matrix.mulVec_comp_eq_zero_of_eq_mul_map`: if `C = ρ * M.map g` and `M *ᵥ a = 0`, then
-  `C *ᵥ (g ∘ a) = 0`.
-* `Matrix.mulVec_algebraMap_smul`: mapping `a • x` into an `R`-algebra scales `M *ᵥ x` by
-  `algebraMap R F a`.
-* `Matrix.map_mul_map_algebraMap_mulVec`: a matrix with entries in `K` moves from the matrix side
-  of `(A * g).map φ *ᵥ x` to the vector.
+* {forward}`Matrix.forall_mem_of_mulVec_eq_smul`: recover coordinates in an additive and
+  multiplicative subset using a scaled left inverse with entries in that subset.
+* {forward}`Matrix.mulVec_apply_eq_mul_of_forall_ne_eq_zero`: if row $`i` of $`A` vanishes off the
+  diagonal, then $`(A v)(i) = A(i, i) \cdot v(i)`.
+* {forward}`Matrix.image_diagonal_mulVec_univ_pi`: a diagonal matrix scales each factor of a product
+  set by the corresponding diagonal entry.
+* {forward}`Matrix.submatrix_mulVec_apply`: reindexing the rows of $`A` by $`e` reindexes the
+  entries of $`A v` by $`e`.
+* {forward}`Matrix.mulVec_snoc_zero`: multiplying $`A` by $`v` extended with a final $`0`
+  ({name}`Fin.snoc`) gives the product of $`v` with the submatrix of $`A` omitting its last column.
+* {forward}`Matrix.mulVec_comp_of_submatrix_eq`: multiplying an $`e_2`-invariant vector by an
+  $`(e_1, e_2)`-invariant matrix yields an $`e_1`-invariant vector.
+* {forward}`Matrix.diagonal_const_sub_mulVec_eq_zero_iff`: $`(a - A) v = 0` for a constant diagonal
+  $`a` is the eigenvector equation $`A v = a \cdot v`.
+* {forward}`Matrix.of_sub_mulVec_add_sub`: the coordinate differences
+  $`(W x + b)(i) - (W x + b)(j)` are computed by the affine map with the rows $`W(i) - W(j)` and the
+  offsets $`b(i) - b(j)`.
+* {forward}`Matrix.pow_mulVec_eq_pow_smul`: if $`A v = \mu \cdot v`, then $`A^k v = \mu^k \cdot v`.
+* {forward}`Matrix.iterate_sub_eq_pow_mulVec`: if $`f(y) - z = A (y - z)` for all $`y`, then
+  $`f^k x - z = A^k (x - z)`.
+* {forward}`Matrix.mulVec_pow_mulVec_of_mul_eq_smul_mul`: if $`A B = \zeta \cdot (B A)` and
+  $`A v = \mu \cdot v`, then $`A (B^m v) = (\mu \zeta^m) \cdot B^m v`.
+* {forward}`Matrix.pow_eq_of_pow_eq_smul_one_of_mulVec_eq_smul`: if $`X^m = c \cdot 1` and
+  $`X v = \nu \cdot v` with $`v \ne 0`, then $`\nu^m = c`.
+* {forward}`Matrix.mulVec_mono` and {forward}`Matrix.mulVec_nonneg`: multiplication by an entrywise
+  nonnegative matrix is monotone and preserves nonnegativity.
+* {forward}`Matrix.le_dotProduct_of_one_le`: a coordinate of a nonnegative vector is at most its dot
+  product with a vector whose entries are at least $`1`.
+* {forward}`Matrix.mulVec_pos`: if row $`i` of $`A` is strictly positive, then $`A` sends a nonzero
+  nonnegative vector to one whose coordinate $`i` is strictly positive.
+* {forward}`Matrix.submatrix_id_castSucc_mulVec_eq_of_mulVec_eq_zero`: a right null vector with unit
+  last coordinate lets the submatrix omitting the last column reproduce $`A x`.
+* {forward}`Matrix.comp_smul_dotProduct_mulVec_smul`:
+  $`h(c(v), c(v)) = \sigma(c) \cdot c \cdot h(v, v)`.
+* {forward}`Matrix.forall_mem_sup_span_singleton_mulVec_eq_self`: if $`A` fixes $`S` and $`x`, then
+  $`A` fixes $`S \sqcup (R \cdot x)`.
+* {forward}`Matrix.map_mulVecLin_pi_le_pi_iff`: $`A` maps the vectors with coordinates in an ideal
+  $`I` on $`s` into those with coordinates in $`I` on $`t` exactly when $`A_{ab} \in I` for
+  $`a \in t`, $`b \notin s`.
+* {forward}`Matrix.range_mulVecLin_one_sub_pow_le`: $`(1 - A^k) R^n \subseteq (1 - A) R^n`.
+* {forward}`Matrix.mk_pow_mulVec_quotient_range_one_sub` and
+  {forward}`Matrix.mk_mulVec_quotient_range_one_sub`: the powers of $`A` act trivially on
+  $`R^n / (1 - A) R^n`.
+* {forward}`Matrix.map_intCast_mulVec` and {forward}`Matrix.map_intCast_vecMul`: casting integer
+  entries commutes with matrix-vector and vector-matrix multiplication.
+* {forward}`Matrix.map_intCast_mulVec_eq_intCast_iff`: Cramer's rule for an integer square matrix
+  with unit determinant and an integer right-hand side.
+* {forward}`Matrix.toLinProd_apply`: explicit coordinate formula for {forward}`Matrix.toLinProd`
+  applied to $`M` and $`q`.
+* {forward}`Matrix.toLinProd_finTwoArrowEquiv`: transport of {forward}`Matrix.toLinProd` along
+  {name}`finTwoArrowEquiv`.
+* {forward}`Matrix.eq_one_of_mulVec_eq_self_fin_two`: a $`2 \times 2` matrix fixing
+  {forward_lean}`![b, c]` and {forward_lean}`![d, e]` with $`b \cdot e - c \cdot d \ne 0` is the
+  identity.
+* {forward}`Matrix.mulVec_comp_eq_zero_of_eq_mul_map`: if $`C = \rho \cdot g(M)` (with $`g` applied
+  entrywise to $`M`) and $`M a = 0`, then $`C (g \circ a) = 0`.
+* {forward}`Matrix.mulVec_algebraMap_smul`: mapping $`a \cdot x` into an $`R`-algebra scales
+  $`M x` by {name}`algebraMap` (from $`R` to $`F`) of $`a`.
+* {forward}`Matrix.map_mul_map_algebraMap_mulVec`: a matrix with entries in $`K` moves from the
+  matrix side of $`\varphi(A g) \, x` to the vector.
 
 ## Provenance
 
-`Matrix.mulVec_comp_eq_zero_of_eq_mul_map` is adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean`
-(`New.Lift.Chart.map_mulVec_comp_eq_zero_of_eq_mul_smul`), generalized to arbitrary semirings and
+{forward}`Matrix.mulVec_comp_eq_zero_of_eq_mul_map` is adapted from grh-lean
+(https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
+Apache 2.0, Copyright 2026 Anthropic, PBC), file src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean
+(the source's corresponding lemma), generalized to arbitrary semirings and
 rectangular matrices.
 -/
 
@@ -169,7 +182,7 @@ theorem mulVec_injective_const_one {R : Type*} [NonAssocSemiring R] [Nonempty m]
   let : Unique n := ⟨⟨j⟩, fun _ ↦ Subsingleton.elim _ _⟩
   simpa [mulVec, dotProduct, Subsingleton.elim j default] using congrFun h (Classical.arbitrary m)
 
-/-- The rank-one matrix `(eᵢ - eⱼ)(eᵢ - eⱼ)ᵀ` sends `z` to `(zᵢ - zⱼ)(eᵢ - eⱼ)`. -/
+/-- The rank-one matrix $`(e_i - e_j)(e_i - e_j)^T` sends {lean}`z` to $`(z_i - z_j)(e_i - e_j)`. -/
 theorem vecMulVec_single_sub_single_mulVec {R : Type*} [CommRing R] [DecidableEq n]
     (i j : n) (z : n → R) :
     vecMulVec (Pi.single i 1 - Pi.single j 1) (Pi.single i 1 - Pi.single j 1) *ᵥ z =
@@ -182,15 +195,17 @@ theorem mulVec_mulVec_eq_zero_of_sq_eq_zero [DecidableEq n] {R : Type*} [Semirin
     {M : Matrix n n R} (hM : M ^ 2 = 0) (v : n → R) : M *ᵥ M *ᵥ v = 0 := by
   rw [mulVec_mulVec, ← sq, hM, zero_mulVec]
 
-/-- Recover coordinates in `S` using `B * A = h • 1`: if `h` is left cancellable and commutes
-with the entries of `B`, then `A *ᵥ x = h • y` and membership of the entries of `B` and `y` in `S`
-imply that the entries of `x` lie in `S`. This applies in particular to subsemirings, with no
-assumption that the scalar is a unit in the subsemiring.
+/-- Recover coordinates in {lean}`S` using {lean}`B * A = h • 1`: if {lean}`h` is left cancellable
+and commutes with the entries of {lean}`B`, then {lean}`A *ᵥ x = h • y` and membership of the
+entries of {lean}`B` and {lean}`y` in {lean}`S` imply that the entries of {lean}`x` lie in
+{lean}`S`. This applies in particular to subsemirings, with no assumption that the scalar is a unit
+in the subsemiring.
 
-This generalizes `New.Data.mem_embValRing_of_dualPairing_eq_dualHook_mul` in
-[lsernau/grh-lean, `New/Determinant/AuxiliaryForms/SpanningForms.lean`][source].
+This generalizes [New.Data.mem\_embValRing\_of\_dualPairing\_eq\_dualHook\_mul][source] in the file
+[New/Determinant/AuxiliaryForms/SpanningForms.lean][SpanningForms] of lsernau/grh-lean.
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean#L463
+[SpanningForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
 -/
 theorem forall_mem_of_mulVec_eq_smul {R : Type*} [Fintype m] [DecidableEq n] [Semiring R]
     (B : Matrix n m R) {A : Matrix m n R} {h : R} (hBA : B * A = h • 1) (hh : IsLeftRegular h)
@@ -213,22 +228,23 @@ section NonUnitalNonAssocSemiring
 
 variable {R : Type*} [NonUnitalNonAssocSemiring R]
 
-/-- If row `i` of `A` vanishes off the diagonal, then coordinate `i` of `A *ᵥ v` is
-`A i i * v i`. -/
+/-- If row {lean}`i` of {lean}`A` vanishes off the diagonal, then coordinate {lean}`i` of
+{lean}`A *ᵥ v` is {lean}`A i i * v i`. -/
 theorem mulVec_apply_eq_mul_of_forall_ne_eq_zero {A : Matrix n n R} {i : n}
     (h : ∀ j ≠ i, A i j = 0) (v : n → R) : (A *ᵥ v) i = A i i * v i := by
   simp only [mulVec, dotProduct]
   exact Fintype.sum_eq_single i fun j hj ↦ by rw [h j hj, zero_mul]
 
-/-- Multiplying an `e₂`-invariant vector by an `(e₁, e₂)`-invariant matrix yields an `e₁`-invariant
-vector. -/
+/-- Multiplying an {lean}`e₂`-invariant vector by an $`(e_1, e_2)`-invariant matrix yields an
+{lean}`e₁`-invariant vector. -/
 theorem mulVec_comp_of_submatrix_eq {M : Matrix m n R} {e₁ : m → m} {e₂ : n ≃ n}
     (hM : M.submatrix e₁ e₂ = M) {v : n → R} (hv : v ∘ e₂ = v) :
     (M *ᵥ v) ∘ e₁ = M *ᵥ v := by
   conv_rhs => rw [← hM, ← hv]
   rw [submatrix_mulVec_equiv, Function.comp_assoc, Equiv.self_comp_symm, Function.comp_id]
 
-/-- Reindexing the rows of a matrix by `e` reindexes the entries of its product with a vector. -/
+/-- Reindexing the rows of a matrix by {lean}`e` reindexes the entries of its product with a vector.
+-/
 theorem submatrix_mulVec_apply {l o p : Type*} [Fintype p] (A : Matrix m o R) (e : l → m)
     (f : p → o) (v : p → R) (i : l) :
     (A.submatrix e f *ᵥ v) i = (A.submatrix id f *ᵥ v) (e i) :=
@@ -242,7 +258,7 @@ theorem image_diagonal_mulVec_univ_pi [DecidableEq n] (d : n → R) (s : n → S
   rw [hdiag, Set.piMap_image_univ_pi]
   simp only [Set.image_smul]
 
-/-- Extending a vector by a last coordinate `0` drops the last column from the product. -/
+/-- Extending a vector by a last coordinate $`0` drops the last column from the product. -/
 theorem mulVec_snoc_zero {k : ℕ} (A : Matrix m (Fin (k + 1)) R) (v : Fin k → R) :
     A *ᵥ Fin.snoc v 0 = A.submatrix id Fin.castSucc *ᵥ v := by
   ext i
@@ -254,9 +270,9 @@ section NonUnitalNonAssocRing
 
 variable {R : Type*} [NonUnitalNonAssocRing R]
 
-/-- The homogeneous system `(a - A) v = 0` for a constant diagonal `a` is the eigenvector
-equation `A v = a • v`. Unlike `Matrix.diagonal_const_mulVec`, no multiplicative identity is
-needed. -/
+/-- The homogeneous system $`(a - A) v = 0` for a constant diagonal {lean}`a` is the eigenvector
+equation $`A v = a \cdot v`. Unlike {name}`Matrix.diagonal_const_mulVec`, no multiplicative identity
+is needed. -/
 theorem diagonal_const_sub_mulVec_eq_zero_iff [DecidableEq n] (A : Matrix n n R) (a : R)
     (v : n → R) : (diagonal (fun _ => a) - A) *ᵥ v = 0 ↔ A *ᵥ v = a • v := by
   have h : (diagonal fun _ => a) *ᵥ v = a • v := by
@@ -264,8 +280,9 @@ theorem diagonal_const_sub_mulVec_eq_zero_iff [DecidableEq n] (A : Matrix n n R)
     simp [mulVec_diagonal]
   rw [sub_mulVec, h, sub_eq_zero, eq_comm]
 
-/-- The affine map with the rows `W i - W j` and the offsets `b i - b j` computes the coordinate
-differences `(W *ᵥ x + b) i - (W *ᵥ x + b) j` of the affine map `x ↦ W *ᵥ x + b`. -/
+/-- The affine map with the rows $`W(i) - W(j)` and the offsets $`b(i) - b(j)` computes the
+coordinate differences $`(W x + b)(i) - (W x + b)(j)` of the affine map {lean}`fun x ↦ W *ᵥ x + b`.
+-/
 theorem of_sub_mulVec_add_sub (W : Matrix m n R) (b : m → R) (x : n → R) (i : m) :
     (of fun j => W i - W j) *ᵥ x + (fun j => b i - b j) =
       fun j => (W *ᵥ x + b) i - (W *ᵥ x + b) j := by
@@ -276,8 +293,8 @@ theorem of_sub_mulVec_add_sub (W : Matrix m n R) (b : m → R) (x : n → R) (i 
 end NonUnitalNonAssocRing
 
 /-- An eigenvector of a square matrix is an eigenvector of each of its powers, for the
-corresponding power of the eigenvalue. The eigenvalue may lie in any monoid `S` whose action
-commutes with multiplication in `R`, so `R` need not be commutative. -/
+corresponding power of the eigenvalue. The eigenvalue may lie in any monoid {lean}`S` whose action
+commutes with multiplication in {lean}`R`, so {lean}`R` need not be commutative. -/
 theorem pow_mulVec_eq_pow_smul [DecidableEq n] {R S : Type*} [Semiring R] [Monoid S]
     [DistribMulAction S R] [SMulCommClass S R R] {A : Matrix n n R} {v : n → R} {μ : S}
     (h : A *ᵥ v = μ • v) (k : ℕ) : (A ^ k) *ᵥ v = μ ^ k • v := by
@@ -285,7 +302,7 @@ theorem pow_mulVec_eq_pow_smul [DecidableEq n] {R S : Type*} [Semiring R] [Monoi
   | zero => simp
   | succ k ih => rw [pow_succ, ← mulVec_mulVec, h, mulVec_smul, ih, smul_smul, ← pow_succ']
 
-/-- The iterates of `v ↦ A *ᵥ v` are multiplication by the powers of `A`. -/
+/-- The iterates of {lean}`fun v ↦ A *ᵥ v` are multiplication by the powers of {lean}`A`. -/
 @[simp]
 theorem mulVec_iterate [DecidableEq n] {R : Type*} [Semiring R] (A : Matrix n n R) (k : ℕ) :
     (A *ᵥ ·)^[k] = (A ^ k *ᵥ ·) := by
@@ -293,29 +310,32 @@ theorem mulVec_iterate [DecidableEq n] {R : Type*} [Semiring R] (A : Matrix n n 
   | zero => funext v; simp
   | succ k ih => funext v; rw [Function.iterate_succ_apply', ih, mulVec_mulVec, pow_succ']
 
-/-- Pointwise form of `Matrix.mulVec_iterate`. -/
+/-- Pointwise form of {name}`Matrix.mulVec_iterate`. -/
 theorem mulVec_iterate_apply [DecidableEq n] {R : Type*} [Semiring R] (A : Matrix n n R) (k : ℕ)
     (v : n → R) : (A *ᵥ ·)^[k] v = A ^ k *ᵥ v := by
   rw [mulVec_iterate]
 
-/-- If a map `f` multiplies the error with respect to a point `z` by `A`, that is
-`f y - z = A *ᵥ (y - z)` for every `y`, then its `k`-th iterate multiplies the error by `A ^ k`.
-This is the error propagation of a stationary affine iteration with fixed point `z`. -/
+/-- If a map {lean}`f` multiplies the error with respect to a point {lean}`z` by {lean}`A`, that is
+{lean}`∀ y, f y - z = A *ᵥ (y - z)` for every $`y`, then its {lean}`k`-th iterate multiplies the
+error by $`A^k`. This is the error propagation of a stationary affine iteration with fixed point
+{lean}`z`.
+-/
 theorem iterate_sub_eq_pow_mulVec [DecidableEq n] {R : Type*} [Ring R] {f : (n → R) → n → R}
     {z : n → R} {A : Matrix n n R} (h : ∀ y, f y - z = A *ᵥ (y - z)) (k : ℕ) (x : n → R) :
     f^[k] x - z = A ^ k *ᵥ (x - z) :=
   (Function.Semiconj.iterate_right (f := (· - z)) h k x).trans (mulVec_iterate_apply _ _ _)
 
-/-- **Twisted commutation shifts eigenvalues.** If `A B = ζ • (B A)` and `v` is an eigenvector of
-`A` with eigenvalue `μ`, then `B ^ m v` is an eigenvector of `A` with eigenvalue `μ ζ ^ m`. -/
+/-- *Twisted commutation shifts eigenvalues.* If $`A B = \zeta \cdot (B A)` and {lean}`v` is an
+eigenvector of {lean}`A` with eigenvalue {lean}`μ`, then $`B^m v` is an eigenvector of {lean}`A`
+with eigenvalue $`\mu \zeta^m`. -/
 theorem mulVec_pow_mulVec_of_mul_eq_smul_mul [DecidableEq n] {R : Type*} [CommSemiring R]
     {A B : Matrix n n R} {ζ μ : R} (h : A * B = ζ • (B * A)) {v : n → R} (hv : A *ᵥ v = μ • v)
     (m : ℕ) : A *ᵥ (B ^ m *ᵥ v) = (μ * ζ ^ m) • (B ^ m *ᵥ v) := by
   rw [mulVec_mulVec, TauCeti.mul_pow_of_mul_eq_smul_mul h m, smul_mulVec, ← mulVec_mulVec, hv,
     mulVec_smul, smul_smul, mul_comm]
 
-/-- If a power `X ^ m` of a square matrix is the scalar matrix `c • 1`, every eigenvalue `ν` of
-`X` satisfies `ν ^ m = c`. -/
+/-- If a power $`X^m` of a square matrix is the scalar matrix $`c \cdot 1`, every eigenvalue
+{lean}`ν` of {lean}`X` satisfies $`\nu^m = c`. -/
 theorem pow_eq_of_pow_eq_smul_one_of_mulVec_eq_smul {R : Type*} [CommRing R] [NoZeroDivisors R]
     [DecidableEq n] {X : Matrix n n R} {m : ℕ} {c ν : R} {x : n → R} (hX : X ^ m = c • 1)
     (hx : X *ᵥ x = ν • x) (hx0 : x ≠ 0) : ν ^ m = c := by
@@ -323,18 +343,19 @@ theorem pow_eq_of_pow_eq_smul_one_of_mulVec_eq_smul {R : Type*} [CommRing R] [No
   rw [hX, smul_mulVec, one_mulVec] at h
   exact smul_left_injective R hx0 h.symm
 
-/-- For a multiplicative map `σ`, the pairing `h(x, y) = (σ ∘ x) ⬝ᵥ (Q *ᵥ y)` scales by `σ c * c`
-along a line: `h(c v, c v) = σ c * c * h(v, v)`. When `σ` is also additive, such as a ring
-endomorphism, `h` is the `σ`-sesquilinear form of `Q`. The left multiplications of `R` must
-commute (`SMulCommClass R R R`), but `R` need not be commutative or unital. -/
+/-- For a multiplicative map {lean}`σ`, the pairing $`h(x, y) = (\sigma \circ x) \cdot (Q y)` scales
+by {lean}`σ c * c` along a line: $`h(c(v), c(v)) = \sigma(c) \cdot c \cdot h(v, v)`. When {lean}`σ`
+is also additive, such as a ring endomorphism, $`h` is the {lean}`σ`-sesquilinear form of {lean}`Q`.
+The left multiplications of {lean}`R` must commute ({lean}`SMulCommClass R R R`), but {lean}`R` need
+not be commutative or unital. -/
 theorem comp_smul_dotProduct_mulVec_smul {R F : Type*} [NonUnitalSemiring R]
     [SMulCommClass R R R] [FunLike F R R] [MulHomClass F R R] (Q : Matrix n n R) (σ : F) (c : R)
     (v : n → R) : (σ ∘ (c • v)) ⬝ᵥ (Q *ᵥ (c • v)) = σ c * c * ((σ ∘ v) ⬝ᵥ (Q *ᵥ v)) := by
   rw [TauCeti.map_comp_smul, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul,
     smul_eq_mul, mul_assoc]
 
-/-- If `A` fixes every vector of `S` and fixes `x`, then `A` fixes every vector of
-`S ⊔ (R ∙ x)`. -/
+/-- If {lean}`A` fixes every vector of {lean}`S` and fixes {lean}`x`, then {lean}`A` fixes every
+vector of $`S \sqcup (R \cdot x)`. -/
 theorem forall_mem_sup_span_singleton_mulVec_eq_self {R : Type*} [CommSemiring R]
     {S : Submodule R (n → R)} {A : Matrix n n R} {x : n → R} (hS : ∀ s ∈ S, A *ᵥ s = s)
     (hx : A *ᵥ x = x) : ∀ s ∈ S ⊔ (R ∙ x), A *ᵥ s = s :=
@@ -344,14 +365,14 @@ section QuotientRangeOneSub
 
 variable [DecidableEq n] {R : Type*} [CommRing R]
 
-/-- Since `1 - Aᵏ = (1 - A) (1 + A + ⋯ + Aᵏ⁻¹)`, the submodule `(1 - Aᵏ) Rⁿ` lies in
-`(1 - A) Rⁿ`. -/
+/-- Since $`1 - A^k = (1 - A) (1 + A + \cdots + A^{k-1})`, the submodule $`(1 - A^k) R^n` lies in
+$`(1 - A) R^n`. -/
 theorem range_mulVecLin_one_sub_pow_le (A : Matrix n n R) (k : ℕ) :
     LinearMap.range (1 - A ^ k).mulVecLin ≤ LinearMap.range (1 - A).mulVecLin := by
   rw [← mul_neg_geom_sum, mulVecLin_mul]
   exact LinearMap.range_comp_le_range _ _
 
-/-- The powers of `A` act trivially on `Rⁿ / (1 - A) Rⁿ`: `Aʲ v - v ∈ (1 - A) Rⁿ`. -/
+/-- The powers of {lean}`A` act trivially on $`R^n / (1 - A) R^n`: $`A^j v - v \in (1 - A) R^n`. -/
 @[simp]
 theorem mk_pow_mulVec_quotient_range_one_sub (A : Matrix n n R) (j : ℕ) (v : n → R) :
     (QuotientAddGroup.mk (A ^ j *ᵥ v) :
@@ -361,7 +382,7 @@ theorem mk_pow_mulVec_quotient_range_one_sub (A : Matrix n n R) (j : ℕ) (v : n
   refine range_mulVecLin_one_sub_pow_le A j ⟨v, ?_⟩
   rw [mulVecLin_apply, sub_mulVec, one_mulVec]
 
-/-- `A` acts trivially on `Rⁿ / (1 - A) Rⁿ`: `A v - v ∈ (1 - A) Rⁿ`. -/
+/-- {lean}`A` acts trivially on $`R^n / (1 - A) R^n`: $`A v - v \in (1 - A) R^n`. -/
 @[simp]
 theorem mk_mulVec_quotient_range_one_sub (A : Matrix n n R) (v : n → R) :
     (QuotientAddGroup.mk (A *ᵥ v) :
@@ -382,15 +403,15 @@ theorem map_intCast_mulVec (A : Matrix m n ℤ) (v : n → ℤ) :
   funext fun i => ((Int.castRingHom R).map_mulVec A v i).symm
 
 /-- Casting an integer matrix entrywise commutes with matrix-vector multiplication on vectors
-`fun j ↦ v j * p` with integer `v`: the result is `fun i ↦ (A v) i * p`. -/
+{lean}`fun j ↦ v j * p` with integer {lean}`v`: the result is $`i \mapsto (A v)(i) \cdot p`. -/
 theorem map_intCast_mulVec_mul_const {R : Type*} [Ring R] (A : Matrix m n ℤ) (v : n → ℤ) (p : R) :
     A.map (Int.cast : ℤ → R) *ᵥ (fun j => (v j : R) * p) = fun i => ((A *ᵥ v) i : R) * p := by
   funext i
   simp only [mulVec, dotProduct, map_apply, Int.cast_sum, Int.cast_mul, Finset.sum_mul, mul_assoc]
 
-/-- **Cramer's rule for unimodular integer matrices.** If an integer square matrix `B` has unit
-determinant and `v` is an integer vector, then over any commutative ring the solution of
-`B z = v` is the integer vector `B⁻¹ v`. -/
+/-- *Cramer's rule for unimodular integer matrices.* If an integer square matrix {lean}`B` has unit
+determinant and {lean}`v` is an integer vector, then over any commutative ring the solution of
+$`B z = v` is the integer vector $`B^{-1} v`. -/
 theorem map_intCast_mulVec_eq_intCast_iff [DecidableEq n] {K : Type*} [CommRing K]
     {B : Matrix n n ℤ} (hB : IsUnit B.det) {v : n → ℤ} {z : n → K} :
     B.map (Int.cast : ℤ → K) *ᵥ z = (fun i => (v i : K)) ↔ z = fun j => ((B⁻¹ *ᵥ v) j : K) := by
@@ -424,8 +445,8 @@ theorem mulVec_mono (hA : ∀ i j, 0 ≤ A i j) (hxy : x ≤ y) : A *ᵥ x ≤ A
 theorem mulVec_nonneg (hA : ∀ i j, 0 ≤ A i j) (hx : 0 ≤ x) : 0 ≤ A *ᵥ x := fun i =>
   dotProduct_nonneg_of_nonneg (hA i) hx
 
-/-- A coordinate of a nonnegative vector `x` is at most its dot product with a vector `w` whose
-entries are at least `1`. -/
+/-- A coordinate of a nonnegative vector {lean}`x` is at most its dot product with a vector
+{lean}`w` whose entries are at least $`1`. -/
 theorem le_dotProduct_of_one_le {w : n → R} (hw : ∀ k, 1 ≤ w k) (hx : 0 ≤ x) (j : n) :
     x j ≤ w ⬝ᵥ x :=
   (le_mul_of_one_le_left (hx j) (hw j)).trans <|
@@ -439,8 +460,8 @@ section StrictOrderedSemiring
 variable {R : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] {A : Matrix m n R}
   {y : n → R}
 
-/-- If row `i` of `A` is strictly positive, then for a nonzero nonnegative vector `y` the
-coordinate `i` of `A *ᵥ y` is strictly positive. -/
+/-- If row {lean}`i` of {lean}`A` is strictly positive, then for a nonzero nonnegative vector
+{lean}`y` the coordinate {lean}`i` of {lean}`A *ᵥ y` is strictly positive. -/
 theorem mulVec_pos {i : m} (hA : ∀ j, 0 < A i j) (hy : 0 ≤ y) (hy0 : y ≠ 0) :
     0 < (A *ᵥ y) i :=
   TauCeti.dotProduct_pos hA hy hy0
@@ -451,8 +472,10 @@ section Ring
 
 variable {n : ℕ} {R : Type*} [Ring R]
 
-/-- If `A *ᵥ u = 0` and `u (Fin.last n)` is a unit, then the submatrix of `A` omitting its last
-column sends `fun i => x i.castSucc - u i.castSucc * (u (last))⁻¹ * x (last)` to `A *ᵥ x`. -/
+/-- If {lean}`A *ᵥ u = 0` and {lean}`u (Fin.last n)` is a unit, then the submatrix of {lean}`A`
+omitting its last column sends
+$`i \mapsto x(\operatorname{castSucc}(i)) - u(\operatorname{castSucc}(i)) \cdot u(\mathrm{last})^{-1} \cdot x(\mathrm{last})`
+to {lean}`A *ᵥ x`. -/
 theorem submatrix_id_castSucc_mulVec_eq_of_mulVec_eq_zero {m : Type*}
     (A : Matrix m (Fin (n + 1)) R) {u : Fin (n + 1) → R} (hu : A *ᵥ u = 0)
     (huunit : IsUnit (u (Fin.last n))) (x : Fin (n + 1) → R) :
@@ -476,21 +499,21 @@ end Ring
 
 section ToLinProd
 
-/-- The linear action of a `2 × 2` matrix `M` on `K × K`, defined by conjugating
-`Matrix.toLin' M` along `LinearEquiv.finTwoArrow`. -/
+/-- The linear action of a $`2 \times 2` matrix {lean}`M` on $`K \times K`, defined by conjugating
+{lean}`Matrix.toLin' M` along {name}`LinearEquiv.finTwoArrow`. -/
 def toLinProd {K : Type*} [CommSemiring K] (M : Matrix (Fin 2) (Fin 2) K) :
     K × K →ₗ[K] K × K :=
   (LinearEquiv.finTwoArrow K K).conj (Matrix.toLin' M)
 
-/-- Applying `toLinProd M` to a pair `q : K × K` computes the `2 × 2` matrix-vector product
-coordinatewise. -/
+/-- Applying {lean}`toLinProd M` to a pair $`q : K \times K` computes the $`2 \times 2`
+matrix-vector product coordinatewise. -/
 @[simp]
 theorem toLinProd_apply {K : Type*} [CommSemiring K] (M : Matrix (Fin 2) (Fin 2) K)
     (q : K × K) :
     toLinProd M q = (M 0 0 * q.1 + M 0 1 * q.2, M 1 0 * q.1 + M 1 1 * q.2) := by
   simp [toLinProd, LinearEquiv.conj_apply_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
-/-- Applying `toLinProd M` commutes with `finTwoArrowEquiv K` and `M.mulVec`. -/
+/-- Applying {lean}`toLinProd M` commutes with {lean}`finTwoArrowEquiv K` and {lean}`M.mulVec`. -/
 theorem toLinProd_finTwoArrowEquiv {K : Type*} [CommSemiring K]
     (M : Matrix (Fin 2) (Fin 2) K) (v : Fin 2 → K) :
     toLinProd M (finTwoArrowEquiv K v) = finTwoArrowEquiv K (M *ᵥ v) := by
@@ -499,8 +522,8 @@ theorem toLinProd_finTwoArrowEquiv {K : Type*} [CommSemiring K]
 
 end ToLinProd
 
-/-- Over a commutative ring without zero divisors, a `2 × 2` matrix fixing two vectors `![b, c]`
-and `![d, e]` with `b * e - c * d ≠ 0` is the identity. -/
+/-- Over a commutative ring without zero divisors, a $`2 \times 2` matrix fixing two vectors
+{lean}`![b, c]` and {lean}`![d, e]` with $`b \cdot e - c \cdot d \ne 0` is the identity. -/
 theorem eq_one_of_mulVec_eq_self_fin_two {R : Type*} [CommRing R] [NoZeroDivisors R]
     {N : Matrix (Fin 2) (Fin 2) R} {b c d e : R}
     (h₁ : N *ᵥ ![b, c] = ![b, c]) (h₂ : N *ᵥ ![d, e] = ![d, e]) (hdet : b * e - c * d ≠ 0) :
@@ -518,8 +541,8 @@ theorem eq_one_of_mulVec_eq_self_fin_two {R : Type*} [CommRing R] [NoZeroDivisor
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h₀₀, h₀₁, h₁₀, h₁₁]
 
-/-- If `C = ρ * M.map g` for a ring homomorphism `g : R →+* S` and `M *ᵥ a = 0`, then
-`C *ᵥ (g ∘ a) = 0`. -/
+/-- If {lean}`C = ρ * M.map g` for a ring homomorphism {lean}`g : R →+* S` and {lean}`M *ᵥ a = 0`,
+then {lean}`C *ᵥ (g ∘ a) = 0`. -/
 theorem mulVec_comp_eq_zero_of_eq_mul_map {l R S : Type*} [Fintype m] [Semiring R] [Semiring S]
     {g : R →+* S} {M : Matrix m n R} {ρ : Matrix l m S} {C : Matrix l n S} {a : n → R}
     (hC : C = ρ * M.map g) (ha : M *ᵥ a = 0) :
@@ -532,8 +555,8 @@ section Algebra
 
 variable {R F : Type*} [CommSemiring R] [CommSemiring F] [Algebra R F]
 
-/-- Mapping a vector over `R` into an `R`-algebra `F` commutes with scaling by `a : R`, which then
-scales every matrix–vector product by `algebraMap R F a`. -/
+/-- Mapping a vector over {lean}`R` into an {lean}`R`-algebra {lean}`F` commutes with scaling by
+$`a : R`, which then scales every matrix–vector product by {lean}`algebraMap R F a`. -/
 theorem mulVec_algebraMap_smul (M : Matrix m n F) (a : R) (x : n → R) :
     (M *ᵥ fun j ↦ algebraMap R F ((a • x) j)) =
       algebraMap R F a • (M *ᵥ fun j ↦ algebraMap R F (x j)) := by
@@ -542,9 +565,9 @@ theorem mulVec_algebraMap_smul (M : Matrix m n F) (a : R) (x : n → R) :
   funext j
   simp
 
-/-- Moving a matrix `g` with entries in `K` across a ring homomorphism `φ : S →+* F` compatible with
-`K → S` and `K → L → F`: the image under `φ` of `A * g` acts on `x` as the image of `A` acts on
-`g x`. -/
+/-- Moving a matrix {lean}`g` with entries in {lean}`K` across a ring homomorphism
+{lean}`φ : S →+* F` compatible with $`K \to S` and $`K \to L \to F`: the image under {lean}`φ` of
+$`A \cdot g` acts on {lean}`x` as the image of {lean}`A` acts on $`g x`. -/
 theorem map_mul_map_algebraMap_mulVec {K L S l : Type*} [CommSemiring K] [CommSemiring L]
     [Semiring S] [Algebra K L] [Algebra K S] [Algebra L F] [Fintype m] (φ : S →+* F)
     (hφ : ∀ c : K, φ (algebraMap K S c) = algebraMap L F (algebraMap K L c))
@@ -566,8 +589,8 @@ section PiCongrRight
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- The entrywise `σ`-semilinear equivalence `LinearEquiv.piCongrRightₛₗ` intertwines
-`M.mulVecLin` and `(M.map σ).mulVecLin`. -/
+/-- The entrywise {lean}`σ`-semilinear equivalence {name}`LinearEquiv.piCongrRightₛₗ` intertwines
+{lean}`M.mulVecLin` and {lean}`(M.map σ).mulVecLin`. -/
 theorem piCongrRightₛₗ_mulVecLin {R₁ R₂ m n : Type*} [CommSemiring R₁] [CommSemiring R₂]
     [Fintype n] (σ : R₁ ≃+* R₂) (M : Matrix m n R₁) (x : n → R₁) :
     LinearEquiv.piCongrRightₛₗ (fun _ : m ↦ σ.toSemilinearEquiv) (M.mulVecLin x) =
@@ -577,9 +600,9 @@ theorem piCongrRightₛₗ_mulVecLin {R₁ R₂ m n : Type*} [CommSemiring R₁]
 
 end PiCongrRight
 
-/-- A matrix `A : Matrix m n R` maps `L_s(I) ⊆ Rⁿ` into `L_t(I) ⊆ Rᵐ` exactly when `A_{ab} ∈ I`
-for `a ∈ t` and `b ∉ s`, where `L_s(I)` is the module of vectors whose coordinates in `s` lie in
-`I`. -/
+/-- A matrix {lean}`A : Matrix m n R` maps $`L_s(I) \subseteq R^n` into $`L_t(I) \subseteq R^m`
+exactly when $`A_{ab} \in I` for $`a \in t` and $`b \notin s`, where $`L_s(I)` is the module of
+vectors whose coordinates in {lean}`s` lie in {lean}`I`. -/
 theorem map_mulVecLin_pi_le_pi_iff {R : Type*} [CommSemiring R] (A : Matrix m n R) {s : Set n}
     {t : Set m} {I : Ideal R} :
     (Submodule.pi s fun _ ↦ (I : Submodule R R)).map A.mulVecLin ≤

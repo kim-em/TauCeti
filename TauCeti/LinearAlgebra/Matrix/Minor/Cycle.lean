@@ -10,6 +10,8 @@ import TauCeti.GroupTheory.Perm.Cycle.Subsets
 import TauCeti.LinearAlgebra.Matrix.Permanent.CharTwo
 import TauCeti.LinearAlgebra.Matrix.Permanent.Basic
 
+set_option doc.verso true
+
 /-!
 # Complementary principal minors and single cycles
 
@@ -18,7 +20,7 @@ all subsets containing a distinguished vertex. Only permutations that are transi
 whole index type survive. A permutation with several orbits occurs once for each invariant
 subset containing the distinguished vertex, and those subsets cancel in pairs.
 
-This is the cycle cancellation in J. W. Moon, *Topics on Tournaments* (1968), proof of
+This is the cycle cancellation in J. W. Moon, _Topics on Tournaments_ (1968), proof of
 Theorem 14, pp. 28–31. It applies to arbitrary matrices, including matrices with nonzero
 diagonal; singleton orbits are included.
 -/
@@ -53,7 +55,7 @@ theorem principalMinor_mul_compl_eq_sum_perm_preserving (A : Matrix V V R) (s : 
   exact permanent_submatrix_mul_compl_eq_sum_perm_preserving A (· ∈ s)
 
 open Classical in
-/-- **Complementary principal-minor cycle expansion.** In characteristic two, the sum
+/-- *Complementary principal-minor cycle expansion.* In characteristic two, the sum
 over subsets containing a distinguished vertex retains exactly the transitive permutations.
 No zero-diagonal assumption is required, and on a singleton the identity contributes. -/
 theorem sum_filter_mem_principalMinor_mul_compl_eq_sum_isCycleOn_univ (A : Matrix V V R) (v : V) :

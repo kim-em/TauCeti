@@ -14,14 +14,16 @@ import TauCeti.LinearAlgebra.Matrix.LDU
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.LeadingMinor.Basic
 import TauCeti.Order.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Polynomial identities on the open triangular orbit of a rectangular matrix
 
 Invertible lower and upper triangular matrices act on rectangular matrices by left and right
-multiplication. The orbit of the rectangular identity `Matrix.rectangularIdentity m n K`
-determines all polynomials over an infinite field. To see this, test on initial rectangular
-blocks of square matrices with nonzero leading principal minors and use the square `LDU`
-factorization.
+multiplication. The orbit of the rectangular identity {forward}`Matrix.rectangularIdentity` of size
+$`m \times n` over $`K` determines all polynomials over an infinite field. To see this, test on
+initial rectangular blocks of square matrices with nonzero leading principal minors and use the
+square $`LDU` factorization.
 -/
 
 public section
@@ -60,8 +62,8 @@ theorem eq_of_eval_eq_on_leadingMinors_ne_zero {ι R : Type*} [Fintype ι] [Line
       exact fun i ↦ Finset.prod_ne_zero_iff.mp hprod i (Finset.mem_univ i)
     rw [← hx, h M hM]
 
-/-- Agreement at every matrix `L * J * U` implies equality of polynomials, where `J` is the
-rectangular identity and `L`, `U` are invertible lower and upper triangular matrices. -/
+/-- Agreement at every matrix $`L \cdot J \cdot U` implies equality of polynomials, where $`J` is
+the rectangular identity and $`L`, $`U` are invertible lower and upper triangular matrices. -/
 theorem eq_of_eval_eq_on_triangularOrbit {K : Type*} [Field K] [Infinite K] {m n : ℕ}
     {p q : MvPolynomial (Fin m × Fin n) K}
     (h : ∀ (L : GL (Fin m) K) (U : GL (Fin n) K),

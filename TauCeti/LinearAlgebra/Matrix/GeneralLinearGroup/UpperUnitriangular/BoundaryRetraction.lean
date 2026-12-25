@@ -12,62 +12,68 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular
 -- Non-public: the product and conjugation identities below are used only in proofs.
 import TauCeti.Algebra.Algebra.Quasiregular
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary retractions of the two-boundary subgroups and their stabilizers
 
-Index `(n + 1) × (n + 1)` matrices over a ring `R` by `0, …, n`, let `U = Uₙ₊₁(R)` be the
-upper-unitriangular group, `Z` its centre (the corner transvections `e₀ₙ(t)`), and `P = P_(r,s)`
-the two-boundary subgroup: the matrices that differ from the identity only in row `0` at columns
-`j ≥ n - s` and in column `n` at rows `i ≤ r`.
+Index $`(n + 1) \times (n + 1)` matrices over a ring $`R` by $`0, \ldots, n`, let $`U = U_{n+1}(R)`
+be the upper-unitriangular group, $`Z` its centre (the corner transvections $`e_{0n}(t)`), and
+$`P = P_{r,s}` the two-boundary subgroup: the matrices that differ from the identity only in row
+$`0` at columns $`j \ge n - s` and in column $`n` at rows $`i \le r`.
 
-For a row vector `u` and a column vector `v`, Harpaz and Wittenberg consider
+For a row vector $`u` and a column vector $`v`, Harpaz and Wittenberg consider
 
-```text
+```
 ρ_(u,v)(Q) = u (Q - 1) v.
 ```
 
-When `r + s < n`, the product of two matrices supported where `Q - 1` is vanishes, so `ρ_(u,v)` is
-a homomorphism `P → (R, +)` (`TauCeti.UpperUnitriangularGroup.twoBoundaryRetraction`). It sends
-the transvection `e_ij(t)` of `P` to `u i * t * v j`, the row vector staying on the left. Over a
-commutative ring it restricts to the corner coordinate on `Z ≅ R`, so is a retraction of `P` onto
-`Z`, exactly when `u 0 * v n = 1`. Two normalized pairs (`u 0 = v n = 1`) give the same map exactly
-when the rows agree at the indices `≤ r` and the columns at the indices `≥ n - s`. Over `ℤ/m`, in
-particular over `𝔽_p`, every retraction of `P` onto `Z` is `ρ_(u,v)` for a normalized pair.
+When $`r + s < n`, the product of two matrices supported where $`Q - 1` is vanishes, so
+$`\rho_{u,v}` is a homomorphism $`P \to (R, +)`
+({forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryRetraction`). It sends the transvection
+$`e_{ij}(t)` of $`P` to $`u(i) \cdot t \cdot v(j)`, the row vector staying on the left. Over a
+commutative ring it restricts to the corner coordinate on $`Z \cong R`, so is a retraction of $`P`
+onto $`Z`, exactly when $`u(0) \cdot v(n) = 1`. Two normalized pairs ($`u(0) = v(n) = 1`) give the
+same map exactly when the rows agree at the indices $`\le r` and the columns at the indices
+$`\ge n - s`. Over $`\mathbb{Z}/m`, in particular over $`\mathbb{F}_p`, every retraction of $`P`
+onto $`Z` is $`\rho_{u,v}` for a normalized pair.
 
-Conjugation by `M ∈ U` carries `ρ_(u,v)` to `ρ_(uM, M⁻¹v)`. Let `S` be the stabilizer of
-`ρ_(u,v)` under conjugation (`TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizer`). For a
-normalized pair, `M ∈ S` exactly when the row `u (M - 1)` vanishes at the indices `≤ r` and the
-column `(M - 1) v` vanishes at the indices `≥ n - s`. When moreover `n ≤ r + s + 1`, every index is
-in one of these two ranges, so `u (M - 1) (N - 1) v = 0` for `M, N ∈ S`, and
-`ρ'(M) = u (M - 1) v` is a homomorphism `S → (R, +)`
-(`TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizerRetraction`). It extends `ρ_(u,v)` and
-restricts to the corner coordinate on `Z`. Its kernel therefore maps isomorphically onto the image
-of `S` in `U/Z`, and every homomorphism into `U/Z` with values in that image lifts to `U`, with the
-same kernel. This is the case of an equivariantly split boundary sequence in Harpaz and
-Wittenberg's refined lifting through `P_(r,s)` for `n = r + s + 1`.
+Conjugation by $`M \in U` carries $`\rho_{u,v}` to $`\rho_{uM, M^{-1}v}`. Let $`S` be the stabilizer
+of $`\rho_{u,v}` under conjugation
+({forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizer`). For a normalized pair,
+$`M \in S` exactly when the row $`u(M - 1)` vanishes at the indices $`\le r` and the column
+$`(M - 1) v` vanishes at the indices $`\ge n - s`. When moreover $`n \le r + s + 1`, every index is
+in one of these two ranges, so $`u (M - 1) (N - 1) v = 0` for $`M, N \in S`, and
+$`\rho'(M) = u (M - 1) v` is a homomorphism $`S \to (R, +)`
+({forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizerRetraction`). It extends
+$`\rho_{u,v}` and restricts to the corner coordinate on $`Z`. Its kernel therefore maps
+isomorphically onto the image of $`S` in $`U/Z`, and every homomorphism into $`U/Z` with values in
+that image lifts to $`U`, with the same kernel. This is the case of an equivariantly split boundary
+sequence in Harpaz and Wittenberg's refined lifting through $`P_{r,s}` for $`n = r + s + 1`.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.twoBoundaryRetraction`: the homomorphism
-  `ρ_(u,v) : P_(r,s) → R` for `r + s < n`.
-* `TauCeti.UpperUnitriangularGroup.forall_mem_center_twoBoundaryRetraction_iff`: `ρ_(u,v)` is the
-  corner coordinate on `Z` exactly when `u 0 * v n = 1`.
-* `TauCeti.UpperUnitriangularGroup.twoBoundaryRetraction_eq_iff`: when two normalized pairs give
-  the same retraction.
-* `TauCeti.UpperUnitriangularGroup.exists_twoBoundaryRetraction_eq`: over `ℤ/m` every retraction
-  of `P_(r,s)` onto `Z` is `ρ_(u,v)` for a normalized pair.
-* `TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizer` and
-  `TauCeti.UpperUnitriangularGroup.mem_twoBoundaryStabilizer_iff_vecMul_sub_one_and_sub_one_mulVec`:
-  the stabilizer `S` of `ρ_(u,v)` and its description by two support conditions.
-* `TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizerRetraction`: the homomorphism
-  `ρ' : S → R` for `n ≤ r + s + 1`.
-* `TauCeti.UpperUnitriangularGroup.exists_lift_of_range_le_map_twoBoundaryStabilizer`: a
-  homomorphism into `U/Z` with values in the image of `S` lifts to `U` with the same kernel.
+* {forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryRetraction`: the homomorphism
+  $`\rho_{u,v} : P_{r,s} \to R` for $`r + s < n`.
+* {forward}`TauCeti.UpperUnitriangularGroup.forall_mem_center_twoBoundaryRetraction_iff`:
+  $`\rho_{u,v}` is the corner coordinate on $`Z` exactly when $`u(0) \cdot v(n) = 1`.
+* {forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryRetraction_eq_iff`: when two normalized pairs
+  give the same retraction.
+* {forward}`TauCeti.UpperUnitriangularGroup.exists_twoBoundaryRetraction_eq`: over $`\mathbb{Z}/m`
+  every retraction of $`P_{r,s}` onto $`Z` is $`\rho_{u,v}` for a normalized pair.
+* {forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizer` and
+  {forward}`TauCeti.UpperUnitriangularGroup.mem_twoBoundaryStabilizer_iff_vecMul_sub_one_and_sub_one_mulVec`:
+  the stabilizer $`S` of $`\rho_{u,v}` and its description by two support conditions.
+* {forward}`TauCeti.UpperUnitriangularGroup.twoBoundaryStabilizerRetraction`: the homomorphism
+  $`\rho' : S \to R` for $`n \le r + s + 1`.
+* {forward}`TauCeti.UpperUnitriangularGroup.exists_lift_of_range_le_map_twoBoundaryStabilizer`: a
+  homomorphism into $`U/Z` with values in the image of $`S` lifts to $`U` with the same kernel.
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, Duke Math. J.
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, Duke Math. J.
   172 (2023), §5, (5.5) and the proof of Proposition 5.3.
 -/
 
@@ -83,20 +89,20 @@ section Ring
 
 variable [Ring R]
 
-/-! ### Values of `u (Q - 1) v` -/
+/-! ### Values of $`u (Q - 1) v` -/
 
-/-- For `s < n`, a column `j ≥ n - s` comes after the column `0`. -/
+/-- For $`s < n`, a column $`j \ge n - s` comes after the column $`0`. -/
 private theorem zero_lt_of_le_add (hs : s < n) {j : Fin (n + 1)} (hj : n ≤ (j : ℕ) + s) :
     (0 : Fin (n + 1)) < j :=
   Fin.lt_def.2 (by simp only [Fin.val_zero]; omega)
 
-/-- For `r < n`, a row `i ≤ r` comes before the row `n`. -/
+/-- For $`r < n`, a row $`i \le r` comes before the row {lean}`n`. -/
 private theorem lt_last_of_le (hr : r < n) {i : Fin (n + 1)} (hi : (i : ℕ) ≤ r) :
     i < Fin.last n :=
   Fin.lt_def.2 (by simp only [Fin.val_last]; omega)
 
-/-- Two normalized pairs give the same values `u (Q - 1) v` on `P_(r,s)`, for `r, s < n`, exactly
-when the rows agree at the indices `≤ r` and the columns at the indices `≥ n - s`. -/
+/-- Two normalized pairs give the same values $`u (Q - 1) v` on $`P_{r,s}`, for $`r, s < n`, exactly
+when the rows agree at the indices $`\le r` and the columns at the indices $`\ge n - s`. -/
 private theorem forall_dotProduct_eq_iff (hr : r < n) (hs : s < n) {u v u' v' : Fin (n + 1) → R}
     (hu : u 0 = 1) (hv : v (Fin.last n) = 1) (hu' : u' 0 = 1) (hv' : v' (Fin.last n) = 1) :
     (∀ Q ∈ twoBoundarySubgroup (R := R) n r s,
@@ -138,13 +144,14 @@ private theorem forall_dotProduct_eq_iff (hr : r < n) (hs : s < n) {u v u' v' : 
     · rw [hcol j hj, hu, hu']
     · rw [hrow i hi, hcol (Fin.last n) (by simp only [Fin.val_last]; omega)]
 
-/-! ### The boundary retractions `ρ_(u,v)` -/
+/-! ### The boundary retractions $`\rho_{u,v}` -/
 
-/-- **The boundary retraction** `ρ_(u,v)(Q) = u (Q - 1) v` of Harpaz and Wittenberg, for a row
-vector `u` and a column vector `v`, as a homomorphism from the two-boundary subgroup `P_(r,s)` to
-`(R, +)` when `r + s < n`. It is the corner coordinate on the centre exactly when
-`u 0 * v n = 1` (`forall_mem_center_twoBoundaryRetraction_iff`), and over `ℤ/m` every retraction
-of `P_(r,s)` onto the centre is of this form (`exists_twoBoundaryRetraction_eq`). -/
+/-- *The boundary retraction* $`\rho_{u,v}(Q) = u (Q - 1) v` of Harpaz and Wittenberg, for a row
+vector {lean}`u` and a column vector {lean}`v`, as a homomorphism from the two-boundary subgroup
+$`P_{r,s}` to $`(R, +)` when $`r + s < n`. It is the corner coordinate on the centre exactly when
+$`u(0) \cdot v(n) = 1` ({forward}`forall_mem_center_twoBoundaryRetraction_iff`), and over
+$`\mathbb{Z}/m` every retraction of $`P_{r,s}` onto the centre is of this form
+({forward}`exists_twoBoundaryRetraction_eq`). -/
 def twoBoundaryRetraction (h : r + s < n) (u v : Fin (n + 1) → R) :
     twoBoundarySubgroup (R := R) n r s →* Multiplicative R where
   toFun Q := Multiplicative.ofAdd
@@ -162,15 +169,16 @@ def twoBoundaryRetraction (h : r + s < n) (u v : Fin (n + 1) → R) :
 
 variable (h : r + s < n) (u v : Fin (n + 1) → R)
 
-/-- The value of `ρ_(u,v)` at `Q` is `u (Q - 1) v`. -/
+/-- The value of $`\rho_{u,v}` at {lean}`Q` is $`u (Q - 1) v`. -/
 @[simp]
 theorem toAdd_twoBoundaryRetraction_apply (Q : twoBoundarySubgroup (R := R) n r s) :
     (twoBoundaryRetraction h u v Q).toAdd =
       u ⬝ᵥ ((((Q : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) - 1) *ᵥ v) :=
   (rfl)
 
-/-- The value of `ρ_(u,v)` at a transvection `e_ij(t)` of `P_(r,s)` is `u i * t * v j`. In
-particular `ρ_(u,v)(e_in(t)) = u i * t * v n` and `ρ_(u,v)(e₀ⱼ(t)) = u 0 * t * v j`. -/
+/-- The value of $`\rho_{u,v}` at a transvection $`e_{ij}(t)` of $`P_{r,s}` is
+{lean}`u i * t * v j`. In particular $`\rho_{u,v}(e_{in}(t)) = u(i) \cdot t \cdot v(n)` and
+$`\rho_{u,v}(e_{0j}(t)) = u(0) \cdot t \cdot v(j)`. -/
 @[simp]
 theorem twoBoundaryRetraction_transvection {i j : Fin (n + 1)} (hij : i < j)
     (hP : (i = 0 ∧ n ≤ (j : ℕ) + s) ∨ (j = Fin.last n ∧ (i : ℕ) ≤ r)) (t : R) :
@@ -179,8 +187,8 @@ theorem twoBoundaryRetraction_transvection {i j : Fin (n + 1)} (hij : i < j)
       Multiplicative.ofAdd (u i * t * v j) :=
   congrArg Multiplicative.ofAdd (dotProduct_transvection_sub_one_mulVec hij t u v)
 
-/-- On the centre, `ρ_(u,v)` multiplies the corner entry by `u 0` on the left and `v n` on the
-right. -/
+/-- On the centre, $`\rho_{u,v}` multiplies the corner entry by {lean}`u 0` on the left and $`v(n)`
+on the right. -/
 theorem toAdd_twoBoundaryRetraction_of_mem_center {Q : twoBoundarySubgroup (R := R) n r s}
     (hQ : (Q : upperUnitriangularGroup (Fin (n + 1)) R) ∈
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) :
@@ -191,9 +199,10 @@ theorem toAdd_twoBoundaryRetraction_of_mem_center {Q : twoBoundarySubgroup (R :=
 
 variable {h u v}
 
-/-- **Equality of boundary retractions.** Two normalized pairs, `u 0 = v n = 1` and
-`u' 0 = v' n = 1`, give the same retraction `ρ_(u,v) = ρ_(u',v')` exactly when `u` and `u'` agree
-at the indices `≤ r` and `v` and `v'` agree at the indices `≥ n - s`. -/
+/-- *Equality of boundary retractions.* Two normalized pairs, $`u(0) = v(n) = 1` and
+$`u'(0) = v'(n) = 1`, give the same retraction $`\rho_{u,v} = \rho_{u',v'}` exactly when {lean}`u`
+and {lean}`u'` agree at the indices $`\le r` and {lean}`v` and {lean}`v'` agree at the indices
+$`\ge n - s`. -/
 theorem twoBoundaryRetraction_eq_iff {u' v' : Fin (n + 1) → R} (hu : u 0 = 1)
     (hv : v (Fin.last n) = 1) (hu' : u' 0 = 1) (hv' : v' (Fin.last n) = 1) :
     twoBoundaryRetraction h u v = twoBoundaryRetraction h u' v' ↔
@@ -211,9 +220,9 @@ section CommRing
 
 variable [CommRing R] (h : r + s < n) (u v : Fin (n + 1) → R)
 
-/-- **`ρ_(u,v)` is a retraction onto the centre exactly when `u 0 * v n = 1`**: it agrees with the
-corner coordinate on the centre `Z ≅ R` of `Uₙ₊₁(R)`, which lies in `P_(r,s)`, exactly when
-`u 0 * v n = 1`. -/
+/-- *$`\rho_{u,v}` is a retraction onto the centre exactly when $`u(0) \cdot v(n) = 1`*: it agrees
+with the corner coordinate on the centre $`Z \cong R` of $`U_{n+1}(R)`, which lies in $`P_{r,s}`,
+exactly when $`u(0) \cdot v(n) = 1`. -/
 theorem forall_mem_center_twoBoundaryRetraction_iff :
     (∀ Q : twoBoundarySubgroup (R := R) n r s,
       (Q : upperUnitriangularGroup (Fin (n + 1)) R) ∈
@@ -237,14 +246,14 @@ theorem forall_mem_center_twoBoundaryRetraction_iff :
 
 end CommRing
 
-/-! ### Every retraction over `ℤ/m` is a boundary retraction -/
+/-! ### Every retraction over $`\mathbb{Z}/m` is a boundary retraction -/
 
 section ZMod
 
 variable {m : ℕ}
 
-/-- Over `ℤ/m` a homomorphism `f : P_(r,s) → ℤ/m` is linear along each root line:
-`f (e_ij(t)) = t * f (e_ij(1))`, since `t ↦ f (e_ij(t))` is additive. -/
+/-- Over $`\mathbb{Z}/m` a homomorphism $`f : P_{r,s} \to \mathbb{Z}/m` is linear along each root
+line: $`f(e_{ij}(t)) = t \cdot f(e_{ij}(1))`, since $`t \mapsto f (e_{ij}(t))` is additive. -/
 private theorem toAdd_apply_transvection
     (f : twoBoundarySubgroup (R := ZMod m) n r s →* Multiplicative (ZMod m))
     {i j : Fin (n + 1)} (hij : i < j)
@@ -257,10 +266,11 @@ private theorem toAdd_apply_transvection
       exact congrArg (fun Q ↦ (f Q).toAdd) (Subtype.ext (transvection_add hij a b))
   simpa [φ] using ZMod.map_smul φ t 1
 
-/-- **Every retraction of `P_(r,s)` onto the centre is a boundary retraction**, over `ℤ/m` and for
-`r + s < n`: a homomorphism `f : P_(r,s) → ℤ/m` that agrees with the corner coordinate on the
-centre `Z` is `ρ_(u,v)` for a normalized pair `u 0 = v n = 1`. Over `ℤ/m` every additive map is
-linear, which is what makes `f` determined by its values at the transvections `e_ij(1)`. -/
+/-- *Every retraction of $`P_{r,s}` onto the centre is a boundary retraction*, over $`\mathbb{Z}/m`
+and for $`r + s < n`: a homomorphism $`f : P_{r,s} \to \mathbb{Z}/m` that agrees with the corner
+coordinate on the centre $`Z` is $`\rho_{u,v}` for a normalized pair $`u(0) = v(n) = 1`. Over
+$`\mathbb{Z}/m` every additive map is linear, which is what makes {lean}`f` determined by its values
+at the transvections $`e_{ij}(1)`. -/
 theorem exists_twoBoundaryRetraction_eq (h : r + s < n)
     (f : twoBoundarySubgroup (R := ZMod m) n r s →* Multiplicative (ZMod m))
     (hf : ∀ Q : twoBoundarySubgroup (R := ZMod m) n r s,
@@ -313,9 +323,9 @@ section Stabilizer
 
 variable [Ring R] (u v : Fin (n + 1) → R)
 
-/-- **The stabilizer of a boundary retraction**: the elements `M ∈ Uₙ₊₁(R)` such that
-`u (M Q M⁻¹ - 1) v = u (Q - 1) v` for every `Q` in the two-boundary subgroup `P_(r,s)`, that is,
-conjugation by `M` preserves `ρ_(u,v)`. -/
+/-- *The stabilizer of a boundary retraction*: the elements $`M \in U_{n+1}(R)` such that
+$`u (M Q M^{-1} - 1) v = u (Q - 1) v` for every $`Q` in the two-boundary subgroup $`P_{r,s}`, that
+is, conjugation by $`M` preserves $`\rho_{u,v}`. -/
 def twoBoundaryStabilizer (n r s : ℕ) (u v : Fin (n + 1) → R) :
     Subgroup (upperUnitriangularGroup (Fin (n + 1)) R) where
   carrier := {M | ∀ Q ∈ twoBoundarySubgroup (R := R) n r s,
@@ -330,7 +340,7 @@ def twoBoundaryStabilizer (n r s : ℕ) (u v : Fin (n + 1) → R) :
     have hQ' := (twoBoundarySubgroup_normal).conj_mem Q hQ M⁻¹
     rw [← hM _ hQ', show M * (M⁻¹ * Q * M⁻¹⁻¹) * M⁻¹ = Q by group]
 
-/-- Membership in the stabilizer of `ρ_(u,v)`. -/
+/-- Membership in the stabilizer of $`\rho_{u,v}`. -/
 theorem mem_twoBoundaryStabilizer_iff {M : upperUnitriangularGroup (Fin (n + 1)) R} :
     M ∈ twoBoundaryStabilizer n r s u v ↔ ∀ Q ∈ twoBoundarySubgroup (R := R) n r s,
       u ⬝ᵥ (((((M * Q * M⁻¹ : upperUnitriangularGroup (Fin (n + 1)) R) : GL (Fin (n + 1)) R) :
@@ -338,13 +348,14 @@ theorem mem_twoBoundaryStabilizer_iff {M : upperUnitriangularGroup (Fin (n + 1))
         u ⬝ᵥ ((((Q : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) - 1) *ᵥ v) :=
   Iff.rfl
 
-/-- The centre of `Uₙ₊₁(R)` stabilizes every `ρ_(u,v)`. -/
+/-- The centre of $`U_{n+1}(R)` stabilizes every $`\rho_{u,v}`. -/
 theorem center_le_twoBoundaryStabilizer :
     Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) ≤
       twoBoundaryStabilizer n r s u v := fun M hM Q _ ↦ by
   rw [(Subgroup.mem_center_iff.1 hM Q).symm, mul_inv_cancel_right]
 
-/-- For `r + s < n` the two-boundary subgroup `P_(r,s)`, being abelian, stabilizes `ρ_(u,v)`. -/
+/-- For $`r + s < n` the two-boundary subgroup $`P_{r,s}`, being abelian, stabilizes $`\rho_{u,v}`.
+-/
 theorem twoBoundarySubgroup_le_twoBoundaryStabilizer (h : r + s < n) :
     twoBoundarySubgroup (R := R) n r s ≤ twoBoundaryStabilizer n r s u v :=
     fun M hM Q hQ ↦ by
@@ -353,9 +364,10 @@ theorem twoBoundarySubgroup_le_twoBoundaryStabilizer (h : r + s < n) :
   rw [Subgroup.coe_mul, Subgroup.coe_mul] at hc
   rw [hc, mul_inv_cancel_right]
 
-/-- **The stabilizer of a boundary retraction**, for `r, s < n` and a normalized pair
-`u 0 = v n = 1`: `M ∈ Uₙ₊₁(R)` stabilizes `ρ_(u,v)` exactly when the row `u (M - 1)` vanishes at the
-indices `≤ r` and the column `(M - 1) v` vanishes at the indices `≥ n - s`. -/
+/-- *The stabilizer of a boundary retraction*, for $`r, s < n` and a normalized pair
+$`u(0) = v(n) = 1`: $`M \in U_{n+1}(R)` stabilizes $`\rho_{u,v}` exactly when the row $`u(M - 1)`
+vanishes at the indices $`\le r` and the column $`(M - 1) v` vanishes at the indices $`\ge n - s`.
+-/
 theorem mem_twoBoundaryStabilizer_iff_vecMul_sub_one_and_sub_one_mulVec (hr : r < n) (hs : s < n)
     (hu : u 0 = 1)
     (hv : v (Fin.last n) = 1) {M : upperUnitriangularGroup (Fin (n + 1)) R} :
@@ -400,12 +412,13 @@ section Splitting
 variable [Ring R] {u v : Fin (n + 1) → R} (hr : r < n) (hs : s < n) (hrs : n ≤ r + s + 1)
   (hu : u 0 = 1) (hv : v (Fin.last n) = 1)
 
-/-- **The retraction of the stabilizer.** For `r, s < n` with `n ≤ r + s + 1` and a normalized pair,
-`ρ'(M) = u (M - 1) v` is a homomorphism from the stabilizer `S` of `ρ_(u,v)` to `(R, +)`: for
-`M, N ∈ S` the row `u (M - 1)` vanishes at the indices `≤ r` and the column `(N - 1) v` at the
-indices `≥ n - s`, which together are all indices, so `u (M - 1) (N - 1) v = 0`. It extends
-`ρ_(u,v)` (`twoBoundaryStabilizerRetraction_apply_of_mem`) and is the corner coordinate on the
-centre (`toAdd_twoBoundaryStabilizerRetraction_of_mem_center`). -/
+/-- *The retraction of the stabilizer.* For $`r, s < n` with $`n \le r + s + 1` and a normalized
+pair, $`\rho'(M) = u (M - 1) v` is a homomorphism from the stabilizer $`S` of $`\rho_{u,v}` to
+$`(R, +)`: for $`M, N \in S` the row $`u(M - 1)` vanishes at the indices $`\le r` and the column
+$`(N - 1) v` at the indices $`\ge n - s`, which together are all indices, so
+$`u (M - 1) (N - 1) v = 0`. It extends $`\rho_{u,v}`
+({forward}`twoBoundaryStabilizerRetraction_apply_of_mem`) and is the corner coordinate on the centre
+({forward}`toAdd_twoBoundaryStabilizerRetraction_of_mem_center`). -/
 def twoBoundaryStabilizerRetraction :
     twoBoundaryStabilizer n r s u v →* Multiplicative R where
   toFun M := Multiplicative.ofAdd
@@ -428,7 +441,7 @@ def twoBoundaryStabilizerRetraction :
     rw [Subgroup.coe_mul, coe_mul, mul_sub_one_eq_add_add_mul, add_mulVec _ ((A - 1) * (B - 1)),
       dotProduct_add, hAB, add_zero]
 
-/-- The value of `ρ'` at `M` is `u (M - 1) v`. -/
+/-- The value of $`\rho'` at {lean}`M` is $`u (M - 1) v`. -/
 @[simp]
 theorem toAdd_twoBoundaryStabilizerRetraction_apply
     (M : twoBoundaryStabilizer n r s u v) :
@@ -436,7 +449,7 @@ theorem toAdd_twoBoundaryStabilizerRetraction_apply
       u ⬝ᵥ ((((M : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) - 1) *ᵥ v) :=
   (rfl)
 
-/-- `ρ'` extends `ρ_(u,v)` from `P_(r,s)` to the stabilizer, for `n = r + s + 1`. -/
+/-- $`\rho'` extends $`\rho_{u,v}` from $`P_{r,s}` to the stabilizer, for $`n = r + s + 1`. -/
 theorem twoBoundaryStabilizerRetraction_apply_of_mem (h : r + s < n)
     (Q : twoBoundarySubgroup (R := R) n r s) :
     twoBoundaryStabilizerRetraction hr hs hrs hu hv
@@ -445,7 +458,7 @@ theorem twoBoundaryStabilizerRetraction_apply_of_mem (h : r + s < n)
   Multiplicative.toAdd.injective <| by
     rw [toAdd_twoBoundaryStabilizerRetraction_apply, toAdd_twoBoundaryRetraction_apply]
 
-/-- `ρ'` is the corner coordinate on the centre: it retracts the stabilizer onto the centre. -/
+/-- $`\rho'` is the corner coordinate on the centre: it retracts the stabilizer onto the centre. -/
 theorem toAdd_twoBoundaryStabilizerRetraction_of_mem_center
     {M : twoBoundaryStabilizer n r s u v}
     (hM : (M : upperUnitriangularGroup (Fin (n + 1)) R) ∈
@@ -455,8 +468,8 @@ theorem toAdd_twoBoundaryStabilizerRetraction_of_mem_center
   rw [toAdd_twoBoundaryStabilizerRetraction_apply,
     dotProduct_sub_one_mulVec_of_mem_center (by omega) hM, hu, hv, one_mul, mul_one]
 
-/-- The kernel of `ρ'` meets the centre trivially: a central element is determined by its corner
-entry, which `ρ'` reads off. -/
+/-- The kernel of $`\rho'` meets the centre trivially: a central element is determined by its corner
+entry, which $`\rho'` reads off. -/
 private theorem coe_eq_one_of_mem_center {M : twoBoundaryStabilizer n r s u v}
     (hMZ : (M : upperUnitriangularGroup (Fin (n + 1)) R) ∈
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R))
@@ -472,11 +485,12 @@ private theorem coe_eq_one_of_mem_center {M : twoBoundaryStabilizer n r s u v}
   · exact mem_center_iff.1 hMZ i j hij hcor
 
 include hr hs hrs hu hv in
-/-- **Homomorphisms into the image of the stabilizer lift.** For `r, s < n` with
-`n ≤ r + s + 1` and a normalized pair `u 0 = v n = 1`, every homomorphism `φ : G → Uₙ₊₁(R)/Z`
-with values in the image of the stabilizer `S` of `ρ_(u,v)` lifts to a homomorphism
-`ψ : G → Uₙ₊₁(R)` with the same kernel; in particular `ψ` has open kernel whenever `φ` does. The
-lift takes values in the kernel of `ρ'`, which maps isomorphically onto the image of `S`. -/
+/-- *Homomorphisms into the image of the stabilizer lift.* For $`r, s < n` with $`n \le r + s + 1`
+and a normalized pair $`u(0) = v(n) = 1`, every homomorphism $`\varphi : G \to U_{n+1}(R)/Z` with
+values in the image of the stabilizer $`S` of $`\rho_{u,v}` lifts to a homomorphism
+$`\psi : G \to U_{n+1}(R)` with the same kernel; in particular $`\psi` has open kernel whenever
+{lean}`φ` does. The lift takes values in the kernel of $`\rho'`, which maps isomorphically onto the
+image of $`S`. -/
 theorem exists_lift_of_range_le_map_twoBoundaryStabilizer {G : Type*} [Group G]
     (φ : G →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R))

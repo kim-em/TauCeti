@@ -9,23 +9,26 @@ public import Mathlib.RingTheory.Polynomial.Bernstein
 public import TauCeti.LinearAlgebra.Matrix.Hankel
 import Mathlib.Tactic.Ring
 import TauCeti.RingTheory.Polynomial.Bernstein.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz functional on Bernstein polynomials
 
-For a sequence `m` in a commutative ring, the Riesz functional `L_m` of `X ^ k (1 - X) ^ n` is
-the alternating sum `∑_{j ≤ n} (-1) ^ j C(n, j) m (k + j)`. The values
-`L_m (bernsteinPolynomial R n j)` sum to `m 0`, and their binomial moments are
-`∑_{j ≤ n} C(j, k) L_m (bernsteinPolynomial R n j) = C(n, k) m k`. These are the identities
-behind Hausdorff's moment theorem for completely monotone sequences.
+For a sequence $`m` in a commutative ring, the Riesz functional $`L_m` of $`X^k (1 - X)^n` is the
+alternating sum $`\sum_{j \le n} (-1)^j C(n, j) m (k + j)`. The values
+$`L_m(\operatorname{bernsteinPolynomial}(R, n, j))` sum to $`m(0)`, and their binomial moments are
+$`\sum_{j \le n} C(j, k) L_m(\operatorname{bernsteinPolynomial}(R, n, j)) = C(n, k) m(k)`. These are
+the identities behind Hausdorff's moment theorem for completely monotone sequences.
 
 ## Main statements
 
-* `TauCeti.rieszFunctional_X_pow_mul_one_sub_X_pow`: the Riesz functional of
-  `X ^ k (1 - X) ^ n`.
-* `TauCeti.sum_rieszFunctional_bernsteinPolynomial`: the values on the Bernstein polynomials of
-  degree `n` sum to `m 0`.
-* `TauCeti.sum_choose_mul_rieszFunctional_bernsteinPolynomial`: their binomial moments.
+* {forward}`TauCeti.rieszFunctional_X_pow_mul_one_sub_X_pow`: the Riesz functional of
+  $`X^k (1 - X)^n`.
+* {forward}`TauCeti.sum_rieszFunctional_bernsteinPolynomial`: the values on the Bernstein
+  polynomials of degree $`n` sum to $`m(0)`.
+* {forward}`TauCeti.sum_choose_mul_rieszFunctional_bernsteinPolynomial`: their binomial moments.
 -/
 
 public section
@@ -34,7 +37,7 @@ open Polynomial Finset
 
 namespace TauCeti
 
-/-- The Riesz functional of `X ^ k (1 - X) ^ n` is `∑_{j ≤ n} (-1) ^ j C(n, j) m (k + j)`. -/
+/-- The Riesz functional of $`X^k (1 - X)^n` is $`\sum_{j \le n} (-1)^j C(n, j) m (k + j)`. -/
 theorem rieszFunctional_X_pow_mul_one_sub_X_pow {R : Type*} [CommRing R] (m : ℕ → R)
     (k n : ℕ) : rieszFunctional m (X ^ k * (1 - X) ^ n) =
       ∑ j ∈ range (n + 1), (-1 : R) ^ j * (n.choose j : R) * m (k + j) := by
@@ -47,13 +50,14 @@ theorem rieszFunctional_X_pow_mul_one_sub_X_pow {R : Type*} [CommRing R] (m : �
     ring
   rw [hj, C_mul_X_pow_eq_monomial, rieszFunctional_monomial]
 
-/-- The Riesz functional values of the Bernstein polynomials of degree `n` sum to `m 0`. -/
+/-- The Riesz functional values of the Bernstein polynomials of degree {lean}`n` sum to {lean}`m 0`.
+-/
 theorem sum_rieszFunctional_bernsteinPolynomial {R : Type*} [CommRing R] (m : ℕ → R) (n : ℕ) :
     ∑ j ∈ range (n + 1), rieszFunctional m (bernsteinPolynomial R n j) = m 0 := by
   rw [← map_sum, bernsteinPolynomial.sum, rieszFunctional_one]
 
 /-- The binomial moments of the Riesz functional values of the Bernstein polynomials:
-`∑_{j ≤ n} C(j, k) L_m (bernsteinPolynomial R n j) = C(n, k) m k`. -/
+$`\sum_{j \le n} C(j, k) L_m(\operatorname{bernsteinPolynomial}(R, n, j)) = C(n, k) m(k)`. -/
 theorem sum_choose_mul_rieszFunctional_bernsteinPolynomial {R : Type*} [CommRing R]
     (m : ℕ → R) (n k : ℕ) :
     ∑ j ∈ range (n + 1), (j.choose k : R) * rieszFunctional m (bernsteinPolynomial R n j) =

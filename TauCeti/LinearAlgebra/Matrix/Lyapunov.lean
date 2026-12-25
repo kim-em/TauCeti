@@ -10,47 +10,51 @@ public import TauCeti.LinearAlgebra.Matrix.SylvesterMap.Basic
 public import TauCeti.LinearAlgebra.Matrix.OfReal
 import Mathlib.Tactic.Abel
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lyapunov operator on matrices
 
-For a square matrix `A` over a commutative star ring, the Lyapunov operator is the map
-`X ↦ A * X + X * Aᴴ`. It is the Sylvester map `Matrix.sylvesterMap A (-Aᴴ)`, and it is used in
-that form here; `A * X + X * Aᴴ = C` is the (continuous-time) Lyapunov equation.
+For a square matrix $`A` over a commutative star ring, the Lyapunov operator is the map
+$`X \mapsto A X + X A^H`. It is the Sylvester map $`\operatorname{sylvesterMap}(A, -A^H)`, and it is
+used in that form here; $`A X + X A^H = C` is the (continuous-time) Lyapunov equation.
 
-Over an algebraically closed field with a star operation the spectrum of `-Aᴴ` is the set of the
-`-star ν` for `ν` in the spectrum of `A`, so the Lyapunov operator is bijective exactly when
-`μ + star ν ≠ 0` for all spectral values `μ` and `ν` of `A`. When the operator is injective, the
-solution of the Lyapunov equation with a Hermitian right side is Hermitian, since its conjugate
-transpose solves the same equation.
+Over an algebraically closed field with a star operation the spectrum of $`-A^H` is the set of the
+{forward_lean}`-star ν` for $`\nu` in the spectrum of $`A`, so the Lyapunov operator is bijective
+exactly when {forward_lean}`μ + star ν ≠ 0` for all spectral values $`\mu` and $`\nu` of $`A`. When
+the operator is injective, the solution of the Lyapunov equation with a Hermitian right side is
+Hermitian, since its conjugate transpose solves the same equation.
 
 ## Main results
 
-* `Matrix.sylvesterMap_neg_conjTranspose_apply`: the Lyapunov operator sends `X` to
-  `A * X + X * Aᴴ`.
-* `Matrix.bijective_sylvesterMap_neg_conjTranspose_iff`: over an algebraically closed field with
-  a star operation, the Lyapunov operator of `A` is bijective if and only if `μ + star ν ≠ 0` for
-  all `μ` and `ν` in the spectrum of `A`.
-* `Matrix.isHermitian_of_lyapunov`: if the Lyapunov operator of `A` is injective, `C` is Hermitian
-  and `A * X + X * Aᴴ = C`, then `X` is Hermitian.
-* `Matrix.lyapunov_smul_one_sub_of_star_eq_neg`: if `star s = -s`, the shifted matrix
-  `s • 1 - A` satisfies the control and observation identities.
-* `Matrix.lyapunov_submatrix_of_diagonal`: common diagonal solutions pass to principal submatrices.
-* `TauCeti.Matrix.map_lyapunov_iff`: injective maps that preserve addition, multiplication and
-  the star operation preserve and reflect the adjoint Lyapunov equation.
-* `TauCeti.Matrix.map_ofReal_lyapunov_iff`: complexification preserves and reflects the
-  real equation `Aᵀ P + P A = -Q`.
-* `Matrix.star_dotProduct_lyapunov_mulVec`: for `D v = μ v`, the exact value of
-  `vᴴ (Dᴴ X + X D) v` is `(μ + star μ) (vᴴ X v)`.
-* `Matrix.re_star_dotProduct_lyapunov_mulVec`: for `D v = μ v`, the real part of
-  `vᴴ (Dᴴ X + X D) v` equals `2 Re(μ) Re(vᴴ X v)`.
-* `Matrix.PosSemidef.re_neg_of_lyapunov`: strict decrease of a positive semidefinite form
+* {forward}`Matrix.sylvesterMap_neg_conjTranspose_apply`: the Lyapunov operator sends $`X` to
+  $`A X + X A^H`.
+* {forward}`Matrix.bijective_sylvesterMap_neg_conjTranspose_iff`: over an algebraically closed field
+  with a star operation, the Lyapunov operator of $`A` is bijective if and only if
+  {forward_lean}`μ + star ν ≠ 0` for all $`\mu` and $`\nu` in the spectrum of $`A`.
+* {forward}`Matrix.isHermitian_of_lyapunov`: if the Lyapunov operator of $`A` is injective, $`C` is
+  Hermitian and $`A X + X A^H = C`, then $`X` is Hermitian.
+* {forward}`Matrix.lyapunov_smul_one_sub_of_star_eq_neg`: if {forward_lean}`star s = -s`, the
+  shifted matrix $`s \cdot 1 - A` satisfies the control and observation identities.
+* {forward}`Matrix.lyapunov_submatrix_of_diagonal`: common diagonal solutions pass to principal
+  submatrices.
+* {forward}`TauCeti.Matrix.map_lyapunov_iff`: injective maps that preserve addition, multiplication
+  and the star operation preserve and reflect the adjoint Lyapunov equation.
+* {forward}`TauCeti.Matrix.map_ofReal_lyapunov_iff`: complexification preserves and reflects the
+  real equation $`A^T P + P A = -Q`.
+* {forward}`Matrix.star_dotProduct_lyapunov_mulVec`: for $`D v = \mu v`, the exact value of
+  $`v^H (D^H X + X D) v` is $`(\mu + \operatorname{star}(\mu)) (v^H X v)`.
+* {forward}`Matrix.re_star_dotProduct_lyapunov_mulVec`: for $`D v = \mu v`, the real part of
+  $`v^H (D^H X + X D) v` equals $`2 \operatorname{Re}(\mu) \operatorname{Re}(v^H X v)`.
+* {forward}`Matrix.PosSemidef.re_neg_of_lyapunov`: strict decrease of a positive semidefinite form
   on an eigenvector forces the eigenvalue into the open left half-plane.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996: §15.2.1, p. 316.
-* G. W. Stewart, J.-G. Sun, *Matrix Perturbation Theory*, Academic Press, 1990: Corollary V.1.4,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996: §15.2.1, p. 316.
+* G. W. Stewart, J.-G. Sun, _Matrix Perturbation Theory_, Academic Press, 1990: Corollary V.1.4,
   p. 223.
 -/
 
@@ -66,13 +70,13 @@ section CommRing
 
 variable [CommRing R] [StarRing R]
 
-/-- The Lyapunov operator `sylvesterMap A (-Aᴴ)` sends `X` to `A * X + X * Aᴴ`. -/
+/-- The Lyapunov operator {lean}`sylvesterMap A (-Aᴴ)` sends {lean}`X` to {lean}`A * X + X * Aᴴ`. -/
 theorem sylvesterMap_neg_conjTranspose_apply (A X : Matrix n n R) :
     sylvesterMap A (-Aᴴ) X = A * X + X * Aᴴ := by
   rw [sylvesterMap_apply, Matrix.mul_neg, sub_neg_eq_add]
 
-/-- If the Lyapunov operator `X ↦ A * X + X * Aᴴ` is injective, then a solution `X` of the
-Lyapunov equation `A * X + X * Aᴴ = C` with a Hermitian right side `C` is Hermitian: its
+/-- If the Lyapunov operator $`X \mapsto A X + X A^H` is injective, then a solution {lean}`X` of the
+Lyapunov equation {lean}`A * X + X * Aᴴ = C` with a Hermitian right side {lean}`C` is Hermitian: its
 conjugate transpose solves the same equation. -/
 theorem isHermitian_of_lyapunov {A X C : Matrix n n R}
     (hA : Function.Injective (sylvesterMap A (-Aᴴ))) (hC : C.IsHermitian)
@@ -82,8 +86,8 @@ theorem isHermitian_of_lyapunov {A X C : Matrix n n R}
       congrArg conjTranspose hX
   exact hA (by simp only [sylvesterMap_neg_conjTranspose_apply, hXH, hX])
 
-/-- For a skew-adjoint scalar `s`, the shift terms cancel in both Lyapunov equations
-for the pencil `s • 1 - A`. -/
+/-- For a skew-adjoint scalar {lean}`s`, the shift terms cancel in both Lyapunov equations
+for the pencil $`s \cdot 1 - A`. -/
 theorem lyapunov_smul_one_sub_of_star_eq_neg {m p : Type*}
     [Fintype m] [Fintype p] [DecidableEq n]
     {A P Q : Matrix n n R} {B : Matrix n m R} {C : Matrix p n R} {s : R}
@@ -143,8 +147,8 @@ theorem _root_.TauCeti.Matrix.map_ofReal_lyapunov_iff {A P Q : Matrix n n ℝ} :
   exact TauCeti.Matrix.map_lyapunov_iff Complex.ofRealHom Complex.ofRealHom.injective
     (fun x ↦ (Complex.conj_ofReal x).symm) (A := A) (P := P) (Q := Q)
 
-/-- On an eigenvector of `D`, the Lyapunov form of `X` is its quadratic form scaled
-by `μ + star μ`. The matrix `X` need not be Hermitian. -/
+/-- On an eigenvector of {lean}`D`, the Lyapunov form of {lean}`X` is its quadratic form scaled
+by {lean}`μ + star μ`. The matrix {lean}`X` need not be Hermitian. -/
 theorem star_dotProduct_lyapunov_mulVec [NonUnitalCommSemiring R] [StarRing R]
     {D : Matrix n n R} {v : n → R} {μ : R} (X : Matrix n n R) (hv : D *ᵥ v = μ • v) :
     star v ⬝ᵥ (Dᴴ * X + X * D) *ᵥ v = (μ + star μ) * (star v ⬝ᵥ X *ᵥ v) := by
@@ -163,8 +167,8 @@ open scoped ComplexOrder
 
 variable {𝕜 : Type*} [RCLike 𝕜] {D : Matrix n n 𝕜} {v : n → 𝕜} {μ : 𝕜}
 
-/-- On an eigenvector of `D` the Lyapunov form scales the real part of the quadratic form
-of `X` by `2 * RCLike.re μ`. The weight `X` need not be Hermitian. -/
+/-- On an eigenvector of {lean}`D` the Lyapunov form scales the real part of the quadratic form
+of {lean}`X` by {lean}`2 * RCLike.re μ`. The weight {lean}`X` need not be Hermitian. -/
 theorem re_star_dotProduct_lyapunov_mulVec (X : Matrix n n 𝕜) (hv : D *ᵥ v = μ • v) :
     RCLike.re (star v ⬝ᵥ (Dᴴ * X + X * D) *ᵥ v) =
       2 * RCLike.re μ * RCLike.re (star v ⬝ᵥ X *ᵥ v) := by
@@ -184,9 +188,9 @@ end RCLike
 
 variable {K : Type*} [Field K] [IsAlgClosed K] [StarRing K] [DecidableEq n]
 
-/-- **Unique solvability of the Lyapunov equation.** Over an algebraically closed field with a
-star operation, the Lyapunov operator `X ↦ A * X + X * Aᴴ` is bijective if and only if
-`μ + star ν ≠ 0` for all `μ` and `ν` in the spectrum of `A`. -/
+/-- *Unique solvability of the Lyapunov equation.* Over an algebraically closed field with a
+star operation, the Lyapunov operator $`X \mapsto A X + X A^H` is bijective if and only if
+{forward_lean}`μ + star ν ≠ 0` for all $`\mu` and $`\nu` in the spectrum of {lean}`A`. -/
 theorem bijective_sylvesterMap_neg_conjTranspose_iff (A : Matrix n n K) :
     Function.Bijective (sylvesterMap A (-Aᴴ)) ↔
       ∀ μ ∈ spectrum K A, ∀ ν ∈ spectrum K A, μ + star ν ≠ 0 := by

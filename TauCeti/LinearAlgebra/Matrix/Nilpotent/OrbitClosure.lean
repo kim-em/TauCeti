@@ -8,11 +8,13 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Rank.OrbitClosure
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Regular and subregular nilpotent orbit closures in type A
 
-The conjugacy class of a nilpotent matrix of Jordan type `(n)` is dense in the
-nilpotent matrices. For `n ≥ 2`, the closure of the class of type `(n - 1, 1)`
+The conjugacy class of a nilpotent matrix of Jordan type $`(n)` is dense in the
+nilpotent matrices. For $`n \ge 2`, the closure of the class of type $`(n - 1, 1)`
 is exactly the nilpotent matrices outside that regular class. These are equalities
 of sets of matrix points, both in the usual topology and in the Zariski closure
 defined by polynomial vanishing. They make no assertion about scheme structures.
@@ -22,15 +24,15 @@ the statements do not depend on choices of Jordan bases. The regular statement
 includes the empty matrix and size one; a subregular type requires size at least two,
 as follows already from positivity of the two prescribed parts.
 
-The proof uses Gerstenhaber's orbit-closure criterion and the fact that `(n - 1, 1)`
-is the greatest partition other than `(n)` in dominance order.
+The proof uses Gerstenhaber's orbit-closure criterion and the fact that $`(n - 1, 1)`
+is the greatest partition other than $`(n)` in dominance order.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   §§6.1–6.2.
-* M. Gerstenhaber, *On dominance and varieties of commuting matrices*,
-  Ann. of Math. **73** (1961), 324–348.
+* M. Gerstenhaber, _On dominance and varieties of commuting matrices_,
+  Ann. of Math. *73* (1961), 324–348.
 -/
 
 public section

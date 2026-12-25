@@ -11,6 +11,8 @@ import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Matrix.GramFactorization
 import TauCeti.Analysis.Matrix.Normed
 
+set_option doc.verso true
+
 /-!
 # Hadamard bounds for leading-minor products on Gram matrices
 
@@ -22,9 +24,9 @@ evaluation kernel (the product of leading minors of the matrix of pairings). We 
 bound after applying a matrix to the columns and multiplying by a squared determinant, as needed
 for short Weyl coefficients.
 
-The latter application is the Gram-minor estimate behind
-`New.weylNormSq_det_smul_weylRep_mulVec_weylEval_le` in [grh-lean][short-columns].
-Here the estimate is obtained directly by Hadamard's inequality.
+The latter application is the Gram-minor estimate behind the source's Weyl-norm bound for the
+determinant-scaled Weyl representation in [grh-lean][short-columns]. Here the estimate is obtained
+directly by Hadamard's inequality.
 
 [short-columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
@@ -37,8 +39,9 @@ namespace TauCeti
 
 variable {ι 𝕜 : Type*} [Fintype ι] [LinearOrder ι] [RCLike 𝕜]
 
-/-- The norm of `leadingMinorProd 𝕜 m` evaluated on `gram 𝕜 v` is bounded by the product of
-squared norms of the vectors `v j`, with exponents `leadingMinorWeight m j`. -/
+/-- The norm of {lean}`leadingMinorProd 𝕜 m` evaluated on {lean}`gram 𝕜 v` is bounded by the product
+of squared norms of the vectors $`v(j)`, with exponents $`\operatorname{leadingMinorWeight}(m, j)`.
+-/
 theorem norm_eval_leadingMinorProd_gram_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (m : ι → ℕ) (v : ι → E) :
     ‖eval (fun ij ↦ gram 𝕜 v ij.1 ij.2) (leadingMinorProd 𝕜 m)‖ ≤
@@ -58,8 +61,9 @@ theorem norm_eval_leadingMinorProd_gram_le {E : Type*} [NormedAddCommGroup E]
       rw [← prod_subtype_eq_prod_filter, subtype_univ]
     _ = _ := prod_prod_le_pow_eq_prod_pow_leadingMinorWeight (fun j ↦ ‖v j‖ ^ 2) m
 
-/-- The norm of `leadingMinorProd 𝕜 m` evaluated on the Gram matrix `Aᴴ * A` is bounded by
-the product of the squared Euclidean column norms, with exponents `leadingMinorWeight m j`. -/
+/-- The norm of {lean}`leadingMinorProd 𝕜 m` evaluated on the Gram matrix {lean}`Aᴴ * A` is bounded
+by the product of the squared Euclidean column norms, with exponents
+$`\operatorname{leadingMinorWeight}(m, j)`. -/
 theorem norm_eval_leadingMinorProd_conjTranspose_mul_self_le {J : Type*} [Fintype J]
     (m : ι → ℕ) (A : Matrix J ι 𝕜) :
     ‖eval (fun ij ↦ (Aᴴ * A) ij.1 ij.2) (leadingMinorProd 𝕜 m)‖ ≤
@@ -67,10 +71,10 @@ theorem norm_eval_leadingMinorProd_conjTranspose_mul_self_le {J : Type*} [Fintyp
   simpa only [conjTranspose_mul_self_eq_gram, EuclideanSpace.norm_sq_eq, WithLp.ofLp_toLp]
     using norm_eval_leadingMinorProd_gram_le m (fun j ↦ WithLp.toLp 2 fun i ↦ A i j)
 
-/-- A bound on `‖D.det‖ ^ 2` times the norm of `leadingMinorProd 𝕜 m` evaluated on the Gram
-matrix `(Y * Z)ᴴ * (Y * Z)`. The entry norms of `Y` and `D` and the matrix size are at most `R`,
-and the entry norms of `Z` are at most `1`. The exponent counts one full determinant and the
-total weight of the leading-minor product. -/
+/-- A bound on {lean}`‖D.det‖ ^ 2` times the norm of {lean}`leadingMinorProd 𝕜 m` evaluated on the
+Gram matrix {lean}`(Y * Z)ᴴ * (Y * Z)`. The entry norms of {lean}`Y` and {lean}`D` and the matrix
+size are at most {lean}`R`, and the entry norms of {lean}`Z` are at most $`1`. The exponent counts
+one full determinant and the total weight of the leading-minor product. -/
 theorem norm_det_sq_mul_norm_eval_leadingMinorProd_conjTranspose_mul_self_le (m : ι → ℕ)
     (D Y Z : Matrix ι ι 𝕜) {R : ℝ} (hR : (Fintype.card ι : ℝ) ≤ R)
     (hD : ∀ i j, ‖D i j‖ ≤ R) (hY : ∀ i j, ‖Y i j‖ ≤ R) (hZ : ∀ i j, ‖Z i j‖ ≤ 1) :

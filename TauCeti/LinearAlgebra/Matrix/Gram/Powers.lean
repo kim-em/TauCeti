@@ -11,30 +11,34 @@ public import Mathlib.Data.Fintype.Pi
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Algebra.Order.Antidiag.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed monomial expansions for Gram matrices
 
-Every natural monomial `∏ q, (L * Lᵀ) q.1 q.2 ^ n q` in the entries of a Gram matrix `L * Lᵀ`
-of a rectangular matrix `L` over a commutative semiring expands as a finite multinomial sum of
-monomials in the entries of the factor `L`. Choosing for each matrix position `q = (i, j)` a
-composition `c q` of `n q` over columns `k` collects on `L r k` the total exponent
+Every natural monomial $`\prod_q (L \cdot L^T)_{q_1, q_2}^{n(q)}` in the entries of a Gram matrix
+$`L \cdot L^T` of a rectangular matrix $`L` over a commutative semiring expands as a finite
+multinomial sum of monomials in the entries of the factor $`L`. Choosing for each matrix position
+$`q = (i, j)` a composition $`c(q)` of $`n(q)` over columns $`k` collects on $`L(r, k)` the total
+exponent
 
-`gramFactorMultiIndex c (r, k) = ∑ j, (c (r, j) k + c (j, r) k)`.
+$`\operatorname{gramFactorMultiIndex}(c)(r, k) = \sum_j (c(r, j)(k) + c(j, r)(k))`.
 
-For a square lower-triangular `L`, the finer expansion over column choices `k ≤ min i j` is
-`Matrix.IsLowerTriangular.prod_mul_transpose_apply_pow_eq_sum`.
+For a square lower-triangular $`L`, the finer expansion over column choices $`k \le \min i j` is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Triangular.GramMonomial")}`Matrix.IsLowerTriangular.prod_mul_transpose_apply_pow_eq_sum`.
 
 ## Main definitions and results
 
-* `TauCeti.gramFactorMultiIndex`: the factor multi-index induced by column compositions of Gram
-  entries, together with its additivity, singleton (`Pi.single`), row-degree conservation and
-  total-degree lemmas;
-* `Matrix.prod_prod_pow_mul_pow_eq_prod_pow_gramFactorMultiIndex`: over a commutative monoid,
-  collecting column-product powers `(L q.1 k ^ c q k * L q.2 k ^ c q k)` yields the factor
-  monomial with exponent `TauCeti.gramFactorMultiIndex c`;
-* `Matrix.prod_pow_mul_transpose_eq_sum`: mixed monomial expansion of `(L * Lᵀ)` for a general
-  rectangular matrix `L`.
+* {forward}`TauCeti.gramFactorMultiIndex`: the factor multi-index induced by column compositions of
+  Gram entries, together with its additivity, singleton ({name}`Pi.single`), row-degree conservation
+  and total-degree lemmas;
+* {forward}`Matrix.prod_prod_pow_mul_pow_eq_prod_pow_gramFactorMultiIndex`: over a commutative
+  monoid, collecting column-product powers $`(L(q_1, k)^{c(q)(k)} \cdot L(q_2, k)^{c(q)(k)})` yields
+  the factor monomial with exponent {forward}`TauCeti.gramFactorMultiIndex` of $`c`;
+* {forward}`Matrix.prod_pow_mul_transpose_eq_sum`: mixed monomial expansion of $`(L \cdot L^T)` for
+  a general rectangular matrix $`L`.
 -/
 
 public section
@@ -43,15 +47,15 @@ open scoped BigOperators Matrix
 
 namespace TauCeti
 
-/-- The factor-entry exponent induced by a family `c` of column compositions of Gram entries.
-When `(L * Lᵀ) i j ^ n (i, j)` chooses exponent `c (i, j) k` on the `k`-th column product
-`L i k * L j k`, the entry `L r k` receives exponent `c (r, j) k` from row `r` and `c (j, r) k`
-from column `r`. -/
+/-- The factor-entry exponent induced by a family {lean}`c` of column compositions of Gram entries.
+When $`(L \cdot L^T)_{i, j}^{n(i, j)}` chooses exponent $`c(i, j)(k)` on the $`k`-th column product
+$`L(i, k) \cdot L(j, k)`, the entry $`L(r, k)` receives exponent $`c(r, j)(k)` from row $`r` and
+$`c(j, r)(k)` from column $`r`. -/
 def gramFactorMultiIndex {ι κ : Type*} [Fintype ι]
     (c : ι × ι → κ → ℕ) (rk : ι × κ) : ℕ :=
   ∑ j : ι, (c (rk.1, j) rk.2 + c (j, rk.1) rk.2)
 
-/-- The defining sum for `gramFactorMultiIndex`. -/
+/-- The defining sum for {name}`gramFactorMultiIndex`. -/
 theorem gramFactorMultiIndex_apply {ι κ : Type*} [Fintype ι]
     (c : ι × ι → κ → ℕ) (rk : ι × κ) :
     gramFactorMultiIndex c rk = ∑ j : ι, (c (rk.1, j) rk.2 + c (j, rk.1) rk.2) :=
@@ -64,7 +68,7 @@ theorem gramFactorMultiIndex_zero {ι κ : Type*} [Fintype ι] :
   ext rk
   simp [gramFactorMultiIndex_apply]
 
-/-- `gramFactorMultiIndex` is additive in the composition family. -/
+/-- {name}`gramFactorMultiIndex` is additive in the composition family. -/
 @[simp]
 theorem gramFactorMultiIndex_add {ι κ : Type*} [Fintype ι]
     (c d : ι × ι → κ → ℕ) :
@@ -74,7 +78,7 @@ theorem gramFactorMultiIndex_add {ι κ : Type*} [Fintype ι]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   omega
 
-/-- `gramFactorMultiIndex` commutes with finite sums of composition families. -/
+/-- {name}`gramFactorMultiIndex` commutes with finite sums of composition families. -/
 @[simp]
 theorem gramFactorMultiIndex_sum {s ι κ : Type*} [Fintype ι]
     (t : Finset s) (c : s → ι × ι → κ → ℕ) :
@@ -84,8 +88,8 @@ theorem gramFactorMultiIndex_sum {s ι κ : Type*} [Fintype ι]
   | empty => simp
   | @insert x t hxt ih => simp [hxt, ih]
 
-/-- Evaluating `gramFactorMultiIndex` on a composition family supported at a single matrix
-position `q` adds the row and column contributions of `f` at `rk.2`. -/
+/-- Evaluating {name}`gramFactorMultiIndex` on a composition family supported at a single matrix
+position {lean}`q` adds the row and column contributions of {lean}`f` at {lean}`rk.2`. -/
 theorem gramFactorMultiIndex_single_apply {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     (q : ι × ι) (f : κ → ℕ) (rk : ι × κ) :
     gramFactorMultiIndex (Pi.single q f) rk =
@@ -97,8 +101,8 @@ theorem gramFactorMultiIndex_single_apply {ι κ : Type*} [Fintype ι] [Decidabl
   · by_cases h1 : r = i <;> simp [h1, Pi.single_apply, apply_ite (fun g : κ → ℕ ↦ g k)]
   · by_cases h2 : r = j <;> simp [h2, Pi.single_apply, apply_ite (fun g : κ → ℕ ↦ g k)]
 
-/-- A single unit of column exponent `m` at Gram position `q` and column `k` induces the sum of
-singleton factor exponents at `(q.1, k)` and `(q.2, k)`. -/
+/-- A single unit of column exponent {lean}`m` at Gram position {lean}`q` and column {lean}`k`
+induces the sum of singleton factor exponents at {lean}`(q.1, k)` and {lean}`(q.2, k)`. -/
 @[simp]
 theorem gramFactorMultiIndex_single_single {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [DecidableEq κ] (q : ι × ι) (k : κ) (m : ℕ) :
@@ -109,7 +113,7 @@ theorem gramFactorMultiIndex_single_single {ι κ : Type*} [Fintype ι] [Decidab
   by_cases hr1 : r = q.1 <;> by_cases hr2 : r = q.2 <;> by_cases hl : l = k <;>
     simp [hr1, hr2, hl, Pi.single_apply, Prod.ext_iff]
 
-/-- Transposing the Gram-entry index pair leaves `gramFactorMultiIndex` unchanged. -/
+/-- Transposing the Gram-entry index pair leaves {name}`gramFactorMultiIndex` unchanged. -/
 @[simp]
 theorem gramFactorMultiIndex_comp_swap {ι κ : Type*} [Fintype ι]
     (c : ι × ι → κ → ℕ) :
@@ -118,8 +122,8 @@ theorem gramFactorMultiIndex_comp_swap {ι κ : Type*} [Fintype ι]
   simp only [gramFactorMultiIndex_apply, Prod.swap_prod_mk]
   exact Finset.sum_congr rfl fun _ _ ↦ add_comm _ _
 
-/-- Summing `gramFactorMultiIndex c (i, k)` across columns `k` recovers the row-and-column
-total of `c` at `i`. -/
+/-- Summing $`\operatorname{gramFactorMultiIndex}(c)(i, k)` across columns $`k` recovers the
+row-and-column total of {lean}`c` at {lean}`i`. -/
 theorem sum_gramFactorMultiIndex_prodMk {ι κ : Type*} [Fintype ι] [Fintype κ]
     (c : ι × ι → κ → ℕ) (i : ι) :
     ∑ k : κ, gramFactorMultiIndex c (i, k) =
@@ -128,8 +132,9 @@ theorem sum_gramFactorMultiIndex_prodMk {ι κ : Type*} [Fintype ι] [Fintype κ
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_add_distrib
 
-/-- For compositions `c q ∈ Finset.piAntidiag (s q) (n q)`, the row sum of `gramFactorMultiIndex c`
-at `i` equals the symmetric vertex degree `∑ j, (n (i, j) + n (j, i))`. -/
+/-- For compositions {lean}`∀ q, c q ∈ Finset.piAntidiag (s q) (n q)`, the row sum of
+{lean}`gramFactorMultiIndex c` at {lean}`i` equals the symmetric vertex degree
+{lean}`∑ j, (n (i, j) + n (j, i))`. -/
 theorem sum_gramFactorMultiIndex_prodMk_of_mem_piFinset {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] {s : ι × ι → Finset κ} {n : ι × ι → ℕ}
     {c : ι × ι → κ → ℕ}
@@ -143,7 +148,8 @@ theorem sum_gramFactorMultiIndex_prodMk_of_mem_piFinset {ι κ : Type*} [Fintype
   rw [sum_gramFactorMultiIndex_prodMk]
   exact Finset.sum_congr rfl fun j _ ↦ by rw [hsum (i, j), hsum (j, i)]
 
-/-- The total degree of `gramFactorMultiIndex c` is twice the sum of all entries of `c`. -/
+/-- The total degree of {lean}`gramFactorMultiIndex c` is twice the sum of all entries of {lean}`c`.
+-/
 theorem sum_gramFactorMultiIndex {ι κ : Type*} [Fintype ι] [Fintype κ]
     (c : ι × ι → κ → ℕ) :
     ∑ rk : ι × κ, gramFactorMultiIndex c rk = 2 * ∑ q : ι × ι, ∑ k : κ, c q k := by
@@ -153,8 +159,8 @@ theorem sum_gramFactorMultiIndex {ι κ : Type*} [Fintype ι] [Fintype κ]
       ∑ x : ι, ∑ j : ι, ∑ k : κ, c (x, j) k := Finset.sum_comm
   rw [hswap, ← two_mul, Fintype.sum_prod_type]
 
-/-- For compositions `c q ∈ Finset.piAntidiag (s q) (n q)`, the total degree of
-`gramFactorMultiIndex c` is twice the total degree of `n`. -/
+/-- For compositions {lean}`∀ q, c q ∈ Finset.piAntidiag (s q) (n q)`, the total degree of
+{lean}`gramFactorMultiIndex c` is twice the total degree of {lean}`n`. -/
 theorem sum_gramFactorMultiIndex_of_mem_piFinset {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] {s : ι × ι → Finset κ} {n : ι × ι → ℕ}
     {c : ι × ι → κ → ℕ}
@@ -169,8 +175,9 @@ end TauCeti
 
 namespace Matrix
 
-/-- Collecting column-product powers `(L q.1 k ^ c q k * L q.2 k ^ c q k)` across all pairs `q`
-and columns `k` yields the factor monomial with exponent `TauCeti.gramFactorMultiIndex c`. -/
+/-- Collecting column-product powers $`(L(q_1, k)^{c(q)(k)} \cdot L(q_2, k)^{c(q)(k)})` across all
+pairs $`q` and columns $`k` yields the factor monomial with exponent
+{lean}`TauCeti.gramFactorMultiIndex c`. -/
 theorem prod_prod_pow_mul_pow_eq_prod_pow_gramFactorMultiIndex
     {ι κ R : Type*} [Fintype ι] [Fintype κ] [CommMonoid R]
     (L : Matrix ι κ R) (c : ι × ι → κ → ℕ) :
@@ -185,8 +192,8 @@ theorem prod_prod_pow_mul_pow_eq_prod_pow_gramFactorMultiIndex
   · rw [Finset.prod_comm, Fintype.prod_prod_type]
     simp_rw [TauCeti.gramFactorMultiIndex_apply]
 
-/-- Every mixed natural monomial in the entries of `L * Lᵀ` expands as a multinomial sum of
-monomials in the entries of `L`. -/
+/-- Every mixed natural monomial in the entries of $`L \cdot L^T` expands as a multinomial sum of
+monomials in the entries of {lean}`L`. -/
 theorem prod_pow_mul_transpose_eq_sum {ι κ R : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] [CommSemiring R]
     (L : Matrix ι κ R) (n : ι × ι → ℕ) :

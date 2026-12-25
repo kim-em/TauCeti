@@ -12,64 +12,70 @@ public import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 public import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices preserving a Gram matrix
 
-For a square matrix `A` over a commutative semiring, `Matrix.isometryMatrices A` is the submonoid
-of matrices `X` with `Xᵀ * A * X = A`, the endomorphisms of the coordinate module that preserve
-the bilinear form with Gram matrix `A`. Counting these matrices over the finite rings
-`ZMod (p ^ r)` is how the local density of a quadratic lattice is defined, and the results here
-are what that count needs.
+For a square matrix $`A` over a commutative semiring, {forward}`Matrix.isometryMatrices` of $`A` is
+the submonoid of matrices $`X` with $`X^T \cdot A \cdot X = A`, the endomorphisms of the coordinate
+module that preserve the bilinear form with Gram matrix $`A`. Counting these matrices over the
+finite rings {forward_lean}`ZMod (p ^ r)` is how the local density of a quadratic lattice is
+defined, and the results here are what that count needs.
 
-* A change of basis `A ↦ Pᵀ * A * P` by an invertible `P` conjugates the submonoid by `P`, so its
-  cardinality does not depend on the basis. Neither does it change under reindexing or under a
-  ring isomorphism of the coefficients.
+* A change of basis $`A \mapsto P^T \cdot A \cdot P` by an invertible $`P` conjugates the submonoid
+  by $`P`, so its cardinality does not depend on the basis. Neither does it change under reindexing
+  or under a ring isomorphism of the coefficients.
 * The invertible elements of the submonoid are the solutions of unit determinant. When the
-  determinant of `A` is a non-zero-divisor, as for a nonsingular Gram matrix over `ℤ`, every
-  solution has determinant a square root of `1`, so every solution is invertible.
+  determinant of $`A` is a non-zero-divisor, as for a nonsingular Gram matrix over $`\mathbb{Z}`,
+  every solution has determinant a square root of $`1`, so every solution is invertible.
 * When every solution has unit determinant, the solutions form a group, so for any ring
-  homomorphism `f` their number is the number of their images under `f` times the number of
-  solutions sent to `1`.
-* Let `f : R →+* S` be surjective with square-zero kernel, let `2` be a unit of `R`, and let `A`
-  be symmetric with unit determinant. Then every solution over `S` lifts to a solution over `R`,
-  and the solutions over `R` lying above a fixed one correspond to the skew-symmetric matrices
-  with entries in the kernel. Hence, as an identity of `Nat.card`s, the count over `R` is
-  `Nat.card (ker f) ^ (k.choose 2)` times the count over `S`, for `k` the size of the index
-  type; when `R` is finite these are the actual numbers of solutions. This is the infinitesimal
-  lifting property behind the smoothness of the orthogonal group of a nondegenerate form away
-  from `2`, with its relative dimension `k (k - 1) / 2`.
+  homomorphism $`f` their number is the number of their images under $`f` times the number of
+  solutions sent to $`1`.
+* Let $`f`, a ring homomorphism from $`R` to $`S`, be surjective with square-zero kernel, let $`2`
+  be a unit of $`R`, and let $`A` be symmetric with unit determinant. Then every solution over $`S`
+  lifts to a solution over $`R`, and the solutions over $`R` lying above a fixed one correspond to
+  the skew-symmetric matrices with entries in the kernel. Hence, as an identity of
+  {name}`Nat.card`s, the count over $`R` is $`\operatorname{Nat.card}(\ker f)^{\binom{k}{2}}` times
+  the count over $`S`, for $`k` the size of the index type; when $`R` is finite these are the actual
+  numbers of solutions. This is the infinitesimal lifting property behind the smoothness of the
+  orthogonal group of a nondegenerate form away from $`2`, with its relative dimension
+  $`k(k - 1) / 2`.
 
-The lift corrects an arbitrary preimage `M` of the solution: with error `E = A - Mᵀ * A * M`,
-the matrix `M * (1 + ½ A⁻¹ E)` is a solution, since all quadratic terms in the error vanish.
+The lift corrects an arbitrary preimage $`M` of the solution: with error
+$`E = A - M^T \cdot A \cdot M`, the matrix $`M \cdot (1 + \tfrac{1}{2} A^{-1} E)` is a solution,
+since all quadratic terms in the error vanish.
 
 ## Main results
 
-* `Matrix.natCard_isometryMatrices_transpose_mul_mul`: the count is invariant under
-  `A ↦ Pᵀ * A * P` for invertible `P`.
-* `Matrix.natCard_isometryMatrices_reindex`, `Matrix.natCard_isometryMatrices_map_ringEquiv`: the
-  count is invariant under reindexing and under ring isomorphisms.
-* `Matrix.isUnit_isometryMatrices_iff`: a solution is invertible in the submonoid exactly when its
-  determinant is a unit; `Matrix.isUnit_isometryMatrices_of_isRegular_det` and
-  `Matrix.natCard_units_isometryMatrices`: when the determinant of `A` is a non-zero-divisor,
-  every solution is invertible.
-* `Matrix.natCard_isometryMatrices_eq_mul`: the count is the number of images under a ring
-  homomorphism times the size of the fibre above `1`, when all solutions are invertible.
-* `Matrix.transposeMulMulEquiv`: the solutions of `Yᵀ * A * Y = B` only depend on `A` and `B` up
-  to congruence by invertible matrices.
-* `Matrix.transpose_mul_mul_add_eq_zero_iff`: if `Yᵀ * A * Y` is invertible, the linear equation
-  `Yᵀ * A * Z + D = 0` has a unique solution `Z`.
-* `Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`: the explicit correction of a matrix
-  preserving `A` modulo a square-zero ideal.
-* `Matrix.exists_map_eq_of_mem_isometryMatrices_map`: solutions lift across a surjection with
-  square-zero kernel.
-* `Matrix.isometryMatricesFiberEquiv`: the solutions congruent to a given one modulo a
+* {forward}`Matrix.natCard_isometryMatrices_transpose_mul_mul`: the count is invariant under
+  $`A \mapsto P^T \cdot A \cdot P` for invertible $`P`.
+* {forward}`Matrix.natCard_isometryMatrices_reindex`,
+  {forward}`Matrix.natCard_isometryMatrices_map_ringEquiv`: the count is invariant under reindexing
+  and under ring isomorphisms.
+* {forward}`Matrix.isUnit_isometryMatrices_iff`: a solution is invertible in the submonoid exactly
+  when its determinant is a unit; {forward}`Matrix.isUnit_isometryMatrices_of_isRegular_det` and
+  {forward}`Matrix.natCard_units_isometryMatrices`: when the determinant of $`A` is a
+  non-zero-divisor, every solution is invertible.
+* {forward}`Matrix.natCard_isometryMatrices_eq_mul`: the count is the number of images under a ring
+  homomorphism times the size of the fibre above $`1`, when all solutions are invertible.
+* {forward}`Matrix.transposeMulMulEquiv`: the solutions of $`Y^T \cdot A \cdot Y = B` only depend on
+  $`A` and $`B` up to congruence by invertible matrices.
+* {forward}`Matrix.transpose_mul_mul_add_eq_zero_iff`: if $`Y^T \cdot A \cdot Y` is invertible, the
+  linear equation $`Y^T \cdot A \cdot Z + D = 0` has a unique solution $`Z`.
+* {forward}`Matrix.mul_one_add_mem_isometryMatrices_of_sq_eq_bot`: the explicit correction of a
+  matrix preserving $`A` modulo a square-zero ideal.
+* {forward}`Matrix.exists_map_eq_of_mem_isometryMatrices_map`: solutions lift across a surjection
+  with square-zero kernel.
+* {forward}`Matrix.isometryMatricesFiberEquiv`: the solutions congruent to a given one modulo a
   square-zero ideal correspond to the skew-symmetric matrices with entries in the ideal.
-* `Matrix.natCard_isometryMatrices_eq_pow_mul`: the count across such a surjection.
+* {forward}`Matrix.natCard_isometryMatrices_eq_pow_mul`: the count across such a surjection.
 
 ## References
 
-* C. L. Siegel, *Über die analytische Theorie der quadratischen Formen*, Ann. of Math. 36
+* C. L. Siegel, _Über die analytische Theorie der quadratischen Formen_, Ann. of Math. 36
   (1935), where the local densities are defined by these counts.
 -/
 
@@ -83,8 +89,8 @@ section CommSemiring
 
 variable [CommSemiring R] [CommSemiring S]
 
-/-- The submonoid of matrices `X` with `Xᵀ * A * X = A`, the endomorphisms of the coordinate
-module that preserve the bilinear form with Gram matrix `A`. -/
+/-- The submonoid of matrices $`X` with $`X^T \cdot A \cdot X = A`, the endomorphisms of the
+coordinate module that preserve the bilinear form with Gram matrix {lean}`A`. -/
 def isometryMatrices (A : Matrix n n R) : Submonoid (Matrix n n R) where
   carrier := {X | Xᵀ * A * X = A}
   one_mem' := by simp
@@ -94,28 +100,28 @@ def isometryMatrices (A : Matrix n n R) : Submonoid (Matrix n n R) where
           simp only [transpose_mul, mul_assoc]
       _ = A := by rw [hX, hY]
 
-/-- Membership in `isometryMatrices A` is the equation `Xᵀ * A * X = A`. -/
+/-- Membership in {lean}`isometryMatrices A` is the equation $`X^T \cdot A \cdot X = A`. -/
 @[simp]
 theorem mem_isometryMatrices {A X : Matrix n n R} :
     X ∈ isometryMatrices A ↔ Xᵀ * A * X = A :=
   Iff.rfl
 
-/-- A ring homomorphism carries solutions of `Xᵀ * A * X = A` to solutions for the image of
-`A`. -/
+/-- A ring homomorphism carries solutions of $`X^T \cdot A \cdot X = A` to solutions for the image
+of {lean}`A`. -/
 theorem map_mem_isometryMatrices_map (f : R →+* S) {A X : Matrix n n R}
     (hX : X ∈ isometryMatrices A) : X.map f ∈ isometryMatrices (A.map f) := by
   rw [mem_isometryMatrices] at *
   rw [← transpose_map, ← Matrix.map_mul, ← Matrix.map_mul, hX]
 
-/-- A matrix preserving `A` preserves the values `xᵀ A y`. -/
+/-- A matrix preserving {lean}`A` preserves the values $`x^T A y`. -/
 theorem mulVec_dotProduct_mulVec_mulVec_of_mem_isometryMatrices {A X : Matrix n n R}
     (hX : X ∈ isometryMatrices A) (x y : n → R) :
     (X *ᵥ x) ⬝ᵥ A *ᵥ (X *ᵥ y) = x ⬝ᵥ A *ᵥ y := by
   rw [mulVec_mulVec, dotProduct_mulVec, ← vecMul_transpose, vecMul_vecMul, ← dotProduct_mulVec,
     ← mul_assoc, mem_isometryMatrices.mp hX]
 
-/-- **The count of matrices preserving a Gram matrix does not depend on the indexing**:
-reindexing `A` along an equivalence `e` reindexes the solutions along `e`. -/
+/-- *The count of matrices preserving a Gram matrix does not depend on the indexing*:
+reindexing {lean}`A` along an equivalence {lean}`e` reindexes the solutions along {lean}`e`. -/
 theorem natCard_isometryMatrices_reindex {m : Type*} [Fintype m] [DecidableEq m] (e : n ≃ m)
     (A : Matrix n n R) :
     Nat.card (isometryMatrices (reindex e e A)) = Nat.card (isometryMatrices A) := by
@@ -124,8 +130,8 @@ theorem natCard_isometryMatrices_reindex {m : Type*} [Fintype m] [DecidableEq m]
     transpose_reindex]
   simp only [reindex_apply, submatrix_mul_equiv]
 
-/-- **The count of matrices preserving a Gram matrix is invariant under ring isomorphisms**: a
-ring isomorphism `e` carries the solutions for `A` to the solutions for `A.map e`. -/
+/-- *The count of matrices preserving a Gram matrix is invariant under ring isomorphisms*: a ring
+isomorphism {lean}`e` carries the solutions for {lean}`A` to the solutions for {lean}`A.map e`. -/
 theorem natCard_isometryMatrices_map_ringEquiv (e : R ≃+* S) (A : Matrix n n R) :
     Nat.card (isometryMatrices (A.map e)) = Nat.card (isometryMatrices A) := by
   refine (Nat.card_congr <| e.mapMatrix.toEquiv.subtypeEquiv fun X => ?_).symm
@@ -138,9 +144,10 @@ end CommSemiring
 
 variable [CommRing R] [CommRing S]
 
-/-- **The square-zero expansion of the isometry equation.** If `X` preserves a symmetric Gram
-matrix `A` and the entries of `D` lie in a square-zero ideal, then the quadratic term of
-`(X + D)ᵀ * A * (X + D)` vanishes, leaving `A + K + Kᵀ` for `K = Xᵀ * A * D`. -/
+/-- *The square-zero expansion of the isometry equation.* If {lean}`X` preserves a symmetric Gram
+matrix {lean}`A` and the entries of {lean}`D` lie in a square-zero ideal, then the quadratic term of
+$`(X + D)^T \cdot A \cdot (X + D)` vanishes, leaving $`A + K + K^T` for $`K = X^T \cdot A \cdot D`.
+-/
 theorem add_transpose_mul_mul_add_of_sq_eq_bot {I : Ideal R} (hI : I ^ 2 = ⊥)
     {A X D : Matrix n n R} (hA : Aᵀ = A) (hX : X ∈ isometryMatrices A) (hD : ∀ i j, D i j ∈ I) :
     (X + D)ᵀ * A * (X + D) = A + Xᵀ * A * D + (Xᵀ * A * D)ᵀ := by
@@ -156,8 +163,8 @@ theorem add_transpose_mul_mul_add_of_sq_eq_bot {I : Ideal R} (hI : I ^ 2 = ⊥)
         simp only [mul_assoc]
 
 /-- A matrix preserving a Gram matrix whose determinant is a non-zero-divisor has unit
-determinant, its square being `1`. Over `ℤ` this applies to every Gram matrix of nonzero
-determinant, and the determinant of the matrix is then `1` or `-1`. -/
+determinant, its square being $`1`. Over $`\mathbb{Z}` this applies to every Gram matrix of nonzero
+determinant, and the determinant of the matrix is then $`1` or $`-1`. -/
 theorem isUnit_det_of_mem_isometryMatrices {A X : Matrix n n R} (hA : IsRegular A.det)
     (hX : X ∈ isometryMatrices A) : IsUnit X.det := by
   have h := congrArg det (mem_isometryMatrices.mp hX)
@@ -165,7 +172,7 @@ theorem isUnit_det_of_mem_isometryMatrices {A X : Matrix n n R} (hA : IsRegular 
   have h' : X.det * X.det * A.det = 1 * A.det := by linear_combination h
   exact IsUnit.of_mul_eq_one _ (hA.right h')
 
-/-- The inverse of a matrix with unit determinant preserving `A` also preserves `A`. -/
+/-- The inverse of a matrix with unit determinant preserving {lean}`A` also preserves {lean}`A`. -/
 theorem nonsing_inv_mem_isometryMatrices {A X : Matrix n n R} (hX : X ∈ isometryMatrices A)
     (hdet : IsUnit X.det) : X⁻¹ ∈ isometryMatrices A := by
   rw [mem_isometryMatrices] at *
@@ -173,31 +180,31 @@ theorem nonsing_inv_mem_isometryMatrices {A X : Matrix n n R} (hX : X ∈ isomet
     _ = (X * X⁻¹)ᵀ * A * (X * X⁻¹) := by simp only [transpose_mul, mul_assoc]
     _ = A := by rw [mul_nonsing_inv X hdet, transpose_one, one_mul, mul_one]
 
-/-- **The invertible elements of `isometryMatrices A`** are the matrices of unit determinant: the
-inverse of such a matrix preserves `A` again, so it is an inverse inside the submonoid. -/
+/-- *The invertible elements of {lean}`isometryMatrices A`* are the matrices of unit determinant:
+the inverse of such a matrix preserves {lean}`A` again, so it is an inverse inside the submonoid. -/
 theorem isUnit_isometryMatrices_iff {A : Matrix n n R} {X : isometryMatrices A} :
     IsUnit X ↔ IsUnit (X : Matrix n n R).det := by
   refine ⟨fun h ↦ (isUnit_iff_isUnit_det _).mp (h.map (isometryMatrices A).subtype), fun h ↦ ?_⟩
   exact ⟨⟨X, ⟨_, nonsing_inv_mem_isometryMatrices X.property h⟩,
     Subtype.ext (mul_nonsing_inv _ h), Subtype.ext (nonsing_inv_mul _ h)⟩, rfl⟩
 
-/-- If the determinant of `A` is a non-zero-divisor, every element of `isometryMatrices A` is
-invertible in it, so the submonoid is a group. -/
+/-- If the determinant of {lean}`A` is a non-zero-divisor, every element of
+{lean}`isometryMatrices A` is invertible in it, so the submonoid is a group. -/
 theorem isUnit_isometryMatrices_of_isRegular_det {A : Matrix n n R} (hA : IsRegular A.det)
     (X : isometryMatrices A) : IsUnit X :=
   isUnit_isometryMatrices_iff.mpr (isUnit_det_of_mem_isometryMatrices hA X.property)
 
-/-- If the determinant of `A` is a non-zero-divisor, the group of units of `isometryMatrices A`
-has as many elements as the submonoid itself. -/
+/-- If the determinant of {lean}`A` is a non-zero-divisor, the group of units of
+{lean}`isometryMatrices A` has as many elements as the submonoid itself. -/
 theorem natCard_units_isometryMatrices {A : Matrix n n R} (hA : IsRegular A.det) :
     Nat.card (isometryMatrices A)ˣ = Nat.card (isometryMatrices A) :=
   Nat.card_congr <| Equiv.ofBijective Units.val
     ⟨Units.val_injective, fun X ↦ ⟨(isUnit_isometryMatrices_of_isRegular_det hA X).unit, rfl⟩⟩
 
-/-- **Counting matrices preserving a Gram matrix fibrewise.** If every matrix preserving `A` has
-unit determinant, these matrices form a group, so the fibres of a ring homomorphism `f` on them
-are the cosets of the fibre above `1`: their number is the number of their images under `f` times
-the number of them that `f` sends to `1`. -/
+/-- *Counting matrices preserving a Gram matrix fibrewise.* If every matrix preserving {lean}`A` has
+unit determinant, these matrices form a group, so the fibres of a ring homomorphism {lean}`f` on
+them are the cosets of the fibre above $`1`: their number is the number of their images under
+{lean}`f` times the number of them that {lean}`f` sends to $`1`. -/
 theorem natCard_isometryMatrices_eq_mul (f : R →+* S) {A : Matrix n n R}
     (hunit : ∀ X ∈ isometryMatrices A, IsUnit X.det) :
     Nat.card (isometryMatrices A) = Nat.card ((isometryMatrices A).map f.mapMatrix) *
@@ -234,9 +241,10 @@ section Congruence
 variable {m k : Type*} [Fintype m] [DecidableEq m] [Fintype k] [DecidableEq k]
   {A A' P : Matrix m m R} {B B' Q : Matrix k k R}
 
-/-- **Solutions of `Yᵀ * A * Y = B` under congruence of `A` and `B`.** If `Pᵀ * A * P = A'` and
-`Qᵀ * B * Q = B'` for invertible `P` and `Q`, then `Y ↦ P * Y * Q⁻¹` matches the solutions of
-`Yᵀ * A' * Y = B'` with those of `Yᵀ * A * Y = B`. -/
+/-- *Solutions of $`Y^T \cdot A \cdot Y = B` under congruence of {lean}`A` and {lean}`B`.* If
+$`P^T \cdot A \cdot P = A'` and $`Q^T \cdot B \cdot Q = B'` for invertible {lean}`P` and {lean}`Q`,
+then $`Y \mapsto P \cdot Y \cdot Q^{-1}` matches the solutions of $`Y^T \cdot A' \cdot Y = B'` with
+those of $`Y^T \cdot A \cdot Y = B`. -/
 noncomputable def transposeMulMulEquiv (hP : IsUnit P.det) (hQ : IsUnit Q.det)
     (hA : Pᵀ * A * P = A') (hB : Qᵀ * B * Q = B') :
     {Y : Matrix m k R // Yᵀ * A' * Y = B'} ≃ {Y : Matrix m k R // Yᵀ * A * Y = B} where
@@ -263,7 +271,7 @@ noncomputable def transposeMulMulEquiv (hP : IsUnit P.det) (hQ : IsUnit Q.det)
     simp only [← Matrix.mul_assoc, mul_nonsing_inv P hP, Matrix.one_mul]
     rw [Matrix.mul_assoc, mul_nonsing_inv Q hQ, Matrix.mul_one]
 
-/-- `Matrix.transposeMulMulEquiv` sends a solution `Y` to `P * Y * Q⁻¹`. -/
+/-- {name}`Matrix.transposeMulMulEquiv` sends a solution {lean}`Y` to $`P \cdot Y \cdot Q^{-1}`. -/
 @[simp]
 theorem transposeMulMulEquiv_apply_coe (hP : IsUnit P.det) (hQ : IsUnit Q.det)
     (hA : Pᵀ * A * P = A') (hB : Qᵀ * B * Q = B') (Y : {Y : Matrix m k R // Yᵀ * A' * Y = B'}) :
@@ -271,7 +279,8 @@ theorem transposeMulMulEquiv_apply_coe (hP : IsUnit P.det) (hQ : IsUnit Q.det)
   -- `(rfl)` keeps the definitional unfolding of the equivalence out of the exported interface.
   (rfl)
 
-/-- The inverse of `Matrix.transposeMulMulEquiv` sends a solution `Y` to `P⁻¹ * Y * Q`. -/
+/-- The inverse of {name}`Matrix.transposeMulMulEquiv` sends a solution {lean}`Y` to
+$`P^{-1} \cdot Y \cdot Q`. -/
 @[simp]
 theorem transposeMulMulEquiv_symm_apply_coe (hP : IsUnit P.det) (hQ : IsUnit Q.det)
     (hA : Pᵀ * A * P = A') (hB : Qᵀ * B * Q = B') (Y : {Y : Matrix m k R // Yᵀ * A * Y = B}) :
@@ -279,8 +288,9 @@ theorem transposeMulMulEquiv_symm_apply_coe (hP : IsUnit P.det) (hQ : IsUnit Q.d
   (rfl)
 
 omit [Fintype k] [DecidableEq k] in
-/-- **Solving a linear equation through a congruence.** If `Yᵀ * A * Y = C` with `C` invertible,
-then the equation `Yᵀ * A * Z + D = 0` has the unique solution `Z = -(Y * C⁻¹ * D)`. -/
+/-- *Solving a linear equation through a congruence.* If $`Y^T \cdot A \cdot Y = C` with {lean}`C`
+invertible, then the equation $`Y^T \cdot A \cdot Z + D = 0` has the unique solution
+$`Z = -(Y \cdot C^{-1} \cdot D)`. -/
 theorem transpose_mul_mul_add_eq_zero_iff {C Y : Matrix m m R} (hC : IsUnit C.det)
     (hY : Yᵀ * A * Y = C) {Z D : Matrix m k R} :
     Yᵀ * A * Z + D = 0 ↔ Z = -(Y * C⁻¹ * D) := by
@@ -298,8 +308,9 @@ theorem transpose_mul_mul_add_eq_zero_iff {C Y : Matrix m m R} (hC : IsUnit C.de
 
 end Congruence
 
-/-- **The count of matrices preserving a Gram matrix does not depend on the basis**: for an
-invertible `P`, conjugation by `P` matches the solutions for `Pᵀ * A * P` with those for `A`. -/
+/-- *The count of matrices preserving a Gram matrix does not depend on the basis*: for an invertible
+{lean}`P`, conjugation by {lean}`P` matches the solutions for $`P^T \cdot A \cdot P` with those for
+{lean}`A`. -/
 theorem natCard_isometryMatrices_transpose_mul_mul {A P : Matrix n n R} (hP : IsUnit P.det) :
     Nat.card (isometryMatrices (Pᵀ * A * P)) = Nat.card (isometryMatrices A) :=
   Nat.card_congr <| (Equiv.subtypeEquivRight fun _ => mem_isometryMatrices).trans <|
@@ -310,11 +321,12 @@ section SquareZero
 
 variable {f : R →+* S}
 
-/-- **The explicit square-zero correction of a matrix preserving a Gram matrix modulo an ideal.**
-Let `2` be invertible, let `A` be symmetric with unit determinant, and let `M` preserve `A` modulo
-an ideal `I` with `I ^ 2 = ⊥`: the error `E = A - Mᵀ * A * M` has entries in `I`. Then
-`M * (1 + ⅟2 • (A⁻¹ * E))` preserves `A`, and the correction term `⅟2 • (A⁻¹ * E)` has entries in
-`I`, so the corrected matrix agrees with `M` modulo `I`. -/
+/-- *The explicit square-zero correction of a matrix preserving a Gram matrix modulo an ideal.* Let
+$`2` be invertible, let {lean}`A` be symmetric with unit determinant, and let {lean}`M` preserve
+{lean}`A` modulo an ideal {lean}`I` with $`I^2 = \bot`: the error $`E = A - M^T \cdot A \cdot M` has
+entries in {lean}`I`. Then $`M \cdot (1 + \tfrac{1}{2} \cdot (A^{-1} \cdot E))` preserves {lean}`A`,
+and the correction term $`\tfrac{1}{2} \cdot (A^{-1} \cdot E)` has entries in {lean}`I`, so the
+corrected matrix agrees with {lean}`M` modulo {lean}`I`. -/
 theorem mul_one_add_mem_isometryMatrices_of_sq_eq_bot [Invertible (2 : R)] {I : Ideal R}
     (hI : I ^ 2 = ⊥) {A M : Matrix n n R} (hA : Aᵀ = A) (hdet : IsUnit A.det)
     (hM : ∀ i j, (A - Mᵀ * A * M) i j ∈ I) :
@@ -355,10 +367,10 @@ theorem mul_one_add_mem_isometryMatrices_of_sq_eq_bot [Invertible (2 : R)] {I : 
         rw [h₁, hAZ, hZA, h₂, h₃, zero_mul, add_assoc (A - E), hEE]
         abel
 
-/-- **Matrices preserving a Gram matrix lift across a square-zero extension.** Let `f` be a
-surjective ring homomorphism whose kernel squares to zero, let `2` be a unit, and let `A` be
-symmetric with unit determinant. Then every solution of `Yᵀ * A * Y = A` over the target is the
-image of a solution over the source. -/
+/-- *Matrices preserving a Gram matrix lift across a square-zero extension.* Let {lean}`f` be a
+surjective ring homomorphism whose kernel squares to zero, let $`2` be a unit, and let {lean}`A` be
+symmetric with unit determinant. Then every solution of $`Y^T \cdot A \cdot Y = A` over the target
+is the image of a solution over the source. -/
 theorem exists_map_eq_of_mem_isometryMatrices_map (hf : Function.Surjective f)
     (hker : RingHom.ker f ^ 2 = ⊥) (h2 : IsUnit (2 : R)) {A : Matrix n n R} (hA : Aᵀ = A)
     (hdet : IsUnit A.det) {Y : Matrix n n S} (hY : Y ∈ isometryMatrices (A.map f)) :
@@ -375,11 +387,11 @@ theorem exists_map_eq_of_mem_isometryMatrices_map (hf : Function.Surjective f)
   rw [Matrix.map_mul, Matrix.map_add f (map_add f), Matrix.map_one f f.map_zero f.map_one,
     (forall_mem_ker_iff_map_eq_zero (f := f)).mp hZ, add_zero, mul_one]
 
-/-- **The solutions congruent to a given one modulo a square-zero ideal form a torsor under the
-skew-symmetric matrices with entries in the ideal.** Let `A` be symmetric with unit determinant
-and let `X₀` preserve `A`. The solutions `X` with `X - X₀` having entries in a square-zero
-ideal `I` correspond to the skew-symmetric `K` with entries in `I`, via
-`K = X₀ᵀ * A * (X - X₀)` and `X = X₀ + (X₀ᵀ * A)⁻¹ * K`. -/
+/-- *The solutions congruent to a given one modulo a square-zero ideal form a torsor under the
+skew-symmetric matrices with entries in the ideal.* Let {lean}`A` be symmetric with unit determinant
+and let {lean}`X₀` preserve {lean}`A`. The solutions $`X` with $`X - X_0` having entries in a
+square-zero ideal {lean}`I` correspond to the skew-symmetric $`K` with entries in {lean}`I`, via
+$`K = X_0^T \cdot A \cdot (X - X_0)` and $`X = X_0 + (X_0^T \cdot A)^{-1} \cdot K`. -/
 noncomputable def isometryMatricesFiberEquiv {I : Ideal R} (hI : I ^ 2 = ⊥) {A X₀ : Matrix n n R}
     (hA : Aᵀ = A) (hdet : IsUnit A.det) (hX₀ : X₀ ∈ isometryMatrices A) :
     {X : isometryMatrices A // ∀ i j, X.val i j - X₀ i j ∈ I} ≃
@@ -409,7 +421,8 @@ noncomputable def isometryMatricesFiberEquiv {I : Ideal R} (hI : I ^ 2 = ⊥) {A
       dsimp only
       rw [add_sub_cancel_left, ← mul_assoc, mul_nonsing_inv _ hB, one_mul] }
 
-/-- `Matrix.isometryMatricesFiberEquiv` sends a solution `X` to `X₀ᵀ * A * (X - X₀)`. -/
+/-- {name}`Matrix.isometryMatricesFiberEquiv` sends a solution {lean}`X` to
+$`X_0^T \cdot A \cdot (X - X_0)`. -/
 @[simp]
 theorem isometryMatricesFiberEquiv_apply_coe {I : Ideal R} (hI : I ^ 2 = ⊥)
     {A X₀ : Matrix n n R} (hA : Aᵀ = A) (hdet : IsUnit A.det) (hX₀ : X₀ ∈ isometryMatrices A)
@@ -419,8 +432,8 @@ theorem isometryMatricesFiberEquiv_apply_coe {I : Ideal R} (hI : I ^ 2 = ⊥)
   -- opaque while this theorem and the next provide its rewriting interface.
   (rfl)
 
-/-- The inverse of `Matrix.isometryMatricesFiberEquiv` sends a skew-symmetric `K` to
-`X₀ + (X₀ᵀ * A)⁻¹ * K`. -/
+/-- The inverse of {name}`Matrix.isometryMatricesFiberEquiv` sends a skew-symmetric {lean}`K` to
+$`X_0 + (X_0^T \cdot A)^{-1} \cdot K`. -/
 @[simp]
 theorem isometryMatricesFiberEquiv_symm_apply_coe_coe {I : Ideal R} (hI : I ^ 2 = ⊥)
     {A X₀ : Matrix n n R} (hA : Aᵀ = A) (hdet : IsUnit A.det) (hX₀ : X₀ ∈ isometryMatrices A)
@@ -429,13 +442,13 @@ theorem isometryMatricesFiberEquiv_symm_apply_coe_coe {I : Ideal R} (hI : I ^ 2 
       X₀ + (X₀ᵀ * A)⁻¹ * K.val :=
   (rfl)
 
-/-- **Counting matrices preserving a Gram matrix across a square-zero extension.** Let `f` be a
-surjective ring homomorphism whose kernel squares to zero, let `2` be a unit, and let `A` be
+/-- *Counting matrices preserving a Gram matrix across a square-zero extension.* Let {lean}`f` be a
+surjective ring homomorphism whose kernel squares to zero, let $`2` be a unit, and let {lean}`A` be
 symmetric with unit determinant. The solutions over the source lying above a solution over the
-target are a torsor under the skew-symmetric matrices with entries in `ker f`
-(`Matrix.isometryMatricesFiberEquiv`), so the `Nat.card` of the solutions over the source is
-`Nat.card (ker f) ^ (k.choose 2)` times that over the target, for `k` the size of the index
-type. -/
+target are a torsor under the skew-symmetric matrices with entries in $`\ker f`
+({name}`Matrix.isometryMatricesFiberEquiv`), so the {name}`Nat.card` of the solutions over the
+source is $`\operatorname{Nat.card}(\ker f)^{\binom{k}{2}}` times that over the target, for $`k` the
+size of the index type. -/
 theorem natCard_isometryMatrices_eq_pow_mul (hf : Function.Surjective f)
     (hker : RingHom.ker f ^ 2 = ⊥) (h2 : IsUnit (2 : R)) {A : Matrix n n R} (hA : Aᵀ = A)
     (hdet : IsUnit A.det) :

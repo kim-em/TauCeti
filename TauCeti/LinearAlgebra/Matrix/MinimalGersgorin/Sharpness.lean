@@ -7,23 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.MinimalGersgorin.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharpness of the minimal Geršgorin set
 
 Fix the diagonal of a matrix and allow each off-diagonal entry to vary in the closed disc
 about zero of radius its original norm. The resulting spectra fill the minimal Geršgorin set
-(`Matrix.minimalGersgorinSet_eq_setOf_mem_spectrum`). To attain a frontier point one can
-keep all the original off-diagonal norms (`Matrix.frontier_minimalGersgorinSet_subset`).
+({forward}`Matrix.minimalGersgorinSet_eq_setOf_mem_spectrum`). To attain a frontier point one can
+keep all the original off-diagonal norms ({forward}`Matrix.frontier_minimalGersgorinSet_subset`).
 
 Both results use the simultaneous row inequalities in
-`Matrix.mem_minimalGersgorinSet_iff_exists_nonneg`. At a frontier point a Perron vector
+{name}`Matrix.mem_minimalGersgorinSet_iff_exists_nonneg`. At a frontier point a Perron vector
 gives equality in every row, including rows where its coordinate vanishes. This works for
 reducible matrices as well.
 
 ## References
 
-* R. S. Varga, *Minimal Gerschgorin sets*, Pacific J. Math. 15 (1965), 719–729,
+* R. S. Varga, _Minimal Gerschgorin sets_, Pacific J. Math. 15 (1965), 719–729,
   Theorems 4 and 6.
 -/
 
@@ -116,7 +119,7 @@ private theorem exists_mem_spectrum_of_norm_sub_diag_mul_le {v : n → ℝ} (hv 
     simp only [B, of_apply, ite_eq_right hij, f, norm_mul, norm_algebraMap', norm_norm]
     exact ⟨mul_le_of_le_one_left (norm_nonneg _) (hle i), fun hrow ↦ by rw [heq i hrow, one_mul]⟩
 
-/-- **Varga's spectral characterization.** The minimal Geršgorin set consists exactly of the
+/-- *Varga's spectral characterization.* The minimal Geršgorin set consists exactly of the
 eigenvalues attainable with the same diagonal and no larger off-diagonal norms. -/
 theorem minimalGersgorinSet_eq_setOf_mem_spectrum (A : Matrix n n K) :
     A.minimalGersgorinSet = {z | ∃ B : Matrix n n K, (∀ i, B i i = A i i) ∧
@@ -130,7 +133,7 @@ theorem minimalGersgorinSet_eq_setOf_mem_spectrum (A : Matrix n n K) :
   · rintro ⟨B, hd, hle, hzB⟩
     exact minimalGersgorinSet_mono hd hle (B.spectrum_subset_minimalGersgorinSet hzB)
 
-/-- **Varga's boundary theorem.** Every frontier point of the minimal Geršgorin set is an
+/-- *Varga's boundary theorem.* Every frontier point of the minimal Geršgorin set is an
 eigenvalue of a matrix with the same diagonal and the same off-diagonal norms. -/
 theorem frontier_minimalGersgorinSet_subset (A : Matrix n n K) :
     frontier A.minimalGersgorinSet ⊆ {z | ∃ B : Matrix n n K, (∀ i, B i i = A i i) ∧

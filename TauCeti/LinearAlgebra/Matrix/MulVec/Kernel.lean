@@ -8,22 +8,25 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel inclusions of matrix actions
 
-Criteria for an inclusion `ker σ ≤ ker ρ` of the kernels of the actions `mulVecLin` of
-matrices, as used for the support condition of a relative entropy.
+Criteria for an inclusion $`\ker \sigma \le \ker \rho` of the kernels of the actions
+{name}`Matrix.mulVecLin` of matrices, as used for the support condition of a relative entropy.
 
 ## Main results
 
-* `Matrix.ker_mulVecLin_diagonal_le_iff`: the kernel of `diagonal d` is contained in that of `A`
-  exactly when every column `i` of `A` with `d i = 0` vanishes.
-* `Matrix.ker_mulVecLin_diagonal_kronecker_le_iff`: the inclusion for a diagonal Kronecker
+* {forward}`Matrix.ker_mulVecLin_diagonal_le_iff`: the kernel of $`\operatorname{diagonal}(d)` is
+  contained in that of $`A` exactly when every column $`i` of $`A` with $`d(i) = 0` vanishes.
+* {forward}`Matrix.ker_mulVecLin_diagonal_kronecker_le_iff`: the inclusion for a diagonal Kronecker
   product splits into the two factor inclusions when both target matrices are nonzero.
-* `Matrix.ker_mulVecLin_mul_mul_conjTranspose_le_iff`: for `V` with `Vᴴ * V = 1`, the kernel of
-  `V * σ * Vᴴ` is contained in that of `V * ρ * Vᴴ` exactly when the kernel of `σ` is contained
-  in that of `ρ`.
+* {forward}`Matrix.ker_mulVecLin_mul_mul_conjTranspose_le_iff`: for $`V` with
+  $`V^{\mathsf{H}} V = 1`, the kernel of $`V \sigma V^{\mathsf{H}}` is contained in that of
+  $`V \rho V^{\mathsf{H}}` exactly when the kernel of $`\sigma` is contained in that of $`\rho`.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace Matrix
 
 variable {R : Type*} [CommSemiring R] {ι κ : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The kernel of `diagonal d` is contained in that of `A` exactly when every column `i` of `A`
-with `d i = 0` vanishes. -/
+/-- The kernel of {lean}`diagonal d` is contained in that of {lean}`A` exactly when every column
+$`i` of {lean}`A` with $`d(i) = 0` vanishes. -/
 theorem ker_mulVecLin_diagonal_le_iff [NoZeroDivisors R] {d : ι → R}
     {A : Matrix κ ι R} :
     LinearMap.ker (diagonal d).mulVecLin ≤ LinearMap.ker A.mulVecLin ↔
@@ -55,8 +58,8 @@ theorem ker_mulVecLin_diagonal_le_iff [NoZeroDivisors R] {d : ι → R}
     · simp [h j h0 k]
     · simp [h0]
 
-/-- For nonzero matrices `A` and `B`, the kernel inclusion for a diagonal Kronecker product
-against `A ⊗ₖ B` holds exactly when both factor inclusions hold. -/
+/-- For nonzero matrices {lean}`A` and {lean}`B`, the kernel inclusion for a diagonal Kronecker
+product against {lean}`A ⊗ₖ B` holds exactly when both factor inclusions hold. -/
 theorem ker_mulVecLin_diagonal_kronecker_le_iff [NoZeroDivisors R] [Fintype κ] [DecidableEq κ]
     {m n : Type*} {A : Matrix m ι R} {B : Matrix n κ R} (h₁ : A ≠ 0) (h₂ : B ≠ 0)
     (d₁ : ι → R) (d₂ : κ → R) :
@@ -77,9 +80,9 @@ theorem ker_mulVecLin_diagonal_kronecker_le_iff [NoZeroDivisors R] [Fintype κ] 
   · rintro ⟨k₁, k₂⟩ i j (hi | hj) a b
     exacts [.inl (k₁ i hi a), .inr (k₂ j hj b)]
 
-/-- **Kernels under an isometric conjugation.** For `V` with `Vᴴ * V = 1`, the kernel of
-`V * σ * Vᴴ` is contained in that of `V * ρ * Vᴴ` exactly when the kernel of `σ` is contained in
-that of `ρ`. -/
+/-- *Kernels under an isometric conjugation.* For {lean}`V` with {lean}`Vᴴ * V = 1`, the kernel of
+{lean}`V * σ * Vᴴ` is contained in that of {lean}`V * ρ * Vᴴ` exactly when the kernel of {lean}`σ`
+is contained in that of {lean}`ρ`. -/
 theorem ker_mulVecLin_mul_mul_conjTranspose_le_iff [Star R] [Fintype κ] {V : Matrix κ ι R}
     (hV : Vᴴ * V = 1) {ρ σ : Matrix ι ι R} :
     LinearMap.ker (V * σ * Vᴴ).mulVecLin ≤ LinearMap.ker (V * ρ * Vᴴ).mulVecLin ↔

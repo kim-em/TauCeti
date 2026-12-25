@@ -13,38 +13,60 @@ public import TauCeti.RingTheory.Idempotents.Matrix
 
 import TauCeti.Data.Matrix.Basic
 import TauCeti.RingTheory.GrothendieckRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The idempotent monoid `V(A)`
+# The idempotent monoid $`V(A)`
 
-For a nonunital semiring `A`, the *idempotent monoid* `V(A)` (`TauCeti.IdempotentMonoid A`) is
-the set of idempotent square matrices over `A`, of all sizes, modulo equivalence of idempotents
-(`Matrix.IdempotentEquivalent`). Block sum `e ⊕ f = Matrix.fromBlocks e 0 0 f` makes it a
-commutative monoid with zero the empty matrix. No cancellation is assumed.
+For a nonunital semiring $`A`, the _idempotent monoid_ $`V(A)` ({forward}`TauCeti.IdempotentMonoid`
+of $`A`) is the set of idempotent square matrices over $`A`, of all sizes, modulo equivalence of
+idempotents ({name}`Matrix.IdempotentEquivalent`). Block sum $`e \oplus f`, that is
+{forward_lean}`Matrix.fromBlocks e 0 0 f` makes it a commutative monoid with zero the empty matrix.
+No cancellation is assumed.
 
 ## Main definitions and results
 
-* `TauCeti.IdempotentMonoid` with `mk`, `mk_eq_mk_iff`, `ind`, `lift`, `hom_ext`,
-  `Unique` over subsingletons, `nsmul_mk_one`, and `mk_one_eq_mk_one_iff` under
-  `InvariantBasisNumber`.
-* `of_mk_eq_of_mk_iff`: `[e] = [f]` in the group completion of `V(A)` exactly when
-  `e ⊕ r ∼ f ⊕ r` for some `r`; `V(A)` need not be cancellative.
-* Functoriality (`map`, `congr`), the product decomposition
-  `prodEquiv : IdempotentMonoid (A × B) ≃+ IdempotentMonoid A × IdempotentMonoid B` (with
-  `prodEquiv_mk` and `prodEquiv_symm_mk_mk`) and its version
-  `piEquiv : IdempotentMonoid (Π j, R j) ≃+ Π j, IdempotentMonoid (R j)` for finite products (with
-  `piEquiv_mk` and `piEquiv_symm_single_mk`), transposition over the opposite ring (`opEquiv`), the
-  complement relation `mk_add_mk_one_sub` (`[f] + [1 - f] = [1]`), the ring
-  group-completion normal form `exists_of_mk_sub_of_mk_one_eq`, and the division-ring rank
-  isomorphisms `finrankAddEquiv : IdempotentMonoid D ≃+ ℕ` and `grothendieckAddGroupEquivInt`.
-* `IsIdempotentElem.idempotentEquivalent_one`: over a division ring every idempotent matrix is
-  equivalent to an identity matrix.
+* {forward}`TauCeti.IdempotentMonoid` with {forward (full := TauCeti.IdempotentMonoid.mk)}`mk`,
+  {forward (full := TauCeti.IdempotentMonoid.mk_eq_mk_iff)}`mk_eq_mk_iff`,
+  {forward (full := TauCeti.IdempotentMonoid.ind)}`ind`,
+  {forward (full := TauCeti.IdempotentMonoid.lift)}`lift`,
+  {forward (full := TauCeti.IdempotentMonoid.hom_ext)}`hom_ext`, {name}`Unique` over subsingletons,
+  {forward (full := TauCeti.IdempotentMonoid.nsmul_mk_one)}`nsmul_mk_one`, and
+  {forward (full := TauCeti.IdempotentMonoid.mk_one_eq_mk_one_iff)}`mk_one_eq_mk_one_iff` under
+  {name}`InvariantBasisNumber`.
+* {forward (full := TauCeti.IdempotentMonoid.of_mk_eq_of_mk_iff)}`of_mk_eq_of_mk_iff`: $`[e] = [f]`
+  in the group completion of $`V(A)` exactly when $`e \oplus r \sim f \oplus r` for some $`r`;
+  $`V(A)` need not be cancellative.
+* Functoriality ({forward (full := TauCeti.IdempotentMonoid.map)}`map`, {name}`congr`), the product
+  decomposition {forward (full := TauCeti.IdempotentMonoid.prodEquiv)}`prodEquiv`, an additive
+  isomorphism
+  $`\operatorname{IdempotentMonoid}(A \times B) \simeq_{+} \operatorname{IdempotentMonoid}(A) \times \operatorname{IdempotentMonoid}(B)`
+  (with {forward (full := TauCeti.IdempotentMonoid.prodEquiv_mk)}`prodEquiv_mk` and
+  {forward (full := TauCeti.IdempotentMonoid.prodEquiv_symm_mk_mk)}`prodEquiv_symm_mk_mk`) and its
+  version {forward (full := TauCeti.IdempotentMonoid.piEquiv)}`piEquiv`,
+  $`\operatorname{IdempotentMonoid}(\prod_j R_j) \simeq_{+} \prod_j \operatorname{IdempotentMonoid}(R_j)`,
+  for finite products
+  (with {forward (full := TauCeti.IdempotentMonoid.piEquiv_mk)}`piEquiv_mk` and
+  {forward (full := TauCeti.IdempotentMonoid.piEquiv_symm_single_mk)}`piEquiv_symm_single_mk`),
+  transposition over the opposite ring
+  ({forward (full := TauCeti.IdempotentMonoid.opEquiv)}`opEquiv`), the complement relation
+  {forward (full := TauCeti.IdempotentMonoid.mk_add_mk_one_sub)}`mk_add_mk_one_sub`
+  ($`[f] + [1 - f] = [1]`), the ring group-completion normal form
+  {forward (full := TauCeti.IdempotentMonoid.exists_of_mk_sub_of_mk_one_eq)}`exists_of_mk_sub_of_mk_one_eq`,
+  and the division-ring rank isomorphisms
+  {forward (full := TauCeti.IdempotentMonoid.finrankAddEquiv)}`finrankAddEquiv`,
+  $`\operatorname{IdempotentMonoid}(D) \simeq_{+} \mathbb{N}`, and
+  {forward (full := TauCeti.IdempotentMonoid.grothendieckAddGroupEquivInt)}`grothendieckAddGroupEquivInt`.
+* {forward}`IsIdempotentElem.idempotentEquivalent_one`: over a division ring every idempotent matrix
+  is equivalent to an identity matrix.
 
 ## References
 
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, §1.2.
-* C. A. Weibel, *The K-book*, Chapter II, §2.
-* B. Blackadar, *K-Theory for Operator Algebras*, §§4.2–4.6.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, §1.2.
+* C. A. Weibel, _The K-book_, Chapter II, §2.
+* B. Blackadar, _K-Theory for Operator Algebras_, §§4.2–4.6.
 -/
 
 public section
@@ -59,16 +81,16 @@ section NonUnitalSemiring
 
 variable (A : Type u) [NonUnitalSemiring A]
 
-/-- Equivalence of idempotents (`Matrix.IdempotentEquivalent`), on idempotent square matrices of
-every size `n`. -/
+/-- Equivalence of idempotents ({name}`Matrix.IdempotentEquivalent`), on idempotent square matrices
+of every size $`n`. -/
 private def idempotentSetoid :
     Setoid (Σ n : ℕ, {e : Matrix (Fin n) (Fin n) A // IsIdempotentElem e}) where
   r e f := IdempotentEquivalent e.snd.val f.snd.val
   iseqv := ⟨fun e ↦ .refl e.snd.property, .symm, .trans⟩
 
-/-- **The idempotent monoid `V(A)`.** Idempotent square matrices over `A`, of every size, up to
-equivalence of idempotents (`Matrix.IdempotentEquivalent`). Addition is the block sum, see
-`TauCeti.IdempotentMonoid.mk_add_mk`. -/
+/-- *The idempotent monoid $`V(A)`.* Idempotent square matrices over {lean}`A`, of every size, up to
+equivalence of idempotents ({name}`Matrix.IdempotentEquivalent`). Addition is the block sum, see
+{forward}`TauCeti.IdempotentMonoid.mk_add_mk`. -/
 def IdempotentMonoid : Type u :=
   Quotient (idempotentSetoid A)
 
@@ -77,16 +99,17 @@ namespace IdempotentMonoid
 variable {A}
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The relabelling of a matrix indexed by a finite type `ι` to `Fin (Fintype.card ι)`. -/
+/-- The relabelling of a matrix indexed by a finite type {lean}`ι` to {lean}`Fin (Fintype.card ι)`.
+-/
 private noncomputable abbrev toFin (e : Matrix ι ι A) :
     Matrix (Fin (Fintype.card ι)) (Fin (Fintype.card ι)) A :=
   e.submatrix (Fintype.equivFin ι).symm (Fintype.equivFin ι).symm
 
-/-- The class in `V(A)` of an idempotent square matrix `e` indexed by a finite type. -/
+/-- The class in $`V(A)` of an idempotent square matrix {lean}`e` indexed by a finite type. -/
 noncomputable def mk (e : Matrix ι ι A) (he : IsIdempotentElem e) : IdempotentMonoid A :=
   Quotient.mk _ ⟨_, toFin e, (idempotentEquivalent_submatrix he _).isIdempotentElem_right⟩
 
-/-- **Equality in `V(A)`.** Two idempotent matrices have the same class exactly when they are
+/-- *Equality in $`V(A)`.* Two idempotent matrices have the same class exactly when they are
 equivalent idempotents. -/
 @[simp]
 theorem mk_eq_mk_iff {e : Matrix ι ι A} {f : Matrix κ κ A} (he : IsIdempotentElem e)
@@ -97,7 +120,7 @@ theorem mk_eq_mk_iff {e : Matrix ι ι A} {f : Matrix κ κ A} (he : IsIdempoten
   · exact (idempotentEquivalent_submatrix he _).symm.trans
       (h.trans (idempotentEquivalent_submatrix hf _))
 
-/-- Equivalent idempotents have the same class in `V(A)`. -/
+/-- Equivalent idempotents have the same class in $`V(A)`. -/
 theorem mk_eq_mk {e : Matrix ι ι A} {f : Matrix κ κ A} (h : IdempotentEquivalent e f) :
     mk e h.isIdempotentElem_left = mk f h.isIdempotentElem_right :=
   (mk_eq_mk_iff _ _).2 h
@@ -106,16 +129,17 @@ private theorem quotient_mk_eq_mk {n : ℕ} (e : Matrix (Fin n) (Fin n) A)
     (he : IsIdempotentElem e) : Quotient.mk (idempotentSetoid A) ⟨n, e, he⟩ = mk e he :=
   Quotient.sound (idempotentEquivalent_submatrix he _)
 
-/-- Induction on `V(A)`: every element is the class of an idempotent matrix indexed by `Fin n`. -/
+/-- Induction on $`V(A)`: every element is the class of an idempotent matrix indexed by
+{forward_lean}`Fin n`. -/
 @[elab_as_elim]
 theorem ind {motive : IdempotentMonoid A → Prop}
     (mk : ∀ (n : ℕ) (e : Matrix (Fin n) (Fin n) A) (he : IsIdempotentElem e), motive (mk e he))
     (x : IdempotentMonoid A) : motive x :=
   Quotient.ind (fun ⟨n, e, he⟩ ↦ quotient_mk_eq_mk e he ▸ mk n e he) x
 
-/-- **The eliminator of `V(A)`.** A function on idempotent square matrices over `A` that takes
-equal values on equivalent idempotents descends to `V(A)`; see
-`TauCeti.IdempotentMonoid.lift_mk` and `TauCeti.IdempotentMonoid.lift_mk_eq`. -/
+/-- *The eliminator of $`V(A)`.* A function on idempotent square matrices over {lean}`A` that takes
+equal values on equivalent idempotents descends to $`V(A)`; see
+{forward}`TauCeti.IdempotentMonoid.lift_mk` and {forward}`TauCeti.IdempotentMonoid.lift_mk_eq`. -/
 def lift {β : Sort*} (F : ∀ {n : ℕ} (e : Matrix (Fin n) (Fin n) A), IsIdempotentElem e → β)
     (hF : ∀ {n m : ℕ} (e : Matrix (Fin n) (Fin n) A) (f : Matrix (Fin m) (Fin m) A)
       (he : IsIdempotentElem e) (hf : IsIdempotentElem f), IdempotentEquivalent e f →
@@ -124,8 +148,9 @@ def lift {β : Sort*} (F : ∀ {n : ℕ} (e : Matrix (Fin n) (Fin n) A), IsIdemp
   Quotient.lift (s := idempotentSetoid A) (fun e ↦ F e.snd.val e.snd.property)
     fun _ _ h ↦ hF _ _ _ _ h
 
-/-- `TauCeti.IdempotentMonoid.lift` computes `F` on the class of an idempotent matrix indexed by
-`Fin n`. For arbitrary finite index types, see `TauCeti.IdempotentMonoid.lift_mk_eq`. -/
+/-- {name}`TauCeti.IdempotentMonoid.lift` computes {lean}`F` on the class of an idempotent matrix
+indexed by {lean}`Fin n`. For arbitrary finite index types, see
+{forward}`TauCeti.IdempotentMonoid.lift_mk_eq`. -/
 @[simp]
 theorem lift_mk {β : Sort*} {F : ∀ {n : ℕ} (e : Matrix (Fin n) (Fin n) A), IsIdempotentElem e → β}
     {hF : ∀ {n m : ℕ} (e : Matrix (Fin n) (Fin n) A) (f : Matrix (Fin m) (Fin m) A)
@@ -135,8 +160,9 @@ theorem lift_mk {β : Sort*} {F : ∀ {n : ℕ} (e : Matrix (Fin n) (Fin n) A), 
     lift F hF (mk e he) = F e he := by
   rw [← quotient_mk_eq_mk]; rfl
 
-/-- Uniqueness of `TauCeti.IdempotentMonoid.lift`: any function on `IdempotentMonoid A` that
-agrees with `F` on every `Fin n` representative equals `lift F hF`. -/
+/-- Uniqueness of {name}`TauCeti.IdempotentMonoid.lift`: any function on {lean}`IdempotentMonoid A`
+that agrees with {lean}`F` on every {forward_lean}`Fin n` representative equals {lean}`lift F hF`.
+-/
 theorem lift_unique {β : Sort*}
     {F : ∀ {n : ℕ} (e : Matrix (Fin n) (Fin n) A), IsIdempotentElem e → β}
     {hF : ∀ {n m : ℕ} (e : Matrix (Fin n) (Fin n) A) (f : Matrix (Fin m) (Fin m) A)
@@ -148,9 +174,10 @@ theorem lift_unique {β : Sort*}
     g = lift F hF :=
   funext fun x ↦ ind (fun n e he ↦ (hg n e he).trans (lift_mk e he).symm) x
 
-/-- `TauCeti.IdempotentMonoid.lift` computes `F` on `mk e he` for any finite index type `ι` via
-`e` relabelled along the chosen `Fintype.equivFin ι`; the value of `lift` is independent of the
-representative because `F` respects equivalence of idempotents. -/
+/-- {name}`TauCeti.IdempotentMonoid.lift` computes {lean}`F` on {lean}`mk e he` for any finite index
+type {lean}`ι` via {lean}`e` relabelled along the chosen {lean}`Fintype.equivFin ι`; the value of
+{name}`lift` is independent of the representative because {lean}`F` respects equivalence of
+idempotents. -/
 theorem lift_mk_eq {β : Sort*}
     {F : ∀ {n : ℕ} (e : Matrix (Fin n) (Fin n) A), IsIdempotentElem e → β}
     {hF : ∀ {n m : ℕ} (e : Matrix (Fin n) (Fin n) A) (f : Matrix (Fin m) (Fin m) A)
@@ -162,27 +189,27 @@ theorem lift_mk_eq {β : Sort*}
     lift F hF (mk e he) = b :=
   hb
 
-/-- The zero of `V(A)` is the class of the empty matrix. -/
+/-- The zero of $`V(A)` is the class of the empty matrix. -/
 noncomputable instance : Zero (IdempotentMonoid A) := ⟨mk (0 : Matrix (Fin 0) (Fin 0) A) .zero⟩
 
-/-- Every zero matrix has the class `0` in `V(A)`. -/
+/-- Every zero matrix has the class $`0` in $`V(A)`. -/
 @[simp]
 theorem mk_zero : mk (0 : Matrix ι ι A) .zero = 0 :=
   mk_eq_mk (idempotentEquivalent_zero_zero ι (Fin 0))
 
-/-- Only the zero matrix has the class `0` in `V(A)`. -/
+/-- Only the zero matrix has the class $`0` in $`V(A)`. -/
 @[simp]
 theorem mk_eq_zero_iff {e : Matrix ι ι A} (he : IsIdempotentElem e) : mk e he = 0 ↔ e = 0 :=
   (mk_eq_mk_iff he .zero).trans idempotentEquivalent_zero_iff
 
-/-- The addition of `V(A)` is the block sum of idempotent matrices. -/
+/-- The addition of $`V(A)` is the block sum of idempotent matrices. -/
 @[no_expose] noncomputable instance : Add (IdempotentMonoid A) where
   add := Quotient.lift₂ (s₁ := idempotentSetoid A) (s₂ := idempotentSetoid A)
     (fun e f ↦ mk (fromBlocks e.snd.val 0 0 f.snd.val)
       (e.snd.property.fromBlocks_zero₁₂_zero₂₁ f.snd.property))
     fun _ _ _ _ h h' ↦ mk_eq_mk (IdempotentEquivalent.fromBlocks h h')
 
-/-- **Addition in `V(A)` is block sum.** -/
+/-- *Addition in $`V(A)` is block sum.* -/
 @[simp]
 theorem mk_add_mk {e : Matrix ι ι A} {f : Matrix κ κ A} (he : IsIdempotentElem e)
     (hf : IsIdempotentElem f) :
@@ -220,15 +247,15 @@ noncomputable instance : AddCommMonoid (IdempotentMonoid A) where
       (Equiv.sumComm _ _) (by simp)
   nsmul := nsmulRec
 
-/-- Equal matrices give equal classes in `IdempotentMonoid A` regardless of the idempotence
+/-- Equal matrices give equal classes in {lean}`IdempotentMonoid A` regardless of the idempotence
 proof. -/
 theorem mk_congr_matrix {e₁ e₂ : Matrix ι ι A}
     (he₁ : IsIdempotentElem e₁) (he₂ : IsIdempotentElem e₂) (h : e₁ = e₂) :
     mk e₁ he₁ = mk e₂ he₂ := by
   subst h; rfl
 
-/-- Two additive monoid homomorphisms out of `IdempotentMonoid A` that agree on every `Fin n`
-representative are equal. -/
+/-- Two additive monoid homomorphisms out of {lean}`IdempotentMonoid A` that agree on every
+{forward_lean}`Fin n` representative are equal. -/
 @[ext]
 theorem hom_ext {M : Type*} [AddZeroClass M] {f g : IdempotentMonoid A →+ M}
     (h : ∀ (n : ℕ) (e : Matrix (Fin n) (Fin n) A) (he : IsIdempotentElem e),
@@ -240,9 +267,10 @@ noncomputable instance [Subsingleton A] : Unique (IdempotentMonoid A) where
   uniq x := by
     induction x using ind with | mk n e he => exact (mk_eq_zero_iff he).mpr (Subsingleton.elim e 0)
 
-/-- Reindexing an idempotent matrix along an index equivalence via `Matrix.submatrix` preserves its
-class. (Since `Matrix.reindex_apply` simplifies `e.reindex σ σ` to `e.submatrix σ.symm σ.symm`,
-`simp [he]` also simplifies `mk (e.reindex σ σ) _`.) -/
+/-- Reindexing an idempotent matrix along an index equivalence via {name}`Matrix.submatrix`
+preserves its class. (Since {name}`Matrix.reindex_apply` simplifies
+{lean}`Matrix.reindex σ.symm σ.symm e` to {name}`Matrix.submatrix` of {lean}`e` along {lean}`σ` in
+both indices, {tactic}`simp [he]` also simplifies {lean}`mk (Matrix.reindex σ.symm σ.symm e) _`.) -/
 @[simp]
 theorem mk_submatrix_equiv {ι ι' : Type*} [Fintype ι] [Fintype ι'] (e : Matrix ι ι A)
     (he : IsIdempotentElem e) (σ : ι' ≃ ι) :
@@ -250,7 +278,7 @@ theorem mk_submatrix_equiv {ι ι' : Type*} [Fintype ι] [Fintype ι'] (e : Matr
       mk e he :=
   mk_eq_mk (idempotentEquivalent_submatrix he σ).symm
 
-/-- Padding by a lower-right zero block preserves the class in `IdempotentMonoid A`. -/
+/-- Padding by a lower-right zero block preserves the class in {lean}`IdempotentMonoid A`. -/
 @[simp]
 theorem mk_fromBlocks_zero_right {ι κ : Type*} [Fintype ι] [Fintype κ] (e : Matrix ι ι A)
     (he : IsIdempotentElem e) :
@@ -258,7 +286,7 @@ theorem mk_fromBlocks_zero_right {ι κ : Type*} [Fintype ι] [Fintype κ] (e : 
       (he.fromBlocks_zero₁₂_zero₂₁ IsIdempotentElem.zero) = mk e he :=
   mk_eq_mk (he.idempotentEquivalent_fromBlocks_zero_right κ)
 
-/-- Padding by an upper-left zero block preserves the class in `IdempotentMonoid A`. -/
+/-- Padding by an upper-left zero block preserves the class in {lean}`IdempotentMonoid A`. -/
 @[simp]
 theorem mk_fromBlocks_zero_left {ι κ : Type*} [Fintype ι] [Fintype κ] (e : Matrix κ κ A)
     (he : IsIdempotentElem e) :
@@ -266,10 +294,12 @@ theorem mk_fromBlocks_zero_left {ι κ : Type*} [Fintype ι] [Fintype κ] (e : M
       (IsIdempotentElem.zero.fromBlocks_zero₁₂_zero₂₁ he) = mk e he :=
   mk_eq_mk (he.idempotentEquivalent_fromBlocks_zero_left ι)
 
-/-- **Equality criterion.** Idempotent matrices `e` and `f`, of possibly different sizes, have the
-same class in the group completion of `V(A)` exactly when `e ⊕ r` and `f ⊕ r` are equivalent
-idempotents for some square matrix `r`, which is then idempotent. Over a ring, `r` can be taken to
-be an identity matrix: see `TauCeti.IdempotentMonoid.toKZero_mk_eq_toKZero_mk_iff`. -/
+/-- *Equality criterion.* Idempotent matrices {lean}`e` and {lean}`f`, of possibly different sizes,
+have the same class in the group completion of $`V(A)` exactly when $`e \oplus r` and $`f \oplus r`
+are equivalent idempotents for some square matrix $`r`, which is then idempotent. Over a ring, $`r`
+can be taken to be an identity matrix: see
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Idempotent")}`TauCeti.IdempotentMonoid.toKZero_mk_eq_toKZero_mk_iff`.
+-/
 theorem of_mk_eq_of_mk_iff {e : Matrix ι ι A} {f : Matrix κ κ A} (he : IsIdempotentElem e)
     (hf : IsIdempotentElem f) :
     (_root_.Algebra.GrothendieckAddGroup.of (mk e he) :
@@ -303,9 +333,9 @@ private theorem mapFun_mk {ι : Type*} [Fintype ι] (φ : R →ₙ+* S) (e : Mat
   lift_mk_eq (hF := fun _ _ _ _ h ↦ mk_eq_mk (h.map φ)) e he
     (mk_eq_mk ((idempotentEquivalent_submatrix he _).symm.map φ))
 
-/-- **Functoriality of `IdempotentMonoid`.** Any nonunital ring homomorphism `φ : R →ₙ+* S`
-induces an additive monoid homomorphism `IdempotentMonoid R →+ IdempotentMonoid S` by applying
-`φ` entrywise. -/
+/-- *Functoriality of {name}`IdempotentMonoid`.* Any nonunital ring homomorphism
+{lean}`φ : R →ₙ+* S` induces an additive monoid homomorphism
+{lean}`IdempotentMonoid R →+ IdempotentMonoid S` by applying {lean}`φ` entrywise. -/
 noncomputable def map (φ : R →ₙ+* S) : IdempotentMonoid R →+ IdempotentMonoid S where
   toFun := mapFun φ
   map_zero' := by
@@ -331,7 +361,7 @@ theorem map_comp (φ : R →ₙ+* S) (ψ : S →ₙ+* T) : map (ψ.comp φ) = (m
   ext n e he; rw [AddMonoidHom.comp_apply, map_mk, map_mk, map_mk]
   exact mk_congr_matrix _ _ (by ext; rfl)
 
-/-- A ring equivalence induces an additive isomorphism on `IdempotentMonoid`. -/
+/-- A ring equivalence induces an additive isomorphism on {name}`IdempotentMonoid`. -/
 noncomputable def congr (e : R ≃+* S) : IdempotentMonoid R ≃+ IdempotentMonoid S where
   toFun := map e.toNonUnitalRingHom
   invFun := map e.symm.toNonUnitalRingHom
@@ -341,11 +371,11 @@ noncomputable def congr (e : R ≃+* S) : IdempotentMonoid R ≃+ IdempotentMono
   right_inv y := DFunLike.congr_fun ((map_comp _ _).symm.trans
     ((congrArg map (NonUnitalRingHom.ext e.apply_symm_apply)).trans map_id)) y
 
-/-- Pointwise evaluation of `congr` as `map e.toNonUnitalRingHom`. -/
+/-- Pointwise evaluation of {name}`congr` as {lean}`map e.toNonUnitalRingHom`. -/
 theorem congr_apply (e : R ≃+* S) (x : IdempotentMonoid R) :
     congr e x = map e.toNonUnitalRingHom x := (rfl)
 
-/-- Pointwise evaluation of `(congr e).symm` as `map e.symm.toNonUnitalRingHom`. -/
+/-- Pointwise evaluation of {lean}`(congr e).symm` as {lean}`map e.symm.toNonUnitalRingHom`. -/
 theorem congr_symm_apply (e : R ≃+* S) (y : IdempotentMonoid S) :
     (congr e).symm y = map e.symm.toNonUnitalRingHom y := (rfl)
 
@@ -380,7 +410,7 @@ section Prod
 
 variable (R : Type u) (S : Type v) [NonUnitalSemiring R] [NonUnitalSemiring S]
 
-/-- Taking the two components of an idempotent matrix over `R × S`, on idempotent monoids. -/
+/-- Taking the two components of an idempotent matrix over $`R \times S`, on idempotent monoids. -/
 private noncomputable abbrev prodHom :
     IdempotentMonoid (R × S) →+ IdempotentMonoid R × IdempotentMonoid S :=
   (map (NonUnitalRingHom.fst R S)).prod (map (NonUnitalRingHom.snd R S))
@@ -417,20 +447,22 @@ private theorem prodHom_bijective : Function.Bijective (prodHom R S) :=
   ⟨prodHom_injective, prodHom_surjective⟩
 
 variable (R S) in
-/-- **The idempotent monoid of a product.** `V(R × S) ≃+ V(R) × V(S)`, sending the class of an
-idempotent matrix over `R × S` to the classes of its two components
-(`TauCeti.IdempotentMonoid.prodEquiv_mk`). -/
+/-- *The idempotent monoid of a product.* $`V(R \times S) \simeq_{+} V(R) \times V(S)`, sending the
+class of an idempotent matrix over $`R \times S` to the classes of its two components
+({forward}`TauCeti.IdempotentMonoid.prodEquiv_mk`). -/
 noncomputable def prodEquiv :
     IdempotentMonoid (R × S) ≃+ IdempotentMonoid R × IdempotentMonoid S :=
   AddEquiv.ofBijective (prodHom R S) prodHom_bijective
 
-/-- `TauCeti.IdempotentMonoid.prodEquiv` is the pair of the maps induced by the two projections. -/
+/-- {name}`TauCeti.IdempotentMonoid.prodEquiv` is the pair of the maps induced by the two
+projections. -/
 theorem prodEquiv_apply (x : IdempotentMonoid (R × S)) :
     prodEquiv R S x = (map (NonUnitalRingHom.fst R S) x, map (NonUnitalRingHom.snd R S) x) := by
   rw [prodEquiv, AddEquiv.ofBijective_apply, AddMonoidHom.prod_apply]
 
-/-- `TauCeti.IdempotentMonoid.prodEquiv` sends the class of an idempotent matrix `e` over `R × S`
-to the classes of its components `e.map Prod.fst` and `e.map Prod.snd`. -/
+/-- {name}`TauCeti.IdempotentMonoid.prodEquiv` sends the class of an idempotent matrix {lean}`e`
+over $`R \times S` to the classes of its components {lean}`e.map Prod.fst` and
+{lean}`e.map Prod.snd`. -/
 @[simp]
 theorem prodEquiv_mk {e : Matrix ι ι (R × S)} (he : IsIdempotentElem e) :
     prodEquiv R S (mk e he) =
@@ -438,9 +470,9 @@ theorem prodEquiv_mk {e : Matrix ι ι (R × S)} (he : IsIdempotentElem e) :
         mk (e.map Prod.snd) (he.matrix_map (NonUnitalRingHom.snd R S))) := by
   simp only [prodEquiv_apply, map_mk, NonUnitalRingHom.coe_fst, NonUnitalRingHom.coe_snd]
 
-/-- The inverse of `TauCeti.IdempotentMonoid.prodEquiv` sends the classes of two idempotent
-matrices `e₁` over `R` and `e₂` over `S` of the same size to the class of the matrix over `R × S`
-with components `e₁` and `e₂`. -/
+/-- The inverse of {name}`TauCeti.IdempotentMonoid.prodEquiv` sends the classes of two idempotent
+matrices {lean}`e₁` over {lean}`R` and {lean}`e₂` over {lean}`S` of the same size to the class of
+the matrix over $`R \times S` with components {lean}`e₁` and {lean}`e₂`. -/
 @[simp]
 theorem prodEquiv_symm_mk_mk {e₁ : Matrix ι ι R} {e₂ : Matrix ι ι S} (he₁ : IsIdempotentElem e₁)
     (he₂ : IsIdempotentElem e₂) :
@@ -456,7 +488,7 @@ section Pi
 
 variable {J : Type w} (R : J → Type u) [∀ j, NonUnitalSemiring (R j)]
 
-/-- Taking all components of an idempotent matrix over `Π j, R j`, on idempotent monoids. -/
+/-- Taking all components of an idempotent matrix over {lean}`Π j, R j`, on idempotent monoids. -/
 private noncomputable abbrev piHom :
     IdempotentMonoid (∀ j, R j) →+ ∀ j, IdempotentMonoid (R j) :=
   AddMonoidHom.pi fun j ↦ map (Pi.evalNonUnitalRingHom R j)
@@ -470,8 +502,8 @@ private theorem piHom_injective : Function.Injective (piHom R) := by
   rw [mk_eq_mk_iff, idempotentEquivalent_pi_iff]
   exact fun j ↦ by simpa using congr_fun h j
 
-/-- An idempotent matrix supported in the factor `j` has the component `e` at `j` and the zero
-component elsewhere. -/
+/-- An idempotent matrix supported in the factor {lean}`j` has the component {lean}`e` at {lean}`j`
+and the zero component elsewhere. -/
 private theorem piHom_mk_map_single [DecidableEq J] {j : J} {e : Matrix ι ι (R j)}
     (he : IsIdempotentElem e) :
     piHom R
@@ -497,31 +529,32 @@ private theorem piHom_surjective [Finite J] : Function.Surjective (piHom R) := b
   exact AddSubmonoid.sum_mem _ fun j _ ↦ hsingle j
 
 variable (R) in
-/-- **The idempotent monoid of a finite product.** `V(Π j, R j) ≃+ Π j, V(R j)`, sending the class
-of an idempotent matrix over `Π j, R j` to the classes of its components
-(`TauCeti.IdempotentMonoid.piEquiv_mk`). An idempotent matrix over a factor `R j` comes from the
-matrix over the product supported in that factor
-(`TauCeti.IdempotentMonoid.piEquiv_symm_single_mk`).
-Finiteness of `J` is used for surjectivity: all components of a matrix over the product have the
-same size, whereas a family of classes may need components of unbounded sizes. -/
+/-- *The idempotent monoid of a finite product.* $`V(\prod_j R(j)) \simeq_{+} \prod_j V(R(j))`,
+sending the class of an idempotent matrix over {lean}`Π j, R j` to the classes of its components
+({forward}`TauCeti.IdempotentMonoid.piEquiv_mk`). An idempotent matrix over a factor $`R(j)` comes
+from the matrix over the product supported in that factor
+({forward}`TauCeti.IdempotentMonoid.piEquiv_symm_single_mk`). Finiteness of {lean}`J` is used for
+surjectivity: all components of a matrix over the product have the same size, whereas a family of
+classes may need components of unbounded sizes. -/
 noncomputable def piEquiv [Finite J] : IdempotentMonoid (∀ j, R j) ≃+ ∀ j, IdempotentMonoid (R j) :=
   AddEquiv.ofBijective (piHom R) ⟨piHom_injective, piHom_surjective⟩
 
-/-- The components of `TauCeti.IdempotentMonoid.piEquiv` are the maps induced by the evaluations. -/
+/-- The components of {name}`TauCeti.IdempotentMonoid.piEquiv` are the maps induced by the
+evaluations. -/
 theorem piEquiv_apply [Finite J] (x : IdempotentMonoid (∀ j, R j)) (j : J) :
     piEquiv R x j = map (Pi.evalNonUnitalRingHom R j) x :=
   (rfl)
 
-/-- `TauCeti.IdempotentMonoid.piEquiv` sends the class of an idempotent matrix `e` over
-`Π j, R j` to the classes of its components `e.map (· j)`. -/
+/-- {name}`TauCeti.IdempotentMonoid.piEquiv` sends the class of an idempotent matrix {lean}`e` over
+{lean}`Π j, R j` to the classes of its components {lean}`fun j ↦ e.map (· j)`. -/
 @[simp]
 theorem piEquiv_mk [Finite J] {e : Matrix ι ι (∀ j, R j)} (he : IsIdempotentElem e) :
     piEquiv R (mk e he) = fun j ↦ mk (e.map (· j)) (he.matrix_map (Pi.evalNonUnitalRingHom R j)) :=
   funext fun _ ↦ map_mk _ e he
 
-/-- The inverse of `TauCeti.IdempotentMonoid.piEquiv` sends the class of an idempotent matrix `e`
-over the factor `R j`, placed at `j`, to the class of the matrix over `Π j, R j` supported in that
-factor. -/
+/-- The inverse of {name}`TauCeti.IdempotentMonoid.piEquiv` sends the class of an idempotent matrix
+{lean}`e` over the factor {lean}`R j`, placed at {lean}`j`, to the class of the matrix over
+{lean}`Π j, R j` supported in that factor. -/
 @[simp]
 theorem piEquiv_symm_single_mk [Finite J] [DecidableEq J] {j : J} {e : Matrix ι ι (R j)}
     (he : IsIdempotentElem e) :
@@ -557,8 +590,9 @@ private theorem unopFun_mk {R : Type u} [NonUnitalSemiring R] {e : Matrix ι ι 
 
 variable (R : Type u) [NonUnitalSemiring R]
 
-/-- **Transposition over the opposite ring.** The isomorphism `V(R) ≃ V(Rᵐᵒᵖ)` sending `[e]` to
-`[eᵀ]` over `Rᵐᵒᵖ`, turning the column action of `e` into the row action of `eᵀ` over `Rᵐᵒᵖ`. -/
+/-- *Transposition over the opposite ring.* The isomorphism $`V(R) \simeq V(R^{mop})` sending $`[e]`
+to $`[e^T]` over $`R^{mop}`, turning the column action of $`e` into the row action of $`e^T` over
+$`R^{mop}`. -/
 noncomputable def opEquiv : IdempotentMonoid R ≃+ IdempotentMonoid Rᵐᵒᵖ where
   toFun := opFun R
   invFun := unopFun R
@@ -575,14 +609,14 @@ noncomputable def opEquiv : IdempotentMonoid R ≃+ IdempotentMonoid Rᵐᵒᵖ 
     exact mk_congr_matrix _ _ (by simp [fromBlocks_transpose, fromBlocks_map])
 
 variable {R} in
-/-- `opEquiv` sends `[e]` to `[eᵀ]` with entries in `Rᵐᵒᵖ`. -/
+/-- {name}`opEquiv` sends $`[e]` to $`[e^T]` with entries in $`R^{mop}`. -/
 @[simp]
 theorem opEquiv_mk {e : Matrix ι ι R} (he : IsIdempotentElem e) :
     opEquiv R (mk e he) = mk (eᵀ.map MulOpposite.op) he.matrix_transpose_map_op :=
   opFun_mk he
 
 variable {R} in
-/-- `(opEquiv R).symm` sends `[e]` over `Rᵐᵒᵖ` to `[eᵀ]` with entries in `R`. -/
+/-- {lean}`(opEquiv R).symm` sends $`[e]` over $`R^{mop}` to $`[e^T]` with entries in {lean}`R`. -/
 @[simp]
 theorem opEquiv_symm_mk {e : Matrix ι ι Rᵐᵒᵖ} (he : IsIdempotentElem e) :
     (opEquiv R).symm (mk e he) = mk (eᵀ.map MulOpposite.unop) he.matrix_transpose_map_unop :=
@@ -595,7 +629,7 @@ section Semiring
 variable {R : Type u} [Semiring R]
 
 /-- Conjugating an idempotent matrix by an invertible matrix preserves its class in
-`IdempotentMonoid R`. -/
+{lean}`IdempotentMonoid R`. -/
 @[simp]
 theorem mk_conj_units {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Matrix ι ι R)
     (he : IsIdempotentElem e) (u : (Matrix ι ι R)ˣ) :
@@ -603,14 +637,16 @@ theorem mk_conj_units {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Matrix ι 
       mk e he :=
   (mk_eq_mk (idempotentEquivalent_conj he u)).symm
 
-/-- Every diagonal matrix unit `Eᵢᵢ` represents the class of `1 ∈ M₁(R)` in `IdempotentMonoid R`. -/
+/-- Every diagonal matrix unit $`E_{ii}` represents the class of $`1 \in M_1(R)` in
+{lean}`IdempotentMonoid R`. -/
 @[simp]
 theorem mk_single_one_eq_mk_one {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι) :
     mk (single i i (1 : R)) (isIdempotentElem_single_one i) =
       mk (1 : Matrix (Fin 1) (Fin 1) R) IsIdempotentElem.one :=
   mk_eq_mk (idempotentEquivalent_single_one_one i)
 
-/-- Adding `n` copies of the `1 × 1` identity class yields the `n × n` identity class. -/
+/-- Adding {lean}`n` copies of the $`1 \times 1` identity class yields the $`n \times n` identity
+class. -/
 theorem nsmul_mk_one (n : ℕ) :
     n • mk (1 : Matrix (Fin 1) (Fin 1) R) IsIdempotentElem.one =
       mk (1 : Matrix (Fin n) (Fin n) R) IsIdempotentElem.one := by
@@ -626,7 +662,7 @@ theorem nsmul_mk_one (n : ℕ) :
       rw [fromBlocks_one]; ext a b; simp [Matrix.one_apply]
     rw [h1]; exact (idempotentEquivalent_submatrix IsIdempotentElem.one _).symm
 
-/-- Over a semiring with invariant basis number, `[1ₘ] = [1ₙ]` iff `|m| = |n|`. -/
+/-- Over a semiring with invariant basis number, $`[1_m] = [1_n]` iff $`|m| = |n|`. -/
 theorem mk_one_eq_mk_one_iff [InvariantBasisNumber R] {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] :
     mk (1 : Matrix ι ι R) IsIdempotentElem.one =
@@ -639,14 +675,14 @@ section Ring
 
 variable {R : Type u} [Ring R]
 
-/-- **Complements.** The classes in `V(R)` of an idempotent matrix `f` and of its complement
-`1 - f` add up to the class of the identity matrix. -/
+/-- *Complements.* The classes in $`V(R)` of an idempotent matrix {lean}`f` and of its complement
+$`1 - f` add up to the class of the identity matrix. -/
 theorem mk_add_mk_one_sub [DecidableEq ι] {f : Matrix ι ι R} (hf : IsIdempotentElem f) :
     mk f hf + mk (1 - f) hf.one_sub = mk (1 : Matrix ι ι R) .one := by
   rw [mk_add_mk]
   exact mk_eq_mk (idempotentEquivalent_fromBlocks_one_sub hf)
 
-/-- **Every element of the group completion of `V(R)` is `[e] - [1ₘ]`.** -/
+/-- *Every element of the group completion of $`V(R)` is $`[e] - [1_m]`.* -/
 theorem exists_of_mk_sub_of_mk_one_eq
     (y : _root_.Algebra.GrothendieckAddGroup (IdempotentMonoid R)) :
     ∃ (n : ℕ) (e : Matrix (Fin n) (Fin n) R) (he : IsIdempotentElem e) (m : ℕ),
@@ -680,8 +716,9 @@ private theorem finrankFun_mk {ι : Type*} [Fintype ι] (e : Matrix ι ι D)
   lift_mk_eq (hF := fun _ _ _ _ h ↦ h.finrank_range_mulVecBilin_eq) e he
     (idempotentEquivalent_submatrix he _).symm.finrank_range_mulVecBilin_eq
 
-/-- **Rank classification of idempotent matrices over a division ring.** Sending `[e]` to the
-right `D`-dimension of `e Dⁿ` gives `IdempotentMonoid D ≃+ ℕ` with inverse `n ↦ [1ₙ]`. -/
+/-- *Rank classification of idempotent matrices over a division ring.* Sending $`[e]` to the right
+{lean}`D`-dimension of $`e D^n` gives {lean}`IdempotentMonoid D ≃+ ℕ` with inverse
+$`n \mapsto [1_n]`. -/
 noncomputable def finrankAddEquiv : IdempotentMonoid D ≃+ ℕ where
   toFun := finrankFun D
   invFun n := mk (1 : Matrix (Fin n) (Fin n) D) IsIdempotentElem.one
@@ -710,8 +747,8 @@ theorem finrankAddEquiv_symm_apply (n : ℕ) :
   (rfl)
 
 variable {D} in
-/-- **Over a division ring every idempotent matrix is equivalent to an identity matrix**, whose
-size is the right `D`-dimension of the column range of the idempotent. -/
+/-- *Over a division ring every idempotent matrix is equivalent to an identity matrix*, whose
+size is the right {lean}`D`-dimension of the column range of the idempotent. -/
 theorem _root_.IsIdempotentElem.idempotentEquivalent_one {ι : Type*} [Fintype ι]
     {e : Matrix ι ι D} (he : IsIdempotentElem e) :
     IdempotentEquivalent e (1 : Matrix (Fin (Module.finrank Dᵐᵒᵖ (range (e.mulVecBilin D Dᵐᵒᵖ))))
@@ -719,8 +756,8 @@ theorem _root_.IsIdempotentElem.idempotentEquivalent_one {ι : Type*} [Fintype �
   rw [← mk_eq_mk_iff he .one, ← finrankAddEquiv_symm_apply, ← finrankAddEquiv_mk,
     AddEquiv.symm_apply_apply]
 
-/-- **Grothendieck group of idempotent matrices over a division ring.** Group completion of
-`IdempotentMonoid D` is canonically isomorphic to `ℤ` via column-range dimension. -/
+/-- *Grothendieck group of idempotent matrices over a division ring.* Group completion of
+{lean}`IdempotentMonoid D` is canonically isomorphic to $`\mathbb{Z}` via column-range dimension. -/
 noncomputable def grothendieckAddGroupEquivInt :
     _root_.Algebra.GrothendieckAddGroup (IdempotentMonoid D) ≃+ ℤ :=
   _root_.Algebra.GrothendieckAddGroup.addEquivInt (finrankAddEquiv D)

@@ -8,22 +8,30 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 public import TauCeti.LinearAlgebra.Matrix.Vec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting of a space of maps induced by its target
 
-A splitting `D` of a hermitian matrix `A` over a core `A₀` induces a splitting of the maps
-from a nonsingular hermitian space with Gram matrix `B` to the space with Gram matrix `A`.
-Index a matrix `X` of such a map by its row and column. The form on maps has Gram matrix
-`A ⊗ₖ B⁻¹ᵀ`. The first frame sends `Z` to `D.k * Z * B`, so the pairing with the opposite
-frame `Z ↦ D.l * Z` is the identity.
+A splitting $`D` of a hermitian matrix $`A` over a core $`A_0` induces a splitting of the maps from
+a nonsingular hermitian space with Gram matrix $`B` to the space with Gram matrix $`A`. Index a
+matrix $`X` of such a map by its row and column. The form on maps has Gram matrix
+$`A \otimes (B^{-1})^{T}`. The first frame sends $`Z` to $`k \cdot Z \cdot B`, with $`k` the first
+frame of $`D`, so the pairing with the opposite frame $`Z \mapsto l \cdot Z`, with $`l` the
+opposite frame of $`D`, is the identity.
 
-* `TauCeti.IsotropicSplitting.kroneckerTarget` constructs the splitting over `A₀ ⊗ₖ B⁻¹ᵀ`.
-* `kroneckerTarget_coords_eq_iff` reconstructs a map from all three matrix coordinates.
-* `kronecker_mul_kroneckerTarget_k` and `kroneckerTarget_ιCoord_mul_kronecker_mul_ι`
+* {forward}`TauCeti.IsotropicSplitting.kroneckerTarget` constructs the splitting over
+  $`A_0 \otimes (B^{-1})^{T}`.
+* {forward (full := TauCeti.IsotropicSplitting.kroneckerTarget_coords_eq_iff)}`kroneckerTarget_coords_eq_iff`
+  reconstructs a map from all three matrix coordinates.
+* {forward (full := TauCeti.IsotropicSplitting.kronecker_mul_kroneckerTarget_k)}`kronecker_mul_kroneckerTarget_k`
+  and
+  {forward (full := TauCeti.IsotropicSplitting.kroneckerTarget_ιCoord_mul_kronecker_mul_ι)}`kroneckerTarget_ιCoord_mul_kronecker_mul_ι`
   compute the frame action and the core block for use in the parabolic law.
 
-The frames follow `New.Space.Splitting.homTarget` in
+The frames follow the source's hom-target splitting in
 [grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/MixedModel.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
@@ -42,8 +50,9 @@ variable {R n n₀ p m : Type*} [CommRing R] [StarRing R]
   [Fintype m] [DecidableEq m] {A : Matrix n n R} {A₀ : Matrix n₀ n₀ R}
   (D : IsotropicSplitting A A₀ p) {B : Matrix m m R}
 
-/-- The splitting of maps out of `B` induced by a splitting `D` of their target `A` over
-`A₀`. Its two frames and core embedding are `D.k ⊗ₖ Bᵀ`, `D.l ⊗ₖ 1` and `D.ι ⊗ₖ 1`. -/
+/-- The splitting of maps out of {lean}`B` induced by a splitting {lean}`D` of their target
+{lean}`A` over {lean}`A₀`. Its two frames and core embedding are {lean}`D.k ⊗ₖ Bᵀ`,
+{lean}`D.l ⊗ₖ (1 : Matrix m m R)` and {lean}`D.ι ⊗ₖ (1 : Matrix m m R)`. -/
 def kroneckerTarget (hB : B.IsHermitian) (uB : IsUnit B) :
     IsotropicSplitting (A ⊗ₖ B⁻¹ᵀ) (A₀ ⊗ₖ B⁻¹ᵀ) (p × m) where
   k := D.k ⊗ₖ Bᵀ
@@ -79,7 +88,7 @@ variable (hB : B.IsHermitian) (uB : IsUnit B)
 /-- The core embedding acts column by column. -/
 @[simp] theorem kroneckerTarget_ι : (D.kroneckerTarget hB uB).ι = D.ι ⊗ₖ 1 := (rfl)
 
-/-- The first coordinate compensates for the factor of `B` in the first frame. -/
+/-- The first coordinate compensates for the factor of {lean}`B` in the first frame. -/
 @[simp] theorem kroneckerTarget_kCoord :
     (D.kroneckerTarget hB uB).kCoord = D.kCoord ⊗ₖ B⁻¹ᵀ := by
   rw [kCoord_def, kroneckerTarget_l, conjTranspose_kronecker, ← mul_kronecker_mul,
@@ -100,9 +109,9 @@ variable (hB : B.IsHermitian) (uB : IsUnit B)
     nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp
       ((isUnit_transpose _).mpr (isUnit_nonsing_inv_iff.mpr uB))), ιCoord_def]
 
-/-- A map has the three prescribed matrix coordinates `K`, `Y`, `Z` exactly when it is the
-sum of their lifts. In particular, at fixed `K` and `Y`, varying the slice index `Z` translates
-the map by the opposite frame of the target. -/
+/-- A map has the three prescribed matrix coordinates {lean}`K`, {lean}`Y`, {lean}`Z` exactly when
+it is the sum of their lifts. In particular, at fixed {lean}`K` and {lean}`Y`, varying the slice
+index {lean}`Z` translates the map by the opposite frame of the target. -/
 theorem kroneckerTarget_coords_eq_iff (X : Matrix n m R) (K : Matrix p m R)
     (Y : Matrix n₀ m R) (Z : Matrix p m R) :
     let H := D.kroneckerTarget hB uB
@@ -123,8 +132,9 @@ theorem kroneckerTarget_coords_eq_iff (X : Matrix n m R) (K : Matrix p m R)
   · rintro rfl
     simp [Matrix.mul_add, mul_nonsing_inv_cancel_right _ _ hu]
 
-/-- If `G` carries the frame `k` to `k * M` and `h` preserves the source form, then the action
-`X ↦ G * X * h⁻¹` preserves the induced first frame with matrix `M ⊗ₖ (star h)ᵀ`. -/
+/-- If {lean}`G` carries the frame {name}`k` to $`k \cdot M` and {lean}`h` preserves the source
+form, then the action $`X \mapsto G \cdot X \cdot h^{-1}` preserves the induced first frame with
+matrix {lean}`M ⊗ₖ (star ((h : GL m R) : Matrix m m R))ᵀ`. -/
 theorem kronecker_mul_kroneckerTarget_k {G : Matrix n n R} {M : Matrix p p R}
     (hG : G * D.k = D.k * M) (h : unitaryGroupOf B) :
     (G ⊗ₖ (↑(h : GL m R)⁻¹ : Matrix m m R)ᵀ) * (D.kroneckerTarget hB uB).k =

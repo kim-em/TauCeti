@@ -8,89 +8,108 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.OrthogonalSum
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flag-lowering subgroup of a unitary position
 
-Given a matrix `v : Matrix n (Fin (d + 1)) R`, `TauCeti.LowersFlag v Y σ` expresses that `Y` maps
-the flag of columns of `v` strictly downwards with superdiagonal sum `σ`. Over a semiring `R`, this
-file proves closure of `TauCeti.LowersFlag` under `0`, addition, multiplication (with sum `0`),
-higher powers (`k ≥ 2`, sum `0`), and nilpotence `Y ^ (d + 1) * v = 0`. Over a ring `R`, it adds
-negation, partial geometric sums, multiplicative shifts `g * h - 1`, and inversion `g⁻¹ - 1`
-(`g : GL n R`), and defines the **flag-lowering subgroup**
-`TauCeti.flagLoweringSubgroup v : Subgroup (GL n R)`. Over a ring with involution `[StarRing R]`,
-it defines its restriction, the **position group**
-`TauCeti.positionGroup J v : Subgroup (Matrix.unitaryGroupOf J)`.
+Given a matrix {forward_lean (ns := TauCeti)}`(v : Matrix n (Fin (d + 1)) R)`,
+$`\operatorname{LowersFlag}(v, Y, \sigma)` expresses that $`Y` maps the flag of columns of $`v`
+strictly downwards with superdiagonal sum $`\sigma`. Over a semiring $`R`, this file proves closure
+of {name}`TauCeti.LowersFlag` under $`0`, addition, multiplication (with sum $`0`), higher powers
+($`k \ge 2`, sum $`0`), and nilpotence $`Y^{d + 1} \cdot v = 0`. Over a ring $`R`, it adds negation,
+partial geometric sums, multiplicative shifts $`g \cdot h - 1`, and inversion $`g^{-1} - 1`
+($`g : \operatorname{GL}(n, R)`), and defines the *flag-lowering subgroup*
+{forward}`TauCeti.flagLoweringSubgroup` $`v`, a {name}`Subgroup` of $`\operatorname{GL}(n, R)`. Over
+a ring with involution {name}`StarRing` $`R`, it defines its restriction, the *position group*
+{forward}`TauCeti.positionGroup` $`J` $`v`, a {name}`Subgroup` of {name}`Matrix.unitaryGroupOf`
+$`J`.
 
-For a position `(v, i₀)` of `U(J')` in `U(J)`, `TauCeti.positionGroup J v` is the group of the
-position over which periods of discrete-series matrix coefficients are integrated: for every `g`
-in this subgroup, `g - 1` lowers the flag of `v` with a superdiagonal sum `TauCeti.positionSum g`
-(unique and additive on `positionGroup J v` when the columns of `v` are linearly independent, e.g.
-for a unitary position), and `g` acts on the image of `i₀` modulo `v₁, …, v_d` by `i₀† * g * i₀`,
-defining a surjective group homomorphism
-`TauCeti.IsUnitaryPosition.inducedHom : positionGroup J v →* Matrix.unitaryGroupOf J'`. The
-matrices `g - 1` and `inducedHom g - 1` have equal trace, and in a stationary position with
-`J`-self-adjoint `μ`, `tr (μ (g - 1)) - tr (μ' (inducedHom g - 1)) = σ - star σ` for
-`σ = positionSum g`.
+For a position $`(v, i_0)` of $`U(J')` in $`U(J)`, {forward}`TauCeti.positionGroup` $`J` $`v` is the
+group of the position over which periods of discrete-series matrix coefficients are integrated: for
+every $`g` in this subgroup, $`g - 1` lowers the flag of $`v` with a superdiagonal sum
+{forward}`TauCeti.positionSum` $`g` (unique and additive on
+{forward (full := TauCeti.positionGroup)}`positionGroup` $`J` $`v` when the columns of $`v` are
+linearly independent, e.g. for a unitary position), and $`g` acts on the image of $`i_0` modulo
+$`v_1, \ldots, v_d` by $`i_0^\dagger \cdot g \cdot i_0`, defining a surjective group homomorphism
+{forward}`TauCeti.IsUnitaryPosition.inducedHom` from
+{forward (full := TauCeti.positionGroup)}`positionGroup` $`J` $`v` to {name}`Matrix.unitaryGroupOf`
+$`J'`. The matrices $`g - 1` and $`\operatorname{inducedHom}(g) - 1` have equal trace, and in a
+stationary position with $`J`-self-adjoint $`\mu`,
+$`tr(\mu(g - 1)) - tr(\mu'(\operatorname{inducedHom}(g) - 1)) = \sigma - \operatorname{star}(\sigma)`
+for $`\sigma = \operatorname{positionSum}(g)`.
 
 ## Main definitions and results
 
-* `TauCeti.LowersFlag.zero`, `TauCeti.LowersFlag.neg`, `TauCeti.LowersFlag.add`: additive closure.
-* `TauCeti.LowersFlag.mul`, `TauCeti.LowersFlag.pow`: products and powers `k ≥ 2` have sum `0`.
-* `TauCeti.LowersFlag.pow_mul_eq_zero`: `Y ^ (d + 1) * v = 0` when `Y` lowers the flag of `v`.
-* `TauCeti.LowersFlag.geom_sum_sub_one`: partial geometric sums `∑ k ∈ range (m + 2), Y ^ k - 1`
-  lower the flag with sum `σ`.
-* `TauCeti.LowersFlag.mul_sub_one`, `TauCeti.LowersFlag.inv_sub_one`: closure under `g * h - 1`
-  and `g⁻¹ - 1` (`g : GL n R`, over a ring `R`).
-* `TauCeti.flagLoweringSubgroup`, `TauCeti.mem_flagLoweringSubgroup_iff`,
-  `TauCeti.inv_mul_mul_mem_flagLoweringSubgroup_iff`: over a ring `R`, the subgroup of `GL n R` of
-  matrices `g` with `g - 1` flag-lowering, and its covariance under conjugation.
-* `TauCeti.positionGroup`, `TauCeti.mem_positionGroup_iff`,
-  `TauCeti.frameEquiv_mem_positionGroup_iff`: over a ring with involution (`[Ring R] [StarRing R]`),
-  its restriction to `Matrix.unitaryGroupOf J`, the position group, and its covariance under
-  `Matrix.unitaryGroupOf.frameEquiv`.
-* `TauCeti.positionSum`, `TauCeti.lowersFlag_positionSum`, `TauCeti.positionSum_eq`: the
-  superdiagonal flag-lowering sum on `positionGroup J v`, additive when the columns of `v` are
-  linearly independent (`positionSum_one`, `positionSum_mul`, `positionSum_inv`).
-* `TauCeti.IsUnitaryPosition.inducesModFlag`, `TauCeti.IsUnitaryPosition.inducedHom`,
-  `TauCeti.IsUnitaryPosition.exists_inducedHom_eq`,
-  `TauCeti.IsUnitaryPosition.inducedHom_surjective`: the induced surjective homomorphism
-  `positionGroup J v →* Matrix.unitaryGroupOf J'` given by `g ↦ i₀† * g * i₀`.
-* `TauCeti.IsUnitaryPosition.trace_sub_one_eq_trace_inducedHom_sub_one`,
-  `TauCeti.IsStationaryPosition.trace_mul_sub_one_sub_trace_mul_inducedHom_sub_one_eq`: trace
-  and phase identities on `positionGroup J v`.
-* `TauCeti.lowersFlag_conj_fromBlocksInl_sub_one`,
-  `TauCeti.inducesModFlag_conj_fromBlocksInl_sub_one`: `w * fromBlocksInl J D g * w⁻¹ - 1` lowers
-  the flag of `w.toCols₂` with sum `0` and induces `g - 1` on `w.toCols₁`.
+* {forward}`TauCeti.LowersFlag.zero`, {forward}`TauCeti.LowersFlag.neg`,
+  {forward}`TauCeti.LowersFlag.add`: additive closure.
+* {forward}`TauCeti.LowersFlag.mul`, {forward}`TauCeti.LowersFlag.pow`: products and powers
+  $`k \ge 2` have sum $`0`.
+* {forward}`TauCeti.LowersFlag.pow_mul_eq_zero`: $`Y^{d + 1} \cdot v = 0` when $`Y` lowers the flag
+  of $`v`.
+* {forward}`TauCeti.LowersFlag.geom_sum_sub_one`: partial geometric sums
+  $`\sum_{k \in \operatorname{range}(m + 2)} Y^k - 1` lower the flag with sum $`\sigma`.
+* {forward}`TauCeti.LowersFlag.mul_sub_one`, {forward}`TauCeti.LowersFlag.inv_sub_one`: closure
+  under $`g \cdot h - 1` and $`g^{-1} - 1` ($`g : \operatorname{GL}(n, R)`, over a ring $`R`).
+* {forward}`TauCeti.flagLoweringSubgroup`, {forward}`TauCeti.mem_flagLoweringSubgroup_iff`,
+  {forward}`TauCeti.inv_mul_mul_mem_flagLoweringSubgroup_iff`: over a ring $`R`, the subgroup of
+  $`\operatorname{GL}(n, R)` of matrices $`g` with $`g - 1` flag-lowering, and its covariance under
+  conjugation.
+* {forward}`TauCeti.positionGroup`, {forward}`TauCeti.mem_positionGroup_iff`,
+  {forward}`TauCeti.frameEquiv_mem_positionGroup_iff`: over a ring with involution ({name}`Ring` and
+  {name}`StarRing` on $`R`), its restriction to {name}`Matrix.unitaryGroupOf` $`J`, the position
+  group, and its covariance under {name}`Matrix.unitaryGroupOf.frameEquiv`.
+* {forward}`TauCeti.positionSum`, {forward}`TauCeti.lowersFlag_positionSum`,
+  {forward}`TauCeti.positionSum_eq`: the superdiagonal flag-lowering sum on
+  {forward (full := TauCeti.positionGroup)}`positionGroup` $`J` $`v`, additive when the columns of
+  $`v` are linearly independent ({forward (full := TauCeti.positionSum_one)}`positionSum_one`,
+  {forward (full := TauCeti.positionSum_mul)}`positionSum_mul`,
+  {forward (full := TauCeti.positionSum_inv)}`positionSum_inv`).
+* {forward}`TauCeti.IsUnitaryPosition.inducesModFlag`,
+  {forward}`TauCeti.IsUnitaryPosition.inducedHom`,
+  {forward}`TauCeti.IsUnitaryPosition.exists_inducedHom_eq`,
+  {forward}`TauCeti.IsUnitaryPosition.inducedHom_surjective`: the induced surjective homomorphism
+  from {forward (full := TauCeti.positionGroup)}`positionGroup` $`J` $`v` to
+  {name}`Matrix.unitaryGroupOf` $`J'` given by $`g \mapsto i_0^\dagger \cdot g \cdot i_0`.
+* {forward}`TauCeti.IsUnitaryPosition.trace_sub_one_eq_trace_inducedHom_sub_one`,
+  {forward}`TauCeti.IsStationaryPosition.trace_mul_sub_one_sub_trace_mul_inducedHom_sub_one_eq`:
+  trace and phase identities on {forward (full := TauCeti.positionGroup)}`positionGroup` $`J` $`v`.
+* {forward}`TauCeti.lowersFlag_conj_fromBlocksInl_sub_one`,
+  {forward}`TauCeti.inducesModFlag_conj_fromBlocksInl_sub_one`:
+  $`w \cdot \operatorname{fromBlocksInl}(J, D, g) \cdot w^{-1} - 1`
+  lowers the flag of {name}`Matrix.toCols₂` of $`w`
+  with sum $`0` and induces $`g - 1` on {name}`Matrix.toCols₁` of $`w`.
 
 ## References
 
-* H. He, *On the Gan–Gross–Prasad conjecture for `U(p, q)`*, Invent. Math. 209 (2017),
+* H. He, _On the Gan–Gross–Prasad conjecture for $`U(p, q)`_, Invent. Math. 209 (2017),
   837–884.
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): the `LowersFlag` closure lemmas, the
-  Neumann-series inverse proof `TauCeti.LowersFlag.inv_sub_one`, `TauCeti.positionGroup`,
-  `TauCeti.positionSum`, `TauCeti.positionSum_mul`,
-  `TauCeti.IsUnitaryPosition.conjTranspose_mul_mul_sub_one_mul_eq_zero`,
-  `TauCeti.IsUnitaryPosition.inducesModFlag`,
-  `TauCeti.IsUnitaryPosition.formAdjoint_conj_mul`,
-  `TauCeti.IsUnitaryPosition.inducedHom_eq_of_inducesModFlag`,
-  `TauCeti.IsUnitaryPosition.inducedHom`, and
-  `TauCeti.IsUnitaryPosition.exists_inducedHom_eq` are adapted from
-  `New.DiscreteSeries.LowersFlag.inv`, `New.DiscreteSeries.positionGroup`,
-  `New.DiscreteSeries.positionSum`, `New.DiscreteSeries.IsPosition.positionSum_mul`,
-  `New.DiscreteSeries.IsPosition.vec_orthogonal_sub_one_mul`,
-  `New.DiscreteSeries.IsPosition.inducesOn`,
-  `New.DiscreteSeries.IsPosition.formAdjoint_conj_mul`,
-  `New.DiscreteSeries.IsPosition.inducedHom_eq`,
-  `New.DiscreteSeries.IsPosition.inducedHom`, and
-  `New.DiscreteSeries.IsPosition.exists_inducedHom_eq`, generalized to arbitrary fields with
-  involution and arbitrary invertible Hermitian Gram matrices `J`, `J'`, and
-  `TauCeti.lowersFlag_conj_fromBlocksInl_sub_one` and
-  `TauCeti.inducesModFlag_conj_fromBlocksInl_sub_one` are adapted from
-  `lowersFlag_conj_inl_sub_one` and `inducesOn_conj_inl_sub_one`, all in
-  `src/New/Appendix/DiscreteSeries/PositionGroup.lean`.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC): the {name (full := TauCeti.LowersFlag)}`LowersFlag`
+  closure lemmas, the Neumann-series inverse proof {forward}`TauCeti.LowersFlag.inv_sub_one`,
+  {forward}`TauCeti.positionGroup`, {forward}`TauCeti.positionSum`,
+  {forward}`TauCeti.positionSum_mul`,
+  {forward}`TauCeti.IsUnitaryPosition.conjTranspose_mul_mul_sub_one_mul_eq_zero`,
+  {forward}`TauCeti.IsUnitaryPosition.inducesModFlag`,
+  {forward}`TauCeti.IsUnitaryPosition.formAdjoint_conj_mul`,
+  {forward}`TauCeti.IsUnitaryPosition.inducedHom_eq_of_inducesModFlag`,
+  {forward}`TauCeti.IsUnitaryPosition.inducedHom`, and
+  {forward}`TauCeti.IsUnitaryPosition.exists_inducedHom_eq` are adapted from the source's lemma on
+  inverses of flag-lowering matrices, the source's position group, the source's position sum, the
+  source's multiplicativity lemma for the position sum, the source's orthogonality lemma for
+  $`g - 1`, the source's induced-action predicate, the source's multiplicativity lemma for the
+  compression, the source's uniqueness lemma for the induced homomorphism, the source's induced
+  homomorphism, and the source's existence lemma for the induced homomorphism, generalized to
+  arbitrary fields with involution and arbitrary invertible Hermitian Gram matrices $`J`, $`J'`, and
+  {forward}`TauCeti.lowersFlag_conj_fromBlocksInl_sub_one` and
+  {forward}`TauCeti.inducesModFlag_conj_fromBlocksInl_sub_one` are adapted from the source's
+  flag-lowering lemma for block conjugates and the source's induced-action lemma for block
+  conjugates, all in [src/New/Appendix/DiscreteSeries/PositionGroup.lean][PositionGroup].
+
+[PositionGroup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean
 -/
 
 public section
@@ -103,7 +122,7 @@ section Semiring
 
 variable {R : Type*} [Semiring R] {n : Type*} [Fintype n] {d : ℕ} {v : Matrix n (Fin (d + 1)) R}
 
-/-- The zero matrix lowers any flag with sum `0`. -/
+/-- The zero matrix lowers any flag with sum $`0`. -/
 theorem LowersFlag.zero : LowersFlag v 0 0 :=
   lowersFlag_iff.mpr ⟨0, fun _ _ _ ↦ rfl, by simp, by simp⟩
 
@@ -115,7 +134,7 @@ theorem LowersFlag.add {Y₁ Y₂ : Matrix n n R} {σ₁ σ₂ : R} (h₁ : Lowe
   exact lowersFlag_iff.mpr ⟨N₁ + N₂, fun a b hab ↦ by simp [hN₁ a b hab, hN₂ a b hab],
     by rw [Matrix.add_mul, hY₁, hY₂, Matrix.mul_add], by simp [Finset.sum_add_distrib]⟩
 
-/-- The product of two flag-lowering matrices lowers the flag with sum `0`. -/
+/-- The product of two flag-lowering matrices lowers the flag with sum $`0`. -/
 theorem LowersFlag.mul {Y₁ Y₂ : Matrix n n R} {σ₁ σ₂ : R} (h₁ : LowersFlag v Y₁ σ₁)
     (h₂ : LowersFlag v Y₂ σ₂) : LowersFlag v (Y₁ * Y₂) 0 := by
   obtain ⟨N₁, hN₁, hY₁, -⟩ := lowersFlag_iff.mp h₁
@@ -134,14 +153,15 @@ theorem LowersFlag.mul {Y₁ Y₂ : Matrix n n R} {σ₁ σ₂ : R} (h₁ : Lowe
 
 variable [DecidableEq n]
 
-/-- Any power `Y ^ k` (`k ≥ 2`) of a flag-lowering matrix lowers the flag with sum `0`. -/
+/-- Any power $`Y^k` ($`k \ge 2`) of a flag-lowering matrix lowers the flag with sum $`0`. -/
 theorem LowersFlag.pow {Y : Matrix n n R} {σ : R} (h : LowersFlag v Y σ) {k : ℕ}
     (hk : 2 ≤ k) : LowersFlag v (Y ^ k) 0 := by
   induction k, hk using Nat.le_induction with
   | base => simpa [pow_two] using h.mul h
   | succ k _ ih => rw [pow_succ]; exact ih.mul h
 
-/-- If `Y` lowers the flag of `v : Matrix n (Fin (d + 1)) R`, then `Y ^ (d + 1) * v = 0`. -/
+/-- If {lean}`Y` lowers the flag of {lean}`v : Matrix n (Fin (d + 1)) R`, then
+$`Y^{d + 1} \cdot v = 0`. -/
 theorem LowersFlag.pow_mul_eq_zero {Y : Matrix n n R} {σ : R} (h : LowersFlag v Y σ) :
     Y ^ (d + 1) * v = 0 := by
   obtain ⟨N, hN, hYv, -⟩ := lowersFlag_iff.mp h
@@ -169,8 +189,8 @@ theorem LowersFlag.neg {Y : Matrix n n R} {σ : R} (h : LowersFlag v Y σ) :
 
 variable [DecidableEq n]
 
-/-- If `g - 1` and `h - 1` lower the flag with sums `σ₁` and `σ₂`, then `g * h - 1` lowers the
-flag with sum `σ₁ + σ₂`. -/
+/-- If $`g - 1` and $`h - 1` lower the flag with sums {lean}`σ₁` and {lean}`σ₂`, then
+$`g \cdot h - 1` lowers the flag with sum $`\sigma_1 + \sigma_2`. -/
 theorem LowersFlag.mul_sub_one {g h : Matrix n n R} {σ₁ σ₂ : R}
     (hg : LowersFlag v (g - 1) σ₁) (hh : LowersFlag v (h - 1) σ₂) :
     LowersFlag v (g * h - 1) (σ₁ + σ₂) := by
@@ -178,8 +198,8 @@ theorem LowersFlag.mul_sub_one {g h : Matrix n n R} {σ₁ σ₂ : R}
   rw [hmul]
   simpa using (hg.mul hh).add (hg.add hh)
 
-/-- If `Y` lowers the flag with sum `σ`, then the shifted partial geometric sum
-`∑ k ∈ range (m + 2), Y ^ k - 1` also lowers the flag with sum `σ`. -/
+/-- If {lean}`Y` lowers the flag with sum {lean}`σ`, then the shifted partial geometric sum
+{lean}`∑ k ∈ range (m + 2), Y ^ k - 1` also lowers the flag with sum {lean}`σ`. -/
 theorem LowersFlag.geom_sum_sub_one {Y : Matrix n n R} {σ : R} (h : LowersFlag v Y σ) (m : ℕ) :
     LowersFlag v (∑ k ∈ range (m + 2), Y ^ k - 1) σ := by
   induction m with
@@ -188,7 +208,8 @@ theorem LowersFlag.geom_sum_sub_one {Y : Matrix n n R} {σ : R} (h : LowersFlag 
     rw [sum_range_succ, add_sub_right_comm]
     simpa using ih.add (h.pow (by omega))
 
-/-- For `g : GL n R`, if `g - 1` lowers the flag with sum `σ`, then `g⁻¹ - 1` has sum `-σ`. -/
+/-- For {lean}`g : GL n R`, if $`g - 1` lowers the flag with sum {lean}`σ`, then $`g^{-1} - 1` has
+sum $`-\sigma`. -/
 theorem LowersFlag.inv_sub_one {g : GL n R} {σ : R}
     (hg : LowersFlag v ((g : Matrix n n R) - 1) σ) :
     LowersFlag v ((g⁻¹ : GL n R) - 1) (-σ) := by
@@ -208,21 +229,21 @@ theorem LowersFlag.inv_sub_one {g : GL n R} {σ : R}
   obtain ⟨N, hN, hSv, hσ⟩ := lowersFlag_iff.mp hT
   exact lowersFlag_iff.mpr ⟨N, hN, by rw [Matrix.sub_mul, hS, ← Matrix.sub_mul, hSv], hσ⟩
 
-/-- The **flag-lowering subgroup** of `v` in `GL n R`: the invertible matrices `g` such that
-`g - 1` lowers the flag of `v`. -/
+/-- The *flag-lowering subgroup* of {lean}`v` in {lean}`GL n R`: the invertible matrices $`g` such
+that $`g - 1` lowers the flag of {lean}`v`. -/
 def flagLoweringSubgroup (v : Matrix n (Fin (d + 1)) R) : Subgroup (GL n R) where
   carrier := {g | ∃ σ, LowersFlag v ((g : Matrix n n R) - 1) σ}
   one_mem' := ⟨0, by simpa using LowersFlag.zero⟩
   mul_mem' := fun ⟨σ₁, h₁⟩ ⟨σ₂, h₂⟩ ↦ ⟨σ₁ + σ₂, h₁.mul_sub_one h₂⟩
   inv_mem' := fun ⟨σ, h⟩ ↦ ⟨-σ, h.inv_sub_one⟩
 
-/-- Membership in `flagLoweringSubgroup v`. -/
+/-- Membership in {lean}`flagLoweringSubgroup v`. -/
 @[simp] theorem mem_flagLoweringSubgroup_iff {g : GL n R} :
     g ∈ flagLoweringSubgroup v ↔ ∃ σ, LowersFlag v ((g : Matrix n n R) - 1) σ :=
   Iff.rfl
 
-/-- Conjugation `g ↦ y⁻¹ * g * y` by `y : GL n R` carries `flagLoweringSubgroup (y * v)` onto
-`flagLoweringSubgroup v`. -/
+/-- Conjugation $`g \mapsto y^{-1} \cdot g \cdot y` by {lean}`y : GL n R` carries
+{lean}`flagLoweringSubgroup ((y : Matrix n n R) * v)` onto {lean}`flagLoweringSubgroup v`. -/
 @[simp high]
 theorem inv_mul_mul_mem_flagLoweringSubgroup_iff {y g : GL n R} :
     y⁻¹ * g * y ∈ flagLoweringSubgroup v ↔
@@ -243,20 +264,20 @@ theorem inv_mul_mul_mem_flagLoweringSubgroup_iff {y g : GL n R} :
     simpa [← Matrix.mul_assoc] using h)
   simpa [mul_assoc] using h'
 
-/-- The **position group** of `v` in `unitaryGroupOf J`: the subgroup of `J`-unitary matrices `g`
-such that `g - 1` lowers the flag of `v`, i.e. `flagLoweringSubgroup v` restricted to
-`unitaryGroupOf J`. -/
+/-- The *position group* of {lean}`v` in {lean}`unitaryGroupOf J`: the subgroup of {name}`J`-unitary
+matrices $`g` such that $`g - 1` lowers the flag of {lean}`v`, i.e. {lean}`flagLoweringSubgroup v`
+restricted to {lean}`unitaryGroupOf J`. -/
 def positionGroup [StarRing R] (J : Matrix n n R) (v : Matrix n (Fin (d + 1)) R) :
     Subgroup (unitaryGroupOf J) :=
   (flagLoweringSubgroup v).subgroupOf (unitaryGroupOf J)
 
-/-- Membership in `positionGroup J v`. -/
+/-- Membership in {lean}`positionGroup J v`. -/
 @[simp] theorem mem_positionGroup_iff [StarRing R] {J : Matrix n n R} {g : unitaryGroupOf J} :
     g ∈ positionGroup J v ↔ ∃ σ, LowersFlag v (((g : GL n R) : Matrix n n R) - 1) σ := by
   rw [positionGroup, Subgroup.mem_subgroupOf, mem_flagLoweringSubgroup_iff]
 
-/-- `unitaryGroupOf.frameEquiv hy` identifies `positionGroup J₁ (y * v)` with
-`positionGroup J₂ v`. -/
+/-- {lean}`unitaryGroupOf.frameEquiv hy` identifies
+{lean}`positionGroup J₁ ((y : Matrix n n R) * v)` with {lean}`positionGroup J₂ v`. -/
 @[simp high]
 theorem frameEquiv_mem_positionGroup_iff [StarRing R] {J₁ J₂ : Matrix n n R} {y : GL n R}
     (hy : star (y : Matrix n n R) * J₁ * y = J₂) {g : unitaryGroupOf J₁} :
@@ -270,8 +291,9 @@ end Ring
 variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n] {d : ℕ}
   {v : Matrix n (Fin (d + 1)) K}
 
-/-- When `w ∈ U(fromBlocks J 0 0 D)` has second column block `v`, the difference
-`w * fromBlocksInl J D g * w⁻¹ - 1` lowers the flag `v` with sum `0`. -/
+/-- When $`w \in U(\operatorname{fromBlocks}(J, 0, 0, D))` has second column block {lean}`v`, the
+difference $`w \cdot \operatorname{fromBlocksInl}(J, D, g) \cdot w^{-1} - 1` lowers the flag
+{lean}`v` with sum $`0`. -/
 theorem lowersFlag_conj_fromBlocksInl_sub_one [StarRing K] {J : Matrix n n K}
     {D : Matrix (Fin (d + 1)) (Fin (d + 1)) K} {v : Matrix (n ⊕ Fin (d + 1)) (Fin (d + 1)) K}
     {w : unitaryGroupOf (fromBlocks J 0 0 D)}
@@ -286,8 +308,9 @@ theorem lowersFlag_conj_fromBlocksInl_sub_one [StarRing K] {J : Matrix n n K}
     rw [Matrix.mul_zero, ← hw]; exact unitaryGroupOf.conj_fromBlocksInl_sub_one_mul_toCols₂ w g,
     by simp⟩
 
-/-- When `w ∈ U(fromBlocks J 0 0 D)` has first column block `i₀`, the difference
-`w * fromBlocksInl J D g * w⁻¹ - 1` induces `g - 1` on the image of `i₀`. -/
+/-- When $`w \in U(\operatorname{fromBlocks}(J, 0, 0, D))` has first column block {lean}`i₀`, the
+difference $`w \cdot \operatorname{fromBlocksInl}(J, D, g) \cdot w^{-1} - 1` induces $`g - 1` on the
+image of {lean}`i₀`. -/
 theorem inducesModFlag_conj_fromBlocksInl_sub_one [StarRing K] {J : Matrix n n K}
     {D : Matrix (Fin (d + 1)) (Fin (d + 1)) K} {v : Matrix (n ⊕ Fin (d + 1)) (Fin (d + 1)) K}
     {i₀ : Matrix (n ⊕ Fin (d + 1)) n K} {w : unitaryGroupOf (fromBlocks J 0 0 D)}
@@ -307,40 +330,43 @@ section PositionHom
 
 variable [StarRing K] {J : Matrix n n K}
 
-/-- The superdiagonal sum `σ` of `g - 1` for `g` in `positionGroup J v`. When the columns of `v`
-are linearly independent (in particular for a unitary position), this sum is unique and additive
-in `g`. -/
+/-- The superdiagonal sum $`\sigma` of $`g - 1` for {lean}`g` in {lean}`positionGroup J v`. When the
+columns of {lean}`v` are linearly independent (in particular for a unitary position), this sum is
+unique and additive in {lean}`g`. -/
 noncomputable def positionSum (g : positionGroup J v) : K :=
   (mem_positionGroup_iff.mp g.property).choose
 
-/-- For `g ∈ positionGroup J v`, `g - 1` lowers the flag of `v` with sum `positionSum g`. -/
+/-- For $`g \in \operatorname{positionGroup}(J, v)`, $`g - 1` lowers the flag of {lean}`v` with sum
+{lean}`positionSum g`. -/
 theorem lowersFlag_positionSum (g : positionGroup J v) :
     LowersFlag v (((g.val : GL n K) : Matrix n n K) - 1) (positionSum g) :=
   (mem_positionGroup_iff.mp g.property).choose_spec
 
-/-- When the columns of `v` are linearly independent, `positionSum g` is the unique sum `σ` with
-which `g - 1` lowers the flag of `v`. -/
+/-- When the columns of {lean}`v` are linearly independent, {lean}`positionSum g` is the unique sum
+{lean}`σ` with which $`g - 1` lowers the flag of {lean}`v`. -/
 theorem positionSum_eq (hv : LinearIndependent K v.col) {g : positionGroup J v} {σ : K}
     (h : LowersFlag v (((g.val : GL n K) : Matrix n n K) - 1) σ) : positionSum g = σ :=
   (lowersFlag_positionSum g).sum_eq_of_linearIndependent hv h
 
-/-- When the columns of `v` are linearly independent, `positionSum 1 = 0`. -/
+/-- When the columns of {lean}`v` are linearly independent,
+{lean}`positionSum (1 : positionGroup J v) = 0`. -/
 @[simp] theorem positionSum_one (hv : LinearIndependent K v.col) :
     positionSum (1 : positionGroup J v) = 0 :=
   positionSum_eq hv (by simpa using LowersFlag.zero (v := v))
 
-/-- When the columns of `v` are linearly independent, `positionSum` is additive. -/
+/-- When the columns of {lean}`v` are linearly independent, {name}`positionSum` is additive. -/
 @[simp] theorem positionSum_mul (hv : LinearIndependent K v.col) (g₁ g₂ : positionGroup J v) :
     positionSum (g₁ * g₂) = positionSum g₁ + positionSum g₂ :=
   positionSum_eq hv ((lowersFlag_positionSum g₁).mul_sub_one (lowersFlag_positionSum g₂))
 
-/-- When the columns of `v` are linearly independent, `positionSum g⁻¹ = -positionSum g`. -/
+/-- When the columns of {lean}`v` are linearly independent,
+{lean}`positionSum g⁻¹ = -positionSum g`. -/
 @[simp] theorem positionSum_inv (hv : LinearIndependent K v.col) (g : positionGroup J v) :
     positionSum g⁻¹ = -positionSum g :=
   positionSum_eq hv (by simpa using (lowersFlag_positionSum g).inv_sub_one)
 
-/-- For invertible `J` and `g ∈ positionGroup J v`, the form adjoint `g⁻¹ - 1` of `g - 1` lowers
-the flag of `v` with sum `positionSum g⁻¹`. -/
+/-- For invertible {name}`J` and $`g \in \operatorname{positionGroup}(J, v)`, the form adjoint
+$`g^{-1} - 1` of $`g - 1` lowers the flag of {lean}`v` with sum {lean}`positionSum g⁻¹`. -/
 theorem lowersFlag_formAdjoint_sub_one (hJu : IsUnit J.det) (g : positionGroup J v) :
     LowersFlag v (formAdjoint J J (((g.val : GL n K) : Matrix n n K) - 1)) (positionSum g⁻¹) := by
   rw [Matrix.formAdjoint_val_sub_one hJu g.val.property]
@@ -350,8 +376,8 @@ variable {m : Type*} [Fintype m] {J' : Matrix m m K} {i₀ : Matrix n m K}
 
 namespace IsUnitaryPosition
 
-/-- For a unitary position `(v, i₀)` and `g ∈ positionGroup J v`, `(g - 1) * i₀` is `J`-orthogonal
-to all columns of `v`. -/
+/-- For a unitary position $`(v, i_0)` and $`g \in \operatorname{positionGroup}(J, v)`,
+$`(g - 1) \cdot i_0` is {name}`J`-orthogonal to all columns of {lean}`v`. -/
 theorem conjTranspose_mul_mul_sub_one_mul_eq_zero (hP : IsUnitaryPosition J J' d v i₀)
     (hJ : J.IsHermitian) (hJu : IsUnit J.det) (g : positionGroup J v) :
     vᴴ * J * ((((g.val : GL n K) : Matrix n n K) - 1) * i₀) = 0 := by
@@ -377,8 +403,8 @@ variable [DecidableEq m]
 
 namespace IsUnitaryPosition
 
-/-- For every `g ∈ positionGroup J v`, `g - 1` induces `i₀† * g * i₀ - 1` on the image of `i₀`
-modulo `v₁, …, v_d`. -/
+/-- For every $`g \in \operatorname{positionGroup}(J, v)`, $`g - 1` induces
+$`i_0^\dagger \cdot g \cdot i_0 - 1` on the image of {lean}`i₀` modulo $`v_1, \ldots, v_d`. -/
 theorem inducesModFlag (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : IsUnit J'.det) (g : positionGroup J v) :
     InducesModFlag v i₀ (((g.val : GL n K) : Matrix n n K) - 1)
@@ -408,7 +434,8 @@ theorem inducesModFlag (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitia
   ext i j
   simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hlast]
 
-/-- The compression `g ↦ i₀† * g * i₀` is multiplicative on `positionGroup J v`. -/
+/-- The compression $`g \mapsto i_0^\dagger \cdot g \cdot i_0` is multiplicative on
+{lean}`positionGroup J v`. -/
 private theorem formAdjoint_conj_mul (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : IsUnit J'.det) (g₁ g₂ : positionGroup J v) :
     formAdjoint J' J i₀ * (((g₁ * g₂).val : GL n K) : Matrix n n K) * i₀ =
@@ -436,7 +463,8 @@ private theorem formAdjoint_conj_mul (hP : IsUnitaryPosition J J' d v i₀) (hJ 
         rw [hact, Matrix.mul_add, ← Matrix.mul_assoc _ _ C, hzero, Matrix.zero_mul, add_zero,
           ← Matrix.mul_assoc]
 
-/-- For `g ∈ positionGroup J v`, the `J'`-adjoint of `i₀† * g * i₀` is a left inverse of it. -/
+/-- For $`g \in \operatorname{positionGroup}(J, v)`, the {lean}`J'`-adjoint of
+$`i_0^\dagger \cdot g \cdot i_0` is a left inverse of it. -/
 private theorem formAdjoint_formAdjoint_conj_mul_self (hP : IsUnitaryPosition J J' d v i₀)
     (hJ : J.IsHermitian) (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det)
     (g : positionGroup J v) :
@@ -450,8 +478,8 @@ private theorem formAdjoint_formAdjoint_conj_mul_self (hP : IsUnitaryPosition J 
   rw [hadj, ← hP.formAdjoint_conj_mul hJ hJu hJ'u g⁻¹ g]
   simp [hP.formAdjoint_mul_self hJ'u]
 
-/-- The induced group homomorphism `g ↦ i₀† * g * i₀` from `positionGroup J v` to
-`Matrix.unitaryGroupOf J'`. -/
+/-- The induced group homomorphism $`g \mapsto i_0^\dagger \cdot g \cdot i_0` from
+{lean}`positionGroup J v` to {lean}`Matrix.unitaryGroupOf J'`. -/
 noncomputable def inducedHom (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det) :
     positionGroup J v →* unitaryGroupOf J' :=
@@ -462,15 +490,16 @@ noncomputable def inducedHom (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHe
     fun g₁ g₂ ↦ Subtype.ext (Units.ext (by
       simpa [unitaryGroupOf.val_ofMatrix] using hP.formAdjoint_conj_mul hJ hJu hJ'u g₁ g₂))
 
-/-- The underlying matrix of `inducedHom g` is `i₀† * g * i₀`. -/
+/-- The underlying matrix of {lean}`hP.inducedHom hJ hJu hJ' hJ'u g` is
+$`i_0^\dagger \cdot g \cdot i_0`. -/
 @[simp] theorem coe_inducedHom (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det) (g : positionGroup J v) :
     ((hP.inducedHom hJ hJu hJ' hJ'u g : GL m K) : Matrix m m K) =
       formAdjoint J' J i₀ * ((g.val : GL n K) : Matrix n n K) * i₀ :=
   unitaryGroupOf.val_ofMatrix _ _ _
 
-/-- Uniqueness of `inducedHom`: if `g - 1` induces `y - 1` on `i₀` modulo `v₁, …, v_d`, then
-`inducedHom g = y`. -/
+/-- Uniqueness of {name}`inducedHom`: if $`g - 1` induces $`y - 1` on {lean}`i₀` modulo
+$`v_1, \ldots, v_d`, then {lean}`hP.inducedHom hJ hJu hJ' hJ'u g = y`. -/
 theorem inducedHom_eq_of_inducesModFlag (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det) {g : positionGroup J v}
     {y : unitaryGroupOf J'}
@@ -485,8 +514,9 @@ theorem inducedHom_eq_of_inducesModFlag (hP : IsUnitaryPosition J J' d v i₀) (
   refine Subtype.ext (Units.ext ?_)
   simpa [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc, hP.formAdjoint_mul_self hJ'u] using hadj
 
-/-- Surjectivity of `inducedHom`: every `y ∈ unitaryGroupOf J'` is the image of an element
-`g ∈ positionGroup J v` acting by `y` on `i₀` and trivially on its orthogonal complement. -/
+/-- Surjectivity of {name}`inducedHom`: every $`y \in \operatorname{unitaryGroupOf}(J')` is the
+image of an element $`g \in \operatorname{positionGroup}(J, v)` acting by {lean}`y` on {lean}`i₀`
+and trivially on its orthogonal complement. -/
 theorem exists_inducedHom_eq (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det) (y : unitaryGroupOf J') :
     ∃ g : positionGroup J v, hP.inducedHom hJ hJu hJ' hJ'u g = y ∧
@@ -523,13 +553,14 @@ theorem exists_inducedHom_eq (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHe
     Subtype.ext (Units.ext (by simpa [unitaryGroupOf.val_ofMatrix] using hind)),
     by simpa [unitaryGroupOf.val_ofMatrix] using hsub⟩
 
-/-- `inducedHom` is surjective. -/
+/-- {name}`inducedHom` is surjective. -/
 theorem inducedHom_surjective (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det) :
     Function.Surjective (hP.inducedHom hJ hJu hJ' hJ'u) :=
   fun y ↦ (hP.exists_inducedHom_eq hJ hJu hJ' hJ'u y).imp fun _ h ↦ h.1
 
-/-- On `positionGroup J v`, `g - 1` and `inducedHom g - 1` have the same trace. -/
+/-- On {lean}`positionGroup J v`, $`g - 1` and $`\operatorname{inducedHom}(g) - 1` have the same
+trace. -/
 theorem trace_sub_one_eq_trace_inducedHom_sub_one (hP : IsUnitaryPosition J J' d v i₀)
     (hJ : J.IsHermitian) (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det)
     (g : positionGroup J v) :
@@ -543,8 +574,9 @@ end IsUnitaryPosition
 
 namespace IsStationaryPosition
 
-/-- On `positionGroup J v` of a stationary position with `J`-self-adjoint `μ`, the phase difference
-`tr (μ (g - 1)) - tr (μ' (inducedHom g - 1))` equals `positionSum g - star (positionSum g)`. -/
+/-- On {lean}`positionGroup J v` of a stationary position with {name}`J`-self-adjoint {lean}`μ`, the
+phase difference $`tr(\mu(g - 1)) - tr(\mu'(\operatorname{inducedHom}(g) - 1))` equals
+{lean}`positionSum g - star (positionSum g)`. -/
 theorem trace_mul_sub_one_sub_trace_mul_inducedHom_sub_one_eq {X : Type*} {μ : Matrix n n K}
     {μ' : Matrix m m K} {ι : X → n} {ι' : X → m} (hP : IsStationaryPosition J J' μ μ' ι ι' d v i₀)
     (hJ : J.IsHermitian) (hJu : IsUnit J.det) (hJ' : J'.IsHermitian) (hJ'u : IsUnit J'.det)

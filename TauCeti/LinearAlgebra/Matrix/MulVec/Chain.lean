@@ -9,11 +9,14 @@ public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.LinearMap.Comp
 
+set_option doc.verso true
+
 /-!
 # Mapping a chain of matrix–vector products
 
-Using `Matrix.mulVecBilin ℕ ℕ` for the step maps in `LinearMap.compUpTo` gives a chain of
-rectangular matrix–vector products even over non-unital coefficients. Applying a coefficient
+Using {name}`Matrix.mulVecBilin`, with both scalar rings {lean}`ℕ`, for the step maps in
+{name}`LinearMap.compUpTo` gives a chain of rectangular matrix–vector products even over
+non-unital coefficients. Applying a coefficient
 homomorphism commutes with the chain; in particular this lets bounds be proved over the target
 ring when the source has no norm.
 -/

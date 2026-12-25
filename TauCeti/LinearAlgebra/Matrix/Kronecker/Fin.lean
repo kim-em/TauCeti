@@ -9,15 +9,17 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.Logic.Equiv.Fin.ProdFin
 import TauCeti.Logic.Equiv.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Kronecker products with flattened finite indices
 
 Compare differently grouped or ordered Kronecker products with single finite row and column
 indices.
 
-After flattening the row and column pairs via `finProdFinEquiv`, associativity and the unit
+After flattening the row and column pairs via {name}`finProdFinEquiv`, associativity and the unit
 laws reindex along equalities of sizes. Swapping the factors permutes the entries via
-`TauCeti.finMulCommEquiv`.
+{name}`TauCeti.finMulCommEquiv`.
 -/
 
 public section
@@ -26,8 +28,8 @@ open scoped Kronecker
 
 namespace Matrix
 
-/-- The entrywise compatibility law of `Matrix.kroneckerMap_assoc`, transported to finite
-indices through `finProdFinEquiv`. The output types may differ by an equivalence. -/
+/-- The entrywise compatibility law of {name}`Matrix.kroneckerMap_assoc`, transported to finite
+indices through {name}`finProdFinEquiv`. The output types may differ by an equivalence. -/
 theorem reindex_finProdFinEquiv_kroneckerMap_assoc {α β γ δ ξ ω ω' : Type*}
     {m n l m' n' l' : ℕ} (f : α → β → γ) (g : γ → δ → ω) (f' : α → ξ → ω')
     (g' : β → δ → ξ) (A : Matrix (Fin m) (Fin m') α) (B : Matrix (Fin n) (Fin n') β)
@@ -46,7 +48,7 @@ theorem reindex_finProdFinEquiv_kroneckerMap_assoc {α β γ δ ξ ω ω' : Type
   simp only [map_apply, reindex_apply, submatrix_apply, finCongr_symm, finCongr_apply,
     Fin.cast_mul_assoc_symm_finProdFinEquiv, Equiv.symm_apply_apply, kroneckerMap_apply, hφ]
 
-/-- Scalar associativity transports `Matrix.kronecker_assoc'` to flattened finite indices. -/
+/-- Scalar associativity transports {name}`Matrix.kronecker_assoc'` to flattened finite indices. -/
 theorem reindex_finProdFinEquiv_kronecker_assoc {α : Type*} [Semigroup α] {m n l m' n' l' : ℕ}
     (A : Matrix (Fin m) (Fin m') α) (B : Matrix (Fin n) (Fin n') α)
     (C : Matrix (Fin l) (Fin l') α) :
@@ -59,7 +61,7 @@ theorem reindex_finProdFinEquiv_kronecker_assoc {α : Type*} [Semigroup α] {m n
     reindex_finProdFinEquiv_kroneckerMap_assoc (· * ·) (· * ·) (· * ·) (· * ·)
       A B C (Equiv.refl α) mul_assoc
 
-/-- A singleton left factor acts entrywise by fixing its argument in `f`. -/
+/-- A singleton left factor acts entrywise by fixing its argument in {lean}`f`. -/
 theorem reindex_finProdFinEquiv_kroneckerMap_singleton_left {α β γ : Type*}
     {n n' : ℕ} (f : α → β → γ) (U : Matrix (Fin 1) (Fin 1) α) (B : Matrix (Fin n) (Fin n') β) :
     reindex (finCongr (Nat.one_mul n)) (finCongr (Nat.one_mul n'))
@@ -78,7 +80,7 @@ theorem reindex_finProdFinEquiv_one_kronecker {α : Type*} [Mul α] [One α] [Ze
   rw [reindex_finProdFinEquiv_kroneckerMap_singleton_left, one_apply_eq]
   exact Matrix.ext fun i j ↦ h.left_id (B i j)
 
-/-- A singleton right factor acts entrywise by fixing its argument in `f`. -/
+/-- A singleton right factor acts entrywise by fixing its argument in {lean}`f`. -/
 theorem reindex_finProdFinEquiv_kroneckerMap_singleton_right {α β γ : Type*}
     {n n' : ℕ} (f : α → β → γ) (A : Matrix (Fin n) (Fin n') α) (U : Matrix (Fin 1) (Fin 1) β) :
     reindex (finCongr (Nat.mul_one n)) (finCongr (Nat.mul_one n'))

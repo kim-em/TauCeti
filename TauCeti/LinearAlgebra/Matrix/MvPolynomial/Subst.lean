@@ -9,31 +9,40 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Substituting `A * X * B` for the generic matrix
+# Substituting $`A \cdot X \cdot B` for the generic matrix
 
-Let `R` be a commutative semiring and `m`, `n` finite index types. For matrices `A : Matrix m m R`
-and `B : Matrix n n R`, the substitution `f ↦ f (A * X * B)` is an algebra endomorphism of the
-polynomial functions `MvPolynomial (m × n) R` in the entries of an `m × n` matrix. It preserves
-homogeneous components, and composing two substitutions multiplies the outer factors. For a finite
-index type `ι` (the case `m = n = ι`), `GL_ι(R) × GL_ι(R)` acts on `MvPolynomial (ι × ι) R` by
+Let $`R` be a commutative semiring and $`m`, $`n` finite index types. For matrices
+{forward_lean}`(A : Matrix m m R)` and {forward_lean}`(B : Matrix n n R)`, the substitution
+$`f \mapsto f(A \cdot X \cdot B)` is an algebra endomorphism of the polynomial functions
+$`\operatorname{MvPolynomial}(m \times n, R)` in the entries of an $`m \times n` matrix. It
+preserves homogeneous components, and composing two substitutions multiplies the outer factors. For
+a finite index type $`\iota` (the case $`m = n = \iota`),
+$`\operatorname{GL}_{\iota}(R) \times \operatorname{GL}_{\iota}(R)` acts on
+$`\operatorname{MvPolynomial}(\iota \times \iota, R)` by
 
-`((g₁, g₂) • f)(X) = f (g₁⁻¹ * X * g₂)`.
+$`((g_1, g_2) \cdot f)(X) = f(g_1^{-1} \cdot X \cdot g_2)`.
 
 ## Main definitions
 
-* `Matrix.mvPolynomialSubst A B`: the algebra endomorphism `f ↦ f (A * X * B)` of
-  `MvPolynomial (m × n) R`.
-* `TauCeti.mvPolynomialMatrixRep R ι`: the representation of `GL ι R × GL ι R` on
-  `MvPolynomial (ι × ι) R` by `(g₁, g₂) • f = f (g₁⁻¹ * X * g₂)`.
+* {forward}`Matrix.mvPolynomialSubst` $`A` $`B`: the algebra endomorphism
+  $`f \mapsto f(A \cdot X \cdot B)` of $`\operatorname{MvPolynomial}(m \times n, R)`.
+* `TauCeti.mvPolynomialMatrixRep R ι`: the representation of
+  $`\operatorname{GL} \iota R \times \operatorname{GL} \iota R` on
+  $`\operatorname{MvPolynomial}(\iota \times \iota, R)` by
+  $`(g_1, g_2) \cdot f = f(g_1^{-1} \cdot X \cdot g_2)`.
 
 ## Main results
 
-* `Matrix.aeval_mvPolynomialSubst`: evaluating `f (A * X * B)` at `Z` evaluates `f` at
-  `A * Z * B`.
-* `Matrix.mvPolynomialSubst_comp_mvPolynomialSubst`: composition of substitutions.
-* `MvPolynomial.IsHomogeneous.mvPolynomialSubst`: substitution preserves homogeneous components.
+* {forward}`Matrix.aeval_mvPolynomialSubst`: evaluating $`f(A \cdot X \cdot B)` at $`Z` evaluates
+  $`f` at $`A \cdot Z \cdot B`.
+* {forward}`Matrix.mvPolynomialSubst_comp_mvPolynomialSubst`: composition of substitutions.
+* {forward}`MvPolynomial.IsHomogeneous.mvPolynomialSubst`: substitution preserves homogeneous
+  components.
 -/
 
 public section
@@ -44,27 +53,29 @@ namespace Matrix
 
 variable {R m n : Type*} [CommSemiring R] [Fintype m] [Fintype n]
 
-/-- The substitution of `A * X * B` for the generic matrix `X`: the algebra endomorphism of the
-polynomial functions in the entries of an `m × n` matrix sending `f` to `X ↦ f (A * X * B)`. -/
+/-- The substitution of $`A \cdot X \cdot B` for the generic matrix {name}`X`: the algebra
+endomorphism of the polynomial functions in the entries of an $`m \times n` matrix sending $`f` to
+$`X \mapsto f(A \cdot X \cdot B)`. -/
 noncomputable def mvPolynomialSubst (A : Matrix m m R) (B : Matrix n n R) :
     MvPolynomial (m × n) R →ₐ[R] MvPolynomial (m × n) R :=
   aeval fun p ↦ (A.map C * mvPolynomialX m n R * B.map C : Matrix m n (MvPolynomial (m × n) R))
     p.1 p.2
 
-/-- The defining formula of `Matrix.mvPolynomialSubst`. -/
+/-- The defining formula of {name}`Matrix.mvPolynomialSubst`. -/
 theorem mvPolynomialSubst_apply (A : Matrix m m R) (B : Matrix n n R) (f : MvPolynomial (m × n) R) :
     mvPolynomialSubst A B f = aeval (fun p ↦
       (A.map C * mvPolynomialX m n R * B.map C : Matrix m n (MvPolynomial (m × n) R)) p.1 p.2)
         f := (rfl)
 
-/-- Substitution replaces the variable `X (i, j)` by the `(i, j)` entry of `A * X * B`. -/
+/-- Substitution replaces the variable $`X(i, j)` by the $`(i, j)` entry of $`A \cdot X \cdot B`. -/
 @[simp]
 theorem mvPolynomialSubst_X (A : Matrix m m R) (B : Matrix n n R) (p : m × n) :
     mvPolynomialSubst A B (X p) =
       (A.map C * mvPolynomialX m n R * B.map C : Matrix m n (MvPolynomial (m × n) R)) p.1 p.2 :=
   aeval_X _ _
 
-/-- Evaluating `f (A * X * B)` at a matrix `Z` evaluates `f` at `A * Z * B`. -/
+/-- Evaluating $`f(A \cdot X \cdot B)` at a matrix {lean}`Z` evaluates {lean}`f` at
+$`A \cdot Z \cdot B`. -/
 theorem aeval_mvPolynomialSubst {S : Type*} [CommSemiring S] [Algebra R S] (A : Matrix m m R)
     (B : Matrix n n R) (Z : Matrix m n S) (f : MvPolynomial (m × n) R) :
     aeval (fun p ↦ Z p.1 p.2) (mvPolynomialSubst A B f) =
@@ -74,7 +85,7 @@ theorem aeval_mvPolynomialSubst {S : Type*} [CommSemiring S] [Algebra R S] (A : 
   funext p
   simp [Matrix.mul_apply, Finset.sum_mul]
 
-/-- The entries of `A * X * B` are linear forms. -/
+/-- The entries of $`A \cdot X \cdot B` are linear forms. -/
 theorem isHomogeneous_map_mul_mvPolynomialX_mul_map_apply (A : Matrix m m R) (B : Matrix n n R)
     (i : m) (j : n) :
     (A.map C * mvPolynomialX m n R * B.map C : Matrix m n (MvPolynomial (m × n) R)) i j
@@ -84,7 +95,7 @@ theorem isHomogeneous_map_mul_mvPolynomialX_mul_map_apply (A : Matrix m m R) (B 
     simpa using (IsHomogeneous.sum _ _ _ fun l _ ↦
       (isHomogeneous_C_mul_X (A i l) (l, k))).mul (isHomogeneous_C _ (B k j))
 
-/-- Substitution sends the generic matrix `X` to `A * X * B`. -/
+/-- Substitution sends the generic matrix {name}`X` to $`A \cdot X \cdot B`. -/
 @[simp]
 theorem mvPolynomialX_map_mvPolynomialSubst (A : Matrix m m R) (B : Matrix n n R) :
     (mvPolynomialX m n R).map (mvPolynomialSubst A B) =
@@ -92,7 +103,7 @@ theorem mvPolynomialX_map_mvPolynomialSubst (A : Matrix m m R) (B : Matrix n n R
   ext i j
   simp only [map_apply, mvPolynomialX_apply, mvPolynomialSubst_X]
 
-/-- Substituting `1 * X * 1` is the identity. -/
+/-- Substituting $`1 \cdot X \cdot 1` is the identity. -/
 @[simp]
 theorem mvPolynomialSubst_one_one [DecidableEq m] [DecidableEq n] :
     mvPolynomialSubst (1 : Matrix m m R) (1 : Matrix n n R) =
@@ -102,13 +113,14 @@ theorem mvPolynomialSubst_one_one [DecidableEq m] [DecidableEq n] :
     Matrix.one_mul, Matrix.mul_one]
   simp
 
-/-- Applying `mvPolynomialSubst A B` entrywise fixes any constant matrix `M.map C`. -/
+/-- Applying {lean}`mvPolynomialSubst A B` entrywise fixes any constant matrix {lean}`M.map C`. -/
 theorem map_map_C_mvPolynomialSubst {k l : Type*} (A : Matrix m m R) (B : Matrix n n R)
     (M : Matrix k l R) :
     (M.map (C (σ := m × n))).map (mvPolynomialSubst A B) = M.map C :=
   Matrix.ext fun _ _ ↦ by simp
 
-/-- Substituting `A' * X * B'` and then `A * X * B` substitutes `A' * A * X * B * B'`. -/
+/-- Substituting $`A' \cdot X \cdot B'` and then $`A \cdot X \cdot B` substitutes
+$`A' \cdot A \cdot X \cdot B \cdot B'`. -/
 theorem mvPolynomialSubst_comp_mvPolynomialSubst (A : Matrix m m R) (B : Matrix n n R)
     (A' : Matrix m m R) (B' : Matrix n n R) :
     (mvPolynomialSubst A B).comp (mvPolynomialSubst A' B') =
@@ -133,8 +145,8 @@ open Matrix
 
 variable {R m n : Type*} [CommSemiring R] [Fintype m] [Fintype n]
 
-/-- Substitution of `A * X * B` for the generic matrix preserves homogeneous polynomials and
-their degree. -/
+/-- Substitution of $`A \cdot X \cdot B` for the generic matrix preserves homogeneous polynomials
+and their degree. -/
 theorem mvPolynomialSubst {f : MvPolynomial (m × n) R} {d : ℕ} (hf : f.IsHomogeneous d)
     (A : Matrix m m R) (B : Matrix n n R) : (mvPolynomialSubst A B f).IsHomogeneous d := by
   rw [mvPolynomialSubst_apply]
@@ -149,8 +161,8 @@ open Matrix
 
 variable (R ι : Type*) [CommSemiring R] [Fintype ι] [DecidableEq ι]
 
-/-- The representation of `GL ι R × GL ι R` on the polynomial functions in the entries of an
-`ι × ι` matrix by `((g₁, g₂) • f)(X) = f (g₁⁻¹ * X * g₂)`. -/
+/-- The representation of {lean}`GL ι R × GL ι R` on the polynomial functions in the entries of an
+$`\iota \times \iota` matrix by $`((g_1, g_2) \cdot f)(X) = f(g_1^{-1} \cdot X \cdot g_2)`. -/
 noncomputable def mvPolynomialMatrixRep :
     Representation R (GL ι R × GL ι R) (MvPolynomial (ι × ι) R) where
   toFun g := (mvPolynomialSubst (g.1⁻¹ : GL ι R) (g.2 : Matrix ι ι R)).toLinearMap
@@ -162,7 +174,7 @@ noncomputable def mvPolynomialMatrixRep :
 
 variable {R ι}
 
-/-- The defining formula of `TauCeti.mvPolynomialMatrixRep`. -/
+/-- The defining formula of {name}`TauCeti.mvPolynomialMatrixRep`. -/
 theorem mvPolynomialMatrixRep_apply (g : GL ι R × GL ι R) (f : MvPolynomial (ι × ι) R) :
     mvPolynomialMatrixRep R ι g f =
       mvPolynomialSubst (g.1⁻¹ : GL ι R) (g.2 : Matrix ι ι R) f := (rfl)
@@ -174,7 +186,8 @@ theorem mvPolynomialMatrixRep_apply_mul (g : GL ι R × GL ι R) (f f' : MvPolyn
       mvPolynomialMatrixRep R ι g f * mvPolynomialMatrixRep R ι g f' := by
   simp only [mvPolynomialMatrixRep_apply, map_mul]
 
-/-- Evaluating `(g₁, g₂) • f` at a matrix `Z` evaluates `f` at `g₁⁻¹ * Z * g₂`. -/
+/-- Evaluating $`(g_1, g_2) \cdot f` at a matrix {lean}`Z` evaluates {lean}`f` at
+$`g_1^{-1} \cdot Z \cdot g_2`. -/
 theorem eval_mvPolynomialMatrixRep (g : GL ι R × GL ι R) (f : MvPolynomial (ι × ι) R)
     (Z : Matrix ι ι R) :
     eval (fun p ↦ Z p.1 p.2) (mvPolynomialMatrixRep R ι g f) =

@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.RatioCover
 
+set_option doc.verso true
+
 /-!
 # Coordinate-ratio covers from collisions of determinant monomials
 
@@ -17,8 +19,8 @@ monomials have equal `q`-th powers, the points lie in boundedly many loci with a
 two coordinates. Within each locus one coordinate is then determined by the others.
 
 This is the intersection step of the determinant method for small points, as in
-W. M. Schmidt, *Heights of points on subvarieties of G_m^n*, Theorem 4, and the determinant
-construction of E. Bombieri and U. Zannier, *Algebraic points on subvarieties of G_m^n*,
+W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 4, and the determinant
+construction of E. Bombieri and U. Zannier, _Algebraic points on subvarieties of $`\mathbb{G}_m^n`_,
 Theorem 1.
 
 ## Main results
@@ -37,9 +39,9 @@ namespace Matrix
 
 variable {ι M : Type*} [Fintype ι] [DecidableEq ι] [CommMonoid M]
 
-/-- If two distinct support monomials of the generic determinant have equal `q`-th powers at
-`x`, then the `q`-th powers of the permutation products of `x` do not determine the
-permutation. -/
+/-- If two distinct support monomials of the generic determinant have equal {lean}`q`-th powers at
+{lean}`x`, then the {lean}`q`-th powers of the permutation products of {lean}`x` do not determine
+the permutation. -/
 theorem not_injective_perm_prod_pow_of_det_support_collision (x : ι → ι → M) {q : ℕ}
     {a b : (ι × ι) →₀ ℕ} (ha : a ∈ (mvPolynomialX ι ι ℤ).det.support)
     (hb : b ∈ (mvPolynomialX ι ι ℤ).det.support) (hab : a ≠ b)
@@ -61,9 +63,9 @@ namespace Set
 
 variable {ι K : Type*} [CommRing K] [IsDomain K]
 
-/-- Suppose that for any square matrix of rows from `S`, two distinct support monomials of
-the generic determinant have equal `q`-th powers at that matrix. Then `S` is covered by
-at most `(n!)² q` loci in which one coordinate is a constant multiple of another, where `n` is
+/-- Suppose that for any square matrix of rows from {lean}`S`, two distinct support monomials of
+the generic determinant have equal {lean}`q`-th powers at that matrix. Then {lean}`S` is covered by
+at most $`(n!)^2 q` loci in which one coordinate is a constant multiple of another, where $`n` is
 the number of coordinates. -/
 theorem exists_finset_coordinate_eq_mul_cover_of_det_support_collision [Fintype ι]
     [DecidableEq ι] (S : Set (ι → Kˣ)) {q : ℕ} (hq : 0 < q)

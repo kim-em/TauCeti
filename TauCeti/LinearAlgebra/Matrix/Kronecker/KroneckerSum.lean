@@ -14,34 +14,40 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.TensorProduct.Matrix
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.LinearAlgebra.Eigenspace.Triangularization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a Kronecker sum
 
-The Kronecker sum of square matrices `A` and `B` is `A ⊗ₖ 1 + 1 ⊗ₖ B`; it is the matrix of
-`f ⊗ id + id ⊗ g` when `A` and `B` are the matrices of `f` and `g`, and the adjacency matrix of a
-box (Cartesian) product of graphs is the Kronecker sum of the adjacency matrices of the factors.
+The Kronecker sum of square matrices $`A` and $`B` is $`A \otimes_k 1 + 1 \otimes_k B`; it is the
+matrix of $`f \otimes id + id \otimes g` when $`A` and $`B` are the matrices of $`f` and $`g`, and
+the adjacency matrix of a box (Cartesian) product of graphs is the Kronecker sum of the adjacency
+matrices of the factors.
 
-If `A` and `B` are upper triangular, so is their Kronecker sum for the lexicographic order on
-pairs of indices, with diagonal the sums `A i i + B j j`. Over a field where the characteristic
-polynomials of `A` and `B` split, Schur triangularization
-(`LinearMap.exists_basis_toMatrix_isUpperTriangular`) reduces to this case: the characteristic
-polynomial of the Kronecker sum is `∏ (X - (α + β))`, the product running over all pairs of a
-root `α` of that of `A` and a root `β` of that of `B`, counted with multiplicity. This is the
-additive counterpart of `Matrix.charpoly_kronecker_of_splits`, and the proof follows it.
+If $`A` and $`B` are upper triangular, so is their Kronecker sum for the lexicographic order on
+pairs of indices, with diagonal the sums $`A(i, i) + B(j, j)`. Over a field where the characteristic
+polynomials of $`A` and $`B` split, Schur triangularization
+({name}`LinearMap.exists_basis_toMatrix_isUpperTriangular`) reduces to this case: the characteristic
+polynomial of the Kronecker sum is $`\prod (X - (\alpha + \beta))`, the product running over all
+pairs of a root $`\alpha` of that of $`A` and a root $`\beta` of that of $`B`, counted with
+multiplicity. This is the additive counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Kronecker.Charpoly")}`Matrix.charpoly_kronecker_of_splits`,
+and the proof follows it.
 
 ## Main results
 
-* `Matrix.charpoly_kronecker_one_add_one_kronecker_of_isUpperTriangular`: the characteristic
-  polynomial of the Kronecker sum `A ⊗ₖ 1 + 1 ⊗ₖ B` of two upper triangular matrices is the
-  product of the `X - (A i i + B j j)`.
-* `Matrix.charpoly_kronecker_one_add_one_kronecker_of_splits`: if the characteristic polynomials
-  of `A` and `B` split, that of `A ⊗ₖ 1 + 1 ⊗ₖ B` is the product of the `X - (α + β)` over pairs
-  of roots.
+* {forward}`Matrix.charpoly_kronecker_one_add_one_kronecker_of_isUpperTriangular`: the
+  characteristic polynomial of the Kronecker sum $`A \otimes_k 1 + 1 \otimes_k B` of two upper
+  triangular matrices is the product of the $`X - (A(i, i) + B(j, j))`.
+* {forward}`Matrix.charpoly_kronecker_one_add_one_kronecker_of_splits`: if the characteristic
+  polynomials of $`A` and $`B` split, that of $`A \otimes_k 1 + 1 \otimes_k B` is the product of the
+  $`X - (\alpha + \beta)` over pairs of roots.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press (1991),
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press (1991),
   Theorem 4.4.5.
 -/
 
@@ -55,8 +61,8 @@ namespace Matrix
 variable {R : Type*} [CommRing R] {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m]
   [DecidableEq n]
 
-/-- The characteristic polynomial of the Kronecker sum `A ⊗ₖ 1 + 1 ⊗ₖ B` of two upper triangular
-matrices is the product of the `X - C (A i i + B j j)` over its diagonal entries. -/
+/-- The characteristic polynomial of the Kronecker sum {lean}`A ⊗ₖ 1 + 1 ⊗ₖ B` of two upper
+triangular matrices is the product of the $`X - C(A(i, i) + B(j, j))` over its diagonal entries. -/
 theorem charpoly_kronecker_one_add_one_kronecker_of_isUpperTriangular [LinearOrder m]
     [LinearOrder n] {A : Matrix m m R} {B : Matrix n n R} (hA : A.IsUpperTriangular)
     (hB : B.IsUpperTriangular) :
@@ -68,10 +74,11 @@ theorem charpoly_kronecker_one_add_one_kronecker_of_isUpperTriangular [LinearOrd
   refine Fintype.prod_equiv toLex.symm _ _ fun x ↦ ?_
   simp [Matrix.add_apply]
 
-/-- **The characteristic polynomial of a Kronecker sum.** Over a field where the characteristic
-polynomials of `A` and `B` split, the characteristic polynomial of `A ⊗ₖ 1 + 1 ⊗ₖ B` is the
-product of the `X - C (α + β)` over all pairs of a root `α` of that of `A` and a root `β` of that
-of `B`, counted with multiplicity. -/
+/-- *The characteristic polynomial of a Kronecker sum.* Over a field where the characteristic
+polynomials of {lean}`A` and {lean}`B` split, the characteristic polynomial of
+{lean}`A ⊗ₖ 1 + 1 ⊗ₖ B` is the product of the $`X - C (\alpha + \beta)` over all pairs of a root
+$`\alpha` of that of {lean}`A` and a root $`\beta` of that of {lean}`B`, counted with multiplicity.
+-/
 theorem charpoly_kronecker_one_add_one_kronecker_of_splits {K : Type*} [Field K]
     {A : Matrix m m K} {B : Matrix n n K} (hA : A.charpoly.Splits) (hB : B.charpoly.Splits) :
     (A ⊗ₖ (1 : Matrix n n K) + (1 : Matrix m m K) ⊗ₖ B).charpoly =

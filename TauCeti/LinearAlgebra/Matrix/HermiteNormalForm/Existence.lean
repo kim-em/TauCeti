@@ -13,71 +13,83 @@ import Mathlib.LinearAlgebra.Projection
 import TauCeti.Algebra.Module.Submodule.Int
 import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Unique
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the Hermite normal form
 
-Every sublattice `L` of `ℤ^m` is the column lattice of exactly one matrix in (column-style, upper)
-Hermite normal form, the *Hermite basis* of `L`; it has `finrank ℤ L` columns. It is the canonical
-basis with which sublattices of `ℤ^m`, such as ideals of a number field in a fixed integral basis,
-are recorded and compared.
+Every sublattice $`L` of $`\mathbb{Z}^m` is the column lattice of exactly one matrix in
+(column-style, upper) Hermite normal form, the _Hermite basis_ of $`L`; it has
+$`\operatorname{finrank}(\mathbb{Z}, L)` columns. It is the canonical basis with which sublattices
+of $`\mathbb{Z}^m`, such as ideals of a number field in a fixed integral basis, are recorded and
+compared.
 
-Every integer matrix `A` with `m` rows and `n` columns has a Hermite decomposition: there are
-`k ≤ n`, an `m × k` matrix `H` in Hermite normal form and `U ∈ GL_n(ℤ)` with `A * U = [H | 0]`.
-Here `H` is the Hermite basis of the column lattice of `A`, which we also call the Hermite basis of
-`A`, and `k` is the rank of `A`.
+Every integer matrix $`A` with $`m` rows and $`n` columns has a Hermite decomposition: there are
+$`k \le n`, an $`m \times k` matrix $`H` in Hermite normal form and
+$`U \in \operatorname{GL}_n(\mathbb{Z})` with $`A \cdot U = [H \mid 0]`. Here $`H` is the Hermite
+basis of the column lattice of $`A`, which we also call the Hermite basis of $`A`, and $`k` is the
+rank of $`A`.
 
 ## Main definitions
 
-* `Submodule.hermiteBasis L`: the unique matrix in Hermite normal form whose column lattice is the
-  sublattice `L` of `ℤ^m`; it has `finrank ℤ L` columns.
-* `Matrix.hermiteBasis A`: the Hermite basis of the column lattice of `A`; it has `A.rank`
+* {forward_lean}`Submodule.hermiteBasis L`: the unique matrix in Hermite normal form whose column
+  lattice is the sublattice $`L` of $`\mathbb{Z}^m`; it has $`\operatorname{finrank}(\mathbb{Z}, L)`
   columns.
+* {forward_lean}`Matrix.hermiteBasis A`: the Hermite basis of the column lattice of $`A`; it has
+  {name}`Matrix.rank` of $`A` columns.
 
 ## Main results
 
-* `Matrix.exists_isHermiteNormalForm_range_mulVecLin_eq`: every sublattice of `ℤ^m` is the column
-  lattice of a matrix in Hermite normal form.
-* `Matrix.existsUnique_isHermiteNormalForm_range_mulVecLin_eq`: every sublattice of `ℤ^m` is the
-  column lattice of exactly one matrix in Hermite normal form, with a uniquely determined number of
-  columns.
-* `Submodule.hermiteBasis_eq_iff`, `Submodule.sigma_mk_hermiteBasis_eq_iff`: a matrix is the
-  Hermite basis of `L` if and only if it is in Hermite normal form with column lattice `L`.
-* `Submodule.mem_iff_hermite`: a vector lies in `L` if and only if it has unique coordinates in the
-  Hermite basis of `L`.
-* `Submodule.sigma_mk_hermiteBasis_inj`: sublattices are determined by their Hermite bases.
-* `Matrix.IsHermiteNormalForm.exists_isHermiteDecomposition`: if `H` is in Hermite normal form and
-  has the column lattice of `A`, then `A * U = [H | 0]` for some `U ∈ GL_n(ℤ)`.
-* `Matrix.exists_isHermiteDecomposition`: every integer matrix has a Hermite decomposition.
-* `Matrix.isHermiteNormalForm_hermiteBasis`, `Matrix.range_mulVecLin_hermiteBasis`,
-  `Matrix.exists_isHermiteDecomposition_hermiteBasis`: the Hermite basis of `A` is in Hermite
-  normal form, has the column lattice of `A`, and is the Hermite matrix of a decomposition of `A`.
-* `Matrix.mem_range_iff_hermite`: a vector lies in the column lattice of `A` if and only if it has
-  unique coordinates in the Hermite basis of `A`.
-* `Matrix.IsHermiteNormalForm.sigma_mk_hermiteBasis_eq`: every matrix in Hermite normal form with
-  the column lattice of `A` is the Hermite basis of `A`;
-  `Matrix.IsHermiteNormalForm.hermiteBasis_eq` is the version for matrices with `A.rank` columns.
-* `Matrix.hermiteBasis_eq_of_range_eq`, `Matrix.sigma_mk_hermiteBasis_eq_iff`: matrices have the
-  same Hermite basis if and only if they have the same column lattice.
+* {forward}`Matrix.exists_isHermiteNormalForm_range_mulVecLin_eq`: every sublattice of
+  $`\mathbb{Z}^m` is the column lattice of a matrix in Hermite normal form.
+* {forward}`Matrix.existsUnique_isHermiteNormalForm_range_mulVecLin_eq`: every sublattice of
+  $`\mathbb{Z}^m` is the column lattice of exactly one matrix in Hermite normal form, with a
+  uniquely determined number of columns.
+* {forward}`Submodule.hermiteBasis_eq_iff`, {forward}`Submodule.sigma_mk_hermiteBasis_eq_iff`: a
+  matrix is the Hermite basis of $`L` if and only if it is in Hermite normal form with column
+  lattice $`L`.
+* {forward}`Submodule.mem_iff_hermite`: a vector lies in $`L` if and only if it has unique
+  coordinates in the Hermite basis of $`L`.
+* {forward}`Submodule.sigma_mk_hermiteBasis_inj`: sublattices are determined by their Hermite bases.
+* {forward}`Matrix.IsHermiteNormalForm.exists_isHermiteDecomposition`: if $`H` is in Hermite normal
+  form and has the column lattice of $`A`, then $`A \cdot U = [H \mid 0]` for some
+  $`U \in \operatorname{GL}_n(\mathbb{Z})`.
+* {forward}`Matrix.exists_isHermiteDecomposition`: every integer matrix has a Hermite decomposition.
+* {forward}`Matrix.isHermiteNormalForm_hermiteBasis`,
+  {forward}`Matrix.range_mulVecLin_hermiteBasis`,
+  {forward}`Matrix.exists_isHermiteDecomposition_hermiteBasis`: the Hermite basis of $`A` is in
+  Hermite normal form, has the column lattice of $`A`, and is the Hermite matrix of a decomposition
+  of $`A`.
+* {forward}`Matrix.mem_range_iff_hermite`: a vector lies in the column lattice of $`A` if and only
+  if it has unique coordinates in the Hermite basis of $`A`.
+* {forward}`Matrix.IsHermiteNormalForm.sigma_mk_hermiteBasis_eq`: every matrix in Hermite normal
+  form with the column lattice of $`A` is the Hermite basis of $`A`;
+  {forward}`Matrix.IsHermiteNormalForm.hermiteBasis_eq` is the version for matrices with
+  {name}`Matrix.rank` of $`A` columns.
+* {forward}`Matrix.hermiteBasis_eq_of_range_eq`, {forward}`Matrix.sigma_mk_hermiteBasis_eq_iff`:
+  matrices have the same Hermite basis if and only if they have the same column lattice.
 
 ## Implementation notes
 
-We first show that every sublattice `L` of `ℤ^m` is the column lattice of a matrix in
-Hermite normal form, by induction on `m`. Deleting the top coordinate maps `L` onto a sublattice of
-`ℤ^(m-1)`, which has a Hermite basis `H'` by induction; lift the columns of `H'` to `L`. The
-vectors of `L` supported on the top coordinate are the multiples of `d • e₀` for some `d ≥ 0`. If
-`d = 0`, the lifts are a Hermite basis of `L`. Otherwise `d • e₀` is a new first column, with pivot
-in the top row, and the top entries of the lifts are reduced modulo `d`. The transformation `U`
-is then assembled from a basis of `ℤ^n` consisting of lifts of the columns of `H` along `A`
-followed by a basis of the kernel of `A`, which is free since `ℤ` is a principal ideal domain.
+We first show that every sublattice $`L` of $`\mathbb{Z}^m` is the column lattice of a matrix in
+Hermite normal form, by induction on $`m`. Deleting the top coordinate maps $`L` onto a sublattice
+of $`\mathbb{Z}^{m-1}`, which has a Hermite basis $`H'` by induction; lift the columns of $`H'` to
+$`L`. The vectors of $`L` supported on the top coordinate are the multiples of $`d \cdot e_0` for
+some $`d \ge 0`. If $`d = 0`, the lifts are a Hermite basis of $`L`. Otherwise $`d \cdot e_0` is a
+new first column, with pivot in the top row, and the top entries of the lifts are reduced modulo
+$`d`. The transformation $`U` is then assembled from a basis of $`\mathbb{Z}^n` consisting of lifts
+of the columns of $`H` along $`A` followed by a basis of the kernel of $`A`, which is free since
+$`\mathbb{Z}` is a principal ideal domain.
 
 ## References
 
-* Daniele Micciancio, *CSE 206A: Lattice Algorithms and Applications*, lecture 1, Theorem 8, and
+* Daniele Micciancio, _CSE 206A: Lattice Algorithms and Applications_, lecture 1, Theorem 8, and
   lecture 4 (Basic algorithms), Definition 1: every lattice has a basis in Hermite normal form.
-* Karim Belabas, *Topics in computational algebraic number theory*, J. Théor. Nombres Bordeaux 16
-  (2004), Section 5.3.1: every sublattice of `ℤ^m` has a unique basis in Hermite normal form, the
-  canonical representation of ideals in a fixed integral basis.
+* Karim Belabas, _Topics in computational algebraic number theory_, J. Théor. Nombres Bordeaux 16
+  (2004), Section 5.3.1: every sublattice of $`\mathbb{Z}^m` has a unique basis in Hermite normal
+  form, the canonical representation of ideals in a fixed integral basis.
 -/
 
 public section
@@ -86,11 +98,12 @@ namespace Matrix
 
 variable {m n k : ℕ}
 
-/-- Let `L` be a sublattice of `ℤ^(m+1)` whose vectors agree below the top row with vectors of the
-column lattice of `H'`, a matrix in Hermite normal form with pivot rows `p`, and let `v j ∈ L` lift
-the columns of `H'`. If the vectors of `L` supported on the top row are the multiples of `d • e₀`
-with `d > 0`, then `d • e₀` followed by the lifts, with top entries reduced modulo `d`, is a
-Hermite basis of `L`. -/
+/-- Let {lean}`L` be a sublattice of $`\mathbb{Z}^{m+1}` whose vectors agree below the top row with
+vectors of the column lattice of {lean}`H'`, a matrix in Hermite normal form with pivot rows
+{lean}`p`, and let $`v j \in L` lift the columns of {lean}`H'`. If the vectors of {lean}`L`
+supported on the top row are the multiples of $`d \cdot e_0` with $`d > 0`, then $`d \cdot e_0`
+followed by the lifts, with top entries reduced modulo {lean}`d`, is a Hermite basis of {lean}`L`.
+-/
 private theorem exists_isHermiteNormalForm_of_pos {L : Submodule ℤ (Fin (m + 1) → ℤ)}
     {H' : Matrix (Fin m) (Fin k) ℤ} {p : Fin k → Fin m} (hp : H'.IsHermitePivotedBy p)
     (htail : ∀ x ∈ L, ∃ c, ∀ i, (H' *ᵥ c) i = x i.succ)
@@ -126,8 +139,8 @@ private theorem exists_isHermiteNormalForm_of_pos {L : Submodule ℤ (Fin (m + 1
     | zero => simp [C, mul_comm, Function.swap]
     | succ i => simp [C, Function.swap]
 
-/-- **Existence of Hermite bases.** Every sublattice `L` of `ℤ^m` is the column lattice of a
-matrix in Hermite normal form. -/
+/-- *Existence of Hermite bases.* Every sublattice {lean}`L` of $`\mathbb{Z}^m` is the column
+lattice of a matrix in Hermite normal form. -/
 theorem exists_isHermiteNormalForm_range_mulVecLin_eq :
     ∀ {m : ℕ} (L : Submodule ℤ (Fin m → ℤ)), ∃ k, ∃ H : Matrix (Fin m) (Fin k) ℤ,
       H.IsHermiteNormalForm ∧ LinearMap.range H.mulVecLin = L
@@ -163,9 +176,10 @@ theorem exists_isHermiteNormalForm_range_mulVecLin_eq :
         simp
     · exact ⟨k + 1, exists_isHermiteNormalForm_of_pos hp htail hvL hv hd₀ hd⟩
 
-/-- **Every sublattice of `ℤ^m` has a unique Hermite basis.** For every sublattice `L` of `ℤ^m`
-there is exactly one pair `⟨k, H⟩` of a number `k` and a matrix `H` with `m` rows and `k` columns
-in Hermite normal form whose column lattice is `L`. -/
+/-- *Every sublattice of $`\mathbb{Z}^m` has a unique Hermite basis.* For every sublattice {lean}`L`
+of $`\mathbb{Z}^m` there is exactly one pair $`\langle k, H\rangle` of a number $`k` and a matrix
+$`H` with {lean}`m` rows and $`k` columns in Hermite normal form whose column lattice is {lean}`L`.
+-/
 theorem existsUnique_isHermiteNormalForm_range_mulVecLin_eq (L : Submodule ℤ (Fin m → ℤ)) :
     ∃! H : Σ k, Matrix (Fin m) (Fin k) ℤ,
       H.2.IsHermiteNormalForm ∧ LinearMap.range H.2.mulVecLin = L := by
@@ -173,7 +187,8 @@ theorem existsUnique_isHermiteNormalForm_range_mulVecLin_eq (L : Submodule ℤ (
   exact ⟨⟨k, H⟩, ⟨hH, hHL⟩, fun H' hH' ↦
     hH'.1.sigma_mk_eq_of_range_mulVecLin_eq hH (hH'.2.trans hHL.symm)⟩
 
-/-- Some matrix in Hermite normal form with `finrank ℤ L` columns has column lattice `L`. -/
+/-- Some matrix in Hermite normal form with $`\operatorname{finrank}(\mathbb{Z}, L)` columns has
+column lattice {lean}`L`. -/
 private theorem exists_isHermiteNormalForm_finrank (L : Submodule ℤ (Fin m → ℤ)) :
     ∃ H : Matrix (Fin m) (Fin (Module.finrank ℤ L)) ℤ,
       H.IsHermiteNormalForm ∧ LinearMap.range H.mulVecLin = L := by
@@ -195,34 +210,34 @@ open Matrix
 
 variable {m k : ℕ} (L : Submodule ℤ (Fin m → ℤ)) {L' : Submodule ℤ (Fin m → ℤ)}
 
-/-- The *Hermite basis* of a sublattice `L` of `ℤ^m`: the unique matrix in Hermite normal form
-whose column lattice is `L`, see `Submodule.hermiteBasis_eq_iff`. It has `finrank ℤ L` columns,
-which form a basis of `L`. -/
+/-- The _Hermite basis_ of a sublattice {lean}`L` of $`\mathbb{Z}^m`: the unique matrix in Hermite
+normal form whose column lattice is {lean}`L`, see {forward}`Submodule.hermiteBasis_eq_iff`. It has
+$`\operatorname{finrank}(\mathbb{Z}, L)` columns, which form a basis of {lean}`L`. -/
 noncomputable def hermiteBasis : Matrix (Fin m) (Fin (Module.finrank ℤ L)) ℤ :=
   (exists_isHermiteNormalForm_finrank L).choose
 
-/-- The Hermite basis of `L` is in Hermite normal form. -/
+/-- The Hermite basis of {lean}`L` is in Hermite normal form. -/
 @[simp]
 theorem isHermiteNormalForm_hermiteBasis : L.hermiteBasis.IsHermiteNormalForm :=
   (exists_isHermiteNormalForm_finrank L).choose_spec.1
 
-/-- The column lattice of the Hermite basis of `L` is `L`. -/
+/-- The column lattice of the Hermite basis of {lean}`L` is {lean}`L`. -/
 @[simp]
 theorem range_mulVecLin_hermiteBasis : LinearMap.range L.hermiteBasis.mulVecLin = L :=
   (exists_isHermiteNormalForm_finrank L).choose_spec.2
 
 variable {L}
 
-/-- A vector lies in `L` if and only if it is an integer combination of the columns of the Hermite
-basis of `L`, with unique coefficients. -/
+/-- A vector lies in {lean}`L` if and only if it is an integer combination of the columns of the
+Hermite basis of {lean}`L`, with unique coefficients. -/
 theorem mem_iff_hermite {x : Fin m → ℤ} : x ∈ L ↔ ∃! c, L.hermiteBasis *ᵥ c = x := by
   conv_lhs => rw [← L.range_mulVecLin_hermiteBasis]
   exact (mulVec_injective_iff.mpr
     L.isHermiteNormalForm_hermiteBasis.linearIndependent_cols).mem_range_iff_existsUnique
 
-/-- **Characterisation of the Hermite basis.** A matrix `H` with `k` columns is, together with
-`k`, the Hermite basis of `L` if and only if it is in Hermite normal form with column lattice
-`L`. -/
+/-- *Characterisation of the Hermite basis.* A matrix {lean}`H` with {lean}`k` columns is, together
+with {lean}`k`, the Hermite basis of {lean}`L` if and only if it is in Hermite normal form with
+column lattice {lean}`L`. -/
 theorem sigma_mk_hermiteBasis_eq_iff {H : Matrix (Fin m) (Fin k) ℤ} :
     (⟨_, L.hermiteBasis⟩ : Σ k, Matrix (Fin m) (Fin k) ℤ) = ⟨k, H⟩ ↔
       H.IsHermiteNormalForm ∧ LinearMap.range H.mulVecLin = L := by
@@ -233,14 +248,15 @@ theorem sigma_mk_hermiteBasis_eq_iff {H : Matrix (Fin m) (Fin k) ℤ} :
   obtain rfl := eq_of_heq h
   exact ⟨L.isHermiteNormalForm_hermiteBasis, L.range_mulVecLin_hermiteBasis⟩
 
-/-- **Characterisation of the Hermite basis.** A matrix with `finrank ℤ L` columns is the Hermite
-basis of `L` if and only if it is in Hermite normal form with column lattice `L`. -/
+/-- *Characterisation of the Hermite basis.* A matrix with $`\operatorname{finrank}(\mathbb{Z}, L)`
+columns is the Hermite basis of {lean}`L` if and only if it is in Hermite normal form with column
+lattice {lean}`L`. -/
 theorem hermiteBasis_eq_iff {H : Matrix (Fin m) (Fin (Module.finrank ℤ L)) ℤ} :
     L.hermiteBasis = H ↔ H.IsHermiteNormalForm ∧ LinearMap.range H.mulVecLin = L := by
   rw [← sigma_mk_hermiteBasis_eq_iff, Sigma.mk.inj_iff]
   simp
 
-/-- Sublattices of `ℤ^m` are determined by their Hermite bases. -/
+/-- Sublattices of $`\mathbb{Z}^m` are determined by their Hermite bases. -/
 theorem sigma_mk_hermiteBasis_inj :
     (⟨_, L.hermiteBasis⟩ : Σ k, Matrix (Fin m) (Fin k) ℤ) = ⟨_, L'.hermiteBasis⟩ ↔ L = L' := by
   rw [sigma_mk_hermiteBasis_eq_iff]
@@ -254,7 +270,7 @@ theorem sigma_mk_hermiteBasis_bot :
     ext x
     simp⟩
 
-/-- The full lattice `ℤ^m` has the identity matrix as its Hermite basis. -/
+/-- The full lattice $`\mathbb{Z}^m` has the identity matrix as its Hermite basis. -/
 @[simp]
 theorem sigma_mk_hermiteBasis_top :
     (⟨_, (⊤ : Submodule ℤ (Fin m → ℤ)).hermiteBasis⟩ : Σ k, Matrix (Fin m) (Fin k) ℤ) = ⟨m, 1⟩ :=
@@ -268,8 +284,9 @@ variable {m n k : ℕ}
 
 /-! ### Hermite decompositions -/
 
-/-- If the column lattice of `A` is that of a matrix `H` in Hermite normal form, then `A` has a
-Hermite decomposition `A * U = [H | 0]` with Hermite matrix `H` and `U ∈ GL_n(ℤ)`. -/
+/-- If the column lattice of {lean}`A` is that of a matrix {lean}`H` in Hermite normal form, then
+{lean}`A` has a Hermite decomposition $`A \cdot U = [H \mid 0]` with Hermite matrix {lean}`H` and
+$`U \in \operatorname{GL}_n(\mathbb{Z})`. -/
 theorem IsHermiteNormalForm.exists_isHermiteDecomposition {A : Matrix (Fin m) (Fin n) ℤ}
     {H : Matrix (Fin m) (Fin k) ℤ} (hH : H.IsHermiteNormalForm)
     (hAH : LinearMap.range A.mulVecLin = LinearMap.range H.mulVecLin) :
@@ -324,8 +341,9 @@ theorem IsHermiteNormalForm.exists_isHermiteDecomposition {A : Matrix (Fin m) (F
   · have hker : A *ᵥ (b a : Fin n → ℤ) = 0 := LinearMap.mem_ker.mp (b a).property
     simp [b', b₀, e, hker, hermitePad_apply]
 
-/-- **Existence of the Hermite normal form.** Every integer matrix `A` has a Hermite
-decomposition: `A * U = [H | 0]` for some matrix `H` in Hermite normal form and `U ∈ GL_n(ℤ)`. -/
+/-- *Existence of the Hermite normal form.* Every integer matrix {lean}`A` has a Hermite
+decomposition: $`A \cdot U = [H \mid 0]` for some matrix $`H` in Hermite normal form and
+$`U \in \operatorname{GL}_n(\mathbb{Z})`. -/
 theorem exists_isHermiteDecomposition (A : Matrix (Fin m) (Fin n) ℤ) :
     ∃ k, ∃ (H : Matrix (Fin m) (Fin k) ℤ) (U : GL (Fin n) ℤ), IsHermiteDecomposition A H U ↑U⁻¹ :=
   let ⟨k, H, hH, hHA⟩ := exists_isHermiteNormalForm_range_mulVecLin_eq (LinearMap.range A.mulVecLin)
@@ -333,9 +351,10 @@ theorem exists_isHermiteDecomposition (A : Matrix (Fin m) (Fin n) ℤ) :
 
 /-! ### The Hermite basis of an integer matrix -/
 
-/-- The *Hermite basis* of an integer matrix `A`: the unique matrix in Hermite normal form whose
-column lattice is that of `A`, see `Matrix.IsHermiteNormalForm.sigma_mk_hermiteBasis_eq`. It is the
-Hermite basis `Submodule.hermiteBasis` of the column lattice of `A`, and has `A.rank` columns,
+/-- The _Hermite basis_ of an integer matrix {lean}`A`: the unique matrix in Hermite normal form
+whose column lattice is that of {lean}`A`, see
+{forward}`Matrix.IsHermiteNormalForm.sigma_mk_hermiteBasis_eq`. It is the Hermite basis
+{name}`Submodule.hermiteBasis` of the column lattice of {lean}`A`, and has {lean}`A.rank` columns,
 which is by definition the rank of that lattice. -/
 noncomputable def hermiteBasis (A : Matrix (Fin m) (Fin n) ℤ) : Matrix (Fin m) (Fin A.rank) ℤ :=
   (finrank_range_mulVecLin A).rec (motive := fun k _ ↦ Matrix (Fin m) (Fin k) ℤ)
@@ -348,7 +367,8 @@ private theorem rec_matrix_cols {k k' : ℕ} (h : k = k') (H : Matrix (Fin m) (F
   subst h
   exact hP
 
-/-- Transport a property of the Hermite basis of the column lattice of `A` to `A.hermiteBasis`. -/
+/-- Transport a property of the Hermite basis of the column lattice of {lean}`A` to
+{lean}`A.hermiteBasis`. -/
 private theorem hermiteBasis_rec (A : Matrix (Fin m) (Fin n) ℤ)
     (P : ∀ k, Matrix (Fin m) (Fin k) ℤ → Prop)
     (hP : P _ (LinearMap.range A.mulVecLin).hermiteBasis) : P A.rank A.hermiteBasis :=
@@ -356,35 +376,35 @@ private theorem hermiteBasis_rec (A : Matrix (Fin m) (Fin n) ℤ)
 
 variable {A : Matrix (Fin m) (Fin n) ℤ}
 
-/-- The Hermite basis of `A` is in Hermite normal form. -/
+/-- The Hermite basis of {lean}`A` is in Hermite normal form. -/
 @[simp]
 theorem isHermiteNormalForm_hermiteBasis (A : Matrix (Fin m) (Fin n) ℤ) :
     A.hermiteBasis.IsHermiteNormalForm :=
   hermiteBasis_rec A (fun _ H ↦ H.IsHermiteNormalForm)
     (LinearMap.range A.mulVecLin).isHermiteNormalForm_hermiteBasis
 
-/-- The column lattice of the Hermite basis of `A` is that of `A`. -/
+/-- The column lattice of the Hermite basis of {lean}`A` is that of {lean}`A`. -/
 @[simp]
 theorem range_mulVecLin_hermiteBasis (A : Matrix (Fin m) (Fin n) ℤ) :
     LinearMap.range A.hermiteBasis.mulVecLin = LinearMap.range A.mulVecLin :=
   hermiteBasis_rec A (fun _ H ↦ LinearMap.range H.mulVecLin = LinearMap.range A.mulVecLin)
     (LinearMap.range A.mulVecLin).range_mulVecLin_hermiteBasis
 
-/-- The Hermite basis of `A` is the Hermite matrix of a Hermite decomposition of `A`. -/
+/-- The Hermite basis of {lean}`A` is the Hermite matrix of a Hermite decomposition of {lean}`A`. -/
 theorem exists_isHermiteDecomposition_hermiteBasis (A : Matrix (Fin m) (Fin n) ℤ) :
     ∃ U : GL (Fin n) ℤ, IsHermiteDecomposition A A.hermiteBasis U ↑U⁻¹ :=
   (isHermiteNormalForm_hermiteBasis A).exists_isHermiteDecomposition
     (range_mulVecLin_hermiteBasis A).symm
 
-/-- A vector lies in the column lattice of `A` if and only if it is an integer combination of the
-columns of the Hermite basis of `A`, with unique coefficients. -/
+/-- A vector lies in the column lattice of {lean}`A` if and only if it is an integer combination of
+the columns of the Hermite basis of {lean}`A`, with unique coefficients. -/
 theorem mem_range_iff_hermite {x : Fin m → ℤ} :
     x ∈ LinearMap.range A.mulVecLin ↔ ∃! c, A.hermiteBasis *ᵥ c = x :=
   hermiteBasis_rec A (fun _ H ↦ x ∈ LinearMap.range A.mulVecLin ↔ ∃! c, H *ᵥ c = x)
     Submodule.mem_iff_hermite
 
-/-- **Uniqueness of the Hermite basis.** Every matrix in Hermite normal form with the column
-lattice of `A` is the Hermite basis of `A`, with the same number of columns. -/
+/-- *Uniqueness of the Hermite basis.* Every matrix in Hermite normal form with the column
+lattice of {lean}`A` is the Hermite basis of {lean}`A`, with the same number of columns. -/
 theorem IsHermiteNormalForm.sigma_mk_hermiteBasis_eq {H : Matrix (Fin m) (Fin k) ℤ}
     (hH : H.IsHermiteNormalForm)
     (hAH : LinearMap.range A.mulVecLin = LinearMap.range H.mulVecLin) :
@@ -392,8 +412,8 @@ theorem IsHermiteNormalForm.sigma_mk_hermiteBasis_eq {H : Matrix (Fin m) (Fin k)
   (isHermiteNormalForm_hermiteBasis A).sigma_mk_eq_of_range_mulVecLin_eq hH
     ((range_mulVecLin_hermiteBasis A).trans hAH)
 
-/-- **Uniqueness of the Hermite basis.** A matrix with `A.rank` columns in Hermite normal form with
-the column lattice of `A` is the Hermite basis of `A`. -/
+/-- *Uniqueness of the Hermite basis.* A matrix with {lean}`A.rank` columns in Hermite normal form
+with the column lattice of {lean}`A` is the Hermite basis of {lean}`A`. -/
 theorem IsHermiteNormalForm.hermiteBasis_eq {H : Matrix (Fin m) (Fin A.rank) ℤ}
     (hH : H.IsHermiteNormalForm)
     (hAH : LinearMap.range A.mulVecLin = LinearMap.range H.mulVecLin) :

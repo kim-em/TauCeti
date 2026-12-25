@@ -8,55 +8,62 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metzler matrices and Q-matrices
 
-A square matrix `B` is **Metzler** (`Matrix.IsMetzler`) when its off-diagonal entries are
-nonnegative; nothing is required of the diagonal. A **Q-matrix** (`Matrix.IsQMatrix`) is a Metzler
-matrix whose rows sum to zero. A Q-matrix is the matrix of jump rates of a continuous-time Markov
-chain on a finite set of states: the entry `Q i j`, `i ≠ j`, is the rate of jumps from `i` to `j`,
-and the diagonal entry `Q i i` is minus the total rate of leaving `i`.
+A square matrix $`B` is *Metzler* ({forward}`Matrix.IsMetzler`) when its off-diagonal entries are
+nonnegative; nothing is required of the diagonal. A *Q-matrix* ({forward}`Matrix.IsQMatrix`) is a
+Metzler matrix whose rows sum to zero. A Q-matrix is the matrix of jump rates of a continuous-time
+Markov chain on a finite set of states: the entry $`Q(i, j)`, $`i \ne j`, is the rate of jumps from
+$`i` to $`j`, and the diagonal entry $`Q(i, i)` is minus the total rate of leaving $`i`.
 
 On finitely many states, the Metzler matrices are exactly the matrices that become entrywise
 nonnegative after a large enough multiple of the identity is added to them
-(`Matrix.isMetzler_iff_exists_add_smul_one_nonneg`).
-This is what makes the exponential `exp (t • B)` of a Metzler matrix entrywise nonnegative for
-`t ≥ 0`, and, for a Q-matrix, a stochastic matrix; see
-`TauCeti/Analysis/Matrix/Exponential/Metzler.lean`.
+({forward}`Matrix.isMetzler_iff_exists_add_smul_one_nonneg`).
+This is what makes the exponential $`\exp (t \cdot B)` of a Metzler matrix entrywise nonnegative for
+$`t \ge 0`, and, for a Q-matrix, a stochastic matrix; see
+{module -checked}`TauCeti.Analysis.Matrix.Exponential.Metzler`.
 
-The **uniformized matrix** `Matrix.uniformized Q r = 1 + r⁻¹ • Q` at a rate `r > 0` is
-row-stochastic exactly when `Q` is a Q-matrix whose total jump rates `-Q i i` are at most `r`
-(`Matrix.uniformized_mem_rowStochastic_iff`). It is the transition matrix of the discrete chain
-that jumps at the rings of a clock of rate `r`; for `t ≥ 0`, the exponential `exp (t • Q)` is the
-average of its powers under the Poisson law of mean `r t`, see
-`TauCeti/Analysis/Matrix/Exponential/Uniformization.lean`.
+The *uniformized matrix*
+{forward_lean (ns := Matrix)}`Matrix.uniformized (Q : Matrix (Fin 2) (Fin 2) ℚ) r = 1 + r⁻¹ • Q` at
+a rate $`r > 0` is row-stochastic exactly when $`Q` is a Q-matrix whose total jump rates $`-Q(i, i)`
+are at most $`r` ({forward}`Matrix.uniformized_mem_rowStochastic_iff`). It is the transition matrix
+of the discrete chain that jumps at the rings of a clock of rate $`r`; for $`t \ge 0`, the
+exponential $`\exp (t \cdot Q)` is the average of its powers under the Poisson law of mean $`r t`,
+see {module -checked}`TauCeti.Analysis.Matrix.Exponential.Uniformization`.
 
 ## Main definitions
 
-* `Matrix.IsMetzler`: every off-diagonal entry is nonnegative.
-* `Matrix.IsQMatrix`: a Metzler matrix whose rows sum to zero.
-* `Matrix.uniformized`: the matrix `1 + r⁻¹ • Q`.
+* {forward}`Matrix.IsMetzler`: every off-diagonal entry is nonnegative.
+* {forward}`Matrix.IsQMatrix`: a Metzler matrix whose rows sum to zero.
+* {forward}`Matrix.uniformized`: the matrix $`1 + r^{-1} \cdot Q`.
 
 ## Main results
 
-* `Matrix.isMetzler_iff_exists_add_smul_one_nonneg`: on a finite index type, a matrix over a
-  linearly ordered ring is Metzler if and only if `B + c • 1` is entrywise nonnegative for some
-  `c`.
-* `Matrix.IsQMatrix.apply_self_eq_neg_sum`, `Matrix.IsQMatrix.apply_self_nonpos`: the diagonal
-  entry of a Q-matrix is minus the sum of the off-diagonal entries of its row, hence nonpositive.
-* `Matrix.isQMatrix_iff_isMetzler_and_mulVec_one_eq_zero`: a matrix is a Q-matrix if and only if
-  it is Metzler and kills the all-ones column vector.
-* `Matrix.IsQMatrix.eq_zero`: on at most one state, the only Q-matrix is the zero matrix.
-* `Matrix.uniformized_mem_rowStochastic_iff`: for `r > 0`, the uniformized matrix `1 + r⁻¹ • Q` is
-  row-stochastic if and only if `Q` is a Q-matrix with `-Q i i ≤ r` for every `i`.
-* `Matrix.vecMul_uniformized_eq_self_iff`: for `r ≠ 0`, the row vectors fixed by the uniformized
-  matrix are those with `v ᵥ* Q = 0`.
+* {forward}`Matrix.isMetzler_iff_exists_add_smul_one_nonneg`: on a finite index type, a matrix over
+  a linearly ordered ring is Metzler if and only if $`B + c \cdot 1` is entrywise nonnegative for
+  some $`c`.
+* {forward}`Matrix.IsQMatrix.apply_self_eq_neg_sum`, {forward}`Matrix.IsQMatrix.apply_self_nonpos`:
+  the diagonal entry of a Q-matrix is minus the sum of the off-diagonal entries of its row, hence
+  nonpositive.
+* {forward}`Matrix.isQMatrix_iff_isMetzler_and_mulVec_one_eq_zero`: a matrix is a Q-matrix if and
+  only if it is Metzler and kills the all-ones column vector.
+* {forward}`Matrix.IsQMatrix.eq_zero`: on at most one state, the only Q-matrix is the zero matrix.
+* {forward}`Matrix.uniformized_mem_rowStochastic_iff`: for $`r > 0`, the uniformized matrix
+  $`1 + r^{-1} \cdot Q` is row-stochastic if and only if $`Q` is a Q-matrix with $`-Q i i \le r` for
+  every $`i`.
+* {forward}`Matrix.vecMul_uniformized_eq_self_iff`: for $`r \ne 0`, the row vectors fixed by the
+  uniformized matrix are those with
+  {forward_lean (ns := Matrix)}`(v : Fin 2 → ℚ) ᵥ* (Q : Matrix (Fin 2) (Fin 2) ℚ) = 0`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Section 2.1, for Q-matrices.
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, American
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Section 2.1, for Q-matrices.
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, American
   Mathematical Society, 2017, Section 20.1, p. 281, for the uniformized matrix of a Q-matrix.
 -/
 
@@ -72,7 +79,7 @@ section IsMetzler
 
 variable [Zero R] [LE R]
 
-/-- A square matrix is **Metzler** when every off-diagonal entry is nonnegative. The diagonal
+/-- A square matrix is *Metzler* when every off-diagonal entry is nonnegative. The diagonal
 entries are unconstrained. -/
 def IsMetzler (B : Matrix n n R) : Prop :=
   ∀ ⦃i j⦄, i ≠ j → 0 ≤ B i j
@@ -158,7 +165,7 @@ section IsQMatrix
 
 variable [Fintype n]
 
-/-- A **Q-matrix** (a rate matrix, or generator, of a continuous-time Markov chain on finitely
+/-- A *Q-matrix* (a rate matrix, or generator, of a continuous-time Markov chain on finitely
 many states) is a Metzler matrix whose rows sum to zero. -/
 structure IsQMatrix [AddCommMonoid R] [LE R] (Q : Matrix n n R) : Prop where
   /-- The off-diagonal entries of a Q-matrix, the jump rates, are nonnegative. -/
@@ -249,11 +256,11 @@ section DivisionRing
 
 variable [DivisionRing R] {Q : Matrix n n R} {r : R} {i j : n}
 
-/-- The **uniformized matrix** `1 + r⁻¹ • Q` of a square matrix `Q` at a rate `r`. When `Q` is a
-Q-matrix and `r > 0` bounds every total jump rate `-Q i i`, it is the stochastic matrix of the
-discrete chain that jumps at the rings of a clock of rate `r`
-(`Matrix.uniformized_mem_rowStochastic_iff`). For `r = 0` it is the identity matrix, since
-`0⁻¹ = 0`. -/
+/-- The *uniformized matrix* $`1 + r^{-1} \cdot Q` of a square matrix {lean}`Q` at a rate {lean}`r`.
+When {lean}`Q` is a Q-matrix and $`r > 0` bounds every total jump rate $`-Q(i, i)`, it is the
+stochastic matrix of the discrete chain that jumps at the rings of a clock of rate {lean}`r`
+({forward}`Matrix.uniformized_mem_rowStochastic_iff`). For $`r = 0` it is the identity matrix, since
+$`0^{-1} = 0`. -/
 def uniformized (Q : Matrix n n R) (r : R) : Matrix n n R :=
   1 + r⁻¹ • Q
 
@@ -278,25 +285,26 @@ theorem uniformized_apply_of_ne (Q : Matrix n n R) (r : R) (hij : i ≠ j) :
 theorem uniformized_zero_left (r : R) : (0 : Matrix n n R).uniformized r = 1 := by
   rw [uniformized_def, smul_zero, add_zero]
 
-/-- At the rate `r = 0` the uniformized matrix is the identity, because `0⁻¹ = 0`. -/
+/-- At the rate $`r = 0` the uniformized matrix is the identity, because $`0^{-1} = 0`. -/
 @[simp]
 theorem uniformized_zero_right (Q : Matrix n n R) : Q.uniformized 0 = 1 := by
   simp [uniformized_def]
 
-/-- For a nonzero rate `r`, the matrix `Q` is recovered from its uniformized matrix as
-`r • (K - 1)`. -/
+/-- For a nonzero rate {lean}`r`, the matrix {lean}`Q` is recovered from its uniformized matrix as
+$`r \cdot (K - 1)`. -/
 theorem smul_uniformized_sub_one (hr : r ≠ 0) : r • (Q.uniformized r - 1) = Q := by
   rw [uniformized_def, add_sub_cancel_left, smul_smul, mul_inv_cancel₀ hr, one_smul]
 
-/-- At the rate `1`, the matrix `A - 1` uniformizes to `A`. -/
+/-- At the rate $`1`, the matrix $`A - 1` uniformizes to {lean}`A`. -/
 @[simp]
 theorem uniformized_sub_one_one (A : Matrix n n R) : (A - 1).uniformized 1 = A := by
   rw [uniformized_def, inv_one, one_smul, add_sub_cancel]
 
 end DivisionRing
 
-/-- **The uniformized matrix is stochastic.** For a rate `r > 0`, the matrix `1 + r⁻¹ • Q` is
-row-stochastic if and only if `Q` is a Q-matrix whose total jump rates `-Q i i` are at most `r`. -/
+/-- *The uniformized matrix is stochastic.* For a rate $`r > 0`, the matrix $`1 + r^{-1} \cdot Q` is
+row-stochastic if and only if {lean}`Q` is a Q-matrix whose total jump rates $`-Q(i, i)` are at most
+{lean}`r`. -/
 theorem uniformized_mem_rowStochastic_iff [Fintype n] [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] {Q : Matrix n n R} {r : R} (hr : 0 < r) :
     Q.uniformized r ∈ rowStochastic R n ↔ Q.IsQMatrix ∧ ∀ i, -Q i i ≤ r := by
@@ -319,8 +327,9 @@ theorem uniformized_mem_rowStochastic_iff [Fintype n] [Field R] [LinearOrder R]
   · exact (hdiag i).mpr (hd i)
   · exact (hoff hij).mpr (hM hij)
 
-/-- **Stationary vectors of the uniformized matrix.** For a nonzero rate `r`, a row vector `v` is
-fixed by the uniformized matrix `1 + r⁻¹ • Q` if and only if `v ᵥ* Q = 0`. -/
+/-- *Stationary vectors of the uniformized matrix.* For a nonzero rate {lean}`r`, a row vector
+{lean}`v` is fixed by the uniformized matrix $`1 + r^{-1} \cdot Q` if and only if
+{lean}`v ᵥ* Q = 0`. -/
 theorem vecMul_uniformized_eq_self_iff [Fintype n] [Field R] {Q : Matrix n n R} {r : R}
     (hr : r ≠ 0) {v : n → R} : v ᵥ* Q.uniformized r = v ↔ v ᵥ* Q = 0 := by
   rw [uniformized_def, vecMul_add, vecMul_one, add_eq_left]

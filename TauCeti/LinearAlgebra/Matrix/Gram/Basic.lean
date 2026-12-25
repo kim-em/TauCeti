@@ -13,32 +13,37 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram forms, matrix reflection and Gram determinants
 
 This file records the basic symmetry and quadratic-form preservation identities for the bilinear
 and quadratic forms attached to a symmetric matrix, and the basic facts about the Gram
-determinant `det (A * Aᵀ)` of the rows of a matrix `A`.
+determinant $`\det (A \cdot A^T)` of the rows of a matrix $`A`.
 
 ## Main results
 
-* `TauCeti.vecMul_dotProduct_comm`: the bilinear form `(v, w) ↦ (v ᵥ* M) ⬝ᵥ w` of a symmetric matrix
-  `M` is symmetric.
-* `TauCeti.reflect_vecMul_dotProduct_self`: reflection in a vector of norm two preserves the value
-  `(v ᵥ* M) ⬝ᵥ v` of the form at every vector.
-* `TauCeti.reflect_dotProduct_self`: reflection in a vector of norm two preserves the squared
-  length `v ⬝ᵥ v` for the standard dot product.
-* `Matrix.mul_transpose_self_mul_mul_transpose_self_eq_of_mul_eq`: a factorization of
-  `Uᵀ * L` gives a factorization of `U * Uᵀ * (L * Lᵀ)` over any non-unital semiring.
-* `Matrix.det_mul_transpose_mul_left`: the Gram determinant of `B * A` is `det B ^ 2` times that
-  of `A`.
-* `Matrix.det_mul_transpose_ne_zero_iff`: over a linearly ordered commutative ring, the Gram
-  determinant `det (A * Aᵀ)` is nonzero exactly when the rows of `A` are linearly independent.
-* `Matrix.det_one_add_mul_transpose_ne_zero` shows that `1 + A Aᵀ` has nonzero determinant over a
-  linearly ordered commutative ring.
-* `Matrix.transpose_mul_self_eq_card_smul_one_of_isEmpty`: with no rows or no columns,
-  `Aᵀ * A = (card m) • 1`.
+* {forward}`TauCeti.vecMul_dotProduct_comm`: the bilinear form $`(v, w) \mapsto (v M) \cdot w` of a
+  symmetric matrix $`M` is symmetric.
+* {forward}`TauCeti.reflect_vecMul_dotProduct_self`: reflection in a vector of norm two preserves
+  the value $`(v M) \cdot v` of the form at every vector.
+* {forward}`TauCeti.reflect_dotProduct_self`: reflection in a vector of norm two preserves the
+  squared length $`v \cdot v` for the standard dot product.
+* {forward}`Matrix.mul_transpose_self_mul_mul_transpose_self_eq_of_mul_eq`: a factorization of
+  $`U^T \cdot L` gives a factorization of $`U \cdot U^T \cdot (L \cdot L^T)` over any non-unital
+  semiring.
+* {forward}`Matrix.det_mul_transpose_mul_left`: the Gram determinant of $`B \cdot A` is $`\det B^2`
+  times that of $`A`.
+* {forward}`Matrix.det_mul_transpose_ne_zero_iff`: over a linearly ordered commutative ring, the
+  Gram determinant $`\det (A \cdot A^T)` is nonzero exactly when the rows of $`A` are linearly
+  independent.
+* {forward}`Matrix.det_one_add_mul_transpose_ne_zero` shows that $`1 + A A^T` has nonzero
+  determinant over a linearly ordered commutative ring.
+* {forward}`Matrix.transpose_mul_self_eq_card_smul_one_of_isEmpty`: with no rows or no columns,
+  $`A^T \cdot A = (\operatorname{card} m) \cdot 1`.
 -/
 
 public section
@@ -57,10 +62,11 @@ theorem vecMul_dotProduct_comm {R : Type*} [NonUnitalCommSemiring R] {M : Matrix
 
 variable {R : Type*} [CommRing R] {M : Matrix n n R}
 
-/-- **Reflection in a vector of norm two preserves the value of the quadratic form.** For a
-symmetric matrix `M` and a vector `u` with `(u ᵥ* M) ⬝ᵥ u = 2`, reflection in `u` preserves the
-value `(v ᵥ* M) ⬝ᵥ v` of the form at every vector `v`. This is what makes a family of norm-two
-vectors stable under its own reflections once the family exhausts the norm-two vectors. -/
+/-- *Reflection in a vector of norm two preserves the value of the quadratic form.* For a symmetric
+matrix {lean}`M` and a vector {lean}`u` with {lean}`(u ᵥ* M) ⬝ᵥ u = 2`, reflection in {lean}`u`
+preserves the value {lean}`(v ᵥ* M) ⬝ᵥ v` of the form at every vector {lean}`v`. This is what makes
+a family of norm-two vectors stable under its own reflections once the family exhausts the norm-two
+vectors. -/
 theorem reflect_vecMul_dotProduct_self (hM : M.IsSymm) {u : n → R} (hu : (u ᵥ* M) ⬝ᵥ u = 2)
     (v : n → R) :
     ((v - ((v ᵥ* M) ⬝ᵥ u) • u) ᵥ* M) ⬝ᵥ (v - ((v ᵥ* M) ⬝ᵥ u) • u) = (v ᵥ* M) ⬝ᵥ v := by
@@ -68,9 +74,10 @@ theorem reflect_vecMul_dotProduct_self (hM : M.IsSymm) {u : n → R} (hu : (u �
     dotProduct_smul, smul_eq_mul, hu, vecMul_dotProduct_comm hM u v]
   ring
 
-/-- **Reflection in a vector of norm two preserves the squared length.** For a vector `u` with
-`u ⬝ᵥ u = 2`, reflection in `u` preserves the standard dot product `v ⬝ᵥ v` of every vector `v`;
-this is `TauCeti.reflect_vecMul_dotProduct_self` for the identity matrix. -/
+/-- *Reflection in a vector of norm two preserves the squared length.* For a vector {lean}`u` with
+{lean}`u ⬝ᵥ u = 2`, reflection in {lean}`u` preserves the standard dot product {lean}`v ⬝ᵥ v` of
+every vector {lean}`v`; this is {name}`TauCeti.reflect_vecMul_dotProduct_self` for the identity
+matrix. -/
 theorem reflect_dotProduct_self {u : n → R} (hu : u ⬝ᵥ u = 2) (v : n → R) :
     (v - (v ⬝ᵥ u) • u) ⬝ᵥ (v - (v ⬝ᵥ u) • u) = v ⬝ᵥ v := by
   simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul, hu,
@@ -81,7 +88,7 @@ end TauCeti
 
 namespace Matrix
 
-/-- A factorization of `Uᵀ * L` gives one of the product of the two Gram matrices.
+/-- A factorization of $`U^T \cdot L` gives one of the product of the two Gram matrices.
 The middle factor need not be diagonal or even square. -/
 theorem mul_transpose_self_mul_mul_transpose_self_eq_of_mul_eq
     {S n u v r s : Type*} [NonUnitalSemiring S]
@@ -94,14 +101,15 @@ theorem mul_transpose_self_mul_mul_transpose_self_eq_of_mul_eq
 
 variable {m n R : Type*} [Fintype m] [DecidableEq m] [Fintype n]
 
-/-- The Gram determinant of the rows of `B * A` is `det B ^ 2` times that of `A`. -/
+/-- The Gram determinant of the rows of $`B \cdot A` is {lean}`det B ^ 2` times that of {lean}`A`.
+-/
 theorem det_mul_transpose_mul_left [CommRing R] (B : Matrix m m R) (A : Matrix m n R) :
     (B * A * (B * A)ᵀ).det = B.det ^ 2 * (A * Aᵀ).det := by
   rw [transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc A, det_mul, det_mul, det_transpose]
   ring
 
-/-- Over a linearly ordered commutative ring, the Gram determinant `det (A * Aᵀ)` of the rows of
-`A` is nonzero exactly when the rows are linearly independent. -/
+/-- Over a linearly ordered commutative ring, the Gram determinant {lean}`det (A * Aᵀ)` of the rows
+of {lean}`A` is nonzero exactly when the rows are linearly independent. -/
 theorem det_mul_transpose_ne_zero_iff [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {A : Matrix m n R} : (A * Aᵀ).det ≠ 0 ↔ LinearIndependent R A.row := by
   have key (v : m → R) : v ᵥ* (A * Aᵀ) = 0 ↔ v ᵥ* A = 0 := by
@@ -128,9 +136,9 @@ theorem det_one_add_mul_transpose_ne_zero [CommRing R] [LinearOrder R] [IsStrict
   exact hv (dotProduct_self_eq_zero.mp ((add_eq_zero_iff_of_nonneg h₁ h₂).mp hquad).1)
 
 omit [DecidableEq m] [Fintype n] in
-/-- With no rows or no columns, the Gram matrix `Aᵀ * A` of the columns of `A` is
-`(card m) • 1`. If `m` is empty, both sides are `0`; if `n` is empty, all `n × n` matrices are
-equal. -/
+/-- With no rows or no columns, the Gram matrix $`A^T \cdot A` of the columns of {lean}`A` is
+$`(\operatorname{card} m) \cdot 1`. If {lean}`m` is empty, both sides are $`0`; if {lean}`n` is
+empty, all $`n \times n` matrices are equal. -/
 theorem transpose_mul_self_eq_card_smul_one_of_isEmpty [Semiring R] [DecidableEq n]
     (A : Matrix m n R) (h : IsEmpty m ∨ IsEmpty n) : Aᵀ * A = (Fintype.card m : R) • 1 := by
   rcases h with h | h

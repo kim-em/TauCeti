@@ -14,33 +14,42 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of matrix-vector equations over ring extensions
 
 This file establishes commutative-algebraic tools for solutions of matrix-vector equations
-`U *ᵥ y = c • (algebraMap A B ∘ x)` over a tower of commutative rings `S → A → B` with an
-intermediate `S`-subalgebra `SB ⊆ B`.
+$`U \mathbin{*_v} y = c \cdot (\operatorname{algebraMap}(A, B) \circ x)` over a tower of commutative
+rings $`S \to A \to B` with an intermediate $`S`-subalgebra $`SB \subseteq B`.
 
 ## Main results
 
-* `TauCeti.exists_mulVec_eq_smul_of_map_mulVec`: Frobenius scalar-factor descent for
-  `U *ᵥ y' = e • x'`.
-* `TauCeti.exists_eq_smul_of_mem_subalgebra_of_smul_eq_smul`: `(z, p)`-saturation of the solution
-  submodule when `p` becomes a unit in `SB` and `z` is coprime to `p` in `A`.
-* `TauCeti.exists_spanning_matrix_of_mulVec_eq_smul` and
-  `Module.Basis.exists_spanning_matrix_of_mulVec_eq_smul`: given an `S`-submodule `P ≤ d → A`
-  spanned by `#d` solutions (in particular, a free submodule with a basis of rank at most `#d`),
-  constructs a square matrix `Q` over `A` whose `S`-column span contains `P` together with a
-  solution matrix `Z` over `SB` satisfying `U * Z = c • Q.map (algebraMap A B)`.
+* {forward}`TauCeti.exists_mulVec_eq_smul_of_map_mulVec`: Frobenius scalar-factor descent for
+  $`U \mathbin{*_v} y' = e \cdot x'`.
+* {forward}`TauCeti.exists_eq_smul_of_mem_subalgebra_of_smul_eq_smul`: $`(z, p)`-saturation of the
+  solution submodule when $`p` becomes a unit in $`SB` and $`z` is coprime to $`p` in $`A`.
+* {forward}`TauCeti.exists_spanning_matrix_of_mulVec_eq_smul` and
+  {forward}`Module.Basis.exists_spanning_matrix_of_mulVec_eq_smul`: given an $`S`-submodule
+  $`P \le d \to A` spanned by $`\#d` solutions (in particular, a free submodule with a basis of rank
+  at most $`\#d`), constructs a square matrix $`Q` over $`A` whose $`S`-column span contains $`P`
+  together with a solution matrix $`Z` over $`SB` satisfying
+  $`U \cdot Z = c \cdot \operatorname{map}(Q, \operatorname{algebraMap}(A, B))`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean` (`exists_mulVec_eq_smul_of_frobEnd`,
-`exists_spanning_matrix`, and `exists_basis`), generalized from `A_inf`, `B⁺`, and `c.S` to
-arbitrary commutative rings and subalgebras.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis]
+(the source's Frobenius descent lemma, the source's spanning-matrix lemma, and
+{name (full := Module.Free.exists_basis)}`exists_basis`), generalized from $`A_{\inf}`, $`B^+`, and
+[c.S][Charts-242] to arbitrary commutative rings and subalgebras.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
+[Charts-242]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Charts.lean#L242
 -/
 
 public section
@@ -51,10 +60,11 @@ namespace TauCeti
 
 section FrobeniusPreimage
 
-/-- Frobenius scalar-factor descent: if `U *ᵥ (W *ᵥ x') = (e * t) • x'` and
-`F *ᵥ (φ ∘ (W *ᵥ x')) = φ (e * t) • y`, where `F' * F = 1`, `φ` reflects `t`-divisibility
-(`φ t ∣ φ b → t ∣ b`), and `t ∈ nonZeroDivisors B`, then there exists `y' : d → B` such that
-`U *ᵥ y' = e • x'`. -/
+/-- Frobenius scalar-factor descent: if {lean}`U *ᵥ (W *ᵥ x') = (e * t) • x'` and
+{lean}`F *ᵥ (φ ∘ (W *ᵥ x')) = φ (e * t) • y`, where $`F' \cdot F = 1`, {lean}`φ` reflects
+{lean}`t`-divisibility ($`\varphi t \mid \varphi b \to t \mid b`), and
+{lean}`t ∈ nonZeroDivisors B`, then there exists $`y' : d \to B` such that
+$`U \mathbin{*_v} y' = e \cdot x'`. -/
 theorem exists_mulVec_eq_smul_of_map_mulVec {d B : Type*} [Fintype d] [DecidableEq d] [CommRing B]
     {U W F F' : Matrix d d B} {φ : B →+* B} {e t : B} {x' y : d → B}
     (hW : U *ᵥ (W *ᵥ x') = (e * t) • x') (hF' : F' * F = 1)
@@ -82,9 +92,10 @@ section SolutionSaturation
 variable {d S A B : Type*} [Fintype d] [CommRing S] [CommRing A] [CommRing B]
   [Algebra S A] [Algebra A B] [Algebra S B]
 
-/-- If `p : S` becomes a unit in `SB` and `z : S` is coprime to `p` in `A`, then a solution `x`
-of `U *ᵥ y = c • (algebraMap A B ∘ x)` over `SB` with `z • x = p • x'` for some `x' : d → A`
-satisfies `x = p • w` for a solution `w` over `SB`. -/
+/-- If $`p : S` becomes a unit in {lean}`SB` and $`z : S` is coprime to {lean}`p` in {lean}`A`, then
+a solution {lean}`x` of $`U \mathbin{*_v} y = c \cdot (\operatorname{algebraMap}(A, B) \circ x)`
+over {lean}`SB` with $`z \cdot x = p \cdot x'` for some $`x' : d \to A` satisfies $`x = p \cdot w`
+for a solution $`w` over {lean}`SB`. -/
 theorem exists_eq_smul_of_mem_subalgebra_of_smul_eq_smul [IsScalarTower S A B]
     {SB : Subalgebra S B} {U : Matrix d d B} {c : B} {z p : S} {u : B} (hu : u ∈ SB)
     (hup : u * algebraMap S B p = 1)
@@ -114,10 +125,11 @@ section SpanningMatrix
 variable {d S A B : Type*} [Fintype d] [CommRing S] [CommRing A] [CommRing B]
   [Algebra S A] [Algebra A B] [Algebra S B]
 
-/-- Given an `S`-submodule `P ≤ d → A` spanned by a family `q : d → P` whose elements solve
-`U *ᵥ y = c • (algebraMap A B ∘ x)` over `SB`, there exist a square matrix `Q : Matrix d d A`
-whose `S`-column span contains `P` and a matrix `Z : Matrix d d B` with entries in `SB` such that
-`U * Z = c • Q.map (algebraMap A B)`. -/
+/-- Given an {lean}`S`-submodule $`P \le d \to A` spanned by a family $`q : d \to P` whose elements
+solve $`U \mathbin{*_v} y = c \cdot (\operatorname{algebraMap}(A, B) \circ x)` over {lean}`SB`,
+there exist a square matrix $`Q` in {lean}`Matrix d d A` whose {lean}`S`-column span contains
+{lean}`P` and a matrix $`Z` in {lean}`Matrix d d B` with entries in {lean}`SB` such that
+$`U \cdot Z = c \cdot \operatorname{map}(Q, \operatorname{algebraMap}(A, B))`. -/
 theorem exists_spanning_matrix_of_mulVec_eq_smul {SB : Subalgebra S B} {U : Matrix d d B}
     {c : B} {P : Submodule S (d → A)} (q : d → P) (hspan : Submodule.span S (Set.range q) = ⊤)
     (hsol : ∀ j : d, ∃ y : d → SB,
@@ -142,8 +154,8 @@ theorem exists_spanning_matrix_of_mulVec_eq_smul {SB : Subalgebra S B} {U : Matr
       Function.comp_apply]
     exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- Corollary of `exists_spanning_matrix_of_mulVec_eq_smul` for a free `S`-submodule `P ≤ d → A`
-with a basis of rank at most `#d`. -/
+/-- Corollary of {name}`exists_spanning_matrix_of_mulVec_eq_smul` for a free {lean}`S`-submodule
+$`P \le d \to A` with a basis of rank at most {forward_lean}`#d`. -/
 theorem _root_.Module.Basis.exists_spanning_matrix_of_mulVec_eq_smul {κ : Type*}
     {SB : Subalgebra S B}
     {U : Matrix d d B} {c : B} {P : Submodule S (d → A)} (b : Module.Basis κ S P)

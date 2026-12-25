@@ -38,7 +38,7 @@ upper-unitriangular matrices only sees the identity diagonal blocks of its facto
 blocks are the sums of theirs. Composing with an additive character $`\psi` of the coefficient ring
 gives the character
 
-`ψ_(k,c)(u) = ψ (∑ᵢ tr u_(i,i+1))`
+$`\psi_{k,c}(u) = \psi\left(\sum_i \operatorname{tr} u_{i,i+1}\right)`
 
 of $`U_{c^k}`, whose functionals define the $`(k,c)` models (generalized Whittaker models attached
 to the rectangular nilpotent orbit $`(k^c)`) of representations of $`\operatorname{GL}_{kc}`, which
@@ -122,7 +122,8 @@ theorem adjacentBlockTrace_of_unique [Unique n] (X : Matrix (n × ι) (n × ι) 
     adjacentBlockTrace X = ∑ i, ∑ j, if i ⋖ j then X (default, i) (default, j) else 0 := by
   simp [adjacentBlockTrace_def, trace]
 
-/-- For the blocks {lean}`Fin (k + 1)`, the adjacent block trace is `∑ᵢ tr X_(i,i+1)`. -/
+/-- For the blocks {lean}`Fin (k + 1)`, the adjacent block trace is
+$`\sum_i \operatorname{tr} X_{i,i+1}`. -/
 theorem adjacentBlockTrace_fin {k : ℕ} (X : Matrix (n × Fin (k + 1)) (n × Fin (k + 1)) R) :
     adjacentBlockTrace X = ∑ i : Fin k, (X.submatrix (·, i.castSucc) (·, i.succ)).trace := by
   rw [adjacentBlockTrace_def, Fin.sum_univ_castSucc]
@@ -212,10 +213,10 @@ theorem adjacentTraceHom_apply (u : unitriangularSubgroup (Prod.snd : n × ι �
 
 variable {M : Type*} [Monoid M]
 
-/-- The character `u ↦ ψ (∑ᵢ tr u_(i,i+1))` of the block upper-unitriangular group attached to an
-additive character {lean}`ψ`. For {forward_lean}`ι = Fin k`, {forward_lean}`n = Fin c` and a
-nontrivial {lean}`ψ` this is the character $`\psi_{k,c}` of $`U_{c^k}` defining $`(k,c)`
-functionals. -/
+/-- The character $`u \mapsto \psi\left(\sum_i \operatorname{tr} u_{i,i+1}\right)` of the block
+upper-unitriangular group attached to an additive character {lean}`ψ`. For
+{forward_lean}`ι = Fin k`, {forward_lean}`n = Fin c` and a nontrivial {lean}`ψ` this is the
+character $`\psi_{k,c}` of $`U_{c^k}` defining $`(k,c)` functionals. -/
 def adjacentTraceChar (ψ : AddChar R M) :
     unitriangularSubgroup (Prod.snd : n × ι → ι) R →* M :=
   ψ.toMonoidHom.comp adjacentTraceHom
@@ -301,7 +302,7 @@ theorem adjacentTraceChar_comp_blockDiagonalConj_const [Monoid M] (ψ : AddChar 
 
 variable [CommMonoid M]
 
-/-- Against coefficient matrices `B i' j'`, the blocks one step above the diagonal of the
+/-- Against coefficient matrices $`B(i', j')`, the blocks one step above the diagonal of the
 transvection with entry {lean}`t` at $`((b, i), (a, j))`, where {lean}`i ⋖ j`, only contribute at
 $`(i, j)`. -/
 private theorem sum_trace_mul_submatrix_transvection {i j : ι} (hij : i ⋖ j) (a b : n) (t : R)
@@ -337,7 +338,8 @@ private theorem sum_trace_mul_submatrix_transvection {i j : ι} (hij : i ⋖ j) 
   · simp
 
 /-- The blocks one step above the diagonal of the transvection with entry {lean}`t` at
-$`((b, i), (a, j))`, where {lean}`i ⋖ j`, have total trace `tr (single b a t)`: the case of
+$`((b, i), (a, j))`, where {lean}`i ⋖ j`, have total trace
+$`\operatorname{tr}(\operatorname{single}(b, a, t))`: the case of
 {name}`sum_trace_mul_submatrix_transvection` with all coefficient matrices equal to $`1`. -/
 private theorem sum_trace_submatrix_transvection {i j : ι} (hij : i ⋖ j) (a b : n) (t : R) :
     (∑ i', ∑ j', if i' ⋖ j' then
@@ -373,8 +375,9 @@ private theorem eq_of_covBy_of_adjacentTraceChar_comp_eq {ψ : AddChar R M} (hψ
 
 /-- *Stabilizer of the adjacent-trace character.* For a primitive additive character {lean}`ψ`, such
 as any nontrivial additive character of a field, a block-diagonal Levi tuple fixes the character
-`u ↦ ψ (∑ᵢ tr u_(i,i+1))` under conjugation exactly when all its blocks agree. So the stabilizer of
-$`\psi_{k,c}` in $`\operatorname{GL}_c \times \cdots \times \operatorname{GL}_c` is the diagonal
+$`u \mapsto \psi\left(\sum_i \operatorname{tr} u_{i,i+1}\right)` under conjugation exactly when all
+its blocks agree. So the stabilizer of $`\psi_{k,c}` in
+$`\operatorname{GL}_c \times \cdots \times \operatorname{GL}_c` is the diagonal
 $`\operatorname{GL}_c`. -/
 theorem adjacentTraceChar_comp_blockDiagonalConj_eq_iff {ψ : AddChar R M} (hψ : ψ.IsPrimitive)
     (g : ι → GL n R) :

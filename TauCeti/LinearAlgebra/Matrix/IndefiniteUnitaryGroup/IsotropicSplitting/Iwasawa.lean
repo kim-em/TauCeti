@@ -6,33 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt-to-Iwasawa factorization for isotropic splittings
 
-Given an isotropic splitting `D : TauCeti.IsotropicSplitting A A₀ p` of a hermitian Gram matrix
-`A : Matrix n n R`, this file proves an abstract Witt-to-Iwasawa factorization for
-`Matrix.unitaryGroupOf A`: if every left-invertible `n × p` frame can be right-multiplied by an
-element of a subgroup `B ≤ GL p R` into a distinguished class `P`, and any two isotropic frames in
-`P` differ on the left by an element of `C ⊆ unitaryGroupOf A`, then every `u ∈ unitaryGroupOf A`
-factors as `u * κ ∈ D.parabolic` with `κ ∈ C` and action on `D.k` in `B`.
+Given an isotropic splitting $`D`, an {name}`TauCeti.IsotropicSplitting` for $`A`, $`A_0` and $`p`,
+of a hermitian Gram matrix {forward_lean (ns := TauCeti)}`(A : Matrix n n R)`, this file proves an
+abstract Witt-to-Iwasawa factorization for {name}`Matrix.unitaryGroupOf` of $`A`: if every
+left-invertible $`n \times p` frame can be right-multiplied by an element of a subgroup
+$`B \le \operatorname{GL} p R` into a distinguished class $`P`, and any two isotropic frames in $`P`
+differ on the left by an element of $`C \subseteq \operatorname{unitaryGroupOf}(A)`, then every
+$`u \in \operatorname{unitaryGroupOf}(A)` factors as $`u \kappa` lying in the parabolic subgroup
+{name}`TauCeti.IsotropicSplitting.parabolic` of $`D` with $`\kappa \in C` and action on
+{name}`TauCeti.IsotropicSplitting.k` of $`D` in $`B`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`: produces `κ ∈ C` and `b ∈ B`
-  with `(u * κ) * D.k = D.k * b`.
-* `TauCeti.IsotropicSplitting.exists_mul_mem_parabolic_of_witt`: specializes to `B = ⊤`, giving
-  `κ ∈ C` with `u * κ ∈ D.parabolic`.
+* {forward}`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`: produces $`\kappa \in C`
+  and $`b \in B` with $`(u \kappa) k = k b`, where $`k` is {name}`TauCeti.IsotropicSplitting.k` of
+  $`D`.
+* {forward}`TauCeti.IsotropicSplitting.exists_mul_mem_parabolic_of_witt`: specializes to
+  $`B = \top`, giving $`\kappa \in C` with $`u \kappa` lying in the parabolic subgroup
+  {name}`TauCeti.IsotropicSplitting.parabolic` of $`D`.
 
 ## Provenance
 
-Adapted from `New.Space.Splitting.iwasawa_of_witt` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of `grh-lean`
+Adapted from the source's Witt-to-Iwasawa lemma in
+src/Lib/Adelic/Witt/IwasawaDecomposition.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), part 1,
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), part 1,
   §§3.3.2, 3.8.1.
 -/
 
@@ -49,11 +57,12 @@ variable {R : Type*} [CommRing R] [StarRing R]
   [DecidableEq n] [DecidableEq n₀] [DecidableEq p]
   {A : Matrix n n R} {A₀ : Matrix n₀ n₀ R} (D : IsotropicSplitting A A₀ p)
 
-/-- **Abstract Witt-to-Iwasawa factorization**: let `P` be a class of frames such that every
-left-invertible frame can be right-multiplied into `P` by an element of a subgroup `B ≤ GL p R`,
-and any two isotropic frames in `P` differ on the left by an element of `C ⊆ unitaryGroupOf A`.
-Then for every `u ∈ unitaryGroupOf A`, there exist `κ ∈ C` and `b ∈ B` such that
-`(u * κ) * D.k = D.k * b`. -/
+/-- *Abstract Witt-to-Iwasawa factorization*: let {lean}`P` be a class of frames such that every
+left-invertible frame can be right-multiplied into {lean}`P` by an element of a subgroup
+$`B \le \operatorname{GL} p R`, and any two isotropic frames in {lean}`P` differ on the left by an
+element of $`C \subseteq \operatorname{unitaryGroupOf}(A)`. Then for every
+$`u \in \operatorname{unitaryGroupOf}(A)`, there exist $`\kappa \in C` and $`b \in B` such that
+$`(u \kappa) k = k b`, where $`k` is {name}`TauCeti.IsotropicSplitting.k` of $`D`. -/
 theorem exists_mul_mul_k_eq_k_mul_of_witt {P : Matrix n p R → Prop} {C : Set (unitaryGroupOf A)}
     {B : Subgroup (GL p R)} (u : unitaryGroupOf A)
     (hB : ∀ {X : Matrix n p R}, (∃ L : Matrix p n R, L * X = 1) →
@@ -94,9 +103,9 @@ theorem exists_mul_mul_k_eq_k_mul_of_witt {P : Matrix n p R → Prop} {C : Set (
     _ = D.k * ((b₂ * b₁⁻¹ : GL p R) : Matrix p p R) := by
         simp [Matrix.mul_assoc]
 
-/-- Under the hypotheses of `exists_mul_mul_k_eq_k_mul_of_witt` with `B = ⊤`, every element
-`u ∈ unitaryGroupOf A` can be right-multiplied by some `κ ∈ C` into the parabolic subgroup
-`D.parabolic`. -/
+/-- Under the hypotheses of {name}`exists_mul_mul_k_eq_k_mul_of_witt` with $`B = \top`, every
+element $`u \in \operatorname{unitaryGroupOf}(A)` can be right-multiplied by some $`\kappa \in C`
+into the parabolic subgroup {lean}`D.parabolic`. -/
 theorem exists_mul_mem_parabolic_of_witt {P : Matrix n p R → Prop} {C : Set (unitaryGroupOf A)}
     (u : unitaryGroupOf A)
     (hB : ∀ {X : Matrix n p R}, (∃ L : Matrix p n R, L * X = 1) →

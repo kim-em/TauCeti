@@ -7,22 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option doc.verso true
+
 /-!
 # Completing the square in a rectangular Gram matrix
 
-An affine family `B * X + C` with invertible direction Gram matrix splits into a
-translated family in the column space of `B` and a constant orthogonal residual.
+An affine family $`B \cdot X + C` with invertible direction Gram matrix splits into a
+translated family in the column space of $`B` and a constant orthogonal residual.
 The resulting Gram identity reduces integrals over such a family to a square change
-of variables on the parameter matrix `X`.
+of variables on the parameter matrix $`X`.
 -/
 
 public section
 
 namespace Matrix
 
-/-- Completing the square for a rectangular affine Gram matrix. The translation `D`
-is the solution of the normal equation `(Bᴴ * B) * D = Bᴴ * C`. The residual `R`
-contributes only the constant Gram matrix `Rᴴ * R`. -/
+/-- Completing the square for a rectangular affine Gram matrix. The translation $`D`
+is the solution of the normal equation $`(B^{\mathsf{H}} B) D = B^{\mathsf{H}} C`. The residual $`R`
+contributes only the constant Gram matrix $`R^{\mathsf{H}} R`. -/
 theorem conjTranspose_mul_self_mul_add_eq_add_of_isUnit_det {ι κ ν A : Type*}
     [Fintype ι] [DecidableEq ι] [Fintype ν] [CommRing A] [StarRing A]
     {B : Matrix ν ι A} (hB : IsUnit (Bᴴ * B).det) (C : Matrix ν κ A) (X : Matrix ι κ A) :

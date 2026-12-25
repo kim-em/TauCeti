@@ -13,42 +13,45 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Eigenspace.Decomposition
 import TauCeti.LinearAlgebra.End.JordanChain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jordan canonical form
 
-Over an algebraically closed field every square matrix `A` is similar to a block diagonal matrix
-of Jordan blocks `J_{m_k}(μ_k)` of positive orders, and the index of each `ν` for `A` (its
-multiplicity as a root of the minimal polynomial) is the largest order of a block for `ν`, or `0`
-when there is none. This is the matrix form through which primary matrix functions are computed
+Over an algebraically closed field every square matrix $`A` is similar to a block diagonal matrix of
+Jordan blocks $`J_{m_k}(\mu_k)` of positive orders, and the index of each $`\nu` for $`A` (its
+multiplicity as a root of the minimal polynomial) is the largest order of a block for $`\nu`, or
+$`0` when there is none. This is the matrix form through which primary matrix functions are computed
 block by block.
 
 ## Main results
 
-* `Module.Basis.toMatrix_eq_blockDiagonal'_jordanBlock`: the matrix of an endomorphism in a basis
-  made of Jordan chains is block diagonal with Jordan blocks.
-* `TauCeti.jordanIndex_blockDiagonal'_jordanBlock`: the index of `ν` for a block diagonal matrix
-  of Jordan blocks is the largest order of a block for `ν`.
-* `Module.End.exists_basis_toMatrix_eq_blockDiagonal'_jordanBlock`: an endomorphism of a
+* {forward}`Module.Basis.toMatrix_eq_blockDiagonal'_jordanBlock`: the matrix of an endomorphism in a
+  basis made of Jordan chains is block diagonal with Jordan blocks.
+* {forward}`TauCeti.jordanIndex_blockDiagonal'_jordanBlock`: the index of $`\nu` for a block
+  diagonal matrix of Jordan blocks is the largest order of a block for $`\nu`.
+* {forward}`Module.End.exists_basis_toMatrix_eq_blockDiagonal'_jordanBlock`: an endomorphism of a
   finite-dimensional vector space over an algebraically closed field has a basis in which its
   matrix is block diagonal with Jordan blocks of positive order.
-* `Matrix.exists_jordanForm`: the Jordan canonical form of a square matrix, with the index of
-  each eigenvalue given by the largest order of its blocks.
-* `Matrix.exists_isConj_forall_mem_insert_spectrum`: each matrix is conjugate to a matrix whose
-  entries are `0`, `1` or eigenvalues.
+* {forward}`Matrix.exists_jordanForm`: the Jordan canonical form of a square matrix, with the index
+  of each eigenvalue given by the largest order of its blocks.
+* {forward}`Matrix.exists_isConj_forall_mem_insert_spectrum`: each matrix is conjugate to a matrix
+  whose entries are $`0`, $`1` or eigenvalues.
 
 ## Implementation notes
 
-The space is decomposed into the generalized eigenspaces (`Module.End.isInternal_maxGenEigenspace`),
-and each of them gets a Jordan-chain basis of the nilpotent part
-(`Module.End.exists_jordanChainBasis`), with each chain read from its end so that the ones lie on
-the superdiagonal. The index is read off the minimal polynomial of the block diagonal matrix, which
-`Matrix.exists_jordanForm` shares with `A`.
+The space is decomposed into the generalized eigenspaces
+({name}`Module.End.isInternal_maxGenEigenspace`), and each of them gets a Jordan-chain basis of the
+nilpotent part ({name}`Module.End.exists_jordanChainBasis`), with each chain read from its end so
+that the ones lie on the superdiagonal. The index is read off the minimal polynomial of the block
+diagonal matrix, which {forward}`Matrix.exists_jordanForm` shares with $`A`.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, Def. 1.2, p. 3.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, Cambridge University Press, 1985,
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, Def. 1.2, p. 3.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, Cambridge University Press, 1985,
   Thm. 3.1.11, p. 126.
 -/
 
@@ -61,9 +64,10 @@ namespace Module.Basis
 variable {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [Fintype ι]
   [DecidableEq ι] {m : ι → ℕ}
 
-/-- If an endomorphism `f` sends each vector `b ⟨k, j⟩` of a basis to `μ k • b ⟨k, j⟩` plus the
-previous vector `b ⟨k, j - 1⟩` of the same chain (nothing for `j = 0`), then its matrix in `b` is
-block diagonal with the Jordan blocks `J_{m k}(μ k)`. -/
+/-- If an endomorphism {lean}`f` sends each vector $`b \langle k, j\rangle` of a basis to
+$`\mu k \cdot b \langle k, j\rangle` plus the previous vector $`b \langle k, j - 1\rangle` of the
+same chain (nothing for $`j = 0`), then its matrix in {lean}`b` is block diagonal with the Jordan
+blocks $`J_{m k}(\mu k)`. -/
 theorem toMatrix_eq_blockDiagonal'_jordanBlock (b : Basis (Σ k, Fin (m k)) R M) (μ : ι → R)
     {f : Module.End R M}
     (hf : ∀ k (j : Fin (m k)), f (b ⟨k, j⟩) =
@@ -88,8 +92,8 @@ namespace TauCeti
 
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
 
-/-- A polynomial vanishes at a block diagonal matrix of Jordan blocks `J_{m k}(μ k)` exactly when
-it is divisible by `(X - μ k) ^ m k` for every block. -/
+/-- A polynomial vanishes at a block diagonal matrix of Jordan blocks $`J_{m k}(\mu k)` exactly when
+it is divisible by $`(X - \mu k)^m k` for every block. -/
 theorem aeval_blockDiagonal'_jordanBlock_eq_zero_iff (m : ι → ℕ) (μ : ι → K) (q : K[X]) :
     aeval (blockDiagonal' fun k => jordanBlock (m k) (μ k)) q = 0 ↔
       ∀ k, (X - C (μ k)) ^ m k ∣ q := by
@@ -97,8 +101,8 @@ theorem aeval_blockDiagonal'_jordanBlock_eq_zero_iff (m : ι → ℕ) (μ : ι �
     ← blockDiagonal'_zero, blockDiagonal'_injective.eq_iff, funext_iff]
   simp [aeval_pi_apply, ← minpoly_jordanBlock, minpoly.dvd_iff]
 
-/-- The index of `ν` for a block diagonal matrix of Jordan blocks `J_{m k}(μ k)` is the largest
-order `m k` of a block with `μ k = ν`, and `0` when there is none. -/
+/-- The index of {lean}`ν` for a block diagonal matrix of Jordan blocks $`J_{m k}(\mu k)` is the
+largest order $`m k` of a block with $`\mu k = \nu`, and $`0` when there is none. -/
 @[simp]
 theorem jordanIndex_blockDiagonal'_jordanBlock [DecidableEq K] (m : ι → ℕ) (μ : ι → K) (ν : K) :
     jordanIndex (blockDiagonal' fun k => jordanBlock (m k) (μ k)) ν =
@@ -141,9 +145,9 @@ namespace Module.End
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- On the generalized `μ`-eigenspace, a Jordan-chain basis of the nilpotent part of `f`, with
-each chain read from its end, is a basis in which `f` sends each vector to `μ` times itself plus
-the previous vector of its chain. -/
+/-- On the generalized {lean}`μ`-eigenspace, a Jordan-chain basis of the nilpotent part of
+{lean}`f`, with each chain read from its end, is a basis in which {lean}`f` sends each vector to
+{lean}`μ` times itself plus the previous vector of its chain. -/
 private theorem exists_basis_maxGenEigenspace (f : End K V) (μ : K) :
     ∃ (ι : Type) (_ : Fintype ι) (m : ι → ℕ)
       (b : Basis (Σ i, Fin (m i)) K (f.maxGenEigenspace μ)), (∀ i, 0 < m i) ∧
@@ -173,9 +177,9 @@ private theorem exists_basis_maxGenEigenspace (f : End K V) (μ : K) :
     omega
   · rfl
 
-/-- **Jordan canonical form of an endomorphism.** An endomorphism of a finite-dimensional vector
+/-- *Jordan canonical form of an endomorphism.* An endomorphism of a finite-dimensional vector
 space over an algebraically closed field has a basis in which its matrix is block diagonal with
-Jordan blocks `J_{m k}(μ k)` of positive orders. -/
+Jordan blocks $`J_{m k}(\mu k)` of positive orders. -/
 theorem exists_basis_toMatrix_eq_blockDiagonal'_jordanBlock [IsAlgClosed K] (f : End K V) :
     ∃ (p : ℕ) (m : Fin p → ℕ) (μ : Fin p → K) (b : Basis (Σ k, Fin (m k)) K V),
       (∀ k, 0 < m k) ∧
@@ -208,11 +212,11 @@ namespace Matrix
 
 variable {K n : Type*} [Field K] [IsAlgClosed K] [DecidableEq K] [Fintype n] [DecidableEq n]
 
-/-- **The Jordan canonical form.** Over an algebraically closed field every square matrix `A` is
-`Z J Z⁻¹` for an invertible `Z` and a block diagonal matrix `J` of Jordan blocks `J_{m k}(μ k)` of
-positive orders. The index of each `ν` for `A` is the largest order of a block for `ν`, and `0`
-when no block has `ν`. See Higham, *Functions of Matrices*, Def. 1.2, and Horn and Johnson,
-*Matrix Analysis*, Thm. 3.1.11. -/
+/-- *The Jordan canonical form.* Over an algebraically closed field every square matrix {lean}`A` is
+$`Z J Z^{-1}` for an invertible $`Z` and a block diagonal matrix $`J` of Jordan blocks
+$`J_{m k}(\mu k)` of positive orders. The index of each $`\nu` for {lean}`A` is the largest order of
+a block for $`\nu`, and $`0` when no block has $`\nu`. See Higham, _Functions of Matrices_, Def.
+1.2, and Horn and Johnson, _Matrix Analysis_, Thm. 3.1.11. -/
 theorem exists_jordanForm (A : Matrix n n K) :
     ∃ (p : ℕ) (m : Fin p → ℕ) (μ : Fin p → K) (e : (Σ k, Fin (m k)) ≃ n) (Z : Matrix n n K),
       IsUnit Z ∧ (∀ k, 0 < m k) ∧
@@ -237,8 +241,8 @@ theorem exists_jordanForm (A : Matrix n n K) :
       ← TauCeti.jordanIndex_def, TauCeti.jordanIndex_blockDiagonal'_jordanBlock]
 
 omit [DecidableEq K] in
-/-- Over an algebraically closed field each matrix `A` is conjugate to a matrix whose entries are
-`0`, `1` or eigenvalues of `A`. -/
+/-- Over an algebraically closed field each matrix {lean}`A` is conjugate to a matrix whose entries
+are $`0`, $`1` or eigenvalues of {lean}`A`. -/
 theorem exists_isConj_forall_mem_insert_spectrum (A : Matrix n n K) :
     ∃ B : Matrix n n K, IsConj B A ∧ ∀ i j, B i j ∈ insert 0 (insert 1 (spectrum K A)) := by
   classical

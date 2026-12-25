@@ -8,12 +8,15 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Power
 
+set_option doc.verso true
+
 /-!
 # Homogeneity of Kronecker powers
 
 For a matrix with entries homogeneous of a fixed degree, the entries of a Kronecker power multiply
 that degree by the number of factors. The corresponding statement for determinants is
-`Matrix.isHomogeneous_det`, in `TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic`.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic")}`Matrix.isHomogeneous_det`, in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic`.
 -/
 
 public section
@@ -22,8 +25,8 @@ open MvPolynomial
 
 namespace Matrix
 
-/-- Every entry of a `κ`-indexed Kronecker power of a matrix of homogeneous polynomials of
-degree `k` is homogeneous of degree `Fintype.card κ * k`. -/
+/-- Every entry of a {lean}`κ`-indexed Kronecker power of a matrix of homogeneous polynomials of
+degree {lean}`k` is homogeneous of degree {lean}`Fintype.card κ * k`. -/
 theorem isHomogeneous_kroneckerPower {σ R m n κ : Type*} [CommSemiring R] [Fintype κ] {k : ℕ}
     (M : Matrix m n (MvPolynomial σ R)) (hM : ∀ i j, (M i j).IsHomogeneous k)
     (a : κ → m) (b : κ → n) :

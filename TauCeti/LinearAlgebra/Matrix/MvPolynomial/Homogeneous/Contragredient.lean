@@ -7,15 +7,19 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Homogeneous.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse-left substitution on rectangular forms
 
-The action on homogeneous polynomials given by `P(Z) ↦ P(g⁻¹ * Z * h)` is obtained
-from the transpose-left action by precomposing its first factor with inverse transpose.
-The generic-matrix formula describes this action even when evaluation at points is not
-injective on polynomials; `eval_rectangularHomogeneousMatrixRepInvLeft` gives the pointwise
-formula.
+The action on homogeneous polynomials given by $`P(Z) \mapsto P(g^{-1} \cdot Z \cdot h)` is obtained
+from the transpose-left action by precomposing its first factor with inverse transpose. The
+generic-matrix formula describes this action even when evaluation at points is not injective on
+polynomials;
+{forward (full := TauCeti.eval_rectangularHomogeneousMatrixRepInvLeft)}`eval_rectangularHomogeneousMatrixRepInvLeft`
+gives the pointwise formula.
 -/
 
 public section
@@ -26,7 +30,7 @@ namespace TauCeti
 
 variable {R m n : Type*} [CommSemiring R] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- The representation on degree-`d` rectangular forms with inverse-left and ordinary right
+/-- The representation on degree-{lean}`d` rectangular forms with inverse-left and ordinary right
 substitution. -/
 noncomputable def rectangularHomogeneousMatrixRepInvLeft (d : ℕ) :
     Representation R (GL m R × GL n R) (homogeneousSubmodule (m × n) R d) :=
@@ -41,7 +45,8 @@ theorem rectangularHomogeneousMatrixRepInvLeft_def (d : ℕ) :
         (GeneralLinearGroup.inverseTranspose.toMonoidHom.prodMap (MonoidHom.id _)) :=
   (rfl)
 
-/-- The action on the underlying polynomial substitutes `g⁻¹ * Z * h` for the generic matrix. -/
+/-- The action on the underlying polynomial substitutes $`g^{-1} \cdot Z \cdot h` for the generic
+matrix. -/
 @[simp] theorem coe_rectangularHomogeneousMatrixRepInvLeft_apply {d : ℕ} (g : GL m R × GL n R)
     (P : homogeneousSubmodule (m × n) R d) :
     (rectangularHomogeneousMatrixRepInvLeft d g P : MvPolynomial (m × n) R) =
@@ -51,8 +56,8 @@ theorem rectangularHomogeneousMatrixRepInvLeft_def (d : ℕ) :
         (P : MvPolynomial (m × n) R) := by
   simp [rectangularHomogeneousMatrixRepInvLeft_def, polynomialAction_kronecker]
 
-/-- Evaluating the inverse-left action at a matrix `Z` evaluates the original form at
-`g⁻¹ * Z * h`. -/
+/-- Evaluating the inverse-left action at a matrix {lean}`Z` evaluates the original form at
+$`g^{-1} \cdot Z \cdot h`. -/
 theorem eval_rectangularHomogeneousMatrixRepInvLeft {d : ℕ} (g : GL m R × GL n R)
     (P : homogeneousSubmodule (m × n) R d) (Z : Matrix m n R) :
     eval (Function.uncurry Z) (rectangularHomogeneousMatrixRepInvLeft d g P) =

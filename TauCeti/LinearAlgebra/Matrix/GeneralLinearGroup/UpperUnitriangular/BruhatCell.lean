@@ -9,74 +9,86 @@ public import TauCeti.Data.Finset.Inversions
 public import TauCeti.GroupTheory.Perm.Coxeter
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Bruhat
 public import TauCeti.LinearAlgebra.Matrix.RowCol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unitriangular coordinates on the Bruhat cells of `GLₙ`
+# Unitriangular coordinates on the Bruhat cells of $`\operatorname{GL}_n`
 
-Let `B` be the upper-triangular subgroup of `GL ι R`, `U` its upper-unitriangular subgroup, and
-`P_w = TauCeti.permutationGL w` the permutation matrix of `w : Equiv.Perm ι`. The **Bruhat cell**
-of `w` is the image `B P_w B / B` of the double coset `B P_w B` in the flag quotient `GL ι R ⧸ B`.
-This file parametrizes it, as a set, by the matrix entries at the inversions of `w⁻¹`, so that
-over a finite field with `q` elements it has `q ^ ℓ(w)` points. Only this set-level
-parametrization and point count are established; no variety structure or geometric dimension of
-the cell is claimed.
+Let $`B` be the upper-triangular subgroup of $`\operatorname{GL} \iota R`, $`U` its
+upper-unitriangular subgroup, and $`P_w` = {forward_lean (ns := TauCeti)}`TauCeti.permutationGL w`
+the permutation matrix of {forward_lean (ns := TauCeti)}`(w : Equiv.Perm ι)`. The *Bruhat cell* of
+$`w` is the image $`B P_w B / B` of the double coset $`B P_w B` in the flag quotient
+$`\operatorname{GL} \iota R / B`. This file parametrizes it, as a set, by the matrix entries at the
+inversions of $`w^{-1}`, so that over a finite field with $`q` elements it has $`q^{\mathcal{l}}(w)`
+points. Only this set-level parametrization and point count are established; no variety structure or
+geometric dimension of the cell is claimed.
 
-The coordinates come from two subgroups of `U`, cut out by which entries above the diagonal may be
-nonzero. A pair of indices `i < j` is an *inversion* of `w⁻¹` when `w⁻¹ j < w⁻¹ i`; these are the
-pairs in `Finset.univ.inversions w.symm`.
+The coordinates come from two subgroups of $`U`, cut out by which entries above the diagonal may be
+nonzero. A pair of indices $`i < j` is an _inversion_ of $`w^{-1}` when $`w^{-1} j < w^{-1} i`;
+these are the pairs in $`\operatorname{inversions}(w^{-1})`.
 
-* `U_w = TauCeti.unitriangularInversionGroup R w` consists of the upper-unitriangular matrices
-  whose entries above the diagonal vanish off the inversions. It is `U ∩ P_w B⁻ P_w⁻¹`, for `B⁻`
-  the lower-triangular matrices.
-* `U'_w = TauCeti.unitriangularStabilizerGroup R w` consists of those whose entries above the
-  diagonal vanish on the inversions. It is `U ∩ P_w B P_w⁻¹`, the stabilizer in `U` of the point
-  `P_w B` of the flag quotient.
+* $`U_w` = {forward_lean (ns := TauCeti)}`TauCeti.unitriangularInversionGroup R w` consists of the
+  upper-unitriangular matrices whose entries above the diagonal vanish off the inversions. It is
+  $`U \cap P_w B^- P_w^{-1}`, for $`B^-` the lower-triangular matrices.
+* $`U'_w` = {forward_lean (ns := TauCeti)}`TauCeti.unitriangularStabilizerGroup R w` consists of
+  those whose entries above the diagonal vanish on the inversions. It is $`U \cap P_w B P_w^{-1}`,
+  the stabilizer in $`U` of the point $`P_w B` of the flag quotient.
 
-These two subgroups meet trivially, and every upper-unitriangular matrix factors as `j * h` with
-`j ∈ U_w` and `h ∈ U'_w`. It follows that every element of `B P_w B` is uniquely
-`j * P_w * b` with `j ∈ U_w` and `b ∈ B`, the **normal form** of the Bruhat cell. Consequently
-`j ↦ j P_w B` is a bijection from `U_w` onto the Bruhat cell, and reading off the entries at the
-inversions identifies `U_w` with `R ^ {inversions of w⁻¹}`; these coordinates are the instance
-`TauCeti.unitriangularGroupEquivFunOfSupported` of the coordinates on upper-unitriangular matrices
-supported on a set of pairs, for the inversions of `w⁻¹`. All of this holds over any
-commutative ring.
+These two subgroups meet trivially, and every upper-unitriangular matrix factors as $`j \cdot h`
+with $`j \in U_w` and $`h \in U'_w`. It follows that every element of $`B P_w B` is uniquely
+$`j \cdot P_w \cdot b` with $`j \in U_w` and $`b \in B`, the *normal form* of the Bruhat cell.
+Consequently $`j \mapsto j P_w B` is a bijection from $`U_w` onto the Bruhat cell, and reading off
+the entries at the inversions identifies $`U_w` with $`R^{\operatorname{inversions}(w^{-1})}`; these
+coordinates are the instance {name}`TauCeti.unitriangularGroupEquivFunOfSupported` of the
+coordinates on upper-unitriangular matrices supported on a set of pairs, for the inversions of
+$`w^{-1}`. All of this holds over any commutative ring.
 
-For `ι = Fin n` the number of inversions is the Coxeter length of `w`
-(`TauCeti.permCoxeterSystem_length_eq_card_inversion`), which gives the point-count formula
-`|B P_w B / B| = q ^ ℓ(w)` over a finite ring with `q` elements. Over a field the cells cover the
-flag quotient, by the Bruhat decomposition `TauCeti.exists_mem_doubleCoset_permutationGL`.
+For {forward_lean}`ι = Fin n` the number of inversions is the Coxeter length of $`w`
+({name}`TauCeti.permCoxeterSystem_length_eq_card_inversion`), which gives the point-count formula
+$`|B P_w B / B| = q^{\mathcal{l}}(w)` over a finite ring with $`q` elements. Over a field the cells
+cover the flag quotient, by the Bruhat decomposition
+{name}`TauCeti.exists_mem_doubleCoset_permutationGL`.
 
 ## Main definitions
 
-* `TauCeti.unitriangularInversionGroup R w`: the subgroup `U_w = U ∩ P_w B⁻ P_w⁻¹`.
-* `TauCeti.unitriangularStabilizerGroup R w`: the subgroup `U'_w = U ∩ P_w B P_w⁻¹`.
-* `TauCeti.bruhatCell R w`: the Bruhat cell `B P_w B / B` in `GL ι R ⧸ B`.
-* `TauCeti.unitriangularInversionGroupEquivBruhatCell R w`: the bijection `j ↦ j P_w B` from `U_w`
-  onto the Bruhat cell.
-* `TauCeti.unitriangularInversionGroupEquivFun R w`: the coordinates of `U_w`, its entries at the
-  inversions of `w⁻¹`; the `@[simp]` lemmas `unitriangularInversionGroupEquivFun_symm_apply_*`
+* {forward}`TauCeti.unitriangularInversionGroup` (for $`R` and $`w`): the subgroup
+  $`U_w = U \cap P_w B^- P_w^{-1}`.
+* {forward}`TauCeti.unitriangularStabilizerGroup` (for $`R` and $`w`): the subgroup
+  $`U'_w = U \cap P_w B P_w^{-1}`.
+* {forward}`TauCeti.bruhatCell` (for $`R` and $`w`): the Bruhat cell $`B P_w B / B` in
+  $`\operatorname{GL} \iota R / B`.
+* {forward}`TauCeti.unitriangularInversionGroupEquivBruhatCell` (for $`R` and $`w`): the bijection
+  $`j \mapsto j P_w B` from $`U_w` onto the Bruhat cell.
+* {forward}`TauCeti.unitriangularInversionGroupEquivFun` (for $`R` and $`w`): the coordinates of
+  $`U_w`, its entries at the inversions of $`w^{-1}`; the {attr}`@[simp]` lemmas
+  {forward}`TauCeti.unitriangularInversionGroupEquivFun_symm_apply_of_mem_inversions`,
+  {forward}`TauCeti.unitriangularInversionGroupEquivFun_symm_apply_self` and
+  {forward}`TauCeti.unitriangularInversionGroupEquivFun_symm_apply_of_notMem_inversions`
   evaluate the entries of the matrix with prescribed coordinates.
 
 ## Main results
 
-* `TauCeti.unitriangularStabilizerGroup_eq_inf_stabilizer`: `U'_w` is the stabilizer in `U` of
-  the point `P_w B`.
-* `TauCeti.unitriangularInversionGroup_inf_unitriangularStabilizerGroup` and
-  `TauCeti.coe_unitriangularInversionGroup_mul_coe_unitriangularStabilizerGroup`: `U_w ∩ U'_w = 1`
-  and `U_w U'_w = U`.
-* `TauCeti.mem_doubleCoset_permutationGL_iff` and
-  `TauCeti.eq_and_eq_of_mul_permutationGL_mul_eq`: the normal form `j * P_w * b` of the elements
-  of `B P_w B`, and its uniqueness.
-* `TauCeti.mem_bruhatCell_iff`: the points of the Bruhat cell are the cosets `j P_w B`, `j ∈ U_w`.
-* `TauCeti.natCard_bruhatCell` and `TauCeti.natCard_bruhatCell_eq_pow_length`: the Bruhat cell of
-  `w` has `|R| ^ N` points, for `N` the number of inversions of `w⁻¹`; for `ι = Fin n` this is
-  `|R| ^ ℓ(w)`.
-* `TauCeti.iUnion_bruhatCell`: over a field the Bruhat cells cover the flag quotient.
+* {forward}`TauCeti.unitriangularStabilizerGroup_eq_inf_stabilizer`: $`U'_w` is the stabilizer in
+  $`U` of the point $`P_w B`.
+* {forward}`TauCeti.unitriangularInversionGroup_inf_unitriangularStabilizerGroup` and
+  {forward}`TauCeti.coe_unitriangularInversionGroup_mul_coe_unitriangularStabilizerGroup`:
+  $`U_w \cap U'_w = 1` and $`U_w U'_w = U`.
+* {forward}`TauCeti.mem_doubleCoset_permutationGL_iff` and
+  {forward}`TauCeti.eq_and_eq_of_mul_permutationGL_mul_eq`: the normal form $`j \cdot P_w \cdot b`
+  of the elements of $`B P_w B`, and its uniqueness.
+* {forward}`TauCeti.mem_bruhatCell_iff`: the points of the Bruhat cell are the cosets $`j P_w B`,
+  $`j \in U_w`.
+* {forward}`TauCeti.natCard_bruhatCell` and {forward}`TauCeti.natCard_bruhatCell_eq_pow_length`: the
+  Bruhat cell of $`w` has $`|R|^N` points, for $`N` the number of inversions of $`w^{-1}`; for
+  {forward_lean}`ι = Fin n` this is $`|R|^{\mathcal{l}}(w)`.
+* {forward}`TauCeti.iUnion_bruhatCell`: over a field the Bruhat cells cover the flag quotient.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 28.4, the normal form in `G`.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Section 8.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 28.4, the normal form in $`G`.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Section 8.3.
 -/
 
 public section
@@ -96,27 +108,28 @@ variable (R : Type*) [CommRing R]
 
 /-! ### The two unitriangular subgroups attached to a permutation -/
 
-/-- The subgroup `U_w = U ∩ P_w B⁻ P_w⁻¹` of upper-unitriangular matrices `g` for which the
-conjugate `P_w⁻¹ g P_w` is lower triangular, that is, upper triangular for the reversed order
-`ιᵒᵈ`. Its entries above the diagonal vanish off the inversions of `w⁻¹`
-(`TauCeti.mem_unitriangularInversionGroup_iff`). -/
+/-- The subgroup $`U_w = U \cap P_w B^- P_w^{-1}` of upper-unitriangular matrices $`g` for which the
+conjugate $`P_w^{-1} g P_w` is lower triangular, that is, upper triangular for the reversed order
+$`\iota^{od}`. Its entries above the diagonal vanish off the inversions of $`w^{-1}`
+({forward}`TauCeti.mem_unitriangularInversionGroup_iff`). -/
 def unitriangularInversionGroup (w : Equiv.Perm ι) : Subgroup (GL ι R) :=
   upperUnitriangularGroup ι R ⊓
     (upperTriangularGroup ιᵒᵈ R).comap (MulAut.conj (permutationGL (k := R) w)⁻¹).toMonoidHom
 
-/-- The subgroup `U'_w = U ∩ P_w B P_w⁻¹` of upper-unitriangular matrices `g` for which the
-conjugate `P_w⁻¹ g P_w` is upper triangular. Its entries above the diagonal vanish on the
-inversions of `w⁻¹` (`TauCeti.mem_unitriangularStabilizerGroup_iff`), and it is the stabilizer
-in `U` of the point `P_w B` of the flag quotient
-(`TauCeti.unitriangularStabilizerGroup_eq_inf_stabilizer`). -/
+/-- The subgroup $`U'_w = U \cap P_w B P_w^{-1}` of upper-unitriangular matrices $`g` for which the
+conjugate $`P_w^{-1} g P_w` is upper triangular. Its entries above the diagonal vanish on the
+inversions of $`w^{-1}` ({forward}`TauCeti.mem_unitriangularStabilizerGroup_iff`), and it is the
+stabilizer in $`U` of the point $`P_w B` of the flag quotient
+({forward}`TauCeti.unitriangularStabilizerGroup_eq_inf_stabilizer`). -/
 def unitriangularStabilizerGroup (w : Equiv.Perm ι) : Subgroup (GL ι R) :=
   upperUnitriangularGroup ι R ⊓
     (upperTriangularGroup ι R).comap (MulAut.conj (permutationGL (k := R) w)⁻¹).toMonoidHom
 
 variable {R}
 
-/-- **Membership in `U_w`**: an upper-unitriangular matrix whose entries vanish at every pair
-`i < j` that `w⁻¹` keeps in order, so that its free entries sit at the inversions of `w⁻¹`. -/
+/-- *Membership in $`U_w`*: an upper-unitriangular matrix whose entries vanish at every pair
+$`i < j` that $`w^{-1}` keeps in order, so that its free entries sit at the inversions of $`w^{-1}`.
+-/
 @[simp]
 theorem mem_unitriangularInversionGroup_iff {w : Equiv.Perm ι} {g : GL ι R} :
     g ∈ unitriangularInversionGroup R w ↔ (g : Matrix ι ι R).IsUpperUnitriangular ∧
@@ -131,8 +144,8 @@ theorem mem_unitriangularInversionGroup_iff {w : Equiv.Perm ι} {g : GL ι R} :
   exact and_congr_right fun hg ↦ isLowerTriangular_permutationGL_inv_mul_mul_iff
     hg.isUpperTriangular
 
-/-- **Membership in `U'_w`**: an upper-unitriangular matrix whose entries vanish at the inversions
-of `w⁻¹`. -/
+/-- *Membership in $`U'_w`*: an upper-unitriangular matrix whose entries vanish at the inversions
+of $`w^{-1}`. -/
 @[simp]
 theorem mem_unitriangularStabilizerGroup_iff {w : Equiv.Perm ι} {g : GL ι R} :
     g ∈ unitriangularStabilizerGroup R w ↔ (g : Matrix ι ι R).IsUpperUnitriangular ∧
@@ -146,17 +159,17 @@ theorem mem_unitriangularStabilizerGroup_iff {w : Equiv.Perm ι} {g : GL ι R} :
   · exact absurd (w.injective heq) hba.ne'
   · exact hg.isUpperTriangular hgt
 
-/-- `U_w` consists of upper-unitriangular matrices. -/
+/-- $`U_w` consists of upper-unitriangular matrices. -/
 theorem unitriangularInversionGroup_le_upperUnitriangularGroup (w : Equiv.Perm ι) :
     unitriangularInversionGroup R w ≤ upperUnitriangularGroup ι R :=
   fun _ hg ↦ UpperUnitriangularGroup.mem_iff.mpr (mem_unitriangularInversionGroup_iff.mp hg).1
 
-/-- `U'_w` consists of upper-unitriangular matrices. -/
+/-- $`U'_w` consists of upper-unitriangular matrices. -/
 theorem unitriangularStabilizerGroup_le_upperUnitriangularGroup (w : Equiv.Perm ι) :
     unitriangularStabilizerGroup R w ≤ upperUnitriangularGroup ι R :=
   inf_le_left
 
-/-- `U'_w` is the stabilizer in `U` of the point `P_w B` of the flag quotient. -/
+/-- $`U'_w` is the stabilizer in $`U` of the point $`P_w B` of the flag quotient. -/
 theorem unitriangularStabilizerGroup_eq_inf_stabilizer (w : Equiv.Perm ι) :
     unitriangularStabilizerGroup R w = upperUnitriangularGroup ι R ⊓
       MulAction.stabilizer (GL ι R)
@@ -169,8 +182,8 @@ theorem unitriangularStabilizerGroup_eq_inf_stabilizer (w : Equiv.Perm ι) :
   · simpa [mul_assoc] using (upperTriangularGroup ι R).inv_mem h
   · simpa [mul_assoc] using (upperTriangularGroup ι R).inv_mem h
 
-/-- `U_w` meets the conjugate `P_w B P_w⁻¹` of the upper-triangular group trivially: an element of
-both has no nonzero entry above the diagonal. -/
+/-- $`U_w` meets the conjugate $`P_w B P_w^{-1}` of the upper-triangular group trivially: an element
+of both has no nonzero entry above the diagonal. -/
 theorem unitriangularInversionGroup_inf_comap_upperTriangularGroup (w : Equiv.Perm ι) :
     unitriangularInversionGroup R w ⊓ (upperTriangularGroup ι R).comap
       (MulAut.conj (permutationGL (k := R) w)⁻¹).toMonoidHom = ⊥ := by
@@ -186,17 +199,18 @@ theorem unitriangularInversionGroup_inf_comap_upperTriangularGroup (w : Equiv.Pe
   · exact hinv i j hij hw
   · simpa using hgB hw
 
-/-- `U_w ∩ U'_w = 1`. -/
+/-- $`U_w \cap U'_w = 1`. -/
 theorem unitriangularInversionGroup_inf_unitriangularStabilizerGroup (w : Equiv.Perm ι) :
     unitriangularInversionGroup R w ⊓ unitriangularStabilizerGroup R w = ⊥ :=
   eq_bot_iff.mpr <| (inf_le_inf_left _ inf_le_right).trans
     (unitriangularInversionGroup_inf_comap_upperTriangularGroup w).le
 
-/-! ### The factorization `U = U_w U'_w` -/
+/-! ### The factorization $`U = U_w U'_w` -/
 
 omit [Fintype ι] in
-/-- Replacing the column `a` of a matrix of `U'_w`-shape by a column that is `1` at `a` and
-supported on the rows `l < a` with `w⁻¹ l < w⁻¹ a`, together with `a`, keeps the shape. -/
+/-- Replacing the column {lean}`a` of a matrix of $`U'_w`-shape by a column that is $`1` at
+{lean}`a` and supported on the rows $`l < a` with $`w^{-1} l < w^{-1} a`, together with {lean}`a`,
+keeps the shape. -/
 private theorem updateCol_shape (w : Equiv.Perm ι) {H : Matrix ι ι R}
     (hH : H.IsUpperUnitriangular) (hHw : ∀ i j, i < j → w.symm j < w.symm i → H i j = 0) (a : ι)
     (y : ι → R) (S : Finset ι) (hS : ∀ l ∈ S, l < a ∧ w.symm l < w.symm a)
@@ -220,9 +234,11 @@ private theorem updateCol_shape (w : Equiv.Perm ι) {H : Matrix ι ι R}
       exact hy _ (fun h ↦ (hS _ h).2.asymm hw) hij.ne
     · exact hHw i j hij hw
 
-/-- **The column step of the factorization.** Given factors `J` of `U_w`-shape and `H` of
-`U'_w`-shape, the column `a` of both can be replaced so that the shapes are kept and the column
-`a` of the product becomes the column `a` of any upper-unitriangular `u`. -/
+/-- *The column step of the factorization.* Given factors
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` of $`U_w`-shape and {lean}`H` of
+$`U'_w`-shape, the column {lean}`a` of both can be replaced so that the shapes are kept and the
+column {lean}`a` of the product becomes the column {lean}`a` of any upper-unitriangular {lean}`u`.
+-/
 private theorem exists_updateCol_mul_updateCol (w : Equiv.Perm ι) {u J H : Matrix ι ι R}
     (hu : u.IsUpperUnitriangular) (hJ : J.IsUpperUnitriangular)
     (hJw : ∀ i j, i < j → w.symm i < w.symm j → J i j = 0)
@@ -280,8 +296,8 @@ private theorem exists_updateCol_mul_updateCol (w : Equiv.Perm ι) {u J H : Matr
       · simp [x, hia, hi, hσS hi]
       · simp [x, hia, hi]
 
-/-- **Every upper-unitriangular matrix factors as a matrix of `U_w`-shape times a matrix of
-`U'_w`-shape.** -/
+/-- *Every upper-unitriangular matrix factors as a matrix of $`U_w`-shape times a matrix of
+$`U'_w`-shape.* -/
 private theorem exists_mul_eq_of_isUpperUnitriangular (w : Equiv.Perm ι) {u : Matrix ι ι R}
     (hu : u.IsUpperUnitriangular) :
     ∃ J H : Matrix ι ι R, J.IsUpperUnitriangular ∧
@@ -308,9 +324,10 @@ private theorem exists_mul_eq_of_isUpperUnitriangular (w : Equiv.Perm ι) {u : M
     · exact hcol i
     · rw [updateCol_mul_updateCol_apply_of_lt hH.isUpperTriangular (hs c hc), hJH i c hc]
 
-/-- **`U = U_w U'_w`**: every upper-unitriangular matrix is a product `j * h` with `j ∈ U_w` and
-`h ∈ U'_w`. Together with `TauCeti.unitriangularInversionGroup_inf_unitriangularStabilizerGroup`
-the factorization is unique. -/
+/-- *$`U = U_w U'_w`*: every upper-unitriangular matrix is a product $`j \cdot h` with $`j \in U_w`
+and $`h \in U'_w`. Together with
+{name}`TauCeti.unitriangularInversionGroup_inf_unitriangularStabilizerGroup` the factorization is
+unique. -/
 theorem coe_unitriangularInversionGroup_mul_coe_unitriangularStabilizerGroup
     (w : Equiv.Perm ι) :
     (unitriangularInversionGroup R w : Set (GL ι R)) * (unitriangularStabilizerGroup R w :
@@ -328,10 +345,10 @@ theorem coe_unitriangularInversionGroup_mul_coe_unitriangularStabilizerGroup
     · simpa using ⟨hH, hHw⟩
     · simpa using hJH
 
-/-! ### The normal form of the elements of `B P_w B` -/
+/-! ### The normal form of the elements of $`B P_w B` -/
 
-/-- **The normal form of the Bruhat cell.** An element of `GL ι R` lies in the double coset
-`B P_w B` exactly when it is `j * P_w * b` with `j ∈ U_w` and `b` upper triangular. -/
+/-- *The normal form of the Bruhat cell.* An element of {lean}`GL ι R` lies in the double coset
+$`B P_w B` exactly when it is $`j \cdot P_w \cdot b` with $`j \in U_w` and $`b` upper triangular. -/
 theorem mem_doubleCoset_permutationGL_iff (w : Equiv.Perm ι) {g : GL ι R} :
     g ∈ DoubleCoset.doubleCoset (permutationGL (k := R) w) (upperTriangularGroup ι R)
         (upperTriangularGroup ι R) ↔
@@ -365,8 +382,8 @@ theorem mem_doubleCoset_permutationGL_iff (w : Equiv.Perm ι) {g : GL ι R} :
       UpperTriangularGroup.upperUnitriangularGroup_le_upperTriangularGroup
         (unitriangularInversionGroup_le_upperUnitriangularGroup w hj), b, hb, rfl⟩
 
-/-- **Uniqueness of the normal form**: if `j * P_w * b = j' * P_w * b'` with `j, j' ∈ U_w` and
-`b, b'` upper triangular, then `j = j'` and `b = b'`. -/
+/-- *Uniqueness of the normal form*: if $`j \cdot P_w \cdot b = j' \cdot P_w \cdot b'` with
+$`j, j' \in U_w` and $`b, b'` upper triangular, then $`j = j'` and $`b = b'`. -/
 theorem eq_and_eq_of_mul_permutationGL_mul_eq {w : Equiv.Perm ι} {j j' b b' : GL ι R}
     (hj : j ∈ unitriangularInversionGroup R w) (hj' : j' ∈ unitriangularInversionGroup R w)
     (hb : b ∈ upperTriangularGroup ι R) (hb' : b' ∈ upperTriangularGroup ι R)
@@ -391,20 +408,20 @@ theorem eq_and_eq_of_mul_permutationGL_mul_eq {w : Equiv.Perm ι} {j j' b b' : G
 /-! ### The parametrization of the Bruhat cell by inversion coordinates -/
 
 variable (R) in
-/-- The **Bruhat cell** of `w`: the image `B P_w B / B` of the double coset `B P_w B` in the flag
-quotient `GL ι R ⧸ B`. -/
+/-- The *Bruhat cell* of {lean}`w`: the image $`B P_w B / B` of the double coset $`B P_w B` in the
+flag quotient $`\operatorname{GL} \iota R / B`. -/
 def bruhatCell (w : Equiv.Perm ι) : Set (GL ι R ⧸ upperTriangularGroup ι R) :=
   QuotientGroup.mk '' DoubleCoset.doubleCoset (permutationGL (k := R) w)
     (upperTriangularGroup ι R) (upperTriangularGroup ι R)
 
-/-- The coset `j P_w B` of an element `j ∈ U_w` lies in the Bruhat cell of `w`. -/
+/-- The coset $`j P_w B` of an element $`j \in U_w` lies in the Bruhat cell of {lean}`w`. -/
 theorem mk_mul_permutationGL_mem_bruhatCell {w : Equiv.Perm ι} {j : GL ι R}
     (hj : j ∈ unitriangularInversionGroup R w) :
     (QuotientGroup.mk (j * permutationGL (k := R) w) : GL ι R ⧸ upperTriangularGroup ι R) ∈
       bruhatCell R w :=
   ⟨_, (mem_doubleCoset_permutationGL_iff w).mpr ⟨j, hj, 1, one_mem _, (mul_one _).symm⟩, rfl⟩
 
-/-- **The points of the Bruhat cell**: they are the cosets `j P_w B` with `j ∈ U_w`. -/
+/-- *The points of the Bruhat cell*: they are the cosets $`j P_w B` with $`j \in U_w`. -/
 theorem mem_bruhatCell_iff {w : Equiv.Perm ι} {x : GL ι R ⧸ upperTriangularGroup ι R} :
     x ∈ bruhatCell R w ↔
       ∃ j ∈ unitriangularInversionGroup R w,
@@ -417,8 +434,8 @@ theorem mem_bruhatCell_iff {w : Equiv.Perm ι} {x : GL ι R ⧸ upperTriangularG
     exact mk_mul_permutationGL_mem_bruhatCell hj
 
 variable (R) in
-/-- **The Bruhat cell is parametrized by `U_w`**: `j ↦ j P_w B` is a bijection from `U_w` onto
-the Bruhat cell `B P_w B / B`. -/
+/-- *The Bruhat cell is parametrized by $`U_w`*: $`j \mapsto j P_w B` is a bijection from $`U_w`
+onto the Bruhat cell $`B P_w B / B`. -/
 def unitriangularInversionGroupEquivBruhatCell (w : Equiv.Perm ι) :
     unitriangularInversionGroup R w ≃ bruhatCell R w :=
   Equiv.ofBijective
@@ -430,7 +447,7 @@ def unitriangularInversionGroupEquivBruhatCell (w : Equiv.Perm ι) :
         obtain ⟨j, hj, rfl⟩ := mem_bruhatCell_iff.mp hx
         exact ⟨⟨j, hj⟩, rfl⟩⟩
 
-/-- The point of the Bruhat cell attached to `j ∈ U_w` is the coset `j P_w B`. -/
+/-- The point of the Bruhat cell attached to $`j \in U_w` is the coset $`j P_w B`. -/
 @[simp]
 theorem coe_unitriangularInversionGroupEquivBruhatCell_apply (w : Equiv.Perm ι)
     (j : unitriangularInversionGroup R w) :
@@ -438,8 +455,8 @@ theorem coe_unitriangularInversionGroupEquivBruhatCell_apply (w : Equiv.Perm ι)
       QuotientGroup.mk ((j : GL ι R) * permutationGL (k := R) w) :=
   (rfl)
 
-/-- The elements of `U_w` are exactly the upper-unitriangular matrices whose entries above the
-diagonal vanish off the inversions of `w⁻¹`. -/
+/-- The elements of $`U_w` are exactly the upper-unitriangular matrices whose entries above the
+diagonal vanish off the inversions of $`w^{-1}`. -/
 private theorem mem_unitriangularInversionGroup_iff_notMem_inversions (w : Equiv.Perm ι)
     (g : GL ι R) :
     g ∈ unitriangularInversionGroup R w ↔ (g : Matrix ι ι R).IsUpperUnitriangular ∧
@@ -451,24 +468,24 @@ private theorem mem_unitriangularInversionGroup_iff_notMem_inversions (w : Equiv
     fun hg => ⟨hg.1, fun i j hij hw => hg.2 i j hij ((h i j hij).mpr hw)⟩⟩
 
 variable (R) in
-/-- **The coordinates of `U_w`**: an element of `U_w` is determined by its entries at the
-inversions of `w⁻¹`, and these entries are arbitrary. This is
-`TauCeti.unitriangularGroupEquivFunOfSupported` for the inversions of `w⁻¹`. -/
+/-- *The coordinates of $`U_w`*: an element of $`U_w` is determined by its entries at the
+inversions of $`w^{-1}`, and these entries are arbitrary. This is
+{name}`TauCeti.unitriangularGroupEquivFunOfSupported` for the inversions of $`w^{-1}`. -/
 def unitriangularInversionGroupEquivFun (w : Equiv.Perm ι) :
     unitriangularInversionGroup R w ≃ (Finset.univ.inversions ⇑w.symm → R) :=
   unitriangularGroupEquivFunOfSupported _ (fun p => p ∈ Finset.univ.inversions ⇑w.symm)
     (fun _ hp => (Finset.mem_inversions.mp hp).2.2.1)
     (mem_unitriangularInversionGroup_iff_notMem_inversions w)
 
-/-- The coordinates of `j ∈ U_w` are its entries at the inversions of `w⁻¹`. -/
+/-- The coordinates of $`j \in U_w` are its entries at the inversions of $`w^{-1}`. -/
 @[simp]
 theorem unitriangularInversionGroupEquivFun_apply (w : Equiv.Perm ι)
     (j : unitriangularInversionGroup R w) (p : Finset.univ.inversions ⇑w.symm) :
     unitriangularInversionGroupEquivFun R w j p = ((j : GL ι R) : Matrix ι ι R) p.val.1 p.val.2 :=
   unitriangularGroupEquivFunOfSupported_apply _ _ _ _ _ _
 
-/-- The element of `U_w` with coordinates `c` has the entry `c (i, j)` at an inversion `(i, j)` of
-`w⁻¹`. -/
+/-- The element of $`U_w` with coordinates {lean}`c` has the entry $`c(i, j)` at an inversion
+$`(i, j)` of $`w^{-1}`. -/
 @[simp]
 theorem unitriangularInversionGroupEquivFun_symm_apply_of_mem_inversions (w : Equiv.Perm ι)
     (c : Finset.univ.inversions ⇑w.symm → R) {i j : ι}
@@ -479,7 +496,7 @@ theorem unitriangularInversionGroupEquivFun_symm_apply_of_mem_inversions (w : Eq
   exact unitDiagonalMatrixOfEntries_apply_of_mem _ c
     (ne_of_lt (Finset.mem_inversions.mp h).2.2.1) h
 
-/-- The element of `U_w` with coordinates `c` has the diagonal entries `1`. -/
+/-- The element of $`U_w` with coordinates {lean}`c` has the diagonal entries $`1`. -/
 @[simp]
 theorem unitriangularInversionGroupEquivFun_symm_apply_self (w : Equiv.Perm ι)
     (c : Finset.univ.inversions ⇑w.symm → R) (i : ι) :
@@ -487,8 +504,8 @@ theorem unitriangularInversionGroupEquivFun_symm_apply_self (w : Equiv.Perm ι)
   rw [unitriangularInversionGroupEquivFun, unitriangularGroupEquivFunOfSupported_symm_apply_coe,
     unitDiagonalMatrixOfEntries_apply_self]
 
-/-- The element of `U_w` with coordinates `c` has the entry `0` off the diagonal and off the
-inversions of `w⁻¹`. -/
+/-- The element of $`U_w` with coordinates {lean}`c` has the entry $`0` off the diagonal and off the
+inversions of $`w^{-1}`. -/
 @[simp]
 theorem unitriangularInversionGroupEquivFun_symm_apply_of_notMem_inversions (w : Equiv.Perm ι)
     (c : Finset.univ.inversions ⇑w.symm → R) {i j : ι} (hij : i ≠ j)
@@ -497,16 +514,16 @@ theorem unitriangularInversionGroupEquivFun_symm_apply_of_notMem_inversions (w :
   rw [unitriangularInversionGroupEquivFun, unitriangularGroupEquivFunOfSupported_symm_apply_coe,
     unitDiagonalMatrixOfEntries_apply_of_notMem _ _ hij h]
 
-/-- **The number of points of the Bruhat cell**: it is `|R| ^ N`, where `N` is the number of
-inversions of `w⁻¹`. Cardinalities are `Nat.card`, so for an infinite ring and `N > 0` both sides
-are `0`. -/
+/-- *The number of points of the Bruhat cell*: it is $`|R|^N`, where $`N` is the number of
+inversions of $`w^{-1}`. Cardinalities are {name}`Nat.card`, so for an infinite ring and $`N > 0`
+both sides are $`0`. -/
 theorem natCard_bruhatCell (w : Equiv.Perm ι) :
     Nat.card (bruhatCell R w) = Nat.card R ^ (Finset.univ.inversions ⇑w.symm).card := by
   rw [Nat.card_congr ((unitriangularInversionGroupEquivBruhatCell R w).symm.trans
     (unitriangularInversionGroupEquivFun R w)), Nat.card_fun, Nat.card_eq_finsetCard]
 
-/-- **The point-count formula**: the Bruhat cell of a permutation `w` of `Fin n` has
-`|R| ^ ℓ(w)` points, for `ℓ` the Coxeter length. -/
+/-- *The point-count formula*: the Bruhat cell of a permutation {lean}`w` of {lean}`Fin n` has
+$`|R|^{\mathcal{l}}(w)` points, for $`\mathcal{l}` the Coxeter length. -/
 theorem natCard_bruhatCell_eq_pow_length {n : ℕ} (w : Equiv.Perm (Fin n)) :
     Nat.card (bruhatCell R w) = Nat.card R ^ (permCoxeterSystem n).length w := by
   rw [natCard_bruhatCell, ← (permCoxeterSystem n).length_inv,
@@ -514,7 +531,7 @@ theorem natCard_bruhatCell_eq_pow_length {n : ℕ} (w : Equiv.Perm (Fin n)) :
 
 end CommRing
 
-/-- **The Bruhat cells cover the flag quotient** of `GLₘ` over a field. -/
+/-- *The Bruhat cells cover the flag quotient* of $`\operatorname{GL}_m` over a field. -/
 theorem iUnion_bruhatCell {k : Type*} [Field k] {m : ℕ} :
     ⋃ w : Equiv.Perm (Fin m), bruhatCell k w = Set.univ := by
   refine Set.eq_univ_of_forall fun x ↦ ?_

@@ -14,80 +14,98 @@ public import TauCeti.Data.Matrix.Block
 public import TauCeti.Data.Matrix.Composition
 public import TauCeti.LinearAlgebra.Matrix.StarProjection.Basic
 public import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Murray–von Neumann equivalence of matrix projections
 
-Let `R` be a star ring. Square matrices `p : Matrix m m R` and `q : Matrix n n R`, possibly of
-different sizes, are *Murray–von Neumann equivalent* when both are star projections and there is a
-rectangular matrix `v : Matrix n m R` with `vᴴ * v = p` and `v * vᴴ = q`. This is the equivalence
-relation on matrix projections from which the projection monoid `V(A)` and the group `K₀(A)` of a
-C⋆-algebra `A` are built. The matrices are rectangular on purpose: over `ℂ` the row `(1 0)`
-witnesses that the rank-one projection `diag(1, 0)` of size two is equivalent to the identity
-of size one, which no comparison of matrices of a single size can see.
+Let $`R` be a star ring. Square matrices $`p`, a {name}`Matrix` indexed by $`m \times m` with
+entries in $`R` and $`q`, a {name}`Matrix` indexed by $`n \times n` with entries in $`R`, possibly
+of different sizes, are _Murray–von Neumann equivalent_ when both are star projections and there is
+a rectangular matrix $`v`, a {name}`Matrix` indexed by $`n \times m` with entries in $`R`, with
+$`v^{\mathsf{H}} v = p` and $`v v^{\mathsf{H}} = q`.
+This is the equivalence relation on matrix projections from which the projection monoid $`V(A)` and
+the group $`K_0(A)` of a C⋆-algebra $`A` are built. The matrices are rectangular on purpose: over
+$`\mathbb{C}` the row $`\begin{pmatrix} 1 & 0 \end{pmatrix}` witnesses that the rank-one projection
+$`\operatorname{diag}(1, 0)` of size two is equivalent to the identity of size one, which no
+comparison of matrices of a single size can see.
 
-Everything here is algebraic, so it is stated for matrices over a star ring `R`. For a C⋆-algebra
-`A`, the matrix algebra `CStarMatrix m m A` is a type synonym for `Matrix m m A` with the same
-multiplication and star operation. Over any star ring an equivalence is implemented by a partial
-isometry. Only the statement that every implementing matrix is one, so that `v * vᴴ` is a
-projection as soon as `vᴴ * v` is, needs `vᴴ * v = 0` to force `v = 0` for rectangular matrices.
-That holds over a star-ordered ring with `IsProperStar`, such as `ℂ` or a C⋆-algebra with its
-spectral order (`Matrix.conjTranspose_mul_self_eq_zero`).
+Everything here is algebraic, so it is stated for matrices over a star ring $`R`. For a C⋆-algebra
+$`A`, the matrix algebra
+{name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix` indexed by
+$`m \times m` is a type synonym for {forward_lean}`Matrix m m A` with the same multiplication and
+star operation. Over any star ring an equivalence is implemented by a partial isometry. Only the
+statement that every implementing matrix is one, so that
+$`v v^{\mathsf{H}}` is a projection as soon as $`v^{\mathsf{H}} v` is, needs $`v^{\mathsf{H}} v = 0`
+to force $`v = 0` for rectangular matrices. That holds over a star-ordered ring with
+{name}`IsProperStar`, such as $`\mathbb{C}` or a C⋆-algebra with its spectral order
+({name}`Matrix.conjTranspose_mul_self_eq_zero`).
 
 ## Main definitions
 
-* `Matrix.IsMurrayVonNeumannEquivalent p q`: the matrix projections `p` and `q` are
-  Murray–von Neumann equivalent.
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent` of $`p` and $`q`: the matrix projections $`p` and
+  $`q` are Murray–von Neumann equivalent.
 
 ## Main statements
 
-* `Matrix.IsMurrayVonNeumannEquivalent.refl`, `Matrix.IsMurrayVonNeumannEquivalent.symm` and
-  `Matrix.IsMurrayVonNeumannEquivalent.trans`: the relation is an equivalence relation on
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent.refl`,
+  {forward}`Matrix.IsMurrayVonNeumannEquivalent.symm` and
+  {forward}`Matrix.IsMurrayVonNeumannEquivalent.trans`: the relation is an equivalence relation on
   matrix projections of all sizes.
-* `IsStarProjection.isMurrayVonNeumannEquivalent_mul_mul_star`: unitary conjugacy implies
-  equivalence. More generally, `IsStarProjection.isMurrayVonNeumannEquivalent_mul_mul_conjTranspose`
-  compresses by a rectangular matrix that is isometric on the range of the projection.
-* `Matrix.IsMurrayVonNeumannEquivalent.reindex`, `Matrix.IsMurrayVonNeumannEquivalent.fromBlocks`
-  and `Matrix.IsMurrayVonNeumannEquivalent.map`: the relation is preserved by reindexing, by block
-  sums and by entrywise star ring homomorphisms.
-* `Matrix.IsMurrayVonNeumannEquivalent.add`: equivalence is compatible with orthogonal sums
-  `p + q` of projections in a single matrix algebra.
-* `Matrix.IsMurrayVonNeumannEquivalent.sum_map_eq`: an additive map `f` with
-  `f (a * b) = f (b * a)` has the same diagonal sum on equivalent projections.
-* `IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_zero`,
-  `IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_iff`,
-  `Matrix.isMurrayVonNeumannEquivalent_fromBlocks_comm` and
-  `Matrix.isMurrayVonNeumannEquivalent_fromBlocks_assoc`: padding by a zero block, and
+* {forward}`IsStarProjection.isMurrayVonNeumannEquivalent_mul_mul_star`: unitary conjugacy implies
+  equivalence. More generally,
+  {forward}`IsStarProjection.isMurrayVonNeumannEquivalent_mul_mul_conjTranspose` compresses by a
+  rectangular matrix that is isometric on the range of the projection.
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent.reindex`,
+  {forward}`Matrix.IsMurrayVonNeumannEquivalent.fromBlocks` and
+  {forward}`Matrix.IsMurrayVonNeumannEquivalent.map`: the relation is preserved by reindexing, by
+  block sums and by entrywise star ring homomorphisms.
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent.add`: equivalence is compatible with orthogonal sums
+  $`p + q` of projections in a single matrix algebra.
+* {forward}`Matrix.IsMurrayVonNeumannEquivalent.sum_map_eq`: an additive map $`f` with
+  $`f(a \cdot b) = f(b \cdot a)` has the same diagonal sum on equivalent projections.
+* {forward}`IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_zero`,
+  {forward}`IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_iff`,
+  {forward}`Matrix.isMurrayVonNeumannEquivalent_fromBlocks_comm` and
+  {forward}`Matrix.isMurrayVonNeumannEquivalent_fromBlocks_assoc`: padding by a zero block, and
   commutativity and associativity of block sums, up to equivalence.
-* `Matrix.isMurrayVonNeumannEquivalent_of_mul_conjTranspose_mul_self_eq`: a rectangular partial
-  isometry `v` gives `vᴴ * v ∼ v * vᴴ`. Conversely every equivalence is implemented by a partial
-  isometry (`Matrix.IsMurrayVonNeumannEquivalent.exists_mul_conjTranspose_mul_self_eq`), so for
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_of_mul_conjTranspose_mul_self_eq`: a rectangular
+  partial isometry $`v` gives $`v^{\mathsf{H}} v \sim v v^{\mathsf{H}}`. Conversely every
+  equivalence is implemented by a partial isometry
+  ({forward}`Matrix.IsMurrayVonNeumannEquivalent.exists_mul_conjTranspose_mul_self_eq`), so for
   square matrices the implementing elements are exactly the partial isometries in the sense of
-  Mathlib's `IsStarPartialIsometry`
-  (`Matrix.isMurrayVonNeumannEquivalent_iff_exists_isStarPartialIsometry`).
-* `Matrix.isMurrayVonNeumannEquivalent_of_isStarProjection`: over a star-ordered proper star
-  ring, a matrix `v` with `vᴴ * v` a projection implements `vᴴ * v ∼ v * vᴴ`.
-* `Matrix.isMurrayVonNeumannEquivalent_iff_exists_mem_unitary_mul_fromBlocks_mul_star`: projections
-  are equivalent exactly when `p ⊕ 0` and `0 ⊕ q` are unitarily conjugate, and
-  `Matrix.IsMurrayVonNeumannEquivalent.exists_isSelfAdjoint_mem_unitary_mul_fromBlocks_mul_star`
-  supplies the conjugating self-adjoint unitary `!![1 - p, vᴴ; v, 1 - q]`.
-* `IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_one_sub`: over a ring, `p ⊕ (1 - p)`
-  is equivalent to the identity matrix.
-* `Matrix.isMurrayVonNeumannEquivalent_single_one` and
-  `Matrix.IsMurrayVonNeumannEquivalent.rank_eq`: diagonal matrix units of any sizes are
+  Mathlib's {name}`IsStarPartialIsometry`
+  ({forward}`Matrix.isMurrayVonNeumannEquivalent_iff_exists_isStarPartialIsometry`).
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_of_isStarProjection`: over a star-ordered proper
+  star ring, a matrix $`v` with $`v^{\mathsf{H}} v` a projection implements
+  $`v^{\mathsf{H}} v \sim v v^{\mathsf{H}}`.
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_iff_exists_mem_unitary_mul_fromBlocks_mul_star`:
+  projections are equivalent exactly when $`p \oplus 0` and $`0 \oplus q` are unitarily conjugate,
+  and
+  {forward}`Matrix.IsMurrayVonNeumannEquivalent.exists_isSelfAdjoint_mem_unitary_mul_fromBlocks_mul_star`
+  supplies the conjugating self-adjoint unitary
+  $`\begin{pmatrix} 1 - p & v^{\mathsf{H}} \\ v & 1 - q \end{pmatrix}`.
+* {forward}`IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_one_sub`: over a ring,
+  $`p \oplus (1 - p)` is equivalent to the identity matrix.
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_single_one` and
+  {forward}`Matrix.IsMurrayVonNeumannEquivalent.rank_eq`: diagonal matrix units of any sizes are
   equivalent, and over a commutative star ring with the strong rank condition equivalent
   projections have equal rank.
-* `Matrix.isMurrayVonNeumannEquivalent_comp_iff`: the flattening `M_k(M_n(R)) ≅ M_{k × n}(R)` of
-  Mathlib's `Matrix.comp` preserves and reflects equivalence of projections.
-* `Matrix.isMurrayVonNeumannEquivalent_comp_map_singleNonUnitalStarRingHom`: the flattening of the
-  image of a projection `p` under the corner embedding `Matrix.singleNonUnitalStarRingHom R i`,
-  `r ↦ r eᵢᵢ`, is equivalent to `p`.
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_comp_iff`: the flattening
+  $`M_k(M_n(R)) \cong M_{k \times n}(R)` of Mathlib's {name}`Matrix.comp` preserves and reflects
+  equivalence of projections.
+* {forward}`Matrix.isMurrayVonNeumannEquivalent_comp_map_singleNonUnitalStarRingHom`: the flattening
+  of the image of a projection $`p` under the corner embedding
+  {name}`Matrix.singleNonUnitalStarRingHom` for $`R` and $`i`, $`r \mapsto r e_{ii}`, is equivalent
+  to $`p`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Definition 4.6.1 and Propositions 4.6.2–4.6.6.
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
   Cambridge University Press (2000), Chapter 2.
 -/
 
@@ -101,9 +119,9 @@ section NonUnitalSemiring
 
 variable [NonUnitalSemiring R] [StarRing R]
 
-/-- Square matrices `p` and `q`, possibly of different sizes, are **Murray–von Neumann
-equivalent** when both are star projections and `vᴴ * v = p` and `v * vᴴ = q` for some rectangular
-matrix `v`. -/
+/-- Square matrices {lean}`p` and {lean}`q`, possibly of different sizes, are *Murray–von Neumann
+equivalent* when both are star projections and $`v^{\mathsf{H}} v = p` and $`v v^{\mathsf{H}} = q`
+for some rectangular matrix $`v`. -/
 @[mk_iff]
 structure IsMurrayVonNeumannEquivalent (p : Matrix m m R) (q : Matrix n n R) : Prop where
   protected isStarProjection_left : IsStarProjection p
@@ -124,8 +142,8 @@ theorem isMurrayVonNeumannEquivalent_self_iff {p : Matrix m m R} :
     IsMurrayVonNeumannEquivalent p p ↔ IsStarProjection p :=
   ⟨IsMurrayVonNeumannEquivalent.isStarProjection_left, .refl⟩
 
-/-- Murray–von Neumann equivalence is symmetric: if `v` implements `p ∼ q` then `vᴴ` implements
-`q ∼ p`. -/
+/-- Murray–von Neumann equivalence is symmetric: if $`v` implements $`p \sim q` then
+$`v^{\mathsf{H}}` implements $`q \sim p`. -/
 @[symm]
 theorem IsMurrayVonNeumannEquivalent.symm {p : Matrix m m R} {q : Matrix n n R}
     (h : IsMurrayVonNeumannEquivalent p q) : IsMurrayVonNeumannEquivalent q p := by
@@ -137,8 +155,8 @@ theorem isMurrayVonNeumannEquivalent_comm {p : Matrix m m R} {q : Matrix n n R} 
     IsMurrayVonNeumannEquivalent p q ↔ IsMurrayVonNeumannEquivalent q p :=
   ⟨.symm, .symm⟩
 
-/-- Murray–von Neumann equivalence is transitive: if `v` implements `p ∼ q` and `w` implements
-`q ∼ r` then `w * v` implements `p ∼ r`. -/
+/-- Murray–von Neumann equivalence is transitive: if $`v` implements $`p \sim q` and $`w` implements
+$`q \sim r` then $`w \cdot v` implements $`p \sim r`. -/
 @[trans]
 theorem IsMurrayVonNeumannEquivalent.trans {p : Matrix m m R} {q : Matrix n n R}
     {r : Matrix o o R} (h₁ : IsMurrayVonNeumannEquivalent p q)
@@ -155,8 +173,8 @@ theorem IsMurrayVonNeumannEquivalent.trans {p : Matrix m m R} {q : Matrix n n R}
       _ = (w * wᴴ) * (w * wᴴ) := by rw [hvq, ← hwq]; simp only [Matrix.mul_assoc]
       _ = r := by rw [hwr, hr.isIdempotentElem.eq]
 
-/-- A rectangular partial isometry `v`, one with `v * vᴴ * v = v`, implements the equivalence of
-its initial projection `vᴴ * v` with its final projection `v * vᴴ`. -/
+/-- A rectangular partial isometry {lean}`v`, one with {lean}`v * vᴴ * v = v`, implements the
+equivalence of its initial projection {lean}`vᴴ * v` with its final projection {lean}`v * vᴴ`. -/
 theorem isMurrayVonNeumannEquivalent_of_mul_conjTranspose_mul_self_eq {v : Matrix n m R}
     (hv : v * vᴴ * v = v) : IsMurrayVonNeumannEquivalent (vᴴ * v) (v * vᴴ) := by
   have hv' : vᴴ * v * vᴴ = vᴴ := by
@@ -167,14 +185,14 @@ theorem isMurrayVonNeumannEquivalent_of_mul_conjTranspose_mul_self_eq {v : Matri
   · rw [IsIdempotentElem, ← Matrix.mul_assoc, hv]
   · rw [IsSelfAdjoint, star_eq_conjTranspose, conjTranspose_mul, conjTranspose_conjTranspose]
 
-/-- For square matrices, a partial isometry in the sense of `IsStarPartialIsometry` implements
+/-- For square matrices, a partial isometry in the sense of {name}`IsStarPartialIsometry` implements
 the equivalence of its initial and final projections. -/
 theorem _root_.IsStarPartialIsometry.isMurrayVonNeumannEquivalent {v : Matrix m m R}
     (hv : IsStarPartialIsometry v) : IsMurrayVonNeumannEquivalent (star v * v) (v * star v) :=
   isMurrayVonNeumannEquivalent_of_mul_conjTranspose_mul_self_eq hv.mul_star_mul_self
 
-/-- **Compression of a projection.** If `wᴴ * w` acts as the identity on the range of the
-projection `p`, then `p` is equivalent to `w * p * wᴴ`, through `w * p`. -/
+/-- *Compression of a projection.* If {lean}`wᴴ * w` acts as the identity on the range of the
+projection {lean}`p`, then {lean}`p` is equivalent to {lean}`w * p * wᴴ`, through $`w \cdot p`. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_mul_mul_conjTranspose
     {p : Matrix m m R} (hp : IsStarProjection p) {w : Matrix n m R} (hw : wᴴ * w * p = p) :
     IsMurrayVonNeumannEquivalent p (w * p * wᴴ) := by
@@ -224,8 +242,9 @@ theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_reindex {m' : Type*
     IsMurrayVonNeumannEquivalent p (reindex e e p) := by
   simpa using (IsMurrayVonNeumannEquivalent.refl hp).reindex (Equiv.refl m) e
 
-/-- **Additivity.** Murray–von Neumann equivalence is compatible with block sums: if `v₁` and `v₂`
-implement `p₁ ∼ q₁` and `p₂ ∼ q₂`, then `v₁ ⊕ v₂` implements `p₁ ⊕ p₂ ∼ q₁ ⊕ q₂`. -/
+/-- *Additivity.* Murray–von Neumann equivalence is compatible with block sums: if $`v_1` and $`v_2`
+implement $`p_1 \sim q_1` and $`p_2 \sim q_2`, then $`v_1 \oplus v_2` implements
+$`p_1 \oplus p_2 \sim q_1 \oplus q_2`. -/
 theorem IsMurrayVonNeumannEquivalent.fromBlocks {m' n' : Type*} [Fintype m'] [Fintype n']
     {p₁ : Matrix m m R} {q₁ : Matrix n n R} {p₂ : Matrix m' m' R} {q₂ : Matrix n' n' R}
     (h₁ : IsMurrayVonNeumannEquivalent p₁ q₁) (h₂ : IsMurrayVonNeumannEquivalent p₂ q₂) :
@@ -236,8 +255,8 @@ theorem IsMurrayVonNeumannEquivalent.fromBlocks {m' n' : Type*} [Fintype m'] [Fi
     Matrix.fromBlocks v₁ 0 0 v₂, ?_, ?_⟩ <;>
   simp [fromBlocks_conjTranspose, fromBlocks_multiply, hvp₁, hvp₂, hvq₁, hvq₂]
 
-/-- **Padding by zero.** A matrix projection `p` is equivalent to `p ⊕ 0` for a zero block of any
-size. -/
+/-- *Padding by zero.* A matrix projection {lean}`p` is equivalent to $`p \oplus 0` for a zero block
+of any size. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_zero {p : Matrix m m R}
     (hp : IsStarProjection p) :
     IsMurrayVonNeumannEquivalent p (fromBlocks p 0 0 (0 : Matrix n n R)) := by
@@ -252,8 +271,8 @@ theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_zero {p 
       ext (i | i) (j | j) <;> simp [Matrix.mul_apply]
     rw [h, hpH, hp.isIdempotentElem.eq]
 
-/-- **Padding by zero.** A matrix projection `p` is equivalent to `0 ⊕ p` for a zero block of any
-size. -/
+/-- *Padding by zero.* A matrix projection {lean}`p` is equivalent to $`0 \oplus p` for a zero block
+of any size. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_zero_fromBlocks {p : Matrix m m R}
     (hp : IsStarProjection p) :
     IsMurrayVonNeumannEquivalent p (fromBlocks (0 : Matrix n n R) 0 0 p) := by
@@ -268,7 +287,7 @@ theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_zero_fromBlocks {p 
       ext (i | i) (j | j) <;> simp [Matrix.mul_apply]
     rw [h, hpH, hp.isIdempotentElem.eq]
 
-/-- **Padding to orthogonal projections.** `p ⊕ 0 ∼ 0 ⊕ q` exactly when `p ∼ q`. -/
+/-- *Padding to orthogonal projections.* $`p \oplus 0 \sim 0 \oplus q` exactly when $`p \sim q`. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_iff {p : Matrix m m R}
     {q : Matrix n n R} (hp : IsStarProjection p) (hq : IsStarProjection q) :
     IsMurrayVonNeumannEquivalent (fromBlocks p 0 0 (0 : Matrix n n R))
@@ -278,7 +297,8 @@ theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_iff {p :
     fun h ↦ hp.isMurrayVonNeumannEquivalent_fromBlocks_zero.symm.trans
       (h.trans hq.isMurrayVonNeumannEquivalent_zero_fromBlocks)⟩
 
-/-- **Commutativity of block sums.** For matrix projections `p` and `q`, `p ⊕ q ∼ q ⊕ p`. -/
+/-- *Commutativity of block sums.* For matrix projections {lean}`p` and {lean}`q`,
+$`p \oplus q \sim q \oplus p`. -/
 theorem isMurrayVonNeumannEquivalent_fromBlocks_comm {p : Matrix m m R} {q : Matrix n n R}
     (hp : IsStarProjection p) (hq : IsStarProjection q) :
     IsMurrayVonNeumannEquivalent (fromBlocks p 0 0 q) (fromBlocks q 0 0 p) := by
@@ -286,8 +306,8 @@ theorem isMurrayVonNeumannEquivalent_fromBlocks_comm {p : Matrix m m R} {q : Mat
     (Equiv.sumComm m n) using 1
   ext (i | i) (j | j) <;> simp
 
-/-- **Associativity of block sums.** For matrix projections `p`, `q` and `r`,
-`(p ⊕ q) ⊕ r ∼ p ⊕ (q ⊕ r)`. -/
+/-- *Associativity of block sums.* For matrix projections {lean}`p`, {lean}`q` and {lean}`r`,
+$`(p \oplus q) \oplus r \sim p \oplus (q \oplus r)`. -/
 theorem isMurrayVonNeumannEquivalent_fromBlocks_assoc {p : Matrix m m R} {q : Matrix n n R}
     {r : Matrix o o R} (hp : IsStarProjection p) (hq : IsStarProjection q)
     (hr : IsStarProjection r) :
@@ -308,8 +328,8 @@ theorem IsMurrayVonNeumannEquivalent.map {S F : Type*} [NonUnitalSemiring S] [St
   · rw [← conjTranspose_map f fun _ ↦ map_star f _, ← Matrix.map_mul, hvp]
   · rw [← conjTranspose_map f fun _ ↦ map_star f _, ← Matrix.map_mul, hvq]
 
-/-- Every Murray–von Neumann equivalence is implemented by a partial isometry: if `v` implements
-`p ∼ q`, then so does the partial isometry `v * p`. -/
+/-- Every Murray–von Neumann equivalence is implemented by a partial isometry: if $`v` implements
+$`p \sim q`, then so does the partial isometry $`v \cdot p`. -/
 theorem IsMurrayVonNeumannEquivalent.exists_mul_conjTranspose_mul_self_eq {p : Matrix m m R}
     {q : Matrix n n R} (h : IsMurrayVonNeumannEquivalent p q) :
     ∃ v : Matrix n m R, vᴴ * v = p ∧ v * vᴴ = q ∧ v * vᴴ * v = v := by
@@ -335,8 +355,8 @@ theorem isMurrayVonNeumannEquivalent_iff_exists_isStarPartialIsometry {p q : Mat
   · rintro ⟨v, hv, rfl, rfl⟩
     exact hv.isMurrayVonNeumannEquivalent
 
-/-- **Orthogonal sums.** If `p ∼ p'` and `q ∼ q'`, where `p` is orthogonal to `q` and `p'` to `q'`,
-then `p + q ∼ p' + q'`. -/
+/-- *Orthogonal sums.* If $`p \sim p'` and $`q \sim q'`, where {lean}`p` is orthogonal to {lean}`q`
+and {lean}`p'` to {lean}`q'`, then $`p + q \sim p' + q'`. -/
 theorem IsMurrayVonNeumannEquivalent.add {p q : Matrix m m R} {p' q' : Matrix n n R}
     (h₁ : IsMurrayVonNeumannEquivalent p p') (h₂ : IsMurrayVonNeumannEquivalent q q')
     (hpq : p * q = 0) (hpq' : p' * q' = 0) : IsMurrayVonNeumannEquivalent (p + q) (p' + q') := by
@@ -367,8 +387,8 @@ theorem IsMurrayVonNeumannEquivalent.add {p q : Matrix m m R} {p' q' : Matrix n 
       mul_conjTranspose_eq_zero_of_mul_eq_zero hq.isSelfAdjoint hvr hwr hpq,
       mul_conjTranspose_eq_zero_of_mul_eq_zero hp.isSelfAdjoint hwr hvr hqp, add_zero, zero_add]
 
-/-- An additive map `f` with `f (a * b) = f (b * a)`, such as a tracial functional, has the same
-diagonal sum on Murray–von Neumann equivalent projections of any sizes. -/
+/-- An additive map {lean}`f` with $`f(a \cdot b) = f(b \cdot a)`, such as a tracial functional, has
+the same diagonal sum on Murray–von Neumann equivalent projections of any sizes. -/
 theorem IsMurrayVonNeumannEquivalent.sum_map_eq {M F : Type*} [AddCommMonoid M] [FunLike F R M]
     [AddMonoidHomClass F R M] (f : F) (hf : ∀ a b, f (a * b) = f (b * a)) {p : Matrix m m R}
     {q : Matrix n n R} (h : IsMurrayVonNeumannEquivalent p q) :
@@ -382,16 +402,16 @@ section Semiring
 
 variable [Semiring R] [StarRing R]
 
-/-- **Unitary conjugacy implies equivalence.** A matrix projection `p` is equivalent to its
-conjugate `u * p * star u` by a unitary `u`. -/
+/-- *Unitary conjugacy implies equivalence.* A matrix projection {lean}`p` is equivalent to its
+conjugate {lean}`u * p * star u` by a unitary {lean}`u`. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_mul_mul_star [DecidableEq m]
     {p : Matrix m m R} (hp : IsStarProjection p) {u : Matrix m m R} (hu : u ∈ unitary _) :
     IsMurrayVonNeumannEquivalent p (u * p * star u) := by
   refine hp.isMurrayVonNeumannEquivalent_mul_mul_conjTranspose ?_
   rw [← star_eq_conjTranspose, Unitary.star_mul_self_of_mem hu, Matrix.one_mul]
 
-/-- If a unitary conjugates `p ⊕ 0` to `0 ⊕ q` for a matrix projection `p`, then `q` is a matrix
-projection equivalent to `p`. -/
+/-- If a unitary conjugates $`p \oplus 0` to $`0 \oplus q` for a matrix projection {lean}`p`, then
+{lean}`q` is a matrix projection equivalent to {lean}`p`. -/
 theorem isMurrayVonNeumannEquivalent_of_mem_unitary_mul_fromBlocks_mul_star [DecidableEq m]
     [DecidableEq n] {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjection p)
     {w : Matrix (m ⊕ n) (m ⊕ n) R} (hw : w ∈ unitary _)
@@ -403,15 +423,16 @@ theorem isMurrayVonNeumannEquivalent_of_mem_unitary_mul_fromBlocks_mul_star [Dec
   have hq := (isStarProjection_fromBlocks_zero₁₂_zero₂₁_iff.mp h.isStarProjection_right).2
   exact h.trans (hq.isMurrayVonNeumannEquivalent_zero_fromBlocks (n := m)).symm
 
-/-- Diagonal matrix units of any sizes are equivalent: `single j i 1` implements
-`single i i 1 ∼ single j j 1`. -/
+/-- Diagonal matrix units of any sizes are equivalent: {lean}`single j i 1` implements
+$`\operatorname{single}(i, i, 1) \sim \operatorname{single}(j, j, 1)`. -/
 theorem isMurrayVonNeumannEquivalent_single_one [DecidableEq m] [DecidableEq n] (i : m) (j : n) :
     IsMurrayVonNeumannEquivalent (single i i (1 : R)) (single j j 1) := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, single j i 1, by simp, by simp⟩ <;>
   simp [IsIdempotentElem, IsSelfAdjoint, star_eq_conjTranspose]
 
-/-- A diagonal matrix unit of any size is equivalent to the identity matrix of size one. Over `ℂ`
-this is the equivalence of `diag(1, 0)` with `1`, through the row `(1 0)`. -/
+/-- A diagonal matrix unit of any size is equivalent to the identity matrix of size one. Over
+$`\mathbb{C}` this is the equivalence of $`\operatorname{diag}(1, 0)` with $`1`, through the row
+$`\begin{pmatrix} 1 & 0 \end{pmatrix}`. -/
 theorem isMurrayVonNeumannEquivalent_single_one_one [DecidableEq m] [Unique n] (i : m) :
     IsMurrayVonNeumannEquivalent (single i i (1 : R)) (1 : Matrix n n R) := by
   have h : (1 : Matrix n n R) = single default default 1 := by
@@ -426,8 +447,8 @@ section StarOrderedRing
 
 variable [NonUnitalRing R] [StarRing R] [PartialOrder R] [StarOrderedRing R] [IsProperStar R]
 
-/-- Over a star-ordered proper star ring, a rectangular matrix `v` whose initial element `vᴴ * v` is
-a projection implements the equivalence of `vᴴ * v` with `v * vᴴ`. -/
+/-- Over a star-ordered proper star ring, a rectangular matrix {lean}`v` whose initial element
+{lean}`vᴴ * v` is a projection implements the equivalence of {lean}`vᴴ * v` with {lean}`v * vᴴ`. -/
 theorem isMurrayVonNeumannEquivalent_of_isStarProjection {v : Matrix n m R}
     (h : IsStarProjection (vᴴ * v)) : IsMurrayVonNeumannEquivalent (vᴴ * v) (v * vᴴ) :=
   isMurrayVonNeumannEquivalent_of_mul_conjTranspose_mul_self_eq
@@ -439,9 +460,10 @@ section Ring
 
 variable [Ring R] [StarRing R] [DecidableEq m] [DecidableEq n]
 
-/-- **Stabilized unitary conjugacy.** Equivalent matrix projections `p ∼ q` become unitarily
-conjugate after stabilization: if the partial isometry `v` implements `p ∼ q`, then the
-self-adjoint unitary `!![1 - p, vᴴ; v, 1 - q]` conjugates `p ⊕ 0` to `0 ⊕ q`. -/
+/-- *Stabilized unitary conjugacy.* Equivalent matrix projections $`p \sim q` become unitarily
+conjugate after stabilization: if the partial isometry $`v` implements $`p \sim q`, then the
+self-adjoint unitary $`\begin{pmatrix} 1 - p & v^{\mathsf{H}} \\ v & 1 - q \end{pmatrix}` conjugates
+$`p \oplus 0` to $`0 \oplus q`. -/
 theorem IsMurrayVonNeumannEquivalent.exists_isSelfAdjoint_mem_unitary_mul_fromBlocks_mul_star
     {p : Matrix m m R} {q : Matrix n n R} (h : IsMurrayVonNeumannEquivalent p q) :
     ∃ w : Matrix (m ⊕ n) (m ⊕ n) R, IsSelfAdjoint w ∧ w ∈ unitary _ ∧
@@ -464,8 +486,8 @@ theorem IsMurrayVonNeumannEquivalent.exists_isSelfAdjoint_mem_unitary_mul_fromBl
   · rw [hw.star_eq,
       fromBlocks_one_sub_mul_fromBlocks_mul_fromBlocks_one_sub_of_mul_eq hvp hvq hbe]
 
-/-- **Stabilized unitary conjugacy.** A matrix projection `p` is equivalent to `q` exactly when
-`p ⊕ 0` and `0 ⊕ q` are conjugate by a unitary. -/
+/-- *Stabilized unitary conjugacy.* A matrix projection {lean}`p` is equivalent to {lean}`q` exactly
+when $`p \oplus 0` and $`0 \oplus q` are conjugate by a unitary. -/
 theorem isMurrayVonNeumannEquivalent_iff_exists_mem_unitary_mul_fromBlocks_mul_star
     {p : Matrix m m R} {q : Matrix n n R} (hp : IsStarProjection p) :
     IsMurrayVonNeumannEquivalent p q ↔ ∃ w ∈ unitary (Matrix (m ⊕ n) (m ⊕ n) R),
@@ -476,8 +498,9 @@ theorem isMurrayVonNeumannEquivalent_iff_exists_mem_unitary_mul_fromBlocks_mul_s
   exact ⟨w, hw, hwpq⟩
 
 omit [DecidableEq n] in
-/-- **Complements.** For a matrix projection `p`, the block sum `p ⊕ (1 - p)` is equivalent to
-the identity matrix, through the row of blocks `(p  1 - p)`. -/
+/-- *Complements.* For a matrix projection {lean}`p`, the block sum $`p \oplus (1 - p)` is
+equivalent to the identity matrix, through the row of blocks
+$`\begin{pmatrix} p & 1 - p \end{pmatrix}`. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_one_sub
     {p : Matrix m m R} (hp : IsStarProjection p) :
     IsMurrayVonNeumannEquivalent (fromBlocks p 0 0 (1 - p)) (1 : Matrix m m R) := by
@@ -493,8 +516,8 @@ theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_fromBlocks_one_sub
 
 end Ring
 
-/-- Equivalent matrix projections have equal rank: if `v` implements `p ∼ q`, then
-`p = vᴴ * q * v` and `q = v * p * vᴴ`. -/
+/-- Equivalent matrix projections have equal rank: if $`v` implements $`p \sim q`, then
+$`p = v^{\mathsf{H}} q v` and $`q = v p v^{\mathsf{H}}`. -/
 theorem IsMurrayVonNeumannEquivalent.rank_eq [CommSemiring R] [StarRing R]
     [StrongRankCondition R] {p : Matrix m m R} {q : Matrix n n R}
     (h : IsMurrayVonNeumannEquivalent p q) : p.rank = q.rank := by
@@ -520,8 +543,8 @@ section Flattening
 variable {R : Type*} [NonUnitalSemiring R] [StarRing R] {I K L : Type*} [Fintype I] [Fintype K]
   [Fintype L]
 
-/-- **Flattening and Murray–von Neumann equivalence.** Projections over `M_n(R)` are equivalent
-exactly when their flattenings over `R` are. -/
+/-- *Flattening and Murray–von Neumann equivalence.* Projections over $`M_n(R)` are equivalent
+exactly when their flattenings over {lean}`R` are. -/
 @[simp]
 theorem isMurrayVonNeumannEquivalent_comp_iff {p : Matrix I I (Matrix L L R)}
     {q : Matrix K K (Matrix L L R)} :
@@ -541,8 +564,8 @@ theorem isMurrayVonNeumannEquivalent_comp_iff {p : Matrix I I (Matrix L L R)}
     · rw [conjTranspose_comp', ← comp_mul, hvp]
     · rw [conjTranspose_comp', ← comp_mul, hvq]
 
-/-- The flattening of the entrywise corner image of a projection `p` over `R` is equivalent to
-`p`: it is `p` placed on the rows and columns `(a, i)`. -/
+/-- The flattening of the entrywise corner image of a projection {lean}`p` over {lean}`R` is
+equivalent to {lean}`p`: it is {lean}`p` placed on the rows and columns $`(a, i)`. -/
 theorem isMurrayVonNeumannEquivalent_comp_map_singleNonUnitalStarRingHom [DecidableEq L]
     {p : Matrix I I R} (hp : IsStarProjection p) (i : L) :
     IsMurrayVonNeumannEquivalent p (comp I I L L R (p.map (singleNonUnitalStarRingHom R i))) := by

@@ -9,26 +9,30 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.CharP.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hermitian matrices over `RCLike` fields
+# Hermitian matrices over {name}`RCLike` fields
 
-A diagonal matrix with real entries is Hermitian after scalar inclusion into any `RCLike`
+A diagonal matrix with real entries is Hermitian after scalar inclusion into any {name}`RCLike`
 field. This supplies Hermiticity witnesses for real diagonal perturbations. The self-adjoint part
-`(X + Xᴴ) / 2` of a matrix is Hermitian (`Matrix.isHermitian_selfAdjointPart`), and a skew-Hermitian
-matrix `Xᴴ = -X` has purely imaginary diagonal entries
-(`Matrix.re_apply_self_eq_zero_of_conjTranspose_eq_neg`). A Hermitian matrix over a singleton
-index type, such as a `1 × 1` matrix, is the real scalar given by the real part of its unique entry
-(`Matrix.IsHermitian.eq_algebraMap_re`). If a Hermitian matrix over an `RCLike` field is a scalar
-multiple of another Hermitian matrix, the scalar can be taken real
-(`Matrix.IsHermitian.exists_eq_real_smul_of_eq_smul`).
+$`(X + X^{\mathsf{H}}) / 2` of a matrix is Hermitian
+({forward}`Matrix.isHermitian_selfAdjointPart`), and a skew-Hermitian matrix $`X^{\mathsf{H}} = -X`
+has purely imaginary diagonal entries
+({forward}`Matrix.re_apply_self_eq_zero_of_conjTranspose_eq_neg`). A Hermitian matrix over a
+singleton index type, such as a $`1 \times 1` matrix, is the real scalar given by the real part of
+its unique entry ({forward}`Matrix.IsHermitian.eq_algebraMap_re`). If a Hermitian matrix over an
+{name}`RCLike` field is a scalar multiple of another Hermitian matrix, the scalar can be taken real
+({forward}`Matrix.IsHermitian.exists_eq_real_smul_of_eq_smul`).
 -/
 
 public section
 
 namespace Matrix
 
-/-- A real diagonal matrix is Hermitian over any `RCLike` field. -/
+/-- A real diagonal matrix is Hermitian over any {name}`RCLike` field. -/
 @[simp]
 theorem isHermitian_diagonal_ofReal {n 𝕜 : Type*} [DecidableEq n] [RCLike 𝕜]
     (d : n → ℝ) : (diagonal fun i ↦ (d i : 𝕜)).IsHermitian := by
@@ -41,13 +45,13 @@ theorem isHermitian_smul_transpose_mul_self {m n R S : Type*} [Fintype m]
     (X : Matrix m n R) (a : S) : (a • (Xᵀ * X)).IsHermitian :=
   isHermitian_iff_isSymm.mpr ((isSymm_transpose_mul_self X).smul a)
 
-/-- The self-adjoint part `(X + Xᴴ) / 2` of a matrix is Hermitian. -/
+/-- The self-adjoint part $`(X + X^{\mathsf{H}}) / 2` of a matrix is Hermitian. -/
 theorem isHermitian_selfAdjointPart {n 𝕜 : Type*} [RCLike 𝕜] (X : Matrix n n 𝕜) :
     (selfAdjointPart ℝ X : Matrix n n 𝕜).IsHermitian :=
   (selfAdjoint.isSelfAdjoint (x := selfAdjointPart ℝ X)).isHermitian
 
-/-- A skew-Hermitian matrix `Xᴴ = -X` over an `RCLike` field has purely imaginary diagonal
-entries (`RCLike.re (X i i) = 0`). -/
+/-- A skew-Hermitian matrix {lean}`Xᴴ = -X` over an {name}`RCLike` field has purely imaginary
+diagonal entries ({lean}`RCLike.re (X i i) = 0`). -/
 theorem re_apply_self_eq_zero_of_conjTranspose_eq_neg {𝕜 ι : Type*} [RCLike 𝕜]
     {X : Matrix ι ι 𝕜} (hX : Xᴴ = -X) (i : ι) :
     RCLike.re (X i i) = 0 := by
@@ -57,8 +61,8 @@ theorem re_apply_self_eq_zero_of_conjTranspose_eq_neg {𝕜 ι : Type*} [RCLike 
   simp only [RCLike.star_def, RCLike.conj_re, map_neg] at hre
   exact self_eq_neg.mp hre
 
-/-- A Hermitian matrix over a singleton index type, such as a `1 × 1` matrix, is the real scalar
-given by the real part of its unique entry. -/
+/-- A Hermitian matrix over a singleton index type, such as a $`1 \times 1` matrix, is the real
+scalar given by the real part of its unique entry. -/
 theorem IsHermitian.eq_algebraMap_re {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [Unique n]
     [RCLike 𝕜] {A : Matrix n n 𝕜} (hA : A.IsHermitian) :
     A = algebraMap ℝ (Matrix n n 𝕜) (RCLike.re (A default default)) := by
@@ -66,8 +70,8 @@ theorem IsHermitian.eq_algebraMap_re {n 𝕜 : Type*} [Fintype n] [DecidableEq n
   rw [Subsingleton.elim i default, Subsingleton.elim j default]
   simpa [algebraMap_matrix_apply] using (RCLike.conj_eq_iff_re.1 (hA.apply default default)).symm
 
-/-- If a Hermitian matrix `A` over an `RCLike` field `𝕜` is a scalar multiple of a Hermitian
-matrix `G`, then `A` is a real scalar multiple of `G`. -/
+/-- If a Hermitian matrix {lean}`A` over an {name}`RCLike` field {lean}`𝕜` is a scalar multiple of a
+Hermitian matrix {lean}`G`, then {lean}`A` is a real scalar multiple of {lean}`G`. -/
 theorem IsHermitian.exists_eq_real_smul_of_eq_smul {ι 𝕜 : Type*} [RCLike 𝕜]
     {A G : Matrix ι ι 𝕜} {c : 𝕜} (hA : A.IsHermitian) (hG : G.IsHermitian) (hc : A = c • G) :
     ∃ r : ℝ, A = (r : 𝕜) • G := by

@@ -8,31 +8,39 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Basic
 public import TauCeti.LinearAlgebra.Matrix.DegreeComponent.Basic
 
+set_option doc.verso true
+
 /-!
 # The string map on graded lattices
 
-A lattice map that agrees with a scaled string map in degree `-1` induces that string map
+A lattice map that agrees with a scaled string map in degree $`-1` induces that string map
 from the projection of the source lattice onto the string to the intersection of the target
 lattice with the target string. One only needs the lattices to be stable under their grade
 projections, not under projection onto the string: the string projection can separate two
 coordinates of the same grade, and need not preserve an odd glued lattice.
 
-This is the homogeneous-component step of `New.Grading.smul_map_stringMapFin_latticePlus_le`
-in `New/UpperBound/Seesaw/Frequency.lean` of [lsernau/grh-lean][short-proof].
+This is the homogeneous-component step of
+[New.Grading.smul_map_stringMapFin_latticePlus_le][Frequency-307]
+in [New/UpperBound/Seesaw/Frequency.lean][Frequency] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Frequency.lean
 
 ## Glued string-power lattices
 
-We define coefficient models for the string projection and intersection of a glued lattice,
-with lines scaled by `a^(s-i) * (star (a⁻¹))^(i+1)` for a string of length `s`. The projection
-model adds an inverse level factor at nonpositive grades; the intersection model adds it only
-at negative grades. For unit `c`, the string map takes the projection model onto the
-intersection model of the next shorter string, scaled by `a`.
+We define coefficient models for the string projection and intersection of a glued lattice, with
+lines scaled by $`a^{s-i} \cdot (\operatorname{star}(a^{-1}))^{i+1}` for a string of length $`s`.
+The projection model adds an inverse level factor at nonpositive grades; the intersection model adds
+it only at negative grades. For unit $`c`, the string map takes the projection model onto the
+intersection model of the next shorter string, scaled by $`a`.
 
-The formula and the shortening identity are those of `New.Grading.SpansLattice` in
-`New/UpperBound/Seesaw/StandardLines.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+The formula and the shortening identity are those of the source's spanning-lattice construction in
+[New/UpperBound/Seesaw/StandardLines.lean][StandardLines] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[Frequency-307]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Frequency.lean#L307
+[Frequency]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Frequency.lean
+[StandardLines]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/StandardLines.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,9 +55,10 @@ open Set
 
 variable {X X' A : Type*} [Ring A] [Fintype X] {s : ℕ}
 
-/-- Suppose `M` sends `L` into `L'`, both submodules are stable under projection to each
-grade, and `M` agrees in degree `-1` with `a` times the string map. Then the scaled string
-map sends the string projection of `L` into the string intersection of `L'`. -/
+/-- Suppose {lean}`M` sends {lean}`L` into {lean}`L'`, both submodules are stable under projection
+to each grade, and {lean}`M` agrees in degree $`-1` with {lean}`a` times the string map. Then the
+scaled string map sends the string projection of {lean}`L` into the string intersection of
+{lean}`L'`. -/
 theorem mapsTo_smul_stringMap_of_degreeComponent_eq {R : Type*} [Semiring R] [Module R A]
     {N c a : A} {L : Submodule R (X ⊕ Fin (s + 1) → A)}
     {L' : Submodule R (X' ⊕ Fin s → A)} {M : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1)) A}
@@ -81,15 +90,15 @@ open scoped Pointwise
 
 variable {A : Type*}
 
-/-- The coefficient of the `i`th generator of a length-`s` glued string lattice: the product
-of the `(s-i)`th power of `a` and the `(i+1)`st power of `star` applied to the inverse of `a`.
-The inverse level factor occurs when `k ≤ 2*i`. The cutoffs `k = s - 1` and `k = s` describe
-nonpositive and negative grades, respectively. -/
+/-- The coefficient of the {lean}`i`th generator of a length-{lean}`s` glued string lattice: the
+product of the $`(s-i)`th power of {lean}`a` and the $`(i+1)`st power of {name}`star` applied to the
+inverse of {lean}`a`. The inverse level factor occurs when $`k \le 2\cdot i`. The cutoffs
+$`k = s - 1` and $`k = s` describe nonpositive and negative grades, respectively. -/
 def gluedStringScale [Monoid A] [Star A] (s k : ℕ) (N a : Aˣ) (i : Fin s) : A :=
   (a : A) ^ (s - i.val) * star (↑a⁻¹ : A) ^ (i.val + 1) *
     (if 2 * i.val < k then 1 else (↑N⁻¹ : A))
 
-/-- The scale is the product of the two powers of `a` and its starred inverse, with a
+/-- The scale is the product of the two powers of {lean}`a` and its starred inverse, with a
 cutoff-dependent level factor. -/
 theorem gluedStringScale_def [Monoid A] [Star A] (s k : ℕ) (N a : Aˣ) (i : Fin s) :
     gluedStringScale s k N a i =
@@ -109,7 +118,7 @@ theorem gluedStringScale_def [Monoid A] [Star A] (s k : ℕ) (N a : Aˣ) (i : Fi
       (a : A) ^ (s - i.val) * star (↑a⁻¹ : A) ^ (i.val + 1) * (↑N⁻¹ : A) := by
   simp [gluedStringScale_def, not_lt.mpr h]
 
-/-- The scale is a unit precisely when the starred inverse of `a` is a unit; in particular,
+/-- The scale is a unit precisely when the starred inverse of {lean}`a` is a unit; in particular,
 this holds for a multiplicative star. -/
 @[simp] theorem isUnit_gluedStringScale_iff [Monoid A] [Star A] (s k : ℕ) (N a : Aˣ)
     (i : Fin s) : IsUnit (gluedStringScale s k N a i) ↔ IsUnit (star (↑a⁻¹ : A)) := by
@@ -119,14 +128,15 @@ this holds for a multiplicative star. -/
 
 variable [CommRing A] [Star A] (R : Type*) [CommSemiring R] [Algebra R A]
 
-/-- The `R`-span of the string powers scaled by `gluedStringScale`. Its vectors have zero
-coordinates in the definite block `X`. -/
+/-- The {lean}`R`-span of the string powers scaled by {name}`gluedStringScale`. Its vectors have
+zero coordinates in the definite block {lean}`X`. -/
 noncomputable def gluedStringPowerLattice (X : Type*) (s k : ℕ) (N a : Aˣ) (c : A) :
     Submodule R (X ⊕ Fin s → A) :=
   Submodule.span R (Set.range fun i : Fin s ↦
     gluedStringScale s k N a i • stringPower X s (N : A) c i.val)
 
-/-- The glued string-power lattice is the `R`-span of the individually scaled string powers. -/
+/-- The glued string-power lattice is the {lean}`R`-span of the individually scaled string powers.
+-/
 theorem gluedStringPowerLattice_def (X : Type*) (s k : ℕ) (N a : Aˣ) (c : A) :
     gluedStringPowerLattice R X s k N a c =
       Submodule.span R (Set.range fun i : Fin s ↦
@@ -149,7 +159,7 @@ theorem gluedStringPowerLattice_le_iff (X : Type*) (s k : ℕ) (N a : Aˣ) (c : 
   simp only [gluedStringPowerLattice_def, Submodule.span_le, Set.range_subset_iff, SetLike.mem_coe]
 
 /-- A vector is in the string lattice exactly when it vanishes on the definite block and
-its string coordinates are `R`-multiples of the corresponding displayed generators. -/
+its string coordinates are {lean}`R`-multiples of the corresponding displayed generators. -/
 theorem mem_gluedStringPowerLattice_iff_coordinates (X : Type*) (s k : ℕ)
     (N a : Aˣ) (c : A) {v : X ⊕ Fin s → A} :
     v ∈ gluedStringPowerLattice R X s k N a c ↔ (∀ x : X, v (.inl x) = 0) ∧
@@ -174,8 +184,8 @@ theorem mem_gluedStringPowerLattice_iff_coordinates (X : Type*) (s k : ℕ)
     · simp [hX x]
     · exact (hcoord t i).trans (ht i)
 
-/-- For unit `c`, membership of a sum in string-power coordinates is equivalent to each
-coefficient being an `R`-multiple of its corresponding lattice scale. -/
+/-- For unit {lean}`c`, membership of a sum in string-power coordinates is equivalent to each
+coefficient being an {lean}`R`-multiple of its corresponding lattice scale. -/
 theorem sum_smul_stringPower_mem_gluedStringPowerLattice_iff (X : Type*) (s k : ℕ)
     (N a : Aˣ) {c : A} (hc : IsUnit c) (t : Fin s → A) :
     (∑ i, t i • stringPower X s (N : A) c i.val) ∈ gluedStringPowerLattice R X s k N a c ↔
@@ -185,9 +195,10 @@ theorem sum_smul_stringPower_mem_gluedStringPowerLattice_iff (X : Type*) (s k : 
   exact forall_congr' fun i ↦ exists_congr fun r ↦
     (isUnit_stringPowerCoeff (s := s) N.isUnit hc i.val).mul_left_inj
 
-/-- For unit `c`, shortening a string of length `s + 1` gives `a` times the coefficient
-lattice of length `s` at the same cutoff `k`. The last source line is killed. At `k = s`,
-this is the plus-to-minus identity: nonpositive source grades become negative target grades. -/
+/-- For unit {lean}`c`, shortening a string of length $`s + 1` gives {lean}`a` times the coefficient
+lattice of length {lean}`s` at the same cutoff {lean}`k`. The last source line is killed. At
+$`k = s`, this is the plus-to-minus identity: nonpositive source grades become negative target
+grades. -/
 @[simp] theorem map_stringMap_gluedStringPowerLattice {X X' : Type*} [Fintype X]
     (s k : ℕ) (N a : Aˣ) {c : A} (hc : IsUnit c) :
     (gluedStringPowerLattice R X (s + 1) k N a c).map

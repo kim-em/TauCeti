@@ -12,60 +12,73 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Idempotent
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row reduction over a valuation pair
 
-Let `R ⊆ A` be a valuation pair (`Subring.IsValuationPair R`), for instance a valuation subring of
-a field, or a product `∏ w, O w ⊆ ∏ w, F w` of valuation pairs (`Subring.IsValuationPair.pi`).
-For every vector `p : ι → A` over a finite index type and every index `i`, some `W : GL ι R`
-(acting on `A^ι` through `GeneralLinearGroup.map R.subtype`) clears every entry of `p` except the
-`i`-th one. Equivalently, `p = (V⁻¹ p)_i • V e_i` for some `V : GL ι R`, where `V e_i` is the
-`i`-th column of `V`.
+Let $`R \subseteq A` be a valuation pair ({name}`Subring.IsValuationPair` $`R`), for instance a
+valuation subring of a field, or a product $`\prod_w O(w) \subseteq \prod_w F(w)` of valuation pairs
+({name}`Subring.IsValuationPair.pi`). For every vector $`p : \iota \to A` over a finite index type
+and every index $`i`, some $`W : \operatorname{GL} \iota R` (acting on $`A^{\iota}` through
+{name}`Matrix.GeneralLinearGroup.map` applied to {name}`Subring.subtype` of $`R`) clears every entry
+of $`p` except the $`i`-th one. Equivalently, $`p = (V^{-1} p)_i \cdot V e_i` for some
+$`V : \operatorname{GL} \iota R`, where $`V e_i` is the $`i`-th column of $`V`.
 
-Since `W` and `W⁻¹` have entries in `R`, the surviving entry `(W p)_i` generates the same
-`R`-submodule of `A` as the entries of `p` together: a vector over a valuation pair reduces to a
-single generator times a column of an invertible matrix over `R`.
+Since $`W` and $`W^{-1}` have entries in $`R`, the surviving entry $`(W p)_i` generates the same
+$`R`-submodule of $`A` as the entries of $`p` together: a vector over a valuation pair reduces to a
+single generator times a column of an invertible matrix over $`R`.
 
-Each clearing step uses the valuation-pair condition for two entries `p i` and `p j`. It gives an
-idempotent `e : R`, and the step patches two row operations over `R` along `e`
-(`IsIdempotentElem.cutGL`, `IsIdempotentElem.val_map_mul_cutGL_inv_mul`): one that works where
-`p i` divides `p j`, and one that works where `p j` divides `p i`. The resulting matrix acts only
-through the two entries involved: it leaves every other entry of every vector unchanged and fixes
-every vector vanishing at both. This lets the clearing of one column leave the columns already
-reduced untouched, so iterating it over the columns in order of a weight `b : ι → α` makes every
-square matrix `M` over `A` block triangular for `b` after multiplication on the left by some
-`W : GL ι R`. Transposing, `M * k` is block triangular for some `k : GL ι R`: this is the Iwasawa
-decomposition of `GL_ι(A)` into block triangular matrices times `GL_ι(R)`.
+Each clearing step uses the valuation-pair condition for two entries $`p(i)` and $`p(j)`. It gives
+an idempotent $`e : R`, and the step patches two row operations over $`R` along $`e`
+({name}`IsIdempotentElem.cutGL`, {name}`IsIdempotentElem.val_map_mul_cutGL_inv_mul`): one that works
+where $`p(i)` divides $`p(j)`, and one that works where $`p(j)` divides $`p(i)`. The resulting
+matrix acts only through the two entries involved: it leaves every other entry of every vector
+unchanged and fixes every vector vanishing at both. This lets the clearing of one column leave the
+columns already reduced untouched, so iterating it over the columns in order of a weight
+$`b : \iota \to \alpha` makes every square matrix $`M` over $`A` block triangular for $`b` after
+multiplication on the left by some $`W : \operatorname{GL} \iota R`. Transposing, $`M \cdot k` is
+block triangular for some $`k : \operatorname{GL} \iota R`: this is the Iwasawa decomposition of
+$`\operatorname{GL}_{\iota}(A)` into block triangular matrices times
+$`\operatorname{GL}_{\iota}(R)`.
 
 ## Main results
 
-* `Subring.IsValuationPair.exists_mulVec_apply_eq_zero`,
-  `Subring.IsValuationPair.exists_mulVec_eq_zero_on`: clearing one entry, or the entries on a set
-  of indices, against a pivot, by a matrix acting only through the indices involved.
-* `Subring.IsValuationPair.exists_mulVec_eq_single`: some `W : GL ι R` maps `p` to a multiple of
-  the `i`-th basis vector.
-* `Subring.IsValuationPair.exists_eq_smul_col`: some `V : GL ι R` satisfies
-  `p = (V⁻¹ p)_i • V e_i`.
-* `Subring.IsValuationPair.exists_blockTriangular_and_eq_zero_off_range`: for an embedding
-  `e : k ↪ ι` and a matrix `y : Matrix ι k A`, some `W : GL ι R` makes the rows of `W * y` indexed
-  by `e` block triangular for a given weight and clears all other rows.
-* `Subring.IsValuationPair.exists_blockTriangular_mul`,
-  `Subring.IsValuationPair.exists_mul_blockTriangular`: some `W : GL ι R` makes `W * M`, and
-  some `k : GL ι R` makes `M * k`, block triangular for a given weight.
-* `Subring.IsValuationPair.exists_mul_apply_mem_and_mul_mul_eq_one`: a matrix `P` with a left
-  inverse over `A` has `P * U` primitive (entries in `R` and a left inverse over `R`) for some
-  `U : GL κ A`.
+* {forward}`Subring.IsValuationPair.exists_mulVec_apply_eq_zero`,
+  {forward}`Subring.IsValuationPair.exists_mulVec_eq_zero_on`: clearing one entry, or the entries on
+  a set of indices, against a pivot, by a matrix acting only through the indices involved.
+* {forward}`Subring.IsValuationPair.exists_mulVec_eq_single`: some $`W : \operatorname{GL} \iota R`
+  maps $`p` to a multiple of the $`i`-th basis vector.
+* {forward}`Subring.IsValuationPair.exists_eq_smul_col`: some $`V : \operatorname{GL} \iota R`
+  satisfies $`p = (V^{-1} p)_i \cdot V e_i`.
+* {forward}`Subring.IsValuationPair.exists_blockTriangular_and_eq_zero_off_range`: for an embedding
+  $`e : k \hookrightarrow \iota` and a matrix $`y : \operatorname{Matrix}(\iota, k, A)`, some
+  $`W : \operatorname{GL} \iota R` makes the rows of $`W \cdot y` indexed by $`e` block triangular
+  for a given weight and clears all other rows.
+* {forward}`Subring.IsValuationPair.exists_blockTriangular_mul`,
+  {forward}`Subring.IsValuationPair.exists_mul_blockTriangular`: some
+  $`W : \operatorname{GL} \iota R` makes $`W \cdot M`, and some $`k : \operatorname{GL} \iota R`
+  makes $`M \cdot k`, block triangular for a given weight.
+* {forward}`Subring.IsValuationPair.exists_mul_apply_mem_and_mul_mul_eq_one`: a matrix $`P` with a
+  left inverse over $`A` has $`P \cdot U` primitive (entries in $`R` and a left inverse over $`R`)
+  for some $`U : \operatorname{GL} \kappa A`.
 
 ## References
 
-* The folder `grh` of <https://github.com/lsernau/grh-lean> at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, `Lib/General/LinearAlgebra/HermiteForm.lean`
-  (`New.IsValuationPair.hermite`, `New.IsValuationPair.exists_mul_clear_cols` and
-  `New.IsValuationPair.exists_isPrimitiveMatrix_mul`).
-* J. Tits, *Reductive groups over local fields*, in *Automorphic forms, representations and
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  {url}`https://github.com/lsernau/grh-lean` at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
+  [Lib/General/LinearAlgebra/HermiteForm.lean][HermiteForm] (the source's Hermite form theorem, the
+  source's column-clearing lemma and the source's primitive-matrix lemma).
+* J. Tits, _Reductive groups over local fields_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33 (1979), §3.3.2, for the Iwasawa decomposition.
-* N. Bourbaki, *Commutative Algebra*, Chapter VI (valuation rings and finitely generated ideals).
+* N. Bourbaki, _Commutative Algebra_, Chapter VI (valuation rings and finitely generated ideals).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[HermiteForm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/HermiteForm.lean
 -/
 
 public section
@@ -76,9 +89,10 @@ namespace Subring
 
 variable {A : Type*} [CommRing A] {R : Subring A} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The clearing step: for a pivot `i ≠ j`, some `W : GL ι R` sends the `j`-th entry of `q` to
-zero. It acts only through the `i`-th and `j`-th entries: it leaves every other entry of every
-vector unchanged, and it fixes every vector vanishing at `i` and at `j`. -/
+/-- The clearing step: for a pivot $`i \ne j`, some $`W : \operatorname{GL} \iota R` sends the
+{lean}`j`-th entry of {lean}`q` to zero. It acts only through the {lean}`i`-th and {lean}`j`-th
+entries: it leaves every other entry of every vector unchanged, and it fixes every vector vanishing
+at {lean}`i` and at {lean}`j`. -/
 theorem IsValuationPair.exists_mulVec_apply_eq_zero (hR : R.IsValuationPair)
     {i j : ι} (hij : i ≠ j) (q : ι → A) :
     ∃ W : GL ι R, (GeneralLinearGroup.map R.subtype W *ᵥ q) j = 0 ∧
@@ -128,8 +142,9 @@ theorem IsValuationPair.exists_mulVec_apply_eq_zero (hR : R.IsValuationPair)
       · rw [Equiv.swap_apply_of_ne_of_ne hki hkj]
         ring
 
-/-- For a finite set `t` of indices avoiding the pivot `i`, a single `W : GL ι R` sends `p` to a
-vector vanishing at every index of `t`, and fixes every vector vanishing at `i` and on `t`. -/
+/-- For a finite set {lean}`t` of indices avoiding the pivot {lean}`i`, a single
+$`W : \operatorname{GL} \iota R` sends {lean}`p` to a vector vanishing at every index of {lean}`t`,
+and fixes every vector vanishing at {lean}`i` and on {lean}`t`. -/
 theorem IsValuationPair.exists_mulVec_eq_zero_on (hR : R.IsValuationPair) (p : ι → A)
     {i : ι} {t : Finset ι} (hi : i ∉ t) :
     ∃ W : GL ι R, (∀ j ∈ t, (GeneralLinearGroup.map R.subtype W *ᵥ p) j = 0) ∧
@@ -149,9 +164,9 @@ theorem IsValuationPair.exists_mulVec_eq_zero_on (hR : R.IsValuationPair) (p : �
     · rw [hWfix q hqi fun k hk ↦ hqt k (Finset.mem_insert_of_mem hk),
         hVfix q hqi (hqt j (Finset.mem_insert_self j t))]
 
-/-- **Hermite form of one column over a valuation pair.** For a valuation pair `R ⊆ A`, every
-vector `p : ι → A` and every index `i`, some `W : GL ι R` sends `p` to a multiple of the `i`-th
-basis vector: `W p = (W p)_i • e_i`. -/
+/-- *Hermite form of one column over a valuation pair.* For a valuation pair $`R \subseteq A`, every
+vector $`p : \iota \to A` and every index {lean}`i`, some $`W : \operatorname{GL} \iota R` sends
+{lean}`p` to a multiple of the {lean}`i`-th basis vector: $`W p = (W p)_i \cdot e_i`. -/
 theorem IsValuationPair.exists_mulVec_eq_single (hR : R.IsValuationPair) (p : ι → A) (i : ι) :
     ∃ W : GL ι R, GeneralLinearGroup.map R.subtype W *ᵥ p =
       Pi.single i ((GeneralLinearGroup.map R.subtype W *ᵥ p) i) := by
@@ -161,9 +176,10 @@ theorem IsValuationPair.exists_mulVec_eq_single (hR : R.IsValuationPair) (p : ι
   · simp
   · rw [Pi.single_eq_of_ne hk, hW k (by simp [hk])]
 
-/-- **Hermite form of one column over a valuation pair**, in the form `p = (V⁻¹ p)_i • V e_i`:
-for a valuation pair `R ⊆ A`, every `p : ι → A` and every `i`, some `V : GL ι R` has
-`p = (V⁻¹ p)_i • V.col i`, where `V.col i = V e_i` is the `i`-th column of `V` read in `A`. -/
+/-- *Hermite form of one column over a valuation pair*, in the form $`p = (V^{-1} p)_i \cdot V e_i`:
+for a valuation pair $`R \subseteq A`, every $`p : \iota \to A` and every {lean}`i`, some
+$`V : \operatorname{GL} \iota R` has $`p = (V^{-1} p)_i \cdot \operatorname{col}(V, i)`, where
+$`\operatorname{col}(V, i) = V e_i` is the {lean}`i`-th column of $`V` read in {lean}`A`. -/
 theorem IsValuationPair.exists_eq_smul_col (hR : R.IsValuationPair) (p : ι → A) (i : ι) :
     ∃ V : GL ι R, p = ((GeneralLinearGroup.map R.subtype V⁻¹).val *ᵥ p) i •
       (GeneralLinearGroup.map R.subtype V).val.col i := by
@@ -178,10 +194,11 @@ theorem IsValuationPair.exists_eq_smul_col (hR : R.IsValuationPair) (p : ι → 
         ext k
         simp [mul_comm]
 
-/-- **Triangular row reduction of a rectangular matrix over a valuation pair.** For a valuation
-pair `R ⊆ A`, a matrix `y : Matrix ι k A`, an embedding `e : k ↪ ι` and a weight `b : k → α` into a
-preorder, some `W : GL ι R` makes the rows of `W * y` indexed by `e` block triangular for `b`, and
-clears every row of `W * y` outside the range of `e`. -/
+/-- *Triangular row reduction of a rectangular matrix over a valuation pair.* For a valuation pair
+$`R \subseteq A`, a matrix {lean}`y : Matrix ι k A`, an embedding $`e : k \hookrightarrow \iota` and
+a weight $`b : k \to \alpha` into a preorder, some $`W : \operatorname{GL} \iota R` makes the rows
+of $`W \cdot y` indexed by {lean}`e` block triangular for {lean}`b`, and clears every row of
+$`W \cdot y` outside the range of {lean}`e`. -/
 theorem IsValuationPair.exists_blockTriangular_and_eq_zero_off_range (hR : R.IsValuationPair)
     {k α : Type*} [Preorder α] (y : Matrix ι k A) (e : k ↪ ι) (b : k → α) :
     ∃ W : GL ι R,
@@ -222,9 +239,10 @@ theorem IsValuationPair.exists_blockTriangular_and_eq_zero_off_range (hR : R.IsV
     fun i hi j ↦ hW j (Finset.mem_univ j) i fun c hc ↦ (hi ⟨c, hc⟩).elim⟩
   exact e.injective hc ▸ hfb _ _ hji
 
-/-- **Triangular row reduction over a valuation pair.** For a valuation pair `R ⊆ A`, every square
-matrix `M` over `A` and every `b : ι → α` into a preorder, some `W : GL ι R` makes `W * M` block
-triangular for `b`: `(W * M) i j = 0` whenever `b j < b i`. -/
+/-- *Triangular row reduction over a valuation pair.* For a valuation pair $`R \subseteq A`, every
+square matrix {lean}`M` over {lean}`A` and every $`b : \iota \to \alpha` into a preorder, some
+$`W : \operatorname{GL} \iota R` makes $`W \cdot M` block triangular for {lean}`b`:
+$`(W \cdot M)(i, j) = 0` whenever $`b(j) < b(i)`. -/
 theorem IsValuationPair.exists_blockTriangular_mul (hR : R.IsValuationPair) {α : Type*}
     [Preorder α] (b : ι → α) (M : Matrix ι ι A) :
     ∃ W : GL ι R, ((GeneralLinearGroup.map R.subtype W).val * M).BlockTriangular b := by
@@ -232,10 +250,11 @@ theorem IsValuationPair.exists_blockTriangular_mul (hR : R.IsValuationPair) {α 
     hR.exists_blockTriangular_and_eq_zero_off_range M (Function.Embedding.refl ι) b
   exact ⟨W, hW⟩
 
-/-- **Iwasawa decomposition over a valuation pair.** For a valuation pair `R ⊆ A`, every square
-matrix `M` over `A` and every `b : ι → α` into a preorder, some `k : GL ι R` makes `M * k`
-block triangular for `b`. Thus `M = (M * k) * k⁻¹` is a block triangular matrix times a matrix of
-`GL ι R`, and the block triangular factor is invertible when `M` is. -/
+/-- *Iwasawa decomposition over a valuation pair.* For a valuation pair $`R \subseteq A`, every
+square matrix {lean}`M` over {lean}`A` and every $`b : \iota \to \alpha` into a preorder, some
+$`k : \operatorname{GL} \iota R` makes $`M \cdot k` block triangular for {lean}`b`. Thus
+$`M = (M \cdot k) \cdot k^{-1}` is a block triangular matrix times a matrix of {lean}`GL ι R`, and
+the block triangular factor is invertible when {lean}`M` is. -/
 theorem IsValuationPair.exists_mul_blockTriangular (hR : R.IsValuationPair) {α : Type*}
     [Preorder α] (b : ι → α) (M : Matrix ι ι A) :
     ∃ k : GL ι R, (M * (GeneralLinearGroup.map R.subtype k).val).BlockTriangular b := by
@@ -250,9 +269,10 @@ theorem IsValuationPair.exists_mul_blockTriangular (hR : R.IsValuationPair) {α 
   exact hW.transpose
 
 omit [DecidableEq ι] in
-/-- **Primitive bases over a valuation pair.** For a valuation pair `R ⊆ A`, a matrix `P` with a
-left inverse over `A` becomes primitive after a change of basis: for some `U : GL κ A`, the matrix
-`P * U` has entries in `R` and a left inverse with entries in `R`. -/
+/-- *Primitive bases over a valuation pair.* For a valuation pair $`R \subseteq A`, a matrix
+{lean}`P` with a left inverse over {lean}`A` becomes primitive after a change of basis: for some
+$`U : \operatorname{GL} \kappa A`, the matrix $`P \cdot U` has entries in {lean}`R` and a left
+inverse with entries in {lean}`R`. -/
 theorem IsValuationPair.exists_mul_apply_mem_and_mul_mul_eq_one (hR : R.IsValuationPair)
     {κ : Type*} [Fintype κ] [DecidableEq κ] {P : Matrix ι κ A} {L : Matrix κ ι A} (hL : L * P = 1) :
     ∃ (U : GL κ A) (N : Matrix κ ι A), (∀ i j, (P * U.val) i j ∈ R) ∧ (∀ j i, N j i ∈ R) ∧

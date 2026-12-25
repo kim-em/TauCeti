@@ -8,46 +8,57 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Composition
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Kronecker.Basic
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Kronecker.Target
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic splittings of spaces of maps over a hyperbolic plane
 
-Let `D = (k, l, ι)` split a hermitian Gram matrix `A` on `n` over `A₀` on `n₀` along `p`, and
-`D' = (k', l', ι')` split `B` on `m` over `B₀` on `m₀` along `q`. The maps from `A` to `B` are the
-`m × n` matrices, with the Gram matrix `B ⊗ (A⁻¹)ᵀ`
-(`TauCeti.IsotropicSplitting.kroneckerSource`, `TauCeti.IsotropicSplitting.kroneckerTarget`). The
-maps `k' ξ kCoord` and `l' ξ lCoord`, for `q × p` matrices `ξ`, span `q × p` hyperbolic planes,
-whose orthogonal complement in the span of the remaining frame vectors is the space of maps from
-`A₀` to `B₀`.
+Let $`D = (k, l, \iota)` split a hermitian Gram matrix $`A` on $`n` over $`A_0` on $`n_0` along
+$`p`, and $`D' = (k', l', \iota')` split $`B` on $`m` over $`B_0` on $`m_0` along $`q`. The maps
+from $`A` to $`B` are the $`m \times n` matrices, with the Gram matrix $`B \otimes (A^{-1})^T`
+({name}`TauCeti.IsotropicSplitting.kroneckerSource`,
+{name}`TauCeti.IsotropicSplitting.kroneckerTarget`). The maps $`k' \xi \operatorname{kCoord}` and
+$`l' \xi \operatorname{lCoord}`, for $`q \times p` matrices $`\xi`, span $`q \times p` hyperbolic
+planes, whose orthogonal complement in the span of the remaining frame vectors is the space of maps
+from $`A_0` to $`B_0`.
 
-* `TauCeti.IsotropicSplitting.kroneckerPlane`: the splitting of `B ⊗ (A⁻¹)ᵀ` over the orthogonal
-  sum `(0 1; 1 0) ⊕ (B₀ ⊗ (A₀⁻¹)ᵀ)` of these planes and the maps from `A₀` to `B₀`, with core
-  embedding `(k' ⊗ kCoordᵀ, l' ⊗ lCoordᵀ, ι' ⊗ ιCoordᵀ)`.
+* {forward}`TauCeti.IsotropicSplitting.kroneckerPlane`: the splitting of $`B \otimes (A^{-1})^T`
+  over the orthogonal sum
+  $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \oplus (B_0 \otimes (A_0^{-1})^T)` of these planes
+  and the maps from $`A_0` to $`B_0`, with core embedding
+  $`(k' \otimes \operatorname{kCoord}^T, l' \otimes \operatorname{lCoord}^T, \iota' \otimes \iota\operatorname{Coord}^T)`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.kroneckerPlane_ι_mul_removePlanes_l`,
-  `TauCeti.IsotropicSplitting.kroneckerPlane_ι_mul_removePlanes_k`,
-  `TauCeti.IsotropicSplitting.kroneckerPlane_ι_mul_removePlanes_ι`: followed by the splitting that
-  removes the planes, the frames are `k' ⊗ kCoordᵀ` and `l' ⊗ lCoordᵀ` and the core embedding is
-  `ι' ⊗ ιCoordᵀ`.
-* In `TauCeti.IsotropicSplitting`,
-  `kroneckerSource_comp_kroneckerTarget_k_gram_kroneckerPlane_comp_removePlanes_k_eq_zero`,
-  `kroneckerTarget_comp_kroneckerSource_k_gram_kroneckerPlane_comp_swap_removePlanes_k_eq_zero`:
-  with the planes removed with `k` the second copy, the frame `k` is orthogonal to the frame `k`
-  of the splitting by `D` followed by `D'`; with `k` the first copy, to the frame `k` of the
-  splitting by `D'` followed by `D`. The core embeddings of all four composites are
-  `ι' ⊗ ιCoordᵀ`.
+* {forward}`TauCeti.IsotropicSplitting.kroneckerPlane_ι_mul_removePlanes_l`,
+  {forward}`TauCeti.IsotropicSplitting.kroneckerPlane_ι_mul_removePlanes_k`,
+  {forward}`TauCeti.IsotropicSplitting.kroneckerPlane_ι_mul_removePlanes_ι`: followed by the
+  splitting that removes the planes, the frames are $`k' \otimes \operatorname{kCoord}^T` and
+  $`l' \otimes \operatorname{lCoord}^T` and the core embedding is
+  $`\iota' \otimes \iota\operatorname{Coord}^T`.
+* In {name}`TauCeti.IsotropicSplitting`,
+  {forward (full := TauCeti.IsotropicSplitting.kroneckerSource_comp_kroneckerTarget_k_gram_kroneckerPlane_comp_removePlanes_k_eq_zero)}`kroneckerSource_comp_kroneckerTarget_k_gram_kroneckerPlane_comp_removePlanes_k_eq_zero`,
+  {forward (full := TauCeti.IsotropicSplitting.kroneckerTarget_comp_kroneckerSource_k_gram_kroneckerPlane_comp_swap_removePlanes_k_eq_zero)}`kroneckerTarget_comp_kroneckerSource_k_gram_kroneckerPlane_comp_swap_removePlanes_k_eq_zero`:
+  with the planes removed with $`k` the second copy, the frame $`k` is orthogonal to the frame $`k`
+  of the splitting by $`D` followed by $`D'`; with $`k` the first copy, to the frame $`k` of the
+  splitting by $`D'` followed by $`D`. The core embeddings of all four composites are
+  $`\iota' \otimes \iota\operatorname{Coord}^T`.
 
 ## References
 
-Ported from `New.Exchange.planeSplitting` and the frame computations of
-`New.Exchange.lineTerm_eq_comp_zeroTerm` in `src/Lib/SiegelWeil/Tower/LineTerms.lean` of the
-community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean), where they are stated for one line in each
-space (`p = q = Unit`) and hermitian spaces with adelic frames over a CM field. Here they are stated
-for frames of any rank and Gram matrices over a commutative ring with involution.
+Ported from the source's plane splitting definition and the frame computations of the source's lemma
+expressing a line term as a composite with the zero term in
+[src/Lib/SiegelWeil/Tower/LineTerms.lean][LineTerms] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean), where they are stated for one line in each space
+($`p = q = \operatorname{Unit}`) and hermitian spaces with adelic frames over a CM field. Here they
+are stated for frames of any rank and Gram matrices over a commutative ring with involution.
+
+[LineTerms]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/SiegelWeil/Tower/LineTerms.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -67,13 +78,19 @@ variable {R : Type*} [CommRing R] [StarRing R]
   [DecidableEq q] {A : Matrix n n R} {A₀ : Matrix n₀ n₀ R} {B : Matrix m m R}
   {B₀ : Matrix m₀ m₀ R} (D : IsotropicSplitting A A₀ p) (D' : IsotropicSplitting B B₀ q)
 
-/-- The **splitting of the maps from `A` to `B` over the plane** of a splitting `D` of `A` along
-`p` and a splitting `D'` of `B` along `q`: the splitting of `B ⊗ (A⁻¹)ᵀ` over the orthogonal sum
-`(0 1; 1 0) ⊕ (B₀ ⊗ (A₀⁻¹)ᵀ)` of the `q × p` hyperbolic planes spanned by the maps `k' ξ kCoord`
-and `l' ξ lCoord` and of the maps from `A₀` to `B₀`, along `(q × n₀ ⊕ q × p) ⊕ m₀ × p`. Its frame
-`k` consists of the maps `k' ξ ιᴴ A`, `k' ξ lCoord` and `ι' B₀⁻¹ η lCoord`, its frame `l` of the
-maps `l' ξ ιCoord`, `l' ξ kCoord` and `ι' η kCoord`, and its core embedding is
-`(k' ⊗ kCoordᵀ, l' ⊗ lCoordᵀ, ι' ⊗ ιCoordᵀ)`. -/
+/-- The *splitting of the maps from {lean}`A` to {lean}`B` over the plane* of a splitting {lean}`D`
+of {lean}`A` along {lean}`p` and a splitting {lean}`D'` of {lean}`B` along {lean}`q`: the splitting
+of $`B \otimes (A^{-1})^T` over the orthogonal sum
+$`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \oplus (B_0 \otimes (A_0^{-1})^T)` of the
+$`q \times p` hyperbolic planes spanned by the maps $`k' \xi \operatorname{kCoord}` and
+$`l' \xi \operatorname{lCoord}` and of the maps from {lean}`A₀` to {lean}`B₀`, along
+$`(q \times n_0 \oplus q \times p) \oplus m_0 \times p`. Its frame {name}`k` consists of the maps
+$`k' \xi \iota^H A`, $`k' \xi \operatorname{lCoord}` and
+$`\iota' B_0^{-1} \eta \operatorname{lCoord}`, its frame {name}`l` of the maps
+$`l' \xi \iota\operatorname{Coord}`, $`l' \xi \operatorname{kCoord}` and
+$`\iota' \eta \operatorname{kCoord}`, and its core embedding is
+$`(k' \otimes \operatorname{kCoord}^T, l' \otimes \operatorname{lCoord}^T, \iota' \otimes \iota\operatorname{Coord}^T)`.
+-/
 def kroneckerPlane :
     IsotropicSplitting (B ⊗ₖ A⁻¹ᵀ) (fromBlocks (JD (q × p) R) 0 0 (B₀ ⊗ₖ A₀⁻¹ᵀ))
       ((q × n₀ ⊕ q × p) ⊕ m₀ × p) where
@@ -131,13 +148,13 @@ def kroneckerPlane :
 
 section KroneckerPlane
 
-/-- The frame `k` of the splitting over the plane. -/
+/-- The frame {name}`k` of the splitting over the plane. -/
 @[simp]
 theorem kroneckerPlane_k : (D.kroneckerPlane D').k =
     fromCols (fromCols (D'.k ⊗ₖ (D.ιᴴ * A)ᵀ) (D'.k ⊗ₖ D.lCoordᵀ)) ((D'.ι * B₀⁻¹) ⊗ₖ D.lCoordᵀ) :=
   (rfl)
 
-/-- The frame `l` of the splitting over the plane. -/
+/-- The frame {name}`l` of the splitting over the plane. -/
 @[simp]
 theorem kroneckerPlane_l : (D.kroneckerPlane D').l =
     fromCols (fromCols (D'.l ⊗ₖ D.ιCoordᵀ) (D'.l ⊗ₖ D.kCoordᵀ)) (D'.ι ⊗ₖ D.kCoordᵀ) :=
@@ -149,21 +166,24 @@ theorem kroneckerPlane_ι : (D.kroneckerPlane D').ι =
     fromCols (fromCols (D'.k ⊗ₖ D.kCoordᵀ) (D'.l ⊗ₖ D.lCoordᵀ)) (D'.ι ⊗ₖ D.ιCoordᵀ) :=
   (rfl)
 
-/-- Followed by the splitting that removes the planes, the frame `l` is `k' ⊗ kCoordᵀ`. -/
+/-- Followed by the splitting that removes the planes, the frame {name}`l` is
+$`k' \otimes \operatorname{kCoord}^T`. -/
 theorem kroneckerPlane_ι_mul_removePlanes_l :
     (D.kroneckerPlane D').ι * (removePlanes (q × p)
       (D'.kroneckerTarget D.isHermitian_core D.isUnit_core).isHermitian_core
       (D'.kroneckerTarget D.isHermitian_core D.isUnit_core).isUnit_core).l = D'.k ⊗ₖ D.kCoordᵀ := by
   simp [fromCols_mul_fromRows]
 
-/-- Followed by the splitting that removes the planes, the frame `k` is `l' ⊗ lCoordᵀ`. -/
+/-- Followed by the splitting that removes the planes, the frame {name}`k` is
+$`l' \otimes \operatorname{lCoord}^T`. -/
 theorem kroneckerPlane_ι_mul_removePlanes_k :
     (D.kroneckerPlane D').ι * (removePlanes (q × p)
       (D'.kroneckerTarget D.isHermitian_core D.isUnit_core).isHermitian_core
       (D'.kroneckerTarget D.isHermitian_core D.isUnit_core).isUnit_core).k = D'.l ⊗ₖ D.lCoordᵀ := by
   simp [fromCols_mul_fromRows]
 
-/-- Followed by the splitting that removes the planes, the core embedding is `ι' ⊗ ιCoordᵀ`. -/
+/-- Followed by the splitting that removes the planes, the core embedding is
+$`\iota' \otimes \iota\operatorname{Coord}^T`. -/
 theorem kroneckerPlane_ι_mul_removePlanes_ι :
     (D.kroneckerPlane D').ι * (removePlanes (q × p)
       (D'.kroneckerTarget D.isHermitian_core D.isUnit_core).isHermitian_core
@@ -172,23 +192,23 @@ theorem kroneckerPlane_ι_mul_removePlanes_ι :
 
 variable [DecidableEq m]
 
-/-- The splitting of the maps out of `A` by `D` followed by the splitting of their targets by
-`D'` has core embedding `ι' ⊗ ιCoordᵀ`. -/
+/-- The splitting of the maps out of {lean}`A` by {lean}`D` followed by the splitting of their
+targets by {lean}`D'` has core embedding $`\iota' \otimes \iota\operatorname{Coord}^T`. -/
 theorem kroneckerSource_comp_kroneckerTarget_ι :
     ((D.kroneckerSource D'.isHermitian D'.isUnit).comp
       (D'.kroneckerTarget D.isHermitian_core D.isUnit_core)).ι = D'.ι ⊗ₖ D.ιCoordᵀ := by
   simp [← mul_kronecker_mul]
 
 omit [DecidableEq m] in
-/-- The splitting of the maps into `B` by `D'` followed by the splitting of their sources by `D`
-has core embedding `ι' ⊗ ιCoordᵀ`. -/
+/-- The splitting of the maps into {lean}`B` by {lean}`D'` followed by the splitting of their
+sources by {lean}`D` has core embedding $`\iota' \otimes \iota\operatorname{Coord}^T`. -/
 theorem kroneckerTarget_comp_kroneckerSource_ι :
     ((D'.kroneckerTarget D.isHermitian D.isUnit).comp
       (D.kroneckerSource D'.isHermitian_core D'.isUnit_core)).ι = D'.ι ⊗ₖ D.ιCoordᵀ := by
   simp [← mul_kronecker_mul]
 
-/-- The frame `k` of the splitting over the plane followed by the splitting that removes the
-planes is orthogonal to the frame `k` of the splitting by `D` followed by `D'`. -/
+/-- The frame {name}`k` of the splitting over the plane followed by the splitting that removes the
+planes is orthogonal to the frame {name}`k` of the splitting by {lean}`D` followed by {lean}`D'`. -/
 theorem kroneckerSource_comp_kroneckerTarget_k_gram_kroneckerPlane_comp_removePlanes_k_eq_zero :
     ((D.kroneckerSource D'.isHermitian D'.isUnit).comp
         (D'.kroneckerTarget D.isHermitian_core D.isUnit_core)).kᴴ * (B ⊗ₖ A⁻¹ᵀ) *
@@ -206,9 +226,9 @@ theorem kroneckerSource_comp_kroneckerTarget_k_gram_kroneckerPlane_comp_removePl
     nonsing_inv_mul_cancel_left _ _ ((isUnit_iff_isUnit_det _).mp D'.isUnit)]
 
 omit [DecidableEq m] in
-/-- The frame `k` of the splitting over the plane followed by the splitting that removes the
-planes with its frames exchanged is orthogonal to the frame `k` of the splitting by `D'` followed
-by `D`. -/
+/-- The frame {name}`k` of the splitting over the plane followed by the splitting that removes the
+planes with its frames exchanged is orthogonal to the frame {name}`k` of the splitting by {lean}`D'`
+followed by {lean}`D`. -/
 theorem
     kroneckerTarget_comp_kroneckerSource_k_gram_kroneckerPlane_comp_swap_removePlanes_k_eq_zero :
     ((D'.kroneckerTarget D.isHermitian D.isUnit).comp

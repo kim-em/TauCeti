@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.WeightedC
 import TauCeti.LinearAlgebra.Matrix.MatchedFunctions.Evaluation
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Section sums of matched data
 
@@ -21,10 +23,11 @@ supplies an integral completion, which gives split integral normalizations on bo
 Each sum then has at most one nonzero term. Neither common choices of representatives nor
 compact support or tameness assumptions are required.
 
-This is the single-term argument in `New.mem_sameSectionPairs` in
-[lsernau/grh-lean, `New/Determinant/Exchange/MatchingPartners.lean` at `72fead1`][short-proof].
+This is the single-term argument in [New.mem\_sameSectionPairs][MatchingPartners-602] in
+[lsernau/grh-lean, New/Determinant/Exchange/MatchingPartners.lean at 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
+[MatchingPartners-602]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean#L602
 -/
 
 public section
@@ -92,12 +95,12 @@ private theorem frameSection_eq_of_normalizations
   rw [hrow, hcol, ← transpose_map]
   exact hmatch
 
-/-- For matched data, the section sum of the last rows of `k⁻¹`, with each representative acting
-on the left by its transpose, is `χ(det k)` times the section sum of the first columns of `k`.
-Each sum uses a representative of every left coset modulo the corresponding integral general
-linear group, weighted by `χ` of the representative's determinant. The two sets of representatives
-are independent. If the blocks have no integral completion after changes of frame, all summands on
-both sides vanish. -/
+/-- For matched data, the section sum of the last rows of $`k^{-1}`, with each representative acting
+on the left by its transpose, is $`\chi(\det k)` times the section sum of the first columns of
+{lean}`k`. Each sum uses a representative of every left coset modulo the corresponding integral
+general linear group, weighted by {lean}`χ` of the representative's determinant. The two sets of
+representatives are independent. If the blocks have no integral completion after changes of frame,
+all summands on both sides vanish. -/
 theorem frameSection_transpose_toRows₂_inv_eq_det_mul_frameSection_toCols₁
     {A C b a : Type*} [CommRing A] [CommSemiring C]
     [Fintype b] [Fintype a] [DecidableEq b] [DecidableEq a]

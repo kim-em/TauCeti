@@ -11,27 +11,33 @@ import TauCeti.RingTheory.Jacobson.Basic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral shear `!![1, e₂; e₁, 1]`
+# The integral shear {forward_lean}`!![1, e₂; e₁, 1]`
 
-For elements `e₁ e₂` of a commutative ring `O`, the integral shear is the matrix
-`A(e₁, e₂) = !![1, e₂; e₁, 1]`. It acts on row vectors by `(F, G) ↦ (F + e₁ G, G + e₂ F)`, its
-determinant is `1 - e₁ e₂`, and its adjugate is `A(-e₁, -e₂)`. Hence it is invertible over `O`
-exactly when `1 - e₁ e₂` is a unit of `O`; a nonzero determinant is not enough.
+For elements $`e_1 e_2` of a commutative ring $`O`, the integral shear is the matrix
+$`A(e_1, e_2) =` {forward_lean}`!![1, e₂; e₁, 1]`. It acts on row vectors by
+$`(F, G) \mapsto (F + e_1 G, G + e_2 F)`, its determinant is $`1 - e_1 e_2`, and its adjugate is
+$`A(-e_1, -e_2)`. Hence it is invertible over $`O` exactly when $`1 - e_1 e_2` is a unit of $`O`; a
+nonzero determinant is not enough.
 
-Over a ring without zero divisors and with `1 - e₁ e₂ ≠ 0`, the shear moves lines through the
-origin in a controlled way: the axis `F = 0` goes to the line `F' = e₁ G'`, the axis `G = 0` to
-`G' = e₂ F'`, and the line `F = r G` to `(1 + e₂ r) F' = (e₁ + r) G'`.
+Over a ring without zero divisors and with $`1 - e_1 e_2 \ne 0`, the shear moves lines through the
+origin in a controlled way: the axis $`F = 0` goes to the line $`F' = e_1 G'`, the axis $`G = 0` to
+$`G' = e_2 F'`, and the line $`F = r G` to $`(1 + e_2 r) F' = (e_1 + r) G'`.
 
-If `e₁` lies in the Jacobson radical of `O`, then `1 - e₁ e₂` is a unit and `A(e₁, e₂)` is
-invertible over `O`. When `I` is an infinite ideal contained in the Jacobson radical, `e₁, e₂ ∈ I`
-can moreover be chosen nonzero and away from finitely many forbidden values. For a local domain
-`O` that is not a field, such as `ℤ_[p]` or the integers of a finite extension of `ℚ_[p]`, the
-maximal ideal is such an ideal: it is infinite by `TauCeti.IsLocalRing.infinite_maximalIdeal`
-and it is the Jacobson radical by `IsLocalRing.ringJacobson_eq_maximalIdeal`. In particular, for
-finitely many nonzero row vectors `v` over a ring without zero divisors containing `O`, the shear
-can be chosen so that no `v A(e₁, e₂)` lies on a coordinate axis.
+If $`e_1` lies in the Jacobson radical of $`O`, then $`1 - e_1 e_2` is a unit and $`A(e_1, e_2)` is
+invertible over $`O`. When $`I` is an infinite ideal contained in the Jacobson radical,
+$`e_1, e_2 \in I` can moreover be chosen nonzero and away from finitely many forbidden values. For a
+local domain $`O` that is not a field, such as $`\mathbb{Z}_p` or the integers of a finite extension
+of $`\mathbb{Q}_p`, the maximal ideal is such an ideal: it is infinite by
+{name (scope := "TauCeti.RingTheory.LocalRing.MaximalIdeal.Basic")}`TauCeti.IsLocalRing.infinite_maximalIdeal`
+and it is the Jacobson radical by
+{name (scope := "Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic")}`IsLocalRing.ringJacobson_eq_maximalIdeal`.
+In particular, for finitely many nonzero row vectors $`v` over a ring without zero divisors
+containing $`O`, the shear can be chosen so that no $`v A(e_1, e_2)` lies on a coordinate axis.
 
 Lei, Loeffler and Zerbes apply such a constant change of basis to the Coleman maps of a
 two-dimensional crystalline representation, whose image is cut out by finitely many lines, one at
@@ -40,30 +46,30 @@ coordinate axis.
 
 ## Main definitions
 
-* `TauCeti.integralShear e₁ e₂`: the matrix `!![1, e₂; e₁, 1]`.
+* {forward_lean}`TauCeti.integralShear e₁ e₂`: the matrix {forward_lean}`!![1, e₂; e₁, 1]`.
 
 ## Main results
 
-* `TauCeti.vecMul_integralShear`: `(F, G) A(e₁, e₂) = (F + e₁ G, G + e₂ F)`.
-* `TauCeti.det_integralShear`: `det A(e₁, e₂) = 1 - e₁ e₂`.
-* `TauCeti.isUnit_integralShear_iff`: `A(e₁, e₂)` is a unit iff `1 - e₁ e₂` is.
-* `TauCeti.inv_integralShear`: `A(e₁, e₂)⁻¹ = (1 - e₁ e₂)⁻¹ A(-e₁, -e₂)`.
-* `TauCeti.vecMul_integralShear_eq_mul_iff`: the line `F = r G` goes to
-  `(1 + e₂ r) F' = (e₁ + r) G'`, with the two axes in
-  `TauCeti.vecMul_integralShear_zero_eq_iff` and `TauCeti.vecMul_integralShear_one_eq_iff`.
-* `TauCeti.isUnit_det_integralShear_of_mem_jacobson`: `det A(e₁, e₂)` is a unit when `e₁` lies
-  in the Jacobson radical.
-* `TauCeti.exists_integralShear_avoiding_slopes`: in an infinite ideal inside the Jacobson
-  radical there are nonzero `e₁, e₂` with `e₁ + r ≠ 0` and `1 + e₂ r ≠ 0` for finitely many slopes
-  `r`, and `det A(e₁, e₂)` a unit.
-* `TauCeti.exists_integralShear_vecMul_ne_zero`: for finitely many nonzero rows `v` over a ring
-  without zero divisors,
-  `e₁, e₂` can be chosen in such an ideal so that both coordinates of every `v A(e₁, e₂)` are
-  nonzero.
+* {forward}`TauCeti.vecMul_integralShear`: $`(F, G) A(e_1, e_2) = (F + e_1 G, G + e_2 F)`.
+* {forward}`TauCeti.det_integralShear`: $`\det A(e_1, e_2) = 1 - e_1 e_2`.
+* {forward}`TauCeti.isUnit_integralShear_iff`: $`A(e_1, e_2)` is a unit iff $`1 - e_1 e_2` is.
+* {forward}`TauCeti.inv_integralShear`: $`A(e_1, e_2)^{-1} = (1 - e_1 e_2)^{-1} A(-e_1, -e_2)`.
+* {forward}`TauCeti.vecMul_integralShear_eq_mul_iff`: the line $`F = r G` goes to
+  $`(1 + e_2 r) F' = (e_1 + r) G'`, with the two axes in
+  {forward}`TauCeti.vecMul_integralShear_zero_eq_iff` and
+  {forward}`TauCeti.vecMul_integralShear_one_eq_iff`.
+* {forward}`TauCeti.isUnit_det_integralShear_of_mem_jacobson`: $`\det A(e_1, e_2)` is a unit when
+  $`e_1` lies in the Jacobson radical.
+* {forward}`TauCeti.exists_integralShear_avoiding_slopes`: in an infinite ideal inside the Jacobson
+  radical there are nonzero $`e_1, e_2` with $`e_1 + r \ne 0` and $`1 + e_2 r \ne 0` for finitely
+  many slopes $`r`, and $`\det A(e_1, e_2)` a unit.
+* {forward}`TauCeti.exists_integralShear_vecMul_ne_zero`: for finitely many nonzero rows $`v` over a
+  ring without zero divisors, $`e_1, e_2` can be chosen in such an ideal so that both coordinates of
+  every $`v A(e_1, e_2)` are nonzero.
 
 ## References
 
-* A. Lei, D. Loeffler and S. L. Zerbes, *Coleman maps and the p-adic regulator*, Algebra & Number
+* A. Lei, D. Loeffler and S. L. Zerbes, _Coleman maps and the p-adic regulator_, Algebra & Number
   Theory 5 (2011), no. 8, 1095–1131, §5C, Proposition 5.11 and its proof, and Remark 5.12.
 -/
 
@@ -77,12 +83,12 @@ section Defs
 
 variable {R : Type*} [One R]
 
-/-- The integral shear `A(e₁, e₂) = !![1, e₂; e₁, 1]`. On row vectors it acts by
-`(F, G) ↦ (F + e₁ G, G + e₂ F)` (`TauCeti.vecMul_integralShear`). -/
+/-- The integral shear $`A(e_1, e_2) =` {forward_lean}`!![1, e₂; e₁, 1]`. On row vectors it acts by
+$`(F, G) \mapsto (F + e_1 G, G + e_2 F)` ({forward}`TauCeti.vecMul_integralShear`). -/
 def integralShear (e₁ e₂ : R) : Matrix (Fin 2) (Fin 2) R :=
   !![1, e₂; e₁, 1]
 
-/-- The defining formula of `TauCeti.integralShear`. -/
+/-- The defining formula of {name}`TauCeti.integralShear`. -/
 theorem integralShear_def (e₁ e₂ : R) : integralShear e₁ e₂ = !![1, e₂; e₁, 1] :=
   (rfl)
 
@@ -108,7 +114,7 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The integral shear acts on a row `(F, G)` by `(F, G) ↦ (F + e₁ G, G + e₂ F)`. -/
+/-- The integral shear acts on a row $`(F, G)` by $`(F, G) \mapsto (F + e_1 G, G + e_2 F)`. -/
 @[simp]
 theorem vecMul_integralShear (e₁ e₂ : R) (v : Fin 2 → R) :
     v ᵥ* integralShear e₁ e₂ = ![v 0 + e₁ * v 1, v 1 + e₂ * v 0] := by
@@ -121,24 +127,26 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant of `A(e₁, e₂)` is `1 - e₁ e₂`. -/
+/-- The determinant of $`A(e_1, e_2)` is $`1 - e_1 e_2`. -/
 @[simp]
 theorem det_integralShear (e₁ e₂ : R) : (integralShear e₁ e₂).det = 1 - e₁ * e₂ := by
   rw [integralShear_def, det_fin_two_of]
   ring
 
-/-- The adjugate of `A(e₁, e₂)` is `A(-e₁, -e₂)`, so `A(e₁, e₂) A(-e₁, -e₂) = (1 - e₁ e₂) • 1`. -/
+/-- The adjugate of $`A(e_1, e_2)` is $`A(-e_1, -e_2)`, so
+$`A(e_1, e_2) A(-e_1, -e_2) = (1 - e_1 e_2) \cdot 1`. -/
 theorem adjugate_integralShear (e₁ e₂ : R) :
     (integralShear e₁ e₂).adjugate = integralShear (-e₁) (-e₂) := by
   rw [integralShear_def, integralShear_def, adjugate_fin_two_of]
 
-/-- The integral shear is invertible over `R` exactly when `1 - e₁ e₂` is a unit of `R`. -/
+/-- The integral shear is invertible over {lean}`R` exactly when $`1 - e_1 e_2` is a unit of
+{lean}`R`. -/
 theorem isUnit_integralShear_iff {e₁ e₂ : R} :
     IsUnit (integralShear e₁ e₂) ↔ IsUnit (1 - e₁ * e₂) := by
   rw [isUnit_iff_isUnit_det, det_integralShear]
 
-/-- The inverse of `A(e₁, e₂)` is `(1 - e₁ e₂)⁻¹ A(-e₁, -e₂)`, with `Ring.inverse` taking the
-value `0` when `1 - e₁ e₂` is not a unit. -/
+/-- The inverse of $`A(e_1, e_2)` is $`(1 - e_1 e_2)^{-1} A(-e_1, -e_2)`, with {name}`Ring.inverse`
+taking the value $`0` when $`1 - e_1 e_2` is not a unit. -/
 theorem inv_integralShear (e₁ e₂ : R) :
     (integralShear e₁ e₂)⁻¹ = Ring.inverse (1 - e₁ * e₂) • integralShear (-e₁) (-e₂) := by
   rw [inv_def, det_integralShear, adjugate_integralShear]
@@ -151,8 +159,8 @@ section Lines
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] {e₁ e₂ : R}
 
-/-- If `1 - e₁ e₂ ≠ 0`, a row `v` lies on the line `F = r G` exactly when `v A(e₁, e₂)` lies on
-the line `(1 + e₂ r) F' = (e₁ + r) G'`. -/
+/-- If $`1 - e_1 e_2 \ne 0`, a row {lean}`v` lies on the line $`F = r G` exactly when
+$`v A(e_1, e_2)` lies on the line $`(1 + e_2 r) F' = (e_1 + r) G'`. -/
 theorem vecMul_integralShear_eq_mul_iff (h : 1 - e₁ * e₂ ≠ 0) (r : R) (v : Fin 2 → R) :
     (1 + e₂ * r) * (v ᵥ* integralShear e₁ e₂) 0 = (e₁ + r) * (v ᵥ* integralShear e₁ e₂) 1 ↔
       v 0 = r * v 1 := by
@@ -162,14 +170,14 @@ theorem vecMul_integralShear_eq_mul_iff (h : 1 - e₁ * e₂ ≠ 0) (r : R) (v :
   simp only [vecMul_integralShear, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [← sub_eq_zero, key, mul_eq_zero, or_iff_right h, sub_eq_zero]
 
-/-- If `1 - e₁ e₂ ≠ 0`, a row `v` lies on the axis `F = 0` exactly when `v A(e₁, e₂)` lies on
-the line `F' = e₁ G'`. -/
+/-- If $`1 - e_1 e_2 \ne 0`, a row {lean}`v` lies on the axis $`F = 0` exactly when $`v A(e_1, e_2)`
+lies on the line $`F' = e_1 G'`. -/
 theorem vecMul_integralShear_zero_eq_iff (h : 1 - e₁ * e₂ ≠ 0) (v : Fin 2 → R) :
     (v ᵥ* integralShear e₁ e₂) 0 = e₁ * (v ᵥ* integralShear e₁ e₂) 1 ↔ v 0 = 0 := by
   simpa using vecMul_integralShear_eq_mul_iff h 0 v
 
-/-- If `1 - e₁ e₂ ≠ 0`, a row `v` lies on the axis `G = 0` exactly when `v A(e₁, e₂)` lies on
-the line `G' = e₂ F'`. -/
+/-- If $`1 - e_1 e_2 \ne 0`, a row {lean}`v` lies on the axis $`G = 0` exactly when $`v A(e_1, e_2)`
+lies on the line $`G' = e_2 F'`. -/
 theorem vecMul_integralShear_one_eq_iff (h : 1 - e₁ * e₂ ≠ 0) (v : Fin 2 → R) :
     (v ᵥ* integralShear e₁ e₂) 1 = e₂ * (v ᵥ* integralShear e₁ e₂) 0 ↔ v 1 = 0 := by
   have key : (v 1 + e₂ * v 0) - e₂ * (v 0 + e₁ * v 1) = (1 - e₁ * e₂) * v 1 := by
@@ -185,17 +193,17 @@ section Avoiding
 
 variable {O E : Type*} [CommRing O] [CommRing E] [Algebra O E]
 
-/-- If `e₁` lies in the Jacobson radical of `O`, then `det A(e₁, e₂) = 1 - e₁ e₂` is a unit, so
-`A(e₁, e₂)` is invertible over `O`. -/
+/-- If {lean}`e₁` lies in the Jacobson radical of {lean}`O`, then $`\det A(e_1, e_2) = 1 - e_1 e_2`
+is a unit, so $`A(e_1, e_2)` is invertible over {lean}`O`. -/
 theorem isUnit_det_integralShear_of_mem_jacobson {e₁ : O} (he₁ : e₁ ∈ Ring.jacobson O) (e₂ : O) :
     IsUnit (integralShear e₁ e₂).det := by
   rw [det_integralShear]
   exact Ideal.isUnit_one_sub_mul_of_le_jacobson le_rfl (Or.inl he₁)
 
-/-- Let `O ⊆ E` and let `I` be an infinite ideal of `O` contained in the Jacobson radical, such as
-the maximal ideal of a local domain that is not a field. For finitely many slopes `r ∈ E`, there
-are nonzero `e₁, e₂ ∈ I` with `e₁ + r ≠ 0` and `1 + e₂ r ≠ 0` for every slope, and then
-`det A(e₁, e₂) = 1 - e₁ e₂` is a unit of `O`. -/
+/-- Let $`O \subseteq E` and let {lean}`I` be an infinite ideal of {lean}`O` contained in the
+Jacobson radical, such as the maximal ideal of a local domain that is not a field. For finitely many
+slopes $`r \in E`, there are nonzero $`e_1, e_2 \in I` with $`e_1 + r \ne 0` and $`1 + e_2 r \ne 0`
+for every slope, and then $`\det A(e_1, e_2) = 1 - e_1 e_2` is a unit of {lean}`O`. -/
 theorem exists_integralShear_avoiding_slopes (hinj : Function.Injective (algebraMap O E))
     {I : Ideal O} (hI : (I : Set O).Infinite) (hIJ : I ≤ Ring.jacobson O) (s : Finset E) :
     ∃ e₁ ∈ I, ∃ e₂ ∈ I, e₁ ≠ 0 ∧ e₂ ≠ 0 ∧
@@ -218,10 +226,10 @@ theorem exists_integralShear_avoiding_slopes (hinj : Function.Injective (algebra
   exact ⟨e₁, he₁I, e₂, he₂I, he₁.1, he₂.1, fun r hr ↦ ⟨he₁.2 r hr, he₂.2 r hr⟩,
     isUnit_det_integralShear_of_mem_jacobson (hIJ he₁I) e₂⟩
 
-/-- Let `O ⊆ E` with `E` without zero divisors, such as a field, and let `I` be an infinite ideal
-of `O` contained in the Jacobson radical. For finitely many nonzero rows `v ∈ E²`, there are
-`e₁, e₂ ∈ I` with `A(e₁, e₂)` invertible over `O` such that no row `v A(e₁, e₂)` lies on a
-coordinate axis. -/
+/-- Let $`O \subseteq E` with {lean}`E` without zero divisors, such as a field, and let {lean}`I` be
+an infinite ideal of {lean}`O` contained in the Jacobson radical. For finitely many nonzero rows
+$`v \in E^2`, there are $`e_1, e_2 \in I` with $`A(e_1, e_2)` invertible over {lean}`O` such that no
+row $`v A(e_1, e_2)` lies on a coordinate axis. -/
 theorem exists_integralShear_vecMul_ne_zero [NoZeroDivisors E]
     (hinj : Function.Injective (algebraMap O E)) {I : Ideal O} (hI : (I : Set O).Infinite)
     (hIJ : I ≤ Ring.jacobson O) (s : Finset (Fin 2 → E)) (hs : ∀ v ∈ s, v ≠ 0) :

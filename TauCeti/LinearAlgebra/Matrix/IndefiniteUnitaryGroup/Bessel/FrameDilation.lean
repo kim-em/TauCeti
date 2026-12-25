@@ -8,16 +8,20 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 
+set_option doc.verso true
+
 /-!
 # Diagonal changes of basis for the split Bessel frame
 
 Rescale the isotropic directions and their duals inversely, fix the positive middle space,
 and rescale the negative line independently. For self-adjoint isotropic scales, this changes only
 the parameter of the negative line in the split Hermitian form. The normalization is used in
-`New.Filling.basisScale` of `New/Spanning/Unfolding/Setup.lean`
+the definition New.Filling.basisScale of [New/Spanning/Unfolding/Setup.lean][Setup]
 in [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[Setup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Setup.lean
 -/
 
 public section
@@ -32,8 +36,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The diagonal change of basis multiplying `eᵢ` by `d i.castSucc`, `eᵢ*` by its inverse,
-`z` by `d (Fin.last r)`, and each positive middle vector by `1`. -/
+/-- The diagonal change of basis multiplying $`e_i` by $`d(\operatorname{castSucc}(i))`, $`e_i^*` by
+its inverse, $`z` by {lean}`d (Fin.last r)`, and each positive middle vector by $`1`. -/
 def besselFrameDilation (d : Fin (r + 1) → Rˣ) : GL (BesselIndex r X) R :=
   GeneralLinearGroup.diagonal (Sum.elim (fun i ↦ d i.castSucc)
     (Sum.elim (Sum.elim (fun _ ↦ 1) (fun _ ↦ d (Fin.last r))) (fun i ↦ (d i.castSucc)⁻¹)))

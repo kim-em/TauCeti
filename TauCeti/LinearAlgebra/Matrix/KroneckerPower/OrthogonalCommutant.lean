@@ -9,16 +9,20 @@ public import Mathlib.Algebra.Group.Even
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Power
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices commuting with the Kronecker powers of orthogonal matrices
 
-Let `M` be a matrix with rows and columns indexed by `κ → ι` which commutes with the Kronecker
-power `A.kroneckerPower κ` of every matrix `A` with `Aᵀ * A = 1`. The signed permutation matrices
-are orthogonal, and testing `M` against their Kronecker powers constrains its entries:
+Let $`M` be a matrix with rows and columns indexed by $`\kappa \to \iota` which commutes with the
+Kronecker power $`A^{\otimes \kappa}` of every matrix $`A` with $`A^T \cdot A = 1`. The signed
+permutation matrices are orthogonal, and testing $`M` against their Kronecker powers constrains its
+entries:
 
-* relabelling every index by a permutation of `ι` does not change an entry of `M`;
-* when `2 ≠ 0` and there are no zero divisors, an entry of `M` vanishes as soon as some label
+* relabelling every index by a permutation of $`\iota` does not change an entry of $`M`;
+* when $`2 \ne 0` and there are no zero divisors, an entry of $`M` vanishes as soon as some label
   occurs an odd number of times among the row index and an even number of times among the column
   index, or the reverse: the diagonal sign matrix negating that label acts on the row and on the
   column with opposite signs.
@@ -28,10 +32,10 @@ power by Brauer diagrams.
 
 ## Main results
 
-* `Matrix.apply_comp_mul_prod_of_forall_commute_kroneckerPower`: invariance under a signed
+* {forward}`Matrix.apply_comp_mul_prod_of_forall_commute_kroneckerPower`: invariance under a signed
   permutation.
-* `Matrix.apply_comp_comp_of_commute_kroneckerPower`: invariance under relabelling.
-* `Matrix.apply_eq_zero_of_commute_kroneckerPower`: the parity constraint on the entries.
+* {forward}`Matrix.apply_comp_comp_of_commute_kroneckerPower`: invariance under relabelling.
+* {forward}`Matrix.apply_eq_zero_of_commute_kroneckerPower`: the parity constraint on the entries.
 -/
 
 public section
@@ -42,7 +46,7 @@ variable {R : Type*} [CommRing R] {ι κ : Type*} [Fintype ι] [DecidableEq ι] 
   [DecidableEq κ] {M : Matrix (κ → ι) (κ → ι) R}
 
 /-- A matrix commuting with the Kronecker powers of all orthogonal matrices is invariant under the
-signed permutation matrix sending `e_j` to `d j • e_(σ j)`. -/
+signed permutation matrix sending $`e_j` to $`d j \cdot e_{\sigma j}`. -/
 theorem apply_comp_mul_prod_of_forall_commute_kroneckerPower
     (hM : ∀ A : Matrix ι ι R, Aᵀ * A = 1 → Commute M (A.kroneckerPower κ))
     (σ : Equiv.Perm ι) {d : ι → R} (hd : ∀ i, d i * d i = 1) (v u : κ → ι) :
@@ -62,10 +66,10 @@ theorem apply_comp_comp_of_commute_kroneckerPower
   simpa using apply_comp_mul_prod_of_forall_commute_kroneckerPower hM σ (d := fun _ => 1)
     (fun _ => one_mul 1) v u
 
-/-- **The parity constraint.** An entry of a matrix commuting with the Kronecker powers of all
-orthogonal matrices vanishes when a label `a` occurs an even number of times in the row index and
-an odd number of times in the column index, or the reverse: the diagonal sign matrix negating `a`
-acts on the row and on the column with opposite signs. -/
+/-- *The parity constraint.* An entry of a matrix commuting with the Kronecker powers of all
+orthogonal matrices vanishes when a label {lean}`a` occurs an even number of times in the row index
+and an odd number of times in the column index, or the reverse: the diagonal sign matrix negating
+{lean}`a` acts on the row and on the column with opposite signs. -/
 theorem apply_eq_zero_of_commute_kroneckerPower [NoZeroDivisors R]
     (hM : ∀ A : Matrix ι ι R, Aᵀ * A = 1 → Commute M (A.kroneckerPower κ))
     (h2 : (2 : R) ≠ 0) {v u : κ → ι} (a : ι)

@@ -10,31 +10,36 @@ public import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Tactic.Group
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian cycle sum of a square matrix
 
-For a square matrix `M` indexed by a finite type with `n` elements, `Matrix.hamCycleSum M` is the
-sum of `∏ i, M i (σ i)` over the permutations `σ` of cycle type `{n}`: the cycles whose support is
-every index. When `M` is the weight matrix of a complete digraph with loops, this is the sum of
-the weights of its directed Hamiltonian cycles. Mathlib's cycle type omits fixed points, and a
-cycle moves at least two points, so the sum is `0` when `n ≤ 1`
-(`Matrix.hamCycleSum_eq_zero_of_card_le_one`).
+For a square matrix $`M` indexed by a finite type with $`n` elements, {forward}`Matrix.hamCycleSum`
+of $`M` is the sum of $`\prod_i M(i, \sigma(i))` over the permutations $`\sigma` of cycle type
+$`\{n\}`: the cycles whose support is every index. When $`M` is the weight matrix of a complete
+digraph with loops, this is the sum of the weights of its directed Hamiltonian cycles. Mathlib's
+cycle type omits fixed points, and a cycle moves at least two points, so the sum is $`0` when
+$`n \le 1` ({forward}`Matrix.hamCycleSum_eq_zero_of_card_le_one`).
 
 For the generic matrix these sums form the Hamiltonian cycle polynomials of Valiant's algebraic
-complexity theory. To compute them, `Matrix.hamCycleSum_eq_sum_finRotate` lists each Hamiltonian
-cycle on `Fin (k + 2)` as the sequence of its vertices starting at `0`: the cycles of cycle type
-`{k + 2}` are exactly the conjugates `τ * finRotate (k + 2) * τ⁻¹` by the permutations `τ` fixing
-`0`, each obtained once.
+complexity theory. To compute them, {forward}`Matrix.hamCycleSum_eq_sum_finRotate` lists each
+Hamiltonian cycle on {forward_lean}`Fin (k + 2)` as the sequence of its vertices starting at $`0`:
+the cycles of cycle type $`\{k + 2\}` are exactly the conjugates
+$`\tau \cdot \operatorname{finRotate}(k + 2) \cdot \tau^{-1}` by the permutations $`\tau` fixing
+$`0`, each obtained once.
 
 ## Main declarations
 
-* `Matrix.hamCycleSum`: the Hamiltonian cycle sum of a square matrix.
-* `Matrix.hamCycleSum_eq_sum_finRotate`: the sum over the vertex sequences `τ 0 = 0, τ 1, …`.
+* {forward}`Matrix.hamCycleSum`: the Hamiltonian cycle sum of a square matrix.
+* {forward}`Matrix.hamCycleSum_eq_sum_finRotate`: the sum over the vertex sequences
+  $`\tau 0 = 0, \tau 1, \ldots`.
 
 ## References
 
-* P. Bürgisser, *Completeness classes in algebraic complexity theory*, arXiv:2406.06217v1
+* P. Bürgisser, _Completeness classes in algebraic complexity theory_, arXiv:2406.06217v1
   (2024), §2.8, pp. 15–16, defines the Hamilton cycle polynomials as sums over the cyclic
   permutations.
 -/
@@ -47,9 +52,10 @@ open Equiv Finset
 
 variable {n R S : Type*} [Fintype n] [DecidableEq n] [CommSemiring R] [CommSemiring S]
 
-/-- The Hamiltonian cycle sum of a square matrix `M` indexed by a type with `card n` elements:
-the sum of `∏ i, M i (σ i)` over the permutations `σ` of cycle type `{card n}`, the cycles
-moving every index. It is `0` when `card n ≤ 1`. -/
+/-- The Hamiltonian cycle sum of a square matrix {lean}`M` indexed by a type with
+$`\operatorname{card} n` elements: the sum of $`\prod_i M(i, \sigma(i))` over the permutations
+$`\sigma` of cycle type $`\{\operatorname{card} n\}`, the cycles moving every index. It is $`0` when
+$`\operatorname{card} n \le 1`. -/
 def hamCycleSum (M : Matrix n n R) : R :=
   ∑ σ : Perm n with σ.cycleType = {Fintype.card n}, ∏ i, M i (σ i)
 
@@ -70,9 +76,11 @@ theorem _root_.RingHom.map_hamCycleSum (f : R →+* S) (M : Matrix n n R) :
     f M.hamCycleSum = (f.mapMatrix M).hamCycleSum := by
   simp [hamCycleSum_apply, map_sum, map_prod]
 
-/-- The Hamiltonian cycle sum over `Fin (k + 2)` as a sum over the vertex sequences of the
-cycles: each cycle of cycle type `{k + 2}` is `τ * finRotate (k + 2) * τ⁻¹` for exactly one
-permutation `τ` with `τ 0 = 0`, namely `τ t = σ ^ t 0`, and it visits `τ 0, τ 1, …` in order. -/
+/-- The Hamiltonian cycle sum over {lean}`Fin (k + 2)` as a sum over the vertex sequences of the
+cycles: each cycle of cycle type $`\{k + 2\}` is
+$`\tau \cdot \operatorname{finRotate}(k + 2) \cdot \tau^{-1}` for exactly one permutation $`\tau`
+with $`\tau 0 = 0`, namely $`\tau t = \sigma^t 0`, and it visits $`\tau 0, \tau 1, \ldots` in order.
+-/
 theorem hamCycleSum_eq_sum_finRotate {k : ℕ} (M : Matrix (Fin (k + 2)) (Fin (k + 2)) R) :
     M.hamCycleSum =
       ∑ τ : Perm (Fin (k + 2)) with τ 0 = 0, ∏ t, M (τ t) (τ (finRotate (k + 2) t)) := by
@@ -102,7 +110,7 @@ theorem hamCycleSum_eq_sum_finRotate {k : ℕ} (M : Matrix (Fin (k + 2)) (Fin (k
     simp [Perm.mul_apply]
 
 /-- On two vertices the only Hamiltonian cycle is the transposition, with weight
-`M 0 1 * M 1 0`. -/
+{lean}`M 0 1 * M 1 0`. -/
 theorem hamCycleSum_fin_two (M : Matrix (Fin 2) (Fin 2) R) : M.hamCycleSum = M 0 1 * M 1 0 := by
   have h : ({τ : Perm (Fin 2) | τ 0 = 0} : Finset (Perm (Fin 2))) = {1} := by decide
   rw [hamCycleSum_eq_sum_finRotate (k := 0), h, sum_singleton, Fin.prod_univ_two]

@@ -7,23 +7,26 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of invariant hyperplane restrictions
 
-Suppose the columns of `C` give coordinates on an invariant rank-`n` submodule
-contained in the kernel of a covector `w`, and `A * C = C * X` expresses the
-restriction of `A` in those coordinates. If `A` kills `u`, with last coordinate
-one, then the weighted determinant `w (Fin.last n) * det X` equals the pairing
-of `w` with `u` times the last principal minor of `A`.
+Suppose the columns of $`C` give coordinates on an invariant rank-$`n` submodule contained in the
+kernel of a covector $`w`, and $`A \cdot C = C \cdot X` expresses the restriction of $`A` in those
+coordinates. If $`A` kills $`u`, with last coordinate one, then the weighted determinant
+{forward_lean}`(w : Fin (n + 1) → ℤ) (Fin.last n) * Matrix.det (X : Matrix (Fin n) (Fin n) ℤ)`
+equals the pairing of $`w` with $`u` times the last principal minor of $`A`.
 
-The determinant of the first `n` rows of `C` must be a non-zero-divisor. Neither the last
-coordinate of `w` nor the pairing need be a unit, or even nonzero. This form therefore
+The determinant of the first $`n` rows of $`C` must be a non-zero-divisor. Neither the last
+coordinate of $`w` nor the pairing need be a unit, or even nonzero. This form therefore
 works over arbitrary commutative rings, including at specializations where the
 right kernel lies in the invariant hyperplane.
 
 The calculation inverts that determinant in the total ring of fractions and then uses
-Mathlib's rank-one determinant identity `Matrix.det_one_add_replicateCol_mul_replicateRow`
+Mathlib's rank-one determinant identity {name}`Matrix.det_one_add_replicateCol_mul_replicateRow`
 (Weinstein--Aronszajn).
 -/
 
@@ -33,8 +36,8 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The case of `det_of_intertwining_of_mulVec_eq_zero` where the top block of `C` has a
-unit determinant. -/
+/-- The case of {forward}`det_of_intertwining_of_mulVec_eq_zero` where the top block of {lean}`C`
+has a unit determinant. -/
 private theorem det_of_intertwining_of_mulVec_eq_zero_of_isUnit
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (C : Matrix (Fin (n + 1)) (Fin n) R) (X : Matrix (Fin n) (Fin n) R)
@@ -85,11 +88,11 @@ private theorem det_of_intertwining_of_mulVec_eq_zero_of_isUnit
     simp only [dotProduct, Fin.sum_univ_castSucc, hulast, mul_one, v]
   rw [hX, mul_left_comm, hpair, mul_comm]
 
-/-- The determinant of an invariant hyperplane restriction in terms of a principal minor.
-The columns of `C` lie in the kernel of `w`, the determinant of their first `n` coordinates
-is a non-zero-divisor, and `X` intertwines `A` with those columns. A right null vector `u` is
-normalized by `u (Fin.last n) = 1`. Neither `w (Fin.last n)` nor `w ⬝ᵥ u` needs to be a unit
-or nonzero. -/
+/-- The determinant of an invariant hyperplane restriction in terms of a principal minor. The
+columns of {lean}`C` lie in the kernel of {lean}`w`, the determinant of their first {lean}`n`
+coordinates is a non-zero-divisor, and {lean}`X` intertwines {lean}`A` with those columns. A right
+null vector {lean}`u` is normalized by {lean}`u (Fin.last n) = 1`. Neither {lean}`w (Fin.last n)`
+nor {lean}`w ⬝ᵥ u` needs to be a unit or nonzero. -/
 theorem det_of_intertwining_of_mulVec_eq_zero
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (C : Matrix (Fin (n + 1)) (Fin n) R) (X : Matrix (Fin n) (Fin n) R)

@@ -9,11 +9,13 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.Walk
 public import TauCeti.Combinatorics.Quiver.Path.LoopErasure
 
+set_option doc.verso true
+
 /-!
 # The max-plus Kleene plus
 
-The Kleene plus of a square max-plus matrix is the entrywise maximum of its first `n` positive
-powers, where `n` is the number of indices. If every closed walk has nonpositive weight, this
+The Kleene plus of a square max-plus matrix is the entrywise maximum of its first $`n` positive
+powers, where $`n` is the number of indices. If every closed walk has nonpositive weight, this
 finite maximum is the greatest weight among all positive-length walks. Its diagonal entries
 are the greatest weights of nonempty closed walks, and its max-plus square is bounded by itself.
 
@@ -38,8 +40,8 @@ section Defs
 
 variable [Add R] [Zero R] [LinearOrder R]
 
-/-- The Kleene plus is the entrywise maximum of the first `card n` positive max-plus powers.
-The maximum over no powers is `⊥`. -/
+/-- The Kleene plus is the entrywise maximum of the first $`\operatorname{card} n` positive max-plus
+powers. The maximum over no powers is {lean}`(⊥ : WithBot R)`. -/
 def kleenePlus (A : Matrix n n (WithBot R)) : Matrix n n (WithBot R) :=
   of fun i j ↦ (Icc 1 (Fintype.card n)).sup fun k ↦ mpPow A k i j
 
@@ -47,14 +49,15 @@ theorem kleenePlus_apply (A : Matrix n n (WithBot R)) (i j : n) :
     kleenePlus A i j = (Icc 1 (Fintype.card n)).sup fun k ↦ mpPow A k i j :=
   (rfl)
 
-/-- Each of the first `card n` positive powers is bounded by the Kleene plus. -/
+/-- Each of the first $`\operatorname{card} n` positive powers is bounded by the Kleene plus. -/
 theorem mpPow_le_kleenePlus_of_le_card (A : Matrix n n (WithBot R))
     {k : ℕ} (hk : 0 < k) (hkn : k ≤ Fintype.card n) (i j : n) :
     mpPow A k i j ≤ kleenePlus A i j := by
   rw [kleenePlus_apply]
   exact le_sup (f := fun k ↦ mpPow A k i j) (mem_Icc.mpr ⟨hk, hkn⟩)
 
-/-- Each Kleene-plus entry is attained by a positive power with exponent at most `card n`. -/
+/-- Each Kleene-plus entry is attained by a positive power with exponent at most
+$`\operatorname{card} n`. -/
 theorem exists_mpPow_eq_kleenePlus (A : Matrix n n (WithBot R)) (i j : n) :
     ∃ k, 0 < k ∧ k ≤ Fintype.card n ∧ A.mpPow k i j = A.kleenePlus i j := by
   have : Nonempty n := ⟨i⟩
@@ -147,8 +150,8 @@ theorem kleenePlus_le_iff (A : Matrix n n (WithBot R))
     rw [kleenePlus_apply]
     exact Finset.sup_le fun k hk ↦ h k (mem_Icc.mp hk).1 i j
 
-/-- Every Kleene-plus entry is attained by a positive-length walk of length at most the
-number of vertices, including when its weight is `⊥`. No sign condition is needed. -/
+/-- Every Kleene-plus entry is attained by a positive-length walk of length at most the number of
+vertices, including when its weight is {lean}`(⊥ : WithBot R)`. No sign condition is needed. -/
 theorem exists_walkWeight_eq_kleenePlus (A : Matrix n n (WithBot R))
     (i j : n) :
     ∃ k, 0 < k ∧ k ≤ Fintype.card n ∧ ∃ w : Fin (k + 1) → n,
@@ -186,9 +189,9 @@ theorem mpMul_kleenePlus_self_le (A : Matrix n n (WithBot R))
   rw [← mpMul_apply, ← mpPow_add]
   exact A.mpPow_le_kleenePlus hA (by have := (mem_Icc.mp hk).1; omega) i j
 
-/-- If every closed walk has nonpositive weight, the Kleene plus satisfies the triangle
-inequality: a positive walk from `l` to `i` followed by one from `i` to `j` is a positive walk
-from `l` to `j`. -/
+/-- If every closed walk has nonpositive weight, the Kleene plus satisfies the triangle inequality:
+a positive walk from {lean}`l` to {lean}`i` followed by one from {lean}`i` to {lean}`j` is a
+positive walk from {lean}`l` to {lean}`j`. -/
 theorem kleenePlus_add_kleenePlus_le (A : Matrix n n (WithBot R))
     (hA : ∀ k i, mpPow A (k + 1) i i ≤ 0) (l i j : n) :
     kleenePlus A l i + kleenePlus A i j ≤ kleenePlus A l j :=
@@ -216,8 +219,8 @@ theorem mpMul_kleenePlus_sup_self (A : Matrix n n (WithBot R))
       exact mpMul_mono (fun _ _ ↦ le_rfl)
         (fun i j ↦ A.mpPow_le_kleenePlus hA (Nat.succ_pos l) i j) i j
 
-/-- If every closed walk has nonpositive weight, an arc `u → v` followed by a positive walk from
-`v` to `r` weighs at most the Kleene-plus entry from `u` to `r`. -/
+/-- If every closed walk has nonpositive weight, an arc $`u \to v` followed by a positive walk from
+{lean}`v` to {lean}`r` weighs at most the Kleene-plus entry from {lean}`u` to {lean}`r`. -/
 theorem apply_add_kleenePlus_le (A : Matrix n n (WithBot R))
     (hA : ∀ k i, mpPow A (k + 1) i i ≤ 0) (u v r : n) :
     A u v + kleenePlus A v r ≤ kleenePlus A u r :=

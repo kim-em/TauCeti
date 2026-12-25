@@ -7,46 +7,61 @@ module
 
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.FamilySubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stacked determinants under two-sided matrix substitutions
 
-Let `R` be a commutative ring. Given a constant `a × L` matrix `B` and a column selection map
-`j : a ⊕ N → L`, the **stacked determinant** `Matrix.stackedDet B j` is the determinant of `B`
-stacked over the generic variable matrix `Matrix.mvPolynomialX N L R`, with columns selected by
-`j`. When `e : a ⊕ N ≃ L` is a bijection, the rectangular two-sided substitution
-`Matrix.mvPolynomialSubst A G` (`X ↦ A * X * G`) sends `stackedDet (B * G) e` to
-`(A.det * G.det) • stackedDet B e` (`Matrix.mvPolynomialSubst_stackedDet`).
+Let $`R` be a commutative ring. Given a constant $`a \times L` matrix $`B` and a column selection
+map $`j : a \oplus N \to L`, the *stacked determinant* {forward}`Matrix.stackedDet` applied to $`B`
+and $`j` is the determinant of $`B` stacked over the generic variable matrix
+{name}`Matrix.mvPolynomialX` for $`N`, $`L` and $`R`, with columns selected by $`j`. When
+$`e : a \oplus N \simeq L` is a bijection, the rectangular two-sided substitution
+{forward}`Matrix.mvPolynomialSubst` applied to $`A` and $`G` ($`X \mapsto A \cdot X \cdot G`) sends
+$`\operatorname{stackedDet}(B \cdot G, e)` to
+$`(\det A \cdot \det G) \cdot \operatorname{stackedDet}(B, e)`
+({forward}`Matrix.mvPolynomialSubst_stackedDet`).
 
-Across a family of variable matrices indexed by `τ : Φ`, for `e : a ⊕ N ≃ L` and
-`M : (τ : Φ) → ι τ → Matrix a L R`, `TauCeti.familyMvPolynomialSubst A G` sends
-`TauCeti.stackedDetProd e (fun τ k ↦ M τ k * G τ)` to
-`(∏ τ, ((A τ).det * (G τ).det) ^ Fintype.card (ι τ)) • TauCeti.stackedDetProd e M`
-(`TauCeti.familyMvPolynomialSubst_stackedDetProd`).
+Across a family of variable matrices indexed by $`\tau : \Phi`, for $`e : a \oplus N \simeq L` and
+$`M : (\tau : \Phi) \to \iota(\tau) \to \operatorname{Matrix}(a, L, R)`,
+$`\operatorname{familyMvPolynomialSubst}(A, G)` sends
+$`\operatorname{stackedDetProd}(e, (\tau, k) \mapsto M(\tau, k) \cdot G(\tau))` to
+$`\left(\prod_{\tau} (\det A(\tau) \cdot \det G(\tau))^{\operatorname{card}(\iota(\tau))}\right) \cdot \operatorname{stackedDetProd}(e, M)`
+({forward}`TauCeti.familyMvPolynomialSubst_stackedDetProd`).
 
 ## Main definitions
 
-* `Matrix.stackedDet`: the determinant of a constant matrix `B` stacked over `mvPolynomialX N L R`.
-* `TauCeti.stackedDetAt`, `TauCeti.stackedDetProd`: a stacked determinant in block `τ` and a
-  product of stacked determinants over `τ : Φ` and `k : ι τ`.
+* {forward}`Matrix.stackedDet`: the determinant of a constant matrix $`B` stacked over
+  $`\operatorname{mvPolynomialX}(N, L, R)`.
+* {forward}`TauCeti.stackedDetAt`, {forward}`TauCeti.stackedDetProd`: a stacked determinant in block
+  $`\tau` and a product of stacked determinants over $`\tau : \Phi` and $`k : \iota \tau`.
 
 ## Main results
 
-* `Matrix.map_stackedDet`, `Matrix.aeval_stackedDet`, `Matrix.mvPolynomialSubst_stackedDet`:
-  coefficient maps, evaluation, and determinant scaling of `stackedDet`.
-* `TauCeti.map_stackedDetAt`, `TauCeti.aeval_stackedDetAt`,
-  `TauCeti.familyMvPolynomialSubst_stackedDetAt`, `TauCeti.map_stackedDetProd`,
-  `TauCeti.aeval_stackedDetProd`, `TauCeti.familyMvPolynomialSubst_stackedDetProd`:
-  coefficient maps, evaluation, and determinant scaling for families and products of stacked
-  determinants.
+* {forward}`Matrix.map_stackedDet`, {forward}`Matrix.aeval_stackedDet`,
+  {forward}`Matrix.mvPolynomialSubst_stackedDet`: coefficient maps, evaluation, and determinant
+  scaling of {forward (full := Matrix.stackedDet)}`stackedDet`.
+* {forward}`TauCeti.map_stackedDetAt`, {forward}`TauCeti.aeval_stackedDetAt`,
+  {forward}`TauCeti.familyMvPolynomialSubst_stackedDetAt`, {forward}`TauCeti.map_stackedDetProd`,
+  {forward}`TauCeti.aeval_stackedDetProd`,
+  {forward}`TauCeti.familyMvPolynomialSubst_stackedDetProd`: coefficient maps, evaluation, and
+  determinant scaling for families and products of stacked determinants.
 
 ## Provenance
 
-Adapted from `New.Rows.stackedDet` in `src/New/OneLift/ComparisonOperator/ExchangeData.lean` and
-`New.Rows.stackedDetProd`, `New.Rows.twoSidedSubst_stackedDetProd` in
-`src/New/OneLift/ComparisonOperator/DeterminantProducts.lean` of
+Adapted from the source's stacked determinant definition in
+[src/New/OneLift/ComparisonOperator/ExchangeData.lean][ExchangeData] and the source's product of
+stacked determinants, the source's two-sided substitution lemma for that product in
+[src/New/OneLift/ComparisonOperator/DeterminantProducts.lean][DeterminantProducts] of
 [grh-lean](https://github.com/lsernau/grh-lean) at revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[ExchangeData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/ComparisonOperator/ExchangeData.lean
+[DeterminantProducts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/ComparisonOperator/DeterminantProducts.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,21 +76,21 @@ section SingleMatrixDet
 
 variable {R N L a : Type*} [CommRing R]
 
-/-- The determinant of the square matrix formed by the columns `j` of the constant matrix `B`
-(rows `a`) stacked over the variable matrix `Matrix.mvPolynomialX N L R` (rows `N`), both with
-columns `L`. -/
+/-- The determinant of the square matrix formed by the columns {lean}`j` of the constant matrix
+{lean}`B` (rows {lean}`a`) stacked over the variable matrix {lean}`Matrix.mvPolynomialX N L R` (rows
+{lean}`N`), both with columns {lean}`L`. -/
 noncomputable def stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     (B : Matrix a L R) (j : a ⊕ N → L) : MvPolynomial (N × L) R :=
   (((B.map C).fromRows (mvPolynomialX N L R)).submatrix id j).det
 
-/-- Unfolding lemma for `Matrix.stackedDet`. -/
+/-- Unfolding lemma for {name}`Matrix.stackedDet`. -/
 theorem stackedDet_def [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     (B : Matrix a L R) (j : a ⊕ N → L) :
     stackedDet B j = (((B.map C).fromRows (mvPolynomialX N L R)).submatrix id j).det :=
   (rfl)
 
-/-- Applying any ring homomorphism `φ` to `stackedDet B j` pushes `φ` inside the stacked matrix
-determinant. -/
+/-- Applying any ring homomorphism {lean}`φ` to {lean}`stackedDet B j` pushes {lean}`φ` inside the
+stacked matrix determinant. -/
 private theorem ringHom_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     {S F : Type*} [CommRing S] [FunLike F (MvPolynomial (N × L) R) S]
     [RingHomClass F (MvPolynomial (N × L) R) S] (φ : F)
@@ -85,8 +100,8 @@ private theorem ringHom_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [Deci
   rw [stackedDet_def, ← RingHom.coe_coe φ, RingHom.map_det, RingHom.mapMatrix_apply,
     ← submatrix_map, fromRows_map, Matrix.map_map, RingHom.coe_coe]
 
-/-- Mapping coefficients of `stackedDet B j` along a ring homomorphism `f : R →+* S` maps the
-constant matrix `B` entrywise by `f`. -/
+/-- Mapping coefficients of {lean}`stackedDet B j` along a ring homomorphism {lean}`f : R →+* S`
+maps the constant matrix {lean}`B` entrywise by {lean}`f`. -/
 theorem map_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     {S : Type*} [CommRing S] (f : R →+* S) (B : Matrix a L R) (j : a ⊕ N → L) :
     MvPolynomial.map f (stackedDet B j) = stackedDet (B.map f) j := by
@@ -95,8 +110,8 @@ theorem map_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     Matrix.ext fun _ _ ↦ by simp [mvPolynomialX_apply]
   rw [ringHom_stackedDet (MvPolynomial.map f), stackedDet_def, Matrix.map_map, hC, hX]
 
-/-- Evaluating `stackedDet B j` at a matrix `M` over an `R`-algebra `S` gives the determinant of
-`B` stacked over `M` with columns selected by `j`. -/
+/-- Evaluating {lean}`stackedDet B j` at a matrix {lean}`M` over an {lean}`R`-algebra {lean}`S`
+gives the determinant of {lean}`B` stacked over {lean}`M` with columns selected by {lean}`j`. -/
 theorem aeval_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     {S : Type*} [CommRing S] [Algebra R S]
     (B : Matrix a L R) (j : a ⊕ N → L) (M : Matrix N L S) :
@@ -108,9 +123,9 @@ theorem aeval_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     Matrix.ext fun _ _ ↦ by simp [mvPolynomialX_apply, Function.uncurry]
   rw [ringHom_stackedDet (aeval (Function.uncurry M)), hC, hX]
 
-/-- Matrix factorization underlying `mvPolynomialSubst_stackedDet`: applying `mvPolynomialSubst A G`
-entrywise to `(B * G; X)` (with columns ordered by `e`) produces
-`diag(1, A) * (B; X) * (G.submatrix e e)`. -/
+/-- Matrix factorization underlying {forward}`mvPolynomialSubst_stackedDet`: applying
+{lean}`mvPolynomialSubst A G` entrywise to $`(B \cdot G; X)` (with columns ordered by {lean}`e`)
+produces $`\operatorname{diag}(1, A) \cdot (B; X) \cdot \operatorname{submatrix}(G, e, e)`. -/
 private theorem map_mvPolynomialSubst_stackedMatrix [Fintype a] [Fintype N] [Fintype L]
     [DecidableEq a]
     (e : a ⊕ N ≃ L) (B : Matrix a L R) (A : Matrix N N R) (G : Matrix L L R) :
@@ -131,8 +146,8 @@ private theorem map_mvPolynomialSubst_stackedMatrix [Fintype a] [Fintype N] [Fin
     ← submatrix_mul_equiv _ _ id (Equiv.refl _) e]
   simp [Matrix.mul_assoc]
 
-/-- Substituting `X ↦ A * X * G` sends `stackedDet (B * G) e` to
-`(A.det * G.det) • stackedDet B e`. -/
+/-- Substituting $`X \mapsto A \cdot X \cdot G` sends {lean}`stackedDet (B * G) e` to
+{lean}`(A.det * G.det) • stackedDet B e`. -/
 @[simp]
 theorem mvPolynomialSubst_stackedDet [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     [Fintype L] [DecidableEq L]
@@ -158,19 +173,20 @@ section FamilyDet
 
 variable {R Φ N L a : Type*} [CommRing R]
 
-/-- The stacked determinant of a constant matrix `B` over the `τ`-th variable matrix `X_τ`. -/
+/-- The stacked determinant of a constant matrix {lean}`B` over the {lean}`τ`-th variable matrix
+$`X_{\tau}`. -/
 noncomputable def stackedDetAt [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     (τ : Φ) (B : Matrix a L R) (j : a ⊕ N → L) : MvPolynomial (Φ × N × L) R :=
   rename (Prod.mk τ) (stackedDet B j)
 
-/-- Unfolding lemma for `TauCeti.stackedDetAt`. -/
+/-- Unfolding lemma for {name}`TauCeti.stackedDetAt`. -/
 theorem stackedDetAt_def [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     (τ : Φ) (B : Matrix a L R) (j : a ⊕ N → L) :
     stackedDetAt τ B j = rename (Prod.mk τ) (stackedDet B j) :=
   (rfl)
 
-/-- `stackedDetAt τ B j` is the determinant of `B` stacked over
-`(mvPolynomialX N L R).map (rename (Prod.mk τ))`. -/
+/-- {lean}`stackedDetAt τ B j` is the determinant of {lean}`B` stacked over
+{lean}`(mvPolynomialX N L R).map (rename (Prod.mk τ))`. -/
 theorem stackedDetAt_eq_det [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     (τ : Φ) (B : Matrix a L R) (j : a ⊕ N → L) :
     stackedDetAt τ B j =
@@ -180,15 +196,16 @@ theorem stackedDetAt_eq_det [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq
     funext (rename_C (Prod.mk τ))
   rw [stackedDetAt_def, ringHom_stackedDet (rename (Prod.mk τ)), hC]
 
-/-- Mapping coefficients of `stackedDetAt τ B j` along a ring homomorphism `f : R →+* S` maps the
-constant matrix `B` entrywise by `f`. -/
+/-- Mapping coefficients of {lean}`stackedDetAt τ B j` along a ring homomorphism {lean}`f : R →+* S`
+maps the constant matrix {lean}`B` entrywise by {lean}`f`. -/
 theorem map_stackedDetAt [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     {S : Type*} [CommRing S] (f : R →+* S) (τ : Φ) (B : Matrix a L R) (j : a ⊕ N → L) :
     MvPolynomial.map f (stackedDetAt τ B j) = stackedDetAt τ (B.map f) j := by
   rw [stackedDetAt_def, stackedDetAt_def, map_rename, map_stackedDet]
 
-/-- Evaluating `stackedDetAt τ B j` at a family of matrices `M` over an `R`-algebra `S` gives the
-determinant of `B` stacked over `M τ` with columns selected by `j`. -/
+/-- Evaluating {lean}`stackedDetAt τ B j` at a family of matrices {lean}`M` over an
+{lean}`R`-algebra {lean}`S` gives the determinant of {lean}`B` stacked over {lean}`M τ` with columns
+selected by {lean}`j`. -/
 theorem aeval_stackedDetAt [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     {S : Type*} [CommRing S] [Algebra R S]
     (τ : Φ) (B : Matrix a L R) (j : a ⊕ N → L) (M : Φ → Matrix N L S) :
@@ -197,8 +214,8 @@ theorem aeval_stackedDetAt [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq 
   rw [stackedDetAt_def, aeval_rename]
   exact aeval_stackedDet B j (M τ)
 
-/-- Substituting `X_τ ↦ A τ * X_τ * G τ` sends `stackedDetAt τ (B * G τ) e` to
-`((A τ).det * (G τ).det) • stackedDetAt τ B e`. -/
+/-- Substituting $`X_\tau \mapsto A(\tau) \cdot X_\tau \cdot G(\tau)` sends
+{lean}`stackedDetAt τ (B * G τ) e` to {lean}`((A τ).det * (G τ).det) • stackedDetAt τ B e`. -/
 @[simp]
 theorem familyMvPolynomialSubst_stackedDetAt [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     [Fintype L] [DecidableEq L]
@@ -209,21 +226,22 @@ theorem familyMvPolynomialSubst_stackedDetAt [Fintype a] [DecidableEq a] [Fintyp
   rw [stackedDetAt_def, familyMvPolynomialSubst_rename, mvPolynomialSubst_stackedDet, map_smul,
     ← stackedDetAt_def]
 
-/-- The product over `τ : Φ` and `k : ι τ` of the stacked determinants of `M τ k` over `X_τ`. -/
+/-- The product over $`\tau : \Phi` and $`k : \iota \tau` of the stacked determinants of $`M \tau k`
+over $`X_{\tau}`. -/
 noncomputable def stackedDetProd [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     [Fintype Φ] {ι : Φ → Type*} [∀ τ : Φ, Fintype (ι τ)]
     (j : a ⊕ N → L) (M : (τ : Φ) → ι τ → Matrix a L R) : MvPolynomial (Φ × N × L) R :=
   ∏ τ : Φ, ∏ k : ι τ, stackedDetAt τ (M τ k) j
 
-/-- Unfolding lemma for `TauCeti.stackedDetProd`. -/
+/-- Unfolding lemma for {name}`TauCeti.stackedDetProd`. -/
 theorem stackedDetProd_def [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     [Fintype Φ] {ι : Φ → Type*} [∀ τ : Φ, Fintype (ι τ)]
     (j : a ⊕ N → L) (M : (τ : Φ) → ι τ → Matrix a L R) :
     stackedDetProd j M = ∏ τ : Φ, ∏ k : ι τ, stackedDetAt τ (M τ k) j :=
   (rfl)
 
-/-- Mapping coefficients of `stackedDetProd j M` along a ring homomorphism `f : R →+* S` maps each
-constant matrix `M τ k` entrywise by `f`. -/
+/-- Mapping coefficients of {lean}`stackedDetProd j M` along a ring homomorphism {lean}`f : R →+* S`
+maps each constant matrix $`M \tau k` entrywise by {lean}`f`. -/
 theorem map_stackedDetProd [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     [Fintype Φ] {ι : Φ → Type*} [∀ τ : Φ, Fintype (ι τ)]
     {S : Type*} [CommRing S] (f : R →+* S)
@@ -231,8 +249,9 @@ theorem map_stackedDetProd [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq 
     MvPolynomial.map f (stackedDetProd j M) = stackedDetProd j fun τ k ↦ (M τ k).map f := by
   simp only [stackedDetProd_def, map_prod, map_stackedDetAt]
 
-/-- Evaluating `stackedDetProd j M` at a family of matrices `Y` over an `R`-algebra `S` gives the
-product of the stacked determinants of `M τ k` over `Y τ` with columns selected by `j`. -/
+/-- Evaluating {lean}`stackedDetProd j M` at a family of matrices {lean}`Y` over an
+{lean}`R`-algebra {lean}`S` gives the product of the stacked determinants of $`M \tau k` over
+$`Y \tau` with columns selected by {lean}`j`. -/
 theorem aeval_stackedDetProd [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N]
     [Fintype Φ] {ι : Φ → Type*} [∀ τ : Φ, Fintype (ι τ)]
     {S : Type*} [CommRing S] [Algebra R S]
@@ -242,8 +261,9 @@ theorem aeval_stackedDetProd [Fintype a] [DecidableEq a] [Fintype N] [DecidableE
         ((((M τ k).map (algebraMap R S)).fromRows (Y τ)).submatrix id j).det := by
   simp only [stackedDetProd_def, map_prod, aeval_stackedDetAt]
 
-/-- Substituting `X_τ ↦ A τ * X_τ * G τ` sends the product of stacked determinants for
-`M τ k * G τ` to `(∏ τ, ((A τ).det * (G τ).det) ^ Fintype.card (ι τ)) • stackedDetProd e M`. -/
+/-- Substituting $`X_\tau \mapsto A(\tau) \cdot X_\tau \cdot G(\tau)` sends the product of stacked
+determinants for $`M(\tau, k) \cdot G(\tau)` to
+{lean}`(∏ τ, ((A τ).det * (G τ).det) ^ Fintype.card (ι τ)) • stackedDetProd e M`. -/
 @[simp]
 theorem familyMvPolynomialSubst_stackedDetProd [Fintype a] [DecidableEq a] [Fintype N]
     [DecidableEq N] [Fintype L] [DecidableEq L] [Fintype Φ] {ι : Φ → Type*}

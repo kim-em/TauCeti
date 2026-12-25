@@ -19,75 +19,81 @@ import TauCeti.Algebra.Ring.Pi
 import TauCeti.LinearAlgebra.End.Idempotent
 
 import TauCeti.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated projective modules from idempotent matrices
 
-Let `A` be a semiring, not necessarily commutative. An idempotent matrix `e : Matrix ι ι A` acts on
-row vectors `ι → A` on the right, and this action is linear for the left `A`-module structure.
-Its range, the row vectors fixed by `e`, is a direct summand of `ι → A`, hence a finitely
-generated projective left `A`-module. This file proves the two facts that make idempotent
-matrices a presentation of finitely generated projective modules, the stable-idempotent
-description of algebraic `K₀`:
+Let $`A` be a semiring, not necessarily commutative. An idempotent matrix
+$`e \in \operatorname{Matrix}(\iota, \iota, A)` acts on row vectors $`\iota \to A` on the right, and
+this action is linear for the left $`A`-module structure. Its range, the row vectors fixed by $`e`,
+is a direct summand of $`\iota \to A`, hence a finitely generated projective left $`A`-module. This
+file proves the two facts that make idempotent matrices a presentation of finitely generated
+projective modules, the stable-idempotent description of algebraic $`K_0`:
 
 * every finitely generated projective module is isomorphic to such a range;
-* two such ranges are isomorphic exactly when the idempotents are *equivalent*
-  (`Matrix.IdempotentEquivalent`): `e = x * y` and `f = y * x` for rectangular matrices `x` and
-  `y` with `e * x = x = x * f` and `f * y = y = y * e`. For idempotent `e` and `f` the side
-  conditions can always be arranged.
+* two such ranges are isomorphic exactly when the idempotents are _equivalent_
+  ({forward}`Matrix.IdempotentEquivalent`): $`e = x \cdot y` and $`f = y \cdot x` for rectangular
+  matrices $`x` and $`y` with $`e \cdot x = x = x \cdot f` and $`f \cdot y = y = y \cdot e`. For
+  idempotent $`e` and $`f` the side conditions can always be arranged.
 
 Equivalence of idempotents is an equivalence relation, preserved by relabelling indices,
 conjugation, block sums and ring homomorphisms. The range for the block-diagonal matrix
-`Matrix.fromBlocks e 0 0 f` is the product of the ranges, so direct sums of modules correspond to
-block sums of idempotents, and `f ⊕ (1 - f)` is equivalent to the identity matrix.
+{name}`Matrix.fromBlocks` applied to $`e`, $`0`, $`0`, $`f` is the product of the ranges, so direct
+sums of modules correspond to block sums of idempotents, and $`f \oplus (1 - f)` is equivalent to
+the identity matrix.
 
-Right modules are left modules over the opposite ring. The image of the action `v ↦ e *ᵥ v` of a
-matrix `e` on column vectors, a right `A`-module, is identified with the range of the row action
-of the transpose of `e` with entries in `Aᵐᵒᵖ`, and transposition preserves equivalence of
-idempotents. So the images of two idempotent matrices acting on columns are isomorphic right
-modules exactly when the matrices are equivalent.
+Right modules are left modules over the opposite ring. The image of the action
+$`v \mapsto e \cdot v` of a matrix $`e` on column vectors, a right $`A`-module, is identified with
+the range of the row action of the transpose of $`e` with entries in $`A^{mop}`, and transposition
+preserves equivalence of idempotents. So the images of two idempotent matrices acting on columns are
+isomorphic right modules exactly when the matrices are equivalent.
 
 ## Main results
 
-* `Matrix.IdempotentEquivalent`: equivalence of idempotent matrices of possibly different sizes,
-  with `refl`, `symm` and `trans`.
-* `Matrix.idempotentEquivalent_iff_exists_mul_eq`: for idempotents, `e ∼ f` if and only if
-  `e = x * y` and `f = y * x` for some rectangular `x` and `y`.
-* `Matrix.idempotentEquivalent_submatrix`, `Matrix.idempotentEquivalent_conj`,
-  `Matrix.IdempotentEquivalent.fromBlocks`, `Matrix.IdempotentEquivalent.map`: invariance under
-  relabelling, conjugation, block sums and ring homomorphisms.
-* `Matrix.idempotentEquivalent_prod_iff`, `Matrix.idempotentEquivalent_pi_iff`: over a product
-  of semirings, equivalence of idempotents is checked componentwise.
-* `Matrix.idempotentEquivalent_zero_iff`,
-  `IsIdempotentElem.idempotentEquivalent_fromBlocks_zero_right`,
-  `IsIdempotentElem.idempotentEquivalent_fromBlocks_zero_left`,
-  `IsIdempotentElem.idempotentEquivalent_fromBlocks_fromBlocks_zero`,
-  `Matrix.idempotentEquivalent_self_iff`, `Matrix.idempotentEquivalent_single_one`,
-  `Matrix.idempotentEquivalent_fromBlocks_one_sub`: zero matrices, zero-block padding,
-  self-equivalence, diagonal matrix units, and `f ⊕ (1 - f) ∼ 1`.
-* `Matrix.isIdempotentElem_diagonal_indicator_one`: the coordinate projector onto the coordinates
-  in a set of indices is idempotent.
-* `IsIdempotentElem.mem_range_vecMulLinear_iff`: the range of an idempotent matrix consists of its
-  fixed row vectors.
-* `Matrix.BlockTriangular.bijOn_range_blockDiagonalPart`: a block triangular idempotent matrix
-  maps the range of its block-diagonal part bijectively onto its own range.
-* `IsIdempotentElem.projective_range_vecMulLinear`: this range is a projective module.
-* `IsIdempotentElem.linearMap_apply_eq_vecMul`: a linear map out of this range is right
+* {forward}`Matrix.IdempotentEquivalent`: equivalence of idempotent matrices of possibly different
+  sizes, with {name}`refl`, {name}`symm` and
+  {forward (full := Matrix.IdempotentEquivalent.trans)}`trans`.
+* {forward}`Matrix.idempotentEquivalent_iff_exists_mul_eq`: for idempotents, $`e \sim f` if and only
+  if $`e = x \cdot y` and $`f = y \cdot x` for some rectangular $`x` and $`y`.
+* {forward}`Matrix.idempotentEquivalent_submatrix`, {forward}`Matrix.idempotentEquivalent_conj`,
+  {forward}`Matrix.IdempotentEquivalent.fromBlocks`, {forward}`Matrix.IdempotentEquivalent.map`:
+  invariance under relabelling, conjugation, block sums and ring homomorphisms.
+* {forward}`Matrix.idempotentEquivalent_prod_iff`, {forward}`Matrix.idempotentEquivalent_pi_iff`:
+  over a product of semirings, equivalence of idempotents is checked componentwise.
+* {forward}`Matrix.idempotentEquivalent_zero_iff`,
+  {forward}`IsIdempotentElem.idempotentEquivalent_fromBlocks_zero_right`,
+  {forward}`IsIdempotentElem.idempotentEquivalent_fromBlocks_zero_left`,
+  {forward}`IsIdempotentElem.idempotentEquivalent_fromBlocks_fromBlocks_zero`,
+  {forward}`Matrix.idempotentEquivalent_self_iff`,
+  {forward}`Matrix.idempotentEquivalent_single_one`,
+  {forward}`Matrix.idempotentEquivalent_fromBlocks_one_sub`: zero matrices, zero-block padding,
+  self-equivalence, diagonal matrix units, and $`f \oplus (1 - f) \sim 1`.
+* {forward}`Matrix.isIdempotentElem_diagonal_indicator_one`: the coordinate projector onto the
+  coordinates in a set of indices is idempotent.
+* {forward}`IsIdempotentElem.mem_range_vecMulLinear_iff`: the range of an idempotent matrix consists
+  of its fixed row vectors.
+* {forward}`Matrix.BlockTriangular.bijOn_range_blockDiagonalPart`: a block triangular idempotent
+  matrix maps the range of its block-diagonal part bijectively onto its own range.
+* {forward}`IsIdempotentElem.projective_range_vecMulLinear`: this range is a projective module.
+* {forward}`IsIdempotentElem.linearMap_apply_eq_vecMul`: a linear map out of this range is right
   multiplication by the matrix of its values on the rows.
-* `Matrix.linearEquivRangeVecMulLinearOfMulEq`,
-  `Matrix.nonempty_linearEquiv_range_vecMulLinear_iff`: the ranges of two idempotent matrices are
-  isomorphic if and only if the matrices are equivalent idempotents, via explicit maps from
-  witnesses `x * y = e` and `y * x = f`.
-* `Module.Finite.exists_linearEquiv_range_vecMulLinear`: a finitely generated projective module is
-  isomorphic to the range of an idempotent matrix.
-* `Matrix.nonempty_linearEquiv_range_mulVecBilin_iff`: the images of two idempotent matrices acting
-  on column vectors are isomorphic right modules if and only if the matrices are equivalent
-  idempotents.
+* {forward}`Matrix.linearEquivRangeVecMulLinearOfMulEq`,
+  {forward}`Matrix.nonempty_linearEquiv_range_vecMulLinear_iff`: the ranges of two idempotent
+  matrices are isomorphic if and only if the matrices are equivalent idempotents, via explicit maps
+  from witnesses $`x \cdot y = e` and $`y \cdot x = f`.
+* {forward}`Module.Finite.exists_linearEquiv_range_vecMulLinear`: a finitely generated projective
+  module is isomorphic to the range of an idempotent matrix.
+* {forward}`Matrix.nonempty_linearEquiv_range_mulVecBilin_iff`: the images of two idempotent
+  matrices acting on column vectors are isomorphic right modules if and only if the matrices are
+  equivalent idempotents.
 
 ## References
 
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, §1.2.
-* C. Weibel, *The K-book*, Chapter II, §2.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, §1.2.
+* C. Weibel, _The K-book_, Chapter II, §2.
 -/
 
 public section
@@ -105,15 +111,15 @@ theorem IsIdempotentElem.matrix_map {e : Matrix ι ι A}
     (he : IsIdempotentElem e) (f : F) : IsIdempotentElem (e.map f) := by
   rw [IsIdempotentElem, ← Matrix.map_mul, he.eq]
 
-/-- The matrix over `A × B` with components two idempotent matrices `e₁` over `A` and `e₂` over
-`B` is idempotent. -/
+/-- The matrix over $`A \times B` with components two idempotent matrices {lean}`e₁` over {lean}`A`
+and {lean}`e₂` over {lean}`B` is idempotent. -/
 theorem IsIdempotentElem.matrix_prodEquiv_symm {e₁ : Matrix ι ι A} {e₂ : Matrix ι ι B}
     (he₁ : IsIdempotentElem e₁) (he₂ : IsIdempotentElem e₂) :
     IsIdempotentElem ((Matrix.prodEquiv ι ι A B).symm (e₁, e₂)) :=
   IsIdempotentElem.map (e := (e₁, e₂)) (Prod.ext he₁.eq he₂.eq) (Matrix.prodRingEquiv ι A B).symm
 
-/-- An idempotent matrix `e` over a factor `R j` of a product, placed in that factor by
-`Pi.single j` entrywise, is idempotent. -/
+/-- An idempotent matrix {lean}`e` over a factor {lean}`R j` of a product, placed in that factor by
+{lean}`(Pi.single j : R j → ∀ k, R k)` entrywise, is idempotent. -/
 theorem IsIdempotentElem.matrix_map_piSingle {J : Type*} [DecidableEq J] {R : J → Type*}
     [∀ j, NonUnitalNonAssocSemiring (R j)] (j : J) {e : Matrix ι ι (R j)}
     (he : IsIdempotentElem e) : IsIdempotentElem (e.map (Pi.single j : R j → ∀ k, R k)) := by
@@ -121,8 +127,8 @@ theorem IsIdempotentElem.matrix_map_piSingle {J : Type*} [DecidableEq J] {R : J 
 
 end NonUnitalNonAssocSemiring
 
-/-- The coordinate projector `diagonal (s.indicator 1)`, with diagonal entries `1` at the indices
-in `s` and `0` elsewhere, is idempotent. -/
+/-- The coordinate projector {lean}`(diagonal (s.indicator 1) : Matrix ι ι A)`, with diagonal
+entries $`1` at the indices in {lean}`s` and $`0` elsewhere, is idempotent. -/
 theorem Matrix.isIdempotentElem_diagonal_indicator_one {A ι : Type*} [NonAssocSemiring A]
     [Fintype ι] [DecidableEq ι] (s : Set ι) :
     IsIdempotentElem (diagonal (s.indicator 1) : Matrix ι ι A) := by
@@ -147,14 +153,14 @@ theorem IsIdempotentElem.projective_range_vecMulLinear {e : Matrix ι ι A}
     (he : IsIdempotentElem e) : Module.Projective A (range e.vecMulLinear) :=
   he.vecMulLinear.projective_range
 
-/-- The range of right multiplication by an idempotent matrix `e` consists of the row vectors
-fixed by `e`. -/
+/-- The range of right multiplication by an idempotent matrix {lean}`e` consists of the row vectors
+fixed by {lean}`e`. -/
 theorem IsIdempotentElem.mem_range_vecMulLinear_iff {e : Matrix ι ι A} (he : IsIdempotentElem e)
     {v : ι → A} : v ∈ range e.vecMulLinear ↔ v ᵥ* e = v :=
   he.vecMulLinear.mem_range_iff
 
-/-- A vector `v` in the range of an idempotent matrix `e` is the combination `∑ i, vᵢ • eᵢ` of
-the rows `eᵢ` of `e`. -/
+/-- A vector {lean}`v` in the range of an idempotent matrix {lean}`e` is the combination
+$`\sum_i v_i \cdot e_i` of the rows $`e_i` of {lean}`e`. -/
 theorem IsIdempotentElem.eq_sum_smul_row {e : Matrix ι ι A} (he : IsIdempotentElem e)
     (v : range e.vecMulLinear) :
     v = ∑ i, (v : ι → A) i • (⟨e i, e.row_mem_range_vecMulLinear i⟩ : range e.vecMulLinear) := by
@@ -164,8 +170,8 @@ theorem IsIdempotentElem.eq_sum_smul_row {e : Matrix ι ι A} (he : IsIdempotent
   exact (he.mem_range_vecMulLinear_iff.1 v.property).symm
 
 omit [Fintype ι] in
-/-- A linear map from the range of an idempotent matrix `f` to row vectors is right multiplication
-by the matrix of its values on the rows of `f`. -/
+/-- A linear map from the range of an idempotent matrix {lean}`f` to row vectors is right
+multiplication by the matrix of its values on the rows of {lean}`f`. -/
 theorem IsIdempotentElem.linearMap_apply_eq_vecMul {f : Matrix κ κ A} (hf : IsIdempotentElem f)
     (g : range f.vecMulLinear →ₗ[A] (ι → A)) {w : κ → A} (hw : w ∈ range f.vecMulLinear) :
     g ⟨w, hw⟩ = w ᵥ* .of fun j ↦ g ⟨f j, f.row_mem_range_vecMulLinear j⟩ := by
@@ -188,15 +194,16 @@ section MulAddCommMonoid
 
 variable {A : Type*} [Mul A] [AddCommMonoid A] {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- Square matrices `e` and `f`, possibly of different sizes, are *equivalent idempotents* when
-`e = x * y` and `f = y * x` for rectangular matrices `x` and `y` with `e * x = x = x * f` and
-`f * y = y = y * e`. The side conditions make right multiplication by `x` and by `y` mutually
-inverse maps between the ranges of `e` and of `f`, and they force `e` and `f` to be idempotent. -/
+/-- Square matrices {lean}`e` and {lean}`f`, possibly of different sizes, are _equivalent
+idempotents_ when $`e = x \cdot y` and $`f = y \cdot x` for rectangular matrices $`x` and $`y` with
+$`e \cdot x = x = x \cdot f` and $`f \cdot y = y = y \cdot e`. The side conditions make right
+multiplication by $`x` and by $`y` mutually inverse maps between the ranges of {lean}`e` and of
+{lean}`f`, and they force {lean}`e` and {lean}`f` to be idempotent. -/
 def IdempotentEquivalent (e : Matrix ι ι A) (f : Matrix κ κ A) : Prop :=
   ∃ (x : Matrix ι κ A) (y : Matrix κ ι A), x * y = e ∧ y * x = f ∧ e * x = x ∧ x * f = x ∧
     f * y = y ∧ y * e = y
 
-/-- Unfolding `Matrix.IdempotentEquivalent`. -/
+/-- Unfolding {name}`Matrix.IdempotentEquivalent`. -/
 theorem idempotentEquivalent_iff {e : Matrix ι ι A} {f : Matrix κ κ A} :
     IdempotentEquivalent e f ↔ ∃ (x : Matrix ι κ A) (y : Matrix κ ι A), x * y = e ∧ y * x = f ∧
       e * x = x ∧ x * f = x ∧ f * y = y ∧ y * e = y :=
@@ -206,17 +213,18 @@ namespace IdempotentEquivalent
 
 variable {e : Matrix ι ι A} {f : Matrix κ κ A}
 
-/-- An idempotent is equivalent to itself, through `x = y = e`. -/
+/-- An idempotent is equivalent to itself, through $`x = y = e`. -/
 protected theorem refl (he : IsIdempotentElem e) : IdempotentEquivalent e e :=
   ⟨e, e, he.eq, he.eq, he.eq, he.eq, he.eq, he.eq⟩
 
-/-- Equivalence of idempotents is symmetric, by exchanging `x` and `y`. -/
+/-- Equivalence of idempotents is symmetric, by exchanging $`x` and $`y`. -/
 protected theorem symm (h : IdempotentEquivalent e f) : IdempotentEquivalent f e := by
   obtain ⟨x, y, hxy, hyx, hex, hxf, hfy, hye⟩ := h
   exact ⟨y, x, hyx, hxy, hfy, hye, hex, hxf⟩
 
-/-- **Opposite rings.** Equivalent idempotents stay equivalent after transposing and passing to
-the opposite ring, which turns the column action of `e` into the row action of `eᵀ` over `Aᵐᵒᵖ`.
+/-- *Opposite rings.* Equivalent idempotents stay equivalent after transposing and passing to the
+opposite ring, which turns the column action of {lean}`e` into the row action of $`e^T` over
+$`A^{mop}`.
 -/
 theorem transpose_map_op (h : IdempotentEquivalent e f) :
     IdempotentEquivalent (eᵀ.map MulOpposite.op) (fᵀ.map MulOpposite.op) := by
@@ -224,8 +232,8 @@ theorem transpose_map_op (h : IdempotentEquivalent e f) :
   refine ⟨yᵀ.map MulOpposite.op, xᵀ.map MulOpposite.op, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     rw [← transpose_mul_map_op] <;> simp only [*]
 
-/-- **Opposite rings.** Equivalent idempotents over `Aᵐᵒᵖ` stay equivalent after transposing and
-passing back to `A`. -/
+/-- *Opposite rings.* Equivalent idempotents over $`A^{mop}` stay equivalent after transposing and
+passing back to {lean}`A`. -/
 theorem transpose_map_unop {e : Matrix ι ι Aᵐᵒᵖ} {f : Matrix κ κ Aᵐᵒᵖ}
     (h : IdempotentEquivalent e f) :
     IdempotentEquivalent (eᵀ.map MulOpposite.unop) (fᵀ.map MulOpposite.unop) := by
@@ -243,7 +251,7 @@ theorem submatrix {ι' κ' : Type*} [Fintype ι'] [Fintype κ'] (h : IdempotentE
 
 end IdempotentEquivalent
 
-/-- **Relabelling.** An idempotent matrix is equivalent to its relabelling along any bijection of
+/-- *Relabelling.* An idempotent matrix is equivalent to its relabelling along any bijection of
 index types. -/
 theorem idempotentEquivalent_submatrix {e : Matrix ι ι A} (he : IsIdempotentElem e) (σ : κ ≃ ι) :
     IdempotentEquivalent e (e.submatrix σ σ) := by
@@ -276,7 +284,7 @@ section NonUnitalNonAssocSemiring
 variable {A : Type*} [NonUnitalNonAssocSemiring A] {ι κ ι' κ' : Type*}
   [Fintype ι] [Fintype κ] [Fintype ι'] [Fintype κ']
 
-/-- **Block sums.** Block-diagonal sums of equivalent idempotents are equivalent. -/
+/-- *Block sums.* Block-diagonal sums of equivalent idempotents are equivalent. -/
 theorem IdempotentEquivalent.fromBlocks {e : Matrix ι ι A} {f : Matrix κ κ A}
     {e' : Matrix ι' ι' A} {f' : Matrix κ' κ' A} (h : IdempotentEquivalent e f)
     (h' : IdempotentEquivalent e' f') :
@@ -286,7 +294,7 @@ theorem IdempotentEquivalent.fromBlocks {e : Matrix ι ι A} {f : Matrix κ κ A
   refine ⟨Matrix.fromBlocks x 0 0 x', Matrix.fromBlocks y 0 0 y', ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [fromBlocks_multiply, *]
 
-/-- **Ring homomorphisms.** Applying a (possibly nonunital) ring homomorphism to the entries
+/-- *Ring homomorphisms.* Applying a (possibly nonunital) ring homomorphism to the entries
 preserves equivalence of idempotents. -/
 theorem IdempotentEquivalent.map {B : Type*} [NonUnitalNonAssocSemiring B] {F : Type*}
     [FunLike F A B] [NonUnitalRingHomClass F A B] {e : Matrix ι ι A} {f : Matrix κ κ A}
@@ -294,9 +302,9 @@ theorem IdempotentEquivalent.map {B : Type*} [NonUnitalNonAssocSemiring B] {F : 
   obtain ⟨x, y, hxy, hyx, hex, hxf, hfy, hye⟩ := h
   refine ⟨x.map φ, y.map φ, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [← Matrix.map_mul, *]
 
-/-- **Products of semirings.** Idempotent matrices over `A × B` are equivalent exactly when both
+/-- *Products of semirings.* Idempotent matrices over $`A \times B` are equivalent exactly when both
 their components are: the rectangular matrices witnessing the two component equivalences pair
-up to a witness over `A × B`. -/
+up to a witness over $`A \times B`. -/
 theorem idempotentEquivalent_prod_iff {B : Type*} [NonUnitalNonAssocSemiring B]
     {e : Matrix ι ι (A × B)} {f : Matrix κ κ (A × B)} :
     IdempotentEquivalent e f ↔ IdempotentEquivalent (e.map Prod.fst) (f.map Prod.fst) ∧
@@ -310,7 +318,7 @@ theorem idempotentEquivalent_prod_iff {B : Type*} [NonUnitalNonAssocSemiring B]
   apply Matrix.mul_eq_of_map_fst_of_map_snd <;>
   simp only [Matrix.map_fst_prodEquiv_symm, Matrix.map_snd_prodEquiv_symm, h₁, h₂]
 
-/-- **Products of families of semirings.** Idempotent matrices over `Π j, B j` are equivalent
+/-- *Products of families of semirings.* Idempotent matrices over {lean}`Π j, B j` are equivalent
 exactly when all their components are: the rectangular matrices witnessing the component
 equivalences assemble to a witness over the product. -/
 theorem idempotentEquivalent_pi_iff {J : Type*} {B : J → Type*}
@@ -371,8 +379,8 @@ theorem _root_.IsIdempotentElem.idempotentEquivalent_fromBlocks_zero_left (m : T
   simpa using (he.idempotentEquivalent_fromBlocks_zero_right m).submatrix
     (Equiv.sumComm m ι) (Equiv.refl ι)
 
-/-- Padding an idempotent matrix `e` to `(0 ⊕ e) ⊕ 0`, by an upper-left and then a lower-right
-zero block, preserves its equivalence class. -/
+/-- Padding an idempotent matrix {lean}`e` to $`(0 \oplus e) \oplus 0`, by an upper-left and then a
+lower-right zero block, preserves its equivalence class. -/
 theorem _root_.IsIdempotentElem.idempotentEquivalent_fromBlocks_fromBlocks_zero (m n : Type*)
     [Fintype m] [Fintype n] {e : Matrix ι ι A} (he : IsIdempotentElem e) :
     IdempotentEquivalent
@@ -409,7 +417,8 @@ theorem isIdempotentElem_right (h : IdempotentEquivalent e f) : IsIdempotentElem
   nth_rw 1 [← hyx]
   rw [Matrix.mul_assoc, hxf, hyx]
 
-/-- Equivalence of idempotents is transitive, through the products `x * x'` and `y' * y`. -/
+/-- Equivalence of idempotents is transitive, through the products $`x \cdot x'` and $`y' \cdot y`.
+-/
 protected theorem trans (h : IdempotentEquivalent e f) (h' : IdempotentEquivalent f g) :
     IdempotentEquivalent e g := by
   obtain ⟨x, y, hxy, hyx, hex, hxf, -, hye⟩ := h
@@ -424,9 +433,10 @@ protected theorem trans (h : IdempotentEquivalent e f) (h' : IdempotentEquivalen
 
 end IdempotentEquivalent
 
-/-- For idempotent `e` and `f`, the side conditions in `Matrix.IdempotentEquivalent` can always be
-arranged: `e` and `f` are equivalent as soon as `e = x * y` and `f = y * x` for some rectangular
-`x` and `y`, by replacing `x` with `x * f` and `y` with `y * e`. -/
+/-- For idempotent {lean}`e` and {lean}`f`, the side conditions in
+{name}`Matrix.IdempotentEquivalent` can always be arranged: {lean}`e` and {lean}`f` are equivalent
+as soon as $`e = x \cdot y` and $`f = y \cdot x` for some rectangular $`x` and $`y`, by replacing
+$`x` with $`x \cdot f` and $`y` with $`y \cdot e`. -/
 theorem idempotentEquivalent_iff_exists_mul_eq {e : Matrix ι ι A} {f : Matrix κ κ A}
     (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
     IdempotentEquivalent e f ↔ ∃ (x : Matrix ι κ A) (y : Matrix κ ι A), x * y = e ∧ y * x = f := by
@@ -454,21 +464,22 @@ section NonAssocSemiring
 
 variable {A : Type*} [NonAssocSemiring A] {ι κ : Type*}
 
-/-- Any two diagonal matrix units `Eᵢᵢ ∈ Matrix ι ι A` and `Eⱼⱼ ∈ Matrix κ κ A` are equivalent
-idempotents, witnessed by `Eᵢⱼ` and `Eⱼᵢ`. -/
+/-- Any two diagonal matrix units $`E_{ii} \in \operatorname{Matrix}(\iota, \iota, A)` and
+$`E_{jj} \in \operatorname{Matrix}(\kappa, \kappa, A)` are equivalent idempotents, witnessed by
+$`E_{ij}` and $`E_{ji}`. -/
 theorem idempotentEquivalent_single_one [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (i : ι) (j : κ) : IdempotentEquivalent (single i i (1 : A)) (single j j (1 : A)) :=
   idempotentEquivalent_iff.mpr
     ⟨single i j 1, single j i 1, by simp, by simp, by simp, by simp, by simp, by simp⟩
 
-/-- Any diagonal matrix unit `Eᵢᵢ` is equivalent to the `1 × 1` identity matrix. -/
+/-- Any diagonal matrix unit $`E_{ii}` is equivalent to the $`1 \times 1` identity matrix. -/
 theorem idempotentEquivalent_single_one_one [Fintype ι] [DecidableEq ι] (i : ι) :
     IdempotentEquivalent (single i i (1 : A)) (1 : Matrix (Fin 1) (Fin 1) A) := by
   have h1 : single (0 : Fin 1) 0 (1 : A) = (1 : Matrix (Fin 1) (Fin 1) A) := by
     ext a b; simp [Subsingleton.elim a 0, Subsingleton.elim b 0, Matrix.one_apply]
   exact h1 ▸ idempotentEquivalent_single_one i (0 : Fin 1)
 
-/-- Over a nontrivial nonassociative semiring, `Eᵢᵢ` is not equivalent to a zero matrix. -/
+/-- Over a nontrivial nonassociative semiring, $`E_{ii}` is not equivalent to a zero matrix. -/
 theorem not_idempotentEquivalent_single_one_zero [Nontrivial A] [Fintype ι] [Fintype κ]
     [DecidableEq ι] (i : ι) : ¬ IdempotentEquivalent (single i i (1 : A)) (0 : Matrix κ κ A) := by
   rw [idempotentEquivalent_zero_iff]; intro h; have hii := congrFun (congrFun h i) i; simp at hii
@@ -479,7 +490,7 @@ section Semiring
 
 variable {A : Type*} [Semiring A] {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **Conjugation.** An idempotent matrix is equivalent to each of its conjugates. -/
+/-- *Conjugation.* An idempotent matrix is equivalent to each of its conjugates. -/
 theorem idempotentEquivalent_conj [DecidableEq ι] {e : Matrix ι ι A} (he : IsIdempotentElem e)
     (u : (Matrix ι ι A)ˣ) : IdempotentEquivalent e (u * e * u⁻¹ : Matrix ι ι A) := by
   have hue : IsIdempotentElem (u * e * u⁻¹ : Matrix ι ι A) := by
@@ -491,8 +502,9 @@ theorem idempotentEquivalent_conj [DecidableEq ι] {e : Matrix ι ι A} (he : Is
       he.eq]
   · rw [← Matrix.mul_assoc, Matrix.mul_assoc (u : Matrix ι ι A), he.eq]
 
-/-- **Complements.** For an idempotent `f`, the block sum of `f` and its complement `1 - f` is
-equivalent to the identity matrix: the images of `f` and `1 - f` together make up all vectors. -/
+/-- *Complements.* For an idempotent {lean}`f`, the block sum of {lean}`f` and its complement
+$`1 - f` is equivalent to the identity matrix: the images of {lean}`f` and $`1 - f` together make up
+all vectors. -/
 theorem idempotentEquivalent_fromBlocks_one_sub {A : Type*} [Ring A] [DecidableEq κ]
     {f : Matrix κ κ A} (hf : IsIdempotentElem f) :
     IdempotentEquivalent (Matrix.fromBlocks f 0 0 (1 - f)) (1 : Matrix κ κ A) := by
@@ -507,7 +519,7 @@ end IdempotentEquivalent
 
 variable {A : Type*} [Semiring A] {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The matrix whose rows are the images of the rows of an idempotent matrix `e` under an
+/-- The matrix whose rows are the images of the rows of an idempotent matrix {lean}`e` under an
 isomorphism of ranges. -/
 private def rowImage {e : Matrix ι ι A} {f : Matrix κ κ A}
     (ψ : range e.vecMulLinear ≃ₗ[A] range f.vecMulLinear) : Matrix ι κ A :=
@@ -525,8 +537,9 @@ private theorem rowImage_mul_rowImage_symm {e : Matrix ι ι A} {f : Matrix κ �
     LinearEquiv.symm_apply_apply] at h
   exact congrFun h.symm j
 
-/-- **Mutually inverse module maps from equivalence witnesses.** When `x * y = e` and `y * x = f`
-for idempotent `e` and `f`, right multiplication by `x` and `y` induces `Aᵐ e ≃ₗ[A] Aⁿ f`. -/
+/-- *Mutually inverse module maps from equivalence witnesses.* When $`x \cdot y = e` and
+$`y \cdot x = f` for idempotent {lean}`e` and {lean}`f`, right multiplication by {lean}`x` and
+{lean}`y` induces an $`A`-linear equivalence $`A^m e \simeq A^n f`. -/
 def linearEquivRangeVecMulLinearOfMulEq
     {e : Matrix ι ι A} {f : Matrix κ κ A} {x : Matrix ι κ A} {y : Matrix κ ι A}
     (hxy : x * y = e) (hyx : y * x = f) (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
@@ -558,9 +571,9 @@ theorem coe_linearEquivRangeVecMulLinearOfMulEq_symm_apply
     (w : range f.vecMulLinear) :
     ((linearEquivRangeVecMulLinearOfMulEq hxy hyx he hf).symm w : ι → A) = w ᵥ* y := (rfl)
 
-/-- **Algebraic equivalence of idempotent matrices.** The ranges of right multiplication by two
-idempotent matrices `e` and `f` are isomorphic left `A`-modules if and only if `e` and `f` are
-equivalent idempotents. -/
+/-- *Algebraic equivalence of idempotent matrices.* The ranges of right multiplication by two
+idempotent matrices {lean}`e` and {lean}`f` are isomorphic left {lean}`A`-modules if and only if
+{lean}`e` and {lean}`f` are equivalent idempotents. -/
 theorem nonempty_linearEquiv_range_vecMulLinear_iff {e : Matrix ι ι A} {f : Matrix κ κ A}
     (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
     Nonempty (range e.vecMulLinear ≃ₗ[A] range f.vecMulLinear) ↔ IdempotentEquivalent e f := by
@@ -572,9 +585,9 @@ theorem nonempty_linearEquiv_range_vecMulLinear_iff {e : Matrix ι ι A} {f : Ma
   · rintro ⟨x, y, hxy, hyx⟩
     exact ⟨linearEquivRangeVecMulLinearOfMulEq hxy hyx he hf⟩
 
-/-- **Equivalence of idempotents and right modules.** The images `eAⁿ` and `fAᵐ` of the actions of
-two idempotent matrices on column vectors are isomorphic right `A`-modules (left `Aᵐᵒᵖ`-modules)
-if and only if `e` and `f` are equivalent idempotents. -/
+/-- *Equivalence of idempotents and right modules.* The images $`eA^n` and $`fA^m` of the actions of
+two idempotent matrices on column vectors are isomorphic right {lean}`A`-modules (left
+$`A^{mop}`-modules) if and only if {lean}`e` and {lean}`f` are equivalent idempotents. -/
 theorem nonempty_linearEquiv_range_mulVecBilin_iff {e : Matrix ι ι A} {f : Matrix κ κ A}
     (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
     Nonempty (range (mulVecBilin A Aᵐᵒᵖ e) ≃ₗ[Aᵐᵒᵖ] range (mulVecBilin A Aᵐᵒᵖ f)) ↔
@@ -632,9 +645,9 @@ namespace Module.Finite
 variable (A P : Type*) [Semiring A] [AddCommMonoid P] [Module A P] [Module.Finite A P]
   [Module.Projective A P]
 
-/-- **Finitely generated projective modules come from idempotent matrices.** A finitely generated
-projective left `A`-module is isomorphic to the range of right multiplication by an idempotent
-square matrix over `A`. -/
+/-- *Finitely generated projective modules come from idempotent matrices.* A finitely generated
+projective left {lean}`A`-module is isomorphic to the range of right multiplication by an idempotent
+square matrix over {lean}`A`. -/
 theorem exists_linearEquiv_range_vecMulLinear :
     ∃ (n : ℕ) (e : Matrix (Fin n) (Fin n) A), IsIdempotentElem e ∧
       Nonempty (P ≃ₗ[A] LinearMap.range e.vecMulLinear) := by

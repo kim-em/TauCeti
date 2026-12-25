@@ -17,6 +17,9 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix entries lying in an ideal
@@ -26,46 +29,49 @@ product formed from it, and a submodule (in particular an ideal) contains every 
 linear combination of matrices whose entries it contains: each such entry is a combination of
 entries of the original matrices.
 
-Nothing here needs invertibility or a square shape outside the statements about powers and
-about `I • M_n(R)` — only that the products are conformable — so the other statements are
-rectangular. Everything except the quotient statements `Matrix.map_mk_eq_map_mk_iff` and
-`Ideal.Quotient.ker_mapMatrix_mkₐ`, which need a `CommRing`, and the description of `I • M_n(R)`
-and the principal-kernel criterion `Matrix.map_eq_zero_iff_exists_eq_smul`, which need a
-`CommSemiring`, holds over any `Semiring`;
-the two-sided product statement asks the ideal to be two-sided (`Ideal.IsTwoSided`), which is
-automatic over a commutative semiring. These are the membership computations a defining-ideal
-closure proof performs when it propagates a relation through a matrix identity.
+Nothing here needs invertibility or a square shape outside the statements about powers and about
+$`I \cdot M_n(R)` — only that the products are conformable — so the other statements are
+rectangular. Everything except the quotient statements {forward}`Matrix.map_mk_eq_map_mk_iff` and
+{forward}`Ideal.Quotient.ker_mapMatrix_mkₐ`, which need a {name}`CommRing`, and the description of
+$`I \cdot M_n(R)` and the principal-kernel criterion
+{forward}`Matrix.map_eq_zero_iff_exists_eq_smul`, which need a {name}`CommSemiring`, holds over any
+{name}`Semiring`; the two-sided product statement asks the ideal to be two-sided
+({name}`Ideal.IsTwoSided`), which is automatic over a commutative semiring. These are the membership
+computations a defining-ideal closure proof performs when it propagates a relation through a matrix
+identity.
 
 ## Main results
 
-* `Matrix.mul_mul_apply_mem`: every entry of `P * A * Q` lies in a two-sided ideal containing
-  every entry of `A`.
-* `Matrix.mul_apply_mem_left`, `Matrix.mul_apply_mem_right`: the same for one-sided products
-  `P * A` (for a left ideal) and `A * Q`.
-* `Matrix.mulVec_apply_mem_left`, `Matrix.vecMul_apply_mem_right`: the same for the products
-  `M *ᵥ y` (for a left ideal) and `p ᵥ* M` of a matrix and a vector with entries in the ideal.
-* `Matrix.mul_apply_mem_mul`: every entry of `A * B` lies in `I * J` when the entries of `A` lie
-  in `I` and those of `B` lie in `J`.
-* `Matrix.sum_smul_apply_mem`: every entry of `∑ a, c a • F a` lies in a submodule containing
-  every entry of every `F a`.
-* `Matrix.mul_eq_zero_of_mul_eq_bot`: the product of a matrix with entries in `I` and a matrix
-  with entries in `J` vanishes when `I * J = ⊥`.
-* `Matrix.forall_mem_ker_iff_map_eq_zero`: the entries of a matrix lie in the kernel of a ring
-  homomorphism exactly when its image under that homomorphism is zero.
-* `Matrix.mem_ideal_smul_top_iff`: a square matrix lies in `I • M_n(R)` exactly when its entries
-  lie in the ideal `I`.
-* `Matrix.exists_map_eq_and_apply_eq_zero`: along a surjection, a matrix lifts to one vanishing
-  at the same prescribed entries.
-* `RingHom.natCard_ker_mapMatrix`: so the kernel of `f` applied entrywise to `n × n` matrices
-  has `|ker f| ^ (n * n)` elements.
-* `Ideal.Quotient.ker_mapMatrix_mkₐ`: entrywise reduction modulo `I` has kernel `I • M_n(R)`.
-* `Matrix.map_mk_eq_map_mk_iff`: two matrices agree modulo `r` exactly when they differ by `r`
-  times a matrix.
-* `Matrix.map_eq_zero_iff_exists_eq_smul`: a matrix vanishes under a ring homomorphism with
-  kernel `(r)` exactly when it is `r` times a matrix.
-* `Matrix.pow_apply_mem_pow`, `Matrix.isNilpotent_of_forall_apply_mem`: the `k`-th power of a
-  square matrix with entries in `I` has entries in `I ^ k`, so a square matrix with entries in a
-  nilpotent ideal is nilpotent.
+* {forward}`Matrix.mul_mul_apply_mem`: every entry of $`P \cdot A \cdot Q` lies in a two-sided ideal
+  containing every entry of $`A`.
+* {forward}`Matrix.mul_apply_mem_left`, {forward}`Matrix.mul_apply_mem_right`: the same for
+  one-sided products $`P \cdot A` (for a left ideal) and $`A \cdot Q`.
+* {forward}`Matrix.mulVec_apply_mem_left`, {forward}`Matrix.vecMul_apply_mem_right`: the same for
+  the products $`M \cdot y` (for a left ideal) and $`p \cdot M` of a matrix and a vector with
+  entries in the ideal.
+* {forward}`Matrix.mul_apply_mem_mul`: every entry of $`A \cdot B` lies in $`I \cdot J` when the
+  entries of $`A` lie in $`I` and those of $`B` lie in $`J`.
+* {forward}`Matrix.sum_smul_apply_mem`: every entry of $`\sum_a c(a) \cdot F(a)` lies in a submodule
+  containing every entry of every $`F(a)`.
+* {forward}`Matrix.mul_eq_zero_of_mul_eq_bot`: the product of a matrix with entries in $`I` and a
+  matrix with entries in $`J` vanishes when $`I \cdot J = \bot`.
+* {forward}`Matrix.forall_mem_ker_iff_map_eq_zero`: the entries of a matrix lie in the kernel of a
+  ring homomorphism exactly when its image under that homomorphism is zero.
+* {forward}`Matrix.mem_ideal_smul_top_iff`: a square matrix lies in $`I \cdot M_n(R)` exactly when
+  its entries lie in the ideal $`I`.
+* {forward}`Matrix.exists_map_eq_and_apply_eq_zero`: along a surjection, a matrix lifts to one
+  vanishing at the same prescribed entries.
+* {forward}`RingHom.natCard_ker_mapMatrix`: so the kernel of $`f` applied entrywise to $`n \times n`
+  matrices has $`|\ker f|^{n \cdot n}` elements.
+* {forward}`Ideal.Quotient.ker_mapMatrix_mkₐ`: entrywise reduction modulo $`I` has kernel
+  $`I \cdot M_n(R)`.
+* {forward}`Matrix.map_mk_eq_map_mk_iff`: two matrices agree modulo $`r` exactly when they differ by
+  $`r` times a matrix.
+* {forward}`Matrix.map_eq_zero_iff_exists_eq_smul`: a matrix vanishes under a ring homomorphism with
+  kernel $`(r)` exactly when it is $`r` times a matrix.
+* {forward}`Matrix.pow_apply_mem_pow`, {forward}`Matrix.isNilpotent_of_forall_apply_mem`: the
+  $`k`-th power of a square matrix with entries in $`I` has entries in $`I^k`, so a square matrix
+  with entries in a nilpotent ideal is nilpotent.
 -/
 
 public section
@@ -74,8 +80,9 @@ namespace Matrix
 
 variable {l m n o ι S : Type*}
 
-/-- **A two-sided ideal containing the entries of a matrix contains the entries of any two-sided
-product formed from it.** Each entry of `P * A * Q` is an `S`-combination of entries of `A`. -/
+/-- *A two-sided ideal containing the entries of a matrix contains the entries of any two-sided
+product formed from it.* Each entry of $`P \cdot A \cdot Q` is an {lean}`S`-combination of entries
+of {lean}`A`. -/
 theorem mul_mul_apply_mem [Semiring S] [Fintype m] [Fintype n] {A : Matrix m n S} {I : Ideal S}
     [I.IsTwoSided] (hA : ∀ i j, A i j ∈ I) (P : Matrix l m S) (Q : Matrix n o S) (i : l) (j : o) :
     (P * A * Q) i j ∈ I := by
@@ -83,53 +90,53 @@ theorem mul_mul_apply_mem [Semiring S] [Fintype m] [Fintype n] {A : Matrix m n S
   exact Ideal.sum_mem _ fun k _ => Ideal.sum_mem _ fun t _ =>
     I.mul_mem_right _ (I.mul_mem_left _ (hA t k))
 
-/-- **A left ideal containing the entries of a matrix contains the entries of every left multiple
-of it.** -/
+/-- *A left ideal containing the entries of a matrix contains the entries of every left multiple
+of it.* -/
 theorem mul_apply_mem_left [Semiring S] [Fintype m] {A : Matrix m n S} {I : Ideal S}
     (hA : ∀ i j, A i j ∈ I) (P : Matrix l m S) (i : l) (j : n) : (P * A) i j ∈ I := by
   rw [Matrix.mul_apply]
   exact Ideal.sum_mem _ fun k _ => I.mul_mem_left _ (hA k j)
 
-/-- **A two-sided ideal containing the entries of a matrix contains the entries of every right
-multiple of it.** -/
+/-- *A two-sided ideal containing the entries of a matrix contains the entries of every right
+multiple of it.* -/
 theorem mul_apply_mem_right [Semiring S] [Fintype n] {A : Matrix m n S} {I : Ideal S}
     [I.IsTwoSided] (hA : ∀ i j, A i j ∈ I) (Q : Matrix n o S) (i : m) (j : o) :
     (A * Q) i j ∈ I := by
   rw [Matrix.mul_apply]
   exact Ideal.sum_mem _ fun k _ => I.mul_mem_right _ (hA i k)
 
-/-- **A left ideal containing the entries of a vector contains the entries of its image under any
-matrix.** -/
+/-- *A left ideal containing the entries of a vector contains the entries of its image under any
+matrix.* -/
 theorem mulVec_apply_mem_left [Semiring S] [Fintype n] {I : Ideal S} (M : Matrix m n S)
     {y : n → S} (hy : ∀ j, y j ∈ I) (i : m) : (M *ᵥ y) i ∈ I := by
   rw [Matrix.mulVec, dotProduct]
   exact Ideal.sum_mem _ fun j _ => I.mul_mem_left _ (hy j)
 
-/-- **A two-sided ideal containing the entries of a vector contains the entries of its product
-with any matrix.** -/
+/-- *A two-sided ideal containing the entries of a vector contains the entries of its product
+with any matrix.* -/
 theorem vecMul_apply_mem_right [Semiring S] [Fintype m] {I : Ideal S} [I.IsTwoSided]
     (M : Matrix m n S) {p : m → S} (hp : ∀ i, p i ∈ I) (j : n) : (p ᵥ* M) j ∈ I := by
   rw [Matrix.vecMul, dotProduct]
   exact Ideal.sum_mem _ fun i _ => I.mul_mem_right _ (hp i)
 
-/-- **The entries of a product of matrices with entries in two ideals lie in the product
-ideal.** -/
+/-- *The entries of a product of matrices with entries in two ideals lie in the product
+ideal.* -/
 theorem mul_apply_mem_mul [Semiring S] [Fintype m] {I J : Ideal S} {A : Matrix l m S}
     {B : Matrix m o S} (hA : ∀ i j, A i j ∈ I) (hB : ∀ i j, B i j ∈ J) (i : l) (j : o) :
     (A * B) i j ∈ I * J := by
   rw [Matrix.mul_apply]
   exact Ideal.sum_mem _ fun k _ => Ideal.mul_mem_mul (hA i k) (hB k j)
 
-/-- **A submodule containing the entries of a family of matrices contains the entries of every
-linear combination of them.** -/
+/-- *A submodule containing the entries of a family of matrices contains the entries of every
+linear combination of them.* -/
 theorem sum_smul_apply_mem {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [Fintype ι]
     {F : ι → Matrix m n M} {p : Submodule R M} (hF : ∀ a i j, F a i j ∈ p) (c : ι → R) (i : m)
     (j : n) : (∑ a, c a • F a) i j ∈ p := by
   rw [Matrix.sum_apply]
   exact p.sum_mem fun a _ => p.smul_mem (c a) (hF a i j)
 
-/-- **The product of two matrices with entries in ideals whose product is zero vanishes**: each
-entry of `A * B` is a sum of elements of `I * J`. -/
+/-- *The product of two matrices with entries in ideals whose product is zero vanishes*: each
+entry of $`A \cdot B` is a sum of elements of $`I \cdot J`. -/
 theorem mul_eq_zero_of_mul_eq_bot [Semiring S] [Fintype m] {I J : Ideal S} (hIJ : I * J = ⊥)
     {A : Matrix l m S} {B : Matrix m o S} (hA : ∀ i j, A i j ∈ I) (hB : ∀ i j, B i j ∈ J) :
     A * B = 0 := by
@@ -139,13 +146,14 @@ theorem mul_eq_zero_of_mul_eq_bot [Semiring S] [Fintype m] {I J : Ideal S} (hIJ 
   rw [← Ideal.mem_bot, ← hIJ]
   exact Ideal.mul_mem_mul (hA i k) (hB k j)
 
-/-- The entries of a matrix lie in the kernel of `f` exactly when its image under `f` is zero. -/
+/-- The entries of a matrix lie in the kernel of {lean}`f` exactly when its image under {lean}`f` is
+zero. -/
 theorem forall_mem_ker_iff_map_eq_zero {R : Type*} [Semiring R] [Semiring S] {F : Type*}
     [FunLike F R S] [RingHomClass F R S] {f : F} {D : Matrix m n R} :
     (∀ i j, D i j ∈ RingHom.ker (f : R →+* S)) ↔ D.map f = 0 := by
   simp only [RingHom.mem_ker, RingHom.coe_coe, ← Matrix.ext_iff, map_apply, Matrix.zero_apply]
 
-/-- A matrix lies in `I • M_n(R)` exactly when all its entries lie in the ideal `I`. -/
+/-- A matrix lies in $`I \cdot M_n(R)` exactly when all its entries lie in the ideal {lean}`I`. -/
 theorem mem_ideal_smul_top_iff {R : Type*} [CommSemiring R] [Finite n] (I : Ideal R)
     {x : Matrix n n R} :
     x ∈ I • (⊤ : Submodule R (Matrix n n R)) ↔ ∀ i j, x i j ∈ I := by
@@ -161,9 +169,9 @@ theorem mem_ideal_smul_top_iff {R : Type*} [CommSemiring R] [Finite n] (I : Idea
   rw [show single i j (x i j) = x i j • single i j 1 by simp [smul_single]]
   exact Submodule.smul_mem_smul (hx i j) Submodule.mem_top
 
-/-- **Lifting a matrix along a surjection with prescribed zero entries.** If `f` is surjective,
-a matrix over `S` whose entries vanish at the positions satisfying `p` is the image of a matrix
-over `R` whose entries vanish at the same positions. -/
+/-- *Lifting a matrix along a surjection with prescribed zero entries.* If {lean}`f` is surjective,
+a matrix over {lean}`S` whose entries vanish at the positions satisfying {lean}`p` is the image of a
+matrix over {lean}`R` whose entries vanish at the same positions. -/
 theorem exists_map_eq_and_apply_eq_zero {R : Type*} [Zero R] [Zero S] {F : Type*}
     [FunLike F R S] [ZeroHomClass F R S] {f : F} (hf : Function.Surjective f) (Y : Matrix m n S)
     (p : m → n → Prop) (hY : ∀ i j, p i j → Y i j = 0) :
@@ -177,8 +185,8 @@ theorem exists_map_eq_and_apply_eq_zero {R : Type*} [Zero R] [Zero S] {F : Type*
   · rw [map_zero, hY i j h]
   · exact hx i j
 
-/-- **The kernel of an entrywise ring homomorphism** consists of the matrices with entries in
-`ker f`, so it has `|ker f| ^ (n * n)` elements. -/
+/-- *The kernel of an entrywise ring homomorphism* consists of the matrices with entries in
+$`\ker f`, so it has $`|\ker f|^{n \cdot n}` elements. -/
 theorem _root_.RingHom.natCard_ker_mapMatrix {R : Type*} [Semiring R] [Semiring S] [Fintype n]
     [DecidableEq n] (f : R →+* S) :
     Nat.card (RingHom.ker (f.mapMatrix : Matrix n n R →+* Matrix n n S)) =
@@ -193,7 +201,7 @@ theorem _root_.RingHom.natCard_ker_mapMatrix {R : Type*} [Semiring R] [Semiring 
       right_inv _ := rfl }
   rw [Nat.card_congr e, card_matrix, Nat.card_eq_fintype_card (α := n)]
 
-/-- Entrywise reduction modulo an ideal `I` has kernel `I • M_n(R)`. -/
+/-- Entrywise reduction modulo an ideal {lean}`I` has kernel $`I \cdot M_n(R)`. -/
 theorem _root_.Ideal.Quotient.ker_mapMatrix_mkₐ {R : Type*} [CommRing R] [Fintype n]
     [DecidableEq n] (I : Ideal R) :
     LinearMap.ker (Ideal.Quotient.mkₐ R I).mapMatrix.toLinearMap =
@@ -202,7 +210,7 @@ theorem _root_.Ideal.Quotient.ker_mapMatrix_mkₐ {R : Type*} [CommRing R] [Fint
   rw [LinearMap.mem_ker, mem_ideal_smul_top_iff, ← Matrix.ext_iff]
   simp [Ideal.Quotient.eq_zero_iff_mem]
 
-/-- Two matrices have the same image modulo `r` exactly when they differ by `r` times a
+/-- Two matrices have the same image modulo {lean}`r` exactly when they differ by {lean}`r` times a
 matrix. -/
 theorem map_mk_eq_map_mk_iff [CommRing S] {r : S} {A A' : Matrix m n S} :
     A'.map (Ideal.Quotient.mk (Ideal.span {r})) = A.map (Ideal.Quotient.mk (Ideal.span {r})) ↔
@@ -217,8 +225,8 @@ theorem map_mk_eq_map_mk_iff [CommRing S] {r : S} {A A' : Matrix m n S} :
     ext i j
     simp [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self r)]
 
-/-- **A matrix killed by a ring homomorphism with principal kernel.** If `ker f = (r)`, a matrix
-vanishes under `f` exactly when it is `r` times a matrix. -/
+/-- *A matrix killed by a ring homomorphism with principal kernel.* If $`\ker f = (r)`, a matrix
+vanishes under {lean}`f` exactly when it is {lean}`r` times a matrix. -/
 theorem map_eq_zero_iff_exists_eq_smul [CommSemiring S] {T F : Type*} [Semiring T] [FunLike F S T]
     [RingHomClass F S T] {f : F} {r : S} (hf : RingHom.ker (f : S →+* T) = Ideal.span {r})
     {M : Matrix m n S} : M.map f = 0 ↔ ∃ C : Matrix m n S, M = r • C := by
@@ -234,8 +242,8 @@ theorem map_eq_zero_iff_exists_eq_smul [CommSemiring S] {T F : Type*} [Semiring 
     rw [hf, Matrix.smul_apply, smul_eq_mul]
     exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self r)
 
-/-- **The powers of a matrix with entries in an ideal.** If every entry of a square matrix `M`
-lies in `I`, then every entry of `M ^ k` lies in `I ^ k`. -/
+/-- *The powers of a matrix with entries in an ideal.* If every entry of a square matrix {lean}`M`
+lies in {lean}`I`, then every entry of $`M^k` lies in $`I^k`. -/
 theorem pow_apply_mem_pow [Semiring S] [Fintype n] [DecidableEq n] {I : Ideal S}
     {M : Matrix n n S} (hM : ∀ i j, M i j ∈ I) (k : ℕ) (i j : n) : (M ^ k) i j ∈ I ^ k := by
   induction k generalizing j with
@@ -244,7 +252,7 @@ theorem pow_apply_mem_pow [Semiring S] [Fintype n] [DecidableEq n] {I : Ideal S}
     rw [pow_succ, Matrix.mul_apply, Submodule.pow_succ]
     exact Ideal.sum_mem _ fun l _ => Ideal.mul_mem_mul (ih l) (hM l j)
 
-/-- **A matrix with entries in a nilpotent ideal is nilpotent.** -/
+/-- *A matrix with entries in a nilpotent ideal is nilpotent.* -/
 theorem isNilpotent_of_forall_apply_mem [Semiring S] [Fintype n] [DecidableEq n] {I : Ideal S}
     (hI : IsNilpotent I) {M : Matrix n n S} (hM : ∀ i j, M i j ∈ I) : IsNilpotent M := by
   obtain ⟨k, hk⟩ := hI

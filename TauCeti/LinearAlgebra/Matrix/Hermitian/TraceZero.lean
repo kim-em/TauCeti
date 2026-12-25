@@ -9,12 +9,15 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
+set_option doc.verso true
+
 /-!
 # The trace-free Hermitian matrices
 
-Over `𝕜 = ℝ` or `ℂ`, the Hermitian matrices of trace zero (over `ℝ`, the trace-free symmetric
-matrices) form a real vector subspace `Matrix.traceZeroSelfAdjoint n 𝕜` of the Hermitian matrices.
-It is the Hermitian part of `𝔰𝔩(n, 𝕜)`: the space `𝔭₀` of the Cartan decomposition of the
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the Hermitian matrices of trace zero (over
+$`\mathbb{R}`, the trace-free symmetric matrices) form a real vector subspace
+{forward_lean}`Matrix.traceZeroSelfAdjoint n 𝕜` of the Hermitian matrices. It is the Hermitian part
+of $`\mathfrak{sl}(n, \mathbb{k})`: the space $`\mathfrak{p}_0` of the Cartan decomposition of the
 special linear group, and the domain of the exponential coordinates on the positive-definite
 matrices of determinant one.
 -/
@@ -25,8 +28,8 @@ namespace Matrix
 
 variable (n 𝕜 : Type*) [Fintype n] [RCLike 𝕜]
 
-/-- The **trace-free Hermitian matrices** (over `ℝ`, the trace-free symmetric matrices), a real
-vector subspace of the Hermitian matrices. -/
+/-- The *trace-free Hermitian matrices* (over $`\mathbb{R}`, the trace-free symmetric matrices), a
+real vector subspace of the Hermitian matrices. -/
 def traceZeroSelfAdjoint : Submodule ℝ (selfAdjoint (Matrix n n 𝕜)) where
   carrier := {X | (X : Matrix n n 𝕜).trace = 0}
   add_mem' {X Y} hX hY := by

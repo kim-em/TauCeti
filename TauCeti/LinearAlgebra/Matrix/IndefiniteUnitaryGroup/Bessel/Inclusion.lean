@@ -9,59 +9,70 @@ public import TauCeti.GroupTheory.SemidirectProduct.Graph
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Basic
 import TauCeti.Algebra.Star.SelfAdjoint
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.SiegelTransvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion of the unitary group of `X₀` in the split unitary group, and frame blocks
+# The inclusion of the unitary group of $`X_0` in the split unitary group, and frame blocks
 
-Let `R` be a commutative ring with involution and `N ∈ R`. The split form of
-`T = diag(1_κ, -N)` (`TauCeti.splitGram ϱ (TauCeti.middleGram N)`) on the basis
-`e₀, …, e_{ϱ-1}, x_i (i ∈ κ), z, e*₀, …, e*_{ϱ-1}` is the sum of `ϱ` hyperbolic planes, the
-identity form on `X₀ = R^κ` (spanned by the `x_i`) and a line `R z` of norm `-N`. Over `ℂ` with
-`N = 1` its unitary group `G` is the real group `G₁` of the second moments of Poincaré series,
-of signature `(ϱ + #κ, ϱ + 1)`.
+Let $`R` be a commutative ring with involution and $`N \in R`. The split form of
+$`T = \operatorname{diag}(1_{\kappa}, -N)`
+($`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(N))`) on the basis
+$`e_0, \ldots, e_{\varrho-1}, x_i \ (i \in \kappa), z, e^*_0, \ldots, e^*_{\varrho-1}` is the sum of
+$`\varrho` hyperbolic planes, the identity form on $`X_0 = R^{\kappa}` (spanned by the $`x_i`) and a
+line $`R z` of norm $`-N`. Over $`\mathbb{C}` with $`N = 1` its unitary group $`G` is the real group
+$`G_1` of the second moments of Poincaré series, of signature $`(\varrho + \#\kappa, \varrho + 1)`.
 
-This file embeds the unitary group `U(κ)` of `X₀` in that unitary group and relates it to the
-Bessel subgroups of `TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic`. It is the
-split model of the graded inclusion `TauCeti.gradedInclusion`, for the reordering of the basis in
-`TauCeti.gradedGram_eq_submatrix_splitGram`; the Bessel subgroups `U`, `U⁰` and `H_l` are stated in
-the split basis.
+This file embeds the unitary group $`U(\kappa)` of $`X_0` in that unitary group and relates it to
+the Bessel subgroups of {module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic`.
+It is the split model of the graded inclusion
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.Group")}`TauCeti.gradedInclusion`,
+for the reordering of the basis in
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Basic")}`TauCeti.gradedGram_eq_submatrix_splitGram`;
+the Bessel subgroups $`U`, $`U^0` and $`H_l` are stated in the split basis.
 
-* `TauCeti.splitInclusion ϱ N : U(κ) →* G`, written `ι`: `ι(h)` acts by `h` on the
-  `x_i` and fixes `e_a`, `z`, `e*_a`. It is injective, and its matrix is unitary for the standard
-  form (`TauCeti.coe_splitInclusion_mem_unitaryGroup`). Over `ℝ` or `ℂ` it follows that left
-  multiplication by `ι(h)` preserves the `ℓ²` operator norm; that consequence is
-  `TauCeti.norm_splitInclusion_mul`, in the module
-  `TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Inclusion`.
-* `TauCeti.splitInclusion_mul_besselInclusionMatrix`: `ι(h)` acts by `h` on the standard
-  inclusion of `X₀`.
-* When `N` is not a zero divisor, the group `H = H_{ϱ+1}` of elements fixing `e_a`, `e*_a` and
-  `z` is exactly `ι(U(κ))` (`TauCeti.range_splitInclusion`).
-* The block on the `x_i` of an element of the Bessel subgroup `S` is unitary
-  (`TauCeti.submatrix_mem_unitaryGroup_of_mem_besselS`).
-* `ι(U(κ))` lies in the Bessel subgroup `S` (`TauCeti.splitInclusion_mem_besselS`). Hence it
-  normalises the unipotent Bessel group `U` (`TauCeti.splitInclusion_mem_normalizer_besselU`), so
-  `U(κ)` acts on `U` by conjugation through `ι` (`Subgroup.semidirectGraphAction`), and left
-  multiplication by `ι(h)` intertwines the action of `U` on `G` with this conjugation
-  (`TauCeti.splitInclusion_mul_smul`).
-* The unipotent Bessel group `U` meets `ι(U(κ))` only in `1`
-  (`TauCeti.splitInclusion_mem_besselU_iff`, `TauCeti.disjoint_besselU_range_splitInclusion`),
-  hence so does `U⁰ ⊆ U` (`TauCeti.disjoint_besselU0_range_splitInclusion`).
-* When `N` is not a zero divisor, every element fixing the frame `e₀, …, e_{ϱ-1}, z` is `v ι(h)`
-  with `v ∈ U⁰` (`TauCeti.exists_mem_besselU0_mul_splitInclusion`, an existence statement). The
-  factors are unique, as a separate consequence of the previous point and
-  `TauCeti.splitInclusion_injective`.
-* If `R` has an element `τ` with `τ + star τ = 1` and `N` is a self-adjoint unit, every upper
-  unitriangular `(ϱ + 1) × (ϱ + 1)` matrix is the block on the frame of some element of `U`
-  (`TauCeti.exists_mem_besselU_submatrix_besselFrame_eq`). For the frame block `[[A, c], [0, 1]]`
-  with `A` upper unitriangular and `c` a column, the element is the Levi element
-  `diag(A, 1, 1, (A⁻¹)ᴴ)` times the Siegel transformation `S(Σ y_a e_a, N⁻¹ z, τ N⁻¹)` of
-  `TauCeti.LinearAlgebra.Matrix.UnitaryGroup.SiegelTransvection` with `y = A⁻¹ c`. The Siegel
-  factor moves `z` to `z + Σ y_a e_a`, and the Levi factor then moves it to `z + Σ (A y)_a e_a`,
-  whose coefficients are `c`.
+* {forward}`TauCeti.splitInclusion`, for given $`\varrho` and $`N` a monoid homomorphism
+  $`U(\kappa) \to G`, written $`\iota`: $`\iota(h)` acts by $`h` on the $`x_i` and fixes $`e_a`,
+  $`z`, $`e^*_a`. It is injective, and its matrix is unitary for the standard form
+  ({forward}`TauCeti.coe_splitInclusion_mem_unitaryGroup`). Over $`\mathbb{R}` or $`\mathbb{C}` it
+  follows that left multiplication by $`\iota(h)` preserves the $`\mathcal{l}^2` operator norm; that
+  consequence is
+  {name (scope := "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Inclusion")}`TauCeti.norm_splitInclusion_mul`,
+  in the module {module -checked}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Inclusion`.
+* {forward}`TauCeti.splitInclusion_mul_besselInclusionMatrix`: $`\iota(h)` acts by $`h` on the
+  standard inclusion of $`X_0`.
+* When $`N` is not a zero divisor, the group $`H = H_{\varrho+1}` of elements fixing $`e_a`,
+  $`e^*_a` and $`z` is exactly $`\iota(U(\kappa))` ({forward}`TauCeti.range_splitInclusion`).
+* The block on the $`x_i` of an element of the Bessel subgroup $`S` is unitary
+  ({forward}`TauCeti.submatrix_mem_unitaryGroup_of_mem_besselS`).
+* $`\iota(U(\kappa))` lies in the Bessel subgroup $`S`
+  ({forward}`TauCeti.splitInclusion_mem_besselS`). Hence it normalises the unipotent Bessel group
+  $`U` ({forward}`TauCeti.splitInclusion_mem_normalizer_besselU`), so $`U(\kappa)` acts on $`U` by
+  conjugation through $`\iota` ({name}`Subgroup.semidirectGraphAction`), and left multiplication by
+  $`\iota(h)` intertwines the action of $`U` on $`G` with this conjugation
+  ({forward}`TauCeti.splitInclusion_mul_smul`).
+* The unipotent Bessel group $`U` meets $`\iota(U(\kappa))` only in $`1`
+  ({forward}`TauCeti.splitInclusion_mem_besselU_iff`,
+  {forward}`TauCeti.disjoint_besselU_range_splitInclusion`), hence so does $`U^0 \subseteq U`
+  ({forward}`TauCeti.disjoint_besselU0_range_splitInclusion`).
+* When $`N` is not a zero divisor, every element fixing the frame $`e_0, \ldots, e_{\varrho-1}, z`
+  is $`v \iota(h)` with $`v \in U^0` ({forward}`TauCeti.exists_mem_besselU0_mul_splitInclusion`, an
+  existence statement). The factors are unique, as a separate consequence of the previous point and
+  {forward}`TauCeti.splitInclusion_injective`.
+* If $`R` has an element $`\tau` with {forward_lean}`τ + star τ = 1` and $`N` is a self-adjoint
+  unit, every upper unitriangular $`(\varrho + 1) \times (\varrho + 1)` matrix is the block on the
+  frame of some element of $`U` ({forward}`TauCeti.exists_mem_besselU_submatrix_besselFrame_eq`).
+  For the frame block $`[[A, c], [0, 1]]` with $`A` upper unitriangular and $`c` a column, the
+  element is the Levi element $`\operatorname{diag}(A, 1, 1, (A^{-1})^{\mathrm{H}})` times the
+  Siegel transformation $`S(\Sigma y_a e_a, N^{-1} z, \tau N^{-1})` of
+  {module}`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.SiegelTransvection` with $`y = A^{-1} c`. The
+  Siegel factor moves $`z` to $`z + \Sigma y_a e_a`, and the Levi factor then moves it to
+  $`z + \Sigma (A y)_a e_a`, whose coefficients are $`c`.
 
-These facts describe the Bessel subgroups of `G₁` through their actions on the frame and on
-`X₀`: Bessel functions of a type transform under `U` and under `ι(U(κ))`, and the Haar measures
-on `U⁰` and `U` are built from the frame fixers and from the frame blocks.
+These facts describe the Bessel subgroups of $`G_1` through their actions on the frame and on
+$`X_0`: Bessel functions of a type transform under $`U` and under $`\iota(U(\kappa))`, and the Haar
+measures on $`U^0` and $`U` are built from the frame fixers and from the frame blocks.
 
 ## References
 
@@ -70,17 +81,19 @@ on `U⁰` and `U` are built from the frame fixers and from the frame blocks.
   Astérisque 346 (2012), Section 12, for the Bessel subgroups.
 * The statements and several of the proof arguments follow the Lean project grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/DiscreteSeries/Bessel/Basic.lean`, declarations `New.toBesselH`, `New.toBesselH_mem`,
-  `New.exists_eq_toBesselH`, `New.exists_mem_besselU_frameMatrix_eq`,
-  `New.RealPlace.liftUnitriangular`, `New.RealPlace.exists_embedH_eq_of_fix_frameCols`,
-  `New.RealPlace.embedH_eq_one_of_mem_besselU0` and `New.RealPlace.norm_embedH_mul`. In
-  particular, reading the rows of an isometry at `e*_a` and at `z` off its fixed columns follows
-  the proofs there, and the frame lift realises the matrix of `New.RealPlace.liftUnitriangular`,
-  the complex instance of the construction, as a Levi element times a Siegel transformation. Here
-  `R` is a commutative ring with involution and `N` satisfies the hypotheses stated with each
-  result above, rather than `R = ℂ` and `N = 1`. The norm equality `New.RealPlace.norm_embedH_mul`
+  src/Lib/DiscreteSeries/Bessel/Basic.lean, declarations the source's inclusion of the unitary group
+  into the Bessel subgroup $`H`, the source's membership lemma for that inclusion, the source's
+  lemma that every element of $`H` is in the image of that inclusion, the source's lemma lifting
+  frame matrices to $`U`, the source's unitriangular lift at the real place, the source's
+  decomposition of elements fixing the frame columns, the source's lemma that the embedding is
+  trivial on $`U^0` and of the source's real-place embedding. In particular, reading the rows of an
+  isometry at $`e^*_a` and at $`z` off its fixed columns follows the proofs there, and the frame
+  lift realises the matrix of the source's unitriangular lift at the real place, the complex
+  instance of the construction, as a Levi element times a Siegel transformation. Here $`R` is a
+  commutative ring with involution and $`N` satisfies the hypotheses stated with each result above,
+  rather than $`R = \mathbb{C}` and $`N = 1`. The norm equality of the source's real-place embedding
   is not restated here; it is the consequence of
-  `TauCeti.coe_splitInclusion_mem_unitaryGroup` described above.
+  {forward}`TauCeti.coe_splitInclusion_mem_unitaryGroup` described above.
 -/
 
 public section
@@ -91,8 +104,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [StarRing R] (ϱ : ℕ) {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- The embedding `ι` of the unitary group `U(κ)` of `X₀ = R^κ` into the unitary group of the
-split form of `diag(1_κ, -N)`: `ι(h)` acts by `h` on the `x_i` and fixes `e_a`, `z` and `e*_a`. -/
+/-- The embedding $`\iota` of the unitary group $`U(\kappa)` of $`X_0 = R^{\kappa}` into the unitary
+group of the split form of $`\operatorname{diag}(1_{\kappa}, -N)`: $`\iota(h)` acts by $`h` on the
+$`x_i` and fixes $`e_a`, $`z` and $`e^*_a`. -/
 noncomputable def splitInclusion (N : R) :
     unitaryGroup κ R →* unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)) :=
   (Unitary.toUnits.comp (UnitaryGroup.sum.comp ((MonoidHom.inr _ _).comp
@@ -108,7 +122,8 @@ noncomputable def splitInclusion (N : R) :
 
 variable {ϱ}
 
-/-- The matrix of `ι(h)` is `diag(1, h, 1, 1)` in the blocks `e`, `x`, `z`, `e*`. -/
+/-- The matrix of $`\iota(h)` is $`\operatorname{diag}(1, h, 1, 1)` in the blocks $`e`, $`x`, $`z`,
+$`e^*`. -/
 @[simp]
 theorem coe_splitInclusion (N : R) (h : unitaryGroup κ R) :
     ((splitInclusion ϱ N h : GL (BesselIndex ϱ κ) R) :
@@ -116,7 +131,7 @@ theorem coe_splitInclusion (N : R) (h : unitaryGroup κ R) :
       fromBlocks 1 0 0 (fromBlocks (fromBlocks (h : Matrix κ κ R) 0 0 1) 0 0 1) := by
   simp [splitInclusion]
 
-/-- `ι(h)` acts by `h` on the `x_i`. -/
+/-- $`\iota(h)` acts by {lean}`h` on the $`x_i`. -/
 @[simp↓]
 theorem splitInclusion_mul_besselInclusionMatrix (N : R) (h : unitaryGroup κ R) :
     ((splitInclusion ϱ N h : GL (BesselIndex ϱ κ) R) :
@@ -124,8 +139,9 @@ theorem splitInclusion_mul_besselInclusionMatrix (N : R) (h : unitaryGroup κ R)
       besselInclusionMatrix * (h : Matrix κ κ R) := by
   ext (a | (i | ⟨⟩) | a) j <;> simp [Matrix.mul_apply]
 
-/-- `ι(h)` fixes every basis vector of floor at most `ϱ`, so it lies in `H = H_{ϱ+1}`. The high
-`simp` priority takes precedence over the entrywise expansion `TauCeti.mem_floorFixingSubgroup`. -/
+/-- $`\iota(h)` fixes every basis vector of floor at most {lean}`ϱ`, so it lies in
+$`H = H_{\varrho+1}`. The high {tactic}`simp` priority takes precedence over the entrywise expansion
+{name}`TauCeti.mem_floorFixingSubgroup`. -/
 @[simp high]
 theorem splitInclusion_mem_floorFixingSubgroup (N : R) (h : unitaryGroup κ R) :
     splitInclusion ϱ N h ∈ floorFixingSubgroup ϱ (middleGram N) (ϱ + 1) := by
@@ -135,12 +151,12 @@ theorem splitInclusion_mem_floorFixingSubgroup (N : R) (h : unitaryGroup κ R) :
   · simp at hj
   all_goals rcases i with a | (k | ⟨⟩) | a <;> simp [Matrix.one_apply]
 
-/-- The embedding `ι` of `U(κ)` takes values in the Bessel subgroup `S`. -/
+/-- The embedding $`\iota` of $`U(\kappa)` takes values in the Bessel subgroup $`S`. -/
 theorem splitInclusion_mem_besselS (N : R) (h : unitaryGroup κ R) :
     splitInclusion ϱ N h ∈ besselS ϱ (middleGram (κ := κ) N) :=
   besselH_le_besselS (splitInclusion_mem_floorFixingSubgroup N h)
 
-/-- `ι` is injective. -/
+/-- $`\iota` is injective. -/
 theorem splitInclusion_injective (N : R) :
     Function.Injective (splitInclusion (κ := κ) ϱ N) := by
   intro h h' hh
@@ -160,7 +176,8 @@ include hs
 local notation:max "mat" s:max => ((s : GL (BesselIndex ϱ κ) R) :
   Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R)
 
-/-- The column at `z` of an element of the Bessel subgroup is that of `1`, except at the `e_a`. -/
+/-- The column at $`z` of an element of the Bessel subgroup is that of $`1`, except at the $`e_a`.
+-/
 theorem apply_inr_z_of_mem_besselS (k : (κ ⊕ Unit) ⊕ Fin ϱ) :
     mat s (.inr k) (BesselIndex.z ϱ κ) =
       (1 : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) (.inr k) (BesselIndex.z ϱ κ) := by
@@ -171,13 +188,13 @@ theorem apply_inr_z_of_mem_besselS (k : (κ ⊕ Unit) ⊕ Fin ϱ) :
   · simp only [Fin.val_last, splitLevel_eStar]
     omega
 
-/-- The entries at the rows `e*_a` and the columns of the middle block vanish on the Bessel
+/-- The entries at the rows $`e^*_a` and the columns of the middle block vanish on the Bessel
 subgroup. -/
 theorem apply_eStar_middle_of_mem_besselS (a : Fin ϱ) (j : κ ⊕ Unit) :
     mat s (.inr (.inr a)) (.inr (.inl j)) = 0 :=
   blockTriangular_of_mem_besselS hs (by simp only [splitLevel_eStar, splitLevel_middle]; omega)
 
-/-- The entries at `(z, x_j)` of an element of the Bessel subgroup are killed by `N`. -/
+/-- The entries at $`(z, x_j)` of an element of the Bessel subgroup are killed by {lean}`N`. -/
 theorem mul_apply_z_x_of_mem_besselS (j : κ) :
     N * mat s (BesselIndex.z ϱ κ) (.inr (.inl (.inl j))) = 0 := by
   have h := congrFun₂ (mem_unitaryGroupOf_iff.1 s.property) (BesselIndex.z ϱ κ)
@@ -188,7 +205,7 @@ theorem mul_apply_z_x_of_mem_besselS (j : κ) :
   simp only [BesselIndex.z] at hz h ⊢
   simpa [Matrix.mul_apply, Fintype.sum_sum_type, hz, he, Matrix.one_apply] using h
 
-/-- The block on the `x_i` of an element of the Bessel subgroup is unitary. -/
+/-- The block on the $`x_i` of an element of the Bessel subgroup is unitary. -/
 theorem submatrix_mem_unitaryGroup_of_mem_besselS :
     (mat s).submatrix (fun i : κ ↦ .inr (.inl (.inl i))) (fun i ↦ .inr (.inl (.inl i))) ∈
       unitaryGroup κ R := by
@@ -203,9 +220,10 @@ theorem submatrix_mem_unitaryGroup_of_mem_besselS :
 
 end BesselS
 
-/-- **The fixer of the floors below `ϱ + 1` is the unitary group of `X₀`.** When `N` is not a zero
-divisor, the elements of the unitary group of the split form of `diag(1_κ, -N)` that fix `e_a`,
-`e*_a` and `z` are exactly the images `ι(h)` of the unitary matrices `h`. -/
+/-- *The fixer of the floors below $`\varrho + 1` is the unitary group of $`X_0`.* When {lean}`N` is
+not a zero divisor, the elements of the unitary group of the split form of
+$`\operatorname{diag}(1_{\kappa}, -N)` that fix $`e_a`, $`e^*_a` and $`z` are exactly the images
+$`\iota(h)` of the unitary matrices $`h`. -/
 theorem range_splitInclusion (hN : IsLeftRegular N) :
     (splitInclusion ϱ N).range =
       floorFixingSubgroup ϱ (middleGram (κ := κ) N) (ϱ + 1) := by
@@ -232,9 +250,10 @@ theorem range_splitInclusion (hN : IsLeftRegular N) :
   ext (a | (i | ⟨⟩) | a) (b | (j | ⟨⟩) | b)
   all_goals simp [← hGdef, he, hes, hes', hinl, hz, hz', Matrix.one_apply]
 
-/-- **The unipotent Bessel group meets `ι(U(κ))` only in `1`**: the diagonal block of an element
-of `U` on the `x_i`, which have one level, is the identity. In particular `U⁰ ∩ ι(U(κ)) = 1`. The
-high `simp` priority takes precedence over the entrywise expansion `TauCeti.mem_besselU`. -/
+/-- *The unipotent Bessel group meets $`\iota(U(\kappa))` only in $`1`*: the diagonal block of an
+element of $`U` on the $`x_i`, which have one level, is the identity. In particular
+$`U^0 \cap \iota(U(\kappa)) = 1`. The high {tactic}`simp` priority takes precedence over the
+entrywise expansion {name}`TauCeti.mem_besselU`. -/
 @[simp high]
 theorem splitInclusion_mem_besselU_iff {a : unitaryGroup κ R} :
     splitInclusion ϱ N a ∈ besselU ϱ (middleGram N) ↔ a = 1 := by
@@ -243,25 +262,26 @@ theorem splitInclusion_mem_besselU_iff {a : unitaryGroup κ R} :
   simpa [Matrix.one_apply] using ((mem_besselU ϱ (middleGram N)).1 h).apply_of_eq
     (i := .inr (.inl (.inl i))) (j := .inr (.inl (.inl j))) (by simp)
 
-/-- The unipotent Bessel group `U` and the image `ι(U(κ))` intersect in `1`. -/
+/-- The unipotent Bessel group $`U` and the image $`\iota(U(\kappa))` intersect in $`1`. -/
 theorem disjoint_besselU_range_splitInclusion :
     Disjoint (besselU ϱ (middleGram N)) (splitInclusion (κ := κ) ϱ N).range := by
   rw [Subgroup.disjoint_def]
   rintro _ hu ⟨a, rfl⟩
   rw [splitInclusion_mem_besselU_iff.1 hu, map_one]
 
-/-- The group `U⁰` of frame fixers in the unipotent Bessel group and the image `ι(U(κ))`
-intersect in `1`. -/
+/-- The group $`U^0` of frame fixers in the unipotent Bessel group and the image $`\iota(U(\kappa))`
+intersect in $`1`. -/
 theorem disjoint_besselU0_range_splitInclusion :
     Disjoint (besselU0 ϱ (middleGram N)) (splitInclusion (κ := κ) ϱ N).range :=
   disjoint_besselU_range_splitInclusion.mono_left (besselU0_le_besselU ϱ _)
 
-/-- **Frame fixers in the Bessel unipotent group times the unitary group of `X₀`.** When `N` is
-not a zero divisor, every element `s` of the unitary group of the split form of `diag(1_κ, -N)`
-that fixes the frame `e₀, …, e_{ϱ-1}, z` is `v ι(h)` with `v` in `U⁰` (the frame fixers in the
-unipotent Bessel group) and `h` a unitary matrix. This is an existence statement; the factors are
-also unique, as a consequence of `TauCeti.disjoint_besselU0_range_splitInclusion` and
-`TauCeti.splitInclusion_injective`. -/
+/-- *Frame fixers in the Bessel unipotent group times the unitary group of $`X_0`.* When {lean}`N`
+is not a zero divisor, every element {lean}`s` of the unitary group of the split form of
+$`\operatorname{diag}(1_{\kappa}, -N)` that fixes the frame $`e_0, \ldots, e_{\varrho-1}, z` is
+$`v \iota(h)` with $`v` in $`U^0` (the frame fixers in the unipotent Bessel group) and $`h` a
+unitary matrix. This is an existence statement; the factors are also unique, as a consequence of
+{name}`TauCeti.disjoint_besselU0_range_splitInclusion` and {name}`TauCeti.splitInclusion_injective`.
+-/
 theorem exists_mem_besselU0_mul_splitInclusion (hN : IsLeftRegular N)
     {s : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))}
     (hs : s ∈ frameFixingSubgroup ϱ (middleGram N)) :
@@ -304,23 +324,23 @@ theorem exists_mem_besselU0_mul_splitInclusion (hN : IsLeftRegular N)
     induction b using Fin.lastCases <;>
       simp [Matrix.mul_apply, Fintype.sum_sum_type, he, hz', Matrix.one_apply]
 
-/-- The matrix of `ι(h)` is unitary for the standard hermitian form: `ι(h)` acts by the unitary
-matrix `h` on the span of the `x_i` and fixes the other basis vectors. -/
+/-- The matrix of $`\iota(h)` is unitary for the standard hermitian form: $`\iota(h)` acts by the
+unitary matrix {lean}`h` on the span of the $`x_i` and fixes the other basis vectors. -/
 theorem coe_splitInclusion_mem_unitaryGroup (h : unitaryGroup κ R) :
     ((splitInclusion ϱ N h : GL (BesselIndex ϱ κ) R) :
       Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) ∈ unitaryGroup (BesselIndex ϱ κ) R :=
   (UnitaryGroup.sum (1, UnitaryGroup.sum (UnitaryGroup.sum (h, 1), 1))).property
 
-/-- The embedding `ι` of `U(κ)` normalises the unipotent Bessel group `U`, since its image lies in
-the Bessel subgroup `S`. -/
+/-- The embedding $`\iota` of $`U(\kappa)` normalises the unipotent Bessel group $`U`, since its
+image lies in the Bessel subgroup $`S`. -/
 theorem splitInclusion_mem_normalizer_besselU (h : unitaryGroup κ R) :
     splitInclusion ϱ N h ∈
       Subgroup.normalizer (besselU ϱ (middleGram (κ := κ) N) :
         Set (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))) :=
   besselS_le_normalizer_besselU (splitInclusion_mem_besselS N h)
 
-/-- Left multiplication by `ι(h)` intertwines the action of `U` on `G` with its conjugate by
-`ι(h)`: `ι(h) (n y) = (ι(h) n ι(h)⁻¹) (ι(h) y)`. -/
+/-- Left multiplication by $`\iota(h)` intertwines the action of $`U` on $`G` with its conjugate by
+$`\iota(h)`: $`\iota(h) (n y) = (\iota(h) n \iota(h)^{-1}) (\iota(h) y)`. -/
 theorem splitInclusion_mul_smul (h : unitaryGroup κ R) (n : besselU ϱ (middleGram (κ := κ) N))
     (y : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))) :
     splitInclusion ϱ N h * (n • y) =
@@ -330,15 +350,15 @@ theorem splitInclusion_mul_smul (h : unitaryGroup κ R) (n : besselU ϱ (middleG
 
 section FrameBlock
 
-/-- The block matrix `diag(A, 1, (A⁻¹)ᴴ)`, acting by `A` on the `e_a` and by `(A⁻¹)ᴴ` on the
-`e*_a`. For invertible `A` it is a Levi element of the split form
-(`star_leviMatrix_mul_mul_eq`). -/
+/-- The block matrix $`\operatorname{diag}(A, 1, (A^{-1})^{\mathrm{H}})`, acting by {lean}`A` on the
+$`e_a` and by {lean}`(A⁻¹)ᴴ` on the $`e^*_a`. For invertible {lean}`A` it is a Levi element of the
+split form ({forward}`TauCeti.star_leviMatrix_mul_mul_eq`). -/
 private noncomputable def leviMatrix (A : Matrix (Fin ϱ) (Fin ϱ) R) :
     Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R :=
   fromBlocks A 0 0 (fromBlocks 1 0 0 (A⁻¹)ᴴ)
 
-/-- For invertible `A`, the matrix `diag(A, 1, (A⁻¹)ᴴ)` preserves the split form for any middle
-Gram matrix `J₀`. -/
+/-- For invertible {lean}`A`, the matrix $`\operatorname{diag}(A, 1, (A^{-1})^{\mathrm{H}})`
+preserves the split form for any middle Gram matrix {lean}`J₀`. -/
 private theorem star_leviMatrix_mul_mul_eq {J₀ : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
     {A : Matrix (Fin ϱ) (Fin ϱ) R} (hA : IsUnit A.det) :
     star (leviMatrix (κ := κ) A) * splitGram ϱ J₀ * leviMatrix A = splitGram ϱ J₀ := by
@@ -349,8 +369,8 @@ private theorem star_leviMatrix_mul_mul_eq {J₀ : Matrix (κ ⊕ Unit) (κ ⊕ 
     fromBlocks_mul_fromRows, h₁, h₂]
 
 omit [Fintype κ] in
-/-- The matrix `diag(A, 1, (A⁻¹)ᴴ)` is block upper unitriangular for the levels when `A` is
-upper unitriangular. -/
+/-- The matrix $`\operatorname{diag}(A, 1, (A^{-1})^{\mathrm{H}})` is block upper unitriangular for
+the levels when {lean}`A` is upper unitriangular. -/
 private theorem blockUnitriangular_leviMatrix {A : Matrix (Fin ϱ) (Fin ϱ) R}
     (hA : A.BlockUnitriangular fun a ↦ (a : ℕ)) :
     (leviMatrix (κ := κ) A).BlockUnitriangular splitLevel := by
@@ -372,8 +392,9 @@ private theorem blockUnitriangular_leviMatrix {A : Matrix (Fin ϱ) (Fin ϱ) R}
       simp [leviMatrix, hA'.apply_of_eq rfl]
   all_goals simp [leviMatrix, Matrix.one_apply]
 
-/-- The Siegel transformation `S(Σ y_a e_a, n z, c)` is block upper unitriangular for the levels:
-it moves `z` by a combination of the `e_a`, and `e*_b` by a combination of `z` and the `e_a`. -/
+/-- The Siegel transformation $`S(\Sigma y_a e_a, n z, c)` is block upper unitriangular for the
+levels: it moves $`z` by a combination of the $`e_a`, and $`e^*_b` by a combination of $`z` and the
+$`e_a`. -/
 private theorem blockUnitriangular_siegelTransvection (y : Fin ϱ → R) (n c : R) :
     (Matrix.siegelTransvection (splitGram ϱ (middleGram (κ := κ) N)) (starRingEnd R) 1
       (Sum.elim y 0) (Pi.single (BesselIndex.z ϱ κ) n) c).BlockUnitriangular splitLevel := by
@@ -384,22 +405,22 @@ private theorem blockUnitriangular_siegelTransvection (y : Fin ϱ → R) (n c : 
     Matrix.one_apply]
   all_goals omega
 
-/-- A combination `Σ y_a e_a` of the `e_a` is isotropic for the split form. -/
+/-- A combination $`\Sigma y_a e_a` of the $`e_a` is isotropic for the split form. -/
 private theorem star_elim_dotProduct_splitGram_mulVec_elim_eq_zero (y : Fin ϱ → R) :
     star (Sum.elim y 0 : BesselIndex ϱ κ → R) ⬝ᵥ
       splitGram ϱ (middleGram (κ := κ) N) *ᵥ Sum.elim y 0 = 0 := by
   simp [dotProduct, mulVec, Fintype.sum_sum_type]
 
-/-- A combination `Σ y_a e_a` of the `e_a` is orthogonal to every multiple of `z` for the split
-form. -/
+/-- A combination $`\Sigma y_a e_a` of the $`e_a` is orthogonal to every multiple of $`z` for the
+split form. -/
 private theorem star_elim_dotProduct_splitGram_mulVec_single_z_eq_zero (y : Fin ϱ → R) (w : R) :
     star (Sum.elim y 0 : BesselIndex ϱ κ → R) ⬝ᵥ
       splitGram ϱ (middleGram (κ := κ) N) *ᵥ Pi.single (BesselIndex.z ϱ κ) w = 0 := by
   simp [dotProduct, mulVec, Fintype.sum_sum_type]
 
-/-- For `τ + star τ = 1` and a unit `n` with self-adjoint inverse, the parameters `c = τ n⁻¹` and
-`w = n⁻¹ z` of a Siegel transformation balance: `c + star c + ⟨w, w⟩ = 0`, since
-`⟨z, z⟩ = -n`. -/
+/-- For {lean}`τ + star τ = 1` and a unit {lean}`n` with self-adjoint inverse, the parameters
+$`c = \tau n^{-1}` and $`w = n^{-1} z` of a Siegel transformation balance:
+$`c + \operatorname{star}(c) + \langle w, w\rangle = 0`, since $`\langle z, z\rangle = -n`. -/
 private theorem mul_inv_add_star_add_star_single_z_dotProduct_eq_zero {τ : R}
     (hτ : τ + star τ = 1) (n : Rˣ) (hn : star ((n⁻¹ : Rˣ) : R) = (n⁻¹ : Rˣ)) :
     τ * ((n⁻¹ : Rˣ) : R) + star (τ * ((n⁻¹ : Rˣ) : R)) +
@@ -409,8 +430,9 @@ private theorem mul_inv_add_star_add_star_single_z_dotProduct_eq_zero {τ : R}
   simp only [dotProduct, mulVec, Fintype.sum_sum_type]
   simp [hn, ← add_mul, hτ]
 
-/-- Lift an upper unitriangular `ϱ × ϱ` matrix `A` to the Levi element `diag(A, 1, (A⁻¹)ᴴ)` in
-`besselU ϱ J₀`, for any middle Gram matrix `J₀`. -/
+/-- Lift an upper unitriangular $`\varrho \times \varrho` matrix {lean}`A` to the Levi element
+$`\operatorname{diag}(A, 1, (A^{-1})^{\mathrm{H}})` in {lean}`besselU ϱ J₀`, for any middle Gram
+matrix {lean}`J₀`. -/
 private noncomputable def leviBesselU (J₀ : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R)
     {A : Matrix (Fin ϱ) (Fin ϱ) R} (hA : A.BlockUnitriangular fun a ↦ (a : ℕ)) :
     besselU ϱ J₀ :=
@@ -420,11 +442,12 @@ private noncomputable def leviBesselU (J₀ : Matrix (κ ⊕ Unit) (κ ⊕ Unit)
     mem_unitaryGroupOf_iff.mpr (star_leviMatrix_mul_mul_eq hA.isUnit_det)⟩,
     (mem_besselU ϱ _).mpr hL⟩
 
-/-- **Every upper unitriangular matrix is the frame block of an element of the unipotent Bessel
-group.** Let `R` have an element `τ` with `τ + star τ = 1`, and let `N` be a self-adjoint unit. For
-every upper unitriangular `(ϱ + 1) × (ϱ + 1)` matrix `M` there is `u` in the unipotent Bessel
-group `U` of the split form of `diag(1_κ, -N)` whose block `(u_{f_a f_b})` on the frame
-`f = (e₀, …, e_{ϱ-1}, z)` is `M`. -/
+/-- *Every upper unitriangular matrix is the frame block of an element of the unipotent Bessel
+group.* Let {lean}`R` have an element {lean}`τ` with {lean}`τ + star τ = 1`, and let {lean}`N` be a
+self-adjoint unit. For every upper unitriangular $`(\varrho + 1) \times (\varrho + 1)` matrix
+{lean}`M` there is $`u` in the unipotent Bessel group $`U` of the split form of
+$`\operatorname{diag}(1_{\kappa}, -N)` whose block $`(u_{f_a f_b})` on the frame
+$`f = (e_0, \ldots, e_{\varrho-1}, z)` is {lean}`M`. -/
 theorem exists_mem_besselU_submatrix_besselFrame_eq {τ : R} (hτ : τ + star τ = 1)
     (hN : IsUnit N) (hNs : star N = N) {M : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) R}
     (hM : M.BlockUnitriangular id) :
@@ -471,9 +494,9 @@ theorem exists_mem_besselU_submatrix_besselFrame_eq {τ : R} (hτ : τ + star τ
   · simp [L, leviBesselU, leviMatrix, siegelTransvection_def, Matrix.mul_apply,
       Fintype.sum_sum_type, vecMulVec_apply, vecMul, dotProduct, Matrix.one_apply, A]
 
-/-- Every upper unitriangular matrix `M` on `Fin (ϱ + 1)` whose off-diagonal entries in the last
-column vanish is the frame block of an element of `besselU ϱ J₀`, for any middle Gram matrix
-`J₀`. -/
+/-- Every upper unitriangular matrix {lean}`M` on {lean}`Fin (ϱ + 1)` whose off-diagonal entries in
+the last column vanish is the frame block of an element of {lean}`besselU ϱ J₀`, for any middle Gram
+matrix {lean}`J₀`. -/
 theorem exists_mem_besselU_submatrix_besselFrame_eq_of_castSucc_last_eq_zero
     {J₀ : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {M : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) R}
     (hM : M.BlockUnitriangular id) (hcol : ∀ a : Fin ϱ, M a.castSucc (Fin.last ϱ) = 0) :

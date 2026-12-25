@@ -11,20 +11,25 @@ public import TauCeti.LinearAlgebra.Matrix.LinearFactor.Product
 public import TauCeti.LinearAlgebra.Matrix.LinearFactor.Swap
 public import TauCeti.RingTheory.MvPolynomial.RationalMap
 import TauCeti.Data.List.ProdOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent swaps on tuples of linear matrix factors
 
-For `X : Fin d → Matrix n n K` and `i : Fin (d - 1)`, `Fin.adjFactorSwap i X` applies
-`Matrix.factorSwap` to `(X (strand i), X (strandSucc i))` on `Fin.CanAdjFactorSwap i X`, leaving
-all other entries fixed. We prove product preservation, characteristic-polynomial permutation,
-involutivity, conjugation/block/diagonal compatibility, and construct the polynomial rational-map
-presentation `TauCeti.adjFactorSwapPresentation` in coordinates `TauCeti.matrixTupleCoords`.
+For $`X : \operatorname{Fin}(d) \to \operatorname{Matrix}(n, n, K)` and
+$`i : \operatorname{Fin}(d - 1)`, {forward_lean}`Fin.adjFactorSwap i X` applies
+{name}`Matrix.factorSwap` to $`(X(\operatorname{strand}(i)), X(\operatorname{strandSucc}(i)))`
+on {name}`Fin.CanAdjFactorSwap` for $`i` and $`X`, leaving all other entries fixed. We prove
+product preservation, characteristic-polynomial permutation, involutivity,
+conjugation/block/diagonal compatibility, and construct the polynomial rational-map presentation
+{forward}`TauCeti.adjFactorSwapPresentation` in coordinates {name}`TauCeti.matrixTupleCoords`.
 
 ## References
 
-* A. Borodin, *Isomonodromy transformations of linear systems of difference equations*, Ann. of
-  Math. **160** (2004), Lemmas 3.2–3.4 and Proposition 4.8.
+* A. Borodin, _Isomonodromy transformations of linear systems of difference equations_, Ann. of
+  Math. *160* (2004), Lemmas 3.2–3.4 and Proposition 4.8.
 -/
 
 public section
@@ -35,7 +40,7 @@ open TauCeti
 
 namespace Fin
 
-/-- Replacing an adjacent pair with one having the same product preserves `charmatrixProd`. -/
+/-- Replacing an adjacent pair with one having the same product preserves {name}`charmatrixProd`. -/
 theorem charmatrixProd_eq_of_eq_except_adj {R n : Type*} [CommRing R] [Fintype n]
     [DecidableEq n] {d : ℕ} {X Y : Fin d → Matrix n n R}
     (i : Fin (d - 1)) (hrest : ∀ k, k ≠ strand i → k ≠ strandSucc i → X k = Y k)
@@ -50,15 +55,16 @@ theorem charmatrixProd_eq_of_eq_except_adj {R n : Type*} [CommRing R] [Fintype n
 section Field
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {d : ℕ}
 
-/-- Domain condition for applying the adjacent swap at index `i` to `X`. -/
+/-- Domain condition for applying the adjacent swap at index {lean}`i` to {name}`X`. -/
 def CanAdjFactorSwap (i : Fin (d - 1)) (X : Fin d → Matrix n n K) : Prop :=
   CanSwap (X (strand i)) (X (strandSucc i))
 
-/-- Unfolding characterization of `CanAdjFactorSwap i X`. -/
+/-- Unfolding characterization of {lean}`CanAdjFactorSwap i X`. -/
 theorem canAdjFactorSwap_iff (i : Fin (d - 1)) (X : Fin d → Matrix n n K) :
     CanAdjFactorSwap i X ↔ CanSwap (X (strand i)) (X (strandSucc i)) := Iff.rfl
 
-/-- Swap `(strand i, strandSucc i)` of `X` via `Matrix.factorSwap`, fixing other entries. -/
+/-- Swap {lean}`(strand i, strandSucc i)` of {name}`X` via {name}`Matrix.factorSwap`, fixing other
+entries. -/
 noncomputable def adjFactorSwap (i : Fin (d - 1)) (X : Fin d → Matrix n n K) : Fin d →
   Matrix n n K :=
   let pair := factorSwap (X (strand i)) (X (strandSucc i))
@@ -72,12 +78,14 @@ noncomputable def adjFactorSwap (i : Fin (d - 1)) (X : Fin d → Matrix n n K) :
     adjFactorSwap i X (strandSucc i) = (factorSwap (X (strand i)) (X (strandSucc i))).2 := by
   simp [adjFactorSwap, (strand_ne_strandSucc i).symm]
 
-/-- Away from `strand i` and `strandSucc i`, `adjFactorSwap i X` leaves entries unchanged. -/
+/-- Away from {lean}`strand i` and {lean}`strandSucc i`, {lean}`adjFactorSwap i X` leaves entries
+unchanged. -/
 theorem adjFactorSwap_of_ne (i : Fin (d - 1)) (X : Fin d → Matrix n n K)
     {k : Fin d} (h₁ : k ≠ strand i) (h₂ : k ≠ strandSucc i) : adjFactorSwap i X k = X k := by
   simp [adjFactorSwap, h₁, h₂]
 
-/-- On `CanAdjFactorSwap i X`, `adjFactorSwap i` preserves `charmatrixProd`. -/
+/-- On {lean}`CanAdjFactorSwap i X`, {name}`Fin.adjFactorSwap` at $`i` preserves
+{name}`charmatrixProd`. -/
 theorem charmatrixProd_adjFactorSwap {i : Fin (d - 1)} {X : Fin d → Matrix n n K}
     (h : CanAdjFactorSwap i X) : charmatrixProd (adjFactorSwap i X) = charmatrixProd X := by
   refine charmatrixProd_eq_of_eq_except_adj i (fun k h₁ h₂ ↦ adjFactorSwap_of_ne i X h₁ h₂) ?_
@@ -88,8 +96,8 @@ private theorem strand_cases (i : Fin (d - 1)) (k : Fin d) :
     k = strand i ∨ k = strandSucc i ∨ (k ≠ strand i ∧ k ≠ strandSucc i) := by
   tauto
 
-/-- On `CanAdjFactorSwap i X`, `adjFactorSwap i` permutes characteristic polynomials by
-`transposition i`. -/
+/-- On {lean}`CanAdjFactorSwap i X`, {name}`Fin.adjFactorSwap` at $`i` permutes characteristic
+polynomials by {lean}`transposition i`. -/
 theorem charpoly_adjFactorSwap {i : Fin (d - 1)} {X : Fin d → Matrix n n K}
     (h : CanAdjFactorSwap i X) (k : Fin d) :
     (adjFactorSwap i X k).charpoly = (X (transposition i k)).charpoly := by
@@ -99,13 +107,13 @@ theorem charpoly_adjFactorSwap {i : Fin (d - 1)} {X : Fin d → Matrix n n K}
     Function.comp_update, charpoly_factorSwap_fst h, charpoly_factorSwap_snd h]
   rfl
 
-/-- `CanAdjFactorSwap i` is preserved by `adjFactorSwap i`. -/
+/-- {name}`Fin.CanAdjFactorSwap` at $`i` is preserved by {name}`Fin.adjFactorSwap` at $`i`. -/
 theorem canAdjFactorSwap_adjFactorSwap {i : Fin (d - 1)} {X : Fin d → Matrix n n K}
     (h : CanAdjFactorSwap i X) : CanAdjFactorSwap i (adjFactorSwap i X) := by
   rw [canAdjFactorSwap_iff, adjFactorSwap_strand,
     adjFactorSwap_strandSucc]; exact canSwap_factorSwap h
 
-/-- On `CanAdjFactorSwap i X`, `adjFactorSwap i` is involutive. -/
+/-- On {lean}`CanAdjFactorSwap i X`, {name}`Fin.adjFactorSwap` at $`i` is involutive. -/
 theorem adjFactorSwap_adjFactorSwap {i : Fin (d - 1)} {X : Fin d → Matrix n n K}
     (h : CanAdjFactorSwap i X) : adjFactorSwap i (adjFactorSwap i X) = X := by
   rw [adjFactorSwap, adjFactorSwap_strand, adjFactorSwap_strandSucc, factorSwap_factorSwap h,
@@ -114,14 +122,14 @@ theorem adjFactorSwap_adjFactorSwap {i : Fin (d - 1)} {X : Fin d → Matrix n n 
   rw [Function.update_comm (strand_ne_strandSucc i), Function.update_idem]
   simp
 
-/-- Simultaneous conjugation preserves and reflects `CanAdjFactorSwap i`. -/
+/-- Simultaneous conjugation preserves and reflects {name}`Fin.CanAdjFactorSwap` at $`i`. -/
 theorem canAdjFactorSwap_units_conj_iff (G : (Matrix n n K)ˣ) (i : Fin (d - 1))
     (X : Fin d → Matrix n n K) :
     CanAdjFactorSwap i (fun k ↦ (G : Matrix n n K) * X k * (↑G⁻¹ : Matrix n n K)) ↔
       CanAdjFactorSwap i X :=
   canSwap_units_conj_iff G (X (strand i)) (X (strandSucc i))
 
-/-- `adjFactorSwap i` commutes with simultaneous conjugation. -/
+/-- {name}`Fin.adjFactorSwap` at $`i` commutes with simultaneous conjugation. -/
 theorem adjFactorSwap_units_conj (G : (Matrix n n K)ˣ) (i : Fin (d - 1))
     (X : Fin d → Matrix n n K) :
     adjFactorSwap i (fun k ↦ (G : Matrix n n K) * X k * (↑G⁻¹ : Matrix n n K)) =
@@ -137,7 +145,7 @@ section Blocks
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
 /-- For a nonzero combined Sylvester determinant, a block-diagonal tuple lies in
-`CanAdjFactorSwap i`
+{name}`Fin.CanAdjFactorSwap` at $`i`
 exactly when both block tuples do. -/
 theorem canAdjFactorSwap_fromBlocks_iff {i : Fin (d - 1)}
     {X₁ : Fin d → Matrix n n K} {X₂ : Fin d → Matrix m m K}
@@ -147,14 +155,16 @@ theorem canAdjFactorSwap_fromBlocks_iff {i : Fin (d - 1)}
       CanAdjFactorSwap i X₁ ∧ CanAdjFactorSwap i X₂ :=
   canSwap_fromBlocks_iff h
 
-/-- If a block-diagonal tuple lies in `CanAdjFactorSwap i`, then both block tuples do. -/
+/-- If a block-diagonal tuple lies in {name}`Fin.CanAdjFactorSwap` at $`i`, then both block tuples
+do. -/
 theorem CanAdjFactorSwap.of_fromBlocks {i : Fin (d - 1)}
     {X₁ : Fin d → Matrix n n K} {X₂ : Fin d → Matrix m m K}
     (h : CanAdjFactorSwap i (fun k ↦ fromBlocks (X₁ k) 0 0 (X₂ k))) :
     CanAdjFactorSwap i X₁ ∧ CanAdjFactorSwap i X₂ :=
   (canAdjFactorSwap_fromBlocks_iff h.sylvesterDet_ne_zero).mp h
 
-/-- On the combined swap domain, `adjFactorSwap i` acts blockwise on block-diagonal tuples. -/
+/-- On the combined swap domain, {name}`Fin.adjFactorSwap` at $`i` acts blockwise on block-diagonal
+tuples. -/
 theorem adjFactorSwap_fromBlocks {i : Fin (d - 1)}
     {X₁ : Fin d → Matrix n n K} {X₂ : Fin d → Matrix m m K}
     (h : CanAdjFactorSwap i (fun k ↦ fromBlocks (X₁ k) 0 0 (X₂ k))) :
@@ -168,12 +178,13 @@ theorem adjFactorSwap_fromBlocks {i : Fin (d - 1)}
 
 end Blocks
 
-/-- A diagonal tuple with disjoint adjacent spectra lies in `CanAdjFactorSwap i`. -/
+/-- A diagonal tuple with disjoint adjacent spectra lies in {name}`Fin.CanAdjFactorSwap` at $`i`. -/
 theorem canAdjFactorSwap_diagonal {i : Fin (d - 1)} {a : Fin d → n → K}
     (h : ∀ r s, a (strand i) r ≠ a (strandSucc i) s) :
     CanAdjFactorSwap i (fun k ↦ diagonal (a k)) := canSwap_diagonal h
 
-/-- On diagonal tuples with disjoint adjacent spectra, `adjFactorSwap i` swaps the two factors. -/
+/-- On diagonal tuples with disjoint adjacent spectra, {name}`Fin.adjFactorSwap` at $`i` swaps the
+two factors. -/
 theorem adjFactorSwap_diagonal {i : Fin (d - 1)} {a : Fin d → n → K}
     (h : ∀ r s, a (strand i) r ≠ a (strandSucc i) s) :
     adjFactorSwap i (fun k ↦ diagonal (a k)) = fun k ↦ diagonal (a (transposition i k)) := by
@@ -191,9 +202,11 @@ namespace TauCeti
 
 section Presentation
 
-/-- Polynomial presentation of `adjFactorSwap i` on flattened coordinates `Fin d × n × n`, with
-denominator `sylvesterDet Y X * (sylvesterAdj Y X).det` for the coordinate matrices `X` and `Y`
-at `strand i` and `strandSucc i`, respectively. -/
+/-- Polynomial presentation of {name}`Fin.adjFactorSwap` at $`i` on flattened coordinates
+{lean}`Fin d × n × n`, with denominator
+$`\operatorname{sylvesterDet}(Y, X) \cdot \det(\operatorname{sylvesterAdj}(Y, X))` for the
+coordinate matrices {name}`X` and $`Y` at {lean}`strand i` and {lean}`strandSucc i`, respectively.
+-/
 noncomputable def adjFactorSwapPresentation (d : ℕ) (n R : Type*) [CommRing R] [Fintype n]
     [DecidableEq n] (i : Fin (d - 1)) :
     RationalMapPresentation (Fin d × n × n) (Fin d × n × n) R :=
@@ -264,7 +277,7 @@ section Evaluation
 
 variable {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n] {d : ℕ}
 
-/-- Evaluating the denominator of `adjFactorSwapPresentation` at `X`. -/
+/-- Evaluating the denominator of {name}`adjFactorSwapPresentation` at {name}`X`. -/
 theorem eval_adjFactorSwapPresentation_denom (i : Fin (d - 1)) (X : Fin d → Matrix n n K) :
     MvPolynomial.eval (matrixTupleCoords (Fin d) n n K X)
       (adjFactorSwapPresentation d n K i).denom =
@@ -289,7 +302,8 @@ end Evaluation
 
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n] {d : ℕ}
 
-/-- A tuple `X` lies in the domain of `adjFactorSwapPresentation i` iff `CanAdjFactorSwap i X`. -/
+/-- A tuple {name}`X` lies in the domain of {lean}`adjFactorSwapPresentation i` iff
+{lean}`CanAdjFactorSwap i X`. -/
 @[simp] theorem mem_dom_adjFactorSwapPresentation_iff (i : Fin (d - 1)) (X : Fin d → Matrix n n K) :
     matrixTupleCoords (Fin d) n n K X ∈ (adjFactorSwapPresentation d n K i).dom ↔
       CanAdjFactorSwap i X := by
@@ -318,8 +332,8 @@ private theorem eval_adjFactorSwapPresentation_corr (i : Fin (d - 1)) {X : Fin d
       (sylvesterSol (X (strandSucc i)) (X (strand i)))⁻¹ a b :=
   congrFun (congrFun (adjFactorSwapPresentation_corr_matrix i h) a) b
 
-/-- On `CanAdjFactorSwap i X`, evaluating `adjFactorSwapPresentation i` agrees with
-`adjFactorSwap i X`. -/
+/-- On {lean}`CanAdjFactorSwap i X`, evaluating {lean}`adjFactorSwapPresentation i` agrees with
+{lean}`adjFactorSwap i X`. -/
 theorem eval_adjFactorSwapPresentation (i : Fin (d - 1)) {X : Fin d → Matrix n n K}
     (h : CanAdjFactorSwap i X) :
     (adjFactorSwapPresentation d n K i).eval (matrixTupleCoords (Fin d) n n K X) =

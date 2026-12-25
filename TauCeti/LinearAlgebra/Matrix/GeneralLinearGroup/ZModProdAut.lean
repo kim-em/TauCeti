@@ -8,43 +8,54 @@ module
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.LinearAlgebra.Basis.Fin
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL₂(ℤ/Nℤ)` is the automorphism group of `(ℤ/Nℤ)²`
+# $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` is the automorphism group of
+$`(\mathbb{Z}/N\mathbb{Z})^2`
 
-Every additive map between `ℤ/Nℤ`-modules is `ℤ/Nℤ`-linear (`ZMod.map_smul`), so the group
-automorphisms of `(ℤ/Nℤ)²` are its linear automorphisms, and those are the invertible `2 × 2`
-matrices over `ℤ/Nℤ` in the standard basis (`Module.Basis.toGL`). The group `(ℤ/Nℤ)²` is written
-multiplicatively, as `Multiplicative (ZMod N × ZMod N)`, as for the homomorphisms out of it in
-`TauCeti.zmodProdMonoidHomEquiv`.
+Every additive map between $`\mathbb{Z}/N\mathbb{Z}`-modules is $`\mathbb{Z}/N\mathbb{Z}`-linear
+({name}`ZMod.map_smul`), so the group automorphisms of $`(\mathbb{Z}/N\mathbb{Z})^2` are its linear
+automorphisms, and those are the invertible $`2 \times 2` matrices over $`\mathbb{Z}/N\mathbb{Z}` in
+the standard basis ({name}`Module.Basis.toGL`). The group $`(\mathbb{Z}/N\mathbb{Z})^2` is written
+multiplicatively, as {forward_lean}`Multiplicative (ZMod N × ZMod N)`, as for the homomorphisms out
+of it in {name (scope := "TauCeti.Data.ZMod.MonoidHomEquiv")}`TauCeti.zmodProdMonoidHomEquiv`.
 
-A matrix `g = !![a, b; c, d]` acts on column vectors, `(x, y) ↦ (a x + b y, c x + d y)`
-(`TauCeti.zmodProdMulAutEquiv_apply`). Precomposing a homomorphism `φ : (ℤ/Nℤ)² →* G` with this
-automorphism replaces the pair `(P, Q) = (φ (1, 0), φ (0, 1))` by `(aP + cQ, bP + dQ)`: it is the
-right action of `g` on the row vector `(P, Q)`, the convention used by Katz and Mazur for level
-structures on elliptic curves. The actions of `GL₂(ℤ/Nℤ)` on full level structures
-(`TauCeti.AlgebraicGeometry.ModuliProblem.gammaNaiveAction`,
-`TauCeti.AlgebraicGeometry.ModuliProblem.gammaAction`) are instead the adjugate right action: they
-precompose with the automorphism of the adjugate transpose `adj(g)ᵀ`
-(`Matrix.GeneralLinearGroup.adjugateTranspose`), sending the column frame `(P, Q)ᵀ` to
-`adj(g) (P, Q)ᵀ = (dP - bQ, -cP + aQ)ᵀ`; in the source coordinates `(A, B) = (Q, -P)` this is the
-row action `(A, B) g = (aA + cB, bA + dB)` above.
+A matrix {forward_lean}`g = !![a, b; c, d]` acts on column vectors,
+$`(x, y) \mapsto (a x + b y, c x + d y)` ({forward}`TauCeti.zmodProdMulAutEquiv_apply`).
+Precomposing a monoid homomorphism $`\varphi : (\mathbb{Z}/N\mathbb{Z})^2 \to G` with this
+automorphism replaces the pair
+$`(P, Q) = (\varphi (1, 0), \varphi (0, 1))` by $`(aP + cQ, bP + dQ)`: it is the right action of
+$`g` on the row vector $`(P, Q)`, the convention used by Katz and Mazur for level structures on
+elliptic curves. The actions of $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` on full level
+structures
+({name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.NaiveLevel")}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaNaiveAction`,
+{name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.FullLevel")}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaAction`)
+are instead the adjugate right action: they precompose with the automorphism of the adjugate
+transpose $`\operatorname{adj}(g)^T`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate")}`Matrix.GeneralLinearGroup.adjugateTranspose`),
+sending the column frame $`(P, Q)^T` to $`\operatorname{adj}(g) (P, Q)^T = (dP - bQ, -cP + aQ)^T`;
+in the source coordinates $`(A, B) = (Q, -P)` this is the row action
+$`(A, B) g = (aA + cB, bA + dB)` above.
 
 ## Main definitions
 
-* `TauCeti.zmodProdMulAutEquiv N`: the group isomorphism `GL₂(ℤ/Nℤ) ≃* Aut((ℤ/Nℤ)²)`.
+* {forward_lean}`TauCeti.zmodProdMulAutEquiv N`: the group isomorphism
+  $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z}) \simeq_{*} \operatorname{Aut}((\mathbb{Z}/N\mathbb{Z})^2)`.
 
 ## Main results
 
-* `TauCeti.zmodProdMulAutEquiv_apply`: the automorphism of a matrix is multiplication of column
-  vectors by it.
-* `TauCeti.coe_zmodProdMulAutEquiv_symm_apply`: the matrix of an automorphism `σ` has columns
-  `σ (1, 0)` and `σ (0, 1)`.
+* {forward}`TauCeti.zmodProdMulAutEquiv_apply`: the automorphism of a matrix is multiplication of
+  column vectors by it.
+* {forward}`TauCeti.coe_zmodProdMulAutEquiv_symm_apply`: the matrix of an automorphism $`\sigma` has
+  columns $`\sigma (1, 0)` and $`\sigma (0, 1)`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §3.1 and §7.1, for the action of
-  `GL₂(ℤ/Nℤ)` on level structures.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §3.1 and §7.1, for the action of
+  $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` on level structures.
 -/
 
 public section
@@ -55,10 +66,11 @@ namespace TauCeti
 
 variable (N : ℕ)
 
-/-- **`GL₂(ℤ/Nℤ)` is the automorphism group of `(ℤ/Nℤ)²`.** An invertible matrix acts on
-`(ℤ/Nℤ)²` by multiplication of column vectors (`zmodProdMulAutEquiv_apply`), and every group
-automorphism of `(ℤ/Nℤ)²` arises from a unique invertible matrix, whose columns are the images of
-`(1, 0)` and `(0, 1)` (`coe_zmodProdMulAutEquiv_symm_apply`). -/
+/-- *$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` is the automorphism group of
+$`(\mathbb{Z}/N\mathbb{Z})^2`.* An invertible matrix acts on $`(\mathbb{Z}/N\mathbb{Z})^2` by
+multiplication of column vectors ({forward}`zmodProdMulAutEquiv_apply`), and every group
+automorphism of $`(\mathbb{Z}/N\mathbb{Z})^2` arises from a unique invertible matrix, whose columns
+are the images of $`(1, 0)` and $`(0, 1)` ({forward}`coe_zmodProdMulAutEquiv_symm_apply`). -/
 noncomputable def zmodProdMulAutEquiv :
     GL (Fin 2) (ZMod N) ≃* MulAut (Multiplicative (ZMod N × ZMod N)) where
   toFun g := AddEquiv.toMultiplicative ((Module.Basis.finTwoProd (ZMod N)).toGL.symm g).toAddEquiv
@@ -71,16 +83,17 @@ noncomputable def zmodProdMulAutEquiv :
 
 variable {N}
 
-/-- The automorphism of `(ℤ/Nℤ)²` of an invertible matrix `g` is multiplication of column vectors
-by `g`: it sends `(x, y)` to `(g₀₀ x + g₀₁ y, g₁₀ x + g₁₁ y)`. -/
+/-- The automorphism of $`(\mathbb{Z}/N\mathbb{Z})^2` of an invertible matrix {lean}`g` is
+multiplication of column vectors by {lean}`g`: it sends $`(x, y)` to
+$`(g_{00} x + g_{01} y, g_{10} x + g_{11} y)`. -/
 @[simp]
 theorem zmodProdMulAutEquiv_apply (g : GL (Fin 2) (ZMod N)) (x y : ZMod N) :
     zmodProdMulAutEquiv N g (.ofAdd (x, y)) =
       .ofAdd (g 0 0 * x + g 0 1 * y, g 1 0 * x + g 1 1 * y) := by
   simp [zmodProdMulAutEquiv]
 
-/-- The matrix of an automorphism `σ` of `(ℤ/Nℤ)²` has columns the images `σ (1, 0)` and
-`σ (0, 1)` of the standard basis vectors. -/
+/-- The matrix of an automorphism {lean}`σ` of $`(\mathbb{Z}/N\mathbb{Z})^2` has columns the images
+{lean}`σ (1, 0)` and {lean}`σ (0, 1)` of the standard basis vectors. -/
 @[simp]
 theorem coe_zmodProdMulAutEquiv_symm_apply (σ : MulAut (Multiplicative (ZMod N × ZMod N))) :
     ((zmodProdMulAutEquiv N).symm σ : Matrix (Fin 2) (Fin 2) (ZMod N)) =

@@ -16,91 +16,112 @@ import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positions of a smaller unitary group in a larger one
 
-Let `K` be a field with an involution `star`, and let `J` and `J'` be invertible Hermitian Gram
-matrices on `n` and on `m`, for the forms `⟨x, y⟩_J = star x ⬝ᵥ J *ᵥ y` of
-`Matrix.unitaryGroupOf`. A **position** of `U(J')` in `U(J)` with `d + 1` vectors
-(`TauCeti.IsUnitaryPosition J J' d v i₀`) consists of a matrix `v : Matrix n (Fin (d + 1)) K` with
-independent columns `v₁, …, v_{d+1}`, whose products for `J` all vanish except that
-`⟨v_{d+1}, v_{d+1}⟩_J = ±1`, and of a matrix `i₀ : Matrix n m K` that is an isometry from the form
-of `J'` into the orthogonal complement of the `v_j`; the ranks satisfy `#n = #m + 2 d + 1`.
+Let $`K` be a field with an involution {name}`star`, and let $`J` and $`J'` be invertible Hermitian
+Gram matrices on $`n` and on $`m`, for the forms
+$`\langle x, y\rangle_J = \operatorname{star}(x) \cdot (J y)` of {name}`Matrix.unitaryGroupOf`. A
+*position* of $`U(J')` in $`U(J)` with $`d + 1` vectors ({forward}`TauCeti.IsUnitaryPosition` J J' d
+v i₀) consists of a matrix $`v` of type $`\operatorname{Matrix}(n, \operatorname{Fin}(d + 1), K)`
+with independent columns $`v_1, \ldots, v_{d+1}`, whose products for $`J` all vanish except that
+$`\langle v_{d+1}, v_{d+1}\rangle_J = \pm1`, and of a matrix $`i_0` of type
+$`\operatorname{Matrix}(n, m, K)` that is an isometry from the form of $`J'` into the orthogonal
+complement of the $`v_j`; the ranks satisfy $`\#n = \#m + 2 d + 1`.
 
-A matrix `Y` **lowers the flag** of the `v_j` with sum `σ` (`TauCeti.LowersFlag v Y σ`) if it maps
-the right span of `v₁, …, v_j` into the right span of `v₁, …, v_{j-1}` for `j ≤ d + 1`, and `σ` is
-the sum of the right coefficients of `v_j` in `Y v_{j+1}`. It **induces** `Y'` on the image of `i₀`
-(`TauCeti.InducesModFlag v i₀ Y Y'`) if `Y i₀ = i₀ Y'` modulo the right span of `v₁, …, v_d`.
+A matrix $`Y` *lowers the flag* of the $`v_j` with sum $`\sigma` ({forward}`TauCeti.LowersFlag` v Y
+σ) if it maps the right span of $`v_1, \ldots, v_j` into the right span of $`v_1, \ldots, v_{j-1}`
+for $`j \le d + 1`, and $`\sigma` is the sum of the right coefficients of $`v_j` in $`Y v_{j+1}`. It
+*induces* $`Y'` on the image of $`i_0` ({forward}`TauCeti.InducesModFlag` v i₀ Y Y') if
+$`Y i_0 = i_0 Y'` modulo the right span of $`v_1, \ldots, v_d`.
 
-The position is **stationary** for weights `μ` on `n` and `μ'` on `m` and maps `ι : X → n`,
-`ι' : X → m` of a common index set (`TauCeti.IsStationaryPosition`) if `μ v_j = v_{j+1}` for
-`j ≤ d`, the compression `i₀† μ i₀` is `μ'` (with `i₀† = Matrix.formAdjoint J' J i₀` the adjoint for
-the two forms), and `i₀` is the identity on the coordinates `X`.
+The position is *stationary* for weights $`\mu` on $`n` and $`\mu'` on $`m` and maps
+$`\iota : X \to n`, $`\iota' : X \to m` of a common index set
+({forward}`TauCeti.IsStationaryPosition`) if $`\mu v_j = v_{j+1}` for $`j \le d`, the compression
+$`i_0^\dagger \mu i_0` is $`\mu'` (with $`i_0^\dagger`, given by {name}`Matrix.formAdjoint` applied
+to $`J'`, $`J` and $`i_0` the adjoint for the two forms), and $`i_0` is the identity on the
+coordinates $`X`.
 
-The two trace identities: if `Y` and its form adjoint `Y†` lower the flag, with sums `σ` and `σ'`,
-and `Y` induces `Y'`, then `tr Y = tr Y'` (`TauCeti.IsUnitaryPosition.trace_eq`), and in a
-stationary position with `J`-self-adjoint `μ` moreover
-`tr (μ Y) - tr (μ' Y') = σ + star σ'` (`TauCeti.IsStationaryPosition.trace_mul_sub_trace_mul_eq`).
-The proof splits `μ` into its part `μ₁` on the span `A` of `v₁, …, v_d`, the adjoint of `μ₁` and a
-self-adjoint rest that vanishes on `A` and whose image is orthogonal to `A`; the orthogonal
-complement of `A` is spanned by the image of `i₀` and the `v_j`, by a dimension count.
+The two trace identities: if $`Y` and its form adjoint $`Y^\dagger` lower the flag, with sums
+$`\sigma` and $`\sigma'`, and $`Y` induces $`Y'`, then $`\operatorname{tr} Y = \operatorname{tr} Y'`
+({forward}`TauCeti.IsUnitaryPosition.trace_eq`), and in a stationary position with $`J`-self-adjoint
+$`\mu` moreover $`tr(\mu(Y)) - tr(\mu'(Y')) = \sigma + \operatorname{star}(\sigma')`
+({forward}`TauCeti.IsStationaryPosition.trace_mul_sub_trace_mul_eq`). The proof splits $`\mu` into
+its part $`\mu_1` on the span $`A` of $`v_1, \ldots, v_d`, the adjoint of $`\mu_1` and a
+self-adjoint rest that vanishes on $`A` and whose image is orthogonal to $`A`; the orthogonal
+complement of $`A` is spanned by the image of $`i_0` and the $`v_j`, by a dimension count.
 
-For the unitary groups `U(ε)` and `U(η)` of diagonal matrices of signs and the diagonal matrices
-of the weights of the lowest `K`-types of two discrete series, these are the positions in which
-the two phases of the coefficients agree on the group of the position, used for the periods of
-discrete series coefficients with a large gap.
+For the unitary groups $`U(\varepsilon)` and $`U(\eta)` of diagonal matrices of signs and the
+diagonal matrices of the weights of the lowest $`K`-types of two discrete series, these are the
+positions in which the two phases of the coefficients agree on the group of the position, used for
+the periods of discrete series coefficients with a large gap.
 
 ## Main definitions
 
-* `TauCeti.IsUnitaryPosition J J' d v i₀`: a position of `U(J')` in `U(J)` with `d + 1` vectors.
-* `TauCeti.LowersFlag v Y σ`: `Y` lowers the flag of the columns of `v`, with sum `σ`.
-* `TauCeti.InducesModFlag v i₀ Y Y'`: `Y` acts by `Y'` on the image of `i₀`, modulo `v₁, …, v_d`.
-* `TauCeti.IsStationaryPosition J J' μ μ' ι ι' d v i₀`: a stationary position.
+* {forward}`TauCeti.IsUnitaryPosition` J J' d v i₀: a position of $`U(J')` in $`U(J)` with $`d + 1`
+  vectors.
+* {forward}`TauCeti.LowersFlag` v Y σ: $`Y` lowers the flag of the columns of $`v`, with sum
+  $`\sigma`.
+* {forward}`TauCeti.InducesModFlag` v i₀ Y Y': $`Y` acts by $`Y'` on the image of $`i_0`, modulo
+  $`v_1, \ldots, v_d`.
+* {forward}`TauCeti.IsStationaryPosition` J J' μ μ' ι ι' d v i₀: a stationary position.
 
 ## Main results
 
-* `TauCeti.IsUnitaryPosition.gram_fromCols`: for Hermitian `J`, the framing matrix `[i₀ v]`
-  pulls `J` back to `fromBlocks J' 0 0 (vᴴ J v)`.
-* `TauCeti.IsUnitaryPosition.gram_eq_single`: the Gram matrix `vᴴ J v` has the single nonzero
-  entry `⟨v_{d+1}, v_{d+1}⟩_J`.
-* `TauCeti.IsUnitaryPosition.mul_left`: an injective matrix pulling a form `J₁` back to `J`
-  transports a position in `U(J)` to a position in `U(J₁)`.
-* `TauCeti.IsUnitaryPosition.exists_eq_mul_of_orthogonal`: a matrix whose columns are orthogonal
-  to `v₁, …, v_d` factors through the columns of `i₀` and `v`.
-* `TauCeti.LowersFlag.sum_eq_of_linearIndependent`: the sum `σ` is determined by `Y`.
-* `TauCeti.LowersFlag.conj_of_mul`, `TauCeti.InducesModFlag.conj_of_mul`: both properties pull
-  back along an invertible change of coordinates `x`, from `x v` and `x i₀` to `v` and `i₀`.
-* `TauCeti.IsUnitaryPosition.trace_eq`: `tr Y = tr Y'`.
-* `TauCeti.IsStationaryPosition.trace_mul_sub_trace_mul_eq`: `tr (μ Y) - tr (μ' Y') = σ + star σ'`.
-* `TauCeti.IsStationaryPosition.pow_mulVec_col_zero`: `μ ^ a v₁ = v_{a+1}`.
-* `TauCeti.IsStationaryPosition.star_dotProduct_pow_mulVec`: for `a + b ≤ 2 d`, the product of
-  `μ ^ a v₁` and `μ ^ b v₁` is `⟨v_{d+1}, v_{d+1}⟩_J` if `a + b = 2 d` and `0` otherwise.
+* {forward}`TauCeti.IsUnitaryPosition.gram_fromCols`: for Hermitian $`J`, the framing matrix
+  $`[i_0 v]` pulls $`J` back to $`\operatorname{fromBlocks}(J', 0, 0, v^H J v)`.
+* {forward}`TauCeti.IsUnitaryPosition.gram_eq_single`: the Gram matrix $`v^H J v` has the single
+  nonzero entry $`\langle v_{d+1}, v_{d+1}\rangle_J`.
+* {forward}`TauCeti.IsUnitaryPosition.mul_left`: an injective matrix pulling a form $`J_1` back to
+  $`J` transports a position in $`U(J)` to a position in $`U(J_1)`.
+* {forward}`TauCeti.IsUnitaryPosition.exists_eq_mul_of_orthogonal`: a matrix whose columns are
+  orthogonal to $`v_1, \ldots, v_d` factors through the columns of $`i_0` and $`v`.
+* {forward}`TauCeti.LowersFlag.sum_eq_of_linearIndependent`: the sum $`\sigma` is determined by
+  $`Y`.
+* {forward}`TauCeti.LowersFlag.conj_of_mul`, {forward}`TauCeti.InducesModFlag.conj_of_mul`: both
+  properties pull back along an invertible change of coordinates $`x`, from $`x v` and $`x i_0` to
+  $`v` and $`i_0`.
+* {forward}`TauCeti.IsUnitaryPosition.trace_eq`: $`\operatorname{tr} Y = \operatorname{tr} Y'`.
+* {forward}`TauCeti.IsStationaryPosition.trace_mul_sub_trace_mul_eq`:
+  $`tr(\mu(Y)) - tr(\mu'(Y')) = \sigma + \operatorname{star}(\sigma')`.
+* {forward}`TauCeti.IsStationaryPosition.pow_mulVec_col_zero`: $`\mu^a v_1 = v_{a+1}`.
+* {forward}`TauCeti.IsStationaryPosition.star_dotProduct_pow_mulVec`: for $`a + b \le 2 d`, the
+  product of $`\mu^a v_1` and $`\mu^b v_1` is $`\langle v_{d+1}, v_{d+1}\rangle_J` if $`a + b = 2 d`
+  and $`0` otherwise.
 
 ## References
 
-* H. He, *On the Gan–Gross–Prasad conjecture for `U(p, q)`*, Invent. Math. 209 (2017), 837–884.
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
+* H. He, _On the Gan–Gross–Prasad conjecture for $`U(p, q)`_, Invent. Math. 209 (2017), 837–884.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
   (Apache 2.0): the definitions, the trace identities and their proofs are adapted from
-  `New.DiscreteSeries.IsPosition`, `New.DiscreteSeries.LowersFlag`, `New.DiscreteSeries.InducesOn`,
-  `New.DiscreteSeries.IsStationary`, `New.DiscreteSeries.IsPosition.trace_eq`,
-  `New.DiscreteSeries.IsStationary.phase_eq` and
-  `New.DiscreteSeries.IsStationary.trace_eq_and_phase_eq`, with the factorization
-  `New.DiscreteSeries.IsPosition.exists_eq_of_orthogonal`, the trace decomposition steps
-  `New.DiscreteSeries.IsPosition.trace_mul_eq_of_mul_initCols_eq_zero` and
-  `New.DiscreteSeries.IsPosition.trace_mul_eq_trace_add_sum_of_inducesOn`, and the uniqueness of
-  the sum `New.DiscreteSeries.IsPosition.lowersFlag_unique`, with the form adjoint `i₀†` and `Y†`
-  following `New.DiscreteSeries.formAdjoint`, and the lemmas about the vectors `v_j` from
-  `New.DiscreteSeries.IsStationary.pow_mulVec_col_zero` and
-  `New.DiscreteSeries.IsStationary.gram_pow_mulVec`, all in
-  `src/New/Appendix/DiscreteSeries/Positions.lean`, and the Gram identity of the framing matrix
-  from `New.DiscreteSeries.IsPosition.gram_fromCols` in
-  `src/New/Appendix/DiscreteSeries/PositionGroup.lean`; they are stated here for arbitrary
-  invertible Hermitian Gram matrices and weights. `TauCeti.IsUnitaryPosition.gram_eq_single`
-  follows the steps `h_entry` and `h_frame` of
-  `New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le` in
-  `src/New/Spanning/Bessel/LargeFunction.lean`.
+  New.DiscreteSeries.IsPosition, New.DiscreteSeries.LowersFlag, New.DiscreteSeries.InducesOn,
+  New.DiscreteSeries.IsStationary, the source's trace identity for positions, the source's phase
+  identity for stationary positions and
+  [New.DiscreteSeries.IsStationary.trace\_eq\_and\_phase\_eq][Positions-476], with the
+  factorization [New.DiscreteSeries.IsPosition.exists\_eq\_of\_orthogonal][Positions-209], the
+  trace decomposition steps the source's trace lemma for matrices vanishing on the initial columns
+  and the source's trace lemma for induced maps, and the uniqueness of the sum the source's
+  uniqueness lemma for flag lowering, with the form adjoint $`i_0^\dagger` and $`Y^\dagger`
+  following New.DiscreteSeries.formAdjoint, and the lemmas about the vectors $`v_j` from the
+  source's lemma on powers of the weight applied to the first column and the source's Gram lemma
+  for these powers, all in [src/New/Appendix/DiscreteSeries/Positions.lean][Positions], and the
+  Gram identity of the framing matrix from the source's corresponding Gram lemma in
+  [src/New/Appendix/DiscreteSeries/PositionGroup.lean][PositionGroup]; they are stated here for
+  arbitrary invertible Hermitian Gram matrices and weights.
+  {forward}`TauCeti.IsUnitaryPosition.gram_eq_single` follows the steps for the entry and for the
+  frame of the source's lemma on frame columns and Bessel length in
+  [src/New/Spanning/Bessel/LargeFunction.lean][LargeFunction].
+
+[Positions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Positions.lean
+[PositionGroup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+[Positions-476]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Positions.lean#L476
+[Positions-209]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Positions.lean#L209
 -/
 
 public section
@@ -113,36 +134,37 @@ section Semiring
 
 variable {R : Type*} [Semiring R] {n m : Type*} [Fintype n] [Fintype m] {d : ℕ}
 
-/-- The matrix `Y` **lowers the flag** of the columns `v₁, …, v_{d+1}` of `v` with sum `σ`: there
-is a strictly upper triangular `N` with `Y v_{b+1} = ∑_{a < b} v_{a+1} N_{ab}`, so that `Y` maps
-the right span of `v₁, …, v_j` into the right span of `v₁, …, v_{j-1}`, and `σ` is the sum of the
-right coefficients `N_{a,a+1}` of `v_{a+1}` in `Y v_{a+2}`. -/
+/-- The matrix {lean}`Y` *lowers the flag* of the columns $`v_1, \ldots, v_{d+1}` of {lean}`v` with
+sum {lean}`σ`: there is a strictly upper triangular $`N` with
+$`Y v_{b+1} = \sum_{a < b} v_{a+1} N_{ab}`, so that {lean}`Y` maps the right span of
+$`v_1, \ldots, v_j` into the right span of $`v_1, \ldots, v_{j-1}`, and {lean}`σ` is the sum of the
+right coefficients $`N_{a,a+1}` of $`v_{a+1}` in $`Y v_{a+2}`. -/
 def LowersFlag (v : Matrix n (Fin (d + 1)) R) (Y : Matrix n n R) (σ : R) : Prop :=
   ∃ N : Matrix (Fin d) (Fin (d + 1)) R, (∀ a b, b.val ≤ a.val → N a b = 0) ∧
     Y * v = v.submatrix id Fin.castSucc * N ∧ ∑ a : Fin d, N a a.succ = σ
 
-/-- Unfolding `LowersFlag`. -/
+/-- Unfolding {name}`LowersFlag`. -/
 theorem lowersFlag_iff {v : Matrix n (Fin (d + 1)) R} {Y : Matrix n n R} {σ : R} :
     LowersFlag v Y σ ↔ ∃ N : Matrix (Fin d) (Fin (d + 1)) R, (∀ a b, b.val ≤ a.val → N a b = 0) ∧
       Y * v = v.submatrix id Fin.castSucc * N ∧ ∑ a : Fin d, N a a.succ = σ :=
   Iff.rfl
 
-/-- The matrix `Y` **induces** `Y'` on the image of `i₀`: `Y i₀ = i₀ Y'` modulo the right span of
-the first `d` columns `v₁, …, v_d` of `v`. -/
+/-- The matrix {lean}`Y` *induces* {lean}`Y'` on the image of {lean}`i₀`: $`Y i_0 = i_0 Y'` modulo
+the right span of the first {lean}`d` columns $`v_1, \ldots, v_d` of {lean}`v`. -/
 def InducesModFlag (v : Matrix n (Fin (d + 1)) R) (i₀ : Matrix n m R) (Y : Matrix n n R)
     (Y' : Matrix m m R) : Prop :=
   ∃ C : Matrix (Fin d) m R, Y * i₀ = i₀ * Y' + v.submatrix id Fin.castSucc * C
 
-/-- Unfolding `InducesModFlag`. -/
+/-- Unfolding {name}`InducesModFlag`. -/
 theorem inducesModFlag_iff {v : Matrix n (Fin (d + 1)) R} {i₀ : Matrix n m R} {Y : Matrix n n R}
     {Y' : Matrix m m R} :
     InducesModFlag v i₀ Y Y' ↔ ∃ C : Matrix (Fin d) m R,
       Y * i₀ = i₀ * Y' + v.submatrix id Fin.castSucc * C :=
   Iff.rfl
 
-/-- **Flag lowering pulls back along a change of coordinates**: if `x' x = 1` and `Y` lowers the
-flag of the columns of the matrix `x v`, then `x' Y x` lowers the flag of the columns of `v`,
-with the same sum. -/
+/-- *Flag lowering pulls back along a change of coordinates*: if {lean}`x' * x = 1` and {lean}`Y`
+lowers the flag of the columns of the matrix $`x v`, then {lean}`x' * Y * x` lowers the flag of the
+columns of {lean}`v`, with the same sum. -/
 theorem LowersFlag.conj_of_mul [DecidableEq n] {x x' : Matrix n n R} (hx : x' * x = 1)
     {v : Matrix n (Fin (d + 1)) R} {Y : Matrix n n R} {σ : R} (h : LowersFlag (x * v) Y σ) :
     LowersFlag v (x' * Y * x) σ := by
@@ -151,9 +173,9 @@ theorem LowersFlag.conj_of_mul [DecidableEq n] {x x' : Matrix n n R} (hx : x' * 
   rw [Matrix.mul_assoc, Matrix.mul_assoc, hY, ← Matrix.mul_submatrix_id_left, ← Matrix.mul_assoc,
     ← Matrix.mul_assoc, hx, Matrix.one_mul]
 
-/-- **Inducing pulls back along a change of coordinates**: if `x' x = 1` and `Y` induces `Y'` on
-the image of `x i₀` modulo the flag of `x v`, then `x' Y x` induces `Y'` on the image of `i₀`
-modulo the flag of `v`. -/
+/-- *Inducing pulls back along a change of coordinates*: if {lean}`x' * x = 1` and {lean}`Y` induces
+{lean}`Y'` on the image of $`x i_0` modulo the flag of $`x v`, then {lean}`x' * Y * x` induces
+{lean}`Y'` on the image of {lean}`i₀` modulo the flag of {lean}`v`. -/
 theorem InducesModFlag.conj_of_mul [DecidableEq n] {x x' : Matrix n n R} (hx : x' * x = 1)
     {v : Matrix n (Fin (d + 1)) R} {i₀ : Matrix n m R} {Y : Matrix n n R} {Y' : Matrix m m R}
     (h : InducesModFlag (x * v) (x * i₀) Y Y') : InducesModFlag v i₀ (x' * Y * x) Y' := by
@@ -166,8 +188,8 @@ end Semiring
 
 variable {K : Type*} [Field K] {n m X : Type*} [Fintype n] [Fintype m] {d : ℕ}
 
-/-- **The sum of a flag-lowering matrix is unique**: if the vectors `v_j` are independent and `Y`
-lowers their flag with the sums `σ` and `σ'`, then `σ = σ'`. -/
+/-- *The sum of a flag-lowering matrix is unique*: if the vectors $`v_j` are independent and
+{lean}`Y` lowers their flag with the sums {lean}`σ` and {lean}`σ'`, then $`\sigma = \sigma'`. -/
 theorem LowersFlag.sum_eq_of_linearIndependent {v : Matrix n (Fin (d + 1)) K} {Y : Matrix n n K}
     {σ σ' : K} (hv : LinearIndependent K v.col) (hσ : LowersFlag v Y σ)
     (hσ' : LowersFlag v Y σ') : σ = σ' := by
@@ -179,31 +201,33 @@ theorem LowersFlag.sum_eq_of_linearIndependent {v : Matrix n (Fin (d + 1)) K} {Y
 
 variable [StarRing K]
 
-/-- If `X` is `J`-orthogonal to all columns of `v`, it is `J`-orthogonal to `v₁, …, v_d`. -/
+/-- If {lean}`X` is {name}`J`-orthogonal to all columns of {lean}`v`, it is {name}`J`-orthogonal to
+$`v_1, \ldots, v_d`. -/
 theorem conjTranspose_submatrix_mul_mul_eq_zero {o : Type*} {J : Matrix n n K}
     {v : Matrix n (Fin (d + 1)) K} {X : Matrix n o K} (h : vᴴ * J * X = 0) :
     (v.submatrix id Fin.castSucc)ᴴ * J * X = 0 := by
   simpa only [conjTranspose_submatrix, submatrix_id_id, h, submatrix_zero, Pi.zero_apply]
     using submatrix_mul_mul_submatrix vᴴ J X Fin.castSucc id
 
-/-- A **position** of `U(J')` in `U(J)` with `d + 1` vectors: the columns `v₁, …, v_{d+1}` of `v`
-are independent, their products `⟨v_a, v_b⟩_J = (vᴴ J v)_{ab}` vanish except that
-`⟨v_{d+1}, v_{d+1}⟩_J = ±1`, and `i₀` is an isometry from the form of `J'` into their orthogonal
-complement for the form of `J`. The ranks satisfy `#n = #m + 2 d + 1`. -/
+/-- A *position* of $`U(J')` in $`U(J)` with $`d + 1` vectors: the columns $`v_1, \ldots, v_{d+1}`
+of {lean}`v` are independent, their products $`\langle v_a, v_b\rangle_J = (v^H J v)_{ab}` vanish
+except that $`\langle v_{d+1}, v_{d+1}\rangle_J = \pm1`, and {lean}`i₀` is an isometry from the form
+of {lean}`J'` into their orthogonal complement for the form of {name}`J`. The ranks satisfy
+$`\#n = \#m + 2 d + 1`. -/
 structure IsUnitaryPosition (J : Matrix n n K) (J' : Matrix m m K) (d : ℕ)
     (v : Matrix n (Fin (d + 1)) K) (i₀ : Matrix n m K) : Prop where
-  /-- The ranks differ by `2 d + 1`. -/
+  /-- The ranks differ by {lean}`2 * d + 1`. -/
   card_eq : Fintype.card n = Fintype.card m + 2 * d + 1
-  /-- The vectors `v₁, …, v_{d+1}` are independent. -/
+  /-- The vectors $`v_1, \ldots, v_{d+1}` are independent. -/
   linearIndependent : LinearIndependent K v.col
-  /-- The product of `v_a` and `v_b` vanishes unless `a = b = d + 1`. -/
+  /-- The product of $`v_a` and $`v_b` vanishes unless $`a = b = d + 1`. -/
   gram_eq_zero (a b : Fin (d + 1)) : a ≠ Fin.last d ∨ b ≠ Fin.last d → (vᴴ * J * v) a b = 0
-  /-- The product of `v_{d+1}` with itself is `±1`. -/
+  /-- The product of $`v_{d+1}` with itself is $`\pm1`. -/
   gram_last : (vᴴ * J * v) (Fin.last d) (Fin.last d) = 1 ∨
     (vᴴ * J * v) (Fin.last d) (Fin.last d) = -1
-  /-- The map `i₀` is an isometry from the form of `J'` to the form of `J`. -/
+  /-- The map {lean}`i₀` is an isometry from the form of {lean}`J'` to the form of {name}`J`. -/
   isometry : i₀ᴴ * J * i₀ = J'
-  /-- The image of `i₀` is orthogonal to `v₁, …, v_{d+1}`. -/
+  /-- The image of {lean}`i₀` is orthogonal to $`v_1, \ldots, v_{d+1}`. -/
   orthogonal : i₀ᴴ * J * v = 0
 
 namespace IsUnitaryPosition
@@ -211,29 +235,29 @@ namespace IsUnitaryPosition
 variable {J : Matrix n n K} {J' : Matrix m m K} {v : Matrix n (Fin (d + 1)) K}
   {i₀ : Matrix n m K}
 
-/-- The vectors `v_j` are orthogonal to the image of `i₀`. -/
+/-- The vectors $`v_j` are orthogonal to the image of {lean}`i₀`. -/
 theorem conjTranspose_mul_mul_eq_zero (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian) :
     vᴴ * J * i₀ = 0 :=
   hJ.conjTranspose_mul_mul_eq_zero_of_eq_zero hP.orthogonal
 
-/-- For a Hermitian form `J`, the framing matrix `fromCols i₀ v` pulls `J` back to
-`fromBlocks J' 0 0 (vᴴ * J * v)`. -/
+/-- For a Hermitian form {name}`J`, the framing matrix {lean}`fromCols i₀ v` pulls {name}`J` back to
+{lean}`fromBlocks J' 0 0 (vᴴ * J * v)`. -/
 theorem gram_fromCols (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian) :
     (fromCols i₀ v)ᴴ * J * fromCols i₀ v = fromBlocks J' 0 0 (vᴴ * J * v) := by
   rw [hJ.conjTranspose_fromCols_mul_mul_fromCols, hP.isometry, hP.orthogonal, conjTranspose_zero]
 
-/-- All the vectors `v_j` are orthogonal to the first `d` of them. -/
+/-- All the vectors $`v_j` are orthogonal to the first {lean}`d` of them. -/
 theorem conjTranspose_mul_mul_submatrix_eq_zero (hP : IsUnitaryPosition J J' d v i₀) :
     vᴴ * J * v.submatrix id Fin.castSucc = 0 :=
   Matrix.ext fun a b ↦ hP.gram_eq_zero a b.castSucc (Or.inr b.castSucc_ne_last)
 
-/-- The first `d` vectors `v₁, …, v_d` are orthogonal to all the `v_j`. -/
+/-- The first {lean}`d` vectors $`v_1, \ldots, v_d` are orthogonal to all the $`v_j`. -/
 theorem submatrix_conjTranspose_mul_mul_eq_zero (hP : IsUnitaryPosition J J' d v i₀) :
     (v.submatrix id Fin.castSucc)ᴴ * J * v = 0 :=
   Matrix.ext fun a b ↦ hP.gram_eq_zero a.castSucc b (Or.inl a.castSucc_ne_last)
 
-/-- The Gram matrix `vᴴ J v` of the vectors of a position has the single nonzero entry
-`⟨v_{d+1}, v_{d+1}⟩_J` in the last position. -/
+/-- The Gram matrix $`v^H J v` of the vectors of a position has the single nonzero entry
+$`\langle v_{d+1}, v_{d+1}\rangle_J` in the last position. -/
 theorem gram_eq_single (hP : IsUnitaryPosition J J' d v i₀) :
     vᴴ * J * v = single (Fin.last d) (Fin.last d) ((vᴴ * J * v) (Fin.last d) (Fin.last d)) := by
   ext a b
@@ -243,9 +267,9 @@ theorem gram_eq_single (hP : IsUnitaryPosition J J' d v i₀) :
   · rw [hP.gram_eq_zero a b (not_and_or.1 hab), single_apply_of_ne]
     tauto
 
-/-- **Transporting a position along a form-pullback.** If `p` has injective `mulVec` and pulls
-`J₁` back to `J` (`pᴴ * J₁ * p = J`), then `(p * v, p * i₀)` is a position of `U(J')` in
-`U(J₁)`. -/
+/-- *Transporting a position along a form-pullback.* If {lean}`p` has injective {name}`mulVec` and
+pulls {lean}`J₁` back to {name}`J` ({lean}`pᴴ * J₁ * p = J`), then $`(p \cdot v, p \cdot i_0)` is a
+position of $`U(J')` in $`U(J_1)`. -/
 theorem mul_left (hP : IsUnitaryPosition J J' d v i₀) {J₁ : Matrix n n K} {p : Matrix n n K}
     (hp_inj : Function.Injective p.mulVec) (hp : pᴴ * J₁ * p = J) :
     IsUnitaryPosition J₁ J' d (p * v) (p * i₀) where
@@ -263,27 +287,27 @@ theorem mul_left (hP : IsUnitaryPosition J J' d v i₀) {J₁ : Matrix n n K} {p
 
 variable [DecidableEq m]
 
-/-- The adjoint `i₀† = J'⁻¹ i₀ᴴ J` is a left inverse of the isometry `i₀`. -/
+/-- The adjoint $`i_0^\dagger = J'^{-1} i_0^H J` is a left inverse of the isometry {lean}`i₀`. -/
 theorem formAdjoint_mul_self (hP : IsUnitaryPosition J J' d v i₀) (hJ' : IsUnit J'.det) :
     formAdjoint J' J i₀ * i₀ = 1 := by
   rw [formAdjoint_def, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc i₀ᴴ, hP.isometry,
     nonsing_inv_mul _ hJ']
 
-/-- The adjoint `i₀†` vanishes on the vectors `v_j`. -/
+/-- The adjoint $`i_0^\dagger` vanishes on the vectors $`v_j`. -/
 theorem formAdjoint_mul_eq_zero (hP : IsUnitaryPosition J J' d v i₀) :
     formAdjoint J' J i₀ * v = 0 := by
   rw [formAdjoint_def, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc i₀ᴴ, hP.orthogonal,
     Matrix.mul_zero]
 
-/-- The adjoint `i₀†` vanishes on the first `d` vectors `v₁, …, v_d`. -/
+/-- The adjoint $`i_0^\dagger` vanishes on the first {lean}`d` vectors $`v_1, \ldots, v_d`. -/
 theorem formAdjoint_mul_submatrix_eq_zero (hP : IsUnitaryPosition J J' d v i₀) :
     formAdjoint J' J i₀ * v.submatrix id Fin.castSucc = 0 := by
   rw [← submatrix_id_id (formAdjoint J' J i₀), ← submatrix_mul _ _ _ _ _ Function.bijective_id,
     hP.formAdjoint_mul_eq_zero]
   simp
 
-/-- Some matrix `Z` gives the coordinates along the vectors `v_j` and vanishes on the image of
-`i₀`: `Z i₀ = 0` and `Z v = 1`. -/
+/-- Some matrix $`Z` gives the coordinates along the vectors $`v_j` and vanishes on the image of
+{lean}`i₀`: $`Z i_0 = 0` and $`Z v = 1`. -/
 theorem exists_mul_eq_zero_and_mul_eq_one (hP : IsUnitaryPosition J J' d v i₀)
     (hJ' : IsUnit J'.det) : ∃ Z : Matrix (Fin (d + 1)) n K, Z * i₀ = 0 ∧ Z * v = 1 := by
   obtain ⟨T, hT⟩ := exists_mul_eq_one_of_linearIndependent_col hP.linearIndependent
@@ -291,8 +315,8 @@ theorem exists_mul_eq_zero_and_mul_eq_one (hP : IsUnitaryPosition J J' d v i₀)
   · simp [Matrix.mul_assoc, Matrix.sub_mul, hP.formAdjoint_mul_self hJ']
   · simp [Matrix.mul_assoc, Matrix.sub_mul, hP.formAdjoint_mul_eq_zero, hT]
 
-/-- Some matrix `Z` gives the coordinates along the first `d` vectors `v₁, …, v_d` and vanishes
-on the image of `i₀`. -/
+/-- Some matrix $`Z` gives the coordinates along the first {lean}`d` vectors $`v_1, \ldots, v_d` and
+vanishes on the image of {lean}`i₀`. -/
 theorem exists_mul_eq_zero_and_mul_submatrix_eq_one (hP : IsUnitaryPosition J J' d v i₀)
     (hJ' : IsUnit J'.det) :
     ∃ Z : Matrix (Fin d) n K, Z * i₀ = 0 ∧ Z * v.submatrix id Fin.castSucc = 1 := by
@@ -300,8 +324,8 @@ theorem exists_mul_eq_zero_and_mul_submatrix_eq_one (hP : IsUnitaryPosition J J'
   exact ⟨Z.submatrix Fin.castSucc id, congrArg (·.submatrix Fin.castSucc id) hZ₀,
     submatrix_mul_submatrix_eq_one (Fin.castSucc_injective d) hZ₁⟩
 
-/-- The columns of `i₀` together with the vectors `v_j` are independent: `[i₀ v]` has a left
-inverse. -/
+/-- The columns of {lean}`i₀` together with the vectors $`v_j` are independent: $`[i_0 v]` has a
+left inverse. -/
 theorem exists_mul_fromCols_eq_one (hP : IsUnitaryPosition J J' d v i₀) (hJ' : IsUnit J'.det) :
     ∃ W : Matrix (m ⊕ Fin (d + 1)) n K, W * fromCols i₀ v = 1 := by
   obtain ⟨Z, hZ₀, hZ₁⟩ := hP.exists_mul_eq_zero_and_mul_eq_one hJ'
@@ -312,18 +336,19 @@ end IsUnitaryPosition
 
 variable [DecidableEq m] [DecidableEq n]
 
-/-- A **stationary position** for the weights `μ` on `n` and `μ'` on `m`, and the maps `ι : X → n`
-and `ι' : X → m` of a common set of coordinates: a position in which `μ v_j = v_{j+1}` for
-`j ≤ d`, the compression `i₀† μ i₀` of `μ` is `μ'`, and `i₀` is the identity on the coordinates
-`X`, sending the basis vector at `ι' x` to the basis vector at `ι x`. -/
+/-- A *stationary position* for the weights {lean}`μ` on {lean}`n` and {lean}`μ'` on {lean}`m`, and
+the maps $`\iota : X \to n` and $`\iota' : X \to m` of a common set of coordinates: a position in
+which $`\mu v_j = v_{j+1}` for $`j \le d`, the compression $`i_0^\dagger \mu i_0` of {lean}`μ` is
+{lean}`μ'`, and {lean}`i₀` is the identity on the coordinates {lean}`X`, sending the basis vector at
+$`\iota' x` to the basis vector at $`\iota x`. -/
 structure IsStationaryPosition (J : Matrix n n K) (J' : Matrix m m K) (μ : Matrix n n K)
     (μ' : Matrix m m K) (ι : X → n) (ι' : X → m) (d : ℕ) (v : Matrix n (Fin (d + 1)) K)
     (i₀ : Matrix n m K) : Prop extends IsUnitaryPosition J J' d v i₀ where
-  /-- `μ v_j = v_{j+1}` for `j ≤ d`. -/
+  /-- $`\mu v_j = v_{j+1}` for $`j \le d`. -/
   mul_submatrix_castSucc : μ * v.submatrix id Fin.castSucc = v.submatrix id Fin.succ
-  /-- `i₀† μ i₀ = μ'`. -/
+  /-- $`i_0^\dagger \mu i_0 = \mu'`. -/
   formAdjoint_mul_mul : formAdjoint J' J i₀ * μ * i₀ = μ'
-  /-- `i₀` sends the basis vector at `ι' x` to the basis vector at `ι x`. -/
+  /-- {lean}`i₀` sends the basis vector at {lean}`ι' x` to the basis vector at {lean}`ι x`. -/
   col_eq_single (x : X) : i₀.col (ι' x) = Pi.single (ι x) 1
 
 namespace IsUnitaryPosition
@@ -331,10 +356,10 @@ namespace IsUnitaryPosition
 variable {J : Matrix n n K} {J' : Matrix m m K} {v : Matrix n (Fin (d + 1)) K}
   {i₀ : Matrix n m K}
 
-/-- **The orthogonal complement of `v₁, …, v_d`.** If the columns of `M` are orthogonal to the
-first `d` vectors `v₁, …, v_d`, then they are linear combinations of the columns of `i₀` and of
-the vectors `v_j`: the span of these has dimension `#m + d + 1 = #n - d`, the dimension of the
-orthogonal complement. -/
+/-- *The orthogonal complement of $`v_1, \ldots, v_d`.* If the columns of {lean}`M` are orthogonal
+to the first {lean}`d` vectors $`v_1, \ldots, v_d`, then they are linear combinations of the columns
+of {lean}`i₀` and of the vectors $`v_j`: the span of these has dimension $`\#m + d + 1 = \#n - d`,
+the dimension of the orthogonal complement. -/
 theorem exists_eq_mul_of_orthogonal (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : IsUnit J'.det) {p : Type*} {M : Matrix n p K}
     (hM : (v.submatrix id Fin.castSucc)ᴴ * J * M = 0) :
@@ -370,9 +395,10 @@ theorem exists_eq_mul_of_orthogonal (hP : IsUnitaryPosition J J' d v i₀) (hJ :
   obtain ⟨T, hT⟩ := exists_mul_eq_of_range_le h_col
   exact ⟨T, hT.symm⟩
 
-/-- Let `Y` map the vectors `v_j` into the span of `v₁, …, v_d`, with matrix `N`, and induce `Y'`
-on the image of `i₀`. If `M` vanishes on `v₁, …, v_d` and its image is orthogonal to them, then
-`tr (M Y) = tr (i₀† M i₀ Y')`. -/
+/-- Let {lean}`Y` map the vectors $`v_j` into the span of $`v_1, \ldots, v_d`, with matrix
+{lean}`N`, and induce {lean}`Y'` on the image of {lean}`i₀`. If {lean}`M` vanishes on
+$`v_1, \ldots, v_d` and its image is orthogonal to them, then
+$`\operatorname{tr}(M Y) = \operatorname{tr}(i_0^\dagger M i_0 Y')`. -/
 theorem trace_mul_eq_of_mul_submatrix_eq_zero (hP : IsUnitaryPosition J J' d v i₀)
     (hJ : J.IsHermitian) (hJu : IsUnit J.det) (hJ' : IsUnit J'.det) {M Y : Matrix n n K}
     {Y' : Matrix m m K} {N : Matrix (Fin d) (Fin (d + 1)) K}
@@ -399,10 +425,12 @@ theorem trace_mul_eq_of_mul_submatrix_eq_zero (hP : IsUnitaryPosition J J' d v i
           ← fromRows_zero, fromCols_fromRows_eq_fromBlocks, trace_fromBlocks, trace_zero, add_zero]
     _ = (formAdjoint J' J i₀ * (fromCols i₀ v * T) * i₀ * Y').trace := by rw [hT_top]
 
-/-- **The trace of `μ Y`.** Let `μ` be self-adjoint for `J` and send each `v_j`, `j ≤ d`, to
-`v_{t j}`. Let `Y` and its adjoint `Y†` map the vectors `v_j` into the span of `v₁, …, v_d`, with
-the matrices `N` and `N'`, and let `Y` induce `Y'` on the image of `i₀`. Then
-`tr (μ Y) = tr (i₀† μ i₀ Y') + ∑ N_{a, t a} + star (∑ N'_{a, t a})`. -/
+/-- *The trace of $`\mu Y`.* Let {lean}`μ` be self-adjoint for {name}`J` and send each $`v_j`,
+$`j \le d`, to $`v_{t j}`. Let {lean}`Y` and its adjoint $`Y^\dagger` map the vectors $`v_j` into
+the span of $`v_1, \ldots, v_d`, with the matrices {lean}`N` and {lean}`N'`, and let {lean}`Y`
+induce {lean}`Y'` on the image of {lean}`i₀`. Then
+$`\operatorname{tr}(\mu Y) = \operatorname{tr}(i_0^\dagger \mu i_0 Y') + \sum_a N_{a, t(a)} + \operatorname{star}\left(\sum_a N'_{a, t(a)}\right)`.
+-/
 theorem trace_mul_eq_trace_add_sum (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : IsUnit J'.det) {μ Y : Matrix n n K} {Y' : Matrix m m K}
     {t : Fin d → Fin (d + 1)} {N N' : Matrix (Fin d) (Fin (d + 1)) K}
@@ -458,8 +486,9 @@ theorem trace_mul_eq_trace_add_sum (hP : IsUnitaryPosition J J' d v i₀) (hJ : 
     trace_sub]
   ring
 
-/-- **The two traces agree.** If `Y` and its adjoint `Y†` for the form of `J` lower the flag of
-the vectors `v_j`, and `Y` induces `Y'` on the image of `i₀`, then `tr Y = tr Y'`. -/
+/-- *The two traces agree.* If {lean}`Y` and its adjoint $`Y^\dagger` for the form of {name}`J`
+lower the flag of the vectors $`v_j`, and {lean}`Y` induces {lean}`Y'` on the image of {lean}`i₀`,
+then $`\operatorname{tr} Y = \operatorname{tr} Y'`. -/
 theorem trace_eq (hP : IsUnitaryPosition J J' d v i₀) (hJ : J.IsHermitian) (hJu : IsUnit J.det)
     (hJ' : IsUnit J'.det) {Y : Matrix n n K} {Y' : Matrix m m K} {σ σ' : K}
     (hY : LowersFlag v Y σ) (hY' : InducesModFlag v i₀ Y Y')
@@ -479,9 +508,10 @@ namespace IsStationaryPosition
 variable {J : Matrix n n K} {J' : Matrix m m K} {μ : Matrix n n K} {μ' : Matrix m m K}
   {ι : X → n} {ι' : X → m} {v : Matrix n (Fin (d + 1)) K} {i₀ : Matrix n m K}
 
-/-- **The phase identity.** In a stationary position with a `J`-self-adjoint weight `μ`, if `Y`
-and its adjoint `Y†` lower the flag of the vectors `v_j`, with sums `σ` and `σ'`, and `Y` induces
-`Y'` on the image of `i₀`, then `tr (μ Y) - tr (μ' Y') = σ + star σ'`. -/
+/-- *The phase identity.* In a stationary position with a {name}`J`-self-adjoint weight {lean}`μ`,
+if {lean}`Y` and its adjoint $`Y^\dagger` lower the flag of the vectors $`v_j`, with sums {lean}`σ`
+and {lean}`σ'`, and {lean}`Y` induces {lean}`Y'` on the image of {lean}`i₀`, then
+$`tr(\mu(Y)) - tr(\mu'(Y')) = \sigma + \operatorname{star}(\sigma')`. -/
 theorem trace_mul_sub_trace_mul_eq (hP : IsStationaryPosition J J' μ μ' ι ι' d v i₀)
     (hJ : J.IsHermitian) (hJu : IsUnit J.det) (hJ' : IsUnit J'.det) (hμ : formAdjoint J J μ = μ)
     {Y : Matrix n n K} {Y' : Matrix m m K} {σ σ' : K} (hY : LowersFlag v Y σ)
@@ -493,7 +523,7 @@ theorem trace_mul_sub_trace_mul_eq (hP : IsStationaryPosition J J' μ μ' ι ι'
     hP.formAdjoint_mul_mul]
   ring
 
-/-- In a stationary position, `μ ^ a v₁ = v_{a+1}` for `a ≤ d`. -/
+/-- In a stationary position, $`\mu^a v_1 = v_{a+1}` for $`a \le d`. -/
 theorem pow_mulVec_col_zero (hP : IsStationaryPosition J J' μ μ' ι ι' d v i₀) (a : Fin (d + 1)) :
     μ ^ a.val *ᵥ v.col 0 = v.col a := by
   induction a using Fin.induction with
@@ -503,8 +533,9 @@ theorem pow_mulVec_col_zero (hP : IsStationaryPosition J J' μ μ' ι ι' d v i�
     funext i
     simpa [col_apply, Matrix.mul_apply] using congrFun₂ hP.mul_submatrix_castSucc i a
 
-/-- In a stationary position with a `J`-self-adjoint weight `μ`, for `a + b ≤ 2 d` the product
-`⟨μ ^ a v₁, μ ^ b v₁⟩_J` is `⟨v_{d+1}, v_{d+1}⟩_J` if `a + b = 2 d` and `0` otherwise. -/
+/-- In a stationary position with a {name}`J`-self-adjoint weight {lean}`μ`, for $`a + b \le 2 d`
+the product $`\langle\mu^a v_1, \mu^b v_1\rangle_J` is $`\langle v_{d+1}, v_{d+1}\rangle_J` if
+$`a + b = 2 d` and $`0` otherwise. -/
 theorem star_dotProduct_pow_mulVec (hP : IsStationaryPosition J J' μ μ' ι ι' d v i₀)
     (hJu : IsUnit J.det) (hμ : formAdjoint J J μ = μ) {a b : ℕ} (hab : a + b ≤ 2 * d) :
     star (μ ^ a *ᵥ v.col 0) ⬝ᵥ J *ᵥ (μ ^ b *ᵥ v.col 0) =

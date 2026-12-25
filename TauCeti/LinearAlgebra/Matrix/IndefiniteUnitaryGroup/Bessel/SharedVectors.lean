@@ -8,41 +8,52 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Frame.Volume
 public import TauCeti.LinearAlgebra.Span.LeadingPairs
 import TauCeti.LinearAlgebra.Matrix.Determinant.SharedColumns
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume ratio of two Bessel frames modulo their shared vectors
 
-Let `J` be the split form of `r` hyperbolic planes, a positive part `X₀` indexed by `κ` and one
-vector `z` of norm `-1`, with frame `f = (e₀, …, e_{r-1}, z)`, and let `V₋` be the `-1`
-eigenspace of `J`. For `γ, y` in the unitary group of `J`, `besselFrameVolumeRatio γ y` is the
-ratio `ν_γ(y)` of the volumes of the projections of `γ f` and `f` to `y V₋`.
+Let $`J` be the split form of $`r` hyperbolic planes, a positive part $`X_0` indexed by $`\kappa`
+and one vector $`z` of norm $`-1`, with frame $`f = (e_0, \ldots, e_{r-1}, z)`, and let $`V_-` be
+the $`-1` eigenspace of $`J`. For $`\gamma, y` in the unitary group of $`J`,
+$`\operatorname{besselFrameVolumeRatio}(\gamma, y)` is the ratio $`\nu_{\gamma}(y)` of the volumes
+of the projections of $`\gamma f` and $`f` to $`y V_-`.
 
-If the flags of `f` and `γ f` share vectors from index `j` on, with one common pair of leading
-coefficients `c` and `1`, `c * star c = 1` (`TauCeti.BesselNormOnePairOccursFrom`), then `ν_γ(y)`
-can be computed on the subframe `e₀, …, e_{i-1}, z` for any `i ≤ r` with `min r j ≤ i`, in any
-family `ω` of vectors of `y V₋ ∩ I^⊥`, `I = A ∩ γ A`, `A` the span of the `e_a`, that pairs
-perfectly with the subframe (`TauCeti.IsBesselNegativeFrame.besselFrameVolumeRatio_eq`).
+If the flags of $`f` and $`\gamma f` share vectors from index $`j` on, with one common pair of
+leading coefficients $`c` and $`1`, {forward_lean}`c * star c = 1`
+({forward}`TauCeti.BesselNormOnePairOccursFrom`), then $`\nu_{\gamma}(y)` can be computed on the
+subframe $`e_0, \ldots, e_{i-1}, z` for any $`i \le r` with $`\min r j \le i`, in any family
+$`\omega` of vectors of $`y V_- \cap I^{\perp}`, $`I = A \cap \gamma A`, $`A` the span of the
+$`e_a`, that pairs perfectly with the subframe
+({forward}`TauCeti.IsBesselNegativeFrame.besselFrameVolumeRatio_eq`).
 
 ## Main definitions and results
 
-* `TauCeti.BesselNormOnePairOccursFrom`: norm-one pairs occur for `γ` from index `j`.
-* `TauCeti.BesselNormOnePairOccursFrom.exists_mulVec_eq`: the shared vectors as combinations of the
-  frame and of its image under `γ`.
-* `TauCeti.BesselNormOnePairOccursFrom.exists_mulVec_eq_of_notMem_range_besselSubframe`: the shared
-  vectors at the frame indices outside the subframe.
-* `TauCeti.IsBesselNegativeFrame`: the columns of `ω` lie in `y V₋`, are orthogonal to `A ∩ γ A`
-  and pair perfectly with the subframe.
-* `TauCeti.conjTranspose_mul_splitGram_mul_submatrix_besselFrame`: the products of `ω` with a frame
-  `g f` factor through the matrix `fᴴ (1 - J) y⁻¹ g f`.
-* `TauCeti.IsBesselNegativeFrame.besselFrameVolumeRatio_eq`: the volume ratio modulo the shared
-  vectors.
+* {forward}`TauCeti.BesselNormOnePairOccursFrom`: norm-one pairs occur for $`\gamma` from index
+  $`j`.
+* {forward}`TauCeti.BesselNormOnePairOccursFrom.exists_mulVec_eq`: the shared vectors as
+  combinations of the frame and of its image under $`\gamma`.
+* {forward}`TauCeti.BesselNormOnePairOccursFrom.exists_mulVec_eq_of_notMem_range_besselSubframe`:
+  the shared vectors at the frame indices outside the subframe.
+* {forward}`TauCeti.IsBesselNegativeFrame`: the columns of $`\omega` lie in $`y V_-`, are orthogonal
+  to $`A \cap \gamma A` and pair perfectly with the subframe.
+* {forward}`TauCeti.conjTranspose_mul_splitGram_mul_submatrix_besselFrame`: the products of
+  $`\omega` with a frame $`g f` factor through the matrix $`f^{\mathsf{H}} (1 - J) y^{-1} g f`.
+* {forward}`TauCeti.IsBesselNegativeFrame.besselFrameVolumeRatio_eq`: the volume ratio modulo the
+  shared vectors.
 
-Adapted from `New.PairOccursAt` and `New.NormOnePairOccursFrom`
-(`src/New/Spanning/Unfolding/Terms.lean`) and from `New.RealPlace.subframeIndex`,
-`New.RealPlace.IsNegativeBasis` and `New.RealPlace.IsNegativeBasis.volumeRatio_eq`
-(`src/New/Spanning/RemainingTerms/OneRealPlace.lean`) in
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, which descends from
-lsernau/grh-lean.
+Adapted from the source's predicate PairOccursAt and the source's predicate NormOnePairOccursFrom
+([src/New/Spanning/Unfolding/Terms.lean][Terms]) and from the source's subframe index function,
+the source's predicate IsNegativeBasis and the source's volume ratio lemma for negative bases
+([src/New/Spanning/RemainingTerms/OneRealPlace.lean][OneRealPlace]) in
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from lsernau/grh-lean.
+
+[Terms]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Spanning/Unfolding/Terms.lean
+[OneRealPlace]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Spanning/RemainingTerms/OneRealPlace.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -55,27 +66,29 @@ section Pairs
 
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [DecidableEq κ]
 
-/-- Norm-one pairs occur for `γ` from index `j`: for one `c` with `c * star c = 1` and every index
-`b ≥ j` of the frame `(e₀, …, e_{ϱ-1}, z)`, the flags of the frame and of its image under `γ`
-share a vector whose coefficients at `b` are `c` and `1` respectively. -/
+/-- Norm-one pairs occur for {lean}`γ` from index {lean}`j`: for one $`c` with
+{forward_lean}`c * star c = 1` and every index $`b \ge j` of the frame
+$`(e_0, \ldots, e_{\varrho-1}, z)`, the flags of the frame and of its image under {lean}`γ` share a
+vector whose coefficients at $`b` are $`c` and $`1` respectively. -/
 def BesselNormOnePairOccursFrom (j : ℕ) (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) :
     Prop :=
   ∃ c : R, c * star c = 1 ∧ ∀ b : Fin (ϱ + 1), j ≤ b →
     PairOccursInColumnsAt ((1 : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R).submatrix id
       besselFrame)ᵀ (γ.submatrix id besselFrame)ᵀ b c 1
 
-/-- Unfolds `BesselNormOnePairOccursFrom`: there is one `c` with `c * star c = 1` such that, for
-every index `b ≥ j` of the frame, a pair with leading coefficients `c` and `1` occurs at `b` in the
-columns of the frame and of its image under `γ`. -/
+/-- Unfolds {name}`BesselNormOnePairOccursFrom`: there is one $`c` with
+{forward_lean}`c * star c = 1` such that, for every index $`b \ge j` of the frame, a pair with
+leading coefficients $`c` and $`1` occurs at $`b` in the columns of the frame and of its image under
+{lean}`γ`. -/
 theorem besselNormOnePairOccursFrom_iff {j : ℕ}
     {γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R} :
     BesselNormOnePairOccursFrom j γ ↔ ∃ c : R, c * star c = 1 ∧ ∀ b : Fin (ϱ + 1), j ≤ b →
       PairOccursInColumnsAt ((1 : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R).submatrix id
         besselFrame)ᵀ (γ.submatrix id besselFrame)ᵀ b c 1 := .rfl
 
-/-- If norm-one pairs occur for `γ` from `j`, then for every index `b ≥ j` a combination `x` of the
-frame `f` equals a combination `x'` of `γ f`, where `x` and `x'` vanish above `b`,
-`x b * star (x b) = 1` and `x' b = 1`. -/
+/-- If norm-one pairs occur for {lean}`γ` from {lean}`j`, then for every index $`b \ge j` a
+combination $`x` of the frame $`f` equals a combination $`x'` of $`\gamma f`, where $`x` and $`x'`
+vanish above {lean}`b`, $`x(b) \cdot \operatorname{star}(x(b)) = 1` and $`x'(b) = 1`. -/
 theorem BesselNormOnePairOccursFrom.exists_mulVec_eq {j : ℕ}
     {γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R} (hγ : BesselNormOnePairOccursFrom j γ)
     {b : Fin (ϱ + 1)} (hb : j ≤ b) :
@@ -95,10 +108,10 @@ section Subframe
 
 variable {ϱ i : ℕ}
 
-/-- If norm-one pairs occur for `γ` from `j` and `min ϱ j ≤ i`, then for every index `b` of the
-frame outside the subframe `e₀, …, e_{i-1}, z`, a combination `x` of the frame `f` with no `z`
-coefficient equals a combination `x'` of `γ f`, where `x` and `x'` vanish above `b` and have
-coefficients of the same nonzero norm at `b`. -/
+/-- If norm-one pairs occur for {lean}`γ` from {lean}`j` and {lean}`min ϱ j ≤ i`, then for every
+index {lean}`b` of the frame outside the subframe $`e_0, \ldots, e_{i-1}, z`, a combination $`x` of
+the frame $`f` with no $`z` coefficient equals a combination $`x'` of $`\gamma f`, where $`x` and
+$`x'` vanish above {lean}`b` and have coefficients of the same nonzero norm at {lean}`b`. -/
 theorem BesselNormOnePairOccursFrom.exists_mulVec_eq_of_notMem_range_besselSubframe
     {𝕜 κ : Type*} [RCLike 𝕜] [DecidableEq κ] {j : ℕ}
     {γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) 𝕜} (hγ : BesselNormOnePairOccursFrom j γ)
@@ -122,26 +135,27 @@ variable {r i : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "J" => splitGram r (middleGram (κ := κ) (1 : ℂ))
 local notation "G" => unitaryGroupOf J
 
-/-- The columns of `ω` are vectors of `y V₋ ∩ I^⊥` adapted to the subframe `e₀, …, e_{i-1}, z`,
-where `V₋` is the `-1` eigenspace of `J`, `I = A ∩ γ A` and `A` is the span of the `e_a`: they lie
-in `y V₋`, they are orthogonal for `J` to every vector of `A` that is the image under `γ` of a
-combination of the frame, and their products with the subframe form an invertible matrix. The last
-condition makes the columns linearly independent. The predicate does not require them to span
-`y V₋ ∩ I^⊥`; `IsBesselNegativeFrame.besselFrameVolumeRatio_eq` uses only the three conditions. -/
+/-- The columns of {lean}`ω` are vectors of $`y V_- \cap I^{\perp}` adapted to the subframe
+$`e_0, \ldots, e_{i-1}, z`, where $`V_-` is the $`-1` eigenspace of {name}`J`,
+$`I = A \cap \gamma A` and $`A` is the span of the $`e_a`: they lie in $`y V_-`, they are orthogonal
+for {name}`J` to every vector of $`A` that is the image under {lean}`γ` of a combination of the
+frame, and their products with the subframe form an invertible matrix. The last condition makes the
+columns linearly independent. The predicate does not require them to span $`y V_- \cap I^{\perp}`;
+{forward}`IsBesselNegativeFrame.besselFrameVolumeRatio_eq` uses only the three conditions. -/
 structure IsBesselNegativeFrame (hi : i ≤ r) (γ y : G)
     (ω : Matrix (BesselIndex r κ) (Fin (i + 1)) ℂ) : Prop where
-  /-- The columns of `y⁻¹ ω` lie in `V₋`. -/
+  /-- The columns of $`y^{-1} \omega` lie in $`V_-`. -/
   splitGram_mul : J * (y⁻¹.val.val * ω) = -(y⁻¹.val.val * ω)
-  /-- The columns of `ω` are orthogonal to every vector `f x = γ f x'` of `A`. -/
+  /-- The columns of {lean}`ω` are orthogonal to every vector $`f x = \gamma f x'` of $`A`. -/
   orthogonal : ∀ x x' : Fin (r + 1) → ℂ, x (Fin.last r) = 0 →
     (1 : Matrix (BesselIndex r κ) (BesselIndex r κ) ℂ).submatrix id besselFrame *ᵥ x =
       γ.val.val.submatrix id besselFrame *ᵥ x' →
     (ωᴴ * J).submatrix id besselFrame *ᵥ x = 0
-  /-- The products of the columns of `ω` with the subframe form an invertible matrix. -/
+  /-- The products of the columns of {lean}`ω` with the subframe form an invertible matrix. -/
   det_ne_zero : ((ωᴴ * J).submatrix id (besselFrame ∘ besselSubframe hi)).det ≠ 0
 
-/-- The `-1` eigenspace `V₋` of `J` is spanned by the columns of `(1 - J) f`: a matrix `W` with
-`J W = -W` is `(1 - J) f c` for some matrix `c`. -/
+/-- The $`-1` eigenspace $`V_-` of {name}`J` is spanned by the columns of $`(1 - J) f`: a matrix
+{lean}`W` with $`J W = -W` is $`(1 - J) f c` for some matrix $`c`. -/
 lemma exists_eq_one_sub_splitGram_mul_submatrix {m : Type*} {W : Matrix (BesselIndex r κ) m ℂ}
     (hW : J * W = -W) :
     ∃ c : Matrix (Fin (r + 1)) m ℂ, W = (1 - J) * ((1 : Matrix (BesselIndex r κ)
@@ -163,9 +177,10 @@ lemma exists_eq_one_sub_splitGram_mul_submatrix {m : Type*} {W : Matrix (BesselI
       simpa [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply] using h (.inl b) l
     simp [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply, Fin.sum_univ_castSucc, hb]
 
-/-- **The products of `ω` with a frame `g f`.** Let `y` be an isometry of `J` and let
-`y⁻¹ ω = (1 - J) f c`. Then the products `ωᴴ J g f` of the columns of `ω` with the frame `g f` are
-`-cᴴ` times the matrix `fᴴ (1 - J) y⁻¹ g f`. -/
+/-- *The products of {lean}`ω` with a frame $`g f`.* Let {lean}`y` be an isometry of {name}`J` and
+let $`y^{-1} \omega = (1 - J) f c`. Then the products $`\omega^{\mathsf{H}} J g f` of the columns of
+{lean}`ω` with the frame $`g f` are {lean}`-cᴴ` times the matrix
+$`f^{\mathsf{H}} (1 - J) y^{-1} g f`. -/
 theorem conjTranspose_mul_splitGram_mul_submatrix_besselFrame {m : Type*} {y : G}
     {ω : Matrix (BesselIndex r κ) m ℂ} {c : Matrix (Fin (r + 1)) m ℂ}
     (hc : y⁻¹.val.val * ω = (1 - J) * ((1 : Matrix (BesselIndex r κ)
@@ -201,11 +216,13 @@ theorem conjTranspose_mul_splitGram_mul_submatrix_besselFrame {m : Type*} {y : G
         rw [submatrix_mul _ _ id id besselFrame Function.bijective_id, hFmul]
         simp
 
-/-- **The volume ratio modulo the shared vectors.** Let `γ, y` be isometries of `J`, let norm-one
-pairs occur for `γ` from `j` and let `min r j ≤ i`. Let the columns of `ω` be vectors of
-`y V₋ ∩ I^⊥` adapted to the subframe `e₀, …, e_{i-1}, z` (`IsBesselNegativeFrame`). Then the volume
-ratio `besselFrameVolumeRatio γ y` is the modulus of the determinant of the products of `ω` with
-`γ e₀, …, γ e_{i-1}, γ z`, divided by that of the products of `ω` with `e₀, …, e_{i-1}, z`. -/
+/-- *The volume ratio modulo the shared vectors.* Let $`\gamma, y` be isometries of {name}`J`, let
+norm-one pairs occur for {lean}`γ` from {lean}`j` and let {lean}`min r j ≤ i`. Let the columns of
+{lean}`ω` be vectors of $`y V_- \cap I^{\perp}` adapted to the subframe $`e_0, \ldots, e_{i-1}, z`
+({name}`IsBesselNegativeFrame`). Then the volume ratio {lean}`besselFrameVolumeRatio γ y` is the
+modulus of the determinant of the products of {lean}`ω` with
+$`\gamma e_0, \ldots, \gamma e_{i-1}, \gamma z`, divided by that of the products of {lean}`ω` with
+$`e_0, \ldots, e_{i-1}, z`. -/
 theorem IsBesselNegativeFrame.besselFrameVolumeRatio_eq {hi : i ≤ r} {j : ℕ} {γ y : G}
     {ω : Matrix (BesselIndex r κ) (Fin (i + 1)) ℂ} (hω : IsBesselNegativeFrame hi γ y ω)
     (hγ : BesselNormOnePairOccursFrom j γ.val.val) (hij : min r j ≤ i) :

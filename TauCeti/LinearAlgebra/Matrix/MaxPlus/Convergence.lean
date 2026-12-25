@@ -10,19 +10,22 @@ public import TauCeti.LinearAlgebra.Matrix.MaxPlus.Cyclicity
 import Mathlib.Order.Bounds.Image
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventual convergence of max-plus powers
 
 Over an Archimedean ordered field, the powers of an irreducible max-plus matrix with maximum
 cycle mean zero eventually equal the spectral projector if and only if the critical cyclicity
-is one (`Matrix.eventually_eq_spectralProjector_iff`).
+is one ({forward}`Matrix.eventually_eq_spectralProjector_iff`).
 
 Over the same fields, if every cycle mean of a matrix is strictly negative, each power entry
 is eventually at most any prescribed finite threshold
-(`Matrix.eventually_mpPow_apply_le_of_forall_cycleMeans_neg`). If the maximum cycle mean is
+({forward}`Matrix.eventually_mpPow_apply_le_of_forall_cycleMeans_neg`). If the maximum cycle mean is
 zero, each finite spectral-projector entry eventually bounds the corresponding power entry
-(`Matrix.eventually_mpPow_apply_le_spectralProjector`).
+({forward}`Matrix.eventually_mpPow_apply_le_spectralProjector`).
 
 ## References
 
@@ -66,8 +69,8 @@ section LowerBound
 variable [Fintype n] [DecidableEq n] [AddCommMonoid R] [LinearOrder R] [IsOrderedAddMonoid R]
 variable {A : Matrix n n (WithBot R)}
 
-/-- If the diagonal power entries at `s` are eventually nonnegative, the sum of the two
-Kleene-plus entries through `s` bounds the corresponding power entry from below for all large
+/-- If the diagonal power entries at {lean}`s` are eventually nonnegative, the sum of the two
+Kleene-plus entries through {lean}`s` bounds the corresponding power entry from below for all large
 exponents. -/
 theorem eventually_kleenePlus_add_kleenePlus_le_mpPow_of_eventually_apply_self_nonneg
     {s : n} (hs : ∀ᶠ k in atTop, 0 ≤ A.mpPow k s s) (i j : n) :

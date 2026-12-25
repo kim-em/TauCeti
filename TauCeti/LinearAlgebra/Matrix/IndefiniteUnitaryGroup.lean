@@ -13,100 +13,120 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The indefinite unitary group `U(p, q)`
+# The indefinite unitary group $`U(p, q)`
 
-Let `R` be a commutative ring with an involution `star`. For a square matrix `A` over `R`, the
-**unitary group of `A`**, `Matrix.unitaryGroupOf A` (defined, with its basic API, in
-`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form`), is the subgroup of `GL n R` of the
-matrices `g` with `star g * A * g = A`: the invertible matrices preserving the sesquilinear form
-`⟨z, w⟩ = star z ⬝ᵥ A *ᵥ w` of Gram matrix `A`, conjugate-linear in the first slot.
+Let $`R` be a commutative ring with an involution {name}`star`. For a square matrix $`A` over $`R`,
+the *unitary group of $`A`*, $`\operatorname{unitaryGroupOf}(A)` (defined, with its basic API, in
+{module}`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form`), is the subgroup of
+$`\operatorname{GL}(n, R)` of the matrices $`g` with $`\operatorname{star}(g) \cdot A \cdot g = A`:
+the invertible matrices preserving the sesquilinear form
+$`\langle z, w\rangle = \operatorname{star}(z) \cdot (A w)` of Gram matrix $`A`, conjugate-linear in
+the first slot.
 
-For `J = LieAlgebra.Orthogonal.indefiniteDiagonal p q R = diag(1, …, 1, -1, …, -1)`, the Gram
-matrix of the Hermitian form
-`⟨z, w⟩ = star z ⬝ᵥ J *ᵥ w = Σ_{i ∈ p} star zᵢ wᵢ - Σ_{j ∈ q} star zⱼ wⱼ` on `p ⊕ q → R`, this is
-the **indefinite unitary group** `TauCeti.Matrix.indefiniteUnitaryGroup p q R`. Over `ℂ` this is
-`U(p, q)`, and `U(1, n)`, for `p = Fin 1` and `q = Fin n`, is the group acting on complex
-hyperbolic `n`-space. Over `ℝ`, where the star is trivial, it is the indefinite orthogonal group
-`O(p, q)`.
+For $`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`, that is
+{name}`LieAlgebra.Orthogonal.indefiniteDiagonal` applied to $`p`, $`q`, $`R`, the Gram matrix of the
+Hermitian form
+$`\langle z, w\rangle = \operatorname{star}(z) \cdot (J w) = \sum_{i \in p} \operatorname{star}(z_i) w_i - \sum_{j \in q} \operatorname{star}(z_j) w_j`
+on $`p \oplus q \to R`, this is the *indefinite unitary group*
+{forward}`TauCeti.Matrix.indefiniteUnitaryGroup` of $`p`, $`q`, $`R`. Over $`\mathbb{C}` this is
+$`U(p, q)`, and $`U(1, n)`, for {forward_lean}`p = Fin 1` and {forward_lean}`q = Fin n`, is the
+group acting on complex hyperbolic $`n`-space. Over $`\mathbb{R}`, where the star is trivial, it is
+the indefinite orthogonal group $`O(p, q)`.
 
 The basic structure of these groups is recorded here.
 
 * Its determinant-one elements form the special isometry group
-  `Matrix.specialIsometryGroup A (starRingEnd R)` of the same form, whose defining equation is
-  written `(g.map σ)ᵀ * A * g = A`.
-* Membership in `unitaryGroupOf A` is equivalent to the preservation `⟨g z, g w⟩ = ⟨z, w⟩` of the
-  form and, for invertible `A`, to `g * A⁻¹ * star g = A⁻¹`, that is to `star g` lying in
-  `unitaryGroupOf A⁻¹`. For `J`, which is its own inverse, `U(p, q)` is stable under `star`.
-  (Over `ℝ` or `ℂ` and for Hermitian `A`, membership is also equivalent, by polarization, to the
-  preservation of the values `⟨z, z⟩` alone; that statement, with the topological facts, is in
-  `TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup`.)
-* For invertible `A`, the determinant of an element of `unitaryGroupOf A` is a unitary scalar.
-  For `U(p, q)` the inverse `A⁻¹ * star g * A` of `g` is `J * star g * J`.
-* The block-diagonal matrices `diag(A, D)` with `A ∈ U(p)` and `D ∈ U(q)` form a subgroup of
-  `U(p, q)` isomorphic to `U(p) × U(q)` (`TauCeti.Matrix.indefiniteUnitaryGroup.fromBlocksHom`). It
-  is the stabilizer of the coordinate subspace `p → R` spanned by the positive basis vectors: an
-  element of `U(p, q)` preserves that subspace, that is has vanishing lower-left block, exactly
-  when it is block diagonal. For `U(1, n)` this is the stabilizer `U(1) × U(n)` of the positive
-  line spanned by the first basis vector.
-* Over a field of characteristic zero, the centre of `U(p, q)` is the group of unit scalars
-  `λ • 1` with `star λ * λ = 1`. The proof uses the reflections
-  `1 - (2 / ⟨v, v⟩) • vecMulVec v (star v ᵥ* A)` in the non-isotropic vectors `v`, which lie in
-  `unitaryGroupOf A` for every Hermitian `A` (`Matrix.unitaryGroupOf.reflection`, defined in
-  `TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection` for every vector, as the
-  identity at isotropic vectors): a
-  central element commutes with the rank-one matrices `vecMulVec v (star v ᵥ* A)`, and for `A = J`
-  testing this on the vectors `eₖ` and `eᵢ + 2 eₖ` forces it to be scalar.
+  $`\operatorname{specialIsometryGroup}(A, \operatorname{starRingEnd}(R))` of the same form, whose
+  defining equation is written $`\operatorname{map}(g, \sigma)^{\mathsf{T}} \cdot A \cdot g = A`.
+* Membership in $`\operatorname{unitaryGroupOf}(A)` is equivalent to the preservation
+  $`\langle g z, g w\rangle = \langle z, w\rangle` of the form and, for invertible $`A`, to
+  $`g \cdot A^{-1} \cdot \operatorname{star}(g) = A^{-1}`, that is to $`\operatorname{star}(g)`
+  lying in $`\operatorname{unitaryGroupOf}(A^{-1})`. For $`J`, which is its own inverse, $`U(p, q)`
+  is stable under {name}`star`. (Over $`\mathbb{R}` or $`\mathbb{C}` and for Hermitian $`A`,
+  membership is also equivalent, by polarization, to the preservation of the values
+  $`\langle z, z\rangle` alone; that statement, with the topological facts, is in
+  {module -checked}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup`.)
+* For invertible $`A`, the determinant of an element of $`\operatorname{unitaryGroupOf}(A)` is a
+  unitary scalar. For $`U(p, q)` the inverse $`A^{-1} \cdot \operatorname{star}(g) \cdot A` of $`g`
+  is $`J \cdot \operatorname{star}(g) \cdot J`.
+* The block-diagonal matrices $`\operatorname{diag}(A, D)` with $`A \in U(p)` and $`D \in U(q)` form
+  a subgroup of $`U(p, q)` isomorphic to $`U(p) \times U(q)`
+  ({forward}`TauCeti.Matrix.indefiniteUnitaryGroup.fromBlocksHom`). It is the stabilizer of the
+  coordinate subspace $`p \to R` spanned by the positive basis vectors: an element of $`U(p, q)`
+  preserves that subspace, that is has vanishing lower-left block, exactly when it is block
+  diagonal. For $`U(1, n)` this is the stabilizer $`U(1) \times U(n)` of the positive line spanned
+  by the first basis vector.
+* Over a field of characteristic zero, the centre of $`U(p, q)` is the group of unit scalars
+  $`\lambda \cdot 1` with $`\operatorname{star}(\lambda) \cdot \lambda = 1`. The proof uses the
+  reflections
+  $`1 - \frac{2}{\langle v, v\rangle} \cdot \operatorname{vecMulVec}(v, \operatorname{star}(v) \cdot A)`
+  in the non-isotropic vectors $`v`, which lie in $`\operatorname{unitaryGroupOf}(A)` for every
+  Hermitian $`A` ({name}`Matrix.unitaryGroupOf.reflection`, defined in
+  {module}`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection` for every vector, as the
+  identity at isotropic vectors): a central element commutes with the rank-one matrices
+  $`\operatorname{vecMulVec}(v, \operatorname{star}(v) \cdot A)`, and for $`A = J` testing this on
+  the vectors $`e_k` and $`e_i + 2 e_k` forces it to be scalar.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.scalarHom`: the embedding `λ ↦ λ • 1` of the unitary scalars.
-* `Matrix.unitaryGroupOf.conjEquiv`: for `bᴴ (t A) b = A'` with `t ≠ 0`, the isomorphism
-  `g ↦ b⁻¹ g b` from `unitaryGroupOf A` onto `unitaryGroupOf A'`.
-* `Matrix.unitaryGroupOf.transport`: for such `b` and `a b ∈ unitaryGroupOf A'`, the bijection
-  `g ↦ a g b` from `unitaryGroupOf A` onto `unitaryGroupOf A'`.
-* `TauCeti.Matrix.indefiniteUnitaryGroup p q R`: the group `U(p, q)` of invertible matrices
-  preserving the Hermitian form of Gram matrix `diag(1, …, 1, -1, …, -1)`.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.fromBlocksHom`: the block-diagonal embedding of
-  `U(p) × U(q)`.
+* {forward}`Matrix.unitaryGroupOf.scalarHom`: the embedding $`\lambda \mapsto \lambda \cdot 1` of
+  the unitary scalars.
+* {forward}`Matrix.unitaryGroupOf.conjEquiv`: for $`b^{\mathsf{H}} (t A) b = A'` with $`t \ne 0`,
+  the isomorphism $`g \mapsto b^{-1} g b` from $`\operatorname{unitaryGroupOf}(A)` onto
+  $`\operatorname{unitaryGroupOf}(A')`.
+* {forward}`Matrix.unitaryGroupOf.transport`: for such $`b` and
+  $`a(b) \in \operatorname{unitaryGroupOf}(A')`, the bijection $`g \mapsto a g b` from
+  $`\operatorname{unitaryGroupOf}(A)` onto $`\operatorname{unitaryGroupOf}(A')`.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup` of $`p`, $`q`, $`R`: the group $`U(p, q)` of
+  invertible matrices preserving the Hermitian form of Gram matrix
+  $`\operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.fromBlocksHom`: the block-diagonal embedding of
+  $`U(p) \times U(q)`.
 
 ## Main results
 
-* `Matrix.dotProduct_mulVec_inv_mulVec_of_mulVec_eq`: an isometry of the form fixing `v` fixes
-  `⟨v, ·⟩` along its inverse.
-* `Matrix.specialIsometryGroup_starRingEnd_eq_comap_unitaryGroupOf`: the determinant-one elements
-  of `unitaryGroupOf A` are the special isometry group of the form.
-* `Matrix.mem_unitaryGroupOf_iff'`: membership as the equation `g * A⁻¹ * star g = A⁻¹`.
-* `Matrix.star_mem_unitaryGroupOf_iff_of_mul_self_eq_one`: for an involution `A` (`A * A = 1`),
-  `unitaryGroupOf A` is stable under conjugate transposition.
-* `Matrix.det_mem_unitary_of_mem_unitaryGroupOf`: `star (det g) * det g = 1`.
-* `Matrix.unitaryGroupOf.scalarHom_injective`: the embedding of the unitary scalars is
+* {forward}`Matrix.dotProduct_mulVec_inv_mulVec_of_mulVec_eq`: an isometry of the form fixing $`v`
+  fixes $`\langle v, \cdot\rangle` along its inverse.
+* {forward}`Matrix.specialIsometryGroup_starRingEnd_eq_comap_unitaryGroupOf`: the determinant-one
+  elements of $`\operatorname{unitaryGroupOf}(A)` are the special isometry group of the form.
+* {forward}`Matrix.mem_unitaryGroupOf_iff'`: membership as the equation
+  $`g \cdot A^{-1} \cdot \operatorname{star}(g) = A^{-1}`.
+* {forward}`Matrix.star_mem_unitaryGroupOf_iff_of_mul_self_eq_one`: for an involution $`A`
+  ($`A \cdot A = 1`), $`\operatorname{unitaryGroupOf}(A)` is stable under conjugate transposition.
+* {forward}`Matrix.det_mem_unitary_of_mem_unitaryGroupOf`:
+  $`\operatorname{star}(\det g) \cdot \det g = 1`.
+* {forward}`Matrix.unitaryGroupOf.scalarHom_injective`: the embedding of the unitary scalars is
   injective.
-* `TauCeti.Matrix.mem_indefiniteUnitaryGroup_iff'`: membership in `U(p, q)` as the equation
-  `g * J * star g = J`.
-* `TauCeti.Matrix.val_inv_of_mem_indefiniteUnitaryGroup`: the inverse of `g ∈ U(p, q)` is
-  `J * star g * J`.
-* `TauCeti.Matrix.star_diagonal_mul_indefiniteDiagonal_mul_diagonal_eq_iff`: a diagonal matrix
-  preserves the form of `J` exactly when its diagonal entries are unitary.
-* `TauCeti.Matrix.star_mem_indefiniteUnitaryGroup_iff`: `U(p, q)` is stable under conjugate
-  transposition.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.mem_range_fromBlocksHom_iff`: the image of
-  `U(p) × U(q)` is the subgroup of elements with vanishing lower-left block.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.mem_range_fromBlocksHom_iff_mem_unitaryGroup`: when `2`
-  is left-regular in `R`, the image of `U(p) × U(q)` is `U(p, q) ∩ U(p ⊕ q)`.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.center_eq_range_scalarHom`: over a field of
-  characteristic zero, the centre of `U(p, q)` is the group of unit scalars.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.center_eq_comap_center`: over a field of
-  characteristic zero, an element of `U(p, q)` is central in `U(p, q)` exactly when it is central
+* {forward}`TauCeti.Matrix.mem_indefiniteUnitaryGroup_iff'`: membership in $`U(p, q)` as the
+  equation $`g \cdot J \cdot \operatorname{star}(g) = J`.
+* {forward}`TauCeti.Matrix.val_inv_of_mem_indefiniteUnitaryGroup`: the inverse of $`g \in U(p, q)`
+  is $`J \cdot \operatorname{star}(g) \cdot J`.
+* {forward}`TauCeti.Matrix.star_diagonal_mul_indefiniteDiagonal_mul_diagonal_eq_iff`: a diagonal
+  matrix preserves the form of $`J` exactly when its diagonal entries are unitary.
+* {forward}`TauCeti.Matrix.star_mem_indefiniteUnitaryGroup_iff`: $`U(p, q)` is stable under
+  conjugate transposition.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.mem_range_fromBlocksHom_iff`: the image of
+  $`U(p) \times U(q)` is the subgroup of elements with vanishing lower-left block.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.mem_range_fromBlocksHom_iff_mem_unitaryGroup`:
+  when $`2` is left-regular in $`R`, the image of $`U(p) \times U(q)` is
+  $`U(p, q) \cap U(p \oplus q)`.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.center_eq_range_scalarHom`: over a field of
+  characteristic zero, the centre of $`U(p, q)` is the group of unit scalars.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.center_eq_comap_center`: over a field of
+  characteristic zero, an element of $`U(p, q)` is central in $`U(p, q)` exactly when it is central
   in the general linear group.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford Mathematical Monographs, Oxford University
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford Mathematical Monographs, Oxford University
   Press (1999), Chapter 3.
-* G. Baldi and E. Ullmo, *Special subvarieties of non-arithmetic ball quotients and Hodge theory*,
-  Ann. of Math. 197 (2023), Section 2, for the matrix description of `U(1, n)`.
+* G. Baldi and E. Ullmo, _Special subvarieties of non-arithmetic ball quotients and Hodge theory_,
+  Ann. of Math. 197 (2023), Section 2, for the matrix description of $`U(1, n)`.
 -/
 
 public section
@@ -121,8 +141,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R] [StarRing R] {A : Matrix n n R}
 
-/-- An isometry `g` of the form that fixes `v` leaves `⟨v, ·⟩` unchanged along `g⁻¹`:
-`⟨v, g⁻¹ w⟩ = ⟨v, w⟩`, where `⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y`. -/
+/-- An isometry {lean}`g` of the form that fixes {lean}`v` leaves $`\langle v, \cdot\rangle`
+unchanged along $`g^{-1}`: $`\langle v, g^{-1} w\rangle = \langle v, w\rangle`, where
+$`\langle x, y\rangle = \operatorname{star}(x) \cdot (A y)`. -/
 theorem dotProduct_mulVec_inv_mulVec_of_mulVec_eq {g : GL n R} (hg : g ∈ unitaryGroupOf A)
     {v : n → R} (hv : (g : Matrix n n R) *ᵥ v = v) (w : n → R) :
     star v ⬝ᵥ A *ᵥ (((g⁻¹ : GL n R) : Matrix n n R) *ᵥ w) = star v ⬝ᵥ A *ᵥ w := by
@@ -131,9 +152,10 @@ theorem dotProduct_mulVec_inv_mulVec_of_mulVec_eq {g : GL n R} (hg : g ∈ unita
   rw [hv, GeneralLinearGroup.mulVec_inv_mulVec] at key
   exact key.symm
 
-/-- The determinant-one elements of `unitaryGroupOf A` form Tau Ceti's special isometry group
-`Matrix.specialIsometryGroup A (starRingEnd R)` of the `star`-sesquilinear form: the two defining
-equations agree, since `star g = (g.map star)ᵀ`. -/
+/-- The determinant-one elements of {lean}`unitaryGroupOf A` form Tau Ceti's special isometry group
+{lean}`Matrix.specialIsometryGroup A (starRingEnd R)` of the {name}`star`-sesquilinear form: the two
+defining equations agree, since
+$`\operatorname{star}(g) = \operatorname{map}(g, \operatorname{star})^{\mathsf{T}}`. -/
 theorem specialIsometryGroup_starRingEnd_eq_comap_unitaryGroupOf :
     A.specialIsometryGroup (starRingEnd R) =
       (unitaryGroupOf A).comap SpecialLinearGroup.toGL :=
@@ -141,8 +163,8 @@ theorem specialIsometryGroup_starRingEnd_eq_comap_unitaryGroupOf :
     rw [mem_specialIsometryGroup_iff, Subgroup.mem_comap, mem_unitaryGroupOf_iff,
       SpecialLinearGroup.coe_GL_coe_matrix, transpose_map_starRingEnd, ← star_eq_conjTranspose]
 
-/-- For invertible `A`, membership in `unitaryGroupOf A` is equivalent to the equation
-`g * A⁻¹ * star g = A⁻¹`. -/
+/-- For invertible {lean}`A`, membership in {lean}`unitaryGroupOf A` is equivalent to the equation
+{lean}`g * A⁻¹ * star g = A⁻¹`. -/
 theorem mem_unitaryGroupOf_iff' (hA : IsUnit A) {g : GL n R} :
     g ∈ unitaryGroupOf A ↔ (g : Matrix n n R) * A⁻¹ * star (g : Matrix n n R) = A⁻¹ := by
   -- Both equations say that `A⁻¹ * star g * A` is an inverse of `g`, on the left and on the right.
@@ -156,22 +178,23 @@ theorem mem_unitaryGroupOf_iff' (hA : IsUnit A) {g : GL n R} :
     _ ↔ M * A⁻¹ * star M * A = A⁻¹ * A := by simp only [nonsing_inv_mul _ hd, Matrix.mul_assoc]
     _ ↔ _ := hA.mul_left_inj
 
-/-- For invertible `A`, conjugate transposition maps `unitaryGroupOf A` onto
-`unitaryGroupOf A⁻¹`. -/
+/-- For invertible {lean}`A`, conjugate transposition maps {lean}`unitaryGroupOf A` onto
+{lean}`unitaryGroupOf A⁻¹`. -/
 theorem star_mem_unitaryGroupOf_inv_iff (hA : IsUnit A) {g : GL n R} :
     star g ∈ unitaryGroupOf A⁻¹ ↔ g ∈ unitaryGroupOf A := by
   rw [mem_unitaryGroupOf_iff, mem_unitaryGroupOf_iff' hA, Units.coe_star, star_star]
 
-/-- For an involution `A` (`A * A = 1`), `unitaryGroupOf A` is stable under conjugate
-transposition (`star`). -/
+/-- For an involution {lean}`A` ($`A \cdot A = 1`), {lean}`unitaryGroupOf A` is stable under
+conjugate transposition ({name}`star`). -/
 theorem star_mem_unitaryGroupOf_iff_of_mul_self_eq_one (hA : A * A = 1) {g : GL n R} :
     star g ∈ unitaryGroupOf A ↔ g ∈ unitaryGroupOf A := by
   have hA_unit : IsUnit A := isUnit_iff_exists_inv.2 ⟨A, hA⟩
   have hA_inv : A⁻¹ = A := inv_eq_left_inv hA
   simpa only [hA_inv] using star_mem_unitaryGroupOf_inv_iff hA_unit
 
-/-- **The determinant of an element of `unitaryGroupOf A` is a unitary scalar**, for invertible
-`A`: `star (det g) * det g = 1`. Over `ℂ` this says `|det g| = 1`. -/
+/-- *The determinant of an element of {lean}`unitaryGroupOf A` is a unitary scalar*, for invertible
+{lean}`A`: $`\operatorname{star}(\det g) \cdot \det g = 1`. Over $`\mathbb{C}` this says
+$`|\det g| = 1`. -/
 theorem det_mem_unitary_of_mem_unitaryGroupOf (hA : IsUnit A) {g : GL n R}
     (hg : g ∈ unitaryGroupOf A) : (g : Matrix n n R).det ∈ unitary R := by
   have h := congrArg det (mem_unitaryGroupOf_iff.mp hg)
@@ -183,14 +206,16 @@ section Congruence
 
 variable {A' : Matrix n n R} {b : GL n R} {K : Type*} [Semifield K] [Algebra K R] {t : K}
 
-/-- If `bᴴ (t A) b = A'` with `A` invertible and `t ≠ 0`, then `A'` is invertible. -/
+/-- If $`b^{\mathsf{H}} (t A) b = A'` with {lean}`A` invertible and $`t \ne 0`, then {lean}`A'` is
+invertible. -/
 theorem isUnit_of_star_mul_smul_mul_eq (hA : IsUnit A) (ht : t ≠ 0)
     (hb : star (b : Matrix n n R) * (t • A) * b = A') : IsUnit A' := by
   rw [← hb]
   have htA : IsUnit (t • A) := by simpa [Units.smul_def] using hA.smul (Units.mk0 t ht)
   exact ((b.isUnit.star).mul htA).mul b.isUnit
 
-/-- The congruence `bᴴ (t A) b = A'` inverted: `(b⁻¹)ᴴ (t⁻¹ A') b⁻¹ = A`. -/
+/-- The congruence $`b^{\mathsf{H}} (t A) b = A'` inverted:
+$`(b^{-1})^{\mathsf{H}} (t^{-1} A') b^{-1} = A`. -/
 theorem star_inv_mul_smul_mul_inv (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t • A) * b = A') :
     star ((b⁻¹ : GL n R) : Matrix n n R) * (t⁻¹ • A') * (b⁻¹ : GL n R) = A := by
   have h1 : star ((b⁻¹ : GL n R) : Matrix n n R) * star (b : Matrix n n R) = 1 := by
@@ -205,9 +230,9 @@ end Congruence
 namespace unitaryGroupOf
 
 variable (A) in
-/-- The embedding `λ ↦ λ • 1` of the unitary scalars in `unitaryGroupOf A`. For the indefinite
-unitary group over a field of characteristic zero its image is the centre
-(`TauCeti.Matrix.indefiniteUnitaryGroup.center_eq_range_scalarHom`). -/
+/-- The embedding $`\lambda \mapsto \lambda \cdot 1` of the unitary scalars in
+{lean}`unitaryGroupOf A`. For the indefinite unitary group over a field of characteristic zero its
+image is the centre ({forward}`TauCeti.Matrix.indefiniteUnitaryGroup.center_eq_range_scalarHom`). -/
 def scalarHom : unitary R →* unitaryGroupOf A :=
   ((GeneralLinearGroup.scalar n).comp Unitary.toUnits).codRestrict _ fun u => by
     rw [mem_unitaryGroupOf_iff]
@@ -220,7 +245,8 @@ theorem val_scalarHom (u : unitary R) :
     ((scalarHom A u : GL n R) : Matrix n n R) = scalar n (u : R) :=
   GeneralLinearGroup.coe_scalar _
 
-/-- The embedding of the unitary scalars in `unitaryGroupOf A` is injective for nonempty `n`. -/
+/-- The embedding of the unitary scalars in {lean}`unitaryGroupOf A` is injective for nonempty
+{lean}`n`. -/
 theorem scalarHom_injective [Nonempty n] : Function.Injective (scalarHom A) := fun u v h => by
   rw [unitaryGroupOf.ext_iff, val_scalarHom, val_scalarHom] at h
   exact Subtype.ext (scalar_inj.mp h)
@@ -233,8 +259,8 @@ section CommSemiring
 
 variable {K : Type*} [CommSemiring K] [Algebra K R] {t : K}
 
-/-- If `bᴴ (t A) b = A'`, conjugation `g ↦ b⁻¹ g b` maps the unitary group of `A` into that of
-`A'`. -/
+/-- If $`b^{\mathsf{H}} (t A) b = A'`, conjugation $`g \mapsto b^{-1} g b` maps the unitary group of
+{lean}`A` into that of {lean}`A'`. -/
 theorem inv_mul_mul_mem (hb : star (b : Matrix n n R) * (t • A) * b = A') {g : GL n R}
     (hg : g ∈ unitaryGroupOf A) : b⁻¹ * g * b ∈ unitaryGroupOf A' := by
   rw [mem_unitaryGroupOf_iff] at hg ⊢
@@ -257,8 +283,10 @@ end CommSemiring
 
 variable {K : Type*} [Semifield K] [Algebra K R] {t : K}
 
-/-- The **conjugation isomorphism** `g ↦ b⁻¹ g b` from the unitary group of `A` to that of
-`A' = bᴴ (t A) b`, for a nonzero scalar `t`. Its inverse is `g ↦ b g b⁻¹`. -/
+/-- The *conjugation isomorphism* $`g \mapsto b^{-1} g b` from the unitary group of {lean}`A` to
+that of $`A' = b^{\mathsf{H}} (t A) b`, for a nonzero scalar {lean}`t`. Its inverse is
+$`g \mapsto b g b^{-1}`.
+-/
 noncomputable def conjEquiv (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t • A) * b = A') :
     unitaryGroupOf A ≃* unitaryGroupOf A' where
   toFun g := ⟨b⁻¹ * g * b, inv_mul_mul_mem hb g.property⟩
@@ -287,9 +315,9 @@ theorem coe_conjEquiv_symm_apply (ht : t ≠ 0) (hb : star (b : Matrix n n R) * 
       (b : Matrix n n R) * ((g : GL n R) : Matrix n n R) * (b : Matrix n n R)⁻¹ := by
   simp [conjEquiv, coe_units_inv]
 
-/-- For `a b ∈ U(A')`, the bijection `g ↦ a g b` from the unitary group of `A` to that of
-`A' = bᴴ (t A) b`: the conjugation isomorphism `g ↦ b⁻¹ g b` followed by the left translation by
-`a b`. -/
+/-- For $`a b \in U(A')`, the bijection $`g \mapsto a g b` from the unitary group of {lean}`A` to
+that of $`A' = b^{\mathsf{H}} (t A) b`: the conjugation isomorphism $`g \mapsto b^{-1} g b` followed
+by the left translation by {lean}`a * b`. -/
 noncomputable def transport (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t • A) * b = A')
     {a : GL n R} (hab : a * b ∈ unitaryGroupOf A') : unitaryGroupOf A ≃ unitaryGroupOf A' :=
   (conjEquiv ht hb).toEquiv.trans (Equiv.mulLeft ⟨a * b, hab⟩)
@@ -299,7 +327,7 @@ theorem transport_apply (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t • A)
     transport ht hb hab g = ⟨a * b, hab⟩ * conjEquiv ht hb g :=
   (rfl)
 
-/-- `Matrix.unitaryGroupOf.transport` is `g ↦ a g b`. -/
+/-- {name}`Matrix.unitaryGroupOf.transport` is $`g \mapsto a g b`. -/
 @[simp]
 theorem coe_transport_apply (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t • A) * b = A')
     {a : GL n R} (hab : a * b ∈ unitaryGroupOf A') (g : unitaryGroupOf A) :
@@ -307,7 +335,7 @@ theorem coe_transport_apply (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t �
       (a : Matrix n n R) * ((g : GL n R) : Matrix n n R) * b := by
   simp [transport_apply, Matrix.mul_assoc]
 
-/-- The inverse of `Matrix.unitaryGroupOf.transport` is `g ↦ a⁻¹ g b⁻¹`. -/
+/-- The inverse of {name}`Matrix.unitaryGroupOf.transport` is $`g \mapsto a^{-1} g b^{-1}`. -/
 @[simp]
 theorem coe_transport_symm_apply (ht : t ≠ 0) (hb : star (b : Matrix n n R) * (t • A) * b = A')
     {a : GL n R} (hab : a * b ∈ unitaryGroupOf A') (g : unitaryGroupOf A') :
@@ -329,9 +357,9 @@ variable {K : Type*} [Field K] [StarRing K] {A : Matrix n n K}
 
 namespace unitaryGroupOf
 
-/-- For a Hermitian Gram matrix `A`, an element of the centre of `unitaryGroupOf A`
-commutes with the rank-one matrix `v (star v ᵥ* A)` of every non-isotropic vector `v`, since it
-commutes with the reflection in `v`. -/
+/-- For a Hermitian Gram matrix {lean}`A`, an element of the centre of {lean}`unitaryGroupOf A`
+commutes with the rank-one matrix {lean}`vecMulVec v (star v ᵥ* A)` of every non-isotropic vector
+{lean}`v`, since it commutes with the reflection in {lean}`v`. -/
 private theorem mul_vecMulVec_eq_of_mem_center [NeZero (2 : K)] (hA : A.IsHermitian)
     {g : unitaryGroupOf A} (hg : g ∈ Subgroup.center (unitaryGroupOf A))
     {v : n → K} (hv : star v ⬝ᵥ A *ᵥ v ≠ 0) :
@@ -343,7 +371,8 @@ private theorem mul_vecMulVec_eq_of_mem_center [NeZero (2 : K)] (hA : A.IsHermit
     Matrix.mul_one, Matrix.smul_mul, Matrix.mul_smul, sub_right_inj] at h
   exact (smul_right_injective _ (div_ne_zero two_ne_zero hv) h).symm
 
-/-- The entry `(i, k)` of `g * v (star v ᵥ* A) = v (star v ᵥ* A) * g`. -/
+/-- The entry $`(i, k)` of
+$`g \cdot v (\operatorname{star}(v) \cdot A) = v (\operatorname{star}(v) \cdot A) \cdot g`. -/
 private theorem mulVec_apply_mul_eq_of_mem_center [NeZero (2 : K)] (hA : A.IsHermitian)
     {g : unitaryGroupOf A} (hg : g ∈ Subgroup.center (unitaryGroupOf A))
     {v : n → K} (hv : star v ⬝ᵥ A *ᵥ v ≠ 0) (i k : n) :
@@ -368,17 +397,18 @@ section CommRing
 
 variable [CommRing R] [StarRing R]
 
-/-- The **indefinite unitary group** `U(p, q)`: the invertible matrices `g` on `p ⊕ q → R` with
-`star g * J * g = J`, where `J = diag(1, …, 1, -1, …, -1)` is
-`LieAlgebra.Orthogonal.indefiniteDiagonal p q R`, the Gram matrix of the Hermitian form
-`⟨z, w⟩ = star z ⬝ᵥ J *ᵥ w` of signature `(p, q)`. It is `unitaryGroupOf J`, whose general API
-applies to it. -/
+/-- The *indefinite unitary group* $`U(p, q)`: the invertible matrices $`g` on $`p \oplus q \to R`
+with $`\operatorname{star}(g) \cdot J \cdot g = J`, where
+$`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)` is
+{lean}`LieAlgebra.Orthogonal.indefiniteDiagonal p q R`, the Gram matrix of the Hermitian form
+$`\langle z, w\rangle = \operatorname{star}(z) \cdot (J w)` of signature $`(p, q)`. It is
+$`\operatorname{unitaryGroupOf}(J)`, whose general API applies to it. -/
 abbrev indefiniteUnitaryGroup : Subgroup (GL (p ⊕ q) R) :=
   unitaryGroupOf (indefiniteDiagonal p q R)
 
 variable {p q R}
 
-/-- **The inverse of an element of `U(p, q)`** is `J * star g * J`. -/
+/-- *The inverse of an element of $`U(p, q)`* is $`J \cdot \operatorname{star}(g) \cdot J`. -/
 theorem val_inv_of_mem_indefiniteUnitaryGroup {g : GL (p ⊕ q) R}
     (hg : g ∈ indefiniteUnitaryGroup p q R) :
     (↑g⁻¹ : Matrix (p ⊕ q) (p ⊕ q) R) =
@@ -386,22 +416,24 @@ theorem val_inv_of_mem_indefiniteUnitaryGroup {g : GL (p ⊕ q) R}
         indefiniteDiagonal p q R := by
   rw [val_inv_of_mem_unitaryGroupOf isUnit_indefiniteDiagonal hg, inv_indefiniteDiagonal]
 
-/-- Membership in `U(p, q)` is equivalent to the equation `g * J * star g = J`. -/
+/-- Membership in $`U(p, q)` is equivalent to the equation
+$`g \cdot J \cdot \operatorname{star}(g) = J`. -/
 theorem mem_indefiniteUnitaryGroup_iff' {g : GL (p ⊕ q) R} :
     g ∈ indefiniteUnitaryGroup p q R ↔
       (g : Matrix (p ⊕ q) (p ⊕ q) R) * indefiniteDiagonal p q R * star (g : Matrix _ _ R) =
         indefiniteDiagonal p q R := by
   rw [mem_unitaryGroupOf_iff' isUnit_indefiniteDiagonal, inv_indefiniteDiagonal]
 
-/-- **`U(p, q)` is stable under conjugate transposition.** -/
+/-- *$`U(p, q)` is stable under conjugate transposition.* -/
 @[simp]
 theorem star_mem_indefiniteUnitaryGroup_iff {g : GL (p ⊕ q) R} :
     star g ∈ indefiniteUnitaryGroup p q R ↔ g ∈ indefiniteUnitaryGroup p q R := by
   simpa only [inv_indefiniteDiagonal] using
     star_mem_unitaryGroupOf_inv_iff (A := indefiniteDiagonal p q R) isUnit_indefiniteDiagonal
 
-/-- A diagonal matrix `diag(d)` satisfies `star (diag d) * J * diag d = J` exactly when every
-diagonal entry is unitary. -/
+/-- A diagonal matrix $`\operatorname{diag}(d)` satisfies
+$`\operatorname{star}(\operatorname{diag}(d)) \cdot J \cdot \operatorname{diag}(d) = J` exactly when
+every diagonal entry is unitary. -/
 theorem star_diagonal_mul_indefiniteDiagonal_mul_diagonal_eq_iff {d : p ⊕ q → R} :
     star (diagonal d) * indefiniteDiagonal p q R * diagonal d = indefiniteDiagonal p q R ↔
       ∀ i, star (d i) * d i = 1 := by
@@ -423,10 +455,10 @@ theorem val_mul (g h : indefiniteUnitaryGroup p q R) :
   rw [Subgroup.coe_mul, GeneralLinearGroup.coe_mul]
 
 variable (p q R) in
-/-- The **block-diagonal embedding** `(A, D) ↦ diag(A, D)` of `U(p) × U(q)` in `U(p, q)`. Its
-image is the stabilizer of the positive coordinate subspace (`mem_range_fromBlocksHom_iff`); for
-`U(1, n)` it is the stabilizer `U(1) × U(n)` of the positive line spanned by the first basis
-vector. -/
+/-- The *block-diagonal embedding* $`(A, D) \mapsto \operatorname{diag}(A, D)` of
+$`U(p) \times U(q)` in $`U(p, q)`. Its image is the stabilizer of the positive coordinate subspace
+({forward}`mem_range_fromBlocksHom_iff`); for $`U(1, n)` it is the stabilizer $`U(1) \times U(n)` of
+the positive line spanned by the first basis vector. -/
 def fromBlocksHom : unitaryGroup p R × unitaryGroup q R →* indefiniteUnitaryGroup p q R :=
   (Unitary.toUnits.comp UnitaryGroup.sum).codRestrict _ fun x => by
     rw [mem_unitaryGroupOf_iff, MonoidHom.comp_apply, Unitary.val_toUnits_apply,
@@ -440,15 +472,15 @@ theorem val_fromBlocksHom (x : unitaryGroup p R × unitaryGroup q R) :
       fromBlocks (x.1 : Matrix p p R) 0 0 (x.2 : Matrix q q R) := by
   simp [fromBlocksHom]
 
-/-- The block-diagonal embedding of `U(p) × U(q)` in `U(p, q)` is injective. -/
+/-- The block-diagonal embedding of $`U(p) \times U(q)` in $`U(p, q)` is injective. -/
 theorem fromBlocksHom_injective : Function.Injective (fromBlocksHom p q R) := fun x y h =>
   UnitaryGroup.sum_injective <| Subtype.ext <| by
     simpa using congrArg (fun g : indefiniteUnitaryGroup p q R =>
       ((g : GL (p ⊕ q) R) : Matrix (p ⊕ q) (p ⊕ q) R)) h
 
-/-- **The stabilizer of the positive coordinate subspace.** An element of `U(p, q)` lies in the
-image of `U(p) × U(q)` exactly when its lower-left block vanishes, that is when it maps the
-subspace spanned by the positive basis vectors `eᵢ`, `i ∈ p`, into itself. -/
+/-- *The stabilizer of the positive coordinate subspace.* An element of $`U(p, q)` lies in the
+image of $`U(p) \times U(q)` exactly when its lower-left block vanishes, that is when it maps the
+subspace spanned by the positive basis vectors $`e_i`, $`i \in p`, into itself. -/
 theorem mem_range_fromBlocksHom_iff {g : indefiniteUnitaryGroup p q R} :
     g ∈ (fromBlocksHom p q R).range ↔
       ((g : GL (p ⊕ q) R) : Matrix (p ⊕ q) (p ⊕ q) R).toBlocks₂₁ = 0 := by
@@ -475,9 +507,9 @@ theorem mem_range_fromBlocksHom_iff {g : indefiniteUnitaryGroup p q R} :
   rw [val_fromBlocksHom]
   exact (hB0 ▸ hM).symm
 
-/-- An element of `U(p, q)` (or `O(p, q)`) is unitary in the ambient space if and only if it lies
-in the block-diagonal subgroup `U(p) × U(q)` (the range of `fromBlocksHom`), provided `2` is
-left-regular in `R`. -/
+/-- An element of $`U(p, q)` (or $`O(p, q)`) is unitary in the ambient space if and only if it lies
+in the block-diagonal subgroup $`U(p) \times U(q)` (the range of {name}`fromBlocksHom`), provided
+$`2` is left-regular in {lean}`R`. -/
 theorem mem_range_fromBlocksHom_iff_mem_unitaryGroup (h2 : IsLeftRegular (2 : R))
     (g : indefiniteUnitaryGroup p q R) :
     g ∈ (fromBlocksHom p q R).range ↔
@@ -520,8 +552,8 @@ namespace indefiniteUnitaryGroup
 
 variable [CharZero K]
 
-/-- The off-diagonal entries of a central element of `U(p, q)` vanish: test its commutation with
-the rank-one matrix of the basis vector `eₖ`. -/
+/-- The off-diagonal entries of a central element of $`U(p, q)` vanish: test its commutation with
+the rank-one matrix of the basis vector $`e_k`. -/
 private theorem apply_eq_zero_of_mem_center {g : indefiniteUnitaryGroup p q K}
     (hg : g ∈ Subgroup.center (indefiniteUnitaryGroup p q K)) {i k : p ⊕ q} (hik : i ≠ k) :
     ((g : GL (p ⊕ q) K) : Matrix (p ⊕ q) (p ⊕ q) K) i k = 0 := by
@@ -536,7 +568,7 @@ private theorem apply_eq_zero_of_mem_center {g : indefiniteUnitaryGroup p q K}
     not_false_eq_true, Pi.single_eq_of_ne, zero_mul, mul_eq_zero] at h
   exact h.resolve_right (indefiniteDiagonal_apply_self_ne_zero k)
 
-/-- The matrix of a central element of `U(p, q)` is diagonal. -/
+/-- The matrix of a central element of $`U(p, q)` is diagonal. -/
 private theorem eq_diagonal_of_mem_center {g : indefiniteUnitaryGroup p q K}
     (hg : g ∈ Subgroup.center (indefiniteUnitaryGroup p q K)) :
     ((g : GL (p ⊕ q) K) : Matrix (p ⊕ q) (p ⊕ q) K) =
@@ -546,9 +578,9 @@ private theorem eq_diagonal_of_mem_center {g : indefiniteUnitaryGroup p q K}
   · simp
   · simp [apply_eq_zero_of_mem_center hg hab, hab]
 
-/-- The diagonal entries of a central element of `U(p, q)` agree: test its commutation with the
-rank-one matrix of the non-isotropic vector `eᵢ + 2 eₖ`, whose value `J i i + 4 J k k` is one of
-`±3`, `±5`. -/
+/-- The diagonal entries of a central element of $`U(p, q)` agree: test its commutation with the
+rank-one matrix of the non-isotropic vector $`e_i + 2 e_k`, whose value $`J_{ii} + 4 J_{kk}` is one
+of $`\pm3`, $`\pm5`. -/
 private theorem apply_self_eq_of_mem_center {g : indefiniteUnitaryGroup p q K}
     (hg : g ∈ Subgroup.center (indefiniteUnitaryGroup p q K)) (i k : p ⊕ q) :
     ((g : GL (p ⊕ q) K) : Matrix (p ⊕ q) (p ⊕ q) K) i i =
@@ -578,9 +610,10 @@ private theorem apply_self_eq_of_mem_center {g : indefiniteUnitaryGroup p q K}
   apply mul_right_cancel₀ (mul_ne_zero two_ne_zero (indefiniteDiagonal_apply_self_ne_zero k))
   linear_combination h
 
-/-- **The centre of `U(p, q)`**: over a field of characteristic zero, the elements of `U(p, q)`
-commuting with all of `U(p, q)` are the unit scalars `λ • 1` with `star λ * λ = 1`. Over `ℂ`
-these are the scalars of modulus one, and `PU(p, q)` is the quotient by them. -/
+/-- *The centre of $`U(p, q)`*: over a field of characteristic zero, the elements of $`U(p, q)`
+commuting with all of $`U(p, q)` are the unit scalars $`\lambda \cdot 1` with
+$`\operatorname{star}(\lambda) \cdot \lambda = 1`. Over $`\mathbb{C}` these are the scalars of
+modulus one, and $`PU(p, q)` is the quotient by them. -/
 theorem center_eq_range_scalarHom :
     Subgroup.center (indefiniteUnitaryGroup p q K) =
       (unitaryGroupOf.scalarHom (indefiniteDiagonal p q K)).range := by
@@ -604,8 +637,8 @@ theorem center_eq_range_scalarHom :
     exact mul_right_cancel₀ (indefiniteDiagonal_apply_self_ne_zero i₀) (by linear_combination h)
   exact ⟨⟨_, hu⟩, unitaryGroupOf.ext <| by rw [unitaryGroupOf.val_scalarHom]; exact hMs.symm⟩
 
-/-- **The centre of `U(p, q)` is cut out by the centre of the general linear group.** Over a field
-of characteristic zero, an element of `U(p, q)` commutes with every element of `U(p, q)` exactly
+/-- *The centre of $`U(p, q)` is cut out by the centre of the general linear group.* Over a field
+of characteristic zero, an element of $`U(p, q)` commutes with every element of $`U(p, q)` exactly
 when it commutes with every invertible matrix: both say that it is a scalar matrix. -/
 theorem center_eq_comap_center :
     Subgroup.center (indefiniteUnitaryGroup p q K) =

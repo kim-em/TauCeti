@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.GramSize.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Determinants of matrices of bounded size
 
@@ -17,12 +19,16 @@ at a time gives a determinant bound in terms of individual row and column budget
 one entry of each row and column contributes to a determinant term. This is useful for pairing
 minors when one frame vector requires a larger bound than all the others.
 
-The row-by-row determinant induction follows `New.Floors.Size.det_mem_ofSize` in
-`src/New/Spanning/Frames/Lengths.lean`, and the application to pairs of frames follows the
-determinant step of `New.Floors.Size.leadingMinor_mem_ofSize` in
-`src/New/Spanning/Frames/TwoGauges.lean`, both of [grh-lean],
+The row-by-row determinant induction follows the source's lemma on the size of a determinant in
+[src/New/Spanning/Frames/Lengths.lean][Lengths], and the application to pairs of frames follows the
+determinant step of [New.Floors.Size.leadingMinor_mem_ofSize][TwoGauges-60] in
+[src/New/Spanning/Frames/TwoGauges.lean][TwoGauges], both of \[grh-lean\],
 https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 The proof here uses Mathlib's Laplace expansion.
+
+[Lengths]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Lengths.lean
+[TwoGauges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/TwoGauges.lean
+[TwoGauges-60]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/TwoGauges.lean#L60
 -/
 
 public section
@@ -34,7 +40,7 @@ namespace TauCeti.GramSize
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A] [StarRing A]
   {J : Matrix ι ι A} (S : GramSize J)
 
-/-- The `Fin`-indexed induction for the row and column determinant bound. -/
+/-- The {name}`Fin`-indexed induction for the row and column determinant bound. -/
 private theorem det_fin_mem_of_row_col_sizes {k : ℕ} (hk : k ≤ Fintype.card ι + 1)
     (r c : Fin k → ℕ) {M : Matrix (Fin k) (Fin k) A}
     (hM : ∀ a b, M a b ∈ S.ofSize (r a + c b)) :
@@ -62,8 +68,9 @@ private theorem det_fin_mem_of_row_col_sizes {k : ℕ} (hk : k ≤ Fintype.card 
       rw [show k + 1 + 1 - 1 = k + 1 by omega]
       simpa only [Nat.add_assoc] using hsum
 
-/-- If entry `(a, b)` has size `r a + c b`, the determinant has size the sum of the
-row and column budgets plus `#κ - 1`. The order of the matrix must fit the bounded-sum axiom. -/
+/-- If entry $`(a, b)` has size $`r(a) + c(b)`, the determinant has size the sum of the row and
+column budgets plus {lean}`Fintype.card κ - 1`. The order of the matrix must fit the bounded-sum
+axiom. -/
 theorem det_mem_of_row_col_sizes {κ : Type*} [Fintype κ] [DecidableEq κ]
     (hκ : Fintype.card κ ≤ Fintype.card ι + 1) (r c : κ → ℕ) {M : Matrix κ κ A}
     (hM : ∀ a b, M a b ∈ S.ofSize (r a + c b)) :
@@ -72,9 +79,9 @@ theorem det_mem_of_row_col_sizes {κ : Type*} [Fintype κ] [DecidableEq κ]
   rw [← det_submatrix_equiv_self e M, ← e.sum_comp r, ← e.sum_comp c]
   exact S.det_fin_mem_of_row_col_sizes hκ (r ∘ e) (c ∘ e) (fun a b ↦ hM (e a) (e b))
 
-/-- A determinant with entries of size `i` has size `#κ * (i + 1)`, whenever its
-order is at most one more than the cardinality of the ambient index type `ι`. This includes the
-empty determinant. -/
+/-- A determinant with entries of size {lean}`i` has size {lean}`Fintype.card κ * (i + 1)`, whenever
+its order is at most one more than the cardinality of the ambient index type {lean}`ι`. This
+includes the empty determinant. -/
 theorem det_mem {κ : Type*} [Fintype κ] [DecidableEq κ] {i : ℕ}
     (hκ : Fintype.card κ ≤ Fintype.card ι + 1) {M : Matrix κ κ A}
     (hM : M ∈ S.matsOfSize i) : M.det ∈ S.ofSize (Fintype.card κ * (i + 1)) := by
@@ -107,9 +114,11 @@ theorem det_conjTranspose_mul_mul_mem_of_col_sizes {κ : Type*} [Fintype κ] [De
   · rw [det_mul_eq_zero_of_card_lt _ _ (by omega)]
     exact S.zero_mem _
 
-/-- The pairing determinant of two `κ`-indexed families of vectors, of sizes `i` and `j`, has
-size `#κ * (i + j + 4)`. A square minor of the pairing matrix of two larger families is the
-pairing determinant of its selected row and column families, indexed by a common `κ`. -/
+/-- The pairing determinant of two {lean}`κ`-indexed families of vectors, of sizes {lean}`i` and
+{lean}`j`, has size {lean}`Fintype.card κ * (i + j + 4)`. A square minor of the pairing matrix of
+two larger families is the pairing determinant of its selected row and column families, indexed by a
+common {lean}`κ`.
+-/
 theorem det_pairing_mem {κ : Type*} [Fintype κ] [DecidableEq κ] {i j : ℕ}
     {v w : κ → ι → A}
     (hv : ∀ c, v c ∈ S.vecsOfSize i) (hw : ∀ c, w c ∈ S.vecsOfSize j) :

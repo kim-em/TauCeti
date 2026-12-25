@@ -7,48 +7,54 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.Eigenvalue
 import Mathlib.Algebra.Group.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical graph of a max-plus matrix
 
-A closed walk of a square max-plus matrix `A` is critical when its weight is finite and its mean
+A closed walk of a square max-plus matrix $`A` is critical when its weight is finite and its mean
 is at least the mean of every closed walk. A critical arc is an arc of a critical closed walk, and
 a critical node is the tail of a critical arc. The critical arcs form the critical graph.
 
-When the maximum cycle mean of `A` is `0`, the critical closed walks are the closed walks of
-weight `0`, the critical nodes are the indices `i` with `kleenePlus A i i = 0`, and the columns of
-the Kleene plus at the critical nodes are eigenvectors for the eigenvalue `0`. Each such column
-`l ↦ kleenePlus A l r` is a potential: `A u v + kleenePlus A v r ≤ kleenePlus A u r` for all `u`
-and `v`, with equality along every critical arc `u → v`. Summing
-these equalities shows that every closed walk of critical arcs is critical, and that two walks of
-critical arcs with the same ends have the same weight.
+When the maximum cycle mean of $`A` is $`0`, the critical closed walks are the closed walks of
+weight $`0`, the critical nodes are the indices $`i` with $`\operatorname{kleenePlus}(A, i, i) = 0`,
+and the columns of the Kleene plus at the critical nodes are eigenvectors for the eigenvalue $`0`.
+Each such column $`l \mapsto \operatorname{kleenePlus}(A, l, r)` is a potential:
+$`A(u, v) + \operatorname{kleenePlus}(A, v, r) \le \operatorname{kleenePlus}(A, u, r)` for all $`u`
+and $`v`, with equality along every critical arc $`u \to v`. Summing these equalities shows that
+every closed walk of critical arcs is critical, and that two walks of critical arcs with the same
+ends have the same weight.
 
 ## Main definitions
 
-* `Matrix.IsCriticalCycle A c`: the closed walk `c` has finite weight and maximum mean.
-* `Matrix.IsCriticalArc A i j`: some critical closed walk traverses the arc `i → j`.
-* `Matrix.IsCriticalNode A i`: `i` is the tail of a critical arc.
-* `Matrix.spectralProjector A`: the matrix `Q j l = max_i (A⁺ j i + A⁺ i l)`, `i` over the
-  critical nodes and `A⁺ = kleenePlus A`.
+* {forward}`Matrix.IsCriticalCycle` $`A` $`c`: the closed walk $`c` has finite weight and maximum
+  mean.
+* {forward}`Matrix.IsCriticalArc` $`A` $`i` $`j`: some critical closed walk traverses the arc
+  $`i \to j`.
+* {forward}`Matrix.IsCriticalNode` $`A` $`i`: $`i` is the tail of a critical arc.
+* {forward}`Matrix.spectralProjector` $`A`: the matrix $`Q(j, l) = \max_i (A^+(j, i) + A^+(i, l))`,
+  $`i` over the critical nodes and $`A^+ = \operatorname{kleenePlus}(A)`.
 
 ## Main statements
 
-* `Matrix.isCriticalNode_iff_exists_isCriticalArc`: a node is critical if and only if it is the
-  head of a critical arc.
-* `Matrix.reflTransGen_isCriticalArc_comm`: two nodes are joined by a walk of critical arcs in one
-  direction exactly when they are joined in the other.
-* `Matrix.kleenePlus_apply_self_eq_zero_iff`: if the maximum cycle mean is `0`, then
-  `kleenePlus A i i = 0` if and only if `i` is a critical node.
-* `Matrix.isCriticalCycle_of_isCriticalArc`: a closed walk of critical arcs is critical.
-* `Matrix.walkWeight_eq_of_isCriticalArc`: if the maximum cycle mean is `0`, two walks of
+* {forward}`Matrix.isCriticalNode_iff_exists_isCriticalArc`: a node is critical if and only if it is
+  the head of a critical arc.
+* {forward}`Matrix.reflTransGen_isCriticalArc_comm`: two nodes are joined by a walk of critical arcs
+  in one direction exactly when they are joined in the other.
+* {forward}`Matrix.kleenePlus_apply_self_eq_zero_iff`: if the maximum cycle mean is $`0`, then
+  $`\operatorname{kleenePlus}(A, i, i) = 0` if and only if $`i` is a critical node.
+* {forward}`Matrix.isCriticalCycle_of_isCriticalArc`: a closed walk of critical arcs is critical.
+* {forward}`Matrix.walkWeight_eq_of_isCriticalArc`: if the maximum cycle mean is $`0`, two walks of
   critical arcs with the same first and the same last node have the same weight.
-* `Matrix.eq_sup_kleenePlus_of_isEigenpair`: if the maximum cycle mean is `0`, every eigenvector
-  `x` for the eigenvalue `0` satisfies `x l = max_i (kleenePlus A l i + x i)`, `i` over the
-  critical nodes.
-* `Matrix.isEigenpair_kleenePlus_col`: if the maximum cycle mean is `0`, the column of the
-  Kleene plus at a critical node is an eigenvector for the eigenvalue `0`.
-* `Matrix.kleenePlus_col_eq_of_reflTransGen`: if the maximum cycle mean is `0`, the columns of the
-  Kleene plus at two nodes joined by a walk of critical arcs are proportional.
+* {forward}`Matrix.eq_sup_kleenePlus_of_isEigenpair`: if the maximum cycle mean is $`0`, every
+  eigenvector $`x` for the eigenvalue $`0` satisfies
+  $`x(l) = \max_i(\operatorname{kleenePlus}(A, l, i) + x(i))`, $`i` over the critical nodes.
+* {forward}`Matrix.isEigenpair_kleenePlus_col`: if the maximum cycle mean is $`0`, the column of the
+  Kleene plus at a critical node is an eigenvector for the eigenvalue $`0`.
+* {forward}`Matrix.kleenePlus_col_eq_of_reflTransGen`: if the maximum cycle mean is $`0`, the
+  columns of the Kleene plus at two nodes joined by a walk of critical arcs are proportional.
 
 ## References
 
@@ -70,13 +76,13 @@ section Defs
 variable [AddCommMonoid R] [LE R]
 
 /-- A critical closed walk: its weight is finite and its mean is at least the mean of every
-closed walk. The means of closed walks of lengths `k + 1` and `k' + 1` are compared through
-`(k + 1) • w' ≤ (k' + 1) • w`. -/
+closed walk. The means of closed walks of lengths $`k + 1` and $`k' + 1` are compared through
+$`(k + 1) \cdot w' \le (k' + 1) \cdot w`. -/
 def IsCriticalCycle (A : Matrix n n (WithBot R)) {k : ℕ} (c : Fin (k + 1) → n) : Prop :=
   A.cycleWeight c ≠ ⊥ ∧
     ∀ (k' : ℕ) (c' : Fin (k' + 1) → n), (k + 1) • A.cycleWeight c' ≤ (k' + 1) • A.cycleWeight c
 
-/-- A critical arc: an arc `i → j` traversed by some critical closed walk. -/
+/-- A critical arc: an arc $`i \to j` traversed by some critical closed walk. -/
 def IsCriticalArc (A : Matrix n n (WithBot R)) (i j : n) : Prop :=
   ∃ (k : ℕ) (c : Fin (k + 1) → n), A.IsCriticalCycle c ∧ ∃ t, c t = i ∧ c (t + 1) = j
 
@@ -86,19 +92,19 @@ def IsCriticalNode (A : Matrix n n (WithBot R)) (i : n) : Prop :=
 
 variable {A : Matrix n n (WithBot R)}
 
-/-- Unfolds `Matrix.IsCriticalCycle`. -/
+/-- Unfolds {name}`Matrix.IsCriticalCycle`. -/
 theorem isCriticalCycle_iff {k : ℕ} {c : Fin (k + 1) → n} :
     A.IsCriticalCycle c ↔ A.cycleWeight c ≠ ⊥ ∧
       ∀ (k' : ℕ) (c' : Fin (k' + 1) → n), (k + 1) • A.cycleWeight c' ≤ (k' + 1) • A.cycleWeight c :=
   (Iff.rfl)
 
-/-- Unfolds `Matrix.IsCriticalArc`. -/
+/-- Unfolds {name}`Matrix.IsCriticalArc`. -/
 theorem isCriticalArc_iff {i j : n} :
     A.IsCriticalArc i j ↔
       ∃ (k : ℕ) (c : Fin (k + 1) → n), A.IsCriticalCycle c ∧ ∃ t, c t = i ∧ c (t + 1) = j :=
   (Iff.rfl)
 
-/-- Unfolds `Matrix.IsCriticalNode`. -/
+/-- Unfolds {name}`Matrix.IsCriticalNode`. -/
 theorem isCriticalNode_iff {i : n} : A.IsCriticalNode i ↔ ∃ j, A.IsCriticalArc i j :=
   (Iff.rfl)
 
@@ -127,7 +133,7 @@ theorem isCriticalNode_iff_exists_isCriticalArc {j : n} :
     exact ⟨c (t + 1 + 1), k, c, hc, t + 1, rfl, rfl⟩
 
 /-- The critical arcs are traversed in both directions by walks of critical arcs: the rest of a
-critical closed walk through `i → j` leads back from `j` to `i`. -/
+critical closed walk through $`i \to j` leads back from {lean}`j` to {lean}`i`. -/
 theorem IsCriticalArc.reflTransGen_rev {i j : n} (h : A.IsCriticalArc i j) :
     Relation.ReflTransGen A.IsCriticalArc j i := by
   obtain ⟨k, c, hc, t, rfl, rfl⟩ := isCriticalArc_iff.mp h
@@ -191,13 +197,15 @@ variable [AddCommMonoid R] [LinearOrder R] [Fintype n] [DecidableEq n]
 variable {A : Matrix n n (WithBot R)}
 
 open Classical in
-/-- The spectral projector `Q j l = max_i (kleenePlus A j i + kleenePlus A i l)`, the maximum over
-the critical nodes `i`. When there is no critical node, every entry is `⊥`. -/
+/-- The spectral projector
+$`Q(j, l) = \max_i(\operatorname{kleenePlus}(A, j, i) + \operatorname{kleenePlus}(A, i, l))`, the
+maximum over the critical nodes $`i`. When there is no critical node, every entry is
+{lean}`(⊥ : WithBot R)`. -/
 noncomputable def spectralProjector (A : Matrix n n (WithBot R)) : Matrix n n (WithBot R) :=
   of fun j l ↦ (univ.filter A.IsCriticalNode).sup fun i ↦ kleenePlus A j i + kleenePlus A i l
 
 open Classical in
-/-- The entry `(j, l)` of the spectral projector. -/
+/-- The entry $`(j, l)` of the spectral projector. -/
 theorem spectralProjector_apply (A : Matrix n n (WithBot R)) (j l : n) :
     spectralProjector A j l =
       (univ.filter A.IsCriticalNode).sup fun i ↦ kleenePlus A j i + kleenePlus A i l :=
@@ -316,8 +324,8 @@ theorem spectralProjector_apply_ne_bot_of_isIrreducible [Fintype n] [DecidableEq
 
 section Normalized
 
-/-- If the maximum cycle mean is `0`, a closed walk is critical if and only if its weight
-is `0`. -/
+/-- If the maximum cycle mean is $`0`, a closed walk is critical if and only if its weight
+is $`0`. -/
 theorem isCriticalCycle_iff_cycleWeight_eq_zero (h0 : IsGreatest A.cycleMeans 0) {k : ℕ}
     (c : Fin (k + 1) → n) : A.IsCriticalCycle c ↔ A.cycleWeight c = 0 := by
   constructor
@@ -345,8 +353,8 @@ theorem isCriticalArc_of_apply_add_mpPow_nonneg (h0 : 0 ∈ upperBounds A.cycleM
     ⟨(A.mem_cycleMeans_iff _).mpr ⟨l, w, by simpa using hw0⟩, h0⟩
   exact (isCriticalCycle_iff_cycleWeight_eq_zero hmax w).mpr hw0
 
-/-- If the maximum cycle mean is `0`, the diagonal entry of the Kleene plus at `i` is `0` if
-and only if `i` is a critical node. -/
+/-- If the maximum cycle mean is $`0`, the diagonal entry of the Kleene plus at {lean}`i` is $`0` if
+and only if {lean}`i` is a critical node. -/
 theorem kleenePlus_apply_self_eq_zero_iff (h0 : IsGreatest A.cycleMeans 0) (i : n) :
     kleenePlus A i i = 0 ↔ A.IsCriticalNode i := by
   have hA := mpPow_succ_apply_self_nonpos h0.2
@@ -382,11 +390,12 @@ theorem addWeight_le_kleenePlus_of_isCriticalNode_or_isCriticalNode [Quiver n]
 
 /-! ### Potentials
 
-A function `x` with `A u v + x v ≤ x u` for all `u` and `v` is a potential: a column of the Kleene
-plus is one when closed walks have nonpositive weight (`Matrix.apply_add_kleenePlus_le`). -/
+A function $`x` with $`A u v + x v \le x u` for all $`u` and $`v` is a potential: a column of the
+Kleene plus is one when closed walks have nonpositive weight
+({name}`Matrix.apply_add_kleenePlus_le`). -/
 
-/-- If the maximum cycle mean is `0`, every column of the Kleene plus is saturated along every
-critical arc: `A u v + kleenePlus A v r = kleenePlus A u r`. -/
+/-- If the maximum cycle mean is $`0`, every column of the Kleene plus is saturated along every
+critical arc: {lean}`A u v + kleenePlus A v r = kleenePlus A u r`. -/
 private theorem apply_add_kleenePlus_eq_of_isCriticalArc (h0 : IsGreatest A.cycleMeans 0) (r : n)
     {u v : n} (huv : A.IsCriticalArc u v) : A u v + kleenePlus A v r = kleenePlus A u r := by
   obtain ⟨k, c, hc, t, rfl, rfl⟩ := huv
@@ -394,7 +403,7 @@ private theorem apply_add_kleenePlus_eq_of_isCriticalArc (h0 : IsGreatest A.cycl
     ((isCriticalCycle_iff_cycleWeight_eq_zero h0 c).mp hc)
     (fun _ ↦ A.apply_add_kleenePlus_le (mpPow_succ_apply_self_nonpos h0.2) _ _ r) t
 
-/-- If the maximum cycle mean is `0`, the weight of a walk of critical arcs is the change of a
+/-- If the maximum cycle mean is $`0`, the weight of a walk of critical arcs is the change of a
 column of the Kleene plus between its ends. -/
 theorem walkWeight_add_kleenePlus_eq_of_isCriticalArc (h0 : IsGreatest A.cycleMeans 0)
     (r : n) {k : ℕ} (p : Fin (k + 1) → n)
@@ -404,7 +413,7 @@ theorem walkWeight_add_kleenePlus_eq_of_isCriticalArc (h0 : IsGreatest A.cycleMe
     fun t ↦ apply_add_kleenePlus_eq_of_isCriticalArc h0 r (hp t)
 
 omit [Fintype n] [DecidableEq n] in
-/-- If the maximum cycle mean is `0`, every closed walk of critical arcs has weight `0`. -/
+/-- If the maximum cycle mean is $`0`, every closed walk of critical arcs has weight $`0`. -/
 theorem cycleWeight_eq_zero_of_isCriticalArc [Finite n] (h0 : IsGreatest A.cycleMeans 0) {k : ℕ}
     (c : Fin (k + 1) → n) (hc : ∀ t, A.IsCriticalArc (c t) (c (t + 1))) :
     A.cycleWeight c = 0 := by
@@ -426,7 +435,7 @@ theorem cycleWeight_eq_zero_of_isCriticalArc [Finite n] (h0 : IsGreatest A.cycle
 
 end Normalized
 
-/-- **Closed walks of the critical graph.** Every closed walk all of whose arcs are critical is
+/-- *Closed walks of the critical graph.* Every closed walk all of whose arcs are critical is
 critical. -/
 theorem isCriticalCycle_of_isCriticalArc [Finite n] {k : ℕ} (c : Fin (k + 1) → n)
     (hc : ∀ t, A.IsCriticalArc (c t) (c (t + 1))) : A.IsCriticalCycle c := by
@@ -437,7 +446,7 @@ theorem isCriticalCycle_of_isCriticalArc [Finite n] {k : ℕ} (c : Fin (k + 1) �
   rw [← isCriticalCycle_map_add_iff (-μ), isCriticalCycle_iff_cycleWeight_eq_zero hB]
   exact cycleWeight_eq_zero_of_isCriticalArc hB c fun t ↦ (isCriticalArc_map_add_iff _).mpr (hc t)
 
-/-- **Walks of the critical graph.** If the maximum cycle mean is `0`, two walks all of whose arcs
+/-- *Walks of the critical graph.* If the maximum cycle mean is $`0`, two walks all of whose arcs
 are critical, with the same first and the same last node, have the same weight. -/
 theorem walkWeight_eq_of_isCriticalArc [Finite n] (h0 : IsGreatest A.cycleMeans 0) {k k' : ℕ}
     (p : Fin (k + 1) → n) (q : Fin (k' + 1) → n) (h₀ : p 0 = q 0)
@@ -468,16 +477,16 @@ theorem walkWeight_eq_of_isCriticalArc [Finite n] (h0 : IsGreatest A.cycleMeans 
 
 variable [Fintype n] [DecidableEq n]
 
-/-- **Critical columns are eigenvectors.** If the maximum cycle mean is `0`, the column of the
-Kleene plus at a critical node is an eigenvector for the eigenvalue `0`. -/
+/-- *Critical columns are eigenvectors.* If the maximum cycle mean is $`0`, the column of the
+Kleene plus at a critical node is an eigenvector for the eigenvalue $`0`. -/
 theorem isEigenpair_kleenePlus_col (h0 : IsGreatest A.cycleMeans 0) {i : n}
     (hi : A.IsCriticalNode i) : A.IsEigenpair 0 fun l ↦ kleenePlus A l i :=
   A.isEigenpair_kleenePlus_col_of_apply_self_eq_zero (mpPow_succ_apply_self_nonpos h0.2)
     ((kleenePlus_apply_self_eq_zero_iff h0 i).mpr hi)
 
-/-- **Critical columns are proportional.** If the maximum cycle mean is `0` and the node `j` is
-reached from the critical node `i` by a walk of critical arcs, the column of the Kleene plus at
-`j` is the column at `i` plus the constant `kleenePlus A i j`. -/
+/-- *Critical columns are proportional.* If the maximum cycle mean is $`0` and the node {lean}`j` is
+reached from the critical node {lean}`i` by a walk of critical arcs, the column of the Kleene plus
+at {lean}`j` is the column at {lean}`i` plus the constant {lean}`kleenePlus A i j`. -/
 theorem kleenePlus_col_eq_of_reflTransGen (h0 : IsGreatest A.cycleMeans 0) {i j : n}
     (hi : A.IsCriticalNode i) (hij : Relation.ReflTransGen A.IsCriticalArc i j) (l : n) :
     kleenePlus A l j = kleenePlus A l i + kleenePlus A i j := by
@@ -508,10 +517,10 @@ section Eigenvector
 variable {x : n → WithBot R}
 
 open Classical in
-/-- **Eigenvectors are combinations of critical columns.** If the maximum cycle mean is `0`,
-every eigenvector `x` for the eigenvalue `0` is the max-plus combination
-`x l = max_i (kleenePlus A l i + x i)` of the columns of the Kleene plus at the critical
-nodes `i`. -/
+/-- *Eigenvectors are combinations of critical columns.* If the maximum cycle mean is $`0`, every
+eigenvector {lean}`x` for the eigenvalue $`0` is the max-plus combination
+$`x(l) = \max_i(\operatorname{kleenePlus}(A, l, i) + x(i))` of the columns of the Kleene plus at the
+critical nodes $`i`. -/
 theorem eq_sup_kleenePlus_of_isEigenpair (h0 : IsGreatest A.cycleMeans 0)
     (hx : A.IsEigenpair 0 x) :
     x = fun l ↦ (univ.filter A.IsCriticalNode).sup fun i ↦ kleenePlus A l i + x i := by

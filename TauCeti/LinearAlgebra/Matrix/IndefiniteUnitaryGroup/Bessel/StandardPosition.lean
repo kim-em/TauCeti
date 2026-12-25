@@ -14,57 +14,75 @@ import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.Group
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Existence
 import TauCeti.LinearAlgebra.Matrix.RowCol
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard position in the split unitary group
 
-Let `J` be the split form `TauCeti.splitGram ϱ (TauCeti.middleGram 1)`: `ϱ` hyperbolic planes,
-the identity form on `X₀ = K^κ` and a line of norm `-1`. The standard frame
-(`TauCeti.besselFrameMatrix`) and inclusion of `X₀` (`TauCeti.besselInclusionMatrix`) form a
-position of `U(κ)` in `U(J)` (`TauCeti.isUnitaryPosition_besselFrameMatrix`). Over a field whose
-involution is not the identity, Witt's theorem carries every position whose last vector has norm
-`-1` to this one (`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix`). For a stationary
-position for `J` with last-vector norm `-1`, this gives the candidate point for a large Bessel
-period; that the period is large there needs further estimates, not part of this file.
+Let $`J` be the split form $`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))`:
+$`\varrho` hyperbolic planes, the identity form on $`X_0 = K^{\kappa}` and a line of norm $`-1`. The
+standard frame ({name}`TauCeti.besselFrameMatrix`) and inclusion of $`X_0`
+({name}`TauCeti.besselInclusionMatrix`) form a position of $`U(\kappa)` in $`U(J)`
+({forward}`TauCeti.isUnitaryPosition_besselFrameMatrix`). Over a field whose involution is not the
+identity, Witt's theorem carries every position whose last vector has norm $`-1` to this one
+({forward}`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix`). For a stationary position
+for $`J` with last-vector norm $`-1`, this gives the candidate point for a large Bessel period; that
+the period is large there needs further estimates, not part of this file.
 
-At such a point `x`, the Bessel group acts on the position as Laplace's method needs: for `u` in
-the unipotent Bessel group and `h ∈ U(κ)`, `u ι(h) - 1` lowers the standard flag and induces
-`h - 1` on `X₀` (`TauCeti.lowersFlag_and_inducesModFlag_besselFrameMatrix`), so
-`x⁻¹ (u ι(h) - 1) x` lowers the flag of `v` and induces `h - 1` on the image of `i₀`
-(`TauCeti.lowersFlag_and_inducesModFlag_conj_of_mul_eq_besselFrameMatrix`).
+At such a point $`x`, the Bessel group acts on the position as Laplace's method needs: for $`u` in
+the unipotent Bessel group and $`h \in U(\kappa)`, $`u \iota(h) - 1` lowers the standard flag and
+induces $`h - 1` on $`X_0` ({forward}`TauCeti.lowersFlag_and_inducesModFlag_besselFrameMatrix`), so
+$`x^{-1} (u \iota(h) - 1) x` lowers the flag of $`v` and induces $`h - 1` on the image of $`i_0`
+({forward}`TauCeti.lowersFlag_and_inducesModFlag_conj_of_mul_eq_besselFrameMatrix`).
 
 ## Main results
 
-* `TauCeti.isUnitaryPosition_besselFrameMatrix`,
-  `TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix`,
-  `TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_of_invertible_two`: the standard
-  position, and carrying every position of norm `-1` to it (via Witt's theorem when `star ≠ id`,
-  or by direct hyperbolic frame completion whenever `2` is invertible).
-* `TauCeti.splitInclusion_mul_besselFrameMatrix`: `ι(h)` fixes the frame.
-* `TauCeti.lowersFlag_besselFrameMatrix_of_mem_besselU`,
-  `TauCeti.sub_one_mul_besselInclusionMatrix_of_mem_besselU`: for `u` in `U`, `u - 1` maps the
-  frame and `X₀` into the span of the `e_a`, lowering the frame's flag.
-* `TauCeti.lowersFlag_and_inducesModFlag_besselFrameMatrix`,
-  `TauCeti.lowersFlag_and_inducesModFlag_conj_of_mul_eq_besselFrameMatrix`: the action of
-  `u ι(h)` on the standard position, and on a position carried to it.
-* `TauCeti.LowersFlag.apply_besselFrame_eq_zero`: a matrix lowering the standard flag vanishes at
-  `(i, besselFrame b)` whenever `b.val ≤ splitLevel i`.
-* `TauCeti.mem_positionGroup_besselFrameMatrix_iff`,
-  `TauCeti.mem_positionGroup_iff_exists_frameEquiv_mul_eq`: when `N` is left-regular, the position
-  group of the standard frame equals the Bessel group `besselU * ι(U(κ))`, and for any `y` pulling
-  `splitGram ϱ (middleGram N)` back to `J` and carrying `v` to the standard frame,
-  `positionGroup J v` is the `frameEquiv`-image of the Bessel group.
+* {forward}`TauCeti.isUnitaryPosition_besselFrameMatrix`,
+  {forward}`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix`,
+  {forward}`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_of_invertible_two`: the
+  standard position, and carrying every position of norm $`-1` to it (via Witt's theorem when
+  $`\operatorname{star} \ne \operatorname{id}`, or by direct hyperbolic frame completion whenever
+  $`2` is invertible).
+* {forward}`TauCeti.splitInclusion_mul_besselFrameMatrix`: $`\iota(h)` fixes the frame.
+* {forward}`TauCeti.lowersFlag_besselFrameMatrix_of_mem_besselU`,
+  {forward}`TauCeti.sub_one_mul_besselInclusionMatrix_of_mem_besselU`: for $`u` in $`U`, $`u - 1`
+  maps the frame and $`X_0` into the span of the $`e_a`, lowering the frame's flag.
+* {forward}`TauCeti.lowersFlag_and_inducesModFlag_besselFrameMatrix`,
+  {forward}`TauCeti.lowersFlag_and_inducesModFlag_conj_of_mul_eq_besselFrameMatrix`: the action of
+  $`u \iota(h)` on the standard position, and on a position carried to it.
+* {forward}`TauCeti.LowersFlag.apply_besselFrame_eq_zero`: a matrix lowering the standard flag
+  vanishes at {forward_lean (ns := TauCeti.LowersFlag)}`(i, besselFrame b)` whenever
+  $`b \le \operatorname{splitLevel}(i)`.
+* {forward}`TauCeti.mem_positionGroup_besselFrameMatrix_iff`,
+  {forward}`TauCeti.mem_positionGroup_iff_exists_frameEquiv_mul_eq`: when $`N` is left-regular, the
+  position group of the standard frame equals the Bessel group
+  $`\operatorname{besselU} \cdot \iota(U(\kappa))`, and for any $`y` pulling
+  $`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(N))` back to $`J` and carrying $`v`
+  to the standard frame, $`\operatorname{positionGroup}(J, v)` is the
+  {name (full := Matrix.unitaryGroupOf.frameEquiv)}`frameEquiv`-image of the Bessel group.
 
-Adapted from the first half of
-`New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le` in
-`grh/src/New/Spanning/Bessel/LargeFunction.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), where the position is given in sign coordinates, and from
-`New.DiscreteSeries.exists_sub_one_mul_frameCols_eq`, `exists_sub_one_mul_definiteCols_eq`,
-`lowersFlag_besselPairHom`, `inducesOn_besselPairHom`, `exists_besselGraph_fst_eq` (the source for
-the standard-frame argument in `TauCeti.mem_positionGroup_besselFrameMatrix_iff`), and
-`exists_besselPairHom_fst_eq` in the same file, stated there for the group `R` written in the
-frame of signs.
+Adapted from the first half of the source's lemma carrying a position to the frame columns with
+bounded Bessel length in [grh/src/New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), where the position is given in sign coordinates, and from
+[`New.DiscreteSeries.exists_sub_one_mul_frameCols_eq`][LargeFunction-128],
+[`New.DiscreteSeries.exists_sub_one_mul_definiteCols_eq`][LargeFunction-147],
+[`New.DiscreteSeries.lowersFlag_besselPairHom`][LargeFunction-308],
+[`New.DiscreteSeries.inducesOn_besselPairHom`][LargeFunction-320],
+[`New.DiscreteSeries.exists_besselGraph_fst_eq`][LargeFunction-160] (the source for
+the standard-frame argument in {forward}`TauCeti.mem_positionGroup_besselFrameMatrix_iff`), and the
+analogous lemma on the first component of the Bessel pair homomorphism in the same file, stated
+there for the group $`R` written in the frame of signs.
+
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LargeFunction-128]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L128
+[LargeFunction-147]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L147
+[LargeFunction-160]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L160
+[LargeFunction-308]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L308
+[LargeFunction-320]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L320
 -/
 
 public section
@@ -76,8 +94,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [StarRing K] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 variable (K ϱ κ) in
-/-- The standard frame `e₀, …, e_{ϱ-1}, z` and the standard inclusion of `X₀` form a position of
-`U(κ)` in the unitary group of the split form `splitGram ϱ (middleGram 1)`. -/
+/-- The standard frame $`e_0, \ldots, e_{\varrho-1}, z` and the standard inclusion of $`X_0` form a
+position of $`U(\kappa)` in the unitary group of the split form
+$`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))`. -/
 theorem isUnitaryPosition_besselFrameMatrix :
     IsUnitaryPosition (splitGram ϱ (middleGram (κ := κ) (1 : K))) (1 : Matrix κ κ K) ϱ
       besselFrameMatrix besselInclusionMatrix where
@@ -97,9 +116,10 @@ theorem isUnitaryPosition_besselFrameMatrix :
     ext i a
     induction a using Fin.lastCases <;> simp [Matrix.mul_apply]
 
-/-- **Carrying a position to the standard frame.** Over a field whose involution is not the
-identity, every position `(v, i₀)` of `U(κ)` in `U(splitGram ϱ (middleGram 1))` whose last vector
-has norm `-1` is carried by some `x` of that group to the standard frame and inclusion. -/
+/-- *Carrying a position to the standard frame.* Over a field whose involution is not the identity,
+every position $`(v, i_0)` of $`U(\kappa)` in
+$`U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)))` whose last vector has norm
+$`-1` is carried by some $`x` of that group to the standard frame and inclusion. -/
 theorem IsUnitaryPosition.exists_mul_eq_besselFrameMatrix (hσ : ∃ z : K, star z ≠ z)
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) K} {i₀ : Matrix (BesselIndex ϱ κ) κ K}
     (hP : IsUnitaryPosition (splitGram ϱ (middleGram (κ := κ) (1 : K))) 1 ϱ v i₀)
@@ -115,11 +135,12 @@ theorem IsUnitaryPosition.exists_mul_eq_besselFrameMatrix (hσ : ∃ z : K, star
     (mulVec_injective_iff_isUnit.mpr isUnit_one) (isUnitaryPosition_besselFrameMatrix K ϱ κ)
     (by rw [h, besselFrameMatrix_selfGram]; simp)
 
-/-- **Carrying a position to the standard frame when `2` is invertible.** Over any field with `2`
-invertible (including `ℝ`), every position `(v, i₀)` of `U(κ)` in `U(splitGram ϱ (middleGram 1))`
-whose last vector has norm `-1` is carried by some `x` of that group to the standard frame and
-inclusion, constructed by completing the first `ϱ` columns of `v` to a hyperbolic frame with core
-`[i₀, v_last]` (`TauCeti.IsotropicSplitting.exists_dual_isotropic`). -/
+/-- *Carrying a position to the standard frame when $`2` is invertible.* Over any field with $`2`
+invertible (including $`\mathbb{R}`), every position $`(v, i_0)` of $`U(\kappa)` in
+$`U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)))` whose last vector has norm
+$`-1` is carried by some $`x` of that group to the standard frame and inclusion, constructed by
+completing the first {lean}`ϱ` columns of {lean}`v` to a hyperbolic frame with core
+$`[i_0, v_{\mathrm{last}}]` ({name}`TauCeti.IsotropicSplitting.exists_dual_isotropic`). -/
 theorem IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_of_invertible_two [Invertible (2 : K)]
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) K} {i₀ : Matrix (BesselIndex ϱ κ) κ K}
     (hP : IsUnitaryPosition (splitGram ϱ (middleGram (κ := κ) (1 : K))) 1 ϱ v i₀)
@@ -180,8 +201,8 @@ theorem IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_of_invertible_two [Inv
   · rw [← hgi, ← Matrix.mul_assoc, hinv, Matrix.one_mul]
   · rw [← hgv, ← Matrix.mul_assoc, hinv, Matrix.one_mul]
 
-/-- If `Y` lowers the standard Bessel flag `besselFrameMatrix`, then `Y i (besselFrame b) = 0`
-whenever `b.val ≤ splitLevel i`. -/
+/-- If {lean}`Y` lowers the standard Bessel flag {name}`besselFrameMatrix`, then
+{lean}`Y i (besselFrame b) = 0` whenever {lean}`b.val ≤ splitLevel i`. -/
 theorem LowersFlag.apply_besselFrame_eq_zero {R : Type*} [Semiring R]
     {Y : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R} {σ : R}
     (hY : LowersFlag (besselFrameMatrix (ϱ := ϱ) (κ := κ)) Y σ)
@@ -204,7 +225,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R] [StarRing R]
 
-/-- `ι(h)` fixes the frame vectors. -/
+/-- $`\iota(h)` fixes the frame vectors. -/
 @[simp↓]
 theorem splitInclusion_mul_besselFrameMatrix (N : R) (h : unitaryGroup κ R) :
     ((splitInclusion ϱ N h : GL (BesselIndex ϱ κ) R) :
@@ -219,12 +240,14 @@ local notation "⌜" g "⌝" =>
 variable {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {u : unitaryGroupOf (splitGram ϱ T)} {N : R}
   {w : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))}
 
-/-- `u - 1` vanishes at every entry `(i, j)` with `level j ≤ level i`, for `u` in `U`. -/
+/-- $`u - 1` vanishes at every entry $`(i, j)` with
+$`\operatorname{level}(j) \le \operatorname{level}(i)`, for {lean}`u` in $`U`. -/
 private theorem sub_one_apply_eq_zero_of_mem_besselU (hu : u ∈ besselU ϱ T)
     {i j : BesselIndex ϱ κ} (hij : splitLevel j ≤ splitLevel i) : (⌜u⌝ - 1) i j = 0 :=
   sub_eq_zero.2 ((mem_besselU_iff_forall_le _ _).1 hu i j hij)
 
-/-- For `u` in the unipotent Bessel group, `u - 1` maps each `x_i` into the span of the `e_a`. -/
+/-- For {lean}`u` in the unipotent Bessel group, $`u - 1` maps each $`x_i` into the span of the
+$`e_a`. -/
 theorem sub_one_mul_besselInclusionMatrix_of_mem_besselU (hu : u ∈ besselU ϱ T) :
     (⌜u⌝ - 1) * besselInclusionMatrix =
       (besselFrameMatrix (ϱ := ϱ) (κ := κ)).submatrix id Fin.castSucc *
@@ -235,8 +258,8 @@ theorem sub_one_mul_besselInclusionMatrix_of_mem_besselU (hu : u ∈ besselU ϱ 
       ((splitLevel_middle _).trans_le
         (le_splitLevel_of_forall_inl le_rfl fun _ h ↦ (Sum.inr_ne_inl h).elim))
 
-/-- For `u` in the unipotent Bessel group, `u - 1` maps each frame vector `f_b` into the span of
-the `e_a` with `a < b`, with sum `σ = ∑_a u (e_a, f_{a+1})`. -/
+/-- For {lean}`u` in the unipotent Bessel group, $`u - 1` maps each frame vector $`f_b` into the
+span of the $`e_a` with $`a < b`, with sum $`\sigma = \sum_a u (e_a, f_{a+1})`. -/
 theorem lowersFlag_besselFrameMatrix_of_mem_besselU (hu : u ∈ besselU ϱ T) :
     LowersFlag besselFrameMatrix (⌜u⌝ - 1)
       (∑ a : Fin ϱ, ⌜u⌝ (Sum.inl a) (besselFrame a.succ)) := by
@@ -251,9 +274,9 @@ theorem lowersFlag_besselFrameMatrix_of_mem_besselU (hu : u ∈ besselU ϱ T) :
     rw [Matrix.of_apply, Matrix.sub_apply, Matrix.one_apply_ne, sub_zero]
     exact fun h ↦ by simpa using congrArg splitLevel h
 
-/-- **The Bessel group lowers the standard flag.** For `w` in the unipotent Bessel group and
-`h ∈ U(κ)`, `w ι(h) - 1` lowers the flag of the standard frame, with sum
-`σ = ∑_a w (e_a, f_{a+1})`, and induces `h - 1` on the standard inclusion of `X₀`. -/
+/-- *The Bessel group lowers the standard flag.* For {lean}`w` in the unipotent Bessel group and
+$`h \in U(\kappa)`, $`w \iota(h) - 1` lowers the flag of the standard frame, with sum
+$`\sigma = \sum_a w (e_a, f_{a+1})`, and induces $`h - 1` on the standard inclusion of $`X_0`. -/
 theorem lowersFlag_and_inducesModFlag_besselFrameMatrix (hw : w ∈ besselU ϱ (middleGram N))
     (h : unitaryGroup κ R) :
     LowersFlag besselFrameMatrix (⌜w * splitInclusion ϱ N h⌝ - 1)
@@ -275,11 +298,12 @@ theorem lowersFlag_and_inducesModFlag_besselFrameMatrix (hw : w ∈ besselU ϱ (
   simp only [Matrix.add_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, Matrix.mul_assoc]
   abel
 
-/-- **The Bessel group at a point carrying a position to the standard one.** If `x` carries the
-position `(v, i₀)` to the standard frame and inclusion (as in
-`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix`) and `x' x = 1`, then for `w` in the
-unipotent Bessel group and `h ∈ U(κ)`, `x' (w ι(h) - 1) x` lowers the flag of `v`, with sum
-`σ = ∑_a w (e_a, f_{a+1})`, and induces `h - 1` on the image of `i₀`. -/
+/-- *The Bessel group at a point carrying a position to the standard one.* If {lean}`x` carries the
+position $`(v, i_0)` to the standard frame and inclusion (as in
+{name}`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix`) and {lean}`x' * x = 1`, then for
+{lean}`w` in the unipotent Bessel group and $`h \in U(\kappa)`, $`x' (w \iota(h) - 1) x` lowers the
+flag of {lean}`v`, with sum $`\sigma = \sum_a w (e_a, f_{a+1})`, and induces $`h - 1` on the image
+of {lean}`i₀`. -/
 theorem lowersFlag_and_inducesModFlag_conj_of_mul_eq_besselFrameMatrix
     {x x' : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R} (hx : x' * x = 1)
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) R} {i₀ : Matrix (BesselIndex ϱ κ) κ R}
@@ -294,11 +318,11 @@ theorem lowersFlag_and_inducesModFlag_conj_of_mul_eq_besselFrameMatrix
   rw [← hi] at h₂
   exact ⟨h₁.conj_of_mul hx, h₂.conj_of_mul hx⟩
 
-/-- **The position group of the standard frame is the Bessel group.** When `N` is left-regular,
-an element `g` of `U(splitGram ϱ (middleGram N))` lies in
-`positionGroup (splitGram ϱ (middleGram N)) besselFrameMatrix` (that is, `g - 1` lowers the flag of
-the standard frame) if and only if `g = w * ι(h)` for some `w` in the unipotent Bessel group and
-`h ∈ U(κ)`. -/
+/-- *The position group of the standard frame is the Bessel group.* When {lean}`N` is left-regular,
+an element {lean}`g` of $`U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(N)))` lies
+in {lean}`positionGroup (splitGram ϱ (middleGram (κ := κ) N)) besselFrameMatrix` (that is, $`g - 1`
+lowers the flag of the standard frame) if and only if $`g = w \cdot \iota(h)` for some $`w` in the
+unipotent Bessel group and $`h \in U(\kappa)`. -/
 theorem mem_positionGroup_besselFrameMatrix_iff (hN : IsLeftRegular N)
     {g : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))} :
     g ∈ positionGroup (splitGram ϱ (middleGram (κ := κ) N)) besselFrameMatrix ↔
@@ -330,10 +354,11 @@ theorem mem_positionGroup_besselFrameMatrix_iff (hN : IsLeftRegular N)
   · rintro ⟨w, hw, h, rfl⟩
     exact mem_positionGroup_iff.mpr ⟨_, (lowersFlag_and_inducesModFlag_besselFrameMatrix hw h).1⟩
 
-/-- **Characterization of a position group via the Bessel group.** When `N` is left-regular, if `y`
-pulls `splitGram ϱ (middleGram N)` back to `J` and carries `v` to `besselFrameMatrix`, then
-`g ∈ positionGroup J v` if and only if `g` is the `frameEquiv hy`-image of `w * ι(h)` for some
-`w ∈ besselU ϱ (middleGram N)` and `h ∈ U(κ)`. -/
+/-- *Characterization of a position group via the Bessel group.* When {lean}`N` is left-regular, if
+{lean}`y` pulls $`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(N))` back to {name}`J`
+and carries {lean}`v` to {name}`besselFrameMatrix`, then {lean}`g ∈ positionGroup J v` if and only
+if {lean}`g` is the {lean}`unitaryGroupOf.frameEquiv hy`-image of $`w \cdot \iota(h)` for some
+$`w \in \operatorname{besselU}(\varrho, \operatorname{middleGram}(N))` and $`h \in U(\kappa)`. -/
 theorem mem_positionGroup_iff_exists_frameEquiv_mul_eq (hN : IsLeftRegular N)
     {J : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R}
     {y : GL (BesselIndex ϱ κ) R}

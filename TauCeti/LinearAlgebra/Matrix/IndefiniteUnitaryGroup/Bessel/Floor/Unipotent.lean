@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vector action of the unipotent floor subgroups `𝒩_{<l}`
+# Vector action of the unipotent floor subgroups $`\mathcal{N}_{<l}`
 
-An element of `𝒩_{<l} = TauCeti.unipotentBelow ϱ T l` agrees with `1` on every entry whose column
-has collapsed level at most that of the row, so outside the rows `e_c` with `c < l` it fixes every
-vector vanishing at `e*_c` for `c < l` (`TauCeti.mulVec_apply_of_mem_unipotentBelow`).
+An element of $`\mathcal{N}_{<l}` = {forward_lean}`TauCeti.unipotentBelow ϱ T l` agrees with $`1` on
+every entry whose column has collapsed level at most that of the row, so outside the rows $`e_c`
+with $`c < l` it fixes every vector vanishing at $`e^*_c` for $`c < l`
+({forward}`TauCeti.mulVec_apply_of_mem_unipotentBelow`).
 -/
 
 public section
@@ -24,8 +28,8 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- An element `ν` of `𝒩_{<l}` does not change the entries, outside the rows `e_c` with `c < l`,
-of a vector vanishing at the `e*_c` with `c < l`. -/
+/-- An element {lean}`ν` of $`\mathcal{N}_{<l}` does not change the entries, outside the rows $`e_c`
+with $`c < l`, of a vector vanishing at the $`e^*_c` with $`c < l`. -/
 theorem mulVec_apply_of_mem_unipotentBelow {l : ℕ} {ν : unitaryGroupOf (splitGram ϱ T)}
     (hν : ν ∈ unipotentBelow ϱ T l) {w : BesselIndex ϱ κ → R}
     (hw : ∀ c : Fin ϱ, (c : ℕ) < l → w (.inr (.inr c)) = 0) {i : BesselIndex ϱ κ}

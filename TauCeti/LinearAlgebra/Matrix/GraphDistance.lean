@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices supported within a graph distance
 
-For a graph `G` on the index type of a square matrix, the entries of a matrix may vanish between
-vertices that are far apart in `G`. This file records that supports within distances `a` and `b`
-multiply to a support within distance `a + b`, the matrix form of the triangle inequality for
-`SimpleGraph.edist`.
+For a graph $`G` on the index type of a square matrix, the entries of a matrix may vanish between
+vertices that are far apart in $`G`. This file records that supports within distances $`a` and $`b`
+multiply to a support within distance $`a + b`, the matrix form of the triangle inequality for
+{name}`SimpleGraph.edist`.
 
 ## Main results
 
-* `Matrix.mul_apply_eq_zero_of_lt_edist`: if `A` vanishes between vertices at distance greater
-  than `a` and `B` between vertices at distance greater than `b`, then `A * B` vanishes between
-  vertices at distance greater than `a + b`.
+* {forward}`Matrix.mul_apply_eq_zero_of_lt_edist`: if $`A` vanishes between vertices at distance
+  greater than $`a` and $`B` between vertices at distance greater than $`b`, then $`A \cdot B`
+  vanishes between vertices at distance greater than $`a + b`.
 
-The product-support lemma is adapted from a step of `femPrecision_eq_zero_of_lt_edist` in
-`MSSS/Lattice/SPDE.lean` of https://github.com/bjbraams/lean-MSSS.
+The product-support lemma is adapted from a step of
+{name (scope := "TauCeti.NumericalAnalysis.Galerkin.FiniteElementPrecision")}`femPrecision_eq_zero_of_lt_edist`
+in the file MSSS/Lattice/SPDE.lean of https://github.com/bjbraams/lean-MSSS.
 -/
 
 public section
@@ -32,9 +36,9 @@ namespace Matrix
 
 variable {ι R : Type*} [Fintype ι] [NonUnitalNonAssocSemiring R]
 
-/-- If `A` vanishes between vertices of `G` at distance greater than `a` and `B` between vertices
-at distance greater than `b`, then `A * B` vanishes between vertices at distance greater than
-`a + b`. -/
+/-- If {lean}`A` vanishes between vertices of {lean}`G` at distance greater than {lean}`a` and
+{lean}`B` between vertices at distance greater than {lean}`b`, then $`A \cdot B` vanishes between
+vertices at distance greater than $`a + b`. -/
 theorem mul_apply_eq_zero_of_lt_edist (G : SimpleGraph ι) {A B : Matrix ι ι R} {a b : ℕ∞}
     (hA : ∀ i j, a < G.edist i j → A i j = 0) (hB : ∀ i j, b < G.edist i j → B i j = 0)
     {i j : ι} (hij : a + b < G.edist i j) : (A * B) i j = 0 := by

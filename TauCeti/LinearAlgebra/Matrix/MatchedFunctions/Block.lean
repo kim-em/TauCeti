@@ -12,27 +12,34 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.ComplementaryMinor
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.NumberTheory.MulChar.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Block functions are matched
 
-Let `f` be a function on `a × b` matrices over a subring `O`. On integral row frames
-`x = [x₁ | x₂]` the row block function is `χ⁻¹ (det x₂) * f (x₂⁻¹ * x₁)`, and on integral column
-frames `y = [y₁; y₂]` the column block function is `χ⁻¹ (det y₁) * f (-(y₂ * y₁⁻¹))`; both are
-extended by zero off integral matrices, and vanish unless the square block is invertible.
-Jacobi's identity for complementary minors makes them partners.
+Let $`f` be a function on $`a \times b` matrices over a subring $`O`. On integral row frames
+$`x = [x_1 \mid x_2]` the row block function is $`\chi^{-1}(\det x_2) \cdot f(x_2^{-1} x_1)`, and
+on integral column frames $`y = [y_1; y_2]` the column block function is
+$`\chi^{-1}(\det y_1) \cdot f(-(y_2 y_1^{-1}))`; both are extended by zero off integral matrices,
+and vanish unless the square block is invertible. Jacobi's identity for complementary minors makes
+them partners.
 
 ## Main results
 
-* `Subring.blockRowDatum`, `Subring.blockColDatum`: the block functions of `f`.
-* `Subring.areMatrixPartners_blockData`: the block functions of `f` are partners.
-* `Subring.areMatrixPartners_top_blockData`: the case of `χ` and `f` over `A` itself, matched
-  over `⊤`.
+* {forward}`Subring.blockRowDatum`, {forward}`Subring.blockColDatum`: the block functions of $`f`.
+* {forward}`Subring.areMatrixPartners_blockData`: the block functions of $`f` are partners.
+* {forward}`Subring.areMatrixPartners_top_blockData`: the case of $`\chi` and $`f` over $`A`
+  itself, matched over $`\top`.
 
-The block functions and their matching follow `New.Rows.blockRowDatum`,
-`New.Rows.blockColDatum` and `New.Rows.areMatched_block` in
-[lsernau/grh-lean, `New/Determinant/Exchange/MatchingPartners.lean` at `72fead1`][short-proof].
+The block functions and their matching follow [New.Rows.blockRowDatum][MatchingPartners-57],
+[New.Rows.blockColDatum][MatchingPartners-64] and
+[New.Rows.areMatched\_block][MatchingPartners-74] in
+[lsernau/grh-lean, New/Determinant/Exchange/MatchingPartners.lean at commit 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
+[MatchingPartners-57]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean#L57
+[MatchingPartners-64]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean#L64
+[MatchingPartners-74]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean#L74
 -/
 
 public section
@@ -50,8 +57,8 @@ section Row
 
 variable [Fintype a] [DecidableEq a]
 
-/-- The row block function `χ⁻¹ (det x₂) * f (x₂⁻¹ * x₁)` at integral `x = [x₁ | x₂]`,
-extended by zero off integral matrices. -/
+/-- The row block function $`\chi^{-1}(\det x_2) \cdot f(x_2^{-1} \cdot x_1)` at integral
+$`x = [x_1 | x_2]`, extended by zero off integral matrices. -/
 def blockRowDatum : Matrix a (b ⊕ a) A → C :=
   Function.extend (fun x : Matrix a (b ⊕ a) O ↦ x.map Subtype.val)
     (fun x ↦ χ⁻¹ x.toCols₂.det * f (x.toCols₂⁻¹ * x.toCols₁)) 0
@@ -74,8 +81,8 @@ section Col
 
 variable [Fintype b] [DecidableEq b]
 
-/-- The column block function `χ⁻¹ (det y₁) * f (-(y₂ * y₁⁻¹))` at integral `y = [y₁; y₂]`,
-extended by zero off integral matrices. -/
+/-- The column block function $`\chi^{-1}(\det y_1) \cdot f(-(y_2 \cdot y_1^{-1}))` at integral
+$`y = \begin{bmatrix} y_1 \\ y_2 \end{bmatrix}`, extended by zero off integral matrices. -/
 def blockColDatum : Matrix (b ⊕ a) b A → C :=
   Function.extend (fun y : Matrix (b ⊕ a) b O ↦ y.map Subtype.val)
     (fun y ↦ χ⁻¹ y.toRows₁.det * f (-(y.toRows₂ * y.toRows₁⁻¹))) 0
@@ -96,7 +103,7 @@ end Col
 
 variable [Fintype b] [Fintype a] [DecidableEq b] [DecidableEq a]
 
-/-- The values of the block functions at complementary frames differ by `χ (det g)`. -/
+/-- The values of the block functions at complementary frames differ by $`\chi(\det g)`. -/
 private theorem blockRowDatum_toRows₂_inv (g : GL (b ⊕ a) O) :
     χ⁻¹ g⁻¹.val.toBlocks₂₂.det * f (g⁻¹.val.toBlocks₂₂⁻¹ * g⁻¹.val.toBlocks₂₁) =
       χ g.val.det * (χ⁻¹ g.val.toBlocks₁₁.det *
@@ -128,8 +135,9 @@ private theorem blockRowDatum_toRows₂_inv (g : GL (b ⊕ a) O) :
       exact fun h ↦ hx₂ h.1
     rw [χ⁻¹.map_nonunit hx₂, χ⁻¹.map_nonunit hy₁, zero_mul, zero_mul, mul_zero]
 
-/-- **Block functions are matched.** The row block function `χ⁻¹ (det x₂) * f (x₂⁻¹ * x₁)` and
-the column block function `χ⁻¹ (det y₁) * f (-(y₂ * y₁⁻¹))` of any `f` are partners. -/
+/-- *Block functions are matched.* The row block function
+$`\chi^{-1}(\det x_2) \cdot f(x_2^{-1} \cdot x_1)` and the column block function
+$`\chi^{-1}(\det y_1) \cdot f(-(y_2 \cdot y_1^{-1}))` of any {lean}`f` are partners. -/
 theorem areMatrixPartners_blockData :
     O.AreMatrixPartners χ (O.blockRowDatum χ f) (O.blockColDatum χ f) := by
   refine ⟨fun x hx ↦ ?_, fun y hy ↦ ?_, fun g ↦ ?_⟩
@@ -152,15 +160,18 @@ theorem areMatrixPartners_blockData :
   · rw [blockRowDatum_map, blockColDatum_map]
     exact blockRowDatum_toRows₂_inv O χ f g
 
-/-- Over `⊤`, the inclusion into `A` commutes with the nonsingular inverse. -/
+/-- Over {lean}`(⊤ : Subring A)`, the inclusion into {lean}`A` commutes with the nonsingular
+inverse. -/
 private theorem map_top_subtype_inv {n : Type*} [Fintype n] [DecidableEq n]
     (M : Matrix n n (⊤ : Subring A)) :
     M⁻¹.map (⊤ : Subring A).subtype = (M.map (⊤ : Subring A).subtype)⁻¹ :=
   map_nonsing_inv Subring.topEquiv M
 
-/-- **Block functions over the ring itself are matched.** For `χ` and `f` over `A`, the row block
-function `χ⁻¹ (det x₂) * f (x₂⁻¹ * x₁)` and the column block function
-`χ⁻¹ (det y₁) * f (-(y₂ * y₁⁻¹))` are partners for `χ` over `⊤`. -/
+/-- *Block functions over the ring itself are matched.* For {lean}`χ` and {lean}`f` over {lean}`A`,
+the row block function $`\chi^{-1}(\det x_2) \cdot f(x_2^{-1} \cdot x_1)` and the column block
+function $`\chi^{-1}(\det y_1) \cdot f(-(y_2 \cdot y_1^{-1}))` are partners for {lean}`χ` over
+{lean}`(⊤ : Subring A)`.
+-/
 theorem areMatrixPartners_top_blockData (χ : MulChar A C) (f : Matrix a b A → C) :
     (⊤ : Subring A).AreMatrixPartners (χ.domRestrict ⊤)
       (fun x ↦ χ⁻¹ x.toCols₂.det * f (x.toCols₂⁻¹ * x.toCols₁))

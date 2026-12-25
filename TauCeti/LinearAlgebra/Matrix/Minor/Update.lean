@@ -10,6 +10,8 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 import Mathlib.LinearAlgebra.Matrix.RowCol
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Principal minors after replacing a column
 
@@ -47,7 +49,7 @@ theorem principalMinor_updateCol_of_mem (A : Matrix V V R) (s : Finset V)
   simp [updateCol_apply, Subtype.ext_iff]
 
 /-- Splitting the column-replacement convolution according to whether the replaced column
-belongs to `s` leaves one unchanged minor in each summand. -/
+belongs to {lean}`s` leaves one unchanged minor in each summand. -/
 theorem sum_principalMinor_updateCol_mul_compl [Fintype V] (A : Matrix V V R)
     (s : Finset V) (v : V → R) :
     (∑ k, (A.updateCol k v).principalMinor s * (A.updateCol k v).principalMinor sᶜ) =

@@ -7,31 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices preserving a symmetric matrix over a field
 
-Let `A` be a symmetric matrix over a field of characteristic different from two. The matrices `X`
-with `Xᵀ * A * X = A`, which form `Matrix.isometryMatrices A`, act transitively on the vectors `x`
-with a given nonzero value of `xᵀ A x`, by the reflection transport
-`QuadraticMap.reflectionTransport`. When `A` is moreover nondegenerate, these matrices are
-identified with the isometry group `LinearMap.isometryGroup` of the bilinear form with
-Gram matrix `A`, so the orbit–stabilizer theorem `MulAction.orbitProdStabilizerEquivGroup` gives
-`#O(A) = N(c) · #Stab(e)` for any `e` with `eᵀ A e = c ≠ 0`, where `N(c)` is the number of
-solutions of `xᵀ A x = c`. When `A` is block diagonal with last block the `1 × 1` matrix `(c)` and
-`e` is the last basis vector, the stabilizer of `e` is the orthogonal group of the first block.
+Let $`A` be a symmetric matrix over a field of characteristic different from two. The matrices $`X`
+with $`X^T \cdot A \cdot X = A`, which form {name}`Matrix.isometryMatrices` of $`A`, act
+transitively on the vectors $`x` with a given nonzero value of $`x^T A x`, by the reflection
+transport {name}`QuadraticMap.reflectionTransport`. When $`A` is moreover nondegenerate, these
+matrices are identified with the isometry group {name}`LinearMap.isometryGroup` of the bilinear form
+with Gram matrix $`A`, so the orbit–stabilizer theorem
+{name}`MulAction.orbitProdStabilizerEquivGroup` gives
+$`\#O(A) = N(c) \cdot \#\operatorname{Stab}(e)` for any $`e` with $`e^T A e = c \ne 0`, where
+$`N(c)` is the number of solutions of $`x^T A x = c`. When $`A` is block diagonal with last block
+the $`1 \times 1` matrix $`(c)` and $`e` is the last basis vector, the stabilizer of $`e` is the
+orthogonal group of the first block.
 
 ## Main results
 
-* `Matrix.IsSymm.exists_mem_isometryMatrices_mulVec_eq`: transitivity on the vectors with a given
-  nonzero value of `xᵀ A x`.
-* `Matrix.IsSymm.natCard_isometryMatrices_eq_mul_natCard_stabilizer`: the orbit count
-  `#O(A) = N(c) · #Stab(e)`.
-* `Matrix.natCard_isometryMatrices_fromBlocks`: splitting off a `1 × 1` block.
+* {forward}`Matrix.IsSymm.exists_mem_isometryMatrices_mulVec_eq`: transitivity on the vectors with a
+  given nonzero value of $`x^T A x`.
+* {forward}`Matrix.IsSymm.natCard_isometryMatrices_eq_mul_natCard_stabilizer`: the orbit count
+  $`\#O(A) = N(c) \cdot \#\operatorname{Stab}(e)`.
+* {forward}`Matrix.natCard_isometryMatrices_fromBlocks`: splitting off a $`1 \times 1` block.
 
 ## References
 
-* E. Artin, *Geometric Algebra*, Interscience (1957), Chapter III, for the transitivity of the
+* E. Artin, _Geometric Algebra_, Interscience (1957), Chapter III, for the transitivity of the
   orthogonal group on vectors of a given nonzero norm.
 -/
 
@@ -43,9 +48,9 @@ variable {F ι κ : Type*} [Field F] [Fintype ι] [DecidableEq ι] [Fintype κ] 
 
 namespace IsSymm
 
-/-- **Transitivity on a level set.** Over a field of characteristic different from two, the
-matrices preserving a symmetric matrix `A` act transitively on the vectors `x` with a given nonzero
-value of `xᵀ A x`. -/
+/-- *Transitivity on a level set.* Over a field of characteristic different from two, the matrices
+preserving a symmetric matrix {lean}`A` act transitively on the vectors {lean}`x` with a given
+nonzero value of $`x^T A x`. -/
 theorem exists_mem_isometryMatrices_mulVec_eq [NeZero (2 : F)] {A : Matrix ι ι F} (hA : A.IsSymm)
     {x y : ι → F} (hxy : x ⬝ᵥ A *ᵥ x = y ⬝ᵥ A *ᵥ y) (hy : y ⬝ᵥ A *ᵥ y ≠ 0) :
     ∃ X ∈ isometryMatrices A, X *ᵥ x = y := by
@@ -71,9 +76,10 @@ theorem exists_mem_isometryMatrices_mulVec_eq [NeZero (2 : F)] {A : Matrix ι ι
   · rw [LinearMap.toMatrix'_mulVec]
     exact QuadraticMap.reflectionTransport_apply _ x y _ _
 
-/-- **Counting an orbit.** Over a field of characteristic different from two, if `A` is
-symmetric and nondegenerate and `e` has `eᵀ A e ≠ 0`, the number of matrices preserving `A` is the
-number of vectors `x` with `xᵀ A x = eᵀ A e` times the number of those fixing `e`. -/
+/-- *Counting an orbit.* Over a field of characteristic different from two, if {lean}`A` is
+symmetric and nondegenerate and {lean}`e` has $`e^T A e \ne 0`, the number of matrices preserving
+{lean}`A` is the number of vectors $`x` with $`x^T A x = e^T A e` times the number of those fixing
+{lean}`e`. -/
 theorem natCard_isometryMatrices_eq_mul_natCard_stabilizer [NeZero (2 : F)]
     {A : Matrix ι ι F} (hA : A.IsSymm) (hdet : A.det ≠ 0) {e : ι → F}
     (he : e ⬝ᵥ A *ᵥ e ≠ 0) :
@@ -116,8 +122,10 @@ theorem natCard_isometryMatrices_eq_mul_natCard_stabilizer [NeZero (2 : F)]
 
 end IsSymm
 
-/-- If `c ≠ 0`, a matrix preserving `fromBlocks A' 0 0 (diagonal (fun _ ↦ c))` and fixing the last
-basis vector of `κ ⊕ Unit` is block diagonal, `fromBlocks Y 0 0 1`. -/
+/-- If $`c \ne 0`, a matrix preserving {lean}`fromBlocks A' 0 0 (diagonal fun _ : Unit ↦ c)` and
+fixing the last basis vector of {lean}`κ ⊕ Unit` is block diagonal,
+$`\operatorname{fromBlocks}(Y, 0, 0, 1)`.
+-/
 private theorem eq_fromBlocks_of_mem_isometryMatrices {A' : Matrix κ κ F} {c : F} (hc : c ≠ 0)
     {X : Matrix (κ ⊕ Unit) (κ ⊕ Unit) F}
     (hX : X ∈ isometryMatrices (fromBlocks A' 0 0 (diagonal fun _ : Unit ↦ c)))
@@ -146,17 +154,18 @@ private theorem eq_fromBlocks_of_mem_isometryMatrices {A' : Matrix κ κ F} {c :
   · ext i j
     simpa [e, toBlocks₂₂, one_apply] using hcol (Sum.inr i)
 
-/-- A block diagonal matrix `fromBlocks Y 0 0 1` preserves
-`fromBlocks A' 0 0 (diagonal (fun _ ↦ c))` exactly when `Y` preserves `A'`. -/
+/-- A block diagonal matrix $`\operatorname{fromBlocks}(Y, 0, 0, 1)` preserves
+{lean}`fromBlocks A' 0 0 (diagonal fun _ : Unit ↦ c)` exactly when {lean}`Y` preserves {lean}`A'`.
+-/
 private theorem fromBlocks_mem_isometryMatrices_iff {A' Y : Matrix κ κ F} {c : F} :
     fromBlocks Y 0 0 1 ∈ isometryMatrices (fromBlocks A' 0 0 (diagonal fun _ : Unit ↦ c)) ↔
       Y ∈ isometryMatrices A' := by
   simp [fromBlocks_transpose, fromBlocks_multiply, fromBlocks_inj]
 
-/-- **Splitting off a `1 × 1` block.** Over a field of characteristic different from two,
-if `A'` is symmetric and nondegenerate and `c ≠ 0`, the number of matrices preserving
-`A = fromBlocks A' 0 0 (diagonal (fun _ ↦ c))` is the number of solutions of `xᵀ A x = c` times
-the number of matrices preserving `A'`. -/
+/-- *Splitting off a $`1 \times 1` block.* Over a field of characteristic different from two, if
+{lean}`A'` is symmetric and nondegenerate and $`c \ne 0`, the number of matrices preserving $`A` =
+{lean}`fromBlocks A' 0 0 (diagonal fun _ : Unit ↦ c)` is the number of solutions of $`x^T A x = c`
+times the number of matrices preserving {lean}`A'`. -/
 theorem natCard_isometryMatrices_fromBlocks [NeZero (2 : F)] {A' : Matrix κ κ F}
     (hA' : A'.IsSymm) (hdet : A'.det ≠ 0) {c : F} (hc : c ≠ 0) :
     Nat.card (isometryMatrices (fromBlocks A' 0 0 (diagonal fun _ : Unit ↦ c))) =

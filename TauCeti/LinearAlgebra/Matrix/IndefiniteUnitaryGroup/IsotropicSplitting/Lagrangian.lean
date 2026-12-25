@@ -9,51 +9,70 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplit
 public import TauCeti.LinearAlgebra.Matrix.Lagrangian
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Existence
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrangians of complete splittings
 
-Let `A` be a hermitian matrix on `n`, the Gram matrix of the form `⟨x, y⟩ = star x ⬝ᵥ A *ᵥ y`. The
-span of the frame `k` of a complete splitting of `A` (`Matrix.CompleteSplitting A p`) is a
-Lagrangian of `A` (`Matrix.IsLagrangian`), the *Lagrangian* of the splitting.
+Let $`A` be a hermitian matrix on $`n`, the Gram matrix of the form
+$`\langle x, y \rangle = \operatorname{star}(x) \cdot_v (A \mathbin{*_v} y)`. The span of the frame
+$`k` of a complete splitting of $`A` into planes indexed by $`p` ({name}`Matrix.CompleteSplitting`)
+is a Lagrangian of $`A` ({name}`Matrix.IsLagrangian`), the _Lagrangian_ of the splitting.
 
-Conversely, for `A` invertible and hermitian over a nontrivial commutative ring with involution in
-which `2` is invertible, a left-invertible frame `k` whose span is a Lagrangian is the frame `k` of
-a complete splitting. Over a field every Lagrangian `L` has such a frame, so `L` is the Lagrangian
-of a complete splitting into `dim L` hyperbolic planes, and one such splitting is chosen for each
-Lagrangian. These are the complete splittings and Lagrangians along which the zero terms of theta
-functions are taken in the Siegel–Weil formula.
+Conversely, for $`A` invertible and hermitian over a nontrivial commutative ring with involution in
+which $`2` is invertible, a left-invertible frame $`k` whose span is a Lagrangian is the frame $`k`
+of a complete splitting. Over a field every Lagrangian $`L` has such a frame, so $`L` is the
+Lagrangian of a complete splitting into $`\dim L` hyperbolic planes, and one such splitting is
+chosen for each Lagrangian. These are the complete splittings and Lagrangians along which the zero
+terms of theta functions are taken in the Siegel–Weil formula.
 
-The hypothesis on `2` is needed: over `𝔽₂` with the trivial involution the line spanned by `(1, 1)`
-is a Lagrangian of the identity matrix on `𝔽₂²`, but no isotropic vector is dual to `(1, 1)`.
+The hypothesis on $`2` is needed: over $`\mathbb{F}_2` with the trivial involution the line spanned
+by $`(1, 1)` is a Lagrangian of the identity matrix on $`\mathbb{F}_2^2`, but no isotropic vector is
+dual to $`(1, 1)`.
 
 ## Main definitions
 
-* `Matrix.CompleteSplitting.lagrangian`: the Lagrangian of a complete splitting, the span of `k`.
-* `Matrix.IsLagrangian.chosenSplitting`: for an invertible hermitian `A` over a field in which `2`
-  is invertible, a complete splitting whose Lagrangian is a given Lagrangian.
+* {forward}`Matrix.CompleteSplitting.lagrangian`: the Lagrangian of a complete splitting, the span
+  of $`k`.
+* {forward}`Matrix.IsLagrangian.chosenSplitting`: for an invertible hermitian $`A` over a field in
+  which $`2` is invertible, a complete splitting whose Lagrangian is a given Lagrangian.
 
 ## Main results
 
-* `Matrix.CompleteSplitting.isLagrangian_lagrangian`: the Lagrangian of a complete splitting is a
-  Lagrangian.
-* `Matrix.IsLagrangian.exists_completeSplitting_k_eq`: a left-invertible frame spanning a Lagrangian
-  is the frame `k` of a complete splitting, for an invertible hermitian `A` over a nontrivial
-  commutative ring in which `2` is invertible.
-* `Matrix.IsLagrangian.exists_completeSplitting_lagrangian_eq`: for an invertible hermitian `A` over
-  a field in which `2` is invertible, every Lagrangian is the Lagrangian of a complete splitting.
+* {forward}`Matrix.CompleteSplitting.isLagrangian_lagrangian`: the Lagrangian of a complete
+  splitting is a Lagrangian.
+* {forward}`Matrix.IsLagrangian.exists_completeSplitting_k_eq`: a left-invertible frame spanning a
+  Lagrangian is the frame $`k` of a complete splitting, for an invertible hermitian $`A` over a
+  nontrivial commutative ring in which $`2` is invertible.
+* {forward}`Matrix.IsLagrangian.exists_completeSplitting_lagrangian_eq`: for an invertible hermitian
+  $`A` over a field in which $`2` is invertible, every Lagrangian is the Lagrangian of a complete
+  splitting.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean`, declarations
-`New.SiegelWeil.CompleteSplitting`, `New.SiegelWeil.Lagrangian`,
-`New.SiegelWeil.CompleteSplitting.lagrangian`, `New.SiegelWeil.Lagrangian.exists_completeSplitting`,
-`New.SiegelWeil.Lagrangian.completeSplitting` and `New.SiegelWeil.Lagrangian.chosenSplitting`.
-There they are stated for adelically framed hermitian spaces over a CM field, with the number of
-planes chosen with the splitting; here they are stated for a hermitian matrix over a commutative
-ring with involution, and the planes are indexed by `Fin (dim L)`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean][LagrangianZeroTerms],
+declarations [New.SiegelWeil.CompleteSplitting][LagrangianZeroTerms-73],
+[New.SiegelWeil.Lagrangian][LagrangianZeroTerms-85],
+[New.SiegelWeil.CompleteSplitting.lagrangian][LagrangianZeroTerms-132],
+[New.SiegelWeil.Lagrangian.exists\_completeSplitting][LagrangianZeroTerms-145],
+[New.SiegelWeil.Lagrangian.completeSplitting][LagrangianZeroTerms-171] and
+[New.SiegelWeil.Lagrangian.chosenSplitting][LagrangianZeroTerms-182]. There
+they are stated for adelically framed hermitian spaces over a CM field, with the number of planes
+chosen with the splitting; here they are stated for a hermitian matrix over a commutative ring with
+involution, and the planes are indexed by $`\operatorname{Fin}(\dim L)`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LagrangianZeroTerms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean
+[LagrangianZeroTerms-73]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean#L73
+[LagrangianZeroTerms-85]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean#L85
+[LagrangianZeroTerms-132]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean#L132
+[LagrangianZeroTerms-145]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean#L145
+[LagrangianZeroTerms-171]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean#L171
+[LagrangianZeroTerms-182]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean#L182
 -/
 
 public section
@@ -69,14 +88,14 @@ namespace Matrix.CompleteSplitting
 
 variable (P : CompleteSplitting A p)
 
-/-- The **Lagrangian** of a complete splitting: the span of its frame `k`. -/
+/-- The *Lagrangian* of a complete splitting: the span of its frame $`k`. -/
 def lagrangian : Submodule R (n → R) :=
   LinearMap.range P.k.mulVecLin
 
 theorem lagrangian_def : P.lagrangian = LinearMap.range P.k.mulVecLin :=
   (rfl)
 
-/-- The Lagrangian of a complete splitting is a Lagrangian of `A`. -/
+/-- The Lagrangian of a complete splitting is a Lagrangian of {lean}`A`. -/
 theorem isLagrangian_lagrangian : A.IsLagrangian P.lagrangian := by
   classical
   -- A vector orthogonal to `k` has no component along `l`, and there is no core.
@@ -93,9 +112,10 @@ end Matrix.CompleteSplitting
 
 namespace Matrix.IsLagrangian
 
-/-- **A frame spanning a Lagrangian extends to a complete splitting.** For an invertible hermitian
-matrix `A` over a nontrivial commutative ring in which `2` is invertible, a left-invertible frame
-`k` whose span is a Lagrangian of `A` is the frame `k` of a complete splitting of `A`. -/
+/-- *A frame spanning a Lagrangian extends to a complete splitting.* For an invertible hermitian
+matrix {lean}`A` over a nontrivial commutative ring in which $`2` is invertible, a left-invertible
+frame {lean}`k` whose span is a Lagrangian of {lean}`A` is the frame {lean}`k` of a complete
+splitting of {lean}`A`. -/
 theorem exists_completeSplitting_k_eq [Nontrivial R] [Invertible (2 : R)] [DecidableEq n]
     {k : Matrix n p R} (hL : A.IsLagrangian (LinearMap.range k.mulVecLin)) (hA : A.IsHermitian)
     (huA : IsUnit A) (hk : ∃ k' : Matrix p n R, k' * k = 1) :
@@ -112,9 +132,9 @@ theorem exists_completeSplitting_k_eq [Nontrivial R] [Invertible (2 : R)] [Decid
 variable {K : Type*} [Field K] [StarRing K] [DecidableEq n] [Invertible (2 : K)]
   {A : Matrix n n K} {L : Submodule K (n → K)}
 
-/-- **Every Lagrangian is the Lagrangian of a complete splitting.** For an invertible hermitian
-matrix `A` over a field in which `2` is invertible, a Lagrangian `L` of `A` is the Lagrangian of a
-complete splitting of `A` into `dim L` hyperbolic planes. -/
+/-- *Every Lagrangian is the Lagrangian of a complete splitting.* For an invertible hermitian matrix
+{lean}`A` over a field in which $`2` is invertible, a Lagrangian {lean}`L` of {lean}`A` is the
+Lagrangian of a complete splitting of {lean}`A` into $`\dim L` hyperbolic planes. -/
 theorem exists_completeSplitting_lagrangian_eq (hL : A.IsLagrangian L) (hA : A.IsHermitian)
     (huA : IsUnit A) :
     ∃ P : Matrix.CompleteSplitting A (Fin (Module.finrank K L)), P.lagrangian = L := by
@@ -124,9 +144,9 @@ theorem exists_completeSplitting_lagrangian_eq (hL : A.IsLagrangian L) (hA : A.I
     exists_completeSplitting_k_eq (by rw [hrange]; exact hL) hA huA ⟨k', hk'k⟩
   exact ⟨P, hrange⟩
 
-/-- For an invertible hermitian matrix `A` over a field in which `2` is invertible, a complete
-splitting of `A` into `dim L` hyperbolic planes whose Lagrangian is the Lagrangian `L`, chosen
-once. -/
+/-- For an invertible hermitian matrix {lean}`A` over a field in which $`2` is invertible, a
+complete splitting of {lean}`A` into $`\dim L` hyperbolic planes whose Lagrangian is the Lagrangian
+{lean}`L`, chosen once. -/
 def chosenSplitting (hL : A.IsLagrangian L) (hA : A.IsHermitian) (huA : IsUnit A) :
     Matrix.CompleteSplitting A (Fin (Module.finrank K L)) :=
   (hL.exists_completeSplitting_lagrangian_eq hA huA).choose

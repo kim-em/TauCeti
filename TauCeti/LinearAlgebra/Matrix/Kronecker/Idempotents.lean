@@ -11,29 +11,35 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.LocalRing.Defs
 
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker products of complete orthogonal idempotents
 
-If `e : ι → Matrix m m R` and `f : κ → Matrix n n R` are complete families of orthogonal
-idempotents over a commutative semiring, so are the Kronecker products `e i ⊗ₖ f j`, indexed by
-`ι × κ`. Idempotence and orthogonality follow from the mixed-product rule
-`(A * B) ⊗ₖ (A' * B') = (A ⊗ₖ A') * (B ⊗ₖ B')` (`Matrix.mul_kronecker_mul`), and completeness
-from the bilinearity of `⊗ₖ` and `1 ⊗ₖ 1 = 1`. Over a local ring of characteristic zero, such as a
-field of characteristic zero, the rank of a Kronecker product of idempotents is the product of the
-ranks, because the rank of an idempotent matrix is its trace and the trace is multiplicative.
+If $`e : \iota \to \operatorname{Matrix}(m, m, R)` and
+$`f : \kappa \to \operatorname{Matrix}(n, n, R)` are complete families of orthogonal idempotents
+over a commutative semiring, so are the Kronecker products $`e(i) \otimes_{k} f(j)`, indexed by
+$`\iota \times \kappa`. Idempotence and orthogonality follow from the mixed-product rule
+$`(A B) \otimes_{k} (A' B') = (A \otimes_{k} A') (B \otimes_{k} B')`
+({name}`Matrix.mul_kronecker_mul`), and completeness from the bilinearity of $`\otimes_{k}` and
+$`1 \otimes_{k} 1 = 1`. Over a local ring of characteristic zero, such as a field of characteristic
+zero, the rank of a Kronecker product of idempotents is the product of the ranks, because the rank
+of an idempotent matrix is its trace and the trace is multiplicative.
 
-This is how spectral decompositions combine under Kronecker products: if `M = ∑ i, θ i • e i` and
-`N = ∑ j, φ j • f j`, then `M ⊗ₖ N = ∑ (i, j), (θ i * φ j) • (e i ⊗ₖ f j)`, so the eigenvalues of
-`M ⊗ₖ N` are the products `θ i * φ j` on the ranges of the `e i ⊗ₖ f j`. It is used for the
-adjacency spectra of graphs whose adjacency matrix is a Kronecker product, such as the complete
-equipartite graphs.
+This is how spectral decompositions combine under Kronecker products: if
+$`M = \sum_i \theta(i) \cdot e(i)` and $`N = \sum_j \varphi(j) \cdot f(j)`, then
+$`M \otimes_{k} N = \sum_{(i, j)} (\theta(i) \cdot \varphi(j)) \cdot (e(i) \otimes_{k} f(j))`, so
+the eigenvalues of $`M \otimes_{k} N` are the products $`\theta(i) \cdot \varphi(j)` on the ranges
+of the $`e(i) \otimes_{k} f(j)`. It is used for the adjacency spectra of graphs whose adjacency
+matrix is a Kronecker product, such as the complete equipartite graphs.
 
 ## Main results
 
-* `CompleteOrthogonalIdempotents.kronecker`: the Kronecker products of two complete orthogonal
-  families of idempotent matrices form a complete orthogonal family.
-* `Matrix.IsIdempotentElem.rank_kronecker`: the rank of a Kronecker product of idempotent
+* {forward}`CompleteOrthogonalIdempotents.kronecker`: the Kronecker products of two complete
+  orthogonal families of idempotent matrices form a complete orthogonal family.
+* {forward}`Matrix.IsIdempotentElem.rank_kronecker`: the rank of a Kronecker product of idempotent
   matrices is the product of the ranks.
 -/
 
@@ -44,8 +50,9 @@ open scoped Kronecker
 
 variable {R ι κ m n : Type*} [CommSemiring R] [Fintype ι] [Fintype κ] [Fintype m] [Fintype n]
 
-/-- The Kronecker products `e i ⊗ₖ f j` of two complete orthogonal families of idempotent matrices
-form a complete orthogonal family of idempotent matrices indexed by `ι × κ`. -/
+/-- The Kronecker products $`e(i) \otimes_{k} f(j)` of two complete orthogonal families of
+idempotent matrices form a complete orthogonal family of idempotent matrices indexed by
+$`\iota \times \kappa`. -/
 theorem CompleteOrthogonalIdempotents.kronecker [DecidableEq m] [DecidableEq n]
     {e : ι → Matrix m m R} {f : κ → Matrix n n R}
     (he : CompleteOrthogonalIdempotents e) (hf : CompleteOrthogonalIdempotents f) :

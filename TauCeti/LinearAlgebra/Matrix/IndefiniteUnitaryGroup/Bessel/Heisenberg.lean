@@ -9,106 +9,125 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Congrue
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Weyl
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.SiegelTransvection
 import TauCeti.Algebra.Star.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heisenberg groups of the floors of the split unitary group
 
-Let `R` be a commutative star ring with a fixed element `τ` satisfying `τ + star τ = 1` (for
-example `τ = 1 / 2` when `2` is invertible), and let `h(v, w) = star v ⬝ᵥ splitGram ϱ T *ᵥ w` be
-the hermitian form defined by `TauCeti.splitGram ϱ T` for a hermitian middle block `T`, on the
-basis `e₀, …, e_{ϱ-1}, (middle), e*₀, …, e*_{ϱ-1}`. Write `V_l` for the span of the basis vectors of
-floor at least `l`, `w(e*_a)` for the entry of a vector `w` at `e*_a`, and `H_l`, `𝒩_{<l}`, `𝒩_l`,
-`Q_l`, `U`, `H` and `S` for the subgroups of the unitary group defined in
-`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic` and
-`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Basic`.
+Let $`R` be a commutative star ring with a fixed element $`\tau` satisfying
+{forward_lean}`τ + star τ = 1` (for example $`\tau = 1 / 2` when $`2` is invertible), and let
+$`h(v, w) = \operatorname{star}(v) \cdot \operatorname{splitGram}(\varrho, T)\, w` be the hermitian
+form defined by $`\operatorname{splitGram}(\varrho, T)` for a hermitian middle block $`T`, on the
+basis $`e_0, \dots, e_{\varrho-1}, (\text{middle}), e^*_0, \dots, e^*_{\varrho-1}`. Write $`V_l` for
+the span of the basis vectors of floor at least $`l`, $`w(e^*_a)` for the entry of a vector $`w` at
+$`e^*_a`, and $`H_l`, $`\mathcal{N}_{<l}`, $`\mathcal{N}_l`, $`Q_l`, $`U`, $`H` and $`S` for the
+subgroups of the unitary group defined in
+{module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic` and
+{module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Basic`.
 
-For a floor `a : Fin ϱ`, a vector `v` with `v (e*_a) = 0`, and a skew-adjoint scalar `β`
-(`star β = -β`), the choice of `τ` makes `β - τ * h(v, v)` admissible for every skew-adjoint `β`,
-so the Siegel transformation `ν_a(v, β) = S(e_a, v, β - τ * h(v, v))`
-(`TauCeti.floorHeisenbergElement`) lies in `Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)`. It is
-the isometry `w ↦ w + w(e*_a) v + ((β - τ h(v, v)) w(e*_a) - h(v, w)) e_a`. This file shows that
-these elements make up the floor group `𝒩_a = TauCeti.floorUnipotent ϱ T a`, and that the floor
-groups factor `𝒩_{<j}`, the unipotent Bessel group `U` and the Bessel subgroup `S`:
+For a floor $`a : \operatorname{Fin}(\varrho)`, a vector $`v` with $`v(e^*_a) = 0`, and a
+skew-adjoint scalar $`\beta` ({forward_lean}`star β = -β`), the choice of $`\tau` makes
+$`\beta - \tau \cdot h(v, v)` admissible for every skew-adjoint $`\beta`, so the Siegel
+transformation $`\nu_a(v, \beta) = S(e_a, v, \beta - \tau \cdot h(v, v))`
+({forward}`TauCeti.floorHeisenbergElement`) lies in
+$`\operatorname{unitaryGroupOf}(\operatorname{splitGram}(\varrho, T))`. It is the isometry
+$`w \mapsto w + w(e^*_a) v + ((\beta - \tau h(v, v)) w(e^*_a) - h(v, w)) e_a`. This file shows that
+these elements make up the floor group $`\mathcal{N}_a`, that is
+{forward_lean}`TauCeti.floorUnipotent ϱ T a`, and that the floor groups factor $`\mathcal{N}_{<j}`,
+the unipotent Bessel group $`U` and the Bessel subgroup $`S`:
 
-* `ν_a(v, β) ∈ 𝒩_a` when `v ∈ V_{a+1}`, and every element of `𝒩_a` is some such `ν_a(v, β)`,
-  with unique parameters;
-* `ν_a(0, 0) = 1`, `ν_a(v, β) ν_a(v', β') = ν_a(v + v', β + β' + τ h(v', v) - star (τ h(v', v)))`
+* $`\nu_a(v, \beta) \in \mathcal{N}_a` when $`v \in V_{a+1}`, and every element of $`\mathcal{N}_a`
+  is some such $`\nu_a(v, \beta)`, with unique parameters;
+* $`\nu_a(0, 0) = 1`,
+  $`\nu_a(v, \beta)\, \nu_a(v', \beta') = \nu_a(v + v', \beta + \beta' + \tau h(v', v) - \operatorname{star}(\tau h(v', v)))`
   and the inverse formula;
-* `u ↦ u e*_a` is a bijection from `𝒩_a` onto the vectors `y ∈ V_a` with `h(y, y) = 0` and
-  `h(e_a, y) = 1`;
-* every `u ∈ 𝒩_{<j}` is a product `u₀ u₁ ⋯ u_{j-1}` with `u_l ∈ 𝒩_l` and unique factors; in
-  particular `U = 𝒩₀ ⋯ 𝒩_{ϱ-1}` with unique factors;
-* `S = U H`.
+* $`u \mapsto u e^*_a` is a bijection from $`\mathcal{N}_a` onto the vectors $`y \in V_a` with
+  $`h(y, y) = 0` and $`h(e_a, y) = 1`;
+* every $`u \in \mathcal{N}_{<j}` is a product $`u_0 u_1 \cdots u_{j-1}` with
+  $`u_l \in \mathcal{N}_l` and unique factors; in particular
+  $`U = \mathcal{N}_0 \cdots \mathcal{N}_{\varrho-1}` with unique factors;
+* $`S = U H`.
 
-The split form need not be invertible. Only the parametrisation by `β` needs `τ`: the structural
-results use the Siegel transformations `S(e_a, v, c)` with `c + star c + h(v, v) = 0`, which lie in
-`𝒩_a` as well. These factorisations are the induction along the floors on which the big cell of
-the unitary group and the invariant measures on `U` are built; that `S` normalises `U⁰` is
-`TauCeti.besselS_le_normalizer_besselU0`.
+The split form need not be invertible. Only the parametrisation by $`\beta` needs $`\tau`: the
+structural results use the Siegel transformations $`S(e_a, v, c)` with
+$`c + \operatorname{star}(c) + h(v, v) = 0`, which lie in $`\mathcal{N}_a` as well. These
+factorisations are the induction along the floors on which the big cell of the unitary group and the
+invariant measures on $`U` are built; that $`S` normalises $`U^0` is
+{name}`TauCeti.besselS_le_normalizer_besselU0`.
 
 ## Main definitions
 
-* `TauCeti.floorHeisenbergElement`: the Heisenberg element `ν_a(v, β)`.
+* {forward}`TauCeti.floorHeisenbergElement`: the Heisenberg element $`\nu_a(v, \beta)`.
 
 ## Main results
 
-* `TauCeti.floorHeisenbergElement_mulVec`, `TauCeti.floorHeisenbergElement_mulVec_single_eStar`,
-  `TauCeti.floorHeisenbergElement_apply`: the action and the entries of `ν_a(v, β)`.
-* `TauCeti.floorHeisenbergElement_zero`,
-  `TauCeti.floorHeisenbergElement_mul_floorHeisenbergElement`,
-  `TauCeti.floorHeisenbergElement_inv`, `Matrix.IsHermitian.mul_floorHeisenbergElement`: the group
-  law in the parameters and conjugation by an isometry fixing `e_a`;
-  `TauCeti.floorHeisenbergElement_inj`: the parameters are unique when `v (e_a) = 0`.
-* `TauCeti.siegelTransvection_single_inl_mulVec`,
-  `TauCeti.siegelTransvection_single_inl_mulVec_single_eStar`,
-  `TauCeti.siegelTransvection_single_inl_apply`,
-  `TauCeti.siegelTransvection_single_inl_mem_floorUnipotent`: the action and the entries of the
-  Siegel transformation `S(e_a, v, c)`, which lies in `𝒩_a` when `v` vanishes on the floors below
-  `a` and at `e*_a`.
-* `TauCeti.floorHeisenbergElement_mem_floorUnipotent`,
-  `TauCeti.mem_floorUnipotent_iff_exists_eq_floorHeisenbergElement`: `𝒩_a` is the set of the
-  `ν_a(v, β)` with `v ∈ V_{a+1}`.
-* `TauCeti.bijOn_mulVec_eStar_floorUnipotent`: `u ↦ u e*_a` maps `𝒩_a` bijectively onto the
-  isotropic `y ∈ V_a` with `h(e_a, y) = 1`.
-* `TauCeti.bijOn_smul_mulVec_eStar_floorUnipotent`,
-  `TauCeti.bijOn_inv_floorWeylElement_mul_inv_mulVec_single_inl`: with the Weyl element `w_a(c)`
-  of one floor (`TauCeti.floorWeylElement`), the maps `(c, u) ↦ c (u e*_a)` and
-  `(c, n) ↦ (w_a(c)⁻¹ n)⁻¹ e_a` are bijections from `Rˣ × 𝒩_a` onto the isotropic `y ∈ V_a`
-  for which `h(e_a, y)` is a unit. This is the change of variables through which the measure of
-  a floor, the image of a measure on `Rˣ × 𝒩_a` under `(c, n) ↦ w_a(c)⁻¹ n`, is read on
-  the isotropic vectors by `σ ↦ σ⁻¹ e_a`.
-* `TauCeti.exists_mem_floorFixingSubgroup_mul_mem_floorUnipotent`,
-  `TauCeti.exists_mem_floorFixingSubgroup_mul_mem_unipotentBelow`: an element of `Q_j` is `γ ν`
-  with `γ ∈ H_j` and `ν ∈ 𝒩_{<j}`, obtained by peeling off one floor at a time.
-* `TauCeti.existsUnique_prod_ofFn_of_mem_unipotentBelow`,
-  `TauCeti.existsUnique_prod_ofFn_of_mem_besselU`: `𝒩_{<j} = 𝒩₀ ⋯ 𝒩_{j-1}` and
-  `U = 𝒩₀ ⋯ 𝒩_{ϱ-1}`, with unique factors.
-* `TauCeti.mem_besselS_iff_exists_mul`: `S = U H`.
-* `TauCeti.mem_besselCongruenceSubgroup_one_of_mem_floorUnipotent`: over a subring `𝒪` stable
-  under the involution such that the split form has entries in `𝒪`, an element of `𝒩_a` whose
-  image of `e*_a` has entries in `𝒪` lies in `K_𝒪(1) = TauCeti.besselCongruenceSubgroup ϱ T 𝒪 1`.
+* {forward}`TauCeti.floorHeisenbergElement_mulVec`,
+  {forward}`TauCeti.floorHeisenbergElement_mulVec_single_eStar`,
+  {forward}`TauCeti.floorHeisenbergElement_apply`: the action and the entries of $`\nu_a(v, \beta)`.
+* {forward}`TauCeti.floorHeisenbergElement_zero`,
+  {forward}`TauCeti.floorHeisenbergElement_mul_floorHeisenbergElement`,
+  {forward}`TauCeti.floorHeisenbergElement_inv`,
+  {forward}`Matrix.IsHermitian.mul_floorHeisenbergElement`: the group law in the parameters and
+  conjugation by an isometry fixing $`e_a`; {forward}`TauCeti.floorHeisenbergElement_inj`: the
+  parameters are unique when $`v (e_a) = 0`.
+* {forward}`TauCeti.siegelTransvection_single_inl_mulVec`,
+  {forward}`TauCeti.siegelTransvection_single_inl_mulVec_single_eStar`,
+  {forward}`TauCeti.siegelTransvection_single_inl_apply`,
+  {forward}`TauCeti.siegelTransvection_single_inl_mem_floorUnipotent`: the action and the entries of
+  the Siegel transformation $`S(e_a, v, c)`, which lies in $`\mathcal{N}_a` when $`v` vanishes on
+  the floors below $`a` and at $`e^*_a`.
+* {forward}`TauCeti.floorHeisenbergElement_mem_floorUnipotent`,
+  {forward}`TauCeti.mem_floorUnipotent_iff_exists_eq_floorHeisenbergElement`: $`\mathcal{N}_a` is
+  the set of the $`\nu_a(v, \beta)` with $`v \in V_{a+1}`.
+* {forward}`TauCeti.bijOn_mulVec_eStar_floorUnipotent`: $`u \mapsto u e^*_a` maps $`\mathcal{N}_a`
+  bijectively onto the isotropic $`y \in V_a` with $`h(e_a, y) = 1`.
+* {forward}`TauCeti.bijOn_smul_mulVec_eStar_floorUnipotent`,
+  {forward}`TauCeti.bijOn_inv_floorWeylElement_mul_inv_mulVec_single_inl`: with the Weyl element
+  $`w_a(c)` of one floor ({name}`TauCeti.floorWeylElement`), the maps $`(c, u) \mapsto c (u e^*_a)`
+  and $`(c, n) \mapsto (w_a(c)^{-1} n)^{-1} e_a` are bijections from $`R^x \times \mathcal{N}_a`
+  onto the isotropic $`y \in V_a` for which $`h(e_a, y)` is a unit. This is the change of variables
+  through which the measure of a floor, the image of a measure on $`R^x \times \mathcal{N}_a` under
+  $`(c, n) \mapsto w_a(c)^{-1} n`, is read on the isotropic vectors by
+  $`\sigma \mapsto \sigma^{-1} e_a`.
+* {forward}`TauCeti.exists_mem_floorFixingSubgroup_mul_mem_floorUnipotent`,
+  {forward}`TauCeti.exists_mem_floorFixingSubgroup_mul_mem_unipotentBelow`: an element of $`Q_j` is
+  $`\gamma \nu` with $`\gamma \in H_j` and $`\nu \in \mathcal{N}_{<j}`, obtained by peeling off one
+  floor at a time.
+* {forward}`TauCeti.existsUnique_prod_ofFn_of_mem_unipotentBelow`,
+  {forward}`TauCeti.existsUnique_prod_ofFn_of_mem_besselU`:
+  $`\mathcal{N}_{<j} = \mathcal{N}_0 \cdots \mathcal{N}_{j-1}` and
+  $`U = \mathcal{N}_0 \cdots \mathcal{N}_{\varrho-1}`, with unique factors.
+* {forward}`TauCeti.mem_besselS_iff_exists_mul`: $`S = U H`.
+* {forward}`TauCeti.mem_besselCongruenceSubgroup_one_of_mem_floorUnipotent`: over a subring
+  $`\mathcal{O}` stable under the involution such that the split form has entries in $`\mathcal{O}`,
+  an element of $`\mathcal{N}_a` whose image of $`e^*_a` has entries in $`\mathcal{O}` lies in
+  $`K_{\mathcal{O}}(1)`, that is {forward_lean}`TauCeti.besselCongruenceSubgroup ϱ T 𝒪 1`.
 
 ## References
 
-The definition of `ν_a(v, β)` and the plan of the proofs follow the Lean project grh-lean
-(https://github.com/lsernau/grh-lean, `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean`
-(declarations `New.Floors.TraceOne.heisenbergElem`, `New.Floors.FloorGroups.heisenbergElem_mulVec`,
-`New.Floors.FloorGroups.mul_heisenbergElem`,
-`New.Floors.FloorGroups.heisenbergElem_mem_floorUnipotent`,
-`New.Floors.FloorGroups.exists_heisenbergElem_mulVec_eq`,
-`New.Floors.FloorGroups.exists_eq_heisenbergElem_of_mem`,
-`New.Floors.FloorGroups.bijOn_mulVec_eStar`,
-`New.Floors.FloorGroups.exists_heisenbergElem_mem_floorGroup`,
-`New.Floors.FloorGroups.exists_floorGroup_mul_floorUnipotent`,
-`New.Floors.FloorGroups.exists_floorGroup_mul_unipotentBelow`,
-`New.Floors.FloorGroups.existsUnique_prod_of_mem_unipotentBelow`,
-`New.Floors.FloorGroups.existsUnique_prod_of_mem_besselU`, `New.mem_besselS`), and file
-`src/Lib/DiscreteSeries/Bruhat/BigCell.lean` (declaration `New.Filling.heisenbergElem_mem_intGL`,
-for the integrality of the elements of `𝒩_a`). The floor change of variables is written here from
-`TauCeti.bijOn_mulVec_eStar_floorUnipotent`.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Grundlehren der mathematischen
+The definition of $`\nu_a(v, \beta)` and the plan of the proofs follow the Lean project grh-lean
+(https://github.com/lsernau/grh-lean, [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures] (declarations the source's
+definition of the Heisenberg element, its lemma on the action of the Heisenberg element, its
+multiplication lemma for Heisenberg elements, its lemma that Heisenberg elements lie in the floor
+unipotent group, its lemma realising a vector as the image of $`e^*_a` under a Heisenberg element,
+its lemma that every element of a floor group is a Heisenberg element, its bijection lemma for the
+image of $`e^*_a`, its lemma producing a Heisenberg element in a floor group, its factorisation
+lemma through a floor unipotent group, its factorisation lemma through the unipotent group below a
+floor, its unique product decomposition of the unipotent group below a floor, its unique product
+decomposition of the unipotent Bessel group, its description of the Bessel subgroup $`S`), and file
+[src/Lib/DiscreteSeries/Bruhat/BigCell.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/DiscreteSeries/Bruhat/BigCell.lean)
+(declaration the source's lemma on Heisenberg elements in the integral group, for the integrality of
+the elements of $`\mathcal{N}_a`). The floor change of variables is written here from
+{forward}`TauCeti.bijOn_mulVec_eStar_floorUnipotent`.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Grundlehren der mathematischen
   Wissenschaften 63, Springer (1952), for Eichler transformations.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
 -/
 
 public section
@@ -117,15 +136,15 @@ open Matrix
 
 namespace TauCeti
 
-/-! ### The Siegel transformations `S(e_a, v, c)` -/
+/-! ### The Siegel transformations $`S(e_a, v, c)` -/
 
 section SiegelAction
 
 variable {R μ : Type*} [CommRing R] [StarRing R] [Fintype μ] [DecidableEq μ]
   {ϱ : ℕ} {T : Matrix μ μ R} {a : Fin ϱ}
 
-/-- The Siegel transformation `S(e_a, v, c)` of the split form sends `w` to
-`w + w(e*_a) v + (c w(e*_a) - h(v, w)) e_a`. -/
+/-- The Siegel transformation $`S(e_a, v, c)` of the split form sends {lean}`w` to
+$`w + w(e^*_a) v + (c\, w(e^*_a) - h(v, w)) e_a`. -/
 theorem siegelTransvection_single_inl_mulVec (v : SplitIndex ϱ μ → R) (c : R)
     (w : SplitIndex ϱ μ → R) :
     (splitGram ϱ T).siegelTransvection (starRingEnd R) 1 (Pi.single (.inl a) 1) v c *ᵥ w =
@@ -135,8 +154,8 @@ theorem siegelTransvection_single_inl_mulVec (v : SplitIndex ϱ μ → R) (c : R
     star_single_inl_dotProduct_splitGram_mulVec]
   module
 
-/-- The Siegel transformation `S(e_a, v, c)` of the split form sends `e*_a` to
-`e*_a + v + (c - star v(e_a)) e_a`. -/
+/-- The Siegel transformation $`S(e_a, v, c)` of the split form sends $`e^*_a` to
+$`e^*_a + v + (c - \operatorname{star}(v(e_a))) e_a`. -/
 theorem siegelTransvection_single_inl_mulVec_single_eStar (v : SplitIndex ϱ μ → R) (c : R) :
     (splitGram ϱ T).siegelTransvection (starRingEnd R) 1 (Pi.single (.inl a) 1) v c *ᵥ
         Pi.single (.inr (.inr a)) 1 =
@@ -144,9 +163,9 @@ theorem siegelTransvection_single_inl_mulVec_single_eStar (v : SplitIndex ϱ μ 
   rw [siegelTransvection_single_inl_mulVec, Pi.single_eq_same, one_smul, mul_one,
     dotProduct_mulVec, dotProduct_single_one, vecMul_splitGram_apply_eStar, Pi.star_apply]
 
-/-- The entry `(i, j)` of the Siegel transformation `S(e_a, v, c)` of the split form is
-`δ_{ij} + δ_{e*_a, j} (v_i + c δ_{i, e_a}) - (star v J)_j δ_{i, e_a}`, where `J` is the Gram
-matrix of the split form. -/
+/-- The entry $`(i, j)` of the Siegel transformation $`S(e_a, v, c)` of the split form is
+$`\delta_{ij} + \delta_{e^*_a, j} (v_i + c\, \delta_{i, e_a}) - (\operatorname{star}(v) J)_j \delta_{i, e_a}`,
+where {name}`J` is the Gram matrix of the split form. -/
 theorem siegelTransvection_single_inl_apply (v : SplitIndex ϱ μ → R) (c : R)
     (i j : SplitIndex ϱ μ) :
     (splitGram ϱ T).siegelTransvection (starRingEnd R) 1 (Pi.single (.inl a) 1) v c i j =
@@ -178,8 +197,9 @@ private lemma heisenberg_param_admissible (hT : T.IsHermitian) {τ β : R} (hτ 
     (isHermitian_hyperbolicGram hT).star_dotProduct_mulVec_comm v v]
   linear_combination -(star v ⬝ᵥ splitGram ϱ T *ᵥ v) * hτ
 
-/-- **The Heisenberg element of floor `a`**: the Siegel transformation `S(e_a, v, β - τ * h(v, v))`
-in `Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)`. -/
+/-- *The Heisenberg element of floor {lean}`a`*: the Siegel transformation
+$`S(e_a, v, \beta - \tau \cdot h(v, v))` in {lean}`Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)`.
+-/
 def floorHeisenbergElement (hT : T.IsHermitian) {τ : R} (hτ : τ + star τ = 1) (a : Fin ϱ)
     {v : SplitIndex ϱ μ → R} (hv : v (.inr (.inr a)) = 0) {β : R} (hβ : star β = -β) :
     unitaryGroupOf (splitGram ϱ T) :=
@@ -197,7 +217,7 @@ theorem floorHeisenbergElement_congr (hT : T.IsHermitian) {τ : R} (hτ : τ + s
   subst hvv' hββ'
   rfl
 
-/-- Explicit action of `TauCeti.floorHeisenbergElement` on a vector `w`. -/
+/-- Explicit action of {name}`TauCeti.floorHeisenbergElement` on a vector {lean}`w`. -/
 theorem floorHeisenbergElement_mulVec (hT : T.IsHermitian) {τ : R} (hτ : τ + star τ = 1)
     (a : Fin ϱ) {v : SplitIndex ϱ μ → R} (hv : v (.inr (.inr a)) = 0) {β : R} (hβ : star β = -β)
     (w : SplitIndex ϱ μ → R) :
@@ -208,7 +228,7 @@ theorem floorHeisenbergElement_mulVec (hT : T.IsHermitian) {τ : R} (hτ : τ + 
   rw [floorHeisenbergElement, unitaryGroupOf.val_siegelTransvection,
     siegelTransvection_single_inl_mulVec]
 
-/-- Action of `TauCeti.floorHeisenbergElement` on the basis vector `e*_a`. -/
+/-- Action of {name}`TauCeti.floorHeisenbergElement` on the basis vector $`e^*_a`. -/
 theorem floorHeisenbergElement_mulVec_single_eStar (hT : T.IsHermitian) {τ : R}
     (hτ : τ + star τ = 1) (a : Fin ϱ) {v : SplitIndex ϱ μ → R} (hv : v (.inr (.inr a)) = 0)
     {β : R} (hβ : star β = -β) :
@@ -219,7 +239,7 @@ theorem floorHeisenbergElement_mulVec_single_eStar (hT : T.IsHermitian) {τ : R}
   rw [floorHeisenbergElement, unitaryGroupOf.val_siegelTransvection,
     siegelTransvection_single_inl_mulVec_single_eStar]
 
-/-- Explicit matrix entries of `TauCeti.floorHeisenbergElement`. -/
+/-- Explicit matrix entries of {name}`TauCeti.floorHeisenbergElement`. -/
 theorem floorHeisenbergElement_apply (hT : T.IsHermitian) {τ : R} (hτ : τ + star τ = 1)
     (a : Fin ϱ) {v : SplitIndex ϱ μ → R} (hv : v (.inr (.inr a)) = 0) {β : R} (hβ : star β = -β)
     (i j : SplitIndex ϱ μ) :
@@ -234,7 +254,7 @@ theorem floorHeisenbergElement_apply (hT : T.IsHermitian) {τ : R} (hτ : τ + s
     eq_comm (a := (Sum.inl a : SplitIndex ϱ μ))] using
     congrFun (floorHeisenbergElement_mulVec hT hτ a hv hβ (Pi.single j 1)) i
 
-/-- The floor Heisenberg element with `v = 0` and `β = 0` is the identity `1`. -/
+/-- The floor Heisenberg element with $`v = 0` and $`\beta = 0` is the identity $`1`. -/
 @[simp]
 theorem floorHeisenbergElement_zero (hT : T.IsHermitian) {τ : R} (hτ : τ + star τ = 1)
     (a : Fin ϱ) :
@@ -243,8 +263,9 @@ theorem floorHeisenbergElement_zero (hT : T.IsHermitian) {τ : R} (hτ : τ + st
   ext i j
   simp [floorHeisenbergElement_apply]
 
-/-- **The Heisenberg group law** on floor `a`:
-`ν_a(v, β) * ν_a(v', β') = ν_a(v + v', β + β' + τ * h(v', v) - star (τ * h(v', v)))`. -/
+/-- *The Heisenberg group law* on floor {lean}`a`:
+$`\nu_a(v, \beta) \cdot \nu_a(v', \beta') = \nu_a(v + v', \beta + \beta' + \tau \cdot h(v', v) - \operatorname{star}(\tau \cdot h(v', v)))`.
+-/
 theorem floorHeisenbergElement_mul_floorHeisenbergElement (hT : T.IsHermitian) {τ : R}
     (hτ : τ + star τ = 1) (a : Fin ϱ) {v v' : SplitIndex ϱ μ → R}
     (hv : v (.inr (.inr a)) = 0) (hv' : v' (.inr (.inr a)) = 0)
@@ -275,8 +296,9 @@ theorem floorHeisenbergElement_mul_floorHeisenbergElement (hT : T.IsHermitian) {
   simpa only [floorHeisenbergElement, Subgroup.coe_mul, Units.val_mul,
     unitaryGroupOf.val_siegelTransvection, hc] using congrFun₂ hmul i j
 
-/-- The inverse of `ν_a(v, β)` is `ν_a(-v, -β + (τ * h(v, v) - star (τ * h(v, v))))`
-(which simplifies to `ν_a(-v, -β)` when `star τ = τ`). -/
+/-- The inverse of $`\nu_a(v, \beta)` is
+$`\nu_a(-v, -\beta + (\tau \cdot h(v, v) - \operatorname{star}(\tau \cdot h(v, v))))` (which
+simplifies to $`\nu_a(-v, -\beta)` when {lean}`star τ = τ`). -/
 theorem floorHeisenbergElement_inv (hT : T.IsHermitian) {τ : R} (hτ : τ + star τ = 1) (a : Fin ϱ)
     {v : SplitIndex ϱ μ → R} (hv : v (.inr (.inr a)) = 0) {β : R} (hβ : star β = -β) :
     (floorHeisenbergElement hT hτ a hv hβ)⁻¹ =
@@ -291,8 +313,8 @@ theorem floorHeisenbergElement_inv (hT : T.IsHermitian) {τ : R} (hτ : τ + sta
   · simp only [star_neg, neg_dotProduct, mul_neg, star_neg]
     abel
 
-/-- **The parameters of a floor Heisenberg element are unique** when `v` and `v'` vanish at `e_a`:
-`ν_a(v, β) = ν_a(v', β')` exactly when `v = v'` and `β = β'`. -/
+/-- *The parameters of a floor Heisenberg element are unique* when {lean}`v` and {lean}`v'` vanish
+at $`e_a`: $`\nu_a(v, \beta) = \nu_a(v', \beta')` exactly when $`v = v'` and $`\beta = \beta'`. -/
 @[simp]
 theorem floorHeisenbergElement_inj (hT : T.IsHermitian) {τ : R} (hτ : τ + star τ = 1) (a : Fin ϱ)
     {v v' : SplitIndex ϱ μ → R} (hv : v (.inr (.inr a)) = 0) (hv' : v' (.inr (.inr a)) = 0)
@@ -317,8 +339,8 @@ theorem floorHeisenbergElement_inj (hT : T.IsHermitian) {τ : R} (hτ : τ + sta
     zero_add, mul_one, sub_left_inj] at hea
   exact ⟨rfl, hea.symm⟩
 
-/-- Conjugation of a floor Heisenberg element by an isometry `s` fixing `e_a`:
-`s * ν_a(v, β) = ν_a(s *ᵥ v, β) * s`. -/
+/-- Conjugation of a floor Heisenberg element by an isometry {lean}`s` fixing $`e_a`:
+$`s \cdot \nu_a(v, \beta) = \nu_a(s v, \beta) \cdot s`. -/
 theorem _root_.Matrix.IsHermitian.mul_floorHeisenbergElement (hT : T.IsHermitian) {τ : R}
     (hτ : τ + star τ = 1) (a : Fin ϱ) {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : ((s : GL (SplitIndex ϱ μ) R) : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) R) *ᵥ
@@ -349,15 +371,15 @@ theorem _root_.Matrix.IsHermitian.mul_floorHeisenbergElement (hT : T.IsHermitian
 
 end SplitIndex
 
-/-! ### The Siegel transformations `S(e_a, v, c)` in `𝒩_a` -/
+/-! ### The Siegel transformations $`S(e_a, v, c)` in $`\mathcal{N}_a` -/
 
 section Siegel
 
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {a : Fin ϱ}
 
-/-- **The Siegel transformation `S(e_a, v, c)` lies in `𝒩_a`** for a vector `v` vanishing on the
-floors below `a` (and at `e*_a`, as `h(e_a, v) = v(e*_a) = 0`). -/
+/-- *The Siegel transformation $`S(e_a, v, c)` lies in $`\mathcal{N}_a`* for a vector {lean}`v`
+vanishing on the floors below {lean}`a` (and at $`e^*_a`, as $`h(e_a, v) = v(e^*_a) = 0`). -/
 theorem siegelTransvection_single_inl_mem_floorUnipotent (hJ : (splitGram ϱ T).IsHermitian)
     (hx : star (Pi.single (.inl a) 1 : BesselIndex ϱ κ → R) ⬝ᵥ
       splitGram ϱ T *ᵥ Pi.single (.inl a) 1 = 0) {v : BesselIndex ϱ κ → R}
@@ -414,9 +436,10 @@ theorem siegelTransvection_single_inl_mem_floorUnipotent (hJ : (splitGram ϱ T).
       · rw [one_apply_ne hi]
         ring
 
-/-- An isotropic vector `y` supported on the floors at least `a` with `h(e_a, y) = 1` is the
-image of `e*_a` under the Siegel transformation `S(e_a, v, y(e_a))`, where `v` is the part of `y`
-on the floors above `a`, and `y(e_a) + star y(e_a) + h(v, v) = 0`. -/
+/-- An isotropic vector {lean}`y` supported on the floors at least {lean}`a` with $`h(e_a, y) = 1`
+is the image of $`e^*_a` under the Siegel transformation $`S(e_a, v, y(e_a))`, where $`v` is the
+part of {lean}`y` on the floors above {lean}`a`, and
+$`y(e_a) + \operatorname{star}(y(e_a)) + h(v, v) = 0`. -/
 theorem exists_siegelTransvection_single_inl_mulVec_eStar_eq (hT : T.IsHermitian)
     {y : BesselIndex ϱ κ → R} (h₀ : ∀ j, besselFloor j < a → y j = 0)
     (h₁ : star (Pi.single (.inl a) 1 : BesselIndex ϱ κ → R) ⬝ᵥ splitGram ϱ T *ᵥ y = 1)
@@ -472,8 +495,8 @@ section FloorUnipotent
 variable {R κ : Type*} [CommRing R] [StarRing R] [Fintype κ] [DecidableEq κ]
   {ϱ : ℕ} {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- A floor Heisenberg element of floor `a` lies in `TauCeti.floorUnipotent ϱ T a` when `v`
-vanishes on floors `< a` (as well as at `e*_a`). -/
+/-- A floor Heisenberg element of floor {lean}`a` lies in {lean}`TauCeti.floorUnipotent ϱ T a` when
+{lean}`v` vanishes on floors $`< a` (as well as at $`e^*_a`). -/
 theorem floorHeisenbergElement_mem_floorUnipotent (hT : T.IsHermitian) {τ : R}
     (hτ : τ + star τ = 1) (a : Fin ϱ) {v : BesselIndex ϱ κ → R} (hv : v (.inr (.inr a)) = 0)
     (hv_lt : ∀ i, besselFloor i < a → v i = 0) {β : R} (hβ : star β = -β) :
@@ -482,7 +505,7 @@ theorem floorHeisenbergElement_mem_floorUnipotent (hT : T.IsHermitian) {τ : R}
 
 end FloorUnipotent
 
-/-! ### `𝒩_a` is the group of the Heisenberg elements -/
+/-! ### $`\mathcal{N}_a` is the group of the Heisenberg elements -/
 
 section Parametrisation
 
@@ -490,9 +513,9 @@ variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype 
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {τ : R} (hT : T.IsHermitian) (hτ : τ + star τ = 1)
   {a : Fin ϱ}
 
-/-- An isotropic vector `y` supported on the floors at least `a` with `h(e_a, y) = 1` is the
-image of `e*_a` under a Heisenberg element `ν_a(v, β)`: `v` is the part of `y` on the floors above
-`a`, and `β = y(e_a) + τ h(v, v)`. -/
+/-- An isotropic vector {lean}`y` supported on the floors at least {lean}`a` with $`h(e_a, y) = 1`
+is the image of $`e^*_a` under a Heisenberg element $`\nu_a(v, \beta)`: $`v` is the part of
+{lean}`y` on the floors above {lean}`a`, and $`\beta = y(e_a) + \tau h(v, v)`. -/
 theorem exists_floorHeisenbergElement_mulVec_single_eStar_eq {y : BesselIndex ϱ κ → R}
     (h₀ : ∀ j, besselFloor j < a → y j = 0)
     (h₁ : star (Pi.single (.inl a) 1 : BesselIndex ϱ κ → R) ⬝ᵥ splitGram ϱ T *ᵥ y = 1)
@@ -510,9 +533,9 @@ theorem exists_floorHeisenbergElement_mulVec_single_eStar_eq {y : BesselIndex ϱ
   · rwa [floorHeisenbergElement, unitaryGroupOf.val_siegelTransvection, add_sub_cancel_right]
 
 include hT in
-/-- **`𝒩_a` is parametrised by the image of `e*_a`.** Let `T` be hermitian. For `a < ϱ`, the map
-`u ↦ u e*_a` is a bijection from `𝒩_a` onto the isotropic vectors `y` supported on the floors at
-least `a` with `h(e_a, y) = 1`. -/
+/-- *$`\mathcal{N}_a` is parametrised by the image of $`e^*_a`.* Let {lean}`T` be hermitian. For
+$`a < \varrho`, the map $`u \mapsto u e^*_a` is a bijection from $`\mathcal{N}_a` onto the isotropic
+vectors $`y` supported on the floors at least {lean}`a` with $`h(e_a, y) = 1`. -/
 theorem bijOn_mulVec_eStar_floorUnipotent (a : Fin ϱ) :
     Set.BijOn (fun u : unitaryGroupOf (splitGram ϱ T) ↦
         ((u : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) *ᵥ
@@ -542,9 +565,10 @@ theorem bijOn_mulVec_eStar_floorUnipotent (a : Fin ϱ) :
       (isHermitian_hyperbolicGram hT) hx hxv hc fun i hi ↦ hv i hi.le,
       by dsimp only; rwa [unitaryGroupOf.val_siegelTransvection]⟩
 
-/-- **`𝒩_a` is the group of the Heisenberg elements of the floor `a`.** Let `T` be hermitian and
-`τ + star τ = 1`. For `a < ϱ`, an isometry lies in `𝒩_a` exactly when it is `ν_a(v, β)` for a
-vector `v` supported on the floors above `a` and some `β` with `star β = -β`. -/
+/-- *$`\mathcal{N}_a` is the group of the Heisenberg elements of the floor {lean}`a`.* Let {lean}`T`
+be hermitian and {lean}`τ + star τ = 1`. For $`a < \varrho`, an isometry lies in $`\mathcal{N}_a`
+exactly when it is $`\nu_a(v, \beta)` for a vector $`v` supported on the floors above {lean}`a` and
+some $`\beta` with {forward_lean}`star β = -β`. -/
 theorem mem_floorUnipotent_iff_exists_eq_floorHeisenbergElement
     {u : unitaryGroupOf (splitGram ϱ T)} :
     u ∈ floorUnipotent ϱ T a ↔ ∃ (v : BesselIndex ϱ κ → R) (hv : ∀ i, besselFloor i ≤ a → v i = 0)
@@ -560,16 +584,18 @@ theorem mem_floorUnipotent_iff_exists_eq_floorHeisenbergElement
 
 end Parametrisation
 
-/-! ### The Weyl element of one floor and the change of variables `(c, n) ↦ (w_a(c)⁻¹ n)⁻¹ e_a` -/
+/-! ### The Weyl element of one floor and the change of variables
+$`(c, n) \mapsto (w_a(c)^{-1} n)^{-1} e_a` -/
 
 section FloorWeyl
 
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- **Floor coordinates of the isotropic vectors.** Let `T` be hermitian and `a < ϱ`. The map
-`(c, u) ↦ c (u e*_a)` is a bijection from `Rˣ × 𝒩_a` onto the isotropic vectors `y` supported on
-the floors at least `a` for which `h(e_a, y)` is a unit; `c` is recovered as `h(e_a, y)`. -/
+/-- *Floor coordinates of the isotropic vectors.* Let {lean}`T` be hermitian and $`a < \varrho`. The
+map $`(c, u) \mapsto c (u e^*_a)` is a bijection from $`R^x \times \mathcal{N}_a` onto the isotropic
+vectors $`y` supported on the floors at least {lean}`a` for which $`h(e_a, y)` is a unit; $`c` is
+recovered as $`h(e_a, y)`. -/
 theorem bijOn_smul_mulVec_eStar_floorUnipotent (hT : T.IsHermitian) (a : Fin ϱ) :
     Set.BijOn (fun x : Rˣ × unitaryGroupOf (splitGram ϱ T) ↦ (x.1 : R) •
         (((x.2 : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) *ᵥ
@@ -607,9 +633,10 @@ theorem bijOn_smul_mulVec_eStar_floorUnipotent (hT : T.IsHermitian) (a : Fin ϱ)
     dsimp only at hyu ⊢
     rw [hyu, smul_smul, c.mul_inv, one_smul]
 
-/-- **The floor change of variables.** Let `T` be hermitian and `a < ϱ`. The map
-`(c, n) ↦ (w_a(c)⁻¹ n)⁻¹ e_a = c (n⁻¹ e*_a)` is a bijection from `Rˣ × 𝒩_a` onto the isotropic
-vectors `y` supported on the floors at least `a` for which `h(e_a, y)` is a unit. -/
+/-- *The floor change of variables.* Let {lean}`T` be hermitian and $`a < \varrho`. The map
+$`(c, n) \mapsto (w_a(c)^{-1} n)^{-1} e_a = c (n^{-1} e^*_a)` is a bijection from
+$`R^x \times \mathcal{N}_a` onto the isotropic vectors $`y` supported on the floors at least
+{lean}`a` for which $`h(e_a, y)` is a unit. -/
 theorem bijOn_inv_floorWeylElement_mul_inv_mulVec_single_inl (hT : T.IsHermitian) (a : Fin ϱ) :
     Set.BijOn (fun x : Rˣ × unitaryGroupOf (splitGram ϱ T) ↦
         ((((floorWeylElement T a x.1)⁻¹ * x.2)⁻¹ : unitaryGroupOf (splitGram ϱ T)) :
@@ -631,16 +658,17 @@ theorem bijOn_inv_floorWeylElement_mul_inv_mulVec_single_inl (hT : T.IsHermitian
 
 end FloorWeyl
 
-/-! ### Integrality of the elements of `𝒩_a` -/
+/-! ### Integrality of the elements of $`\mathcal{N}_a` -/
 
 section Integrality
 
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {𝒪 : Subring R}
 
-/-- Let `𝒪` be a subring stable under `star` such that the Gram matrix `J` of the split form has
-entries in `𝒪`, and let `T` be hermitian. An element `ν` of `𝒩_a` whose image `ν e*_a` of `e*_a`
-has entries in `𝒪` lies in `K_𝒪(1)`. -/
+/-- Let {lean}`𝒪` be a subring stable under {name}`star` such that the Gram matrix {name}`J` of the
+split form has entries in {lean}`𝒪`, and let {lean}`T` be hermitian. An element {lean}`ν` of
+$`\mathcal{N}_a` whose image $`\nu e^*_a` of $`e^*_a` has entries in {lean}`𝒪` lies in
+$`K_{\mathcal{O}}(1)`. -/
 theorem mem_besselCongruenceSubgroup_one_of_mem_floorUnipotent (hT : T.IsHermitian)
     (h𝒪 : ∀ x ∈ 𝒪, star x ∈ 𝒪) (hJ𝒪 : splitGram ϱ T ∈ 𝒪.matrix) {a : Fin ϱ}
     {ν : unitaryGroupOf (splitGram ϱ T)}
@@ -700,7 +728,7 @@ theorem mem_besselCongruenceSubgroup_one_of_mem_floorUnipotent (hT : T.IsHermiti
 
 end Integrality
 
-/-! ### The factorisation of `𝒩_{<j}`, and the Bessel subgroup -/
+/-! ### The factorisation of $`\mathcal{N}_{<j}`, and the Bessel subgroup -/
 
 section Factorisation
 
@@ -708,8 +736,8 @@ variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype 
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} (hT : T.IsHermitian)
 
 include hT in
-/-- **Peeling off the floor `l`.** An element of `Q_{l+1} ∩ H_l` is `γ ν` with `γ ∈ H_{l+1}` and
-`ν ∈ 𝒩_l`. -/
+/-- *Peeling off the floor {lean}`l`.* An element of $`Q_{l+1} \cap H_l` is $`\gamma \nu` with
+$`\gamma \in H_{l+1}` and $`\nu \in \mathcal{N}_l`. -/
 theorem exists_mem_floorFixingSubgroup_mul_mem_floorUnipotent {l : ℕ}
     {s : unitaryGroupOf (splitGram ϱ T)} (hQ : s ∈ partialUnitriangularSubgroup ϱ T (l + 1))
     (hH : s ∈ floorFixingSubgroup ϱ T l) :
@@ -730,7 +758,8 @@ theorem exists_mem_floorFixingSubgroup_mul_mem_floorUnipotent {l : ℕ}
   exact inv_mul_mem_floorFixingSubgroup_succ hQ' hH' hν hνs
 
 include hT in
-/-- Every element of `Q_j` is `γ ν` with `γ ∈ H_j` and `ν ∈ 𝒩_{<j}`. -/
+/-- Every element of $`Q_j` is $`\gamma \nu` with $`\gamma \in H_j` and $`\nu \in \mathcal{N}_{<j}`.
+-/
 theorem exists_mem_floorFixingSubgroup_mul_mem_unipotentBelow {j : ℕ}
     {s : unitaryGroupOf (splitGram ϱ T)} (hs : s ∈ partialUnitriangularSubgroup ϱ T j) :
     ∃ γ ∈ floorFixingSubgroup ϱ T j, ∃ ν ∈ unipotentBelow ϱ T j, s = γ * ν := by
@@ -746,8 +775,9 @@ theorem exists_mem_floorFixingSubgroup_mul_mem_unipotentBelow {j : ℕ}
     exact ⟨γ', hγ', μ * ν, mul_mem (mem_floorUnipotent.1 hμ).2 hν', mul_assoc _ _ _⟩
 
 include hT in
-/-- **`𝒩_{<j} = 𝒩_0 ⋯ 𝒩_{j-1}` with unique factors.** Let `T` be hermitian. Every element `u` of
-`𝒩_{<j}` is a product `u₀ u₁ ⋯ u_{j-1}` with `u_l ∈ 𝒩_l`, and the factors are unique. -/
+/-- *$`\mathcal{N}_{<j} = \mathcal{N}_0 \cdots \mathcal{N}_{j-1}` with unique factors.* Let
+{lean}`T` be hermitian. Every element {lean}`u` of $`\mathcal{N}_{<j}` is a product
+$`u_0 u_1 \cdots u_{j-1}` with $`u_l \in \mathcal{N}_l`, and the factors are unique. -/
 theorem existsUnique_prod_ofFn_of_mem_unipotentBelow {j : ℕ} {u : unitaryGroupOf (splitGram ϱ T)}
     (hu : u ∈ unipotentBelow ϱ T j) :
     ∃! x : Fin j → unitaryGroupOf (splitGram ϱ T),
@@ -791,7 +821,7 @@ theorem existsUnique_prod_ofFn_of_mem_unipotentBelow {j : ℕ} {u : unitaryGroup
       rw [← h_init, ← h.2, Fin.snoc_init_self]
 
 include hT in
-/-- **`U = 𝒩_0 ⋯ 𝒩_{ϱ-1}` with unique factors.** -/
+/-- *$`U = \mathcal{N}_0 \cdots \mathcal{N}_{\varrho-1}` with unique factors.* -/
 theorem existsUnique_prod_ofFn_of_mem_besselU {u : unitaryGroupOf (splitGram ϱ T)}
     (hu : u ∈ besselU ϱ T) :
     ∃! x : Fin ϱ → unitaryGroupOf (splitGram ϱ T),
@@ -799,8 +829,8 @@ theorem existsUnique_prod_ofFn_of_mem_besselU {u : unitaryGroupOf (splitGram ϱ 
   existsUnique_prod_ofFn_of_mem_unipotentBelow hT ((unipotentBelow_eq_besselU le_rfl).ge hu)
 
 include hT in
-/-- **`S = U H`.** Let `T` be hermitian. The Bessel subgroup `S` consists of the products `u h`
-with `u ∈ U` and `h ∈ H`. -/
+/-- *$`S = U H`.* Let {lean}`T` be hermitian. The Bessel subgroup $`S` consists of the products
+$`u h` with $`u \in U` and $`h \in H`. -/
 theorem mem_besselS_iff_exists_mul {s : unitaryGroupOf (splitGram ϱ T)} :
     s ∈ besselS ϱ T ↔ ∃ u ∈ besselU ϱ T, ∃ h ∈ besselH ϱ T, s = u * h := by
   refine ⟨fun hs ↦ ?_, ?_⟩

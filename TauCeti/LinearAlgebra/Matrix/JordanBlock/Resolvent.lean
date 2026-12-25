@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.LinearAlgebra.Matrix.JordanBlock.Polynomial
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.LinearAlgebra.Matrix.SuperdiagonalShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of Jordan blocks
@@ -18,14 +21,15 @@ Jordan block.
 
 ## Main results
 
-* `TauCeti.inv_smul_one_sub_jordanBlock_apply`: the resolvent of a Jordan block.
-* `TauCeti.isUnit_smul_one_sub_jordanBlock`: `z I - J_k(μ)` is invertible for `z ≠ μ`.
+* {forward}`TauCeti.inv_smul_one_sub_jordanBlock_apply`: the resolvent of a Jordan block.
+* {forward}`TauCeti.isUnit_smul_one_sub_jordanBlock`: $`z I - J_k(\mu)` is invertible for
+  $`z \ne \mu`.
 
 ## References
 
-* The resolvent of a Jordan block follows B. Braams, `lean-NASC`,
+* The resolvent of a Jordan block follows B. Braams, lean-NASC,
   https://github.com/bjbraams/lean-NASC, file
-  `NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean`.
+  NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean.
 -/
 
 public section
@@ -53,14 +57,15 @@ private theorem smul_one_sub_jordanBlock_mul_aeval {k : ℕ} {z μ : K} (h : z �
   rw [hzJ, ← map_mul, hsum, ← mul_assoc, hfactor, mul_neg_geom_sum, mul_pow]
   simp [superdiagonalShift_pow_self]
 
-/-- Away from its eigenvalue, `z I - J_k(μ)` is invertible. -/
+/-- Away from its eigenvalue, $`z I - J_k(\mu)` is invertible. -/
 theorem isUnit_smul_one_sub_jordanBlock {k : ℕ} {z μ : K} (h : z ≠ μ) :
     IsUnit (z • (1 : Matrix (Fin k) (Fin k) K) - jordanBlock k μ) :=
   (isUnit_iff_isUnit_det _).2 (isUnit_det_of_right_inverse (smul_one_sub_jordanBlock_mul_aeval h))
 
-/-- **The resolvent of a Jordan block.** The inverse of `z I - J_k(μ)` is the upper triangular
-Toeplitz matrix with entry `(z - μ)⁻¹ ^ (j - i + 1)` at `(i, j)` for `i ≤ j`. For `z = μ` both
-sides vanish: `z I - J_k(μ)` is nilpotent, so its `Matrix.inv` is `0`, and `0⁻¹ = 0`. -/
+/-- *The resolvent of a Jordan block.* The inverse of $`z I - J_k(\mu)` is the upper triangular
+Toeplitz matrix with entry $`(z - \mu{)^{-1}}^{j - i + 1}` at $`(i, j)` for $`i \le j`. For
+$`z = \mu` both sides vanish: $`z I - J_k(\mu)` is nilpotent, so its {name}`Matrix.inv` is $`0`, and
+$`0^{-1} = 0`. -/
 @[simp] theorem inv_smul_one_sub_jordanBlock_apply {k : ℕ} (z μ : K) (i j : Fin k) :
     (z • (1 : Matrix (Fin k) (Fin k) K) - jordanBlock k μ)⁻¹ i j =
       if i ≤ j then (z - μ)⁻¹ ^ ((j : ℕ) - i + 1) else 0 := by

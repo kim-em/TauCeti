@@ -7,39 +7,49 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SubringCongruence
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.SplitWeyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence subgroups of the split unitary group
 
-For a subring `𝒪` and a unit `g`, the principal congruence subgroup
-`TauCeti.besselCongruenceSubgroup ϱ T 𝒪 g` is the restriction of the matrix congruence subgroup to
-the isometries of `TauCeti.splitGram ϱ T`. At level one, both the isometry and its inverse have
-entries in `𝒪` (`TauCeti.mem_besselCongruenceSubgroup_one`). The Weyl element lies in this subgroup
-when the parameters on the exchanged pairs, their inverses and the stars of both lie in `𝒪`
-(`TauCeti.splitWeylElement_mem_besselCongruenceSubgroup_one`).
+For a subring $`\mathcal{O}` and a unit $`g`, the principal congruence subgroup
+{forward_lean (ns := TauCeti)}`besselCongruenceSubgroup ϱ T 𝒪 g` is the restriction of the matrix
+congruence subgroup to the isometries of {forward_lean (ns := TauCeti)}`splitGram ϱ T`. At level
+one, both the isometry and its inverse have entries in $`\mathcal{O}`
+({forward}`TauCeti.mem_besselCongruenceSubgroup_one`). The Weyl element lies in this subgroup
+when the parameters on the exchanged pairs, their inverses and the stars of both lie in
+$`\mathcal{O}` ({forward}`TauCeti.splitWeylElement_mem_besselCongruenceSubgroup_one`).
 
-At level `g` the quotient of the simple-root sum by `g` is integral
-(`TauCeti.inv_mul_besselSimpleRootSum_mem_of_mem_besselCongruenceSubgroup`), and so is the
+At level $`g` the quotient of the simple-root sum by $`g` is integral
+({forward}`TauCeti.inv_mul_besselSimpleRootSum_mem_of_mem_besselCongruenceSubgroup`), and so is the
 quotient of the difference of the simple-root sums of two Bessel elements that agree modulo the
-level after conjugation (`TauCeti.inv_mul_sub_besselSimpleRootSum_mem_of_conj_congruent`).
+level after conjugation ({forward}`TauCeti.inv_mul_sub_besselSimpleRootSum_mem_of_conj_congruent`).
 
-The theorem `TauCeti.setOf_exists_mul_mem_besselCongruenceSubgroup_eq` describes the interaction
-with the Bessel subgroups `U` and `H`: if some `h₀ ∈ H` satisfies `h₀ y ∈ U K_𝒪(g)`, the set of
-all such `h` is the right coset `(H ∩ K_𝒪(g)) h₀`.
+The theorem {forward}`TauCeti.setOf_exists_mul_mem_besselCongruenceSubgroup_eq` describes the
+interaction with the Bessel subgroups $`U` and $`H`: if some $`h_0 \in H` satisfies
+$`h_0 y \in U K_{\mathcal{O}}(g)`, the set of all such $`h` is the right coset
+$`(H \cap K_{\mathcal{O}}(g)) h_0`.
 
 ## References
 
 The entry and coset arguments follow the Lean project grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean`
-(`New.besselH_apply_eq_or`, `New.mem_unitaryLevel_of_besselU_mul`,
-`New.div_mem_unitaryLevel_of_besselU_mul`). Weyl integrality follows
-`New.Filling.weylOn_mem_intGL` in `src/Lib/DiscreteSeries/Bruhat/BigCell.lean`.
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean)
+(New.besselH\_apply\_eq\_or, New.mem\_unitaryLevel\_of\_besselU\_mul,
+New.div\_mem\_unitaryLevel\_of\_besselU\_mul). Weyl integrality follows
+New.Filling.weylOn\_mem\_intGL in
+[src/Lib/DiscreteSeries/Bruhat/BigCell.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Bruhat/BigCell.lean).
 
 The integrality of the simple-root sum under a conjugated congruence follows
-`New.Filling.unipotentChar_eq_of_mem_principalLevel` in grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, in the file
-`grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean`, as adapted in
+New.Filling.unipotentChar\_eq\_of\_mem\_principalLevel in grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], in the file
+[grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean][BesselLevelStructure], as adapted in
 [Tau Ceti PR #51784](https://github.com/TauCetiProject/TauCeti/pull/51784) by sqrt-of-2.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BesselLevelStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean
 -/
 
 public section
@@ -51,16 +61,16 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [StarRing R] (ϱ : ℕ) {κ : Type*} [Fintype κ] [DecidableEq κ]
   (T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R)
 
-/-- The **principal congruence subgroup** `K_𝒪(g)` of `G_T` of level `g` over a subring `𝒪`: the
-isometries `γ` with entries in `𝒪`, whose inverse has entries in `𝒪`, and such that `g⁻¹ (γ - 1)`
-has every entry in `𝒪`. -/
+/-- The *principal congruence subgroup* $`K_{\mathcal{O}}(g)` of $`G_T` of level {lean}`g` over a
+subring {lean}`𝒪`: the isometries $`\gamma` with entries in {lean}`𝒪`, whose inverse has entries in
+{lean}`𝒪`, and such that $`g^{-1} (\gamma - 1)` has every entry in {lean}`𝒪`. -/
 def besselCongruenceSubgroup (𝒪 : Subring R) (g : Rˣ) : Subgroup (unitaryGroupOf (splitGram ϱ T)) :=
   (subringCongruenceSubgroup (BesselIndex ϱ κ) 𝒪 ((g⁻¹ : Rˣ) : R)).subgroupOf _
 
 variable {ϱ T}
 
-/-- Membership in `K_𝒪(g)`: as an element of `GL`, the isometry lies in the congruence subgroup of
-level `g` over `𝒪`. -/
+/-- Membership in $`K_{\mathcal{O}}(g)`: as an element of $`\operatorname{GL}`, the isometry lies in
+the congruence subgroup of level {lean}`g` over {lean}`𝒪`. -/
 @[simp]
 theorem mem_besselCongruenceSubgroup {𝒪 : Subring R} {g : Rˣ}
     {γ : unitaryGroupOf (splitGram ϱ T)} :
@@ -68,8 +78,8 @@ theorem mem_besselCongruenceSubgroup {𝒪 : Subring R} {g : Rˣ}
       (γ : GL (BesselIndex ϱ κ) R) ∈
         subringCongruenceSubgroup (BesselIndex ϱ κ) 𝒪 ((g⁻¹ : Rˣ) : R) := Subgroup.mem_subgroupOf
 
-/-- `K_𝒪(1) = G_T ∩ GL(𝒪)`: an isometry lies in `K_𝒪(1)` exactly when it and its inverse have
-entries in `𝒪`. -/
+/-- $`K_{\mathcal{O}}(1) = G_T \cap \operatorname{GL}(\mathcal{O})`: an isometry lies in
+$`K_{\mathcal{O}}(1)` exactly when it and its inverse have entries in {lean}`𝒪`. -/
 theorem mem_besselCongruenceSubgroup_one {𝒪 : Subring R} {γ : unitaryGroupOf (splitGram ϱ T)} :
     γ ∈ besselCongruenceSubgroup ϱ T 𝒪 1 ↔
       ((γ : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) ∈ 𝒪.matrix ∧
@@ -79,8 +89,8 @@ theorem mem_besselCongruenceSubgroup_one {𝒪 : Subring R} {γ : unitaryGroupOf
     Units.val_one, one_smul]
   exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, sub_mem h.1 (one_mem _)⟩⟩
 
-/-- For an element of the principal congruence subgroup of level `g` over `𝒪`, dividing its
-simple-root sum by `g` gives an element of `𝒪`. -/
+/-- For an element of the principal congruence subgroup of level {lean}`g` over {lean}`𝒪`, dividing
+its simple-root sum by {lean}`g` gives an element of {lean}`𝒪`. -/
 theorem inv_mul_besselSimpleRootSum_mem_of_mem_besselCongruenceSubgroup
     {𝒪 : Subring R} {g : Rˣ} {u : unitaryGroupOf (splitGram ϱ T)}
     (hu : u ∈ besselCongruenceSubgroup ϱ T 𝒪 g) : (↑g⁻¹ : R) * besselSimpleRootSum u ∈ 𝒪 := by
@@ -126,8 +136,8 @@ theorem splitWeylElement_mem_besselCongruenceSubgroup_one {𝒪 : Subring R} {l 
     obtain ⟨_, hi, hs, _⟩ := hp a ha
     exact ⟨hs, by simpa using hi⟩
 
-/-- For `u ∈ U` and `h ∈ H`, every entry of `h` is the entry at the same place of `u h` or of
-`1`. -/
+/-- For $`u \in U` and $`h \in H`, every entry of {lean}`h` is the entry at the same place of
+{lean}`u * h` or of $`1`. -/
 theorem apply_eq_or_of_mem_besselH {u h : unitaryGroupOf (splitGram ϱ T)} (hu : u ∈ besselU ϱ T)
     (hh : h ∈ besselH ϱ T) (i j : BesselIndex ϱ κ) :
     ((h : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) i j =
@@ -153,7 +163,8 @@ theorem apply_eq_or_of_mem_besselH {u h : unitaryGroupOf (splitGram ϱ T)} (hu :
         mul_zero]
   · exact .inr (apply_eStar_of_mem_floorFixingSubgroup hh (by omega) j)
 
-/-- If `u h ∈ K_𝒪(g)` with `u ∈ U` and `h ∈ H`, then `h ∈ K_𝒪(g)`. -/
+/-- If $`u h \in K_{\mathcal{O}}(g)` with $`u \in U` and $`h \in H`, then
+$`h \in K_{\mathcal{O}}(g)`. -/
 theorem mem_besselCongruenceSubgroup_of_besselU_mul {𝒪 : Subring R} {g : Rˣ}
     {u h : unitaryGroupOf (splitGram ϱ T)} (hu : u ∈ besselU ϱ T) (hh : h ∈ besselH ϱ T)
     (huh : u * h ∈ besselCongruenceSubgroup ϱ T 𝒪 g) : h ∈ besselCongruenceSubgroup ϱ T 𝒪 g := by
@@ -182,10 +193,12 @@ theorem mem_besselCongruenceSubgroup_of_besselU_mul {𝒪 : Subring R} {g : Rˣ}
     · simpa [Matrix.sub_apply] using h₃ i j
     · simp
 
-/-- **The `H`-part of an element of `U K_𝒪(g)` is determined up to `H ∩ K_𝒪(g)`.** If `h, h' ∈ H`,
-`u, u' ∈ U` and `y ∈ G_T` satisfy `u h y ∈ K_𝒪(g)` and `u' h' y ∈ K_𝒪(g)`, then
-`h' h⁻¹ ∈ K_𝒪(g)`. So the `h ∈ H` with `h y ∈ U K_𝒪(g)` lie in a single right coset of
-`H ∩ K_𝒪(g)`, which they fill (`TauCeti.setOf_exists_mul_mem_besselCongruenceSubgroup_eq`). -/
+/-- *The $`H`-part of an element of $`U K_{\mathcal{O}}(g)` is determined up to
+$`H \cap K_{\mathcal{O}}(g)`.* If $`h, h' \in H`, $`u, u' \in U` and $`y \in G_T` satisfy
+$`u h y \in K_{\mathcal{O}}(g)` and $`u' h' y \in K_{\mathcal{O}}(g)`, then
+$`h' h^{-1} \in K_{\mathcal{O}}(g)`. So the $`h \in H` with $`h y \in U K_{\mathcal{O}}(g)` lie in a
+single right coset of $`H \cap K_{\mathcal{O}}(g)`, which they fill
+({forward}`TauCeti.setOf_exists_mul_mem_besselCongruenceSubgroup_eq`). -/
 theorem mul_inv_mem_besselCongruenceSubgroup {𝒪 : Subring R} {g : Rˣ}
     {h h' u u' y : unitaryGroupOf (splitGram ϱ T)} (hh : h ∈ besselH ϱ T)
     (hh' : h' ∈ besselH ϱ T) (hu : u ∈ besselU ϱ T) (hu' : u' ∈ besselU ϱ T)
@@ -202,10 +215,12 @@ theorem mul_inv_mem_besselCongruenceSubgroup {𝒪 : Subring R} {g : Rˣ}
     (h_eq ▸ mul_mem hy' (inv_mem hy))
 
 open scoped Pointwise in
-/-- **The `H`-parts of the elements of `U K_𝒪(g)` form one right coset of `H ∩ K_𝒪(g)`.** Given
-one `h₀ ∈ H` and `u₀ ∈ U` with `u₀ h₀ y ∈ K_𝒪(g)`, the `h ∈ H` with `h y ∈ U K_𝒪(g)`, that is with
-`u h y ∈ K_𝒪(g)` for some `u ∈ U`, are exactly the elements of the right coset `(H ∩ K_𝒪(g)) h₀`.
-Without such a witness the set of these `h` may be empty. -/
+/-- *The $`H`-parts of the elements of $`U K_{\mathcal{O}}(g)` form one right coset of
+$`H \cap K_{\mathcal{O}}(g)`.* Given one $`h_0 \in H` and $`u_0 \in U` with
+$`u_0 h_0 y \in K_{\mathcal{O}}(g)`, the $`h \in H` with $`h y \in U K_{\mathcal{O}}(g)`, that is
+with $`u h y \in K_{\mathcal{O}}(g)` for some $`u \in U`, are exactly the elements of the right
+coset $`(H \cap K_{\mathcal{O}}(g)) h_0`. Without such a witness the set of these $`h` may be empty.
+-/
 theorem setOf_exists_mul_mem_besselCongruenceSubgroup_eq {𝒪 : Subring R} {g : Rˣ}
     {h₀ u₀ y : unitaryGroupOf (splitGram ϱ T)} (hh₀ : h₀ ∈ besselH ϱ T) (hu₀ : u₀ ∈ besselU ϱ T)
     (hy : u₀ * h₀ * y ∈ besselCongruenceSubgroup ϱ T 𝒪 g) :

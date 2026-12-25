@@ -7,18 +7,19 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.OddGluedBasis
 
+set_option doc.verso true
+
 /-!
 # The projection defect of an odd glued string
 
-In the split coordinates of `oddGluedBasis`, projection to the string kills the ordinary
-and the last definite coordinates. In glued coordinates it additionally transfers the
-last definite coefficient to the middle string coordinate, divided by the level. Thus the
-last coefficient modulo the level detects whether a projected lattice vector already
-belongs to the lattice. This is the obstruction between the projected and intersected
-string lattices.
+In the split coordinates of {name}`TauCeti.oddGluedBasis`, projection to the string kills the
+ordinary and the last definite coordinates. In glued coordinates it additionally transfers the last
+definite coefficient to the middle string coordinate, divided by the level. Thus the last
+coefficient modulo the level detects whether a projected lattice vector already belongs to the
+lattice. This is the obstruction between the projected and intersected string lattices.
 
-For the residue obstruction in the glued string lattice, see
-`New.Grading.SpansLattice.odd_and_exists_place_of_notMem_latticeMinus` in
+For the residue obstruction in the glued string lattice, see the source's lemma showing that a
+vector outside the minus lattice is odd and has a place witnessing this in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Seesaw/StandardLines.lean).
 -/
 
@@ -30,7 +31,7 @@ namespace TauCeti
 
 variable {R X : Type*} [DecidableEq X]
 
-/-- The diagonal projection to the string in the split layout of `oddGluedBasis`. -/
+/-- The diagonal projection to the string in the split layout of {name}`oddGluedBasis`. -/
 def oddGluedStringProjection [Zero R] [One R] (r : ℕ) :
     Matrix (SplitIndex r (X ⊕ Fin 2)) (SplitIndex r (X ⊕ Fin 2)) R :=
   diagonal fun
@@ -46,7 +47,7 @@ theorem oddGluedStringProjection_def [Zero R] [One R] (r : ℕ) :
       | _ => 1 := by
   rfl
 
-/-- A projection entry is `1` on the string diagonal and `0` elsewhere. -/
+/-- A projection entry is $`1` on the string diagonal and $`0` elsewhere. -/
 @[simp]
 theorem oddGluedStringProjection_apply [Zero R] [One R] (r : ℕ)
     (i j : SplitIndex r (X ⊕ Fin 2)) :
@@ -78,7 +79,7 @@ local notation "mid" => Sum.inr (Sum.inl (Sum.inr (0 : Fin 2)))
 local notation "last" => Sum.inr (Sum.inl (Sum.inr (1 : Fin 2)))
 
 /-- Expressing the string projection in the glued basis adds one off-diagonal entry:
-`↑π⁻¹ * star (↑π⁻¹ : R)` in the middle-string row and last-definite column. -/
+{lean}`↑π⁻¹ * star (↑π⁻¹ : R)` in the middle-string row and last-definite column. -/
 @[simp]
 theorem oddGluedStringProjection_mul_oddGluedBasis [Semiring R] [StarMul R]
     (r : ℕ) (u : unitary R) (π : Rˣ) :
@@ -102,7 +103,7 @@ theorem oddGluedStringProjection_mul_oddGluedBasis [Semiring R] [StarMul R]
 
 /-- A vector with integral glued coordinates still has integral glued coordinates after
 projection to the string precisely when its last definite coefficient is divisible by the
-level `a = π * star π`. -/
+level $`a = \pi \cdot \operatorname{star}(\pi)`. -/
 theorem exists_oddGluedBasis_mulVec_eq_projection_iff_dvd [CommRing R] [StarMul R]
     {O : Subring R} {a : O}
     (r : ℕ) (u : unitary R) (π : Rˣ) (ha : (a : R) = (π : R) * star (π : R))

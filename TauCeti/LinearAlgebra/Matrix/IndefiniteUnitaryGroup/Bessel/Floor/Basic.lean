@@ -8,119 +8,157 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floor groups and the Bessel subgroup of the split unitary group
 
-Let `R` be a commutative ring with involution and `G_T` the unitary group of the split form
-`TauCeti.splitGram ϱ T` on the basis `e₀, …, e_{ϱ-1}, x_i (i ∈ κ), z, e*₀, …, e*_{ϱ-1}`, whose
-vectors carry a level and a floor (`TauCeti.splitLevel`, `TauCeti.besselFloor`). This file
-defines the subgroups of `G_T` along which the hyperbolic pairs are removed one floor at a time,
-and proves the first properties of these groups that a Bruhat decomposition of `G_T` relative to
-the unipotent Bessel group `U = TauCeti.besselU ϱ T` rests on (the Weyl elements are in
-`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.SplitWeyl`):
+Let $`R` be a commutative ring with involution and $`G_T` the unitary group of the split form
+{name}`TauCeti.splitGram` ϱ T on the basis
+$`e_0, \ldots, e_{\varrho-1}, x_i \ (i \in \kappa), z, e^*_0, \ldots, e^*_{\varrho-1}`, whose
+vectors carry a level and a floor ({name}`TauCeti.splitLevel`, {name}`TauCeti.besselFloor`). This
+file defines the subgroups of $`G_T` along which the hyperbolic pairs are removed one floor at a
+time, and proves the first properties of these groups that a Bruhat decomposition of $`G_T` relative
+to the unipotent Bessel group $`U` = {forward_lean (ns := TauCeti)}`TauCeti.besselU ϱ T` rests on
+(the Weyl elements are in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.SplitWeyl`):
 
-* the tower of floor groups: the fixers `H_l` of the floors below `l` decrease, the groups
-  `𝒩_{<l}` (`TauCeti.unipotentBelow`) increase to `U`, and the groups `Q_l`
-  (`TauCeti.partialUnitriangularSubgroup`) decrease to `U` and contain `U` and `H_l`;
-* the leading principal minors `δ_j` of the frame Gram matrix (`Matrix.frameMinor`) are invariant
-  under `γ ↦ s⁻¹ γ s'` for `s, s' ∈ Q_l` and `j ≤ l`, hence constant on the double cosets `U γ U`;
-* the Bessel subgroup `S = Q_{ϱ+1}` (`TauCeti.besselS`) normalises `U` and `U⁰`;
-* the sum `σ` of the entries just above the diagonal of the frame block
-  (`TauCeti.besselSimpleRootSum`) is additive on `S` and vanishes on `H = H_{ϱ+1}`
-  (`TauCeti.besselH`), and `σ(u) + star σ(u⁻¹)` is the trace of `C u` for a fixed matrix `C`
-  (`TauCeti.besselTraceMatrix`).
+* the tower of floor groups: the fixers $`H_l` of the floors below $`l` decrease, the groups
+  $`\mathcal{N}_{<l}` ({forward}`TauCeti.unipotentBelow`) increase to $`U`, and the groups $`Q_l`
+  ({forward}`TauCeti.partialUnitriangularSubgroup`) decrease to $`U` and contain $`U` and $`H_l`;
+* the leading principal minors $`\delta_j` of the frame Gram matrix ({forward}`Matrix.frameMinor`)
+  are invariant under $`\gamma \mapsto s^{-1} \gamma s'` for $`s, s' \in Q_l` and $`j \le l`, hence
+  constant on the double cosets $`U \gamma U`;
+* the Bessel subgroup $`S = Q_{\varrho+1}` ({forward}`TauCeti.besselS`) normalises $`U` and $`U^0`;
+* the sum $`\sigma` of the entries just above the diagonal of the frame block
+  ({forward}`TauCeti.besselSimpleRootSum`) is additive on $`S` and vanishes on $`H = H_{\varrho+1}`
+  ({forward}`TauCeti.besselH`), and $`\sigma(u) + \operatorname{star}(\sigma(u^{-1}))` is the trace
+  of $`C u` for a fixed matrix $`C` ({forward}`TauCeti.besselTraceMatrix`).
 
 ## Main definitions
 
-* `TauCeti.unipotentBelow ϱ T l`: the group `𝒩_{<l}` of isometries that are block unitriangular
-  when the basis vectors of floor below `l` keep their level and the others get level `ϱ`.
-* `TauCeti.floorUnipotent ϱ T l`: the group `𝒩_l = H_l ∩ 𝒩_{<l+1}`.
-* `TauCeti.partialUnitriangularSubgroup ϱ T l`: the group `Q_l`; for `l ≤ ϱ + 1` it consists of the
-  isometries `g` with `g f_b - f_b ∈ ⟨e_c : c < b⟩` for the frame vectors `f_b`, `b < l`
-  (`TauCeti.mem_partialUnitriangularSubgroup_iff_frame`), and for `l ≥ ϱ + 2` it is `U`.
-* `TauCeti.besselS ϱ T`, `TauCeti.besselH ϱ T`: the Bessel subgroup `S = Q_{ϱ+1}` and the group
-  `H = H_{ϱ+1}` of isometries fixing every `e_a`, `e*_a` and `z`.
-* `TauCeti.besselSimpleRootSum γ`: the sum `σ(γ)` of the entries `γ_{f_a, f_{a+1}}`.
-* `TauCeti.besselTraceMatrix ϱ T`: the matrix `C` with `tr(C u) = σ(u) + star σ(u⁻¹)`.
-* `Matrix.frameMinor T γ j`: the leading principal minor `δ_j(γ)` of the frame Gram matrix.
+* {forward}`TauCeti.unipotentBelow` ϱ T l: the group $`\mathcal{N}_{<l}` of isometries that are
+  block unitriangular when the basis vectors of floor below $`l` keep their level and the others get
+  level $`\varrho`.
+* {forward}`TauCeti.floorUnipotent` ϱ T l: the group $`\mathcal{N}_l = H_l \cap \mathcal{N}_{<l+1}`.
+* {forward}`TauCeti.partialUnitriangularSubgroup` ϱ T l: the group $`Q_l`; for $`l \le \varrho + 1`
+  it consists of the isometries $`g` with $`g f_b - f_b \in \langle e_c : c < b\rangle` for the
+  frame vectors $`f_b`, $`b < l` ({forward}`TauCeti.mem_partialUnitriangularSubgroup_iff_frame`),
+  and for $`l \ge \varrho + 2` it is $`U`.
+* {forward}`TauCeti.besselS` ϱ T, {forward}`TauCeti.besselH` ϱ T: the Bessel subgroup
+  $`S = Q_{\varrho+1}` and the group $`H = H_{\varrho+1}` of isometries fixing every $`e_a`,
+  $`e^*_a` and $`z`.
+* {forward}`TauCeti.besselSimpleRootSum` γ: the sum $`\sigma(\gamma)` of the entries
+  $`\gamma_{f_a, f_{a+1}}`.
+* {forward}`TauCeti.besselTraceMatrix` ϱ T: the matrix $`C` with
+  $`\operatorname{tr}(C u) = \sigma(u) + \operatorname{star}(\sigma(u^{-1}))`.
+* {forward}`Matrix.frameMinor` T γ j: the leading principal minor $`\delta_j(\gamma)` of the frame
+  Gram matrix.
 
 ## Main results
 
-* `TauCeti.floorFixingSubgroup_antitone`, `TauCeti.unipotentBelow_monotone`,
-  `TauCeti.partialUnitriangularSubgroup_antitone` and the extreme cases
-  `TauCeti.floorFixingSubgroup_zero`, `TauCeti.floorFixingSubgroup_eq_bot`,
-  `TauCeti.unipotentBelow_eq_besselU`, `TauCeti.partialUnitriangularSubgroup_zero`,
-  `TauCeti.partialUnitriangularSubgroup_eq_besselU`.
-* `TauCeti.besselU_le_partialUnitriangularSubgroup`,
-  `TauCeti.floorFixingSubgroup_le_partialUnitriangularSubgroup`: `U ⊆ Q_l` and `H_l ⊆ Q_l`;
-  `TauCeti.unipotentBelow_le_besselU`, `TauCeti.unipotentBelow_le_partialUnitriangularSubgroup`:
-  `𝒩_{<l} ⊆ U ⊆ Q_{l'}`.
-* `TauCeti.disjoint_floorFixingSubgroup_unipotentBelow`: `H_l ∩ 𝒩_{<l}` is trivial;
-  `TauCeti.prod_ofFn_mem_unipotentBelow`: a product `x₀ ⋯ x_{j-1}` with `x_l ∈ 𝒩_l` lies in
-  `𝒩_{<j}`; `TauCeti.mem_floorFixingSubgroup_succ`: an element of `Q_{l+1} ∩ H_l` that fixes `e*_l`
-  lies in `H_{l+1}`; `TauCeti.mem_partialUnitriangularSubgroup_succ_of_mem_floorFixingSubgroup`: an
-  element of `H_a` that fixes `e_a` lies in `Q_{a+1}`;
-  `TauCeti.mem_floorFixingSubgroup_succ_of_apply_z`: an element of `H_ϱ` that fixes `z` lies in
-  `H_{ϱ+1}`; `TauCeti.inv_mul_mem_floorFixingSubgroup_succ_of_mulVec_z`: if `s, g ∈ H_ϱ` agree
-  on `z`, then `g⁻¹ s ∈ H_{ϱ+1}`; `TauCeti.eq_one_of_mem_besselU_of_forall_apply_eStar`: an
-  element of `U` fixing every `e*_b` is `1`.
-* `TauCeti.frameMinor_inv_mul_mul`: `δ_j(s⁻¹ γ s') = δ_j(γ)` for `s, s' ∈ Q_l` and `j ≤ l`;
-  `TauCeti.frameMinor_inv_mul_mul_of_mem_besselU` is the case of `U`.
-* `TauCeti.apply_eStar_eStar_of_mem_partialUnitriangularSubgroup`: for `s ∈ Q_l` and `b ≤ a` with
-  `b < l`, the entry `(e*_b, e*_a)` of `s` is that of `1`.
-* `TauCeti.besselS_le_normalizer_besselU`: `S` normalises `U`, so
-  `TauCeti.conj_mem_besselU_of_mem_besselS`: `s u s⁻¹ ∈ U` for `s ∈ S` and `u ∈ U`;
-  `TauCeti.conj_mem_besselU0_of_mem_besselS`, `TauCeti.besselS_le_normalizer_besselU0`: `S`
-  normalises `U⁰`.
-* `TauCeti.apply_eStar_col_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSubgroup`: the
-  column `e*_a` of an element of `Q_{a+1} ∩ H_a` is that of `1` on the floors at most `a`, except
-  at `e_a`, so that
-  `TauCeti.mulVec_single_eStar_mem_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSubgroup`:
-  the image of `e*_a` vanishes on the floors below `a`, is isotropic and pairs with `e_a` to `1`;
-  `TauCeti.smul_mulVec_single_inl_mem_of_mem_floorFixingSubgroup`: the same holds for
-  `x⁻¹ s e_a` when `s ∈ H_a` has the unit pivot `x = s_{e*_a, e_a}`;
-  `TauCeti.inv_mul_mem_floorFixingSubgroup_succ`: if `s ∈ Q_{a+1} ∩ H_a` and `ν ∈ 𝒩_a`
-  send `e*_a` to the same vector, then `ν⁻¹ s ∈ H_{a+1}`.
-* `TauCeti.besselSimpleRootSum_mul`, `TauCeti.besselSimpleRootSum_inv`,
-  `TauCeti.besselSimpleRootSum_eq_zero_of_mem_besselH`: `σ` is additive on `S` and vanishes on `H`.
-* `TauCeti.trace_besselTraceMatrix_mul`: `tr(C u) = σ(u) + star σ(u⁻¹)` for every `u ∈ G_T`, and
-  `TauCeti.trace_besselTraceMatrix_mul_of_mem_besselS`: `tr(C s) = σ(s) - star σ(s)` on `S`.
-* `TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`,
-  `TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`: `Q_l` (in particular `S`) and `σ` are compatible
-  with entrywise ring maps.
+* {forward}`TauCeti.floorFixingSubgroup_antitone`, {forward}`TauCeti.unipotentBelow_monotone`,
+  {forward}`TauCeti.partialUnitriangularSubgroup_antitone` and the extreme cases
+  {forward}`TauCeti.floorFixingSubgroup_zero`, {forward}`TauCeti.floorFixingSubgroup_eq_bot`,
+  {forward}`TauCeti.unipotentBelow_eq_besselU`,
+  {forward}`TauCeti.partialUnitriangularSubgroup_zero`,
+  {forward}`TauCeti.partialUnitriangularSubgroup_eq_besselU`.
+* {forward}`TauCeti.besselU_le_partialUnitriangularSubgroup`,
+  {forward}`TauCeti.floorFixingSubgroup_le_partialUnitriangularSubgroup`: $`U \subseteq Q_l` and
+  $`H_l \subseteq Q_l`; {forward}`TauCeti.unipotentBelow_le_besselU`,
+  {forward}`TauCeti.unipotentBelow_le_partialUnitriangularSubgroup`:
+  $`\mathcal{N}_{<l} \subseteq U \subseteq Q_{l'}`.
+* {forward}`TauCeti.disjoint_floorFixingSubgroup_unipotentBelow`: $`H_l \cap \mathcal{N}_{<l}` is
+  trivial; {forward}`TauCeti.prod_ofFn_mem_unipotentBelow`: a product $`x_0 \cdots x_{j-1}` with
+  $`x_l \in \mathcal{N}_l` lies in $`\mathcal{N}_{<j}`;
+  {forward}`TauCeti.mem_floorFixingSubgroup_succ`: an element of $`Q_{l+1} \cap H_l` that fixes
+  $`e^*_l` lies in $`H_{l+1}`;
+  {forward}`TauCeti.mem_partialUnitriangularSubgroup_succ_of_mem_floorFixingSubgroup`: an element of
+  $`H_a` that fixes $`e_a` lies in $`Q_{a+1}`;
+  {forward}`TauCeti.mem_floorFixingSubgroup_succ_of_apply_z`: an element of $`H_{\varrho}` that
+  fixes $`z` lies in $`H_{\varrho+1}`;
+  {forward}`TauCeti.inv_mul_mem_floorFixingSubgroup_succ_of_mulVec_z`: if $`s, g \in H_{\varrho}`
+  agree on $`z`, then $`g^{-1} s \in H_{\varrho+1}`;
+  {forward}`TauCeti.eq_one_of_mem_besselU_of_forall_apply_eStar`: an element of $`U` fixing every
+  $`e^*_b` is $`1`.
+* {forward}`TauCeti.frameMinor_inv_mul_mul`: $`\delta_j(s^{-1} \gamma s') = \delta_j(\gamma)` for
+  $`s, s' \in Q_l` and $`j \le l`; {forward}`TauCeti.frameMinor_inv_mul_mul_of_mem_besselU` is the
+  case of $`U`.
+* {forward}`TauCeti.apply_eStar_eStar_of_mem_partialUnitriangularSubgroup`: for $`s \in Q_l` and
+  $`b \le a` with $`b < l`, the entry $`(e^*_b, e^*_a)` of $`s` is that of $`1`.
+* {forward}`TauCeti.besselS_le_normalizer_besselU`: $`S` normalises $`U`, so
+  {forward}`TauCeti.conj_mem_besselU_of_mem_besselS`: $`s u s^{-1} \in U` for $`s \in S` and
+  $`u \in U`; {forward}`TauCeti.conj_mem_besselU0_of_mem_besselS`,
+  {forward}`TauCeti.besselS_le_normalizer_besselU0`: $`S` normalises $`U^0`.
+* {forward}`TauCeti.apply_eStar_col_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSubgroup`:
+  the column $`e^*_a` of an element of $`Q_{a+1} \cap H_a` is that of $`1` on the floors at most
+  $`a`, except at $`e_a`, so that
+  {forward}`TauCeti.mulVec_single_eStar_mem_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSubgroup`:
+  the image of $`e^*_a` vanishes on the floors below $`a`, is isotropic and pairs with $`e_a` to
+  $`1`; {forward}`TauCeti.smul_mulVec_single_inl_mem_of_mem_floorFixingSubgroup`: the same holds for
+  $`x^{-1} s e_a` when $`s \in H_a` has the unit pivot $`x = s_{e^*_a, e_a}`;
+  {forward}`TauCeti.inv_mul_mem_floorFixingSubgroup_succ`: if $`s \in Q_{a+1} \cap H_a` and
+  $`\nu \in \mathcal{N}_a` send $`e^*_a` to the same vector, then $`\nu^{-1} s \in H_{a+1}`.
+* {forward}`TauCeti.besselSimpleRootSum_mul`, {forward}`TauCeti.besselSimpleRootSum_inv`,
+  {forward}`TauCeti.besselSimpleRootSum_eq_zero_of_mem_besselH`: $`\sigma` is additive on $`S` and
+  vanishes on $`H`.
+* {forward}`TauCeti.trace_besselTraceMatrix_mul`:
+  $`\operatorname{tr}(C u) = \sigma(u) + \operatorname{star}(\sigma(u^{-1}))` for every
+  $`u \in G_T`, and {forward}`TauCeti.trace_besselTraceMatrix_mul_of_mem_besselS`:
+  $`\operatorname{tr}(C s) = \sigma(s) - \operatorname{star}(\sigma(s))` on $`S`.
+* {forward}`TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`,
+  {forward}`TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`: $`Q_l` (in particular $`S`) and $`\sigma`
+  are compatible with entrywise ring maps.
 
 ## References
 
-The definitions of `𝒩_{<l}`, `𝒩_l`, `Q_l` and `σ`, and the plan of the proofs,
-follow the Lean project grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean` (declarations
-`New.Shape.Form.unipotentBelow`, `New.Floors.FloorGroups.floorUnipotent`,
-`New.Shape.Form.partialUnitriangularGroup`,
-`New.Floors.FloorGroups.leadingMinor_frameGram_partialUnitriangularGroup_mul`,
-`New.simpleRootSum`, `New.simpleRootSum_mul`, `New.besselS_le_normalizer_besselU`,
-`New.Floors.FloorGroups.unipotentBelow_le_besselU`,
-`New.Floors.FloorGroups.unipotentBelow_le_partialUnitriangularGroup`,
-`New.Floors.FloorGroups.eq_one_of_mem_floorGroup_inf`), and file
-`src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean` (declarations
-`New.Floors.FloorGroups.prod_ofFn_mem_unipotentBelow`,
-`New.Floors.FloorGroups.inv_mul_mem_floorGroup_succ`,
-`New.Floors.FloorGroups.besselS_le_normalizer_besselU0`). The triviality of an element of `U`
-fixing every `e*_b` follows the file `src/Lib/DiscreteSeries/Bruhat/BigCell.lean`, where it is
-used. The matrix `C` and its trace formula follow the file
-`src/Lib/DiscreteSeries/Bessel/SchurBound.lean` (declarations `New.Filling.besselCharMatrix` and
-`New.Filling.trace_besselCharMatrix_mul`).
-The compatibility with ring maps follows `New.Filling.ratToFin_mem_besselU_iff` and
-`New.Filling.simpleRootSum_ratToAdelic` in the file
-`grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean` of grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, generalised to `Q_l` and arbitrary ring maps.
-The ring-map lemmas are adapted from
-[Tau Ceti PR #51784](https://github.com/TauCetiProject/TauCeti/pull/51784) by sqrt-of-2.
-For the Bruhat decomposition and the Bessel data of a pair of unitary groups compare
-* V. Platonov and A. Rapinchuk, *Algebraic groups and number theory* (1994), §7.1;
+The definitions of $`\mathcal{N}_{<l}`, $`\mathcal{N}_l`, $`Q_l` and $`\sigma`, and the plan of the
+proofs, follow the Lean project grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), file src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean (declarations
+New.Shape.Form.unipotentBelow, New.Floors.FloorGroups.floorUnipotent,
+New.Shape.Form.partialUnitriangularGroup, the source's leading-minor lemma for the partial
+unitriangular group (counterpart of {forward}`TauCeti.frameMinor_inv_mul_mul`), New.simpleRootSum,
+the source's additivity lemma for the simple root sum (counterpart of
+{forward}`TauCeti.besselSimpleRootSum_mul`), the source's normaliser lemma (counterpart of
+{forward}`TauCeti.besselS_le_normalizer_besselU`), the source's inclusion lemma into the Bessel
+group (counterpart of {forward}`TauCeti.unipotentBelow_le_besselU`), the source's inclusion lemma
+into the partial unitriangular group (counterpart of
+{forward}`TauCeti.unipotentBelow_le_partialUnitriangularSubgroup`), the source's triviality lemma
+for the intersection of floor groups (counterpart of
+{forward}`TauCeti.disjoint_floorFixingSubgroup_unipotentBelow`)), and file
+[src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures] (declarations the source's product
+lemma (counterpart of {forward}`TauCeti.prod_ofFn_mem_unipotentBelow`),
+[New.Floors.FloorGroups.inv\_mul\_mem\_floorGroup\_succ][FloorMeasures-222],
+[New.Floors.FloorGroups.besselS\_le\_normalizer\_besselU0][FloorMeasures-297]). The triviality of
+an element of $`U` fixing every $`e^*_b` follows the file
+src/Lib/DiscreteSeries/Bruhat/BigCell.lean, where it is used. The matrix $`C` and its trace
+formula follow the file [src/Lib/DiscreteSeries/Bessel/SchurBound.lean][SchurBound] (declarations
+New.Filling.besselCharMatrix and [New.Filling.trace\_besselCharMatrix\_mul][SchurBound-64]).
+The compatibility with
+ring maps follows the source's lemma on membership in the Bessel group under the map from the
+rationals to the finite adeles (counterpart of
+{forward}`TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`) and the source's lemma on the
+simple root sum under the map from the rationals to the adeles (counterpart of
+{forward}`TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`) in the file
+[grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean][BesselLevelStructure] of grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], generalised to $`Q_l` and
+arbitrary ring maps. The ring-map lemmas are adapted from [Tau Ceti PR
+#51784](https://github.com/TauCetiProject/TauCeti/pull/51784) by sqrt-of-2. For the Bruhat
+decomposition and the Bessel data of a pair of unitary groups compare
+* V. Platonov and A. Rapinchuk, _Algebraic groups and number theory_ (1994), §7.1;
 * W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical
   L-values, and restriction problems in the representation theory of classical groups*,
   Astérisque 346 (2012).
+
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
+[SchurBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean
+[BesselLevelStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FloorMeasures-222]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L222
+[FloorMeasures-297]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L297
+[SchurBound-64]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean#L64
 -/
 
 public section
@@ -136,22 +174,24 @@ section Subgroups
 variable {R : Type*} [CommRing R] [StarRing R] (ϱ : ℕ) {κ : Type*} [Fintype κ] [DecidableEq κ]
   (T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R)
 
-/-- The group `𝒩_{<l}`: the isometries that are block upper unitriangular when the basis vectors
-of floor below `l` keep their level and all other basis vectors get the middle level `ϱ`. -/
+/-- The group $`\mathcal{N}_{<l}`: the isometries that are block upper unitriangular when the basis
+vectors of floor below {lean}`l` keep their level and all other basis vectors get the middle level
+{lean}`ϱ`. -/
 def unipotentBelow (l : ℕ) : Subgroup (unitaryGroupOf (splitGram ϱ T)) :=
   (unitriangularSubgroup (fun i : BesselIndex ϱ κ ↦ if besselFloor i < l then splitLevel i else ϱ)
     R).subgroupOf _
 
-/-- The group `𝒩_l = H_l ∩ 𝒩_{<l+1}`. -/
+/-- The group $`\mathcal{N}_l = H_l \cap \mathcal{N}_{<l+1}`. -/
 def floorUnipotent (l : ℕ) : Subgroup (unitaryGroupOf (splitGram ϱ T)) :=
   floorFixingSubgroup ϱ T l ⊓ unipotentBelow ϱ T (l + 1)
 
-/-- The group `Q_l`: the isometries that agree with the identity matrix at every entry `(i, j)`
-with `level j ≤ level i` whose column `j` has floor and level below `l`, and, when `ϱ + 1 < l`, at
-every entry with `level j ≤ level i`. For `l ≤ ϱ + 1` these are the isometries `g` with
-`g f_b - f_b ∈ ⟨e_c : c < b⟩` for every frame vector `f_b` with `b < l`
-(`TauCeti.mem_partialUnitriangularSubgroup_iff_frame`), and for `l ≥ ϱ + 2` this is `U`
-(`TauCeti.partialUnitriangularSubgroup_eq_besselU`). -/
+/-- The group $`Q_l`: the isometries that agree with the identity matrix at every entry $`(i, j)`
+with $`\operatorname{level}(j) \le \operatorname{level}(i)` whose column $`j` has floor and level
+below {lean}`l`, and, when $`\varrho + 1 < l`, at every entry with
+$`\operatorname{level}(j) \le \operatorname{level}(i)`. For $`l \le \varrho + 1` these are the
+isometries $`g` with $`g f_b - f_b \in \langle e_c : c < b\rangle` for every frame vector $`f_b`
+with $`b < l` ({forward}`TauCeti.mem_partialUnitriangularSubgroup_iff_frame`), and for
+$`l \ge \varrho + 2` this is $`U` ({forward}`TauCeti.partialUnitriangularSubgroup_eq_besselU`). -/
 def partialUnitriangularSubgroup (l : ℕ) : Subgroup (unitaryGroupOf (splitGram ϱ T)) :=
   (agreeWithOneOn (fun i j : BesselIndex ϱ κ ↦ splitLevel j ≤ splitLevel i ∧
       (besselFloor j < l ∧ splitLevel j < l ∨ ϱ + 1 < l)) R <| by
@@ -163,18 +203,20 @@ def partialUnitriangularSubgroup (l : ℕ) : Subgroup (unitaryGroupOf (splitGram
     · have := besselFloor_le_splitLevel_add_one k
       exact .inl ⟨hkj.le.trans hji, by omega⟩).subgroupOf _
 
-/-- The **Bessel subgroup** `S = Q_{ϱ+1}`: the isometries `s` with `s f_b - f_b` in the span of
-the earlier frame vectors, for every vector `f_b` of the frame `(e₀, …, e_{ϱ-1}, z)`. -/
+/-- The *Bessel subgroup* $`S = Q_{\varrho+1}`: the isometries $`s` with $`s f_b - f_b` in the span
+of the earlier frame vectors, for every vector $`f_b` of the frame
+$`(e_0, \ldots, e_{\varrho-1}, z)`. -/
 abbrev besselS : Subgroup (unitaryGroupOf (splitGram ϱ T)) :=
   partialUnitriangularSubgroup ϱ T (ϱ + 1)
 
-/-- The group `H = H_{ϱ+1}` of the isometries that fix every `e_a`, every `e*_a` and `z`. -/
+/-- The group $`H = H_{\varrho+1}` of the isometries that fix every $`e_a`, every $`e^*_a` and $`z`.
+-/
 abbrev besselH : Subgroup (unitaryGroupOf (splitGram ϱ T)) :=
   floorFixingSubgroup ϱ T (ϱ + 1)
 
 variable {ϱ T}
 
-/-- Membership in `𝒩_{<l}`, entry by entry. -/
+/-- Membership in $`\mathcal{N}_{<l}`, entry by entry. -/
 @[simp]
 theorem mem_unipotentBelow {l : ℕ} {g : unitaryGroupOf (splitGram ϱ T)} :
     g ∈ unipotentBelow ϱ T l ↔ ∀ i j : BesselIndex ϱ κ,
@@ -185,13 +227,13 @@ theorem mem_unipotentBelow {l : ℕ} {g : unitaryGroupOf (splitGram ϱ T)} :
   rw [unipotentBelow, Subgroup.mem_subgroupOf, mem_unitriangularSubgroup,
     blockUnitriangular_iff_forall_le]
 
-/-- Membership in `𝒩_l`: an element of `H_l` that lies in `𝒩_{<l+1}`. -/
+/-- Membership in $`\mathcal{N}_l`: an element of $`H_l` that lies in $`\mathcal{N}_{<l+1}`. -/
 @[simp]
 theorem mem_floorUnipotent {l : ℕ} {g : unitaryGroupOf (splitGram ϱ T)} :
     g ∈ floorUnipotent ϱ T l ↔ g ∈ floorFixingSubgroup ϱ T l ∧ g ∈ unipotentBelow ϱ T (l + 1) := by
   rw [floorUnipotent, Subgroup.mem_inf]
 
-/-- Membership in `Q_l`, entry by entry. -/
+/-- Membership in $`Q_l`, entry by entry. -/
 @[simp]
 theorem mem_partialUnitriangularSubgroup {l : ℕ} {g : unitaryGroupOf (splitGram ϱ T)} :
     g ∈ partialUnitriangularSubgroup ϱ T l ↔ ∀ i j : BesselIndex ϱ κ,
@@ -201,8 +243,8 @@ theorem mem_partialUnitriangularSubgroup {l : ℕ} {g : unitaryGroupOf (splitGra
   rw [partialUnitriangularSubgroup, Subgroup.mem_subgroupOf, mem_agreeWithOneOn]
   exact forall₂_congr fun _ _ ↦ and_imp
 
-/-- The column `f_b` of an element of `Q_l`, for a frame vector `f_b` with `b < l`, is that of `1`
-at the rows of level at least `b`. -/
+/-- The column $`f_b` of an element of $`Q_l`, for a frame vector $`f_b` with $`b < l`, is that of
+$`1` at the rows of level at least {lean}`b`. -/
 theorem apply_besselFrame_of_mem_partialUnitriangularSubgroup {l : ℕ}
     {s : unitaryGroupOf (splitGram ϱ T)} (hs : s ∈ partialUnitriangularSubgroup ϱ T l)
     {b : Fin (ϱ + 1)} (hb : (b : ℕ) < l) {k : BesselIndex ϱ κ} (hk : (b : ℕ) ≤ splitLevel k) :
@@ -211,8 +253,8 @@ theorem apply_besselFrame_of_mem_partialUnitriangularSubgroup {l : ℕ}
   mem_partialUnitriangularSubgroup.1 hs k _ (by simpa using hk)
     (.inl ⟨by simpa using hb, by simpa using hb⟩)
 
-/-- The column `f_b` of an element of `Q_l`, for a frame vector `f_b` with `b < l`, is that of `1`
-outside the rows `f_a` with `a < b`. -/
+/-- The column $`f_b` of an element of $`Q_l`, for a frame vector $`f_b` with $`b < l`, is that of
+$`1` outside the rows $`f_a` with $`a < b`. -/
 theorem apply_besselFrame_of_mem_partialUnitriangularSubgroup_of_forall {l : ℕ}
     {s : unitaryGroupOf (splitGram ϱ T)} (hs : s ∈ partialUnitriangularSubgroup ϱ T l)
     {b : Fin (ϱ + 1)} (hb : (b : ℕ) < l) {k : BesselIndex ϱ κ}
@@ -223,8 +265,9 @@ theorem apply_besselFrame_of_mem_partialUnitriangularSubgroup_of_forall {l : ℕ
     (le_splitLevel_of_forall_inl b.is_le fun c hc ↦
       hk c.castSucc (by rw [besselFrame_castSucc, hc]))
 
-/-- For `l ≤ ϱ + 1`, an isometry `g` lies in `Q_l` exactly when, for every frame vector `f_b` with
-`b < l`, the vector `g f_b - f_b` lies in the span of the `e_c` with `c < b`. -/
+/-- For $`l \le \varrho + 1`, an isometry {lean}`g` lies in $`Q_l` exactly when, for every frame
+vector $`f_b` with $`b < l`, the vector $`g f_b - f_b` lies in the span of the $`e_c` with $`c < b`.
+-/
 theorem mem_partialUnitriangularSubgroup_iff_frame {l : ℕ} (hl : l ≤ ϱ + 1)
     {g : unitaryGroupOf (splitGram ϱ T)} :
     g ∈ partialUnitriangularSubgroup ϱ T l ↔ ∀ b : Fin (ϱ + 1), (b : ℕ) < l →
@@ -242,7 +285,7 @@ theorem mem_partialUnitriangularSubgroup_iff_frame {l : ℕ} (hl : l ≤ ϱ + 1)
 
 /-! ### The tower of floor groups -/
 
-/-- The fixers `H_l` of the floors below `l` decrease with `l`. -/
+/-- The fixers $`H_l` of the floors below $`l` decrease with $`l`. -/
 theorem floorFixingSubgroup_antitone : Antitone (floorFixingSubgroup ϱ T) :=
   fun _ _ hll' _ hg ↦ (mem_floorFixingSubgroup ϱ T).2 fun i j hj ↦
     (mem_floorFixingSubgroup ϱ T).1 hg i j (hj.trans_le hll')
@@ -251,14 +294,15 @@ theorem floorFixingSubgroup_antitone : Antitone (floorFixingSubgroup ϱ T) :=
 theorem floorFixingSubgroup_zero : floorFixingSubgroup ϱ T 0 = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ (mem_floorFixingSubgroup ϱ T).2 fun _ _ h ↦ absurd h (Nat.not_lt_zero _)
 
-/-- The fixer `H_l` is trivial for `l ≥ ϱ + 2`, as every floor is at most `ϱ + 1`. -/
+/-- The fixer $`H_l` is trivial for $`l \ge \varrho + 2`, as every floor is at most $`\varrho + 1`.
+-/
 theorem floorFixingSubgroup_eq_bot {l : ℕ} (hl : ϱ + 2 ≤ l) : floorFixingSubgroup ϱ T l = ⊥ :=
   eq_bot_iff.2 fun g hg ↦ Subgroup.mem_bot.2 <| Subtype.ext <| Units.ext <| by
     rw [Subgroup.coe_one, Units.val_one]
     exact Matrix.ext fun i j ↦
       (mem_floorFixingSubgroup ϱ T).1 hg i j (by have := besselFloor_le j; omega)
 
-/-- The groups `𝒩_{<l}` increase with `l`. -/
+/-- The groups $`\mathcal{N}_{<l}` increase with $`l`. -/
 theorem unipotentBelow_monotone : Monotone (unipotentBelow ϱ T) := by
   refine monotone_nat_of_le_succ fun l g hg ↦ mem_unipotentBelow.2 fun i j hij ↦
     mem_unipotentBelow.1 hg i j ?_
@@ -275,7 +319,7 @@ theorem unipotentBelow_monotone : Monotone (unipotentBelow ϱ T) := by
   rw [h i, h j]
   exact hφ hij
 
-/-- For `l ≥ ϱ` the group `𝒩_{<l}` is the unipotent Bessel group `U`. -/
+/-- For $`l \ge \varrho` the group $`\mathcal{N}_{<l}` is the unipotent Bessel group $`U`. -/
 theorem unipotentBelow_eq_besselU {l : ℕ} (hl : ϱ ≤ l) : unipotentBelow ϱ T l = besselU ϱ T := by
   -- The basis vectors of floor at least `l ≥ ϱ` lie in the middle block, of level `ϱ`.
   have h (i : BesselIndex ϱ κ) :
@@ -286,51 +330,51 @@ theorem unipotentBelow_eq_besselU {l : ℕ} (hl : ϱ ≤ l) : unipotentBelow ϱ 
   ext g
   simp only [mem_unipotentBelow, mem_besselU_iff_forall_le, h]
 
-/-- The groups `Q_l` decrease with `l`. -/
+/-- The groups $`Q_l` decrease with $`l`. -/
 theorem partialUnitriangularSubgroup_antitone : Antitone (partialUnitriangularSubgroup ϱ T) :=
   fun _ _ hll' _ hg ↦ mem_partialUnitriangularSubgroup.2 fun i j hji hj ↦
     mem_partialUnitriangularSubgroup.1 hg i j hji (by omega)
 
-/-- The group `Q_0` prescribes no entry: it is the whole unitary group. -/
+/-- The group $`Q_0` prescribes no entry: it is the whole unitary group. -/
 @[simp]
 theorem partialUnitriangularSubgroup_zero : partialUnitriangularSubgroup ϱ T 0 = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ mem_partialUnitriangularSubgroup.2 fun _ _ _ h ↦ by omega
 
-/-- For `l ≥ ϱ + 2` the group `Q_l` is the unipotent Bessel group `U`. -/
+/-- For $`l \ge \varrho + 2` the group $`Q_l` is the unipotent Bessel group $`U`. -/
 theorem partialUnitriangularSubgroup_eq_besselU {l : ℕ} (hl : ϱ + 2 ≤ l) :
     partialUnitriangularSubgroup ϱ T l = besselU ϱ T := by
   ext g
   rw [mem_partialUnitriangularSubgroup, mem_besselU_iff_forall_le]
   exact forall₂_congr fun i j ↦ ⟨fun h hji ↦ h hji (.inr (by omega)), fun h hji _ ↦ h hji⟩
 
-/-- The unipotent Bessel group `U` lies in every `Q_l`. -/
+/-- The unipotent Bessel group $`U` lies in every $`Q_l`. -/
 theorem besselU_le_partialUnitriangularSubgroup (l : ℕ) :
     besselU ϱ T ≤ partialUnitriangularSubgroup ϱ T l :=
   fun _ hg ↦ mem_partialUnitriangularSubgroup.2 fun i j hji _ ↦
     (mem_besselU_iff_forall_le ϱ T).1 hg i j hji
 
-/-- The fixer `H_l` of the floors below `l` lies in `Q_l`. -/
+/-- The fixer $`H_l` of the floors below {lean}`l` lies in $`Q_l`. -/
 theorem floorFixingSubgroup_le_partialUnitriangularSubgroup (l : ℕ) :
     floorFixingSubgroup ϱ T l ≤ partialUnitriangularSubgroup ϱ T l :=
   fun _ hg ↦ mem_partialUnitriangularSubgroup.2 fun i j _ hj ↦
     (mem_floorFixingSubgroup ϱ T).1 hg i j (by have := besselFloor_le j; omega)
 
-/-- The group `H` lies in the Bessel subgroup `S`. -/
+/-- The group $`H` lies in the Bessel subgroup $`S`. -/
 theorem besselH_le_besselS : besselH ϱ T ≤ besselS ϱ T :=
   floorFixingSubgroup_le_partialUnitriangularSubgroup _
 
-/-- Every `𝒩_{<l}` lies in the unipotent Bessel group `U`. -/
+/-- Every $`\mathcal{N}_{<l}` lies in the unipotent Bessel group $`U`. -/
 theorem unipotentBelow_le_besselU (l : ℕ) : unipotentBelow ϱ T l ≤ besselU ϱ T :=
   (unipotentBelow_monotone (le_max_left l ϱ)).trans
     (unipotentBelow_eq_besselU (le_max_right l ϱ)).le
 
-/-- Every `𝒩_{<l}` lies in every `Q_{l'}`. -/
+/-- Every $`\mathcal{N}_{<l}` lies in every $`Q_{l'}`. -/
 theorem unipotentBelow_le_partialUnitriangularSubgroup (l l' : ℕ) :
     unipotentBelow ϱ T l ≤ partialUnitriangularSubgroup ϱ T l' :=
   (unipotentBelow_le_besselU l).trans (besselU_le_partialUnitriangularSubgroup l')
 
-/-- **`H_l ∩ 𝒩_{<l}` is trivial**: an isometry fixing the basis vectors of floor below `l` that is
-block unitriangular for the levels of `𝒩_{<l}` is `1`. -/
+/-- *$`H_l \cap \mathcal{N}_{<l}` is trivial*: an isometry fixing the basis vectors of floor below
+{lean}`l` that is block unitriangular for the levels of $`\mathcal{N}_{<l}` is $`1`. -/
 theorem disjoint_floorFixingSubgroup_unipotentBelow (l : ℕ) :
     Disjoint (floorFixingSubgroup ϱ T l) (unipotentBelow ϱ T l) := by
   refine Subgroup.disjoint_def.2 fun {g} hH hN ↦ Subtype.ext <| Units.ext <| ?_
@@ -353,24 +397,24 @@ theorem disjoint_floorFixingSubgroup_unipotentBelow (l : ℕ) :
       splitLevel_eStar]
     split_ifs <;> omega
 
-/-- The group `𝒩_{<0}` is trivial. -/
+/-- The group $`\mathcal{N}_{<0}` is trivial. -/
 @[simp] theorem unipotentBelow_zero : unipotentBelow ϱ T 0 = ⊥ :=
   top_disjoint.1 (floorFixingSubgroup_zero (T := T) ▸ disjoint_floorFixingSubgroup_unipotentBelow 0)
 
-/-- For `l ≥ ϱ`, the floor unipotent group `𝒩_l` is trivial. -/
+/-- For $`l \ge \varrho`, the floor unipotent group $`\mathcal{N}_l` is trivial. -/
 theorem floorUnipotent_eq_bot {l : ℕ} (hl : ϱ ≤ l) : floorUnipotent ϱ T l = ⊥ := by
   rw [floorUnipotent, unipotentBelow_eq_besselU (hl.trans l.le_succ)]
   exact ((disjoint_floorFixingSubgroup_unipotentBelow ϱ).mono (floorFixingSubgroup_antitone hl)
     (unipotentBelow_eq_besselU le_rfl).ge).eq_bot
 
-/-- A product `x₀ ⋯ x_{j-1}` with `x_l ∈ 𝒩_l` lies in `𝒩_{<j}`. -/
+/-- A product $`x_0 \cdots x_{j-1}` with $`x_l \in \mathcal{N}_l` lies in $`\mathcal{N}_{<j}`. -/
 theorem prod_ofFn_mem_unipotentBelow {j : ℕ} {x : Fin j → unitaryGroupOf (splitGram ϱ T)}
     (hx : ∀ l : Fin j, x l ∈ floorUnipotent ϱ T l) : (List.ofFn x).prod ∈ unipotentBelow ϱ T j :=
   (unipotentBelow ϱ T j).list_prod_mem fun y hy ↦ by
     obtain ⟨l, rfl⟩ := (List.mem_ofFn' x y).1 hy
     exact unipotentBelow_monotone l.is_lt (mem_floorUnipotent.1 (hx l)).2
 
-/-- An element of `Q_{l+1} ∩ H_l` that fixes `e*_l` when `l < ϱ` lies in `H_{l+1}`. -/
+/-- An element of $`Q_{l+1} \cap H_l` that fixes $`e^*_l` when $`l < \varrho` lies in $`H_{l+1}`. -/
 theorem mem_floorFixingSubgroup_succ {l : ℕ} {s : unitaryGroupOf (splitGram ϱ T)}
     (hQ : s ∈ partialUnitriangularSubgroup ϱ T (l + 1)) (hH : s ∈ floorFixingSubgroup ϱ T l)
     (hfix : ∀ a : Fin ϱ, (a : ℕ) = l → ∀ i,
@@ -399,8 +443,8 @@ theorem mem_floorFixingSubgroup_succ {l : ℕ} {s : unitaryGroupOf (splitGram ϱ
     exact key ((splitLevel_middle _).trans_le (by omega)) (splitLevel_middle _).le
   · exact hfix b (by simpa using hj) i
 
-/-- An element of `H_ϱ` that fixes `z` lies in `H_{ϱ+1}`: `z` is the only basis vector of
-floor `ϱ`. -/
+/-- An element of $`H_{\varrho}` that fixes $`z` lies in $`H_{\varrho+1}`: $`z` is the only basis
+vector of floor {lean}`ϱ`. -/
 theorem mem_floorFixingSubgroup_succ_of_apply_z {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ floorFixingSubgroup ϱ T ϱ)
     (hz : ∀ i, ((s : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) i
@@ -414,7 +458,7 @@ theorem mem_floorFixingSubgroup_succ_of_apply_z {s : unitaryGroupOf (splitGram �
   · exact hz i
   · exact hs i _ (by simp)
 
-/-- If `s, g ∈ H_ϱ` send `z` to the same vector, then `g⁻¹ s ∈ H_{ϱ+1}`. -/
+/-- If $`s, g \in H_{\varrho}` send $`z` to the same vector, then $`g^{-1} s \in H_{\varrho+1}`. -/
 theorem inv_mul_mem_floorFixingSubgroup_succ_of_mulVec_z {s g : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ floorFixingSubgroup ϱ T ϱ) (hg : g ∈ floorFixingSubgroup ϱ T ϱ)
     (h : ((g : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) *ᵥ
@@ -427,7 +471,7 @@ theorem inv_mul_mem_floorFixingSubgroup_succ_of_mulVec_z {s g : unitaryGroupOf (
   rw [Subgroup.coe_mul, Units.val_mul, ← mulVec_mulVec, ← h, mulVec_mulVec, Subgroup.coe_inv,
     Units.inv_mul, one_mulVec]
 
-/-- An element of `H_a` that fixes `e_a` lies in `Q_{a+1}`. -/
+/-- An element of $`H_a` that fixes $`e_a` lies in $`Q_{a+1}`. -/
 theorem mem_partialUnitriangularSubgroup_succ_of_mem_floorFixingSubgroup {a : Fin ϱ}
     {g : unitaryGroupOf (splitGram ϱ T)} (hg : g ∈ floorFixingSubgroup ϱ T a)
     (hga : ∀ i, ((g : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) i
@@ -448,8 +492,9 @@ theorem mem_partialUnitriangularSubgroup_succ_of_mem_floorFixingSubgroup {a : Fi
         simp at hjf hjl; omega
   · omega
 
-/-- An element of `U` that fixes every `e*_b` is `1`: by the isometry property its rows at the
-`e_b` are those of `1`, so it fixes the `e_b` too and lies in `H_ϱ ∩ 𝒩_{<ϱ}`. -/
+/-- An element of $`U` that fixes every $`e^*_b` is $`1`: by the isometry property its rows at the
+$`e_b` are those of $`1`, so it fixes the $`e_b` too and lies in
+$`H_{\varrho} \cap \mathcal{N}_{<\varrho}`. -/
 theorem eq_one_of_mem_besselU_of_forall_apply_eStar {y : unitaryGroupOf (splitGram ϱ T)}
     (hy : y ∈ besselU ϱ T)
     (h : ∀ (b : Fin ϱ) (i : BesselIndex ϱ κ),
@@ -482,8 +527,9 @@ section FrameMinor
 variable {R : Type*} [CommRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ]
   (T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R) (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R)
 
-/-- The leading principal minor `δ_j(γ)` of order `j ≤ ϱ + 1` of the frame Gram matrix
-`(h(f_a, γ f_b))_{a, b}` of `γ`, for the split form of `T`; `δ_0(γ) = 1`. -/
+/-- The leading principal minor $`\delta_j(\gamma)` of order $`j \le \varrho + 1` of the frame Gram
+matrix $`(h(f_a, \gamma f_b))_{a, b}` of {lean}`γ`, for the split form of {lean}`T`;
+$`\delta_0(\gamma) = 1`. -/
 def frameMinor (j : Fin (ϱ + 2)) : R :=
   ((frameGram T γ).submatrix (Fin.castLE j.is_le) (Fin.castLE j.is_le)).det
 
@@ -491,7 +537,7 @@ theorem frameMinor_def (j : Fin (ϱ + 2)) :
     frameMinor T γ j = ((frameGram T γ).submatrix (Fin.castLE j.is_le) (Fin.castLE j.is_le)).det :=
   (rfl)
 
-/-- `δ_j(γ)` is the minor of `J γ` on the first `j` frame vectors. -/
+/-- $`\delta_j(\gamma)` is the minor of $`J \gamma` on the first {lean}`j` frame vectors. -/
 theorem frameMinor_eq_det_submatrix (j : Fin (ϱ + 2)) :
     frameMinor T γ j = ((splitGram ϱ T * γ).submatrix (besselFrame ∘ Fin.castLE j.is_le)
       (besselFrame ∘ Fin.castLE j.is_le)).det := by
@@ -519,8 +565,8 @@ section FrameMinor
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- For `s ∈ Q_l` and `j ≤ l`, the column of `s` at each of the first `j` frame vectors `f_b` is
-that of `1` outside the rows `f_a` with `a < b`. -/
+/-- For $`s \in Q_l` and $`j \le l`, the column of {lean}`s` at each of the first {lean}`j` frame
+vectors $`f_b` is that of $`1` outside the rows $`f_a` with $`a < b`. -/
 theorem apply_besselFrame_castLE_of_mem_partialUnitriangularSubgroup {l j : ℕ}
     (hjϱ : j ≤ ϱ + 1) (hjl : j ≤ l) {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ partialUnitriangularSubgroup ϱ T l)
@@ -539,8 +585,8 @@ theorem apply_besselFrame_castLE_of_mem_partialUnitriangularSubgroup {l j : ℕ}
     exact Fin.le_iff_val_le_val.1 (hk _ hfa)
   · omega
 
-/-- **The leading minors of the frame Gram matrix are invariant under `Q_l`.** For `s, s' ∈ Q_l`
-and `j ≤ l`, `δ_j(s⁻¹ γ s') = δ_j(γ)`. -/
+/-- *The leading minors of the frame Gram matrix are invariant under $`Q_l`.* For $`s, s' \in Q_l`
+and $`j \le l`, $`\delta_j(s^{-1} \gamma s') = \delta_j(\gamma)`. -/
 theorem frameMinor_inv_mul_mul {l : ℕ} {s s' : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ partialUnitriangularSubgroup ϱ T l) (hs' : s' ∈ partialUnitriangularSubgroup ϱ T l)
     (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) (j : Fin (ϱ + 2)) (hj : (j : ℕ) ≤ l) :
@@ -586,7 +632,7 @@ theorem frameMinor_inv_mul_mul {l : ℕ} {s s' : unitaryGroupOf (splitGram ϱ T)
   rw [Subgroup.coe_inv, inv_inv]
   exact h_move hs
 
-/-- The leading minors of the frame Gram matrix are constant on the double cosets `U γ U`. -/
+/-- The leading minors of the frame Gram matrix are constant on the double cosets $`U \gamma U`. -/
 theorem frameMinor_inv_mul_mul_of_mem_besselU {u u' : unitaryGroupOf (splitGram ϱ T)}
     (hu : u ∈ besselU ϱ T) (hu' : u' ∈ besselU ϱ T)
     (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) (j : Fin (ϱ + 2)) :
@@ -599,15 +645,15 @@ theorem frameMinor_inv_mul_mul_of_mem_besselU {u u' : unitaryGroupOf (splitGram 
 
 end FrameMinor
 
-/-! ### The Bessel subgroup normalises `U` -/
+/-! ### The Bessel subgroup normalises $`U` -/
 
 section Normalizer
 
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- For `s ∈ Q_l` and `a < l`, the row `e*_a` of `s` is that of `1` outside the columns `e*_b` with
-`b < a`. -/
+/-- For $`s \in Q_l` and $`a < l`, the row $`e^*_a` of {lean}`s` is that of $`1` outside the columns
+$`e^*_b` with $`b < a`. -/
 theorem apply_eStar_of_mem_partialUnitriangularSubgroup {l : ℕ} {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ partialUnitriangularSubgroup ϱ T l) {a : Fin ϱ} (ha : (a : ℕ) < l)
     {k : BesselIndex ϱ κ} (hk : ∀ b : Fin ϱ, (b : ℕ) < a → k ≠ .inr (.inr b)) :
@@ -643,7 +689,8 @@ theorem apply_eStar_of_mem_partialUnitriangularSubgroup {l : ℕ} {s : unitaryGr
     _ = (1 : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) (.inr (.inr a)) k := by
         rw [star_one, Matrix.one_mul, splitGram_apply_inl]
 
-/-- For `s ∈ Q_l` and `b ≤ a` with `b < l`, the entry `(e*_b, e*_a)` of `s` is that of `1`. -/
+/-- For $`s \in Q_l` and $`b \le a` with $`b < l`, the entry $`(e^*_b, e^*_a)` of {lean}`s` is that
+of $`1`. -/
 theorem apply_eStar_eStar_of_mem_partialUnitriangularSubgroup {l : ℕ}
     {s : unitaryGroupOf (splitGram ϱ T)} (hs : s ∈ partialUnitriangularSubgroup ϱ T l)
     {a b : Fin ϱ} (hb : (b : ℕ) < l) (hba : b ≤ a) :
@@ -653,7 +700,7 @@ theorem apply_eStar_eStar_of_mem_partialUnitriangularSubgroup {l : ℕ}
   apply_eStar_of_mem_partialUnitriangularSubgroup hs hb fun _ hc h ↦
     (Fin.lt_def.2 hc).not_ge (Sum.inr_injective (Sum.inr_injective h) ▸ hba)
 
-/-- The elements of the Bessel subgroup `S` are block upper triangular for the levels. -/
+/-- The elements of the Bessel subgroup $`S` are block upper triangular for the levels. -/
 theorem blockTriangular_of_mem_besselS {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ besselS ϱ T) :
     ((s : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R).BlockTriangular
@@ -673,7 +720,7 @@ theorem blockTriangular_of_mem_besselS {s : unitaryGroupOf (splitGram ϱ T)}
     simp only [splitLevel_eStar] at hij
     omega
 
-/-- **The Bessel subgroup normalises the unipotent Bessel group.** -/
+/-- *The Bessel subgroup normalises the unipotent Bessel group.* -/
 theorem besselS_le_normalizer_besselU :
     besselS ϱ T ≤ Subgroup.normalizer (besselU ϱ T : Set (unitaryGroupOf (splitGram ϱ T))) := by
   intro s hs
@@ -685,12 +732,12 @@ theorem besselS_le_normalizer_besselU :
   · simpa using conj_mem_unitriangularSubgroup ((blockTriangularGroup R splitLevel).inv_mem hd) hu
   · simpa [mul_assoc] using conj_mem_unitriangularSubgroup hd hu
 
-/-- Conjugation by an element of the Bessel subgroup `S` maps `U` into itself. -/
+/-- Conjugation by an element of the Bessel subgroup $`S` maps $`U` into itself. -/
 theorem conj_mem_besselU_of_mem_besselS {s u : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ besselS ϱ T) (hu : u ∈ besselU ϱ T) : s * u * s⁻¹ ∈ besselU ϱ T :=
   (Subgroup.mem_normalizer_iff.1 (besselS_le_normalizer_besselU hs) u).1 hu
 
-/-- Conjugation by an element of the Bessel subgroup `S` maps `U⁰` into itself. -/
+/-- Conjugation by an element of the Bessel subgroup $`S` maps $`U^0` into itself. -/
 theorem conj_mem_besselU0_of_mem_besselS {s u : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ besselS ϱ T) (hu : u ∈ besselU0 ϱ T) : s * u * s⁻¹ ∈ besselU0 ϱ T := by
   obtain ⟨hU, hF⟩ := (mem_besselU0 ϱ T).1 hu
@@ -717,7 +764,7 @@ theorem conj_mem_besselU0_of_mem_besselS {s u : unitaryGroupOf (splitGram ϱ T)}
   simp only [Subgroup.coe_mul, Units.val_mul, ← mulVec_mulVec]
   rw [huv, mulVec_mulVec, Subgroup.coe_inv, Units.mul_inv, one_mulVec]
 
-/-- **`S` normalises `U⁰`.** -/
+/-- *$`S` normalises $`U^0`.* -/
 theorem besselS_le_normalizer_besselU0 :
     besselS ϱ T ≤ Subgroup.normalizer (besselU0 ϱ T : Set (unitaryGroupOf (splitGram ϱ T))) :=
   Subgroup.le_normalizer_iff.2 fun _ hs _ hu ↦ conj_mem_besselU0_of_mem_besselS hs hu
@@ -731,8 +778,8 @@ section Peeling
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {a : Fin ϱ}
 
-/-- The column `e*_a` of an element of `Q_{a+1} ∩ H_a` is that of `1` on the floors at most `a`,
-except at `e_a`. -/
+/-- The column $`e^*_a` of an element of $`Q_{a+1} \cap H_a` is that of $`1` on the floors at most
+{lean}`a`, except at $`e_a`. -/
 theorem apply_eStar_col_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSubgroup
     {s : unitaryGroupOf (splitGram ϱ T)} (hQ : s ∈ partialUnitriangularSubgroup ϱ T (a + 1))
     (hH : s ∈ floorFixingSubgroup ϱ T a) {i : BesselIndex ϱ κ} (hi : besselFloor i ≤ a)
@@ -756,8 +803,8 @@ theorem apply_eStar_col_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSu
       simp only [Sum.inr.injEq] at h
       omega
 
-/-- The image `s e*_a` of `e*_a` under an element `s` of `Q_{a+1} ∩ H_a` vanishes on the floors
-below `a`, is isotropic, and pairs with `e_a` to `1`. -/
+/-- The image $`s e^*_a` of $`e^*_a` under an element {lean}`s` of $`Q_{a+1} \cap H_a` vanishes on
+the floors below {lean}`a`, is isotropic, and pairs with $`e_a` to $`1`. -/
 theorem mulVec_single_eStar_mem_of_mem_partialUnitriangularSubgroup_of_mem_floorFixingSubgroup
     {s : unitaryGroupOf (splitGram ϱ T)} (hQ : s ∈ partialUnitriangularSubgroup ϱ T (a + 1))
     (hH : s ∈ floorFixingSubgroup ϱ T a) :
@@ -780,8 +827,9 @@ theorem mulVec_single_eStar_mem_of_mem_partialUnitriangularSubgroup_of_mem_floor
         (by simp) (by simp),
       one_apply_eq]
 
-/-- For an element `s` of `H_a` whose pivot `s_{e*_a, e_a}` is a unit `x`, the vector `x⁻¹ s e_a`
-vanishes on the floors below `a`, is isotropic, and pairs with `e_a` to `1`. -/
+/-- For an element {lean}`s` of $`H_a` whose pivot $`s_{e^*_a, e_a}` is a unit {lean}`x`, the vector
+$`x^{-1} s e_a` vanishes on the floors below {lean}`a`, is isotropic, and pairs with $`e_a` to $`1`.
+-/
 theorem smul_mulVec_single_inl_mem_of_mem_floorFixingSubgroup {s : unitaryGroupOf (splitGram ϱ T)}
     (hH : s ∈ floorFixingSubgroup ϱ T a) {x : Rˣ}
     (hx : ((s : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R)
@@ -807,7 +855,8 @@ theorem smul_mulVec_single_inl_mem_of_mem_floorFixingSubgroup {s : unitaryGroupO
   · rw [star_single_inl_dotProduct_splitGram_mulVec, Pi.smul_apply, mulVec_single_one, col_apply,
       hx, smul_eq_mul, Units.inv_mul]
 
-/-- If `s ∈ Q_{a+1} ∩ H_a` and `ν ∈ 𝒩_a` send `e*_a` to the same vector, then `ν⁻¹ s ∈ H_{a+1}`. -/
+/-- If $`s \in Q_{a+1} \cap H_a` and $`\nu \in \mathcal{N}_a` send $`e^*_a` to the same vector, then
+$`\nu^{-1} s \in H_{a+1}`. -/
 theorem inv_mul_mem_floorFixingSubgroup_succ {s ν : unitaryGroupOf (splitGram ϱ T)}
     (hQ : s ∈ partialUnitriangularSubgroup ϱ T (a + 1)) (hH : s ∈ floorFixingSubgroup ϱ T a)
     (hν : ν ∈ floorUnipotent ϱ T a)
@@ -834,8 +883,8 @@ section SimpleRootSum
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- The sum `σ(γ) = Σ_{a < ϱ} γ_{f_a, f_{a+1}}` of the entries just above the diagonal of the block
-of `γ` on the frame `(e₀, …, e_{ϱ-1}, z)`. -/
+/-- The sum $`\sigma(\gamma) = \sum_{a < \varrho} \gamma_{f_a, f_{a+1}}` of the entries just above
+the diagonal of the block of {lean}`γ` on the frame $`(e_0, \ldots, e_{\varrho-1}, z)`. -/
 def besselSimpleRootSum (γ : unitaryGroupOf (splitGram ϱ T)) : R :=
   ∑ a : Fin ϱ, ((γ : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R)
     (besselFrame a.castSucc) (besselFrame a.succ)
@@ -851,7 +900,7 @@ theorem besselSimpleRootSum_one : besselSimpleRootSum (1 : unitaryGroupOf (split
   exact Finset.sum_eq_zero fun a _ ↦ Matrix.one_apply_ne
     (besselFrame_injective.ne (Fin.castSucc_lt_succ (i := a)).ne)
 
-/-- **`σ` is additive on the Bessel subgroup.** -/
+/-- *$`\sigma` is additive on the Bessel subgroup.* -/
 theorem besselSimpleRootSum_mul {s u : unitaryGroupOf (splitGram ϱ T)} (hs : s ∈ besselS ϱ T)
     (hu : u ∈ besselS ϱ T) :
     besselSimpleRootSum (s * u) = besselSimpleRootSum s + besselSimpleRootSum u := by
@@ -873,14 +922,14 @@ theorem besselSimpleRootSum_mul {s u : unitaryGroupOf (splitGram ϱ T)} (hs : s 
     (h_tri hs).mul_apply_of_covBy (h_tri hu) (i := a.castSucc) (j := a.succ)
       (by simp)
 
-/-- `σ(s⁻¹) = -σ(s)` on the Bessel subgroup. -/
+/-- $`\sigma(s^{-1}) = -\sigma(s)` on the Bessel subgroup. -/
 theorem besselSimpleRootSum_inv {s : unitaryGroupOf (splitGram ϱ T)} (hs : s ∈ besselS ϱ T) :
     besselSimpleRootSum s⁻¹ = -besselSimpleRootSum s := by
   have h := besselSimpleRootSum_mul hs (inv_mem hs)
   rw [mul_inv_cancel, besselSimpleRootSum_one] at h
   exact eq_neg_of_add_eq_zero_right h.symm
 
-/-- `σ` vanishes on `H`, whose columns at the frame vectors are those of `1`. -/
+/-- $`\sigma` vanishes on $`H`, whose columns at the frame vectors are those of $`1`. -/
 theorem besselSimpleRootSum_eq_zero_of_mem_besselH {h : unitaryGroupOf (splitGram ϱ T)}
     (hh : h ∈ besselH ϱ T) : besselSimpleRootSum h = 0 := by
   rw [besselSimpleRootSum_def]
@@ -889,10 +938,11 @@ theorem besselSimpleRootSum_eq_zero_of_mem_besselH {h : unitaryGroupOf (splitGra
 
 omit [StarRing R] in
 variable (ϱ T) in
-/-- The matrix `C = Σ_{a < ϱ} (E_{f_{a+1}, f_a} + E_{e*_a, f_{a+1}} J)`, where `J` is the Gram
-matrix of the split form, `E_{i, j}` the matrix unit and `f` the frame `(e₀, …, e_{ϱ-1}, z)`. Its
-trace against an isometry `u` of the split form is `σ(u) + star σ(u⁻¹)`
-(`TauCeti.trace_besselTraceMatrix_mul`). -/
+/-- The matrix $`C = \sum_{a < \varrho} (E_{f_{a+1}, f_a} + E_{e^*_a, f_{a+1}} J)`, where {name}`J`
+is the Gram matrix of the split form, $`E_{i, j}` the matrix unit and $`f` the frame
+$`(e_0, \ldots, e_{\varrho-1}, z)`. Its trace against an isometry $`u` of the split form is
+$`\sigma(u) + \operatorname{star}(\sigma(u^{-1}))` ({forward}`TauCeti.trace_besselTraceMatrix_mul`).
+-/
 def besselTraceMatrix : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R :=
   ∑ a : Fin ϱ, (single (besselFrame a.succ) (besselFrame a.castSucc) 1 +
     single (.inr (.inr a)) (besselFrame a.succ) 1 * splitGram ϱ T)
@@ -902,8 +952,9 @@ theorem besselTraceMatrix_def :
     besselTraceMatrix ϱ T = ∑ a : Fin ϱ, (single (besselFrame a.succ) (besselFrame a.castSucc) 1 +
       single (.inr (.inr a)) (besselFrame a.succ) 1 * splitGram ϱ T) := (rfl)
 
-/-- **`σ(u) + star σ(u⁻¹)` is a trace.** For every isometry `u` of the split form,
-`tr(C u) = σ(u) + star σ(u⁻¹)` for the fixed matrix `C = TauCeti.besselTraceMatrix ϱ T`. -/
+/-- *$`\sigma(u) + \operatorname{star}(\sigma(u^{-1}))` is a trace.* For every isometry {lean}`u` of
+the split form, $`\operatorname{tr}(C u) = \sigma(u) + \operatorname{star}(\sigma(u^{-1}))` for the
+fixed matrix $`C` = {lean}`TauCeti.besselTraceMatrix ϱ T`. -/
 theorem trace_besselTraceMatrix_mul (u : unitaryGroupOf (splitGram ϱ T)) :
     trace (besselTraceMatrix ϱ T *
       ((u : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R)) =
@@ -921,7 +972,8 @@ theorem trace_besselTraceMatrix_mul (u : unitaryGroupOf (splitGram ϱ T)) :
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   simp [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply]
 
-/-- On the Bessel subgroup, `tr(C s) = σ(s) - star σ(s)` for `C = TauCeti.besselTraceMatrix ϱ T`. -/
+/-- On the Bessel subgroup, $`\operatorname{tr}(C s) = \sigma(s) - \operatorname{star}(\sigma(s))`
+for $`C` = {lean}`TauCeti.besselTraceMatrix ϱ T`. -/
 theorem trace_besselTraceMatrix_mul_of_mem_besselS {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ besselS ϱ T) :
     trace (besselTraceMatrix ϱ T *
@@ -934,8 +986,8 @@ section map
 variable {S : Type*} [CommRing S] [StarRing S] {T' : Matrix (κ ⊕ Unit) (κ ⊕ Unit) S}
   {f : R →+* S} {γ : unitaryGroupOf (splitGram ϱ T)} {u : unitaryGroupOf (splitGram ϱ T')}
 
-/-- An isometry whose matrix is the entrywise image of an element of `Q_l` under a ring map lies
-in `Q_l`. -/
+/-- An isometry whose matrix is the entrywise image of an element of $`Q_l` under a ring map lies
+in $`Q_l`. -/
 theorem mem_partialUnitriangularSubgroup_of_coe_eq_map {l : ℕ}
     (hmat : ((u : GL (BesselIndex ϱ κ) S) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) S) =
       ((γ : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R).map f)
@@ -944,8 +996,8 @@ theorem mem_partialUnitriangularSubgroup_of_coe_eq_map {l : ℕ}
   rw [hmat, Matrix.map_apply, mem_partialUnitriangularSubgroup.mp hγ i j hji hj]
   simp [Matrix.one_apply]
 
-/-- The simple-root sum of an isometry whose matrix is the entrywise image of that of `γ` under a
-ring map is the image of the simple-root sum of `γ`. -/
+/-- The simple-root sum of an isometry whose matrix is the entrywise image of that of {lean}`γ`
+under a ring map is the image of the simple-root sum of {lean}`γ`. -/
 theorem besselSimpleRootSum_eq_of_coe_eq_map
     (hmat : ((u : GL (BesselIndex ϱ κ) S) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) S) =
       ((γ : GL (BesselIndex ϱ κ) R) : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R).map f) :

@@ -20,39 +20,51 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Semilocal
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.ValuationPair
 import TauCeti.Topology.Algebra.Support.LeftInverse
 import TauCeti.Topology.LocallyConstant.CompactSupport.WeightedRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Same-section pairs
 
-For representatives `r` of the left cosets of a subgroup of `GL b A` and a character `χ`, the
-local section at an `m × b` matrix `X` is the linear functional
-`Matrix.localSection r (fun g ↦ χ (det g)) X` of a complex datum on `m × b` matrices, which is the
-weighted coset sum `Matrix.frameSection` when that sum is finite.
+For representatives $`r` of the left cosets of a subgroup of $`\operatorname{GL}(b, A)` and a
+character $`\chi`, the local section at an $`m \times b` matrix $`X` is the linear functional
+$`\operatorname{localSection}(r, g \mapsto \chi(\det g), X)` of a complex datum on $`m \times b`
+matrices, which is the weighted coset sum {name}`Matrix.frameSection` when that sum is finite.
 
-Write `n = b ⊕ a`. For `k ∈ GL n A`, let `x_k` be the last rows of `k⁻¹` and `y_k` the first
-columns of `k`. A same-section pair (`TauCeti.sameSectionPairs`) is a pair `(Φ, Ψ)` of locally
-constant, compactly supported functions, `Φ` on `a × n` matrices vanishing unless `xᵀ` has a left
-inverse and `Ψ` on `n × b` matrices vanishing unless `y` has one, such that the local section of
-`y ↦ Φ yᵀ` at `x_kᵀ` is `χ (det k)` times the local section of `Ψ` at `y_k` for every `k`.
+Write $`n = b \oplus a`. For $`k \in \operatorname{GL} n A`, let $`x_k` be the last rows of
+$`k^{-1}` and $`y_k` the first columns of $`k`. A same-section pair
+({forward}`TauCeti.sameSectionPairs`) is a pair $`(\Phi, \Psi)` of locally constant, compactly
+supported functions, $`\Phi` on $`a \times n` matrices vanishing unless $`x^T` has a left inverse
+and $`\Psi` on $`n \times b` matrices vanishing unless $`y` has one, such that the local section of
+$`y \mapsto \Phi y^T` at $`x_k^T` is $`\chi(\det k)` times the local section of $`\Psi` at $`y_k`
+for every $`k`.
 
 ## Main results
 
-* `TauCeti.sameSectionPairs`: the same-section pairs form a complex vector space.
-* `TauCeti.sameSectionPairs.translate_mem`: they are stable under the translation
-  `(Φ, Ψ) ↦ (x ↦ χ (det g) Φ (x g), y ↦ Ψ (g⁻¹ y))` for `g ∈ GL n A`.
-* `TauCeti.sameSectionPairs.exists_linear_factor`: over the integers `O` of `A`, as for a finite
-  product of nonarchimedean local fields, a linear map `Λ` of `Φ` with
-  `χ (det g) Λ (x ↦ Φ (g x)) = Λ Φ` for `g ∈ GL a A` is, on same-section pairs, a linear map of
-  `Ψ`. This needs representatives whose inverses also represent every left coset once, as
-  symmetric representatives do (`Subring.IsValuationPair.exists_isSymm_cosetRep_bijective_inv`).
+* {forward}`TauCeti.sameSectionPairs`: the same-section pairs form a complex vector space.
+* {forward}`TauCeti.sameSectionPairs.translate_mem`: they are stable under the translation
+  $`(\Phi, \Psi) \mapsto (x \mapsto \chi(\det g) \Phi(x g), y \mapsto \Psi(g^{-1} y))` for
+  $`g \in \operatorname{GL} n A`.
+* {forward}`TauCeti.sameSectionPairs.exists_linear_factor`: over the integers $`O` of $`A`, as for a
+  finite product of nonarchimedean local fields, a linear map $`\Lambda` of $`\Phi` with
+  $`\chi(\det g) \Lambda(x \mapsto \Phi(g x)) = \Lambda \Phi` for $`g \in \operatorname{GL} a A` is,
+  on same-section pairs, a linear map of $`\Psi`. This needs representatives whose inverses also
+  represent every left coset once, as symmetric representatives do
+  ({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.Symmetric")}`Subring.IsValuationPair.exists_isSymm_cosetRep_bijective_inv`).
 
 ## Formalization source
 
-Ported from `leanprover-community/riemann-hypothesis` at `bc0e48a9c6`,
-`src/New/Determinant/Exchange/MatchingPartners.lean` (`New.sameSectionPairs`,
-`New.sameSectionPairs.translate_mem`, `New.sameSectionPairs.exists_linear_factor`), Apache 2.0,
-which descends from `lsernau/grh-lean`. The representatives are explicit parameters here, as for
-`Matrix.frameSection`, where the source fixes one choice of them.
+Ported from
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+at commit
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6),
+[src/New/Determinant/Exchange/MatchingPartners.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Determinant/Exchange/MatchingPartners.lean)
+(the source's counterpart of {forward}`TauCeti.sameSectionPairs`, the source's counterpart of
+{forward}`TauCeti.sameSectionPairs.translate_mem`, the source's counterpart of
+{forward}`TauCeti.sameSectionPairs.exists_linear_factor`), Apache 2.0, which descends from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean). The representatives are explicit parameters
+here, as for {name}`Matrix.frameSection`, where the source fixes one choice of them.
 -/
 
 public section
@@ -66,12 +78,13 @@ section SameSection
 variable {A a b : Type*} [CommRing A] [TopologicalSpace A] [Fintype a] [DecidableEq a]
   [Fintype b] [DecidableEq b] {H : Subgroup (GL a A)} {K : Subgroup (GL b A)}
 
-/-- The same-section pairs of a character `χ`, for representatives `r` of `GL a A ⧸ H` and `s` of
-`GL b A ⧸ K`: pairs `(Φ, Ψ)` of locally constant, compactly supported functions, `Φ` on
-`a × (b ⊕ a)` matrices vanishing unless `xᵀ` has a left inverse and `Ψ` on `(b ⊕ a) × b` matrices
-vanishing unless `y` has a left inverse, such that for every `k ∈ GL (b ⊕ a) A` the local section
-of `y ↦ Φ yᵀ` at the transposed last rows of `k⁻¹` is `χ (det k)` times the local section of `Ψ`
-at the first columns of `k` (`TauCeti.mem_sameSectionPairs_iff`). -/
+/-- The same-section pairs of a character {lean}`χ`, for representatives {lean}`r` of
+{lean}`GL a A ⧸ H` and {lean}`s` of {lean}`GL b A ⧸ K`: pairs $`(\Phi, \Psi)` of locally constant,
+compactly supported functions, $`\Phi` on $`a \times (b \oplus a)` matrices vanishing unless $`x^T`
+has a left inverse and $`\Psi` on $`(b \oplus a) \times b` matrices vanishing unless $`y` has a left
+inverse, such that for every $`k \in \operatorname{GL} (b \oplus a) A` the local section of
+$`y \mapsto \Phi y^T` at the transposed last rows of $`k^{-1}` is $`\chi(\det k)` times the local
+section of $`\Psi` at the first columns of $`k` ({forward}`TauCeti.mem_sameSectionPairs_iff`). -/
 noncomputable def sameSectionPairs (χ : MulChar A ℂ) (r : GL a A ⧸ H → GL a A)
     (s : GL b A ⧸ K → GL b A) :
     Submodule ℂ ((Matrix a (b ⊕ a) A → ℂ) × (Matrix (b ⊕ a) b A → ℂ)) where
@@ -124,8 +137,9 @@ theorem mem_sameSectionPairs_iff {χ : MulChar A ℂ} {r : GL a A ⧸ H → GL a
   -- Membership unfolds to the defining conditions of the carrier.
   exact Iff.rfl
 
-/-- Translation by `g ∈ GL (b ⊕ a) A` preserves the same-section pairs: with `(Φ, Ψ)` the pair
-`(χ (det g) • (x ↦ Φ (x * g)), y ↦ Ψ (g⁻¹ * y))` is one. -/
+/-- Translation by $`g \in \operatorname{GL} (b \oplus a) A` preserves the same-section pairs: with
+$`(\Phi, \Psi)` the pair {lean}`(χ (det g.val) • fun x ↦ Φ (x * g.val), fun y ↦ Ψ (g⁻¹.val * y))` is
+one. -/
 theorem sameSectionPairs.translate_mem [IsTopologicalRing A] {χ : MulChar A ℂ}
     {r : GL a A ⧸ H → GL a A} {s : GL b A ⧸ K → GL b A} {Φ : Matrix a (b ⊕ a) A → ℂ}
     {Ψ : Matrix (b ⊕ a) b A → ℂ} (h : (Φ, Ψ) ∈ sameSectionPairs χ r s) (g : GL (b ⊕ a) A) :
@@ -184,8 +198,8 @@ variable {A a b : Type*} [CommRing A] [Fintype a] [DecidableEq a] [Fintype b] [D
 
 variable [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] {H : Subgroup (GL a A)}
 
-/-- Left multiplication by `gᵀ`, for `g ∈ GL a A`, as a homeomorphism of the `a × (b ⊕ a)` matrices
-`x` such that `xᵀ` has a left inverse. -/
+/-- Left multiplication by $`g^T`, for $`g \in \operatorname{GL} a A`, as a homeomorphism of the
+$`a \times (b \oplus a)` matrices $`x` such that $`x^T` has a left inverse. -/
 private def transposeMulHomeomorph (g : GL a A) :
     {x : Matrix a (b ⊕ a) A | xᵀ ∈ unimodularFrames A (b ⊕ a) a} ≃ₜ
       {x : Matrix a (b ⊕ a) A | xᵀ ∈ unimodularFrames A (b ⊕ a) a} where
@@ -199,9 +213,9 @@ private def transposeMulHomeomorph (g : GL a A) :
   continuous_invFun := by fun_prop
 
 omit [T2Space A] [DecidableEq b] in
-/-- If every frame `Z` has a coset `q` with `Z * (r q)⁻¹` in the open set `P` of frames, the
-`a × (b ⊕ a)` matrices `x` such that `xᵀ` has a left inverse form an open set, the union of the
-open sets `{x | xᵀ * (r q)⁻¹ ∈ P}`. -/
+/-- If every frame $`Z` has a coset $`q` with $`Z \, r(q)^{-1}` in the open set {lean}`P` of frames,
+the $`a \times (b \oplus a)` matrices $`x` such that $`x^T` has a left inverse form an open set, the
+union of the open sets $`\{x \mid x^T r(q)^{-1} \in P\}`. -/
 private theorem isOpen_setOf_transpose_mem_unimodularFrames {r : GL a A ⧸ H → GL a A}
     {P : Set (Matrix (b ⊕ a) a A)} (hP : IsOpen P) (hPS : P ⊆ unimodularFrames A (b ⊕ a) a)
     (h_coset : ∀ Z ∈ unimodularFrames A (b ⊕ a) a, ∃ q, Z * (r q)⁻¹.val ∈ P) :
@@ -217,10 +231,10 @@ private theorem isOpen_setOf_transpose_mem_unimodularFrames {r : GL a A ⧸ H �
 
 open LocallyConstant.compactlySupported in
 omit [DecidableEq b] in
-/-- Let `Λ` satisfy `χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` on locally constant, compactly supported
-`Φ` vanishing unless `xᵀ` has a left inverse, and let these `x` form an open set `S`. Then `Λ` of
-the extension by zero of test functions on `S` satisfies the same identity for translation by
-`gᵀ`. -/
+/-- Let {lean}`Λ` satisfy $`\chi(\det g) \cdot \Lambda(x \mapsto \Phi(g x)) = \Lambda \Phi` on
+locally constant, compactly supported $`\Phi` vanishing unless $`x^T` has a left inverse, and let
+these $`x` form an open set $`S`. Then {lean}`Λ` of the extension by zero of test functions on $`S`
+satisfies the same identity for translation by $`g^T`. -/
 private theorem smul_apply_extendByZero_congrLeftₗ_transposeMulHomeomorph (χ : MulChar A ℂ)
     {M : Type*} [AddCommMonoid M] [Module ℂ M] (Λ : (Matrix a (b ⊕ a) A → ℂ) →ₗ[ℂ] M)
     (hΛ : ∀ (g : GL a A) (Φ : Matrix a (b ⊕ a) A → ℂ), IsLocallyConstant Φ →
@@ -253,14 +267,15 @@ private theorem smul_apply_extendByZero_congrLeftₗ_transposeMulHomeomorph (χ 
 
 open LocallyConstant.compactlySupported in
 omit [DecidableEq b] in
-/-- Let `P` be a closed and open set of frames such that every frame `Z` has exactly one coset `q`
-with `Z * (r q)⁻¹ ∈ P`, and let `Λ` satisfy `χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` on locally
-constant, compactly supported `Φ` vanishing unless `xᵀ` has a left inverse. Then for such `Φ`, at
-every `x` with `xᵀ ∈ P` only finitely many `Φ ((r q)ᵀ * x)` are nonzero, and `Λ Φ` is `Λ` of the
-weighted sum `∑ᶠ q, χ (det (r q)) * Φ ((r q)ᵀ * x)` on `xᵀ ∈ P`, extended by zero. This is
-`LocallyConstant.compactlySupported.comp_weightedSumRestrict_of_equivariant` on the open set `S`
-of such `x`, partitioned by the translates of `{x | xᵀ ∈ P}` under left multiplication by
-`(r q)ᵀ`. -/
+/-- Let {lean}`P` be a closed and open set of frames such that every frame $`Z` has exactly one
+coset $`q` with $`Z \, r(q)^{-1} \in P`, and let {lean}`Λ` satisfy
+$`\chi(\det g) \cdot \Lambda(x \mapsto \Phi(g x)) = \Lambda \Phi` on locally constant, compactly
+supported {lean}`Φ` vanishing unless $`x^T` has a left inverse. Then for such {lean}`Φ`, at every
+$`x` with $`x^T \in P` only finitely many $`\Phi(r(q)^T x)` are nonzero, and {lean}`Λ Φ` is
+{lean}`Λ` of the weighted sum $`\sum_q \chi(\det r(q)) \, \Phi(r(q)^T x)` on $`x^T \in P`, extended
+by zero. This is {name}`LocallyConstant.compactlySupported.comp_weightedSumRestrict_of_equivariant`
+on the open set $`S` of such $`x`, partitioned by the translates of {lean}`{x | xᵀ ∈ P}` under left
+multiplication by $`(r q)^T`. -/
 private theorem apply_indicator_finsum_eq (χ : MulChar A ℂ) {r : GL a A ⧸ H → GL a A}
     {P : Set (Matrix (b ⊕ a) a A)} (hP : IsClopen P) (hPS : P ⊆ unimodularFrames A (b ⊕ a) a)
     (h_coset : ∀ Z ∈ unimodularFrames A (b ⊕ a) a, ∃! q, Z * (r q)⁻¹.val ∈ P)
@@ -323,13 +338,15 @@ private theorem apply_indicator_finsum_eq (χ : MulChar A ℂ) {r : GL a A ⧸ H
 
 variable {K : Subgroup (GL b A)}
 
-/-- Let `O` be an open and compact subring of `A` with open units, finitely many maximal ideals
-and the valuation pair property, as for the integers of a finite product of nonarchimedean local
-fields. Let the representatives `r` of `GL a A ⧸ GL a O` have inverses that again represent every
-left coset exactly once. Let `Λ` be a linear map of functions on `a × (b ⊕ a)` matrices with
-`χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` for every `g ∈ GL a A` and every locally constant `Φ` with
-compact support in the `x` such that `xᵀ` has a left inverse. Then some linear map `T` of `Ψ`
-satisfies `T Ψ = Λ Φ` for all same-section pairs `(Φ, Ψ)`. -/
+/-- Let {lean}`O` be an open and compact subring of {lean}`A` with open units, finitely many maximal
+ideals and the valuation pair property, as for the integers of a finite product of nonarchimedean
+local fields. Let the representatives {lean}`r` of $`\operatorname{GL} a A / \operatorname{GL} a O`
+have inverses that again represent every left coset exactly once. Let {lean}`Λ` be a linear map of
+functions on $`a \times (b \oplus a)` matrices with
+$`\chi(\det g) \cdot \Lambda(x \mapsto \Phi(g x)) = \Lambda \Phi` for every
+$`g \in \operatorname{GL} a A` and every locally constant $`\Phi` with compact support in the $`x`
+such that $`x^T` has a left inverse. Then some linear map $`T` of $`\Psi` satisfies
+$`T \Psi = \Lambda \Phi` for all same-section pairs $`(\Phi, \Psi)`. -/
 theorem sameSectionPairs.exists_linear_factor {O : Subring A} [Finite (MaximalSpectrum O)]
     (hR : O.IsValuationPair) (hOo : IsOpen (O : Set A)) (hOc : IsCompact (O : Set A))
     (hU : IsOpen {u : O | IsUnit u}) (χ : MulChar A ℂ)

@@ -7,17 +7,23 @@ module
 
 public import Mathlib.Data.Finset.Sort
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered factorization of upper-unitriangular matrices
 
-`orderedProduct_bijective` and `superdiagonalOrderedProduct_bijective` give coordinates by
-multiplying `transvection` factors in increasing superdiagonal distance and then row order.
+{forward (full := TauCeti.UpperUnitriangularGroup.orderedProduct_bijective)}`orderedProduct_bijective`
+and
+{forward (full := TauCeti.UpperUnitriangularGroup.superdiagonalOrderedProduct_bijective)}`superdiagonalOrderedProduct_bijective`
+give coordinates by multiplying {name}`TauCeti.UpperUnitriangularGroup.transvection` factors in
+increasing superdiagonal distance and then row order.
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, §2, p. 4.
-* I. M. Michailov, *Bogomolov multipliers for unitriangular groups*, arXiv:1308.3408v2
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, §2, p. 4.
+* I. M. Michailov, _Bogomolov multipliers for unitriangular groups_, arXiv:1308.3408v2
   (C. R. Acad. Bulgare Sci. 68 (2015), 689–696), §3, (3.2), p. 5.
 -/
 
@@ -29,7 +35,7 @@ namespace TauCeti.UpperUnitriangularGroup
 
 variable {R : Type*} [Ring R] {n r : ℕ}
 
-/-- A strictly upper position whose superdiagonal distance is at least `r`. -/
+/-- A strictly upper position whose superdiagonal distance is at least {lean}`r`. -/
 abbrev SuperdiagonalPosition (n r : ℕ) :=
   {p : Fin n × Fin n // p.1 < p.2 ∧ p.1.val + r ≤ p.2.val}
 
@@ -37,7 +43,7 @@ abbrev SuperdiagonalPosition (n r : ℕ) :=
 abbrev positionKey (p : SuperdiagonalPosition n r) : ℕ ×ₗ ℕ :=
   toLex (p.val.2.val - p.val.1.val, p.val.1.val)
 
-/-- The `positionKey` determines both indices of a position. -/
+/-- The {name}`positionKey` determines both indices of a position. -/
 theorem positionKey_injective : Function.Injective (positionKey (n := n) (r := r)) := by
   intro p q hpq
   have hrow := congrArg (fun k : ℕ ×ₗ ℕ ↦ (ofLex k).2) hpq
@@ -47,25 +53,25 @@ theorem positionKey_injective : Function.Injective (positionKey (n := n) (r := r
   simp only [ofLex_toLex] at hrow hdist
   exact Subtype.ext (Prod.ext (Fin.ext hrow) (Fin.ext (by omega)))
 
-/-- All strictly upper positions at distance at least `r`, in distance and then row order. -/
+/-- All strictly upper positions at distance at least {lean}`r`, in distance and then row order. -/
 noncomputable def superdiagonalPositions (n r : ℕ) : List (SuperdiagonalPosition n r) :=
   let o := LinearOrder.lift' (positionKey (n := n) (r := r)) positionKey_injective
   letI := o
   letI : LE (SuperdiagonalPosition n r) := o.toLE
   (Finset.univ : Finset (SuperdiagonalPosition n r)).sort
 
-/-- Every eligible position occurs in `superdiagonalPositions`. -/
+/-- Every eligible position occurs in {name}`superdiagonalPositions`. -/
 @[simp] theorem mem_superdiagonalPositions (p : SuperdiagonalPosition n r) :
     p ∈ superdiagonalPositions n r := by
   rw [superdiagonalPositions, Finset.mem_sort]
   exact Finset.mem_univ _
 
-/-- The list `superdiagonalPositions` has no repeated positions. -/
+/-- The list {name}`superdiagonalPositions` has no repeated positions. -/
 theorem nodup_superdiagonalPositions : (superdiagonalPositions n r).Nodup := by
   rw [superdiagonalPositions]
   apply Finset.sort_nodup
 
-/-- `superdiagonalPositions` is strictly increasing in the distance-then-row key. -/
+/-- {name}`superdiagonalPositions` is strictly increasing in the distance-then-row key. -/
 theorem superdiagonalPositions_pairwise_lt :
     (superdiagonalPositions n r).Pairwise (fun p q ↦ positionKey p < positionKey q) := by
   rw [superdiagonalPositions]
@@ -79,11 +85,11 @@ private abbrev factors (l : List (SuperdiagonalPosition n r)) (c : Superdiagonal
     upperUnitriangularGroup (Fin n) R :=
   (l.map fun p ↦ transvection p.property.1 (c p)).prod
 
-/-- The product of `transvection` factors indexed by `superdiagonalPositions`. -/
+/-- The product of {name}`transvection` factors indexed by {name}`superdiagonalPositions`. -/
 noncomputable def orderedProduct (c : SuperdiagonalPosition n r → R) :
     upperUnitriangularGroup (Fin n) R := factors (superdiagonalPositions n r) c
 
-/-- Expand `orderedProduct` as a list product of transvections. -/
+/-- Expand {name}`orderedProduct` as a list product of transvections. -/
 theorem orderedProduct_eq_list_prod (c : SuperdiagonalPosition n r → R) :
     orderedProduct c =
       ((superdiagonalPositions n r).map fun p ↦ transvection p.property.1 (c p)).prod := by
@@ -163,8 +169,8 @@ private theorem exists_coefficients (l : List (SuperdiagonalPosition n r))
       · simp only [d, Function.update_of_ne (ne_of_apply_ne positionKey (hhead q hq).ne')]
         exact huniq e (fun b hb ↦ htailEntry e hex ▸ he b (List.mem_cons_of_mem _ hb)) q hq
 
-/-- The ordered product of transvections of distance at least `r`, valued in
-`superdiagonalSubgroup r`. -/
+/-- The ordered product of transvections of distance at least {lean}`r`, valued in
+$`\operatorname{superdiagonalSubgroup}(r)`. -/
 noncomputable def superdiagonalOrderedProduct (c : SuperdiagonalPosition n r → R) :
     superdiagonalSubgroup (R := R) (n := n) r :=
   ⟨orderedProduct c, by
@@ -174,7 +180,8 @@ noncomputable def superdiagonalOrderedProduct (c : SuperdiagonalPosition n r →
     obtain ⟨p, _, rfl⟩ := List.mem_map.mp hg
     exact transvection_mem_superdiagonalSubgroup p.property.1 p.property.2 (c p)⟩
 
-/-- The underlying group element of `superdiagonalOrderedProduct` is the `orderedProduct`. -/
+/-- The underlying group element of {name}`superdiagonalOrderedProduct` is the
+{name}`orderedProduct`. -/
 @[simp] theorem coe_superdiagonalOrderedProduct (c : SuperdiagonalPosition n r → R) :
     (superdiagonalOrderedProduct c).val = orderedProduct c := by
   simp only [superdiagonalOrderedProduct]
@@ -188,8 +195,8 @@ private theorem exists_orderedProduct_coefficients (a : SuperdiagonalPosition n 
     exists_coefficients (superdiagonalPositions n r) superdiagonalPositions_pairwise_lt
       (1 : upperUnitriangularGroup (Fin n) R) a
 
-/-- `superdiagonalOrderedProduct` gives unique transvection coordinates on
-`superdiagonalSubgroup r`. -/
+/-- {name}`superdiagonalOrderedProduct` gives unique transvection coordinates on
+$`\operatorname{superdiagonalSubgroup}(r)`. -/
 theorem superdiagonalOrderedProduct_bijective :
     Function.Bijective (superdiagonalOrderedProduct (R := R) (n := n) (r := r)) := by
   constructor
@@ -207,7 +214,7 @@ theorem superdiagonalOrderedProduct_bijective :
         i j (Nat.lt_of_not_ge h)).trans
         (((mem_superdiagonalSubgroup_iff r _).mp g.property i j (Nat.lt_of_not_ge h)).symm)
 
-/-- The full `orderedProduct` gives unique transvection coordinates on the upper-unitriangular
+/-- The full {name}`orderedProduct` gives unique transvection coordinates on the upper-unitriangular
 group. -/
 theorem orderedProduct_bijective :
     Function.Bijective (orderedProduct (R := R) (n := n) (r := 1)) := by
@@ -217,7 +224,7 @@ theorem orderedProduct_bijective :
   obtain ⟨c, hc⟩ := h.surjective ⟨g, hg⟩
   exact ⟨c, congrArg Subtype.val hc⟩
 
-/-- Ordered transvection coordinates on `superdiagonalSubgroup r`. -/
+/-- Ordered transvection coordinates on $`\operatorname{superdiagonalSubgroup}(r)`. -/
 noncomputable def superdiagonalOrderedProductEquiv (r : ℕ) :
     (SuperdiagonalPosition n r → R) ≃ superdiagonalSubgroup (R := R) (n := n) r :=
   Equiv.ofBijective _ superdiagonalOrderedProduct_bijective
@@ -227,12 +234,12 @@ noncomputable def orderedProductEquiv :
     (SuperdiagonalPosition n 1 → R) ≃ upperUnitriangularGroup (Fin n) R :=
   Equiv.ofBijective _ orderedProduct_bijective
 
-/-- The forward map of `superdiagonalOrderedProductEquiv` multiplies the factors. -/
+/-- The forward map of {name}`superdiagonalOrderedProductEquiv` multiplies the factors. -/
 @[simp] theorem superdiagonalOrderedProductEquiv_apply (c : SuperdiagonalPosition n r → R) :
     superdiagonalOrderedProductEquiv r c = superdiagonalOrderedProduct c := by
   simp only [superdiagonalOrderedProductEquiv, Equiv.ofBijective_apply]
 
-/-- The forward map of `orderedProductEquiv` multiplies the factors. -/
+/-- The forward map of {name}`orderedProductEquiv` multiplies the factors. -/
 @[simp] theorem orderedProductEquiv_apply (c : SuperdiagonalPosition n 1 → R) :
     orderedProductEquiv c = orderedProduct c := by
   simp only [orderedProductEquiv, Equiv.ofBijective_apply]

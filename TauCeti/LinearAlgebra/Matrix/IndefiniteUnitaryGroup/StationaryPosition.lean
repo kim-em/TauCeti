@@ -9,56 +9,65 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position.Basic
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the stationary position
 
-Let `a 0 > a 1 > ⋯ > a (L - 1)` and `b 0 < b 1 < ⋯ < b (L' - 1)` be reals with every `a i` below
-every `b j`, and `L = L' + 2 d + 1`. On `ℂ ^ (X ⊕ Fin L)` take the diagonal form whose entries are
-arbitrary nonzero complex numbers on the common coordinates `X` and the alternating signs
-`+, -, +, …` on `Fin L`, and the diagonal real weight that is `a` on `Fin L`; on `ℂ ^ (X ⊕ Fin L')`
-take the same entries of the form and the same weights on `X`, and the alternating signs and the
-weight `b` on `Fin L'`. The forms are Hermitian when their entries on `X` are real, as for the
-signs of the unitary groups. Then there is a stationary position (`TauCeti.IsStationaryPosition`)
-with `d + 1` vectors: the weight moves `v_j` to `v_{j+1}` for `j ≤ d`, the isometry `i₀` is the
-identity on `X`, it compresses the weight on `n` to the weight on `m`, and
-`⟨v_{d+1}, v_{d+1}⟩ = (-1) ^ L'` (`TauCeti.exists_isStationaryPosition`). If the weights `a i` are
-pairwise separated by at least `1`, and so are the `b j`, and they lie in `[-3 B, -B]` and in
-`[0, B']` with `1 ≤ B` and `0 ≤ B'`, the entries of `v`, of `i₀` and of the vectors `μ ^ c v₁` for
-`c ≤ 2 d` have modulus at most `(3 B + B') ^ L`
-(`TauCeti.exists_isStationaryPosition_and_norm_le`).
+Let $`a 0 > a 1 > \cdots > a (L - 1)` and $`b 0 < b 1 < \cdots < b (L' - 1)` be reals with every
+$`a(i)` below every $`b(j)`, and $`L = L' + 2 d + 1`. On
+$`\mathbb{C}^{X \oplus \operatorname{Fin} L}` take the diagonal form whose entries are arbitrary
+nonzero complex numbers on the common coordinates $`X` and the alternating signs $`+, -, +, \ldots`
+on {forward_lean}`Fin L`, and the diagonal real weight that is $`a` on {forward_lean}`Fin L`; on
+$`\mathbb{C}^{X \oplus \operatorname{Fin} L'}` take the same entries of the form and the same
+weights on $`X`, and the alternating signs and the weight $`b` on {forward_lean}`Fin L'`. The forms
+are Hermitian when their entries on $`X` are real, as for the signs of the unitary groups. Then
+there is a stationary position ({name}`TauCeti.IsStationaryPosition`) with $`d + 1` vectors: the
+weight moves $`v_j` to $`v_{j+1}` for $`j \le d`, the isometry $`i_0` is the identity on $`X`, it
+compresses the weight on $`n` to the weight on $`m`, and
+$`\langle v_{d+1}, v_{d+1}\rangle = (-1)^{L'}` ({forward}`TauCeti.exists_isStationaryPosition`). If
+the weights $`a(i)` are pairwise separated by at least $`1`, and so are the $`b(j)`, and they lie in
+$`[-3 B, -B]` and in $`[0, B']` with $`1 \le B` and $`0 \le B'`, the entries of $`v`, of $`i_0` and
+of the vectors $`\mu^c v_1` for $`c \le 2 d` have modulus at most $`(3 B + B')^L`
+({forward}`TauCeti.exists_isStationaryPosition_and_norm_le`).
 
-The construction realises the weight on `Fin L` as multiplication by `t` on the real polynomials
-modulo `p = ∏ (t - a i)`, through their values at the roots `a i`, and the alternating form as a
-sum of residues. With `q = ∏ (t - b j)`, the vector `[F]` of a real polynomial `F` has the
-coordinates `F (a i) / √|p' (a i) q (a i)|`, and as the signs of `p' (a i)` alternate while those
-of `q (a i)` do not, for real polynomials `F` and `G`
-`⟨[F], [G]⟩ = (-1) ^ L' ∑ i, F (a i) G (a i) / (p' (a i) q (a i))`. The vectors are
-`v_{c+1} = [t ^ c q]` and the columns of `i₀` off `X` are the normalised vectors
-`σ_j [q / (t - b j)]`; the residue sums `∑ i, F (a i) / p' (a i) = F.coeff (L - 1)` for
-`deg F < L` (`Lagrange.coeff_eq_sum`) and
-`Lagrange.sum_eval_nodal_erase_mul_div_eval_derivative_mul_eval_nodal` give all the products.
+The construction realises the weight on {forward_lean}`Fin L` as multiplication by $`t` on the real
+polynomials modulo $`p = \prod_i (t - a(i))`, through their values at the roots $`a(i)`, and the
+alternating form as a sum of residues. With $`q = \prod_j (t - b(j))`, the vector $`[F]` of a real
+polynomial $`F` has the coordinates $`F (a i) / \sqrt{|}p' (a i) q (a i)|`, and as the signs of
+$`p'(a(i))` alternate while those of $`q(a(i))` do not, for real polynomials $`F` and $`G`
+$`\langle [F], [G]\rangle = (-1)^{L'} \sum_i F(a(i)) G(a(i)) / (p'(a(i)) q(a(i)))`. The vectors are
+$`v_{c+1} = [t^c q]` and the columns of $`i_0` off $`X` are the normalised vectors
+$`\sigma_j [q / (t - b j)]`; the residue sums
+$`\sum_i F(a(i)) / p'(a(i)) = \operatorname{coeff}(F, L - 1)` for $`\deg F < L`
+({name}`Lagrange.coeff_eq_sum`) and
+{name}`Lagrange.sum_eval_nodal_erase_mul_div_eval_derivative_mul_eval_nodal` give all the products.
 
-For the unitary groups of diagonal matrices of signs, with the weights of the lowest `K`-types of
+For the unitary groups of diagonal matrices of signs, with the weights of the lowest $`K`-types of
 two discrete series with a large gap, this position is an input to the lower bound for the twisted
 paired period.
 
 ## Main results
 
-* `TauCeti.exists_isStationaryPosition`: the stationary position exists.
-* `TauCeti.exists_isStationaryPosition_and_norm_le`: with the bounds on its entries.
+* {forward}`TauCeti.exists_isStationaryPosition`: the stationary position exists.
+* {forward}`TauCeti.exists_isStationaryPosition_and_norm_le`: with the bounds on its entries.
 
 ## References
 
-* H. He, *On the Gan–Gross–Prasad conjecture for `U(p, q)`*, Invent. Math. 209 (2017), 837–884.
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0): the construction, the residue computations and the bounds follow
-  `New.DiscreteSeries.IsSteep.exists_isStationary` and the lemmas about `polyVec`,
-  `isometryScale`, `positionVec` and `positionIsometry` in
-  `src/New/Appendix/DiscreteSeries/StationaryPosition.lean`; here the weights are real, the
-  forms on the common coordinates are arbitrary nonzero complex scalars, and in the bounds the
-  separation of the weights by at least `1` replaces their integrality.
+* H. He, _On the Gan–Gross–Prasad conjecture for $`U(p, q)`_, Invent. Math. 209 (2017), 837–884.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0): the construction, the residue computations and the bounds follow the source's
+  theorem [that steep weights have a stationary position][StationaryPosition-699] and the lemmas
+  about polyVec, isometryScale, positionVec and positionIsometry in
+  [src/New/Appendix/DiscreteSeries/StationaryPosition.lean][StationaryPosition]; here the weights
+  are real, the forms on the common coordinates are arbitrary nonzero complex scalars, and in the
+  bounds the separation of the weights by at least $`1` replaces their integrality.
+
+[StationaryPosition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/StationaryPosition.lean
+[StationaryPosition-699]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/StationaryPosition.lean#L699
 -/
 
 public section
@@ -69,26 +78,26 @@ open Finset Polynomial Lagrange
 
 namespace TauCeti
 
-/-! ### Values of polynomials at the roots of `p` -/
+/-! # Values of polynomials at the roots of $`p` -/
 
 section Real
 
 variable {L L' : ℕ} {a : Fin L → ℝ} {b : Fin L' → ℝ}
 
-/-- The normalising factor `√|p' (a i) q (a i)|` of the coordinate at `i`, where `p` and `q` are
-the monic polynomials with the roots `a i` and `b j`. -/
+/-- The normalising factor $`\sqrt{|}p' (a i) q (a i)|` of the coordinate at {lean}`i`, where $`p`
+and $`q` are the monic polynomials with the roots {lean}`a i` and $`b(j)`. -/
 private def stationaryScale (a : Fin L → ℝ) (b : Fin L' → ℝ) (i : Fin L) : ℝ :=
   √|(derivative (nodal univ a)).eval (a i) * (nodal univ b).eval (a i)|
 
-/-- The coordinate at `i` of the vector `[t ^ c q]`. -/
+/-- The coordinate at {lean}`i` of the vector $`[t^c q]`. -/
 private def stationaryFlagCoord (a : Fin L → ℝ) (b : Fin L' → ℝ) (c : ℕ) (i : Fin L) : ℝ :=
   a i ^ c * (nodal univ b).eval (a i) / stationaryScale a b i
 
-/-- The factor `√|p (b j) / q' (b j)|` that normalises the vector `[q / (t - b j)]`. -/
+/-- The factor $`\sqrt{|}p (b j) / q' (b j)|` that normalises the vector $`[q / (t - b(j))]`. -/
 private def stationaryIsoScale (a : Fin L → ℝ) (b : Fin L' → ℝ) (j : Fin L') : ℝ :=
   √|(nodal univ a).eval (b j) / (derivative (nodal univ b)).eval (b j)|
 
-/-- The coordinate at `i` of the normalised vector `[q / (t - b j)]`. -/
+/-- The coordinate at {lean}`i` of the normalised vector $`[q / (t - b(j))]`. -/
 private def stationaryIsoCoord (a : Fin L → ℝ) (b : Fin L' → ℝ) (j : Fin L') (i : Fin L) : ℝ :=
   stationaryIsoScale a b j * (nodal (univ.erase j) b).eval (a i) / stationaryScale a b i
 
@@ -99,9 +108,9 @@ private theorem stationaryScale_pos (ha : StrictAnti a) (hab : ∀ i j, a i < b 
     (eval_derivative_nodal_ne_zero (mem_univ i) fun _ _ hji ↦ ha.injective.ne hji.symm)
     (eval_nodal_not_at_node fun k _ ↦ (hab i k).ne)))
 
-/-- The alternating form of two vectors with the coordinates `f i / √|p' (a i) q (a i)|` and
-`g i / √|p' (a i) q (a i)|` is the sum of residues
-`(-1) ^ L' ∑ i, f i g i / (p' (a i) q (a i))`. -/
+/-- The alternating form of two vectors with the coordinates $`f i / \sqrt{|}p' (a i) q (a i)|` and
+$`g i / \sqrt{|}p' (a i) q (a i)|` is the sum of residues
+$`(-1)^{L'} \sum_i f(i) g(i) / (p'(a(i)) q(a(i)))`. -/
 private theorem sum_neg_one_pow_mul_div_stationaryScale (ha : StrictAnti a)
     (hab : ∀ i j, a i < b j) (f g : Fin L → ℝ) :
     ∑ i : Fin L, (-1) ^ (i : ℕ) * (f i / stationaryScale a b i * (g i / stationaryScale a b i)) =
@@ -124,9 +133,9 @@ private theorem sum_neg_one_pow_mul_div_stationaryScale (ha : StrictAnti a)
   linear_combination (-((-1) ^ (i : ℕ) * f i * g i * (derivative (nodal univ a)).eval (a i) *
     (nodal univ b).eval (a i))) * h2
 
-/-- The residue sum of the numerator `q (a i) F (a i)` for `deg F < L` is the coefficient of
-`t ^ (L - 1)` in `F`: `Lagrange.sum_eval_nodal_mul_div_eval_derivative_mul_eval_nodal` for the
-nodes `Fin L`, with the degree bound on `natDegree`. -/
+/-- The residue sum of the numerator $`q(a(i)) F(a(i))` for $`\deg F < L` is the coefficient of
+$`t^{L - 1}` in {lean}`F`: {name}`Lagrange.sum_eval_nodal_mul_div_eval_derivative_mul_eval_nodal`
+for the nodes {lean}`Fin L`, with the degree bound on {name}`natDegree`. -/
 private theorem sum_eval_nodal_mul_div_eq_coeff (ha : Function.Injective a)
     (hab : ∀ i j, a i ≠ b j) {F : ℝ[X]} (hF : F.natDegree < L) :
     ∑ i, (nodal univ b).eval (a i) * F.eval (a i) /
@@ -138,8 +147,9 @@ private theorem sum_eval_nodal_mul_div_eq_coeff (ha : Function.Injective a)
   rw [sum_eval_nodal_mul_div_eval_derivative_mul_eval_nodal ha.injOn (fun i _ k _ ↦ hab i k) hdeg,
     card_univ, Fintype.card_fin]
 
-/-- **The products of the vectors `[t ^ c q]`.** For `c + c' + L' < L`,
-`⟨[t ^ c q], [t ^ c' q]⟩` is `(-1) ^ L'` if `c + c' + L' + 1 = L` and `0` otherwise. -/
+/-- *The products of the vectors $`[t^c q]`.* For $`c + c' + L' < L`,
+$`\langle [t^c q], [t^{c'} q]\rangle` is {lean}`(-1) ^ L'` if $`c + c' + L' + 1 = L` and $`0`
+otherwise. -/
 private theorem sum_neg_one_pow_mul_stationaryFlagCoord (ha : StrictAnti a)
     (hab : ∀ i j, a i < b j) {c c' : ℕ} (h : c + c' + L' < L) :
     ∑ i : Fin L, (-1) ^ (i : ℕ) *
@@ -164,7 +174,7 @@ private theorem sum_neg_one_pow_mul_stationaryFlagCoord (ha : StrictAnti a)
   · have hlt : (X ^ (c + c') * nodal univ b).natDegree < L - 1 := by omega
     rw [coeff_eq_zero_of_natDegree_lt hlt, mul_zero]
 
-/-- The vectors `[q / (t - b j)]` are orthogonal to the vectors `[t ^ c q]` for `c + L' < L`. -/
+/-- The vectors $`[q / (t - b(j))]` are orthogonal to the vectors $`[t^c q]` for $`c + L' < L`. -/
 private theorem sum_neg_one_pow_mul_stationaryFlagCoord_mul_stationaryIsoCoord
     (ha : StrictAnti a) (hab : ∀ i j, a i < b j) {c : ℕ} (h : c + L' < L) (j : Fin L') :
     ∑ i : Fin L, (-1) ^ (i : ℕ) *
@@ -190,8 +200,8 @@ private theorem sum_neg_one_pow_mul_stationaryFlagCoord_mul_stationaryIsoCoord
   rw [← mul_sum, sum_eval_nodal_mul_div_eq_coeff ha.injective (fun i j ↦ (hab i j).ne) (by omega),
     coeff_eq_zero_of_natDegree_lt hlt, mul_zero, mul_zero]
 
-/-- **The products of the vectors `[q / (t - b j)]`.** Normalised, they are orthogonal, and
-`⟨·, ·⟩` takes the value `(-1) ^ j` on the `j`th. -/
+/-- *The products of the vectors $`[q / (t - b(j))]`.* Normalised, they are orthogonal, and
+$`\langle \cdot, \cdot \rangle` takes the value $`(-1)^j` on the {lean}`j`th. -/
 private theorem sum_neg_one_pow_mul_stationaryIsoCoord (ha : StrictAnti a) (hb : StrictMono b)
     (hab : ∀ i j, a i < b j) (hL : L' ≤ L) (j k : Fin L') :
     ∑ i : Fin L, (-1) ^ (i : ℕ) *
@@ -237,20 +247,20 @@ private theorem sum_neg_one_pow_mul_stationaryIsoCoord (ha : StrictAnti a) (hb :
   · rw [eval_nodal_at_node (mem_erase.2 ⟨hjk, mem_univ j⟩)]
     simp
 
-/-- Multiplication by `t`: `a i [t ^ c q]_i = [t ^ (c + 1) q]_i`. -/
+/-- Multiplication by $`t`: $`a i [t^c q]_i = [t^{c + 1} q]_i`. -/
 private theorem mul_stationaryFlagCoord (c : ℕ) (i : Fin L) :
     a i * stationaryFlagCoord a b c i = stationaryFlagCoord a b (c + 1) i := by
   simp only [stationaryFlagCoord, pow_succ]
   ring
 
-/-- Multiplication by `t ^ c`: `a i ^ c [q]_i = [t ^ c q]_i`. -/
+/-- Multiplication by $`t^c`: $`a i^c [q]_i = [t^c q]_i`. -/
 private theorem pow_mul_stationaryFlagCoord_zero (c : ℕ) (i : Fin L) :
     a i ^ c * stationaryFlagCoord a b 0 i = stationaryFlagCoord a b c i := by
   simp only [stationaryFlagCoord, pow_zero, one_mul]
   ring
 
-/-- Multiplication by `t - b j` sends the normalised vector `σ_j [q / (t - b j)]`, the `j`-th
-column of `i₀` off `X`, to `σ_j [q] = σ_j v₁`. -/
+/-- Multiplication by $`t - b(j)` sends the normalised vector $`\sigma_j [q / (t - b j)]`, the
+{lean}`j`-th column of $`i_0` off {name}`X`, to $`\sigma_j [q] = \sigma_j v_1`. -/
 private theorem sub_mul_stationaryIsoCoord (j : Fin L') (i : Fin L) :
     (a i - b j) * stationaryIsoCoord a b j i =
       stationaryIsoScale a b j * stationaryFlagCoord a b 0 i := by
@@ -258,19 +268,19 @@ private theorem sub_mul_stationaryIsoCoord (j : Fin L') (i : Fin L) :
   rw [eval_nodal_eq_mul_eval_nodal_erase (v := b) (mem_univ j)]
   ring
 
-/-! ### Bounds for the coordinates -/
+/-! # Bounds for the coordinates -/
 
 section Bounds
 
 variable {B B' : ℝ}
 
-/-- For weights `a i ≤ -B` and `0 ≤ b j` with `1 ≤ B`, `1 ≤ |a i - b j|`. -/
+/-- For weights {lean}`a i ≤ -B` and {lean}`0 ≤ b j` with $`1 \le B`, {lean}`1 ≤ |a i - b j|`. -/
 private theorem one_le_abs_sub_of_le (hB : 1 ≤ B) (ha : ∀ i, a i ≤ -B) (hb : ∀ j, 0 ≤ b j)
     (i : Fin L) (j : Fin L') : 1 ≤ |a i - b j| := by
   rw [abs_sub_comm, abs_of_pos (by linarith [ha i, hb j])]
   linarith [ha i, hb j]
 
-/-- For weights `a i ∈ [-3 B, -B]` and `b j ∈ [0, B']`, `|a i - b j| ≤ 3 B + B'`. -/
+/-- For weights $`a i \in [-3 B, -B]` and {lean}`b j ∈ [0, B']`, $`|a i - b j| \le 3 B + B'`. -/
 private theorem abs_sub_le_of_mem_Icc (haI : ∀ i, a i ∈ Set.Icc (-3 * B) (-B))
     (hbI : ∀ j, b j ∈ Set.Icc 0 B') (i : Fin L) (j : Fin L') : |a i - b j| ≤ 3 * B + B' := by
   obtain ⟨ha₁, ha₂⟩ := haI i
@@ -278,13 +288,13 @@ private theorem abs_sub_le_of_mem_Icc (haI : ∀ i, a i ∈ Set.Icc (-3 * B) (-B
   rw [abs_sub_comm, abs_of_nonneg (by linarith)]
   linarith
 
-/-- For weights `a i ≤ -B` and `0 ≤ b j` with `1 ≤ B`, `1 ≤ |q (a i)|`. -/
+/-- For weights {lean}`a i ≤ -B` and $`0 \le b j` with $`1 \le B`, $`1 \le |q (a i)|`. -/
 private theorem one_le_abs_eval_nodal_of_le (hB : 1 ≤ B) (ha : ∀ i, a i ≤ -B)
     (hb : ∀ j, 0 ≤ b j) (i : Fin L) : 1 ≤ |(nodal univ b).eval (a i)| := by
   simpa only [one_pow] using pow_card_le_abs_eval_nodal (s := univ) (v := b) (c := a i)
     zero_le_one fun j _ ↦ one_le_abs_sub_of_le hB ha hb i j
 
-/-- For weights `a i ∈ [-3 B, -B]` and `b j ∈ [0, B']`, `|q (a i)| ≤ (3 B + B') ^ L'`. -/
+/-- For weights $`a i \in [-3 B, -B]` and $`b j \in [0, B']`, $`|q(a(i))| \le (3 B + B')^{L'}`. -/
 private theorem abs_eval_nodal_le_pow (haI : ∀ i, a i ∈ Set.Icc (-3 * B) (-B))
     (hbI : ∀ j, b j ∈ Set.Icc 0 B') (i : Fin L) :
     |(nodal univ b).eval (a i)| ≤ (3 * B + B') ^ L' := by
@@ -292,8 +302,8 @@ private theorem abs_eval_nodal_le_pow (haI : ∀ i, a i ∈ Set.Icc (-3 * B) (-B
     abs_sub_le_of_mem_Icc haI hbI i j
   rwa [card_univ, Fintype.card_fin] at h
 
-/-- With the weights `a i` separated by at least `1`, `|p' (a i)| ≥ 1`, so
-`√|q (a i)| ≤ √|p' (a i) q (a i)|`. -/
+/-- With the weights {lean}`a i` separated by at least $`1`, $`|p' (a i)| \ge 1`, so
+$`\sqrt{|}q (a i)| \le \sqrt{|}p' (a i) q (a i)|`. -/
 private theorem sqrt_abs_eval_nodal_le_stationaryScale
     (hag : Pairwise fun i i' ↦ 1 ≤ |a i - a i'|) (i : Fin L) :
     √|(nodal univ b).eval (a i)| ≤ stationaryScale a b i := by
@@ -383,7 +393,7 @@ end Bounds
 
 end Real
 
-/-! ### The matrices of the position -/
+/-! # The matrices of the position -/
 
 section Matrices
 
@@ -393,14 +403,14 @@ variable {n m X : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
   [DecidableEq X] {L L' d : ℕ} {e : X ⊕ Fin L ≃ n} {e' : X ⊕ Fin L' ≃ m}
   {a : Fin L → ℝ} {b : Fin L' → ℝ}
 
-/-- The matrix whose columns are the vectors `v_{c+1} = [t ^ c q]`, `c ≤ d`, on the coordinates
-`Fin L`, and which vanishes on `X`. -/
+/-- The matrix whose columns are the vectors $`v_{c+1} = [t^c q]`, $`c \le d`, on the coordinates
+{lean}`Fin L`, and which vanishes on {name}`X`. -/
 private def stationaryVec (e : X ⊕ Fin L ≃ n) (a : Fin L → ℝ) (b : Fin L' → ℝ) (d : ℕ) :
     Matrix n (Fin (d + 1)) ℂ :=
   reindex e (Equiv.refl _) (fromRows 0 (of fun i c ↦ (stationaryFlagCoord a b c i : ℂ)))
 
-/-- The isometry `i₀`: the identity on `X`, and the normalised vectors `σ_j [q / (t - b j)]` on
-the coordinates `Fin L'`. -/
+/-- The isometry $`i_0`: the identity on {name}`X`, and the normalised vectors
+$`\sigma_j [q / (t - b j)]` on the coordinates {lean}`Fin L'`. -/
 private def stationaryIso (e : X ⊕ Fin L ≃ n) (e' : X ⊕ Fin L' ≃ m) (a : Fin L → ℝ)
     (b : Fin L' → ℝ) : Matrix n m ℂ :=
   reindex e e' (fromBlocks (1 : Matrix X X ℂ) 0 0 (of fun i j ↦ (stationaryIsoCoord a b j i : ℂ)))
@@ -437,8 +447,8 @@ omit [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] in
   simp [stationaryIso]
 
 omit [Fintype n] [DecidableEq n] in
-/-- In the coordinates `X ⊕ Fin L`, the form `diagonal ε` is block diagonal, with the alternating
-signs on `Fin L`. -/
+/-- In the coordinates {lean}`X ⊕ Fin L`, the form $`\operatorname{diagonal}(\varepsilon)` is block
+diagonal, with the alternating signs on {lean}`Fin L`. -/
 private theorem diagonal_comp_eq_fromBlocks {ε : n → ℂ}
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ)) :
     diagonal (ε ∘ e) = fromBlocks (diagonal fun x ↦ ε (e (.inl x))) 0 0
@@ -450,8 +460,8 @@ private theorem diagonal_comp_eq_fromBlocks {ε : n → ℂ}
   · rfl
   · exact hε i
 
-/-- An entry of `Fᴴ * diagonal ((-1) ^ i) * G` for real matrices `F` and `G` with rows `Fin L` is
-the alternating sum of the products of their entries. -/
+/-- An entry of $`F^{\mathsf{H}} \cdot \operatorname{diagonal}((-1)^i) \cdot G` for real matrices
+$`F` and $`G` with rows {lean}`Fin L` is the alternating sum of the products of their entries. -/
 private theorem conjTranspose_mul_diagonal_neg_one_pow_mul_apply {p q : Type*}
     (f : Fin L → p → ℝ) (g : Fin L → q → ℝ) (r : p) (r' : q) :
     ((of fun i r ↦ (f i r : ℂ) : Matrix (Fin L) p ℂ)ᴴ *
@@ -464,7 +474,8 @@ private theorem conjTranspose_mul_diagonal_neg_one_pow_mul_apply {p q : Type*}
   exact sum_congr rfl fun i _ ↦ by ring
 
 omit [DecidableEq X] in
-/-- The entries of the Gram matrix `vᴴ J v` are the alternating forms of the coordinates. -/
+/-- The entries of the Gram matrix $`v^{\mathsf{H}} J v` are the alternating forms of the
+coordinates. -/
 private theorem stationaryVec_gram_apply {ε : n → ℂ}
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ)) (c c' : Fin (d + 1)) :
     ((stationaryVec e a b d)ᴴ * diagonal ε * stationaryVec e a b d) c c' =
@@ -481,8 +492,8 @@ private theorem stationaryVec_gram_apply {ε : n → ℂ}
   exact conjTranspose_mul_diagonal_neg_one_pow_mul_apply _ _ c c'
 
 omit [DecidableEq X] in
-/-- The Gram matrix of the vectors `v_{c+1}`: `⟨v_{c+1}, v_{c'+1}⟩` is `(-1) ^ L'` if
-`c + c' = 2 d` and `0` otherwise. -/
+/-- The Gram matrix of the vectors $`v_{c+1}`: $`\langle v_{c+1}, v_{c'+1}\rangle` is
+{lean}`(-1) ^ L'` if {lean}`(c : ℕ) + c' = 2 * d` and $`0` otherwise. -/
 private theorem stationaryVec_gram_apply_eq_ite {ε : n → ℂ} (hL : L = L' + 2 * d + 1)
     (ha : StrictAnti a) (hab : ∀ i j, a i < b j)
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ)) (c c' : Fin (d + 1)) :
@@ -497,7 +508,7 @@ private theorem stationaryVec_gram_apply_eq_ite {ε : n → ℂ} (hL : L = L' + 
   split_ifs <;> push_cast <;> rfl
 
 omit [Fintype m] in
-/-- The isometry `i₀` carries the form of `η` to the form of `ε`. -/
+/-- The isometry $`i_0` carries the form of {lean}`η` to the form of {lean}`ε`. -/
 private theorem stationaryIso_gram {ε : n → ℂ} {η : m → ℂ} (hL : L' ≤ L) (ha : StrictAnti a)
     (hb : StrictMono b) (hab : ∀ i j, a i < b j) (hεX : ∀ x, ε (e (.inl x)) = η (e' (.inl x)))
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ))
@@ -519,7 +530,7 @@ private theorem stationaryIso_gram {ε : n → ℂ} {η : m → ℂ} (hL : L' �
   split_ifs <;> simp
 
 omit [Fintype m] [DecidableEq m] in
-/-- The image of `i₀` is orthogonal to the vectors `v_j`. -/
+/-- The image of $`i_0` is orthogonal to the vectors $`v_j`. -/
 private theorem stationaryIso_orthogonal {ε : n → ℂ} (hL : L = L' + 2 * d + 1)
     (ha : StrictAnti a) (hab : ∀ i j, a i < b j)
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ)) :
@@ -545,7 +556,7 @@ private theorem stationaryIso_orthogonal {ε : n → ℂ} (hL : L = L' + 2 * d +
   rw [reindex_apply, submatrix_apply, Matrix.zero_apply, Matrix.zero_apply]
 
 omit [Fintype n] [DecidableEq n] [DecidableEq X] in
-/-- The vectors `v_{c+1} = [t ^ c q]`, `c ≤ d < L`, are independent. -/
+/-- The vectors $`v_{c+1} = [t^c q]`, $`c \le d < L`, are independent. -/
 private theorem linearIndependent_stationaryVec (hd : d < L) (ha : StrictAnti a)
     (hab : ∀ i j, a i < b j) : LinearIndependent ℂ (stationaryVec e a b d).col := by
   refine Fintype.linearIndependent_iff.2 fun g hg ↦ ?_
@@ -565,9 +576,10 @@ private theorem linearIndependent_stationaryVec (hd : d < L) (ha : StrictAnti a)
   rw [← mul_left_inj' hq, zero_mul, ← hi, sum_mul]
   exact sum_congr rfl fun c _ ↦ by ring
 
-/-- `μ i₀ = i₀ μ' + v₁ σ`, where `σ` is `σ_j` at the `j`-th coordinate of `Fin L'` and vanishes
-on `X`: off `X`, multiplication by `t - b j` sends the normalised `j`-th column
-`σ_j [q / (t - b j)]` of `i₀` to `σ_j [q] = σ_j v₁`. -/
+/-- $`\mu i_0 = i_0 \mu' + v_1 \sigma`, where $`\sigma` is $`\sigma_j` at the $`j`-th coordinate of
+{lean}`Fin L'` and vanishes on {name}`X`: off {name}`X`, multiplication by $`t - b(j)` sends the
+normalised $`j`-th column $`\sigma_j [q / (t - b j)]` of $`i_0` to $`\sigma_j [q] = \sigma_j v_1`.
+-/
 private theorem diagonal_mul_stationaryIso {w : n → ℝ} {w' : m → ℝ}
     (hwX : ∀ x, w (e (.inl x)) = w' (e' (.inl x))) (ha : ∀ i, w (e (.inr i)) = a i)
     (hb : ∀ j, w' (e' (.inr j)) = b j) :
@@ -593,7 +605,7 @@ private theorem diagonal_mul_stationaryIso {w : n → ℝ} {w' : m → ℝ}
     simp only [stationaryIso_inr_inr, stationaryVec_inr, Sum.elim_inr, ha, hb, Fin.val_zero]
     linear_combination h
 
-/-- **The construction is a position**, and `⟨v_{d+1}, v_{d+1}⟩ = (-1) ^ L'`. -/
+/-- *The construction is a position*, and $`\langle v_{d+1}, v_{d+1}\rangle = (-1)^{L'}`. -/
 private theorem isUnitaryPosition_stationaryVec {ε : n → ℂ} {η : m → ℂ}
     (hL : L = L' + 2 * d + 1) (ha : StrictAnti a) (hb : StrictMono b) (hab : ∀ i j, a i < b j)
     (hεX : ∀ x, ε (e (.inl x)) = η (e' (.inl x)))
@@ -625,7 +637,8 @@ private theorem isUnitaryPosition_stationaryVec {ε : n → ℂ} {η : m → ℂ
     rcases hc with hc | hc <;> [have := Fin.val_ne_of_ne hc; have := Fin.val_ne_of_ne hc] <;>
       simp only [Fin.val_last] at this <;> omega
 
-/-- **The construction is a stationary position**, and `⟨v_{d+1}, v_{d+1}⟩ = (-1) ^ L'`. -/
+/-- *The construction is a stationary position*, and $`\langle v_{d+1}, v_{d+1}\rangle = (-1)^{L'}`.
+-/
 private theorem isStationaryPosition_stationaryVec {ε : n → ℂ} {η : m → ℂ} {w : n → ℝ}
     {w' : m → ℝ} (hL : L = L' + 2 * d + 1) (ha : StrictAnti a) (hb : StrictMono b)
     (hab : ∀ i j, a i < b j) (hεX : ∀ x, ε (e (.inl x)) = η (e' (.inl x)))
@@ -671,7 +684,7 @@ private theorem isStationaryPosition_stationaryVec {ε : n → ℂ} {η : m → 
 
 end Matrices
 
-/-! ### The stationary position -/
+/-! # The stationary position -/
 
 section Position
 
@@ -681,13 +694,15 @@ variable {n m X : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
   {L L' d : ℕ} {e : X ⊕ Fin L ≃ n} {e' : X ⊕ Fin L' ≃ m} {ε : n → ℂ}
   {η : m → ℂ} {w : n → ℝ} {w' : m → ℝ}
 
-/-- **The stationary position.** Split the coordinates as `e : X ⊕ Fin L ≃ n` and
-`e' : X ⊕ Fin L' ≃ m` with `L = L' + 2 d + 1`. Let the diagonal Gram matrices `ε` and `η` agree
-and be nonzero on the common coordinates `X`, and have the alternating signs `+, -, …` on `Fin L`
-and on `Fin L'`. Let the real weights `w` and `w'` agree on `X`, let `w` decrease strictly on
-`Fin L` and `w'` increase strictly on `Fin L'`, with every weight of `w` there below every weight
-of `w'`. Then there is a stationary position with `d + 1` vectors for these Gram matrices and the
-diagonal weights, with `i₀` the identity on `X`, and in it `⟨v_{d+1}, v_{d+1}⟩ = (-1) ^ L'`. -/
+/-- *The stationary position.* Split the coordinates as {lean}`e : X ⊕ Fin L ≃ n` and
+{lean}`e' : X ⊕ Fin L' ≃ m` with $`L = L' + 2 d + 1`. Let the diagonal Gram matrices {lean}`ε` and
+{lean}`η` agree and be nonzero on the common coordinates {name}`X`, and have the alternating signs
+$`+, -, \ldots` on {lean}`Fin L` and on {lean}`Fin L'`. Let the real weights {lean}`w` and
+{lean}`w'` agree on {name}`X`, let {lean}`w` decrease strictly on {lean}`Fin L` and {lean}`w'`
+increase strictly on {lean}`Fin L'`, with every weight of {lean}`w` there below every weight of
+{lean}`w'`. Then there is a stationary position with $`d + 1` vectors for these Gram matrices and
+the diagonal weights, with $`i_0` the identity on {name}`X`, and in it
+$`\langle v_{d+1}, v_{d+1}\rangle = (-1)^{L'}`. -/
 theorem exists_isStationaryPosition (hL : L = L' + 2 * d + 1)
     (hεX : ∀ x, ε (e (.inl x)) = η (e' (.inl x))) (hηX : ∀ x, η (e' (.inl x)) ≠ 0)
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ))
@@ -703,12 +718,13 @@ theorem exists_isStationaryPosition (hL : L = L' + 2 * d + 1)
   exact ⟨_, _, isStationaryPosition_stationaryVec hL hw hw' hww' hεX hηX hε hη hwX (fun _ ↦ rfl)
     fun _ ↦ rfl⟩
 
-/-- **The stationary position, with bounds.** In the situation of
-`TauCeti.exists_isStationaryPosition`, let the weights of `w` on `Fin L` lie in `[-3 B, -B]` and
-those of `w'` on `Fin L'` in `[0, B']`, with `1 ≤ B` and `0 ≤ B'`, and let any two of them on
-`Fin L`, or on `Fin L'`, differ by at least `1` (as they do for distinct integers). Then the
-stationary position can be chosen with the entries of `v`, of `i₀` and of `μ ^ c v₁` for
-`c ≤ 2 d`, where `μ` is the diagonal weight on `n`, of modulus at most `(3 B + B') ^ L`. -/
+/-- *The stationary position, with bounds.* In the situation of
+{name}`TauCeti.exists_isStationaryPosition`, let the weights of {lean}`w` on {lean}`Fin L` lie in
+$`[-3 B, -B]` and those of {lean}`w'` on {lean}`Fin L'` in $`[0, B']`, with $`1 \le B` and
+$`0 \le B'`, and let any two of them on {lean}`Fin L`, or on {lean}`Fin L'`, differ by at least $`1`
+(as they do for distinct integers). Then the stationary position can be chosen with the entries of
+$`v`, of $`i_0` and of $`\mu^c v_1` for $`c \le 2 d`, where $`\mu` is the diagonal weight on
+{lean}`n`, of modulus at most $`(3 B + B')^L`. -/
 theorem exists_isStationaryPosition_and_norm_le {B B' : ℝ} (hL : L = L' + 2 * d + 1)
     (hεX : ∀ x, ε (e (.inl x)) = η (e' (.inl x))) (hηX : ∀ x, η (e' (.inl x)) ≠ 0)
     (hε : ∀ i : Fin L, ε (e (.inr i)) = (-1) ^ (i : ℕ))

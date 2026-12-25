@@ -7,52 +7,69 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GramSize.Head.Basic
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Near
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Near points for the floors of the split unitary group are balanced
 
-Let `G` be the unitary group of the split form `J = TauCeti.splitGram ϱ T`, with frame vectors
-`f_b` (`TauCeti.besselFrame`), and write `Q_j`, `H_j` for
-`TauCeti.partialUnitriangularSubgroup` and `TauCeti.floorFixingSubgroup`. A point `g` is near (for
-the floor) at `j` for a set `K ⊆ G` if `ξ g ∈ K` for some `ξ ∈ Q_j` (`TauCeti.IsFloorNear`, in
-`IndefiniteUnitaryGroup/Bessel/Floor/Near.lean`). Floor nearness accepts an arbitrary set `K`; the
-two Gram-size estimates below assume that the elements of `K` have size `m`.
+Let $`G` be the unitary group of the split form $`J = \operatorname{splitGram}(\varrho, T)`, with
+frame vectors $`f_b` ({name}`TauCeti.besselFrame`), and write $`Q_j`, $`H_j` for
+{name}`TauCeti.partialUnitriangularSubgroup` and {name}`TauCeti.floorFixingSubgroup`. A point $`g`
+is near (for the floor) at $`j` for a set $`K \subseteq G` if $`\xi g \in K` for some $`\xi \in Q_j`
+({name}`TauCeti.IsFloorNear`, in
+{module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Near`). Floor nearness
+accepts an arbitrary set $`K`; the two Gram-size estimates below assume that the elements of $`K`
+have size $`m`.
 
-Let `S` be a size for `J`, let `T` be invertible, and let the elements of `K` have size `m`.
-If `g` is near at `j`, every `e_a` with `a < min(j, ϱ)` is balanced at `g` with bound `L ^ (m + 4)`
-along the flag `TauCeti.GramSize.splitFrameVec`: `e_a` has a lift modulo the earlier `e_c` and a
-dual vector, both of length at most `L ^ (m + 4)` at `g`
-(`TauCeti.GramSize.isBalanced_of_isFloorNear`). If `g` has size `i`, `σ ∈ H_b` and `σ g` is near
-at `b + 1`, then `σ⁻¹ f_b` has size `i + m + 5`
-(`TauCeti.GramSize.inv_mulVec_single_besselFrame_mem_vecsOfSize`). For `m = 1`, if moreover
-`η γ⁻¹ g` has size `1` for some `η ∈ Q_j`, the leading principal minor of order `r` of the frame
-Gram matrix of `γ` has size `9r` for every `r ≤ min(j, ϱ + 1)`
-(`TauCeti.GramSize.frameMinor_mem_ofSize_of_mem_partialUnitriangularSubgroup`).
+Let $`S` be a size for $`J`, let $`T` be invertible, and let the elements of $`K` have size $`m`. If
+$`g` is near at $`j`, every $`e_a` with $`a < \min(j, \varrho)` is balanced at $`g` with bound
+$`L^{m + 4}` along the flag {name}`TauCeti.GramSize.splitFrameVec`: $`e_a` has a lift modulo the
+earlier $`e_c` and a dual vector, both of length at most $`L^{m + 4}` at $`g`
+({forward}`TauCeti.GramSize.isBalanced_of_isFloorNear`). If $`g` has size $`i`, $`\sigma \in H_b`
+and $`\sigma g` is near at $`b + 1`, then $`\sigma^{-1} f_b` has size $`i + m + 5`
+({forward}`TauCeti.GramSize.inv_mulVec_single_besselFrame_mem_vecsOfSize`). For $`m = 1`, if
+moreover $`\eta \gamma^{-1} g` has size $`1` for some $`\eta \in Q_j`, the leading principal minor
+of order $`r` of the frame Gram matrix of $`\gamma` has size $`9r` for every
+$`r \le \min(j, \varrho + 1)`
+({name}`TauCeti.GramSize.frameMinor_mem_ofSize_of_mem_partialUnitriangularSubgroup`).
 
-Over a head the dual frame vectors are short: for `m = 1`, if `p` is a head of length `j`
-(`TauCeti.GramSize.IsHead`) with Weyl element `w_p = TauCeti.splitWeylElement j p T`, and `z`,
-`w_p⁻¹ z` are near at `j`, then for `a < j` the vector `e*_a` has length at most `L ^ (8ϱ + 7)`
-at `z` (`TauCeti.GramSize.IsHead.lengthLeAt_eStar_of_isFloorNear`).
+Over a head the dual frame vectors are short: for $`m = 1`, if $`p` is a head of length $`j`
+({name}`TauCeti.GramSize.IsHead`) with Weyl element
+$`w_p = \operatorname{splitWeylElement}(j, p, T)`, and $`z`, $`w_p^{-1} z` are near at $`j`, then
+for $`a < j` the vector $`e^*_a` has length at most $`L^{8\varrho + 7}` at $`z`
+({forward}`TauCeti.GramSize.IsHead.lengthLeAt_eStar_of_isFloorNear`).
 
 ## Provenance
 
-These statements follow the Lean project grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/New/Spanning/Frames/Correlations.lean`
-(`New.Floors.Gauge.isBalanced_of_isNear`, `New.Floors.Gauge.orbitPoint_mem_vecsOfSize`). The
-proof of the orbit-point bound uses `TauCeti.apply_besselFrame_of_mem_floorFixingSubgroup`, the
-port of `New.Floors.FloorGroups.floorGroup_apply_besselFrame` of
-`src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean`. There the set `K` and its size are fields of a
-place datum and of a gauge, with size `1`; here `K` is an arbitrary set whose elements have
-size `m`.
+These statements follow the Lean project grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+[src/New/Spanning/Frames/Correlations.lean][Correlations]
+([New.Floors.Gauge.isBalanced_of_isNear][Correlations-379],
+[New.Floors.Gauge.orbitPoint_mem_vecsOfSize][Correlations-402]).
+The proof of the orbit-point bound uses
+{name}`TauCeti.apply_besselFrame_of_mem_floorFixingSubgroup`, the port of the source's lemma on
+floor groups applied to the Bessel frame of
+[src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean).
+There the set $`K` and its size are fields of a place datum and of a gauge, with size $`1`; here
+$`K` is an arbitrary set whose elements have size $`m`.
 
 The bound on dual frame vectors over a head follows the same project, file
-`grh/src/New/Spanning/Frames/Depth.lean`
-(`New.Floors.Gauge.exists_unit_mem_stableProducts_of_isHead`), where `K` comes from a gauge. The
-bound on the column `s e*_a` used there is
-`TauCeti.GramSize.IsHead.mulVec_single_eStar_mem_vecsOfSize`, the port of
-`New.Floors.Size.dual_mem_vecsOfSize` (`src/New/Spanning/Frames/TwoGauges.lean`), credited in
-`TauCeti/LinearAlgebra/Matrix/GramSize/Head/Basic.lean`.
+[grh/src/New/Spanning/Frames/Depth.lean][Depth] (the source's lemma giving a unit in the stable
+products over a head), where $`K` comes from a gauge. The bound on the column $`s e^*_a` used there
+is {name}`TauCeti.GramSize.IsHead.mulVec_single_eStar_mem_vecsOfSize`, the port of the source's
+lemma that dual frame vectors have bounded size
+([src/New/Spanning/Frames/TwoGauges.lean][TwoGauges]), credited in
+{module}`TauCeti.LinearAlgebra.Matrix.GramSize.Head.Basic`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Correlations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Correlations.lean
+[Correlations-379]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Correlations.lean#L379
+[Correlations-402]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Correlations.lean#L402
+[Depth]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Depth.lean
+[TwoGauges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/TwoGauges.lean
 -/
 
 public section
@@ -74,10 +91,10 @@ namespace GramSize
 variable (S : GramSize (splitGram ϱ T)) {K : Set (unitaryGroupOf (splitGram ϱ T))} {i j m : ℕ}
   {g : unitaryGroupOf (splitGram ϱ T)}
 
-/-- **Near points are balanced.** Let `T` be invertible, let the elements of `K` have size `m`,
-and let `g` be near at `j`. Then every `e_a` with `a < min(j, ϱ)` is balanced at `g` with bound
-`L ^ (m + 4)`: `e_a` has a lift modulo the `e_c`, `c < a`, and a dual vector, both of length at
-most `L ^ (m + 4)` at `g`. -/
+/-- *Near points are balanced.* Let {lean}`T` be invertible, let the elements of {lean}`K` have size
+{lean}`m`, and let {lean}`g` be near at {lean}`j`. Then every $`e_a` with $`a < \min(j, \varrho)` is
+balanced at {lean}`g` with bound $`L^{m + 4}`: $`e_a` has a lift modulo the $`e_c`, $`c < a`, and a
+dual vector, both of length at most $`L^{m + 4}` at {lean}`g`. -/
 theorem isBalanced_of_isFloorNear (hT : IsUnit T) (hK : ∀ y ∈ K, ⟪y⟫ ∈ S.matsOfSize m)
     (h : IsFloorNear K j g) {a : Fin ϱ} (ha : (a : ℕ) < j) :
     S.IsBalanced (splitFrameVec A ϱ κ) a (g : GL (BesselIndex ϱ κ) A) (m + 4) := by
@@ -111,9 +128,9 @@ theorem isBalanced_of_isFloorNear (hT : IsUnit T) (hK : ∀ y ∈ K, ⟪y⟫ ∈
   · simpa [hb.ne] using h_dual b hb.le
   · simpa using h_dual a le_rfl
 
-/-- **Frame vectors at near points.** Let `T` be invertible, let the elements of `K` have size
-`m`, let `g` have size `i`, let `σ ∈ H_b`, and let `σ g` be near at `b + 1`. Then `σ⁻¹ f_b` has
-size `i + m + 5`. -/
+/-- *Frame vectors at near points.* Let {lean}`T` be invertible, let the elements of {lean}`K` have
+size {lean}`m`, let {lean}`g` have size {lean}`i`, let $`\sigma \in H_b`, and let $`\sigma g` be
+near at $`b + 1`. Then $`\sigma^{-1} f_b` has size $`i + m + 5`. -/
 theorem inv_mulVec_single_besselFrame_mem_vecsOfSize (hT : IsUnit T)
     (hK : ∀ y ∈ K, ⟪y⟫ ∈ S.matsOfSize m) {b : Fin (ϱ + 1)} {σ : unitaryGroupOf (splitGram ϱ T)}
     (hσ : σ ∈ floorFixingSubgroup ϱ T b) (hg : ⟪g⟫ ∈ S.matsOfSize i)
@@ -135,9 +152,10 @@ theorem inv_mulVec_single_besselFrame_mem_vecsOfSize (hT : IsUnit T)
   · exact S.ofSize_monotone (by omega) (S.mem_matsOfSize.1 h_size k _)
 
 variable {S} in
-/-- **Over a head, the dual frame vectors are short.** Let `T` be invertible, let the elements of
-`K` have size `1`, let `p` be a head of length `j`, and let `z` and `w_p⁻¹ z` be near at `j`.
-Then for `a < j` the vector `e*_a` has length at most `L ^ (8ϱ + 7)` at `z`. -/
+/-- *Over a head, the dual frame vectors are short.* Let {lean}`T` be invertible, let the elements
+of {lean}`K` have size $`1`, let {lean}`p` be a head of length {lean}`j`, and let {lean}`z` and
+$`w_p^{-1} z` be near at {lean}`j`. Then for $`a < j` the vector $`e^*_a` has length at most
+$`L^{8\varrho + 7}` at {lean}`z`. -/
 theorem IsHead.lengthLeAt_eStar_of_isFloorNear {p : ℕ → Aˣ} (hT : IsUnit T)
     (hK : ∀ y ∈ K, ⟪y⟫ ∈ S.matsOfSize 1) (hp : S.IsHead j p)
     {z : unitaryGroupOf (splitGram ϱ T)} (hz : IsFloorNear K j z)

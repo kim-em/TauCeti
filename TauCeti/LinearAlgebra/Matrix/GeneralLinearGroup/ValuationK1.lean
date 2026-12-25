@@ -8,58 +8,67 @@ module
 public import Mathlib.RingTheory.OrderOfVanishing.Noetherian
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DeterminantK1
 import TauCeti.RingTheory.Length.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The order of vanishing on algebraic `K₁` of a fraction field
+# The order of vanishing on algebraic $`K_1` of a fraction field
 
-Let `A` be a Noetherian domain of Krull dimension at most one with fraction field `K`, for
+Let $`A` be a Noetherian domain of Krull dimension at most one with fraction field $`K`, for
 instance a discrete valuation ring or the local ring of a curve at a closed point. The order of
-vanishing `Ring.ordFrac A : K →*₀ ℤᵐ⁰` of Mathlib is multiplicative, so composing it with the
-determinant `K₁(K) →* Kˣ` gives a homomorphism
+vanishing {name}`Ring.ordFrac` of Mathlib, a homomorphism of monoids with zero from $`K` to
+$`\mathbb{Z} \cup \{0\}` (written multiplicatively), is multiplicative, so composing it with the
+determinant homomorphism from $`K_1(K)` to $`K^\times` gives a homomorphism
 
-  `AlgebraicK1.ordFrac A : K₁(K) →* Multiplicative ℤ`,  `[g] ↦ ord_A (det g)`.
+  {forward}`TauCeti.AlgebraicK1.ordFrac` $`A : K_1(K) \to \mathbb{Z}`,
+  $`[g] \mapsto \operatorname{ord}_A(\det(g))`.
 
-The value on the class of an invertible matrix `g` over `K` is computed by clearing denominators:
-if `s ≠ 0` in `A` and `α` is a matrix over `A` with image `s • g` in `K`, then
+The value on the class of an invertible matrix $`g` over $`K` is computed by clearing denominators:
+if $`s \ne 0` in $`A` and $`\alpha` is a matrix over $`A` with image $`s \cdot g` in $`K`, then
 
-  `ord_A (det g) = length_A (Aⁿ / α Aⁿ) - n · length_A (A / s A)`.
+  $`\operatorname{ord}_A(\det(g)) = \operatorname{length}_A(A^n / \alpha A^n) - n \cdot \operatorname{length}_A(A / s A)`.
 
-In particular the right-hand side does not depend on the choice of `s` and `α`, and an
-integral matrix `α` invertible over `K` has value the length of its cokernel. The sign convention
-makes the cokernel of an injective integral matrix count positively. When `A` is local, this is
-expected to agree with the localization boundary `K₁(K) → K₀` of finite-length `A`-modules,
-measured by length; that comparison is not formalized here.
+In particular the right-hand side does not depend on the choice of $`s` and $`\alpha`, and an
+integral matrix $`\alpha` invertible over $`K` has value the length of its cokernel. The sign
+convention makes the cokernel of an injective integral matrix count positively. When $`A` is local,
+this is expected to agree with the localization boundary $`K_1(K) \to K_0` of finite-length
+$`A`-modules, measured by length; that comparison is not formalized here.
 
-Units of `A` have order zero, so `K₁(A) → K₁(K) → ℤ` is trivial. For a discrete valuation ring
-`O` with fraction field `L` the sequence
+Units of $`A` have order zero, so $`K_1(A) \to K_1(K) \to \mathbb{Z}` is trivial. For a discrete
+valuation ring $`O` with fraction field $`L` the sequence
 
-  `1 → K₁(O) → K₁(L) → ℤ → 0`
+  $`1 \to K_1(O) \to K_1(L) \to \mathbb{Z} \to 0`
 
-is exact: `K₁(O) = Oˣ` and `K₁(L) = Lˣ` through the determinant, the order of vanishing is the
-normalized valuation, its kernel is `Oˣ`, and a uniformizer `π` has value `1`. Injectivity of
-`K₁(O) → K₁(L)` is the semilocal case `TauCeti.AlgebraicK1.map_algebraMap_injective`.
+is exact: $`K_1(O) = O^x` and $`K_1(L) = L^x` through the determinant, the order of vanishing is the
+normalized valuation, its kernel is $`O^x`, and a uniformizer $`\pi` has value $`1`. Injectivity of
+$`K_1(O) \to K_1(L)` is the semilocal case
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.SpecialLinear")}`TauCeti.AlgebraicK1.map_algebraMap_injective`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicK1.ordFrac`: the homomorphism `K₁(K) →* Multiplicative ℤ`, `x ↦ ord_A (det x)`.
+* {forward}`TauCeti.AlgebraicK1.ordFrac`: the homomorphism from $`K_1(K)` to
+  {lean}`Multiplicative ℤ`, $`x \mapsto \operatorname{ord}_A(\det(x))`.
 
 ## Main results
 
-* `TauCeti.AlgebraicK1.coe_ordFrac`: the characterization by the determinant.
-* `TauCeti.AlgebraicK1.ordFrac_mk_of_map_eq_smul`: the denominator-clearing length formula.
-* `TauCeti.AlgebraicK1.ordFrac_mk_of_map_eq`: an integral matrix invertible over `K` has value
-  the length of its cokernel.
-* `TauCeti.AlgebraicK1.ordFrac_map_algebraMap`: classes coming from `K₁(A)` have value `1`.
-* `TauCeti.AlgebraicK1.ordFrac_ofUnits_of_irreducible`, `TauCeti.AlgebraicK1.ordFrac_surjective`,
-  `TauCeti.AlgebraicK1.range_map_algebraMap_eq_ker_ordFrac`: exactness of
-  `1 → K₁(O) → K₁(L) → ℤ → 0` for a discrete valuation ring `O`.
+* {forward}`TauCeti.AlgebraicK1.coe_ordFrac`: the characterization by the determinant.
+* {forward}`TauCeti.AlgebraicK1.ordFrac_mk_of_map_eq_smul`: the denominator-clearing length formula.
+* {forward}`TauCeti.AlgebraicK1.ordFrac_mk_of_map_eq`: an integral matrix invertible over $`K` has
+  value the length of its cokernel.
+* {forward}`TauCeti.AlgebraicK1.ordFrac_map_algebraMap`: classes coming from $`K_1(A)` have value
+  $`1`.
+* {forward}`TauCeti.AlgebraicK1.ordFrac_ofUnits_of_irreducible`,
+  {forward}`TauCeti.AlgebraicK1.ordFrac_surjective`,
+  {forward}`TauCeti.AlgebraicK1.range_map_algebraMap_eq_ker_ordFrac`: exactness of
+  $`1 \to K_1(O) \to K_1(L) \to \mathbb{Z} \to 0` for a discrete valuation ring $`O`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Lemma 3.1, Corollary 3.1.1 and Example 3.1.2 (the
   localization sequence and its boundary for a discrete valuation ring).
-* W. Fulton, *Intersection Theory*, Appendix A.2 (the order of a determinant as a length).
+* W. Fulton, _Intersection Theory_, Appendix A.2 (the order of a determinant as a length).
 -/
 
 public section
@@ -78,36 +87,36 @@ section KrullDimLE
 variable (A : Type*) {K : Type*} [CommRing A] [Nontrivial A] [IsNoetherianRing A]
   [Ring.KrullDimLE 1 A] [Field K] [Algebra A K] [IsFractionRing A K]
 
-/-- The **order of vanishing** on algebraic `K₁` of the fraction field `K` of a Noetherian domain
-`A` of dimension at most one: the order `ord_A (det x)` of the determinant of a class `x`. On the
-class of an integral matrix it is the length of the cokernel
-(`TauCeti.AlgebraicK1.ordFrac_mk_of_map_eq`). -/
+/-- The *order of vanishing* on algebraic $`K_1` of the fraction field {lean}`K` of a Noetherian
+domain {lean}`A` of dimension at most one: the order $`\operatorname{ord}_A(\det x)` of the
+determinant of a class $`x`. On the class of an integral matrix it is the length of the cokernel
+({forward}`TauCeti.AlgebraicK1.ordFrac_mk_of_map_eq`). -/
 def ordFrac : AlgebraicK1 K →* Multiplicative ℤ :=
   (WithZero.unitsWithZeroEquiv.toMonoidHom.comp
     (Units.map (Ring.ordFrac A : K →*₀ ℤᵐ⁰).toMonoidHom)).comp (det K)
 
 variable {A}
 
-/-- The order of vanishing of a class of `K₁(K)` is the order of its determinant. -/
+/-- The order of vanishing of a class of $`K_1(K)` is the order of its determinant. -/
 @[simp]
 theorem coe_ordFrac (x : AlgebraicK1 K) :
     (ordFrac A x : ℤᵐ⁰) = Ring.ordFrac A (det K x : K) := by
   simp [ordFrac]
 
-/-- The order of vanishing of a class equals `z` exactly when the order of its determinant is
-`z`. -/
+/-- The order of vanishing of a class equals {lean}`z` exactly when the order of its determinant is
+{lean}`z`. -/
 theorem ordFrac_eq_iff {x : AlgebraicK1 K} {z : Multiplicative ℤ} :
     ordFrac A x = z ↔ Ring.ordFrac A (det K x : K) = z := by
   rw [← coe_ordFrac, WithZero.coe_inj]
 
-/-- The order of vanishing of the class of an invertible matrix over `K` is the order of its
+/-- The order of vanishing of the class of an invertible matrix over {lean}`K` is the order of its
 determinant. -/
 theorem coe_ordFrac_mk {n : ℕ} (g : GL (Fin n) K) :
     (ordFrac A (mk K n g) : ℤᵐ⁰) = Ring.ordFrac A (g : Matrix (Fin n) (Fin n) K).det := by
   simp [GeneralLinearGroup.val_det_apply]
 
-/-- Classes coming from `K₁(A)` have trivial order of vanishing: their determinants are units of
-`A`. -/
+/-- Classes coming from $`K_1(A)` have trivial order of vanishing: their determinants are units of
+{lean}`A`. -/
 @[simp]
 theorem ordFrac_map_algebraMap (x : AlgebraicK1 A) :
     ordFrac A (map (algebraMap A K) x) = 1 := by
@@ -115,10 +124,11 @@ theorem ordFrac_map_algebraMap (x : AlgebraicK1 A) :
   rw [ordFrac_eq_iff, WithZero.coe_one, det_map]
   exact Ring.ordFrac_of_isUnit (det A x).isUnit
 
-/-- **Clearing denominators.** Let `g` be an invertible matrix over `K`, and let `α` be a matrix
-over `A` whose image in `K` is `s • g` for some nonzero `s : A`. Then the order of vanishing of
-the class of `g` is the length of the cokernel of `α` on `Aⁿ` minus `n` times the length of
-`A ⧸ s A`. In particular this difference depends only on `g`. -/
+/-- *Clearing denominators.* Let {lean}`g` be an invertible matrix over {lean}`K`, and let {lean}`α`
+be a matrix over {lean}`A` whose image in {lean}`K` is $`s \cdot g` for some nonzero $`s : A`. Then
+the order of vanishing of the class of {lean}`g` is the length of the cokernel of {lean}`α` on
+$`A^n` minus {lean}`n` times the length of $`A / s A`. In particular this difference depends only on
+{lean}`g`. -/
 theorem ordFrac_mk_of_map_eq_smul {n : ℕ} (g : GL (Fin n) K) {s : A} (hs : s ≠ 0)
     {α : Matrix (Fin n) (Fin n) A}
     (hα : α.map (algebraMap A K) = algebraMap A K s • (g : Matrix (Fin n) (Fin n) K))
@@ -145,9 +155,9 @@ theorem ordFrac_mk_of_map_eq_smul {n : ℕ} (g : GL (Fin n) K) {s : A} (hs : s �
   simp only [toAdd_ofAdd, toAdd_mul, toAdd_pow, nsmul_eq_mul] at this ⊢
   linarith
 
-/-- An integral matrix `α` whose image `g` in `K` is invertible has order of vanishing the length
-of the cokernel of `α` on `Aⁿ`. With this sign convention the cokernel of an injective integral
-matrix counts positively. -/
+/-- An integral matrix {lean}`α` whose image {lean}`g` in {lean}`K` is invertible has order of
+vanishing the length of the cokernel of {lean}`α` on $`A^n`. With this sign convention the cokernel
+of an injective integral matrix counts positively. -/
 theorem ordFrac_mk_of_map_eq {n : ℕ} (g : GL (Fin n) K) {α : Matrix (Fin n) (Fin n) A}
     (hα : α.map (algebraMap A K) = g) {ℓ : ℕ}
     (hℓ : Module.length A ((Fin n → A) ⧸ LinearMap.range α.mulVecLin) = ℓ) :
@@ -164,15 +174,15 @@ section IsDiscreteValuationRing
 variable {O L : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field L]
   [Algebra O L] [IsFractionRing O L]
 
-/-- A uniformizer `π` of a discrete valuation ring `O`, as a unit of the fraction field, has
-order of vanishing `1`. -/
+/-- A uniformizer {lean}`π` of a discrete valuation ring {lean}`O`, as a unit of the fraction field,
+has order of vanishing $`1`. -/
 theorem ordFrac_ofUnits_of_irreducible {π : O} (hπ : Irreducible π) (u : Lˣ)
     (hu : (u : L) = algebraMap O L π) :
     ordFrac O (ofUnits L u) = Multiplicative.ofAdd 1 := by
   rw [ordFrac_eq_iff, det_ofUnits, hu, Ring.ordFrac_irreducible hπ, WithZero.exp_eq_coe_ofAdd]
 
-/-- The order of vanishing `K₁(L) →* Multiplicative ℤ` of a discrete valuation ring `O` with
-fraction field `L` is surjective. -/
+/-- The order of vanishing from $`K_1(L)` to {lean}`Multiplicative ℤ` of a discrete valuation ring
+{lean}`O` with fraction field {lean}`L` is surjective. -/
 theorem ordFrac_surjective : Function.Surjective (ordFrac O : AlgebraicK1 L →* _) := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible O
   have hπ0 : algebraMap O L π ≠ 0 :=
@@ -182,8 +192,8 @@ theorem ordFrac_surjective : Function.Surjective (ordFrac O : AlgebraicK1 L →*
   refine ⟨ofUnits L (Units.mk0 _ hπ0) ^ z.toAdd, ?_⟩
   simp [h1, ← ofAdd_zsmul]
 
-/-- **Exactness at `K₁(L)`.** For a discrete valuation ring `O` with fraction field `L`, the image
-of `K₁(O) → K₁(L)` is the kernel of the order of vanishing. -/
+/-- *Exactness at $`K_1(L)`.* For a discrete valuation ring {lean}`O` with fraction field {lean}`L`,
+the image of $`K_1(O) \to K_1(L)` is the kernel of the order of vanishing. -/
 theorem range_map_algebraMap_eq_ker_ordFrac :
     (map (algebraMap O L)).range = (ordFrac O : AlgebraicK1 L →* _).ker := by
   refine le_antisymm (fun _ ⟨x, hx⟩ ↦ hx ▸ ordFrac_map_algebraMap x) fun x hx ↦ ?_

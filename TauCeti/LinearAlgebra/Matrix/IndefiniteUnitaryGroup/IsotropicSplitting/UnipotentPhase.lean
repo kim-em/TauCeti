@@ -11,19 +11,23 @@ import TauCeti.Algebra.Star.SelfAdjoint
 import TauCeti.Algebra.Group.AddChar.Star
 import TauCeti.LinearAlgebra.Matrix.Trace.Hermitian
 
+set_option doc.verso true
+
 /-!
 # The Heisenberg phase of a unipotent translate
 
-For a splitting with isotropic frames `k,l` and core `ι`, lift a matrix slice index
-`x` to the map `x kCoord` and translate this map on the right by the unipotent element
-`n(c,b)`. The translated map `y` satisfies `y k = x`, and `y l` is minus `x` times half of
-`j⁻¹ (b + bᴴ) + cᴴ A₀ c`. Let `B` be a hermitian matrix and `ψ` an additive character of the
-ring with `ψ (star a) = ψ a` for all `a`. Then the mixed Heisenberg phase
-`ψ((j/2) tr((y l)ᴴ B (y k)))` equals `ψ(tr(b xᴴ B x)/2)`. In particular the phase depends only on
-the Gram matrix `xᴴ B x` of the index and the central parameter, even when the core displacement
-`c` is nonzero.
+For a splitting with isotropic frames $`k,l` and core $`\iota`, lift a matrix slice index $`x` to
+the map $`x \operatorname{kCoord}` and translate this map on the right by the unipotent element
+$`n(c,b)`. The translated map $`y` satisfies $`y k = x`, and $`y l` is minus $`x` times half of
+$`j^{-1} (b + b^{H}) + c^{H} A_0 c`. Let $`B` be a hermitian matrix and $`\psi` an additive
+character of the ring with $`\psi(\operatorname{star}(a)) = \psi(a)` for all $`a`. Then the mixed
+Heisenberg phase $`\psi\left(\frac{j}{2} \operatorname{tr}\left((y l)^{H} B (y k)\right)\right)`
+equals $`\psi\left(\operatorname{tr}(b x^{H} B x)/2\right)`. In particular the phase depends only on
+the Gram matrix $`x^{H} B x` of the index and the central parameter, even when the core displacement
+$`c` is nonzero.
 
-This is the trace calculation in `New.Space.Splitting.homSlice_radicalElement` in
+This is the trace calculation in the source's lemma on the radical element of the slice homomorphism
+in
 [grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/MixedModel.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
@@ -40,9 +44,11 @@ variable {R : Type*} [CommRing R] [StarRing R]
   (D : IsotropicSplitting A A₀ p) [Invertible (2 : R)]
   {j : Rˣ} (hj : star (j : R) = -j)
 
-/-- Let `B` be hermitian and `ψ` a star-invariant additive character. Evaluating the mixed
-Heisenberg phase `ψ((j/2) tr((y l)ᴴ B (y k)))` on the unipotent translate `y` of a lifted matrix
-index `x` gives the half-trace character `ψ(tr(b xᴴ B x)/2)` of its Gram matrix `xᴴ B x`. -/
+/-- Let {lean}`B` be hermitian and {lean}`ψ` a star-invariant additive character. Evaluating the
+mixed Heisenberg phase
+$`\psi\left(\frac{j}{2} \operatorname{tr}\left((y l)^{H} B (y k)\right)\right)` on the unipotent
+translate $`y` of a lifted matrix index {lean}`x` gives the half-trace character
+$`\psi\left(\operatorname{tr}(b x^{H} B x)/2\right)` of its Gram matrix $`x^{H} B x`. -/
 theorem map_trace_unipotent_slice [Fintype m] {M : Type*} [Monoid M] (ψ : AddChar R M)
     (hψ : ∀ a, ψ (star a) = ψ a) {B : Matrix m m R} (hB : B.IsHermitian)
     (x : Matrix m p R) (c : Matrix n₀ p R) (b : Matrix p p R) :

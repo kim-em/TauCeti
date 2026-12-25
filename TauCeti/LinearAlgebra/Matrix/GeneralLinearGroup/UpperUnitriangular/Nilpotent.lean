@@ -9,51 +9,52 @@ public import Mathlib.GroupTheory.Nilpotent
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
 public import TauCeti.LinearAlgebra.Matrix.Triangular.VanishesBelow
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotence of upper-unitriangular matrix groups
 
-For a ring `R`, filter `U_n(R)` by requiring the entries on the first `r - 1`
-superdiagonals to vanish. Multiplication of matrices supported at least `r` and `s`
-superdiagonals above the diagonal is supported at least `r + s` superdiagonals above it. This
+For a ring $`R`, filter $`U_n(R)` by requiring the entries on the first $`r - 1`
+superdiagonals to vanish. Multiplication of matrices supported at least $`r` and $`s`
+superdiagonals above the diagonal is supported at least $`r + s` superdiagonals above it. This
 gives the central-series estimate
 
-```text
-[U^r, U^s] ⊆ U^(r+s).
-```
+$$`[U^r, U^s] \subseteq U^{r+s}.`
 
-The first term is all of `U_n(R)`, while the `n`-th term is trivial. The `r`-th lower central
-subgroup lies in `U^(r+1)`, so `U_n(R)` has nilpotency class at most `n - 1` (with truncated
-subtraction when `n = 0`), and is therefore solvable, over every ring.
+The first term is all of $`U_n(R)`, while the $`n`-th term is trivial. The $`r`-th lower central
+subgroup lies in $`U^{r+1}`, so $`U_n(R)` has nilpotency class at most $`n - 1` (with truncated
+subtraction when $`n = 0`), and is therefore solvable, over every ring.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`: the subgroup `U^r` whose first
-  `r - 1` superdiagonals vanish, that is, of the `g` with `g - 1` vanishing below the `r`-th
-  superdiagonal in the sense of `Matrix.VanishesBelow`
-  (`TauCeti.UpperUnitriangularGroup.mem_superdiagonalSubgroup_iff_vanishesBelow`), equivalently
-  in the support submodule `Matrix.vanishesBelowSubmodule`
-  (`TauCeti.UpperUnitriangularGroup.mem_superdiagonalSubgroup_iff_sub_one_mem`).
-* `TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup_antitone`: the filtration is
+* {forward}`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`: the subgroup $`U^r` whose first
+  $`r - 1` superdiagonals vanish, that is, of the $`g` with $`g - 1` vanishing below the $`r`-th
+  superdiagonal in the sense of {name}`Matrix.VanishesBelow`
+  ({forward}`TauCeti.UpperUnitriangularGroup.mem_superdiagonalSubgroup_iff_vanishesBelow`),
+  equivalently in the support submodule {name}`Matrix.vanishesBelowSubmodule`
+  ({forward}`TauCeti.UpperUnitriangularGroup.mem_superdiagonalSubgroup_iff_sub_one_mem`).
+* {forward}`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup_antitone`: the filtration is
   decreasing.
-* `TauCeti.UpperUnitriangularGroup.commutator_superdiagonalSubgroup_le`: the central-series
-  estimate `[U^r, U^s] ≤ U^(r+s)`.
-* `TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup_normal`: every `U^r` is normal.
-* `TauCeti.UpperUnitriangularGroup.conj_apply_of_le_add`: conjugation by `Uₙ(R)` does not change
-  the entries of `Q ∈ U^r` up to the `r`-th superdiagonal.
-* `TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup_le_comap_map`: base change preserves
-  every `U^r`.
-* `TauCeti.UpperUnitriangularGroup.lowerCentralSeries_le_superdiagonalSubgroup`: the `r`-th
-  lower central subgroup lies in `U^(r+1)`.
-* `TauCeti.UpperUnitriangularGroup.instIsNilpotent`: upper-unitriangular matrix groups are
+* {forward}`TauCeti.UpperUnitriangularGroup.commutator_superdiagonalSubgroup_le`: the central-series
+  estimate $`[U^r, U^s] \le U^{r+s}`.
+* {forward}`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup_normal`: every $`U^r` is normal.
+* {forward}`TauCeti.UpperUnitriangularGroup.conj_apply_of_le_add`: conjugation by $`U_n(R)` does not
+  change the entries of $`Q \in U^r` up to the $`r`-th superdiagonal.
+* {forward}`TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup_le_comap_map`: base change
+  preserves every $`U^r`.
+* {forward}`TauCeti.UpperUnitriangularGroup.lowerCentralSeries_le_superdiagonalSubgroup`: the
+  $`r`-th lower central subgroup lies in $`U^{r+1}`.
+* {forward}`TauCeti.UpperUnitriangularGroup.instIsNilpotent`: upper-unitriangular matrix groups are
   nilpotent.
-* `TauCeti.UpperUnitriangularGroup.nilpotencyClass_le`: the nilpotency class is at most the
+* {forward}`TauCeti.UpperUnitriangularGroup.nilpotencyClass_le`: the nilpotency class is at most the
   cardinality of the index type minus one.
 
 ## References
 
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 Combined with the upper-unitriangular embedding characterization, this gives the implication
 from unipotence to solvability.
@@ -70,7 +71,7 @@ universe u
 
 variable {R : Type u} [Ring R] {n : ℕ}
 
-/-- For an upper-unitriangular `g`, the matrix `g - 1` vanishes on and below the diagonal. -/
+/-- For an upper-unitriangular {lean}`g`, the matrix $`g - 1` vanishes on and below the diagonal. -/
 theorem vanishesBelow_one_sub_one
     (g : upperUnitriangularGroup (Fin n) R) :
     VanishesBelow 1
@@ -90,8 +91,8 @@ private theorem sub_one_isUpperTriangular
       (((g : Matrix.GeneralLinearGroup (Fin n) R) : Matrix (Fin n) (Fin n) R) - 1) :=
   (isUpperTriangular g).sub Matrix.blockTriangular_one
 
-/-- The subgroup `U^r` of upper-unitriangular matrices whose entries below the `r`-th
-superdiagonal vanish. Thus `U^1 = U_n`, and `U^n = 1` for `n × n` matrices. -/
+/-- The subgroup $`U^r` of upper-unitriangular matrices whose entries below the {lean}`r`-th
+superdiagonal vanish. Thus $`U^1 = U_n`, and $`U^n = 1` for $`n \times n` matrices. -/
 def superdiagonalSubgroup (r : ℕ) : Subgroup (upperUnitriangularGroup (Fin n) R) where
   carrier := {g | VanishesBelow r
     (((g : Matrix.GeneralLinearGroup (Fin n) R) : Matrix (Fin n) (Fin n) R) - 1)}
@@ -133,8 +134,8 @@ def superdiagonalSubgroup (r : ℕ) : Subgroup (upperUnitriangularGroup (Fin n) 
     rw [heq]
     exact hprod.neg
 
-/-- Membership in `U^r` means that the matrix differs from the identity only on the `r`-th and
-higher superdiagonals. -/
+/-- Membership in $`U^r` means that the matrix differs from the identity only on the {lean}`r`-th
+and higher superdiagonals. -/
 @[simp]
 theorem mem_superdiagonalSubgroup_iff (r : ℕ)
     (g : upperUnitriangularGroup (Fin n) R) :
@@ -150,7 +151,7 @@ theorem mem_superdiagonalSubgroup_iff (r : ℕ)
     refine vanishesBelow_iff.2 fun i j hij => ?_
     simpa only [Matrix.sub_apply, sub_eq_zero] using hg i j hij
 
-/-- Membership in `U^r` means that `g - 1` vanishes below the `r`-th superdiagonal. -/
+/-- Membership in $`U^r` means that $`g - 1` vanishes below the {lean}`r`-th superdiagonal. -/
 theorem mem_superdiagonalSubgroup_iff_vanishesBelow (r : ℕ)
     (g : upperUnitriangularGroup (Fin n) R) :
     g ∈ superdiagonalSubgroup (R := R) r ↔
@@ -158,8 +159,8 @@ theorem mem_superdiagonalSubgroup_iff_vanishesBelow (r : ℕ)
         (((g : Matrix.GeneralLinearGroup (Fin n) R) : Matrix (Fin n) (Fin n) R) - 1) :=
   Iff.rfl
 
-/-- Membership in `U^r` means that `g - 1` lies in the support submodule `N_r` of the matrices
-vanishing below the `r`-th superdiagonal. -/
+/-- Membership in $`U^r` means that $`g - 1` lies in the support submodule $`N_r` of the matrices
+vanishing below the {lean}`r`-th superdiagonal. -/
 theorem mem_superdiagonalSubgroup_iff_sub_one_mem (r : ℕ)
     (g : upperUnitriangularGroup (Fin n) R) :
     g ∈ superdiagonalSubgroup (R := R) r ↔
@@ -192,7 +193,7 @@ theorem superdiagonalSubgroup_eq_bot_of_le {r : ℕ} (hnr : n ≤ r) :
   have h := (mem_superdiagonalSubgroup_iff r g).mp hg i j (by omega)
   simpa [Matrix.one_apply, hij.ne] using h
 
-/-- Commutators add filtration degrees: `[U^r, U^s] ≤ U^(r+s)`. -/
+/-- Commutators add filtration degrees: $`[U^r, U^s] \le U^{r+s}`. -/
 theorem commutator_superdiagonalSubgroup_le (r s : ℕ) :
     ⁅superdiagonalSubgroup (R := R) (n := n) r,
         superdiagonalSubgroup (R := R) (n := n) s⁆ ≤
@@ -244,7 +245,7 @@ theorem commutator_superdiagonalSubgroup_le (r s : ℕ) :
       Matrix.GeneralLinearGroup (Fin n) R) : Matrix (Fin n) (Fin n) R)) - 1)
   exact heq.symm ▸ hright
 
-/-- Every term of the superdiagonal filtration is a normal subgroup of `Uₙ(R)`. -/
+/-- Every term of the superdiagonal filtration is a normal subgroup of $`U_n(R)`. -/
 instance superdiagonalSubgroup_normal (r : ℕ) :
     (superdiagonalSubgroup (R := R) (n := n) r).Normal :=
   Subgroup.commutator_top_left_le_iff.mp <| by
@@ -252,8 +253,8 @@ instance superdiagonalSubgroup_normal (r : ℕ) :
     exact (commutator_superdiagonalSubgroup_le 1 r).trans
       (superdiagonalSubgroup_antitone (Nat.le_add_left r 1))
 
-/-- Conjugation by any `g ∈ Uₙ(R)` does not change the entries of `Q ∈ U^r` up to the `r`-th
-superdiagonal: `(g Q g⁻¹)_{ij} = Q_{ij}` whenever `j ≤ i + r`. -/
+/-- Conjugation by any $`g \in U_n(R)` does not change the entries of $`Q \in U^r` up to the
+{lean}`r`-th superdiagonal: $`(g Q g^{-1})_{ij} = Q_{ij}` whenever $`j \le i + r`. -/
 theorem conj_apply_of_le_add (g : upperUnitriangularGroup (Fin n) R) {r : ℕ}
     {Q : upperUnitriangularGroup (Fin n) R} (hQ : Q ∈ superdiagonalSubgroup r) {i j : Fin n}
     (hij : (j : ℕ) ≤ i + r) :
@@ -277,8 +278,8 @@ theorem conj_apply_of_le_add (g : upperUnitriangularGroup (Fin n) R) {r : ℕ}
       simpa only [Nat.add_comm] using hZ.mul (vanishesBelow_one_sub_one g))
   exact sub_eq_zero.1 (hdiff.apply_eq_zero (by omega))
 
-/-- The `r`-th lower central subgroup has zero entries on the first `r` superdiagonals.
-Mathlib numbers the lower central series starting with the whole group at `r = 0`. -/
+/-- The {lean}`r`-th lower central subgroup has zero entries on the first {lean}`r` superdiagonals.
+Mathlib numbers the lower central series starting with the whole group at $`r = 0`. -/
 theorem lowerCentralSeries_le_superdiagonalSubgroup (r : ℕ) :
     (⊤ : Subgroup (upperUnitriangularGroup (Fin n) R)).lowerCentralSeries r ≤
       superdiagonalSubgroup (R := R) (n := n) (r + 1) := by

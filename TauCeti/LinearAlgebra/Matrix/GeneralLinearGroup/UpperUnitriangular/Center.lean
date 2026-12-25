@@ -7,38 +7,41 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Transvection
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of the upper-unitriangular group
 
-Index the rows and columns of `Uₙ₊₁(R)` by `0, …, n`. For every ring `R`, an element of
-`Uₙ₊₁(R)` is central exactly when all its entries strictly above the diagonal vanish, except
-possibly the corner entry `(0, n)`. So the centre is the corner subgroup `{e₀ₙ(t)}`, the term
-`superdiagonalSubgroup n` of the superdiagonal filtration, the last one before the trivial term
-`superdiagonalSubgroup (n + 1)`. Consequently two
-elements of `Uₙ₊₁(R)` have the same image in the quotient by the centre exactly when their
-entries agree off the diagonal and the corner.
+Index the rows and columns of $`U_{n+1}(R)` by $`0, \ldots, n`. For every ring $`R`, an element of
+$`U_{n+1}(R)` is central exactly when all its entries strictly above the diagonal vanish, except
+possibly the corner entry $`(0, n)`. So the centre is the corner subgroup $`\{e_{0n}(t)\}`, the term
+$`\operatorname{superdiagonalSubgroup}(n)` of the superdiagonal filtration, the last one before the
+trivial term $`\operatorname{superdiagonalSubgroup}(n + 1)`. Consequently two elements of
+$`U_{n+1}(R)` have the same image in the quotient by the centre exactly when their entries agree off
+the diagonal and the corner.
 
 This last statement says that the entries away from the corner are well-defined functions on
-`Uₙ₊₁(R) / Z`. It is what identifies homomorphisms into `Uₙ₊₁(R) / Z` with defining systems of
-Massey products (Dwyer's correspondence).
+$`U_{n+1}(R) / Z`. It is what identifies homomorphisms into $`U_{n+1}(R) / Z` with defining systems
+of Massey products (Dwyer's correspondence).
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.mem_center_iff`: an element is central exactly when its
+* {forward}`TauCeti.UpperUnitriangularGroup.mem_center_iff`: an element is central exactly when its
   entries strictly above the diagonal vanish away from the corner.
-* `TauCeti.UpperUnitriangularGroup.center_eq_superdiagonalSubgroup`: the centre is the term
-  `superdiagonalSubgroup n` of the superdiagonal filtration.
-* `TauCeti.UpperUnitriangularGroup.transvection_zero_last_mem_center`: the corner transvections
-  `e₀ₙ(t)` are central.
-* `TauCeti.UpperUnitriangularGroup.mk_eq_mk_iff`: two elements are congruent modulo the centre
-  exactly when their entries above the diagonal agree away from the corner.
-* `TauCeti.UpperUnitriangularGroup.centerQuotientMap`: base change along a ring homomorphism, on
-  the quotients by the centres.
+* {forward}`TauCeti.UpperUnitriangularGroup.center_eq_superdiagonalSubgroup`: the centre is the term
+  $`\operatorname{superdiagonalSubgroup}(n)` of the superdiagonal filtration.
+* {forward}`TauCeti.UpperUnitriangularGroup.transvection_zero_last_mem_center`: the corner
+  transvections $`e_{0n}(t)` are central.
+* {forward}`TauCeti.UpperUnitriangularGroup.mk_eq_mk_iff`: two elements are congruent modulo the
+  centre exactly when their entries above the diagonal agree away from the corner.
+* {forward}`TauCeti.UpperUnitriangularGroup.centerQuotientMap`: base change along a ring
+  homomorphism, on the quotients by the centres.
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, Duke Math. J.
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, Duke Math. J.
   172 (2023), §2.
 -/
 
@@ -54,8 +57,8 @@ namespace UpperUnitriangularGroup
 
 variable {n : ℕ}
 
-/-- The entry strictly above the diagonal at position `(i, j)` of a central element of
-`Uₙ₊₁(R)` vanishes unless `(i, j)` is the corner `(0, n)`. -/
+/-- The entry strictly above the diagonal at position $`(i, j)` of a central element of
+$`U_{n+1}(R)` vanishes unless $`(i, j)` is the corner $`(0, n)`. -/
 private theorem apply_eq_zero_of_mem_center {z : upperUnitriangularGroup (Fin (n + 1)) R}
     (hz : z ∈ Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) {i j : Fin (n + 1)}
     (hij : i < j) (hc : ¬ (i = 0 ∧ j = Fin.last n)) :
@@ -87,13 +90,13 @@ private theorem apply_eq_zero_of_mem_center {z : upperUnitriangularGroup (Fin (n
       mul_single_apply_same, single_mul_apply_of_ne (h := hij.ne), add_zero, add_eq_left]
       using h.symm
 
-/-- The corner matrix unit `t E₀ₙ` vanishes away from the corner. -/
+/-- The corner matrix unit $`t E_{0n}` vanishes away from the corner. -/
 private theorem single_zero_last_apply_of_not {i j : Fin (n + 1)}
     (hc : ¬ (i = 0 ∧ j = Fin.last n)) (t : R) : single 0 (Fin.last n) t i j = 0 :=
   single_apply_of_ne _ _ t _ _ fun h ↦ hc ⟨h.1.symm, h.2.symm⟩
 
-/-- An element of `Uₙ₊₁(R)` is central exactly when its entries strictly above the diagonal
-vanish away from the corner `(0, n)`. -/
+/-- An element of $`U_{n+1}(R)` is central exactly when its entries strictly above the diagonal
+vanish away from the corner $`(0, n)`. -/
 theorem mem_center_iff {z : upperUnitriangularGroup (Fin (n + 1)) R} :
     z ∈ Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) ↔
       ∀ i j : Fin (n + 1), i < j → ¬ (i = 0 ∧ j = Fin.last n) →
@@ -115,9 +118,9 @@ theorem mem_center_iff {z : upperUnitriangularGroup (Fin (n + 1)) R} :
     (isUpperUnitriangular g).single_mul_of_isTop Fin.le_last,
     Matrix.mul_one, Matrix.one_mul]
 
-/-- The centre of `Uₙ₊₁(R)` is the corner subgroup, the term `superdiagonalSubgroup n` of the
-superdiagonal filtration: the matrices whose entries vanish strictly between the diagonal and the
-`n`-th superdiagonal. -/
+/-- The centre of $`U_{n+1}(R)` is the corner subgroup, the term
+$`\operatorname{superdiagonalSubgroup}(n)` of the superdiagonal filtration: the matrices whose
+entries vanish strictly between the diagonal and the {lean}`n`-th superdiagonal. -/
 theorem center_eq_superdiagonalSubgroup :
     Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) = superdiagonalSubgroup n := by
   ext z
@@ -138,13 +141,13 @@ theorem center_eq_superdiagonalSubgroup :
     have : (i : ℕ) < j := hij
     omega
 
-/-- The corner transvection `e₀ₙ(t)` is central in `Uₙ₊₁(R)`. -/
+/-- The corner transvection $`e_{0n}(t)` is central in $`U_{n+1}(R)`. -/
 theorem transvection_zero_last_mem_center (h0 : (0 : Fin (n + 1)) < Fin.last n) (t : R) :
     transvection h0 t ∈ Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) :=
   center_eq_superdiagonalSubgroup (R := R) ▸ transvection_mem_superdiagonalSubgroup h0 (by simp) t
 
-/-- The value of `u (M - 1) v` at a central element `M = 1 + t E₀ₙ` of `Uₙ₊₁(R)`, `n ≥ 1`, is
-`u 0 * t * v n`. -/
+/-- The value of $`u (M - 1) v` at a central element $`M = 1 + t E_{0n}` of $`U_{n+1}(R)`,
+$`n \ge 1`, is $`u(0) \cdot t \cdot v(n)`. -/
 theorem dotProduct_sub_one_mulVec_of_mem_center (hn : 0 < n)
     {M : upperUnitriangularGroup (Fin (n + 1)) R}
     (hM : M ∈ Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (u v : Fin (n + 1) → R) :
@@ -156,17 +159,17 @@ theorem dotProduct_sub_one_mulVec_of_mem_center (hn : 0 < n)
   rw [add_sub_cancel_left, single_mulVec]
   simp [dotProduct, Function.update_apply, mul_assoc]
 
-/-- The indices strictly between `i` and `j` pair with neither `i` nor `j` to form the corner
-`(0, n)`. -/
+/-- The indices strictly between {lean}`i` and {lean}`j` pair with neither {lean}`i` nor {lean}`j`
+to form the corner $`(0, n)`. -/
 theorem not_corner_of_mem_Ioo {i j k : Fin (n + 1)} (hk : k ∈ Finset.Ioo i j) :
     ¬ (i = 0 ∧ k = Fin.last n) ∧ ¬ (k = 0 ∧ j = Fin.last n) := by
   rw [Finset.mem_Ioo] at hk
   exact ⟨fun h ↦ absurd hk.2 (by rw [h.2]; exact not_lt.2 (Fin.le_last j)),
     fun h ↦ absurd hk.1 (by rw [h.1]; exact Fin.not_lt_zero i)⟩
 
-/-- Two elements of `Uₙ₊₁(R)` are congruent modulo the centre exactly when their entries strictly
-above the diagonal agree away from the corner `(0, n)`. Thus these entries are well-defined
-functions on `Uₙ₊₁(R) / Z`. -/
+/-- Two elements of $`U_{n+1}(R)` are congruent modulo the centre exactly when their entries
+strictly above the diagonal agree away from the corner $`(0, n)`. Thus these entries are
+well-defined functions on $`U_{n+1}(R) / Z`. -/
 theorem mk_eq_mk_iff {u v : upperUnitriangularGroup (Fin (n + 1)) R} :
     (QuotientGroup.mk u : upperUnitriangularGroup (Fin (n + 1)) R ⧸
         Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) = QuotientGroup.mk v ↔
@@ -227,8 +230,8 @@ theorem center_le_comap_map (f : R →+* S) :
   rw [center_eq_superdiagonalSubgroup, center_eq_superdiagonalSubgroup]
   exact superdiagonalSubgroup_le_comap_map f n
 
-/-- The homomorphism `Uₙ₊₁(R)/Z → Uₙ₊₁(S)/Z` of the quotients by the centres induced by base change
-along a ring homomorphism `f : R →+* S`. -/
+/-- The homomorphism $`U_{n+1}(R)/Z \to U_{n+1}(S)/Z` of the quotients by the centres induced by
+base change along a ring homomorphism {lean}`f : R →+* S`. -/
 def centerQuotientMap (f : R →+* S) :
     upperUnitriangularGroup (Fin (n + 1)) R ⧸
         Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) →*

@@ -8,25 +8,28 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Hankel
 public import TauCeti.LinearAlgebra.Matrix.Signature
 import TauCeti.LinearAlgebra.Matrix.Antitriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature of the triangular Hankel block of a polynomial
 
-The Hankel matrix `(q_{i+j+1})_{i,j<d}` of a polynomial `q` of degree `d` is the matrix of the
-Bézoutian `(q(X) - q(Y)) / (X - Y)` of `q` and `1`. It is the block that the Euclidean step adds
+The Hankel matrix $`(q_{i+j+1})_{i,j<d}` of a polynomial $`q` of degree $`d` is the matrix of the
+Bézoutian $`(q(X) - q(Y)) / (X - Y)` of $`q` and $`1`. It is the block that the Euclidean step adds
 to a Bézout matrix. Its entries below the antidiagonal vanish and its antidiagonal entries are all
-the leading coefficient of `q`, so by the inertia of antitriangular matrices
-(`Matrix.signature_of_antitriangular`) its signature is `sign (lc q)` for odd `d` and `0` for even
-`d`.
+the leading coefficient of $`q`, so by the inertia of antitriangular matrices
+({name}`Matrix.signature_of_antitriangular`) its signature is
+$`\operatorname{sign}(\operatorname{lc}(q))` for odd $`d` and $`0` for even $`d`.
 
 ## Main results
 
-* `Polynomial.signature_hankelMatrix_coeff_succ`: the signature of the Hankel matrix
-  `(q_{i+j+1})_{i,j<deg q}` of a polynomial `q`.
+* {forward}`Polynomial.signature_hankelMatrix_coeff_succ`: the signature of the Hankel matrix
+  $`(q_{i+j+1})_{i,j<\deg q}` of a polynomial $`q`.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer
   (2006), Lemma 9.5.
 -/
 
@@ -38,9 +41,9 @@ namespace Polynomial
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- **The signature of the Hankel matrix of a polynomial.** For `q` of degree `d`, the Hankel
-matrix `(q_{i+j+1})_{i,j<d}`, the matrix of `(q(X) - q(Y)) / (X - Y)`, has signature
-`sign (lc q)` when `d` is odd and `0` when `d` is even. -/
+/-- *The signature of the Hankel matrix of a polynomial.* For {lean}`q` of degree $`d`, the Hankel
+matrix $`(q_{i+j+1})_{i,j<d}`, the matrix of $`(q(X) - q(Y)) / (X - Y)`, has signature
+$`\operatorname{sign}(\operatorname{lc}(q))` when $`d` is odd and $`0` when $`d` is even. -/
 @[simp]
 theorem signature_hankelMatrix_coeff_succ (q : 𝕜[X]) :
     (hankelMatrix (fun k ↦ q.coeff (k + 1)) q.natDegree).signature =

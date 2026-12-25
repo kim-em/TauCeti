@@ -10,42 +10,53 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of multivariate rank-one matrix pencils
 
-For a base matrix `D : Matrix n n R` and families of column and row vectors `u v : ι → n → R` over
-a commutative ring `R`, the multivariate rank-one pencil
-`Matrix.rankOnePencil D u v` is
-`X none • 1 + D.map C + ∑ t, X (some t) • (vecMulVec (u t) (v t)).map C`,
-with entries in `MvPolynomial (Option ι) R`.
+For a base matrix $`D \in \operatorname{Matrix}(n, n, R)` and families of column and row vectors
+$`u v : \iota \to n \to R` over a commutative ring $`R`, the multivariate rank-one pencil
+{forward}`Matrix.rankOnePencil` applied to $`D`, $`u` and $`v` is
+$`X(\operatorname{none}) \cdot 1 + \operatorname{map}(D, C) + \sum_t X(\operatorname{some}(t)) \cdot \operatorname{map}(\operatorname{vecMulVec}(u(t), v(t)), C)`,
+with entries in $`\operatorname{MvPolynomial}(\operatorname{Option}(\iota), R)`.
 
-Viewed as a univariate polynomial in `X none` via `MvPolynomial.optionEquivLeft`, its determinant
-is the characteristic polynomial of `-(D.map C + ∑ t, X t • (vecMulVec (u t) (v t)).map C)`; in
-particular it is monic in `X none`, and specializing the remaining variables to `z : ι → R` yields
-the characteristic polynomial of `-(D + ∑ t, z t • vecMulVec (u t) (v t))`. Because each variable
-`X (some t)` multiplies a rank-one matrix, the adjugate matrix determinant lemma shows that the
-determinant is multiaffine: it has partial degree at most `1` in every `X (some t)`.
+Viewed as a univariate polynomial in $`X(\operatorname{none})` via
+{name}`MvPolynomial.optionEquivLeft`, its determinant is the characteristic polynomial of
+$`-\left(\operatorname{map}(D, C) + \sum_t X(t) \cdot \operatorname{map}(\operatorname{vecMulVec}(u(t), v(t)), C)\right)`;
+in particular it is monic in $`X(\operatorname{none})`, and specializing the remaining variables to
+$`z : \iota \to R` yields the characteristic polynomial of
+$`-\left(D + \sum_t z(t) \cdot \operatorname{vecMulVec}(u(t), v(t))\right)`. Because each variable
+$`X(\operatorname{some}(t))` multiplies a rank-one matrix, the adjugate matrix determinant lemma
+shows that the determinant is multiaffine: it has partial degree at most $`1` in every
+$`X(\operatorname{some}(t))`.
 
 ## Main definitions
 
-* `Matrix.rankOnePencil`: the multivariate matrix pencil
-  `X none • 1 + D.map C + ∑ t, X (some t) • (vecMulVec (u t) (v t)).map C`.
+* {forward}`Matrix.rankOnePencil`: the multivariate matrix pencil
+  $`X(\operatorname{none}) \cdot 1 + \operatorname{map}(D, C) + \sum_t X(\operatorname{some}(t)) \cdot \operatorname{map}(\operatorname{vecMulVec}(u(t), v(t)), C)`.
 
 ## Main results
 
-* `Matrix.rankOnePencil_eq`, `Matrix.rankOnePencil_apply`: definitional and entrywise formulas for
-  `Matrix.rankOnePencil`.
-* `Matrix.optionEquivLeft_det_rankOnePencil`: under `MvPolynomial.optionEquivLeft`, the determinant
-  of `rankOnePencil D u v` is the characteristic polynomial of
-  `-(D.map C + ∑ t, X t • (vecMulVec (u t) (v t)).map C)`.
-* `Matrix.monic_optionEquivLeft_det_rankOnePencil`: the determinant of `rankOnePencil D u v` is
-  monic in `X none`.
-* `Matrix.map_eval_optionEquivLeft_det_rankOnePencil`: specializing the `some` variables of
-  `optionEquivLeft R ι (rankOnePencil D u v).det` at `z : ι → R` yields
-  `(-(D + ∑ t, z t • vecMulVec (u t) (v t))).charpoly`.
-* `Matrix.degreeOf_det_rankOnePencil_le_one`: the determinant of `rankOnePencil D u v` has partial
-  degree at most `1` in each `X (some t₀)`.
+* {forward}`Matrix.rankOnePencil_eq`, {forward}`Matrix.rankOnePencil_apply`: definitional and
+  entrywise formulas for {forward}`Matrix.rankOnePencil`.
+* {forward}`Matrix.optionEquivLeft_det_rankOnePencil`: under {name}`MvPolynomial.optionEquivLeft`,
+  the determinant of {forward}`Matrix.rankOnePencil` applied to $`D`, $`u` and $`v` is the
+  characteristic polynomial of
+  $`-\left(\operatorname{map}(D, C) + \sum_t X(t) \cdot \operatorname{map}(\operatorname{vecMulVec}(u(t), v(t)), C)\right)`.
+* {forward}`Matrix.monic_optionEquivLeft_det_rankOnePencil`: the determinant of
+  {forward}`Matrix.rankOnePencil` applied to $`D`, $`u` and $`v` is monic in
+  $`X(\operatorname{none})`.
+* {forward}`Matrix.map_eval_optionEquivLeft_det_rankOnePencil`: specializing the {name}`some`
+  variables of
+  $`\operatorname{optionEquivLeft}(R, \iota, \det(\operatorname{rankOnePencil}(D, u, v)))` at
+  $`z : \iota \to R` yields
+  $`\operatorname{charpoly}\left(-\left(D + \sum_t z(t) \cdot \operatorname{vecMulVec}(u(t), v(t))\right)\right)`.
+* {forward}`Matrix.degreeOf_det_rankOnePencil_le_one`: the determinant of
+  {forward}`Matrix.rankOnePencil` applied to $`D`, $`u` and $`v` has partial degree at most $`1` in
+  each $`X(\operatorname{some}(t_0))`.
 -/
 
 public section
@@ -59,13 +70,14 @@ section CommSemiring
 variable {R n ι : Type*} [CommSemiring R] [DecidableEq n] [Fintype ι]
 
 /-- The multivariate rank-one matrix pencil
-`X none • 1 + D.map C + ∑ t, X (some t) • (vecMulVec (u t) (v t)).map C`. -/
+$`X(\operatorname{none}) \cdot 1 + \operatorname{map}(D, C) + \sum_t X(\operatorname{some}(t)) \cdot \operatorname{map}(\operatorname{vecMulVec}(u(t), v(t)), C)`.
+-/
 noncomputable def rankOnePencil (D : Matrix n n R) (u v : ι → n → R) :
     Matrix n n (MvPolynomial (Option ι) R) :=
   (X none : MvPolynomial (Option ι) R) • 1 + D.map C +
     ∑ t, (X (some t) : MvPolynomial (Option ι) R) • (vecMulVec (u t) (v t)).map C
 
-/-- Definitional expansion of `Matrix.rankOnePencil`. -/
+/-- Definitional expansion of {name}`Matrix.rankOnePencil`. -/
 theorem rankOnePencil_eq (D : Matrix n n R) (u v : ι → n → R) :
     rankOnePencil D u v =
       (X none : MvPolynomial (Option ι) R) • 1 + D.map C +
@@ -86,9 +98,11 @@ section CommRing
 
 variable {R n ι : Type*} [CommRing R] [Fintype n] [DecidableEq n] [Fintype ι]
 
-/-- Viewed as a univariate polynomial in `X none` via `MvPolynomial.optionEquivLeft`, the
-determinant of `rankOnePencil D u v` is the characteristic polynomial of
-`-(D.map C + ∑ t, X t • (vecMulVec (u t) (v t)).map C)`. -/
+/-- Viewed as a univariate polynomial in $`X(\operatorname{none})` via
+{name}`MvPolynomial.optionEquivLeft`, the determinant of {lean}`rankOnePencil D u v` is the
+characteristic polynomial of
+$`-\left(\operatorname{map}(D, C) + \sum_t X(t) \cdot \operatorname{map}(\operatorname{vecMulVec}(u(t), v(t)), C)\right)`.
+-/
 theorem optionEquivLeft_det_rankOnePencil (D : Matrix n n R) (u v : ι → n → R) :
     optionEquivLeft R ι (rankOnePencil D u v).det =
       (-(D.map C + ∑ t, (X t : MvPolynomial ι R) • (vecMulVec (u t) (v t)).map C)).charpoly := by
@@ -102,15 +116,16 @@ theorem optionEquivLeft_det_rankOnePencil (D : Matrix n n R) (u v : ι → n →
     optionEquivLeft_X_none, optionEquivLeft_X_some, optionEquivLeft_C]
   split_ifs <;> simp [sub_eq_add_neg, add_assoc]
 
-/-- The determinant of `rankOnePencil D u v` is monic in `X none` under
-`MvPolynomial.optionEquivLeft`. -/
+/-- The determinant of {lean}`rankOnePencil D u v` is monic in $`X(\operatorname{none})` under
+{name}`MvPolynomial.optionEquivLeft`. -/
 theorem monic_optionEquivLeft_det_rankOnePencil (D : Matrix n n R) (u v : ι → n → R) :
     (optionEquivLeft R ι (rankOnePencil D u v).det).Monic := by
   rw [optionEquivLeft_det_rankOnePencil]
   exact Matrix.charpoly_monic _
 
-/-- Specializing the coefficients of `optionEquivLeft R ι (rankOnePencil D u v).det` at `z : ι → R`
-yields the characteristic polynomial of `-(D + ∑ t, z t • vecMulVec (u t) (v t))`. -/
+/-- Specializing the coefficients of {lean}`optionEquivLeft R ι (rankOnePencil D u v).det` at
+$`z : \iota \to R` yields the characteristic polynomial of
+{lean}`-(D + ∑ t, z t • vecMulVec (u t) (v t))`. -/
 theorem map_eval_optionEquivLeft_det_rankOnePencil (D : Matrix n n R) (u v : ι → n → R)
     (z : ι → R) :
     (optionEquivLeft R ι (rankOnePencil D u v).det).map (eval z) =
@@ -120,8 +135,8 @@ theorem map_eval_optionEquivLeft_det_rankOnePencil (D : Matrix n n R) (u v : ι 
   ext i j
   simp [Matrix.sum_apply, vecMulVec_apply]
 
-/-- The determinant of `rankOnePencil D u v` is multiaffine: its partial degree in each variable
-`X (some t₀)` is at most `1`. -/
+/-- The determinant of {lean}`rankOnePencil D u v` is multiaffine: its partial degree in each
+variable $`X(\operatorname{some}(t_0))` is at most $`1`. -/
 theorem degreeOf_det_rankOnePencil_le_one (D : Matrix n n R) (u v : ι → n → R) (t₀ : ι) :
     (rankOnePencil D u v).det.degreeOf (some t₀) ≤ 1 := by
   classical

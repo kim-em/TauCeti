@@ -39,8 +39,8 @@ set of pairs.
   by their entries strictly above the diagonal.
 * {forward}`TauCeti.UpperUnitriangularGroup.mul_apply_of_lt`: the entries strictly above the
   diagonal of a product.
-* {forward}`TauCeti.UpperUnitriangularGroup.mul_apply_of_covBy`: for a covering pair `i ⋖ j`, the
-  $`(i, j)` entry of a product is the sum of the entries of the factors;
+* {forward}`TauCeti.UpperUnitriangularGroup.mul_apply_of_covBy`: for a covering pair
+  $`i \lessdot j`, the $`(i, j)` entry of a product is the sum of the entries of the factors;
   {forward}`TauCeti.UpperUnitriangularGroup.inv_apply_of_covBy` is the corresponding inverse entry.
 * {forward}`TauCeti.UpperUnitriangularGroup.map`: base change along a ring homomorphism.
 * {forward}`OrderIso.reindexUpperUnitriangularGroup`: order-preserving reindexing as a group
@@ -52,8 +52,9 @@ set of pairs.
 * {forward}`TauCeti.upperUnitriangularGroupEquivFun`: $`U_n(R)` in bijection with the functions on
   the pairs $`i < j`, through {forward}`TauCeti.upperUnitriangularEntries` and
   {forward}`TauCeti.upperUnitriangularOfEntries`.
-* {forward}`TauCeti.exists_mem_upperUnitriangularGroup_mul_row_bot_eq_zero`: clearing the `⊥`-row of
-  $`u \cdot g` off `(⊥, ⊥)` by some $`u \in U_n(R)` when $`g^{-1} \bot \bot` is a unit.
+* {forward}`TauCeti.exists_mem_upperUnitriangularGroup_mul_row_bot_eq_zero`: clearing the
+  $`\bot`-row of $`u \cdot g` off $`(\bot, \bot)` by some $`u \in U_n(R)` when $`g^{-1} \bot \bot`
+  is a unit.
 
 ## References
 
@@ -212,7 +213,7 @@ theorem coe_inv_mul_coe (g : upperUnitriangularGroup m R) :
 
 /-- An entry strictly above the diagonal of a product in $`U_n(R)` is the sum of the two entries and
 of the products through the intermediate indices:
-`(g * h) i j = g i j + h i j + ∑_{i < k < j} g i k * h k j`. -/
+$`(g h)(i, j) = g(i, j) + h(i, j) + \sum_{i < k < j} g(i, k) \, h(k, j)`. -/
 theorem mul_apply_of_lt [LocallyFiniteOrder m] (g h : upperUnitriangularGroup m R) {i j : m}
     (hij : i < j) :
     (((g * h : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) i j =
@@ -429,8 +430,8 @@ theorem upperUnitriangularGroupEquivFun_symm_apply (f : {p : ι × ι // p.1 < p
     (upperUnitriangularGroupEquivFun ι R).symm f = upperUnitriangularOfEntries f := (rfl)
 
 /-- The entries above the diagonal of an upper-unitriangular matrix, read off the matrix. This is
-deliberately not a {tactic}`simp` lemma: on `upperUnitriangularOfEntries f`, {tactic}`simp`
-evaluates {name}`upperUnitriangularEntries` with
+deliberately not a {tactic}`simp` lemma: on {name}`upperUnitriangularOfEntries` of a function $`f`,
+{tactic}`simp` evaluates {name}`upperUnitriangularEntries` with
 {forward}`upperUnitriangularEntries_upperUnitriangularOfEntries`. -/
 theorem upperUnitriangularEntries_apply (g : upperUnitriangularGroup ι R)
     (p : {p : ι × ι // p.1 < p.2}) :
@@ -524,13 +525,13 @@ end OrderIso
 
 namespace TauCeti
 
-/-- *Clearing the `⊥`-row by an upper-unitriangular matrix.* Over a commutative ring {lean}`R`, if
-{lean}`g : GL m R` has a unit `(⊥, ⊥)`-entry in $`g^{-1}`, then there exists
-$`u \in \operatorname{upperUnitriangularGroup}(m, R)` such that the `⊥`-row of $`u \cdot g` vanishes
-off `(⊥, ⊥)`.
+/-- *Clearing the $`\bot`-row by an upper-unitriangular matrix.* Over a commutative ring {lean}`R`,
+if {lean}`g : GL m R` has a unit $`(\bot, \bot)`-entry in $`g^{-1}`, then there exists
+$`u \in \operatorname{upperUnitriangularGroup}(m, R)` such that the $`\bot`-row of $`u \cdot g`
+vanishes off $`(\bot, \bot)`.
 
-Adapted from `New.Patching.exists_clear_first_row` in
-`src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of grh-lean
+Adapted from the source's lemma clearing the first row (New.Patching namespace) in
+the file src/Lib/LocalGL/Iwahori/SphericalExponents.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC). -/
 theorem exists_mem_upperUnitriangularGroup_mul_row_bot_eq_zero {m R : Type*}
     [Fintype m] [LinearOrder m] [OrderBot m] [CommRing R] {g : GL m R}

@@ -14,45 +14,49 @@ public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import Mathlib.Basic.Real.Basic
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.Basic
 public import TauCeti.LinearAlgebra.Matrix.PathWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Max-plus matrix powers are heaviest walks
 
-A square matrix `A` with entries in `WithBot R` is the weighted digraph with an arc `i → j` of
-weight `A i j` for every finite entry. A walk of length `k` is a word `w : Fin (k + 1) → n`, of
-weight `A.walkWeight w = ∑ t, A (w t) (w (t + 1))`; it is `⊥` exactly when the walk uses an
-entry `⊥`. The entry `(i, j)` of the `k`-th max-plus power `mpPow A k` is the largest weight of a
-walk of length `k` from `i` to `j`, and `⊥` when there is no walk of finite weight
-(`Matrix.mpPow_apply`).
+A square matrix $`A` with entries in {forward_lean}`WithBot R` is the weighted digraph with an arc
+$`i \to j` of weight $`A(i, j)` for every finite entry. A walk of length $`k` is a word
+$`w : \operatorname{Fin}(k + 1) \to n`, of weight
+$`\operatorname{walkWeight}(A, w) = \sum_t A(w(t), w(t + 1))`; it is $`\bot` exactly when the walk
+uses an entry $`\bot`. The entry $`(i, j)` of the $`k`-th max-plus power
+$`\operatorname{mpPow}(A, k)` is the largest weight of a walk of length $`k` from $`i` to $`j`, and
+$`\bot` when there is no walk of finite weight ({forward}`Matrix.mpPow_apply`).
 
 The path comparison lemmas connect max-plus powers to additive weights on an arbitrary quiver
 whose arrows include all finite matrix entries.
 
-Consequently `mpPow A k` is finite exactly at the positive entries of the ordinary `k`-th power of
-the real `0/1` pattern matrix `Matrix.mpPattern A` (`1` at the finite entries of `A` and `0` at the
-entries `⊥`). This is how Mathlib's irreducibility and primitivity of nonnegative real matrices
-apply to max-plus matrices.
+Consequently $`\operatorname{mpPow}(A, k)` is finite exactly at the positive entries of the ordinary
+$`k`-th power of the real $`0/1` pattern matrix {forward}`Matrix.mpPattern` applied to $`A` ($`1` at
+the finite entries of $`A` and $`0` at the entries $`\bot`). This is how Mathlib's irreducibility
+and primitivity of nonnegative real matrices apply to max-plus matrices.
 
 ## Main definitions
 
-* `Matrix.mpPattern A`: the real `0/1` matrix of the finite entries of `A`.
+* {forward}`Matrix.mpPattern` applied to $`A`: the real $`0/1` matrix of the finite entries of $`A`.
 
 ## Main results
 
-* `Matrix.mpPow_apply`: `mpPow A k i j` is the supremum of `A.walkWeight w` over the walks `w`
-  of length `k` from `i` to `j`.
-* `Matrix.mpPow_ne_bot_iff_exists_walk`: `mpPow A k i j` is finite if and only if some walk of
-  length `k` from `i` to `j` uses only finite entries of `A`.
-* `Matrix.mpPow_ne_bot_iff_pow_mpPattern_pos`: `mpPow A k i j` is finite if and only if
-  `0 < (mpPattern A ^ k) i j`.
-* `Matrix.isIrreducible_mpPattern_iff`: `mpPattern A` is irreducible if and only if every index
-  reaches every index by a walk of positive length along finite entries.
+* {forward}`Matrix.mpPow_apply`: $`\operatorname{mpPow}(A, k, i, j)` is the supremum of
+  $`\operatorname{walkWeight}(A, w)` over the walks $`w` of length $`k` from $`i` to $`j`.
+* {forward}`Matrix.mpPow_ne_bot_iff_exists_walk`: $`\operatorname{mpPow}(A, k, i, j)` is finite if
+  and only if some walk of length $`k` from $`i` to $`j` uses only finite entries of $`A`.
+* {forward}`Matrix.mpPow_ne_bot_iff_pow_mpPattern_pos`: $`\operatorname{mpPow}(A, k, i, j)` is
+  finite if and only if $`0 < (\operatorname{mpPattern}(A)^k)(i, j)`.
+* {forward}`Matrix.isIrreducible_mpPattern_iff`: $`\operatorname{mpPattern}(A)` is irreducible if
+  and only if every index reaches every index by a walk of positive length along finite entries.
 
 ## References
 
 * F. Baccelli, G. Cohen, G. J. Olsder and J.-P. Quadrat, *Synchronization and Linearity: An
   Algebra for Discrete Event Systems*, Wiley, 1992, §2.3.1–2.3.2 (where the arc of the entry
-  `A i j` is drawn from `j` to `i`).
+  $`A(i, j)` is drawn from $`j` to $`i`).
 -/
 
 public section
@@ -75,8 +79,8 @@ theorem walkWeight_ne_bot_iff (A : Matrix n n (WithBot R)) {k : ℕ} (w : Fin (k
 
 variable [IsOrderedAddMonoid R]
 
-/-- The entry `(i, j)` of the `k`-th max-plus power is the largest weight of a walk of length `k`
-from `i` to `j`, the supremum of the empty family being `⊥`. -/
+/-- The entry $`(i, j)` of the {lean}`k`-th max-plus power is the largest weight of a walk of length
+{lean}`k` from {lean}`i` to {lean}`j`, the supremum of the empty family being $`\bot`. -/
 theorem mpPow_apply (A : Matrix n n (WithBot R)) (k : ℕ) (i j : n) :
     mpPow A k i j =
       (univ.filter fun w : Fin (k + 1) → n ↦ w 0 = i ∧ w (Fin.last k) = j).sup A.walkWeight := by
@@ -106,15 +110,15 @@ theorem mpPow_apply (A : Matrix n n (WithBot R)) (k : ℕ) (i j : n) :
       · simpa [Fin.init] using hw.2.1
       · rw [← hw.2.2, ← walkWeight_snoc, Fin.snoc_init_self]
 
-/-- The entry `(i, j)` of the `k`-th max-plus power is finite if and only if some walk of length
-`k` from `i` to `j` uses only finite entries. -/
+/-- The entry $`(i, j)` of the {lean}`k`-th max-plus power is finite if and only if some walk of
+length {lean}`k` from {lean}`i` to {lean}`j` uses only finite entries. -/
 theorem mpPow_ne_bot_iff_exists_walk (A : Matrix n n (WithBot R)) (k : ℕ) (i j : n) :
     mpPow A k i j ≠ ⊥ ↔ ∃ w : Fin (k + 1) → n, w 0 = i ∧ w (Fin.last k) = j ∧
       ∀ t : Fin k, A (w t.castSucc) (w t.succ) ≠ ⊥ := by
   simp [mpPow_apply, Finset.sup_eq_bot_iff, ← walkWeight_ne_bot_iff]
 
 /-- Each entry of a positive max-plus power is attained by a walk of that length, including
-when its weight is `⊥`. -/
+when its weight is $`\bot`. -/
 theorem exists_walkWeight_eq_mpPow_succ (A : Matrix n n (WithBot R)) (k : ℕ) (i j : n) :
     ∃ w : Fin (k + 2) → n, w 0 = i ∧ w (Fin.last (k + 1)) = j ∧
       A.walkWeight w = A.mpPow (k + 1) i j := by
@@ -190,9 +194,9 @@ section Pattern
 
 variable [LinearOrder R]
 
-/-- The real `0/1` pattern of a max-plus matrix: `1` at the finite entries of `A` and `0` at the
-entries `⊥`. Its ordinary powers record which entries of the max-plus powers of `A` are finite
-(`Matrix.mpPow_ne_bot_iff_pow_mpPattern_pos`). -/
+/-- The real $`0/1` pattern of a max-plus matrix: $`1` at the finite entries of {lean}`A` and $`0`
+at the entries $`\bot`. Its ordinary powers record which entries of the max-plus powers of {lean}`A`
+are finite ({forward}`Matrix.mpPow_ne_bot_iff_pow_mpPattern_pos`). -/
 def mpPattern (A : Matrix n n (WithBot R)) : Matrix n n ℝ :=
   of fun i j ↦ if A i j = ⊥ then 0 else 1
 
@@ -221,9 +225,9 @@ theorem mpPattern_apply_pos_iff (A : Matrix n n (WithBot R)) (i j : n) :
 
 variable [Fintype n] [DecidableEq n] [Add R] [Zero R]
 
-/-- The entry `(i, j)` of the `k`-th max-plus power is finite if and only if the entry `(i, j)` of
-the `k`-th power of the pattern matrix is positive: both say that some walk of length `k` from `i`
-to `j` uses only finite entries. -/
+/-- The entry $`(i, j)` of the {lean}`k`-th max-plus power is finite if and only if the entry
+$`(i, j)` of the {lean}`k`-th power of the pattern matrix is positive: both say that some walk of
+length {lean}`k` from {lean}`i` to {lean}`j` uses only finite entries. -/
 theorem mpPow_ne_bot_iff_pow_mpPattern_pos (A : Matrix n n (WithBot R)) (k : ℕ) (i j : n) :
     mpPow A k i j ≠ ⊥ ↔ 0 < (mpPattern A ^ k) i j := by
   induction k generalizing j with

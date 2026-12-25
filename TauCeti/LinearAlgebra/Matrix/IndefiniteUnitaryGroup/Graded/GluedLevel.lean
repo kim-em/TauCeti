@@ -8,28 +8,41 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.OddGluedBasis
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of unitary matrices in the odd glued basis
 
-Let `H` be a matrix on `X ⊕ Unit` whose last column, last row and last diagonal defect are
-divisible by `star p`, `p` and `p * star p`: `H (inl i) (inr ()) = star p * c i`,
-`H (inr ()) (inl j) = p * t j` and `H (inr ()) (inr ()) - 1 = p * star p * w`. Its extension by
-the identity on the string then has an integral matrix in the odd glued basis, whenever `f` sends
-`p` to the level factor `π` and `star p` to `star π`
-(`TauCeti.oddGluedBasis_mul_map_oddGluedExtension`). That matrix has the middle block
-`oddGluedExtension H p c t w` and an identity block on each side of it. In any reduction where
-`p * star p` becomes a unit, the middle block is congruent to the identity whenever `H` is
-(`TauCeti.oddGluedExtension_map_eq_one`). The middle block has the determinant of `H`
-(`TauCeti.det_oddGluedExtension`), so for unitary `H` whose last row is congruent to that of `1`
-modulo `p`, with `p` coprime to `star p`, the integral matrix lies in `GL` over the coefficient
-ring (`TauCeti.exists_oddGluedBasis_mul_map_eq`): the extension stabilises the glued lattice.
+Let $`H` be a matrix on {forward_lean}`X ⊕ Unit` whose last column, last row and last diagonal
+defect are divisible by $`\operatorname{star}(p)`, $`p` and $`p \cdot \operatorname{star}(p)`:
+$`H(\operatorname{inl}(i), \operatorname{inr}(())) = \operatorname{star}(p) \cdot c(i)`,
+$`H(\operatorname{inr}(()), \operatorname{inl}(j)) = p \cdot t(j)` and
+$`H(\operatorname{inr}(()), \operatorname{inr}(())) - 1 = p \cdot \operatorname{star}(p) \cdot w`.
+Its extension by the identity on the string then has an integral matrix in the odd glued basis,
+whenever $`f` sends $`p` to the level factor $`\pi` and $`\operatorname{star}(p)` to
+$`\operatorname{star}(\pi)` ({forward}`TauCeti.oddGluedBasis_mul_map_oddGluedExtension`). That
+matrix has the middle block {forward_lean (ns := TauCeti)}`oddGluedExtension H p c t w` and an
+identity block on each side of it.
+In any reduction where $`p \cdot \operatorname{star}(p)` becomes a unit, the middle block is
+congruent to the identity whenever $`H` is ({forward}`TauCeti.oddGluedExtension_map_eq_one`). The
+middle block has the determinant of $`H` ({forward}`TauCeti.det_oddGluedExtension`), so for unitary
+$`H` whose last row is congruent to that of $`1` modulo $`p`, with $`p` coprime to
+$`\operatorname{star}(p)`, the integral matrix lies in $`\operatorname{GL}` over the coefficient
+ring ({forward}`TauCeti.exists_oddGluedBasis_mul_map_eq`): the extension stabilises the glued
+lattice.
 
-The construction follows the divided-entry argument behind `New.Grading.inclXFin_mem_stdLevel` in
-`grh/src/New/UpperBound/Seesaw/GluedLevel.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), as adapted in TauCetiProject/TauCeti#48928 by sqrt-of-2. The divided entries are
-the coordinates of `H` on the overlattice spanned by the glued vector.
+The construction follows the divided-entry argument behind
+[New.Grading.inclXFin_mem_stdLevel][GluedLevel-99] in
+[grh/src/New/UpperBound/Seesaw/GluedLevel.lean][GluedLevel] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), as adapted in TauCetiProject/TauCeti#48928 by sqrt-of-2. The divided
+entries are the coordinates of $`H` on the overlattice spanned by the glued vector.
+
+[GluedLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/GluedLevel.lean
+[GluedLevel-99]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/GluedLevel.lean#L99
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,10 +53,10 @@ namespace TauCeti
 
 variable {X O R : Type*} [Fintype X] [DecidableEq X] [CommRing O] [StarRing O]
 
-/-- The middle block, on `X ⊕ Fin 2`, of the extension of `H` in the odd glued basis. Here `c`
-and `t` are the last column and row of `H` divided by `star p` and `p`, and `w` is its last
-diagonal defect divided by `p * star p`. Slot `0` is the middle string vector and slot `1` the
-glued vector. -/
+/-- The middle block, on {lean}`X ⊕ Fin 2`, of the extension of {lean}`H` in the odd glued basis.
+Here {lean}`c` and {lean}`t` are the last column and row of {lean}`H` divided by {lean}`star p` and
+{lean}`p`, and {lean}`w` is its last diagonal defect divided by {lean}`p * star p`. Slot $`0` is the
+middle string vector and slot $`1` the glued vector. -/
 def oddGluedExtension (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) (p : O) (c t : X → O) (w : O) :
     Matrix (X ⊕ Fin 2) (X ⊕ Fin 2) O :=
   fromBlocks (of fun i j : X ↦ H (.inl i) (.inl j))
@@ -52,7 +65,7 @@ def oddGluedExtension (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) (p : O) (c t : X 
     !![1, -w; 0, H (.inr ()) (.inr ())]
 
 omit [Fintype X] [DecidableEq X] in
-/-- The block form of `oddGluedExtension`, for use without unfolding the definition. -/
+/-- The block form of {name}`oddGluedExtension`, for use without unfolding the definition. -/
 theorem oddGluedExtension_def (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) (p : O) (c t : X → O)
     (w : O) :
     oddGluedExtension H p c t w =
@@ -62,8 +75,8 @@ theorem oddGluedExtension_def (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) (p : O) (
         !![1, -w; 0, H (.inr ()) (.inr ())] :=
   (rfl)
 
-/-- Reorders `X ⊕ Fin 2` to put the middle string vector first, for the determinant of
-`oddGluedExtension`. -/
+/-- Reorders {lean}`X ⊕ Fin 2` to put the middle string vector first, for the determinant of
+{name}`oddGluedExtension`. -/
 private def oddGluedSlotEquiv (X : Type*) : X ⊕ Fin 2 ≃ Unit ⊕ (X ⊕ Unit) where
   toFun
     | .inl i => .inr (.inl i)
@@ -75,8 +88,9 @@ private def oddGluedSlotEquiv (X : Type*) : X ⊕ Fin 2 ≃ Unit ⊕ (X ⊕ Unit
   left_inv := by rintro (i | j) <;> [rfl; (fin_cases j <;> rfl)]
   right_inv := by rintro (_ | i | _) <;> rfl
 
-/-- The middle block `oddGluedExtension H p c t w` has the determinant of `H`, when `c` and `t`
-are the last column and row of `H` divided by `star p` and `p`. -/
+/-- The middle block {lean}`oddGluedExtension H p c t w` has the determinant of {lean}`H`, when
+{lean}`c` and {lean}`t` are the last column and row of {lean}`H` divided by {lean}`star p` and
+{lean}`p`. -/
 theorem det_oddGluedExtension (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) {p : O}
     {c t : X → O} (w : O) (hc : ∀ i, H (.inl i) (.inr ()) = star p * c i)
     (ht : ∀ j, H (.inr ()) (.inl j) = p * t j) :
@@ -99,7 +113,7 @@ theorem det_oddGluedExtension (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) {p : O}
 
 variable [CommRing R] [StarRing R]
 
-/-- The middle-block intertwining behind `oddGluedBasis_mul_map_oddGluedExtension`. -/
+/-- The middle-block intertwining behind {forward}`oddGluedBasis_mul_map_oddGluedExtension`. -/
 private theorem oddGluedExtension_intertwine (f : O →+* R) (u : unitary R) (π : Rˣ) {p : O}
     (hp : f p = π) (hs : f (star p) = star (π : R)) (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O)
     {c t : X → O} {w : O} (hc : ∀ i, H (.inl i) (.inr ()) = star p * c i)
@@ -145,10 +159,11 @@ private theorem oddGluedExtension_intertwine (f : O →+* R) (u : unitary R) (π
     · simp [Matrix.mul_apply, Fin.sum_univ_two, hw']
       ring
 
-/-- In the odd glued basis, the extension of `H` by the identity on the string has matrix the
-image under `f` of the integral matrix with middle block `oddGluedExtension` and an identity block
-on each side, when `f` sends `p` to the level factor `π` and `star p` to `star π`, and the last
-column, row and diagonal defect of `H` are divided as above. -/
+/-- In the odd glued basis, the extension of {lean}`H` by the identity on the string has matrix the
+image under {lean}`f` of the integral matrix with middle block {name}`oddGluedExtension` and an
+identity block on each side, when {lean}`f` sends {lean}`p` to the level factor {lean}`π` and
+{lean}`star p` to {lean}`star π`, and the last column, row and diagonal defect of {lean}`H` are
+divided as above. -/
 theorem oddGluedBasis_mul_map_oddGluedExtension (f : O →+* R) (r : ℕ) (u : unitary R) (π : Rˣ)
     {p : O} (hp : f p = π) (hs : f (star p) = star (π : R))
     (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) {c t : X → O} {w : O}
@@ -168,9 +183,10 @@ theorem oddGluedBasis_mul_map_oddGluedExtension (f : O →+* R) (r : ℕ) (u : u
       (oddGluedExtension_intertwine f u π hp hs H hc ht hw)
 
 omit [Fintype X] in
-/-- If `p * star p` becomes a unit under `g` and `H` reduces to the identity, then so does
-`oddGluedExtension H p c t w`, when `c`, `t` and `w` are the divided last column, last row and
-diagonal defect of `H`, as in `oddGluedBasis_mul_map_oddGluedExtension`. -/
+/-- If {lean}`p * star p` becomes a unit under {lean}`g` and {lean}`H` reduces to the identity, then
+so does {lean}`oddGluedExtension H p c t w`, when {lean}`c`, {lean}`t` and {lean}`w` are the divided
+last column, last row and diagonal defect of {lean}`H`, as in
+{name}`oddGluedBasis_mul_map_oddGluedExtension`. -/
 theorem oddGluedExtension_map_eq_one {S : Type*} [CommRing S] (g : O →+* S)
     (H : Matrix (X ⊕ Unit) (X ⊕ Unit) O) {p : O} {c t : X → O} {w : O}
     (hc : ∀ i, H (.inl i) (.inr ()) = star p * c i) (ht : ∀ j, H (.inr ()) (.inl j) = p * t j)
@@ -192,10 +208,11 @@ theorem oddGluedExtension_map_eq_one {S : Type*} [CommRing S] (g : O →+* S)
   ext (i | i) (j | j) <;> (try fin_cases i) <;> (try fin_cases j) <;>
     simp [oddGluedExtension_def, hentry, hc', ht', hw', Matrix.one_apply]
 
-/-- **Unitary extensions stabilise the glued lattice.** If `H` is unitary and its last row is
-congruent to that of `1` modulo `p`, with `p` coprime to `star p`, then in the odd glued basis the
-extension of `H` by the identity on the string is the image under `f` of a matrix `B` in `GL`
-over `O`. In every reduction where `p * star p` becomes a unit and `H` becomes `1`, so does `B`. -/
+/-- *Unitary extensions stabilise the glued lattice.* If {lean}`H` is unitary and its last row is
+congruent to that of $`1` modulo {lean}`p`, with {lean}`p` coprime to {lean}`star p`, then in the
+odd glued basis the extension of {lean}`H` by the identity on the string is the image under
+{lean}`f` of a matrix $`B` in $`\operatorname{GL}` over {lean}`O`. In every reduction where
+{lean}`p * star p` becomes a unit and {lean}`H` becomes $`1`, so does $`B`. -/
 theorem exists_oddGluedBasis_mul_map_eq (f : O →+* R) (r : ℕ) (u : unitary R) (π : Rˣ)
     {p : O} (hp : f p = π) (hs : f (star p) = star (π : R)) (hcop : IsCoprime p (star p))
     {H : Matrix (X ⊕ Unit) (X ⊕ Unit) O} (hH : H ∈ unitaryGroup (X ⊕ Unit) O)

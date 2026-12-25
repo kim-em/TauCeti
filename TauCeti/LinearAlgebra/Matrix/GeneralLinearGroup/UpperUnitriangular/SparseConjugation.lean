@@ -7,61 +7,65 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.AdjacentQuotient
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation by sparse lifts in the upper-unitriangular group
 
-For a ring `R`, `n : ℕ` and `a = (a₀, …, aₙ₋₁) ∈ Rⁿ`, let `S = 1 + ∑ᵢ aᵢ E_{i,i+1}` be the sparse
-lift of `a` to `U = Uₙ₊₁(R)` (`TauCeti.UpperUnitriangularGroup.sparseLift`). It represents the
-class `a` of the adjacent quotient `U ⧸ U^2 ≅ Rⁿ`, and conjugation by it describes the action of
-that quotient on the higher layers of `U`. This file computes `S⁻¹` and the conjugates `S Q S⁻¹`
-of the elements `Q` of the derived subgroup `U^2` (Harpaz–Wittenberg's `U¹`) exactly, entry by
-entry, and not only modulo `U^4` as the action on the abelianized stabilizer `U^2 ⧸ U^4` does.
+For a ring $`R`, $`n : \mathbb{N}` and $`a = (a_0, \ldots, a_{n-1}) \in R^n`, let
+$`S = 1 + \sum_i a_i E_{i,i+1}` be the sparse lift of $`a` to $`U = U_{n+1}(R)`
+({name}`TauCeti.UpperUnitriangularGroup.sparseLift`). It represents the class $`a` of the adjacent
+quotient $`U / U^2 \cong R^n`, and conjugation by it describes the action of that quotient on the
+higher layers of $`U`. This file computes $`S^{-1}` and the conjugates $`S Q S^{-1}` of the elements
+$`Q` of the derived subgroup $`U^2` (Harpaz–Wittenberg's $`U^1`) exactly, entry by entry, and not
+only modulo $`U^4` as the action on the abelianized stabilizer $`U^2 / U^4` does.
 
-Multiplying by `S` on the right adds `aⱼ` times column `j` to column `j + 1`, and multiplying by
-`S` on the left adds `aᵢ` times row `i + 1` to row `i`. Comparing the entries of `M S = S Q` for
-`M = S Q S⁻¹` gives the recursion
+Multiplying by $`S` on the right adds $`a_j` times column $`j` to column $`j + 1`, and multiplying
+by $`S` on the left adds $`a_i` times row $`i + 1` to row $`i`. Comparing the entries of
+$`M S = S Q` for $`M = S Q S^{-1}` gives the recursion
 
-```text
+```
 M_{i,j+1} = Q_{i,j+1} + aᵢ Q_{i+1,j+1} - M_{i,j} aⱼ
 ```
 
-along each row, valid over every ring and for every `Q ∈ U`. Solving it, for `Q ∈ U^2` and over a
-commutative ring,
+along each row, valid over every ring and for every $`Q \in U`. Solving it, for $`Q \in U^2` and
+over a commutative ring,
 
-```text
+```
 (S⁻¹)_{ij} = (-1)^{j-i} ∏_{i ≤ l < j} a_l                                    (i ≤ j),
 M_{ij}     = Q_{ij} + ∑_{m=i+2}^{j-1} (-1)^{j-m} (Q_{im} a_m - aᵢ Q_{i+1,m+1}) ∏_{l=m+1}^{j-1} a_l,
 ```
 
-with empty sums zero and empty products one. In particular `M_{ij} = Q_{ij}` for `j - i ≤ 2`, as
-for conjugation by any element of `U`
-(`TauCeti.UpperUnitriangularGroup.conj_apply_of_le_add`), and
+with empty sums zero and empty products one. In particular $`M_{ij} = Q_{ij}` for $`j - i \le 2`, as
+for conjugation by any element of $`U`
+({name}`TauCeti.UpperUnitriangularGroup.conj_apply_of_le_add`), and
 
-```text
+```
 M_{i,i+3} = Q_{i,i+3} - Q_{i,i+2} a_{i+2} + aᵢ Q_{i+1,i+3}.
 ```
 
 These two special cases hold over every ring. The entries at distance four and more are invisible
-in `U^2 ⧸ U^4`; the closed formula controls them. It is an input to the fixed-class arguments on
-conjugacy classes in `U^2`.
+in $`U^2 / U^4`; the closed formula controls them. It is an input to the fixed-class arguments on
+conjugacy classes in $`U^2`.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.mul_coe_sparseLift_apply_succ` and
-  `TauCeti.UpperUnitriangularGroup.coe_sparseLift_mul_apply_castSucc`: multiplying a matrix by
-  the sparse lift on the right or on the left.
-* `TauCeti.UpperUnitriangularGroup.sparseLift_inv_apply_of_le`: the entries of `S⁻¹`.
-* `TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply_castSucc_succ`: the recursion along the
-  rows of `S Q S⁻¹`.
-* `TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply_of_eq_add_three`: the entries of
-  `S Q S⁻¹` at distance three, for `Q ∈ U^2`.
-* `TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply`: every entry of `S Q S⁻¹`, for
-  `Q ∈ U^2`.
+* {forward}`TauCeti.UpperUnitriangularGroup.mul_coe_sparseLift_apply_succ` and
+  {forward}`TauCeti.UpperUnitriangularGroup.coe_sparseLift_mul_apply_castSucc`: multiplying a matrix
+  by the sparse lift on the right or on the left.
+* {forward}`TauCeti.UpperUnitriangularGroup.sparseLift_inv_apply_of_le`: the entries of $`S^{-1}`.
+* {forward}`TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply_castSucc_succ`: the recursion
+  along the rows of $`S Q S^{-1}`.
+* {forward}`TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply_of_eq_add_three`: the entries of
+  $`S Q S^{-1}` at distance three, for $`Q \in U^2`.
+* {forward}`TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply`: every entry of $`S Q S^{-1}`,
+  for $`Q \in U^2`.
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, Duke Math. J.
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, Duke Math. J.
   172 (2023), §4, Remark 4.10, formula (4.8), p. 15.
 -/
 
@@ -77,8 +81,8 @@ section Ring
 
 variable [Ring R]
 
-/-- Multiplying a matrix `X` on the right by the sparse lift `S` of `a` adds `aⱼ` times column `j`
-to column `j + 1`: `(X S)_{i,j+1} = X_{i,j+1} + X_{i,j} aⱼ`. -/
+/-- Multiplying a matrix {lean}`X` on the right by the sparse lift $`S` of {lean}`a` adds $`a_j`
+times column {lean}`j` to column $`j + 1`: $`(X S)_{i,j+1} = X_{i,j+1} + X_{i,j} a_j`. -/
 theorem mul_coe_sparseLift_apply_succ (X : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (a : Fin n → R) (i : Fin (n + 1)) (j : Fin n) :
     (X * ((sparseLift R a : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R)) i
@@ -88,8 +92,8 @@ theorem mul_coe_sparseLift_apply_succ (X : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     Matrix.sum_apply, Finset.sum_eq_single j (fun k _ hkj ↦ mul_single_apply_of_ne _ _ _ _ _
       (fun h ↦ hkj (Fin.succ_injective _ h).symm) _) (by simp), mul_single_apply_same]
 
-/-- Multiplying a matrix `X` on the left by the sparse lift `S` of `a` adds `aᵢ` times row `i + 1`
-to row `i`: `(S X)_{i,j} = X_{i,j} + aᵢ X_{i+1,j}`. -/
+/-- Multiplying a matrix {lean}`X` on the left by the sparse lift $`S` of {lean}`a` adds $`a_i`
+times row $`i + 1` to row {lean}`i`: $`(S X)_{i,j} = X_{i,j} + a_i X_{i+1,j}`. -/
 theorem coe_sparseLift_mul_apply_castSucc (X : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
     (a : Fin n → R) (i : Fin n) (j : Fin (n + 1)) :
     (((sparseLift R a : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) * X)
@@ -99,9 +103,10 @@ theorem coe_sparseLift_mul_apply_castSucc (X : Matrix (Fin (n + 1)) (Fin (n + 1)
     Matrix.sum_apply, Finset.sum_eq_single i (fun k _ hki ↦ single_mul_apply_of_ne _ _ _ _ _
       (fun h ↦ hki (Fin.castSucc_injective _ h).symm) _) (by simp), single_mul_apply_same]
 
-/-- **The recursion along the rows of `S Q S⁻¹`.** For the sparse lift `S` of `a` and any
-`Q ∈ U`, the matrix `M = S Q S⁻¹` satisfies `M_{i,j+1} = Q_{i,j+1} + aᵢ Q_{i+1,j+1} - M_{i,j} aⱼ`.
-This is the `(i, j + 1)` entry of `M S = S Q`. -/
+/-- *The recursion along the rows of $`S Q S^{-1}`.* For the sparse lift $`S` of {lean}`a` and any
+$`Q \in U`, the matrix $`M = S Q S^{-1}` satisfies
+$`M_{i,j+1} = Q_{i,j+1} + a_i Q_{i+1,j+1} - M_{i,j} a_j`. This is the $`(i, j + 1)` entry of
+$`M S = S Q`. -/
 theorem conj_sparseLift_apply_castSucc_succ (a : Fin n → R)
     (Q : upperUnitriangularGroup (Fin (n + 1)) R) (i j : Fin n) :
     ((sparseLift R a * Q * (sparseLift R a)⁻¹ : upperUnitriangularGroup (Fin (n + 1)) R) :
@@ -121,8 +126,9 @@ theorem conj_sparseLift_apply_castSucc_succ (a : Fin n → R)
   rw [mul_coe_sparseLift_apply_succ, coe_sparseLift_mul_apply_castSucc] at hij
   rw [← hij, add_sub_cancel_right]
 
-/-- **Sparse conjugation at distance three.** For the sparse lift `S` of `a` and `Q ∈ U^2`, the
-matrix `M = S Q S⁻¹` satisfies `M_{i,i+3} = Q_{i,i+3} - Q_{i,i+2} a_{i+2} + aᵢ Q_{i+1,i+3}`. -/
+/-- *Sparse conjugation at distance three.* For the sparse lift $`S` of {lean}`a` and $`Q \in U^2`,
+the matrix $`M = S Q S^{-1}` satisfies
+$`M_{i,i+3} = Q_{i,i+3} - Q_{i,i+2} a_{i+2} + a_i Q_{i+1,i+3}`. -/
 theorem conj_sparseLift_apply_of_eq_add_three (a : Fin n → R)
     {Q : upperUnitriangularGroup (Fin (n + 1)) R} (hQ : Q ∈ superdiagonalSubgroup 2)
     {i j : Fin (n + 1)} (hij : (j : ℕ) = i + 3) :
@@ -148,9 +154,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- One step of the recursion `M_{i,j+1} = … - M_{i,j} aⱼ` for the sums in the entries of a
-sparse conjugate: extending the range `m < j` by `j` multiplies the old sum by `-aⱼ` and adds the
-new summand. -/
+/-- One step of the recursion $`M_{i,j+1} = \ldots - M_{i,j} a_j` for the sums in the entries of a
+sparse conjugate: extending the range $`m < j` by {lean}`j` multiplies the old sum by $`-a_j` and
+adds the new summand. -/
 private theorem sum_filter_lt_succ_mul_prod (a c : Fin n → R) (k : ℕ) {j : Fin n}
     (hk : k ≤ j) :
     ∑ m ∈ Finset.univ.filter (fun m : Fin n ↦ k ≤ m ∧ (m : ℕ) < j + 1),
@@ -171,8 +177,8 @@ private theorem sum_filter_lt_succ_mul_prod (a c : Fin n → R) (k : ℕ) {j : F
     show (j : ℕ) + 1 - m = (j - m) + 1 by omega, pow_succ]
   ring
 
-/-- **The inverse of a sparse lift.** The entries of the inverse of `S = 1 + ∑ᵢ aᵢ E_{i,i+1}` on and
-above the diagonal are `(S⁻¹)_{ij} = (-1)^{j-i} ∏_{i ≤ l < j} a_l`. -/
+/-- *The inverse of a sparse lift.* The entries of the inverse of $`S = 1 + \sum_i a_i E_{i,i+1}` on
+and above the diagonal are $`(S^{-1})_{ij} = (-1)^{j-i} \prod_{i \le l < j} a_l`. -/
 theorem sparseLift_inv_apply_of_le (a : Fin n → R) {i j : Fin (n + 1)} (hij : i ≤ j) :
     (((sparseLift R a)⁻¹ : upperUnitriangularGroup (Fin (n + 1)) R) : GL (Fin (n + 1)) R) i j =
       (-1) ^ ((j : ℕ) - i) *
@@ -199,10 +205,11 @@ theorem sparseLift_inv_apply_of_le (a : Fin n → R) {i j : Fin (n + 1)} (hij : 
       Fin.val_castSucc, show (j : ℕ) + 1 - i = (j - i) + 1 by omega, pow_succ]
     ring
 
-/-- **Sparse conjugation** (Harpaz–Wittenberg, (4.8)). For the sparse lift `S` of `a` and
-`Q ∈ U^2`, every entry of `M = S Q S⁻¹` off the last row is
-`M_{ij} = Q_{ij} + ∑_{m=i+2}^{j-1} (-1)^{j-m} (Q_{im} a_m - aᵢ Q_{i+1,m+1}) ∏_{l=m+1}^{j-1} a_l`.
-The last row of `M` is that of `Q`, by `TauCeti.UpperUnitriangularGroup.conj_apply_of_le_add`. -/
+/-- *Sparse conjugation* (Harpaz–Wittenberg, (4.8)). For the sparse lift $`S` of {lean}`a` and
+$`Q \in U^2`, every entry of $`M = S Q S^{-1}` off the last row is
+$`M_{ij} = Q_{ij} + \sum_{m=i+2}^{j-1} (-1)^{j-m} (Q_{im} a_m - a_i Q_{i+1,m+1}) \prod_{l=m+1}^{j-1} a_l`.
+The last row of $`M` is that of {lean}`Q`, by
+{name}`TauCeti.UpperUnitriangularGroup.conj_apply_of_le_add`. -/
 theorem conj_sparseLift_apply (a : Fin n → R) {Q : upperUnitriangularGroup (Fin (n + 1)) R}
     (hQ : Q ∈ superdiagonalSubgroup 2) (i : Fin n) (j : Fin (n + 1)) :
     ((sparseLift R a * Q * (sparseLift R a)⁻¹ : upperUnitriangularGroup (Fin (n + 1)) R) :

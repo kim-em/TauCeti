@@ -7,25 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Basic
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.LevelDilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coordinates for the Bessel simple-root sum
 
-Conjugating by the level dilation with parameter `t` scales the sum of the adjacent frame entries
-by `t⁻¹` (`TauCeti.sum_inv_levelDilation_mul_mul_apply_besselFrame`). Together with the
-compatibility of `besselS` and the simple-root sum with entrywise ring maps
-(`TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`, which applies to `besselS`, and
-`TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`), this lets the same simple-root sum be compared
-across a ring map and a level.
+Conjugating by the level dilation with parameter $`t` scales the sum of the adjacent frame entries
+by $`t^{-1}` ({forward}`TauCeti.sum_inv_levelDilation_mul_mul_apply_besselFrame`). Together with the
+compatibility of {name}`TauCeti.besselS` and the simple-root sum with entrywise ring maps
+({name}`TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`, which applies to
+{name}`TauCeti.besselS`, and {name}`TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`), this lets the
+same simple-root sum be compared across a ring map and a level.
 
 ## References
 
-* The dilation follows `New.Filling.simpleRootSum_adelicToInf` in grh-lean
-  (https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), in the file
-  `grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean`.
+* The dilation follows the source's simple-root-sum dilation lemma in grh-lean
+  (https://github.com/lsernau/grh-lean, at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), in the file
+  [grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean][BesselLevelStructure].
 * Adapted from [Tau Ceti PR #51784](https://github.com/TauCetiProject/TauCeti/pull/51784)
   by sqrt-of-2.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BesselLevelStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean
 -/
 
 public section
@@ -37,9 +44,9 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
-/-- The sum of adjacent frame entries of the image of `u` under a ring map, conjugated by the
-level dilation with parameter `t`, is the image of the simple-root sum of `u` times `t⁻¹`. The
-parameter `t` need not be self-adjoint. -/
+/-- The sum of adjacent frame entries of the image of {lean}`u` under a ring map, conjugated by the
+level dilation with parameter {lean}`t`, is the image of the simple-root sum of {lean}`u` times
+$`t^{-1}`. The parameter {lean}`t` need not be self-adjoint. -/
 theorem sum_inv_levelDilation_mul_mul_apply_besselFrame (u : unitaryGroupOf (splitGram ϱ T))
     {S : Type*} [CommSemiring S] (f : R →+* S) (t : Sˣ) :
     ∑ a : Fin ϱ,

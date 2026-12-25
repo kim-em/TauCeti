@@ -8,37 +8,46 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Tactic.Abel
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending isometric blocks to preserve a diagonal sign form
 
-Extending a matrix `u` satisfying `uᴴ * u = 1` on a constant-sign coordinate block `σ(X)` by the
-identity on the remaining coordinates gives a matrix `s` preserving the diagonal sign form
-`J = Matrix.diagonal (fun i ↦ (ε i : R))`, i.e. `sᴴ * J * s = J`. The common sign `c` on `σ(X)`
-may be either `1` or `-1`. When `R` is a commutative star ring (such as `ℂ`) or `u` is also
-invertible, `s` lies in the indefinite unitary group of `J`. In the case `R = ℂ` with its usual
-conjugation and topology, `u` is then unitary, so this modifies the `σ(X)` block of a `J`-unitary
-matrix by a factor from the compact unitary group of `X` without leaving that group.
+Extending a matrix $`u` satisfying $`u^{H} u = 1` on a constant-sign coordinate block $`\sigma(X)`
+by the identity on the remaining coordinates gives a matrix $`s` preserving the diagonal sign form
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : R))`, i.e. $`s^{H} J s = J`. The common
+sign $`c` on $`\sigma(X)` may be either $`1` or $`-1`. When $`R` is a commutative star ring (such as
+$`\mathbb{C}`) or $`u` is also invertible, $`s` lies in the indefinite unitary group of $`J`. In the
+case $`R = \mathbb{C}` with its usual conjugation and topology, $`u` is then unitary, so this
+modifies the $`\sigma(X)` block of a $`J`-unitary matrix by a factor from the compact unitary group
+of $`X` without leaving that group.
 
-Concretely, for any injective coordinate map `σ : X → n`, any diagonal sign form
-`J = Matrix.diagonal (fun i ↦ (ε i : R))` over a star ring `R` whose sign `ε (σ x) = c` is
-constant along `σ(X)`, and any `u : Matrix X X R` with `uᴴ * u = 1`, the extension
-`s = 1 + Q * (u - 1) * Qᴴ` (where `Q = (1 : Matrix n n R).submatrix id σ`) satisfies
-`sᴴ * J * s = J`.
+Concretely, for any injective coordinate map $`\sigma : X \to n`, any diagonal sign form
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : R))` over a star ring $`R` whose sign
+$`\varepsilon(\sigma(x)) = c` is constant along $`\sigma(X)`, and any
+$`u : \operatorname{Matrix}(X, X, R)` with $`u^{H} u = 1`, the extension $`s = 1 + Q (u - 1) Q^{H}`
+(where $`Q` given by {name}`Matrix.submatrix` of the identity $`1 : \operatorname{Matrix}(n, n, R)`
+along $`\operatorname{id}` and $`\sigma`) satisfies $`s^{H} J s = J`.
 
 ## Main results
 
-* `TauCeti.conjTranspose_one_add_submatrix_one_mul_sub_one_mul_diagonal_mul`:
-  `sᴴ * J * s = J` for `s = 1 + Q * (u - 1) * Qᴴ`.
+* {forward}`TauCeti.conjTranspose_one_add_submatrix_one_mul_sub_one_mul_diagonal_mul`:
+  $`s^{H} J s = J` for $`s = 1 + Q (u - 1) Q^{H}`.
 
 ## References
 
-* <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from
-  `New.DiscreteSeries.exists_unitary_sub_one_eq_inclMatrix`
-  (`src/New/Appendix/DiscreteSeries/Localization.lean`), generalized from `USign ε`, `ℂ`,
-  `e : X ⊕ Y ≃ n`, and `ε = +1` to any `[Ring R] [StarRing R]`, injective `σ : X → n`, and
-  constant sign `c : ℤˣ` on `σ(X)`.
+* {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from the source's lemma
+  [New.DiscreteSeries.exists\_unitary\_sub\_one\_eq\_inclMatrix][Localization-239]
+  ([src/New/Appendix/DiscreteSeries/Localization.lean][Localization]), generalized from the source's
+  sign group USign of $`\varepsilon`, $`\mathbb{C}`, $`e : X \oplus Y \simeq n`, and
+  $`\varepsilon = +1` to any {name}`Ring` $`R` with a {name}`StarRing` instance, injective
+  $`\sigma : X \to n`, and constant sign $`c : \mathbb{Z}^x` on $`\sigma(X)`.
+
+[Localization]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Localization.lean
+[Localization-239]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Localization.lean#L239
 -/
 
 public section
@@ -48,9 +57,10 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- Extending a matrix `u : Matrix X X R` with `uᴴ * u = 1` by the identity off an injective
-coordinate subset `σ : X → n` of constant sign `ε (σ x) = c` yields a matrix
-`s = 1 + Q * (u - 1) * Qᴴ` preserving `J = Matrix.diagonal (fun i ↦ (ε i : R))`. -/
+/-- Extending a matrix {lean}`u : Matrix X X R` with {lean}`uᴴ * u = 1` by the identity off an
+injective coordinate subset $`\sigma : X \to n` of constant sign $`\varepsilon(\sigma(x)) = c`
+yields a matrix $`s = 1 + Q (u - 1) Q^{H}` preserving
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : R))`. -/
 theorem conjTranspose_one_add_submatrix_one_mul_sub_one_mul_diagonal_mul
     {n X R : Type*} [Fintype n] [DecidableEq n] [Fintype X] [DecidableEq X]
     [Ring R] [StarRing R] {σ : X → n} (hσ : Function.Injective σ)

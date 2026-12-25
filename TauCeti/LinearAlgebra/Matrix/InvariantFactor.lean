@@ -13,51 +13,57 @@ public import TauCeti.RingTheory.Valuation.AddValuation
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant factors and the valuations of minors
 
-Let `L * A * Q = diagonal s` with `L`, `Q` of unit determinant and `s₀ ∣ s₁ ∣ ⋯ ∣ sₙ₋₁` a
-divisibility chain, a Smith normal form of the square matrix `A` with invariant factors `s`.
-Over any commutative ring, the product `s₀ ⋯ sₖ₋₁` of the first `k` invariant factors divides
-every `k × k` minor of `A`, on arbitrary rows and columns, and every common divisor of these
-minors divides it: it is a greatest common divisor of the `k × k` minors. For an additive
-valuation `v` which is nonnegative on the whole ring, such as the valuation of a discrete
-valuation ring, the least valuation of a `k × k` minor of `A` is therefore
-`v s₀ + ⋯ + v sₖ₋₁`, and `v (det A)` is the sum of all the `v sᵢ`. All row and column choices
-are needed here; the principal minors alone need not attain the minimum.
+Let $`L \cdot A \cdot Q = \operatorname{diagonal}(s)` with $`L`, $`Q` of unit determinant and
+$`s_0 \mid s_1 \mid \cdots \mid s_{n-1}` a divisibility chain, a Smith normal form of the square
+matrix $`A` with invariant factors $`s`. Over any commutative ring, the product
+$`s_0 \cdots s_{k-1}` of the first $`k` invariant factors divides every $`k \times k` minor of $`A`,
+on arbitrary rows and columns, and every common divisor of these minors divides it: it is a greatest
+common divisor of the $`k \times k` minors. For an additive valuation $`v` which is nonnegative on
+the whole ring, such as the valuation of a discrete valuation ring, the least valuation of a
+$`k \times k` minor of $`A` is therefore $`v s_0 + \cdots + v s_{k-1}`, and $`v(\det A)` is the sum
+of all the $`v s_i`. All row and column choices are needed here; the principal minors alone need not
+attain the minimum.
 
 Over a valuation domain, such as a discrete valuation ring, every square matrix has such a Smith
-normal form: `Matrix.exists_smith_normal_form_of_preValuationRing` in
-`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Basic`. Comparing these least valuations shows that
-a Smith normal form `diagonal (ϖ ^ α)` by powers of a uniformizer `ϖ`, with monotone exponents
-`α`, is unique.
+normal form:
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Basic")}`Matrix.exists_smith_normal_form_of_preValuationRing`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Basic`. Comparing these least
+valuations shows that a Smith normal form $`\operatorname{diagonal}(\varpi^{\alpha})` by powers of a
+uniformizer $`\varpi`, with monotone exponents $`\alpha`, is unique.
 
-These valuations are the slopes of the Hodge polygon of the endomorphism `A` of the lattice
-`Rⁿ`, and the minor bounds are the input to the comparison of this Hodge polygon with the Newton
-polygon of `det (1 - X A)` in `TauCeti.NumberTheory.NewtonPolygon.Lattice`.
+These valuations are the slopes of the Hodge polygon of the endomorphism $`A` of the lattice
+$`R^n`, and the minor bounds are the input to the comparison of this Hodge polygon with the Newton
+polygon of $`\det(1 - X(A))` in {module -checked}`TauCeti.NumberTheory.NewtonPolygon.Lattice`.
 
 ## Main results
 
-* `Matrix.le_valuation_det_submatrix_mul_mul`: a lower bound for the valuations of the minors of
-  `A` of a given size persists for those of `P * A * Q`, for a nonnegative valuation.
-* `Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal`,
-  `Matrix.dvd_prod_of_mul_mul_eq_diagonal`: the product of the first `k` invariant factors is a
-  greatest common divisor of the `k × k` minors.
-* `Matrix.prefixSum_le_valuation_det_submatrix_of_mul_mul_eq_diagonal`,
-  `Matrix.exists_valuation_det_submatrix_eq_prefixSum_of_mul_mul_eq_diagonal`: its valuation
-  `v s₀ + ⋯ + v sₖ₋₁` is the least valuation of a `k × k` minor.
-* `Matrix.prefixSum_le_valuation_principalMinor_of_mul_mul_eq_diagonal`: in particular it bounds
-  the valuations of the principal `k × k` minors from below.
-* `Matrix.valuation_det_eq_sum_of_mul_mul_eq_diagonal`: `v (det A) = ∑ i, v (s i)`.
-* `Matrix.eq_of_mul_mul_eq_diagonal_pow`: over a discrete valuation ring, a Smith normal form
-  `diagonal (ϖ ^ α)` with monotone exponents is unique.
+* {forward}`Matrix.le_valuation_det_submatrix_mul_mul`: a lower bound for the valuations of the
+  minors of $`A` of a given size persists for those of $`P \cdot A \cdot Q`, for a nonnegative
+  valuation.
+* {forward}`Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal`,
+  {forward}`Matrix.dvd_prod_of_mul_mul_eq_diagonal`: the product of the first $`k` invariant factors
+  is a greatest common divisor of the $`k \times k` minors.
+* {forward}`Matrix.prefixSum_le_valuation_det_submatrix_of_mul_mul_eq_diagonal`,
+  {forward}`Matrix.exists_valuation_det_submatrix_eq_prefixSum_of_mul_mul_eq_diagonal`: its
+  valuation $`v s_0 + \cdots + v s_{k-1}` is the least valuation of a $`k \times k` minor.
+* {forward}`Matrix.prefixSum_le_valuation_principalMinor_of_mul_mul_eq_diagonal`: in particular it
+  bounds the valuations of the principal $`k \times k` minors from below.
+* {forward}`Matrix.valuation_det_eq_sum_of_mul_mul_eq_diagonal`: $`v(\det(A)) = \sum_{i} v(s(i))`.
+* {forward}`Matrix.eq_of_mul_mul_eq_diagonal_pow`: over a discrete valuation ring, a Smith normal
+  form $`\operatorname{diagonal}(\varpi^{\alpha})` with monotone exponents is unique.
 
 ## References
 
-* K. S. Kedlaya, [*A little p-adic numerical analysis*](https://kskedlaya.org/18.787/numerical.pdf),
+* K. S. Kedlaya, [_A little p-adic numerical analysis_](https://kskedlaya.org/18.787/numerical.pdf),
   MIT 18.787 notes (2007), §3.
-* N. Jacobson, *Basic Algebra I*, second edition, W. H. Freeman, 1985, §3.9.
+* N. Jacobson, _Basic Algebra I_, second edition, W. H. Freeman, 1985, §3.9.
 -/
 
 public section
@@ -73,9 +79,10 @@ section Valuation
 variable {ι l m n o R Γ₀ : Type*} [CommRing R] [LinearOrderedAddCommMonoidWithTop Γ₀]
   {v : AddValuation R Γ₀}
 
-/-- **A lower bound for the valuations of the minors survives left multiplication.** For a
-valuation which is nonnegative on the whole ring, if every `ι`-minor of `B` has valuation at least
-`c`, then so does every `ι`-minor of `A * B`, which is an `R`-combination of minors of `B`. -/
+/-- *A lower bound for the valuations of the minors survives left multiplication.* For a valuation
+which is nonnegative on the whole ring, if every {lean}`ι`-minor of {lean}`B` has valuation at least
+{lean}`c`, then so does every {lean}`ι`-minor of $`A \cdot B`, which is an {lean}`R`-combination of
+minors of {lean}`B`. -/
 theorem le_valuation_det_submatrix_mul_left [Fintype ι] [DecidableEq ι] [Fintype m]
     (hv : ∀ x, 0 ≤ v x) {B : Matrix m n R} {c : Γ₀}
     (hc : ∀ (f : ι → m) (g : ι → n), c ≤ v (B.submatrix f g).det)
@@ -85,9 +92,9 @@ theorem le_valuation_det_submatrix_mul_left [Fintype ι] [DecidableEq ι] [Finty
   rw [v.map_mul]
   exact le_add_of_nonneg_of_le (hv _) (hc r g)
 
-/-- **A lower bound for the valuations of the minors survives two-sided multiplication.** For a
-valuation which is nonnegative on the whole ring, if every `ι`-minor of `A` has valuation at least
-`c`, then so does every `ι`-minor of `P * A * Q`. -/
+/-- *A lower bound for the valuations of the minors survives two-sided multiplication.* For a
+valuation which is nonnegative on the whole ring, if every {lean}`ι`-minor of {lean}`A` has
+valuation at least {lean}`c`, then so does every {lean}`ι`-minor of $`P \cdot A \cdot Q`. -/
 theorem le_valuation_det_submatrix_mul_mul [Fintype ι] [DecidableEq ι] [Fintype m] [Fintype n]
     (hv : ∀ x, 0 ≤ v x) {A : Matrix m n R} {c : Γ₀}
     (hc : ∀ (f : ι → m) (g : ι → n), c ≤ v (A.submatrix f g).det)
@@ -110,9 +117,10 @@ section InvariantFactor
 
 variable {R : Type*} [CommRing R] {n : ℕ} {A L Q : Matrix (Fin n) (Fin n) R} {s : Fin n → R}
 
-/-- **The leading invariant factors divide the minors.** If `L * A * Q = diagonal s` with `L`, `Q`
-of unit determinant and `s` a divisibility chain, then the product of the first `k` entries of `s`
-divides every `k × k` minor of `A`, on arbitrary rows and columns. -/
+/-- *The leading invariant factors divide the minors.* If {lean}`L * A * Q = diagonal s` with
+{lean}`L`, {lean}`Q` of unit determinant and {lean}`s` a divisibility chain, then the product of the
+first {lean}`k` entries of {lean}`s` divides every $`k \times k` minor of {lean}`A`, on arbitrary
+rows and columns. -/
 theorem prod_dvd_det_submatrix_of_mul_mul_eq_diagonal (hL : IsUnit L.det) (hQ : IsUnit Q.det)
     (hs : ∀ ⦃i j : Fin n⦄, i ≤ j → s i ∣ s j) (h : L * A * Q = diagonal s) {k : ℕ} (hk : k ≤ n)
     (f g : Fin k → Fin n) : ∏ j : Fin k, s (Fin.castLE hk j) ∣ (A.submatrix f g).det := by
@@ -122,11 +130,11 @@ theorem prod_dvd_det_submatrix_of_mul_mul_eq_diagonal (hL : IsUnit L.det) (hQ : 
   simpa using prod_castLE_mul_prod_castLE_dvd_det_submatrix_diagonal_mul_diagonal hs
     (c₂ := 1) (fun _ _ _ ↦ dvd_rfl) 1 hk f' g'
 
-/-- **Common divisors of the minors divide the leading invariant factors.** If
-`L * A * Q = diagonal s` and `c` divides every `k × k` minor of `A`, then `c` divides the product
-of the first `k` entries of `s`. Together with
-`Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal`, this product is a greatest common divisor
-of the `k × k` minors of `A`. -/
+/-- *Common divisors of the minors divide the leading invariant factors.* If
+{lean}`L * A * Q = diagonal s` and {lean}`c` divides every $`k \times k` minor of {lean}`A`, then
+{lean}`c` divides the product of the first {lean}`k` entries of {lean}`s`. Together with
+{name}`Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal`, this product is a greatest common
+divisor of the $`k \times k` minors of {lean}`A`. -/
 theorem dvd_prod_of_mul_mul_eq_diagonal (h : L * A * Q = diagonal s) {k : ℕ} (hk : k ≤ n)
     {c : R} (hc : ∀ f g : Fin k → Fin n, c ∣ (A.submatrix f g).det) :
     c ∣ ∏ j : Fin k, s (Fin.castLE hk j) := by
@@ -135,9 +143,9 @@ theorem dvd_prod_of_mul_mul_eq_diagonal (h : L * A * Q = diagonal s) {k : ℕ} (
 
 variable {Γ₀ : Type*} [LinearOrderedAddCommMonoidWithTop Γ₀] {v : AddValuation R Γ₀}
 
-/-- **Lower bound for the valuations of the minors.** For a valuation which is nonnegative on the
-whole ring and a Smith normal form `L * A * Q = diagonal s`, every `k × k` minor of `A` has
-valuation at least `v s₀ + ⋯ + v sₖ₋₁`. -/
+/-- *Lower bound for the valuations of the minors.* For a valuation which is nonnegative on the
+whole ring and a Smith normal form {lean}`L * A * Q = diagonal s`, every $`k \times k` minor of
+{lean}`A` has valuation at least $`v s_0 + \cdots + v s_{k-1}`. -/
 theorem prefixSum_le_valuation_det_submatrix_of_mul_mul_eq_diagonal (hv : ∀ x, 0 ≤ v x)
     (hL : IsUnit L.det) (hQ : IsUnit Q.det) (hs : ∀ ⦃i j : Fin n⦄, i ≤ j → s i ∣ s j)
     (h : L * A * Q = diagonal s) {k : ℕ} (hk : k ≤ n) (f g : Fin k → Fin n) :
@@ -146,9 +154,10 @@ theorem prefixSum_le_valuation_det_submatrix_of_mul_mul_eq_diagonal (hv : ∀ x,
   exact AddValuation.map_le_map_of_dvd hv
     (prod_dvd_det_submatrix_of_mul_mul_eq_diagonal hL hQ hs h hk f g)
 
-/-- **The least valuation of a minor.** For a valuation which is nonnegative on the whole ring and
-a Smith normal form `L * A * Q = diagonal s`, some `k × k` minor of `A` has valuation exactly
-`v s₀ + ⋯ + v sₖ₋₁`, which is therefore the least valuation of a `k × k` minor of `A`. -/
+/-- *The least valuation of a minor.* For a valuation which is nonnegative on the whole ring and a
+Smith normal form {lean}`L * A * Q = diagonal s`, some $`k \times k` minor of {lean}`A` has
+valuation exactly $`v s_0 + \cdots + v s_{k-1}`, which is therefore the least valuation of a
+$`k \times k` minor of {lean}`A`. -/
 theorem exists_valuation_det_submatrix_eq_prefixSum_of_mul_mul_eq_diagonal (hv : ∀ x, 0 ≤ v x)
     (hL : IsUnit L.det) (hQ : IsUnit Q.det) (hs : ∀ ⦃i j : Fin n⦄, i ≤ j → s i ∣ s j)
     (h : L * A * Q = diagonal s) {k : ℕ} (hk : k ≤ n) :
@@ -161,10 +170,10 @@ theorem exists_valuation_det_submatrix_eq_prefixSum_of_mul_mul_eq_diagonal (hv :
   rw [← v.map_prod_castLE hk, ← det_submatrix_diagonal s (Fin.castLE_injective hk), ← h]
   exact le_valuation_det_submatrix_mul_mul hv (fun f g ↦ hp (f, g) (mem_univ _)) L Q _ _
 
-/-- **Lower bound for the valuations of the principal minors.** For a valuation which is
-nonnegative on the whole ring and a Smith normal form `L * A * Q = diagonal s`, the principal minor
-of `A` on a set `t` of indices has valuation at least the sum of the valuations of the first `#t`
-entries of `s`. -/
+/-- *Lower bound for the valuations of the principal minors.* For a valuation which is nonnegative
+on the whole ring and a Smith normal form {lean}`L * A * Q = diagonal s`, the principal minor of
+{lean}`A` on a set {lean}`t` of indices has valuation at least the sum of the valuations of the
+first {lean}`#t` entries of {lean}`s`. -/
 theorem prefixSum_le_valuation_principalMinor_of_mul_mul_eq_diagonal (hv : ∀ x, 0 ≤ v x)
     (hL : IsUnit L.det) (hQ : IsUnit Q.det) (hs : ∀ ⦃i j : Fin n⦄, i ≤ j → s i ∣ s j)
     (h : L * A * Q = diagonal s) (t : Finset (Fin n)) :
@@ -175,9 +184,9 @@ theorem prefixSum_le_valuation_principalMinor_of_mul_mul_eq_diagonal (hv : ∀ x
   exact prefixSum_le_valuation_det_submatrix_of_mul_mul_eq_diagonal hv hL hQ hs h
     (t.card_le_univ.trans_eq (Fintype.card_fin n)) _ _
 
-/-- For a valuation which is nonnegative on the whole ring and `L * A * Q = diagonal s` with `L`,
-`Q` of unit determinant, the valuation of `det A` is the sum of the valuations of the entries
-of `s`. -/
+/-- For a valuation which is nonnegative on the whole ring and {lean}`L * A * Q = diagonal s` with
+{lean}`L`, {lean}`Q` of unit determinant, the valuation of {lean}`det A` is the sum of the
+valuations of the entries of {lean}`s`. -/
 theorem valuation_det_eq_sum_of_mul_mul_eq_diagonal (hv : ∀ x, 0 ≤ v x) (hL : IsUnit L.det)
     (hQ : IsUnit Q.det) (h : L * A * Q = diagonal s) : v A.det = ∑ i, v (s i) := by
   have hdet := congrArg (fun M ↦ v M.det) h
@@ -193,9 +202,11 @@ section DiscreteValuationRing
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {n : ℕ}
   {A L Q L' Q' : Matrix (Fin n) (Fin n) R} {ϖ : R} {α β : Fin n → ℕ}
 
-/-- **Uniqueness of the Smith normal form over a discrete valuation ring.** If
-`L * A * Q = diagonal (ϖ ^ α)` and `L' * A * Q' = diagonal (ϖ ^ β)` for a uniformizer `ϖ`,
-monotone exponents `α`, `β` and `L`, `Q`, `L'`, `Q'` of unit determinant, then `α = β`. -/
+/-- *Uniqueness of the Smith normal form over a discrete valuation ring.* If
+$`L \cdot A \cdot Q = \operatorname{diagonal}(\varpi^{\alpha})` and
+$`L' \cdot A \cdot Q' = \operatorname{diagonal}(\varpi^{\beta})` for a uniformizer {lean}`ϖ`,
+monotone exponents {lean}`α`, {lean}`β` and {lean}`L`, {lean}`Q`, {lean}`L'`, {lean}`Q'` of unit
+determinant, then $`\alpha = \beta`. -/
 theorem eq_of_mul_mul_eq_diagonal_pow (hϖ : Irreducible ϖ) (hα : Monotone α) (hβ : Monotone β)
     (hL : IsUnit L.det) (hQ : IsUnit Q.det) (hL' : IsUnit L'.det) (hQ' : IsUnit Q'.det)
     (h : L * A * Q = diagonal fun i ↦ ϖ ^ α i) (h' : L' * A * Q' = diagonal fun i ↦ ϖ ^ β i) :

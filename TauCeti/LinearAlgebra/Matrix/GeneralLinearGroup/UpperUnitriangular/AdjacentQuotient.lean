@@ -22,7 +22,7 @@ following the numbering of
 {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Nilpotent`, where
 $`U^1 = U`; Harpaz–Wittenberg call this subgroup $`U^1`). Entries one step above the diagonal add
 under multiplication, even though the entries further out acquire cross terms: the $`(0, 2)` entry
-of `gh` contains $`g_{01}h_{12}`. So reading off the first superdiagonal is a homomorphism
+of $`gh` contains $`g_{01}h_{12}`. So reading off the first superdiagonal is a homomorphism
 
 ```
 U → (Rⁿ, +),  g ↦ (g_{i,i+1})ᵢ,
@@ -37,15 +37,17 @@ of the filtration by conjugation.
 ## Main declarations
 
 * {forward}`TauCeti.UpperUnitriangularGroup.adjacentHom`: the homomorphism
-  `U →* Multiplicative (Fin n → R)` reading off the first superdiagonal.
+  $`U \to_* \operatorname{Multiplicative}(\operatorname{Fin}(n) \to R)` reading off the first
+  superdiagonal.
 * {forward}`TauCeti.UpperUnitriangularGroup.adjacentHom_transvection`: the first superdiagonal of a
   transvection.
-* {forward}`TauCeti.UpperUnitriangularGroup.sparseLift`: the section `a ↦ 1 + ∑ᵢ aᵢ E_{i,i+1}`, and
+* {forward}`TauCeti.UpperUnitriangularGroup.sparseLift`: the section
+  $`a \mapsto 1 + \sum_i a_i E_{i,i+1}`, and
   {forward}`TauCeti.UpperUnitriangularGroup.sparseLift_sub_one_apply`: the entries of
-  `sparseLift R a - 1` on the first superdiagonal.
+  $`\operatorname{sparseLift}(R, a) - 1` on the first superdiagonal.
 * {forward}`TauCeti.UpperUnitriangularGroup.ker_adjacentHom`: the kernel is $`U^2`.
-* {forward}`TauCeti.UpperUnitriangularGroup.adjacentQuotientEquiv`:
-  `U ⧸ U^2 ≃* Multiplicative (Fin n → R)`.
+* {forward}`TauCeti.UpperUnitriangularGroup.adjacentQuotientEquiv`: the multiplicative equivalence
+  $`U / U^2 \simeq_* \operatorname{Multiplicative}(\operatorname{Fin}(n) \to R)`.
 * {forward}`TauCeti.UpperUnitriangularGroup.adjacentHom_comp_map` and
   {forward}`TauCeti.UpperUnitriangularGroup.adjacentQuotientEquiv_map`: naturality in the
   coefficient ring.
@@ -119,8 +121,8 @@ theorem ker_adjacentHom :
     rw [hg i.castSucc i.succ (by simp),
       Matrix.one_apply_ne (Fin.castSucc_lt_succ (i := i)).ne]
 
-/-- The matrix `1 + ∑ᵢ aᵢ E_{i,i+1}`, with the entries of {lean}`a` one step above the diagonal, is
-upper unitriangular. -/
+/-- The matrix $`1 + \sum_i a_i E_{i,i+1}`, with the entries of {lean}`a` one step above the
+diagonal, is upper unitriangular. -/
 private theorem isUpperUnitriangular_sparse (a : Fin n → R) :
     (1 + ∑ k : Fin n, Matrix.single k.castSucc k.succ (a k)).IsUpperUnitriangular := by
   refine (isUpperUnitriangular_def _).2 ⟨fun i j (hji : j < i) ↦ ?_, fun i ↦ ?_⟩
@@ -134,13 +136,13 @@ private theorem isUpperUnitriangular_sparse (a : Fin n → R) :
     exact (Fin.castSucc_lt_succ (i := k)).ne h.symm
 
 variable (R) in
-/-- The sparse lift `1 + ∑ᵢ aᵢ E_{i,i+1}` of a tuple {lean}`a`: the upper-unitriangular matrix with
-first superdiagonal {lean}`a` and zero entries further above the diagonal. It is a set-theoretic
-section of {name}`adjacentHom`, not a homomorphism. -/
+/-- The sparse lift $`1 + \sum_i a_i E_{i,i+1}` of a tuple {lean}`a`: the upper-unitriangular matrix
+with first superdiagonal {lean}`a` and zero entries further above the diagonal. It is a
+set-theoretic section of {name}`adjacentHom`, not a homomorphism. -/
 noncomputable def sparseLift (a : Fin n → R) : upperUnitriangularGroup (Fin (n + 1)) R :=
   ⟨(isUpperUnitriangular_sparse a).toGL, toGL_mem_upperUnitriangularGroup _⟩
 
-/-- The matrix of {lean}`sparseLift R a` is `1 + ∑ᵢ aᵢ E_{i,i+1}`. -/
+/-- The matrix of {lean}`sparseLift R a` is $`1 + \sum_i a_i E_{i,i+1}`. -/
 theorem coe_sparseLift (a : Fin n → R) :
     ((sparseLift R a : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) =
       1 + ∑ k : Fin n, Matrix.single k.castSucc k.succ (a k) :=
@@ -157,7 +159,8 @@ theorem sparseLift_apply_castSucc_succ (a : Fin n → R) (i : Fin n) :
     exact Matrix.single_apply_of_ne _ _ _ _ _ fun h ↦ hki (Fin.castSucc_injective n h.1)
   · simp
 
-/-- The entry of `sparseLift R a - 1` at a position $`(i, k)` with $`k = i + 1` is $`a_i`. -/
+/-- The entry of $`\operatorname{sparseLift}(R, a) - 1` at a position $`(i, k)` with $`k = i + 1` is
+$`a_i`. -/
 theorem sparseLift_sub_one_apply (a : Fin n → R) {i k : Fin (n + 1)}
     (hk : (k : ℕ) = i + 1) :
     (((sparseLift R a : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) - 1) i k =
@@ -204,7 +207,7 @@ theorem adjacentQuotientEquiv_symm_apply (x : Multiplicative (Fin n → R)) :
       (Fin (n + 1)) R ⧸ superdiagonalSubgroup (R := R) (n := n + 1) 2) := by
   rw [MulEquiv.symm_apply_eq, adjacentQuotientEquiv_mk, adjacentHom_sparseLift, ofAdd_toAdd]
 
-/-- The adjacent quotient has `|R|ⁿ` elements. -/
+/-- The adjacent quotient has $`|R|^n` elements. -/
 theorem natCard_adjacentQuotient :
     Nat.card (upperUnitriangularGroup (Fin (n + 1)) R ⧸
       superdiagonalSubgroup (R := R) (n := n + 1) 2) = Nat.card R ^ n := by

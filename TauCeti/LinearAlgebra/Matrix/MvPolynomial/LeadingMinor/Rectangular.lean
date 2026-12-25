@@ -9,23 +9,27 @@ public import TauCeti.LinearAlgebra.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.LeadingMinor.Basic
 import TauCeti.Order.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Leading-minor weight vectors on rectangular matrices
 
-An exponent vector `e : Fin (min m n) → ℕ` gives the product
-`TauCeti.rectangularLeadingMinorProd R e` of the leading minors of the generic `m × n` matrix,
-the minor on the first `a + 1` rows and columns appearing with exponent `e a`. Its associated
-partition is `TauCeti.leadingMinorWeight e`, with `j`-th part `∑_{a ≥ j} e a`; conversely
-`TauCeti.leadingMinorExponent` recovers the exponents from an antitone partition. The product is
-a nonzero polynomial over a nontrivial coefficient ring, homogeneous of degree the sum of the
-parts of `leadingMinorWeight e`. Under the substitution `X ↦ gᵀ * X * h` with upper triangular
-`g` and `h`, it is multiplied by the diagonal characters of `g` and `h` with exponents
-`leadingMinorWeight e`, the characters ignoring the diagonal entries beyond `min m n`. So it is a
-joint Borel weight vector, fixed by both upper unitriangular groups. Its value at the rectangular
-identity `Matrix.rectangularIdentity m n R` is `1`.
+An exponent vector $`e` in {forward_lean (ns := TauCeti)}`Fin (min m n) → ℕ` gives the product
+{forward}`TauCeti.rectangularLeadingMinorProd` applied to $`R` and $`e` of the leading minors of the
+generic $`m \times n` matrix, the minor on the first $`a + 1` rows and columns appearing with
+exponent $`e(a)`. Its associated partition is {name}`TauCeti.leadingMinorWeight` of $`e`, with
+$`j`-th part $`\sum_{a \ge j} e a`; conversely {name}`TauCeti.leadingMinorExponent` recovers the
+exponents from an antitone partition. The product is a nonzero polynomial over a nontrivial
+coefficient ring, homogeneous of degree the sum of the parts of
+$`\operatorname{leadingMinorWeight}(e)`. Under the substitution $`X \mapsto g^T \cdot X \cdot h`
+with upper triangular $`g` and $`h`, it is multiplied by the diagonal characters of $`g` and $`h`
+with exponents $`\operatorname{leadingMinorWeight}(e)`, the characters ignoring the diagonal entries
+beyond $`\min(m, n)`. So it is a joint Borel weight vector, fixed by both upper unitriangular
+groups. Its value at the rectangular identity {name}`Matrix.rectangularIdentity` for $`m`, $`n` and
+$`R` is $`1`.
 
 Over a field of characteristic zero these products span the highest weight lines of the Cauchy
-decomposition of the polynomial functions on `m × n` matrices; this file does not prove that.
+decomposition of the polynomial functions on $`m \times n` matrices; this file does not prove that.
 
 The weight calculation is the leading-minor construction of R. Howe, *Perspectives on
 invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1. We use the square weight calculation
@@ -40,15 +44,16 @@ namespace TauCeti
 
 variable {m n : ℕ} {R S : Type*} [CommRing R]
 
-/-- The product of leading minors of a generic `m × n` matrix. For `a : Fin (min m n)`,
-`e a` is the exponent of the minor on the first `a + 1` rows and columns. -/
+/-- The product of leading minors of a generic $`m \times n` matrix. For $`a` in
+{lean}`Fin (min m n)`, $`e(a)` is the exponent of the minor on the first $`a + 1` rows and columns.
+-/
 noncomputable def rectangularLeadingMinorProd (R : Type*) [CommRing R]
     (e : Fin (min m n) → ℕ) : MvPolynomial (Fin m × Fin n) R :=
   rename (Prod.map (Fin.castLE (min_le_left m n)) (Fin.castLE (min_le_right m n)))
     (leadingMinorProd R e)
 
 /-- The rectangular product is the square product on the largest common leading block, renamed
-into the variables of the `m × n` matrix. -/
+into the variables of the $`m \times n` matrix. -/
 theorem rectangularLeadingMinorProd_def (e : Fin (min m n) → ℕ) :
     rectangularLeadingMinorProd R e =
       rename (Prod.map (Fin.castLE (min_le_left m n)) (Fin.castLE (min_le_right m n)))
@@ -69,7 +74,7 @@ theorem rectangularLeadingMinorProd_eq_prod (e : Fin (min m n) → ℕ) :
   ext i j
   simp [Prod.map_apply]
 
-/-- A product of rectangular leading minors has value `1` on the rectangular identity, since each
+/-- A product of rectangular leading minors has value $`1` on the rectangular identity, since each
 leading minor of the rectangular identity is the determinant of an identity matrix. -/
 @[simp]
 theorem eval_rectangularLeadingMinorProd_rectangularIdentity (e : Fin (min m n) → ℕ) :
@@ -83,7 +88,7 @@ theorem eval_rectangularLeadingMinorProd_rectangularIdentity (e : Fin (min m n) 
     (g := fun j : {j // j ≤ a} ↦ Fin.castLE (min_le_right m n) j.val)
     (fun _ _ h ↦ Subtype.ext (Fin.castLE_injective _ h)) fun _ ↦ rfl, det_one, one_pow]
 
-/-- With all exponents zero the rectangular product is `1`. -/
+/-- With all exponents zero the rectangular product is $`1`. -/
 @[simp]
 theorem rectangularLeadingMinorProd_zero :
     rectangularLeadingMinorProd R (0 : Fin (min m n) → ℕ) = 1 := by
@@ -96,7 +101,7 @@ theorem rectangularLeadingMinorProd_add (e f : Fin (min m n) → ℕ) :
   simp [rectangularLeadingMinorProd_def, leadingMinorProd_add]
 
 /-- The rectangular product is homogeneous of degree the sum of the parts of the associated
-partition `leadingMinorWeight e`. -/
+partition {lean}`leadingMinorWeight e`. -/
 theorem isHomogeneous_rectangularLeadingMinorProd (e : Fin (min m n) → ℕ) :
     (rectangularLeadingMinorProd R e).IsHomogeneous (∑ j, leadingMinorWeight e j) := by
   rw [rectangularLeadingMinorProd_def]
@@ -109,9 +114,9 @@ theorem rectangularLeadingMinorProd_ne_zero [Nontrivial R] (e : Fin (min m n) �
   exact (rename_injective _ ((Fin.castLE_injective _).prodMap (Fin.castLE_injective _))).ne
     (leadingMinorProd_ne_zero e)
 
-/-- With lower triangular `L` and upper triangular `U`, substituting `L * X * U` acts on the
-rectangular product by its joint diagonal weight, computed on the common leading indices.
-The three matrices can have entries in any commutative `R`-algebra. -/
+/-- With lower triangular {lean}`L` and upper triangular {lean}`U`, substituting
+$`L \cdot X \cdot U` acts on the rectangular product by its joint diagonal weight, computed on the
+common leading indices. The three matrices can have entries in any commutative {lean}`R`-algebra. -/
 theorem aeval_rectangularLeadingMinorProd_mul_mul [CommRing S] [Algebra R S]
     {L : Matrix (Fin m) (Fin m) S} {U : Matrix (Fin n) (Fin n) S}
     (hL : L.IsLowerTriangular) (hU : U.IsUpperTriangular)
@@ -142,8 +147,9 @@ theorem aeval_rectangularLeadingMinorProd_mul_mul [CommRing S] [Algebra R S]
   rw [hblock, aeval_leadingMinorProd_mul_mul hL' hU']
   simp [r, c]
 
-/-- Under substitution of `gᵀ * X * h` for the generic rectangular matrix `X`, upper
-triangular `g` and `h` act on the leading-minor product through its two diagonal weights. -/
+/-- Under substitution of $`g^T \cdot X \cdot h` for the generic rectangular matrix {name}`X`, upper
+triangular {lean}`g` and {lean}`h` act on the leading-minor product through its two diagonal
+weights. -/
 theorem aeval_rectangularLeadingMinorProd_transpose_mul_mul
     {g : Matrix (Fin m) (Fin m) R} {h : Matrix (Fin n) (Fin n) R}
     (hg : g.IsUpperTriangular) (hh : h.IsUpperTriangular) (e : Fin (min m n) → ℕ) :
@@ -164,8 +170,8 @@ theorem aeval_rectangularLeadingMinorProd_transpose_mul_mul
     aeval_rectangularLeadingMinorProd_mul_mul (R := R) (hgt.map C) (hh.map C)
       (mvPolynomialX (Fin m) (Fin n) R) e
 
-/-- For the action by `X ↦ gᵀ * X * h`, upper unitriangular matrices in both factors fix
-all products of rectangular leading minors. -/
+/-- For the action by $`X \mapsto g^T \cdot X \cdot h`, upper unitriangular matrices in both factors
+fix all products of rectangular leading minors. -/
 theorem aeval_rectangularLeadingMinorProd_transpose_mul_mul_of_isUpperUnitriangular
     {g : Matrix (Fin m) (Fin m) R} {h : Matrix (Fin n) (Fin n) R}
     (hg : g.IsUpperUnitriangular) (hh : h.IsUpperUnitriangular) (e : Fin (min m n) → ℕ) :

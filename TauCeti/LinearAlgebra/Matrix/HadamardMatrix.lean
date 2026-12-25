@@ -9,31 +9,35 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.HadamardMatrix
 import Mathlib.Algebra.Order.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lindsey's lemma for Hadamard matrices
 
-A Hadamard matrix `H` of order `N` has orthogonal columns of squared length `N`
-(`Hᴴ * H = N • 1`). Lindsey's lemma says that such a matrix cannot be heavily biased on any
-submatrix: for all sets `A` of rows and `B` of columns, the sum of the entries of `H` over
-`A × B` has absolute value at most `√(|A| · |B| · N)`. For the whole matrix this is the bound
-`N^(3/2)`, far below the trivial bound `N²` from the entries being of absolute value `1`.
+A Hadamard matrix $`H` of order $`N` has orthogonal columns of squared length $`N`
+($`H^{\mathsf{H}} H = N \cdot 1`). Lindsey's lemma says that such a matrix cannot be heavily biased
+on any submatrix: for all sets $`A` of rows and $`B` of columns, the sum of the entries of $`H` over
+$`A \times B` has absolute value at most $`\sqrt{|A| \cdot |B| \cdot N}`. For the whole matrix this
+is the bound $`N^{3/2}`, far below the trivial bound $`N^2` from the entries being of absolute value
+$`1`.
 
 The bound is the source of the discrepancy bounds for the inner product function in
 communication complexity, whose sign matrix is a Hadamard matrix.
 
 ## Main results
 
-* `Matrix.IsHadamard.norm_sum_sum_le_sqrt`: Lindsey's lemma, over any `RCLike` field, so for real
-  and complex Hadamard matrices.
+* {forward}`Matrix.IsHadamard.norm_sum_sum_le_sqrt`: Lindsey's lemma, over any {name}`RCLike` field,
+  so for real and complex Hadamard matrices.
 
 ## References
 
-* Paul Erdős and Joel Spencer, *Probabilistic Methods in Combinatorics*, Academic Press, 1974,
+* Paul Erdős and Joel Spencer, _Probabilistic Methods in Combinatorics_, Academic Press, 1974,
   where the lemma is attributed to J. H. Lindsey.
-* Sanjeev Arora and Boaz Barak, *Computational Complexity: A Modern Approach*, draft of January
+* Sanjeev Arora and Boaz Barak, _Computational Complexity: A Modern Approach_, draft of January
   2007, Example 12.14.
-* Mark Bun, *Lecture Notes 5: Discrepancy*, CAS CS 591 B (Communication Complexity), Boston
+* Mark Bun, _Lecture Notes 5: Discrepancy_, CAS CS 591 B (Communication Complexity), Boston
   University, Fall 2019, Lemma 5.
 -/
 
@@ -45,8 +49,8 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- The sum of the squared norms of the partial row sums `∑ j ∈ B, H i j` of a Hadamard matrix
-of order `N` is `|B| · N`. -/
+/-- The sum of the squared norms of the partial row sums {lean}`fun i => ∑ j ∈ B, H i j` of a
+Hadamard matrix of order $`N` is $`|B| \cdot N`. -/
 theorem IsHadamard.sum_norm_sum_sq {H : Matrix n n 𝕜} (hH : H.IsHadamard) (B : Finset n) :
     ∑ i, ‖∑ j ∈ B, H i j‖ ^ 2 = #B * Fintype.card n := by
   have key (j k : n) :
@@ -60,8 +64,9 @@ theorem IsHadamard.sum_norm_sum_sq {H : Matrix n n 𝕜} (hH : H.IsHadamard) (B 
     simp [key]
   exact_mod_cast h
 
-/-- **Lindsey's lemma.** In a Hadamard matrix of order `N` over `ℝ` or `ℂ`, the entries over a
-submatrix with rows `A` and columns `B` add up to at most `√(|A| · |B| · N)` in norm. -/
+/-- *Lindsey's lemma.* In a Hadamard matrix of order $`N` over $`\mathbb{R}` or $`\mathbb{C}`, the
+entries over a submatrix with rows {lean}`A` and columns {lean}`B` add up to at most
+$`\sqrt{|A| \cdot |B| \cdot N}` in norm. -/
 theorem IsHadamard.norm_sum_sum_le_sqrt {H : Matrix n n 𝕜} (hH : H.IsHadamard)
     (A B : Finset n) :
     ‖∑ i ∈ A, ∑ j ∈ B, H i j‖ ≤ √(#A * #B * Fintype.card n) := by

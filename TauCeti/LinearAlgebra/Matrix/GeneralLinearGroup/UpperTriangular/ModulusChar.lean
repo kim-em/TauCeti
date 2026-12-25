@@ -199,7 +199,7 @@ theorem borelModulusChar_eq_prod_zpow_fin {N : ℕ} (ν : G →* H) (t : Fin N �
   simp only [borelModulusChar_eq_prod_zpow, Fin.card_filter_lt_sub_card_filter_gt]
 
 /-- Single-coordinate evaluation of {name}`TauCeti.borelModulusChar` on {lean}`Fin N`:
-`δ_ℬ(Pi.mulSingle i x) = ν x ^ ((N : ℤ) - 1 - 2 * i)`. -/
+$`\delta_{\mathcal{B}}(\operatorname{Pi.mulSingle}(i, x)) = \nu(x)^{N - 1 - 2i}`. -/
 theorem borelModulusChar_mulSingle_fin {N : ℕ} (ν : G →* H) (i : Fin N) (x : G) :
     borelModulusChar ν (Pi.mulSingle i x) = ν x ^ ((N : ℤ) - 1 - 2 * (i : ℤ)) := by
   rw [borelModulusChar_mulSingle, Fin.card_filter_lt_sub_card_filter_gt]

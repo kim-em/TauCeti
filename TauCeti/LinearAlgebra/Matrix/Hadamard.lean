@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise products of matrix products and of block matrices
 
-The entrywise (Hadamard) product of two matrix products `L * R` and `L' * R'` is again a matrix
-product, through the product of the two inner index types. The left factor has the entrywise
-products of the columns of `L` and `L'`, and the right factor has the entrywise products of the
-rows of `R` and `R'`. This factorization gives the rank bounds for entrywise products in
-`TauCeti.LinearAlgebra.Matrix.Rank.Hadamard`. The entrywise product of two block matrices is the
-block matrix of the entrywise products of their blocks.
+The entrywise (Hadamard) product of two matrix products $`L \cdot R` and $`L' \cdot R'` is again a
+matrix product, through the product of the two inner index types. The left factor has the entrywise
+products of the columns of $`L` and $`L'`, and the right factor has the entrywise products of the
+rows of $`R` and $`R'`. This factorization gives the rank bounds for entrywise products in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.Rank.Hadamard`. The entrywise product of two block
+matrices is the block matrix of the entrywise products of their blocks.
 
 ## Main results
 
-* `Matrix.mul_hadamard_mul`: `(L * R) ⊙ (L' * R')` factors through the product of the inner
-  index types.
-* `Matrix.fromBlocks_hadamard_fromBlocks`: the entrywise product of two block matrices, blockwise.
+* {forward}`Matrix.mul_hadamard_mul`: $`(L \cdot R) \odot (L' \cdot R')` factors through the product
+  of the inner index types.
+* {forward}`Matrix.fromBlocks_hadamard_fromBlocks`: the entrywise product of two block matrices,
+  blockwise.
 -/
 
 public section
@@ -31,9 +35,10 @@ namespace Matrix
 
 variable {m n ι κ α : Type*} [Fintype ι] [Fintype κ] [NonUnitalCommSemiring α]
 
-/-- The entrywise product of two matrix products is a matrix product through the product of
-the two inner index types: the left factor has the entrywise products of the columns of `L`
-and `L'`, and the right factor has the entrywise products of the rows of `R` and `R'`. -/
+/-- The entrywise product of two matrix products is a matrix product through the product of the two
+inner index types: the left factor has the entrywise products of the columns of {lean}`L` and
+{lean}`L'`, and the right factor has the entrywise products of the rows of {lean}`R` and {lean}`R'`.
+-/
 theorem mul_hadamard_mul (L : Matrix m ι α) (R : Matrix ι n α) (L' : Matrix m κ α)
     (R' : Matrix κ n α) :
     (L * R) ⊙ (L' * R') =

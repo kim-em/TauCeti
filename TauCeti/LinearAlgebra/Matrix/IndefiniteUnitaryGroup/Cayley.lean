@@ -8,64 +8,74 @@ module
 public import TauCeti.Algebra.Ring.CayleyChart
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley transform of the unitary group of a sesquilinear form
 
-Let `R` be a commutative ring with an involution `star` and `A` a square matrix over `R`, the Gram
-matrix of the form `⟨z, w⟩ = star z ⬝ᵥ A *ᵥ w`. The **Cayley transform** of a square matrix `X` is
+Let $`R` be a commutative ring with an involution {name}`star` and $`A` a square matrix over $`R`,
+the Gram matrix of the form $`\langle z, w\rangle = \operatorname{star}(z) \cdot (A w)`. The *Cayley
+transform* of a square matrix $`X` is
 
-`c(X) = (1 - X) (1 + X)⁻¹` (`TauCeti.cayleyCoord 1`).
+$`c(X) = (1 - X) (1 + X)^{-1}` ({name}`TauCeti.cayleyCoord` with parameter $`1`).
 
-If `X` is skew-adjoint for the form, `star X * A + A * X = 0`, and `1 + X` is invertible, then
-`c(X)` preserves the form, because `⟨(1 - X) u, (1 - X) w⟩ = ⟨(1 + X) u, (1 + X) w⟩`. Conversely, if
-`g` preserves the form and `1 + g` is invertible, then `c(g)` is skew-adjoint for the form. When `2`
-is a unit, `1 + c(X) = 2 (1 + X)⁻¹` is invertible as soon as `1 + X` is, and `c` is its own inverse.
-So for an invertible Gram matrix `A` and `2` a unit, `c` is a bijection from the skew-adjoint `X`
-with `1 + X` invertible onto the elements `g` of `Matrix.unitaryGroupOf A` with `1 + g` invertible,
-with inverse `c` again (`Matrix.unitaryGroupOf.cayleyEquiv`). The skew-adjoint matrices are the Lie
-algebra of the unitary group, and the Cayley transform is a rational chart of the group around the
-identity, defined over the base ring.
+If $`X` is skew-adjoint for the form, {forward_lean}`star X * A + A * X = 0`, and $`1 + X` is
+invertible, then $`c(X)` preserves the form, because
+$`\langle(1 - X) u, (1 - X) w\rangle = \langle(1 + X) u, (1 + X) w\rangle`. Conversely, if $`g`
+preserves the form and $`1 + g` is invertible, then $`c(g)` is skew-adjoint for the form. When $`2`
+is a unit, $`1 + c(X) = 2 (1 + X)^{-1}` is invertible as soon as $`1 + X` is, and $`c` is its own
+inverse. So for an invertible Gram matrix $`A` and $`2` a unit, $`c` is a bijection from the
+skew-adjoint $`X` with $`1 + X` invertible onto the elements $`g` of the unitary group
+{name}`Matrix.unitaryGroupOf` of $`A` with $`1 + g` invertible, with inverse $`c` again
+({forward}`Matrix.unitaryGroupOf.cayleyEquiv`). The skew-adjoint matrices are the Lie algebra of
+the unitary group, and the Cayley transform is a
+rational chart of the group around the identity, defined over the base ring.
 
-The transform uses the ring-level Cayley coordinate `TauCeti.cayleyCoord 1 X`; its
-form-independent algebra is in `TauCeti.Algebra.Ring.CayleyChart`.
-Over `ℂ` and for `A = 1`, the transform `Matrix.cayley H = (1 + i H) (1 - i H)⁻¹` of a Hermitian
-matrix `H` is `c(-i H)` (`Matrix.cayley_eq_cayleyCoord_one`). The differential calculus of the
-Cayley chart over `ℂ` is in `TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley`.
+The transform uses the ring-level Cayley coordinate {name}`TauCeti.cayleyCoord` with parameter $`1`
+applied to $`X`; its form-independent algebra is in {module}`TauCeti.Algebra.Ring.CayleyChart`. Over
+$`\mathbb{C}` and for $`A = 1`, the transform $`\operatorname{cayley}(H) = (1 + i H) (1 - i H)^{-1}`
+of a Hermitian matrix $`H` is $`c(-i H)`
+({name (scope := "TauCeti.Analysis.Matrix.Cayley")}`Matrix.cayley_eq_cayleyCoord_one`). The
+differential calculus of the Cayley chart over $`\mathbb{C}` is in
+{module -checked}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley`.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.cayleyEquiv`: the bijection between the skew-adjoint `X` with `1 + X`
-  invertible and the elements `g` of the unitary group with `1 + g` invertible.
+* {forward}`Matrix.unitaryGroupOf.cayleyEquiv`: the bijection between the skew-adjoint $`X` with
+  $`1 + X` invertible and the elements $`g` of the unitary group with $`1 + g` invertible.
 
 ## Main results
 
-* `Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`: the Cayley transform of a skew-adjoint
-  matrix preserves the form.
-* `Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one`: the Cayley transform of a
+* {forward}`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`: the Cayley transform of a
+  skew-adjoint matrix preserves the form.
+* {forward}`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one`: the Cayley transform of a
   form-preserving matrix is skew-adjoint.
-* `TauCeti.cayleyCoord_one_cayleyCoord_one`: the Cayley transform is an involution where `1 + X` is
-  invertible.
-* `Matrix.star_cayleyCoord_one_mul_mul_inv`: `star c(X) * A * (1 + X)⁻¹ = star (1 + X)⁻¹ * A` for
-  skew-adjoint `X`.
+* {name}`TauCeti.cayleyCoord_one_cayleyCoord_one`: the Cayley transform is an involution where
+  $`1 + X` is invertible.
+* {forward}`Matrix.star_cayleyCoord_one_mul_mul_inv`:
+  $`\operatorname{star}(c(X)) A (1 + X)^{-1} = \operatorname{star}((1 + X)^{-1}) A` for skew-adjoint
+  $`X`.
 
 ## Provenance
 
-`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`,
-`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one`,
-`Matrix.star_cayleyCoord_one_mul_mul_inv` and `Matrix.unitaryGroupOf.cayleyEquiv` are adapted from
-`New.gram_two_smul_inv_cayleyDenom_sub_one`, `New.cayleyChart_cayleyChartInv`,
-`New.cayleyChart_injOn` and the identity `h_swap` in the proof of `New.logDerivU_cayleyChart` (file
-`src/Lib/DiscreteSeries/Haar/CayleyChart.lean`) in grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), which treat complex matrices and a Hermitian
-involution. The statement over a commutative ring with involution,
+{forward}`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`,
+{forward}`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one`,
+{forward}`Matrix.star_cayleyCoord_one_mul_mul_inv` and {forward}`Matrix.unitaryGroupOf.cayleyEquiv`
+are adapted from the source's Gram-matrix lemma for the inverse of the Cayley denominator, the
+source's lemma that the Cayley chart is a left inverse of its inverse, the source's injectivity
+lemma for the Cayley chart and the identity of the source in the proof of its lemma on the
+logarithmic derivative of the Cayley chart (in its Haar-measure Cayley chart file) in grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which treat
+complex matrices and a Hermitian involution. The statement over a commutative ring with involution,
 for an arbitrary Gram matrix, and the bijection with the skew-adjoint matrices are new here.
 
 ## References
 
-* A. Cayley, *Sur quelques propriétés des déterminants gauches*, J. Reine Angew. Math. **32**
+* A. Cayley, _Sur quelques propriétés des déterminants gauches_, J. Reine Angew. Math. *32*
   (1846), 119–123.
-* H. Weyl, *The Classical Groups*, Princeton University Press, 1939, Chapter II, §10 (Cayley's
+* H. Weyl, _The Classical Groups_, Princeton University Press, 1939, Chapter II, §10 (Cayley's
   rational parametrization).
 -/
 
@@ -83,9 +93,10 @@ section Form
 
 variable [StarRing R] {A : Matrix n n R}
 
-/-- **The Cayley transform of a skew-adjoint matrix preserves the form.** If
-`star X * A + A * X = 0` and `1 + X` is invertible, then `star c(X) * A * c(X) = A`: indeed
-`star (1 - X) * A * (1 - X) = star (1 + X) * A * (1 + X)`. -/
+/-- *The Cayley transform of a skew-adjoint matrix preserves the form.* If
+{lean}`star X * A + A * X = 0` and $`1 + X` is invertible, then
+$`\operatorname{star}(c(X)) A c(X) = A`: indeed
+{lean}`star (1 - X) * A * (1 - X) = star (1 + X) * A * (1 + X)`. -/
 theorem star_cayleyCoord_one_mul_mul_cayleyCoord_one (hXA : star X * A + A * X = 0)
     (hX : IsUnit (1 + X)) : star (cayleyCoord 1 X) * A * cayleyCoord 1 X = A := by
   have hP : (1 + X) * (1 + X)⁻¹ = 1 := mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hX)
@@ -100,9 +111,11 @@ theorem star_cayleyCoord_one_mul_mul_cayleyCoord_one (hXA : star X * A + A * X =
         simp only [star_mul, Matrix.mul_assoc]
     _ = A := by simp [hP]
 
-/-- For `X` skew-adjoint for the form, `star c(X) * A * (1 + X)⁻¹ = star (1 + X)⁻¹ * A`. This is the
+/-- For {lean}`X` skew-adjoint for the form,
+$`\operatorname{star}(c(X)) A (1 + X)^{-1} = \operatorname{star}((1 + X)^{-1}) A`. This is the
 identity that turns the derivative of the Cayley transform into a congruence
-(`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`). -/
+({name (scope := "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley")}`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`).
+-/
 theorem star_cayleyCoord_one_mul_mul_inv (hXA : star X * A + A * X = 0) :
     star (cayleyCoord 1 X) * A * (1 + X)⁻¹ = star (1 + X)⁻¹ * A := by
   by_cases hX : IsUnit (1 + X)
@@ -122,8 +135,8 @@ theorem star_cayleyCoord_one_mul_mul_inv (hXA : star X * A + A * X = 0) :
     _ = star (1 + X)⁻¹ * A := by
         rw [mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hX), Matrix.mul_one]
 
-/-- **The Cayley transform of a form-preserving matrix is skew-adjoint.** If
-`star g * A * g = A`, then `star c(g) * A + A * c(g) = 0`. -/
+/-- *The Cayley transform of a form-preserving matrix is skew-adjoint.* If
+{lean}`star g * A * g = A`, then $`\operatorname{star}(c(g)) A + A c(g) = 0`. -/
 theorem star_cayleyCoord_one_mul_add_mul_cayleyCoord_one {g : Matrix n n R}
     (hg : star g * A * g = A) : star (cayleyCoord 1 g) * A + A * cayleyCoord 1 g = 0 := by
   by_cases h1 : IsUnit (1 + g)
@@ -145,11 +158,11 @@ theorem star_cayleyCoord_one_mul_add_mul_cayleyCoord_one {g : Matrix n n R}
 
 namespace unitaryGroupOf
 
-/-- **The Cayley transform of the unitary group of a form.** For an invertible Gram matrix `A`
-and `2` a unit, `X ↦ (1 - X) (1 + X)⁻¹` is a bijection from the matrices `X` skew-adjoint for the
-form, `star X * A + A * X = 0`, with `1 + X` invertible, onto the elements `g` of
-`Matrix.unitaryGroupOf A` with `1 + g` invertible. Its inverse is again the Cayley transform
-`g ↦ (1 - g) (1 + g)⁻¹`. -/
+/-- *The Cayley transform of the unitary group of a form.* For an invertible Gram matrix {lean}`A`
+and $`2` a unit, $`X \mapsto (1 - X) (1 + X)^{-1}` is a bijection from the matrices $`X`
+skew-adjoint for the form, {forward_lean}`star X * A + A * X = 0`, with $`1 + X` invertible, onto
+the elements $`g` of {lean}`Matrix.unitaryGroupOf A` with $`1 + g` invertible. Its inverse is again
+the Cayley transform $`g \mapsto (1 - g) (1 + g)^{-1}`. -/
 noncomputable def cayleyEquiv (hA : IsUnit A) (h2 : IsUnit (2 : R)) :
     {X : Matrix n n R // star X * A + A * X = 0 ∧ IsUnit (1 + X)} ≃
       {g : unitaryGroupOf A // IsUnit (1 + ((g : GL n R) : Matrix n n R))} :=
@@ -167,15 +180,15 @@ noncomputable def cayleyEquiv (hA : IsUnit A) (h2 : IsUnit (2 : R)) :
     right_inv := fun g ↦ Subtype.ext (unitaryGroupOf.ext (by
       simpa using cayleyCoord_one_cayleyCoord_one h2' g.property)) }
 
-/-- The matrix of the image of `X` under `Matrix.unitaryGroupOf.cayleyEquiv` is its Cayley
-transform. -/
+/-- The matrix of the image of {lean}`X` under {name}`Matrix.unitaryGroupOf.cayleyEquiv` is its
+Cayley transform. -/
 @[simp]
 theorem coe_cayleyEquiv_apply (hA : IsUnit A) (h2 : IsUnit (2 : R))
     (X : {X : Matrix n n R // star X * A + A * X = 0 ∧ IsUnit (1 + X)}) :
     (((cayleyEquiv hA h2 X).val : GL n R) : Matrix n n R) = cayleyCoord 1 X.val :=
   val_ofMatrix hA _ _
 
-/-- The inverse of `Matrix.unitaryGroupOf.cayleyEquiv` is the Cayley transform. -/
+/-- The inverse of {name}`Matrix.unitaryGroupOf.cayleyEquiv` is the Cayley transform. -/
 @[simp]
 theorem coe_cayleyEquiv_symm_apply (hA : IsUnit A) (h2 : IsUnit (2 : R))
     (g : {g : unitaryGroupOf A // IsUnit (1 + ((g : GL n R) : Matrix n n R))}) :

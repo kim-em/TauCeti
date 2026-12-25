@@ -9,6 +9,9 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.NumberTheory.MulChar.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matched functions on complementary matrix blocks
@@ -19,13 +22,17 @@ spaces match if their values differ by the character of the determinant of the c
 matrix. Matching is the finite algebraic input for comparing theta integrals on complementary
 spaces.
 
-The partner definition follows `New.areMatched_stdRowDatum_stdColDatum` in `grh-lean`,
-`grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean`, at revision `72fead1`. The matching
-construction, uniqueness and translation follow `New.Exchange.areMatched_matchOf`,
-`New.AreMatched.unique` and `New.AreMatched.translate` in
-`grh/src/New/Determinant/Chain/SquareLaw.lean` at the same revision, including the comparison
-of completions `New.Exchange.exists_firstCols_eq_mul_of_invLastRows_eq`. The column covariance
-follows `New.AreMatched.right_mul` in `grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean`.
+The partner definition follows the source's lemma matching the standard row and column data in the
+grh-lean project, the file grh/src/Lib/SiegelWeil/Tower/LineGaussSums.lean, at revision 72fead1. The
+matching construction, uniqueness and translation follow the source's lemma that the exchange
+construction is matched, the source's uniqueness lemma for matched functions and the source's
+translation lemma for matched functions in the file grh/src/New/Determinant/Chain/SquareLaw.lean at
+the same revision, including the comparison of completions
+[New.Exchange.exists_firstCols_eq_mul_of_invLastRows_eq][SquareLaw-238]. The column
+covariance follows the source's lemma on right multiplication of matched functions in the file
+grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean.
+
+[SquareLaw-238]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/SquareLaw.lean#L238
 -/
 
 public section
@@ -42,7 +49,7 @@ variable {A C b a : Type*} [CommRing A] [CommMonoidWithZero C]
 variable (O : Subring A) (χ : MulChar O C)
 
 /-- Partners have support on complementary blocks of integral invertible matrices and
-satisfy the determinant matching identity there. The coordinate order is `b ⊕ a`. -/
+satisfy the determinant matching identity there. The coordinate order is $`b \oplus a`. -/
 structure AreMatrixPartners (Φ : Matrix a (b ⊕ a) A → C) (Ψ : Matrix (b ⊕ a) b A → C) : Prop where
   /-- The row datum is supported on last rows of integral inverses. -/
   row_support : ∀ x, Φ x ≠ 0 → ∃ k : GL (b ⊕ a) O,
@@ -118,7 +125,7 @@ theorem AreMatrixPartners.col_mul_right (h : O.AreMatrixPartners χ Φ Ψ)
 variable (O χ Ψ) in
 /-- The candidate row partner evaluates the determinant-weighted column datum at a completion
 of the given row frame, and is zero if there is no integral completion. The support and
-change-of-basis laws in `areMatrixPartners_matrixRowPartner` make it a partner. -/
+change-of-basis laws in {forward}`areMatrixPartners_matrixRowPartner` make it a partner. -/
 noncomputable def matrixRowPartner : Matrix a (b ⊕ a) A → C :=
   Function.extend (fun g : GL (b ⊕ a) O ↦ g⁻¹.val.toRows₂.map Subtype.val)
     (fun g ↦ χ g.val.det * Ψ (g.val.toCols₁.map Subtype.val)) 0
@@ -155,7 +162,7 @@ theorem areMatrixPartners_matrixRowPartner
   by_contra hn
   exact hx (matrixRowPartner_eq_zero x hn)
 
-/-- Any row partner is equal to the one constructed by `matrixRowPartner`. -/
+/-- Any row partner is equal to the one constructed by {name}`matrixRowPartner`. -/
 theorem AreMatrixPartners.eq_matrixRowPartner (h : O.AreMatrixPartners χ Φ Ψ) :
     Φ = O.matrixRowPartner χ Ψ :=
   h.row_eq (areMatrixPartners_matrixRowPartner h.col_support h.col_mul_right)
@@ -172,8 +179,8 @@ theorem existsUnique_areMatrixPartners_iff :
   exact ⟨O.matrixRowPartner χ Ψ, areMatrixPartners_matrixRowPartner hs he,
     fun _ h ↦ h.eq_matrixRowPartner⟩
 
-/-- Translating the column frame by the inverse of `k` corresponds to right translation on
-row frames, with the row function multiplied by the character of `det k`. -/
+/-- Translating the column frame by the inverse of {lean}`k` corresponds to right translation on
+row frames, with the row function multiplied by the character of $`\det k`. -/
 theorem AreMatrixPartners.translate (h : O.AreMatrixPartners χ Φ Ψ) (k : GL (b ⊕ a) O) :
     O.AreMatrixPartners χ (fun x ↦ χ k.val.det * Φ (x * k.val.map Subtype.val))
       (fun y ↦ Ψ (k⁻¹.val.map Subtype.val * y)) := by
@@ -199,8 +206,9 @@ theorem AreMatrixPartners.translate (h : O.AreMatrixPartners χ Φ Ψ) (k : GL (
     have hm : k.val * (k⁻¹ * g).val = g.val := by rw [← Units.val_mul, mul_inv_cancel_left]
     rw [← hr, ← hcol, h.apply_toRows₂_inv_eq (k⁻¹ * g), ← mul_assoc, ← map_mul, ← det_mul, hm]
 
-/-- The indicator with value `c` at a column matrix has a unique partner exactly when `c = 0`,
-or the group of changes of column basis is trivial and the matrix has an integral completion. -/
+/-- The indicator with value {lean}`c` at a column matrix has a unique partner exactly when
+$`c = 0`, or the group of changes of column basis is trivial and the matrix has an integral
+completion. -/
 theorem existsUnique_areMatrixPartners_single_iff [DecidableEq (Matrix (b ⊕ a) b A)]
     (O : Subring A) (χ : MulChar O C) (Y : Matrix (b ⊕ a) b A) (c : C) :
     (∃! Φ, O.AreMatrixPartners χ Φ (Pi.single Y c)) ↔

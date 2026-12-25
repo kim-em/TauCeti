@@ -8,48 +8,55 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Hankel.RepresentingMeasure
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic representations of singular positive Hankel sequences
 
-Let `m : ℕ → ℝ` be a sequence whose infinite Hankel matrix `(m (i + j))_{i,j ∈ ℕ}` is positive
-semidefinite, and suppose that its section `hankelMatrix m n` of size `n` is not positive
-definite. Then `m` is the moment sequence of finitely many positive point masses: there are a
-finite set `s ⊆ ℝ` with fewer than `n` points and weights `w` positive on `s` such that
-`m k = ∑_{x ∈ s} w x * x ^ k` for every `k`. The section of every size `N` then has rank
-`min N |s|`.
+Let $`m : \mathbb{N} \to \mathbb{R}` be a sequence whose infinite Hankel matrix
+$`(m (i + j))_{i,j \in \mathbb{N}}` is positive semidefinite, and suppose that its section
+{forward_lean (ns := TauCeti)}`hankelMatrix m n` of size $`n` is not positive definite. Then $`m` is
+the moment sequence of finitely many positive point masses: there are a finite set
+$`s \subseteq \mathbb{R}` with fewer than $`n` points and weights $`w` positive on $`s` such that
+$`m(k) = \sum_{x \in s} w(x) \cdot x^k` for every $`k`. The section of every size $`N` then has rank
+$`\min(N, |s|)`.
 
 ## Proof outline
 
-The proof follows Schmüdgen. Let `r < n` be a size with `hankelMatrix m r` positive definite and
-`hankelMatrix m (r + 1)` not (the section of size `0` is positive definite). A nonzero polynomial
-`p` of degree at most `r` with `L_m (p * p) = 0` exists, and the Riesz functional `L_m` vanishes
-on the ideal `(p)`, since the kernel of a positive Hankel form is an ideal. If a sum of squares
-`a * a + b * b` divides `p = (a * a + b * b) * h` with `deg b < deg (a * a + b * b)`, then
-`0 = L_m (p * h) = L_m ((a h) ^ 2) + L_m ((b h) ^ 2)` forces `L_m ((b h) ^ 2) = 0` with
-`deg (b h) < r`, against positive definiteness. Taking `(X - x) ^ 2` for a real `x`, and
-`(X - u) ^ 2 + v ^ 2` for a non-real complex root `u + i v`, shows that `p` is a constant multiple
-of the product of `X - x` over its distinct real roots `x`. Modulo `p` every polynomial is
-congruent to its Lagrange interpolant at these roots, so `L_m q = ∑_x q(x) L_m(ℓ_x)` for the
-Lagrange basis `ℓ_x`, and `L_m(ℓ_x) = L_m(ℓ_x ^ 2) > 0`. The ranks follow from the rank formula
-`TauCeti.RepresentsUpTo.rank_hankelMatrix_eq_min` for the measure `∑_x L_m(ℓ_x) δ_x`.
+The proof follows Schmüdgen. Let $`r < n` be a size with
+{forward_lean (ns := TauCeti)}`hankelMatrix m r` positive definite and
+{forward_lean (ns := TauCeti)}`hankelMatrix m (r + 1)` not (the section of size $`0` is positive
+definite). A nonzero polynomial $`p` of degree at most $`r` with $`L_m(p \cdot p) = 0` exists, and
+the Riesz functional $`L_m` vanishes on the ideal $`(p)`, since the kernel of a positive Hankel form
+is an ideal. If a sum of squares $`a \cdot a + b \cdot b` divides
+$`p = (a \cdot a + b \cdot b) \cdot h` with $`\deg b < \deg (a \cdot a + b \cdot b)`, then
+$`0 = L_m(p \cdot h) = L_m((a h)^2) + L_m((b h)^2)` forces $`L_m ((b h)^2) = 0` with
+$`\deg(b(h)) < r`, against positive definiteness. Taking $`(X - x)^2` for a real $`x`, and
+$`(X - u)^2 + v^2` for a non-real complex root $`u + i v`, shows that $`p` is a constant multiple of
+the product of $`X - x` over its distinct real roots $`x`. Modulo $`p` every polynomial is congruent
+to its Lagrange interpolant at these roots, so $`L_m q = \sum_x q(x) L_m(\mathcal{l}_x)` for the
+Lagrange basis $`\mathcal{l}_x`, and $`L_m(\mathcal{l}_x) = L_m(\mathcal{l}_x^2) > 0`. The ranks
+follow from the rank formula {name}`TauCeti.RepresentsUpTo.rank_hankelMatrix_eq_min` for the measure
+$`\sum_x L_m(\mathcal{l}_x) \delta_x`.
 
 ## Main results
 
-* `TauCeti.exists_atomic_of_not_posDef`: a positive semidefinite Hankel sequence with a section
-  of size `n` that is not positive definite is the moment sequence of fewer than `n` positive
-  point masses, and its sections have the ranks given by the number of atoms.
-* `TauCeti.exists_atomic_of_isSolution`: a solution of a linear recurrence of order `r` with a
-  positive semidefinite section of size `r` is the moment sequence of at most `r` positive point
-  masses.
+* {forward}`TauCeti.exists_atomic_of_not_posDef`: a positive semidefinite Hankel sequence with a
+  section of size $`n` that is not positive definite is the moment sequence of fewer than $`n`
+  positive point masses, and its sections have the ranks given by the number of atoms.
+* {forward}`TauCeti.exists_atomic_of_isSolution`: a solution of a linear recurrence of order $`r`
+  with a positive semidefinite section of size $`r` is the moment sequence of at most $`r` positive
+  point masses.
 
 ## References
 
-* K. Schmüdgen, *Ten Lectures on the Moment Problem*, arXiv:2008.12698, Proposition 1.13, p. 15,
+* K. Schmüdgen, _Ten Lectures on the Moment Problem_, arXiv:2008.12698, Proposition 1.13, p. 15,
   and Theorem 9.5, p. 69.
-* R. E. Curto and L. A. Fialkow, *Recursiveness, positivity, and truncated moment problems*,
+* R. E. Curto and L. A. Fialkow, _Recursiveness, positivity, and truncated moment problems_,
   Houston J. Math. 17 (1991), 603–635, Theorems 2.4 and 3.9, for
-  `TauCeti.exists_atomic_of_isSolution`.
+  {forward}`TauCeti.exists_atomic_of_isSolution`.
 -/
 
 public section
@@ -60,9 +67,10 @@ namespace TauCeti
 
 variable {m : ℕ → ℝ} {r : ℕ} {p : ℝ[X]}
 
-/-- If `p ≠ 0` of degree at most `r` lies in the kernel of `L_m`, which is nonnegative on squares
-and positive on the squares of the nonzero polynomials of degree less than `r`, then no sum of
-squares `a * a + b * b` with `deg b < deg (a * a + b * b)` and `b ≠ 0` divides `p`. -/
+/-- If $`p \ne 0` of degree at most {lean}`r` lies in the kernel of $`L_m`, which is nonnegative on
+squares and positive on the squares of the nonzero polynomials of degree less than {lean}`r`, then
+no sum of squares $`a \cdot a + b \cdot b` with $`\deg b < \deg (a \cdot a + b \cdot b)` and
+$`b \ne 0` divides {lean}`p`. -/
 private theorem not_mul_self_add_mul_self_dvd
     (hm : ∀ q : ℝ[X], 0 ≤ rieszFunctional m (q * q)) (hr : (hankelMatrix m r).PosDef)
     (hp0 : p ≠ 0) (hpr : p.natDegree ≤ r) (hp : ∀ q, rieszFunctional m (p * q) = 0)
@@ -78,8 +86,8 @@ private theorem not_mul_self_add_mul_self_dvd
   rw [show (a * a + b * b) * h * h = a * h * (a * h) + b * h * (b * h) by ring, map_add] at hsum
   linarith [hm (a * h), (posDef_hankelMatrix_iff m r).mp hr _ hbh hdeg]
 
-/-- Under the hypotheses of `not_mul_self_add_mul_self_dvd`, `p` is a nonzero constant multiple of
-the product of `X - x` over its distinct real roots `x`. -/
+/-- Under the hypotheses of {name}`not_mul_self_add_mul_self_dvd`, {lean}`p` is a nonzero constant
+multiple of the product of $`X - x` over its distinct real roots $`x`. -/
 private theorem exists_eq_C_mul_nodal
     (hm : ∀ q : ℝ[X], 0 ≤ rieszFunctional m (q * q)) (hr : (hankelMatrix m r).PosDef)
     (hp0 : p ≠ 0) (hpr : p.natDegree ≤ r) (hp : ∀ q, rieszFunctional m (p * q) = 0) :
@@ -123,9 +131,9 @@ private theorem exists_eq_C_mul_nodal
   exact ⟨q.coeff 0, fun h => hq0 (by rw [eq_C_of_natDegree_eq_zero hqdeg, h, C_0]),
     by rw [hq, mul_comm]⟩
 
-/-- If `L_m` vanishes on the multiples of `C c * nodal Z id` with `c ≠ 0`, then
-`L_m q = ∑_{x ∈ Z} q(x) L_m(ℓ_x)` for every polynomial `q`, where `ℓ_x` is the Lagrange basis
-at the points of `Z`. -/
+/-- If $`L_m` vanishes on the multiples of {lean}`C c * nodal Z id` with $`c \ne 0`, then
+$`L_m q = \sum_{x \in Z} q(x) L_m(\mathcal{l}_x)` for every polynomial {lean}`q`, where
+$`\mathcal{l}_x` is the Lagrange basis at the points of {lean}`Z`. -/
 private theorem rieszFunctional_eq_sum_eval_mul {Z : Finset ℝ} {c : ℝ} (hc : c ≠ 0)
     (hp : ∀ q, rieszFunctional m (C c * nodal Z id * q) = 0) (q : ℝ[X]) :
     rieszFunctional m q = ∑ x ∈ Z, q.eval x * rieszFunctional m (Lagrange.basis Z id x) := by
@@ -138,9 +146,10 @@ private theorem rieszFunctional_eq_sum_eval_mul {Z : Finset ℝ} {c : ℝ} (hc :
     interpolate_apply, map_sum]
   exact Finset.sum_congr rfl fun x _ => by rw [← smul_eq_C_mul, map_smul, smul_eq_mul, id_eq]
 
-/-- If the infinite Hankel matrix of `m` is positive semidefinite and its section of size `n` is
-not positive definite, then for some `r < n` the section of size `r` is positive definite and a
-nonzero polynomial `p` of degree at most `r` has `L_m (p * q) = 0` for every `q`. -/
+/-- If the infinite Hankel matrix of {lean}`m` is positive semidefinite and its section of size
+{lean}`n` is not positive definite, then for some $`r < n` the section of size $`r` is positive
+definite and a nonzero polynomial $`p` of degree at most $`r` has $`L_m(p \cdot q) = 0` for every
+$`q`. -/
 private theorem exists_rieszFunctional_mul_eq_zero {n : ℕ}
     (hm : (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef) (hn : ¬ (hankelMatrix m n).PosDef) :
     ∃ r < n, (hankelMatrix m r).PosDef ∧ ∃ p : ℝ[X], p ≠ 0 ∧ p.natDegree ≤ r ∧
@@ -160,11 +169,11 @@ private theorem exists_rieszFunctional_mul_eq_zero {n : ℕ}
     rieszFunctional_mul_eq_zero_of_posSemidef_hankel hm
       (le_antisymm hpp ((posSemidef_hankel_iff m).mp hm p))⟩
 
-/-- **Atomic representation of a singular positive Hankel sequence.** If the infinite Hankel
-matrix of `m` is positive semidefinite and its section of size `n` is not positive definite, then
-there are a finite set `s` with fewer than `n` points and weights `w` positive on `s` with
-`m k = ∑_{x ∈ s} w x * x ^ k` for every `k`, and the section of every size `N` has rank
-`min N |s|`. See Schmüdgen, Proposition 1.13 and Theorem 9.5. -/
+/-- *Atomic representation of a singular positive Hankel sequence.* If the infinite Hankel matrix of
+{lean}`m` is positive semidefinite and its section of size {lean}`n` is not positive definite, then
+there are a finite set $`s` with fewer than {lean}`n` points and weights $`w` positive on $`s` with
+$`m(k) = \sum_{x \in s} w(x) \cdot x^k` for every $`k`, and the section of every size $`N` has rank
+$`\min(N, |s|)`. See Schmüdgen, Proposition 1.13 and Theorem 9.5. -/
 theorem exists_atomic_of_not_posDef {n : ℕ}
     (hm : (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef)
     (hn : ¬ (hankelMatrix m n).PosDef) :
@@ -201,11 +210,11 @@ theorem exists_atomic_of_not_posDef {n : ℕ}
   rw [hmk]
   exact rank_hankelMatrix_sum_mul_pow hw N
 
-/-- **Atomic representation of a positive semidefinite recursively generated sequence.** If `m`
-solves a linear recurrence `E` of order `r` and the Hankel section of size `r` is positive
-semidefinite, then there are a finite set `s` with at most `r` points and weights `w` positive on
-`s` with `m k = ∑_{x ∈ s} w x * x ^ k` for every `k`, and the section of every size `N` has rank
-`min N |s|`. -/
+/-- *Atomic representation of a positive semidefinite recursively generated sequence.* If {lean}`m`
+solves a linear recurrence {lean}`E` of order $`r` and the Hankel section of size $`r` is positive
+semidefinite, then there are a finite set $`s` with at most $`r` points and weights $`w` positive on
+$`s` with $`m(k) = \sum_{x \in s} w(x) \cdot x^k` for every $`k`, and the section of every size $`N`
+has rank $`\min(N, |s|)`. -/
 theorem exists_atomic_of_isSolution {E : LinearRecurrence ℝ} (hE : E.IsSolution m)
     (hm : (hankelMatrix m E.order).PosSemidef) :
     ∃ (s : Finset ℝ) (w : ℝ → ℝ), s.card ≤ E.order ∧ (∀ x ∈ s, 0 < w x) ∧

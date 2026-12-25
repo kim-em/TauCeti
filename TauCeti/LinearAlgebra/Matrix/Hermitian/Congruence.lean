@@ -12,30 +12,37 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Complex
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.LinearAlgebra.Matrix.Kronecker.MulLeftMulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The congruence action on hermitian matrices over a quadratic algebra
 
-Let `E` be a commutative algebra over a field `F` with an involution `star` whose fixed ring is
-`F`, and which has a unit `t` with `star t = -t`; for instance a quadratic étale algebra `E / F`
-in characteristic different from `2` with its nontrivial involution. A matrix `C : Matrix n n E`
-acts on the hermitian matrices, and on the skew-hermitian matrices, by the congruence
-`Y ↦ C * Y * Cᴴ`. These are `F`-vector spaces of dimension `n ^ 2`
-(`Matrix.finrank_selfAdjoint_submodule`, `Matrix.finrank_skewAdjoint_submodule`), and the
-congruence has `F`-determinant `N_{E/F}(det C) ^ n` on both
-(`Matrix.det_selfAdjointConjugate`, `Matrix.det_skewAdjointConjugate`).
+Let $`E` be a commutative algebra over a field $`F` with an involution {name}`star` whose fixed ring
+is $`F`, and which has a unit $`t` with {forward_lean}`star t = -t`; for instance a quadratic étale
+algebra $`E / F` in characteristic different from $`2` with its nontrivial involution. A matrix
+$`C \in \operatorname{Matrix}(n, n, E)` acts on the hermitian matrices, and on the skew-hermitian
+matrices, by the congruence $`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}`. These are $`F`-vector
+spaces of dimension $`n^2` ({forward}`Matrix.finrank_selfAdjoint_submodule`,
+{forward}`Matrix.finrank_skewAdjoint_submodule`), and the congruence has $`F`-determinant
+$`N_{E/F}(\det C)^n` on both ({forward}`Matrix.det_selfAdjointConjugate`,
+{forward}`Matrix.det_skewAdjointConjugate`).
 
 This is the determinant that computes the modulus character of the Siegel parabolic subgroup of a
-unitary group in `2 n` variables: the unipotent radical is a space of `n × n` hermitian (or
-skew-hermitian) matrices, and the Levi factor acts on it by `Y ↦ λ • C * Y * Cᴴ`, with
-`F`-determinant `λ ^ (n ^ 2) * N_{E/F}(det C) ^ n` (`Matrix.det_smul_selfAdjointConjugate`).
-Over `ℂ / ℝ` the norm is `Complex.normSq` (`Matrix.det_selfAdjointConjugate_complex`).
-A similitude `Dᴴ * U * A = c • U` of a hermitian unit `U` acts on the coordinates `U * M` by
-such a scaled congruence (`Matrix.mul_mul_mul_eq_smul_mul_mul_conjTranspose`).
+unitary group in $`2 n` variables: the unipotent radical is a space of $`n \times n` hermitian (or
+skew-hermitian) matrices, and the Levi factor acts on it by
+$`Y \mapsto \lambda \cdot C \cdot Y \cdot C^{\mathsf{H}}`, with $`F`-determinant
+$`\lambda^{n^2} \cdot N_{E/F}(\det C)^n` ({forward}`Matrix.det_smul_selfAdjointConjugate`). Over
+$`\mathbb{C} / \mathbb{R}` the norm is {name}`Complex.normSq`
+({forward}`Matrix.det_selfAdjointConjugate_complex`). A similitude
+$`D^{\mathsf{H}} \cdot U \cdot A = c \cdot U` of a hermitian unit $`U` acts on the coordinates
+$`U \cdot M` by such a scaled congruence
+({forward}`Matrix.mul_mul_mul_eq_smul_mul_mul_conjTranspose`).
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li, C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li, C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.1.
 -/
 
@@ -50,15 +57,16 @@ namespace Matrix
 variable {F E : Type*} [Field F] [StarMul F] [TrivialStar F] [CommRing E] [StarRing E]
   [Algebra F E] [StarModule F E] {n : Type*} [Fintype n]
 
-/-- The congruence `Y ↦ C * Y * Cᴴ` commutes with conjugate transposition. -/
+/-- The congruence $`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}` commutes with conjugate
+transposition. -/
 theorem mulLeft_comp_mulRight_conjTranspose_star (C Y : Matrix n n E) :
     (LinearMap.mulLeft E C ∘ₗ LinearMap.mulRight E Cᴴ) (star Y) =
       star ((LinearMap.mulLeft E C ∘ₗ LinearMap.mulRight E Cᴴ) Y) := by
   simp [star_eq_conjTranspose, conjTranspose_mul, Matrix.mul_assoc]
 
 variable (F) in
-/-- The congruence action `Y ↦ C * Y * Cᴴ` of a matrix `C` over `E` on the hermitian matrices,
-as an `F`-linear map. -/
+/-- The congruence action $`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}` of a matrix {lean}`C` over
+{lean}`E` on the hermitian matrices, as an {lean}`F`-linear map. -/
 def selfAdjointConjugate (C : Matrix n n E) :
     selfAdjoint.submodule F (Matrix n n E) →ₗ[F] selfAdjoint.submodule F (Matrix n n E) :=
   (LinearMap.mulLeft E C ∘ₗ LinearMap.mulRight E Cᴴ).restrictSelfAdjoint F
@@ -71,8 +79,8 @@ theorem coe_selfAdjointConjugate_apply (C : Matrix n n E)
   simp [selfAdjointConjugate, Matrix.mul_assoc]
 
 variable (F) in
-/-- The congruence action `Y ↦ C * Y * Cᴴ` of a matrix `C` over `E` on the skew-hermitian
-matrices, as an `F`-linear map. -/
+/-- The congruence action $`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}` of a matrix {lean}`C` over
+{lean}`E` on the skew-hermitian matrices, as an {lean}`F`-linear map. -/
 def skewAdjointConjugate (C : Matrix n n E) :
     skewAdjoint.submodule F (Matrix n n E) →ₗ[F] skewAdjoint.submodule F (Matrix n n E) :=
   (LinearMap.mulLeft E C ∘ₗ LinearMap.mulRight E Cᴴ).restrictSkewAdjoint F
@@ -84,10 +92,12 @@ theorem coe_skewAdjointConjugate_apply (C : Matrix n n E)
     (skewAdjointConjugate F C Y : Matrix n n E) = C * Y * Cᴴ := by
   simp [skewAdjointConjugate, Matrix.mul_assoc]
 
-/-- The two-sided multiplication `M ↦ D * M * A'` in the coordinates `P = U * M`, for a
-hermitian unit `U` with `Dᴴ * U * A = c • U` and `A * A' = 1`, is the scaled congruence
-`P ↦ c⁻¹ • (C * P * Cᴴ)` by `C = U * D * U⁻¹`. This turns a sesquilinear similitude into
-`skewAdjointConjugate` or `selfAdjointConjugate`. -/
+/-- The two-sided multiplication $`M \mapsto D \cdot M \cdot A'` in the coordinates
+$`P = U \cdot M`, for a hermitian unit {lean}`U` with {lean}`Dᴴ * U * A = c • U` and
+$`A \cdot A' = 1`, is the scaled congruence
+$`P \mapsto c^{-1} \cdot (C \cdot P \cdot C^{\mathsf{H}})` by $`C = U \cdot D \cdot U^{-1}`. This
+turns a sesquilinear similitude into {name}`skewAdjointConjugate` or {name}`selfAdjointConjugate`.
+-/
 theorem mul_mul_mul_eq_smul_mul_mul_conjTranspose [DecidableEq n] (U : (Matrix n n E)ˣ)
     (hU : (U : Matrix n n E)ᴴ = U) {A A' D : Matrix n n E} (hA : A * A' = 1) (c : Eˣ)
     (hD : Dᴴ * (U : Matrix n n E) * A = (c : E) • (U : Matrix n n E)) (M : Matrix n n E) :
@@ -112,7 +122,8 @@ section Dimension
 variable [Nontrivial E] {t : Eˣ}
 
 variable (F E n) in
-/-- The hermitian `n × n` matrices over `E` form an `F`-vector space of dimension `n ^ 2`. -/
+/-- The hermitian $`n \times n` matrices over {lean}`E` form an {lean}`F`-vector space of dimension
+$`n^2`. -/
 theorem finrank_selfAdjoint_submodule [Invertible (2 : F)]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) :
@@ -121,7 +132,8 @@ theorem finrank_selfAdjoint_submodule [Invertible (2 : F)]
     Module.finrank_self, mul_one, sq]
 
 variable (F E n) in
-/-- The skew-hermitian `n × n` matrices over `E` form an `F`-vector space of dimension `n ^ 2`. -/
+/-- The skew-hermitian $`n \times n` matrices over {lean}`E` form an {lean}`F`-vector space of
+dimension $`n^2`. -/
 theorem finrank_skewAdjoint_submodule [Invertible (2 : F)]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) :
@@ -135,8 +147,8 @@ section Determinant
 
 variable [DecidableEq n] [Invertible (2 : F)] {t : Eˣ}
 
-/-- **The determinant of the congruence action on hermitian matrices**: `Y ↦ C * Y * Cᴴ` has
-`F`-determinant `N_{E/F}(det C) ^ n`. -/
+/-- *The determinant of the congruence action on hermitian matrices*:
+$`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}` has {lean}`F`-determinant $`N_{E/F}(\det C)^n`. -/
 theorem det_selfAdjointConjugate
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (C : Matrix n n E) :
@@ -148,8 +160,8 @@ theorem det_selfAdjointConjugate
     det_mulLeft_comp_mulRight, det_conjTranspose, map_pow,
     TauCeti.algebraMap_norm_eq_star_mul_self hfix ht, mul_pow, mul_comm]
 
-/-- **The determinant of the congruence action on skew-hermitian matrices**: `Y ↦ C * Y * Cᴴ`
-has `F`-determinant `N_{E/F}(det C) ^ n`. -/
+/-- *The determinant of the congruence action on skew-hermitian matrices*:
+$`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}` has {lean}`F`-determinant $`N_{E/F}(\det C)^n`. -/
 theorem det_skewAdjointConjugate
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (C : Matrix n n E) :
@@ -157,9 +169,9 @@ theorem det_skewAdjointConjugate
   rw [skewAdjointConjugate, LinearMap.det_restrictSkewAdjoint ht, ← selfAdjointConjugate,
     det_selfAdjointConjugate hfix ht]
 
-/-- **The determinant of the scaled congruence action on hermitian matrices**: the scaled
-congruence `Y ↦ a • (C * Y * Cᴴ)` has `F`-determinant `a ^ (n ^ 2) * N_{E/F}(det C) ^ n`. Its
-absolute value is the modulus of the Siegel Levi action. -/
+/-- *The determinant of the scaled congruence action on hermitian matrices*: the scaled congruence
+{lean}`fun Y : Matrix n n E => a • (C * Y * Cᴴ)` has {lean}`F`-determinant
+$`a^{n^2} \cdot N_{E/F}(\det C)^n`. Its absolute value is the modulus of the Siegel Levi action. -/
 theorem det_smul_selfAdjointConjugate [Nontrivial E]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (a : F) (C : Matrix n n E) :
@@ -168,9 +180,9 @@ theorem det_smul_selfAdjointConjugate [Nontrivial E]
   rw [LinearMap.det_smul, finrank_selfAdjoint_submodule F E n hfix ht,
     det_selfAdjointConjugate hfix ht]
 
-/-- **The determinant of the scaled congruence action on skew-hermitian matrices**: the scaled
-congruence `Y ↦ a • (C * Y * Cᴴ)` has `F`-determinant `a ^ (n ^ 2) * N_{E/F}(det C) ^ n`. Its
-absolute value is the modulus of the Siegel Levi action. -/
+/-- *The determinant of the scaled congruence action on skew-hermitian matrices*: the scaled
+congruence {lean}`fun Y : Matrix n n E => a • (C * Y * Cᴴ)` has {lean}`F`-determinant
+$`a^{n^2} \cdot N_{E/F}(\det C)^n`. Its absolute value is the modulus of the Siegel Levi action. -/
 theorem det_smul_skewAdjointConjugate [Nontrivial E]
     (hfix : ∀ c : E, IsSelfAdjoint c → c ∈ Set.range (algebraMap F E))
     (ht : (t : E) ∈ skewAdjoint E) (a : F) (C : Matrix n n E) :
@@ -181,8 +193,9 @@ theorem det_smul_skewAdjointConjugate [Nontrivial E]
 
 end Determinant
 
-/-- **The congruence action on complex hermitian matrices**: over `ℂ / ℝ`, `Y ↦ C * Y * Cᴴ` has
-real determinant `|det C| ^ (2 n)`, written `normSq (det C) ^ n`. -/
+/-- *The congruence action on complex hermitian matrices*: over $`\mathbb{C} / \mathbb{R}`,
+$`Y \mapsto C \cdot Y \cdot C^{\mathsf{H}}` has real determinant $`|\det C|^{2 n}`, written
+$`\operatorname{normSq}(\det C)^n`. -/
 theorem det_selfAdjointConjugate_complex [DecidableEq n] (C : Matrix n n ℂ) :
     LinearMap.det (selfAdjointConjugate ℝ C) = Complex.normSq C.det ^ Fintype.card n := by
   rw [← Algebra.norm_complex_apply]

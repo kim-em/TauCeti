@@ -8,56 +8,63 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import TauCeti.LinearAlgebra.Matrix.LDU
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The LU factorization
 
-An *LU factorization* of a square matrix `A` is an equation `A = L * U` with `L` unit lower
-triangular and `U` upper triangular. This is the factorization computed by Gaussian elimination
-without pivoting. For a matrix indexed by `Fin n`, its *leading principal block* of order `k ≤ n`
-is the submatrix on the first `k` rows and columns, and its determinant is the leading principal
-minor of order `k`.
+An _LU factorization_ of a square matrix $`A` is an equation $`A = L \cdot U` with $`L` unit lower
+triangular and $`U` upper triangular. This is the factorization computed by Gaussian elimination
+without pivoting. For a matrix indexed by {forward_lean}`Fin n`, its _leading principal block_ of
+order $`k \le n` is the submatrix on the first $`k` rows and columns, and its determinant is the
+leading principal minor of order $`k`.
 
-The leading block of order `k` of `L * U` is the product of the leading blocks of `L` and `U`, so
-the leading minors of `A` are the partial products `u₀₀ ⋯ u_(k−1)(k−1)` of the diagonal of `U`.
-Over a field, `A` has exactly one LU factorization if and only if its proper leading minors, of
-orders `0, …, n − 1`, are nonzero; `A` itself may be singular. When they are units, row reduction
-by a unit lower triangular matrix makes `A` upper triangular, which gives the factorization over
-any commutative ring. When they are nonzero, the diagonal entries `u₀₀, …, u_(n−2)(n−2)` are
-nonzero, and these are exactly the pivots needed to compare two factorizations column by column.
-When a proper leading minor vanishes, some `u_tt` with `t + 1 < n` vanishes, row `t` of `U` then
-starts strictly to the right of the diagonal, and moving a multiple of column `t + 1` of `L` into
-column `t` (an elementary transvection, undone on `U`) gives a second factorization.
+The leading block of order $`k` of $`L \cdot U` is the product of the leading blocks of $`L` and
+$`U`, so the leading minors of $`A` are the partial products $`u_{00} \cdots u_{k-1}(k-1)` of the
+diagonal of $`U`. Over a field, $`A` has exactly one LU factorization if and only if its proper
+leading minors, of orders $`0, \ldots, n - 1`, are nonzero; $`A` itself may be singular. When they
+are units, row reduction by a unit lower triangular matrix makes $`A` upper triangular, which gives
+the factorization over any commutative ring. When they are nonzero, the diagonal entries
+$`u_{00}, \ldots, u_{n-2}(n-2)` are nonzero, and these are exactly the pivots needed to compare two
+factorizations column by column. When a proper leading minor vanishes, some $`u_{tt}` with
+$`t + 1 < n` vanishes, row $`t` of $`U` then starts strictly to the right of the diagonal, and
+moving a multiple of column $`t + 1` of $`L` into column $`t` (an elementary transvection, undone on
+$`U`) gives a second factorization.
 
 ## Main definitions
 
-* `Matrix.leadingBlock A k hk`: the leading principal block of order `k ≤ n` of `A`.
-* `Matrix.trailingBlock A k`: the trailing principal block of order `n - k` of `A`.
-* `Matrix.IsLU A L U`: `L` is unit lower triangular, `U` is upper triangular and `L * U = A`.
+* {forward}`Matrix.leadingBlock` of $`A`, $`k` and a proof $`hk` of $`k \le n`: the leading
+  principal block of order $`k \le n` of $`A`.
+* {forward_lean}`Matrix.trailingBlock A k`: the trailing principal block of order $`n - k` of $`A`.
+* {forward}`Matrix.IsLU` $`A` $`L` $`U`: $`L` is unit lower triangular, $`U` is upper triangular and
+  $`L \cdot U = A`.
 
 ## Main results
 
-* `Matrix.IsLU.map`: a ring homomorphism maps LU factorizations to LU factorizations.
-* `Matrix.IsLU.leadingBlock`: the leading blocks of the factors of an LU factorization form an LU
-  factorization of the leading block.
-* `Matrix.IsLU.det_leadingBlock`: the leading minor of order `k` is the product of the first `k`
-  diagonal entries of `U`.
-* `Matrix.exists_isLU_of_isUnit_det_leadingBlock`: existence when the proper leading minors are
-  units, over a commutative ring.
-* `Matrix.IsLU.unique`: uniqueness when the proper leading minors are nonzero, over a
+* {forward}`Matrix.IsLU.map`: a ring homomorphism maps LU factorizations to LU factorizations.
+* {forward}`Matrix.IsLU.leadingBlock`: the leading blocks of the factors of an LU factorization form
+  an LU factorization of the leading block.
+* {forward}`Matrix.IsLU.det_leadingBlock`: the leading minor of order $`k` is the product of the
+  first $`k` diagonal entries of $`U`.
+* {forward}`Matrix.exists_isLU_of_isUnit_det_leadingBlock`: existence when the proper leading minors
+  are units, over a commutative ring.
+* {forward}`Matrix.IsLU.unique`: uniqueness when the proper leading minors are nonzero, over a
   commutative ring without zero divisors.
-* `Matrix.IsLU.exists_ne_of_det_leadingBlock_eq_zero`: a second factorization when a proper
+* {forward}`Matrix.IsLU.exists_ne_of_det_leadingBlock_eq_zero`: a second factorization when a proper
   leading minor vanishes, over an integral domain.
-* `Matrix.existsUnique_isLU_iff`: over a field, a square matrix has exactly one LU factorization
-  if and only if its proper leading principal minors are nonzero.
-* `Matrix.IsLU.conjTranspose`: for nonsingular `A = L * U` with `D` the diagonal of `U`,
-  `Aᴴ = (D⁻¹ * U)ᴴ * (Dᴴ * Lᴴ)` is an LU factorization of `Aᴴ`.
+* {forward}`Matrix.existsUnique_isLU_iff`: over a field, a square matrix has exactly one LU
+  factorization if and only if its proper leading principal minors are nonzero.
+* {forward}`Matrix.IsLU.conjTranspose`: for nonsingular $`A = L \cdot U` with $`D` the diagonal of
+  $`U`, $`A^{\mathsf H} = (D^{-1} \cdot U)^{\mathsf H} \cdot (D^{\mathsf H} \cdot L^{\mathsf H})` is
+  an LU factorization of $`A^{\mathsf H}`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996, Theorem 9.1 and
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996, Theorem 9.1 and
   (9.1), pp. 171–172.
-* G. H. Golub and C. F. Van Loan, *Matrix Computations*, 3rd ed., Johns Hopkins University Press,
+* G. H. Golub and C. F. Van Loan, _Matrix Computations_, 3rd ed., Johns Hopkins University Press,
   1996, Theorem 3.2.1, p. 97.
 -/
 
@@ -75,15 +82,15 @@ section LeadingBlock
 
 variable {α : Type*} {n : ℕ}
 
-/-- The leading principal block of order `k ≤ n` of a square matrix indexed by `Fin n`: the
-submatrix on its first `k` rows and columns. Its determinant is the leading principal minor of
-order `k`. -/
+/-- The leading principal block of order $`k \le n` of a square matrix indexed by {lean}`Fin n`: the
+submatrix on its first {lean}`k` rows and columns. Its determinant is the leading principal minor of
+order {lean}`k`. -/
 def leadingBlock (A : Matrix (Fin n) (Fin n) α) (k : ℕ) (hk : k ≤ n) :
     Matrix (Fin k) (Fin k) α :=
   A.submatrix (Fin.castLE hk) (Fin.castLE hk)
 
-/-- The leading principal block of order `k` is the submatrix on the rows and columns
-`Fin.castLE hk`. -/
+/-- The leading principal block of order {lean}`k` is the submatrix on the rows and columns
+{lean}`Fin.castLE hk`. -/
 theorem leadingBlock_eq_submatrix (A : Matrix (Fin n) (Fin n) α) (k : ℕ) (hk : k ≤ n) :
     A.leadingBlock k hk = A.submatrix (Fin.castLE hk) (Fin.castLE hk) :=
   (rfl)
@@ -93,7 +100,7 @@ theorem leadingBlock_apply (A : Matrix (Fin n) (Fin n) α) (k : ℕ) (hk : k ≤
     A.leadingBlock k hk i j = A (Fin.castLE hk i) (Fin.castLE hk j) :=
   (rfl)
 
-/-- The leading principal block of order `n` is the whole matrix. -/
+/-- The leading principal block of order {lean}`n` is the whole matrix. -/
 @[simp]
 theorem leadingBlock_self (A : Matrix (Fin n) (Fin n) α) : A.leadingBlock n le_rfl = A := by
   ext i j
@@ -133,23 +140,26 @@ theorem IsLowerTriangular.leadingBlock [Zero α] {A : Matrix (Fin n) (Fin n) α}
     (hA : A.IsLowerTriangular) (k : ℕ) (hk : k ≤ n) : (A.leadingBlock k hk).IsLowerTriangular :=
   fun _ _ hij ↦ hA (toDual_lt_toDual.mpr (Fin.strictMono_castLE hk (toDual_lt_toDual.mp hij)))
 
-/-- An index of `Fin n` outside the range of `Fin.castLE hk` lies after every index in it. -/
+/-- An index of {lean}`Fin n` outside the range of {lean}`Fin.castLE hk` lies after every index in
+it. -/
 private theorem castLE_lt_of_notMem_range {k : ℕ} (hk : k ≤ n) {l : Fin n}
     (hl : l ∉ Set.range (Fin.castLE hk)) (i : Fin k) : Fin.castLE hk i < l := by
   rw [Fin.lt_def, Fin.val_castLE]
   by_contra hli
   exact hl ⟨⟨l, by have := i.isLt; omega⟩, Fin.ext (Fin.val_castLE hk _)⟩
 
-/-- The leading principal block of `A * B` is the product of the leading blocks when `A` is
-lower triangular: the first `k` rows of `A` vanish outside the first `k` columns. -/
+/-- The leading principal block of $`A \cdot B` is the product of the leading blocks when {lean}`A`
+is lower triangular: the first {lean}`k` rows of {lean}`A` vanish outside the first {lean}`k`
+columns. -/
 theorem leadingBlock_mul_of_isLowerTriangular [NonUnitalNonAssocSemiring α]
     {A B : Matrix (Fin n) (Fin n) α} (hA : A.IsLowerTriangular) (k : ℕ) (hk : k ≤ n) :
     (A * B).leadingBlock k hk = A.leadingBlock k hk * B.leadingBlock k hk :=
   submatrix_mul_of_injective A B _ _ _ (Fin.castLE_injective hk) fun i _ h ↦
     by_contra fun hl ↦ h (hA (toDual_lt_toDual.mpr (castLE_lt_of_notMem_range hk hl i)))
 
-/-- The leading principal block of `A * B` is the product of the leading blocks when `B` is
-upper triangular: the first `k` columns of `B` vanish outside the first `k` rows. -/
+/-- The leading principal block of $`A \cdot B` is the product of the leading blocks when {lean}`B`
+is upper triangular: the first {lean}`k` columns of {lean}`B` vanish outside the first {lean}`k`
+rows. -/
 theorem leadingBlock_mul_of_isUpperTriangular [NonUnitalNonAssocSemiring α]
     {A B : Matrix (Fin n) (Fin n) α} (hB : B.IsUpperTriangular) (k : ℕ) (hk : k ≤ n) :
     (A * B).leadingBlock k hk = A.leadingBlock k hk * B.leadingBlock k hk :=
@@ -163,13 +173,13 @@ section TrailingBlock
 
 variable {α : Type*} {n : ℕ}
 
-/-- The trailing principal block of order `n - k` of a square matrix indexed by `Fin n`: the
-submatrix on its last `n - k` rows and columns. -/
+/-- The trailing principal block of order $`n - k` of a square matrix indexed by {lean}`Fin n`: the
+submatrix on its last $`n - k` rows and columns. -/
 def trailingBlock (A : Matrix (Fin n) (Fin n) α) (k : ℕ) :
     Matrix (Fin (n - k)) (Fin (n - k)) α :=
   A.submatrix (fun i ↦ ⟨k + i, by omega⟩) (fun i ↦ ⟨k + i, by omega⟩)
 
-/-- The defining formula of `trailingBlock`. -/
+/-- The defining formula of {name}`trailingBlock`. -/
 theorem trailingBlock_def (A : Matrix (Fin n) (Fin n) α) (k : ℕ) :
     A.trailingBlock k = A.submatrix (fun i : Fin (n - k) ↦ ⟨k + i, by omega⟩)
       (fun i : Fin (n - k) ↦ ⟨k + i, by omega⟩) :=
@@ -202,8 +212,8 @@ section IsLU
 
 variable {m : Type*} [Fintype m] [LT m]
 
-/-- `IsLU A L U` says that `A = L * U` is an *LU factorization* of `A`: `L` is unit lower
-triangular and `U` is upper triangular. -/
+/-- {lean}`IsLU A L U` says that $`A = L \cdot U` is an _LU factorization_ of {lean}`A`: {lean}`L`
+is unit lower triangular and {lean}`U` is upper triangular. -/
 structure IsLU [Semiring R] (A L U : Matrix m m R) : Prop where
   /-- The left factor is lower triangular. -/
   isLowerTriangular : L.IsLowerTriangular
@@ -211,11 +221,11 @@ structure IsLU [Semiring R] (A L U : Matrix m m R) : Prop where
   left_apply_self : ∀ i, L i i = 1
   /-- The right factor is upper triangular. -/
   isUpperTriangular : U.IsUpperTriangular
-  /-- The factors multiply to `A`. -/
+  /-- The factors multiply to {lean}`A`. -/
   mul_eq : L * U = A
 
-/-- An LU factorization consists of a unit lower triangular `L` and an upper triangular `U` with
-`L * U = A`. -/
+/-- An LU factorization consists of a unit lower triangular {lean}`L` and an upper triangular
+{lean}`U` with $`L \cdot U = A`. -/
 theorem isLU_iff [Semiring R] {A L U : Matrix m m R} :
     IsLU A L U ↔
       L.IsLowerTriangular ∧ (∀ i, L i i = 1) ∧ U.IsUpperTriangular ∧ L * U = A :=
@@ -240,8 +250,8 @@ theorem IsLU.map [Semiring R] {S : Type*} [Semiring S] {A L U : Matrix m m R} (h
 
 end IsLU
 
-/-- The leading principal blocks of the factors of an LU factorization of `A` form an LU
-factorization of the leading principal block of `A`. -/
+/-- The leading principal blocks of the factors of an LU factorization of {lean}`A` form an LU
+factorization of the leading principal block of {lean}`A`. -/
 theorem IsLU.leadingBlock [Semiring R] {n : ℕ} {A L U : Matrix (Fin n) (Fin n) R}
     (h : IsLU A L U) (k : ℕ) (hk : k ≤ n) :
     IsLU (A.leadingBlock k hk) (L.leadingBlock k hk) (U.leadingBlock k hk) where
@@ -254,8 +264,9 @@ section CommRing
 
 variable [CommRing R] {n : ℕ} {A L U L' U' : Matrix (Fin n) (Fin n) R}
 
-/-- **Leading minors of an LU factorization.** For every LU factorization `A = L * U`, the leading
-principal minor of order `k` of `A` is the product of the first `k` diagonal entries of `U`. -/
+/-- *Leading minors of an LU factorization.* For every LU factorization $`A = L \cdot U`, the
+leading principal minor of order {lean}`k` of {lean}`A` is the product of the first {lean}`k`
+diagonal entries of {lean}`U`. -/
 theorem IsLU.det_leadingBlock (h : IsLU A L U) (k : ℕ) (hk : k ≤ n) :
     (A.leadingBlock k hk).det = ∏ i : Fin k, U (Fin.castLE hk i) (Fin.castLE hk i) := by
   rw [← (h.leadingBlock k hk).mul_eq, det_mul,
@@ -263,8 +274,8 @@ theorem IsLU.det_leadingBlock (h : IsLU A L U) (k : ℕ) (hk : k ≤ n) :
     det_of_isUpperTriangular (h.isUpperTriangular.leadingBlock k hk)]
   simp [h.left_apply_self]
 
-/-- In an LU factorization `A = L * U`, the diagonal entry `U j j` is nonzero when the leading
-principal minor of order `j + 1` of `A` is. -/
+/-- In an LU factorization $`A = L \cdot U`, the diagonal entry {lean}`U j j` is nonzero when the
+leading principal minor of order $`j + 1` of {lean}`A` is. -/
 theorem IsLU.right_apply_self_ne_zero (h : IsLU A L U) (j : Fin n)
     (hj : (A.leadingBlock (j + 1) j.isLt).det ≠ 0) : U j j ≠ 0 := by
   intro hU
@@ -273,8 +284,8 @@ theorem IsLU.right_apply_self_ne_zero (h : IsLU A L U) (j : Fin n)
   exact Finset.prod_eq_zero (Finset.mem_univ (Fin.last j)) (by
     rwa [show Fin.castLE j.isLt (Fin.last j) = j from Fin.ext (by simp)])
 
-/-- **Existence of the LU factorization.** A square matrix over a commutative ring whose proper
-leading principal minors, of orders `0, …, n − 1`, are units has an LU factorization. -/
+/-- *Existence of the LU factorization.* A square matrix over a commutative ring whose proper
+leading principal minors, of orders $`0, \ldots, n - 1`, are units has an LU factorization. -/
 theorem exists_isLU_of_isUnit_det_leadingBlock (A : Matrix (Fin n) (Fin n) R)
     (hA : ∀ k (hk : k < n), IsUnit (A.leadingBlock k hk.le).det) :
     ∃ L U, IsLU A L U := by
@@ -288,7 +299,7 @@ theorem exists_isLU_of_isUnit_det_leadingBlock (A : Matrix (Fin n) (Fin n) R)
   · rw [hP.inv.apply_of_eq rfl, one_apply_eq]
   · rw [← Matrix.mul_assoc, nonsing_inv_mul _ hP.isUnit_det, Matrix.one_mul]
 
-/-- **Uniqueness of the LU factorization.** Over a commutative ring without zero divisors, a
+/-- *Uniqueness of the LU factorization.* Over a commutative ring without zero divisors, a
 square matrix whose proper leading principal minors are nonzero has at most one LU
 factorization. The matrix itself may be singular. -/
 theorem IsLU.unique [NoZeroDivisors R] (h : IsLU A L U) (h' : IsLU A L' U')
@@ -324,8 +335,9 @@ theorem IsLU.unique [NoZeroDivisors R] (h : IsLU A L U) (h' : IsLU A L' U')
   · rw [← mul_nonsing_inv_cancel_left L' L h'.blockUnitriangular.isUnit_det, hM1, Matrix.mul_one]
   · rw [← hMU, hM1, Matrix.one_mul]
 
-/-- If `u_tt = 0` with `t + 1 < n` in an LU factorization, adding column `t + 1` of `L` to column
-`t` and subtracting row `t` of `U` from row `t + 1` gives a second LU factorization. -/
+/-- If $`u_{tt} = 0` with $`t + 1 < n` in an LU factorization, adding column $`t + 1` of {lean}`L`
+to column {lean}`t` and subtracting row {lean}`t` of {lean}`U` from row $`t + 1` gives a second LU
+factorization. -/
 private theorem IsLU.exists_ne_of_right_apply_self_eq_zero [Nontrivial R] (h : IsLU A L U)
     {t : Fin n} (ht : (t : ℕ) + 1 < n) (h0 : U t t = 0) :
     ∃ L' U', IsLU A L' U' ∧ L' ≠ L := by
@@ -362,7 +374,7 @@ private theorem IsLU.exists_ne_of_right_apply_self_eq_zero [Nontrivial R] (h : I
     rw [mul_transvection_apply_same, h.left_apply_self, mul_one, add_eq_left] at hqt
     exact one_ne_zero hqt
 
-/-- **Non-uniqueness at a vanishing leading minor.** Over an integral domain, if a square matrix
+/-- *Non-uniqueness at a vanishing leading minor.* Over an integral domain, if a square matrix
 has an LU factorization and one of its proper leading principal minors vanishes, it has a second
 LU factorization with a different unit lower triangular factor. -/
 theorem IsLU.exists_ne_of_det_leadingBlock_eq_zero [IsDomain R] (h : IsLU A L U) {k : ℕ}
@@ -379,9 +391,9 @@ section Field
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- **Existence and uniqueness of the LU factorization.** Over a field, a square matrix has
+/-- *Existence and uniqueness of the LU factorization.* Over a field, a square matrix has
 exactly one LU factorization if and only if its proper leading principal minors, of orders
-`0, …, n − 1`, are nonzero. The last leading minor, the determinant of the matrix itself, may
+$`0, \ldots, n - 1`, are nonzero. The last leading minor, the determinant of the matrix itself, may
 vanish. -/
 theorem existsUnique_isLU_iff (A : Matrix (Fin n) (Fin n) K) :
     (∃! LU : Matrix (Fin n) (Fin n) K × Matrix (Fin n) (Fin n) K, IsLU A LU.1 LU.2) ↔
@@ -397,9 +409,10 @@ theorem existsUnique_isLU_iff (A : Matrix (Fin n) (Fin n) K) :
     obtain ⟨hL, hU⟩ := hLU'.unique hLU hA
     exact Prod.ext hL hU
 
-/-- **The LU factorization of the conjugate transpose.** If `A = L * U` is an LU factorization of a
-nonsingular matrix and `D` is the diagonal of `U`, then `Aᴴ = (D⁻¹ * U)ᴴ * (Dᴴ * Lᴴ)` is an LU
-factorization of `Aᴴ`. -/
+/-- *The LU factorization of the conjugate transpose.* If $`A = L \cdot U` is an LU factorization of
+a nonsingular matrix and $`D` is the diagonal of {lean}`U`, then
+$`A^{\mathsf H} = (D^{-1} \cdot U)^{\mathsf H} \cdot (D^{\mathsf H} \cdot L^{\mathsf H})` is an LU
+factorization of {lean}`Aᴴ`. -/
 theorem IsLU.conjTranspose [StarRing K] {A L U : Matrix (Fin n) (Fin n) K} (h : IsLU A L U)
     (hA : A.det ≠ 0) :
     IsLU Aᴴ ((diagonal U.diag)⁻¹ * U)ᴴ ((diagonal U.diag)ᴴ * Lᴴ) := by

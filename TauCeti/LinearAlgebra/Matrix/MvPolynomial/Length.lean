@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.MvPolynomial.L1Norm
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient length of the generic determinant
 
-The determinant in independent variables, over a seminormed commutative ring in which `1` has
+The determinant in independent variables, over a seminormed commutative ring in which $`1` has
 norm one, has coefficient length at most the number of permutations. Together with its total
 degree this controls its use in arithmetic estimates for polynomial values.
 -/

@@ -6,16 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.SuperdiagonalShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan blocks
 
-`TauCeti.jordanBlock` puts a constant on the diagonal of `TauCeti.superdiagonalShift`.
-Jordan blocks are the building blocks of Jordan canonical form, through which primary matrix
-functions are defined block by block.
-The entry lemmas describe individual entries, and
-`TauCeti.jordanBlock_eq_diagonal_add_superdiagonalShift` and
-`TauCeti.jordanBlock_eq_algebraMap_add_superdiagonalShift` separate the constant diagonal
+{forward}`TauCeti.jordanBlock` puts a constant on the diagonal of
+{name}`TauCeti.superdiagonalShift`. Jordan blocks are the building blocks of Jordan canonical form,
+through which primary matrix functions are defined block by block. The entry lemmas describe
+individual entries, and {forward}`TauCeti.jordanBlock_eq_diagonal_add_superdiagonalShift` and
+{forward}`TauCeti.jordanBlock_eq_algebraMap_add_superdiagonalShift` separate the constant diagonal
 from the shift.
 -/
 
@@ -31,24 +33,25 @@ section ZeroOne
 
 variable [Zero R] [One R]
 
-/-- The order-`k` Jordan block with `μ` on the diagonal, `1` on the first superdiagonal,
-and `0` elsewhere. See Higham, *Functions of Matrices: Theory and Computation*, Def. 1.2. -/
+/-- The order-{lean}`k` Jordan block with {lean}`μ` on the diagonal, $`1` on the first
+superdiagonal, and $`0` elsewhere. See Higham, _Functions of Matrices: Theory and Computation_, Def.
+1.2. -/
 def jordanBlock (k : ℕ) (μ : R) : Matrix (Fin k) (Fin k) R :=
   of fun i j => if i = j then μ else superdiagonalShift k i j
 
-/-- An entry of `jordanBlock k μ` is `μ` on the diagonal, `1` on the first superdiagonal,
-and `0` elsewhere. -/
+/-- An entry of {lean}`jordanBlock k μ` is {lean}`μ` on the diagonal, $`1` on the first
+superdiagonal, and $`0` elsewhere. -/
 @[simp low]
 theorem jordanBlock_apply {k : ℕ} (μ : R) (i j : Fin k) :
     jordanBlock k μ i j = if i = j then μ else if (j : ℕ) = i + 1 then 1 else 0 := by
   rw [jordanBlock, of_apply, superdiagonalShift_apply]
 
-/-- Every diagonal entry of `jordanBlock k μ` is `μ`. -/
+/-- Every diagonal entry of {lean}`jordanBlock k μ` is {lean}`μ`. -/
 @[simp]
 theorem jordanBlock_apply_eq {k : ℕ} (μ : R) (i : Fin k) : jordanBlock k μ i i = μ := by
   rw [jordanBlock_apply, ite_eq_left rfl]
 
-/-- Every first-superdiagonal entry of `jordanBlock (k + 1) μ` is `1`. -/
+/-- Every first-superdiagonal entry of {lean}`jordanBlock (k + 1) μ` is $`1`. -/
 @[simp]
 theorem jordanBlock_apply_castSucc_succ {k : ℕ} (μ : R) (i : Fin k) :
     jordanBlock (k + 1) μ i.castSucc i.succ = 1 := by

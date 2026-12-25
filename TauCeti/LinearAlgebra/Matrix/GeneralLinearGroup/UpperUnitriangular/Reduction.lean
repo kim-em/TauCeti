@@ -7,19 +7,24 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Transvection
 
+set_option doc.verso true
+
 /-!
 # Reduction of upper-unitriangular matrices
 
 Suppose a subgroup of upper-unitriangular matrices has entries above the diagonal in an additive
-submonoid `L` and contains all transvections with parameters in `L`. A choice of additive residue
-representatives for `L` then reduces each matrix by a unique right multiplier in the subgroup.
+submonoid $`L` and contains all transvections with parameters in $`L`. A choice of additive residue
+representatives for $`L` then reduces each matrix by a unique right multiplier in the subgroup.
 For a group mapping into the upper-unitriangular group, this gives one right coset of the kernel
 of the map as the set of inverse multipliers that reduce the matrix.
 
-The reduction is the one used for triangular frame coordinates in lsernau/grh-lean
-(revision `72fead1`, `New.Filling.existsUnique_mul_unitriangular_mem` and
-`New.Filling.IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset` in
-`grh/src/New/Spanning/Unfolding/ReducedPoints.lean`).
+The reduction is the one used for triangular frame coordinates in lsernau/grh-lean (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), the source's lemma on the unique
+unitriangular multiplier and
+[New.Filling.IsResidueDomain.exists\_mul\_mem\_reducedPoints\_iff\_rightCoset][ReducedPoints-557] in
+[grh/src/New/Spanning/Unfolding/ReducedPoints.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Unfolding/ReducedPoints.lean)).
+
+[ReducedPoints-557]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedPoints.lean#L557
 -/
 
 public section
@@ -30,7 +35,8 @@ namespace TauCeti.UpperUnitriangularGroup
 
 variable {R m : Type*} [Ring R] [Fintype m] [LinearOrder m]
 
-/-- Some element `g` of `Γ` puts the given strict upper entries of `x * g` in `D`. -/
+/-- Some element $`g` of {lean}`Γ` puts the given strict upper entries of $`x \cdot g` in {lean}`D`.
+-/
 private theorem exists_mul_entries_mem (Γ : Subgroup (upperUnitriangularGroup m R))
     (L : AddSubmonoid R) {D : Set R}
     (hD : ∀ r : R, ∃ l : L, r + l ∈ D)
@@ -61,7 +67,7 @@ private theorem exists_mul_entries_mem (Γ : Subgroup (upperUnitriangularGroup m
         · simpa only [add_zero] using hq'
     · exact ⟨1, fun p hp ↦ (hs ⟨p, hp⟩).elim⟩
 
-/-- A multiplier in `Γ` taking one reduced matrix to another is the identity. -/
+/-- A multiplier in {lean}`Γ` taking one reduced matrix to another is the identity. -/
 private theorem eq_one_of_mul_entries_mem
     (Γ : Subgroup (upperUnitriangularGroup m R)) (L : AddSubmonoid R) {D : Set R}
     (hD : ∀ r : R, ∃! l : L, r + l ∈ D)
@@ -91,10 +97,10 @@ private theorem eq_one_of_mul_entries_mem
     congrArg Subtype.val ((hD (upperUnitriangularEntries x p)).unique
       (y₁ := ⟨upperUnitriangularEntries g.val p, hΓ g p⟩) (y₂ := 0) htranslate hzero)
 
-/-- If each additive translate by `L` has exactly one representative in `D`, each
-upper-unitriangular matrix has a unique right multiplier in `Γ` whose product has every strict
-upper entry in `D`. The subgroup `Γ` must have strict upper entries in `L` and contain every
-transvection over `L`. -/
+/-- If each additive translate by {lean}`L` has exactly one representative in {lean}`D`, each
+upper-unitriangular matrix has a unique right multiplier in {lean}`Γ` whose product has every strict
+upper entry in {lean}`D`. The subgroup {lean}`Γ` must have strict upper entries in {lean}`L` and
+contain every transvection over {lean}`L`. -/
 theorem existsUnique_forall_upperUnitriangularEntries_mul_mem
     (Γ : Subgroup (upperUnitriangularGroup m R)) (L : AddSubmonoid R) {D : Set R}
     (hD : ∀ r : R, ∃! l : L, r + l ∈ D)
@@ -111,10 +117,10 @@ theorem existsUnique_forall_upperUnitriangularEntries_mul_mem
     (fun p ↦ hg p (Finset.mem_univ p)) (by rwa [← hmul] at hh)
   exact (inv_mul_eq_one.mp (Subtype.ext he)).symm
 
-/-- Suppose the range of `φ` has strict upper entries in `L` and contains every transvection
-with parameter in `L`, and each translate `r + L` has exactly one point in `D`. The multipliers
-`g` for which `x * (φ g)⁻¹` has every strict upper entry in `D` form one right coset of the
-kernel of `φ`. -/
+/-- Suppose the range of {lean}`φ` has strict upper entries in {lean}`L` and contains every
+transvection with parameter in {lean}`L`, and each translate $`r + L` has exactly one point in
+{lean}`D`. The multipliers $`g` for which {lean}`fun g : G => x * (φ g)⁻¹` applied to $`g` has every
+strict upper entry in {lean}`D` form one right coset of the kernel of {lean}`φ`. -/
 theorem exists_forall_upperUnitriangularEntries_mul_inv_mem_iff_mul_inv_mem_ker
     {G : Type*} [Group G]
     (φ : G →* upperUnitriangularGroup m R) (L : AddSubmonoid R) {D : Set R}

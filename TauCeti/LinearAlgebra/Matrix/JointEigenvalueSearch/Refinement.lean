@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.JointEigenvalueSearch.Basic
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 
+set_option doc.verso true
+
 /-!
 # Successive refinement of common eigenspaces
 
@@ -23,15 +25,15 @@ fails, the search still returns all common eigenvalue tuples that exist over the
 In dimension zero it returns nothing, including for an empty family. For an empty family in
 positive dimension it returns the unique empty tuple.
 
-The search uses `TauCeti.eigenvalueSearch` and `TauCeti.jointEigenspaceBasis`; it recomputes the
-stacked kernel at each extension, without restricting the next matrix to a basis of a
+The search uses {name}`TauCeti.eigenvalueSearch` and {name}`TauCeti.jointEigenspaceBasis`; it
+recomputes the stacked kernel at each extension, without restricting the next matrix to a basis of a
 surviving eigenspace or stopping refinement early at a one-dimensional block.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446–450.
-* G. J. A. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. J. A. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601–606: successive splitting of common eigenspaces.
 -/
 
@@ -96,7 +98,7 @@ theorem jointEigenvalueSearch_succ (A : Fin (m + 1) → Matrix (Fin n) (Fin n) F
         (jointEigenspaceBasis_ne_nil_iff A a).mpr ⟨v, hv, heig⟩⟩
       exact mem_eigenvalueSearch_iff_exists_mulVec.mpr ⟨v, hv, heig (Fin.last m)⟩
 
-/-- At most `n` nonzero common eigenspaces survive any refinement stage on `Fⁿ`.
+/-- At most {lean}`n` nonzero common eigenspaces survive any refinement stage on $`F^n`.
 Consequently the number of retained prefixes is bounded by the ambient dimension. -/
 theorem card_jointEigenvalueSearch_le (A : Fin m → Matrix (Fin n) (Fin n) F) :
     (jointEigenvalueSearch A).card ≤ n := by
@@ -129,7 +131,7 @@ theorem jointEigenspaceBasis_ne_nil_of_mem_jointEigenvalueSearch
     (ha : a ∈ jointEigenvalueSearch A) : jointEigenspaceBasis A a ≠ [] :=
   (jointEigenspaceBasis_ne_nil_iff A a).mpr (mem_jointEigenvalueSearch.mp ha)
 
-/-- **Correctness of the common eigenrow search**: searching the transposed family returns exactly
+/-- *Correctness of the common eigenrow search*: searching the transposed family returns exactly
 the tuples admitting a nonzero common left eigenvector. -/
 theorem mem_jointEigenvalueSearch_transpose
     {A : Fin m → Matrix (Fin n) (Fin n) F} {a : Fin m → F} :

@@ -13,6 +13,8 @@ import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import Mathlib.Analysis.Complex.Order
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Projection volumes of Bessel frames
 
@@ -21,9 +23,13 @@ negative vector. Its projection onto any translate of the negative eigenspace ha
 a vector in the kernel would be both nonpositive for the split form and in its positive
 eigenspace. The resulting positive volume ratios can be used as weights in Schur estimates.
 
-The normalization is that of `New.frameVolume` and `New.volumeRatio` in
-`grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+The normalization is that of the source's frame volume definition New.frameVolume and the source's
+volume ratio definition New.volumeRatio in
+[grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean][OneRealPlace] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[OneRealPlace]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,8 +44,8 @@ variable {r : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "J" => splitGram r (middleGram (κ := κ) (1 : ℂ))
 local notation "G" => unitaryGroupOf J
 
-/-- The volume of the projection of the Bessel frame onto the translate by `y` of the negative
-eigenspace, with the constant normalization obtained by projecting onto the rows of `1 - J`
+/-- The volume of the projection of the Bessel frame onto the translate by {lean}`y` of the negative
+eigenspace, with the constant normalization obtained by projecting onto the rows of $`1 - J`
 at the frame indices. -/
 noncomputable def besselFrameVolume (y : G) : ℝ :=
   ‖(((1 - J) * y⁻¹.val.val).submatrix besselFrame besselFrame).det‖
@@ -126,7 +132,7 @@ theorem besselFrameVolume_mul_left {u : G} (hu : u ∈ frameFixingSubgroup r (mi
     unitaryGroupOf.continuous_val.comp continuous_inv
   exact ((continuous_const.matrix_mul hv).matrix_submatrix _ _).matrix_det.norm
 
-/-- The volume of the shifted Bessel frame projected onto `y`'s negative space, divided by the
+/-- The volume of the shifted Bessel frame projected onto {lean}`y`'s negative space, divided by the
 volume of the standard frame projected onto the same space. -/
 noncomputable def besselFrameVolumeRatio (γ y : G) : ℝ :=
   besselFrameVolume (γ⁻¹ * y) / besselFrameVolume y

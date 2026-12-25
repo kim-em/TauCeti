@@ -10,39 +10,43 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 public import TauCeti.RingTheory.UniqueFactorizationDomain.Euclid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjugate of the generic matrix
 
-Let `X` be the generic `n × n` matrix over `R`, with entries the variables of the polynomial ring
-`R[xᵢⱼ]`. The entries of its adjugate are the generic cofactors: evaluating `adj X` at the entries
-of a matrix `Z` gives `adj Z`.
+Let $`X` be the generic $`n \times n` matrix over $`R`, with entries the variables of the polynomial
+ring $`R[x_{ij}]`. The entries of its adjugate are the generic cofactors: evaluating
+$`\operatorname{adj}(X)` at the entries of a matrix $`Z` gives $`\operatorname{adj}(Z)`.
 
-The diagonal entries `cᵢ = adj X i i` are the principal cofactors, the determinants of the
-principal submatrices obtained by deleting row and column `i`. Evaluating at the identity matrix,
-where every `cᵢ` takes the value `1`, shows that they are nonzero over a nontrivial ring. The
-cofactor `adj X i' i` does not involve the variables of row `i`. Over a domain, and for a nonempty
-index type `n`, a common divisor of all the `cᵢ` therefore involves no variable at all, and
-evaluating at the identity matrix again shows that it is a unit. Over a unique factorization
-domain, still for nonempty `n`, this gives a divisibility criterion without denominators: if `a`
-divides `cᵢ ^ N * p` for every `i`, then `a` divides `p`. In terms of fractions, when `n` is
-nonempty a polynomial fraction that lies in `R[xᵢⱼ][1 / cᵢ]` for every `i` is a polynomial: the
-open sets `cᵢ ≠ 0` of the space of matrices cover the complement of a closed subset of codimension
-at least two, across which regular functions extend. Nonemptiness cannot be dropped: for empty `n`
-there is no cofactor, so the hypotheses on the `cᵢ` hold vacuously for every `a` and `p`.
+The diagonal entries $`c_i = \operatorname{adj}(X, i, i)` are the principal cofactors, the
+determinants of the principal submatrices obtained by deleting row and column $`i`. Evaluating at
+the identity matrix, where every $`c_i` takes the value $`1`, shows that they are nonzero over a
+nontrivial ring. The cofactor $`\operatorname{adj}(X, i', i)` does not involve the variables of row
+$`i`. Over a domain, and for a nonempty index type $`n`, a common divisor of all the $`c_i`
+therefore involves no variable at all, and evaluating at the identity matrix again shows that it is
+a unit. Over a unique factorization domain, still for nonempty $`n`, this gives a divisibility
+criterion without denominators: if $`a` divides $`c_i^N \cdot p` for every $`i`, then $`a` divides
+$`p`. In terms of fractions, when $`n` is nonempty a polynomial fraction that lies in
+$`R[x_{ij}][1 / c_i]` for every $`i` is a polynomial: the open sets $`c_i \ne 0` of the space of
+matrices cover the complement of a closed subset of codimension at least two, across which regular
+functions extend. Nonemptiness cannot be dropped: for empty $`n` there is no cofactor, so the
+hypotheses on the $`c_i` hold vacuously for every $`a` and $`p`.
 
 ## Main results
 
-* `Matrix.aeval_adjugate_mvPolynomialX`: evaluating the generic adjugate at a matrix gives the
-  adjugate of that matrix.
-* `Matrix.degreeOf_adjugate_mvPolynomialX_apply_eq_zero`: the cofactor `adj X i' i` does not
-  involve the variables of row `i`.
-* `Matrix.adjugate_mvPolynomialX_apply_self_ne_zero`: over a nontrivial ring, the principal
+* {forward}`Matrix.aeval_adjugate_mvPolynomialX`: evaluating the generic adjugate at a matrix gives
+  the adjugate of that matrix.
+* {forward}`Matrix.degreeOf_adjugate_mvPolynomialX_apply_eq_zero`: the cofactor
+  $`\operatorname{adj}(X, i', i)` does not involve the variables of row $`i`.
+* {forward}`Matrix.adjugate_mvPolynomialX_apply_self_ne_zero`: over a nontrivial ring, the principal
   cofactors are nonzero.
-* `Matrix.isUnit_of_forall_dvd_adjugate_mvPolynomialX`: over a domain and for a nonempty index
-  type, a common divisor of the principal cofactors is a unit.
-* `Matrix.dvd_of_forall_dvd_adjugate_mvPolynomialX_pow_mul`: over a unique factorization domain
-  and for a nonempty index type, `a ∣ cᵢ ^ N * p` for every `i` implies `a ∣ p`.
+* {forward}`Matrix.isUnit_of_forall_dvd_adjugate_mvPolynomialX`: over a domain and for a nonempty
+  index type, a common divisor of the principal cofactors is a unit.
+* {forward}`Matrix.dvd_of_forall_dvd_adjugate_mvPolynomialX_pow_mul`: over a unique factorization
+  domain and for a nonempty index type, $`a \mid c_i^N \cdot p` for every $`i` implies $`a \mid p`.
 -/
 
 public section
@@ -53,8 +57,8 @@ open MvPolynomial
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- Evaluating an entry of the adjugate of the generic matrix at the entries of a matrix `Z` gives
-the corresponding entry of the adjugate of `Z`. -/
+/-- Evaluating an entry of the adjugate of the generic matrix at the entries of a matrix {lean}`Z`
+gives the corresponding entry of the adjugate of {lean}`Z`. -/
 @[simp]
 theorem aeval_adjugate_mvPolynomialX {S : Type*} [CommRing S] [Algebra R S] (Z : Matrix n n S)
     (i j : n) :
@@ -64,7 +68,8 @@ theorem aeval_adjugate_mvPolynomialX {S : Type*} [CommRing S] [Algebra R S] (Z :
   rw [mvPolynomialX_mapMatrix_aeval] at h
   exact congrFun (congrFun h i) j
 
-/-- The cofactor `adj X i' i` of the generic matrix does not involve the variables of row `i`. -/
+/-- The cofactor $`\operatorname{adj}(X, i', i)` of the generic matrix does not involve the
+variables of row {lean}`i`. -/
 theorem degreeOf_adjugate_mvPolynomialX_apply_eq_zero (i' i j : n) :
     ((mvPolynomialX n n R).adjugate i' i).degreeOf (i, j) = 0 := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -80,17 +85,17 @@ theorem degreeOf_adjugate_mvPolynomialX_apply_eq_zero (i' i j : n) :
       ite_eq_right fun h ↦ hk (congrArg Prod.fst h).symm, Pi.zero_apply]
 
 /-- Over a nontrivial ring, the principal cofactors of the generic matrix are nonzero: they take
-the value `1` at the identity matrix. -/
+the value $`1` at the identity matrix. -/
 theorem adjugate_mvPolynomialX_apply_self_ne_zero [Nontrivial R] (i : n) :
     (mvPolynomialX n n R).adjugate i i ≠ 0 := fun h ↦ by
   simpa [h] using aeval_adjugate_mvPolynomialX (R := R) (1 : Matrix n n R) i i
 
 variable [IsDomain R]
 
-/-- **A common divisor of the principal cofactors of the generic matrix is a unit**, over a
-domain and for a nonempty index type. Each cofactor `adj X i i` omits the variables of row `i`, so
-a common divisor is constant; its value divides the value `1` of the cofactors at the identity
-matrix. For an empty index type there is no cofactor and the hypothesis holds for every
+/-- *A common divisor of the principal cofactors of the generic matrix is a unit*, over a domain and
+for a nonempty index type. Each cofactor $`\operatorname{adj}(X, i, i)` omits the variables of row
+$`i`, so a common divisor is constant; its value divides the value $`1` of the cofactors at the
+identity matrix. For an empty index type there is no cofactor and the hypothesis holds for every
 polynomial. -/
 theorem isUnit_of_forall_dvd_adjugate_mvPolynomialX [Nonempty n] {p : MvPolynomial (n × n) R}
     (h : ∀ i, p ∣ (mvPolynomialX n n R).adjugate i i) : IsUnit p := by
@@ -110,10 +115,10 @@ theorem isUnit_of_forall_dvd_adjugate_mvPolynomialX [Nonempty n] {p : MvPolynomi
     vars_eq_empty_iff_eq_C.mp hvars, aeval_C, Algebra.algebraMap_self_apply] at hone
   exact (IsUnit.of_mul_eq_one _ hone.symm).map C
 
-/-- **Divisibility by clearing principal cofactors.** Over a unique factorization domain and for
-a nonempty index type, if `a` divides `adj X i i ^ N * p` for every index `i` of the generic
-matrix `X`, with `N` allowed to depend on `i`, then `a` divides `p`. For an empty index type the
-hypothesis holds for every `a` and `p`. -/
+/-- *Divisibility by clearing principal cofactors.* Over a unique factorization domain and for a
+nonempty index type, if {lean}`a` divides $`\operatorname{adj}(X, i, i)^N \cdot p` for every index
+$`i` of the generic matrix {name}`X`, with $`N` allowed to depend on $`i`, then {lean}`a` divides
+{lean}`p`. For an empty index type the hypothesis holds for every {lean}`a` and {lean}`p`. -/
 theorem dvd_of_forall_dvd_adjugate_mvPolynomialX_pow_mul [UniqueFactorizationMonoid R]
     [Nonempty n] {a p : MvPolynomial (n × n) R}
     (h : ∀ i, ∃ N : ℕ, a ∣ (mvPolynomialX n n R).adjugate i i ^ N * p) : a ∣ p := by

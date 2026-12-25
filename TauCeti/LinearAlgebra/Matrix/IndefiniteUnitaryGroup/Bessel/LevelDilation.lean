@@ -7,44 +7,52 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level dilation of the split form
 
-Let `R` be a commutative semiring with involution and `t` a unit of `R`. On the basis
-`e₀, …, e_{ϱ-1}`, middle block, `e*₀, …, e*_{ϱ-1}` (index type `TauCeti.SplitIndex ϱ μ`), whose
-vectors carry the levels `TauCeti.splitLevel` (`a` for `e_a`, `ϱ` on the middle block, `2ϱ - a`
-for `e*_a`), the **level dilation** `TauCeti.levelDilation ϱ μ t` is the diagonal matrix
-`d = diag(t ^ (ϱ - level i))`.
+Let $`R` be a commutative semiring with involution and $`t` a unit of $`R`. On the basis
+$`e_0, \ldots, e_{\varrho-1}`, middle block, $`e^*_0, \ldots, e^*_{\varrho-1}` (index type
+{forward_lean}`TauCeti.SplitIndex ϱ μ`), whose vectors carry the levels {name}`TauCeti.splitLevel`
+($`a` for $`e_a`, $`\varrho` on the middle block, $`2\varrho - a` for $`e^*_a`), the *level
+dilation* {forward_lean}`TauCeti.levelDilation ϱ μ t` is the diagonal matrix
+$`d = \operatorname{diag}(t^{\varrho - \operatorname{level}(i)})`.
 
-Conjugating by `d` multiplies the `(i, j)` entry of a matrix by `t ^ (level i - level j)`. When
-`t` is self-adjoint, `d` is an isometry of the split form `TauCeti.splitGram ϱ M` for every middle
-block `M`: the form pairs `e_a` only with `e*_a`, whose exponents `ϱ - a` and `a - ϱ` add up to
-zero, and `d` is the identity on the middle block. Over a field, conjugation by `d` then keeps
-the unipotent Bessel group `TauCeti.besselU ϱ M`, the isometries whose entries `(i, j)` with
-`level j ≤ level i` are those of `1`: it fixes the diagonal entries and multiplies the others by
-nonzero factors.
+Conjugating by $`d` multiplies the $`(i, j)` entry of a matrix by
+$`t^{\operatorname{level}(i) - \operatorname{level}(j)}`. When $`t` is self-adjoint, $`d` is an
+isometry of the split form $`\operatorname{splitGram}(\varrho, M)` for every middle block $`M`: the
+form pairs $`e_a` only with $`e^*_a`, whose exponents $`\varrho - a` and $`a - \varrho` add up to
+zero, and $`d` is the identity on the middle block. Over a field, conjugation by $`d` then keeps the
+unipotent Bessel group $`\operatorname{besselU}(\varrho, M)`, the isometries whose entries $`(i, j)`
+with $`\operatorname{level}(j) \le \operatorname{level}(i)` are those of $`1`: it fixes the diagonal
+entries and multiplies the others by nonzero factors.
 
 ## Main definitions
 
-* `TauCeti.levelDilation ϱ μ t`: the diagonal element `diag(t ^ (ϱ - level i))` of the general
-  linear group.
+* {forward_lean}`TauCeti.levelDilation ϱ μ t`: the diagonal element
+  $`\operatorname{diag}(t^{\varrho - \operatorname{level}(i)})` of the general linear group.
 
 ## Main results
 
-* `TauCeti.inv_levelDilation_mul_mul_apply`: `(d⁻¹ * u * d) i j = t ^ (level i - level j) * u i j`
-  for every matrix `u`.
-* `TauCeti.levelDilation_mem_unitaryGroupOf`: for self-adjoint `t`, `d` lies in the unitary group
-  of the split form of every middle block.
-* `TauCeti.mem_normalizer_besselU_of_forall_inv_mul_mul_apply`: over a field, an isometry of the
-  split form whose conjugation multiplies the entries by `t ^ (level i - level j)`, with `t ≠ 0`,
-  normalises the unipotent Bessel group.
+* {forward}`TauCeti.inv_levelDilation_mul_mul_apply`:
+  $`(d^{-1} \cdot u \cdot d)(i, j) = t^{\operatorname{level}(i) - \operatorname{level}(j)} \cdot u(i, j)`
+  for every matrix $`u`.
+* {forward}`TauCeti.levelDilation_mem_unitaryGroupOf`: for self-adjoint $`t`, $`d` lies in the
+  unitary group of the split form of every middle block.
+* {forward}`TauCeti.mem_normalizer_besselU_of_forall_inv_mul_mul_apply`: over a field, an isometry
+  of the split form whose conjugation multiplies the entries by
+  $`t^{\operatorname{level}(i) - \operatorname{level}(j)}`, with $`t \ne 0`, normalises the
+  unipotent Bessel group.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, declaration `New.RealPlace.exists_dilation`.
-* H. Xue, *Bessel models for real unitary groups: the tempered case*, Duke Math. J. 172 (2023).
+* the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, declaration the source's lemma on the existence of a
+  dilation at a real place.
+* H. Xue, _Bessel models for real unitary groups: the tempered case_, Duke Math. J. 172 (2023).
 -/
 
 public section
@@ -59,14 +67,15 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The **level dilation** `diag(t ^ (ϱ - level i))` on the basis of the split form with `ϱ`
-hyperbolic pairs and middle index type `μ`. -/
+/-- The *level dilation* $`\operatorname{diag}(t^{\varrho - \operatorname{level}(i)})` on the basis
+of the split form with {lean}`ϱ` hyperbolic pairs and middle index type {lean}`μ`. -/
 def levelDilation (t : Rˣ) : GL (SplitIndex ϱ μ) R :=
   GeneralLinearGroup.diagonal fun i ↦ t ^ ((ϱ : ℤ) - splitLevel i)
 
 variable {ϱ μ}
 
-/-- The matrix of the level dilation is the diagonal matrix with entries `t ^ (ϱ - level i)`. -/
+/-- The matrix of the level dilation is the diagonal matrix with entries
+$`t^{\varrho - \operatorname{level}(i)}`. -/
 @[simp]
 theorem levelDilation_coe (t : Rˣ) :
     (levelDilation ϱ μ t : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) R) =
@@ -74,7 +83,7 @@ theorem levelDilation_coe (t : Rˣ) :
   GeneralLinearGroup.coe_diagonal_apply _
 
 /-- The matrix of the inverse of the level dilation is the diagonal matrix with entries
-`t ^ (level i - ϱ)`. -/
+$`t^{\operatorname{level}(i) - \varrho}`. -/
 @[simp]
 theorem levelDilation_inv_coe (t : Rˣ) :
     (((levelDilation ϱ μ t)⁻¹ : GL (SplitIndex ϱ μ) R) :
@@ -90,8 +99,8 @@ section CommSemiring
 
 variable {ϱ μ} {R : Type*} [CommSemiring R]
 
-/-- **Conjugation by the level dilation** multiplies the `(i, j)` entry of any matrix by
-`t ^ (level i - level j)`. -/
+/-- *Conjugation by the level dilation* multiplies the $`(i, j)` entry of any matrix by
+$`t^{\operatorname{level}(i) - \operatorname{level}(j)}`. -/
 theorem inv_levelDilation_mul_mul_apply (t : Rˣ)
     (u : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) R) (i j : SplitIndex ϱ μ) :
     ((((levelDilation ϱ μ t)⁻¹ : GL (SplitIndex ϱ μ) R) :
@@ -102,8 +111,8 @@ theorem inv_levelDilation_mul_mul_apply (t : Rˣ)
 
 variable [StarRing R]
 
-/-- For a self-adjoint unit `t`, the level dilation is an isometry of the split form of every
-middle block `M`. -/
+/-- For a self-adjoint unit {lean}`t`, the level dilation is an isometry of the split form of every
+middle block {lean}`M`. -/
 theorem levelDilation_mem_unitaryGroupOf {t : Rˣ} (ht : star (t : R) = t)
     (M : Matrix μ μ R) : levelDilation ϱ μ t ∈ unitaryGroupOf (splitGram ϱ M) := by
   have htu : star t = t := Units.ext (by rw [Units.coe_star, ht])
@@ -140,12 +149,13 @@ section Field
 
 variable {ϱ} {κ : Type*} [Fintype κ] [DecidableEq κ] {K : Type*} [Field K] [StarRing K]
 
-/-- **Level dilations normalise the unipotent Bessel group.** An isometry `d` of the split form of
-`M` such that `(d⁻¹ * u * d) i j = t ^ (level i - level j) * u i j` for every matrix `u`, with
-`t ≠ 0`, normalises `TauCeti.besselU ϱ M`: conjugation by `d` keeps the entries `(i, j)` with
-`level j ≤ level i` equal to those of `1`, since it fixes the diagonal entries and multiplies the
-others by a nonzero factor. The level dilation has this property
-(`TauCeti.inv_levelDilation_mul_mul_apply`). -/
+/-- *Level dilations normalise the unipotent Bessel group.* An isometry {lean}`d` of the split form
+of {lean}`M` such that
+$`(d^{-1} \cdot u \cdot d)(i, j) = t^{\operatorname{level}(i) - \operatorname{level}(j)} \cdot u(i, j)`
+for every matrix $`u`, with $`t \ne 0`, normalises {lean}`TauCeti.besselU ϱ M`: conjugation by
+{lean}`d` keeps the entries $`(i, j)` with $`\operatorname{level}(j) \le \operatorname{level}(i)`
+equal to those of $`1`, since it fixes the diagonal entries and multiplies the others by a nonzero
+factor. The level dilation has this property ({name}`TauCeti.inv_levelDilation_mul_mul_apply`). -/
 theorem mem_normalizer_besselU_of_forall_inv_mul_mul_apply {M : Matrix (κ ⊕ Unit) (κ ⊕ Unit) K}
     {d : unitaryGroupOf (splitGram ϱ M)} {t : K} (ht : t ≠ 0)
     (hd : ∀ (u : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K) (i j : BesselIndex ϱ κ),

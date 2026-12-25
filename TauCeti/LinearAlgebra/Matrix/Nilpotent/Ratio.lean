@@ -15,47 +15,51 @@ import TauCeti.RingTheory.Jacobson.TNilpotent
 import TauCeti.RingTheory.Nilpotent.Card
 import TauCeti.RingTheory.Nilpotent.Pi
 import TauCeti.RingTheory.Semisimple.Wedderburn.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ratio of nilpotent elements to units in a finite ring
 
-Let `A` be a ring with a surjection `f : A →+* ∏ᵢ Mat_{nᵢ}(Kᵢ)` onto a finite product of matrix
-rings over finite fields `Kᵢ` with `qᵢ` elements, whose kernel consists of nilpotent elements. The
-radical factor `#ker f` cancels between nilpotents and units
-(`RingHom.natCard_isNilpotent_mul_natCard_units`), both counts factor over the blocks, and the
-Fine–Herstein count `#Nil(Mat_n(𝔽_q)) = q ^ (n (n - 1))` evaluates each block. Hence, for `A`
+Let $`A` be a ring with a surjection `f : A →+* ∏ᵢ Mat_{nᵢ}(Kᵢ)` onto a finite product of matrix
+rings over finite fields $`K_i` with $`q_i` elements, whose kernel consists of nilpotent elements.
+The radical factor `#ker f` cancels between nilpotents and units
+({name}`RingHom.natCard_isNilpotent_mul_natCard_units`), both counts factor over the blocks, and the
+Fine–Herstein count `#Nil(Mat_n(𝔽_q)) = q ^ (n (n - 1))` evaluates each block. Hence, for $`A`
 finite,
 
 `#Nil(A) / #Aˣ = ∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1)) / #GL_{nᵢ}(𝔽_{qᵢ})`.
 
 Every finite ring has such a presentation, the quotient map onto its radical quotient: the
 Jacobson radical of a finite ring is nilpotent, and the quotient is a finite product of matrix
-rings over finite fields (`TauCeti.exists_ringEquiv_quotient_jacobson_pi_matrix_field`).
+rings over finite fields ({name}`TauCeti.exists_ringEquiv_quotient_jacobson_pi_matrix_field`).
 
 The intended application, not proved here, is the endomorphism ring of a coherent sheaf
-`M = ⊕ᵢ Mᵢ^{nᵢ}` on a curve over a finite field, with pairwise non-isomorphic indecomposable `Mᵢ`.
-Once a surjection `End(M) →+* ∏ᵢ Mat_{nᵢ}(Kᵢ)` with nilpotent kernel is established, `Kᵢ` being
-the residue field of the local ring `End(Mᵢ)`, `RingHom.natCard_isNilpotent_div_natCard_units`
-yields the identity `#End_nil(M) / #Aut(M) = ∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1)) / #GL_{nᵢ}(𝔽_{qᵢ})` that
-Schiffmann uses to write the mass of nilpotent pairs as an exponential of absolutely
-indecomposable counts.
+`M = ⊕ᵢ Mᵢ^{nᵢ}` on a curve over a finite field, with pairwise non-isomorphic indecomposable $`M_i`.
+Once a surjection `End(M) →+* ∏ᵢ Mat_{nᵢ}(Kᵢ)` with nilpotent kernel is established, $`K_i` being
+the residue field of the local ring $`\operatorname{End}(M_i)`,
+{forward}`RingHom.natCard_isNilpotent_div_natCard_units` yields the identity
+`#End_nil(M) / #Aut(M) = ∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1)) / #GL_{nᵢ}(𝔽_{qᵢ})` that Schiffmann uses to write the
+mass of nilpotent pairs as an exponential of absolutely indecomposable counts.
 
 ## Main results
 
-* `TauCeti.natCard_isNilpotent_pi_matrix`: `∏ᵢ Mat_{nᵢ}(Kᵢ)` has `∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1))`
+* {forward}`TauCeti.natCard_isNilpotent_pi_matrix`: `∏ᵢ Mat_{nᵢ}(Kᵢ)` has `∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1))`
   nilpotent elements.
-* `RingHom.natCard_isNilpotent_mul_prod_natCard_GL`: `#Nil(A) · ∏ᵢ #GL_{nᵢ}(Kᵢ) =
-  #Aˣ · ∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1))`.
-* `RingHom.natCard_isNilpotent_div_natCard_units`: the same identity as a ratio, for finite `A`.
-* `TauCeti.exists_natCard_isNilpotent_div_natCard_units_eq_prod`: consequently the ratio
+* {forward}`RingHom.natCard_isNilpotent_mul_prod_natCard_GL`:
+  `#Nil(A) · ∏ᵢ #GL_{nᵢ}(Kᵢ) = #Aˣ · ∏ᵢ qᵢ ^ (nᵢ (nᵢ - 1))`.
+* {forward}`RingHom.natCard_isNilpotent_div_natCard_units`: the same identity as a ratio, for finite
+  $`A`.
+* {forward}`TauCeti.exists_natCard_isNilpotent_div_natCard_units_eq_prod`: consequently the ratio
   `#Nil(A) / #Aˣ` of every finite ring has the product form above.
 
 ## References
 
 * O. Schiffmann, *Indecomposable vector bundles and stable Higgs bundles over smooth projective
-  curves*, Ann. of Math. **183** (2016), 297–362, §2.2, Lemma 2.4 and Corollary 2.5.
-* N. J. Fine and I. N. Herstein, *The probability that a matrix be nilpotent*, Illinois J. Math.
-  **2** (1958), 499–504.
+  curves*, Ann. of Math. *183* (2016), 297–362, §2.2, Lemma 2.4 and Corollary 2.5.
+* N. J. Fine and I. N. Herstein, _The probability that a matrix be nilpotent_, Illinois J. Math.
+  *2* (1958), 499–504.
 -/
 
 public section
@@ -78,8 +82,8 @@ end TauCeti
 
 namespace RingHom
 
-/-- **Nilpotents against units.** If a ring `A` surjects onto `∏ᵢ Mat_{nᵢ}(Kᵢ)`, with each `Kᵢ` a
-finite field and with kernel consisting of nilpotent elements, then
+/-- *Nilpotents against units.* If a ring {lean}`A` surjects onto `∏ᵢ Mat_{nᵢ}(Kᵢ)`, with each
+$`K_i` a finite field and with kernel consisting of nilpotent elements, then
 `#Nil(A) · ∏ᵢ #GL_{nᵢ}(Kᵢ) = #Aˣ · ∏ᵢ #Kᵢ ^ (nᵢ (nᵢ - 1))`. -/
 theorem natCard_isNilpotent_mul_prod_natCard_GL {A : Type*} [Ring A]
     (f : A →+* ∀ i, Matrix (Fin (n i)) (Fin (n i)) (K i)) (hfs : Function.Surjective f)
@@ -89,8 +93,8 @@ theorem natCard_isNilpotent_mul_prod_natCard_GL {A : Type*} [Ring A]
   rw [← TauCeti.natCard_isNilpotent_pi_matrix, ← f.natCard_isNilpotent_mul_natCard_units hfs hf,
     Nat.card_congr MulEquiv.piUnits.toEquiv, Nat.card_pi]
 
-/-- **The ratio of nilpotents to units.** If a finite ring `A` surjects onto `∏ᵢ Mat_{nᵢ}(Kᵢ)`,
-with each `Kᵢ` a finite field and with kernel consisting of nilpotent elements, then
+/-- *The ratio of nilpotents to units.* If a finite ring {lean}`A` surjects onto `∏ᵢ Mat_{nᵢ}(Kᵢ)`,
+with each $`K_i` a finite field and with kernel consisting of nilpotent elements, then
 `#Nil(A) / #Aˣ = ∏ᵢ #Kᵢ ^ (nᵢ (nᵢ - 1)) / #GL_{nᵢ}(Kᵢ)`. -/
 theorem natCard_isNilpotent_div_natCard_units {A : Type*} [Ring A] [_root_.Finite A]
     (f : A →+* ∀ i, Matrix (Fin (n i)) (Fin (n i)) (K i)) (hfs : Function.Surjective f)
@@ -105,8 +109,8 @@ end RingHom
 
 namespace TauCeti
 
-/-- **Every finite ring.** For a finite ring `A` there are finite fields `Kᵢ` and positive sizes
-`nᵢ` with `#Nil(A) / #Aˣ = ∏ᵢ #Kᵢ ^ (nᵢ (nᵢ - 1)) / #GL_{nᵢ}(Kᵢ)`. -/
+/-- *Every finite ring.* For a finite ring {lean}`A` there are finite fields $`K_i` and positive
+sizes $`n_i` with `#Nil(A) / #Aˣ = ∏ᵢ #Kᵢ ^ (nᵢ (nᵢ - 1)) / #GL_{nᵢ}(Kᵢ)`. -/
 theorem exists_natCard_isNilpotent_div_natCard_units_eq_prod (A : Type u) [Ring A] [Finite A] :
     ∃ (r : ℕ) (K : Fin r → Type u) (_ : ∀ i, Field (K i)) (_ : ∀ i, Finite (K i))
       (n : Fin r → ℕ), (∀ i, NeZero (n i)) ∧

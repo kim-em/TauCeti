@@ -8,24 +8,31 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.QuasiReflection
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positions are conjugate under the unitary group
 
-For a position `(v, i₀)` of `U(J')` in `U(J)` (`TauCeti.IsUnitaryPosition`) with `J` hermitian,
-the Gram matrix of the combined family `[i₀ v]` is determined by `J'` and by the norm of the last
-vector `v_{d+1}`. Over a field whose involution is not the identity, with `J` hermitian and
-invertible and `J'` invertible, Witt's theorem therefore carries two positions with the same norm
-of `v_{d+1}` to one another by an element of `U(J)`
-(`TauCeti.IsUnitaryPosition.exists_mul_eq_of_gram_last_eq`).
+For a position $`(v, i_0)` of $`U(J')` in $`U(J)` ({name}`TauCeti.IsUnitaryPosition`) with $`J`
+hermitian, the Gram matrix of the combined family $`[i_0 v]` is determined by $`J'` and by the norm
+of the last vector $`v_{d+1}`. Over a field whose involution is not the identity, with $`J`
+hermitian and invertible and $`J'` invertible, Witt's theorem therefore carries two positions with
+the same norm of $`v_{d+1}` to one another by an element of $`U(J)`
+({forward}`TauCeti.IsUnitaryPosition.exists_mul_eq_of_gram_last_eq`).
 
 ## Attribution
 
 The use of Witt's theorem on the combined family follows
-`New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le` in
-`grh/src/New/Spanning/Bessel/LargeFunction.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), stated there for one target position in a real group.
+[New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le][LargeFunction-228] in
+[grh/src/New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), stated there for one target position in a real group.
+
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LargeFunction-228]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L228
 -/
 
 public section
@@ -40,10 +47,10 @@ variable {K : Type*} [Field K] [StarRing K] {n m : Type*} [Fintype n] [Fintype m
   [DecidableEq n] {d : ℕ} {J : Matrix n n K} {J' : Matrix m m K}
   {v w : Matrix n (Fin (d + 1)) K} {i₀ j₀ : Matrix n m K}
 
-/-- **Witt's theorem for positions.** Over a field whose involution is not the identity, let `J`
-be hermitian and invertible and `J'` injective (equivalently invertible). Two positions
-`(v, i₀)` and `(w, j₀)` of `U(J')` in `U(J)` whose last vectors have the same norm are carried to
-one another by an element of `U(J)`: `g i₀ = j₀` and `g v = w`. -/
+/-- *Witt's theorem for positions.* Over a field whose involution is not the identity, let {name}`J`
+be hermitian and invertible and {lean}`J'` injective (equivalently invertible). Two positions
+$`(v, i_0)` and $`(w, j_0)` of $`U(J')` in $`U(J)` whose last vectors have the same norm are carried
+to one another by an element of $`U(J)`: $`g i_0 = j_0` and $`g v = w`. -/
 theorem exists_mul_eq_of_gram_last_eq (hσ : ∃ z : K, star z ≠ z) (hJ : J.IsHermitian)
     (hJu : IsUnit J.det) (hJ' : Function.Injective J'.mulVec)
     (hP : IsUnitaryPosition J J' d v i₀)

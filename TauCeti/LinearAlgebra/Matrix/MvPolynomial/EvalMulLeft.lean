@@ -8,29 +8,36 @@ module
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.MulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating matrix polynomials along a continuous family of row substitutions
 
-Let `z : C(X, Φ → Matrix (Fin N) (Fin N) k)` be continuous and `y : Φ → Matrix (Fin N) (Fin n) k`
-fixed. Evaluating a polynomial in the variables `x_{τ,a,s}` at `z γ τ * y τ` gives a continuous
-function of `γ`; this is a `k`-algebra map from the polynomial ring to `C(X, k)`.
+Let $`z : C(X, \Phi \to \operatorname{Matrix}(\operatorname{Fin}(N), \operatorname{Fin}(N), k))` be
+continuous and
+$`y : \Phi \to \operatorname{Matrix}(\operatorname{Fin}(N), \operatorname{Fin}(n), k)` fixed.
+Evaluating a polynomial in the variables $`x_{\tau,a,s}` at $`z(\gamma, \tau) \cdot y(\tau)` gives a
+continuous function of $`\gamma`; this is a $`k`-algebra map from the polynomial ring to $`C(X, k)`.
 
 ## Main definitions
 
-* `ContinuousMap.evalMulLeft`: the algebra map `F ↦ (γ ↦ F (z γ * y))`.
+* {forward}`ContinuousMap.evalMulLeft`: the algebra map
+  $`F \mapsto (\gamma \mapsto F(z(\gamma) \cdot y))`.
 
 ## Main results
 
-* `ContinuousMap.evalMulLeft_X`: the value on a variable.
-* `ContinuousMap.evalMulLeft_apply`: the value at `γ` is that of the row substitution by `z γ`
-  (`Matrix.prodMvPolynomialMulLeft`) at `y`.
+* {forward}`ContinuousMap.evalMulLeft_X`: the value on a variable.
+* {forward}`ContinuousMap.evalMulLeft_apply`: the value at $`\gamma` is that of the row substitution
+  by $`z \gamma` ({name}`Matrix.prodMvPolynomialMulLeft`) at $`y`.
 
 ## References
 
-Adapted from the evaluation map in the proof of `New.mem_uniformClosure_weylRep_coeff` in
-`src/Lib/GaloisRep/WeightCongruence.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the evaluation map in the proof of the source's lemma that the Weyl
+representation's coefficients lie in a uniform closure, in
+[src/Lib/GaloisRep/WeightCongruence.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GaloisRep/WeightCongruence.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -42,24 +49,24 @@ namespace ContinuousMap
 variable {X k Φ : Type*} [TopologicalSpace X] {N n : ℕ}
   [CommSemiring k] [TopologicalSpace k] [IsTopologicalSemiring k]
 
-/-- Evaluation at `z γ * y`: the `k`-algebra map sending a polynomial `F` in the variables
-`x_{τ,a,s}` to the continuous function `γ ↦ F (z γ * y)`, where the variable `x_{τ,a,s}` takes the
-value `(z γ τ * y τ) a s`. -/
+/-- Evaluation at $`z(\gamma) \cdot y`: the {lean}`k`-algebra map sending a polynomial $`F` in the
+variables $`x_{\tau,a,s}` to the continuous function $`\gamma \mapsto F(z(\gamma) \cdot y)`, where
+the variable $`x_{\tau,a,s}` takes the value $`(z(\gamma, \tau) \cdot y(\tau))(a, s)`. -/
 noncomputable def evalMulLeft (z : C(X, Φ → Matrix (Fin N) (Fin N) k))
     (y : Φ → Matrix (Fin N) (Fin n) k) :
     MvPolynomial (Σ _ : Φ, Fin N × Fin n) k →ₐ[k] C(X, k) :=
   MvPolynomial.aeval fun p ↦ ⟨fun γ ↦ (z γ p.1 * y p.1) p.2.1 p.2.2,
     ((((continuous_apply p.1).comp z.continuous).matrix_mul continuous_const).matrix_elem _ _)⟩
 
-/-- The value of `z.evalMulLeft y` on a variable. -/
+/-- The value of {lean}`z.evalMulLeft y` on a variable. -/
 @[simp]
 theorem evalMulLeft_X (z : C(X, Φ → Matrix (Fin N) (Fin N) k))
     (y : Φ → Matrix (Fin N) (Fin n) k) (p : Σ _ : Φ, Fin N × Fin n) (γ : X) :
     z.evalMulLeft y (MvPolynomial.X p) γ = (z γ p.1 * y p.1) p.2.1 p.2.2 := by
   rw [evalMulLeft, MvPolynomial.aeval_X, coe_mk]
 
-/-- The value of `z.evalMulLeft y F` at `γ` is the value at `y` of the row substitution of `F` by
-the family of matrices `z γ`. -/
+/-- The value of {lean}`z.evalMulLeft y F` at {lean}`γ` is the value at {lean}`y` of the row
+substitution of {lean}`F` by the family of matrices {lean}`z γ`. -/
 theorem evalMulLeft_apply (z : C(X, Φ → Matrix (Fin N) (Fin N) k))
     (y : Φ → Matrix (Fin N) (Fin n) k) (F : MvPolynomial (Σ _ : Φ, Fin N × Fin n) k) (γ : X) :
     z.evalMulLeft y F γ =

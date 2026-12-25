@@ -6,40 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of isotropic splittings from orthogonal complements
 
-An isotropic splitting `D : TauCeti.IsotropicSplitting A A₀ p` of a hermitian Gram matrix
-`A : Matrix n n R` over an invertible core `A₀ : Matrix n₀ n₀ R` along `p` is a Witt decomposition
-`R^n = l R^p ⊕ ι R^{n₀} ⊕ k R^p`. This file provides algebraic criteria for building such
-splittings from a left-invertible isotropic frame `k` and an isometric core embedding `ι` whose
-span equals the orthogonal complement `(kᴴ A)⊥`.
+An isotropic splitting $`D` (a term of {name}`TauCeti.IsotropicSplitting`) of a hermitian Gram
+matrix $`A : \operatorname{Matrix}(n, n, R)` over an invertible core
+$`A_0 : \operatorname{Matrix}(n_0, n_0, R)` along $`p` is a Witt decomposition
+$`R^n = l R^p \oplus \iota R^{n_0} \oplus k R^p`. This file provides algebraic criteria for building
+such splittings from a left-invertible isotropic frame $`k` and an isometric core embedding $`\iota`
+whose span equals the orthogonal complement $`(k^H A)^\perp`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.card_eq_of_perp_subset`: if an isotropic frame `k`, a dual frame `l`
-  (not necessarily isotropic), and an orthogonal invertible core embedding `ι` generate `(kᴴ A)⊥`
-  via `k` and `ι` over a nontrivial commutative ring, then
-  `Fintype.card n = Fintype.card n₀ + 2 * Fintype.card p`.
-* `TauCeti.IsotropicSplitting.exists_dual_isotropic`: over a commutative ring with `2` invertible,
-  for an invertible hermitian Gram matrix `A`, a left-invertible isotropic frame `k` and a core
-  embedding `ι` with invertible Gram matrix orthogonal to `k` admit a dual isotropic frame `l`
-  with `lᴴ A l = 0`, `lᴴ A k = 1` and `ιᴴ A l = 0`.
-* `TauCeti.IsotropicSplitting.exists_of_perp_eq`: over a nontrivial commutative ring with `2`
-  invertible, for an invertible hermitian Gram matrix `A`, any left-invertible isotropic frame `k`
-  and isometric core embedding `ι` with `(kᴴ A)⊥ = k R^p + ι R^{n₀}` extend to an
-  `IsotropicSplitting A A₀ p`.
+* {forward}`TauCeti.IsotropicSplitting.card_eq_of_perp_subset`: if an isotropic frame $`k`, a dual
+  frame $`l` (not necessarily isotropic), and an orthogonal invertible core embedding $`\iota`
+  generate $`(k^H A)^\perp` via $`k` and $`\iota` over a nontrivial commutative ring, then
+  $`\operatorname{card}(n) = \operatorname{card}(n_0) + 2 \cdot \operatorname{card}(p)`.
+* {forward}`TauCeti.IsotropicSplitting.exists_dual_isotropic`: over a commutative ring with $`2`
+  invertible, for an invertible hermitian Gram matrix $`A`, a left-invertible isotropic frame $`k`
+  and a core embedding $`\iota` with invertible Gram matrix orthogonal to $`k` admit a dual
+  isotropic frame $`l` with $`l^H A l = 0`, $`l^H A k = 1` and $`\iota^H A l = 0`.
+* {forward}`TauCeti.IsotropicSplitting.exists_of_perp_eq`: over a nontrivial commutative ring with
+  $`2` invertible, for an invertible hermitian Gram matrix $`A`, any left-invertible isotropic frame
+  $`k` and isometric core embedding $`\iota` with $`(k^H A)^\perp = k R^p + \iota R^{n_0}` extend to
+  an isotropic splitting ({name}`TauCeti.IsotropicSplitting`) of $`A` over $`A_0` along $`p`.
 
 ## Provenance
 
-Adapted from `New.Space.card_eq_of_perp_subset` and `New.Space.exists_splitting_of_perp_eq` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma New.Space.card_eq_of_perp_subset and the source's lemma
+New.Space.exists_splitting_of_perp_eq in the file src/Lib/Adelic/Witt/IwasawaDecomposition.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* M.-A. Knus, *Quadratic and Hermitian forms over rings* (1991), the Witt decomposition of a
+* M.-A. Knus, _Quadratic and Hermitian forms over rings_ (1991), the Witt decomposition of a
   hermitian space.
 -/
 
@@ -66,10 +70,11 @@ private theorem perp_gram_relations {k l : Matrix n p R} {ι : Matrix n n₀ R}
     hA.conjTranspose_mul_mul_eq_zero_of_eq_zero hιl,
     nonsing_inv_mul _ ((isUnit_iff_isUnit_det A₀).mp hA₀)⟩
 
-/-- If `k` is an isotropic frame for a hermitian Gram matrix `A`, `l` is a dual frame (`lᴴ A k = 1`,
-not necessarily isotropic), and `ι` embeds an invertible core `A₀` orthogonally to both such that
-every vector orthogonal to `k` lies in the span of `k` and `ι`, then over a nontrivial commutative
-ring the ambient rank equals the core rank plus twice the frame size. -/
+/-- If {name}`k` is an isotropic frame for a hermitian Gram matrix {lean}`A`, {name}`l` is a dual
+frame ($`l^H A k = 1`, not necessarily isotropic), and {name}`ι` embeds an invertible core
+{lean}`A₀` orthogonally to both such that every vector orthogonal to {name}`k` lies in the span of
+{name}`k` and {name}`ι`, then over a nontrivial commutative ring the ambient rank equals the core
+rank plus twice the frame size. -/
 theorem card_eq_of_perp_subset [Nontrivial R] {k l : Matrix n p R} {ι : Matrix n n₀ R}
     (hA : A.IsHermitian) (hA₀ : IsUnit A₀) (hkk : kᴴ * A * k = 0)
     (hlk : lᴴ * A * k = 1) (hιι : ιᴴ * A * ι = A₀) (hιk : ιᴴ * A * k = 0) (hιl : ιᴴ * A * l = 0)
@@ -114,10 +119,10 @@ theorem card_eq_of_perp_subset [Nontrivial R] {k l : Matrix n p R} {ι : Matrix 
   omega
 
 omit [Fintype p] in
-/-- Over a commutative ring with `2` invertible, for an invertible hermitian Gram matrix `A`, a
-left-invertible isotropic frame `k` and a core embedding `ι` with invertible Gram matrix
-`ιᴴ A ι = A₀` orthogonal to `k` admit a dual isotropic frame `l`: `lᴴ A l = 0`, `lᴴ A k = 1`
-and `ιᴴ A l = 0`. -/
+/-- Over a commutative ring with $`2` invertible, for an invertible hermitian Gram matrix {lean}`A`,
+a left-invertible isotropic frame {name}`k` and a core embedding {name}`ι` with invertible Gram
+matrix {lean}`ιᴴ * A * ι = A₀` orthogonal to {name}`k` admit a dual isotropic frame {name}`l`:
+$`l^H A l = 0`, $`l^H A k = 1` and $`\iota^H A l = 0`. -/
 theorem exists_dual_isotropic [DecidableEq n] [Finite p] [Invertible (2 : R)]
     {k : Matrix n p R} {ι : Matrix n n₀ R} (hA : A.IsHermitian) (huA : IsUnit A) (huA₀ : IsUnit A₀)
     (hk : ∃ L : Matrix p n R, L * k = 1) (hkk : kᴴ * A * k = 0) (hιι : ιᴴ * A * ι = A₀)
@@ -154,10 +159,11 @@ theorem exists_dual_isotropic [DecidableEq n] [Finite p] [Invertible (2 : R)]
   rw [hstep, sub_sub, ← two_smul R M]
   simp [M, smul_smul]
 
-/-- Over a nontrivial commutative ring with `2` invertible, for an invertible hermitian Gram
-matrix `A`, a left-invertible isotropic frame `k` and an isometric embedding `ι` of an invertible
-core `A₀` such that `(kᴴ A)⊥ = k R^p + ι R^{n₀}` extend to an isotropic splitting
-`D : IsotropicSplitting A A₀ p` with `D.k = k` and `D.ι = ι`. -/
+/-- Over a nontrivial commutative ring with $`2` invertible, for an invertible hermitian Gram matrix
+{lean}`A`, a left-invertible isotropic frame {name}`k` and an isometric embedding {name}`ι` of an
+invertible core {lean}`A₀` such that $`(k^H A)^\perp = k R^p + \iota R^{n_0}` extend to an isotropic
+splitting $`D` of type {lean}`IsotropicSplitting A A₀ p` with {name}`TauCeti.IsotropicSplitting.k`
+of $`D` equal to {name}`k` and {name}`TauCeti.IsotropicSplitting.ι` of $`D` equal to {name}`ι`. -/
 theorem exists_of_perp_eq [DecidableEq n] [Nontrivial R] [Invertible (2 : R)] {k : Matrix n p R}
     {ι : Matrix n n₀ R} (hA : A.IsHermitian) (huA : IsUnit A) (huA₀ : IsUnit A₀)
     (hk : ∃ L : Matrix p n R, L * k = 1) (hkk : kᴴ * A * k = 0) (hιι : ιᴴ * A * ι = A₀)

@@ -9,20 +9,22 @@ public import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Transpose Gram defects of the rectangular Newton–Schulz step
 
 The cubic Newton–Schulz orthogonalization step sends the transpose Gram defect
-`E = 1 - Aᵀ * A` to `E² * (3 + E) / 4`. This defect polynomial has no constant or
-linear term and has quadratic term `3 * E² / 4`. It supplies the algebraic input for
+$`E = 1 - A^T \cdot A` to $`E^2 \cdot (3 + E) / 4`. This defect polynomial has no constant or
+linear term and has quadratic term $`3 \cdot E^2 / 4`. It supplies the algebraic input for
 quadratic convergence estimates.
 The step, correction equation and fixed-point theorem apply to rectangular matrices over
-a ring in which `2` is invertible. The transpose-Gram identities require commutative
+a ring in which $`2` is invertible. The transpose-Gram identities require commutative
 coefficients; no full-rank hypothesis is needed.
 
 ## References
 
-* J. Bernstein and L. Newhouse, *Old optimizer, new norm: an anthology*,
+* J. Bernstein and L. Newhouse, _Old optimizer, new norm: an anthology_,
   arXiv:2409.20325, Appendix A, Equation (36).
 * Y. Su and W. Huang, *An inexact Riemannian gradient descent algorithm on the Stiefel
   manifold with one Newton–Schulz iteration*, arXiv:2608.22774v1, Section 7, Equation (70),

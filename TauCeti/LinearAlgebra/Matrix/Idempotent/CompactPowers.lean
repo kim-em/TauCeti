@@ -15,15 +15,18 @@ import TauCeti.Algebra.Algebra.Basic
 import TauCeti.Algebra.Ring.Idempotent.Basic
 import TauCeti.LinearAlgebra.Matrix.Idempotent.Projection
 
+set_option doc.verso true
+
 /-!
 # Scalar bounds on the range of a projection
 
-Let `A = a.val * s`, where the powers of `a` lie in a compact set and `s` commutes with `A`.
-Suppose `A` preserves the range of a nonzero projection `P` and `s` acts there by a positive
-scalar `r`. The matrix `A * P + (1 - P)` extends this restriction of `A` by the identity
-on the kernel of `P`. If its absolute determinant is at least one, then `1 ≤ r`.
+Let $`A = \operatorname{val}(a) \cdot s`, where the powers of $`a` lie in a compact set and $`s`
+commutes with $`A`. Suppose $`A` preserves the range of a nonzero projection $`P` and $`s` acts
+there by a positive scalar $`r`. The matrix $`A \cdot P + (1 - P)` extends this restriction of $`A`
+by the identity on the kernel of $`P`. If its absolute determinant is at least one, then $`1 \le r`.
 
-`PolynomialPath.Restriction` uses this bound to prove `eventually_weight_ge_one`.
+The module on polynomial path restrictions uses this bound to prove
+{name (scope := "TauCeti.LinearAlgebra.Matrix.PolynomialPath.Restriction")}`eventually_weight_ge_one`.
 -/
 
 public section

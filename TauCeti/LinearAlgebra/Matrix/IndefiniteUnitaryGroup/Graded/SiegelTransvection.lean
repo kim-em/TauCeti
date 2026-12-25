@@ -9,59 +9,66 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.SiegelTransvection
 public import Mathlib.Topology.Algebra.Star
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel (Eichler) transformations in the unipotent group of the grades
 
-Let `R` be a commutative ring with an involution and `J = TauCeti.gradedGram X s N` the graded
-Gram matrix on `X ⊕ Fin s`, with its grades `TauCeti.gradedGrade X s` (`0` on `X` and
-`s - 1 - 2a` on the string vector `e_a`). Since `J` pairs only basis vectors of opposite grades,
-the form `h(v, w) = star v ⬝ᵥ J *ᵥ w` vanishes on vectors whose grades never add up to zero
-(`TauCeti.dotProduct_gradedGram_mulVec_eq_zero`). In particular, a vector `x` supported in
-grades `> d` is orthogonal to every vector `w` supported in grades `≥ -d`
-(`TauCeti.star_dotProduct_gradedGram_mulVec_eq_zero`); for `d ≥ 0` this makes `x` isotropic.
+Let $`R` be a commutative ring with an involution and $`J` =
+{forward_lean}`TauCeti.gradedGram X s N` the graded Gram matrix on {forward_lean}`X ⊕ Fin s`, with
+its grades {forward_lean}`TauCeti.gradedGrade X s` ($`0` on $`X` and $`s - 1 - 2a` on the string
+vector $`e_a`). Since $`J` pairs only basis vectors of opposite grades, the form
+$`h(v, w) = \operatorname{star}(v) \cdot (J w)` vanishes on vectors whose grades never add up to
+zero ({name}`TauCeti.dotProduct_gradedGram_mulVec_eq_zero`). In particular, a vector $`x` supported
+in grades $`> d` is orthogonal to every vector $`w` supported in grades $`\ge -d`
+({name}`TauCeti.star_dotProduct_gradedGram_mulVec_eq_zero`); for $`d \ge 0` this makes $`x`
+isotropic.
 
-For Hermitian `J`, such `x` and `w` with `d ≥ 0`, and `c` with `c + star c + h(w, w) = 0`, the
-Siegel transformation `S(x, w, c) : v ↦ v + h(x, v) (w + c x) - h(w, v) x` of
-`Matrix.unitaryGroupOf.siegelTransvection` lies in the unipotent group of the grades
-`TauCeti.gradedUnipotent X s N` (`TauCeti.siegelTransvection_mem_gradedUnipotent`): the matrix
-`S(x, w, c) - 1` raises the grade by at least one for any `c`,
-without assuming `J` Hermitian
-(`TauCeti.raisesDegree_siegelTransvection_sub_one`). With `w = -y` and `c = -ς`, `S(x, w, c)` is
-the Eichler map `v ↦ v + h(y, v) x - h(x, v) (y + ς x)`, and when `2` is invertible and `J` is
-Hermitian the choice `ς = h(y, y) / 2` is admissible
-(`TauCeti.exists_mem_gradedUnipotent_val_eq_siegelTransvection`). For `k ∈ ℤ`, vectors `x`
-supported in grades `> max 0 k` and `y` supported in grade `-k` are the case `d = max 0 k`.
+For Hermitian $`J`, such $`x` and $`w` with $`d \ge 0`, and $`c` with
+$`c + \operatorname{star}(c) + h(w, w) = 0`, the Siegel transformation
+$`S(x, w, c) : v \mapsto v + h(x, v) (w + c x) - h(w, v) x` of
+{name}`Matrix.unitaryGroupOf.siegelTransvection` lies in the unipotent group of the grades
+{name}`TauCeti.gradedUnipotent` of $`X`, $`s` and $`N`
+({forward}`TauCeti.siegelTransvection_mem_gradedUnipotent`): the matrix $`S(x, w, c) - 1` raises the
+grade by at least one for any $`c`, without assuming $`J` Hermitian
+({forward}`TauCeti.raisesDegree_siegelTransvection_sub_one`). With $`w = -y` and $`c = -\varsigma`,
+$`S(x, w, c)` is the Eichler map $`v \mapsto v + h(y, v) x - h(x, v) (y + \varsigma x)`, and when
+$`2` is invertible and $`J` is Hermitian the choice $`\varsigma = h(y, y) / 2` is admissible
+({forward}`TauCeti.exists_mem_gradedUnipotent_val_eq_siegelTransvection`). For $`k \in \mathbb{Z}`,
+vectors $`x` supported in grades $`> \max(0, k)` and $`y` supported in grade $`-k` are the case
+{forward_lean}`d = max 0 k`.
 
-For a grade-one string index `q`, taking `x = e_q` and varying `y` on `X` prescribes
-the row entries `(u - 1)_{q,X}` needed when averaging on the Bessel group.
+For a grade-one string index $`q`, taking $`x = e_q` and varying $`y` on $`X` prescribes
+the row entries $`(u - 1)_{q,X}` needed when averaging on the Bessel group.
 
 ## Main results
 
-* `TauCeti.vecMul_gradedGram_apply_eq_zero`: the entry of `v ᵥ* J` at `l` only involves the
-  entries of `v` of grade `-grade l`.
-* `TauCeti.dotProduct_gradedGram_mulVec_eq_zero`: `v ⬝ᵥ J *ᵥ w = 0` when no grade of the support
-  of `v` is opposite to a grade of the support of `w`.
-* `TauCeti.star_dotProduct_gradedGram_mulVec_eq_zero`: vectors supported in grades `> d` are
-  orthogonal to vectors supported in grades `≥ -d`.
-* `TauCeti.raisesDegree_siegelTransvection_sub_one`: for such vectors `x`, `w` and `d ≥ 0`, the
-  matrix `S(x, w, c) - 1` raises the grade by at least one.
-* `TauCeti.siegelTransvection_mem_gradedUnipotent`: the Siegel transformation lies in the
+* {name}`TauCeti.vecMul_gradedGram_apply_eq_zero`: the entry of $`v J` at $`l` only involves the
+  entries of $`v` of grade $`-\operatorname{grade}(l)`.
+* {name}`TauCeti.dotProduct_gradedGram_mulVec_eq_zero`: $`v \cdot (J w) = 0` when no grade of the
+  support of $`v` is opposite to a grade of the support of $`w`.
+* {name}`TauCeti.star_dotProduct_gradedGram_mulVec_eq_zero`: vectors supported in grades $`> d` are
+  orthogonal to vectors supported in grades $`\ge -d`.
+* {forward}`TauCeti.raisesDegree_siegelTransvection_sub_one`: for such vectors $`x`, $`w` and
+  $`d \ge 0`, the matrix $`S(x, w, c) - 1` raises the grade by at least one.
+* {forward}`TauCeti.siegelTransvection_mem_gradedUnipotent`: the Siegel transformation lies in the
   unipotent group of the grades.
-* `TauCeti.exists_mem_gradedUnipotent_val_eq_siegelTransvection`: the Eichler map with
-  `ς = h(y, y) / 2` is the matrix of an element of the unipotent group of the grades.
-* `TauCeti.gradedRowTransvection`: the row transvection `S(x, -y, -h(y, y) / 2)` of `y : X → R`,
-  with `TauCeti.gradedRowTransvection_mem_gradedUnipotent`, its row entries
-  `TauCeti.gradedRowTransvection_apply_inr_inl` and its continuity
-  `TauCeti.continuous_gradedRowTransvection`.
+* {forward}`TauCeti.exists_mem_gradedUnipotent_val_eq_siegelTransvection`: the Eichler map with
+  $`\varsigma = h(y, y) / 2` is the matrix of an element of the unipotent group of the grades.
+* {forward}`TauCeti.gradedRowTransvection`: the row transvection $`S(x, -y, -h(y, y) / 2)` of
+  $`y : X \to R`, with {forward}`TauCeti.gradedRowTransvection_mem_gradedUnipotent`, its row entries
+  {forward}`TauCeti.gradedRowTransvection_apply_inr_inl` and its continuity
+  {forward}`TauCeti.continuous_gradedRowTransvection`.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean, file `src/Lib/Weil/Periods/BesselIntegral.lean`
-  (declaration `New.Grading.exists_ratCoordMatrix_eq_eichlerMap`); Apache 2.0, Copyright 2026
-  Anthropic, PBC. The main statement follows this declaration, with its support conditions
-  replaced by the more general ones above.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Grundlehren der mathematischen
+* grh-lean, https://github.com/lsernau/grh-lean, file src/Lib/Weil/Periods/BesselIntegral.lean
+  (declaration the source's lemma that the Eichler map is a rational coordinate matrix); Apache 2.0,
+  Copyright 2026 Anthropic, PBC. The main statement follows this declaration, with its support
+  conditions replaced by the more general ones above.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Grundlehren der mathematischen
   Wissenschaften 63, Springer (1952), for Eichler transformations.
 -/
 
@@ -79,10 +86,11 @@ section CommRing
 
 variable [CommRing R] {d : ℤ} {x w : X ⊕ Fin s → R}
 
-/-- For `0 ≤ d`, a vector `x` supported in grades `> d` and a vector `w` supported in grades
-`≥ -d`, the Siegel transformation `S(x, w, c) = 1 + (w + c x) (σ(x)ᵀ J) - ε x (σ(w)ᵀ J)` of the
-graded Gram matrix `J`, for any ring endomorphism `σ` and any scalars `ε` and `c`, differs from
-the identity by a matrix raising the grade by at least one. -/
+/-- For $`0 \le d`, a vector {lean}`x` supported in grades $`> d` and a vector {lean}`w` supported
+in grades $`\ge -d`, the Siegel transformation
+$`S(x, w, c) = 1 + (w + c x) (\sigma(x)^T J) - \varepsilon x (\sigma(w)^T J)` of the graded Gram
+matrix {name}`J`, for any ring endomorphism {lean}`σ` and any scalars {lean}`ε` and {lean}`c`,
+differs from the identity by a matrix raising the grade by at least one. -/
 theorem raisesDegree_siegelTransvection_sub_one (σ : R →+* R) (ε c : R) (hd : 0 ≤ d)
     (hx : ∀ p, gradedGrade X s p ≤ d → x p = 0) (hw : ∀ q, gradedGrade X s q < -d → w q = 0) :
     RaisesDegree (gradedGrade X s) 1
@@ -117,13 +125,14 @@ theorem raisesDegree_siegelTransvection_sub_one (σ : R →+* R) (ε c : R) (hd 
 
 variable [StarRing R]
 
-/-- **Siegel transformations in the unipotent group of the grades.** For `0 ≤ d`, a vector `x`
-supported in grades `> d` (hence isotropic), with Hermitian `J = gradedGram X s N`,
-a vector `w` supported in grades `≥ -d` (hence orthogonal to `x`) and
-`c` with `c + star c + h(w, w) = 0`, the Siegel transformation
-`S(x, w, c) : v ↦ v + h(x, v) (w + c x) - h(w, v) x`, an isometry of the graded Gram matrix, lies
-in the unipotent group of the grades. The isotropy and orthogonality hypotheses needed to form
-it follow from the support conditions by `star_dotProduct_gradedGram_mulVec_eq_zero`. -/
+/-- *Siegel transformations in the unipotent group of the grades.* For $`0 \le d`, a vector
+{lean}`x` supported in grades $`> d` (hence isotropic), with Hermitian
+$`J = \operatorname{gradedGram}(X, s, N)`, a vector {lean}`w` supported in grades $`\ge -d` (hence
+orthogonal to {lean}`x`) and {lean}`c` with $`c + \operatorname{star}(c) + h(w, w) = 0`, the Siegel
+transformation $`S(x, w, c) : v \mapsto v + h(x, v) (w + c x) - h(w, v) x`, an isometry of the
+graded Gram matrix, lies in the unipotent group of the grades. The isotropy and orthogonality
+hypotheses needed to form it follow from the support conditions by
+{name}`star_dotProduct_gradedGram_mulVec_eq_zero`. -/
 theorem siegelTransvection_mem_gradedUnipotent {c : R} (hJ : (gradedGram X s N).IsHermitian)
     (hxx : star x ⬝ᵥ gradedGram X s N *ᵥ x = 0) (hxw : star x ⬝ᵥ gradedGram X s N *ᵥ w = 0)
     (hc : c + star c + star w ⬝ᵥ gradedGram X s N *ᵥ w = 0) (hd : 0 ≤ d)
@@ -132,13 +141,13 @@ theorem siegelTransvection_mem_gradedUnipotent {c : R} (hJ : (gradedGram X s N).
   rw [mem_gradedUnipotent_iff_raisesDegree, unitaryGroupOf.val_siegelTransvection]
   exact raisesDegree_siegelTransvection_sub_one _ _ _ hd hx hw
 
-/-- **Eichler maps in the unipotent group of the grades.** Let `2` be invertible and
-`gradedGram X s N` be Hermitian. For `0 ≤ d`, a vector `x` supported in grades `> d` and a vector
-`y` supported in grades `≥ -d`, the Eichler map
-`v ↦ v + h(y, v) x - h(x, v) (y + ς x)` with `ς = h(y, y) / 2`,
-which is the Siegel transformation `S(x, -y, -ς)`, is the matrix of an element of the unipotent
-group of the grades. For `k ∈ ℤ`, `x` supported in grades `> max 0 k` and `y` supported in grade
-`-k` satisfy these conditions with `d = max 0 k`. -/
+/-- *Eichler maps in the unipotent group of the grades.* Let $`2` be invertible and
+{lean}`gradedGram X s N` be Hermitian. For $`0 \le d`, a vector {lean}`x` supported in grades $`> d`
+and a vector {lean}`y` supported in grades $`\ge -d`, the Eichler map
+$`v \mapsto v + h(y, v) x - h(x, v) (y + \varsigma x)` with $`\varsigma = h(y, y) / 2`, which is the
+Siegel transformation $`S(x, -y, -\varsigma)`, is the matrix of an element of the unipotent group of
+the grades. For $`k \in \mathbb{Z}`, {lean}`x` supported in grades $`> \max(0, k)` and {lean}`y`
+supported in grade $`-k` satisfy these conditions with {forward_lean}`d = max 0 k`. -/
 theorem exists_mem_gradedUnipotent_val_eq_siegelTransvection [Invertible (2 : R)]
     {y : X ⊕ Fin s → R} (hJ : (gradedGram X s N).IsHermitian) (hd : 0 ≤ d)
     (hx : ∀ p, gradedGrade X s p ≤ d → x p = 0) (hy : ∀ q, gradedGrade X s q < -d → y q = 0) :
@@ -167,32 +176,32 @@ variable [CommRing R] [StarRing R] [Invertible (2 : R)] (hJ : (gradedGram X s N)
   {x : X ⊕ Fin s → R} (hx : ∀ p, gradedGrade X s p ≤ 0 → x p = 0)
 
 omit [StarRing R] [Fintype X] [DecidableEq X] [Invertible (2 : R)] in
-/-- A vector `y` on `X`, extended by zero on the string, vanishes in negative grades (stated as
-grades `< -0`, the form of the support condition with `d = 0`). -/
+/-- A vector {lean}`y` on {lean}`X`, extended by zero on the string, vanishes in negative grades
+(stated as grades $`< -0`, the form of the support condition with $`d = 0`). -/
 private theorem sumElim_zero_eq_zero_of_gradedGrade_neg (y : X → R) :
     ∀ q, gradedGrade X s q < -0 → (-Sum.elim y 0 : X ⊕ Fin s → R) q = 0 := by
   rintro (q | q) hq
   · simp at hq
   · simp
 
-/-- The **row transvection** of `y : X → R` along a vector `x` supported in positive grades: the
-Siegel transformation `S(x, -y, -h(y, y) / 2)` of the graded Gram matrix, with `y` extended by zero
-on the string. -/
+/-- The *row transvection* of $`y : X \to R` along a vector {lean}`x` supported in positive grades:
+the Siegel transformation $`S(x, -y, -h(y, y) / 2)` of the graded Gram matrix, with {lean}`y`
+extended by zero on the string. -/
 def gradedRowTransvection (y : X → R) : unitaryGroupOf (gradedGram X s N) :=
   unitaryGroupOf.siegelTransvection hJ
     (star_dotProduct_gradedGram_mulVec_eq_zero hx fun q hq ↦ hx q (by omega))
     (star_dotProduct_gradedGram_mulVec_eq_zero hx (sumElim_zero_eq_zero_of_gradedGrade_neg y))
     (hJ.neg_half_norm_add_star_add_norm (-Sum.elim y 0))
 
-/-- The matrix of the row transvection of `y` is the Siegel transformation
-`S(x, -y, -h(y, y) / 2)`. -/
+/-- The matrix of the row transvection of {lean}`y` is the Siegel transformation
+$`S(x, -y, -h(y, y) / 2)`. -/
 theorem val_gradedRowTransvection (y : X → R) :
     (gradedRowTransvection hJ hx y).val.val = (gradedGram X s N).siegelTransvection (starRingEnd R)
       1 x (-Sum.elim y 0) (-(⅟2 * (star (-Sum.elim y 0) ⬝ᵥ gradedGram X s N *ᵥ -Sum.elim y 0))) :=
   unitaryGroupOf.val_siegelTransvection ..
 
-/-- The matrix of the inverse of the row transvection of `y` is the Siegel transformation
-`S(x, y, star c)` with `c = -h(y, y) / 2`. -/
+/-- The matrix of the inverse of the row transvection of {lean}`y` is the Siegel transformation
+$`S(x, y, \operatorname{star}(c))` with $`c = -h(y, y) / 2`. -/
 theorem val_inv_gradedRowTransvection (y : X → R) :
     ((gradedRowTransvection hJ hx y)⁻¹).val.val = (gradedGram X s N).siegelTransvection
       (starRingEnd R) 1 x (- -Sum.elim y 0)
@@ -205,15 +214,15 @@ theorem gradedRowTransvection_mem_gradedUnipotent (y : X → R) :
   siegelTransvection_mem_gradedUnipotent _ _ _ _ le_rfl hx
     (sumElim_zero_eq_zero_of_gradedGrade_neg y)
 
-/-- The entry of the row transvection of `y` in the row of a string index `a` and the column of
-`x' ∈ X` is `x a * star (y x')`. -/
+/-- The entry of the row transvection of {lean}`y` in the row of a string index {lean}`a` and the
+column of $`x' \in X` is $`x(a) \cdot \operatorname{star}(y(x'))`. -/
 theorem gradedRowTransvection_apply_inr_inl (y : X → R) (a : Fin s) (x' : X) :
     (gradedRowTransvection hJ hx y).val.val (.inr a) (.inl x') = x (.inr a) * star (y x') := by
   have hx' (x' : X) : x (.inl x') = 0 := hx _ (by simp)
   simp [val_gradedRowTransvection, siegelTransvection_def, vecMulVec_apply, vecMul,
     dotProduct, Fintype.sum_sum_type, hx', Matrix.one_apply, starRingEnd_apply]
 
-/-- The row transvection depends continuously on `y`. -/
+/-- The row transvection depends continuously on $`y`. -/
 theorem continuous_gradedRowTransvection [TopologicalSpace R] [IsTopologicalRing R]
     [ContinuousStar R] : Continuous (gradedRowTransvection hJ hx) := by
   have h : Continuous fun y : X → R ↦ (Sum.elim y 0 : X ⊕ Fin s → R) :=

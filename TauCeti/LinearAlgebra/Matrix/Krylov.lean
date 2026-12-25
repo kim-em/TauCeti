@@ -11,51 +11,60 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.PowerBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krylov spaces of a matrix
 
-For a square matrix `A` and a vector `r`, the Krylov space
-`Matrix.krylov A r k = span {r, A r, …, A ^ (k - 1) r}` is the space in which the `k`-th iterate
-of a Krylov method (conjugate gradients, minimal residuals, Lanczos) is sought. Its elements are
-the vectors `p(A) r` for polynomials `p` of degree less than `k` (`Matrix.mem_krylov_iff`), which
-is how polynomial bounds on the spectrum turn into error bounds for these methods.
+For a square matrix $`A` and a vector $`r`, the Krylov space {forward}`Matrix.krylov`
+$`(A, r, k) = \operatorname{span}\{r, A r, \ldots, A^{k-1} r\}` is the space in which the $`k`-th
+iterate of a Krylov method (conjugate gradients, minimal residuals, Lanczos) is sought. Its elements
+are the vectors $`p(A) r` for polynomials $`p` of degree less than $`k`
+({forward}`Matrix.mem_krylov_iff`), which is how polynomial bounds on the spectrum turn into error
+bounds for these methods.
 
-The Krylov spaces increase with `k` and stop growing as soon as they fail to grow once: if
-`K_(m+1)(A, r) = K_m(A, r)`, then `K_k(A, r) = K_m(A, r)` for every `k ≥ m`, and this space is
-invariant under `A` (`Matrix.krylov_eq_of_krylov_succ_eq`,
-`Matrix.mulVec_mem_krylov_of_krylov_succ_eq`). Over a field, writing `g` for the
-*grade* of `r`, the dimension of `K_n(A, r)` where `n` is the size of `A`, it follows that
-`K_k(A, r)` has dimension `min k g` (`Matrix.finrank_krylov`): the vectors `A ^ i r` with `i < k`
-are linearly independent exactly when `k ≤ g`. For invertible `A` the solution `A⁻¹ r` of
-`A x = r` lies in `K_g(A, r)` (`Matrix.inv_mulVec_mem_krylov`), the reason why a Krylov method
-that is exact on its search space terminates after at most `g` steps.
+The Krylov spaces increase with $`k` and stop growing as soon as they fail to grow once: if
+$`K_{m+1}(A, r) = K_m(A, r)`, then $`K_k(A, r) = K_m(A, r)` for every $`k \ge m`, and this space is
+invariant under $`A` ({forward}`Matrix.krylov_eq_of_krylov_succ_eq`,
+{forward}`Matrix.mulVec_mem_krylov_of_krylov_succ_eq`). Over a field, writing $`g` for the _grade_
+of $`r`, the dimension of $`K_n(A, r)` where $`n` is the size of $`A`, it follows that $`K_k(A, r)`
+has dimension $`\min(k, g)` ({forward}`Matrix.finrank_krylov`): the vectors $`A^i r` with $`i < k`
+are linearly independent exactly when $`k \le g`. For invertible $`A` the solution $`A^{-1} r` of
+$`A x = r` lies in $`K_g(A, r)` ({forward}`Matrix.inv_mulVec_mem_krylov`), the reason why a Krylov
+method that is exact on its search space terminates after at most $`g` steps.
 
 ## Main definitions
 
-* `Matrix.krylov A r k`: the Krylov space `K_k(A, r)`.
-* `Matrix.krylovMatrix A x`: the matrix with columns `x, A x, …, A ^ (n - 1) x`.
+* {forward}`Matrix.krylov` applied to $`A`, $`r` and $`k`: the Krylov space $`K_k(A, r)`.
+* {forward}`Matrix.krylovMatrix` applied to $`A` and $`x`: the matrix with columns
+  $`x, A x, \ldots, A^{n - 1} x`.
 
 ## Main results
 
-* `Matrix.span_range_col_krylovMatrix`: the columns of the Krylov matrix span the Krylov space.
-* `Matrix.mul_krylovMatrix`: if `P A = B P`, then `P K(A, x) = K(B, P x)`.
+* {forward}`Matrix.span_range_col_krylovMatrix`: the columns of the Krylov matrix span the Krylov
+  space.
+* {forward}`Matrix.mul_krylovMatrix`: if $`P A = B P`, then $`P K(A, x) = K(B, P x)`.
 
-* `Matrix.mem_krylov_iff`: `K_k(A, r)` consists of the vectors `p(A) r` with `deg p < k`.
-* `Matrix.krylov_eq_of_krylov_succ_eq`: once two consecutive Krylov spaces agree, all later
+* {forward}`Matrix.mem_krylov_iff`: $`K_k(A, r)` consists of the vectors $`p(A) r` with
+  $`\deg p < k`.
+* {forward}`Matrix.krylov_eq_of_krylov_succ_eq`: once two consecutive Krylov spaces agree, all later
   ones agree with them.
-* `Matrix.finrank_krylov`: `dim K_k(A, r) = min k g`, where `g = dim K_n(A, r)` is the grade.
-* `Matrix.linearIndependent_pow_mulVec_iff`: `r, A r, …, A ^ (k - 1) r` are linearly independent
-  if and only if `k ≤ g`.
-* `Matrix.inv_mulVec_mem_krylov`: for invertible `A`, `A⁻¹ r ∈ K_k(A, r)` once `g ≤ k`.
-* `Matrix.finrank_krylov_le_natDegree_minpoly`: `g` is at most the degree of the minimal
-  polynomial of `A`.
+* {forward}`Matrix.finrank_krylov`: $`\dim K_k(A, r) = \min k g`, where $`g = \dim K_n(A, r)` is the
+  grade.
+* {forward}`Matrix.linearIndependent_pow_mulVec_iff`: $`r, A r, \ldots, A^{k - 1} r` are linearly
+  independent if and only if $`k \le g`.
+* {forward}`Matrix.inv_mulVec_mem_krylov`: for invertible $`A`, $`A^{-1} r \in K_k(A, r)` once
+  $`g \le k`.
+* {forward}`Matrix.finrank_krylov_le_natDegree_minpoly`: $`g` is at most the degree of the minimal
+  polynomial of $`A`.
 
 ## References
 
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM, 2003, §6.2,
-  Propositions 6.1 to 6.3. Saad defines the grade of `r` as the degree of the minimal polynomial
-  of `r` with respect to `A`, which equals the dimension of `K_n(A, r)` used here.
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM, 2003, §6.2,
+  Propositions 6.1 to 6.3. Saad defines the grade of $`r` as the degree of the minimal polynomial
+  of $`r` with respect to $`A`, which equals the dimension of $`K_n(A, r)` used here.
 -/
 
 public section
@@ -70,12 +79,12 @@ section CommRing
 
 variable [CommRing R] (A : Matrix ι ι R) (r : ι → R)
 
-/-- The Krylov space `K_k(A, r) = span {r, A r, …, A ^ (k - 1) r}` of a square matrix `A` at a
-vector `r`. In particular `K_0(A, r) = 0`. -/
+/-- The Krylov space $`K_k(A, r) = \operatorname{span}\{r, A r, \ldots, A^{k-1} r\}` of a square
+matrix {lean}`A` at a vector {lean}`r`. In particular $`K_0(A, r) = 0`. -/
 def krylov (k : ℕ) : Submodule R (ι → R) :=
   span R (Set.range fun i : Fin k ↦ (A ^ (i : ℕ)) *ᵥ r)
 
-/-- Unfolding lemma for `Matrix.krylov`. -/
+/-- Unfolding lemma for {name}`Matrix.krylov`. -/
 theorem krylov_def (k : ℕ) :
     krylov A r k = span R (Set.range fun i : Fin k ↦ (A ^ (i : ℕ)) *ᵥ r) := (rfl)
 
@@ -85,36 +94,36 @@ section KrylovMatrix
 
 variable {n : ℕ}
 
-/-- The Krylov matrix `[x, A x, …, A ^ (n - 1) x]` of a square matrix `A` of order `n` and a
-vector `x`. -/
+/-- The Krylov matrix $`[x, A x, \ldots, A^{n - 1} x]` of a square matrix {lean}`A` of order
+{lean}`n` and a vector {lean}`x`. -/
 def krylovMatrix [Semiring R] (A : Matrix (Fin n) (Fin n) R) (x : Fin n → R) :
     Matrix (Fin n) (Fin n) R :=
   Matrix.of fun i (j : Fin n) ↦ (A ^ (j : ℕ) *ᵥ x) i
 
-/-- The defining formula of `Matrix.krylovMatrix`. -/
+/-- The defining formula of {name}`Matrix.krylovMatrix`. -/
 theorem krylovMatrix_def [Semiring R] (A : Matrix (Fin n) (Fin n) R) (x : Fin n → R) :
     krylovMatrix A x = Matrix.of fun i (j : Fin n) ↦ (A ^ (j : ℕ) *ᵥ x) i :=
   (rfl)
 
-/-- The entry `(i, j)` of the Krylov matrix is the `i`-th coordinate of `A ^ j x`. -/
+/-- The entry $`(i, j)` of the Krylov matrix is the {lean}`i`-th coordinate of $`A^j x`. -/
 @[simp]
 theorem krylovMatrix_apply [Semiring R] (A : Matrix (Fin n) (Fin n) R) (x : Fin n → R)
     (i j : Fin n) : krylovMatrix A x i j = (A ^ (j : ℕ) *ᵥ x) i :=
   (rfl)
 
-/-- The `j`-th column of the Krylov matrix is `A ^ j x`. -/
+/-- The {lean}`j`-th column of the Krylov matrix is $`A^j x`. -/
 @[simp]
 theorem col_krylovMatrix [Semiring R] (A : Matrix (Fin n) (Fin n) R) (x : Fin n → R) (j : Fin n) :
     (krylovMatrix A x).col j = A ^ (j : ℕ) *ᵥ x :=
   funext fun i ↦ krylovMatrix_apply A x i j
 
-/-- The columns of the Krylov matrix of order `n` span the Krylov space `K_n(A, x)`. -/
+/-- The columns of the Krylov matrix of order {lean}`n` span the Krylov space $`K_n(A, x)`. -/
 theorem span_range_col_krylovMatrix [CommRing R] (A : Matrix (Fin n) (Fin n) R) (x : Fin n → R) :
     Submodule.span R (Set.range (krylovMatrix A x).col) = krylov A x n := by
   rw [krylov_def, funext (col_krylovMatrix A x)]
 
-/-- If `P` intertwines `A` and `B`, that is `P A = B P`, then it maps the Krylov matrix of `A` at
-`x` to that of `B` at `P x`. -/
+/-- If {lean}`P` intertwines {lean}`A` and {lean}`B`, that is $`P A = B P`, then it maps the Krylov
+matrix of {lean}`A` at {lean}`x` to that of {lean}`B` at {lean}`P *ᵥ x`. -/
 theorem mul_krylovMatrix [Semiring R] {A B P : Matrix (Fin n) (Fin n) R} (h : P * A = B * P)
     (x : Fin n → R) : P * krylovMatrix A x = krylovMatrix B (P *ᵥ x) := by
   ext i j
@@ -129,15 +138,15 @@ section CommRing
 
 variable [CommRing R] {A : Matrix ι ι R} {r : ι → R}
 
-/-- `A ^ i r` lies in `K_k(A, r)` for `i < k`. -/
+/-- $`A^i r` lies in $`K_k(A, r)` for $`i < k`. -/
 theorem pow_mulVec_mem_krylov {i k : ℕ} (hi : i < k) : (A ^ i) *ᵥ r ∈ krylov A r k :=
   subset_span ⟨⟨i, hi⟩, rfl⟩
 
-/-- `r` lies in `K_k(A, r)` for `0 < k`. -/
+/-- {lean}`r` lies in $`K_k(A, r)` for $`0 < k`. -/
 theorem self_mem_krylov {k : ℕ} (hk : 0 < k) : r ∈ krylov A r k := by
   simpa using pow_mulVec_mem_krylov (A := A) (r := r) hk
 
-/-- `K_k(A, r)` lies in a submodule exactly when `A ^ i r` does for every `i < k`. -/
+/-- $`K_k(A, r)` lies in a submodule exactly when $`A^i r` does for every $`i < k`. -/
 theorem krylov_le_iff {k : ℕ} {p : Submodule R (ι → R)} :
     krylov A r k ≤ p ↔ ∀ i < k, (A ^ i) *ᵥ r ∈ p := by
   rw [krylov_def, span_le, Set.range_subset_iff]
@@ -145,7 +154,7 @@ theorem krylov_le_iff {k : ℕ} {p : Submodule R (ι → R)} :
 
 variable (A r)
 
-/-- The Krylov space of index `0` is zero. -/
+/-- The Krylov space of index $`0` is zero. -/
 @[simp]
 theorem krylov_zero : krylov A r 0 = ⊥ :=
   eq_bot_iff.2 <| krylov_le_iff.2 fun _ hi ↦ absurd hi (Nat.not_lt_zero _)
@@ -155,7 +164,7 @@ theorem krylov_zero : krylov A r 0 = ⊥ :=
 theorem krylov_zero_vector (k : ℕ) : krylov A (0 : ι → R) k = ⊥ :=
   eq_bot_iff.2 <| krylov_le_iff.2 fun _ _ ↦ by simp
 
-/-- `K_(k+1)(A, r)` is spanned by `K_k(A, r)` and `A ^ k r`. -/
+/-- $`K_{k+1}(A, r)` is spanned by $`K_k(A, r)` and $`A^k r`. -/
 theorem krylov_succ (k : ℕ) : krylov A r (k + 1) = krylov A r k ⊔ R ∙ (A ^ k) *ᵥ r := by
   refine le_antisymm (krylov_le_iff.2 fun i hi ↦ ?_) (sup_le (krylov_le_iff.2 fun i hi ↦
     pow_mulVec_mem_krylov (by omega)) ((span_singleton_le_iff_mem _ _).2
@@ -164,7 +173,7 @@ theorem krylov_succ (k : ℕ) : krylov A r (k + 1) = krylov A r k ⊔ R ∙ (A ^
   · exact mem_sup_left (pow_mulVec_mem_krylov hi)
   · exact mem_sup_right (mem_span_singleton_self _)
 
-/-- `K_1(A, r)` is the line through `r`. -/
+/-- $`K_1(A, r)` is the line through {lean}`r`. -/
 @[simp]
 theorem krylov_one : krylov A r 1 = R ∙ r := by
   simp [krylov_succ]
@@ -175,8 +184,8 @@ theorem krylov_mono : Monotone (krylov A r) := fun _ _ hkl ↦
 
 variable {A r}
 
-/-- The Krylov space `K_k(A, r)` consists of the vectors `p(A) r` for the polynomials `p` of
-degree less than `k`. -/
+/-- The Krylov space $`K_k(A, r)` consists of the vectors $`p(A) r` for the polynomials $`p` of
+degree less than {lean}`k`. -/
 theorem mem_krylov_iff {k : ℕ} {v : ι → R} :
     v ∈ krylov A r k ↔ ∃ p : R[X], p.degree < k ∧ aeval A p *ᵥ r = v := by
   have h : krylov A r k = (span R (Set.range fun i : Fin k ↦ A ^ (i : ℕ))).map
@@ -193,12 +202,12 @@ theorem mem_krylov_iff {k : ℕ} {v : ι → R} :
   · rintro ⟨p, hp, rfl⟩
     exact ⟨aeval A p, PowerBasis.mem_span_pow'.2 ⟨p, hp, rfl⟩, by simp⟩
 
-/-- `p(A) r` lies in `K_k(A, r)` when `p` has degree less than `k`. -/
+/-- $`p(A) r` lies in $`K_k(A, r)` when {lean}`p` has degree less than {lean}`k`. -/
 theorem aeval_mulVec_mem_krylov {k : ℕ} {p : R[X]} (hp : p.degree < k) :
     aeval A p *ᵥ r ∈ krylov A r k :=
   mem_krylov_iff.2 ⟨p, hp, rfl⟩
 
-/-- Multiplication by `A` maps `K_k(A, r)` into `K_(k+1)(A, r)`. -/
+/-- Multiplication by {lean}`A` maps $`K_k(A, r)` into $`K_{k+1}(A, r)`. -/
 theorem mulVec_mem_krylov_succ {k : ℕ} {v : ι → R} (hv : v ∈ krylov A r k) :
     A *ᵥ v ∈ krylov A r (k + 1) := by
   have h : krylov A r k ≤ (krylov A r (k + 1)).comap A.mulVecLin :=
@@ -207,18 +216,18 @@ theorem mulVec_mem_krylov_succ {k : ℕ} {v : ι → R} (hv : v ∈ krylov A r k
         pow_mulVec_mem_krylov (A := A) (r := r) (Nat.succ_lt_succ hi)
   exact h hv
 
-/-- Two consecutive Krylov spaces agree exactly when the next power `A ^ m r` already lies in
-`K_m(A, r)`. -/
+/-- Two consecutive Krylov spaces agree exactly when the next power $`A^m r` already lies in
+$`K_m(A, r)`. -/
 theorem krylov_succ_eq_iff {m : ℕ} :
     krylov A r (m + 1) = krylov A r m ↔ (A ^ m) *ᵥ r ∈ krylov A r m := by
   rw [krylov_succ, sup_eq_left, span_singleton_le_iff_mem]
 
-/-- If `K_(m+1)(A, r) = K_m(A, r)`, then `K_m(A, r)` is invariant under `A`. -/
+/-- If $`K_{m+1}(A, r) = K_m(A, r)`, then $`K_m(A, r)` is invariant under {lean}`A`. -/
 theorem mulVec_mem_krylov_of_krylov_succ_eq {m : ℕ} (h : krylov A r (m + 1) = krylov A r m)
     {v : ι → R} (hv : v ∈ krylov A r m) : A *ᵥ v ∈ krylov A r m :=
   h ▸ mulVec_mem_krylov_succ hv
 
-/-- If `K_(m+1)(A, r) = K_m(A, r)`, then `K_k(A, r) = K_m(A, r)` for every `k ≥ m`. -/
+/-- If $`K_{m+1}(A, r) = K_m(A, r)`, then $`K_k(A, r) = K_m(A, r)` for every $`k \ge m`. -/
 theorem krylov_eq_of_krylov_succ_eq {m : ℕ} (h : krylov A r (m + 1) = krylov A r m) {k : ℕ}
     (hk : m ≤ k) : krylov A r k = krylov A r m := by
   have hpow (i : ℕ) : (A ^ i) *ᵥ r ∈ krylov A r m := by
@@ -235,7 +244,7 @@ section Field
 
 variable [Field K] (A : Matrix ι ι K) (r : ι → K)
 
-/-- `K_k(A, r)`, spanned by `k` vectors, has dimension at most `k`. -/
+/-- $`K_k(A, r)`, spanned by {lean}`k` vectors, has dimension at most {lean}`k`. -/
 theorem finrank_krylov_le (k : ℕ) : finrank K (krylov A r k) ≤ k := by
   have h := finrank_range_le_card (R := K) fun i : Fin k ↦ (A ^ (i : ℕ)) *ᵥ r
   rwa [Fintype.card_fin] at h
@@ -249,7 +258,8 @@ theorem finrank_krylov_succ_le (k : ℕ) :
 
 variable {A r}
 
-/-- If `K_k(A, r)` has dimension less than `k`, the Krylov spaces have stopped growing at `k`. -/
+/-- If $`K_k(A, r)` has dimension less than {lean}`k`, the Krylov spaces have stopped growing at
+{lean}`k`. -/
 private theorem krylov_eq_of_finrank_lt {k : ℕ} (h : finrank K (krylov A r k) < k) {j : ℕ}
     (hj : k ≤ j) : krylov A r j = krylov A r k := by
   induction k generalizing j with
@@ -274,8 +284,8 @@ private theorem krylov_eq_krylov_card {k : ℕ} (hk : Fintype.card ι ≤ k) :
 
 variable (A r)
 
-/-- The dimension of the Krylov space `K_k(A, r)` is `min k g`, where `g`, the grade of `r`, is
-the dimension of `K_n(A, r)` for `n` the size of `A`. -/
+/-- The dimension of the Krylov space $`K_k(A, r)` is $`\min(k, g)`, where $`g`, the grade of
+{lean}`r`, is the dimension of $`K_n(A, r)` for $`n` the size of {lean}`A`. -/
 theorem finrank_krylov (k : ℕ) :
     finrank K (krylov A r k) = min k (finrank K (krylov A r (Fintype.card ι))) := by
   rcases (finrank_krylov_le A r k).lt_or_eq with h | h
@@ -285,16 +295,16 @@ theorem finrank_krylov (k : ℕ) :
   · have hk : k ≤ Fintype.card ι := h ▸ (finrank_le _).trans (finrank_fintype_fun_eq_card K).le
     rw [h, min_eq_left (h ▸ finrank_mono (krylov_mono A r hk))]
 
-/-- The vectors `r, A r, …, A ^ (k - 1) r` are linearly independent if and only if `k` is at
-most the grade of `r`, the dimension of `K_n(A, r)` for `n` the size of `A`. -/
+/-- The vectors $`r, A r, \ldots, A^{k - 1} r` are linearly independent if and only if {lean}`k` is
+at most the grade of {lean}`r`, the dimension of $`K_n(A, r)` for $`n` the size of {lean}`A`. -/
 theorem linearIndependent_pow_mulVec_iff {k : ℕ} :
     LinearIndependent K (fun i : Fin k ↦ (A ^ (i : ℕ)) *ᵥ r) ↔
       k ≤ finrank K (krylov A r (Fintype.card ι)) := by
   rw [linearIndependent_iff_card_eq_finrank_span, Fintype.card_fin, Set.finrank, ← krylov_def,
     finrank_krylov, eq_comm, min_eq_left_iff]
 
-/-- The grade of `r`, the dimension of `K_n(A, r)` for `n` the size of `A`, is at most the
-degree of the minimal polynomial of `A`. -/
+/-- The grade of {lean}`r`, the dimension of $`K_n(A, r)` for $`n` the size of {lean}`A`, is at most
+the degree of the minimal polynomial of {lean}`A`. -/
 theorem finrank_krylov_le_natDegree_minpoly :
     finrank K (krylov A r (Fintype.card ι)) ≤ (minpoly K A).natDegree := by
   set d := (minpoly K A).natDegree
@@ -316,7 +326,7 @@ theorem finrank_krylov_le_natDegree_minpoly :
 
 variable {A r}
 
-/-- From the grade `g` of `r` on, the Krylov spaces are all equal to `K_g(A, r)`. -/
+/-- From the grade $`g` of {lean}`r` on, the Krylov spaces are all equal to $`K_g(A, r)`. -/
 theorem krylov_eq_of_finrank_le {k : ℕ} (hk : finrank K (krylov A r (Fintype.card ι)) ≤ k) :
     krylov A r k = krylov A r (finrank K (krylov A r (Fintype.card ι))) :=
   (eq_of_le_of_finrank_eq (krylov_mono A r hk) <| by
@@ -324,19 +334,20 @@ theorem krylov_eq_of_finrank_le {k : ℕ} (hk : finrank K (krylov A r (Fintype.c
     have := finrank_krylov A r (finrank K (krylov A r (Fintype.card ι)))
     omega).symm
 
-/-- From the grade `g` of `r` on, the Krylov spaces stop growing. -/
+/-- From the grade $`g` of {lean}`r` on, the Krylov spaces stop growing. -/
 theorem krylov_succ_eq_of_finrank_le {k : ℕ}
     (hk : finrank K (krylov A r (Fintype.card ι)) ≤ k) : krylov A r (k + 1) = krylov A r k :=
   (krylov_eq_of_finrank_le (hk.trans k.le_succ)).trans (krylov_eq_of_finrank_le hk).symm
 
-/-- From the grade `g` of `r` on, the Krylov space `K_k(A, r)` is invariant under `A`. -/
+/-- From the grade $`g` of {lean}`r` on, the Krylov space $`K_k(A, r)` is invariant under {lean}`A`.
+-/
 theorem mulVec_mem_krylov_of_finrank_le {k : ℕ}
     (hk : finrank K (krylov A r (Fintype.card ι)) ≤ k) {v : ι → K} (hv : v ∈ krylov A r k) :
     A *ᵥ v ∈ krylov A r k :=
   mulVec_mem_krylov_of_krylov_succ_eq (krylov_succ_eq_of_finrank_le hk) hv
 
-/-- For invertible `A`, the solution `A⁻¹ r` of `A x = r` lies in the Krylov space `K_k(A, r)`
-as soon as `k` reaches the grade of `r`. -/
+/-- For invertible {lean}`A`, the solution $`A^{-1} r` of $`A x = r` lies in the Krylov space
+$`K_k(A, r)` as soon as {lean}`k` reaches the grade of {lean}`r`. -/
 theorem inv_mulVec_mem_krylov (hA : IsUnit A) {k : ℕ}
     (hk : finrank K (krylov A r (Fintype.card ι)) ≤ k) : A⁻¹ *ᵥ r ∈ krylov A r k := by
   let f : krylov A r k →ₗ[K] krylov A r k :=

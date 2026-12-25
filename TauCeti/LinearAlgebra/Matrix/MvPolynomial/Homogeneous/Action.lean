@@ -9,18 +9,21 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Kronecker
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # The two-sided action on forms on rectangular matrices
 
-The action of `GL_m × GL_n` on forms in the entries of an `m × n` matrix is
-`((g, h) • P)(Z) = P(gᵀ * Z * h)`. This is the polynomial action of the Kronecker
-product of `g` and `h` on the variables indexed by pairs. The generic-matrix formula
-works over any commutative semiring, including finite fields where pointwise equality would
-not determine a polynomial. This is the action on which polynomial Howe duality is stated.
+The action of $`\operatorname{GL}_m \times \operatorname{GL}_n` on forms in the entries of an
+$`m \times n` matrix is $`((g, h) \cdot P)(Z) = P(g^T \cdot Z \cdot h)`. This is the polynomial
+action of the Kronecker product of $`g` and $`h` on the variables indexed by pairs. The
+generic-matrix formula works over any commutative semiring, including finite fields where pointwise
+equality would not determine a polynomial. This is the action on which polynomial Howe duality is
+stated.
 
 ## References
 
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace TauCeti
 
 variable {R m n : Type*} [CommSemiring R] [Fintype m] [Fintype n]
 
-/-- The polynomial action of a Kronecker product substitutes `Aᵀ * X * B` for the generic
-rectangular matrix `X`. -/
+/-- The polynomial action of a Kronecker product substitutes $`A^T \cdot X \cdot B` for the generic
+rectangular matrix {name}`X`. -/
 theorem polynomialAction_kronecker (A : Matrix m m R) (B : Matrix n n R) :
     polynomialAction (A ⊗ₖ B) =
       aeval (fun p ↦
@@ -47,14 +50,15 @@ theorem polynomialAction_kronecker (A : Matrix m m R) (B : Matrix n n R) :
 
 variable [DecidableEq m] [DecidableEq n]
 
-/-- The representation of `GL_m × GL_n` on degree-`d` forms in the entries of an `m × n`
-matrix, with the transpose convention on the left factor. -/
+/-- The representation of $`\operatorname{GL}_m \times \operatorname{GL}_n` on degree-{lean}`d`
+forms in the entries of an $`m \times n` matrix, with the transpose convention on the left factor.
+-/
 noncomputable def rectangularHomogeneousMatrixRep (d : ℕ) :
     Representation R (GL m R × GL n R) (homogeneousSubmodule (m × n) R d) :=
   (polynomialRep (m × n) R d).comp Matrix.GeneralLinearGroup.kroneckerHom
 
 /-- On the underlying polynomial the action is the substitution of standard vectors by the
-Kronecker product. See `polynomialAction_kronecker` for the generic-matrix formula. -/
+Kronecker product. See {name}`polynomialAction_kronecker` for the generic-matrix formula. -/
 @[simp]
 theorem coe_rectangularHomogeneousMatrixRep_apply {d : ℕ} (g : GL m R × GL n R)
     (P : homogeneousSubmodule (m × n) R d) :
@@ -63,8 +67,8 @@ theorem coe_rectangularHomogeneousMatrixRep_apply {d : ℕ} (g : GL m R × GL n 
         (P : MvPolynomial (m × n) R) := by
   simp [rectangularHomogeneousMatrixRep]
 
-/-- Evaluation of the transformed form at `Z` is evaluation of the original form at
-`gᵀ * Z * h`. -/
+/-- Evaluation of the transformed form at {lean}`Z` is evaluation of the original form at
+$`g^T \cdot Z \cdot h`. -/
 theorem eval_rectangularHomogeneousMatrixRep {d : ℕ} (g : GL m R × GL n R)
     (P : homogeneousSubmodule (m × n) R d) (Z : Matrix m n R) :
     eval (Function.uncurry Z) (rectangularHomogeneousMatrixRep d g P) =

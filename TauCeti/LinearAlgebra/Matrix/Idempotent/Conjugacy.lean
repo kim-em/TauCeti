@@ -12,20 +12,23 @@ import Mathlib.LinearAlgebra.Matrix.Basis
 import TauCeti.LinearAlgebra.End.Idempotent
 import TauCeti.LinearAlgebra.Trace.Idempotent
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of idempotent matrices of equal rank
 
-Two idempotent square matrices over a field with the same rank are conjugate by an invertible
-matrix (`Matrix.exists_semiconjBy_of_isIdempotentElem`). This is the matrix form of
-`Module.End.exists_linearEquiv_semiconjBy_of_isIdempotentElem`, transported along the action of
-matrices on column vectors.
+Two idempotent square matrices over a field with the same rank are conjugate by an invertible matrix
+({forward}`Matrix.exists_semiconjBy_of_isIdempotentElem`). This is the matrix form of
+{name}`Module.End.exists_linearEquiv_semiconjBy_of_isIdempotentElem`, transported along the action
+of matrices on column vectors.
 
-Over a commutative ring with trivial Picard group, such as a local ring, an idempotent `2 × 2`
-matrix `p` of trace one is conjugate to `diag(1, 0)`
-(`Matrix.exists_semiconjBy_of_isIdempotentElem_of_trace_eq_one`). This is the matrix form of
-`LinearMap.isIdempotentElem_and_trace_eq_one_iff_exists_basis_toMatrix_eq`, obtained by changing
-basis from the standard basis of column vectors.
+Over a commutative ring with trivial Picard group, such as a local ring, an idempotent $`2 \times 2`
+matrix $`p` of trace one is conjugate to $`\operatorname{diag}(1, 0)`
+({forward}`Matrix.exists_semiconjBy_of_isIdempotentElem_of_trace_eq_one`). This is the matrix form
+of {name}`LinearMap.isIdempotentElem_and_trace_eq_one_iff_exists_basis_toMatrix_eq`, obtained by
+changing basis from the standard basis of column vectors.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace Matrix
 
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
-/-- Two idempotent matrices of the same rank are conjugate: `g * q = p * g` for some invertible
-`g`. -/
+/-- Two idempotent matrices of the same rank are conjugate: $`g \cdot q = p \cdot g` for some
+invertible $`g`. -/
 theorem exists_semiconjBy_of_isIdempotentElem {p q : Matrix n n K} (hp : IsIdempotentElem p)
     (hq : IsIdempotentElem q) (h : q.rank = p.rank) :
     ∃ g : GL n K, SemiconjBy (g : Matrix n n K) q p := by
@@ -60,9 +63,9 @@ namespace Matrix
 variable {R : Type*} [CommRing R] [Subsingleton (CommRing.Pic R)]
 
 /-- Over a commutative ring with trivial Picard group (for instance a local ring), an idempotent
-`2 × 2` matrix `p` of trace one is conjugate to `diag(1, 0)`: `g * p = diag(1, 0) * g` for some
-invertible `g`. This is the matrix form of
-`LinearMap.isIdempotentElem_and_trace_eq_one_iff_exists_basis_toMatrix_eq`. -/
+$`2 \times 2` matrix {lean}`p` of trace one is conjugate to $`\operatorname{diag}(1, 0)`:
+$`g \cdot p = \operatorname{diag}(1, 0) \cdot g` for some invertible $`g`. This is the matrix form
+of {name}`LinearMap.isIdempotentElem_and_trace_eq_one_iff_exists_basis_toMatrix_eq`. -/
 theorem exists_semiconjBy_of_isIdempotentElem_of_trace_eq_one {p : Matrix (Fin 2) (Fin 2) R}
     (hp : IsIdempotentElem p) (h : p.trace = 1) :
     ∃ g : GL (Fin 2) R, SemiconjBy (g : Matrix (Fin 2) (Fin 2) R) p !![1, 0; 0, 0] := by

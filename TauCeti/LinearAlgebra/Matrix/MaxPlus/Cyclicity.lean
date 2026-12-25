@@ -9,49 +9,54 @@ public import TauCeti.LinearAlgebra.Matrix.Irreducible.Period
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.Critical
 import Mathlib.Algebra.Group.Fin.Basic
 import TauCeti.LinearAlgebra.Matrix.Communication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical cyclicity of a max-plus matrix
 
-The critical pattern `Matrix.criticalPattern A` of a square max-plus matrix `A` is the real `0/1`
-matrix of its critical arcs. Its powers record the walks of the critical graph, so the period of a
-critical node `i` in the critical pattern is the gcd of the lengths of the closed walks of critical
-arcs through `i`. That period is positive, and it is the same for two nodes joined by a walk of
-critical arcs: every critical arc lies on a critical closed walk, so such nodes are joined both
-ways. The critical cyclicity `Matrix.criticalCyclicity A` is the lcm of these periods over the
-critical nodes, which is `1` when there is no critical node.
+The critical pattern $`\operatorname{criticalPattern}(A)` of a square max-plus matrix $`A` is the
+real $`0/1` matrix of its critical arcs. Its powers record the walks of the critical graph, so the
+period of a critical node $`i` in the critical pattern is the gcd of the lengths of the closed walks
+of critical arcs through $`i`. That period is positive, and it is the same for two nodes joined by a
+walk of critical arcs: every critical arc lies on a critical closed walk, so such nodes are joined
+both ways. The critical cyclicity {forward}`Matrix.criticalCyclicity` of $`A` is the lcm of these
+periods over the critical nodes, which is $`1` when there is no critical node.
 
 The critical cyclicity divides every eventual period of the powers: if
-`mpPow A (k + p) = p • μ + mpPow A k` entrywise for all large `k`, then `criticalCyclicity A ∣ p`.
-No irreducibility is needed, since only the diagonal entries at the critical nodes are used.
-After normalizing the maximum cycle mean to `0`, the powers at a critical node `i` vanish on the
-diagonal along all large multiples of the period `ρ` of `i`, which forces `μ = 0`; then a closed
-walk at `i` of length `ρ * m + p` and weight `0` exists, it is critical, its arcs are critical, and
-so `ρ ∣ ρ * m + p`.
+$`\operatorname{mpPow}(A, k + p) = p \cdot \mu + \operatorname{mpPow}(A, k)` entrywise for all large
+$`k`, then $`\operatorname{criticalCyclicity}(A) \mid p`. No irreducibility is needed, since only
+the diagonal entries at the critical nodes are used. After normalizing the maximum cycle mean to
+$`0`, the powers at a critical node $`i` vanish on the diagonal along all large multiples of the
+period $`\rho` of $`i`, which forces $`\mu = 0`; then a closed walk at $`i` of length
+$`\rho \cdot m + p` and weight $`0` exists, it is critical, its arcs are critical, and so
+$`\rho \mid \rho \cdot m + p`.
 
 ## Main definitions
 
-* `Matrix.criticalPattern A`: the real matrix with `1` at the critical arcs of `A` and `0`
-  elsewhere.
-* `Matrix.criticalCyclicity A`: the lcm over the critical nodes `i` of
-  `(criticalPattern A).period i`.
+* {forward}`Matrix.criticalPattern` of $`A`: the real matrix with $`1` at the critical arcs of $`A`
+  and $`0` elsewhere.
+* {forward}`Matrix.criticalCyclicity` of $`A`: the lcm over the critical nodes $`i` of
+  $`\operatorname{period}(\operatorname{criticalPattern}(A), i)`.
 
 ## Main statements
 
-* `Matrix.succ_mem_returnLengths_criticalPattern_iff`: the return lengths of a node in the
+* {forward}`Matrix.succ_mem_returnLengths_criticalPattern_iff`: the return lengths of a node in the
   critical pattern are the lengths of the closed walks of critical arcs through it.
-* `Matrix.period_criticalPattern_pos`: a critical node has positive period in the critical
+* {forward}`Matrix.period_criticalPattern_pos`: a critical node has positive period in the critical
   pattern.
-* `Matrix.period_criticalPattern_eq_of_reflTransGen`: two nodes joined by a walk of critical arcs
-  have the same period in the critical pattern.
-* `Matrix.criticalCyclicity_pos`: the critical cyclicity is positive.
-* `Matrix.criticalCyclicity_mpOne` gives critical cyclicity one for the max-plus identity.
-* `Matrix.period_mpPattern_dvd_criticalCyclicity` shows that the period of an irreducible
+* {forward}`Matrix.period_criticalPattern_eq_of_reflTransGen`: two nodes joined by a walk of
+  critical arcs have the same period in the critical pattern.
+* {forward}`Matrix.criticalCyclicity_pos`: the critical cyclicity is positive.
+* {forward}`Matrix.criticalCyclicity_mpOne` gives critical cyclicity one for the max-plus identity.
+* {forward}`Matrix.period_mpPattern_dvd_criticalCyclicity` shows that the period of an irreducible
   finite-entry pattern divides the critical cyclicity.
-* `Matrix.eventually_mpPow_period_mul_apply_self_eq_zero`: if the maximum cycle mean is `0`, the
-  diagonal entry of `mpPow A (ρ * m)` at a critical node of period `ρ` is `0` for all large `m`.
-* `Matrix.criticalCyclicity_dvd`: every eventual period of the max-plus powers is a multiple of
-  the critical cyclicity.
+* {forward}`Matrix.eventually_mpPow_period_mul_apply_self_eq_zero`: if the maximum cycle mean is
+  $`0`, the diagonal entry of $`\operatorname{mpPow}(A, \rho \cdot m)` at a critical node of period
+  $`\rho` is $`0` for all large $`m`.
+* {forward}`Matrix.criticalCyclicity_dvd`: every eventual period of the max-plus powers is a
+  multiple of the critical cyclicity.
 
 ## References
 
@@ -59,7 +64,7 @@ so `ρ ∣ ρ * m + p`.
   Algebra for Discrete Event Systems*, Wiley, 1992, Definition 3.94, p. 143, and the proof of
   Theorem 3.112, p. 151.
 * J. van der Woude and G. J. Olsder, On a proof of the general version of the spectral theorem in
-  max-plus algebra, *Proceedings of the 44th IEEE Conference on Decision and Control*, 2005,
+  max-plus algebra, _Proceedings of the 44th IEEE Conference on Decision and Control_, 2005,
   §IV.B, p. 7805, Lemma 4.2, p. 7806, and Proposition 7.1, p. 7808.
 -/
 
@@ -76,16 +81,16 @@ section Pattern
 variable [AddCommMonoid R] [LE R]
 
 open Classical in
-/-- The critical pattern of a max-plus matrix: the real `0/1` matrix with `1` at the critical arcs
-and `0` elsewhere. Its powers record the walks of the critical graph
-(`Matrix.pow_criticalPattern_apply_pos_iff`). -/
+/-- The critical pattern of a max-plus matrix: the real $`0/1` matrix with $`1` at the critical arcs
+and $`0` elsewhere. Its powers record the walks of the critical graph
+({forward}`Matrix.pow_criticalPattern_apply_pos_iff`). -/
 noncomputable def criticalPattern (A : Matrix n n (WithBot R)) : Matrix n n ℝ :=
   of fun i j ↦ if A.IsCriticalArc i j then 1 else 0
 
 variable {A : Matrix n n (WithBot R)}
 
 open Classical in
-/-- Unfolds `Matrix.criticalPattern`. -/
+/-- Unfolds {name}`Matrix.criticalPattern`. -/
 theorem criticalPattern_apply (i j : n) :
     criticalPattern A i j = if A.IsCriticalArc i j then 1 else 0 :=
   (rfl)
@@ -106,8 +111,8 @@ theorem criticalPattern_apply_pos_iff {i j : n} :
 
 variable [Fintype n] [DecidableEq n]
 
-/-- The entry `(i, j)` of the `k`-th power of the critical pattern is positive if and only if some
-walk of length `k` from `i` to `j` consists of critical arcs. -/
+/-- The entry $`(i, j)` of the {lean}`k`-th power of the critical pattern is positive if and only if
+some walk of length {lean}`k` from {lean}`i` to {lean}`j` consists of critical arcs. -/
 theorem pow_criticalPattern_apply_pos_iff {k : ℕ} {i j : n} :
     0 < (criticalPattern A ^ k) i j ↔ ∃ w : Fin (k + 1) → n, w 0 = i ∧ w (Fin.last k) = j ∧
       ∀ t : Fin k, A.IsCriticalArc (w t.castSucc) (w t.succ) := by
@@ -120,8 +125,9 @@ theorem isCriticalNode_of_pow_criticalPattern_apply_pos {k : ℕ} {i j : n} (hk 
   obtain ⟨w, rfl, -, hw⟩ := pow_criticalPattern_apply_pos_iff.mp h
   exact isCriticalNode_iff.mpr ⟨_, by simpa using hw ⟨0, Nat.pos_of_ne_zero hk⟩⟩
 
-/-- The return lengths of a node `i` in the critical pattern are the lengths of the closed walks
-of critical arcs through `i`; so `(criticalPattern A).period i` is the gcd of those lengths. -/
+/-- The return lengths of a node {lean}`i` in the critical pattern are the lengths of the closed
+walks of critical arcs through {lean}`i`; so {lean}`(criticalPattern A).period i` is the gcd of
+those lengths. -/
 theorem succ_mem_returnLengths_criticalPattern_iff {k : ℕ} {i : n} :
     k + 1 ∈ (criticalPattern A).returnLengths i ↔
       ∃ c : Fin (k + 1) → n, c 0 = i ∧ ∀ t, A.IsCriticalArc (c t) (c (t + 1)) := by
@@ -152,20 +158,20 @@ theorem period_criticalPattern_eq_of_reflTransGen {i j : n}
   exact period_eq_period_of_pow_pos (criticalPattern_apply_nonneg A) ha hb
 
 open Classical in
-/-- The critical cyclicity of a max-plus matrix: the lcm over the critical nodes `i` of the period
-of `i` in the critical pattern. It is `1` when there is no critical node. -/
+/-- The critical cyclicity of a max-plus matrix: the lcm over the critical nodes $`i` of the period
+of $`i` in the critical pattern. It is $`1` when there is no critical node. -/
 noncomputable def criticalCyclicity (A : Matrix n n (WithBot R)) : ℕ :=
   (univ.filter A.IsCriticalNode).lcm fun i ↦ (criticalPattern A).period i
 
 open Classical in
-/-- Unfolds `Matrix.criticalCyclicity`. -/
+/-- Unfolds {name}`Matrix.criticalCyclicity`. -/
 theorem criticalCyclicity_def :
     criticalCyclicity A =
       (univ.filter A.IsCriticalNode).lcm fun i ↦ (criticalPattern A).period i :=
   (rfl)
 
-/-- The critical cyclicity divides `p` exactly when the period in the critical pattern of every
-critical node does. -/
+/-- The critical cyclicity divides {lean}`p` exactly when the period in the critical pattern of
+every critical node does. -/
 theorem criticalCyclicity_dvd_iff {p : ℕ} :
     criticalCyclicity A ∣ p ↔ ∀ i, A.IsCriticalNode i → (criticalPattern A).period i ∣ p := by
   classical
@@ -183,7 +189,7 @@ theorem criticalCyclicity_pos : 0 < criticalCyclicity A := by
   rintro ⟨i, hi, h0⟩
   exact (period_criticalPattern_pos (mem_filter.mp hi).2).ne' h0
 
-/-- Without critical nodes the critical cyclicity is `1`. -/
+/-- Without critical nodes the critical cyclicity is $`1`. -/
 theorem criticalCyclicity_eq_one_of_forall_not_isCriticalNode (h : ∀ i, ¬A.IsCriticalNode i) :
     criticalCyclicity A = 1 := by
   classical
@@ -263,9 +269,10 @@ theorem period_mpPattern_dvd_criticalCyclicity (hA : A.mpPattern.IsIrreducible) 
   simp only [cycleWeight_map_add, hc, ← WithBot.coe_nsmul, ← WithBot.coe_add, ← smul_add,
     add_neg_cancel, smul_zero, WithBot.coe_zero]
 
-/-- When the maximum cycle mean is zero, a length-`k` walk of critical arcs exists from
-`i` to `j` exactly when the maximum weight of a length-`k` walk from `i` to `j` and some return
-weight sum to a nonnegative number. Every index admits a length-zero walk to itself. -/
+/-- When the maximum cycle mean is zero, a length-{lean}`k` walk of critical arcs exists from
+{lean}`i` to {lean}`j` exactly when the maximum weight of a length-{lean}`k` walk from {lean}`i` to
+{lean}`j` and some return weight sum to a nonnegative number. Every index admits a length-zero walk
+to itself. -/
 theorem pow_criticalPattern_apply_pos_iff_exists_mpPow_add_mpPow_nonneg
     (h0 : IsGreatest A.cycleMeans 0) {k : ℕ} {i j : n} :
     0 < (A.criticalPattern ^ k) i j ↔ ∃ l, 0 ≤ A.mpPow k i j + A.mpPow l j i := by
@@ -313,9 +320,10 @@ theorem pow_criticalPattern_apply_pos_iff_exists_mpPow_add_mpPow_nonneg
           _ ≤ A u j + A.mpPow (l + k) j u :=
             add_le_add le_rfl (A.mpPow_apply_add_mpPow_apply_le l k j i u)
 
-/-- If the maximum cycle mean is `0` and `i` is a critical node of period `ρ` in the critical
-pattern, the diagonal entry of `mpPow A (ρ * m)` at `i` is `0` for all large `m`: closed walks of
-critical arcs at `i` of every large length divisible by `ρ` exist, and they have weight `0`. -/
+/-- If the maximum cycle mean is $`0` and {lean}`i` is a critical node of period $`\rho` in the
+critical pattern, the diagonal entry of $`\operatorname{mpPow}(A, \rho \cdot m)` at {lean}`i` is
+$`0` for all large $`m`: closed walks of critical arcs at {lean}`i` of every large length divisible
+by $`\rho` exist, and they have weight $`0`. -/
 theorem eventually_mpPow_period_mul_apply_self_eq_zero (h0 : IsGreatest A.cycleMeans 0) {i : n}
     (hi : A.IsCriticalNode i) :
     ∀ᶠ m in atTop, mpPow A ((criticalPattern A).period i * m) i i = 0 := by
@@ -331,7 +339,7 @@ theorem eventually_mpPow_period_mul_apply_self_eq_zero (h0 : IsGreatest A.cycleM
   rw [← hzero, mpPow_apply]
   exact Finset.le_sup (by simp [hw0, hwl])
 
-/-- The normalized case of `Matrix.criticalCyclicity_dvd`, at one critical node. -/
+/-- The normalized case of {forward}`Matrix.criticalCyclicity_dvd`, at one critical node. -/
 private theorem period_criticalPattern_dvd_of_eventually (h0 : IsGreatest A.cycleMeans 0) {i : n}
     (hi : A.IsCriticalNode i) {p : ℕ} {μ : R}
     (h : ∀ᶠ k in atTop, mpPow A (k + p) i i = mpPow A k i i + ↑(p • μ)) :
@@ -372,9 +380,10 @@ private theorem period_criticalPattern_dvd_of_eventually (h0 : IsGreatest A.cycl
   rw [← hK] at hdvd
   exact (Nat.dvd_add_right (dvd_mul_right ρ m)).mp hdvd
 
-/-- **Every eventual period is a multiple of the critical cyclicity.** If
-`mpPow A (k + p) = p • μ + mpPow A k` entrywise for all large `k`, for some `μ`, then the critical
-cyclicity of `A` divides `p`. The matrix need not be irreducible. -/
+/-- *Every eventual period is a multiple of the critical cyclicity.* If
+$`\operatorname{mpPow}(A, k + p) = p \cdot \mu + \operatorname{mpPow}(A, k)` entrywise for all large
+$`k`, for some {lean}`μ`, then the critical cyclicity of {lean}`A` divides {lean}`p`. The matrix
+need not be irreducible. -/
 theorem criticalCyclicity_dvd {p : ℕ} {μ : R}
     (h : ∀ᶠ k in atTop, mpPow A (k + p) = (mpPow A k).map (· + ((p • μ : R) : WithBot R))) :
     criticalCyclicity A ∣ p := by

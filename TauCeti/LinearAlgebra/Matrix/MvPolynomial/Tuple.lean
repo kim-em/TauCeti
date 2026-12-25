@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import TauCeti.Data.Matrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinate matrices for tuples of rectangular matrices
 

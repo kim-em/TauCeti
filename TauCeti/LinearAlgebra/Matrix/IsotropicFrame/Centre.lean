@@ -11,27 +11,29 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
+set_option doc.verso true
+
 /-!
 # Central unipotents along an isotropic frame
 
-For a hermitian Gram matrix `J` and a matrix `k` with `kᴴ * J * k = 0` (its columns span
-a totally isotropic subspace), the matrices
-`z(M) = 1 + k (M - Mᴴ) kᴴ J` preserve `J`, have determinant one, and fix `k` and its orthogonal
-pointwise. The parameter is additive: `z(M + N) = z(M) z(N)`. Every isometry fixing `k`
-pointwise commutes with them. Thus these are central translations in the unipotent radical
-attached to the frame, used to take Fourier coefficients along that centre.
+For a hermitian Gram matrix $`J` and a matrix $`k` with $`k^{\mathsf{H}} J k = 0` (its columns span
+a totally isotropic subspace), the matrices $`z(M) = 1 + k (M - M^{\mathsf{H}}) k^{\mathsf{H}} J`
+preserve $`J`, have determinant one, and fix $`k` and its orthogonal pointwise. The parameter is
+additive: $`z(M + N) = z(M) z(N)`. Every isometry fixing $`k` pointwise commutes with them. Thus
+these are central translations in the unipotent radical attached to the frame, used to take Fourier
+coefficients along that centre.
 
-The matrix identities work over any star ring, without nondegeneracy or division by `2`;
-the determinant and special-isometry statements use commutative coefficients. The construction
-parametrizes skew parts `M - Mᴴ`; it does not assert that every skew-hermitian matrix
-is such a part. With a dual frame, equality of the transformations is exactly equality of
-the skew parts. In the standard hyperbolic space the formula is the upper block unipotent
-matrix with upper right block `M - Mᴴ`. Scalar extension and continuity of the parameter
-allow the same formulas to be used over local and adelic topological rings.
+The matrix identities work over any star ring, without nondegeneracy or division by $`2`; the
+determinant and special-isometry statements use commutative coefficients. The construction
+parametrizes skew parts $`M - M^{\mathsf{H}}`; it does not assert that every skew-hermitian matrix
+is such a part. With a dual frame, equality of the transformations is exactly equality of the skew
+parts. In the standard hyperbolic space the formula is the upper block unipotent matrix with upper
+right block $`M - M^{\mathsf{H}}`. Scalar extension and continuity of the parameter allow the same
+formulas to be used over local and adelic topological rings.
 
 ## References
 
-* E. Freitag, *Singular Modular Forms and Theta Relations*, LNM 1487 (1991), for Fourier
+* E. Freitag, _Singular Modular Forms and Theta Relations_, LNM 1487 (1991), for Fourier
   coefficients along unipotent centres and their role in singular forms.
 -/
 
@@ -45,8 +47,8 @@ section Ring
 
 variable [Ring R] [StarRing R]
 
-/-- The central translation `1 + k (M - Mᴴ) kᴴ J` along a frame `k`. It is a unipotent isometry
-when `J` is hermitian and `kᴴ J k = 0`. -/
+/-- The central translation {lean}`1 + k * (M - Mᴴ) * kᴴ * J` along a frame {lean}`k`. It is a
+unipotent isometry when {lean}`J` is hermitian and {lean}`kᴴ * J * k = 0`. -/
 def frameUnipotent (J : Matrix n n R) (k : Matrix n p R) (M : Matrix p p R) : Matrix n n R :=
   1 + k * (M - Mᴴ) * kᴴ * J
 
@@ -220,7 +222,7 @@ theorem frameUnipotent_eq_one_iff (hJ : J.IsHermitian) {l : Matrix n p R}
     IsHermitian, eq_comm]
 
 /-- On the standard hyperbolic space, these are precisely the upper block translations with
-skew block `M - Mᴴ`. In particular the construction need not be the identity. -/
+skew block {lean}`M - Mᴴ`. In particular the construction need not be the identity. -/
 theorem frameUnipotent_hyperbolic (M : Matrix p p R) :
     (fromBlocks (0 : Matrix p p R) 1 1 0).frameUnipotent
       (fromRows (1 : Matrix p p R) 0) M = fromBlocks 1 (M - Mᴴ) 0 1 := by
@@ -243,7 +245,7 @@ theorem det_frameUnipotent (hk : kᴴ * J * k = 0) (M : Matrix p p R) :
   simp [Matrix.mul_assoc, hk]
 
 /-- The additive parameter group acts by special isometries. This uses the existing special
-isometry group, with its entrywise involution `starRingEnd R`. -/
+isometry group, with its entrywise involution {lean}`starRingEnd R`. -/
 def frameUnipotentHom (hJ : J.IsHermitian) (hk : kᴴ * J * k = 0) :
     Multiplicative (Matrix p p R) →* J.specialIsometryGroup (starRingEnd R) where
   toFun M := ⟨⟨J.frameUnipotent k M.toAdd, det_frameUnipotent hk M.toAdd⟩,

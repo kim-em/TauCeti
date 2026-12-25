@@ -8,36 +8,42 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Idempotent
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cuts of unipotent and Levi elements along a self-adjoint idempotent
 
-Let `R` be a commutative ring with involution and `e` an idempotent of `R` with `star e = e`. The
-**cut** of `g ∈ GL_n(R)` along `e` is `e g + (1 - e) 1` (`IsIdempotentElem.cutGL`): over a
-product of rings and for `e` the indicator of some factors, it is `g` on those factors and `1` on
-the others, and over the finite adeles it cuts `g` along a set of places. The cut of an element
-of the unitary group of a matrix `A` lies in that unitary group
-(`IsIdempotentElem.cutGL_mem_unitaryGroupOf`).
+Let $`R` be a commutative ring with involution and $`e` an idempotent of $`R` with
+$`\operatorname{star}(e) = e`. The *cut* of $`g \in \operatorname{GL}_n(R)` along $`e` is
+$`e g + (1 - e) 1` ({name}`IsIdempotentElem.cutGL`): over a product of rings and for $`e` the
+indicator of some factors, it is $`g` on those factors and $`1` on the others, and over the finite
+adeles it cuts $`g` along a set of places. The cut of an element of the unitary group of a matrix
+$`A` lies in that unitary group ({name}`IsIdempotentElem.cutGL_mem_unitaryGroupOf`).
 
-Let `D` be an isotropic splitting of a hermitian matrix `A` over `A₀`. The cuts along `e` of its
-unipotent and Levi elements are again unipotent and Levi elements: `n(e c, e b)` is the cut of
-`n(c, b)`, and `m(cut t, cut g₀)` is the cut of `m(t, g₀)`.
+Let $`D` be an isotropic splitting of a hermitian matrix $`A` over $`A_0`. The cuts along $`e` of
+its unipotent and Levi elements are again unipotent and Levi elements: $`n(e c, e b)` is the cut of
+$`n(c, b)`, and $`m(\operatorname{cut}(t), \operatorname{cut}(g_0))` is the cut of $`m(t, g_0)`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.coe_unipotent_smul_smul`: `n(e c, e b)` is the cut of `n(c, b)`
-  along `e`.
-* `TauCeti.IsotropicSplitting.coe_levi_cutGL`: `m(cut t, cut g₀)` is the cut of `m(t, g₀)` along
-  `e`.
+* {forward}`TauCeti.IsotropicSplitting.coe_unipotent_smul_smul`: $`n(e c, e b)` is the cut of
+  $`n(c, b)` along $`e`.
+* {forward}`TauCeti.IsotropicSplitting.coe_levi_cutGL`:
+  $`m(\operatorname{cut}(t), \operatorname{cut}(g_0))` is the cut of $`m(t, g_0)` along $`e`.
 
 ## Attribution
 
-`coe_unipotent_smul_smul` is adapted from `New.Exchange.closurePart_radicalElement` in
-`src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean` of
-leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean), which cuts an adelic radical element along a
-set of places.
+{forward (full := TauCeti.IsotropicSplitting.coe_unipotent_smul_smul)}`coe_unipotent_smul_smul` is
+adapted from the source's lemma on the closure part of a radical element in
+[src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean][UnimodularCoefficients] of
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean), which cuts an adelic radical element along a set of places.
+
+[UnimodularCoefficients]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -52,8 +58,9 @@ variable {n n₀ p : Type*} [Fintype n] [DecidableEq n] [Fintype n₀] [Decidabl
   [DecidableEq p] {R : Type*} [CommRing R] [StarRing R] {A : Matrix n n R}
   {A₀ : Matrix n₀ n₀ R} (D : IsotropicSplitting A A₀ p) {e : R}
 
-/-- **Cutting a Levi element.** For an idempotent `e` with `star e = e`, the Levi element
-`m(cut t, cut g₀)` of the cuts of `t` and `g₀` along `e` is the cut of `m(t, g₀)` along `e`. -/
+/-- *Cutting a Levi element.* For an idempotent {lean}`e` with {lean}`star e = e`, the Levi element
+$`m(\operatorname{cut}(t), \operatorname{cut}(g_0))` of the cuts of {lean}`t` and {lean}`g₀` along
+{lean}`e` is the cut of $`m(t, g_0)` along {lean}`e`. -/
 theorem coe_levi_cutGL (he : IsIdempotentElem e) (hse : star e = e) (t : GL p R)
     (g₀ : unitaryGroupOf A₀) :
     (D.levi (he.cutGL t, ⟨he.cutGL (g₀ : GL n₀ R), he.cutGL_mem_unitaryGroupOf hse g₀.property⟩) :
@@ -73,9 +80,9 @@ theorem coe_levi_cutGL (he : IsIdempotentElem e) (hse : star e = e) (t : GL p R)
 
 variable [Invertible (2 : R)] {j : Rˣ} (hj : star (j : R) = -j)
 
-/-- **Scaling a unipotent element by a self-adjoint idempotent.** For an idempotent `e` with
-`star e = e`, the unipotent element `n(e c, e b)` is the cut `e n(c, b) + (1 - e) 1` of `n(c, b)`
-along `e` (`IsIdempotentElem.cutGL`). -/
+/-- *Scaling a unipotent element by a self-adjoint idempotent.* For an idempotent {lean}`e` with
+{lean}`star e = e`, the unipotent element $`n(e c, e b)` is the cut $`e\, n(c, b) + (1 - e) 1` of
+$`n(c, b)` along {lean}`e` ({name}`IsIdempotentElem.cutGL`). -/
 theorem coe_unipotent_smul_smul (he : IsIdempotentElem e) (hse : star e = e)
     (c : Matrix n₀ p R) (b : Matrix p p R) :
     (D.unipotent hj (e • c) (e • b) : GL n R) = he.cutGL (D.unipotent hj c b : GL n R) := by

@@ -15,53 +15,57 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Erase
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Span.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative semidefiniteness from a positive null vector
 
-Let `A` be a square matrix over a linearly ordered commutative ring whose off-diagonal entries
-are nonnegative, and suppose that `A` kills a vector `m` with strictly positive entries on both
-sides (for a symmetric matrix, `A m = 0` suffices). Then the quadratic form of `A` is negative
-semidefinite, and when the positive-entry graph of `A` is connected it vanishes exactly on the
-vectors `x` proportional to `m`, that is, with `mⱼ xᵢ = mᵢ xⱼ` for all `i` and `j`
+Let $`A` be a square matrix over a linearly ordered commutative ring whose off-diagonal entries
+are nonnegative, and suppose that $`A` kills a vector $`m` with strictly positive entries on both
+sides (for a symmetric matrix, `A m = 0` suffices). Then the quadratic form of $`A` is negative
+semidefinite, and when the positive-entry graph of $`A` is connected it vanishes exactly on the
+vectors $`x` proportional to $`m`, that is, with $`m_j x_i = m_i x_j` for all $`i` and $`j`
 ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)).
 
 The intersection matrix of the special fibre of a regular model of a curve over a discrete
-valuation ring has this shape, with `m` the vector of multiplicities of the components. The
+valuation ring has this shape, with $`m` the vector of multiplicities of the components. The
 statement is the source of the negative definiteness of the intersection form on vectors
 supported on a proper subset of the components, which drives the classification of
 configurations of components.
 
-The proof is the first proof of the Stacks Project: for `x = (mᵢ yᵢ)ᵢ`, the relations
-`A m = 0` and `mᵀ A = 0` turn the quadratic form into
-`2 xᵀ A x = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`, in which every term with `i ≠ j` is nonnegative and
-every term with `i = j` vanishes. Over a ring, an arbitrary vector `x` is not of this form, but
+The proof is the first proof of the Stacks Project: for $`x = (m_i y_i)_i`, the relations
+`A m = 0` and $`m^T A = 0` turn the quadratic form into
+`2 xᵀ A x = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`, in which every term with $`i \ne j` is nonnegative and
+every term with $`i = j` vanishes. Over a ring, an arbitrary vector $`x` is not of this form, but
 its multiple by `∏ₖ mₖ` is.
 
 Over a noncommutative ring the criterion can fail for coefficients that are not central (see the
-section on integer coefficients), and the identity above produces `xᵀ A x + xᵀ Aᵀ x` instead of
-`2 xᵀ A x`. For an integer matrix `A` killing a positive integer vector `m` on both sides, such as
-the intersection matrix of a special fibre, the criterion nevertheless holds over every ring,
+section on integer coefficients), and the identity above produces $`x^T A x + x^T A^T x` instead of
+$`2 x^T A x`. For an integer matrix $`A` killing a positive integer vector $`m` on both sides, such
+as the intersection matrix of a special fibre, the criterion nevertheless holds over every ring,
 commutative or not, by a different argument, which builds the vector up from its smallest entries.
 Negative semidefiniteness holds over every ring with a linear order making it an ordered ring
-(`IsOrderedRing`), and the characterization of the isotropic vectors over every such ring that is
-moreover a strict ordered ring (`IsStrictOrderedRing`).
+({name}`IsOrderedRing`), and the characterization of the isotropic vectors over every such ring that
+is moreover a strict ordered ring ({name}`IsStrictOrderedRing`).
 
 ## Main results
 
-* `Matrix.two_mul_dotProduct_mulVec_eq_neg_sum`: the identity above.
-* `Matrix.dotProduct_mulVec_nonpos_of_mulVec_eq_zero`: the quadratic form is negative
+* {forward}`Matrix.two_mul_dotProduct_mulVec_eq_neg_sum`: the identity above.
+* {forward}`Matrix.dotProduct_mulVec_nonpos_of_mulVec_eq_zero`: the quadratic form is negative
   semidefinite.
-* `Matrix.dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero`: under connectedness, its isotropic
-  vectors are exactly the vectors proportional to `m`.
-* `Matrix.mulVec_eq_zero_iff_of_mulVec_eq_zero`: under the same hypotheses, so is its kernel.
-* `Matrix.dotProduct_map_intCast_mulVec_nonpos_of_mulVec_eq_zero`,
-  `Matrix.dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`,
-  `Matrix.map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`: the last three results for an integer
-  matrix, over a possibly noncommutative ring, linearly ordered as an ordered ring for the first
-  and as a strict ordered ring for the other two.
-* `Matrix.ker_mulVecLin_eq_span_of_mulVec_eq_zero`: over a linearly ordered field, the kernel of
-  `A` is the line spanned by `m`.
+* {forward}`Matrix.dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero`: under connectedness, its
+  isotropic vectors are exactly the vectors proportional to $`m`.
+* {forward}`Matrix.mulVec_eq_zero_iff_of_mulVec_eq_zero`: under the same hypotheses, so is its
+  kernel.
+* {forward}`Matrix.dotProduct_map_intCast_mulVec_nonpos_of_mulVec_eq_zero`,
+  {forward}`Matrix.dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`,
+  {forward}`Matrix.map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`: the last three results for an
+  integer matrix, over a possibly noncommutative ring, linearly ordered as an ordered ring for the
+  first and as a strict ordered ring for the other two.
+* {forward}`Matrix.ker_mulVecLin_eq_span_of_mulVec_eq_zero`: over a linearly ordered field, the
+  kernel of $`A` is the line spanned by $`m`.
 -/
 
 public section
@@ -72,8 +76,8 @@ open Finset
 
 variable {C K : Type*} [Fintype C]
 
-/-- If a matrix `A` over a commutative ring kills a vector `m` on both sides, then its quadratic
-form at the vector `m * y = (mᵢ yᵢ)ᵢ` is given by
+/-- If a matrix {lean}`A` over a commutative ring kills a vector {lean}`m` on both sides, then its
+quadratic form at the vector `m * y = (mᵢ yᵢ)ᵢ` is given by
 `2 (m * y)ᵀ A (m * y) = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`. -/
 theorem two_mul_dotProduct_mulVec_eq_neg_sum [CommRing K] {A : Matrix C C K} {m : C → K}
     (hAm : A *ᵥ m = 0) (hmA : m ᵥ* A = 0) (y : C → K) :
@@ -92,8 +96,8 @@ theorem two_mul_dotProduct_mulVec_eq_neg_sum [CommRing K] {A : Matrix C C K} {m 
   simp [mulVec, dotProduct, mul_sum]
 
 omit [Fintype C] in
-/-- The summands of `Matrix.two_mul_dotProduct_mulVec_eq_neg_sum` are nonnegative when the
-off-diagonal entries of `A` and the entries of `m` are nonnegative. -/
+/-- The summands of {name}`Matrix.two_mul_dotProduct_mulVec_eq_neg_sum` are nonnegative when the
+off-diagonal entries of {lean}`A` and the entries of {lean}`m` are nonnegative. -/
 private lemma mul_sq_sub_nonneg [Ring K] [LinearOrder K] [IsOrderedRing K]
     {A : Matrix C C K} (hnonneg : ∀ i j, i ≠ j → 0 ≤ A i j)
     {m : C → K} (hm : ∀ i, 0 ≤ m i) (y : C → K) (i j : C) :
@@ -102,9 +106,9 @@ private lemma mul_sq_sub_nonneg [Ring K] [LinearOrder K] [IsOrderedRing K]
   · simp
   · exact mul_nonneg (mul_nonneg (mul_nonneg (hnonneg i j hij) (hm i)) (hm j)) (sq_nonneg _)
 
-/-- The identity `Matrix.two_mul_dotProduct_mulVec_eq_neg_sum` at an arbitrary vector `x`: if a
-matrix `A` over a commutative ring kills `m` on both sides, then `(∏ₖ mₖ) • x = m * y` for some
-`y` with `2 (∏ₖ mₖ)² xᵀ A x = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`. -/
+/-- The identity {name}`Matrix.two_mul_dotProduct_mulVec_eq_neg_sum` at an arbitrary vector
+{lean}`x`: if a matrix {lean}`A` over a commutative ring kills {lean}`m` on both sides, then
+`(∏ₖ mₖ) • x = m * y` for some $`y` with `2 (∏ₖ mₖ)² xᵀ A x = -∑ᵢⱼ aᵢⱼ mᵢ mⱼ (yᵢ - yⱼ)²`. -/
 private lemma exists_prod_smul_eq_mul_and_two_mul_eq_neg_sum [CommRing K]
     {A : Matrix C C K} {m : C → K} (hAm : A *ᵥ m = 0) (hmA : m ᵥ* A = 0) (x : C → K) :
     ∃ y, (∏ k, m k) • x = m * y ∧
@@ -134,11 +138,11 @@ theorem dotProduct_mulVec_nonpos_of_mulVec_eq_zero {A : Matrix C C K}
     sum_nonneg fun i _ ↦ sum_nonneg fun j _ ↦ mul_sq_sub_nonneg hnonneg (fun i ↦ (hm i).le) y i j
   exact nonpos_of_mul_nonpos_left (by linarith) (pow_pos (prod_pos fun k _ ↦ hm k) 2)
 
-/-- Let `A` be a matrix over a linearly ordered commutative ring with nonnegative off-diagonal
-entries and connected positive-entry graph, killing a vector `m` with positive entries on both
-sides. Then its quadratic form vanishes exactly at the vectors `x` proportional to `m`, that is,
-with `mⱼ xᵢ = mᵢ xⱼ` for all `i` and `j`; over a field, these are the multiples of `m`
-([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
+/-- Let {lean}`A` be a matrix over a linearly ordered commutative ring with nonnegative off-diagonal
+entries and connected positive-entry graph, killing a vector {lean}`m` with positive entries on both
+sides. Then its quadratic form vanishes exactly at the vectors {lean}`x` proportional to {lean}`m`,
+that is, with $`m_j x_i = m_i x_j` for all $`i` and $`j`; over a field, these are the multiples of
+{lean}`m` ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero {A : Matrix C C K}
     (hnonneg : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hconnected : ∀ i j, Relation.ReflTransGen (fun i j ↦ i ≠ j ∧ 0 < A i j) i j)
@@ -179,9 +183,10 @@ theorem dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero {A : Matrix C C K}
     rw [hscale] at h₀
     exact (mul_eq_zero.mp h₀).resolve_left (pow_ne_zero 2 (hm i₀).ne')
 
-/-- Under the hypotheses of `Matrix.dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero`, the kernel
-of `A` consists of the vectors proportional to `m`: `A x = 0` exactly when `mⱼ xᵢ = mᵢ xⱼ` for all
-`i` and `j` ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
+/-- Under the hypotheses of {name}`Matrix.dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero`, the
+kernel of {lean}`A` consists of the vectors proportional to {lean}`m`: `A x = 0` exactly when
+$`m_j x_i = m_i x_j` for all $`i` and $`j` ([Stacks, Tag
+0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem mulVec_eq_zero_iff_of_mulVec_eq_zero {A : Matrix C C K}
     (hnonneg : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hconnected : ∀ i j, Relation.ReflTransGen (fun i j ↦ i ≠ j ∧ 0 < A i j) i j)
@@ -201,26 +206,26 @@ section IntCast
 
 /-! ### Integer coefficients
 
-Over a noncommutative ring, the identity behind the criterion needs the coefficients `aᵢⱼ` and
-`mᵢ` to commute with the entries of the vector, and it then produces `xᵀ A x + xᵀ Aᵀ x` rather
-than `2 xᵀ A x`. For an integer matrix killing an integer vector on both sides, the criterion
-still holds, by an argument that uses the linear order in place of the identity: the vector is
-built up from its smallest entries, and each step adds only nonpositive terms. Negative
-semidefiniteness needs a linear order making the ring an ordered ring (`IsOrderedRing`), and the
-characterization of the isotropic vectors a strict ordered ring (`IsStrictOrderedRing`).
+Over a noncommutative ring, the identity behind the criterion needs the coefficients $`a_{ij}` and
+$`m_i` to commute with the entries of the vector, and it then produces $`x^T A x + x^T A^T x` rather
+than $`2 x^T A x`. For an integer matrix killing an integer vector on both sides, the criterion
+still holds, by an argument that uses the linear order in place of the identity: the vector is built
+up from its smallest entries, and each step adds only nonpositive terms. Negative semidefiniteness
+needs a linear order making the ring an ordered ring ({name}`IsOrderedRing`), and the
+characterization of the isotropic vectors a strict ordered ring ({name}`IsStrictOrderedRing`).
 
-The coefficients cannot be arbitrary. Let `K` be a noncommutative ring with a linear order making
-it a strict ordered ring, such as Hilbert's ordered skew field, and let `t > 0` and `x` in `K` not
-commute (if `t` and `x` do not commute, neither do `-t` and `x`, so `t` can be taken positive).
-The symmetric matrix `!![-t ^ 2, t; t, -1]` kills `(1, t)` on both sides, yet its quadratic form
-at `(2 x, x t + t x)` is `(x t - t x) ^ 2`, which is positive: `x t - t x ≠ 0`, and nonzero squares
-are positive in a linearly ordered strict ordered ring. So the commutative-ring results above do
-not extend to such rings as stated. -/
+The coefficients cannot be arbitrary. Let $`K` be a noncommutative ring with a linear order making
+it a strict ordered ring, such as Hilbert's ordered skew field, and let $`t > 0` and $`x` in $`K`
+not commute (if $`t` and $`x` do not commute, neither do $`-t` and $`x`, so $`t` can be taken
+positive). The symmetric matrix {forward_lean}`!![-t ^ 2, t; t, -1]` kills $`(1, t)` on both sides,
+yet its quadratic form at `(2 x, x t + t x)` is $`(x t - t x)^2`, which is positive:
+$`x t - t x \ne 0`, and nonzero squares are positive in a linearly ordered strict ordered ring. So
+the commutative-ring results above do not extend to such rings as stated. -/
 
 variable [Ring K]
 
-/-- If an integer matrix `A` kills an integer vector `m` on both sides, then the integers
-`aᵢⱼ mᵢ mⱼ` have zero row sums and zero column sums. -/
+/-- If an integer matrix {lean}`A` kills an integer vector {lean}`m` on both sides, then the
+integers $`a_{ij} m_i m_j` have zero row sums and zero column sums. -/
 private lemma sum_mul_mul_eq_zero {A : Matrix C C ℤ} {m : C → ℤ} (hAm : A *ᵥ m = 0)
     (hmA : m ᵥ* A = 0) :
     (∀ i, ∑ j, A i j * m i * m j = 0) ∧ ∀ j, ∑ i, A i j * m i * m j = 0 := by
@@ -230,9 +235,9 @@ private lemma sum_mul_mul_eq_zero {A : Matrix C C ℤ} {m : C → ℤ} (hAm : A 
   · have h : ∑ i, m i * A i j = 0 := by simpa [vecMul, dotProduct] using congrFun hmA j
     simp only [mul_comm (A _ j), ← sum_mul, h, zero_mul]
 
-/-- Scaling an arbitrary vector `x` by the integer `∏ₖ mₖ` puts it in the form `(mᵢ yᵢ)ᵢ`, and
-the quadratic form of an integer matrix `A` at such a vector is `∑ᵢⱼ aᵢⱼ mᵢ mⱼ yᵢ yⱼ`: the integer
-coefficients commute with the entries of `y`, which need not commute with each other. -/
+/-- Scaling an arbitrary vector {lean}`x` by the integer `∏ₖ mₖ` puts it in the form $`(m_i y_i)_i`,
+and the quadratic form of an integer matrix {lean}`A` at such a vector is `∑ᵢⱼ aᵢⱼ mᵢ mⱼ yᵢ yⱼ`: the
+integer coefficients commute with the entries of $`y`, which need not commute with each other. -/
 private lemma exists_prod_smul_eq_mul_and_smul_eq_sum (A : Matrix C C ℤ) (m : C → ℤ)
     (x : C → K) :
     ∃ y : C → K, (∏ k, m k) • x = (fun i ↦ (m i : K) * y i) ∧
@@ -249,9 +254,9 @@ private lemma exists_prod_smul_eq_mul_and_smul_eq_sum (A : Matrix C C ℤ) (m : 
   simp only [← zsmul_eq_mul, smul_mul_assoc, mul_smul_comm, smul_smul]
   ring_nf
 
-/-- A family of integers with zero sum and nonnegative entries away from `i` pairs nonpositively
-with every vector `w` whose largest entry is at `i`, and if the pairing vanishes then so does
-every term `cⱼ (wⱼ - wᵢ)`. -/
+/-- A family of integers with zero sum and nonnegative entries away from {lean}`i` pairs
+nonpositively with every vector {lean}`w` whose largest entry is at {lean}`i`, and if the pairing
+vanishes then so does every term $`c_j (w_j - w_i)`. -/
 private lemma sum_intCast_mul_nonpos [PartialOrder K] [IsOrderedRing K] {c : C → ℤ} {i : C}
     (hc : ∀ j, j ≠ i → 0 ≤ c j) (hsum : ∑ j, c j = 0) {w : C → K} (hw : ∀ j, w j ≤ w i) :
     ∑ j, (c j : K) * w j ≤ 0 ∧
@@ -267,8 +272,9 @@ private lemma sum_intCast_mul_nonpos [PartialOrder K] [IsOrderedRing K] {c : C �
   exact ⟨sum_nonpos fun j _ ↦ hterm j, fun h0 j ↦
     (sum_eq_zero_iff_of_nonpos fun j _ ↦ hterm j).mp h0 j (mem_univ j)⟩
 
-/-- The change of the quadratic form with integer coefficients `c` from a vector `z` to a vector
-`g`, split into a term with `g - z` on the left and a term with `g - z` on the right. -/
+/-- The change of the quadratic form with integer coefficients {lean}`c` from a vector {lean}`z` to
+a vector {lean}`g`, split into a term with $`g - z` on the left and a term with $`g - z` on the
+right. -/
 private lemma sum_sum_intCast_mul_mul_eq_add (c : C → C → ℤ) (g z : C → K) :
     ∑ i, ∑ j, (c i j : K) * (g i * g j) = ∑ i, ∑ j, (c i j : K) * (z i * z j) +
       ∑ i, (g i - z i) * ∑ j, (c i j : K) * g j + ∑ j, (∑ i, (c i j : K) * z i) * (g j - z j) := by
@@ -327,9 +333,10 @@ private lemma sum_sum_intCast_mul_mul_nonpos [LinearOrder K] [IsOrderedRing K] {
   · obtain ⟨k, -, hk⟩ := exists_max_image univ y univ_nonempty
     simpa using key univ (y k) hk
 
-/-- In the setting of `sum_sum_intCast_mul_mul_nonpos` over a strict ordered ring, if the positive
-coefficients connect all indices, then the quadratic form vanishes only at constant vectors:
-lowering the largest entries to the next level shows that their out-neighbours are largest too. -/
+/-- In the setting of {name}`sum_sum_intCast_mul_mul_nonpos` over a strict ordered ring, if the
+positive coefficients connect all indices, then the quadratic form vanishes only at constant
+vectors: lowering the largest entries to the next level shows that their out-neighbours are largest
+too. -/
 private lemma eq_of_sum_sum_intCast_mul_mul_eq_zero [LinearOrder K] [IsStrictOrderedRing K]
     {c : C → C → ℤ} (hc : ∀ i j, i ≠ j → 0 ≤ c i j) (hrow : ∀ i, ∑ j, c i j = 0)
     (hcol : ∀ j, ∑ i, c i j = 0)
@@ -383,7 +390,7 @@ private lemma eq_of_sum_sum_intCast_mul_mul_eq_zero [LinearOrder K] [IsStrictOrd
   rw [hall i, hall j]
 
 /-- The quadratic form of an integer matrix with nonnegative off-diagonal entries is negative
-semidefinite over every ring with a linear order making it an ordered ring (`IsOrderedRing`),
+semidefinite over every ring with a linear order making it an ordered ring ({name}`IsOrderedRing`),
 commutative or not, as soon as the matrix kills a vector with positive entries on both sides
 ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem dotProduct_map_intCast_mulVec_nonpos_of_mulVec_eq_zero [LinearOrder K] [IsOrderedRing K]
@@ -398,12 +405,12 @@ theorem dotProduct_map_intCast_mulVec_nonpos_of_mulVec_eq_zero [LinearOrder K] [
   exact sum_sum_intCast_mul_mul_nonpos (fun i j hij ↦
     mul_nonneg (mul_nonneg (hnonneg i j hij) (hm i).le) (hm j).le) hrow hcol y
 
-/-- Let `A` be an integer matrix with nonnegative off-diagonal entries and connected
-positive-entry graph, killing a vector `m` with positive entries on both sides. Then over every
-ring with a linear order making it a strict ordered ring (`IsStrictOrderedRing`), commutative or
-not, its quadratic form vanishes exactly at the vectors `x` proportional to `m`, that is, with
-`mⱼ xᵢ = mᵢ xⱼ` for all `i` and `j`
-([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
+/-- Let {lean}`A` be an integer matrix with nonnegative off-diagonal entries and connected
+positive-entry graph, killing a vector {lean}`m` with positive entries on both sides. Then over
+every ring with a linear order making it a strict ordered ring ({name}`IsStrictOrderedRing`),
+commutative or not, its quadratic form vanishes exactly at the vectors {lean}`x` proportional to
+{lean}`m`, that is, with $`m_j x_i = m_i x_j` for all $`i` and $`j` ([Stacks, Tag
+0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero [LinearOrder K]
     [IsStrictOrderedRing K] {A : Matrix C C ℤ} (hnonneg : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hconnected : ∀ i j, Relation.ReflTransGen (fun i j ↦ i ≠ j ∧ 0 < A i j) i j)
@@ -442,11 +449,12 @@ theorem dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero [LinearOrder
     exact (mul_eq_zero.mp h₀).resolve_left
       (Int.cast_ne_zero.mpr (mul_ne_zero (hm i₀).ne' (hm i₀).ne'))
 
-/-- Under the hypotheses of `Matrix.dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`,
-the kernel of `A` over a ring with a linear order making it a strict ordered ring
-(`IsStrictOrderedRing`), commutative or not, consists of the vectors proportional to `m`:
-`A x = 0` exactly when `mⱼ xᵢ = mᵢ xⱼ` for all `i` and `j`
-([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
+/-- Under the hypotheses of
+{name}`Matrix.dotProduct_map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero`, the kernel of {lean}`A`
+over a ring with a linear order making it a strict ordered ring ({name}`IsStrictOrderedRing`),
+commutative or not, consists of the vectors proportional to {lean}`m`: `A x = 0` exactly when
+$`m_j x_i = m_i x_j` for all $`i` and $`j` ([Stacks, Tag
+0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem map_intCast_mulVec_eq_zero_iff_of_mulVec_eq_zero [LinearOrder K]
     [IsStrictOrderedRing K] {A : Matrix C C ℤ} (hnonneg : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hconnected : ∀ i j, Relation.ReflTransGen (fun i j ↦ i ≠ j ∧ 0 < A i j) i j)
@@ -474,9 +482,9 @@ section Field
 
 variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Under the hypotheses of `Matrix.mulVec_eq_zero_iff_of_mulVec_eq_zero`, over a linearly ordered
-field the kernel of `A` is the line spanned by `m`
-([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
+/-- Under the hypotheses of {name}`Matrix.mulVec_eq_zero_iff_of_mulVec_eq_zero`, over a linearly
+ordered field the kernel of {lean}`A` is the line spanned by {lean}`m` ([Stacks, Tag
+0C5X](https://stacks.math.columbia.edu/tag/0C5X)). -/
 theorem ker_mulVecLin_eq_span_of_mulVec_eq_zero {A : Matrix C C K}
     (hnonneg : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hconnected : ∀ i j, Relation.ReflTransGen (fun i j ↦ i ≠ j ∧ 0 < A i j) i j)

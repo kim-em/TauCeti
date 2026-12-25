@@ -12,18 +12,21 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.LinearAlgebra.Matrix.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The determinant of `X ↦ A * X * B`
+# The determinant of $`X \mapsto A \cdot X \cdot B`
 
-On the square matrices `Matrix n n R` over a commutative ring, the `R`-linear map
-`X ↦ A * X * B` has the Kronecker product `A ⊗ₖ Bᵀ` as its matrix in the standard basis
-(`Matrix.toMatrix_stdBasis_mulLeft_comp_mulRight`), so its determinant is
-`det A ^ n * det B ^ n` (`Matrix.det_mulLeft_comp_mulRight`). For `B = Aᴴ` this computes the
-determinant of the congruence action of `GL_n` on matrices. In particular, unitary conjugation
-has determinant one, including over the real scalars for complex matrices, and left
-multiplication by a complex matrix `P` has real determinant `|det P| ^ (2 n)`
-(`Matrix.det_mulLeft_complex`).
+On the square matrices {forward_lean}`Matrix n n R` over a commutative ring, the $`R`-linear map
+$`X \mapsto A \cdot X \cdot B` has the Kronecker product $`A \otimes_k B^{\mathsf{T}}` as its matrix
+in the standard basis ({forward}`Matrix.toMatrix_stdBasis_mulLeft_comp_mulRight`), so its
+determinant is $`\det A^n \cdot \det B^n` ({forward}`Matrix.det_mulLeft_comp_mulRight`). For
+$`B = A^{\mathsf{H}}` this computes the determinant of the congruence action of
+$`\operatorname{GL}_n` on matrices. In particular, unitary conjugation has determinant one,
+including over the real scalars for complex matrices, and left multiplication by a complex matrix
+$`P` has real determinant $`|\det P|^{2 n}` ({forward}`Matrix.det_mulLeft_complex`).
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- In the standard basis of `n × n` matrices, the `R`-linear map `X ↦ A * X * B` has the
-Kronecker product `A ⊗ₖ Bᵀ` as its matrix. -/
+/-- In the standard basis of $`n \times n` matrices, the {lean}`R`-linear map
+$`X \mapsto A \cdot X \cdot B` has the Kronecker product {lean}`A ⊗ₖ Bᵀ` as its matrix. -/
 theorem toMatrix_stdBasis_mulLeft_comp_mulRight (A B : Matrix n n R) :
     LinearMap.toMatrix (stdBasis R n n) (stdBasis R n n)
       (LinearMap.mulLeft R A ∘ₗ LinearMap.mulRight R B) = A ⊗ₖ Bᵀ := by
@@ -43,8 +46,9 @@ theorem toMatrix_stdBasis_mulLeft_comp_mulRight (A B : Matrix n n R) :
   simp [LinearMap.toMatrix_apply, stdBasis_eq_single, Matrix.mul_apply,
     Matrix.single_apply, ite_and, Finset.sum_ite_eq]
 
-/-- **The determinant of two-sided multiplication**: the `R`-linear map `X ↦ A * X * B` on
-`n × n` matrices has determinant `det A ^ n * det B ^ n`. -/
+/-- *The determinant of two-sided multiplication*: the {lean}`R`-linear map
+$`X \mapsto A \cdot X \cdot B` on $`n \times n` matrices has determinant $`\det A^n \cdot \det B^n`.
+-/
 theorem det_mulLeft_comp_mulRight (A B : Matrix n n R) :
     LinearMap.det (LinearMap.mulLeft R A ∘ₗ LinearMap.mulRight R B) =
       A.det ^ Fintype.card n * B.det ^ Fintype.card n := by
@@ -56,8 +60,10 @@ theorem det_mulLeft_comp_mulRight_of_mul_eq_one (A B : Matrix n n R) (h : A * B 
     LinearMap.det (LinearMap.mulLeft R A ∘ₗ LinearMap.mulRight R B) = 1 := by
   rw [det_mulLeft_comp_mulRight, ← mul_pow, ← det_mul, h, det_one, one_pow]
 
-/-- **The real determinant of left multiplication** on complex matrices: `X ↦ P * X` on `n × n`
-complex matrices has real determinant `|det P| ^ (2 n)`, written `normSq (det P) ^ n`. -/
+/-- *The real determinant of left multiplication* on complex matrices: $`X \mapsto P \cdot X` on
+$`n \times n` complex matrices has real determinant $`|\det P|^{2 n}`, written
+{lean}`Complex.normSq (det P) ^ Fintype.card n`.
+-/
 theorem det_mulLeft_complex (P : Matrix n n ℂ) :
     LinearMap.det (LinearMap.mulLeft ℝ P : Matrix n n ℂ →ₗ[ℝ] Matrix n n ℂ) =
       Complex.normSq P.det ^ Fintype.card n := by

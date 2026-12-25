@@ -12,38 +12,42 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Nat.Choose.Ratio
 import TauCeti.LinearAlgebra.Matrix.Hankel.Bernstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely monotone sequences
 
-A real sequence `m` is *completely monotone* when `∑_{j ≤ n} (-1) ^ j C(n, j) m (k + j) ≥ 0` for
-all `n` and `k`, that is `(-1) ^ n Δⁿ m ≥ 0` for the forward difference `Δ`. The sum is the Riesz
-functional `L_m` of `X ^ k (1 - X) ^ n`, so `L_m` is nonnegative on the Bernstein polynomials
-`bernsteinPolynomial ℝ n j = C(n, j) X ^ j (1 - X) ^ (n - j)`.
+A real sequence $`m` is _completely monotone_ when $`\sum_{j \le n} (-1)^j C(n, j) m (k + j) \ge 0`
+for all $`n` and $`k`, that is $`(-1)^n \Delta^n m \ge 0` for the forward difference $`\Delta`. The
+sum is the Riesz functional $`L_m` of $`X^k (1 - X)^n`, so $`L_m` is nonnegative on the Bernstein
+polynomials $`\operatorname{bernsteinPolynomial}(\mathbb{R}, n, j) = C(n, j) X^j (1 - X)^{n - j}`.
 
-The weights `w n j = L_m (bernsteinPolynomial ℝ n j)` sum to `m 0` and satisfy
-`∑_j C(j, k) w n j = C(n, k) m k` (`TauCeti.sum_choose_mul_rieszFunctional_bernsteinPolynomial`).
-For `k ≤ n` it follows that the `k`-th moment
-`∑_j w n j (j / n) ^ k` of the atoms `j / n` lies in `[m k, m k + m 0 * C(k, 2) / n]`. This is
-the step of Hausdorff's theorem (`TauCeti.isCompletelyMonotoneSeq_iff_exists_represents`) that
-does not use measures.
+The weights $`w(n, j) = L_m(\operatorname{bernsteinPolynomial}(\mathbb{R}, n, j))` sum to $`m(0)`
+and satisfy $`\sum_j C(j, k) w n j = C(n, k) m k`
+({name}`TauCeti.sum_choose_mul_rieszFunctional_bernsteinPolynomial`). For $`k \le n` it follows that
+the $`k`-th moment $`\sum_j w n j (j / n)^k` of the atoms $`j / n` lies in
+$`[m(k), m(k) + m(0) \cdot C(k, 2) / n]`. This is the step of Hausdorff's theorem
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Hankel.Hausdorff")}`TauCeti.isCompletelyMonotoneSeq_iff_exists_represents`)
+that does not use measures.
 
 ## Main definitions
 
-* `TauCeti.IsCompletelyMonotoneSeq m`: `m` is completely monotone.
+* {forward_lean}`TauCeti.IsCompletelyMonotoneSeq m`: $`m` is completely monotone.
 
 ## Main statements
 
-* `TauCeti.isCompletelyMonotoneSeq_iff_fwdDiff`: the definition with Mathlib's forward
+* {forward}`TauCeti.isCompletelyMonotoneSeq_iff_fwdDiff`: the definition with Mathlib's forward
   difference.
-* `TauCeti.isCompletelyMonotoneSeq_iff_rieszFunctional_nonneg`: the definition with the Riesz
-  functional.
-* `TauCeti.IsCompletelyMonotoneSeq.sum_rieszFunctional_bernsteinPolynomial_mul_div_pow_sub_mem`:
-  the bound on the moments of the atoms `j / n`.
+* {forward}`TauCeti.isCompletelyMonotoneSeq_iff_rieszFunctional_nonneg`: the definition with the
+  Riesz functional.
+* {forward}`TauCeti.IsCompletelyMonotoneSeq.sum_rieszFunctional_bernsteinPolynomial_mul_div_pow_sub_mem`:
+  the bound on the moments of the atoms $`j / n`.
 
 ## References
 
-* K. Schmüdgen, *Ten Lectures on the Moment Problem*, Theorem 1.18, p. 16.
+* K. Schmüdgen, _Ten Lectures on the Moment Problem_, Theorem 1.18, p. 16.
 -/
 
 public section
@@ -54,24 +58,24 @@ namespace TauCeti
 
 variable {m : ℕ → ℝ}
 
-/-- A real sequence `m` is *completely monotone* when
-`∑_{j ≤ n} (-1) ^ j C(n, j) m (k + j) ≥ 0` for all `n` and `k`. -/
+/-- A real sequence {lean}`m` is _completely monotone_ when
+$`\sum_{j \le n} (-1)^j C(n, j) m (k + j) \ge 0` for all $`n` and $`k`. -/
 def IsCompletelyMonotoneSeq (m : ℕ → ℝ) : Prop :=
   ∀ n k : ℕ, 0 ≤ ∑ j ∈ Finset.range (n + 1), (-1 : ℝ) ^ j * (n.choose j : ℝ) * m (k + j)
 
-/-- The defining property of `TauCeti.IsCompletelyMonotoneSeq`. -/
+/-- The defining property of {name}`TauCeti.IsCompletelyMonotoneSeq`. -/
 theorem isCompletelyMonotoneSeq_iff : IsCompletelyMonotoneSeq m ↔
     ∀ n k : ℕ, 0 ≤ ∑ j ∈ Finset.range (n + 1), (-1 : ℝ) ^ j * (n.choose j : ℝ) * m (k + j) :=
   Iff.rfl
 
 /-- A sequence is completely monotone iff its Riesz functional is nonnegative on every
-`X ^ k (1 - X) ^ n`. -/
+$`X^k (1 - X)^n`. -/
 theorem isCompletelyMonotoneSeq_iff_rieszFunctional_nonneg :
     IsCompletelyMonotoneSeq m ↔ ∀ n k : ℕ, 0 ≤ rieszFunctional m (X ^ k * (1 - X) ^ n) := by
   simp only [rieszFunctional_X_pow_mul_one_sub_X_pow, isCompletelyMonotoneSeq_iff]
 
-/-- A sequence is completely monotone iff `(-1) ^ n Δⁿ m ≥ 0` for Mathlib's forward difference
-`Δ = fwdDiff 1`. -/
+/-- A sequence is completely monotone iff $`(-1)^n \Delta^n m \ge 0` for Mathlib's forward
+difference $`\Delta = \operatorname{fwdDiff}(1)`. -/
 theorem isCompletelyMonotoneSeq_iff_fwdDiff :
     IsCompletelyMonotoneSeq m ↔ ∀ n k : ℕ, 0 ≤ (-1 : ℝ) ^ n * (fwdDiff 1)^[n] m k := by
   have h (n k : ℕ) : (-1 : ℝ) ^ n * (fwdDiff 1)^[n] m k =
@@ -102,9 +106,9 @@ theorem IsCompletelyMonotoneSeq.rieszFunctional_bernsteinPolynomial_nonneg
   rw [bernsteinPolynomial, ← map_natCast C, mul_assoc, ← smul_eq_C_mul, map_smul, smul_eq_mul]
   exact mul_nonneg (Nat.cast_nonneg _) (isCompletelyMonotoneSeq_iff_rieszFunctional_nonneg.mp h _ _)
 
-/-- For a completely monotone `m` and `k ≤ n`, the `k`-th moment
-`∑_{j ≤ n} L_m (bernsteinPolynomial ℝ n j) (j / n) ^ k` of the Bernstein atoms exceeds `m k` by
-at most `m 0 * C(k, 2) / n`. -/
+/-- For a completely monotone {lean}`m` and $`k \le n`, the {lean}`k`-th moment
+$`\sum_{j \le n} L_m(\operatorname{bernsteinPolynomial}(\mathbb{R}, n, j)) (j / n)^k` of the
+Bernstein atoms exceeds {lean}`m k` by at most $`m(0) \cdot C(k, 2) / n`. -/
 theorem IsCompletelyMonotoneSeq.sum_rieszFunctional_bernsteinPolynomial_mul_div_pow_sub_mem
     (h : IsCompletelyMonotoneSeq m) {n k : ℕ} (hkn : k ≤ n) :
     ∑ j ∈ range (n + 1), rieszFunctional m (bernsteinPolynomial ℝ n j) * ((j : ℝ) / n) ^ k -

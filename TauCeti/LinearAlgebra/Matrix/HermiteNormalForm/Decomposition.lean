@@ -8,44 +8,52 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite decompositions of integer matrices
 
-For an `m × n` integer matrix `A`, a *Hermite decomposition* consists of `k ≤ n`, an `m × k`
-matrix `H` in (column-style, upper) Hermite normal form, and integer `n × n` matrices `U`, `U'`
-with `U * U' = U' * U = 1` such that `A * U = [H | 0]`: the first `k` columns of `A * U` are the
-columns of `H` and the remaining `n - k` columns vanish. This is the shape in which a Hermite
-normal form algorithm returns its result, with the unimodular transformation and its inverse
-recorded explicitly, so that both the lattice equality and the reconstruction `A = [H | 0] * U'`
-can be checked.
+For an $`m \times n` integer matrix $`A`, a _Hermite decomposition_ consists of $`k \le n`, an
+$`m \times k` matrix $`H` in (column-style, upper) Hermite normal form, and integer $`n \times n`
+matrices $`U`, $`U'` with $`U \cdot U' = U' \cdot U = 1` such that $`A \cdot U = [H \mid 0]`: the
+first $`k` columns of $`A \cdot U` are the columns of $`H` and the remaining $`n - k` columns
+vanish. This is the shape in which a Hermite normal form algorithm returns its result, with the
+unimodular transformation and its inverse recorded explicitly, so that both the lattice equality and
+the reconstruction $`A = [H \mid 0] \cdot U'` can be checked.
 
-From such a decomposition we read off the invariants of `A` that do not depend on the choice of
-`U`: the column lattice of `A` (the range of `A.mulVecLin`) is the column lattice of `H`, and `k`
-is the rank of `A`, over `ℤ` and over every domain of characteristic zero, such as `ℚ`.
+From such a decomposition we read off the invariants of $`A` that do not depend on the choice of
+$`U`: the column lattice of $`A` (the range of {name}`Matrix.mulVecLin` applied to $`A`) is the
+column lattice of $`H`, and $`k` is the rank of $`A`, over $`\mathbb{Z}` and over every domain of
+characteristic zero, such as $`\mathbb{Q}`.
 
 ## Main definitions
 
-* `Matrix.hermitePad H n`: the matrix `[H | 0]`, an `m × k` matrix padded with zero columns to
-  `m × n`.
-* `Matrix.IsHermiteDecomposition A H U U'`: `A * U = [H | 0]` with `H` in Hermite normal form,
-  `k ≤ n`, and `U'` a two-sided inverse of `U`.
+* {forward}`Matrix.hermitePad` applied to $`H` and $`n`: the matrix $`[H \mid 0]`, an $`m \times k`
+  matrix padded with zero columns to $`m \times n`.
+* {forward_lean}`Matrix.IsHermiteDecomposition A H U U'`: $`A \cdot U = [H \mid 0]` with $`H` in
+  Hermite normal form, $`k \le n`, and $`U'` a two-sided inverse of $`U`.
 
 ## Main results
 
-* `Matrix.range_mulVecLin_hermitePad`, `Matrix.rank_hermitePad`: padding with zero columns
-  changes neither the column lattice nor the rank.
-* `Matrix.IsHermiteDecomposition.eq_hermitePad_mul`: the reconstruction `A = [H | 0] * U'`.
-* `Matrix.IsHermiteDecomposition.range_mulVecLin_eq`: the column lattice of `A` is that of `H`.
-* `Matrix.IsHermiteDecomposition.rank_map_eq`, `Matrix.IsHermiteDecomposition.rank_eq`: `k` is
-  the rank of `A` over any domain of characteristic zero, and over `ℤ`.
-* `Matrix.IsHermiteDecomposition.isUnit_det`,
-  `Matrix.IsHermiteDecomposition.det_eq_one_or_neg_one`: `U` is unimodular, with determinant `±1`.
+* {forward}`Matrix.range_mulVecLin_hermitePad`, {forward}`Matrix.rank_hermitePad`: padding with zero
+  columns changes neither the column lattice nor the rank.
+* {forward}`Matrix.IsHermiteDecomposition.eq_hermitePad_mul`: the reconstruction
+  $`A = [H \mid 0] \cdot U'`.
+* {forward}`Matrix.IsHermiteDecomposition.range_mulVecLin_eq`: the column lattice of $`A` is that of
+  $`H`.
+* {forward}`Matrix.IsHermiteDecomposition.rank_map_eq`,
+  {forward}`Matrix.IsHermiteDecomposition.rank_eq`: $`k` is the rank of $`A` over any domain of
+  characteristic zero, and over $`\mathbb{Z}`.
+* {forward}`Matrix.IsHermiteDecomposition.isUnit_det`,
+  {forward}`Matrix.IsHermiteDecomposition.det_eq_one_or_neg_one`: $`U` is unimodular, with
+  determinant $`\pm1`.
 
 ## References
 
-* Daniele Micciancio, *CSE 206A: Lattice Algorithms and Applications*, lecture 4 (Basic
-  algorithms), Section 1: the Hermite normal form `H` of a basis `B` with `L(H) = L(B)`, here
+* Daniele Micciancio, _CSE 206A: Lattice Algorithms and Applications_, lecture 4 (Basic
+  algorithms), Section 1: the Hermite normal form $`H` of a basis $`B` with $`L(H) = L(B)`, here
   recorded together with the unimodular transformation realising it.
 -/
 
@@ -61,35 +69,36 @@ section Zero
 
 variable [Zero α]
 
-/-- The matrix `[H | 0]`: a matrix `H` with `k` columns, padded on the right with zero columns to
-a matrix with `n` columns. Column `j` of `hermitePad H n` is column `j` of `H` for `j < k` and
-zero for `k ≤ j`. -/
+/-- The matrix $`[H \mid 0]`: a matrix {lean}`H` with {lean}`k` columns, padded on the right with
+zero columns to a matrix with {lean}`n` columns. Column $`j` of {lean}`hermitePad H n` is column
+$`j` of {lean}`H` for $`j < k` and zero for $`k \le j`. -/
 def hermitePad (H : Matrix ι (Fin k) α) (n : ℕ) : Matrix ι (Fin n) α :=
   of fun i j ↦ if h : (j : ℕ) < k then H i ⟨j, h⟩ else 0
 
-/-- The entries of `[H | 0]`: column `j` is column `j` of `H` when `j < k`, and zero otherwise. -/
+/-- The entries of $`[H \mid 0]`: column {lean}`j` is column {lean}`j` of {lean}`H` when $`j < k`,
+and zero otherwise. -/
 theorem hermitePad_apply (H : Matrix ι (Fin k) α) (n : ℕ) (i : ι) (j : Fin n) :
     hermitePad H n i j = if h : (j : ℕ) < k then H i ⟨j, h⟩ else 0 :=
   (rfl)
 
-/-- The first `k` columns of `[H | 0]` are the columns of `H`. -/
+/-- The first {lean}`k` columns of $`[H \mid 0]` are the columns of {lean}`H`. -/
 @[simp]
 theorem hermitePad_apply_castLE (H : Matrix ι (Fin k) α) (hk : k ≤ n) (i : ι) (j : Fin k) :
     hermitePad H n i (Fin.castLE hk j) = H i j := by
   simp [hermitePad_apply]
 
-/-- The columns of `[H | 0]` beyond the first `k` vanish. -/
+/-- The columns of $`[H \mid 0]` beyond the first {lean}`k` vanish. -/
 theorem hermitePad_apply_of_le (H : Matrix ι (Fin k) α) (i : ι) {j : Fin n} (hj : k ≤ j) :
     hermitePad H n i j = 0 := by
   simp [hermitePad_apply, not_lt.mpr hj]
 
-/-- Padding a matrix with `k` columns to `k` columns does nothing. -/
+/-- Padding a matrix with {lean}`k` columns to {lean}`k` columns does nothing. -/
 @[simp]
 theorem hermitePad_self (H : Matrix ι (Fin k) α) : hermitePad H k = H := by
   ext i j
   simp [hermitePad_apply]
 
-/-- Deleting the zero columns of `[H | 0]` recovers `H`. -/
+/-- Deleting the zero columns of $`[H \mid 0]` recovers {lean}`H`. -/
 @[simp]
 theorem submatrix_hermitePad (H : Matrix ι (Fin k) α) (hk : k ≤ n) :
     (hermitePad H n).submatrix id (Fin.castLE hk) = H := by
@@ -104,7 +113,8 @@ theorem hermitePad_map {β : Type*} [Zero β] (H : Matrix ι (Fin k) α) (n : �
 
 end Zero
 
-/-- Multiplying `[H | 0]` by a vector multiplies `H` by its first `k` coordinates. -/
+/-- Multiplying $`[H \mid 0]` by a vector multiplies {lean}`H` by its first {lean}`k` coordinates.
+-/
 theorem hermitePad_mulVec [NonUnitalNonAssocSemiring α] (H : Matrix ι (Fin k) α) (hk : k ≤ n)
     (v : Fin n → α) : hermitePad H n *ᵥ v = H *ᵥ (v ∘ Fin.castLE hk) := by
   ext i
@@ -115,8 +125,8 @@ theorem hermitePad_mulVec [NonUnitalNonAssocSemiring α] (H : Matrix ι (Fin k) 
 
 variable [CommSemiring α]
 
-/-- Padding with zero columns does not change the column lattice: for `k ≤ n` the range of
-`[H | 0]` acting on `α ^ n` is the range of `H` acting on `α ^ k`. -/
+/-- Padding with zero columns does not change the column lattice: for $`k \le n` the range of
+$`[H \mid 0]` acting on $`\alpha^n` is the range of {lean}`H` acting on $`\alpha^k`. -/
 theorem range_mulVecLin_hermitePad (H : Matrix ι (Fin k) α) (hk : k ≤ n) :
     LinearMap.range (hermitePad H n).mulVecLin = LinearMap.range H.mulVecLin := by
   refine le_antisymm ?_ ?_
@@ -138,20 +148,21 @@ end Pad
 
 variable {m n k : ℕ}
 
-/-- A *Hermite decomposition* of the integer matrix `A`: `k ≤ n`, the `m × k` matrix `H` is in
-Hermite normal form, `U'` is a two-sided inverse of `U`, and `A * U = [H | 0]`, so that the first
-`k` columns of `A * U` are those of `H` and the remaining ones vanish. -/
+/-- A _Hermite decomposition_ of the integer matrix {lean}`A`: $`k \le n`, the $`m \times k` matrix
+{lean}`H` is in Hermite normal form, {lean}`U'` is a two-sided inverse of {lean}`U`, and
+$`A \cdot U = [H \mid 0]`, so that the first {lean}`k` columns of $`A \cdot U` are those of
+{lean}`H` and the remaining ones vanish. -/
 structure IsHermiteDecomposition (A : Matrix (Fin m) (Fin n) ℤ) (H : Matrix (Fin m) (Fin k) ℤ)
     (U U' : Matrix (Fin n) (Fin n) ℤ) : Prop where
-  /-- The Hermite matrix has at most as many columns as `A`. -/
+  /-- The Hermite matrix has at most as many columns as {lean}`A`. -/
   le : k ≤ n
   /-- The Hermite matrix is in Hermite normal form. -/
   isHermiteNormalForm : H.IsHermiteNormalForm
-  /-- `U'` is a right inverse of `U`. -/
+  /-- {lean}`U'` is a right inverse of {lean}`U`. -/
   mul_inv : U * U' = 1
-  /-- `U'` is a left inverse of `U`. -/
+  /-- {lean}`U'` is a left inverse of {lean}`U`. -/
   inv_mul : U' * U = 1
-  /-- The transformation `U` brings `A` to the form `[H | 0]`. -/
+  /-- The transformation {lean}`U` brings {lean}`A` to the form $`[H \mid 0]`. -/
   mul_eq_hermitePad : A * U = hermitePad H n
 
 namespace IsHermiteDecomposition
@@ -159,7 +170,8 @@ namespace IsHermiteDecomposition
 variable {A : Matrix (Fin m) (Fin n) ℤ} {H : Matrix (Fin m) (Fin k) ℤ}
   {U U' : Matrix (Fin n) (Fin n) ℤ}
 
-/-- Reconstruction: a matrix is recovered from a Hermite decomposition as `A = [H | 0] * U'`. -/
+/-- Reconstruction: a matrix is recovered from a Hermite decomposition as
+$`A = [H \mid 0] \cdot U'`. -/
 theorem eq_hermitePad_mul (h : IsHermiteDecomposition A H U U') : A = hermitePad H n * U' := by
   rw [← h.mul_eq_hermitePad, Matrix.mul_assoc, h.mul_inv, Matrix.mul_one]
 
@@ -167,12 +179,12 @@ theorem eq_hermitePad_mul (h : IsHermiteDecomposition A H U U') : A = hermitePad
 theorem isUnit_det (h : IsHermiteDecomposition A H U U') : IsUnit U.det :=
   isUnit_det_of_right_inverse h.mul_inv
 
-/-- The transformation matrix of a Hermite decomposition has determinant `1` or `-1`. -/
+/-- The transformation matrix of a Hermite decomposition has determinant $`1` or $`-1`. -/
 theorem det_eq_one_or_neg_one (h : IsHermiteDecomposition A H U U') :
     U.det = 1 ∨ U.det = -1 :=
   Int.isUnit_iff.mp h.isUnit_det
 
-/-- The column lattice of `A` is the column lattice of its Hermite matrix `H`. -/
+/-- The column lattice of {lean}`A` is the column lattice of its Hermite matrix {lean}`H`. -/
 theorem range_mulVecLin_eq (h : IsHermiteDecomposition A H U U') :
     LinearMap.range A.mulVecLin = LinearMap.range H.mulVecLin := by
   have hU : LinearMap.range U.mulVecLin = ⊤ := LinearMap.range_eq_top.mpr fun v ↦
@@ -180,8 +192,8 @@ theorem range_mulVecLin_eq (h : IsHermiteDecomposition A H U U') :
   rw [← range_mulVecLin_hermitePad H h.le, ← h.mul_eq_hermitePad, mulVecLin_mul,
     LinearMap.range_comp_of_range_eq_top _ hU]
 
-/-- The number `k` of columns of the Hermite matrix is the rank of `A` over any domain of
-characteristic zero, such as `ℚ`. -/
+/-- The number {lean}`k` of columns of the Hermite matrix is the rank of {lean}`A` over any domain
+of characteristic zero, such as $`\mathbb{Q}`. -/
 theorem rank_map_eq {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     (h : IsHermiteDecomposition A H U U') : (A.map (Int.cast : ℤ → R)).rank = k := by
   have hU : IsUnit (U.map (Int.cast : ℤ → R)).det :=
@@ -197,7 +209,7 @@ theorem rank_map_eq {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     finrank_span_eq_card (linearIndependent_algebraMap_comp_iff.mpr
       h.isHermiteNormalForm.linearIndependent_cols), Fintype.card_fin]
 
-/-- The number `k` of columns of the Hermite matrix is the rank of `A`. -/
+/-- The number {lean}`k` of columns of the Hermite matrix is the rank of {lean}`A`. -/
 theorem rank_eq (h : IsHermiteDecomposition A H U U') : A.rank = k := by
   have hA : A.map (Int.cast : ℤ → ℤ) = A := by
     ext

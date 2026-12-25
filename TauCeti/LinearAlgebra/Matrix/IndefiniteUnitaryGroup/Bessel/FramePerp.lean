@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # The orthogonal complement of two Bessel frames
 
@@ -18,9 +20,12 @@ A nonzero discriminant of the frame products forces the two frames to span a non
 direct sum. The common orthogonal complement then projects isometrically onto a codimension-one
 subspace of the positive middle block.
 
-The frame comparison is from `New/Spanning/Unfolding/TermStructure.lean`
-(`New.Filling.disjoint_colSpan_frameImage`, `New.Filling.finrank_linkedX₀_add_one`) in
+The frame comparison is from [New/Spanning/Unfolding/TermStructure.lean][TermStructure] (the
+source's lemma that the column span and the frame image are disjoint, the source's lemma computing
+the rank of $`X_0`'s linked space plus one) in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[TermStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/TermStructure.lean
 -/
 
 public section
@@ -35,7 +40,8 @@ section FrameMatrix
 
 variable {K : Type*} [Zero K] [One K]
 
-/-- The matrix whose columns are the standard Bessel frame vectors `e₀, …, e_{ϱ-1}, z`. -/
+/-- The matrix whose columns are the standard Bessel frame vectors $`e_0, \ldots, e_{\varrho-1}, z`.
+-/
 def besselFrameMatrix : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) K :=
   (1 : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K).submatrix (Equiv.refl _) besselFrame
 
@@ -45,20 +51,21 @@ def besselFrameMatrix : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) K :=
   simp [besselFrameMatrix, Matrix.one_apply]
 
 /-- The frame matrix is the identity matrix restricted to the frame columns, the form in which
-`TauCeti.besselFrame_selfGram` is stated. -/
+{name}`TauCeti.besselFrame_selfGram` is stated. -/
 theorem besselFrameMatrix_eq_submatrix : besselFrameMatrix (ϱ := ϱ) (κ := κ) (K := K) =
     (1 : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K).submatrix (Equiv.refl _) besselFrame := by
   rw [besselFrameMatrix]
 
 end FrameMatrix
 
-/-- `besselFrame_selfGram` for the frame matrix: its Gram matrix has the single entry `-N`. -/
+/-- {name}`besselFrame_selfGram` for the frame matrix: its Gram matrix has the single entry $`-N`.
+-/
 theorem besselFrameMatrix_selfGram {R : Type*} [Ring R] [StarRing R] [Fintype κ] {N : R} :
     (besselFrameMatrix (ϱ := ϱ) (κ := κ))ᴴ * splitGram ϱ (middleGram N) * besselFrameMatrix =
       single (Fin.last ϱ) (Fin.last ϱ) (-N) := by
   rw [besselFrameMatrix_eq_submatrix, besselFrame_selfGram]
 
-/-- Multiplying by the standard frame places the coefficients in the `e` and `z` coordinates
+/-- Multiplying by the standard frame places the coefficients in the $`e` and $`z` coordinates
 and fills the remaining coordinates with zeros. -/
 @[simp] theorem besselFrameMatrix_mulVec {K : Type*} [NonAssocSemiring K] (a : Fin (ϱ + 1) → K) :
     (besselFrameMatrix (κ := κ)) *ᵥ a =
@@ -66,7 +73,7 @@ and fills the remaining coordinates with zeros. -/
   ext (i | (i | ⟨⟩) | i) <;>
     simp [mulVec, dotProduct, Fin.sum_univ_castSucc, BesselIndex.z, eq_comm]
 
-/-- The joint matrix with the standard Bessel frame followed by its image under `γ`. -/
+/-- The joint matrix with the standard Bessel frame followed by its image under {lean}`γ`. -/
 def besselFramePairMatrix {K : Type*} [NonAssocSemiring K] [Fintype κ]
     (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K) :
     Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1) ⊕ Fin (ϱ + 1)) K :=
@@ -78,7 +85,7 @@ theorem besselFramePairMatrix_def {K : Type*} [NonAssocSemiring K] [Fintype κ]
     besselFramePairMatrix γ = fromCols besselFrameMatrix (γ * besselFrameMatrix) := (rfl)
 
 /-- The Gram matrix of the joint Bessel frame for the split form with middle block
-`diag(1, …, 1, -N)`. -/
+$`\operatorname{diag}(1, \ldots, 1, -N)`. -/
 def besselFramePairGram {K : Type*} [NonAssocSemiring K] [Neg K] [Star K] [Fintype κ]
     (N : K) (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K) :
     Matrix (Fin (ϱ + 1) ⊕ Fin (ϱ + 1)) (Fin (ϱ + 1) ⊕ Fin (ϱ + 1)) K :=
@@ -94,8 +101,8 @@ section CommRing
 
 variable {K : Type*} [CommRing K] [StarRing K] [Fintype κ]
 
-/-- The vectors orthogonal to the Bessel frame and its image under `γ`, for the split form
-with middle block `diag(1, …, 1, -N)`. -/
+/-- The vectors orthogonal to the Bessel frame and its image under {lean}`γ`, for the split form
+with middle block $`\operatorname{diag}(1, \ldots, 1, -N)`. -/
 def besselFramePerp (N : K) (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K) :
     Submodule K (BesselIndex ϱ κ → K) :=
   LinearMap.ker (((besselFramePairMatrix γ)ᴴ * splitGram ϱ (middleGram N)).mulVecLin)
@@ -117,7 +124,7 @@ theorem besselFramePerp_eq_ker (N : K) (γ : Matrix (BesselIndex ϱ κ) (BesselI
     fromRows_mulVec, ← Sum.elim_zero_zero, Sum.elim_eq_iff]
 
 /-- The discriminant of the pair of Bessel frames, given by the full frame-product determinant
-and its leading minor. The scalar `N` is the negative of the norm of the last frame vector. -/
+and its leading minor. The scalar {lean}`N` is the negative of the norm of the last frame vector. -/
 def besselFrameDiscriminant (N : K)
     (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K) : K :=
   let Z := frameGram (middleGram N) γ
@@ -132,7 +139,7 @@ theorem besselFrameDiscriminant_def (N : K)
     besselFrameDiscriminant N γ = Z.det * star Z.det - N ^ 2 * (d * star d) := (rfl)
 
 /-- For a translate preserving the split form, the joint Gram determinant is the frame
-discriminant times `(-1) ^ (ϱ + 1)`. -/
+discriminant times $`(-1)^{\varrho + 1}`. -/
 theorem det_besselFramePairGram {N : K} (hN : star N = N)
     {γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K}
     (hγ : γᴴ * splitGram ϱ (middleGram N) * γ = splitGram ϱ (middleGram N)) :
@@ -172,7 +179,7 @@ theorem det_besselFramePairGram_ne_zero_iff {N : K} (hN : star N = N)
   simp only [det_besselFramePairGram hN hγ, ne_eq, neg_one_pow_mul_eq_zero_iff]
 
 /-- The split-form image of a vector in the common orthogonal complement vanishes on every
-standard frame index, including `z`. -/
+standard frame index, including $`z`. -/
 theorem splitGram_mulVec_apply_besselFrame_eq_zero {N : K}
     {γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K} {y : BesselIndex ϱ κ → K}
     (hy : y ∈ besselFramePerp N γ) (j : Fin (ϱ + 1)) :
@@ -183,7 +190,7 @@ theorem splitGram_mulVec_apply_besselFrame_eq_zero {N : K}
   simpa only [Equiv.refl_symm, Equiv.coe_refl, Function.comp_id, one_mulVec, Function.comp_apply,
     Pi.zero_apply] using congr_fun h j
 
-/-- Vectors orthogonal to both frames have zero coordinates along `e*`. -/
+/-- Vectors orthogonal to both frames have zero coordinates along $`e^*`. -/
 theorem apply_eStar_eq_zero_of_mem_besselFramePerp {N : K}
     {γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K} {y : BesselIndex ϱ κ → K}
     (hy : y ∈ besselFramePerp N γ) (i : Fin ϱ) : y (.inr (.inr i)) = 0 := by
@@ -272,7 +279,7 @@ end NoZeroDivisors
 variable {K : Type*} [Field K] [StarRing K] [Fintype κ]
 
 /-- When the joint Gram matrix is nonsingular, the common orthogonal complement has
-codimension `2 * (ϱ + 1)`, the total number of frame columns. -/
+codimension $`2 \cdot (\varrho + 1)`, the total number of frame columns. -/
 theorem finrank_besselFramePerp_add_one {N : K}
     (γ : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) K)
     (hdet : (besselFramePairGram N γ).det ≠ 0) :

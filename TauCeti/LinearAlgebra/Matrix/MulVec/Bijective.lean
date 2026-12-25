@@ -6,41 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangular matrices acting bijectively
 
-A rectangular matrix `M : Matrix m n R` over a semiring acts bijectively on vectors exactly when it
-has a two-sided inverse `N : Matrix n m R`, with `M * N = 1` and `N * M = 1`
-(`Matrix.mulVec_bijective_iff_exists_mul_eq_one_and_mul_eq_one`). Applying a ring homomorphism to
-the entries preserves the two identities, so it preserves bijectivity
-(`Matrix.mulVec_map_bijective`).
+A rectangular matrix {forward_lean (ns := Matrix)}`(M : Matrix m n R)` over a semiring acts
+bijectively on vectors exactly when it has a two-sided inverse
+{forward_lean (ns := Matrix)}`(N : Matrix n m R)`, with $`M \cdot N = 1` and $`N \cdot M = 1`
+({forward}`Matrix.mulVec_bijective_iff_exists_mul_eq_one_and_mul_eq_one`). Applying a ring
+homomorphism to the entries preserves the two identities, so it preserves bijectivity
+({forward}`Matrix.mulVec_map_bijective`).
 
-A weaker condition suffices: if `M * N` and `N * M` are both invertible square matrices for some
-`N`, then `M` acts bijectively
-(`Matrix.mulVec_bijective_of_isUnit_mul_of_isUnit_mul`). This is the form in which invertibility
-of a matrix is lifted from a quotient ring: there `N` is a lift of an inverse of the reduction of
-`M`, and the two products are square matrices reducing to the identity. No square matrix and no
-determinant of `M` itself is involved, so the index types need not be identified.
+A weaker condition suffices: if $`M \cdot N` and $`N \cdot M` are both invertible square matrices
+for some $`N`, then $`M` acts bijectively
+({forward}`Matrix.mulVec_bijective_of_isUnit_mul_of_isUnit_mul`). This is the form in which
+invertibility of a matrix is lifted from a quotient ring: there $`N` is a lift of an inverse of the
+reduction of $`M`, and the two products are square matrices reducing to the identity. No square
+matrix and no determinant of $`M` itself is involved, so the index types need not be identified.
 
 If the basis vectors carry degrees and a matrix only joins basis vectors of equal degrees, then so
 does every two-sided inverse of it
-(`Matrix.eq_of_mul_eq_one_of_mul_eq_one_of_apply_ne_zero`). Finally, a map between finitely
+({forward}`Matrix.eq_of_mul_eq_one_of_mul_eq_one_of_apply_ne_zero`). Finally, a map between finitely
 supported functions on finite types is bijective exactly when a matrix computing it on coordinates
-acts bijectively (`Matrix.bijective_iff_mulVec_bijective_of_equivFunOnFinite`).
+acts bijectively ({forward}`Matrix.bijective_iff_mulVec_bijective_of_equivFunOnFinite`).
 
 ## Main results
 
-* `Matrix.mulVec_bijective_iff_exists_mul_eq_one_and_mul_eq_one`: a matrix acts bijectively
+* {forward}`Matrix.mulVec_bijective_iff_exists_mul_eq_one_and_mul_eq_one`: a matrix acts bijectively
   exactly when it has a two-sided inverse.
-* `Matrix.mulVec_map_bijective`: a ring homomorphism applied to the entries preserves
+* {forward}`Matrix.mulVec_map_bijective`: a ring homomorphism applied to the entries preserves
   bijectivity.
-* `Matrix.mulVec_bijective_of_isUnit_mul_of_isUnit_mul`: a matrix `M` acts bijectively when
-  `M * N` and `N * M` are invertible for some `N`.
-* `Matrix.eq_of_mul_eq_one_of_mul_eq_one_of_apply_ne_zero`: a two-sided inverse of a matrix
+* {forward}`Matrix.mulVec_bijective_of_isUnit_mul_of_isUnit_mul`: a matrix $`M` acts bijectively
+  when $`M \cdot N` and $`N \cdot M` are invertible for some $`N`.
+* {forward}`Matrix.eq_of_mul_eq_one_of_mul_eq_one_of_apply_ne_zero`: a two-sided inverse of a matrix
   joining only basis vectors of equal degrees again joins only basis vectors of equal degrees.
-* `Matrix.bijective_iff_mulVec_bijective_of_equivFunOnFinite`: a map between finitely supported
-  functions computed by a matrix is bijective exactly when the matrix acts bijectively.
+* {forward}`Matrix.bijective_iff_mulVec_bijective_of_equivFunOnFinite`: a map between finitely
+  supported functions computed by a matrix is bijective exactly when the matrix acts bijectively.
 -/
 
 public section
@@ -49,7 +53,7 @@ namespace Matrix
 
 variable {m n : Type*}
 
-/-- **A rectangular matrix acts bijectively exactly when it has a two-sided inverse.** -/
+/-- *A rectangular matrix acts bijectively exactly when it has a two-sided inverse.* -/
 theorem mulVec_bijective_iff_exists_mul_eq_one_and_mul_eq_one [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] {R : Type*} [Semiring R] {M : Matrix m n R} :
     Function.Bijective M.mulVec ↔ ∃ N : Matrix n m R, M * N = 1 ∧ N * M = 1 := by
@@ -60,8 +64,8 @@ theorem mulVec_bijective_iff_exists_mul_eq_one_and_mul_eq_one [Fintype m] [Finty
   · simpa [mulVec_mulVec, hNM] using congrArg (N *ᵥ ·) hvw
   · rw [mulVec_mulVec, hMN, one_mulVec]
 
-/-- **A ring homomorphism applied to the entries preserves bijectivity.** If `M` acts
-bijectively, so does the matrix of the images of its entries under `f`. -/
+/-- *A ring homomorphism applied to the entries preserves bijectivity.* If {lean}`M` acts
+bijectively, so does the matrix of the images of its entries under {lean}`f`. -/
 theorem mulVec_map_bijective [Finite m] [Fintype n] {R S : Type*} [Semiring R] [Semiring S]
     (f : R →+* S) {M : Matrix m n R} (hM : Function.Bijective M.mulVec) :
     Function.Bijective (M.map f).mulVec := by
@@ -72,9 +76,9 @@ theorem mulVec_map_bijective [Finite m] [Fintype n] {R S : Type*} [Semiring R] [
   · rw [← Matrix.map_mul, hMN, Matrix.map_one _ f.map_zero f.map_one]
   · rw [← Matrix.map_mul, hNM, Matrix.map_one _ f.map_zero f.map_one]
 
-/-- **Invertible products make a matrix act bijectively.** If `M * N` and `N * M` are both
-invertible square matrices, then `M` acts bijectively: `N (M N)⁻¹` is a right inverse of `M` and
-`(N M)⁻¹ N` a left inverse. -/
+/-- *Invertible products make a matrix act bijectively.* If $`M \cdot N` and $`N \cdot M` are both
+invertible square matrices, then {lean}`M` acts bijectively: $`N (M N)^{-1}` is a right inverse of
+{lean}`M` and $`(N M)^{-1} N` a left inverse. -/
 theorem mulVec_bijective_of_isUnit_mul_of_isUnit_mul [Fintype m] [Fintype n] [DecidableEq m]
     [DecidableEq n] {R : Type*} [Semiring R] {M : Matrix m n R} {N : Matrix n m R}
     (hMN : IsUnit (M * N)) (hNM : IsUnit (N * M)) :
@@ -86,10 +90,10 @@ theorem mulVec_bijective_of_isUnit_mul_of_isUnit_mul [Fintype m] [Fintype n] [De
     simpa only [mulVec_mulVec, ← Matrix.mul_assoc, hA, one_mulVec] using h
   · rw [mulVec_mulVec, mulVec_mulVec, hB, one_mulVec]
 
-/-- **A two-sided inverse of a matrix joining only equal degrees joins only equal degrees.** Give
-the indices of `m` and `n` degrees `gm` and `gn`. If every nonzero entry `A i j` has
-`gm i = gn j`, and `N` is a two-sided inverse of `A`, then every nonzero entry `N j i` has
-`gn j = gm i`. -/
+/-- *A two-sided inverse of a matrix joining only equal degrees joins only equal degrees.* Give the
+indices of {lean}`m` and {lean}`n` degrees {lean}`gm` and {lean}`gn`. If every nonzero entry
+{lean}`A i j` has {lean}`gm i = gn j`, and {lean}`N` is a two-sided inverse of {lean}`A`, then every
+nonzero entry {lean}`N j i` has {lean}`gn j = gm i`. -/
 theorem eq_of_mul_eq_one_of_mul_eq_one_of_apply_ne_zero [Fintype m] [Fintype n] [DecidableEq m]
     [DecidableEq n] {ι R : Type*} [Semiring R] {gm : m → ι} {gn : n → ι} {A : Matrix m n R}
     (hA : ∀ i j, A i j ≠ 0 → gm i = gn j) {N : Matrix n m R} (hAN : A * N = 1)
@@ -114,10 +118,10 @@ theorem eq_of_mul_eq_one_of_mul_eq_one_of_apply_ne_zero [Fintype m] [Fintype n] 
   by_contra hne
   exact hTji (by simp [hT, hne])
 
-/-- **A map computed by a matrix is bijective exactly when the matrix acts bijectively.** A map
-`F` between finitely supported functions on finite types which, read on coordinates through
-`Finsupp.equivFunOnFinite`, is multiplication by `M`, is bijective exactly when `M` acts
-bijectively. -/
+/-- *A map computed by a matrix is bijective exactly when the matrix acts bijectively.* A map
+{lean}`F` between finitely supported functions on finite types which, read on coordinates through
+{name}`Finsupp.equivFunOnFinite`, is multiplication by {lean}`M`, is bijective exactly when
+{lean}`M` acts bijectively. -/
 theorem bijective_iff_mulVec_bijective_of_equivFunOnFinite {σ τ S : Type*} [Fintype σ] [Finite τ]
     [Semiring S] {F : (σ →₀ S) → τ →₀ S} {M : Matrix τ σ S}
     (hF : ∀ v w, F (Finsupp.equivFunOnFinite.symm v) w = (M *ᵥ v) w) :

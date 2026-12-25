@@ -11,26 +11,32 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # General linear groups over valuation subrings
 
-Basic valuation criteria relating `GL m A` and `GL m K` for a valuation subring `A` of a field `K`.
+Basic valuation criteria relating $`\operatorname{GL}(m, A)` and $`\operatorname{GL}(m, K)` for a
+valuation subring $`A` of a field $`K`.
 
 ## Main declarations
 
-* `ValuationSubring.exists_map_matrix_eq_of_valuation_le_one`: any matrix over `K` whose entries
-  have valuation at most `1` lifts to a matrix over `A`.
-* `ValuationSubring.exists_map_eq_of_valuation_le_one_of_valuation_det_eq_one`: an element of
-  `GL m K` with integral entries and determinant of valuation `1` lifts to `GL m A`.
-* `ValuationSubring.valuation_det_map_eq_one`: the image of any element of `GL m A` in `GL m K`
-  has determinant of valuation `1`.
-* `Valuation.IsEquiv.map_mem_range_map_algebraMap_iff`: pullback characterization of `GL m B`
-  under equivalent valuations.
-* `ValuationSubring.matrix_sub_one_apply_mem_maximalIdeal_iff`: entrywise maximal-ideal
-  criterion for `M - 1` via `A.valuation`.
-* `ValuationSubring.mem_map_ker_residue_iff`: valuation criterion for membership in the
-  principal congruence subgroup `ker (GL_m(A) → GL_m(k))` inside `GL_m(K)`.
+* {forward}`ValuationSubring.exists_map_matrix_eq_of_valuation_le_one`: any matrix over $`K` whose
+  entries have valuation at most $`1` lifts to a matrix over $`A`.
+* {forward}`ValuationSubring.exists_map_eq_of_valuation_le_one_of_valuation_det_eq_one`: an element
+  of $`\operatorname{GL}(m, K)` with integral entries and determinant of valuation $`1` lifts to
+  $`\operatorname{GL}(m, A)`.
+* {forward}`ValuationSubring.valuation_det_map_eq_one`: the image of any element of
+  $`\operatorname{GL}(m, A)` in $`\operatorname{GL}(m, K)` has determinant of valuation $`1`.
+* {forward}`Valuation.IsEquiv.map_mem_range_map_algebraMap_iff`: pullback characterization of
+  $`\operatorname{GL}(m, B)` under equivalent valuations.
+* {forward}`ValuationSubring.matrix_sub_one_apply_mem_maximalIdeal_iff`: entrywise maximal-ideal
+  criterion for $`M - 1` via {name}`ValuationSubring.valuation` of $`A`.
+* {forward}`ValuationSubring.mem_map_ker_residue_iff`: valuation criterion for membership in the
+  principal congruence subgroup $`\ker (\operatorname{GL}_m(A) \to \operatorname{GL}_m(k))` inside
+  $`\operatorname{GL}_m(K)`.
 -/
 
 public section
@@ -41,14 +47,15 @@ namespace ValuationSubring
 
 variable {K : Type*} [Field K] (A : ValuationSubring K)
 
-/-- A matrix over `K` whose entries all have valuation at most `1` lifts to a matrix over `A`. -/
+/-- A matrix over {lean}`K` whose entries all have valuation at most $`1` lifts to a matrix over
+{lean}`A`. -/
 theorem exists_map_matrix_eq_of_valuation_le_one {m n : Type*} {M : Matrix m n K}
     (hM : ∀ a b, A.valuation (M a b) ≤ 1) :
     ∃ M' : Matrix m n A, M'.map (algebraMap A K) = M :=
   ⟨Matrix.of fun a b ↦ ⟨M a b, (A.valuation_le_one_iff _).mp (hM a b)⟩, by ext a b; simp⟩
 
-/-- An element `c : GL m K` whose entries all have valuation at most `1` and whose determinant has
-valuation `1` lifts to `GL m A`. -/
+/-- An element {lean}`c : GL m K` whose entries all have valuation at most $`1` and whose
+determinant has valuation $`1` lifts to {lean}`GL m A`. -/
 theorem exists_map_eq_of_valuation_le_one_of_valuation_det_eq_one {m : Type*} [Fintype m]
     [DecidableEq m] {c : GL m K}
     (hc : ∀ a b : m, A.valuation ((c : Matrix m m K) a b) ≤ 1)
@@ -60,7 +67,8 @@ theorem exists_map_eq_of_valuation_le_one_of_valuation_det_eq_one {m : Type*} [F
   have hdet_unit : IsUnit M.det := (A.valuation_eq_one_iff _).mpr hdet_eq
   exact ⟨GeneralLinearGroup.mk'' M hdet_unit, by ext a b; simpa using congr_fun₂ hM_map a b⟩
 
-/-- The determinant of an element of `GL m A` mapped into `GL m K` has valuation `1`. -/
+/-- The determinant of an element of {lean}`GL m A` mapped into {lean}`GL m K` has valuation $`1`.
+-/
 theorem valuation_det_map_eq_one {m : Type*} [Fintype m] [DecidableEq m] (k : GL m A) :
     A.valuation ((GeneralLinearGroup.map (algebraMap A K) k : GL m K) : Matrix m m K).det = 1 := by
   have hmap : ((GeneralLinearGroup.map (algebraMap A K) k : GL m K) : Matrix m m K).det =
@@ -69,8 +77,8 @@ theorem valuation_det_map_eq_one {m : Type*} [Fintype m] [DecidableEq m] (k : GL
   rw [hmap]
   exact A.valuation_unit (GeneralLinearGroup.det k)
 
-/-- `(M - 1) i j` lies in `IsLocalRing.maximalIdeal A` iff
-`(M i j : K) - (1 : Matrix m m K) i j` has `A.valuation` strictly less than `1`. -/
+/-- {lean}`(M - 1) i j` lies in {lean}`IsLocalRing.maximalIdeal A` iff
+{lean}`(M i j : K) - (1 : Matrix m m K) i j` has {lean}`A.valuation` strictly less than $`1`. -/
 theorem matrix_sub_one_apply_mem_maximalIdeal_iff {m : Type*} [DecidableEq m]
     (M : Matrix m m A) (i j : m) :
     (M - 1) i j ∈ IsLocalRing.maximalIdeal A ↔
@@ -78,11 +86,12 @@ theorem matrix_sub_one_apply_mem_maximalIdeal_iff {m : Type*} [DecidableEq m]
   rw [A.valuation_lt_one_iff]
   simp [Matrix.one_apply, apply_ite Subtype.val]
 
-/-- **Valuation criterion for the principal congruence subgroup `ker (GL_m(A) → GL_m(k))`.**
-An invertible matrix `g : GL m K` lies in the image of `ker (GL_m(A) → GL_m(k))` if and only if
-every entry of `g - 1` has valuation strictly less than `1` (equivalently, `g` is entrywise
-congruent to the identity matrix `1` modulo valuation `< 1`: diagonal entries in `1 + 𝔪`,
-off-diagonal entries in `𝔪`). -/
+/-- *Valuation criterion for the principal congruence subgroup
+$`\ker (\operatorname{GL}_m(A) \to \operatorname{GL}_m(k))`.* An invertible matrix
+{lean}`g : GL m K` lies in the image of $`\ker (\operatorname{GL}_m(A) \to \operatorname{GL}_m(k))`
+if and only if every entry of $`g - 1` has valuation strictly less than $`1` (equivalently,
+{lean}`g` is entrywise congruent to the identity matrix $`1` modulo valuation $`< 1`: diagonal
+entries in $`1 + \mathfrak{m}`, off-diagonal entries in $`\mathfrak{m}`). -/
 theorem mem_map_ker_residue_iff {m : Type*} [Fintype m] [DecidableEq m] {g : GL m K} :
     g ∈ ((GeneralLinearGroup.map (n := m) (IsLocalRing.residue A)).ker.map
         (GeneralLinearGroup.map (algebraMap A K))) ↔
@@ -121,8 +130,9 @@ end ValuationSubring
 
 namespace Valuation.IsEquiv
 
-/-- Under `ι : K →+* L` with `(B.valuation.comap ι).IsEquiv A.valuation`, `g.map ι` lies in the
-image of `GL_m(B)` in `GL_m(L)` iff `g` lies in the image of `GL_m(A)` in `GL_m(K)`. -/
+/-- Under {lean}`ι : K →+* L` with {lean}`(B.valuation.comap ι).IsEquiv A.valuation`,
+{lean}`g.map ι` lies in the image of $`\operatorname{GL}_m(B)` in $`\operatorname{GL}_m(L)` iff
+{lean}`g` lies in the image of $`\operatorname{GL}_m(A)` in $`\operatorname{GL}_m(K)`. -/
 theorem map_mem_range_map_algebraMap_iff {K L m : Type*} [Field K] [Field L]
     {A : ValuationSubring K} {B : ValuationSubring L} {ι : K →+* L}
     [Fintype m] [DecidableEq m]

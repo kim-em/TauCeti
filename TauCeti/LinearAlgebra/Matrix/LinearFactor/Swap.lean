@@ -9,25 +9,31 @@ public import TauCeti.LinearAlgebra.Matrix.SylvesterMap.Solution
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Swapping two linear matrix factors
 
-We use the solver from `TauCeti.LinearAlgebra.Matrix.SylvesterMap.Solution`.
-The determinant `Δ = Matrix.sylvesterDet Y X` and `Matrix.sylvesterAdj Y X` are polynomial in
-the entries of the matrices. The normalized solution
-`Λ = Matrix.sylvesterSol Y X = Δ⁻¹ • Matrix.sylvesterAdj Y X` solves `Y * Λ - Λ * X = 1`
-when `Δ ≠ 0`. On the Zariski-open locus `Matrix.CanSwap X Y`
-(`Δ ≠ 0 ∧ (sylvesterAdj Y X).det ≠ 0`), `Matrix.factorSwap` preserves the ordered product
-`(z I - X) (z I - Y) = (z I - (X + Λ⁻¹)) (z I - (Y - Λ⁻¹))`. On this locus the swap is
-involutive and exchanges characteristic polynomials. It commutes with simultaneous conjugation
-and acts blockwise on block-diagonal pairs in the swap domain. On diagonal pairs
-with disjoint spectra it exchanges the two matrices.
+We use the solver from {module}`TauCeti.LinearAlgebra.Matrix.SylvesterMap.Solution`. The determinant
+$`\Delta` = {forward_lean (ns := Matrix)}`Matrix.sylvesterDet Y X` and
+$`\operatorname{sylvesterAdj}(Y, X)` are polynomial in the entries of the matrices. The normalized
+solution $`\Lambda` = {forward_lean (ns := Matrix)}`Matrix.sylvesterSol Y X` = $`\Delta^{-1}` •
+{forward_lean (ns := Matrix)}`Matrix.sylvesterAdj Y X` solves
+$`Y \cdot \Lambda - \Lambda \cdot X = 1` when $`\Delta \ne 0`. On the Zariski-open locus
+{forward}`Matrix.CanSwap` of $`X` and $`Y`
+($`\Delta \ne 0 \wedge \det(\operatorname{sylvesterAdj}(Y, X)) \ne 0`), {forward}`Matrix.factorSwap`
+preserves the ordered product
+$`(z I - X) (z I - Y) = (z I - (X + \Lambda^{-1})) (z I - (Y - \Lambda^{-1}))`. On this locus the
+swap is involutive and exchanges characteristic polynomials. It commutes with simultaneous
+conjugation and acts blockwise on block-diagonal pairs in the swap domain. On diagonal pairs with
+disjoint spectra it exchanges the two matrices.
 
 ## References
 
-* A. Borodin, *Isomonodromy transformations of linear systems of difference equations*, Ann. of
-  Math. **160** (2004), Lemmas 3.2–3.4.
+* A. Borodin, _Isomonodromy transformations of linear systems of difference equations_, Ann. of
+  Math. *160* (2004), Lemmas 3.2–3.4.
 -/
 
 public section
@@ -38,29 +44,31 @@ namespace Matrix
 section Field
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
-/-- Zariski-open condition for reordering `(z I - X) (z I - Y)`: `sylvesterDet Y X ≠ 0` and
-`det (sylvesterAdj Y X) ≠ 0`. -/
+/-- Zariski-open condition for reordering $`(z I - X) (z I - Y)`: {lean}`sylvesterDet Y X ≠ 0` and
+{lean}`det (sylvesterAdj Y X) ≠ 0`. -/
 def CanSwap (X Y : Matrix n n K) : Prop := sylvesterDet Y X ≠ 0 ∧ (sylvesterAdj Y X).det ≠ 0
 
-/-- Unfolding characterization of `CanSwap X Y`. -/
+/-- Unfolding characterization of {lean}`CanSwap X Y`. -/
 theorem canSwap_iff (X Y : Matrix n n K) :
     CanSwap X Y ↔ sylvesterDet Y X ≠ 0 ∧ (sylvesterAdj Y X).det ≠ 0 := Iff.rfl
 
-/-- Under `CanSwap X Y`, the Sylvester determinant `sylvesterDet Y X` is nonzero. -/
+/-- Under {lean}`CanSwap X Y`, the Sylvester determinant {lean}`sylvesterDet Y X` is nonzero. -/
 theorem CanSwap.sylvesterDet_ne_zero {X Y : Matrix n n K} (h : CanSwap X Y) :
     sylvesterDet Y X ≠ 0 := h.1
 
-/-- Under `CanSwap X Y`, the adjugate solution `sylvesterAdj Y X` has nonzero determinant. -/
+/-- Under {lean}`CanSwap X Y`, the adjugate solution {lean}`sylvesterAdj Y X` has nonzero
+determinant. -/
 theorem CanSwap.det_sylvesterAdj_ne_zero {X Y : Matrix n n K} (h : CanSwap X Y) :
     (sylvesterAdj Y X).det ≠ 0 := h.2
 
-/-- Under `CanSwap X Y`, the Sylvester solution `sylvesterSol Y X` has nonzero determinant. -/
+/-- Under {lean}`CanSwap X Y`, the Sylvester solution {lean}`sylvesterSol Y X` has nonzero
+determinant. -/
 theorem CanSwap.det_sylvesterSol_ne_zero {X Y : Matrix n n K} (h : CanSwap X Y) :
     (sylvesterSol Y X).det ≠ 0 := by
   rw [sylvesterSol_def, det_smul]; exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero h.1)) h.2
 
-/-- `CanSwap X Y` holds if and only if both `sylvesterDet Y X` and `(sylvesterSol Y X).det` are
-nonzero. -/
+/-- {lean}`CanSwap X Y` holds if and only if both {lean}`sylvesterDet Y X` and
+{lean}`(sylvesterSol Y X).det` are nonzero. -/
 theorem canSwap_iff_det_sylvesterSol_ne_zero (X Y : Matrix n n K) :
     CanSwap X Y ↔ sylvesterDet Y X ≠ 0 ∧ (sylvesterSol Y X).det ≠ 0 :=
   and_congr_right fun h ↦ by
@@ -77,12 +85,13 @@ theorem canSwap_iff_exists_charmatrix_mul_charmatrix_eq {X Y : Matrix n n K}
     exists_charmatrix_mul_charmatrix_eq_iff_isUnit hc (sylvesterSol_spec h),
     isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
 
-/-- The pair `(X + Λ⁻¹, Y - Λ⁻¹)` for `Λ = sylvesterSol Y X`, which reorders the two
-linear factors on the domain `CanSwap X Y`. -/
+/-- The pair $`(X + \Lambda^{-1}, Y - \Lambda^{-1})` for
+$`\Lambda = \operatorname{sylvesterSol}(Y, X)`, which reorders the two linear factors on the domain
+{lean}`CanSwap X Y`. -/
 noncomputable def factorSwap (X Y : Matrix n n K) : Matrix n n K × Matrix n n K :=
   (X + (sylvesterSol Y X)⁻¹, Y - (sylvesterSol Y X)⁻¹)
 
-/-- Unfolding lemma for `factorSwap`. -/
+/-- Unfolding lemma for {name}`factorSwap`. -/
 theorem factorSwap_def (X Y : Matrix n n K) :
     factorSwap X Y = (X + (sylvesterSol Y X)⁻¹, Y - (sylvesterSol Y X)⁻¹) := by rfl
 
@@ -108,23 +117,23 @@ private theorem swapUnit_spec {X Y : Matrix n n K} (h : CanSwap X Y) :
     Y * (swapUnit h : Matrix n n K) - (swapUnit h : Matrix n n K) * X = 1 := by
   rw [coe_swapUnit, sylvesterSol_spec h.sylvesterDet_ne_zero]
 
-/-- Under `CanSwap X Y`, `factorSwap X Y` preserves the two-factor characteristic matrix product
-`(z I - X) (z I - Y)`. -/
+/-- Under {lean}`CanSwap X Y`, {lean}`factorSwap X Y` preserves the two-factor characteristic matrix
+product $`(z I - X) (z I - Y)`. -/
 theorem charmatrix_mul_charmatrix_factorSwap {X Y : Matrix n n K} (h : CanSwap X Y) :
     X.charmatrix * Y.charmatrix =
       (factorSwap X Y).1.charmatrix * (factorSwap X Y).2.charmatrix := by
   simpa only [factorSwap_fst, factorSwap_snd, coe_units_inv, coe_swapUnit] using
     charmatrix_mul_charmatrix_eq_add_inv (swapUnit_spec h)
 
-/-- Under `CanSwap X Y`, the first output of `factorSwap X Y` has the characteristic polynomial
-of `Y`. -/
+/-- Under {lean}`CanSwap X Y`, the first output of {lean}`factorSwap X Y` has the characteristic
+polynomial of {lean}`Y`. -/
 theorem charpoly_factorSwap_fst {X Y : Matrix n n K} (h : CanSwap X Y) :
     (factorSwap X Y).1.charpoly = Y.charpoly := by
   simpa only [factorSwap_fst, coe_units_inv, coe_swapUnit] using
     charpoly_add_inv (swapUnit_spec h)
 
-/-- Under `CanSwap X Y`, the second output of `factorSwap X Y` has the characteristic polynomial
-of `X`. -/
+/-- Under {lean}`CanSwap X Y`, the second output of {lean}`factorSwap X Y` has the characteristic
+polynomial of {name}`X`. -/
 theorem charpoly_factorSwap_snd {X Y : Matrix n n K} (h : CanSwap X Y) :
     (factorSwap X Y).2.charpoly = X.charpoly := by
   simpa only [factorSwap_snd, coe_units_inv, coe_swapUnit] using
@@ -148,15 +157,15 @@ theorem factorSwap_eq_iff {X Y S T : Matrix n n K} (h : CanSwap X Y)
       (by rw [hchar, charpoly_factorSwap_fst h]; exact hc)
     exact Prod.ext hS hT
 
-/-- Under `CanSwap X Y`, the first output of `factorSwap X Y` equals `Λ⁻¹ * Y * Λ` for
-`Λ = sylvesterSol Y X`. -/
+/-- Under {lean}`CanSwap X Y`, the first output of {lean}`factorSwap X Y` equals
+$`\Lambda^{-1} \cdot Y \cdot \Lambda` for $`\Lambda = \operatorname{sylvesterSol}(Y, X)`. -/
 theorem factorSwap_fst_eq_conj {X Y : Matrix n n K} (h : CanSwap X Y) :
     (factorSwap X Y).1 = (sylvesterSol Y X)⁻¹ * Y * sylvesterSol Y X := by
   simpa only [factorSwap_fst, coe_units_inv, coe_swapUnit] using
     ((swapUnit h).inv_mul_mul_eq_add_inv (swapUnit_spec h)).symm
 
-/-- Under `CanSwap X Y`, the second output of `factorSwap X Y` equals `Λ * X * Λ⁻¹` for
-`Λ = sylvesterSol Y X`. -/
+/-- Under {lean}`CanSwap X Y`, the second output of {lean}`factorSwap X Y` equals
+$`\Lambda \cdot X \cdot \Lambda^{-1}` for $`\Lambda = \operatorname{sylvesterSol}(Y, X)`. -/
 theorem factorSwap_snd_eq_conj {X Y : Matrix n n K} (h : CanSwap X Y) :
     (factorSwap X Y).2 = sylvesterSol Y X * X * (sylvesterSol Y X)⁻¹ := by
   simpa only [factorSwap_snd, coe_units_inv, coe_swapUnit] using
@@ -179,14 +188,14 @@ theorem sylvesterSol_factorSwap {X Y : Matrix n n K} (h : CanSwap X Y) :
       coe_swapUnit] using
       (swapUnit h).mul_neg_sub_neg_mul_eq_one (swapUnit_spec h))).symm
 
-/-- `CanSwap` is preserved by `factorSwap`, allowing the inverse swap to be applied. -/
+/-- {name}`CanSwap` is preserved by {name}`factorSwap`, allowing the inverse swap to be applied. -/
 theorem canSwap_factorSwap {X Y : Matrix n n K} (h : CanSwap X Y) :
     CanSwap (factorSwap X Y).1 (factorSwap X Y).2 := by
   rw [canSwap_iff_det_sylvesterSol_ne_zero, sylvesterSol_factorSwap h, det_neg]
   exact ⟨sylvesterDet_factorSwap_ne_zero h,
     mul_ne_zero (pow_ne_zero _ (by norm_num)) h.det_sylvesterSol_ne_zero⟩
 
-/-- On the open locus `CanSwap X Y`, `factorSwap` is involutive. -/
+/-- On the open locus {lean}`CanSwap X Y`, {name}`factorSwap` is involutive. -/
 theorem factorSwap_factorSwap {X Y : Matrix n n K} (h : CanSwap X Y) :
     factorSwap (factorSwap X Y).1 (factorSwap X Y).2 = (X, Y) := by
   have hsol : (sylvesterSol (factorSwap X Y).2 (factorSwap X Y).1)⁻¹ = -(sylvesterSol Y X)⁻¹ := by
@@ -232,7 +241,7 @@ theorem canSwap_fromBlocks_iff {X₁ Y₁ : Matrix n n K} {X₂ Y₂ : Matrix m 
   simp only [canSwap_iff_det_sylvesterSol_ne_zero, sylvesterSol_fromBlocks h,
     det_fromBlocks_zero₂₁, mul_ne_zero_iff, and_iff_right h, and_iff_right h₁, and_iff_right h₂]
 
-/-- On the combined swap domain, `factorSwap` acts blockwise on block-diagonal matrices. -/
+/-- On the combined swap domain, {name}`factorSwap` acts blockwise on block-diagonal matrices. -/
 theorem factorSwap_fromBlocks {X₁ Y₁ : Matrix n n K} {X₂ Y₂ : Matrix m m K}
     (h : CanSwap (fromBlocks X₁ 0 0 X₂) (fromBlocks Y₁ 0 0 Y₂)) :
     factorSwap (fromBlocks X₁ 0 0 X₂) (fromBlocks Y₁ 0 0 Y₂) =
@@ -257,8 +266,8 @@ theorem canSwap_diagonal {a b : n → K} (h : ∀ i j, a i ≠ b j) :
     sylvesterSol_diagonal h, det_diagonal]
   exact ⟨h, Finset.prod_ne_zero_iff.2 fun i _ ↦ inv_ne_zero (sub_ne_zero.2 (h i i).symm)⟩
 
-/-- On diagonal matrices with disjoint eigenvalue spectra (`∀ i j, a i ≠ b j`), `factorSwap`
-simply exchanges the two diagonal factors. -/
+/-- On diagonal matrices with disjoint eigenvalue spectra ({lean}`∀ i j, a i ≠ b j`),
+{name}`factorSwap` simply exchanges the two diagonal factors. -/
 theorem factorSwap_diagonal {a b : n → K} (h : ∀ i j, a i ≠ b j) :
     factorSwap (diagonal a) (diagonal b) = (diagonal b, diagonal a) := by
   have hinv : (diagonal fun i ↦ (b i - a i)⁻¹)⁻¹ = diagonal fun i ↦ b i - a i := by

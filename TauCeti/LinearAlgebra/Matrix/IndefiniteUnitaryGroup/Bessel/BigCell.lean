@@ -7,53 +7,65 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Heisenberg
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big cell of the split unitary group
 
-Let `R` be a commutative ring with involution and `G_T` the unitary group of the split form
-`J = TauCeti.splitGram ϱ T` of a hermitian middle block `T`, on the basis
-`e₀, …, e_{ϱ-1}, x_i (i ∈ κ), z, e*₀, …, e*_{ϱ-1}`. Write `U = TauCeti.besselU ϱ T` for the
-unipotent Bessel group, `H_l = TauCeti.floorFixingSubgroup ϱ T l` for the isometries fixing the
-basis vectors of floor below `l`, `w_p = TauCeti.splitWeylElement l p T` for the Weyl element of the
-first `l` hyperbolic pairs with unit parameters `p`, `δ_j(γ) = Matrix.frameMinor T γ j` for the
-leading minors of the frame Gram matrix, and `K_𝒪(1) = TauCeti.besselCongruenceSubgroup ϱ T 𝒪 1`
-for the isometries that, together with their inverses, have entries in a subring `𝒪`. This file
-proves that the big cell of the double cosets `U \ G_T / U` is cut out by the leading minors:
+Let $`R` be a commutative ring with involution and $`G_T` the unitary group of the split form $`J` =
+{forward_lean}`TauCeti.splitGram ϱ T` of a hermitian middle block $`T`, on the basis
+$`e_0, \dots, e_{\varrho-1}, x_i \; (i \in \kappa), z, e^*_0, \dots, e^*_{\varrho-1}`. Write $`U` =
+{forward_lean}`TauCeti.besselU ϱ T` for the unipotent Bessel group, $`H_l` =
+{forward_lean}`TauCeti.floorFixingSubgroup ϱ T l` for the isometries fixing the basis vectors of
+floor below $`l`, $`w_p` = {forward_lean}`TauCeti.splitWeylElement l p T` for the Weyl element of
+the first $`l` hyperbolic pairs with unit parameters $`p`, $`\delta_j(\gamma)` =
+{forward_lean}`Matrix.frameMinor T γ j` for the leading minors of the frame Gram matrix, and
+$`K_{\mathcal{O}}(1)` = {forward_lean}`TauCeti.besselCongruenceSubgroup ϱ T 𝒪 1` for the isometries
+that, together with their inverses, have entries in a subring $`\mathcal{O}`. This file proves that
+the big cell of the double cosets $`U \backslash G_T / U` is cut out by the leading minors:
 
-* over a field, if `δ_j(γ) ≠ 0` for `j ≤ ϱ`, then `γ = u⁻¹ w_p σ u'` with `u, u' ∈ U` and
-  `σ ∈ H_ϱ`;
-* the factors `p`, `σ`, `u` and `u'` of such a decomposition are unique;
-* integrally, if `𝒪` is a subring stable under the involution such that `J` has entries in `𝒪`,
-  `γ` lies in `K_𝒪(1)` and `δ_1(γ), …, δ_j(γ)` are units of `𝒪` for some `j ≤ ϱ`, then
-  `γ = u⁻¹ w_p σ u'` with `u` and `u'` in `U ∩ K_𝒪(1)`, `σ ∈ H_j ∩ K_𝒪(1)`, `w_p` the Weyl element
-  of the first `j` pairs and `p_a`, `p_a⁻¹ ∈ 𝒪` for `a < j`;
-* if `u⁻¹ w_p σ u' ∈ K_𝒪(1)` with `u, u' ∈ U`, `σ ∈ H_ϱ`, `w_p` the Weyl element of all `ϱ` pairs
-  and every `p_a⁻¹ ∈ 𝒪`, then `u`, `σ` and `u'` lie in `K_𝒪(1)`.
+* over a field, if $`\delta_j(\gamma) \ne 0` for $`j \le \varrho`, then
+  $`\gamma = u^{-1} w_p \sigma u'` with $`u, u' \in U` and $`\sigma \in H_{\varrho}`;
+* the factors $`p`, $`\sigma`, $`u` and $`u'` of such a decomposition are unique;
+* integrally, if $`\mathcal{O}` is a subring stable under the involution such that $`J` has entries
+  in $`\mathcal{O}`, $`\gamma` lies in $`K_{\mathcal{O}}(1)` and
+  $`\delta_1(\gamma), \ldots, \delta_j(\gamma)` are units of $`\mathcal{O}` for some
+  $`j \le \varrho`, then $`\gamma = u^{-1} w_p \sigma u'` with $`u` and $`u'` in
+  $`U \cap K_{\mathcal{O}}(1)`, $`\sigma \in H_j \cap K_{\mathcal{O}}(1)`, $`w_p` the Weyl element
+  of the first $`j` pairs and $`p_a`, $`p_a^{-1} \in \mathcal{O}` for $`a < j`;
+* if $`u^{-1} w_p \sigma u' \in K_{\mathcal{O}}(1)` with $`u, u' \in U`, $`\sigma \in H_{\varrho}`,
+  $`w_p` the Weyl element of all $`\varrho` pairs and every $`p_a^{-1} \in \mathcal{O}`, then $`u`,
+  $`\sigma` and $`u'` lie in $`K_{\mathcal{O}}(1)`.
 
 ## Main results
 
-* `TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul`: existence over a field.
-* `TauCeti.eq_of_inv_mul_splitWeylElement_mul_mul_eq`: uniqueness of the factors.
-* `TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul_of_mem_besselCongruenceSubgroup`: existence
-  with integral factors.
-* `TauCeti.mem_besselCongruenceSubgroup_of_inv_mul_splitWeylElement_mul_mul_mem`: the factors of an
-  integral element of the big cell are integral.
+* {forward}`TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul`: existence over a field.
+* {forward}`TauCeti.eq_of_inv_mul_splitWeylElement_mul_mul_eq`: uniqueness of the factors.
+* {forward}`TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul_of_mem_besselCongruenceSubgroup`:
+  existence with integral factors.
+* {forward}`TauCeti.mem_besselCongruenceSubgroup_of_inv_mul_splitWeylElement_mul_mul_mem`: the
+  factors of an integral element of the big cell are integral.
 
 ## References
 
 The statements and the plan of the proofs follow the Lean project grh-lean
-(https://github.com/lsernau/grh-lean, `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/DiscreteSeries/Bruhat/BigCell.lean` (declarations
-`New.Filling.exists_big_cell_decomp`, `New.Filling.big_cell_factors_unique`,
-`New.Filling.exists_integral_big_cell_decomp`, `New.Filling.big_cell_factors_mem_intGL`,
-`New.Filling.exists_eq_mul_floorWeyl_mul_of_mem_intGL`, `New.Filling.exists_pivot_mul_eq_one`,
-`New.Filling.big_cell_column_eq`).
-For the Bruhat decomposition and the Bessel data of a pair of unitary groups compare
-* V. Platonov and A. Rapinchuk, *Algebraic groups and number theory* (1994), §7.1;
+(https://github.com/lsernau/grh-lean, [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/DiscreteSeries/Bruhat/BigCell.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/DiscreteSeries/Bruhat/BigCell.lean)
+(declarations the source's existence theorem for the big cell decomposition, the source's uniqueness
+theorem for the big cell factors, the source's existence theorem for the integral big cell
+decomposition, the source's integrality theorem for the big cell factors, the source's factorization
+through the floor Weyl element of integral elements, the source's lemma on inverting the pivot, the
+source's lemma on the columns of the big cell). For the Bruhat decomposition and the Bessel data of
+a pair of unitary groups compare
+* V. Platonov and A. Rapinchuk, _Algebraic groups and number theory_ (1994), §7.1;
 * W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical
   L-values, and restriction problems in the representation theory of classical groups*,
   Astérisque 346 (2012).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -67,9 +79,10 @@ section BigCell
 variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R} {𝒪 : Subring R}
 
-/-- Let `𝒪` be a subring stable under `star` such that the split form has entries in `𝒪`, and let
-`s, σ ∈ H_a ∩ K_𝒪(1)` send `e_a` to the same vector. Then `σ = s σ' ν'` with
-`σ' ∈ H_{a+1} ∩ K_𝒪(1)` and `ν' ∈ 𝒩_a ∩ K_𝒪(1)`. -/
+/-- Let {lean}`𝒪` be a subring stable under {name}`star` such that the split form has entries in
+{lean}`𝒪`, and let $`s, \sigma \in H_a \cap K_{\mathcal{O}}(1)` send $`e_a` to the same vector. Then
+$`\sigma = s \sigma' \nu'` with $`\sigma' \in H_{a+1} \cap K_{\mathcal{O}}(1)` and
+$`\nu' \in \mathcal{N}_a \cap K_{\mathcal{O}}(1)`. -/
 private theorem exists_eq_mul_mul_of_mulVec_single_inl_eq (hT : T.IsHermitian)
     (h𝒪 : ∀ x ∈ 𝒪, star x ∈ 𝒪) (hJ𝒪 : splitGram ϱ T ∈ 𝒪.matrix) {a : Fin ϱ}
     {s σ : unitaryGroupOf (splitGram ϱ T)}
@@ -110,11 +123,12 @@ private theorem exists_eq_mul_mul_of_mulVec_single_inl_eq (hT : T.IsHermitian)
   refine ⟨σ', ⟨hσ', hσ'𝒪⟩, ν', ⟨hν', hν'𝒪⟩, ?_⟩
   rw [mul_assoc, ← hgeq, hg_def, mul_inv_cancel_left]
 
-/-- **One step of the elimination.** Let `𝒪` be a subring stable under `star` such that the split
-form has entries in `𝒪`, and let `σ ∈ H_a ∩ K_𝒪(1)` have the pivot `σ_{e*_a, e_a} = p_a`, where
-`p_b` and `p_b⁻¹` lie in `𝒪` for `b ≤ a`. Then `w_p σ = ν w'_p σ' ν'`, where `w_p` and `w'_p` are
-the Weyl elements of the first `a` and `a + 1` pairs, `ν, ν' ∈ 𝒩_a ∩ K_𝒪(1)` and
-`σ' ∈ H_{a+1} ∩ K_𝒪(1)`. -/
+/-- *One step of the elimination.* Let {lean}`𝒪` be a subring stable under {name}`star` such that
+the split form has entries in {lean}`𝒪`, and let $`\sigma \in H_a \cap K_{\mathcal{O}}(1)` have the
+pivot $`\sigma_{e^*_a, e_a} = p_a`, where $`p_b` and $`p_b^{-1}` lie in {lean}`𝒪` for $`b \le a`.
+Then $`w_p \sigma = \nu w'_p \sigma' \nu'`, where $`w_p` and $`w'_p` are the Weyl elements of the
+first {lean}`a` and $`a + 1` pairs, $`\nu, \nu' \in \mathcal{N}_a \cap K_{\mathcal{O}}(1)` and
+$`\sigma' \in H_{a+1} \cap K_{\mathcal{O}}(1)`. -/
 private theorem exists_splitWeylElement_mul_eq (hT : T.IsHermitian)
     (h𝒪 : ∀ x ∈ 𝒪, star x ∈ 𝒪) (hJ𝒪 : splitGram ϱ T ∈ 𝒪.matrix) {a : Fin ϱ} {p : Fin ϱ → Rˣ}
     (hp : ∀ b : Fin ϱ, (b : ℕ) ≤ a → (p b : R) ∈ 𝒪 ∧ (((p b)⁻¹ : Rˣ) : R) ∈ 𝒪)
@@ -162,9 +176,10 @@ private theorem exists_splitWeylElement_mul_eq (hT : T.IsHermitian)
     _ = ν * splitWeylElement (a + 1) p T * σ' * ν' := by
         rw [(commute_splitWeylElement p hνH).eq]; group
 
-/-- Let `u, u' ∈ U`, `σ ∈ H_a ∩ K_𝒪(1)` and `p_b ∈ 𝒪` for `b < a`. If the leading minor
-`δ_{a+1}(u⁻¹ w_p σ u')`, for the Weyl element `w_p` of the first `a` pairs, is a unit of `𝒪`, then
-the pivot `σ_{e*_a, e_a}` is a unit `x` of `R` with `x` and `x⁻¹` in `𝒪`. -/
+/-- Let $`u, u' \in U`, $`\sigma \in H_a \cap K_{\mathcal{O}}(1)` and $`p_b \in \mathcal{O}` for
+$`b < a`. If the leading minor $`\delta_{a+1}(u^{-1} w_p \sigma u')`, for the Weyl element $`w_p` of
+the first {lean}`a` pairs, is a unit of {lean}`𝒪`, then the pivot $`\sigma_{e^*_a, e_a}` is a unit
+$`x` of {lean}`R` with $`x` and $`x^{-1}` in {lean}`𝒪`. -/
 private theorem exists_units_eq_pivot {a : Fin ϱ} {p : Fin ϱ → Rˣ}
     (hp : ∀ b : Fin ϱ, (b : ℕ) < a → (p b : R) ∈ 𝒪) {u u' σ : unitaryGroupOf (splitGram ϱ T)}
     (hu : u ∈ besselU ϱ T) (hu' : u' ∈ besselU ϱ T) (hσ : σ ∈ floorFixingSubgroup ϱ T a)
@@ -195,11 +210,12 @@ private theorem exists_units_eq_pivot {a : Fin ϱ} {p : Fin ϱ → Rˣ}
   rw [Units.inv_eq_of_mul_eq_one_right (hxu ▸ hx1)]
   exact mul_mem (prod_mem fun c _ ↦ hp _ (by simp)) hd
 
-/-- **The big cell, with integral factors.** Let `T` be hermitian, let `𝒪` be a subring stable
-under `star` such that the Gram matrix `J` of the split form has entries in `𝒪`, let
-`γ ∈ K_𝒪(1)`, and let the leading minors `δ_i(γ)`, `i ≤ j ≤ ϱ`, be units of `𝒪`. Then
-`γ = u⁻¹ w_p σ u'` with `u, u' ∈ U ∩ K_𝒪(1)`, `w_p` the Weyl element of the first `j` pairs,
-`p_a, p_a⁻¹ ∈ 𝒪` for `a < j`, and `σ ∈ H_j ∩ K_𝒪(1)`. -/
+/-- *The big cell, with integral factors.* Let {lean}`T` be hermitian, let {lean}`𝒪` be a subring
+stable under {name}`star` such that the Gram matrix {name}`J` of the split form has entries in
+{lean}`𝒪`, let $`\gamma \in K_{\mathcal{O}}(1)`, and let the leading minors $`\delta_i(\gamma)`,
+$`i \le j \le \varrho`, be units of {lean}`𝒪`. Then $`\gamma = u^{-1} w_p \sigma u'` with
+$`u, u' \in U \cap K_{\mathcal{O}}(1)`, $`w_p` the Weyl element of the first {lean}`j` pairs,
+$`p_a, p_a^{-1} \in \mathcal{O}` for $`a < j`, and $`\sigma \in H_j \cap K_{\mathcal{O}}(1)`. -/
 theorem exists_eq_inv_mul_splitWeylElement_mul_mul_of_mem_besselCongruenceSubgroup
     (hT : T.IsHermitian) (h𝒪 : ∀ x ∈ 𝒪, star x ∈ 𝒪) (hJ𝒪 : splitGram ϱ T ∈ 𝒪.matrix)
     {γ : unitaryGroupOf (splitGram ϱ T)} (hγ : γ ∈ besselCongruenceSubgroup ϱ T 𝒪 1) {j : ℕ}
@@ -248,9 +264,10 @@ theorem exists_eq_inv_mul_splitWeylElement_mul_mul_of_mem_besselCongruenceSubgro
     rw [hw, mul_assoc u⁻¹, heq]
     group
 
-/-- Let `σ, σ' ∈ H_ϱ`, `y' ∈ U` and `w_p σ y' = y w_q σ'`, for the Weyl elements `w_p`, `w_q` of all
-`ϱ` pairs. For `i` outside the `e*_c` with `c < b`, the entries at `(i, e_b)` of the two sides give
-`y_{i, e*_b} q_b = p_b` if `i = e*_b`, and `y_{i, e*_b} q_b = 0` otherwise. -/
+/-- Let $`\sigma, \sigma' \in H_{\varrho}`, $`y' \in U` and $`w_p \sigma y' = y w_q \sigma'`, for
+the Weyl elements $`w_p`, $`w_q` of all {lean}`ϱ` pairs. For {lean}`i` outside the $`e^*_c` with
+$`c < b`, the entries at $`(i, e_b)` of the two sides give $`y_{i, e^*_b} q_b = p_b` if
+$`i = e^*_b`, and $`y_{i, e^*_b} q_b = 0` otherwise. -/
 private theorem apply_eStar_mul_eq_of_splitWeylElement_mul_mul_eq {p q : Fin ϱ → Rˣ}
     {σ σ' y y' : unitaryGroupOf (splitGram ϱ T)} (hσ : σ ∈ floorFixingSubgroup ϱ T ϱ)
     (hσ' : σ' ∈ floorFixingSubgroup ϱ T ϱ) (hy' : y' ∈ besselU ϱ T)
@@ -283,9 +300,9 @@ private theorem apply_eStar_mul_eq_of_splitWeylElement_mul_mul_eq {p q : Fin ϱ 
       simp [hi c hc]
   rw [← hR, ← hL, h']
 
-/-- **The factors on the big cell are unique.** If `u⁻¹ w_p σ u' = v⁻¹ w_q σ' v'` with
-`u, u', v, v' ∈ U`, `σ, σ' ∈ H_ϱ` and `w_p`, `w_q` the Weyl elements of all `ϱ` pairs, then `p = q`,
-`σ = σ'`, `u = v` and `u' = v'`. -/
+/-- *The factors on the big cell are unique.* If $`u^{-1} w_p \sigma u' = v^{-1} w_q \sigma' v'`
+with $`u, u', v, v' \in U`, $`\sigma, \sigma' \in H_{\varrho}` and $`w_p`, $`w_q` the Weyl elements
+of all {lean}`ϱ` pairs, then $`p = q`, $`\sigma = \sigma'`, $`u = v` and $`u' = v'`. -/
 theorem eq_of_inv_mul_splitWeylElement_mul_mul_eq {p q : Fin ϱ → Rˣ}
     {u u' v v' σ σ' : unitaryGroupOf (splitGram ϱ T)} (hu : u ∈ besselU ϱ T)
     (hu' : u' ∈ besselU ϱ T) (hv : v ∈ besselU ϱ T) (hv' : v' ∈ besselU ϱ T)
@@ -333,10 +350,12 @@ theorem eq_of_inv_mul_splitWeylElement_mul_mul_eq {p q : Fin ϱ → Rˣ}
   rw [hy'1] at hy'σ
   exact inv_mul_eq_one.1 hy'σ.symm
 
-/-- **The factors of an integral element of the big cell are integral.** Under the hypotheses of
-`TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul_of_mem_besselCongruenceSubgroup` on `𝒪`, if
-`u⁻¹ w_p σ u' ∈ K_𝒪(1)` with `u, u' ∈ U`, `σ ∈ H_ϱ`, `w_p` the Weyl element of all `ϱ` pairs and
-every `p_a⁻¹ ∈ 𝒪`, then `u`, `σ` and `u'` lie in `K_𝒪(1)`. -/
+/-- *The factors of an integral element of the big cell are integral.* Under the hypotheses of
+{name}`TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul_of_mem_besselCongruenceSubgroup` on
+{lean}`𝒪`, if $`u^{-1} w_p \sigma u' \in K_{\mathcal{O}}(1)` with $`u, u' \in U`,
+$`\sigma \in H_{\varrho}`, $`w_p` the Weyl element of all {lean}`ϱ` pairs and every
+$`p_a^{-1} \in \mathcal{O}`, then {lean}`u`, {lean}`σ` and {lean}`u'` lie in $`K_{\mathcal{O}}(1)`.
+-/
 theorem mem_besselCongruenceSubgroup_of_inv_mul_splitWeylElement_mul_mul_mem
     (hT : T.IsHermitian) (h𝒪 : ∀ x ∈ 𝒪, star x ∈ 𝒪) (hJ𝒪 : splitGram ϱ T ∈ 𝒪.matrix)
     {p : Fin ϱ → Rˣ}
@@ -366,9 +385,10 @@ section Field
 variable {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ] {K : Type*} [Field K] [StarRing K]
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) K}
 
-/-- **The big cell over a field.** Let `T` be hermitian over a field `K` with involution. If the
-leading minors `δ_j(γ)`, `j ≤ ϱ`, of `γ ∈ G_T` are nonzero, then `γ = u⁻¹ w_p σ u'` with
-`u, u' ∈ U`, `w_p` the Weyl element of all `ϱ` pairs and `σ ∈ H_ϱ`. -/
+/-- *The big cell over a field.* Let {lean}`T` be hermitian over a field {lean}`K` with involution.
+If the leading minors $`\delta_j(\gamma)`, $`j \le \varrho`, of $`\gamma \in G_T` are nonzero, then
+$`\gamma = u^{-1} w_p \sigma u'` with $`u, u' \in U`, $`w_p` the Weyl element of all {lean}`ϱ` pairs
+and $`\sigma \in H_{\varrho}`. -/
 theorem exists_eq_inv_mul_splitWeylElement_mul_mul (hT : T.IsHermitian)
     {γ : unitaryGroupOf (splitGram ϱ T)}
     (hδ : ∀ i : Fin (ϱ + 2), (i : ℕ) ≤ ϱ →

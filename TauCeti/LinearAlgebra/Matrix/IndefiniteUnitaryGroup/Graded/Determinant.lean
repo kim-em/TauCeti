@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Basic
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.GroupTheory.Perm.Inversion
 
+set_option doc.verso true
+
 /-!
 # Determinant of a graded Hermitian form
 
-Every reversed pair in a string contributes `-1` to its Gram determinant. An odd string also
-has a middle line of norm `-N`. Thus only this line can obstruct unimodularity after changing
+Every reversed pair in a string contributes $`-1` to its Gram determinant. An odd string also
+has a middle line of norm $`-N`. Thus only this line can obstruct unimodularity after changing
 coefficients, for example upon reduction at a prime.
 -/
 
@@ -23,8 +25,8 @@ open Matrix
 
 namespace TauCeti
 
-/-- The determinant of a graded Gram matrix is the product of `-1` over the hyperbolic
-pairs, and of `-N` over its middle line if present. -/
+/-- The determinant of a graded Gram matrix is the product of $`-1` over the hyperbolic
+pairs, and of $`-N` over its middle line if present. -/
 theorem det_gradedGram {X R : Type*} [Fintype X] [DecidableEq X] [CommRing R]
     (s : ℕ) (N : R) : (gradedGram X s N).det = (-1) ^ ((s + 1) / 2) * N ^ (s % 2) := by
   let d (a : Fin s) : R := if a.rev = a then -N else 1

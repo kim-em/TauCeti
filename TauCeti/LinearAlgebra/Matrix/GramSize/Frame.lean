@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 import TauCeti.LinearAlgebra.Matrix.Congruence
 
+set_option doc.verso true
+
 /-!
 # Pairing minors from bounded frame representatives
 
@@ -18,10 +20,12 @@ flag-preserving shear. A leading pairing minor can nevertheless be bounded using
 representatives: upper unitriangular changes of the frames preserve that minor. Using the
 forward matrices on the Gram columns avoids bounding either inverse representative.
 
-The frame estimate follows `New.Floors.Size.leadingMinor_mem_ofSize` in
-`grh/src/New/Spanning/Frames/TwoGauges.lean` of [grh-lean][short-proof].
+The frame estimate follows the source's lemma on leading minors of matrices of a given size in
+[grh/src/New/Spanning/Frames/TwoGauges.lean][TwoGauges] of [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/TwoGauges.lean
+
+[TwoGauges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/TwoGauges.lean
 -/
 
 public section
@@ -33,8 +37,8 @@ namespace TauCeti.GramSize
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A] [StarRing A]
   {J : Matrix ι ι A} (S : GramSize J)
 
-/-- Bound a leading cross-pairing minor from bounded matrices `ξ g` and `η γ⁻¹ g`.
-The actions of `ξ` and `η` on the respective frames must be upper unitriangular.
+/-- Bound a leading cross-pairing minor from bounded matrices $`\xi g` and $`\eta \gamma^{-1} g`.
+The actions of {lean}`ξ` and {lean}`η` on the respective frames must be upper unitriangular.
 The column budgets apply to the Gram columns of the truncated frames. -/
 theorem det_submatrix_castLE_pairing_mem_of_bounded_representatives {n l : ℕ} (hl : l ≤ n)
     (hJi : IsUnit J) (g γ ξ η : unitaryGroupOf J)
@@ -101,10 +105,10 @@ private theorem splitGram_besselFrame_castSucc_col_mem {ϱ : ℕ} {κ : Type*}
     s.mem_vecsOfSize.mpr fun x ↦ by simpa [s.star_mem_iff] using (h x).2⟩
 
 omit S in
-/-- For a split Bessel frame, the leading minor of order `l` of `frameGram T γ` has
-size `9l` when the two representatives have size one and their changes on the truncated
-frame are upper unitriangular. The hyperbolic frame vectors have size-zero Gram columns;
-only the last vector can cost one size step. -/
+/-- For a split Bessel frame, the leading minor of order {lean}`l` of
+$`\operatorname{frameGram}(T, \gamma)` has size $`9l` when the two representatives have size one and
+their changes on the truncated frame are upper unitriangular. The hyperbolic frame vectors have
+size-zero Gram columns; only the last vector can cost one size step. -/
 theorem det_submatrix_frameGram_mem_of_bounded_representatives {ϱ l : ℕ} {κ : Type*}
     [Fintype κ] [DecidableEq κ] {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) A}
     (s : GramSize (splitGram ϱ T)) (hl : l ≤ ϱ + 1) (hT : IsUnit T)

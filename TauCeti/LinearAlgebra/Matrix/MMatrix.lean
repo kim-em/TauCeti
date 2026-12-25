@@ -11,45 +11,48 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.LinearAlgebra.Matrix.Communication
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise nonnegative inverses of Z-matrices
 
-A square matrix over an ordered ring whose off-diagonal entries are nonpositive is a *Z-matrix*;
-an invertible Z-matrix whose inverse is entrywise nonnegative is a *nonsingular M-matrix*. These
-matrices are the subject of the comparison theory of regular splittings `A = M - N`, in which the
-first part `M` is required to have an entrywise nonnegative inverse.
+A square matrix over an ordered ring whose off-diagonal entries are nonpositive is a _Z-matrix_;
+an invertible Z-matrix whose inverse is entrywise nonnegative is a _nonsingular M-matrix_. These
+matrices are the subject of the comparison theory of regular splittings $`A = M - N`, in which the
+first part $`M` is required to have an entrywise nonnegative inverse.
 
 This file proves two elementary facts about them, both read off from the identity
-`A * A⁻¹ = 1` one row at a time.
+$`A \cdot A^{-1} = 1` one row at a time.
 
-* The diagonal entries of a nonsingular M-matrix are positive: in row `i`,
-  `A i i * A⁻¹ i i = 1 - ∑ k ≠ i, A i k * A⁻¹ k i ≥ 1`.
+* The diagonal entries of a nonsingular M-matrix are positive: in row $`i`,
+  $`A_{ii} \cdot (A^{-1})_{ii} = 1 - \sum_{k \ne i} A_{ik} \cdot (A^{-1})_{ki} \ge 1`.
 * A lower triangular Z-matrix with nonnegative diagonal has an entrywise nonnegative inverse.
   When it is invertible its diagonal entries are positive, and forward substitution in the
-  equation `T * T⁻¹ = 1` shows, by induction on the row, that every entry of `T⁻¹` is
-  nonnegative. Otherwise its inverse is Mathlib's junk value `0`.
+  equation $`T \cdot T^{-1} = 1` shows, by induction on the row, that every entry of $`T^{-1}` is
+  nonnegative. Otherwise its inverse is Mathlib's junk value $`0`.
 
-The second fact makes `D + ω • L` the first part of a regular splitting, where `D` and `L` are the
-diagonal and the strictly lower triangular part of a Z-matrix with positive diagonal and
-`0 ≤ ω`; this is the splitting of the successive over-relaxation method.
+The second fact makes $`D + \omega \cdot L` the first part of a regular splitting, where $`D` and
+$`L` are the diagonal and the strictly lower triangular part of a Z-matrix with positive diagonal
+and $`0 \le \omega`; this is the splitting of the successive over-relaxation method.
 
 For Z-matrices with nonnegative row sums and connected off-diagonal pattern, a minimum
 principle gives strict positivity of every entry of the inverse when the matrix is invertible.
 
 ## Main results
 
-* `Matrix.pos_of_mulVec_nonneg_of_mulVec_ne_zero`: the minimum principle.
-* `Matrix.inv_apply_pos_of_isIrreducibleGenerator_neg`: if such a matrix is invertible, then every
-  entry of its inverse is positive.
-* `Matrix.diag_pos_of_inv_nonneg`: an invertible Z-matrix with entrywise nonnegative
+* {forward}`Matrix.pos_of_mulVec_nonneg_of_mulVec_ne_zero`: the minimum principle.
+* {forward}`Matrix.inv_apply_pos_of_isIrreducibleGenerator_neg`: if such a matrix is invertible,
+  then every entry of its inverse is positive.
+* {forward}`Matrix.diag_pos_of_inv_nonneg`: an invertible Z-matrix with entrywise nonnegative
   inverse has positive diagonal entries.
-* `Matrix.IsLowerTriangular.inv_apply_nonneg`: a lower triangular Z-matrix with nonnegative
+* {forward}`Matrix.IsLowerTriangular.inv_apply_nonneg`: a lower triangular Z-matrix with nonnegative
   diagonal has an entrywise nonnegative inverse.
 
 ## References
 
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
   Theorem 1.32, p. 31, for the positivity of the diagonal.
 -/
 
@@ -106,9 +109,9 @@ section Positive
 variable {n S : Type*} [Fintype n] [DecidableEq n] [LinearOrder S]
 
 omit [DecidableEq n] in
-/-- **Minimum principle.** Let `A` have nonpositive off-diagonal entries and nonnegative row sums,
-and suppose that any two indices are joined by a chain of nonzero off-diagonal entries. If `A x` is
-entrywise nonnegative and not zero, then `x` is entrywise positive. -/
+/-- *Minimum principle.* Let {lean}`A` have nonpositive off-diagonal entries and nonnegative row
+sums, and suppose that any two indices are joined by a chain of nonzero off-diagonal entries. If
+{lean}`A *ᵥ x` is entrywise nonnegative and not zero, then {lean}`x` is entrywise positive. -/
 theorem pos_of_mulVec_nonneg_of_mulVec_ne_zero [Ring S] [IsStrictOrderedRing S]
     {A : Matrix n n S} (hoff : ∀ i j, i ≠ j → A i j ≤ 0) (hrow : ∀ i, 0 ≤ ∑ j, A i j)
     (hirr : (-A).IsIrreducibleGenerator) {x : n → S} (hx : ∀ i, 0 ≤ (A *ᵥ x) i)

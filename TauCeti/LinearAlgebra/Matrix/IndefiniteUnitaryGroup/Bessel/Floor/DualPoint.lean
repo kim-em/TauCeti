@@ -7,30 +7,41 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 import TauCeti.Algebra.GroupWithZero.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Affine parametrization of vectors dual to `e_a` on a floor
+# Affine parametrization of vectors dual to $`e_a` on a floor
 
-For a floor `a : Fin ϱ` and a semiring `R`, `TauCeti.dualPoint a (c, v)` sends
-`(c, v) : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R)` to the vector
-`e*_a + v + c e_a` in `SplitIndex ϱ μ → R` (where `v` is extended by zero off floors strictly above
-`a`). Over a star semiring `R`, its pairing with itself under `TauCeti.splitGram ϱ T` is
-`c + star c + h(v, v)` (`TauCeti.star_dualPoint_dotProduct_splitGram_mulVec`).
+For a floor {forward_lean (ns := TauCeti)}`(a : Fin ϱ)` and a semiring $`R`,
+{forward}`TauCeti.dualPoint` applied to $`a` and $`(c, v)` sends a pair $`(c, v)` in
+{forward_lean (ns := TauCeti)}`R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R)` to the vector
+$`e^*_a + v + c\, e_a` in {forward_lean (ns := TauCeti)}`SplitIndex ϱ μ → R` (where $`v` is extended
+by zero off floors strictly above $`a`). Over a star semiring $`R`, its pairing with itself under
+{forward_lean (ns := TauCeti)}`splitGram ϱ T` is $`c + \operatorname{star}(c) + h(v, v)`
+({forward}`TauCeti.star_dualPoint_dotProduct_splitGram_mulVec`).
 
 ## Main definitions and results
 
-* `TauCeti.dualPoint`, `TauCeti.dualPoint_def`, `TauCeti.dualPoint_inl_self`,
-  `TauCeti.dualPoint_eStar_self`, `TauCeti.dualPoint_of_le`, `TauCeti.dualPoint_of_lt`:
-  affine parametrization `(c, v) ↦ e*_a + v + c e_a` and its coordinate evaluations.
-* `TauCeti.star_dualPoint_dotProduct_splitGram_mulVec`: split-form pairing
-  `h(e*_a + v + c e_a, e*_a + v + c e_a) = c + star c + h(v, v)`.
+* {forward}`TauCeti.dualPoint`, {forward}`TauCeti.dualPoint_def`,
+  {forward}`TauCeti.dualPoint_inl_self`, {forward}`TauCeti.dualPoint_eStar_self`,
+  {forward}`TauCeti.dualPoint_of_le`, {forward}`TauCeti.dualPoint_of_lt`: affine parametrization
+  $`(c, v) \mapsto e^*_a + v + c\, e_a` and its coordinate evaluations.
+* {forward}`TauCeti.star_dualPoint_dotProduct_splitGram_mulVec`: split-form pairing
+  $`h(e^*_a + v + c\, e_a, e^*_a + v + c\, e_a) = c + \operatorname{star}(c) + h(v, v)`.
 
 ## Provenance
 
-Adapted from `lsernau/grh-lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean` (`New.Floors.leFibreMeasure_dualVector`),
-generalized to an arbitrary semiring `R` and arbitrary middle block `T` on `SplitIndex ϱ μ`.
+Adapted from [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean][FloorFibre] (the source's dual-vector
+fibre-measure lemma), generalized to an arbitrary semiring $`R` and arbitrary middle block $`T` on
+{forward_lean (ns := TauCeti)}`SplitIndex ϱ μ`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FloorFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean
 -/
 
 public section
@@ -41,34 +52,35 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] {ϱ : ℕ} {μ : Type*} [DecidableEq μ]
 
-/-- Affine parametrization `(c, v) ↦ e*_a + v + c e_a` of vectors in `SplitIndex ϱ μ → R` with
-`e*_a`-coordinate `1`, where `v` is supported on floors strictly above `a`. -/
+/-- Affine parametrization $`(c, v) \mapsto e^*_a + v + c\, e_a` of vectors in
+{lean}`SplitIndex ϱ μ → R` with $`e^*_a`-coordinate $`1`, where $`v` is supported on floors strictly
+above {lean}`a`. -/
 noncomputable def dualPoint (a : Fin ϱ)
     (p : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R)) : SplitIndex ϱ μ → R :=
   Pi.single (.inr (.inr a)) 1 + Function.extend Subtype.val p.2 0 + p.1 • Pi.single (.inl a) 1
 
-/-- Unfolding lemma for `TauCeti.dualPoint`. -/
+/-- Unfolding lemma for {name}`TauCeti.dualPoint`. -/
 theorem dualPoint_def (a : Fin ϱ)
     (p : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R)) :
     dualPoint a p =
       Pi.single (.inr (.inr a)) 1 + Function.extend Subtype.val p.2 0 +
         p.1 • Pi.single (.inl a) 1 := (rfl)
 
-/-- The `e_a`-coordinate of `dualPoint a (c, v)` is `c`. -/
+/-- The $`e_a`-coordinate of {name}`dualPoint` at $`a` and $`(c, v)` is $`c`. -/
 @[simp]
 theorem dualPoint_inl_self (a : Fin ϱ)
     (p : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R)) :
     dualPoint a p (.inl a) = p.1 := by
   simp [dualPoint]
 
-/-- The `e*_a`-coordinate of `dualPoint a (c, v)` is `1`. -/
+/-- The $`e^*_a`-coordinate of {name}`dualPoint` at $`a` and $`(c, v)` is $`1`. -/
 @[simp]
 theorem dualPoint_eStar_self (a : Fin ϱ)
     (p : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R)) :
     dualPoint a p (.inr (.inr a)) = 1 := by
   simp [dualPoint]
 
-/-- On floors strictly above `a`, `dualPoint a (c, v)` agrees with `v`. -/
+/-- On floors strictly above {lean}`a`, {name}`dualPoint` at $`a` and $`(c, v)` agrees with $`v`. -/
 @[simp]
 theorem dualPoint_of_le (a : Fin ϱ)
     (p : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R))
@@ -80,7 +92,7 @@ theorem dualPoint_of_le (a : Fin ϱ)
     Function.extend_val_apply (p := fun j : SplitIndex ϱ μ ↦ a + 1 ≤ splitFloor j) hi,
     Pi.single_eq_of_ne hne1, Pi.single_eq_of_ne hne2]
 
-/-- On floors strictly below `a`, `dualPoint a (c, v)` vanishes. -/
+/-- On floors strictly below {lean}`a`, {name}`dualPoint` at $`a` and $`(c, v)` vanishes. -/
 @[simp]
 theorem dualPoint_of_lt (a : Fin ϱ)
     (p : R × ({i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R))
@@ -93,7 +105,8 @@ theorem dualPoint_of_lt (a : Fin ϱ)
     Function.extend_val_apply' (p := fun j : SplitIndex ϱ μ ↦ a + 1 ≤ splitFloor j) hnot,
     Pi.single_eq_of_ne hne1, Pi.single_eq_of_ne hne2]
 
-/-- The split-form pairing of `e*_a + v + c e_a` with itself is `c + star c + h(v, v)`. -/
+/-- The split-form pairing of $`e^*_a + v + c\, e_a` with itself is
+$`c + \operatorname{star}(c) + h(v, v)`. -/
 theorem star_dualPoint_dotProduct_splitGram_mulVec [StarRing R] [Fintype μ]
     {T : Matrix μ μ R} (a : Fin ϱ)
     (c : R) (v : {i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → R) :

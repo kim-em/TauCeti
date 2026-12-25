@@ -9,20 +9,23 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Cayley
 import TauCeti.LinearAlgebra.Matrix.Triangular.Cayley
 
+set_option doc.verso true
+
 /-!
 # Reduction of the unipotent group of the grades
 
 Reduction of the unipotent group of the grades is surjective along surjective ring maps
-preserving the involution when `2` is a unit and the middle Gram coefficient `N` is a
+preserving the involution when {lean}`2` is a unit and the middle Gram coefficient $`N` is a
 self-adjoint unit. This lets one lift residue-field unipotents before counting the image of the
-integral group (`TauCeti.map_gradedUnipotent`).
+integral group ({name}`TauCeti.map_gradedUnipotent`).
 
-The local lifting problem occurs in `New.Filling.mem_reducedImage_besselU` in
-[lsernau/grh-lean, `New/Spanning/Unfolding/ReducedGroups.lean`][reduced-groups]. Here we use
+The local lifting problem occurs in [New.Filling.mem_reducedImage_besselU][ReducedGroups-295] in
+[lsernau/grh-lean, New/Spanning/Unfolding/ReducedGroups.lean][reduced-groups]. Here we use
 Cayley coordinates instead of a split-place parametrization. The form of the Cayley transform
-is the one in `Matrix.unitaryGroupOf.cayleyEquiv`.
+is the one in {name}`Matrix.unitaryGroupOf.cayleyEquiv`.
 
 [reduced-groups]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean
+[ReducedGroups-295]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean#L295
 -/
 
 public section
@@ -103,8 +106,8 @@ private theorem exists_gradedUnipotent_cayleyCoord {N : R}
   exact hu.symm ▸ hB.cayleyCoord_one_sub_one zero_le_one
 
 /-- In the ambient general linear group, the image of the unipotent group of the grades under a
-surjective ring homomorphism commuting with `star` is the unipotent group of the reduced form,
-provided that the middle Gram coefficient `N` is a self-adjoint unit and `2` is a unit. -/
+surjective ring homomorphism commuting with {name}`star` is the unipotent group of the reduced form,
+provided that the middle Gram coefficient {lean}`N` is a self-adjoint unit and $`2` is a unit. -/
 theorem map_gradedUnipotent {N : R} (hN : IsUnit N) (hN' : star N = N)
     (h2 : IsUnit (2 : R)) {f : R →+* S} (hf : ∀ a, f (star a) = star (f a))
     (hsurj : Function.Surjective f) :

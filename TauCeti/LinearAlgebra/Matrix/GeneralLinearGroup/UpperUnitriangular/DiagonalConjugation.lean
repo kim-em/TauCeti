@@ -12,41 +12,47 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 -- `upperUnitriangularGroup` and `adjacentHom` occur in the statements.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.AdjacentQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation by the diagonal torus on the upper-unitriangular group
 
-Let `R` be a ring and `ι` a finite linearly ordered type. Conjugation by a diagonal invertible
-matrix `t = diag(tᵢ, …)` acts on the `(i, j)` entry of a matrix by `x ↦ tᵢ x tⱼ⁻¹`
-(`TauCeti.diagGL_mul_mul_inv_apply`). So the entries below the diagonal of an
-upper-unitriangular matrix stay zero and its diagonal entries stay one: the diagonal torus
-normalizes the upper-unitriangular group `U_ι(R)` and acts on it by conjugation,
-`TauCeti.UpperUnitriangularGroup.diagGLConj`. On the first superdiagonal, read off by
-`TauCeti.UpperUnitriangularGroup.adjacentHom`, conjugation by `t` sends the `i`-th entry `x`
-to `tᵢ x tᵢ₊₁⁻¹`. When `R` is commutative this is multiplication by the scalar `tᵢ tᵢ₊₁⁻¹`, the
-value at `t` of the simple root `εᵢ - εᵢ₊₁`.
+Let $`R` be a ring and $`\iota` a finite linearly ordered type. Conjugation by a diagonal invertible
+matrix $`t = \operatorname{diag}(t_i, \ldots)` acts on the $`(i, j)` entry of a matrix by
+$`x \mapsto t_i x t_j^{-1}` ({name}`TauCeti.diagGL_mul_mul_inv_apply`). So the entries below the
+diagonal of an upper-unitriangular matrix stay zero and its diagonal entries stay one: the diagonal
+torus normalizes the upper-unitriangular group $`U_{\iota}(R)` and acts on it by conjugation,
+{forward}`TauCeti.UpperUnitriangularGroup.diagGLConj`. On the first superdiagonal, read off by
+{name}`TauCeti.UpperUnitriangularGroup.adjacentHom`, conjugation by $`t` sends the $`i`-th entry
+$`x` to $`t_i x t_{i+1}^{-1}`. When $`R` is commutative this is multiplication by the scalar
+$`t_i t_{i+1}^{-1}`, the value at $`t` of the simple root $`\varepsilon_i - \varepsilon_{i+1}`.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.diagGL_mem_normalizer`: diagonal matrices normalize
-  `U_ι(R)`.
-* `TauCeti.UpperUnitriangularGroup.diagGLConj`: the conjugation action of the diagonal torus.
-* `TauCeti.UpperUnitriangularGroup.coe_diagGLConj_apply_apply`: the entries of `t u t⁻¹`.
-* `TauCeti.UpperUnitriangularGroup.adjacentHom_diagGLConj`: conjugation sends the `i`-th
-  entry `x` of the first superdiagonal to `tᵢ x tᵢ₊₁⁻¹`.
+* {forward}`TauCeti.UpperUnitriangularGroup.diagGL_mem_normalizer`: diagonal matrices normalize
+  $`U_{\iota}(R)`.
+* {forward}`TauCeti.UpperUnitriangularGroup.diagGLConj`: the conjugation action of the diagonal
+  torus.
+* {forward}`TauCeti.UpperUnitriangularGroup.coe_diagGLConj_apply_apply`: the entries of
+  $`t u t^{-1}`.
+* {forward}`TauCeti.UpperUnitriangularGroup.adjacentHom_diagGLConj`: conjugation sends the $`i`-th
+  entry $`x` of the first superdiagonal to $`t_i x t_{i+1}^{-1}`.
 
 ## Implementation notes
 
-`diagGLConj` follows the conjugation action
-`TauCeti.BlockUpperUnitriangularGroup.blockDiagonalConj` of the block-diagonal Levi subgroup on
-the block upper-unitriangular group in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/Block.lean`, which served as
-the template for its construction through `Subgroup.normalizerMonoidHom`.
+{forward (full := TauCeti.UpperUnitriangularGroup.diagGLConj)}`diagGLConj` follows the conjugation
+action
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Block")}`TauCeti.BlockUpperUnitriangularGroup.blockDiagonalConj`
+of the block-diagonal Levi subgroup on the block upper-unitriangular group in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Block`, which
+served as the template for its construction through {name}`Subgroup.normalizerMonoidHom`.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type*, Chapter 5.
-* F. Digne, J. Michel, *Representations of Finite Groups of Lie Type*, Cambridge University Press,
+* R. W. Carter, _Finite Groups of Lie Type_, Chapter 5.
+* F. Digne, J. Michel, _Representations of Finite Groups of Lie Type_, Cambridge University Press,
   1991, §9.1.
 -/
 
@@ -86,14 +92,14 @@ def diagGLConj : (ι → Rˣ) →* MulAut (upperUnitriangularGroup ι R) :=
   (upperUnitriangularGroup ι R).normalizerMonoidHom.comp
     ((GeneralLinearGroup.diagonal (R := R) (n := ι)).codRestrict _ diagGL_mem_normalizer)
 
-/-- The conjugate of `u` by a diagonal matrix `t` is `t u t⁻¹`. -/
+/-- The conjugate of {lean}`u` by a diagonal matrix {lean}`t` is $`t u t^{-1}`. -/
 theorem coe_diagGLConj_apply (t : ι → Rˣ) (u : upperUnitriangularGroup ι R) :
     ((diagGLConj t u : upperUnitriangularGroup ι R) : GL ι R) = GeneralLinearGroup.diagonal t *
         ↑u * (GeneralLinearGroup.diagonal t)⁻¹ := by
   simp [diagGLConj]
 
-/-- Conjugation by `t` acts on the `(i, j)` entry of an upper-unitriangular matrix by
-`x ↦ tᵢ x tⱼ⁻¹`. -/
+/-- Conjugation by {lean}`t` acts on the $`(i, j)` entry of an upper-unitriangular matrix by
+$`x \mapsto t_i x t_j^{-1}`. -/
 @[simp]
 theorem coe_diagGLConj_apply_apply (t : ι → Rˣ) (u : upperUnitriangularGroup ι R) (i j : ι) :
     (((diagGLConj t u : upperUnitriangularGroup ι R) : GL ι R) : Matrix ι ι R) i j =
@@ -101,7 +107,8 @@ theorem coe_diagGLConj_apply_apply (t : ι → Rˣ) (u : upperUnitriangularGroup
         (((t j)⁻¹ : Rˣ) : R) := by
   rw [coe_diagGLConj_apply, diagGL_mul_mul_inv_apply]
 
-/-- Conjugation by `t` sends the `i`-th entry `x` of the first superdiagonal to `tᵢ x tᵢ₊₁⁻¹`. -/
+/-- Conjugation by {lean}`t` sends the {lean}`i`-th entry $`x` of the first superdiagonal to
+$`t_i x t_{i+1}^{-1}`. -/
 theorem adjacentHom_diagGLConj (t : Fin (n + 1) → Rˣ)
     (u : upperUnitriangularGroup (Fin (n + 1)) R) (i : Fin n) :
     (adjacentHom R n (diagGLConj t u)).toAdd i =

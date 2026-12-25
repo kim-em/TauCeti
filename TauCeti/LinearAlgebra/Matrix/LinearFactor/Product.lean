@@ -10,21 +10,26 @@ public import TauCeti.LinearAlgebra.Matrix.Polynomial.RightDivision
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Basic
 import TauCeti.Data.Matrix.Block
 import TauCeti.Algebra.BigOperators.Group.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered products of monic linear matrix factors
 
-For `X : Fin d → Matrix n n R`, `TauCeti.charmatrixProd X` is the ordered product
-`(z I - X 0) ⋯ (z I - X (d - 1))`. We prove basic recursion, determinant, conjugation,
-block-diagonal and diagonal identities, and establish multi-factor
-uniqueness (`TauCeti.eq_of_charmatrixProd_eq`, `TauCeti.eq_of_charmatrixProd_eq_of_isAlgClosed`)
-for prescribed characteristic polynomials in a fixed order, assuming pairwise coprimality
-(or pairwise disjoint roots over an algebraically closed field).
+For $`X \colon \operatorname{Fin}(d) \to \operatorname{Matrix}(n, n, R)`,
+{forward_lean}`TauCeti.charmatrixProd X` is the ordered product
+$`(z I - X 0) \cdots (z I - X (d - 1))`. We prove basic recursion, determinant, conjugation,
+block-diagonal and diagonal identities, and establish multi-factor uniqueness
+({forward}`TauCeti.eq_of_charmatrixProd_eq`,
+{forward}`TauCeti.eq_of_charmatrixProd_eq_of_isAlgClosed`) for prescribed characteristic polynomials
+in a fixed order, assuming pairwise coprimality (or pairwise disjoint roots over an algebraically
+closed field).
 
 ## References
 
-* A. Borodin, *Isomonodromy transformations of linear systems of difference equations*, Ann. of
-  Math. **160** (2004), Lemmas 3.2–3.4 and Proposition 4.8.
+* A. Borodin, _Isomonodromy transformations of linear systems of difference equations_, Ann. of
+  Math. *160* (2004), Lemmas 3.2–3.4 and Proposition 4.8.
 -/
 
 public section
@@ -36,11 +41,12 @@ namespace TauCeti
 section CommRing
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- The ordered product `(z I - X 0) * ⋯ * (z I - X (d - 1))` of monic linear matrix factors. -/
+/-- The ordered product $`(z(I) - X(0)) \cdot \cdots \cdot (z(I) - X(d - 1))` of monic linear matrix
+factors. -/
 noncomputable def charmatrixProd {d : ℕ} (X : Fin d → Matrix n n R) : Matrix n n R[X] :=
   (List.ofFn fun i ↦ (X i).charmatrix).prod
 
-/-- Unfolding lemma for `charmatrixProd`. -/
+/-- Unfolding lemma for {name}`charmatrixProd`. -/
 theorem charmatrixProd_def {d : ℕ} (X : Fin d → Matrix n n R) :
     charmatrixProd X = (List.ofFn fun i ↦ (X i).charmatrix).prod := (rfl)
 
@@ -59,7 +65,7 @@ theorem charmatrixProd_succ_last {d : ℕ} (X : Fin (d + 1) → Matrix n n R) :
   rw [charmatrixProd, List.ofFn_succ', List.prod_concat]
   simp [charmatrixProd]
 
-/-- The determinant of `charmatrixProd X` is the product of the characteristic polynomials. -/
+/-- The determinant of {lean}`charmatrixProd X` is the product of the characteristic polynomials. -/
 @[simp] theorem det_charmatrixProd {d : ℕ} (X : Fin d → Matrix n n R) :
     (charmatrixProd X).det = ∏ i : Fin d, (X i).charpoly := by
   rw [← Matrix.coe_detMonoidHom]
@@ -67,7 +73,7 @@ theorem charmatrixProd_succ_last {d : ℕ} (X : Fin (d + 1) → Matrix n n R) :
   rw [map_list_prod, List.map_ofFn, List.prod_ofFn]
   simp [Matrix.coe_detMonoidHom, Matrix.charpoly]
 
-/-- Simultaneous conjugation by an invertible matrix conjugates `charmatrixProd X`. -/
+/-- Simultaneous conjugation by an invertible matrix conjugates {lean}`charmatrixProd X`. -/
 theorem charmatrixProd_units_conj {d : ℕ} (G : (Matrix n n R)ˣ) (X : Fin d → Matrix n n R) :
     charmatrixProd (fun i ↦ (G : Matrix n n R) * X i * (↑G⁻¹ : Matrix n n R)) =
       (G : Matrix n n R).map C * charmatrixProd X * (↑G⁻¹ : Matrix n n R).map C := by

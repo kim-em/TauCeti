@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.BrualdiLemniscates
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.MulVec.EigenvectorRowNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Varga's minimal Geršgorin set
@@ -17,25 +20,25 @@ For a complex matrix, intersecting the Geršgorin regions of all its positive di
 similarities gives the minimal Geršgorin set. The weighted row sums defining this set make
 sense for entries in any seminormed additive commutative group.
 
-* `Matrix.mem_minimalGersgorinSet_iff` replaces the intersection over all weights by a single
-  spectral radius comparison. A sufficiently large shift in `Matrix.vargaMatrix` makes the matrix
-  nonnegative, so the Collatz–Wielandt formula applies even for reducible matrices.
-* `Matrix.mem_minimalGersgorinSet_iff_exists_nonneg` gives a simultaneous witness for all rows.
-  Unlike the weights in the intersection, this vector may have zero coordinates.
-  Its reverse direction, `Matrix.mem_minimalGersgorinSet_of_norm_sub_diag_mul_le`, is elementary.
-* The set is closed (`Matrix.isClosed_minimalGersgorinSet`), contains the diagonal entries
-  (`Matrix.diag_mem_minimalGersgorinSet`) and lies in the union of the Geršgorin discs
-  (`Matrix.minimalGersgorinSet_subset_iUnion_closedBall`).
-* `Matrix.minimalGersgorinSet_subset_brualdiSet` shows that the minimal Geršgorin set of a weakly
-  irreducible matrix lies in its Brualdi set.
-* `Matrix.spectrum_subset_minimalGersgorinSet` shows that every eigenvalue of a square matrix over
-  a normed field lies in its minimal Geršgorin set.
+* {forward}`Matrix.mem_minimalGersgorinSet_iff` replaces the intersection over all weights by a
+  single spectral radius comparison. A sufficiently large shift in {forward}`Matrix.vargaMatrix`
+  makes the matrix nonnegative, so the Collatz–Wielandt formula applies even for reducible matrices.
+* {forward}`Matrix.mem_minimalGersgorinSet_iff_exists_nonneg` gives a simultaneous witness for all
+  rows. Unlike the weights in the intersection, this vector may have zero coordinates. Its reverse
+  direction, {forward}`Matrix.mem_minimalGersgorinSet_of_norm_sub_diag_mul_le`, is elementary.
+* The set is closed ({forward}`Matrix.isClosed_minimalGersgorinSet`), contains the diagonal entries
+  ({forward}`Matrix.diag_mem_minimalGersgorinSet`) and lies in the union of the Geršgorin discs
+  ({forward}`Matrix.minimalGersgorinSet_subset_iUnion_closedBall`).
+* {forward}`Matrix.minimalGersgorinSet_subset_brualdiSet` shows that the minimal Geršgorin set of a
+  weakly irreducible matrix lies in its Brualdi set.
+* {forward}`Matrix.spectrum_subset_minimalGersgorinSet` shows that every eigenvalue of a square
+  matrix over a normed field lies in its minimal Geršgorin set.
 
 ## References
 
-* R. S. Varga, *Minimal Gerschgorin sets*, Pacific J. Math. 15 (1965), 719–729,
+* R. S. Varga, _Minimal Gerschgorin sets_, Pacific J. Math. 15 (1965), 719–729,
   equation (4) and Theorem 1 (the irreducible case).
-* R. S. Varga, *Geršgorin-type eigenvalue inclusion theorems and their sharpness*,
+* R. S. Varga, _Geršgorin-type eigenvalue inclusion theorems and their sharpness_,
   Electron. Trans. Numer. Anal. 12 (2001), 113–133, Theorem 1, (3.1).
 -/
 
@@ -51,8 +54,8 @@ section SeminormedAddCommGroup
 
 variable [SeminormedAddCommGroup K]
 
-/-- Varga's comparison matrix shifted by `c`. Its diagonal records the distances from `z`
-to the diagonal entries of `A`, subtracted from the shift. -/
+/-- Varga's comparison matrix shifted by {lean}`c`. Its diagonal records the distances from
+{lean}`z` to the diagonal entries of {lean}`A`, subtracted from the shift. -/
 noncomputable def vargaMatrix (A : Matrix n n K) (z : K) (c : ℝ) : Matrix n n ℝ :=
   of fun i j ↦ if i = j then c - ‖z - A i i‖ else ‖A i j‖
 
@@ -131,7 +134,7 @@ theorem minimalGersgorinSet_eq_empty_of_isEmpty [IsEmpty n] (A : Matrix n n K) :
   ext z
   simp [mem_minimalGersgorinSet]
 
-/-- Every diagonal entry of `A` lies in the minimal Geršgorin set of `A`. -/
+/-- Every diagonal entry of {lean}`A` lies in the minimal Geršgorin set of {lean}`A`. -/
 theorem diag_mem_minimalGersgorinSet (A : Matrix n n K) (i : n) :
     A i i ∈ A.minimalGersgorinSet :=
   mem_minimalGersgorinSet.2 fun x hx ↦
@@ -139,8 +142,8 @@ theorem diag_mem_minimalGersgorinSet (A : Matrix n n K) (i : n) :
       rw [sub_self, norm_zero, zero_mul]
       exact sum_nonneg fun j _ ↦ mul_nonneg (norm_nonneg (A i j)) (hx j).le⟩
 
-/-- The minimal Geršgorin set of `A` lies in the union of the Geršgorin discs of `A`, the
-weighted Geršgorin set for the weight with all entries `1`. -/
+/-- The minimal Geršgorin set of {lean}`A` lies in the union of the Geršgorin discs of {lean}`A`,
+the weighted Geršgorin set for the weight with all entries $`1`. -/
 theorem minimalGersgorinSet_subset_iUnion_closedBall (A : Matrix n n K) :
     A.minimalGersgorinSet ⊆ ⋃ i, closedBall (A i i) (∑ j ∈ univ.erase i, ‖A i j‖) := by
   intro z hz
@@ -148,10 +151,11 @@ theorem minimalGersgorinSet_subset_iUnion_closedBall (A : Matrix n n K) :
   simp only [mul_one] at hi
   exact Set.mem_iUnion.2 ⟨i, by rwa [mem_closedBall, dist_eq_norm]⟩
 
-/-- If a nonzero vector `v` with nonnegative entries satisfies
-`‖z - A i i‖ * v i ≤ ∑ j ∈ univ.erase i, ‖A i j‖ * v j` for every `i`, then `z` lies in the
-minimal Geršgorin set of `A`. Unlike `mem_minimalGersgorinSet_iff_exists_nonneg`, this direction
-needs no Perron–Frobenius theory. -/
+/-- If a nonzero vector {lean}`v` with nonnegative entries satisfies
+{lean}`∀ i, ‖z - A i i‖ * v i ≤ ∑ j ∈ univ.erase i, ‖A i j‖ * v j` for every $`i`, then {lean}`z`
+lies in the minimal Geršgorin set of {lean}`A`. Unlike
+{forward}`mem_minimalGersgorinSet_iff_exists_nonneg`, this direction needs no Perron–Frobenius
+theory. -/
 theorem mem_minimalGersgorinSet_of_norm_sub_diag_mul_le {v : n → ℝ} (hv : 0 ≤ v) (hv0 : v ≠ 0)
     (h : ∀ i, ‖z - A i i‖ * v i ≤ ∑ j ∈ univ.erase i, ‖A i j‖ * v j) :
     z ∈ A.minimalGersgorinSet := by
@@ -179,7 +183,7 @@ private theorem le_vargaMatrix_mulVec_iff (A : Matrix n n K) (z : K) (c : ℝ)
   rw [vargaMatrix_mulVec_apply, sub_mul]
   grind
 
-/-- **Varga's Perron-root criterion.** For any shift dominating the diagonal distances,
+/-- *Varga's Perron-root criterion.* For any shift dominating the diagonal distances,
 membership in the minimal Geršgorin set is equivalent to the Perron root of the shifted
 matrix being at least the shift. No irreducibility assumption is needed. -/
 theorem mem_minimalGersgorinSet_iff [Nonempty n] (A : Matrix n n K) (z : K)
@@ -209,8 +213,8 @@ theorem mem_minimalGersgorinSet_iff_exists_nonneg :
     exact ofReal_le_spectralRadius_of_smul_le_mulVec (vargaMatrix_nonneg hk) hv hv₀
       fun i ↦ (le_vargaMatrix_mulVec_iff _ _ _ _ _).mpr (h i)
 
-/-- **Varga's minimal Geršgorin set lies in Brualdi's set**: for every weakly irreducible
-square matrix `A`, the minimal Geršgorin set of `A` lies in its Brualdi set. -/
+/-- *Varga's minimal Geršgorin set lies in Brualdi's set*: for every weakly irreducible
+square matrix {lean}`A`, the minimal Geršgorin set of {lean}`A` lies in its Brualdi set. -/
 theorem minimalGersgorinSet_subset_brualdiSet (hA : A.IsWeaklyIrreducible) :
     A.minimalGersgorinSet ⊆ A.brualdiSet := by
   intro z hz

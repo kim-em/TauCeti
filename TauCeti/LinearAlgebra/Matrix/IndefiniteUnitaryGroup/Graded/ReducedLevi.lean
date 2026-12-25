@@ -8,18 +8,23 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.Group
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 
+set_option doc.verso true
+
 /-!
 # Reduction of the embedded unitary factor of a graded Bessel group
 
-Reducing the embedded factor `diag(a, 1)` retains exactly the reduction of `a` in the
-middle block. Thus its image can be computed in the smaller matrix group, and its order
-is the index of the congruence kernel on the source unitary group. The target ring need
-not carry an involution, and the image comparison does not require surjectivity.
+Reducing the embedded factor $`\operatorname{diag}(a, 1)` retains exactly the reduction of $`a` in
+the middle block. Thus its image can be computed in the smaller matrix group, and its order is the
+index of the congruence kernel on the source unitary group. The target ring need not carry an
+involution, and the image comparison does not require surjectivity.
 
-The application to split residue groups is the calculation of the image of the Bessel Levi
-and the corresponding source level index in `New.Filling.exists_mulEquiv_reducedImage_besselH`
-and `New.Filling.relIndex_sourceLevel` in lsernau/grh-lean,
-`grh/src/New/Spanning/Unfolding/ReducedGroups.lean` (revision `72fead1`).
+The application to split residue groups is the calculation of the image of the Bessel Levi and the
+corresponding source level index in the source's lemma identifying the reduced image of the Bessel
+Levi up to multiplicative isomorphism and the source's lemma computing the relative index of the
+source level in lsernau/grh-lean, [ReducedGroups.lean][ReducedGroups] (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[ReducedGroups]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean
 -/
 
 public noncomputable section
@@ -31,7 +36,7 @@ namespace TauCeti
 variable {X R S : Type*} [Fintype X] [DecidableEq X]
   [CommRing R] [StarRing R] [CommRing S] {s : ℕ} {N : R}
 
-/-- Reduction of the embedded unitary factor is block diagonal with the reduced `X`-block
+/-- Reduction of the embedded unitary factor is block diagonal with the reduced {lean}`X`-block
 and the identity on the string. -/
 @[simp]
 theorem map_gradedInclusion (f : R →+* S) (a : unitaryGroup X R) :
@@ -63,7 +68,7 @@ theorem coe_rangeMapGradedInclusionEquiv (f : R →+* S)
       fromBlocksGL (g.val, 1) := by
   simp [rangeMapGradedInclusionEquiv]
 
-/-- Recover the smaller matrix by reading the `X`-block of the reduced embedded matrix. -/
+/-- Recover the smaller matrix by reading the {lean}`X`-block of the reduced embedded matrix. -/
 @[simp]
 theorem coe_rangeMapGradedInclusionEquiv_symm (f : R →+* S)
     (g : ((GeneralLinearGroup.map f).comp

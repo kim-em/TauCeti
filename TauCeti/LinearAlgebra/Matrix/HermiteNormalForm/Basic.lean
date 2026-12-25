@@ -13,54 +13,62 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite normal form of integer matrices
 
-An `m × k` integer matrix `H` is in (column-style, upper) *Hermite normal form* if there is a
-strictly increasing map `p : Fin k → Fin m`, the *pivot rows*, such that for every column `j`
+An $`m \times k` integer matrix $`H` is in (column-style, upper) _Hermite normal form_ if there is a
+strictly increasing map {forward_lean}`(p : Fin k → Fin m)`, the _pivot rows_, such that for every
+column $`j`
 
-* the pivot `H (p j) j` is positive;
-* every entry of column `j` below the pivot vanishes, so the pivot is the lowest nonzero entry of
+* the pivot $`H(p(j), j)` is positive;
+* every entry of column $`j` below the pivot vanishes, so the pivot is the lowest nonzero entry of
   its column;
-* every entry `H (p j) j'` to the right of the pivot, in a column `j < j'`, is reduced modulo the
-  pivot: `0 ≤ H (p j) j' < H (p j) j`.
+* every entry $`H(p(j), j')` to the right of the pivot, in a column $`j < j'`, is reduced modulo the
+  pivot: $`0 \le H(p(j), j') < H(p(j), j)`.
 
-Columns generate the lattice, as in Mathlib's `Matrix.mulVec` and `Basis.toMatrix` conventions, and
-a matrix in Hermite normal form has no zero column, so `k` is the rank of its column lattice. This
-is the normal form of integer lattices under unimodular column operations, the standard way to
-record and compare sublattices of `ℤ^m` and ideals of number fields in a fixed integral basis.
+Columns generate the lattice, as in Mathlib's {name}`Matrix.mulVec` and
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Basis")}`Module.Basis.toMatrix` conventions, and a
+matrix in Hermite normal form has no zero column, so $`k` is the rank of its column lattice. This is
+the normal form of integer lattices under unimodular column operations, the standard way to record
+and compare sublattices of $`\mathbb{Z}^m` and ideals of number fields in a fixed integral basis.
 This file sets up the predicate and its elementary structure: the pivots are determined by the
 matrix, the columns are independent, and a square matrix in this form is triangular with positive
 determinant.
 
 ## Main definitions
 
-* `Matrix.IsHermitePivotedBy H p`: `H` is in Hermite normal form with pivot rows `p`.
-* `Matrix.IsHermiteNormalForm H`: `H` is in Hermite normal form for some pivot rows.
+* {forward_lean}`Matrix.IsHermitePivotedBy H p`: $`H` is in Hermite normal form with pivot rows
+  $`p`.
+* {forward_lean}`Matrix.IsHermiteNormalForm H`: $`H` is in Hermite normal form for some pivot rows.
 
 ## Main results
 
-* `Matrix.IsHermitePivotedBy.isGreatest`: the pivot row of column `j` is the largest row with a
-  nonzero entry in column `j`; hence `Matrix.IsHermiteNormalForm.pivot_unique`: the pivot rows are
-  determined by `H`.
-* `Matrix.IsHermiteNormalForm.linearIndependent_cols`: the columns of `H` are `ℤ`-linearly
-  independent; hence `Matrix.IsHermiteNormalForm.rank_eq`: `H` has as many columns as its rank.
-* `Matrix.IsHermiteNormalForm.isUpperTriangular`, `Matrix.IsHermiteNormalForm.diag_pos`: a square
-  matrix in Hermite normal form is upper triangular with positive diagonal;
-  `Matrix.IsHermiteNormalForm.det_eq_prod_diag` and `Matrix.IsHermiteNormalForm.det_pos`: so its
-  determinant is the product of the pivots, and is positive.
-* `Matrix.IsHermiteNormalForm.one`: the identity matrix is in Hermite normal form.
-* `Matrix.isHermitePivotedBy_of_succ`, `Matrix.isHermitePivotedBy_cons`: a matrix in Hermite normal
-  form extends to one with an extra top row, and also with an extra first column whose pivot is in
-  the top row.
+* {forward}`Matrix.IsHermitePivotedBy.isGreatest`: the pivot row of column $`j` is the largest row
+  with a nonzero entry in column $`j`; hence {forward}`Matrix.IsHermiteNormalForm.pivot_unique`: the
+  pivot rows are determined by $`H`.
+* {forward}`Matrix.IsHermiteNormalForm.linearIndependent_cols`: the columns of $`H` are
+  $`\mathbb{Z}`-linearly independent; hence {forward}`Matrix.IsHermiteNormalForm.rank_eq`: $`H` has
+  as many columns as its rank.
+* {forward}`Matrix.IsHermiteNormalForm.isUpperTriangular`,
+  {forward}`Matrix.IsHermiteNormalForm.diag_pos`: a square matrix in Hermite normal form is upper
+  triangular with positive diagonal; {forward}`Matrix.IsHermiteNormalForm.det_eq_prod_diag` and
+  {forward}`Matrix.IsHermiteNormalForm.det_pos`: so its determinant is the product of the pivots,
+  and is positive.
+* {forward}`Matrix.IsHermiteNormalForm.one`: the identity matrix is in Hermite normal form.
+* {forward}`Matrix.isHermitePivotedBy_of_succ`, {forward}`Matrix.isHermitePivotedBy_cons`: a matrix
+  in Hermite normal form extends to one with an extra top row, and also with an extra first column
+  whose pivot is in the top row.
 
 ## References
 
-* Daniele Micciancio, *CSE 206A: Lattice Algorithms and Applications*, lecture 1, Definition 7
+* Daniele Micciancio, _CSE 206A: Lattice Algorithms and Applications_, lecture 1, Definition 7
   (the square nonsingular case, with the same orientation).
-* Henri Cohen, *A Course in Computational Algebraic Number Theory*, §2.4.2, and Karim Belabas,
-  *Topics in computational algebraic number theory*, §4.3: the column-style upper convention used
+* Henri Cohen, _A Course in Computational Algebraic Number Theory_, §2.4.2, and Karim Belabas,
+  _Topics in computational algebraic number theory_, §4.3: the column-style upper convention used
   for ideals of number fields.
 -/
 
@@ -70,8 +78,8 @@ namespace Matrix
 
 variable {m k : ℕ} {H : Matrix (Fin m) (Fin k) ℤ} {p p' : Fin k → Fin m}
 
-/-- `H` is in (column-style, upper) Hermite normal form with pivot rows `p`: the pivot rows
-increase strictly, each pivot `H (p j) j` is positive and is the lowest nonzero entry of its
+/-- {lean}`H` is in (column-style, upper) Hermite normal form with pivot rows {lean}`p`: the pivot
+rows increase strictly, each pivot $`H(p(j), j)` is positive and is the lowest nonzero entry of its
 column, and each entry to the right of a pivot in its row is reduced modulo that pivot. -/
 structure IsHermitePivotedBy (H : Matrix (Fin m) (Fin k) ℤ) (p : Fin k → Fin m) : Prop where
   /-- The pivot rows increase strictly from left to right. -/
@@ -86,7 +94,7 @@ structure IsHermitePivotedBy (H : Matrix (Fin m) (Fin k) ℤ) (p : Fin k → Fin
   lt_pivot_of_lt {j j' : Fin k} : j < j' → H (p j) j' < H (p j) j
 
 /-- An integer matrix is in (column-style, upper) Hermite normal form if it is in Hermite normal
-form for some strictly increasing choice of pivot rows, see `Matrix.IsHermitePivotedBy`. -/
+form for some strictly increasing choice of pivot rows, see {name}`Matrix.IsHermitePivotedBy`. -/
 def IsHermiteNormalForm (H : Matrix (Fin m) (Fin k) ℤ) : Prop :=
   ∃ p, H.IsHermitePivotedBy p
 
@@ -114,13 +122,13 @@ theorem isGreatest (h : H.IsHermitePivotedBy p) (j : Fin k) :
 theorem unique (h : H.IsHermitePivotedBy p) (h' : H.IsHermitePivotedBy p') : p = p' :=
   funext fun j ↦ (h.isGreatest j).unique (h'.isGreatest j)
 
-/-- The rows of `H` at its pivots form an upper triangular square matrix, whose diagonal entries
-are the pivots. -/
+/-- The rows of {lean}`H` at its pivots form an upper triangular square matrix, whose diagonal
+entries are the pivots. -/
 theorem isUpperTriangular_submatrix (h : H.IsHermitePivotedBy p) :
     (H.submatrix p id).IsUpperTriangular :=
   fun _ _ hlt ↦ h.eq_zero_of_lt _ (h.strictMono hlt)
 
-/-- The columns of a matrix in Hermite normal form are `ℤ`-linearly independent. -/
+/-- The columns of a matrix in Hermite normal form are $`\mathbb{Z}`-linearly independent. -/
 theorem linearIndependent_cols (h : H.IsHermitePivotedBy p) : LinearIndependent ℤ H.col := by
   refine mulVec_injective_iff.mp <| (injective_iff_map_eq_zero H.mulVecLin).mpr fun v hv ↦ ?_
   have hdet : (H.submatrix p id).det ≠ 0 :=
@@ -150,7 +158,7 @@ theorem pivot_unique (hH : H.IsHermiteNormalForm) : ∃! p, H.IsHermitePivotedBy
   let ⟨p, h⟩ := hH
   ⟨p, h, fun _ h' ↦ h'.unique h⟩
 
-/-- The columns of a matrix in Hermite normal form are `ℤ`-linearly independent. -/
+/-- The columns of a matrix in Hermite normal form are $`\mathbb{Z}`-linearly independent. -/
 theorem linearIndependent_cols (hH : H.IsHermiteNormalForm) : LinearIndependent ℤ H.col :=
   let ⟨_, h⟩ := hH
   h.linearIndependent_cols
@@ -199,8 +207,9 @@ theorem isHermiteNormalForm_of_fin_zero (H : Matrix (Fin m) (Fin 0) ℤ) : H.IsH
 
 /-! ### Adding a top row -/
 
-/-- If deleting the top row of `H` leaves a matrix `H'` in Hermite normal form with pivot rows
-`p`, then `H` is in Hermite normal form with pivot rows `Fin.succ ∘ p`, whatever its top row. -/
+/-- If deleting the top row of {lean}`H` leaves a matrix {lean}`H'` in Hermite normal form with
+pivot rows {lean}`p`, then {lean}`H` is in Hermite normal form with pivot rows {lean}`Fin.succ ∘ p`,
+whatever its top row. -/
 theorem isHermitePivotedBy_of_succ {H' : Matrix (Fin m) (Fin k) ℤ} {p : Fin k → Fin m}
     (h : H'.IsHermitePivotedBy p) {H : Matrix (Fin (m + 1)) (Fin k) ℤ}
     (hH : ∀ (i : Fin m) (j : Fin k), H i.succ j = H' i j) :
@@ -214,10 +223,10 @@ theorem isHermitePivotedBy_of_succ {H' : Matrix (Fin m) (Fin k) ℤ} {p : Fin k 
   nonneg_of_lt hjj' := by simpa [hH] using h.nonneg_of_lt hjj'
   lt_pivot_of_lt hjj' := by simpa [hH] using h.lt_pivot_of_lt hjj'
 
-/-- Let `H` have a positive top left entry `H 0 0`, zeros below it, top row entries reduced modulo
-`H 0 0`, and, after deleting the top row and the first column, a matrix `H'` in Hermite normal
-form with pivot rows `p`. Then `H` is in Hermite normal form, with pivot rows `0` followed by
-`Fin.succ ∘ p`. -/
+/-- Let {lean}`H` have a positive top left entry {lean}`H 0 0`, zeros below it, top row entries
+reduced modulo {lean}`H 0 0`, and, after deleting the top row and the first column, a matrix
+{lean}`H'` in Hermite normal form with pivot rows {lean}`p`. Then {lean}`H` is in Hermite normal
+form, with pivot rows $`0` followed by {lean}`Fin.succ ∘ p`. -/
 theorem isHermitePivotedBy_cons {H' : Matrix (Fin m) (Fin k) ℤ} {p : Fin k → Fin m}
     (h : H'.IsHermitePivotedBy p) {H : Matrix (Fin (m + 1)) (Fin (k + 1)) ℤ}
     (h₀ : 0 < H 0 0) (hcol : ∀ i : Fin m, H i.succ 0 = 0)

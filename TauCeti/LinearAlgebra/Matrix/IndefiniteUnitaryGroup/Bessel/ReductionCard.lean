@@ -9,21 +9,29 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of split Bessel unitriangular groups
 
-We count the ambient block upper unitriangular subgroup for `splitLevel`, over one ring and
-products of rings. Its free entries come from two strict triangular blocks, the rectangle
-between the hyperbolic halves, and the two rectangles adjacent to the middle block. The count
-applies at split places once the Bessel reduction image is identified with these subgroups;
-that identification is not proved here.
+We count the ambient block upper unitriangular subgroup for
+{forward_lean (ns := TauCeti)}`splitLevel`, over one ring and products of rings. Its free entries
+come from two strict triangular blocks, the rectangle between the hyperbolic halves, and the two
+rectangles adjacent to the middle block. The count applies at split places once the Bessel reduction
+image is identified with these subgroups; that identification is not proved here.
 
-The counts correspond to `New.card_freeEntry_level`, `New.Filling.card_freeEntry_besselIndex`,
-and the finite matrix part of `New.Filling.card_reducedImage_besselU` in
-`grh/src/New/Spanning/Unfolding/ReducedGroups.lean` of [lsernau/grh-lean][source].
+The counts correspond to the source's lemma counting the free entries of a level, the source's lemma
+counting the free entries of a Bessel index filling, and the finite matrix part of
+[`New.Filling.card_reducedImage_besselU`][ReducedGroups-342] in
+[grh/src/New/Spanning/Unfolding/ReducedGroups.lean][ReducedGroups] of [lsernau/grh-lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+
+[ReducedGroups]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean
+
+[ReducedGroups-342]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean#L342
 -/
 
 public section
@@ -33,7 +41,7 @@ open Finset
 namespace TauCeti
 
 /-- The number of entries strictly above the block diagonal for the split levels with a
-middle block indexed by `μ` and `r` hyperbolic pairs. -/
+middle block indexed by {lean}`μ` and {lean}`r` hyperbolic pairs. -/
 theorem natCard_subtype_splitLevel_lt (r : ℕ) (μ : Type*) [Finite μ] :
     Nat.card {p : SplitIndex r μ × SplitIndex r μ // splitLevel p.1 < splitLevel p.2} =
       r * (2 * Nat.card μ + 2 * r - 1) := by
@@ -69,9 +77,9 @@ theorem natCard_subtype_splitLevel_lt (r : ℕ) (μ : Type*) [Finite μ] :
     _ = r * (r + (2 * Fintype.card μ + r) - 1) := Nat.two_mul_choose_two_add_mul _ _
     _ = _ := by congr 1; omega
 
-/-- The `Nat.card` of the block upper unitriangular subgroup over `R` in the split Bessel
-basis, whose middle block is indexed by `κ ⊕ Unit`. In particular, for a finite residue
-field `R`, this gives the order of the subgroup. -/
+/-- The {name}`Nat.card` of the block upper unitriangular subgroup over {lean}`R` in the split
+Bessel basis, whose middle block is indexed by {lean}`κ ⊕ Unit`. In particular, for a finite residue
+field {lean}`R`, this gives the order of the subgroup. -/
 theorem natCard_unitriangularSubgroup_bessel (r : ℕ) (κ R : Type*) [Fintype κ] [DecidableEq κ]
     [CommRing R] :
     Nat.card (unitriangularSubgroup (splitLevel (ϱ := r) (μ := κ ⊕ Unit)) R) =
@@ -81,8 +89,8 @@ theorem natCard_unitriangularSubgroup_bessel (r : ℕ) (κ R : Type*) [Fintype �
   congr 2
   omega
 
-/-- The `Nat.card` of the product of the split Bessel block upper unitriangular subgroups
-over the rings `R i`. For residue fields at split places, this gives the order of the product. -/
+/-- The {name}`Nat.card` of the product of the split Bessel block upper unitriangular subgroups
+over the rings $`R(i)`. For residue fields at split places, this gives the order of the product. -/
 theorem natCard_pi_unitriangularSubgroup_bessel {w : Type*} [Fintype w] (R : w → Type*)
     [∀ i, CommRing (R i)] (r : ℕ) (κ : Type*) [Fintype κ] [DecidableEq κ] :
     Nat.card (∀ i, unitriangularSubgroup (splitLevel (ϱ := r) (μ := κ ⊕ Unit)) (R i)) =

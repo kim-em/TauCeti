@@ -6,34 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.SplitWeyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl element of one floor of the split unitary group
 
-On the basis `e₀, …, e_{ϱ-1}, (middle), e*₀, …, e*_{ϱ-1}` of the split form
-`TauCeti.splitGram ϱ T`, the Weyl element `w_a(c)` of the floor `a < ϱ` with parameter a unit `c`
-exchanges `e_a` and `e*_a` up to units and fixes the other basis vectors. It is the quotient
-`w_p⁻¹ w'_p` of the Weyl elements (`TauCeti.splitWeylElement`) of the first `a` and `a + 1` pairs,
-and it lies in the fixer `H_a` (`TauCeti.floorFixingSubgroup`) of the floors below `a`.
+On the basis $`e_0, \ldots, e_{\varrho-1}, (\text{middle}), e^*_0, \ldots, e^*_{\varrho-1}` of the
+split form {forward_lean}`TauCeti.splitGram ϱ T`, the Weyl element $`w_a(c)` of the floor
+$`a < \varrho` with parameter a unit $`c` exchanges $`e_a` and $`e^*_a` up to units and fixes the
+other basis vectors.
+It is the quotient $`w_p^{-1} w'_p` of the Weyl elements ({name}`TauCeti.splitWeylElement`) of the
+first $`a` and $`a + 1` pairs, and it lies in the fixer $`H_a` ({name}`TauCeti.floorFixingSubgroup`)
+of the floors below $`a`.
 
 ## Main definitions
 
-* `TauCeti.floorWeylElement T a c`: the Weyl element `w_a(c)` of the floor `a`.
+* {forward}`TauCeti.floorWeylElement` applied to $`T`, $`a` and $`c`: the Weyl element $`w_a(c)` of
+  the floor $`a`.
 
 ## Main results
 
-* `TauCeti.floorWeylElement_mulVec_single_inl`, `TauCeti.floorWeylElement_mulVec_single_eStar`,
-  `TauCeti.floorWeylElement_mulVec_single_of_ne`: `w_a(c)` sends `e_a ↦ c e*_a` and
-  `e*_a ↦ (star c)⁻¹ e_a`, and fixes the other basis vectors.
-* `TauCeti.floorWeylElement_mem_floorFixingSubgroup`: `w_a(c) ∈ H_a`.
-* `TauCeti.floorWeylElement_inv`: `w_a(c)⁻¹ = w_a(star c)`.
+* {forward}`TauCeti.floorWeylElement_mulVec_single_inl`,
+  {forward}`TauCeti.floorWeylElement_mulVec_single_eStar`,
+  {forward}`TauCeti.floorWeylElement_mulVec_single_of_ne`: $`w_a(c)` sends $`e_a \mapsto c\, e^*_a`
+  and $`e^*_a \mapsto (\operatorname{star}(c))^{-1} e_a`, and fixes the other basis vectors.
+* {forward}`TauCeti.floorWeylElement_mem_floorFixingSubgroup`: $`w_a(c) \in H_a`.
+* {forward}`TauCeti.floorWeylElement_inv`: $`w_a(c)^{-1} = w_a(\operatorname{star}(c))`.
 
 ## References
 
 The Weyl element of one floor follows the Lean project grh-lean
-(https://github.com/lsernau/grh-lean, `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), declaration `New.Floors.FloorGroups.floorWeyl` in
-`src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean`.
+(https://github.com/lsernau/grh-lean, [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), declaration New.Floors.FloorGroups.floorWeyl in
+[src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -46,27 +55,28 @@ variable {R : Type*} [CommRing R] [StarRing R] {ϱ : ℕ} {κ : Type*} [Fintype 
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) R}
 
 variable (T) in
-/-- The **Weyl element of the floor `a`** with parameter `c`, `w_a(c)`: the isometry with
-`e_a ↦ c e*_a` and `e*_a ↦ (star c)⁻¹ e_a`, fixing the other basis vectors. It is the quotient
-`w_p⁻¹ w'_p` of the Weyl elements of the first `a` and `a + 1` pairs for any parameters `p` with
-`p_a = c`; here `p` is the constant family `c`. -/
+/-- The *Weyl element of the floor {lean}`a`* with parameter {lean}`c`, $`w_a(c)`: the isometry with
+$`e_a \mapsto c\, e^*_a` and $`e^*_a \mapsto (\operatorname{star}(c))^{-1} e_a`, fixing the other
+basis vectors. It is the quotient $`w_p^{-1} w'_p` of the Weyl elements of the first {lean}`a` and
+$`a + 1` pairs for any parameters $`p` with $`p_a = c`; here $`p` is the constant family {lean}`c`.
+-/
 def floorWeylElement (a : Fin ϱ) (c : Rˣ) : unitaryGroupOf (splitGram ϱ T) :=
   (splitWeylElement a (fun _ : Fin ϱ ↦ c) T)⁻¹ * splitWeylElement ((a : ℕ) + 1) (fun _ ↦ c) T
 
-/-- The Weyl element `w_a(c)` sends `e_a` to `c e*_a`. -/
+/-- The Weyl element $`w_a(c)` sends $`e_a` to $`c\, e^*_a`. -/
 theorem floorWeylElement_mulVec_single_inl (a : Fin ϱ) (c : Rˣ) :
     ((floorWeylElement T a c : GL (BesselIndex ϱ κ) R) :
         Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) *ᵥ Pi.single (.inl a) 1 =
       (c : R) • Pi.single (.inr (.inr a)) 1 :=
   inv_splitWeylElement_mul_splitWeylElement_succ_mulVec_single_inl _ a
 
-/-- The Weyl element `w_a(c)` fixes the floors below `a`. -/
+/-- The Weyl element $`w_a(c)` fixes the floors below {lean}`a`. -/
 @[simp high]
 theorem floorWeylElement_mem_floorFixingSubgroup (a : Fin ϱ) (c : Rˣ) :
     floorWeylElement T a c ∈ floorFixingSubgroup ϱ T a :=
   inv_splitWeylElement_mul_splitWeylElement_succ_mem_floorFixingSubgroup _ a
 
-/-- The Weyl element `w_a(c)` sends `e*_a` to `(star c)⁻¹ e_a`. -/
+/-- The Weyl element $`w_a(c)` sends $`e^*_a` to $`(\operatorname{star}(c))^{-1} e_a`. -/
 theorem floorWeylElement_mulVec_single_eStar (a : Fin ϱ) (c : Rˣ) :
     ((floorWeylElement T a c : GL (BesselIndex ϱ κ) R) :
         Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) R) *ᵥ Pi.single (.inr (.inr a)) 1 =
@@ -89,7 +99,7 @@ theorem floorWeylElement_mulVec_single_eStar (a : Fin ϱ) (c : Rˣ) :
     · rw [zero_mul]
     · rw [zero_mul]
 
-/-- The Weyl element `w_a(c)` fixes the basis vectors other than `e_a` and `e*_a`. -/
+/-- The Weyl element $`w_a(c)` fixes the basis vectors other than $`e_a` and $`e^*_a`. -/
 theorem floorWeylElement_mulVec_single_of_ne (a : Fin ϱ) (c : Rˣ) {k : BesselIndex ϱ κ}
     (hk : k ≠ .inl a) (hk' : k ≠ .inr (.inr a)) :
     ((floorWeylElement T a c : GL (BesselIndex ϱ κ) R) :
@@ -116,7 +126,7 @@ theorem floorWeylElement_mulVec_single_of_ne (a : Fin ϱ) (c : Rˣ) {k : BesselI
       splitWeylMatrix_apply_eStar_of_not_lt _ _ (by omega)]
     simp [Matrix.one_apply, Pi.single_apply]
 
-/-- The inverse of the Weyl element `w_a(c)` is `w_a(star c)`. -/
+/-- The inverse of the Weyl element $`w_a(c)` is $`w_a(\operatorname{star}(c))`. -/
 @[simp]
 theorem floorWeylElement_inv (a : Fin ϱ) (c : Rˣ) :
     (floorWeylElement T a c)⁻¹ = floorWeylElement T a (star c) := by

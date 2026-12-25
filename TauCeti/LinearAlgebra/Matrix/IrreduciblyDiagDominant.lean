@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.LinearAlgebra.Matrix.MMatrix
 import TauCeti.LinearAlgebra.Matrix.MulVec.EigenvectorRowNorm
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible diagonal dominance
@@ -23,39 +26,39 @@ The strict row need not be a row where a kernel vector attains its maximum norm:
 irreducibility propagates that maximum along the nonzero entries to every row.
 This criterion applies when strict diagonal dominance holds only at a boundary row.
 
-The diagonal entries of such a matrix `A` are nonzero. Given `r > 0`, the property passes to any
-matrix whose diagonal entries are at least `r` times, and whose off-diagonal entries at most `r`
-times, those of `A` in norm, with the same off-diagonal zero pattern. This is how it is used for
-the matrices `λ D + L + U` and `λ (D + L) + U` with `‖λ‖ ≥ 1`, taking `r = ‖λ‖`, that govern the
-eigenvalues of the Jacobi and Gauss–Seidel matrices.
+The diagonal entries of such a matrix $`A` are nonzero. Given $`r > 0`, the property passes to any
+matrix whose diagonal entries are at least $`r` times, and whose off-diagonal entries at most $`r`
+times, those of $`A` in norm, with the same off-diagonal zero pattern. This is how it is used for
+the matrices $`\lambda D + L + U` and $`\lambda (D + L) + U` with $`\|\lambda\| \ge 1`, taking
+$`r = \|\lambda\|`, that govern the eigenvalues of the Jacobi and Gauss–Seidel matrices.
 
 If moreover the matrix is real, with nonnegative diagonal and nonpositive off-diagonal entries,
 then it is a nonsingular M-matrix and all entries of its inverse are positive. This follows from a
 minimum principle over any linearly ordered ring: for a matrix with nonpositive off-diagonal entries
-and nonnegative row sums whose off-diagonal entries connect all indices, a vector `x` with `A x`
+and nonnegative row sums whose off-diagonal entries connect all indices, a vector $`x` with $`A x`
 entrywise nonnegative and not zero is entrywise positive.
 
 ## Main results
 
-* `Matrix.det_ne_zero_of_isIrreduciblyDiagDominant`: Taussky's theorem.
-* `Matrix.IsIrreduciblyDiagDominant.diag_ne_zero`: the diagonal entries are nonzero.
-* `Matrix.IsIrreduciblyDiagDominant.of_norm_le`: irreducible diagonal dominance passes to a
-  matrix with a diagonal at least `r` times larger and off-diagonal entries at most `r` times
+* {forward}`Matrix.det_ne_zero_of_isIrreduciblyDiagDominant`: Taussky's theorem.
+* {forward}`Matrix.IsIrreduciblyDiagDominant.diag_ne_zero`: the diagonal entries are nonzero.
+* {forward}`Matrix.IsIrreduciblyDiagDominant.of_norm_le`: irreducible diagonal dominance passes to a
+  matrix with a diagonal at least $`r` times larger and off-diagonal entries at most $`r` times
   larger, with the same off-diagonal zero pattern.
-* `Matrix.norm_apply_self_eq_sum_norm_add_sum`: in a real row with nonnegative diagonal and
+* {forward}`Matrix.norm_apply_self_eq_sum_norm_add_sum`: in a real row with nonnegative diagonal and
   nonpositive off-diagonal entries, the diagonal entry is the sum of the off-diagonal norms plus
   the row sum.
-* `Matrix.isUnit_and_inv_pos_of_isIrreduciblyDiagDominant`: an irreducibly diagonally dominant
-  real matrix with nonnegative diagonal and nonpositive off-diagonal entries is invertible, and
-  every entry of its inverse is positive.
+* {forward}`Matrix.isUnit_and_inv_pos_of_isIrreduciblyDiagDominant`: an irreducibly diagonally
+  dominant real matrix with nonnegative diagonal and nonpositive off-diagonal entries is invertible,
+  and every entry of its inverse is positive.
 
 ## References
 
-* W. Auzinger and J. M. Melenk, *Iterative Solution of Large Linear Systems*,
+* W. Auzinger and J. M. Melenk, _Iterative Solution of Large Linear Systems_,
   lecture notes, TU Wien (2023), Definition 5.4 and Theorem 5.4.
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM (2003),
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM (2003),
   Corollary 4.8 (the transposed, column-dominant version).
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed.,
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed.,
   Applied Mathematical Sciences 95, Springer (2016), Theorem C.48(b), p. 447, and Corollary C.52,
   p. 449, for the positive inverse.
 -/
@@ -108,7 +111,7 @@ private lemma IsIrreduciblyDiagDominant.norm_eq_of_entry_ne_zero
   exact (mul_left_cancel₀ (norm_ne_zero_iff.mpr hij)
     ((sum_eq_sum_iff_of_le hle).mp heq j (mem_erase.mpr ⟨hji, mem_univ j⟩)))
 
-/-- **Taussky's theorem.** An irreducibly diagonally dominant matrix over a normed field has
+/-- *Taussky's theorem.* An irreducibly diagonally dominant matrix over a normed field has
 nonzero determinant. Weak dominance in all rows and strict dominance in just one row suffice. -/
 theorem det_ne_zero_of_isIrreduciblyDiagDominant (hA : A.IsIrreduciblyDiagDominant) :
     A.det ≠ 0 := by
@@ -150,9 +153,10 @@ theorem IsIrreduciblyDiagDominant.diag_ne_zero (hA : A.IsIrreduciblyDiagDominant
   · exact norm_pos_iff.mp (hk.trans_le ((single_le_sum (fun j _ ↦ norm_nonneg (A i j))
       (mem_erase.mpr ⟨hki, mem_univ k⟩)).trans (hA.row_le i)))
 
-/-- Irreducible diagonal dominance passes from `A` to a matrix `B` whose diagonal entries are at
-least `r` times those of `A` in norm and whose off-diagonal entries are at most `r` times those of
-`A` in norm and vanish only where those of `A` do, for some `r > 0`. -/
+/-- Irreducible diagonal dominance passes from {lean}`A` to a matrix {lean}`B` whose diagonal
+entries are at least {lean}`r` times those of {lean}`A` in norm and whose off-diagonal entries are
+at most {lean}`r` times those of {lean}`A` in norm and vanish only where those of {lean}`A` do, for
+some $`r > 0`. -/
 theorem IsIrreduciblyDiagDominant.of_norm_le {B : Matrix n n K}
     (hA : A.IsIrreduciblyDiagDominant) {r : ℝ} (hr : 0 < r)
     (hdiag : ∀ i, r * ‖A i i‖ ≤ ‖B i i‖) (hoff : ∀ i j, i ≠ j → ‖B i j‖ ≤ r * ‖A i j‖)

@@ -7,11 +7,14 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 public import TauCeti.Data.Finsupp.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker products for finitely supported Laurent families
 
-`Finsupp.laurentKronecker` convolves the coefficients of two Laurent families of matrices.
+{forward}`Finsupp.laurentKronecker` convolves the coefficients of two Laurent families of matrices.
 -/
 
 public noncomputable section
@@ -38,7 +41,7 @@ theorem laurentKronecker_def {m' n' : Type*} [NonUnitalNonAssocSemiring R]
       F.sum fun i A ↦ G.sum fun j B ↦ single (i + j) (A ⊗ₖ B) := by
   simp only [laurentKronecker, laurentConv_def, Matrix.kroneckerAddMonoidHom_apply]
 
-/-- Formula for the degree-`k` matrix coefficient of the Laurent Kronecker product. -/
+/-- Formula for the degree-{lean}`k` matrix coefficient of the Laurent Kronecker product. -/
 theorem laurentKronecker_apply {m' n' : Type*} [NonUnitalNonAssocSemiring R]
     (F : ℤ →₀ Matrix m n R) (G : ℤ →₀ Matrix m' n' R) (k : ℤ) :
     F.laurentKronecker G k = ∑ i ∈ F.support, F i ⊗ₖ G (k - i) := by
@@ -52,13 +55,13 @@ theorem laurentKronecker_apply {m' n' : Type*} [NonUnitalNonAssocSemiring R]
   simpa only [laurentKronecker, Matrix.kroneckerAddMonoidHom_apply] using
     laurentConv_single_single Matrix.kroneckerAddMonoidHom i j A B
 
-/-- Laurent Kronecker product with `0` on the left vanishes. -/
+/-- Laurent Kronecker product with $`0` on the left vanishes. -/
 @[simp] theorem zero_laurentKronecker {m' n' : Type*} [NonUnitalNonAssocSemiring R]
     (G : ℤ →₀ Matrix m' n' R) :
     (0 : ℤ →₀ Matrix m n R).laurentKronecker G = 0 :=
   zero_laurentConv _ G
 
-/-- Laurent Kronecker product with `0` on the right vanishes. -/
+/-- Laurent Kronecker product with $`0` on the right vanishes. -/
 @[simp] theorem laurentKronecker_zero {m' n' : Type*} [NonUnitalNonAssocSemiring R]
     (F : ℤ →₀ Matrix m n R) :
     F.laurentKronecker (0 : ℤ →₀ Matrix m' n' R) = 0 :=

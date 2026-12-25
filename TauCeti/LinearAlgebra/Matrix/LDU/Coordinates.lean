@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Matrix.LDU
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular coordinates for block LDU factorization
@@ -18,25 +21,26 @@ are regular functions on this principal open, not merely factorizations chosen s
 over each field. They specialize to the unique block LDU factors over every commutative ring,
 including rings with nilpotents.
 
-`Matrix.BlockLDU` bundles a factorization with invertible middle factor. Its uniqueness makes
-it a subsingleton, and `Matrix.BlockLDU.map` changes coefficients. The universal factorization
-`Matrix.BlockLDU.universal` lives over `Matrix.BlockLDU.CoordinateRing`; its evaluation equations
-identify all three factors after any specialization. The denominator theorem
-`Matrix.BlockLDU.exists_polynomial_coordinate` expresses every element of this ring as a
-polynomial with a power of the leading-minor product as denominator.
+{forward}`Matrix.BlockLDU` bundles a factorization with invertible middle factor. Its uniqueness
+makes it a subsingleton, and {forward}`Matrix.BlockLDU.map` changes coefficients. The universal
+factorization {forward}`Matrix.BlockLDU.universal` lives over
+{forward}`Matrix.BlockLDU.CoordinateRing`; its evaluation equations identify all three factors after
+any specialization. The denominator theorem {forward}`Matrix.BlockLDU.exists_polynomial_coordinate`
+expresses every element of this ring as a polynomial with a power of the leading-minor product as
+denominator.
 
 For an integral representation with an ordered weight basis, these are the ambient matrix
 coordinates used to construct the inverse of big-cell multiplication. Identifying these
 matrix factors with the root-subgroup and torus factors is a separate assertion.
 
-The matrix existence and uniqueness inputs are `Matrix.exists_blockLDU_iff` and
-`Matrix.eq_of_blockLDU_eq`. No formula obtained by division in a field is used.
+The matrix existence and uniqueness inputs are {name}`Matrix.exists_blockLDU_iff` and
+{name}`Matrix.eq_of_blockLDU_eq`. No formula obtained by division in a field is used.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, §3.5.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, §3.5.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -48,7 +52,7 @@ open OrderDual
 variable {m α R S : Type*} [Fintype m] [DecidableEq m] [LinearOrder α]
   [CommRing R] [CommRing S]
 
-/-- The product of the leading block minors for the ranking `b`. Repeated blocks may occur;
+/-- The product of the leading block minors for the ranking {lean}`b`. Repeated blocks may occur;
 inverting this product still inverts precisely all the leading block minors. -/
 noncomputable def leadingBlockMinorProduct (b : m → α) (M : Matrix m m R) : R :=
   ∏ i, (M.toBlock (fun j => b j ≤ b i) (fun j => b j ≤ b i)).det
@@ -216,7 +220,7 @@ theorem universalMatrix_map_eval (F : BlockLDU b M) :
   ext i j
   simp
 
-/-- Evaluation is the unique ring homomorphism specializing the universal matrix to `M`. -/
+/-- Evaluation is the unique ring homomorphism specializing the universal matrix to {lean}`M`. -/
 theorem eval_unique (F : BlockLDU b M) (g : CoordinateRing b →+* R)
     (hg : (universalMatrix b).map g = M) : g = F.eval := by
   apply IsLocalization.ringHom_ext

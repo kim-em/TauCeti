@@ -8,32 +8,37 @@ module
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.Eigenpair
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.KleenePlus
 public import TauCeti.LinearAlgebra.Matrix.MaxPlus.MaximumCycleMean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum cycle mean as the greatest max-plus eigenvalue
 
-For a square max-plus matrix `A` over a finite index type, every eigenvalue is a cycle mean
-(`Matrix.mem_cycleMeans_of_isEigenpair`). This file proves the converse statement for the
-maximum: when the cycle means have a greatest element `μ`, it is an eigenvalue, hence the greatest
-eigenvalue of `A`. No irreducibility is needed. The eigenvector is a column of the Kleene plus of
-the normalized matrix `B`, obtained by subtracting `μ` from every finite entry: `B` has no closed
-walk of positive weight, and its Kleene plus has diagonal entry `0` on a cycle of maximum mean.
+For a square max-plus matrix $`A` over a finite index type, every eigenvalue is a cycle mean
+({name}`Matrix.mem_cycleMeans_of_isEigenpair`). This file proves the converse statement for the
+maximum: when the cycle means have a greatest element $`\mu`, it is an eigenvalue, hence the
+greatest eigenvalue of $`A`. No irreducibility is needed. The eigenvector is a column of the Kleene
+plus of the normalized matrix $`B`, obtained by subtracting $`\mu` from every finite entry: $`B` has
+no closed walk of positive weight, and its Kleene plus has diagonal entry $`0` on a cycle of maximum
+mean.
 
-When the pattern of finite entries of `A` is irreducible, every eigenvector has all coordinates
+When the pattern of finite entries of $`A` is irreducible, every eigenvector has all coordinates
 finite, so summing the eigenvector inequalities around any closed walk bounds its mean by the
 eigenvalue. Hence an irreducible matrix on a nonempty index type has exactly one eigenvalue, its
 maximum cycle mean.
 
 ## Main results
 
-* `Matrix.isEigenpair_kleenePlus_col_of_apply_self_eq_zero`: without closed walks of positive
-  weight, a column of the Kleene plus with diagonal entry `0` is an eigenvector for `0`.
-* `Matrix.isGreatest_eigenvalues_of_isGreatest_cycleMeans`: the maximum cycle mean is the
+* {forward}`Matrix.isEigenpair_kleenePlus_col_of_apply_self_eq_zero`: without closed walks of
+  positive weight, a column of the Kleene plus with diagonal entry $`0` is an eigenvector for $`0`.
+* {forward}`Matrix.isGreatest_eigenvalues_of_isGreatest_cycleMeans`: the maximum cycle mean is the
   greatest eigenvalue.
-* `Matrix.IsEigenpair.isGreatest_cycleMeans`: an eigenvalue with an eigenvector whose
+* {forward}`Matrix.IsEigenpair.isGreatest_cycleMeans`: an eigenvalue with an eigenvector whose
   coordinates are all finite is the maximum cycle mean.
-* `Matrix.eigenvalue_eq_maxCycleMean`: a matrix with irreducible pattern on a nonempty index type
-  has a maximum cycle mean, which is its only eigenvalue, and all its eigenvectors are finite.
+* {forward}`Matrix.eigenvalue_eq_maxCycleMean`: a matrix with irreducible pattern on a nonempty
+  index type has a maximum cycle mean, which is its only eigenvalue, and all its eigenvectors are
+  finite.
 
 ## References
 
@@ -55,7 +60,7 @@ section KleenePlus
 variable [DecidableEq n] [AddCommMonoid R] [LinearOrder R] [IsOrderedAddMonoid R]
 
 /-- If no closed walk has positive weight, a column of the Kleene plus whose diagonal entry is
-`0` is an eigenvector for the eigenvalue `0`. -/
+$`0` is an eigenvector for the eigenvalue $`0`. -/
 theorem isEigenpair_kleenePlus_col_of_apply_self_eq_zero (A : Matrix n n (WithBot R))
     (hA : ∀ k i, mpPow A (k + 1) i i ≤ 0) {i : n} (hi : kleenePlus A i i = 0) :
     A.IsEigenpair 0 fun l ↦ kleenePlus A l i where
@@ -69,8 +74,8 @@ theorem isEigenpair_kleenePlus_col_of_apply_self_eq_zero (A : Matrix n n (WithBo
     rw [hcol, WithBot.coe_zero, zero_add, ← A.mpMul_kleenePlus_sup_self hA l i,
       sup_eq_left.mpr hle]
 
-/-- Along an eigenvector for the eigenvalue `0`, every entry of the Kleene plus satisfies
-`kleenePlus A l i + x i ≤ x l`. -/
+/-- Along an eigenvector for the eigenvalue $`0`, every entry of the Kleene plus satisfies
+{lean}`kleenePlus A l i + x i ≤ x l`. -/
 theorem IsEigenpair.kleenePlus_apply_add_le {A : Matrix n n (WithBot R)} {x : n → WithBot R}
     (hx : A.IsEigenpair 0 x) (l i : n) :
     kleenePlus A l i + x i ≤ x l := by
@@ -128,9 +133,10 @@ theorem exists_isGreatest_cycleMeans_eigenvalues (hA : A.cycleMeans.Nonempty) :
   obtain ⟨μ, hμ, -⟩ := A.exists_isGreatest_cycleMeans hA
   exact ⟨μ, hμ, isGreatest_eigenvalues_of_isGreatest_cycleMeans hμ⟩
 
-/-- **The eigenvalue of an irreducible max-plus matrix.** If the pattern of finite entries of `A`
-is irreducible and the index type is nonempty, then the maximum cycle mean `μ` exists, `μ` is the
-only eigenvalue of `A`, and every eigenvector of `A` has all coordinates finite. -/
+/-- *The eigenvalue of an irreducible max-plus matrix.* If the pattern of finite entries of
+{lean}`A` is irreducible and the index type is nonempty, then the maximum cycle mean $`\mu` exists,
+$`\mu` is the only eigenvalue of {lean}`A`, and every eigenvector of {lean}`A` has all coordinates
+finite. -/
 theorem eigenvalue_eq_maxCycleMean [Nonempty n] (hA : (mpPattern A).IsIrreducible) :
     ∃ μ, IsGreatest A.cycleMeans μ ∧ {ν | ∃ x, A.IsEigenpair ν x} = {μ} ∧
       ∀ ν x, A.IsEigenpair ν x → ∀ i, x i ≠ ⊥ := by

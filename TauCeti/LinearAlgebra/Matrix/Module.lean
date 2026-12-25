@@ -11,50 +11,60 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix modules
 
-A family `y : n → P` in a module over a ring `A` satisfying `yᵢ = ∑ⱼ Bᵢⱼ • yⱼ` is exactly a
-fixed point of Mathlib's `Matrix n n A`-action on `n → P` (`Matrix.Module.matrixModule`), so it
-is killed by `1 - B`. If `1 - B` is a unit, `y` vanishes.
+A family $`y : n \to P` in a module over a ring $`A` satisfying $`y_i = \sum_j B_{ij} \cdot y_j` is
+exactly a fixed point of Mathlib's {forward_lean}`Matrix n n A`-action on $`n \to P`
+({name}`Matrix.Module.matrixModule`), so it is killed by $`1 - B`. If $`1 - B` is a unit, $`y`
+vanishes.
 
-This is pure algebra: `P` carries no topology and `A` need not be commutative. Criteria producing
-`IsUnit (1 - B)`, such as topological nilpotence of the entries of `B`, live elsewhere, so this
-statement applies to abstract subquotients without importing them.
+This is pure algebra: $`P` carries no topology and $`A` need not be commutative. Criteria producing
+{forward_lean}`IsUnit (1 - B)`, such as topological nilpotence of the entries of $`B`, live
+elsewhere, so this statement applies to abstract subquotients without importing them.
 
-The scoped column action on `ι → R` agrees with the matrix-to-endomorphism algebra
+The scoped column action on $`\iota \to R` agrees with the matrix-to-endomorphism algebra
 equivalence; in particular its action map is bijective. This identifies the matrix module
 used by matrix Morita equivalence with the usual full endomorphism representation.
 
-The `Mₙ(R)`-linear map `f.mapMatrixModule ι : Mⁿ → Nⁿ` induced by `f : M → N` is, as an
-`R`-linear map, `f.compLeft ι`, so Mathlib's API for `LinearMap.compLeft` (for instance
-`LinearMap.range_compLeft`) applies to it; and it is injective when `f` is.
+The $`M_n(R)`-linear map $`\operatorname{mapMatrixModule}(f, \iota) : M^n \to N^n` induced by
+$`f : M \to N` is, as an $`R`-linear map, $`\operatorname{compLeft}(f, \iota)`, so Mathlib's API for
+{name}`LinearMap.compLeft` (for instance {name}`LinearMap.range_compLeft`) applies to it; and it is
+injective when $`f` is.
 
-The graph `Matrix.piGraph u P = {(x, u • x) : x ∈ P^ι}` of the action of a square matrix `u` on
-`V^ι`, over the coordinatewise power of a submodule `P`, is isomorphic to `P^ι`. When `2` and `u`
-are invertible, the graphs of `u` and `-u` meet only in zero: a vector `x` with `u • x = -u • x`
-satisfies `2 • u • x = 0`.
+The graph $`\operatorname{piGraph}(u, P) = \{(x, u \cdot x) : x \in P^{\iota}\}` of the action of a
+square matrix $`u` on $`V^{\iota}`, over the coordinatewise power of a submodule $`P`, is isomorphic
+to $`P^{\iota}`. When $`2` and $`u` are invertible, the graphs of $`u` and $`-u` meet only in zero:
+a vector $`x` with $`u \cdot x = -u \cdot x` satisfies $`2 \cdot u \cdot x = 0`.
 
-Changing a family `v` by the rows of a matrix, `vⱼ ↦ ∑ i, A j i • vᵢ`, is compatible with matrix
-multiplication: changing by `A` and then by `B` is changing by `B * A`.
+Changing a family $`v` by the rows of a matrix, $`v_j \mapsto \sum_i A_{ji} \cdot v_i`, is
+compatible with matrix multiplication: changing by $`A` and then by $`B` is changing by
+$`B \cdot A`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_isUnit_one_sub_of_forall_eq_sum_smul`: a family fixed by `B` vanishes as
-  soon as `1 - B` is a unit.
-* `Matrix.sum_mul_apply_smul`: two successive changes of a family by matrices `A` and then `B`
-  are the change by `B * A`.
-* `LinearMap.restrictScalars_mapMatrixModule`, `LinearMap.mapMatrixModule_injective`: the map
-  `f.mapMatrixModule ι` is `f` applied in each coordinate, and is injective when `f` is.
-* `Matrix.piGraph`, `Matrix.mem_piGraph_iff`: the graph of a matrix action over `P^ι`.
-* `Matrix.disjoint_piGraph_neg`: the graphs of an invertible matrix and of its negative meet only
-  in zero when `2` is invertible.
-* `Matrix.finrank_piGraph`: the graph over `P^ι` has dimension `card ι * dim P`.
+* {forward}`TauCeti.eq_zero_of_isUnit_one_sub_of_forall_eq_sum_smul`: a family fixed by $`B`
+  vanishes as soon as $`1 - B` is a unit.
+* {forward}`Matrix.sum_mul_apply_smul`: two successive changes of a family by matrices $`A` and then
+  $`B` are the change by $`B \cdot A`.
+* {forward}`LinearMap.restrictScalars_mapMatrixModule`,
+  {forward}`LinearMap.mapMatrixModule_injective`: the map
+  $`\operatorname{mapMatrixModule}(f, \iota)` is $`f` applied in each coordinate, and is injective
+  when $`f` is.
+* {forward}`Matrix.piGraph`, {forward}`Matrix.mem_piGraph_iff`: the graph of a matrix action over
+  $`P^{\iota}`.
+* {forward}`Matrix.disjoint_piGraph_neg`: the graphs of an invertible matrix and of its negative
+  meet only in zero when $`2` is invertible.
+* {forward}`Matrix.finrank_piGraph`: the graph over $`P^{\iota}` has dimension
+  $`\operatorname{card} \iota \cdot \dim P`.
 
 ## References
 
-* [S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_],
   §3.7.2/1, where this is the algebraic engine behind closedness of finitely generated
   submodules.
 -/
@@ -65,9 +75,9 @@ open scoped Matrix.Module
 
 namespace TauCeti
 
-/-- **A family fixed by a matrix vanishes when `1 - B` is a unit.** If `y : n → P` satisfies
-`yᵢ = ∑ⱼ Bᵢⱼ • yⱼ` for every `i` and `1 - B` is invertible in `Matrix n n A`, then `y = 0`. The
-ring `A` need not be commutative. -/
+/-- *A family fixed by a matrix vanishes when $`1 - B` is a unit.* If $`y : n \to P` satisfies
+$`y_i = \sum_j B_{ij} \cdot y_j` for every $`i` and $`1 - B` is invertible in {lean}`Matrix n n A`,
+then $`y = 0`. The ring {lean}`A` need not be commutative. -/
 theorem eq_zero_of_isUnit_one_sub_of_forall_eq_sum_smul {A : Type*} [Ring A] {n : Type*}
     [Fintype n] [DecidableEq n] {P : Type*} [AddCommGroup P] [Module A P]
     {B : Matrix n n A} (hU : IsUnit (1 - B))
@@ -79,7 +89,8 @@ theorem eq_zero_of_isUnit_one_sub_of_forall_eq_sum_smul {A : Type*} [Ring A] {n 
 
 end TauCeti
 
-/-- Two successive changes of frame, by `A` and then by `B`, are the change of frame by `B * A`. -/
+/-- Two successive changes of frame, by {lean}`A` and then by {lean}`B`, are the change of frame by
+$`B \cdot A`. -/
 theorem Matrix.sum_mul_apply_smul {R M ι κ μ : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Fintype ι] [Fintype κ] (B : Matrix μ κ R) (A : Matrix κ ι R) (v : ι → M)
     (j : μ) : ∑ l, (B * A) j l • v l = ∑ i, B j i • ∑ l, A i l • v l := by
@@ -110,8 +121,8 @@ namespace LinearMap
 variable {R ι M N : Type*} [Ring R] [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
-/-- As an `R`-linear map, the `Mₙ(R)`-linear map `f.mapMatrixModule ι` is `f.compLeft ι`: `f`
-applied in each coordinate. -/
+/-- As an {lean}`R`-linear map, the $`M_n(R)`-linear map {lean}`f.mapMatrixModule ι` is
+{lean}`f.compLeft ι`: {lean}`f` applied in each coordinate. -/
 @[simp]
 theorem restrictScalars_mapMatrixModule (f : M →ₗ[R] N) :
     (f.mapMatrixModule ι).restrictScalars R = f.compLeft ι :=
@@ -130,13 +141,13 @@ section CommRing
 
 variable {ι k V : Type*} [Fintype ι] [DecidableEq ι] [CommRing k] [AddCommGroup V] [Module k V]
 
-/-- The graph `{(x, u • x) : x ∈ P^ι}` of the action of a square matrix `u` on `V^ι`, restricted
-to the coordinatewise power `P^ι` of a submodule `P`. -/
+/-- The graph $`\{(x, u \cdot x) : x \in P^{\iota}\}` of the action of a square matrix {lean}`u` on
+$`V^{\iota}`, restricted to the coordinatewise power $`P^{\iota}` of a submodule {lean}`P`. -/
 def piGraph (u : Matrix ι ι k) (P : Submodule k V) : Submodule k ((ι → V) × (ι → V)) :=
   (Submodule.pi Set.univ fun _ ↦ P).map (LinearMap.id.prod (Algebra.lsmul k k (ι → V) u))
 
-/-- A pair lies in the graph of `u` over `P^ι` when its first component lies in `P^ι` and its
-second is the image of the first under `u`. -/
+/-- A pair lies in the graph of {lean}`u` over $`P^{\iota}` when its first component lies in
+$`P^{\iota}` and its second is the image of the first under {lean}`u`. -/
 @[simp]
 theorem mem_piGraph_iff {u : Matrix ι ι k} {P : Submodule k V} {p : (ι → V) × (ι → V)} :
     p ∈ u.piGraph P ↔ (∀ i, p.1 i ∈ P) ∧ p.2 = u • p.1 := by
@@ -146,7 +157,7 @@ theorem mem_piGraph_iff {u : Matrix ι ι k} {P : Submodule k V} {p : (ι → V)
   · rintro ⟨hp, h⟩
     exact ⟨p.1, fun i _ ↦ hp i, Prod.ext rfl h.symm⟩
 
-/-- When `2` is invertible, the graphs of an invertible matrix and of its negative meet only in
+/-- When $`2` is invertible, the graphs of an invertible matrix and of its negative meet only in
 zero. -/
 theorem disjoint_piGraph_neg [Invertible (2 : k)] {u : Matrix ι ι k} (hu : IsUnit u)
     (P Q : Submodule k V) : Disjoint (u.piGraph P) ((-u).piGraph Q) := by
@@ -168,7 +179,8 @@ section Field
 
 variable {ι k V : Type*} [Fintype ι] [DecidableEq ι] [Field k] [AddCommGroup V] [Module k V]
 
-/-- The graph of a matrix action over `P^ι` has dimension `card ι * dim P`. -/
+/-- The graph of a matrix action over $`P^{\iota}` has dimension
+$`\operatorname{card} \iota \cdot \dim P`. -/
 theorem finrank_piGraph (u : Matrix ι ι k) (P : Submodule k V) :
     Module.finrank k (u.piGraph P) = Fintype.card ι * Module.finrank k P := by
   have hinj : Function.Injective (LinearMap.id.prod (Algebra.lsmul k k (ι → V) u)) :=

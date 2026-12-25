@@ -7,38 +7,48 @@ module
 
 public import TauCeti.Algebra.Star.SelfAdjoint
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and pullback of isotropic splittings
 
-Let `D = (k, l, ι)` be an isotropic splitting of a hermitian Gram matrix `A` over a Gram matrix
-`A₀` along `p` (`TauCeti.IsotropicSplitting`). This file transports `D` in two ways, and shows that
-the Levi and unipotent elements of the transported splitting are the transported Levi and unipotent
-elements.
+Let $`D = (k, l, \iota)` be an isotropic splitting of a hermitian Gram matrix $`A` over a Gram
+matrix $`A_0` along $`p` ({name}`TauCeti.IsotropicSplitting`). This file transports $`D` in two
+ways, and shows that the Levi and unipotent elements of the transported splitting are the
+transported Levi and unipotent elements.
 
-* **Base change** (`TauCeti.IsotropicSplitting.map`): a ring homomorphism `f : R →+* S` commuting
-  with the involutions carries `D` to the splitting `(k.map f, l.map f, ι.map f)` of `A.map f` over
-  `A₀.map f`, whose coordinates are the images of the coordinates of `D`
-  (`TauCeti.IsotropicSplitting.map_kCoord`, `map_lCoord`, `map_ιCoord`). Its Levi element of
-  `(f a, f g₀)` is `f (m(a, g₀))` (`TauCeti.IsotropicSplitting.val_levi_map`), and its unipotent
-  element of `(f c, f b)` is `f (n(c, b))` (`TauCeti.IsotropicSplitting.val_unipotent_map`).
-* **Pullback by frames** (`TauCeti.IsotropicSplitting.pullback`): if invertible matrices `x` and
-  `x₀` pull the forms back, `x* A x = B` and `x₀* A₀ x₀ = B₀`, then `(x⁻¹ k, x⁻¹ l, x⁻¹ ι x₀)` is a
-  splitting of `B` over `B₀`, with coordinates `kCoord x`, `lCoord x` and `x₀⁻¹ ιCoord x`
-  (`TauCeti.IsotropicSplitting.pullback_kCoord`, `pullback_lCoord`, `pullback_ιCoord`). Its Levi
-  element of `(a, x₀⁻¹ g₀ x₀)` is `x⁻¹ m(a, g₀) x` (`TauCeti.IsotropicSplitting.val_levi_pullback`),
-  and its unipotent element of `(x₀⁻¹ c, b)` is `x⁻¹ n(c, b) x`
-  (`TauCeti.IsotropicSplitting.val_unipotent_pullback`).
+* *Base change* ({forward}`TauCeti.IsotropicSplitting.map`): a ring homomorphism $`f` from $`R` to
+  $`S` commuting with the involutions carries $`D` to the splitting $`(f(k), f(l), f(\iota))` of
+  $`f(A)` over $`f(A_0)`, whose coordinates are the images of the coordinates of $`D`
+  ({forward}`TauCeti.IsotropicSplitting.map_kCoord`,
+  {forward (full := TauCeti.IsotropicSplitting.map_lCoord)}`map_lCoord`,
+  {forward (full := TauCeti.IsotropicSplitting.map_ιCoord)}`map_ιCoord`). Its Levi element of
+  $`(f a, f g_0)` is $`f (m(a, g_0))` ({forward}`TauCeti.IsotropicSplitting.val_levi_map`), and its
+  unipotent element of $`(f(c), f(b))` is $`f(n(c, b))`
+  ({forward}`TauCeti.IsotropicSplitting.val_unipotent_map`).
+* *Pullback by frames* ({forward}`TauCeti.IsotropicSplitting.pullback`): if invertible matrices $`x`
+  and $`x_0` pull the forms back, $`x^* A x = B` and $`x_0^* A_0 x_0 = B_0`, then
+  $`(x^{-1} k, x^{-1} l, x^{-1} \iota x_0)` is a splitting of $`B` over $`B_0`, with coordinates
+  $`\operatorname{kCoord}(x)`, $`\operatorname{lCoord}(x)` and
+  $`x_0^{-1} \operatorname{\iota Coord} x` ({forward}`TauCeti.IsotropicSplitting.pullback_kCoord`,
+  {forward (full := TauCeti.IsotropicSplitting.pullback_lCoord)}`pullback_lCoord`,
+  {forward (full := TauCeti.IsotropicSplitting.pullback_ιCoord)}`pullback_ιCoord`). Its Levi element
+  of $`(a, x_0^{-1} g_0 x_0)` is $`x^{-1} m(a, g_0) x`
+  ({forward}`TauCeti.IsotropicSplitting.val_levi_pullback`), and its unipotent element of
+  $`(x_0^{-1} c, b)` is $`x^{-1} n(c, b) x`
+  ({forward}`TauCeti.IsotropicSplitting.val_unipotent_pullback`).
 
 Together they give the adelic frames of a rational splitting of a hermitian space with an adelic
-frame `x`: base change from the number field to the adeles, then pullback by `x`.
-After base change, the core Levi parameter becomes `x₀⁻¹ g₀ x₀` and the unipotent
-parameter becomes `x₀⁻¹ c`; `a` and `b` need no frame change. These elements are the images of
-rational Levi and unipotent elements under `γ ↦ x⁻¹ γ x`.
+frame $`x`: base change from the number field to the adeles, then pullback by $`x`. After base
+change, the core Levi parameter becomes $`x_0^{-1} g_0 x_0` and the unipotent parameter becomes
+$`x_0^{-1} c`; $`a` and $`b` need no frame change. These elements are the images of rational Levi
+and unipotent elements under $`\gamma \mapsto x^{-1} \gamma x`.
 
 ## References
 
-* M.-A. Knus, *Quadratic and Hermitian forms over rings* (1991), the Witt decomposition of a
+* M.-A. Knus, _Quadratic and Hermitian forms over rings_ (1991), the Witt decomposition of a
   hermitian space.
 -/
 
@@ -62,9 +72,9 @@ section Map
 
 variable {f : R →+* S} (hf : ∀ r, f (star r) = star (f r))
 
-/-- The **base change** of an isotropic splitting along a ring homomorphism `f` commuting with the
-involutions: the frames `k.map f`, `l.map f` and the core embedding `ι.map f` split `A.map f` over
-`A₀.map f`. -/
+/-- The *base change* of an isotropic splitting along a ring homomorphism {lean}`f` commuting with
+the involutions: the frames {lean}`D.k.map f`, {lean}`D.l.map f` and the core embedding
+{lean}`D.ι.map f` split {lean}`A.map f` over {lean}`A₀.map f`. -/
 def map : IsotropicSplitting (A.map f) (A₀.map f) p where
   k := D.k.map f
   l := D.l.map f
@@ -92,12 +102,14 @@ theorem map_l : (D.map hf).l = D.l.map f :=
 theorem map_ι : (D.map hf).ι = D.ι.map f :=
   (rfl)
 
-/-- The coordinate along `k` of the base change is the image of the coordinate along `k`. -/
+/-- The coordinate along {name}`k` of the base change is the image of the coordinate along
+{name}`k`. -/
 @[simp]
 theorem map_kCoord : (D.map hf).kCoord = D.kCoord.map f := by
   rw [kCoord_def, kCoord_def, map_l, Matrix.map_mul, conjTranspose_map _ hf]
 
-/-- The coordinate along `l` of the base change is the image of the coordinate along `l`. -/
+/-- The coordinate along {name}`l` of the base change is the image of the coordinate along
+{name}`l`. -/
 @[simp]
 theorem map_lCoord : (D.map hf).lCoord = D.lCoord.map f := by
   rw [lCoord_def, lCoord_def, map_k, Matrix.map_mul, conjTranspose_map _ hf]
@@ -112,8 +124,9 @@ theorem map_ιCoord : (D.map hf).ιCoord = D.ιCoord.map f := by
 
 variable [DecidableEq n]
 
-/-- The **Levi elements of a base change** are the images of the Levi elements: for `g₀'` the
-image of `g₀`, the Levi element of `(f a, g₀')` is the image of the Levi element of `(a, g₀)`. -/
+/-- The *Levi elements of a base change* are the images of the Levi elements: for {lean}`g₀'` the
+image of {lean}`g₀`, the Levi element of $`(f a, g_0')` is the image of the Levi element of
+$`(a, g_0)`. -/
 theorem val_levi_map (a : GL p R) {g₀ : unitaryGroupOf A₀} {g₀' : unitaryGroupOf (A₀.map f)}
     (hg₀ : ((g₀' : GL n₀ S) : Matrix n₀ n₀ S) = ((g₀ : GL n₀ R) : Matrix n₀ n₀ R).map f) :
     (((D.map hf).levi (GeneralLinearGroup.map f a, g₀') : GL n S) : Matrix n n S) =
@@ -140,8 +153,10 @@ variable {j : Rˣ} (hj : star (j : R) = -j)
 
 variable [Invertible (2 : R)] [Invertible (2 : S)]
 
-/-- The **unipotent elements of a base change** are the images of the unipotent elements: the
-unipotent element of `(f c, f b)` for the image `f j` of `j` is the image of `n(c, b)`. -/
+/-- The *unipotent elements of a base change* are the images of the unipotent elements: the
+unipotent element of $`(f(c), f(b))` for the image {lean}`f j` of {lean}`j` is the image of
+$`n(c, b)`.
+-/
 theorem val_unipotent_map (c : Matrix n₀ p R) (b : Matrix p p R) :
     (((D.map hf).unipotent (Units.star_coe_map_eq_neg hf hj) (c.map f) (b.map f) : GL n S) :
         Matrix n n S) = ((D.unipotent hj c b : GL n R) : Matrix n n R).map f := by
@@ -175,9 +190,9 @@ section Pullback
 variable [DecidableEq n] {B : Matrix n n R} {B₀ : Matrix n₀ n₀ R} {x : GL n R} {x₀ : GL n₀ R}
   (hx : star (x : Matrix n n R) * A * x = B) (hx₀ : star (x₀ : Matrix n₀ n₀ R) * A₀ * x₀ = B₀)
 
-/-- The **pullback of an isotropic splitting by frames**: if `x* A x = B` and `x₀* A₀ x₀ = B₀`
-for invertible `x` and `x₀`, the frames `x⁻¹ k`, `x⁻¹ l` and the core embedding `x⁻¹ ι x₀` split
-`B` over `B₀`. -/
+/-- The *pullback of an isotropic splitting by frames*: if $`x^* A x = B` and $`x_0^* A_0 x_0 = B_0`
+for invertible {lean}`x` and {lean}`x₀`, the frames $`x^{-1} k`, $`x^{-1} l` and the core embedding
+$`x^{-1} \iota x_0` split {lean}`B` over {lean}`B₀`. -/
 def pullback : IsotropicSplitting B B₀ p :=
   { k := (x : Matrix n n R)⁻¹ * D.k
     l := (x : Matrix n n R)⁻¹ * D.l
@@ -216,17 +231,17 @@ theorem pullback_ι :
     (D.pullback hx hx₀).ι = (x : Matrix n n R)⁻¹ * (D.ι * (x₀ : Matrix n₀ n₀ R)) :=
   (rfl)
 
-/-- The coordinate along `k` of the pullback is `kCoord x`. -/
+/-- The coordinate along {name}`k` of the pullback is $`\operatorname{kCoord}(x)`. -/
 @[simp]
 theorem pullback_kCoord : (D.pullback hx hx₀).kCoord = D.kCoord * (x : Matrix n n R) := by
   rw [kCoord_def, kCoord_def, pullback_l, conjTranspose_inv_mul_mul hx]
 
-/-- The coordinate along `l` of the pullback is `lCoord x`. -/
+/-- The coordinate along {name}`l` of the pullback is $`\operatorname{lCoord}(x)`. -/
 @[simp]
 theorem pullback_lCoord : (D.pullback hx hx₀).lCoord = D.lCoord * (x : Matrix n n R) := by
   rw [lCoord_def, lCoord_def, pullback_k, conjTranspose_inv_mul_mul hx]
 
-/-- The coordinate along the core of the pullback is `x₀⁻¹ ιCoord x`. -/
+/-- The coordinate along the core of the pullback is $`x_0^{-1} \operatorname{\iota Coord} x`. -/
 @[simp]
 theorem pullback_ιCoord :
     (D.pullback hx hx₀).ιCoord = (x₀ : Matrix n₀ n₀ R)⁻¹ * D.ιCoord * (x : Matrix n n R) := by
@@ -239,8 +254,8 @@ theorem pullback_ιCoord :
   simp only [Matrix.mul_assoc, conjTranspose_ι_mul_mul,
     mul_nonsing_inv_cancel_left _ _ (isUnits_det_units x₀)]
 
-/-- The **Levi elements of a pullback** are the conjugates of the Levi elements: for
-`g₀' = x₀⁻¹ g₀ x₀`, the Levi element of `(a, g₀')` is `x⁻¹ m(a, g₀) x`. -/
+/-- The *Levi elements of a pullback* are the conjugates of the Levi elements: for
+$`g_0' = x_0^{-1} g_0 x_0`, the Levi element of $`(a, g_0')` is $`x^{-1} m(a, g_0) x`. -/
 theorem val_levi_pullback (a : GL p R) {g₀ : unitaryGroupOf A₀} {g₀' : unitaryGroupOf B₀}
     (hg₀ : ((g₀' : GL n₀ R) : Matrix n₀ n₀ R) =
       (x₀ : Matrix n₀ n₀ R)⁻¹ * ((g₀ : GL n₀ R) : Matrix n₀ n₀ R) * (x₀ : Matrix n₀ n₀ R)) :
@@ -265,8 +280,8 @@ theorem levi_pullback (a : GL p R) (g₀ : unitaryGroupOf A₀) :
 
 variable [Invertible (2 : R)] {j : Rˣ} (hj : star (j : R) = -j)
 
-/-- The **unipotent elements of a pullback** are the conjugates of the unipotent elements: the
-unipotent element of `(x₀⁻¹ c, b)` is `x⁻¹ n(c, b) x`. -/
+/-- The *unipotent elements of a pullback* are the conjugates of the unipotent elements: the
+unipotent element of $`(x_0^{-1} c, b)` is $`x^{-1} n(c, b) x`. -/
 theorem val_unipotent_pullback (c : Matrix n₀ p R) (b : Matrix p p R) :
     (((D.pullback hx hx₀).unipotent hj ((x₀ : Matrix n₀ n₀ R)⁻¹ * c) b : GL n R) :
         Matrix n n R) =
@@ -287,7 +302,7 @@ theorem val_unipotent_pullback (c : Matrix n₀ p R) (b : Matrix p p R) :
     simp only [Matrix.mul_add, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_smul, Matrix.mul_assoc]
 
 /-- Change of frame commutes with bundled unipotent elements when the core parameter is
-changed by `x₀⁻¹`. -/
+changed by $`x_0^{-1}`. -/
 theorem unipotent_pullback (c : Matrix n₀ p R) (b : Matrix p p R) :
     (D.pullback hx hx₀).unipotent hj ((x₀ : Matrix n₀ n₀ R)⁻¹ * c) b =
       unitaryGroupOf.frameEquiv hx (D.unipotent hj c b) := by

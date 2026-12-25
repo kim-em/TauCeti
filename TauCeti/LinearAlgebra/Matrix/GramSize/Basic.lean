@@ -7,65 +7,71 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sizes of numbers, vectors and matrices
 
-Let `A` be a commutative ring with an involution `star`, and let `J` be the Gram matrix, indexed
-by a finite type `ι` with `r = #ι` elements, of a sesquilinear form `⟨v, w⟩ = star v ⬝ᵥ J *ᵥ w`
-on `ι → A`. A **size** for `J` (`TauCeti.GramSize J`) is a family of subsets `A_(i) ⊆ A`,
-`i : ℕ`, the *numbers of size `i`*, such that
+Let $`A` be a commutative ring with an involution {name}`star`, and let $`J` be the Gram matrix,
+indexed by a finite type $`\iota` with $`r = \#\iota` elements, of a sesquilinear form
+$`\langle v, w \rangle = \operatorname{star}(v) \cdot (J w)` on $`\iota \to A`. A *size* for $`J`
+({forward}`TauCeti.GramSize` of $`J`) is a family of subsets $`A_i \subseteq A`, $`i : \mathbb{N}`,
+the _numbers of size $`i`_, such that
 
-* `A_(i) * A_(j) ⊆ A_(i + j)`;
-* a sum of at most `r + 1` numbers of size `i` has size `i + 1`;
-* `A_(i)` is stable under negation and under `star`;
-* `0` and `1` have every size;
-* the entries of `J` and of `J⁻¹` have size `1`.
+* $`A_i \cdot A_j \subseteq A_{i + j}`;
+* a sum of at most $`r + 1` numbers of size $`i` has size $`i + 1`;
+* $`A_i` is stable under negation and under {name}`star`;
+* $`0` and $`1` have every size;
+* the entries of $`J` and of $`J^{-1}` have size $`1`.
 
-A vector or a matrix has size `i` when all of its entries have (`TauCeti.GramSize.vecsOfSize`,
-`TauCeti.GramSize.matsOfSize`). The axioms make sizes behave like logarithms of absolute values
-on one scale: the sizes increase with `i` (`TauCeti.GramSize.ofSize_monotone`, from `x = x * 1`).
-The product of a matrix of size `i` whose columns are indexed by `ι` and a vector or matrix of
-size `j` whose rows are indexed by `ι` has size `i + j + 1`
-(`TauCeti.GramSize.mulVec_mem_vecsOfSize`, `TauCeti.GramSize.mul_mem_matsOfSize`). In particular
-the value `⟨u, v⟩` of the form at vectors of sizes `i` and `j` has size `i + j + 3`
-(`TauCeti.GramSize.star_dotProduct_mulVec_mem`).
+A vector or a matrix has size $`i` when all of its entries have
+({forward}`TauCeti.GramSize.vecsOfSize`, {forward}`TauCeti.GramSize.matsOfSize`). The axioms make
+sizes behave like logarithms of absolute values on one scale: the sizes increase with $`i`
+({forward}`TauCeti.GramSize.ofSize_monotone`, from $`x = x \cdot 1`). The product of a matrix of
+size $`i` whose columns are indexed by $`\iota` and a vector or matrix of size $`j` whose rows are
+indexed by $`\iota` has size $`i + j + 1` ({forward}`TauCeti.GramSize.mulVec_mem_vecsOfSize`,
+{forward}`TauCeti.GramSize.mul_mem_matsOfSize`). In particular the value $`\langle u, v\rangle` of
+the form at vectors of sizes $`i` and $`j` has size $`i + j + 3`
+({forward}`TauCeti.GramSize.star_dotProduct_mulVec_mem`).
 
 Sizes measure numbers at one place, uniformly at a real place and at finitely many finite places
 read together. The two basic examples are:
 
-* at a real place, `A_(i) = {x : ‖x‖ ≤ L ^ i}` for a normed ring `A` and a scale `L ≥ r + 1`
-  bounding the entries of `J` and `J⁻¹` (`TauCeti.GramSize.ofNorm`);
-* at finite places, `A_(i) = {x : α ^ i * x ∈ O}` for a `star`-stable subring `O` of `A` and a
-  self-adjoint element `α ∈ O` such that `α • J` and `α • J⁻¹` have entries in `O`
-  (`TauCeti.GramSize.ofSubring`).
+* at a real place, $`A_i = \{x : \|x\| \le L^i\}` for a normed ring $`A` and a scale $`L \ge r + 1`
+  bounding the entries of $`J` and $`J^{-1}` ({forward}`TauCeti.GramSize.ofNorm`);
+* at finite places, $`A_i = \{x : \alpha^i x \in O\}` for a {name}`star`-stable subring $`O` of $`A`
+  and a self-adjoint element $`\alpha \in O` such that $`\alpha \cdot J` and $`\alpha \cdot J^{-1}`
+  have entries in $`O` ({forward}`TauCeti.GramSize.ofSubring`).
 
-Sizes are the yardstick for the lengths of vectors at points of the unitary group of `J`, in
-`TauCeti.LinearAlgebra.Matrix.GramSize.Lengths`; they are used to compare the local orbital
-integrals of Bessel functions at two points of a unitary group in the analysis of second moments
-of Poincaré series.
+Sizes are the yardstick for the lengths of vectors at points of the unitary group of $`J`, in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GramSize.Lengths`; they are used to compare the local
+orbital integrals of Bessel functions at two points of a unitary group in the analysis of second
+moments of Poincaré series.
 
 ## Main definitions
 
-* `TauCeti.GramSize J`: a size for the Gram matrix `J`.
-* `TauCeti.GramSize.vecsOfSize`, `TauCeti.GramSize.matsOfSize`: vectors and matrices of size `i`.
-* `TauCeti.GramSize.ofNorm`, `TauCeti.GramSize.ofSubring`: the sizes at a real place and at
-  finite places.
+* {forward}`TauCeti.GramSize` of $`J`: a size for the Gram matrix $`J`.
+* {forward}`TauCeti.GramSize.vecsOfSize`, {forward}`TauCeti.GramSize.matsOfSize`: vectors and
+  matrices of size $`i`.
+* {forward}`TauCeti.GramSize.ofNorm`, {forward}`TauCeti.GramSize.ofSubring`: the sizes at a real
+  place and at finite places.
 
 ## Main results
 
-* `TauCeti.GramSize.mulVec_mem_vecsOfSize`, `TauCeti.GramSize.mul_mem_matsOfSize`: products of
-  matrices and vectors of sizes `i` and `j` have size `i + j + 1`.
-* `TauCeti.GramSize.star_dotProduct_mulVec_mem`: the form has size `i + j + 3` on vectors of sizes
-  `i` and `j`.
+* {forward}`TauCeti.GramSize.mulVec_mem_vecsOfSize`, {forward}`TauCeti.GramSize.mul_mem_matsOfSize`:
+  products of matrices and vectors of sizes $`i` and $`j` have size $`i + j + 1`.
+* {forward}`TauCeti.GramSize.star_dotProduct_mulVec_mem`: the form has size $`i + j + 3` on vectors
+  of sizes $`i` and $`j`.
 
 ## Provenance
 
 The notion of a size and its matrix rules follow the Lean project grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/New/Spanning/Frames/Lengths.lean`, declarations `New.Floors.Size`,
-`New.Floors.Size.vecsOfSize`, `New.Floors.Size.HasMatrixSize` and its lemmas `mono`, `mulVec` and
-`mul`. Here the matrices need not be square and the size is attached to the Gram matrix alone.
+src/New/Spanning/Frames/Lengths.lean, declarations New.Floors.Size,
+New.Floors.Size.vecsOfSize, New.Floors.Size.HasMatrixSize and its lemmas {attr}`mono`, mulVec
+and mul. Here the matrices need not be square and the size is attached to the Gram matrix alone.
 -/
 
 public section
@@ -76,13 +82,14 @@ namespace TauCeti
 
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A] [StarRing A]
 
-/-- A **size** for the Gram matrix `J` of a sesquilinear form on `ι → A`: a family of subsets
-`ofSize i ⊆ A`, the numbers of size `i`, closed under products (adding the sizes), under sums of
-at most `#ι + 1` terms (raising the size by one), under negation and `star`, containing `0` and
-`1` in every size, and containing the entries of `J` and `J⁻¹` in size `1`. -/
+/-- A *size* for the Gram matrix {lean}`J` of a sesquilinear form on $`\iota \to A`: a family of
+subsets $`\operatorname{ofSize}(i) \subseteq A`, the numbers of size $`i`, closed under products
+(adding the sizes), under sums of at most {lean}`Fintype.card ι + 1` terms (raising the size by
+one), under negation and {name}`star`, containing $`0` and $`1` in every size, and containing the
+entries of {lean}`J` and $`J^{-1}` in size $`1`. -/
 @[ext]
 structure GramSize (J : Matrix ι ι A) where
-  /-- The numbers of size `i`. -/
+  /-- The numbers of size $`i`. -/
   ofSize : ℕ → Set A
   mul_mem' {i j : ℕ} {x y : A} : x ∈ ofSize i → y ∈ ofSize j → x * y ∈ ofSize (i + j)
   multiset_sum_mem' {i : ℕ} (s : Multiset A) : Multiset.card s ≤ Fintype.card ι + 1 →
@@ -127,7 +134,7 @@ theorem gram_mem (a b : ι) : J a b ∈ S.ofSize 1 :=
 theorem gram_inv_mem (a b : ι) : J⁻¹ a b ∈ S.ofSize 1 :=
   S.gram_inv_mem' a b
 
-/-- **Sizes increase**: a number of size `i` has every size `j ≥ i`, since `x = x * 1`. -/
+/-- *Sizes increase*: a number of size $`i` has every size $`j \ge i`, since $`x = x \cdot 1`. -/
 theorem ofSize_monotone : Monotone S.ofSize := by
   intro i j hij x hx
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
@@ -136,14 +143,14 @@ theorem ofSize_monotone : Monotone S.ofSize := by
 theorem mem_of_le (hx : x ∈ S.ofSize i) (hij : i ≤ j) : x ∈ S.ofSize j :=
   S.ofSize_monotone hij hx
 
-/-- A sum, over a finite set of at most `#ι + 1` indices, of numbers of size `i` has size
-`i + 1`. -/
+/-- A sum, over a finite set of at most {lean}`Fintype.card ι + 1` indices, of numbers of size
+{lean}`i` has size $`i + 1`. -/
 theorem sum_mem {β : Type*} (s : Finset β) (f : β → A) (hs : s.card ≤ Fintype.card ι + 1)
     (h : ∀ b ∈ s, f b ∈ S.ofSize i) : ∑ b ∈ s, f b ∈ S.ofSize (i + 1) :=
   S.multiset_sum_mem (s.val.map f) (by simpa using hs) (by simpa using h)
 
-/-- A sum of two numbers of size `i` has size `i + 1`, provided `ι` is nonempty (so that sums of
-two terms are allowed). -/
+/-- A sum of two numbers of size {lean}`i` has size $`i + 1`, provided {lean}`ι` is nonempty (so
+that sums of two terms are allowed). -/
 theorem add_mem [Nonempty ι] (hx : x ∈ S.ofSize i) (hy : y ∈ S.ofSize i) :
     x + y ∈ S.ofSize (i + 1) := by
   have h := S.multiset_sum_mem {x, y}
@@ -157,18 +164,19 @@ theorem add_mem [Nonempty ι] (hx : x ∈ S.ofSize i) (hy : y ∈ S.ofSize i) :
       exact ⟨hx, hy⟩)
   simpa using h
 
-/-- A difference of two numbers of size `i` has size `i + 1`, provided `ι` is nonempty. -/
+/-- A difference of two numbers of size {lean}`i` has size $`i + 1`, provided {lean}`ι` is nonempty.
+-/
 theorem sub_mem [Nonempty ι] (hx : x ∈ S.ofSize i) (hy : y ∈ S.ofSize i) :
     x - y ∈ S.ofSize (i + 1) := by
   simpa [sub_eq_add_neg] using S.add_mem hx ((S.neg_mem_iff).mpr hy)
 
 /-! ### Vectors and matrices of a given size -/
 
-/-- The vectors of size `i`: those all of whose entries have size `i`. -/
+/-- The vectors of size {lean}`i`: those all of whose entries have size {lean}`i`. -/
 def vecsOfSize (i : ℕ) {κ : Type*} : Set (κ → A) :=
   {v | ∀ k, v k ∈ S.ofSize i}
 
-/-- The matrices of size `i`: those all of whose entries have size `i`. -/
+/-- The matrices of size {lean}`i`: those all of whose entries have size {lean}`i`. -/
 def matsOfSize (i : ℕ) {m n : Type*} : Set (Matrix m n A) :=
   {M | ∀ a b, M a b ∈ S.ofSize i}
 
@@ -218,12 +226,13 @@ theorem smul_mem_vecsOfSize {v : κ → A} (hx : x ∈ S.ofSize i) (hv : v ∈ S
     x • v ∈ S.vecsOfSize (i + j) :=
   fun k => S.mul_mem hx (hv k)
 
-/-- A sum of two vectors of size `i` has size `i + 1`, provided `ι` is nonempty. -/
+/-- A sum of two vectors of size {lean}`i` has size $`i + 1`, provided {lean}`ι` is nonempty. -/
 theorem add_mem_vecsOfSize [Nonempty ι] {v w : κ → A} (hv : v ∈ S.vecsOfSize i)
     (hw : w ∈ S.vecsOfSize i) : v + w ∈ S.vecsOfSize (i + 1) :=
   fun k => S.add_mem (hv k) (hw k)
 
-/-- A difference of two vectors of size `i` has size `i + 1`, provided `ι` is nonempty. -/
+/-- A difference of two vectors of size {lean}`i` has size $`i + 1`, provided {lean}`ι` is nonempty.
+-/
 theorem sub_mem_vecsOfSize [Nonempty ι] {v w : κ → A} (hv : v ∈ S.vecsOfSize i)
     (hw : w ∈ S.vecsOfSize i) : v - w ∈ S.vecsOfSize (i + 1) :=
   fun k => S.sub_mem (hv k) (hw k)
@@ -254,12 +263,13 @@ theorem smul_mem_matsOfSize {M : Matrix m n A} (hx : x ∈ S.ofSize i) (hM : M �
     x • M ∈ S.matsOfSize (i + j) :=
   fun a b => S.mul_mem hx (hM a b)
 
-/-- A sum of two matrices of size `i` has size `i + 1`, provided `ι` is nonempty. -/
+/-- A sum of two matrices of size {lean}`i` has size $`i + 1`, provided {lean}`ι` is nonempty. -/
 theorem add_mem_matsOfSize [Nonempty ι] {M N : Matrix m n A} (hM : M ∈ S.matsOfSize i)
     (hN : N ∈ S.matsOfSize i) : M + N ∈ S.matsOfSize (i + 1) :=
   fun a b => S.add_mem (hM a b) (hN a b)
 
-/-- A difference of two matrices of size `i` has size `i + 1`, provided `ι` is nonempty. -/
+/-- A difference of two matrices of size {lean}`i` has size $`i + 1`, provided {lean}`ι` is
+nonempty. -/
 theorem sub_mem_matsOfSize [Nonempty ι] {M N : Matrix m n A} (hM : M ∈ S.matsOfSize i)
     (hN : N ∈ S.matsOfSize i) : M - N ∈ S.matsOfSize (i + 1) :=
   fun a b => S.sub_mem (hM a b) (hN a b)
@@ -270,30 +280,32 @@ theorem gram_mem_matsOfSize : J ∈ S.matsOfSize 1 :=
 theorem gram_inv_mem_matsOfSize : J⁻¹ ∈ S.matsOfSize 1 :=
   S.gram_inv_mem
 
-/-- A matrix belongs to `matsOfSize i` when each of its columns does to `vecsOfSize i`. -/
+/-- A matrix belongs to {lean}`(S.matsOfSize i : Set (Matrix m n A))` when each of its columns does
+to {lean}`(S.vecsOfSize i : Set (m → A))`. -/
 theorem mem_matsOfSize_of_col {M : Matrix m n A} (h : ∀ b, M.col b ∈ S.vecsOfSize i) :
     M ∈ S.matsOfSize i :=
   fun a b => col_apply M b a ▸ h b a
 
-/-- A dot product of vectors indexed by `ι`, of sizes `i` and `j`, has size `i + j + 1`. -/
+/-- A dot product of vectors indexed by {lean}`ι`, of sizes {lean}`i` and {lean}`j`, has size
+$`i + j + 1`. -/
 theorem dotProduct_mem {v w : ι → A} (hv : v ∈ S.vecsOfSize i) (hw : w ∈ S.vecsOfSize j) :
     v ⬝ᵥ w ∈ S.ofSize (i + j + 1) :=
   S.sum_mem _ _ (by simp) fun k _ => S.mul_mem (hv k) (hw k)
 
-/-- **Matrix times vector**: the product of a matrix of size `i` with columns indexed by `ι` and
-a vector of size `j` has size `i + j + 1`. -/
+/-- *Matrix times vector*: the product of a matrix of size {lean}`i` with columns indexed by
+{lean}`ι` and a vector of size {lean}`j` has size $`i + j + 1`. -/
 theorem mulVec_mem_vecsOfSize {M : Matrix κ ι A} {v : ι → A} (hM : M ∈ S.matsOfSize i)
     (hv : v ∈ S.vecsOfSize j) : M *ᵥ v ∈ S.vecsOfSize (i + j + 1) :=
   fun k => S.dotProduct_mem (fun l => hM k l) hv
 
-/-- **Matrix times matrix**: the product of matrices of sizes `i` and `j`, along the index type
-`ι`, has size `i + j + 1`. -/
+/-- *Matrix times matrix*: the product of matrices of sizes {lean}`i` and {lean}`j`, along the index
+type {lean}`ι`, has size $`i + j + 1`. -/
 theorem mul_mem_matsOfSize {M : Matrix κ ι A} {N : Matrix ι n A} (hM : M ∈ S.matsOfSize i)
     (hN : N ∈ S.matsOfSize j) : M * N ∈ S.matsOfSize (i + j + 1) :=
   fun a b => S.dotProduct_mem (fun l => hM a l) (fun l => hN l b)
 
-/-- **The size of the form**: `⟨u, v⟩ = star u ⬝ᵥ J *ᵥ v` has size `i + j + 3` for vectors `u`
-of size `i` and `v` of size `j`. -/
+/-- *The size of the form*: $`\langle u, v \rangle` = {lean}`star u ⬝ᵥ J *ᵥ v` has size $`i + j + 3`
+for vectors {lean}`u` of size {lean}`i` and {lean}`v` of size {lean}`j`. -/
 theorem star_dotProduct_mulVec_mem {u v : ι → A} (hu : u ∈ S.vecsOfSize i)
     (hv : v ∈ S.vecsOfSize j) : star u ⬝ᵥ J *ᵥ v ∈ S.ofSize (i + j + 3) := by
   have h := S.dotProduct_mem ((S.star_mem_vecsOfSize_iff).mpr hu)
@@ -308,13 +320,14 @@ variable {B : Type*} [NormedCommRing B] [NormOneClass B] [StarRing B] [NormedSta
   {K : Matrix ι ι B}
 
 omit [DecidableEq ι] in
-/-- A scale `L ≥ #ι + 1` is at least `1`. -/
+/-- A scale {lean}`L ≥ Fintype.card ι + 1` is at least $`1`. -/
 private theorem one_le_of_card_add_one_le {L : ℝ} (hL : (Fintype.card ι : ℝ) + 1 ≤ L) : 1 ≤ L :=
   (le_add_of_nonneg_left (Nat.cast_nonneg _)).trans hL
 
-/-- **The size at a real place**: in a normed commutative ring with an isometric involution, the
-numbers of norm at most `L ^ i` are a size for a Gram matrix `K` whenever the scale `L` is at
-least `#ι + 1` and bounds the norms of the entries of `K` and `K⁻¹`. -/
+/-- *The size at a real place*: in a normed commutative ring with an isometric involution, the
+numbers of norm at most $`L^i` are a size for a Gram matrix {lean}`K` whenever the scale {lean}`L`
+is at least {lean}`Fintype.card ι + 1` and bounds the norms of the entries of {lean}`K` and
+$`K^{-1}`. -/
 def ofNorm (L : ℝ) (hL : (Fintype.card ι : ℝ) + 1 ≤ L) (hK : ∀ a b, ‖K a b‖ ≤ L)
     (hK' : ∀ a b, ‖K⁻¹ a b‖ ≤ L) : GramSize K where
   ofSize i := {x | ‖x‖ ≤ L ^ i}
@@ -350,9 +363,10 @@ end ofNorm
 
 section ofSubring
 
-/-- **The size at finite places**: for a `star`-stable subring `O` of `A` (the integers) and a
-self-adjoint element `α ∈ O` such that `α • J` and `α • J⁻¹` have entries in `O`, the numbers `x`
-with `α ^ i * x ∈ O` are a size for `J`. -/
+/-- *The size at finite places*: for a {name}`star`-stable subring {lean}`O` of {lean}`A` (the
+integers) and a self-adjoint element $`\alpha \in O` such that $`\alpha \cdot J` and
+$`\alpha \cdot J^{-1}` have entries in {lean}`O`, the numbers $`x` with $`\alpha^i \cdot x \in O`
+are a size for {lean}`J`. -/
 def ofSubring (O : Subring A) (hO : ∀ x ∈ O, star x ∈ O) (α : A) (hα : α ∈ O)
     (hα' : IsSelfAdjoint α) (hJ : ∀ a b, α * J a b ∈ O) (hJ' : ∀ a b, α * J⁻¹ a b ∈ O) :
     GramSize J where

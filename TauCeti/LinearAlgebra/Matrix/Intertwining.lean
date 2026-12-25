@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix intertwining relations
 
 A rectangular matrix intertwining two square matrices also intertwines their powers.
-`map_mul_eq_mul_of_mul_eq_one` shows that taking a two-sided inverse reverses the direction
-of a twisted intertwining relation.
+{forward (full := Matrix.map_mul_eq_mul_of_mul_eq_one)}`map_mul_eq_mul_of_mul_eq_one` shows that
+taking a two-sided inverse reverses the direction of a twisted intertwining relation.
 -/
 
 public section
@@ -32,7 +35,7 @@ theorem pow_mul_eq_mul_pow_of_mul_eq_mul {m n R : Type*}
 variable {R : Type*} [Semiring R]
 
 /-- A two-sided inverse of a horizontal matrix is horizontal in the opposite direction: if
-`σ(H) A = B H`, `G H = 1` and `H G = 1`, then `σ(G) B = A G`. -/
+$`\sigma(H) A = B H`, {lean}`G * H = 1` and {lean}`H * G = 1`, then $`\sigma(G) B = A G`. -/
 theorem map_mul_eq_mul_of_mul_eq_one {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
     [DecidableEq n] (σ : R →+* R) {A : Matrix m m R} {B : Matrix n n R} {H : Matrix n m R}
     {G : Matrix m n R} (hGH : G * H = 1) (hHG : H * G = 1) (h : H.map σ * A = B * H) :

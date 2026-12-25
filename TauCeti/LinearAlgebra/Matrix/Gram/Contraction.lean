@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-! # Finite Gram contractions -/
 
 public section

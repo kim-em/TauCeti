@@ -19,45 +19,53 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.Matrix.Spanning
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lie subalgebras of `𝔤𝔩₂` meeting a complex structure
+# Lie subalgebras of $`\mathfrak{gl}_2` meeting a complex structure
 
-Let `k ⊆ K` be fields in which `-1` is not a square, such as `ℚ ⊆ ℝ`, and let `J ∈ M₂(K)` be a
-complex structure, `J * J = -1`. This file shows that a `k`-subspace `L` of `M₂(k)` which is closed
-under commutators and contains the identity and the shadows `J.map π` of `J` under all `k`-linear
-forms `π : K → k` is all of `M₂(k)`, unless some non-scalar matrix of `L` commutes with `J`.
+Let $`k \subseteq K` be fields in which $`-1` is not a square, such as
+$`\mathbb{Q} \subseteq \mathbb{R}`, and let $`J \in M_2(K)` be a complex structure,
+$`J \cdot J = -1`. This file shows that a $`k`-subspace $`L` of $`M_2(k)` which is closed under
+commutators and contains the identity and the shadows $`\pi(J)` (the matrix $`J` with $`\pi` applied
+to each entry) of $`J` under all $`k`-linear forms $`\pi : K \to k` is all of $`M_2(k)`, unless some
+non-scalar matrix of $`L` commutes with $`J`.
 
 This is the Lie-algebra computation behind the Mumford–Tate group of an elliptic curve without
-complex multiplication: there `L` is the Lie algebra of the Mumford–Tate group, `J` is the matrix of
-multiplication by `i` in a rational basis of `H₁`, and the matrices commuting with `J` are the
-complex multiplications.
+complex multiplication: there $`L` is the Lie algebra of the Mumford–Tate group, $`J` is the matrix
+of multiplication by $`i` in a rational basis of $`H_1`, and the matrices commuting with $`J` are
+the complex multiplications.
 
 ## Main declarations
 
-* `Matrix.eq_zero_and_eq_zero_of_smul_one_add_smul_mul_eq_zero`: if `J * J = -1` and `-1` is not a
-  square, `a • 1 + b • J` kills no nonzero matrix unless `a = b = 0`.
-* `Matrix.linearIndependent_one_self_mul_of_mul_self_eq_neg_one_of_mul_eq_neg_mul`: if `J * J = -1`
-  and a nonzero `Y` anticommutes with `J`, then `1, J, Y, J * Y` are linearly independent.
-* `Matrix.eq_top_of_not_commute_of_mul_self_eq_neg_one`: a subspace of `M₂(K)` closed under
-  commutators which contains `1`, `J` and a matrix not commuting with `J` is everything.
-* `Matrix.eq_top_of_forall_map_mem_of_mul_self_eq_neg_one`: the statement over `k` above.
+* {forward}`Matrix.eq_zero_and_eq_zero_of_smul_one_add_smul_mul_eq_zero`: if $`J \cdot J = -1` and
+  $`-1` is not a square, $`a \cdot 1 + b \cdot J` kills no nonzero matrix unless $`a = b = 0`.
+* {forward}`Matrix.linearIndependent_one_self_mul_of_mul_self_eq_neg_one_of_mul_eq_neg_mul`: if
+  $`J \cdot J = -1` and a nonzero $`Y` anticommutes with $`J`, then $`1, J, Y, J \cdot Y` are
+  linearly independent.
+* {forward}`Matrix.eq_top_of_not_commute_of_mul_self_eq_neg_one`: a subspace of $`M_2(K)` closed
+  under commutators which contains $`1`, $`J` and a matrix not commuting with $`J` is everything.
+* {forward}`Matrix.eq_top_of_forall_map_mem_of_mul_self_eq_neg_one`: the statement over $`k` above.
 
 ## The argument
 
-The shadows of a matrix `X` over `K` determine it: `X` is a `K`-linear combination of the matrices
-`(X.map π).map (algebraMap k K)` (`Matrix.mem_span_range_map_map_algebraMap`), because the entries
-of `X` lie in a finite-dimensional `k`-subspace of `K` whose coordinate forms extend to `K`. So the
-`K`-span `V` of `L` contains `1` and `J`, and it is closed under commutators
-(`Matrix.mul_sub_mul_mem_span_range_map`).
+The shadows of a matrix $`X` over $`K` determine it: $`X` is a $`K`-linear combination of the
+matrices $`\operatorname{algebraMap}(\pi(X))` (entrywise, $`\pi` and then the algebra map from $`k`
+to $`K` applied to each entry of $`X`) ({name}`Matrix.mem_span_range_map_map_algebraMap`), because
+the entries of $`X` lie in a finite-dimensional $`k`-subspace of $`K` whose coordinate forms extend
+to $`K`. So the $`K`-span $`V` of $`L` contains $`1` and $`J`, and it is closed under commutators
+({name}`Matrix.mul_sub_mul_mem_span_range_map`).
 
-If a matrix `X` of `L` does not commute with `J`, then `Y = X + J X J`, which is `-1/2` times the
-double commutator of `X` with `J`, is nonzero and anticommutes with `J`, and `J Y` is the commutator
-of `J` and `X`. The four matrices `1, J, Y, J Y` lie in `V` and are linearly independent:
-conjugation by `J` negates the first two and fixes the last two, and `a • 1 + b • J` is invertible
-unless `a = b = 0`, since `(a • 1 - b • J) * (a • 1 + b • J) = (a ^ 2 + b ^ 2) • 1`. So
-`V = M₂(K)`, and then `L = M₂(k)`. If instead every matrix of `L` commutes with `J`, they are all
-scalar, so `J` is a scalar `c` with `c ^ 2 = -1`, which is impossible.
+If a matrix $`X` of $`L` does not commute with $`J`, then $`Y = X + J X J`, which is $`-1/2` times
+the double commutator of $`X` with $`J`, is nonzero and anticommutes with $`J`, and $`J Y` is the
+commutator of $`J` and $`X`. The four matrices $`1, J, Y, J Y` lie in $`V` and are linearly
+independent: conjugation by $`J` negates the first two and fixes the last two, and
+$`a \cdot 1 + b \cdot J` is invertible unless $`a = b = 0`, since
+$`(a \cdot 1 - b \cdot J) \cdot (a \cdot 1 + b \cdot J) = (a^2 + b^2) \cdot 1`. So $`V = M_2(K)`,
+and then $`L = M_2(k)`. If instead every matrix of $`L` commutes with $`J`, they are all scalar, so
+$`J` is a scalar $`c` with $`c^2 = -1`, which is impossible.
 -/
 
 public section
@@ -69,8 +77,8 @@ namespace Matrix
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] {n : Type*} [Fintype n] [DecidableEq n]
   {J Y : Matrix n n K}
 
-/-- Over a field in which `-1` is not a square, if `J * J = -1` then `a • 1 + b • J` is
-invertible unless `a = b = 0`: it kills no nonzero matrix. -/
+/-- Over a field in which $`-1` is not a square, if $`J \cdot J = -1` then $`a \cdot 1 + b \cdot J`
+is invertible unless $`a = b = 0`: it kills no nonzero matrix. -/
 theorem eq_zero_and_eq_zero_of_smul_one_add_smul_mul_eq_zero
     (hK : ¬IsSquare (-1 : K)) (hJ : J * J = -1) (hY : Y ≠ 0) {a b : K}
     (h : (a • 1 + b • J) * Y = 0) : a = 0 ∧ b = 0 := by
@@ -86,8 +94,9 @@ theorem eq_zero_and_eq_zero_of_smul_one_add_smul_mul_eq_zero
     exact ⟨mul_self_eq_zero.mp (by simpa using hab), rfl⟩
   · exact absurd ⟨a / b, by field_simp; linear_combination -hab⟩ hK
 
-/-- Over a field in which `-1` is not a square, if `J * J = -1` and the nonzero matrix `Y`
-anticommutes with `J`, the matrices `1, J, Y, J * Y` are linearly independent. -/
+/-- Over a field in which $`-1` is not a square, if $`J \cdot J = -1` and the nonzero matrix
+{lean}`Y` anticommutes with {lean}`J`, the matrices $`1, J, Y, J \cdot Y` are linearly independent.
+-/
 theorem linearIndependent_one_self_mul_of_mul_self_eq_neg_one_of_mul_eq_neg_mul [Nonempty n]
     (hK : ¬IsSquare (-1 : K)) (hJ : J * J = -1) (hYJ : Y * J = -(J * Y)) (hY : Y ≠ 0) :
     LinearIndependent K ![1, J, Y, J * Y] := by
@@ -126,11 +135,12 @@ theorem linearIndependent_one_self_mul_of_mul_self_eq_neg_one_of_mul_eq_neg_mul 
   intro i
   fin_cases i <;> assumption
 
-/-- **A Lie subalgebra of `𝔤𝔩₂(K)` through a complex structure and a matrix not commuting with
-it is everything.** Let `-1` not be a square in the field `K`, and let `V` be a subspace of
-`M₂(K)` closed under commutators which contains `1`, a complex structure `J` (`J * J = -1`) and a
-matrix `X` not commuting with `J`. Then `V = M₂(K)`: it contains the four linearly independent
-matrices `1, J, Y, J * Y`, for `Y = X + J X J`. -/
+/-- *A Lie subalgebra of $`\mathfrak{gl}_2(K)` through a complex structure and a matrix not
+commuting with it is everything.* Let $`-1` not be a square in the field {lean}`K`, and let
+{lean}`V` be a subspace of $`M_2(K)` closed under commutators which contains $`1`, a complex
+structure {lean}`J` ($`J \cdot J = -1`) and a matrix {lean}`X` not commuting with {lean}`J`. Then
+$`V = M_2(K)`: it contains the four linearly independent matrices $`1, J, Y, J \cdot Y`, for
+$`Y = X + J X J`. -/
 theorem eq_top_of_not_commute_of_mul_self_eq_neg_one (hK : ¬IsSquare (-1 : K))
     {V : Submodule K (Matrix (Fin 2) (Fin 2) K)} (hV : ∀ X ∈ V, ∀ Z ∈ V, X * Z - Z * X ∈ V)
     (h1 : 1 ∈ V) {J X : Matrix (Fin 2) (Fin 2) K} (hJ : J * J = -1) (hJV : J ∈ V) (hXV : X ∈ V)
@@ -164,11 +174,12 @@ theorem eq_top_of_not_commute_of_mul_self_eq_neg_one (hK : ¬IsSquare (-1 : K))
     Set.insert_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe]
   exact ⟨h1, hJV, hYV, hJYV⟩
 
-/-- **A Lie subalgebra of `𝔤𝔩₂(k)` meeting a complex structure.** Let `k ⊆ K` be fields with `-1`
-not a square in `K`, and let `J ∈ M₂(K)` satisfy `J * J = -1`. Let `L` be a `k`-subspace of
-`M₂(k)`, closed under commutators, which contains `1` and the shadow `J.map π` of `J` for every
-`k`-linear form `π : K → k`. If every matrix of `L` commuting with `J` is scalar, then `L` is all of
-`M₂(k)`. -/
+/-- *A Lie subalgebra of $`\mathfrak{gl}_2(k)` meeting a complex structure.* Let $`k \subseteq K` be
+fields with $`-1` not a square in {lean}`K`, and let $`J \in M_2(K)` satisfy $`J \cdot J = -1`. Let
+{lean}`L` be a {lean}`k`-subspace of $`M_2(k)`, closed under commutators, which contains $`1` and
+the shadow $`\pi(J)` (the matrix $`J` with $`\pi` applied to each entry) of {lean}`J` for every
+{lean}`k`-linear form $`\pi : K \to k`. If every matrix of {lean}`L` commuting with {lean}`J` is
+scalar, then {lean}`L` is all of $`M_2(k)`. -/
 theorem eq_top_of_forall_map_mem_of_mul_self_eq_neg_one (hK : ¬IsSquare (-1 : K))
     {L : Submodule k (Matrix (Fin 2) (Fin 2) k)} (hL : ∀ A ∈ L, ∀ B ∈ L, A * B - B * A ∈ L)
     (h1 : 1 ∈ L) {J : Matrix (Fin 2) (Fin 2) K} (hJ : J * J = -1)

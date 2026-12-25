@@ -7,11 +7,14 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Bilinear
 public import TauCeti.Data.Finsupp.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix multiplication for finitely supported Laurent families
 
-`Finsupp.laurentMatrixMul` convolves the coefficients of two Laurent families of matrices.
+{forward}`Finsupp.laurentMatrixMul` convolves the coefficients of two Laurent families of matrices.
 -/
 
 public noncomputable section
@@ -36,7 +39,7 @@ theorem laurentMatrixMul_def [NonUnitalNonAssocSemiring R] [Fintype n]
       F.sum fun i A ↦ G.sum fun j B ↦ single (i + j) (A * B) := by
   simp only [laurentMatrixMul, laurentConv_def, Matrix.mulAddMonoidHom_apply]
 
-/-- Formula for the degree-`k` coefficient of the convolution `F.laurentMatrixMul G`. -/
+/-- Formula for the degree-{lean}`k` coefficient of the convolution {lean}`F.laurentMatrixMul G`. -/
 theorem laurentMatrixMul_apply [NonUnitalNonAssocSemiring R] [Fintype n]
     (F : ℤ →₀ Matrix m n R) (G : ℤ →₀ Matrix n l R) (k : ℤ) :
     F.laurentMatrixMul G k = ∑ i ∈ F.support, F i * G (k - i) := by
@@ -50,13 +53,13 @@ theorem laurentMatrixMul_apply [NonUnitalNonAssocSemiring R] [Fintype n]
   simpa only [laurentMatrixMul, Matrix.mulAddMonoidHom_apply] using
     laurentConv_single_single Matrix.mulAddMonoidHom i j A B
 
-/-- Laurent convolution with `0` on the left vanishes. -/
+/-- Laurent convolution with $`0` on the left vanishes. -/
 @[simp] theorem zero_laurentMatrixMul [NonUnitalNonAssocSemiring R] [Fintype n]
     (G : ℤ →₀ Matrix n l R) :
     (0 : ℤ →₀ Matrix m n R).laurentMatrixMul G = 0 :=
   zero_laurentConv _ G
 
-/-- Laurent convolution with `0` on the right vanishes. -/
+/-- Laurent convolution with $`0` on the right vanishes. -/
 @[simp] theorem laurentMatrixMul_zero [NonUnitalNonAssocSemiring R] [Fintype n]
     (F : ℤ →₀ Matrix m n R) :
     F.laurentMatrixMul (0 : ℤ →₀ Matrix n l R) = 0 :=
@@ -83,12 +86,12 @@ theorem laurentMatrixMul_assoc {p : Type*} [NonUnitalSemiring R] [Fintype n] [Fi
   intros
   simp only [Matrix.mulAddMonoidHom_apply, Matrix.mul_assoc]
 
-/-- The family `single 0 1` is a right unit for Laurent convolution. -/
+/-- The family {lean}`single 0 1` is a right unit for Laurent convolution. -/
 @[simp] theorem laurentMatrixMul_single_zero_one [NonAssocSemiring R] [Fintype n] [DecidableEq n]
     (F : ℤ →₀ Matrix m n R) : F.laurentMatrixMul (single 0 1) = F :=
   laurentConv_single_zero_right _ 1 (fun A ↦ by simp) F
 
-/-- The family `single 0 1` is a left unit for Laurent convolution. -/
+/-- The family {lean}`single 0 1` is a left unit for Laurent convolution. -/
 @[simp] theorem single_zero_one_laurentMatrixMul [NonAssocSemiring R] [Fintype m] [DecidableEq m]
     (F : ℤ →₀ Matrix m n R) : (single 0 1).laurentMatrixMul F = F :=
   single_zero_laurentConv _ 1 (fun A ↦ by simp) F

@@ -12,13 +12,16 @@ public import TauCeti.LinearAlgebra.Matrix.PathWeight
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-walk weights and cycle means
 
 A closed walk is a nonempty word read cyclically; vertices may repeat. Its weight is the sum
 of its arc weights, including the arc from the last vertex back to the first. For a max-plus
-matrix, `Matrix.cycleMeans` consists of the means of closed walks of finite weight.
+matrix, {forward}`Matrix.cycleMeans` consists of the means of closed walks of finite weight.
 Keeping all closed walks, rather than only simple cycles, allows a walk extracted from an
 eigenvector's maximizing arcs to witness membership directly.
 
@@ -56,8 +59,8 @@ section Saturated
 
 variable [AddCancelCommMonoid R]
 
-/-- If `A (c t) (c (t + 1)) + x (c (t + 1)) = μ + x (c t)` along a closed walk `c`
-and the coordinates of `x` on that walk are finite, its weight is `(k + 1) • μ`. -/
+/-- If {lean}`∀ t, A (c t) (c (t + 1)) + x (c (t + 1)) = μ + x (c t)` along a closed walk {lean}`c`
+and the coordinates of {lean}`x` on that walk are finite, its weight is $`(k + 1) \cdot \mu`. -/
 theorem cycleWeight_eq_of_saturated (A : Matrix n n (WithBot R)) {μ : R} {x : n → WithBot R}
     {k : ℕ} (c : Fin (k + 1) → n) (hx : ∀ t, x (c t) ≠ ⊥)
     (hc : ∀ t, A (c t) (c (t + 1)) + x (c (t + 1)) = μ + x (c t)) :
@@ -75,8 +78,9 @@ section Potential
 
 variable [AddCommMonoid R]
 
-/-- If `A (c t) (c (t + 1)) + x (c (t + 1)) ≤ x (c t)` along a closed walk `c` of finite weight
-and `x` is finite at one vertex of `c`, then `x` is finite at every vertex of `c`. -/
+/-- If {lean}`A (c t) (c (t + 1)) + x (c (t + 1)) ≤ x (c t)` along a closed walk {lean}`c` of finite
+weight and {lean}`x` is finite at one vertex of {lean}`c`, then {lean}`x` is finite at every vertex
+of {lean}`c`. -/
 theorem apply_ne_bot_of_apply_add_le_of_cycleWeight_ne_bot [LE R] (A : Matrix n n (WithBot R))
     {x : n → WithBot R} {k : ℕ} {c : Fin (k + 1) → n} (hc : A.cycleWeight c ≠ ⊥)
     (hle : ∀ t, A (c t) (c (t + 1)) + x (c (t + 1)) ≤ x (c t)) {s : Fin (k + 1)}
@@ -91,8 +95,8 @@ theorem apply_ne_bot_of_apply_add_le_of_cycleWeight_ne_bot [LE R] (A : Matrix n 
     | cast u ih => exact hback _ (by rwa [add_right_comm, Fin.coeSucc_eq_succ])
   simpa using key (t - s)
 
-/-- If `A (c t) (c (t + 1)) + x (c (t + 1)) ≤ x (c t)` along a closed walk `c` of weight `0`, then
-each of these inequalities is an equality. -/
+/-- If {lean}`A (c t) (c (t + 1)) + x (c (t + 1)) ≤ x (c t)` along a closed walk {lean}`c` of weight
+$`0`, then each of these inequalities is an equality. -/
 theorem apply_add_eq_of_cycleWeight_eq_zero [PartialOrder R] [IsOrderedCancelAddMonoid R]
     (A : Matrix n n (WithBot R)) {x : n → WithBot R} {k : ℕ} {c : Fin (k + 1) → n}
     (hc : A.cycleWeight c = 0) (hle : ∀ t, A (c t) (c (t + 1)) + x (c (t + 1)) ≤ x (c t))
@@ -123,8 +127,8 @@ section Means
 
 variable [AddCommMonoid R]
 
-/-- The elements `μ` such that some nonempty closed walk of length `k + 1` has finite weight
-`(k + 1) • μ`. Over `ℝ`, these are the means of the finite-weight closed walks. -/
+/-- The elements $`\mu` such that some nonempty closed walk of length $`k + 1` has finite weight
+$`(k + 1) \cdot \mu`. Over $`\mathbb{R}`, these are the means of the finite-weight closed walks. -/
 def cycleMeans (A : Matrix n n (WithBot R)) : Set R :=
   {μ | ∃ k : ℕ, ∃ c : Fin (k + 1) → n, A.cycleWeight c = ↑((k + 1) • μ)}
 
@@ -153,7 +157,8 @@ section Bounds
 
 variable [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
 
-/-- If every closed walk weighs at most its length times `μ`, then `μ` bounds every cycle mean. -/
+/-- If every closed walk weighs at most its length times {lean}`μ`, then {lean}`μ` bounds every
+cycle mean. -/
 theorem mem_upperBounds_cycleMeans_of_cycleWeight_le (A : Matrix n n (WithBot R)) {μ : R}
     (h : ∀ (k : ℕ) (c : Fin (k + 1) → n), A.cycleWeight c ≤ ↑((k + 1) • μ)) :
     μ ∈ upperBounds A.cycleMeans := by
@@ -169,7 +174,7 @@ section Field
 
 variable [Field R] [CharZero R]
 
-/-- A closed walk of length `k + 1` and finite weight `v` has cycle mean `v / (k + 1)`. -/
+/-- A closed walk of length $`k + 1` and finite weight {lean}`v` has cycle mean $`v / (k + 1)`. -/
 theorem div_mem_cycleMeans_of_cycleWeight_eq (A : Matrix n n (WithBot R)) {k : ℕ}
     {c : Fin (k + 1) → n} {v : R} (hc : A.cycleWeight c = ↑v) : v / (k + 1) ∈ A.cycleMeans := by
   refine (A.mem_cycleMeans_iff _).mpr ⟨k, c, ?_⟩
@@ -199,8 +204,8 @@ section OrderedGroup
 
 variable [PartialOrder R] [IsOrderedAddMonoid R]
 
-/-- Subtracting the maximum cycle mean `μ` from every finite entry normalizes the maximum cycle
-mean to `0`. -/
+/-- Subtracting the maximum cycle mean {lean}`μ` from every finite entry normalizes the maximum
+cycle mean to $`0`. -/
 theorem isGreatest_cycleMeans_map_add_neg {A : Matrix n n (WithBot R)} {μ : R}
     (hμ : IsGreatest A.cycleMeans μ) :
     IsGreatest (A.map (· + ((-μ : R) : WithBot R))).cycleMeans 0 := by

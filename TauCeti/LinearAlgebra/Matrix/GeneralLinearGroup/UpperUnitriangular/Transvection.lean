@@ -7,24 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transvections in the upper-unitriangular group
 
-For a ring `R` and `i < j`, the transvection `e_ij(c) = 1 + c Eᵢⱼ` is upper unitriangular. This
-file bundles it as an element `TauCeti.UpperUnitriangularGroup.transvection` of `Uₘ(R)` and
-transfers the basic API of `TauCeti.transvectionUnit`: injectivity in the parameter, additivity,
-inverses and the Chevalley commutator relation `[e_ij(c), e_jl(d)] = e_il(cd)`. It also records
-the effect of right multiplication by `e_ij(c)` on the entries of a matrix, a column operation.
+For a ring $`R` and $`i < j`, the transvection $`e_{ij}(c) = 1 + c E_{ij}` is upper unitriangular.
+This file bundles it as an element {forward}`TauCeti.UpperUnitriangularGroup.transvection` of
+$`U_m(R)` and transfers the basic API of {name}`TauCeti.transvectionUnit`: injectivity in the
+parameter, additivity, inverses and the Chevalley commutator relation
+$`[e_{ij}(c), e_{jl}(d)] = e_{il}(cd)`. It also records the effect of right multiplication by
+$`e_{ij}(c)` on the entries of a matrix, a column operation.
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.transvection`: the transvection `e_ij(c)`, `i < j`, as an
-  element of `Uₘ(R)`.
-* `TauCeti.UpperUnitriangularGroup.commutatorElement_transvection`: the Chevalley commutator
-  relation in `Uₘ(R)`.
-* `TauCeti.UpperUnitriangularGroup.coe_mul_transvection_apply`: right multiplication by
-  `e_ij(c)` adds `c` times column `i` to column `j`.
+* {forward}`TauCeti.UpperUnitriangularGroup.transvection`: the transvection $`e_{ij}(c)`, $`i < j`,
+  as an element of $`U_m(R)`.
+* {forward}`TauCeti.UpperUnitriangularGroup.commutatorElement_transvection`: the Chevalley
+  commutator relation in $`U_m(R)`.
+* {forward}`TauCeti.UpperUnitriangularGroup.coe_mul_transvection_apply`: right multiplication by
+  $`e_{ij}(c)` adds $`c` times column $`i` to column $`j`.
 -/
 
 public section
@@ -38,7 +42,7 @@ universe u
 
 variable {R : Type u} [Ring R] {m : Type*} [Fintype m] [LinearOrder m] {i j l : m}
 
-/-- The transvection `e_ij(c) = 1 + c Eᵢⱼ` with `i < j`, as an element of `Uₘ(R)`. -/
+/-- The transvection $`e_{ij}(c) = 1 + c E_{ij}` with $`i < j`, as an element of $`U_m(R)`. -/
 def transvection (hij : i < j) (c : R) : upperUnitriangularGroup m R :=
   ⟨transvectionUnit hij.ne c, by
     rw [mem_iff, isUpperUnitriangular_def]
@@ -51,26 +55,26 @@ def transvection (hij : i < j) (c : R) : upperUnitriangularGroup m R :=
     · have hkk : ¬(i = k ∧ j = k) := fun h ↦ hij.ne (h.1.trans h.2.symm)
       simp [coe_transvectionUnit_eq_one_add_single, hkk]⟩
 
-/-- The underlying element of `GLₘ(R)` of `TauCeti.UpperUnitriangularGroup.transvection` is
-`TauCeti.transvectionUnit`. -/
+/-- The underlying element of $`\operatorname{GL}_m(R)` of
+{name}`TauCeti.UpperUnitriangularGroup.transvection` is {name}`TauCeti.transvectionUnit`. -/
 @[simp]
 theorem coe_transvection (hij : i < j) (c : R) :
     ((transvection hij c : upperUnitriangularGroup m R) : GL m R) = transvectionUnit hij.ne c :=
   (rfl)
 
-/-- The entry of `e_ij(c)` at `(i, j)` is `c`. -/
+/-- The entry of $`e_{ij}(c)` at $`(i, j)` is {lean}`c`. -/
 theorem coe_transvection_apply_same (hij : i < j) (c : R) :
     (((transvection hij c : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) i j = c := by
   rw [coe_transvection, coe_transvectionUnit_apply_same]
 
-/-- Away from `(i, j)` the entries of `e_ij(c)` are those of the identity. -/
+/-- Away from $`(i, j)` the entries of $`e_{ij}(c)` are those of the identity. -/
 theorem coe_transvection_apply_of_ne (hij : i < j) (c : R) {a b : m} (h : ¬(i = a ∧ j = b)) :
     (((transvection hij c : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) a b =
       (1 : Matrix m m R) a b := by
   rw [coe_transvection, coe_transvectionUnit_eq_one_add_single, Matrix.add_apply,
     single_apply_of_ne _ _ _ _ _ h, add_zero]
 
-/-- The value of `u (e_ij(c) - 1) v` is `u i * c * v j`. -/
+/-- The value of $`u (e_{ij}(c) - 1) v` is {lean}`u i * c * v j`. -/
 theorem dotProduct_transvection_sub_one_mulVec (hij : i < j) (c : R) (u v : m → R) :
     u ⬝ᵥ (((((transvection hij c : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) - 1) *ᵥ
       v) = u i * c * v j := by
@@ -111,12 +115,13 @@ theorem transvection_inv (hij : i < j) (c : R) :
     (transvection hij c)⁻¹ = transvection hij (-c) :=
   Subtype.ext (transvectionUnit_inv hij.ne c)
 
-/-- The Chevalley commutator relation in `Uₘ(R)`: `[e_ij(c), e_jl(d)] = e_il(cd)`. -/
+/-- The Chevalley commutator relation in $`U_m(R)`: $`[e_{ij}(c), e_{jl}(d)] = e_{il}(cd)`. -/
 theorem commutatorElement_transvection (hij : i < j) (hjl : j < l) (c d : R) :
     ⁅transvection hij c, transvection hjl d⁆ = transvection (hij.trans hjl) (c * d) :=
   Subtype.ext (commutatorElement_transvectionUnit hij.ne hjl.ne (hij.trans hjl).ne c d)
 
-/-- Right multiplication by `e_ij(c)` adds `c` times column `i` to column `j`. -/
+/-- Right multiplication by $`e_{ij}(c)` adds {lean}`c` times column {lean}`i` to column {lean}`j`.
+-/
 theorem coe_mul_transvection_apply (g : upperUnitriangularGroup m R) (hij : i < j)
     (c : R) (k l : m) :
     (((g * transvection hij c : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) k l =

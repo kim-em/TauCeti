@@ -13,43 +13,52 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Valuation.Pair
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive frames over a valuation pair
 
-Let `R ⊆ A` be a valuation pair (`Subring.IsValuationPair R`), for instance the integral finite
-adeles inside the finite adeles of a Dedekind domain
-(`IsDedekindDomain.FiniteAdeleRing.isValuationPair_integralAdeles`). An `n × p` matrix `X` over
-`A` with a left inverse over `A` becomes *primitive*, the image of a matrix over `R` with a left
-inverse over `R`, after right multiplication by an element of `GL_p(A)`, and this element can be
-chosen block upper triangular for any ranking of the columns by a preorder.
+Let $`R \subseteq A` be a valuation pair ({name}`Subring.IsValuationPair` of $`R`), for instance the
+integral finite adeles inside the finite adeles of a Dedekind domain
+({name (scope := "TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic")}`IsDedekindDomain.FiniteAdeleRing.isValuationPair_integralAdeles`).
+An $`n \times p` matrix $`X` over $`A` with a left inverse over $`A` becomes _primitive_, the image
+of a matrix over $`R` with a left inverse over $`R`, after right multiplication by an element of
+$`\operatorname{GL}_p(A)`, and this element can be chosen block upper triangular for any ranking of
+the columns by a preorder.
 
 ## Main results
 
-* `Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`: for a ranking `wt` of the columns
-  by a preorder, some `b ∈ GL_p(A)` block upper triangular for `wt` makes `X b` primitive.
+* {forward}`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`: for a ranking $`wt` of the
+  columns by a preorder, some $`b \in \operatorname{GL}_p(A)` block upper triangular for $`wt` makes
+  $`X b` primitive.
 
 ## Method
 
-Refine `wt` to a ranking `r : p → ℕ` that strictly increases along `wt`
-(`TauCeti.exists_injective_nat_lt_of_apply_lt`). Triangular row reduction over the valuation pair
-(`Subring.IsValuationPair.exists_blockTriangular_and_eq_zero_off_range`) gives `W ∈ GL_n(R)` with
-`W X = E T`, where `E` is the standard frame on the image of an embedding `p ↪ n` and `T` is
-block triangular for `r`. The left inverse of `X` makes `T` invertible, and `b = T⁻¹`,
-`Y = W⁻¹ E` and `M = Eᵀ W` work. Inverting needs the linear order on `ℕ`
-(`Matrix.blockTriangular_inv_of_blockTriangular`), and triangularity for `r` implies it for `wt`.
+Refine $`wt` to a ranking $`r : p \to \mathbb{N}` that strictly increases along $`wt`
+({name}`TauCeti.exists_injective_nat_lt_of_apply_lt`). Triangular row reduction over the valuation
+pair ({name}`Subring.IsValuationPair.exists_blockTriangular_and_eq_zero_off_range`) gives
+$`W \in \operatorname{GL}_n(R)` with $`W X = E T`, where $`E` is the standard frame on the image of
+an embedding $`p \hookrightarrow n` and $`T` is block triangular for $`r`. The left inverse of $`X`
+makes $`T` invertible, and $`b = T^{-1}`, $`Y = W^{-1} E` and $`M = E^T W` work. Inverting needs the
+linear order on $`\mathbb{N}` ({name}`Matrix.blockTriangular_inv_of_blockTriangular`), and
+triangularity for $`r` implies it for $`wt`.
 
 ## Provenance
 
-`New.IsValuationPair.exists_isPrimitiveMatrix_mul` in
-`src/Lib/General/LinearAlgebra/HermiteForm.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), with the same statement and proof plan.
+The source's lemma on primitive matrices over valuation pairs in
+[src/Lib/General/LinearAlgebra/HermiteForm.lean][HermiteForm] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), with the same statement and proof plan.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), part 1,
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), part 1,
   §3.3.2.
+
+[HermiteForm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/HermiteForm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,10 +70,11 @@ namespace Subring
 variable {A : Type*} [CommRing A] {R : Subring A} {n p α : Type*} [Fintype n] [Fintype p]
   [DecidableEq p] [Preorder α]
 
-/-- **Primitive frames up to block triangular changes of basis.** Let `R ⊆ A` be a valuation pair,
-`X` an `n × p` matrix over `A` with a left inverse and `wt` a ranking of `p` by a preorder. Then
-`X b` is primitive (the image of a matrix `Y` over `R` with a left inverse over `R`) for some
-`b ∈ GL_p(A)` block upper triangular for `wt`. -/
+/-- *Primitive frames up to block triangular changes of basis.* Let $`R \subseteq A` be a valuation
+pair, {lean}`X` an $`n \times p` matrix over {lean}`A` with a left inverse and {lean}`wt` a ranking
+of {lean}`p` by a preorder. Then $`X b` is primitive (the image of a matrix $`Y` over {lean}`R` with
+a left inverse over {lean}`R`) for some $`b \in \operatorname{GL}_p(A)` block upper triangular for
+{lean}`wt`. -/
 theorem IsValuationPair.exists_blockTriangular_mul_eq_map (hR : R.IsValuationPair)
     (wt : p → α) {X : Matrix n p A} {L : Matrix p n A} (hL : L * X = 1) :
     ∃ b : GL p A, (b : Matrix p p A).BlockTriangular wt ∧ ∃ (Y : Matrix n p R) (M : Matrix p n R),

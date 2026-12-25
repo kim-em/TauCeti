@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Commutation with a universal diagonal matrix
 
@@ -17,7 +19,7 @@ The diagonal entries are universal characters in a monoid algebra, rather than s
 values of those characters at a single point.
 
 The coefficient argument follows
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Centralizer`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Centralizer`.
 -/
 
 public section

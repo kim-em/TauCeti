@@ -9,64 +9,71 @@ public import TauCeti.Algebra.GroupAction.Trivial
 public import TauCeti.GroupTheory.GroupExtension.Cohomology
 public import TauCeti.GroupTheory.GroupExtension.Of.Surjective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corner extension of the upper-unitriangular group
 
-Index the rows and columns of `U = Uₙ₊₁(R)` by `0, …, n`, with `n ≥ 1`, and let `Z` be its
-centre. For every ring `R` the corner transvections `t ↦ e₀ₙ(t)` form an injective homomorphism
-from the additive group of `R` onto `Z` (`TauCeti.UpperUnitriangularGroup.cornerHom`,
-`TauCeti.UpperUnitriangularGroup.range_cornerHom`). This gives the central extension
+Index the rows and columns of $`U = U_{n+1}(R)` by $`0, \ldots, n`, with $`n \ge 1`, and let $`Z` be
+its centre. For every ring $`R` the corner transvections $`t \mapsto e_{0n}(t)` form an injective
+homomorphism from the additive group of $`R` onto $`Z`
+({forward}`TauCeti.UpperUnitriangularGroup.cornerHom`,
+{forward}`TauCeti.UpperUnitriangularGroup.range_cornerHom`). This gives the central extension
 
-```text
+```
 1 → R → U → U/Z → 1,
 ```
 
-the *corner extension* (`TauCeti.UpperUnitriangularGroup.cornerExtension`). Every class modulo `Z`
-has exactly one representative whose corner entry `(0, n)` vanishes; this is the normalized
-section `s` of the extension (`TauCeti.UpperUnitriangularGroup.cornerSection`), and its factor set
-is
+the _corner extension_ ({forward}`TauCeti.UpperUnitriangularGroup.cornerExtension`). Every class
+modulo $`Z` has exactly one representative whose corner entry $`(0, n)` vanishes; this is the
+normalized section $`s` of the extension ({forward}`TauCeti.UpperUnitriangularGroup.cornerSection`),
+and its factor set is
 
-```text
+```
 s(x) s(y) s(xy)⁻¹ = e₀ₙ( ∑_{0 < m < n} x₀ₘ y_{mn} ),
 ```
 
-with a plus sign, where `x₀ₘ` and `y_{mn}` are entries of arbitrary representatives of `x` and
-`y`: they are away from the corner, so well defined modulo `Z`. For `R : Type` the class `u` of
-this factor set in `H²(U/Z, R)`, for the trivial action, classifies the corner extension
-(`TauCeti.UpperUnitriangularGroup.nonempty_equiv_cornerExtension_iff`). Over a nontrivial ring it
-vanishes exactly when `n = 1`, where `U/Z` is trivial: for `n ≥ 2` the factor set takes different
-values on the commuting classes of `e₀₁(1)` and `e₁ₙ(1)` in the two orders, which a coboundary
-cannot do. The factor set is natural under ring homomorphisms between commutative rings.
+with a plus sign, where $`x_{0m}` and $`y_{mn}` are entries of arbitrary representatives of $`x` and
+$`y`: they are away from the corner, so well defined modulo $`Z`. For $`R` in {lean}`Type` the class
+$`u` of this factor set in $`H^2(U/Z, R)`, for the trivial action, classifies the corner extension
+({forward}`TauCeti.UpperUnitriangularGroup.nonempty_equiv_cornerExtension_iff`). Over a nontrivial
+ring it vanishes exactly when $`n = 1`, where $`U/Z` is trivial: for $`n \ge 2` the factor set takes
+different values on the commuting classes of $`e_{01}(1)` and $`e_{1n}(1)` in the two orders, which
+a coboundary cannot do. The factor set is natural under ring homomorphisms between commutative
+rings.
 
-The corner extension is the lifting problem behind Massey products. Defining systems of an
-`n`-fold Massey product correspond to homomorphisms `β : Γ → U/Z` with prescribed adjacent
-entries, and the Massey product contains zero exactly when some such `β` lifts to `U` (Dwyer's
+The corner extension is the lifting problem behind Massey products. Defining systems of an $`n`-fold
+Massey product correspond to homomorphisms $`\beta : \Gamma \to U/Z` with prescribed adjacent
+entries, and the Massey product contains zero exactly when some such $`\beta` lifts to $`U` (Dwyer's
 criteria). The value of a defining system is minus the pullback of the factor set along its
-homomorphism `β`
-(`TauCeti.ContCohomology.DefiningSystem.value_eq_neg_toAdd_cornerFactorSet`).
+homomorphism $`\beta`
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Massey.Dwyer")}`TauCeti.ContCohomology.DefiningSystem.value_eq_neg_toAdd_cornerFactorSet`).
 
 ## Main declarations
 
-* `TauCeti.UpperUnitriangularGroup.cornerHom`: the corner transvections `R → U`, injective with
-  image the centre.
-* `TauCeti.UpperUnitriangularGroup.cornerExtension`: the central extension of `U/Z` by `R`.
-* `TauCeti.UpperUnitriangularGroup.cornerSection`: its section with corner entry zero,
-  characterized by `TauCeti.UpperUnitriangularGroup.eq_cornerSection_iff`.
-* `TauCeti.UpperUnitriangularGroup.cornerSection_mul_cornerSection`: the multiplication rule of
-  the section.
-* `TauCeti.UpperUnitriangularGroup.cornerFactorSet`, with
-  `TauCeti.UpperUnitriangularGroup.cornerFactorSet_mk`: its factor set and the formula above.
-* `TauCeti.UpperUnitriangularGroup.cornerExtensionClass`: the class `u ∈ H²(U/Z, R)`, which
-  classifies the extension and vanishes exactly when `n = 1`
-  (`TauCeti.UpperUnitriangularGroup.cornerExtensionClass_eq_zero_iff`).
-* `TauCeti.UpperUnitriangularGroup.toAdd_cornerFactorSet_map`: naturality in the ring.
+* {forward}`TauCeti.UpperUnitriangularGroup.cornerHom`: the corner transvections $`R \to U`,
+  injective with image the centre.
+* {forward}`TauCeti.UpperUnitriangularGroup.cornerExtension`: the central extension of $`U/Z` by
+  $`R`.
+* {forward}`TauCeti.UpperUnitriangularGroup.cornerSection`: its section with corner entry zero,
+  characterized by {forward}`TauCeti.UpperUnitriangularGroup.eq_cornerSection_iff`.
+* {forward}`TauCeti.UpperUnitriangularGroup.cornerSection_mul_cornerSection`: the multiplication
+  rule of the section.
+* {forward}`TauCeti.UpperUnitriangularGroup.cornerFactorSet`, with
+  {forward}`TauCeti.UpperUnitriangularGroup.cornerFactorSet_mk`: its factor set and the formula
+  above.
+* {forward}`TauCeti.UpperUnitriangularGroup.cornerExtensionClass`: the class $`u \in H^2(U/Z, R)`,
+  which classifies the extension and vanishes exactly when $`n = 1`
+  ({forward}`TauCeti.UpperUnitriangularGroup.cornerExtensionClass_eq_zero_iff`).
+* {forward}`TauCeti.UpperUnitriangularGroup.toAdd_cornerFactorSet_map`: naturality in the ring.
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, Duke Math. J.
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, Duke Math. J.
   172 (2023), §2, pp. 4–5.
-* W. G. Dwyer, *Homology, Massey products and maps between groups*, J. Pure Appl. Algebra 6
+* W. G. Dwyer, _Homology, Massey products and maps between groups_, J. Pure Appl. Algebra 6
   (1975).
 -/
 
@@ -80,9 +87,10 @@ variable {R : Type*} [Ring R] {n : ℕ} [NeZero n]
 
 /-! ### The corner subgroup -/
 
-/-- The corner transvections `t ↦ e₀ₙ(t)` of `Uₙ₊₁(R)`, `n ≥ 1`, as a homomorphism from the
-additive group of `R`. It is injective (`TauCeti.UpperUnitriangularGroup.cornerHom_injective`)
-with image the centre (`TauCeti.UpperUnitriangularGroup.range_cornerHom`). -/
+/-- The corner transvections $`t \mapsto e_{0n}(t)` of $`U_{n+1}(R)`, $`n \ge 1`, as a homomorphism
+from the additive group of {lean}`R`. It is injective
+({forward}`TauCeti.UpperUnitriangularGroup.cornerHom_injective`) with image the centre
+({forward}`TauCeti.UpperUnitriangularGroup.range_cornerHom`). -/
 def cornerHom : Multiplicative R →* upperUnitriangularGroup (Fin (n + 1)) R where
   toFun t := transvection Fin.last_pos' t.toAdd
   map_one' := transvection_zero _
@@ -94,12 +102,12 @@ theorem cornerHom_apply (t : Multiplicative R) :
       transvection Fin.last_pos' t.toAdd :=
   (rfl)
 
-/-- Distinct elements of `R` give distinct corner transvections. -/
+/-- Distinct elements of {lean}`R` give distinct corner transvections. -/
 theorem cornerHom_injective :
     Function.Injective (cornerHom : Multiplicative R →* upperUnitriangularGroup (Fin (n + 1)) R) :=
   fun _ _ h ↦ Multiplicative.toAdd.injective (transvection_injective _ h)
 
-/-- The corner transvections are exactly the central elements of `Uₙ₊₁(R)`. -/
+/-- The corner transvections are exactly the central elements of $`U_{n+1}(R)`. -/
 theorem range_cornerHom :
     (cornerHom : Multiplicative R →* upperUnitriangularGroup (Fin (n + 1)) R).range =
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) := by
@@ -120,7 +128,7 @@ theorem cornerHom_mem_center (t : Multiplicative R) :
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) :=
   range_cornerHom (R := R) (n := n) ▸ ⟨t, rfl⟩
 
-/-- Right multiplication by `e₀ₙ(t)` adds `t` to the corner entry. -/
+/-- Right multiplication by $`e_{0n}(t)` adds {lean}`t` to the corner entry. -/
 theorem coe_mul_cornerHom_apply_zero_last (u : upperUnitriangularGroup (Fin (n + 1)) R)
     (t : Multiplicative R) :
     ((u * cornerHom t : upperUnitriangularGroup (Fin (n + 1)) R) : GL (Fin (n + 1)) R) 0
@@ -130,9 +138,9 @@ theorem coe_mul_cornerHom_apply_zero_last (u : upperUnitriangularGroup (Fin (n +
 
 /-! ### The corner extension and its section -/
 
-/-- **The corner extension** `1 → R → Uₙ₊₁(R) → Uₙ₊₁(R)/Z → 1`, `n ≥ 1`: the extension of the
-quotient by the centre `Z` by the additive group of `R`, included through the corner
-transvections `t ↦ e₀ₙ(t)`. It is central. -/
+/-- *The corner extension* $`1 \to R \to U_{n+1}(R) \to U_{n+1}(R)/Z \to 1`, $`n \ge 1`: the
+extension of the quotient by the centre $`Z` by the additive group of {lean}`R`, included through
+the corner transvections $`t \mapsto e_{0n}(t)`. It is central. -/
 noncomputable def cornerExtension :
     GroupExtension (Multiplicative R) (upperUnitriangularGroup (Fin (n + 1)) R)
       (upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -153,8 +161,8 @@ theorem cornerExtension_rightHom :
   GroupExtension.ofMulEquivKer_rightHom _ _
 
 /-- The section of the corner extension: the representative of a class modulo the centre whose
-corner entry `(0, n)` vanishes. It is characterized by
-`TauCeti.UpperUnitriangularGroup.eq_cornerSection_iff`. -/
+corner entry $`(0, n)` vanishes. It is characterized by
+{forward}`TauCeti.UpperUnitriangularGroup.eq_cornerSection_iff`. -/
 noncomputable def cornerSection : (cornerExtension (R := R) (n := n)).Section where
   toFun q := q.out * cornerHom (Multiplicative.ofAdd
     (-(q.out : GL (Fin (n + 1)) R) 0 (Fin.last n)))
@@ -169,7 +177,7 @@ private theorem cornerSection_apply
       (-(q.out : GL (Fin (n + 1)) R) 0 (Fin.last n))) :=
   (rfl)
 
-/-- The class of `cornerSection q` modulo the centre is `q`. -/
+/-- The class of {lean}`cornerSection q` modulo the centre is {lean}`q`. -/
 @[simp]
 theorem mk_cornerSection
     (q : upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -178,7 +186,7 @@ theorem mk_cornerSection
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) = q := by
   simpa using cornerSection.rightHom_section q
 
-/-- The corner entry of `cornerSection q` is zero. -/
+/-- The corner entry of {lean}`cornerSection q` is zero. -/
 @[simp]
 theorem cornerSection_apply_zero_last
     (q : upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -187,7 +195,8 @@ theorem cornerSection_apply_zero_last
       (Fin.last n) = 0 := by
   rw [cornerSection_apply, coe_mul_cornerHom_apply_zero_last, toAdd_ofAdd, add_neg_cancel]
 
-/-- **`cornerSection q` is the unique representative of `q` whose corner entry vanishes.** -/
+/-- *{lean}`cornerSection q` is the unique representative of {lean}`q` whose corner entry vanishes.*
+-/
 theorem eq_cornerSection_iff
     {q : upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)}
@@ -202,7 +211,8 @@ theorem eq_cornerSection_iff
     rw [h0, cornerSection_apply_zero_last]
   · exact mk_eq_mk_iff.1 (hq.trans (mk_cornerSection q).symm) i j hij hc
 
-/-- Away from the corner, the entries of the section at the class of `u` are those of `u`. -/
+/-- Away from the corner, the entries of the section at the class of {lean}`u` are those of
+{lean}`u`. -/
 theorem cornerSection_mk_apply_of_not (u : upperUnitriangularGroup (Fin (n + 1)) R)
     {i j : Fin (n + 1)} (hc : ¬ (i = 0 ∧ j = Fin.last n)) :
     ((cornerSection (QuotientGroup.mk u : upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -222,8 +232,9 @@ theorem cornerSection_one :
   (eq_cornerSection_iff.2 ⟨QuotientGroup.mk_one _, by
     rw [OneMemClass.coe_one, Units.val_one, one_apply_ne Fin.last_pos'.ne]⟩).symm
 
-/-- **The multiplication rule of the corner section**: the product of the sections at `x` and
-`y` is the section at `x * y` times the corner transvection of `∑_{0 < m < n} x₀ₘ y_{mn}`. -/
+/-- *The multiplication rule of the corner section*: the product of the sections at {lean}`x` and
+{lean}`y` is the section at $`x \cdot y` times the corner transvection of
+$`\sum_{0 < m < n} x_{0m} y_{mn}`. -/
 theorem cornerSection_mul_cornerSection
     (x y : upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) :
@@ -247,15 +258,15 @@ section FactorSet
 
 attribute [local instance] trivialMulDistribMulAction
 
-/-- The corner extension induces the trivial action of `Uₙ₊₁(R)/Z` on `R`, since it is
+/-- The corner extension induces the trivial action of $`U_{n+1}(R)/Z` on {lean}`R`, since it is
 central. -/
 theorem inducesAction_cornerExtension : (cornerExtension (R := R) (n := n)).InducesAction :=
   (GroupExtension.inducesAction_iff_smul_eq_self
     (by rw [cornerExtension_inl, range_cornerHom])).2 trivialMulDistribMulAction_smul
 
-/-- **The factor set of the corner extension**, read off its section with corner entry zero, for
-the trivial action of `Uₙ₊₁(R)/Z` on `R`. Its values are given by
-`TauCeti.UpperUnitriangularGroup.cornerFactorSet_mk`. -/
+/-- *The factor set of the corner extension*, read off its section with corner entry zero, for
+the trivial action of $`U_{n+1}(R)/Z` on {lean}`R`. Its values are given by
+{forward}`TauCeti.UpperUnitriangularGroup.cornerFactorSet_mk`. -/
 noncomputable def cornerFactorSet :
     FactorSet (upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (Multiplicative R) :=
@@ -270,8 +281,8 @@ theorem cornerHom_cornerFactorSet
       cornerSection x * cornerSection y * (cornerSection (x * y))⁻¹ := by
   rw [← cornerExtension_inl, cornerFactorSet, GroupExtension.inl_factorSet]
 
-/-- The factor set of the corner extension at `x` and `y` is `∑_{0 < m < n} x₀ₘ y_{mn}`, read on
-the representatives with corner entry zero. -/
+/-- The factor set of the corner extension at {lean}`x` and {lean}`y` is
+$`\sum_{0 < m < n} x_{0m} y_{mn}`, read on the representatives with corner entry zero. -/
 theorem cornerFactorSet_apply
     (x y : upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) :
@@ -283,8 +294,8 @@ theorem cornerFactorSet_apply
   rw [cornerHom_cornerFactorSet, cornerSection_mul_cornerSection, mul_assoc,
     ← (Subgroup.mem_center_iff.1 (cornerHom_mem_center _) _), mul_inv_cancel_left]
 
-/-- **The factor set of the corner extension** at the classes of `u` and `v` is
-`∑_{0 < m < n} u₀ₘ v_{mn}`, with a plus sign. -/
+/-- *The factor set of the corner extension* at the classes of {lean}`u` and {lean}`v` is
+$`\sum_{0 < m < n} u_{0m} v_{mn}`, with a plus sign. -/
 @[simp]
 theorem cornerFactorSet_mk (u v : upperUnitriangularGroup (Fin (n + 1)) R) :
     cornerFactorSet (QuotientGroup.mk u, QuotientGroup.mk v) = Multiplicative.ofAdd
@@ -309,11 +320,12 @@ attribute [local instance] trivialMulDistribMulAction
 
 open groupCohomology
 
-/-- **The class of the corner extension** `u ∈ H²(Uₙ₊₁(R)/Z, R)`, trivial action: the class of
-the factor set `TauCeti.UpperUnitriangularGroup.cornerFactorSet`. It does not depend on the
+/-- *The class of the corner extension* $`u \in H^2(U_{n+1}(R)/Z, R)`, trivial action: the class of
+the factor set {name}`TauCeti.UpperUnitriangularGroup.cornerFactorSet`. It does not depend on the
 normalized section
-(`TauCeti.UpperUnitriangularGroup.cohomologyClass_factorSet_cornerExtension`) and classifies the
-corner extension (`TauCeti.UpperUnitriangularGroup.nonempty_equiv_cornerExtension_iff`). -/
+({forward}`TauCeti.UpperUnitriangularGroup.cohomologyClass_factorSet_cornerExtension`) and
+classifies the corner extension
+({forward}`TauCeti.UpperUnitriangularGroup.nonempty_equiv_cornerExtension_iff`). -/
 noncomputable def cornerExtensionClass :
     H2 (Rep.ofMulDistribMulAction (upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (Multiplicative R)) :=
@@ -326,16 +338,16 @@ theorem cornerExtensionClass_def :
   (rfl)
 
 /-- Every normalized section of the corner extension has a factor set of class
-`TauCeti.UpperUnitriangularGroup.cornerExtensionClass`. -/
+{name}`TauCeti.UpperUnitriangularGroup.cornerExtensionClass`. -/
 theorem cohomologyClass_factorSet_cornerExtension (σ : (cornerExtension (R := R) (n := n)).Section)
     (hσ : σ 1 = 1) :
     (GroupExtension.factorSet σ hσ inducesAction_cornerExtension).cohomologyClass =
       cornerExtensionClass :=
   GroupExtension.cohomologyClass_factorSet_eq _ _ _ _ _
 
-/-- **The class `u` classifies the corner extension**: an extension of `Uₙ₊₁(R)/Z` by `R`
+/-- *The class $`u` classifies the corner extension*: an extension of $`U_{n+1}(R)/Z` by {lean}`R`
 inducing the trivial action is equivalent to the corner extension exactly when the factor set of
-one of its normalized sections has class `u`. -/
+one of its normalized sections has class $`u`. -/
 theorem nonempty_equiv_cornerExtension_iff {E : Type*} [Group E]
     {S : GroupExtension (Multiplicative R) E (upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R))}
@@ -344,8 +356,8 @@ theorem nonempty_equiv_cornerExtension_iff {E : Type*} [Group E]
       (GroupExtension.factorSet σ hσ hact).cohomologyClass = cornerExtensionClass :=
   GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq _ _ _ _ _ _
 
-/-- For `n ≥ 2`, the classes of `e₀₁(1)` and `e₁ₙ(1)` commute modulo the centre, but the factor
-set of the corner extension takes the values `1` and `0` on them in the two orders. -/
+/-- For $`n \ge 2`, the classes of $`e_{01}(1)` and $`e_{1n}(1)` commute modulo the centre, but the
+factor set of the corner extension takes the values $`1` and $`0` on them in the two orders. -/
 private theorem cornerFactorSet_ne_swap [Nontrivial R] (hn : 2 ≤ n) :
     ∃ x y : upperUnitriangularGroup (Fin (n + 1)) R ⧸
         Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R),
@@ -370,8 +382,8 @@ private theorem cornerFactorSet_ne_swap [Nontrivial R] (hn : 2 ≤ n) :
       rw [coe_transvection_apply_of_ne _ _ fun h ↦ hm1 h.2.symm,
         one_apply_ne (Finset.mem_Ioo.1 hm).1.ne, zero_mul]
 
-/-- **The corner extension splits exactly when `n = 1`**: over a nontrivial ring its class
-vanishes exactly when `n = 1`, where the quotient by the centre is trivial. -/
+/-- *The corner extension splits exactly when $`n = 1`*: over a nontrivial ring its class
+vanishes exactly when $`n = 1`, where the quotient by the centre is trivial. -/
 theorem cornerExtensionClass_eq_zero_iff [Nontrivial R] :
     cornerExtensionClass (R := R) (n := n) = 0 ↔ n = 1 := by
   rw [cornerExtensionClass, FactorSet.cohomologyClass_eq_zero_iff]
@@ -414,9 +426,9 @@ theorem map_cornerSection (f : R →+* S)
     rw [centerQuotientMap_mk]
   · rw [map_apply, cornerSection_apply_zero_last, map_zero]
 
-/-- **The factor set of the corner extension is natural in the ring**: a ring homomorphism
-`f : R → S` carries it to the pullback of the factor set over `S` along the induced map of the
-quotients by the centres (`TauCeti.UpperUnitriangularGroup.centerQuotientMap`). -/
+/-- *The factor set of the corner extension is natural in the ring*: a ring homomorphism
+$`f : R \to S` carries it to the pullback of the factor set over {lean}`S` along the induced map of
+the quotients by the centres ({name}`TauCeti.UpperUnitriangularGroup.centerQuotientMap`). -/
 theorem toAdd_cornerFactorSet_map (f : R →+* S)
     (x y : upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) :

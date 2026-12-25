@@ -7,41 +7,46 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Hankel.Atomic
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated Hamburger moment problem
 
-Given `m₀, …, m_{2k}`, when is there a measure `μ` on `ℝ` with `∫ xʲ dμ = m j` for `j ≤ 2k`?
-The answer is in terms of the Hankel section `H = hankelMatrix m (k + 1)` and its leading section
-`hankelMatrix m k`: such a measure exists if and only if `H` is positive semidefinite and either
-positive definite or *flat*, of the same rank as its leading section. In that case one such
-measure has exactly `rank H` atoms.
+Given $`m_0, \ldots, m_{2k}`, when is there a measure $`\mu` on $`\mathbb{R}` with
+$`\int x^j \, d\mu = m_j` for $`j \le 2k`? The answer is in terms of the Hankel section
+$`H = \operatorname{hankelMatrix}(m, k + 1)` and its leading section
+{forward_lean (ns := TauCeti.RepresentsUpTo)}`hankelMatrix m k`: such a measure exists if and only
+if $`H` is positive semidefinite and either positive definite or _flat_, of the same rank as its
+leading section. In that case one such measure has exactly $`\operatorname{rank} H` atoms.
 
-Necessity follows from the rank formula for a moment section: a singular section of size `k + 1`
-forces the support to have some `s ≤ k` points, and then both sections have rank `s`.
+Necessity follows from the rank formula for a moment section: a singular section of size $`k + 1`
+forces the support to have some $`s \le k` points, and then both sections have rank $`s`.
 Sufficiency goes through recursively generated sequences. A flat section has a kernel vector whose
-last coordinate is nonzero, so `m (a + k) = ∑_{i<k} φᵢ m (a + i)` for `a ≤ k`; a positive definite
-section is invertible, so `m (a + k + 1) = ∑_{i ≤ k} φᵢ m (a + i)` for `a ≤ k` for some `φ`.
-Either recurrence extends `m` to a full sequence solving it. That sequence has a positive
-semidefinite infinite Hankel matrix and a singular section, so it is the moment sequence of
-finitely many atoms, at most as many as the order of the recurrence.
+last coordinate is nonzero, so $`m (a + k) = \sum_{i<k} \varphi_i m (a + i)` for $`a \le k`; a
+positive definite section is invertible, so $`m (a + k + 1) = \sum_{i \le k} \varphi_i m (a + i)`
+for $`a \le k` for some $`\varphi`. Either recurrence extends $`m` to a full sequence solving it.
+That sequence has a positive semidefinite infinite Hankel matrix and a singular section, so it is
+the moment sequence of finitely many atoms, at most as many as the order of the recurrence.
 
 ## Main results
 
-* `TauCeti.RepresentsUpTo.posDef_or_rank_hankelMatrix_eq`: the section of size `k + 1` of a
-  sequence represented up to degree `2 k` is positive definite or flat.
-* `TauCeti.exists_atomic_of_posDef_or_rank_hankelMatrix_eq`: a positive semidefinite section of
-  size `k + 1` that is positive definite or flat is represented up to degree `2 k` by `rank H`
-  atoms.
-* `TauCeti.exists_representsUpTo_iff`: the solution of the truncated Hamburger moment problem.
-* `TauCeti.RepresentsUpTo.exists_atomic`: a sequence represented up to degree `2 k` is
-  represented up to degree `2 k` by `rank H` atoms.
+* {forward}`TauCeti.RepresentsUpTo.posDef_or_rank_hankelMatrix_eq`: the section of size $`k + 1` of
+  a sequence represented up to degree $`2k` is positive definite or flat.
+* {forward}`TauCeti.exists_atomic_of_posDef_or_rank_hankelMatrix_eq`: a positive semidefinite
+  section of size $`k + 1` that is positive definite or flat is represented up to degree $`2k` by
+  $`\operatorname{rank} H` atoms.
+* {forward}`TauCeti.exists_representsUpTo_iff`: the solution of the truncated Hamburger moment
+  problem.
+* {forward}`TauCeti.RepresentsUpTo.exists_atomic`: a sequence represented up to degree $`2k` is
+  represented up to degree $`2k` by $`\operatorname{rank} H` atoms.
 
 ## References
 
-* A. Zalar, *The strong truncated Hamburger moment problem with and without gaps*,
+* A. Zalar, _The strong truncated Hamburger moment problem with and without gaps_,
   arXiv:2101.00486, Proposition 2.1 and Theorem 2.4, pp. 5–7.
-* R. E. Curto and L. A. Fialkow, *Recursiveness, positivity, and truncated moment problems*,
+* R. E. Curto and L. A. Fialkow, _Recursiveness, positivity, and truncated moment problems_,
   Houston J. Math. 17 (1991), Theorems 3.9 and 3.10.
 -/
 
@@ -53,10 +58,10 @@ namespace TauCeti
 
 variable {m : ℕ → ℝ} {k : ℕ}
 
-/-- If `m` satisfies a linear recurrence `m (a + n) = ∑_{i<n} φᵢ m (a + i)` for `a + n ≤ d`, with
-`2 n ≤ d + 2` and a positive semidefinite section of size `n`, then `m` agrees up to index `d` with
-the moments of at most `n` positive atoms, and its sections of size `N ≤ d / 2 + 1` have rank
-`min N |s|`. -/
+/-- If {lean}`m` satisfies a linear recurrence $`m (a + n) = \sum_{i<n} \varphi_i m (a + i)` for
+$`a + n \le d`, with $`2 n \le d + 2` and a positive semidefinite section of size {lean}`n`, then
+{lean}`m` agrees up to index {lean}`d` with the moments of at most {lean}`n` positive atoms, and its
+sections of size $`N \le d / 2 + 1` have rank $`\min(N, |s|)`. -/
 private theorem exists_atomic_of_recurrence {n d : ℕ} (φ : Fin n → ℝ) (hnd : 2 * n ≤ d + 2)
     (hm : (hankelMatrix m n).PosSemidef)
     (hrec : ∀ a, a + n ≤ d → m (a + n) = ∑ i, φ i * m (a + i)) :
@@ -87,11 +92,11 @@ private theorem exists_atomic_of_recurrence {n d : ℕ} (φ : Fin n → ℝ) (hn
   exact ⟨s, w, hEn ▸ hs, hw, fun j hj => (hagree j hj).symm.trans (hmk j),
     fun N hN => hH N hN ▸ hrank N⟩
 
-/-- **Sufficiency in the truncated Hamburger moment problem.** If the Hankel section of size
-`k + 1` is positive semidefinite, and either positive definite or of the same rank as its leading
-section of size `k`, then there are a finite set `s` with exactly `rank (hankelMatrix m (k + 1))`
-points and weights `w` positive on `s` with `m j = ∑_{x ∈ s} w x * x ^ j` for every `j ≤ 2 k`.
-See Zalar, Proposition 2.1 and Theorem 2.4. -/
+/-- *Sufficiency in the truncated Hamburger moment problem.* If the Hankel section of size $`k + 1`
+is positive semidefinite, and either positive definite or of the same rank as its leading section of
+size {lean}`k`, then there are a finite set $`s` with exactly {lean}`rank (hankelMatrix m (k + 1))`
+points and weights $`w` positive on $`s` with $`m(j) = \sum_{x \in s} w(x) x^j` for every
+$`j \le 2 k`. See Zalar, Proposition 2.1 and Theorem 2.4. -/
 theorem exists_atomic_of_posDef_or_rank_hankelMatrix_eq
     (hpsd : (hankelMatrix m (k + 1)).PosSemidef) (h : (hankelMatrix m (k + 1)).PosDef ∨
       (hankelMatrix m (k + 1)).rank = (hankelMatrix m k).rank) :
@@ -122,9 +127,9 @@ theorem exists_atomic_of_posDef_or_rank_hankelMatrix_eq
   rw [hrank (k + 1) (by omega)]
   omega
 
-/-- **Necessity in the truncated Hamburger moment problem.** If `μ` represents `m` up to degree
-`2 k`, the Hankel section of size `k + 1` is positive definite or of the same rank as its leading
-section of size `k`. See Zalar, Theorem 2.4. -/
+/-- *Necessity in the truncated Hamburger moment problem.* If {lean}`μ` represents {lean}`m` up to
+degree $`2k`, the Hankel section of size $`k + 1` is positive definite or of the same rank as its
+leading section of size {lean}`k`. See Zalar, Theorem 2.4. -/
 theorem RepresentsUpTo.posDef_or_rank_hankelMatrix_eq {μ : Measure ℝ}
     (h : RepresentsUpTo μ m (2 * k)) :
     (hankelMatrix m (k + 1)).PosDef ∨ (hankelMatrix m (k + 1)).rank = (hankelMatrix m k).rank := by
@@ -151,9 +156,9 @@ theorem RepresentsUpTo.posDef_or_rank_hankelMatrix_eq {μ : Measure ℝ}
     rw [min_eq_right (by exact_mod_cast hs)] at h₀
     exact_mod_cast h₁.trans h₀.symm
 
-/-- **The truncated Hamburger moment problem.** Some measure on `ℝ` represents `m` up to degree
-`2 k` if and only if the Hankel section of size `k + 1` is positive semidefinite and either
-positive definite or of the same rank as its leading section of size `k`. See Zalar,
+/-- *The truncated Hamburger moment problem.* Some measure on $`\mathbb{R}` represents {lean}`m` up
+to degree $`2k` if and only if the Hankel section of size $`k + 1` is positive semidefinite and
+either positive definite or of the same rank as its leading section of size {lean}`k`. See Zalar,
 Theorem 2.4, (1) ⇔ (5), restating Curto and Fialkow, Theorems 3.9 and 3.10. -/
 theorem exists_representsUpTo_iff :
     (∃ μ : Measure ℝ, RepresentsUpTo μ m (2 * k)) ↔
@@ -166,10 +171,10 @@ theorem exists_representsUpTo_iff :
     rw [hmk j hj]
     exact represents_iff.mp (represents_sum_smul_dirac s fun x hx => (hw x hx).le) j⟩
 
-/-- **Minimal representing measures.** If some measure represents `m` up to degree `2 k`, then so
-does an atomic one with exactly `rank (hankelMatrix m (k + 1))` atoms: there are a finite set `s`
-of that size and weights `w` positive on `s` with `m j = ∑_{x ∈ s} w x * x ^ j` for every
-`j ≤ 2 k`. See Zalar, Theorem 2.4, (1) ⇔ (2). -/
+/-- *Minimal representing measures.* If some measure represents {lean}`m` up to degree $`2k`, then
+so does an atomic one with exactly {lean}`rank (hankelMatrix m (k + 1))` atoms: there are a finite
+set $`s` of that size and weights $`w` positive on $`s` with $`m(j) = \sum_{x \in s} w(x) x^j` for
+every $`j \le 2 k`. See Zalar, Theorem 2.4, (1) ⇔ (2). -/
 theorem RepresentsUpTo.exists_atomic {μ : Measure ℝ} (h : RepresentsUpTo μ m (2 * k)) :
     ∃ (s : Finset ℝ) (w : ℝ → ℝ), s.card = (hankelMatrix m (k + 1)).rank ∧ (∀ x ∈ s, 0 < w x) ∧
       ∀ j ≤ 2 * k, m j = ∑ x ∈ s, w x * x ^ j :=

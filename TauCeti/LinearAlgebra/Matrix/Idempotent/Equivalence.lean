@@ -10,24 +10,29 @@ public import TauCeti.Algebra.Module.StableEquivalent
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.RightRange
 
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Further calculus of equivalence of idempotent matrices
 
-Building on `Matrix.IdempotentEquivalent` in `TauCeti.LinearAlgebra.Matrix.Idempotent.Basic`, this
-file develops size invariance of identity matrices and separation of `Eᵢᵢ` from `1` under
-`InvariantBasisNumber`, the explicit isomorphism `Matrix.linearEquivRangeMulVecBilinOfMulEq` and
-invariance of column-range `finrank`, and the comparison of `IdempotentEquivalent` and
-`StableEquivalent` with unit conjugacy of `e ⊕ 0` and `0 ⊕ f`
-(`Matrix.idempotentEquivalent_iff_exists_units_conj_fromBlocks_zero`,
-`Matrix.stableEquivalent_range_mulVecBilin_iff`,
-`Matrix.stableEquivalent_range_mulVecBilin_iff_exists_units_conj`).
+Building on {name}`Matrix.IdempotentEquivalent` in
+{module}`TauCeti.LinearAlgebra.Matrix.Idempotent.Basic`, this file develops size invariance of
+identity matrices and separation of $`E_{ii}` from $`1` under {name}`InvariantBasisNumber`, the
+explicit isomorphism {forward}`Matrix.linearEquivRangeMulVecBilinOfMulEq` and invariance of
+column-range {name}`Module.finrank`, and the comparison of
+{name (full := Matrix.IdempotentEquivalent)}`IdempotentEquivalent` and
+{name (full := TauCeti.StableEquivalent)}`StableEquivalent` with unit conjugacy of $`e \oplus 0` and
+$`0 \oplus f` ({forward}`Matrix.idempotentEquivalent_iff_exists_units_conj_fromBlocks_zero`,
+{forward}`Matrix.stableEquivalent_range_mulVecBilin_iff`,
+{forward}`Matrix.stableEquivalent_range_mulVecBilin_iff_exists_units_conj`).
 
 ## References
 
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, §1.2.
-* C. A. Weibel, *The K-book*, Chapter I, §2, and Chapter II, §§1–2.
-* B. Blackadar, *K-Theory for Operator Algebras*, §§4.2–4.6.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, §1.2.
+* C. A. Weibel, _The K-book_, Chapter I, §2, and Chapter II, §§1–2.
+* B. Blackadar, _K-Theory for Operator Algebras_, §§4.2–4.6.
 -/
 
 public section
@@ -40,7 +45,7 @@ section Semiring
 
 variable {l m m' n n' R : Type*} [Semiring R]
 
-/-- Over a semiring with invariant basis number, `1ₘ ∼ 1ₙ ↔ |m| = |n|`. -/
+/-- Over a semiring with invariant basis number, $`1_m \sim 1_n \leftrightarrow |m| = |n|`. -/
 @[simp]
 theorem idempotentEquivalent_one_iff [InvariantBasisNumber R] [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] :
@@ -52,7 +57,8 @@ theorem idempotentEquivalent_one_iff [InvariantBasisNumber R] [Fintype m] [Finty
   · obtain ⟨σ⟩ := Fintype.card_eq.mp h
     simpa using (idempotentEquivalent_submatrix (IsIdempotentElem.one (M := Matrix n n R)) σ).symm
 
-/-- Over a semiring with invariant basis number and `|m| > 1`, `Eᵢᵢ` is not equivalent to `1ₘ`. -/
+/-- Over a semiring with invariant basis number and $`|m| > 1`, $`E_{ii}` is not equivalent to
+$`1_m`. -/
 theorem not_idempotentEquivalent_single_one_one [InvariantBasisNumber R] [Fintype m]
     [DecidableEq m] [Nontrivial m] (i : m) :
     ¬ IdempotentEquivalent (single i i (1 : R)) (1 : Matrix m m R) := fun h ↦
@@ -60,8 +66,9 @@ theorem not_idempotentEquivalent_single_one_one [InvariantBasisNumber R] [Fintyp
     simpa using idempotentEquivalent_one_iff.mp
       ((idempotentEquivalent_single_one_one i).symm.trans h))
 
-/-- **Mutually inverse module maps from equivalence witnesses.** When `x * y = e` and `y * x = f`
-for idempotent `e` and `f`, left multiplication by `x` and `y` induces `f Rⁿ ≃ₗ[Rᵐᵒᵖ] e Rᵐ`. -/
+/-- *Mutually inverse module maps from equivalence witnesses.* When $`x \cdot y = e` and
+$`y \cdot x = f` for idempotent {lean}`e` and {lean}`f`, left multiplication by {lean}`x` and
+{lean}`y` induces an $`R^{\mathrm{op}}`-linear equivalence $`f R^n \simeq e R^m`. -/
 def linearEquivRangeMulVecBilinOfMulEq [Fintype m] [Fintype n]
     {e : Matrix m m R} {f : Matrix n n R} {x : Matrix m n R} {y : Matrix n m R}
     (hxy : x * y = e) (hyx : y * x = f) (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
@@ -88,7 +95,7 @@ theorem coe_linearEquivRangeMulVecBilinOfMulEq_symm_apply [Fintype m] [Fintype n
     ((linearEquivRangeMulVecBilinOfMulEq hxy hyx he hf).symm w : n → R) = y *ᵥ w := by
   ext i; simp [linearEquivRangeMulVecBilinOfMulEq, ← op_comp_mulVec]
 
-/-- Equivalent idempotent matrices have equal right `R`-rank on their column ranges. -/
+/-- Equivalent idempotent matrices have equal right {lean}`R`-rank on their column ranges. -/
 theorem IdempotentEquivalent.finrank_range_mulVecBilin_eq [Fintype m] [Fintype n]
     {e : Matrix m m R} {f : Matrix n n R} (h : IdempotentEquivalent e f) :
     Module.finrank Rᵐᵒᵖ (range (e.mulVecBilin R Rᵐᵒᵖ)) =
@@ -96,9 +103,9 @@ theorem IdempotentEquivalent.finrank_range_mulVecBilin_eq [Fintype m] [Fintype n
   ((nonempty_linearEquiv_range_mulVecBilin_iff h.isIdempotentElem_left
     h.isIdempotentElem_right).mpr h).some.finrank_eq
 
-/-- **Stable equivalence of column ranges in matrix form.** Column ranges of idempotents `e` and
-`f` are stably equivalent right `R`-modules iff `e ⊕ 1ₖ` and `f ⊕ 1ₖ` are equivalent for some
-`k`. -/
+/-- *Stable equivalence of column ranges in matrix form.* Column ranges of idempotents {lean}`e` and
+{lean}`f` are stably equivalent right {lean}`R`-modules iff $`e \oplus 1_k` and $`f \oplus 1_k` are
+equivalent for some $`k`. -/
 theorem stableEquivalent_range_mulVecBilin_iff [Fintype m] [Fintype n]
     {e : Matrix m m R} {f : Matrix n n R} (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
     TauCeti.StableEquivalent Rᵐᵒᵖ
@@ -122,7 +129,7 @@ section Ring
 
 variable {m n R : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [Ring R]
 
-/-- **Equivalent idempotents become unit-conjugate after zero-block stabilization.** -/
+/-- *Equivalent idempotents become unit-conjugate after zero-block stabilization.* -/
 theorem IdempotentEquivalent.exists_units_conj_fromBlocks_zero
     {e : Matrix m m R} {f : Matrix n n R} (h : IdempotentEquivalent e f) :
     ∃ u : (Matrix (m ⊕ n) (m ⊕ n) R)ˣ,
@@ -132,7 +139,7 @@ theorem IdempotentEquivalent.exists_units_conj_fromBlocks_zero
   refine ⟨⟨Matrix.fromBlocks (1 - e) x y (1 - f), Matrix.fromBlocks (1 - e) x y (1 - f),
     hinv, hinv⟩, fromBlocks_one_sub_mul_fromBlocks_mul_fromBlocks_one_sub_of_mul_eq hxy hyx hye⟩
 
-/-- **Equivalence of an idempotent with another matrix is stabilized similarity.** -/
+/-- *Equivalence of an idempotent with another matrix is stabilized similarity.* -/
 theorem idempotentEquivalent_iff_exists_units_conj_fromBlocks_zero
     {e : Matrix m m R} {f : Matrix n n R} (he : IsIdempotentElem e) :
     IdempotentEquivalent e f ↔ ∃ u : (Matrix (m ⊕ n) (m ⊕ n) R)ˣ,
@@ -148,10 +155,10 @@ theorem idempotentEquivalent_iff_exists_units_conj_fromBlocks_zero
   exact (he.idempotentEquivalent_fromBlocks_zero_right n).symm.trans
     (hconj.symm.trans (hf.idempotentEquivalent_fromBlocks_zero_left m))
 
-/-- **Stable equivalence of column ranges is stabilized similarity.** For idempotent matrices `e`
-and `f`, their column ranges are stably equivalent right `R`-modules if and only if after adding a
-common identity block `1ₖ` and complementary zero blocks, the resulting block matrices are
-conjugate by an invertible matrix. -/
+/-- *Stable equivalence of column ranges is stabilized similarity.* For idempotent matrices
+{lean}`e` and {lean}`f`, their column ranges are stably equivalent right {lean}`R`-modules if and
+only if after adding a common identity block $`1_k` and complementary zero blocks, the resulting
+block matrices are conjugate by an invertible matrix. -/
 theorem stableEquivalent_range_mulVecBilin_iff_exists_units_conj
     {e : Matrix m m R} {f : Matrix n n R} (he : IsIdempotentElem e) (hf : IsIdempotentElem f) :
     TauCeti.StableEquivalent Rᵐᵒᵖ

@@ -9,24 +9,33 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.Linarith
 
-/-!
-# Integral tight frames from cleared inverses of `Bᵀ * B`
+set_option doc.verso true
 
-Let `B` be a matrix over a commutative semiring with `Bᵀ * B * D = c • 1`. Then
-`(D * Bᵀ)ᵀ * (Bᵀ * B) = c • B`, and the columns of `D * Bᵀ` form a `c²`-tight frame for the
-quadratic form of `Bᵀ * B`. Over a linearly ordered commutative ring each of these columns has
-squared length at most `c²` in that form; the proof uses that `B * (D * Bᵀ)` satisfies
-`Pᵀ * P = c • P` (for real matrices and `c ≠ 0`, `c⁻¹ • P` is the orthogonal projection onto the
-column space of `B`). Over `ℤ` this gives an integral tight frame for the complex Hermitian form
-of `Bᵀ * B`, indexed by the rows of `B` even when they are redundant.
+/-!
+# Integral tight frames from cleared inverses of $`B^T \cdot B`
+
+Let $`B` be a matrix over a commutative semiring with $`B^T \cdot B \cdot D = c \cdot 1`. Then
+$`(D \cdot B^T)^T \cdot (B^T \cdot B) = c \cdot B`, and the columns of $`D \cdot B^T` form a
+$`c^2`-tight frame for the quadratic form of $`B^T \cdot B`. Over a linearly ordered commutative
+ring each of these columns has squared length at most $`c^2` in that form; the proof uses that
+$`B \cdot (D \cdot B^T)` satisfies $`P^T \cdot P = c \cdot P` (for real matrices and $`c \ne 0`,
+$`c^{-1} \cdot P` is the orthogonal projection onto the column space of $`B`). Over $`\mathbb{Z}`
+this gives an integral tight frame for the complex Hermitian form of $`B^T \cdot B`, indexed by the
+rows of $`B` even when they are redundant.
 
 ## References
 
-* The projection argument follows `New.GL.exists_tightFrame` in
-  `Lib/GLn/SchurModule/GramMatrix.lean` of grh-lean (https://github.com/lsernau/grh-lean, at
-  commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* The projection argument follows the source's tight-frame existence lemma in
+  [Lib/GLn/SchurModule/GramMatrix.lean][GramMatrix] of grh-lean
+  (https://github.com/lsernau/grh-lean, at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
 * Adapted from [Tau Ceti PR #49900](https://github.com/TauCetiProject/TauCeti/pull/49900) by
-  @sqrt-of-2, at commit `cb6f17964e5743c834ec09f8a4970ab0a4e00192`.
+  @sqrt-of-2, at commit [cb6f17964e5743c834ec09f8a4970ab0a4e00192][TauCeti-cb6f179].
+
+[GramMatrix]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/GramMatrix.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TauCeti-cb6f179]: https://github.com/TauCetiProject/TauCeti/tree/cb6f17964e5743c834ec09f8a4970ab0a4e00192
 -/
 
 public section
@@ -37,15 +46,16 @@ namespace Matrix
 
 variable {m n R : Type*} [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- If `Bᵀ * B * D = c • 1`, then `(D * Bᵀ)ᵀ * (Bᵀ * B) = c • B`. -/
+/-- If $`B^T \cdot B \cdot D = c \cdot 1`, then $`(D \cdot B^T)^T \cdot (B^T \cdot B) = c \cdot B`.
+-/
 theorem transpose_mul_transpose_mul_self_eq_smul [CommSemiring R] {B : Matrix m n R}
     {D : Matrix n n R} {c : R} (h : Bᵀ * B * D = c • 1) : (D * Bᵀ)ᵀ * (Bᵀ * B) = c • B := by
   have h' : Bᵀ * B * (D * Bᵀ) = c • Bᵀ := by rw [← Matrix.mul_assoc, h, smul_mul, Matrix.one_mul]
   simpa only [transpose_mul, (isSymm_transpose_mul_self B).eq, transpose_smul,
     transpose_transpose] using congr(($h')ᵀ)
 
-/-- **Tight frame identity.** If `Bᵀ * B * D = c • 1`, the columns of `D * Bᵀ` form a
-`c²`-tight frame for the form of `Bᵀ * B`. -/
+/-- *Tight frame identity.* If $`B^T \cdot B \cdot D = c \cdot 1`, the columns of $`D \cdot B^T`
+form a $`c^2`-tight frame for the form of $`B^T \cdot B`. -/
 theorem mul_transpose_mul_transpose_mul_self_eq_sq_smul_one [CommSemiring R]
     {B : Matrix m n R} {D : Matrix n n R} {c : R} (h : Bᵀ * B * D = c • 1) :
     D * Bᵀ * (D * Bᵀ)ᵀ * (Bᵀ * B) = c ^ 2 • 1 := by
@@ -61,8 +71,8 @@ theorem mul_transpose_mul_transpose_mul_self_eq_sq_smul_one [CommSemiring R]
     _ = Dᵀ * (Bᵀ * B * D) * (Bᵀ * B) := by simp only [Matrix.mul_assoc]
     _ = c ^ 2 • 1 := by rw [h, Matrix.mul_smul, Matrix.mul_one, smul_mul, hDt, smul_smul, sq]
 
-/-- If `Bᵀ * B * D = c • 1` over an ordered ring, each column of `D * Bᵀ` has squared length at
-most `c²` in the form of `Bᵀ * B`. -/
+/-- If $`B^T \cdot B \cdot D = c \cdot 1` over an ordered ring, each column of $`D \cdot B^T` has
+squared length at most $`c^2` in the form of $`B^T \cdot B`. -/
 theorem col_dotProduct_mulVec_col_le_sq [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {B : Matrix m n R} {D : Matrix n n R} {c : R} (h : Bᵀ * B * D = c • 1) (i : m) :
     (D * Bᵀ).col i ⬝ᵥ (Bᵀ * B) *ᵥ (D * Bᵀ).col i ≤ c ^ 2 := by
@@ -85,9 +95,9 @@ theorem col_dotProduct_mulVec_col_le_sq [CommRing R] [LinearOrder R] [IsStrictOr
 
 variable {B : Matrix m n ℤ} {D : Matrix n n ℤ} {c : ℤ}
 
-/-- **Integral tight frame.** If `Bᵀ * B * D = c • 1` over `ℤ`, the integral columns of
-`D * Bᵀ` reconstruct every complex vector with frame bound `c²` in the Hermitian form of
-`Bᵀ * B`. -/
+/-- *Integral tight frame.* If $`B^T \cdot B \cdot D = c \cdot 1` over $`\mathbb{Z}`, the integral
+columns of $`D \cdot B^T` reconstruct every complex vector with frame bound $`c^2` in the Hermitian
+form of $`B^T \cdot B`. -/
 theorem sum_star_dotProduct_mulVec_smul_intCast_col (h : Bᵀ * B * D = c • 1) (x : n → ℂ) :
     ∑ i, (star (fun j ↦ ((D * Bᵀ) j i : ℂ)) ⬝ᵥ ((Bᵀ * B).map (Int.castRingHom ℂ) *ᵥ x)) •
       (fun j ↦ ((D * Bᵀ) j i : ℂ)) = (c : ℂ) ^ 2 • x := by
@@ -103,8 +113,8 @@ theorem sum_star_dotProduct_mulVec_smul_intCast_col (h : Bᵀ * B * D = c • 1)
       simp [f, mulVec, dotProduct, Finset.sum_apply, Finset.mul_sum, mul_comm]
     _ = _ := by simp only [mulVec_mulVec, ← Matrix.mul_assoc, he, smul_mulVec, one_mulVec]
 
-/-- If `Bᵀ * B * D = c • 1` over `ℤ`, each integral column of `D * Bᵀ` has squared length at most
-`c²` in the complex Hermitian form of `Bᵀ * B`. -/
+/-- If $`B^T \cdot B \cdot D = c \cdot 1` over $`\mathbb{Z}`, each integral column of $`D \cdot B^T`
+has squared length at most $`c^2` in the complex Hermitian form of $`B^T \cdot B`. -/
 theorem re_star_dotProduct_mulVec_intCast_col_le_sq (h : Bᵀ * B * D = c • 1) (i : m) :
     (star (fun j ↦ ((D * Bᵀ) j i : ℂ)) ⬝ᵥ
       ((Bᵀ * B).map (Int.castRingHom ℂ) *ᵥ (fun j ↦ ((D * Bᵀ) j i : ℂ)))).re ≤ (c : ℝ) ^ 2 := by
@@ -115,8 +125,8 @@ theorem re_star_dotProduct_mulVec_intCast_col_le_sq (h : Bᵀ * B * D = c • 1)
   rw [hcast, Complex.intCast_re]
   exact_mod_cast col_dotProduct_mulVec_col_le_sq h i
 
-/-- The integral tight frame of `sum_star_dotProduct_mulVec_smul_intCast_col` and
-`re_star_dotProduct_mulVec_intCast_col_le_sq`, as the existence statement of a frame. -/
+/-- The integral tight frame of {name}`sum_star_dotProduct_mulVec_smul_intCast_col` and
+{name}`re_star_dotProduct_mulVec_intCast_col_le_sq`, as the existence statement of a frame. -/
 theorem exists_int_tight_frame_of_transpose_mul_self_mul_eq_smul_one (h : Bᵀ * B * D = c • 1) :
     ∃ e : m → n → ℤ,
       (∀ x : n → ℂ, ∑ i, (star (fun j ↦ (e i j : ℂ)) ⬝ᵥ

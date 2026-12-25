@@ -11,37 +11,41 @@ import Mathlib.Data.Fintype.Prod
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Involutions of a matrix algebra
 
-A `K`-linear involution `φ` of the matrix algebra `Mₙ(K)` reversing products is the adjoint
-involution of a nondegenerate bilinear form: `φ X = C⁻¹ Xᵀ C` for an invertible matrix `C`, which
-is either symmetric or skew-symmetric. Composing `φ` with the transpose gives an algebra
-automorphism, which is inner by the Skolem–Noether theorem for matrix algebras; involutivity then
-forces `Cᵀ = ±C`.
+A $`K`-linear involution $`\varphi` of the matrix algebra $`M_n(K)` reversing products is the
+adjoint involution of a nondegenerate bilinear form: $`\varphi X = C^{-1} X^T C` for an invertible
+matrix $`C`, which is either symmetric or skew-symmetric. Composing $`\varphi` with the transpose
+gives an algebra automorphism, which is inner by the Skolem–Noether theorem for matrix algebras;
+involutivity then forces $`C^T = \pm C`.
 
-When `2 ≠ 0`, the two cases are told apart by the dimension of the skew elements: when `C` is
-symmetric (an orthogonal involution), the matrices on which `φ` acts as `-1`, Mathlib's
-`skewAdjointMatricesSubmodule C`, form a space of dimension at most `n(n - 1) / 2`. When `C` is
-skew-symmetric (a symplectic involution), a symplectic basis of the alternating form of `C`
-conjugates `φ` into the standard symplectic adjoint `X ↦ J⁻¹ Xᵀ J = -(J Xᵀ J)`, whose
-unitary group is Mathlib's `Matrix.symplecticGroup`.
+When $`2 \ne 0`, the two cases are told apart by the dimension of the skew elements: when $`C` is
+symmetric (an orthogonal involution), the matrices on which $`\varphi` acts as $`-1`, Mathlib's
+$`\operatorname{skewAdjointMatricesSubmodule}(C)`, form a space of dimension at most
+$`n(n - 1) / 2`. When $`C` is skew-symmetric (a symplectic involution), a symplectic basis of the
+alternating form of $`C` conjugates $`\varphi` into the standard symplectic adjoint
+$`X \mapsto J^{-1} X^T J = -(J X^T J)`, whose unitary group is Mathlib's
+{name}`Matrix.symplecticGroup`.
 
 ## Main results
 
-* `Matrix.exists_forall_eq_inv_mul_transpose_mul`: an involutive anti-automorphism of `Mₙ(K)` is
-  `X ↦ C⁻¹ Xᵀ C` with `Cᵀ = C` or `Cᵀ = -C`.
-* `Matrix.finrank_skewAdjointMatricesSubmodule_le_choose_two`: for invertible symmetric `C` and
-  `2 ≠ 0`, the matrices on which `X ↦ C⁻¹ Xᵀ C` is `-1` form a space of dimension at most
-  `n.choose 2`.
-* `Matrix.exists_algEquiv_inv_mul_transpose_mul_eq_neg_J_mul_transpose_mul_J`: for invertible
-  skew-symmetric `C` and `2 ≠ 0`, an algebra isomorphism `Mₙ(K) ≃ M_{2m}(K)` carries
-  `X ↦ C⁻¹ Xᵀ C` to `X ↦ -(J Xᵀ J)`.
+* {forward}`Matrix.exists_forall_eq_inv_mul_transpose_mul`: an involutive anti-automorphism of
+  $`M_n(K)` is $`X \mapsto C^{-1} X^T C` with $`C^T = C` or $`C^T = -C`.
+* {forward}`Matrix.finrank_skewAdjointMatricesSubmodule_le_choose_two`: for invertible symmetric
+  $`C` and $`2 \ne 0`, the matrices on which $`X \mapsto C^{-1} X^T C` is $`-1` form a space of
+  dimension at most $`\binom{n}{2}`.
+* {forward}`Matrix.exists_algEquiv_inv_mul_transpose_mul_eq_neg_J_mul_transpose_mul_J`: for
+  invertible skew-symmetric $`C` and $`2 \ne 0`, an algebra isomorphism $`M_n(K) \simeq M_{2m}(K)`
+  carries $`X \mapsto C^{-1} X^T C` to $`X \mapsto -(J X^T J)`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998),
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998),
   Proposition 2.7 and §2.A.
 -/
 
@@ -53,9 +57,9 @@ namespace Matrix
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
 
-/-- **Involutions of a matrix algebra are adjoint involutions.** A `K`-linear map of `Mₙ(K)` that
-reverses products and is its own inverse is `X ↦ C⁻¹ Xᵀ C` for an invertible matrix `C` that is
-either symmetric or skew-symmetric. -/
+/-- *Involutions of a matrix algebra are adjoint involutions.* A {lean}`K`-linear map of $`M_n(K)`
+that reverses products and is its own inverse is $`X \mapsto C^{-1} X^T C` for an invertible matrix
+$`C` that is either symmetric or skew-symmetric. -/
 theorem exists_forall_eq_inv_mul_transpose_mul (φ : Matrix n n K →ₗ[K] Matrix n n K)
     (hmul : ∀ X Y, φ (X * Y) = φ Y * φ X) (hφ : Function.Involutive φ) :
     ∃ C : GL n K, ((C : Matrix n n K)ᵀ = C ∨ (C : Matrix n n K)ᵀ = -C) ∧
@@ -102,11 +106,11 @@ theorem exists_forall_eq_inv_mul_transpose_mul (φ : Matrix n n K →ₗ[K] Matr
     · exact Or.inr (by rw [hCt, neg_one_smul])
   · exact Or.inl (by rw [hC0, transpose_zero])
 
-/-- **Skew elements of an orthogonal involution.** For an invertible symmetric matrix `C` over a
-field with `2 ≠ 0`, the matrices that are skew-adjoint for `C`, that is `Xᵀ C = -C X`, or
-equivalently `C⁻¹ Xᵀ C = -X`, form a space of dimension at most `n(n - 1) / 2`: left
-multiplication by `C` embeds them into the skew-symmetric matrices, which are determined by their
-entries above the diagonal. -/
+/-- *Skew elements of an orthogonal involution.* For an invertible symmetric matrix {lean}`C` over a
+field with $`2 \ne 0`, the matrices that are skew-adjoint for {lean}`C`, that is $`X^T C = -C X`, or
+equivalently $`C^{-1} X^T C = -X`, form a space of dimension at most $`n(n - 1) / 2`: left
+multiplication by {lean}`C` embeds them into the skew-symmetric matrices, which are determined by
+their entries above the diagonal. -/
 theorem finrank_skewAdjointMatricesSubmodule_le_choose_two [NeZero (2 : K)] {C : Matrix n n K}
     (hC : Cᵀ = C) (hCu : IsUnit C) :
     finrank K (skewAdjointMatricesSubmodule C) ≤ (Fintype.card n).choose 2 := by
@@ -134,10 +138,11 @@ theorem finrank_skewAdjointMatricesSubmodule_le_choose_two [NeZero (2 : K)] {C :
       rw [Module.finrank_fintype_fun_eq_card, Fintype.card_subtype,
         Fintype.card_product_filter_lt]
 
-/-- **Symplectic involutions of a matrix algebra are standard.** For a skew-symmetric invertible
-matrix `C` over a field with `2 ≠ 0`, a symplectic basis of the alternating form of `C` gives an
-algebra isomorphism `Mₙ(K) ≃ M_{2m}(K)` carrying the adjoint involution `X ↦ C⁻¹ Xᵀ C` to the
-standard symplectic adjoint `X ↦ J⁻¹ Xᵀ J = -(J Xᵀ J)`. -/
+/-- *Symplectic involutions of a matrix algebra are standard.* For a skew-symmetric invertible
+matrix {lean}`C` over a field with $`2 \ne 0`, a symplectic basis of the alternating form of
+{lean}`C` gives an algebra isomorphism $`M_n(K) \simeq M_{2m}(K)` carrying the adjoint involution
+$`X \mapsto C^{-1} X^T C` to the standard symplectic adjoint $`X \mapsto J^{-1} X^T J = -(J X^T J)`.
+-/
 theorem exists_algEquiv_inv_mul_transpose_mul_eq_neg_J_mul_transpose_mul_J [NeZero (2 : K)]
     {C : GL n K} (hC : (C : Matrix n n K)ᵀ = -C) :
     ∃ (m : ℕ) (ψ : Matrix n n K ≃ₐ[K] Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) K),

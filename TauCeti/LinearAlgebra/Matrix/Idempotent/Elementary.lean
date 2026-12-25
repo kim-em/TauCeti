@@ -9,44 +9,47 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.Equivalence
 
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary conjugacy of equivalent idempotents
 
-Let `A` be a ring, not necessarily commutative. Idempotent matrices `e` and `f`, possibly of
-different sizes, are equivalent (`Matrix.IdempotentEquivalent`) exactly when `e ⊕ 0` and `0 ⊕ f`
-are conjugate by an invertible matrix
-(`Matrix.idempotentEquivalent_iff_exists_units_conj_fromBlocks_zero`).
-This file shows that, after adding one more zero block, the conjugating matrix can be taken in the
-elementary subgroup `TauCeti.elementarySubgroup`.
+Let $`A` be a ring, not necessarily commutative. Idempotent matrices $`e` and $`f`, possibly of
+different sizes, are equivalent ({name}`Matrix.IdempotentEquivalent`) exactly when $`e \oplus 0` and
+$`0 \oplus f` are conjugate by an invertible matrix
+({name}`Matrix.idempotentEquivalent_iff_exists_units_conj_fromBlocks_zero`). This file shows that,
+after adding one more zero block, the conjugating matrix can be taken in the elementary subgroup
+{name}`TauCeti.elementarySubgroup`.
 
-The reason is Whitehead's lemma: for invertible `g` the block diagonal matrix `g ⊕ g⁻¹` is
-elementary, and it conjugates `M ⊕ 0` to `g M g⁻¹ ⊕ 0`
-(`TauCeti.exists_mem_elementarySubgroup_conj_fromBlocks_zero`). So conjugate matrices become
+The reason is Whitehead's lemma: for invertible $`g` the block diagonal matrix $`g \oplus g^{-1}` is
+elementary, and it conjugates $`M \oplus 0` to $`g M g^{-1} \oplus 0`
+({name}`TauCeti.exists_mem_elementarySubgroup_conj_fromBlocks_zero`). So conjugate matrices become
 conjugate by an elementary matrix once they are padded by a zero block of the same size.
 
 Elementary conjugators matter because elementary matrices lift along every surjective ring
-homomorphism (`RingHom.map_elementarySubgroup_eq_of_surjective`), whereas invertible matrices do
-not. This is how idempotent matrices over the two legs of a fibre product of rings, whose images
-in the common quotient are equivalent, are aligned so that they glue to an idempotent over the
-fibre product, as in the Mayer–Vietoris sequence of `K₀` for a Milnor square.
+homomorphism ({name}`RingHom.map_elementarySubgroup_eq_of_surjective`), whereas invertible matrices
+do not. This is how idempotent matrices over the two legs of a fibre product of rings, whose images
+in the common quotient are equivalent, are aligned so that they glue to an idempotent over the fibre
+product, as in the Mayer–Vietoris sequence of $`K_0` for a Milnor square.
 
 ## Main results
 
-* `Matrix.IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero`: for
-  equivalent idempotents `e ∼ f`, the matrices `(e ⊕ 0) ⊕ 0` and `(0 ⊕ f) ⊕ 0` are conjugate by an
-  elementary matrix.
-* `Matrix.idempotentEquivalent_iff_exists_mem_elementarySubgroup_conj_fromBlocks_zero`: the
+* {forward}`Matrix.IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero`: for
+  equivalent idempotents $`e \sim f`, the matrices $`(e \oplus 0) \oplus 0` and
+  $`(0 \oplus f) \oplus 0` are conjugate by an elementary matrix.
+* {forward}`Matrix.idempotentEquivalent_iff_exists_mem_elementarySubgroup_conj_fromBlocks_zero`: the
   converse, so that this elementary conjugacy characterizes equivalence of idempotents.
-* `Matrix.IdempotentEquivalent.exists_idempotentEquivalent_map_eq`: along a surjective ring
-  homomorphism `φ`, an idempotent `e` with `φ(e) ∼ f` is equivalent to an idempotent whose image
-  under `φ` is exactly `(0 ⊕ f) ⊕ 0`.
+* {forward}`Matrix.IdempotentEquivalent.exists_idempotentEquivalent_map_eq`: along a surjective ring
+  homomorphism $`\varphi`, an idempotent $`e` with $`\varphi(e) \sim f` is equivalent to an
+  idempotent whose image under $`\varphi` is exactly $`(0 \oplus f) \oplus 0`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, Chapter III, §4, for equivalence and stable
+* B. Blackadar, _K-Theory for Operator Algebras_, Chapter III, §4, for equivalence and stable
   similarity of idempotents.
-* C. Weibel, *The K-book*, Chapter II, §2, for idempotent matrices, and Chapter III, Lemma 1.3.3
+* C. Weibel, _The K-book_, Chapter II, §2, for idempotent matrices, and Chapter III, Lemma 1.3.3
   (Whitehead's lemma) and Theorem 2.6 (the Mayer–Vietoris sequence).
 -/
 
@@ -61,9 +64,10 @@ open TauCeti
 variable {A : Type*} [Ring A] {ι κ : Type*} [DecidableEq ι] [Fintype ι] [DecidableEq κ]
   [Fintype κ] {e : Matrix ι ι A} {f : Matrix κ κ A}
 
-/-- An idempotent `e` is equivalent to every conjugate of `(e ⊕ 0) ⊕ 0`, the padding being the
-shape in which `Matrix.IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero`
-produces elementary conjugators. -/
+/-- An idempotent {lean}`e` is equivalent to every conjugate of $`(e \oplus 0) \oplus 0`, the
+padding being the shape in which
+{forward}`Matrix.IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero` produces
+elementary conjugators. -/
 private theorem idempotentEquivalent_conj_fromBlocks_zero (he : IsIdempotentElem e)
     (u : GL ((ι ⊕ κ) ⊕ (ι ⊕ κ)) A) :
     IdempotentEquivalent e ((u : Matrix ((ι ⊕ κ) ⊕ (ι ⊕ κ)) ((ι ⊕ κ) ⊕ (ι ⊕ κ)) A) *
@@ -74,10 +78,10 @@ private theorem idempotentEquivalent_conj_fromBlocks_zero (he : IsIdempotentElem
     (he₀.idempotentEquivalent_fromBlocks_zero_right (ι ⊕ κ)).symm).trans
     (idempotentEquivalent_conj (he₀.fromBlocks_zero₁₂_zero₂₁ .zero) u)
 
-/-- **Equivalent idempotents are elementarily conjugate after stabilization.** If `e ∼ f`, then
-`(e ⊕ 0) ⊕ 0` and `(0 ⊕ f) ⊕ 0` are conjugate by an elementary matrix: an invertible matrix
-conjugates `e ⊕ 0` to `0 ⊕ f`, and Whitehead's lemma makes the conjugator elementary after one
-more zero block. -/
+/-- *Equivalent idempotents are elementarily conjugate after stabilization.* If $`e \sim f`, then
+$`(e \oplus 0) \oplus 0` and $`(0 \oplus f) \oplus 0` are conjugate by an elementary matrix: an
+invertible matrix conjugates $`e \oplus 0` to $`0 \oplus f`, and Whitehead's lemma makes the
+conjugator elementary after one more zero block. -/
 theorem IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero
     (h : IdempotentEquivalent e f) :
     ∃ ε ∈ elementarySubgroup ((ι ⊕ κ) ⊕ (ι ⊕ κ)) A,
@@ -90,9 +94,9 @@ theorem IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero
     TauCeti.exists_mem_elementarySubgroup_conj_fromBlocks_zero u (Matrix.fromBlocks e 0 0 0)
   exact ⟨ε, hε, hconj.trans (by rw [hu])⟩
 
-/-- **Elementary conjugacy characterizes equivalence of idempotents.** An idempotent matrix `e`
-is equivalent to a square matrix `f` exactly when `(e ⊕ 0) ⊕ 0` and `(0 ⊕ f) ⊕ 0` are conjugate by
-an elementary matrix. -/
+/-- *Elementary conjugacy characterizes equivalence of idempotents.* An idempotent matrix {lean}`e`
+is equivalent to a square matrix {lean}`f` exactly when $`(e \oplus 0) \oplus 0` and
+$`(0 \oplus f) \oplus 0` are conjugate by an elementary matrix. -/
 theorem idempotentEquivalent_iff_exists_mem_elementarySubgroup_conj_fromBlocks_zero
     (he : IsIdempotentElem e) :
     IdempotentEquivalent e f ↔ ∃ ε ∈ elementarySubgroup ((ι ⊕ κ) ⊕ (ι ⊕ κ)) A,
@@ -110,11 +114,12 @@ theorem idempotentEquivalent_iff_exists_mem_elementarySubgroup_conj_fromBlocks_z
   exact h.trans (hf.idempotentEquivalent_fromBlocks_fromBlocks_zero ι (ι ⊕ κ))
 
 omit [DecidableEq ι] [DecidableEq κ] in
-/-- **Aligning an idempotent along a surjection.** Let `φ : A →+* B` be a surjective ring
-homomorphism, `e` an idempotent matrix over `A` and `f` a square matrix over `B` with `φ(e) ∼ f`.
-Then `e` is equivalent to a matrix `e'` over `A` whose entrywise image under `φ` is exactly
-`(0 ⊕ f) ⊕ 0`: `e'` is the conjugate of `(e ⊕ 0) ⊕ 0` by a lift of an elementary matrix
-conjugating `(φ(e) ⊕ 0) ⊕ 0` to `(0 ⊕ f) ⊕ 0`. -/
+/-- *Aligning an idempotent along a surjection.* Let {lean}`φ : A →+* B` be a surjective ring
+homomorphism, {lean}`e` an idempotent matrix over {lean}`A` and {lean}`f` a square matrix over
+{lean}`B` with $`\varphi(e) \sim f`. Then {lean}`e` is equivalent to a matrix $`e'` over {lean}`A`
+whose entrywise image under {lean}`φ` is exactly $`(0 \oplus f) \oplus 0`: $`e'` is the conjugate of
+$`(e \oplus 0) \oplus 0` by a lift of an elementary matrix conjugating
+$`(\varphi(e) \oplus 0) \oplus 0` to $`(0 \oplus f) \oplus 0`. -/
 theorem IdempotentEquivalent.exists_idempotentEquivalent_map_eq {B : Type*} [Ring B]
     {φ : A →+* B} (hφ : Function.Surjective φ) (he : IsIdempotentElem e) {f : Matrix κ κ B}
     (h : IdempotentEquivalent (e.map φ) f) :

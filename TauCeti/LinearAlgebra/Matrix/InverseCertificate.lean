@@ -6,26 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.List.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse certificates modulo a prime, computed by the kernel
 
-To show that an integer matrix `B` of size `t × w` has a square submatrix of size `t` invertible
-modulo a prime `p`, it suffices to exhibit `t` columns of `B` and a matrix `C` with `C * B' = 1`
-modulo `p`, where `B'` is the submatrix of `B` formed by these columns. This file computes such a
-pair by row reduction modulo `p` on lists of natural numbers, in a form that the kernel evaluates.
+To show that an integer matrix $`B` of size $`t \times w` has a square submatrix of size $`t`
+invertible modulo a prime $`p`, it suffices to exhibit $`t` columns of $`B` and a matrix $`C` with
+$`C \cdot B' = 1` modulo $`p`, where $`B'` is the submatrix of $`B` formed by these columns. This
+file computes such a pair by row reduction modulo $`p` on lists of natural numbers, in a form that
+the kernel evaluates.
 
 The computation is a search and is not proved correct. A proof uses its output only through an
-identity `C * B' = 1` between packed matrices (`TauCeti.PackedMatrix`), checked by
-`decide +kernel` and transported to matrices over `ZMod p` by
-`TauCeti.PackedMatrix.isUnit_toMatrix_of_mul_eq_one`; a wrong output makes that check fail.
+identity $`C \cdot B' = 1` between packed matrices
+({name (scope := "TauCeti.LinearAlgebra.Matrix.PackedMatrix")}`TauCeti.PackedMatrix`), checked by
+{tactic}`decide +kernel` and transported to matrices over $`\mathbb{Z}/p\mathbb{Z}` by
+{name (scope := "TauCeti.LinearAlgebra.Matrix.PackedMatrix")}`TauCeti.PackedMatrix.isUnit_toMatrix_of_mul_eq_one`;
+a wrong output makes that check fail.
 
 ## Main definitions
 
-* `TauCeti.InverseCertificate.compute`: the pivot columns and the inverse modulo `p` of the
-  submatrix they form, by row reduction of a `t × w` matrix.
-* `TauCeti.InverseCertificate.inverse`, `TauCeti.InverseCertificate.pivot`: the inverse and the
-  pivot columns of a certificate, as functions of natural indices.
+* {forward}`TauCeti.InverseCertificate.compute`: the pivot columns and the inverse modulo $`p` of
+  the submatrix they form, by row reduction of a $`t \times w` matrix.
+* {forward}`TauCeti.InverseCertificate.inverse`, {forward}`TauCeti.InverseCertificate.pivot`: the
+  inverse and the pivot columns of a certificate, as functions of natural indices.
 -/
 
 public section
@@ -34,9 +40,10 @@ namespace TauCeti
 
 namespace InverseCertificate
 
-/-- One step of row reduction modulo the prime `p` at the column `c`. The state consists of the
-rows without a pivot yet and of the pivot rows with their pivot columns. A row with a nonzero entry
-in column `c` is scaled to have entry `1` there, and column `c` is cleared in all other rows. -/
+/-- One step of row reduction modulo the prime {lean}`p` at the column {lean}`c`. The state consists
+of the rows without a pivot yet and of the pivot rows with their pivot columns. A row with a nonzero
+entry in column {lean}`c` is scaled to have entry $`1` there, and column {lean}`c` is cleared in all
+other rows. -/
 @[expose]
 def reduceStep (p c : ℕ) (st : List (List ℕ) × List (ℕ × List ℕ)) :
     List (List ℕ) × List (ℕ × List ℕ) :=
@@ -50,10 +57,10 @@ def reduceStep (p c : ℕ) (st : List (List ℕ) × List (ℕ × List ℕ)) :
       List.zipWith (fun x y ↦ (x + (p - b) * y) % p) row piv
     ((pre ++ post).map clear, st.2.map (fun x ↦ (x.1, clear x.2)) ++ [(c, piv)])
 
-/-- Row reduction modulo `p` of the `t × w` matrix `B`, extended by the identity matrix of size
-`t`: the list of pivot columns, and the rows of the transformation matrix in the same order. When
-`B` has `t` pivots, the transformation matrix is the inverse modulo `p` of the submatrix of `B`
-formed by the pivot columns. -/
+/-- Row reduction modulo {lean}`p` of the $`t \times w` matrix {lean}`B`, extended by the identity
+matrix of size {lean}`t`: the list of pivot columns, and the rows of the transformation matrix in
+the same order. When {lean}`B` has {lean}`t` pivots, the transformation matrix is the inverse modulo
+{lean}`p` of the submatrix of {lean}`B` formed by the pivot columns. -/
 @[expose]
 def compute (p t w : ℕ) (B : ℕ → ℕ → ℕ) : List ℕ × List (List ℕ) :=
   let rows := (List.range t).map fun i ↦

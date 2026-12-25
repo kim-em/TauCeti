@@ -10,18 +10,21 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram matrices with constant off-diagonal entries
 
-`TauCeti.linearIndependent_of_dotProduct_self_eq_add_of_dotProduct_eq` gives a linear independence
-criterion for a Gram matrix that is the sum of a nonnegative diagonal matrix and a nonnegative
-constant matrix. The Gram diagonal must be positive, and the diagonal summand may have at most
-one zero on its diagonal.
+{forward}`TauCeti.linearIndependent_of_dotProduct_self_eq_add_of_dotProduct_eq` gives a linear
+independence criterion for a Gram matrix that is the sum of a nonnegative diagonal matrix and a
+nonnegative constant matrix. The Gram diagonal must be positive, and the diagonal summand may have
+at most one zero on its diagonal.
 
 ## References
 
-* J. Matoušek, *Thirty-three Miniatures*, Miniature 4, p. 9 (quadratic-form argument).
+* J. Matoušek, _Thirty-three Miniatures_, Miniature 4, p. 9 (quadratic-form argument).
 -/
 
 public section
@@ -30,9 +33,9 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- A family with Gram matrix given by a nonnegative diagonal `d` plus a nonnegative constant
-`t` is linearly independent if the Gram diagonal is positive and at most one entry
-of `d` is zero. -/
+/-- A family with Gram matrix given by a nonnegative diagonal {lean}`d` plus a nonnegative constant
+{lean}`t` is linearly independent if the Gram diagonal is positive and at most one entry
+of {lean}`d` is zero. -/
 theorem linearIndependent_of_dotProduct_self_eq_add_of_dotProduct_eq {R ι α : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Fintype α]
     {v : ι → α → R} {d : ι → R} {t : R}

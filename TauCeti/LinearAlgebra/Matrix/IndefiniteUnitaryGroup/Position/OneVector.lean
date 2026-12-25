@@ -6,36 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-vector unitary positions
 
-A **one-vector (`d = 0`) unitary position** `(v, i₀)` of `U(J)` in `U(J₁)` consists of a single
-column vector `v₀ = v.col 0` with `⟨v₀, v₀⟩ = ±1` (from `IsUnitaryPosition.gram_last`) and an
-isometry `i₀ : (n, J) → (N, J₁)` into its orthogonal complement. When `J₁` is Hermitian, the
-framing matrix `w = fromCols i₀ v` satisfies `wᴴ * J₁ * w = fromBlocks J 0 0 (vᴴ * J₁ * v)`
-(`TauCeti.IsUnitaryPosition.gram_fromCols`, proved for positions of any size).
+A *one-vector ($`d = 0`) unitary position* $`(v, i_0)` of $`U(J)` in $`U(J_1)` consists of a single
+column vector $`v_0 = \operatorname{col}(v, 0)` with $`\langle v_0, v_0\rangle = \pm1` (from
+{name (full := TauCeti.IsUnitaryPosition.gram_last)}`IsUnitaryPosition.gram_last`) and an isometry
+$`i_0 : (n, J) \to (N, J_1)` into its orthogonal complement. When $`J_1` is Hermitian, the framing
+matrix $`w = \operatorname{fromCols}(i_0, v)` satisfies
+$`w^{\mathsf{H}} J_1 w = \operatorname{fromBlocks}(J, 0, 0, v^{\mathsf{H}} J_1 v)`
+({name}`TauCeti.IsUnitaryPosition.gram_fromCols`, proved for positions of any size).
 
-This file proves the `d = 0` compression identity `g * i₀ = i₀ * (i₀† * g * i₀)` for any
-`g ∈ U(J₁)` fixing `v` (`TauCeti.IsUnitaryPosition.mul_eq_mul_formAdjoint_of_sub_one_mul_eq_zero`).
-The general `fromBlocksInl` conjugation flag-lowering and induced-action lemmas live in
-`TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Position/Group.lean`, and the stabilizer
-characterization is
-`Matrix.unitaryGroupOf.sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl`.
+This file proves the $`d = 0` compression identity $`g i_0 = i_0 (i_0^\dagger g i_0)` for any
+$`g \in U(J_1)` fixing $`v`
+({forward}`TauCeti.IsUnitaryPosition.mul_eq_mul_formAdjoint_of_sub_one_mul_eq_zero`). The general
+{name (scope := "TauCeti.LinearAlgebra.Matrix.UnitaryGroup.OrthogonalSum")}`Matrix.unitaryGroupOf.fromBlocksInl`
+conjugation flag-lowering and induced-action lemmas live in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position.Group`, and the
+stabilizer characterization is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.UnitaryGroup.OrthogonalSum")}`Matrix.unitaryGroupOf.sub_one_mul_toCols₂_eq_zero_iff_exists_conj_fromBlocksInl`.
 
 ## Main results
 
-* `TauCeti.IsUnitaryPosition.mul_eq_mul_formAdjoint_of_sub_one_mul_eq_zero`: any `g ∈ U(J₁)`
-  fixing `v` satisfies `g * i₀ = i₀ * (i₀† * g * i₀)`.
+* {forward}`TauCeti.IsUnitaryPosition.mul_eq_mul_formAdjoint_of_sub_one_mul_eq_zero`: any
+  $`g \in U(J_1)` fixing $`v` satisfies $`g i_0 = i_0 (i_0^\dagger g i_0)`.
 
 ## References
 
-* H. He, *On the Gan–Gross–Prasad conjecture for `U(p, q)`*, Invent. Math. 209 (2017), 837–884.
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from `IsPosition.exists_conj_inl_eq` in
-  `src/New/Appendix/DiscreteSeries/PositionGroup.lean`, generalized from `ℂ` and diagonal sign
-  matrices to arbitrary `[Field K] [StarRing K]` and general Gram matrices.
+* H. He, _On the Gan–Gross–Prasad conjecture for $`U(p, q)`_, Invent. Math. 209 (2017), 837–884.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from the source's lemma conjugating a
+  position to the standard inclusion in
+  [src/New/Appendix/DiscreteSeries/PositionGroup.lean][PositionGroup], generalized from
+  $`\mathbb{C}` and diagonal sign matrices to arbitrary {name}`Field` $`K` with {name}`StarRing`
+  $`K` and general Gram matrices.
+
+[PositionGroup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/PositionGroup.lean
 -/
 
 public section
@@ -46,8 +57,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [StarRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- For a one-vector (`d = 0`) unitary position `(v, i₀)` of an invertible form `J` in `J₁`,
-any `g ∈ U(J₁)` fixing `v` satisfies `g * i₀ = i₀ * (i₀† * g * i₀)`. -/
+/-- For a one-vector ($`d = 0`) unitary position $`(v, i_0)` of an invertible form {name}`J` in
+{lean}`J₁`, any $`g \in U(J_1)` fixing {lean}`v` satisfies $`g i_0 = i_0 (i_0^\dagger g i_0)`. -/
 theorem IsUnitaryPosition.mul_eq_mul_formAdjoint_of_sub_one_mul_eq_zero {N : Type*} [Fintype N]
     [DecidableEq N] {J₁ : Matrix N N K} {J : Matrix n n K} {v : Matrix N (Fin 1) K}
     {i₀ : Matrix N n K} (hP : IsUnitaryPosition J₁ J 0 v i₀) (hJu : IsUnit J.det)

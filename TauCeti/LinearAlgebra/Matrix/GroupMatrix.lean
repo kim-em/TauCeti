@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters as eigenvectors of group matrices
 
-For a finite group `G` and a function `g : G → R`, the *group matrix*
-`(g(t / s))_{s,t}` has every homomorphism `χ : G →* R` as an eigenvector, with eigenvalue
-`∑ᵤ χ(u) g(u)`. By the adjugate, each such eigenvalue divides the group determinant.
+For a finite group $`G` and a function $`g : G \to R`, the _group matrix_
+$`(g(t / s))_{s,t}` has every monoid homomorphism $`\chi : G \to R` as an eigenvector, with
+eigenvalue $`\sum_u \chi(u) g(u)`. By the adjugate, each such eigenvalue divides the group
+determinant.
 
 ## Main results
 
-* `TauCeti.Matrix.of_div_mulVec_monoidHom`: the characters of `G` are eigenvectors of the group
-  matrix.
-* `TauCeti.Matrix.sum_mul_dvd_det_of_div`: each eigenvalue divides the group determinant.
+* {forward}`TauCeti.Matrix.of_div_mulVec_monoidHom`: the characters of $`G` are eigenvectors of the
+  group matrix.
+* {forward}`TauCeti.Matrix.sum_mul_dvd_det_of_div`: each eigenvalue divides the group determinant.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Lemma 5.26 (the group
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Lemma 5.26 (the group
   determinant).
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Cyclotomic/Voronoi.lean`, declaration
-`New.OddPart.mulVec_mulChar_eq_sum_smul`. Here the eigenvector statement is made for any finite
-group.
+PBC), file src/Lib/Cyclotomic/Voronoi.lean, declaration the source's lemma saying that
+multiplicative characters are eigenvectors of such matrices. Here the eigenvector statement is made
+for any finite group.
 -/
 
 public section
@@ -41,9 +45,9 @@ namespace TauCeti.Matrix
 
 variable {G R : Type*} [Group G] [Fintype G] [CommRing R]
 
-/-- **Characters are eigenvectors of group matrices.** For a finite group `G`, a
-function `g : G → R` and a homomorphism `χ : G →* R`, the matrix `(g(t / s))_{s,t}` maps `χ` to
-`(∑ᵤ χ(u) g(u)) χ`. -/
+/-- *Characters are eigenvectors of group matrices.* For a finite group {lean}`G`, a function
+$`g : G \to R` and a homomorphism {lean}`χ : G →* R`, the matrix $`(g(t / s))_{s,t}` maps {lean}`χ`
+to $`(\sum_u \chi(u) g(u)) \chi`. -/
 theorem of_div_mulVec_monoidHom (g : G → R) (χ : G →* R) :
     (of fun s t : G ↦ g (t / s)) *ᵥ (fun t ↦ χ t) = (∑ u, χ u * g u) • fun t ↦ χ t := by
   ext s
@@ -53,9 +57,9 @@ theorem of_div_mulVec_monoidHom (g : G → R) (χ : G →* R) :
   simp only [Equiv.coe_mulRight, mul_div_cancel_right, map_mul]
   ring
 
-/-- **Eigenvalues divide group determinants.** For a finite group `G`, a function
-`g : G → R` and a homomorphism `χ : G →* R`, the eigenvalue `∑ᵤ χ(u) g(u)` divides the
-determinant of `(g(t / s))_{s,t}`. -/
+/-- *Eigenvalues divide group determinants.* For a finite group {lean}`G`, a function $`g : G \to R`
+and a homomorphism {lean}`χ : G →* R`, the eigenvalue $`\sum_u \chi(u) g(u)` divides the determinant
+of $`(g(t / s))_{s,t}`. -/
 theorem sum_mul_dvd_det_of_div [DecidableEq G] (g : G → R) (χ : G →* R) :
     ∑ u, χ u * g u ∣ (of fun s t : G ↦ g (t / s)).det := by
   have h := congrArg (fun v ↦ (adjugate (of fun s t : G ↦ g (t / s)) *ᵥ v) 1)

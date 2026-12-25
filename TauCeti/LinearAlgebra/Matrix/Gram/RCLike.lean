@@ -8,19 +8,21 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-/-!
-# Gram determinants over `ℝ` or `ℂ`
+set_option doc.verso true
 
-Over `𝕜 = ℝ` or `ℂ`, the Gram determinant `det (Mᴴ * M)` of a square matrix `M` is the real number
-`‖det M‖ ^ 2`.
+/-!
+# Gram determinants over $`\mathbb{R}` or $`\mathbb{C}`
+
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the Gram determinant $`\det(M^{\mathsf{H}} M)` of
+a square matrix $`M` is the real number $`\|\det M\|^2`.
 -/
 
 public section
 
 namespace Matrix
 
-/-- Over `ℝ` or `ℂ`, the Gram determinant `det (Mᴴ * M)` of a square matrix is the squared norm of
-its determinant. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the Gram determinant {lean}`det (Mᴴ * M)` of a square
+matrix is the squared norm of its determinant. -/
 theorem det_conjTranspose_mul_self {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
     (M : Matrix n n 𝕜) : (Mᴴ * M).det = ((‖M.det‖ ^ 2 : ℝ) : 𝕜) := by
   rw [det_mul, det_conjTranspose, RCLike.star_def, RCLike.conj_mul, RCLike.ofReal_pow]

@@ -6,27 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal splitting of a doubled hermitian form
 
-Let `R` be a commutative ring with an involution in which `2` is invertible, and `J` an invertible
-hermitian matrix on `n`. The doubled form `diag(J, −J)` on `n ⊕ n` is split over the empty core:
-the diagonal `k = (1; 1)` and the antidiagonal `l = ½ (J⁻¹; −J⁻¹)` are isotropic frames along `n`
-with `lᴴ diag(J, −J) k = 1`.
+Let $`R` be a commutative ring with an involution in which $`2` is invertible, and $`J` an
+invertible hermitian matrix on $`n`. The doubled form $`\operatorname{diag}(J, -J)` on $`n \oplus n`
+is split over the empty core: the diagonal $`k = (1; 1)` and the antidiagonal
+$`l = \tfrac{1}{2} (J^{-1}; -J^{-1})` are isotropic frames along $`n` with
+$`l^{\mathsf{H}} \operatorname{diag}(J, -J)\, k = 1`.
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.doubling`: the splitting of `diag(J, −J)` over an empty core with
-  frames `k = (1; 1)` and `l = ½ (J⁻¹; −J⁻¹)`.
+* {forward}`TauCeti.IsotropicSplitting.doubling`: the splitting of $`\operatorname{diag}(J, -J)`
+  over an empty core with frames $`k = (1; 1)` and $`l = \tfrac{1}{2} (J^{-1}; -J^{-1})`.
 
 ## Provenance
 
-Ported from `New.Space.diagonalSplitting` in `src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), where it is stated for the sum `V ⊕ V⁻` of a
-space with adelic frame and its negative; here it is stated for the Gram matrices over any
-commutative ring with an involution in which `2` is invertible.
+Ported from the source's lemma New.Space.diagonalSplitting in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), where it is stated for the sum $`V \oplus V^-` of a space with
+adelic frame and its negative; here it is stated for the Gram matrices over any commutative ring
+with an involution in which $`2` is invertible.
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -40,9 +49,9 @@ namespace IsotropicSplitting
 variable {R : Type*} [CommRing R] [StarRing R] [Invertible (2 : R)] {n n₀ : Type*} [Fintype n]
   [DecidableEq n] [Fintype n₀] [DecidableEq n₀] [IsEmpty n₀] {J : Matrix n n R}
 
-/-- The **diagonal splitting** of the doubled form `diag(J, −J)` of an invertible hermitian matrix
-`J`, over an empty core `A₀`: the isotropic frames are the diagonal `k = (1; 1)` and the
-antidiagonal `l = ½ (J⁻¹; −J⁻¹)`. -/
+/-- The *diagonal splitting* of the doubled form $`\operatorname{diag}(J, -J)` of an invertible
+hermitian matrix {name}`J`, over an empty core {lean}`A₀`: the isotropic frames are the diagonal
+$`k = (1; 1)` and the antidiagonal $`l = \tfrac{1}{2} (J^{-1}; -J^{-1})`. -/
 noncomputable def doubling (hJ : J.IsHermitian) (hJu : IsUnit J) (A₀ : Matrix n₀ n₀ R) :
     IsotropicSplitting (fromBlocks J 0 0 (-J)) A₀ n where
   k := fromRows 1 1
@@ -68,12 +77,13 @@ noncomputable def doubling (hJ : J.IsHermitian) (hJu : IsUnit J) (A₀ : Matrix 
 
 variable (hJ : J.IsHermitian) (hJu : IsUnit J) (A₀ : Matrix n₀ n₀ R)
 
-/-- The frame `k` of the diagonal splitting is the diagonal `(1; 1)`. -/
+/-- The frame {name}`k` of the diagonal splitting is the diagonal $`(1; 1)`. -/
 @[simp]
 theorem doubling_k : (doubling hJ hJu A₀).k = fromRows 1 1 :=
   (rfl)
 
-/-- The frame `l` of the diagonal splitting is the antidiagonal `½ (J⁻¹; −J⁻¹)`. -/
+/-- The frame {name}`l` of the diagonal splitting is the antidiagonal
+$`\tfrac{1}{2} (J^{-1}; -J^{-1})`. -/
 @[simp]
 theorem doubling_l : (doubling hJ hJu A₀).l = fromRows ((⅟2 : R) • J⁻¹) (-((⅟2 : R) • J⁻¹)) :=
   (rfl)

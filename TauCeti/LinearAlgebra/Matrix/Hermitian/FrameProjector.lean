@@ -9,12 +9,14 @@ public import Mathlib.Algebra.Ring.Idempotent
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option doc.verso true
+
 /-!
 # Projection onto a frame for a Hermitian form
 
-If `Xᴴ * J * X` is invertible, `Matrix.frameProjector J X` is the projection onto the column
-space of `X` that is self-adjoint relative to the Hermitian form `J`. The construction does
-not require the ambient form itself to be nonsingular.
+If $`X^{H} J X` is invertible, {forward}`Matrix.frameProjector` applied to $`J` and $`X` is the
+projection onto the column space of $`X` that is self-adjoint relative to the Hermitian form $`J`.
+The construction does not require the ambient form itself to be nonsingular.
 -/
 
 public section
@@ -27,8 +29,8 @@ section
 
 variable [Star R]
 
-/-- The Gram-inverse formula for the projection onto the columns of `X` relative to `J`.
-It is a projection onto those columns when `Xᴴ * J * X` is invertible. -/
+/-- The Gram-inverse formula for the projection onto the columns of {lean}`X` relative to {lean}`J`.
+It is a projection onto those columns when {lean}`Xᴴ * J * X` is invertible. -/
 noncomputable def frameProjector (J : Matrix n n R) (X : Matrix n m R) : Matrix n n R :=
   X * ((Xᴴ * J * X)⁻¹ * (Xᴴ * J))
 
@@ -73,8 +75,9 @@ theorem range_mulVecLin_frameProjector {J : Matrix n n R} {X : Matrix n m R}
   · conv_lhs => rw [← frameProjector_mul_frame hX, mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
 
-/-- If a unit `K` intertwines the frame projectors of `X` and `Y`, and the Gram matrix of `Y`
-is a unit, then the columns of `Y` are linear combinations of those of `K * X`. -/
+/-- If a unit {lean}`K` intertwines the frame projectors of {lean}`X` and {lean}`Y`, and the Gram
+matrix of {lean}`Y` is a unit, then the columns of {lean}`Y` are linear combinations of those of
+$`K \cdot X`. -/
 theorem exists_eq_mul_mul_of_mul_frameProjector_eq {l : Type*} [Fintype l] [DecidableEq l]
     [DecidableEq n] {J K : Matrix n n R} {X : Matrix n m R} {Y : Matrix n l R}
     (hY : IsUnit (Yᴴ * J * Y)) (hK : IsUnit K)
@@ -92,7 +95,7 @@ theorem exists_eq_mul_mul_of_mul_frameProjector_eq {l : Type*} [Fintype l] [Deci
 
 end
 
-/-- The frame projector is self-adjoint relative to the Hermitian form `J`. -/
+/-- The frame projector is self-adjoint relative to the Hermitian form {lean}`J`. -/
 theorem star_frameProjector_mul [StarRing R] {J : Matrix n n R} (hJ : J.IsHermitian)
     (X : Matrix n m R) :
     star (frameProjector J X) * J = J * frameProjector J X := by

@@ -6,48 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.StringMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps that agree with the string map, and twists by the Bessel groups
 
-Let `T = TauCeti.stringMap X X' s N c` be the string map from the graded space `X ⊕ Fin (s + 1)`
-to the graded space `X' ⊕ Fin s`. A matrix `w` of the same shape **agrees with the string map**
-(`TauCeti.AgreesWithStringMap`) if `w k l = T k l` whenever the grade of `l` is positive and the
-grade of `k` is less than that of `l`.
+Let $`T = \operatorname{stringMap}(X, X', s, N, c)` be the string map from the graded space
+{forward_lean}`X ⊕ Fin (s + 1)` to the graded space {forward_lean}`X' ⊕ Fin s`. A matrix $`w` of the
+same shape *agrees with the string map* ({forward}`TauCeti.AgreesWithStringMap`) if
+$`w(k, l) = T(k, l)` whenever the grade of $`l` is positive and the grade of $`k` is less than that
+of $`l`.
 
-Twisting by the Bessel groups of the source and the target preserves agreement with `T`. The
-main result characterizes the twists of the target that do: for `w` agreeing with `T` and `γ` in
-the Bessel group of the source, for the constant `N` of `T`, the isometries `δ` of the graded Gram
-matrix of the target, for any constant, such that `δ w γ` still agrees with `T` are exactly the
-elements of the Bessel group of the target, provided `c` is a unit when `s` is odd.
+Twisting by the Bessel groups of the source and the target preserves agreement with $`T`. The main
+result characterizes the twists of the target that do: for $`w` agreeing with $`T` and $`\gamma` in
+the Bessel group of the source, for the constant $`N` of $`T`, the isometries $`\delta` of the
+graded Gram matrix of the target, for any constant, such that $`\delta w \gamma` still agrees with
+$`T` are exactly the elements of the Bessel group of the target, provided $`c` is a unit when $`s`
+is odd.
 
 ## Main definitions
 
-* `TauCeti.AgreesWithStringMap X X' s N c w`: `w` agrees with the string map at the entries of
-  negative degree in a column of positive grade.
+* {forward}`TauCeti.AgreesWithStringMap` applied to $`X`, $`X'`, $`s`, $`N`, $`c` and $`w`: $`w`
+  agrees with the string map at the entries of negative degree in a column of positive grade.
 
 ## Main results
 
-* `TauCeti.AgreesWithStringMap.mul_mul_apply`: for `D` and `G` raising the grade by at least `0`,
-  `D w G` agrees with `D T G` at those entries.
-* `TauCeti.AgreesWithStringMap.mul_mul`: twisting by elements of the two Bessel groups preserves
-  agreement with the string map.
-* `TauCeti.agreesWithStringMap_mul_mul_iff`: for `c` a unit when `s` is odd and `γ` in the
-  Bessel group of the source, `δ w γ` agrees with the string map if and only if `δ` lies in the
-  Bessel group of the target.
+* {forward}`TauCeti.AgreesWithStringMap.mul_mul_apply`: for $`D` and $`G` raising the grade by at
+  least $`0`, $`D w G` agrees with $`D T G` at those entries.
+* {forward}`TauCeti.AgreesWithStringMap.mul_mul`: twisting by elements of the two Bessel groups
+  preserves agreement with the string map.
+* {forward}`TauCeti.agreesWithStringMap_mul_mul_iff`: for $`c` a unit when $`s` is odd and $`\gamma`
+  in the Bessel group of the source, $`\delta w \gamma` agrees with the string map if and only if
+  $`\delta` lies in the Bessel group of the target.
 
 ## References
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/Weil/Periods/BesselIntegral.lean`, declarations
-  `New.Grading.agreesWithStringMap_mul_iff` and `New.Grading.exists_gradeOf_succ_isUnit_stringMap`
-  (the grade and unit facts of the latter are `TauCeti.gradedGrade_inr_castSucc` and
-  `TauCeti.isUnit_stringMapCoeff_castSucc` in `Graded/Basic.lean`), and file
-  `grh/src/Lib/Weil/Periods/Grading.lean`, declaration `New.Grading.AgreesWithStringMap`. The
-  statements follow these declarations, for matrices over a commutative ring with involution in
-  place of adelic matrices in rational coordinates of a grading; the unit hypothesis on `c`, needed
-  only for odd `s`, replaces the invertibility of the constants of a grading.
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [grh/src/Lib/Weil/Periods/BesselIntegral.lean][BesselIntegral], declarations the
+  source's criterion for a product to agree with the string map and
+  [`New.Grading.exists_gradeOf_succ_isUnit_stringMap`][BesselIntegral-617] (the grade and unit
+  facts of the latter are {name}`TauCeti.gradedGrade_inr_castSucc` and
+  {name}`TauCeti.isUnit_stringMapCoeff_castSucc` in
+  {module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Basic`), and file
+  [grh/src/Lib/Weil/Periods/Grading.lean][Grading], declaration
+  [`New.Grading.AgreesWithStringMap`][Grading-354].
+  The statements follow these declarations, for matrices over a commutative ring with involution in
+  place of adelic matrices in rational coordinates of a grading; the unit hypothesis on $`c`, needed
+  only for odd $`s`, replaces the invertibility of the constants of a grading.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BesselIntegral]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/BesselIntegral.lean
+[Grading]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/Grading.lean
+[BesselIntegral-617]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/BesselIntegral.lean#L617
+[Grading-354]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/Grading.lean#L354
 -/
 
 public section
@@ -61,14 +75,14 @@ section Ring
 variable {R : Type*} [Ring R] {X X' : Type*} {s : ℕ} {N c : R}
 
 variable (X X' s N c) in
-/-- A matrix `w` from `X ⊕ Fin (s + 1)` to `X' ⊕ Fin s` **agrees with the string map** if
-`w k l = stringMap X X' s N c k l` whenever the grade of `l` is positive and the grade of `k` is
-less than that of `l`. -/
+/-- A matrix {lean}`w` from {lean}`X ⊕ Fin (s + 1)` to {lean}`X' ⊕ Fin s` *agrees with the string
+map* if $`w(k, l) = \operatorname{stringMap}(X, X', s, N, c, k, l)` whenever the grade of $`l` is
+positive and the grade of $`k` is less than that of $`l`. -/
 def AgreesWithStringMap (w : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1)) R) : Prop :=
   ∀ k l, 0 < gradedGrade X (s + 1) l → gradedGrade X' s k < gradedGrade X (s + 1) l →
     w k l = stringMap X X' s N c k l
 
-/-- The defining property of `TauCeti.AgreesWithStringMap`. -/
+/-- The defining property of {name}`TauCeti.AgreesWithStringMap`. -/
 theorem agreesWithStringMap_iff {w : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1)) R} :
     AgreesWithStringMap X X' s N c w ↔ ∀ k l, 0 < gradedGrade X (s + 1) l →
       gradedGrade X' s k < gradedGrade X (s + 1) l → w k l = stringMap X X' s N c k l :=
@@ -82,9 +96,9 @@ theorem agreesWithStringMap_stringMap :
 
 variable [Fintype X] [Fintype X']
 
-/-- If `w` agrees with the string map `T` and `D`, `G` raise the grade by at least `0`, then
-`D w G` agrees with `D T G` at every entry `(k, l)` with `l` of positive grade and `k` of grade less
-than that of `l`. -/
+/-- If {lean}`w` agrees with the string map $`T` and {lean}`D`, {lean}`G` raise the grade by at
+least $`0`, then $`D w G` agrees with $`D T G` at every entry $`(k, l)` with {lean}`l` of positive
+grade and {lean}`k` of grade less than that of {lean}`l`. -/
 theorem AgreesWithStringMap.mul_mul_apply {w : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1)) R}
     (hw : AgreesWithStringMap X X' s N c w) {D : Matrix (X' ⊕ Fin s) (X' ⊕ Fin s) R}
     (hD : RaisesDegree (gradedGrade X' s) 0 D) {G : Matrix (X ⊕ Fin (s + 1)) (X ⊕ Fin (s + 1)) R}
@@ -108,9 +122,9 @@ end Ring
 variable {R : Type*} [CommRing R] [StarRing R] {X X' : Type*} [Fintype X] [DecidableEq X]
   [Fintype X'] [DecidableEq X'] {s : ℕ} {N c : R}
 
-/-- If `w` agrees with the string map, `γ` lies in the Bessel group of the source for the
-constant `N` of the string map, and `δ` in the Bessel group of the target for any constant, then
-`δ w γ` agrees with the string map. -/
+/-- If {lean}`w` agrees with the string map, {lean}`γ` lies in the Bessel group of the source for
+the constant {lean}`N` of the string map, and {lean}`δ` in the Bessel group of the target for any
+constant, then $`\delta w \gamma` agrees with the string map. -/
 theorem AgreesWithStringMap.mul_mul {w : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1)) R}
     (hw : AgreesWithStringMap X X' s N c w) {γ : unitaryGroupOf (gradedGram X (s + 1) N)}
     (hγ : γ ∈ gradedBesselGroup X (s + 1) N) {N' : R} {δ : unitaryGroupOf (gradedGram X' s N')}
@@ -125,10 +139,11 @@ theorem AgreesWithStringMap.mul_mul {w : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1
       (raisesDegree_of_mem_gradedBesselGroup hγ) hl hkl, ← sub_eq_zero, ← Matrix.sub_apply]
     exact mul_stringMap_mul_sub_stringMap_apply_eq_zero c hγ hδ hkl
 
-/-- Let `w` agree with the string map from `X ⊕ Fin (s + 1)` to `X' ⊕ Fin s`, where `c` is a unit
-if `s` is odd, and let `γ` lie in the Bessel group of the source for the constant `N` of the string
-map. For an isometry `δ` of the graded Gram matrix of the target, for any constant, `δ w γ`
-agrees with the string map if and only if `δ` lies in the Bessel group of the target. -/
+/-- Let {lean}`w` agree with the string map from {lean}`X ⊕ Fin (s + 1)` to {lean}`X' ⊕ Fin s`,
+where {lean}`c` is a unit if {lean}`s` is odd, and let {lean}`γ` lie in the Bessel group of the
+source for the constant {lean}`N` of the string map. For an isometry {lean}`δ` of the graded Gram
+matrix of the target, for any constant, $`\delta w \gamma` agrees with the string map if and only if
+{lean}`δ` lies in the Bessel group of the target. -/
 theorem agreesWithStringMap_mul_mul_iff (hc : Odd s → IsUnit c)
     {w : Matrix (X' ⊕ Fin s) (X ⊕ Fin (s + 1)) R} (hw : AgreesWithStringMap X X' s N c w)
     {γ : unitaryGroupOf (gradedGram X (s + 1) N)} (hγ : γ ∈ gradedBesselGroup X (s + 1) N)

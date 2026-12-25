@@ -9,48 +9,61 @@ public import Mathlib.Algebra.Lie.Classical
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
 import TauCeti.Algebra.Lie.Orthogonal.Basic
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing isotropic splittings, and removing hyperbolic planes
 
-An isotropic splitting `D` of a hermitian Gram matrix `A` on `n` over a core `A₀` on `n₀` along
-`p` (`TauCeti.IsotropicSplitting`) is a Witt decomposition `R^n = l R^p ⊕ ι R^{n₀} ⊕ k R^p`. This
-file builds new splittings from old ones by block computations with the frames.
+An isotropic splitting $`D` of a hermitian Gram matrix $`A` on $`n` over a core $`A_0` on $`n_0`
+along $`p` ({name}`TauCeti.IsotropicSplitting`) is a Witt decomposition
+$`R^n = l R^p \oplus \iota R^{n_0} \oplus k R^p`. This file builds new splittings from old ones by
+block computations with the frames.
 
-* `TauCeti.IsotropicSplitting.reindex`: the frames `k` and `l` reindexed along `e : p ≃ p'`.
-* `TauCeti.IsotropicSplitting.comp`: a splitting `D₁` of `A` over `A₁` along `p` followed by a
-  splitting `D₂` of `A₁` over `A₀` along `q` gives a splitting of `A` over `A₀` along `p ⊕ q`, with
-  frames `(k₁, ι₁ k₂)`, `(l₁, ι₁ l₂)` and core embedding `ι₁ ι₂`. Its coordinates are computed in
-  `TauCeti.IsotropicSplitting.kCoord_comp`, `lCoord_comp` and `ιCoord_comp`.
-* `TauCeti.IsotropicSplitting.hyperbolic`: the hyperbolic space on `p ⊕ p`, with Gram matrix
-  `LieAlgebra.Orthogonal.JD p R = (0 1; 1 0)`, splits over the empty core with `l` the first and
-  `k` the second copy of `p`.
-* `TauCeti.IsotropicSplitting.removePlanes`: the orthogonal sum `(0 1; 1 0) ⊕ A₀` of `q`
-  hyperbolic planes and a core `A₀` splits over `A₀` along `q`; this splitting removes the planes.
-* `TauCeti.IsotropicSplitting.splitOff`: a splitting `D` along `p ⊕ q` restricts to a splitting
-  along `p` over the core `(0 1; 1 0) ⊕ A₀`, whose new core embedding is `(l|_q, k|_q, ι)`.
+* {forward}`TauCeti.IsotropicSplitting.reindex`: the frames $`k` and $`l` reindexed along
+  $`e : p \simeq p'`.
+* {forward}`TauCeti.IsotropicSplitting.comp`: a splitting $`D_1` of $`A` over $`A_1` along $`p`
+  followed by a splitting $`D_2` of $`A_1` over $`A_0` along $`q` gives a splitting of $`A` over
+  $`A_0` along $`p \oplus q`, with frames $`(k_1, \iota_1 k_2)`, $`(l_1, \iota_1 l_2)` and core
+  embedding $`\iota_1 \iota_2`. Its coordinates are computed in
+  {forward}`TauCeti.IsotropicSplitting.kCoord_comp`,
+  {forward (full := TauCeti.IsotropicSplitting.lCoord_comp)}`lCoord_comp` and
+  {forward (full := TauCeti.IsotropicSplitting.ιCoord_comp)}`ιCoord_comp`.
+* {forward}`TauCeti.IsotropicSplitting.hyperbolic`: the hyperbolic space on $`p \oplus p`, with Gram
+  matrix {name}`LieAlgebra.Orthogonal.JD` $`p` $`R`
+  $`= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`, splits over the empty core with $`l` the first
+  and $`k` the second copy of $`p`.
+* {forward}`TauCeti.IsotropicSplitting.removePlanes`: the orthogonal sum
+  $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \oplus A_0` of $`q` hyperbolic planes and a core
+  $`A_0` splits over $`A_0` along $`q`; this splitting removes the planes.
+* {forward}`TauCeti.IsotropicSplitting.splitOff`: a splitting $`D` along $`p \oplus q` restricts to
+  a splitting along $`p` over the core $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \oplus A_0`,
+  whose new core embedding is $`(l|_q, k|_q, \iota)`.
 
-The main result, `TauCeti.IsotropicSplitting.splitOff_comp_removePlanes`, is that composing
-`D.splitOff` with `removePlanes` gives back `D`: every splitting along `p ⊕ q` factors through the
-splitting that removes the `q` hyperbolic planes. These factorisations are used to move between the
-mixed models of the Weil representation along isotropic frames of different ranks.
+The main result, {forward}`TauCeti.IsotropicSplitting.splitOff_comp_removePlanes`, is that composing
+{forward}`TauCeti.IsotropicSplitting.splitOff` of $`D` with
+{forward (full := TauCeti.IsotropicSplitting.removePlanes)}`removePlanes` gives back $`D`: every
+splitting along $`p \oplus q` factors through the splitting that removes the $`q` hyperbolic planes.
+These factorisations are used to move between the mixed models of the Weil representation along
+isotropic frames of different ranks.
 
 ## Provenance
 
-The hyperbolic splitting, the splitting that removes the planes, the composite of two splittings
-and the factorisation of a splitting through the splitting that removes the planes correspond to
-`New.hyperbolicSplitting`, `New.Exchange.removePlanes` and
-`New.Exchange.exists_isBaseAdapted_comp_removePlanes` (file
-`grh/src/Lib/Weil/MixedModel/AdaptedSplitting.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where they are
-stated for hermitian spaces with adelic frames over a CM field, together with the condition that the
-adelic frames be orthonormal at the infinite places and integral at the finite places. Here the
-algebraic constructions are stated for an arbitrary hermitian Gram matrix over a commutative ring
-with involution.
+The hyperbolic splitting, the splitting that removes the planes, the composite of two splittings and
+the factorisation of a splitting through the splitting that removes the planes correspond to the
+source's hyperbolic splitting, the source's splitting that removes the planes and the source's lemma
+that every splitting factors base-adaptedly through the splitting that removes the planes (file
+[grh/src/Lib/Weil/MixedModel/AdaptedSplitting.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/Weil/MixedModel/AdaptedSplitting.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where
+they are stated for hermitian spaces with adelic frames over a CM field, together with the condition
+that the adelic frames be orthonormal at the infinite places and integral at the finite places. Here
+the algebraic constructions are stated for an arbitrary hermitian Gram matrix over a commutative
+ring with involution.
 
 ## References
 
-* M.-A. Knus, *Quadratic and Hermitian forms over rings* (1991), the Witt decomposition of a
+* M.-A. Knus, _Quadratic and Hermitian forms over rings_ (1991), the Witt decomposition of a
   hermitian space.
 -/
 
@@ -73,8 +86,8 @@ variable {R : Type*} [CommRing R] [StarRing R]
 
 variable {p' : Type*} [Fintype p'] [DecidableEq p']
 
-/-- The splitting along `p'` obtained by reindexing the frames `k` and `l` along `e : p ≃ p'`,
-with the same core embedding. -/
+/-- The splitting along {lean}`p'` obtained by reindexing the frames {name}`k` and {name}`l` along
+$`e : p \simeq p'`, with the same core embedding. -/
 def reindex (D : IsotropicSplitting A A₀ p) (e : p ≃ p') : IsotropicSplitting A A₀ p' where
   k := D.k.submatrix id e.symm
   l := D.l.submatrix id e.symm
@@ -120,9 +133,10 @@ end Reindex
 
 /-! ### Composition -/
 
-/-- The **composite** of a splitting `D₁` of `A` over `A₁` along `p` and a splitting `D₂` of `A₁`
-over `A₀` along `q`: the splitting of `A` over `A₀` along `p ⊕ q` with frames `(k₁, ι₁ k₂)` and
-`(l₁, ι₁ l₂)` and core embedding `ι₁ ι₂`. -/
+/-- The *composite* of a splitting {lean}`D₁` of {lean}`A` over {lean}`A₁` along {lean}`p` and a
+splitting {lean}`D₂` of {lean}`A₁` over {lean}`A₀` along {lean}`q`: the splitting of {lean}`A` over
+{lean}`A₀` along $`p \oplus q` with frames $`(k_1, \iota_1 k_2)` and $`(l_1, \iota_1 l_2)` and core
+embedding $`\iota_1 \iota_2`. -/
 def comp (D₁ : IsotropicSplitting A A₁ p) (D₂ : IsotropicSplitting A₁ A₀ q) :
     IsotropicSplitting A A₀ (p ⊕ q) where
   k := fromCols D₁.k (D₁.ι * D₂.k)
@@ -157,8 +171,8 @@ variable (D₁ : IsotropicSplitting A A₁ p) (D₂ : IsotropicSplitting A₁ A�
 
 @[simp] theorem comp_ι : (D₁.comp D₂).ι = D₁.ι * D₂.ι := (rfl)
 
-/-- The coordinate along `k` of the composite: the coordinate along `k₁`, followed by the
-coordinate along `k₂` of the coordinate along the core `ι₁`. -/
+/-- The coordinate along {name}`k` of the composite: the coordinate along $`k_1`, followed by the
+coordinate along $`k_2` of the coordinate along the core $`\iota_1`. -/
 @[simp]
 theorem kCoord_comp :
     (D₁.comp D₂).kCoord = fromRows D₁.kCoord (D₂.kCoord * D₁.ιCoord) := by
@@ -166,8 +180,8 @@ theorem kCoord_comp :
   simp [conjTranspose_fromCols_eq_fromRows_conjTranspose, conjTranspose_mul, Matrix.mul_assoc,
     fromRows_mul]
 
-/-- The coordinate along `l` of the composite: the coordinate along `l₁`, followed by the
-coordinate along `l₂` of the coordinate along the core `ι₁`. -/
+/-- The coordinate along {name}`l` of the composite: the coordinate along $`l_1`, followed by the
+coordinate along $`l_2` of the coordinate along the core $`\iota_1`. -/
 @[simp]
 theorem lCoord_comp :
     (D₁.comp D₂).lCoord = fromRows D₁.lCoord (D₂.lCoord * D₁.ιCoord) := by
@@ -187,9 +201,9 @@ end Comp
 
 /-! ### The hyperbolic splitting and the splitting that removes the planes -/
 
-/-- The **hyperbolic splitting**: the hyperbolic space on `p ⊕ p`, with Gram matrix
-`JD p R = (0 1; 1 0)`, splits over an empty core along `p`, with `l` the first and `k` the second
-copy of `p`. -/
+/-- The *hyperbolic splitting*: the hyperbolic space on $`p \oplus p`, with Gram matrix
+{lean}`JD p R` $`= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`, splits over an empty core along
+{lean}`p`, with {name}`l` the first and {name}`k` the second copy of {lean}`p`. -/
 def hyperbolic (p : Type*) [Fintype p] [DecidableEq p] [IsEmpty n₀] (A₀ : Matrix n₀ n₀ R) :
     IsotropicSplitting (JD p R) A₀ p where
   k := fromRows 0 1
@@ -225,10 +239,10 @@ variable (p : Type*) [Fintype p] [DecidableEq p] [IsEmpty n₀] (A₀ : Matrix n
 
 end Hyperbolic
 
-/-- The splitting that **removes the planes**: the orthogonal sum `JD q R ⊕ A₀` of `q`
-hyperbolic planes and a hermitian invertible core `A₀` splits over `A₀` along `q`, with `l` the
-first and `k` the second copy of `q` in the hyperbolic summand, and `ι` the inclusion of the
-second summand. -/
+/-- The splitting that *removes the planes*: the orthogonal sum {lean}`JD q R` $`\oplus` {lean}`A₀`
+of {lean}`q` hyperbolic planes and a hermitian invertible core {lean}`A₀` splits over {lean}`A₀`
+along {lean}`q`, with {name}`l` the first and {name}`k` the second copy of {lean}`q` in the
+hyperbolic summand, and {name}`ι` the inclusion of the second summand. -/
 def removePlanes (q : Type*) [Fintype q] [DecidableEq q] (hA₀ : A₀.IsHermitian)
     (hu : IsUnit A₀) : IsotropicSplitting (fromBlocks (JD q R) 0 0 A₀) A₀ q where
   k := fromRows (fromRows 0 1) 0
@@ -280,9 +294,10 @@ section SplitOff
 
 variable (D : IsotropicSplitting A A₀ (p ⊕ q))
 
-/-- A splitting `D` along `p ⊕ q` restricts to a splitting along `p` over the orthogonal sum
-`JD q R ⊕ A₀` of `q` hyperbolic planes and the core of `D`: its frames are the columns of `k` and
-`l` indexed by `p`, and its core embedding is `(l|_q, k|_q, ι)`. -/
+/-- A splitting {lean}`D` along $`p \oplus q` restricts to a splitting along {lean}`p` over the
+orthogonal sum {lean}`JD q R` $`\oplus` {lean}`A₀` of {lean}`q` hyperbolic planes and the core of
+{lean}`D`: its frames are the columns of {name}`k` and {name}`l` indexed by {lean}`p`, and its core
+embedding is $`(l|_q, k|_q, \iota)`. -/
 def splitOff : IsotropicSplitting A (fromBlocks (JD q R) 0 0 A₀) p where
   k := D.k.submatrix id Sum.inl
   l := D.l.submatrix id Sum.inl
@@ -331,9 +346,9 @@ theorem splitOff_ι :
     D.splitOff.ι = fromCols (fromCols (D.l.submatrix id Sum.inr) (D.k.submatrix id Sum.inr)) D.ι :=
   (rfl)
 
-/-- **Every splitting along `p ⊕ q` factors through the splitting that removes the planes**:
-the composite of `D.splitOff` (along `p`, over `JD q R ⊕ A₀`) with `removePlanes` (along `q`,
-over `A₀`) is `D`. -/
+/-- *Every splitting along $`p \oplus q` factors through the splitting that removes the planes*: the
+composite of {lean}`D.splitOff` (along {lean}`p`, over {lean}`JD q R` $`\oplus` {lean}`A₀`) with
+{name}`removePlanes` (along {lean}`q`, over {lean}`A₀`) is {lean}`D`. -/
 theorem splitOff_comp_removePlanes :
     D.splitOff.comp (removePlanes q D.isHermitian_core D.isUnit_core) = D := by
   ext1

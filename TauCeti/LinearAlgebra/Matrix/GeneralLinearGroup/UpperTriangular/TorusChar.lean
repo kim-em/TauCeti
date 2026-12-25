@@ -23,12 +23,13 @@ set_option doc.verso true
 # Shifted torus characters for $`\operatorname{GL}_m`
 
 For a finite index type $`m` with a strict order $`<`, a monoid $`G`, a commutative monoid $`H`, and
-a base character $`\nu`, a monoid homomorphism from $`G` to $`H`, `TauCeti.shiftedTorusChar ν θ` is
-the character (a monoid homomorphism from $`m \to G` to $`H`) sending $`t` to
+a base character $`\nu`, a monoid homomorphism from $`G` to $`H`,
+$`\operatorname{shiftedTorusChar}(\nu, \theta)` is the character (a monoid homomorphism from
+$`m \to G` to $`H`) sending $`t` to
 $`\prod_{i : m} \theta(i)(t(i)) \cdot \nu(t(i))^{\#\{k \mid i < k\}}`. When $`H` is a commutative
-group, `TauCeti.shiftedTorusCharEquiv ν` packages `shiftedTorusChar ν` as a bijection between
-$`m`-indexed families of monoid homomorphisms from $`G` to $`H` and monoid homomorphisms from
-$`m \to G` to $`H`. For {forward_lean}`m = Fin N`,
+group, $`\operatorname{shiftedTorusCharEquiv}(\nu)` packages $`\operatorname{shiftedTorusChar}(\nu)`
+as a bijection between $`m`-indexed families of monoid homomorphisms from $`G` to $`H` and monoid
+homomorphisms from $`m \to G` to $`H`. For {forward_lean}`m = Fin N`,
 $`\#\{k : \operatorname{Fin}(N) \mid i < k\} = N - 1 - i`, recovering the unnormalized
 principal-series torus character $`\xi_\theta(t) = \prod_i \theta_i(t_i) \cdot |t_i|^{N - 1 - i}`
 for $`\operatorname{GL}_N`.
@@ -37,8 +38,8 @@ For a valuation $`v` on a ring $`R` and a preorder on $`m`, {forward}`Valuation.
 restricts any character $`\chi`, a monoid homomorphism from $`m \to R^\times` to $`H` of the torus
 along {name}`Matrix.GeneralLinearGroup.diagonal` to the dominant diagonal submonoid
 $`\operatorname{dominantDiagSubmonoid}(v, m)` of $`\operatorname{GL}_m(R)`; for instance
-`v.dominantDiagChar (shiftedTorusChar ν θ)` is the shifted torus character on dominant diagonal
-matrices.
+$`v.\operatorname{dominantDiagChar}(\operatorname{shiftedTorusChar}(\nu, \theta))` is the shifted
+torus character on dominant diagonal matrices.
 
 ## Main definitions and results
 
@@ -99,7 +100,8 @@ def shiftedTorusChar (ν : G →* H) (θ : m → G →* H) : (m → G) →* H wh
 theorem shiftedTorusChar_apply (ν : G →* H) (θ : m → G →* H) (t : m → G) :
     shiftedTorusChar ν θ t = ∏ i : m, θ i (t i) * ν (t i) ^ #{k : m | i < k} := by rfl
 
-/-- Evaluation of {lean}`shiftedTorusChar ν θ` on a single-coordinate tuple `Pi.mulSingle i x`. -/
+/-- Evaluation of {lean}`shiftedTorusChar ν θ` on a single-coordinate tuple
+{lean}`(Pi.mulSingle i x : m → G)`. -/
 @[simp]
 theorem shiftedTorusChar_mulSingle [DecidableEq m] (ν : G →* H) (θ : m → G →* H) (i : m) (x : G) :
     shiftedTorusChar ν θ (Pi.mulSingle i x) = θ i x * ν x ^ #{k : m | i < k} := by
@@ -119,7 +121,8 @@ section CommGroup
 
 variable {m G H : Type*} [Fintype m] [LT m] [DecidableLT m] [Monoid G] [CommGroup H]
 
-/-- The bijection {lean}`(m → G →* H) ≃ ((m → G) →* H)` induced by `shiftedTorusChar ν`. -/
+/-- The bijection {lean}`(m → G →* H) ≃ ((m → G) →* H)` induced by
+{lean}`shiftedTorusChar (m := m) (ν : G →* H)`. -/
 def shiftedTorusCharEquiv [DecidableEq m] (ν : G →* H) : (m → G →* H) ≃ ((m → G) →* H) where
   toFun := shiftedTorusChar ν
   invFun ξ i :=
@@ -134,12 +137,14 @@ def shiftedTorusCharEquiv [DecidableEq m] (ν : G →* H) : (m → G →* H) ≃
     intro i x
     simp [shiftedTorusChar_mulSingle]
 
-/-- `shiftedTorusCharEquiv ν` acts by `shiftedTorusChar ν`. -/
+/-- {lean}`shiftedTorusCharEquiv (m := m) (ν : G →* H)` acts by
+{lean}`shiftedTorusChar (m := m) (ν : G →* H)`. -/
 @[simp]
 theorem shiftedTorusCharEquiv_apply [DecidableEq m] (ν : G →* H) (θ : m → G →* H) :
     shiftedTorusCharEquiv ν θ = shiftedTorusChar ν θ := by rfl
 
-/-- Explicit formula for the inverse `(shiftedTorusCharEquiv ν).symm`. -/
+/-- Explicit formula for the inverse
+{lean}`(shiftedTorusCharEquiv (m := m) (ν : G →* H)).symm`. -/
 @[simp]
 theorem shiftedTorusCharEquiv_symm_apply [DecidableEq m] (ν : G →* H) (ξ : (m → G) →* H)
     (i : m) (x : G) :

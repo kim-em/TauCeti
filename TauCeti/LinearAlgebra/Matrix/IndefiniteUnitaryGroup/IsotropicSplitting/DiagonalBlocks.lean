@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting
 
+set_option doc.verso true
+
 /-!
 # Diagonal blocks of an isotropic stabilizer
 
@@ -88,8 +90,8 @@ private theorem diagonalBlocks_apply (g : D.parabolic) :
     simp only [val_diagonalBlocks_fst, val_diagonalBlocks_snd, Matrix.mul_assoc,
       levi_mul_k, levi_mul_ι, kCoord_mul_k_mul, ιCoord_mul_ι_mul]
 
-/-- With two invertible and a skew unit `j`, the identity fibre consists precisely of the
-elements `D.unipotent hj c b`. -/
+/-- With two invertible and a skew unit {lean}`j`, the identity fibre consists precisely of the
+elements {lean}`D.unipotent hj` applied to $`c` and $`b`. -/
 theorem diagonalBlocks_eq_one_iff [Invertible (2 : R)] {j : Rˣ} (hj : star (j : R) = -j)
     (g : D.parabolic) :
     D.diagonalBlocks g = 1 ↔
@@ -110,7 +112,7 @@ theorem diagonalBlocks_eq_one_iff [Invertible (2 : R)] {j : Rˣ} (hj : star (j :
     exact (D.kCoord_mul_mul_k_of_mul_k ha).symm.trans
       (by rw [Matrix.mul_assoc, h, kCoord_mul_k])
 
-/-- The diagonal blocks of each parametrized element `D.unipotent hj c b` are the identity. -/
+/-- The diagonal blocks of each parametrized element {lean}`D.unipotent hj c b` are the identity. -/
 @[simp] theorem diagonalBlocks_unipotent [Invertible (2 : R)] {j : Rˣ}
     (hj : star (j : R) = -j) (c : Matrix n₀ p R) (b : Matrix p p R) :
     D.diagonalBlocks ⟨D.unipotent hj c b, D.unipotent_mem_parabolic hj c b⟩ = 1 :=

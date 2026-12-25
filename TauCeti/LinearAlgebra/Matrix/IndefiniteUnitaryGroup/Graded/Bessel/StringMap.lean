@@ -6,39 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The string map up to elements of the Bessel groups
 
-Let `T = TauCeti.stringMap X X' s N c` be the string map from the graded space `X ⊕ Fin (s + 1)`
-to the graded space `X' ⊕ Fin s`, which lowers the grade by exactly one
-(`TauCeti.stringMap_apply_eq_zero_of_ne`). For `g` in the Bessel group of the source and `δ`
-in the Bessel group of the target (for any constant), the matrix `δ T g - T` has degree at
-least `0`: its entry `(k, l)` vanishes whenever the grade of `k` is less than that of `l`. So
-twisting the string map by elements of the two Bessel groups changes it only by terms that do
-not lower the grade.
+Let $`T` $`=` {forward}`TauCeti.stringMap` applied to $`X`, $`X'`, $`s`, $`N`, $`c` be the string
+map from the graded space {forward_lean}`X ⊕ Fin (s + 1)` to the graded space
+{forward_lean}`X' ⊕ Fin s`, which lowers the grade by exactly one
+({name}`TauCeti.stringMap_apply_eq_zero_of_ne`). For $`g` in the Bessel group of the source and
+$`\delta` in the Bessel group of the target (for any constant), the matrix $`\delta T g - T` has
+degree at least $`0`: its entry $`(k, l)` vanishes whenever the grade of $`k` is less than that of
+$`l`. So twisting the string map by elements of the two Bessel groups changes it only by terms that
+do not lower the grade.
 
 The proofs use the facts about the columns of an element of the Bessel group from
-`TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Graded/Bessel/Group.lean`. In particular,
-in a column indexed by `X` of an element `g` of the Bessel group, `J g` vanishes along the
-string vectors of grade `≥ 0`, where `J` is the graded Gram matrix
-(`TauCeti.gradedGram_mul_apply_inr_inl_eq_zero_of_mem_gradedBesselGroup`); this shows that the
-component along the middle vector of an odd string, of norm `-N`, is killed by `N`, with no
-assumption on `N`.
+{module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Bessel.Group`. In particular,
+in a column indexed by $`X` of an element $`g` of the Bessel group, $`J g` vanishes along the
+string vectors of grade $`\ge 0`, where $`J` is the graded Gram matrix
+({name}`TauCeti.gradedGram_mul_apply_inr_inl_eq_zero_of_mem_gradedBesselGroup`); this shows that the
+component along the middle vector of an odd string, of norm $`-N`, is killed by $`N`, with no
+assumption on $`N`.
 
 ## Main results
 
-* `TauCeti.stringMap_mul_sub_one_apply_eq_zero_of_mem_gradedBesselGroup`: `T (g - 1)` has
-  degree at least `0`.
-* `TauCeti.mul_stringMap_mul_sub_stringMap_apply_eq_zero`: `δ T g - T` has degree at least `0`.
+* {forward}`TauCeti.stringMap_mul_sub_one_apply_eq_zero_of_mem_gradedBesselGroup`: $`T(g - 1)` has
+  degree at least $`0`.
+* {forward}`TauCeti.mul_stringMap_mul_sub_stringMap_apply_eq_zero`: $`\delta T g - T` has degree at
+  least $`0`.
 
 ## References
 
-* `leanprover-community/riemann-hypothesis` at `bc0e48a9c6`, file
-  `src/Lib/Weil/Periods/Grading.lean` (declaration
-  `New.Grading.hasDegreeGe_zero_mul_stringMap_mul_sub`); Apache 2.0, descending from
-  `lsernau/grh-lean`. The statements follow this declaration, with the Bessel groups of
-  `TauCeti.gradedBesselGroup` in place of the Bessel groups of a grading of an adelic space.
+* [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+  at [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6),
+  file
+  [src/Lib/Weil/Periods/Grading.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Periods/Grading.lean)
+  (declaration the source's lemma stating that $`\delta T g - T` has degree at least $`0`); Apache
+  2.0, descending from [lsernau/grh-lean](https://github.com/lsernau/grh-lean). The statements
+  follow this declaration, with the Bessel groups of {name}`TauCeti.gradedBesselGroup` in place of
+  the Bessel groups of a grading of an adelic space.
 -/
 
 public section
@@ -51,9 +59,10 @@ variable {R : Type*} [CommRing R] [StarRing R] {X X' : Type*} [Fintype X] [Decid
   [Fintype X'] [DecidableEq X'] {s : ℕ} {N : R}
 
 omit [Fintype X'] [DecidableEq X'] in
-/-- Let `T` be the string map from `X ⊕ Fin (s + 1)` to `X' ⊕ Fin s` and `g` an element of the
-Bessel group of the source for the constant `N` of `T`. Then `T (g - 1)` has degree at least `0`:
-its entry `(k, l)` vanishes whenever the grade of `k` is less than that of `l`. -/
+/-- Let $`T` be the string map from {lean}`X ⊕ Fin (s + 1)` to {lean}`X' ⊕ Fin s` and {lean}`g` an
+element of the Bessel group of the source for the constant {lean}`N` of $`T`. Then $`T(g - 1)` has
+degree at least $`0`: its entry $`(k, l)` vanishes whenever the grade of {lean}`k` is less than that
+of {lean}`l`. -/
 theorem stringMap_mul_sub_one_apply_eq_zero_of_mem_gradedBesselGroup (c : R)
     {g : unitaryGroupOf (gradedGram X (s + 1) N)} (hg : g ∈ gradedBesselGroup X (s + 1) N)
     {k : X' ⊕ Fin s} {l : X ⊕ Fin (s + 1)}
@@ -93,10 +102,10 @@ theorem stringMap_mul_sub_one_apply_eq_zero_of_mem_gradedBesselGroup (c : R)
   · rw [Matrix.sub_apply, apply_inr_eq_one_apply_of_mem_gradedBesselGroup hg hle, sub_self,
       mul_zero]
 
-/-- Let `T` be the string map from `X ⊕ Fin (s + 1)` to `X' ⊕ Fin s`, `g` an element of the
-Bessel group of the source for the constant `N` of `T`, and `δ` one of the target for any
-constant. Then `δ T g - T` has degree at least `0`: its entry `(k, l)` vanishes whenever the
-grade of `k` is less than that of `l`. -/
+/-- Let $`T` be the string map from {lean}`X ⊕ Fin (s + 1)` to {lean}`X' ⊕ Fin s`, {lean}`g` an
+element of the Bessel group of the source for the constant {lean}`N` of $`T`, and {lean}`δ` one of
+the target for any constant. Then $`\delta T g - T` has degree at least $`0`: its entry $`(k, l)`
+vanishes whenever the grade of {lean}`k` is less than that of {lean}`l`. -/
 theorem mul_stringMap_mul_sub_stringMap_apply_eq_zero (c : R)
     {g : unitaryGroupOf (gradedGram X (s + 1) N)} (hg : g ∈ gradedBesselGroup X (s + 1) N)
     {N' : R} {δ : unitaryGroupOf (gradedGram X' s N')} (hδ : δ ∈ gradedBesselGroup X' s N')

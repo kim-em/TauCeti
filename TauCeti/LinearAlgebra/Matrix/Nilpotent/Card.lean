@@ -22,42 +22,47 @@ import TauCeti.LinearAlgebra.End.Prod
 import TauCeti.LinearAlgebra.End.Stable
 import TauCeti.LinearAlgebra.Prod
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of nilpotent matrices over a finite field
 
-Over a field with `q` elements there are exactly `q ^ (n * (n - 1))` nilpotent `n × n` matrices
-(Fine–Herstein). This is `TauCeti.nilpotent_matrix_count`; its basis-free form
-`TauCeti.natCard_isNilpotent_end` counts the nilpotent endomorphisms of an `n`-dimensional space.
+Over a field with $`q` elements there are exactly $`q^{n \cdot (n - 1)}` nilpotent $`n \times n`
+matrices (Fine–Herstein). This is {forward}`TauCeti.nilpotent_matrix_count`; its basis-free form
+{forward}`TauCeti.natCard_isNilpotent_end` counts the nilpotent endomorphisms of an $`n`-dimensional
+space.
 
-The proof follows Crabb. Every endomorphism `f` of an `n`-dimensional space `V` has a Fitting
-decomposition `V = U ⊕ W` into its generalized kernel `U = ⨆ i, ker (f ^ i)`, on which it is
+The proof follows Crabb. Every endomorphism $`f` of an $`n`-dimensional space $`V` has a Fitting
+decomposition $`V = U \oplus W` into its generalized kernel `U = ⨆ i, ker (f ^ i)`, on which it is
 nilpotent, and its stable range `W = ⨅ i, range (f ^ i)`, on which it is invertible. Write
-`A = K ^ k` and `B = K ^ (n - k)`. A frame `e : A × B ≃ V` together with a nilpotent `a` on `A`
-and an automorphism `b` of `B` determines the endomorphism `e.conj (a.prodMap b)`, and the
-triples giving `f` correspond to the pairs of isomorphisms `A ≃ U` and `B ≃ W`. Counting the
-triples in two ways gives `TauCeti.natCard_finrank_iSup_ker_pow_mul_natCard_GL`:
-the number of endomorphisms whose generalized kernel has dimension `k`, multiplied by `|GLₖ|`,
-is `|GLₙ| · |Nilₖ|`. Summing over `k`,
-`∑_{k ≤ n} |Nilₖ| / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`, and the same identity holds with `|Nilₖ|`
-replaced by `q ^ (k * (k - 1))`; comparing the two identities at `n` and `n - 1` gives the count.
+$`A = K^k` and $`B = K^{n - k}`. A frame $`e : A \times B \simeq V` together with a nilpotent $`a`
+on $`A` and an automorphism $`b` of $`B` determines the endomorphism `e.conj (a.prodMap b)`, and the
+triples giving $`f` correspond to the pairs of isomorphisms $`A \simeq U` and $`B \simeq W`.
+Counting the triples in two ways gives
+{forward}`TauCeti.natCard_finrank_iSup_ker_pow_mul_natCard_GL`: the number of endomorphisms whose
+generalized kernel has dimension $`k`, multiplied by $`|\operatorname{GL}_k|`, is `|GLₙ| · |Nilₖ|`.
+Summing over $`k`, `∑_{k ≤ n} |Nilₖ| / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`, and the same identity holds
+with `|Nilₖ|` replaced by $`q^{k \cdot (k - 1)}`; comparing the two identities at $`n` and $`n - 1`
+gives the count.
 
 ## Main results
 
-* `TauCeti.natCard_finrank_iSup_ker_pow_mul_natCard_GL`: the endomorphisms of `V` with a
-  `k`-dimensional generalized kernel number `|GLₙ| · |Nilₖ| / |GLₖ|`.
-* `TauCeti.nilpotent_matrix_count`: there are `q ^ (n * (n - 1))` nilpotent `n × n` matrices
-  over a field with `q` elements.
-* `TauCeti.natCard_isNilpotent_end`: an `n`-dimensional space over a field with `q` elements
-  has `q ^ (n * (n - 1))` nilpotent endomorphisms.
+* {forward}`TauCeti.natCard_finrank_iSup_ker_pow_mul_natCard_GL`: the endomorphisms of $`V` with a
+  $`k`-dimensional generalized kernel number `|GLₙ| · |Nilₖ| / |GLₖ|`.
+* {forward}`TauCeti.nilpotent_matrix_count`: there are $`q^{n \cdot (n - 1)}` nilpotent
+  $`n \times n` matrices over a field with $`q` elements.
+* {forward}`TauCeti.natCard_isNilpotent_end`: an $`n`-dimensional space over a field with $`q`
+  elements has $`q^{n \cdot (n - 1)}` nilpotent endomorphisms.
 
 ## References
 
-* N. J. Fine and I. N. Herstein, *The probability that a matrix be nilpotent*, Illinois J. Math.
-  **2** (1958), 499–504, Theorem 1.
-* M. C. Crabb, *Counting nilpotent endomorphisms*, Finite Fields Appl. **12** (2006), 151–154.
+* N. J. Fine and I. N. Herstein, _The probability that a matrix be nilpotent_, Illinois J. Math.
+  *2* (1958), 499–504, Theorem 1.
+* M. C. Crabb, _Counting nilpotent endomorphisms_, Finite Fields Appl. *12* (2006), 151–154.
 * O. Schiffmann, *Indecomposable vector bundles and stable Higgs bundles over smooth projective
-  curves*, Ann. of Math. **183** (2016), 297–362, Corollary 2.5.
+  curves*, Ann. of Math. *183* (2016), 297–362, Corollary 2.5.
 -/
 
 public section
@@ -70,8 +75,8 @@ section Transport
 
 variable {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
 
-/-- The nilpotent endomorphisms of an `n`-dimensional space are counted by the nilpotent
-`n × n` matrices. -/
+/-- The nilpotent endomorphisms of an $`n`-dimensional space are counted by the nilpotent
+$`n \times n` matrices. -/
 private theorem natCard_isNilpotent_end_eq_matrix [FiniteDimensional K M] :
     Nat.card {a : Module.End K M // IsNilpotent a} =
       Nat.card {a : Matrix (Fin (finrank K M)) (Fin (finrank K M)) K // IsNilpotent a} := by
@@ -87,8 +92,8 @@ section Fibre
 variable {K V A B : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup A] [Module K A]
   [AddCommGroup B] [Module K B]
 
-/-- The data of a frame `A × B ≃ V`, a nilpotent endomorphism of `A` and an automorphism
-of `B`. -/
+/-- The data of a frame $`A \times B \simeq V`, a nilpotent endomorphism of {lean}`A` and an
+automorphism of {lean}`B`. -/
 @[ext]
 private structure BlockData (K V A B : Type*) [Field K] [AddCommGroup V] [Module K V]
     [AddCommGroup A] [Module K A] [AddCommGroup B] [Module K B] where
@@ -107,7 +112,7 @@ private def BlockData.equivProd :
   toFun t := (t.frame, ⟨t.nil, t.isNilpotent_nil⟩, t.aut)
   invFun p := ⟨p.1, p.2.1.val, p.2.1.property, p.2.2⟩
 
-/-- The endomorphism `e.conj (a.prodMap b)` of `V` determined by block data `(e, a, b)`. -/
+/-- The endomorphism `e.conj (a.prodMap b)` of {lean}`V` determined by block data $`(e, a, b)`. -/
 private noncomputable def BlockData.toEnd (t : BlockData K V A B) : Module.End K V :=
   t.frame.conj (t.nil.prodMap t.aut.toLinearMap)
 
@@ -129,8 +134,9 @@ private theorem BlockData.apply_mem_iInf_range_pow_iff {t : BlockData K V A B}
 
 variable [FiniteDimensional K V]
 
-/-- The block data assembled from isomorphisms `φ`, `ψ` onto the two Fitting summands of `f`:
-the frame `A × B ≃ U ⊕ W = V` and the two restrictions of `f`, transported along `φ` and `ψ`. -/
+/-- The block data assembled from isomorphisms {lean}`φ`, {lean}`ψ` onto the two Fitting summands of
+{lean}`f`: the frame $`A \times B \simeq U \oplus W = V` and the two restrictions of {lean}`f`,
+transported along {lean}`φ` and {lean}`ψ`. -/
 private noncomputable def fittingBlockData (f : Module.End K V)
     (φ : A ≃ₗ[K] ↥(⨆ i, ker (f ^ i))) (ψ : B ≃ₗ[K] ↥(⨅ i, range (f ^ i))) :
     BlockData K V A B where
@@ -170,9 +176,9 @@ private theorem toEnd_fittingBlockData (f : Module.End K V)
   rw [BlockData.toEnd_apply, fittingBlockData_frame_apply, fittingBlockData_frame_apply,
     apply_fittingBlockData_nil, apply_fittingBlockData_aut, map_add]
 
-/-- **The fibres of block data.** The block data `(e, a, b)` with `e.conj (a.prodMap b) = f`
-correspond to the pairs of isomorphisms from `A` and `B` onto the generalized kernel and the
-stable range of `f`. -/
+/-- *The fibres of block data.* The block data $`(e, a, b)` with `e.conj (a.prodMap b) = f`
+correspond to the pairs of isomorphisms from {lean}`A` and {lean}`B` onto the generalized kernel and
+the stable range of {lean}`f`. -/
 private noncomputable def blockDataFiberEquiv (f : Module.End K V) :
     {t : BlockData K V A B // t.toEnd = f} ≃
       (A ≃ₗ[K] ↥(⨆ i, ker (f ^ i))) × (B ≃ₗ[K] ↥(⨅ i, range (f ^ i))) where
@@ -203,9 +209,10 @@ private noncomputable def blockDataFiberEquiv (f : Module.End K V) :
 
 variable [FiniteDimensional K A] [FiniteDimensional K B]
 
-/-- If `dim V = dim A + dim B`, the pairs of isomorphisms from `A` and `B` onto the two Fitting
-summands of `f` number `|GLₐ| · |GL_b|` when the generalized kernel of `f` has the dimension `a`
-of `A`, and there are none otherwise. -/
+/-- If $`\dim V = \dim A + \dim B`, the pairs of isomorphisms from {lean}`A` and {lean}`B` onto the
+two Fitting summands of {lean}`f` number $`|\operatorname{GL}_a| \cdot |\operatorname{GL}_b|` when
+the generalized kernel of {lean}`f` has the dimension $`a` of {lean}`A`, and there are none
+otherwise. -/
 private theorem natCard_prod_linearEquiv_fitting (hV : finrank K V = finrank K A + finrank K B)
     (f : Module.End K V) :
     Nat.card ((A ≃ₗ[K] ↥(⨆ i, ker (f ^ i))) × (B ≃ₗ[K] ↥(⨅ i, range (f ^ i)))) =
@@ -223,10 +230,10 @@ private theorem natCard_prod_linearEquiv_fitting (hV : finrank K V = finrank K A
 
 variable [Finite K]
 
-/-- **Counting block data in two ways.** If `dim V = dim A + dim B`, the endomorphisms of `V`
-whose generalized kernel has the dimension `a` of `A`, weighted by `|GLₐ| · |GL_b|`, are counted
-by the triples of a frame `A × B ≃ V`, a nilpotent endomorphism of `A` and an automorphism
-of `B`. -/
+/-- *Counting block data in two ways.* If $`\dim V = \dim A + \dim B`, the endomorphisms of
+{lean}`V` whose generalized kernel has the dimension $`a` of {lean}`A`, weighted by
+$`|\operatorname{GL}_a| \cdot |\operatorname{GL}_b|`, are counted by the triples of a frame
+$`A \times B \simeq V`, a nilpotent endomorphism of {lean}`A` and an automorphism of {lean}`B`. -/
 private theorem natCard_finrank_iSup_ker_pow_mul_aux
     (hV : finrank K V = finrank K A + finrank K B) :
     Nat.card {f : Module.End K V // finrank K ↥(⨆ i, ker (f ^ i)) = finrank K A} *
@@ -261,10 +268,10 @@ end Fibre
 
 variable {K : Type*} [Field K] [Finite K]
 
-/-- **Endomorphisms with a generalized kernel of given dimension.** Over a finite field, the
-endomorphisms of an `n`-dimensional space whose generalized kernel `⨆ i, ker (f ^ i)` has
-dimension `k ≤ n`, multiplied by `|GLₖ|`, number `|GLₙ| · |Nilₖ|`, where `Nilₖ` is the set of
-nilpotent `k × k` matrices. -/
+/-- *Endomorphisms with a generalized kernel of given dimension.* Over a finite field, the
+endomorphisms of an $`n`-dimensional space whose generalized kernel `⨆ i, ker (f ^ i)` has dimension
+$`k \le n`, multiplied by $`|\operatorname{GL}_k|`, number `|GLₙ| · |Nilₖ|`, where `Nilₖ` is the set
+of nilpotent $`k \times k` matrices. -/
 theorem natCard_finrank_iSup_ker_pow_mul_natCard_GL (V : Type*) [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] {k : ℕ} (hk : k ≤ finrank K V) :
     Nat.card {f : Module.End K V // finrank K ↥(⨆ i, ker (f ^ i)) = k} *
@@ -279,12 +286,12 @@ theorem natCard_finrank_iSup_ker_pow_mul_natCard_GL (V : Type*) [AddCommGroup V]
   have hpos : 0 < Nat.card (GL (Fin (finrank K (Fin (finrank K V - k) → K))) K) := Nat.card_pos
   exact Nat.eq_of_mul_eq_mul_right hpos h
 
-/-- The order of `GLₖ` over a finite field is nonzero. -/
+/-- The order of $`\operatorname{GL}_k` over a finite field is nonzero. -/
 private theorem natCast_natCard_GL_ne_zero (k : ℕ) : (Nat.card (GL (Fin k) K) : ℚ) ≠ 0 :=
   Nat.cast_ne_zero.2 Nat.card_pos.ne'
 
-/-- **The Crabb identity for the expected count.** Over a field with `q` elements,
-`∑_{k ≤ n} q ^ (k (k - 1)) / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`. -/
+/-- *The Crabb identity for the expected count.* Over a field with $`q` elements,
+$`\sum_{k \le n} q^{k (k - 1)} / |\operatorname{GL}_k| = q^{n^2} / |\operatorname{GL}_n|`. -/
 private theorem sum_pow_div_natCard_GL (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1),
         (Nat.card K : ℚ) ^ (k * (k - 1)) / Nat.card (GL (Fin k) K) =
@@ -306,8 +313,8 @@ private theorem sum_pow_div_natCard_GL (n : ℕ) :
     field_simp
     ring
 
-/-- **The Crabb identity for nilpotent matrices.** Over a finite field,
-`∑_{k ≤ n} |Nilₖ| / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`, where `Nilₖ` is the set of nilpotent `k × k`
+/-- *The Crabb identity for nilpotent matrices.* Over a finite field,
+`∑_{k ≤ n} |Nilₖ| / |GLₖ| = q ^ (n ^ 2) / |GLₙ|`, where `Nilₖ` is the set of nilpotent $`k \times k`
 matrices. -/
 private theorem sum_natCard_isNilpotent_div_natCard_GL (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1),
@@ -343,8 +350,8 @@ private theorem sum_natCard_isNilpotent_div_natCard_GL (n : ℕ) :
   rw [div_eq_div_iff (natCast_natCard_GL_ne_zero k) (natCast_natCard_GL_ne_zero n)]
   exact_mod_cast (h.trans (mul_comm _ _)).symm
 
-/-- **Fine–Herstein.** Over a field with `q` elements there are exactly `q ^ (n * (n - 1))`
-nilpotent `n × n` matrices; for `n = 0` the empty matrix is the unique one. -/
+/-- *Fine–Herstein.* Over a field with $`q` elements there are exactly $`q^{n \cdot (n - 1)}`
+nilpotent $`n \times n` matrices; for $`n = 0` the empty matrix is the unique one. -/
 theorem nilpotent_matrix_count (K : Type*) [Field K] [Finite K] (n : ℕ) :
     Nat.card {A : Matrix (Fin n) (Fin n) K // IsNilpotent A} = Nat.card K ^ (n * (n - 1)) := by
   -- The difference of the two Crabb identities at `n` and at `n - 1` isolates the `n`-th term.
@@ -363,8 +370,8 @@ theorem nilpotent_matrix_count (K : Type*) [Field K] [Finite K] (n : ℕ) :
   rw [div_eq_zero_iff, sub_eq_zero] at key
   exact_mod_cast key.resolve_right (natCast_natCard_GL_ne_zero n)
 
-/-- **Fine–Herstein, basis-free.** An `n`-dimensional space over a field with `q` elements has
-exactly `q ^ (n * (n - 1))` nilpotent endomorphisms. -/
+/-- *Fine–Herstein, basis-free.* An $`n`-dimensional space over a field with $`q` elements has
+exactly $`q^{n \cdot (n - 1)}` nilpotent endomorphisms. -/
 theorem natCard_isNilpotent_end (V : Type*) [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] :
     Nat.card {f : Module.End K V // IsNilpotent f} =

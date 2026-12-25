@@ -38,12 +38,14 @@ Ported from leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypot
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
 lsernau/grh-lean), file [src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities]:
 the source's lemma that the unitary factor of such a product is unique, stated there for
-`New.USign ε` and matrices satisfying the source's Borel-matrix predicate, here for
+[New.USign][CongruenceSubgroups-342] $`\varepsilon` and matrices satisfying the source's
+Borel-matrix predicate, here for
 $`\operatorname{unitaryGroupOf}(\operatorname{diagonal}(w))` and
 $`\operatorname{blockTriangularGroup}(\mathbb{C}, o)`.
 
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 [FlagDensities]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
+[CongruenceSubgroups-342]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/General/Groups/CongruenceSubgroups.lean#L342
 -/
 
 public section

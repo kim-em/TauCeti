@@ -19,70 +19,77 @@ import TauCeti.LinearAlgebra.Vandermonde
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing measures, rank, and singular moment sections
 
-A measure `μ` on `ℝ` *represents* a sequence `m : ℕ → ℝ` up to degree `d` when every power
-`x ↦ x ^ k` with `k ≤ d` is `μ`-integrable with `∫ x ^ k ∂μ = m k`
-(`TauCeti.RepresentsUpTo`); it represents `m` when this holds in every degree
-(`TauCeti.Represents`). The integrability clause matters, since the Bochner integral of a
-non-integrable function is `0`: without it the Cauchy measure `dx / (π (1 + x ^ 2))`, whose
-support is all of `ℝ`, would represent `1, 0, 0` up to degree `2`.
+A measure $`\mu` on $`\mathbb{R}` _represents_ a sequence $`m : \mathbb{N} \to \mathbb{R}` up to
+degree $`d` when every power $`x \mapsto x^k` with $`k \le d` is $`\mu`-integrable with
+$`\int x^k \, d\mu = m(k)` ({forward}`TauCeti.RepresentsUpTo`); it represents $`m` when this holds
+in every degree ({forward}`TauCeti.Represents`). The integrability clause matters, since the Bochner
+integral of a non-integrable function is $`0`: without it the Cauchy measure
+$`dx / (\pi (1 + x^2))`, whose support is all of $`\mathbb{R}`, would represent $`1, 0, 0` up to
+degree $`2`.
 
-If `μ` represents `m` up to degree `2 n`, the Riesz functional of `m` is integration against `μ`
-on the polynomials of degree at most `2 n`, so the Hankel form of the section of size `n + 1` is
-`ξ ⬝ᵥ (hankelMatrix m (n + 1) *ᵥ η) = ∫ p_ξ p_η dμ` for `p_ξ = ∑_{i ≤ n} ξᵢ Xⁱ`. In particular
-the section is positive semidefinite, and a vector `ξ` lies in its kernel exactly when `p_ξ`
-vanishes on the support of `μ`, because `∫ p_ξ ^ 2 dμ = 0` forces the continuous function `p_ξ`
-to vanish on the support. The kernel of the section is thus the kernel of the rectangular
-Vandermonde matrix of the support, and the rank of the section is `min (n + 1) |supp μ|`. For a
-measure with infinite support every section has full rank, and for a measure with `s` atoms the
-sections of size at least `s` have rank `s`.
+If $`\mu` represents $`m` up to degree $`2 n`, the Riesz functional of $`m` is integration against
+$`\mu` on the polynomials of degree at most $`2 n`, so the Hankel form of the section of size
+$`n + 1` is
+$`\xi \cdot (\operatorname{hankelMatrix}(m, n + 1)\, \eta) = \int p_{\xi} p_{\eta} \, d\mu` for
+$`p_{\xi} = \sum_{i \le n} \xi_i X^i`. In particular the section is positive semidefinite, and a
+vector $`\xi` lies in its kernel exactly when $`p_{\xi}` vanishes on the support of $`\mu`, because
+$`\int p_{\xi}^2 \, d\mu = 0` forces the continuous function $`p_{\xi}` to vanish on the support.
+The kernel of the section is thus the kernel of the rectangular Vandermonde matrix of the support,
+and the rank of the section is $`\min(n + 1, |\operatorname{supp} \mu|)`. For a measure with
+infinite support every section has full rank, and for a measure with $`s` atoms the sections of size
+at least $`s` have rank $`s`.
 
-If the section of size `k + 1` is singular, any two measures representing `m` up to degree
-`2 * k` are carried by the roots of a common nonzero polynomial of degree at most `k`.
+If the section of size $`k + 1` is singular, any two measures representing $`m` up to degree
+$`2 \cdot k` are carried by the roots of a common nonzero polynomial of degree at most $`k`.
 The finite-support moment determinacy theorem
-`TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support` then gives uniqueness.
+{name}`TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support` then gives uniqueness.
 
 ## Main definitions
 
-* `TauCeti.RepresentsUpTo μ m d`: `μ` represents `m` up to degree `d`.
-* `TauCeti.Represents μ m`: `μ` represents `m` in every degree.
+* {forward_lean}`TauCeti.RepresentsUpTo μ m d`: $`\mu` represents $`m` up to degree $`d`.
+* {forward_lean}`TauCeti.Represents μ m`: $`\mu` represents $`m` in every degree.
 
 ## Main results
 
-* `TauCeti.RepresentsUpTo.integral_eval`: integration against a representing measure is the
-  Riesz functional on the polynomials of degree at most `d`.
-* `TauCeti.RepresentsUpTo.dotProduct_hankelMatrix_mulVec`: the Hankel form of the section of
-  size `n + 1` as an integral.
-* `TauCeti.RepresentsUpTo.posSemidef_hankelMatrix`, `TauCeti.Represents.posSemidef_hankel`: the
-  Hankel sections, and the infinite Hankel matrix, of a represented sequence are positive
-  semidefinite.
-* `TauCeti.RepresentsUpTo.hankelMatrix_mulVec_eq_zero_iff`: the kernel of the section consists
-  of the coefficient vectors of the polynomials vanishing on the support.
-* `TauCeti.RepresentsUpTo.rank_hankelMatrix_eq_min`: the rank of the section of size `n + 1` is
-  `min (n + 1) |supp μ|`.
-* `TauCeti.rank_hankelMatrix_sum_mul_pow`: the section of size `N` of the moment sequence of
-  `∑_{x ∈ s} w x δ_x`, with weights positive on `s`, has rank `min N |s|`.
-* `TauCeti.represents_dirac`, `TauCeti.represents_zero`, `TauCeti.RepresentsUpTo.add`,
-  `TauCeti.RepresentsUpTo.smul`, `TauCeti.RepresentsUpTo.sum`: Dirac masses represent the
-  sequences of powers, and representing measures add, scale and sum.
-* `TauCeti.represents_sum_smul_dirac`: the atomic measure `∑_{x ∈ s} w x δ_x` represents
-  `k ↦ ∑_{x ∈ s} w x * x ^ k`.
-* `TauCeti.represents_map_subtypeVal`: the image in `ℝ` of a finite measure on a bounded set
+* {forward}`TauCeti.RepresentsUpTo.integral_eval`: integration against a representing measure is the
+  Riesz functional on the polynomials of degree at most $`d`.
+* {forward}`TauCeti.RepresentsUpTo.dotProduct_hankelMatrix_mulVec`: the Hankel form of the section
+  of size $`n + 1` as an integral.
+* {forward}`TauCeti.RepresentsUpTo.posSemidef_hankelMatrix`,
+  {forward}`TauCeti.Represents.posSemidef_hankel`: the Hankel sections, and the infinite Hankel
+  matrix, of a represented sequence are positive semidefinite.
+* {forward}`TauCeti.RepresentsUpTo.hankelMatrix_mulVec_eq_zero_iff`: the kernel of the section
+  consists of the coefficient vectors of the polynomials vanishing on the support.
+* {forward}`TauCeti.RepresentsUpTo.rank_hankelMatrix_eq_min`: the rank of the section of size
+  $`n + 1` is $`\min(n + 1, |\operatorname{supp} \mu|)`.
+* {forward}`TauCeti.rank_hankelMatrix_sum_mul_pow`: the section of size $`N` of the moment sequence
+  of $`\sum_{x \in s} w x \delta_x`, with weights positive on $`s`, has rank $`\min(N, |s|)`.
+* {forward}`TauCeti.represents_dirac`, {forward}`TauCeti.represents_zero`,
+  {forward}`TauCeti.RepresentsUpTo.add`, {forward}`TauCeti.RepresentsUpTo.smul`,
+  {forward}`TauCeti.RepresentsUpTo.sum`: Dirac masses represent the sequences of powers, and
+  representing measures add, scale and sum.
+* {forward}`TauCeti.represents_sum_smul_dirac`: the atomic measure $`\sum_{x \in s} w x \delta_x`
+  represents $`k \mapsto \sum_{x \in s} w(x) x^k`.
+* {forward}`TauCeti.represents_map_subtypeVal`: the image in $`\mathbb{R}` of a finite measure on a
+  bounded set represents its moment sequence.
+* {forward}`TauCeti.represents_of_isCompact_support`: a finite measure with compact support
   represents its moment sequence.
-* `TauCeti.represents_of_isCompact_support`: a finite measure with compact support represents its
-  moment sequence.
-* `TauCeti.eq_of_representsUpTo_of_not_posDef`: uniqueness of the representing measure for a
-  singular moment section.
+* {forward}`TauCeti.eq_of_representsUpTo_of_not_posDef`: uniqueness of the representing measure for
+  a singular moment section.
 
 ## References
 
-* K. Schmüdgen, *Ten Lectures on the Moment Problem*, arXiv:2008.12698, Proposition 9.2,
+* K. Schmüdgen, _Ten Lectures on the Moment Problem_, arXiv:2008.12698, Proposition 9.2,
   p. 68, and Proposition 9.10, pp. 71–72 (the rank of a moment section of a finitely atomic
   measure).
-* A. Zalar, *The strong truncated Hamburger moment problem with and without gaps*,
+* A. Zalar, _The strong truncated Hamburger moment problem with and without gaps_,
   arXiv:2101.00486, Theorem 2.4 (i) (uniqueness in the singular case).
 -/
 
@@ -97,52 +104,55 @@ variable {μ ν : Measure ℝ} {m m' : ℕ → ℝ} {d n : ℕ}
 
 section Defs
 
-/-- The measure `μ` *represents the sequence `m` up to degree `d`*: for every `k ≤ d` the power
-`x ↦ x ^ k` is `μ`-integrable and `∫ x ^ k ∂μ = m k`. -/
+/-- The measure {lean}`μ` _represents the sequence {lean}`m` up to degree {lean}`d`_: for every
+$`k \le d` the power $`x \mapsto x^k` is {lean}`μ`-integrable and $`\int x^k \, d\mu = m(k)`. -/
 def RepresentsUpTo (μ : Measure ℝ) (m : ℕ → ℝ) (d : ℕ) : Prop :=
   ∀ k ≤ d, Integrable (fun x : ℝ => x ^ k) μ ∧ ∫ x, x ^ k ∂μ = m k
 
-/-- The measure `μ` *represents the sequence `m`*: every power `x ↦ x ^ k` is `μ`-integrable
-and `∫ x ^ k ∂μ = m k`, that is, `m` is the moment sequence of `μ`. -/
+/-- The measure {lean}`μ` _represents the sequence {lean}`m`_: every power $`x \mapsto x^k` is
+{lean}`μ`-integrable and $`\int x^k \, d\mu = m(k)`, that is, {lean}`m` is the moment sequence of
+{lean}`μ`.
+-/
 def Represents (μ : Measure ℝ) (m : ℕ → ℝ) : Prop :=
   ∀ k, Integrable (fun x : ℝ => x ^ k) μ ∧ ∫ x, x ^ k ∂μ = m k
 
-/-- The defining property of `TauCeti.RepresentsUpTo`. -/
+/-- The defining property of {name}`TauCeti.RepresentsUpTo`. -/
 theorem representsUpTo_iff :
     RepresentsUpTo μ m d ↔ ∀ k ≤ d, Integrable (fun x : ℝ => x ^ k) μ ∧ ∫ x, x ^ k ∂μ = m k :=
   Iff.rfl
 
-/-- The defining property of `TauCeti.Represents`. -/
+/-- The defining property of {name}`TauCeti.Represents`. -/
 theorem represents_iff :
     Represents μ m ↔ ∀ k, Integrable (fun x : ℝ => x ^ k) μ ∧ ∫ x, x ^ k ∂μ = m k :=
   Iff.rfl
 
-/-- A measure represents `m` exactly when it represents `m` up to every degree. -/
+/-- A measure represents {lean}`m` exactly when it represents {lean}`m` up to every degree. -/
 theorem represents_iff_forall_representsUpTo : Represents μ m ↔ ∀ d, RepresentsUpTo μ m d :=
   ⟨fun h _ k _ => h k, fun h k => h k k le_rfl⟩
 
-/-- A measure representing `m` represents it up to every degree. -/
+/-- A measure representing {lean}`m` represents it up to every degree. -/
 theorem Represents.representsUpTo (h : Represents μ m) (d : ℕ) : RepresentsUpTo μ m d :=
   represents_iff_forall_representsUpTo.mp h d
 
-/-- Representing `m` up to degree `d` implies representing it up to every lower degree. -/
+/-- Representing {lean}`m` up to degree {lean}`d` implies representing it up to every lower degree.
+-/
 theorem RepresentsUpTo.mono (h : RepresentsUpTo μ m d) {d' : ℕ} (hd : d' ≤ d) :
     RepresentsUpTo μ m d' :=
   fun k hk => h k (hk.trans hd)
 
-/-- The powers of degree at most `d` are integrable against a measure representing a sequence up
-to degree `d`. -/
+/-- The powers of degree at most {lean}`d` are integrable against a measure representing a sequence
+up to degree {lean}`d`. -/
 theorem RepresentsUpTo.integrable_pow (h : RepresentsUpTo μ m d) {k : ℕ} (hk : k ≤ d) :
     Integrable (fun x : ℝ => x ^ k) μ :=
   (h k hk).1
 
-/-- A measure representing `m` up to degree `d` is finite. -/
+/-- A measure representing {lean}`m` up to degree {lean}`d` is finite. -/
 theorem RepresentsUpTo.isFiniteMeasure (h : RepresentsUpTo μ m d) : IsFiniteMeasure μ :=
   (integrable_const_iff_isFiniteMeasure one_ne_zero).mp (by
     simpa only [pow_zero] using h.integrable_pow (Nat.zero_le _))
 
-/-- The integral of `x ^ k`, `k ≤ d`, against a measure representing `m` up to degree `d` is
-`m k`. -/
+/-- The integral of $`x^k`, $`k \le d`, against a measure representing {lean}`m` up to degree
+{lean}`d` is {lean}`m k`. -/
 theorem RepresentsUpTo.integral_pow (h : RepresentsUpTo μ m d) {k : ℕ} (hk : k ≤ d) :
     ∫ x, x ^ k ∂μ = m k :=
   (h k hk).2
@@ -152,7 +162,7 @@ theorem Represents.integrable_pow (h : Represents μ m) (k : ℕ) :
     Integrable (fun x : ℝ => x ^ k) μ :=
   (h k).1
 
-/-- The integral of `x ^ k` against a measure representing `m` is `m k`. -/
+/-- The integral of $`x^k` against a measure representing {lean}`m` is {lean}`m k`. -/
 theorem Represents.integral_pow (h : Represents μ m) (k : ℕ) : ∫ x, x ^ k ∂μ = m k :=
   (h k).2
 
@@ -160,7 +170,7 @@ end Defs
 
 section Constructions
 
-/-- The Dirac mass at `a` represents the sequence of powers of `a`. -/
+/-- The Dirac mass at {lean}`a` represents the sequence of powers of {lean}`a`. -/
 theorem represents_dirac (a : ℝ) : Represents (Measure.dirac a) (fun k => a ^ k) :=
   fun _ => ⟨integrable_dirac eNorm_lt_top, integral_dirac _ a⟩
 
@@ -185,13 +195,15 @@ theorem Represents.add (hμ : Represents μ m) (hν : Represents ν m') :
   represents_iff_forall_representsUpTo.mpr fun d =>
     (hμ.representsUpTo d).add (hν.representsUpTo d)
 
-/-- A finite multiple `c • μ` of a measure represents `c.toReal • m` when `μ` represents `m`. -/
+/-- A finite multiple $`c \cdot \mu` of a measure represents {lean}`c.toReal • m` when {lean}`μ`
+represents {lean}`m`. -/
 theorem RepresentsUpTo.smul (h : RepresentsUpTo μ m d) {c : ℝ≥0∞} (hc : c ≠ ∞) :
     RepresentsUpTo (c • μ) (c.toReal • m) d := fun _ hk =>
   ⟨(h.integrable_pow hk).smul_measure hc, by
     rw [integral_smul_measure, h.integral_pow hk, Pi.smul_apply]⟩
 
-/-- A finite multiple `c • μ` of a measure represents `c.toReal • m` when `μ` represents `m`. -/
+/-- A finite multiple $`c \cdot \mu` of a measure represents {lean}`c.toReal • m` when {lean}`μ`
+represents {lean}`m`. -/
 theorem Represents.smul (h : Represents μ m) {c : ℝ≥0∞} (hc : c ≠ ∞) :
     Represents (c • μ) (c.toReal • m) :=
   represents_iff_forall_representsUpTo.mpr fun d => (h.representsUpTo d).smul hc
@@ -214,8 +226,8 @@ theorem Represents.sum {ι : Type*} {s : Finset ι} {μ : ι → Measure ℝ} {m
   represents_iff_forall_representsUpTo.mpr fun d =>
     RepresentsUpTo.sum fun i hi => (h i hi).representsUpTo d
 
-/-- The atomic measure `∑_{x ∈ s} w x δ_x` with nonnegative weights represents the sequence
-`k ↦ ∑_{x ∈ s} w x * x ^ k`. -/
+/-- The atomic measure $`\sum_{x \in s} w x \delta_x` with nonnegative weights represents the
+sequence $`k \mapsto \sum_{x \in s} w(x) x^k`. -/
 theorem represents_sum_smul_dirac (s : Finset ℝ) {w : ℝ → ℝ} (hw : ∀ x ∈ s, 0 ≤ w x) :
     Represents (∑ x ∈ s, ENNReal.ofReal (w x) • Measure.dirac x)
       fun k => ∑ x ∈ s, w x * x ^ k := by
@@ -225,8 +237,8 @@ theorem represents_sum_smul_dirac (s : Finset ℝ) {w : ℝ → ℝ} (hw : ∀ x
   rw [Finset.sum_apply]
   exact Finset.sum_congr rfl fun x hx => by rw [ENNReal.toReal_ofReal (hw x hx)]
 
-/-- The image in `ℝ` of a finite measure `ρ` on a bounded set `s` represents its moment
-sequence `k ↦ ∫ y ^ k dρ`. -/
+/-- The image in $`\mathbb{R}` of a finite measure {lean}`ρ` on a bounded set {lean}`s` represents
+its moment sequence $`k \mapsto \int y^k \, d\rho`. -/
 theorem represents_map_subtypeVal {s : Set ℝ} (hs : Bornology.IsBounded s) (ρ : Measure s)
     [IsFiniteMeasure ρ] : Represents (ρ.map Subtype.val) fun k => ∫ y, (y : ℝ) ^ k ∂ρ := by
   obtain ⟨C, hC⟩ := hs.exists_norm_le
@@ -237,7 +249,8 @@ theorem represents_map_subtypeVal {s : Set ℝ} (hs : Bornology.IsBounded s) (ρ
   exact fun k => ⟨integrable_pow_of_ae_abs_le hae k, integral_map
     measurable_subtypeVal.aemeasurable (continuous_pow k).aestronglyMeasurable⟩
 
-/-- A finite measure with compact support represents its moment sequence `k ↦ ∫ x ^ k ∂μ`. -/
+/-- A finite measure with compact support represents its moment sequence
+{lean}`fun k => ∫ x, x ^ k ∂μ`. -/
 theorem represents_of_isCompact_support [IsFiniteMeasure μ] (hμ : IsCompact μ.support) :
     Represents μ fun k => ∫ x, x ^ k ∂μ := by
   obtain ⟨C, hC⟩ := hμ.isBounded.exists_norm_le
@@ -250,16 +263,16 @@ end Constructions
 
 section Riesz
 
-/-- Polynomials of degree at most `d` are integrable against a measure representing a sequence
-up to degree `d`. -/
+/-- Polynomials of degree at most {lean}`d` are integrable against a measure representing a sequence
+up to degree {lean}`d`. -/
 theorem RepresentsUpTo.integrable_eval (h : RepresentsUpTo μ m d) {p : ℝ[X]}
     (hp : p.natDegree ≤ d) : Integrable (fun x => p.eval x) μ := by
   simp_rw [eval_eq_sum_range' (Nat.lt_succ_of_le hp)]
   exact integrable_finsetSum _ fun i hi =>
     (h.integrable_pow (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))).const_mul _
 
-/-- Integration against a measure representing `m` up to degree `d` is the Riesz functional of
-`m` on the polynomials of degree at most `d`. -/
+/-- Integration against a measure representing {lean}`m` up to degree {lean}`d` is the Riesz
+functional of {lean}`m` on the polynomials of degree at most {lean}`d`. -/
 theorem RepresentsUpTo.integral_eval (h : RepresentsUpTo μ m d) {p : ℝ[X]}
     (hp : p.natDegree ≤ d) : ∫ x, p.eval x ∂μ = rieszFunctional m p := by
   have hk {i : ℕ} (hi : i ∈ Finset.range (d + 1)) : i ≤ d :=
@@ -270,9 +283,10 @@ theorem RepresentsUpTo.integral_eval (h : RepresentsUpTo μ m d) {p : ℝ[X]}
     sum_over_range' _ (f := fun k a => a * m k) (fun _ => zero_mul _) _ (Nat.lt_succ_of_le hp)]
   exact Finset.sum_congr rfl fun i hi => by rw [integral_const_mul, h.integral_pow (hk hi)]
 
-/-- If `μ` represents `m` up to degree `2 n`, the Hankel form of the section of size `n + 1` is
-`ξ ⬝ᵥ (hankelMatrix m (n + 1) *ᵥ η) = ∫ p_ξ p_η dμ` for the polynomials
-`p_ξ = ∑_{i ≤ n} ξᵢ Xⁱ` and `p_η`. -/
+/-- If {lean}`μ` represents {lean}`m` up to degree $`2 n`, the Hankel form of the section of size
+$`n + 1` is
+$`\xi \cdot (\operatorname{hankelMatrix}(m, n + 1)\, \eta) = \int p_{\xi} p_{\eta} \, d\mu` for the
+polynomials $`p_{\xi} = \sum_{i \le n} \xi_i X^i` and $`p_{\eta}`. -/
 theorem RepresentsUpTo.dotProduct_hankelMatrix_mulVec (h : RepresentsUpTo μ m (2 * n))
     (ξ η : Fin (n + 1) → ℝ) :
     ξ ⬝ᵥ (hankelMatrix m (n + 1) *ᵥ η) =
@@ -282,8 +296,8 @@ theorem RepresentsUpTo.dotProduct_hankelMatrix_mulVec (h : RepresentsUpTo μ m (
   · exact natDegree_mul_le.trans (by
       linarith [natDegree_sum_fin_monomial_le ξ, natDegree_sum_fin_monomial_le η])
 
-/-- If `μ` represents `m` up to degree `2 n`, the Hankel section of size `n + 1` is positive
-semidefinite. -/
+/-- If {lean}`μ` represents {lean}`m` up to degree $`2 n`, the Hankel section of size $`n + 1` is
+positive semidefinite. -/
 theorem RepresentsUpTo.posSemidef_hankelMatrix (h : RepresentsUpTo μ m (2 * n)) :
     (hankelMatrix m (n + 1)).PosSemidef := by
   refine (posSemidef_hankelMatrix_iff m (n + 1)).mpr fun p hp => ?_
@@ -291,8 +305,8 @@ theorem RepresentsUpTo.posSemidef_hankelMatrix (h : RepresentsUpTo μ m (2 * n))
   rw [← h.integral_eval (natDegree_mul_le.trans (by omega))]
   exact integral_nonneg fun x => by rw [eval_mul]; exact mul_self_nonneg _
 
-/-- The infinite Hankel matrix `(m (i + j))_{i,j ∈ ℕ}` of the moment sequence of a measure is
-positive semidefinite. -/
+/-- The infinite Hankel matrix $`(m (i + j))_{i,j \in \mathbb{N}}` of the moment sequence of a
+measure is positive semidefinite. -/
 theorem Represents.posSemidef_hankel (h : Represents μ m) :
     (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef :=
   (posSemidef_hankel_iff m).mpr fun p => by
@@ -303,9 +317,9 @@ end Riesz
 
 section Rank
 
-/-- **The kernel of a moment section.** If `μ` represents `m` up to degree `2 n`, a vector `ξ`
-lies in the kernel of the Hankel section of size `n + 1` exactly when the polynomial
-`∑_{i ≤ n} ξᵢ Xⁱ` vanishes on the support of `μ`. -/
+/-- *The kernel of a moment section.* If {lean}`μ` represents {lean}`m` up to degree $`2 n`, a
+vector {lean}`ξ` lies in the kernel of the Hankel section of size $`n + 1` exactly when the
+polynomial $`\sum_{i \le n} \xi_i X^i` vanishes on the support of {lean}`μ`. -/
 theorem RepresentsUpTo.hankelMatrix_mulVec_eq_zero_iff (h : RepresentsUpTo μ m (2 * n))
     {ξ : Fin (n + 1) → ℝ} :
     hankelMatrix m (n + 1) *ᵥ ξ = 0 ↔ ∀ x ∈ μ.support, ∑ i, ξ i * x ^ (i : ℕ) = 0 := by
@@ -321,9 +335,9 @@ theorem RepresentsUpTo.hankelMatrix_mulVec_eq_zero_iff (h : RepresentsUpTo μ m 
     Measure.ae_eq_iff_eqOn_support μ (Polynomial.continuous (P * P)) continuous_zero]
   simp [Set.EqOn]
 
-/-- **The rank of a moment section.** If `μ` represents `m` up to degree `2 n`, the Hankel section
-of size `n + 1` has rank `min (n + 1) |supp μ|`, where `|supp μ|` is the cardinality of the
-support of `μ` in `ℕ∞`. -/
+/-- *The rank of a moment section.* If {lean}`μ` represents {lean}`m` up to degree $`2 n`, the
+Hankel section of size $`n + 1` has rank $`\min(n + 1, |\operatorname{supp} \mu|)`, where
+$`|\operatorname{supp} \mu|` is the cardinality of the support of {lean}`μ` in {lean}`ℕ∞`. -/
 theorem RepresentsUpTo.rank_hankelMatrix_eq_min (h : RepresentsUpTo μ m (2 * n)) :
     ((hankelMatrix m (n + 1)).rank : ℕ∞) = min ((n : ℕ∞) + 1) μ.support.encard := by
   -- the section has the kernel of the Vandermonde matrix of the support, hence the same rank
@@ -334,9 +348,9 @@ theorem RepresentsUpTo.rank_hankelMatrix_eq_min (h : RepresentsUpTo μ m (2 * n)
   rw [rank_eq_of_ker_mulVecLin_eq hker, rank_rectVandermonde_one Subtype.val_injective,
     ENat.card_coe_set_eq, Nat.cast_succ]
 
-/-- **The ranks of an atomic moment sequence.** If the weights `w` are positive on the finite set
-`s`, the Hankel section of size `N` of the moment sequence `k ↦ ∑_{x ∈ s} w x * x ^ k` of
-`∑_{x ∈ s} w x δ_x` has rank `min N |s|`. -/
+/-- *The ranks of an atomic moment sequence.* If the weights {lean}`w` are positive on the finite
+set {lean}`s`, the Hankel section of size {lean}`N` of the moment sequence
+$`k \mapsto \sum_{x \in s} w(x) x^k` of $`\sum_{x \in s} w x \delta_x` has rank $`\min(N, |s|)`. -/
 theorem rank_hankelMatrix_sum_mul_pow {s : Finset ℝ} {w : ℝ → ℝ} (hw : ∀ x ∈ s, 0 < w x)
     (N : ℕ) : (hankelMatrix (fun k => ∑ x ∈ s, w x * x ^ k) N).rank = min N s.card := by
   cases N with
@@ -351,8 +365,8 @@ theorem rank_hankelMatrix_sum_mul_pow {s : Finset ℝ} {w : ℝ → ℝ} (hw : �
 
 end Rank
 
-/-- If the Hankel section of size `k + 1` is not positive definite, any two measures
-representing `m` up to degree `2 * k` coincide. See Zalar, Theorem 2.4 (i). -/
+/-- If the Hankel section of size $`k + 1` is not positive definite, any two measures
+representing {lean}`m` up to degree $`2 \cdot k` coincide. See Zalar, Theorem 2.4 (i). -/
 theorem eq_of_representsUpTo_of_not_posDef {k : ℕ}
     (hm : ¬ (hankelMatrix m (k + 1)).PosDef)
     (hμ : RepresentsUpTo μ m (2 * k)) (hν : RepresentsUpTo ν m (2 * k)) : μ = ν := by

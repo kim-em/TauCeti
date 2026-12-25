@@ -7,17 +7,21 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.LeadingMinor.Rectangular
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.TriangularOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint highest weight lines on rectangular matrices
 
-For the action by substitution `X ↦ gᵀ * X * h`, the joint Borel semi-invariants of a
-prescribed partition weight form the line spanned by the corresponding product of leading
-minors (`TauCeti.mem_span_rectangularLeadingMinorProd_iff`). Evaluation at the rectangular
-identity `Matrix.rectangularIdentity m n K` recovers the coefficient in this basis.
+For the action by substitution $`X \mapsto g^T \cdot X \cdot h`, the joint Borel semi-invariants of
+a prescribed partition weight form the line spanned by the corresponding product of leading minors
+({forward}`TauCeti.mem_span_rectangularLeadingMinorProd_iff`). Evaluation at the rectangular
+identity {name}`Matrix.rectangularIdentity` (with parameters $`m`, $`n` and $`K`) recovers the
+coefficient in this basis.
 
 The products of leading minors are the highest weight vectors in R. Howe,
-*Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
+_Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace TauCeti
 
 variable {m n : ℕ} {K : Type*}
 
-/-- The span of `rectangularLeadingMinorProd K e` is the joint Borel weight space of weight
-`leadingMinorWeight e` in each factor (extended by zeros beyond the common indices).
+/-- The span of {lean}`rectangularLeadingMinorProd K e` is the joint Borel weight space of weight
+{lean}`leadingMinorWeight e` in each factor (extended by zeros beyond the common indices).
 Both group elements are upper triangular; the first acts through its transpose. -/
 theorem mem_span_rectangularLeadingMinorProd_iff [Field K] [Infinite K]
     (e : Fin (min m n) → ℕ) (P : MvPolynomial (Fin m × Fin n) K) :

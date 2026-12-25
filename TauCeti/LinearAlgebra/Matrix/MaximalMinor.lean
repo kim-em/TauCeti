@@ -13,74 +13,85 @@ import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.LinearAlgebra.Matrix.Notation
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal minors and their gcd
 
-A *maximal minor* of a matrix `A` with rows indexed by `m` and columns indexed by `n` is the
-determinant `det (A.submatrix id e)` of the square submatrix on all the rows and on the columns
-picked out by an embedding `e : m ↪ n`. Over an integral domain the rows of `A` are linearly
-independent exactly when some maximal minor is nonzero, by the criterion in
-`TauCeti.LinearAlgebra.Matrix.Rank`. That module also proves invariance of row independence under
-scalar extension between domains. Full-column row selections of `A.fromRows (a • 1)` are treated
-in `TauCeti.LinearAlgebra.Matrix.RowLattice`, with their valuation and kernel-length formula in
-`TauCeti.RingTheory.DiscreteValuationRing.KernelLength`.
+A _maximal minor_ of a matrix $`A` with rows indexed by $`m` and columns indexed by $`n` is the
+determinant $`\det(\operatorname{submatrix}(A, \operatorname{id}, e))` of the square submatrix on
+all the rows and on the columns picked out by an embedding $`e : m \hookrightarrow n`. Over an
+integral domain the rows of $`A` are linearly independent exactly when some maximal minor is
+nonzero, by the criterion in {module}`TauCeti.LinearAlgebra.Matrix.Rank`. That module also proves
+invariance of row independence under scalar extension between domains. Full-column row selections of
+$`\operatorname{fromRows}(A, a \cdot 1)` are treated in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.RowLattice`, with their valuation and kernel-length
+formula in {module -checked}`TauCeti.RingTheory.DiscreteValuationRing.KernelLength`.
 
-A matrix `A` whose maximal minor `A.submatrix id s` on the columns picked out by an injective `s`
-is invertible is surjective (`Matrix.mulVec_surjective_of_isUnit_det_submatrix`): the inverse of
-the minor, extended by zero along `s`, gives a preimage
-(`Matrix.mulVec_extend_zero_nonsing_inv_mulVec`). Moreover the kernel of `A` and the vectors
-vanishing off `range s` are complementary (`Matrix.isCompl_ker_mulVecLin_ker_funLeft`).
+A matrix $`A` whose maximal minor $`\operatorname{submatrix}(A, \operatorname{id}, s)` on the
+columns picked out by an injective $`s` is invertible is surjective
+({forward}`Matrix.mulVec_surjective_of_isUnit_det_submatrix`): the inverse of the minor, extended by
+zero along $`s`, gives a preimage ({forward}`Matrix.mulVec_extend_zero_nonsing_inv_mulVec`).
+Moreover the kernel of $`A` and the vectors vanishing off $`\operatorname{range}(s)` are
+complementary ({forward}`Matrix.isCompl_ker_mulVecLin_ker_funLeft`).
 
-Over a GCD domain, `Matrix.minorGcd A` is the normalized gcd of the maximal minors. Left
-multiplication by a square matrix `B` multiplies every maximal minor by `det B`, so it multiplies
-the minor gcd by `normalize (det B)` and leaves it unchanged for `B` invertible. For an integer
-matrix `A` with linearly independent rows, the quotient `√det (A * Aᵀ) / minorGcd A` is the
-covolume of the lattice of integer solutions of `A *ᵥ x = 0`, which enters the sharp form of
-Siegel's lemma due to Bombieri and Vaaler; that quotient and its invariance under `A ↦ B * A`
-are treated in `TauCeti.NumberTheory.Height.Arakelov.IntMatrix`. The examples at the end of the
-file compute the minor gcd and Gram determinant of the row `[2, 2]` and of a matrix after a
+Over a GCD domain, $`\operatorname{minorGcd}(A)` is the normalized gcd of the maximal minors. Left
+multiplication by a square matrix $`B` multiplies every maximal minor by $`\det B`, so it multiplies
+the minor gcd by $`\operatorname{normalize}(\det B)` and leaves it unchanged for $`B` invertible.
+For an integer matrix $`A` with linearly independent rows, the quotient
+$`\sqrt{\det(A A^{T})} / \operatorname{minorGcd}(A)` is the covolume of the lattice of integer
+solutions of $`A x = 0`, which enters the sharp form of Siegel's lemma due to Bombieri and Vaaler;
+that quotient and its invariance under $`A \mapsto B \cdot A` are treated in
+{module -checked}`TauCeti.NumberTheory.Height.Arakelov.IntMatrix`. The examples at the end of the
+file compute the minor gcd and Gram determinant of the row $`[2, 2]` and of a matrix after a
 unimodular shear; the matrix before the shear is treated in
-`TauCeti.Examples.NumberTheory.Height.Arakelov.BombieriVaaler`.
+{module -checked}`TauCeti.Examples.NumberTheory.Height.Arakelov.BombieriVaaler`.
 
-The Gram determinant `det (A * Aᵀ)` is mostly treated elsewhere: its behaviour under
-`A ↦ B * A` and its independence criterion are in `TauCeti.LinearAlgebra.Matrix.Gram.Basic`, and
-its positivity, a consequence of the Cauchy–Binet formula, is in
-`TauCeti.LinearAlgebra.ExteriorPower.Plucker`. Only its integer case under independence over `ℚ`,
-`Matrix.det_mul_transpose_pos`, is stated here, next to the matching `Matrix.one_le_minorGcd`.
+The Gram determinant $`\det (A \cdot A^T)` is mostly treated elsewhere: its behaviour under
+$`A \mapsto B \cdot A` and its independence criterion are in
+{module}`TauCeti.LinearAlgebra.Matrix.Gram.Basic`, and its positivity, a consequence of the
+Cauchy–Binet formula, is in {module}`TauCeti.LinearAlgebra.ExteriorPower.Plucker`. Only its integer
+case under independence over $`\mathbb{Q}`, {forward}`Matrix.det_mul_transpose_pos`, is stated here,
+next to the matching {forward}`Matrix.one_le_minorGcd`.
 
 ## Main definitions
 
-* `Matrix.minorGcd`: the normalized gcd of the maximal minors.
+* {forward}`Matrix.minorGcd`: the normalized gcd of the maximal minors.
 
 ## Main results
 
-* `Matrix.det_submatrix_mul_left` and `Matrix.det_submatrix_mul_right`: left or right
-  multiplication by a square matrix scales every full-row or full-column minor by its determinant.
-* `Matrix.det_submatrix_mul_left_of_det_eq_one`,
-  `Matrix.IsUpperUnitriangular.det_submatrix_mul_left` and
-  `Matrix.det_submatrix_mul_left_of_isUpperUnitriangular_transpose`: a row change of
-  determinant one, in particular an upper or lower unitriangular one, preserves every maximal
-  minor; `Matrix.det_submatrix_list_prod_mul_left` does the same for a composite of such changes,
-  and the `mul_right` forms treat column changes.
-* `Matrix.mulVec_surjective_of_isUnit_det_submatrix` and
-  `Matrix.isCompl_ker_mulVecLin_ker_funLeft`: an invertible maximal minor makes the matrix
+* {forward}`Matrix.det_submatrix_mul_left` and {forward}`Matrix.det_submatrix_mul_right`: left or
+  right multiplication by a square matrix scales every full-row or full-column minor by its
+  determinant.
+* {forward}`Matrix.det_submatrix_mul_left_of_det_eq_one`,
+  {forward}`Matrix.IsUpperUnitriangular.det_submatrix_mul_left` and
+  {forward}`Matrix.det_submatrix_mul_left_of_isUpperUnitriangular_transpose`: a row change of
+  determinant one, in particular an upper or lower unitriangular one, preserves every maximal minor;
+  {forward}`Matrix.det_submatrix_list_prod_mul_left` does the same for a composite of such changes,
+  and the forms {forward}`Matrix.det_submatrix_mul_right_of_det_eq_one`,
+  {forward}`Matrix.IsUpperUnitriangular.det_submatrix_mul_right` and
+  {forward}`Matrix.det_submatrix_mul_right_of_isUpperUnitriangular_transpose` treat column changes.
+* {forward}`Matrix.mulVec_surjective_of_isUnit_det_submatrix` and
+  {forward}`Matrix.isCompl_ker_mulVecLin_ker_funLeft`: an invertible maximal minor makes the matrix
   surjective, with kernel complementary to the vectors vanishing off the minor's columns.
-* `Matrix.minorGcd_ne_zero_iff`: the minor gcd is nonzero exactly when the rows are linearly
-  independent.
-* `Matrix.minorGcd_mul_left` and `Matrix.minorGcd_unit_mul`: left multiplication by `B`
-  multiplies the minor gcd by `normalize (det B)`, and leaves it unchanged for `B` invertible.
-* `Matrix.minorGcd_eq_gcd_plucker`: the minor gcd is the gcd of the Plücker coordinates
-  `TauCeti.plucker A.row` of the rows.
-* `Matrix.one_le_minorGcd` and `Matrix.det_mul_transpose_pos`: the minor gcd of an integer
-  matrix is at least `1` and its Gram determinant is positive when its rows are linearly
-  independent over `ℚ`.
+* {forward}`Matrix.minorGcd_ne_zero_iff`: the minor gcd is nonzero exactly when the rows are
+  linearly independent.
+* {forward}`Matrix.minorGcd_mul_left` and {forward}`Matrix.minorGcd_unit_mul`: left multiplication
+  by $`B` multiplies the minor gcd by $`\operatorname{normalize}(\det B)`, and leaves it unchanged
+  for $`B` invertible.
+* {forward}`Matrix.minorGcd_eq_gcd_plucker`: the minor gcd is the gcd of the Plücker coordinates
+  $`\operatorname{plucker}(\operatorname{row}(A))` of the rows.
+* {forward}`Matrix.one_le_minorGcd` and {forward}`Matrix.det_mul_transpose_pos`: the minor gcd of an
+  integer matrix is at least $`1` and its Gram determinant is positive when its rows are linearly
+  independent over $`\mathbb{Q}`.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32.
-* I. Aliev and M. Henk, *Minkowski's successive minima in convex and discrete geometry*,
-  Commun. Math. **31** (2023), no. 2, 35–59, §6.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32.
+* I. Aliev and M. Henk, _Minkowski's successive minima in convex and discrete geometry_,
+  Commun. Math. *31* (2023), no. 2, 35–59, §6.
 -/
 
 public section
@@ -89,12 +100,14 @@ namespace Matrix
 
 variable {m n R : Type*} [Fintype m] [DecidableEq m]
 
-/-- A minor of `B * A` on all the rows is `det B` times the corresponding minor of `A`. -/
+/-- A minor of $`B \cdot A` on all the rows is {lean}`det B` times the corresponding minor of
+{lean}`A`. -/
 theorem det_submatrix_mul_left [CommRing R] (B : Matrix m m R) (A : Matrix m n R) (e : m → n) :
     ((B * A).submatrix id e).det = B.det * (A.submatrix id e).det := by
   rw [submatrix_mul B A id id e Function.bijective_id, submatrix_id_id, det_mul]
 
-/-- A minor of `A * M` on all the columns is the corresponding minor of `A` times `det M`. -/
+/-- A minor of $`A \cdot M` on all the columns is the corresponding minor of {lean}`A` times
+{lean}`det M`. -/
 theorem det_submatrix_mul_right [CommRing R] (A : Matrix n m R) (M : Matrix m m R) (r : m → n) :
     ((A * M).submatrix r id).det = (A.submatrix r id).det * M.det := by
   rw [submatrix_mul A M r id id Function.bijective_id, submatrix_id_id, det_mul]
@@ -126,7 +139,7 @@ theorem det_submatrix_mul_left_of_isUpperUnitriangular_transpose [LinearOrder m]
 
 /-- A composite of unitriangular row changes, each upper or lower unitriangular, preserves every
 full-row minor. The shapes may be mixed, in which case the product need not be triangular: only
-`det = 1` is preserved. -/
+$`\det = 1` is preserved. -/
 theorem det_submatrix_list_prod_mul_left [LinearOrder m] (L : List (Matrix m m R))
     (hL : ∀ U ∈ L, U.IsUpperUnitriangular ∨ Uᵀ.IsUpperUnitriangular) (A : Matrix m n R)
     (c : m → n) : ((L.prod * A).submatrix id c).det = (A.submatrix id c).det := by
@@ -138,8 +151,8 @@ theorem det_submatrix_list_prod_mul_left [LinearOrder m] (L : List (Matrix m m R
   · exact h.det_eq_one
   · rw [coe_detMonoidHom, ← det_transpose, h.det_eq_one]
 
-/-- A column change of determinant one preserves every full-column minor. For square `A` and
-`r = id` this is `det (A * U) = det A`. -/
+/-- A column change of determinant one preserves every full-column minor. For square {lean}`A` and
+$`r = \operatorname{id}` this is $`\det (A \cdot U) = \det A`. -/
 theorem det_submatrix_mul_right_of_det_eq_one (hU : U.det = 1) (A : Matrix n m R) (r : m → n) :
     ((A * U).submatrix r id).det = (A.submatrix r id).det := by
   rw [det_submatrix_mul_right, hU, mul_one]
@@ -164,17 +177,17 @@ variable {K σ ι : Type*} [CommRing K] [Fintype σ] [Fintype ι]
 
 variable [DecidableEq σ]
 
-/-- Extending by zero along `s` the image of `u` under the inverse of an invertible minor on the
-columns `s` gives a preimage of `u`. -/
+/-- Extending by zero along {lean}`s` the image of {lean}`u` under the inverse of an invertible
+minor on the columns {lean}`s` gives a preimage of {lean}`u`. -/
 theorem mulVec_extend_zero_nonsing_inv_mulVec (A : Matrix σ ι K) {s : σ → ι}
     (hs : Function.Injective s) (hA : IsUnit (A.submatrix id s).det) (u : σ → K) :
     A *ᵥ Function.extend s ((A.submatrix id s)⁻¹ *ᵥ u) 0 = u := by
   rw [Matrix.mulVec_extend_zero hs, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hA,
     Matrix.one_mulVec]
 
-/-- **Complementary kernels from an invertible minor.** If the minor of `A` on all the rows and
-the columns picked out by an injective `s` is invertible, then the kernel of `A` and the vectors
-vanishing at the columns outside `range s` are complementary subspaces. -/
+/-- *Complementary kernels from an invertible minor.* If the minor of {lean}`A` on all the rows and
+the columns picked out by an injective {lean}`s` is invertible, then the kernel of {lean}`A` and the
+vectors vanishing at the columns outside $`\operatorname{range}(s)` are complementary subspaces. -/
 theorem isCompl_ker_mulVecLin_ker_funLeft (A : Matrix σ ι K) {s : σ → ι}
     (hs : Function.Injective s) (hA : IsUnit (A.submatrix id s).det) :
     IsCompl (LinearMap.ker A.mulVecLin)
@@ -208,7 +221,7 @@ theorem isCompl_ker_mulVecLin_ker_funLeft (A : Matrix σ ι K) {s : σ → ι}
     rw [LinearMap.mem_ker, map_sub, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
       mulVec_extend_zero_nonsing_inv_mulVec A hs hA, sub_self]
 
-/-- A matrix whose minor on all the rows and the columns picked out by an injective `s` is
+/-- A matrix whose minor on all the rows and the columns picked out by an injective {lean}`s` is
 invertible is surjective. -/
 theorem mulVec_surjective_of_isUnit_det_submatrix (A : Matrix σ ι K) {s : σ → ι}
     (hs : Function.Injective s) (hA : IsUnit (A.submatrix id s).det) :
@@ -225,9 +238,10 @@ section NormalizedGCDMonoid
 
 variable [CommRing R] [NormalizedGCDMonoid R]
 
-/-- The gcd of the maximal minors of `A`: the normalized gcd of the determinants
-`det (A.submatrix id e)` over all embeddings `e : m ↪ n`. It is `0` exactly when every maximal
-minor vanishes, in particular when `n` has fewer elements than `m`. -/
+/-- The gcd of the maximal minors of {lean}`A`: the normalized gcd of the determinants
+$`\det(\operatorname{submatrix}(A, \operatorname{id}, e))` over all embeddings
+$`e : m \hookrightarrow n`. It is $`0` exactly when every maximal minor vanishes, in particular when
+{lean}`n` has fewer elements than {lean}`m`. -/
 noncomputable def minorGcd (A : Matrix m n R) : R :=
   Finset.univ.gcd fun e : m ↪ n ↦ (A.submatrix id e).det
 
@@ -267,13 +281,13 @@ theorem minorGcd_unit_mul (U : GL m R) (A : Matrix m n R) :
 
 end NormalizedGCDMonoid
 
-/-- Left multiplication by `B` multiplies the minor gcd by `normalize (det B)`. -/
+/-- Left multiplication by {lean}`B` multiplies the minor gcd by {lean}`normalize (det B)`. -/
 theorem minorGcd_mul_left [CommRing R] [StrongNormalizedGCDMonoid R] (B : Matrix m m R)
     (A : Matrix m n R) : minorGcd (B * A) = normalize B.det * A.minorGcd := by
   simp only [minorGcd_def, det_submatrix_mul_left, Finset.gcd_mul_left]
 
-/-- For a matrix with rows indexed by `Fin p` and linearly ordered columns, the minor gcd is the
-gcd of the Plücker coordinates of the rows: these are the maximal minors on columns taken in
+/-- For a matrix with rows indexed by {lean}`Fin p` and linearly ordered columns, the minor gcd is
+the gcd of the Plücker coordinates of the rows: these are the maximal minors on columns taken in
 increasing order, and every maximal minor is one of them up to sign. -/
 theorem minorGcd_eq_gcd_plucker {ι : Type*} [Fintype ι] [LinearOrder ι] {p : ℕ} [CommRing R]
     [NormalizedGCDMonoid R] (A : Matrix (Fin p) ι R) :
@@ -300,14 +314,14 @@ independent. -/
 theorem minorGcd_pos_iff {A : Matrix m n ℤ} : 0 < A.minorGcd ↔ LinearIndependent ℤ A.row := by
   rw [← minorGcd_ne_zero_iff, (minorGcd_nonneg A).lt_iff_ne', ne_eq]
 
-/-- The minor gcd of an integer matrix whose rows are linearly independent over `ℚ` is at
-least `1`. -/
+/-- The minor gcd of an integer matrix whose rows are linearly independent over $`\mathbb{Q}` is at
+least $`1`. -/
 theorem one_le_minorGcd {A : Matrix m n ℤ} (hA : LinearIndependent ℚ (A.map ((↑) : ℤ → ℚ)).row) :
     1 ≤ A.minorGcd :=
   minorGcd_pos_iff.2 (linearIndependent_rat_row_iff.1 hA)
 
-/-- The Gram determinant of an integer matrix whose rows are linearly independent over `ℚ` is
-positive. -/
+/-- The Gram determinant of an integer matrix whose rows are linearly independent over $`\mathbb{Q}`
+is positive. -/
 theorem det_mul_transpose_pos {A : Matrix m n ℤ}
     (hA : LinearIndependent ℚ (A.map ((↑) : ℤ → ℚ)).row) : 0 < (A * A.transpose).det :=
   det_mul_transpose_pos_iff.2 (linearIndependent_rat_row_iff.1 hA)

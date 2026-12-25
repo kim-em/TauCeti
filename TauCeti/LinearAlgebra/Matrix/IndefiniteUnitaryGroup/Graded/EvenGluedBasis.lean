@@ -7,27 +7,35 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing an even graded string
 
-The even glued basis fixes the definite coordinates and rescales the two halves of
-the string by star-dual units. The resulting change of basis preserves the graded
-Gram matrix, which has no middle entry and is unimodular for every value of `N`.
-By `commute_fromBlocks_evenGluedBasis` it commutes with the extension of any matrix on the
-definite block by the identity on the string, so such extensions keep their form in the glued
-basis.
+The even glued basis fixes the definite coordinates and rescales the two halves of the string by
+star-dual units. The resulting change of basis preserves the graded Gram matrix, which has no middle
+entry and is unimodular for every value of $`N`. By
+{forward (full := TauCeti.commute_fromBlocks_evenGluedBasis)}`commute_fromBlocks_evenGluedBasis` it
+commutes with the extension of any matrix on the definite block by the identity on the string, so
+such extensions keep their form in the glued basis.
 
-The construction follows `New.gradedLatticeBasis` and
-`New.Seesaw.gram_gradedLatticeBasis_eq_gluedGram` in
-`grh/src/New/UpperBound/Seesaw/AdmissibleCombinations.lean` of
-grh-lean (<https://github.com/lsernau/grh-lean>, revision `72fead1`, Apache 2.0,
-copyright 2026 Anthropic, PBC). It uses the diagonal basis change
-`Matrix.GeneralLinearGroup.diagonal` and the reversal pairing of `TauCeti.gradedGram`. The
-commutation with
-extensions is the even case of `New.Grading.inclXFin_mem_stdLevel` in
-`grh/src/New/UpperBound/Seesaw/GluedLevel.lean` of the same revision, as adapted in
+The construction follows the source's graded lattice basis definition (New.gradedLatticeBasis) and
+the source's lemma identifying the Gram matrix of the graded lattice basis with the glued Gram
+matrix in [grh/src/New/UpperBound/Seesaw/AdmissibleCombinations.lean][AdmissibleCombinations] of
+grh-lean ({url}`https://github.com/lsernau/grh-lean`, revision [72fead1][grhlean-72fead1], Apache
+2.0, copyright 2026 Anthropic, PBC). It uses the diagonal basis change
+{name}`Matrix.GeneralLinearGroup.diagonal` and the reversal pairing of {name}`TauCeti.gradedGram`.
+The commutation with extensions is the even case of
+[New.Grading.inclXFin_mem_stdLevel][GluedLevel-99] in
+[grh/src/New/UpperBound/Seesaw/GluedLevel.lean][GluedLevel] of the same revision, as adapted in
 TauCetiProject/TauCeti#48928 by sqrt-of-2.
+
+[AdmissibleCombinations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/AdmissibleCombinations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GluedLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/GluedLevel.lean
+[GluedLevel-99]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/GluedLevel.lean#L99
 -/
 
 public section
@@ -38,8 +46,9 @@ namespace TauCeti
 
 variable {R X : Type*} [DecidableEq X]
 
-/-- In the glued basis for a string of length `2 * r`, the definite block is unchanged.
-The first half of the string is scaled by `u * a⁻¹` and the second by `u * star a`. -/
+/-- In the glued basis for a string of length $`2 \cdot r`, the definite block is unchanged. The
+first half of the string is scaled by $`u \cdot a^{-1}` and the second by
+$`u \cdot \operatorname{star}(a)`. -/
 def evenGluedBasis [Semiring R] [StarMul R] [Fintype X] (r : ℕ) (u : unitary R) (a : Rˣ) :
     GL (X ⊕ Fin (2 * r)) R :=
   GeneralLinearGroup.diagonal fun

@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.MatchedFunctions.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Frame
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Complementary
 
+set_option doc.verso true
+
 /-!
 # Complementary evaluations of matched data
 
@@ -18,10 +20,12 @@ The determinant of that completion converts the integral matching equation into 
 ambient matching equation. These weighted evaluations are the terms used in the local sections
 of matched row and column data.
 
-The equality of weighted terms is a step in the proof of `New.mem_sameSectionPairs` in
-[lsernau/grh-lean, `New/Determinant/Exchange/MatchingPartners.lean` at `72fead1`][short-proof].
+The equality of weighted terms is a step in the proof of
+[New.mem\_sameSectionPairs][MatchingPartners-602] in
+[lsernau/grh-lean, New/Determinant/Exchange/MatchingPartners.lean at 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
+[MatchingPartners-602]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean#L602
 -/
 
 public section
@@ -30,7 +34,7 @@ open Matrix
 
 namespace Subring.AreMatrixPartners
 
-/-- After independent changes of bases making both frames split over `O`, the weighted row
+/-- After independent changes of bases making both frames split over {lean}`O`, the weighted row
 and column values of matched data differ by the ambient determinant character. The changes
 act on the left of the row frame and on the right of the column frame. -/
 theorem mul_apply_map_eq_of_toCols₁_eq_mul_of_toRows₂_inv_eq_mul

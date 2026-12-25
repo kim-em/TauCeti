@@ -7,41 +7,46 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Permanent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even and odd parts of the Leibniz expansion
 
 The Leibniz formula writes the determinant of a square matrix as a signed sum over permutations.
-Grouping its terms by the sign of the permutation gives two sums, `P` over the even and `N` over
-the odd permutations, with `det M = P - N` and `permanent M = P + N`. A permutation of the rows or
-of the columns of `M` either fixes both sums or exchanges them, according to its sign, so the
-symmetric functions `P + N` and `P * N` are invariant under such permutations while `det M` is
-only invariant up to sign. Together with `(P - N) ^ 2 = (P + N) ^ 2 - 4 * (P * N)` this is the
-engine of Stickelberger's congruence for discriminants of number fields.
+Grouping its terms by the sign of the permutation gives two sums, $`P` over the even and $`N` over
+the odd permutations, with $`\det M = P - N` and $`\operatorname{permanent}(M) = P + N`. A
+permutation of the rows or of the columns of $`M` either fixes both sums or exchanges them,
+according to its sign, so the symmetric functions $`P + N` and $`P \cdot N` are invariant under such
+permutations while $`\det M` is only invariant up to sign. Together with
+$`(P - N)^2 = (P + N)^2 - 4 \cdot (P \cdot N)` this is the engine of Stickelberger's congruence for
+discriminants of number fields.
 
 ## Main definitions
 
-* `Matrix.leibnizPart`: the sum of the Leibniz terms of the permutations of a given sign.
+* {forward}`Matrix.leibnizPart`: the sum of the Leibniz terms of the permutations of a given sign.
 
 ## Main results
 
-* `Matrix.leibnizPart_one_sub_leibnizPart_neg_one`,
-  `Matrix.leibnizPart_one_add_leibnizPart_neg_one`: the two parts recover the determinant and the
-  permanent.
-* `Matrix.leibnizPart_submatrix_left`, `Matrix.leibnizPart_submatrix_right`: permuting the rows or
-  the columns by `ρ` shifts the sign by `Equiv.Perm.sign ρ`.
-* `Matrix.leibnizPart_transpose`, `Matrix.leibnizPart_map`: invariance under transposition and
-  naturality under ring homomorphisms.
-* `Matrix.leibnizPart_one_mul_leibnizPart_neg_one_submatrix_left`,
-  `Matrix.leibnizPart_one_mul_leibnizPart_neg_one_submatrix_right`: the product of the two parts
-  is invariant under permutations of the rows and of the columns.
-* `Matrix.det_sq_eq_permanent_sq_sub_four_mul`: `det M ^ 2 = permanent M ^ 2 - 4 * (P * N)`.
+* {forward}`Matrix.leibnizPart_one_sub_leibnizPart_neg_one`,
+  {forward}`Matrix.leibnizPart_one_add_leibnizPart_neg_one`: the two parts recover the determinant
+  and the permanent.
+* {forward}`Matrix.leibnizPart_submatrix_left`, {forward}`Matrix.leibnizPart_submatrix_right`:
+  permuting the rows or the columns by $`\rho` shifts the sign by {name}`Equiv.Perm.sign` ρ.
+* {forward}`Matrix.leibnizPart_transpose`, {forward}`Matrix.leibnizPart_map`: invariance under
+  transposition and naturality under ring homomorphisms.
+* {forward}`Matrix.leibnizPart_one_mul_leibnizPart_neg_one_submatrix_left`,
+  {forward}`Matrix.leibnizPart_one_mul_leibnizPart_neg_one_submatrix_right`: the product of the two
+  parts is invariant under permutations of the rows and of the columns.
+* {forward}`Matrix.det_sq_eq_permanent_sq_sub_four_mul`:
+  $`\det M^2 = \operatorname{permanent}(M)^2 - 4 \cdot (P \cdot N)`.
 
 ## References
 
-* L. Stickelberger, *Über eine neue Eigenschaft der Diskriminanten algebraischer Zahlkörper*
+* L. Stickelberger, _Über eine neue Eigenschaft der Diskriminanten algebraischer Zahlkörper_
   (1897).
-* W. Narkiewicz, *Elementary and Analytic Theory of Algebraic Numbers*, Chapter 4.
+* W. Narkiewicz, _Elementary and Analytic Theory of Algebraic Numbers_, Chapter 4.
 -/
 
 public section
@@ -52,8 +57,9 @@ open Equiv Equiv.Perm Finset
 
 variable {n : Type*} [DecidableEq n] [Fintype n] {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- The part of the Leibniz expansion of `M` indexed by the permutations of sign `s`: the sum of
-`∏ i, M (σ i) i` over the permutations `σ` with `Equiv.Perm.sign σ = s`. -/
+/-- The part of the Leibniz expansion of {lean}`M` indexed by the permutations of sign {lean}`s`:
+the sum of $`\prod_i M(\sigma(i), i)` over the permutations $`\sigma` with
+$`\operatorname{sign}(\sigma) = s`. -/
 def leibnizPart (M : Matrix n n R) (s : ℤˣ) : R :=
   ∑ σ : Perm n with sign σ = s, ∏ i, M (σ i) i
 
@@ -74,7 +80,8 @@ theorem leibnizPart_one_add_leibnizPart_neg_one (M : Matrix n n R) :
   refine sum_congr rfl fun σ _ ↦ ?_
   rcases Int.units_eq_one_or (sign σ) with h | h <;> simp [h]
 
-/-- Permuting the rows by `ρ` multiplies the sign index of a Leibniz part by `sign ρ`. -/
+/-- Permuting the rows by {lean}`ρ` multiplies the sign index of a Leibniz part by {lean}`sign ρ`.
+-/
 @[simp]
 theorem leibnizPart_submatrix_left (M : Matrix n n R) (ρ : Perm n) (s : ℤˣ) :
     (M.submatrix ρ id).leibnizPart s = M.leibnizPart (sign ρ * s) := by
@@ -91,7 +98,8 @@ theorem leibnizPart_transpose (M : Matrix n n R) (s : ℤˣ) :
   rw [Equiv.inv_apply, sign_inv, ← Equiv.prod_comp σ]
   simp
 
-/-- Permuting the columns by `ρ` multiplies the sign index of a Leibniz part by `sign ρ`. -/
+/-- Permuting the columns by {lean}`ρ` multiplies the sign index of a Leibniz part by
+{lean}`sign ρ`. -/
 @[simp]
 theorem leibnizPart_submatrix_right (M : Matrix n n R) (ρ : Perm n) (s : ℤˣ) :
     (M.submatrix id ρ).leibnizPart s = M.leibnizPart (sign ρ * s) := by
@@ -112,7 +120,8 @@ theorem leibnizPart_one_mul_leibnizPart_neg_one_submatrix_right (M : Matrix n n 
       M.leibnizPart 1 * M.leibnizPart (-1) := by
   rcases Int.units_eq_one_or (sign ρ) with h | h <;> simp [h, mul_comm]
 
-/-- A ring homomorphism carries a Leibniz part of `M` to the Leibniz part of the mapped matrix. -/
+/-- A ring homomorphism carries a Leibniz part of {lean}`M` to the Leibniz part of the mapped
+matrix. -/
 @[simp]
 theorem leibnizPart_map {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)
     (M : Matrix n n R) (s : ℤˣ) :
@@ -130,8 +139,8 @@ theorem leibnizPart_one_sub_leibnizPart_neg_one (M : Matrix n n R) :
   refine sum_congr rfl fun σ _ ↦ ?_
   rcases Int.units_eq_one_or (sign σ) with h | h <;> simp [h]
 
-/-- The discriminant identity `(P - N) ^ 2 = (P + N) ^ 2 - 4 * (P * N)` for the two parts of the
-Leibniz expansion. -/
+/-- The discriminant identity $`(P - N)^2 = (P + N)^2 - 4 \cdot (P \cdot N)` for the two parts of
+the Leibniz expansion. -/
 theorem det_sq_eq_permanent_sq_sub_four_mul (M : Matrix n n R) :
     M.det ^ 2 = M.permanent ^ 2 - 4 * (M.leibnizPart 1 * M.leibnizPart (-1)) := by
   rw [← leibnizPart_one_sub_leibnizPart_neg_one, ← leibnizPart_one_add_leibnizPart_neg_one]

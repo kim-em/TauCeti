@@ -10,42 +10,47 @@ public import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 import TauCeti.Algebra.Polynomial.Semiconj
 import TauCeti.LinearAlgebra.Matrix.Transpose
 import TauCeti.RingTheory.Nilpotent.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices preserving a block diagonal Gram matrix with a nilpotent block
 
-Let `R` be a commutative ring in which `2` is a unit, let `A` be a symmetric matrix with unit
-determinant, and let `B` be a symmetric matrix whose entries lie in a nilpotent ideal `I`. This
-file counts the matrices preserving the block diagonal Gram matrix `A ⊕ B = fromBlocks A 0 0 B`:
+Let $`R` be a commutative ring in which $`2` is a unit, let $`A` be a symmetric matrix with unit
+determinant, and let $`B` be a symmetric matrix whose entries lie in a nilpotent ideal $`I`. This
+file counts the matrices preserving the block diagonal Gram matrix
+$`A \oplus B = \operatorname{fromBlocks}(A, 0, 0, B)`:
 
-```text
+```
 #O(A ⊕ B) = #M_{κ × ι}(R) · #O(A) · #O(B),
 ```
 
-where `O(G)` denotes the matrices `X` with `Xᵀ G X = G`. Over `R = ℤ/pʳ` with `p` odd this is the
-step that splits off the unimodular Jordan constituent of a `ℤ_p`-lattice in the computation of
-its local density.
+where $`O(G)` denotes the matrices $`X` with $`X^T G X = G`. Over $`R = \mathbb{Z}/p^r` with $`p`
+odd this is the step that splits off the unimodular Jordan constituent of a $`\mathbb{Z}_p`-lattice
+in the computation of its local density.
 
-Write `X = fromBlocks Y₁ Y₂ Z₁ Z₂`. The equation `Xᵀ (A ⊕ B) X = A ⊕ B` says
-`Y₁ᵀ A Y₁ = A - Z₁ᵀ B Z₁`, `Y₁ᵀ A Y₂ + Z₁ᵀ B Z₂ = 0` and `Y₂ᵀ A Y₂ + Z₂ᵀ B Z₂ = B`. The block `Z₁`
-is arbitrary. Given `Z₁`, the first equation is solved by `Y₁`, the second determines `Y₂`, and
-the third becomes an equation `Z₂ᵀ B' Z₂ = B` for `Z₂` alone. The twisted Gram matrices
-`A - Z₁ᵀ B Z₁ = A (1 + M)` and `B' = B (1 + N)` differ from `A` and `B` by nilpotent `M` and `N`
-that are self-adjoint for `A` and `B`. Since `2` is a unit, `1 + M` has a square root `W` which
-is a polynomial in `M` (`IsNilpotent.exists_aeval_sq_eq_one_add`), so `Wᵀ A W = A (1 + M)`.
-Hence the twisted Gram matrices are congruent to `A` and `B`, and the equations for `Y₁` and `Z₂`
-have as many solutions as `O(A)` and `O(B)`.
+Write {forward_lean (ns := Matrix)}`X = fromBlocks Y₁ Y₂ Z₁ Z₂`. The equation
+$`X^T (A \oplus B) X = A \oplus B` says $`Y_1^T A Y_1 = A - Z_1^T B Z_1`,
+$`Y_1^T A Y_2 + Z_1^T B Z_2 = 0` and $`Y_2^T A Y_2 + Z_2^T B Z_2 = B`. The block $`Z_1` is
+arbitrary. Given $`Z_1`, the first equation is solved by $`Y_1`, the second determines $`Y_2`, and
+the third becomes an equation $`Z_2^T B' Z_2 = B` for $`Z_2` alone. The twisted Gram matrices
+$`A - Z_1^T B Z_1 = A (1 + M)` and $`B' = B(1 + N)` differ from $`A` and $`B` by nilpotent $`M` and
+$`N` that are self-adjoint for $`A` and $`B`. Since $`2` is a unit, $`1 + M` has a square root $`W`
+which is a polynomial in $`M` ({name}`IsNilpotent.exists_aeval_sq_eq_one_add`), so
+$`W^T A W = A (1 + M)`. Hence the twisted Gram matrices are congruent to $`A` and $`B`, and the
+equations for $`Y_1` and $`Z_2` have as many solutions as $`O(A)` and $`O(B)`.
 
 ## Main results
 
-* `Matrix.exists_isUnit_det_transpose_mul_mul_eq_mul_one_add`: if `2` is a unit, `M` is nilpotent
-  and `A * M = Mᵀ * A`, then `A * (1 + M)` is congruent to `A`.
-* `Matrix.natCard_isometryMatrices_fromBlocks_of_isNilpotent`: the count of the matrices
-  preserving `fromBlocks A 0 0 B`.
+* {forward}`Matrix.exists_isUnit_det_transpose_mul_mul_eq_mul_one_add`: if $`2` is a unit, $`M` is
+  nilpotent and $`A \cdot M = M^T \cdot A`, then $`A \cdot (1 + M)` is congruent to $`A`.
+* {forward}`Matrix.natCard_isometryMatrices_fromBlocks_of_isNilpotent`: the count of the matrices
+  preserving $`\operatorname{fromBlocks}(A, 0, 0, B)`.
 
 ## References
 
-* Y. Kitaoka, *Arithmetic of Quadratic Forms*, Cambridge Tracts in Mathematics 106 (1993),
+* Y. Kitaoka, _Arithmetic of Quadratic Forms_, Cambridge Tracts in Mathematics 106 (1993),
   Chapter 5, for the reduction of local densities along a Jordan splitting.
 -/
 
@@ -58,9 +63,10 @@ namespace Matrix
 variable {n ι κ R : Type*} [Fintype n] [DecidableEq n] [Fintype ι] [DecidableEq ι] [Fintype κ]
   [DecidableEq κ] [CommRing R]
 
-/-- **Twisting a Gram matrix by a nilpotent self-adjoint matrix.** If `2` is a unit, `M` is
-nilpotent and self-adjoint for `A` in the sense that `A * M = Mᵀ * A`, then `A * (1 + M)` is
-congruent to `A`: it is `Wᵀ * A * W` for a `W` with unit determinant, a square root of `1 + M`. -/
+/-- *Twisting a Gram matrix by a nilpotent self-adjoint matrix.* If $`2` is a unit, {lean}`M` is
+nilpotent and self-adjoint for {lean}`A` in the sense that $`A \cdot M = M^T \cdot A`, then
+$`A \cdot (1 + M)` is congruent to {lean}`A`: it is $`W^T \cdot A \cdot W` for a $`W` with unit
+determinant, a square root of $`1 + M`. -/
 theorem exists_isUnit_det_transpose_mul_mul_eq_mul_one_add (h2 : IsUnit (2 : R))
     {A M : Matrix n n R} (hM : IsNilpotent M) (hAM : A * M = Mᵀ * A) :
     ∃ W : Matrix n n R, IsUnit W.det ∧ Wᵀ * A * W = A * (1 + M) := by
@@ -77,13 +83,13 @@ section FromBlocks
 variable {A : Matrix ι ι R} {B : Matrix κ κ R}
 
 omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in
-/-- The twisted Gram matrix `A - Zᵀ B Z` is symmetric when `A` and `B` are. -/
+/-- The twisted Gram matrix $`A - Z^T B Z` is symmetric when {lean}`A` and {lean}`B` are. -/
 private theorem transpose_sub_transpose_mul_mul (hA : Aᵀ = A) (hB : Bᵀ = B) (Z : Matrix κ ι R) :
     (A - Zᵀ * B * Z)ᵀ = A - Zᵀ * B * Z := by
   rw [transpose_sub, transpose_mul, transpose_mul, transpose_transpose, hA, hB, Matrix.mul_assoc]
 
-/-- The equation `Xᵀ (A ⊕ B) X = A ⊕ B` in blocks; its lower left block is the transpose of the
-upper right one. -/
+/-- The equation $`X^T (A \oplus B) X = A \oplus B` in blocks; its lower left block is the transpose
+of the upper right one. -/
 private theorem fromBlocks_mem_isometryMatrices_fromBlocks_iff (hA : Aᵀ = A) (hB : Bᵀ = B)
     {Y₁ : Matrix ι ι R} {Y₂ : Matrix ι κ R} {Z₁ : Matrix κ ι R} {Z₂ : Matrix κ κ R} :
     fromBlocks Y₁ Y₂ Z₁ Z₂ ∈ isometryMatrices (fromBlocks A 0 0 B) ↔
@@ -97,7 +103,7 @@ private theorem fromBlocks_mem_isometryMatrices_fromBlocks_iff (hA : Aᵀ = A) (
   simpa only [transpose_add, transpose_mul, transpose_transpose, transpose_zero, hA, hB,
     Matrix.mul_assoc] using h
 
-/-- Substituting the solution `Y₂` of the off-diagonal equation into the lower right one. -/
+/-- Substituting the solution $`Y_2` of the off-diagonal equation into the lower right one. -/
 private theorem transpose_mul_mul_add_eq (hB : Bᵀ = B) {C : Matrix ι ι R} (hC : IsUnit C.det)
     (hCt : Cᵀ = C) {Y₁ : Matrix ι ι R} (hY₁ : Y₁ᵀ * A * Y₁ = C) (Z₁ : Matrix κ ι R)
     (Z₂ : Matrix κ κ R) :
@@ -113,9 +119,10 @@ private theorem transpose_mul_mul_add_eq (hB : Bᵀ = B) {C : Matrix ι ι R} (h
           Matrix.mul_one, Matrix.mul_assoc]
         abel
 
-/-- The equation `Xᵀ (A ⊕ B) X = A ⊕ B` solved for the blocks of `X`, given its lower left block
-`Z₁`: with `C = A - Z₁ᵀ B Z₁`, it says `Y₁ᵀ A Y₁ = C`, that `Y₂` is determined by `Y₁` and `Z₂`,
-and `Z₂ᵀ B (1 + Z₁ C⁻¹ Z₁ᵀ B) Z₂ = B`. -/
+/-- The equation $`X^T (A \oplus B) X = A \oplus B` solved for the blocks of {name}`X`, given its
+lower left block {lean}`Z₁`: with $`C = A - Z_1^T B Z_1`, it says $`Y_1^T A Y_1 = C`, that
+{lean}`Y₂` is determined by {lean}`Y₁` and {lean}`Z₂`, and
+$`Z_2^T B (1 + Z_1 C^{-1} Z_1^T B) Z_2 = B`. -/
 private theorem fromBlocks_mem_isometryMatrices_fromBlocks_iff' (hA : Aᵀ = A) (hB : Bᵀ = B)
     {Z₁ : Matrix κ ι R} (hC : IsUnit (A - Z₁ᵀ * B * Z₁).det) {Y₁ : Matrix ι ι R}
     {Y₂ : Matrix ι κ R} {Z₂ : Matrix κ κ R} :
@@ -137,8 +144,8 @@ private theorem fromBlocks_mem_isometryMatrices_fromBlocks_iff' (hA : Aᵀ = A) 
     rw [hY₂, transpose_mul_mul_add_eq hB hC hCt hY₁]
     exact hZ₂
 
-/-- The matrices preserving `A ⊕ B` with a given lower left block `Z`, as pairs of solutions of
-the two equations of `fromBlocks_mem_isometryMatrices_fromBlocks_iff'`. -/
+/-- The matrices preserving $`A \oplus B` with a given lower left block {lean}`Z`, as pairs of
+solutions of the two equations of {name}`fromBlocks_mem_isometryMatrices_fromBlocks_iff'`. -/
 private noncomputable def isometryMatricesFromBlocksFiberEquiv (hA : Aᵀ = A) (hB : Bᵀ = B)
     (Z : Matrix κ ι R) (hC : IsUnit (A - Zᵀ * B * Z).det) :
     {X : isometryMatrices (fromBlocks A 0 0 B) // X.val.toBlocks₂₁ = Z} ≃
@@ -161,7 +168,8 @@ private noncomputable def isometryMatricesFromBlocksFiberEquiv (hA : Aᵀ = A) (
       (Subtype.ext (toBlocks_fromBlocks₂₂ _ _ _ _)) }
 
 omit [DecidableEq κ] in
-/-- The twisted Gram matrix `A - Zᵀ B Z = A (1 - A⁻¹ Zᵀ B Z)` is congruent to `A`. -/
+/-- The twisted Gram matrix {lean}`A - Zᵀ * B * Z = A * (1 - A⁻¹ * Zᵀ * B * Z)` is congruent to
+{lean}`A`. -/
 private theorem exists_isUnit_det_transpose_mul_mul_eq_sub (h2 : IsUnit (2 : R)) {I : Ideal R}
     (hI : IsNilpotent I) (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B)
     (hBI : ∀ i j, B i j ∈ I) (Z : Matrix κ ι R) :
@@ -179,7 +187,9 @@ private theorem exists_isUnit_det_transpose_mul_mul_eq_sub (h2 : IsUnit (2 : R))
   rw [hWA, Matrix.mul_add, Matrix.mul_one, Matrix.mul_neg, ← sub_eq_add_neg]
   simp only [Matrix.mul_assoc, hAA]
 
-/-- The twisted Gram matrix `B (1 + Z C⁻¹ Zᵀ B)`, for `C = A - Zᵀ B Z`, is congruent to `B`. -/
+/-- The twisted Gram matrix $`B (1 + Z C^{-1} Z^T B)`, for $`C = A - Z^T B Z`, is congruent to
+{lean}`B`.
+-/
 private theorem exists_isUnit_det_transpose_mul_mul_eq_twist (h2 : IsUnit (2 : R))
     {I : Ideal R} (hI : IsNilpotent I) (hA : Aᵀ = A) (hB : Bᵀ = B) (hBI : ∀ i j, B i j ∈ I)
     (Z : Matrix κ ι R) : ∃ T : Matrix κ κ R, IsUnit T.det ∧
@@ -191,11 +201,12 @@ private theorem exists_isUnit_det_transpose_mul_mul_eq_twist (h2 : IsUnit (2 : R
     (by rw [transpose_mul, transpose_mul, transpose_mul, transpose_transpose, hB, hCinv]
         simp only [Matrix.mul_assoc])
 
-/-- **Counting the matrices preserving a block diagonal Gram matrix with a nilpotent block.** Let
-`2` be a unit of `R`, let `A` be symmetric with unit determinant, and let `B` be symmetric with
-entries in a nilpotent ideal. Then the matrices preserving `fromBlocks A 0 0 B` are in bijection
-with the triples of a `κ × ι` matrix, a matrix preserving `A` and a matrix preserving `B`. When `R`
-is finite, their number is `#R ^ (|ι| |κ|) · #O(A) · #O(B)`. -/
+/-- *Counting the matrices preserving a block diagonal Gram matrix with a nilpotent block.* Let $`2`
+be a unit of {lean}`R`, let {lean}`A` be symmetric with unit determinant, and let {lean}`B` be
+symmetric with entries in a nilpotent ideal. Then the matrices preserving {lean}`fromBlocks A 0 0 B`
+are in bijection with the triples of a $`\kappa \times \iota` matrix, a matrix preserving {lean}`A`
+and a matrix preserving {lean}`B`. When {lean}`R` is finite, their number is
+$`\#R^{|\iota| |\kappa|} \cdot \#O(A) \cdot \#O(B)`. -/
 theorem natCard_isometryMatrices_fromBlocks_of_isNilpotent (h2 : IsUnit (2 : R)) {I : Ideal R}
     (hI : IsNilpotent I) (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B)
     (hBI : ∀ i j, B i j ∈ I) :

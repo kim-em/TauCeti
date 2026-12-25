@@ -12,31 +12,35 @@ import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.LinearAlgebra.Matrix.Hankel.Bernstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff's moment theorem
 
-A real sequence `m` is completely monotone (`TauCeti.IsCompletelyMonotoneSeq`) if and only if
-some measure carried by `[0, 1]` represents `m`.
+A real sequence $`m` is completely monotone ({name}`TauCeti.IsCompletelyMonotoneSeq`) if and only if
+some measure carried by $`[0, 1]` represents $`m`.
 
 ## Main statements
 
-* `TauCeti.Represents.isCompletelyMonotoneSeq`: a sequence represented by a measure carried by
-  `[0, 1]` is completely monotone.
-* `TauCeti.IsCompletelyMonotoneSeq.exists_represents`: a completely monotone sequence is
-  represented by a measure carried by `[0, 1]`.
-* `TauCeti.isCompletelyMonotoneSeq_iff_exists_represents`: Hausdorff's theorem.
+* {forward}`TauCeti.Represents.isCompletelyMonotoneSeq`: a sequence represented by a measure carried
+  by $`[0, 1]` is completely monotone.
+* {forward}`TauCeti.IsCompletelyMonotoneSeq.exists_represents`: a completely monotone sequence is
+  represented by a measure carried by $`[0, 1]`.
+* {forward}`TauCeti.isCompletelyMonotoneSeq_iff_exists_represents`: Hausdorff's theorem.
 
 ## Implementation notes
 
-For `m 0 > 0` the existence uses the probability measures `∑_{j ≤ n} (w n j / m 0) δ_{j / n}`
-on `[0, 1]`, with the weights `w n j = L_m (bernsteinPolynomial ℝ n j)`. The space of
-probability measures on `[0, 1]` is compact, and `m 0` times the limit of a convergent
-subsequence represents `m`.
+For $`m(0) > 0` the existence uses the probability measures
+$`\sum_{j \le n} (w n j / m 0) \delta_{j / n}` on $`[0, 1]`, with the weights
+$`w(n, j) = L_m(\operatorname{bernsteinPolynomial}(\mathbb{R}, n, j))`. The space of probability
+measures on $`[0, 1]` is compact, and $`m(0)` times the limit of a convergent subsequence represents
+$`m`.
 
 ## References
 
-* K. Schmüdgen, *Ten Lectures on the Moment Problem*, arXiv:2008.12698, Theorem 1.18, p. 16.
+* K. Schmüdgen, _Ten Lectures on the Moment Problem_, arXiv:2008.12698, Theorem 1.18, p. 16.
 -/
 
 public section
@@ -49,7 +53,7 @@ namespace TauCeti
 variable {m : ℕ → ℝ}
 
 /-- The easy half of Hausdorff's theorem: a sequence represented by a measure carried by
-`[0, 1]` is completely monotone. -/
+$`[0, 1]` is completely monotone. -/
 theorem Represents.isCompletelyMonotoneSeq {μ : Measure ℝ} (h : Represents μ m)
     (hμ : ∀ᵐ x ∂μ, x ∈ Set.Icc 0 1) : IsCompletelyMonotoneSeq m := by
   refine isCompletelyMonotoneSeq_iff_rieszFunctional_nonneg.mpr fun n k => ?_
@@ -58,14 +62,15 @@ theorem Represents.isCompletelyMonotoneSeq {μ : Measure ℝ} (h : Represents μ
   simp only [eval_mul, eval_pow, eval_X, eval_sub, eval_one, Pi.zero_apply]
   exact mul_nonneg (pow_nonneg hx.1 _) (pow_nonneg (sub_nonneg.mpr hx.2) _)
 
-/-- The atomic measure `∑_{j ≤ n} (L_m (bernsteinPolynomial ℝ n j) / m 0) δ_{j / n}` on
-`[0, 1]`. -/
+/-- The atomic measure
+$`\sum_{j \le n} (L_m(\operatorname{bernsteinPolynomial}(\mathbb{R}, n, j)) / m(0)) \delta_{j / n}`
+on $`[0, 1]`. -/
 private noncomputable def bernsteinAtoms (m : ℕ → ℝ) (n : ℕ) : Measure (Set.Icc (0 : ℝ) 1) :=
   ∑ j ∈ range (n + 1), ENNReal.ofReal (rieszFunctional m (bernsteinPolynomial ℝ n j) / m 0) •
     Measure.dirac (Set.projIcc 0 1 zero_le_one ((j : ℝ) / n))
 
-/-- For a completely monotone `m`, integration against `bernsteinAtoms m n` is the weighted sum
-over the atoms `j / n`. -/
+/-- For a completely monotone {lean}`m`, integration against {lean}`bernsteinAtoms m n` is the
+weighted sum over the atoms $`j / n`. -/
 private theorem integral_bernsteinAtoms (h : IsCompletelyMonotoneSeq m) (n : ℕ)
     (f : Set.Icc (0 : ℝ) 1 → ℝ) :
     ∫ y, f y ∂bernsteinAtoms m n = ∑ j ∈ range (n + 1),
@@ -77,8 +82,8 @@ private theorem integral_bernsteinAtoms (h : IsCompletelyMonotoneSeq m) (n : ℕ
   rw [integral_smul_measure, integral_dirac, smul_eq_mul, ENNReal.toReal_ofReal
     (div_nonneg (h.rieszFunctional_bernsteinPolynomial_nonneg n j) (h.nonneg 0))]
 
-/-- For a completely monotone `m` with `m 0 > 0`, `bernsteinAtoms m n` is a probability
-measure. -/
+/-- For a completely monotone {lean}`m` with {lean}`m 0 > 0`, {lean}`bernsteinAtoms m n` is a
+probability measure. -/
 private theorem isProbabilityMeasure_bernsteinAtoms (h : IsCompletelyMonotoneSeq m)
     (h0 : 0 < m 0) (n : ℕ) : IsProbabilityMeasure (bernsteinAtoms m n) := by
   constructor
@@ -88,8 +93,8 @@ private theorem isProbabilityMeasure_bernsteinAtoms (h : IsCompletelyMonotoneSeq
       div_nonneg (h.rieszFunctional_bernsteinPolynomial_nonneg n j) h0.le,
     ← sum_div, sum_rieszFunctional_bernsteinPolynomial, div_self h0.ne', ENNReal.ofReal_one]
 
-/-- For a completely monotone `m`, the `k`-th moments of `bernsteinAtoms m n` tend to
-`m k / m 0`. -/
+/-- For a completely monotone {lean}`m`, the {lean}`k`-th moments of {name}`bernsteinAtoms` applied
+to {lean}`m` and $`n` tend to {lean}`m k / m 0`. -/
 private theorem tendsto_integral_pow_bernsteinAtoms (h : IsCompletelyMonotoneSeq m)
     (k : ℕ) : Tendsto (fun n => ∫ y, (y : ℝ) ^ k ∂bernsteinAtoms m n) atTop
       (𝓝 (m k / m 0)) := by
@@ -109,8 +114,8 @@ private theorem tendsto_integral_pow_bernsteinAtoms (h : IsCompletelyMonotoneSeq
   · exact sub_nonneg.mp (h.sum_rieszFunctional_bernsteinPolynomial_mul_div_pow_sub_mem hn).1
   · exact sub_le_iff_le_add'.mp (h.sum_rieszFunctional_bernsteinPolynomial_mul_div_pow_sub_mem hn).2
 
-/-- A completely monotone sequence with `m 0 > 0` is `m 0` times the moment sequence of a
-probability measure on `[0, 1]`. -/
+/-- A completely monotone sequence with {lean}`m 0 > 0` is {lean}`m 0` times the moment sequence of
+a probability measure on $`[0, 1]`. -/
 private theorem IsCompletelyMonotoneSeq.exists_probabilityMeasure (h : IsCompletelyMonotoneSeq m)
     (h0 : 0 < m 0) : ∃ ν : ProbabilityMeasure (Set.Icc (0 : ℝ) 1),
       ∀ k, ∫ y, (y : ℝ) ^ k ∂(ν : Measure (Set.Icc (0 : ℝ) 1)) = m k / m 0 := by
@@ -126,7 +131,7 @@ private theorem IsCompletelyMonotoneSeq.exists_probabilityMeasure (h : IsComplet
   exact tendsto_nhds_unique h₁ h₂
 
 /-- The hard half of Hausdorff's theorem: a completely monotone sequence is represented by a
-measure carried by `[0, 1]`. -/
+measure carried by $`[0, 1]`. -/
 theorem IsCompletelyMonotoneSeq.exists_represents (h : IsCompletelyMonotoneSeq m) :
     ∃ μ : Measure ℝ, Represents μ m ∧ ∀ᵐ x ∂μ, x ∈ Set.Icc 0 1 := by
   rcases (h.nonneg 0).eq_or_lt with h0 | h0
@@ -147,8 +152,8 @@ theorem IsCompletelyMonotoneSeq.exists_represents (h : IsCompletelyMonotoneSeq m
         (by simpa only [Subtype.range_coe] using measurableSet_Icc)
         measurable_subtypeVal.aemeasurable
 
-/-- **Hausdorff's moment theorem.** A real sequence is completely monotone if and only if some
-measure carried by `[0, 1]` represents it. -/
+/-- *Hausdorff's moment theorem.* A real sequence is completely monotone if and only if some
+measure carried by $`[0, 1]` represents it. -/
 theorem isCompletelyMonotoneSeq_iff_exists_represents (m : ℕ → ℝ) :
     IsCompletelyMonotoneSeq m ↔ ∃ μ : Measure ℝ, Represents μ m ∧ ∀ᵐ x ∂μ, x ∈ Set.Icc 0 1 :=
   ⟨IsCompletelyMonotoneSeq.exists_represents, fun ⟨_, h, hμ⟩ => h.isCompletelyMonotoneSeq hμ⟩

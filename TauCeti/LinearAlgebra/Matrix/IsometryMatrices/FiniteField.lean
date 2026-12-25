@@ -9,41 +9,44 @@ public import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Field
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Quadric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of finite orthogonal groups
 
-Let `F` be a finite field of odd characteristic with `q` elements and quadratic character `χ`, and
-let `A` be a nondegenerate symmetric matrix over `F` indexed by a type with `n` elements. The
-matrices `X` with `Xᵀ * A * X = A`, which form `Matrix.isometryMatrices A`, are the orthogonal
-group of the quadratic space with Gram matrix `A`, and their number is
+Let $`F` be a finite field of odd characteristic with $`q` elements and quadratic character $`\chi`,
+and let $`A` be a nondegenerate symmetric matrix over $`F` indexed by a type with $`n` elements. The
+matrices $`X` with $`X^T \cdot A \cdot X = A`, which form {name}`Matrix.isometryMatrices` of $`A`,
+are the orthogonal group of the quadratic space with Gram matrix $`A`, and their number is
 
-```text
+```
 n = 2m + 1:  #O(A) = 2 q^{m²} ∏_{i=1}^{m} (q^{2i} - 1),
 n = 2m + 2:  #O(A) = 2 q^{m(m+1)} (q^{m+1} - ε) ∏_{i=1}^{m} (q^{2i} - 1),  ε = χ((-1)^{m+1} det A).
 ```
 
-In even rank the sign `ε` is read off the determinant twisted by `(-1)^{m+1}`, not off the
-determinant itself; it is `+1` for an orthogonal sum of hyperbolic planes. For `q = p` prime,
-these orders divided by `p^{n(n-1)/2}` are the local densities of an integral lattice at the primes
+In even rank the sign $`\varepsilon` is read off the determinant twisted by $`(-1)^{m+1}`, not off
+the determinant itself; it is $`+1` for an orthogonal sum of hyperbolic planes. For $`q = p` prime,
+these orders divided by $`p^{n(n-1)/2}` are the local densities of an integral lattice at the primes
 not dividing twice its determinant.
 
-The proof counts an orbit. By `Matrix.natCard_isometryMatrices_fromBlocks`, splitting off a
-`1 × 1` block `(c)` multiplies the order by the number `N(c)` of solutions of `xᵀ A x = c`.
-Since `A` is congruent to a diagonal matrix, induction on the rank with the point counts
-`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_one` and
-`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two` gives the formulas.
+The proof counts an orbit. By {name}`Matrix.natCard_isometryMatrices_fromBlocks`, splitting off a
+$`1 \times 1` block $`(c)` multiplies the order by the number $`N(c)` of solutions of
+$`x^T A x = c`. Since $`A` is congruent to a diagonal matrix, induction on the rank with the point
+counts {name}`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_one` and
+{name}`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two` gives the formulas.
 
 ## Main results
 
-* `Matrix.IsSymm.natCard_isometryMatrices_eq_of_card_eq_two_mul_add_one`,
-  `Matrix.IsSymm.natCard_isometryMatrices_eq_of_card_eq_two_mul_add_two`: the orders in odd and in
-  even rank.
+* {forward}`Matrix.IsSymm.natCard_isometryMatrices_eq_of_card_eq_two_mul_add_one`,
+  {forward}`Matrix.IsSymm.natCard_isometryMatrices_eq_of_card_eq_two_mul_add_two`: the orders in odd
+  and in even rank.
 
 ## References
 
-* L. E. Dickson, *Linear Groups, with an Exposition of the Galois Field Theory*, Teubner (1901).
-* L. C. Grove, *Classical Groups and Geometric Algebra*, Graduate Studies in Mathematics 39,
+* L. E. Dickson, _Linear Groups, with an Exposition of the Galois Field Theory_, Teubner (1901).
+* L. C. Grove, _Classical Groups and Geometric Algebra_, Graduate Studies in Mathematics 39,
   American Mathematical Society (2002).
 -/
 
@@ -57,10 +60,12 @@ namespace Matrix
 
 variable {F : Type*} {ι : Type u} [Field F] [Fintype ι] [DecidableEq ι]
 
-/-- For a nondegenerate symmetric matrix `A` over a field in which `2` is invertible, there is a
-block diagonal matrix `fromBlocks A' 0 0 (diagonal (fun _ ↦ c))` indexed by
-`{i // i ≠ i₀} ⊕ Unit`, with `A'` nondegenerate symmetric, `c ≠ 0`, and `det A' · c` in the square
-class of `det A`, such that `A` and this matrix are preserved by equally many matrices. -/
+/-- For a nondegenerate symmetric matrix {lean}`A` over a field in which $`2` is invertible, there
+is a block diagonal matrix
+$`\operatorname{fromBlocks}(A', 0, 0, \operatorname{diagonal}(\_ \mapsto c))` indexed by
+{lean}`{i // i ≠ i₀} ⊕ Unit`, with $`A'` nondegenerate symmetric, $`c \ne 0`, and $`\det A' \cdot c`
+in the square class of {lean}`det A`, such that {lean}`A` and this matrix are preserved by equally
+many matrices. -/
 private theorem exists_natCard_isometryMatrices_eq_fromBlocks [Invertible (2 : F)]
     {A : Matrix ι ι F} (hA : A.IsSymm) (hdet : A.det ≠ 0) (i₀ : ι) :
     ∃ (A' : Matrix {i // i ≠ i₀} {i // i ≠ i₀} F) (c : F), A'.IsSymm ∧ A'.det ≠ 0 ∧ c ≠ 0 ∧
@@ -95,9 +100,9 @@ private theorem exists_natCard_isometryMatrices_eq_fromBlocks [Invertible (2 : F
 
 variable [Fintype F]
 
-/-- Splitting off a `1 × 1` block `(c)` from a nondegenerate symmetric matrix `A`:
-`#O(A) = N(c) · #O(A')`, where `N(c)` is the number of solutions of `xᵀ B x = c` for the block
-diagonal matrix `B = fromBlocks A' 0 0 (c)`. -/
+/-- Splitting off a $`1 \times 1` block $`(c)` from a nondegenerate symmetric matrix {lean}`A`:
+$`\#O(A) = N(c) \cdot \#O(A')`, where $`N(c)` is the number of solutions of $`x^T B x = c` for the
+block diagonal matrix $`B = \operatorname{fromBlocks}(A', 0, 0, c)`. -/
 private theorem natCard_isometryMatrices_eq_card_mul [DecidableEq F] (hF : ringChar F ≠ 2)
     {A : Matrix ι ι F} (hA : A.IsSymm) (hdet : A.det ≠ 0) (i₀ : ι) :
     ∃ (A' : Matrix {i // i ≠ i₀} {i // i ≠ i₀} F) (c : F), A'.IsSymm ∧ A'.det ≠ 0 ∧ c ≠ 0 ∧
@@ -116,8 +121,8 @@ private theorem natCard_isometryMatrices_eq_card_mul [DecidableEq F] (hF : ringC
   rw [hcard, natCard_isometryMatrices_fromBlocks hA' hdet' hc, Nat.card_eq_fintype_card,
     Fintype.card_subtype, Nat.cast_mul]
 
-/-- The order in odd rank `2n + 1`, from the relation `hO` between orders and determinants in
-rank `2n`. -/
+/-- The order in odd rank $`2n + 1`, from the relation {lean}`hO` between orders and determinants in
+rank $`2n`. -/
 private theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_one_of_even_relation
     [DecidableEq F] (hF : ringChar F ≠ 2) (n : ℕ)
     (hO : ∀ (κ : Type u) [Fintype κ] [DecidableEq κ] (A' : Matrix κ κ F),
@@ -145,7 +150,7 @@ private theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_one_of_even_r
     ← hO _ A' hA' hdet' hκ]
   ring
 
-/-- The order in even rank `2n + 2`, from the order `hO` in rank `2n + 1`. -/
+/-- The order in even rank $`2n + 2`, from the order {lean}`hO` in rank $`2n + 1`. -/
 private theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_two_of_odd_order
     [DecidableEq F] (hF : ringChar F ≠ 2) (n : ℕ)
     (hO : ∀ (κ : Type u) [Fintype κ] [DecidableEq κ] (A' : Matrix κ κ F),
@@ -177,8 +182,8 @@ private theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_two_of_odd_or
   simp only [hc, ↓reduceIte]
   ring
 
-/-- The orders in odd rank `2m + 1` and in even rank `2m + 2`, proved together by induction on `m`
-for all index types in one universe. -/
+/-- The orders in odd rank $`2m + 1` and in even rank $`2m + 2`, proved together by induction on
+{lean}`m` for all index types in one universe. -/
 private theorem natCard_isometryMatrices_aux [DecidableEq F] (hF : ringChar F ≠ 2) (m : ℕ) :
     (∀ (ι : Type u) [Fintype ι] [DecidableEq ι] (A : Matrix ι ι F), A.IsSymm → A.det ≠ 0 →
       Fintype.card ι = 2 * m + 1 →
@@ -217,10 +222,10 @@ namespace IsSymm
 variable (hF : ringChar F ≠ 2) {A : Matrix ι ι F}
 include hF
 
-/-- **The order of an orthogonal group over a finite field in odd rank.** Over a finite field of
-odd characteristic with `q` elements, if `A` is a nondegenerate symmetric matrix indexed by a type
-with `2m + 1` elements, then exactly `2 q^{m²} ∏_{i=1}^{m} (q^{2i} - 1)` matrices `X` satisfy
-`Xᵀ * A * X = A`. -/
+/-- *The order of an orthogonal group over a finite field in odd rank.* Over a finite field of odd
+characteristic with $`q` elements, if {lean}`A` is a nondegenerate symmetric matrix indexed by a
+type with $`2m + 1` elements, then exactly $`2 q^{m^2} \prod_{i=1}^m (q^{2i} - 1)` matrices $`X`
+satisfy $`X^T \cdot A \cdot X = A`. -/
 theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_one (hA : A.IsSymm) (hdet : A.det ≠ 0)
     {m : ℕ} (hι : Fintype.card ι = 2 * m + 1) :
     (Nat.card (isometryMatrices A) : ℤ) =
@@ -229,11 +234,11 @@ theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_one (hA : A.IsSymm) (
   classical
   exact (natCard_isometryMatrices_aux hF m).1 ι A hA hdet hι
 
-/-- **The order of an orthogonal group over a finite field in even rank.** Over a finite field of
-odd characteristic with `q` elements and quadratic character `χ`, if `A` is a nondegenerate
-symmetric matrix indexed by a type with `2m + 2` elements, then exactly
-`2 q^{m(m+1)} (q^{m+1} - ε) ∏_{i=1}^{m} (q^{2i} - 1)` matrices `X` satisfy `Xᵀ * A * X = A`, where
-`ε = χ((-1)^{m+1} det A)`. -/
+/-- *The order of an orthogonal group over a finite field in even rank.* Over a finite field of odd
+characteristic with $`q` elements and quadratic character $`\chi`, if {lean}`A` is a nondegenerate
+symmetric matrix indexed by a type with $`2m + 2` elements, then exactly
+$`2 q^{m(m+1)} (q^{m+1} - \varepsilon) \prod_{i=1}^m (q^{2i} - 1)` matrices $`X` satisfy
+$`X^T \cdot A \cdot X = A`, where $`\varepsilon = \chi((-1)^{m+1} \det A)`. -/
 theorem natCard_isometryMatrices_eq_of_card_eq_two_mul_add_two [DecidableEq F] (hA : A.IsSymm)
     (hdet : A.det ≠ 0) {m : ℕ} (hι : Fintype.card ι = 2 * m + 2) :
     (Nat.card (isometryMatrices A) : ℤ) =

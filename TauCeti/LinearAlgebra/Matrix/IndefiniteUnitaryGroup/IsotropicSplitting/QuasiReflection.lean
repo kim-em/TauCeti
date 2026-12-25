@@ -11,51 +11,64 @@ import TauCeti.Algebra.Ring.Units
 import TauCeti.Algebra.Star.SelfAdjoint
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.RowCol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levi lifts of quasi-reflections as products of unipotent elements
 
-Let `D` be an isotropic splitting of a hermitian matrix `A` over `A₀` along one hyperbolic plane
-(`p = Unit`), over a commutative ring `R` with involution in which `2` is invertible, and `j` a
-unit with `star j = -j`. The unipotent elements `n(c, b)` of `D` fix the isotropic line of `k`,
-and those of the swapped splitting `D.swap` fix the line of `l`.
+Let $`D` be an isotropic splitting of a hermitian matrix $`A` over $`A_0` along one hyperbolic plane
+({forward_lean}`p = Unit`), over a commutative ring $`R` with involution in which $`2` is
+invertible, and $`j` a unit with {forward_lean}`star j = -j`. The unipotent elements $`n(c, b)` of
+$`D` fix the isotropic line of $`k`, and those of the swapped splitting
+{name}`TauCeti.IsotropicSplitting.swap` of $`D` fix the line of $`l`.
 
-For a quasi-reflection `ρ` of `A₀` (`Matrix.unitaryGroupOf.quasiReflection`), a product of three
-unipotent elements, of `D.swap`, of `D` and of `D.swap`, maps the line of `k` to itself and has
-block `ρ` on the core; the Levi decomposition
-(`TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`) then shows that `ρ` has a Levi lift
-`m(t, ρ)`, for some `t ∈ GL_1(R)`, that is a product of four unipotent elements.
+For a quasi-reflection $`\rho` of $`A_0` ({name}`Matrix.unitaryGroupOf.quasiReflection`), a product
+of three unipotent elements, of $`\operatorname{swap}(D)`, of $`D` and of $`\operatorname{swap}(D)`,
+maps the line of $`k` to itself and has block $`\rho` on the core; the Levi decomposition
+({name}`TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`) then shows that $`\rho` has a Levi
+lift $`m(t, \rho)`, for some $`t \in \operatorname{GL}_1(R)`, that is a product of four unipotent
+elements.
 
-Over a field the involution is then not the identity, as `star j = -j ≠ j`, so quasi-reflections
-generate the core group `U(A₀)` (`Matrix.unitaryGroupOf.eq_top_of_quasiReflection_mem`, Witt).
-Hence every element of `U(A₀)` has a Levi lift in each subgroup of `U(A)` containing the unipotent
-elements of `D` and of `D.swap`: the subgroup they generate meets the Levi subgroup in a subgroup
-that projects onto `U(A₀)`.
+Over a field the involution is then not the identity, as $`\operatorname{star}(j) = -j \ne j`, so
+quasi-reflections generate the core group $`U(A_0)`
+({name}`Matrix.unitaryGroupOf.eq_top_of_quasiReflection_mem`, Witt). Hence every element of
+$`U(A_0)` has a Levi lift in each subgroup of $`U(A)` containing the unipotent elements of $`D` and
+of $`\operatorname{swap}(D)`: the subgroup they generate meets the Levi subgroup in a subgroup that
+projects onto $`U(A_0)`.
 
 ## Main results
 
-Throughout, `2` is invertible in `R` and the unipotent elements of `D` and of `D.swap` are those
-of a fixed unit `j` with `star j = -j`.
+Throughout, $`2` is invertible in $`R` and the unipotent elements of $`D` and of
+$`\operatorname{swap}(D)` are those of a fixed unit $`j` with {forward_lean}`star j = -j`.
 
-* `TauCeti.IsotropicSplitting.exists_levi_quasiReflection_eq_unipotent_mul`: every
-  quasi-reflection `ρ` of `A₀` has a Levi lift `m(t, ρ)` that is a product of unipotent elements of
-  `D`, `D.swap`, `D` and `D.swap`.
-* `TauCeti.IsotropicSplitting.exists_levi_mem_of_unipotent_mem`: over a field, every element `γ`
-  of `U(A₀)` has a Levi lift `m(t, γ)` in each subgroup containing the unipotent elements of `D`
-  and of `D.swap`.
+* {forward}`TauCeti.IsotropicSplitting.exists_levi_quasiReflection_eq_unipotent_mul`: every
+  quasi-reflection $`\rho` of $`A_0` has a Levi lift $`m(t, \rho)` that is a product of unipotent
+  elements of $`D`, $`\operatorname{swap}(D)`, $`D` and {name}`TauCeti.IsotropicSplitting.swap` of
+  $`D`.
+* {forward}`TauCeti.IsotropicSplitting.exists_levi_mem_of_unipotent_mem`: over a field, every
+  element $`\gamma` of $`U(A_0)` has a Levi lift $`m(t, \gamma)` in each subgroup containing the
+  unipotent elements of $`D` and of $`\operatorname{swap}(D)`.
 
 ## Attribution
 
-Adapted from `New.Exchange.exists_radical_prod_actsOnFrame_quasiReflection` and
-`New.Exchange.exists_torus_mul_quasiReflection_fixes` in
-`src/Lib/SiegelWeil/Formula/StrongApproximation.lean` of leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean), where the three radical elements are adelic.
-Here they are rational, with different parameters. `exists_levi_mem_of_unipotent_mem` is the
-subgroup argument of `New.Exchange.exists_torus_mul_rational_fixes` in the same file: the core
-elements with a Levi lift in a subgroup containing the radical elements form a subgroup, which
-contains the quasi-reflections and so, by Witt's theorem, is the whole core group. There the
-subgroup is that of the rational points whose cuts fix a function; here it is arbitrary.
+Adapted from the source's lemma that a product of radical elements acts on the frame as a
+quasi-reflection and the source's lemma that a torus element times a quasi-reflection fixes the
+function in [src/Lib/SiegelWeil/Formula/StrongApproximation.lean][StrongApproximation] of
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean), where the three radical elements are adelic. Here they are
+rational, with different parameters.
+{forward (full := TauCeti.IsotropicSplitting.exists_levi_mem_of_unipotent_mem)}`exists_levi_mem_of_unipotent_mem`
+is the subgroup argument of the source's lemma that a torus element times a rational element fixes
+the function in the same file: the core elements with a Levi lift in a subgroup containing the
+radical elements form a subgroup, which contains the quasi-reflections and so, by Witt's theorem, is
+the whole core group. There the subgroup is that of the rational points whose cuts fix a function;
+here it is arbitrary.
+
+[StrongApproximation]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/SiegelWeil/Formula/StrongApproximation.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -76,8 +89,9 @@ section CommRing
 variable {R : Type*} [CommRing R] [StarRing R] [Invertible (2 : R)] {j : Rˣ}
   (hj : star (j : R) = -j) {A : Matrix n n R} {A₀ : Matrix n₀ n₀ R}
 
-/-- The frame `k` under the product `n'(c₁, j Z₁) n(0, -j Y) n'(c₃, j Z₃)` of unipotent elements
-of `D.swap`, `D` and `D.swap` with prescribed corners; the middle factor is the shear by `Y`. -/
+/-- The frame {name}`k` under the product $`n'(c_1, j Z_1) n(0, -j Y) n'(c_3, j Z_3)` of unipotent
+elements of {lean}`D.swap`, {lean}`D` and {lean}`D.swap` with prescribed corners; the middle factor
+is the shear by {lean}`Y`. -/
 private theorem swap_unipotent_mul_unipotent_mul_swap_unipotent_mul_k
     (D : IsotropicSplitting A A₀ p) {c₁ c₃ : Matrix n₀ p R} {Z₁ Y Z₃ : Matrix p p R}
     (h₁ : Z₁ + Z₁ᴴ = c₁ᴴ * A₀ * c₁) (hY : Yᴴ = -Y) (h₃ : Z₃ + Z₃ᴴ = c₃ᴴ * A₀ * c₃) :
@@ -98,8 +112,9 @@ private theorem swap_unipotent_mul_unipotent_mul_swap_unipotent_mul_k
     Matrix.mul_mul_of_mul_eq h1l]
   abel
 
-/-- The core block of the product `n'(c₁, b₁) n(0, -j Y) n'(c₃, b₃)` of unipotent elements of
-`D.swap`, `D` and `D.swap` is `1 - c₁ Y c₃ᴴ A₀`; the middle factor is the shear by `Y`. -/
+/-- The core block of the product $`n'(c_1, b_1) n(0, -j Y) n'(c_3, b_3)` of unipotent elements of
+{lean}`D.swap`, {lean}`D` and {lean}`D.swap` is {lean}`1 - c₁ * (Y * (c₃ᴴ * A₀))`; the middle factor
+is the shear by {lean}`Y`. -/
 private theorem ιCoord_swap_unipotent_mul_unipotent_mul_swap_unipotent_mul_ι
     (D : IsotropicSplitting A A₀ p) (c₁ c₃ : Matrix n₀ p R) (b₁ b₃ : Matrix p p R)
     {Y : Matrix p p R} (hY : Yᴴ = -Y) :
@@ -119,11 +134,12 @@ private theorem ιCoord_swap_unipotent_mul_unipotent_mul_swap_unipotent_mul_ι
     ιCoord_mul_k_mul]
   abel
 
-/-- **Every quasi-reflection has a Levi lift that is a product of four unipotent elements.** Let
-`2` be invertible in `R`, and let the unipotent elements of `D` and of `D.swap` be those of a unit
-`j` with `star j = -j`. For a splitting `D` along one hyperbolic plane and a quasi-reflection `ρ`
-of `A₀`, there is `t ∈ GL_1(R)` such that the Levi element `m(t, ρ)` is a product of a unipotent
-element of `D`, one of `D.swap`, one of `D` and one of `D.swap`. -/
+/-- *Every quasi-reflection has a Levi lift that is a product of four unipotent elements.* Let $`2`
+be invertible in {lean}`R`, and let the unipotent elements of {lean}`D` and of {lean}`D.swap` be
+those of a unit {lean}`j` with {lean}`star j = -j`. For a splitting {lean}`D` along one hyperbolic
+plane and a quasi-reflection $`\rho` of {lean}`A₀`, there is $`t \in \operatorname{GL}_1(R)` such
+that the Levi element $`m(t, \rho)` is a product of a unipotent element of {lean}`D`, one of
+{lean}`D.swap`, one of {lean}`D` and one of {lean}`D.swap`. -/
 theorem exists_levi_quasiReflection_eq_unipotent_mul (D : IsotropicSplitting A A₀ Unit)
     (v : n₀ → R) (σ : Rˣ) (hσ : (σ : R) + star (σ : R) = star v ⬝ᵥ A₀ *ᵥ v) :
     ∃ (t : GL Unit R) (c c₁ c₃ : Matrix n₀ Unit R) (b b₁ b₂ b₃ : Matrix Unit Unit R),
@@ -195,11 +211,11 @@ section Field
 variable {K : Type*} [Field K] [StarRing K] [Invertible (2 : K)] {j : Kˣ}
   (hj : star (j : K) = -j) {A : Matrix n n K} {A₀ : Matrix n₀ n₀ K}
 
-/-- **Levi lifts in the subgroup generated by the unipotent radicals.** Over a field `K` in which
-`2` is invertible, let `D` be a splitting along one hyperbolic plane, `j` a unit with
-`star j = -j`, and `H` a subgroup of `U(A)` containing the unipotent elements of `D` and of
-`D.swap` for `j`. Then every element `γ` of the core group `U(A₀)` has a Levi lift `m(t, γ)` in
-`H`, for some `t ∈ GL_1(K)`. -/
+/-- *Levi lifts in the subgroup generated by the unipotent radicals.* Over a field {lean}`K` in
+which $`2` is invertible, let {lean}`D` be a splitting along one hyperbolic plane, {lean}`j` a unit
+with {lean}`star j = -j`, and {lean}`H` a subgroup of $`U(A)` containing the unipotent elements of
+{lean}`D` and of {lean}`D.swap` for {lean}`j`. Then every element {lean}`γ` of the core group
+$`U(A_0)` has a Levi lift $`m(t, \gamma)` in {lean}`H`, for some $`t \in \operatorname{GL}_1(K)`. -/
 theorem exists_levi_mem_of_unipotent_mem (D : IsotropicSplitting A A₀ Unit)
     {H : Subgroup (unitaryGroupOf A)} (hH : ∀ c b, D.unipotent hj c b ∈ H)
     (hH' : ∀ c b, D.swap.unipotent hj c b ∈ H) (γ : unitaryGroupOf A₀) :

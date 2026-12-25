@@ -9,51 +9,55 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.RingTheory.Polynomial.Basic
 public import TauCeti.LinearAlgebra.Matrix.Hankel
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Hankel forms
 
-A sequence `m : ℕ → R` defines the *Riesz functional* `L_m` on `R[X]`, the linear functional with
-`L_m (X ^ k) = m k` (`TauCeti.rieszFunctional`), and the Hankel quadratic forms
-`∑_{i,j<n} m (i + j) ξᵢ ξⱼ`. The two are tied together by the identity
-`ξ ⬝ᵥ (hankelMatrix m n *ᵥ η) = L_m (p_ξ * p_η)` for the polynomials `p_ξ = ∑_{i<n} ξᵢ Xⁱ` and
-`p_η` of degree less than `n` (`TauCeti.dotProduct_hankelMatrix_mulVec`). So the Hankel matrix of
-size `n` is positive semidefinite (respectively definite) exactly when `L_m (p * p)` is nonnegative
-(positive) for every (nonzero) polynomial `p` of degree less than `n`, and the infinite Hankel
-matrix `(m (i + j))_{i,j ∈ ℕ}` is positive semidefinite exactly when every finite section is, that
-is, exactly when `L_m` is nonnegative on all squares.
+A sequence $`m : \mathbb{N} \to R` defines the _Riesz functional_ $`L_m` on $`R[X]`, the linear
+functional with $`L_m (X^k) = m k` ({name}`TauCeti.rieszFunctional`), and the Hankel quadratic forms
+$`\sum_{i,j<n} m (i + j) \xi_i \xi_j`. The two are tied together by the identity
+$`\xi \cdot (\operatorname{hankelMatrix}(m, n)\, \eta) = L_m(p_{\xi} \cdot p_{\eta})` for the
+polynomials $`p_{\xi} = \sum_{i<n} \xi_i X^i` and $`p_{\eta}` of degree less than $`n`
+({name}`TauCeti.dotProduct_hankelMatrix_mulVec`). So the Hankel matrix of size $`n` is positive
+semidefinite (respectively definite) exactly when $`L_m(p \cdot p)` is nonnegative (positive) for
+every (nonzero) polynomial $`p` of degree less than $`n`, and the infinite Hankel matrix
+$`(m (i + j))_{i,j \in \mathbb{N}}` is positive semidefinite exactly when every finite section is,
+that is, exactly when $`L_m` is nonnegative on all squares.
 
 Over a linearly ordered ring a positive Hankel form satisfies the Cauchy–Schwarz inequality
-`L_m (p * q) ^ 2 ≤ L_m (p * p) * L_m (q * q)`, and consequently the polynomials `p` with
-`L_m (p * p) = 0` form an ideal: they satisfy `L_m (p * q) = 0` for every `q`. These statements
-are the algebraic input of the Hamburger moment problem, whose representing measures are
+$`L_m(p \cdot q)^2 \le L_m(p \cdot p) \cdot L_m(q \cdot q)`, and consequently the polynomials $`p`
+with $`L_m(p \cdot p) = 0` form an ideal: they satisfy $`L_m(p \cdot q) = 0` for every $`q`. These
+statements are the algebraic input of the Hamburger moment problem, whose representing measures are
 recovered from positive semidefinite Hankel matrices.
 
 ## Main results
 
-* `TauCeti.posSemidef_hankelMatrix_iff`, `TauCeti.posDef_hankelMatrix_iff`: positivity of a
-  Hankel section in terms of the Riesz functional.
-* `TauCeti.posSemidef_hankel_iff_forall_posSemidef_hankelMatrix`,
-  `TauCeti.posSemidef_hankel_iff`: the infinite Hankel matrix is positive semidefinite iff all
-  its sections are, iff the Riesz functional is nonnegative on squares.
-* `TauCeti.posSemidef_hankel_of_isSolution`: a solution of a linear recurrence of order `r` whose
-  section of size `r` is positive semidefinite has a positive semidefinite infinite Hankel matrix;
-  `TauCeti.not_posDef_hankelMatrix_of_isSolution`: its section of size `r + 1` is not positive
-  definite.
-* `TauCeti.sq_rieszFunctional_mul_le_of_posSemidef_hankel`: the Cauchy–Schwarz inequality.
-* `TauCeti.rieszFunctional_mul_eq_zero_of_posSemidef_hankel`: the polynomials `p` with
-  `L_m (p * p) = 0` satisfy `L_m (p * q) = 0` for every `q`, so they form an ideal.
+* {forward}`TauCeti.posSemidef_hankelMatrix_iff`, {forward}`TauCeti.posDef_hankelMatrix_iff`:
+  positivity of a Hankel section in terms of the Riesz functional.
+* {forward}`TauCeti.posSemidef_hankel_iff_forall_posSemidef_hankelMatrix`,
+  {forward}`TauCeti.posSemidef_hankel_iff`: the infinite Hankel matrix is positive semidefinite iff
+  all its sections are, iff the Riesz functional is nonnegative on squares.
+* {forward}`TauCeti.posSemidef_hankel_of_isSolution`: a solution of a linear recurrence of order
+  $`r` whose section of size $`r` is positive semidefinite has a positive semidefinite infinite
+  Hankel matrix; {forward}`TauCeti.not_posDef_hankelMatrix_of_isSolution`: its section of size
+  $`r + 1` is not positive definite.
+* {forward}`TauCeti.sq_rieszFunctional_mul_le_of_posSemidef_hankel`: the Cauchy–Schwarz inequality.
+* {forward}`TauCeti.rieszFunctional_mul_eq_zero_of_posSemidef_hankel`: the polynomials $`p` with
+  $`L_m(p \cdot p) = 0` satisfy $`L_m(p \cdot q) = 0` for every $`q`, so they form an ideal.
 
 Both results are also stated for a single positive semidefinite section and polynomials of
 degree less than its size.
 
 ## References
 
-* K. Schmüdgen, *Ten Lectures on the Moment Problem*, arXiv:2008.12698, Theorem 1.12,
+* K. Schmüdgen, _Ten Lectures on the Moment Problem_, arXiv:2008.12698, Theorem 1.12,
   pp. 14–15, and Propositions 9.2 and 9.3, pp. 68–69.
-* R. E. Curto and L. A. Fialkow, *Recursiveness, positivity, and truncated moment problems*,
-  Houston J. Math. 17 (1991), 603–635, Theorem 2.4, for
-  `TauCeti.posSemidef_hankel_of_isSolution` and `TauCeti.not_posDef_hankelMatrix_of_isSolution`.
+* R. E. Curto and L. A. Fialkow, _Recursiveness, positivity, and truncated moment problems_, Houston
+  J. Math. 17 (1991), 603–635, Theorem 2.4, for {forward}`TauCeti.posSemidef_hankel_of_isSolution`
+  and {forward}`TauCeti.not_posDef_hankelMatrix_of_isSolution`.
 -/
 
 public section
@@ -68,8 +72,8 @@ section Form
 
 variable [CommSemiring R]
 
-/-- The Hankel form on the coefficient vectors of two polynomials of degree less than `n` is the
-value `L_m (p * q)` of the Riesz functional. -/
+/-- The Hankel form on the coefficient vectors of two polynomials of degree less than {lean}`n` is
+the value $`L_m(p \cdot q)` of the Riesz functional. -/
 private theorem dotProduct_hankelMatrix_mulVec_degreeLTEquiv (m : ℕ → R) {n : ℕ}
     (p q : degreeLT R n) :
     degreeLTEquiv R n p ⬝ᵥ (hankelMatrix m n *ᵥ degreeLTEquiv R n q) =
@@ -79,7 +83,8 @@ private theorem dotProduct_hankelMatrix_mulVec_degreeLTEquiv (m : ℕ → R) {n 
     congrArg Subtype.val ((degreeLTEquiv R n).symm_apply_apply r).symm
   rw [dotProduct_hankelMatrix_mulVec, ← h, ← h]
 
-/-- The Hankel form `(p, q) ↦ L_m (p * q)` on the polynomials of degree less than `n`. -/
+/-- The Hankel form $`(p, q) \mapsto L_m(p \cdot q)` on the polynomials of degree less than
+{lean}`n`. -/
 private noncomputable def hankelForm (m : ℕ → R) (n : ℕ) :
     LinearMap.BilinForm R (degreeLT R n) :=
   ((LinearMap.mul R R[X]).compr₂ (rieszFunctional m)).domRestrict₁₂ _ _
@@ -97,8 +102,8 @@ section Sections
 
 variable [CommRing R] [PartialOrder R] [StarRing R] [TrivialStar R]
 
-/-- The Hankel section of size `n` is positive semidefinite iff the Riesz functional is
-nonnegative on the squares of the polynomials of degree less than `n`. -/
+/-- The Hankel section of size {lean}`n` is positive semidefinite iff the Riesz functional is
+nonnegative on the squares of the polynomials of degree less than {lean}`n`. -/
 theorem posSemidef_hankelMatrix_iff (m : ℕ → R) (n : ℕ) :
     (hankelMatrix m n).PosSemidef ↔
       ∀ p : R[X], p.degree < n → 0 ≤ rieszFunctional m (p * p) := by
@@ -110,8 +115,8 @@ theorem posSemidef_hankelMatrix_iff (m : ℕ → R) (n : ℕ) :
     rw [star_trivial, dotProduct_hankelMatrix_mulVec_degreeLTEquiv]
     exact h p (mem_degreeLT.mp p.property)
 
-/-- The Hankel section of size `n` is positive definite iff the Riesz functional is positive on
-the squares of the nonzero polynomials of degree less than `n`. -/
+/-- The Hankel section of size {lean}`n` is positive definite iff the Riesz functional is positive
+on the squares of the nonzero polynomials of degree less than {lean}`n`. -/
 theorem posDef_hankelMatrix_iff (m : ℕ → R) (n : ℕ) :
     (hankelMatrix m n).PosDef ↔
       ∀ p : R[X], p ≠ 0 → p.degree < n → 0 < rieszFunctional m (p * p) := by
@@ -134,8 +139,8 @@ end Sections
 
 section Infinite
 
-/-- The infinite Hankel matrix `(m (i + j))_{i,j ∈ ℕ}` is positive semidefinite iff all its
-finite sections `hankelMatrix m n` are. -/
+/-- The infinite Hankel matrix $`(m (i + j))_{i,j \in \mathbb{N}}` is positive semidefinite iff all
+its finite sections {forward_lean}`hankelMatrix m n` are. -/
 theorem posSemidef_hankel_iff_forall_posSemidef_hankelMatrix [Ring R] [PartialOrder R]
     [StarRing R] (m : ℕ → R) :
     (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef ↔ ∀ n, (hankelMatrix m n).PosSemidef :=
@@ -146,8 +151,8 @@ theorem posSemidef_hankel_iff_forall_posSemidef_hankelMatrix [Ring R] [PartialOr
 
 variable [CommRing R] [PartialOrder R] [StarRing R] [TrivialStar R]
 
-/-- The infinite Hankel matrix `(m (i + j))_{i,j ∈ ℕ}` is positive semidefinite iff the Riesz
-functional `L_m` is nonnegative on every square `p * p`. -/
+/-- The infinite Hankel matrix $`(m (i + j))_{i,j \in \mathbb{N}}` is positive semidefinite iff the
+Riesz functional $`L_m` is nonnegative on every square $`p \cdot p`. -/
 theorem posSemidef_hankel_iff (m : ℕ → R) :
     (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef ↔
       ∀ p : R[X], 0 ≤ rieszFunctional m (p * p) := by
@@ -161,9 +166,9 @@ section Recurrence
 
 variable [CommRing R] [PartialOrder R] [StarRing R] [TrivialStar R]
 
-/-- **Positive semidefinite recursively generated sequences.** If `m` solves a linear recurrence
-`E` of order `r` and the Hankel section of size `r` is positive semidefinite, then the infinite
-Hankel matrix `(m (i + j))_{i,j ∈ ℕ}` is positive semidefinite. -/
+/-- *Positive semidefinite recursively generated sequences.* If {lean}`m` solves a linear recurrence
+{lean}`E` of order $`r` and the Hankel section of size $`r` is positive semidefinite, then the
+infinite Hankel matrix $`(m (i + j))_{i,j \in \mathbb{N}}` is positive semidefinite. -/
 theorem posSemidef_hankel_of_isSolution {E : LinearRecurrence R} {m : ℕ → R}
     (hE : E.IsSolution m) (hm : (hankelMatrix m E.order).PosSemidef) :
     (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef := by
@@ -180,8 +185,8 @@ theorem posSemidef_hankel_of_isSolution {E : LinearRecurrence R} {m : ℕ → R}
   exact (posSemidef_hankelMatrix_iff m _).mp hm r
     ((degree_modByMonic_lt p E.charPoly_monic).trans_eq E.charPoly_degree_eq_order)
 
-/-- If `m` solves a linear recurrence `E` of order `r`, the Hankel section of size `r + 1` is not
-positive definite. -/
+/-- If {lean}`m` solves a linear recurrence {lean}`E` of order $`r`, the Hankel section of size
+$`r + 1` is not positive definite. -/
 theorem not_posDef_hankelMatrix_of_isSolution [Nontrivial R] {E : LinearRecurrence R}
     {m : ℕ → R} (hE : E.IsSolution m) : ¬ (hankelMatrix m (E.order + 1)).PosDef := by
   -- The coefficient vector of the characteristic polynomial of `E` is isotropic.
@@ -199,8 +204,9 @@ section CauchySchwarz
 
 variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [StarRing R] [TrivialStar R]
 
-/-- The **Cauchy–Schwarz inequality** for a positive semidefinite Hankel section: for polynomials
-`p` and `q` of degree less than `n`, `L_m (p * q) ^ 2 ≤ L_m (p * p) * L_m (q * q)`. -/
+/-- The *Cauchy–Schwarz inequality* for a positive semidefinite Hankel section: for polynomials
+{lean}`p` and {lean}`q` of degree less than {lean}`n`,
+$`L_m(p \cdot q)^2 \le L_m(p \cdot p) \cdot L_m(q \cdot q)`. -/
 theorem sq_rieszFunctional_mul_le_of_posSemidef_hankelMatrix {m : ℕ → R} {n : ℕ}
     (hm : (hankelMatrix m n).PosSemidef) {p q : R[X]} (hp : p.degree < n) (hq : q.degree < n) :
     rieszFunctional m (p * q) ^ 2 ≤ rieszFunctional m (p * p) * rieszFunctional m (q * q) := by
@@ -208,9 +214,9 @@ theorem sq_rieszFunctional_mul_le_of_posSemidef_hankelMatrix {m : ℕ → R} {n 
     (hankelForm_self_nonneg hm) (isSymm_hankelForm m n) ⟨p, mem_degreeLT.mpr hp⟩
     ⟨q, mem_degreeLT.mpr hq⟩
 
-/-- **Isotropic vectors of a positive semidefinite Hankel section lie in its radical:** if the
-section of size `n` is positive semidefinite, `p` and `q` have degree less than `n` and
-`L_m (p * p) = 0`, then `L_m (p * q) = 0`. -/
+/-- *Isotropic vectors of a positive semidefinite Hankel section lie in its radical:* if the section
+of size {lean}`n` is positive semidefinite, {lean}`p` and {lean}`q` have degree less than {lean}`n`
+and $`L_m(p \cdot p) = 0`, then $`L_m(p \cdot q) = 0`. -/
 theorem rieszFunctional_mul_eq_zero_of_posSemidef_hankelMatrix {m : ℕ → R} {n : ℕ}
     (hm : (hankelMatrix m n).PosSemidef) {p q : R[X]} (hp : p.degree < n) (hq : q.degree < n)
     (hpp : rieszFunctional m (p * p) = 0) : rieszFunctional m (p * q) = 0 := by
@@ -219,8 +225,9 @@ theorem rieszFunctional_mul_eq_zero_of_posSemidef_hankelMatrix {m : ℕ → R} {
   simpa only [hankelForm_apply, LinearMap.zero_apply] using
     LinearMap.congr_fun (LinearMap.mem_ker.mp h) ⟨q, mem_degreeLT.mpr hq⟩
 
-/-- The **Cauchy–Schwarz inequality** for a positive semidefinite infinite Hankel matrix:
-`L_m (p * q) ^ 2 ≤ L_m (p * p) * L_m (q * q)` for all polynomials `p` and `q`. -/
+/-- The *Cauchy–Schwarz inequality* for a positive semidefinite infinite Hankel matrix:
+$`L_m(p \cdot q)^2 \le L_m(p \cdot p) \cdot L_m(q \cdot q)` for all polynomials {lean}`p` and
+{lean}`q`. -/
 theorem sq_rieszFunctional_mul_le_of_posSemidef_hankel {m : ℕ → R}
     (hm : (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef) (p q : R[X]) :
     rieszFunctional m (p * q) ^ 2 ≤ rieszFunctional m (p * p) * rieszFunctional m (q * q) :=
@@ -230,9 +237,9 @@ theorem sq_rieszFunctional_mul_le_of_posSemidef_hankel {m : ℕ → R}
     (degree_le_natDegree.trans_lt (Nat.cast_lt.mpr (by omega)))
     (degree_le_natDegree.trans_lt (Nat.cast_lt.mpr (by omega)))
 
-/-- **The kernel of a positive Hankel form is an ideal:** if the infinite Hankel matrix of `m` is
-positive semidefinite and `L_m (p * p) = 0`, then `L_m (p * q) = 0` for every polynomial `q`, so
-the polynomials `p` with `L_m (p * p) = 0` form an ideal. -/
+/-- *The kernel of a positive Hankel form is an ideal:* if the infinite Hankel matrix of {lean}`m`
+is positive semidefinite and $`L_m(p \cdot p) = 0`, then $`L_m(p \cdot q) = 0` for every polynomial
+{lean}`q`, so the polynomials {lean}`p` with $`L_m(p \cdot p) = 0` form an ideal. -/
 theorem rieszFunctional_mul_eq_zero_of_posSemidef_hankel {m : ℕ → R}
     (hm : (Matrix.of fun i j : ℕ => m (i + j)).PosSemidef) {p : R[X]}
     (hpp : rieszFunctional m (p * p) = 0) (q : R[X]) : rieszFunctional m (p * q) = 0 :=

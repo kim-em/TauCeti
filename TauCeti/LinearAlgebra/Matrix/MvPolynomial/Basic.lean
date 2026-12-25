@@ -13,72 +13,80 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.Algebra.MvPolynomial.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of matrices of multivariate polynomials
 
-Let `A` be a square matrix with entries in `MvPolynomial σ R` whose `l`-th column has partial
-degree at most `e l` in the variable `Xᵢ`. Every term of the Leibniz expansion of `det A` is, up
-to sign, a product containing exactly one entry from each column, so `det A` has partial degree
-at most `∑ l, e l` in `Xᵢ`.
+Let $`A` be a square matrix with entries in the polynomial ring $`R[X_s : s \in \sigma]`
+({name}`MvPolynomial`) whose $`l`-th column has partial degree at most $`e(l)` in the variable
+$`X_i`. Every term of the Leibniz expansion of $`\det A` is, up to sign, a product containing
+exactly one entry from each column, so $`\det A` has partial degree at most $`\sum_l e(l)` in
+$`X_i`.
 
-The minors of a matrix `Z`, and of its powers, are polynomials in the entries of `Z`: they are
-the values at `Z` of the corresponding minors of the generic matrix `Matrix.mvPolynomialX`.
+The minors of a matrix $`Z`, and of its powers, are polynomials in the entries of $`Z`: they are
+the values at $`Z` of the corresponding minors of the generic matrix {name}`Matrix.mvPolynomialX`.
 
-The generic determinant of an `n × n` matrix is homogeneous of degree `n`: every term of its
-Leibniz expansion is, up to sign, a product of `n` variables. Over a nontrivial ring it is nonzero,
-so its total degree is exactly `n`, and so is that of `det - 1` for `n ≠ 0`, which is therefore
-nonzero.
+The generic determinant of an $`n \times n` matrix is homogeneous of degree $`n`: every term of its
+Leibniz expansion is, up to sign, a product of $`n` variables. Over a nontrivial ring it is nonzero,
+so its total degree is exactly $`n`, and so is that of $`\det - 1` for $`n \ne 0`, which is
+therefore nonzero.
 
 The generic determinant is a non-zero-divisor over every commutative ring.
 Translating the generic matrix by the identity and embedding into power series
 reduces this to its constant coefficient being one.
 
-Order the variables `X (i, j)` of the generic matrix row by row, by renaming them along `toLex`
-to the lexicographically ordered pairs `m ×ₗ n`, and use the lexicographic monomial order
-`MonomialOrder.lex`, for which `X (0, 0)` is the largest variable, followed by `X (0, 1)`. Every
-minor on sorted rows `r` and sorted columns `c` then has its main diagonal `∏ i, X (r i, c i)` as
-leading term, with coefficient one: in the Leibniz expansion, a permutation other than the
-identity first differs from the diagonal at some row `r j₀`, where it uses a column to the right
-of `c j₀`, so the diagonal exponent is lexicographically larger. Thus this order is a diagonal
-term order on the generic matrix. Leading terms of minors are the input to Gröbner and SAGBI
-bases of determinantal and flag-minor algebras. For finite index types such as `Fin p` and
-`Fin q`, the hypothesis `WellFoundedGT (m ×ₗ n)` is found by instance search.
+Order the variables $`X(i, j)` of the generic matrix row by row, by renaming them along
+{name}`toLex` to the lexicographically ordered pairs {forward_lean}`m ×ₗ n`, and use the
+lexicographic monomial order {name}`MonomialOrder.lex`, for which $`X(0, 0)` is the largest
+variable, followed by $`X(0, 1)`. Every minor on sorted rows $`r` and sorted columns $`c` then has
+its main diagonal $`\prod_i X(r(i), c(i))` as leading term, with coefficient one: in the Leibniz
+expansion, a permutation other than the identity first differs from the diagonal at some row
+$`r j_0`, where it uses a column to the right of $`c j_0`, so the diagonal exponent is
+lexicographically larger. Thus this order is a diagonal term order on the generic matrix. Leading
+terms of minors are the input to Gröbner and SAGBI bases of determinantal and flag-minor algebras.
+For finite index types such as {forward_lean}`Fin p` and {forward_lean}`Fin q`, the hypothesis
+{name}`WellFoundedGT` on {forward_lean}`m ×ₗ n` is found by instance search.
 
 ## Main results
 
-* `Matrix.degreeOf_det_le_sum`: the partial degree of a determinant is bounded by
+* {forward}`Matrix.degreeOf_det_le_sum`: the partial degree of a determinant is bounded by
   the sum of the column-wise partial-degree bounds.
-* `Matrix.isHomogeneous_det`: the determinant of a matrix with entries homogeneous of degree `k`
-  is homogeneous of degree `Fintype.card n * k`.
-* `Matrix.isHomogeneous_det_mvPolynomialX`, `Matrix.totalDegree_det_mvPolynomialX` and
-  `Matrix.totalDegree_det_mvPolynomialX_sub_one`: the generic determinant is homogeneous of
-  degree `Fintype.card n`, and over a nontrivial ring both it and, for `n` nonempty, `det - 1`
-  have total degree `Fintype.card n`.
-* `Matrix.det_mvPolynomialX_sub_one_ne_zero`: over a nontrivial ring, `det - 1` of the generic
-  matrix is nonzero for `n` nonempty.
-* `Matrix.aeval_det_submatrix_mvPolynomialX` and `Matrix.aeval_det_submatrix_pow_mvPolynomialX`:
-  the minors of a matrix `Z`, and of `Z ^ j`, are evaluations of minors of the generic matrix.
-* `Matrix.eval_mvPolynomialX_pow_apply`: the entries of `Z ^ k` are evaluations of the entries
-  of the `k`-th power of the generic matrix.
-* `Matrix.det_mvPolynomialX_mem_nonZeroDivisors`: the generic determinant is regular.
-* `Matrix.map_rename_sigmaMk_submatrix_mvPolynomialX`: renaming a submatrix of `mvPolynomialX`
-  into the `τ`-th place of a multi-place polynomial ring yields the matrix of entries
-  `X ⟨τ, r i, c j⟩`.
-* `AlgHom.map_det_map_C_mul`: applying an `R`-algebra homomorphism `φ : MvPolynomial σ R →ₐ[R] S`
-  to `det (ξ.map C * Y)` yields `det (ξ.map (algebraMap R S) * Y.map φ)`.
-* `Matrix.det_submatrix_mvPolynomialX_eq_sum_monomial`: the monomial expansion of a generic minor.
-  For the full determinant, each support exponent comes from a column permutation, so the support
-  has at most factorial size.
-* `Matrix.degree_rename_toLex_det_submatrix_mvPolynomialX`,
-  `Matrix.monic_rename_toLex_det_submatrix_mvPolynomialX` and
-  `Matrix.leadingTerm_rename_toLex_det_submatrix_mvPolynomialX`: for the row-major
+* {forward}`Matrix.isHomogeneous_det`: the determinant of a matrix with entries homogeneous of
+  degree $`k` is homogeneous of degree $`\operatorname{card}(n) \cdot k`.
+* {forward}`Matrix.isHomogeneous_det_mvPolynomialX`, {forward}`Matrix.totalDegree_det_mvPolynomialX`
+  and {forward}`Matrix.totalDegree_det_mvPolynomialX_sub_one`: the generic determinant is
+  homogeneous of degree $`\operatorname{card}(n)`, and over a nontrivial ring both it and, for $`n`
+  nonempty, $`\det - 1` have total degree $`\operatorname{card}(n)`.
+* {forward}`Matrix.det_mvPolynomialX_sub_one_ne_zero`: over a nontrivial ring, $`\det - 1` of the
+  generic matrix is nonzero for $`n` nonempty.
+* {forward}`Matrix.aeval_det_submatrix_mvPolynomialX` and
+  {forward}`Matrix.aeval_det_submatrix_pow_mvPolynomialX`: the minors of a matrix $`Z`, and of
+  $`Z^j`, are evaluations of minors of the generic matrix.
+* {forward}`Matrix.eval_mvPolynomialX_pow_apply`: the entries of $`Z^k` are evaluations of the
+  entries of the $`k`-th power of the generic matrix.
+* {forward}`Matrix.det_mvPolynomialX_mem_nonZeroDivisors`: the generic determinant is regular.
+* {forward}`Matrix.map_rename_sigmaMk_submatrix_mvPolynomialX`: renaming a submatrix of
+  {forward_lean (ns := Matrix)}`mvPolynomialX` into the $`\tau`-th place of a multi-place polynomial
+  ring yields the matrix of entries $`X \langle\tau, r i, c j\rangle`.
+* {forward}`AlgHom.map_det_map_C_mul`: applying an $`R`-algebra homomorphism
+  $`\varphi \colon R[X_s : s \in \sigma] \to S` to the determinant of $`\xi` with
+  {name}`MvPolynomial.C` applied entrywise, times $`Y` yields $`\det(\xi \cdot \varphi(Y))`, with
+  {name}`algebraMap` applied to $`\xi` and $`\varphi` to $`Y` entrywise.
+* {forward}`Matrix.det_submatrix_mvPolynomialX_eq_sum_monomial`: the monomial expansion of a generic
+  minor. For the full determinant, each support exponent comes from a column permutation, so the
+  support has at most factorial size.
+* {forward}`Matrix.degree_rename_toLex_det_submatrix_mvPolynomialX`,
+  {forward}`Matrix.monic_rename_toLex_det_submatrix_mvPolynomialX` and
+  {forward}`Matrix.leadingTerm_rename_toLex_det_submatrix_mvPolynomialX`: for the row-major
   lexicographic order, a minor of the generic matrix on sorted rows and columns is monic with
   leading term the product of its diagonal entries.
 
 ## References
 
-* E. Miller, B. Sturmfels, *Combinatorial Commutative Algebra*, Graduate Texts in Mathematics
+* E. Miller, B. Sturmfels, _Combinatorial Commutative Algebra_, Graduate Texts in Mathematics
   227, Springer, 2005, Chapter 14 (diagonal term orders and leading terms of minors).
 -/
 
@@ -92,8 +100,8 @@ section Degree
 
 variable {R σ n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 
-/-- If the `l`-th column of a matrix `A` of multivariate polynomials has partial degree at most
-`e l` in `Xᵢ`, then `det A` has partial degree at most `∑ l, e l` in `Xᵢ`. -/
+/-- If the $`l`-th column of a matrix {lean}`A` of multivariate polynomials has partial degree at
+most $`e(l)` in $`X_i`, then {lean}`det A` has partial degree at most {lean}`∑ l, e l` in $`X_i`. -/
 theorem degreeOf_det_le_sum (A : Matrix n n (MvPolynomial σ R)) (i : σ) (e : n → ℕ)
     (hA : ∀ k l, (A k l).degreeOf i ≤ e l) :
     A.det.degreeOf i ≤ ∑ l, e l := by
@@ -108,8 +116,8 @@ theorem degreeOf_det_le_sum (A : Matrix n n (MvPolynomial σ R)) (i : σ) (e : n
     _ ≤ ∑ l, (A (p l) l).degreeOf i := degreeOf_prod_le i univ _
     _ ≤ ∑ l, e l := Finset.sum_le_sum fun l _ ↦ hA (p l) l
 
-/-- The determinant of a matrix with entries homogeneous of degree `k` is homogeneous of
-degree `Fintype.card n * k`. -/
+/-- The determinant of a matrix with entries homogeneous of degree {lean}`k` is homogeneous of
+degree {lean}`Fintype.card n * k`. -/
 theorem isHomogeneous_det {k : ℕ} (M : Matrix n n (MvPolynomial σ R))
     (hM : ∀ i j, (M i j).IsHomogeneous k) :
     M.det.IsHomogeneous (Fintype.card n * k) := by
@@ -120,26 +128,27 @@ theorem isHomogeneous_det {k : ℕ} (M : Matrix n n (MvPolynomial σ R))
     (fun i _ ↦ hM (s i) i)
   simpa using hp.C_mul ((Equiv.Perm.sign s : ℤ) : R)
 
-/-- The generic determinant of an `n × n` matrix is homogeneous of degree `Fintype.card n`. -/
+/-- The generic determinant of an $`n \times n` matrix is homogeneous of degree
+{lean}`Fintype.card n`. -/
 theorem isHomogeneous_det_mvPolynomialX :
     (mvPolynomialX n n R).det.IsHomogeneous (Fintype.card n) := by
   simpa using isHomogeneous_det (mvPolynomialX n n R) (k := 1) fun i j ↦ isHomogeneous_X R (i, j)
 
-/-- Over a nontrivial ring, the generic determinant of an `n × n` matrix has total degree
-`Fintype.card n`. -/
+/-- Over a nontrivial ring, the generic determinant of an $`n \times n` matrix has total degree
+{lean}`Fintype.card n`. -/
 theorem totalDegree_det_mvPolynomialX [Nontrivial R] :
     (mvPolynomialX n n R).det.totalDegree = Fintype.card n :=
   isHomogeneous_det_mvPolynomialX.totalDegree (det_mvPolynomialX_ne_zero (m := n) (R := R))
 
-/-- Over a nontrivial ring, for a nonempty index type `n`, the polynomial `det - 1` of the generic
-`n × n` matrix has total degree `Fintype.card n`. -/
+/-- Over a nontrivial ring, for a nonempty index type {lean}`n`, the polynomial $`\det - 1` of the
+generic $`n \times n` matrix has total degree {lean}`Fintype.card n`. -/
 theorem totalDegree_det_mvPolynomialX_sub_one [Nontrivial R] (hn : Fintype.card n ≠ 0) :
     ((mvPolynomialX n n R).det - 1).totalDegree = Fintype.card n := by
   rw [sub_eq_add_neg, ← C_1, ← map_neg C, totalDegree_add_eq_left_of_totalDegree_lt
     (by rw [totalDegree_C, totalDegree_det_mvPolynomialX]; omega), totalDegree_det_mvPolynomialX]
 
-/-- Over a nontrivial ring, for a nonempty index type `n`, the polynomial `det - 1` of the generic
-`n × n` matrix is nonzero. -/
+/-- Over a nontrivial ring, for a nonempty index type {lean}`n`, the polynomial $`\det - 1` of the
+generic $`n \times n` matrix is nonzero. -/
 theorem det_mvPolynomialX_sub_one_ne_zero [Nontrivial R] (hn : Fintype.card n ≠ 0) :
     (mvPolynomialX n n R).det - 1 ≠ 0 := fun h ↦
   hn <| by rw [← totalDegree_det_mvPolynomialX_sub_one (R := R) hn, h, totalDegree_zero]
@@ -176,8 +185,8 @@ section Minors
 
 variable {R S m n l : Type*} [CommRing R] [CommRing S] [Algebra R S] [Fintype l] [DecidableEq l]
 
-/-- The minors of a matrix `Z` are the values at the entries of `Z` of the corresponding minors
-of the generic matrix `Matrix.mvPolynomialX`. -/
+/-- The minors of a matrix {lean}`Z` are the values at the entries of {lean}`Z` of the corresponding
+minors of the generic matrix {name}`Matrix.mvPolynomialX`. -/
 theorem aeval_det_submatrix_mvPolynomialX (Z : Matrix m n S) (r : l → m) (c : l → n) :
     aeval (Function.uncurry Z) ((mvPolynomialX m n R).submatrix r c).det =
       (Z.submatrix r c).det := by
@@ -187,8 +196,9 @@ theorem aeval_det_submatrix_mvPolynomialX (Z : Matrix m n S) (r : l → m) (c : 
   rw [map_apply, mvPolynomialX_apply, aeval_X]
   exact Function.uncurry_apply_pair (f := Z) i j
 
-/-- The minors of the `j`-th power of a matrix `Z` are the values at the entries of `Z` of the
-corresponding minors of the `j`-th power of the generic matrix `Matrix.mvPolynomialX`. -/
+/-- The minors of the {lean}`j`-th power of a matrix {lean}`Z` are the values at the entries of
+{lean}`Z` of the corresponding minors of the {lean}`j`-th power of the generic matrix
+{name}`Matrix.mvPolynomialX`. -/
 theorem aeval_det_submatrix_pow_mvPolynomialX [Fintype n] [DecidableEq n] (Z : Matrix n n S)
     (j : ℕ) (r c : l → n) :
     aeval (Function.uncurry Z) ((mvPolynomialX n n R ^ j).submatrix r c).det =
@@ -200,8 +210,8 @@ theorem aeval_det_submatrix_pow_mvPolynomialX [Fintype n] [DecidableEq n] (Z : M
 
 end Minors
 
-/-- Evaluating the entries of a power of the generic matrix `Matrix.mvPolynomialX n n R` at a
-matrix `Z` gives the entries of the same power of `Z`. -/
+/-- Evaluating the entries of a power of the generic matrix {lean}`Matrix.mvPolynomialX n n R` at a
+matrix {lean}`Z` gives the entries of the same power of {lean}`Z`. -/
 @[simp]
 theorem eval_mvPolynomialX_pow_apply {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
     (Z : Matrix n n R) (k : ℕ) (a b : n) :
@@ -254,7 +264,8 @@ open MonomialOrder
 variable {R m n ι : Type*} [CommRing R] [LinearOrder ι] [Fintype ι]
 
 /-- The Leibniz expansion of a minor of the generic matrix, with its variables indexed by the
-lexicographically ordered pairs: the term of `σ` is the monomial `∏ i, X (r i, c (σ i))`. -/
+lexicographically ordered pairs: the term of $`\sigma` is the monomial
+$`\prod_i X(r(i), c(\sigma(i)))`. -/
 private theorem rename_toLex_det_submatrix_mvPolynomialX (r : ι → m) (c : ι → n) :
     rename toLex ((mvPolynomialX m n R).submatrix r c).det =
       ∑ σ : Equiv.Perm ι, ((Equiv.Perm.sign σ : ℤ) •
@@ -265,8 +276,9 @@ private theorem rename_toLex_det_submatrix_mvPolynomialX (r : ι → m) (c : ι 
 
 variable [LinearOrder m] [LinearOrder n]
 
-/-- For sorted rows `r` and columns `c`, the exponent of the main diagonal is lexicographically
-larger than the exponent of the term of any other permutation in the Leibniz expansion. -/
+/-- For sorted rows {lean}`r` and columns {lean}`c`, the exponent of the main diagonal is
+lexicographically larger than the exponent of the term of any other permutation in the Leibniz
+expansion. -/
 private theorem toLex_sum_single_lt {r : ι → m} {c : ι → n} (hr : StrictMono r)
     (hc : StrictMono c) {σ : Equiv.Perm ι} (hσ : σ ≠ 1) :
     toLex (∑ i, Finsupp.single (toLex (r i, c (σ i))) 1) <
@@ -344,9 +356,9 @@ private theorem le_of_mem_support_rename_toLex_det_submatrix_mvPolynomialX {r : 
   · simp
   · exact (toLex_sum_single_lt hr hc hσ₁).le
 
-/-- For the lexicographic order on the variables `X (i, j)` ordered row by row, a minor of the
-generic matrix on sorted rows `r` and sorted columns `c` has the main diagonal
-`∏ i, X (r i, c i)` as its leading monomial. -/
+/-- For the lexicographic order on the variables $`X(i, j)` ordered row by row, a minor of the
+generic matrix on sorted rows {lean}`r` and sorted columns {lean}`c` has the main diagonal
+$`\prod_i X(r(i), c(i))` as its leading monomial. -/
 @[simp]
 theorem degree_rename_toLex_det_submatrix_mvPolynomialX [Nontrivial R] {r : ι → m}
     {c : ι → n} (hr : StrictMono r) (hc : StrictMono c) :
@@ -358,7 +370,7 @@ theorem degree_rename_toLex_det_submatrix_mvPolynomialX [Nontrivial R] {r : ι �
       rw [mem_support_iff, coeff_rename_toLex_det_submatrix_mvPolynomialX hr hc]
       exact one_ne_zero)
 
-/-- For the lexicographic order on the variables `X (i, j)` ordered row by row, a minor of the
+/-- For the lexicographic order on the variables $`X(i, j)` ordered row by row, a minor of the
 generic matrix on sorted rows and sorted columns is monic. -/
 @[simp]
 theorem monic_rename_toLex_det_submatrix_mvPolynomialX {r : ι → m} {c : ι → n}
@@ -368,9 +380,9 @@ theorem monic_rename_toLex_det_submatrix_mvPolynomialX {r : ι → m} {c : ι �
   rw [Monic, leadingCoeff, degree_rename_toLex_det_submatrix_mvPolynomialX hr hc,
     coeff_rename_toLex_det_submatrix_mvPolynomialX hr hc]
 
-/-- For the lexicographic order on the variables `X (i, j)` ordered row by row, the leading term
-of a minor of the generic matrix on sorted rows `r` and sorted columns `c` is the product
-`∏ i, X (r i, c i)` of its diagonal entries. -/
+/-- For the lexicographic order on the variables $`X(i, j)` ordered row by row, the leading term of
+a minor of the generic matrix on sorted rows {lean}`r` and sorted columns {lean}`c` is the product
+$`\prod_i X(r(i), c(i))` of its diagonal entries. -/
 @[simp]
 theorem leadingTerm_rename_toLex_det_submatrix_mvPolynomialX {r : ι → m} {c : ι → n}
     (hr : StrictMono r) (hc : StrictMono c) :
@@ -383,8 +395,9 @@ theorem leadingTerm_rename_toLex_det_submatrix_mvPolynomialX {r : ι → m} {c :
 
 end LeadingTerm
 
-/-- Renaming a submatrix of the generic matrix `mvPolynomialX (m τ) (n τ) R` into the `τ`-th place
-of a multi-place polynomial ring gives the matrix with entries `X ⟨τ, r i, c j⟩`. -/
+/-- Renaming a submatrix of the generic matrix {lean}`mvPolynomialX (m τ) (n τ) R` into the
+{lean}`τ`-th place of a multi-place polynomial ring gives the matrix with entries
+$`X \langle\tau, r i, c j\rangle`. -/
 @[simp]
 theorem map_rename_sigmaMk_submatrix_mvPolynomialX {R Φ : Type*} [CommSemiring R]
     {m n : Φ → Type*} {k l : Type*} {τ : Φ} (r : l → m τ) (c : k → n τ) :
@@ -396,8 +409,9 @@ theorem map_rename_sigmaMk_submatrix_mvPolynomialX {R Φ : Type*} [CommSemiring 
 
 end Matrix
 
-/-- Applying an `R`-algebra homomorphism `φ : MvPolynomial σ R →ₐ[R] S` to the determinant of
-`ξ.map C * Y` yields the determinant of `ξ.map (algebraMap R S) * Y.map φ`. -/
+/-- Applying an {lean}`R`-algebra homomorphism {lean}`φ : MvPolynomial σ R →ₐ[R] S` to the
+determinant of {lean}`ξ.map MvPolynomial.C * Y` yields the determinant of
+{lean}`ξ.map (algebraMap R S) * Y.map φ`. -/
 @[simp]
 theorem AlgHom.map_det_map_C_mul {R S σ : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {m p : Type*} [Fintype m] [Fintype p] [DecidableEq p]

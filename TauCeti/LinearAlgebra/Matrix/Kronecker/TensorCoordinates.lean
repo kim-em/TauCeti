@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
 import Mathlib.LinearAlgebra.StdBasis
 
+set_option doc.verso true
+
 /-!
 # Pure tensors in Kronecker coordinates
 

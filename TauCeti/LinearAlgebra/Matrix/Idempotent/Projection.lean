@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Matrices of projections onto subspaces
 

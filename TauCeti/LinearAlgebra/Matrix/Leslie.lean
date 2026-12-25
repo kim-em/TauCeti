@@ -8,38 +8,45 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leslie matrices and their characteristic polynomial
 
-The **Leslie matrix** `leslie n f s` of size `n` is the projection matrix of an age-structured
-population with `n` age classes `0, ..., n - 1`: age class `j` has fertility `f j` and survival
-probability `s j`. Its first row is `f 0, ..., f (n - 1)`, its entry at `(j + 1, j)` is `s j`, and
-all other entries are `0`. Only `f j` for `j < n` and `s j` for `j + 1 < n` enter the matrix.
+The *Leslie matrix* $`\operatorname{leslie}(n, f, s)` of size $`n` is the projection matrix of an
+age-structured population with $`n` age classes $`0, \ldots, n - 1`: age class $`j` has fertility
+$`f(j)` and survival probability $`s(j)`. Its first row is $`f(0), \ldots, f(n - 1)`, its entry at
+$`(j + 1, j)` is $`s(j)`, and all other entries are $`0`. Only $`f(j)` for $`j < n` and $`s(j)` for
+$`j + 1 < n` enter the matrix.
 
-The **survivorship** `survivorship s a = s 0 * ... * s (a - 1)` is the probability to survive to
-age class `a`, with `survivorship s 0 = 1`. The **net maternity** `leslieMaternity n f s` of the
-Leslie matrix is `f (a - 1) * survivorship s (a - 1)` at the ages `1 ≤ a ≤ n` and `0` at all
+The *survivorship* $`\operatorname{survivorship}(s, a) = s(0) \cdots s(a - 1)` is the probability to
+survive to age class $`a`, with {forward_lean (ns := TauCeti)}`survivorship s 0 = 1`. The *net
+maternity* $`\operatorname{leslieMaternity}(n, f, s)` of the Leslie matrix is
+$`f(a - 1) \cdot \operatorname{survivorship}(s, a - 1)` at the ages $`1 \le a \le n` and $`0` at all
 other ages.
 
-The characteristic polynomial of `leslie n f s` is
-`X ^ n - ∑_{a < n} f a * survivorship s a * X ^ (n - 1 - a)`, for all fertilities and survival
-probabilities in a commutative ring (`TauCeti.charpoly_leslie`). By `TauCeti.leslieMaternity_succ`,
-the coefficient `f a * survivorship s a` is the net maternity at the age `a + 1`
-(`TauCeti.charpoly_leslie_eq_sub_sum_leslieMaternity`).
+The characteristic polynomial of $`\operatorname{leslie}(n, f, s)` is
+$`X^n - \sum_{a < n} f(a) \cdot \operatorname{survivorship}(s, a) \cdot X^{n - 1 - a}`, for all
+fertilities and survival probabilities in a commutative ring ({forward}`TauCeti.charpoly_leslie`).
+By {forward}`TauCeti.leslieMaternity_succ`, the coefficient
+$`f(a) \cdot \operatorname{survivorship}(s, a)` is the net maternity at the age $`a + 1`
+({forward}`TauCeti.charpoly_leslie_eq_sub_sum_leslieMaternity`).
 
 ## Main definitions
 
-* `TauCeti.leslie n f s`: the Leslie matrix of size `n`.
-* `TauCeti.survivorship s a`: the survivorship to age `a`.
-* `TauCeti.leslieMaternity n f s`: the net maternity of the Leslie matrix.
+* {forward}`TauCeti.leslie` applied to $`n`, $`f`, $`s`: the Leslie matrix of size $`n`.
+* {forward}`TauCeti.survivorship` applied to $`s`, $`a`: the survivorship to age $`a`.
+* {forward}`TauCeti.leslieMaternity` applied to $`n`, $`f`, $`s`: the net maternity of the Leslie
+  matrix.
 
 ## Main statements
 
-* `TauCeti.charpoly_leslie_succ`: the recurrence
-  `charpoly (leslie (n + 1) f s) = X * charpoly (leslie n f s) - C (f n * survivorship s n)`.
-* `TauCeti.charpoly_leslie`: the characteristic polynomial of a Leslie matrix.
-* `TauCeti.charpoly_leslie_eq_sub_sum_leslieMaternity`: the same polynomial with the net
+* {forward}`TauCeti.charpoly_leslie_succ`: the recurrence
+  $`\operatorname{charpoly}(\operatorname{leslie}(n + 1, f, s)) = X \cdot \operatorname{charpoly}(\operatorname{leslie}(n, f, s)) - C(f(n) \cdot \operatorname{survivorship}(s, n))`.
+* {forward}`TauCeti.charpoly_leslie`: the characteristic polynomial of a Leslie matrix.
+* {forward}`TauCeti.charpoly_leslie_eq_sub_sum_leslieMaternity`: the same polynomial with the net
   maternity as coefficients.
 
 ## References
@@ -59,8 +66,9 @@ variable {R : Type*}
 
 section Defs
 
-/-- The **Leslie matrix** of size `n` with fertilities `f` and survival probabilities `s`: the
-entry at `(0, j)` is `f j`, the entry at `(j + 1, j)` is `s j`, and all other entries are `0`. -/
+/-- The *Leslie matrix* of size {lean}`n` with fertilities {lean}`f` and survival probabilities
+{lean}`s`: the entry at $`(0, j)` is $`f(j)`, the entry at $`(j + 1, j)` is $`s(j)`, and all other
+entries are $`0`. -/
 def leslie [AddZeroClass R] (n : ℕ) (f s : ℕ → R) : Matrix (Fin n) (Fin n) R :=
   Matrix.of fun i j =>
     (if (i : ℕ) = 0 then f j else 0) + (if (i : ℕ) = (j : ℕ) + 1 then s j else 0)
@@ -80,43 +88,45 @@ theorem submatrix_leslie_castSucc [AddZeroClass R] (n : ℕ) (f s : ℕ → R) :
   ext i j
   simp
 
-/-- The **survivorship** to age `a`: the product `s 0 * s 1 * ... * s (a - 1)`. -/
+/-- The *survivorship* to age {lean}`a`: the product $`s(0) \cdot s(1) \cdots s(a - 1)`. -/
 def survivorship [CommMonoid R] (s : ℕ → R) (a : ℕ) : R :=
   ∏ m ∈ range a, s m
 
-/-- The survivorship to age `a` is the product of the survival probabilities `s m` for `m < a`. -/
+/-- The survivorship to age {lean}`a` is the product of the survival probabilities $`s(m)` for
+$`m < a`. -/
 theorem survivorship_def [CommMonoid R] (s : ℕ → R) (a : ℕ) :
     survivorship s a = ∏ m ∈ range a, s m :=
   (rfl)
 
-/-- The survivorship to age `0` is `1`. -/
+/-- The survivorship to age $`0` is $`1`. -/
 @[simp]
 theorem survivorship_zero [CommMonoid R] (s : ℕ → R) : survivorship s 0 = 1 :=
   prod_range_zero s
 
-/-- The survivorship to age `a + 1` is the survivorship to age `a` times `s a`. -/
+/-- The survivorship to age $`a + 1` is the survivorship to age {lean}`a` times {lean}`s a`. -/
 theorem survivorship_succ [CommMonoid R] (s : ℕ → R) (a : ℕ) :
     survivorship s (a + 1) = survivorship s a * s a :=
   prod_range_succ s a
 
-/-- The **net maternity** of the Leslie matrix of size `n`: at the age `a` with `1 ≤ a ≤ n` it is
-`f (a - 1) * survivorship s (a - 1)`, and it is `0` at the age `0` and at the ages above `n`. -/
+/-- The *net maternity* of the Leslie matrix of size {lean}`n`: at the age {lean}`a` with
+$`1 \le a \le n` it is {lean}`f (a - 1) * survivorship s (a - 1)`, and it is $`0` at the age $`0`
+and at the ages above {lean}`n`. -/
 def leslieMaternity [CommMonoidWithZero R] (n : ℕ) (f s : ℕ → R) (a : ℕ) : R :=
   if 0 < a ∧ a ≤ n then f (a - 1) * survivorship s (a - 1) else 0
 
-/-- The net maternity at the age `a` is `f (a - 1) * survivorship s (a - 1)` for `1 ≤ a ≤ n`
-and `0` otherwise. -/
+/-- The net maternity at the age {lean}`a` is {lean}`f (a - 1) * survivorship s (a - 1)` for
+$`1 \le a \le n` and $`0` otherwise. -/
 theorem leslieMaternity_def [CommMonoidWithZero R] (n : ℕ) (f s : ℕ → R) (a : ℕ) :
     leslieMaternity n f s a = if 0 < a ∧ a ≤ n then f (a - 1) * survivorship s (a - 1) else 0 :=
   (rfl)
 
-/-- The net maternity at the age `0` is `0`. -/
+/-- The net maternity at the age $`0` is $`0`. -/
 @[simp]
 theorem leslieMaternity_zero [CommMonoidWithZero R] (n : ℕ) (f s : ℕ → R) :
     leslieMaternity n f s 0 = 0 := by
   simp [leslieMaternity_def]
 
-/-- The net maternity at the age `a + 1` is `f a * survivorship s a` for `a < n` and `0`
+/-- The net maternity at the age $`a + 1` is {lean}`f a * survivorship s a` for $`a < n` and $`0`
 otherwise. -/
 @[simp]
 theorem leslieMaternity_succ [CommMonoidWithZero R] (n : ℕ) (f s : ℕ → R) (a : ℕ) :
@@ -129,8 +139,8 @@ section Charpoly
 
 variable [CommRing R]
 
-/-- The minor of `charmatrix (leslie (n + 1) f s)` without its first row and its last column has
-the determinant `(-1) ^ n * C (survivorship s n)`. -/
+/-- The minor of {lean}`charmatrix (leslie (n + 1) f s)` without its first row and its last column
+has the determinant {lean}`(-1) ^ n * C (survivorship s n)`. -/
 private theorem det_submatrix_succ_castSucc_charmatrix_leslie (n : ℕ) (f s : ℕ → R) :
     ((leslie (n + 1) f s).charmatrix.submatrix Fin.succ Fin.castSucc).det =
       (-1) ^ n * C (survivorship s n) := by
@@ -150,9 +160,9 @@ private theorem det_submatrix_succ_castSucc_charmatrix_leslie (n : ℕ) (f s : �
     have hij' : (j : ℕ) < i := hij
     simp [hij'.ne']
 
-/-- **The recurrence of the characteristic polynomials of Leslie matrices.** Expanding along the
+/-- *The recurrence of the characteristic polynomials of Leslie matrices.* Expanding along the
 last column gives
-`charpoly (leslie (n + 1) f s) = X * charpoly (leslie n f s) - C (f n * survivorship s n)`. -/
+{lean}`charpoly (leslie (n + 1) f s) = X * charpoly (leslie n f s) - C (f n * survivorship s n)`. -/
 theorem charpoly_leslie_succ (n : ℕ) (f s : ℕ → R) :
     (leslie (n + 1) f s).charpoly =
       X * (leslie n f s).charpoly - C (f n * survivorship s n) := by
@@ -184,9 +194,10 @@ theorem charpoly_leslie_succ (n : ℕ) (f s : ℕ → R) :
   simp only [map_mul]
   linear_combination (-(C (f (n + 1)) * C (survivorship s n) * C (s n))) * hsign
 
-/-- **The characteristic polynomial of a Leslie matrix.** For all fertilities `f` and survival
-probabilities `s` in a commutative ring,
-`charpoly (leslie n f s) = X ^ n - ∑_{a < n} C (f a * survivorship s a) * X ^ (n - 1 - a)`. -/
+/-- *The characteristic polynomial of a Leslie matrix.* For all fertilities {lean}`f` and survival
+probabilities {lean}`s` in a commutative ring,
+$`\operatorname{charpoly}(\operatorname{leslie}(n, f, s)) = X^n - \sum_{a < n} C(f(a) \cdot \operatorname{survivorship}(s, a)) \cdot X^{n - 1 - a}`.
+-/
 theorem charpoly_leslie (n : ℕ) (f s : ℕ → R) :
     (leslie n f s).charpoly =
       X ^ n - ∑ a ∈ range n, C (f a * survivorship s a) * X ^ (n - 1 - a) := by
@@ -207,8 +218,8 @@ theorem charpoly_leslie (n : ℕ) (f s : ℕ → R) :
       Nat.sub_self, pow_zero, mul_one, pow_succ']
     ring
 
-/-- **The characteristic polynomial of a Leslie matrix in terms of its net maternity.**
-`charpoly (leslie n f s) = X ^ n - ∑_{a < n} C (leslieMaternity n f s (a + 1)) * X ^ (n - 1 - a)`.
+/-- *The characteristic polynomial of a Leslie matrix in terms of its net maternity.*
+$`\operatorname{charpoly}(\operatorname{leslie}(n, f, s)) = X^n - \sum_{a < n} C(\operatorname{leslieMaternity}(n, f, s, a + 1)) \cdot X^{n - 1 - a}`.
 -/
 theorem charpoly_leslie_eq_sub_sum_leslieMaternity (n : ℕ) (f s : ℕ → R) :
     (leslie n f s).charpoly =
