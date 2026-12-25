@@ -12,22 +12,24 @@ public import TauCeti.RingTheory.Valuation.Spectral
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Range
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic image over a complete discretely normed field
 
 Over a characteristic-zero complete discretely normed ultrametric field with
-`‖(p : K)‖ < 1`, the full p-power cyclotomic tower is infinite-dimensional. The
+$`\|(p : K)\| < 1`, the full p-power cyclotomic tower is infinite-dimensional. The
 cyclotomic character of this tower and the absolute cyclotomic character have open
-image in `ℤ_[p]ˣ`, for every prime p, including p = 2.
+image in $`\mathbb{Z}_p^x`, for every prime p, including p = 2.
 
 The discrete valuation bound for primitive roots of unity and the exclusion of
 primitive p-power roots of every order are imported from
-`TauCeti.RingTheory.RootsOfUnity.DiscreteNorm`.
+{module}`TauCeti.RingTheory.RootsOfUnity.DiscreteNorm`.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School Notes on p-adic Hodge Theory* (2009), §1.3, p. 8.
-* J.-P. Serre, *Local Fields* (Springer, 1979), Chapter IV, §4.
+* O. Brinon and B. Conrad, _CMI Summer School Notes on p-adic Hodge Theory_ (2009), §1.3, p. 8.
+* J.-P. Serre, _Local Fields_ (Springer, 1979), Chapter IV, §4.
 -/
 
 open TauCeti

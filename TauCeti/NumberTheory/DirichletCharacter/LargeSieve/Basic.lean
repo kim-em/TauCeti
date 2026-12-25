@@ -14,44 +14,48 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Fourier.LargeSieve.Farey
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.NumberTheory.DirichletCharacter.GaussSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The large sieve for primitive Dirichlet characters
 
-Let `χ` be a primitive Dirichlet character modulo `q`. Its values are recovered from the additive
-characters of `ZMod q` through the Gauss sum of `χ⁻¹`:
-`τ(χ⁻¹) χ(n) = ∑_{u ∈ (ZMod q)ˣ} χ⁻¹(u) e(u n / q)`
-(`DirichletCharacter.IsPrimitive.gaussSum_inv_mul_apply_eq_sum_units`). Hence a weighted character
-sum `∑_i a_i χ(n_i)` over finitely many integer frequencies `n_i`, multiplied by `τ(χ⁻¹)`, is the
-`χ⁻¹`-transform of the values `S(u / q)` of the exponential sum `S(t) = ∑_i a_i e(n_i t)` at the
-reduced fractions with denominator `q`. Orthogonality of the characters modulo `q` and
-`|τ(χ⁻¹)| ^ 2 = q` then give
-`(q / φ(q)) ∑_{χ primitive mod q} |∑_i a_i χ(n_i)| ^ 2 ≤ ∑_{u ∈ (ZMod q)ˣ} |S(u / q)| ^ 2`,
+Let $`\chi` be a primitive Dirichlet character modulo $`q`. Its values are recovered from the
+additive characters of {forward_lean}`ZMod q` through the Gauss sum of $`\chi^{-1}`:
+$`\tau(\chi^{-1}) \chi(n) = \sum_{u \in (\operatorname{ZMod} q)^\times} \chi^{-1}(u) e(u n / q)`
+({name}`DirichletCharacter.IsPrimitive.gaussSum_inv_mul_apply_eq_sum_units`). Hence a weighted
+character sum $`\sum_i a_i \chi(n_i)` over finitely many integer frequencies $`n_i`, multiplied by
+$`\tau(\chi^{-1})`, is the $`\chi^{-1}`-transform of the values $`S(u / q)` of the exponential sum
+$`S(t) = \sum_i a_i e(n_i t)` at the reduced fractions with denominator $`q`. Orthogonality of the
+characters modulo $`q` and $`|\tau(\chi^{-1})|^2 = q` then give
+$`(q / \varphi(q)) \sum_{\chi \text{ primitive mod } q} |\sum_i a_i \chi(n_i)|^2 \le \sum_{u \in (\operatorname{ZMod} q)^\times} |S(u / q)|^2`,
 the single-modulus step of the Bombieri–Davenport reduction of the large sieve for primitive
-characters to the additive large sieve. The frequencies are arbitrary integers: the statements
-cover intervals `M + 1, …, M + H` in any indexing.
+characters to the additive large sieve. The frequencies are arbitrary integers: the statements cover
+intervals $`M + 1, \ldots, M + H` in any indexing.
 
-Summing over the moduli `q ≤ Q` and applying the additive large sieve at the reduced fractions
-(`TauCeti.sum_range_sum_units_norm_sum_Ico_fourierChar_sq_le`) gives the large sieve for
+Summing over the moduli $`q \le Q` and applying the additive large sieve at the reduced fractions
+({name}`TauCeti.sum_range_sum_units_norm_sum_Ico_fourierChar_sq_le`) gives the large sieve for
 primitive characters,
-`∑_{q ≤ Q} (q / φ(q)) ∑_{χ primitive mod q} |∑_{M ≤ n < M + H} a_n χ(n)| ^ 2 ≤`
-`(H + 2 Q ^ 2) ∑_n |a_n| ^ 2`.
+$`\sum_{q \le Q} (q / \varphi(q)) \sum_{\chi \text{ primitive mod } q} |\sum_{M \le n < M + H} a_n \chi(n)|^2 \le`
+$`(H + 2 Q^2) \sum_n |a_n|^2`.
 
 ## Main results
 
-* `DirichletCharacter.IsPrimitive.gaussSum_inv_mul_sum_eq`: the Gauss expansion of a weighted
-  character sum, with the standard additive character.
-* `DirichletCharacter.sum_norm_sum_units_inv_mul_sq`: Parseval's identity
-  `∑_χ |∑_u χ⁻¹(u) F(u)| ^ 2 = φ(q) ∑_u |F(u)| ^ 2` over all characters modulo `q`.
-* `DirichletCharacter.div_totient_mul_sum_isPrimitive_norm_sum_sq_le`: the single-modulus
+* {forward}`DirichletCharacter.IsPrimitive.gaussSum_inv_mul_sum_eq`: the Gauss expansion of a
+  weighted character sum, with the standard additive character.
+* {forward}`DirichletCharacter.sum_norm_sum_units_inv_mul_sq`: Parseval's identity
+  $`\sum_{\chi} |\sum_u \chi^{-1}(u) F(u)|^2 = \varphi(q) \sum_u |F(u)|^2` over all characters
+  modulo $`q`.
+* {forward}`DirichletCharacter.div_totient_mul_sum_isPrimitive_norm_sum_sq_le`: the single-modulus
   inequality displayed above.
-* `DirichletCharacter.sum_range_div_totient_mul_sum_isPrimitive_norm_sum_sq_le`: the large sieve
-  for primitive characters.
+* {forward}`DirichletCharacter.sum_range_div_totient_mul_sum_isPrimitive_norm_sum_sq_le`: the large
+  sieve for primitive characters.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 16, §16.2, Theorem 16.2 and its proof
-  (with the weaker constant `H + 2 Q ^ 2` in place of `H - 1 + Q ^ 2`).
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 16, §16.2, Theorem 16.2 and its proof
+  (with the weaker constant $`H + 2 Q^2` in place of $`H - 1 + Q^2`).
 -/
 
 public section
@@ -62,10 +66,12 @@ namespace DirichletCharacter
 
 variable {q : ℕ} [NeZero q]
 
-/-- **Gauss expansion of a finite character sum.** For a primitive Dirichlet character `χ` modulo
-`q`, a finite set `s` of indices, coefficients `a i` and integer frequencies `n i`,
-`τ(χ⁻¹) ∑_{i ∈ s} a_i χ(n_i) = ∑_u χ⁻¹(u) S(u.val / q)`, where `τ` is the Gauss sum for the
-standard additive character and `S(t) = ∑_{i ∈ s} a_i e(n_i t)`. -/
+/-- *Gauss expansion of a finite character sum.* For a primitive Dirichlet character {lean}`χ`
+modulo {lean}`q`, a finite set {lean}`s` of indices, coefficients $`a(i)` and integer frequencies
+$`n(i)`,
+$`\tau(\chi^{-1}) \sum_{i \in s} a_i \chi(n_i) = \sum_u \chi^{-1}(u) S(\operatorname{val}(u) / q)`,
+where $`\tau` is the Gauss sum for the standard additive character and
+$`S(t) = \sum_{i \in s} a_i e(n_i t)`. -/
 theorem IsPrimitive.gaussSum_inv_mul_sum_eq {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive)
     {ι : Type*} (s : Finset ι) (a : ι → ℂ) (n : ι → ℤ) :
     gaussSum χ⁻¹ ZMod.stdAddChar * ∑ i ∈ s, a i * χ (n i : ZMod q) =
@@ -78,9 +84,10 @@ theorem IsPrimitive.gaussSum_inv_mul_sum_eq {χ : DirichletCharacter ℂ q} (hχ
   refine sum_congr rfl fun u _ ↦ ?_
   rw [ZMod.stdAddChar_mul_intCast, mul_left_comm]
 
-/-- **Parseval's identity over the Dirichlet characters modulo `q`.** For every function `F` on
-the units of `ZMod q`, `∑_χ |∑_u χ⁻¹(u) F(u)| ^ 2 = φ(q) ∑_u |F(u)| ^ 2`, the outer sum being over
-all Dirichlet characters modulo `q`. -/
+/-- *Parseval's identity over the Dirichlet characters modulo {lean}`q`.* For every function
+{lean}`F` on the units of {lean}`ZMod q`,
+$`\sum_{\chi} |\sum_u \chi^{-1}(u) F(u)|^2 = \varphi(q) \sum_u |F(u)|^2`, the outer sum being over
+all Dirichlet characters modulo {lean}`q`. -/
 theorem sum_norm_sum_units_inv_mul_sq (F : (ZMod q)ˣ → ℂ) :
     ∑ χ : DirichletCharacter ℂ q, ‖∑ u : (ZMod q)ˣ, χ⁻¹ u * F u‖ ^ 2 =
       q.totient * ∑ u : (ZMod q)ˣ, ‖F u‖ ^ 2 := by
@@ -112,11 +119,11 @@ theorem sum_norm_sum_units_inv_mul_sq (F : (ZMod q)ˣ → ℂ) :
     exact key
   exact_mod_cast hcast
 
-/-- **Primitive character energy at one modulus.** For every finite set `s` of indices,
-coefficients `a i` and integer frequencies `n i`,
-`(q / φ(q)) ∑_χ |∑_{i ∈ s} a_i χ(n_i)| ^ 2 ≤ ∑_u |S(u.val / q)| ^ 2`, where `χ` runs over the
-primitive Dirichlet characters modulo `q`, `u` over the units of `ZMod q`, and
-`S(t) = ∑_{i ∈ s} a_i e(n_i t)`. -/
+/-- *Primitive character energy at one modulus.* For every finite set {lean}`s` of indices,
+coefficients $`a(i)` and integer frequencies $`n(i)`,
+$`(q / \varphi(q)) \sum_\chi |\sum_{i \in s} a_i \chi(n_i)|^2 \le \sum_u |S(\operatorname{val}(u) / q)|^2`,
+where $`\chi` runs over the primitive Dirichlet characters modulo {lean}`q`, $`u` over the units of
+{lean}`ZMod q`, and $`S(t) = \sum_{i \in s} a_i e(n_i t)`. -/
 theorem div_totient_mul_sum_isPrimitive_norm_sum_sq_le
     [DecidablePred fun χ : DirichletCharacter ℂ q ↦ χ.IsPrimitive] {ι : Type*} (s : Finset ι)
     (a : ι → ℂ) (n : ι → ℤ) :
@@ -155,11 +162,12 @@ example (M : ℤ) (H : ℕ) (a : ℕ → ℂ) :
         (Real.fourierChar (((M + j + 1 : ℤ) : ℝ) * (((u : ZMod q).val : ℝ) / q)) : ℂ)‖ ^ 2 :=
   div_totient_mul_sum_isPrimitive_norm_sum_sq_le (range H) a fun j ↦ M + j + 1
 
-/-- **The large sieve for primitive Dirichlet characters.** For every integer `M`, natural numbers
-`H` and `Q`, and coefficients `a`,
-`∑_{1 ≤ q ≤ Q} (q / φ(q)) ∑_{χ primitive mod q} |∑_{M ≤ n < M + H} a_n χ(n)| ^ 2 ≤`
-`(H + 2 Q ^ 2) ∑_{M ≤ n < M + H} |a_n| ^ 2`, where the modulus `q + 1` is indexed by
-`q ∈ range Q`. All moduli are included, among them `1`, whose only character is primitive. -/
+/-- *The large sieve for primitive Dirichlet characters.* For every integer {lean}`M`, natural
+numbers {lean}`H` and {lean}`Q`, and coefficients {lean}`a`,
+$`\sum_{1 \le q \le Q} (q / \varphi(q)) \sum_{\chi \text{ primitive mod } q} |\sum_{M \le n < M + H} a_n \chi(n)|^2 \le`
+$`(H + 2 Q^2) \sum_{M \le n < M + H} |a_n|^2`, where the modulus $`q + 1` is indexed by
+{forward_lean}`q ∈ range Q`. All moduli are included, among them $`1`, whose only character is
+primitive. -/
 theorem sum_range_div_totient_mul_sum_isPrimitive_norm_sum_sq_le
     [∀ q, DecidablePred fun χ : DirichletCharacter ℂ q ↦ χ.IsPrimitive] (Q : ℕ) (M : ℤ) (H : ℕ)
     (a : ℤ → ℂ) :

@@ -14,47 +14,54 @@ import TauCeti.FieldTheory.PowerDescent
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
 import TauCeti.NumberTheory.Multiplicity
 import TauCeti.RingTheory.RootsOfUnity.PPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending prime-power roots from a cyclotomic extension
 
-Let `p` be a prime, `M` a field and `L = M(μ_{p ^ e})` a `p ^ e`-th cyclotomic extension of `M`.
-If `p` is odd, or if `M` contains a square root `i` of `-1`, then for every `E ≥ e` an element of
-`M` that is a `p ^ E`-th power in `L` is already a `p ^ E`-th power in `M`
-(`TauCeti.exists_pow_eq_of_isCyclotomicExtension`). The hypothesis cannot be dropped:
-`16 = (1 + i) ^ 8` is an `8`-th power in `ℚ(μ_8)`, but not in `ℚ`.
+Let $`p` be a prime, $`M` a field and $`L = M(\mu_{p^e})` a $`p^e`-th cyclotomic extension of $`M`.
+If $`p` is odd, or if $`M` contains a square root $`i` of $`-1`, then for every $`E \ge e` an
+element of $`M` that is a $`p^E`-th power in $`L` is already a $`p^E`-th power in $`M`
+({forward}`TauCeti.exists_pow_eq_of_isCyclotomicExtension`). The hypothesis cannot be dropped:
+$`16 = (1 + i)^8` is an $`8`-th power in $`\mathbb{Q}(\mu_8)`, but not in $`\mathbb{Q}`.
 
-The proof climbs down the tower `M ⊆ M(μ_p) ⊆ M(μ_{p ^ 2}) ⊆ ⋯ ⊆ M(μ_{p ^ e})` one step at a time.
+The proof climbs down the tower
+$`M \subseteq M(\mu_p) \subseteq M(\mu_{p^2}) \subseteq \cdots \subseteq M(\mu_{p^e})` one step at a
+time.
 
-* The bottom step `M ⊆ M(μ_p)` has degree at most `p - 1`, prime to `p`, and a norm argument
-  descends the root (`TauCeti.exists_pow_eq_of_coprime_finrank`). When `p = 2` and `i ∈ M`, the
-  steps up to `M(μ_4) = M` are trivial.
-* Every other step `K ⊆ K(ω)` adjoins a root of unity `ω` with `ω ^ p ∈ K`, where `K` contains a
-  primitive `p ^ h`-th root of unity with `p ^ h > 2`. Such an extension is trivial or cyclic of
-  degree `p`, with a generator `g` acting by `g ω = ξ ω` for a primitive `p`-th root of unity
-  `ξ ∈ K` (`TauCeti.exists_forall_mem_zpowers_apply_eq`). For `x = y ^ (p ^ E) ∈ K` the ratio
-  `η = g y / y` is a `p`-power root of unity whose `p` conjugates multiply to `1`. The generator
-  raises `η` to a power `a ≡ 1 (mod p ^ h)`, so the product of the conjugates is
-  `η ^ (1 + a + ⋯ + a ^ (p - 1))`, and `p` divides this exponent exactly once
-  (`Nat.not_sq_dvd_geom_sum`). Hence `η ^ p = 1`, so `η = ξ ^ k` for some `k`, and `y / ω ^ k` is
-  a `p ^ E`-th root of `x` fixed by `g`, that is, an element of `K`
-  (`TauCeti.exists_pow_eq_of_adjoin_eq_top`).
+* The bottom step $`M \subseteq M(\mu_p)` has degree at most $`p - 1`, prime to $`p`, and a norm
+  argument descends the root ({name}`TauCeti.exists_pow_eq_of_coprime_finrank`). When $`p = 2` and
+  $`i \in M`, the steps up to $`M(\mu_4) = M` are trivial.
+* Every other step $`K \subseteq K(\omega)` adjoins a root of unity $`\omega` with
+  $`\omega^p \in K`, where $`K` contains a primitive $`p^h`-th root of unity with $`p^h > 2`. Such
+  an extension is trivial or cyclic of degree $`p`, with a generator $`g` acting by
+  $`g \omega = \xi \omega` for a primitive $`p`-th root of unity $`\xi \in K`
+  ({name}`TauCeti.exists_forall_mem_zpowers_apply_eq`). For $`x = y^{p^E} \in K` the ratio
+  $`\eta = g y / y` is a $`p`-power root of unity whose $`p` conjugates multiply to $`1`. The
+  generator raises $`\eta` to a power $`a \equiv 1 (\operatorname{mod}(p)^h)`, so the product of the
+  conjugates is $`\eta^{1 + a + \cdots + a^{p - 1}}`, and $`p` divides this exponent exactly once
+  ({name}`Nat.not_sq_dvd_geom_sum`). Hence $`\eta^p = 1`, so $`\eta = \xi^k` for some $`k`, and
+  $`y / \omega^k` is a $`p^E`-th root of $`x` fixed by $`g`, that is, an element of $`K`
+  ({forward}`TauCeti.exists_pow_eq_of_adjoin_eq_top`).
 
-This is the cyclotomic descent in Chevalley's proof that a congruence condition detects the `n`-th
+This is the cyclotomic descent in Chevalley's proof that a congruence condition detects the $`n`-th
 powers in a finitely generated subgroup of the multiplicative group of a number field: a root found
-in `M(μ_{p ^ e})` is returned to `M`. When `p = 2` and `i ∉ M`, the root is first returned to
-`M(i)` by this file and then to `M` by `TauCeti.exists_pow_eq_of_forall_not_isPrimitiveRoot`.
+in $`M(\mu_{p^e})` is returned to $`M`. When $`p = 2` and $`i \notin M`, the root is first returned
+to $`M(i)` by this file and then to $`M` by
+{name}`TauCeti.exists_pow_eq_of_forall_not_isPrimitiveRoot`.
 
 ## Main results
 
-* `TauCeti.exists_pow_eq_of_adjoin_eq_top`: a `p ^ E`-th root descends along a step `K ⊆ K(ω)`
-  of the `p`-power cyclotomic tower above `K ∋ μ_{p ^ h}`, `p ^ h > 2`.
-* `TauCeti.exists_pow_eq_of_isCyclotomicExtension`: a `p ^ E`-th root, `E ≥ e`, descends from
-  `M(μ_{p ^ e})` to `M` when `p` is odd or `i ∈ M`.
+* {forward}`TauCeti.exists_pow_eq_of_adjoin_eq_top`: a $`p^E`-th root descends along a step
+  $`K \subseteq K(\omega)` of the $`p`-power cyclotomic tower above $`K \ni \mu_{p^h}`, $`p^h > 2`.
+* {forward}`TauCeti.exists_pow_eq_of_isCyclotomicExtension`: a $`p^E`-th root, $`E \ge e`, descends
+  from $`M(\mu_{p^e})` to $`M` when $`p` is odd or $`i \in M`.
 
 ## References
 
-* C. Chevalley, *Deux théorèmes d'arithmétique*, J. Math. Soc. Japan 3 (1951), 36–44, §§1–5.
+* C. Chevalley, _Deux théorèmes d'arithmétique_, J. Math. Soc. Japan 3 (1951), 36–44, §§1–5.
 -/
 
 public section
@@ -66,9 +73,9 @@ namespace TauCeti
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {p h E : ℕ} [hp : Fact p.Prime]
   {ζ : K}
 
-/-- Let `K` contain a primitive `p ^ h`-th root of unity, `p ^ h > 2`, and let `g` be a
-`K`-automorphism of `L`. A `p`-power root of unity `η ∈ L` whose conjugates `η, g η, …,
-g ^ (p - 1) η` multiply to `1` is a `p`-th root of unity. -/
+/-- Let {lean}`K` contain a primitive $`p^h`-th root of unity, $`p^h > 2`, and let {lean}`g` be a
+{lean}`K`-automorphism of {lean}`L`. A {lean}`p`-power root of unity $`\eta \in L` whose conjugates
+$`\eta, g(\eta), \ldots, g^{p-1}(\eta)` multiply to $`1` is a {lean}`p`-th root of unity. -/
 private theorem pow_prime_eq_one_of_prod_eq_one (hζ : IsPrimitiveRoot ζ (p ^ h)) (h2 : 2 < p ^ h)
     (g : L ≃ₐ[K] L) {η : L} (hηE : η ^ p ^ E = 1) (hprod : ∏ i ∈ range p, (g ^ i) η = 1) :
     η ^ p = 1 := by
@@ -117,9 +124,10 @@ private theorem pow_prime_eq_one_of_prod_eq_one (hζ : IsPrimitiveRoot ζ (p ^ h
     simp at h2
   exact ha1.of_dvd (pow_dvd_pow 2 hh2)
 
-/-- **Descent along one step of the cyclotomic tower.** Let `K` contain a primitive `p ^ h`-th root
-of unity, with `p ^ h > 2`, and let `L = K(ω)` for a `p ^ E`-th root of unity `ω` with `ω ^ p ∈ K`.
-Then an element of `K` that is a `p ^ E`-th power in `L` is a `p ^ E`-th power in `K`. -/
+/-- *Descent along one step of the cyclotomic tower.* Let {lean}`K` contain a primitive $`p^h`-th
+root of unity, with $`p^h > 2`, and let $`L = K(\omega)` for a $`p^E`-th root of unity {lean}`ω`
+with $`\omega^p \in K`. Then an element of {lean}`K` that is a $`p^E`-th power in {lean}`L` is a
+$`p^E`-th power in {lean}`K`. -/
 theorem exists_pow_eq_of_adjoin_eq_top (hζ : IsPrimitiveRoot ζ (p ^ h)) (h2 : 2 < p ^ h)
     {ω : L} (hωE : ω ^ p ^ E = 1) {b : K} (hωp : ω ^ p = algebraMap K L b) (hgen : K⟮ω⟯ = ⊤)
     {x : K} {y : L} (hy : y ^ p ^ E = algebraMap K L x) : ∃ z : K, z ^ p ^ E = x := by
@@ -170,8 +178,8 @@ theorem exists_pow_eq_of_adjoin_eq_top (hζ : IsPrimitiveRoot ζ (p ^ h)) (h2 : 
   have hωk : (ω ^ k) ^ p ^ E = 1 := by rw [pow_right_comm, hωE, one_pow]
   exact ⟨z, (algebraMap K L).injective (by simp [hz, div_pow, hωk, hy])⟩
 
-/-- The bottom of the tower: if `p ^ e ≤ 2 p`, and `p` is odd or `i ∈ M`, then `[M(μ_{p ^ e}) : M]`
-is prime to `p`. -/
+/-- The bottom of the tower: if $`p^e \le 2 p`, and {lean}`p` is odd or $`i \in M`, then
+$`[M(\mu_{p^e}) : M]` is prime to {lean}`p`. -/
 private theorem coprime_finrank_of_pow_le {M L : Type*} [Field M] [Field L] [Algebra M L] {e : ℕ}
     [IsCyclotomicExtension {p ^ e} M L] (hM : p ≠ 2 ∨ ∃ i : M, i ^ 2 = -1) (he : p ^ e ≤ 2 * p) :
     p.Coprime (finrank M L) := by
@@ -214,9 +222,10 @@ private theorem coprime_finrank_of_pow_le {M L : Type*} [Field M] [Field L] [Alg
   rw [Subalgebra.bot_eq_top_iff_finrank_eq_one.1 hbot]
   exact Nat.coprime_one_right 2
 
-/-- **Cyclotomic descent of prime-power roots.** Let `p` be a prime, `L` a `p ^ e`-th
-cyclotomic extension of `M` and `e ≤ E`. If `p` is odd, or if `-1` is a square in `M`, then an
-element of `M` that is a `p ^ E`-th power in `L` is a `p ^ E`-th power in `M`. -/
+/-- *Cyclotomic descent of prime-power roots.* Let {lean}`p` be a prime, {lean}`L` a $`p^e`-th
+cyclotomic extension of {lean}`M` and $`e \le E`. If {lean}`p` is odd, or if $`-1` is a square in
+{lean}`M`, then an element of {lean}`M` that is a $`p^E`-th power in {lean}`L` is a $`p^E`-th power
+in {lean}`M`. -/
 theorem exists_pow_eq_of_isCyclotomicExtension {M L : Type*} [Field M] [Field L] [Algebra M L]
     {e : ℕ} [IsCyclotomicExtension {p ^ e} M L] (he : e ≤ E) (hM : p ≠ 2 ∨ ∃ i : M, i ^ 2 = -1)
     {x : M} {y : L} (hy : y ^ p ^ E = algebraMap M L x) : ∃ z : M, z ^ p ^ E = x := by

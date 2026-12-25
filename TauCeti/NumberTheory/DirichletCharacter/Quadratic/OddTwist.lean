@@ -10,22 +10,24 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Imprimitive odd quadratic twists
 
-For a character `ψ` modulo eight and a nonzero natural number `d`,
-`DirichletCharacter.oddQuadraticTwist ψ d` is the character modulo `8 * d` whose value
-at an odd natural number `n` is `(d / n) * ψ(n)` and whose value at an even number is zero.
-The index `d` need not be squarefree: primes dividing its square factors still give zero
+For a character $`\psi` modulo eight and a nonzero natural number $`d`,
+$`\operatorname{oddQuadraticTwist}(\psi, d)` is the character modulo $`8 \cdot d` whose value
+at an odd natural number $`n` is $`(d / n) \cdot \psi(n)` and whose value at an even number is zero.
+The index $`d` need not be squarefree: primes dividing its square factors still give zero
 coefficients. Its continued L-function agrees with the odd Jacobi-symbol series on the
 half-plane of absolute convergence.
 
-The construction uses the existing Kronecker character of discriminant `4 * d`, lifted to
-level `8 * d`, rather than replacing `d` by a squarefree part.
+The construction uses the existing Kronecker character of discriminant $`4 \cdot d`, lifted to
+level $`8 \cdot d`, rather than replacing $`d` by a squarefree part.
 
 ## References
 
-V. Blomer, *Subconvexity for a double Dirichlet series*, Compositio Math. 147 (2011),
+V. Blomer, _Subconvexity for a double Dirichlet series_, Compositio Math. 147 (2011),
 §2.1, (7)–(13), pp. 358–359.
 -/
 
@@ -37,9 +39,9 @@ open TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The twist of `ψ` by the Jacobi symbol `(d / ·)`, at level `8 * d`: it takes odd `n`
-to `(d / n) * ψ(n)` and even `n` to zero. It is the product of the lifts of `ψ` and the
-Kronecker character of discriminant `4 * d`, with no square factors removed. -/
+/-- The twist of {lean}`ψ` by the Jacobi symbol $`(d / \cdot)`, at level $`8 \cdot d`: it takes odd
+$`n` to $`(d / n) \cdot \psi(n)` and even $`n` to zero. It is the product of the lifts of {lean}`ψ`
+and the Kronecker character of discriminant $`4 \cdot d`, with no square factors removed. -/
 noncomputable def oddQuadraticTwist (ψ : DirichletCharacter R 8) (d : ℕ) [NeZero d] :
     DirichletCharacter R (8 * d) :=
   changeLevel (by simpa only [Int.natAbs_natCast] using
@@ -53,7 +55,8 @@ noncomputable def oddQuadraticTwist (ψ : DirichletCharacter R 8) (d : ℕ) [NeZ
     oddQuadraticTwist ψ d a = 0 :=
   (oddQuadraticTwist ψ d).apply_eq_zero_of_even ((by decide : _root_.Even (8 : ℕ)).mul_right d) ha
 
-/-- The coefficient formula, including the zeros on even inputs and on inputs not coprime to `d`. -/
+/-- The coefficient formula, including the zeros on even inputs and on inputs not coprime to
+{lean}`d`. -/
 theorem oddQuadraticTwist_natCast (ψ : DirichletCharacter R 8)
     (d : ℕ) [NeZero d] (n : ℕ) :
     oddQuadraticTwist ψ d n = (jacobiSym (d : ℤ) n : R) * ψ n := by
@@ -77,7 +80,7 @@ theorem oddQuadraticTwist_natCast (ψ : DirichletCharacter R 8)
     rw [oddQuadraticTwist_apply_eq_zero_of_even ψ d he.natCast,
       ψ.apply_eq_zero_of_even (by decide) he.natCast, mul_zero]
 
-/-- The twist and the original character have the same value at `-1`. -/
+/-- The twist and the original character have the same value at $`-1`. -/
 @[simp] theorem oddQuadraticTwist_neg_one (ψ : DirichletCharacter R 8) (d : ℕ) [NeZero d] :
     oddQuadraticTwist ψ d (-1) = ψ (-1) := by
   have hd : 0 < (↑(4 * d) : ℤ) := by exact_mod_cast Nat.mul_pos (by decide) (NeZero.pos d)
@@ -129,7 +132,7 @@ theorem isQuadratic_oddQuadraticTwist [NoZeroDivisors R] (ψ : DirichletCharacte
     (d : ℕ) [NeZero d] : (oddQuadraticTwist ψ d).IsQuadratic :=
   ψ.isQuadratic_of_level_eight.oddQuadraticTwist d
 
-/-- Twisting by `1` leaves the level-eight character unchanged. -/
+/-- Twisting by $`1` leaves the level-eight character unchanged. -/
 @[simp] theorem oddQuadraticTwist_one (ψ : DirichletCharacter R 8) :
     oddQuadraticTwist ψ 1 = ψ := by
   apply MulChar.ext'
@@ -163,7 +166,7 @@ theorem oddQuadraticTwist_sq (ψ : DirichletCharacter R 8) (k : ℕ) [NeZero k] 
     simpa only [oddQuadraticTwist_one] using oddQuadraticTwist_mul_sq ψ 1 k
   exact h _ (one_mul _)
 
-/-- Multiplying the twist index by `k ^ 2` zeros the coefficients at inputs not coprime to `k`
+/-- Multiplying the twist index by $`k^2` zeros the coefficients at inputs not coprime to {lean}`k`
 and leaves the other coefficients unchanged. -/
 theorem oddQuadraticTwist_mul_sq_natCast (ψ : DirichletCharacter R 8)
     (d k : ℕ) [NeZero d] [NeZero k] (n : ℕ) :

@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic irreducibility over a quadratic extension
 
@@ -22,8 +24,9 @@ public section
 
 open IntermediateField Polynomial
 
-/-- Let `ζ` be a primitive `n`-th root and `x` a square root of a nonsquare in `K`.
-If `Φₙ` is irreducible over `K`, it stays irreducible over `K(x)` exactly when `x ∉ K(ζ)`. -/
+/-- Let {lean}`ζ` be a primitive {lean}`n`-th root and {lean}`x` a square root of a nonsquare in
+{lean}`K`. If $`\Phi_n` is irreducible over {lean}`K`, it stays irreducible over $`K(x)` exactly
+when $`x \notin K(\zeta)`. -/
 theorem IsPrimitiveRoot.irreducible_cyclotomic_adjoin_sq_iff_notMem {K L : Type*}
     [Field K] [Field L] [Algebra K L] {n : ℕ} {ζ : L} (hζ : IsPrimitiveRoot ζ n)
     (hirr : Irreducible (cyclotomic n K)) {a : K} {x : L}

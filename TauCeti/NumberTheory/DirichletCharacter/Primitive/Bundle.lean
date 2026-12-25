@@ -8,63 +8,79 @@ module
 public import TauCeti.Data.Nat.GCD
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive
 import Mathlib.NumberTheory.MulChar.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive Dirichlet characters bundled with their conductor
 
 One Dirichlet character can be presented at every multiple of its conductor. The structure
-`TauCeti.PrimitiveDirichletCharacter` bundles a primitive complex Dirichlet character with its
-level, which is then its conductor, so that a bundle cannot carry a second level: the principal
-character modulo `6` and the character modulo `1` have the same bundle `1`. It is the Dirichlet
-counterpart of `TauCeti.LFunctions.PrimitiveRayClassCharacter`, built on Mathlib's
-`DirichletCharacter` so that the L-function of a bundle `ψ` is Mathlib's
-`ψ.character.LFunction`.
+{forward}`TauCeti.PrimitiveDirichletCharacter` bundles a primitive complex Dirichlet character with
+its level, which is then its conductor, so that a bundle cannot carry a second level: the principal
+character modulo $`6` and the character modulo $`1` have the same bundle $`1`. It is the Dirichlet
+counterpart of
+{name (scope := "TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Basic")}`TauCeti.LFunctions.PrimitiveRayClassCharacter`,
+built on Mathlib's {name}`DirichletCharacter` so that the L-function of a bundle $`\psi` is
+Mathlib's
+{name (scope := "Mathlib.NumberTheory.LSeries.DirichletContinuation")}`DirichletCharacter.LFunction`
+of {forward_lean (ns := TauCeti)}`(ψ : PrimitiveDirichletCharacter).character`.
 
-The bundles form a commutative group. The product of `ψ` and `ψ'` is the bundle of the product of
-their characters at the common modulus `lcm(cond ψ, cond ψ')` (`DirichletCharacter.mul`), that is,
-the primitive character inducing it, and the inverse is the inverse character. This is the group of
-Dirichlet characters, two characters being identified when they agree at a common level; its
-product can be read at any common multiple of the levels
-(`TauCeti.PrimitiveDirichletCharacter.changeLevel_character_mul`).
+The bundles form a commutative group. The product of $`\psi` and $`\psi'` is the bundle of the
+product of their characters at the common modulus
+$`\operatorname{lcm}(\operatorname{cond} \psi, \operatorname{cond} \psi')`
+({name}`DirichletCharacter.mul`), that is, the primitive character inducing it, and the inverse is
+the inverse character. This is the group of Dirichlet characters, two characters being identified
+when they agree at a common level; its product can be read at any common multiple of the levels
+({forward}`TauCeti.PrimitiveDirichletCharacter.changeLevel_character_mul`).
 
 ## Main definitions
 
-* `TauCeti.PrimitiveDirichletCharacter`: a level in `ℕ+`, a character of that level and a proof
-  that it is primitive.
-* `TauCeti.PrimitiveDirichletCharacter.of`: the bundle of a character `χ` of nonzero level, with
-  level `χ.conductor` and character `χ.primitiveCharacter`.
-* The bundle `1`, of level `1`, and the inverse `ψ⁻¹`, at the same level.
-* `TauCeti.PrimitiveDirichletCharacter.instCommGroup`: the group of primitive Dirichlet
+* {forward}`TauCeti.PrimitiveDirichletCharacter`: a level in $`\mathbb{N}+`, a character of that
+  level and a proof that it is primitive.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of`: the bundle of a character $`\chi` of nonzero
+  level, with level the conductor of $`\chi` and character
+  {forward_lean}`(χ : DirichletCharacter ℂ N).primitiveCharacter`.
+* The bundle $`1`, of level $`1`, and the inverse $`\psi^{-1}`, at the same level.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.instCommGroup`: the group of primitive Dirichlet
   characters.
-* `TauCeti.PrimitiveDirichletCharacter.ofMonoidHom`: at a fixed level `N`, `of` as a group
-  homomorphism from the Dirichlet characters modulo `N`.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.ofMonoidHom`: at a fixed level $`N`,
+  {forward (full := TauCeti.PrimitiveDirichletCharacter.of)}`of` as a group homomorphism from the
+  Dirichlet characters modulo $`N`.
 
 ## Main results
 
-* `TauCeti.PrimitiveDirichletCharacter.changeLevel_character_inj`,
-  `TauCeti.PrimitiveDirichletCharacter.eq_iff_changeLevel_mul`: two bundles are equal exactly when
-  their characters agree after lifting to a common level, for instance the product of the levels.
-* `TauCeti.PrimitiveDirichletCharacter.of_eq_iff`: `of χ = ψ` exactly when `χ` is the lift of
-  `ψ.character`.
-* `TauCeti.PrimitiveDirichletCharacter.of_character`,
-  `TauCeti.PrimitiveDirichletCharacter.of_changeLevel`,
-  `TauCeti.PrimitiveDirichletCharacter.of_one`, `TauCeti.PrimitiveDirichletCharacter.of_inv`: the
-  bundle of the character of a bundle, of a lift, of a principal character and of an inverse.
-* `TauCeti.PrimitiveDirichletCharacter.of_injective`,
-  `TauCeti.PrimitiveDirichletCharacter.of_mul`, `TauCeti.PrimitiveDirichletCharacter.of_zpow`: at
-  a fixed level `of` is an injective group homomorphism.
-* `TauCeti.PrimitiveDirichletCharacter.orderOf_of`,
-  `TauCeti.PrimitiveDirichletCharacter.orderOf_character`: a bundle has the order of its character.
-* `TauCeti.PrimitiveDirichletCharacter.isOfFinOrder`,
-  `TauCeti.PrimitiveDirichletCharacter.instNeZeroOrderOf`: every primitive character has finite,
-  hence nonzero, order.
-* `TauCeti.PrimitiveDirichletCharacter.of_changeLevel_mul_changeLevel`: the bundle of a product of
-  characters, read at any common multiple of their levels, is the product of their bundles.
-* `TauCeti.PrimitiveDirichletCharacter.changeLevel_character_mul`: at a common multiple of the
-  levels, the character of `ψψ'` is the product of the characters of `ψ` and `ψ'`.
-* `TauCeti.PrimitiveDirichletCharacter.of_eq_one_iff`,
-  `TauCeti.PrimitiveDirichletCharacter.of_ofUnitHom_comp_eq_one_iff`: the bundle of a character,
-  or of its pullback along a surjection, is trivial exactly when the character is.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.changeLevel_character_inj`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.eq_iff_changeLevel_mul`: two bundles are equal
+  exactly when their characters agree after lifting to a common level, for instance the product of
+  the levels.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of_eq_iff`: $`of \chi = \psi` exactly when $`\chi`
+  is the lift of
+  {forward_lean (ns := TauCeti)}`(ψ : PrimitiveDirichletCharacter).character`.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of_character`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.of_changeLevel`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.of_one`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.of_inv`: the bundle of the character of a bundle, of
+  a lift, of a principal character and of an inverse.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of_injective`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.of_mul`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.of_zpow`: at a fixed level
+  {forward (full := TauCeti.PrimitiveDirichletCharacter.of)}`of` is an injective group homomorphism.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.orderOf_of`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.orderOf_character`: a bundle has the order of its
+  character.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.isOfFinOrder`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.instNeZeroOrderOf`: every primitive character has
+  finite, hence nonzero, order.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of_changeLevel_mul_changeLevel`: the bundle of a
+  product of characters, read at any common multiple of their levels, is the product of their
+  bundles.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.changeLevel_character_mul`: at a common multiple of
+  the levels, the character of $`\psi\psi'` is the product of the characters of $`\psi` and
+  $`\psi'`.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of_eq_one_iff`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.of_ofUnitHom_comp_eq_one_iff`: the bundle of a
+  character, or of its pullback along a surjection, is trivial exactly when the character is.
 -/
 
 public section
@@ -73,7 +89,7 @@ open DirichletCharacter
 
 namespace TauCeti
 
-/-- **A primitive Dirichlet character bundled with its conductor.** One Dirichlet character can be
+/-- *A primitive Dirichlet character bundled with its conductor.* One Dirichlet character can be
 presented at every multiple of its conductor; on this carrier the level is the conductor of the
 character, so it cannot record a second level. -/
 structure PrimitiveDirichletCharacter where
@@ -127,7 +143,7 @@ noncomputable def of [NeZero N] (χ : DirichletCharacter ℂ N) : PrimitiveDiric
   ⟨⟨χ.conductor, Nat.pos_of_ne_zero χ.conductor_ne_zero⟩, χ.primitiveCharacter,
     χ.primitiveCharacter_isPrimitive⟩
 
-/-- The level of the bundle of `χ` is the conductor of `χ`. -/
+/-- The level of the bundle of {lean}`χ` is the conductor of {lean}`χ`. -/
 @[simp]
 theorem level_of [NeZero N] (χ : DirichletCharacter ℂ N) : ((of χ).level : ℕ) = χ.conductor :=
   (rfl)
@@ -149,7 +165,8 @@ theorem changeLevel_character_of [NeZero N] (χ : DirichletCharacter ℂ N) :
     changeLevel (level_of_dvd χ) (of χ).character = χ :=
   χ.changeLevel_primitiveCharacter
 
-/-- The bundle of `χ` is `ψ` exactly when `χ` is the lift of the character of `ψ`. -/
+/-- The bundle of {lean}`χ` is {lean}`ψ` exactly when {lean}`χ` is the lift of the character of
+{lean}`ψ`. -/
 theorem of_eq_iff [NeZero N] {χ : DirichletCharacter ℂ N} {ψ : PrimitiveDirichletCharacter} :
     of χ = ψ ↔ ∃ h : (ψ.level : ℕ) ∣ N, changeLevel h ψ.character = χ := by
   refine ⟨?_, fun ⟨h, hψ⟩ => eq_of_changeLevel_eq (level_of_dvd χ) h ?_⟩
@@ -167,7 +184,7 @@ theorem of_injective [NeZero N] : Function.Injective (of (N := N)) := fun χ χ'
 theorem of_character (ψ : PrimitiveDirichletCharacter) : of ψ.character = ψ :=
   of_eq_iff.2 ⟨dvd_rfl, changeLevel_self _⟩
 
-/-- **The bundle does not depend on the presentation**: a character and its lift to a multiple of
+/-- *The bundle does not depend on the presentation*: a character and its lift to a multiple of
 its level have the same bundle. -/
 @[simp]
 theorem of_changeLevel [NeZero N] (h : M ∣ N) (χ : DirichletCharacter ℂ M) :
@@ -178,21 +195,21 @@ theorem of_changeLevel [NeZero N] (h : M ∣ N) (χ : DirichletCharacter ℂ M) 
   exact of_eq_iff.2 ⟨(level_of_dvd χ).trans h, by
     rw [changeLevel_trans _ (level_of_dvd χ) h, changeLevel_character_of]⟩
 
-/-- The trivial bundle: the character modulo `1`. -/
+/-- The trivial bundle: the character modulo $`1`. -/
 noncomputable instance : One PrimitiveDirichletCharacter :=
   ⟨⟨1, 1, isPrimitive_one_level_one⟩⟩
 
-/-- The trivial bundle has level `1`. -/
+/-- The trivial bundle has level $`1`. -/
 @[simp]
 theorem level_one : (1 : PrimitiveDirichletCharacter).level = 1 :=
   (rfl)
 
-/-- The character of the trivial bundle is the character modulo `1`. -/
+/-- The character of the trivial bundle is the character modulo $`1`. -/
 @[simp]
 theorem character_one : (1 : PrimitiveDirichletCharacter).character = 1 :=
   (rfl)
 
-/-- The character of the trivial bundle takes the value `1` at every natural number. -/
+/-- The character of the trivial bundle takes the value $`1` at every natural number. -/
 theorem character_one_apply (n : ℕ) : (1 : PrimitiveDirichletCharacter).character n = 1 := by
   rw [character_one]
   exact MulChar.one_apply (isUnit_of_subsingleton (n : ZMod 1))
@@ -209,8 +226,8 @@ theorem of_eq_one_iff [NeZero N] {χ : DirichletCharacter ℂ N} : of χ = 1 ↔
   obtain ⟨hd, hχ⟩ := of_eq_iff.1 h
   rw [← hχ, character_one, changeLevel_one]
 
-/-- The bundle of the pullback of a character `χ` along a surjection `f` onto its domain is
-trivial exactly when `χ` is. -/
+/-- The bundle of the pullback of a character {lean}`χ` along a surjection {lean}`f` onto its domain
+is trivial exactly when {lean}`χ` is. -/
 theorem of_ofUnitHom_comp_eq_one_iff [NeZero N] {G : Type*} [MulOneClass G]
     {f : (ZMod N)ˣ →* G} (hf : Function.Surjective f) {χ : G →* ℂˣ} :
     of (MulChar.ofUnitHom (χ.comp f)) = 1 ↔ χ = 1 := by
@@ -242,7 +259,7 @@ theorem of_inv [NeZero N] (χ : DirichletCharacter ℂ N) : of χ⁻¹ = (of χ)
 
 /-! ### The group of primitive characters -/
 
-/-- **The product of primitive Dirichlet characters**: the primitive character inducing the
+/-- *The product of primitive Dirichlet characters*: the primitive character inducing the
 product of their characters at the least common multiple of their levels. -/
 noncomputable instance : Mul PrimitiveDirichletCharacter :=
   ⟨fun ψ ψ' ↦ of (ψ.character.mul ψ'.character)⟩
@@ -259,8 +276,8 @@ theorem level_mul_dvd {ψ ψ' : PrimitiveDirichletCharacter} (h : (ψ.level : �
   rw [mul_def]
   exact (level_of_dvd _).trans (Nat.lcm_dvd h h')
 
-/-- **Products of bundles, read at a common multiple of the levels**: there the character of
-`ψψ'` is the product of the characters of `ψ` and `ψ'`. -/
+/-- *Products of bundles, read at a common multiple of the levels*: there the character of
+$`\psi\psi'` is the product of the characters of {lean}`ψ` and {lean}`ψ'`. -/
 theorem changeLevel_character_mul {ψ ψ' : PrimitiveDirichletCharacter} (h : (ψ.level : ℕ) ∣ L)
     (h' : (ψ'.level : ℕ) ∣ L) :
     changeLevel (level_mul_dvd h h') (ψ * ψ').character =
@@ -277,7 +294,7 @@ theorem changeLevel_character_mul {ψ ψ' : PrimitiveDirichletCharacter} (h : (�
   rw [changeLevel_trans _ h₀ (Nat.lcm_dvd h h'), hlcm _ (mul_def ψ ψ') h₀, DirichletCharacter.mul,
     map_mul, ← changeLevel_trans, ← changeLevel_trans]
 
-/-- **The bundle of a product, read at any common multiple of the levels**, is the product of
+/-- *The bundle of a product, read at any common multiple of the levels*, is the product of
 the bundles. -/
 theorem of_changeLevel_mul_changeLevel [NeZero N] [NeZero M] [NeZero L] (hN : N ∣ L)
     (hM : M ∣ L) (χ : DirichletCharacter ℂ N) (χ' : DirichletCharacter ℂ M) :
@@ -292,7 +309,7 @@ theorem of_changeLevel_mul_changeLevel [NeZero N] [NeZero M] [NeZero L] (hN : N 
 theorem of_mul [NeZero N] (χ χ' : DirichletCharacter ℂ N) : of (χ * χ') = of χ * of χ' := by
   simpa only [changeLevel_self] using of_changeLevel_mul_changeLevel dvd_rfl dvd_rfl χ χ'
 
-/-- **The group of primitive Dirichlet characters.** Characters are identified with the
+/-- *The group of primitive Dirichlet characters.* Characters are identified with the
 primitive characters inducing them; the product is the primitive character inducing the product
 at a common modulus, and the inverse is the inverse character. -/
 noncomputable instance instCommGroup : CommGroup PrimitiveDirichletCharacter where
@@ -323,12 +340,12 @@ noncomputable instance instCommGroup : CommGroup PrimitiveDirichletCharacter whe
     exact mul_comm _ _
 
 variable (N) in
-/-- **The bundle map at a fixed level**, as a homomorphism from the Dirichlet characters modulo
-`N` to the group of primitive Dirichlet characters. It is injective (`of_injective`). -/
+/-- *The bundle map at a fixed level*, as a homomorphism from the Dirichlet characters modulo
+{lean}`N` to the group of primitive Dirichlet characters. It is injective ({name}`of_injective`). -/
 noncomputable def ofMonoidHom [NeZero N] : DirichletCharacter ℂ N →* PrimitiveDirichletCharacter :=
   MonoidHom.mk' of of_mul
 
-/-- `ofMonoidHom N` sends a character to its bundle. -/
+/-- {lean}`ofMonoidHom N` sends a character to its bundle. -/
 @[simp]
 theorem ofMonoidHom_apply [NeZero N] (χ : DirichletCharacter ℂ N) : ofMonoidHom N χ = of χ :=
   (rfl)

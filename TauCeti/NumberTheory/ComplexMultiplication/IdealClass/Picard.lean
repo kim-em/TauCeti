@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.ComplexMultiplication.Ideal.Period
 public import TauCeti.NumberTheory.ComplexMultiplication.HomothetyClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic invariants of invertible ideal classes
@@ -15,12 +18,13 @@ The identification of the Picard group with the units of the ideal-class monoid 
 injective map from invertible ideal classes to their elliptic invariants. These values are
 algebraic integers, and the map agrees with the invariant of a representative fractional ideal
 and with the invariant of the homothety class of lattices attached to the Picard class
-(`TauCeti.GlobalNumberFields.NumberFieldOrder.j_picEquivHomothetyClass`).
+({forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.j_picEquivHomothetyClass`).
 
 ## Provenance
 
-Xiangmiao Yin proves that the elliptic invariant distinguishes invertible ideal classes in
-[the formalization of Cox, Theorem 10.9](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Orders.lean#L1307-L1319).
+Xiangmiao Yin proves that the elliptic invariant distinguishes invertible ideal classes in [the
+formalization of Cox, Theorem
+10.9](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Orders.lean#L1307-L1319).
 -/
 
 public noncomputable section
@@ -33,7 +37,8 @@ namespace IdealClassMonoid
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 
-/-- The elliptic invariant of an invertible ideal class of `O` at the nonreal embedding `σ`. -/
+/-- The elliptic invariant of an invertible ideal class of {lean}`O` at the nonreal embedding
+{lean}`σ`. -/
 def picJInvariant (hK : Module.finrank ℚ K = 2) {σ : K →+* ℂ}
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c : Pic O) : ℂ :=
   ((picEquivUnits O c : (IdealClassMonoid O)ˣ) : IdealClassMonoid O).jInvariant hK hσ

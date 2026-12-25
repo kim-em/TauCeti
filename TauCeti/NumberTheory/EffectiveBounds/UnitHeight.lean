@@ -7,21 +7,25 @@ module
 
 public import TauCeti.NumberTheory.Height.Counting
 public import TauCeti.NumberTheory.NumberField.Units.Log.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit height gap for nontorsion units
 
-There are at most `unitPowerCountBound d` algebraic integers of degree at most `d` whose
-conjugates have modulus at most two. If a unit has relative logarithmic height less than
-`log 2 / (unitPowerCountBound d + 1)`, its first `unitPowerCountBound d + 1` powers all
-belong to this set. Two powers coincide, so the unit is torsion.
+There are at most {forward_lean (ns := TauCeti.NumberField.Units)}`unitPowerCountBound d` algebraic
+integers of degree at most $`d` whose conjugates have modulus at most two. If a unit has relative
+logarithmic height less than $`\log 2 / (\operatorname{unitPowerCountBound}(d) + 1)`, its first
+{forward_lean (ns := TauCeti.NumberField.Units)}`unitPowerCountBound d + 1` powers all belong to
+this set. Two powers coincide, so the unit is torsion.
 
 This gives a deliberately coarse, explicit degree-only lower bound for the height of every
 nontorsion unit. Unlike a minimum obtained from qualitative Northcott finiteness, the bound
-is a finite sum of natural-number expressions and `log 2`. The same gap holds for every
+is a finite sum of natural-number expressions and $`\log 2`. The same gap holds for every
 nonzero algebraic integer of infinite multiplicative order.
 
-The counting input is `TauCeti.finite_setOf_isIntegral_house_le`; the proof does not require
+The counting input is {name}`TauCeti.finite_setOf_isIntegral_house_le`; the proof does not require
 a lower bound for Mahler measure such as Dobrowolski's theorem.
 -/
 
@@ -32,7 +36,7 @@ open scoped NumberField
 
 namespace TauCeti.NumberField.Units
 
-/-- An explicit upper bound on the number of algebraic integers of degree at most `d` with
+/-- An explicit upper bound on the number of algebraic integers of degree at most {lean}`d` with
 house at most two. -/
 def unitPowerCountBound (d : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (d + 1), k * (2 * 4 ^ k + 1) ^ k
@@ -55,7 +59,7 @@ theorem unitHeightLowerBound_pos (d : ℕ) : 0 < unitHeightLowerBound d := by
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Explicit height gap for algebraic integers.** A nonzero algebraic integer of
+/-- *Explicit height gap for algebraic integers.* A nonzero algebraic integer of
 infinite multiplicative order has relative logarithmic height at least the explicit
 bounded-power constant. The nonzero hypothesis is necessary because zero has height zero. -/
 theorem unitHeightLowerBound_le_logHeight₁_of_isIntegral {x : K}
@@ -103,8 +107,8 @@ theorem unitHeightLowerBound_le_logHeight₁_of_isIntegral {x : K}
     (fun _ _ _ _ h ↦ hinj h) hS
   omega
 
-/-- **Explicit unit height gap.** Every nontorsion unit of a degree-`d` number field has
-relative logarithmic height at least `log 2 / (unitPowerCountBound d + 1)`. -/
+/-- *Explicit unit height gap.* Every nontorsion unit of a degree-$`d` number field has
+relative logarithmic height at least $`\log 2 / (\operatorname{unitPowerCountBound}(d) + 1)`. -/
 theorem unitHeightLowerBound_le_logHeight₁ {u : (𝓞 K)ˣ} (hu : u ∉ torsion K) :
     unitHeightLowerBound (Module.finrank ℚ K) ≤ logHeight₁ (u : K) := by
   apply unitHeightLowerBound_le_logHeight₁_of_isIntegral

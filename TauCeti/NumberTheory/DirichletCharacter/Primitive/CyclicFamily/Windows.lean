@@ -11,27 +11,32 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.CyclicFamily.Bas
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroFree
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection
 
+set_option doc.verso true
+
 /-!
 # Zero-freeness from cyclic-family Riesz windows
 
 Apply the windowed Landau theorem to weighted sums over the primitive characters inducing
 powers of a fixed Dirichlet character. Such bounds for every cyclic family at exponents
-arbitrarily close to `1/2` from above imply the generalized Riemann hypothesis, including
+arbitrarily close to $`1/2` from above imply the generalized Riemann hypothesis, including
 for imprimitive characters.
 
 This is the implication from Riesz windows to zero-freeness in Levent Alpöge's
-`UpperTheory.Comparison₂.formB` in `Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean`
-of the [published formalization][alpoege].
+the source's lemma UpperTheory.Comparison₂.formB in
+[Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean][Imports] of the [published
+formalization][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+
+[Imports]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Weighted Riesz windows of a primitive cyclic family at every exponent above `σ`
-exclude zeros to the right of `σ` for all members of that family. The positive weights
+/-- Weighted Riesz windows of a primitive cyclic family at every exponent above {lean}`σ`
+exclude zeros to the right of {lean}`σ` for all members of that family. The positive weights
 and the window ratio may vary with the exponent. -/
 theorem zeroFreeRightOf_of_hasWindows_cyclicFamily_riesz
     {ψ : PrimitiveDirichletCharacter} {σ : ℝ} (hσ : 0 ≤ σ)
@@ -56,8 +61,9 @@ theorem zeroFreeRightOf_of_hasWindows_cyclicFamily_riesz
       (fun _ _ ↦ zero_mul _)]
     simpa only [Set.mem_ofPred_eq, add_sub_cancel] using hy
 
-/-- If every primitive cyclic family admits positive weighted Riesz windows at every
-exponent `1/2 + ε` with `ε > 0`, then `GRH` holds for all Dirichlet characters. -/
+/-- If every primitive cyclic family admits positive weighted Riesz windows at every exponent
+$`1/2 + \varepsilon` with $`\varepsilon > 0`, then {name}`GRH` holds for all Dirichlet characters.
+-/
 theorem grh_of_hasWindows_cyclicFamily_riesz
     (hwin : ∀ ψ : PrimitiveDirichletCharacter, ∀ ε > (0 : ℝ),
       ∃ (w : PrimitiveDirichletCharacter → ℝ) (L : ℝ),

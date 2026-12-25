@@ -18,51 +18,58 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.MulChar.Galois.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial zeros of imprimitive Dirichlet L-functions
 
-Mathlib's `DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos` locates the zeros of the
-L-function of a *primitive* Dirichlet character in the closed left half-plane: they are the poles
-of its gamma factor. This file removes the primitivity assumption in the open left half-plane.
-Raising the level of a character multiplies its L-function by the Euler factors
-`1 - χ(p) p⁻ˢ` at the new primes, and for `Re s < 0` each of them has a term of absolute value
-`0` or `p^(-Re s) > 1`, so it does not vanish
-(`DirichletCharacter.prod_one_sub_mul_prime_cpow_ne_zero`).
+Mathlib's {name}`DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos` locates the zeros of the
+L-function of a _primitive_ Dirichlet character in the closed left half-plane: they are the poles of
+its gamma factor. This file removes the primitivity assumption in the open left half-plane. Raising
+the level of a character multiplies its L-function by the Euler factors $`1 - \chi(p) p^{-s}` at the
+new primes, and for $`\operatorname{Re} s < 0` each of them has a term of absolute value $`0` or
+$`p^{-\operatorname{Re} s} > 1`, so it does not vanish
+({name}`DirichletCharacter.prod_one_sub_mul_prime_cpow_ne_zero`).
 
-At the negative integers `-k`, the zero is there exactly when `χ(-1) = (-1)ᵏ`. Through
-`L(χ, 1 - k) = -Bₖ,χ / k` this decides the vanishing of the generalized Bernoulli numbers
-`Bₖ,χ` of every character, primitive or not, for `k ≥ 2`: `Bₖ,χ ≠ 0` exactly when
-`χ(-1) = (-1)ᵏ`. For `k = 1` the imprimitive statement fails: the odd character modulo `21`
-induced by the odd character `χ₀` modulo `3` has `B₁,χ = 0`, because of the Euler factor
-`1 - χ₀(7)` at `7 ≡ 1` modulo `3`.
+At the negative integers $`-k`, the zero is there exactly when $`\chi(-1) = (-1)^k`. Through
+$`L(\chi, 1 - k) = -B_k,\chi / k` this decides the vanishing of the generalized Bernoulli numbers
+$`B_k,\chi` of every character, primitive or not, for $`k \ge 2`: $`B_k,\chi \ne 0` exactly when
+$`\chi(-1) = (-1)^k`. For $`k = 1` the imprimitive statement fails: the odd character modulo $`21`
+induced by the odd character $`\chi_0` modulo $`3` has $`B_1,\chi = 0`, because of the Euler factor
+$`1 - \chi_0(7)` at $`7 \equiv 1` modulo $`3`.
 
 ## Main results
 
-* `DirichletCharacter.LFunction_eq_zero_iff_of_re_neg`: for every Dirichlet character `χ` and
-  `Re s < 0`, `L(χ, s) = 0` exactly when `s` is a pole of the gamma factor of `χ`.
-* `DirichletCharacter.LFunction_neg_natCast_eq_zero_iff`: for `k ≥ 1`, `L(χ, -k) = 0` exactly
-  when `χ(-1) = (-1)ᵏ`.
-* `DirichletCharacter.generalizedBernoulli_ne_zero`: for `k ≥ 2` and a character with values in a
-  nonzero `ℚ`-algebra with `χ(-1) = (-1)ᵏ`, `Bₖ,χ ≠ 0`; and
-  `DirichletCharacter.generalizedBernoulli_eq_zero_iff` is the resulting characterization for
-  values in a domain of characteristic zero.
+* {forward}`DirichletCharacter.LFunction_eq_zero_iff_of_re_neg`: for every Dirichlet character
+  $`\chi` and $`\operatorname{Re} s < 0`, $`L(\chi, s) = 0` exactly when $`s` is a pole of the gamma
+  factor of $`\chi`.
+* {forward}`DirichletCharacter.LFunction_neg_natCast_eq_zero_iff`: for $`k \ge 1`,
+  $`L(\chi, -k) = 0` exactly when $`\chi(-1) = (-1)^k`.
+* {forward}`DirichletCharacter.generalizedBernoulli_ne_zero`: for $`k \ge 2` and a character with
+  values in a nonzero $`\mathbb{Q}`-algebra with $`\chi(-1) = (-1)^k`, $`B_k,\chi \ne 0`; and
+  {forward}`DirichletCharacter.generalizedBernoulli_eq_zero_iff` is the resulting characterization
+  for values in a domain of characteristic zero.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Corollaries 10.3 and
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Corollaries 10.3 and
   10.8.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Theorem 4.2 and §4.1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Theorem 4.2 and §4.1.
 
 ## Provenance
 
-The reduction to the primitive character through the Euler factors at the new primes is adapted
-from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-file `src/Lib/Analytic/ZeroSymmetry.lean`, declarations `New.prod_euler_factor_ne_zero` and
-`New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero`, and file
-`src/Lib/Cyclotomic/Voronoi.lean`, declarations `New.OddPart.LFunction_neg_nat_eq_zero_iff` and
-`New.OddPart.sum_mul_bernoulli_ne_zero`. Here the statements are made for the gamma factor in the
-whole open left half-plane and for Tau Ceti's `DirichletCharacter.generalizedBernoulli`.
+The reduction to the primitive character through the Euler factors at the new primes is adapted from
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Analytic/ZeroSymmetry.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Analytic/ZeroSymmetry.lean),
+declarations the source's lemma that the product of the Euler factors is nonzero and the source's
+lemma that either the gamma factor vanishes or the L-function vanishes at $`1 - s`, and file
+[src/Lib/Cyclotomic/Voronoi.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cyclotomic/Voronoi.lean),
+declarations the source's odd-part lemma characterizing when the L-function vanishes at a negative
+integer and the source's odd-part lemma that a sum weighted by Bernoulli values is nonzero. Here the
+statements are made for the gamma factor in the whole open left half-plane and for Tau Ceti's
+{name}`DirichletCharacter.generalizedBernoulli`.
 -/
 
 public section
@@ -71,10 +78,10 @@ open Complex
 
 namespace DirichletCharacter
 
-/-- **Trivial zeros of imprimitive L-functions.** For every Dirichlet character `χ` and every `s`
-with `Re s < 0`, `L(χ, s) = 0` exactly when `s` is a pole of the gamma factor of `χ` (where
-Mathlib's `gammaFactor` takes the value `0`). Primitivity is not needed, in contrast with
-`DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos`. -/
+/-- *Trivial zeros of imprimitive L-functions.* For every Dirichlet character {lean}`χ` and every
+{lean}`s` with $`\operatorname{Re} s < 0`, $`L(\chi, s) = 0` exactly when {lean}`s` is a pole of the
+gamma factor of {lean}`χ` (where Mathlib's {name}`gammaFactor` takes the value $`0`). Primitivity is
+not needed, in contrast with {name}`DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos`. -/
 theorem LFunction_eq_zero_iff_of_re_neg {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}
     (hs : s.re < 0) :
     χ.LFunction s = 0 ↔ χ.gammaFactor s = 0 := by
@@ -103,8 +110,8 @@ theorem exists_eq_neg_natCast_of_LFunction_eq_zero_of_re_neg {N : ℕ} [NeZero N
     push_cast
     linear_combination hn
 
-/-- **Trivial zeros at the negative integers.** For every Dirichlet character `χ`, primitive or
-not, and `k ≥ 1`, `L(χ, -k) = 0` exactly when `χ(-1) = (-1)ᵏ`. -/
+/-- *Trivial zeros at the negative integers.* For every Dirichlet character {lean}`χ`, primitive or
+not, and $`k \ge 1`, $`L(\chi, -k) = 0` exactly when $`\chi(-1) = (-1)^k`. -/
 theorem LFunction_neg_natCast_eq_zero_iff {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     {k : ℕ} (hk : k ≠ 0) :
     χ.LFunction (-k) = 0 ↔ χ (-1) = (-1) ^ k := by
@@ -125,8 +132,8 @@ theorem LFunction_neg_natCast_eq_zero_iff {N : ℕ} [NeZero N] (χ : DirichletCh
       exact_mod_cast hkn
     · rw [hn]; push_cast; ring
 
-/-- For `k ≥ 2` and a complex character with `χ(-1) = (-1)ᵏ`, the generalized Bernoulli number
-`Bₖ,χ` is nonzero: `-Bₖ,χ / k = L(χ, 1 - k)` is not a trivial zero. -/
+/-- For $`k \ge 2` and a complex character with $`\chi(-1) = (-1)^k`, the generalized Bernoulli
+number $`B_k,\chi` is nonzero: $`-B_k,\chi / k = L(\chi, 1 - k)` is not a trivial zero. -/
 private theorem generalizedBernoulli_ne_zero_complex {N : ℕ} [NeZero N]
     {χ : DirichletCharacter ℂ N} {k : ℕ} (hk : 2 ≤ k) (hχ : χ (-1) = (-1) ^ k) :
     χ.generalizedBernoulli k ≠ 0 := by
@@ -141,8 +148,8 @@ private theorem generalizedBernoulli_ne_zero_complex {N : ℕ} [NeZero N]
   rw [hj, pow_succ, pow_succ] at hL
   exact pow_ne_zero j (neg_ne_zero.2 one_ne_zero : (-1 : ℂ) ≠ 0) (by linear_combination hL / 2)
 
-/-- `generalizedBernoulli_ne_zero` for a character with values in a domain: pass to the fraction
-field, then to the subfield generated by the values, which embeds into `ℂ`. -/
+/-- {forward}`generalizedBernoulli_ne_zero` for a character with values in a domain: pass to the
+fraction field, then to the subfield generated by the values, which embeds into $`\mathbb{C}`. -/
 private theorem generalizedBernoulli_ne_zero_of_isDomain {N : ℕ} [NeZero N] {R : Type*} [CommRing R]
     [IsDomain R] [Algebra ℚ R] {χ : DirichletCharacter R N} {k : ℕ} (hk : 2 ≤ k)
     (hχ : χ (-1) = (-1) ^ k) :
@@ -170,10 +177,10 @@ private theorem generalizedBernoulli_ne_zero_of_isDomain {N : ℕ} [NeZero N] {R
   rw [← map_generalizedBernoulli] at hC
   exact fun h ↦ hC (by rw [j.injective (h.trans (map_zero j).symm), map_zero])
 
-/-- **Non-vanishing of generalized Bernoulli numbers.** Let `χ` be a Dirichlet character, not
-necessarily primitive, with values in a nonzero `ℚ`-algebra, and let `k ≥ 2` with
-`χ(-1) = (-1)ᵏ`. Then `Bₖ,χ ≠ 0`. For an imprimitive character this needs the deleted Euler
-factors `1 - χ₀(p) pᵏ⁻¹` to be nonzero, which fails for `k = 1`. -/
+/-- *Non-vanishing of generalized Bernoulli numbers.* Let {lean}`χ` be a Dirichlet character, not
+necessarily primitive, with values in a nonzero $`\mathbb{Q}`-algebra, and let $`k \ge 2` with
+$`\chi(-1) = (-1)^k`. Then $`B_k,\chi \ne 0`. For an imprimitive character this needs the deleted
+Euler factors $`1 - \chi_0(p) p^{k-1}` to be nonzero, which fails for $`k = 1`. -/
 theorem generalizedBernoulli_ne_zero {N : ℕ} [NeZero N] {R : Type*} [CommRing R] [Nontrivial R]
     [Algebra ℚ R] {χ : DirichletCharacter R N} {k : ℕ} (hk : 2 ≤ k) (hχ : χ (-1) = (-1) ^ k) :
     χ.generalizedBernoulli k ≠ 0 := by
@@ -186,9 +193,9 @@ theorem generalizedBernoulli_ne_zero {N : ℕ} [NeZero N] {R : Type*} [CommRing 
   rw [← map_generalizedBernoulli] at h
   exact fun h0 ↦ h (by rw [h0, map_zero])
 
-/-- **Vanishing of generalized Bernoulli numbers.** For `k ≥ 2` and a Dirichlet character `χ`, not
-necessarily primitive, with values in a domain of characteristic zero, `Bₖ,χ = 0` exactly when the
-parities of `χ` and `k` differ. -/
+/-- *Vanishing of generalized Bernoulli numbers.* For $`k \ge 2` and a Dirichlet character
+{lean}`χ`, not necessarily primitive, with values in a domain of characteristic zero,
+$`B_k,\chi = 0` exactly when the parities of {lean}`χ` and {lean}`k` differ. -/
 theorem generalizedBernoulli_eq_zero_iff {N : ℕ} [NeZero N] {R : Type*} [CommRing R] [IsDomain R]
     [Algebra ℚ R] {χ : DirichletCharacter R N} {k : ℕ} (hk : 2 ≤ k) :
     χ.generalizedBernoulli k = 0 ↔ χ (-1) = -(-1) ^ k := by

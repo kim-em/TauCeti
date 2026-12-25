@@ -11,16 +11,21 @@ public import TauCeti.RingTheory.Henselian.Teichmuller.Basic
 public import TauCeti.RingTheory.Henselian.Integral
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.KerProdEquiv
 import Mathlib.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Teichmüller splitting of norm-compatible cyclotomic units
 
-The relative norm raises scalars to the power `p`, so it fixes Teichmüller representatives
-of nonzero residues in `ZMod p`. Their stationary systems give a section `teichTower` of
-the common residue map. The equivalence `unitSplit` separates this finite factor from the
-principal units on which one studies the Iwasawa action. At `p = 2` the finite factor is trivial.
+The relative norm raises scalars to the power $`p`, so it fixes Teichmüller representatives of
+nonzero residues in {forward_lean}`ZMod p`. Their stationary systems give a section
+{forward (full := TauCeti.padicCyclotomicField.teichTower)}`teichTower` of the common residue map.
+The equivalence {forward (full := TauCeti.padicCyclotomicField.unitSplit)}`unitSplit` separates this
+finite factor from the principal units on which one studies the Iwasawa action. At $`p = 2` the
+finite factor is trivial.
 
-See J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+See J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
 Essential Number Theory 4 (2025), §9 and Lemmas 12.2–12.3 for the odd-prime setting.
 -/
 
@@ -93,7 +98,7 @@ theorem unitNormLimitResidue_teichTower (r : (ZMod p)ˣ) :
 theorem teichTower_pow_sub_one (r : (ZMod p)ˣ) : teichTower p Ω r ^ (p - 1) = 1 := by
   rw [← map_pow, ZMod.units_pow_card_sub_one_eq_one, map_one]
 
-/-- The common residue determines a system of order dividing `p - 1` uniquely. -/
+/-- The common residue determines a system of order dividing $`p - 1` uniquely. -/
 theorem teichTower_eq_iff {r : (ZMod p)ˣ} {u : unitNormLimit p Ω} :
     teichTower p Ω r = u ↔ u ^ (p - 1) = 1 ∧ unitNormLimitResidue p Ω u = r := by
   refine ⟨by rintro rfl; simp, ?_⟩

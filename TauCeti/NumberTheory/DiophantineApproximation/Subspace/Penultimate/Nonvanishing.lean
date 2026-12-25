@@ -10,46 +10,53 @@ public import TauCeti.NumberTheory.Height.Subspace.Basic
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.GeneralizedRothLemma.Hyperplane
 import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A nonvanishing derivative at a grid point of a chain of hyperplanes
 
-Let `K` be a number field, `F` a finite set of linear forms on `ι → K` and `m ≥ 1` a number of
-blocks. Take `η > 0` with `4 log (2 #F) < card ι (card ι + 1) η² m`, so that Siegel's lemma gives
-the multihomogeneous auxiliary polynomial `P` of multidegree `d`, whose derivatives of weighted
-order at most `m η` have coefficients, in the coordinates given by any invertible matrix with rows
-in `F`, concentrated in the band `|∑ h, J (h, i) / d h - m / card ι| ≤ 2 m (card ι - 1) η`.
-Take `0 < σ ≤ 1 / 2` with `4 σ ^ (1 / 2 ^ (m - 1)) < η`.
+Let $`K` be a number field, $`F` a finite set of linear forms on $`\iota \to K` and $`m \ge 1` a
+number of blocks. Take $`\eta > 0` with
+$`4 \log(2 \# F) < \operatorname{card} \iota \, (\operatorname{card} \iota + 1) \, \eta^2 m`, so
+that Siegel's lemma gives the multihomogeneous auxiliary polynomial $`P` of multidegree $`d`, whose
+derivatives of weighted order at most $`m \eta` have coefficients, in the coordinates given by any
+invertible matrix with rows in $`F`, concentrated in the band
+$`\left|\sum_h J(h, i) / d(h) - m / \operatorname{card} \iota\right| \le 2 m (\operatorname{card} \iota - 1) \eta`.
+Take $`0 < \sigma \le 1 / 2` with $`4 \sigma^{1 / 2^{m - 1}} < \eta`.
 
-`TauCeti.NumberField.exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero` states that there
-are constants `C₃`, `C` and `D₀` such that the following holds for every multidegree `d` with
-`D₀ ≤ d h` and `d (h + 1) ≤ σ d h`, and every family of hyperplanes `V h` of `ι → K`, spanned by
-vectors `y h a`, with `C ∑ h', d h' ≤ d h · h(V h)`. There is a multihomogeneous `R` of
-multidegree at most `d` with coefficients in that band and height at most `C₃ ∑ h, d h`.
-It is nonzero at a point `(∑ a, z h a • y h a)_h` with integers `|z h a| ≤ 2 card τ / η + 1`.
+{forward}`TauCeti.NumberField.exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero` states that
+there are constants $`C_3`, $`C` and $`D_0` such that the following holds for every multidegree $`d`
+with $`D_0 \le d h` and $`d (h + 1) \le \sigma d h`, and every family of hyperplanes $`V(h)` of
+$`\iota \to K`, spanned by vectors $`y(h, a)`, with $`C \sum_{h'} d(h') \le d(h) \cdot h(V(h))`.
+There is a multihomogeneous $`R` of multidegree at most $`d` with coefficients in that band and
+height at most $`C_3 \sum_h d(h)`. It is nonzero at a point
+$`\left(\sum_a z(h, a) \cdot y(h, a)\right)_h` with integers
+$`|z h a| \le 2 \operatorname{card} \tau / \eta + 1`.
 
 This is the half of the penultimate-minimum theorem that does not look at absolute values: a
 chain of hyperplanes of large height carries such a point, and the product formula then bounds
-`R` at that point (Bombieri–Gubler, Theorem 7.5.13, Steps IV–VI; Evertse 1996, §7).
+$`R` at that point (Bombieri–Gubler, Theorem 7.5.13, Steps IV–VI; Evertse 1996, §7).
 
-The proof combines three results. Siegel's lemma gives `P`
-(`MvPolynomial.exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_hasseDeriv_eq_zero`). The
-generalized Roth lemma along the chain of hyperplanes gives a derivative of `P` of weighted
-order at most `2 m σ ^ (1 / 2 ^ (m - 1)) < m η / 2` that survives on `∏ h, V h`
-(`MvPolynomial.exists_sum_div_le_aeval_hasseDeriv_ne_zero`), and Evertse's grid lemma moves it to
-an integer point at the cost of weighted order `m card τ / B < m η / 2`
-(`MvPolynomial.IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_blockLinearForm_le`).
+The proof combines three results. Siegel's lemma gives $`P`
+({name}`MvPolynomial.exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_hasseDeriv_eq_zero`).
+The generalized Roth lemma along the chain of hyperplanes gives a derivative of $`P` of weighted
+order at most $`2 m \sigma^{1 / 2^{m - 1}} < m \eta / 2` that survives on $`\prod_h V(h)`
+({name}`MvPolynomial.exists_sum_div_le_aeval_hasseDeriv_ne_zero`), and Evertse's grid lemma moves it
+to an integer point at the cost of weighted order $`m \operatorname{card} \tau / B < m \eta / 2`
+({name}`MvPolynomial.IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_blockLinearForm_le`).
 
 ## Main results
 
-* `TauCeti.NumberField.exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero`: the nonvanishing
-  derivative at a grid point of a chain of hyperplanes.
+* {forward}`TauCeti.NumberField.exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero`: the
+  nonvanishing derivative at a grid point of a chain of hyperplanes.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem 7.5.13, Steps IV–VI.
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compos. Math. **101**
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compos. Math. *101*
   (1996), §7.
 -/
 
@@ -63,8 +70,9 @@ namespace TauCeti.NumberField
 variable {K ι : Type*} [Field K] [Fintype ι]
 
 /-- The height hypothesis of the generalized Roth lemma along hyperplanes, from a height bound
-`L ≤ C₂ ∑ h, d h` and `(card ι - 1) σ⁻¹ (C₂ + 4 m [K : ℚ]) ∑ h', d h' ≤ x`, as
-`d 0 ≤ ∑ h', d h'`. -/
+{lean}`L ≤ C₂ * ∑ h, (d h : ℝ)` and
+$`(\operatorname{card} \iota - 1) \, \sigma^{-1} (C_2 + 4 m [K : \mathbb{Q}]) \sum_{h'} d(h') \le x`,
+as {lean}`d 0 ≤ ∑ h', d h'`. -/
 private theorem card_sub_one_mul_inv_mul_logHeight_add_le [NumberField K] [Nonempty ι] {m : ℕ}
     [NeZero m] {d : Fin m → ℕ} {σ L C₂ x : ℝ} (hσ₀ : 0 < σ) (hL : L ≤ C₂ * ∑ h, (d h : ℝ))
     (hx : (Fintype.card ι - 1) * σ⁻¹ * (C₂ + 4 * m * finrank ℚ K) * ∑ h', (d h' : ℝ) ≤ x) :
@@ -82,16 +90,20 @@ private theorem card_sub_one_mul_inv_mul_logHeight_add_le [NumberField K] [Nonem
         nlinarith
     _ = _ := by ring
 
-/-- **A nonvanishing derivative at a grid point of a chain of hyperplanes** (Bombieri–Gubler,
-Theorem 7.5.13, Steps IV–VI). Let `F` be a finite set of linear forms on `ι → K` and `m ≥ 1`, with
-`4 log (2 #F) < card ι (card ι + 1) η² m` and `0 < σ ≤ 1 / 2`, `4 σ ^ (1 / 2 ^ (m - 1)) < η`.
-There are `C₃`, `C` and `D₀ > 0` such that for every multidegree `d` with `D₀ ≤ d h` and
-`d (h + 1) ≤ σ d h`, and all vectors `y h a` spanning hyperplanes `V h` with
-`C ∑ h', d h' ≤ d h · h(V h)`, there are a multihomogeneous `R` of multidegree at most `d`, with
-`log H(R) ≤ C₃ ∑ h, d h`, and integers `|z h a| ≤ 2 card τ / η + 1`, such that `R` does not vanish
-at the point `(∑ a, z h a • y h a)_h`. For every invertible matrix `A` with rows in `F`, the
-coefficients of `R` in the coordinates `A` are supported in the band
-`|∑ h, J (h, i) / d h - m / card ι| ≤ 2 m (card ι - 1) η`. -/
+/-- *A nonvanishing derivative at a grid point of a chain of hyperplanes* (Bombieri–Gubler, Theorem
+7.5.13, Steps IV–VI). Let {lean}`F` be a finite set of linear forms on $`\iota \to K` and
+$`m \ge 1`, with
+$`4 \log(2 \# F) < \operatorname{card} \iota \, (\operatorname{card} \iota + 1) \, \eta^2 m` and
+$`0 < \sigma \le 1 / 2`, $`4 \sigma^{1 / 2^{m - 1}} < \eta`. There are $`C_3`, {name}`C` and
+$`D_0 > 0` such that for every multidegree $`d` with $`D_0 \le d h` and $`d (h + 1) \le \sigma d h`,
+and all vectors $`y(h, a)` spanning hyperplanes $`V(h)` with
+$`C \sum_{h'} d(h') \le d(h) \cdot h(V(h))`, there are a multihomogeneous $`R` of multidegree at
+most $`d`, with $`\log H(R) \le C_3 \sum_h d(h)`, and integers
+$`|z h a| \le 2 \operatorname{card} \tau / \eta + 1`, such that $`R` does not vanish at the point
+$`\left(\sum_a z(h, a) \cdot y(h, a)\right)_h`. For every invertible matrix $`A` with rows in
+{lean}`F`, the coefficients of $`R` in the coordinates $`A` are supported in the band
+$`\left|\sum_h J(h, i) / d(h) - m / \operatorname{card} \iota\right| \le 2 m (\operatorname{card} \iota - 1) \eta`.
+-/
 theorem exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero [NumberField K] [LinearOrder ι]
     [Nontrivial ι] {m : ℕ} [NeZero m] (F : Finset (ι → K)) {η : ℝ}
     (hm : 4 * Real.log (2 * #F) < Fintype.card ι * (Fintype.card ι + 1) * η ^ 2 * m)

@@ -12,46 +12,55 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SumOverResidueClass
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Catalan's constant and `L(2, χ₋₃)`
+# Catalan's constant and $`L(2, \chi_{-3})`
 
 This file defines the two real constants
 
-* `G = ∑_{n ≥ 0} (-1)ⁿ / (2n + 1)²`, Catalan's constant (`TauCeti.catalanConstant`), and
-* `L(2, χ₋₃) = ∑_{n ≥ 0} (1 / (3n + 1)² - 1 / (3n + 2)²)` (`TauCeti.lchi3`),
+* $`G = \sum_{n \ge 0} (-1)^n / (2n + 1)^2`, Catalan's constant
+  ({forward}`TauCeti.catalanConstant`), and
+* $`L(2, \chi_{-3}) = \sum_{n \ge 0} (1 / (3n + 1)^2 - 1 / (3n + 2)^2)` ({forward}`TauCeti.lchi3`),
 
-and identifies them with the values at `s = 2` of the Dirichlet `L`-functions of the
-nontrivial characters modulo `4` and modulo `3`. The character modulo `4` is Mathlib's `ZMod.χ₄`,
-and the character modulo `3` is the quadratic character `quadraticChar (ZMod 3)`, that is, the
-Legendre symbol `(· / 3)`, which is the Kronecker symbol `(-3 / ·)`.
+and identifies them with the values at $`s = 2` of the Dirichlet $`L`-functions of the nontrivial
+characters modulo $`4` and modulo $`3`. The character modulo $`4` is Mathlib's {name}`ZMod.χ₄`, and
+the character modulo $`3` is the quadratic character {lean}`quadraticChar (ZMod 3)`, that is, the
+Legendre symbol $`(\cdot / 3)`, which is the Kronecker symbol $`(-3 / \cdot)`.
 
 These are the special values in the volumes of the hyperbolic three-manifolds attached to the
 Gaussian and Eisenstein integers: they appear as the values of the log-sine integrals
-`∫₀^θ log (2 sin u) du` at `θ = π/4, π/6, π/3`, and in the factorizations
-`ζ_{ℚ(i)}(2) = ζ(2) G` and `ζ_{ℚ(√-3)}(2) = ζ(2) L(2, χ₋₃)`. Mathlib's `catalan` is the sequence
-of Catalan numbers, an unrelated object.
+$`\int_0^\theta \log(2 \sin u) \, du` at $`\theta = \pi/4, \pi/6, \pi/3`, and in the factorizations
+$`\zeta_{\mathbb{Q}(i)}(2) = \zeta(2) G` and
+$`\zeta_{\mathbb{Q}(\sqrt{-}3)}(2) = \zeta(2) L(2, \chi_{-3})`. Mathlib's
+{name (scope := "Mathlib.Combinatorics.Enumerative.Catalan")}`catalan` is the sequence of Catalan
+numbers, an unrelated object.
 
-The identification is a regrouping of `∑ χ(n) / n²` by residue classes: for `χ₄` the even terms
-vanish and the term at `2m + 1` is `(-1)ᵐ / (2m + 1)²`; for the character modulo `3` the terms at
-multiples of `3` vanish and the other two classes give the two halves of each summand of
-`L(2, χ₋₃)`.
+The identification is a regrouping of $`\sum \chi(n) / n^2` by residue classes: for $`\chi_4` the
+even terms vanish and the term at $`2m + 1` is $`(-1)^m / (2m + 1)^2`; for the character modulo $`3`
+the terms at multiples of $`3` vanish and the other two classes give the two halves of each summand
+of $`L(2, \chi_{-3})`.
 
 ## Main results
 
-* `TauCeti.hasSum_catalanConstant`, `TauCeti.hasSum_lchi3`: the defining series converge.
-* `TauCeti.hasSum_χ₄_div_sq`: `∑_{n ≥ 1} χ₄(n) / n² = G`.
-* `TauCeti.hasSum_quadraticChar_zmod_three_div_sq`: `∑_{n ≥ 1} (n / 3) / n² = L(2, χ₋₃)`.
-* `TauCeti.sin_two_mul_natCast_mul_pi_div_three_eq_quadraticChar`:
-  `sin (2πm / 3) = (√3 / 2) (m / 3)` for natural `m`.
-* `TauCeti.LFunction_χ₄_two`: `L(2, χ₄) = G` for Mathlib's `DirichletCharacter.LFunction`.
-* `TauCeti.LFunction_quadraticChar_zmod_three_two`: `L(2, (· / 3)) = L(2, χ₋₃)`.
-* `TauCeti.catalanConstant_pos`, `TauCeti.lchi3_pos`: both constants are positive.
+* {forward}`TauCeti.hasSum_catalanConstant`, {forward}`TauCeti.hasSum_lchi3`: the defining series
+  converge.
+* {forward}`TauCeti.hasSum_χ₄_div_sq`: $`\sum_{n \ge 1} \chi_4(n) / n^2 = G`.
+* {forward}`TauCeti.hasSum_quadraticChar_zmod_three_div_sq`:
+  $`\sum_{n \ge 1} (n / 3) / n^2 = L(2, \chi_{-3})`.
+* {forward}`TauCeti.sin_two_mul_natCast_mul_pi_div_three_eq_quadraticChar`:
+  $`\sin(2\pi m / 3) = (\sqrt{3} / 2) (m / 3)` for natural $`m`.
+* {forward}`TauCeti.LFunction_χ₄_two`: $`L(2, \chi_4) = G` for Mathlib's
+  {name}`DirichletCharacter.LFunction`.
+* {forward}`TauCeti.LFunction_quadraticChar_zmod_three_two`: $`L(2, (\cdot / 3)) = L(2, \chi_{-3})`.
+* {forward}`TauCeti.catalanConstant_pos`, {forward}`TauCeti.lchi3_pos`: both constants are positive.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4.
-* J. Milnor, *Hyperbolic geometry: the first 150 years*, Bull. AMS 6 (1982), 9–24.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4.
+* J. Milnor, _Hyperbolic geometry: the first 150 years_, Bull. AMS 6 (1982), 9–24.
 -/
 
 public section
@@ -60,32 +69,38 @@ open Finset ZMod
 
 namespace TauCeti
 
-/-- Catalan's constant `G = ∑_{n ≥ 0} (-1)ⁿ / (2n + 1)² = 1 - 1/9 + 1/25 - ⋯ ≈ 0.915966`.
-This is not Mathlib's `catalan`, the sequence of Catalan numbers. -/
+/-- Catalan's constant
+$`G = \sum_{n \ge 0} (-1)^n / (2n + 1)^2 = 1 - 1/9 + 1/25 - \cdots \approx 0.915966`. This is not
+Mathlib's {name (scope := "Mathlib.Combinatorics.Enumerative.Catalan")}`catalan`, the sequence of
+Catalan numbers. -/
 noncomputable def catalanConstant : ℝ :=
   ∑' n : ℕ, (-1) ^ n / (2 * n + 1 : ℝ) ^ 2
 
-/-- The constant `L(2, χ₋₃) = ∑_{n ≥ 0} (1 / (3n + 1)² - 1 / (3n + 2)²) ≈ 0.781302`, the value at
-`s = 2` of the `L`-function of the nontrivial character modulo `3`
-(`TauCeti.LFunction_quadraticChar_zmod_three_two`). -/
+/-- The constant
+$`L(2, \chi_{-3}) = \sum_{n \ge 0} (1 / (3n + 1)^2 - 1 / (3n + 2)^2) \approx 0.781302`, the value at
+$`s = 2` of the $`L`-function of the nontrivial character modulo $`3`
+({forward}`TauCeti.LFunction_quadraticChar_zmod_three_two`). -/
 noncomputable def lchi3 : ℝ :=
   ∑' n : ℕ, (1 / (3 * n + 1 : ℝ) ^ 2 - 1 / (3 * n + 2 : ℝ) ^ 2)
 
-/-- The series `∑ (-1)ⁿ / (2n + 1)²` defining Catalan's constant converges (absolutely) to it. -/
+/-- The series $`\sum (-1)^n / (2n + 1)^2` defining Catalan's constant converges (absolutely) to it.
+-/
 theorem hasSum_catalanConstant :
     HasSum (fun n : ℕ ↦ (-1) ^ n / (2 * n + 1 : ℝ) ^ 2) catalanConstant := by
   refine Summable.hasSum (Summable.of_norm ?_)
   simpa [norm_div, norm_pow] using
     (Real.summable_one_div_mul_nat_add_pow_iff (a := 2) two_ne_zero 1).mpr one_lt_two
 
-/-- The series `∑ (1 / (3n + 1)² - 1 / (3n + 2)²)` defining `TauCeti.lchi3` converges to it. -/
+/-- The series $`\sum \left(1 / (3n + 1)^2 - 1 / (3n + 2)^2\right)` defining {name}`TauCeti.lchi3`
+converges to it.
+-/
 theorem hasSum_lchi3 :
     HasSum (fun n : ℕ ↦ 1 / (3 * n + 1 : ℝ) ^ 2 - 1 / (3 * n + 2 : ℝ) ^ 2) lchi3 :=
   (((Real.summable_one_div_mul_nat_add_pow_iff three_ne_zero 1).mpr one_lt_two).sub
     ((Real.summable_one_div_mul_nat_add_pow_iff three_ne_zero 2).mpr one_lt_two)).hasSum
 
-/-- Catalan's constant is the sum of the Dirichlet series of `χ₄` at `s = 2`:
-`∑_{n ≥ 1} χ₄(n) / n² = G`. The term at `n = 0` is `χ₄(0) / 0 = 0`. -/
+/-- Catalan's constant is the sum of the Dirichlet series of {name}`χ₄` at $`s = 2`:
+$`\sum_{n \ge 1} \chi_4(n) / n^2 = G`. The term at $`n = 0` is $`\chi_4(0) / 0 = 0`. -/
 theorem hasSum_χ₄_div_sq :
     HasSum (fun n : ℕ ↦ (χ₄ n : ℝ) / (n : ℝ) ^ 2) catalanConstant := by
   have hev (m : ℕ) : (χ₄ (2 * m : ℕ) : ℝ) / ((2 * m : ℕ) : ℝ) ^ 2 = 0 := by
@@ -100,8 +115,8 @@ theorem hasSum_χ₄_div_sq :
   exact HasSum.even_add_odd (f := fun n : ℕ ↦ (χ₄ n : ℝ) / (n : ℝ) ^ 2)
     (hasSum_zero.congr_fun hev) (hasSum_catalanConstant.congr_fun hodd)
 
-/-- `L(2, χ₋₃)` is the sum of the Dirichlet series of the Legendre symbol `(· / 3)` at `s = 2`:
-`∑_{n ≥ 1} (n / 3) / n² = L(2, χ₋₃)`. The term at `n = 0` is `0`. -/
+/-- $`L(2, \chi_{-3})` is the sum of the Dirichlet series of the Legendre symbol $`(\cdot / 3)` at
+$`s = 2`: $`\sum_{n \ge 1} (n / 3) / n^2 = L(2, \chi_{-3})`. The term at $`n = 0` is $`0`. -/
 theorem hasSum_quadraticChar_zmod_three_div_sq :
     HasSum (fun n : ℕ ↦ (quadraticChar (ZMod 3) n : ℝ) / (n : ℝ) ^ 2) lchi3 := by
   set f : ℕ → ℝ := fun n ↦ (quadraticChar (ZMod 3) n : ℝ) / (n : ℝ) ^ 2
@@ -139,8 +154,8 @@ theorem hasSum_quadraticChar_zmod_three_div_sq :
     ring
 
 open Real in
-/-- On the natural numbers, `sin (2πm / 3)` is `√3 / 2` times the Legendre symbol `(m / 3)`,
-the character `χ₋₃`. -/
+/-- On the natural numbers, $`\sin(2\pi m / 3)` is $`\sqrt{3} / 2` times the Legendre symbol
+$`(m / 3)`, the character $`\chi_{-3}`. -/
 theorem sin_two_mul_natCast_mul_pi_div_three_eq_quadraticChar (m : ℕ) :
     sin (2 * m * (π / 3)) = √3 / 2 * (quadraticChar (ZMod 3) m : ℝ) := by
   obtain ⟨q, r, hr, rfl⟩ : ∃ q r, r < 3 ∧ m = r + 3 * q :=
@@ -159,23 +174,23 @@ theorem sin_two_mul_natCast_mul_pi_div_three_eq_quadraticChar (m : ℕ) :
       sin_pi_div_three, show quadraticChar (ZMod 3) ((2 : ℕ) : ZMod 3) = -1 by decide]
     simp
 
-/-- The value at `s = 2` of the `L`-function of the nontrivial character modulo `4` is Catalan's
-constant: `L(2, χ₄) = G`. -/
+/-- The value at $`s = 2` of the $`L`-function of the nontrivial character modulo $`4` is Catalan's
+constant: $`L(2, \chi_4) = G`. -/
 theorem LFunction_χ₄_two :
     DirichletCharacter.LFunction (χ₄.ringHomComp (Int.castRingHom ℂ)) 2 = catalanConstant :=
   mod_cast DirichletCharacter.LFunction_ringHomComp_natCast_eq_of_hasSum one_lt_two
     hasSum_χ₄_div_sq
 
-/-- The value at `s = 2` of the `L`-function of the nontrivial character modulo `3`, the
-Legendre symbol `(· / 3)`, is `TauCeti.lchi3`. -/
+/-- The value at $`s = 2` of the $`L`-function of the nontrivial character modulo $`3`, the
+Legendre symbol $`(\cdot / 3)`, is {name}`TauCeti.lchi3`. -/
 theorem LFunction_quadraticChar_zmod_three_two :
     DirichletCharacter.LFunction ((quadraticChar (ZMod 3)).ringHomComp (Int.castRingHom ℂ)) 2 =
       lchi3 :=
   mod_cast DirichletCharacter.LFunction_ringHomComp_natCast_eq_of_hasSum one_lt_two
     hasSum_quadraticChar_zmod_three_div_sq
 
-/-- `L(2, χ₋₃)` is positive, since every term `1 / (3n + 1)² - 1 / (3n + 2)²` of its defining
-series is. -/
+/-- $`L(2, \chi_{-3})` is positive, since every term $`1 / (3n + 1)^2 - 1 / (3n + 2)^2` of its
+defining series is. -/
 theorem lchi3_pos : 0 < lchi3 := by
   have hpos (n : ℕ) : 0 < 1 / (3 * n + 1 : ℝ) ^ 2 - 1 / (3 * n + 2 : ℝ) ^ 2 := by
     rw [sub_pos]
@@ -185,7 +200,7 @@ theorem lchi3_pos : 0 < lchi3 := by
   exact hasSum_lchi3.summable.tsum_pos (fun n ↦ (hpos n).le) 0 (hpos 0)
 
 /-- Catalan's constant is positive: grouping the terms in pairs,
-`G = ∑_{m ≥ 0} (1 / (4m + 1)² - 1 / (4m + 3)²)`, a series of positive terms. -/
+$`G = \sum_{m \ge 0} (1 / (4m + 1)^2 - 1 / (4m + 3)^2)`, a series of positive terms. -/
 theorem catalanConstant_pos : 0 < catalanConstant := by
   set f : ℕ → ℝ := fun n ↦ (-1) ^ n / (2 * n + 1 : ℝ) ^ 2
   have hs : Summable f := hasSum_catalanConstant.summable

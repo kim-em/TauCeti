@@ -10,13 +10,15 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Rank
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Ranks of approximation domains in Plücker coordinates
 
-If a domain contains the Plücker vectors of the `p`-subfamilies meeting the first `k` indices
-of a family, its span contains their wedge span. For an independent family of length `k + p`,
+If a domain contains the Plücker vectors of the $`p`-subfamilies meeting the first $`k` indices
+of a family, its span contains their wedge span. For an independent family of length $`k + p`,
 this bounds the rank from below. For a full basis, a proper domain span is exactly that wedge
-span. The same containment bounds the first `N.choose p - 1` minima by one, where `N = k + p`,
+span. The same containment bounds the first $`\binom{N}{p} - 1` minima by one, where $`N = k + p`,
 leaving only the last minimum to estimate for the wedge domain.
 -/
 
@@ -28,8 +30,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [LinearOrder ι]
 
-/-- If the Plücker vectors of the `p`-subfamilies of `y` meeting the first `k` indices lie in an
-approximation domain, their span `wedgeSpan k p y` lies in the span of the domain. -/
+/-- If the Plücker vectors of the {lean}`p`-subfamilies of {lean}`y` meeting the first {lean}`k`
+indices lie in an approximation domain, their span {lean}`wedgeSpan k p y` lies in the span of the
+domain. -/
 theorem wedgeSpan_le_approxSpan_of_forall_plucker_mem {N p k : ℕ}
     {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → Set.powersetCard ι p → Dual K (Set.powersetCard ι p → K)}
@@ -40,9 +43,9 @@ theorem wedgeSpan_le_approxSpan_of_forall_plucker_mem {N p k : ℕ}
     wedgeSpan k p y ≤ approxSpan S₀ L c Q :=
   wedgeSpan_le_iff.2 fun J hJ ↦ mem_approxSpan_of_mem (hyD J hJ)
 
-/-- If an approximation domain contains the Plücker vectors of the `p`-subfamilies of an
-independent family of length `N = k + p` meeting the first `k` indices, its span has dimension
-at least `N.choose p - 1`. -/
+/-- If an approximation domain contains the Plücker vectors of the {lean}`p`-subfamilies of an
+independent family of length $`N = k + p` meeting the first {lean}`k` indices, its span has
+dimension at least {lean}`N.choose p - 1`. -/
 theorem choose_sub_one_le_finrank_approxSpan_of_forall_plucker_mem [Finite ι] {N p k : ℕ}
     {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → Set.powersetCard ι p → Dual K (Set.powersetCard ι p → K)}
@@ -60,8 +63,9 @@ theorem choose_sub_one_le_finrank_approxSpan_of_forall_plucker_mem [Finite ι] {
 
 variable [Fintype ι]
 
-/-- A proper approximation-domain span containing all Plücker vectors of the `p`-subfamilies of
-a basis meeting the first `k` indices is their wedge span when `k + p = card ι`. -/
+/-- A proper approximation-domain span containing all Plücker vectors of the {lean}`p`-subfamilies
+of a basis meeting the first {lean}`k` indices is their wedge span when
+$`k + p = \operatorname{card} \iota`. -/
 theorem approxSpan_eq_wedgeSpan_of_forall_plucker_mem {p k : ℕ}
     {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → Set.powersetCard ι p → Dual K (Set.powersetCard ι p → K)}
@@ -79,9 +83,9 @@ theorem approxSpan_eq_wedgeSpan_of_forall_plucker_mem {p k : ℕ}
   have hwedge := finrank_wedgeSpan_add_one hy hkp
   omega
 
-/-- If an approximation domain contains the Plücker vectors of the `p`-subfamilies of an
-independent family of length `N = k + p` meeting the first `k` indices, its first
-`N.choose p - 1` successive minima over `K` are at most `1`. -/
+/-- If an approximation domain contains the Plücker vectors of the {lean}`p`-subfamilies of an
+independent family of length $`N = k + p` meeting the first {lean}`k` indices, its first
+{lean}`N.choose p - 1` successive minima over {lean}`K` are at most $`1`. -/
 theorem successiveMinimum_le_one_of_forall_plucker_mem {N p k : ℕ} {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → Set.powersetCard ι p → Dual K (Set.powersetCard ι p → K)}
     {c : AbsoluteValue K ℝ → Set.powersetCard ι p → ℝ} {Q : ℝ}

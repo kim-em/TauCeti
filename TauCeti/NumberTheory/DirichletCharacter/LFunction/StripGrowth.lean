@@ -12,41 +12,46 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Bounds
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
 import TauCeti.NumberTheory.LFunctions.Dirichlet.Basic
 import TauCeti.NumberTheory.LFunctions.GammaFactor.Vertical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conductor-uniform growth of Dirichlet `L`-functions on vertical strips
+# Conductor-uniform growth of Dirichlet $`L`-functions on vertical strips
 
-Let `χ` be a primitive nonprincipal Dirichlet character of conductor `N`. On every closed vertical
-strip `a ≤ Re s ≤ b` its `L`-function grows at most polynomially in the analytic conductor:
-`‖L(s, χ)‖ ≤ C (N (|Im s| + 2)) ^ B`, with `C` and `B` depending only on `a` and `b`, and not on
-`N`, `χ` or the height. This is the growth input for counting zeros of `L(s, χ)` in discs and for
-the local expansion of `L′/L(s, χ)` with constants uniform in the conductor.
+Let $`\chi` be a primitive nonprincipal Dirichlet character of conductor $`N`. On every closed
+vertical strip $`a \le \operatorname{Re} s \le b` its $`L`-function grows at most polynomially in
+the analytic conductor: $`\|L(s, \chi)\| \le C (N (|\operatorname{Im} s| + 2))^B`, with $`C` and
+$`B` depending only on $`a` and $`b`, and not on $`N`, $`\chi` or the height. This is the growth
+input for counting zeros of $`L(s, \chi)` in discs and for the local expansion of $`L'/L(s, \chi)`
+with constants uniform in the conductor.
 
 ## Main results
 
-* `TauCeti.exists_norm_LFunction_le_rpow`: the strip bound, at every height.
-* `TauCeti.exists_norm_LFunction_le_rpow_of_norm_sub_le`: the same bound on closed discs of a fixed
-  radius centred on a vertical line, in terms of the height of the centre.
+* {forward}`TauCeti.exists_norm_LFunction_le_rpow`: the strip bound, at every height.
+* {forward}`TauCeti.exists_norm_LFunction_le_rpow_of_norm_sub_le`: the same bound on closed discs of
+  a fixed radius centred on a vertical line, in terms of the height of the centre.
 
 ## Implementation notes
 
-Right of `Re s = 1/2` the partial-summation bound `‖L(s, χ)‖ ≤ N ‖s‖ / Re s`
-(`DirichletCharacter.norm_LFunction_le_level_mul_norm_div_re`) suffices. Left of it, the
-functional equation `DirichletCharacter.IsPrimitive.LFunction_eq_rootNumber_mul_cpow_mul` of the
-uncompleted `L`-function reflects that bound, and the archimedean factor
-`N ^ (1/2 - s) γ_{χ⁻¹}(1 - s) / γ_χ(s)` is at most a constant times a power of the analytic
-conductor, uniformly in `N`: this is
-`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_of_shift_re_nonneg` in the namespace
-`TauCeti.LFunctions.AnalyticLFunctionData`, applied to the record
-`TauCeti.LFunctions.dirichletData χ hχ`. No Phragmén–Lindelöf
-interpolation is used, so the exponent is not the convexity exponent.
+Right of $`\operatorname{Re} s = 1/2` the partial-summation bound
+$`\|L(s, \chi)\| \le N \|s\| / \operatorname{Re} s`
+({name}`DirichletCharacter.norm_LFunction_le_level_mul_norm_div_re`) suffices. Left of it, the
+functional equation {name}`DirichletCharacter.IsPrimitive.LFunction_eq_rootNumber_mul_cpow_mul` of
+the uncompleted $`L`-function reflects that bound, and the archimedean factor
+$`N^{1/2 - s} \gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)` is at most a constant times a power of
+the analytic conductor, uniformly in $`N`: this is
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_of_shift_re_nonneg)}`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_of_shift_re_nonneg`
+in the namespace {name}`TauCeti.LFunctions.AnalyticLFunctionData`, applied to the record
+$`\operatorname{dirichletData}(\chi, h\chi)`. No Phragmén–Lindelöf interpolation is used, so the
+exponent is not the convexity exponent.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 9 (the functional equation) and
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 9 (the functional equation) and
   Chapter 16.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1 and Theorem 5.6.
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 11.2, p.113.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1 and Theorem 5.6.
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 11.2, p.113.
 -/
 
 public section
@@ -55,7 +60,9 @@ open Complex DirichletCharacter TauCeti.LFunctions
 
 namespace TauCeti
 
-/-- Right of `Re s = 1/2`, `‖L(s, χ)‖ ≤ 2 (M + 1) N (|Im s| + 2)` once `|Re s| ≤ M`. -/
+/-- Right of $`\operatorname{Re} s = 1/2`,
+$`\|L(s, \chi)\| \le 2 (M + 1) N (|\operatorname{Im} s| + 2)` once $`|\operatorname{Re} s| \le M`.
+-/
 private theorem norm_LFunction_le_of_half_le_re {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
     (hne : χ ≠ 1) {M : ℝ} {s : ℂ} (hre : 1 / 2 ≤ s.re) (hM : |s.re| ≤ M) :
     ‖χ.LFunction s‖ ≤ 2 * (M + 1) * (N * (|s.im| + 2)) := by
@@ -69,10 +76,10 @@ private theorem norm_LFunction_le_of_half_le_re {N : ℕ} [NeZero N] {χ : Diric
     _ = _ := by ring
 
 open AnalyticLFunctionData in
-/-- Left of `Re s = 1/2`, on `a ≤ Re s`, the archimedean factor
-`N ^ (1/2 - s) γ_{χ⁻¹}(1 - s) / γ_χ(s)` of the functional equation is at most
-`C₁ (2 (M + 3) N (|Im s| + 2)) ^ max (1/2 - a) 0` once `|Re s| ≤ M`, with `C₁` depending on `a`
-alone. -/
+/-- Left of $`\operatorname{Re} s = 1/2`, on $`a \le \operatorname{Re} s`, the archimedean factor
+$`N^{1/2 - s} \gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)` of the functional equation is at most
+$`C_1 \left(2 (M + 3) N (|\operatorname{Im} s| + 2)\right)^{\max(1/2 - a, 0)}` once
+$`|\operatorname{Re} s| \le M`, with $`C_1` depending on {lean}`a` alone. -/
 private theorem exists_norm_cpow_mul_gammaFactor_div_le (a : ℝ) :
     ∃ C₁ > 0, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
       ∀ (M : ℝ) (s : ℂ), 0 ≤ M → a ≤ s.re → s.re < 1 / 2 → |s.re| ≤ M →
@@ -103,10 +110,10 @@ private theorem exists_norm_cpow_mul_gammaFactor_div_le (a : ℝ) :
   exact (Real.rpow_le_rpow_of_exponent_le (d.one_le_analyticConductorAt s) hexp).trans
     (Real.rpow_le_rpow (d.analyticConductorAt_pos s).le hQ (le_max_right _ _))
 
-/-- **Conductor-uniform polynomial growth on vertical strips.** For real `a` and `b` there are
-`C > 0` and `B ≥ 0` such that every primitive nonprincipal Dirichlet character `χ` of conductor
-`N` satisfies `‖L(s, χ)‖ ≤ C (N (|Im s| + 2)) ^ B` for all `s` with `a ≤ Re s ≤ b`. The constants
-depend on `a` and `b` alone. -/
+/-- *Conductor-uniform polynomial growth on vertical strips.* For real {lean}`a` and {lean}`b` there
+are $`C > 0` and $`B \ge 0` such that every primitive nonprincipal Dirichlet character $`\chi` of
+conductor $`N` satisfies $`\|L(s, \chi)\| \le C (N (|\operatorname{Im} s| + 2))^B` for all $`s` with
+$`a \le \operatorname{Re} s \le b`. The constants depend on {lean}`a` and {lean}`b` alone. -/
 theorem exists_norm_LFunction_le_rpow (a b : ℝ) :
     ∃ C B : ℝ, 0 < C ∧ 0 ≤ B ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
       χ.IsPrimitive → χ ≠ 1 → ∀ s : ℂ, a ≤ s.re → s.re ≤ b →
@@ -155,10 +162,11 @@ theorem exists_norm_LFunction_le_rpow (a b : ℝ) :
         have h2 : 0 ≤ 2 * (M + 2) := by linarith
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 h2) (by positivity)
 
-/-- **Conductor-uniform growth on discs.** On the closed discs of a fixed radius `R` centred on a
-vertical line `Re s₀ = σ₀`, every primitive nonprincipal Dirichlet character `χ` of conductor `N`
-satisfies `‖L(w, χ)‖ ≤ K (N (|Im s₀| + 2)) ^ B`, with `K > 0` and `B ≥ 0` depending only on `σ₀`
-and `R`. -/
+/-- *Conductor-uniform growth on discs.* On the closed discs of a fixed radius {lean}`R` centred on
+a vertical line $`\operatorname{Re} s_0 = \sigma_0`, every primitive nonprincipal Dirichlet
+character $`\chi` of conductor $`N` satisfies
+$`\|L(w, \chi)\| \le K (N (|\operatorname{Im} s_0| + 2))^B`, with $`K > 0` and $`B \ge 0` depending
+only on {lean}`σ₀` and {lean}`R`. -/
 theorem exists_norm_LFunction_le_rpow_of_norm_sub_le (σ₀ R : ℝ) :
     ∃ K B : ℝ, 0 < K ∧ 0 ≤ B ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
       χ.IsPrimitive → χ ≠ 1 → ∀ s₀ w : ℂ, s₀.re = σ₀ → ‖w - s₀‖ ≤ R →

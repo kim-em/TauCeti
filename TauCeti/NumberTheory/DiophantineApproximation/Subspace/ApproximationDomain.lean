@@ -16,72 +16,88 @@ import TauCeti.LinearAlgebra.Dual.AbsoluteValue
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.Topology.MetricSpace.DiscreteAddSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation domains
 
-Let `K` be a number field and `S₀` a finite set of finite places of `K`. Fix linear forms
-`L v i` on `ι → K`, real exponents `c v i` and a level `Q`. The **approximation domain**
-`TauCeti.NumberField.approxDomain S₀ L c Q` is the set of `x : ι → K` with
+Let $`K` be a number field and $`S_0` a finite set of finite places of $`K`. Fix linear forms
+$`L(v, i)` on $`\iota \to K`, real exponents $`c(v, i)` and a level $`Q`. The *approximation domain*
+{forward}`TauCeti.NumberField.approxDomain` applied to $`S_0`, $`L`, $`c` and $`Q` is the set of
+$`x : \iota \to K` with
 
-* `v (L v i x) ≤ Q ^ c v i` for every `i`, at every infinite place `v` and every `v ∈ S₀`;
-* `v (x j) ≤ 1` for every `j`, at every finite place `v ∉ S₀`.
+* $`v(L(v, i, x)) \le Q^{c(v, i)}` for every $`i`, at every infinite place $`v` and every
+  $`v \in S_0`;
+* $`v(x(j)) \le 1` for every $`j`, at every finite place $`v \notin S_0`.
 
 Schmidt's proof of the Subspace Theorem applies the geometry of numbers to these domains. The two
-kinds of conditions separate. The finite-place conditions cut out an `𝓞 K`-submodule
-`TauCeti.NumberField.approxModule S₀ L c Q` of `ι → K`; the infinite-place conditions cut out a
-body `TauCeti.NumberField.approxBody L c Q` in `ι → mixedSpace K`, the real space `(K ⊗ ℝ)ⁱ`; and
-the domain is the set of points of the module whose coordinatewise mixed embedding lies in the body
-(`TauCeti.NumberField.approxDomain_eq`).
+kinds of conditions separate. The finite-place conditions cut out an $`\mathcal{O} K`-submodule
+{forward}`TauCeti.NumberField.approxModule` applied to $`S_0`, $`L`, $`c` and $`Q` of
+$`\iota \to K`; the infinite-place conditions cut out a body
+{forward}`TauCeti.NumberField.approxBody` applied to $`L`, $`c` and $`Q` in
+$`\iota \to \operatorname{mixedSpace}(K)`, the real space $`(K \otimes \mathbb{R})^i`; and the
+domain is the set of points of the module whose coordinatewise mixed embedding lies in the body
+({forward}`TauCeti.NumberField.approxDomain_eq`).
 
-The body is convex and symmetric (`TauCeti.NumberField.convex_approxBody`,
-`TauCeti.NumberField.neg_mem_approxBody`), compact when the forms at each infinite place are
-linearly independent (`TauCeti.NumberField.isCompact_approxBody`), and a neighbourhood of `0` for
-`0 < Q` (`TauCeti.NumberField.approxBody_mem_nhds_zero`); with both, it is a convex body with `0`
-in its interior (`TauCeti.NumberField.exists_convexBody_eq_approxBody`). It is balanced over every
-completion at once: multiplying a point by an element of `mixedSpace K` of norm at most `1` at
-every infinite place keeps it in the body (`TauCeti.NumberField.mul_mem_approxBody`). When the
-forms at the places of `S₀` are linearly independent the module is finitely generated
-(`TauCeti.NumberField.fg_approxModule`), and for `Q ≠ 0` it spans `ι → K`
-(`TauCeti.NumberField.span_approxModule_eq_top`). Its mixed image is therefore discrete
-(`TauCeti.NumberField.discreteTopology_mixedImage_approxModule`) and, for `Q ≠ 0`, a full lattice
-in `ι → mixedSpace K` (`TauCeti.NumberField.isZLattice_mixedImage_approxModule`), so an
-approximation domain is the set of points of a lattice in a convex body. At the infinite places
-an integer combination of `card τ` points of a domain with coefficients at most `Z` in absolute
-value satisfies the conditions up to the factor `card τ · Z`
-(`TauCeti.NumberField.apply_sum_intCast_mul_le`).
+The body is convex and symmetric ({forward}`TauCeti.NumberField.convex_approxBody`,
+{forward}`TauCeti.NumberField.neg_mem_approxBody`), compact when the forms at each infinite place
+are linearly independent ({forward}`TauCeti.NumberField.isCompact_approxBody`), and a neighbourhood
+of $`0` for $`0 < Q` ({forward}`TauCeti.NumberField.approxBody_mem_nhds_zero`); with both, it is a
+convex body with $`0` in its interior
+({forward}`TauCeti.NumberField.exists_convexBody_eq_approxBody`). It is balanced over every
+completion at once: multiplying a point by an element of $`\operatorname{mixedSpace}(K)` of norm at
+most $`1` at every infinite place keeps it in the body
+({forward}`TauCeti.NumberField.mul_mem_approxBody`). When the forms at the places of $`S_0` are
+linearly independent the module is finitely generated
+({forward}`TauCeti.NumberField.fg_approxModule`), and for $`Q \ne 0` it spans $`\iota \to K`
+({forward}`TauCeti.NumberField.span_approxModule_eq_top`). Its mixed image is therefore discrete
+({forward}`TauCeti.NumberField.discreteTopology_mixedImage_approxModule`) and, for $`Q \ne 0`, a
+full lattice in $`\iota \to \operatorname{mixedSpace}(K)`
+({forward}`TauCeti.NumberField.isZLattice_mixedImage_approxModule`), so an approximation domain is
+the set of points of a lattice in a convex body. At the infinite places an integer combination of
+$`\operatorname{card} \tau` points of a domain with coefficients at most $`Z` in absolute value
+satisfies the conditions up to the factor $`\operatorname{card} \tau \cdot Z`
+({forward}`TauCeti.NumberField.apply_sum_intCast_mul_le`).
 
-With independent forms at every relevant place, a domain contains only
-finitely many points (`TauCeti.NumberField.finite_approxDomain`). More uniformly, the union over
-levels in an interval bounded away from zero is finite
-(`TauCeti.NumberField.finite_biUnion_approxDomain`): every such domain lies in one fixed domain
-with absolute-valued exponents (`TauCeti.NumberField.approxDomain_subset_abs`). At a level
-`Q ≥ 1` a domain grows with its exponents (`TauCeti.NumberField.approxDomain_mono`).
+With independent forms at every relevant place, a domain contains only finitely many points
+({forward}`TauCeti.NumberField.finite_approxDomain`). More uniformly, the union over levels in an
+interval bounded away from zero is finite
+({forward}`TauCeti.NumberField.finite_biUnion_approxDomain`): every such domain lies in one fixed
+domain with absolute-valued exponents ({forward}`TauCeti.NumberField.approxDomain_subset_abs`). At a
+level $`Q \ge 1` a domain grows with its exponents
+({forward}`TauCeti.NumberField.approxDomain_mono`).
 
 ## Conventions
 
-The forms and the exponents are indexed by the underlying absolute value of a place,
-`L : AbsoluteValue K ℝ → ι → Module.Dual K (ι → K)`, so that one family serves the infinite places
-and the places of `S₀`; their values at other absolute values are irrelevant. On the mixed space a
-form `l` acts through its coefficients `l (Pi.basisFun K ι j)`, as
-`z ↦ ∑ j, mixedEmbedding K (l (Pi.basisFun K ι j)) * z j`, and at an infinite place `w` the body
-reads only the `w`-component through `normAtPlace w`. No statement needs `DecidableEq ι`.
+The forms and the exponents are indexed by the underlying absolute value of a place, $`L` of type
+{forward_lean (ns := TauCeti.NumberField)}`AbsoluteValue K ℝ → ι → Module.Dual K (ι → K)`, so that
+one family serves the infinite places and the places of $`S_0`; their values at other absolute
+values are irrelevant. On the mixed space a form $`l` acts through its coefficients $`l(e_j)` at the
+basis vectors $`e_j` of {name}`Pi.basisFun`, as
+$`z \mapsto \sum_j \operatorname{mixedEmbedding}_K(l(e_j)) \cdot z_j`, and at an infinite place
+$`w` the body reads only the $`w`-component through $`\operatorname{normAtPlace}(w)`. No
+statement needs {forward_lean}`DecidableEq ι`.
 
-The module is defined with `|Q|` in place of `Q`, so that it is a submodule for every real `Q`.
+The module is defined with $`|Q|` in place of $`Q`, so that it is a submodule for every real $`Q`.
 Real powers of a negative base are not meaningful bounds, and
-`TauCeti.NumberField.approxDomain_eq` is stated for `0 ≤ Q`, where `|Q| = Q`.
+{forward}`TauCeti.NumberField.approxDomain_eq` is stated for $`0 \le Q`, where $`|Q| = Q`.
 
 Every infinite place carries a condition: a domain without a condition at some infinite place is
 unbounded there.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.6 and Lemmas 7.5.7 and 7.5.12.
 * The definitions and the structure results follow Ralf Stephan's
-  `DiophantineApproximation/ApproximationDomain.lean` and
-  `DiophantineApproximation/FinitePlaceValues.lean` in `rwst/Subspace-Theorems`, snapshot
-  `c26d909dc48cf7fe` (Apache 2.0).
+  [DiophantineApproximation/ApproximationDomain.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/ApproximationDomain.lean)
+  and
+  [DiophantineApproximation/FinitePlaceValues.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/FinitePlaceValues.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache
+  2.0).
 -/
 
 public section
@@ -95,9 +111,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] {ι : Type*}
 
-/-- **The approximation domain of level `Q`** (Bombieri–Gubler 7.5.6): the points `x` of `Kⁱ`
-with `v (L v i x) ≤ Q ^ c v i` at every infinite place and every place of `S₀`, and with
-`v (x j) ≤ 1` at every finite place outside `S₀`. -/
+/-- *The approximation domain of level {lean}`Q`* (Bombieri–Gubler 7.5.6): the points $`x` of $`K^i`
+with $`v(L(v, i, x)) \le Q^{c(v, i)}` at every infinite place and every place of {lean}`S₀`, and
+with $`v(x(j)) \le 1` at every finite place outside {lean}`S₀`. -/
 def approxDomain [NumberField K] (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) :
     Set (ι → K) :=
@@ -116,9 +132,9 @@ theorem mem_approxDomain [NumberField K] {S₀ : Finset (FinitePlace K)}
       ∀ v : FinitePlace K, v ∉ S₀ → ∀ j : ι, v (x j) ≤ 1 := by
   rw [approxDomain, Set.mem_ofPred_eq]
 
-/-- **The finite part of an approximation domain**: the conditions `v (L v i x) ≤ |Q| ^ c v i` at
-the places of `S₀` and integrality at the other finite places, an `𝓞 K`-submodule of `Kⁱ`. It is
-stated with `|Q|` so that it is a submodule for every real `Q`. -/
+/-- *The finite part of an approximation domain*: the conditions $`v (L v i x) \le |Q|^c v i` at the
+places of {lean}`S₀` and integrality at the other finite places, an {lean}`𝓞 K`-submodule of $`K^i`.
+It is stated with $`|Q|` so that it is a submodule for every real {lean}`Q`. -/
 def approxModule [NumberField K] (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) :
     Submodule (𝓞 K) (ι → K) where
@@ -148,8 +164,8 @@ theorem mem_approxModule [NumberField K] {S₀ : Finset (FinitePlace K)}
       ∀ v : FinitePlace K, v ∉ S₀ → ∀ j : ι, v (x j) ≤ 1 :=
   Iff.rfl
 
-/-- **Approximation domains grow with their exponents** at a level `Q ≥ 1`: raising the exponents
-at the infinite places and at the places of `S₀` enlarges the domain. -/
+/-- *Approximation domains grow with their exponents* at a level $`Q \ge 1`: raising the exponents
+at the infinite places and at the places of {lean}`S₀` enlarges the domain. -/
 theorem approxDomain_mono [NumberField K] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ}
     (hQ : 1 ≤ Q) (hInf : ∀ (v : InfinitePlace K) (i : ι), c₁ v.val i ≤ c₂ v.val i)
@@ -161,8 +177,8 @@ theorem approxDomain_mono [NumberField K] {S₀ : Finset (FinitePlace K)}
     (hInf v i)), fun v hv i ↦ (hfin v hv i).trans (Real.rpow_le_rpow_of_exponent_le hQ
     (hFin v hv i)), hout⟩
 
-/-- **An approximation domain lies in its finite part**, at every real level `Q`: the bounds
-`Q ^ c v i` at the places of `S₀` are at most `|Q| ^ c v i`. -/
+/-- *An approximation domain lies in its finite part*, at every real level {lean}`Q`: the bounds
+$`Q^c v i` at the places of {lean}`S₀` are at most $`|Q|^c v i`. -/
 theorem approxDomain_subset_approxModule [NumberField K] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ} :
     approxDomain S₀ L c Q ⊆ approxModule S₀ L c Q := by
@@ -171,8 +187,9 @@ theorem approxDomain_subset_approxModule [NumberField K] {S₀ : Finset (FiniteP
   exact mem_approxModule.2 ⟨fun v hv i ↦ (hfin v hv i).trans
     ((le_abs_self _).trans (Real.abs_rpow_le_abs_rpow _ _)), hout⟩
 
-/-- At an infinite place, an integer combination `∑ a, z a • y a` of points of an approximation
-domain with `|z a| ≤ Z` satisfies the conditions of the domain up to the factor `card τ · Z`. -/
+/-- At an infinite place, an integer combination {lean}`∑ a, z a • y a` of points of an
+approximation domain with $`|z a| \le Z` satisfies the conditions of the domain up to the factor
+$`\operatorname{card} \tau \cdot Z`. -/
 theorem apply_sum_intCast_mul_le [NumberField K] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ}
     {τ : Type*} [Fintype τ] {y : τ → ι → K} (hy : ∀ a, y a ∈ approxDomain S₀ L c Q)
@@ -191,9 +208,10 @@ theorem apply_sum_intCast_mul_le [NumberField K] {S₀ : Finset (FinitePlace K)}
 
 variable [Fintype ι]
 
-/-- **The infinite part of an approximation domain**: the body in `ι → mixedSpace K` cut out at
-every infinite place `w` by the conditions `‖L w i z‖_w ≤ Q ^ c w i`, where a form acts on the
-mixed space through its coefficients and `normAtPlace w` reads the `w`-component. -/
+/-- *The infinite part of an approximation domain*: the body in {lean}`ι → mixedSpace K` cut out at
+every infinite place $`w` by the conditions $`\|L w i z\|_w \le Q^c w i`, where a form acts on the
+mixed space through its coefficients and $`\operatorname{normAtPlace}(w)` reads the $`w`-component.
+-/
 def approxBody (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (Q : ℝ) : Set (ι → mixedSpace K) :=
   {z | ∀ (w : InfinitePlace K) (i : ι),
@@ -208,17 +226,18 @@ theorem mem_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
           := by
   rw [approxBody, Set.mem_ofPred_eq]
 
-/-- The coordinatewise mixed embedding of a point `x` of `Kⁱ` lies in the infinite part of an
-approximation domain exactly when `w (L w i x) ≤ Q ^ c w i` at every infinite place `w`. -/
+/-- The coordinatewise mixed embedding of a point {lean}`x` of $`K^i` lies in the infinite part of
+an approximation domain exactly when $`w(L(w, i, x)) \le Q^{c(w, i)}` at every infinite place $`w`.
+-/
 theorem mixedEmbedding_mem_approxBody_iff {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ} {x : ι → K} :
     (fun j ↦ mixedEmbedding K (x j)) ∈ approxBody L c Q ↔
       ∀ (w : InfinitePlace K) (i : ι), w (L w.val i x) ≤ Q ^ c w.val i := by
   simp only [mem_approxBody, sum_mixedEmbedding_mul_mixedEmbedding, normAtPlace_apply]
 
-/-- The coordinatewise mixed embedding of a point `x` of `Kⁱ` lies in the dilate `t • B` of the
-infinite part `B` of an approximation domain, for `t > 0`, exactly when
-`w (L w i x) ≤ t * Q ^ c w i` at every infinite place `w`. -/
+/-- The coordinatewise mixed embedding of a point {lean}`x` of $`K^i` lies in the dilate
+$`t \cdot B` of the infinite part $`B` of an approximation domain, for $`t > 0`, exactly when
+$`w(L(w, i, x)) \le t \cdot Q^{c(w, i)}` at every infinite place $`w`. -/
 theorem mixedEmbedding_mem_smul_approxBody_iff {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     {c : AbsoluteValue K ℝ → ι → ℝ} {Q t : ℝ} (ht : 0 < t) {x : ι → K} :
     (fun j ↦ mixedEmbedding K (x j)) ∈ t • approxBody L c Q ↔
@@ -227,8 +246,8 @@ theorem mixedEmbedding_mem_smul_approxBody_iff {L : AbsoluteValue K ℝ → ι �
     mul_smul_comm, ← Finset.smul_sum, normAtPlace_smul, sum_mixedEmbedding_mul_mixedEmbedding,
     normAtPlace_apply, abs_inv, abs_of_pos ht, inv_mul_le_iff₀ ht]
 
-/-- **An approximation domain is the set of points of a module whose mixed embedding lies in a
-body**: `x` lies in it exactly when it lies in the finite part and its coordinatewise mixed
+/-- *An approximation domain is the set of points of a module whose mixed embedding lies in a
+body*: $`x` lies in it exactly when it lies in the finite part and its coordinatewise mixed
 embedding lies in the infinite part. -/
 theorem approxDomain_eq [NumberField K] (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ}
@@ -241,8 +260,8 @@ theorem approxDomain_eq [NumberField K] (S₀ : Finset (FinitePlace K))
   tauto
 
 omit [Fintype ι] in
-/-- At a place of `S₀` where the forms are linearly independent, the coordinates of the points of
-the finite part of an approximation domain are bounded. -/
+/-- At a place of {lean}`S₀` where the forms are linearly independent, the coordinates of the points
+of the finite part of an approximation domain are bounded. -/
 private theorem exists_forall_mem_approxModule_apply_le [Finite ι] [NumberField K]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ} {v : FinitePlace K} (hv : v ∈ S₀)
@@ -279,10 +298,10 @@ theorem neg_mem_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)
   intro w i
   simpa [Finset.sum_neg_distrib, normAtPlace_neg] using hz w i
 
-/-- **The body is balanced over every completion at once**: multiplying a point of the body by an
-element of the mixed space whose norm at every infinite place is at most `1` keeps it in the body.
-For instance, the image of `ω • x` lies in the body with that of `x` whenever every conjugate of
-`ω ∈ K` has absolute value at most `1`. -/
+/-- *The body is balanced over every completion at once*: multiplying a point of the body by an
+element of the mixed space whose norm at every infinite place is at most $`1` keeps it in the body.
+For instance, the image of $`\omega \cdot x` lies in the body with that of $`x` whenever every
+conjugate of $`\omega \in K` has absolute value at most $`1`. -/
 theorem mul_mem_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ} {z : ι → mixedSpace K} (hz : z ∈ approxBody L c Q)
     {a : mixedSpace K} (ha : ∀ w, normAtPlace w a ≤ 1) :
@@ -308,7 +327,7 @@ theorem isClosed_approxBody (L : AbsoluteValue K ℝ → ι → Dual K (ι → K
   exact isClosed_iInter fun w ↦ isClosed_iInter fun i ↦ isClosed_le (by fun_prop)
     continuous_const
 
-/-- The body of an approximation domain of positive level is a neighbourhood of `0`. -/
+/-- The body of an approximation domain of positive level is a neighbourhood of $`0`. -/
 theorem approxBody_mem_nhds_zero [NumberField K] (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : 0 < Q) : approxBody L c Q ∈ nhds 0 := by
   have h (w : InfinitePlace K) (i : ι) : ∀ᶠ z in nhds (0 : ι → mixedSpace K),
@@ -322,7 +341,7 @@ theorem approxBody_mem_nhds_zero [NumberField K] (L : AbsoluteValue K ℝ → ι
   filter_upwards [Filter.eventually_all.2 fun w ↦ Filter.eventually_all.2 (h w)] with z hz
   exact mem_approxBody.2 hz
 
-/-- **The body of an approximation domain is bounded** when the forms are linearly independent at
+/-- *The body of an approximation domain is bounded* when the forms are linearly independent at
 every infinite place. -/
 theorem isBounded_approxBody [NumberField K] {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ w : InfinitePlace K, LinearIndependent K (L w.val)) (c : AbsoluteValue K ℝ → ι → ℝ)
@@ -351,7 +370,7 @@ theorem isBounded_approxBody [NumberField K] {L : AbsoluteValue K ℝ → ι →
   rw [map_mul, normAtPlace_apply]
   exact mul_le_mul_of_nonneg_left ((hz w i).trans (le_abs_self _)) (apply_nonneg _ _)
 
-/-- **The body of an approximation domain is compact** when the forms are linearly independent at
+/-- *The body of an approximation domain is compact* when the forms are linearly independent at
 every infinite place. -/
 theorem isCompact_approxBody [NumberField K] {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ w : InfinitePlace K, LinearIndependent K (L w.val)) (c : AbsoluteValue K ℝ → ι → ℝ)
@@ -361,9 +380,9 @@ theorem isCompact_approxBody [NumberField K] {L : AbsoluteValue K ℝ → ι →
   exact Metric.isCompact_of_isClosed_isBounded (isClosed_approxBody L c Q)
     (isBounded_approxBody hL c Q)
 
-/-- For forms independent at every infinite place and `0 < Q`, the approximation body
-`approxBody L c Q` is a convex body with `0` in its interior. This packages the body for the
-convex-body API of successive minima over `K`. -/
+/-- For forms independent at every infinite place and $`0 < Q`, the approximation body
+{lean}`approxBody L c Q` is a convex body with $`0` in its interior. This packages the body for the
+convex-body API of successive minima over {lean}`K`. -/
 theorem exists_convexBody_eq_approxBody [NumberField K]
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ w : InfinitePlace K, LinearIndependent K (L w.val)) (c : AbsoluteValue K ℝ → ι → ℝ)
@@ -376,8 +395,8 @@ theorem exists_convexBody_eq_approxBody [NumberField K]
 
 omit [Fintype ι]
 
-/-- **The finite part of an approximation domain is finitely generated** when the forms are
-linearly independent at the places of `S₀`. -/
+/-- *The finite part of an approximation domain is finitely generated* when the forms are
+linearly independent at the places of {lean}`S₀`. -/
 theorem fg_approxModule [Finite ι] [NumberField K] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} (hL : ∀ v ∈ S₀, LinearIndependent K (L v.val))
     (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) : (approxModule S₀ L c Q).FG := by
@@ -417,8 +436,8 @@ theorem fg_approxModule [Finite ι] [NumberField K] {S₀ : Finset (FinitePlace 
     isNoetherian_of_fg_of_noetherian _ (Submodule.fg_span (Set.finite_range _))
   exact Submodule.FG.of_le_of_isNoetherian hle
 
-/-- **The finite part of an approximation domain of nonzero level spans `Kⁱ` over `K`**, for every
-`S₀`, `L` and `c`. -/
+/-- *The finite part of an approximation domain of nonzero level spans $`K^i` over {lean}`K`*, for
+every {lean}`S₀`, {lean}`L` and {lean}`c`. -/
 theorem span_approxModule_eq_top [Finite ι] [NumberField K] (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ}
     (hQ : Q ≠ 0) : Submodule.span K (approxModule S₀ L c Q : Set (ι → K)) = ⊤ := by
@@ -456,8 +475,8 @@ theorem span_approxModule_eq_top [Finite ι] [NumberField K] (S₀ : Finset (Fin
   rw [SetLike.mem_coe, ← inv_smul_smul₀ hdK (Pi.basisFun K ι j)]
   exact Submodule.smul_mem _ _ (Submodule.subset_span (hmem j))
 
-/-- When the forms at `S₀` are linearly independent, the mixed image of `approxModule S₀ L c Q` is
-discrete in `ι → mixedSpace K`. -/
+/-- When the forms at {lean}`S₀` are linearly independent, the mixed image of
+{lean}`approxModule S₀ L c Q` is discrete in {lean}`ι → mixedSpace K`. -/
 theorem discreteTopology_mixedImage_approxModule [Finite ι] [NumberField K]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ v ∈ S₀, LinearIndependent K (L v.val)) (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) :
@@ -465,8 +484,8 @@ theorem discreteTopology_mixedImage_approxModule [Finite ι] [NumberField K]
   Submodule.discreteTopology_mixedImage_iff.mpr (fg_approxModule hL c Q)
 
 open scoped Classical in
-/-- When the forms at `S₀` are linearly independent and `Q ≠ 0`, the mixed image of
-`approxModule S₀ L c Q` is a full `ℤ`-lattice in `ι → mixedSpace K`. -/
+/-- When the forms at {lean}`S₀` are linearly independent and $`Q \ne 0`, the mixed image of
+{lean}`approxModule S₀ L c Q` is a full $`\mathbb{Z}`-lattice in {lean}`ι → mixedSpace K`. -/
 theorem isZLattice_mixedImage_approxModule [Fintype ι] [NumberField K]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ v ∈ S₀, LinearIndependent K (L v.val)) (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ}

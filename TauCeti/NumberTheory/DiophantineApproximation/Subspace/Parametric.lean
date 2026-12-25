@@ -9,36 +9,40 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Volume
 
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Penultimate.Finite
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Wedge.Grid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametric Subspace Theorem
 
-Let `L v i` be linear forms on `ι → K`, linearly independent at every infinite place and at every
-place of a finite set `S₀` of finite places, and let `c` be a system of exponents of negative
-weight. The parametric Subspace Theorem says that the approximation domains
-`TauCeti.NumberField.approxDomain S₀ L c Q` of all large levels `Q` lie in finitely many proper
-subspaces of `ι → K`, fixed independently of `Q`
-(`TauCeti.NumberField.exists_finset_submodule_forall_approxDomain_subset`). The non-parametric
-Subspace Theorem follows by taking `Q` to be the height of a solution, after the reduction of a
-system of inequalities to finitely many exponent systems.
+Let $`L_{v,i}` be linear forms on $`\iota \to K`, linearly independent at every infinite place and
+at every place of a finite set $`S_0` of finite places, and let $`c` be a system of exponents of
+negative weight. The parametric Subspace Theorem says that the approximation domains
+$`\operatorname{approxDomain}(S_0, L, c, Q)` of all large levels $`Q` lie in finitely many proper
+subspaces of $`\iota \to K`, fixed independently of $`Q`
+({forward}`TauCeti.NumberField.exists_finset_submodule_forall_approxDomain_subset`). The
+non-parametric Subspace Theorem follows by taking $`Q` to be the height of a solution, after the
+reduction of a system of inequalities to finitely many exponent systems.
 
-The proof combines two finiteness statements. Above a level, every domain spans `0` or lies in the
-subspace `TauCeti.recoverSpan p U` recovered from a hyperplane `U` of Plücker coordinates spanned,
-at the same level, by the domain of one of finitely many fixed systems of wedge exponents of
-negative weight (`TauCeti.NumberField.exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan`).
-For each such fixed system the hyperplanes spanned by its domains are finitely many, by the
-penultimate-minimum theorem (`TauCeti.NumberField.finite_setOf_approxSpan`) applied to the wedge
-forms. Recovery from a proper subspace in positive degree gives a proper subspace
-(`TauCeti.recoverSpan_eq_top_iff`).
+The proof combines two finiteness statements. Above a level, every domain spans $`0` or lies in the
+subspace {name}`TauCeti.recoverSpan` of $`p` and $`U` recovered from a hyperplane $`U` of Plücker
+coordinates spanned, at the same level, by the domain of one of finitely many fixed systems of wedge
+exponents of negative weight
+({name}`TauCeti.NumberField.exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan`). For each
+such fixed system the hyperplanes spanned by its domains are finitely many, by the
+penultimate-minimum theorem ({name}`TauCeti.NumberField.finite_setOf_approxSpan`) applied to the
+wedge forms. Recovery from a proper subspace in positive degree gives a proper subspace
+({name}`TauCeti.recoverSpan_eq_top_iff`).
 
 The members of the finite set are subspaces containing the domains, not the spans of the domains
 themselves.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.30–7.5.33.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), 21–127.
 -/
 
@@ -50,11 +54,11 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- **The parametric Subspace Theorem** (Bombieri–Gubler 7.5.30–7.5.32; Evertse–Schlickewei 2002).
-Let the forms `L` be linearly independent at every infinite place and at every place of `S₀`, and
-let `approxWeight S₀ c < 0`. There are a finite set `T` of proper subspaces of `ι → K` and a level
-`Q₀` such that for every `Q ≥ Q₀` the approximation domain `approxDomain S₀ L c Q` lies in a
-member of `T`. -/
+/-- *The parametric Subspace Theorem* (Bombieri–Gubler 7.5.30–7.5.32; Evertse–Schlickewei 2002). Let
+the forms {lean}`L` be linearly independent at every infinite place and at every place of
+{lean}`S₀`, and let {lean}`approxWeight S₀ c < 0`. There are a finite set $`T` of proper subspaces
+of $`\iota \to K` and a level $`Q_0` such that for every $`Q \ge Q_0` the approximation domain
+$`\operatorname{approxDomain}(S_0, L, c, Q)` lies in a member of $`T`. -/
 theorem exists_finset_submodule_forall_approxDomain_subset {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

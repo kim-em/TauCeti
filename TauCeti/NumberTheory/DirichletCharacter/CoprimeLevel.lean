@@ -10,20 +10,24 @@ import TauCeti.Data.ZMod.ChineseRemainder
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.MulChar.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet characters at a product of coprime levels
 
-At coprime levels `m` and `n`, lifting and multiplying identifies pairs of Dirichlet
-characters with characters of level `m * n`. This is `MulChar.coprodEquiv` transported
-along the Chinese remainder isomorphism `ZMod.chineseRemainder`.
-`DirichletCharacter.coprimeLevelEquiv_apply_chineseRemainder_symm` evaluates the assembled
+At coprime levels $`m` and $`n`, lifting and multiplying identifies pairs of Dirichlet
+characters with characters of level $`m \cdot n`. This is {name}`MulChar.coprodEquiv` transported
+along the Chinese remainder isomorphism {name}`ZMod.chineseRemainder`.
+{forward}`DirichletCharacter.coprimeLevelEquiv_apply_chineseRemainder_symm` evaluates the assembled
 character on the Chinese remainder lift of a pair.
 
-`DirichletCharacter.conductor_eq_mul_coprimeLevelEquiv_symm` gives the conductor as the product
-of the two factor conductors, using `DirichletCharacter.conductor_mul_of_coprime` and Mathlib's
-`DirichletCharacter.conductor_changeLevel`. Consequently,
-`DirichletCharacter.isPrimitive_iff_coprimeLevelEquiv_symm` tests primitivity on the two factors.
+{forward}`DirichletCharacter.conductor_eq_mul_coprimeLevelEquiv_symm` gives the conductor as the
+product of the two factor conductors, using {name}`DirichletCharacter.conductor_mul_of_coprime` and
+Mathlib's {name}`DirichletCharacter.conductor_changeLevel`. Consequently,
+{forward}`DirichletCharacter.isPrimitive_iff_coprimeLevelEquiv_symm` tests primitivity on the two
+factors.
 -/
 
 public section
@@ -52,8 +56,9 @@ theorem coprimeLevelEquiv_apply (h : m.Coprime n)
   simp [coprimeLevelEquiv, MulChar.coprodEquiv_apply, ZMod.chineseRemainder_apply_eq_castHom,
     ZMod.unitsMap_val]
 
-/-- The character behind `coprimeLevelEquiv` transported back to `ZMod m × ZMod n` is `χ`
-composed with the inverse Chinese remainder map, including at nonunits, where both vanish. -/
+/-- The character behind {name}`coprimeLevelEquiv` transported back to {lean}`ZMod m × ZMod n` is
+{lean}`χ` composed with the inverse Chinese remainder map, including at nonunits, where both vanish.
+-/
 private theorem equivToUnitHom_symm_comp_chineseRemainder_apply (h : m.Coprime n)
     (χ : DirichletCharacter R (m * n)) (x : ZMod m × ZMod n) :
     MulChar.equivToUnitHom.symm ((MulChar.equivToUnitHom χ).comp
@@ -66,21 +71,23 @@ private theorem equivToUnitHom_symm_comp_chineseRemainder_apply (h : m.Coprime n
   · rw [MulChar.map_nonunit _ hx, MulChar.map_nonunit]
     exact fun hy ↦ hx (by simpa using hy.map (ZMod.chineseRemainder h))
 
-/-- The level-`m` factor of `χ` is `χ` read on the Chinese remainder lifts of `(x, 1)`. -/
+/-- The level-{lean}`m` factor of {lean}`χ` is {lean}`χ` read on the Chinese remainder lifts of
+$`(x, 1)`. -/
 @[simp]
 theorem coprimeLevelEquiv_symm_apply_fst (h : m.Coprime n)
     (χ : DirichletCharacter R (m * n)) (x : ZMod m) :
     ((coprimeLevelEquiv h).symm χ).1 x = χ ((ZMod.chineseRemainder h).symm (x, 1)) := by
   simpa [coprimeLevelEquiv] using equivToUnitHom_symm_comp_chineseRemainder_apply h χ (x, 1)
 
-/-- The level-`n` factor of `χ` is `χ` read on the Chinese remainder lifts of `(1, y)`. -/
+/-- The level-{lean}`n` factor of {lean}`χ` is {lean}`χ` read on the Chinese remainder lifts of
+$`(1, y)`. -/
 @[simp]
 theorem coprimeLevelEquiv_symm_apply_snd (h : m.Coprime n)
     (χ : DirichletCharacter R (m * n)) (y : ZMod n) :
     ((coprimeLevelEquiv h).symm χ).2 y = χ ((ZMod.chineseRemainder h).symm (1, y)) := by
   simpa [coprimeLevelEquiv] using equivToUnitHom_symm_comp_chineseRemainder_apply h χ (1, y)
 
-/-- The character assembled by `coprimeLevelEquiv` evaluates on the Chinese remainder lift
+/-- The character assembled by {name}`coprimeLevelEquiv` evaluates on the Chinese remainder lift
 of a pair as the product of the values of the two characters. -/
 @[simp↓]
 theorem coprimeLevelEquiv_apply_chineseRemainder_symm
@@ -98,8 +105,8 @@ theorem coprimeLevelEquiv_apply_chineseRemainder_symm
     _ = χ a * ψ b := by
       rw [← coprimeLevelEquiv_symm_apply_fst h ξ, ← coprimeLevelEquiv_symm_apply_snd h ξ, hξ]
 
-/-- The conductor of a character modulo `m * n`, for coprime `m` and `n`, is the product of the
-conductors of its two Chinese remainder factors. -/
+/-- The conductor of a character modulo $`m \cdot n`, for coprime {lean}`m` and {lean}`n`, is the
+product of the conductors of its two Chinese remainder factors. -/
 theorem conductor_eq_mul_coprimeLevelEquiv_symm (χ : DirichletCharacter R (m * n))
     (h : m.Coprime n) :
     χ.conductor = ((coprimeLevelEquiv h).symm χ).1.conductor *

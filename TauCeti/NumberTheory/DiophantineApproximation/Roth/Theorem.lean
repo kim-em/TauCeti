@@ -13,58 +13,65 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Roth.Parameters
 public import TauCeti.Algebra.Order.Ring.MulGrowth
 public import TauCeti.Order.Northcott.Sequence
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roth's theorem
 
-**Roth's theorem** (Roth, 1955): if `α` is a real algebraic number and `κ > 2`, then only
-finitely many rational numbers `ξ` satisfy `|ξ - α| ≤ H(ξ) ^ (-κ)`, where `H` is the
-multiplicative height `Height.mulHeight₁` on `ℚ`. Equivalently, there is a constant `c > 0`
-with `|ξ - α| ≥ c H(ξ) ^ (-κ)` for every `ξ ∈ ℚ` with `ξ ≠ α`; for irrational `α` this holds for
-every `ξ ∈ ℚ`. The proof is ineffective: it gives neither a bound for the heights of the
-exceptional `ξ` nor a value of `c`. For rational `α` the statement also holds, and is elementary.
-The lower bound extends to complex algebraic `α`, since a non-real `α` stays at distance at least
-`|im α|` from `ℚ`.
+*Roth's theorem* (Roth, 1955): if $`\alpha` is a real algebraic number and $`\kappa > 2`, then only
+finitely many rational numbers $`\xi` satisfy $`|\xi - \alpha| \le H(\xi)^{-\kappa}`, where $`H` is
+the multiplicative height {name}`Height.mulHeight₁` on $`\mathbb{Q}`. Equivalently, there is a
+constant $`c > 0` with $`|\xi - \alpha| \ge c H(\xi)^{-\kappa}` for every $`\xi \in \mathbb{Q}` with
+$`\xi \ne \alpha`; for irrational $`\alpha` this holds for every $`\xi \in \mathbb{Q}`. The proof is
+ineffective: it gives neither a bound for the heights of the exceptional $`\xi` nor a value of $`c`.
+For rational $`\alpha` the statement also holds, and is elementary. The lower bound extends to
+complex algebraic $`\alpha`, since a non-real $`\alpha` stays at distance at least $`|im \alpha|`
+from $`\mathbb{Q}`.
 
-As consequences, a real algebraic number is not a Liouville number with any exponent `p > 2`,
-so its irrationality exponent is at most `2`, and exactly `2` if it is irrational.
+As consequences, a real algebraic number is not a Liouville number with any exponent $`p > 2`,
+so its irrationality exponent is at most $`2`, and exactly $`2` if it is irrational.
 
 The proof assembles the steps of the auxiliary polynomial method. Suppose that infinitely many
-`ξ` satisfy the inequality. Fix a small `ε > 0` and a number `n` of variables with
-`2 d ≤ exp (ε² n / 2)`, where `d` is the degree of `α`.
+$`\xi` satisfy the inequality. Fix a small $`\varepsilon > 0` and a number $`n` of variables with
+$`2 d \le \exp(\varepsilon^2(n) / 2)`, where $`d` is the degree of $`\alpha`.
 
-* Choose good approximations `β₀, β₁, …` of `α` whose logarithmic heights `h(βₖ)` start above a
-  large bound `L` and grow by a factor `M` at each step (`Northcott.exists_seq_mem_lt`).
-* For `D = h(β_{n-1}) / ε`, the degree bounds `rₖ = ⌊D / h(βₖ)⌋₊` satisfy `rₖ h(βₖ) ≈ D`, and
-  Roth's auxiliary polynomial `P ∈ ℤ[X₀, …, X_{n-1}]` with these partial degrees has index at
-  least `(n / 2) (1 - ε)` at the diagonal point `(α, …, α)`
-  (`TauCeti.exists_roth_auxiliary_polynomial`).
-* By Roth's lemma (`TauCeti.weightedIndex_le_of_logHeight_le`), the index of `P` at
-  `β = (β₀, …, β_{n-1})` is at most `5 n ε / 2`; the parameters are chosen as in
-  `TauCeti.inv_mul_add_lt_floor_div_mul`.
-* The key inequality (`TauCeti.roth_key_inequality`) then gives
-  `κ (1 - ε) (1 / 2 - 3 ε) ≤ 1 + C₂ / (n L)`, which fails for small `ε` and large `L` because
-  `κ > 2`.
+* Choose good approximations $`\beta_0, \beta_1, \ldots` of $`\alpha` whose logarithmic heights
+  $`h(\beta_k)` start above a large bound $`L` and grow by a factor $`M` at each step
+  ({name}`Northcott.exists_seq_mem_lt`).
+* For $`D = h(\beta_{n-1}) / \varepsilon`, the degree bounds
+  $`r_k = \lfloor D / h(\beta_k)\rfloor_+` satisfy $`r_k h(\beta_k) \approx D`, and Roth's auxiliary
+  polynomial $`P \in \mathbb{Z}[X_0, \ldots, X_{n-1}]` with these partial degrees has index at least
+  $`(n / 2) (1 - \varepsilon)` at the diagonal point $`(\alpha, \ldots, \alpha)`
+  ({name}`TauCeti.exists_roth_auxiliary_polynomial`).
+* By Roth's lemma ({name}`TauCeti.weightedIndex_le_of_logHeight_le`), the index of $`P` at
+  $`\beta = (\beta_0, \ldots, \beta_{n-1})` is at most $`5 n \varepsilon / 2`; the parameters are
+  chosen as in {name}`TauCeti.inv_mul_add_lt_floor_div_mul`.
+* The key inequality ({name}`TauCeti.roth_key_inequality`) then gives
+  $`\kappa (1 - \varepsilon) (1 / 2 - 3 \varepsilon) \le 1 + C_2 / (n L)`, which fails for small
+  $`\varepsilon` and large $`L` because $`\kappa > 2`.
 
 ## Main results
 
-* `IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg`: Roth's theorem, the finiteness
-  of the set of very good rational approximations of a real algebraic number.
-* `IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_abs_sub`: Roth's theorem as a lower bound
-  for `|ξ - α|`, for `ξ ≠ α`.
-* `IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_norm_sub`: the same lower bound for a
-  complex algebraic number `α`.
-* `IsAlgebraic.not_liouvilleWith`: a real algebraic number is not `LiouvilleWith p` for `p > 2`.
-* `IsAlgebraic.irrationalityExponent_le_two`, `IsAlgebraic.irrationalityExponent_eq_two`: the
-  irrationality exponent of a real algebraic number is at most `2`, and equal to `2` if the
-  number is irrational.
+* {forward}`IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg`: Roth's theorem, the
+  finiteness of the set of very good rational approximations of a real algebraic number.
+* {forward}`IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_abs_sub`: Roth's theorem as a lower
+  bound for $`|\xi - \alpha|`, for $`\xi \ne \alpha`.
+* {forward}`IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_norm_sub`: the same lower bound for a
+  complex algebraic number $`\alpha`.
+* {forward}`IsAlgebraic.not_liouvilleWith`: a real algebraic number is not
+  {forward_lean}`LiouvilleWith p` for $`p > 2`.
+* {forward}`IsAlgebraic.irrationalityExponent_le_two`,
+  {forward}`IsAlgebraic.irrationalityExponent_eq_two`: the irrationality exponent of a real
+  algebraic number is at most $`2`, and equal to $`2` if the number is irrational.
 
 ## References
 
-* K. F. Roth, *Rational approximations to algebraic numbers*, Mathematika 2 (1955), 1–20.
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* K. F. Roth, _Rational approximations to algebraic numbers_, Mathematika 2 (1955), 1–20.
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), Theorem 3.0.1 and §3.5.
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Theorem 6.2.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Theorem 6.2.
 -/
 
 public section
@@ -73,20 +80,22 @@ open Finset Height MvPolynomial Real
 
 namespace TauCeti
 
-/-- The constant `12 b max(1, house α)` in the coefficient bound of Roth's auxiliary polynomial
-is at least `2`. -/
+/-- The constant $`12 b \max(1, \operatorname{house}(\alpha))` in the coefficient bound of Roth's
+auxiliary polynomial is at least $`2`. -/
 private theorem two_le_twelve_mul_max_house (α : ℝ) {b : ℕ} (hb : 0 < b) :
     2 ≤ 12 * b * max 1 (house α) := by
   have hb₁ : (1 : ℝ) ≤ b := by exact_mod_cast hb
   nlinarith [le_max_left 1 (house α)]
 
-/-- The main step of the proof of Roth's theorem. Let `β₀, β₁, …` be rational approximations
-of `α` with `|βₖ - α| ≤ H(βₖ) ^ (-κ)`, whose logarithmic heights satisfy `L ≤ h(β₀)` and
-`M h(βₖ) ≤ h(βₖ₊₁)`, where `σ M ≥ 2` and `σ⁻¹ (5 C₁ / 2 + 5 n) ≤ L` for
-`σ = (5 ε / 4) ^ 2 ^ (n - 1)` and `C₁ = log (12 b max(1, house α))`, where `house α` is the
-largest absolute value of the conjugates of `α`. If `n ≥ 1` and
-`2 d ≤ exp (ε² n / 2)`, then `κ (1 - ε) (1 / 2 - 3 ε) n ≤ n + C₂ / L`, where
-`C₂ = 4 C₁ + 2 log (2 max(1, |α|)) + 4`. -/
+/-- The main step of the proof of Roth's theorem. Let $`\beta_0, \beta_1, \ldots` be rational
+approximations of {lean}`α` with $`|\beta_k - \alpha| \le H(\beta_k)^{-\kappa}`, whose logarithmic
+heights satisfy $`L \le h(\beta_0)` and $`M h(\beta_k) \le h(\beta_{k+1})`, where $`\sigma M \ge 2`
+and $`\sigma^{-1} (5 C_1 / 2 + 5 n) \le L` for $`\sigma = (5 \varepsilon / 4)^{2^{n - 1}}` and
+$`C_1 = \log(12 b \max(1, \operatorname{house}(\alpha)))`, where {lean}`house α` is the largest
+absolute value of the conjugates of {lean}`α`. If $`n \ge 1` and
+$`2 d \le \exp(\varepsilon^2(n) / 2)`, then
+$`\kappa (1 - \varepsilon) (1 / 2 - 3 \varepsilon) n \le n + C_2 / L`, where
+$`C_2 = 4 C_1 + 2 \log (2 \max(1, |\alpha|)) + 4`. -/
 private theorem roth_inequality {α : ℝ} {b : ℕ} (hb : 0 < b)
     (hbα : IsIntegral ℤ ((b : ℝ) * α)) {ε : ℝ} (hε₀ : 0 < ε) (hε : ε ≤ 1 / 12) {n : ℕ}
     (hn : 0 < n) (hd : 2 * ((minpoly ℚ α).natDegree : ℝ) ≤ exp (ε ^ 2 * n / 2))
@@ -156,9 +165,9 @@ private theorem roth_inequality {α : ℝ} {b : ℕ} (hb : 0 < b)
   rw [add_mul, div_mul_eq_mul_div]
   linarith
 
-/-- **Roth's theorem** (Roth, 1955). If `α` is a real algebraic number and `κ > 2`, then only
-finitely many rational numbers `ξ` satisfy `|ξ - α| ≤ H(ξ) ^ (-κ)`, where `H` is the
-multiplicative height on `ℚ`. -/
+/-- *Roth's theorem* (Roth, 1955). If {lean}`α` is a real algebraic number and $`\kappa > 2`, then
+only finitely many rational numbers $`\xi` satisfy $`|\xi - \alpha| \le H(\xi)^{-\kappa}`, where
+$`H` is the multiplicative height on $`\mathbb{Q}`. -/
 theorem _root_.IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg {α : ℝ}
     (hα : IsAlgebraic ℚ α) {κ : ℝ} (hκ : 2 < κ) :
     {ξ : ℚ | |(ξ : ℝ) - α| ≤ mulHeight₁ ξ ^ (-κ)}.Finite := by
@@ -224,9 +233,10 @@ theorem _root_.IsAlgebraic.finite_setOfPred_min_one_abs_sub_le_mulHeight₁_rpow
   · rw [abs_sub_comm] at h
     exact Or.inr h
 
-/-- **Roth's theorem** as a lower bound (Evertse, Theorem 6.2). If `α` is a real algebraic
-number and `κ > 2`, then there is `c > 0` with `c H(ξ) ^ (-κ) ≤ |ξ - α|` for every `ξ ∈ ℚ` with
-`ξ ≠ α`. For irrational `α` the condition `ξ ≠ α` always holds, by `Irrational.ne_rat`. -/
+/-- *Roth's theorem* as a lower bound (Evertse, Theorem 6.2). If {lean}`α` is a real algebraic
+number and $`\kappa > 2`, then there is $`c > 0` with $`c H(\xi)^{-\kappa} \le |\xi - \alpha|` for
+every $`\xi \in \mathbb{Q}` with $`\xi \ne \alpha`. For irrational {lean}`α` the condition
+$`\xi \ne \alpha` always holds, by {name}`Irrational.ne_rat`. -/
 theorem _root_.IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_abs_sub {α : ℝ}
     (hα : IsAlgebraic ℚ α) {κ : ℝ} (hκ : 2 < κ) :
     ∃ c : ℝ, 0 < c ∧ ∀ ξ : ℚ, (ξ : ℝ) ≠ α → c * mulHeight₁ ξ ^ (-κ) ≤ |(ξ : ℝ) - α| := by
@@ -251,11 +261,11 @@ theorem _root_.IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_abs_sub {α :
     rw [rpow_neg hH.le, inv_lt_iff_one_lt_mul₀' hHκ] at hlt
     exact (min_le_right _ _).trans (by linarith)
 
-/-- **Roth's theorem** for a complex algebraic number (Evertse, remarks after Theorem 6.2). If
-`α ∈ ℂ` is algebraic and `κ > 2`, then there is `c > 0` with `c H(ξ) ^ (-κ) ≤ ‖ξ - α‖` for every
-`ξ ∈ ℚ` with `ξ ≠ α`. For real `α` this is
-`IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_abs_sub`; a non-real `α` is at distance at
-least `|im α|` from every rational number. -/
+/-- *Roth's theorem* for a complex algebraic number (Evertse, remarks after Theorem 6.2). If
+$`\alpha \in \mathbb{C}` is algebraic and $`\kappa > 2`, then there is $`c > 0` with
+$`c H(\xi)^{-\kappa} \le \|\xi - \alpha\|` for every $`\xi \in \mathbb{Q}` with $`\xi \ne \alpha`.
+For real {lean}`α` this is {name}`IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_abs_sub`; a
+non-real {lean}`α` is at distance at least $`|im \alpha|` from every rational number. -/
 theorem _root_.IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_norm_sub {α : ℂ}
     (hα : IsAlgebraic ℚ α) {κ : ℝ} (hκ : 2 < κ) :
     ∃ c : ℝ, 0 < c ∧ ∀ ξ : ℚ, (ξ : ℂ) ≠ α → c * mulHeight₁ ξ ^ (-κ) ≤ ‖(ξ : ℂ) - α‖ := by
@@ -276,8 +286,8 @@ theorem _root_.IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_norm_sub {α 
       _ = |((ξ : ℂ) - α).im| := by simp
       _ ≤ ‖(ξ : ℂ) - α‖ := Complex.abs_im_le_norm _
 
-/-- **Roth's theorem** in terms of Liouville exponents: a real algebraic number is not a
-Liouville number with any exponent `p > 2`. -/
+/-- *Roth's theorem* in terms of Liouville exponents: a real algebraic number is not a
+Liouville number with any exponent $`p > 2`. -/
 theorem _root_.IsAlgebraic.not_liouvilleWith {α : ℝ} (hα : IsAlgebraic ℚ α) {p : ℝ}
     (hp : 2 < p) : ¬LiouvilleWith p α := by
   intro hL

@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.FrobeniusCoset
 import TauCeti.Data.ZMod.ExactDivisor
 import TauCeti.Data.ZMod.Units
 
+set_option doc.verso true
+
 /-!
 # Changing the level of cyclotomic Frobenius cosets
 

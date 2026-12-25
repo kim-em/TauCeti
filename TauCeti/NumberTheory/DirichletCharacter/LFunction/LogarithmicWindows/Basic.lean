@@ -12,19 +12,23 @@ import TauCeti.NumberTheory.LSeries.PrimeWindow.Basic
 import TauCeti.NumberTheory.LSeries.ResidueClassTail
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Primes in logarithmic windows from bounds near one
 
 Nonvanishing and logarithmic-derivative bounds for the pole-removed Dirichlet L-functions on
-one disk about `1` suffice to find a prime in a prescribed reduced class in a logarithmic window.
+one disk about $`1` suffice to find a prime in a prescribed reduced class in a logarithmic window.
 The bounds on the two outer parts of the series use the same real reference point; in the absence
 of primes the middle part is bounded by a convergent series of higher prime powers.
 
-The argument is the Gaussian maximum-modulus method of `New.exists_prime_modEq_one_log_mem` in
-[`Lib/Analytic/Primes.lean`][short-proof]. The criterion here is stated for any reduced class and
+The argument is the Gaussian maximum-modulus method of
+[New.exists\_prime\_modEq\_one\_log\_mem][Primes-389] in
+[Lib/Analytic/Primes.lean][short-proof]. The criterion here is stated for any reduced class and
 separates the disk estimates from the prime-existence argument.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
+[Primes-389]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L389
 -/
 
 public section
@@ -110,9 +114,10 @@ private theorem norm_gaussian_mul_residueClassTailNumerator_le_left {q : ℕ} [N
   have h₂ := (mul_le_of_le_one_left (norm_nonneg _) hn).trans (hpoly.trans href)
   linarith [inv_le_one_of_one_le₀ ht]
 
-/-- If all the pole-removed L-functions modulo `q` are nonzero with logarithmic derivative at
-most `X` in norm on `‖s - 1‖ ≤ 1/X`, every reduced class modulo `q` has a prime with logarithm in
-`[U, U + X²]`, provided `X² ≤ U` and `U, φ(q) ≤ X^A`. The threshold for `X` depends only on `A`. -/
+/-- If all the pole-removed L-functions modulo $`q` are nonzero with logarithmic derivative at most
+$`X` in norm on $`\|s - 1\| \le 1/X`, every reduced class modulo $`q` has a prime with logarithm in
+$`[U, U + X^2]`, provided $`X^2 \le U` and $`U, \varphi(q) \le X^A`. The threshold for $`X` depends
+only on {lean}`A`. -/
 theorem eventually_exists_prime_log_mem_Icc_of_logDeriv_bound (A : ℕ) :
     ∀ᶠ X : ℝ in atTop, ∀ {q : ℕ} [NeZero q] {U : ℝ},
       X ^ 2 ≤ U → U ≤ X ^ A → (q.totient : ℝ) ≤ X ^ A →

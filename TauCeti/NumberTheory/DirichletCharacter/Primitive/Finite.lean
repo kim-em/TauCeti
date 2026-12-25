@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Bundle
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.Order.Interval.Set.Nat
 
+set_option doc.verso true
+
 /-!
 # Finiteness of bounded-conductor families
 
@@ -20,7 +22,7 @@ public section
 
 namespace TauCeti.PrimitiveDirichletCharacter
 
-/-- There are only finitely many primitive Dirichlet characters of conductor at most `N`. -/
+/-- There are only finitely many primitive Dirichlet characters of conductor at most {lean}`N`. -/
 theorem finite_setOf_level_le (N : ℕ) :
     {ξ : PrimitiveDirichletCharacter | (ξ.level : ℕ) ≤ N}.Finite := by
   apply Set.Finite.of_finite_fibers (fun ξ : PrimitiveDirichletCharacter ↦ (ξ.level : ℕ))

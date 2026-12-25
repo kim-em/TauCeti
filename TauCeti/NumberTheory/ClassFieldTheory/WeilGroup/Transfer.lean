@@ -8,58 +8,68 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Topology
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the local Weil group under finite extensions
 
-Let `L/K` be a finite extension of nonarchimedean local fields, embedded in a separable closure of
-`K` by `ι`, with residue degree `f = f(L/K)`. The embedding identifies `G_L` with the open subgroup
-of `G_K` fixing `ι(L)` (`TauCeti.absoluteGaloisGroupExtend`). An element of `G_L` acting on
-`L^{ur}` as the `n`-th power of the arithmetic Frobenius of `L` acts on `K^{ur}` as the `f n`-th
-power of that of `K`, and conversely an element of `G_L` acting on `K^{ur}` as an integral power of
-Frobenius has that power divisible by `f`. So the local Weil group of `L` is exactly the part of the
-local Weil group of `K` lying in `G_L`, and the embedding restricts to the **Weil transfer**
+Let $`L/K` be a finite extension of nonarchimedean local fields, embedded in a separable closure of
+$`K` by $`\iota`, with residue degree $`f = f(L/K)`. The embedding identifies $`G_L` with the open
+subgroup of $`G_K` fixing $`\iota(L)` ({name}`TauCeti.absoluteGaloisGroupExtend`). An element of
+$`G_L` acting on $`L^{ur}` as the $`n`-th power of the arithmetic Frobenius of $`L` acts on
+$`K^{ur}` as the $`f n`-th power of that of $`K`, and conversely an element of $`G_L` acting on
+$`K^{ur}` as an integral power of Frobenius has that power divisible by $`f`. So the local Weil
+group of $`L` is exactly the part of the local Weil group of $`K` lying in $`G_L`, and the embedding
+restricts to the *Weil transfer*
 
-`TauCeti.ClassFieldTheory.weilTransfer K L ι : W_L →* W_K`,
+{forward}`TauCeti.ClassFieldTheory.weilTransfer` applied to $`K`, $`L` and ι, a monoid homomorphism
+$`W_L \to W_K`,
 
-an open embedding with image of index `[L : K]`, along which the degree is multiplied by
-the residue degree: `deg_K (weilTransfer w) = f · deg_L w`. The degrees agree only when `L/K` is
-totally ramified.
+an open embedding with image of index $`[L : K]`, along which the degree is multiplied by the
+residue degree: $`\deg_K(\operatorname{weilTransfer}(w)) = f \cdot \deg_L w`. The degrees agree only
+when $`L/K` is totally ramified.
 
-When `L/K` is normal, restriction of automorphisms along `ι` gives the **Weil restriction**
+When $`L/K` is normal, restriction of automorphisms along $`\iota` gives the *Weil restriction*
 
-`TauCeti.ClassFieldTheory.weilRestrict K L ι : W_K →* Gal(L/K)`,
+{forward}`TauCeti.ClassFieldTheory.weilRestrict` applied to $`K`, $`L` and ι, a monoid homomorphism
+$`W_K \to \operatorname{Gal}(L/K)`,
 
-which is surjective because `W_K` is dense in `G_K`, and whose kernel is the image of the Weil
-transfer: `1 → W_L → W_K → Gal(L/K) → 1` is exact.
+which is surjective because $`W_K` is dense in $`G_K`, and whose kernel is the image of the Weil
+transfer: $`1 \to W_L \to W_K \to \operatorname{Gal}(L/K) \to 1` is exact.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.weilTransfer K L ι`: the Weil transfer `W_L →* W_K`.
-* `TauCeti.ClassFieldTheory.weilRestrict K L ι`: for `L/K` normal, the restriction
-  `W_K →* Gal(L/K)`.
+* {forward}`TauCeti.ClassFieldTheory.weilTransfer` applied to $`K`, $`L` and ι: the Weil transfer
+  the monoid homomorphism $`W_L \to W_K`.
+* {forward}`TauCeti.ClassFieldTheory.weilRestrict` applied to $`K`, $`L` and ι: for $`L/K` normal,
+  the restriction the monoid homomorphism $`W_K \to \operatorname{Gal}(L/K)`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.absoluteGaloisGroupExtend_mem_localWeilGroup_iff`: `W_L` is the
-  preimage of `W_K` in `G_L`.
-* `TauCeti.ClassFieldTheory.weilDegree_weilTransfer`,
-  `TauCeti.ClassFieldTheory.toAdd_weilDegree_weilTransfer`: `deg_K ∘ weilTransfer = f · deg_L`.
-* `TauCeti.ClassFieldTheory.injective_weilTransfer`,
-  `TauCeti.ClassFieldTheory.continuous_weilTransfer`: the Weil transfer is a continuous injection.
-* `TauCeti.ClassFieldTheory.range_weilTransfer`,
-  `TauCeti.ClassFieldTheory.isOpen_range_weilTransfer`,
-  `TauCeti.ClassFieldTheory.index_range_weilTransfer`: its image is the part of `W_K` lying in
-  `G_L`, an open subgroup of index `[L : K]`.
-* `TauCeti.ClassFieldTheory.isOpenEmbedding_weilTransfer`: the Weil transfer is an open
+* {forward}`TauCeti.ClassFieldTheory.absoluteGaloisGroupExtend_mem_localWeilGroup_iff`: $`W_L` is
+  the preimage of $`W_K` in $`G_L`.
+* {forward}`TauCeti.ClassFieldTheory.weilDegree_weilTransfer`,
+  {forward}`TauCeti.ClassFieldTheory.toAdd_weilDegree_weilTransfer`:
+  $`\deg_K \circ \operatorname{weilTransfer} = f \cdot \deg_L`.
+* {forward}`TauCeti.ClassFieldTheory.injective_weilTransfer`,
+  {forward}`TauCeti.ClassFieldTheory.continuous_weilTransfer`: the Weil transfer is a continuous
+  injection.
+* {forward}`TauCeti.ClassFieldTheory.range_weilTransfer`,
+  {forward}`TauCeti.ClassFieldTheory.isOpen_range_weilTransfer`,
+  {forward}`TauCeti.ClassFieldTheory.index_range_weilTransfer`: its image is the part of $`W_K`
+  lying in $`G_L`, an open subgroup of index $`[L : K]`.
+* {forward}`TauCeti.ClassFieldTheory.isOpenEmbedding_weilTransfer`: the Weil transfer is an open
   embedding for the Weil topologies.
-* `TauCeti.ClassFieldTheory.surjective_weilRestrict`,
-  `TauCeti.ClassFieldTheory.range_weilTransfer_eq_ker_weilRestrict`: for `L/K` normal, the
-  restriction `W_K → Gal(L/K)` is surjective with kernel the image of the Weil transfer.
+* {forward}`TauCeti.ClassFieldTheory.surjective_weilRestrict`,
+  {forward}`TauCeti.ClassFieldTheory.range_weilTransfer_eq_ker_weilRestrict`: for $`L/K` normal, the
+  restriction $`W_K \to \operatorname{Gal}(L/K)` is surjective with kernel the image of the Weil
+  transfer.
 
 ## References
 
-* J. Tate, *Number theoretic background*, in *Automorphic forms, representations and
+* J. Tate, _Number theoretic background_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), §1.4.
 -/
 
@@ -82,8 +92,9 @@ variable (L : Type v) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarch
   [Algebra K L] [ValuativeExtension K L] (ι : L →ₐ[K] SeparableClosure K)
 
 variable {K L} [FiniteDimensional K L] in
-/-- **The Weil group of `L` inside that of `K`.** An element of `G_L` lies in the local Weil group
-of `L` exactly when its image in `G_K` lies in the local Weil group of `K`. -/
+/-- *The Weil group of {lean}`L` inside that of {lean}`K`.* An element of $`G_L` lies in the local
+Weil group of {lean}`L` exactly when its image in $`G_K` lies in the local Weil group of {lean}`K`.
+-/
 @[simp]
 theorem absoluteGaloisGroupExtend_mem_localWeilGroup_iff {τ : Field.absoluteGaloisGroup L} :
     absoluteGaloisGroupExtend K L ι τ ∈ localWeilGroup K ↔ τ ∈ localWeilGroup L := by
@@ -96,8 +107,9 @@ theorem absoluteGaloisGroupExtend_mem_localWeilGroup_iff {τ : Field.absoluteGal
 
 /-! ### The Weil transfer -/
 
-/-- **The Weil transfer** `W_L →* W_K` along a compatible extension `L/K` embedded by `ι`: the
-restriction of the embedding `G_L →* G_K` of absolute Galois groups to the Weil groups. -/
+/-- *The Weil transfer* the monoid homomorphism $`W_L \to W_K` along a compatible extension $`L/K`
+embedded by {lean}`ι`: the restriction of the embedding the monoid homomorphism $`G_L \to G_K` of
+absolute Galois groups to the Weil groups. -/
 def weilTransfer : WeilGroup L →* WeilGroup K :=
   haveI : FiniteDimensional K L := finite_of_valuativeExtension K L
   (weilGroupEquivLocalWeilGroup K).symm.toMonoidHom.comp
@@ -108,16 +120,16 @@ def weilTransfer : WeilGroup L →* WeilGroup K :=
 variable {K L}
 
 variable [FiniteDimensional K L] in
-/-- **The characterization of the Weil transfer**: in `G_K`, the Weil transfer of `w ∈ W_L` is the
-image of `w ∈ G_L` under the embedding of absolute Galois groups. -/
+/-- *The characterization of the Weil transfer*: in $`G_K`, the Weil transfer of $`w \in W_L` is the
+image of $`w \in G_L` under the embedding of absolute Galois groups. -/
 @[simp]
 theorem weilToAbsolute_weilTransfer (w : WeilGroup L) :
     weilToAbsolute K (weilTransfer K L ι w) =
       absoluteGaloisGroupExtend K L ι (weilToAbsolute L w) :=
   weilToAbsolute_weilGroupEquivLocalWeilGroup_symm K _
 
-/-- **The degree along the Weil transfer** is multiplied by the residue degree:
-`deg_K (weilTransfer w) = f(L/K) · deg_L w`. -/
+/-- *The degree along the Weil transfer* is multiplied by the residue degree:
+$`\deg_K(\operatorname{weilTransfer}(w)) = f(L/K) \cdot \deg_L w`. -/
 @[simp]
 theorem weilDegree_weilTransfer (w : WeilGroup L) :
     weilDegree K (weilTransfer K L ι w) = weilDegree L w ^ inertiaDegree K L := by
@@ -127,13 +139,13 @@ theorem weilDegree_weilTransfer (w : WeilGroup L) :
     (restrictMaximalUnramifiedHom_weilToAbsolute w)
 
 /-- The degree along the Weil transfer in additive form:
-`deg_K (weilTransfer w) = f(L/K) · deg_L w`. -/
+$`\deg_K(\operatorname{weilTransfer}(w)) = f(L/K) \cdot \deg_L w`. -/
 theorem toAdd_weilDegree_weilTransfer (w : WeilGroup L) :
     (weilDegree K (weilTransfer K L ι w)).toAdd = inertiaDegree K L * (weilDegree L w).toAdd := by
   rw [weilDegree_weilTransfer, toAdd_pow, nsmul_eq_mul]
 
 variable [FiniteDimensional K L] in
-/-- An element of inertia of `L` maps to inertia of `K` under the Weil transfer. -/
+/-- An element of inertia of {lean}`L` maps to inertia of {lean}`K` under the Weil transfer. -/
 @[simp]
 theorem weilTransfer_inertiaToWeil (σ : inertiaSubgroup L) :
     weilTransfer K L ι (inertiaToWeil L σ) =
@@ -143,13 +155,13 @@ theorem weilTransfer_inertiaToWeil (σ : inertiaSubgroup L) :
 
 variable (K L)
 
-/-- **The Weil transfer is injective.** -/
+/-- *The Weil transfer is injective.* -/
 theorem injective_weilTransfer : Function.Injective (weilTransfer K L ι) := by
   have : FiniteDimensional K L := finite_of_valuativeExtension K L
   exact fun _ _ h ↦ injective_weilToAbsolute L <| injective_absoluteGaloisGroupExtend K L ι <| by
     simpa using congrArg (weilToAbsolute K) h
 
-/-- **The Weil transfer is continuous** for the Weil topologies. -/
+/-- *The Weil transfer is continuous* for the Weil topologies. -/
 @[fun_prop]
 theorem continuous_weilTransfer : Continuous (weilTransfer K L ι) := by
   have : FiniteDimensional K L := finite_of_valuativeExtension K L
@@ -162,9 +174,10 @@ theorem continuous_weilTransfer : Continuous (weilTransfer K L ι) := by
   exact ((continuous_absoluteGaloisGroupExtend K L ι).comp (continuous_weilToAbsolute L)).prodMk
     ((continuous_weilDegree L).pow _)
 
-/-- **The Weil transfer is a topological embedding** for the Weil topologies: under
-`w ↦ (w, deg w)` it becomes the product of the embedding `G_L → G_K`, a continuous injection of
-compact Hausdorff groups, with multiplication by the residue degree on the discrete `ℤ`. -/
+/-- *The Weil transfer is a topological embedding* for the Weil topologies: under
+$`w \mapsto (w, \deg w)` it becomes the product of the embedding $`G_L \to G_K`, a continuous
+injection of compact Hausdorff groups, with multiplication by the residue degree on the discrete
+$`\mathbb{Z}`. -/
 theorem isEmbedding_weilTransfer : IsEmbedding (weilTransfer K L ι) := by
   have : FiniteDimensional K L := finite_of_valuativeExtension K L
   have hext : IsEmbedding (absoluteGaloisGroupExtend K L ι) :=
@@ -185,7 +198,7 @@ theorem isEmbedding_weilTransfer : IsEmbedding (weilTransfer K L ι) := by
   exact (hext.prodMap hpow).comp (isEmbedding_weilToAbsolute_prod_weilDegree L)
 
 variable [FiniteDimensional K L] in
-/-- **The image of the Weil transfer** consists of the elements of `W_K` lying in `G_L`. -/
+/-- *The image of the Weil transfer* consists of the elements of $`W_K` lying in $`G_L`. -/
 theorem range_weilTransfer :
     (weilTransfer K L ι).range =
       (absoluteGaloisGroupExtend K L ι).range.comap (weilToAbsolute K) := by
@@ -199,23 +212,23 @@ theorem range_weilTransfer :
     refine ⟨(weilGroupEquivLocalWeilGroup L).symm ⟨τ, hτL⟩, injective_weilToAbsolute K ?_⟩
     rw [weilToAbsolute_weilTransfer, weilToAbsolute_weilGroupEquivLocalWeilGroup_symm, hτ]
 
-/-- **The image of the Weil transfer is open** in `W_K`. -/
+/-- *The image of the Weil transfer is open* in $`W_K`. -/
 theorem isOpen_range_weilTransfer :
     IsOpen ((weilTransfer K L ι).range : Set (WeilGroup K)) := by
   have : FiniteDimensional K L := finite_of_valuativeExtension K L
   rw [range_weilTransfer]
   exact (isOpen_range_absoluteGaloisGroupExtend K L ι).preimage (continuous_weilToAbsolute K)
 
-/-- **The Weil transfer is an open embedding**: an embedding with open image. -/
+/-- *The Weil transfer is an open embedding*: an embedding with open image. -/
 theorem isOpenEmbedding_weilTransfer : IsOpenEmbedding (weilTransfer K L ι) :=
   ⟨isEmbedding_weilTransfer K L ι, isOpen_range_weilTransfer K L ι⟩
 
-/-- **The Weil transfer is an open map.** -/
+/-- *The Weil transfer is an open map.* -/
 theorem isOpenMap_weilTransfer : IsOpenMap (weilTransfer K L ι) :=
   (isOpenEmbedding_weilTransfer K L ι).isOpenMap
 
-/-- **The image of the Weil transfer has index `[L : K]`** in `W_K`, as the image of `G_L` has in
-`G_K`, since `W_K` is dense in `G_K`. -/
+/-- *The image of the Weil transfer has index $`[L : K]`* in $`W_K`, as the image of $`G_L` has in
+$`G_K`, since $`W_K` is dense in $`G_K`. -/
 theorem index_range_weilTransfer :
     (weilTransfer K L ι).range.index = Module.finrank K L := by
   have : FiniteDimensional K L := finite_of_valuativeExtension K L
@@ -224,7 +237,7 @@ theorem index_range_weilTransfer :
       (isOpen_range_absoluteGaloisGroupExtend K L ι),
     index_range_absoluteGaloisGroupExtend]
 
-/-- The image of the Weil transfer has finite index `[L : K]` in `W_K`. -/
+/-- The image of the Weil transfer has finite index $`[L : K]` in $`W_K`. -/
 instance finiteIndex_range_weilTransfer : (weilTransfer K L ι).range.FiniteIndex :=
   have : FiniteDimensional K L := finite_of_valuativeExtension K L
   ⟨by rw [index_range_weilTransfer]; exact Module.finrank_pos.ne'⟩
@@ -237,14 +250,16 @@ section Restrict
 
 variable (L : Type v) [Field L] [Algebra K L] (ι : L →ₐ[K] SeparableClosure K) [Normal K L]
 
-/-- **The Weil restriction** `W_K →* Gal(L/K)` for a normal extension `L/K` embedded by `ι`: an
-element of the Weil group of `K` acts on the image of `ι`, and so on `L`. -/
+/-- *The Weil restriction* the monoid homomorphism $`W_K \to \operatorname{Gal}(L/K)` for a normal
+extension $`L/K` embedded by {lean}`ι`: an element of the Weil group of {lean}`K` acts on the image
+of {lean}`ι`, and so on {lean}`L`. -/
 def weilRestrict : WeilGroup K →* Gal(L/K) :=
   ι.restrictNormalHom.comp
     ((absoluteGaloisGroupRestrictEquiv K).toMulEquiv.toMonoidHom.comp (weilToAbsolute K))
 
 variable {K L} in
-/-- The Weil restriction of `w` is the restriction along `ι` of the automorphism `w` of `Kˢ`. -/
+/-- The Weil restriction of {lean}`w` is the restriction along {lean}`ι` of the automorphism
+{lean}`w` of $`K^s`. -/
 @[simp]
 theorem weilRestrict_apply (w : WeilGroup K) :
     weilRestrict K L ι w =
@@ -252,15 +267,16 @@ theorem weilRestrict_apply (w : WeilGroup K) :
   (rfl)
 
 variable {K L} in
-/-- **The characterization of the Weil restriction**: `weilRestrict K L ι w` is the automorphism of
-`L` through which `w` acts on `ι(L)`. -/
+/-- *The characterization of the Weil restriction*: {lean}`weilRestrict K L ι w` is the automorphism
+of {lean}`L` through which {lean}`w` acts on $`\iota(L)`. -/
 theorem weilRestrict_commutes (w : WeilGroup K) (x : L) :
     ι (weilRestrict K L ι w x) = absoluteGaloisGroupRestrictEquiv K (weilToAbsolute K w) (ι x) := by
   rw [weilRestrict_apply, AlgHom.restrictNormalHom_commutes]
 
 variable [FiniteDimensional K L] in
-/-- **The Weil restriction is surjective**, since `W_K` is dense in `G_K` and the fibres of
-restriction `G_K → Gal(L/K)` are cosets of the open subgroup `galoisSubgroup K L ι`. -/
+/-- *The Weil restriction is surjective*, since $`W_K` is dense in $`G_K` and the fibres of
+restriction $`G_K \to \operatorname{Gal}(L/K)` are cosets of the open subgroup
+{lean}`galoisSubgroup K L ι`. -/
 theorem surjective_weilRestrict : Function.Surjective (weilRestrict K L ι) := fun g ↦ by
   obtain ⟨σ, rfl⟩ := ι.restrictNormalHom_surjective g
   -- The coset `σ • galoisSubgroup K L ι` is open, so it meets the dense image of `W_K` in `Kˢ`.
@@ -279,8 +295,8 @@ theorem surjective_weilRestrict : Function.Surjective (weilRestrict K L ι) := f
   rw [weilRestrict_apply, ← mul_inv_cancel_left σ (absoluteGaloisGroupRestrictEquiv K _), map_mul,
     hmem, mul_one]
 
-/-- **Exactness of `1 → W_L → W_K → Gal(L/K) → 1` in the middle**: the image of the Weil
-transfer is the kernel of the Weil restriction. -/
+/-- *Exactness of $`1 \to W_L \to W_K \to \operatorname{Gal}(L/K) \to 1` in the middle*: the image
+of the Weil transfer is the kernel of the Weil restriction. -/
 theorem range_weilTransfer_eq_ker_weilRestrict [ValuativeRel L] [TopologicalSpace L]
     [IsNonarchimedeanLocalField L] [ValuativeExtension K L] :
     (weilTransfer K L ι).range = (weilRestrict K L ι).ker := by

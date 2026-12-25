@@ -10,17 +10,20 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.BoundedOverlap
 
+set_option doc.verso true
+
 /-!
 # Critical-line windows in Montgomery's zero detector
 
-When the mollifier stays small in a window, a large integral of the mollified `L`-function
-forces a large fourth moment of the `L`-function there. Charge each point of the critical
+When the mollifier stays small in a window, a large integral of the mollified $`L`-function
+forces a large fourth moment of the $`L`-function there. Charge each point of the critical
 line according to its window multiplicity. This allows repeated zero ordinates to be counted
 without extracting a separated subsequence first.
 
-This is the fourth-moment step for class (III) of the proof of Théorème 20 in E. Bombieri,
-[*Le grand crible dans la théorie analytique des nombres*](https://www.numdam.org/item/AST_1987__18__1_0/),
-§10, pp. 78–80. It does not assert a global fourth-moment estimate.
+This is the fourth-moment step for class (III) of the proof of Théorème 20 in E. Bombieri, [_Le
+grand crible dans la théorie analytique des
+nombres_](https://www.numdam.org/item/AST_1987__18__1_0/), §10, pp. 78–80. It does not assert a
+global fourth-moment estimate.
 -/
 
 public section
@@ -30,10 +33,11 @@ open scoped ENNReal NNReal
 
 namespace DirichletCharacter
 
-/-- Count critical-line windows with large mollified `L¹` mass in terms of the fourth moment of
-`L`. Each window has radius `R`, its center lies in `[-T,T]`, and the windows overlap at most `K`
-times. The mollifier `M` is bounded by `A` in these windows. Indices may repeat an ordinate,
-so a local count including analytic multiplicities can be used to bound `K`. -/
+/-- Count critical-line windows with large mollified $`L^1` mass in terms of the fourth moment of
+$`L`. Each window has radius {lean}`R`, its center lies in $`[-T,T]`, and the windows overlap at
+most {lean}`K` times. The mollifier {lean}`M` is bounded by {lean}`A` in these windows. Indices may
+repeat an ordinate, so a local count including analytic multiplicities can be used to bound
+{lean}`K`. -/
 theorem card_mul_pow_four_le_of_mollifier_windows {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) {ι : Type*} (s : Finset ι) (height : ι → ℝ)
     {T : ℝ} (R A c : ℝ≥0) (K : ℕ) (M : ℂ → ℂ)

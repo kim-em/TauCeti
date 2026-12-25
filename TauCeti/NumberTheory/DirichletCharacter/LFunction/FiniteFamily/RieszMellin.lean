@@ -14,17 +14,19 @@ import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Transforms and poles of weighted Dirichlet Riesz remainders
 
-Take the weighted sum of the Mellin expressions for primitive Dirichlet characters, pairing
-each character with its inverse to match the real part of its Riesz remainder. This gives the
-Laplace transform of the real weighted remainder in logarithmic coordinates. For nonnegative
-weights, the residues away from `0` do not cancel: they share a common Riesz factor.
-Thus at a point other than `0` there is a pole exactly when a positively weighted member's
-`L`-function vanishes there or at the conjugate point, and poles on the positive real axis
-have positive real residues. These are the pole data used in L. Alpöge's
-`Deduction.poleData` (<https://github.com/leanprover-community/riemann-hypothesis>).
+Take the weighted sum of the Mellin expressions for primitive Dirichlet characters, pairing each
+character with its inverse to match the real part of its Riesz remainder. This gives the Laplace
+transform of the real weighted remainder in logarithmic coordinates. For nonnegative weights, the
+residues away from $`0` do not cancel: they share a common Riesz factor. Thus at a point other than
+$`0` there is a pole exactly when a positively weighted member's $`L`-function vanishes there or at
+the conjugate point, and poles on the positive real axis have positive real residues. These are the
+pole data used in L. Alpöge's pole-data declaration in the deduction namespace
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -106,8 +108,8 @@ theorem meromorphic_dirichletFamilyRieszRemainderMellin (w : PrimitiveDirichletC
   intro χ _
   exact (meromorphic_rieszPair χ).const_smul _
 
-/-- The family expression is analytic at every point with `1 ≤ Re s`, including `s = 1` where
-normalization removes the singularity of the defining quotient. -/
+/-- The family expression is analytic at every point with $`1 \le \operatorname{Re} s`, including
+$`s = 1` where normalization removes the singularity of the defining quotient. -/
 theorem analyticAt_dirichletFamilyRieszRemainderMellin_of_one_le_re
     (w : PrimitiveDirichletCharacter →₀ ℝ) {s : ℂ} (hs : 1 ≤ s.re) :
     AnalyticAt ℂ (dirichletFamilyRieszRemainderMellin w) s := by
@@ -128,7 +130,7 @@ private theorem neg_one_le_meromorphicOrderAt_rieszPair (χ : PrimitiveDirichlet
       (meromorphicNFOn_rieszRemainderMellin _ (Set.mem_univ ρ)).meromorphicAt
       (meromorphicNFOn_rieszRemainderMellin _ (Set.mem_univ ρ)).meromorphicAt)
 
-/-- Away from `0`, every pole of the weighted expression is at most simple, even for
+/-- Away from $`0`, every pole of the weighted expression is at most simple, even for
 signed weights. -/
 theorem neg_one_le_meromorphicOrderAt_dirichletFamilyRieszRemainderMellin
     (w : PrimitiveDirichletCharacter →₀ ℝ) {ρ : ℂ} (h₀ : ρ ≠ 0) :
@@ -142,9 +144,9 @@ theorem neg_one_le_meromorphicOrderAt_dirichletFamilyRieszRemainderMellin
     rw [meromorphicOrderAt_const_smul_eq_meromorphicOrderAt hc]
     exact neg_one_le_meromorphicOrderAt_rieszPair χ h₀
 
-/-- The weighted sum over characters `χ` of the mean of the zero multiplicities of the
-`L`-functions of `χ` and `χ⁻¹` at `ρ`. Away from `0`, it is the residue of
-`dirichletFamilyRieszRemainderMellin w` at `ρ` times `ρ * (1 - ρ)`. -/
+/-- The weighted sum over characters $`\chi` of the mean of the zero multiplicities of the
+$`L`-functions of $`\chi` and $`\chi^{-1}` at {lean}`ρ`. Away from $`0`, it is the residue of
+{lean}`dirichletFamilyRieszRemainderMellin w` at {lean}`ρ` times $`\rho \cdot (1 - \rho)`. -/
 noncomputable def dirichletFamilyZeroMultiplicity (w : PrimitiveDirichletCharacter →₀ ℝ)
     (ρ : ℂ) : ℝ :=
   w.sum fun χ c ↦ c / 2 * ((analyticOrderNatAt χ.character.LFunction ρ : ℝ) +
@@ -216,8 +218,9 @@ private theorem dirichletFamilyRieszRemainderMellin_eq_sum (w : PrimitiveDirichl
         rieszRemainderMellin χ⁻¹.character.LFunction)) := by
   simp only [dirichletFamilyRieszRemainderMellin, Finsupp.sum, smul_smul, div_eq_mul_inv]
 
-/-- Away from `0`, the residue is the weighted zero multiplicity
-`dirichletFamilyZeroMultiplicity w ρ` divided by the common Riesz denominator `ρ * (1 - ρ)`. -/
+/-- Away from $`0`, the residue is the weighted zero multiplicity
+{lean}`dirichletFamilyZeroMultiplicity w ρ` divided by the common Riesz denominator
+$`\rho \cdot (1 - \rho)`. -/
 theorem residue_dirichletFamilyRieszRemainderMellin (w : PrimitiveDirichletCharacter →₀ ℝ)
     {ρ : ℂ} (h₀ : ρ ≠ 0) :
     Contour.residue (dirichletFamilyRieszRemainderMellin w) ρ =
@@ -261,7 +264,7 @@ private theorem meromorphicOrderAt_rieszPair_neg_iff (χ : PrimitiveDirichletCha
     exact ((SameRay.refl _).nonneg_smul_left (Nat.cast_nonneg _)).nonneg_smul_right
       (Nat.cast_nonneg _)
 
-/-- For nonnegative weights, the family expression has a pole away from `0` exactly when
+/-- For nonnegative weights, the family expression has a pole away from $`0` exactly when
 some positively weighted member vanishes there or at the conjugate point. -/
 theorem meromorphicOrderAt_dirichletFamilyRieszRemainderMellin_neg_iff
     {w : PrimitiveDirichletCharacter →₀ ℝ} (hw : 0 ≤ w) {ρ : ℂ} (h₀ : ρ ≠ 0) :
@@ -287,7 +290,7 @@ theorem meromorphicOrderAt_dirichletFamilyRieszRemainderMellin_neg_iff
     meromorphicOrderAt_const_smul_eq_meromorphicOrderAt h2,
     meromorphicOrderAt_rieszPair_neg_iff χ h₀]
 
-/-- A pole of the weighted family expression away from `0` is simple, even for signed weights. -/
+/-- A pole of the weighted family expression away from $`0` is simple, even for signed weights. -/
 theorem dirichletFamilyRieszRemainderMellin_simplePole
     {w : PrimitiveDirichletCharacter →₀ ℝ} {ρ : ℂ} (h₀ : ρ ≠ 0)
     (hp : meromorphicOrderAt (dirichletFamilyRieszRemainderMellin w) ρ < 0) :
@@ -299,7 +302,7 @@ theorem dirichletFamilyRieszRemainderMellin_simplePole
   have hm_le : m ≤ -1 := by omega
   exact le_antisymm (WithTop.coe_le_coe.mpr hm_le) hlo
 
-/-- Every pole of the family expression lies strictly left of `Re s = 1`. -/
+/-- Every pole of the family expression lies strictly left of $`\operatorname{Re} s = 1`. -/
 theorem re_lt_one_of_dirichletFamilyRieszRemainderMellin_pole
     {w : PrimitiveDirichletCharacter →₀ ℝ} {ρ : ℂ}
     (hp : meromorphicOrderAt (dirichletFamilyRieszRemainderMellin w) ρ < 0) : ρ.re < 1 :=

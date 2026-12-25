@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.TrivialZeros.Basic
 import TauCeti.NumberTheory.LFunctions.Continued.Dirichlet
 
+set_option doc.verso true
+
 /-!
 # Simplicity of the negative trivial zeros of Dirichlet L-functions
 
@@ -29,7 +31,7 @@ open Complex Filter TauCeti Topology
 namespace DirichletCharacter
 
 /-- At a zero of the gamma factor of a Dirichlet character, the gamma factor has a simple pole:
-its meromorphic order is `-1`. -/
+its meromorphic order is $`-1`. -/
 theorem meromorphicOrderAt_gammaFactor_eq_neg_one_of_eq_zero {N : ℕ}
     (χ : DirichletCharacter ℂ N) {s : ℂ} (h : χ.gammaFactor s = 0) :
     meromorphicOrderAt χ.gammaFactor s = -1 := by
@@ -43,8 +45,8 @@ theorem meromorphicOrderAt_gammaFactor_eq_neg_one_of_eq_zero {N : ℕ}
     exact (meromorphicOrderAt_Gammaℝ_eq_neg_one_iff (s + 1)).mpr ⟨n, by linear_combination hn⟩
 
 open scoped Classical in
-/-- In the open left half-plane the meromorphic order of a Dirichlet L-function is `1` at a
-trivial zero and `0` elsewhere, even for an imprimitive or principal character. -/
+/-- In the open left half-plane the meromorphic order of a Dirichlet L-function is $`1` at a
+trivial zero and $`0` elsewhere, even for an imprimitive or principal character. -/
 theorem meromorphicOrderAt_LFunction_of_re_neg {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : s.re < 0) :
     meromorphicOrderAt χ.LFunction s = if χ.LFunction s = 0 then 1 else 0 := by

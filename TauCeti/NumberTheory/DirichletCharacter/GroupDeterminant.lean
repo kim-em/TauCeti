@@ -16,65 +16,77 @@ import TauCeti.NumberTheory.Bernoulli.Polynomials
 import TauCeti.LinearAlgebra.Matrix.GroupMatrix
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.TrivialZeros.Basic
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group determinants and a nonzero integer divisible by Bernoulli numbers
 
-For a finite commutative group `G` and a function `g : G → R`, every homomorphism `χ : G →* R`
-is an eigenvector of the group matrix `(g(t / s))_{s,t}`, with eigenvalue `∑ᵤ χ(u) g(u)`, and
-each such eigenvalue divides the group determinant (`TauCeti.Matrix.of_div_mulVec_monoidHom`,
-`TauCeti.Matrix.sum_mul_dvd_det_of_div`). For `G = (ZMod N)ˣ` and a domain of characteristic zero
-with enough roots of unity, the Dirichlet characters are orthogonal, so their value matrix is
-invertible and the group determinant is the product of the eigenvalues `∑ᵤ χ(u) g(u)` over all
-Dirichlet characters `χ` modulo `N` (Dedekind's factorization); in particular it is nonzero exactly
-when no eigenvalue vanishes.
+For a finite commutative group $`G` and a function $`g : G \to R`, every homomorphism $`\chi` from
+$`G` to $`R` is an eigenvector of the group matrix $`(g(t / s))_{s,t}`, with eigenvalue
+$`\sum_u \chi(u) g(u)`, and each such eigenvalue divides the group determinant
+({name}`TauCeti.Matrix.of_div_mulVec_monoidHom`, {name}`TauCeti.Matrix.sum_mul_dvd_det_of_div`). For
+{forward_lean}`G = (ZMod N)ˣ` and a domain of characteristic zero with enough roots of unity, the
+Dirichlet characters are orthogonal, so their value matrix is invertible and the group determinant
+is the product of the eigenvalues $`\sum_u \chi(u) g(u)` over all Dirichlet characters $`\chi`
+modulo $`N` (Dedekind's factorization); in particular it is nonzero exactly when no eigenvalue
+vanishes.
 
-Applied to `g(u) = 2 Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M)`, corrected at `u = ±1` so that the eigenvalues of the
-characters of the wrong parity are `±2` instead of `0`, this gives the Bernoulli group determinant
-`TauCeti.bernoulliGroupDet M k`, a nonzero integer for `k ≥ 2` that is divisible by
-`Pₖ₊₁ M Bₖ,ψ` in `ℤ[ψ]` for every Dirichlet character `ψ` modulo `M` with `ψ(-1) = (-1)ᵏ`, with
-values in any `ℚ`-algebra. Here `Pₖ₊₁ = primorial (k + 1)`, and `Bₖ,ψ` is Tau Ceti's
-`DirichletCharacter.generalizedBernoulli` at the modulus `M`. That the determinant is nonzero is
-proved through the complex characters, whose Bernoulli numbers `Bₖ,ψ` of the right parity are
-nonzero by `DirichletCharacter.generalizedBernoulli_ne_zero`. Its size is bounded in
-`TauCeti.NumberTheory.DirichletCharacter.BernoulliBounds`.
+Applied to $`g(u) = 2 P_{k+1} M^k B_k(\langle u\rangle / M)`, corrected at $`u = \pm1` so that the
+eigenvalues of the characters of the wrong parity are $`\pm2` instead of $`0`, this gives the
+Bernoulli group determinant {forward}`TauCeti.bernoulliGroupDet` of $`M` and $`k`, a nonzero integer
+for $`k \ge 2` that is divisible by $`P_{k+1} M B_k,\psi` in $`\mathbb{Z}[\psi]` for every Dirichlet
+character $`\psi` modulo $`M` with $`\psi(-1) = (-1)^k`, with values in any $`\mathbb{Q}`-algebra.
+Here $`P_{k+1} = \operatorname{primorial}(k + 1)`, and $`B_k,\psi` is Tau Ceti's
+{name}`DirichletCharacter.generalizedBernoulli` at the modulus $`M`. That the determinant is nonzero
+is proved through the complex characters, whose Bernoulli numbers $`B_k,\psi` of the right parity
+are nonzero by {name}`DirichletCharacter.generalizedBernoulli_ne_zero`. Its size is bounded in
+{module -checked}`TauCeti.NumberTheory.DirichletCharacter.BernoulliBounds`.
 
 ## Main definitions
 
-* `TauCeti.primorialBernoulli M k t`: the integer `Pₖ₊₁ Mᵏ Bₖ(⟨t⟩ / M)`.
-* `TauCeti.bernoulliGroupEntry M k u`: the entry `2 Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M)`, corrected at `u = ±1`.
-* `TauCeti.bernoulliGroupDet M k`: the determinant of the group matrix of these entries.
+* {forward_lean}`TauCeti.primorialBernoulli M k t`: the integer
+  $`P_{k+1} M^k B_k(\langle t\rangle / M)`.
+* {forward_lean}`TauCeti.bernoulliGroupEntry M k u`: the entry
+  $`2 P_{k+1} M^k B_k(\langle u\rangle / M)`, corrected at $`u = \pm1`.
+* {forward}`TauCeti.bernoulliGroupDet` of $`M` and $`k`: the determinant of the group matrix of
+  these entries.
 
 ## Main results
 
-* `TauCeti.det_of_div_eq_prod`: the group determinant of `(ZMod N)ˣ` is the product of the
-  eigenvalues.
-* `TauCeti.det_of_div_ne_zero_iff`: the group determinant of `(ZMod N)ˣ` is nonzero
-  exactly when every eigenvalue is.
-* `TauCeti.sum_mul_bernoulliGroupEntry`, `TauCeti.sum_units_mul_primorialBernoulli`: the
-  eigenvalues of the Bernoulli group matrix.
-* `TauCeti.bernoulliGroupDet_ne_zero`: the Bernoulli group determinant is nonzero for `k ≥ 2`.
-* `TauCeti.two_mul_sum_primorialBernoulli_dvd_bernoulliGroupDet`: in every commutative ring, it is
-  divisible by the eigenvalue `2 ∑ᵤ χ(u) Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M)` of each `χ` with `χ(-1) = (-1)ᵏ`.
-* `TauCeti.exists_mem_adjoin_bernoulliGroupDet_eq`: it is divisible by `Pₖ₊₁ M Bₖ,ψ` in `ℤ[ψ]`
-  for every character `ψ` of parity `(-1)ᵏ`.
-* `TauCeti.bernoulliGroupDet_eq_prod`: it is the product of the eigenvalues `2 Pₖ₊₁ M Bₖ,χ` (for
-  `χ(-1) = (-1)ᵏ`) and `-2 (-1)ᵏ` (for the other characters).
+* {forward}`TauCeti.det_of_div_eq_prod`: the group determinant of {forward_lean}`(ZMod N)ˣ` is the
+  product of the eigenvalues.
+* {forward}`TauCeti.det_of_div_ne_zero_iff`: the group determinant of {forward_lean}`(ZMod N)ˣ` is
+  nonzero exactly when every eigenvalue is.
+* {forward}`TauCeti.sum_mul_bernoulliGroupEntry`,
+  {forward}`TauCeti.sum_units_mul_primorialBernoulli`: the eigenvalues of the Bernoulli group
+  matrix.
+* {forward}`TauCeti.bernoulliGroupDet_ne_zero`: the Bernoulli group determinant is nonzero for
+  $`k \ge 2`.
+* {forward}`TauCeti.two_mul_sum_primorialBernoulli_dvd_bernoulliGroupDet`: in every commutative
+  ring, it is divisible by the eigenvalue $`2 \sum_u \chi(u) P_{k+1} M^k B_k(\langle u\rangle / M)`
+  of each $`\chi` with $`\chi(-1) = (-1)^k`.
+* {forward}`TauCeti.exists_mem_adjoin_bernoulliGroupDet_eq`: it is divisible by
+  $`P_{k+1} M B_k,\psi` in $`\mathbb{Z}[\psi]` for every character $`\psi` of parity $`(-1)^k`.
+* {forward}`TauCeti.bernoulliGroupDet_eq_prod`: it is the product of the eigenvalues
+  $`2 P_{k+1} M B_k,\chi` (for $`\chi(-1) = (-1)^k`) and $`-2 (-1)^k` (for the other characters).
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Lemma 5.26 (the group
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Lemma 5.26 (the group
   determinant).
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Cyclotomic/Voronoi.lean`, declarations
-`New.OddPart.det_ne_zero_of_forall_sum_mul_ne_zero` and the determinant step of
-`New.OddPart.exists_isStickelbergerBound` (including the correction at `±1`). Here the
-nonvanishing criterion is an equivalence, refined to the eigenvalue factorization, and the
+PBC), file
+[src/Lib/Cyclotomic/Voronoi.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cyclotomic/Voronoi.lean),
+declarations the source's nonvanishing criterion for the group determinant and the determinant step
+of the source's existence theorem for the Stickelberger bound (including the correction at $`\pm1`).
+Here the nonvanishing criterion is an equivalence, refined to the eigenvalue factorization, and the
 Bernoulli values are normalised by the primorial and stated through
-`DirichletCharacter.generalizedBernoulli`.
+{name}`DirichletCharacter.generalizedBernoulli`.
 -/
 
 public section
@@ -87,10 +99,10 @@ open DirichletCharacter
 
 variable {N : ℕ}
 
-/-- **Dedekind's factorization of the group determinant of `(ZMod N)ˣ`.** Over a domain of
+/-- *Dedekind's factorization of the group determinant of {lean}`(ZMod N)ˣ`.* Over a domain of
 characteristic zero with enough roots of unity, the determinant of the group matrix
-`(g(t / s))_{s,t}` of `(ZMod N)ˣ` is the product, over the Dirichlet characters `χ` modulo `N`, of
-the eigenvalues `∑ᵤ χ(u) g(u)`. -/
+$`(g(t / s))_{s,t}` of {lean}`(ZMod N)ˣ` is the product, over the Dirichlet characters $`\chi`
+modulo {lean}`N`, of the eigenvalues $`\sum_u \chi(u) g(u)`. -/
 theorem det_of_div_eq_prod [NeZero N] {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod N)ˣ)] (g : (ZMod N)ˣ → R) :
     (of fun s t : (ZMod N)ˣ ↦ g (t / s)).det =
@@ -126,21 +138,24 @@ theorem det_of_div_eq_prod [NeZero N] {R : Type*} [CommRing R] [IsDomain R] [Cha
   rw [det_mul, det_mul, det_diagonal, mul_comm] at h
   rw [mul_left_cancel₀ hC h, e.prod_comp fun χ ↦ ∑ u : (ZMod N)ˣ, χ u * g u]
 
-/-- **Group determinants of `(ZMod N)ˣ`.** Over a domain of characteristic zero with enough roots
-of unity, the determinant of the group matrix `(g(t / s))_{s,t}` of `(ZMod N)ˣ` is nonzero
-exactly when no eigenvalue `∑ᵤ χ(u) g(u)`, for `χ` a Dirichlet character modulo `N`, vanishes. -/
+/-- *Group determinants of {lean}`(ZMod N)ˣ`.* Over a domain of characteristic zero with enough
+roots of unity, the determinant of the group matrix $`(g(t / s))_{s,t}` of {lean}`(ZMod N)ˣ` is
+nonzero exactly when no eigenvalue $`\sum_u \chi(u) g(u)`, for $`\chi` a Dirichlet character modulo
+{lean}`N`, vanishes. -/
 theorem det_of_div_ne_zero_iff [NeZero N] {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod N)ˣ)] (g : (ZMod N)ˣ → R) :
     (of fun s t : (ZMod N)ˣ ↦ g (t / s)).det ≠ 0 ↔
       ∀ χ : DirichletCharacter R N, ∑ u : (ZMod N)ˣ, χ u * g u ≠ 0 := by
   simp [det_of_div_eq_prod, prod_ne_zero_iff]
 
-/-- The integer `Pₖ₊₁ Mᵏ Bₖ(⟨t⟩ / M)`, where `Pₖ₊₁ = primorial (k + 1)` and `⟨t⟩ ∈ [0, M)` is the
-representative of `t` (`TauCeti.intCast_primorialBernoulli`). -/
+/-- The integer $`P_{k+1} M^k B_k(\langle t\rangle / M)`, where
+$`P_{k+1} = \operatorname{primorial}(k + 1)` and $`\langle t\rangle \in [0, M)` is the
+representative of {lean}`t` ({forward}`TauCeti.intCast_primorialBernoulli`). -/
 noncomputable def primorialBernoulli (M k : ℕ) (t : ZMod M) : ℤ :=
   ⌊(primorial (k + 1) * M ^ k * (Polynomial.bernoulli k).eval ((t.val : ℚ) / M) : ℚ)⌋
 
-/-- `TauCeti.primorialBernoulli M k t` is `Pₖ₊₁ Mᵏ Bₖ(⟨t⟩ / M)`, which is an integer. -/
+/-- {lean}`TauCeti.primorialBernoulli M k t` is $`P_{k+1} M^k B_k(\langle t\rangle / M)`, which is
+an integer. -/
 theorem intCast_primorialBernoulli (M k : ℕ) (t : ZMod M) :
     (primorialBernoulli M k t : ℚ) =
       primorial (k + 1) * M ^ k * (Polynomial.bernoulli k).eval ((t.val : ℚ) / M) := by
@@ -153,8 +168,9 @@ theorem intCast_primorialBernoulli (M k : ℕ) (t : ZMod M) :
     · simpa using exists_intCast_eq_primorial_mul_pow_mul_bernoulli_eval k hM t.val
   rw [primorialBernoulli, ← hz, Int.floor_intCast]
 
-/-- **The Bernoulli eigenvalue.** `∑ᵤ ψ(u) Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M) = Pₖ₊₁ M Bₖ,ψ` for a Dirichlet
-character `ψ` modulo `M` with values in a `ℚ`-algebra and `k ≥ 2`. -/
+/-- *The Bernoulli eigenvalue.*
+$`\sum_u \psi(u) P_{k+1} M^k B_k(\langle u\rangle / M) = P_{k+1} M B_k,\psi` for a Dirichlet
+character {lean}`ψ` modulo {lean}`M` with values in a $`\mathbb{Q}`-algebra and $`k \ge 2`. -/
 theorem sum_units_mul_primorialBernoulli {M : ℕ} [NeZero M] {k : ℕ} (hk : 2 ≤ k) {R : Type*}
     [CommRing R] [Algebra ℚ R] (ψ : DirichletCharacter R M) :
     ∑ u : (ZMod M)ˣ, ψ u * (primorialBernoulli M k u : R) =
@@ -170,36 +186,39 @@ theorem sum_units_mul_primorialBernoulli {M : ℕ} [NeZero M] {k : ℕ} (hk : 2 
   rw [h]
   ring
 
-/-- The entries `2 Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M)` of the Bernoulli group matrix of `(ZMod M)ˣ`, corrected at
-`u = ±1` so that the characters of the wrong parity get the eigenvalue `±2`
-(`TauCeti.sum_mul_bernoulliGroupEntry`). -/
+/-- The entries $`2 P_{k+1} M^k B_k(\langle u\rangle / M)` of the Bernoulli group matrix of
+{lean}`(ZMod M)ˣ`, corrected at $`u = \pm1` so that the characters of the wrong parity get the
+eigenvalue $`\pm2` ({forward}`TauCeti.sum_mul_bernoulliGroupEntry`). -/
 noncomputable def bernoulliGroupEntry (M k : ℕ) (u : (ZMod M)ˣ) : ℤ :=
   2 * primorialBernoulli M k u + (if u = 1 then -(-1) ^ k else 0) + if u = -1 then 1 else 0
 
-/-- The value of a Bernoulli group entry: `2 Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M)`, minus `(-1)ᵏ` at `u = 1` and
-plus `1` at `u = -1`. -/
+/-- The value of a Bernoulli group entry: $`2 P_{k+1} M^k B_k(\langle u\rangle / M)`, minus
+$`(-1)^k` at $`u = 1` and plus $`1` at $`u = -1`. -/
 theorem bernoulliGroupEntry_def (M k : ℕ) (u : (ZMod M)ˣ) :
     bernoulliGroupEntry M k u =
       2 * primorialBernoulli M k u + (if u = 1 then -(-1) ^ k else 0) +
         if u = -1 then 1 else 0 :=
   (rfl)
 
-/-- **The Bernoulli group determinant** of `(ZMod M)ˣ`: the determinant of the group matrix
-`(e(t / s))_{s,t}` of the corrected Bernoulli entries `e = TauCeti.bernoulliGroupEntry M k`. For
-`k ≥ 2` it is nonzero (`TauCeti.bernoulliGroupDet_ne_zero`) and divisible by `Pₖ₊₁ M Bₖ,ψ` for
-every character `ψ` of parity `(-1)ᵏ` (`TauCeti.exists_mem_adjoin_bernoulliGroupDet_eq`). -/
+/-- *The Bernoulli group determinant* of {lean}`(ZMod M)ˣ`: the determinant of the group matrix
+$`(e(t / s))_{s,t}` of the corrected Bernoulli entries $`e` =
+{lean}`TauCeti.bernoulliGroupEntry M k`. For $`k \ge 2` it is nonzero
+({forward}`TauCeti.bernoulliGroupDet_ne_zero`) and divisible by $`P_{k+1} M B_k,\psi` for every
+character $`\psi` of parity $`(-1)^k` ({forward}`TauCeti.exists_mem_adjoin_bernoulliGroupDet_eq`).
+-/
 noncomputable def bernoulliGroupDet (M : ℕ) [NeZero M] (k : ℕ) : ℤ :=
   (of fun s t : (ZMod M)ˣ ↦ bernoulliGroupEntry M k (t / s)).det
 
-/-- The eigenvalue of a homomorphism `χ : (ZMod M)ˣ →* R` on the Bernoulli group matrix is
-`2 ∑ᵤ χ(u) Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M) - (-1)ᵏ + χ(-1)`. -/
+/-- The eigenvalue of a homomorphism {lean}`χ : (ZMod M)ˣ →* R` on the Bernoulli group matrix is
+$`2 \sum_u \chi(u) P_{k+1} M^k B_k(\langle u\rangle / M) - (-1)^k + \chi(-1)`. -/
 theorem sum_mul_bernoulliGroupEntry {M : ℕ} [NeZero M] {R : Type*} [CommRing R]
     (χ : (ZMod M)ˣ →* R) (k : ℕ) :
     ∑ u, χ u * (bernoulliGroupEntry M k u : R) =
       2 * ∑ u, χ u * (primorialBernoulli M k u : R) - (-1) ^ k + χ (-1) := by
   simp [bernoulliGroupEntry_def, mul_add, sum_add_distrib, mul_sum, mul_left_comm, sub_eq_add_neg]
 
-/-- The Bernoulli group determinant, cast to a ring `S`, is the determinant of the cast entries. -/
+/-- The Bernoulli group determinant, cast to a ring {lean}`S`, is the determinant of the cast
+entries. -/
 theorem intCast_bernoulliGroupDet (M : ℕ) [NeZero M] (k : ℕ) (S : Type*) [CommRing S] :
     (bernoulliGroupDet M k : S) =
       (of fun s t : (ZMod M)ˣ ↦ (bernoulliGroupEntry M k (t / s) : S)).det := by
@@ -207,18 +226,19 @@ theorem intCast_bernoulliGroupDet (M : ℕ) [NeZero M] (k : ℕ) (S : Type*) [Co
   refine congrArg Matrix.det (Matrix.ext fun s t ↦ ?_)
   simp [RingHom.mapMatrix_apply]
 
-/-- **The Bernoulli eigenvalues of one parity divide the Bernoulli group determinant.** In every
-commutative ring `R`, for a homomorphism `χ : (ZMod M)ˣ →* R` with `χ(-1) = (-1)ᵏ`,
-`2 ∑ᵤ χ(u) Pₖ₊₁ Mᵏ Bₖ(⟨u⟩ / M)` divides `TauCeti.bernoulliGroupDet M k`. -/
+/-- *The Bernoulli eigenvalues of one parity divide the Bernoulli group determinant.* In every
+commutative ring {lean}`R`, for a homomorphism {lean}`χ : (ZMod M)ˣ →* R` with $`\chi(-1) = (-1)^k`,
+$`2 \sum_u \chi(u) P_{k+1} M^k B_k(\langle u\rangle / M)` divides
+{lean}`TauCeti.bernoulliGroupDet M k`. -/
 theorem two_mul_sum_primorialBernoulli_dvd_bernoulliGroupDet {M : ℕ} [NeZero M] {R : Type*}
     [CommRing R] {k : ℕ} (χ : (ZMod M)ˣ →* R) (hχ : χ (-1) = (-1) ^ k) :
     2 * ∑ u, χ u * (primorialBernoulli M k u : R) ∣ (bernoulliGroupDet M k : R) := by
   have h := Matrix.sum_mul_dvd_det_of_div (fun u ↦ (bernoulliGroupEntry M k u : R)) χ
   rwa [sum_mul_bernoulliGroupEntry, hχ, sub_add_cancel, ← intCast_bernoulliGroupDet] at h
 
-/-- **The Bernoulli group determinant is nonzero** for `k ≥ 2`: over `ℂ`, the eigenvalue of a
-character of parity `(-1)ᵏ` is `2 Pₖ₊₁ M Bₖ,χ ≠ 0`, and that of a character of the other parity
-is `-2 (-1)ᵏ`. -/
+/-- *The Bernoulli group determinant is nonzero* for $`k \ge 2`: over $`\mathbb{C}`, the eigenvalue
+of a character of parity $`(-1)^k` is $`2 P_{k+1} M B_k,\chi \ne 0`, and that of a character of the
+other parity is $`-2 (-1)^k`. -/
 theorem bernoulliGroupDet_ne_zero (M : ℕ) [NeZero M] {k : ℕ} (hk : 2 ≤ k) :
     bernoulliGroupDet M k ≠ 0 := by
   have hC : (of fun s t : (ZMod M)ˣ ↦ (bernoulliGroupEntry M k (t / s) : ℂ)).det ≠ 0 := by
@@ -236,11 +256,13 @@ theorem bernoulliGroupDet_ne_zero (M : ℕ) [NeZero M] {k : ℕ} (hk : 2 ≤ k) 
   rw [← intCast_bernoulliGroupDet, h0, Int.cast_zero] at hC
   exact hC rfl
 
-/-- **The Bernoulli group determinant is divisible by the Bernoulli numbers of one parity.** For
-`k ≥ 2`, a `ℚ`-algebra `R` and a Dirichlet character `ψ` modulo `M` with values in `R` and
-`ψ(-1) = (-1)ᵏ`, `TauCeti.bernoulliGroupDet M k = Pₖ₊₁ M Bₖ,ψ x` for some `x` in the subring
-`ℤ[ψ]` generated by the values of `ψ`, where `Pₖ₊₁ = primorial (k + 1)` and `Bₖ,ψ` is the
-generalized Bernoulli number at the modulus `M`. -/
+/-- *The Bernoulli group determinant is divisible by the Bernoulli numbers of one parity.* For
+$`k \ge 2`, a $`\mathbb{Q}`-algebra {lean}`R` and a Dirichlet character {lean}`ψ` modulo {lean}`M`
+with values in {lean}`R` and $`\psi(-1) = (-1)^k`,
+$`\operatorname{bernoulliGroupDet}(M, k) = P_{k+1} M B_k,\psi\, x` for some $`x` in the subring
+$`\mathbb{Z}[\psi]` generated by the values of {lean}`ψ`, where
+$`P_{k+1} = \operatorname{primorial}(k + 1)` and $`B_k,\psi` is the generalized Bernoulli number at
+the modulus {lean}`M`. -/
 theorem exists_mem_adjoin_bernoulliGroupDet_eq {M : ℕ} [NeZero M] {k : ℕ} (hk : 2 ≤ k)
     {R : Type*} [CommRing R] [Algebra ℚ R] (ψ : DirichletCharacter R M)
     (hψ : ψ (-1) = (-1) ^ k) :
@@ -260,11 +282,11 @@ theorem exists_mem_adjoin_bernoulliGroupDet_eq {M : ℕ} [NeZero M] {k : ℕ} (h
   rw [h, sum_units_mul_primorialBernoulli hk ψ]
   ring
 
-/-- **The eigenvalue factorization of the Bernoulli group determinant.** For `k ≥ 2` and a domain
-`R` that is a `ℚ`-algebra with enough roots of unity, `TauCeti.bernoulliGroupDet M k` is the
-product, over the Dirichlet characters `χ` modulo `M` with values in `R`, of
-`2 Pₖ₊₁ M Bₖ,χ - (-1)ᵏ + χ(-1)`: this is `2 Pₖ₊₁ M Bₖ,χ` when `χ(-1) = (-1)ᵏ` and `-2 (-1)ᵏ`
-otherwise. -/
+/-- *The eigenvalue factorization of the Bernoulli group determinant.* For $`k \ge 2` and a domain
+{lean}`R` that is a $`\mathbb{Q}`-algebra with enough roots of unity,
+{lean}`TauCeti.bernoulliGroupDet M k` is the product, over the Dirichlet characters $`\chi` modulo
+{lean}`M` with values in {lean}`R`, of $`2 P_{k+1} M B_k,\chi - (-1)^k + \chi(-1)`: this is
+$`2 P_{k+1} M B_k,\chi` when $`\chi(-1) = (-1)^k` and $`-2 (-1)^k` otherwise. -/
 theorem bernoulliGroupDet_eq_prod {M : ℕ} [NeZero M] {k : ℕ} (hk : 2 ≤ k) (R : Type*)
     [CommRing R] [IsDomain R] [Algebra ℚ R] [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod M)ˣ)] :
     (bernoulliGroupDet M k : R) = ∏ χ : DirichletCharacter R M,

@@ -11,55 +11,59 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 public import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Dirichlet characters under level changes and products, and at a prime level
 
 Being quadratic is preserved by lifting a Dirichlet character to a multiple of its level, and
-reflected by it when the target level is nonzero. Together with the fact that a product of
-quadratic multiplicative characters is quadratic (`MulChar.IsQuadratic.mul`, in
-`TauCeti.NumberTheory.MulChar.Basic`), this shows that the product `χ.mul ψ` of characters of
-different levels, taken at their common level, is quadratic.
+reflected by it when the target level is nonzero. Together with the fact that a product of quadratic
+multiplicative characters is quadratic ({name}`MulChar.IsQuadratic.mul`, in
+{module}`TauCeti.NumberTheory.MulChar.Basic`), this shows that the product
+$`\operatorname{mul}(\chi, \psi)` of characters of different levels, taken at their common level, is
+quadratic.
 
-At a prime level `p`, a nonprincipal quadratic character takes the value `-1` at some unit, which
-is then a nonsquare; since the product of two nonsquares is a square, it takes the value `-1` at
-every nonsquare, and so it is the Legendre character `quadraticChar (ZMod p)`. For odd `p`, with
-values in a nontrivial ring of characteristic other than `2`, the Legendre character is
-nonprincipal, so its lift to any nonzero multiple of `p` has conductor `p`. (At `p = 2` the
-Legendre character is principal and has conductor `1`.)
+At a prime level $`p`, a nonprincipal quadratic character takes the value $`-1` at some unit, which
+is then a nonsquare; since the product of two nonsquares is a square, it takes the value $`-1` at
+every nonsquare, and so it is the Legendre character {name}`quadraticChar` of {name}`ZMod` $`p`. For
+odd $`p`, with values in a nontrivial ring of characteristic other than $`2`, the Legendre character
+is nonprincipal, so its lift to any nonzero multiple of $`p` has conductor $`p`. (At $`p = 2` the
+Legendre character is principal and has conductor $`1`.)
 
 A complex Dirichlet character whose values are all real is quadratic, since its values at units
 have absolute value one.
 
 ## Main results
 
-* `MulChar.IsQuadratic.changeLevel`: lifting a quadratic Dirichlet character to a multiple of its
-  level leaves it quadratic.
-* `DirichletCharacter.isQuadratic_of_totient_eq_two`: every character of a level `n` with
-  `φ(n) = 2` is quadratic.
-* `DirichletCharacter.isQuadratic_changeLevel_iff`: at a nonzero target level, a lifted
+* {forward}`MulChar.IsQuadratic.changeLevel`: lifting a quadratic Dirichlet character to a multiple
+  of its level leaves it quadratic.
+* {forward}`DirichletCharacter.isQuadratic_of_totient_eq_two`: every character of a level $`n` with
+  $`\varphi(n) = 2` is quadratic.
+* {forward}`DirichletCharacter.isQuadratic_changeLevel_iff`: at a nonzero target level, a lifted
   character is quadratic exactly when the original character is quadratic.
-* `DirichletCharacter.isQuadratic_mul`: the common-level product of two quadratic characters is
-  quadratic.
-* `DirichletCharacter.isQuadratic_mul_iff_right`: for quadratic `χ` of nonzero level, `χ.mul ψ` is
-  quadratic if and only if `ψ` is quadratic.
-* `MulChar.IsQuadratic.primitiveCharacter`: at a nonzero level, the primitive character of a
-  quadratic character is quadratic.
-* `DirichletCharacter.isPrimitive_quadraticChar`: the Legendre character of odd prime level is
-  primitive.
-* `DirichletCharacter.even_quadraticChar_iff`: the Legendre character of odd prime level is even
-  exactly when the prime is `1` modulo `4`.
-* `DirichletCharacter.conductor_changeLevel_quadraticChar`: for odd `p`, with values in a
-  nontrivial ring of characteristic other than `2`, the Legendre character lifted to a nonzero
-  multiple of `p` has conductor `p`.
-* `DirichletCharacter.eq_one_or_eq_quadraticChar_zmod_three`: every character modulo `3` is
-  principal or the Legendre character `(· / 3)`.
-* `DirichletCharacter.isQuadratic_of_forall_im_eq_zero`: a complex Dirichlet character with real
-  values is quadratic.
+* {forward}`DirichletCharacter.isQuadratic_mul`: the common-level product of two quadratic
+  characters is quadratic.
+* {forward}`DirichletCharacter.isQuadratic_mul_iff_right`: for quadratic $`\chi` of nonzero level,
+  {name}`DirichletCharacter.mul` of χ and ψ is quadratic if and only if $`\psi` is quadratic.
+* {forward}`MulChar.IsQuadratic.primitiveCharacter`: at a nonzero level, the primitive character of
+  a quadratic character is quadratic.
+* {forward}`DirichletCharacter.isPrimitive_quadraticChar`: the Legendre character of odd prime level
+  is primitive.
+* {forward}`DirichletCharacter.even_quadraticChar_iff`: the Legendre character of odd prime level is
+  even exactly when the prime is $`1` modulo $`4`.
+* {forward}`DirichletCharacter.conductor_changeLevel_quadraticChar`: for odd $`p`, with values in a
+  nontrivial ring of characteristic other than $`2`, the Legendre character lifted to a nonzero
+  multiple of $`p` has conductor $`p`.
+* {forward}`DirichletCharacter.eq_one_or_eq_quadraticChar_zmod_three`: every character modulo $`3`
+  is principal or the Legendre character $`(\cdot / 3)`.
+* {forward}`DirichletCharacter.isQuadratic_of_forall_im_eq_zero`: a complex Dirichlet character with
+  real values is quadratic.
 
 ## References
 
-H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
 Cambridge University Press, 2007, §9.3, pp. 295–296.
 
 M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
@@ -91,9 +95,9 @@ theorem isQuadratic_of_level_eight {R : Type*} [CommRing R] [NoZeroDivisors R]
   rw [MulChar.pow_apply_coe, ← map_pow, (by decide : ∀ u : (ZMod 8)ˣ, (u : ZMod 8) ^ 2 = 1) u,
     map_one, MulChar.one_apply_coe]
 
-/-- **Characters of a level with `φ(n) = 2` are quadratic.** If `φ(n) = 2`, that is `n = 3`, `4`
-or `6`, then every character modulo `n` with values in a commutative ring without zero divisors
-is quadratic, since its order divides `φ(n) = 2`. -/
+/-- *Characters of a level with $`\varphi(n) = 2` are quadratic.* If $`\varphi(n) = 2`, that is
+$`n = 3`, $`4` or $`6`, then every character modulo {lean}`n` with values in a commutative ring
+without zero divisors is quadratic, since its order divides $`\varphi(n) = 2`. -/
 theorem isQuadratic_of_totient_eq_two {R : Type*} [CommRing R] [NoZeroDivisors R] {n : ℕ}
     (hn : n.totient = 2) (χ : DirichletCharacter R n) : χ.IsQuadratic := by
   rcases subsingleton_or_nontrivial R with h | h
@@ -125,8 +129,8 @@ theorem isQuadratic_mul {R : Type*} [CommRing R] {n m : ℕ} {χ : DirichletChar
   rw [DirichletCharacter.mul]
   exact (hχ.changeLevel _).mul (hψ.changeLevel _)
 
-/-- For a quadratic character `χ` of nonzero level `M`, the common-level product `χ.mul ψ` is
-quadratic if and only if `ψ` is quadratic. -/
+/-- For a quadratic character {lean}`χ` of nonzero level {lean}`M`, the common-level product
+{lean}`χ.mul ψ` is quadratic if and only if {lean}`ψ` is quadratic. -/
 theorem isQuadratic_mul_iff_right {R : Type*} [CommRing R] {M N : ℕ} [NeZero M]
     {χ : DirichletCharacter R M} {ψ : DirichletCharacter R N} (hχ : χ.IsQuadratic) :
     (χ.mul ψ).IsQuadratic ↔ ψ.IsQuadratic := by
@@ -142,7 +146,7 @@ theorem isQuadratic_mul_iff_right {R : Type*} [CommRing R] {M N : ℕ} [NeZero M
     exact (isQuadratic_changeLevel_iff (Nat.dvd_lcm_right M N)).mp hlift
 
 /-- The primitive character of a quadratic Dirichlet character at a nonzero level is quadratic:
-its values at units are values of `χ` at units lifting them. -/
+its values at units are values of {lean}`χ` at units lifting them. -/
 theorem _root_.MulChar.IsQuadratic.primitiveCharacter {R : Type*} [CommRing R] {N : ℕ}
     [NeZero N] {χ : DirichletCharacter R N} (hχ : χ.IsQuadratic) :
     χ.primitiveCharacter.IsQuadratic := by
@@ -153,14 +157,14 @@ section Prime
 
 variable {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime]
 
-/-- The Legendre character modulo an odd prime `p` is primitive. Bennett–Siksek use this fact in
-the second case of the proof of Proposition 6.1 (p. 372). -/
+/-- The Legendre character modulo an odd prime {lean}`p` is primitive. Bennett–Siksek use this fact
+in the second case of the proof of Proposition 6.1 (p. 372). -/
 theorem isPrimitive_quadraticChar (hp2 : p ≠ 2) : IsPrimitive (quadraticChar (ZMod p)) := by
   have hchar : ringChar (ZMod p) ≠ 2 := by rwa [ZMod.ringChar_zmod_n]
   exact isPrimitive_of_ne_one_of_prime (Fact.out : p.Prime) (quadraticChar_ne_one hchar)
 
-/-- For an odd prime `p`, the Legendre character modulo `p` is even exactly when `p` is `1`
-modulo `4`. -/
+/-- For an odd prime {lean}`p`, the Legendre character modulo {lean}`p` is even exactly when
+{lean}`p` is $`1` modulo $`4`. -/
 @[simp]
 theorem even_quadraticChar_iff (hp2 : p ≠ 2) : Even (quadraticChar (ZMod p)) ↔ p % 4 = 1 := by
   have hp : p.Prime := Fact.out
@@ -172,8 +176,9 @@ theorem even_quadraticChar_iff (hp2 : p ≠ 2) : Even (quadraticChar (ZMod p)) �
   · rw [ZMod.χ₄_nat_three_mod_four h, h]
     decide
 
-/-- For an odd prime `p`, the Legendre character with values in a nontrivial ring `R` of
-characteristic other than `2`, lifted to any nonzero multiple `N` of `p`, has conductor `p`. -/
+/-- For an odd prime {lean}`p`, the Legendre character with values in a nontrivial ring {lean}`R` of
+characteristic other than $`2`, lifted to any nonzero multiple {lean}`N` of {lean}`p`, has conductor
+{lean}`p`. -/
 theorem conductor_changeLevel_quadraticChar [Nontrivial R] (hR : ringChar R ≠ 2) (hp2 : p ≠ 2)
     {N : ℕ} [NeZero N] (h : p ∣ N) :
     (changeLevel h ((quadraticChar (ZMod p)).ringHomComp (Int.castRingHom R))).conductor = p := by
@@ -186,15 +191,15 @@ theorem conductor_changeLevel_quadraticChar [Nontrivial R] (hR : ringChar R ≠ 
 
 end Prime
 
-/-- **The characters modulo three.** A character modulo `3` with values in a commutative ring
-without zero divisors is principal or the Legendre character `(· / 3)`. -/
+/-- *The characters modulo three.* A character modulo $`3` with values in a commutative ring
+without zero divisors is principal or the Legendre character $`(\cdot / 3)`. -/
 theorem eq_one_or_eq_quadraticChar_zmod_three {R : Type*} [CommRing R] [NoZeroDivisors R]
     (χ : DirichletCharacter R 3) :
     χ = 1 ∨ χ = (quadraticChar (ZMod 3)).ringHomComp (Int.castRingHom R) :=
   (MulChar.isQuadratic_iff_eq_one_or_eq_quadraticChar χ).mp
     (isQuadratic_of_totient_eq_two (by decide) χ)
 
-/-- **A real character is quadratic.** A Dirichlet character with complex values whose values are
+/-- *A real character is quadratic.* A Dirichlet character with complex values whose values are
 all real is quadratic: its values at units have absolute value one. -/
 theorem isQuadratic_of_forall_im_eq_zero {N : ℕ} (χ : DirichletCharacter ℂ N)
     (hχ : ∀ a, (χ a).im = 0) : χ.IsQuadratic := by

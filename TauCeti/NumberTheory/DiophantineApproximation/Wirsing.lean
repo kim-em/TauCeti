@@ -11,65 +11,79 @@ import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Polynomial.SupNorm.Location
 import TauCeti.Analysis.Polynomial.SupNorm.Northcott
 import TauCeti.NumberTheory.GeometryOfNumbers.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wirsing's third inequality for approximation by algebraic numbers
 
-Let `ξ` be a real number and `n` a natural number. Mahler's exponent `wₙ(ξ)` measures small
-nonzero values `|P(ξ)|` of integer polynomials of degree at most `n`, whereas Koksma's exponent
-`w*ₙ(ξ)` measures approximation of `ξ` by roots of such polynomials against their naive height.
-Already `AlgebraicExponent` proves `w*ₙ(ξ) ≤ wₙ(ξ)`. Wirsing (1961) proved three reverse lower
-bounds on `w*ₙ(ξ)` in terms of `wₙ(ξ)`; the third of these is
+Let $`\xi` be a real number and $`n` a natural number. Mahler's exponent $`w_n(\xi)` measures small
+nonzero values $`|P(\xi)|` of integer polynomials of degree at most $`n`, whereas Koksma's exponent
+$`w^*_n(\xi)` measures approximation of $`\xi` by roots of such polynomials against their naive
+height. Already {module}`TauCeti.NumberTheory.DiophantineApproximation.AlgebraicExponent` proves
+$`w^*_n(\xi) \le w_n(\xi)`. Wirsing (1961) proved three reverse lower bounds on $`w^*_n(\xi)` in
+terms of $`w_n(\xi)`; the third of these is
 
-`wₙ(ξ) / (wₙ(ξ) - n + 1) ≤ w*ₙ(ξ)` (`TauCeti.div_le_algebraicApproximationExponent`),
+$`w_n(\xi) / (w_n(\xi) - n + 1) \le w^*_n(\xi)`
+({forward}`TauCeti.div_le_algebraicApproximationExponent`),
 
-which equals `n ≤ w*ₙ(ξ)` whenever `wₙ(ξ) = n` and holds unconditionally for every `n : ℕ` and
-`ξ : ℝ` in `ℝ≥0∞`.
+which equals $`n \le w^*_n(\xi)` whenever $`w_n(\xi) = n` and holds unconditionally for every
+$`n : \mathbb{N}` and $`\xi : \mathbb{R}` in $`\mathbb{R}\ge0\infty`.
 
-For `n = m + 1 ≥ 1`, `ξ` not algebraic of degree at most `n`, and `w₀ = wₙ(ξ) < ⊤`, Dirichlet's
-lower bound gives `w₀ ≥ n`, so `w₀ - n + 1 = w₀ - m ≥ 1`. Given `w₀ < w'' < w'` and a large real
-parameter `H`, the Vandermonde–Minkowski polynomial construction (`GeometryOfNumbers.Vandermonde`)
-at the `m + 2` points `ξ, ξ + 2, …, ξ + m + 2` produces a nonzero `P ∈ ℤ[X]` of degree at most
-`m + 1` with `|P(ξ)| ≤ H ^ (-w')`, `|P(ξ + 2 + k)| ≤ H` at the first `m` auxiliary points, and
-`P.supNorm ≤ C₁ H ^ (w' - m)`. Because `w'' > w₀`, only finitely many integer polynomials violate
-`|P(ξ)| > P.supNorm ^ (-w'')`; for large `H` this forces `P.supNorm > H ^ (w' / w'')`. Since
-`w' / w'' > 1`, `P` is small relative to `P.supNorm` at all `m + 1` separated real points
-`ξ, ξ + 2, …, ξ + m + 1`. Root location (`SupNorm.Location`) then places a unique simple root of
-`P` within `1 / 2` of each of these `m + 1` points; the root `x` near `ξ` is real by conjugation
-symmetry, satisfies `P.supNorm * |ξ - x| ≤ K₀ |P(ξ)|` because the remaining `m` roots stay at
-distance at least `1` from `ξ`, and inherits `naiveHeight x ≤ 2 ^ (m + 1) P.supNorm` from Gelfond's
-divisor bound (`Height.Naive`). Letting `H → ∞` and `w' ↓ w₀` yields infinitely many real algebraic
-approximants for every exponent below `w₀ / (w₀ - n + 1)`.
+For $`n = m + 1 \ge 1`, $`\xi` not algebraic of degree at most $`n`, and $`w_0 = w_n(\xi) < \top`,
+Dirichlet's lower bound gives $`w_0 \ge n`, so $`w_0 - n + 1 = w_0 - m \ge 1`. Given
+$`w_0 < w'' < w'` and a large real parameter $`H`, the Vandermonde–Minkowski polynomial construction
+({module}`TauCeti.NumberTheory.GeometryOfNumbers.Vandermonde`) at the $`m + 2` points
+$`\xi, \xi + 2, \ldots, \xi + m + 2` produces a nonzero $`P \in \mathbb{Z}[X]` of degree at most
+$`m + 1` with $`|P(\xi)| \le H^{-w'}`, $`|P(\xi + 2 + k)| \le H` at the first $`m` auxiliary points,
+and $`\operatorname{supNorm}(P) \le C_1 H^{w' - m}`. Because $`w'' > w_0`, only finitely many
+integer polynomials violate $`|P(\xi)| > \operatorname{supNorm}(P)^{-w''}`; for large $`H` this
+forces $`\operatorname{supNorm}(P) > H^{w' / w''}`. Since $`w' / w'' > 1`, $`P` is small relative to
+{name}`Polynomial.supNorm` of $`P` at all $`m + 1` separated real points
+$`\xi, \xi + 2, \ldots, \xi + m + 1`. Root location
+({module}`TauCeti.Analysis.Polynomial.SupNorm.Location`) then places a unique simple root of $`P`
+within $`1 / 2` of each of these $`m + 1` points; the root $`x` near $`\xi` is real by conjugation
+symmetry, satisfies $`\operatorname{supNorm}(P) \cdot |\xi - x| \le K_0 |P(\xi)|` because the
+remaining $`m` roots stay at distance at least $`1` from $`\xi`, and inherits
+$`\operatorname{naiveHeight}(x) \le 2^{m + 1} \operatorname{supNorm}(P)` from Gelfond's divisor
+bound ({module}`TauCeti.NumberTheory.Height.Naive`). Letting $`H \to \infty` and
+$`w' \downarrow w_0` yields infinitely many real algebraic approximants for every exponent below
+$`w_0 / (w_0 - n + 1)`.
 
-Already `AlgebraicExponent` proves `1 ≤ w*ₙ(ξ) ↔ 1 ≤ n ∧ Irrational ξ`
-(`TauCeti.one_le_algebraicApproximationExponent_iff`) and Liouville's upper bound
-`w*ₙ(ξ) ≤ D - 1` (`IsAlgebraic.algebraicApproximationExponent_le`). At `wₙ(ξ) = ⊤`, the `ℝ≥0∞`
-quotient `⊤ / ⊤` evaluates to `0`, so rational approximants supply the real-approximant bound
-`w < 1` inside `max 1 (wₙ(ξ) / (wₙ(ξ) - n + 1))`
-(`TauCeti.infinite_preimage_ofReal_algebraicApproximations_of_lt_max`),
-while single-point complex root location shows `w*ₙ(ξ) = ⊤ ↔ wₙ(ξ) = ⊤`
-(`TauCeti.algebraicApproximationExponent_eq_top_iff`). For algebraic `ξ` of degree `D ≤ n + 1`,
-combining Wirsing's third inequality at `D - 1`, monotonicity in `n`, and Liouville's upper bound
-determines both exponents unconditionally: `wₙ(ξ) = w*ₙ(ξ) = D - 1`.
+Already {module}`TauCeti.NumberTheory.DiophantineApproximation.AlgebraicExponent` proves
+$`1 \le w^*_n(\xi) \iff 1 \le n \wedge \xi \text{ irrational}`
+({name}`TauCeti.one_le_algebraicApproximationExponent_iff`) and Liouville's upper bound
+$`w^*_n(\xi) \le D - 1` ({name}`IsAlgebraic.algebraicApproximationExponent_le`). At
+$`w_n(\xi) = \top`, the $`\mathbb{R}\ge0\infty` quotient $`\top / \top` evaluates to $`0`, so
+rational approximants supply the real-approximant bound $`w < 1` inside
+$`\max 1 (w_n(\xi) / (w_n(\xi) - n + 1))`
+({forward}`TauCeti.infinite_preimage_ofReal_algebraicApproximations_of_lt_max`), while single-point
+complex root location shows $`w^*_n(\xi) = \top \iff w_n(\xi) = \top`
+({forward}`TauCeti.algebraicApproximationExponent_eq_top_iff`). For algebraic $`\xi` of degree
+$`D \le n + 1`, combining Wirsing's third inequality at $`D - 1`, monotonicity in $`n`, and
+Liouville's upper bound determines both exponents unconditionally: $`w_n(\xi) = w^*_n(\xi) = D - 1`.
 
 ## Main results
 
-* `TauCeti.div_le_algebraicApproximationExponent`: Wirsing's third inequality
-  `wₙ(ξ) / (wₙ(ξ) - n + 1) ≤ w*ₙ(ξ)`, with no hypothesis on `n` or `ξ`.
-* `TauCeti.infinite_preimage_ofReal_algebraicApproximations_of_lt_max`: for `1 ≤ n` and irrational
-  `ξ`, every real exponent strictly below `max 1 (wₙ(ξ) / (wₙ(ξ) - n + 1))` (which equals `1` when
-  `wₙ(ξ) = ⊤` under `⊤ / ⊤ = 0`, and `wₙ(ξ) / (wₙ(ξ) - n + 1)` otherwise) is achieved by infinitely
-  many real algebraic numbers of degree at most `n`.
-* `TauCeti.algebraicApproximationExponent_eq_top_iff`: `w*ₙ(ξ) = ⊤ ↔ wₙ(ξ) = ⊤`.
-* `TauCeti.algebraicApproximationExponent_eq_of_natDegree_minpoly_eq`,
-  `IsAlgebraic.algebraicApproximationExponent_eq_of_natDegree_minpoly_le`: the exact value
-  `w*ₙ(ξ) = D - 1` when `D = deg_ℚ(ξ) ≤ n + 1`.
+* {forward}`TauCeti.div_le_algebraicApproximationExponent`: Wirsing's third inequality
+  $`w_n(\xi) / (w_n(\xi) - n + 1) \le w^*_n(\xi)`, with no hypothesis on $`n` or $`\xi`.
+* {forward}`TauCeti.infinite_preimage_ofReal_algebraicApproximations_of_lt_max`: for $`1 \le n` and
+  irrational $`\xi`, every real exponent strictly below $`\max 1 (w_n(\xi) / (w_n(\xi) - n + 1))`
+  (which equals $`1` when $`w_n(\xi) = \top` under $`\top / \top = 0`, and
+  $`w_n(\xi) / (w_n(\xi) - n + 1)` otherwise) is achieved by infinitely many real algebraic numbers
+  of degree at most $`n`.
+* {forward}`TauCeti.algebraicApproximationExponent_eq_top_iff`:
+  $`w^*_n(\xi) = \top \iff w_n(\xi) = \top`.
+* {forward}`TauCeti.algebraicApproximationExponent_eq_of_natDegree_minpoly_eq`,
+  {forward}`IsAlgebraic.algebraicApproximationExponent_eq_of_natDegree_minpoly_le`: the exact value
+  $`w^*_n(\xi) = D - 1` when $`D = \deg_{\mathbb{Q}}(\xi) \le n + 1`.
 
 ## References
 
-* E. Wirsing, *Approximation mit algebraischen Zahlen beschränkten Grades*, J. reine angew. Math.
-  **206** (1961), 67–77, Satz 1.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge Tracts in Mathematics 160, Cambridge
+* E. Wirsing, _Approximation mit algebraischen Zahlen beschränkten Grades_, J. reine angew. Math.
+  *206* (1961), 67–77, Satz 1.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge Tracts in Mathematics 160, Cambridge
   University Press (2004), §3.2 and §3.4, Theorem 3.4.
 -/
 
@@ -82,9 +96,10 @@ namespace TauCeti
 
 /-! ### Value-gap helper above Mahler's exponent -/
 
-/-- If `wₙ(ξ) < ENNReal.ofReal w''` and `ξ` is not algebraic of degree at most `n`, there is
-`δ > 0` such that every nonzero `P ∈ ℤ[X]` of degree at most `n` with `|P(ξ)| < δ` satisfies
-`1 < P.supNorm` and `P.supNorm ^ (-w'') < |P(ξ)|`. -/
+/-- If $`w_n(\xi)` < {lean}`ENNReal.ofReal w''` and {lean}`ξ` is not algebraic of degree at most
+{lean}`n`, there is $`\delta > 0` such that every nonzero $`P \in \mathbb{Z}[X]` of degree at most
+{lean}`n` with $`|P(\xi)| < \delta` satisfies $`1 < \operatorname{supNorm}(P)` and
+$`\operatorname{supNorm}(P)^{-w''} < |P(\xi)|`. -/
 private theorem exists_pos_forall_rpow_neg_lt_abs_aeval {n : ℕ} {ξ w'' : ℝ}
     (hξ : ¬(IsAlgebraic ℚ ξ ∧ (minpoly ℚ ξ).natDegree ≤ n))
     (hw'' : mahlerExponent n ξ < ENNReal.ofReal w'') :
@@ -109,12 +124,12 @@ private theorem exists_pos_forall_rpow_neg_lt_abs_aeval {n : ℕ} {ξ w'' : ℝ}
 
 /-! ### Wirsing's separated test points and single-parameter root construction -/
 
-/-- Wirsing's `m + 2` real interpolation points `ξ, ξ + 2, ξ + 3, …, ξ + m + 2`. -/
+/-- Wirsing's $`m + 2` real interpolation points $`\xi, \xi + 2, \xi + 3, \ldots, \xi + m + 2`. -/
 private def wirsingPoints (m : ℕ) (ξ : ℝ) : Fin (m + 2) → ℝ :=
   Fin.cases ξ fun j ↦ ξ + 2 + (j : ℝ)
 
-/-- Distinct Wirsing points are at distance at least `1`, and every auxiliary point is at distance
-at least `2` from `ξ`. -/
+/-- Distinct Wirsing points are at distance at least $`1`, and every auxiliary point is at distance
+at least $`2` from {lean}`ξ`. -/
 private theorem wirsingPoints_sep (m : ℕ) (ξ : ℝ) :
     (Pairwise fun i j ↦ 1 ≤ |wirsingPoints m ξ i - wirsingPoints m ξ j|) ∧
       (∀ j : Fin (m + 1), 2 ≤ |wirsingPoints m ξ j.succ - ξ|) ∧
@@ -151,9 +166,10 @@ private theorem wirsingPoints_sep (m : ℕ) (ξ : ℝ) :
         _ = |ξ| + (2 + (k : ℝ)) := by rw [h2k]
         _ ≤ |ξ| + m + 2 := by linarith
 
-/-- Uniform Vandermonde polynomial supply at `wirsingPoints m ξ`: there is `C₁ ≥ 1` such that for
-every `H ≥ 1` and `w' ≥ m + 1`, some nonzero `P ∈ ℤ[X]` of degree at most `m + 1` satisfies
-`|P(ξ)| ≤ H ^ (-w')`, `|P(β_{k+1})| ≤ H` (`k < m`), and `P.supNorm ≤ C₁ * H ^ (w' - m)`. -/
+/-- Uniform Vandermonde polynomial supply at {lean}`wirsingPoints m ξ`: there is $`C_1 \ge 1` such
+that for every $`H \ge 1` and $`w' \ge m + 1`, some nonzero $`P \in \mathbb{Z}[X]` of degree at most
+$`m + 1` satisfies $`|P(\xi)| \le H^{-w'}`, $`|P(\beta_{k+1})| \le H` ($`k < m`), and
+$`\operatorname{supNorm}(P) \le C_1 H^{w' - m}`. -/
 private theorem exists_ge_one_forall_exists_poly_wirsing (m : ℕ) (ξ : ℝ) :
     ∃ C₁ ≥ 1, ∀ H w' : ℝ, 1 ≤ H → (m : ℝ) + 1 ≤ w' →
       ∃ P : ℤ[X], P ≠ 0 ∧ P.natDegree ≤ m + 1 ∧ |aeval ξ P| ≤ H ^ (-w') ∧
@@ -208,11 +224,12 @@ private theorem exists_ge_one_forall_exists_poly_wirsing (m : ℕ) (ξ : ℝ) :
     fun k ↦ by simpa [β, a] using hPeval (Fin.castSucc k).succ,
     hPsup.trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hanorm (by positivity))⟩
 
-/-- Given a nonzero `P ∈ ℤ[X]` of degree at most `m + 1` bounded by `H ^ (-w')` at `ξ`, bounded by
-`H` at the first `m` auxiliary Wirsing points, and with `P.supNorm` large enough to force roots in
-all `m + 1` radius-`(1 / 2)` discs, its root near `ξ` is a real algebraic number `x` of degree at
-most `m + 1` satisfying `P.supNorm * |ξ - x| ≤ (2 (|ξ| + m + 3)) ^ (m + 1) H ^ (-w')` and
-`naiveHeight x ≤ 2 ^ (m + 1) P.supNorm`. -/
+/-- Given a nonzero $`P \in \mathbb{Z}[X]` of degree at most $`m + 1` bounded by $`H^{-w'}` at
+{lean}`ξ`, bounded by {lean}`H` at the first {lean}`m` auxiliary Wirsing points, and with
+{lean}`P.supNorm` large enough to force roots in all $`m + 1` radius-$`(1 / 2)` discs, its root near
+{lean}`ξ` is a real algebraic number $`x` of degree at most $`m + 1` satisfying
+$`\operatorname{supNorm}(P) \cdot |\xi - x| \le (2 (|\xi| + m + 3))^{m + 1} H^{-w'}` and
+$`\operatorname{naiveHeight}(x) \le 2^{m + 1} \operatorname{supNorm}(P)`. -/
 private theorem exists_real_root_of_poly_wirsing {m : ℕ} {ξ H w' : ℝ}
     (hξ : ¬(IsAlgebraic ℚ ξ ∧ (minpoly ℚ ξ).natDegree ≤ m + 1)) (hH : 1 ≤ H) (hw' : 0 ≤ w')
     {P : ℤ[X]} (hP0 : P ≠ 0) (hPdeg : P.natDegree ≤ m + 1)
@@ -274,7 +291,7 @@ private theorem exists_real_root_of_poly_wirsing {m : ℕ} {ξ H w' : ℝ}
     (naiveHeight_le_two_pow_mul_supNorm_of_aeval_eq_zero hP0 hxP).trans
       (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two hPdeg) P.supNorm_nonneg)⟩
 
-/-- Choosing `w'` slightly above `w₀ ≥ m + 1` preserves `u < w₀ / (w₀ - m)`. -/
+/-- Choosing $`w'` slightly above $`w_0 \ge m + 1` preserves $`u < w_0 / (w_0 - m)`. -/
 private theorem exists_gt_and_lt_div_sub {m : ℕ} {w₀ u : ℝ} (hw₀ : (m : ℝ) + 1 ≤ w₀)
     (hu : u < w₀ / (w₀ - m)) :
     ∃ w' > w₀, u < w' / (w' - m) := by
@@ -289,9 +306,9 @@ private theorem exists_gt_and_lt_div_sub {m : ℕ} {w₀ u : ℝ} (hw₀ : (m : 
     have := (lt_div_iff₀ (by linarith : 0 < u - 1)).1 hw'
     linarith
 
-/-- Combine the root-separation estimate `S * |ξ - x| ≤ K₀ * H ^ (-w')`, Gelfond's height bound
-`naiveHeight x ≤ 2 ^ (m + 1) * S`, and `S ≤ C₁ * H ^ (w' - m)` into
-`|ξ - x| ≤ naiveHeight x ^ (-u - 1)` once `H ^ (-(w' - u * (w' - m)))` absorbs the leading
+/-- Combine the root-separation estimate $`S \cdot |\xi - x| \le K_0 \cdot H^{-w'}`, Gelfond's
+height bound {lean}`naiveHeight x ≤ 2 ^ (m + 1) * S`, and $`S \le C_1 \cdot H^{w' - m}` into
+{lean}`|ξ - x| ≤ naiveHeight x ^ (-u - 1)` once $`H^{-(w' - u \cdot (w' - m))}` absorbs the leading
 constants. -/
 private theorem abs_sub_le_naiveHeight_rpow_of_wirsing_bounds {m : ℕ} {ξ x H w' u C₁ K₀ S : ℝ}
     (hH0 : 0 < H) (hu0 : 0 ≤ u) (hC₁ : 1 ≤ C₁) (hK₀ : 0 < K₀)
@@ -331,8 +348,8 @@ private theorem abs_sub_le_naiveHeight_rpow_of_wirsing_bounds {m : ℕ} {ξ x H 
     le_div_iff₀ (by positivity)]
   exact hprod_le
 
-/-- If `S ^ (-w'') < v ≤ H ^ (-w')` with `1 < S`, `0 < w''`, `0 < H`, `0 < cloc`, and
-`cloc⁻¹ < H ^ (w' / w'' - 1)`, then `H < cloc * S`. -/
+/-- If $`S^{-w''} < v \le H^{-w'}` with $`1 < S`, $`0 < w''`, $`0 < H`, {lean}`0 < cloc`, and
+{lean}`cloc⁻¹ < H ^ (w' / w'' - 1)`, then {lean}`H < cloc * S`. -/
 private theorem lt_mul_of_rpow_neg_lt {H w' w'' S v cloc : ℝ} (hH0 : 0 < H) (hw'' : 0 < w'')
     (hS1 : 1 < S) (hlow : S ^ (-w'') < v) (hup : v ≤ H ^ (-w')) (hcloc0 : 0 < cloc)
     (hHloc : cloc⁻¹ < H ^ (w' / w'' - 1)) : H < cloc * S := by
@@ -347,9 +364,10 @@ private theorem lt_mul_of_rpow_neg_lt {H w' w'' S v cloc : ℝ} (hH0 : 0 < H) (h
     _ = cloc * H ^ (w' / w'') := by rw [← Real.rpow_add_one hH0.ne', sub_add_cancel]
     _ < cloc * S := mul_lt_mul_of_pos_left hS_gt hcloc0
 
-/-- For fixed `m`, `ξ` not algebraic of degree at most `m + 1`, `0 ≤ u < w₀ / (w₀ - m)`, and any
-threshold `ε > 0`, there exists a real algebraic number `x ∈ Complex.ofReal ⁻¹'
-algebraicApproximations (m + 1) ξ u` with `|ξ - x| < ε`. -/
+/-- For fixed {lean}`m`, {lean}`ξ` not algebraic of degree at most $`m + 1`,
+$`0 \le u < w_0 / (w_0 - m)`, and any threshold $`\varepsilon > 0`, there exists a real algebraic
+number {forward_lean}`x ∈ Complex.ofReal ⁻¹' algebraicApproximations (m + 1) ξ u` with
+$`|\xi - x| < \varepsilon`. -/
 private theorem exists_real_approx_lt_eps {m : ℕ} {ξ u ε : ℝ}
     (hξ : ¬(IsAlgebraic ℚ ξ ∧ (minpoly ℚ ξ).natDegree ≤ m + 1))
     (htop : mahlerExponent (m + 1) ξ ≠ ⊤)
@@ -399,8 +417,8 @@ private theorem exists_real_approx_lt_eps {m : ℕ} {ξ u ε : ℝ}
 
 /-! ### Real algebraic approximants and the infinite-exponent regime -/
 
-/-- Private core of Wirsing's real-approximant construction when `ξ` is not algebraic of degree at
-most `m + 1`. -/
+/-- Private core of Wirsing's real-approximant construction when {lean}`ξ` is not algebraic of
+degree at most $`m + 1`. -/
 private theorem infinite_preimage_ofReal_of_not_natDegree_le {m : ℕ} {ξ w : ℝ}
     (hξ : ¬(IsAlgebraic ℚ ξ ∧ (minpoly ℚ ξ).natDegree ≤ m + 1))
     (hw : ENNReal.ofReal w <
@@ -440,11 +458,11 @@ private theorem infinite_preimage_ofReal_of_not_natDegree_le {m : ℕ} {ξ w : �
       exact ⟨_, ⟨x, hx, rfl⟩, (le_max_right 1 M).trans_lt ((lt_inv_comm₀ hM hx0).2 hlt)⟩
   exact hS.mono (Set.preimage_mono (algebraicApproximations_antitone _ _ (le_max_left w 0)))
 
-/-- **Wirsing's theorem with real algebraic approximants** (Wirsing 1961; Bugeaud, Theorem 3.4).
-For `1 ≤ n` and irrational `ξ`, every real exponent `w` strictly below
-`max 1 (wₙ(ξ) / (wₙ(ξ) - n + 1))` is achieved by infinitely many **real** algebraic numbers of
-degree at most `n`. When `wₙ(ξ) = ⊤`, `⊤ / ⊤ = 0` in `ℝ≥0∞`, so the `max 1 (...)` term supplies the
-rational-approximant bound `w < 1`. -/
+/-- *Wirsing's theorem with real algebraic approximants* (Wirsing 1961; Bugeaud, Theorem 3.4). For
+$`1 \le n` and irrational {lean}`ξ`, every real exponent {lean}`w` strictly below
+$`\max 1 (w_n(\xi) / (w_n(\xi) - n + 1))` is achieved by infinitely many *real* algebraic numbers of
+degree at most {lean}`n`. When $`w_n(\xi) = \top`, $`\top / \top = 0` in $`\mathbb{R}\ge0\infty`, so
+the $`\max 1 (\ldots)` term supplies the rational-approximant bound $`w < 1`. -/
 theorem infinite_preimage_ofReal_algebraicApproximations_of_lt_max {n : ℕ} (hn : 1 ≤ n)
     {ξ : ℝ} (hξ : Irrational ξ) {w : ℝ}
     (hw : ENNReal.ofReal w < max 1 (mahlerExponent n ξ / (mahlerExponent n ξ - n + 1))) :
@@ -484,10 +502,10 @@ theorem infinite_preimage_ofReal_algebraicApproximations_of_lt_max {n : ℕ} (hn
     · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.one_le_iff_ne_zero.1 hn)
       exact infinite_preimage_ofReal_of_not_natDegree_le halg hwdiv
 
-/-- Single-polynomial complex root location: if `ξ` is transcendental and a polynomial `P ∈ ℤ[X]`
-of degree at most `n` has sufficiently large `P.supNorm` and satisfies
-`0 < |P(ξ)| ≤ P.supNorm ^ (-(n (u + 2)))`, then `P` has a root in `algebraicApproximations n ξ u`
-within `8 (|ξ| + 1) / P.supNorm` of `ξ`. -/
+/-- Single-polynomial complex root location: if {lean}`ξ` is transcendental and a polynomial
+$`P \in \mathbb{Z}[X]` of degree at most {lean}`n` has sufficiently large {lean}`P.supNorm` and
+satisfies $`0 < |P(\xi)| \le \operatorname{supNorm}(P)^{-(n (u + 2))}`, then {lean}`P` has a root in
+{lean}`algebraicApproximations n ξ u` within {lean}`8 * (|ξ| + 1) / P.supNorm` of {lean}`ξ`. -/
 private theorem exists_mem_algebraicApproximations_of_abs_aeval_le {n : ℕ} {ξ u : ℝ}
     (htrans : ¬IsAlgebraic ℚ ξ) (hu0 : 0 < u) {P : ℤ[X]} (hPdeg : P.natDegree ≤ n)
     (hK2 : 8 * (|ξ| + 1) * (2 ^ n : ℝ) ^ (u + 1) < P.supNorm)
@@ -545,8 +563,8 @@ private theorem exists_mem_algebraicApproximations_of_abs_aeval_le {n : ℕ} {ξ
     (natDegree_minpoly_rat_le_of_aeval_eq_zero hP0 hαP).trans hPdeg, hαne, hαle⟩,
     hαr.le.trans hr_inv⟩
 
-/-- When `wₙ(ξ) = ⊤`, `0 < u`, and `0 < ε`, some complex algebraic approximation in
-`algebraicApproximations n ξ u` lies within `ε` of `ξ`. -/
+/-- When $`w_n(\xi) = \top`, $`0 < u`, and $`0 < \varepsilon`, some complex algebraic approximation
+in {lean}`algebraicApproximations n ξ u` lies within {lean}`ε` of {lean}`ξ`. -/
 private theorem exists_algebraicApprox_lt_eps_of_mahlerExponent_eq_top {n : ℕ} {ξ u ε : ℝ}
     (htop : mahlerExponent n ξ = ⊤) (hu0 : 0 < u) (hε_pos : 0 < ε) :
     ∃ α ∈ algebraicApproximations n ξ u, ‖(ξ : ℂ) - α‖ < ε := by
@@ -572,8 +590,8 @@ private theorem exists_algebraicApprox_lt_eps_of_mahlerExponent_eq_top {n : ℕ}
   rw [div_lt_iff₀ ((by positivity : 0 < K * (2 ^ n : ℝ) ^ (u + 1)).trans hK2)]
   linarith [(div_lt_iff₀ hε_pos).1 hKε]
 
-/-- When `wₙ(ξ) = ⊤` and `0 < u`, there are infinitely many algebraic approximations to `ξ` of
-degree at most `n` and exponent `u`. -/
+/-- When $`w_n(\xi) = \top` and $`0 < u`, there are infinitely many algebraic approximations to
+{lean}`ξ` of degree at most {lean}`n` and exponent {lean}`u`. -/
 private theorem infinite_algebraicApproximations_of_mahlerExponent_eq_top {n : ℕ} {ξ u : ℝ}
     (htop : mahlerExponent n ξ = ⊤) (hu0 : 0 < u) :
     (algebraicApproximations n ξ u).Infinite :=
@@ -584,8 +602,9 @@ private theorem infinite_algebraicApproximations_of_mahlerExponent_eq_top {n : �
     exact ⟨_, ⟨α, hα, rfl⟩, (le_max_right 1 M).trans_lt
       ((lt_inv_comm₀ hM (mem_algebraicApproximations.1 hα).2.2.1).2 hlt)⟩
 
-/-- **Infinite Koksma and Mahler exponents coincide.** For every `n : ℕ` and `ξ : ℝ`,
-`w*ₙ(ξ) = ⊤ ↔ wₙ(ξ) = ⊤`: Mahler's `U`-numbers and Koksma's `U*`-numbers agree in every degree. -/
+/-- *Infinite Koksma and Mahler exponents coincide.* For every $`n : \mathbb{N}` and
+$`\xi : \mathbb{R}`, $`w^*_n(\xi) = \top \iff w_n(\xi) = \top`: Mahler's $`U`-numbers and Koksma's
+$`U^*`-numbers agree in every degree. -/
 theorem algebraicApproximationExponent_eq_top_iff (n : ℕ) (ξ : ℝ) :
     algebraicApproximationExponent n ξ = ⊤ ↔ mahlerExponent n ξ = ⊤ := by
   refine ⟨fun h ↦ top_unique (h ▸ algebraicApproximationExponent_le_mahlerExponent n ξ),
@@ -599,11 +618,12 @@ theorem algebraicApproximationExponent_eq_top_iff (n : ℕ) (ξ : ℝ) :
 
 /-! ### Wirsing's third inequality and exact values for algebraic numbers -/
 
-/-- **Wirsing's third inequality** (Wirsing 1961; Bugeaud, Theorem 3.4). For every `n : ℕ` and
-every `ξ : ℝ`, `wₙ(ξ) / (wₙ(ξ) - n + 1) ≤ w*ₙ(ξ)` in `ℝ≥0∞`. At `wₙ(ξ) = n` this reads
-`n ≤ w*ₙ(ξ)`; at `wₙ(ξ) = ⊤` the left-hand side is `⊤ / ⊤ = 0`, while
-`algebraicApproximationExponent_eq_top_iff` gives `w*ₙ(ξ) = ⊤`; and when `ξ` is algebraic of
-degree `D ≤ n`, truncated subtraction sets `wₙ(ξ) - n = 0` so both sides equal `D - 1`. -/
+/-- *Wirsing's third inequality* (Wirsing 1961; Bugeaud, Theorem 3.4). For every $`n : \mathbb{N}`
+and every $`\xi : \mathbb{R}`, $`w_n(\xi) / (w_n(\xi) - n + 1) \le w^*_n(\xi)` in
+$`\mathbb{R}\ge0\infty`. At $`w_n(\xi) = n` this reads $`n \le w^*_n(\xi)`; at $`w_n(\xi) = \top`
+the left-hand side is $`\top / \top = 0`, while {name}`algebraicApproximationExponent_eq_top_iff`
+gives $`w^*_n(\xi) = \top`; and when {lean}`ξ` is algebraic of degree $`D \le n`, truncated
+subtraction sets $`w_n(\xi) - n = 0` so both sides equal $`D - 1`. -/
 theorem div_le_algebraicApproximationExponent (n : ℕ) (ξ : ℝ) :
     mahlerExponent n ξ / (mahlerExponent n ξ - n + 1) ≤ algebraicApproximationExponent n ξ := by
   refine ENNReal.le_of_forall_nnreal_lt fun r hr ↦ ?_
@@ -618,8 +638,9 @@ theorem div_le_algebraicApproximationExponent (n : ℕ) (ξ : ℝ) :
   simpa [ENNReal.ofReal_coe_nnreal] using le_algebraicApproximationExponent_of_infinite
     ((hinf.image Complex.ofReal_injective.injOn).mono (Set.image_preimage_subset _ _))
 
-/-- For a real algebraic number `ξ` of degree `n + 1` over `ℚ`, Koksma's exponent in degree `n` is
-`n`, matching Mahler's exponent `mahlerExponent_eq_of_natDegree_minpoly_eq`. -/
+/-- For a real algebraic number {lean}`ξ` of degree $`n + 1` over $`\mathbb{Q}`, Koksma's exponent
+in degree {lean}`n` is {lean}`n`, matching Mahler's exponent
+{name}`mahlerExponent_eq_of_natDegree_minpoly_eq`. -/
 theorem algebraicApproximationExponent_eq_of_natDegree_minpoly_eq {ξ : ℝ} {n : ℕ}
     (hn : (minpoly ℚ ξ).natDegree = n + 1) :
     algebraicApproximationExponent n ξ = n := by
@@ -631,7 +652,8 @@ theorem algebraicApproximationExponent_eq_of_natDegree_minpoly_eq {ξ : ℝ} {n 
 
 end TauCeti
 
-/-- If `ξ` is a real algebraic number of degree `D ≤ n + 1` over `ℚ`, then `w*ₙ(ξ) = D - 1`. -/
+/-- If {lean}`ξ` is a real algebraic number of degree $`D \le n + 1` over $`\mathbb{Q}`, then
+$`w^*_n(\xi) = D - 1`. -/
 theorem IsAlgebraic.algebraicApproximationExponent_eq_of_natDegree_minpoly_le {ξ : ℝ}
     (hξ : IsAlgebraic ℚ ξ) {n : ℕ} (hn : (minpoly ℚ ξ).natDegree ≤ n + 1) :
     TauCeti.algebraicApproximationExponent n ξ = ((minpoly ℚ ξ).natDegree - 1 : ℕ) := by

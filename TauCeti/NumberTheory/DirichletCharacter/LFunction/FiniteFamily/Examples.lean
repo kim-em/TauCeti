@@ -11,20 +11,21 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Classification
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Small bounded families of Dirichlet L-functions
 
-These examples include the empty bounded families at bounds zero and one with the explicit
-radius one, and the first nonprincipal characters at levels three and four. Every nonprincipal
-complex character at level three or four is the cast of the native character
-`quadraticChar (ZMod 3)` or `ZMod.χ₄`, respectively. The cotangent formula gives their exact
-L-values at one as `π / (3√3)` and `π / 4`. One positive radius gives a closed disk
-centered at one on which every nonprincipal complex Dirichlet L-function at levels three
-and four is nonzero.
+These examples include the empty bounded families at bounds zero and one with the explicit radius
+one, and the first nonprincipal characters at levels three and four. Every nonprincipal complex
+character at level three or four is the cast of the native character {lean}`quadraticChar (ZMod 3)`
+or {name}`ZMod.χ₄`, respectively. The cotangent formula gives their exact L-values at one as
+$`\pi / (3\sqrt{3})` and $`\pi / 4`. One positive radius gives a closed disk centered at one on
+which every nonprincipal complex Dirichlet L-function at levels three and four is nonzero.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 14.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 14.
 -/
 
 public section

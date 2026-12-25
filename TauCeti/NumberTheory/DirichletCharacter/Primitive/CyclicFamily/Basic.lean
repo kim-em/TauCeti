@@ -9,20 +9,27 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Bundle
 import Mathlib.NumberTheory.MulChar.Duality
 import TauCeti.NumberTheory.MulChar.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Cyclic families of primitive Dirichlet characters
 
-The cyclic family of a primitive character `ψ` consists of its powers in the group of primitive
-characters, which are the primitive sources of the powers of `ψ.character`. A power can have
-smaller conductor than the generator, but `ψ` has the order of `ψ.character`
-(`TauCeti.PrimitiveDirichletCharacter.orderOf_character`), so the family is indexed without
-repetition by exponents modulo the order of `ψ`.
+The cyclic family of a primitive character $`\psi` consists of its powers in the group of primitive
+characters, which are the primitive sources of the powers of the
+{name (full := TauCeti.PrimitiveDirichletCharacter.character)}`character` of $`\psi`. A power can
+have smaller conductor than the generator, but $`\psi` has the order of its
+{name (full := TauCeti.PrimitiveDirichletCharacter.character)}`character`
+({name}`TauCeti.PrimitiveDirichletCharacter.orderOf_character`), so the family is indexed without
+repetition by exponents modulo the order of $`\psi`.
 
-The family is the one in Levent Alpöge's formalization of the Riemann hypothesis for
-Dirichlet L-functions (`Formalism.HC.Level.cyc` and `Formalism.HC.Level.ofSub`, in
-`ExplicitFormulaErrorOfHostConditions.lean` in the [published source][alpoege-rh]).
+The family is the one in Levent Alpöge's formalization of the Riemann hypothesis for Dirichlet
+L-functions (the source's cyclic level construction and its subgroup level construction, in
+[ExplicitFormulaErrorOfHostConditions.lean][ExplicitFormulaErrorOfHostConditions] in the [published
+source][alpoege-rh]).
 
 [alpoege-rh]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+
+[ExplicitFormulaErrorOfHostConditions]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean
 -/
 
 public section
@@ -32,8 +39,9 @@ open DirichletCharacter
 namespace TauCeti.PrimitiveDirichletCharacter
 
 open scoped Classical in
-/-- The cyclic family of `ψ`: the powers `ψ ^ l` with `l` below the order of `ψ`. They are the
-primitive sources of the powers of `ψ.character` (`TauCeti.PrimitiveDirichletCharacter.of_pow`). -/
+/-- The cyclic family of {lean}`ψ`: the powers $`\psi^l` with $`l` below the order of {lean}`ψ`.
+They are the primitive sources of the powers of {lean}`ψ.character`
+({name}`TauCeti.PrimitiveDirichletCharacter.of_pow`). -/
 noncomputable def cyclicFamily (ψ : PrimitiveDirichletCharacter) :
     Finset PrimitiveDirichletCharacter :=
   (Finset.range (orderOf ψ)).image (ψ ^ ·)
@@ -50,8 +58,8 @@ variable {ψ κ : PrimitiveDirichletCharacter}
 theorem mem_cyclicFamily_iff : κ ∈ ψ.cyclicFamily ↔ ∃ l < orderOf ψ, ψ ^ l = κ := by
   simp only [cyclicFamily_def, Finset.mem_image, Finset.mem_range]
 
-/-- Every integer power of `ψ` belongs to its cyclic family: its exponent can be reduced modulo
-the order of `ψ`. -/
+/-- Every integer power of {lean}`ψ` belongs to its cyclic family: its exponent can be reduced
+modulo the order of {lean}`ψ`. -/
 @[simp]
 theorem zpow_mem_cyclicFamily (ψ : PrimitiveDirichletCharacter) (l : ℤ) :
     ψ ^ l ∈ ψ.cyclicFamily := by
@@ -68,8 +76,9 @@ theorem mem_cyclicFamily_iff_exists_zpow : κ ∈ ψ.cyclicFamily ↔ ∃ l : �
   · rintro ⟨l, rfl⟩
     exact zpow_mem_cyclicFamily ψ l
 
-/-- For a surjection `f` from `(ZMod N)ˣ`, the bundle of the pullback of `χ` along `f` lies in the
-cyclic family of the bundle of the pullback of `ψ` exactly when `χ` is a power of `ψ`. -/
+/-- For a surjection {lean}`f` from {lean}`(ZMod N)ˣ`, the bundle of the pullback of {lean}`χ` along
+{lean}`f` lies in the cyclic family of the bundle of the pullback of {lean}`ψ` exactly when
+{lean}`χ` is a power of {lean}`ψ`. -/
 theorem of_ofUnitHom_comp_mem_cyclicFamily_iff {N : ℕ} [NeZero N] {G : Type*} [MulOneClass G]
     (f : (ZMod N)ˣ →* G) (hf : Function.Surjective f) (ψ χ : G →* ℂˣ) :
     of (MulChar.ofUnitHom (χ.comp f)) ∈ (of (MulChar.ofUnitHom (ψ.comp f))).cyclicFamily ↔
@@ -80,7 +89,7 @@ theorem of_ofUnitHom_comp_mem_cyclicFamily_iff {N : ℕ} [NeZero N] {G : Type*} 
   rw [mem_cyclicFamily_iff_exists_zpow, Subgroup.mem_zpowers_iff]
   simp_rw [← of_zpow, of_injective.eq_iff, hpow, (MulChar.ofUnitHom_comp_injective hf).eq_iff]
 
-/-- Every natural power of `ψ` belongs to its cyclic family. -/
+/-- Every natural power of {lean}`ψ` belongs to its cyclic family. -/
 @[simp]
 theorem pow_mem_cyclicFamily (ψ : PrimitiveDirichletCharacter) (l : ℕ) :
     ψ ^ l ∈ ψ.cyclicFamily := by
@@ -118,7 +127,7 @@ theorem level_dvd_of_mem_cyclicFamily (h : κ ∈ ψ.cyclicFamily) :
   obtain ⟨l, -, rfl⟩ := mem_cyclicFamily_iff.mp h
   simpa only [of_pow, of_character] using level_of_dvd (ψ.character ^ l)
 
-/-- Exponents modulo the order of `ψ` index its cyclic family without repetition. -/
+/-- Exponents modulo the order of {lean}`ψ` index its cyclic family without repetition. -/
 noncomputable def cyclicFamilyEquiv (ψ : PrimitiveDirichletCharacter) :
     ZMod (orderOf ψ) ≃ ↥ψ.cyclicFamily :=
   Equiv.ofBijective (fun l ↦ ⟨ψ ^ l.val, pow_mem_cyclicFamily ψ l.val⟩)

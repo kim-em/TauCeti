@@ -12,6 +12,8 @@ public import TauCeti.NumberTheory.LFunctions.Hecke.FamilyRieszRemainder
 public import TauCeti.NumberTheory.LFunctions.Hecke.RieszRemainder.Family
 import TauCeti.NumberTheory.LFunctions.Hecke.RieszRemainder.Rat
 
+set_option doc.verso true
+
 /-!
 # Riesz remainders and upper windows for cyclic families
 
@@ -45,10 +47,10 @@ theorem finsuppRieszRemainder_cyclicFamilyWeights (ψ : PrimitiveDirichletCharac
   simpa only [familyRieszRemainder_apply, smul_eq_mul, rieszRemainder_toPrimitiveRayClassCharacter]
     using ψ.sum_cyclicFamilyWeights w (fun η ↦ (η.rieszRemainder y).re)
 
-/-- If the characters with nonzero weight have no zero in `Re s > σ`, the weighted cyclic
-Riesz sum has one-sided bounds on windows of any ratio at every exponent above
-`max σ (1 / 2)`. In particular, under GRH for the family, every exponent above `1 / 2`
-works, with any real weights. -/
+/-- If the characters with nonzero weight have no zero in $`\operatorname{Re} s > \sigma`, the
+weighted cyclic Riesz sum has one-sided bounds on windows of any ratio at every exponent above
+{lean}`max σ (1 / 2)`. In particular, under GRH for the family, every exponent above $`1 / 2` works,
+with any real weights. -/
 theorem hasWindows_cyclicFamily_riesz_of_zeroFreeRightOf (ψ : PrimitiveDirichletCharacter)
     (w : PrimitiveDirichletCharacter → ℝ) {σ θ : ℝ} (hθ : max σ (1 / 2) < θ)
     (h : ∀ κ ∈ ψ.cyclicFamily, w κ ≠ 0 → ZeroFreeRightOf σ κ.character.LFunction)

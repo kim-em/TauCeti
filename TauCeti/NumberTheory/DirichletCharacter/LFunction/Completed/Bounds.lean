@@ -10,6 +10,9 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Archimedean
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Quotient
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for completed Dirichlet L-functions on right-hand strips
@@ -18,14 +21,14 @@ The gamma factor absorbs the linear growth of a nonprincipal Dirichlet L-functio
 closed vertical strip in the open right half-plane. On compact subsets of that half-plane,
 the gamma factor is also bounded away from zero, uniformly in the character.
 
-On the strip `-1/2 ≤ Re s ≤ 1/2`, Rademacher's gamma quotient bound controls the gamma quotient
-`γ_{χ⁻¹}(1 - s) / γ_χ(s)` of the functional equation of `L(s, χ)` by
-`(‖1 + s‖/(2π)) ^ (1/2 - Re s)`
-(`DirichletCharacter.norm_gammaFactor_inv_one_sub_div_gammaFactor_le`).
+On the strip $`-1/2 \le \operatorname{Re} s \le 1/2`, Rademacher's gamma quotient bound controls the
+gamma quotient $`\gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)` of the functional equation of
+$`L(s, \chi)` by $`(\|1 + s\|/(2\pi))^{1/2 - \operatorname{Re} s}`
+({forward}`DirichletCharacter.norm_gammaFactor_inv_one_sub_div_gammaFactor_le`).
 
 ## References
 
-* H. Rademacher, *On the Phragmén–Lindelöf theorem and some applications*, Math. Z. 72
+* H. Rademacher, _On the Phragmén–Lindelöf theorem and some applications_, Math. Z. 72
   (1959), 192–204, doi:10.1007/BF01162949, Lemmas 1 and 2.
 -/
 
@@ -107,9 +110,11 @@ namespace DirichletCharacter
 
 open scoped Real
 
-/-- **Rademacher's gamma quotient bound for a Dirichlet character.** For `-1/2 ≤ Re s ≤ 1/2`,
-the gamma quotient of the functional equation of `L(s, χ)` satisfies
-`‖γ_{χ⁻¹}(1 - s) / γ_χ(s)‖ ≤ (‖1 + s‖/(2π)) ^ (1/2 - Re s)`. -/
+/-- *Rademacher's gamma quotient bound for a Dirichlet character.* For
+$`-1/2 \le \operatorname{Re} s \le 1/2`, the gamma quotient of the functional equation of
+$`L(s, \chi)` satisfies
+$`\|\gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)\| \le (\|1 + s\|/(2\pi))^{1/2 - \operatorname{Re} s}`.
+-/
 theorem norm_gammaFactor_inv_one_sub_div_gammaFactor_le {q : ℕ} (χ : DirichletCharacter ℂ q)
     {s : ℂ} (hσ₀ : -1 / 2 ≤ s.re) (hσ₁ : s.re ≤ 1 / 2) :
     ‖χ⁻¹.gammaFactor (1 - s) / χ.gammaFactor s‖ ≤ (‖1 + s‖ / (2 * π)) ^ (1 / 2 - s.re) := by

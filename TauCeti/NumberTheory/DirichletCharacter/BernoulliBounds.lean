@@ -15,51 +15,58 @@ import TauCeti.NumberTheory.DirichletCharacter.Even
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.TrivialZeros.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Size bounds for generalized Bernoulli numbers and the Bernoulli group determinant
 
-From the uniform bound `|Bₖ(x)| ≤ 4 k! / (2π)ᵏ` on `[0, 1]`
-(`TauCeti.abs_bernoulliFun_le_four_mul_factorial_div`) and `Pₖ₊₁ ≤ 4ᵏ⁺¹` for the primorial
-`Pₖ₊₁ = primorial (k + 1)`, this file bounds the generalized Bernoulli numbers `Bₖ,χ` of complex
-Dirichlet characters modulo `N` and the nonzero integer `TauCeti.bernoulliGroupDet M k`, the
-Bernoulli group determinant of `(ZMod M)ˣ`.
+From the uniform bound $`|B_k(x)| \le 4 k! / (2\pi)^k` on $`[0, 1]`
+({name}`TauCeti.abs_bernoulliFun_le_four_mul_factorial_div`) and $`P_{k+1} \le 4^{k+1}` for the
+primorial $`P_{k+1} = \operatorname{primorial}(k + 1)`, this file bounds the generalized Bernoulli
+numbers $`B_k,\chi` of complex Dirichlet characters modulo $`N` and the nonzero integer
+{name}`TauCeti.bernoulliGroupDet` $`M` $`k`, the Bernoulli group determinant of
+{forward_lean}`(ZMod M)ˣ`.
 
 ## Main results
 
-* `DirichletCharacter.norm_generalizedBernoulli_le`: `‖Bₖ,χ‖ ≤ Nᵏ · 4 k! / (2π)ᵏ`.
-* `DirichletCharacter.norm_primorial_mul_natCast_mul_generalizedBernoulli_le`:
-  `‖Pₖ₊₁ N Bₖ,χ‖ ≤ 16 Nᵏ⁺¹ k!`. For `k = e + 1` this reads
-  `|N P_{e+2} B_{e+1,ψ}| ≤ 16 N^{e+2} (e + 1)!`.
-* `TauCeti.abs_primorialBernoulli_le`: the integers `Pₖ₊₁ Mᵏ Bₖ(⟨t⟩ / M)` have absolute value
-  at most `16 Mᵏ k!`.
-* `TauCeti.abs_bernoulliGroupDet_le`: for `k ≥ 2`,
-  `|bernoulliGroupDet M k| ≤ (32 Mᵏ⁺¹ k!) ^ φ(M)`.
-* `TauCeti.sq_bernoulliGroupDet_le`: for `k ≥ 2` and `M > 2`,
-  `bernoulliGroupDet M k ^ 2 ≤ (64 Mᵏ⁺¹ k!) ^ φ(M)`, so that
-  `log |bernoulliGroupDet M k| ≤ φ(M) / 2 · log (64 Mᵏ⁺¹ k!)`.
+* {forward}`DirichletCharacter.norm_generalizedBernoulli_le`:
+  $`\|B_k,\chi\| \le N^k \cdot 4 k! / (2\pi)^k`.
+* {forward}`DirichletCharacter.norm_primorial_mul_natCast_mul_generalizedBernoulli_le`:
+  $`\|P_{k+1} N B_k,\chi\| \le 16 N^{k+1} k!`. For $`k = e + 1` this reads
+  $`|N P_{e+2} B_{e+1,\psi}| \le 16 N^{e+2} (e + 1)!`.
+* {forward}`TauCeti.abs_primorialBernoulli_le`: the integers
+  $`P_{k+1} M^k B_k(\langle t\rangle / M)` have absolute value at most $`16 M^k k!`.
+* {forward}`TauCeti.abs_bernoulliGroupDet_le`: for $`k \ge 2`,
+  $`|\operatorname{bernoulliGroupDet}(M, k)| \le (32 M^{k+1} k!)^{\varphi(M)}`.
+* {forward}`TauCeti.sq_bernoulliGroupDet_le`: for $`k \ge 2` and $`M > 2`,
+  $`\operatorname{bernoulliGroupDet}(M, k)^2 \le (64 M^{k+1} k!)^{\varphi(M)}`, so that
+  $`\log |\operatorname{bernoulliGroupDet}(M, k)| \le \varphi(M) / 2 \cdot \log(64 M^{k+1} k!)`.
 
 The determinant bounds go through the eigenvalue factorization
-`TauCeti.bernoulliGroupDet_eq_prod` over `ℂ`: the `φ(M)` eigenvalues are `2 Pₖ₊₁ M Bₖ,χ` for the
-characters with `χ(-1) = (-1)ᵏ` and `±2` for the others, and above level two exactly half of the
-characters have each parity (`DirichletCharacter.two_mul_card_apply_neg_one_eq`). Together with
-Washington's Lemma 5.26 this bounds the size of the Bernoulli group determinant of the full group
-`(ZMod M)ˣ`.
+{name}`TauCeti.bernoulliGroupDet_eq_prod` over $`\mathbb{C}`: the $`\varphi(M)` eigenvalues are
+$`2 P_{k+1} M B_k,\chi` for the characters with $`\chi(-1) = (-1)^k` and $`\pm2` for the others, and
+above level two exactly half of the characters have each parity
+({name}`DirichletCharacter.two_mul_card_apply_neg_one_eq`). Together with Washington's Lemma 5.26
+this bounds the size of the Bernoulli group determinant of the full group {forward_lean}`(ZMod M)ˣ`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Chapter 4 (generalized
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Chapter 4 (generalized
   Bernoulli numbers) and Lemma 5.26 (the group determinant).
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Cyclotomic/Voronoi.lean`, the size bound in the proof of
-`New.OddPart.exists_isStickelbergerBound` (with `New.OddPart.mul_sub_one_mul_le_two_pow_of_le`).
-There the determinant is bounded entrywise by Hadamard's inequality, giving
-`|det| ≤ φ(N)! (64 (e + 2)! Nᵉ⁺¹ (e + 1)!) ^ φ(N)`; here it is bounded through its eigenvalues, the
-Bernoulli values are normalised by the primorial instead of factorials, and the Bernoulli
-polynomial bound is Tau Ceti's `TauCeti.abs_bernoulliFun_le_four_mul_factorial_div`.
+PBC), file
+[src/Lib/Cyclotomic/Voronoi.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cyclotomic/Voronoi.lean),
+the size bound in the proof of the source's Stickelberger bound theorem (with the source's auxiliary
+lemma bounding the product by a power of two). There the determinant is bounded entrywise by
+Hadamard's inequality, giving $`|\det| \le \varphi(N)! (64 (e + 2)! N^{e+1} (e + 1)!)^{\varphi}(N)`;
+here it is bounded through its eigenvalues, the Bernoulli values are normalised by the primorial
+instead of factorials, and the Bernoulli polynomial bound is Tau Ceti's
+{name}`TauCeti.abs_bernoulliFun_le_four_mul_factorial_div`.
 -/
 
 public section
@@ -67,7 +74,7 @@ public section
 open Finset Real
 open scoped Nat
 
-/-- `Pₖ₊₁ · 4 k! / (2π)ᵏ ≤ 16 k!`, from `Pₖ₊₁ ≤ 4ᵏ⁺¹` and `4 ≤ 2π`. -/
+/-- $`P_{k+1} \cdot 4 k! / (2\pi)^k \le 16 k!`, from $`P_{k+1} \le 4^{k+1}` and $`4 \le 2\pi`. -/
 private theorem primorial_mul_four_mul_factorial_div_le (k : ℕ) :
     (primorial (k + 1) : ℝ) * (4 * k ! / (2 * π) ^ k) ≤ 16 * k ! := by
   have hP : (primorial (k + 1) : ℝ) ≤ 4 ^ (k + 1) := mod_cast primorial_le_four_pow (k + 1)
@@ -85,9 +92,9 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The size of a generalized Bernoulli number.** For a complex Dirichlet character `χ`
-modulo `N`, `‖Bₖ,χ‖ ≤ Nᵏ · 4 k! / (2π)ᵏ`, where `Bₖ,χ` is the generalized Bernoulli number at the
-modulus `N`. -/
+/-- *The size of a generalized Bernoulli number.* For a complex Dirichlet character {lean}`χ` modulo
+{lean}`N`, $`\|B_k,\chi\| \le N^k \cdot 4 k! / (2\pi)^k`, where $`B_k,\chi` is the generalized
+Bernoulli number at the modulus {lean}`N`. -/
 theorem norm_generalizedBernoulli_le (χ : DirichletCharacter ℂ N) (k : ℕ) :
     ‖χ.generalizedBernoulli k‖ ≤ N ^ k * (4 * k ! / (2 * π) ^ k) := by
   have hN : (0 : ℝ) < N := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne N))
@@ -110,9 +117,10 @@ theorem norm_generalizedBernoulli_le (χ : DirichletCharacter ℂ N) (k : ℕ) :
         rw [sum_const, card_univ, ZMod.card, nsmul_eq_mul, ← mul_assoc, zpow_sub₀ hN.ne',
           zpow_one, zpow_natCast, div_mul_cancel₀ _ hN.ne']
 
-/-- **The size of `Pₖ₊₁ N Bₖ,χ`.** For a complex Dirichlet character `χ` modulo `N`,
-`‖Pₖ₊₁ N Bₖ,χ‖ ≤ 16 Nᵏ⁺¹ k!`, where `Pₖ₊₁ = primorial (k + 1)`. For `k = e + 1` this reads
-`|N P_{e+2} B_{e+1,ψ}| ≤ 16 N^{e+2} (e + 1)!`. -/
+/-- *The size of $`P_{k+1} N B_k,\chi`.* For a complex Dirichlet character {lean}`χ` modulo
+{lean}`N`, $`\|P_{k+1} N B_k,\chi\| \le 16 N^{k+1} k!`, where
+$`P_{k+1} = \operatorname{primorial}(k + 1)`. For $`k = e + 1` this reads
+$`|N P_{e+2} B_{e+1,\psi}| \le 16 N^{e+2} (e + 1)!`. -/
 theorem norm_primorial_mul_natCast_mul_generalizedBernoulli_le (χ : DirichletCharacter ℂ N)
     (k : ℕ) :
     ‖(primorial (k + 1) : ℂ) * N * χ.generalizedBernoulli k‖ ≤ 16 * N ^ (k + 1) * k ! := by
@@ -132,7 +140,8 @@ namespace TauCeti
 
 open _root_.DirichletCharacter
 
-/-- **The size of the Bernoulli entries.** `|Pₖ₊₁ Mᵏ Bₖ(⟨t⟩ / M)| ≤ 16 Mᵏ k!`. -/
+/-- *The size of the Bernoulli entries.* $`|P_{k+1} M^k B_k(\langle t\rangle / M)| \le 16 M^k k!`.
+-/
 theorem abs_primorialBernoulli_le (M k : ℕ) (t : ZMod M) :
     |primorialBernoulli M k t| ≤ 16 * M ^ k * k ! := by
   have hcast : (primorialBernoulli M k t : ℝ) = primorial (k + 1) * M ^ k *
@@ -157,8 +166,8 @@ theorem abs_primorialBernoulli_le (M k : ℕ) (t : ZMod M) :
 
 variable {M : ℕ} [NeZero M] {k : ℕ}
 
-/-- The norm of an eigenvalue `2 Pₖ₊₁ M Bₖ,χ - (-1)ᵏ + χ(-1)` of the Bernoulli group matrix is at
-most `32 Mᵏ⁺¹ k!` when `χ(-1) = (-1)ᵏ`, and is `2` otherwise. -/
+/-- The norm of an eigenvalue $`2 P_{k+1} M B_k,\chi - (-1)^k + \chi(-1)` of the Bernoulli group
+matrix is at most $`32 M^{k+1} k!` when $`\chi(-1) = (-1)^k`, and is $`2` otherwise. -/
 private theorem norm_bernoulliGroupEigenvalue_le (hk : 2 ≤ k) (χ : DirichletCharacter ℂ M) :
     ‖2 * ((primorial (k + 1) : ℂ) * M * χ.generalizedBernoulli k) - (-1) ^ k + χ (-1)‖ ≤
       if χ (-1) = (-1) ^ k then 32 * (M : ℝ) ^ (k + 1) * (k ! : ℝ) else 2 := by
@@ -170,8 +179,8 @@ private theorem norm_bernoulliGroupEigenvalue_le (hk : 2 ≤ k) (χ : DirichletC
     · rw [(generalizedBernoulli_eq_zero_iff hk).2 h, h]
       simp [← two_mul]
 
-/-- **The size of the Bernoulli group determinant.** For `k ≥ 2`,
-`|bernoulliGroupDet M k| ≤ (32 Mᵏ⁺¹ k!) ^ φ(M)`. -/
+/-- *The size of the Bernoulli group determinant.* For $`k \ge 2`,
+$`|\operatorname{bernoulliGroupDet}(M, k)| \le (32 M^{k+1} k!)^{\varphi(M)}`. -/
 theorem abs_bernoulliGroupDet_le (hk : 2 ≤ k) :
     |bernoulliGroupDet M k| ≤ (32 * M ^ (k + 1) * k !) ^ M.totient := by
   have hM : (1 : ℝ) ≤ M := Nat.one_le_cast.2 (Nat.pos_of_ne_zero (NeZero.ne M))
@@ -190,9 +199,10 @@ theorem abs_bernoulliGroupDet_le (hk : 2 ≤ k) :
     exacts [le_rfl, h1]
   exact_mod_cast hR
 
-/-- **The size of the Bernoulli group determinant, above level two.** For `k ≥ 2` and `M > 2`,
-`bernoulliGroupDet M k ^ 2 ≤ (64 Mᵏ⁺¹ k!) ^ φ(M)`: half of the `φ(M)` eigenvalues are `±2`, and
-the other half have absolute value at most `32 Mᵏ⁺¹ k!`. -/
+/-- *The size of the Bernoulli group determinant, above level two.* For $`k \ge 2` and $`M > 2`,
+$`\operatorname{bernoulliGroupDet}(M, k)^2 \le (64 M^{k+1} k!)^{\varphi(M)}`: half of the
+$`\varphi(M)` eigenvalues are $`\pm2`, and the other half have absolute value at most
+$`32 M^{k+1} k!`. -/
 theorem sq_bernoulliGroupDet_le (hk : 2 ≤ k) (hM : 2 < M) :
     bernoulliGroupDet M k ^ 2 ≤ (64 * M ^ (k + 1) * k !) ^ M.totient := by
   classical

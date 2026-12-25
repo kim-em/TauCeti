@@ -15,45 +15,51 @@ import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.GeneralProd
 import TauCeti.NumberTheory.NumberField.Global.Places.Height
 import TauCeti.NumberTheory.NumberField.SUnits.AffineHeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many classes of approximation domains
 
-Let `K` be a number field, `S₀` a finite set of finite places of `K`, and `L v i` linear forms on
-`ι → K` at the infinite places and the places of `S₀`. Schmidt's proof of the Subspace Theorem
-sorts the solutions `x` of
+Let $`K` be a number field, $`S_0` a finite set of finite places of $`K`, and $`L(v, i)` linear
+forms on $`\iota \to K` at the infinite places and the places of $`S_0`. Schmidt's proof of the
+Subspace Theorem sorts the solutions $`x` of
 
-`approxProd univ S₀ id L x ≤ mulHeight x ^ (-card ι - ε)`
+$`\operatorname{approxProd}(\operatorname{univ}, S_0, \operatorname{id}, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card}(\iota) - \varepsilon}`
 
-into finitely many classes, each described by an approximation domain. This file proves that
-sorting (`TauCeti.NumberField.exists_finset_forall_exists_smul_mem_approxDomain`): there are
-finitely many exponent families `c`, each of weight `approxWeight S₀ c ≤ -ε / 2`, such that every
-`S₀`-primitive solution of large height at which no form vanishes has an `S₀`-unit multiple in
-`approxDomain S₀ L c (mulHeight x)` for one of them.
+into finitely many classes, each described by an approximation domain. This file proves that sorting
+({forward}`TauCeti.NumberField.exists_finset_forall_exists_smul_mem_approxDomain`): there are
+finitely many exponent families $`c`, each of weight
+$`\operatorname{approxWeight}(S_0, c) \le -\varepsilon / 2`, such that every $`S_0`-primitive
+solution of large height at which no form vanishes has an $`S_0`-unit multiple in
+$`\operatorname{approxDomain}(S_0, L, c, \operatorname{mulHeight}(x))` for one of them.
 
-The proof normalizes `x` by an `S₀`-unit `u` so that every value `L v i (u • x)` has logarithmic
-height at most `log H + C`, where `H = mulHeight x`
-(`TauCeti.NumberField.exists_forall_logHeight₁_apply_smul_le`). By Liouville's inequality at a
-single place the exponents `log |L v i (u • x)|_v / log H` then lie in `[-2, 2]` once
-`log H ≥ C`. Rounding them up to the grid `ℤ / N` gives an exponent family with
-`|L v i (u • x)|_v ≤ H ^ c v i`, taken from a finite set. The exact exponents have weight
-`log (approxProd … x * H ^ card ι) / log H ≤ -ε`, because the local sup norms of the primitive
-point `u • x` multiply to `H`, and rounding raises the weight by at most `ε / 2` once the mesh
-`1 / N` is small. The exponents have both signs, so the classes are the cells of side `1 / N` of
-the cube `[-2, 2]`, not the cells of the simplex labelled by `TauCeti.cellIndex`, which truncates
-negative coordinates to `0`. Their number grows with the number of places.
+The proof normalizes $`x` by an $`S_0`-unit $`u` so that every value $`L v i (u \cdot x)` has
+logarithmic height at most $`\log H + C`, where $`H = \operatorname{mulHeight}(x)`
+({name}`TauCeti.NumberField.exists_forall_logHeight₁_apply_smul_le`). By Liouville's inequality at a
+single place the exponents $`\log |L v i (u \cdot x)|_v / \log H` then lie in $`[-2, 2]` once
+$`\log H \ge C`. Rounding them up to the grid $`\mathbb{Z} / N` gives an exponent family with
+$`|L v i (u \cdot x)|_v \le H^c v i`, taken from a finite set. The exact exponents have weight
+$`\frac{\log(\operatorname{approxProd}(\ldots, x) \cdot H^{\operatorname{card}(\iota)})}{\log H} \le -\varepsilon`,
+because the local sup norms of the primitive point $`u \cdot x` multiply to $`H`, and rounding
+raises the weight by at most $`\varepsilon / 2` once the mesh $`1 / N` is small. The exponents have
+both signs, so the classes are the cells of side $`1 / N` of the cube $`[-2, 2]`, not the cells of
+the simplex labelled by
+{name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Roth.ApproximationClass")}`TauCeti.cellIndex`,
+which truncates negative coordinates to $`0`. Their number grows with the number of places.
 
 Solutions at which some form vanishes are excluded: they lie in the kernel of that form.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_finset_forall_exists_smul_mem_approxDomain`: the solutions of the
-  inequality of the Subspace Theorem fall into finitely many approximation domains of weight at
-  most `-ε / 2`, after normalization by an `S₀`-unit.
+* {forward}`TauCeti.NumberField.exists_finset_forall_exists_smul_mem_approxDomain`: the solutions of
+  the inequality of the Subspace Theorem fall into finitely many approximation domains of weight at
+  most $`-\varepsilon / 2`, after normalization by an $`S_0`-unit.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.6 and Corollary 7.5.5.
 -/
 
@@ -71,10 +77,10 @@ variable {K : Type*} [Field K] [NumberField K] [Fintype ι]
 
 open _root_.NumberField
 
-/-- **The exact exponents of a solution.** Let `y` be a point whose local sup norms over the
-infinite places and `S₀` multiply to `H > 1`, and at which no form vanishes. The exponents
-`logb H |L v i y|_v` have weight at most `-ε` as soon as
-`approxProd univ S₀ id L y ≤ H ^ (-card ι - ε)`. -/
+/-- *The exact exponents of a solution.* Let {lean}`y` be a point whose local sup norms over the
+infinite places and {lean}`S₀` multiply to $`H > 1`, and at which no form vanishes. The exponents
+$`\log_H |L(v, i)(y)|_v` have weight at most $`-\varepsilon` as soon as
+{lean}`approxProd univ S₀ id L y ≤ H ^ (-(Fintype.card ι : ℝ) - ε)`. -/
 private theorem approxWeight_logb_le (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) {y : ι → K} {H ε : ℝ} (hH1 : 1 < H)
     (hH : H = (∏ v : InfinitePlace K, (⨆ j, v (y j)) ^ v.mult) * ∏ v ∈ S₀, ⨆ j, v (y j))
@@ -97,16 +103,18 @@ private theorem approxWeight_logb_le (S₀ : Finset (FinitePlace K))
         exact mul_le_mul_of_nonneg_right happrox (by positivity)
     _ = H ^ (-ε) := by rw [← rpow_add hHpos]; ring_nf
 
-/-- **The solutions of the inequality of the Subspace Theorem fall into finitely many
-approximation domains** (Bombieri–Gubler 7.5.6). Let `L v i` be linear forms at the infinite
-places and the places of `S₀`, and `ε > 0`. There are finitely many exponent families `c`, each of
-weight `approxWeight S₀ c ≤ -ε / 2`, and a level `Q₀`, such that every `S₀`-primitive `x` with
-`Q₀ ≤ mulHeight x`, at which no form vanishes and with
-`approxProd univ S₀ id L x ≤ mulHeight x ^ (-card ι - ε)`, has an `S₀`-unit multiple `u • x` in
-`approxDomain S₀ L c (mulHeight x)` for one of these `c`.
+/-- *The solutions of the inequality of the Subspace Theorem fall into finitely many approximation
+domains* (Bombieri–Gubler 7.5.6). Let $`L(v, i)` be linear forms at the infinite places and the
+places of {lean}`S₀`, and $`\varepsilon > 0`. There are finitely many exponent families $`c`, each
+of weight $`\operatorname{approxWeight}(S_0, c) \le -\varepsilon / 2`, and a level $`Q_0`, such that
+every {lean}`S₀`-primitive $`x` with $`Q_0 \le \operatorname{mulHeight}(x)`, at which no form
+vanishes and with
+$`\operatorname{approxProd}(\operatorname{univ}, S_0, \operatorname{id}, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card}(\iota) - \varepsilon}`,
+has an {lean}`S₀`-unit multiple $`u \cdot x` in
+$`\operatorname{approxDomain}(S_0, L, c, \operatorname{mulHeight}(x))` for one of these $`c`.
 
-The `S₀`-units and `S₀`-primitivity refer to the height one primes `FinitePlace.maximalIdeal v`
-of the places `v ∈ S₀`. -/
+The {lean}`S₀`-units and {lean}`S₀`-primitivity refer to the height one primes
+{name}`FinitePlace.maximalIdeal` $`v` of the places $`v \in S_0`. -/
 theorem exists_finset_forall_exists_smul_mem_approxDomain (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) {ε : ℝ} (hε : 0 < ε) :
     ∃ (T : Finset (AbsoluteValue K ℝ → ι → ℝ)) (Q₀ : ℝ),

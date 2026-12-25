@@ -10,55 +10,61 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Hadamar
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.DerivBound
 import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A real zero of a Dirichlet `L`-function forces a prime bias
+# A real zero of a Dirichlet $`L`-function forces a prime bias
 
-Let `χ` be a primitive nonprincipal Dirichlet character of conductor `N`, and let `β > 0` be a
-real zero of `L(s, χ)`, so that `β < 1`. Landau's deduction shows that if `β` is close to `1`,
-then the primes `p` with `χ(p) = 1` carry little of the weight `∑_{p ≤ X} log p / p`:
-there is one absolute constant `A` with
+Let $`\chi` be a primitive nonprincipal Dirichlet character of conductor $`N`, and let $`\beta > 0`
+be a real zero of $`L(s, \chi)`, so that $`\beta < 1`. Landau's deduction shows that if $`\beta` is
+close to $`1`, then the primes $`p` with $`\chi(p) = 1` carry little of the weight
+$`\sum_{p \le X} \log p / p`: there is one absolute constant $`A` with
 
-`∑_{p ≤ X, χ(p) = 1} log p / p ≤ A (log N + (1 - β) (log X) ^ 2)`
+$`\sum_{p \le X, \chi(p) = 1} \log p / p \le A (\log N + (1 - \beta) (\log X)^2)`
 
-for every such `χ`, every such zero and every `X ≥ e`.
+for every such $`\chi`, every such zero and every $`X \ge e`.
 
-Two inequalities at `σ = 1 + 1 / log X` combine to give it. On the prime side,
-`DirichletCharacter.exists_sum_primesLE_filter_eq_one_log_div_le` bounds the sum by
-`(e / 2) (log X + C - re L′/L(σ, χ))`. On the zero side, the Hadamard product of the completed
-`L`-function keeps the zero `β` and drops the other, nonnegative, zero terms
-(`DirichletCharacter.one_div_sub_le_re_logDeriv_LFunction_add`):
-`1 / (σ - β) ≤ re L′/L(σ, χ) + (log N) / 2 + C_Γ`. Adding them, the logarithmic derivative
-cancels and `log X - 1 / (σ - β) = (1 - β) (log X) ^ 2 / (1 + (1 - β) log X)` is at most
-`(1 - β) (log X) ^ 2`. Since `N ≥ 3`, `log N ≥ 1` absorbs the constants.
+Two inequalities at $`\sigma = 1 + 1 / \log X` combine to give it. On the prime side,
+{name}`DirichletCharacter.exists_sum_primesLE_filter_eq_one_log_div_le` bounds the sum by
+$`(e / 2) (\log X + C - re L'/L(\sigma, \chi))`. On the zero side, the Hadamard product of the
+completed $`L`-function keeps the zero $`\beta` and drops the other, nonnegative, zero terms
+({name}`DirichletCharacter.one_div_sub_le_re_logDeriv_LFunction_add`):
+$`1 / (\sigma - \beta) \le re L'/L(\sigma, \chi) + (\log N) / 2 + C_{\Gamma}`. Adding them, the
+logarithmic derivative cancels and
+$`\log X - 1 / (\sigma - \beta) = (1 - \beta) (\log X)^2 / (1 + (1 - \beta) \log X)` is at most
+$`(1 - \beta) (\log X)^2`. Since $`N \ge 3`, $`\log N \ge 1` absorbs the constants.
 
-For a quadratic character `χ` every prime `p ∤ N` has `χ(p) = ±1`. Mertens's estimate
-`∑_{p ≤ X} log p / p ≥ log X - (log 4 + 4)` and the bound `∑_{p ∣ N} log p / p ≤ (log N) / 2`
-then show that the primes with `χ(p) = -1` carry all of the weight but
+For a quadratic character $`\chi` every prime $`p \nmid N` has $`\chi(p) = \pm1`. Mertens's estimate
+$`\sum_{p \le X} \log p / p \ge \log X - (\log 4 + 4)` and the bound
+$`\sum_{p \mid N} \log p / p \le (\log N) / 2` then show that the primes with $`\chi(p) = -1` carry
+all of the weight but
 
-`A (log N + (1 - β) (log X) ^ 2)`.
+$`A (\log N + (1 - \beta) (\log X)^2)`.
 
-At `X = N ^ C` this is `A (1 / C + C δ) log X` with `δ = (1 - β) log N`: a zero with small `δ`
-leaves almost all of the weight `log X` to the primes with `χ(p) = -1`. Comparing this lower
-bound with an upper bound `θ log X + O(1)`, `θ < 1`, for the same sum bounds `δ` from below, which
-is how real zeros close to `1` are excluded.
+At $`X = N^C` this is $`A \left(\frac{1}{C} + C \delta\right) \log X` with
+$`\delta = (1 - \beta) \log N`: a zero with small $`\delta` leaves almost all of the weight
+$`\log X` to the primes with $`\chi(p) = -1`. Comparing this lower bound with an upper bound
+$`\theta \log X + O(1)`, $`\theta < 1`, for the same sum bounds $`\delta` from below, which is how
+real zeros close to $`1` are excluded.
 
 ## Main results
 
-Both in namespace `DirichletCharacter`:
+Both in namespace {name}`DirichletCharacter`:
 
-* `exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero`: the split primes carry at
-  most `A (log N + (1 - β) (log X) ^ 2)`.
-* `exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero`: for quadratic
-  `χ`, the primes with `χ(p) = -1` carry at least
-  `log X - A (log N + (1 - β) (log X) ^ 2)`.
+* {forward (full := DirichletCharacter.exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero)}`exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero`:
+  the split primes carry at most $`A (\log N + (1 - \beta) (\log X)^2)`.
+* {forward (full := DirichletCharacter.exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero)}`exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero`:
+  for quadratic $`\chi`, the primes with $`\chi(p) = -1` carry at least
+  $`\log X - A (\log N + (1 - \beta) (\log X)^2)`.
 
 ## References
 
-* OpenAI, *Uniform exclusion of Landau–Siegel zeros*, OpenAI mathematics release of
+* OpenAI, _Uniform exclusion of Landau–Siegel zeros_, OpenAI mathematics release of
   1 October 2026, §2, Lemma 2 (prime bias forced by a real zero).
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Springer GTM 74 (2000), Chapter 14, for
-  Landau's combination of `-ζ′/ζ` and `-L′/L` at a real point `σ > 1`.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Springer GTM 74 (2000), Chapter 14, for
+  Landau's combination of $`-\zeta'/\zeta` and $`-L'/L` at a real point $`\sigma > 1`.
 -/
 
 public section
@@ -67,10 +73,10 @@ open Finset
 
 namespace DirichletCharacter
 
-/-- **A real zero leaves few split primes.** There is an absolute constant `A > 0` such that for
-every primitive nonprincipal Dirichlet character `χ` of conductor `N`, every real zero `β > 0` of
-`L(s, χ)` and every `X ≥ e`,
-`∑_{p ≤ X, χ(p) = 1} log p / p ≤ A (log N + (1 - β) (log X) ^ 2)`. -/
+/-- *A real zero leaves few split primes.* There is an absolute constant $`A > 0` such that for
+every primitive nonprincipal Dirichlet character $`\chi` of conductor $`N`, every real zero
+$`\beta > 0` of $`L(s, \chi)` and every $`X \ge e`,
+$`\sum_{p \le X, \chi(p) = 1} \log p / p \le A (\log N + (1 - \beta) (\log X)^2)`. -/
 theorem exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero :
     ∃ A : ℝ, 0 < A ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → χ ≠ 1 →
       ∀ β : ℝ, 0 < β → χ.LFunction β = 0 → ∀ X : ℝ, Real.exp 1 ≤ X →
@@ -111,10 +117,11 @@ theorem exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero :
         linarith
     _ = _ := by ring
 
-/-- **A real zero leaves the Mertens weight to the inert primes.** There is an absolute constant
-`A > 0` such that for every primitive nonprincipal quadratic Dirichlet character `χ` of conductor
-`N`, every real zero `β > 0` of `L(s, χ)` and every `X ≥ e`, the primes with `χ(p) = -1` satisfy
-`log X - A (log N + (1 - β) (log X) ^ 2) ≤ ∑_{p ≤ X, χ(p) = -1} log p / p`. -/
+/-- *A real zero leaves the Mertens weight to the inert primes.* There is an absolute constant
+$`A > 0` such that for every primitive nonprincipal quadratic Dirichlet character $`\chi` of
+conductor $`N`, every real zero $`\beta > 0` of $`L(s, \chi)` and every $`X \ge e`, the primes with
+$`\chi(p) = -1` satisfy
+$`\log X - A (\log N + (1 - \beta) (\log X)^2) \le \sum_{p \le X, \chi(p) = -1} \log p / p`. -/
 theorem exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero :
     ∃ A : ℝ, 0 < A ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → χ ≠ 1 →
       χ.IsQuadratic → ∀ β : ℝ, 0 < β → χ.LFunction β = 0 → ∀ X : ℝ, Real.exp 1 ≤ X →

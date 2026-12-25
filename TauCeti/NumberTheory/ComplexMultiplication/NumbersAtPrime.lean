@@ -14,75 +14,105 @@ public import TauCeti.NumberTheory.QuadraticOrder.ComplexEmbedding
 import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.Data.Nat.GCD
 import TauCeti.NumberTheory.LegendreSymbol.NegOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The numbers attached to a prime in `ℚ(√-d)`
+# The numbers attached to a prime in $`\mathbb{Q}(\sqrt{-}d)`
 
-Let `d` be a prime, `K = ℚ(√-d) ⊆ ℂ` with `√-d = i √d`, and `χ_K = (· / d)`, the Legendre symbol
-`legendreSym d`. When `d ≡ 3 (mod 4)`, as for the primes `d ≡ 7 (mod 8)` of the applications,
-quadratic reciprocity makes `χ_K` the splitting character of `K`: a prime `p` splits in `K` when
-`(p / d) = 1`, is inert when `(p / d) = -1`, and ramifies when `p = d`. The Taylor coefficients of
-the theta function of an elliptic curve with complex multiplication by the integers of `K`, and
-its formal group, are studied at `p` through the following numbers.
+Let $`d` be a prime, $`K = \mathbb{Q}(\sqrt{-}d) \subseteq \mathbb{C}` with
+$`\sqrt{-}d = i \sqrt{d}`, and $`\chi_K = (\cdot / d)`, the Legendre symbol
+$`\operatorname{legendreSym}(d)`. When $`d \equiv 3 (\operatorname{mod}(4))`, as for the primes
+$`d \equiv 7 (\operatorname{mod}(8))` of the applications, quadratic reciprocity makes $`\chi_K` the
+splitting character of $`K`: a prime $`p` splits in $`K` when $`(p / d) = 1`, is inert when
+$`(p / d) = -1`, and ramifies when $`p = d`. The Taylor coefficients of the theta function of an
+elliptic curve with complex multiplication by the integers of $`K`, and its formal group, are
+studied at $`p` through the following numbers.
 
-* `piPrime d p = π_p`: `√-d` if `p = d` and `p` otherwise, an element of the integers of `K`.
-* `piPrimeValuation d p = v(π_p)`: the weight `1 / 2` if `p = d` and `1` otherwise; for a prime
-  `p`, the valuation of `π_p` normalised by `v(p) = 1`.
-* `primeNorm d p = q_p`: `p²` if `(p / d) = -1` and `p` otherwise; for `d ≡ 3 (mod 4)` and a prime
-  `p`, the norm of a prime of `K` above `p`.
-* `rhoPrime d p = ρ_p = v(π_p) / (q_p - 1)`. For `d ≡ 3 (mod 4)` and a prime `p`, where `π_p` is
-  a uniformiser of `K` at `p` and `q_p` the residue cardinality, it is the valuation of the scale
-  `ϖ` used to rescale the Lubin–Tate parameter `T` for `π_p` to `T(ϖz)/ϖ`, where `T` is the part
-  of the formal parameter of the curve in degrees `1 mod (q_p - 1)`.
-* `gammaPrime d p = γ_p = 1 / (p - 1) - ρ_p`, the leading per-derivative term in the valuation
-  estimates at `p` for the factorial-weighted Taylor coefficients of theta functions, subject to
-  the deductions made there.
-* `partnerExponents d p = I_p°`: all `e ≥ 0` if `p = d`, the odd `e ≥ 0` if `(p / d) = -1`, and no
-  `e` otherwise; `positivePartnerExponents d p = I_p` is its subset of positive exponents.
+* $`\operatorname{piPrime}(d, p) = \pi_p`: $`\sqrt{-}d` if $`p = d` and $`p` otherwise, an element
+  of the integers of $`K`.
+* $`\operatorname{piPrimeValuation}(d, p) = v(\pi_p)`: the weight $`1 / 2` if $`p = d` and $`1`
+  otherwise; for a prime $`p`, the valuation of $`\pi_p` normalised by $`v(p) = 1`.
+* $`\operatorname{primeNorm}(d, p) = q_p`: $`p^2` if $`(p / d) = -1` and $`p` otherwise; for
+  $`d \equiv 3 (\operatorname{mod}(4))` and a prime $`p`, the norm of a prime of $`K` above $`p`.
+* $`\operatorname{rhoPrime}(d, p) = \rho_p = v(\pi_p) / (q_p - 1)`. For
+  $`d \equiv 3 (\operatorname{mod}(4))` and a prime $`p`, where $`\pi_p` is a uniformiser of $`K` at
+  $`p` and $`q_p` the residue cardinality, it is the valuation of the scale $`\varpi` used to
+  rescale the Lubin–Tate parameter $`T` for $`\pi_p` to $`T(\varpi z)/\varpi`, where $`T` is the
+  part of the formal parameter of the curve in degrees $`1 \bmod (q_p - 1)`.
+* $`\operatorname{gammaPrime}(d, p) = \gamma_p = 1 / (p - 1) - \rho_p`, the leading per-derivative
+  term in the valuation estimates at $`p` for the factorial-weighted Taylor coefficients of theta
+  functions, subject to the deductions made there.
+* $`\operatorname{partnerExponents}(d, p) = I_p^\circ`: all $`e \ge 0` if $`p = d`, the odd
+  $`e \ge 0` if $`(p / d) = -1`, and no $`e` otherwise;
+  $`\operatorname{positivePartnerExponents}(d, p) = I_p` is its subset of positive exponents.
 
-The valuation `v(π_p)` and the exponent sets, which the local prime sums of the Legendre symbol
-also use, are defined in `TauCeti.NumberTheory.ComplexMultiplication.PartnerExponents`.
+The valuation $`v(\pi_p)` and the exponent sets, which the local prime sums of the Legendre symbol
+also use, are defined in {module}`TauCeti.NumberTheory.ComplexMultiplication.PartnerExponents`.
 
-This file computes `ρ_p` and `γ_p` in the three cases and bounds them
-(`rhoPrime_of_ne_of_legendreSym_ne_neg_one`, `gammaPrime_of_legendreSym_eq_neg_one`,
-`gammaPrime_self`, `gammaPrime_le_one`, …); it expresses `γ_p` as the series
-`v(π_p) · ∑_{e ∈ I_p} p ^ (-e)` (`hasSum_gammaPrime`, `hasSum_div_pow_positivePartnerExponents`);
-it shows that `q_p` is a positive power of `p`, and that for a prime `p` it is greater than `1`
-and `q_p - 1` is prime to `p` (`exists_primeNorm_eq_pow`, `one_lt_primeNorm`,
-`coprime_primeNorm_sub_one`); and it proves that `π_p` lies in the order `complexOrder (-d)`,
-defined when `-d ≡ 0, 1 (mod 4)` and equal to the integers of `K` for `d ≡ 3 (mod 4)`, that `π_p`
-divides `p` in this order, that `π_p · conj π_p = q_p` when `(p / d) ≠ 1` for a prime `p`, and that
-`π_p` has absolute value `p ^ (-v(π_p)) < 1` under every ring homomorphism from `ℂ` to a normed
-division ring over `ℚ_p`, such as `ℂ_p`, so that a scale `ϖ` with `ϖ ^ (q_p - 1) = π_p` has
-absolute value `p ^ (-ρ_p)` (`piPrime_mem_complexOrder`, `piPrime_dvd_natCast_in_complexOrder`,
-`piPrime_mul_conj`, `norm_map_piPrime`, `norm_map_piPrime_lt_one`,
-`norm_map_piPrime_eq_rpow_neg_rhoPrime_pow`).
+This file computes $`\rho_p` and $`\gamma_p` in the three cases and bounds them
+({forward (full := TauCeti.ComplexMultiplication.rhoPrime_of_ne_of_legendreSym_ne_neg_one)}`rhoPrime_of_ne_of_legendreSym_ne_neg_one`,
+{forward (full := TauCeti.ComplexMultiplication.gammaPrime_of_legendreSym_eq_neg_one)}`gammaPrime_of_legendreSym_eq_neg_one`,
+{forward (full := TauCeti.ComplexMultiplication.gammaPrime_self)}`gammaPrime_self`,
+{forward (full := TauCeti.ComplexMultiplication.gammaPrime_le_one)}`gammaPrime_le_one`, …); it
+expresses $`\gamma_p` as the series $`v(\pi_p) \cdot \sum_{e \in I_p} p^{-e}`
+({forward (full := TauCeti.ComplexMultiplication.hasSum_gammaPrime)}`hasSum_gammaPrime`,
+{forward (full := TauCeti.ComplexMultiplication.hasSum_div_pow_positivePartnerExponents)}`hasSum_div_pow_positivePartnerExponents`);
+it shows that $`q_p` is a positive power of $`p`, and that for a prime $`p` it is greater than $`1`
+and $`q_p - 1` is prime to $`p`
+({forward (full := TauCeti.ComplexMultiplication.exists_primeNorm_eq_pow)}`exists_primeNorm_eq_pow`,
+{forward (full := TauCeti.ComplexMultiplication.one_lt_primeNorm)}`one_lt_primeNorm`,
+{forward (full := TauCeti.ComplexMultiplication.coprime_primeNorm_sub_one)}`coprime_primeNorm_sub_one`);
+and it proves that $`\pi_p` lies in the order $`\operatorname{complexOrder}(-d)`, defined when
+$`-d \equiv 0, 1 (\operatorname{mod}(4))` and equal to the integers of $`K` for
+$`d \equiv 3 (\operatorname{mod}(4))`, that $`\pi_p` divides $`p` in this order, that
+$`\pi_p \cdot \operatorname{conj}(\pi_p) = q_p` when $`(p / d) \ne 1` for a prime $`p`, and that
+$`\pi_p` has absolute value $`p^{-v(\pi_p)} < 1` under every ring homomorphism from $`\mathbb{C}` to
+a normed division ring over $`\mathbb{Q}_p`, such as $`\mathbb{C}_p`, so that a scale $`\varpi` with
+$`\varpi^{q_p - 1} = \pi_p` has absolute value $`p^{-\rho_p}`
+({forward (full := TauCeti.ComplexMultiplication.piPrime_mem_complexOrder)}`piPrime_mem_complexOrder`,
+{forward (full := TauCeti.ComplexMultiplication.piPrime_dvd_natCast_in_complexOrder)}`piPrime_dvd_natCast_in_complexOrder`,
+{forward (full := TauCeti.ComplexMultiplication.piPrime_mul_conj)}`piPrime_mul_conj`,
+{forward (full := TauCeti.ComplexMultiplication.norm_map_piPrime)}`norm_map_piPrime`,
+{forward (full := TauCeti.ComplexMultiplication.norm_map_piPrime_lt_one)}`norm_map_piPrime_lt_one`,
+{forward (full := TauCeti.ComplexMultiplication.norm_map_piPrime_eq_rpow_neg_rhoPrime_pow)}`norm_map_piPrime_eq_rpow_neg_rhoPrime_pow`).
 
-For `d ≡ 3 (mod 4)` and `K` presented as a number field generated by a square root of `-d`, the
-quadratic character of `K` is `(· / d)`
-(`Multiquadratic.fundamentalDiscriminantChar_discr_eq_legendreSym`): `d` is the only ramified
-prime (`Multiquadratic.ramifiedPrimes_eq_singleton_of_sq_eq_neg`), `p` splits exactly when
-`(p / d) = 1` and is inert exactly when `(p / d) = -1`
-(`Multiquadratic.ncard_primesOver_eq_finrank_iff_legendreSym_eq_one`). This file deduces that
-every prime of `K` above `p` has absolute norm `q_p` (`absNorm_eq_primeNorm`).
+For $`d \equiv 3 (\operatorname{mod}(4))` and $`K` presented as a number field generated by a square
+root of $`-d`, the quadratic character of $`K` is $`(\cdot / d)`
+({name (full := TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_legendreSym)}`Multiquadratic.fundamentalDiscriminantChar_discr_eq_legendreSym`):
+$`d` is the only ramified prime
+({name (full := TauCeti.Multiquadratic.ramifiedPrimes_eq_singleton_of_sq_eq_neg)}`Multiquadratic.ramifiedPrimes_eq_singleton_of_sq_eq_neg`),
+$`p` splits exactly when $`(p / d) = 1` and is inert exactly when $`(p / d) = -1`
+({name (full := TauCeti.Multiquadratic.ncard_primesOver_eq_finrank_iff_legendreSym_eq_one)}`Multiquadratic.ncard_primesOver_eq_finrank_iff_legendreSym_eq_one`).
+This file deduces that every prime of $`K` above $`p` has absolute norm $`q_p`
+({forward (full := TauCeti.ComplexMultiplication.absNorm_eq_primeNorm)}`absNorm_eq_primeNorm`).
 
 ## Main definitions
 
-* `TauCeti.ComplexMultiplication.piPrime`, `TauCeti.ComplexMultiplication.primeNorm`,
-  `TauCeti.ComplexMultiplication.rhoPrime`, `TauCeti.ComplexMultiplication.gammaPrime`.
+* {forward}`TauCeti.ComplexMultiplication.piPrime`,
+  {forward}`TauCeti.ComplexMultiplication.primeNorm`,
+  {forward}`TauCeti.ComplexMultiplication.rhoPrime`,
+  {forward}`TauCeti.ComplexMultiplication.gammaPrime`.
 
 ## References
 
-* J. Lubin, J. Tate, *Formal complex multiplication in local fields*, Ann. of Math. 81 (1965).
-* The definitions and results follow the formal proof in the folder `grh` of
+* J. Lubin, J. Tate, _Formal complex multiplication in local fields_, Ann. of Math. 81 (1965).
+* The definitions and results follow the formal proof in the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-  `src/Lib/CM/FormalGroup/PrimeNotation.lean`: the definitions `New.piPrime`,
-  `New.varpiValuation` and `New.gammaPrime`, and the results `New.hasSum_gammaPrime`,
-  `New.hasSum_div_pow_positivePartnerExponents`, `New.norm_piPrime` and
-  `New.piPrimeInt_dvd_natCast`, which this file adapts as `hasSum_gammaPrime`,
-  `hasSum_div_pow_positivePartnerExponents`, `norm_map_piPrime` and
-  `piPrime_dvd_natCast_in_complexOrder`; `q_p` is `New.primeNorm` of
-  `src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean`.
+  [src/Lib/CM/FormalGroup/PrimeNotation.lean][PrimeNotation]: the definitions New.piPrime,
+  New.varpiValuation and New.gammaPrime, and the results the source's sum formula for $`\gamma_p`,
+  the source's sum formula over the positive partner exponents, the source's norm lemma for $`\pi_p`
+  and the source's divisibility lemma for the integer $`\pi_p`, which this file adapts as
+  {forward (full := TauCeti.ComplexMultiplication.hasSum_gammaPrime)}`hasSum_gammaPrime`,
+  {forward (full := TauCeti.ComplexMultiplication.hasSum_div_pow_positivePartnerExponents)}`hasSum_div_pow_positivePartnerExponents`,
+  {forward (full := TauCeti.ComplexMultiplication.norm_map_piPrime)}`norm_map_piPrime` and
+  {forward (full := TauCeti.ComplexMultiplication.piPrime_dvd_natCast_in_complexOrder)}`piPrime_dvd_natCast_in_complexOrder`;
+  $`q_p` is New.primeNorm of
+  [src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean][ImaginaryQuadraticField].
+
+[PrimeNotation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/PrimeNotation.lean
+[ImaginaryQuadraticField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean
 -/
 
 public section
@@ -94,8 +124,8 @@ namespace TauCeti.ComplexMultiplication
 
 variable (d p : ℕ)
 
-/-- `π_p`: the square root `√-d = √d · i` of `-d`, `QuadraticAlgebra.sqrtRadicand (-d)`, if
-`p = d`, and `p` otherwise. -/
+/-- $`\pi_p`: the square root $`\sqrt{-}d = \sqrt{d} \cdot i` of $`-d`,
+{lean}`QuadraticAlgebra.sqrtRadicand (-d)`, if $`p = d`, and {lean}`p` otherwise. -/
 noncomputable def piPrime : ℂ := if p = d then QuadraticAlgebra.sqrtRadicand (-(d : ℚ)) else p
 
 section Basic
@@ -106,19 +136,19 @@ theorem piPrime_def :
     piPrime d p = if p = d then QuadraticAlgebra.sqrtRadicand (-(d : ℚ)) else (p : ℂ) := by
   rw [piPrime]
 
-/-- In the ramified case `π_d = √-d`; `QuadraticAlgebra.sqrtRadicand_of_nonpos` gives the explicit
-formula `√d · i`. -/
+/-- In the ramified case $`\pi_d = \sqrt{-}d`; {name}`QuadraticAlgebra.sqrtRadicand_of_nonpos` gives
+the explicit formula $`\sqrt{d} \cdot i`. -/
 theorem piPrime_self : piPrime d d = QuadraticAlgebra.sqrtRadicand (-(d : ℚ)) := by
   simp [piPrime]
 
 theorem piPrime_of_ne (h : p ≠ d) : piPrime d p = p := by
   simp [piPrime, h]
 
-/-- The square of `√-d` is `-d`. -/
+/-- The square of $`\sqrt{-}d` is $`-d`. -/
 @[simp] theorem piPrime_self_sq : piPrime d d ^ 2 = -d := by
   rw [piPrime_self, sq, QuadraticAlgebra.sqrtRadicand_mul_self, Rat.cast_neg, Rat.cast_natCast]
 
-/-- `π_p ≠ 0` for `p ≠ 0`. -/
+/-- $`\pi_p \ne 0` for $`p \ne 0`. -/
 theorem piPrime_ne_zero (hp : p ≠ 0) : piPrime d p ≠ 0 := by
   by_cases h : p = d
   · subst h
@@ -127,8 +157,9 @@ theorem piPrime_ne_zero (hp : p ≠ 0) : piPrime d p ≠ 0 := by
   · rw [piPrime_of_ne h]
     exact_mod_cast hp
 
-/-- `π_p` lies in the order `ℤ[(-d + √-d) / 2] ⊆ ℂ`, which is the ring of integers of `ℚ(√-d)`
-when `d` is a prime with `d ≡ 3 (mod 4)`. -/
+/-- $`\pi_p` lies in the order $`\mathbb{Z}[(-d + \sqrt{-}d) / 2] \subseteq \mathbb{C}`, which is
+the ring of integers of $`\mathbb{Q}(\sqrt{-}d)` when {lean}`d` is a prime with
+$`d \equiv 3 (\operatorname{mod}(4))`. -/
 theorem piPrime_mem_complexOrder (hD : -(d : ℤ) % 4 = 0 ∨ -(d : ℤ) % 4 = 1) :
     piPrime d p ∈ QuadraticOrder.complexOrder (-d) (neg_nonpos.mpr (Int.natCast_nonneg d)) hD := by
   by_cases h : p = d
@@ -143,8 +174,8 @@ theorem piPrime_mem_complexOrder (hD : -(d : ℤ) % 4 = 0 ∨ -(d : ℤ) % 4 = 1
   · rw [piPrime_of_ne h]
     exact Subalgebra.natCast_mem _ p
 
-/-- `π_p` divides `p` in the order `complexOrder (-d)`: `p = π_p · (-π_p)` if `p = d`, and
-`π_p = p` otherwise. -/
+/-- $`\pi_p` divides {lean}`p` in the order $`\operatorname{complexOrder}(-d)`:
+$`p = \pi_p \cdot (-\pi_p)` if $`p = d`, and $`\pi_p = p` otherwise. -/
 theorem piPrime_dvd_natCast_in_complexOrder (hD : -(d : ℤ) % 4 = 0 ∨ -(d : ℤ) % 4 = 1) :
     (⟨piPrime d p, piPrime_mem_complexOrder hD⟩ :
         QuadraticOrder.complexOrder (-d) (neg_nonpos.mpr (Int.natCast_nonneg d)) hD) ∣
@@ -157,8 +188,8 @@ theorem piPrime_dvd_natCast_in_complexOrder (hD : -(d : ℤ) % 4 = 0 ∨ -(d : �
   · refine ⟨1, Subtype.ext ?_⟩
     rw [SubringClass.coe_natCast, mul_one, Subtype.coe_mk, piPrime_of_ne h]
 
-/-- Under every ring homomorphism from `ℂ` to a normed division ring over `ℚ_p`, such as `ℂ_p`,
-`π_p` has absolute value `p ^ (-v(π_p))`. -/
+/-- Under every ring homomorphism from $`\mathbb{C}` to a normed division ring over $`\mathbb{Q}_p`,
+such as $`\mathbb{C}_p`, $`\pi_p` has absolute value $`p^{-v(\pi_p)}`. -/
 theorem norm_map_piPrime [Fact p.Prime] {K : Type*} [NormedDivisionRing K]
     [NormedAlgebra ℚ_[p] K] (ι : ℂ →+* K) :
     ‖ι (piPrime d p)‖ = (p : ℝ) ^ (-piPrimeValuation d p) := by
@@ -171,8 +202,8 @@ theorem norm_map_piPrime [Fact p.Prime] {K : Type*} [NormedDivisionRing K]
       ← Real.sqrt_inv, ← hsq, Real.sqrt_sq (norm_nonneg _)]
   · rw [piPrime_of_ne h, piPrimeValuation_of_ne h, map_natCast, norm_natCast_p, Real.rpow_neg_one]
 
-/-- Under every ring homomorphism from `ℂ` to a normed division ring over `ℚ_p`, `π_p` has
-absolute value less than `1`. -/
+/-- Under every ring homomorphism from $`\mathbb{C}` to a normed division ring over $`\mathbb{Q}_p`,
+$`\pi_p` has absolute value less than $`1`. -/
 theorem norm_map_piPrime_lt_one [Fact p.Prime] {K : Type*} [NormedDivisionRing K]
     [NormedAlgebra ℚ_[p] K] (ι : ℂ →+* K) : ‖ι (piPrime d p)‖ < 1 := by
   rw [norm_map_piPrime]
@@ -183,14 +214,15 @@ end Basic
 
 variable [Fact d.Prime]
 
-/-- `q_p`: `p²` if `(p / d) = -1` and `p` otherwise. For `d ≡ 3 (mod 4)` and a prime `p`, it is the
-norm of a prime of `ℚ(√-d)` above `p` (`absNorm_eq_primeNorm`). -/
+/-- $`q_p`: $`p^2` if $`(p / d) = -1` and {lean}`p` otherwise. For
+$`d \equiv 3 (\operatorname{mod}(4))` and a prime {lean}`p`, it is the norm of a prime of
+$`\mathbb{Q}(\sqrt{-}d)` above {lean}`p` ({forward}`absNorm_eq_primeNorm`). -/
 def primeNorm : ℕ := if legendreSym d p = -1 then p ^ 2 else p
 
-/-- `ρ_p = v(π_p) / (q_p - 1)`. -/
+/-- $`\rho_p = v(\pi_p) / (q_p - 1)`. -/
 noncomputable def rhoPrime : ℝ := piPrimeValuation d p / ((primeNorm d p : ℝ) - 1)
 
-/-- `γ_p = 1 / (p - 1) - ρ_p`. -/
+/-- $`\gamma_p = 1 / (p - 1) - \rho_p`. -/
 noncomputable def gammaPrime : ℝ := 1 / ((p : ℝ) - 1) - rhoPrime d p
 
 variable {d p}
@@ -213,31 +245,32 @@ theorem primeNorm_of_legendreSym_ne_neg_one (h : legendreSym d p ≠ -1) : prime
 @[simp] theorem primeNorm_self : primeNorm d d = d :=
   primeNorm_of_legendreSym_ne_neg_one fun h ↦ ne_of_legendreSym_eq_neg_one h rfl
 
-/-- `ρ_p = 1 / (p - 1)` when `p ≠ d` and `(p / d) ≠ -1`; for `d ≡ 3 (mod 4)` and a prime `p`,
-this is the case of `p` split in `ℚ(√-d)`. -/
+/-- $`\rho_p = 1 / (p - 1)` when $`p \ne d` and $`(p / d) \ne -1`; for
+$`d \equiv 3 (\operatorname{mod}(4))` and a prime {lean}`p`, this is the case of {lean}`p` split in
+$`\mathbb{Q}(\sqrt{-}d)`. -/
 theorem rhoPrime_of_ne_of_legendreSym_ne_neg_one (h₁ : p ≠ d) (h₂ : legendreSym d p ≠ -1) :
     rhoPrime d p = 1 / ((p : ℝ) - 1) := by
   rw [rhoPrime, piPrimeValuation_of_ne h₁, primeNorm_of_legendreSym_ne_neg_one h₂]
 
-/-- `ρ_p = 1 / (p² - 1)` when `(p / d) = -1`; for `d ≡ 3 (mod 4)` and a prime `p`, this is the
-case of `p` inert in `ℚ(√-d)`. -/
+/-- $`\rho_p = 1 / (p^2 - 1)` when $`(p / d) = -1`; for $`d \equiv 3 (\operatorname{mod}(4))` and a
+prime {lean}`p`, this is the case of {lean}`p` inert in $`\mathbb{Q}(\sqrt{-}d)`. -/
 theorem rhoPrime_of_legendreSym_eq_neg_one (h : legendreSym d p = -1) :
     rhoPrime d p = 1 / ((p : ℝ) ^ 2 - 1) := by
   rw [rhoPrime, piPrimeValuation_of_ne (ne_of_legendreSym_eq_neg_one h),
     primeNorm_of_legendreSym_eq_neg_one h, Nat.cast_pow]
 
-/-- `ρ_d = 1 / (2d - 2)` in the ramified case `p = d`. -/
+/-- $`\rho_d = 1 / (2d - 2)` in the ramified case $`p = d`. -/
 @[simp] theorem rhoPrime_self : rhoPrime d d = 1 / (2 * (d : ℝ) - 2) := by
   rw [rhoPrime, piPrimeValuation_self, primeNorm_self, div_div, mul_sub, mul_one]
 
-/-- `γ_p = 0` when `p ≠ d` and `(p / d) ≠ -1`; for `d ≡ 3 (mod 4)` and a prime `p`, this is the
-case of `p` split in `ℚ(√-d)`. -/
+/-- $`\gamma_p = 0` when $`p \ne d` and $`(p / d) \ne -1`; for $`d \equiv 3 (\operatorname{mod}(4))`
+and a prime {lean}`p`, this is the case of {lean}`p` split in $`\mathbb{Q}(\sqrt{-}d)`. -/
 theorem gammaPrime_of_ne_of_legendreSym_ne_neg_one (h₁ : p ≠ d) (h₂ : legendreSym d p ≠ -1) :
     gammaPrime d p = 0 := by
   rw [gammaPrime, rhoPrime_of_ne_of_legendreSym_ne_neg_one h₁ h₂, sub_self]
 
-/-- `γ_p = p / (p² - 1)` when `(p / d) = -1`; for `d ≡ 3 (mod 4)` and a prime `p`, this is the
-case of `p` inert in `ℚ(√-d)`. -/
+/-- $`\gamma_p = p / (p^2 - 1)` when $`(p / d) = -1`; for $`d \equiv 3 (\operatorname{mod}(4))` and
+a prime {lean}`p`, this is the case of {lean}`p` inert in $`\mathbb{Q}(\sqrt{-}d)`. -/
 theorem gammaPrime_of_legendreSym_eq_neg_one (h : legendreSym d p = -1) :
     gammaPrime d p = p / ((p : ℝ) ^ 2 - 1) := by
   have hp : (2 : ℝ) ≤ p := by exact_mod_cast two_le_of_legendreSym_eq_neg_one h
@@ -247,7 +280,7 @@ theorem gammaPrime_of_legendreSym_eq_neg_one (h : legendreSym d p = -1) :
   field_simp
   ring
 
-/-- `γ_d = 1 / (2d - 2)` in the ramified case `p = d`. -/
+/-- $`\gamma_d = 1 / (2d - 2)` in the ramified case $`p = d`. -/
 @[simp] theorem gammaPrime_self : gammaPrime d d = 1 / (2 * (d : ℝ) - 2) := by
   have hd : (2 : ℝ) ≤ d := by exact_mod_cast (Fact.out : d.Prime).two_le
   have h1 : (d : ℝ) - 1 ≠ 0 := by linarith
@@ -255,19 +288,19 @@ theorem gammaPrime_of_legendreSym_eq_neg_one (h : legendreSym d p = -1) :
   field_simp
   ring
 
-/-- `q_p` is a positive power of `p`. -/
+/-- $`q_p` is a positive power of {lean}`p`. -/
 theorem exists_primeNorm_eq_pow : ∃ k, 0 < k ∧ primeNorm d p = p ^ k := by
   by_cases h : legendreSym d p = -1
   · exact ⟨2, two_pos, primeNorm_of_legendreSym_eq_neg_one h⟩
   · exact ⟨1, one_pos, by rw [primeNorm_of_legendreSym_ne_neg_one h, pow_one]⟩
 
-/-- `0 ≤ ρ_p` for `p ≠ 0`. -/
+/-- $`0 \le \rho_p` for $`p \ne 0`. -/
 theorem rhoPrime_nonneg (hp : p ≠ 0) : 0 ≤ rhoPrime d p := by
   obtain ⟨k, -, hq⟩ := exists_primeNorm_eq_pow (d := d) (p := p)
   have : 1 ≤ primeNorm d p := hq ▸ Nat.one_le_pow _ _ (Nat.pos_of_ne_zero hp)
   exact div_nonneg piPrimeValuation_pos.le (by rw [sub_nonneg]; exact_mod_cast this)
 
-/-- `ρ_p ≤ 1 / (p - 1)`, with equality when `p ≠ d` and `(p / d) ≠ -1`. -/
+/-- $`\rho_p \le 1 / (p - 1)`, with equality when $`p \ne d` and $`(p / d) \ne -1`. -/
 theorem rhoPrime_le_one_div : rhoPrime d p ≤ 1 / ((p : ℝ) - 1) := by
   by_cases h₁ : p = d
   · subst h₁
@@ -280,15 +313,15 @@ theorem rhoPrime_le_one_div : rhoPrime d p ≤ 1 / ((p : ℝ) - 1) := by
     exact one_div_le_one_div_of_le (by linarith) (by nlinarith)
   · rw [rhoPrime_of_ne_of_legendreSym_ne_neg_one h₁ h₂]
 
-/-- `0 ≤ γ_p`. -/
+/-- $`0 \le \gamma_p`. -/
 theorem gammaPrime_nonneg : 0 ≤ gammaPrime d p :=
   sub_nonneg.mpr rhoPrime_le_one_div
 
-/-- `γ_p ≤ 1 / (p - 1)` for `p ≠ 0`. -/
+/-- $`\gamma_p \le 1 / (p - 1)` for $`p \ne 0`. -/
 theorem gammaPrime_le_one_div (hp : p ≠ 0) : gammaPrime d p ≤ 1 / ((p : ℝ) - 1) :=
   sub_le_self _ (rhoPrime_nonneg hp)
 
-/-- `γ_p ≤ 1`. -/
+/-- $`\gamma_p \le 1`. -/
 theorem gammaPrime_le_one : gammaPrime d p ≤ 1 := by
   rcases Nat.lt_or_ge p 2 with hp | hp
   · -- `p = 0` or `p = 1`: then `p ≠ d` and `(p / d) ≠ -1`, so `γ_p = 0`
@@ -302,26 +335,26 @@ theorem gammaPrime_le_one : gammaPrime d p ≤ 1 := by
     rw [div_le_one (by linarith)]
     linarith
 
-/-- `1 < q_p` for `1 < p`. -/
+/-- $`1 < q_p` for $`1 < p`. -/
 theorem one_lt_primeNorm (hp : 1 < p) : 1 < primeNorm d p := by
   obtain ⟨k, hk, hq⟩ := exists_primeNorm_eq_pow (d := d) (p := p)
   rw [hq]
   exact Nat.one_lt_pow hk.ne' hp
 
-/-- `p` is prime to `q_p - 1` for `p ≠ 0`. -/
+/-- {lean}`p` is prime to $`q_p - 1` for $`p \ne 0`. -/
 theorem coprime_primeNorm_sub_one (hp : p ≠ 0) : p.Coprime (primeNorm d p - 1) := by
   obtain ⟨k, hk, hq⟩ := exists_primeNorm_eq_pow (d := d) (p := p)
   simpa only [hq] using Nat.coprime_pow_sub_one hp hk.ne'
 
-/-- `v(π_p) = (q_p - 1) · ρ_p` for `1 < p`. -/
+/-- $`v(\pi_p) = (q_p - 1) \cdot \rho_p` for $`1 < p`. -/
 theorem piPrimeValuation_eq_mul_rhoPrime (hp : 1 < p) :
     piPrimeValuation d p = ((primeNorm d p : ℝ) - 1) * rhoPrime d p := by
   have : (1 : ℝ) < primeNorm d p := by exact_mod_cast one_lt_primeNorm hp
   rw [rhoPrime, mul_div_cancel₀ _ (by linarith)]
 
-/-- Under every ring homomorphism from `ℂ` to a normed division ring over `ℚ_p`, such as `ℂ_p`,
-`π_p` has absolute value `(p ^ (-ρ_p)) ^ (q_p - 1)`. So a scale whose `(q_p - 1)`-th power is `π_p`
-has absolute value `p ^ (-ρ_p)`. -/
+/-- Under every ring homomorphism from $`\mathbb{C}` to a normed division ring over $`\mathbb{Q}_p`,
+such as $`\mathbb{C}_p`, $`\pi_p` has absolute value $`(p^{-\rho_p})^{q_p - 1}`. So a scale whose
+$`(q_p - 1)`-th power is $`\pi_p` has absolute value $`p^{-\rho_p}`. -/
 theorem norm_map_piPrime_eq_rpow_neg_rhoPrime_pow [Fact p.Prime] {K : Type*}
     [NormedDivisionRing K] [NormedAlgebra ℚ_[p] K] (ι : ℂ →+* K) :
     ‖ι (piPrime d p)‖ = ((p : ℝ) ^ (-rhoPrime d p)) ^ (primeNorm d p - 1) := by
@@ -330,9 +363,10 @@ theorem norm_map_piPrime_eq_rpow_neg_rhoPrime_pow [Fact p.Prime] {K : Type*}
     Nat.cast_sub (one_lt_primeNorm hp).le, Nat.cast_one, neg_mul, mul_comm,
     ← piPrimeValuation_eq_mul_rhoPrime hp]
 
-/-- If `(p / d) ≠ 1` for a prime `p`, then `π_p · conj π_p = q_p`. For `d ≡ 3 (mod 4)`, the
-condition `(p / d) ≠ 1` says that `p` does not split in `ℚ(√-d)`
-(`Multiquadratic.ncard_primesOver_eq_finrank_iff_legendreSym_eq_one`). -/
+/-- If $`(p / d) \ne 1` for a prime {lean}`p`, then $`\pi_p \cdot \operatorname{conj}(\pi_p) = q_p`.
+For $`d \equiv 3 (\operatorname{mod}(4))`, the condition $`(p / d) \ne 1` says that {lean}`p` does
+not split in $`\mathbb{Q}(\sqrt{-}d)`
+({name}`Multiquadratic.ncard_primesOver_eq_finrank_iff_legendreSym_eq_one`). -/
 theorem piPrime_mul_conj (hp : p.Prime) (h : legendreSym d p ≠ 1) :
     piPrime d p * (starRingEnd ℂ) (piPrime d p) = primeNorm d p := by
   by_cases h₁ : p = d
@@ -347,7 +381,7 @@ theorem piPrime_mul_conj (hp : p.Prime) (h : legendreSym d p ≠ 1) :
     push_cast
     ring
 
-/-- `∑_{e ∈ I_p} c · p ^ (-e) = c · γ_p / v(π_p)` for every real `c`. -/
+/-- $`\sum_{e \in I_p} c \cdot p^{-e} = c \cdot \gamma_p / v(\pi_p)` for every real {lean}`c`. -/
 theorem hasSum_div_pow_positivePartnerExponents (c : ℝ) :
     HasSum (fun e : positivePartnerExponents d p ↦ c / (p : ℝ) ^ (e : ℕ))
       (c * gammaPrime d p / piPrimeValuation d p) := by
@@ -387,21 +421,22 @@ theorem hasSum_div_pow_positivePartnerExponents (c : ℝ) :
       positivePartnerExponents_of_ne_of_legendreSym_ne_neg_one h₁ h₂]
     exact hasSum_empty
 
-/-- `γ_p = v(π_p) · ∑_{e ∈ I_p} p ^ (-e)`. -/
+/-- $`\gamma_p = v(\pi_p) \cdot \sum_{e \in I_p} p^{-e}`. -/
 theorem hasSum_gammaPrime :
     HasSum (fun e : positivePartnerExponents d p ↦ piPrimeValuation d p / (p : ℝ) ^ (e : ℕ))
       (gammaPrime d p) := by
   convert hasSum_div_pow_positivePartnerExponents (d := d) (p := p) (piPrimeValuation d p) using 1
   rw [mul_div_cancel_left₀ _ piPrimeValuation_pos.ne']
 
-/-! ### The decomposition of `p` in `ℚ(√-d)` -/
+/-! ### The decomposition of $`p` in $`\mathbb{Q}(\sqrt{-}d)` -/
 
 section Splitting
 
 variable {K : Type*} [Field K] [NumberField K] {x : K}
 
-/-- For `d ≡ 3 (mod 4)` and `K = ℚ(√-d)`, generated by a square root `x` of `-d`, every prime of
-`K` above a prime `p` has absolute norm `q_p`. -/
+/-- For $`d \equiv 3 (\operatorname{mod}(4))` and $`K = \mathbb{Q}(\sqrt{-}d)`, generated by a
+square root {lean}`x` of $`-d`, every prime of {lean}`K` above a prime {lean}`p` has absolute norm
+$`q_p`. -/
 theorem absNorm_eq_primeNorm (hd : d % 4 = 3) (hx : x ^ 2 = algebraMap ℤ K (-(d : ℤ)))
     (hgen : Algebra.adjoin ℚ {x} = ⊤) [Fact p.Prime] (𝔭 : Ideal (𝓞 K)) [𝔭.IsPrime]
     [𝔭.LiesOver (Ideal.span {(p : ℤ)})] : Ideal.absNorm 𝔭 = primeNorm d p := by

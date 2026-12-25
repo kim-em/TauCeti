@@ -13,44 +13,50 @@ import Mathlib.NumberTheory.Height.NumberField
 import TauCeti.NumberTheory.DiophantineApproximation.Roth.Padic
 import TauCeti.NumberTheory.Padics.PadicNorm
 import TauCeti.NumberTheory.Padics.PadicNormProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rohrlich's lattice-point count
 
-Let `P` be a finite set of primes and, for `p ∈ P`, let `α_p, β_p ∈ ℤ_[p]`. For a positive
-integer `q` and `t ≥ 0`, Rohrlich's count `M(q, t)` (`TauCeti.rohrlichCount`) is the number of
-integer pairs `(u, v)` in the box `|u|, |v| ≤ t` such that, for every `p ∈ P`, the `p`-adic
-integer `u β_p - v α_p` is nonzero and divisible by `q`.
+Let $`P` be a finite set of primes and, for $`p \in P`, let $`\alpha_p, \beta_p \in \mathbb{Z}_p`.
+For a positive integer $`q` and $`t \ge 0`, Rohrlich's count $`M(q, t)`
+({forward}`TauCeti.rohrlichCount`) is the number of integer pairs $`(u, v)` in the box
+$`|u|, |v| \le t` such that, for every $`p \in P`, the $`p`-adic integer $`u \beta_p - v \alpha_p`
+is nonzero and divisible by $`q`.
 
-When the `α_p` and `β_p` are algebraic over `ℚ`, **Rohrlich's first bound**
-(`TauCeti.rohrlichCount_eq_zero`) says that for every `c < 1 / 2` the count `M(q, q ^ c)` vanishes
-for all sufficiently large `q` all of whose prime factors lie in `P`. These counts control the
-non-conjugation-stable ideals in the Galois averages of the central values `L(1, φρ)` of
-anticyclotomic twists of a Hecke character of an imaginary quadratic field, in Rohrlich's
-nonvanishing theorem for these central values.
+When the $`\alpha_p` and $`\beta_p` are algebraic over $`\mathbb{Q}`, *Rohrlich's first bound*
+({forward}`TauCeti.rohrlichCount_eq_zero`) says that for every $`c < 1 / 2` the count $`M(q, q^c)`
+vanishes for all sufficiently large $`q` all of whose prime factors lie in $`P`. These counts
+control the non-conjugation-stable ideals in the Galois averages of the central values
+$`L(1, \varphi\rho)` of anticyclotomic twists of a Hecke character of an imaginary quadratic field,
+in Rohrlich's nonvanishing theorem for these central values.
 
-The proof follows Rohrlich. A counted pair is `m (a, b)` for a rational number `a / b` in lowest
-terms (or the direction `(1, 0)`), and its `p`-adic distance to the line through `(α_p, β_p)`
-controls the approximation of the algebraic number `α_p / β_p` by `a / b`. Divisibility by `q`
-at every prime of `P` makes the product of these approximations at most `q⁻¹ |m|`, and the box
-bounds `|m|` and the height of `a / b` by `q ^ c`. Since `1 / c > 2`, Ridout's theorem
-(`Rat.finite_setOfPred_prod_padic_onePointApprox_le`) leaves only finitely many directions `a / b`,
-and along a fixed direction the divisibility by `q` forces `q ^ (1 - c)` to be bounded.
+The proof follows Rohrlich. A counted pair is $`m(a, b)` for a rational number $`a / b` in lowest
+terms (or the direction $`(1, 0)`), and its $`p`-adic distance to the line through
+$`(\alpha_p, \beta_p)` controls the approximation of the algebraic number $`\alpha_p / \beta_p` by
+$`a / b`. Divisibility by $`q` at every prime of $`P` makes the product of these approximations at
+most $`q^{-1} |m|`, and the box bounds $`|m|` and the height of $`a / b` by $`q^c`. Since
+$`1 / c > 2`, Ridout's theorem ({name}`Rat.finite_setOfPred_prod_padic_onePointApprox_le`) leaves
+only finitely many directions $`a / b`, and along a fixed direction the divisibility by $`q` forces
+$`q^{1 - c}` to be bounded.
 
 ## Main definitions and results
 
-* `TauCeti.rohrlichSet`, `TauCeti.rohrlichCount`: the pairs counted by `M(q, t)`, and their number.
-* `TauCeti.rohrlichCount_mono`, `TauCeti.rohrlichCount_le_of_dvd`: `M(q, t)` is monotone in `t`
-  and antitone for divisibility in `q`.
-* `TauCeti.rohrlichCount_unit_mul`: `M(q, t)` is unchanged when `(α_p, β_p)` is rescaled by a
-  unit of `ℤ_[p]`.
-* `TauCeti.rohrlichCount_eq_zero`: Rohrlich's first bound.
+* {forward}`TauCeti.rohrlichSet`, {forward}`TauCeti.rohrlichCount`: the pairs counted by $`M(q, t)`,
+  and their number.
+* {forward}`TauCeti.rohrlichCount_mono`, {forward}`TauCeti.rohrlichCount_le_of_dvd`: $`M(q, t)` is
+  monotone in $`t` and antitone for divisibility in $`q`.
+* {forward}`TauCeti.rohrlichCount_unit_mul`: $`M(q, t)` is unchanged when $`(\alpha_p, \beta_p)` is
+  rescaled by a unit of $`\mathbb{Z}_p`.
+* {forward}`TauCeti.rohrlichCount_eq_zero`: Rohrlich's first bound.
 
 ## References
 
-* D. E. Rohrlich, *On L-functions of elliptic curves and anticyclotomic towers*, Invent. Math. 75
+* D. E. Rohrlich, _On L-functions of elliptic curves and anticyclotomic towers_, Invent. Math. 75
   (1984), 383–408, §3, Proposition 1.
-* D. Ridout, *The p-adic generalisation of the Thue–Siegel–Roth theorem*,
+* D. Ridout, _The p-adic generalisation of the Thue–Siegel–Roth theorem_,
   Mathematika 5 (1958), 40–48.
 -/
 
@@ -61,16 +67,18 @@ open scoped OnePoint
 
 namespace TauCeti
 
-/-- The pairs counted by Rohrlich's `M(q, t)`: the integer pairs `(u, v)` with `|u|, |v| ≤ t`
-such that, for every `p ∈ P`, `u β_p - v α_p` is nonzero and divisible by `q` in `ℤ_[p]`. -/
+/-- The pairs counted by Rohrlich's $`M(q, t)`: the integer pairs $`(u, v)` with $`|u|, |v| \le t`
+such that, for every $`p \in P`, $`u \beta_p - v \alpha_p` is nonzero and divisible by {lean}`q` in
+$`\mathbb{Z}_p`. -/
 def rohrlichSet (P : Finset Nat.Primes) (α β : (p : Nat.Primes) → ℤ_[p]) (q : ℕ) (t : ℝ) :
     Set (ℤ × ℤ) :=
   {x | |(x.1 : ℝ)| ≤ t ∧ |(x.2 : ℝ)| ≤ t ∧ ∀ p ∈ P,
     (x.1 : ℤ_[p]) * β p - x.2 * α p ∈ Ideal.span {(q : ℤ_[p])} ∧
       (x.1 : ℤ_[p]) * β p - x.2 * α p ≠ 0}
 
-/-- **Rohrlich's count** `M(q, t)`: the number of integer pairs `(u, v)` with `|u|, |v| ≤ t` such
-that, for every `p ∈ P`, `u β_p - v α_p` is nonzero and divisible by `q` in `ℤ_[p]`. -/
+/-- *Rohrlich's count* $`M(q, t)`: the number of integer pairs $`(u, v)` with $`|u|, |v| \le t` such
+that, for every $`p \in P`, $`u \beta_p - v \alpha_p` is nonzero and divisible by {lean}`q` in
+$`\mathbb{Z}_p`. -/
 noncomputable def rohrlichCount (P : Finset Nat.Primes) (α β : (p : Nat.Primes) → ℤ_[p])
     (q : ℕ) (t : ℝ) : ℕ :=
   (rohrlichSet P α β q t).ncard
@@ -101,23 +109,24 @@ theorem finite_rohrlichSet : (rohrlichSet P α β q t).Finite := by
 theorem rohrlichSet_mono {t' : ℝ} (h : t ≤ t') : rohrlichSet P α β q t ⊆ rohrlichSet P α β q t' :=
   fun _ ⟨hu, hv, hx⟩ ↦ ⟨hu.trans h, hv.trans h, hx⟩
 
-/-- `M(q, t)` is monotone in `t`. -/
+/-- $`M(q, t)` is monotone in {lean}`t`. -/
 theorem rohrlichCount_mono {t' : ℝ} (h : t ≤ t') :
     rohrlichCount P α β q t ≤ rohrlichCount P α β q t' :=
   Set.ncard_le_ncard (rohrlichSet_mono h) finite_rohrlichSet
 
-/-- Replacing `q` by a multiple shrinks the counted set. -/
+/-- Replacing {lean}`q` by a multiple shrinks the counted set. -/
 theorem rohrlichSet_subset_of_dvd {q' : ℕ} (h : q ∣ q') :
     rohrlichSet P α β q' t ⊆ rohrlichSet P α β q t := by
   refine fun _ ⟨hu, hv, hx⟩ ↦ ⟨hu, hv, fun p hp ↦ ⟨?_, (hx p hp).2⟩⟩
   exact Ideal.span_singleton_le_span_singleton.mpr (map_dvd (Nat.castRingHom _) h) (hx p hp).1
 
-/-- `M(q, t)` decreases when `q` is replaced by a multiple. -/
+/-- $`M(q, t)` decreases when {lean}`q` is replaced by a multiple. -/
 theorem rohrlichCount_le_of_dvd {q' : ℕ} (h : q ∣ q') :
     rohrlichCount P α β q' t ≤ rohrlichCount P α β q t :=
   Set.ncard_le_ncard (rohrlichSet_subset_of_dvd h) finite_rohrlichSet
 
-/-- Rescaling every `(α_p, β_p)` by a unit `γ_p` of `ℤ_[p]` does not change the counted pairs. -/
+/-- Rescaling every $`(\alpha_p, \beta_p)` by a unit $`\gamma_p` of $`\mathbb{Z}_p` does not change
+the counted pairs. -/
 theorem rohrlichSet_unit_mul (γ : (p : Nat.Primes) → ℤ_[p]ˣ) :
     rohrlichSet P (fun p ↦ γ p * α p) (fun p ↦ γ p * β p) q t = rohrlichSet P α β q t := by
   ext x
@@ -126,7 +135,8 @@ theorem rohrlichSet_unit_mul (γ : (p : Nat.Primes) → ℤ_[p]ˣ) :
   simp only [mem_rohrlichSet, h, Ideal.unit_mul_mem_iff_mem _ (γ _).isUnit, ne_eq,
     Units.mul_right_eq_zero]
 
-/-- `M(q, t)` is unchanged when every `(α_p, β_p)` is rescaled by a unit of `ℤ_[p]`. -/
+/-- $`M(q, t)` is unchanged when every $`(\alpha_p, \beta_p)` is rescaled by a unit of
+$`\mathbb{Z}_p`. -/
 theorem rohrlichCount_unit_mul (γ : (p : Nat.Primes) → ℤ_[p]ˣ) :
     rohrlichCount P (fun p ↦ γ p * α p) (fun p ↦ γ p * β p) q t = rohrlichCount P α β q t := by
   rw [rohrlichCount, rohrlichSet_unit_mul, rohrlichCount]
@@ -136,19 +146,19 @@ theorem rohrlichCount_unit_mul (γ : (p : Nat.Primes) → ℤ_[p]ˣ) :
 section Proof
 
 open scoped Classical in
-/-- The target of the approximation at `p`: the slope `α / β` of the line through `(α, β)`, or
-infinity if `β = 0`. -/
+/-- The target of the approximation at {lean}`p`: the slope $`\alpha / \beta` of the line through
+$`(\alpha, \beta)`, or infinity if $`\beta = 0`. -/
 private noncomputable def target {p : ℕ} [Fact p.Prime] (a b : ℚ_[p]) : OnePoint ℚ_[p] :=
   if b = 0 then ∞ else ↑(a / b)
 
 open scoped Classical in
-/-- The constant comparing the approximation of `target a b` to the distance to the line. -/
+/-- The constant comparing the approximation of {lean}`target a b` to the distance to the line. -/
 private noncomputable def approxConst {p : ℕ} [Fact p.Prime] (a b : ℚ_[p]) : ℝ :=
   if b = 0 then ‖a‖⁻¹ else max 1 ‖a / b‖ / ‖b‖
 
-/-- The local approximation of `target a b` by a rational number `x` is bounded by a constant
-times the norm of `x.num * b - x.den * a`, the `p`-adic distance from `(x.num, x.den)` to the line
-through `(a, b)`. -/
+/-- The local approximation of {lean}`target a b` by a rational number {lean}`x` is bounded by a
+constant times the norm of {lean}`x.num * b - x.den * a`, the {lean}`p`-adic distance from
+{lean}`(x.num, x.den)` to the line through $`(a, b)`. -/
 private theorem onePointApprox_target_le {p : ℕ} [Fact p.Prime] {a b : ℚ_[p]}
     (hab : a ≠ 0 ∨ b ≠ 0) (x : ℚ) :
     (NormedField.toAbsoluteValue ℚ_[p]).onePointApprox (x : ℚ_[p]) (target a b) ≤
@@ -176,9 +186,9 @@ private theorem onePointApprox_target_le {p : ℕ} [Fact p.Prime] {a b : ℚ_[p]
 
 variable {c : ℝ}
 
-/-- Along a fixed direction: if a pair counted by `M(q, q ^ c)`, for `q` supported on a nonempty
-`P`, satisfies `u β_p - v α_p = m y_p` at every `p ∈ P` with `|m| ≤ q ^ c`, then
-`q ^ (1 - c) ≤ (∏_{p ∈ P} ‖y_p‖)⁻¹`. -/
+/-- Along a fixed direction: if a pair counted by $`M(q, q^c)`, for {lean}`q` supported on a
+nonempty {lean}`P`, satisfies $`u \beta_p - v \alpha_p = m y_p` at every $`p \in P` with
+$`|m| \le q^c`, then $`q^{1 - c} \le (\prod_{p \in P} \|y_p\|)^{-1}`. -/
 private theorem rpow_one_sub_le_inv_prod_norm (hq : q ≠ 0)
     (hqP : ∀ r : ℕ, r.Prime → r ∣ q → ∃ p ∈ P, (p : ℕ) = r) (hP : P.Nonempty) {u v : ℤ}
     (huv : (u, v) ∈ rohrlichSet P α β q ((q : ℝ) ^ c)) (m : ℤ) (y : (p : Nat.Primes) → ℤ_[p])
@@ -217,8 +227,9 @@ private theorem exists_slope_factor {u v : ℤ} (hv : v ≠ 0) :
     push_cast
     ring
 
-/-- The slope `u / v` of a pair counted by `M(q, q ^ c)` with `v ≠ 0`, for `q` supported on `P`,
-is one of the exceptions of Ridout's theorem for the targets `α_p / β_p` and the exponent `1 / c`.
+/-- The slope $`u / v` of a pair counted by $`M(q, q^c)` with $`v \ne 0`, for {lean}`q` supported on
+{lean}`P`, is one of the exceptions of Ridout's theorem for the targets $`\alpha_p / \beta_p` and
+the exponent $`1 / c`.
 -/
 private theorem prod_onePointApprox_le_of_mem_rohrlichSet (hne : ∀ p ∈ P, α p ≠ 0 ∨ β p ≠ 0)
     (hq : q ≠ 0) (hqP : ∀ r : ℕ, r.Prime → r ∣ q → ∃ p ∈ P, (p : ℕ) = r) (hc₀ : 0 < c)
@@ -274,8 +285,8 @@ private theorem prod_onePointApprox_le_of_mem_rohrlichSet (hne : ∀ p ∈ P, α
         rw [Real.rpow_neg (by positivity), ← one_div]
         exact (div_le_div_iff₀ hq0 (by positivity)).mpr (by simpa using hmq)
 
-/-- Rohrlich's first bound for `0 < c < 1 / 2` when no `(α_p, β_p)` vanishes: the counted set is
-empty for all large `q` supported on `P`. -/
+/-- Rohrlich's first bound for $`0 < c < 1 / 2` when no $`(\alpha_p, \beta_p)` vanishes: the counted
+set is empty for all large $`q` supported on {lean}`P`. -/
 private theorem rohrlichSet_eq_empty (hα : ∀ p ∈ P, IsAlgebraic ℚ (α p : ℚ_[p]))
     (hβ : ∀ p ∈ P, IsAlgebraic ℚ (β p : ℚ_[p])) (hne : ∀ p ∈ P, α p ≠ 0 ∨ β p ≠ 0)
     (hc₀ : 0 < c) (hc : c < 1 / 2) :
@@ -322,10 +333,10 @@ private theorem rohrlichSet_eq_empty (hα : ∀ p ∈ P, IsAlgebraic ℚ (α p :
 
 end Proof
 
-/-- **Rohrlich's first bound** (Rohrlich 1984, §3, Proposition 1). Let `P` be a finite set of
-primes and, for `p ∈ P`, let `α_p, β_p ∈ ℤ_[p]` be algebraic over `ℚ`. For every `c < 1 / 2`,
-Rohrlich's count `M(q, q ^ c)` vanishes for all sufficiently large `q` all of whose prime factors
-lie in `P`. -/
+/-- *Rohrlich's first bound* (Rohrlich 1984, §3, Proposition 1). Let {lean}`P` be a finite set of
+primes and, for $`p \in P`, let $`\alpha_p, \beta_p \in \mathbb{Z}_p` be algebraic over
+$`\mathbb{Q}`. For every $`c < 1 / 2`, Rohrlich's count $`M(q, q^c)` vanishes for all sufficiently
+large $`q` all of whose prime factors lie in {lean}`P`. -/
 theorem rohrlichCount_eq_zero (P : Finset Nat.Primes) (α β : (p : Nat.Primes) → ℤ_[p])
     (hα : ∀ p ∈ P, IsAlgebraic ℚ (α p : ℚ_[p])) (hβ : ∀ p ∈ P, IsAlgebraic ℚ (β p : ℚ_[p]))
     {c : ℝ} (hc : c < 1 / 2) :

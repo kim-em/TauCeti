@@ -11,17 +11,19 @@ import TauCeti.Analysis.Analytic.IsolatedZeros
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Local
 
+set_option doc.verso true
+
 /-!
 # Horizontal logarithmic-derivative bounds for Dirichlet L-functions
 
-Separation from the absolute ordinates of the nontrivial zeros bounds `L′/L` on both horizontal
-edges of a Perron contour in the strip `-1 ≤ Re s ≤ 2`. A separation of order `1 / log(q(|t|+2))`
-gives a bound of order `log²(q(|t|+2))`. No conjugation symmetry for the zeros of the given
-character is needed.
+Separation from the absolute ordinates of the nontrivial zeros bounds $`L'/L` on both horizontal
+edges of a Perron contour in the strip $`-1 \le \operatorname{Re} s \le 2`. A separation of order
+$`1 / \log(q(|t|+2))` gives a bound of order $`\log^2(q(|t|+2))`. No conjugation symmetry for the
+zeros of the given character is needed.
 
-The counting and expansion inputs are `TauCeti.exists_finsum_analyticOrderAt_LFunction_le`
-and `TauCeti.LFunction_local_logDeriv`. For the use of such estimates on contours, see
-Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 11.4 and the proof of Theorem 5.1.
+The counting and expansion inputs are {name}`TauCeti.exists_finsum_analyticOrderAt_LFunction_le`
+and {name}`TauCeti.LFunction_local_logDeriv`. For the use of such estimates on contours, see
+Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 11.4 and the proof of Theorem 5.1.
 -/
 
 public section
@@ -51,10 +53,11 @@ private theorem le_norm_sub_of_ordinate_separation {q : ℕ} [NeZero q]
       simpa using congrArg Complex.im hn
   exact hδt.trans (by simpa [him] using hdist)
 
-/-- For primitive nonprincipal `χ` modulo `q`, on `-1 ≤ Re s ≤ 2` suppose `|Im s| ≥ δ > 0`
-and the absolute ordinate of every nontrivial zero differs from `|Im s|` by at least `δ`.
-Then `L(s,χ)` is nonzero and `‖L′/L(s,χ)‖ ≤ C (1 + δ⁻¹) log(q (|Im s| + 2))` for an absolute
-constant `C`. -/
+/-- For primitive nonprincipal $`\chi` modulo $`q`, on $`-1 \le \operatorname{Re} s \le 2` suppose
+$`|\operatorname{Im} s| \ge \delta > 0` and the absolute ordinate of every nontrivial zero differs
+from $`|\operatorname{Im} s|` by at least $`\delta`. Then $`L(s,\chi)` is nonzero and
+$`\|L'/L(s,\chi)\| \le C (1 + \delta^{-1}) \log(q (|\operatorname{Im} s| + 2))` for an absolute
+constant $`C`. -/
 theorem exists_norm_logDeriv_LFunction_le_of_ordinate_separation :
     ∃ C : ℝ, 0 < C ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q),
       χ.IsPrimitive → χ ≠ 1 → ∀ {s : ℂ} {δ : ℝ},

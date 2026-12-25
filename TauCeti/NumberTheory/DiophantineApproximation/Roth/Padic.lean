@@ -10,34 +10,38 @@ public import TauCeti.Data.Nat.Prime.Basic
 public import TauCeti.NumberTheory.DiophantineApproximation.Roth.Rational
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.NumberField
 import TauCeti.NumberTheory.Padics.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ridout's theorem with `p`-adic algebraic targets
+# Ridout's theorem with $`p`-adic algebraic targets
 
-For finitely many primes `p` let `γ p` be a point of the projective line over `ℚ_[p]`: either
-infinity or a `p`-adic number algebraic over `ℚ`. **Ridout's theorem** (Ridout 1958) says that
-for `κ > 2` and any constant `C`, only finitely many rational numbers `x` satisfy
+For finitely many primes $`p` let $`\gamma p` be a point of the projective line over
+$`\mathbb{Q}_p`: either infinity or a $`p`-adic number algebraic over $`\mathbb{Q}`. *Ridout's
+theorem* (Ridout 1958) says that for $`\kappa > 2` and any constant $`C`, only finitely many
+rational numbers $`x` satisfy
 
-```text
+```
 ∏ p ∈ S, min 1 ‖x - γ p‖_p ≤ C · H(x) ^ (-κ),
 ```
 
-where the factor at a target at infinity is the reciprocal local height `(max 1 ‖x‖_p)⁻¹`
-(`Rat.finite_setOfPred_prod_padic_onePointApprox_le`).
+where the factor at a target at infinity is the reciprocal local height $`(\max 1 \|x\|_p)^{-1}`
+({forward}`Rat.finite_setOfPred_prod_padic_onePointApprox_le`).
 
-The targets live in different fields `ℚ_[p]`, while Roth's theorem over a number field
-(`Rat.finite_setOfPred_mul_prod_onePointApprox_le`) needs all targets in one number field. We
-take for this field the splitting field `F` of the product of the minimal polynomials of the
-finite targets. It embeds into the algebraic closure of each `ℚ_[p]`, and every target is the
-image of a root of that product in `F`. Pulling back the norm of the algebraic closure along the
-embedding gives an absolute value of `F` lying over the `p`-adic one, at which the local factors
-of a rational number are its `p`-adic ones.
+The targets live in different fields $`\mathbb{Q}_p`, while Roth's theorem over a number field
+({name}`Rat.finite_setOfPred_mul_prod_onePointApprox_le`) needs all targets in one number field. We
+take for this field the splitting field $`F` of the product of the minimal polynomials of the finite
+targets. It embeds into the algebraic closure of each $`\mathbb{Q}_p`, and every target is the image
+of a root of that product in $`F`. Pulling back the norm of the algebraic closure along the
+embedding gives an absolute value of $`F` lying over the $`p`-adic one, at which the local factors
+of a rational number are its $`p`-adic ones.
 
 ## References
 
-* D. Ridout, *The p-adic generalisation of the Thue–Siegel–Roth theorem*,
+* D. Ridout, _The p-adic generalisation of the Thue–Siegel–Roth theorem_,
   Mathematika 5 (1958), 40–48.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §6.2, (6.2.5).
 -/
 
@@ -48,10 +52,10 @@ open scoped OnePoint
 
 namespace Rat
 
-/-- Points of the projective lines over finitely many `ℚ_[p]`, each infinity or algebraic over
-`ℚ`, are the targets of one number field `F`: there are absolute values `w p` of `F` lying over
-the `p`-adic one and points `b p` of the projective line over `F` at which the local
-approximation factors of rational numbers are the `p`-adic ones. -/
+/-- Points of the projective lines over finitely many $`\mathbb{Q}_p`, each infinity or algebraic
+over $`\mathbb{Q}`, are the targets of one number field $`F`: there are absolute values $`w(p)` of
+$`F` lying over the $`p`-adic one and points $`b(p)` of the projective line over $`F` at which the
+local approximation factors of rational numbers are the $`p`-adic ones. -/
 private theorem exists_numberField_onePointApprox_eq (S : Finset Nat.Primes)
     (γ : (p : Nat.Primes) → OnePoint ℚ_[p])
     (hγ : ∀ p ∈ S, ∀ a : ℚ_[p], γ p = a → IsAlgebraic ℚ a) :
@@ -82,11 +86,11 @@ private theorem exists_numberField_onePointApprox_eq (S : Finset Nat.Primes)
       NormedField.toAbsoluteValue_apply]
     rw [AlgHom.coe_toRingHom, map_sub, hτ, hδ p hp, hz, ← map_sub, PadicAlgCl.norm_extends]
 
-/-- **Ridout's theorem with `p`-adic algebraic targets.** Let `S` be a finite set of primes and,
-for `p ∈ S`, let `γ p` be infinity or a `p`-adic number algebraic over `ℚ`. For `κ > 2` and any
-real `C`, only finitely many rational numbers `x` have product of local approximation factors
-`∏ p ∈ S, min 1 ‖x - γ p‖_p` (with `(max 1 ‖x‖_p)⁻¹` at a target at infinity) at most
-`C * H(x) ^ (-κ)`. -/
+/-- *Ridout's theorem with $`p`-adic algebraic targets.* Let {lean}`S` be a finite set of primes
+and, for $`p \in S`, let $`\gamma p` be infinity or a $`p`-adic number algebraic over $`\mathbb{Q}`.
+For $`\kappa > 2` and any real {name}`C`, only finitely many rational numbers $`x` have product of
+local approximation factors $`\prod_{p \in S} \min(1, \|x - \gamma(p)\|_p)` (with
+$`(\max 1 \|x\|_p)^{-1}` at a target at infinity) at most $`C \cdot H(x)^{-\kappa}`. -/
 theorem finite_setOfPred_prod_padic_onePointApprox_le (S : Finset Nat.Primes)
     (γ : (p : Nat.Primes) → OnePoint ℚ_[p])
     (hγ : ∀ p ∈ S, ∀ a : ℚ_[p], γ p = a → IsAlgebraic ℚ a) {κ : ℝ} (hκ : 2 < κ) (C : ℝ) :

@@ -13,46 +13,58 @@ import Mathlib.RingTheory.Norm.Transitivity
 import TauCeti.NumberTheory.Cyclotomic.DistributionRelation
 import TauCeti.NumberTheory.Cyclotomic.NormRelation
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character sum of the `p`-extended cyclotomic number
+# The character sum of the $`p`-extended cyclotomic number
 
-Let `F` be a field, `f ≥ 1`, `p` a prime, `M = F(μ_f) ⊆ N = F(μ_{fp})` with `Φ_{fp}` irreducible
-over `F` (for instance `F = ℚ`), `ζ ∈ N` a primitive `fp`-th root of unity and `η = ζ ^ p ∈ M`.
-Let `L ⊆ M` be a finite normal extension of `F` and `χ : Gal(L/F) →* Oˣ` a linear character.
-This file compares the two character sums of relative norms (`TauCeti.charSumNorm`)
+Let $`F` be a field, $`f \ge 1`, $`p` a prime, $`M = F(\mu_f) \subseteq N = F(\mu_{fp})` with
+$`\Phi_{fp}` irreducible over $`F` (for instance $`F = \mathbb{Q}`), $`\zeta \in N` a primitive
+$`fp`-th root of unity and $`\eta = \zeta^p \in M`. Let $`L \subseteq M` be a finite normal
+extension of $`F` and a monoid homomorphism $`\chi` from $`\operatorname{Gal}(L/F)` to $`O^\times`,
+that is, a linear character. This file compares the two character sums of relative norms
+({name}`TauCeti.charSumNorm`)
 
-* `S_χ(1 ⊗ N_{N/L}(1 - ζ))`, the character sum of the norm from the larger level `fp`, and
-* `ξ_{L,χ} = S_χ(1 ⊗ N_{M/L}(1 - η))`, the cyclotomic generator at level `f`.
+* $`S_{\chi}(1 \otimes N_{N/L}(1 - \zeta))`, the character sum of the norm from the larger level
+  $`fp`, and
+* $`\xi_{L,\chi} = S_{\chi}(1 \otimes N_{M/L}(1 - \eta))`, the cyclotomic generator at level $`f`.
 
-For `F = ℚ`, `f` the conductor of an even character `χ` and `L` the field it cuts out, the second
-is Rubin's generator of the `χ`-cyclotomic units `C_{L,χ} = O · ξ_{L,χ}`, and the first is the
-element of `O ⊗ Lˣ` that represents the twisted class `c_ℚ` of the Euler system of cyclotomic units
-under Rubin's restriction–Kummer identification. The comparison is the element form of Rubin's
-equation `c_ℚ = ξ_{L,χ} ^ (1 - χ⁻¹(p))`, with the convention `χ(p) = 0` when `p ∣ f`:
+For $`F = \mathbb{Q}`, $`f` the conductor of an even character $`\chi` and $`L` the field it cuts
+out, the second is Rubin's generator of the $`\chi`-cyclotomic units
+$`C_{L,\chi} = O \cdot \xi_{L,\chi}`, and the first is the element of $`O \otimes L^x` that
+represents the twisted class $`c_{\mathbb{Q}}` of the Euler system of cyclotomic units under Rubin's
+restriction–Kummer identification. The comparison is the element form of Rubin's equation
+$`c_{\mathbb{Q}} = \xi_{L,\chi}^{1 - \chi^{-1}(p)}`, with the convention $`\chi(p) = 0` when
+$`p \mid f`:
 
-* if `p ∣ f`, then `N_{N/M}(1 - ζ) = 1 - η`, so the two character sums agree;
-* if `p ∤ f`, then `N_{N/M}(1 - ζ) = (1 - η) / σ⁻¹(1 - η)` for the arithmetic Frobenius
-  `σ : η ↦ η ^ p` of `M/F`, and the Euler-factor identity `S_χ(u - φ⁻¹ u) = (1 - χ(φ)⁻¹) S_χ(u)`
-  for `φ = σ|_L` gives `S_χ(1 ⊗ N_{N/L}(1 - ζ)) = (1 - χ(φ)⁻¹) ξ_{L,χ}`.
+* if $`p \mid f`, then $`N_{N/M}(1 - \zeta) = 1 - \eta`, so the two character sums agree;
+* if $`p \nmid f`, then $`N_{N/M}(1 - \zeta) = (1 - \eta) / \sigma^{-1}(1 - \eta)` for the
+  arithmetic Frobenius $`\sigma : \eta \mapsto \eta^p` of $`M/F`, and the Euler-factor identity
+  $`S_{\chi}(u - \varphi^{-1} u) = (1 - \chi(\varphi)^{-1}) S_{\chi}(u)` for $`\varphi = \sigma|_L`
+  gives $`S_{\chi}(1 \otimes N_{N/L}(1 - \zeta)) = (1 - \chi(\varphi)^{-1}) \xi_{L,\chi}`.
 
-When `χ(φ) ≠ 1` and the order of `Gal(L/F)` is a unit of the domain `O`, the scalar `1 - χ(φ)⁻¹` is
-a unit, so the two elements generate the same `O`-submodule; when `χ(φ) = 1` the first one
-vanishes. This is the source of the hypothesis `χ(p) ≠ 1` in Kolyvagin's bound.
+When $`\chi(\varphi) \ne 1` and the order of $`\operatorname{Gal}(L/F)` is a unit of the domain
+$`O`, the scalar $`1 - \chi(\varphi)^{-1}` is a unit, so the two elements generate the same
+$`O`-submodule; when $`\chi(\varphi) = 1` the first one vanishes. This is the source of the
+hypothesis $`\chi(p) \ne 1` in Kolyvagin's bound.
 
 ## Main results
 
-* `TauCeti.charSumNorm_one_sub_of_dvd`: for `p ∣ f`, `S_χ(1 ⊗ N_{N/L}(1 - ζ)) = ξ_{L,χ}`.
-* `TauCeti.charSumNorm_one_sub_of_not_dvd`: for `p ∤ f`,
-  `S_χ(1 ⊗ N_{N/L}(1 - ζ)) = (1 - χ(σ|_L)⁻¹) ξ_{L,χ}`.
-* `TauCeti.charSumNorm_one_sub_eq_zero_of_not_dvd`: for `p ∤ f` and `χ(σ|_L) = 1`, the character
-  sum vanishes.
-* `TauCeti.span_charSumNorm_one_sub_of_not_dvd`: for `p ∤ f`, `χ(σ|_L) ≠ 1` and `|Gal(L/F)|`
-  invertible in the domain `O`, the two character sums span the same `O`-line.
+* {forward}`TauCeti.charSumNorm_one_sub_of_dvd`: for $`p \mid f`,
+  $`S_{\chi}(1 \otimes N_{N/L}(1 - \zeta)) = \xi_{L,\chi}`.
+* {forward}`TauCeti.charSumNorm_one_sub_of_not_dvd`: for $`p \nmid f`,
+  $`S_{\chi}(1 \otimes N_{N/L}(1 - \zeta)) = (1 - \chi(\sigma|_L)^{-1}) \xi_{L,\chi}`.
+* {forward}`TauCeti.charSumNorm_one_sub_eq_zero_of_not_dvd`: for $`p \nmid f` and
+  $`\chi(\sigma|_L) = 1`, the character sum vanishes.
+* {forward}`TauCeti.span_charSumNorm_one_sub_of_not_dvd`: for $`p \nmid f`, $`\chi(\sigma|_L) \ne 1`
+  and $`|\operatorname{Gal}(L/F)|` invertible in the domain $`O`, the two character sums span the
+  same $`O`-line.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147 (2000), Chapter III, §2.2,
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147 (2000), Chapter III, §2.2,
   display (4), and the proof of Theorem 2.3, equation (6).
 -/
 
@@ -68,10 +80,11 @@ variable {O F L M N : Type*} [CommRing O] [Field F] [Field L] [Field M] [Field N
   {f p : ℕ} [NeZero f] [IsCyclotomicExtension {f} F M] [IsCyclotomicExtension {f * p} F N]
   (χ : (L ≃ₐ[F] L) →* Oˣ) {ζ : N} {η : M} {z : Nˣ} {w : Mˣ}
 
-/-- **The character sum at level `fp` when `p ∣ f`.** For `M = F(μ_f) ⊆ N = F(μ_{fp})`, a
-primitive `fp`-th root of unity `ζ ∈ N` with `η = ζ ^ p ∈ M`, and units `z = 1 - ζ`, `w = 1 - η`:
-`S_χ(1 ⊗ N_{N/L}(z)) = S_χ(1 ⊗ N_{M/L}(w))`. This is the element form of `c_ℚ = ξ_{L,χ}` when
-the conductor `f` is divisible by `p`. -/
+/-- *The character sum at level $`fp` when $`p \mid f`.* For
+$`M = F(\mu_f) \subseteq N = F(\mu_{fp})`, a primitive $`fp`-th root of unity $`\zeta \in N` with
+$`\eta = \zeta^p \in M`, and units $`z = 1 - \zeta`, $`w = 1 - \eta`:
+$`S_{\chi}(1 \otimes N_{N/L}(z)) = S_{\chi}(1 \otimes N_{M/L}(w))`. This is the element form of
+$`c_{\mathbb{Q}} = \xi_{L,\chi}` when the conductor {lean}`f` is divisible by {lean}`p`. -/
 theorem charSumNorm_one_sub_of_dvd (hirr : Irreducible (cyclotomic (f * p) F))
     (hζ : IsPrimitiveRoot ζ (f * p)) (hη : algebraMap M N η = ζ ^ p) (hdvd : p ∣ f)
     (hz : (z : N) = 1 - ζ) (hw : (w : M) = 1 - η) :
@@ -86,11 +99,12 @@ section Frobenius
 
 variable [IsScalarTower F L M] [Normal F L] [Fact p.Prime]
 
-/-- **The character sum at level `fp` when `p ∤ f`.** For `M = F(μ_f) ⊆ N = F(μ_{fp})`, a
-primitive `fp`-th root of unity `ζ ∈ N` with `η = ζ ^ p ∈ M`, units `z = 1 - ζ`, `w = 1 - η`, and
-the arithmetic Frobenius `σ : η ↦ η ^ p` of `M/F`:
-`S_χ(1 ⊗ N_{N/L}(z)) = (1 - χ(σ|_L)⁻¹) S_χ(1 ⊗ N_{M/L}(w))`. This is the element form of
-Rubin's `c_ℚ = ξ_{L,χ} ^ (1 - χ⁻¹(p))`. -/
+/-- *The character sum at level $`fp` when $`p \nmid f`.* For
+$`M = F(\mu_f) \subseteq N = F(\mu_{fp})`, a primitive $`fp`-th root of unity $`\zeta \in N` with
+$`\eta = \zeta^p \in M`, units $`z = 1 - \zeta`, $`w = 1 - \eta`, and the arithmetic Frobenius
+$`\sigma : \eta \mapsto \eta^p` of $`M/F`:
+$`S_{\chi}(1 \otimes N_{N/L}(z)) = (1 - \chi(\sigma|_L)^{-1}) S_{\chi}(1 \otimes N_{M/L}(w))`. This
+is the element form of Rubin's $`c_{\mathbb{Q}} = \xi_{L,\chi}^{1 - \chi^{-1}(p)}`. -/
 theorem charSumNorm_one_sub_of_not_dvd (hirr : Irreducible (cyclotomic (f * p) F))
     (hζ : IsPrimitiveRoot ζ (f * p)) (hη : algebraMap M N η = ζ ^ p) (hdvd : ¬p ∣ f)
     {σ : M ≃ₐ[F] M} (hσ : σ η = η ^ p) (hz : (z : N) = 1 - ζ) (hw : (w : M) = 1 - η) :
@@ -105,8 +119,8 @@ theorem charSumNorm_one_sub_of_not_dvd (hirr : Irreducible (cyclotomic (f * p) F
   rw [charSumNorm_def, charSumNorm_def, h, ← charSum_sub_self_inv_apply]
   simp [u, ofMul_div, tmul_sub]
 
-/-- **The character sum at level `fp` vanishes when `χ(σ|_L) = 1`**, for `p ∤ f`: then
-`1 - χ(σ|_L)⁻¹ = 0`. -/
+/-- *The character sum at level $`fp` vanishes when $`\chi(\sigma|_L) = 1`*, for $`p \nmid f`: then
+$`1 - \chi(\sigma|_L)^{-1} = 0`. -/
 theorem charSumNorm_one_sub_eq_zero_of_not_dvd (hirr : Irreducible (cyclotomic (f * p) F))
     (hζ : IsPrimitiveRoot ζ (f * p)) (hη : algebraMap M N η = ζ ^ p) (hdvd : ¬p ∣ f)
     {σ : M ≃ₐ[F] M} (hσ : σ η = η ^ p) (hz : (z : N) = 1 - ζ) (hw : (w : M) = 1 - η)
@@ -114,10 +128,11 @@ theorem charSumNorm_one_sub_eq_zero_of_not_dvd (hirr : Irreducible (cyclotomic (
     charSumNorm χ z = 0 := by
   simp [charSumNorm_one_sub_of_not_dvd χ hirr hζ hη hdvd hσ hz hw, hχσ]
 
-/-- **The character sums at levels `fp` and `f` span the same line** when `p ∤ f`,
-`χ(σ|_L) ≠ 1` and the order of `Gal(L/F)` is a unit of the domain `O`: the scalar
-`1 - χ(σ|_L)⁻¹` is then a unit. This is the element form of Rubin's statement that `c_ℚ`
-generates `C_{L,χ} = O · ξ_{L,χ}` when `χ(p) ≠ 1`. -/
+/-- *The character sums at levels $`fp` and {lean}`f` span the same line* when $`p \nmid f`,
+$`\chi(\sigma|_L) \ne 1` and the order of $`\operatorname{Gal}(L/F)` is a unit of the domain
+{lean}`O`: the scalar $`1 - \chi(\sigma|_L)^{-1}` is then a unit. This is the element form of
+Rubin's statement that $`c_{\mathbb{Q}}` generates $`C_{L,\chi} = O \cdot \xi_{L,\chi}` when
+$`\chi(p) \ne 1`. -/
 theorem span_charSumNorm_one_sub_of_not_dvd [IsDomain O]
     (hirr : Irreducible (cyclotomic (f * p) F)) (hζ : IsPrimitiveRoot ζ (f * p))
     (hη : algebraMap M N η = ζ ^ p) (hdvd : ¬p ∣ f) {σ : M ≃ₐ[F] M} (hσ : σ η = η ^ p)

@@ -12,16 +12,18 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Bounds
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.DirichletEulerLog
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives in zero-free boxes
 
-For a nonprincipal Dirichlet character modulo `q`, a box free of zeros up to height `Q ≥ q`
-gives an `O(log Q)` bound for `L′/L` at half the height and a fixed distance from its left edge.
+For a nonprincipal Dirichlet character modulo $`q`, a box free of zeros up to height $`Q \ge q`
+gives an $`O(\log Q)` bound for $`L'/L` at half the height and a fixed distance from its left edge.
 The constant is uniform in the character and does not require primitivity. This is the bound
 needed to shift a truncated contour in smoothed prime sums.
 
 The zero-free disc argument uses the logarithmic-derivative form of Borel–Carathéodory, as in
-Montgomery and Vaughan, *Multiplicative Number Theory I*, Chapter 6.
+Montgomery and Vaughan, _Multiplicative Number Theory I_, Chapter 6.
 -/
 
 public section
@@ -102,9 +104,11 @@ private theorem norm_logDeriv_LFunction_le_in_left_half_box {q : ℕ} [NeZero q]
     (pow_le_pow_left₀ hδ.le hgap 2)
 
 /-- Uniform logarithmic-derivative bound in the interior of a zero-free box. If a nonprincipal
-Dirichlet `L`-function is zero-free on `Re z > σ`, `|Im z| ≤ Q`, with `σ ≥ 1/2` and
-`Q ≥ q`, then for `δ > 0` its logarithmic derivative on `Re s ≥ σ + δ`, `|Im s| ≤ Q/2` has norm
-at most `C * (1 + δ⁻²) * log Q`, where `C` is absolute. -/
+Dirichlet $`L`-function is zero-free on $`\operatorname{Re} z > \sigma`,
+$`|\operatorname{Im} z| \le Q`, with $`\sigma \ge 1/2` and $`Q \ge q`, then for $`\delta > 0` its
+logarithmic derivative on $`\operatorname{Re} s \ge \sigma + \delta`,
+$`|\operatorname{Im} s| \le Q/2` has norm at most $`C \cdot (1 + \delta^{-2}) \cdot \log Q`, where
+$`C` is absolute. -/
 theorem exists_norm_logDeriv_LFunction_le_of_zeroFree_box :
     ∃ C : ℝ, 0 < C ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ {Q σ δ : ℝ}, (q : ℝ) ≤ Q → 1 / 2 ≤ σ → 0 < δ →

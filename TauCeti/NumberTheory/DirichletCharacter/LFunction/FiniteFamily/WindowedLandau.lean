@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.FiniteFamily.Rie
 import TauCeti.Analysis.LaplaceTransform.Mellin
 import TauCeti.Analysis.MellinTransform.WindowedLandau
 
+set_option doc.verso true
+
 /-!
 # Windowed Landau for families of primitive Dirichlet characters
 
@@ -18,9 +20,9 @@ One-sided power bounds on arbitrarily distant scale windows exclude zeros of eve
 positive-weight member of a family. The bounds may hold pointwise or on weighted integrals
 of the positive part of the real Riesz remainder.
 
-The criteria are those of Levent Alpöge's `Deduction.lemmaL` and
-`Deduction.zeroFree_of_rpow_window` in the formalization of the Riemann hypothesis for
-Dirichlet L-functions (<https://github.com/leanprover-community/riemann-hypothesis>).
+The criteria are those of Levent Alpöge's the lemma Deduction.lemmaL and the source's zero-free
+criterion from an rpow window in the formalization of the Riemann hypothesis for Dirichlet
+L-functions ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -30,9 +32,9 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- **Windowed Landau for a positively weighted Dirichlet family.** If, for every `η > 0`,
+/-- *Windowed Landau for a positively weighted Dirichlet family.* If, for every $`\eta > 0`,
 there are arbitrarily far-out power windows on which the positive-part Mellin integral is
-at most `Y ^ η`, no positive-weight member has a zero to the right of `θ`. -/
+at most $`Y^{\eta}`, no positive-weight member has a zero to the right of {lean}`θ`. -/
 theorem zeroFreeRightOf_of_dirichletFamilyRiesz_meanWindows
     {w : PrimitiveDirichletCharacter →₀ ℝ} (hw : 0 ≤ w) {θ L : ℝ}
     (hθ : 0 ≤ θ) (hL : 1 < L)
@@ -95,9 +97,9 @@ theorem zeroFreeRightOf_of_dirichletFamilyRiesz_hasWindows
   zeroFreeRightOf_of_dirichletFamilyRiesz_meanWindows hw hθ hL
     (fun _ hη ↦ hwin.frequently_integral_mul_rpow_le_rpow hη)
 
-/-- To exclude zeros of a given primitive character to the right of `σ`, it suffices to
+/-- To exclude zeros of a given primitive character to the right of {lean}`σ`, it suffices to
 bound the remainder of a nonnegatively weighted family containing that character on
-power windows at every exponent above `σ`. The family and the ratio of the windows
+power windows at every exponent above {lean}`σ`. The family and the ratio of the windows
 may depend on the exponent. -/
 theorem zeroFreeRightOf_of_forall_dirichletFamilyRiesz_hasWindows
     {χ : PrimitiveDirichletCharacter} {σ : ℝ} (hσ : 0 ≤ σ)
@@ -110,8 +112,8 @@ theorem zeroFreeRightOf_of_forall_dirichletFamilyRiesz_hasWindows
   exact zeroFreeRightOf_of_dirichletFamilyRiesz_hasWindows (C := 1) hw (hσ.trans hθ.le) hL
     (by simpa only [one_mul] using h) χ hχ
 
-/-- If a positive-weight member has a zero to the right of `θ`, every sufficiently far-out
-power window contains a point at which the family's real remainder exceeds `C * y ^ θ`. -/
+/-- If a positive-weight member has a zero to the right of {lean}`θ`, every sufficiently far-out
+power window contains a point at which the family's real remainder exceeds $`C \cdot y^{\theta}`. -/
 theorem eventually_exists_lt_dirichletFamilyRiesz_on_window
     {w : PrimitiveDirichletCharacter →₀ ℝ} (hw : 0 ≤ w) {θ L : ℝ} (C : ℝ)
     (hθ : 0 ≤ θ) (hL : 1 < L) {χ : PrimitiveDirichletCharacter} (hχ : χ ∈ w.support)

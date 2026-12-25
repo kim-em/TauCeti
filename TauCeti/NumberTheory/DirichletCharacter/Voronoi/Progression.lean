@@ -9,19 +9,26 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.ModEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power-sum congruence of Voronoi
 
-At a multiple `F` of the character's level, the Voronoi floor sum arises from permuting
-all residues modulo `F` and expanding the powers of their representatives modulo `F²`.
+At a multiple $`F` of the character's level, the Voronoi floor sum arises from permuting
+all residues modulo $`F` and expanding the powers of their representatives modulo $`F^2`.
 The coefficients use the original character at its own modulus: they do not vanish at the
-additional nonunits of `ZMod F` unless the original character vanishes there.
+additional nonunits of {forward_lean}`ZMod F` unless the original character vanishes there.
 
-The congruence is the power-sum step of `New.OddPart.voronoi_congruence` in
-`grh/src/Lib/Cyclotomic/Voronoi.lean` of [grh-lean](https://github.com/lsernau/grh-lean) at
-`72fead102f663d5c7a407964a13dc0cf9d977207`. Here the multiplier can act by an arbitrary
-character value, not only by `1`.
+The congruence is the power-sum step of the source's odd-part Voronoi congruence lemma
+(New.OddPart.voronoi\_congruence) in [grh/src/Lib/Cyclotomic/Voronoi.lean][Voronoi] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. Here the multiplier can act by an
+arbitrary character value, not only by $`1`.
+
+[Voronoi]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Voronoi.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,10 +37,10 @@ open Finset
 
 namespace DirichletCharacter
 
-/-- Let `F` be a multiple of the level of `χ` and let `c` be prime to `F`. Modulo `F²`,
-`(χ(c)c^(e+1) − 1)` times the character-weighted power sum of degree `e+1` equals
-`(e+1)χ(c)c^e F` times the character-weighted floor sum of degree `e`. The character
-values in both sums are taken at the original level. -/
+/-- Let {lean}`F` be a multiple of the level of {lean}`χ` and let {lean}`c` be prime to {lean}`F`.
+Modulo $`F^2`, $`(\chi(c)c^{e+1} - 1)` times the character-weighted power sum of degree $`e+1`
+equals $`(e+1)\chi(c)c^e F` times the character-weighted floor sum of degree {lean}`e`. The
+character values in both sums are taken at the original level. -/
 theorem sq_dvd_mul_sum_pow_sub_floor_sum {R : Type*} [CommRing R] {N F c : ℕ}
     (χ : DirichletCharacter R N) (hNF : N ∣ F) (hc : c.Coprime F) (e : ℕ) :
     (F : R) ^ 2 ∣

@@ -7,33 +7,38 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choosing a Hasse derivative of Roth's auxiliary polynomial
 
-In the proof of Roth's theorem, an integer auxiliary polynomial `P` vanishes to a high index at
-the diagonal point `(α, …, α)`, while Roth's index estimate shows that its index at a tuple `β` of
-good rational approximations of `α` is small. The final step needs a polynomial that does not
-vanish at `β` at all. It is obtained as a Hasse derivative `Q = ∂^d P`, where `d` is a jet of `P`
-at `β` of minimal weight. Since `∂^d` lowers indices by at most the weight of `d`, the index of
-`Q` at the diagonal point is still large, and the coefficients of `Q` are at most `2 ^ ∑ᵢ rᵢ`
-times those of `P`, where the `rᵢ` bound the partial degrees of `P`.
+In the proof of Roth's theorem, an integer auxiliary polynomial $`P` vanishes to a high index at the
+diagonal point $`(\alpha, \ldots, \alpha)`, while Roth's index estimate shows that its index at a
+tuple $`\beta` of good rational approximations of $`\alpha` is small. The final step needs a
+polynomial that does not vanish at $`\beta` at all. It is obtained as a Hasse derivative
+$`Q = \partial^d P`, where $`d` is a jet of $`P` at $`\beta` of minimal weight. Since $`\partial^d`
+lowers indices by at most the weight of $`d`, the index of $`Q` at the diagonal point is still
+large, and the coefficients of $`Q` are at most $`2^{\sum_i r_i}` times those of $`P`, where the
+$`r_i` bound the partial degrees of $`P`.
 
-The value `Q(β)` is then a nonzero rational number which is bounded from above using the large
-index of `Q` at the diagonal point, and from below by the denominators of `β`. Comparing the two
-bounds yields the contradiction which proves Roth's theorem.
+The value $`Q(\beta)` is then a nonzero rational number which is bounded from above using the large
+index of $`Q` at the diagonal point, and from below by the denominators of $`\beta`. Comparing the
+two bounds yields the contradiction which proves Roth's theorem.
 
 ## Main results
 
-* `TauCeti.exists_roth_hasseDeriv`: the choice of `Q` made by
-  `MvPolynomial.exists_hasseDeriv_eval_ne_zero`, with the parameters of the proof of Roth's
-  theorem. An index at least `(n / 2) (1 - ε)` at `a` and an index at most `5 n ε / 2` at `b`
-  leave the derivative an index at least `(1 / 2 - 3 ε) n` at `a`, and coefficients at most
-  `exp (C₁ ∑ᵢ rᵢ)` with `∑ᵢ rᵢ ≤ 2 D / L` become coefficients at most `exp (4 C₁ D / L)`.
+* {forward}`TauCeti.exists_roth_hasseDeriv`: the choice of $`Q` made by
+  {name}`MvPolynomial.exists_hasseDeriv_eval_ne_zero`, with the parameters of the proof of Roth's
+  theorem. An index at least $`(n / 2) (1 - \varepsilon)` at $`a` and an index at most
+  $`5 n \varepsilon / 2` at $`b` leave the derivative an index at least $`(1 / 2 - 3 \varepsilon) n`
+  at $`a`, and coefficients at most $`\exp(C_1 \sum_i r_i)` with $`\sum_i r_i \le 2 D / L` become
+  coefficients at most $`\exp(4 C_1 D / L)`.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.5, Lemma 3.5.7.
 -/
 
@@ -46,13 +51,14 @@ open scoped ENNReal
 
 variable {σ F K : Type*} [Fintype σ] [CommRing F] [CommRing K]
 
-/-- **Pottmeyer, Lemma 3.5.7.** The choice of a nonvanishing Hasse derivative of Roth's
-auxiliary polynomial. Let `P` be an integer polynomial in `n` variables with partial degrees
-`degreeOf i P ≤ r i`, where `∑ᵢ rᵢ ≤ 2 D / L`, and with coefficients of absolute value at most
-`exp (C₁ ∑ᵢ rᵢ)`, where `C₁ ≥ log 2`. Let `0 ≤ ε`. If the index of `P` is at least
-`(n / 2) (1 - ε)` at `a` and at most `5 n ε / 2` at `b`, then some Hasse derivative
-`Q = ∂^d P` does not vanish at `b`, has index at least `(1 / 2 - 3 ε) n` at `a`, has partial
-degrees at most `r i`, and has coefficients of absolute value at most `exp (4 C₁ D / L)`. -/
+/-- *Pottmeyer, Lemma 3.5.7.* The choice of a nonvanishing Hasse derivative of Roth's auxiliary
+polynomial. Let {lean}`P` be an integer polynomial in $`n` variables with partial degrees
+$`\operatorname{degreeOf}(i, P) \le r(i)`, where $`\sum_i r_i \le 2 D / L`, and with coefficients of
+absolute value at most $`\exp(C_1 \sum_i r_i)`, where $`C_1 \ge \log 2`. Let $`0 \le \varepsilon`.
+If the index of {lean}`P` is at least $`(n / 2) (1 - \varepsilon)` at {lean}`a` and at most
+$`5 n \varepsilon / 2` at {lean}`b`, then some Hasse derivative $`Q = \partial^d P` does not vanish
+at {lean}`b`, has index at least $`(1 / 2 - 3 \varepsilon) n` at {lean}`a`, has partial degrees at
+most $`r(i)`, and has coefficients of absolute value at most $`\exp(4 C_1 D / L)`. -/
 theorem exists_roth_hasseDeriv {P : MvPolynomial σ ℤ} {r : σ → ℕ}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) {ε C₁ D L : ℝ} (hε : 0 ≤ ε) (hC₁ : Real.log 2 ≤ C₁)
     (hr : ∑ i, (r i : ℝ) ≤ 2 * D / L)

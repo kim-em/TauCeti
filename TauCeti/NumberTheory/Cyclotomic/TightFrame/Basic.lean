@@ -13,6 +13,9 @@ public import TauCeti.Analysis.Polynomial.L1Norm
 import Mathlib.Algebra.Field.GeomSum
 import TauCeti.RingTheory.Polynomial.Cyclotomic.TraceDualBounds
 import TauCeti.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight frames from powers of a root of unity
@@ -20,17 +23,24 @@ import TauCeti.RingTheory.RootsOfUnity.Complex
 The powers of a cyclotomic generator, read through the complex embeddings over a fixed
 base field, form a tight frame. The inverse powers have the same coordinate orthogonality.
 Repeating the powers repeats the frame bound. In particular,
-repeating them `n` times and dividing by `n` gives a resolution of the identity. This is the
+repeating them $`n` times and dividing by $`n` gives a resolution of the identity. This is the
 normalization used to pull back the Hermitian forms of theta functions along the frame.
 
-`TauCeti.cyclotomic_corrected_frame_length_le` bounds the squared-coefficient sum with
+{forward}`TauCeti.cyclotomic_corrected_frame_length_le` bounds the squared-coefficient sum with
 its real-part correction using the pointwise estimate for scaled trace-dual coefficients.
 
-The cyclotomic frame is the one in `New.Parameters.isTightFrame_pow` of lsernau/grh-lean
-(`grh/src/New/Derivatives/Vacuum/TightFrames.lean`). The length estimate follows
-`New.Data.le_b_of_eq_dualResolutionFactor` (`grh/src/New/Derivatives/Vacuum/ShortVectors.lean`).
-Both references are to revision `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The cyclotomic frame is the one in [New.Parameters.isTightFrame\_pow][TightFrames-388] of
+lsernau/grh-lean ([grh/src/New/Derivatives/Vacuum/TightFrames.lean][TightFrames]).
+The length estimate follows [New.Data.le\_b\_of\_eq\_dualResolutionFactor][ShortVectors-726]
+([grh/src/New/Derivatives/Vacuum/ShortVectors.lean][ShortVectors]). Both references are to revision
+[72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[ShortVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean
+[TightFrames-388]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean#L388
+[ShortVectors-726]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean#L726
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 open Matrix
@@ -43,7 +53,7 @@ namespace PowerBasis
 variable {K E : Type*} [CommRing K] [Algebra K ℂ] {n : ℕ}
 
 open Classical in
-/-- If a power basis generator is an `n`-th root of unity, its first `n` powers
+/-- If a power basis generator is an {lean}`n`-th root of unity, its first {lean}`n` powers
 satisfy coordinate orthogonality under the complex embeddings. -/
 theorem sum_conj_mul_apply_gen_pow [CommRing E] [Algebra K E] (pb : PowerBasis K E)
     (hζ : pb.gen ^ n = 1) (σ τ : E →ₐ[K] ℂ) :
@@ -88,8 +98,8 @@ theorem sum_conj_mul_apply_gen_inv_pow [Field E] [Algebra K E] (pb : PowerBasis 
     (pb.sum_conj_mul_apply_gen_pow hζ τ σ)
 
 open Classical in
-/-- The frame operator of the first `n` powers of an `n`-th root of unity generating a
-power basis, each repeated `r` times, is `rn` times the identity. -/
+/-- The frame operator of the first {lean}`n` powers of an {lean}`n`-th root of unity generating a
+power basis, each repeated {lean}`r` times, is $`rn` times the identity. -/
 theorem conjTranspose_mul_self_embeddingsMatrix_repeat_pow [CommRing E] [Algebra K E]
     (pb : PowerBasis K E) (hζ : pb.gen ^ n = 1) (r : ℕ) :
     let A := Algebra.embeddingsMatrix K ℂ (fun i : Fin r × Fin n ↦ pb.gen ^ (i.2 : ℕ))
@@ -102,7 +112,7 @@ theorem conjTranspose_mul_self_embeddingsMatrix_repeat_pow [CommRing E] [Algebra
   split_ifs <;> simp [nsmul_eq_mul]
 
 open Classical in
-/-- Taking `n` copies of each power divided by `n` gives the identity frame operator. -/
+/-- Taking {lean}`n` copies of each power divided by {lean}`n` gives the identity frame operator. -/
 theorem conjTranspose_mul_self_embeddingsMatrix_repeat_pow_div [Field E] [Algebra K E]
     (pb : PowerBasis K E) [NeZero n] (hζ : pb.gen ^ n = 1) :
     let A := Algebra.embeddingsMatrix K ℂ (fun i : Fin n × Fin n ↦ pb.gen ^ (i.2 : ℕ) / (n : E))
@@ -127,11 +137,15 @@ namespace TauCeti
 
 open Polynomial
 
-/-- Bound the sum of squared norms of the scaled cyclotomic quotient coefficients divided by
-the derivative evaluations, with the real-part correction `2 * a.re`. The family `z` lies on
-the unit circle. This bounds the corrected frame length when `z` gives the embedding images of
-the primitive root and `a` is the common trace-dual scaling, as in
-`New.Data.le_b_of_eq_dualResolutionFactor`. -/
+/-- Bound the sum of squared norms of the scaled cyclotomic quotient coefficients divided by the
+derivative evaluations, with the real-part correction {lean}`2 * a.re`. The family {lean}`z` lies on
+the unit circle. This bounds the corrected frame length when {lean}`z` gives the embedding images of
+the primitive root and {lean}`a` is the common trace-dual scaling, as in
+[New.Data.le\_b\_of\_eq\_dualResolutionFactor][ShortVectors-726] of lsernau/grh-lean at
+revision 72fead1.
+
+[ShortVectors-726]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean#L726
+-/
 theorem cyclotomic_corrected_frame_length_le {ι : Type*} [Fintype ι] {n m : ℕ}
     (h : m.primeFactors ⊆ n.primeFactors) (z : ι → ℂ) (hz : ∀ t, ‖z t‖ = 1) (a : ℂ) :
     (n * m : ℕ) * (1 + ∑ t, ∑ i : Fin (n * m).totient,

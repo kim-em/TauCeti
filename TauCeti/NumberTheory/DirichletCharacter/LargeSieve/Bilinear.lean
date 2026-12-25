@@ -10,16 +10,18 @@ import TauCeti.Analysis.Real.Sqrt
 import Mathlib.Algebra.Field.GeomSum
 import TauCeti.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Bilinear large sieve over dyadic bands
 
-For two independently translated intervals, bound the sum of products of absolute character
-sums against the *same* primitive character, weighted by the reciprocal totient. The modulus
-is `q + 1`, so `q ∈ Ico R Q` represents exactly the moduli in `(R, Q]`. Each band uses
-`DirichletCharacter.sum_range_div_totient_mul_sum_isPrimitive_norm_sum_sq_le` twice.
+For two independently translated intervals, bound the sum of products of absolute character sums
+against the _same_ primitive character, weighted by the reciprocal totient. The modulus is $`q + 1`,
+so $`q \in \operatorname{Ico}(R, Q)` represents exactly the moduli in $`(R, Q]`. Each band uses
+{name}`DirichletCharacter.sum_range_div_totient_mul_sum_isPrimitive_norm_sum_sq_le` twice.
 
 These bounds control large primitive conductors in estimates for convolution discrepancies.
-We follow K. S. Kedlaya, *Notes on analytic number theory*, §18.1, proof of Theorem 18.3
+We follow K. S. Kedlaya, _Notes on analytic number theory_, §18.1, proof of Theorem 18.3
 after (18.1.2), keeping the contribution of the mixed terms from every band.
 -/
 
@@ -27,9 +29,9 @@ public section
 
 open Finset Real
 
-/-- At scales `P = 2^i R` for `0 ≤ i < J`, the sum of `√(H + 8P²) √(K + 8P²) / P` is at most
-`9R(2^J − 1) + 3J(√H + √K) + (2/R)(1 − (1/2)^J) √H √K`.
-The constant `8` comes from the large sieve with upper cutoff `2P`. -/
+/-- At scales $`P = 2^i R` for $`0 \le i < J`, the sum of $`\sqrt{H + 8P^2} \sqrt{K + 8P^2} / P` is
+at most $`9R(2^J - 1) + 3J(\sqrt{H} + \sqrt{K}) + (2/R)(1 - (1/2)^J) \sqrt{H} \sqrt{K}`. The
+constant $`8` comes from the large sieve with upper cutoff $`2P`. -/
 theorem Real.sum_range_sqrt_add_mul_sq_mul_sqrt_add_mul_sq_div_le {R : ℝ} (hR : 0 < R)
     (H K : ℝ) (J : ℕ) :
     ∑ i ∈ range J, √(H + 8 * (2 ^ i * R) ^ 2) * √(K + 8 * (2 ^ i * R) ^ 2) /
@@ -62,8 +64,8 @@ namespace DirichletCharacter
 variable [∀ q, DecidablePred fun χ : DirichletCharacter ℂ q ↦ χ.IsPrimitive]
   {P R Q : ℕ} (M N : ℤ) (H K : ℕ) (a b : ℤ → ℂ)
 
-/-- For moduli in `(P, 2P]`, the primitive character energy weighted by reciprocal totients
-is at most `((H + 8P²) / P) ∑ n ∈ Ico M (M + H), ‖a n‖²`. -/
+/-- For moduli in $`(P, 2P]`, the primitive character energy weighted by reciprocal totients
+is at most $`\frac{H + 8P^2}{P} \sum_{n \in \operatorname{Ico}(M, M + H)} \|a(n)\|^2`. -/
 theorem sum_Ico_two_mul_inv_totient_mul_sum_isPrimitive_norm_sum_sq_le :
     ∑ q ∈ Ico P (2 * P), ((q + 1).totient : ℝ)⁻¹ *
         ∑ χ ∈ (univ : Finset (DirichletCharacter ℂ (q + 1))).filter (·.IsPrimitive),
@@ -88,7 +90,7 @@ theorem sum_Ico_two_mul_inv_totient_mul_sum_isPrimitive_norm_sum_sq_le :
     push_cast
     ring
 
-/-- The bilinear large sieve on one band of moduli `(P, 2P]`. -/
+/-- The bilinear large sieve on one band of moduli $`(P, 2P]`. -/
 theorem sum_Ico_two_mul_inv_totient_mul_sum_isPrimitive_norm_sum_mul_norm_sum_le :
     ∑ q ∈ Ico P (2 * P), ((q + 1).totient : ℝ)⁻¹ *
         ∑ χ ∈ (univ : Finset (DirichletCharacter ℂ (q + 1))).filter (·.IsPrimitive),
@@ -118,7 +120,7 @@ theorem sum_Ico_two_mul_inv_totient_mul_sum_isPrimitive_norm_sum_mul_norm_sum_le
       mul_self_sqrt (by positivity)]
     ring
 
-/-- The bilinear bound for moduli in `(R, 2^J R]`. The middle term counts all `J` bands. -/
+/-- The bilinear bound for moduli in $`(R, 2^J R]`. The middle term counts all {lean}`J` bands. -/
 theorem sum_Ico_two_pow_mul_inv_totient_mul_sum_isPrimitive_norm_sum_mul_norm_sum_le
     (J : ℕ) :
     ∑ q ∈ Ico R (2 ^ J * R), ((q + 1).totient : ℝ)⁻¹ *
@@ -151,7 +153,7 @@ theorem sum_Ico_two_pow_mul_inv_totient_mul_sum_isPrimitive_norm_sum_mul_norm_su
   push_cast at hi
   exact hi
 
-/-- Bilinear large sieve up to an arbitrary cutoff `Q`. The last dyadic band may be
+/-- Bilinear large sieve up to an arbitrary cutoff {lean}`Q`. The last dyadic band may be
 incomplete, provided the covering endpoint is at most twice the cutoff. -/
 theorem sum_Ico_inv_totient_mul_sum_isPrimitive_norm_sum_mul_norm_sum_le
     {J : ℕ} (hcover : Q ≤ 2 ^ J * R) (hsize : 2 ^ J * R ≤ 2 * Q) :

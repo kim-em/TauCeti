@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.DedekindDomain.Dvr
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.Localization.ChineseRemainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite approximation in Dedekind domains
@@ -20,20 +23,20 @@ Dedekind domain. Given an element of every localization at a height-one prime, o
 agrees with all of them modulo a fixed nonzero ideal.
 
 Only the finitely many primes containing the ideal impose a condition, and at each of them the
-extended ideal contains a power of the maximal ideal of the discrete valuation ring `R_v`. The
+extended ideal contains a power of the maximal ideal of the discrete valuation ring $`R_v`. The
 statement therefore reduces to the Chinese remainder theorem for localizations at finitely many
-maximal ideals, `TauCeti.Localization.AtPrime.exists_mk_algebraMap_eq_of_isMaximal`.
+maximal ideals, {name}`TauCeti.Localization.AtPrime.exists_mk_algebraMap_eq_of_isMaximal`.
 
 ## Main results
 
-* `TauCeti.DedekindDomain.exists_forall_sub_mem_map_localizationAtPrime`: one element of `R`
-  agrees with a prescribed element of every localization `R_v` modulo a fixed nonzero ideal.
+* {forward}`TauCeti.DedekindDomain.exists_forall_sub_mem_map_localizationAtPrime`: one element of
+  $`R` agrees with a prescribed element of every localization $`R_v` modulo a fixed nonzero ideal.
   Only the finitely many primes containing the ideal impose a condition.
-* `TauCeti.DedekindDomain.exists_forall_sub_mem_span_singleton_localizationAtPrime`: the
+* {forward}`TauCeti.DedekindDomain.exists_forall_sub_mem_span_singleton_localizationAtPrime`: the
   specialization to a nonzero principal modulus.
 
 This is the finite approximation input for the local-to-global patching arguments in
-Silverman, *The Arithmetic of Elliptic Curves*, Chapter VIII, Section 8.
+Silverman, _The Arithmetic of Elliptic Curves_, Chapter VIII, Section 8.
 -/
 
 public section
@@ -44,12 +47,12 @@ open IsDedekindDomain
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 
-/-- **Approximation modulo a nonzero ideal at every height-one prime.**
+/-- *Approximation modulo a nonzero ideal at every height-one prime.*
 
-Given an element `x v` of every localization `R_v`, a single `a ∈ R` is congruent to each `x v`
-modulo the extension of `I` to `R_v`. The family is indexed by all height-one primes; only the
-finitely many containing `I` constrain `a`, since at every other prime the extension is the
-unit ideal. -/
+Given an element $`x(v)` of every localization $`R_v`, a single $`a \in R` is congruent to each
+$`x(v)` modulo the extension of {lean}`I` to $`R_v`. The family is indexed by all height-one primes;
+only the finitely many containing {lean}`I` constrain $`a`, since at every other prime the extension
+is the unit ideal. -/
 theorem exists_forall_sub_mem_map_localizationAtPrime {I : Ideal R} (hI : I ≠ ⊥)
     (x : (v : HeightOneSpectrum R) → Localization.AtPrime v.asIdeal) :
     ∃ a : R, ∀ v : HeightOneSpectrum R,
@@ -79,10 +82,10 @@ theorem exists_forall_sub_mem_map_localizationAtPrime {I : Ideal R} (hI : I ≠ 
       (fun h ↦ hv (Ideal.dvd_iff_le.2 h))]
     exact Submodule.mem_top
 
-/-- **Approximation modulo a nonzero element at every height-one prime.**
+/-- *Approximation modulo a nonzero element at every height-one prime.*
 
-Given an element `x v` of every localization `R_v`, a single `a ∈ R` is congruent to each `x v`
-modulo `d`. Only the finitely many primes containing `d` constrain `a`. -/
+Given an element $`x(v)` of every localization $`R_v`, a single $`a \in R` is congruent to each
+$`x(v)` modulo {lean}`d`. Only the finitely many primes containing {lean}`d` constrain $`a`. -/
 theorem exists_forall_sub_mem_span_singleton_localizationAtPrime {d : R} (hd : d ≠ 0)
     (x : (v : HeightOneSpectrum R) → Localization.AtPrime v.asIdeal) :
     ∃ a : R, ∀ v : HeightOneSpectrum R,

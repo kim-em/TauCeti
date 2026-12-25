@@ -9,61 +9,71 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
 public import TauCeti.NumberTheory.ComplexMultiplication.LatticeClass
 import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Picard group of an imaginary quadratic order and homothety classes of CM lattices
 
-Let `K` be an imaginary quadratic field, oriented by a non-real embedding `σ : K →+* ℂ`, and let `O`
-be an order of `K`. Every nonzero fractional ideal `I` of `O` gives a lattice `σ(I) ⊆ ℂ`, and two
-ideals have the same class exactly when their lattices are homothetic
-(`TauCeti.GlobalNumberFields.NumberFieldOrder.mk_eq_mk_iff_homothetic`). This file packages these
-facts as maps out of the ideal class monoid and the Picard group into the homothety classes of
-lattices `TauCeti.PeriodPairHomothetyClass`, and identifies their images:
+Let $`K` be an imaginary quadratic field, oriented by a non-real embedding $`\sigma`, a ring
+homomorphism from $`K` to $`\mathbb{C}`, and let $`O` be an order of $`K`. Every nonzero fractional
+ideal $`I` of $`O` gives a lattice $`\sigma(I) \subseteq \mathbb{C}`, and two ideals have the same
+class exactly when their lattices are homothetic
+({name}`TauCeti.GlobalNumberFields.NumberFieldOrder.mk_eq_mk_iff_homothetic`). This file packages
+these facts as maps out of the ideal class monoid and the Picard group into the homothety classes of
+lattices {name}`TauCeti.PeriodPairHomothetyClass`, and identifies their images:
 
-* the homothety class of the lattice of an ideal class (`IdealClassMonoid.homothetyClass`) is an
-  injective map whose image is the set of homothety classes of lattices stable under `σ(O)`
-  (`IdealClassMonoid.homothetyClassEquiv`); the multiplier ring of the lattice is `σ` of the
-  multiplier ring of the class, so it is `σ(O)` exactly for the proper classes
-  (`IdealClassMonoid.leftOrder_homothetyClass_eq_map_iff`);
-* since proper and invertible ideals of a quadratic order agree, the Picard group of `O` is in
-  bijection with the homothety classes of lattices whose multiplier ring is exactly `σ(O)`
-  (`NumberFieldOrder.picEquivHomothetyClass`): the lattices with complex multiplication by `O`, up
-  to homothety, correspond to the classes of `Pic(O)`;
-* the `j`-invariant classifies lattices up to homothety, so the `j`-invariant of an ideal class
-  determines the class (`IdealClassMonoid.jInvariant_injective`), a lattice or a complex elliptic
-  curve has multiplier ring `σ(O)` exactly when its `j`-invariant is that of a proper ideal class
-  (`NumberFieldOrder.leftOrder_lattice_eq_map_iff`,
-  `WeierstrassCurve.leftOrder_periodLattice_eq_map_iff`), and the number of `j`-invariants of
-  lattices with multiplier ring `σ(O)` is the Picard number `#Pic(O)`
-  (`NumberFieldOrder.ncard_setOf_j_eq_natCard_pic`).
+* the homothety class of the lattice of an ideal class
+  ({forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.homothetyClass)}`IdealClassMonoid.homothetyClass`)
+  is an injective map whose image is the set of homothety classes of lattices stable under
+  $`\sigma(O)`
+  ({forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.homothetyClassEquiv)}`IdealClassMonoid.homothetyClassEquiv`);
+  the multiplier ring of the lattice is $`\sigma` of the multiplier ring of the class, so it is
+  $`\sigma(O)` exactly for the proper classes
+  ({forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.leftOrder_homothetyClass_eq_map_iff)}`IdealClassMonoid.leftOrder_homothetyClass_eq_map_iff`);
+* since proper and invertible ideals of a quadratic order agree, the Picard group of $`O` is in
+  bijection with the homothety classes of lattices whose multiplier ring is exactly $`\sigma(O)`
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass)}`NumberFieldOrder.picEquivHomothetyClass`):
+  the lattices with complex multiplication by $`O`, up to homothety, correspond to the classes of
+  $`\operatorname{Pic}(O)`;
+* the $`j`-invariant classifies lattices up to homothety, so the $`j`-invariant of an ideal class
+  determines the class
+  ({forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.jInvariant_injective)}`IdealClassMonoid.jInvariant_injective`),
+  a lattice or a complex elliptic curve has multiplier ring $`\sigma(O)` exactly when its
+  $`j`-invariant is that of a proper ideal class
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.leftOrder_lattice_eq_map_iff)}`NumberFieldOrder.leftOrder_lattice_eq_map_iff`,
+  {forward}`WeierstrassCurve.leftOrder_periodLattice_eq_map_iff`), and the number of $`j`-invariants
+  of lattices with multiplier ring $`\sigma(O)` is the Picard number $`\#\operatorname{Pic}(O)`
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.ncard_setOf_j_eq_natCard_pic)}`NumberFieldOrder.ncard_setOf_j_eq_natCard_pic`).
 
-For the order of discriminant `-n` of the model `ℚ(√-n)` with its distinguished embedding, the same
-dictionary is reached through binary quadratic forms in
-`TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication`; here the order, the field and the
-orientation are arbitrary, and noninvertible ideal classes are included.
+For the order of discriminant $`-n` of the model $`\mathbb{Q}(\sqrt{-}n)` with its distinguished
+embedding, the same dictionary is reached through binary quadratic forms in
+{module -checked}`TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication`; here the order,
+the field and the orientation are arbitrary, and noninvertible ideal classes are included.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.homothetyClass`: the homothety class of the lattice
-  `σ(I)` of an ideal class.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.homothetyClassEquiv`: the ideal class monoid is in
-  bijection with the homothety classes of lattices stable under `σ(O)`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass`: the Picard group is in
-  bijection with the homothety classes of lattices with multiplier ring `σ(O)`.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.homothetyClass`: the homothety class of the
+  lattice $`\sigma(I)` of an ideal class.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.homothetyClassEquiv`: the ideal class monoid
+  is in bijection with the homothety classes of lattices stable under $`\sigma(O)`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass`: the Picard group is
+  in bijection with the homothety classes of lattices with multiplier ring $`\sigma(O)`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.jInvariant_injective`: the `j`-invariant of an
-  ideal class determines the class.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.leftOrder_lattice_eq_map_iff`: a lattice has
-  multiplier ring `σ(O)` exactly when its `j`-invariant is that of a proper ideal class.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.ncard_setOf_j_eq_natCard_pic`: there are exactly
-  `#Pic(O)` such `j`-invariants.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.jInvariant_injective`: the $`j`-invariant of
+  an ideal class determines the class.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.leftOrder_lattice_eq_map_iff`: a lattice has
+  multiplier ring $`\sigma(O)` exactly when its $`j`-invariant is that of a proper ideal class.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.ncard_setOf_j_eq_natCard_pic`: there are
+  exactly $`\#\operatorname{Pic}(O)` such $`j`-invariants.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §10.C.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §10.C.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §II.1.
 -/
 
@@ -79,16 +89,16 @@ variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 
 variable {σ : K →+* ℂ}
 
-/-- The homothety class of the lattice `σ(I) ⊆ ℂ` of any representative `I` of an ideal class
-(`IdealClassMonoid.homothetyClass_mk`), for an order of a quadratic field `K` oriented by a
-non-real embedding `σ`. -/
+/-- The homothety class of the lattice $`\sigma(I) \subseteq \mathbb{C}` of any representative $`I`
+of an ideal class ({forward}`IdealClassMonoid.homothetyClass_mk`), for an order of a quadratic field
+{lean}`K` oriented by a non-real embedding {lean}`σ`. -/
 def homothetyClass (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ)
     (c : IdealClassMonoid O) : PeriodPairHomothetyClass :=
   PeriodPairHomothetyClass.mk (NumberFieldOrder.exists_periodPair_lattice_eq hK hσ
     (nonZeroDivisors.ne_zero (Function.surjInv (mk_surjective O) c).property)).choose
 
-/-- The homothety class of the class of `I` is the homothety class of any period pair with lattice
-`σ(I)`. -/
+/-- The homothety class of the class of {lean}`I` is the homothety class of any period pair with
+lattice $`\sigma(I)`. -/
 theorem homothetyClass_mk (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ)
     (I : O.nonzeroFractionalIdeals) {L : PeriodPair}
     (hL : (L.lattice : Set ℂ) = σ '' (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K)) :
@@ -100,7 +110,7 @@ theorem homothetyClass_mk (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbed
   exact (NumberFieldOrder.mk_eq_mk_iff_homothetic hL₀ hL).mp hI
 
 /-- Every ideal class has a representative together with a period pair whose lattice is its image
-under `σ`. -/
+under {lean}`σ`. -/
 private theorem exists_mk_eq_and_lattice_eq (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c : IdealClassMonoid O) :
     ∃ (I : O.nonzeroFractionalIdeals) (L : PeriodPair), mk O I = c ∧
@@ -110,7 +120,7 @@ private theorem exists_mk_eq_and_lattice_eq (hK : Module.finrank ℚ K = 2)
     (nonZeroDivisors.ne_zero I.property)
   exact ⟨I, L, rfl, hL⟩
 
-/-- **Distinct ideal classes give non-homothetic lattices.** -/
+/-- *Distinct ideal classes give non-homothetic lattices.* -/
 theorem homothetyClass_injective (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) :
     Function.Injective (homothetyClass (O := O) hK hσ) := by
@@ -121,7 +131,7 @@ theorem homothetyClass_injective (hK : Module.finrank ℚ K = 2)
     PeriodPairHomothetyClass.mk_eq_mk_iff] at h
   exact (NumberFieldOrder.mk_eq_mk_iff_homothetic hL hL').mpr h
 
-/-- The `j`-invariant of the homothety class of an ideal class is its `j`-invariant. -/
+/-- The $`j`-invariant of the homothety class of an ideal class is its $`j`-invariant. -/
 @[simp]
 theorem j_homothetyClass (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ)
     (c : IdealClassMonoid O) : (c.homothetyClass hK hσ).j = c.jInvariant hK hσ := by
@@ -129,13 +139,13 @@ theorem j_homothetyClass (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedd
   rw [homothetyClass_mk hK hσ I hL, PeriodPairHomothetyClass.j_mk, jInvariant_mk,
     NumberFieldOrder.jInvariant_eq hK hσ I hL]
 
-/-- **The `j`-invariant of an ideal class determines the class.** -/
+/-- *The $`j`-invariant of an ideal class determines the class.* -/
 theorem jInvariant_injective (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ) :
     Function.Injective (jInvariant (O := O) hK hσ) := fun c d h ↦
   homothetyClass_injective hK hσ <| PeriodPairHomothetyClass.j_injective <| by
     rwa [j_homothetyClass, j_homothetyClass]
 
-/-- The multiplier ring of the lattice of an ideal class is `σ` of the multiplier ring of the
+/-- The multiplier ring of the lattice of an ideal class is {lean}`σ` of the multiplier ring of the
 class. -/
 @[simp]
 theorem toSubring_leftOrder_homothetyClass (hK : Module.finrank ℚ K = 2)
@@ -145,7 +155,7 @@ theorem toSubring_leftOrder_homothetyClass (hK : Module.finrank ℚ K = 2)
   rw [homothetyClass_mk hK hσ I hL, PeriodPairHomothetyClass.leftOrder_mk, multiplierRing_mk,
     NumberFieldOrder.toSubring_leftOrder_lattice_eq_map hL]
 
-/-- The lattice of every ideal class is stable under `σ(O)`. -/
+/-- The lattice of every ideal class is stable under $`\sigma(O)`. -/
 theorem map_le_leftOrder_homothetyClass (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c : IdealClassMonoid O) :
     O.toSubalgebra.map σ.toIntAlgHom ≤ (c.homothetyClass hK hσ).leftOrder := by
@@ -155,7 +165,8 @@ theorem map_le_leftOrder_homothetyClass (hK : Module.finrank ℚ K = 2)
   rw [toSubring_leftOrder_homothetyClass, multiplierRing_mk]
   exact ⟨x, O.order_le_multiplierRing _ hx, rfl⟩
 
-/-- **The lattice of an ideal class has multiplier ring exactly `σ(O)` iff the class is proper.** -/
+/-- *The lattice of an ideal class has multiplier ring exactly $`\sigma(O)` iff the class is
+proper.* -/
 @[simp]
 theorem leftOrder_homothetyClass_eq_map_iff (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c : IdealClassMonoid O) :
@@ -165,7 +176,7 @@ theorem leftOrder_homothetyClass_eq_map_iff (hK : Module.finrank ℚ K = 2)
   exact ⟨NumberFieldOrder.isProperFractionalIdeal_of_leftOrder_lattice_eq_map hL,
     fun hI ↦ NumberFieldOrder.leftOrder_lattice_eq_map_of_isProper hI hL⟩
 
-/-- **Every lattice stable under `σ(O)` is, up to homothety, the lattice of an ideal class.** -/
+/-- *Every lattice stable under $`\sigma(O)` is, up to homothety, the lattice of an ideal class.* -/
 theorem exists_homothetyClass_eq (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ)
     {x : PeriodPairHomothetyClass} (hx : O.toSubalgebra.map σ.toIntAlgHom ≤ x.leftOrder) :
     ∃ c : IdealClassMonoid O, c.homothetyClass hK hσ = x := by
@@ -176,8 +187,8 @@ theorem exists_homothetyClass_eq (hK : Module.finrank ℚ K = 2) (hσ : ¬ Compl
     ?_⟩
   rw [homothetyClass_mk hK hσ _ hI, PeriodPairHomothetyClass.mk_smul]
 
-/-- **The ideal class monoid of an order is the set of homothety classes of lattices stable under
-`σ(O)`.** -/
+/-- *The ideal class monoid of an order is the set of homothety classes of lattices stable under
+$`\sigma(O)`.* -/
 def homothetyClassEquiv (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ) :
     IdealClassMonoid O ≃
       {x : PeriodPairHomothetyClass // O.toSubalgebra.map σ.toIntAlgHom ≤ x.leftOrder} :=
@@ -185,7 +196,8 @@ def homothetyClassEquiv (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbeddi
     ⟨fun _ _ h ↦ homothetyClass_injective hK hσ (congrArg Subtype.val h),
       fun x ↦ (exists_homothetyClass_eq hK hσ x.property).imp fun _ h ↦ Subtype.ext h⟩
 
-/-- `IdealClassMonoid.homothetyClassEquiv` sends a class to the homothety class of its lattice. -/
+/-- {name}`IdealClassMonoid.homothetyClassEquiv` sends a class to the homothety class of its
+lattice. -/
 @[simp]
 theorem coe_homothetyClassEquiv (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ)
     (c : IdealClassMonoid O) :
@@ -198,8 +210,8 @@ namespace NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K} {σ : K →+* ℂ}
 
-/-- A homothety class of lattices has multiplier ring `σ(O)` exactly when it is the lattice of a
-proper ideal class. -/
+/-- A homothety class of lattices has multiplier ring $`\sigma(O)` exactly when it is the lattice of
+a proper ideal class. -/
 theorem leftOrder_eq_map_iff_exists_homothetyClass_eq (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (x : PeriodPairHomothetyClass) :
     x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom ↔
@@ -210,10 +222,11 @@ theorem leftOrder_eq_map_iff_exists_homothetyClass_eq (hK : Module.finrank ℚ K
   · rintro ⟨c, hc, rfl⟩
     exact (IdealClassMonoid.leftOrder_homothetyClass_eq_map_iff hK hσ c).mpr hc
 
-/-- **The CM dictionary for an imaginary quadratic order.** The Picard group of an order `O` of an
-imaginary quadratic field oriented by `σ` is in bijection with the homothety classes of lattices
-whose multiplier ring is exactly `σ(O)`: the class of an invertible ideal `I` goes to the class of
-the lattice `σ(I)` (`NumberFieldOrder.picEquivHomothetyClass_mkPic`). -/
+/-- *The CM dictionary for an imaginary quadratic order.* The Picard group of an order {lean}`O` of
+an imaginary quadratic field oriented by {lean}`σ` is in bijection with the homothety classes of
+lattices whose multiplier ring is exactly $`\sigma(O)`: the class of an invertible ideal $`I` goes
+to the class of the lattice $`\sigma(I)` ({forward}`NumberFieldOrder.picEquivHomothetyClass_mkPic`).
+-/
 def picEquivHomothetyClass (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbedding.IsReal σ) :
     Pic O ≃ {x : PeriodPairHomothetyClass // x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom} :=
   Equiv.ofBijective
@@ -228,8 +241,8 @@ def picEquivHomothetyClass (hK : Module.finrank ℚ K = 2) (hσ : ¬ ComplexEmbe
         obtain ⟨u, rfl⟩ := (IdealClassMonoid.isProper_iff_isUnit_of_finrank_eq_two hK c).mp hc
         exact ⟨(IdealClassMonoid.picEquivUnits O).symm u, Subtype.ext (by simpa using hcx)⟩⟩
 
-/-- `NumberFieldOrder.picEquivHomothetyClass` sends a Picard class to the homothety class of the
-lattice of the corresponding unit of the ideal class monoid. -/
+/-- {name}`NumberFieldOrder.picEquivHomothetyClass` sends a Picard class to the homothety class of
+the lattice of the corresponding unit of the ideal class monoid. -/
 @[simp]
 theorem coe_picEquivHomothetyClass (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c : Pic O) :
@@ -237,8 +250,8 @@ theorem coe_picEquivHomothetyClass (hK : Module.finrank ℚ K = 2)
       (IdealClassMonoid.picEquivUnits O c : IdealClassMonoid O).homothetyClass hK hσ :=
   (rfl)
 
-/-- The Picard class of an invertible ideal `I` corresponds to the homothety class of the lattice
-`σ(I)`. -/
+/-- The Picard class of an invertible ideal {lean}`I` corresponds to the homothety class of the
+lattice $`\sigma(I)`. -/
 theorem picEquivHomothetyClass_mkPic (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (I : O.invertibleProperFractionalIdeals) {L : PeriodPair}
     (hL : (L.lattice : Set ℂ) = σ '' (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K)) :
@@ -248,16 +261,17 @@ theorem picEquivHomothetyClass_mkPic (hK : Module.finrank ℚ K = 2)
     IdealClassMonoid.coe_unitsMk]
   exact IdealClassMonoid.homothetyClass_mk hK hσ _ hL
 
-/-- The number of homothety classes of lattices with multiplier ring `σ(O)` is the Picard number
-`#Pic(O)`. -/
+/-- The number of homothety classes of lattices with multiplier ring $`\sigma(O)` is the Picard
+number $`\#\operatorname{Pic}(O)`. -/
 theorem natCard_homothetyClass_leftOrder_eq_map_eq_natCard_pic (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) :
     Nat.card {x : PeriodPairHomothetyClass // x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom} =
       Nat.card (Pic O) :=
   (Nat.card_congr (picEquivHomothetyClass hK hσ)).symm
 
-/-- **The `j`-invariants with complex multiplication by `O`.** A lattice has multiplier ring
-`σ(O)` exactly when its `j`-invariant is the `j`-invariant of a proper ideal class of `O`. -/
+/-- *The $`j`-invariants with complex multiplication by {lean}`O`.* A lattice has multiplier ring
+$`\sigma(O)` exactly when its $`j`-invariant is the $`j`-invariant of a proper ideal class of
+{lean}`O`. -/
 theorem leftOrder_lattice_eq_map_iff (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (L : PeriodPair) :
     L.lattice.leftOrder = O.toSubalgebra.map σ.toIntAlgHom ↔
@@ -267,8 +281,9 @@ theorem leftOrder_lattice_eq_map_iff (hK : Module.finrank ℚ K = 2)
   rw [← IdealClassMonoid.j_homothetyClass hK hσ, ← PeriodPairHomothetyClass.j_mk]
   exact PeriodPairHomothetyClass.j_injective.eq_iff.symm
 
-/-- **There are exactly `#Pic(O)` `j`-invariants with complex multiplication by `O`**: the
-`j`-invariants of the lattices with multiplier ring `σ(O)` form a set with `#Pic(O)` elements. -/
+/-- *There are exactly $`\#\operatorname{Pic}(O)` $`j`-invariants with complex multiplication by
+{lean}`O`*: the $`j`-invariants of the lattices with multiplier ring $`\sigma(O)` form a set with
+$`\#\operatorname{Pic}(O)` elements. -/
 theorem ncard_setOf_j_eq_natCard_pic (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) :
     {z : ℂ | ∃ L : PeriodPair, L.lattice.leftOrder = O.toSubalgebra.map σ.toIntAlgHom ∧
@@ -299,9 +314,9 @@ open TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K} {σ : K →+* ℂ}
 
-/-- **Complex elliptic curves with complex multiplication by `O`.** An elliptic curve `E` over `ℂ`
-has period-lattice multiplier ring `σ(O)` exactly when its `j`-invariant is the `j`-invariant of a
-proper ideal class of `O`. -/
+/-- *Complex elliptic curves with complex multiplication by {lean}`O`.* An elliptic curve {lean}`E`
+over $`\mathbb{C}` has period-lattice multiplier ring $`\sigma(O)` exactly when its
+{name}`j`-invariant is the {name}`j`-invariant of a proper ideal class of {lean}`O`. -/
 theorem leftOrder_periodLattice_eq_map_iff (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (E : WeierstrassCurve ℂ) [E.IsElliptic] :
     E.periodLattice.leftOrder = O.toSubalgebra.map σ.toIntAlgHom ↔

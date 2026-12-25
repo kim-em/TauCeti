@@ -11,55 +11,65 @@ public import TauCeti.RingTheory.MvPolynomial.FormIndex.Dehomogenize
 public import TauCeti.RingTheory.MvPolynomial.FormIndex.Specialization
 
 import TauCeti.NumberTheory.Height.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Roth lemma for the index along linear forms
 
-**Bombieri–Gubler's generalized Roth lemma** (`MvPolynomial.formIndex_le_of_degree_ratio`, Lemma
-7.5.19) bounds the index `MvPolynomial.formIndex d M P` of a nonzero multihomogeneous polynomial
-`P` in `m ≥ 1` blocks of variables `Fin m × ι` over a number field `K` along a family of linear
-forms `M : Fin m → ι → K`. Assuming partial block degrees `e h ≤ d h` with rapidly decreasing
-positive weights `0 < d h` satisfying `d (h + 1) ≤ σ d h` (`0 < σ ≤ 1 / 2`) and large projective
-heights of the forms,
+*Bombieri–Gubler's generalized Roth lemma* ({forward}`MvPolynomial.formIndex_le_of_degree_ratio`,
+Lemma 7.5.19) bounds the index $`\operatorname{formIndex}(d, M, P)` of a nonzero multihomogeneous
+polynomial $`P` in $`m \ge 1` blocks of variables {forward_lean}`Fin m × ι` over a number field $`K`
+along a family of linear forms {forward_lean}`(M : Fin m → ι → K)`. Assuming partial block degrees
+$`e h \le d h` with rapidly decreasing positive weights $`0 < d h` satisfying
+$`d (h + 1) \le \sigma d h` ($`0 < \sigma \le 1 / 2`) and large projective heights of the forms,
 
-`(card ι - 1) σ⁻¹ (h(P) + 4 m d 0 [K : ℚ]) ≤ d h · h(M h)`
+$`(\operatorname{card} \iota - 1) \sigma^{-1} (h(P) + 4 m d 0 [K : \mathbb{Q}]) \le d h \cdot h(M h)`
 
-for every block `h : Fin m` (on a nontrivial index type `ι`), the index satisfies
+for every block {forward_lean}`(h : Fin m)` (on a nontrivial index type $`\iota`), the index
+satisfies
 
-`formIndex d M P ≤ 2 m σ ^ (1 / 2 ^ (m - 1))`.
+$`\operatorname{formIndex}(d, M, P) \le 2 m \sigma^{1 / 2^{m - 1}}`.
 
-In Schmidt's proof of the Subspace Theorem, `P` is the multihomogeneous auxiliary polynomial built
-by Siegel's lemma, and `M h` is the normal form of the hyperplane `V(Q_h)` spanned by the
-approximation domain at `m` widely spaced levels `Q_0, …, Q_{m-1}` of growing height; the
+In Schmidt's proof of the Subspace Theorem, $`P` is the multihomogeneous auxiliary polynomial built
+by Siegel's lemma, and $`M h` is the normal form of the hyperplane $`V(Q_h)` spanned by the
+approximation domain at $`m` widely spaced levels $`Q_0, \ldots, Q_{m-1}` of growing height; the
 small-index bound produced here, combined with
-`MvPolynomial.exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero`, yields a low-order Hasse
-derivative of `P` that does not vanish identically on `∏ h, V(Q_h)`.
+{name (scope := "TauCeti.RingTheory.MvPolynomial.FormIndex.Hyperplane")}`MvPolynomial.exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero`,
+yields a low-order Hasse derivative of $`P` that does not vanish identically on $`\prod_h V(Q_h)`.
 
 ## Proof outline
 
-1. Because `[Nontrivial ι]` gives `card ι - 1 ≥ 1` and `4 m d 0 [K : ℚ] > 0`, the height hypothesis
-   forces `h(M h) > 0` and hence `M h ≠ 0` in every block `h`.
-2. By `Height.exists_logHeight_le_mul_logHeight₁_div`, each block `h` admits two distinct
-   coordinates `i₀ h ≠ i₁ h` with `M h (i₀ h) ≠ 0` such that
-   `h(M h) ≤ (card ι - 1) h₁(M h (i₁ h) / M h (i₀ h))`.
-3. Sequential minimal-exponent slicing (`MvPolynomial.exists_isMultiHomogeneous_formIndex_le`)
-   eliminates all variables outside `{i₀ h, i₁ h}`, producing a nonzero multihomogeneous polynomial
-   `Q` on `Fin m × Fin 2` of multidegree `e' ≤ e ≤ d` whose nonzero coefficients all occur among
-   those of `P` (so `h(Q) ≤ h(P)`) and whose index along `![-α h, 1]` at
-   `α h = - (M h (i₁ h) / M h (i₀ h))` is at least `formIndex d M P`.
-4. Dehomogenizing `Q` via `MvPolynomial.blockDehomogenize` preserves nonvanishing and height
-   (`MvPolynomial.IsMultiHomogeneous.logHeight_blockDehomogenize`) and equates the form index with
-   the affine weighted index `weightedIndex d α (blockDehomogenize Q)`
-   (`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize`).
-5. Applying Roth's lemma (`TauCeti.weightedIndex_le_of_logHeight_le`) to `blockDehomogenize Q` at
-   `α` concludes the proof.
+1. Because {forward_lean}`[Nontrivial ι]` gives $`\operatorname{card} \iota - 1 \ge 1` and
+   $`4 m d 0 [K : \mathbb{Q}] > 0`, the height hypothesis forces $`h(M h) > 0` and hence
+   $`M h \ne 0` in every block $`h`.
+2. By {name}`Height.exists_logHeight_le_mul_logHeight₁_div`, each block $`h` admits two distinct
+   coordinates $`i_0 h \ne i_1 h` with $`M h (i_0 h) \ne 0` such that
+   $`h(M h) \le (\operatorname{card} \iota - 1) h_1(M h (i_1 h) / M h (i_0 h))`.
+3. Sequential minimal-exponent slicing ({name}`MvPolynomial.exists_isMultiHomogeneous_formIndex_le`)
+   eliminates all variables outside $`\{i_0 h, i_1 h\}`, producing a nonzero multihomogeneous
+   polynomial $`Q` on {forward_lean}`Fin m × Fin 2` of multidegree $`e' \le e \le d` whose nonzero
+   coefficients all occur among those of $`P` (so $`h(Q) \le h(P)`) and whose index along
+   $`(-\alpha h, 1)` at $`\alpha h = -(M h (i_1 h) / M h (i_0 h))` is at least
+   $`\operatorname{formIndex}(d, M, P)`.
+4. Dehomogenizing $`Q` via {name}`MvPolynomial.blockDehomogenize` preserves nonvanishing and height
+   ({name}`MvPolynomial.IsMultiHomogeneous.logHeight_blockDehomogenize`) and equates the form index
+   with the affine weighted index
+   $`\operatorname{weightedIndex}(d, \alpha, \operatorname{blockDehomogenize}(Q))`
+   ({name}`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize`).
+5. Applying Roth's lemma ({name}`TauCeti.weightedIndex_le_of_logHeight_le`) to
+   $`\operatorname{blockDehomogenize}(Q)` at $`\alpha` concludes the proof.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 7.5.19.
-* Ralf Stephan, `DiophantineApproximation/GeneralizedRothLemma.lean` in `rwst/Subspace-Theorems`,
-  commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* Ralf Stephan,
+  [DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0).
 -/
 
 public section
@@ -73,12 +83,13 @@ section NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Generalized Roth lemma for the index along linear forms** (Bombieri–Gubler, Lemma 7.5.19).
-Let `P ≠ 0` be a multihomogeneous polynomial of multidegree `e ≤ d` in `m ≥ 1` blocks of variables
-`Fin m × ι` over a number field `K`, with `[Nontrivial ι]`, positive weights `d` satisfying
-`d (h + 1) ≤ σ d h` for `0 < σ ≤ 1 / 2`, and linear forms `M : Fin m → ι → K` satisfying
-`(card ι - 1) σ⁻¹ (h(P) + 4 m d 0 [K : ℚ]) ≤ d h · h(M h)` for every `h`. Then
-`formIndex d M P ≤ 2 m σ ^ (1 / 2 ^ (m - 1))`. -/
+/-- *Generalized Roth lemma for the index along linear forms* (Bombieri–Gubler, Lemma 7.5.19). Let
+$`P \ne 0` be a multihomogeneous polynomial of multidegree $`e \le d` in $`m \ge 1` blocks of
+variables {lean}`Fin m × ι` over a number field {lean}`K`, with {lean}`[Nontrivial ι]`, positive
+weights {lean}`d` satisfying $`d (h + 1) \le \sigma d h` for $`0 < \sigma \le 1 / 2`, and linear
+forms {lean}`M : Fin m → ι → K` satisfying
+$`(\operatorname{card} \iota - 1) \sigma^{-1} (h(P) + 4 m d 0 [K : \mathbb{Q}]) \le d h \cdot h(M h)`
+for every $`h`. Then $`\operatorname{formIndex}(d, M, P) \le 2 m \sigma^{1 / 2^{m - 1}}`. -/
 theorem formIndex_le_of_degree_ratio {m : ℕ} [NeZero m] {ι : Type*} [Fintype ι] [Nontrivial ι]
     {d e : Fin m → ℕ} {M : Fin m → ι → K} {P : MvPolynomial (Fin m × ι) K}
     (hP : P ≠ 0) (hPhom : IsMultiHomogeneous e P) (hed : ∀ h, e h ≤ d h)

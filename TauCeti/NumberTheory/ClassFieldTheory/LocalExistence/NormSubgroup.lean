@@ -139,7 +139,7 @@ theorem localGroundEquiv_apply_coe (V : OpenNormalSubgroup (AbsoluteGaloisGroup 
     (fixedField_ground_ofOpenNormal K V) x
 
 /-- The unit $`x \in K^x`, as an element of the ground level of the top layer, read in the ground
-level of the layer $`V \triangleleft G_K`, is `localGroundEquiv K V x`. -/
+level of the layer $`V \triangleleft G_K`, is {lean}`localGroundEquiv K V x`. -/
 theorem groundEquivOfOpenNormal_unitsLevelEquiv
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K)) (x : Kˣ) :
     NormalLayer.groundEquivOfOpenNormal (unitsFormation K) V

@@ -9,50 +9,58 @@ public import Mathlib.NumberTheory.Cyclotomic.Gal
 import Mathlib.Algebra.CharP.Two
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.NumberTheory.Cyclotomic.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional fields
 
-A field `F` is *exceptional* if it has characteristic zero and the Galois groups of the
-cyclotomic extensions `F(μ_{2^ν}) / F` are noncyclic for all large `ν`. Exceptionality decides
-the dyadic part of the numbers `w_i(F)` attached to `F` in the computation of the higher K-groups
-of fields.
+A field $`F` is _exceptional_ if it has characteristic zero and the Galois groups of the cyclotomic
+extensions $`F(\mu_{2^{\nu}}) / F` are noncyclic for all large $`\nu`. Exceptionality decides the
+dyadic part of the numbers $`w_i(F)` attached to $`F` in the computation of the higher K-groups of
+fields.
 
-Acting on the `2^ν`-th roots of unity, `Gal(F(μ_{2^ν}) / F)` is a subgroup of `(ZMod (2 ^ ν))ˣ`,
-and such a subgroup is noncyclic exactly when it contains `-1` and has more than two elements
-(`IsCyclotomicExtension.not_isCyclic_aut_two_pow_iff`). Noncyclicity at one level persists at all
-higher levels, which map onto it, and forces characteristic zero, since cyclotomic Galois groups
+Acting on the $`2^{\nu}`-th roots of unity, $`\operatorname{Gal}(F(\mu_{2^{\nu}}) / F)` is a
+subgroup of {forward_lean}`(ZMod (2 ^ ν))ˣ`, and such a subgroup is noncyclic exactly when it
+contains $`-1` and has more than two elements
+({name}`IsCyclotomicExtension.not_isCyclic_aut_two_pow_iff`). Noncyclicity at one level persists at
+all higher levels, which map onto it, and forces characteristic zero, since cyclotomic Galois groups
 are cyclic in positive characteristic. Over an exceptional field every two-power cyclotomic
 extension has an automorphism inverting its roots of unity.
 
-For example `ℚ` is exceptional, since `(ZMod (2 ^ ν))ˣ` is noncyclic for `ν ≥ 3`, but `ℚ(i)` is
-not: exceptionality descends from an extension to its base, but does not pass to extensions. A
-field containing a square root of `-1` or of `-2` is not exceptional. The criteria for number
-fields (a real place, a totally real intersection with `ℚ(μ_{2^∞})`, an odd discriminant) are in
-`TauCeti.NumberTheory.NumberField.Cyclotomic.Exceptional`.
+For example $`\mathbb{Q}` is exceptional, since {forward_lean}`(ZMod (2 ^ ν))ˣ` is noncyclic for
+$`\nu \ge 3`, but $`\mathbb{Q}(i)` is not: exceptionality descends from an extension to its base,
+but does not pass to extensions. A field containing a square root of $`-1` or of $`-2` is not
+exceptional. The criteria for number fields (a real place, a totally real intersection with
+$`\mathbb{Q}(\mu_{2^{\infty}})`, an odd discriminant) are in
+{module -checked}`TauCeti.NumberTheory.NumberField.Cyclotomic.Exceptional`.
 
 ## Main definitions
 
-* `TauCeti.IsExceptional F`: the field `F` is exceptional.
+* {forward}`TauCeti.IsExceptional` $`F`: the field $`F` is exceptional.
 
 ## Main results
 
-* `TauCeti.isExceptional_iff_eventually_not_isCyclic`: exceptionality may be tested on any models
-  of the two-power cyclotomic extensions.
-* `TauCeti.IsExceptional.of_not_isCyclic`: a field is exceptional once one two-power cyclotomic
-  extension has noncyclic Galois group.
-* `TauCeti.IsExceptional.exists_apply_eq_inv`: over an exceptional field, every two-power
+* {forward}`TauCeti.isExceptional_iff_eventually_not_isCyclic`: exceptionality may be tested on any
+  models of the two-power cyclotomic extensions.
+* {forward}`TauCeti.IsExceptional.of_not_isCyclic`: a field is exceptional once one two-power
+  cyclotomic extension has noncyclic Galois group.
+* {forward}`TauCeti.IsExceptional.exists_apply_eq_inv`: over an exceptional field, every two-power
   cyclotomic extension has an automorphism inverting the roots of unity.
-* `TauCeti.IsExceptional.of_extension`: exceptionality descends from an extension to its base.
-* `TauCeti.IsExceptional.of_irreducible_cyclotomic`, `TauCeti.IsExceptional.rat`: a field over
-  which `Φ_{2^ν}` is irreducible for some `ν ≥ 3` is exceptional; so is `ℚ`.
-* `TauCeti.IsExceptional.not_of_sqrt_neg_one_mem`, `TauCeti.IsExceptional.not_of_sqrt_neg_two_mem`,
-  `TauCeti.IsExceptional.not_of_charP`: a field containing a square root of `-1` or of `-2`, or of
-  positive characteristic, is not exceptional.
+* {forward}`TauCeti.IsExceptional.of_extension`: exceptionality descends from an extension to its
+  base.
+* {forward}`TauCeti.IsExceptional.of_irreducible_cyclotomic`, {forward}`TauCeti.IsExceptional.rat`:
+  a field over which $`\Phi_{2^{\nu}}` is irreducible for some $`\nu \ge 3` is exceptional; so is
+  $`\mathbb{Q}`.
+* {forward}`TauCeti.IsExceptional.not_of_sqrt_neg_one_mem`,
+  {forward}`TauCeti.IsExceptional.not_of_sqrt_neg_two_mem`,
+  {forward}`TauCeti.IsExceptional.not_of_charP`: a field containing a square root of $`-1` or of
+  $`-2`, or of positive characteristic, is not exceptional.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society (2013), Chapter VI, §2, the definition following
   Example 2.2.2.
 -/
@@ -63,8 +71,8 @@ open Filter Polynomial
 
 namespace TauCeti
 
-/-- A field `F` is *exceptional* if it has characteristic zero and the Galois group of the
-`2 ^ ν`-th cyclotomic extension of `F` is noncyclic for all large `ν`. -/
+/-- A field {lean}`F` is _exceptional_ if it has characteristic zero and the Galois group of the
+$`2^{\nu}`-th cyclotomic extension of {lean}`F` is noncyclic for all large $`\nu`. -/
 structure IsExceptional (F : Type*) [Field F] : Prop where
   /-- An exceptional field has characteristic zero. -/
   charZero : CharZero F
@@ -75,7 +83,7 @@ variable {F : Type*} [Field F]
 
 namespace IsExceptional
 
-/-- **Noncyclicity at one level suffices.** A field is exceptional as soon as the Galois group of
+/-- *Noncyclicity at one level suffices.* A field is exceptional as soon as the Galois group of
 one of its two-power cyclotomic extensions is noncyclic. Its characteristic is then zero, since
 cyclotomic Galois groups are cyclic in positive characteristic. -/
 theorem of_not_isCyclic (ν : ℕ) (L : Type*) [Field L] [Algebra F L]
@@ -101,9 +109,9 @@ theorem isExceptional_iff_eventually_not_isCyclic (L : ℕ → Type*) [∀ ν, F
 
 namespace IsExceptional
 
-/-- **Inversion at every level.** Over an exceptional field, every `2 ^ ν`-th cyclotomic extension
-has an automorphism inverting the `2 ^ ν`-th roots of unity: `-1` lies in the image of its Galois
-group in `(ZMod (2 ^ ν))ˣ`. -/
+/-- *Inversion at every level.* Over an exceptional field, every $`2^{\nu}`-th cyclotomic extension
+has an automorphism inverting the $`2^{\nu}`-th roots of unity: $`-1` lies in the image of its
+Galois group in {lean}`(ZMod (2 ^ ν))ˣ`. -/
 theorem exists_apply_eq_inv (h : IsExceptional F) (ν : ℕ) (L : Type*) [Field L] [Algebra F L]
     [IsCyclotomicExtension {2 ^ ν} F L] :
     ∃ σ : Gal(L/F), ∀ x : L, x ^ 2 ^ ν = 1 → σ x = x⁻¹ := by
@@ -112,8 +120,8 @@ theorem exists_apply_eq_inv (h : IsExceptional F) (ν : ℕ) (L : Type*) [Field 
   exact IsCyclotomicExtension.exists_apply_eq_inv_of_dvd F (pow_dvd_pow 2 hνμ) _ L
     ((IsCyclotomicExtension.not_isCyclic_aut_two_pow_iff F _).1 hμ).1
 
-/-- **Exceptionality descends to the base.** If an extension `E` of `F` is exceptional, so is
-`F`. The converse fails: `ℚ` is exceptional but `ℚ(i)` is not. -/
+/-- *Exceptionality descends to the base.* If an extension {lean}`E` of {lean}`F` is exceptional, so
+is {lean}`F`. The converse fails: $`\mathbb{Q}` is exceptional but $`\mathbb{Q}(i)` is not. -/
 theorem of_extension {E : Type*} [Field E] [Algebra F E] (h : IsExceptional E) :
     IsExceptional F := by
   have := h.charZero
@@ -122,8 +130,9 @@ theorem of_extension {E : Type*} [Field E] [Algebra F E] (h : IsExceptional E) :
   exact IsCyclotomicExtension.isCyclic_aut_of_isCyclic_aut (n := 2 ^ ν) F E _
     (CyclotomicField (2 ^ ν) F)
 
-/-- A field over which the cyclotomic polynomial `Φ_{2^ν}` is irreducible for some `ν ≥ 3` is
-exceptional: the Galois group of `F(μ_{2^ν}) / F` is then the noncyclic group `(ZMod (2 ^ ν))ˣ`. -/
+/-- A field over which the cyclotomic polynomial $`\Phi_{2^{\nu}}` is irreducible for some
+$`\nu \ge 3` is exceptional: the Galois group of $`F(\mu_{2^{\nu}}) / F` is then the noncyclic group
+{lean}`(ZMod (2 ^ ν))ˣ`. -/
 theorem of_irreducible_cyclotomic {ν : ℕ} (hν : 3 ≤ ν) (h : Irreducible (cyclotomic (2 ^ ν) F)) :
     IsExceptional F := by
   -- In characteristic two, `Φ_{2^ν} = (X - 1) ^ (2 ^ ν - 2 ^ (ν - 1))` is not irreducible.
@@ -143,12 +152,12 @@ theorem of_irreducible_cyclotomic {ν : ℕ} (hν : 3 ≤ ν) (h : Irreducible (
   rw [ZMod.isCyclic_units_two_pow_iff] at this
   omega
 
-/-- **`ℚ` is exceptional**, since `(ZMod 8)ˣ` is noncyclic. -/
+/-- *$`\mathbb{Q}` is exceptional*, since {lean}`(ZMod 8)ˣ` is noncyclic. -/
 theorem rat : IsExceptional ℚ :=
   of_irreducible_cyclotomic (ν := 3) le_rfl (cyclotomic.irreducible_rat (by norm_num))
 
-/-- **A field containing a square root of `-1` is not exceptional**: an automorphism of
-`F(μ₄) / F` fixes a fourth root of unity of `F`, so it does not invert it. -/
+/-- *A field containing a square root of $`-1` is not exceptional*: an automorphism of
+$`F(\mu_4) / F` fixes a fourth root of unity of {lean}`F`, so it does not invert it. -/
 theorem not_of_sqrt_neg_one_mem (h : IsSquare (-1 : F)) : ¬ IsExceptional F := by
   intro hF
   have := hF.charZero
@@ -165,8 +174,9 @@ theorem not_of_sqrt_neg_one_mem (h : IsSquare (-1 : F)) : ¬ IsExceptional F := 
   rw [← hs] at h1
   norm_num at h1
 
-/-- **A field containing a square root of `-2` is not exceptional**: an automorphism of
-`F(μ₈) / F` inverting the eighth roots of unity negates the square root `ζ + ζ ^ 3` of `-2`. -/
+/-- *A field containing a square root of $`-2` is not exceptional*: an automorphism of
+$`F(\mu_8) / F` inverting the eighth roots of unity negates the square root $`\zeta + \zeta^3` of
+$`-2`. -/
 theorem not_of_sqrt_neg_two_mem (h : IsSquare (-2 : F)) : ¬ IsExceptional F := by
   intro hF
   have := hF.charZero
@@ -197,7 +207,7 @@ theorem not_of_sqrt_neg_two_mem (h : IsSquare (-2 : F)) : ¬ IsExceptional F := 
   rw [ht, mul_zero] at hs
   norm_num at hs
 
-/-- **A field of positive characteristic is not exceptional.** -/
+/-- *A field of positive characteristic is not exceptional.* -/
 theorem not_of_charP (p : ℕ) [CharP F p] (hp : p ≠ 0) : ¬ IsExceptional F := fun hF ↦
   have := hF.charZero
   hp (CharP.eq F ‹_› (CharP.ofCharZero F))

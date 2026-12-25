@@ -15,43 +15,57 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
 import TauCeti.Topology.Algebra.Group.Profinite.Hopfian
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicUnits
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic ℤₚ-extension
 
-Suppose `L` contains primitive roots of unity of every `p`-power order. We define
-`cyclotomicZpExtension p K L` as the fixed field of the torsion subgroup of
-`Gal(cyclotomicTower p K L/K)`. Its Galois group over `K` identifies canonically with
-the image of `cyclotomicPrincipalCharacter`.
+Suppose $`L` contains primitive roots of unity of every $`p`-power order. We define
+{forward}`TauCeti.cyclotomicZpExtension` of $`p`, $`K` and $`L` as the fixed field of the torsion
+subgroup of $`\operatorname{Gal}(\operatorname{cyclotomicTower}(p, K, L)/K)`. Its Galois group over
+$`K` identifies canonically with the image of
+{forward (full := TauCeti.cyclotomicPrincipalCharacter)}`cyclotomicPrincipalCharacter`.
 
-* `nonempty_zpExtension_cyclotomicZpExtension_iff`: the fixed field is a ℤₚ-extension of `K`
-  exactly when this image is nontrivial. Over number fields the image is a full principal
-  unit subgroup at some depth, so choosing a generator gives coordinates in `ℤ_[p]`.
-* `cyclotomicZpExtension_unique`: every ℤₚ-extension of `K` in the tower equals this fixed field.
-* `restrictScalars_lift_cyclotomicZpExtension_eq_sup`: if `L` is Galois over an intermediate
-  field `M`, the fixed field over `M` is the compositum of `M` and the fixed field over `K`.
+* {forward (full := TauCeti.nonempty_zpExtension_cyclotomicZpExtension_iff)}`nonempty_zpExtension_cyclotomicZpExtension_iff`:
+  the fixed field is a ℤₚ-extension of $`K` exactly when this image is nontrivial. Over number
+  fields the image is a full principal unit subgroup at some depth, so choosing a generator gives
+  coordinates in $`\mathbb{Z}_p`.
+* {forward (full := TauCeti.cyclotomicZpExtension_unique)}`cyclotomicZpExtension_unique`: every
+  ℤₚ-extension of $`K` in the tower equals this fixed field.
+* {forward (full := TauCeti.restrictScalars_lift_cyclotomicZpExtension_eq_sup)}`restrictScalars_lift_cyclotomicZpExtension_eq_sup`:
+  if $`L` is Galois over an intermediate field $`M`, the fixed field over $`M` is the compositum of
+  $`M` and the fixed field over $`K`.
 
-If `K` contains a primitive `p ^ d`-th root of unity, with `0 < d` and `2 ≤ d` when `p = 2`, every
-value of the cyclotomic character is `≡ 1 mod p ^ d`, so Δ is trivial and the whole tower
-`K(μ_{p^∞})` is the cyclotomic ℤₚ-extension. If `d` is maximal, its layers are the levels.
+If $`K` contains a primitive $`p^d`-th root of unity, with $`0 < d` and $`2 \le d` when $`p = 2`,
+every value of the cyclotomic character is $`\equiv 1 \bmod p^d`, so Δ is trivial and the whole
+tower $`K(\mu_{p^{\infty}})` is the cyclotomic ℤₚ-extension. If $`d` is maximal, its layers are the
+levels.
 
-* `range_cyclotomicTowerCharacter_le_unitsPrincipal_iff`: the character is `≡ 1 mod p ^ n`
-  exactly when `K` contains a primitive `p ^ n`-th root of unity.
-* `cyclotomicTorsionSubgroup_eq_bot`, `cyclotomicZpExtension_eq_top`: under the hypothesis above,
-  Δ is trivial and the cyclotomic ℤₚ-extension is the whole tower.
-* `nonempty_zpExtension_cyclotomicTower_iff`: under the same hypothesis, `K(μ_{p^∞}) / K` is a
-  ℤₚ-extension exactly when `K` lacks some `p`-power root of unity.
-* `ZpExtension.exists_isPrimitiveRoot`: conversely, if `K(μ_{p^∞}) / K` is a ℤₚ-extension then
-  `K` contains a primitive `p`-th root of unity.
-* `ZpExtension.lift_layer_eq_adjoin_pow_eq_one`: if `K` contains a primitive `p ^ d`-th root of
-  unity but no primitive `p ^ (d + 1)`-th one, the `n`-th layer of `K(μ_{p^∞}) / K` is
-  `K(μ_{p^(d + n)})`.
+* {forward (full := TauCeti.range_cyclotomicTowerCharacter_le_unitsPrincipal_iff)}`range_cyclotomicTowerCharacter_le_unitsPrincipal_iff`:
+  the character is $`\equiv 1 \bmod p^n` exactly when $`K` contains a primitive $`p^n`-th root of
+  unity.
+* {forward (full := TauCeti.cyclotomicTorsionSubgroup_eq_bot)}`cyclotomicTorsionSubgroup_eq_bot`,
+  {forward (full := TauCeti.cyclotomicZpExtension_eq_top)}`cyclotomicZpExtension_eq_top`: under the
+  hypothesis above, Δ is trivial and the cyclotomic ℤₚ-extension is the whole tower.
+* {forward (full := TauCeti.nonempty_zpExtension_cyclotomicTower_iff)}`nonempty_zpExtension_cyclotomicTower_iff`:
+  under the same hypothesis, $`K(\mu_{p^{\infty}}) / K` is a ℤₚ-extension exactly when $`K` lacks
+  some $`p`-power root of unity.
+* {forward (full := TauCeti.ZpExtension.exists_isPrimitiveRoot)}`ZpExtension.exists_isPrimitiveRoot`:
+  conversely, if $`K(\mu_{p^{\infty}}) / K` is a ℤₚ-extension then $`K` contains a primitive $`p`-th
+  root of unity.
+* {forward (full := TauCeti.ZpExtension.lift_layer_eq_adjoin_pow_eq_one)}`ZpExtension.lift_layer_eq_adjoin_pow_eq_one`:
+  if $`K` contains a primitive $`p^d`-th root of unity but no primitive $`p^{d + 1}`-th one, the
+  $`n`-th layer of $`K(\mu_{p^{\infty}}) / K` is $`K(\mu_{p^{d + n}})`.
 
-The torsion projection `cyclotomicTeichmullerCharacter` takes values in the ambient units.
-At two, a negative sign can occur even if the full character image does not contain `-1`.
-The kernel of the **principal** part, not the image of the sign, cuts out the desired field.
+The torsion projection
+{forward (full := TauCeti.cyclotomicTeichmullerCharacter)}`cyclotomicTeichmullerCharacter` takes
+values in the ambient units. At two, a negative sign can occur even if the full character image does
+not contain $`-1`. The kernel of the *principal* part, not the image of the sign, cuts out the
+desired field.
 
-See Sharifi, *Iwasawa theory*, §3.1, Definitions 3.1.3 and 3.1.8 and Lemmas 3.1.5–3.1.7.
+See Sharifi, _Iwasawa theory_, §3.1, Definitions 3.1.3 and 3.1.8 and Lemmas 3.1.5–3.1.7.
 -/
 
 public section
@@ -64,20 +78,21 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (K L : Type*) [Field K] [Field L] [Algebra K L]
 
-/-- The subgroup Δ of `Gal(K(μ_{p^∞})/K)` consisting of automorphisms whose cyclotomic
-character values are torsion in `ℤ_[p]ˣ`. -/
+/-- The subgroup Δ of $`\operatorname{Gal}(K(\mu_{p^{\infty}})/K)` consisting of automorphisms whose
+cyclotomic character values are torsion in $`\mathbb{Z}_p^x`. -/
 def cyclotomicTorsionSubgroup : Subgroup Gal(cyclotomicTower p K L/K) :=
   (CommGroup.torsion ℤ_[p]ˣ).comap (cyclotomicTowerCharacter p K L)
 
-/-- The fixed field of `cyclotomicTorsionSubgroup` in the full tower over any base `K`.
-If `L` contains primitive roots of unity of every `p`-power order, this is a ℤₚ-extension
-exactly when the principal character is nontrivial
-(`nonempty_zpExtension_cyclotomicZpExtension_iff`). This holds whenever `K` is a number field. -/
+/-- The fixed field of {name}`cyclotomicTorsionSubgroup` in the full tower over any base {lean}`K`.
+If {lean}`L` contains primitive roots of unity of every {lean}`p`-power order, this is a
+ℤₚ-extension exactly when the principal character is nontrivial
+({forward}`nonempty_zpExtension_cyclotomicZpExtension_iff`). This holds whenever {lean}`K` is a
+number field. -/
 def cyclotomicZpExtension : IntermediateField K (cyclotomicTower p K L) :=
   fixedField (cyclotomicTorsionSubgroup p K L)
 
-/-- The finite part of the full character, obtained by lifting its reduction modulo `p`
-for odd `p` and modulo four for `p = 2`. -/
+/-- The finite part of the full character, obtained by lifting its reduction modulo {lean}`p`
+for odd {lean}`p` and modulo four for $`p = 2`. -/
 def cyclotomicTeichmullerCharacter : Gal(cyclotomicTower p K L/K) →* ℤ_[p]ˣ :=
   (padicUnitsSection p).comp ((PadicInt.unitsToZModPow (padicUnitsDepth p)).toMonoidHom.comp
     (cyclotomicTowerCharacter p K L))
@@ -126,7 +141,8 @@ theorem _root_.AlgEquiv.cyclotomicTeichmullerCharacter_mem_torsion
   rw [torsion_padicIntUnits_eq_range_section, σ.cyclotomicTeichmullerCharacter_apply]
   exact ⟨_, rfl⟩
 
-/-- The principal character takes values in `1 + pℤₚ` (in `1 + 4ℤ₂` at two). -/
+/-- The principal character takes values in $`1 + p\mathbb{Z}_p` (in $`1 + 4\mathbb{Z}_2` at two).
+-/
 theorem _root_.AlgEquiv.cyclotomicPrincipalCharacter_mem_unitsPrincipal
     (σ : Gal(cyclotomicTower p K L/K)) :
     cyclotomicPrincipalCharacter p K L σ ∈ unitsPrincipal p (padicUnitsDepth p) := by
@@ -224,8 +240,9 @@ theorem exists_range_cyclotomicPrincipalCharacter_eq_unitsPrincipal
   rintro _ ⟨σ, rfl⟩
   exact σ.cyclotomicPrincipalCharacter_mem_unitsPrincipal
 
-/-- If `L` contains primitive roots of unity of every `p`-power order, the cyclotomic fixed
-field is a ℤₚ-extension of `K` exactly when the principal character has nontrivial image. -/
+/-- If {lean}`L` contains primitive roots of unity of every {lean}`p`-power order, the cyclotomic
+fixed field is a ℤₚ-extension of {lean}`K` exactly when the principal character has nontrivial
+image. -/
 theorem nonempty_zpExtension_cyclotomicZpExtension_iff :
     Nonempty (ZpExtension p K (cyclotomicZpExtension p K L)) ↔
       (cyclotomicPrincipalCharacter p K L).range ≠ ⊥ := by
@@ -328,18 +345,18 @@ theorem restrictScalars_lift_cyclotomicZpExtension_eq_sup (M : IntermediateField
   exact (AlgHom.eqOn_fieldAdjoin_iff (φ := σ.toAlgHom) (ψ := AlgHom.id M L)
     (s := lift (cyclotomicZpExtension p K L))).symm
 
-/-! ### Base fields containing `p`-power roots of unity -/
+/-! ## Base fields containing $`p`-power roots of unity -/
 
-/-- If `σ` acts on `K(μ_{p^∞})` with cyclotomic character `≡ 1 mod p ^ n`, it fixes every root of
-unity of order dividing `p ^ n`. -/
+/-- If {lean}`σ` acts on $`K(\mu_{p^{\infty}})` with cyclotomic character $`\equiv 1 \bmod p^n`, it
+fixes every root of unity of order dividing $`p^n`. -/
 theorem apply_eq_self_of_cyclotomicTowerCharacter_mem_unitsPrincipal {n : ℕ}
     {σ : Gal(cyclotomicTower p K L/K)} (hσ : cyclotomicTowerCharacter p K L σ ∈ unitsPrincipal p n)
     {x : cyclotomicTower p K L} (hx : x ^ p ^ n = 1) : σ x = x := by
   rw [cyclotomicTowerCharacter_spec σ hx, mem_unitsPrincipal_iff_toZModPow.mp hσ,
     ZMod.val_one_eq_one_mod, ← pow_eq_pow_mod 1 hx, pow_one]
 
-/-- An automorphism of `K(μ_{p^∞})` fixes a primitive `p ^ n`-th root of unity exactly when its
-cyclotomic character is a principal unit of depth `n`, i.e. is `≡ 1 mod p ^ n`. -/
+/-- An automorphism of $`K(\mu_{p^{\infty}})` fixes a primitive $`p^n`-th root of unity exactly when
+its cyclotomic character is a principal unit of depth {lean}`n`, i.e. is $`\equiv 1 \bmod p^n`. -/
 theorem _root_.IsPrimitiveRoot.apply_eq_self_iff_cyclotomicTowerCharacter_mem_unitsPrincipal
     {n : ℕ} {ζ : cyclotomicTower p K L} (hζ : IsPrimitiveRoot ζ (p ^ n))
     (σ : Gal(cyclotomicTower p K L/K)) :
@@ -358,8 +375,9 @@ theorem _root_.IsPrimitiveRoot.apply_eq_self_iff_cyclotomicTowerCharacter_mem_un
   exact hζ.pow_inj (ZMod.val_lt _) hmod (h.trans (pow_one _).symm)
 
 variable (p K L) in
-/-- **The image of the cyclotomic character of `K(μ_{p^∞})` lies in `U^(n) = 1 + p ^ n ℤ_p`
-exactly when `K` contains a primitive `p ^ n`-th root of unity.** -/
+/-- *The image of the cyclotomic character of $`K(\mu_{p^{\infty}})` lies in
+$`U^n = 1 + p^n \mathbb{Z}_p` exactly when {lean}`K` contains a primitive $`p^n`-th root of unity.*
+-/
 theorem range_cyclotomicTowerCharacter_le_unitsPrincipal_iff (n : ℕ) :
     (cyclotomicTowerCharacter p K L).range ≤ unitsPrincipal p n ↔
       ∃ ζ : K, IsPrimitiveRoot ζ (p ^ n) := by
@@ -368,8 +386,8 @@ theorem range_cyclotomicTowerCharacter_le_unitsPrincipal_iff (n : ℕ) :
   rw [range_cyclotomicTowerCharacter, range_localCyclotomicCharacter_le_unitsPrincipal_iff]
 
 omit [∀ i, HasEnoughRootsOfUnity L (p ^ i)] in
-/-- If `K` contains a primitive `p ^ n`-th root of unity, every value of the cyclotomic character
-of `K(μ_{p^∞})` is a principal unit `≡ 1 mod p ^ n`. -/
+/-- If {lean}`K` contains a primitive $`p^n`-th root of unity, every value of the cyclotomic
+character of $`K(\mu_{p^{\infty}})` is a principal unit $`\equiv 1 \bmod p^n`. -/
 theorem cyclotomicTowerCharacter_mem_unitsPrincipal {n : ℕ}
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ n)) (σ : Gal(cyclotomicTower p K L/K)) :
     cyclotomicTowerCharacter p K L σ ∈ unitsPrincipal p n := by
@@ -380,9 +398,10 @@ theorem cyclotomicTowerCharacter_mem_unitsPrincipal {n : ℕ}
   have := hasEnoughRootsOfUnity_of_cyclotomicTowerCharacter_ne_one h
   exact (range_cyclotomicTowerCharacter_le_unitsPrincipal_iff p K L n).mpr hmu ⟨σ, rfl⟩
 
-/-- If `K` contains a primitive `p ^ d`-th root of unity, with `0 < d` and `2 ≤ d` when `p = 2`,
-then `Gal(K(μ_{p^∞})/K)` is torsion-free: the subgroup `Δ` of finite-order automorphisms is
-trivial. For odd `p` it suffices that `K` contains a primitive `p`-th root of unity. -/
+/-- If {lean}`K` contains a primitive $`p^d`-th root of unity, with $`0 < d` and $`2 \le d` when
+$`p = 2`, then $`\operatorname{Gal}(K(\mu_{p^{\infty}})/K)` is torsion-free: the subgroup $`\Delta`
+of finite-order automorphisms is trivial. For odd {lean}`p` it suffices that {lean}`K` contains a
+primitive {lean}`p`-th root of unity. -/
 theorem cyclotomicTorsionSubgroup_eq_bot {d : ℕ} (hd : 0 < d) (hd₂ : p = 2 → 2 ≤ d)
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ d)) : cyclotomicTorsionSubgroup p K L = ⊥ := by
   refine eq_bot_iff.mpr fun σ hσ ↦ ?_
@@ -392,18 +411,19 @@ theorem cyclotomicTorsionSubgroup_eq_bot {d : ℕ} (hd : 0 < d) (hd₂ : p = 2 �
     (cyclotomicTowerCharacter_mem_unitsPrincipal hmu σ) h
     ((cyclotomicTowerCharacter p K L).isOfFinOrder (mem_cyclotomicTorsionSubgroup_iff.mp hσ))
 
-/-- If `K` contains a primitive `p ^ d`-th root of unity, with `0 < d` and `2 ≤ d` when `p = 2`,
-the cyclotomic `ℤ_p`-extension is the whole tower `K(μ_{p^∞})`. -/
+/-- If {lean}`K` contains a primitive $`p^d`-th root of unity, with $`0 < d` and $`2 \le d` when
+$`p = 2`, the cyclotomic $`\mathbb{Z}_p`-extension is the whole tower $`K(\mu_{p^{\infty}})`. -/
 theorem cyclotomicZpExtension_eq_top {d : ℕ} (hd : 0 < d) (hd₂ : p = 2 → 2 ≤ d)
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ d)) : cyclotomicZpExtension p K L = ⊤ := by
   rw [cyclotomicZpExtension_def, cyclotomicTorsionSubgroup_eq_bot hd hd₂ hmu,
     IntermediateField.fixedField_bot]
 
-/-- **When `K(μ_{p^∞}) / K` is a `ℤ_p`-extension.** Let `K` contain a primitive
-`p ^ d`-th root of unity, with `0 < d` and `2 ≤ d` when `p = 2`. Then `K(μ_{p^∞}) / K` is a
-`ℤ_p`-extension exactly when `K` does not contain primitive roots of unity of every `p`-power order.
-For a number field this always holds
-(`TauCeti.NumberField.Units.exists_forall_exists_isPrimitiveRoot_pow_iff_le`). -/
+/-- *When $`K(\mu_{p^{\infty}}) / K` is a $`\mathbb{Z}_p`-extension.* Let {lean}`K` contain a
+primitive $`p^d`-th root of unity, with $`0 < d` and $`2 \le d` when $`p = 2`. Then
+$`K(\mu_{p^{\infty}}) / K` is a $`\mathbb{Z}_p`-extension exactly when {lean}`K` does not contain
+primitive roots of unity of every {lean}`p`-power order. For a number field this always holds
+({name (scope := "TauCeti.NumberTheory.NumberField.Units.Torsion")}`TauCeti.NumberField.Units.exists_forall_exists_isPrimitiveRoot_pow_iff_le`).
+-/
 theorem nonempty_zpExtension_cyclotomicTower_iff {d : ℕ} (hd : 0 < d) (hd₂ : p = 2 → 2 ≤ d)
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ d)) :
     Nonempty (ZpExtension p K (cyclotomicTower p K L)) ↔
@@ -434,8 +454,9 @@ theorem nonempty_zpExtension_cyclotomicTower_iff {d : ℕ} (hd : 0 < d) (hd₂ :
     obtain ⟨E⟩ := (nonempty_zpExtension_cyclotomicZpExtension_iff p K L).mpr hne
     exact ⟨E.ofAlgEquiv ((equivOfEq (cyclotomicZpExtension_eq_top hd hd₂ hmu)).trans topEquiv)⟩
 
-/-- **A `ℤ_p`-extension `K(μ_{p^∞}) / K` forces `μ_p ⊆ K`.** If `K(μ_{p^∞}) / K` carries a
-`ℤ_p`-extension structure, then `K` contains a primitive `p`-th root of unity. -/
+/-- *A $`\mathbb{Z}_p`-extension $`K(\mu_{p^{\infty}}) / K` forces $`\mu_p \subseteq K`.* If
+$`K(\mu_{p^{\infty}}) / K` carries a $`\mathbb{Z}_p`-extension structure, then {lean}`K` contains a
+primitive {lean}`p`-th root of unity. -/
 theorem ZpExtension.exists_isPrimitiveRoot (E : ZpExtension p K (cyclotomicTower p K L)) :
     ∃ ζ : K, IsPrimitiveRoot ζ p := by
   -- Every automorphism of a `ℤ_p`-extension is a `(p - 1)`-th power, so its character is
@@ -449,11 +470,12 @@ theorem ZpExtension.exists_isPrimitiveRoot (E : ZpExtension p K (cyclotomicTower
   rw [map_pow, mem_unitsPrincipal_one_iff_toZMod, Units.val_pow_eq_pow_val, map_pow]
   exact ZMod.pow_card_sub_one_eq_one ((Units.isUnit _).map PadicInt.toZMod).ne_zero
 
-/-- **The layers of `K(μ_{p^∞}) / K` are the cyclotomic levels.** Let `K` contain a primitive
-`p ^ d`-th root of unity but no primitive `p ^ (d + 1)`-th one, with `2 ≤ d` when `p = 2`; such a
-`d` is positive (`TauCeti.ZpExtension.exists_isPrimitiveRoot`). Then the `n`-th layer of the
-`ℤ_p`-extension `K(μ_{p^∞}) / K` is `K(μ_{p^(d + n)})`. In particular its first layer, the unique
-subextension of degree `p`, is `K(μ_{p^(d + 1)})`. -/
+/-- *The layers of $`K(\mu_{p^{\infty}}) / K` are the cyclotomic levels.* Let {lean}`K` contain a
+primitive $`p^d`-th root of unity but no primitive $`p^{d + 1}`-th one, with $`2 \le d` when
+$`p = 2`; such a {lean}`d` is positive ({name}`TauCeti.ZpExtension.exists_isPrimitiveRoot`). Then
+the {lean}`n`-th layer of the $`\mathbb{Z}_p`-extension $`K(\mu_{p^{\infty}}) / K` is
+$`K(\mu_{p^{d + n}})`. In particular its first layer, the unique subextension of degree {lean}`p`,
+is $`K(\mu_{p^{d + 1}})`. -/
 theorem ZpExtension.lift_layer_eq_adjoin_pow_eq_one (E : ZpExtension p K (cyclotomicTower p K L))
     {d : ℕ} (hd₂ : p = 2 → 2 ≤ d) (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ d))
     (hK : ¬ ∃ ζ : K, IsPrimitiveRoot ζ (p ^ (d + 1))) (n : ℕ) :

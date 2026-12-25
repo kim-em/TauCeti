@@ -14,47 +14,53 @@ import TauCeti.NumberTheory.DirichletCharacter.ArithmeticFunction
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ChangeLevel
 import TauCeti.NumberTheory.SumPrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz remainders of a Dirichlet character and of its primitive character
 
-For a Dirichlet character `χ` modulo `N`, write `χ°` for the primitive character inducing it and
-`E_χ` for its entire L-function (`DirichletCharacter.entireLFunction`: `L(s, χ)`, times `s - 1`
-if `χ` is principal). The corrected first Riesz sum
-`rieszSum (χ Λ) y + y (E_χ′/E_χ)(1)` of `χ` differs from that of `χ°` by at most
-`2 (1 + log y) log N` for `y ≥ 1`.
+For a Dirichlet character $`\chi` modulo $`N`, write $`\chi^\circ` for the primitive character
+inducing it and $`E_{\chi}` for its entire L-function ({name}`DirichletCharacter.entireLFunction`:
+$`L(s, \chi)`, times $`s - 1` if $`\chi` is principal). The corrected first Riesz sum
+$`\operatorname{rieszSum}(\chi \Lambda, y) + y (E_{\chi}'/E_{\chi})(1)` of $`\chi` differs from that
+of $`\chi^\circ` by at most $`2 (1 + \log y) \log N` for $`y \ge 1`.
 
-The coefficients `χ(n) Λ(n)` and `χ°(n) Λ(n)` differ only at the powers `p ^ k` of the primes
-`p ∣ N`, where the first vanishes and the second is `χ°(p) ^ k log p`; and `E_χ` is `E_{χ°}` times
-the Euler factors `1 - χ°(p) p ^ (-s)` of these primes. At each such prime, the terms with
-`p ^ k ≤ y` of the logarithmic derivative of the Euler factor at `1` cancel against the Riesz
-weights `y / p ^ k`, leaving at most `log y / log p` terms of size at most `log p` and a geometric
-tail of size at most `2 log p`.
+The coefficients $`\chi(n) \Lambda(n)` and $`\chi^\circ(n) \Lambda(n)` differ only at the powers
+$`p^k` of the primes $`p \mid N`, where the first vanishes and the second is
+$`\chi^\circ(p)^k \log p`; and $`E_{\chi}` is $`E_{\chi^\circ}` times the Euler factors
+$`1 - \chi^\circ(p) p^{-s}` of these primes. At each such prime, the terms with $`p^k \le y` of the
+logarithmic derivative of the Euler factor at $`1` cancel against the Riesz weights $`y / p^k`,
+leaving at most $`\log y / \log p` terms of size at most $`\log p` and a geometric tail of size at
+most $`2 \log p`.
 
-When `χ` is principal, so is `χ°`, and the Riesz remainder of either one also subtracts
-`y log y - y`; these terms cancel in the difference, which is therefore the one bounded here.
-`TauCeti.PrimitiveDirichletCharacter.rieszRemainder_of` rewrites the bundled remainder of `χ°`
-in this form. For the principal character modulo a prime `p`, the exact difference at
-`y ≥ 1` is `log p · (K + y / (p ^ K · (p - 1)))`, where `K = ⌊log_p y⌋`.
-It grows without bound, already for the principal character modulo two.
+When $`\chi` is principal, so is $`\chi^\circ`, and the Riesz remainder of either one also subtracts
+$`y \log y - y`; these terms cancel in the difference, which is therefore the one bounded here.
+{name (scope := "TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz")}`TauCeti.PrimitiveDirichletCharacter.rieszRemainder_of`
+rewrites the bundled remainder of $`\chi^\circ` in this form. For the principal character modulo a
+prime $`p`, the exact difference at $`y \ge 1` is $`\log p \cdot (K + y / (p^K \cdot (p - 1)))`,
+where $`K = \lfloor\log_p y\rfloor`. It grows without bound, already for the principal character
+modulo two.
 
 ## Main results
 
-* `DirichletCharacter.rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter`:
+* {forward}`DirichletCharacter.rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter`:
   the exact correction as a sum over prime factors of the modulus.
-* `DirichletCharacter.rieszSum_add_mul_logDeriv_entireLFunction_one_sub_of_prime`:
+* {forward}`DirichletCharacter.rieszSum_add_mul_logDeriv_entireLFunction_one_sub_of_prime`:
   the correction for the principal character at a prime modulus.
-* `DirichletCharacter.rieszSum_ite_dvd_mul_vonMangoldt`: the first Riesz sum of `ψ Λ` restricted
-  to the multiples of a prime `p` is `∑_{1 ≤ k, p ^ k ≤ y} ψ(p) ^ k log p (y / p ^ k - 1)`.
-* `DirichletCharacter.norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter_le`:
-  for `y ≥ 1`, the corrected first Riesz sums of `χ` and of `χ°` differ by at most
-  `2 (1 + log y) log N`.
+* {forward}`DirichletCharacter.rieszSum_ite_dvd_mul_vonMangoldt`: the first Riesz sum of
+  $`\psi \Lambda` restricted to the multiples of a prime $`p` is
+  $`\sum_{1 \le k, p^k \le y} \psi(p)^k \log p (y / p^k - 1)`.
+* {forward}`DirichletCharacter.norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter_le`:
+  for $`y \ge 1`, the corrected first Riesz sums of $`\chi` and of $`\chi^\circ` differ by at most
+  $`2 (1 + \log y) \log N`.
 
 ## References
 
-* David Loeffler and Michael Stoll, `DirichletCharacter.LFunction_changeLevel` in
-  `Mathlib.NumberTheory.LSeries.DirichletContinuation`: the deleted Euler factors under a change
-  of level.
+* David Loeffler and Michael Stoll, {name}`DirichletCharacter.LFunction_changeLevel` in
+  {module}`Mathlib.NumberTheory.LSeries.DirichletContinuation`: the deleted Euler factors under a
+  change of level.
 -/
 
 public section
@@ -63,9 +69,9 @@ open ArithmeticFunction Filter Finset TauCeti
 
 namespace DirichletCharacter
 
-/-- The first Riesz sum of the twisted von Mangoldt coefficients `ψ(n) Λ(n)` restricted to the
-multiples `n` of a prime `p` is a sum over the powers `p ^ k ≤ y`, `k ≥ 1`:
-`∑_{1 ≤ k ≤ log_p ⌊y⌋} log p · ψ(p) ^ k (y / p ^ k - 1)`. -/
+/-- The first Riesz sum of the twisted von Mangoldt coefficients $`\psi(n) \Lambda(n)` restricted to
+the multiples $`n` of a prime {lean}`p` is a sum over the powers $`p^k \le y`, $`k \ge 1`:
+$`\sum_{1 \le k \le \log_p \lfloor y\rfloor} \log p \cdot \psi(p)^k (y / p^k - 1)`. -/
 theorem rieszSum_ite_dvd_mul_vonMangoldt {M : ℕ} (ψ : DirichletCharacter ℂ M) {p : ℕ}
     (hp : p.Prime) (y : ℝ) :
     rieszSum (fun n ↦ if p ∣ n then ψ n * (Λ n : ℂ) else 0) y =
@@ -87,9 +93,9 @@ theorem rieszSum_ite_dvd_mul_vonMangoldt {M : ℕ} (ψ : DirichletCharacter ℂ 
     rw [Nat.log_of_lt (not_le.mp fun h ↦ hp' (Nat.mem_primesLE.mpr ⟨h, hp⟩))]
     simp
 
-/-- For `r = w / p ≠ 1`, minus the Riesz terms `log p · w ^ k (y / p ^ k - 1)`, `1 ≤ k ≤ K`,
-plus `y` times the logarithmic derivative at `1` of the Euler factor `1 - w p ^ (-s)`, is
-`log p · (∑_{1 ≤ k ≤ K} w ^ k + y r ^ (K + 1) / (1 - r))`. -/
+/-- For $`r = w / p \ne 1`, minus the Riesz terms $`\log p \cdot w^k (y / p^k - 1)`,
+$`1 \le k \le K`, plus {lean}`y` times the logarithmic derivative at $`1` of the Euler factor
+$`1 - w p^{-s}`, is $`\log p \cdot (\sum_{1 \le k \le K} w^k + y r^{K + 1} / (1 - r))`. -/
 private theorem neg_sum_add_mul_eq {p : ℕ} {w : ℂ} (hr1 : w / p ≠ 1) (y : ℝ) (K : ℕ) :
     -(∑ k ∈ Icc 1 K, (Real.log p : ℂ) * w ^ k * ((y : ℂ) / (p : ℂ) ^ k - 1)) +
       y * (w * (p : ℂ) ^ (-1 : ℂ) * Complex.log p / (1 - w * (p : ℂ) ^ (-1 : ℂ))) =
@@ -149,8 +155,8 @@ theorem rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter {N : �
     (χ.primitiveCharacter.norm_le_one p) (by rw [h, sub_self])
 
 /-- At prime modulus the principal character omits precisely the powers of that prime.
-Writing `K = ⌊log_p y⌋` for `y ≥ 1`, its Riesz remainder differs from that of the
-trivial character of conductor one by `log p · (K + y / (p ^ K · (p - 1)))`. -/
+Writing $`K = \lfloor\log_p y\rfloor` for $`y \ge 1`, its Riesz remainder differs from that of the
+trivial character of conductor one by $`\log p \cdot (K + y / (p^K \cdot (p - 1)))`. -/
 theorem rieszSum_add_mul_logDeriv_entireLFunction_one_sub_of_prime {p : ℕ}
     [hp : Fact p.Prime] (y : ℝ) :
     (rieszSum (fun n ↦ (1 : DirichletCharacter ℂ p) n * (Λ n : ℂ)) y +
@@ -245,11 +251,12 @@ private theorem norm_sum_add_tail_le (p : ℕ) {w : ℂ} (hw : ‖w‖ ≤ 1) {y
     _ ≤ 2 * (1 + Real.log y) * Real.log p := by
         linarith [mul_nonneg hly (sub_nonneg.mpr hL2)]
 
-/-- **Riesz remainders of a character and of its primitive character.** For a Dirichlet
-character `χ` modulo `N` with primitive character `χ°` and `y ≥ 1`, the corrected first Riesz sums
-`rieszSum (χ Λ) y + y (E_χ′/E_χ)(1)` and `rieszSum (χ° Λ) y + y (E_{χ°}′/E_{χ°})(1)`, with
-`E` the entire L-function (`DirichletCharacter.entireLFunction`), differ by at most
-`2 (1 + log y) log N`. -/
+/-- *Riesz remainders of a character and of its primitive character.* For a Dirichlet character
+{lean}`χ` modulo {lean}`N` with primitive character $`\chi^\circ` and $`y \ge 1`, the corrected
+first Riesz sums $`\operatorname{rieszSum}(\chi \Lambda, y) + y (E_{\chi}'/E_{\chi})(1)` and
+$`\operatorname{rieszSum}(\chi^\circ \Lambda, y) + y (E_{\chi^\circ}'/E_{\chi^\circ})(1)`, with $`E`
+the entire L-function ({name}`DirichletCharacter.entireLFunction`), differ by at most
+$`2 (1 + \log y) \log N`. -/
 theorem norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter_le {N : ℕ}
     [NeZero N] (χ : DirichletCharacter ℂ N) {y : ℝ} (hy : 1 ≤ y) :
     ‖(rieszSum (fun n ↦ χ n * (Λ n : ℂ)) y + y * logDeriv χ.entireLFunction 1) -

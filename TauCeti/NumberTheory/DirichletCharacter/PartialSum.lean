@@ -17,20 +17,24 @@ import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.Data.Nat.Interval
 import TauCeti.NumberTheory.DirichletCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial sums of nonprincipal Dirichlet characters
 
 The sum of a nonprincipal character over a full period vanishes. Consequently its partial
 sums depend only on the endpoint modulo the level, and for characters valued in a normed
-field their norms are bounded by the level, hence are `O(1)` at infinity. This cancellation is
+field their norms are bounded by the level, hence are $`O(1)` at infinity. This cancellation is
 the input to partial summation estimates for continued Dirichlet L-functions.
 
-Bounds on partial sums survive sieving: if every partial sum `∑ n ∈ Icc 1 K, χ n` has norm at
-most `B`, then every partial sum over the `n` prime to `m` has norm at most `2 ^ ω m * B`
-(`DirichletCharacter.norm_sum_Icc_filter_coprime_le_two_pow_mul`). Removing the multiples of one
-prime `p` subtracts `χ p` times a partial sum of the same kind up to `K / p`. This turns bounds for
-a primitive character into bounds for the imprimitive characters it induces.
+Bounds on partial sums survive sieving: if every partial sum
+$`\sum_{n \in \operatorname{Icc}(1, K)} \chi(n)` has norm at most $`B`, then every partial sum over
+the $`n` prime to $`m` has norm at most $`2^{\omega(m)} \cdot B`
+({forward}`DirichletCharacter.norm_sum_Icc_filter_coprime_le_two_pow_mul`). Removing the multiples
+of one prime $`p` subtracts $`\chi p` times a partial sum of the same kind up to $`K / p`. This
+turns bounds for a primitive character into bounds for the imprimitive characters it induces.
 -/
 
 public section
@@ -71,7 +75,7 @@ theorem norm_sum_Icc_le_level {F : Type*} [NormedField F]
     _ ≤ (N : ℝ) := by simpa using (Nat.cast_le.mpr (Nat.mod_lt (n + 1) (NeZero.pos N)).le :
       (((n + 1) % N : ℕ) : ℝ) ≤ N)
 
-/-- Partial sums of a nonprincipal character valued in a normed field are `O(1)` at infinity. -/
+/-- Partial sums of a nonprincipal character valued in a normed field are $`O(1)` at infinity. -/
 theorem isBigO_sum_Icc_one {F : Type*} [NormedField F]
     (χ : DirichletCharacter F N) (hχ : χ ≠ 1) :
     (fun n : ℕ ↦ ∑ k ∈ Icc 1 n, χ k) =O[atTop] fun _ ↦ (1 : ℝ) :=
@@ -79,8 +83,8 @@ theorem isBigO_sum_Icc_one {F : Type*} [NormedField F]
 
 end Level
 
-/-- A level-zero Dirichlet character contributes only at `1` on the naturals, so its
-weighted sum vanishes if the weight vanishes at `1`. -/
+/-- A level-zero Dirichlet character contributes only at $`1` on the naturals, so its
+weighted sum vanishes if the weight vanishes at $`1`. -/
 theorem sum_mul_eq_zero_of_level_zero {R : Type*} [CommSemiring R]
     (χ : DirichletCharacter R 0) (s : Finset ℕ) (f : ℕ → R) (hf : f 1 = 0) :
     ∑ n ∈ s, χ n * f n = 0 := by
@@ -91,7 +95,7 @@ theorem sum_mul_eq_zero_of_level_zero {R : Type*} [CommSemiring R]
       simpa only [ZMod.isUnit_iff_coprime, Nat.coprime_zero_right] using hn
     rw [χ.map_nonunit hunit, zero_mul]
 
-/-- The partial sums of `χ(n) log n / n` are uniformly bounded for any nonprincipal
+/-- The partial sums of $`\chi(n) \log n / n` are uniformly bounded for any nonprincipal
 complex Dirichlet character. -/
 theorem exists_norm_sum_mul_log_div_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
     ∃ B : ℝ, ∀ m : ℕ, ‖∑ n ∈ Ioc 0 m, χ n * (Real.log n : ℂ) / (n : ℂ)‖ ≤ B := by
@@ -132,8 +136,8 @@ open scoped ArithmeticFunction.omega
 
 variable {F : Type*} [NormedField F]
 
-/-- Sieving the partial sums of `χ` by a finite set `s` of primes: one prime at a time, removing
-the multiples of `p` subtracts `χ p` times a sieved partial sum up to `K / p`. -/
+/-- Sieving the partial sums of {lean}`χ` by a finite set {lean}`s` of primes: one prime at a time,
+removing the multiples of $`p` subtracts $`\chi p` times a sieved partial sum up to $`K / p`. -/
 private lemma norm_sum_Icc_filter_forall_not_dvd_le (χ : DirichletCharacter F N) {B : ℝ}
     (hB : ∀ K : ℕ, ‖∑ n ∈ Icc 1 K, χ n‖ ≤ B) {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) (K : ℕ) :
     ‖∑ n ∈ Icc 1 K with ∀ p ∈ s, ¬ p ∣ n, χ n‖ ≤ 2 ^ #s * B := by
@@ -170,9 +174,9 @@ private lemma norm_sum_Icc_filter_forall_not_dvd_le (χ : DirichletCharacter F N
           · exact ih' (K / p)
       _ = _ := by ring
 
-/-- **Sieving bounded character sums.** If every partial sum `∑ n ∈ Icc 1 K, χ n` of a
-Dirichlet character valued in a normed field has norm at most `B`, then every partial sum over
-the `n` prime to `m` has norm at most `2 ^ ω m * B`. -/
+/-- *Sieving bounded character sums.* If every partial sum {lean}`∑ n ∈ Icc 1 K, χ n` of a
+Dirichlet character valued in a normed field has norm at most {lean}`B`, then every partial sum over
+the $`n` prime to {lean}`m` has norm at most {lean}`2 ^ ω m * B`. -/
 theorem norm_sum_Icc_filter_coprime_le_two_pow_mul (χ : DirichletCharacter F N) {B : ℝ}
     (hB : ∀ K : ℕ, ‖∑ n ∈ Icc 1 K, χ n‖ ≤ B) (m K : ℕ) :
     ‖∑ n ∈ Icc 1 K with n.Coprime m, χ n‖ ≤ 2 ^ ω m * B := by

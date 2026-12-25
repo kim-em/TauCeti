@@ -7,61 +7,78 @@ module
 
 public import TauCeti.NumberTheory.ComplexMultiplication.IdealClass.Picard
 import TauCeti.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the Picard group on lattices with complex multiplication
 
-Let `K` be an imaginary quadratic field, oriented by an embedding `σ : K →+* ℂ`, and let `O` be an
-order of `K`. The lattices `Λ ⊆ ℂ` whose multiplier ring `{α ∈ ℂ | α Λ ⊆ Λ}` is exactly `σ(O)`
-are, up to homothety, in bijection with `Pic(O)`
-(`TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass`). This file makes `Pic(O)`
-act on these homothety classes and describes the action on lattices, on `j`-invariants and on
-complex elliptic curves:
+Let $`K` be an imaginary quadratic field, oriented by an embedding $`\sigma`, a ring homomorphism
+from $`K` to $`\mathbb{C}`, and let $`O` be an order of $`K`. The lattices
+$`\Lambda \subseteq \mathbb{C}` whose multiplier ring
+$`\{\alpha \in \mathbb{C} \mid \alpha \Lambda \subseteq \Lambda\}` is exactly $`\sigma(O)` are, up
+to homothety, in bijection with $`\operatorname{Pic}(O)`
+({name}`TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass`). This file makes
+$`\operatorname{Pic}(O)` act on these homothety classes and describes the action on lattices, on
+$`j`-invariants and on complex elliptic curves:
 
-* `Pic(O)` acts on the homothety classes of lattices with multiplier ring `σ(O)` through that
-  bijection (`NumberFieldOrder.instMulActionPicHomothetyClass`), so the bijection is equivariant
-  (`NumberFieldOrder.picEquivHomothetyClass_mul`) and the action is simply transitive
-  (`NumberFieldOrder.instIsPretransitivePicHomothetyClass`,
-  `NumberFieldOrder.stabilizer_pic_eq_bot`);
-* for an invertible ideal `𝔞` the product `σ(𝔞) Λ` is again a period lattice
-  (`NumberFieldOrder.exists_periodPair_lattice_eq_mul`), and the class `[𝔞]` sends the homothety
-  class of `Λ` to that of `σ(𝔞) Λ` (`NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul`);
-* on `j`-invariants, `[𝔞]` sends `j(Λ)` to `j(σ(𝔞) Λ)`: if `j(Λ)` is the `j`-invariant of
-  `d ∈ Pic(O)`, then `j(σ(𝔞) Λ)` is that of `[𝔞] d`
-  (`NumberFieldOrder.weierstrassCurve_j_eq_picJInvariant_mkPic_mul`);
-* in the separate module `TauCeti.NumberTheory.ComplexMultiplication.Ideal.Isogeny`, for a nonzero
-  integral ideal `𝔫`, the lattice `σ(𝔫) Λ` lies in `Λ`
-  (`NumberFieldOrder.lattice_mul_le_lattice`), and the identity of `ℂ` induces an isogeny
-  `ℂ / σ(𝔫) Λ → ℂ / Λ` whose kernel has `#(O / 𝔫)` points
-  (`NumberFieldOrder.natCard_ker_scalarPointHom_one_of_lattice_eq_mul`). So the action of the class
-  of an invertible integral ideal `𝔫` is realized by an isogeny of degree `#(O / 𝔫)` onto the
-  original curve.
+* $`\operatorname{Pic}(O)` acts on the homothety classes of lattices with multiplier ring
+  $`\sigma(O)` through that bijection
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.instMulActionPicHomothetyClass)}`NumberFieldOrder.instMulActionPicHomothetyClass`),
+  so the bijection is equivariant
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass_mul)}`NumberFieldOrder.picEquivHomothetyClass_mul`)
+  and the action is simply transitive
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.instIsPretransitivePicHomothetyClass)}`NumberFieldOrder.instIsPretransitivePicHomothetyClass`,
+  {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.stabilizer_pic_eq_bot)}`NumberFieldOrder.stabilizer_pic_eq_bot`);
+* for an invertible ideal $`\mathfrak{a}` the product $`\sigma(\mathfrak{a}) \Lambda` is again a
+  period lattice
+  ({name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.exists_periodPair_lattice_eq_mul)}`NumberFieldOrder.exists_periodPair_lattice_eq_mul`),
+  and the class $`[\mathfrak{a}]` sends the homothety class of $`\Lambda` to that of
+  $`\sigma(\mathfrak{a}) \Lambda`
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul)}`NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul`);
+* on $`j`-invariants, $`[\mathfrak{a}]` sends $`j(\Lambda)` to $`j(\sigma(\mathfrak{a}) \Lambda)`:
+  if $`j(\Lambda)` is the $`j`-invariant of $`d \in \operatorname{Pic}(O)`, then
+  $`j(\sigma(\mathfrak{a}) \Lambda)` is that of $`[\mathfrak{a}] d`
+  ({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.weierstrassCurve_j_eq_picJInvariant_mkPic_mul)}`NumberFieldOrder.weierstrassCurve_j_eq_picJInvariant_mkPic_mul`);
+* in the separate module
+  {module -checked}`TauCeti.NumberTheory.ComplexMultiplication.Ideal.Isogeny`, for a nonzero
+  integral ideal $`\mathfrak{n}`, the lattice $`\sigma(\mathfrak{n}) \Lambda` lies in $`\Lambda`
+  ({name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.lattice_mul_le_lattice)}`NumberFieldOrder.lattice_mul_le_lattice`),
+  and the identity of $`\mathbb{C}` induces an isogeny
+  $`\mathbb{C} / \sigma(\mathfrak{n}) \Lambda \to \mathbb{C} / \Lambda` whose kernel has
+  $`\#(O / \mathfrak{n})` points
+  ({name (scope := "TauCeti.NumberTheory.ComplexMultiplication.Ideal.Isogeny")}`TauCeti.GlobalNumberFields.NumberFieldOrder.natCard_ker_scalarPointHom_one_of_lattice_eq_mul`).
+  So the action of the class of an invertible integral ideal $`\mathfrak{n}` is realized by an
+  isogeny of degree $`\#(O / \mathfrak{n})` onto the original curve.
 
-The order, the field and the orientation are arbitrary. For the order of discriminant `-n` of the
-model `ℚ(√-n)` with its distinguished embedding, the action was constructed through binary
-quadratic forms in `TauCeti.NumberTheory.BinaryQuadraticForm.PicAction`. The action is stated with
-the convention `[𝔞] • [Λ] = [σ(𝔞) Λ]`; Silverman uses the inverse convention `[𝔞] • [Λ] = [𝔞⁻¹ Λ]`.
+The order, the field and the orientation are arbitrary. For the order of discriminant $`-n` of the
+model $`\mathbb{Q}(\sqrt{-}n)` with its distinguished embedding, the action was constructed through
+binary quadratic forms in {module -checked}`TauCeti.NumberTheory.BinaryQuadraticForm.PicAction`. The
+action is stated with the convention
+$`[\mathfrak{a}] \cdot [\Lambda] = [\sigma(\mathfrak{a}) \Lambda]`; Silverman uses the inverse
+convention $`[\mathfrak{a}] \cdot [\Lambda] = [\mathfrak{a}^{-1} \Lambda]`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.instMulActionPicHomothetyClass`: the action of
-  `Pic(O)` on homothety classes of lattices with multiplier ring `σ(O)`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.instMulActionPicHomothetyClass`: the action
+  of $`\operatorname{Pic}(O)` on homothety classes of lattices with multiplier ring $`\sigma(O)`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul`:
-  `[𝔞] • [Λ] = [σ(𝔞) Λ]`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.instIsPretransitivePicHomothetyClass`,
-  `TauCeti.GlobalNumberFields.NumberFieldOrder.stabilizer_pic_eq_bot`: the action is simply
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul`:
+  $`[\mathfrak{a}] \cdot [\Lambda] = [\sigma(\mathfrak{a}) \Lambda]`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.instIsPretransitivePicHomothetyClass`,
+  {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.stabilizer_pic_eq_bot`: the action is simply
   transitive.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.weierstrassCurve_j_eq_picJInvariant_mkPic_mul`: the
-  action on `j`-invariants.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.weierstrassCurve_j_eq_picJInvariant_mkPic_mul`:
+  the action on $`j`-invariants.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §II.1, Proposition 1.2.
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §10.C and §11.A.
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §10.C and §11.A.
 -/
 
 public noncomputable section
@@ -74,9 +91,10 @@ variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K} {σ : K 
 
 /-! ### Products of ideal lattices with CM lattices -/
 
-/-- **The ideal-class action on lattices.** Let `Λ` be the lattice of `L`, whose homothety class
-corresponds to `d ∈ Pic(O)`, and let `𝔞` be an invertible ideal of `O` with lattice `σ(𝔞)`. Then
-the homothety class of `σ(𝔞) Λ` corresponds to `[𝔞] d`. -/
+/-- *The ideal-class action on lattices.* Let $`\Lambda` be the lattice of {lean}`L`, whose
+homothety class corresponds to $`d \in \operatorname{Pic}(O)`, and let {lean}`𝔞` be an invertible
+ideal of {lean}`O` with lattice $`\sigma(\mathfrak{a})`. Then the homothety class of
+$`\sigma(\mathfrak{a}) \Lambda` corresponds to $`[\mathfrak{a}] d`. -/
 theorem coe_picEquivHomothetyClass_mkPic_mul (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) {𝔞 : O.invertibleProperFractionalIdeals} {d : Pic O}
     {A L L' : PeriodPair}
@@ -99,9 +117,10 @@ theorem coe_picEquivHomothetyClass_mkPic_mul (hK : Module.finrank ℚ K = 2)
     ← PeriodPairHomothetyClass.mk_smul c, PeriodPairHomothetyClass.mk_eq_of_lattice_eq]
   rw [hL', hc, PeriodPair.lattice_smul, PeriodPair.lattice_smul, Submodule.mul_map_mulLeft, hPAM]
 
-/-- **The ideal-class action on CM `j`-invariants.** If the lattice `Λ` of `L` has the
-`j`-invariant of `d ∈ Pic(O)` and `𝔞` is an invertible ideal of `O` with lattice `σ(𝔞)`, then
-`σ(𝔞) Λ` has the `j`-invariant of `[𝔞] d`. -/
+/-- *The ideal-class action on CM $`j`-invariants.* If the lattice $`\Lambda` of {lean}`L` has the
+$`j`-invariant of $`d \in \operatorname{Pic}(O)` and {lean}`𝔞` is an invertible ideal of {lean}`O`
+with lattice $`\sigma(\mathfrak{a})`, then $`\sigma(\mathfrak{a}) \Lambda` has the $`j`-invariant of
+$`[\mathfrak{a}] d`. -/
 theorem weierstrassCurve_j_eq_picJInvariant_mkPic_mul (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) {𝔞 : O.invertibleProperFractionalIdeals} {d : Pic O}
     {A L L' : PeriodPair}
@@ -121,25 +140,27 @@ section Action
 
 variable [Algebra.IsQuadraticExtension ℚ K] [IsTotallyComplex K]
 
-/-- **The ideal-class action on CM lattices.** `Pic(O)` acts on the homothety classes of lattices
-whose multiplier ring is `σ(O)`, transported from its regular action through the bijection
-`TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass`. The class `[𝔞]` of an
-invertible ideal sends the class of `Λ` to the class of `σ(𝔞) Λ`
-(`TauCeti.GlobalNumberFields.NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul`). -/
+/-- *The ideal-class action on CM lattices.* $`\operatorname{Pic}(O)` acts on the homothety classes
+of lattices whose multiplier ring is $`\sigma(O)`, transported from its regular action through the
+bijection {name}`TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass`. The class
+$`[\mathfrak{a}]` of an invertible ideal sends the class of $`\Lambda` to the class of
+$`\sigma(\mathfrak{a}) \Lambda`
+({forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.coe_mkPic_smul_of_lattice_eq_mul`). -/
 instance instMulActionPicHomothetyClass :
     MulAction (Pic O)
       {x : PeriodPairHomothetyClass // x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom} :=
   (picEquivHomothetyClass (Algebra.IsQuadraticExtension.finrank_eq_two ℚ K)
     (IsTotallyComplex.complexEmbedding_not_isReal σ)).symm.mulAction (Pic O)
 
-/-- The bijection between `Pic(O)` and the CM homothety classes is equivariant. -/
+/-- The bijection between $`\operatorname{Pic}(O)` and the CM homothety classes is equivariant. -/
 @[simp]
 theorem picEquivHomothetyClass_mul (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c d : Pic O) :
     picEquivHomothetyClass hK hσ (c * d) = c • picEquivHomothetyClass hK hσ d := by
   rw [Equiv.smul_def, Equiv.symm_symm, Equiv.symm_apply_apply, smul_eq_mul]
 
-/-- The inverse of the bijection between `Pic(O)` and the CM homothety classes is equivariant. -/
+/-- The inverse of the bijection between $`\operatorname{Pic}(O)` and the CM homothety classes is
+equivariant. -/
 @[simp]
 theorem picEquivHomothetyClass_symm_smul (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (c : Pic O)
@@ -147,7 +168,7 @@ theorem picEquivHomothetyClass_symm_smul (hK : Module.finrank ℚ K = 2)
     (picEquivHomothetyClass hK hσ).symm (c • x) = c * (picEquivHomothetyClass hK hσ).symm x := by
   rw [Equiv.symm_apply_eq, picEquivHomothetyClass_mul, Equiv.apply_symm_apply]
 
-/-- **The ideal-class action is transitive.** -/
+/-- *The ideal-class action is transitive.* -/
 instance instIsPretransitivePicHomothetyClass :
     MulAction.IsPretransitive (Pic O)
       {x : PeriodPairHomothetyClass // x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom} := by
@@ -156,7 +177,7 @@ instance instIsPretransitivePicHomothetyClass :
   refine ⟨fun x y ↦ ⟨e.symm y * (e.symm x)⁻¹, e.symm.injective ?_⟩⟩
   rw [picEquivHomothetyClass_symm_smul, inv_mul_cancel_right]
 
-/-- **The ideal-class action is free**: every stabilizer is trivial. -/
+/-- *The ideal-class action is free*: every stabilizer is trivial. -/
 @[simp]
 theorem stabilizer_pic_eq_bot
     (x : {x : PeriodPairHomothetyClass // x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom}) :
@@ -167,9 +188,10 @@ theorem stabilizer_pic_eq_bot
   rw [picEquivHomothetyClass_symm_smul] at h
   exact mul_eq_right.mp h
 
-/-- **The ideal-class action is multiplication of lattices.** If `Λ` is the lattice of `L`, with
-multiplier ring `σ(O)`, and `𝔞` is an invertible ideal of `O` with lattice `σ(𝔞)`, then `[𝔞]`
-sends the homothety class of `Λ` to the homothety class of `σ(𝔞) Λ`. -/
+/-- *The ideal-class action is multiplication of lattices.* If $`\Lambda` is the lattice of
+{lean}`L`, with multiplier ring $`\sigma(O)`, and {lean}`𝔞` is an invertible ideal of {lean}`O` with
+lattice $`\sigma(\mathfrak{a})`, then $`[\mathfrak{a}]` sends the homothety class of $`\Lambda` to
+the homothety class of $`\sigma(\mathfrak{a}) \Lambda`. -/
 theorem coe_mkPic_smul_of_lattice_eq_mul {𝔞 : O.invertibleProperFractionalIdeals}
     {A L L' : PeriodPair}
     (hA : (A.lattice : Set ℂ) = σ '' (𝔞 : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K))

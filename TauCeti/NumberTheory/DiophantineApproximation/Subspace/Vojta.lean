@@ -11,20 +11,22 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.GeneralProd
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Theorem
 import TauCeti.NumberTheory.Height.Northcott
 
+set_option doc.verso true
+
 /-!
 # The Subspace Theorem for forms in general position
 
-Vojta's form of the Subspace Theorem allows a finite family of forms in general position at
-each of the chosen infinite and finite places. The reduction
-`NumberField.exists_finset_forall_approxProd_le_mul_generalProd` produces finitely many systems
-of independent forms and a single comparison constant. Above a height bound, half the excess
-exponent absorbs the constant, so the algebraic-coefficient Subspace Theorem applies to each
-system. Below the bound, projective Northcott puts the solutions on finitely many lines.
+Vojta's form of the Subspace Theorem allows a finite family of forms in general position at each of
+the chosen infinite and finite places. The reduction
+{name}`NumberField.exists_finset_forall_approxProd_le_mul_generalProd` produces finitely many
+systems of independent forms and a single comparison constant. Above a height bound, half the excess
+exponent absorbs the constant, so the algebraic-coefficient Subspace Theorem applies to each system.
+Below the bound, projective Northcott puts the solutions on finitely many lines.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Theorem 7.2.9.
-* P. Vojta, *Diophantine approximations and value distribution theory*, Lecture Notes in Math.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Theorem 7.2.9.
+* P. Vojta, _Diophantine approximations and value distribution theory_, Lecture Notes in Math.
   1239 (1987).
 -/
 
@@ -37,11 +39,11 @@ namespace TauCeti.NumberField
 variable {K F ι κ : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
   [Fintype ι] [Nontrivial ι]
 
-/-- **The Subspace Theorem for forms in general position.** At each chosen infinite or finite
-place `v` of `K`, let `w v` be an absolute value of `F` lying over `v` and let the forms indexed
-by `B v` be in general position. For `ε > 0`, finitely many proper subspaces of `ι → K` contain
-the nonzero points with general approximation product at most
-`mulHeight x ^ (-card ι - ε)`. -/
+/-- *The Subspace Theorem for forms in general position.* At each chosen infinite or finite place
+$`v` of {lean}`K`, let $`w(v)` be an absolute value of {lean}`F` lying over $`v` and let the forms
+indexed by $`B(v)` be in general position. For $`\varepsilon > 0`, finitely many proper subspaces of
+$`\iota \to K` contain the nonzero points with general approximation product at most
+$`\operatorname{mulHeight}(x)^{-\operatorname{card} \iota - \varepsilon}`. -/
 theorem exists_finset_submodule_of_generalProd_le
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)

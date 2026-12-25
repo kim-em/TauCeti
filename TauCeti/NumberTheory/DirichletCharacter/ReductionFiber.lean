@@ -7,12 +7,14 @@ module
 
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 
+set_option doc.verso true
+
 /-!
 # Regrouping Dirichlet character sums by reduction fibers
 
-A sum of character values over a finite set of natural numbers in a reduced class modulo `m`
-regroups over the reduced classes modulo `N` above that class, each weighted by how many
-members it contains. Members that are nonunits modulo `N` contribute zero.
+A sum of character values over a finite set of natural numbers in a reduced class modulo $`m`
+regroups over the reduced classes modulo $`N` above that class, each weighted by how many
+members it contains. Members that are nonunits modulo $`N` contribute zero.
 -/
 
 public section
@@ -22,8 +24,8 @@ open Finset
 namespace DirichletCharacter
 
 open scoped Classical in
-/-- Regroup a finite sum of Dirichlet character values in a reduced class modulo `m` by the
-unit classes modulo `N`. Terms at nonunits of the fine modulus are zero. -/
+/-- Regroup a finite sum of Dirichlet character values in a reduced class modulo {lean}`m` by the
+unit classes modulo {lean}`N`. Terms at nonunits of the fine modulus are zero. -/
 theorem sum_filter_natCast_eq_sum_unitsMap_fiber {R : Type*} [CommSemiring R]
     {m N : ℕ} [NeZero N] (χ : DirichletCharacter R N) (hd : m ∣ N) (a : (ZMod m)ˣ)
     (T : Finset ℕ) :

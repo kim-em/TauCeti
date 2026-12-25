@@ -22,6 +22,9 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.DirichletCharacter.InducedSum
 import TauCeti.NumberTheory.DirichletCharacter.PartialSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pólya–Vinogradov inequality
@@ -35,25 +38,27 @@ classical Fourier proof; see Montgomery and Vaughan, *Multiplicative Number Theo
 Theory*, Chapter 9, Theorem 9.18.
 
 Imprimitive characters are handled by sieving the partial sums to the integers prime to a fixed
-`m`, at the cost of a factor `2 ^ ω m`
-(`DirichletCharacter.norm_sum_Icc_filter_coprime_le_two_pow_mul`). A character induced from a
-primitive nonprincipal character `χ` modulo `N` to the level `M` agrees with `χ` on the `n` prime
-to `M / N` and vanishes elsewhere, so its partial sums are at most
-`2 ^ ω (M / N) * √N * (1 + log N)` (`DirichletCharacter.norm_sum_Icc_changeLevel_le`).
-Every character is induced from its primitive character, and `2 ^ ω m ≤ 2 * √m`, so the partial
-sums of an arbitrary nonprincipal complex Dirichlet character modulo `N` are at most
-`2 * √N * (1 + log N)` (`DirichletCharacter.norm_sum_Icc_le_of_ne_one`).
+$`m`, at the cost of a factor $`2^{\omega} m`
+({name}`DirichletCharacter.norm_sum_Icc_filter_coprime_le_two_pow_mul`). A character induced from a
+primitive nonprincipal character $`\chi` modulo $`N` to the level $`M` agrees with $`\chi` on the
+$`n` prime to $`M / N` and vanishes elsewhere, so its partial sums are at most
+$`2^{\omega(M / N)} \cdot \sqrt{N} \cdot (1 + \log N)`
+({forward}`DirichletCharacter.norm_sum_Icc_changeLevel_le`). Every character is induced from its
+primitive character, and $`2^{\omega(m)} \le 2 \cdot \sqrt{m}`, so the partial sums of an arbitrary
+nonprincipal complex Dirichlet character modulo $`N` are at most
+$`2 \cdot \sqrt{N} \cdot (1 + \log N)` ({forward}`DirichletCharacter.norm_sum_Icc_le_of_ne_one`).
 
-The same Fourier expansion, with each geometric sum of length `H` at the frequency `b` bounded by
-`min (H, 1 / sin (π b / N))` instead, gives the classical explicit form for the interval sums
-`S_χ(M, H) = ∑_{M < n ≤ M + H} χ n` of `DirichletCharacter.intervalSum`
-(`DirichletCharacter.norm_intervalSum_le_inv_sqrt_mul_sum_min`). Bounding the cosecant sum by
-comparison with `∫ 1 / sin` (`Real.sum_inv_sin_pi_mul_div_lt`) yields
-`‖S_χ(M, H)‖ < (2 / π) √N log (4N / π)` for primitive nonprincipal `χ`
-(`DirichletCharacter.norm_intervalSum_lt_two_div_pi_mul_sqrt_mul_log`), hence
-`‖S_χ(M, H)‖ < √N log N` (`DirichletCharacter.norm_intervalSum_lt_sqrt_mul_log`), and,
-through the reduction to the conductor, a bound for the maximal interval sum of every nonprincipal
-character (`DirichletCharacter.maxIntervalSum_lt_pow_mul`). This follows C. Pomerance, *Remarks on
+The same Fourier expansion, with each geometric sum of length $`H` at the frequency $`b` bounded by
+$`\min(H, 1 / \sin(\pi(b) / N))` instead, gives the classical explicit form for the interval sums
+$`S_{\chi}(M, H) = \sum_{M < n \le M + H} \chi n` of {name}`DirichletCharacter.intervalSum`
+({forward}`DirichletCharacter.norm_intervalSum_le_inv_sqrt_mul_sum_min`). Bounding the cosecant sum
+by comparison with $`\int 1 / \sin` ({name}`Real.sum_inv_sin_pi_mul_div_lt`) yields
+$`\|S_{\chi}(M, H)\| < (2 / \pi) \sqrt{N} \log (4N / \pi)` for primitive nonprincipal $`\chi`
+({forward}`DirichletCharacter.norm_intervalSum_lt_two_div_pi_mul_sqrt_mul_log`), hence
+$`\|S_{\chi}(M, H)\| < \sqrt{N} \log N`
+({forward}`DirichletCharacter.norm_intervalSum_lt_sqrt_mul_log`), and, through the reduction to the
+conductor, a bound for the maximal interval sum of every nonprincipal character
+({forward}`DirichletCharacter.maxIntervalSum_lt_pow_mul`). This follows C. Pomerance, *Remarks on
 the Pólya–Vinogradov inequality*, Integers 11 (2011), displays (4)–(10).
 -/
 
@@ -102,7 +107,7 @@ private lemma norm_interval_sum_le_fourier (χ : DirichletCharacter ℂ N)
           (norm_nonneg _)
     _ = _ := by rw [← sum_mul]; ring
 
-/-- **Pólya–Vinogradov inequality** for intervals of arbitrary length and starting residue.
+/-- *Pólya–Vinogradov inequality* for intervals of arbitrary length and starting residue.
 The character may be any primitive nonprincipal complex Dirichlet character. -/
 theorem norm_sum_range_add_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     (hχ₀ : χ ≠ 1) (a : ZMod N) (H : ℕ) :
@@ -116,7 +121,7 @@ theorem norm_sum_range_add_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimit
         (ZMod.sum_norm_sum_range_stdAddChar_mul_add_le a H) (by positivity)
     _ = _ := by field_simp [NeZero.ne (N : ℝ)]
 
-/-- **Pólya–Vinogradov inequality** for progressions with unit step modulo the conductor. -/
+/-- *Pólya–Vinogradov inequality* for progressions with unit step modulo the conductor. -/
 theorem norm_sum_range_add_mul_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     (hχ₀ : χ ≠ 1) (a : ZMod N) (d : (ZMod N)ˣ) (H : ℕ) :
     ‖∑ j ∈ range H, χ (a + (j : ZMod N) * (d : ZMod N))‖ ≤
@@ -128,7 +133,7 @@ theorem norm_sum_range_add_mul_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPr
   simp_rw [he, map_mul, ← mul_sum, norm_mul, χ.unit_norm_eq_one d, one_mul]
   exact χ.norm_sum_range_add_le hχ hχ₀ _ H
 
-/-- **Pólya–Vinogradov inequality** on an integer interval, including negative endpoints. -/
+/-- *Pólya–Vinogradov inequality* on an integer interval, including negative endpoints. -/
 theorem norm_sum_Ico_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     (hχ₀ : χ ≠ 1) (a b : ℤ) :
     ‖∑ j ∈ Ico a b, χ (j : ZMod N)‖ ≤ Real.sqrt N * (1 + Real.log N) := by
@@ -137,25 +142,26 @@ theorem norm_sum_Ico_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     addLeftEmbedding_apply, Int.cast_add, Int.cast_natCast] using
     χ.norm_sum_range_add_le hχ hχ₀ (a : ZMod N) (b - a).toNat
 
-/-- The **Pólya–Vinogradov inequality** for the partial sums `∑ n ∈ Icc 1 K, χ n` of a primitive
+/-- The *Pólya–Vinogradov inequality* for the partial sums {lean}`∑ n ∈ Icc 1 K, χ n` of a primitive
 nonprincipal complex Dirichlet character. -/
 theorem norm_sum_Icc_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (hχ₀ : χ ≠ 1)
     (K : ℕ) : ‖∑ n ∈ Icc 1 K, χ n‖ ≤ Real.sqrt N * (1 + Real.log N) := by
   rw [← Finset.Ico_add_one_right_eq_Icc, sum_Ico_eq_sum_range, Nat.add_sub_cancel]
   simpa using χ.norm_sum_range_add_le hχ hχ₀ 1 K
 
-/-- **Pólya–Vinogradov inequality** on the integers prime to `m`: for a primitive nonprincipal
-complex Dirichlet character modulo `N`, every partial sum over the `n ≤ K` prime to `m` has norm
-at most `2 ^ ω m * √N * (1 + log N)`. -/
+/-- *Pólya–Vinogradov inequality* on the integers prime to {lean}`m`: for a primitive nonprincipal
+complex Dirichlet character modulo {lean}`N`, every partial sum over the $`n \le K` prime to
+{lean}`m` has norm at most {lean}`(2 ^ ω m * √N * (1 + Real.log N) : ℝ)`. -/
 theorem norm_sum_Icc_filter_coprime_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     (hχ₀ : χ ≠ 1) (m K : ℕ) :
     ‖∑ n ∈ Icc 1 K with n.Coprime m, χ n‖ ≤
       2 ^ ω m * (Real.sqrt N * (1 + Real.log N)) :=
   χ.norm_sum_Icc_filter_coprime_le_two_pow_mul (χ.norm_sum_Icc_le hχ hχ₀) m K
 
-/-- **Pólya–Vinogradov inequality for imprimitive characters.** If `χ` is a primitive
-nonprincipal complex Dirichlet character modulo `N` and `N ∣ M`, then every partial sum of the
-character induced from `χ` at level `M` has norm at most `2 ^ ω (M / N) * √N * (1 + log N)`. -/
+/-- *Pólya–Vinogradov inequality for imprimitive characters.* If {lean}`χ` is a primitive
+nonprincipal complex Dirichlet character modulo {lean}`N` and $`N \mid M`, then every partial sum of
+the character induced from {lean}`χ` at level {lean}`M` has norm at most
+$`2^{\omega(M / N)} \cdot \sqrt{N} \cdot (1 + \log N)`. -/
 theorem norm_sum_Icc_changeLevel_le (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     (hχ₀ : χ ≠ 1) {M : ℕ} (h : N ∣ M) (K : ℕ) :
     ‖∑ n ∈ Icc 1 K, changeLevel h χ n‖ ≤
@@ -163,11 +169,13 @@ theorem norm_sum_Icc_changeLevel_le (χ : DirichletCharacter ℂ N) (hχ : χ.Is
   simp_rw [changeLevel_natCast_eq_ite_coprime_div h, ← sum_filter]
   exact χ.norm_sum_Icc_filter_coprime_le hχ hχ₀ (M / N) K
 
-/-- **Pólya–Vinogradov inequality** for an arbitrary nonprincipal complex Dirichlet character
-`χ` modulo `N`: every partial sum `∑ n ∈ Icc 1 K, χ n` has norm at most `2 * √N * (1 + log N)`.
+/-- *Pólya–Vinogradov inequality* for an arbitrary nonprincipal complex Dirichlet character
+{lean}`χ` modulo {lean}`N`: every partial sum {lean}`∑ n ∈ Icc 1 K, χ n` has norm at most
+$`2 \cdot \sqrt{N} \cdot (1 + \log N)`.
 
-The character is induced from its primitive character of conductor `c ∣ N`, so the partial sums
-are at most `2 ^ ω (N / c) * √c * (1 + log c)`, and `2 ^ ω (N / c) ≤ 2 * √(N / c)`. -/
+The character is induced from its primitive character of conductor $`c \mid N`, so the partial sums
+are at most $`2^{\omega(N / c)} \cdot \sqrt{c} \cdot (1 + \log c)`, and
+{forward_lean}`2 ^ ω (N / c) ≤ 2 * √(N / c)`. -/
 theorem norm_sum_Icc_le_of_ne_one (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (K : ℕ) :
     ‖∑ n ∈ Icc 1 K, χ n‖ ≤ 2 * Real.sqrt N * (1 + Real.log N) := by
   have hc : χ.conductor ≠ 0 := χ.conductor_ne_zero
@@ -191,11 +199,12 @@ theorem norm_sum_Icc_le_of_ne_one (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 
         gcongr
     _ = 2 * Real.sqrt N * (1 + Real.log N) := by rw [← hsqrt]; ring
 
-/-! ### The classical explicit form -/
+/-! ## The classical explicit form -/
 
-/-- **Cosecant form of the Pólya–Vinogradov inequality.** For a primitive nonprincipal complex
-Dirichlet character `χ` modulo `N`, every interval sum `S_χ(M, H) = ∑_{M < n ≤ M + H} χ n`
-satisfies `‖S_χ(M, H)‖ ≤ N^{-1/2} ∑_{b=1}^{N-1} min (H, 1 / sin (π b / N))`. -/
+/-- *Cosecant form of the Pólya–Vinogradov inequality.* For a primitive nonprincipal complex
+Dirichlet character {lean}`χ` modulo {lean}`N`, every interval sum
+$`S_{\chi}(M, H) = \sum_{M < n \le M + H} \chi n` satisfies
+$`\|S_{\chi}(M, H)\| \le N^{-1/2} \sum_{b=1}^{N-1} \min(H, 1 / \sin(\pi b / N))`. -/
 theorem norm_intervalSum_le_inv_sqrt_mul_sum_min (χ : DirichletCharacter ℂ N)
     (hχ : χ.IsPrimitive) (hχ₀ : χ ≠ 1) (M : ℤ) (H : ℕ) :
     ‖χ.intervalSum M H‖ ≤
@@ -205,10 +214,11 @@ theorem norm_intervalSum_le_inv_sqrt_mul_sum_min (χ : DirichletCharacter ℂ N)
     (mul_le_mul_of_nonneg_left (ZMod.sum_norm_sum_range_stdAddChar_mul_add_le_sum_min _ H)
       (by positivity))
 
-/-- **Classical explicit Pólya–Vinogradov inequality.** For a primitive nonprincipal complex
-Dirichlet character `χ` modulo `N`, every interval sum satisfies
-`‖S_χ(M, H)‖ < (2 / π) √N log (4N / π)`. Since `log (4N / π) = log N + log (4 / π)`, this is
-slightly sharper than the classical form `(2 / π) √N (log N + log (4 / π) + π² / (12 N²))`. -/
+/-- *Classical explicit Pólya–Vinogradov inequality.* For a primitive nonprincipal complex Dirichlet
+character {lean}`χ` modulo {lean}`N`, every interval sum satisfies
+$`\|S_{\chi}(M, H)\| < (2 / \pi) \sqrt{N} \log (4N / \pi)`. Since
+$`\log (4N / \pi) = \log N + \log (4 / \pi)`, this is slightly sharper than the classical form
+$`(2 / \pi) \sqrt{N} (\log N + \log (4 / \pi) + \pi^2 / (12 N^2))`. -/
 theorem norm_intervalSum_lt_two_div_pi_mul_sqrt_mul_log (χ : DirichletCharacter ℂ N)
     (hχ : χ.IsPrimitive) (hχ₀ : χ ≠ 1) (M : ℤ) (H : ℕ) :
     ‖χ.intervalSum M H‖ < 2 / π * √N * Real.log (4 * N / π) := by
@@ -224,18 +234,18 @@ theorem norm_intervalSum_lt_two_div_pi_mul_sqrt_mul_log (χ : DirichletCharacter
     _ = 2 / π * (N / √N) * Real.log (4 * N / π) := by ring
     _ = _ := by rw [Real.div_sqrt]
 
-/-- The maximal interval sum of a primitive nonprincipal complex Dirichlet character `χ` modulo
-`N` satisfies `M_χ < (2 / π) √N log (4N / π)`. -/
+/-- The maximal interval sum of a primitive nonprincipal complex Dirichlet character {lean}`χ`
+modulo {lean}`N` satisfies $`M_{\chi} < (2 / \pi) \sqrt{N} \log (4N / \pi)`. -/
 theorem maxIntervalSum_lt_two_div_pi_mul_sqrt_mul_log (χ : DirichletCharacter ℂ N)
     (hχ : χ.IsPrimitive) (hχ₀ : χ ≠ 1) :
     χ.maxIntervalSum < 2 / π * √N * Real.log (4 * N / π) := by
   obtain ⟨M, -, H, -, h⟩ := χ.exists_norm_intervalSum_eq_maxIntervalSum
   exact h ▸ χ.norm_intervalSum_lt_two_div_pi_mul_sqrt_mul_log hχ hχ₀ M H
 
-/-- **Classical explicit Pólya–Vinogradov inequality for nonprincipal characters.** A
-nonprincipal complex Dirichlet character `χ` modulo `N` with conductor `c` satisfies
-`M_χ < 2 ^ ω(r) (2 / π) √c log (4c / π)`, where `r` is the product of the primes dividing `N`
-but not `c`. -/
+/-- *Classical explicit Pólya–Vinogradov inequality for nonprincipal characters.* A nonprincipal
+complex Dirichlet character {lean}`χ` modulo {lean}`N` with conductor $`c` satisfies
+$`M_{\chi} < 2^{\omega}(r) (2 / \pi) \sqrt{c} \log (4c / \pi)`, where $`r` is the product of the
+primes dividing {lean}`N` but not $`c`. -/
 theorem maxIntervalSum_lt_pow_mul (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
     χ.maxIntervalSum < 2 ^ ω (radical N / (radical N).gcd χ.conductor) *
       (2 / π * √χ.conductor * Real.log (4 * χ.conductor / π)) :=
@@ -244,10 +254,10 @@ theorem maxIntervalSum_lt_pow_mul (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 
       χ.primitiveCharacter_isPrimitive (mt χ.primitiveCharacter_eq_one_iff.mp hχ))
       (by positivity)
 
-/-- For a primitive nonprincipal complex Dirichlet character `χ` modulo `N`, every interval sum
-satisfies `‖S_χ(M, H)‖ < √N log N`. Every nonprincipal character of prime level is primitive
-(`DirichletCharacter.isPrimitive_of_ne_one_of_prime`), so this covers every nonprincipal
-character modulo a prime. -/
+/-- For a primitive nonprincipal complex Dirichlet character {lean}`χ` modulo {lean}`N`, every
+interval sum satisfies $`\|S_{\chi}(M, H)\| < \sqrt{N} \log N`. Every nonprincipal character of
+prime level is primitive ({name}`DirichletCharacter.isPrimitive_of_ne_one_of_prime`), so this covers
+every nonprincipal character modulo a prime. -/
 theorem norm_intervalSum_lt_sqrt_mul_log (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
     (hχ₀ : χ ≠ 1) (M : ℤ) (H : ℕ) :
     ‖χ.intervalSum M H‖ < √N * Real.log N := by

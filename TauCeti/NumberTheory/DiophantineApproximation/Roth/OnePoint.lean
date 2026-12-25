@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.AbsoluteValue.OnePoint
 public import TauCeti.NumberTheory.DiophantineApproximation.Roth.NumberField
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roth's theorem with targets at infinity
 
-`NumberField.finite_setOf_prod_onePointApprox_le_const` allows any of the targets in
-`NumberField.finite_setOf_prod_min_one_le` to be infinity. This is useful for imposing
+{forward}`NumberField.finite_setOf_prod_onePointApprox_le_const` allows any of the targets in
+{name}`NumberField.finite_setOf_prod_min_one_le` to be infinity. This is useful for imposing
 conditions on denominators at finite places. The estimate allows an arbitrary constant
 in front of the negative power of the height.
 
@@ -24,7 +27,7 @@ exponent outside a set of bounded height.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §6.2, (6.2.5).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §6.2, (6.2.5).
 -/
 
 public section
@@ -76,9 +79,9 @@ variable [NumberField F]
 
 include hwInf hwFin
 
-/-- **Roth's theorem with targets at infinity and a constant** (Bombieri–Gubler 6.2.5).
-For `κ > 2` and any real `C`, only finitely many points of `K` have product of local
-approximation factors at most `C * H(β) ^ (-κ)`, with height relative to `K`. -/
+/-- *Roth's theorem with targets at infinity and a constant* (Bombieri–Gubler 6.2.5). For
+$`\kappa > 2` and any real {lean}`C`, only finitely many points of {lean}`K` have product of local
+approximation factors at most $`C \cdot H(\beta)^{-\kappa}`, with height relative to {lean}`K`. -/
 theorem finite_setOf_prod_onePointApprox_le_const (hκ : 2 < κ) (C : ℝ) :
     {β : K | (∏ v ∈ Sinf, (w v.val).onePointApprox (algebraMap K F β) (α v.val) ^ v.mult) *
         ∏ v ∈ Sfin, (w v.val).onePointApprox (algebraMap K F β) (α v.val) ≤

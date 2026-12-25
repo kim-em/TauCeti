@@ -9,18 +9,21 @@ public import TauCeti.NumberTheory.ComplexMultiplication.Ideal.Lattice
 public import TauCeti.NumberTheory.ModularForms.LevelOne.MultiplierModularEquation
 import Mathlib.NumberTheory.NumberField.Norm
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic modular equations for inclusions of fractional ideals
 
 For two nonzero fractional ideals of an imaginary quadratic order, an inclusion of squarefree
-relative index gives a cyclic modular equation for their elliptic invariants. The relative
-index is computed before embedding the ideals in ℂ. An order element of squarefree field norm
-`n` makes the elliptic invariant a root of the level-`n` cyclic isogeny polynomial at its period
-(`exists_isRoot_cyclicIsogenyPolynomial_of_norm`).
+relative index gives a cyclic modular equation for their elliptic invariants. The relative index is
+computed before embedding the ideals in ℂ. An order element of squarefree field norm $`n` makes the
+elliptic invariant a root of the level-$`n` cyclic isogeny polynomial at its period
+({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.exists_isRoot_cyclicIsogenyPolynomial_of_norm)}`exists_isRoot_cyclicIsogenyPolynomial_of_norm`).
 
 The criterion adapts Xiangmiao Yin’s [prime-norm ideal argument][ideals] for Theorem 11.1(ii)
-of D. A. Cox, *Primes of the Form x² + ny²*.
+of D. A. Cox, _Primes of the Form x² + ny²_.
 
 [ideals]: https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L263-L279
 -/

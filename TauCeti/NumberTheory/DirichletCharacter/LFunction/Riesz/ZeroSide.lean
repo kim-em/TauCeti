@@ -15,6 +15,9 @@ import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Growth
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.LogDeriv
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Origin
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero side of the Dirichlet Riesz formula
@@ -23,11 +26,12 @@ For a primitive nonprincipal Dirichlet character the zero side consists of the s
 zeros of the entire completion, the strictly negative gamma-pole sum, and the origin
 term. For an even character, the trivial zero at the origin contributes a logarithm; it
 is not included in the negative gamma-pole sum. The upper Mellin integral of the combined
-expression recovers `TauCeti.rieszRemainderMellin` on `1 < re s`. This allows the
-explicit formula to be verified by Mellin uniqueness on one line of absolute convergence.
+expression recovers {name}`TauCeti.rieszRemainderMellin` on $`1 < \operatorname{Re} s`.
+This allows the explicit formula to be verified by Mellin uniqueness on one line of absolute
+convergence.
 
 The completion and its Hadamard expansion use the conventions of Davenport,
-*Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
+_Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
 -/
 
 public section
@@ -38,10 +42,9 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
 
-/-- The completed zero sum with the negative gamma-pole and origin corrections. The gamma
-poles start at `-2` for even characters and at `-1` for odd characters. For nonprincipal
-characters,
-`DirichletCharacter.integrableOn_rieszZeroSide_mul_cpow_and_setIntegral_eq_rieszRemainderMellin`
+/-- The completed zero sum with the negative gamma-pole and origin corrections. The gamma poles
+start at $`-2` for even characters and at $`-1` for odd characters. For nonprincipal characters,
+{forward}`DirichletCharacter.integrableOn_rieszZeroSide_mul_cpow_and_setIntegral_eq_rieszRemainderMellin`
 identifies its upper Mellin integral. -/
 noncomputable def rieszZeroSide (y : ℝ) : ℂ :=
   rieszZeroSeries (dirichletData χ hχ).entireCompletion y +
@@ -58,7 +61,7 @@ theorem rieszZeroSide_def (y : ℝ) :
         (logDerivFinitePart χ.LFunction 0 +
           (meromorphicOrderAt χ.LFunction 0).untop₀ * (1 + (Real.log y : ℂ))) := (rfl)
 
-/-- The spectral side is continuous on the closed ray, including the cutoff `y = 1`. -/
+/-- The spectral side is continuous on the closed ray, including the cutoff $`y = 1`. -/
 theorem continuousOn_rieszZeroSide : ContinuousOn (χ.rieszZeroSide hχ) (Ici 1) := by
   classical
   rw [funext (χ.rieszZeroSide_def hχ)]
@@ -72,7 +75,7 @@ theorem continuousOn_rieszZeroSide : ContinuousOn (χ.rieszZeroSide hχ) (Ici 1)
   exact continuousOn_const.add (continuousOn_const.mul (continuousOn_const.add hlog))
 
 /-- The zero side of the first Riesz formula has absolutely convergent Mellin integral on
-`1 < re s`, with value the meromorphic Riesz remainder expression of the L-function. -/
+{lean}`1 < re s`, with value the meromorphic Riesz remainder expression of the L-function. -/
 theorem integrableOn_rieszZeroSide_mul_cpow_and_setIntegral_eq_rieszRemainderMellin (hne : χ ≠ 1)
     {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ χ.rieszZeroSide hχ y * (y : ℂ) ^ (-s - 1)) (Ioi 1) ∧

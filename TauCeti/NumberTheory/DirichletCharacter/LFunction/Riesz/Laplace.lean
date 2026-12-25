@@ -9,17 +9,21 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Laplace
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Mellin
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 
+set_option doc.verso true
+
 /-!
 # Laplace transform of a Dirichlet character's Riesz remainder
 
-The pole-removed `L`-function gives a uniform expression for the main term subtracted from
+The pole-removed $`L`-function gives a uniform expression for the main term subtracted from
 first Riesz sums at any level, including for imprimitive and principal characters. In
 logarithmic coordinates this identifies the Laplace integral with the meromorphic Riesz
 expression on the half-plane of absolute convergence.
 
-The pole-clearing normalization is the one in `New.integral_primeRemainder`,
-`grh/src/New/Reduction/Zeros/PrimeError.lean` of
+The pole-clearing normalization is the one in the source's lemma on the integral of the prime
+remainder, [grh/src/New/Reduction/Zeros/PrimeError.lean][PrimeError] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[PrimeError]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean
 -/
 
 public section
@@ -29,9 +33,9 @@ open ArithmeticFunction TauCeti
 namespace DirichletCharacter
 
 open Classical in
-/-- For any Dirichlet character, the first Riesz sum of `χ(n) Λ(n)` with the main term removed
-has Laplace transform `rieszRemainderMellin χ.LFunction`. This form uses logarithmic cutoffs and
-normalizes the Riesz sum by its length, which shifts the Laplace parameter by one. -/
+/-- For any Dirichlet character, the first Riesz sum of $`\chi(n) \Lambda(n)` with the main term
+removed has Laplace transform {lean}`rieszRemainderMellin χ.LFunction`. This form uses logarithmic
+cutoffs and normalizes the Riesz sum by its length, which shifts the Laplace parameter by one. -/
 theorem hasLaplace_normalized_rieszSum {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     {s : ℂ} (hs : 1 < s.re) :
     HasLaplace (fun u ↦ rieszSum (fun n ↦ χ n * (Λ n : ℂ)) (Real.exp u) / (Real.exp u : ℂ) +

@@ -8,25 +8,29 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import TauCeti.NumberTheory.DirichletCharacter.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality for even characters against a series
 
-Summing the twists `∑' n, χ n * a n` of a summable series `a` over the even nontrivial Dirichlet
-characters `χ` of a level `q` restricts `a` to the residue classes `n ≡ ±1 mod q`, up to the
-contribution of the trivial character. This is the analytic form of the pointwise orthogonality
-`DirichletCharacter.sum_even_ne_one_apply` of `TauCeti.NumberTheory.DirichletCharacter.Even`.
+Summing the twists $`\sum'_{n} \chi(n) \, a(n)` of a summable series $`a` over the even nontrivial
+Dirichlet characters $`\chi` of a level $`q` restricts $`a` to the residue classes
+$`n \equiv \pm 1 \pmod{q}`, up to the contribution of the trivial character. This is the analytic
+form of the pointwise orthogonality {name}`DirichletCharacter.sum_even_ne_one_apply` of
+{module}`TauCeti.NumberTheory.DirichletCharacter.Even`.
 
 ## Main statements
 
-* `DirichletCharacter.sum_even_ne_one_tsum_mul`: above level two, summing the twists
-  `∑' n, χ n * a n` of a summable series over the even nontrivial characters of level `q` gives
-  `φ(q) / 2` times the sum of `a` over `n ≡ ±1 mod q`, minus its sum over `n` coprime to `q`.
-  At a prime level `φ(q) / 2 = (q - 1) / 2`.
+* {forward}`DirichletCharacter.sum_even_ne_one_tsum_mul`: above level two, summing the twists
+  $`\sum'_{n} \chi(n) \, a(n)` of a summable series over the even nontrivial characters of level
+  $`q` gives $`\varphi(q) / 2` times the sum of $`a` over $`n \equiv \pm 1 \pmod{q}`, minus its sum
+  over $`n` coprime to $`q`. At a prime level $`\varphi(q) / 2 = (q - 1) / 2`.
 
 ## References
 
-* W. Luo, Z. Rudnick and P. Sarnak, *On Selberg's eigenvalue conjecture*, Geom. Funct. Anal. 5
+* W. Luo, Z. Rudnick and P. Sarnak, _On Selberg's eigenvalue conjecture_, Geom. Funct. Anal. 5
   (1995), 387–401, equations (3.11) and (3.12), for the twisted sums over even nontrivial
   characters.
 -/
@@ -41,11 +45,12 @@ variable {R : Type*} [NormedField R] [CompleteSpace R] {q : ℕ}
 open Finset
 
 open scoped Classical in
-/-- **Orthogonality for even nontrivial characters, against a series.** Above level two,
-summing the twists `∑' n, χ n * a n` of a summable series over the even nontrivial characters `χ`
-of level `q` gives `φ(q) / 2` times the sum of `a` over `n ≡ ±1 mod q`, minus the sum of `a` over
-all `n` coprime to `q`. The first term includes the contribution of the trivial character, and
-the second removes it. At a prime level `φ(q) / 2 = (q - 1) / 2`. -/
+/-- *Orthogonality for even nontrivial characters, against a series.* Above level two, summing the
+twists $`\sum'_{n} \chi(n) \, a(n)` of a summable series over the even nontrivial characters $`\chi`
+of level {lean}`q` gives $`\varphi(q) / 2` times the sum of {lean}`a` over
+$`n \equiv \pm 1 \pmod{q}`, minus the sum of {lean}`a` over all $`n` coprime to {lean}`q`. The first
+term includes the contribution of the trivial character, and the second removes it. At a prime level
+$`\varphi(q) / 2 = (q - 1) / 2`. -/
 theorem sum_even_ne_one_tsum_mul (hq : 2 < q) {a : ℕ → R} (ha : Summable a) :
     ∑ χ : DirichletCharacter R q with χ.Even ∧ χ ≠ 1, ∑' n : ℕ, χ n * a n =
       ((q.totient / 2 : ℕ) : R) *

@@ -10,11 +10,13 @@ import TauCeti.NumberTheory.NumberField.PlacesOver.FinitePlace
 import TauCeti.NumberTheory.Padics.AbsoluteValue
 import TauCeti.NumberTheory.Padics.PadicNorm
 
+set_option doc.verso true
+
 /-!
 # Ridout's theorem
 
-For a real algebraic number `α`, Ridout's theorem allows the approximation error
-`|α - x|` of a rational number to be multiplied by p-adic norms of its reduced numerator
+For a real algebraic number $`\alpha`, Ridout's theorem allows the approximation error
+$`|\alpha - x|` of a rational number to be multiplied by p-adic norms of its reduced numerator
 and denominator. The sets of numerator and denominator primes may overlap.
 
 At a prime dividing the denominator the numerator has norm one, and conversely.
@@ -23,9 +25,9 @@ prime. There are only finitely many choices of these targets.
 
 ## References
 
-* D. Ridout, *The p-adic generalisation of the Thue–Siegel–Roth theorem*,
+* D. Ridout, _The p-adic generalisation of the Thue–Siegel–Roth theorem_,
   Mathematika 5 (1958), 40–48.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §6.2.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §6.2.
 -/
 
 public section
@@ -38,8 +40,8 @@ namespace IsAlgebraic
 variable {α : ℝ} (hα : IsAlgebraic ℚ α)
 
 include hα in
-/-- Roth's theorem at a real algebraic target with one choice per prime in `S`.
-The primes in `T` measure the reduced numerator and the others the denominator. -/
+/-- Roth's theorem at a real algebraic target with one choice per prime in {lean}`S`.
+The primes in {lean}`T` measure the reduced numerator and the others the denominator. -/
 private theorem finite_setOfPred_min_one_mul_prod_ite_le (S T : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
     {κ : ℝ} (hκ : 2 < κ) :
     {x : ℚ | min 1 |α - x| * ∏ p ∈ S,
@@ -75,9 +77,9 @@ private theorem finite_setOfPred_min_one_mul_prod_ite_le (S T : Finset ℕ) (hS 
     simp [b, ht, hw p hp]
 
 include hα in
-/-- **Ridout's theorem**. Given finite sets of primes `S₁` and `S₂`, only finitely many
-rationals approximate a real algebraic number to exponent `2 + ε` after discounting the
-prime factors in `S₁` of the reduced numerator and those in `S₂` of the denominator. -/
+/-- *Ridout's theorem*. Given finite sets of primes {lean}`S₁` and {lean}`S₂`, only finitely many
+rationals approximate a real algebraic number to exponent $`2 + \varepsilon` after discounting the
+prime factors in {lean}`S₁` of the reduced numerator and those in {lean}`S₂` of the denominator. -/
 theorem finite_setOf_ridout (S₁ S₂ : Finset ℕ)
     (hS₁ : ∀ p ∈ S₁, p.Prime) (hS₂ : ∀ p ∈ S₂, p.Prime) {ε : ℝ} (hε : 0 < ε) :
     {x : ℚ | |α - x| * (∏ p ∈ S₁, (padicNorm p x.num : ℝ)) * ∏ p ∈ S₂, (padicNorm p x.den : ℝ) ≤

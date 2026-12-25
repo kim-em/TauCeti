@@ -8,14 +8,17 @@ module
 public import Mathlib.RingTheory.ClassGroup.ExtendedHom
 
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of class groups under ring equivalences
 
-Mathlib defines `ClassGroup.mulEquiv f`, the multiplicative equivalence on ideal class groups
-induced by a ring equivalence `f : R ≃+* S`. This file supplies its basic functorial API: the
-induced map respects identity, composition, and inverses, and computes on the class of a unit
-fractional ideal.
+Mathlib defines {name}`ClassGroup.mulEquiv` applied to $`f`, the multiplicative equivalence on ideal
+class groups induced by a ring equivalence $`f : R \simeq_{+*} S`. This file supplies its basic
+functorial API: the induced map respects identity, composition, and inverses, and computes on the
+class of a unit fractional ideal.
 
 For a quadratic field, conjugation is a ring automorphism of its ring of integers; showing that
 conjugation acts on the class group by inversion first needs that action treated functorially and
@@ -23,24 +26,26 @@ computed on ideal classes.
 
 ## Main results
 
-* `ClassGroup.mulEquiv_mk_fractionRing`: the `simp`-usable computation of the induced equivalence on
-  the class of a unit fractional ideal over the canonical fraction field.
-* `ClassGroup.mulEquiv_mk`: the same computation over arbitrary fraction fields, as an `rw`-form
-  with the target fraction field explicit.
-* `FractionalIdeal.ringEquivOfRingEquiv_toPrincipalIdeal`: transporting a principal fractional
-  ideal `(u)` gives the principal fractional ideal of the transported unit.
-* `ClassGroup.mulEquiv_refl`: the identity ring equivalence induces the identity on class groups.
-* `ClassGroup.mulEquiv_trans`: induced equivalences respect composition.
-* `ClassGroup.mulEquiv_symm`: the inverse induced equivalence comes from the inverse ring
+* {forward}`ClassGroup.mulEquiv_mk_fractionRing`: the {tactic}`simp`-usable computation of the
+  induced equivalence on the class of a unit fractional ideal over the canonical fraction field.
+* {forward}`ClassGroup.mulEquiv_mk`: the same computation over arbitrary fraction fields, as an
+  {tactic}`rw`-form with the target fraction field explicit.
+* {forward}`FractionalIdeal.ringEquivOfRingEquiv_toPrincipalIdeal`: transporting a principal
+  fractional ideal $`(u)` gives the principal fractional ideal of the transported unit.
+* {forward}`ClassGroup.mulEquiv_refl`: the identity ring equivalence induces the identity on class
+  groups.
+* {forward}`ClassGroup.mulEquiv_trans`: induced equivalences respect composition.
+* {forward}`ClassGroup.mulEquiv_symm`: the inverse induced equivalence comes from the inverse ring
   equivalence.
-* `ClassGroup.mulEquivHom`: the induced action bundled as a monoid homomorphism
-  `(R ≃+* R) →* MulAut (ClassGroup R)`.
-* `ClassGroup.mulEquiv_pow`: powers of a ring automorphism induce powers of its class-group
+* {forward}`ClassGroup.mulEquivHom`: the induced action bundled as a monoid homomorphism from the
+  ring automorphisms $`R \simeq_{+*} R` to the group of multiplicative automorphisms of
+  $`\operatorname{ClassGroup}(R)`.
+* {forward}`ClassGroup.mulEquiv_pow`: powers of a ring automorphism induce powers of its class-group
   automorphism.
-* `ClassGroup.mulEquiv_involutive`: an involutive ring equivalence acts involutively on the class
-  group.
-* `ClassGroup.mulEquiv_apply_eq_inv_of_isPrincipal_mul_map`: if `I · (Ideal.map f I)` is principal
-  for every nonzero ideal, the induced class-group map is inversion `C ↦ C⁻¹`.
+* {forward}`ClassGroup.mulEquiv_involutive`: an involutive ring equivalence acts involutively on the
+  class group.
+* {forward}`ClassGroup.mulEquiv_apply_eq_inv_of_isPrincipal_mul_map`: if $`I \cdot f(I)` is
+  principal for every nonzero ideal, the induced class-group map is inversion $`C \mapsto C^{-1}`.
 -/
 
 public section
@@ -52,11 +57,11 @@ namespace ClassGroup
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
   [IsDomain R] [IsDomain S] [IsDomain T]
 
-/-- `ClassGroup.mulEquiv f` sends the class of a unit fractional ideal `I` to the class of its
-image under `FractionalIdeal.ringEquivOfRingEquiv f`. This is the characteristic computation of the
-induced map on ideal classes; the functorial laws below are corollaries. Its fully-determined
-left-hand side makes it the `simp`-usable form; `mulEquiv_mk` is the general `rw`-form over
-arbitrary fraction fields. -/
+/-- {lean}`ClassGroup.mulEquiv f` sends the class of a unit fractional ideal {lean}`I` to the class
+of its image under {forward_lean}`FractionalIdeal.ringEquivOfRingEquiv f`. This is the
+characteristic computation of the induced map on ideal classes; the functorial laws below are
+corollaries. Its fully-determined left-hand side makes it the {tactic}`simp`-usable form;
+{forward}`mulEquiv_mk` is the general {tactic}`rw`-form over arbitrary fraction fields. -/
 @[simp high] theorem mulEquiv_mk_fractionRing (f : R ≃+* S)
     (I : (FractionalIdeal R⁰ (FractionRing R))ˣ) :
     ClassGroup.mulEquiv f (ClassGroup.mk (FractionRing R) I) =
@@ -86,9 +91,9 @@ arbitrary fraction fields. -/
   rw [IsFractionRing.semilinearEquivOfRingEquiv_apply,
     IsFractionRing.ringEquivOfRingEquiv_apply]
 
-/-- `ClassGroup.mulEquiv f` sends the class of a unit fractional ideal `I` to the class of its
-image under `FractionalIdeal.ringEquivOfRingEquiv f`. This is independent of the chosen fraction
-fields. -/
+/-- {lean}`ClassGroup.mulEquiv f` sends the class of a unit fractional ideal {lean}`I` to the class
+of its image under {forward_lean}`FractionalIdeal.ringEquivOfRingEquiv f`. This is independent of
+the chosen fraction fields. -/
 theorem mulEquiv_mk {K : Type*} (L : Type*) [Field K] [Field L] [Algebra R K]
     [Algebra S L] [IsFractionRing R K] [IsFractionRing S L] (f : R ≃+* S)
     (I : (FractionalIdeal R⁰ K)ˣ) :
@@ -116,10 +121,11 @@ theorem mulEquiv_mk {K : Type*} (L : Type*) [Field K] [Field L] [Algebra R K]
     FractionalIdeal.canonicalEquiv_eq_ringEquivOfRingEquiv, MonoidHom.coe_ofClass,
     RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv] using key I
 
-/-- `FractionalIdeal.ringEquivOfRingEquiv f` sends the principal fractional ideal of a unit `u` to
-the principal fractional ideal of its image under `IsFractionRing.ringEquivOfRingEquiv f`. This is
-Mathlib's `FractionalIdeal.ringEquivOfRingEquiv_spanSingleton` on units, the form in which the
-classes of principal ideals enter `ClassGroup.mulEquiv_mk`. -/
+/-- {forward_lean}`FractionalIdeal.ringEquivOfRingEquiv f` sends the principal fractional ideal of a
+unit {lean}`u` to the principal fractional ideal of its image under
+{lean}`(IsFractionRing.ringEquivOfRingEquiv f : K ≃+* L)`. This is Mathlib's
+{name}`FractionalIdeal.ringEquivOfRingEquiv_spanSingleton` on units, the form in which the classes
+of principal ideals enter {name}`ClassGroup.mulEquiv_mk`. -/
 theorem _root_.FractionalIdeal.ringEquivOfRingEquiv_toPrincipalIdeal {K : Type*} (L : Type*)
     [Field K] [Field L] [Algebra R K] [Algebra S L] [IsFractionRing R K] [IsFractionRing S L]
     (f : R ≃+* S) (u : Kˣ) :
@@ -161,19 +167,19 @@ equivalences. -/
   simpa using FractionalIdeal.ringEquivOfRingEquiv_trans_apply
     (FractionRing R) (FractionRing S) (FractionRing T) f g I
 
-/-- Pointwise form of `ClassGroup.mulEquiv_trans`. This is not a simp lemma because
-`ClassGroup.mulEquiv_apply` already rewrites its left-hand side. -/
+/-- Pointwise form of {name}`ClassGroup.mulEquiv_trans`. This is not a simp lemma because
+{name}`ClassGroup.mulEquiv_apply` already rewrites its left-hand side. -/
 theorem mulEquiv_trans_apply (f : R ≃+* S) (g : S ≃+* T) (x : ClassGroup R) :
     ClassGroup.mulEquiv (f.trans g) x = ClassGroup.mulEquiv g (ClassGroup.mulEquiv f x) :=
   DFunLike.congr_fun (mulEquiv_trans f g) x
 
-/-- Pointwise form of `ClassGroup.mulEquiv_refl`. This is not a simp lemma because
-`ClassGroup.mulEquiv_refl` already proves the bundled normal form. -/
+/-- Pointwise form of {name}`ClassGroup.mulEquiv_refl`. This is not a simp lemma because
+{name}`ClassGroup.mulEquiv_refl` already proves the bundled normal form. -/
 theorem mulEquiv_refl_apply (x : ClassGroup R) :
     ClassGroup.mulEquiv (RingEquiv.refl R) x = x :=
   DFunLike.congr_fun mulEquiv_refl x
 
-/-- The inverse of the class-group equivalence induced by `f` is induced by `f.symm`. -/
+/-- The inverse of the class-group equivalence induced by {lean}`f` is induced by {lean}`f.symm`. -/
 @[simp] theorem mulEquiv_symm (f : R ≃+* S) :
     (ClassGroup.mulEquiv f).symm = ClassGroup.mulEquiv f.symm := by
   apply MulEquiv.ext
@@ -184,33 +190,33 @@ theorem mulEquiv_refl_apply (x : ClassGroup R) :
   rw [f.symm_trans_self, mulEquiv_refl] at h
   exact h
 
-/-- Pointwise form of `ClassGroup.mulEquiv_symm`. This is not a simp lemma because
-`ClassGroup.mulEquiv_apply` already rewrites its left-hand side. -/
+/-- Pointwise form of {name}`ClassGroup.mulEquiv_symm`. This is not a simp lemma because
+{name}`ClassGroup.mulEquiv_apply` already rewrites its left-hand side. -/
 theorem mulEquiv_symm_apply' (f : R ≃+* S) (x : ClassGroup S) :
     (ClassGroup.mulEquiv f).symm x = ClassGroup.mulEquiv f.symm x :=
   DFunLike.congr_fun (mulEquiv_symm f) x
 
-/-- The action of ring automorphisms of `R` on `ClassGroup R`, bundled as a monoid homomorphism
-`(R ≃+* R) →* MulAut (ClassGroup R)`. It is the class-group analogue of
-`IsFractionRing.ringEquivOfRingEquivHom`. -/
+/-- The action of ring automorphisms of {lean}`R` on {lean}`ClassGroup R`, bundled as a monoid
+homomorphism {lean}`(R ≃+* R) →* MulAut (ClassGroup R)`. It is the class-group analogue of
+{name}`IsFractionRing.ringEquivOfRingEquivHom`. -/
 noncomputable def mulEquivHom : (R ≃+* R) →* MulAut (ClassGroup R) where
   toFun := ClassGroup.mulEquiv
   map_one' := mulEquiv_refl
   map_mul' f g := mulEquiv_trans g f
 
-/-- `ClassGroup.mulEquivHom` acts as `ClassGroup.mulEquiv` on each ring automorphism. -/
+/-- {name}`ClassGroup.mulEquivHom` acts as {name}`ClassGroup.mulEquiv` on each ring automorphism. -/
 @[simp] theorem mulEquivHom_apply (f : R ≃+* R) :
     mulEquivHom f = ClassGroup.mulEquiv f := by
   simp [mulEquivHom]
 
-/-- The `n`-th power of a ring automorphism induces the `n`-th power of its class-group
+/-- The {lean}`n`-th power of a ring automorphism induces the {lean}`n`-th power of its class-group
 automorphism. -/
 @[simp] theorem mulEquiv_pow (f : R ≃+* R) (n : ℕ) :
     ClassGroup.mulEquiv (f ^ n) = ClassGroup.mulEquiv f ^ n := by
   rw [← mulEquivHom_apply, map_pow, mulEquivHom_apply]
 
 /-- An involutive ring equivalence induces an involution on the class group. This is the form
-used for quadratic conjugation; it is the pointwise specialization of `ClassGroup.mulEquivHom`
+used for quadratic conjugation; it is the pointwise specialization of {name}`ClassGroup.mulEquivHom`
 at an order-two automorphism. -/
 theorem mulEquiv_involutive {f : R ≃+* R} (hf : Function.Involutive f) :
     Function.Involutive (ClassGroup.mulEquiv f) := by
@@ -227,9 +233,9 @@ namespace ClassGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- **Inversion criterion for the class-group action.** If a ring automorphism `f : R ≃+* R` of a
-Dedekind domain makes `I · (Ideal.map f I)` principal for every nonzero ideal `I`, then the induced
-map on the class group is inversion: `ClassGroup.mulEquiv f C = C⁻¹`. -/
+/-- *Inversion criterion for the class-group action.* If a ring automorphism {lean}`f : R ≃+* R` of
+a Dedekind domain makes $`I \cdot f(I)` principal for every nonzero ideal $`I`, then the
+induced map on the class group is inversion: {lean}`ClassGroup.mulEquiv f C = C⁻¹`. -/
 theorem mulEquiv_apply_eq_inv_of_isPrincipal_mul_map [IsDedekindDomain R] {f : R ≃+* R}
     (hf : ∀ I : (Ideal R)⁰, ((I : Ideal R) * Ideal.map (f : R →+* R) (I : Ideal R)).IsPrincipal)
     (C : ClassGroup R) : ClassGroup.mulEquiv f C = C⁻¹ := by

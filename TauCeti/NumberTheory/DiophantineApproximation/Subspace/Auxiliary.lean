@@ -12,59 +12,67 @@ import TauCeti.NumberTheory.NumberField.House
 import TauCeti.NumberTheory.NumberField.SiegelsLemma
 import TauCeti.RingTheory.MvPolynomial.Block.Support.Count
 import TauCeti.RingTheory.MvPolynomial.HasseDeriv.BlockSubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multihomogeneous auxiliary polynomial for the Subspace Theorem
 
-Let `K` be a number field, let `F` be a finite set of linear forms in `n = card ι ≥ 2` variables
-over `K`, and let `m = card κ` blocks of variables be indexed by `κ × ι`. When `η` and `m` satisfy
-`4 log (2 #F) < n (n + 1) η² m`, there exist constants `C₂, C₃ ≥ 0` and a degree threshold `D₀ > 0`
-such that for every multidegree `d : κ → ℕ` with `D₀ ≤ d h` in every block `h`, there is a nonzero
-multihomogeneous polynomial `P` of multidegree `d` over `K` with:
+Let $`K` be a number field, let $`F` be a finite set of linear forms in
+$`n = \operatorname{card} \iota \ge 2` variables over $`K`, and let
+$`m = \operatorname{card} \kappa` blocks of variables be indexed by $`\kappa \times \iota`. When
+$`\eta` and $`m` satisfy $`4 \log(2 \# F) < n (n + 1) \eta^2 m`, there exist constants
+$`C_2, C_3 \ge 0` and a degree threshold $`D_0 > 0` such that for every multidegree
+$`d : \kappa \to \mathbb{N}` with $`D_0 \le d h` in every block $`h`, there is a nonzero
+multihomogeneous polynomial $`P` of multidegree $`d` over $`K` with:
 
-1. `P.logHeight ≤ C₂ * ∑ h, d h`;
-2. for every invertible matrix `A` whose rows belong to `F` and every derivative order `I` of
-   weighted order `∑ h, (∑ j, I (h, j)) / d h ≤ m η`, the coefficients of
-   `blockSubst A⁻¹ (hasseDeriv I P)` vanish at every exponent vector `J` for which some variable
-   position `i : ι` has weighted degree `∑ h, J (h, i) / d h` outside the open interval
-   `(m / n - 2 m η, m / n + 2 m (n - 1) η)`;
-3. `(blockSubst A⁻¹ (hasseDeriv I P)).logHeight ≤ C₃ * ∑ h, d h` for every matrix `A` with rows in
-   `F` and every derivative order `I`.
+1. $`\operatorname{logHeight}(P) \le C_2 \cdot \sum_h d(h)`;
+2. for every invertible matrix $`A` whose rows belong to $`F` and every derivative order $`I` of
+   weighted order $`\sum_h \left(\sum_j I(h, j)\right) / d(h) \le m \eta`, the coefficients of
+   $`\operatorname{blockSubst}(A^{-1}, \operatorname{hasseDeriv}(I, P))` vanish at every exponent
+   vector $`J` for which some variable position $`i : \iota` has weighted degree
+   $`\sum_h J(h, i) / d(h)` outside the open interval
+   $`(m / n - 2 m \eta, m / n + 2 m (n - 1) \eta)`;
+3. $`\operatorname{logHeight}(\operatorname{blockSubst}(A^{-1}, \operatorname{hasseDeriv}(I, P))) \le C_3 \cdot \sum_h d(h)`
+   for every matrix $`A` with rows in $`F` and every derivative order $`I`.
 
 ## Proof overview
 
-Three reductions collapse the system solved by Siegel's lemma to at most `#F` blocks of equations
+Three reductions collapse the system solved by Siegel's lemma to at most $`\# F` blocks of equations
 at derivative order zero:
 
-* Fix one coordinate `i₀ : ι` and extend each nonzero form `f ∈ F` to a single invertible matrix
-  `A_f` with row `i₀` equal to `f`. By `MvPolynomial.coeff_blockSubst_inv_eq_zero_of_row_eq`,
-  lower-tail vanishing of `blockSubst A_f⁻¹ P` along row `i₀` automatically transfers to every row
-  `i` of every invertible matrix `A` with `A i = f`.
-* By `MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo`, lower-tail vanishing at
-  order `0` below `m / n - m η` along every row of `A` propagates to all Hasse derivatives of
-  weighted order at most `m η` and upgrades by multihomogeneity (`card ι ≥ 2`) to two-sided
-  concentration in `(m / n - 2 m η, m / n + 2 m (n - 1) η)`.
-* By `TauCeti.exists_bound_mul_card_filter_multiMons_sum_div_le_lt`,
-  once every `d h` is large enough to absorb the `O(1 / d h)` Chernoff error, `2 #F` copies of the
-  lower-tail monomials number strictly less than `#(multiMons ι d)`. Clearing the denominators of
-  each `A_f⁻¹` and applying `NumberField.exists_siegelConstant_linear` over `𝓞 K` produces
-  algebraic integer coefficients of house `O(1) ^ ∑ h, d h`, bounded in projective height via
-  `MvPolynomial.logHeight_le_finrank_mul_log_of_house_le` and
-  `MvPolynomial.logHeight_blockSubst_hasseDeriv_le`.
+* Fix one coordinate $`i_0 : \iota` and extend each nonzero form $`f \in F` to a single invertible
+  matrix $`A_f` with row $`i_0` equal to $`f`. By
+  {name}`MvPolynomial.coeff_blockSubst_inv_eq_zero_of_row_eq`, lower-tail vanishing of
+  $`\operatorname{blockSubst}(A_f^{-1}, P)` along row $`i_0` automatically transfers to every row
+  $`i` of every invertible matrix $`A` with $`A(i) = f`.
+* By {name}`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo`, lower-tail vanishing at
+  order $`0` below $`m / n - m \eta` along every row of $`A` propagates to all Hasse derivatives of
+  weighted order at most $`m \eta` and upgrades by multihomogeneity
+  ($`\operatorname{card} \iota \ge 2`) to two-sided concentration in
+  $`(m / n - 2 m \eta, m / n + 2 m (n - 1) \eta)`.
+* By {name}`TauCeti.exists_bound_mul_card_filter_multiMons_sum_div_le_lt`, once every $`d(h)` is
+  large enough to absorb the $`O(1 / d(h))` Chernoff error, $`2 \# F` copies of the lower-tail
+  monomials number strictly less than $`\# \operatorname{multiMons}(\iota, d)`. Clearing the
+  denominators of each $`A_f^{-1}` and applying {name}`NumberField.exists_siegelConstant_linear`
+  over $`\mathcal{O} K` produces algebraic integer coefficients of house $`O(1)^{\sum_h d(h)}`,
+  bounded in projective height via {name}`MvPolynomial.logHeight_le_finrank_mul_log_of_house_le` and
+  {name}`MvPolynomial.logHeight_blockSubst_hasseDeriv_le`.
 
 ## Main results
 
-* `MvPolynomial.exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_hasseDeriv_eq_zero`:
+* {forward}`MvPolynomial.exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_hasseDeriv_eq_zero`:
   existence of the multihomogeneous auxiliary polynomial with two-sided concentration and linear
   logarithmic height bounds on all Hasse derivatives.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §7.5.14 and Lemma 7.5.15.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the Absolute Subspace Theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the Absolute Subspace Theorem_,
   J. Reine Angew. Math. 548 (2002), 21–127.
-* W. M. Schmidt, *Diophantine Approximation*, Lecture Notes in Mathematics 785, Springer (1980),
+* W. M. Schmidt, _Diophantine Approximation_, Lecture Notes in Mathematics 785, Springer (1980),
   Chapter VI.
 -/
 
@@ -76,9 +84,11 @@ open Finset Height AdmissibleAbsValues Matrix NumberField
 
 section Helpers
 
-/-- Choosing `D₀` from `Block.Support.Count` so that `2 * k` copies of the lower-tail monomials
-fit inside `multiMons ι d` whenever `k ≤ nForms` and
-`4 log (2 nForms) < card ι (card ι + 1) η² card κ`. -/
+/-- Choosing $`D_0` from the block support counting module so that $`2 \cdot k` copies of the
+lower-tail monomials fit inside $`\operatorname{multiMons}(\iota, d)` whenever {lean}`k ≤ nForms`
+and
+$`4 \log(2 \, \mathrm{nForms}) < \operatorname{card} \iota (\operatorname{card} \iota + 1) \eta^2 \operatorname{card} \kappa`.
+-/
 private lemma exists_D0_two_mul_card_filter_multiMons_le {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] (i₀ : ι) {nForms k : ℕ} (hk : k ≤ nForms) {η : ℝ}
     (hm : 4 * Real.log (2 * nForms) <
@@ -119,9 +129,10 @@ private lemma exists_D0_two_mul_card_filter_multiMons_le {ι κ : Type*} [Fintyp
     linarith [h1, htail']
   exact le_of_lt (by exact_mod_cast hreal)
 
-/-- Extending each nonzero linear form `f ∈ F'` to an invertible matrix `A_f` with row `i₀` equal to
-`f`, clearing denominators of `A_f⁻¹` to `M_f` over `𝓞 K`, and bounding the house of every
-`blockSubst (M_f f)` monomial coefficient by `(card ι * B_sys) ^ ∑ h, d h`. -/
+/-- Extending each nonzero linear form $`f \in F'` to an invertible matrix $`A_f` with row
+{lean}`i₀` equal to $`f`, clearing denominators of $`A_f^{-1}` to $`M_f` over {lean}`𝓞 K`, and
+bounding the house of every $`\operatorname{blockSubst}(M_f(f))` monomial coefficient by
+$`(\operatorname{card} \iota \cdot B_{\mathrm{sys}})^{\sum_h d(h)}`. -/
 private lemma exists_matrix_blockSubst_house_le {K ι : Type*} [Field K] [NumberField K]
     [Fintype ι] [DecidableEq ι] (i₀ : ι) (F' : Finset (ι → K)) (hF' : ∀ f ∈ F', f ≠ 0) :
     ∃ (A_f : F' → Matrix ι ι K) (c_f : F' → ℕ) (M_f : F' → Matrix ι ι (𝓞 K)) (B_sys : ℝ),
@@ -169,8 +180,9 @@ private lemma exists_matrix_blockSubst_house_le {K ι : Type*} [Field K] [Number
         rw [← InfinitePlace.coe_apply, InfinitePlace.apply, Matrix.map_apply]
         exact (norm_embedding_le_house (M_f f i j : K) φ).trans (hM_house f i j)) u.val 1 N
 
-/-- Base of the coefficient house bound `(C_siegel * card ι ^ 2 * B_sys) ^ ∑ h, d h` in Siegel's
-lemma. -/
+/-- Base of the coefficient house bound
+$`(C_{\mathrm{siegel}} \cdot (\operatorname{card} \iota)^2 \cdot B_{\mathrm{sys}})^{\sum_h d(h)}` in
+Siegel's lemma. -/
 private noncomputable def siegelBase (ι : Type*) [Fintype ι] (C_siegel B_sys : ℝ) : ℝ :=
   C_siegel * Fintype.card ι ^ 2 * B_sys
 
@@ -180,8 +192,8 @@ private lemma one_le_siegelBase {ι : Type*} [Fintype ι] [Nonempty ι] {C_siege
     (one_le_mul_of_one_le_of_one_le hCs1 (by exact_mod_cast Nat.pow_le_pow_left Fintype.card_pos 2))
     hB1
 
-/-- Assembling a nonzero coefficient vector `ξ : multiMons ι d → 𝓞 K` of bounded house into a
-nonzero multihomogeneous polynomial `P` and bounding its projective logarithmic height. -/
+/-- Assembling a nonzero coefficient vector {lean}`ξ : multiMons ι d → 𝓞 K` of bounded house into a
+nonzero multihomogeneous polynomial $`P` and bounding its projective logarithmic height. -/
 private lemma logHeight_sum_multiMons_le_of_house_le {K ι κ : Type*} [Field K] [NumberField K]
     [Fintype ι] [Nonempty ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] {d : κ → ℕ}
     (hD_pos : 0 < ∑ h, d h) {C_siegel B_sys : ℝ} (hCs1 : 1 ≤ C_siegel) (hB1 : 1 ≤ B_sys)
@@ -232,8 +244,8 @@ private lemma logHeight_sum_multiMons_le_of_house_le {K ι κ : Type*} [Field K]
   rw [Real.log_pow, Nat.cast_sum] at hlog
   exact ⟨hP0, hP_hom, hlog.trans_eq (by ring)⟩
 
-/-- Solving the cleared-denominator linear system via Siegel's lemma over `𝓞 K` and bounding the
-projective logarithmic height of the resulting multihomogeneous polynomial `P`. -/
+/-- Solving the cleared-denominator linear system via Siegel's lemma over {lean}`𝓞 K` and bounding
+the projective logarithmic height of the resulting multihomogeneous polynomial $`P`. -/
 private lemma exists_isMultiHomogeneous_coeff_blockSubst_eq_zero {K ι κ : Type*} [Field K]
     [NumberField K] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (i₀ : ι)
     {F' : Finset (ι → K)} {A_f : F' → Matrix ι ι K} {c_f : F' → ℕ} {M_f : F' → Matrix ι ι (𝓞 K)}
@@ -290,16 +302,19 @@ private lemma exists_isMultiHomogeneous_coeff_blockSubst_eq_zero {K ι κ : Type
 
 end Helpers
 
-/-- **The multihomogeneous auxiliary polynomial** (Bombieri–Gubler, §7.5.14 and Lemma 7.5.15).
-Let `K` be a number field, `F` a finite set of linear forms on `ι` (`card ι ≥ 2`), and `κ` a finite
-block index type. If `4 log (2 #F) < card ι (card ι + 1) η² card κ`, there exist `C₂, C₃ ≥ 0` and
-`D₀ > 0` such that for every multidegree `d : κ → ℕ` with `D₀ ≤ d h` for all `h`, there is a nonzero
-multihomogeneous polynomial `P` of multidegree `d` over `K` whose logarithmic height is at most
-`C₂ ∑ h, d h`, whose Hasse derivatives `∂^I P` of weighted order at most `card κ · η` have
-coefficients in `blockSubst A⁻¹ (∂^I P)` concentrated inside
-`(card κ / card ι - 2 card κ η, card κ / card ι + 2 card κ (card ι - 1) η)` for every invertible
-matrix `A` with rows in `F`, and whose transformed derivatives all have logarithmic height at most
-`C₃ ∑ h, d h`. -/
+/-- *The multihomogeneous auxiliary polynomial* (Bombieri–Gubler, §7.5.14 and Lemma 7.5.15). Let
+{lean}`K` be a number field, {lean}`F` a finite set of linear forms on {lean}`ι`
+($`\operatorname{card} \iota \ge 2`), and {lean}`κ` a finite block index type. If
+$`4 \log(2 \# F) < \operatorname{card} \iota (\operatorname{card} \iota + 1) \eta^2 \operatorname{card} \kappa`,
+there exist $`C_2, C_3 \ge 0` and $`D_0 > 0` such that for every multidegree
+$`d : \kappa \to \mathbb{N}` with $`D_0 \le d h` for all $`h`, there is a nonzero multihomogeneous
+polynomial $`P` of multidegree $`d` over {lean}`K` whose logarithmic height is at most
+$`C_2 \sum_h d(h)`, whose Hasse derivatives $`\partial^I P` of weighted order at most
+$`\operatorname{card} \kappa \cdot \eta` have coefficients in
+$`\operatorname{blockSubst}(A^{-1}, \partial^I P)` concentrated inside
+$`(\operatorname{card} \kappa / \operatorname{card} \iota - 2 \operatorname{card} \kappa \eta, \operatorname{card} \kappa / \operatorname{card} \iota + 2 \operatorname{card} \kappa (\operatorname{card} \iota - 1) \eta)`
+for every invertible matrix $`A` with rows in {lean}`F`, and whose transformed derivatives all have
+logarithmic height at most $`C_3 \sum_h d(h)`. -/
 theorem exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_hasseDeriv_eq_zero
     {K ι κ : Type*} [Field K] [NumberField K] [Fintype ι] [DecidableEq ι] [Nontrivial ι]
     [Fintype κ] [DecidableEq κ] (F : Finset (ι → K)) {η : ℝ}

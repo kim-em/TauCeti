@@ -7,38 +7,42 @@ module
 
 public import Mathlib.Logic.Godel.GodelBetaFunction
 public import Mathlib.NumberTheory.Dioph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Diophantine sequence number theorem
 
-Gödel's β-function `Nat.beta u i = u.unpair.1 % ((i + 1) * u.unpair.2 + 1)` reads a natural
-number `u` as a sequence of natural numbers. By Gödel's β-function lemma
-(`Nat.beta_unbeta_coe`), every finite list occurs as an initial segment of such a sequence, the
-code being found by the Chinese remainder theorem. This file shows that `Nat.beta` is a
+Gödel's β-function {forward_lean}`Nat.beta u i = u.unpair.1 % ((i + 1) * u.unpair.2 + 1)` reads a
+natural number $`u` as a sequence of natural numbers. By Gödel's β-function lemma
+({name}`Nat.beta_unbeta_coe`), every finite list occurs as an initial segment of such a sequence,
+the code being found by the Chinese remainder theorem. This file shows that {name}`Nat.beta` is a
 Diophantine function, so that it codes finite sequences inside Diophantine definitions:
 
-  `{(u, i, a) | Nat.beta u i = a}` is Diophantine, and for every `a : Fin n → ℕ` some code `u`
-  satisfies `Nat.beta u i = a i` for all `i`.
+  {lean}`{(u, i, a) | Nat.beta u i = a}` is Diophantine, and for every
+  $`a : \operatorname{Fin}(n) \to \mathbb{N}` some code $`u` satisfies
+  $`\operatorname{Nat.beta}(u, i) = a(i)` for all $`i`.
 
-The relation `Nat.beta u i = a` is single-valued in `a`, being the graph of a function. This is
-the sequence number theorem of Davis's proof of the theorem of Matiyasevich, Robinson, Davis and
-Putnam, in zero-based natural-number form; it lets a bounded universal quantifier over
-Diophantine conditions be replaced by a single code for the list of their witnesses. The
-pairing used is Mathlib's `Nat.pair`, whose graph is a disjunction of two polynomial equations
-with an order condition, rather than Davis's triangular pairing on positive integers.
+The relation {forward_lean}`Nat.beta u i = a` is single-valued in $`a`, being the graph of a
+function. This is the sequence number theorem of Davis's proof of the theorem of Matiyasevich,
+Robinson, Davis and Putnam, in zero-based natural-number form; it lets a bounded universal
+quantifier over Diophantine conditions be replaced by a single code for the list of their witnesses.
+The pairing used is Mathlib's {name}`Nat.pair`, whose graph is a disjunction of two polynomial
+equations with an order condition, rather than Davis's triangular pairing on positive integers.
 
 ## Main results
 
-* `Dioph.pair_dioph`: `Nat.pair` is Diophantine.
-* `Dioph.unpair_left_dioph`, `Dioph.unpair_right_dioph`: the two components of `Nat.unpair` are
-  Diophantine.
-* `Dioph.beta_dioph`: Gödel's β-function is Diophantine.
-* `Nat.exists_beta_eq`: every finite family of natural numbers is decoded by `Nat.beta` from
-  some code.
+* {forward}`Dioph.pair_dioph`: {name}`Nat.pair` is Diophantine.
+* {forward}`Dioph.unpair_left_dioph`, {forward}`Dioph.unpair_right_dioph`: the two components of
+  {name}`Nat.unpair` are Diophantine.
+* {forward}`Dioph.beta_dioph`: Gödel's β-function is Diophantine.
+* {forward}`Nat.exists_beta_eq`: every finite family of natural numbers is decoded by
+  {name}`Nat.beta` from some code.
 
 ## References
 
-* M. Davis, *Hilbert's tenth problem is unsolvable*, Amer. Math. Monthly 80 (1973), §1,
+* M. Davis, _Hilbert's tenth problem is unsolvable_, Amer. Math. Monthly 80 (1973), §1,
   Theorems 1.1–1.3.
 * K. Gödel, *Über formal unentscheidbare Sätze der Principia Mathematica und verwandter
   Systeme I*, Monatsh. Math. Phys. 38 (1931), proof of Satz VII (the β-function).
@@ -54,8 +58,8 @@ open scoped Vector3
 
 variable {α : Type} {f g : (α → ℕ) → ℕ}
 
-/-- The pairing function `Nat.pair` is Diophantine: its graph is
-`(x < y ∧ z = y * y + x) ∨ (y ≤ x ∧ z = x * x + x + y)`. -/
+/-- The pairing function {name}`Nat.pair` is Diophantine: its graph is
+$`(x < y \land z = y \cdot y + x) \lor (y \le x \land z = x \cdot x + x + y)`. -/
 theorem pair_dioph (df : DiophFn f) (dg : DiophFn g) :
     DiophFn fun v => Nat.pair (f v) (g v) :=
   have : Dioph {v : Vector3 ℕ 3 |
@@ -68,8 +72,8 @@ theorem pair_dioph (df : DiophFn f) (dg : DiophFn g) :
       unfold Nat.pair
       split_ifs <;> grind
 
-/-- The first component of `Nat.unpair` is Diophantine: `n.unpair.1 = a` exactly when
-`Nat.pair a b = n` for some `b`. -/
+/-- The first component of {name}`Nat.unpair` is Diophantine: {forward_lean}`(Nat.unpair n).1 = a`
+exactly when {forward_lean}`Nat.pair a b = n` for some $`b`. -/
 theorem unpair_left_dioph (df : DiophFn f) : DiophFn fun v => (f v).unpair.1 :=
   have : Dioph {v : Vector3 ℕ 2 | ∃ b, Nat.pair (v &0) b = v &1} :=
     (D∃) 2 <| pair_dioph (D&1) (D&0) D= D&2
@@ -79,8 +83,8 @@ theorem unpair_left_dioph (df : DiophFn f) : DiophFn fun v => (f v).unpair.1 :=
       change (∃ b, Nat.pair a b = n) ↔ n.unpair.1 = a
       exact ⟨fun ⟨b, hb⟩ => by simp [← hb], fun h => ⟨n.unpair.2, by simp [← h]⟩⟩) [f] df
 
-/-- The second component of `Nat.unpair` is Diophantine: `n.unpair.2 = b` exactly when
-`Nat.pair a b = n` for some `a`. -/
+/-- The second component of {name}`Nat.unpair` is Diophantine: {forward_lean}`(Nat.unpair n).2 = b`
+exactly when {forward_lean}`Nat.pair a b = n` for some $`a`. -/
 theorem unpair_right_dioph (df : DiophFn f) : DiophFn fun v => (f v).unpair.2 :=
   have : Dioph {v : Vector3 ℕ 2 | ∃ a, Nat.pair a (v &0) = v &1} :=
     (D∃) 2 <| pair_dioph (D&0) (D&1) D= D&2
@@ -90,8 +94,8 @@ theorem unpair_right_dioph (df : DiophFn f) : DiophFn fun v => (f v).unpair.2 :=
       change (∃ a, Nat.pair a b = n) ↔ n.unpair.2 = b
       exact ⟨fun ⟨a, ha⟩ => by simp [← ha], fun h => ⟨n.unpair.1, by simp [← h]⟩⟩) [f] df
 
-/-- **The Diophantine sequence number theorem.** Gödel's β-function is Diophantine; together
-with `Nat.exists_beta_eq` it codes finite sequences in Diophantine definitions. -/
+/-- *The Diophantine sequence number theorem.* Gödel's β-function is Diophantine; together
+with {forward}`Nat.exists_beta_eq` it codes finite sequences in Diophantine definitions. -/
 theorem beta_dioph (df : DiophFn f) (dg : DiophFn g) :
     DiophFn fun v => Nat.beta (f v) (g v) := by
   -- `Nat.beta u i` is defined as `u.unpair.1 % ((i + 1) * u.unpair.2 + 1)`.
@@ -102,8 +106,8 @@ end Dioph
 
 namespace Nat
 
-/-- **Gödel's β-function lemma** for a finite family: every `a : Fin n → ℕ` is decoded by
-`Nat.beta` from some code `u`. -/
+/-- *Gödel's β-function lemma* for a finite family: every {lean}`a : Fin n → ℕ` is decoded by
+{name}`Nat.beta` from some code $`u`. -/
 theorem exists_beta_eq {n : ℕ} (a : Fin n → ℕ) : ∃ u, ∀ i : Fin n, beta u i = a i :=
   ⟨unbeta (List.ofFn a), fun i => by
     simpa using beta_unbeta_coe (List.ofFn a) (i.cast (List.length_ofFn).symm)⟩

@@ -17,85 +17,101 @@ import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Height
 import TauCeti.NumberTheory.Height.FundamentalInequality
 import TauCeti.NumberTheory.Height.WedgeForms
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of hyperplane approximation spans and the exceptional subspace
 
-Let `K` be a number field, `S₀` a finite set of finite places of `K`, `L` a family of linear forms
-on `ι → K` linearly independent at every infinite place and every place of `S₀`, and `c` a family
-of real exponents. At each level `Q`, `TauCeti.NumberField.approxSpan S₀ L c Q` is the subspace of
-`ι → K` spanned by `TauCeti.NumberField.approxDomain S₀ L c Q`.
+Let $`K` be a number field, $`S_0` a finite set of finite places of $`K`, $`L` a family of linear
+forms on $`\iota \to K` linearly independent at every infinite place and every place of $`S_0`, and
+$`c` a family of real exponents. At each level $`Q`, $`\operatorname{approxSpan}(S_0, L, c, Q)` is
+the subspace of $`\iota \to K` spanned by $`\operatorname{approxDomain}(S_0, L, c, Q)`.
 
-At every level `Q ≥ 1`, expressing each coordinate at a place in terms of the forms `L v` bounds
-the Plücker coordinates of a domain basis of `approxSpan S₀ L c Q` at the infinite places and `S₀`,
-while integrality outside `S₀` bounds all remaining finite places by `1`. Consequently, the
-relative logarithmic height of `approxSpan S₀ L c Q` is bounded above linearly in `log Q`
-(`TauCeti.NumberField.exists_forall_relativeSubspaceLogHeight_approxSpan_le`, proved in
-`TauCeti.NumberTheory.DiophantineApproximation.Subspace.Height`).
+At every level $`Q \ge 1`, expressing each coordinate at a place in terms of the forms $`L(v)`
+bounds the Plücker coordinates of a domain basis of $`\operatorname{approxSpan}(S_0, L, c, Q)` at
+the infinite places and $`S_0`, while integrality outside $`S_0` bounds all remaining finite places
+by $`1`. Consequently, the relative logarithmic height of $`\operatorname{approxSpan}(S_0, L, c, Q)`
+is bounded above linearly in $`\log Q`
+({name}`TauCeti.NumberField.exists_forall_relativeSubspaceLogHeight_approxSpan_le`, proved in
+{module}`TauCeti.NumberTheory.DiophantineApproximation.Subspace.Height`).
 
-When `approxWeight S₀ c ≤ -ε / 2` (`0 < ε`) and `approxSpan S₀ L c Q` is a hyperplane
-(`finrank K (approxSpan S₀ L c Q) + 1 = Fintype.card ι`), a complementary lower bound holds outside
-at most one fixed proper subspace `W₀` independent of `Q`
-(`TauCeti.NumberField.exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le`).
-Specifically, at each relevant place `v`, choosing `k v` of maximal exponent `c v (k v)` among the
-indices `i` whose `(Fintype.card ι - 1)`-wedge form omitting `i` does not vanish on the Plücker
-point of `approxSpan S₀ L c Q` places any linear form annihilating `approxSpan S₀ L c Q` in the
-threshold subspace `TauCeti.NumberField.thresholdSubspace S₀ L c k` (Evertse 1996, Lemma 27). Two
-cases arise:
+When $`\operatorname{approxWeight}(S_0, c) \le -\varepsilon / 2` ($`0 < \varepsilon`) and
+$`\operatorname{approxSpan}(S_0, L, c, Q)` is a hyperplane
+($`\operatorname{finrank}_K(\operatorname{approxSpan}(S_0, L, c, Q)) + 1 = \operatorname{card}(\iota)`),
+a complementary lower bound holds outside at most one fixed proper subspace $`W_0` independent of
+$`Q`
+({forward}`TauCeti.NumberField.exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le`).
+Specifically, at each relevant place $`v`, choosing $`k(v)` of maximal exponent $`c(v, k(v))` among
+the indices $`i` whose $`(\operatorname{card}(\iota) - 1)`-wedge form omitting $`i` does not vanish
+on the Plücker point of $`\operatorname{approxSpan}(S_0, L, c, Q)` places any linear form
+annihilating $`\operatorname{approxSpan}(S_0, L, c, Q)` in the threshold subspace
+$`\operatorname{thresholdSubspace}(S_0, L, c, k)` (Evertse 1996, Lemma 27). Two cases arise:
 
-* If some index choice `k` with `TauCeti.NumberField.weightAt S₀ c k < -ε / 4` has a nonzero linear
-  form `φ₀ ∈ thresholdSubspace S₀ L c k`, the product formula forces `φ₀ x = 0` for all points `x`
-  of `approxDomain S₀ L c Q` above a threshold level
-  (`TauCeti.NumberField.exists_ne_top_forall_mem_of_thresholdSubspace_ne_bot`), so every hyperplane
-  `approxSpan S₀ L c Q` above that threshold equals the single fixed hyperplane
-  `W₀ = LinearMap.ker φ₀`.
-* Otherwise, every `k` arising from a hyperplane `approxSpan S₀ L c Q` satisfies
-  `-ε / 4 ≤ weightAt S₀ c k` (hence `approxWeight S₀ c - weightAt S₀ c k ≤ -ε / 4`), and combining
-  the local Liouville inequality for the nonvanishing wedge forms with the domain bounds over all
-  `t = Fintype.card (InfinitePlace K) + S₀.card` places yields
-  `ε * log Q / (4 * t) - C₅ ≤ (approxSpan S₀ L c Q).relativeSubspaceLogHeight`
-  (`TauCeti.NumberField.exists_forall_le_relativeSubspaceLogHeight_approxSpan`). Notice that `t`
-  counts places without archimedean multiplicity because the projective height in the local
-  Liouville inequality carries exponent `1` even at complex places.
+* If some index choice $`k` with $`\operatorname{weightAt}(S_0, c, k) < -\varepsilon / 4` has a
+  nonzero linear form $`\varphi_0 \in \operatorname{thresholdSubspace}(S_0, L, c, k)`, the product
+  formula forces $`\varphi_0 x = 0` for all points $`x` of
+  $`\operatorname{approxDomain}(S_0, L, c, Q)` above a threshold level
+  ({forward}`TauCeti.NumberField.exists_ne_top_forall_mem_of_thresholdSubspace_ne_bot`), so every
+  hyperplane $`\operatorname{approxSpan}(S_0, L, c, Q)` above that threshold equals the single fixed
+  hyperplane $`W_0 = \ker \varphi_0`.
+* Otherwise, every $`k` arising from a hyperplane $`\operatorname{approxSpan}(S_0, L, c, Q)`
+  satisfies $`-\varepsilon / 4 \le \operatorname{weightAt}(S_0, c, k)` (hence
+  $`\operatorname{approxWeight}(S_0, c) - \operatorname{weightAt}(S_0, c, k) \le -\varepsilon / 4`),
+  and combining the local Liouville inequality for the nonvanishing wedge forms with the domain
+  bounds over all
+  $`t = \operatorname{card}(\operatorname{InfinitePlace}(K)) + \operatorname{card}(S_0)` places
+  yields
+  $`\varepsilon \log Q / (4 t) - C_5 \le \operatorname{relativeSubspaceLogHeight}(\operatorname{approxSpan}(S_0, L, c, Q))`
+  ({forward}`TauCeti.NumberField.exists_forall_le_relativeSubspaceLogHeight_approxSpan`). Notice
+  that $`t` counts places without archimedean multiplicity because the projective height in the
+  local Liouville inequality carries exponent $`1` even at complex places.
 
 In Diophantine approximation, the upper bound combines with Northcott's finiteness property at
-bounded levels, while the lower bound outside `W₀` feeds Roth's lemma along a chain of growing
+bounded levels, while the lower bound outside $`W_0` feeds Roth's lemma along a chain of growing
 levels when proving the finiteness of hyperplane spans.
 
 ## Main definitions
 
-* `TauCeti.NumberField.weightAt S₀ c k`: the weight of an exponent family `c` along a place-indexed
-  choice `k : AbsoluteValue K ℝ → ι`, defined as `approxWeight (ι := Unit) S₀ fun v _ ↦ c v (k v)`,
-  i.e., `∑ v : InfinitePlace K, v.mult * c v.1 (k v.1) + ∑ v ∈ S₀, c v.1 (k v.1)`.
-* `TauCeti.NumberField.thresholdSubspace S₀ L c k`: the subspace of `Module.Dual K (ι → K)` of
-  linear forms that, at every infinite place and every place of `S₀`, lie in the span of the forms
-  `L v i` with `c v i ≤ c v (k v)`.
+* $`\operatorname{weightAt}(S_0, c, k)`: the weight of an exponent family $`c` along a place-indexed
+  choice $`k \colon \operatorname{AbsoluteValue}(K, \mathbb{R}) \to \iota`, defined as
+  $`\operatorname{approxWeight}(S_0, (v, \_) \mapsto c(v, k(v)))` over the one-point index type
+  {lean}`Unit`, i.e.,
+  $`\sum_{v \text{ infinite}} \operatorname{mult}(v) \, c(v, k(v)) + \sum_{v \in S_0} c(v, k(v))`.
+* $`\operatorname{thresholdSubspace}(S_0, L, c, k)`: the subspace of
+  $`\operatorname{Dual}_K(\iota \to K)` of linear forms that, at every infinite place and every
+  place of $`S_0`, lie in the span of the forms $`L(v, i)` with $`c(v, i) \le c(v, k(v))`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_forall_one_le_mul_rpow_weightAt`: for any
-  `φ ∈ thresholdSubspace S₀ L c k`, some `M ≥ 1` satisfies `1 ≤ M * Q ^ weightAt S₀ c k` whenever
-  `Q ≥ 1`, `x ∈ approxDomain S₀ L c Q`, and `φ x ≠ 0`.
-* `TauCeti.NumberField.exists_ne_top_forall_mem_of_thresholdSubspace_ne_bot`: if
-  `thresholdSubspace S₀ L c k ≠ ⊥`, a single proper subspace `W₀ ≠ ⊤` and a constant `C > 0`
-  satisfy `x ∈ W₀` for all `Q ≥ 1` with `C ≤ -weightAt S₀ c k * Real.log Q` and all
-  `x ∈ approxDomain S₀ L c Q`.
-* `TauCeti.NumberField.exists_forall_le_relativeSubspaceLogHeight_approxSpan`: lower bound on
-  `(approxSpan S₀ L c Q).relativeSubspaceLogHeight` for hyperplanes when every `k` with nontrivial
-  `thresholdSubspace S₀ L c k` satisfies `approxWeight S₀ c - weightAt S₀ c k ≤ -δ`, with constant
-  `C₅` uniform across `c`, `δ`, and `Q`.
-* `TauCeti.NumberField.exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le`:
-  Bombieri–Gubler Lemma 7.5.21, giving a single proper subspace `W₀ ≠ ⊤` outside which every
-  hyperplane `approxSpan S₀ L c Q` at large level satisfies both logarithmic height bounds.
+* {forward}`TauCeti.NumberField.exists_forall_one_le_mul_rpow_weightAt`: for any
+  $`\varphi \in \operatorname{thresholdSubspace}(S_0, L, c, k)`, some $`M \ge 1` satisfies
+  $`1 \le M \cdot Q^{\operatorname{weightAt}(S_0, c, k)}` whenever $`Q \ge 1`,
+  $`x \in \operatorname{approxDomain}(S_0, L, c, Q)`, and $`\varphi x \ne 0`.
+* {forward}`TauCeti.NumberField.exists_ne_top_forall_mem_of_thresholdSubspace_ne_bot`: if
+  $`\operatorname{thresholdSubspace}(S_0, L, c, k) \ne \bot`, a single proper subspace
+  $`W_0 \ne \top` and a constant $`C > 0` satisfy $`x \in W_0` for all $`Q \ge 1` with
+  $`C \le -\operatorname{weightAt}(S_0, c, k) \log Q` and all
+  $`x \in \operatorname{approxDomain}(S_0, L, c, Q)`.
+* {forward}`TauCeti.NumberField.exists_forall_le_relativeSubspaceLogHeight_approxSpan`: lower bound
+  on $`\operatorname{relativeSubspaceLogHeight}(\operatorname{approxSpan}(S_0, L, c, Q))` for
+  hyperplanes when every $`k` with nontrivial $`\operatorname{thresholdSubspace}(S_0, L, c, k)`
+  satisfies $`\operatorname{approxWeight}(S_0, c) - \operatorname{weightAt}(S_0, c, k) \le -\delta`,
+  with constant $`C_5` uniform across $`c`, $`\delta`, and $`Q`.
+* {forward}`TauCeti.NumberField.exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le`:
+  Bombieri–Gubler Lemma 7.5.21, giving a single proper subspace $`W_0 \ne \top` outside which every
+  hyperplane $`\operatorname{approxSpan}(S_0, L, c, Q)` at large level satisfies both logarithmic
+  height bounds.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 7.5.21.
-* J.-H. Evertse, *An improvement of the quantitative Subspace Theorem*, Compos. Math. **101**
+* J.-H. Evertse, _An improvement of the quantitative Subspace Theorem_, Compos. Math. *101*
   (1996), Lemma 27.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute Subspace Theorem*,
-  J. Reine Angew. Math. **548** (2002), Lemmas 12.3–12.4.
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute Subspace Theorem_,
+  J. Reine Angew. Math. *548* (2002), Lemmas 12.3–12.4.
 -/
 
 public section
@@ -112,27 +128,28 @@ section WeightAt
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*}
 
-/-- **The weight of an exponent family along an index choice `k`**: the sum
-`∑ v : InfinitePlace K, v.mult * c v.1 (k v.1) + ∑ v ∈ S₀, c v.1 (k v.1)` over the infinite places
-and `S₀`, defined as `approxWeight` over `Unit`. -/
+/-- *The weight of an exponent family along an index choice {lean}`k`*: the sum
+{lean}`∑ v : InfinitePlace K, v.mult * c v.1 (k v.1) + ∑ v ∈ S₀, c v.1 (k v.1)` over the infinite
+places and {lean}`S₀`, defined as {name}`approxWeight` over {name}`Unit`. -/
 def weightAt (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) : ℝ :=
   approxWeight (ι := Unit) S₀ fun v _ ↦ c v (k v)
 
-/-- Explicit sum formula for `weightAt`. -/
+/-- Explicit sum formula for {name}`weightAt`. -/
 theorem weightAt_def (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ c k =
       ∑ v : InfinitePlace K, (v.mult : ℝ) * c v.val (k v.val) + ∑ v ∈ S₀, c v.val (k v.val) := by
   simp [weightAt, approxWeight_def]
 
-/-- The weight of the zero exponent family along any `k` is `0`. -/
+/-- The weight of the zero exponent family along any {lean}`k` is $`0`. -/
 @[simp]
 theorem weightAt_zero (S₀ : Finset (FinitePlace K)) (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ (0 : AbsoluteValue K ℝ → ι → ℝ) k = 0 :=
   approxWeight_zero (ι := Unit) S₀
 
-/-- `weightAt S₀ c k` depends on `c` and `k` only at the infinite places and `S₀`. -/
+/-- $`\operatorname{weightAt}(S_0, c, k)` depends on $`c` and $`k` only at the infinite places and
+{lean}`S₀`. -/
 theorem weightAt_congr {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ}
     {k₁ k₂ : AbsoluteValue K ℝ → ι}
     (hInf : ∀ v : InfinitePlace K, c₁ v.val (k₁ v.val) = c₂ v.val (k₂ v.val))
@@ -140,34 +157,34 @@ theorem weightAt_congr {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValu
     weightAt S₀ c₁ k₁ = weightAt S₀ c₂ k₂ :=
   approxWeight_congr (fun v _ ↦ hInf v) fun v hv _ ↦ hFin v hv
 
-/-- `weightAt S₀` is additive in the exponent family. -/
+/-- {lean}`weightAt S₀` is additive in the exponent family. -/
 theorem weightAt_add (S₀ : Finset (FinitePlace K)) (c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ (c₁ + c₂) k = weightAt S₀ c₁ k + weightAt S₀ c₂ k :=
   approxWeight_add S₀ (fun v _ ↦ c₁ v (k v)) fun v _ ↦ c₂ v (k v)
 
-/-- `weightAt S₀` commutes with negation of the exponent family. -/
+/-- {lean}`weightAt S₀` commutes with negation of the exponent family. -/
 @[simp]
 theorem weightAt_neg (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ (-c) k = -weightAt S₀ c k :=
   approxWeight_neg S₀ fun v _ ↦ c v (k v)
 
-/-- `weightAt S₀` commutes with subtraction of exponent families. -/
+/-- {lean}`weightAt S₀` commutes with subtraction of exponent families. -/
 theorem weightAt_sub (S₀ : Finset (FinitePlace K)) (c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ (c₁ - c₂) k = weightAt S₀ c₁ k - weightAt S₀ c₂ k :=
   approxWeight_sub S₀ (fun v _ ↦ c₁ v (k v)) fun v _ ↦ c₂ v (k v)
 
-/-- `weightAt S₀` is homogeneous with respect to real scalar multiplication on the exponent
+/-- {lean}`weightAt S₀` is homogeneous with respect to real scalar multiplication on the exponent
 family. -/
 theorem weightAt_smul (S₀ : Finset (FinitePlace K)) (r : ℝ)
     (c : AbsoluteValue K ℝ → ι → ℝ) (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ (r • c) k = r * weightAt S₀ c k :=
   approxWeight_smul S₀ r fun v _ ↦ c v (k v)
 
-/-- `weightAt S₀` is monotone with respect to placewise inequalities at the infinite places and
-`S₀`. -/
+/-- {lean}`weightAt S₀` is monotone with respect to placewise inequalities at the infinite places
+and {lean}`S₀`. -/
 theorem weightAt_mono {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ}
     {k₁ k₂ : AbsoluteValue K ℝ → ι}
     (hInf : ∀ v : InfinitePlace K, c₁ v.val (k₁ v.val) ≤ c₂ v.val (k₂ v.val))
@@ -175,8 +192,8 @@ theorem weightAt_mono {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValue
     weightAt S₀ c₁ k₁ ≤ weightAt S₀ c₂ k₂ :=
   approxWeight_mono (fun v _ ↦ hInf v) fun v hv _ ↦ hFin v hv
 
-/-- Over a finite index type, `weightAt S₀ c k` is at most the weighted sum of the local suprema
-`⨆ i, c v i`. -/
+/-- Over a finite index type, {lean}`weightAt S₀ c k` is at most the weighted sum of the local
+suprema $`\sup_i c(v, i)`. -/
 theorem weightAt_le [Finite ι] (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
     weightAt S₀ c k ≤
@@ -186,7 +203,7 @@ theorem weightAt_le [Finite ι] (S₀ : Finset (FinitePlace K)) (c : AbsoluteVal
     (fun v _ ↦ Finite.le_ciSup_of_le (k v.val) le_rfl)
     fun v _ _ ↦ Finite.le_ciSup_of_le (k v.val) le_rfl
 
-/-- A positive level raised to `weightAt S₀ c k` splits as the product of the selected local
+/-- A positive level raised to {lean}`weightAt S₀ c k` splits as the product of the selected local
 powers. -/
 theorem rpow_weightAt (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) {Q : ℝ} (hQ : 0 < Q) :
@@ -196,8 +213,9 @@ theorem rpow_weightAt (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ �
   simpa only [weightAt, Fintype.prod_unique] using
     rpow_approxWeight (ι := Unit) S₀ (fun v _ ↦ c v (k v)) hQ
 
-/-- For `p + 1 = Fintype.card ι` and `0 < Q`, `Q ^ (approxWeight S₀ c - weightAt S₀ c k)` equals
-the product of the local bounds over the `p`-subsets `omitOne hm (k v)` omitting `k v`. -/
+/-- For {lean}`p + 1 = Fintype.card ι` and $`0 < Q`,
+{lean}`Q ^ (approxWeight S₀ c - weightAt S₀ c k)` equals the product of the local bounds over the
+{lean}`p`-subsets $`\operatorname{omitOne}(hm, k(v))` omitting $`k(v)`. -/
 theorem rpow_approxWeight_sub_weightAt [DecidableEq ι] [Fintype ι] {p : ℕ}
     (hm : p + 1 = Fintype.card ι) (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) {Q : ℝ} (hQ : 0 < Q) :
@@ -224,16 +242,16 @@ section ThresholdSubspace
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*}
 
-/-- **The threshold subspace** associated to a placewise index choice `k` (Evertse 1996, Lemma 27):
-the linear forms in `Dual K (ι → K)` that, at every infinite place `v` and every `v ∈ S₀`, belong
-to the span of the forms `L v i` with `c v i ≤ c v (k v)`. -/
+/-- *The threshold subspace* associated to a placewise index choice {lean}`k` (Evertse 1996, Lemma
+27): the linear forms in {lean}`Dual K (ι → K)` that, at every infinite place $`v` and every
+$`v \in S_0`, belong to the span of the forms $`L(v, i)` with $`c(v, i) \le c(v, k(v))`. -/
 def thresholdSubspace (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) : Submodule K (Dual K (ι → K)) :=
   (⨅ v : InfinitePlace K, Submodule.span K (L v.val '' {i | c v.val i ≤ c v.val (k v.val)})) ⊓
     ⨅ v ∈ S₀, Submodule.span K (L v.val '' {i | c v.val i ≤ c v.val (k v.val)})
 
-/-- Explicit intersection formula for `thresholdSubspace`. -/
+/-- Explicit intersection formula for {name}`thresholdSubspace`. -/
 theorem thresholdSubspace_def (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
@@ -242,7 +260,7 @@ theorem thresholdSubspace_def (S₀ : Finset (FinitePlace K))
         ⨅ v ∈ S₀, Submodule.span K (L v.val '' {i | c v.val i ≤ c v.val (k v.val)}) := by
   rfl
 
-/-- Membership in `thresholdSubspace` unfolded place by place. -/
+/-- Membership in {name}`thresholdSubspace` unfolded place by place. -/
 @[simp, grind =]
 theorem mem_thresholdSubspace_iff {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ}
@@ -253,8 +271,8 @@ theorem mem_thresholdSubspace_iff {S₀ : Finset (FinitePlace K)}
       ∀ v ∈ S₀, φ ∈ Submodule.span K (L v.val '' {i | c v.val i ≤ c v.val (k v.val)}) := by
   simp [thresholdSubspace]
 
-/-- A submodule lies in `thresholdSubspace` iff it lies in the local threshold span at every
-infinite place and every place of `S₀`. -/
+/-- A submodule lies in {name}`thresholdSubspace` iff it lies in the local threshold span at every
+infinite place and every place of {lean}`S₀`. -/
 @[simp]
 theorem le_thresholdSubspace_iff {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ}
@@ -265,8 +283,9 @@ theorem le_thresholdSubspace_iff {S₀ : Finset (FinitePlace K)}
       ∀ v ∈ S₀, U ≤ Submodule.span K (L v.val '' {i | c v.val i ≤ c v.val (k v.val)}) := by
   simp [thresholdSubspace]
 
-/-- `thresholdSubspace S₀ L c k` depends on `L`, `c`, and `k` only through the forms `L v` and the
-threshold predicates `c v i ≤ c v (k v)` at the infinite places and `S₀`. -/
+/-- $`\operatorname{thresholdSubspace}(S_0, L, c, k)` depends on $`L`, $`c`, and $`k` only through
+the forms $`L(v)` and the threshold predicates $`c(v, i) \le c(v, k(v))` at the infinite places and
+{lean}`S₀`. -/
 theorem thresholdSubspace_congr {S₀ : Finset (FinitePlace K)}
     {L₁ L₂ : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ}
     {k₁ k₂ : AbsoluteValue K ℝ → ι}
@@ -288,8 +307,8 @@ theorem thresholdSubspace_congr {S₀ : Finset (FinitePlace K)}
   · rw [hEq v.val (hLinf v) (hcinf v)]
   · rw [hEq v.val (hLfin v hv) (hcfin v hv)]
 
-/-- Increasing the threshold exponent `c v (k v)` at every infinite place and every `v ∈ S₀`
-enlarges `thresholdSubspace S₀ L c k`. -/
+/-- Increasing the threshold exponent $`c(v, k(v))` at every infinite place and every $`v \in S_0`
+enlarges $`\operatorname{thresholdSubspace}(S_0, L, c, k)`. -/
 theorem thresholdSubspace_mono {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ}
     {k₁ k₂ : AbsoluteValue K ℝ → ι}
@@ -302,7 +321,7 @@ theorem thresholdSubspace_mono {S₀ : Finset (FinitePlace K)}
   · exact Set.image_mono fun i hi ↦ hi.trans (hInf v)
   · exact Set.image_mono fun i hi ↦ hi.trans (hFin v hv)
 
-/-- Enlarging `S₀` shrinks `thresholdSubspace S₀ L c k`. -/
+/-- Enlarging $`S_0` shrinks $`\operatorname{thresholdSubspace}(S_0, L, c, k)`. -/
 theorem thresholdSubspace_anti {S₁ S₂ : Finset (FinitePlace K)} (hS : S₁ ⊆ S₂)
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (k : AbsoluteValue K ℝ → ι) :
@@ -311,9 +330,10 @@ theorem thresholdSubspace_anti {S₁ S₂ : Finset (FinitePlace K)} (hS : S₁ �
   exact ⟨fun v ↦ inf_le_left.trans (iInf_le _ v),
     fun v hv ↦ inf_le_right.trans (biInf_le _ (hS hv))⟩
 
-/-- **Product-formula bound on threshold pairings.** For any `φ ∈ thresholdSubspace S₀ L c k`, some
-constant `M ≥ 1` independent of `Q` satisfies `1 ≤ M * Q ^ weightAt S₀ c k` whenever `Q ≥ 1`,
-`x ∈ approxDomain S₀ L c Q`, and `φ x ≠ 0`. -/
+/-- *Product-formula bound on threshold pairings.* For any {lean}`φ ∈ thresholdSubspace S₀ L c k`,
+some constant $`M \ge 1` independent of $`Q` satisfies
+$`1 \le M \cdot Q^{\operatorname{weightAt}(S_0, c, k)}` whenever $`Q \ge 1`,
+$`x \in \operatorname{approxDomain}(S_0, L, c, Q)`, and $`\varphi x \ne 0`. -/
 theorem exists_forall_one_le_mul_rpow_weightAt [Finite ι] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ}
     {k : AbsoluteValue K ℝ → ι} {φ : Dual K (ι → K)} (hφ : φ ∈ thresholdSubspace S₀ L c k) :
@@ -358,10 +378,11 @@ theorem exists_forall_one_le_mul_rpow_weightAt [Finite ι] {S₀ : Finset (Finit
           ← S₀.prod_coe_sort]
         ring
 
-/-- **Uniqueness of the exceptional subspace** (Evertse 1996, Lemma 27): if
-`thresholdSubspace S₀ L c k` is nontrivial, then a single proper subspace `W₀ ≠ ⊤` of `ι → K` and
-a constant `C > 0` satisfy `x ∈ W₀` for every `Q ≥ 1` with `C ≤ -weightAt S₀ c k * Real.log Q` and
-every `x ∈ approxDomain S₀ L c Q`. -/
+/-- *Uniqueness of the exceptional subspace* (Evertse 1996, Lemma 27): if
+{lean}`thresholdSubspace S₀ L c k` is nontrivial, then a single proper subspace $`W_0 \ne \top` of
+$`\iota \to K` and a constant $`C > 0` satisfy $`x \in W_0` for every $`Q \ge 1` with
+$`C \le -\operatorname{weightAt}(S_0, c, k) \log Q` and every
+$`x \in \operatorname{approxDomain}(S_0, L, c, Q)`. -/
 theorem exists_ne_top_forall_mem_of_thresholdSubspace_ne_bot [Finite ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     {c : AbsoluteValue K ℝ → ι → ℝ} {k : AbsoluteValue K ℝ → ι}
@@ -397,9 +418,11 @@ section LowerBound
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [LinearOrder ι] [Fintype ι]
 
-/-- Choosing at each place `v` the index `k v` of largest exponent `c v i` among those `i` where
-`wedgeForms (L v) p (omitOne hm i) (plucker x) ≠ 0` places the orthogonal linear form
-`dotProductBilin K K a` in `thresholdSubspace S₀ L c k`. -/
+/-- Choosing at each place $`v` the index $`k(v)` of largest exponent $`c(v, i)` among those $`i`
+where
+$`\operatorname{wedgeForms}(L(v), p, \operatorname{omitOne}(hm, i), \operatorname{plucker}(x)) \ne 0`
+places the orthogonal linear form {lean}`dotProductBilin K K a` in
+$`\operatorname{thresholdSubspace}(S_0, L, c, k)`. -/
 private theorem exists_pattern_max {p : ℕ} (hm : p + 1 = Fintype.card ι)
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -446,8 +469,9 @@ private theorem exists_pattern_max {p : ℕ} (hm : p + 1 = Fintype.card ι)
   · exact Submodule.span_mono (Set.image_mono fun j hj ↦ (hk v.val (hLfin v hv)).2 j hj)
       (hmap v.val (hLfin v hv))
 
-/-- Uniform multiplicative height comparison over all infinite places and `S₀` for the Plücker
-point of `p` linearly independent points in `approxDomain S₀ L c Q` (`p + 1 = Fintype.card ι`). -/
+/-- Uniform multiplicative height comparison over all infinite places and {lean}`S₀` for the Plücker
+point of {lean}`p` linearly independent points in $`\operatorname{approxDomain}(S_0, L, c, Q)`
+({lean}`p + 1 = Fintype.card ι`). -/
 private theorem exists_one_le_forall_one_le_mul_mulHeight_plucker_pow {p : ℕ}
     (hm : p + 1 = Fintype.card ι) {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} :
@@ -499,12 +523,15 @@ private theorem exists_one_le_forall_one_le_mul_mulHeight_plucker_pow {p : ℕ}
           Fintype.card_coe]
         ring
 
-/-- **Lower bound on the height of a hyperplane `approxSpan`:** for forms `L` linearly independent
-at every infinite place and every `v ∈ S₀`, there exists `C₅ ≥ 0` (independent of `c`, `δ`, and
-`Q`) such that whenever every index choice `k` with nontrivial `thresholdSubspace S₀ L c k`
-satisfies `approxWeight S₀ c - weightAt S₀ c k ≤ -δ`, at every level `Q ≥ 1` where
-`approxSpan S₀ L c Q` is a hyperplane its relative logarithmic height is at least
-`δ * Real.log Q / (Fintype.card (InfinitePlace K) + S₀.card : ℝ) - C₅`. -/
+/-- *Lower bound on the height of a hyperplane {name}`approxSpan`:* for forms {lean}`L` linearly
+independent at every infinite place and every $`v \in S_0`, there exists $`C_5 \ge 0` (independent
+of $`c`, $`\delta`, and $`Q`) such that whenever every index choice $`k` with nontrivial
+$`\operatorname{thresholdSubspace}(S_0, L, c, k)` satisfies
+$`\operatorname{approxWeight}(S_0, c) - \operatorname{weightAt}(S_0, c, k) \le -\delta`, at every
+level $`Q \ge 1` where $`\operatorname{approxSpan}(S_0, L, c, Q)` is a hyperplane its relative
+logarithmic height is at least
+$`\delta \log Q / (\operatorname{card}(\operatorname{InfinitePlace}(K)) + \operatorname{card}(S_0)) - C_5`.
+-/
 theorem exists_forall_le_relativeSubspaceLogHeight_approxSpan
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -567,15 +594,19 @@ theorem exists_forall_le_relativeSubspaceLogHeight_approxSpan
     div_le_iff₀ ht_pos]
   linarith
 
-/-- **Heights of hyperplane approximation spans and the exceptional subspace**
-(Bombieri–Gubler, Lemma 7.5.21; Evertse–Schlickewei 2002, Lemmas 12.3–12.4): for forms `L`
-linearly independent at every infinite place and every `v ∈ S₀` and exponents `c` with
-`approxWeight S₀ c ≤ -ε / 2` (`0 < ε`), there exist a proper subspace `W₀ ≠ ⊤` of `ι → K` and
-constants `C₄ > 0`, `C₅ ≥ 0`, `C₆ ≥ 0` independent of `Q` such that at every level `Q ≥ 1` with
-`C₄ / ε ≤ Real.log Q` where `approxSpan S₀ L c Q` is a hyperplane, either
-`approxSpan S₀ L c Q = W₀` or `(approxSpan S₀ L c Q).relativeSubspaceLogHeight` lies between
-`ε * Real.log Q / (4 * (Fintype.card (InfinitePlace K) + S₀.card : ℝ)) - C₅` and
-`(Fintype.card ι - 1) * (∑ v, v.mult * ⨆ i, c v.1 i + ∑ v ∈ S₀, ⨆ i, c v.1 i) * Real.log Q + C₆`. -/
+/-- *Heights of hyperplane approximation spans and the exceptional subspace* (Bombieri–Gubler, Lemma
+7.5.21; Evertse–Schlickewei 2002, Lemmas 12.3–12.4): for forms {lean}`L` linearly independent at
+every infinite place and every $`v \in S_0` and exponents {lean}`c` with
+{lean}`approxWeight S₀ c ≤ -ε / 2` ($`0 < \varepsilon`), there exist a proper subspace
+$`W_0 \ne \top` of $`\iota \to K` and constants $`C_4 > 0`, $`C_5 \ge 0`, $`C_6 \ge 0` independent
+of $`Q` such that at every level $`Q \ge 1` with {forward_lean}`C₄ / ε ≤ Real.log Q` where
+$`\operatorname{approxSpan}(S_0, L, c, Q)` is a hyperplane, either
+$`\operatorname{approxSpan}(S_0, L, c, Q) = W_0` or
+$`\operatorname{relativeSubspaceLogHeight}(\operatorname{approxSpan}(S_0, L, c, Q))` lies between
+$`\varepsilon \log Q / (4 (\operatorname{card}(\operatorname{InfinitePlace}(K)) + \operatorname{card}(S_0))) - C_5`
+and
+$`(\operatorname{card}(\iota) - 1) \left(\sum_v \operatorname{mult}(v) \sup_i c(v, i) + \sum_{v \in S_0} \sup_i c(v, i)\right) \log Q + C_6`.
+-/
 theorem exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -629,7 +660,7 @@ end LowerBound
 
 /-! ### Counterexamples -/
 
-/-- **A single form value on a Plücker representative is not bounded by the subspace height.**
+/-- *A single form value on a Plücker representative is not bounded by the subspace height.*
 Over `ℚ`, for every positive natural number `N`, the vector `w = ![(N : ℚ), 0]` spans a line of
 relative height `1`, while its first coordinate `LinearMap.proj 0 w = N` has scalar height `N`.
 Thus no constant `C` can bound `mulHeight₁ (l w)` by `C * (ℚ ∙ w).relativeSubspaceHeight` across
@@ -646,8 +677,8 @@ example (N : ℕ) (hN : 1 ≤ N) :
   · simp [Submodule.relativeSubspaceHeight_span_singleton, w]
   · simpa [w] using Rat.mulHeight₁_natCast N
 
-/-- **Without the exceptional subspace `W₀`, the lower bound of
-`exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le` is false.** Over `ℚ` in two
+/-- *Without the exceptional subspace `W₀`, the lower bound of
+`exists_forall_approxSpan_eq_or_le_relativeSubspaceLogHeight_and_le` is false.* Over `ℚ` in two
 variables with `S₀ = ∅`, coordinate forms `L _ = LinearMap.proj`, and exponents `c _ = ![-1, 0]`,
 the total weight is `approxWeight ∅ c = -1 ≤ -1 / 2`, yet at every level `Q > 1` the span
 `approxSpan ∅ L c Q` is the fixed hyperplane `ℚ ∙ ![0, 1]` of relative logarithmic height `0`,

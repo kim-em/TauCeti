@@ -20,38 +20,45 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.IdealDivisibility
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.NumberTheory.QuadraticOrder.Frobenius
 import TauCeti.NumberTheory.QuadraticOrder.Gram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's Gram determinant for jet evaluations in `ℤ[√d]`
+# Green's Gram determinant for jet evaluations in $`\mathbb{Z}[\sqrt{d}]`
 
-For a nonsquare integer `d` and parameters `N, R, S : ℕ` satisfying the planar-grid degree
-condition `N * ((R - 1) + (S - 1)) + 2 * (R - 1) * (S - 1) < N ^ 3`, consider the `R * S` basis
-polynomials `z ^ r * z' ^ s ∈ (ℤ[√d])[z', z]` (`r < R`, `s < S`, where
-`ℤ[√d] = QuadraticAlgebra ℤ d 0`) together with their jet evaluations `∂_z ^ j P(x + y√d, x - y√d)`
-on the grid `{0, …, N - 1}³`. Mapping `ℤ[√d]` into `ℝ²` via the weighted Euclidean pairing
-`2 * (a₁ a₂ + |d| b₁ b₂)` gives an `(R * S) × (R * S)` integer Gram matrix `G`:
+For a nonsquare integer $`d` and parameters $`N, R, S : \mathbb{N}` satisfying the planar-grid
+degree condition $`N \cdot ((R - 1) + (S - 1)) + 2 \cdot (R - 1) \cdot (S - 1) < N^3`, consider the
+$`R \cdot S` basis polynomials $`z^r \cdot z'^s \in (\mathbb{Z}[\sqrt{d}])[z', z]` ($`r < R`,
+$`s < S`, where $`\mathbb{Z}[\sqrt{d}]` $`=` {forward_lean (ns := TauCeti)}`QuadraticAlgebra ℤ d 0`)
+together with their jet evaluations $`\partial_z^j P(x + y\sqrt{d}, x - y\sqrt{d})` on the grid
+$`\{0, \ldots, N - 1\}^3`. Mapping $`\mathbb{Z}[\sqrt{d}]` into $`\mathbb{R}^2` via the weighted
+Euclidean pairing $`2 \cdot (a_1 a_2 + |d| b_1 b_2)` gives an $`(R \cdot S) \times (R \cdot S)`
+integer Gram matrix $`G`:
 
-1. **Positivity (`1 ≤ G.det`).** Any real linear relation among the jet vectors gives a complex
-   bivariate polynomial of bidegree `< (R, S)` vanishing to order `N` in `z` at `(x + y√d, x - y√d)`
-   for all `x, y < N`, which is forced to vanish by
-   `Polynomial.eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd`.
-2. **Archimedean upper bound.** Hadamard's inequality (`Matrix.log_det_le_of_map_eq_gram`) bounds
-   `log G.det` in terms of `N, R, S` and `|d|`.
-3. **`p`-adic divisibility.** At every prime `p` with `jacobiSym d p = -1`, Frobenius in
-   `ℤ[√d] / (p)` (`QuadraticAlgebra.frobenius_congruence`) flips `√d`, so the unitriangular change
-   of family `z ^ r * z' ^ s ↦ z ^ (r - p * h) * (z ^ p - z') ^ h * z' ^ s` with
-   `h = min (r / p) (S - 1 - s)` preserves `G.det` (`QuadraticAlgebra.intGram_sum_smul`)
-   and makes every `j`-th derivative divisible by `p ^ h`.
+1. *Positivity ($`1 \le \det G`).* Any real linear relation among the jet vectors gives a complex
+   bivariate polynomial of bidegree $`< (R, S)` vanishing to order $`N` in $`z` at
+   $`(x + y\sqrt{d}, x - y\sqrt{d})` for all $`x, y < N`, which is forced to vanish by
+   {name}`Polynomial.eq_zero_of_forall_linearGrid_X_sub_C_pow_dvd`.
+2. *Archimedean upper bound.* Hadamard's inequality ({name}`Matrix.log_det_le_of_map_eq_gram`)
+   bounds $`\log \det G` in terms of $`N, R, S` and $`|d|`.
+3. *$`p`-adic divisibility.* At every prime $`p` with {forward_lean}`jacobiSym d p = -1`, Frobenius
+   in $`\mathbb{Z}[\sqrt{d}] / (p)` ({name}`QuadraticAlgebra.frobenius_congruence`) flips
+   $`\sqrt{d}`, so the unitriangular change of family
+   $`z^r \cdot z'^s \mapsto z^{r - p \cdot h} \cdot (z^p - z')^h \cdot z'^s` with
+   {forward_lean}`h = min (r / p) (S - 1 - s)` preserves $`\det G`
+   ({name}`QuadraticAlgebra.intGram_sum_smul`) and makes every $`j`-th derivative divisible by
+   $`p^h`.
 
 ## Main results
 
-* `TauCeti.exists_pos_nat_log_le_and_pow_dvd_of_jacobiSym_eq_neg_one`: existence of a positive
-  natural number `D` (namely `G.det`) satisfying both the Hadamard upper bound and the simultaneous
-  `p`-adic divisibilities at all primes `p` with `jacobiSym d p = -1`.
+* {forward}`TauCeti.exists_pos_nat_log_le_and_pow_dvd_of_jacobiSym_eq_neg_one`: existence of a
+  positive natural number $`D` (namely $`\det G`) satisfying both the Hadamard upper bound and the
+  simultaneous $`p`-adic divisibilities at all primes $`p` with {forward_lean}`jacobiSym d p = -1`.
 
 ## References
 
-* B. Green, *On Landau–Siegel zeros*, Hexagon **2610.00311** (2026), §§2–5.
+* B. Green, _On Landau–Siegel zeros_, Hexagon *2610.00311* (2026), §§2–5.
 -/
 
 public section
@@ -63,10 +70,11 @@ namespace TauCeti
 
 namespace InertPrimeSum
 
-/-! ### Jet evaluations on `{0, …, N - 1}³` and positivity of `G.det` -/
+/-! ### Jet evaluations on $`\{0, \ldots, N - 1\}^3` and positivity of $`\det G` -/
 
-/-- Evaluation of `∂_z^j P(z, z')` at `(x + y√d, x - y√d)` for `(x, y, j) ∈ Fin N × Fin N × Fin N`.
-Here `C X` is the inner variable `z'` and `X` is the outer variable `z`. -/
+/-- Evaluation of $`\partial_z^j P(z, z')` at $`(x + y\sqrt{d}, x - y\sqrt{d})` for $`(x, y, j)` in
+{lean}`Fin N × Fin N × Fin N`. Here {lean}`(C X : (QuadraticAlgebra ℤ d 0)[X][X])` is the inner
+variable $`z'` and {name}`X` is the outer variable $`z`. -/
 private noncomputable def jetEval (d : ℤ) (N : ℕ) (P : (QuadraticAlgebra ℤ d 0)[X][X])
     (k : Fin N × Fin N × Fin N) : QuadraticAlgebra ℤ d 0 :=
   (Polynomial.derivative^[k.2.2.val]
@@ -79,7 +87,7 @@ private theorem jetEval_sum (d : ℤ) (N : ℕ) {ι : Type*} (s : Finset ι) (c 
   simp only [jetEval, zsmul_eq_mul, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_intCast,
     iterate_derivative_sum, iterate_derivative_intCast_mul, eval_finsetSum, eval_mul, eval_intCast]
 
-/-- The monomial `z ^ r * z' ^ s` in `R₀[z', z]`. -/
+/-- The monomial $`z^r \cdot z'^s` in $`R_0[z', z]`. -/
 private noncomputable def basePoly (R₀ : Type*) [CommRing R₀] {R S : ℕ} (i : Fin R × Fin S) :
     R₀[X][X] :=
   Polynomial.C (Polynomial.X ^ i.2.val) * Polynomial.X ^ i.1.val
@@ -103,7 +111,7 @@ private theorem jetEval_basePoly_eq (d : ℤ) (N : ℕ) {R S : ℕ} (i : Fin R �
     simp [basePoly, ← C_mul_X_pow_eq_monomial]
   rw [baseFam, jetEval, hbase, eval_iterate_derivative_map_monomial_monomial, one_mul]
 
-/-- Extracting the complex jet relation from a real linear dependence among `baseVec`. -/
+/-- Extracting the complex jet relation from a real linear dependence among {name}`baseVec`. -/
 private theorem sum_embPos_baseFam_eq_zero_of_sum_smul_eq_zero {d : ℤ} (hd0 : d ≠ 0)
     {N R S : ℕ} {c : Fin R × Fin S → ℝ}
     (hc : ∑ i : Fin R × Fin S, c i • baseVec d N R S i = 0)
@@ -179,8 +187,8 @@ private noncomputable def gridFinset (N : ℕ) : Finset ℂ :=
 private theorem card_gridFinset (N : ℕ) : (gridFinset N).card = N := by
   rw [gridFinset, Finset.card_image_of_injective _ Nat.cast_injective, Finset.card_range]
 
-/-- The shear `(x, y) ↦ (x + y√d, x - y√d)` carrying the grid `{0, …, N - 1}²` to the evaluation
-points `(z, z')` of the jets. -/
+/-- The shear $`(x, y) \mapsto (x + y\sqrt{d}, x - y\sqrt{d})` carrying the grid
+$`\{0, \ldots, N - 1\}^2` to the evaluation points $`(z, z')` of the jets. -/
 private noncomputable def gridMatrix (d : ℤ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![1, QuadraticAlgebra.sqrtRadicand d; 1, -QuadraticAlgebra.sqrtRadicand d]
 
@@ -224,7 +232,7 @@ private theorem gridMatrix_snd_injOn {d : ℤ} (hd : ¬ IsSquare d) (N : ℕ) :
   exact ⟨by exact_mod_cast (by linarith : (nx₁ : ℚ) = nx₂),
     by exact_mod_cast (by linarith : (ny₁ : ℚ) = ny₂)⟩
 
-/-- **Fact 1: Linear independence of the jet vectors**, hence `1 ≤ G.det`. -/
+/-- *Fact 1: Linear independence of the jet vectors*, hence $`1 \le \det G`. -/
 private theorem linearIndependent_baseVec {d : ℤ} (hd : ¬ IsSquare d)
     {N R S : ℕ} (hdeg : N * ((R - 1) + (S - 1)) + 2 * (R - 1) * (S - 1) < N ^ 3) :
     LinearIndependent ℝ (baseVec d N R S) := by
@@ -261,7 +269,7 @@ private theorem one_le_det_intGram {d : ℤ} (hd : ¬ IsSquare d)
   Matrix.one_le_det_of_map_eq_gram (QuadraticAlgebra.map_intGram_eq_gram d (baseFam d N R S))
     (linearIndependent_baseVec hd hdeg)
 
-/-! ### Archimedean upper bound on `log G.det` -/
+/-! ### Archimedean upper bound on $`\log \det G` -/
 
 private theorem one_le_two_mul_mul_sqrt_natAbs {d : ℤ} (hd0 : d ≠ 0) {N : ℕ} (hN : 0 < N) :
     (1 : ℝ) ≤ 2 * N * Real.sqrt d.natAbs := by
@@ -347,7 +355,7 @@ private theorem two_mul_log_norm_baseVec_le {d : ℤ} (hd0 : d ≠ 0) {N R S : �
   push_cast at hlog ⊢
   exact hlog.trans_eq (by ring)
 
-/-- **Fact 2: Hadamard upper bound on `log G.det`.** -/
+/-- *Fact 2: Hadamard upper bound on $`\log \det G`.* -/
 private theorem log_det_intGram_le {d : ℤ} (hd : ¬ IsSquare d)
     {N R S : ℕ} (hdeg : N * ((R - 1) + (S - 1)) + 2 * (R - 1) * (S - 1) < N ^ 3) :
     Real.log ((QuadraticAlgebra.intGram d (baseFam d N R S)).det : ℝ) ≤
@@ -389,10 +397,10 @@ private theorem log_det_intGram_le {d : ℤ} (hd : ¬ IsSquare d)
           Real.log_nonneg (one_le_two_mul_mul_sqrt_natAbs hd0 hN)
         nlinarith
 
-/-! ### `p`-adic divisibility of `G.det` at inert primes -/
+/-! ### $`p`-adic divisibility of $`\det G` at inert primes -/
 
-/-- Exponent `h = min (r / p) (S - 1 - s)` and the modified polynomial
-`z ^ (r - p * h) * (z ^ p - z') ^ h * z' ^ s`. -/
+/-- Exponent {forward_lean}`h = min (r / p) (S - 1 - s)` and the modified polynomial
+$`z^{r - p \cdot h} \cdot (z^p - z')^h \cdot z'^s`. -/
 private def shiftExp (p S : ℕ) (i : Fin R × Fin S) : ℕ :=
   min (i.1.val / p) (S - 1 - i.2.val)
 
@@ -501,8 +509,8 @@ private theorem det_shiftMatrix_eq_one {p R S : ℕ} (hp : 0 < p) :
     simp [shiftMatrix, Finset.sum_eq_zero fun m _ ↦
       ite_eq_right_iff.mpr fun h ↦ absurd h (hno_match le_rfl m)]
 
-/-- Unitriangularity of the change of basis `basePoly ↦ shiftPoly` in reverse lexicographic
-order preserves the integer Gram determinant. -/
+/-- Unitriangularity of the change of basis {name}`basePoly` $`\mapsto` {name}`shiftPoly` in reverse
+lexicographic order preserves the integer Gram determinant. -/
 private theorem det_intGram_shiftFam_eq (d : ℤ) {p N R S : ℕ} (hp : 0 < p) :
     (QuadraticAlgebra.intGram d (shiftFam d p N R S)).det =
       (QuadraticAlgebra.intGram d (baseFam d N R S)).det := by
@@ -514,8 +522,8 @@ private theorem det_intGram_shiftFam_eq (d : ℤ) {p N R S : ℕ} (hp : 0 < p) :
   rw [hfam, QuadraticAlgebra.intGram_sum_smul, Matrix.det_mul, Matrix.det_mul,
     Matrix.det_transpose, det_shiftMatrix_eq_one hp, one_mul, mul_one]
 
-/-- Every jet evaluation of `shiftPoly (QuadraticAlgebra ℤ d 0) p i` at an inert prime `p` is
-divisible by `p ^ h`. -/
+/-- Every jet evaluation of {lean}`shiftPoly (QuadraticAlgebra ℤ d 0) p i` at an inert prime
+{lean}`p` is divisible by $`p^h`. -/
 private theorem pow_dvd_shiftFam {d : ℤ} {p : ℕ} (hp : p.Prime)
     (hjac : jacobiSym d p = -1) (N R S : ℕ) (i : Fin R × Fin S)
     (k : Fin N × Fin N × Fin N) :
@@ -547,7 +555,7 @@ private theorem pow_dvd_shiftFam {d : ℤ} {p : ℕ} (hp : p.Prime)
   exact pow_dvd_factorial_mul_coeff_mul_X_pow_add_C_mul hp.pos h k.2.2.val
     (C (α_bar ^ i.2.val) * (X + C α) ^ (i.1.val - p * h)) A
 
-/-- **Fact 3: `p`-adic divisibility of `G.det`** at inert primes. -/
+/-- *Fact 3: {lean}`p`-adic divisibility of $`\det G`* at inert primes. -/
 private theorem pow_dvd_det_intGram {d : ℤ} {p : ℕ} (hp : p.Prime)
     (hjac : jacobiSym d p = -1) (N R S : ℕ) :
     ((p : ℤ) ^ (2 * ∑ i : Fin R × Fin S, shiftExp p S i)) ∣
@@ -564,12 +572,14 @@ private theorem pow_dvd_det_intGram {d : ℤ} {p : ℕ} (hp : p.Prime)
 
 end InertPrimeSum
 
-/-- **Green's Gram determinant for jet evaluations in `ℤ[√d]`.** For a nonsquare integer `d` and
-parameters `N, R, S : ℕ` satisfying `N * ((R - 1) + (S - 1)) + 2 * (R - 1) * (S - 1) < N ^ 3`,
-there exists a positive natural number `D` satisfying both the Hadamard upper bound
-`log D ≤ R * S * (log (2 * N ^ 3) + 2 * N * log R) + R * S * (R + S) * log (2 * N * √|d|)`
-and, at every prime `p` with `jacobiSym d p = -1`, the `p`-adic divisibility
-`p ^ (2 * ∑ i : Fin R × Fin S, min (i.1 / p) (S - 1 - i.2)) ∣ D`. -/
+/-- *Green's Gram determinant for jet evaluations in $`\mathbb{Z}[\sqrt{d}]`.* For a nonsquare
+integer {lean}`d` and parameters $`N, R, S : \mathbb{N}` satisfying
+$`N \cdot ((R - 1) + (S - 1)) + 2 \cdot (R - 1) \cdot (S - 1) < N^3`, there exists a positive
+natural number $`D` satisfying both the Hadamard upper bound
+$`\log D \le R \cdot S \cdot (\log(2 \cdot N^3) + 2 \cdot N \cdot \log R) + R \cdot S \cdot (R + S) \cdot \log(2 \cdot N \cdot \sqrt{|d|})`
+and, at every prime $`p` with {forward_lean}`jacobiSym d p = -1`, the $`p`-adic divisibility
+$`p^{2 \cdot \sum_{i \in \operatorname{Fin} R \times \operatorname{Fin} S} \min(i_1 / p, S - 1 - i_2)} \mid D`.
+-/
 theorem exists_pos_nat_log_le_and_pow_dvd_of_jacobiSym_eq_neg_one {d : ℤ} (hd : ¬ IsSquare d)
     {N R S : ℕ} (hdeg : N * ((R - 1) + (S - 1)) + 2 * (R - 1) * (S - 1) < N ^ 3) :
     ∃ D : ℕ, 0 < D ∧

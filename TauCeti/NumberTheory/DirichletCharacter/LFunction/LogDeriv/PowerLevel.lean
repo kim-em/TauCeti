@@ -9,19 +9,22 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ZeroFre
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.FiniteFamily.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Uniform zero-free bounds for powers of a fixed modulus
 
-All powers of a fixed modulus have prime factors in one finite set. This makes the near-one
-lower bound for quadratic characters uniform across the tower. On a disk of radius `1 / X`
-the resulting logarithmic derivative bound is at most both `X` and `2 * ((A + 1) * log X) ^ 25`
-for moduli at most `X ^ A`. This is the local bound used when detecting primes in logarithmic
-windows in the class of `1`.
+All powers of a fixed modulus have prime factors in one finite set. This makes the near-one lower
+bound for quadratic characters uniform across the tower. On a disk of radius $`1 / X` the resulting
+logarithmic derivative bound is at most both $`X` and $`2 \cdot ((A + 1) \cdot \log X)^{25}` for
+moduli at most $`X^A`. This is the local bound used when detecting primes in logarithmic windows in
+the class of $`1`.
 
 The finite-family reduction and choice of logarithmic scale follow lsernau/grh-lean (commit
-`72fead1`), `Lib/Analytic/Primes.lean` (`New.eventually_norm_logDeriv_entireL_le_near_one`).
-Using the lower bound for fixed prime support avoids requiring the base modulus to be divisible
-by `4`.
+72fead1),
+[Lib/Analytic/Primes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/Analytic/Primes.lean)
+(the source's lemma New.eventually_norm_logDeriv_entireL_le_near_one). Using the lower bound for
+fixed prime support avoids requiring the base modulus to be divisible by $`4`.
 -/
 
 public section
@@ -30,9 +33,9 @@ open Filter Real Topology TauCeti.DirichletCharacter
 
 namespace DirichletCharacter
 
-/-- For sufficiently large `X`, uniformly over levels `m ^ k ≤ X ^ A` and all their characters,
-the pole-removed L-function is nonzero on the closed disk of radius `1 / X` about `1`.
-The logarithmic derivative there has norm at most both `X` and `2 * ((A + 1) * log X) ^ 25`. -/
+/-- For sufficiently large $`X`, uniformly over levels $`m^k \le X^A` and all their characters, the
+pole-removed L-function is nonzero on the closed disk of radius $`1 / X` about $`1`. The logarithmic
+derivative there has norm at most both $`X` and $`2 \cdot ((A + 1) \cdot \log X)^{25}`. -/
 theorem eventually_norm_logDeriv_entireLFunction_le_near_one (m : ℕ) [NeZero m] (A : ℕ) :
     ∀ᶠ X : ℝ in atTop, ∀ (k : ℕ), (m : ℝ) ^ k ≤ X ^ A →
       ∀ (χ : DirichletCharacter ℂ (m ^ k)) (s : ℂ), ‖s - 1‖ ≤ 1 / X →

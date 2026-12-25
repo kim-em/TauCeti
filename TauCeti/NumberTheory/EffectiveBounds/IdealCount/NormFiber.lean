@@ -19,69 +19,83 @@ import TauCeti.NumberTheory.ArithmeticFunction.Zeta
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of ideals of a given norm
 
-In a number field `K` of degree `d = [K : ℚ]`, the number `dedekindZetaCoeff K n` of integral
-ideals of `𝓞 K` of absolute norm `n` is at most `d ^ Ω n`, where `Ω n` counts the prime factors of
-`n` with multiplicity; for `n ≠ 0` this is at most `n ^ log₂ d`. The same bound holds for the
-finset `Ideal.absNormFiber (𝓞 K) n` of nonzero ideals of norm `n`, which for `n ≠ 0` has
-`dedekindZetaCoeff K n` members (`TauCeti.card_absNormFiber_eq_dedekindZetaCoeff`).
+In a number field $`K` of degree $`d = [K : \mathbb{Q}]`, the number
+$`\operatorname{dedekindZetaCoeff}(K, n)` of integral ideals of $`\mathcal{O} K` of absolute norm
+$`n` is at most $`d^{\Omega} n`, where $`\Omega n` counts the prime factors of $`n` with
+multiplicity; for $`n \ne 0` this is at most $`n^{\log_2 d}`. The same bound holds for the finset
+{name}`Ideal.absNormFiber` $`(\mathcal{O} K, n)` of nonzero ideals of norm $`n`, which for
+$`n \ne 0` has $`\operatorname{dedekindZetaCoeff}(K, n)` members
+({name}`TauCeti.card_absNormFiber_eq_dedekindZetaCoeff`).
 
-The proof is an induction on `n`. For `n ≥ 2` let `p` be a prime factor of `n`. An ideal of norm
-`n` has a prime factor `P` above `p` (Mathlib's `Ideal.exists_isMaximal_dvd_of_dvd_absNorm'`), so
-it is `P * J` with `absNorm P * absNorm J = n`. There are at most `d` primes above `p`
-(`TauCeti.NumberField.card_primesOverFinset_le_finrank`), and `absNorm P` is a power `p ^ f` with
-`f ≥ 1`, so `Ω (absNorm J) ≤ Ω n - 1`; hence the count is at most `d · d ^ (Ω n - 1)`. The power
-form follows from `ArithmeticFunction.pow_cardFactors_le_rpow_logb`, that is, from
-`2 ^ Ω n ≤ n`.
+The proof is an induction on $`n`. For $`n \ge 2` let $`p` be a prime factor of $`n`. An ideal of
+norm $`n` has a prime factor $`P` above $`p` (Mathlib's
+{name}`Ideal.exists_isMaximal_dvd_of_dvd_absNorm'`), so it is $`P \cdot J` with
+$`\operatorname{absNorm}(P) \cdot \operatorname{absNorm}(J) = n`. There are at most $`d` primes
+above $`p` ({name}`TauCeti.NumberField.card_primesOverFinset_le_finrank`), and
+$`\operatorname{absNorm}(P)` is a power $`p^f` with $`f \ge 1`, so
+$`\Omega(\operatorname{absNorm}(J)) \le \Omega(n) - 1`; hence the count is at most
+$`d \cdot d^{\Omega n - 1}`. The power form follows from
+{name}`ArithmeticFunction.pow_cardFactors_le_rpow_logb`, that is, from $`2^{\Omega} n \le n`.
 
-For `d > 1` the bound `d ^ Ω n` is not `O(n ^ ε)` when `0 < ε < log₂ d`: at `n = 2 ^ k` it is
-`n ^ log₂ d`. A finer count gives
-`dedekindZetaCoeff K n ≤ (ζ ^ d) n ≤ τ(n) ^ d` for `n ≠ 0`, where `τ(n)` is the number of divisors
-of `n` (Bordellès 2002, Lemma 1.1). Both `dedekindZetaCoeff K` and `ζ ^ d` are multiplicative. At
-`p ^ a`, `I ↦ (P ↦ f(P) · v_P(I))` injects the norm fibre into the weak compositions of `a` indexed
-by the at most `d` primes `P` over `p`, which number at most `(a + d - 1).choose (d - 1)`, that is,
-`(ζ ^ d) (p ^ a)`. With the divisor bound `τ(n) = O(n ^ (ε / d))` this
-is `O(n ^ ε)` with a constant depending only on `d` and `ε`, not on the field, and summing over
-`n ≤ X` (`TauCeti.card_idealsLE_eq_sum_Icc_dedekindZetaCoeff`) bounds the number of ideals of norm
-at most `X` by `O(X ^ (1 + ε))`.
+For $`d > 1` the bound $`d^{\Omega} n` is not $`O(n^{\varepsilon})` when
+$`0 < \varepsilon < \log_2 d`: at $`n = 2^k` it is $`n^{\log_2 d}`. A finer count gives
+$`\operatorname{dedekindZetaCoeff}(K, n) \le (\zeta^d)(n) \le \tau(n)^d` for $`n \ne 0`, where
+$`\tau(n)` is the number of divisors of $`n` (Bordellès 2002, Lemma 1.1). Both
+$`\operatorname{dedekindZetaCoeff}(K)` and $`\zeta^d` are multiplicative. At $`p^a`,
+$`I \mapsto (P \mapsto f(P) \cdot v_P(I))` injects the norm fibre into the weak compositions of $`a`
+indexed by the at most $`d` primes $`P` over $`p`, which number at most
+{forward_lean}`(a + d - 1).choose (d - 1)`, that is, $`(\zeta^d) (p^a)`. With the divisor bound
+$`\tau(n) = O(n^{\varepsilon / d})` this is $`O(n^{\varepsilon})` with a constant depending only on
+$`d` and $`\varepsilon`, not on the field, and summing over $`n \le X`
+({name}`TauCeti.card_idealsLE_eq_sum_Icc_dedekindZetaCoeff`) bounds the number of ideals of norm at
+most $`X` by $`O(X^{1 + \varepsilon})`.
 
 ## Main results
 
-* `TauCeti.dedekindZetaCoeff_le_finrank_pow_cardFactors`: `dedekindZetaCoeff K n ≤ d ^ Ω n`
-  for every `n : ℕ`.
-* `TauCeti.card_absNormFiber_le_finrank_pow_cardFactors`:
-  `(Ideal.absNormFiber (𝓞 K) n).card ≤ d ^ Ω n` for every `n : ℕ`.
-* `TauCeti.dedekindZetaCoeff_le_rpow_logb_finrank`: for `n ≠ 0`,
-  `dedekindZetaCoeff K n ≤ n ^ log₂ d`, with the real exponent `Real.logb 2 d`.
+* {forward}`TauCeti.dedekindZetaCoeff_le_finrank_pow_cardFactors`:
+  $`\operatorname{dedekindZetaCoeff}(K, n) \le d^{\Omega(n)}` for every $`n : \mathbb{N}`.
+* {forward}`TauCeti.card_absNormFiber_le_finrank_pow_cardFactors`:
+  $`\#\operatorname{absNormFiber}(\mathcal{O} K, n) \le d^{\Omega(n)}` for every $`n : \mathbb{N}`.
+* {forward}`TauCeti.dedekindZetaCoeff_le_rpow_logb_finrank`: for $`n \ne 0`,
+  $`\operatorname{dedekindZetaCoeff}(K, n) \le n^{\log_2 d}`, with the real exponent
+  {forward_lean}`Real.logb 2 d`.
 
-* `TauCeti.dedekindZetaCoeff_le_zeta_pow`, `TauCeti.card_absNormFiber_le_zeta_pow`,
-  `TauCeti.card_idealsLE_le_sum_Ioc_zeta_pow`: the sharp bounds by `(ζ ^ d) m`, from
-  `TauCeti.dedekindZetaCoeff_prime_pow_le_choose` and
-  `TauCeti.dedekindZetaCoeff_eq_prod_primeFactors`.
-* `TauCeti.dedekindZetaCoeff_le_card_divisors_pow`,
-  `TauCeti.card_absNormFiber_le_card_divisors_pow`: `dedekindZetaCoeff K n ≤ τ(n) ^ d` for `n ≠ 0`,
-  and the same for the norm fibre.
-* `TauCeti.exists_dedekindZetaCoeff_le_mul_rpow`: for each `d` and `ε > 0` there is `C` with
-  `dedekindZetaCoeff K n ≤ C n ^ ε` for every number field `K` of degree at most `d` and every
-  `n ≥ 1`.
-* `TauCeti.exists_card_idealsLE_le_mul_rpow`: with the same uniformity, the number of nonzero
-  ideals of norm at most `X ≥ 0` is at most `C X ^ (1 + ε)`.
+* {forward}`TauCeti.dedekindZetaCoeff_le_zeta_pow`,
+  {forward}`TauCeti.card_absNormFiber_le_zeta_pow`,
+  {forward}`TauCeti.card_idealsLE_le_sum_Ioc_zeta_pow`: the sharp bounds by $`(\zeta^d) m`, from
+  {forward}`TauCeti.dedekindZetaCoeff_prime_pow_le_choose` and
+  {name}`TauCeti.dedekindZetaCoeff_eq_prod_primeFactors`.
+* {forward}`TauCeti.dedekindZetaCoeff_le_card_divisors_pow`,
+  {forward}`TauCeti.card_absNormFiber_le_card_divisors_pow`:
+  $`\operatorname{dedekindZetaCoeff}(K, n) \le \tau(n)^d` for $`n \ne 0`, and the same for the norm
+  fibre.
+* {forward}`TauCeti.exists_dedekindZetaCoeff_le_mul_rpow`: for each $`d` and $`\varepsilon > 0`
+  there is $`C` with $`\operatorname{dedekindZetaCoeff}(K, n) \le C(n)^{\varepsilon}` for every
+  number field $`K` of degree at most $`d` and every $`n \ge 1`.
+* {forward}`TauCeti.exists_card_idealsLE_le_mul_rpow`: with the same uniformity, the number of
+  nonzero ideals of norm at most $`X \ge 0` is at most $`C X^{1 + \varepsilon}`.
 
-These bounds on a single norm fibre complement `NumberField.card_ideal_absNorm_le` (in
-`TauCeti/NumberTheory/EffectiveBounds/IdealCount/Basic.lean`), which bounds the number of ideals
-of norm at most `X`, and `TauCeti.card_absNormFiber_isBigO`, the non-explicit linear bound on a
-fibre.
+These bounds on a single norm fibre complement
+{name (scope := "TauCeti.NumberTheory.EffectiveBounds.IdealCount.Basic")}`NumberField.card_ideal_absNorm_le`
+(in {module -checked}`TauCeti.NumberTheory.EffectiveBounds.IdealCount.Basic`), which bounds the
+number of ideals of norm at most $`X`, and
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.FibreBounds")}`TauCeti.card_absNormFiber_isBigO`,
+the non-explicit linear bound on a fibre.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Proposition 8.2: the fundamental identity
-  `∑ eᵢ fᵢ = d`, which bounds the number of primes above a rational prime by `d`.
-* O. Bordellès, *Explicit upper bounds for the average order of `d_n(m)` and application to class
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Proposition 8.2: the fundamental identity
+  $`\sum_i e_i f_i = d`, which bounds the number of primes above a rational prime by $`d`.
+* O. Bordellès, *Explicit upper bounds for the average order of $`d_n(m)` and application to class
   number*, J. Inequal. Pure Appl. Math. 3 (2002), Art. 38, Lemma 1.1: the bound
-  `dedekindZetaCoeff K m ≤ τ_d(m)`.
+  $`\operatorname{dedekindZetaCoeff}(K, m) \le \tau_d(m)`.
 -/
 
 public section
@@ -93,14 +107,16 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- At most one ideal has absolute norm `0` (namely `⊥`), and at most one has norm `1` (`⊤`). -/
+/-- At most one ideal has absolute norm $`0` (namely {lean}`(⊥ : Ideal (𝓞 K))`), and at most one has
+norm $`1` ({lean}`(⊤ : Ideal (𝓞 K))`). -/
 private theorem ncard_setOf_absNorm_eq_le_one {n : ℕ} (hn : n ≤ 1) :
     {I : Ideal (𝓞 K) | absNorm I = n}.ncard ≤ 1 := by
   refine (Set.ncard_le_one (Ring.HasFiniteQuotients.finite_absNorm_eq n)).mpr fun I hI J hJ ↦ ?_
   interval_cases n <;> simp_all [absNorm_eq_zero_iff, absNorm_eq_one_iff]
 
-/-- Every ideal of norm `n` is `P * J` for a prime `P` above a prime `p ∣ n`, so the ideals of norm
-`n` number at most the sum over such `P` of the number of `J` with `absNorm P * absNorm J = n`. -/
+/-- Every ideal of norm {lean}`n` is $`P \cdot J` for a prime $`P` above a prime $`p \mid n`, so the
+ideals of norm {lean}`n` number at most the sum over such $`P` of the number of $`J` with
+$`\operatorname{absNorm}(P) \cdot \operatorname{absNorm}(J) = n`. -/
 private theorem ncard_setOf_absNorm_eq_le_sum {p n : ℕ} (hp : p.Prime) (hpn : p ∣ n) :
     {I : Ideal (𝓞 K) | absNorm I = n}.ncard ≤
       ∑ P ∈ IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K),
@@ -126,7 +142,8 @@ private theorem ncard_setOf_absNorm_eq_le_sum {p n : ℕ} (hp : p.Prime) (hpn : 
   obtain ⟨_, _⟩ := (IsDedekindDomain.mem_primesOverFinset_iff hp0 _).mp hP
   exact mul_right_injective₀ (ne_bot_of_liesOver_of_ne_bot hp0 P)
 
-/-- The ideals of `𝓞 K` of absolute norm `n` number at most `[K : ℚ] ^ Ω n`. -/
+/-- The ideals of {lean}`𝓞 K` of absolute norm {lean}`n` number at most
+$`[K : \mathbb{Q}]^{\Omega} n`. -/
 private theorem ncard_setOf_absNorm_eq_le (n : ℕ) :
     {I : Ideal (𝓞 K) | absNorm I = n}.ncard ≤ finrank ℚ K ^ Ω n := by
   induction n using Nat.strong_induction_on with
@@ -168,22 +185,23 @@ private theorem ncard_setOf_absNorm_eq_le (n : ℕ) :
     _ = finrank ℚ K ^ Ω n := by
         rw [← pow_succ', Nat.sub_add_cancel (cardFactors_pos_iff_one_lt.mpr hn)]
 
-/-- **The number of ideals of a given norm.** In a number field `K` of degree `d = [K : ℚ]`, the
-number `dedekindZetaCoeff K n` of integral ideals of `𝓞 K` of absolute norm `n` is at most
-`d ^ Ω n`, where `Ω n` is the number of prime factors of `n` counted with multiplicity. At `n = 0`
-both sides are `1`. For `n ≠ 0` the count is `(Ideal.absNormFiber (𝓞 K) n).card`
-(`card_absNormFiber_eq_dedekindZetaCoeff`); that form is
-`card_absNormFiber_le_finrank_pow_cardFactors`.
+/-- *The number of ideals of a given norm.* In a number field {lean}`K` of degree
+$`d = [K : \mathbb{Q}]`, the number {lean}`dedekindZetaCoeff K n` of integral ideals of {lean}`𝓞 K`
+of absolute norm {lean}`n` is at most $`d^{\Omega} n`, where {lean}`Ω n` is the number of prime
+factors of {lean}`n` counted with multiplicity. At $`n = 0` both sides are $`1`. For $`n \ne 0` the
+count is {lean}`(Ideal.absNormFiber (𝓞 K) n).card` ({name}`card_absNormFiber_eq_dedekindZetaCoeff`);
+that form is {forward}`card_absNormFiber_le_finrank_pow_cardFactors`.
 -/
 theorem dedekindZetaCoeff_le_finrank_pow_cardFactors (n : ℕ) :
     dedekindZetaCoeff K n ≤ finrank ℚ K ^ Ω n := by
   rw [dedekindZetaCoeff_eq_ncard]
   exact ncard_setOf_absNorm_eq_le n
 
-/-- **The number of nonzero ideals of a given norm.** In a number field `K` of degree
-`d = [K : ℚ]`, the fibre `Ideal.absNormFiber (𝓞 K) n` of nonzero ideals of absolute norm `n` has
-at most `d ^ Ω n` members. For `n ≠ 0` this is `dedekindZetaCoeff_le_finrank_pow_cardFactors`
-through `card_absNormFiber_eq_dedekindZetaCoeff`; the fibre at `0` is empty. -/
+/-- *The number of nonzero ideals of a given norm.* In a number field {lean}`K` of degree
+$`d = [K : \mathbb{Q}]`, the fibre {lean}`Ideal.absNormFiber (𝓞 K) n` of nonzero ideals of absolute
+norm {lean}`n` has at most $`d^{\Omega} n` members. For $`n \ne 0` this is
+{name}`dedekindZetaCoeff_le_finrank_pow_cardFactors` through
+{name}`card_absNormFiber_eq_dedekindZetaCoeff`; the fibre at $`0` is empty. -/
 theorem card_absNormFiber_le_finrank_pow_cardFactors (n : ℕ) :
     (Ideal.absNormFiber (𝓞 K) n).card ≤ finrank ℚ K ^ Ω n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -191,9 +209,10 @@ theorem card_absNormFiber_le_finrank_pow_cardFactors (n : ℕ) :
   rw [card_absNormFiber_eq_dedekindZetaCoeff K hn]
   exact dedekindZetaCoeff_le_finrank_pow_cardFactors n
 
-/-- **The number of ideals of a given norm, power form.** In a number field `K` of degree
-`d = [K : ℚ]`, for `n ≠ 0` the number `dedekindZetaCoeff K n` of integral ideals of `𝓞 K` of
-absolute norm `n` is at most `n ^ log₂ d`, a real power with exponent `Real.logb 2 d`. -/
+/-- *The number of ideals of a given norm, power form.* In a number field {lean}`K` of degree
+$`d = [K : \mathbb{Q}]`, for $`n \ne 0` the number {lean}`dedekindZetaCoeff K n` of integral ideals
+of {lean}`𝓞 K` of absolute norm {lean}`n` is at most $`n^{\log_2 d}`, a real power with exponent
+{forward_lean}`Real.logb 2 d`. -/
 theorem dedekindZetaCoeff_le_rpow_logb_finrank {n : ℕ} (hn : n ≠ 0) :
     (dedekindZetaCoeff K n : ℝ) ≤ (n : ℝ) ^ Real.logb 2 (finrank ℚ K) :=
   calc (dedekindZetaCoeff K n : ℝ) ≤ (finrank ℚ K : ℝ) ^ Ω n := by
@@ -204,10 +223,10 @@ theorem dedekindZetaCoeff_le_rpow_logb_finrank {n : ℕ} (hn : n ≠ 0) :
 /-! ### The finer bound by a power of the divisor function -/
 
 open IsDedekindDomain UniqueFactorizationMonoid in
-/-- **Binomial prime-power bound for Dedekind zeta coefficients.** In a number field `K` of degree
-`d = [K : ℚ]`, for every rational prime `p` and every `a : ℕ`, the number
-`dedekindZetaCoeff K (p ^ a)` of integral ideals of `𝓞 K` of absolute norm `p ^ a` is at most
-`(a + (d - 1)).choose (d - 1)`. -/
+/-- *Binomial prime-power bound for Dedekind zeta coefficients.* In a number field {lean}`K` of
+degree $`d = [K : \mathbb{Q}]`, for every rational prime {lean}`p` and every $`a : \mathbb{N}`, the
+number {lean}`dedekindZetaCoeff K (p ^ a)` of integral ideals of {lean}`𝓞 K` of absolute norm $`p^a`
+is at most {forward_lean}`(a + (d - 1)).choose (d - 1)`. -/
 theorem dedekindZetaCoeff_prime_pow_le_choose {p : ℕ} (hp : p.Prime) (a : ℕ) :
     dedekindZetaCoeff K (p ^ a) ≤ (a + (finrank ℚ K - 1)).choose (finrank ℚ K - 1) := by
   classical
@@ -244,10 +263,11 @@ theorem dedekindZetaCoeff_prime_pow_le_choose {p : ℕ} (hp : p.Prime) (a : ℕ)
     _ ≤ (a + (finrank ℚ K - 1)).choose a := Nat.choose_le_choose a (by omega)
     _ = (a + (finrank ℚ K - 1)).choose (finrank ℚ K - 1) := Nat.choose_symm_add
 
-/-- **Sharp divisor bound for Dedekind zeta coefficients.** In a number field `K` of degree
-`d = [K : ℚ]`, for every `m ≠ 0` the number `dedekindZetaCoeff K m` of integral ideals of `𝓞 K`
-of absolute norm `m` is at most the `d`-fold divisor function `(ζ ^ d) m`. At `m = 0` this fails
-because `dedekindZetaCoeff K 0 = 1` while `(ζ ^ d) 0 = 0`. -/
+/-- *Sharp divisor bound for Dedekind zeta coefficients.* In a number field {lean}`K` of degree
+$`d = [K : \mathbb{Q}]`, for every $`m \ne 0` the number {lean}`dedekindZetaCoeff K m` of integral
+ideals of {lean}`𝓞 K` of absolute norm {lean}`m` is at most the $`d`-fold divisor function
+$`(\zeta^d) m`. At $`m = 0` this fails because {lean}`dedekindZetaCoeff K 0 = 1` while
+$`(\zeta^d) 0 = 0`. -/
 theorem dedekindZetaCoeff_le_zeta_pow {m : ℕ} (hm : m ≠ 0) :
     dedekindZetaCoeff K m ≤ (zeta ^ finrank ℚ K : ArithmeticFunction ℕ) m := by
   have hmult : (zeta ^ finrank ℚ K : ArithmeticFunction ℕ).IsMultiplicative :=
@@ -260,9 +280,10 @@ theorem dedekindZetaCoeff_le_zeta_pow {m : ℕ} (hm : m ≠ 0) :
     zeta_pow_succ_apply_prime_pow _ _ hprime]
   exact dedekindZetaCoeff_prime_pow_le_choose hprime (m.factorization p)
 
-/-- **Sharp divisor bound for the ideal norm fibre.** In a number field `K` of degree
-`d = [K : ℚ]`, the finset `Ideal.absNormFiber (𝓞 K) m` of nonzero ideals of norm `m` has at most
-`(ζ ^ d) m` members for every `m : ℕ`, including `m = 0` where both sides are `0`. -/
+/-- *Sharp divisor bound for the ideal norm fibre.* In a number field {lean}`K` of degree
+$`d = [K : \mathbb{Q}]`, the finset {lean}`Ideal.absNormFiber (𝓞 K) m` of nonzero ideals of norm
+{lean}`m` has at most $`(\zeta^d) m` members for every $`m : \mathbb{N}`, including $`m = 0` where
+both sides are $`0`. -/
 theorem card_absNormFiber_le_zeta_pow (m : ℕ) :
     (Ideal.absNormFiber (𝓞 K) m).card ≤ (zeta ^ finrank ℚ K : ArithmeticFunction ℕ) m := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -271,8 +292,9 @@ theorem card_absNormFiber_le_zeta_pow (m : ℕ) :
   exact dedekindZetaCoeff_le_zeta_pow hm
 
 variable (K) in
-/-- **Divisor-sum bound for the ideal count.** In a number field `K` of degree `d = [K : ℚ]`, the
-number of nonzero integral ideals of norm at most `x` is at most `∑_{1 ≤ m ≤ x} (ζ ^ d) m`. -/
+/-- *Divisor-sum bound for the ideal count.* In a number field {lean}`K` of degree
+$`d = [K : \mathbb{Q}]`, the number of nonzero integral ideals of norm at most {lean}`x` is at most
+$`\sum_{1 \le m \le x} (\zeta^d) m`. -/
 theorem card_idealsLE_le_sum_Ioc_zeta_pow (x : ℝ) :
     (idealsLE K x).card ≤
       ∑ m ∈ Finset.Ioc 0 ⌊x⌋₊, (zeta ^ finrank ℚ K : ArithmeticFunction ℕ) m := by
@@ -280,27 +302,30 @@ theorem card_idealsLE_le_sum_Ioc_zeta_pow (x : ℝ) :
   exact Finset.sum_le_sum fun m hm ↦
     dedekindZetaCoeff_le_zeta_pow (Nat.one_le_iff_ne_zero.mp (Finset.mem_Icc.mp hm).1)
 
-/-- **The number of ideals of a given norm, by the divisor function.** In a number field `K` of
-degree `d = [K : ℚ]`, for `n ≠ 0` the number `dedekindZetaCoeff K n` of integral ideals of `𝓞 K`
-of absolute norm `n` is at most `τ(n) ^ d`, where `τ(n)` is the number of divisors of `n`. This is
-`O(n ^ ε)` for every `ε > 0`, uniformly in the fields of degree `d`; for `d > 1` the bound
-`d ^ Ω n` is not `O(n ^ ε)` when `ε < log₂ d`. -/
+/-- *The number of ideals of a given norm, by the divisor function.* In a number field {lean}`K` of
+degree $`d = [K : \mathbb{Q}]`, for $`n \ne 0` the number {lean}`dedekindZetaCoeff K n` of integral
+ideals of {lean}`𝓞 K` of absolute norm {lean}`n` is at most $`\tau(n)^d`, where $`\tau(n)` is the
+number of divisors of {lean}`n`. This is $`O(n^{\varepsilon})` for every $`\varepsilon > 0`,
+uniformly in the fields of degree $`d`; for $`d > 1` the bound $`d^{\Omega} n` is not
+$`O(n^{\varepsilon})` when $`\varepsilon < \log_2 d`. -/
 theorem dedekindZetaCoeff_le_card_divisors_pow {n : ℕ} (hn : n ≠ 0) :
     dedekindZetaCoeff K n ≤ n.divisors.card ^ finrank ℚ K :=
   (dedekindZetaCoeff_le_zeta_pow hn).trans (zeta_pow_apply_le_card_divisors_pow _ n)
 
-/-- **The number of nonzero ideals of a given norm, by the divisor function.** The norm fibre
-`Ideal.absNormFiber (𝓞 K) n` has at most `τ(n) ^ [K : ℚ]` members. The fibre at `0` is empty. -/
+/-- *The number of nonzero ideals of a given norm, by the divisor function.* The norm fibre
+{lean}`Ideal.absNormFiber (𝓞 K) n` has at most $`\tau(n)^{[K : \mathbb{Q}]}` members. The fibre at
+$`0` is empty.
+-/
 theorem card_absNormFiber_le_card_divisors_pow (n : ℕ) :
     (Ideal.absNormFiber (𝓞 K) n).card ≤ n.divisors.card ^ finrank ℚ K :=
   (card_absNormFiber_le_zeta_pow n).trans (zeta_pow_apply_le_card_divisors_pow _ n)
 
 universe u
 
-/-- **A uniform bound for the number of ideals of a given norm.** For each `d` and each `ε > 0`
-there is a constant `C > 0` such that in every number field `K` of degree at most `d` and for
-every `n ≥ 1`, the number of integral ideals of `𝓞 K` of absolute norm `n` is at most `C n ^ ε`.
-The constant does not depend on the field. -/
+/-- *A uniform bound for the number of ideals of a given norm.* For each {lean}`d` and each
+$`\varepsilon > 0` there is a constant $`C > 0` such that in every number field $`K` of degree at
+most {lean}`d` and for every $`n \ge 1`, the number of integral ideals of $`\mathcal{O} K` of
+absolute norm $`n` is at most $`C n^{\varepsilon}`. The constant does not depend on the field. -/
 theorem exists_dedekindZetaCoeff_le_mul_rpow (d : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ (K : Type u) [Field K] [NumberField K], finrank ℚ K ≤ d →
       ∀ n : ℕ, n ≠ 0 → (dedekindZetaCoeff K n : ℝ) ≤ C * (n : ℝ) ^ ε := by
@@ -312,10 +337,11 @@ theorem exists_dedekindZetaCoeff_le_mul_rpow (d : ℕ) {ε : ℝ} (hε : 0 < ε)
           (Nat.pow_le_pow_right hτ hK)
     _ ≤ C * (n : ℝ) ^ ε := h n hn
 
-/-- **A uniform bound for the number of ideals of bounded norm.** For each `d` and each `ε > 0`
-there is a constant `C > 0` such that in every number field `K` of degree at most `d` and for
-every real `X ≥ 0`, the number `(idealsLE K X).card` of nonzero integral ideals of `𝓞 K` of
-absolute norm at most `X` is at most `C X ^ (1 + ε)`. -/
+/-- *A uniform bound for the number of ideals of bounded norm.* For each {lean}`d` and each
+$`\varepsilon > 0` there is a constant $`C > 0` such that in every number field $`K` of degree at
+most {lean}`d` and for every real $`X \ge 0`, the number
+$`\left|\operatorname{idealsLE}(K, X)\right|` of nonzero integral ideals of $`\mathcal{O} K` of
+absolute norm at most $`X` is at most $`C X^{1 + \varepsilon}`. -/
 theorem exists_card_idealsLE_le_mul_rpow (d : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ (K : Type u) [Field K] [NumberField K], finrank ℚ K ≤ d →
       ∀ X : ℝ, 0 ≤ X → ((idealsLE K X).card : ℝ) ≤ C * X ^ (1 + ε) := by

@@ -12,15 +12,17 @@ import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Bounds at one from von Mangoldt truncations
 
-A truncation estimate for the logarithmic derivative at one is converted to a bound for
-its norm by Mertens' theorem. If the estimate holds up to a zero-free box height `Q`,
-the choice `x = (log Q) ^ (2 + ε)` makes the truncation error bounded. The short sum
-then costs `((2 + ε) / δ₀) * log (log Q)` plus a constant, uniformly in the character.
-With `δ₀ = 1 / 400` and `ε = 1 / 2` the coefficient is `1000`, which is the fixed-width
-bound used in Levent Alpöge's formalization of the Riemann hypothesis for Dirichlet
+A truncation estimate for the logarithmic derivative at one is converted to a bound for its norm by
+Mertens' theorem. If the estimate holds up to a zero-free box height $`Q`, the choice
+$`x = (\log Q)^{2 + \varepsilon}` makes the truncation error bounded. The short sum then costs
+$`((2 + \varepsilon) / \delta_0) \cdot \log(\log Q)` plus a constant, uniformly in the character.
+With $`\delta_0 = 1 / 400` and $`\varepsilon = 1 / 2` the coefficient is $`1000`, which is the
+fixed-width bound used in Levent Alpöge's formalization of the Riemann hypothesis for Dirichlet
 L-functions.
 -/
 
@@ -31,7 +33,7 @@ open ArithmeticFunction Finset Filter
 namespace DirichletCharacter
 
 /-- A norm bound for the residual after a von Mangoldt truncation bounds the size of the
-logarithmic derivative at one, with additive loss `log z + log 4 + 4` at cutoff `z ≥ 1`. -/
+logarithmic derivative at one, with additive loss $`\log z + \log 4 + 4` at cutoff $`z \ge 1`. -/
 theorem norm_logDeriv_one_le_of_truncation {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     {z E : ℝ} (hz : 1 ≤ z)
     (h : ‖logDeriv χ.LFunction 1 + ∑ n ∈ Ioc 0 ⌊z⌋₊, χ n * (Λ n : ℂ) / n‖ ≤ E) :
@@ -47,8 +49,8 @@ end DirichletCharacter
 
 namespace TauCeti.DirichletCharacter
 
-/-- For characters whose moduli are bounded by `M`, the logarithmic derivatives at one
-have a common bound. Here `logDeriv` is total, so the principal characters need not be removed. -/
+/-- For characters whose moduli are bounded by {lean}`M`, the logarithmic derivatives at one have a
+common bound. Here {name}`logDeriv` is total, so the principal characters need not be removed. -/
 theorem exists_norm_logDeriv_one_le_of_level_le (M : ℕ) :
     ∃ B : ℝ, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), q ≤ M →
       ‖logDeriv χ.LFunction 1‖ ≤ B := by
@@ -61,9 +63,9 @@ theorem exists_norm_logDeriv_one_le_of_level_le (M : ℕ) :
   simpa only [F, NeZero.ne q, dite_false] using hB (Set.mem_range_self (⟨⟨q, by omega⟩, χ⟩ : J))
 
 /-- A uniform von Mangoldt truncation estimate in a zero-free box implies the bound
-`((2 + ε) / δ₀) * log (log Q) + C` at one. The input is needed only at the offset
-`δ₀ * ε / (2 + ε)` for nonprincipal characters; the conclusion is uniform in the modulus
-and the box height. -/
+$`((2 + \varepsilon) / \delta_0) \cdot \log(\log Q) + C` at one. The input is needed only at the
+offset $`\delta_0 \cdot \varepsilon / (2 + \varepsilon)` for nonprincipal characters; the conclusion
+is uniform in the modulus and the box height. -/
 theorem exists_norm_logDeriv_one_le_log_log_of_truncation {δ₀ ε : ℝ}
     (hδ₀ : 0 < δ₀) (hε : -2 < ε)
     (htrunc : let δ := δ₀ * ε / (2 + ε)

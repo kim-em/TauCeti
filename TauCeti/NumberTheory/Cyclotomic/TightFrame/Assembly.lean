@@ -9,38 +9,47 @@ public import TauCeti.LinearAlgebra.Matrix.ColumnRowPartitioned
 public import TauCeti.NumberTheory.Cyclotomic.TightFrame.Orbit
 public import TauCeti.NumberTheory.Cyclotomic.TightFrame.PairReplacement
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic tight frame of corrected length
 
-Let `ζ` be a root of unity of order dividing `n` generating a power basis of a finite separable
-extension `E` of `K`, `dᵢ` the basis of `E` dual to the powers `ζⁱ` under the trace, and `a ∈ K`.
-The inverse powers `ζ⁻ᵏ` (`k < n`) together with the Galois orbits `ζᵏ g(a dᵢ)` form a tight
-frame for the complex embeddings of `E`, of length `n (1 + ∑ᵢ ∑_ρ |ρ(a dᵢ)|²)`
-(`PowerBasis.conjTranspose_mul_self_embeddingsMatrix_inv_pow_sumElim_galois_orbit_pow`).
-Replacing each pair `(ζ⁻ⁱ, a dᵢ)`, `i < [E : K]`, by its sum adds `a + conj a` to the length
-(`PowerBasis.conjTranspose_embeddingsMatrix_inv_pow_mul_traceDual_add`).
+Let $`\zeta` be a root of unity of order dividing $`n` generating a power basis of a finite
+separable extension $`E` of $`K`, $`d_i` the basis of $`E` dual to the powers $`\zeta^i` under the
+trace, and $`a \in K`. The inverse powers $`\zeta^{-k}` ($`k < n`) together with the Galois orbits
+$`\zeta^k g(a d_i)` form a tight frame for the complex embeddings of $`E`, of length
+$`n\left(1 + \sum_i \sum_\rho |\rho(a d_i)|^2\right)`
+({name}`PowerBasis.conjTranspose_mul_self_embeddingsMatrix_inv_pow_sumElim_galois_orbit_pow`).
+Replacing each pair $`(\zeta^{-i}, a d_i)`, $`i < [E : K]`, by its sum adds
+$`a + \operatorname{conj}(a)` to the length
+({name}`PowerBasis.conjTranspose_embeddingsMatrix_inv_pow_mul_traceDual_add`).
 
 This file assembles the two steps:
-`PowerBasis.exists_conjTranspose_mul_self_embeddingsMatrix_eq_add` gives a family whose embeddings
-matrix `A` satisfies `Aᴴ A = (n (1 + ∑ᵢ ∑_ρ |ρ(a dᵢ)|²) + a + conj a) • 1` and which contains
-`ζ · a d_{[E:K]-1}`. Every member lies in each additive subgroup of `E` that contains the
-inverse powers `ζ⁻ᵏ` and the orbit members `ζᵏ g(a dᵢ)`, which is how a consumer places the frame
-in a lattice. This is the Gram identity underlying the frame of length prime to `q₁`: in the
-setting `n = q₁`, `K = ℚ(√−d)`, `a = conj(β_K)^j`, once `1 + ∑ᵢ ∑_ρ |ρ(a dᵢ)|²` is an integer
-`t`, the length `q₁ t + β_K^j + conj(β_K)^j` is prime to `q₁` by
-`TauCeti.OneSidedBound.Parameters.exists_isCoprime_trace_dual_frame_length`.
+{forward}`PowerBasis.exists_conjTranspose_mul_self_embeddingsMatrix_eq_add` gives a family whose
+embeddings matrix $`A` satisfies
+$`A^{\mathsf{H}} A = \left(n\left(1 + \sum_i \sum_\rho |\rho(a d_i)|^2\right) + a + \operatorname{conj}(a)\right) \cdot 1`
+and which contains $`\zeta \cdot a d_{[E:K]-1}`. Every member lies in each additive subgroup of $`E`
+that contains the inverse powers $`\zeta^{-k}` and the orbit members $`\zeta^k g(a d_i)`, which is
+how a consumer places the frame in a lattice. This is the Gram identity underlying the frame of
+length prime to $`q_1`: in the setting $`n = q_1`, $`K = \mathbb{Q}(\sqrt{-}d)`,
+$`a = \operatorname{conj}(\beta_K)^j`, once $`1 + \sum_i \sum_\rho |\rho(a d_i)|^2` is an integer
+$`t`, the length $`q_1 t + \beta_K^j + \operatorname{conj}(\beta_K)^j` is prime to $`q_1` by
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TraceDualFrameLength")}`TauCeti.OneSidedBound.Parameters.exists_isCoprime_trace_dual_frame_length`.
 
 ## Main statements
 
-* `PowerBasis.exists_conjTranspose_mul_self_embeddingsMatrix_eq_add`: the pair-replaced orbit
-  frame, its length, its member `ζ · a d_{[E:K]-1}`, and the subgroups containing it.
+* {forward}`PowerBasis.exists_conjTranspose_mul_self_embeddingsMatrix_eq_add`: the pair-replaced
+  orbit frame, its length, its member $`\zeta \cdot a d_{[E:K]-1}`, and the subgroups containing it.
 
 ## Provenance
 
-The assembly is `New.Parameters.exists_isTightFrame_factor_eq_add` in lsernau/grh-lean (`72fead1`,
-`grh/src/New/Derivatives/Vacuum/ShortVectors.lean`; Apache 2.0, Copyright 2026 Anthropic, PBC),
-where the frame is indexed by the complement of the replaced pairs in the same way.
+The assembly is the source's tight-frame assembly theorem in lsernau/grh-lean (commit 72fead1,
+[grh/src/New/Derivatives/Vacuum/ShortVectors.lean][ShortVectors]; Apache 2.0, Copyright 2026
+Anthropic, PBC), where the frame is indexed by the complement of the replaced pairs in the same way.
+
+[ShortVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean
 -/
 
 public section
@@ -56,12 +65,14 @@ variable {K : Type u} {E : Type v} [Field K] [Field E] [Algebra K E] [Algebra K 
   [FiniteDimensional K E] [Algebra.IsSeparable K E]
 
 open Classical in
-/-- **The cyclotomic tight frame of corrected length.** For a root of unity `ζ` with `ζⁿ = 1`,
-`1 < n`, generating a power basis of `E/K`, and `a ∈ K`, replacing the pairs `(ζ⁻ⁱ, a dᵢ)` of
-the orbit frame by their sums gives a family whose embeddings matrix `A` satisfies
-`Aᴴ A = (n (1 + ∑ᵢ ∑_ρ |ρ(a dᵢ)|²) + a + conj a) • 1`. The family contains
-`ζ · a d_{[E:K]-1}`, which belongs to no replaced pair, and every member lies in each additive
-subgroup containing the inverse powers `ζ⁻ᵏ` and the orbit members `ζᵏ g(a dᵢ)`. -/
+/-- *The cyclotomic tight frame of corrected length.* For a root of unity $`\zeta` with
+$`\zeta^n = 1`, $`1 < n`, generating a power basis of $`E/K`, and $`a \in K`, replacing the pairs
+$`(\zeta^{-i}, a d_i)` of the orbit frame by their sums gives a family whose embeddings matrix $`A`
+satisfies
+$`A^{\mathsf{H}} A = \left(n\left(1 + \sum_i \sum_\rho |\rho(a d_i)|^2\right) + a + \operatorname{conj}(a)\right) \cdot 1`.
+The family contains $`\zeta \cdot a d_{[E:K]-1}`, which belongs to no replaced pair, and every
+member lies in each additive subgroup containing the inverse powers $`\zeta^{-k}` and the orbit
+members $`\zeta^k g(a d_i)`. -/
 theorem exists_conjTranspose_mul_self_embeddingsMatrix_eq_add (pb : PowerBasis K E) {n : ℕ}
     (hn : 1 < n) (hζ : pb.gen ^ n = 1) (a : K) :
     ∃ (I : Type v) (_ : Fintype I) (w : I → E),

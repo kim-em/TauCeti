@@ -15,43 +15,49 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.LSeries.HurwitzZeta.Values
 import TauCeti.NumberTheory.MulChar.Galois.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet L-values at the nonpositive integers
 
-For a Dirichlet character `χ` modulo `N` and `k ≥ 1`, the continued Dirichlet L-function takes
-the value `L(χ, 1 - k) = -Bₖ,χ / k`, where `Bₖ,χ` is the generalized Bernoulli number
-`DirichletCharacter.generalizedBernoulli`. No primitivity is assumed: for an imprimitive `χ` both
-sides carry the Euler factors at the primes dividing `N` but not the conductor. The convention
-of `generalizedBernoulli`, with representatives in `{1, …, N}`, is the one that makes the formula
-hold also at `N = 1`, `k = 1`, where it reads `ζ(0) = -1 / 2`.
+For a Dirichlet character $`\chi` modulo $`N` and $`k \ge 1`, the continued Dirichlet L-function
+takes the value $`L(\chi, 1 - k) = -B_k,\chi / k`, where $`B_k,\chi` is the generalized Bernoulli
+number {name}`DirichletCharacter.generalizedBernoulli`. No primitivity is assumed: for an
+imprimitive $`\chi` both sides carry the Euler factors at the primes dividing $`N` but not the
+conductor. The convention of
+{name (full := DirichletCharacter.generalizedBernoulli)}`generalizedBernoulli`, with representatives
+in $`\{1, \ldots, N\}`, is the one that makes the formula hold also at $`N = 1`, $`k = 1`, where it
+reads $`\zeta(0) = -1 / 2`.
 
-The scalar `-Bₖ,χ / k` makes sense for a character with values in any `ℚ`-algebra `R`. It is
-`DirichletCharacter.algebraicDirichletValue`, defined with its algebraic API in
-`TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli`; it commutes with every
-`ℚ`-algebra map, so for a character with values in a number field each complex embedding sends it
-to the complex L-value of the embedded character. This is the common algebraic special value
-through which complex and `p`-adic L-values are compared.
+The scalar $`-B_k,\chi / k` makes sense for a character with values in any $`\mathbb{Q}`-algebra
+$`R`. It is {name}`DirichletCharacter.algebraicDirichletValue`, defined with its algebraic API in
+{module}`TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli`; it commutes with every
+$`\mathbb{Q}`-algebra map, so for a character with values in a number field each complex embedding
+sends it to the complex L-value of the embedded character. This is the common algebraic special
+value through which complex and $`p`-adic L-values are compared.
 
-The complex formula reduces, via Mathlib's expression of `DirichletCharacter.LFunction` through
-Hurwitz zeta functions, to `ZMod.LFunction_neg_nat`. The change-of-level formula is transported
-from Mathlib's `DirichletCharacter.LFunction_changeLevel`.
+The complex formula reduces, via Mathlib's expression of {name}`DirichletCharacter.LFunction`
+through Hurwitz zeta functions, to {name}`ZMod.LFunction_neg_nat`. The change-of-level formula is
+transported from Mathlib's {name}`DirichletCharacter.LFunction_changeLevel`.
 
 ## Main results
 
-* `DirichletCharacter.LFunction_one_sub_natCast`: `L(χ, 1 - k) = -Bₖ,χ / k` for `k ≥ 1`.
-* `DirichletCharacter.algebraicDirichletValue_complex`: a complex embedding `ι` sends the algebraic
-  value of `χ` to `L(ι ∘ χ, 1 - k)`.
-* `DirichletCharacter.algebraicDirichletValue_changeLevel` and
-  `DirichletCharacter.algebraicDirichletValue_eq_primitiveCharacter_mul`: raising the level
-  multiplies the value by `∏ (1 - χ(p) pᵏ⁻¹)` over the new primes.
-* `DirichletCharacter.LFunction_kroneckerChar_neg_three_zero`: `L(χ₋₃, 0) = 1 / 3`.
+* {forward}`DirichletCharacter.LFunction_one_sub_natCast`: $`L(\chi, 1 - k) = -B_k,\chi / k` for
+  $`k \ge 1`.
+* {forward}`DirichletCharacter.algebraicDirichletValue_complex`: a complex embedding $`\iota` sends
+  the algebraic value of $`\chi` to $`L(\iota \circ \chi, 1 - k)`.
+* {forward}`DirichletCharacter.algebraicDirichletValue_changeLevel` and
+  {forward}`DirichletCharacter.algebraicDirichletValue_eq_primitiveCharacter_mul`: raising the level
+  multiplies the value by $`\prod (1 - \chi(p) p^{k-1})` over the new primes.
+* {forward}`DirichletCharacter.LFunction_kroneckerChar_neg_three_zero`: $`L(\chi_{-3}, 0) = 1 / 3`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Theorem 4.2.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
-  Theory **4** (2025), §2.4.1 and §§5.1–5.2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Theorem 4.2.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
+  Theory *4* (2025), §2.4.1 and §§5.1–5.2.
 -/
 
 public section
@@ -64,8 +70,8 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N]
 
-/-- **Dirichlet L-values at the nonpositive integers.** For a Dirichlet character `χ` modulo `N`
-and `k ≥ 1`, `L(χ, 1 - k) = -Bₖ,χ / k`. -/
+/-- *Dirichlet L-values at the nonpositive integers.* For a Dirichlet character {lean}`χ` modulo
+{lean}`N` and $`k \ge 1`, $`L(\chi, 1 - k) = -B_k,\chi / k`. -/
 theorem LFunction_one_sub_natCast (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : k ≠ 0) :
     χ.LFunction (1 - k) = -χ.generalizedBernoulli k / k := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hk
@@ -83,19 +89,20 @@ theorem LFunction_one_sub_natCast (χ : DirichletCharacter ℂ N) {k : ℕ} (hk 
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- **The complex image of the algebraic Dirichlet value.** For a character `χ` with values in a
-`ℚ`-algebra `R`, a `ℚ`-algebra map `ι : R → ℂ` and `k ≥ 1`, the complex L-value of the character
-`ι ∘ χ` at `1 - k` is the image of the algebraic value of `χ`. -/
+/-- *The complex image of the algebraic Dirichlet value.* For a character {lean}`χ` with values in a
+$`\mathbb{Q}`-algebra {lean}`R`, a $`\mathbb{Q}`-algebra map $`\iota : R \to \mathbb{C}` and
+$`k \ge 1`, the complex L-value of the character $`\iota \circ \chi` at $`1 - k` is the image of the
+algebraic value of {lean}`χ`. -/
 theorem algebraicDirichletValue_complex (χ : DirichletCharacter R N) (ι : R →ₐ[ℚ] ℂ) {k : ℕ}
     (hk : k ≠ 0) :
     LFunction (χ.ringHomComp (ι : R →+* ℂ)) (1 - k) = ι (χ.algebraicDirichletValue k) := by
   rw [map_algebraicDirichletValue, algebraicDirichletValue_eq_neg_div,
     LFunction_one_sub_natCast _ hk]
 
-/-- **Raising the level.** If `M ∣ N`, the algebraic Dirichlet value of a character `χ` with
-values in a field of characteristic zero, viewed at level `N`, is that at level `M` times
-`∏ (1 - χ(p) pᵏ⁻¹)` over the primes `p ∣ N`; the factors at primes dividing `M` are `1` unless
-`M = 1`. -/
+/-- *Raising the level.* If $`M \mid N`, the algebraic Dirichlet value of a character {lean}`χ` with
+values in a field of characteristic zero, viewed at level {lean}`N`, is that at level {lean}`M`
+times $`\prod (1 - \chi(p) p^{k-1})` over the primes $`p \mid N`; the factors at primes dividing
+{lean}`M` are $`1` unless $`M = 1`. -/
 theorem algebraicDirichletValue_changeLevel {F : Type*} [Field F] [Algebra ℚ F] {M : ℕ}
     [NeZero M] (hMN : M ∣ N) (χ : DirichletCharacter F M) (k : ℕ) :
     (changeLevel hMN χ).algebraicDirichletValue k =
@@ -134,9 +141,9 @@ theorem algebraicDirichletValue_changeLevel {F : Type*} [Field F] [Algebra ℚ F
   simp only [MulChar.ringHomComp_apply, AlgHom.coe_toRingHom, map_sub, map_one, map_mul, map_pow,
     map_natCast]
 
-/-- **Imprimitive characters.** The algebraic Dirichlet value of a character `χ` with values in a
-field of characteristic zero is that of its primitive character `χ₀` times `∏ (1 - χ₀(p) pᵏ⁻¹)`
-over the primes `p ∣ N`. -/
+/-- *Imprimitive characters.* The algebraic Dirichlet value of a character {lean}`χ` with values in
+a field of characteristic zero is that of its primitive character $`\chi_0` times
+$`\prod (1 - \chi_0(p) p^{k-1})` over the primes $`p \mid N`. -/
 theorem algebraicDirichletValue_eq_primitiveCharacter_mul {F : Type*} [Field F] [Algebra ℚ F]
     (χ : DirichletCharacter F N) (k : ℕ) :
     χ.algebraicDirichletValue k = χ.primitiveCharacter.algebraicDirichletValue k *
@@ -148,7 +155,7 @@ section KroneckerNegThree
 
 local instance : NeZero (-3 : ℤ).natAbs := ⟨by decide⟩
 
-/-- `L(χ₋₃, 0) = 1 / 3` for the quadratic character `(-3 / ·)` of conductor `3`. -/
+/-- $`L(\chi_{-3}, 0) = 1 / 3` for the quadratic character $`(-3 / \cdot)` of conductor $`3`. -/
 theorem LFunction_kroneckerChar_neg_three_zero :
     (TauCeti.kroneckerChar ℂ (-3) (by decide) (by decide)).LFunction 0 = 1 / 3 := by
   have h := LFunction_one_sub_natCast (TauCeti.kroneckerChar ℂ (-3) (by decide) (by decide))

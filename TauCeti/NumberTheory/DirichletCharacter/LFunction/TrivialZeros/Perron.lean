@@ -13,15 +13,17 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.TrivialZeros.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.TrivialZeros.Order
 
+set_option doc.verso true
+
 /-!
 # Negative trivial zeros in the subtracted Dirichlet Perron formula
 
-For `1 < a ≤ b`, the contribution of any finite selection of strictly negative zeros to
-subtracted Perron inversion on `(a, b]` is bounded by `1 / (a - 1)`. The estimate is independent
+For $`1 < a \le b`, the contribution of any finite selection of strictly negative zeros to
+subtracted Perron inversion on $`(a, b]` is bounded by $`1 / (a - 1)`. The estimate is independent
 of the conductor, parity, and left edge of the contour. In particular, the left edge of the
 half-interval contour can move arbitrarily far to the left without an increasing residue cost.
 
-The contour method is described in Koukoulopoulos, *The Distribution of Prime Numbers*,
+The contour method is described in Koukoulopoulos, _The Distribution of Prime Numbers_,
 Chapter 8, proof of Theorem 5.1.
 -/
 
@@ -32,7 +34,7 @@ open Complex
 namespace DirichletCharacter
 
 /-- The total absolute contribution of the strictly negative zeros in any finite set to the
-subtracted Perron contour for `(a, b]` is at most `1 / (a - 1)`. At points where the L-function is
+subtracted Perron contour for $`(a, b]` is at most $`1 / (a - 1)`. At points where the L-function is
 nonzero the analytic multiplicity is zero. -/
 theorem sum_norm_analyticOrderNatAt_LFunction_mul_sub_cpow_div_le {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) (S : Finset ℂ) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
@@ -86,7 +88,7 @@ theorem sum_norm_analyticOrderNatAt_LFunction_mul_sub_cpow_div_le {N : ℕ} [NeZ
       field_simp
 
 /-- The strictly negative zero terms of the subtracted Perron formula are absolutely summable
-when both endpoints exceed `1`. Points where the L-function is nonzero have weight zero. -/
+when both endpoints exceed $`1`. Points where the L-function is nonzero have weight zero. -/
 theorem summable_norm_analyticOrderNatAt_LFunction_mul_sub_cpow_div {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     Summable (fun ρ : {s : ℂ // s.re < 0} ↦

@@ -8,46 +8,50 @@ module
 public import TauCeti.NumberTheory.LocalField.Unramified.Kummer
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 public import TauCeti.RingTheory.DedekindDomain.SelmerGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kummer classes unramified outside `S` and the Selmer group `K(S, n)`
+# Kummer classes unramified outside $`S` and the Selmer group $`K(S, n)`
 
-Let `R` be a Dedekind domain with finite residue fields and fraction field `K`, let `n` be a natural
-number invertible in `K`, and let `S` be a set of height-one primes of `R` containing every prime
-that divides `n`. For each prime `v` fix a `K`-embedding `τ v : Kˢ → K_vˢ` of separable closures,
-along which a class of `H¹(G_K, μₙ)` restricts to a class of `H¹(G_{K_v}, μₙ)`. A class is
-**unramified outside `S`** when, for every `v ∉ S`, its restriction to `K_v` vanishes on the
-inertia subgroup of `K_v` (`TauCeti.unramifiedOutsideKummerCohomology`).
+Let $`R` be a Dedekind domain with finite residue fields and fraction field $`K`, let $`n` be a
+natural number invertible in $`K`, and let $`S` be a set of height-one primes of $`R` containing
+every prime that divides $`n`. For each prime $`v` fix a $`K`-embedding $`\tau v : K^s \to K_v^s` of
+separable closures, along which a class of $`H^1(G_K, \mu_n)` restricts to a class of
+$`H^1(G_{K_v}, \mu_n)`. A class is *unramified outside $`S`* when, for every $`v \notin S`, its
+restriction to $`K_v` vanishes on the inertia subgroup of $`K_v`
+({forward}`TauCeti.unramifiedOutsideKummerCohomology`).
 
-Under the Kummer isomorphism `Kˣ ⧸ (Kˣ)ⁿ ≃ H¹(G_K, μₙ)` these are exactly the classes of the
-Selmer group `K(S, n)`, the power classes whose `v`-adic valuation is divisible by `n` at every
-`v ∉ S` (`TauCeti.kummerMap_mem_unramifiedOutsideKummerCohomology_iff`). Indeed restriction to
-`K_v` carries the Kummer class of `a ∈ Kˣ` to the Kummer class of its image in `K_v`
-(`TauCeti.explicitMap1_kummerMap`), which is unramified exactly when `n` divides the normalized
-valuation of `a` at `v` (`TauCeti.kummerMap_mem_unramifiedH1_iff`, using that `v` does not
-divide `n`). In particular, under these hypotheses the condition does not depend on the chosen
-embeddings `τ`.
+Under the Kummer isomorphism $`K^x / (K^x)^n \simeq H^1(G_K, \mu_n)` these are exactly the classes
+of the Selmer group $`K(S, n)`, the power classes whose $`v`-adic valuation is divisible by $`n` at
+every $`v \notin S` ({forward}`TauCeti.kummerMap_mem_unramifiedOutsideKummerCohomology_iff`). Indeed
+restriction to $`K_v` carries the Kummer class of $`a \in K^x` to the Kummer class of its image in
+$`K_v` ({name}`TauCeti.explicitMap1_kummerMap`), which is unramified exactly when $`n` divides the
+normalized valuation of $`a` at $`v` ({name}`TauCeti.kummerMap_mem_unramifiedH1_iff`, using that
+$`v` does not divide $`n`). In particular, under these hypotheses the condition does not depend on
+the chosen embeddings $`\tau`.
 
-Over a number field, the finiteness of `K(S, n)` turns this into the finiteness of the classes
-unramified outside a finite `S`; see
-`TauCeti/NumberTheory/NumberField/Kummer/SelmerGroup.lean`.
+Over a number field, the finiteness of $`K(S, n)` turns this into the finiteness of the classes
+unramified outside a finite $`S`; see
+{module -checked}`TauCeti.NumberTheory.NumberField.Kummer.SelmerGroup`.
 
 ## Main definitions
 
-* `TauCeti.unramifiedOutsideKummerCohomology τ S n`: the classes of `H¹(G_K, μₙ)` whose restriction
-  to every `K_v` with `v ∉ S` is unramified.
+* $`\operatorname{unramifiedOutsideKummerCohomology}(\tau, S, n)`: the classes of $`H^1(G_K, \mu_n)`
+  whose restriction to every $`K_v` with $`v \notin S` is unramified.
 
 ## Main results
 
-* `TauCeti.kummerMap_mem_unramifiedOutsideKummerCohomology_iff`: the Kummer class of `a ∈ Kˣ` is
-  unramified outside `S` exactly when the power class of `a` lies in `K(S, n)`.
-* `TauCeti.mem_unramifiedOutsideKummerCohomology_iff_exists`: the classes unramified outside `S`
-  are exactly the Kummer classes of the elements of `K(S, n)`.
+* {forward}`TauCeti.kummerMap_mem_unramifiedOutsideKummerCohomology_iff`: the Kummer class of
+  $`a \in K^x` is unramified outside $`S` exactly when the power class of $`a` lies in $`K(S, n)`.
+* {forward}`TauCeti.mem_unramifiedOutsideKummerCohomology_iff_exists`: the classes unramified
+  outside $`S` are exactly the Kummer classes of the elements of $`K(S, n)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1, Proposition VIII.1.6
-  and its proof.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1, Proposition
+  VIII.1.6 and its proof.
 -/
 
 public section
@@ -65,8 +69,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
     SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
   (S : Set (HeightOneSpectrum R)) (n : ℕ)
 
-/-- **The Kummer classes unramified outside `S`**: the classes of `H¹(G_K, μₙ)` whose restriction
-to the completion `K_v` along `τ v`, for every prime `v ∉ S`, lies in `unramifiedH1`. -/
+/-- *The Kummer classes unramified outside {lean}`S`*: the classes of $`H^1(G_K, \mu_n)` whose
+restriction to the completion $`K_v` along $`\tau v`, for every prime $`v \notin S`, lies in
+{name}`unramifiedH1`. -/
 def unramifiedOutsideKummerCohomology :
     AddSubgroup (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :=
   ⨅ (v : HeightOneSpectrum R) (_ : v ∉ S),
@@ -78,8 +83,8 @@ def unramifiedOutsideKummerCohomology :
 
 variable {τ S n}
 
-/-- A class is unramified outside `S` exactly when, at every `v ∉ S`, its restriction to `K_v`
-is unramified. -/
+/-- A class is unramified outside {lean}`S` exactly when, at every $`v \notin S`, its restriction to
+$`K_v` is unramified. -/
 theorem mem_unramifiedOutsideKummerCohomology_iff
     {c : H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)} :
     c ∈ unramifiedOutsideKummerCohomology τ S n ↔ ∀ v ∉ S,
@@ -90,10 +95,11 @@ theorem mem_unramifiedOutsideKummerCohomology_iff
         unramifiedH1 (v.adicCompletion K) (KummerCoeff (v.adicCompletion K) n) := by
   simp only [unramifiedOutsideKummerCohomology, AddSubgroup.mem_iInf, AddSubgroup.mem_comap]
 
-/-- **Kummer classes unramified outside `S` are the Selmer group `K(S, n)`.** If `n` is invertible
-in `K` and no prime outside `S` divides `n`, the Kummer class of `a ∈ Kˣ` is unramified outside
-`S` exactly when the power class of `a` lies in `K(S, n)`, that is, when `n` divides the `v`-adic
-valuation of `a` at every `v ∉ S`. -/
+/-- *Kummer classes unramified outside {lean}`S` are the Selmer group $`K(S, n)`.* If {lean}`n` is
+invertible in {lean}`K` and no prime outside {lean}`S` divides {lean}`n`, the Kummer class of
+$`a \in K^x` is unramified outside {lean}`S` exactly when the power class of {lean}`a` lies in
+$`K(S, n)`, that is, when {lean}`n` divides the $`v`-adic valuation of {lean}`a` at every
+$`v \notin S`. -/
 theorem kummerMap_mem_unramifiedOutsideKummerCohomology_iff (hn : IsUnit (n : K))
     (hS : ∀ v ∉ S, (n : R) ∉ v.asIdeal) (a : Kˣ) :
     (kummerMap K n hn a).toAdd ∈ unramifiedOutsideKummerCohomology τ S n ↔
@@ -115,10 +121,10 @@ theorem kummerMap_mem_unramifiedOutsideKummerCohomology_iff (hn : IsUnit (n : K)
     hval, Int.dvd_neg, HeightOneSpectrum.valuationOfNeZeroMod_mk_eq_one_iff,
     ← HeightOneSpectrum.toAdd_valuationOfNeZero_eq_log]
 
-/-- **The classes unramified outside `S` are the Kummer classes of `K(S, n)`.** If `n` is
-invertible in `K` and no prime outside `S` divides `n`, a class of `H¹(G_K, μₙ)` is unramified
-outside `S` exactly when it is the Kummer class of an element of `Kˣ` whose power class lies in
-`K(S, n)`. -/
+/-- *The classes unramified outside {lean}`S` are the Kummer classes of $`K(S, n)`.* If {lean}`n` is
+invertible in {lean}`K` and no prime outside {lean}`S` divides {lean}`n`, a class of
+$`H^1(G_K, \mu_n)` is unramified outside {lean}`S` exactly when it is the Kummer class of an element
+of $`K^x` whose power class lies in $`K(S, n)`. -/
 theorem mem_unramifiedOutsideKummerCohomology_iff_exists (hn : IsUnit (n : K))
     (hS : ∀ v ∉ S, (n : R) ∉ v.asIdeal) {c : H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)} :
     c ∈ unramifiedOutsideKummerCohomology τ S n ↔

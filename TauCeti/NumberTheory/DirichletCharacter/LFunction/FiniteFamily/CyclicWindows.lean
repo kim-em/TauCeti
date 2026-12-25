@@ -18,20 +18,23 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroFree
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection
 import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz.ExplicitFormula
 
+set_option doc.verso true
+
 /-!
 # The generalized Riemann hypothesis and cyclic Riesz windows
 
-A finite set of primitive Dirichlet characters satisfies the Riemann hypothesis exactly when,
-for every `ε > 0`, some positively weighted sum of its real Riesz remainders is at most
-`y ^ (1 / 2 + ε)` on arbitrarily distant power windows. The weights and window ratio may vary
-with `ε`. For the converse, the explicit formulas give a bound by a constant times `√y`, so
-all weights can be taken to be `1` and every window ratio works.
+A finite set of primitive Dirichlet characters satisfies the Riemann hypothesis exactly when, for
+every $`\varepsilon > 0`, some positively weighted sum of its real Riesz remainders is at most
+$`y^{1 / 2 + \varepsilon}` on arbitrarily distant power windows. The weights and window ratio may
+vary with $`\varepsilon`. For the converse, the explicit formulas give a bound by a constant times
+$`\sqrt{y}`, so all weights can be taken to be $`1` and every window ratio works.
 
-Applying the criterion to the primitive characters inducing powers of a given character turns
-cyclic window bounds into a criterion for GRH at every level, including imprimitive characters.
-This direction is the window reduction in Levent Alpöge's [formalization][alpoege], notably
-`UpperTheory.Comparison₂.formB` and `Formalism.HC.level_of_tiedWin`. It uses the windowed
-Landau theorem `zeroFreeRightOf_of_dirichletFamilyRiesz_hasWindows`.
+Applying the criterion to the primitive characters inducing powers of a given character turns cyclic
+window bounds into a criterion for GRH at every level, including imprimitive characters. This
+direction is the window reduction in Levent Alpöge's [formalization][alpoege], notably the source's
+comparison lemma UpperTheory.Comparison₂.formB and the source's lemma Formalism.HC.level_of_tiedWin.
+It uses the windowed Landau theorem
+{name (full := TauCeti.zeroFreeRightOf_of_dirichletFamilyRiesz_hasWindows)}`zeroFreeRightOf_of_dirichletFamilyRiesz_hasWindows`.
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
@@ -42,9 +45,9 @@ open Filter
 
 namespace TauCeti
 
-/-- A weighted sum of real first Riesz remainders over a finitely supported family is bounded
-in norm by `C * y ^ max σ (1 / 2)` on `y ≥ 1` if the L-functions of the members of the support
-are zero-free right of `max σ (1 / 2)`. The weights need not be positive. -/
+/-- A weighted sum of real first Riesz remainders over a finitely supported family is bounded in
+norm by $`C \cdot y^{\max(\sigma, 1/2)}` on $`y \ge 1` if the L-functions of the members of the
+support are zero-free right of {lean}`max σ (1 / 2)`. The weights need not be positive. -/
 theorem exists_norm_sum_rieszRemainder_re_le_of_zeroFreeRightOf
     (w : PrimitiveDirichletCharacter →₀ ℝ) {σ : ℝ}
     (hσ : ∀ χ ∈ w.support, ZeroFreeRightOf (max σ (1 / 2)) χ.character.LFunction) :
@@ -58,9 +61,10 @@ theorem exists_norm_sum_rieszRemainder_re_le_of_zeroFreeRightOf
   refine ⟨C, fun y hy ↦ ?_⟩
   simpa only [smul_eq_mul] using hC y hy
 
-/-- Primitive characters in a finite set are all zero-free right of `1 / 2` if and only if,
-for each `ε > 0`, some strictly positive weights give a one-sided Riesz window bound at
-exponent `1 / 2 + ε`. Neither the weights nor the ratio must be uniform in `ε`. -/
+/-- Primitive characters in a finite set are all zero-free right of $`1 / 2` if and only if, for
+each $`\varepsilon > 0`, some strictly positive weights give a one-sided Riesz window bound at
+exponent $`1 / 2 + \varepsilon`. Neither the weights nor the ratio must be uniform in
+$`\varepsilon`. -/
 theorem forall_exists_hasWindows_sum_rieszRemainder_iff (S : Finset PrimitiveDirichletCharacter) :
     (∀ ε : ℝ, 0 < ε → ∃ w : PrimitiveDirichletCharacter → ℝ, (∀ χ ∈ S, 0 < w χ) ∧
       ∃ L > 1, HasWindows {y | ∑ χ ∈ S, w χ * (χ.rieszRemainder y).re ≤ y ^ (1 / 2 + ε)} L) ↔
@@ -100,9 +104,9 @@ theorem forall_exists_hasWindows_sum_rieszRemainder_iff (S : Finset PrimitiveDir
     exact ⟨fun _ ↦ 1, fun _ _ ↦ one_pos, 2, one_lt_two,
       hasWindows_rpow_bound_of_eventually_le hevent (lt_add_of_pos_right _ hε) 2⟩
 
-/-- GRH is equivalent to finding, for every primitive character and every `ε > 0`,
-positive weights on its cyclic family and a power-window ratio greater than `1` for which
-the weighted sum of real Riesz remainders is at most `y ^ (1 / 2 + ε)` on arbitrarily
+/-- GRH is equivalent to finding, for every primitive character and every $`\varepsilon > 0`,
+positive weights on its cyclic family and a power-window ratio greater than $`1` for which
+the weighted sum of real Riesz remainders is at most $`y^{1 / 2 + \varepsilon}` on arbitrarily
 far-out windows. The cyclic family uses the primitive inducing characters, not the
 powers at the original level. -/
 theorem grh_iff_forall_exists_hasWindows_cyclicFamily :

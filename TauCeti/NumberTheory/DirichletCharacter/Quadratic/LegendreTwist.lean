@@ -11,37 +11,43 @@ public import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Char
 import Mathlib.Data.Nat.ChineseRemainder
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.OddPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendre twists of Dirichlet characters
 
-The *Legendre twist* `DirichletCharacter.legendreTwist χ d` of a character `χ` modulo `N` by a
-prime `d` is the character `n ↦ χ(n) (n / d)` modulo `N * d`, the product of `χ` and the Legendre
-symbol modulo `d`, both lifted to level `N * d`. For an odd prime `d` not dividing `N` it is not
-principal, whatever `χ` is.
+The _Legendre twist_ {forward_lean}`DirichletCharacter.legendreTwist χ d` of a character $`\chi`
+modulo $`N` by a prime $`d` is the character $`n \mapsto \chi(n) (n / d)` modulo $`N \cdot d`, the
+product of $`\chi` and the Legendre symbol modulo $`d`, both lifted to level $`N \cdot d`. For an
+odd prime $`d` not dividing $`N` it is not principal, whatever $`\chi` is.
 
 ## Main definitions
 
-* `DirichletCharacter.legendreTwist`: the Legendre twist of a character.
+* {forward}`DirichletCharacter.legendreTwist`: the Legendre twist of a character.
 
 ## Main results
 
-* `DirichletCharacter.legendreTwist_apply`, `DirichletCharacter.legendreTwist_apply_natCast`: its
-  values.
-* `DirichletCharacter.legendreTwist_apply_natCast_eq_mul_jacobiSym`: the coefficients for
-  primes congruent to `7` modulo `8`, expressed with the prime in the Jacobi numerator.
-* `DirichletCharacter.even_legendreTwist_iff`, `DirichletCharacter.odd_legendreTwist_iff`:
-  twisting by a prime congruent to `3` modulo `4` reverses parity.
-* `DirichletCharacter.legendreTwist_ne_one`: for an odd prime `d` not dividing `N`, the Legendre
-  twist is not principal.
-* `DirichletCharacter.legendreTwist_eq_changeLevel_mul_jacobiChar`: comparison with the
+* {forward}`DirichletCharacter.legendreTwist_apply`,
+  {forward}`DirichletCharacter.legendreTwist_apply_natCast`: its values.
+* {forward}`DirichletCharacter.legendreTwist_apply_natCast_eq_mul_jacobiSym`: the coefficients for
+  primes congruent to $`7` modulo $`8`, expressed with the prime in the Jacobi numerator.
+* {forward}`DirichletCharacter.even_legendreTwist_iff`,
+  {forward}`DirichletCharacter.odd_legendreTwist_iff`: twisting by a prime congruent to $`3` modulo
+  $`4` reverses parity.
+* {forward}`DirichletCharacter.legendreTwist_ne_one`: for an odd prime $`d` not dividing $`N`, the
+  Legendre twist is not principal.
+* {forward}`DirichletCharacter.legendreTwist_eq_changeLevel_mul_jacobiChar`: comparison with the
   common-level Jacobi twist, without coprimality.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC): `New.quadTwist` in `src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean`, and
-`New.quadTwist_apply` and `New.quadTwist_ne_one` in `src/Lib/Analytic/EntireLFunction.lean`.
+PBC): the source's quadratic twist definition New.quadTwist in
+src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean, and the source's evaluation lemma for the
+quadratic twist and the source's lemma that the quadratic twist is not principal in
+src/Lib/Analytic/EntireLFunction.lean.
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace DirichletCharacter
 
 variable {N : ℕ} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.Prime]
 
-/-- The *Legendre twist* of a character `χ` modulo `N` by a prime `d`: the character
-`n ↦ χ(n) (n / d)` modulo `N * d`. -/
+/-- The _Legendre twist_ of a character {lean}`χ` modulo {lean}`N` by a prime {lean}`d`: the
+character $`n \mapsto \chi(n) (n / d)` modulo $`N \cdot d`. -/
 noncomputable def legendreTwist : DirichletCharacter ℂ (N * d) :=
   χ.changeLevel (dvd_mul_right N d) *
     changeLevel (dvd_mul_left d N) ((quadraticChar (ZMod d)).ringHomComp (Int.castRingHom ℂ))
@@ -71,7 +77,7 @@ theorem legendreTwist_changeLevel {M : ℕ} (h : M ∣ N) (ψ : DirichletCharact
       changeLevel (Nat.mul_dvd_mul_right h p) (ψ.legendreTwist p) := by
   simp only [legendreTwist_def, map_mul, ← changeLevel_trans]
 
-/-- The Legendre twist takes the value `χ(n) (n / d)` at an integer `n`. -/
+/-- The Legendre twist takes the value $`\chi(n) (n / d)` at an integer {lean}`n`. -/
 @[simp]
 theorem legendreTwist_apply (n : ℤ) : χ.legendreTwist d n = χ n * legendreSym d n := by
   have h_sym : (quadraticChar (ZMod d)).ringHomComp (Int.castRingHom ℂ) n = legendreSym d n := by
@@ -85,39 +91,39 @@ theorem legendreTwist_apply (n : ℤ) : χ.legendreTwist d n = χ n * legendreSy
       apply_eq_zero_iff]
     rwa [Nat.cast_mul, IsCoprime.mul_right_iff, not_and_or] at h_cop
 
-/-- The Legendre twist takes the value `χ(n) (n / d)` at a natural number `n`. -/
+/-- The Legendre twist takes the value $`\chi(n) (n / d)` at a natural number {lean}`n`. -/
 @[simp]
 theorem legendreTwist_apply_natCast (n : ℕ) : χ.legendreTwist d n = χ n * legendreSym d n := by
   simpa using χ.legendreTwist_apply d n
 
-/-- On positive indices, a Legendre twist by a prime `d ≡ 7 mod 8` has coefficients
-`χ(n) J(-d | n°)`, where `n°` is the odd part of `n`. -/
+/-- On positive indices, a Legendre twist by a prime $`d \equiv 7 \pmod{8}` has coefficients
+$`\chi(n) J(-d \mid n^\circ)`, where $`n^\circ` is the odd part of {lean}`n`. -/
 theorem legendreTwist_apply_natCast_eq_mul_jacobiSym {n : ℕ} (hd : d % 8 = 7) (hn : n ≠ 0) :
     χ.legendreTwist d n = χ n * jacobiSym (-(d : ℤ)) (ordCompl[2] n) := by
   rw [legendreTwist_apply_natCast, jacobiSym.legendreSym.to_jacobiSym,
     TauCeti.jacobiSym_eq_jacobiSym_neg_ordCompl_two hd hn]
 
-/-- A Legendre twist by a prime congruent to `3` modulo `4` negates the value at `-1`. -/
+/-- A Legendre twist by a prime congruent to $`3` modulo $`4` negates the value at $`-1`. -/
 theorem legendreTwist_apply_neg_one (hd : d % 4 = 3) : χ.legendreTwist d (-1) = -χ (-1) := by
   have hsym := (legendreSym.at_neg_one (p := d) (by omega)).trans
     (ZMod.χ₄_nat_three_mod_four hd)
   simpa only [Int.cast_neg, Int.cast_one, hsym, mul_neg, mul_one] using
     χ.legendreTwist_apply d (-1)
 
-/-- Twisting by a prime congruent to `3` modulo `4` gives an even character exactly when the
+/-- Twisting by a prime congruent to $`3` modulo $`4` gives an even character exactly when the
 original character is odd. -/
 @[simp]
 theorem even_legendreTwist_iff (hd : d % 4 = 3) : (χ.legendreTwist d).Even ↔ χ.Odd := by
   simp [Even, Odd, legendreTwist_apply_neg_one χ d hd, neg_eq_iff_eq_neg]
 
-/-- Twisting by a prime congruent to `3` modulo `4` gives an odd character exactly when the
+/-- Twisting by a prime congruent to $`3` modulo $`4` gives an odd character exactly when the
 original character is even. -/
 @[simp]
 theorem odd_legendreTwist_iff (hd : d % 4 = 3) : (χ.legendreTwist d).Odd ↔ χ.Even := by
   simp [Even, Odd, legendreTwist_apply_neg_one χ d hd]
 
-/-- For an odd prime `d` not dividing `N`, the Legendre twist of any character modulo `N` by `d`
-is not principal. -/
+/-- For an odd prime {lean}`d` not dividing {lean}`N`, the Legendre twist of any character modulo
+{lean}`N` by {lean}`d` is not principal. -/
 theorem legendreTwist_ne_one (hd : d ≠ 2) (hN : N.Coprime d) : χ.legendreTwist d ≠ 1 := by
   -- At an integer that is `1` modulo `N` and a non-residue modulo `d`, the twist is `-1`.
   intro h_one
@@ -133,7 +139,7 @@ theorem legendreTwist_ne_one (hd : d ≠ 2) (hN : N.Coprime d) : χ.legendreTwis
   norm_num [h_val] at h_sq
 
 /-- A Legendre twist at the product level is the common-level Jacobi twist lifted along
-`lcm N d ∣ N * d`. This works even when the two moduli are not coprime. -/
+{lean}`lcm N d ∣ N * d`. This works even when the two moduli are not coprime. -/
 theorem legendreTwist_eq_changeLevel_mul_jacobiChar :
     χ.legendreTwist d = (χ.mul (TauCeti.jacobiChar ℂ d)).changeLevel (Nat.lcm_dvd_mul N d) := by
   rw [changeLevel_mul_eq_mul_changeLevel χ (TauCeti.jacobiChar ℂ d)

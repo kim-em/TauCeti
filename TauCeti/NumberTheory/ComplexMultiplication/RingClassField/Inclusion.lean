@@ -12,15 +12,17 @@ public import TauCeti.NumberTheory.ComplexMultiplication.IdealClass.Picard
 public import TauCeti.NumberTheory.ModularForms.LevelOne.ModularPolynomial.Kronecker
 public import TauCeti.NumberTheory.NumberField.GeneratedField.Splitting
 
+set_option doc.verso true
+
 /-!
 # Ideal class invariants in the embedded ring class field
 
-Let `O` be an order in an imaginary quadratic field `K`. For every nonzero fractional ideal
-`I` of `O`, the field `K(j(I))` lies in the image of the ring class field under each
-`K`-algebra embedding into `ℂ`. For an invertible ideal, the same inclusion is stated directly
-for its class in `Pic O`, so it applies without choosing an ideal representative. This gives
-one inclusion in the identification of the ring class field of `O` with the field generated
-over `K` by the singular modulus of a proper invertible ideal.
+Let $`O` be an order in an imaginary quadratic field $`K`. For every nonzero fractional ideal $`I`
+of $`O`, the field $`K(j(I))` lies in the image of the ring class field under each $`K`-algebra
+embedding into $`\mathbb{C}`. For an invertible ideal, the same inclusion is stated directly for its
+class in $`\operatorname{Pic} O`, so it applies without choosing an ideal representative. This gives
+one inclusion in the identification of the ring class field of $`O` with the field generated over
+$`K` by the singular modulus of a proper invertible ideal.
 
 ## Provenance
 
@@ -39,9 +41,9 @@ namespace TauCeti.ClassFieldTheory
 variable {K : IntermediateField ℚ ℂ} [NumberField K] [IsTotallyComplex K]
 variable (O : NumberFieldOrder K) (hK : finrank ℚ K = 2)
 
-/-- For every nonzero fractional ideal `I` of `O`, the field `K(j(I))` lies in the image of
-the ring class field under every `K`-algebra embedding into `ℂ`. This is the first inclusion of
-Cox, Theorem 11.1(ii). -/
+/-- For every nonzero fractional ideal {lean}`I` of {lean}`O`, the field $`K(j(I))` lies in the
+image of the ring class field under every {lean}`K`-algebra embedding into $`\mathbb{C}`. This is
+the first inclusion of Cox, Theorem 11.1(ii). -/
 theorem adjoin_jInvariant_le_ringClassField_fieldRange (I : O.nonzeroFractionalIdeals)
     (e : ringClassField O →ₐ[K] ℂ) :
     K⟮O.jInvariant hK (IsTotallyComplex.complexEmbedding_not_isReal K.val.toRingHom) I⟯ ≤

@@ -12,55 +12,63 @@ public import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 
 import Mathlib.NumberTheory.Ostrowski
 import TauCeti.NumberTheory.NumberField.PlacesOver.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The approximation product of a system of linear forms
 
-Let `K` be a number field, `F` a field extension of `K`, and `x : ι → K` a point. Fix finite sets
-`Sinf` of infinite places and `Sfin` of finite places of `K`, at each such place `v` an absolute
-value `w v` of `F` and a family of linear forms `L v i` on `F^ι`. The quantity measuring how well
-`x` approximates the zeros of the forms is the product, over the places in `Sinf` and `Sfin`, of
+Let $`K` be a number field, $`F` a field extension of $`K`, and $`x : \iota \to K` a point. Fix
+finite sets $`\mathrm{Sinf}` of infinite places and $`\mathrm{Sfin}` of finite places of $`K`, at
+each such place $`v` an absolute value $`w(v)` of $`F` and a family of linear forms $`L(v, i)` on
+$`F^{\iota}`. The quantity measuring how well $`x` approximates the zeros of the forms is the
+product, over the places in $`\mathrm{Sinf}` and $`\mathrm{Sfin}`, of
 
-`∏ i, w v (L v i x) / ⨆ j, v (x j)`,
+$`\prod_i w(v)(L(v, i)(x)) / \sup_j v(x(j))`,
 
-raised to the power `mult v` at an infinite place. This is `NumberField.approxProd`. Points lie in
-`K` and the forms have coefficients in `F`. The forms and the absolute values are indexed by the
-underlying absolute value of a place, so that one family serves both sets of places. The
-definition makes sense for any field `F` and any absolute values `w v`; the Diophantine
-interpretation below needs more.
+raised to the power $`\operatorname{mult}(v)` at an infinite place. This is
+{forward}`NumberField.approxProd`. Points lie in $`K` and the forms have coefficients in $`F`. The
+forms and the absolute values are indexed by the underlying absolute value of a place, so that one
+family serves both sets of places. The definition makes sense for any field $`F` and any absolute
+values $`w(v)`; the Diophantine interpretation below needs more.
 
-The normalization is Mathlib's relative one, as in `Height.mulHeight`: the local factor at an
-infinite place carries the exponent `mult v`. Suppose that `F` is algebraic over `K` (for instance
-an algebraic closure of `K`), that each `w v` lies over `v`, and that the forms at each place are
-linearly independent, and let `2 ≤ card ι` and `ε > 0`. Then the Subspace Theorem says that the
-nonzero `x` with `approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-card ι - ε)` lie in finitely many
-proper subspaces of `K^ι`: this is the number-field form of Schlickewei and Evertse, and with
-`K = ℚ` Schmidt's form with algebraic coefficients. This file develops the quantity itself, not
-the theorem, and assumes `w v` lies over `v` only where a result needs it.
+The normalization is Mathlib's relative one, as in
+{name (scope := "Mathlib.NumberTheory.Height.Basic")}`Height.mulHeight`: the local factor at an
+infinite place carries the exponent $`\operatorname{mult}(v)`. Suppose that $`F` is algebraic over
+$`K` (for instance an algebraic closure of $`K`), that each $`w(v)` lies over $`v`, and that the
+forms at each place are linearly independent, and let $`2 \le \operatorname{card} \iota` and
+$`\varepsilon > 0`. Then the Subspace Theorem says that the nonzero $`x` with
+$`\operatorname{approxProd}(\mathrm{Sinf}, \mathrm{Sfin}, w, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card} \iota - \varepsilon}`
+lie in finitely many proper subspaces of $`K^{\iota}`: this is the number-field form of Schlickewei
+and Evertse, and with $`K = \mathbb{Q}` Schmidt's form with algebraic coefficients. This file
+develops the quantity itself, not the theorem, and assumes $`w(v)` lies over $`v` only where a
+result needs it.
 
 ## Main results
 
-* `NumberField.approxProd_smul`: the approximation product is a function on projective space,
-  `approxProd … (c • x) = approxProd … x` for `c ≠ 0`, because each `w v` lies over `v`. The
-  example at the end of the file shows that the hypothesis cannot be dropped.
-* `NumberField.apply_div_iSup_smul` and `NumberField.prod_div_iSup_nonneg`: one factor of a local
-  factor is invariant under nonzero scaling when `w` lies over `v`, and a local factor is
-  nonnegative.
-* `NumberField.approxProd_congr`: it depends on the absolute values and forms only at the places
-  of `Sinf` and `Sfin`.
-* `TauCeti.NumberField.exists_extend_absoluteValue_linearMap_proj`: complete a system of forms
-  by coordinate forms at the remaining places, with absolute values lying over those places.
-* `NumberField.approxProd_union`: it is multiplicative in disjoint sets of places, and
-  `NumberField.approxProd_empty`: it is `1` over no places.
-* `NumberField.prod_proj_div_iSup_le_one`: the local factor of the coordinate forms is at most
-  `1`; hence `NumberField.approxProd_le_one` when every place carries the coordinate forms, and
-  `NumberField.approxProd_le_approxProd_of_subset`: enlarging the sets of places by places
-  carrying the coordinate forms can only decrease the approximation product.
+* {forward}`NumberField.approxProd_smul`: the approximation product is a function on projective
+  space, $`\operatorname{approxProd}(\ldots, c \cdot x) = \operatorname{approxProd}(\ldots, x)` for
+  $`c \ne 0`, because each $`w(v)` lies over $`v`. The example at the end of the file shows that the
+  hypothesis cannot be dropped.
+* {forward}`NumberField.apply_div_iSup_smul` and {forward}`NumberField.prod_div_iSup_nonneg`: one
+  factor of a local factor is invariant under nonzero scaling when $`w` lies over $`v`, and a local
+  factor is nonnegative.
+* {forward}`NumberField.approxProd_congr`: it depends on the absolute values and forms only at the
+  places of $`\mathrm{Sinf}` and $`\mathrm{Sfin}`.
+* {forward}`TauCeti.NumberField.exists_extend_absoluteValue_linearMap_proj`: complete a system of
+  forms by coordinate forms at the remaining places, with absolute values lying over those places.
+* {forward}`NumberField.approxProd_union`: it is multiplicative in disjoint sets of places, and
+  {forward}`NumberField.approxProd_empty`: it is $`1` over no places.
+* {forward}`NumberField.prod_proj_div_iSup_le_one`: the local factor of the coordinate forms is at
+  most $`1`; hence {forward}`NumberField.approxProd_le_one` when every place carries the coordinate
+  forms, and {forward}`NumberField.approxProd_le_approxProd_of_subset`: enlarging the sets of places
+  by places carrying the coordinate forms can only decrease the approximation product.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Theorem 7.2.2 and §7.2.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Theorem 7.2.2 and §7.2.
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002).
 -/
 
@@ -72,9 +80,9 @@ namespace TauCeti.NumberField
 
 open _root_.NumberField
 
-/-- Extend a system of absolute values and linear forms from the places of `Sinf` and `Sfin`.
-At the remaining infinite and finite places, the forms are coordinate projections and the
-chosen absolute values lie over those places. -/
+/-- Extend a system of absolute values and linear forms from the places of {lean}`Sinf` and
+{lean}`Sfin`. At the remaining infinite and finite places, the forms are coordinate projections and
+the chosen absolute values lie over those places. -/
 theorem exists_extend_absoluteValue_linearMap_proj
     {K F ι : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
@@ -122,8 +130,8 @@ namespace NumberField
 
 variable {K F ι : Type*} [Field K] [Field F] [Algebra K F]
 
-/-- One factor of a local factor of `approxProd` is unchanged under scaling the point by a nonzero
-scalar, when `w` lies over `v`. -/
+/-- One factor of a local factor of {forward}`approxProd` is unchanged under scaling the point by a
+nonzero scalar, when {lean}`w` lies over {lean}`v`. -/
 theorem apply_div_iSup_smul {v : AbsoluteValue K ℝ} {w : AbsoluteValue F ℝ}
     [w.LiesOver v] (l : Dual F (ι → F)) {c : K} (hc : c ≠ 0) (x : ι → K) :
     w (l fun j ↦ algebraMap K F ((c • x) j)) / ⨆ j, v ((c • x) j) =
@@ -138,15 +146,15 @@ theorem apply_div_iSup_smul {v : AbsoluteValue K ℝ} {w : AbsoluteValue F ℝ}
 
 variable [Fintype ι]
 
-/-- A local factor of `approxProd` is nonnegative. -/
+/-- A local factor of {forward}`approxProd` is nonnegative. -/
 theorem prod_div_iSup_nonneg (v : AbsoluteValue K ℝ) (w : AbsoluteValue F ℝ)
     (l : ι → Dual F (ι → F)) (x : ι → K) :
     0 ≤ ∏ i, w (l i fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j) :=
   Finset.prod_nonneg fun _ _ ↦
     div_nonneg (apply_nonneg _ _) (Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)
 
-/-- The local factor of the coordinate forms at an absolute value `w` lying over `v` is at most
-`1`: each coordinate is bounded by the local sup norm. -/
+/-- The local factor of the coordinate forms at an absolute value {lean}`w` lying over {lean}`v` is
+at most $`1`: each coordinate is bounded by the local sup norm. -/
 theorem prod_proj_div_iSup_le_one {v : AbsoluteValue K ℝ} {w : AbsoluteValue F ℝ}
     [w.LiesOver v] (x : ι → K) :
     ∏ i, w (LinearMap.proj (R := F) i fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j) ≤ 1 := by
@@ -158,13 +166,15 @@ theorem prod_proj_div_iSup_le_one {v : AbsoluteValue K ℝ} {w : AbsoluteValue F
 
 variable [NumberField K]
 
-/-- The approximation product of a point `x : ι → K` with respect to linear forms `L v i` with
-coefficients in `F` at the places of `K` in `Sinf` and `Sfin`, each measured by an absolute value
-`w v` of `F`: the product over `v ∈ Sinf` of `(∏ i, w v (L v i x) / ⨆ j, v (x j)) ^ mult v`, times
-the product over `v ∈ Sfin` of `∏ i, w v (L v i x) / ⨆ j, v (x j)`, where `x` is mapped into `F`.
+/-- The approximation product of a point $`x : \iota \to K` with respect to linear forms $`L(v, i)`
+with coefficients in {lean}`F` at the places of {lean}`K` in {lean}`Sinf` and {lean}`Sfin`, each
+measured by an absolute value $`w(v)` of {lean}`F`: the product over $`v \in \mathrm{Sinf}` of
+$`\left(\prod_i w(v)(L(v, i)(x)) / \sup_j v(x(j))\right)^{\operatorname{mult}(v)}`, times the
+product over $`v \in \mathrm{Sfin}` of $`\prod_i w(v)(L(v, i)(x)) / \sup_j v(x(j))`, where {lean}`x`
+is mapped into {lean}`F`.
 
-The data `w` and `L` are indexed by the underlying absolute value of a place, and their values off
-`Sinf ∪ Sfin` play no role. -/
+The data {lean}`w` and {lean}`L` are indexed by the underlying absolute value of a place, and their
+values off $`\mathrm{Sinf} \cup \mathrm{Sfin}` play no role. -/
 noncomputable def approxProd (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ) (L : AbsoluteValue K ℝ → ι → Dual F (ι → F))
     (x : ι → K) : ℝ :=
@@ -183,8 +193,8 @@ theorem approxProd_def (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FiniteP
 variable {Sinf Sinf' : Finset (InfinitePlace K)} {Sfin Sfin' : Finset (FinitePlace K)}
   {w : AbsoluteValue K ℝ → AbsoluteValue F ℝ} {L : AbsoluteValue K ℝ → ι → Dual F (ι → F)}
 
-/-- The approximation product is invariant under scaling the point by a nonzero element of `K`,
-provided that each absolute value `w v` lies over `v`. -/
+/-- The approximation product is invariant under scaling the point by a nonzero element of
+{lean}`K`, provided that each absolute value $`w(v)` lies over $`v`. -/
 theorem approxProd_smul (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val)
     (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val) {c : K} (hc : c ≠ 0) (x : ι → K) :
     approxProd Sinf Sfin w L (c • x) = approxProd Sinf Sfin w L x := by
@@ -198,7 +208,7 @@ theorem approxProd_smul (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val)
     simp only [apply_div_iSup_smul _ hc]
 
 /-- The approximation product depends on the absolute values and forms only at the places
-of `Sinf` and `Sfin`. -/
+of {lean}`Sinf` and {lean}`Sfin`. -/
 theorem approxProd_congr {w' : AbsoluteValue K ℝ → AbsoluteValue F ℝ}
     {L' : AbsoluteValue K ℝ → ι → Dual F (ι → F)}
     (hInf : ∀ v ∈ Sinf, w v.val = w' v.val ∧ L v.val = L' v.val)
@@ -215,7 +225,7 @@ theorem approxProd_nonneg (x : ι → K) : 0 ≤ approxProd Sinf Sfin w L x := b
   exact mul_nonneg (Finset.prod_nonneg fun v _ ↦ pow_nonneg (prod_div_iSup_nonneg _ _ _ x) _)
     (Finset.prod_nonneg fun v _ ↦ prod_div_iSup_nonneg _ _ _ x)
 
-/-- The approximation product over no places is `1`. -/
+/-- The approximation product over no places is $`1`. -/
 @[simp]
 theorem approxProd_empty (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
     (L : AbsoluteValue K ℝ → ι → Dual F (ι → F)) (x : ι → K) :
@@ -230,7 +240,7 @@ theorem approxProd_union [DecidableEq (InfinitePlace K)] [DecidableEq (FinitePla
   simp only [approxProd_def, Finset.prod_union hinf, Finset.prod_union hfin]
   ring
 
-/-- The approximation product is at most `1` when every place carries the coordinate forms,
+/-- The approximation product is at most $`1` when every place carries the coordinate forms,
 measured by an absolute value lying over it. -/
 theorem approxProd_le_one (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val)
     (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val) (hLInf : ∀ v ∈ Sinf, ∀ i,

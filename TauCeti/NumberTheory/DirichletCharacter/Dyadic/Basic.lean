@@ -7,6 +7,9 @@ module
 
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import Mathlib.Data.Nat.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The missing dyadic conductor exponent
@@ -16,9 +19,9 @@ Consequently a primitive character's level cannot have 2-adic valuation one. Thi
 first restriction on the dyadic part of a quadratic conductor, but does not require the
 character to be quadratic or its values to lie in a ring.
 
-The factorization statement is `DirichletCharacter.factorsThrough_of_odd_half`;
-`DirichletCharacter.IsPrimitive.factorization_two_ne_one` gives the valuation restriction.
-Here valuation means `Nat.factorization`, whose value at the zero level is zero.
+The factorization statement is {forward}`DirichletCharacter.factorsThrough_of_odd_half`;
+{forward}`DirichletCharacter.IsPrimitive.factorization_two_ne_one` gives the valuation restriction.
+Here valuation means {name}`Nat.factorization`, whose value at the zero level is zero.
 
 ## References
 
@@ -64,7 +67,7 @@ theorem not_isPrimitive_two_mul {m : ℕ} (χ : DirichletCharacter R (2 * m))
   omega
 
 /-- The 2-adic valuation of the level of a primitive Dirichlet character is not one.
-This also holds at level zero, with `Nat.factorization`'s zero convention. -/
+This also holds at level zero, with {name}`Nat.factorization`'s zero convention. -/
 theorem IsPrimitive.factorization_two_ne_one {N : ℕ} {χ : DirichletCharacter R N}
     (hχ : χ.IsPrimitive) : N.factorization 2 ≠ 1 := by
   intro h

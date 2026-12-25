@@ -10,48 +10,54 @@ import Mathlib.Algebra.CubicDiscriminant
 import Mathlib.Algebra.Group.Int.Even
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integer cubics whose fourth-power cubic is `X³ - γ X - 16`
+# Integer cubics whose fourth-power cubic is $`X^3 - \gamma X - 16`
 
-In Heegner's and Stark's proof of the class number one theorem, a real algebraic integer `x`
+In Heegner's and Stark's proof of the class number one theorem, a real algebraic integer $`x`
 generates a cubic extension of an imaginary quadratic field of class number one, its minimal
-polynomial `X³ + a X² + b X + c` has integer coefficients, and the minimal polynomial of `x⁴` is
-`X³ - γ₂ X - 16`, where `γ₂` is the value of the cube root of the `j`-function at the CM point.
-This file determines all such integer cubics, and the corresponding values of `γ`, in terms of
-the integer points of the quartic
+polynomial $`X^3 + a X^2 + b X + c` has integer coefficients, and the minimal polynomial of $`x^4`
+is $`X^3 - \gamma_2 X - 16`, where $`\gamma_2` is the value of the cube root of the $`j`-function at
+the CM point. This file determines all such integer cubics, and the corresponding values of
+$`\gamma`, in terms of the integer points of the quartic
 
-  `y² = 2u(u³ + 1)`.
+  $`y^2 = 2u(u^3 + 1)`.
 
-Write the Tschirnhaus transform by `X⁴` of `X³ + a X² + b X + c` (the monic cubic whose roots are
-the fourth powers of its roots) as `X³ + a' X² + b' X - c⁴`; root squaring twice gives `a'` and
-`b'` explicitly. It equals `X³ - γ X - 16` exactly when `c⁴ = 16`, `a' = 0` and `γ = -b'`. The
-first condition is `c = ±2`, and by Newton's identities the second is
-`2(a² - b)² = a⁴ - 4ac`. It forces `a` to be even. Writing `a = -c u` and `a² - b = 2y` turns it
-into `y² = 2u(u³ + 1)`, and then `γ = heegnerGamma u y`.
+Write the Tschirnhaus transform by $`X^4` of $`X^3 + a X^2 + b X + c` (the monic cubic whose roots
+are the fourth powers of its roots) as $`X^3 + a' X^2 + b' X - c^4`; root squaring twice gives $`a'`
+and $`b'` explicitly. It equals $`X^3 - \gamma X - 16` exactly when $`c^4 = 16`, $`a' = 0` and
+$`\gamma = -b'`. The first condition is $`c = \pm2`, and by Newton's identities the second is
+$`2(a^2 - b)^2 = a^4 - 4ac`. It forces $`a` to be even. Writing $`a = -c u` and $`a^2 - b = 2y`
+turns it into $`y^2 = 2u(u^3 + 1)`, and then {forward_lean (ns := TauCeti)}`γ = heegnerGamma u y`.
 
-The six integer points `(u, y) = (-1, 0), (0, 0), (1, ±2), (2, ±6)` of the quartic give the six
-values `γ = -96, 0, -32, -5280, -960, -640320`, which are the values of `γ₂` at the CM points of
-discriminants `-19, -3, -11, -67, -43, -163`.
+The six integer points $`(u, y) = (-1, 0), (0, 0), (1, \pm2), (2, \pm6)` of the quartic give the six
+values $`\gamma = -96, 0, -32, -5280, -960, -640320`, which are the values of $`\gamma_2` at the CM
+points of discriminants $`-19, -3, -11, -67, -43, -163`.
 
 ## Main definitions
 
-* `TauCeti.heegnerGamma u y`: the coefficient `γ` attached to the point `(u, y)` of the quartic.
+* {forward_lean}`TauCeti.heegnerGamma u y`: the coefficient $`\gamma` attached to the point
+  $`(u, y)` of the quartic.
 
 ## Main results
 
-* `TauCeti.tschirnhausPolynomial_X_pow_four_eq_iff`: over a commutative ring of characteristic
-  zero, the fourth-power cubic of `X³ + a X² + b X + c` with `a, b, c ∈ ℤ` is `X³ - γ X - 16`
-  exactly when `c = ±2` and `a = -c u`, `b = 4u² - 2y` and `γ = heegnerGamma u y` for an integer
-  point `(u, y)` of `y² = 2u(u³ + 1)`.
-* `TauCeti.heegnerGamma_mem`: the values of `heegnerGamma` at the six known integer points.
+* {forward}`TauCeti.tschirnhausPolynomial_X_pow_four_eq_iff`: over a commutative ring of
+  characteristic zero, the fourth-power cubic of $`X^3 + a X^2 + b X + c` with
+  $`a, b, c \in \mathbb{Z}` is $`X^3 - \gamma X - 16` exactly when $`c = \pm2` and $`a = -c u`,
+  $`b = 4u^2 - 2y` and {forward_lean (ns := TauCeti)}`γ = heegnerGamma u y` for an integer point
+  $`(u, y)` of $`y^2 = 2u(u^3 + 1)`.
+* {forward}`TauCeti.heegnerGamma_mem`: the values of
+  {forward (full := TauCeti.heegnerGamma)}`heegnerGamma` at the six known integer points.
 
 ## References
 
 The reduction follows Heegner's class number one argument as completed by Stark:
 
-* H. M. Stark, *On the “gap” in a theorem of Heegner*, J. Number Theory 1 (1969), 16–27.
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §5.
+* H. M. Stark, _On the “gap” in a theorem of Heegner_, J. Number Theory 1 (1969), 16–27.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §5.
 -/
 
 public section
@@ -60,19 +66,19 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The coefficient `γ` of `X³ - γ X - 16` attached to an integer point `(u, y)` of the quartic
-`y² = 2u(u³ + 1)`: it is `-16(((2u² - y)² + 2u)² + 2(u² - y))`. -/
+/-- The coefficient $`\gamma` of $`X^3 - \gamma X - 16` attached to an integer point $`(u, y)` of
+the quartic $`y^2 = 2u(u^3 + 1)`: it is $`-16(((2u^2 - y)^2 + 2u)^2 + 2(u^2 - y))`. -/
 def heegnerGamma (u y : ℤ) : ℤ :=
   -16 * (((2 * u ^ 2 - y) ^ 2 + 2 * u) ^ 2 + 2 * (u ^ 2 - y))
 
-/-- The defining formula of `heegnerGamma`. -/
+/-- The defining formula of {name}`heegnerGamma`. -/
 theorem heegnerGamma_def (u y : ℤ) :
     heegnerGamma u y = -16 * (((2 * u ^ 2 - y) ^ 2 + 2 * u) ^ 2 + 2 * (u ^ 2 - y)) :=
   (rfl)
 
-/-- The integer conditions `c⁴ = 16` and `2(b² - 2ac) - (2b - a²)² = 0`, which say that the
-fourth-power cubic of `X³ + a X² + b X + c` has the shape `X³ - γ X - 16`, are parametrized by the
-integer points of `y² = 2u(u³ + 1)`. -/
+/-- The integer conditions $`c^4 = 16` and $`2(b^2 - 2ac) - (2b - a^2)^2 = 0`, which say that the
+fourth-power cubic of $`X^3 + a X^2 + b X + c` has the shape $`X^3 - \gamma X - 16`, are
+parametrized by the integer points of $`y^2 = 2u(u^3 + 1)`. -/
 private theorem exists_heegner_of_coeffs {a b c : ℤ} (hc : c ^ 4 = 16)
     (h : 2 * (b ^ 2 - 2 * a * c) - (2 * b - a ^ 2) ^ 2 = 0) :
     (c = 2 ∨ c = -2) ∧
@@ -101,10 +107,11 @@ private theorem exists_heegner_of_coeffs {a b c : ℤ} (hc : c ^ 4 = 16)
   · exact ⟨-k, m, by linarith, by ring, by ring⟩
   · exact ⟨k, m, by linarith, by ring, by ring⟩
 
-/-- **The fourth-power cubic `X³ - γ X - 16`.** Let `R` be a commutative ring of characteristic
-zero and `a, b, c` integers. The Tschirnhaus transform of `X³ + a X² + b X + c` by `X⁴` is
-`X³ - γ X - 16` exactly when `c = ±2` and there is an integer point `(u, y)` of the quartic
-`y² = 2u(u³ + 1)` with `a = -c u`, `b = 4u² - 2y` and `γ = heegnerGamma u y`. -/
+/-- *The fourth-power cubic $`X^3 - \gamma X - 16`.* Let {lean}`R` be a commutative ring of
+characteristic zero and $`a, b, c` integers. The Tschirnhaus transform of $`X^3 + a X^2 + b X + c`
+by $`X^4` is $`X^3 - \gamma X - 16` exactly when $`c = \pm2` and there is an integer point $`(u, y)`
+of the quartic $`y^2 = 2u(u^3 + 1)` with $`a = -c u`, $`b = 4u^2 - 2y` and
+{forward_lean}`γ = heegnerGamma u y`. -/
 theorem tschirnhausPolynomial_X_pow_four_eq_iff {R : Type*} [CommRing R] [CharZero R]
     {a b c : ℤ} {γ : R} :
     tschirnhausPolynomial (X ^ 3 + C (a : R) * X ^ 2 + C (b : R) * X + C (c : R)) (X ^ 4) =
@@ -132,8 +139,8 @@ theorem tschirnhausPolynomial_X_pow_four_eq_iff {R : Type*} [CommRing R] [CharZe
     rcases hc with rfl | rfl <;> refine ⟨?_, ?_, ?_⟩ <;> push_cast [heegnerGamma_def] <;>
       first | ring1 | linear_combination (-8 : R) * hy'
 
-/-- The values of `heegnerGamma` at the six integer points `(-1, 0)`, `(0, 0)`, `(1, ±2)`,
-`(2, ±6)` of `y² = 2u(u³ + 1)` are `-96, 0, -32, -5280, -960, -640320`. -/
+/-- The values of {name}`heegnerGamma` at the six integer points $`(-1, 0)`, $`(0, 0)`,
+$`(1, \pm2)`, $`(2, \pm6)` of $`y^2 = 2u(u^3 + 1)` are $`-96, 0, -32, -5280, -960, -640320`. -/
 theorem heegnerGamma_mem {u y : ℤ}
     (h : (u, y) ∈ ({(-1, 0), (0, 0), (1, 2), (1, -2), (2, 6), (2, -6)} : Finset (ℤ × ℤ))) :
     heegnerGamma u y ∈ ({0, -32, -96, -960, -5280, -640320} : Finset ℤ) := by

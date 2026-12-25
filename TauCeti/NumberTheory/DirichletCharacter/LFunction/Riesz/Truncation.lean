@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.FiniteDifference
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Truncation of a Dirichlet logarithmic derivative at one
 
 An estimate for the increment of the first Riesz sum, corrected by the linear main term,
-controls the error in truncating `−L′/L` at one. The discrete error involves only the newly
+controls the error in truncating $`-L'/L` at one. The discrete error involves only the newly
 included integers. This permits taking a short forward difference while retaining a power saving
 from a zero-free-box estimate. The input estimate has the normalization used in Levent Alpöge's
 [formalization of GRH](https://github.com/leanprover-community/riemann-hypothesis).
@@ -68,10 +70,11 @@ theorem norm_logDeriv_one_add_sum_le_of_riesz_increment {N : ℕ} [NeZero N]
       (le_div_iff₀ hh).mpr (by simpa only [mul_comm _ h] using hnorm)
     _ = _ := by rw [add_div, mul_div_cancel_left₀ _ hh.ne']
 
-/-- With `z = x^(1/δ₀)` and relative width `η = x⁻²`, the smoothed zero-free-box increment
-bound gives a sharp truncation error of at most `(2K + 2) x^(-1 + δ/δ₀) (log Q)²`. This
-separates the finite-difference argument from the contour estimate supplying the increment;
-it is `Chebyshev.norm_add_sum_div_le_at_rpow` for `c(n) = χ(n) Λ(n)`. -/
+/-- With $`z = x^{1/\delta_0}` and relative width $`\eta = x^{-2}`, the smoothed zero-free-box
+increment bound gives a sharp truncation error of at most
+$`(2K + 2) x^{-1 + \delta/\delta_0} (\log Q)^2`. This separates the finite-difference argument from
+the contour estimate supplying the increment; it is {name}`Chebyshev.norm_add_sum_div_le_at_rpow`
+for $`c(n) = \chi(n) \Lambda(n)`. -/
 theorem norm_logDeriv_add_sum_vonMangoldt_div_le_at_rpow {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) {x Q δ₀ δ K : ℝ} (hx : 2 ≤ x) (hδ₀ : 0 < δ₀)
     (hδ₀' : δ₀ ≤ 1) (hδ : 0 ≤ δ) (hQ : x ^ (1 / δ₀ + 3) ≤ Q)

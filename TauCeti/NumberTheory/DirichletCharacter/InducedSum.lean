@@ -16,16 +16,18 @@ import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 
+set_option doc.verso true
+
 /-!
 # Interval sums of induced Dirichlet characters
 
-On raising the level from `c` to `q`, the only additional zeros come from primes dividing `q`
-but not `c`. Möbius inversion over their product expresses the induced interval sum as a
+On raising the level from $`c` to $`q`, the only additional zeros come from primes dividing $`q`
+but not $`c`. Möbius inversion over their product expresses the induced interval sum as a
 finite combination of interval sums at the inducing level. In particular, a bound for the
 maximal interval sum at the conductor transfers with a factor of two per additional prime.
 
 The argument is the reduction to primitive characters in Montgomery and Vaughan,
-*Multiplicative Number Theory I: Classical Theory* (2007), §9.4.
+_Multiplicative Number Theory I: Classical Theory_ (2007), §9.4.
 -/
 
 public section
@@ -35,8 +37,9 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.omega
 
 namespace DirichletCharacter
 
-/-- Raising the level from `c` to a nonzero multiple `q` sieves out exactly the primes of `q`
-not dividing `c`. The squarefree modulus of that sieve is `radical q / gcd (radical q) c`. -/
+/-- Raising the level from {lean}`c` to a nonzero multiple {lean}`q` sieves out exactly the primes
+of {lean}`q` not dividing {lean}`c`. The squarefree modulus of that sieve is
+{lean}`radical q / gcd (radical q) c`. -/
 theorem changeLevel_intCast_eq_ite_coprime {R : Type*} [CommMonoidWithZero R] {c q : ℕ}
     [NeZero q] (χ : DirichletCharacter R c) (hcq : c ∣ q) (n : ℤ) :
     changeLevel hcq χ (n : ZMod q) =
@@ -59,7 +62,7 @@ theorem changeLevel_intCast_eq_ite_coprime {R : Type*} [CommMonoidWithZero R] {c
   · rfl
 
 /-- The interval sum of an induced character is a sum of dilated interval sums of the inducing
-character, with coefficients `μ(d) χ(d)` over the divisors of the product of the extra primes.
+character, with coefficients $`\mu(d) \chi(d)` over the divisors of the product of the extra primes.
 The endpoints are divided using integer floor division, including for negative endpoints. -/
 theorem intervalSum_changeLevel_eq_sum_divisors {R : Type*} [CommRing R] {c q : ℕ} [NeZero q]
     (χ : DirichletCharacter R c) (hcq : c ∣ q) (M : ℤ) (H : ℕ) :
@@ -116,8 +119,8 @@ theorem maxIntervalSum_changeLevel_le {F : Type*} [NormedField F] {c q : ℕ} [N
       simp [r, Nat.div_ne_zero_iff_of_dvd (Nat.gcd_dvd_left _ _),
         Nat.gcd_ne_zero_left radical_ne_zero]
 
-/-- Reduction to the conductor: the maximal interval sum of a nonprincipal character is at
-most the inducing primitive character's maximal interval sum times `2^ω(r)`, where `r` is the
+/-- Reduction to the conductor: the maximal interval sum of a nonprincipal character is at most the
+inducing primitive character's maximal interval sum times $`2^{\omega}(r)`, where $`r` is the
 product of primes of the level not dividing the conductor. -/
 theorem maxIntervalSum_le_pow_mul_maxIntervalSum_primitiveCharacter
     {F : Type*} [NormedField F] {q : ℕ} [NeZero q] (χ : DirichletCharacter F q) (hχ : χ ≠ 1) :

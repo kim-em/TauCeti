@@ -13,24 +13,37 @@ import Mathlib.Topology.Algebra.Valued.NormedValued
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.ComplexEmbedding
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ideal
 import TauCeti.NumberTheory.NumberField.Quadratic.Prime.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split-prime elements of prime-power norm in imaginary quadratic orders
 
-For a prime `d ≡ 3 (mod 4)` and a prime `p` splitting in `K = ℚ(√-d)` (`legendreSym d p = 1`),
-constructs `α ∈ TauCeti.QuadraticOrder.complexOrder (-d)` with `α * conj α = p ^ h` (`h ≠ 0`)
-and `v (conj α) = 1` for a given valuation `v : Valuation ℂ Γ₀`
-(`TauCeti.ComplexMultiplication.exists_mul_conj_eq_pow_of_valuation`), plus the corollary
-`‖ι (conj α)‖ = 1` for a ring homomorphism `ι` from `ℂ` to an ultrametric normed field such as
-`ℂ_[p]` (`TauCeti.ComplexMultiplication.exists_mul_conj_eq_pow`).
+For a prime $`d \equiv 3 (\operatorname{mod}(4))` and a prime $`p` splitting in
+$`K = \mathbb{Q}(\sqrt{-}d)` ($`\operatorname{legendreSym}(d, p) = 1`), constructs $`\alpha` in
+{name}`TauCeti.QuadraticOrder.complexOrder` $`(-d)` with
+$`\alpha \cdot \operatorname{conj}(\alpha) = p^h` ($`h \ne 0`) and
+$`v(\operatorname{conj}(\alpha)) = 1` for a given valuation $`v`, a {name}`Valuation` on
+$`\mathbb{C}` with values in $`\Gamma_0`
+({forward}`TauCeti.ComplexMultiplication.exists_mul_conj_eq_pow_of_valuation`), plus the corollary
+$`\|\iota(\operatorname{conj}(\alpha))\| = 1` for a ring homomorphism $`\iota` from $`\mathbb{C}` to
+an ultrametric normed field such as $`\mathbb{C}_p`
+({forward}`TauCeti.ComplexMultiplication.exists_mul_conj_eq_pow`).
 
 ## Provenance
 
-Adapted and generalized from `New.QuadField.star_ne_of_chiK_eq_one` and
-`New.exists_mul_conj_eq_pow` in `grh/src/Lib/CM/FormalGroup/PrimeNotation.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized to any prime `d ≡ 3 (mod 4)` with `legendreSym d p = 1`, any valuation
-`Valuation ℂ Γ₀` and any ultrametric normed field in place of `ℂ_[p]`.
+Adapted and generalized from the source's lemma that conjugation moves an element when the quadratic
+character equals one and the source's version of
+{forward}`TauCeti.ComplexMultiplication.exists_mul_conj_eq_pow` in
+[grh/src/Lib/CM/FormalGroup/PrimeNotation.lean][PrimeNotation] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalized to any prime $`d \equiv 3 (\operatorname{mod}(4))` with
+$`\operatorname{legendreSym}(d, p) = 1`, any valuation on $`\mathbb{C}` with values in $`\Gamma_0`
+and any ultrametric normed field in place of $`\mathbb{C}_p`.
+
+[PrimeNotation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/PrimeNotation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -84,9 +97,10 @@ private theorem exists_pow_span_of_split {d p : ℕ} {D : ℤ} [Fact d.Prime] [F
   exact h𝔭_ne ((isMaximal_span_natCast_halfGen_sub_one_sub hsf hD4 hr).eq_of_le h𝔭.ne_top
     (h𝔭.le_of_pow_le hle')).symm
 
-/-- At a split prime `p` (`legendreSym d p = 1`) for a prime `d ≡ 3 (mod 4)` and any valuation
-`v : Valuation ℂ Γ₀`, there exist `h ≠ 0` and `α` in the embedded maximal order
-`complexOrder (-d)` such that `α * conj α = p ^ h` and `v (conj α) = 1`. -/
+/-- At a split prime {lean}`p` ({lean}`legendreSym d p = 1`) for a prime
+$`d \equiv 3 (\operatorname{mod}(4))` and any valuation {lean}`v : Valuation ℂ Γ₀`, there exist
+$`h \ne 0` and $`\alpha` in the embedded maximal order $`\operatorname{complexOrder}(-d)` such that
+$`\alpha \cdot \operatorname{conj}(\alpha) = p^h` and $`v(\operatorname{conj}(\alpha)) = 1`. -/
 theorem exists_mul_conj_eq_pow_of_valuation {d p : ℕ} [Fact d.Prime] [Fact p.Prime]
     (hd : d % 4 = 3) (hp : legendreSym d p = 1) {Γ₀ : Type*}
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation ℂ Γ₀) :
@@ -148,10 +162,12 @@ theorem exists_mul_conj_eq_pow_of_valuation {d p : ℕ} [Fact d.Prime] [Fact p.P
         _ ≤ 1 * v (φₐ (σ a)) := mul_le_mul_left hle _
         _ = v (φₐ (σ a)) := one_mul _
 
-/-- At a split prime `p` (`legendreSym d p = 1`) for a prime `d ≡ 3 (mod 4)` and any ring
-homomorphism `ι : ℂ →+* K` into an ultrametric normed field `K` (such as `ℂ_[p]`), there exist
-`h ≠ 0` and `α` in the embedded maximal order `complexOrder (-d)` such that `α * conj α = p ^ h`
-and `‖ι (conj α)‖ = 1`. -/
+/-- At a split prime {lean}`p` ({lean}`legendreSym d p = 1`) for a prime
+$`d \equiv 3 (\operatorname{mod}(4))` and any ring homomorphism {lean}`ι : ℂ →+* K` into an
+ultrametric normed field {lean}`K` (such as $`\mathbb{C}_p`), there exist $`h \ne 0` and $`\alpha`
+in the embedded maximal order $`\operatorname{complexOrder}(-d)` such that
+$`\alpha \cdot \operatorname{conj}(\alpha) = p^h` and $`\|\iota(\operatorname{conj}(\alpha))\| = 1`.
+-/
 theorem exists_mul_conj_eq_pow {d p : ℕ} [Fact d.Prime] [Fact p.Prime]
     (hd : d % 4 = 3) (hp : legendreSym d p = 1) {K : Type*} [NormedField K]
     [IsUltrametricDist K] (ι : ℂ →+* K) :

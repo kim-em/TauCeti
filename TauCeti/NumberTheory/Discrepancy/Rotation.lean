@@ -13,45 +13,51 @@ import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Ostrowsk
 import TauCeti.Algebra.Order.Floor.BigOperators
 import TauCeti.Algebra.Order.Floor.Abs
 import TauCeti.Algebra.Order.Floor.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrepancy of rotations
 
 A reduced rational rotation visits an equally spaced grid. If its lifted points move by
-amounts in `[a, b]`, the size-weighted star discrepancy of their fractional parts is at most
-`1 + q * (b - a)`. The estimate allows points to cross an integer: strict cut counts are sums
+amounts in $`[a, b]`, the size-weighted star discrepancy of their fractional parts is at most
+$`1 + q \cdot (b - a)`. The estimate allows points to cross an integer: strict cut counts are sums
 of differences of floors, and Hermite's identity evaluates the bounding sums.
 
-For the first `qₖ` points of an orbit of the rotation by `α`, where `qₖ` is a convergent
-denominator, the displacements all have the same sign and lie between zero and the convergent
-error `qₖ α - pₖ`. The error bound `|qₖ α - pₖ| ≤ 1 / qₖ₊₁` then gives a size-weighted star
-discrepancy at most `1 + qₖ / qₖ₊₁`, for every real `α` and every starting point
-(`Real.convDen_mul_starDiscrepancy_block_le`). If the continued fraction has not terminated at
-`k + 1`, then both inequalities are strict (`Real.convDen_mul_starDiscrepancy_block_lt`).
+For the first $`q_k` points of an orbit of the rotation by $`\alpha`, where $`q_k` is a convergent
+denominator, the displacements all have the same sign and lie between zero and the convergent error
+$`q_k \alpha - p_k`. The error bound $`|q_k \alpha - p_k| \le 1 / q_{k+1}` then gives a
+size-weighted star discrepancy at most $`1 + q_k / q_{k+1}`, for every real $`\alpha` and every
+starting point ({forward}`Real.convDen_mul_starDiscrepancy_block_le`). If the continued fraction has
+not terminated at $`k + 1`, then both inequalities are strict
+({forward}`Real.convDen_mul_starDiscrepancy_block_lt`).
 
 Since the non-strict bound is uniform in the starting point, consecutive orbit blocks can be
-concatenated: an orbit segment of length `∑ bₖ qₖ` has size-weighted star discrepancy at most
-`∑ bₖ (1 + qₖ / qₖ₊₁)` (`Real.weight_mul_starDiscrepancy_fract_le`).
+concatenated: an orbit segment of length $`\sum_k b_k q_k` has size-weighted star discrepancy at
+most $`\sum_k b_k (1 + q_k / q_{k+1})` ({forward}`Real.weight_mul_starDiscrepancy_fract_le`).
 
-The Ostrowski digits `bₖ` of `N` cut `N` consecutive orbit points into `bₖ` blocks of length `qₖ`
-for each `k`, so for `N ≥ 1` the size-weighted star discrepancy `N D*` of these points is bounded by
-continued-fraction data:
+The Ostrowski digits $`b_k` of $`N` cut $`N` consecutive orbit points into $`b_k` blocks of length
+$`q_k` for each $`k`, so for $`N \ge 1` the size-weighted star discrepancy $`N D^*` of these points
+is bounded by continued-fraction data:
 
-* `natCast_mul_starDiscrepancy_fract_lt`: `N D* < ∑ (bₖ + 1)` over the nonzero digits.
-* `Irrational.natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le`: if `α` is irrational and all
-  partial quotients are at most `K`, then `N D* < Nat.boundedQuotientConst K * log (N + 1)`.
-* `Irrational.exists_natCast_mul_starDiscrepancy_fract_le_log`: if `α` is irrational and the
-  averages of the partial quotients are bounded, then `N D* ≤ C log N` for `N ≥ 2`, with `C`
-  independent of `N`.
-* `natCast_mul_starDiscrepancy_fract_goldenRatio_lt`: for the golden rotation,
-  `N D* < 2 / log 2 * log (N + 1)`.
+* {forward (full := TauCeti.natCast_mul_starDiscrepancy_fract_lt)}`natCast_mul_starDiscrepancy_fract_lt`:
+  $`N D^* < \sum_k (b_k + 1)` over the nonzero digits.
+* {forward}`Irrational.natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le`: if $`\alpha` is
+  irrational and all partial quotients are at most $`K`, then
+  $`N D^*` is less than {name}`Nat.boundedQuotientConst` $`K` times $`\log(N + 1)`.
+* {forward}`Irrational.exists_natCast_mul_starDiscrepancy_fract_le_log`: if $`\alpha` is irrational
+  and the averages of the partial quotients are bounded, then $`N D^* \le C \log N` for $`N \ge 2`,
+  with $`C` independent of $`N`.
+* {forward (full := TauCeti.natCast_mul_starDiscrepancy_fract_goldenRatio_lt)}`natCast_mul_starDiscrepancy_fract_goldenRatio_lt`:
+  for the golden rotation, $`N(D^*) < 2 / \log 2 \cdot \log(N + 1)`.
 
-All these bounds are uniform in the starting point `x` of the orbit `x + j α`; the orbit
-`j α` of `0` is the case `x = 0`.
+All these bounds are uniform in the starting point $`x` of the orbit $`x + j \alpha`; the orbit
+$`j \alpha` of $`0` is the case $`x = 0`.
 
 ## References
 
-* H. Niederreiter, *Random Number Generation and Quasi-Monte Carlo Methods*, CBMS-NSF
+* H. Niederreiter, _Random Number Generation and Quasi-Monte Carlo Methods_, CBMS-NSF
   Regional Conference Series in Applied Mathematics 63, SIAM, 1992, Theorem 3.3 (p. 26) and
   Corollaries 3.4 and 3.5 (p. 27).
 -/
@@ -62,8 +68,8 @@ open Finset
 
 namespace TauCeti
 
-/-- A sample whose lifts differ from a reduced rational grid by amounts in `[a, b]` has
-size-weighted star discrepancy at most `1 + q * (b - a)`. No restriction on crossing integers
+/-- A sample whose lifts differ from a reduced rational grid by amounts in $`[a, b]` has
+size-weighted star discrepancy at most $`1 + q \cdot (b - a)`. No restriction on crossing integers
 is needed. -/
 theorem mul_starDiscrepancy_fract_le_of_sub_mem_Icc {q : ℕ} (y : Fin q → ℝ)
     (p : ℤ) (hpq : IsCoprime p (q : ℤ)) (x a b : ℝ)
@@ -106,8 +112,8 @@ theorem mul_starDiscrepancy_fract_le_of_sub_mem_Icc {q : ℕ} (y : Fin q → ℝ
   push_cast at hloR hhiR h₁ h₂
   exact (abs_lt.mpr ⟨by nlinarith, by nlinarith⟩).le
 
-/-- The size-weighted star discrepancy of a rotation block at a convergent denominator `qₖ`
-exceeds one by at most `qₖ` times the absolute value of the convergent error, for every
+/-- The size-weighted star discrepancy of a rotation block at a convergent denominator $`q_k`
+exceeds one by at most $`q_k` times the absolute value of the convergent error, for every
 starting point. -/
 private theorem convDen_mul_starDiscrepancy_block_le_one_add (α : ℝ) (k : ℕ) (x : ℝ) :
     α.convDen k * starDiscrepancy (fun j : Fin (α.convDen k) ↦
@@ -146,8 +152,8 @@ private theorem convDen_mul_starDiscrepancy_block_le_one_add (α : ℝ) (k : ℕ
       exact mul_nonpos_of_nonneg_of_nonpos hj.1 (le_of_not_ge he)
 
 /-- A rotation block at a convergent denominator has size-weighted star discrepancy less than
-`1 + qₖ / qₖ₊₁`, for every starting point, provided the continued fraction has not terminated
-at `k + 1`. -/
+$`1 + q_k / q_{k+1}`, for every starting point, provided the continued fraction has not terminated
+at $`k + 1`. -/
 theorem _root_.Real.convDen_mul_starDiscrepancy_block_lt (α : ℝ) {k : ℕ}
     (h : ¬(GenContFract.of α).TerminatedAt (k + 1)) (x : ℝ) :
     α.convDen k * starDiscrepancy (fun j : Fin (α.convDen k) ↦
@@ -159,7 +165,7 @@ theorem _root_.Real.convDen_mul_starDiscrepancy_block_lt (α : ℝ) {k : ℕ}
   · exact Real.abs_convErr_lt_inv_convDen_succ h
 
 /-- A rotation block at a convergent denominator has size-weighted star discrepancy at most
-`1 + qₖ / qₖ₊₁`, for every starting point and every rotation, rational or not. -/
+$`1 + q_k / q_{k+1}`, for every starting point and every rotation, rational or not. -/
 theorem _root_.Real.convDen_mul_starDiscrepancy_block_le (α : ℝ) (k : ℕ) (x : ℝ) :
     α.convDen k * starDiscrepancy (fun j : Fin (α.convDen k) ↦
       Int.fract (x + j * α)) ≤ 1 + (α.convDen k : ℝ) / α.convDen (k + 1) := by
@@ -182,9 +188,10 @@ theorem _root_.Real.add_mul_starDiscrepancy_fract_add_mul_le (α x : ℝ) (m n :
   rw [Fin.append_castAdd_natAdd] at h
   simpa [f, add_mul, add_assoc] using h
 
-/-- If the orbit segment has length `∑ bₖ qₖ`, for any finitely supported string of natural
-numbers `bₖ`, then it splits into `bₖ` blocks of length `qₖ` for each `k`, and its size-weighted
-star discrepancy is at most the sum of the bounds `1 + qₖ / qₖ₊₁` for the blocks. -/
+/-- If the orbit segment has length $`\sum_k b_k q_k`, for any finitely supported string of natural
+numbers $`b_k`, then it splits into $`b_k` blocks of length $`q_k` for each $`k`, and its
+size-weighted star discrepancy is at most the sum of the bounds $`1 + q_k / q_{k+1}` for the blocks.
+-/
 theorem _root_.Real.weight_mul_starDiscrepancy_fract_le (α x : ℝ) (b : ℕ →₀ ℕ) :
     (Finsupp.weight α.convDen b : ℝ) * starDiscrepancy
         (fun j : Fin (Finsupp.weight α.convDen b) ↦ Int.fract (x + j * α)) ≤
@@ -205,10 +212,10 @@ theorem _root_.Real.weight_mul_starDiscrepancy_fract_le (α x : ℝ) (b : ℕ �
 
 /-! ### Bounds by Ostrowski digits and partial quotients -/
 
-/-- **The digit bound for the discrepancy of a rotation.** If `b` is the Ostrowski
-representation of `N ≥ 1` in the convergent denominators of `α`, then `N` consecutive points of
-the orbit have size-weighted star discrepancy less than the sum of `b k + 1` over the nonzero
-digits. The starting point is arbitrary, and `α` may be rational. -/
+/-- *The digit bound for the discrepancy of a rotation.* If {lean}`b` is the Ostrowski
+representation of $`N \ge 1` in the convergent denominators of {lean}`α`, then {lean}`N` consecutive
+points of the orbit have size-weighted star discrepancy less than the sum of $`b(k) + 1` over the
+nonzero digits. The starting point is arbitrary, and {lean}`α` may be rational. -/
 theorem natCast_mul_starDiscrepancy_fract_lt {α : ℝ} {b : ℕ →₀ ℕ} (hb : IsOstrowskiRep α b)
     {N : ℕ} (hN : 0 < N) (hbN : Finsupp.weight α.convDen b = N) (x : ℝ) :
     N * starDiscrepancy (fun j : Fin N ↦ Int.fract (x + j * α)) <
@@ -222,9 +229,9 @@ theorem natCast_mul_starDiscrepancy_fract_lt {α : ℝ} {b : ℕ →₀ ℕ} (hb
   gcongr
   exact (div_lt_one (α.cast_convDen_pos (k + 1))).mpr hlt
 
-/-- If all partial quotients of an irrational number `α` are at most `K`, then `N ≥ 1`
-consecutive orbit points of the rotation by `α` have size-weighted star discrepancy less than
-`Nat.boundedQuotientConst K * log (N + 1)`. -/
+/-- If all partial quotients of an irrational number {lean}`α` are at most {lean}`K`, then
+$`N \ge 1` consecutive orbit points of the rotation by {lean}`α` have size-weighted star discrepancy
+less than {forward_lean (ns := Real)}`Nat.boundedQuotientConst K * log (N + 1)`. -/
 theorem _root_.Irrational.natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le {α : ℝ}
     (hα : Irrational α) {K : ℕ} (hK : ∀ k, α.partQuot k ≤ K) {N : ℕ} (hN : 0 < N) (x : ℝ) :
     N * starDiscrepancy (fun j : Fin N ↦ Int.fract (x + j * α)) <
@@ -234,8 +241,8 @@ theorem _root_.Irrational.natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le {�
   simpa only [hbN] using hb.sum_support_le_boundedQuotientConst_mul_log
     fun k ↦ (hb.apply_le_partQuot k).trans (hK k)
 
-/-- If the averages of the partial quotients of an irrational number `α` are bounded, then the
-star discrepancy of `N` consecutive orbit points of the rotation by `α` is `O(log N / N)`,
+/-- If the averages of the partial quotients of an irrational number {lean}`α` are bounded, then the
+star discrepancy of $`N` consecutive orbit points of the rotation by {lean}`α` is $`O(\log N / N)`,
 uniformly in the starting point. -/
 theorem _root_.Irrational.exists_natCast_mul_starDiscrepancy_fract_le_log {α : ℝ}
     (hα : Irrational α) (h : ∃ C : ℝ, ∀ m : ℕ, (∑ k ∈ range m, α.partQuot k : ℝ) ≤ C * m) :
@@ -282,9 +289,9 @@ theorem _root_.Irrational.exists_natCast_mul_starDiscrepancy_fract_le_log {α : 
         rw [mul_assoc]
         gcongr
 
-/-- The golden rotation is a low-discrepancy sequence with an explicit constant: `N ≥ 1`
+/-- The golden rotation is a low-discrepancy sequence with an explicit constant: $`N \ge 1`
 consecutive orbit points have size-weighted star discrepancy less than
-`2 / log 2 * log (N + 1)`. -/
+$`2 / \log 2 \cdot \log (N + 1)`. -/
 theorem natCast_mul_starDiscrepancy_fract_goldenRatio_lt {N : ℕ} (hN : 0 < N) (x : ℝ) :
     N * starDiscrepancy (fun j : Fin N ↦ Int.fract (x + j * Real.goldenRatio)) <
       2 / Real.log 2 * Real.log (N + 1) := by

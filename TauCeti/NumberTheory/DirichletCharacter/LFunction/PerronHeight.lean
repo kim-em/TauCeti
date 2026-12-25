@@ -9,25 +9,29 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.ZeroSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choosing the Perron height for a conductor-uniform prime sum
 
-In a truncated explicit formula, increasing the height `T` improves the truncation error but
-worsens the zero-free region through `log (q * (T + 2))`. Choosing
-`T = max (exp (sqrt (log x))) q` gives a saving with denominator `sqrt (log x) + log q`.
-The height also controls the endpoint error in a dyadic decomposition of the prime sum.
-For a whole-interval formula, the larger truncation error `T * log (q * x)^3` fits the same
-saving: `T ≤ √x` leaves a power of `x` to absorb the logarithms.
+In a truncated explicit formula, increasing the height $`T` improves the truncation error but
+worsens the zero-free region through $`\log (q \cdot (T + 2))`. Choosing
+$`T = \max(\exp(\operatorname{sqrt}(\log x)), q)` gives a saving with denominator
+$`\operatorname{sqrt}(\log x) + \log q`. The height also controls the endpoint error in a dyadic
+decomposition of the prime sum. For a whole-interval formula, the larger truncation error
+$`T \cdot \log (q \cdot x)^3` fits the same saving: $`T \le \sqrt{x}` leaves a power of $`x` to
+absorb the logarithms.
 
-In Linnik's range `x ≥ q ^ L`, the height `q² exp (√(log x))` is used instead. Its logarithmic
-scale `log (q * (T + 2))` lies between `log q` and `4 log q + √(log x)`; for `L = 16 B²` the
-cutoff logarithm is at least `B` times this scale, and a saving `exp (-c' log x / ℒ)` at this
-scale splits into a small-modulus saving `exp (-c log x / log q)` and a large-cutoff saving
-`exp (-c √(log x))`.
+In Linnik's range $`x \ge q^L`, the height $`q^2 \exp (\sqrt{\log x})` is used instead. Its
+logarithmic scale $`\log (q \cdot (T + 2))` lies between $`\log q` and $`4 \log q + \sqrt{\log x}`;
+for $`L = 16 B^2` the cutoff logarithm is at least $`B` times this scale, and a saving
+$`\exp (-c' \log x / \mathcal{L})` at this scale splits into a small-modulus saving
+$`\exp (-c \log x / \log q)` and a large-cutoff saving $`\exp (-c \sqrt{\log x})`.
 
 For the prime number theorem with the exceptional term, see Iwaniec–Kowalski,
-*Analytic Number Theory*, Theorem 5.27.
+_Analytic Number Theory_, Theorem 5.27.
 -/
 
 public section
@@ -66,14 +70,14 @@ private theorem log_prefactor_le {u L : ℝ} (hu : 1 ≤ u) (hL : 0 ≤ L) :
       pow_le_pow_left₀ (by linarith) hlog _
     _ = 64 * u ^ 4 * (1 + r) ^ 4 := by ring
 
-/-- At the selected height, the logarithmic height lies between `2` and `log x / 2`. -/
+/-- At the selected height, the logarithmic height lies between $`2` and $`\log x / 2`. -/
 private theorem perron_log_height_mem_Icc {L u : ℝ} (hL : 4 ≤ L) (huL : u ≤ L / 2) :
     max (√L) u ∈ Set.Icc (2 : ℝ) (L / 2) :=
   ⟨(Real.le_sqrt_of_sq_le (by linarith : (2 : ℝ) ^ 2 ≤ L)).trans (le_max_left _ _),
     max_le (Real.sqrt_le_iff.mpr ⟨by linarith, by nlinarith [sq_nonneg (L - 4)]⟩) huL⟩
 
 /-- The zero-free-region term at the selected height has the same logarithmic prefactor as
-truncated Perron, and a decay rate of at least `a / 3` in the mixed conductor scale. -/
+truncated Perron, and a decay rate of at least $`a / 3` in the mixed conductor scale. -/
 private theorem perron_zero_error_at_height {a L u : ℝ} (ha : 0 ≤ a) (hL : 4 ≤ L)
     (hu : 0 ≤ u) (huL : u ≤ L / 2) :
     let r := L / (√L + u)
@@ -157,10 +161,10 @@ private theorem perron_error_at_height {a L u : ℝ} (ha : 0 ≤ a) (hL : 4 ≤ 
   refine (add_le_add (add_le_add (add_le_add hzero hcut') hend') hdyad').trans ?_
   exact (le_of_eq (by ring) : B * E + E * B + B * E + (2 * E) * B ≤ 5 * B * E)
 
-/-- For any fixed positive zero-free-region constant `a`, there is a single constant `C`
+/-- For any fixed positive zero-free-region constant {lean}`a`, there is a single constant $`C`
 bounding the sum of the zero-free-region, truncation and dyadic errors at the height
-`max (exp (√(log x))) q`, which lies between `max 2 q` and `√x`. The decay rate is
-`min (a / 3) 1 / 2`, and the logarithmic prefactor is `(log q) ^ 4`. -/
+$`\max (\exp (\sqrt{\log x})) q`, which lies between {forward_lean}`max 2 q` and $`\sqrt{x}`. The
+decay rate is {lean}`min (a / 3) 1 / 2`, and the logarithmic prefactor is $`(\log q)^4`. -/
 theorem exists_perron_height_mem_Icc_and_error_le {a : ℝ} (ha : 0 < a) :
     ∃ C > 0, ∀ {q x : ℝ}, exp 1 ≤ q → exp 4 ≤ x → q ≤ √x →
       let T := max (exp (√(log x))) q
@@ -280,9 +284,9 @@ private theorem whole_range_perron_budget_le {x T q ell F A W a e : ℝ}
 
 /-- Convert the whole-interval truncated explicit formula at the selected Perron height to
 its mixed-exponential estimate, with a possible real exceptional term retained. The input
-formula has truncation error `O(x log²(qx) / T + T log³(qx))`, and the retained spectrum is
-counted by capped reciprocals. The conclusion loses neither a factor of `log x` near exponent
-zero nor a power of `log q` beyond the fourth. -/
+formula has truncation error $`O(x \log^2(qx) / T + T \log^3(qx))`, and the retained spectrum is
+counted by capped reciprocals. The conclusion loses neither a factor of $`\log x` near exponent
+zero nor a power of $`\log q` beyond the fourth. -/
 theorem exists_norm_add_exceptionalTerm_le_of_perron_estimate {d : ℝ} (hd : 0 < d) (A : ℝ) :
     ∃ b > 0, ∃ C > 0, ∀ {q x : ℝ}, exp 1 ≤ q → exp 4 ≤ x → q ≤ √x →
       let T := max (exp (√(log x))) q
@@ -346,16 +350,16 @@ theorem exists_norm_add_exceptionalTerm_le_of_perron_estimate {d : ℝ} (hd : 0 
       exact (add_le_add (mul_le_mul_of_nonneg_left herr (by dsimp [M]; positivity))
         (mul_le_mul_of_nonneg_left htail' hA)).trans_eq (by ring)
 
-/-- At the height `q² exp (√(log x))`, the logarithmic zero-counting scale is at least
-`log q`. -/
+/-- At the height $`q^2 \exp (\sqrt{\log x})`, the logarithmic zero-counting scale is at least
+{lean}`log q`. -/
 theorem log_le_log_mul_sq_mul_exp_sqrt_log_add_two {q : ℝ} (x : ℝ) (hq : 1 ≤ q) :
     log q ≤ log (q * (q ^ 2 * exp (√(log x)) + 2)) := by
   have hq₀ : 0 < q := zero_lt_one.trans_le hq
   exact log_le_log hq₀ (le_mul_of_one_le_right hq₀.le
     (le_add_of_nonneg_of_le (by positivity) one_le_two))
 
-/-- At the height `q² exp (√(log x))`, with `q ≥ 2`, the logarithmic zero-counting scale is at
-most `4 log q + √(log x)`. -/
+/-- At the height $`q^2 \exp (\sqrt{\log x})`, with $`q \ge 2`, the logarithmic zero-counting scale
+is at most $`4 \log q + \sqrt{\log x}`. -/
 theorem log_mul_sq_mul_exp_sqrt_log_add_two_le {q : ℝ} (x : ℝ) (hq : 2 ≤ q) :
     log (q * (q ^ 2 * exp (√(log x)) + 2)) ≤ 4 * log q + √(log x) := by
   have hq₀ : 0 < q := by linarith
@@ -371,9 +375,9 @@ theorem log_mul_sq_mul_exp_sqrt_log_add_two_le {q : ℝ} (x : ℝ) (hq : 2 ≤ q
   push_cast at h
   linarith [log_le_log two_pos hq]
 
-/-- For `q ≥ 2`, `B ≥ 1` and `x ≥ q ^ (16 B²)`, the cutoff logarithm `log x` is at least `4`
-and at least `B` times the zero-counting scale `4 log q + √(log x)` at the height
-`q² exp (√(log x))`. -/
+/-- For $`q \ge 2`, $`B \ge 1` and $`x \ge q^{16 B^2}`, the cutoff logarithm {lean}`log x` is at
+least $`4` and at least {lean}`B` times the zero-counting scale $`4 \log q + \sqrt{\log x}` at the
+height $`q^2 \exp (\sqrt{\log x})`. -/
 theorem mul_four_mul_log_add_sqrt_log_le_log_of_rpow_le {q x B : ℝ} (hq : 2 ≤ q) (hB : 1 ≤ B)
     (hx : q ^ (16 * B ^ 2) ≤ x) :
     B * (4 * log q + √(log x)) ≤ log x ∧ 4 ≤ log x := by
@@ -400,9 +404,10 @@ theorem mul_four_mul_log_add_sqrt_log_le_log_of_rpow_le {q x B : ℝ} (hq : 2 �
   rw [mul_self_sqrt (by linarith : 0 ≤ log x)] at hs
   constructor <;> nlinarith only [hs, hqpart, hxlog, hBsq, hB]
 
-/-- If the zero-counting scale satisfies `0 < ℒ ≤ 4 log q + √(log x)`, then the saving
-`exp (-(c / 4) log x / ℒ)` is at most the sum of the small-modulus saving
-`exp (-(c / 20) log x / log q)` and the large-cutoff saving `exp (-(c / 20) √(log x))`. -/
+/-- If the zero-counting scale satisfies $`0 < \mathcal{L} \le 4 \log q + \sqrt{\log x}`, then the
+saving $`\exp (-(c / 4) \log x / \mathcal{L})` is at most the sum of the small-modulus saving
+$`\exp (-(c / 20) \log x / \log q)` and the large-cutoff saving $`\exp (-(c / 20) \sqrt{\log x})`.
+-/
 theorem exp_neg_mul_log_div_le_exp_add_exp {q x ℒ c : ℝ} (hV : 0 < log x) (hℒ : 0 < ℒ)
     (hscale : ℒ ≤ 4 * log q + √(log x)) (hc : 0 ≤ c) :
     exp (-(c / 4) * log x / ℒ) ≤

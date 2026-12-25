@@ -12,13 +12,15 @@ import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ChangeLevel
 
+set_option doc.verso true
+
 /-!
 # Deleted Euler factors and higher-prime-power remainders for principal characters
 
 Principal characters retain the higher prime powers away from the level's prime divisors.
 The complex logarithmic derivative differs from zeta's by the sum of the deleted Euler-factor
-logarithmic derivatives wherever the principal L-function is nonzero, away from `s = 1`, and on
-`1 ≤ Re s` this difference has norm at most `log N`.
+logarithmic derivatives wherever the principal L-function is nonzero, away from $`s = 1`, and on
+$`1 \le \operatorname{Re} s` this difference has norm at most $`\log N`.
 On the real axis, the higher-prime-power remainder has a finite correction bounded by one
 absolute geometric majorant,
 independently of the level.
@@ -31,7 +33,7 @@ open Complex DirichletCharacter ArithmeticFunction LSeries Filter Topology
 namespace Nat
 
 /-- Changing the principal character's level adds precisely the logarithmic derivatives of
-its finitely many deleted Euler factors wherever it is nonzero, away from the pole `s = 1`. -/
+its finitely many deleted Euler factors wherever it is nonzero, away from the pole $`s = 1`. -/
 theorem logDeriv_LFunctionTrivChar_sub_logDeriv_riemannZeta (N : ℕ) [NeZero N]
     {s : ℂ} (hL : LFunctionTrivChar N s ≠ 0) (hs1 : s ≠ 1) :
     logDeriv (LFunctionTrivChar N) s - logDeriv riemannZeta s =
@@ -164,10 +166,10 @@ end Nat
 
 namespace TauCeti
 
-/-- **Deleted Euler factors in the logarithmic derivative of the principal character.** On the
-closed half-plane `1 ≤ re s`, `logDeriv (LFunctionTrivChar N) s` differs from
-`logDeriv riemannZeta s` by at most `log N` in norm. At the principal pole `s = 1`, both terms
-vanish by Lean's totalization. -/
+/-- *Deleted Euler factors in the logarithmic derivative of the principal character.* On the closed
+half-plane {lean}`1 ≤ re s`, {lean}`logDeriv (LFunctionTrivChar N) s` differs from
+{lean}`logDeriv riemannZeta s` by at most $`\log N` in norm. At the principal pole $`s = 1`, both
+terms vanish by Lean's totalization. -/
 theorem norm_logDeriv_LFunctionTrivChar_sub_logDeriv_riemannZeta_le {N : ℕ} [NeZero N]
     {s : ℂ} (hs : 1 ≤ s.re) :
     ‖logDeriv (LFunctionTrivChar N) s - logDeriv riemannZeta s‖ ≤ Real.log N := by

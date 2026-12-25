@@ -8,19 +8,24 @@ module
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Mellin
 
+set_option doc.verso true
+
 /-!
 # The compensated mean in a signed Dirichlet Riesz transform
 
 For a signed family formed by all characters of one modulus and a corresponding family of
-nonprincipal characters, the average of the individual Riesz transforms can also be computed
-from a single mean of logarithmic derivatives. The principal character contributes the
-pole-cleared derivative at `1` and the extra constant `-1 / φ(q)` in that mean. This identifies
-the quotient obtained by transforming a smoothed prime sum with the sum of the individual
-meromorphic Riesz expressions, to which pole calculations apply.
+nonprincipal characters, the average of the individual Riesz transforms can also be computed from a
+single mean of logarithmic derivatives. The principal character contributes the pole-cleared
+derivative at $`1` and the extra constant $`-1 / \varphi(q)` in that mean. This identifies the
+quotient obtained by transforming a smoothed prime sum with the sum of the individual meromorphic
+Riesz expressions, to which pole calculations apply.
 
-The normalization is that of `New.integral_primeRemainder` in
-`grh/src/New/Reduction/Zeros/PrimeError.lean` of the shorter GRH formalization
-(<https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>).
+The normalization is that of [New.integral\_primeRemainder][PrimeError-293] in
+[grh/src/New/Reduction/Zeros/PrimeError.lean][PrimeError] of the shorter GRH formalization
+({url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`).
+
+[PrimeError]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean
+[PrimeError-293]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L293
 -/
 
 public section
@@ -40,9 +45,9 @@ theorem sum_rieszRemainderMellin_of_ne_one {ι : Type*} (S : Finset ι) {N : ℕ
   exact Finset.sum_congr rfl fun i hi ↦ (χ i).rieszRemainderMellin_LFunction_of_ne_one (hχ i hi) hs
 
 open ArithmeticFunction.vonMangoldt in
-/-- The average of the Riesz expressions over all characters modulo `q`, evaluated
-on `Re s > 1`, is the compensated difference quotient of the class-`1` auxiliary function
-minus `1 / φ(q)`. -/
+/-- The average of the Riesz expressions over all characters modulo {lean}`q`, evaluated on
+$`\operatorname{Re} s > 1`, is the compensated difference quotient of the class-$`1` auxiliary
+function minus $`1 / \varphi(q)`. -/
 theorem sum_rieszRemainderMellin_div_totient (q : ℕ) [NeZero q] {s : ℂ} (hs : 1 < s.re) :
     (∑ χ : DirichletCharacter ℂ q, rieszRemainderMellin χ.LFunction s) / (q.totient : ℂ) =
       ((LFunctionResidueClassAux (1 : ZMod q) s - (q.totient : ℂ)⁻¹) / s -
@@ -63,10 +68,10 @@ theorem sum_rieszRemainderMellin_div_totient (q : ℕ) [NeZero q] {s : ℂ} (hs 
   ring
 
 open ArithmeticFunction.vonMangoldt in
-/-- On `Re s > 1`, the normalized signed Riesz sum agrees with the difference quotient of the
-compensated logarithmic-derivative mean. The negative family consists of nonprincipal characters
-so it contributes no polar term to the mean at `1`. In the quadratic twist application, `ξ χ`
-is the twist of `χ`. -/
+/-- On $`\operatorname{Re} s > 1`, the normalized signed Riesz sum agrees with the difference
+quotient of the compensated logarithmic-derivative mean. The negative family consists of
+nonprincipal characters so it contributes no polar term to the mean at $`1`. In the quadratic twist
+application, $`\xi \chi` is the twist of $`\chi`. -/
 theorem sum_sub_rieszRemainderMellin_eq_compensated_mean {q N : ℕ} [NeZero q] [NeZero N]
     (ξ : DirichletCharacter ℂ q → DirichletCharacter ℂ N) (hξ : ∀ χ, ξ χ ≠ 1)
     {s : ℂ} (hs : 1 < s.re) :

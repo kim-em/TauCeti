@@ -12,33 +12,44 @@ import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Basic
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 import TauCeti.FieldTheory.Finite.QuadraticFrobenius
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Roots of unity as limits of pairs `(α, α * conj α)` at a prime
+# Roots of unity as limits of pairs $`(\alpha, \alpha \cdot \operatorname{conj}(\alpha))` at a prime
 
-Let `d` be a prime with `-d ≡ 0, 1 (mod 4)`, that is `d ≡ 3 (mod 4)`, let `𝒪 = complexOrder (-d)`
-be the ring of integers of `K = ℚ(√-d)` embedded in `ℂ`, `p` a prime, `q = primeNorm d p` the norm
-of a prime of `K` above `p`, and `ι : ℂ →+* R` a ring homomorphism to an ultrametric normed field in
-which `‖p‖ < 1`, such as `ℂ_p`.
-This file shows that for every `ζ ∈ R` with `ζ ^ q = ζ`, in particular for every root of unity of
-order dividing `q - 1`, the pair `(ζ, ζ ^ (p + 1))` lies in the closure of
-`{(ι α, ι (α * conj α)) | α ∈ 𝒪}` in `R × R`
-(`TauCeti.ComplexMultiplication.mem_closure_image_of_pow_primeNorm_eq_self`,
-`TauCeti.ComplexMultiplication.mem_closure_image_of_pow_primeNorm_sub_one_eq_one`).
+Let $`d` be a prime with $`-d \equiv 0, 1 (\operatorname{mod}(4))`, that is
+$`d \equiv 3 (\operatorname{mod}(4))`, let $`\mathcal{O} = \operatorname{complexOrder}(-d)` be the
+ring of integers of $`K = \mathbb{Q}(\sqrt{-}d)` embedded in $`\mathbb{C}`, $`p` a prime,
+$`q = \operatorname{primeNorm}(d, p)` the norm of a prime of $`K` above $`p`, and $`\iota` from
+$`\mathbb{C}` to $`R` a ring homomorphism to an ultrametric normed field in which $`\|p\| < 1`, such
+as $`\mathbb{C}_p`. This file shows that for every $`\zeta \in R` with $`\zeta^q = \zeta`, in
+particular for every root of unity of order dividing $`q - 1`, the pair $`(\zeta, \zeta^{p + 1})`
+lies in the closure of
+$`\{(\iota(\alpha), \iota(\alpha \cdot \operatorname{conj}(\alpha))) \mid \alpha \in \mathcal{O}\}`
+in $`R \times R`
+({forward}`TauCeti.ComplexMultiplication.mem_closure_image_of_pow_primeNorm_eq_self`,
+{forward}`TauCeti.ComplexMultiplication.mem_closure_image_of_pow_primeNorm_sub_one_eq_one`).
 
-So a continuous function on `R × R` that vanishes, or has norm at most one, on all pairs
-`(ι α, ι (α * conj α))` with `α ∈ 𝒪` has the same property at `(ζ, ζ ^ (p + 1))`. This is how
-identities and integrality statements for the multiplication-by-`α` maps of an elliptic curve
-with complex multiplication by `𝒪`, whose coefficients are polynomial in `α` and `α * conj α`,
-are transferred to the multiplication by roots of unity on its formal group at `p`.
+So a continuous function on $`R \times R` that vanishes, or has norm at most one, on all pairs
+$`(\iota(\alpha), \iota(\alpha \cdot \operatorname{conj}(\alpha)))` with $`\alpha \in \mathcal{O}`
+has the same property at $`(\zeta, \zeta^{p + 1})`. This is how identities and integrality
+statements for the multiplication-by-$`\alpha` maps of an elliptic curve with complex multiplication
+by $`\mathcal{O}`, whose coefficients are polynomial in $`\alpha` and
+$`\alpha \cdot \operatorname{conj}(\alpha)`, are transferred to the multiplication by roots of unity
+on its formal group at $`p`.
 
 ## References
 
-Adapted from Tau Ceti PR #53827 by ajirving.
-The statement and its proof follow `New.mem_normPairClosure_of_pow_eq` in the module
-`Lib.General.NumberTheory.PadicLimitsValuation` of the folder `grh` of the formalization
-https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Copyright 2026 Anthropic, PBC, released under the Apache 2.0 license.
+Adapted from Tau Ceti PR #53827 by ajirving. The statement and its proof follow the source's main
+lemma in the module
+[Lib.General.NumberTheory.PadicLimitsValuation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/General/NumberTheory/PadicLimitsValuation.lean)
+of the folder grh of the formalization https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Copyright 2026 Anthropic, PBC, released
+under the Apache 2.0 license.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,9 +64,10 @@ section Lift
 
 variable {R : Type*} [NormedField R] [IsUltrametricDist R]
 
-/-- **The reduction of `(1 + √-d) / 2` at an inert prime.** In a domain `L` of characteristic `p`,
-where `p` is inert in `ℚ(√-d)` for a prime `d ≡ 3 (mod 4)`, a root `e` of `X² - X + (d + 1) / 4`
-is not fixed by the Frobenius, which maps it to the other root `1 - e`. -/
+/-- *The reduction of $`(1 + \sqrt{-}d) / 2` at an inert prime.* In a domain {lean}`L` of
+characteristic {lean}`p`, where {lean}`p` is inert in $`\mathbb{Q}(\sqrt{-}d)` for a prime
+$`d \equiv 3 (\operatorname{mod}(4))`, a root {lean}`e` of $`X^2 - X + (d + 1) / 4` is not fixed by
+the Frobenius, which maps it to the other root $`1 - e`. -/
 private theorem pow_ne_self_and_pow_eq_one_sub {L : Type*} [CommRing L] [IsDomain L] [CharP L p]
     (hd : d % 4 = 3) (h : legendreSym d p = -1) {e : L}
     (he : e ^ 2 - e + ((d + 1) / 4 : ℕ) = 0) : e ^ p ≠ e ∧ e ^ p = 1 - e := by
@@ -80,7 +92,8 @@ private theorem pow_ne_self_and_pow_eq_one_sub {L : Type*} [CommRing L] [IsDomai
       FiniteField.pow_card_eq_neg_sub_of_not_exists_root hno he'
 
 omit [IsUltrametricDist R] in
-/-- A fixed point of `x ↦ x ^ primeNorm d p` in a normed field has norm at most one. -/
+/-- A fixed point of {lean}`fun x : R => x ^ primeNorm d p` in a normed field has norm at most one.
+-/
 private theorem norm_le_one_of_pow_primeNorm_eq_self {ζ : R} (hζ : ζ ^ primeNorm d p = ζ) :
     ‖ζ‖ ≤ 1 := by
   by_contra! h
@@ -88,10 +101,12 @@ private theorem norm_le_one_of_pow_primeNorm_eq_self {ζ : R} (hζ : ζ ^ primeN
   rw [← norm_pow, hζ] at this
   exact this.false
 
-/-- **Lifting a `q_p`-power fixed point to the integers of `ℚ(√-d)`.** Let `d` be a prime with
-`-d ≡ 0, 1 (mod 4)`, `p` a prime, and `ι : ℂ →+* R` a ring homomorphism to an ultrametric normed
-field with `‖p‖ < 1`. If `ζ ^ primeNorm d p = ζ`, then some `α` in the integers `complexOrder (-d)`
-of `ℚ(√-d)` satisfies `ι α ≡ ζ` and `ι (conj α) ≡ ζ ^ p` modulo the open unit ball. -/
+/-- *Lifting a $`q_p`-power fixed point to the integers of $`\mathbb{Q}(\sqrt{-}d)`.* Let {lean}`d`
+be a prime with $`-d \equiv 0, 1 (\operatorname{mod}(4))`, {lean}`p` a prime, and
+{lean}`ι : ℂ →+* R` a ring homomorphism to an ultrametric normed field with $`\|p\| < 1`. If
+{lean}`ζ ^ primeNorm d p = ζ`, then some $`\alpha` in the integers {lean}`complexOrder (-d)` of
+$`\mathbb{Q}(\sqrt{-}d)` satisfies $`\iota \alpha \equiv \zeta` and
+$`\iota(\operatorname{conj}(\alpha)) \equiv \zeta^p` modulo the open unit ball. -/
 theorem exists_mem_complexOrder_norm_sub_lt_one
     (hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1) (hp : ‖(p : R)‖ < 1) (ι : ℂ →+* R) {ζ : R}
     (hζ : ζ ^ primeNorm d p = ζ) :
@@ -147,11 +162,13 @@ theorem exists_mem_complexOrder_norm_sub_lt_one
   · simpa [w] using h1'
   · simpa [w, hconj] using h2'
 
-/-- **Roots of unity at `p` as limits of pairs `(α, α * conj α)`.** Let `d` be a prime with
-`-d ≡ 0, 1 (mod 4)`, `p` a prime, and `ι : ℂ →+* R` a ring homomorphism to an ultrametric normed
-field with `‖p‖ < 1`. If `ζ ^ q = ζ` for `q = primeNorm d p`, then `(ζ, ζ ^ (p + 1))` lies in the
-closure of the pairs `(ι α, ι (α * conj α))` with `α` in the integers `complexOrder (-d)` of
-`ℚ(√-d)`. -/
+/-- *Roots of unity at {lean}`p` as limits of pairs
+$`(\alpha, \alpha \cdot \operatorname{conj}(\alpha))`.* Let {lean}`d` be a prime with
+$`-d \equiv 0, 1 (\operatorname{mod}(4))`, {lean}`p` a prime, and {lean}`ι : ℂ →+* R` a ring
+homomorphism to an ultrametric normed field with $`\|p\| < 1`. If $`\zeta^q = \zeta` for
+$`q = \operatorname{primeNorm}(d, p)`, then $`(\zeta, \zeta^{p + 1})` lies in the closure of the
+pairs $`(\iota(\alpha), \iota(\alpha \cdot \operatorname{conj}(\alpha)))` with $`\alpha` in the
+integers {lean}`complexOrder (-d)` of $`\mathbb{Q}(\sqrt{-}d)`. -/
 theorem mem_closure_image_of_pow_primeNorm_eq_self
     (hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1) (hp : ‖(p : R)‖ < 1) (ι : ℂ →+* R) {ζ : R}
     (hζ : ζ ^ primeNorm d p = ζ) :
@@ -182,11 +199,14 @@ theorem mem_closure_image_of_pow_primeNorm_eq_self
     (Eventually.of_forall fun n ↦ ⟨α ^ primeNorm d p ^ n, pow_mem hα _, ?_⟩)
   simp [mul_pow]
 
-/-- **Roots of unity of order dividing `q - 1` as limits of pairs `(α, α * conj α)`.** Let `d` be
-a prime with `-d ≡ 0, 1 (mod 4)`, `p` a prime, and `ι : ℂ →+* R` a ring homomorphism to an
-ultrametric normed field with `‖p‖ < 1`. If `ζ ^ (q - 1) = 1` for `q = primeNorm d p`, then
-`(ζ, ζ ^ (p + 1))` lies in the closure of the pairs `(ι α, ι (α * conj α))` with `α` in the integers
-`complexOrder (-d)` of `ℚ(√-d)` (`mem_closure_image_of_pow_primeNorm_eq_self`). -/
+/-- *Roots of unity of order dividing $`q - 1` as limits of pairs
+$`(\alpha, \alpha \cdot \operatorname{conj}(\alpha))`.* Let {lean}`d` be a prime with
+$`-d \equiv 0, 1 (\operatorname{mod}(4))`, {lean}`p` a prime, and {lean}`ι : ℂ →+* R` a ring
+homomorphism to an ultrametric normed field with $`\|p\| < 1`. If $`\zeta^{q - 1} = 1` for
+$`q = \operatorname{primeNorm}(d, p)`, then $`(\zeta, \zeta^{p + 1})` lies in the closure of the
+pairs $`(\iota(\alpha), \iota(\alpha \cdot \operatorname{conj}(\alpha)))` with $`\alpha` in the
+integers {lean}`complexOrder (-d)` of $`\mathbb{Q}(\sqrt{-}d)`
+({name}`mem_closure_image_of_pow_primeNorm_eq_self`). -/
 theorem mem_closure_image_of_pow_primeNorm_sub_one_eq_one
     (hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1) (hp : ‖(p : R)‖ < 1) (ι : ℂ →+* R) {ζ : R}
     (hζ : ζ ^ (primeNorm d p - 1) = 1) :

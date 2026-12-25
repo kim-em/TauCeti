@@ -9,43 +9,49 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 public import TauCeti.NumberTheory.EffectiveBounds.ClassNumber.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.LocalPowers
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class numbers of cyclotomic fields times indices of local powers
 
-Let `K = ℚ(μ_M)` with `M ≠ 0`, of degree `φ(M)`. Its discriminant satisfies `|d_K| ≤ M ^ φ(M)`
-(`IsCyclotomicExtension.Rat.natAbs_discr`), so `h_K ≤ M ^ φ(M) · 4 ^ φ(M)`
-(`NumberField.classNumber_le_nat_of_abs_discr_le`). For a finite set `S` of finite places of `K`
-with `#S ≤ φ(M)`, the finite ideles that are `M`-th powers at the places of `S` have index at most
-`M ^ (2 #S + φ(M)) ≤ M ^ (3 φ(M))`
-(`IsDedekindDomain.FiniteAdeleRing.index_localPowerSubgroup_le`). With `φ(M) ≤ M ≤ 2 ^ M` the
-product of the class number and the index is at most `2 ^ (4 M² + 2 M)`.
+Let $`K = \mathbb{Q}(\mu_M)` with $`M \ne 0`, of degree $`\varphi(M)`. Its discriminant satisfies
+$`|d_K| \le M^{\varphi}(M)` ({name}`IsCyclotomicExtension.Rat.natAbs_discr`), so
+$`h_K \le M^{\varphi}(M) \cdot 4^{\varphi}(M)`
+({name}`NumberField.classNumber_le_nat_of_abs_discr_le`). For a finite set $`S` of finite places of
+$`K` with $`\#S \le \varphi(M)`, the finite ideles that are $`M`-th powers at the places of $`S`
+have index at most $`M^{2 \#S + \varphi(M)} \le M^{3 \varphi(M)}`
+({name}`IsDedekindDomain.FiniteAdeleRing.index_localPowerSubgroup_le`). With
+$`\varphi(M) \le M \le 2^M` the product of the class number and the index is at most
+$`2^{4 M^2 + 2 M}`.
 
-The places above a rational prime `ℓ` are at most `[K : ℚ]` in number, so the bound applies to
-them, and in particular the product is at most `2 ^ (M³ + 5 M² + M)`.
+The places above a rational prime $`\mathcal{l}` are at most $`[K : \mathbb{Q}]` in number, so the
+bound applies to them, and in particular the product is at most $`2^{M^3 + 5 M^2 + M}`.
 
 The product bounds the number of idelic detecting points needed to test the classes unramified
-outside `ℓ`: for `M ≥ 3`, so that `K` is totally complex, class field theory detects the
-homomorphisms from the absolute Galois group of `K` that are killed by `M` and unramified
-outside the places `S` above `ℓ` by finitely many elements `pᵢ`, with integers `nᵢ ≥ 2` whose
-product divides the class number times the index; so their number is at most the base-2
-logarithm of that product.
+outside $`\mathcal{l}`: for $`M \ge 3`, so that $`K` is totally complex, class field theory detects
+the homomorphisms from the absolute Galois group of $`K` that are killed by $`M` and unramified
+outside the places $`S` above $`\mathcal{l}` by finitely many elements $`p_i`, with integers
+$`n_i \ge 2` whose product divides the class number times the index; so their number is at most the
+base-2 logarithm of that product.
 
 ## Main results
 
-* `TauCeti.IsCyclotomicExtension.Rat.classNumber_mul_index_localPowerSubgroup_le_of_card_le`: for
-  `M ≠ 0` and a finite set `S` of at most `[K : ℚ]` finite places of `K = ℚ(μ_M)`, the class
-  number of `K` times the index of the finite ideles that are `M`-th powers at `S` is at most
-  `2 ^ (4 M² + 2 M)`.
-* `TauCeti.IsCyclotomicExtension.Rat.classNumber_mul_index_localPowerSubgroup_le`: for `M ≠ 0`, a
-  prime `ℓ` and a finite set `S` of finite places of `K = ℚ(μ_M)` above `ℓ`, the same product is
-  at most `2 ^ (M³ + 5 M² + M)`.
+* {forward}`TauCeti.IsCyclotomicExtension.Rat.classNumber_mul_index_localPowerSubgroup_le_of_card_le`:
+  for $`M \ne 0` and a finite set $`S` of at most $`[K : \mathbb{Q}]` finite places of
+  $`K = \mathbb{Q}(\mu_M)`, the class number of $`K` times the index of the finite ideles that are
+  $`M`-th powers at $`S` is at most $`2^{4 M^2 + 2 M}`.
+* {forward}`TauCeti.IsCyclotomicExtension.Rat.classNumber_mul_index_localPowerSubgroup_le`: for
+  $`M \ne 0`, a prime $`\mathcal{l}` and a finite set $`S` of finite places of
+  $`K = \mathbb{Q}(\mu_M)` above $`\mathcal{l}`, the same product is at most $`2^{M^3 + 5 M^2 + M}`.
 
 ## References
 
-* The corresponding statements are in the folder `grh` of https://github.com/lsernau/grh-lean at
-  commit 72fead102f663d5c7a407964a13dc0cf9d977207, `Lib/Cyclotomic/OddSha`:
-  `New.OddPart.classNumber_mul_index_idelesPowAt_le`, `New.ncard_placesDividing_le_finrank`.
+* The corresponding statements are in the folder grh of https://github.com/lsernau/grh-lean at
+  commit 72fead102f663d5c7a407964a13dc0cf9d977207, Lib/Cyclotomic/OddSha: the source's theorem
+  bounding the class number times the index of the ideles that are powers at the given places (odd
+  part), the source's lemma bounding the number of places dividing a given number by the degree.
 -/
 
 public section
@@ -57,9 +63,10 @@ namespace TauCeti.IsCyclotomicExtension.Rat
 variable {K : Type*} [Field K] [NumberField K] {M : ℕ} [NeZero M]
   [IsCyclotomicExtension {M} ℚ K]
 
-/-- For `M ≠ 0`, `K = ℚ(μ_M)` and a finite set `S` of finite places of `K` with
-`#S ≤ [K : ℚ]`, the class number of `K` times the index of the finite ideles that are `M`-th
-powers at the places of `S` is at most `2 ^ (4 M² + 2 M)`. -/
+/-- For $`M \ne 0`, $`K = \mathbb{Q}(\mu_M)` and a finite set {lean}`S` of finite places of
+{lean}`K` with $`\#S \le [K : \mathbb{Q}]`, the class number of {lean}`K` times the index of the
+finite ideles that are {lean}`M`-th powers at the places of {lean}`S` is at most $`2^{4 M^2 + 2 M}`.
+-/
 theorem classNumber_mul_index_localPowerSubgroup_le_of_card_le
     (S : Finset (HeightOneSpectrum (𝓞 K))) (hS : S.card ≤ Module.finrank ℚ K) :
     classNumber K * (localPowerSubgroup K (S : Set (HeightOneSpectrum (𝓞 K))) M).index ≤
@@ -83,9 +90,9 @@ theorem classNumber_mul_index_localPowerSubgroup_le_of_card_le
       rw [h4]
       ring
 
-/-- For `M ≠ 0`, `K = ℚ(μ_M)`, a prime `ℓ` and a finite set `S` of finite places of `K` above
-`ℓ`, the class number of `K` times the index of the finite ideles that are `M`-th powers at the
-places of `S` is at most `2 ^ (M³ + 5 M² + M)`. -/
+/-- For $`M \ne 0`, $`K = \mathbb{Q}(\mu_M)`, a prime {lean}`ℓ` and a finite set {lean}`S` of finite
+places of {lean}`K` above {lean}`ℓ`, the class number of {lean}`K` times the index of the finite
+ideles that are {lean}`M`-th powers at the places of {lean}`S` is at most $`2^{M^3 + 5 M^2 + M}`. -/
 theorem classNumber_mul_index_localPowerSubgroup_le {ℓ : ℕ} (hℓ : ℓ.Prime)
     (S : Finset (HeightOneSpectrum (𝓞 K))) (hS : ∀ v ∈ S, (ℓ : 𝓞 K) ∈ v.asIdeal) :
     classNumber K * (localPowerSubgroup K (S : Set (HeightOneSpectrum (𝓞 K))) M).index ≤

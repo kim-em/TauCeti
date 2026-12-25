@@ -15,49 +15,56 @@ import TauCeti.NumberTheory.LSeries.Moebius
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
 import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for Dirichlet L-functions and their Dirichlet series
 
-Cancellation over a full period bounds the partial sums of a nonprincipal character of level
-`N` by `N`, so they are `O(1)` (`DirichletCharacter.isBigO_sum_Icc_one`). Partial summation then
-represents its continued L-function on `Re(s) > 0` by an
-absolutely convergent integral and gives `‖L(s, χ)‖ ≤ N ‖s‖ / Re(s)`. In particular this is a
-linear growth bound on each vertical line in the right half-plane, with explicit dependence
-on the level. For a primitive character the level is its conductor.
+Cancellation over a full period bounds the partial sums of a nonprincipal character of level $`N` by
+$`N`, so they are $`O(1)` ({name}`DirichletCharacter.isBigO_sum_Icc_one`). Partial summation then
+represents its continued L-function on $`\operatorname{Re}(s) > 0` by an absolutely convergent
+integral and gives $`\|L(s, \chi)\| \le N \|s\| / \operatorname{Re}(s)`. In particular this is a
+linear growth bound on each vertical line in the right half-plane, with explicit dependence on the
+level. For a primitive character the level is its conductor.
 
-At `s = 1` the same integral is `∫_{t > 1} S(t) / t²`, where `S(t)` is the sum of `χ k` over
-`1 ≤ k ≤ t`. Using `‖S(t)‖ ≤ t` on `(1, N]` and `‖S(t)‖ ≤ N` beyond gives
-`‖L(1, χ)‖ ≤ 1 + log N`, and hence `‖L(1, χ)‖ ≤ (1 + t⁻¹) N ^ t` for every `t > 0`. No
-primitivity is assumed, so these bounds also hold for imprimitive characters such as the product
-of two characters taken at the least common multiple of their levels. Combining the nonprincipal
-bound with the fractional-part bound on `riemannZeta` and the Euler-factor bound on
-`N.primeFactors` also yields
-`‖L(s, χ)‖ ≤ N (‖s - 1‖⁻¹ + 1 + ‖s‖ / Re(s))` on `Re(s) > 0` (away from `s = 1` when `χ = 1`) for
-every character `χ` of level `N`, principal or nonprincipal.
+At $`s = 1` the same integral is $`\int_{t > 1} S(t) / t^2`, where $`S(t)` is the sum of $`\chi k`
+over $`1 \le k \le t`. Using $`\|S(t)\| \le t` on $`(1, N]` and $`\|S(t)\| \le N` beyond gives
+$`\|L(1, \chi)\| \le 1 + \log N`, and hence $`\|L(1, \chi)\| \le (1 + t^{-1}) N^t` for every
+$`t > 0`. No primitivity is assumed, so these bounds also hold for imprimitive characters such as
+the product of two characters taken at the least common multiple of their levels. Combining the
+nonprincipal bound with the fractional-part bound on {name}`riemannZeta` and the Euler-factor bound
+on {name}`Nat.primeFactors` of $`N` also yields
+$`\|L(s, \chi)\| \le N (\|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re}(s))` on
+$`\operatorname{Re}(s) > 0` (away from $`s = 1` when $`\chi = 1`) for every character $`\chi` of
+level $`N`, principal or nonprincipal.
 
-The bounds on `Re(s) > 0` above are for the native analytic continuation, not the Dirichlet
-series (which need not converge absolutely in this half-plane). No zero-free hypothesis is
-required. On `Re s > 1` the Möbius series gives the level-independent lower bound
-`‖L(s, χ)‖ ≥ 1 / (1 + (Re s - 1)⁻¹)`
-(`DirichletCharacter.one_div_one_add_inv_sub_one_le_norm_LFunction`), and a corresponding bound
-for the L-function with the principal pole removed.
+The bounds on $`\operatorname{Re}(s) > 0` above are for the native analytic continuation, not the
+Dirichlet series (which need not converge absolutely in this half-plane). No zero-free hypothesis is
+required. On $`\operatorname{Re} s > 1` the Möbius series gives the level-independent lower bound
+$`\|L(s, \chi)\| \ge 1 / (1 + (\operatorname{Re} s - 1)^{-1})`
+({forward}`DirichletCharacter.one_div_one_add_inv_sub_one_le_norm_LFunction`), and a corresponding
+bound for the L-function with the principal pole removed.
 
-On `Re s > 1`, where the Dirichlet series converges absolutely, it is dominated termwise by that
-of `ζ`, so `‖L(s, χ)‖ ≤ ζ(Re s)` (`DirichletCharacter.norm_LFunction_le_riemannZeta_re`). On
-`Re(s) ≥ 1 + 1 / A`, `ζ(Re s) < 1 + 1 / (Re s - 1)` then gives `‖L(s, χ)‖ ≤ 1 + A`
-(`DirichletCharacter.norm_LSeries_le_one_add`).
+On $`\operatorname{Re} s > 1`, where the Dirichlet series converges absolutely, it is dominated
+termwise by that of $`\zeta`, so $`\|L(s, \chi)\| \le \zeta(\operatorname{Re} s)`
+({forward}`DirichletCharacter.norm_LFunction_le_riemannZeta_re`). On
+$`\operatorname{Re}(s) \ge 1 + 1 / A`,
+$`\zeta(\operatorname{Re} s) < 1 + 1 / (\operatorname{Re} s - 1)` then gives
+$`\|L(s, \chi)\| \le 1 + A` ({forward}`DirichletCharacter.norm_LSeries_le_one_add`).
 
 ## Provenance
 
-`DirichletCharacter.norm_LSeries_le_one_add` is adapted from `New.norm_LSeries_char_le` in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean`.
+{forward}`DirichletCharacter.norm_LSeries_le_one_add` is adapted from the source's lemma bounding
+the norm of the L-series of a Dirichlet character in grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+src/Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, the partial-summation construction and bounds
-  for Dirichlet L-functions, and the chapter on Siegel's theorem for the bound at `s = 1`.
+* H. Davenport, _Multiplicative Number Theory_, the partial-summation construction and bounds
+  for Dirichlet L-functions, and the chapter on Siegel's theorem for the bound at $`s = 1`.
 -/
 
 public section
@@ -70,7 +77,7 @@ namespace DirichletCharacter
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
 /-- Partial summation represents the continued L-function of a nonprincipal character on the
-whole half-plane `Re(s) > 0`. -/
+whole half-plane $`\operatorname{Re}(s) > 0`. -/
 theorem LFunction_eq_mul_integral (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     χ.LFunction s =
       s * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, χ k) * (t : ℂ) ^ (-(s + 1)) := by
@@ -92,15 +99,16 @@ theorem LFunction_eq_mul_integral (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     (by norm_num : (2 : ℂ) ∈ {z : ℂ | 0 < z.re}) heq) hs
 
 /-- On the right half-plane, the continued L-function of a nonprincipal character satisfies
-`‖L(s, χ)‖ ≤ N ‖s‖ / Re(s)`. For a primitive character, `N` is the conductor. -/
+$`\|L(s, \chi)\| \le N \|s\| / \operatorname{Re}(s)`. For a primitive character, {lean}`N` is the
+conductor. -/
 theorem norm_LFunction_le_level_mul_norm_div_re (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     ‖χ.LFunction s‖ ≤ (N : ℝ) * ‖s‖ / s.re := by
   rw [χ.LFunction_eq_mul_integral hχ hs]
   exact TauCeti.LSeries.norm_mul_integral_le_of_bound _ (χ.norm_sum_Icc_le_level hχ) hs
 
-/-- **A logarithmic bound for `L(1, χ)`.** The continued L-function of a nonprincipal character
-of level `N` satisfies `‖L(1, χ)‖ ≤ 1 + log N`. Primitivity is not assumed; for a primitive
-character, `N` is the conductor. -/
+/-- *A logarithmic bound for $`L(1, \chi)`.* The continued L-function of a nonprincipal character of
+level {lean}`N` satisfies $`\|L(1, \chi)\| \le 1 + \log N`. Primitivity is not assumed; for a
+primitive character, {lean}`N` is the conductor. -/
 theorem norm_LFunction_one_le_one_add_log (hχ : χ ≠ 1) :
     ‖χ.LFunction 1‖ ≤ 1 + Real.log N := by
   set f : ℝ → ℂ := fun t ↦ (∑ k ∈ Icc 1 ⌊t⌋₊, χ k) * (t : ℂ) ^ (-((1 : ℂ) + 1)) with hf
@@ -128,9 +136,9 @@ theorem norm_LFunction_one_le_one_add_log (hχ : χ ≠ 1) :
       (hint.mono_set Set.Ioc_subset_Ioi_self) (hint.mono_set (Set.Ioi_subset_Ioi hN))]
   exact (norm_add_le _ _).trans (by linarith)
 
-/-- **A power bound for `L(1, χ)`.** For every `t > 0`, the continued L-function of a nonprincipal
-character of level `N` satisfies `‖L(1, χ)‖ ≤ (1 + t⁻¹) N ^ t`. This is the logarithmic bound
-`norm_LFunction_one_le_one_add_log` with `log N ≤ N ^ t / t`. -/
+/-- *A power bound for $`L(1, \chi)`.* For every $`t > 0`, the continued L-function of a
+nonprincipal character of level {lean}`N` satisfies $`\|L(1, \chi)\| \le (1 + t^{-1}) N^t`. This is
+the logarithmic bound {name}`norm_LFunction_one_le_one_add_log` with $`\log N \le N^t / t`. -/
 theorem norm_LFunction_one_le_mul_rpow (hχ : χ ≠ 1) {t : ℝ} (ht : 0 < t) :
     ‖χ.LFunction 1‖ ≤ (1 + t⁻¹) * (N : ℝ) ^ t := by
   have hlog := Real.log_le_rpow_div (Nat.cast_nonneg N) ht
@@ -139,9 +147,9 @@ theorem norm_LFunction_one_le_mul_rpow (hχ : χ ≠ 1) {t : ℝ} (ht : 0 < t) :
     _ ≤ (N : ℝ) ^ t + (N : ℝ) ^ t / t := by linarith
     _ = (1 + t⁻¹) * (N : ℝ) ^ t := by ring
 
-/-- On `Re(s) > 0` (away from `s = 1` when `χ = 1`), the continued L-function of any Dirichlet
-character of level `N` — principal or nonprincipal — satisfies
-`‖L(s, χ)‖ ≤ N (‖s - 1‖⁻¹ + 1 + ‖s‖ / Re(s))`. -/
+/-- On $`\operatorname{Re}(s) > 0` (away from $`s = 1` when $`\chi = 1`), the continued L-function
+of any Dirichlet character of level {lean}`N` — principal or nonprincipal — satisfies
+$`\|L(s, \chi)\| \le N (\|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re}(s))`. -/
 theorem norm_LFunction_le {s : ℂ} (hs : 0 < s.re) (h1 : s ≠ 1 ∨ χ ≠ 1) :
     ‖χ.LFunction s‖ ≤ (N : ℝ) * (‖s - 1‖⁻¹ + 1 + ‖s‖ / s.re) := by
   by_cases hχ : χ = 1
@@ -156,9 +164,11 @@ theorem norm_LFunction_le {s : ℂ} (hs : 0 < s.re) (h1 : s ≠ 1 ∨ χ ≠ 1) 
       _ ≤ (N : ℝ) * (‖s - 1‖⁻¹ + 1 + ‖s‖ / s.re) :=
           mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) (Nat.cast_nonneg N)
 
-/-- On `Re s > 1`, the norm of the L-function is bounded below by `1 / (1 + (Re s - 1)⁻¹)`,
-independently of the level: `‖L(s, χ)‖ ≥ ζ(2 Re s) / ζ(Re s)`, with `ζ(2 Re s) > 1` and
-`ζ(Re s) < 1 + (Re s - 1)⁻¹`. -/
+/-- On $`\operatorname{Re} s > 1`, the norm of the L-function is bounded below by
+$`1 / (1 + (\operatorname{Re} s - 1)^{-1})`, independently of the level:
+$`\|L(s, \chi)\| \ge \zeta(2 \operatorname{Re} s) / \zeta(\operatorname{Re} s)`, with
+$`\zeta(2 \operatorname{Re} s) > 1` and
+$`\zeta(\operatorname{Re} s) < 1 + (\operatorname{Re} s - 1)^{-1}`. -/
 theorem one_div_one_add_inv_sub_one_le_norm_LFunction {s : ℂ} (hs : 1 < s.re) :
     1 / (1 + (s.re - 1)⁻¹) ≤ ‖χ.LFunction s‖ := by
   have hζ := TauCeti.norm_riemannZeta_lt_one_add_one_div_sub_one (s := (s.re : ℂ))
@@ -172,8 +182,8 @@ theorem one_div_one_add_inv_sub_one_le_norm_LFunction {s : ℂ} (hs : 1 < s.re) 
   push_cast at hnum
   exact div_le_div₀ (norm_nonneg _) hnum hden (by simpa [one_div] using hζ.le)
 
-/-- On `Re s > 1`, the norm of the pole-removed L-function is bounded below by
-`min 1 ‖s - 1‖ / (1 + (Re s - 1)⁻¹)`, independently of the level. -/
+/-- On $`\operatorname{Re} s > 1`, the norm of the pole-removed L-function is bounded below by
+$`\min 1 \|s - 1\| / (1 + (\operatorname{Re} s - 1)^{-1})`, independently of the level. -/
 theorem min_one_norm_sub_one_div_le_norm_entireLFunction {s : ℂ} (hs : 1 < s.re) :
     min 1 ‖s - 1‖ / (1 + (s.re - 1)⁻¹) ≤ ‖χ.entireLFunction s‖ := by
   have hL := χ.one_div_one_add_inv_sub_one_le_norm_LFunction hs
@@ -187,16 +197,17 @@ theorem min_one_norm_sub_one_div_le_norm_entireLFunction {s : ℂ} (hs : 1 < s.r
   · rw [entireLFunction_of_ne_one hχ]
     exact (mul_le_mul_of_nonneg_right (min_le_left _ _) hnonneg).trans (by simpa using hL)
 
-/-- On `Re s > 1` the Dirichlet series of `χ` is dominated termwise by that of `ζ`:
-`‖L(s, χ)‖ ≤ ζ(Re s)`, for every Dirichlet character `χ`. -/
+/-- On $`\operatorname{Re} s > 1` the Dirichlet series of {lean}`χ` is dominated termwise by that of
+$`\zeta`: $`\|L(s, \chi)\| \le \zeta(\operatorname{Re} s)`, for every Dirichlet character {lean}`χ`.
+-/
 theorem norm_LFunction_le_riemannZeta_re {s : ℂ} (hs : 1 < s.re) :
     ‖χ.LFunction s‖ ≤ (riemannZeta s.re).re := by
   rw [χ.LFunction_eq_LSeries hs]
   exact TauCeti.norm_LSeries_le_riemannZeta_re (fun n ↦ χ.norm_le_one n) hs
 
 omit [NeZero N] in
-/-- If `Re s ≥ 1 + 1 / A` with `A > 0`, then the Dirichlet series of `χ` has
-`‖L(s, χ)‖ ≤ 1 + A`. -/
+/-- If $`\operatorname{Re} s \ge 1 + 1 / A` with $`A > 0`, then the Dirichlet series of {lean}`χ`
+has $`\|L(s, \chi)\| \le 1 + A`. -/
 theorem norm_LSeries_le_one_add {s : ℂ} {A : ℝ} (hA : 0 < A) (hs : 1 + 1 / A ≤ s.re) :
     ‖LSeries (fun n ↦ χ n) s‖ ≤ 1 + A := by
   -- The series is dominated termwise by `ζ(Re s) < 1 + 1 / (Re s - 1)`.

@@ -13,52 +13,62 @@ import TauCeti.NumberTheory.DiophantineApproximation.Roth.ValueBounds
 import TauCeti.NumberTheory.Height.Basic
 import TauCeti.NumberTheory.Height.NumberField
 import TauCeti.RingTheory.MvPolynomial.Abv.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The key inequality of Roth's theorem over a number field
 
-Let `K` be a number field, `F` a field extension of `K`, and fix finite sets `Sinf` of infinite
-places and `Sfin` of finite places of `K`, and at each such place `v` an absolute value `w v` of
-`F` lying over `v`. Let `Q` be a polynomial over `K` in variables indexed by `ι`, with partial
-degrees `degreeOf j Q ≤ d j`, and let `β : ι → K` be a point with `Q(β) ≠ 0`. Suppose that at every
-place `v` of `Sinf` and `Sfin` the image of `Q` over `F` has weighted index at least `t`, with the
-weights `d`, at a point `(α j v)_j` of targets in `F`, and that every coordinate `β j` is close to
-its target there: its local approximation factor `min 1 (w v (β j - α j v)) ^ mult` is at most
-`H(β j) ^ (-θ v)`, where `H` is the relative height. If `D ≤ d j h(β j)` for every `j`, then
+Let $`K` be a number field, $`F` a field extension of $`K`, and fix finite sets $`\mathrm{Sinf}` of
+infinite places and $`\mathrm{Sfin}` of finite places of $`K`, and at each such place $`v` an
+absolute value $`w(v)` of $`F` lying over $`v`. Let $`Q` be a polynomial over $`K` in variables
+indexed by $`\iota`, with partial degrees $`\operatorname{degreeOf}(j, Q) \le d(j)`, and let
+$`\beta : \iota \to K` be a point with $`Q(\beta) \ne 0`. Suppose that at every place $`v` of
+$`\mathrm{Sinf}` and $`\mathrm{Sfin}` the image of $`Q` over $`F` has weighted index at least $`t`,
+with the weights $`d`, at a point $`(\alpha j v)_j` of targets in $`F`, and that every coordinate
+$`\beta j` is close to its target there: its local approximation factor
+$`\min(1, w(v)(\beta(j) - \alpha(j, v)))^{\operatorname{mult}}` is at most
+$`H(\beta j)^{-\theta v}`, where $`H` is the relative height. If $`D \le d j h(\beta j)` for every
+$`j`, then
 
-```text
+```
 t D ∑ v, θ v ≤ h(Q) + ∑ j, d j h(β j) + 2 ∑ j, d j ∑ v, mult v log (2 max(w v (α j v), 1))
               + 2 [K : ℚ] ∑ j, log (d j + 1)
 ```
 
-in relative logarithmic heights (`NumberField.mul_mul_sum_le_logHeight_add_of_le_weightedIndex`).
-This is Bombieri–Gubler's comparison of an upper bound for `Q(β)` at every place with the product
-formula, Steps III–V of the proof of Theorem 6.4.1. At a place of `Sinf` or `Sfin` the value
-`Q(β)` is bounded through the Taylor expansion of `Q` at the target point, where only multi-indices
-of weight at least `t` survive; at every other place it is bounded trivially. Both bounds carry the
-local factor of the coefficients of `Q` and the factors `max (v (β j), 1) ^ d j`, so their product
-over all places is `H(Q) ∏ j, H(β j) ^ d j` by the product formula, and no height is charged twice.
+in relative logarithmic heights
+({forward}`NumberField.mul_mul_sum_le_logHeight_add_of_le_weightedIndex`). This is Bombieri–Gubler's
+comparison of an upper bound for $`Q(\beta)` at every place with the product formula, Steps III–V of
+the proof of Theorem 6.4.1. At a place of $`\mathrm{Sinf}` or $`\mathrm{Sfin}` the value $`Q(\beta)`
+is bounded through the Taylor expansion of $`Q` at the target point, where only multi-indices of
+weight at least $`t` survive; at every other place it is bounded trivially. Both bounds carry the
+local factor of the coefficients of $`Q` and the factors $`\max (v (\beta j), 1)^d j`, so their
+product over all places is $`H(Q) \prod_j H(\beta(j))^{d(j)}` by the product formula, and no height
+is charged twice.
 
-In Roth's proof the polynomial `Q` is a Hasse derivative of an auxiliary polynomial `P` with a large
-index at the targets, chosen not to vanish at `β` and of order the index of `P` at `β`.
-`NumberField.mul_mul_sum_le_logHeight_add_of_weightedIndex_le` states the inequality for `P`
-itself: if `P` has index at least `t` at the targets and at most `s` at `β`, then `t - s` takes the
-place of `t`, at the cost of `[K : ℚ] log 2 ∑ j, d j` in the height.
+In Roth's proof the polynomial $`Q` is a Hasse derivative of an auxiliary polynomial $`P` with a
+large index at the targets, chosen not to vanish at $`\beta` and of order the index of $`P` at
+$`\beta`. {forward}`NumberField.mul_mul_sum_le_logHeight_add_of_weightedIndex_le` states the
+inequality for $`P` itself: if $`P` has index at least $`t` at the targets and at most $`s` at
+$`\beta`, then $`t - s` takes the place of $`t`, at the cost of
+$`[K : \mathbb{Q}] \log 2 \sum_j d(j)` in the height.
 
-With `θ v = κ c v / N` for an approximation class `c` of side `1 / N`, the sum `∑ v, θ v` is at
-least `(1 - |S| / N) κ`, while `t` is close to half the number of variables and the remaining
-terms are small against `D`; for `κ > 2` this is the contradiction that proves Roth's theorem.
+With $`\theta v = \kappa c v / N` for an approximation class $`c` of side $`1 / N`, the sum
+$`\sum_v \theta(v)` is at least $`(1 - |S| / N) \kappa`, while $`t` is close to half the number of
+variables and the remaining terms are small against $`D`; for $`\kappa > 2` this is the
+contradiction that proves Roth's theorem.
 
 ## Main results
 
-* `NumberField.mul_mul_sum_le_logHeight_add_of_le_weightedIndex`: the key inequality for a
-  polynomial that does not vanish at `β`.
-* `NumberField.mul_mul_sum_le_logHeight_add_of_weightedIndex_le`: the key inequality for a
-  polynomial of index at most `s` at `β`.
+* {forward}`NumberField.mul_mul_sum_le_logHeight_add_of_le_weightedIndex`: the key inequality for a
+  polynomial that does not vanish at $`\beta`.
+* {forward}`NumberField.mul_mul_sum_le_logHeight_add_of_weightedIndex_le`: the key inequality for a
+  polynomial of index at most $`s` at $`\beta`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Theorem 6.4.1, Steps III–V of the proof.
 -/
 
@@ -77,9 +87,9 @@ section Table
 
 variable {Q : MvPolynomial ι K} {d : ι → ℕ} {β : ι → K}
 
-/-- The local sup norm of the multiplication table `(c_s ∏ j, β j ^ e j)_{s, e}`, with `s` running
-over the monomials of `Q` and `e ≤ d`, is at least the largest coefficient of `Q` times
-`∏ j, max (v (β j), 1) ^ d j`. -/
+/-- The local sup norm of the multiplication table $`(c_s \prod_j \beta(j)^{e(j)})_{s, e}`, with
+$`s` running over the monomials of {lean}`Q` and $`e \le d`, is at least the largest coefficient of
+{lean}`Q` times {lean}`∏ j, max (v (β j), 1) ^ d j`. -/
 private theorem iSup_coeff_mul_prod_le (v : AbsoluteValue K ℝ) :
     (⨆ s : Q.support, v (Q.coeff s)) * ∏ j, max (v (β j)) 1 ^ d j ≤
       ⨆ p : Q.support × (∀ j, Fin (d j + 1)), v (Q.coeff p.1 * ∏ j, β j ^ (p.2 j : ℕ)) := by
@@ -98,8 +108,9 @@ private theorem iSup_coeff_mul_prod_le (v : AbsoluteValue K ℝ) :
 
 variable [Height.AdmissibleAbsValues K]
 
-/-- The multiplication table `(c_s ∏ j, β j ^ e j)_{s, e}` of the coefficients of `Q ≠ 0` and the
-monomials `e ≤ d` at `β` has height `H(Q) ∏ j, H(β j) ^ d j`. -/
+/-- The multiplication table $`(c_s \prod_j \beta(j)^{e(j)})_{s, e}` of the coefficients of
+$`Q \ne 0` and the monomials $`e \le d` at {lean}`β` has height $`H(Q) \prod_j H(\beta(j))^{d(j)}`.
+-/
 private theorem mulHeight_coeff_mul_prod (hQ : Q ≠ 0) :
     mulHeight (fun p : Q.support × (∀ j, Fin (d j + 1)) ↦ Q.coeff p.1 * ∏ j, β j ^ (p.2 j : ℕ)) =
       Q.mulHeight * ∏ j, mulHeight₁ (β j) ^ d j := by
@@ -121,10 +132,11 @@ section Local
 
 variable {F : Type*} [Field F] [Algebra K F]
 
-/-- If `min 1 (w (β j - a j)) ^ n ≤ H(β j) ^ (-θ)` for every `j`, with `D ≤ d j h(β j)`, then every
-multi-index `μ ≤ d` of weight `∑ j, μ j / d j ≥ t` has
-`∏ j, w (β j - a j) ^ μ j ≤ ∏ j, (2 max (v (β j), 1) max (w (a j), 1)) ^ d j ·
-exp (-(θ / n) t D)`. -/
+/-- If $`\min 1 (w (\beta j - a j))^n \le H(\beta j)^{-\theta}` for every $`j`, with
+$`D \le d j h(\beta j)`, then every multi-index $`\mu \le d` of weight {lean}`∑ j, μ j / d j ≥ t`
+has
+$`\prod_j w(\beta(j) - a(j))^{\mu(j)} \le \prod_j (2 \max(v(\beta(j)), 1) \max(w(a(j)), 1))^{d(j)} \cdot \exp(-(\theta / n) t D)`.
+-/
 private theorem prod_apply_sub_pow_le [NumberField K] {v : AbsoluteValue K ℝ}
     {w : AbsoluteValue F ℝ} [w.LiesOver v] {n : ℕ} (hn : 0 < n) {d : ι → ℕ} {β : ι → K}
     {a : ι → F} {θ t D : ℝ} (hθ : 0 ≤ θ) (hD : 0 ≤ D) (hDβ : ∀ j, D ≤ d j * logHeight₁ (β j))
@@ -179,10 +191,11 @@ private theorem prod_apply_sub_pow_le [NumberField K] {v : AbsoluteValue K ℝ}
 variable [NumberField K] {v : AbsoluteValue K ℝ} {w : AbsoluteValue F ℝ} [w.LiesOver v] {n : ℕ}
   {Q : MvPolynomial ι K} {d : ι → ℕ} {a : ι → F} {t : ℝ} {β : ι → K} {θ D : ℝ}
 
-/-- **The value of `Q` at `β` at a place of `S`.** If the image of `Q` over `F` has weighted index
-at least `t` at `a`, and `β` approximates `a` at `w` as in `prod_apply_sub_pow_le`, then `v (Q(β))`
-is at most the largest coefficient of `Q` times `∏ j, max (v (β j), 1) ^ d j`, times
-`(∏ j, (d j + 1)) ^ 2 (∏ j, (2 max (w (a j), 1)) ^ d j) ^ 2 · exp (-(θ / n) t D)`. -/
+/-- *The value of {lean}`Q` at {lean}`β` at a place of $`S`.* If the image of {lean}`Q` over
+{lean}`F` has weighted index at least {lean}`t` at {lean}`a`, and {lean}`β` approximates {lean}`a`
+at {lean}`w` as in {name}`prod_apply_sub_pow_le`, then $`v (Q(\beta))` is at most the largest
+coefficient of {lean}`Q` times {lean}`∏ j, max (v (β j), 1) ^ d j`, times
+$`(\prod_j (d(j) + 1))^2 (\prod_j (2 \max(w(a(j)), 1))^{d(j)})^2 \cdot \exp(-(\theta / n) t D)`. -/
 private theorem apply_eval_le_of_liesOver (hn : 0 < n) (hd : ∀ j, Q.degreeOf j ≤ d j)
     (ht : ENNReal.ofReal t ≤ weightedIndex d a (Q.map (algebraMap K F))) (hθ : 0 ≤ θ) (hD : 0 ≤ D)
     (hDβ : ∀ j, D ≤ d j * logHeight₁ (β j))
@@ -196,8 +209,8 @@ private theorem apply_eval_le_of_liesOver (hn : 0 < n) (hd : ∀ j, Q.degreeOf j
   simp only [mul_pow, prod_mul_distrib]
   ring
 
-/-- **The value of `Q` at `β` at a nonarchimedean place of `S`**, as `apply_eval_le_of_liesOver`
-without the factor `(∏ j, (d j + 1)) ^ 2`. -/
+/-- *The value of {lean}`Q` at {lean}`β` at a nonarchimedean place of $`S`*, as
+{name}`apply_eval_le_of_liesOver` without the factor {lean}`(∏ j, (d j + 1)) ^ 2`. -/
 private theorem apply_eval_le_of_liesOver_of_isNonarchimedean (hw : IsNonarchimedean w)
     (hn : 0 < n) (hd : ∀ j, Q.degreeOf j ≤ d j)
     (ht : ENNReal.ofReal t ≤ weightedIndex d a (Q.map (algebraMap K F))) (hθ : 0 ≤ θ) (hD : 0 ≤ D)
@@ -229,9 +242,9 @@ section ProductFormula
 
 variable [NumberField K]
 
-/-- The bounds of the key inequality at the places, with a factor `c` at every infinite place and a
-factor `G a` at every place `a` of `Sinf` and `Sfin`, multiply to
-`c ^ [K : ℚ] ∏ a, G a ^ weight`. -/
+/-- The bounds of the key inequality at the places, with a factor {lean}`c` at every infinite place
+and a factor $`G(a)` at every place $`a` of {lean}`Sinf` and {lean}`Sfin`, multiply to
+$`c^{[K : \mathbb{Q}]} \prod_a G(a)^{\operatorname{weight}}`. -/
 private theorem prod_pow_mult_mul_prod_eq {Sinf : Finset (InfinitePlace K)}
     {Sfin : Finset (FinitePlace K)} [DecidablePred (· ∈ Sinf)] [DecidablePred (· ∈ Sfin)] (c : ℝ)
     (G : Sinf ⊕ Sfin → ℝ) :
@@ -308,10 +321,12 @@ private theorem log_mulHeight_mul_pow_mul_prod (Q : MvPolynomial ι K) (d : ι �
     ← MvPolynomial.logHeight_eq_log_mulHeight, ← logHeight₁_eq_log_mulHeight₁]
   ring
 
-/-- **The product formula against the local bounds for `Q(β)`.** Under the hypotheses of the key
-inequality, `1` is at most `H(Q) ∏ j, H(β j) ^ d j` times `(∏ j, (d j + 1)) ^ (2 [K : ℚ])` times
-the product over the places `v` of `Sinf` and `Sfin` of
-`((∏ j, (2 max (w v (α j v), 1)) ^ d j) ^ 2 exp (-(θ v / weight v) t D)) ^ weight v`. -/
+/-- *The product formula against the local bounds for $`Q(\beta)`.* Under the hypotheses of the key
+inequality, $`1` is at most $`H(Q) \prod_j H(\beta(j))^{d(j)}` times
+$`(\prod_j (d(j) + 1))^{2 [K : \mathbb{Q}]}` times the product over the places $`v` of {lean}`Sinf`
+and {lean}`Sfin` of
+$`((\prod_j (2 \max(w(v)(\alpha(j, v)), 1))^{d(j)})^2 \exp(-(\theta(v) / \operatorname{weight}(v)) t D))^{\operatorname{weight}(v)}`.
+-/
 private theorem one_le_mulHeight_mul_pow_mul_prod
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     (α : ι → AbsoluteValue K ℝ → F) {Q : MvPolynomial ι K} {d : ι → ℕ}
@@ -369,16 +384,17 @@ private theorem one_le_mulHeight_mul_pow_mul_prod
   · have hv' : IsNonarchimedean v.val := v.add_le
     exact (hv'.apply_eval_le hd (abv_coeff_le_iSup_support v.val Q) β).trans (hx v.val)
 
-/-- **The key inequality of Roth's theorem over a number field** (Bombieri–Gubler, Theorem 6.4.1,
-Steps III–V of the proof). Let `w v` lie over `v` at every place of `Sinf` and `Sfin`, and let `Q`
-have partial degrees `degreeOf j Q ≤ d j` and its image over `F` weighted index at least `t` at the
-point `(α j v)_j` of targets at every such place `v`. Let `β : ι → K` with `Q(β) ≠ 0` approximate
-the targets: `approxFactor (α j) (β j) v ≤ H(β j) ^ (-θ v)` with `θ v ≥ 0`, at every place `v` and
-for every `j`. If `0 ≤ D ≤ d j h(β j)` for every `j`, then, in relative logarithmic heights,
-`t D ∑ v, θ v` is at most
-`h(Q) + ∑ j, d j h(β j) + 2 ∑ j, d j ∑ v, mult v log (2 max (w v (α j v), 1)) +
-2 [K : ℚ] ∑ j, log (d j + 1)`, the sum over `v` running over the places of `Sinf` and `Sfin` with
-weight `mult v` at an infinite place and `1` at a finite one. -/
+/-- *The key inequality of Roth's theorem over a number field* (Bombieri–Gubler, Theorem 6.4.1,
+Steps III–V of the proof). Let $`w(v)` lie over $`v` at every place of {lean}`Sinf` and
+{lean}`Sfin`, and let {lean}`Q` have partial degrees $`\operatorname{degreeOf}(j, Q) \le d(j)` and
+its image over {lean}`F` weighted index at least {lean}`t` at the point $`(\alpha j v)_j` of targets
+at every such place $`v`. Let $`\beta : \iota \to K` with $`Q(\beta) \ne 0` approximate the targets:
+$`\operatorname{approxFactor}(\alpha(j), \beta(j), v) \le H(\beta(j))^{-\theta(v)}` with
+$`\theta v \ge 0`, at every place $`v` and for every $`j`. If $`0 \le D \le d j h(\beta j)` for
+every $`j`, then, in relative logarithmic heights, $`t D \sum_v \theta(v)` is at most
+$`h(Q) + \sum_j d(j) h(\beta(j)) + 2 \sum_j d(j) \sum_v \operatorname{mult}(v) \log(2 \max(w(v)(\alpha(j, v)), 1)) + 2 [K : \mathbb{Q}] \sum_j \log(d(j) + 1)`,
+the sum over $`v` running over the places of {lean}`Sinf` and {lean}`Sfin` with weight
+$`\operatorname{mult}(v)` at an infinite place and $`1` at a finite one. -/
 theorem mul_mul_sum_le_logHeight_add_of_le_weightedIndex
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     (α : ι → AbsoluteValue K ℝ → F) {Q : MvPolynomial ι K} {d : ι → ℕ}
@@ -402,17 +418,17 @@ theorem mul_mul_sum_le_logHeight_add_of_le_weightedIndex
   linarith
 
 
-/-- **The key inequality of Roth's theorem over a number field, for the auxiliary polynomial**
-(Bombieri–Gubler, Theorem 6.4.1, Steps III–V of the proof). Let `w v` lie over `v` at every place
-of `Sinf` and `Sfin`, and let `P` have partial degrees `degreeOf j P ≤ d j`, its image over `F`
-weighted index at least `t` at the point `(α j v)_j` of targets at every such place `v`, and
-weighted index at most `s` at `β : ι → K`. Let `β` approximate the targets:
-`approxFactor (α j) (β j) v ≤ H(β j) ^ (-θ v)` with `θ v ≥ 0`, at every place `v` and for every
-`j`. If `0 ≤ D ≤ d j h(β j)` for every `j`, then, in relative logarithmic heights,
-`(t - s) D ∑ v, θ v` is at most
-`h(P) + [K : ℚ] log 2 ∑ j, d j + ∑ j, d j h(β j) +
-2 ∑ j, d j ∑ v, mult v log (2 max (w v (α j v), 1)) +
-2 [K : ℚ] ∑ j, log (d j + 1)`. -/
+/-- *The key inequality of Roth's theorem over a number field, for the auxiliary polynomial*
+(Bombieri–Gubler, Theorem 6.4.1, Steps III–V of the proof). Let $`w(v)` lie over $`v` at every place
+of {lean}`Sinf` and {lean}`Sfin`, and let {lean}`P` have partial degrees
+$`\operatorname{degreeOf}(j, P) \le d(j)`, its image over {lean}`F` weighted index at least
+{lean}`t` at the point $`(\alpha j v)_j` of targets at every such place $`v`, and weighted index at
+most {lean}`s` at $`\beta : \iota \to K`. Let {lean}`β` approximate the targets:
+$`\operatorname{approxFactor}(\alpha(j), \beta(j), v) \le H(\beta(j))^{-\theta(v)}` with
+$`\theta v \ge 0`, at every place $`v` and for every $`j`. If $`0 \le D \le d j h(\beta j)` for
+every $`j`, then, in relative logarithmic heights, $`(t - s) D \sum_v \theta(v)` is at most
+$`h(P) + [K : \mathbb{Q}] \log 2 \sum_j d(j) + \sum_j d(j) h(\beta(j)) + 2 \sum_j d(j) \sum_v \operatorname{mult}(v) \log(2 \max(w(v)(\alpha(j, v)), 1)) + 2 [K : \mathbb{Q}] \sum_j \log(d(j) + 1)`.
+-/
 theorem mul_mul_sum_le_logHeight_add_of_weightedIndex_le
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     (α : ι → AbsoluteValue K ℝ → F) {P : MvPolynomial ι K} {d : ι → ℕ}

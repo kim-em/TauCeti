@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.FrobeniusCoset
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.RepresentationTheory.LinearCharacter.QuadraticCoset
 
+set_option doc.verso true
+
 /-!
 # Splitting criteria for cyclotomic Frobenius cosets
 
@@ -25,9 +27,9 @@ namespace MonoidHom
 
 variable {N : ℕ} {G : Type*} [Group G] [NeZero N] {R : Type*} [CommRing R] [IsDomain R]
 
-/-- A prime dividing the conductor of the pulled-back quadratic character has a nontrivial
-inertia image. If every unit reducing to `1` on the prime-to-`d` part and killed by the pullback
-also lies in `f.ker`, that image consists of the identity and one element with character `-1`. -/
+/-- A prime dividing the conductor of the pulled-back quadratic character has a nontrivial inertia
+image. If every unit reducing to $`1` on the prime-to-{lean}`d` part and killed by the pullback also
+lies in {lean}`f.ker`, that image consists of the identity and one element with character $`-1`. -/
 theorem exists_coe_cyclotomicInertia_eq_pair (f : (ZMod N)ˣ →* G) (χ : G →* Rˣ)
     {d : ℕ} (hd : d.Prime) (hχ : χ * χ = 1)
     (hcond : d ∣ conductor (MulChar.ofUnitHom (χ.comp f)))
@@ -52,7 +54,7 @@ theorem exists_coe_cyclotomicInertia_eq_pair (f : (ZMod N)ˣ →* G) (χ : G →
   · exact Set.insert_subset_iff.mpr
       ⟨(f.cyclotomicInertia d).one_mem, Set.singleton_subset_iff.mpr hσ⟩
 
-/-- When the primitive character inducing the pullback takes value `1` at a prime, the image
+/-- When the primitive character inducing the pullback takes value $`1` at a prime, the image
 of inertia and every element of its first Frobenius coset lie in the character kernel. -/
 theorem cyclotomicInertia_le_ker_and_apply_eq_one_of_primitiveCharacter_apply_eq_one
     {A : Type*} [CommMonoidWithZero A]

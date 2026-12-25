@@ -9,48 +9,62 @@ public import TauCeti.NumberTheory.DirichletCharacter.Voronoi.Bernoulli
 import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.DirichletCharacter.BernoulliBounds
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bounded integer with the Stickelberger property
 
-For `N ≥ 1` and `e ≥ 1`, a natural number `X` has the *Stickelberger property* for `(N, e)` if
+For $`N \ge 1` and $`e \ge 1`, a natural number $`X` has the _Stickelberger property_ for $`(N, e)`
+if
 
-* for every prime `l`, some `c ≡ 1 mod N` prime to `l` has `(cᵉ - 1)(cᵉ⁺¹ - 1) ∣ X`, and
-* for every `c ≡ 1 mod N` and every Dirichlet character `ψ` modulo `N` with values in a
-  commutative ring `O` and `ψ(-1) = -(-1)ᵉ`, there is `w ∈ O` with
-  `(cᵉ⁺¹ - 1) X ≡ 2 w ∑_{a < N m} ψ(a) aᵉ ⌊c a / (N m)⌋ mod m` for every `m` prime to `c`.
+* for every prime $`l`, some $`c \equiv 1 \pmod{N}` prime to $`l` has
+  $`(c^e - 1)(c^{e+1} - 1) \mid X`, and
+* for every $`c \equiv 1 \pmod{N}` and every Dirichlet character $`\psi` modulo $`N` with values in
+  a commutative ring $`O` and $`\psi(-1) = -(-1)^e`, there is $`w \in O` with
+  $`(c^{e+1} - 1) X \equiv 2 w \sum_{a < N m} \psi(a) a^e \lfloor c a / (N m) \rfloor \pmod{m}` for
+  every $`m` prime to $`c`.
 
-The explicit integer `TauCeti.stickelbergerWitness N e` is the product of the factors
-`(cᵉ - 1)(cᵉ⁺¹ - 1)` for `c = N + 1` and `c = 2N + 1`, which are coprime, with
-`2 ((e+2)! / Pₑ₊₂) |det|`, where `det` is the Bernoulli group determinant
-`TauCeti.bernoulliGroupDet N (e + 1)` and `Pₑ₊₂ = primorial (e + 2)`. The determinant is nonzero,
-and it is divisible by twice the Bernoulli sum of every character of the right parity; the twisted
-Voronoi congruence `DirichletCharacter.dvd_mul_sum_primorialBernoulli_sub_floor_sum` turns this
-divisibility into the congruence of the second condition. The size bound
-`X ≤ 2 ^ (N + e + 3) ^ 6` comes from `TauCeti.abs_bernoulliGroupDet_le`.
+The explicit integer {forward}`TauCeti.stickelbergerWitness` applied to $`N` and $`e` is the product
+of the factors $`(c^e - 1)(c^{e+1} - 1)` for $`c = N + 1` and $`c = 2N + 1`, which are coprime, with
+$`2 ((e+2)! / P_{e+2}) |\det|`, where $`\det` is the Bernoulli group determinant
+{name}`TauCeti.bernoulliGroupDet` applied to $`N` and $`e + 1`, and
+$`P_{e+2} = \operatorname{primorial}(e + 2)`. The determinant
+is nonzero, and it is divisible by twice the Bernoulli sum of every character of the
+right parity; the twisted Voronoi congruence
+{name}`DirichletCharacter.dvd_mul_sum_primorialBernoulli_sub_floor_sum` turns this divisibility into
+the congruence of the second condition. The size bound $`X \le 2^{N + e + 3^6}` comes from
+{name}`TauCeti.abs_bernoulliGroupDet_le`.
 
 ## Main definitions
 
-* `TauCeti.HasStickelbergerProperty N e X`: the Stickelberger property of `X` for `(N, e)`.
-* `TauCeti.stickelbergerWitness N e`: the explicit integer above.
+* {forward_lean}`TauCeti.HasStickelbergerProperty N e X`: the Stickelberger property of $`X` for
+  $`(N, e)`.
+* {forward}`TauCeti.stickelbergerWitness` applied to $`N` and $`e`: the explicit integer above.
 
 ## Main results
 
-* `TauCeti.hasStickelbergerProperty_stickelbergerWitness`: it has the Stickelberger property.
-* `TauCeti.stickelbergerWitness_pos`, `TauCeti.stickelbergerWitness_le`: for `e ≥ 1` it is
-  positive, and it is at most `2 ^ (N + e + 3) ^ 6`.
-* `TauCeti.exists_hasStickelbergerProperty`: for `e ≥ 1` there is an integer
-  `0 < X ≤ 2 ^ (N + e + 3) ^ 6` with the Stickelberger property for `(N, e)`.
+* {forward}`TauCeti.hasStickelbergerProperty_stickelbergerWitness`: it has the Stickelberger
+  property.
+* {forward}`TauCeti.stickelbergerWitness_pos`, {forward}`TauCeti.stickelbergerWitness_le`: for
+  $`e \ge 1` it is positive, and it is at most $`2^{N + e + 3^6}`.
+* {forward}`TauCeti.exists_hasStickelbergerProperty`: for $`e \ge 1` there is an integer
+  $`0 < X \le 2^{N + e + 3^6}` with the Stickelberger property for $`(N, e)`.
 
 ## Provenance
 
 Adapted from the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, Apache 2.0, which
-descends from https://github.com/lsernau/grh-lean), file `src/Lib/Cyclotomic/Voronoi.lean`,
-declarations `New.OddPart.IsStickelbergerBound` and `New.OddPart.exists_isStickelbergerBound`,
-and from https://github.com/TauCetiProject/TauCeti/pull/47078 by sqrt-of-2. Here the congruence
-holds in every commutative ring, and the Voronoi step is Tau Ceti's
-`DirichletCharacter.dvd_mul_sum_primorialBernoulli_sub_floor_sum`.
+(https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, which descends from
+https://github.com/lsernau/grh-lean), file [src/Lib/Cyclotomic/Voronoi.lean][Voronoi], declarations
+the source's Stickelberger bound predicate and the source's theorem that such a bound exists, and
+from https://github.com/TauCetiProject/TauCeti/pull/47078 by sqrt-of-2. Here the congruence holds in
+every commutative ring, and the Voronoi step is Tau Ceti's
+{name}`DirichletCharacter.dvd_mul_sum_primorialBernoulli_sub_floor_sum`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[Voronoi]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cyclotomic/Voronoi.lean
 -/
 
 public section
@@ -61,24 +75,30 @@ namespace TauCeti
 
 universe u
 
-/-- **The Stickelberger property** of a natural number `X` for `(N, e)`: for every prime `l`, some
-`c ≡ 1 mod N` prime to `l` has `(cᵉ - 1)(cᵉ⁺¹ - 1) ∣ X`; and for every `c ≡ 1 mod N` and every
-Dirichlet character `ψ` modulo `N` with `ψ(-1) = -(-1)ᵉ`, some `w` has
-`(cᵉ⁺¹ - 1) X ≡ 2 w ∑_{a < N m} ψ(a) aᵉ ⌊c a / (N m)⌋` modulo every `m` prime to `c`. -/
+/-- *The Stickelberger property* of a natural number {lean}`X` for $`(N, e)`: for every prime $`l`,
+some $`c \equiv 1 \pmod{N}` prime to $`l` has $`(c^e - 1)(c^{e+1} - 1) \mid X`; and for every
+$`c \equiv 1 \pmod{N}` and every Dirichlet character $`\psi` modulo {lean}`N` with
+$`\psi(-1) = -(-1)^e`, some $`w` has
+$`(c^{e+1} - 1) X \equiv 2 w \sum_{a < N m} \psi(a) a^e \lfloor c a / (N m)\rfloor` modulo every
+$`m` prime to $`c`. -/
 structure HasStickelbergerProperty (N e X : ℕ) : Prop where
-  /-- For every prime `l`, some `c ≡ 1 mod N` prime to `l` has `(cᵉ - 1)(cᵉ⁺¹ - 1) ∣ X`. -/
+  /-- For every prime {lean}`l`, some $`c \equiv 1 \pmod{N}` prime to {lean}`l` has
+  $`(c^e - 1)(c^{e+1} - 1) \mid X`. -/
   exists_modEq_one_coprime_dvd {l : ℕ} (hl : l.Prime) :
     ∃ c : ℕ, c ≡ 1 [MOD N] ∧ c.Coprime l ∧ (c ^ e - 1) * (c ^ (e + 1) - 1) ∣ X
-  /-- For `c ≡ 1 mod N` and a character `ψ` modulo `N` with `ψ(-1) = -(-1)ᵉ`, one `w` has
-  `(cᵉ⁺¹ - 1) X ≡ 2 w ∑_{a < N m} ψ(a) aᵉ ⌊c a / (N m)⌋` modulo every `m` prime to `c`. -/
+  /-- For $`c \equiv 1 \pmod{N}` and a character {lean}`ψ` modulo {lean}`N` with
+  $`\psi(-1) = -(-1)^e`, one $`w` has
+  $`(c^{e+1} - 1) X \equiv 2 w \sum_{a < N m} \psi(a) a^e \lfloor c a / (N m)\rfloor` modulo every
+  $`m` prime to {lean}`c`. -/
   exists_dvd_sub_mul_floor_sum {c : ℕ} (hc : c ≡ 1 [MOD N]) {O : Type u} [CommRing O]
     (ψ : DirichletCharacter O N) (hψ : ψ (-1) = -(-1) ^ e) :
     ∃ w : O, ∀ m : ℕ, m.Coprime c →
       (m : O) ∣ ((c : O) ^ (e + 1) - 1) * X -
         2 * w * ∑ a ∈ range (N * m), ψ a * (a : O) ^ e * (c * a / (N * m) : ℕ)
 
-/-- The product of `(cᵉ - 1)(cᵉ⁺¹ - 1)` over `c = N + 1` and `c = 2N + 1`, times
-`2 ((e+2)! / Pₑ₊₂) |TauCeti.bernoulliGroupDet N (e + 1)|`, where `Pₑ₊₂ = primorial (e + 2)`. -/
+/-- The product of $`(c^e - 1)(c^{e+1} - 1)` over $`c = N + 1` and $`c = 2N + 1`, times
+$`2 ((e+2)! / P_{e+2}) |\operatorname{bernoulliGroupDet}(N, e + 1)|`, where
+$`P_{e+2} = \operatorname{primorial}(e + 2)`. -/
 noncomputable def stickelbergerWitness (N : ℕ) [NeZero N] (e : ℕ) : ℕ :=
   ((N + 1) ^ e - 1) * ((N + 1) ^ (e + 1) - 1) *
     (((2 * N + 1) ^ e - 1) * ((2 * N + 1) ^ (e + 1) - 1)) *
@@ -86,7 +106,7 @@ noncomputable def stickelbergerWitness (N : ℕ) [NeZero N] (e : ℕ) : ℕ :=
 
 variable (N : ℕ) [NeZero N] {e : ℕ}
 
-/-- `TauCeti.stickelbergerWitness N e` has the Stickelberger property for `(N, e)`. -/
+/-- {lean}`TauCeti.stickelbergerWitness N e` has the Stickelberger property for $`(N, e)`. -/
 theorem hasStickelbergerProperty_stickelbergerWitness (e : ℕ) :
     HasStickelbergerProperty.{u} N e (stickelbergerWitness N e) where
   exists_modEq_one_coprime_dvd {l} hl := by
@@ -127,7 +147,7 @@ theorem hasStickelbergerProperty_stickelbergerWitness (e : ℕ) :
     rw [hy]
     linear_combination 2 * y * hz
 
-/-- For `e ≥ 1`, `TauCeti.stickelbergerWitness N e` is positive. -/
+/-- For $`e \ge 1`, {lean}`TauCeti.stickelbergerWitness N e` is positive. -/
 theorem stickelbergerWitness_pos (he : e ≠ 0) : 0 < stickelbergerWitness N e := by
   have hf {c : ℕ} (hc : 1 < c) : 0 < (c ^ e - 1) * (c ^ (e + 1) - 1) :=
     Nat.mul_pos (Nat.sub_pos_of_lt (one_lt_pow₀ hc he))
@@ -140,7 +160,7 @@ theorem stickelbergerWitness_pos (he : e ≠ 0) : 0 < stickelbergerWitness N e :
     (Nat.mul_pos (Nat.mul_pos two_pos hd)
       (Int.natAbs_pos.2 (bernoulliGroupDet_ne_zero N (by omega))))
 
-/-- `TauCeti.stickelbergerWitness N e ≤ 2 ^ (N + e + 3) ^ 6`. -/
+/-- {lean}`TauCeti.stickelbergerWitness N e ≤ 2 ^ (N + e + 3) ^ 6`. -/
 theorem stickelbergerWitness_le (e : ℕ) : stickelbergerWitness N e ≤ 2 ^ (N + e + 3) ^ 6 := by
   -- for `e = 0` the factor `(N + 1) ^ e - 1` vanishes
   rcases eq_or_ne e 0 with rfl | he
@@ -193,8 +213,8 @@ theorem stickelbergerWitness_le (e : ℕ) : stickelbergerWitness N e ≤ 2 ^ (N 
     _ ≤ L ^ y ^ 5 := Nat.pow_le_pow_right (by positivity) hE
     _ = 2 ^ y ^ 6 := by rw [← pow_mul, ← _root_.pow_succ']
 
-/-- **A bounded integer with the Stickelberger property.** For `N ≥ 1` and `e ≥ 1` there is an
-integer `0 < X ≤ 2 ^ (N + e + 3) ^ 6` with the Stickelberger property for `(N, e)`. -/
+/-- *A bounded integer with the Stickelberger property.* For $`N \ge 1` and $`e \ge 1` there is an
+integer $`0 < X \le 2^{N + e + 3^6}` with the Stickelberger property for $`(N, e)`. -/
 theorem exists_hasStickelbergerProperty (he : e ≠ 0) :
     ∃ X : ℕ, 0 < X ∧ X ≤ 2 ^ (N + e + 3) ^ 6 ∧ HasStickelbergerProperty.{u} N e X :=
   ⟨stickelbergerWitness N e, stickelbergerWitness_pos N he, stickelbergerWitness_le N e,

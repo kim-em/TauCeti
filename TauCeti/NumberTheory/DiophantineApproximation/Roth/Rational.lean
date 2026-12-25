@@ -13,17 +13,19 @@ import TauCeti.NumberTheory.NumberField.FinitePlace.InfinitePlace
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.Padics.AbsoluteValue
 
+set_option doc.verso true
+
 /-!
 # Rational approximation at the real and p-adic places
 
 Roth's theorem for rational approximants can be indexed directly by primes, with one
 additional target at the real place. In particular, taking infinity at the real place
-contributes the inverse height of an integer and gives the exponent `1 + ε` in p-adic
+contributes the inverse height of an integer and gives the exponent $`1 + \varepsilon` in p-adic
 approximation by integers.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §6.2, (6.2.5)–(6.2.6).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §6.2, (6.2.5)–(6.2.6).
 -/
 
 public section
@@ -34,9 +36,9 @@ open scoped OnePoint
 variable {F : Type*} [Field F] [NumberField F]
 
 /-- Roth's theorem for rational approximants with one target at the real place and one
-at each prime in `S`. The absolute values on the coefficient field must restrict to the
+at each prime in {lean}`S`. The absolute values on the coefficient field must restrict to the
 usual p-adic norms, and any target may be infinity. The height bound allows an arbitrary
-real factor `C`. -/
+real factor {lean}`C`. -/
 theorem Rat.finite_setOfPred_mul_prod_onePointApprox_le (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
     (v : InfinitePlace F) (w : ℕ → AbsoluteValue F ℝ)
     (hw : ∀ p ∈ S, ∀ x : ℚ, w p x = padicNorm p x)
@@ -75,9 +77,9 @@ theorem Rat.finite_setOfPred_mul_prod_onePointApprox_le (S : Finset ℕ) (hS : �
   rw [prod_attach S (fun p ↦ (w p).onePointApprox x (b p))]
   simpa [hWInf, hαInf, isReal_infinitePlace.mult_eq_one] using hx
 
-/-- **p-adic Roth theorem for integers** (Bombieri–Gubler 6.2.6). At any extension
+/-- *p-adic Roth theorem for integers* (Bombieri–Gubler 6.2.6). At any extension
 of the p-adic absolute value, only finitely many integers approximate a fixed algebraic
-target to exponent `1 + ε`. -/
+target to exponent $`1 + \varepsilon`. -/
 theorem AbsoluteValue.finite_setOfPred_apply_sub_intCast_le_rpow (w : AbsoluteValue F ℝ)
     {p : ℕ} [Fact p.Prime] [w.LiesOver (Rat.AbsoluteValue.padic p)] (a : F)
     {ε : ℝ} (hε : 0 < ε) :

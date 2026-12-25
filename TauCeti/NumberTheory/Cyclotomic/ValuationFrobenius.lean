@@ -9,38 +9,48 @@ public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 public import Mathlib.RingTheory.Valuation.Basic
 import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.RingTheory.Valuation.FrobeniusElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic characters at Frobenius lifts and inertia of a valuation
 
-Evaluates Mathlib's `modularCyclotomicCharacter` and `cyclotomicCharacter` on ring automorphisms
-`σ : L ≃+* L` of a commutative integral domain `L` satisfying a Frobenius congruence
-`v (σ x - x ^ q) < 1` for all `x` with `v x ≤ 1` with respect to a valuation `v : Valuation L Γ₀`,
-as well as the inertia specialization `q = 1`.
+Evaluates Mathlib's {name}`modularCyclotomicCharacter` and {name}`cyclotomicCharacter` on ring
+automorphisms $`\sigma : L \simeq_{+*} L` of a commutative integral domain $`L` satisfying a
+Frobenius congruence $`v(\sigma(x) - x^q) < 1` for all $`x` with $`v x \le 1` with respect to a
+valuation $`v` on $`L` with values in $`\Gamma_0`, as well as the inertia specialization $`q = 1`.
 
 ## Main results
 
-* `TauCeti.coe_modularCyclotomicCharacter_eq_of_valuation_sub_pow_lt_one`,
-  `TauCeti.modularCyclotomicCharacter_eq_one_of_valuation_sub_lt_one`,
-  `TauCeti.mem_ker_modularCyclotomicCharacter_iff_of_valuation_sub_pow_lt_one`: values and kernel
-  of `modularCyclotomicCharacter` at Frobenius lifts and inertia elements when `v n = 1`.
-* `TauCeti.coe_cyclotomicCharacter_eq_of_valuation_sub_pow_lt_one`: value of the `l`-adic
-  `cyclotomicCharacter` at a Frobenius lift when `v l = 1` and `L` contains primitive `l ^ i`-th
-  roots of unity for every `i`.
-* `TauCeti.cyclotomicCharacter_eq_one_of_valuation_sub_lt_one`: triviality of the `l`-adic
-  `cyclotomicCharacter` on inertia elements when `v l = 1` (requiring no roots-of-unity assumption
-  on `L`).
+* {forward}`TauCeti.coe_modularCyclotomicCharacter_eq_of_valuation_sub_pow_lt_one`,
+  {forward}`TauCeti.modularCyclotomicCharacter_eq_one_of_valuation_sub_lt_one`,
+  {forward}`TauCeti.mem_ker_modularCyclotomicCharacter_iff_of_valuation_sub_pow_lt_one`: values and
+  kernel of {name}`modularCyclotomicCharacter` at Frobenius lifts and inertia elements when
+  $`v(n) = 1`.
+* {forward}`TauCeti.coe_cyclotomicCharacter_eq_of_valuation_sub_pow_lt_one`: value of the $`l`-adic
+  {name}`cyclotomicCharacter` at a Frobenius lift when $`v(l) = 1` and $`L` contains primitive
+  $`l^i`-th roots of unity for every $`i`.
+* {forward}`TauCeti.cyclotomicCharacter_eq_one_of_valuation_sub_lt_one`: triviality of the $`l`-adic
+  {name}`cyclotomicCharacter` on inertia elements when $`v(l) = 1` (requiring no roots-of-unity
+  assumption on $`L`).
 
 ## Attribution
 
-Adapted from `New.IsFrob.cyclotomicCharMod_eq`, `New.IsFrob.mem_ker_cyclotomicCharMod_iff`,
-`New.cyclotomicCharMod_eq_one_of_mem_inertiaGroup`, `New.IsFrob.cyclotomicChar_eq`, and
-`New.cyclotomicChar_eq_one_of_mem_inertiaGroup` in
-`grh/src/Lib/ClassField/Places/DecompositionCyclotomic.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from algebraically closed characteristic-0
-fields to arbitrary commutative integral domains with a valuation and stated directly for Mathlib's
-`modularCyclotomicCharacter` and `cyclotomicCharacter`.
+Adapted from the source's lemma evaluating the mod-$`n` cyclotomic character at a Frobenius element,
+the source's lemma characterizing when a Frobenius element lies in the kernel of the mod-$`n`
+cyclotomic character, the source's lemma that the mod-$`n` cyclotomic character is trivial on the
+inertia group, the source's lemma evaluating the $`l`-adic cyclotomic character at a Frobenius
+element, and the source's lemma that the $`l`-adic cyclotomic character is trivial on the inertia
+group in [grh/src/Lib/ClassField/Places/DecompositionCyclotomic.lean][DecompositionCyclotomic] of
+grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from algebraically closed characteristic-0 fields to arbitrary commutative
+integral domains with a valuation and stated directly for Mathlib's
+{name}`modularCyclotomicCharacter` and {name}`cyclotomicCharacter`.
+
+[DecompositionCyclotomic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/DecompositionCyclotomic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,8 +60,9 @@ namespace TauCeti
 variable {L Γ₀ : Type*} [CommRing L] [IsDomain L] [LinearOrderedCommMonoidWithZero Γ₀]
   {v : Valuation L Γ₀} {σ : L ≃+* L}
 
-/-- If `σ : L ≃+* L` satisfies the Frobenius congruence `v (σ x - x ^ q) < 1` for all `x` with
-`v x ≤ 1` and `v n = 1`, then `modularCyclotomicCharacter L hn σ = q`. -/
+/-- If {lean}`σ : L ≃+* L` satisfies the Frobenius congruence $`v(\sigma(x) - x^q) < 1` for all $`x`
+with $`v x \le 1` and {lean}`v n = 1`, then
+$`\operatorname{modularCyclotomicCharacter}(L, hn, \sigma) = q`. -/
 theorem coe_modularCyclotomicCharacter_eq_of_valuation_sub_pow_lt_one {n q : ℕ} [NeZero n]
     (hn : Nat.card (rootsOfUnity n L) = n) (hvn : v n = 1)
     (hfrob : ∀ x, v x ≤ 1 → v (σ x - x ^ q) < 1) :
@@ -61,8 +72,8 @@ theorem coe_modularCyclotomicCharacter_eq_of_valuation_sub_pow_lt_one {n q : ℕ
   rw [ZMod.val_natCast, ← pow_eq_pow_mod q ht']
   exact v.eq_pow_of_sub_pow_lt_one hvn ht' hfrob
 
-/-- An automorphism acting trivially modulo the maximal ideal of `v` lies in the kernel of
-`modularCyclotomicCharacter` at any level `n` with `v n = 1`. -/
+/-- An automorphism acting trivially modulo the maximal ideal of {lean}`v` lies in the kernel of
+{name}`modularCyclotomicCharacter` at any level {lean}`n` with {lean}`v n = 1`. -/
 theorem modularCyclotomicCharacter_eq_one_of_valuation_sub_lt_one {n : ℕ} [NeZero n]
     (hn : Nat.card (rootsOfUnity n L) = n) (hvn : v n = 1)
     (hinertia : ∀ x, v x ≤ 1 → v (σ x - x) < 1) :
@@ -72,8 +83,8 @@ theorem modularCyclotomicCharacter_eq_one_of_valuation_sub_lt_one {n : ℕ} [NeZ
       coe_modularCyclotomicCharacter_eq_of_valuation_sub_pow_lt_one (q := 1) hn hvn
         (fun x hx ↦ by simpa only [pow_one] using hinertia x hx)
 
-/-- Under the Frobenius congruence `v (σ x - x ^ q) < 1` with `v n = 1`, `σ` lies in the kernel of
-`modularCyclotomicCharacter` if and only if `q ≡ 1 [MOD n]`. -/
+/-- Under the Frobenius congruence $`v(\sigma(x) - x^q) < 1` with {lean}`v n = 1`, {lean}`σ` lies in
+the kernel of {name}`modularCyclotomicCharacter` if and only if {lean}`q ≡ 1 [MOD n]`. -/
 theorem mem_ker_modularCyclotomicCharacter_iff_of_valuation_sub_pow_lt_one {n q : ℕ} [NeZero n]
     (hn : Nat.card (rootsOfUnity n L) = n) (hvn : v n = 1)
     (hfrob : ∀ x, v x ≤ 1 → v (σ x - x ^ q) < 1) :
@@ -82,9 +93,9 @@ theorem mem_ker_modularCyclotomicCharacter_iff_of_valuation_sub_pow_lt_one {n q 
     coe_modularCyclotomicCharacter_eq_of_valuation_sub_pow_lt_one hn hvn hfrob,
     ← Nat.cast_one, ZMod.natCast_eq_natCast_iff]
 
-/-- If `σ : L ≃+* L` satisfies `v (σ x - x ^ q) < 1` for all `x` with `v x ≤ 1`, `v l = 1` for a
-prime `l`, and `L` contains primitive `l ^ i`-th roots of unity for every `i`, then the `l`-adic
-cyclotomic character takes the value `q` at `σ`. -/
+/-- If {lean}`σ : L ≃+* L` satisfies $`v(\sigma(x) - x^q) < 1` for all $`x` with $`v x \le 1`,
+{lean}`v l = 1` for a prime {lean}`l`, and {lean}`L` contains primitive $`l^i`-th roots of unity for
+every $`i`, then the {lean}`l`-adic cyclotomic character takes the value {lean}`q` at {lean}`σ`. -/
 theorem coe_cyclotomicCharacter_eq_of_valuation_sub_pow_lt_one {l q : ℕ} [Fact l.Prime]
     [∀ i, HasEnoughRootsOfUnity L (l ^ i)] (hvl : v l = 1)
     (hfrob : ∀ x, v x ≤ 1 → v (σ x - x ^ q) < 1) :
@@ -92,8 +103,9 @@ theorem coe_cyclotomicCharacter_eq_of_valuation_sub_pow_lt_one {l q : ℕ} [Fact
   coe_cyclotomicCharacter_eq_natCast l (c := q) fun r _ hζ ↦
     v.eq_pow_of_sub_pow_lt_one (by rw [Nat.cast_pow, map_pow, hvl, one_pow]) hζ hfrob
 
-/-- An automorphism acting trivially modulo the maximal ideal of `v` lies in the kernel of the
-`l`-adic cyclotomic character whenever `v l = 1` (requiring no roots-of-unity assumption on `L`).
+/-- An automorphism acting trivially modulo the maximal ideal of {lean}`v` lies in the kernel of the
+{lean}`l`-adic cyclotomic character whenever {lean}`v l = 1` (requiring no roots-of-unity assumption
+on {lean}`L`).
 -/
 theorem cyclotomicCharacter_eq_one_of_valuation_sub_lt_one {l : ℕ} [Fact l.Prime]
     (hvl : v l = 1) (hinertia : ∀ x, v x ≤ 1 → v (σ x - x) < 1) :

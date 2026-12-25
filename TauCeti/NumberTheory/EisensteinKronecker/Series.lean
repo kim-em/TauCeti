@@ -15,19 +15,24 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized Eisenstein–Kronecker series
 
-Let `Λ ⊆ ℂ^ι` be a full lattice, `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` a positive definite diagonal
-Hermitian form, and `ν : ι → ℕ` a multi-index. The generalized Eisenstein–Kronecker series is
-`K^ν(z, w, s) = ∑_{λ ∈ Λ, λ ≠ -z} conj(z + λ)^ν · exp(2πi Im H(λ, w)) / H(z + λ, z + λ)^s`.
-It converges absolutely for `Re s > d + |ν| / 2`, where `d` is the cardinality of `ι` and `|ν|`
-the total degree of `ν`. At torsion points `z`, `w` of a CM abelian variety `ℂ^ι / Λ` its
-values, after meromorphic continuation, express critical values of Hecke L-functions; the
-continuation and the functional equation exchanging `Λ` with its dual for `Im H` (and `z` with
-`w`) come from the theta transformation formula and are not treated in this file. This file
-develops the series in its half-plane of absolute convergence.
+Let $`\Lambda \subseteq \mathbb{C}^{\iota}` be a full lattice, `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` a
+positive definite diagonal Hermitian form, and $`\nu : \iota \to \mathbb{N}` a multi-index. The
+generalized Eisenstein–Kronecker series is
+`K^ν(z, w, s) = ∑_{λ ∈ Λ, λ ≠ -z} conj(z + λ)^ν · exp(2πi Im H(λ, w)) / H(z + λ, z + λ)^s`. It
+converges absolutely for $`\operatorname{Re} s > d + |\nu| / 2`, where $`d` is the cardinality of
+$`\iota` and $`|\nu|` the total degree of $`\nu`. At torsion points $`z`, $`w` of a CM abelian
+variety $`\mathbb{C}^{\iota} / \Lambda` its values, after meromorphic continuation, express critical
+values of Hecke L-functions; the continuation and the functional equation exchanging $`\Lambda` with
+its dual for $`\operatorname{Im} H` (and $`z` with $`w`) come from the theta transformation formula
+and are not treated in this file. This file develops the series in its half-plane of absolute
+convergence.
 
 The real power `H(z + λ, z + λ)^s` is written `exp(s log H(z + λ, z + λ))` using the real
 logarithm, and the singular term `λ = -z` is omitted by an explicit branch.
@@ -35,26 +40,26 @@ logarithm, and the singular term `λ = -z` is omitted by an explicit branch.
 ## Main definitions
 
 * `TauCeti.EisensteinKronecker.hermitianPairing h`: the diagonal Hermitian form
-  `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ`, linear in `z` and conjugate-linear in `w`.
-* `TauCeti.EisensteinKronecker.kroneckerTerm`: a single summand of the series.
-* `TauCeti.EisensteinKronecker.kroneckerSeries`: the sum of the summands over `Λ`.
+  `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ`, linear in $`z` and conjugate-linear in $`w`.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerTerm`: a single summand of the series.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerSeries`: the sum of the summands over $`\Lambda`.
 
 ## Main results
 
-* `TauCeti.EisensteinKronecker.summable_norm_kroneckerTerm`: absolute convergence in the
-  half-plane `Re s > d + |ν| / 2`.
-* `TauCeti.EisensteinKronecker.differentiableOn_kroneckerSeries`: the series is holomorphic in
-  `s` on that half-plane.
-* `TauCeti.EisensteinKronecker.kroneckerSeries_add_left`: translating `z` by a lattice vector `a`
-  multiplies the series by `exp(-2πi Im H(a, w))`.
-* `TauCeti.EisensteinKronecker.kroneckerSeries_add_right`: translating `w` by a vector of the
-  dual lattice of `Λ` for `Im H` leaves the series unchanged.
+* {forward}`TauCeti.EisensteinKronecker.summable_norm_kroneckerTerm`: absolute convergence in the
+  half-plane $`\operatorname{Re} s > d + |\nu| / 2`.
+* {forward}`TauCeti.EisensteinKronecker.differentiableOn_kroneckerSeries`: the series is holomorphic
+  in $`s` on that half-plane.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerSeries_add_left`: translating $`z` by a lattice
+  vector $`a` multiplies the series by `exp(-2πi Im H(a, w))`.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerSeries_add_right`: translating $`w` by a vector of
+  the dual lattice of $`\Lambda` for $`\operatorname{Im} H` leaves the series unchanged.
 
 ## References
 
 * G. Kings and J. Sprang, *Eisenstein–Kronecker classes, integrality of critical values of
   Hecke L-functions and p-adic interpolation*, Definition 3.11 and Remark 3.12.
-* A. Weil, *Elliptic functions according to Eisenstein and Kronecker*.
+* A. Weil, _Elliptic functions according to Eisenstein and Kronecker_.
 -/
 
 public section
@@ -73,11 +78,11 @@ section HermitianPairing
 
 variable [DecidableEq ι]
 
-/-- The diagonal Hermitian form `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` on `ℂ^ι` with real coefficients
-`h`. It is linear in its first argument and conjugate-linear in its second, so it is the flip
-of the sesquilinear form of the diagonal matrix with entries `h` in Mathlib's convention
-(conjugate-linear in the first argument). Its imaginary part is the alternating pairing whose
-dual lattice appears in the functional equation of the Eisenstein–Kronecker series. -/
+/-- The diagonal Hermitian form `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` on $`\mathbb{C}^{\iota}` with real
+coefficients {lean}`h`. It is linear in its first argument and conjugate-linear in its second, so it
+is the flip of the sesquilinear form of the diagonal matrix with entries {lean}`h` in Mathlib's
+convention (conjugate-linear in the first argument). Its imaginary part is the alternating pairing
+whose dual lattice appears in the functional equation of the Eisenstein–Kronecker series. -/
 def hermitianPairing (h : ι → ℝ) : (ι → ℂ) →ₗ[ℂ] (ι → ℂ) →ₗ⋆[ℂ] ℂ :=
   (Matrix.toLinearMapₛₗ₂' ℂ (starRingEnd ℂ) (RingHom.id ℂ)
     (Matrix.diagonal fun i ↦ (h i : ℂ))).flip
@@ -102,7 +107,8 @@ theorem im_hermitianPairing_swap (z w : ι → ℂ) :
     (hermitianPairing h w z).im = -(hermitianPairing h z w).im := by
   rw [← conj_hermitianPairing, conj_im]
 
-/-- The phases `e(Im H(w, z))` and `e(Im H(z, w))` are inverse to each other. -/
+/-- The phases $`e(\operatorname{Im} H(w, z))` and $`e(\operatorname{Im} H(z, w))` are inverse to
+each other. -/
 theorem exp_mul_exp_im_hermitianPairing (z w : ι → ℂ) :
     exp (2 * Real.pi * I * (hermitianPairing h w z).im) *
       exp (2 * Real.pi * I * (hermitianPairing h z w).im) = 1 := by
@@ -114,18 +120,18 @@ theorem hermitianPairing_self (z : ι → ℂ) :
     hermitianPairing h z z = ((∑ i, h i * ‖z i‖ ^ 2 : ℝ) : ℂ) := by
   simp [mul_assoc, mul_conj, normSq_eq_norm_sq]
 
-/-- The real part of `H(z, z)` is `∑ᵢ hᵢ ‖zᵢ‖²`. -/
+/-- The real part of $`H(z, z)` is `∑ᵢ hᵢ ‖zᵢ‖²`. -/
 theorem re_hermitianPairing_self (z : ι → ℂ) :
     (hermitianPairing h z z).re = ∑ i, h i * ‖z i‖ ^ 2 := by
   rw [hermitianPairing_self, ofReal_re]
 
-/-- `H(z, z)` is real. -/
+/-- $`H(z, z)` is real. -/
 theorem im_hermitianPairing_self (z : ι → ℂ) : (hermitianPairing h z z).im = 0 := by
   rw [hermitianPairing_self, ofReal_im]
 
 variable {h}
 
-/-- For nonnegative coefficients, `H(z, z)` has nonnegative real part. -/
+/-- For nonnegative coefficients, $`H(z, z)` has nonnegative real part. -/
 theorem re_hermitianPairing_self_nonneg (hh : ∀ i, 0 ≤ h i) (z : ι → ℂ) :
     0 ≤ (hermitianPairing h z z).re := by
   rw [re_hermitianPairing_self]
@@ -163,7 +169,7 @@ theorem re_hermitianPairing_self_pos (hh : ∀ i, 0 < h i) {z : ι → ℂ} (hz 
   obtain ⟨c, hc, hle⟩ := exists_pos_mul_norm_sq_le_re_hermitianPairing_self hh
   exact (mul_pos hc (pow_pos (norm_pos_iff.2 hz) 2)).trans_le (hle z)
 
-/-- For positive coefficients, `H(z, z)` vanishes only at `z = 0`. -/
+/-- For positive coefficients, $`H(z, z)` vanishes only at $`z = 0`. -/
 theorem hermitianPairing_self_eq_zero_iff (hh : ∀ i, 0 < h i) {z : ι → ℂ} :
     hermitianPairing h z z = 0 ↔ z = 0 := by
   refine ⟨fun h0 ↦ ?_, fun hz ↦ by simp [hz]⟩
@@ -179,9 +185,9 @@ section Term
 
 variable [DecidableEq ι]
 
-/-- The summand of the generalized Eisenstein–Kronecker series at `l`:
-`conj(z + l)^ν · exp(2πi Im H(l, w)) / exp(s log H(z + l, z + l))`, and `0` at the singular
-point `l = -z`. The power of the squared norm is taken through its real logarithm. -/
+/-- The summand of the generalized Eisenstein–Kronecker series at {lean}`l`:
+`conj(z + l)^ν · exp(2πi Im H(l, w)) / exp(s log H(z + l, z + l))`, and $`0` at the singular
+point $`l = -z`. The power of the squared norm is taken through its real logarithm. -/
 def kroneckerTerm (h : ι → ℝ) (ν : ι → ℕ) (z w : ι → ℂ) (s : ℂ) (l : ι → ℂ) : ℂ :=
   if l = -z then 0 else
     (∏ i, conj (z i + l i) ^ ν i) *
@@ -190,12 +196,12 @@ def kroneckerTerm (h : ι → ℝ) (ν : ι → ℕ) (z w : ι → ℂ) (s : ℂ
 
 variable (h : ι → ℝ) (ν : ι → ℕ) (z w : ι → ℂ) (s : ℂ)
 
-/-- The summand at the singular point `l = -z` is omitted. -/
+/-- The summand at the singular point $`l = -z` is omitted. -/
 @[simp]
 theorem kroneckerTerm_neg_self : kroneckerTerm h ν z w s (-z) = 0 := by
   simp [kroneckerTerm]
 
-/-- Away from the singular point `l = -z`, a summand is given by its defining formula. -/
+/-- Away from the singular point $`l = -z`, a summand is given by its defining formula. -/
 theorem kroneckerTerm_of_ne {l : ι → ℂ} (hl : l ≠ -z) :
     kroneckerTerm h ν z w s l =
       (∏ i, conj (z i + l i) ^ ν i) * exp (2 * Real.pi * I * (hermitianPairing h l w).im) /
@@ -226,7 +232,7 @@ theorem norm_prod_conj_pow_mul_exp_im (l : ι → ℂ) :
   simp only [norm_pow, Complex.norm_conj]
   simp [mul_re]
 
-/-- The norm of a summand depends on `s` only through `Re s`. -/
+/-- The norm of a summand depends on {lean}`s` only through $`\operatorname{Re} s`. -/
 theorem norm_kroneckerTerm (l : ι → ℂ) :
     ‖kroneckerTerm h ν z w s l‖ = if l = -z then 0 else
       (∏ i, ‖z i + l i‖ ^ ν i) /
@@ -238,8 +244,8 @@ theorem norm_kroneckerTerm (l : ι → ℂ) :
     simp
 
 /-- For a positive definite form, a summand of the series is
-`conj(z + l)^ν · exp(2πi Im H(l, w)) / (Re H(z + l, z + l))^s` for every `l`, including the
-singular point `l = -z`, where both sides vanish, provided `s ≠ 0`. -/
+`conj(z + l)^ν · exp(2πi Im H(l, w)) / (Re H(z + l, z + l))^s` for every {lean}`l`, including the
+singular point $`l = -z`, where both sides vanish, provided $`s \ne 0`. -/
 theorem kroneckerTerm_eq_div_cpow_re {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s : ℂ} (hs : s ≠ 0)
     (l : ι → ℂ) :
     kroneckerTerm h ν z w s l =
@@ -251,7 +257,8 @@ theorem kroneckerTerm_eq_div_cpow_re {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s :
   · rw [kroneckerTerm_eq_cpow _ _ _ _ hh hl, hermitianPairing_self, ofReal_re]
 
 /-- The norm of a summand of the series is
-`‖conj(z + l)^ν · exp(2πi Im H(l, w))‖ / (Re H(z + l, z + l))^(Re s)` when `Re s ≠ 0`. -/
+`‖conj(z + l)^ν · exp(2πi Im H(l, w))‖ / (Re H(z + l, z + l))^(Re s)` when
+$`\operatorname{Re} s \ne 0`. -/
 theorem norm_kroneckerTerm_eq_div_rpow {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s : ℂ} (hs : s.re ≠ 0)
     (l : ι → ℂ) :
     ‖kroneckerTerm h ν z w s l‖ =
@@ -260,7 +267,7 @@ theorem norm_kroneckerTerm_eq_div_rpow {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s
   rw [kroneckerTerm_eq_div_cpow_re ν z w hh (fun h0 ↦ hs (by simp [h0])) l, norm_div,
     norm_cpow_eq_rpow_re_of_nonneg (re_hermitianPairing_self_nonneg (fun i ↦ (hh i).le) _) hs]
 
-/-- Each summand is an entire function of `s`. -/
+/-- Each summand is an entire function of $`s`. -/
 theorem differentiable_kroneckerTerm (l : ι → ℂ) :
     Differentiable ℂ fun s ↦ kroneckerTerm h ν z w s l := by
   unfold kroneckerTerm
@@ -269,8 +276,8 @@ theorem differentiable_kroneckerTerm (l : ι → ℂ) :
   · exact (differentiable_const _).div (differentiable_exp.comp (differentiable_id.mul_const _))
       fun _ ↦ exp_ne_zero _
 
-/-- A summand of the series is bounded by `C ‖z + l‖ ^ (|ν| - 2 Re s)` for `Re s ≥ 0`, where `C`
-depends only on `h` and `Re s`. -/
+/-- A summand of the series is bounded by $`C \|z + l\|^{|\nu| - 2 \operatorname{Re} s}` for
+$`\operatorname{Re} s \ge 0`, where $`C` depends only on {lean}`h` and $`\operatorname{Re} s`. -/
 private theorem exists_norm_kroneckerTerm_le {h : ι → ℝ} (hh : ∀ i, 0 < h i) {s : ℂ}
     (hs : 0 ≤ s.re) : ∃ C : ℝ, ∀ l : ι → ℂ,
       ‖kroneckerTerm h ν z w s l‖ ≤ C * ‖z + l‖ ^ ((∑ i, ν i : ℕ) - 2 * s.re) := by
@@ -312,17 +319,18 @@ section Series
 variable [DecidableEq ι]
 
 /-- The generalized Eisenstein–Kronecker series
-`K^ν(z, w, s) = ∑_{l ∈ Λ, l ≠ -z} conj(z + l)^ν · exp(2πi Im H(l, w)) / H(z + l, z + l)^s`
-of the lattice `Λ`, for the diagonal Hermitian form with coefficients `h`. It is the sum of the
-summands `kroneckerTerm` over `Λ`; it converges absolutely for `Re s > d + |ν| / 2`
-(`hasSum_kroneckerSeries`), and outside that half-plane this total sum is not the analytic
-continuation of the series. -/
+`K^ν(z, w, s) = ∑_{l ∈ Λ, l ≠ -z} conj(z + l)^ν · exp(2πi Im H(l, w)) / H(z + l, z + l)^s` of the
+lattice {lean}`Λ`, for the diagonal Hermitian form with coefficients {lean}`h`. It is the sum of the
+summands {name}`kroneckerTerm` over {lean}`Λ`; it converges absolutely for
+$`\operatorname{Re} s > d + |\nu| / 2` ({forward}`hasSum_kroneckerSeries`), and outside that
+half-plane this total sum is not the analytic continuation of the series. -/
 def kroneckerSeries (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ) (z w : ι → ℂ)
     (s : ℂ) : ℂ :=
   ∑' l : Λ, kroneckerTerm h ν z w s l
 
-/-- `kroneckerSeries` is the total sum of the summands over `Λ` at every `s`; it is their sum in
-the sense of `HasSum` only in the half-plane of convergence (`hasSum_kroneckerSeries`). -/
+/-- {name}`kroneckerSeries` is the total sum of the summands over {lean}`Λ` at every {lean}`s`; it
+is their sum in the sense of {name}`HasSum` only in the half-plane of convergence
+({forward}`hasSum_kroneckerSeries`). -/
 theorem kroneckerSeries_eq_tsum (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ)
     (z w : ι → ℂ) (s : ℂ) :
     kroneckerSeries h Λ ν z w s = ∑' l : Λ, kroneckerTerm h ν z w s l :=
@@ -331,7 +339,7 @@ theorem kroneckerSeries_eq_tsum (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ
 variable {h : ι → ℝ} (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ) (z w : ι → ℂ)
 
 /-- The generalized Eisenstein–Kronecker series converges absolutely for
-`Re s > d + |ν| / 2`. -/
+$`\operatorname{Re} s > d + |\nu| / 2`. -/
 theorem summable_norm_kroneckerTerm [DiscreteTopology Λ] [IsZLattice ℝ Λ] (hh : ∀ i, 0 < h i)
     {s : ℂ} (hs : (Fintype.card ι : ℝ) + (∑ i, (ν i : ℝ)) / 2 < s.re) :
     Summable fun l : Λ ↦ ‖kroneckerTerm h ν z w s l‖ := by
@@ -347,14 +355,15 @@ theorem summable_norm_kroneckerTerm [DiscreteTopology Λ] [IsZLattice ℝ Λ] (h
   refine Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun l ↦ ?_) (hsum.mul_left C)
   simpa [add_comm] using hC l
 
-/-- In the half-plane `Re s > d + |ν| / 2` the summands sum to `kroneckerSeries`. -/
+/-- In the half-plane $`\operatorname{Re} s > d + |\nu| / 2` the summands sum to
+{name}`kroneckerSeries`. -/
 theorem hasSum_kroneckerSeries [DiscreteTopology Λ] [IsZLattice ℝ Λ] (hh : ∀ i, 0 < h i) {s : ℂ}
     (hs : (Fintype.card ι : ℝ) + (∑ i, (ν i : ℝ)) / 2 < s.re) :
     HasSum (fun l : Λ ↦ kroneckerTerm h ν z w s l) (kroneckerSeries h Λ ν z w s) :=
   (summable_norm_kroneckerTerm Λ ν z w hh hs).of_norm.hasSum
 
-/-- The norm of a summand at `s` is at most the sum of its norms at real parts `σ₀ ≤ Re s ≤ σ₁`,
-since `t ↦ exp(-t log N)` is monotone. -/
+/-- The norm of a summand at {lean}`s` is at most the sum of its norms at real parts
+$`\sigma_0 \le \operatorname{Re} s \le \sigma_1`, since $`t \mapsto \exp(-t \log N)` is monotone. -/
 private theorem norm_kroneckerTerm_le_add {s : ℂ} {σ₀ σ₁ : ℝ} (h₀ : σ₀ ≤ s.re)
     (h₁ : s.re ≤ σ₁) (l : ι → ℂ) :
     ‖kroneckerTerm h ν z w s l‖ ≤
@@ -371,8 +380,8 @@ private theorem norm_kroneckerTerm_le_add {s : ℂ} {σ₀ σ₁ : ℝ} (h₀ : 
   · exact (Real.exp_le_exp.2 (by nlinarith)).trans (le_add_of_nonneg_right (Real.exp_pos _).le)
   · exact (Real.exp_le_exp.2 (by nlinarith)).trans (le_add_of_nonneg_left (Real.exp_pos _).le)
 
-/-- The generalized Eisenstein–Kronecker series is holomorphic in `s` on the half-plane
-`Re s > d + |ν| / 2` of absolute convergence. -/
+/-- The generalized Eisenstein–Kronecker series is holomorphic in $`s` on the half-plane
+$`\operatorname{Re} s > d + |\nu| / 2` of absolute convergence. -/
 theorem differentiableOn_kroneckerSeries [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hh : ∀ i, 0 < h i) :
     DifferentiableOn ℂ (fun s ↦ kroneckerSeries h Λ ν z w s)
@@ -394,8 +403,9 @@ theorem differentiableOn_kroneckerSeries [DiscreteTopology Λ] [IsZLattice ℝ �
     (fun l s hs ↦ norm_kroneckerTerm_le_add ν z w hs.1.le hs.2.le l)
   exact (hdiff.differentiableAt (hU.mem_nhds hs₀U)).differentiableWithinAt
 
-/-- Translating `z` by a lattice vector `a` multiplies the generalized Eisenstein–Kronecker
-series by `exp(-2πi Im H(a, w))`. This holds for the total sum at every `s`. -/
+/-- Translating {lean}`z` by a lattice vector {lean}`a` multiplies the generalized
+Eisenstein–Kronecker series by `exp(-2πi Im H(a, w))`. This holds for the total sum at every
+{lean}`s`. -/
 theorem kroneckerSeries_add_left (s : ℂ) {a : ι → ℂ} (ha : a ∈ Λ) :
     kroneckerSeries h Λ ν (z + a) w s =
       exp (-(2 * Real.pi * I * (hermitianPairing h a w).im)) * kroneckerSeries h Λ ν z w s := by
@@ -418,8 +428,8 @@ theorem kroneckerSeries_add_left (s : ℂ) {a : ι → ℂ} (ha : a ∈ Λ) :
   congr 1
   exact (Equiv.addRight (⟨a, ha⟩ : Λ)).tsum_eq fun l : Λ ↦ kroneckerTerm h ν z w s l
 
-/-- Translating `w` by a vector `b` of the dual lattice of `Λ` for the alternating pairing
-`Im H` leaves the generalized Eisenstein–Kronecker series unchanged. -/
+/-- Translating {lean}`w` by a vector {lean}`b` of the dual lattice of {lean}`Λ` for the alternating
+pairing $`\operatorname{Im} H` leaves the generalized Eisenstein–Kronecker series unchanged. -/
 theorem kroneckerSeries_add_right (s : ℂ) {b : ι → ℂ}
     (hb : ∀ m ∈ Λ, ∃ n : ℤ, (hermitianPairing h b m).im = n) :
     kroneckerSeries h Λ ν z (w + b) s = kroneckerSeries h Λ ν z w s := by

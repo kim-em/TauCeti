@@ -10,20 +10,26 @@ public import TauCeti.NumberTheory.LSeries.GaussianTheta.Basic
 import TauCeti.NumberTheory.AbelSummation
 import TauCeti.NumberTheory.DirichletCharacter.PartialSum
 
+set_option doc.verso true
+
 /-!
 # Small-scale bounds for Dirichlet theta series
 
 For a nonprincipal character, cancellation over each period bounds the unnormalized Gaussian
 sum by the modulus, uniformly in the positive scale. In the square-root normalization this
-controls the series at zero, where the absolute termwise estimate would grow as `1 / √u`.
+controls the series at zero, where the absolute termwise estimate would grow as $`1 / \sqrt{u}`.
 The result applies to imprimitive characters and either Gaussian parity.
 
 ## References
 
-* The small-scale bound used in `New.norm_gaussianTheta_char_le` in
-  `grh/src/Lib/Analytic/DirichletTheta.lean` of <https://github.com/lsernau/grh-lean>, revision
-  `72fead102f663d5c7a407964a13dc0cf9d977207`. Here the bound follows from Abel summation rather
-  than Poisson summation.
+* The small-scale bound used in the source's lemma bounding the norm of the character-twisted
+  Gaussian theta function in [grh/src/Lib/Analytic/DirichletTheta.lean][DirichletTheta] of
+  {url}`https://github.com/lsernau/grh-lean`, revision
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. Here the bound follows from Abel
+  summation rather than Poisson summation.
+
+[DirichletTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -87,7 +93,7 @@ theorem norm_gaussianTheta_le_of_ne_one {N : ℕ} [NeZero N] (χ : DirichletChar
   exact hnorm.trans (mul_le_of_le_one_right (Nat.cast_nonneg _) hb)
 
 /-- A nonprincipal character's square-root-normalized Gaussian theta series is bounded by
-`N √u`. At nonpositive scales the square-root normalization makes the series vanish. -/
+$`N \sqrt{u}`. At nonpositive scales the square-root normalization makes the series vanish. -/
 theorem norm_gaussianThetaSeries_le_of_ne_one {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (hχ : χ ≠ 1) (j : Fin 2) (u : ℝ) :
     ‖gaussianThetaSeries j (fun n ↦ χ n) u‖ ≤ (N : ℝ) * √u := by

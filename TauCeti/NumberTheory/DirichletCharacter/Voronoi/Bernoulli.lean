@@ -13,19 +13,27 @@ import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.NumberTheory.Bernoulli.Progression
 import TauCeti.NumberTheory.DirichletCharacter.Voronoi.Progression
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted Voronoi congruence at a multiple of the character level
 
-The floor sum at level `N * m`, weighted by a character at level `N`, is congruent after scaling
-modulo `m` to a Bernoulli sum at level `N`. The sum on the Bernoulli side uses the integral values
-from the Bernoulli group determinant. To prove the congruence in rings with torsion, it suffices to
-cancel `m` in the integral group ring of `(ZMod N)ˣ` and specialize its character.
+The floor sum at level $`N \cdot m`, weighted by a character at level $`N`, is congruent after
+scaling modulo $`m` to a Bernoulli sum at level $`N`. The sum on the Bernoulli side uses the
+integral values from the Bernoulli group determinant. To prove the congruence in rings with torsion,
+it suffices to cancel $`m` in the integral group ring of {forward_lean}`(ZMod N)ˣ` and specialize
+its character.
 
-The factorial normalization is that of `New.OddPart.voronoi_congruence_bernoulli` in
-`grh/src/Lib/Cyclotomic/Voronoi.lean` of [grh-lean](https://github.com/lsernau/grh-lean) at
-`72fead102f663d5c7a407964a13dc0cf9d977207`. The untwisted congruence is classical; see Ireland and
-Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed.
+The factorial normalization is that of the source's Voronoi congruence lemma for Bernoulli numbers
+(New.OddPart.voronoi\_congruence\_bernoulli) in [grh/src/Lib/Cyclotomic/Voronoi.lean][Voronoi] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The untwisted congruence is classical;
+see Ireland and Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed.
+
+[Voronoi]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Voronoi.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -35,7 +43,7 @@ open scoped MonoidAlgebra
 
 namespace DirichletCharacter
 
-/-- Before cancellation, the two expressions scaled by `m` agree modulo `m²`. -/
+/-- Before cancellation, the two expressions scaled by {lean}`m` agree modulo $`m^2`. -/
 private theorem sq_dvd_mul_sum_primorialBernoulli_sub_floor_sum
     {R : Type*} [CommRing R] {N m c : ℕ} [NeZero N]
     (χ : DirichletCharacter R N) (hc : c.Coprime (N * m)) (e : ℕ) :
@@ -67,10 +75,11 @@ private theorem sq_dvd_mul_sum_primorialBernoulli_sub_floor_sum
   refine ⟨((e + 2)! : R) * (N : R) ^ 2 * p - (χ c * c ^ (e + 1) - 1) * b, ?_⟩
   linear_combination ((e + 2)! : R) * hp - (χ c * c ^ (e + 1) - 1) * hb
 
-/-- **Twisted Voronoi congruence.** For `c` prime to `N * m`, the Bernoulli sum
-`∑ᵤ χ(u) (e+2)! N^(e+1) B_(e+1)(⟨u⟩/N)` times `χ(c)c^(e+1) − 1` is congruent modulo `m` to
-`(e+2)! (e+1) χ(c)c^e N` times the floor sum `∑_{t < N*m} χ(t)t^e ⌊ct/(Nm)⌋`. Both sums
-use the original character at level `N`. No torsion-freeness of the coefficient ring is needed. -/
+/-- *Twisted Voronoi congruence.* For {lean}`c` prime to $`N \cdot m`, the Bernoulli sum
+$`\sum_u \chi(u) (e+2)! N^{e+1} B_{e+1}(\langle u\rangle/N)` times $`\chi(c)c^{e+1} - 1` is
+congruent modulo {lean}`m` to $`(e+2)! (e+1) \chi(c)c^e N` times the floor sum
+$`\sum_{t < N\cdot m} \chi(t)t^e \lfloor ct/(\operatorname{Nm})\rfloor`. Both sums use the original
+character at level {lean}`N`. No torsion-freeness of the coefficient ring is needed. -/
 theorem dvd_mul_sum_primorialBernoulli_sub_floor_sum
     {R : Type*} [CommRing R] {N m c : ℕ} [NeZero N]
     (χ : DirichletCharacter R N) (hc : c.Coprime (N * m)) (e : ℕ) :

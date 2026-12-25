@@ -8,15 +8,18 @@ module
 public import TauCeti.NumberTheory.EffectiveBounds.IdealCount.NormFiber
 public import TauCeti.RingTheory.DedekindDomain.SubmoduleCount
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublattices of given index over number fields
 
-For a lattice over the ring of integers of a number field `E`,
-`TauCeti.card_submodule_cardQuot_eq_sum_gaussianBinomial` counts submodules of positive index
-`i` in positive rank by summing products of Gaussian binomials over the ideals of norm `i`.
-`TauCeti.card_submodule_cardQuot_le_rpow` bounds the count by `i ^ (r + log₂ [E : ℚ])` for
-every lattice rank `r`.
+For a lattice over the ring of integers of a number field $`E`,
+{forward}`TauCeti.card_submodule_cardQuot_eq_sum_gaussianBinomial` counts submodules of positive
+index $`i` in positive rank by summing products of Gaussian binomials over the ideals of norm $`i`.
+{forward}`TauCeti.card_submodule_cardQuot_le_rpow` bounds the count by
+$`i^{r + \log_2 [E : \mathbb{Q}]}` for every lattice rank $`r`.
 -/
 
 public section
@@ -28,9 +31,9 @@ namespace TauCeti
 
 variable (E : Type*) [Field E] [NumberField E]
 
-/-- A finite flat module of rank `j + 1` has a number of submodules of positive index
-`i` determined by its rank and the ideals of norm `i`. The factor for a prime of norm `q`
-occurring with multiplicity `e` is the Gaussian binomial `[e + j, j]_q`. -/
+/-- A finite flat module of rank $`j + 1` has a number of submodules of positive index {lean}`i`
+determined by its rank and the ideals of norm {lean}`i`. The factor for a prime of norm $`q`
+occurring with multiplicity $`e` is the Gaussian binomial $`[e + j, j]_q`. -/
 theorem card_submodule_cardQuot_eq_sum_gaussianBinomial
     (L : Type*) [AddCommGroup L] [Module (𝓞 E) L] [Module.Finite (𝓞 E) L]
     [Module.Flat (𝓞 E) L] {i j : ℕ} (hi : i ≠ 0) (hL : finrank (𝓞 E) L = j + 1) :
@@ -41,9 +44,9 @@ theorem card_submodule_cardQuot_eq_sum_gaussianBinomial
   card_submodule_cardQuot_eq_sum_gaussianBinomial_of_isDedekindDomain L
     (Nat.cast_ne_zero.mpr hi) hL
 
-/-- For a finite flat module of rank `r` over the ring of integers of
-`E`, the number of submodules of positive index `i` is at most
-`i ^ (r + log₂ [E : ℚ])`. -/
+/-- For a finite flat module of rank $`r` over the ring of integers of
+{lean}`E`, the number of submodules of positive index {lean}`i` is at most
+$`i^{r + \log_2 [E : \mathbb{Q}]}`. -/
 theorem card_submodule_cardQuot_le_rpow
     (L : Type*) [AddCommGroup L] [Module (𝓞 E) L] [Module.Finite (𝓞 E) L]
     [Module.Flat (𝓞 E) L] {i : ℕ} (hi : i ≠ 0) :

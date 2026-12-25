@@ -10,23 +10,25 @@ import Mathlib.FieldTheory.Galois.Infinite
 import TauCeti.FieldTheory.Galois.FixedField
 public import TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Periods
 
+set_option doc.verso true
+
 /-!
 # CM class functions and their finite quotients
 
-For the absolute Galois group of the rationals with a complex conjugation `c`,
-`CMClassFunction ℚ c` is Colmez's space CM⁰. Its elements are locally constant class functions
-for which `f(x) + f(cx)` is constant. The same definition on a finite Galois quotient lets one
-pull its class functions back and compare them on common refinements.
+For the absolute Galois group of the rationals with a complex conjugation $`c`,
+{forward_lean (ns := TauCeti)}`CMClassFunction ℚ c` is Colmez's space CM⁰. Its elements are locally
+constant class functions for which $`f(x) + f(cx)` is constant. The same definition on a finite
+Galois quotient lets one pull its class functions back and compare them on common refinements.
 
-The finite quotient can always be chosen with central image of `c`. In fact the quotient by all
-right periods of `f` has this property. This makes it possible to expand `f` in ordinary
+The finite quotient can always be chosen with central image of $`c`. In fact the quotient by all
+right periods of $`f` has this property. This makes it possible to expand $`f` in ordinary
 characters of a finite group with central complex conjugation.
 
 ## References
 
 * F. Andreatta, E. Z. Goren, B. Howard and K. Madapusi Pera, *Faltings heights of abelian
   varieties with complex multiplication*, Ann. of Math. 187 (2018), §9.1.
-* P. Colmez, *Périodes des variétés abéliennes à multiplication complexe*, Ann. of Math.
+* P. Colmez, _Périodes des variétés abéliennes à multiplication complexe_, Ann. of Math.
   138 (1993), §0.
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti
 
 variable (k : Type*) [Semiring k] {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- Locally constant class functions whose sum with their left translate by `c` is constant.
-The CM class functions take rational values and use a complex conjugation as `c`. -/
+/-- Locally constant class functions whose sum with their left translate by {lean}`c` is constant.
+The CM class functions take rational values and use a complex conjugation as {lean}`c`. -/
 def CMClassFunction (c : G) : Submodule k (ClassFunction k G) where
   carrier := {f | IsLocallyConstant f.val ∧ ∀ x, f.val x + f.val (c * x) = f.val 1 + f.val c}
   zero_mem' := ⟨IsLocallyConstant.zero, fun _ ↦ rfl⟩
@@ -84,7 +86,7 @@ theorem eq_of_isConj {d : G} (h : IsConj c d) : CMClassFunction k c = CMClassFun
 variable {H : Type*} [Group H] [TopologicalSpace H]
 
 /-- Continuous pullback preserves the CM complement condition. Iterated pullbacks are given by
-`ClassFunction.comap_comp`. -/
+{name}`ClassFunction.comap_comp`. -/
 theorem comap_mem (π : G →* H) (hπ : Continuous π) {a : ClassFunction k H}
     (ha : a ∈ CMClassFunction k (π c)) : ClassFunction.comap π a ∈ CMClassFunction k c := by
   obtain ⟨hloc, h⟩ := mem_iff.mp ha
@@ -102,7 +104,7 @@ theorem comap_mem_iff (π : G →* H) (hπ : Topology.IsQuotientMap π) {a : Cla
   · simpa using h x
 
 /-- Every CM class function on a compact group is the pullback of a unique CM class function
-on a finite quotient with central image of `c`, once that quotient is fixed. -/
+on a finite quotient with central image of {lean}`c`, once that quotient is fixed. -/
 theorem exists_openNormalSubgroup_comap_eq [IsLeftCancelAdd k] [ContinuousMul G]
     [CompactSpace G] (hf : f ∈ CMClassFunction k c) :
     ∃ U : OpenNormalSubgroup G, (c : G ⧸ U.toSubgroup) ∈ Subgroup.center _ ∧
@@ -122,7 +124,7 @@ theorem exists_openNormalSubgroup_comap_eq [IsLeftCancelAdd k] [ContinuousMul G]
     fun _ hb ↦ Subtype.ext (ClassFunction.comap_injective hπ (hb.trans ha.symm))⟩
 
 /-- A class function on a Galois group satisfies the CM condition exactly when it comes from
-a finite Galois subextension on which the restriction of `c` is central. In particular this
+a finite Galois subextension on which the restriction of {lean}`c` is central. In particular this
 applies with the Krull topology on the absolute Galois group of the rationals. -/
 theorem mem_iff_exists_finiteGaloisIntermediateField [IsLeftCancelAdd k]
     {F L : Type*} [Field F] [Field L] [Algebra F L] [IsGalois F L]

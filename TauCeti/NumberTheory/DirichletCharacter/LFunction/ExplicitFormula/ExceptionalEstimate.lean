@@ -17,6 +17,8 @@ import TauCeti.NumberTheory.LFunctions.Zeros.Counting.CappedReciprocal
 import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Dirichlet
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.ExceptionalSplit
 
+set_option doc.verso true
+
 /-!
 # Uniform exceptional-term estimates from half-interval Dirichlet formulas
 
@@ -26,7 +28,7 @@ endpoints and the part of the spectrum in the zero-free region. The possible exc
 is selected independently of the summation cutoff, so the resulting bound can be integrated
 in partial summation for the Riesz remainder.
 
-The full-range estimate is the form of Iwaniec–Kowalski, *Analytic Number Theory*, Theorem 5.27
+The full-range estimate is the form of Iwaniec–Kowalski, _Analytic Number Theory_, Theorem 5.27
 that retains the possible real exceptional zero.
 -/
 
@@ -96,7 +98,7 @@ private theorem halving_error_le {q X T C A : ℝ} {J : ℕ}
       (by ring)
 
 /-- At a height above the initial block cutoff, the summed half-interval errors have the
-whole-range Perron budget, with analytic multiplicities and a lower endpoint in `[1,T]`. -/
+whole-range Perron budget, with analytic multiplicities and a lower endpoint in $`[1,T]`. -/
 private theorem exists_perron_budget_of_half_interval {N k₀ : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {X T A C : ℝ} (Z : Finset ℂ) (hN : 3 ≤ N)
     (hT : 2 ≤ T) (hk₀ : k₀ ≤ T) (hTX : T ≤ X) (hA : 0 ≤ A) (hC : 0 ≤ C)
@@ -177,7 +179,7 @@ private theorem perron_height_above_cutoff {q X : ℝ} (k₀ : ℕ) (hq : exp 1 
 /-- The uniform half-interval explicit formula implies a conductor-uniform prime number estimate
 with the real exceptional term retained. The input specifies the actual zeros in the open
 critical strip, with analytic multiplicity. For every nonprincipal primitive character and
-every real `X > 1`, the bound holds with constants independent of the character. The
+every real $`X > 1`, the bound holds with constants independent of the character. The
 exceptional window and its simple real zero, if present, do not depend on the prime sum
 cutoff. -/
 theorem exists_norm_sum_mul_vonMangoldt_add_exceptional_le_of_half_interval

@@ -9,36 +9,49 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import TauCeti.FieldTheory.Trace
 import TauCeti.NumberTheory.NumberField.Internal.QuadraticIntegralBasis
 import Mathlib.Algebra.Polynomial.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An effective discriminant bound from a basis of algebraic integers
 
-For a number field `K`, the discriminant of any `ℚ`-basis consisting of algebraic integers
-is a nonzero-integer-square multiple of the field discriminant `d_K`, so it bounds `|d_K|`
-from above:
+For a number field $`K`, the discriminant of any $`\mathbb{Q}`-basis consisting of algebraic
+integers is a nonzero-integer-square multiple of the field discriminant $`d_K`, so it bounds
+$`|d_K|` from above:
 
-`|d_K| ≤ |disc b|`  for every `ℚ`-basis `b` of `𝒪_K`-integers.
+$`|d_K| \le |\operatorname{disc}(b)|` for every $`\mathbb{Q}`-basis $`b` of
+$`\mathcal{O}_K`-integers.
 
 This is the elementary upper bound; the deeper bound in the other direction is Minkowski's lower
-bound (Mathlib's `NumberField.abs_discr_ge`).
+bound (Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.Discriminant.Basic")}`NumberField.abs_discr_ge`).
 
 ## Main results
 
-* `NumberField.abs_discr_le_of_basis_isIntegral`: `|d_K| ≤ |disc b|` for a
-  `ℚ`-basis `b` consisting of algebraic integers.
+* {forward}`NumberField.abs_discr_le_of_basis_isIntegral`: $`|d_K| \le |\operatorname{disc}(b)|` for
+  a $`\mathbb{Q}`-basis $`b` consisting of algebraic integers.
 
-The remaining declarations are its consumer forms, converting the rational basis-discriminant
-bound into the natural-number and integer-absolute-value shapes that concrete trace-form
-computations (for example the discriminant of the basis `{1, i}` of `ℚ(i)`) carry:
-`abs_discr_le_of_basis_isIntegral_of_abs_discr_le`,
-`natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int` and its `_of_natAbs_le`/`_eq_nat` variants,
-and `abs_discr_le_int_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le`.
+The remaining declarations are its consumer forms, converting the rational basis-discriminant bound
+into the natural-number and integer-absolute-value shapes that concrete trace-form computations (for
+example the discriminant of the basis $`\{1, i\}` of $`\mathbb{Q}(i)`) carry:
+{forward (full := NumberField.abs_discr_le_of_basis_isIntegral_of_abs_discr_le)}`abs_discr_le_of_basis_isIntegral_of_abs_discr_le`,
+{forward (full := NumberField.natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int)}`natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int`
+and its variants
+{forward (full := NumberField.natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le)}`natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le`
+and
+{forward (full := NumberField.natAbs_discr_le_of_basis_isIntegral_of_discr_eq_nat)}`natAbs_discr_le_of_basis_isIntegral_of_discr_eq_nat`,
+and
+{forward (full := NumberField.abs_discr_le_int_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le)}`abs_discr_le_int_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le`.
 
-The final section evaluates the bound on a quadratic square-root field: for `K = ℚ(x)` with
-`x² = a ∈ ℤ` and `x ∉ ℚ`, the `{1, x}` trace-form discriminant is `4·a`, giving the closed form
-`|d_K| ≤ 4·|a|` (`abs_discr_le_of_sq_intCast`, and its integer form
-`abs_discr_le_int_of_sq_intCast`). For example, `ℚ(i)` (`a = -1`) gives `|d_K| ≤ 4`, and
-`ℚ(√-5)` (`a = -5`) gives `|d_K| ≤ 20`.
+The final section evaluates the bound on a quadratic square-root field: for $`K = \mathbb{Q}(x)`
+with $`x^2 = a \in \mathbb{Z}` and $`x \notin \mathbb{Q}`, the $`\{1, x\}` trace-form discriminant
+is $`4\cdot a`, giving the closed form $`|d_K| \le 4\cdot|a|`
+({forward (full := NumberField.abs_discr_le_of_sq_intCast)}`abs_discr_le_of_sq_intCast`, and its
+integer form
+{forward (full := NumberField.abs_discr_le_int_of_sq_intCast)}`abs_discr_le_int_of_sq_intCast`). For
+example, $`\mathbb{Q}(i)` ($`a = -1`) gives $`|d_K| \le 4`, and $`\mathbb{Q}(\sqrt{-}5)` ($`a = -5`)
+gives $`|d_K| \le 20`.
 
 ## Provenance
 
@@ -56,8 +69,8 @@ open Module
 
 namespace NumberField
 
-/-- If `b` is a `ℚ`-basis of a number field `K` consisting of algebraic integers, then
-`|d_K| ≤ |disc b|`. -/
+/-- If {lean}`b` is a $`\mathbb{Q}`-basis of a number field {lean}`K` consisting of algebraic
+integers, then $`|d_K| \le |\operatorname{disc}(b)|`. -/
 theorem abs_discr_le_of_basis_isIntegral {K : Type*} [Field K] [NumberField K]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℚ K)
     (hb : ∀ i, IsIntegral ℤ (b i)) :
@@ -96,7 +109,7 @@ theorem abs_discr_le_of_basis_isIntegral {K : Type*} [Field K] [NumberField K]
     rw [abs_pow]
     exact one_le_pow₀ (by exact_mod_cast Int.one_le_abs hd0)
 
-/-- If the discriminant of an algebraic-integer basis is bounded by `B`, then the number-field
+/-- If the discriminant of an algebraic-integer basis is bounded by {lean}`B`, then the number-field
 discriminant is bounded by the same rational number. -/
 theorem abs_discr_le_of_basis_isIntegral_of_abs_discr_le {K : Type*} [Field K] [NumberField K]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℚ K)
@@ -104,8 +117,8 @@ theorem abs_discr_le_of_basis_isIntegral_of_abs_discr_le {K : Type*} [Field K] [
     |(NumberField.discr K : ℚ)| ≤ B :=
   (abs_discr_le_of_basis_isIntegral b hb).trans hB
 
-/-- If the trace-form discriminant of an algebraic-integer basis computes to the integer `d`, then
-the natural absolute discriminant of the number field is at most `d.natAbs`. -/
+/-- If the trace-form discriminant of an algebraic-integer basis computes to the integer {lean}`d`,
+then the natural absolute discriminant of the number field is at most {lean}`d.natAbs`. -/
 theorem natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int {K : Type*} [Field K] [NumberField K]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℚ K)
     (hb : ∀ i, IsIntegral ℤ (b i)) {d : ℤ} (hdisc : Algebra.discr ℚ (b : ι → K) = (d : ℚ)) :
@@ -115,8 +128,8 @@ theorem natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int {K : Type*} [Field K
   rw [← Nat.cast_le (α := ℤ), Nat.cast_natAbs, Nat.cast_natAbs]
   exact_mod_cast hq
 
-/-- If the trace-form discriminant of an algebraic-integer basis computes to the integer `d`, and
-`d.natAbs ≤ D`, then `(NumberField.discr K).natAbs ≤ D`. -/
+/-- If the trace-form discriminant of an algebraic-integer basis computes to the integer {lean}`d`,
+and {lean}`d.natAbs ≤ D`, then {lean}`(NumberField.discr K).natAbs ≤ D`. -/
 theorem natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le
     {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i)) {d : ℤ} {D : ℕ}
@@ -125,7 +138,7 @@ theorem natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le
   (natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int b hb hdisc).trans hd
 
 /-- If the trace-form discriminant of an algebraic-integer basis computes to the natural number
-`D`, then `(NumberField.discr K).natAbs ≤ D`. -/
+{lean}`D`, then {lean}`(NumberField.discr K).natAbs ≤ D`. -/
 theorem natAbs_discr_le_of_basis_isIntegral_of_discr_eq_nat
     {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i)) {D : ℕ}
@@ -133,9 +146,9 @@ theorem natAbs_discr_le_of_basis_isIntegral_of_discr_eq_nat
   exact natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le
     b hb (d := (D : ℤ)) (by simpa using hdisc) (by simp)
 
-/-- If the trace-form discriminant of an algebraic-integer basis computes to an integer `d` with
-`d.natAbs ≤ D`, the same natural-number discriminant bound may be read as an integer absolute-value
-bound. -/
+/-- If the trace-form discriminant of an algebraic-integer basis computes to an integer {lean}`d`
+with {lean}`d.natAbs ≤ D`, the same natural-number discriminant bound may be read as an integer
+absolute-value bound. -/
 theorem abs_discr_le_int_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le
     {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i)) {d : ℤ} {D : ℕ}
@@ -145,8 +158,8 @@ theorem abs_discr_le_int_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le
   exact_mod_cast
     natAbs_discr_le_of_basis_isIntegral_of_discr_eq_int_of_natAbs_le b hb hdisc hd
 
-/-- For a quadratic number field `K` and an element `x : K` whose square is an integer
-`a` and which is not rational, the field discriminant satisfies `|d_K| ≤ 4·|a|`. -/
+/-- For a quadratic number field {lean}`K` and an element $`x : K` whose square is an integer
+{lean}`a` and which is not rational, the field discriminant satisfies $`|d_K| \le 4\cdot|a|`. -/
 theorem abs_discr_le_of_sq_intCast {K : Type*} [Field K] [NumberField K]
     {x : K} {a : ℤ} (hfin : finrank ℚ K = 2)
     (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) :
@@ -170,8 +183,8 @@ theorem abs_discr_le_of_sq_intCast {K : Type*} [Field K] [NumberField K]
   rw [hbcoe, TauCeti.Algebra.discr_one_elem_eq_of_sq_algebraMap hfin hx2' hx] at hmain
   simpa [abs_mul] using hmain
 
-/-- The integer form of the quadratic discriminant bound: `|d_K| ≤ 4·|a|` over `ℤ`, for a
-quadratic field `K` with `x² = a ∈ ℤ` and `x ∉ ℚ`. -/
+/-- The integer form of the quadratic discriminant bound: $`|d_K| \le 4\cdot|a|` over $`\mathbb{Z}`,
+for a quadratic field {lean}`K` with $`x^2 = a \in \mathbb{Z}` and $`x \notin \mathbb{Q}`. -/
 theorem abs_discr_le_int_of_sq_intCast {K : Type*} [Field K] [NumberField K]
     {x : K} {a : ℤ} (hfin : finrank ℚ K = 2)
     (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) :

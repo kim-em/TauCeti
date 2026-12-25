@@ -11,25 +11,27 @@ public import TauCeti.NumberTheory.Cyclotomic.PadicTower.Basic
 public import TauCeti.NumberTheory.Padics.UnitsDecomposition.Logarithm
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Range
 
+set_option doc.verso true
+
 /-!
 # Successive generators in the p-adic cyclotomic tower
 
-The cyclotomic character of the absolute Galois group of `ℚ_p` is surjective. A
-level-`n` primitive root is fixed exactly when the character is congruent to one
-modulo `p^(n+1)`. The logarithmic generator of the principal units has powers of
+The cyclotomic character of the absolute Galois group of $`\mathbb{Q}_p` is surjective. A
+level-$`n` primitive root is fixed exactly when the character is congruent to one
+modulo $`p^{n+1}`. The logarithmic generator of the principal units has powers of
 exact successive depths, so a lift of the appropriate power to the absolute Galois
 group satisfies Tate's successive-generator condition on the cyclotomic tower.
 
-For `p = 2` the starting level must be at least one, in accordance with the
-torsion-free principal unit subgroup `1 + 4ℤ₂`. For odd `p` any starting level is
+For $`p = 2` the starting level must be at least one, in accordance with the
+torsion-free principal unit subgroup $`1 + 4\mathbb{Z}_2`. For odd $`p` any starting level is
 allowed. This supplies the arithmetic generator used in the normalized-trace
-estimate of `TauCeti.NumberTheory.Cyclotomic.PadicTower.NormalizedTrace.Level`.
+estimate of {module -checked}`TauCeti.NumberTheory.Cyclotomic.PadicTower.NormalizedTrace.Level`.
 
 ## References
 
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966),
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (Driebergen, 1966),
   Springer, 1967, §3.1.
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §14.1.
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §14.1.
 -/
 
 public section

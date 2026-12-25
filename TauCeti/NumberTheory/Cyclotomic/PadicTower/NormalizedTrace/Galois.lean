@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Cyclotomic.PadicTower.NormalizedTrace.Basic
 public import TauCeti.Analysis.Normed.Field.NormalizedTrace.Galois
 
+set_option doc.verso true
+
 /-!
 # Galois invariance of the completed cyclotomic normalized trace
 

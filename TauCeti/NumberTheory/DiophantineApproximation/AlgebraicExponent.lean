@@ -15,53 +15,66 @@ import TauCeti.Analysis.Normed.Field.Lipschitz
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Mobius
 import TauCeti.NumberTheory.DiophantineApproximation.Mahler.Exponent
 import TauCeti.NumberTheory.Height.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation by algebraic numbers of bounded degree
 
-For `n : ℕ` and `ξ : ℝ`, the exponent `algebraicApproximationExponent n ξ`, usually written
-`w*ₙ(ξ)`, is the supremum of the real exponents `w` for which infinitely many complex algebraic
-numbers `α` of degree at most `n` satisfy `0 < |ξ - α| ≤ H(α) ^ (-w - 1)`, where `H(α)` is the
-naive height of `α`, the largest absolute value of a coefficient of its primitive integer minimal
-polynomial. The supremum is taken in `ℝ≥0∞`, so negative exponents contribute `0`.
+For $`n : \mathbb{N}` and $`\xi : \mathbb{R}`, the exponent
+{forward_lean (ns := TauCeti)}`algebraicApproximationExponent n ξ`, usually written $`w^*_n(\xi)`,
+is the supremum of the real exponents $`w` for which infinitely many complex algebraic numbers
+$`\alpha` of degree at most $`n` satisfy $`0 < |\xi - \alpha| \le H(\alpha)^{-w - 1}`, where
+$`H(\alpha)` is the naive height of $`\alpha`, the largest absolute value of a coefficient of its
+primitive integer minimal polynomial. The supremum is taken in $`\mathbb{R}\ge0\infty`, so negative
+exponents contribute $`0`.
 
-Where Mahler's exponent `wₙ(ξ)` measures how small nonzero values `P(ξ)` of integer polynomials
-of degree at most `n` can be, Koksma's exponent `w*ₙ(ξ)` measures how closely `ξ` is approximated
-by the roots of such polynomials.
+Where Mahler's exponent $`w_n(\xi)` measures how small nonzero values $`P(\xi)` of integer
+polynomials of degree at most $`n` can be, Koksma's exponent $`w^*_n(\xi)` measures how closely
+$`\xi` is approximated by the roots of such polynomials.
 
-Like `irrationalityExponent` and `mahlerExponent n`, Koksma's exponent `w*ₙ` is invariant under
-rational Möbius transformations `ξ ↦ (a ξ + b) / (c ξ + d)` of nonzero determinant `a d - b c`:
-nonsingular rational Möbius transformations preserve degree over `ℚ`, distort distances near `ξ`
-by a bounded factor away from the pole, and change the naive height by at most a constant factor
-(`TauCeti.naiveHeight_mul_add_div_mul_add_le`).
+Like {forward_lean (ns := TauCeti)}`irrationalityExponent` and
+{forward_lean (ns := TauCeti)}`mahlerExponent n`, Koksma's exponent $`w^*_n` is invariant under
+rational Möbius transformations $`\xi \mapsto (a \xi + b) / (c \xi + d)` of nonzero determinant
+$`a d - b c`: nonsingular rational Möbius transformations preserve degree over $`\mathbb{Q}`,
+distort distances near $`\xi` by a bounded factor away from the pole, and change the naive height by
+at most a constant factor ({name}`TauCeti.naiveHeight_mul_add_div_mul_add_le`).
 
 ## Main results
 
-* `algebraicApproximation_infinite_iff_allow_eq`: allowing the exact approximation `α = ξ` does
-  not change whether there are infinitely many approximations.
-* `algebraicApproximationExponent_mono`: `w*ₙ(ξ)` is monotone in `n`, and
-  `algebraicApproximationExponent_zero`: it vanishes for `n = 0`.
-* `algebraicApproximationExponent_le_mahlerExponent`: `w*ₙ(ξ) ≤ wₙ(ξ)` for every real `ξ`, with
-  no hypothesis on `ξ`: the conjugates of an algebraic `ξ` are only finitely many approximations.
-  Consequently `w*ₙ(ξ) ≤ D - 1` for algebraic `ξ` of degree `D`
-  (`IsAlgebraic.algebraicApproximationExponent_le`) and `w*ₙ(q) = 0` for `q : ℚ`
-  (`algebraicApproximationExponent_ratCast`).
-* `algebraicApproximationExponent_one_add`: `w*₁(ξ) + 1 = μ(ξ)`, where `μ` is the irrationality
-  exponent, and `one_le_algebraicApproximationExponent_iff`: `1 ≤ w*ₙ(ξ) ↔ 1 ≤ n ∧ Irrational ξ`.
-  exponent.
-* `algebraicApproximationExponent_ratCast`: rational numbers have Koksma exponent `0` in every
-  degree.
-* `algebraicApproximationExponent_mul_add_div_mul_add`: `w*ₙ` is invariant under rational Möbius
-  transformations of nonzero determinant; in particular under adding or multiplying by a nonzero
-  rational number, negation, and inversion (`algebraicApproximationExponent_add_ratCast`,
-  `algebraicApproximationExponent_ratCast_mul`, `algebraicApproximationExponent_neg`,
-  `algebraicApproximationExponent_inv`).
+* {forward (full := TauCeti.algebraicApproximation_infinite_iff_allow_eq)}`algebraicApproximation_infinite_iff_allow_eq`:
+  allowing the exact approximation $`\alpha = \xi` does not change whether there are infinitely many
+  approximations.
+* {forward (full := TauCeti.algebraicApproximationExponent_mono)}`algebraicApproximationExponent_mono`:
+  $`w^*_n(\xi)` is monotone in $`n`, and
+  {forward (full := TauCeti.algebraicApproximationExponent_zero)}`algebraicApproximationExponent_zero`:
+  it vanishes for $`n = 0`.
+* {forward (full := TauCeti.algebraicApproximationExponent_le_mahlerExponent)}`algebraicApproximationExponent_le_mahlerExponent`:
+  $`w^*_n(\xi) \le w_n(\xi)` for every real $`\xi`, with no hypothesis on $`\xi`: the conjugates of
+  an algebraic $`\xi` are only finitely many approximations. Consequently $`w^*_n(\xi) \le D - 1`
+  for algebraic $`\xi` of degree $`D` ({forward}`IsAlgebraic.algebraicApproximationExponent_le`) and
+  $`w^*_n(q) = 0` for $`q : \mathbb{Q}`
+  ({forward (full := TauCeti.algebraicApproximationExponent_ratCast)}`algebraicApproximationExponent_ratCast`).
+* {forward (full := TauCeti.algebraicApproximationExponent_one_add)}`algebraicApproximationExponent_one_add`:
+  $`w^*_1(\xi) + 1 = \mu(\xi)`, where $`\mu` is the irrationality exponent, and
+  {forward (full := TauCeti.one_le_algebraicApproximationExponent_iff)}`one_le_algebraicApproximationExponent_iff`:
+  $`1 \le w^*_n(\xi) \iff 1 \le n \land \operatorname{Irrational}(\xi)`. exponent.
+* {forward (full := TauCeti.algebraicApproximationExponent_ratCast)}`algebraicApproximationExponent_ratCast`:
+  rational numbers have Koksma exponent $`0` in every degree.
+* {forward (full := TauCeti.algebraicApproximationExponent_mul_add_div_mul_add)}`algebraicApproximationExponent_mul_add_div_mul_add`:
+  $`w^*_n` is invariant under rational Möbius transformations of nonzero determinant; in particular
+  under adding or multiplying by a nonzero rational number, negation, and inversion
+  ({forward (full := TauCeti.algebraicApproximationExponent_add_ratCast)}`algebraicApproximationExponent_add_ratCast`,
+  {forward (full := TauCeti.algebraicApproximationExponent_ratCast_mul)}`algebraicApproximationExponent_ratCast_mul`,
+  {forward (full := TauCeti.algebraicApproximationExponent_neg)}`algebraicApproximationExponent_neg`,
+  {forward (full := TauCeti.algebraicApproximationExponent_inv)}`algebraicApproximationExponent_inv`).
 
 ## References
 
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), Chapter 3.
-* Y. Bugeaud, *Exponents of Diophantine approximation*, §2, Definition 2.1 and Theorem 2.5.
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 7, Theorem 7.8.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), Chapter 3.
+* Y. Bugeaud, _Exponents of Diophantine approximation_, §2, Definition 2.1 and Theorem 2.5.
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 7, Theorem 7.8.
 -/
 
 public section
@@ -71,13 +84,14 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The complex algebraic numbers `α` of degree at most `n` with
-`0 < |ξ - α| ≤ H(α) ^ (-w - 1)`, where `H(α)` is the naive height of `α`. -/
+/-- The complex algebraic numbers $`\alpha` of degree at most {lean}`n` with
+$`0 < |\xi - \alpha| \le H(\alpha)^{-w - 1}`, where $`H(\alpha)` is the naive height of $`\alpha`.
+-/
 def algebraicApproximations (n : ℕ) (ξ w : ℝ) : Set ℂ :=
   {α | IsAlgebraic ℚ α ∧ (minpoly ℚ α).natDegree ≤ n ∧ 0 < ‖(ξ : ℂ) - α‖ ∧
     ‖(ξ : ℂ) - α‖ ≤ naiveHeight α ^ (-w - 1)}
 
-/-- Membership in `algebraicApproximations n ξ w` unfolds to its four defining conditions. -/
+/-- Membership in {lean}`algebraicApproximations n ξ w` unfolds to its four defining conditions. -/
 @[simp]
 theorem mem_algebraicApproximations {n : ℕ} {ξ w : ℝ} {α : ℂ} :
     α ∈ algebraicApproximations n ξ w ↔ IsAlgebraic ℚ α ∧ (minpoly ℚ α).natDegree ≤ n ∧
@@ -95,8 +109,8 @@ theorem algebraicApproximations_mono (ξ w : ℝ) :
     Monotone (algebraicApproximations · ξ w) := fun _ _ hmn _ hα ↦
   ⟨hα.1, hα.2.1.trans hmn, hα.2.2⟩
 
-/-- Allowing the exact approximation `α = ξ` changes the set of approximations by at most the
-point `ξ`, so it does not change whether the set is infinite. -/
+/-- Allowing the exact approximation $`\alpha = \xi` changes the set of approximations by at most
+the point {lean}`ξ`, so it does not change whether the set is infinite. -/
 theorem algebraicApproximation_infinite_iff_allow_eq (n : ℕ) (ξ w : ℝ) :
     (algebraicApproximations n ξ w).Infinite ↔
       {α : ℂ | IsAlgebraic ℚ α ∧ (minpoly ℚ α).natDegree ≤ n ∧
@@ -109,34 +123,35 @@ theorem algebraicApproximation_infinite_iff_allow_eq (n : ℕ) (ξ w : ℝ) :
     obtain ⟨⟨halg, hdeg, hle⟩, hne⟩ := hα
     exact ⟨halg, hdeg, norm_pos_iff.2 (sub_ne_zero.2 fun h ↦ hne h.symm), hle⟩
 
-/-- The exponent `w*ₙ(ξ)` of approximation of `ξ` by algebraic numbers of degree at most `n`: the
-supremum, in `ℝ≥0∞`, of the real exponents `w` for which infinitely many complex algebraic numbers
-`α` of degree at most `n` satisfy `0 < |ξ - α| ≤ H(α) ^ (-w - 1)`, where `H(α)` is the naive
-height. Negative exponents contribute `0`. -/
+/-- The exponent $`w^*_n(\xi)` of approximation of {lean}`ξ` by algebraic numbers of degree at most
+{lean}`n`: the supremum, in $`\mathbb{R}\ge0\infty`, of the real exponents $`w` for which infinitely
+many complex algebraic numbers $`\alpha` of degree at most {lean}`n` satisfy
+$`0 < |\xi - \alpha| \le H(\alpha)^{-w - 1}`, where $`H(\alpha)` is the naive height. Negative
+exponents contribute $`0`. -/
 noncomputable def algebraicApproximationExponent (n : ℕ) (ξ : ℝ) : ℝ≥0∞ :=
   ⨆ (w : ℝ) (_ : (algebraicApproximations n ξ w).Infinite), ENNReal.ofReal w
 
-/-- The exponent `w*ₙ(ξ)` is the supremum of `ENNReal.ofReal w` over the exponents `w` with
-infinitely many approximations. -/
+/-- The exponent $`w^*_n(\xi)` is the supremum of {forward_lean}`ENNReal.ofReal w` over the
+exponents $`w` with infinitely many approximations. -/
 theorem algebraicApproximationExponent_def (n : ℕ) (ξ : ℝ) :
     algebraicApproximationExponent n ξ =
       ⨆ (w : ℝ) (_ : (algebraicApproximations n ξ w).Infinite), ENNReal.ofReal w :=
   (rfl)
 
-/-- An exponent with infinitely many approximations is at most `w*ₙ(ξ)`. -/
+/-- An exponent with infinitely many approximations is at most $`w^*_n(\xi)`. -/
 theorem le_algebraicApproximationExponent_of_infinite {n : ℕ} {ξ w : ℝ}
     (h : (algebraicApproximations n ξ w).Infinite) :
     ENNReal.ofReal w ≤ algebraicApproximationExponent n ξ :=
   le_iSup₂_of_le w h le_rfl
 
-/-- The exponent `w*ₙ(ξ)` is bounded by `a` exactly when every exponent with infinitely many
-approximations maps below `a`. -/
+/-- The exponent $`w^*_n(\xi)` is bounded by {lean}`a` exactly when every exponent with infinitely
+many approximations maps below {lean}`a`. -/
 theorem algebraicApproximationExponent_le_iff {n : ℕ} {ξ : ℝ} {a : ℝ≥0∞} :
     algebraicApproximationExponent n ξ ≤ a ↔
       ∀ w : ℝ, (algebraicApproximations n ξ w).Infinite → ENNReal.ofReal w ≤ a := by
   simp [algebraicApproximationExponent]
 
-/-- A real exponent strictly below `w*ₙ(ξ)` has infinitely many approximations. -/
+/-- A real exponent strictly below $`w^*_n(\xi)` has infinitely many approximations. -/
 theorem infinite_algebraicApproximations_of_lt {n : ℕ} {ξ w : ℝ}
     (h : ENNReal.ofReal w < algebraicApproximationExponent n ξ) :
     (algebraicApproximations n ξ w).Infinite := by
@@ -147,13 +162,13 @@ theorem infinite_algebraicApproximations_of_lt {n : ℕ} {ξ w : ℝ}
   exact hinf.mono
     (algebraicApproximations_antitone n ξ (ENNReal.ofReal_lt_ofReal_iff'.mp hlt).1.le)
 
-/-- The exponent `w*ₙ(ξ)` is monotone in the degree `n`. -/
+/-- The exponent $`w^*_n(\xi)` is monotone in the degree $`n`. -/
 theorem algebraicApproximationExponent_mono (ξ : ℝ) :
     Monotone (algebraicApproximationExponent · ξ) := fun _ _ hmn ↦
   algebraicApproximationExponent_le_iff.2 fun w hw ↦
     le_algebraicApproximationExponent_of_infinite (hw.mono (algebraicApproximations_mono ξ w hmn))
 
-/-- There are no algebraic numbers of degree `0`, so `w*₀(ξ) = 0`. -/
+/-- There are no algebraic numbers of degree $`0`, so $`w^*_0(\xi) = 0`. -/
 @[simp]
 theorem algebraicApproximationExponent_zero (ξ : ℝ) : algebraicApproximationExponent 0 ξ = 0 := by
   refine le_antisymm (algebraicApproximationExponent_le_iff.2 fun w hw ↦ absurd ?_ hw) bot_le
@@ -162,10 +177,11 @@ theorem algebraicApproximationExponent_zero (ξ : ℝ) : algebraicApproximationE
 
 /-! ### Comparison with Mahler's exponent -/
 
-/-- For `w' ≥ 0`, the estimate for a single approximation: if `α` is algebraic of degree at most
-`n`, is not a conjugate of `ξ`, and approximates `ξ` with exponent `w`, where
-`(n + 1) (2 + |ξ|) ^ n ≤ H(α) ^ (w - w')`, then the coefficient vector of its primitive minimal
-polynomial is a `w'`-approximation of the linear form in `ξ, ξ², …, ξⁿ`. -/
+/-- For $`w' \ge 0`, the estimate for a single approximation: if {lean}`α` is algebraic of degree at
+most {lean}`n`, is not a conjugate of {lean}`ξ`, and approximates {lean}`ξ` with exponent {lean}`w`,
+where $`(n + 1) (2 + |\xi|)^n \le H(\alpha)^{w - w'}`, then the coefficient vector of its primitive
+minimal polynomial is a {lean}`w'`-approximation of the linear form in $`\xi, \xi^2, \ldots, \xi^n`.
+-/
 private theorem coeffVec_primitiveMinpoly_mem_linearFormApproximations {n : ℕ} {ξ w w' : ℝ}
     {α : ℂ} (hw' : 0 ≤ w') (halg : IsAlgebraic ℚ α)
     (hdeg : (minpoly ℚ α).natDegree ≤ n)
@@ -212,10 +228,10 @@ private theorem coeffVec_primitiveMinpoly_mem_linearFormApproximations {n : ℕ}
         Real.rpow_le_rpow_of_nonpos (norm_pos_iff.2 hx₀)
           ((norm_coeffVec_le n _).trans_eq (naiveHeight_def α).symm) (neg_nonpos.2 hw')
 
-/-- If infinitely many algebraic numbers of degree at most `n` approximate `ξ` with exponent `w`,
-then for every `0 ≤ w' < w` infinitely many integer polynomials `P` of degree at most `n` satisfy
-`0 < |P(ξ)| ≤ H(P) ^ (-w')`: the primitive minimal polynomials of all but finitely many of the
-approximations. -/
+/-- If infinitely many algebraic numbers of degree at most {lean}`n` approximate {lean}`ξ` with
+exponent {lean}`w`, then for every $`0 \le w' < w` infinitely many integer polynomials $`P` of
+degree at most {lean}`n` satisfy $`0 < |P(\xi)| \le H(P)^{-w'}`: the primitive minimal polynomials
+of all but finitely many of the approximations. -/
 private theorem infinite_linearFormApproximations_of_infinite {n : ℕ} {ξ w w' : ℝ}
     (hw' : 0 ≤ w') (hww' : w' < w) (h : (algebraicApproximations n ξ w).Infinite) :
     (linearFormApproximations (fun j : Fin n ↦ ξ ^ (j.val + 1)) w').Infinite := by
@@ -243,9 +259,9 @@ private theorem infinite_linearFormApproximations_of_infinite {n : ℕ} {ξ w w'
   exact coeffVec_primitiveMinpoly_mem_linearFormApproximations hw' halg hdeg hle hconj
     (hR _ (hR' halg hdeg).le)
 
-/-- **Approximation by algebraic numbers versus small polynomial values** (Bugeaud,
-Theorem 2.5). For every real `ξ` and every `n`, Koksma's exponent is at most Mahler's exponent:
-`w*ₙ(ξ) ≤ wₙ(ξ)`. -/
+/-- *Approximation by algebraic numbers versus small polynomial values* (Bugeaud, Theorem 2.5). For
+every real {lean}`ξ` and every {lean}`n`, Koksma's exponent is at most Mahler's exponent:
+$`w^*_n(\xi) \le w_n(\xi)`. -/
 theorem algebraicApproximationExponent_le_mahlerExponent (n : ℕ) (ξ : ℝ) :
     algebraicApproximationExponent n ξ ≤ mahlerExponent n ξ := by
   refine algebraicApproximationExponent_le_iff.2 fun w hw ↦ le_of_forall_lt fun c hc ↦ ?_
@@ -261,15 +277,15 @@ theorem algebraicApproximationExponent_le_mahlerExponent (n : ℕ) (ξ : ℝ) :
 
 end TauCeti
 
-/-- **Liouville's bound for Koksma's exponent.** If `ξ` is a real algebraic number of degree `D`
-over `ℚ`, then `w*ₙ(ξ) ≤ D - 1` for every `n`. -/
+/-- *Liouville's bound for Koksma's exponent.* If {lean}`ξ` is a real algebraic number of degree
+$`D` over $`\mathbb{Q}`, then $`w^*_n(\xi) \le D - 1` for every {lean}`n`. -/
 theorem IsAlgebraic.algebraicApproximationExponent_le {ξ : ℝ} (hξ : IsAlgebraic ℚ ξ) (n : ℕ) :
     TauCeti.algebraicApproximationExponent n ξ ≤ ((minpoly ℚ ξ).natDegree - 1 : ℕ) :=
   (TauCeti.algebraicApproximationExponent_le_mahlerExponent n ξ).trans (hξ.mahlerExponent_le n)
 
 namespace TauCeti
 
-/-- Rational numbers have Koksma exponent `0` in every degree. -/
+/-- Rational numbers have Koksma exponent $`0` in every degree. -/
 @[simp]
 theorem algebraicApproximationExponent_ratCast (n : ℕ) (q : ℚ) :
     algebraicApproximationExponent n q = 0 :=
@@ -278,8 +294,9 @@ theorem algebraicApproximationExponent_ratCast (n : ℕ) (q : ℚ) :
 
 /-! ### Approximation by rational numbers -/
 
-/-- If infinitely many rational numbers `s` satisfy `|ξ - s| < s.den ^ (-p)`, then for every
-`0 < r < p` infinitely many rational numbers approximate `ξ` with `0 < |ξ - s| ≤ H(s) ^ (-r)`. -/
+/-- If infinitely many rational numbers $`s` satisfy $`|\xi - s| < \operatorname{den}(s)^{-p}`, then
+for every $`0 < r < p` infinitely many rational numbers approximate {lean}`ξ` with
+$`0 < |\xi - s| \le H(s)^{-r}`. -/
 private theorem infinite_algebraicApproximations_one_of_infinite {ξ p r : ℝ} (hr : 0 < r)
     (hrp : r < p) (h : {s : ℚ | |ξ - s| < (s.den : ℝ) ^ (-p)}.Infinite) :
     (algebraicApproximations 1 ξ (r - 1)).Infinite := by
@@ -332,9 +349,9 @@ private theorem infinite_algebraicApproximations_one_of_infinite {ξ p r : ℝ} 
     _ ≤ naiveHeight (s : ℂ) ^ (-r) :=
         Real.rpow_le_rpow_of_nonpos hH₀ hH (neg_nonpos.2 hr.le)
 
-/-- **Koksma's exponent in degree one** (Bugeaud, §2). For every real `ξ`, the exponent of
+/-- *Koksma's exponent in degree one* (Bugeaud, §2). For every real {lean}`ξ`, the exponent of
 approximation by rational numbers measured with the naive height is the irrationality exponent
-minus one: `w*₁(ξ) + 1 = μ(ξ)`. Both sides equal `1` for rational `ξ`. -/
+minus one: $`w^*_1(\xi) + 1 = \mu(\xi)`. Both sides equal $`1` for rational {lean}`ξ`. -/
 theorem algebraicApproximationExponent_one_add (ξ : ℝ) :
     algebraicApproximationExponent 1 ξ + 1 = irrationalityExponent ξ := by
   refine le_antisymm ?_ ?_
@@ -361,7 +378,8 @@ theorem algebraicApproximationExponent_one_add (ξ : ℝ) :
         exact le_algebraicApproximationExponent_of_infinite
           (infinite_algebraicApproximations_one_of_infinite (by linarith) (by linarith) hp)
 
-/-- Koksma's exponent `w*ₙ(ξ)` is at least `1` if and only if `1 ≤ n` and `ξ` is irrational. -/
+/-- Koksma's exponent $`w^*_n(\xi)` is at least $`1` if and only if $`1 \le n` and {lean}`ξ` is
+irrational. -/
 @[simp]
 theorem one_le_algebraicApproximationExponent_iff {n : ℕ} {ξ : ℝ} :
     1 ≤ algebraicApproximationExponent n ξ ↔ 1 ≤ n ∧ Irrational ξ := by
@@ -378,10 +396,12 @@ theorem one_le_algebraicApproximationExponent_iff {n : ℕ} {ξ : ℝ} :
 
 section Mobius
 
-/-- Approximation-specific metric and left-inverse transfer: for `0 ≤ w`, an approximant
-`α ∈ algebraicApproximations n ξ w` with `(|c ξ + d| / (2 (|c| + 1)))⁻¹ ≤ naiveHeight α` maps under
-`z ↦ (a z + b) / (c z + d)` to a point strictly distinct from `(a ξ + b) / (c ξ + d)`, recovered by
-the adjugate inverse, within `(2 |a d - b c| / |c ξ + d| ^ 2) * naiveHeight α ^ (-w - 1)`. -/
+/-- Approximation-specific metric and left-inverse transfer: for $`0 \le w`, an approximant
+{lean}`α ∈ algebraicApproximations n ξ w` with
+{lean}`(|(c : ℝ) * ξ + d| / (2 * (|(c : ℝ)| + 1)))⁻¹ ≤ naiveHeight α` maps under
+$`z \mapsto (a z + b) / (c z + d)` to a point strictly distinct from $`(a \xi + b) / (c \xi + d)`,
+recovered by the adjugate inverse, within
+{lean}`(2 * |((a * d - b * c : ℤ) : ℝ)| / |(c : ℝ) * ξ + d| ^ 2) * naiveHeight α ^ (-w - 1)`. -/
 private theorem mobius_sub_le_and_inv_of_mem_algebraicApproximations {n : ℕ} {ξ w : ℝ}
     {a b c d : ℤ} (hw : 0 ≤ w) (hdet : a * d - b * c ≠ 0) (hξ : (c : ℝ) * ξ + d ≠ 0) {α : ℂ}
     (hα : α ∈ algebraicApproximations n ξ w)
@@ -425,10 +445,10 @@ private theorem mobius_sub_le_and_inv_of_mem_algebraicApproximations {n : ℕ} {
     rw [← hξ'ℂ, norm_sub_rev, norm_sub_rev α, hdet_eq, Complex.norm_intCast, hnorm_ξ] at hstep
     exact hstep.trans (mul_le_mul_of_nonneg_left hle (by positivity))
 
-/-- Single-approximant transfer: for `0 < w' < w`, an approximant
-`α ∈ algebraicApproximations n ξ w` whose naive height exceeds both
-`(|c ξ + d| / (2 (|c| + 1)))⁻¹` and the constant-absorption threshold maps into
-`algebraicApproximations n ξ' w'`. -/
+/-- Single-approximant transfer: for $`0 < w' < w`, an approximant
+{lean}`α ∈ algebraicApproximations n ξ w` whose naive height exceeds both
+$`(|c \xi + d| / (2 (|c| + 1)))^{-1}` and the constant-absorption threshold maps into
+{forward_lean}`algebraicApproximations n ξ' w'`. -/
 private theorem mobius_mem_algebraicApproximations {n : ℕ} {ξ w w' : ℝ} {a b c d : ℤ}
     (hw' : 0 < w') (hww' : w' < w) (hdet : a * d - b * c ≠ 0) (hξ : (c : ℝ) * ξ + d ≠ 0)
     {α : ℂ} (hα : α ∈ algebraicApproximations n ξ w)
@@ -479,8 +499,8 @@ private theorem mobius_mem_algebraicApproximations {n : ℕ} {ξ w w' : ℝ} {a 
         Real.rpow_le_rpow_of_nonpos (zero_lt_one.trans_le (one_le_naiveHeight β)) hHβ
           (by linarith)
 
-/-- Infinitely many `w`-approximations of `ξ` yield infinitely many `w'`-approximations of
-`(a ξ + b) / (c ξ + d)` for every `0 < w' < w`. -/
+/-- Infinitely many {lean}`w`-approximations of {lean}`ξ` yield infinitely many
+{lean}`w'`-approximations of $`(a \xi + b) / (c \xi + d)` for every $`0 < w' < w`. -/
 private theorem infinite_algebraicApproximations_of_mobius_int {n : ℕ} {ξ w w' : ℝ}
     {a b c d : ℤ} (hw' : 0 < w') (hww' : w' < w) (hdet : a * d - b * c ≠ 0)
     (hξ : (c : ℝ) * ξ + d ≠ 0) (hinf : (algebraicApproximations n ξ w).Infinite) :
@@ -528,9 +548,9 @@ private theorem algebraicApproximationExponent_le_mul_add_div_mul_add_of_int (n 
         le_algebraicApproximationExponent_of_infinite
           (infinite_algebraicApproximations_of_mobius_int (by linarith) (by linarith) hdet hξ hw)
 
-/-- **Möbius invariance of Koksma's exponent.** For rational `a, b, c, d` with `a d - b c ≠ 0`,
-`w*ₙ((a ξ + b) / (c ξ + d)) = w*ₙ(ξ)`. At the pole `ξ = -d / c`, where Lean's convention
-`x / 0 = 0` applies, both sides vanish because both points are rational. -/
+/-- *Möbius invariance of Koksma's exponent.* For rational $`a, b, c, d` with $`a d - b c \ne 0`,
+$`w^*_n((a \xi + b) / (c \xi + d)) = w^*_n(\xi)`. At the pole $`\xi = -d / c`, where Lean's
+convention $`x / 0 = 0` applies, both sides vanish because both points are rational. -/
 theorem algebraicApproximationExponent_mul_add_div_mul_add (n : ℕ) (ξ : ℝ) {a b c d : ℚ}
     (h : a * d - b * c ≠ 0) :
     algebraicApproximationExponent n ((a * ξ + b) / (c * ξ + d)) =

@@ -9,61 +9,74 @@ public import TauCeti.NumberTheory.Cyclotomic.PadicTower.RelativeNorm
 public import TauCeti.Topology.Algebra.Group.Tower
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-compatible units of the local cyclotomic tower
 
-Let `K n = ℚ_p(ρ n)` be the levels of the local cyclotomic tower inside an algebraically closed
-field `Ω`, and `O n = integralClosure ℤ_p (K n)` their rings of integers. A norm-compatible system
-of units is a family `u n ∈ (O n)ˣ` with `N(u (n + 1)) = u n` for every `n`, where `N` is the
-relative norm from level `n + 1` to level `n`. These families form the subgroup
-`unitNormLimit p Ω` of `∏ n, (O n)ˣ`, the limit of the tower of unit groups with the relative
-norms as transitions. It is the group of local units whose elements Coleman's theorem identifies
-with the values of norm-fixed power series.
+Let $`K n = \mathbb{Q}_p(\rho n)` be the levels of the local cyclotomic tower inside an
+algebraically closed field $`\Omega`, and
+$`O(n) = \operatorname{integralClosure}(\mathbb{Z}_p, K(n))` their rings of integers. A
+norm-compatible system of units is a family $`u n \in (O n)^x` with $`N(u(n + 1)) = u(n)` for every
+$`n`, where $`N` is the relative norm from level $`n + 1` to level $`n`. These families form the
+subgroup {forward}`TauCeti.padicCyclotomicField.unitNormLimit` (at p and Ω) of
+$`\prod_n O(n)^\times`, the limit of the tower of unit groups with the relative norms as
+transitions. It is the group of local units whose elements Coleman's theorem identifies with the
+values of norm-fixed power series.
 
-The group is not trivial: since `N(ζ (n + 1)) = (-1) ^ (p + 1) ζ n`, the signed roots
-`(-1) ^ (p + 1) ζ n` form a norm-compatible system `signedRoot p Ω`, other than `1`. For odd `p`
-these are the roots `ζ n` themselves. For `p = 2` the signs matter: the constant family `-1` is
-norm-compatible exactly when `p` is odd, the norm of `-1` being `(-1) ^ p`.
+The group is not trivial: since $`N(\zeta (n + 1)) = (-1)^{p + 1} \zeta n`, the signed roots
+$`(-1)^{p + 1} \zeta n` form a norm-compatible system
+{forward}`TauCeti.padicCyclotomicField.signedRoot` (at p and Ω), other than $`1`. For odd $`p` these
+are the roots $`\zeta n` themselves. For $`p = 2` the signs matter: the constant family $`-1` is
+norm-compatible exactly when $`p` is odd, the norm of $`-1` being $`(-1)^p`.
 
-The relative norm preserves reduction to `ZMod p`, so all coordinates of a norm-compatible system
-have the same reduction. Its reduction is the residue map `unitNormLimitResidue p Ω` to
-`(ZMod p)ˣ`, whose kernel is the subgroup `principalNormCompatibleUnits p Ω` of norm-compatible
-principal units, those whose coordinates all reduce to `1`. For `p = 2` every norm-compatible
-system is principal, while for odd `p` the constant family `-1` is not.
+The relative norm preserves reduction to {forward_lean}`ZMod p`, so all coordinates of a
+norm-compatible system have the same reduction. Its reduction is the residue map
+{forward}`TauCeti.padicCyclotomicField.unitNormLimitResidue` (at p and Ω) to
+{forward_lean}`(ZMod p)ˣ`, whose kernel is the subgroup
+{forward}`TauCeti.padicCyclotomicField.principalNormCompatibleUnits` (at p and Ω) of norm-compatible
+principal units, those whose coordinates all reduce to $`1`. For $`p = 2` every norm-compatible
+system is principal, while for odd $`p` the constant family $`-1` is not.
 
-When `Ω` is a normed field over `ℚ_p`, for instance `ℂ_p`, each `O n` carries the norm topology
-inherited from `Ω`, and `∏ n, (O n)ˣ` the product of the unit-group topologies. The relative norms
-and the reductions are continuous, so `unitNormLimit p Ω` is closed in the product, and is compact
-because each `O n` is compact. The residue map is continuous and the principal subgroup is closed,
-hence compact as well. Everything here holds for every prime `p`, including `p = 2`.
+When $`\Omega` is a normed field over $`\mathbb{Q}_p`, for instance $`\mathbb{C}_p`, each $`O(n)`
+carries the norm topology inherited from $`\Omega`, and $`\prod_n O(n)^\times` the product of the
+unit-group topologies. The relative norms and the reductions are continuous, so
+{forward}`TauCeti.padicCyclotomicField.unitNormLimit` (at p and Ω) is closed in the product, and is
+compact because each $`O(n)` is compact. The residue map is continuous and the principal subgroup is
+closed, hence compact as well. Everything here holds for every prime $`p`, including $`p = 2`.
 
 ## Main definitions
 
-* `TauCeti.padicCyclotomicField.unitNormLimit p Ω`: the norm-compatible systems of units.
-* `TauCeti.padicCyclotomicField.signedRoot p Ω`: the norm-compatible system `(-1) ^ (p + 1) ζ n`.
-* `TauCeti.padicCyclotomicField.unitNormLimitResidue p Ω`: the common residue in `(ZMod p)ˣ` of the
-  coordinates of a norm-compatible system, and its bundled continuous version
-  `TauCeti.padicCyclotomicField.continuousUnitNormLimitResidue p Ω`.
-* `TauCeti.padicCyclotomicField.principalNormCompatibleUnits p Ω`: the norm-compatible systems of
-  principal units.
+* {forward}`TauCeti.padicCyclotomicField.unitNormLimit` (at p and Ω): the norm-compatible systems of
+  units.
+* {forward}`TauCeti.padicCyclotomicField.signedRoot` (at p and Ω): the norm-compatible system
+  $`(-1)^{p + 1} \zeta n`.
+* {forward}`TauCeti.padicCyclotomicField.unitNormLimitResidue` (at p and Ω): the common residue in
+  {forward_lean}`(ZMod p)ˣ` of the coordinates of a norm-compatible system, and its bundled
+  continuous version {forward}`TauCeti.padicCyclotomicField.continuousUnitNormLimitResidue` (at p
+  and Ω).
+* {forward}`TauCeti.padicCyclotomicField.principalNormCompatibleUnits` (at p and Ω): the
+  norm-compatible systems of principal units.
 
 ## Main results
 
-* `TauCeti.padicCyclotomicField.reduction_coe_unitNormLimit`: all coordinates of a norm-compatible
-  system have the same reduction.
-* `TauCeti.padicCyclotomicField.mem_principalNormCompatibleUnits`: a norm-compatible system is
-  principal exactly when every coordinate reduces to `1`.
-* `TauCeti.padicCyclotomicField.principalNormCompatibleUnits_eq_top_iff`: every norm-compatible
-  system is principal exactly when `p = 2`.
-* The instances `CompactSpace (unitNormLimit p Ω)` and
-  `CompactSpace (principalNormCompatibleUnits p Ω)`.
+* {forward}`TauCeti.padicCyclotomicField.reduction_coe_unitNormLimit`: all coordinates of a
+  norm-compatible system have the same reduction.
+* {forward}`TauCeti.padicCyclotomicField.mem_principalNormCompatibleUnits`: a norm-compatible system
+  is principal exactly when every coordinate reduces to $`1`.
+* {forward}`TauCeti.padicCyclotomicField.principalNormCompatibleUnits_eq_top_iff`: every
+  norm-compatible system is principal exactly when $`p = 2`.
+* The {name}`CompactSpace` instances on both groups:
+  {forward}`TauCeti.padicCyclotomicField.compactSpace_unitNormLimit` and
+  {forward}`TauCeti.padicCyclotomicField.compactSpace_principalNormCompatibleUnits`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
   Theory 4 (2025), §9, equations (9-2) and (9-3), and Theorem 10.2.
-* R. Coleman, *Division values in local fields*, Invent. Math. 53 (1979), 91–116.
+* R. Coleman, _Division values in local fields_, Invent. Math. 53 (1979), 91–116.
 -/
 
 public section
@@ -89,7 +102,7 @@ theorem coe_unitNormTower_apply (n : ℕ)
   (rfl)
 
 /-- The group of norm-compatible systems of units of the local cyclotomic tower: the families
-`u n ∈ (O n)ˣ` with `N(u (n + 1)) = u n` for every `n`. -/
+$`u n \in (O n)^x` with $`N(u(n + 1)) = u(n)` for every $`n`. -/
 noncomputable abbrev unitNormLimit :
     Subgroup (∀ n, (integralClosure ℤ_[p] (padicCyclotomicField p Ω n))ˣ) :=
   (unitNormTower p Ω).lim
@@ -102,8 +115,8 @@ theorem mem_unitNormLimit {u : ∀ n, (integralClosure ℤ_[p] (padicCyclotomicF
         (u n : integralClosure ℤ_[p] (padicCyclotomicField p Ω n)) := by
   simp [Units.ext_iff]
 
-/-- The relative norm of the coordinate at level `n + 1` of a norm-compatible system is its
-coordinate at level `n`. -/
+/-- The relative norm of the coordinate at level $`n + 1` of a norm-compatible system is its
+coordinate at level {lean}`n`. -/
 @[simp]
 theorem integralNorm_coe_unitNormLimit (u : unitNormLimit p Ω) (n : ℕ) :
     integralNorm p Ω n ((u : ∀ n, (integralClosure ℤ_[p] (padicCyclotomicField p Ω n))ˣ) (n + 1)) =
@@ -112,14 +125,14 @@ theorem integralNorm_coe_unitNormLimit (u : unitNormLimit p Ω) (n : ℕ) :
   (mem_unitNormLimit p Ω).mp u.property n
 
 omit [IsAlgClosed Ω] in
-/-- The integers of a level of the cyclotomic tower have characteristic zero, so `-1 ≠ 1` in
+/-- The integers of a level of the cyclotomic tower have characteristic zero, so $`-1 \ne 1` in
 them. -/
 private theorem neg_one_ne_one (n : ℕ) :
     (-1 : integralClosure ℤ_[p] (padicCyclotomicField p Ω n)) ≠ 1 := by
   norm_num
 
-/-- The constant family `-1` is norm-compatible exactly when `p` is odd: the norm of `-1` is
-`(-1) ^ p`, which is `1` for `p = 2`. -/
+/-- The constant family $`-1` is norm-compatible exactly when {lean}`p` is odd: the norm of $`-1` is
+$`(-1)^p`, which is $`1` for $`p = 2`. -/
 theorem neg_one_mem_unitNormLimit_iff : -1 ∈ unitNormLimit p Ω ↔ Odd p := by
   simp only [mem_unitNormLimit, Pi.neg_apply, Pi.one_apply, Units.val_neg, Units.val_one,
     integralNorm_neg_one]
@@ -128,7 +141,7 @@ theorem neg_one_mem_unitNormLimit_iff : -1 ∈ unitNormLimit p Ω ↔ Odd p := b
     fun hp n ↦ (neg_one_pow_eq_neg_one_iff_odd
       (R := integralClosure ℤ_[p] (padicCyclotomicField p Ω n)) (neg_one_ne_one p Ω n)).mpr hp⟩
 
-/-- The signed roots `(-1) ^ (p + 1) ζ n` are norm compatible. -/
+/-- The signed roots $`(-1)^{p + 1} \zeta n` are norm compatible. -/
 theorem integralNorm_neg_one_pow_mul_integralRoot (n : ℕ) :
     integralNorm p Ω n ((-1) ^ (p + 1) * integralRoot p Ω (n + 1)) =
       (-1) ^ (p + 1) * integralRoot p Ω n := by
@@ -137,8 +150,8 @@ theorem integralNorm_neg_one_pow_mul_integralRoot (n : ℕ) :
     (neg_one_pow_eq_one_iff_even (R := integralClosure ℤ_[p] (padicCyclotomicField p Ω n))
       (neg_one_ne_one p Ω n)).mpr (Nat.even_mul_succ_self p), one_mul]
 
-/-- The norm-compatible system of signed roots `(-1) ^ (p + 1) ζ n`. For odd `p` these are the
-chosen roots `ζ n`; for `p = 2` they are `-ζ n`. -/
+/-- The norm-compatible system of signed roots $`(-1)^{p + 1} \zeta n`. For odd {lean}`p` these are
+the chosen roots $`\zeta n`; for $`p = 2` they are $`-\zeta n`. -/
 noncomputable def signedRoot : unitNormLimit p Ω :=
   ⟨fun n ↦ (-1) ^ (p + 1) * ((isPrimitiveRoot_integralRoot p Ω n).isUnit (NeZero.ne _)).unit,
     (mem_unitNormLimit p Ω).mpr fun n ↦ by
@@ -151,8 +164,8 @@ theorem coe_signedRoot_apply (n : ℕ) :
         (-1) ^ (p + 1) * integralRoot p Ω n := by
   simp [signedRoot]
 
-/-- The system of signed roots is not the identity: its coordinate at level `1` is
-`(-1) ^ (p + 1) ζ 1`, which is not `1` because `ζ 1` has order `p ^ 2 > 2`. -/
+/-- The system of signed roots is not the identity: its coordinate at level $`1` is
+$`(-1)^{p + 1} \zeta 1`, which is not $`1` because $`\zeta 1` has order $`p^2 > 2`. -/
 theorem signedRoot_ne_one : signedRoot p Ω ≠ 1 := by
   intro h
   have h1 := congrArg (fun u : unitNormLimit p Ω ↦
@@ -184,12 +197,12 @@ theorem reduction_coe_unitNormLimit (u : unitNormLimit p Ω) (n : ℕ) :
   | zero => rfl
   | succ n ih => rw [← reduction_integralNorm, integralNorm_coe_unitNormLimit, ih]
 
-/-- The residue of a norm-compatible system of units: the common reduction in `(ZMod p)ˣ` of its
-coordinates. -/
+/-- The residue of a norm-compatible system of units: the common reduction in {lean}`(ZMod p)ˣ` of
+its coordinates. -/
 noncomputable def unitNormLimitResidue : unitNormLimit p Ω →* (ZMod p)ˣ :=
   (Units.map (reduction p Ω 0).toMonoidHom).comp ((unitNormTower p Ω).proj 0)
 
-/-- The residue of a norm-compatible system is the reduction of its coordinate at level `0`. -/
+/-- The residue of a norm-compatible system is the reduction of its coordinate at level $`0`. -/
 @[simp]
 theorem coe_unitNormLimitResidue (u : unitNormLimit p Ω) :
     (unitNormLimitResidue p Ω u : ZMod p) =
@@ -222,7 +235,7 @@ theorem principalNormCompatibleUnits.ext {u v : principalNormCompatibleUnits p �
   Subtype.ext (Subtype.ext (funext h))
 
 /-- A norm-compatible system of units is principal exactly when each of its coordinates reduces
-to `1`. -/
+to $`1`. -/
 theorem mem_principalNormCompatibleUnits {u : unitNormLimit p Ω} :
     u ∈ principalNormCompatibleUnits p Ω ↔
       ∀ n, reduction p Ω n ((u : ∀ n, (integralClosure ℤ_[p] (padicCyclotomicField p Ω n))ˣ) n) =
@@ -239,8 +252,8 @@ theorem signedRoot_mem_principalNormCompatibleUnits :
   · rfl
   · exact hp.add_one.neg_one_pow
 
-/-- Every norm-compatible system of units is principal exactly when `p = 2`. For odd `p` the
-constant system `-1` is not principal. -/
+/-- Every norm-compatible system of units is principal exactly when $`p = 2`. For odd {lean}`p` the
+constant system $`-1` is not principal. -/
 theorem principalNormCompatibleUnits_eq_top_iff :
     principalNormCompatibleUnits p Ω = ⊤ ↔ p = 2 := by
   refine ⟨fun h ↦ by_contra fun hp2 ↦ ?_, fun hp ↦ ?_⟩
@@ -269,7 +282,7 @@ variable (p : ℕ) [Fact p.Prime] (Ω : Type*) [NormedField Ω] [NormedAlgebra �
 theorem continuous_unitNormTower (n : ℕ) : Continuous (unitNormTower p Ω n) :=
   continuous_unitsMap_integralNorm p Ω n
 
-/-- The norm-compatible systems of units form a closed subset of `∏ n, (O n)ˣ`. -/
+/-- The norm-compatible systems of units form a closed subset of $`\prod_n O(n)^\times`. -/
 theorem isClosed_unitNormLimit :
     IsClosed (unitNormLimit p Ω :
       Set (∀ n, (integralClosure ℤ_[p] (padicCyclotomicField p Ω n))ˣ)) :=

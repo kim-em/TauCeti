@@ -12,34 +12,39 @@ import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.NumberTheory.Cyclotomic.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subfields of `F(μ_m)` are cut out by their rational cyclotomic part
+# Subfields of $`F(\mu_m)` are cut out by their rational cyclotomic part
 
-Let `F` be a field of characteristic zero and `M` a subfield of `F(μ_m)` inside the algebraic
-closure `AlgebraicClosure F`. The number field `ℚ(μ_m) ∩ M` already determines `M`
-Galois-theoretically: an element of the absolute Galois group `G_F` fixing `ℚ(μ_m) ∩ M` fixes
-`M`, so `ℚ(μ_m) ∩ M` generates `M` over `F`. This lets a statement about a subfield of a local
-cyclotomic extension `ℚ_p(μ_m)` be proved on a number field, as in the cyclotomic normalization of
-the local Artin map.
+Let $`F` be a field of characteristic zero and $`M` a subfield of $`F(\mu_m)` inside the algebraic
+closure {name}`AlgebraicClosure` of $`F`. The number field $`\mathbb{Q}(\mu_m) \cap M` already
+determines $`M` Galois-theoretically: an element of the absolute Galois group $`G_F` fixing
+$`\mathbb{Q}(\mu_m) \cap M` fixes $`M`, so $`\mathbb{Q}(\mu_m) \cap M` generates $`M` over $`F`.
+This lets a statement about a subfield of a local cyclotomic extension $`\mathbb{Q}_p(\mu_m)` be
+proved on a number field, as in the cyclotomic normalization of the local Artin map.
 
-The proof is Galois theory in the finite Galois extension `ℚ(μ_m) / ℚ`
-(`IntermediateField.apply_eq_self_of_forall_mem_inf`), followed by the infinite Galois
-correspondence for `AlgebraicClosure F / F`.
+The proof is Galois theory in the finite Galois extension $`\mathbb{Q}(\mu_m) / \mathbb{Q}`
+({name}`IntermediateField.apply_eq_self_of_forall_mem_inf`), followed by the infinite Galois
+correspondence for {name}`AlgebraicClosure` of $`F` over $`F`.
 
 ## Main results
 
-* `TauCeti.apply_eq_self_of_forall_mem_adjoin_pow_eq_one`: an element of `G_F` fixing
-  `ℚ(μ_m) ∩ M` fixes `M`.
-* `TauCeti.le_adjoin_inf_of_le_adjoin_pow_eq_one`: `ℚ(μ_m) ∩ M` generates `M` over `F`.
+* {forward}`TauCeti.apply_eq_self_of_forall_mem_adjoin_pow_eq_one`: an element of $`G_F` fixing
+  $`\mathbb{Q}(\mu_m) \cap M` fixes $`M`.
+* {forward}`TauCeti.le_adjoin_inf_of_le_adjoin_pow_eq_one`: $`\mathbb{Q}(\mu_m) \cap M` generates
+  $`M` over $`F`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Reduction to `ℚ(μ_m)`.** Let `F` be a field of characteristic zero and `M` a subfield of
-`F(μ_m)` inside `AlgebraicClosure F`. An element `σ ∈ G_F` that fixes `ℚ(μ_m) ∩ M` fixes `M`. -/
+/-- *Reduction to $`\mathbb{Q}(\mu_m)`.* Let {lean}`F` be a field of characteristic zero and
+{lean}`M` a subfield of $`F(\mu_m)` inside {lean}`AlgebraicClosure F`. An element $`\sigma \in G_F`
+that fixes $`\mathbb{Q}(\mu_m) \cap M` fixes {lean}`M`. -/
 theorem apply_eq_self_of_forall_mem_adjoin_pow_eq_one {F : Type*} [Field F] [CharZero F] (m : ℕ)
     [NeZero m] {M : IntermediateField F (AlgebraicClosure F)}
     (hM : M ≤ IntermediateField.adjoin F {z : AlgebraicClosure F | z ^ m = 1})
@@ -57,8 +62,9 @@ theorem apply_eq_self_of_forall_mem_adjoin_pow_eq_one {F : Type*} [Field F] [Cha
     (hM.trans (IntermediateField.adjoin.mono _ _ _ (IntermediateField.subset_adjoin ℚ _)))
     (σ : AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) hσ x.property
 
-/-- **`ℚ(μ_m) ∩ M` generates `M` over `F`**, for `F` a field of characteristic zero and `M` a
-subfield of `F(μ_m)` inside `AlgebraicClosure F`: whatever in `G_F` fixes `ℚ(μ_m) ∩ M` fixes `M`. -/
+/-- *$`\mathbb{Q}(\mu_m) \cap M` generates {lean}`M` over {lean}`F`*, for {lean}`F` a field of
+characteristic zero and {lean}`M` a subfield of $`F(\mu_m)` inside {lean}`AlgebraicClosure F`:
+whatever in $`G_F` fixes $`\mathbb{Q}(\mu_m) \cap M` fixes {lean}`M`. -/
 theorem le_adjoin_inf_of_le_adjoin_pow_eq_one {F : Type*} [Field F] [CharZero F] (m : ℕ)
     [NeZero m] {M : IntermediateField F (AlgebraicClosure F)}
     (hM : M ≤ IntermediateField.adjoin F {z : AlgebraicClosure F | z ^ m = 1}) :

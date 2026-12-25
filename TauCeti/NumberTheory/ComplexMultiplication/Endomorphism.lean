@@ -7,25 +7,31 @@ module
 
 public import TauCeti.NumberTheory.ComplexMultiplication.CurveClass
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic endomorphisms of CM curves
 
-For a CM curve with embedded multiplier order `σ(O)`, `CMCurve.orderEquivHom` identifies `O`
-with the full ring of algebraic endomorphisms of its actual Weierstrass model. An element
-`x ∈ O` acts on invariant differentials by `σ(x)` and has degree `Complex.normSq (σ x)`.
-The differential formula determines the equivalence uniquely and characterizes its inverse.
+For a CM curve with embedded multiplier order $`\sigma(O)`,
+{forward (full := TauCeti.GlobalNumberFields.CMCurve.orderEquivHom)}`CMCurve.orderEquivHom`
+identifies $`O` with the full ring of algebraic endomorphisms of its actual Weierstrass model. An
+element $`x \in O` acts on invariant differentials by $`\sigma(x)` and has degree
+$`\operatorname{normSq}(\sigma(x))`. The differential formula determines the equivalence uniquely
+and characterizes its inverse.
 
 Conversely, existence of such an algebraic endomorphism equivalence characterizes the period
-multiplier order. This gives an algebraic characterization of the carrier `CMCurve`, including
-nonmaximal orders and curves with extra automorphisms. The specified embedding is essential:
-an abstract endomorphism-ring isomorphism alone does not record the complex orientation.
+multiplier order. This gives an algebraic characterization of the carrier
+{forward}`TauCeti.GlobalNumberFields.CMCurve`, including nonmaximal orders and curves with extra
+automorphisms. The specified embedding is essential: an abstract endomorphism-ring isomorphism alone
+does not record the complex orientation.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, §II.1,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, §II.1,
   Proposition 1.2.
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., §10.C.
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., §10.C.
 -/
 
 public noncomputable section
@@ -44,7 +50,7 @@ def orderEquivHom (E : CMCurve O σ) :
     (Subalgebra.equivOfEq _ _ E.leftOrder_eq.symm).toRingEquiv).trans
       E.curve.periodLatticeEquivHom
 
-/-- The period multiplier of the algebraic endomorphism of `x` is its specified embedding. -/
+/-- The period multiplier of the algebraic endomorphism of {lean}`x` is its specified embedding. -/
 @[simp]
 theorem coe_periodLatticeEquivHom_symm_orderEquivHom (E : CMCurve O σ)
     (x : O.toSubalgebra) :
@@ -55,7 +61,8 @@ theorem coe_periodLatticeEquivHom_symm_orderEquivHom (E : CMCurve O σ)
     Subalgebra.coe_equivMapOfInjective_apply O.toSubalgebra σ.toIntAlgHom σ.injective,
     RingHom.toIntAlgHom_apply]
 
-/-- The endomorphism of `x` pulls the invariant differential back by the scalar `σ x`. -/
+/-- The endomorphism of {lean}`x` pulls the invariant differential back by the scalar {lean}`σ x`.
+-/
 @[simp]
 theorem pullbackDifferential_orderEquivHom_invariantDifferential (E : CMCurve O σ)
     (x : O.toSubalgebra) :
@@ -101,9 +108,9 @@ open TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A complex elliptic curve has embedded multiplier order `σ(O)` exactly when its full
-algebraic endomorphism ring is `O` via an equivalence acting on invariant differentials by `σ`.
-Thus the analytic CM carrier is characterized by its oriented algebraic endomorphisms. -/
+/-- A complex elliptic curve has embedded multiplier order $`\sigma(O)` exactly when its full
+algebraic endomorphism ring is {lean}`O` via an equivalence acting on invariant differentials by
+{lean}`σ`. Thus the analytic CM carrier is characterized by its oriented algebraic endomorphisms. -/
 theorem leftOrder_periodLattice_eq_iff_exists_orderEquivHom
     (E : WeierstrassCurve ℂ) [E.IsElliptic] (O : NumberFieldOrder K) (σ : K →+* ℂ) :
     E.periodLattice.leftOrder = O.toSubalgebra.map σ.toIntAlgHom ↔

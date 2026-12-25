@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Analysis.Real.Sqrt
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Convergents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continued fraction of `√2`
+# The continued fraction of $`\sqrt{2}`
 
-Since `(√2 - 1)⁻¹ = √2 + 1 = 2 + (√2 - 1)`, the continued fraction algorithm applied to `√2`
-returns the integer part `1` and then the integer part `2` forever: the continued fraction of `√2`
-is `[1; 2, 2, …]`.
+Since $`(\sqrt{2} - 1)^{-1} = \sqrt{2} + 1 = 2 + (\sqrt{2} - 1)`, the continued fraction algorithm
+applied to $`\sqrt{2}` returns the integer part $`1` and then the integer part $`2` forever: the
+continued fraction of $`\sqrt{2}` is $`[1; 2, 2, \ldots]`.
 
-Its convergents `pₙ / qₙ` are `1/1, 3/2, 7/5, 17/12, 41/29, …`. Besides the second-order
-recurrences `qₙ₊₂ = 2 qₙ₊₁ + qₙ` and `pₙ₊₂ = 2 pₙ₊₁ + pₙ` that every continued fraction with
-partial quotients `2` satisfies, the convergents of `√2` obey the first-order rule of Theon of
-Smyrna's side and diagonal numbers:
+Its convergents $`p_n / q_n` are $`1/1, 3/2, 7/5, 17/12, 41/29, \ldots`. Besides the second-order
+recurrences $`q_{n+2} = 2 q_{n+1} + q_n` and $`p_{n+2} = 2 p_{n+1} + p_n` that every continued
+fraction with partial quotients $`2` satisfies, the convergents of $`\sqrt{2}` obey the first-order
+rule of Theon of Smyrna's side and diagonal numbers:
 
-`qₙ₊₁ = pₙ + qₙ` and `pₙ₊₁ = pₙ + 2 qₙ`.
+$`q_{n+1} = p_n + q_n` and $`p_{n+1} = p_n + 2 q_n`.
 
-The rule shows that the signed error `qₙ √2 - pₙ` is multiplied by `1 - √2` at each step, which
-gives the exact error
+The rule shows that the signed error $`q_n \sqrt{2} - p_n` is multiplied by $`1 - \sqrt{2}` at each
+step, which gives the exact error
 
-`qₙ √2 - pₙ = -(1 - √2) ^ (n + 1)`, so that `|qₙ √2 - pₙ| = (√2 - 1) ^ (n + 1)`.
+$`q_n \sqrt{2} - p_n = -(1 - \sqrt{2})^{n + 1}`, so that
+$`|q_n \sqrt{2} - p_n| = (\sqrt{2} - 1)^{n + 1}`.
 
-Together with the golden ratio `[1; 1, 1, …]`, this is the simplest explicit continued fraction of
-a quadratic irrational. It makes the general facts about convergents, best approximations and the
-three-gap theorem computable at `√2`.
+Together with the golden ratio $`[1; 1, 1, \ldots]`, this is the simplest explicit continued
+fraction of a quadratic irrational. It makes the general facts about convergents, best
+approximations and the three-gap theorem computable at $`\sqrt{2}`.
 
 ## Main results
 
-* `TauCeti.partDens_of_sqrt_two`, `Real.partQuot_sqrt_two`: every partial denominator of
-  `GenContFract.of √2` is `2`.
-* `Real.convNum_sqrt_two_zero`, `Real.convDen_sqrt_two_succ`, `Real.convNum_sqrt_two_succ`: the
-  first-order recurrences for the convergents of `√2`.
-* `Real.convErr_sqrt_two`, `Real.abs_convErr_sqrt_two`: the exact error of the `n`-th convergent.
+* {forward}`TauCeti.partDens_of_sqrt_two`, {forward}`Real.partQuot_sqrt_two`: every partial
+  denominator of {lean}`GenContFract.of √2` is $`2`.
+* {forward}`Real.convNum_sqrt_two_zero`, {forward}`Real.convDen_sqrt_two_succ`,
+  {forward}`Real.convNum_sqrt_two_succ`: the first-order recurrences for the convergents of
+  $`\sqrt{2}`.
+* {forward}`Real.convErr_sqrt_two`, {forward}`Real.abs_convErr_sqrt_two`: the exact error of the
+  $`n`-th convergent.
 
 ## References
 
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed., ch. X,
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, 6th ed., ch. X,
   §§10.12–10.13 (periodic continued fractions and some special quadratic surds).
-* T. L. Heath, *A History of Greek Mathematics*, vol. I, on the side and diagonal numbers of
+* T. L. Heath, _A History of Greek Mathematics_, vol. I, on the side and diagonal numbers of
   Theon of Smyrna.
 -/
 
@@ -54,8 +60,8 @@ open Real
 
 namespace TauCeti
 
-/-- After the first step, the continued fraction algorithm for `√2` returns the integer part `2`
-and the fractional part `√2 - 1` at every step. -/
+/-- After the first step, the continued fraction algorithm for $`\sqrt{2}` returns the integer part
+$`2` and the fractional part $`\sqrt{2} - 1` at every step. -/
 private theorem stream_sqrt_two (n : ℕ) : IntFractPair.stream √2 (n + 1) = some ⟨2, √2 - 1⟩ := by
   have hne : √2 - 1 ≠ 0 := by linarith [one_lt_sqrt_two]
   have hof : IntFractPair.of (√2 - 1)⁻¹ = ⟨2, √2 - 1⟩ := by
@@ -67,24 +73,24 @@ private theorem stream_sqrt_two (n : ℕ) : IntFractPair.stream √2 (n + 1) = s
     simp [IntFractPair.stream, IntFractPair.of]
   | succ n ih => rw [IntFractPair.stream_succ_of_some ih hne, hof]
 
-/-- Every partial denominator of the continued fraction of `√2` is `2`: the continued fraction is
-`[1; 2, 2, …]`. -/
+/-- Every partial denominator of the continued fraction of $`\sqrt{2}` is $`2`: the continued
+fraction is $`[1; 2, 2, \ldots]`. -/
 @[simp]
 theorem partDens_of_sqrt_two (n : ℕ) : (of √2).partDens.get? n = some 2 := by
   simpa using GenContFract.partDen_eq_s_b
     (GenContFract.get?_of_eq_some_of_succ_get?_intFractPair_stream (stream_sqrt_two n))
 
-/-- Every natural partial quotient of `√2` is two. -/
+/-- Every natural partial quotient of $`\sqrt{2}` is two. -/
 @[simp]
 theorem _root_.Real.partQuot_sqrt_two (k : ℕ) : Real.partQuot √2 k = 2 := by
   simp [Real.partQuot_def]
 
-/-- The numerator of the zeroth convergent of `√2` is `⌊√2⌋ = 1`. -/
+/-- The numerator of the zeroth convergent of $`\sqrt{2}` is $`\lfloor\sqrt{2}\rfloor = 1`. -/
 theorem _root_.Real.convNum_sqrt_two_zero : Real.convNum √2 0 = 1 := by
   rw [Real.convNum_zero, Real.floor_sqrt_two]
 
-/-- The convergents of `√2` satisfy the first-order rule `qₙ₊₁ = pₙ + qₙ`,
-`pₙ₊₁ = pₙ + 2 qₙ` of the side and diagonal numbers. -/
+/-- The convergents of $`\sqrt{2}` satisfy the first-order rule $`q_{n+1} = p_n + q_n`,
+$`p_{n+1} = p_n + 2 q_n` of the side and diagonal numbers. -/
 private theorem convDen_sqrt_two_succ_and_convNum_sqrt_two_succ (n : ℕ) :
     (Real.convDen √2 (n + 1) : ℤ) = Real.convNum √2 n + Real.convDen √2 n ∧
       Real.convNum √2 (n + 1) = Real.convNum √2 n + 2 * Real.convDen √2 n := by
@@ -99,17 +105,18 @@ private theorem convDen_sqrt_two_succ_and_convNum_sqrt_two_succ (n : ℕ) :
     push_cast
     exact ⟨by linear_combination ih.1 - ih.2, by linear_combination ih.2 - 2 * ih.1⟩
 
-/-- The denominators of the convergents of `√2` satisfy `qₙ₊₁ = pₙ + qₙ`. -/
+/-- The denominators of the convergents of $`\sqrt{2}` satisfy $`q_{n+1} = p_n + q_n`. -/
 theorem _root_.Real.convDen_sqrt_two_succ (n : ℕ) :
     (Real.convDen √2 (n + 1) : ℤ) = Real.convNum √2 n + Real.convDen √2 n :=
   (convDen_sqrt_two_succ_and_convNum_sqrt_two_succ n).1
 
-/-- The numerators of the convergents of `√2` satisfy `pₙ₊₁ = pₙ + 2 qₙ`. -/
+/-- The numerators of the convergents of $`\sqrt{2}` satisfy $`p_{n+1} = p_n + 2 q_n`. -/
 theorem _root_.Real.convNum_sqrt_two_succ (n : ℕ) :
     Real.convNum √2 (n + 1) = Real.convNum √2 n + 2 * Real.convDen √2 n :=
   (convDen_sqrt_two_succ_and_convNum_sqrt_two_succ n).2
 
-/-- The signed error `qₙ √2 - pₙ` of the `n`-th convergent of `√2` is `-(1 - √2) ^ (n + 1)`. -/
+/-- The signed error $`q_n \sqrt{2} - p_n` of the {lean}`n`-th convergent of $`\sqrt{2}` is
+$`-(1 - \sqrt{2})^{n + 1}`. -/
 @[simp]
 theorem _root_.Real.convErr_sqrt_two (n : ℕ) : Real.convErr √2 n = -(1 - √2) ^ (n + 1) := by
   have hsq : √2 * √2 = 2 := mul_self_sqrt zero_le_two
@@ -127,7 +134,8 @@ theorem _root_.Real.convErr_sqrt_two (n : ℕ) : Real.convErr √2 n = -(1 - √
     rw [hq, hp, pow_succ]
     linear_combination (1 - √2) * ih + (Real.convDen √2 n : ℝ) * hsq
 
-/-- The absolute error `|qₙ √2 - pₙ|` of the `n`-th convergent of `√2` is `(√2 - 1) ^ (n + 1)`. -/
+/-- The absolute error $`|q_n \sqrt{2} - p_n|` of the {lean}`n`-th convergent of $`\sqrt{2}` is
+$`(\sqrt{2} - 1)^{n + 1}`. -/
 theorem _root_.Real.abs_convErr_sqrt_two (n : ℕ) :
     |Real.convErr √2 n| = (√2 - 1) ^ (n + 1) := by
   rw [Real.convErr_sqrt_two, abs_neg, abs_pow, abs_sub_comm,

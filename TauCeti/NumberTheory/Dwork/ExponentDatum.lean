@@ -11,64 +11,74 @@ public import Mathlib.Data.ZMod.Basic
 import Mathlib.Order.Interval.Finset.Fin
 import TauCeti.Algebra.CharP.Interval
 import TauCeti.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponent data of the Dwork pencil and their index sets
 
-Let `N ≥ 3` be odd. The Dwork pencil `X₁ᴺ + ⋯ + X_Nᴺ = N t X₁⋯X_N` carries the action of the
-diagonal group `{(ξ₁, …, ξ_N) : ξᵢᴺ = 1, ∏ ξᵢ = 1} / μ_N`, whose characters are recorded by
-*exponent vectors* `a ∈ (ℤ/Nℤ)^N` with `∑ a_j = 0`, the character being `ξ ↦ ∏ ξ_j ^ a_j`. The
-middle cohomology of the pencil splits into eigen-local-systems for these characters. The one
-attached to `a` has rank the number of elements of the *index set*
-`B(a) = {b ∈ ℤ/Nℤ : b + a_j ≠ 0 for every j}`. The pencil is smooth at the Fermat fibre `t = 0`,
-so its own local monodromy there is trivial; the base change `t ↦ t′ = t^N` relates it to a
-quotient family over the line with coordinate `t′`, and, when that family is formed by rescaling
-a coordinate of exponent zero, `B(a)` records the eigenvalues, powers of a primitive `N`-th root of
-unity, of the local monodromy of the descended eigen-local-system around `t′ = 0`.
+Let $`N \ge 3` be odd. The Dwork pencil $`X_1^N + \cdots + X_N^N = N t X_1 \cdots X_N` carries the
+action of the diagonal group $`\{(\xi_1, \ldots, \xi_N) : \xi_i^N = 1, \prod \xi_i = 1\} / \mu_N`,
+whose characters are recorded by _exponent vectors_ $`a \in (\mathbb{Z}/N\mathbb{Z})^N` with
+$`\sum a_j = 0`, the character being $`\xi \mapsto \prod \xi_j^{a_j}`. The middle cohomology of the
+pencil splits into eigen-local-systems for these characters. The one attached to $`a` has rank the
+number of elements of the _index set_
+$`B(a) = \{b \in \mathbb{Z}/N\mathbb{Z} : b + a_j \ne 0 \text{ for every } j\}`. The pencil is
+smooth at the Fermat fibre $`t = 0`, so its own local monodromy there is trivial; the base change
+$`t \mapsto t' = t^N` relates it to a quotient family over the line with coordinate $`t'`, and,
+when that family is formed by rescaling a coordinate of exponent zero, $`B(a)` records the
+eigenvalues, powers of a primitive $`N`-th root of unity, of the local monodromy of the descended
+eigen-local-system around $`t' = 0`.
 
 This file develops the combinatorics of exponent vectors and index sets, with no geometry. For
-any vector `a`, `B(a)` is the complement of the negatives of the values of `a`, so it has
-`N - #values` elements, and, `N` being odd, its elements add up to the sum of the distinct values
-of `a`. A *zero-shaped* datum of rank `n` is a vector with sum zero in which `0` occurs exactly
-`n + 1` times and every nonzero residue at most once. Its index set has `n` elements, does not
-contain `0`, and sums to zero, so the characters of `μ_N` it indexes have trivial product.
+any vector $`a`, $`B(a)` is the complement of the negatives of the values of $`a`, so it has
+$`N - \#\text{values}` elements, and, $`N` being odd, its elements add up to the sum of the
+distinct values of $`a`. A _zero-shaped_ datum of rank $`n` is a vector with sum zero in which
+$`0` occurs exactly $`n + 1` times and every nonzero residue at most once. Its index set has $`n`
+elements, does not contain $`0`, and sums to zero, so the characters of $`\mu_N` it indexes have
+trivial product.
 
 Two zero-shaped families are used in the switching arguments for potential automorphy:
 
-* the self-dual data of Barnet-Lamb–Geraghty–Harris–Taylor, of even rank `n < N`, with index set
-  the interval `{(N + 1 - n)/2, …, (N - 1 + n)/2}`, which is stable under `b ↦ -b`;
-* Qian's asymmetric data of rank `n > 2`, with index set `{1, 2, -3}` (for `n` odd) or
-  `{1, 2, 3, -6}` (for `n` even) together with a middle interval of the same shape as a self-dual
-  index set.
+* the self-dual data of Barnet-Lamb–Geraghty–Harris–Taylor, of even rank $`n < N`, with index set
+  the interval $`\{(N + 1 - n)/2, \ldots, (N - 1 + n)/2\}`, which is stable under $`b \mapsto -b`;
+* Qian's asymmetric data of rank $`n > 2`, with index set $`\{1, 2, -3\}` (for $`n` odd) or
+  $`\{1, 2, 3, -6\}` (for $`n` even) together with a middle interval of the same shape as a
+  self-dual index set.
 
 ## Main definitions
 
-* `TauCeti.Dwork.indexSet`: the index set `B(a)` of a vector `a` of residues modulo `N`.
-* `TauCeti.Dwork.ZeroShapedDatum`: a zero-shaped exponent datum of rank `n`, with its
-  `ZeroShapedDatum.indexSet`.
-* `TauCeti.Dwork.selfDualIndexSet`, `TauCeti.Dwork.selfDualExponent`,
-  `TauCeti.Dwork.selfDualDatum`: the self-dual index set, exponent vector and datum.
-* `TauCeti.Dwork.qianIndexSet`, `TauCeti.Dwork.qianExponent`, `TauCeti.Dwork.qianDatum`: Qian's
-  index set, exponent vector and datum.
+* {forward}`TauCeti.Dwork.indexSet`: the index set $`B(a)` of a vector $`a` of residues modulo
+  $`N`.
+* {forward}`TauCeti.Dwork.ZeroShapedDatum`: a zero-shaped exponent datum of rank $`n`, with its
+  {forward}`TauCeti.Dwork.ZeroShapedDatum.indexSet`.
+* {forward}`TauCeti.Dwork.selfDualIndexSet`, {forward}`TauCeti.Dwork.selfDualExponent`,
+  {forward}`TauCeti.Dwork.selfDualDatum`: the self-dual index set, exponent vector and datum.
+* {forward}`TauCeti.Dwork.qianIndexSet`, {forward}`TauCeti.Dwork.qianExponent`,
+  {forward}`TauCeti.Dwork.qianDatum`: Qian's index set, exponent vector and datum.
 
 ## Main results
 
-* `TauCeti.Dwork.card_indexSet`: `#B(a) = N - #{a_j}`.
-* `TauCeti.Dwork.sum_indexSet`: for odd `N`, `∑ B(a)` is the sum of the distinct values of `a`.
-* `TauCeti.Dwork.ZeroShapedDatum.card_image`: a zero-shaped datum of rank `n` takes `N - n`
-  distinct values.
-* `TauCeti.Dwork.ZeroShapedDatum.card_indexSet`, `ZeroShapedDatum.zero_notMem_indexSet`,
-  `ZeroShapedDatum.sum_indexSet`: its index set has `n` elements, avoids `0`, and sums to zero.
-* `TauCeti.Dwork.card_selfDualIndexSet`, `TauCeti.Dwork.neg_mem_selfDualIndexSet`,
-  `TauCeti.Dwork.sum_selfDualIndexSet`, `TauCeti.Dwork.indexSet_selfDualExponent`.
-* `TauCeti.Dwork.mem_qianIndexSet`, `TauCeti.Dwork.card_qianIndexSet`,
-  `TauCeti.Dwork.sum_qianIndexSet`, `TauCeti.Dwork.indexSet_qianExponent`.
-* `TauCeti.Dwork.selfDualExponent_apply`, `TauCeti.Dwork.qianExponent_apply`: the entries of the
-  two explicit exponent vectors.
+* {forward}`TauCeti.Dwork.card_indexSet`: $`\#B(a) = N - \#\{a_j\}`.
+* {forward}`TauCeti.Dwork.sum_indexSet`: for odd $`N`, $`\sum B(a)` is the sum of the distinct
+  values of $`a`.
+* {forward}`TauCeti.Dwork.ZeroShapedDatum.card_image`: a zero-shaped datum of rank $`n` takes
+  $`N - n` distinct values.
+* {forward}`TauCeti.Dwork.ZeroShapedDatum.card_indexSet`,
+  {forward}`TauCeti.Dwork.ZeroShapedDatum.zero_notMem_indexSet`,
+  {forward}`TauCeti.Dwork.ZeroShapedDatum.sum_indexSet`: its index set has $`n` elements, avoids
+  $`0`, and sums to zero.
+* {forward}`TauCeti.Dwork.card_selfDualIndexSet`, {forward}`TauCeti.Dwork.neg_mem_selfDualIndexSet`,
+  {forward}`TauCeti.Dwork.sum_selfDualIndexSet`, {forward}`TauCeti.Dwork.indexSet_selfDualExponent`.
+* {forward}`TauCeti.Dwork.mem_qianIndexSet`, {forward}`TauCeti.Dwork.card_qianIndexSet`,
+  {forward}`TauCeti.Dwork.sum_qianIndexSet`, {forward}`TauCeti.Dwork.indexSet_qianExponent`.
+* {forward}`TauCeti.Dwork.selfDualExponent_apply`, {forward}`TauCeti.Dwork.qianExponent_apply`: the
+  entries of the two explicit exponent vectors.
 
 ## References
 
-* L. Qian, *Potential automorphy for GL_n*, arXiv:2104.09761, §3.
+* L. Qian, _Potential automorphy for $`\mathrm{GL}_n`_, arXiv:2104.09761, §3.
 * T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor, *A family of Calabi–Yau varieties and
   potential automorphy II*, Publ. RIMS 47 (2011), §4 and Lemma 4.1.
 * G. Boxer, F. Calegari, T. Gee, J. Newton and J. Thorne, *The Ramanujan and Sato–Tate
@@ -89,9 +99,9 @@ section IndexSet
 
 variable {ι : Type*} [Fintype ι] [NeZero N]
 
-/-- The index set `B(a) = {b ∈ ℤ/Nℤ : b + a_j ≠ 0 for every j}` of a vector `a` of residues
-modulo `N`. For an exponent vector of the Dwork pencil, its size is the rank of the corresponding
-eigen-local-system. -/
+/-- The index set $`B(a) = \{b \in \mathbb{Z}/N\mathbb{Z} : b + a_j \ne 0 \text{ for every } j\}` of
+a vector {lean}`a` of residues modulo {lean}`N`. For an exponent vector of the Dwork pencil, its
+size is the rank of the corresponding eigen-local-system. -/
 def indexSet (a : ι → ZMod N) : Finset (ZMod N) :=
   {b | ∀ j, b + a j ≠ 0}
 
@@ -104,22 +114,23 @@ theorem mem_indexSet : b ∈ indexSet a ↔ ∀ j, b + a j ≠ 0 := by
 theorem notMem_indexSet : b ∉ indexSet a ↔ ∃ j, a j = -b := by
   simp [eq_neg_iff_add_eq_zero, add_comm]
 
-/-- If `0` is one of the entries of `a`, then `0 ∉ B(a)`. -/
+/-- If $`0` is one of the entries of {lean}`a`, then $`0 \notin B(a)`. -/
 theorem zero_notMem_indexSet {j : ι} (h : a j = 0) : (0 : ZMod N) ∉ indexSet a :=
   notMem_indexSet.2 ⟨j, by simp [h]⟩
 
-/-- `B(a)` is the complement of the set of negatives of the entries of `a`. -/
+/-- $`B(a)` is the complement of the set of negatives of the entries of {lean}`a`. -/
 theorem indexSet_eq_compl (a : ι → ZMod N) :
     indexSet a = ((univ.image a).image fun v ↦ -v)ᶜ := by
   ext b
   simp [image_image, neg_eq_iff_eq_neg, eq_neg_iff_add_eq_zero, add_comm]
 
-/-- `B(a)` has `N - #{a_j}` elements: `b ∉ B(a)` exactly when `-b` is one of the values of `a`. -/
+/-- $`B(a)` has $`N - \#\{a_j\}` elements: $`b \notin B(a)` exactly when $`-b` is one of the values
+of {lean}`a`. -/
 theorem card_indexSet (a : ι → ZMod N) : #(indexSet a) = N - #(univ.image a) := by
   rw [indexSet_eq_compl, card_compl, ZMod.card, card_image_of_injective _ neg_injective]
 
-/-- For odd `N`, the elements of `B(a)` add up to the sum of the distinct values of `a`: the
-residues modulo an odd number add up to zero. -/
+/-- For odd {lean}`N`, the elements of $`B(a)` add up to the sum of the distinct values of
+{lean}`a`: the residues modulo an odd number add up to zero. -/
 theorem sum_indexSet (hN : Odd N) (a : ι → ZMod N) :
     ∑ b ∈ indexSet a, b = ∑ v ∈ univ.image a, v := by
   have h0 : ∑ x : ZMod N, x = 0 := ZMod.sum_eq_zero_of_forall_neg_mem hN (by simp)
@@ -127,7 +138,8 @@ theorem sum_indexSet (hN : Odd N) (a : ι → ZMod N) :
   rwa [h0, sum_image fun x _ y _ h ↦ neg_injective h, ← indexSet_eq_compl, sum_neg_distrib,
     add_neg_eq_zero] at h
 
-/-- For odd `N`, if the nonzero entries of `a` are pairwise distinct, then `∑ B(a) = ∑ a_j`. -/
+/-- For odd {lean}`N`, if the nonzero entries of {lean}`a` are pairwise distinct, then
+$`\sum B(a) = \sum a_j`. -/
 theorem sum_indexSet_eq_sum (hN : Odd N) (h : Set.InjOn a {j | a j ≠ 0}) :
     ∑ b ∈ indexSet a, b = ∑ j, a j := by
   rw [sum_indexSet hN]
@@ -138,17 +150,18 @@ end IndexSet
 
 /-! ### Zero-shaped data -/
 
-/-- A zero-shaped exponent datum of rank `n` for `ℤ/Nℤ`: a vector `a ∈ (ℤ/Nℤ)^N` with
-`∑ a_j = 0` in which `0` occurs exactly `n + 1` times and every nonzero residue at most once.
-Such a datum takes `N - n` distinct values (`ZeroShapedDatum.card_image`), and its index set has
-`n` elements (`ZeroShapedDatum.card_indexSet`). -/
+/-- A zero-shaped exponent datum of rank {lean}`n` for $`\mathbb{Z}/N\mathbb{Z}`: a vector
+$`a \in (\mathbb{Z}/N\mathbb{Z})^N` with $`\sum a_j = 0` in which $`0` occurs exactly $`n + 1` times
+and every nonzero residue at most once. Such a datum takes $`N - n` distinct values
+({forward}`ZeroShapedDatum.card_image`), and its index set has {lean}`n` elements
+({forward}`ZeroShapedDatum.card_indexSet`). -/
 @[ext]
 structure ZeroShapedDatum (N n : ℕ) where
-  /-- The exponent vector `(a₁, …, a_N)`. -/
+  /-- The exponent vector $`(a_1, \ldots, a_N)`. -/
   a : Fin N → ZMod N
   /-- The exponents sum to zero. -/
   sum_eq_zero : ∑ j, a j = 0
-  /-- The residue `0` occurs exactly `n + 1` times. -/
+  /-- The residue $`0` occurs exactly $`n + 1` times. -/
   card_zero : #{j | a j = 0} = n + 1
   /-- Every nonzero residue occurs at most once. -/
   injOn_nonzero : Set.InjOn a {j | a j ≠ 0}
@@ -157,7 +170,7 @@ namespace ZeroShapedDatum
 
 variable {n : ℕ} (D : ZeroShapedDatum N n)
 
-/-- A zero-shaped datum of rank `n` has length at least `n + 1`. -/
+/-- A zero-shaped datum of rank {lean}`n` has length at least $`n + 1`. -/
 theorem succ_le (D : ZeroShapedDatum N n) : n + 1 ≤ N := by
   simpa [D.card_zero] using card_filter_le (univ : Finset (Fin N)) (fun j ↦ D.a j = 0)
 
@@ -165,7 +178,7 @@ theorem exists_eq_zero : ∃ j, D.a j = 0 := by
   obtain ⟨j, hj⟩ := card_pos.1 (by rw [D.card_zero]; omega)
   exact ⟨j, (mem_filter.1 hj).2⟩
 
-/-- A zero-shaped datum of rank `n` takes exactly `N - n` distinct values. -/
+/-- A zero-shaped datum of rank {lean}`n` takes exactly $`N - n` distinct values. -/
 theorem card_image : #(univ.image D.a) = N - n := by
   have himg : univ.image D.a = insert 0 (({j | D.a j ≠ 0} : Finset (Fin N)).image D.a) := by
     ext v
@@ -185,7 +198,7 @@ theorem card_image : #(univ.image D.a) = N - n := by
 
 variable [NeZero N]
 
-/-- The index set `B(a) = {b : b + a_j ≠ 0 for every j}` of a zero-shaped datum. -/
+/-- The index set $`B(a) = \{b : b + a_j \ne 0 \text{ for every } j\}` of a zero-shaped datum. -/
 def indexSet : Finset (ZMod N) :=
   Dwork.indexSet D.a
 
@@ -195,7 +208,7 @@ theorem indexSet_def : D.indexSet = Dwork.indexSet D.a := (rfl)
 theorem mem_indexSet {b : ZMod N} : b ∈ D.indexSet ↔ ∀ j, b + D.a j ≠ 0 := by
   rw [indexSet_def, Dwork.mem_indexSet]
 
-/-- The index set of a zero-shaped datum of rank `n` has `n` elements. -/
+/-- The index set of a zero-shaped datum of rank {lean}`n` has {lean}`n` elements. -/
 theorem card_indexSet : #D.indexSet = n := by
   rw [indexSet_def, Dwork.card_indexSet, D.card_image]
   have := D.succ_le
@@ -206,7 +219,7 @@ theorem zero_notMem_indexSet : (0 : ZMod N) ∉ D.indexSet := by
   rw [indexSet_def]
   exact Dwork.zero_notMem_indexSet hj
 
-/-- For odd `N`, the index set of a zero-shaped datum sums to zero. -/
+/-- For odd {lean}`N`, the index set of a zero-shaped datum sums to zero. -/
 theorem sum_indexSet (hN : Odd N) : ∑ b ∈ D.indexSet, b = 0 := by
   rw [indexSet_def, sum_indexSet_eq_sum hN D.injOn_nonzero, D.sum_eq_zero]
 
@@ -214,9 +227,9 @@ end ZeroShapedDatum
 
 /-! ### Computing index sets through representatives
 
-The explicit exponent vectors below are casts of natural numbers `w j < N`. Membership of a
-residue `x < N` in their index set then reduces to arithmetic on `x` and on the set `P` of values
-taken by `w`. -/
+The explicit exponent vectors below are casts of natural numbers $`w(j) < N`. Membership of a
+residue $`x < N` in their index set then reduces to arithmetic on $`x` and on the set $`P` of values
+taken by $`w`. -/
 
 section Representatives
 
@@ -244,8 +257,8 @@ private theorem natCast_mem_indexSet_iff [NeZero N] {w : Fin N → ℕ} (P : ℕ
     · have := hw j
       exact hpos (by omega) ⟨j, by omega⟩
 
-/-- A family `w : Fin N → ℕ` that vanishes exactly on the indices `k, …, k'` vanishes on
-`k' + 1 - k` indices. -/
+/-- A family {lean}`w : Fin N → ℕ` that vanishes exactly on the indices $`k, \ldots, k'` vanishes on
+$`k' + 1 - k` indices. -/
 private theorem card_filter_eq_zero_of_iff {w : Fin N → ℕ} {k k' : ℕ} (hkk' : k ≤ k')
     (hk' : k' < N) (hzero : ∀ j : Fin N, w j = 0 ↔ k ≤ (j : ℕ) ∧ (j : ℕ) ≤ k') :
     #{j | w j = 0} = k' + 1 - k := by
@@ -258,9 +271,9 @@ end Representatives
 
 /-! ### The self-dual data -/
 
-/-- The index set `{(N + 1 - n)/2, …, (N - 1 + n)/2}` of the self-dual datum of even rank `n`
-(Barnet-Lamb–Geraghty–Harris–Taylor, §4), an interval of `n` consecutive residues centred at
-`N / 2`. -/
+/-- The index set $`\{(N + 1 - n)/2, \ldots, (N - 1 + n)/2\}` of the self-dual datum of even rank
+{lean}`n` (Barnet-Lamb–Geraghty–Harris–Taylor, §4), an interval of {lean}`n` consecutive residues
+centred at $`N / 2`. -/
 def selfDualIndexSet (N n : ℕ) : Finset (ZMod N) :=
   (range n).image fun i ↦ (((N + 1 - n) / 2 + i : ℕ) : ZMod N)
 
@@ -279,7 +292,7 @@ theorem mem_selfDualIndexSet [NeZero N] {n : ℕ} {b : ZMod N} :
     exact ⟨b.val - (N + 1 - n) / 2, by omega, by
       rw [Nat.add_sub_cancel' h₁, ZMod.natCast_zmod_val]⟩
 
-/-- The self-dual index set of rank `n ≤ N` has `n` elements. -/
+/-- The self-dual index set of rank $`n \le N` has {lean}`n` elements. -/
 theorem card_selfDualIndexSet {n : ℕ} (h : n ≤ N) : #(selfDualIndexSet N n) = n := by
   rw [selfDualIndexSet, card_image_of_injOn, card_range]
   intro i hi j hj hij
@@ -287,7 +300,8 @@ theorem card_selfDualIndexSet {n : ℕ} (h : n ≤ N) : #(selfDualIndexSet N n) 
   have := CharP.natCast_injOn_Iio (ZMod N) N (by simp; omega) (by simp; omega) hij
   omega
 
-/-- For odd `N` and even `n`, the self-dual index set is stable under `b ↦ -b`. -/
+/-- For odd {lean}`N` and even {lean}`n`, the self-dual index set is stable under $`b \mapsto -b`.
+-/
 theorem neg_mem_selfDualIndexSet (hN : Odd N) {n : ℕ} (hn : Even n) {b : ZMod N}
     (hb : b ∈ selfDualIndexSet N n) : -b ∈ selfDualIndexSet N n := by
   have : NeZero N := ⟨hN.pos.ne'⟩
@@ -301,26 +315,26 @@ theorem neg_mem_selfDualIndexSet (hN : Odd N) {n : ℕ} (hn : Even n) {b : ZMod 
     omega
   · omega
 
-/-- For odd `N` and even `n`, the self-dual index set sums to zero. -/
+/-- For odd {lean}`N` and even {lean}`n`, the self-dual index set sums to zero. -/
 theorem sum_selfDualIndexSet (hN : Odd N) {n : ℕ} (hn : Even n) :
     ∑ b ∈ selfDualIndexSet N n, b = 0 :=
   ZMod.sum_eq_zero_of_forall_neg_mem hN fun _ ↦ neg_mem_selfDualIndexSet hN hn
 
-/-- The natural-number representatives in `[0, N)` of the entries of the self-dual exponent
+/-- The natural-number representatives in $`[0, N)` of the entries of the self-dual exponent
 vector. -/
 private def selfDualRep (N n j : ℕ) : ℕ :=
   if j < (N - n - 1) / 2 then j + 1 else if j ≤ (N - n - 1) / 2 + n then 0 else j
 
-/-- The self-dual exponent vector of rank `n`,
-`(1, 2, …, (N - n - 1)/2, 0, …, 0, (N + n + 1)/2, …, N - 1)` with `n + 1` zeros
-(Barnet-Lamb–Geraghty–Harris–Taylor, §4). For odd `N` and even `n < N` its values are the residues
-`-c, …, c` with `c = (N - n - 1)/2`, and its index set is `selfDualIndexSet N n`
-(`indexSet_selfDualExponent`). -/
+/-- The self-dual exponent vector of rank {lean}`n`,
+$`(1, 2, \ldots, (N - n - 1)/2, 0, \ldots, 0, (N + n + 1)/2, \ldots, N - 1)` with $`n + 1` zeros
+(Barnet-Lamb–Geraghty–Harris–Taylor, §4). For odd {lean}`N` and even $`n < N` its values are the
+residues $`-c, \ldots, c` with $`c = (N - n - 1)/2`, and its index set is
+{lean}`selfDualIndexSet N n` ({forward}`indexSet_selfDualExponent`). -/
 def selfDualExponent (N n : ℕ) (j : Fin N) : ZMod N :=
   (selfDualRep N n j : ZMod N)
 
-/-- The entries of the self-dual exponent vector: `j + 1` for `j < (N - n - 1)/2`, then `0` up to
-`j = (N - n - 1)/2 + n`, then `j`. -/
+/-- The entries of the self-dual exponent vector: $`j + 1` for $`j < (N - n - 1)/2`, then $`0` up to
+$`j = (N - n - 1)/2 + n`, then {lean}`j`. -/
 theorem selfDualExponent_apply (N n : ℕ) (j : Fin N) :
     selfDualExponent N n j =
       if (j : ℕ) < (N - n - 1) / 2 then ((j : ℕ) : ZMod N) + 1
@@ -354,7 +368,7 @@ private theorem selfDualRep_range (hN : Odd N) (hn : Even n) (h : n < N) (v : �
     unfold selfDualRep
     split_ifs <;> omega
 
-/-- The index set of the self-dual exponent vector of even rank `n < N` is the self-dual index
+/-- The index set of the self-dual exponent vector of even rank $`n < N` is the self-dual index
 set. -/
 theorem indexSet_selfDualExponent [NeZero N] (hN : Odd N) (hn : Even n) (h : n < N) :
     indexSet (selfDualExponent N n) = selfDualIndexSet N n := by
@@ -379,8 +393,8 @@ private theorem injOn_selfDualExponent (hN : Odd N) (hn : Even n) (h : n < N) :
   unfold selfDualRep at hij hi
   split_ifs at hij hi <;> omega
 
-/-- The self-dual zero-shaped datum of even rank `n < N` (Barnet-Lamb–Geraghty–Harris–Taylor,
-§4), with exponent vector `selfDualExponent N n`. -/
+/-- The self-dual zero-shaped datum of even rank $`n < N` (Barnet-Lamb–Geraghty–Harris–Taylor,
+§4), with exponent vector {lean}`selfDualExponent N n`. -/
 def selfDualDatum (hN : Odd N) (hn : Even n) (h : n < N) : ZeroShapedDatum N n where
   a := selfDualExponent N n
   sum_eq_zero := by
@@ -410,14 +424,15 @@ end SelfDual
 
 /-! ### Qian's data -/
 
-/-- Qian's index set of rank `n > 2` (Qian, §3): `{1, 2, -3} ∪ {(N - n + 4)/2, …, (N + n - 4)/2}`
-for `n` odd and `{1, 2, 3, -6} ∪ {(N - n + 5)/2, …, (N + n - 5)/2}` for `n` even. The middle
-intervals are the self-dual index sets of ranks `n - 3` and `n - 4`. -/
+/-- Qian's index set of rank $`n > 2` (Qian, §3):
+$`\{1, 2, -3\} \cup \{(N - n + 4)/2, \ldots, (N + n - 4)/2\}` for {lean}`n` odd and
+$`\{1, 2, 3, -6\} \cup \{(N - n + 5)/2, \ldots, (N + n - 5)/2\}` for {lean}`n` even. The middle
+intervals are the self-dual index sets of ranks $`n - 3` and $`n - 4`. -/
 def qianIndexSet (N n : ℕ) : Finset (ZMod N) :=
   if n % 2 = 1 then {1, 2, -3} ∪ selfDualIndexSet N (n - 3)
   else {1, 2, 3, -6} ∪ selfDualIndexSet N (n - 4)
 
-/-- The natural-number representatives in `[0, N)` of the entries of Qian's exponent vector. -/
+/-- The natural-number representatives in $`[0, N)` of the entries of Qian's exponent vector. -/
 private def qianRep (N n j : ℕ) : ℕ :=
   if n % 2 = 1 then
     if j < 2 then j + 1 else if j < (N - n) / 2 then j + 2 else if j < N - n - 1 then j + n - 1
@@ -426,16 +441,18 @@ private def qianRep (N n j : ℕ) : ℕ :=
     if j < 5 then j + 1 else if j < (N - n + 1) / 2 then j + 2 else if j < N - n - 1 then j + n - 2
     else 0
 
-/-- Qian's exponent vector of rank `n > 2` (Qian, §3): for `n` odd it is
-`(1, 2, 4, 5, …, (N - n + 2)/2, (N + n - 2)/2, …, N - 4, N - 3, 0, …, 0)` and for `n` even it is
-`(1, 2, 3, 4, 5, 7, 8, …, (N - n + 3)/2, (N + n - 3)/2, (N + n - 1)/2, …, N - 4, 0, …, 0)`, in both
-cases with `n + 1` zeros. Its index set is `qianIndexSet N n` (`indexSet_qianExponent`). -/
+/-- Qian's exponent vector of rank $`n > 2` (Qian, §3): for {lean}`n` odd it is
+$`(1, 2, 4, 5, \ldots, (N - n + 2)/2, (N + n - 2)/2, \ldots, N - 4, N - 3, 0, \ldots, 0)` and for
+{lean}`n` even it is
+$`(1, 2, 3, 4, 5, 7, 8, \ldots, (N - n + 3)/2, (N + n - 3)/2, (N + n - 1)/2, \ldots, N - 4, 0, \ldots, 0)`,
+in both cases with $`n + 1` zeros. Its index set is {lean}`qianIndexSet N n`
+({forward}`indexSet_qianExponent`). -/
 def qianExponent (N n : ℕ) (j : Fin N) : ZMod N :=
   (qianRep N n j : ZMod N)
 
-/-- The entries of Qian's exponent vector: for `n` odd, `j + 1` for `j < 2`, `j + 2` for
-`j < (N - n)/2`, `j + n - 1` for `j < N - n - 1`, then `0`; for `n` even, `j + 1` for `j < 5`,
-`j + 2` for `j < (N - n + 1)/2`, `j + n - 2` for `j < N - n - 1`, then `0`. -/
+/-- The entries of Qian's exponent vector: for {lean}`n` odd, $`j + 1` for $`j < 2`, $`j + 2` for
+$`j < (N - n)/2`, $`j + n - 1` for $`j < N - n - 1`, then $`0`; for {lean}`n` even, $`j + 1` for
+$`j < 5`, $`j + 2` for $`j < (N - n + 1)/2`, $`j + n - 2` for $`j < N - n - 1`, then $`0`. -/
 theorem qianExponent_apply (N n : ℕ) (j : Fin N) :
     qianExponent N n j =
       if n % 2 = 1 then
@@ -496,7 +513,7 @@ private theorem natCast_mem_selfDualIndexSet {m x : ℕ} (hx : x < N) :
   rw [mem_selfDualIndexSet, ZMod.val_natCast_of_lt hx]
 
 /-- Qian's index set, with its three or four isolated elements written as casts of their
-representatives in `[0, N)` and inserted one by one into the middle interval. -/
+representatives in $`[0, N)` and inserted one by one into the middle interval. -/
 private theorem qianIndexSet_eq (hNn : n + 7 < N) :
     qianIndexSet N n = if n % 2 = 1 then
       insert ((1 : ℕ) : ZMod N) (insert ((2 : ℕ) : ZMod N) (insert ((N - 3 : ℕ) : ZMod N)
@@ -532,7 +549,7 @@ private theorem qianIndexSet_even_notMem (hn : 2 < n) (hNn : n + 7 < N) :
   simp (disch := omega) only [CharP.natCast_mem_insert_natCast, natCast_mem_selfDualIndexSet]
   omega
 
-/-- Qian's index set of rank `n > 2` has `n` elements once `N > n + 7`. -/
+/-- Qian's index set of rank $`n > 2` has {lean}`n` elements once $`N > n + 7`. -/
 theorem card_qianIndexSet (hn : 2 < n) (hNn : n + 7 < N) : #(qianIndexSet N n) = n := by
   rw [qianIndexSet_eq hNn]
   split_ifs with hp
@@ -545,8 +562,8 @@ theorem card_qianIndexSet (hn : 2 < n) (hNn : n + 7 < N) : #(qianIndexSet N n) =
       card_insert_of_notMem h₄, card_selfDualIndexSet (by omega)]
     omega
 
-/-- For odd `N > n + 7`, Qian's index set of rank `n > 2` sums to zero: its isolated elements add
-up to `1 + 2 - 3 = 0` or `1 + 2 + 3 - 6 = 0`, and its middle interval is stable under negation. -/
+/-- For odd $`N > n + 7`, Qian's index set of rank $`n > 2` sums to zero: its isolated elements add
+up to $`1 + 2 - 3 = 0` or $`1 + 2 + 3 - 6 = 0`, and its middle interval is stable under negation. -/
 theorem sum_qianIndexSet (hN : Odd N) (hn : 2 < n) (hNn : n + 7 < N) :
     ∑ b ∈ qianIndexSet N n, b = 0 := by
   rw [qianIndexSet_eq hNn]
@@ -564,9 +581,10 @@ theorem sum_qianIndexSet (hN : Odd N) (hn : 2 < n) (hNn : n + 7 < N) :
     push_cast
     ring
 
-/-- Membership in Qian's index set of rank `n > 2`, read on the representative `b.val ∈ [0, N)`:
-`b` is `1`, `2` or `-3` (for `n` odd), or `1`, `2`, `3` or `-6` (for `n` even), or lies in the
-middle interval, the self-dual index set of rank `n - 3` or `n - 4`. -/
+/-- Membership in Qian's index set of rank $`n > 2`, read on the representative
+{lean}`b.val ∈ Set.Ico 0 N`: {lean}`b` is $`1`, $`2` or $`-3` (for {lean}`n` odd), or $`1`, $`2`,
+$`3` or $`-6` (for {lean}`n` even), or lies in the middle interval, the self-dual index set of rank
+$`n - 3` or $`n - 4`. -/
 theorem mem_qianIndexSet (hn : 2 < n) (hNn : n + 7 < N) {b : ZMod N} :
     b ∈ qianIndexSet N n ↔
       (n % 2 = 1 ∧ (b.val = 1 ∨ b.val = 2 ∨ b.val = N - 3 ∨
@@ -580,8 +598,8 @@ theorem mem_qianIndexSet (hn : 2 < n) (hNn : n + 7 < N) {b : ZMod N} :
   simp (disch := omega) only [CharP.natCast_mem_insert_natCast, natCast_mem_selfDualIndexSet] <;>
   omega
 
-/-- The index set of Qian's exponent vector of rank `n > 2` is Qian's index set, for odd
-`N > n + 7`. -/
+/-- The index set of Qian's exponent vector of rank $`n > 2` is Qian's index set, for odd
+$`N > n + 7`. -/
 theorem indexSet_qianExponent [NeZero N] (hN : Odd N) (hn : 2 < n) (hNn : n + 7 < N) :
     indexSet (qianExponent N n) = qianIndexSet N n := by
   ext b
@@ -592,8 +610,8 @@ theorem indexSet_qianExponent [NeZero N] (hN : Odd N) (hn : 2 < n) (hNn : n + 7 
   have := Nat.odd_iff.1 hN
   omega
 
-/-- Qian's zero-shaped datum of rank `n > 2` (Qian, §3), with exponent vector
-`qianExponent N n`, for odd `N > n + 7`. -/
+/-- Qian's zero-shaped datum of rank $`n > 2` (Qian, §3), with exponent vector
+{lean}`qianExponent N n`, for odd $`N > n + 7`. -/
 def qianDatum (hN : Odd N) (hn : 2 < n) (hNn : n + 7 < N) : ZeroShapedDatum N n where
   a := qianExponent N n
   sum_eq_zero := by

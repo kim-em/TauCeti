@@ -14,59 +14,68 @@ import TauCeti.Analysis.Complex.JensenFormula
 import TauCeti.Analysis.Complex.LocalLogDeriv
 import TauCeti.Analysis.Meromorphic.Divisor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.PoleClearedGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-uniform local expansion of `L′/L(s, χ)`
+# The level-uniform local expansion of $`L'/L(s, \chi)`
 
-Let `χ` be a nonprincipal Dirichlet character of level `N`. Fix a real `σ₀ > 1` and
-radii `r < r'`. There is a constant `C`, depending only on `σ₀, r, r'` and not on `N` or `χ`,
-such that for every centre `s₀` with `Re s₀ = σ₀` and every `s` with `‖s - s₀‖ ≤ r` and
-`L(s, χ) ≠ 0`,
-`‖L′/L(s, χ) - ∑_{‖ρ - s₀‖ ≤ r'} m(ρ)/(s - ρ)‖ ≤ C log(N (|Im s₀| + 2))`.
-The sum runs over every zero `ρ` of `L(s, χ)` in the closed disc, trivial zeros included, weighted
-by its analytic order `m(ρ)`. With the same uniformity, the zeros in such a disc, counted with
-order, number `O(log(N (|Im s₀| + 2)))`; this count holds for discs centred on any vertical line.
+Let $`\chi` be a nonprincipal Dirichlet character of level $`N`. Fix a real $`\sigma_0 > 1` and
+radii $`r < r'`. There is a constant $`C`, depending only on $`\sigma_0, r, r'` and not on $`N` or
+$`\chi`, such that for every centre $`s_0` with $`\operatorname{Re} s_0 = \sigma_0` and every $`s`
+with $`\|s - s_0\| \le r` and $`L(s, \chi) \ne 0`,
+$`\left\|L'/L(s, \chi) - \sum_{\|\rho - s_0\| \le r'} m(\rho)/(s - \rho)\right\| \le C \log(N (|\operatorname{Im} s_0| + 2))`.
+The sum runs over every zero $`\rho` of $`L(s, \chi)` in the closed disc, trivial zeros included,
+weighted by its analytic order $`m(\rho)`. With the same uniformity, the zeros in such a disc,
+counted with order, number $`O(\log(N (|\operatorname{Im} s_0| + 2)))`; this count holds for discs
+centred on any vertical line.
 
 These are the level-uniform zero count and local logarithmic derivative used, for primitive
-characters of conductor `N`, in Landau's and Siegel's arguments, in the zero-free regions and in
-the explicit formula. The case `N = 1`, where `L(s, χ) = ζ(s)` has a pole, is
-`TauCeti.riemannZeta_local_logDeriv`.
+characters of conductor $`N`, in Landau's and Siegel's arguments, in the zero-free regions and in
+the explicit formula. The case $`N = 1`, where $`L(s, \chi) = \zeta(s)` has a pole, is
+{name (scope := "TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Local")}`TauCeti.riemannZeta_local_logDeriv`.
 
 ## Main results
 
-* `DirichletCharacter.divisor_LFunction_closedBall_apply`: for `χ ≠ 1`, the divisor of
-  `L(·, χ)` on a closed disc records the orders of its zeros in the disc.
-* `DirichletCharacter.finsum_subtype_LFunction_eq_finsum_divisor`: an order-weighted sum over the
-  zeros of `L(·, χ)` in a closed disc is the corresponding divisor sum.
-* `DirichletCharacter.exists_sum_divisor_entireLFunction_le`: for every character of level `q`,
-  the zeros of the pole-cleared L-function in a closed disc of fixed radius centred on a line
-  `Re z = σ` number `O(log(q (|Im z| + 2)))`.
-* `DirichletCharacter.re_lt_one_of_divisor_entireLFunction_ne_zero`: every point of the divisor
-  of the pole-cleared L-function lies left of `Re s = 1`.
-* `TauCeti.exists_norm_LFunction_le_rpow_mul`: on discs centred on a line `Re s₀ = σ₀ > 1`,
-  `‖L(w, χ)‖ ≤ (N (|Im s₀| + 2)) ^ D ‖L(s₀, χ)‖`, uniformly in `N` and `χ`.
-* `TauCeti.exists_finsum_analyticOrderAt_LFunction_le`: the zeros of `L(·, χ)` in a closed disc
-  of fixed radius centred on a line `Re s₀ = σ₀` number `O(log(N (|Im s₀| + 2)))`.
-* `TauCeti.entireLFunction_local_logDeriv`: the local expansion of `E_χ′/E_χ(s)` for every
-  character, principal or not.
-* `TauCeti.LFunction_local_logDeriv`: the local expansion of `L′/L(s, χ)`.
+* {forward}`DirichletCharacter.divisor_LFunction_closedBall_apply`: for $`\chi \ne 1`, the divisor
+  of $`L(\cdot, \chi)` on a closed disc records the orders of its zeros in the disc.
+* {forward}`DirichletCharacter.finsum_subtype_LFunction_eq_finsum_divisor`: an order-weighted sum
+  over the zeros of $`L(\cdot, \chi)` in a closed disc is the corresponding divisor sum.
+* {forward}`DirichletCharacter.exists_sum_divisor_entireLFunction_le`: for every character of level
+  $`q`, the zeros of the pole-cleared L-function in a closed disc of fixed radius centred on a line
+  $`\operatorname{Re} z = \sigma` number $`O(\log(q (|\operatorname{Im} z| + 2)))`.
+* {forward}`DirichletCharacter.re_lt_one_of_divisor_entireLFunction_ne_zero`: every point of the
+  divisor of the pole-cleared L-function lies left of $`\operatorname{Re} s = 1`.
+* {forward}`TauCeti.exists_norm_LFunction_le_rpow_mul`: on discs centred on a line
+  $`\operatorname{Re} s_0 = \sigma_0 > 1`,
+  $`\|L(w, \chi)\| \le (N (|\operatorname{Im} s_0| + 2))^D \|L(s_0, \chi)\|`, uniformly in $`N` and
+  $`\chi`.
+* {forward}`TauCeti.exists_finsum_analyticOrderAt_LFunction_le`: the zeros of $`L(\cdot, \chi)` in a
+  closed disc of fixed radius centred on a line $`\operatorname{Re} s_0 = \sigma_0` number
+  $`O(\log(N (|\operatorname{Im} s_0| + 2)))`.
+* {forward}`TauCeti.entireLFunction_local_logDeriv`: the local expansion of $`E_{\chi}'/E_{\chi}(s)`
+  for every character, principal or not.
+* {forward}`TauCeti.LFunction_local_logDeriv`: the local expansion of $`L'/L(s, \chi)`.
 
 ## Implementation notes
 
-For `χ ≠ 1` the function `L(·, χ)` is entire and equals `DirichletCharacter.entireLFunction`, so
-the relative growth bound `TauCeti.exists_norm_LFunction_le_rpow_mul` is the nonprincipal case of
-the level-uniform bound `TauCeti.exists_norm_entireLFunction_le_rpow_mul` for all characters.
-Jensen's bound `AnalyticOnNhd.sum_divisor_le_log_div_log_of_closedBall_subset` on a larger disc
-about `2 + i Im z` counts the zeros of the pole-cleared L-function, and Landau's local lemma, in
-the uniform form `TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le`, on the discs of radii `r'`
-and `r' + 1` gives the expansion. The divisor translations are instances of
-`AnalyticOnNhd.divisor_closedBall_apply` and `AnalyticOnNhd.finsum_subtype_eq_finsum_divisor`.
+For $`\chi \ne 1` the function $`L(\cdot, \chi)` is entire and equals
+{name}`DirichletCharacter.entireLFunction`, so the relative growth bound
+{forward}`TauCeti.exists_norm_LFunction_le_rpow_mul` is the nonprincipal case of the level-uniform
+bound {name}`TauCeti.exists_norm_entireLFunction_le_rpow_mul` for all characters. Jensen's bound
+{name}`AnalyticOnNhd.sum_divisor_le_log_div_log_of_closedBall_subset` on a larger disc about
+$`2 + i \operatorname{Im} z` counts the zeros of the pole-cleared L-function, and Landau's local
+lemma, in the uniform form {name}`TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le`, on the discs
+of radii $`r'` and $`r' + 1` gives the expansion. The divisor translations are instances of
+{name}`AnalyticOnNhd.divisor_closedBall_apply` and
+{name}`AnalyticOnNhd.finsum_subtype_eq_finsum_divisor`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 8.6, pp.90–91, and Lemmas 11.2
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 8.6, pp.90–91, and Lemmas 11.2
   and 11.4, pp.113–115.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 16.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 16.
 -/
 
 public section
@@ -77,17 +86,18 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
-/-- For a nonprincipal character `χ`, the divisor of the entire function `L(·, χ)` on a closed
-disc is the analytic order of `L(·, χ)` at its zeros in the disc, and zero elsewhere. -/
+/-- For a nonprincipal character {lean}`χ`, the divisor of the entire function $`L(\cdot, \chi)` on
+a closed disc is the analytic order of $`L(\cdot, \chi)` at its zeros in the disc, and zero
+elsewhere. -/
 theorem divisor_LFunction_closedBall_apply (hχ : χ ≠ 1) (s₀ ρ : ℂ) (r : ℝ) :
     MeromorphicOn.divisor χ.LFunction (closedBall s₀ r) ρ =
       if ‖ρ - s₀‖ ≤ r ∧ χ.LFunction ρ = 0 then ((analyticOrderAt χ.LFunction ρ).toNat : ℤ)
       else 0 :=
   AnalyticOnNhd.divisor_closedBall_apply (fun _ _ ↦ χ.analyticAt_LFunction (.inr hχ)) ρ
 
-/-- For a nonprincipal character `χ`, a sum over the zeros of `L(·, χ)` in a closed disc, each
-weighted by its analytic order, is the corresponding sum against the divisor of `L(·, χ)` on that
-disc. -/
+/-- For a nonprincipal character {lean}`χ`, a sum over the zeros of $`L(\cdot, \chi)` in a closed
+disc, each weighted by its analytic order, is the corresponding sum against the divisor of
+$`L(\cdot, \chi)` on that disc. -/
 theorem finsum_subtype_LFunction_eq_finsum_divisor {R : Type*} [Ring R] (hχ : χ ≠ 1) (s₀ : ℂ)
     (r : ℝ) (w : ℂ → R) :
     ∑ᶠ ρ : {z : ℂ // ‖z - s₀‖ ≤ r ∧ χ.LFunction z = 0},
@@ -95,11 +105,11 @@ theorem finsum_subtype_LFunction_eq_finsum_divisor {R : Type*} [Ring R] (hχ : �
       ∑ᶠ ρ, (MeromorphicOn.divisor χ.LFunction (closedBall s₀ r) ρ : R) * w ρ :=
   AnalyticOnNhd.finsum_subtype_eq_finsum_divisor (fun _ _ ↦ χ.analyticAt_LFunction (.inr hχ)) w
 
-/-- **Level-uniform count of zeros in discs, for all characters.** On a closed disc of fixed
-radius centred on any fixed vertical line, the number of zeros, counted with multiplicity, of the
-pole-cleared L-function is at most `C log(q (|Im z| + 2))`, uniformly in the ambient level `q`
-and the character. The divisor counts the zeros of the deleted Euler factors and has no
-contribution from the pole at `1`. -/
+/-- *Level-uniform count of zeros in discs, for all characters.* On a closed disc of fixed radius
+centred on any fixed vertical line, the number of zeros, counted with multiplicity, of the
+pole-cleared L-function is at most $`C \log(q (|\operatorname{Im} z| + 2))`, uniformly in the
+ambient level $`q` and the character. The divisor counts the zeros of the deleted Euler factors and
+has no contribution from the pole at $`1`. -/
 theorem exists_sum_divisor_entireLFunction_le (σ b : ℝ) :
     ∃ C : ℝ, ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {z : ℂ}, z.re = σ →
       ((∑ᶠ ρ, MeromorphicOn.divisor χ.entireLFunction (closedBall z b) ρ : ℤ) : ℝ) ≤
@@ -123,7 +133,7 @@ theorem exists_sum_divisor_entireLFunction_le (σ b : ℝ) :
   exact h.trans_eq (by ring)
 
 /-- Every point counted by the divisor of the pole-cleared L-function lies strictly
-left of the line `Re s = 1`. In particular the pole at `1` contributes no zero. -/
+left of the line $`\operatorname{Re} s = 1`. In particular the pole at $`1` contributes no zero. -/
 theorem re_lt_one_of_divisor_entireLFunction_ne_zero {U : Set ℂ} {ρ : ℂ}
     (hρ : MeromorphicOn.divisor χ.entireLFunction U ρ ≠ 0) : ρ.re < 1 := by
   by_contra! h
@@ -136,10 +146,11 @@ open DirichletCharacter
 
 namespace TauCeti
 
-/-- **Level-uniform relative growth on discs.** For real `σ₀ > 1` and a radius `R` there is
-an exponent `D` such that every nonprincipal Dirichlet character `χ` of level `N`
-satisfies `‖L(w, χ)‖ ≤ (N (|Im s₀| + 2)) ^ D ‖L(s₀, χ)‖` for every centre `s₀` with
-`Re s₀ = σ₀` and every `w` with `‖w - s₀‖ ≤ R`. The exponent depends on `σ₀` and `R` alone. -/
+/-- *Level-uniform relative growth on discs.* For real $`\sigma_0 > 1` and a radius {lean}`R` there
+is an exponent $`D` such that every nonprincipal Dirichlet character $`\chi` of level $`N` satisfies
+$`\|L(w, \chi)\| \le (N (|\operatorname{Im} s_0| + 2))^D \|L(s_0, \chi)\|` for every centre $`s_0`
+with $`\operatorname{Re} s_0 = \sigma_0` and every $`w` with $`\|w - s_0\| \le R`. The exponent
+depends on {lean}`σ₀` and {lean}`R` alone. -/
 theorem exists_norm_LFunction_le_rpow_mul {σ₀ : ℝ} (hσ₀ : 1 < σ₀) (R : ℝ) :
     ∃ D : ℝ, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
       ∀ s₀ w : ℂ, s₀.re = σ₀ → ‖w - s₀‖ ≤ R →
@@ -148,10 +159,11 @@ theorem exists_norm_LFunction_le_rpow_mul {σ₀ : ℝ} (hσ₀ : 1 < σ₀) (R 
   refine ⟨D, fun N _ χ hne s₀ w hs₀ hw ↦ ?_⟩
   simpa only [entireLFunction_of_ne_one hne] using hD χ hs₀ hw
 
-/-- **Level-uniform count of zeros in discs.** For real `σ₀` and `r` there is a constant `C`
-such that for every nonprincipal Dirichlet character `χ` of level `N` and every
-centre `s₀` with `Re s₀ = σ₀`, the zeros of `L(·, χ)` in the closed disc of radius `r` about `s₀`,
-counted with analytic order, number at most `C log(N (|Im s₀| + 2))`. -/
+/-- *Level-uniform count of zeros in discs.* For real {lean}`σ₀` and {lean}`r` there is a constant
+$`C` such that for every nonprincipal Dirichlet character $`\chi` of level $`N` and every centre
+$`s_0` with $`\operatorname{Re} s_0 = \sigma_0`, the zeros of $`L(\cdot, \chi)` in the closed disc
+of radius {lean}`r` about $`s_0`, counted with analytic order, number at most
+$`C \log(N (|\operatorname{Im} s_0| + 2))`. -/
 theorem exists_finsum_analyticOrderAt_LFunction_le (σ₀ r : ℝ) :
     ∃ C : ℝ, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
       ∀ s₀ : ℂ, s₀.re = σ₀ →
@@ -168,12 +180,14 @@ theorem exists_finsum_analyticOrderAt_LFunction_le (σ₀ r : ℝ) :
   rw [hsum, ← hcast, ← entireLFunction_of_ne_one hne]
   exact hC χ hs₀
 
-/-- **The level-uniform local expansion of `E_χ′/E_χ`.** For real `σ₀ > 1` and radii `r < r'`
-there is a constant `C` such that for every Dirichlet character `χ` of level `N`, principal or not,
-every `s₀` with `Re s₀ = σ₀` and every `s` with `‖s - s₀‖ ≤ r` and `E_χ(s) ≠ 0`, the logarithmic
-derivative of the pole-cleared L-function `E_χ` at `s` differs from `∑ m(ρ)/(s - ρ)` over the
-zeros `ρ` of `E_χ` with `‖ρ - s₀‖ ≤ r'`, the order `m(ρ)` read off the divisor of `E_χ` on that
-disc, by at most `C log(N (|Im s₀| + 2))`. The constant depends on `σ₀, r, r'` alone. -/
+/-- *The level-uniform local expansion of $`E_{\chi}'/E_{\chi}`.* For real $`\sigma_0 > 1` and radii
+$`r < r'` there is a constant $`C` such that for every Dirichlet character $`\chi` of level $`N`,
+principal or not, every $`s_0` with $`\operatorname{Re} s_0 = \sigma_0` and every $`s` with
+$`\|s - s_0\| \le r` and $`E_{\chi}(s) \ne 0`, the logarithmic derivative of the pole-cleared
+L-function $`E_{\chi}` at $`s` differs from $`\sum m(\rho)/(s - \rho)` over the zeros $`\rho` of
+$`E_{\chi}` with $`\|\rho - s_0\| \le r'`, the order $`m(\rho)` read off the divisor of $`E_{\chi}`
+on that disc, by at most $`C \log(N (|\operatorname{Im} s_0| + 2))`. The constant depends on
+$`\sigma_0, r, r'` alone. -/
 theorem entireLFunction_local_logDeriv {σ₀ r r' : ℝ} (hσ₀ : 1 < σ₀) (hrr' : r < r') :
     ∃ C : ℝ, ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s₀ s : ℂ}, s₀.re = σ₀ →
       ‖s - s₀‖ ≤ r → χ.entireLFunction s ≠ 0 →
@@ -190,12 +204,13 @@ theorem entireLFunction_local_logDeriv {σ₀ r r' : ℝ} (hσ₀ : 1 < σ₀) (
   rw [Real.log_rpow hX] at key
   exact key.trans_eq (by ring)
 
-/-- **The level-uniform local expansion of `L′/L`.** For real `σ₀ > 1` and radii `r < r'`
-there is a constant `C` such that for every nonprincipal Dirichlet character `χ` of
-level `N`, every `s₀` with `Re s₀ = σ₀` and every `s` with `‖s - s₀‖ ≤ r` and `L(s, χ) ≠ 0`,
-`L′/L(s, χ)` differs from `∑ m(ρ)/(s - ρ)` over the zeros `ρ` of `L(·, χ)` with
-`‖ρ - s₀‖ ≤ r'`, counted with analytic order `m(ρ)`, by at most `C log(N (|Im s₀| + 2))`. The
-constant depends on `σ₀, r, r'` alone. -/
+/-- *The level-uniform local expansion of $`L'/L`.* For real $`\sigma_0 > 1` and radii $`r < r'`
+there is a constant $`C` such that for every nonprincipal Dirichlet character $`\chi` of level $`N`,
+every $`s_0` with $`\operatorname{Re} s_0 = \sigma_0` and every $`s` with $`\|s - s_0\| \le r` and
+$`L(s, \chi) \ne 0`, $`L'/L(s, \chi)` differs from $`\sum m(\rho)/(s - \rho)` over the zeros $`\rho`
+of $`L(\cdot, \chi)` with $`\|\rho - s_0\| \le r'`, counted with analytic order $`m(\rho)`, by at
+most $`C \log(N (|\operatorname{Im} s_0| + 2))`. The constant depends on $`\sigma_0, r, r'` alone.
+-/
 theorem LFunction_local_logDeriv {σ₀ r r' : ℝ} (hσ₀ : 1 < σ₀) (hrr' : r < r') :
     ∃ C : ℝ, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
       ∀ s₀ s : ℂ, s₀.re = σ₀ → ‖s - s₀‖ ≤ r → χ.LFunction s ≠ 0 →

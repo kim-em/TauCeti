@@ -10,48 +10,55 @@ public import TauCeti.NumberTheory.ModularForms.SiegelFunction.JInvariant
 import TauCeti.Analysis.SpecialFunctions.Exp.NegPiMulSqrt
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.Complex.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Recovering the discriminant from the six singular values of `j`
+# Recovering the discriminant from the six singular values of $`j`
 
 In Heegner's and Stark's proof of the class number one theorem, the remaining branch ends with the
-value of the cube root `γ₂` of `j` at the CM point `τ_D` of an imaginary quadratic field of
-discriminant `D` being one of `0, -32, -96, -960, -5280, -640320`
-(`TauCeti.mem_image_intCast_of_tschirnhausPolynomial_X_pow_four_eq`). Then `j(τ_D) = γ₂(τ_D)³` is
-the cube of one of these integers, and this file recovers `D` from that value. The CM point has
-imaginary part `√|D| / 2`, and the six values belong to `|D| = 3, 11, 19, 43, 67, 163`.
+value of the cube root $`\gamma_2` of $`j` at the CM point $`\tau_D` of an imaginary quadratic field
+of discriminant $`D` being one of $`0, -32, -96, -960, -5280, -640320`
+({name (scope := "TauCeti.NumberTheory.ClassNumberOne.HeegnerQuartic")}`TauCeti.mem_image_intCast_of_tschirnhausPolynomial_X_pow_four_eq`).
+Then $`j(\tau_D) = \gamma_2(\tau_D)^3` is the cube of one of these integers, and this file recovers
+$`D` from that value. The CM point has imaginary part $`\sqrt{|}D| / 2`, and the six values belong
+to $`|D| = 3, 11, 19, 43, 67, 163`.
 
-The argument is a rigorous enclosure of the `q`-expansion of `j` at `i∞`, with an explicit tail.
-Write `q = e^{2π i τ}` and `A = |q| = e^{-2π Im τ}`. The twelfth power of the Siegel function
-`g₀ = g_{(0, 1/2)}` is `x = 4096 q ∏_{n ≥ 1} (1 + qⁿ)²⁴`
-(`siegelFunction_zero_half_pow_twelve`), and the product is within `A / (1 - 2A)` of `1`, so
-`|x| = 4096 A (1 + O(A))` (`norm_siegelFunction_zero_half_pow_twelve_le`,
-`le_norm_siegelFunction_zero_half_pow_twelve`). Weber's cubic `(x + 16)³ = j x`
-(`siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three`) and `j = v³` give
-`|x + 16|³ = |v|³ |x|`. For `Im τ = √n / 2` with `n ≥ 3` this pins down `A = e^{-π √n}` to within
-a few percent:
+The argument is a rigorous enclosure of the $`q`-expansion of $`j` at $`i\infty`, with an explicit
+tail. Write $`q = e^{2\pi i \tau}` and $`A = |q| = e^{-2\pi \operatorname{Im} \tau}`. The twelfth
+power of the Siegel function $`g_0 = g_{(0, 1/2)}` is $`x = 4096 q \prod_{n \ge 1} (1 + q^n)^{24}`
+({name (full := TauCeti.ModularForm.siegelFunction_zero_half_pow_twelve)}`siegelFunction_zero_half_pow_twelve`),
+and the product is within $`A / (1 - 2A)` of $`1`, so $`|x| = 4096 A (1 + O(A))`
+({name (full := TauCeti.ModularForm.norm_siegelFunction_zero_half_pow_twelve_le)}`norm_siegelFunction_zero_half_pow_twelve_le`,
+{name (full := TauCeti.ModularForm.le_norm_siegelFunction_zero_half_pow_twelve)}`le_norm_siegelFunction_zero_half_pow_twelve`).
+Weber's cubic $`(x + 16)^3 = j x`
+({name (full := TauCeti.ModularForm.siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three)}`siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three`)
+and $`j = v^3` give $`|x + 16|^3 = |v|^3 |x|`. For $`\operatorname{Im} \tau = \sqrt{n} / 2` with
+$`n \ge 3` this pins down $`A = e^{-\pi \sqrt{n}}` to within a few percent:
 
-* if `n` is larger than the expected value, `|x|` is so small that `|v|³ |x| < (16 - |x|)³`;
-* if `n` is smaller (but at least `3`), `|x|` lies in an interval on which the concave function
-  `|v|³ t - (16 + t)³` is positive at both ends.
+* if $`n` is larger than the expected value, $`|x|` is so small that $`|v|^3 |x| < (16 - |x|)^3`;
+* if $`n` is smaller (but at least $`3`), $`|x|` lies in an interval on which the concave function
+  $`|v|^3 t - (16 + t)^3` is positive at both ends.
 
-Certified rational bounds on `π`, `e`, square roots and the exponential series turn both cases
-into exact rational inequalities. The closest call is `n = 163` against `n = 162`, where the
+Certified rational bounds on $`\pi`, $`e`, square roots and the exponential series turn both cases
+into exact rational inequalities. The closest call is $`n = 163` against $`n = 162`, where the
 two sides differ by about half a percent.
 
 ## Main results
 
-* `TauCeti.ModularForm.mk_mem_of_j_eq_intCast_pow_three`: if `Im τ = √n / 2` with `n ≥ 3` and
-  `j(τ) = v³` with `v ∈ {0, -32, -96, -960, -5280, -640320}`, then `(n, v)` is one of
-  `(3, 0), (11, -32), (19, -96), (43, -960), (67, -5280), (163, -640320)`.
-* `TauCeti.ModularForm.mem_of_j_eq_intCast_pow_three`: in particular
-  `n ∈ {3, 11, 19, 43, 67, 163}`.
+* {forward}`TauCeti.ModularForm.mk_mem_of_j_eq_intCast_pow_three`: if
+  $`\operatorname{Im} \tau = \sqrt{n} / 2` with $`n \ge 3` and $`j(\tau) = v^3` with
+  $`v \in \{0, -32, -96, -960, -5280, -640320\}`, then $`(n, v)` is one of
+  $`(3, 0), (11, -32), (19, -96), (43, -960), (67, -5280), (163, -640320)`.
+* {forward}`TauCeti.ModularForm.mem_of_j_eq_intCast_pow_three`: in particular
+  $`n \in \{3, 11, 19, 43, 67, 163\}`.
 
 ## References
 
-* H. M. Stark, *On the “gap” in a theorem of Heegner*, J. Number Theory 1 (1969), 16–27.
-* D. A. Cox, *Primes of the Form x² + ny²*, §12 (Weber's functions and the singular values of
-  `γ₂`).
+* H. M. Stark, _On the “gap” in a theorem of Heegner_, J. Number Theory 1 (1969), 16–27.
+* D. A. Cox, _Primes of the Form x² + ny²_, §12 (Weber's functions and the singular values of
+  $`\gamma_2`).
 -/
 
 public section
@@ -64,7 +71,7 @@ namespace TauCeti.ModularForm
 
 /-! ### Weber's cubic in norms -/
 
-/-- If `j(τ) = v³`, then Weber's cubic gives `|g₀¹² + 16|³ = |v|³ |g₀¹²|`. -/
+/-- If $`j(\tau) = v^3`, then Weber's cubic gives $`|g_0^{12} + 16|^3 = |v|^3 |g_0^{12}|`. -/
 private theorem norm_siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three {τ : ℍ} {v : ℂ}
     (hj : j τ = v ^ 3) :
     ‖siegelFunction ![0, 1 / 2] τ ^ 12 + 16‖ ^ 3 =
@@ -74,8 +81,9 @@ private theorem norm_siegelFunction_zero_half_pow_twelve_add_sixteen_pow_three {
 
 /-! ### Excluding imaginary parts that are too large or too small -/
 
-/-- If `j(τ) = v³` and `|q| ≤ α` with `T = 4096 α U` so small that `|v|³ T < (16 - T)³`, there is
-no such `τ`. Here `U` bounds the product factor `|∏_{n ≥ 1} (1 + qⁿ)|²⁴` through `|q| ≤ α'`. -/
+/-- If $`j(\tau) = v^3` and $`|q| \le \alpha` with $`T = 4096 \alpha U` so small that
+$`|v|^3 T < (16 - T)^3`, there is no such {lean}`τ`. Here {lean}`U` bounds the product factor
+$`\left|\prod_{n \ge 1} (1 + q^n)\right|^{24}` through $`|q| \le \alpha'`. -/
 private theorem false_of_norm_le {τ : ℍ} {v : ℂ} (hj : j τ = v ^ 3) {α α' U : ℝ}
     (hq : ‖cexp (2 * π * I * τ)‖ ≤ α) (hα' : 2 * α' < 1) (hq' : ‖cexp (2 * π * I * τ)‖ ≤ α')
     (hU : (1 + α' / (1 - 2 * α')) ^ 24 ≤ U) (hT : 4096 * α * U ≤ 16)
@@ -103,8 +111,9 @@ private theorem false_of_norm_le {τ : ℍ} {v : ℂ} (hj : j τ = v ^ 3) {α α
   have h₃ : ‖v‖ ^ 3 * t ≤ ‖v‖ ^ 3 * (4096 * α * U) := by gcongr
   linarith
 
-/-- If `j(τ) = v³` and `β ≤ |q| ≤ α`, where `|v|³ t > (16 + t)³` at both ends of the resulting
-interval `[4096 β L, 4096 α U]` for `|g₀¹²|`, there is no such `τ`. -/
+/-- If $`j(\tau) = v^3` and $`\beta \le |q| \le \alpha`, where $`|v|^3 t > (16 + t)^3` at both ends
+of the resulting interval $`[4096 \beta L, 4096 \alpha U]` for $`|g_0^{12}|`, there is no such
+{lean}`τ`. -/
 private theorem false_of_le_norm {τ : ℍ} {v : ℂ} (hj : j τ = v ^ 3) {α β L U : ℝ}
     (hα : 3 * α < 1) (hq : ‖cexp (2 * π * I * τ)‖ ≤ α) (hβ : β ≤ ‖cexp (2 * π * I * τ)‖)
     (hβ₀ : 0 ≤ β) (hU : (1 + α / (1 - 2 * α)) ^ 24 ≤ U) (hL : L ≤ (1 - α / (1 - 2 * α)) ^ 24)
@@ -147,21 +156,21 @@ private theorem false_of_le_norm {τ : ℍ} {v : ℂ} (hj : j τ = v ^ 3) {α β
   have h₁ : ‖siegelFunction ![0, 1 / 2] τ ^ 12 + 16‖ ^ 3 ≤ (16 + t) ^ 3 := by gcongr
   linarith
 
-/-! ### The imaginary part from the value of `j` -/
+/-! ### The imaginary part from the value of {name}`j` -/
 
-/-- `|q| = e^{-π √n}` when `Im τ = √n / 2`. -/
+/-- $`|q| = e^{-\pi \sqrt{n}}` when $`\operatorname{Im} \tau = \sqrt{n} / 2`. -/
 private theorem norm_exp_two_pi_I_eq {τ : ℍ} {n : ℕ} (hτ : τ.im = √n / 2) :
     ‖cexp (2 * π * I * τ)‖ = Real.exp (-(π * √n)) := by
   rw [Complex.norm_exp_two_pi_mul_I_mul, UpperHalfPlane.coe_im, hτ]
   ring_nf
 
-/-- `e^{-π √m} ≤ |q|` when `Im τ = √n / 2` and `n ≤ m`. -/
+/-- $`e^{-\pi \sqrt{m}} \le |q|` when $`\operatorname{Im} \tau = \sqrt{n} / 2` and $`n \le m`. -/
 private theorem le_norm_exp_two_pi_I {τ : ℍ} {n m : ℕ} (hτ : τ.im = √n / 2) (h : n ≤ m) :
     Real.exp (-(π * √m)) ≤ ‖cexp (2 * π * I * τ)‖ := by
   rw [norm_exp_two_pi_I_eq hτ, Real.exp_le_exp, neg_le_neg_iff]
   gcongr
 
-/-- For `Im τ ≥ √3 / 2`, `|q| ≤ 0.00434`. -/
+/-- For $`\operatorname{Im} \tau \ge \sqrt{3} / 2`, $`|q| \le 0.00434`. -/
 private theorem norm_exp_two_pi_I_le_of_three_le {τ : ℍ} {n : ℕ} (hτ : τ.im = √n / 2)
     (hn : 3 ≤ n) : ‖cexp (2 * π * I * τ)‖ ≤ 0.00434 :=
   (((TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_le_iff (t := √3 / 2)).mpr
@@ -170,7 +179,8 @@ private theorem norm_exp_two_pi_I_le_of_three_le {τ : ℍ} {n : ℕ} (hτ : τ.
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ, Nat.factorial])
 
-/-- If `j(τ) = v³` with `Im τ = √n / 2` and the certificate at `√(m + 1)` holds, then `n ≤ m`. -/
+/-- If $`j(\tau) = v^3` with $`\operatorname{Im} \tau = \sqrt{n} / 2` and the certificate at
+$`\sqrt{m + 1}` holds, then $`n \le m`. -/
 private theorem le_of_j_eq_pow_three {τ : ℍ} {n m m' : ℕ} {v : ℂ} (hτ : τ.im = √n / 2)
     (hj : j τ = v ^ 3) (hm : m + 1 = m') {α : ℝ} (hα : Real.exp (-(π * √m')) ≤ α)
     (hα₀ : α ≤ 0.002)
@@ -182,8 +192,8 @@ private theorem le_of_j_eq_pow_three {τ : ℍ} {n m m' : ℕ} {v : ℂ} (hτ : 
   exact false_of_norm_le hj hq (α' := 0.002) (by norm_num) (hq.trans hα₀) (by norm_num)
     (by linarith) hcert
 
-/-- If `j(τ) = v³` with `Im τ = √n / 2`, `n ≥ 3`, and the certificates at `√(m - 1)` and at `√3`
-hold, then `m ≤ n`. -/
+/-- If $`j(\tau) = v^3` with $`\operatorname{Im} \tau = \sqrt{n} / 2`, $`n \ge 3`, and the
+certificates at $`\sqrt{m - 1}` and at $`\sqrt{3}` hold, then $`m \le n`. -/
 private theorem le_of_j_eq_pow_three' {τ : ℍ} {n m m' : ℕ} {v : ℂ} (hτ : τ.im = √n / 2)
     (hn : 3 ≤ n) (hj : j τ = v ^ 3) (hm : m' + 1 = m) {β : ℝ}
     (hβ : β ≤ Real.exp (-(π * √m'))) (hβ₀ : 0 ≤ β)
@@ -195,10 +205,11 @@ private theorem le_of_j_eq_pow_three' {τ : ℍ} {n m m' : ℕ} {v : ℂ} (hτ :
     (hβ.trans (le_norm_exp_two_pi_I hτ (by omega))) hβ₀ (by norm_num) (by norm_num) (by norm_num)
     hcerta hcertb
 
-/-- **Recovering the discriminant from a singular value of `j`.** Let `τ` be a point of the upper
-half-plane with `Im τ = √n / 2` for a natural number `n ≥ 3`, such as the CM point of an imaginary
-quadratic field of discriminant `-n`. If `j(τ) = v³` with `v ∈ {0, -32, -96, -960, -5280, -640320}`,
-then `(n, v)` is one of `(3, 0), (11, -32), (19, -96), (43, -960), (67, -5280), (163, -640320)`. -/
+/-- *Recovering the discriminant from a singular value of {name}`j`.* Let {lean}`τ` be a point of
+the upper half-plane with $`\operatorname{Im} \tau = \sqrt{n} / 2` for a natural number $`n \ge 3`,
+such as the CM point of an imaginary quadratic field of discriminant $`-n`. If $`j(\tau) = v^3` with
+$`v \in \{0, -32, -96, -960, -5280, -640320\}`, then $`(n, v)` is one of
+$`(3, 0), (11, -32), (19, -96), (43, -960), (67, -5280), (163, -640320)`. -/
 theorem mk_mem_of_j_eq_intCast_pow_three {τ : ℍ} {n : ℕ} (hn : 3 ≤ n) (hτ : τ.im = √n / 2)
     {v : ℤ} (hv : v ∈ ({0, -32, -96, -960, -5280, -640320} : Finset ℤ))
     (hj : j τ = (v : ℂ) ^ 3) :
@@ -253,9 +264,9 @@ theorem mk_mem_of_j_eq_intCast_pow_three {τ : ℍ} {n : ℕ} (hn : 3 ≤ n) (h�
       norm_num [Finset.sum_range_succ, Nat.factorial]
     simp
 
-/-- **The six singular values of `j` determine the discriminant.** If `Im τ = √n / 2` with `n ≥ 3`
-and `j(τ) = v³` with `v ∈ {0, -32, -96, -960, -5280, -640320}`, then
-`n ∈ {3, 11, 19, 43, 67, 163}`. -/
+/-- *The six singular values of {name}`j` determine the discriminant.* If
+$`\operatorname{Im} \tau = \sqrt{n} / 2` with $`n \ge 3` and $`j(\tau) = v^3` with
+$`v \in \{0, -32, -96, -960, -5280, -640320\}`, then $`n \in \{3, 11, 19, 43, 67, 163\}`. -/
 theorem mem_of_j_eq_intCast_pow_three {τ : ℍ} {n : ℕ} (hn : 3 ≤ n) (hτ : τ.im = √n / 2)
     {v : ℤ} (hv : v ∈ ({0, -32, -96, -960, -5280, -640320} : Finset ℤ))
     (hj : j τ = (v : ℂ) ^ 3) : n ∈ ({3, 11, 19, 43, 67, 163} : Finset ℕ) := by

@@ -9,52 +9,58 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 public import TauCeti.MeasureTheory.Group.GeometryOfNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet's theorem for systems of linear forms
 
-Let `A` be a real `m × n` matrix, viewed as a system of `m` linear forms in `n` variables.
-Dirichlet's theorem says that for every `Q > 1` there is a nonzero integer vector `y` with
-`‖y‖∞ ≤ Q` such that every coordinate of `A y` lies within `Q ^ (-n / m)` of an integer.
-Specializing to a single column gives simultaneous approximation of `m` real numbers by
+Let $`A` be a real $`m \times n` matrix, viewed as a system of $`m` linear forms in $`n` variables.
+Dirichlet's theorem says that for every $`Q > 1` there is a nonzero integer vector $`y` with
+$`\|y\|\infty \le Q` such that every coordinate of $`A y` lies within $`Q^{-n / m}` of an integer.
+Specializing to a single column gives simultaneous approximation of $`m` real numbers by
 rationals with a common denominator, and to a single row gives small values of one linear
 form. Under the condition that no nonzero integer vector is sent to an integer vector, the
-same bounds hold with `Q` replaced by `‖y‖∞` for infinitely many solutions; these are the
+same bounds hold with $`Q` replaced by $`\|y\|\infty` for infinitely many solutions; these are the
 lower bounds behind exponents of approximation.
 
 ## Main results
 
-* `Matrix.exists_int_abs_sum_mul_sub_le`: for `P, δ ≥ 0` with `δ < 1` and `P ^ n δ ^ m ≥ 1`
-  there is a nonzero `y ∈ ℤⁿ` with `|yⱼ| ≤ P` and `x ∈ ℤᵐ` with `|(A y)ᵢ - xᵢ| ≤ δ`.
-* `Matrix.dirichlet_linearForms`: Dirichlet's theorem with the bounds `Q` and `Q ^ (-n / m)`.
-* `Matrix.dirichlet_linearForms_infinite`: there are infinitely many solutions of
-  `|(A y)ᵢ - xᵢ| ≤ ‖y‖∞ ^ (-n / m)`.
-* `TauCeti.simultaneous_dirichlet`: for `α ∈ ℝᵐ` and `Q > 1` there are integers `x` and
-  `0 < y ≤ Q ^ m` with `|xᵢ - αᵢ y| ≤ Q⁻¹`.
-* `Matrix.exists_ne_zero_int_norm_mulVec_lt_of_exists_mulVec_eq_zero` gives nonzero integer
+* {forward}`Matrix.exists_int_abs_sum_mul_sub_le`: for $`P, \delta \ge 0` with $`\delta < 1` and
+  $`P^n \delta^m \ge 1` there is a nonzero $`y \in \mathbb{Z}^n` with $`|y_j| \le P` and
+  $`x \in \mathbb{Z}^m` with $`|(A y)_i - x_i| \le \delta`.
+* {forward}`Matrix.dirichlet_linearForms`: Dirichlet's theorem with the bounds $`Q` and
+  $`Q^{-n / m}`.
+* {forward}`Matrix.dirichlet_linearForms_infinite`: there are infinitely many solutions of
+  $`|(A y)_i - x_i| \le \|y\|\infty^{-n / m}`.
+* {forward}`TauCeti.simultaneous_dirichlet`: for $`\alpha \in \mathbb{R}^m` and $`Q > 1` there are
+  integers $`x` and $`0 < y \le Q^m` with $`|x_i - \alpha_i y| \le Q^{-1}`.
+* {forward}`Matrix.exists_ne_zero_int_norm_mulVec_lt_of_exists_mulVec_eq_zero` gives nonzero integer
   vectors with arbitrarily small images when the real kernel is nontrivial.
-* `TauCeti.dirichlet_linearForm_infinite`: the case of a single linear form.
-* `Real.infinite_setOf_mul_abs_mul_sub_round_le_one`: for every real `α`, infinitely many
-  `q ≥ 1` satisfy `q ‖q α‖ ≤ 1`, where `‖x‖ = |x - round x|`.
-* `Real.infinite_setOf_mul_le_one`: for every pair of reals `α`, `β`, infinitely many `q ≥ 1`
-  satisfy `q ‖q α‖ ‖q β‖ ≤ 1`.
-* `Real.exists_rat_abs_sub_lt_and_den_le`: for every real `ξ` and real `X ≥ 1` there is a
-  rational `r` with `r.den ≤ X` and `|ξ - r| < 1 / (r.den X)`.
-* `TauCeti.one_div_mul_le_abs_div_sub_div`: in a linearly ordered field, distinct fractions
-  `a/q ≠ a'/q'` with positive integer denominators satisfy `1/(q q') ≤ |a/q - a'/q'|`.
+* {forward}`TauCeti.dirichlet_linearForm_infinite`: the case of a single linear form.
+* {forward}`Real.infinite_setOf_mul_abs_mul_sub_round_le_one`: for every real $`\alpha`, infinitely
+  many $`q \ge 1` satisfy $`q \|q \alpha\| \le 1`, where {forward_lean}`‖x‖ = |x - round x|`.
+* {forward}`Real.infinite_setOf_mul_le_one`: for every pair of reals $`\alpha`, $`\beta`, infinitely
+  many $`q \ge 1` satisfy $`q \|q \alpha\| \|q \beta\| \le 1`.
+* {forward}`Real.exists_rat_abs_sub_lt_and_den_le`: for every real $`\xi` and real $`X \ge 1` there
+  is a rational $`r` with $`\operatorname{den}(r) \le X` and
+  $`|\xi - r| < 1 / (\operatorname{den}(r) X)`.
+* {forward}`TauCeti.one_div_mul_le_abs_div_sub_div`: in a linearly ordered field, distinct fractions
+  $`a/q \ne a'/q'` with positive integer denominators satisfy $`1/(q q') \le |a/q - a'/q'|`.
 
 ## Implementation notes
 
 The proof applies Minkowski's convex body theorem
-(`MeasureTheory.exists_ne_zero_int_vec_mem_of_two_pow_le_volume`) to the integer lattice in
-`ℝ^(κ ⊕ ι)` and the preimage of a box under the integral shear `(y, x) ↦ (y, A y - x)`, an
-involution of determinant `±1`.
+({name}`MeasureTheory.exists_ne_zero_int_vec_mem_of_two_pow_le_volume`) to the integer lattice in
+$`\mathbb{R}^{\kappa \oplus \iota}` and the preimage of a box under the integral shear
+$`(y, x) \mapsto (y, A y - x)`, an involution of determinant $`\pm1`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes, Chapter 1, Theorems 1.1, 1.3
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes, Chapter 1, Theorems 1.1, 1.3
   and 1.4, and Chapter 2, Corollaries 2.6 and 2.7 and Exercise 2.6.
-* W. M. Schmidt, *Diophantine Approximation*, Lecture Notes in Mathematics 785, Chapter II.
+* W. M. Schmidt, _Diophantine Approximation_, Lecture Notes in Mathematics 785, Chapter II.
 -/
 
 public section
@@ -65,10 +71,11 @@ namespace Matrix
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **Dirichlet's theorem for linear forms, with general bounds.** Let `A` be a real matrix
-with rows indexed by `ι` and columns indexed by the nonempty type `κ`. If `P, δ ≥ 0`,
-`δ < 1` and `P ^ |κ| δ ^ |ι| ≥ 1`, then there are a nonzero integer vector `y` with
-`|yⱼ| ≤ P` and an integer vector `x` with `|∑ⱼ Aᵢⱼ yⱼ - xᵢ| ≤ δ` for every `i`. -/
+/-- *Dirichlet's theorem for linear forms, with general bounds.* Let {lean}`A` be a real matrix with
+rows indexed by {lean}`ι` and columns indexed by the nonempty type {lean}`κ`. If $`P, \delta \ge 0`,
+$`\delta < 1` and $`P^{|\kappa|} \delta^{|\iota|} \ge 1`, then there are a nonzero integer vector
+$`y` with $`|y_j| \le P` and an integer vector $`x` with $`|\sum_j A_{ij} y_j - x_i| \le \delta` for
+every $`i`. -/
 theorem exists_int_abs_sum_mul_sub_le [Nonempty κ] (A : Matrix ι κ ℝ) {P δ : ℝ}
     (hP : 0 ≤ P) (hδ₀ : 0 ≤ δ) (hδ₁ : δ < 1)
     (h : 1 ≤ P ^ Fintype.card κ * δ ^ Fintype.card ι) :
@@ -126,10 +133,11 @@ theorem exists_int_abs_sum_mul_sub_le [Nonempty κ] (A : Matrix ι κ ℝ) {P δ
     exact Int.abs_lt_one_iff.1 (by exact_mod_cast this.trans_lt hδ₁)
   exact hz0 (funext fun k ↦ by cases k <;> simp [hy', hx])
 
-/-- **Dirichlet's theorem for systems of linear forms.** Let `A` be a real matrix with
-`m = |ι|` rows and `n = |κ| ≥ 1` columns, and let `Q > 1`. There are a nonzero integer
-vector `y` with `|yⱼ| ≤ Q` and an integer vector `x` with `|∑ⱼ Aᵢⱼ yⱼ - xᵢ| ≤ Q ^ (-n / m)` for
-every `i`. Without rows the second condition is empty. -/
+/-- *Dirichlet's theorem for systems of linear forms.* Let {lean}`A` be a real matrix with
+$`m = |\iota|` rows and $`n = |\kappa| \ge 1` columns, and let $`Q > 1`. There are a nonzero integer
+vector $`y` with $`|y_j| \le Q` and an integer vector $`x` with
+$`|\sum_j A_{ij} y_j - x_i| \le Q^{-n / m}` for every $`i`. Without rows the second condition is
+empty. -/
 theorem dirichlet_linearForms [Nonempty κ] (A : Matrix ι κ ℝ) {Q : ℝ}
     (hQ : 1 < Q) :
     ∃ (y : κ → ℤ) (x : ι → ℤ), y ≠ 0 ∧ (∀ j, |(y j : ℝ)| ≤ Q) ∧
@@ -145,8 +153,9 @@ theorem dirichlet_linearForms [Nonempty κ] (A : Matrix ι κ ℝ) {Q : ℝ}
   rw [← Real.rpow_mul_natCast hQ₀.le, div_mul_cancel₀ _ hm.ne', Real.rpow_neg hQ₀.le,
     Real.rpow_natCast, mul_inv_cancel₀ (by positivity)]
 
-/-- If `A y = x` for a nonzero integer vector `y` and an integer vector `x`, the multiples
-`(k y, k x)` with `k ≥ 1` are infinitely many exact solutions of the approximation problem. -/
+/-- If $`A y = x` for a nonzero integer vector {lean}`y` and an integer vector {lean}`x`, the
+multiples $`(k y, k x)` with $`k \ge 1` are infinitely many exact solutions of the approximation
+problem. -/
 private theorem infinite_of_exists_int_sum_mul_eq (A : Matrix ι κ ℝ) {y : κ → ℤ} {x : ι → ℤ}
     (hy : y ≠ 0) (hx : ∀ i, ∑ j, A i j * y j = x i) :
     {p : (κ → ℤ) × (ι → ℤ) | p.1 ≠ 0 ∧ ∀ i, |∑ j, A i j * p.1 j - p.2 i| ≤
@@ -170,11 +179,11 @@ private theorem infinite_of_exists_int_sum_mul_eq (A : Matrix ι κ ℝ) {y : κ
     rw [this, h2, sub_self, abs_zero]
     positivity
 
-/-- **Dirichlet's theorem for systems of linear forms, infinitely many solutions.** Let `A` be
-a real matrix with `m = |ι|` rows and `n = |κ| ≥ 1` columns. Then infinitely many pairs of integer
-vectors `(y, x)` with `y ≠ 0` satisfy `|∑ⱼ Aᵢⱼ yⱼ - xᵢ| ≤ ‖y‖ ^ (-n / m)` for every `i`, where
-`‖y‖` is the sup norm. If `A y` is an integer vector for some nonzero integer vector `y`, the
-multiples `(k y, k x)` are exact solutions. -/
+/-- *Dirichlet's theorem for systems of linear forms, infinitely many solutions.* Let {lean}`A` be a
+real matrix with $`m = |\iota|` rows and $`n = |\kappa| \ge 1` columns. Then infinitely many pairs
+of integer vectors $`(y, x)` with $`y \ne 0` satisfy $`|\sum_j A_{ij} y_j - x_i| \le \|y\|^{-n / m}`
+for every $`i`, where $`\|y\|` is the sup norm. If $`A y` is an integer vector for some nonzero
+integer vector $`y`, the multiples $`(k y, k x)` are exact solutions. -/
 theorem dirichlet_linearForms_infinite [Nonempty κ] (A : Matrix ι κ ℝ) :
     {p : (κ → ℤ) × (ι → ℤ) | p.1 ≠ 0 ∧ ∀ i, |∑ j, A i j * p.1 j - p.2 i| ≤
       ‖p.1‖ ^ (-(Fintype.card κ : ℝ) / Fintype.card ι)}.Infinite := by
@@ -220,8 +229,9 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **Simultaneous Dirichlet approximation.** For real numbers `αᵢ`, `i ∈ ι`, and `Q > 1`
-there are integers `xᵢ` and `0 < y ≤ Q ^ |ι|` with `|xᵢ - αᵢ y| ≤ Q⁻¹` for every `i`. -/
+/-- *Simultaneous Dirichlet approximation.* For real numbers $`\alpha_i`, $`i \in \iota`, and
+$`Q > 1` there are integers $`x_i` and $`0 < y \le Q^{|\iota|}` with
+$`|x_i - \alpha_i y| \le Q^{-1}` for every $`i`. -/
 theorem simultaneous_dirichlet (α : ι → ℝ) {Q : ℝ} (hQ : 1 < Q) :
     ∃ (x : ι → ℤ) (y : ℤ), 0 < y ∧ (y : ℝ) ≤ Q ^ Fintype.card ι ∧
       ∀ i, |x i - α i * y| ≤ Q⁻¹ := by
@@ -273,9 +283,10 @@ theorem _root_.Matrix.exists_ne_zero_int_norm_mulVec_lt_of_exists_mulVec_eq_zero
     simpa only [mulVec_sub, mulVec_smul, hAw, smul_zero, sub_zero, mulVec_zero,
       dist_zero_right] using hlt
 
-/-- **Dirichlet's theorem for one linear form, infinitely many solutions.** Let `αⱼ`, `j ∈ κ`,
-be real numbers and `n = |κ| ≥ 1`. Then infinitely many pairs `(x, y)` with `y ≠ 0` satisfy
-`|∑ⱼ αⱼ yⱼ - x| ≤ ‖y‖ ^ (-n)`, where `‖y‖` is the sup norm. -/
+/-- *Dirichlet's theorem for one linear form, infinitely many solutions.* Let $`\alpha_j`,
+$`j \in \kappa`, be real numbers and $`n = |\kappa| \ge 1`. Then infinitely many pairs $`(x, y)`
+with $`y \ne 0` satisfy $`|\sum_j \alpha_j y_j - x| \le \|y\|^{-n}`, where $`\|y\|` is the sup norm.
+-/
 theorem dirichlet_linearForm_infinite [Nonempty κ] (α : κ → ℝ) :
     {p : ℤ × (κ → ℤ) | p.2 ≠ 0 ∧
       |∑ j, α j * p.2 j - p.1| ≤ ‖p.2‖ ^ (-(Fintype.card κ : ℝ))}.Infinite := by
@@ -286,7 +297,7 @@ theorem dirichlet_linearForm_infinite [Nonempty κ] (α : κ → ℝ) :
     exact Prod.ext h.2 (funext fun _ ↦ h.1)
   · simpa [Unique.forall_iff] using hp
 
-/-- A rational number times a multiple of its denominator is an integer, so it has distance `0`
+/-- A rational number times a multiple of its denominator is an integer, so it has distance $`0`
 from the nearest integer. -/
 theorem _root_.Rat.abs_den_mul_sub_round_eq_zero (r : ℚ) (n : ℕ) :
     |((n * r.den : ℕ) : ℝ) * r - round (((n * r.den : ℕ) : ℝ) * r)| = 0 := by
@@ -296,8 +307,8 @@ theorem _root_.Rat.abs_den_mul_sub_round_eq_zero (r : ℚ) (n : ℕ) :
     exact congrArg _ (by exact_mod_cast r.den_mul_eq_num)
   rw [h, round_intCast, sub_self, abs_zero]
 
-/-- **Dirichlet's theorem, nearest-integer form.** For every real `α`, infinitely many natural
-numbers `q ≥ 1` satisfy `q ‖q α‖ ≤ 1`. -/
+/-- *Dirichlet's theorem, nearest-integer form.* For every real {lean}`α`, infinitely many natural
+numbers $`q \ge 1` satisfy $`q \|q \alpha\| \le 1`. -/
 theorem _root_.Real.infinite_setOf_mul_abs_mul_sub_round_le_one (α : ℝ) :
     {q : ℕ | 0 < q ∧ q * |q * α - round (q * α)| ≤ 1}.Infinite := by
   refine Set.infinite_of_forall_exists_gt fun N ↦ ?_
@@ -325,7 +336,8 @@ theorem _root_.Real.infinite_setOf_mul_abs_mul_sub_round_le_one (α : ℝ) :
       exact zero_le_one
     · exact (Nat.lt_succ_self N).trans_le (Nat.le_mul_of_pos_right _ r.den_pos)
 
-/-- For all real `α`, `β`, infinitely many `y ≥ 1` satisfy `y ‖y α‖ ‖y β‖ ≤ 1`. -/
+/-- For all real {lean}`α`, {lean}`β`, infinitely many $`y \ge 1` satisfy
+$`y \|y \alpha\| \|y \beta\| \le 1`. -/
 theorem _root_.Real.infinite_setOf_mul_le_one (α β : ℝ) :
     {y : ℕ | 0 < y ∧ y * |y * α - round (y * α)| * |y * β - round (y * β)| ≤ 1}.Infinite := by
   refine Set.Infinite.mono ?_ α.infinite_setOf_mul_abs_mul_sub_round_le_one
@@ -333,8 +345,9 @@ theorem _root_.Real.infinite_setOf_mul_le_one (α β : ℝ) :
   refine ⟨hy, ?_⟩
   exact (mul_le_of_le_one_right (by positivity) ((abs_sub_round _).trans (by norm_num))).trans hyα
 
-/-- **Dirichlet's approximation theorem with a real bound.** For every real `ξ` and real `X ≥ 1`
-there is a rational `r` with `r.den ≤ X` and `|ξ - r| < 1 / (r.den X)`. -/
+/-- *Dirichlet's approximation theorem with a real bound.* For every real {lean}`ξ` and real
+$`X \ge 1` there is a rational $`r` with $`\operatorname{den}(r) \le X` and
+$`|\xi - r| < 1 / (\operatorname{den}(r) X)`. -/
 theorem _root_.Real.exists_rat_abs_sub_lt_and_den_le (ξ : ℝ) {X : ℝ} (hX : 1 ≤ X) :
     ∃ r : ℚ, |ξ - r| < 1 / (r.den * X) ∧ (r.den : ℝ) ≤ X := by
   obtain ⟨r, hr, hden⟩ := Real.exists_rat_abs_sub_le_and_den_le ξ (Nat.floor_pos.2 hX)
@@ -343,8 +356,9 @@ theorem _root_.Real.exists_rat_abs_sub_lt_and_den_le (ξ : ℝ) {X : ℝ} (hX : 
   gcongr
   exact Nat.lt_floor_add_one X
 
-/-- In a linearly ordered field, distinct fractions `a/q ≠ a'/q'` with positive integer
-denominators are at distance at least `1/(q q')`, since `a q' - q a'` is a nonzero integer. -/
+/-- In a linearly ordered field, distinct fractions $`a/q \ne a'/q'` with positive integer
+denominators are at distance at least $`1/(q q')`, since {lean}`a * q' - q * a'` is a nonzero
+integer. -/
 theorem one_div_mul_le_abs_div_sub_div {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {a a' q q' : ℤ} (hq : 0 < q) (hq' : 0 < q')
     (h : (a : K) / q ≠ a' / q') : 1 / ((q : K) * q') ≤ |(a : K) / q - a' / q'| := by

@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.RayClass
 public import Mathlib.Data.Finsupp.Order
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
 
+set_option doc.verso true
+
 /-!
 # Cyclic families viewed as ray class characters of ℚ
 
@@ -19,8 +21,8 @@ supported ray class weight. Its support consists of precisely the images of the 
 members, and weighted sums over the support recover the original cyclic-family sums. This lets
 one apply analytic estimates for weighted families of ray class characters to cyclic sums.
 
-The underlying cyclic family is that of Levent Alpöge's `Formalism.HC.Level.cyc` and
-`Formalism.HC.Level.ofSub`, as described in the cyclic-family basic module.
+The underlying cyclic family is that of Levent Alpöge's the source's cyclic-level construction and
+the source's subgroup-level construction, as described in the cyclic-family basic module.
 -/
 
 public section
@@ -35,13 +37,13 @@ noncomputable def cyclicFamilyRayClass (ψ : PrimitiveDirichletCharacter) :
     Finset (PrimitiveRayClassCharacter ℚ) :=
   ψ.cyclicFamily.map toPrimitiveRayClassCharacter.toEmbedding
 
-/-- Defining equation of `cyclicFamilyRayClass`: the image of the cyclic family under the
-dictionary, as a `Finset.map`. -/
+/-- Defining equation of {name}`cyclicFamilyRayClass`: the image of the cyclic family under the
+dictionary, as a {name}`Finset.map`. -/
 theorem cyclicFamilyRayClass_def (ψ : PrimitiveDirichletCharacter) :
     ψ.cyclicFamilyRayClass = ψ.cyclicFamily.map toPrimitiveRayClassCharacter.toEmbedding :=
   (rfl)
 
-/-- A primitive ray class character of `ℚ` belongs to the image family precisely when its
+/-- A primitive ray class character of $`\mathbb{Q}` belongs to the image family precisely when its
 Dirichlet counterpart belongs to the original cyclic family. -/
 theorem mem_cyclicFamilyRayClass {ψ : PrimitiveDirichletCharacter}
     {η : PrimitiveRayClassCharacter ℚ} :
@@ -89,8 +91,9 @@ theorem finitePart_dvd_of_mem_cyclicFamilyRayClass {ψ : PrimitiveDirichletChara
     Ideal.span_singleton_dvd_span_singleton_iff_dvd]
   exact ⟨d, by exact_mod_cast hd⟩
 
-/-- Transfer weights on a cyclic Dirichlet family to primitive ray class characters of `ℚ`,
-extending by zero outside the image family. Values outside the Dirichlet family are ignored. -/
+/-- Transfer weights on a cyclic Dirichlet family to primitive ray class characters of
+$`\mathbb{Q}`, extending by zero outside the image family. Values outside the Dirichlet family are
+ignored. -/
 noncomputable def cyclicFamilyWeights (ψ : PrimitiveDirichletCharacter)
     (w : PrimitiveDirichletCharacter → ℝ) : PrimitiveRayClassCharacter ℚ →₀ ℝ :=
   Finsupp.indicator ψ.cyclicFamilyRayClass (fun η _ ↦ w (toPrimitiveRayClassCharacter.symm η))

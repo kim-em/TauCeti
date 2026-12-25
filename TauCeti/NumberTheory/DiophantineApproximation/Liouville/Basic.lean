@@ -8,31 +8,35 @@ module
 public import Mathlib.NumberTheory.Height.NumberField
 public import TauCeti.Analysis.Polynomial.MahlerMeasure
 public import TauCeti.FieldTheory.Minpoly.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's inequality with an explicit constant
 
-Let `f ∈ ℤ[X]` have degree `d` and a complex root `α`, and let `ξ = p / q` be a rational number,
-written in lowest terms with `q > 0`, at which `f` does not vanish. The value of the
-homogenization of `f` at `(p, q)` is the nonzero integer `q ^ d f(ξ)`, so it has absolute value
-at least `1`. Comparing with the upper bound of
-`Polynomial.norm_eval_homogenize_le_mahlerMeasure_mul_norm_div_sub` gives Liouville's inequality
-`|ξ - α| ≥ (2 ^ (d - 1) M(f) H(ξ) ^ d)⁻¹`, where `M(f)` is the Mahler measure of `f` and
-`H(ξ) = max(|p|, q)` is the height of `ξ`.
+Let $`f \in \mathbb{Z}[X]` have degree $`d` and a complex root $`\alpha`, and let $`\xi = p / q` be
+a rational number, written in lowest terms with $`q > 0`, at which $`f` does not vanish. The value
+of the homogenization of $`f` at $`(p, q)` is the nonzero integer $`q^d f(\xi)`, so it has absolute
+value at least $`1`. Comparing with the upper bound of
+{name}`Polynomial.norm_eval_homogenize_le_mahlerMeasure_mul_norm_div_sub` gives Liouville's
+inequality $`|\xi - \alpha| \ge (2^{d - 1} M(f) H(\xi)^d)^{-1}`, where $`M(f)` is the Mahler measure
+of $`f` and $`H(\xi) = \max(|p|, q)` is the height of $`\xi`.
 
-For an algebraic number `α` we apply this to its primitive minimal polynomial `F_α`, which
-vanishes at no rational number other than `α`.
+For an algebraic number $`\alpha` we apply this to its primitive minimal polynomial $`F_{\alpha}`,
+which vanishes at no rational number other than $`\alpha`.
 
 ## Main results
 
-* `Polynomial.inv_le_norm_ratCast_sub`: Liouville's inequality for an integer polynomial `f`
-  with root `α` at a rational `ξ` with `f(ξ) ≠ 0`.
-* `IsAlgebraic.inv_le_norm_ratCast_sub`: Liouville's inequality for an algebraic
-  number `α` of degree `d` and a rational number `ξ ≠ α`, with constant `2 ^ (1 - d) M(F_α)⁻¹`.
+* {forward}`Polynomial.inv_le_norm_ratCast_sub`: Liouville's inequality for an integer polynomial
+  $`f` with root $`\alpha` at a rational $`\xi` with $`f(\xi) \ne 0`.
+* {forward}`IsAlgebraic.inv_le_norm_ratCast_sub`: Liouville's inequality for an algebraic number
+  $`\alpha` of degree $`d` and a rational number $`\xi \ne \alpha`, with constant
+  $`2^{1 - d} M(F_{\alpha})^{-1}`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Theorem 6.1.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Theorem 6.1.
 -/
 
 public section
@@ -41,9 +45,10 @@ open Height
 
 namespace Polynomial
 
-/-- **Liouville's inequality.** Let `f ∈ ℤ[X]` have degree `d` and a complex root `α`. Every
-rational number `ξ` with `f(ξ) ≠ 0` satisfies `|ξ - α| ≥ (2 ^ (d - 1) M(f) H(ξ) ^ d)⁻¹`, where
-`M(f)` is the Mahler measure of `f` and `H(ξ)` the height of `ξ`. -/
+/-- *Liouville's inequality.* Let $`f \in \mathbb{Z}[X]` have degree $`d` and a complex root
+{lean}`α`. Every rational number {lean}`ξ` with $`f(\xi) \ne 0` satisfies
+$`|\xi - \alpha| \ge (2^{d - 1} M(f) H(\xi)^d)^{-1}`, where $`M(f)` is the Mahler measure of
+{lean}`f` and $`H(\xi)` the height of {lean}`ξ`. -/
 theorem inv_le_norm_ratCast_sub (f : ℤ[X]) {α : ℂ} (hα : (f.map (Int.castRingHom ℂ)).IsRoot α)
     {ξ : ℚ} (hξ : aeval ξ f ≠ 0) :
     (2 ^ (f.natDegree - 1) * (f.map (Int.castRingHom ℂ)).mahlerMeasure *
@@ -91,10 +96,11 @@ namespace TauCeti
 
 open Polynomial
 
-/-- **Liouville's inequality** for an algebraic number. Let `α ∈ ℂ` be algebraic of degree `d`
-with primitive minimal polynomial `F_α ∈ ℤ[X]`. Every rational number `ξ ≠ α` satisfies
-`|ξ - α| ≥ (2 ^ (d - 1) M(F_α) H(ξ) ^ d)⁻¹`, where `M(F_α)` is the Mahler measure of `F_α` (the
-Mahler measure of `α`) and `H(ξ)` the height of `ξ`. -/
+/-- *Liouville's inequality* for an algebraic number. Let $`\alpha \in \mathbb{C}` be algebraic of
+degree $`d` with primitive minimal polynomial $`F_{\alpha} \in \mathbb{Z}[X]`. Every rational number
+$`\xi \ne \alpha` satisfies $`|\xi - \alpha| \ge (2^{d - 1} M(F_{\alpha}) H(\xi)^d)^{-1}`, where
+$`M(F_{\alpha})` is the Mahler measure of $`F_{\alpha}` (the Mahler measure of {lean}`α`) and
+$`H(\xi)` the height of {lean}`ξ`. -/
 theorem _root_.IsAlgebraic.inv_le_norm_ratCast_sub {α : ℂ} (hα : IsAlgebraic ℚ α) {ξ : ℚ}
     (hξ : (ξ : ℂ) ≠ α) :
     (2 ^ ((minpoly ℚ α).natDegree - 1) *

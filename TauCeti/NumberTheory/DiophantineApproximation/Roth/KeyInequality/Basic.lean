@@ -9,41 +9,46 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Roth.DerivativeSelec
 public import TauCeti.NumberTheory.DiophantineApproximation.Roth.ValueBounds
 public import TauCeti.NumberTheory.Height.Rat
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The key inequality in the proof of Roth's theorem
 
-Let `α` be a real number and let `β ∈ ℚⁿ` be a tuple of rational approximations of `α` with
-`|βᵢ - α| ≤ H(βᵢ) ^ (-κ)`. Let `P ∈ ℤ[X₁, …, Xₙ]` be an auxiliary polynomial with partial degrees
-`degreeOf i P ≤ rᵢ`, coefficients at most `exp (C₁ ∑ᵢ rᵢ)` in absolute value, and weighted index
-at least `(n / 2) (1 - ε)` at the diagonal point `(α, …, α)`. Suppose that the weighted index of
-`P` at `β` is at most `5 n ε / 2`, as Roth's lemma guarantees for approximations of rapidly
-increasing heights.
+Let $`\alpha` be a real number and let $`\beta \in \mathbb{Q}^n` be a tuple of rational
+approximations of $`\alpha` with $`|\beta_i - \alpha| \le H(\beta_i)^{-\kappa}`. Let
+$`P \in \mathbb{Z}[X_1, \ldots, X_n]` be an auxiliary polynomial with partial degrees
+$`\operatorname{degreeOf}(i, P) \le r_i`, coefficients at most $`\exp(C_1 \sum_i r_i)` in absolute
+value, and weighted index at least $`(n / 2) (1 - \varepsilon)` at the diagonal point
+$`(\alpha, \ldots, \alpha)`. Suppose that the weighted index of $`P` at $`\beta` is at most
+$`5 n \varepsilon / 2`, as Roth's lemma guarantees for approximations of rapidly increasing heights.
 
-Then a Hasse derivative `Q` of `P` does not vanish at `β` and still has index at least
-`t = (1 / 2 - 3 ε) n` at the diagonal point (`TauCeti.exists_roth_hasseDeriv`). Comparing the
-lower bound `log |Q(β)| ≥ -∑ᵢ rᵢ log den(βᵢ)` with the upper bound coming from the Taylor
-expansion of `Q` at the diagonal point (`TauCeti.log_abs_eval_le_of_le_weightedIndex`) gives the
-inequality
+Then a Hasse derivative $`Q` of $`P` does not vanish at $`\beta` and still has index at least
+$`t = (1 / 2 - 3 \varepsilon) n` at the diagonal point ({name}`TauCeti.exists_roth_hasseDeriv`).
+Comparing the lower bound $`\log |Q(\beta)| \ge -\sum_i r_i \log \operatorname{den}(\beta_i)` with
+the upper bound coming from the Taylor expansion of $`Q` at the diagonal point
+({name}`TauCeti.log_abs_eval_le_of_le_weightedIndex`) gives the inequality
 
-`κ D' t ≤ n D + C₂ D / L`, where `C₂ = 4 C₁ + 2 log (2 max(1, |α|)) + 4`,
+$`\kappa D' t \le n D + C_2 D / L`, where $`C_2 = 4 C_1 + 2 \log (2 \max(1, |\alpha|)) + 4`,
 
-whenever `D' ≤ rᵢ h(βᵢ) ≤ D` for all `i` and `∑ᵢ rᵢ ≤ 2 D / L`. With `rᵢ = ⌊D / h(βᵢ)⌋` the
-ratio `D' / D` tends to `1` as `D` grows, so for `L` large this forces
-`κ (1 / 2 - 3 ε) ≤ 1 + o(1)`, which is false once `κ > 2` and `ε` is small. This is the
-contradiction that proves Roth's theorem.
+whenever $`D' \le r_i h(\beta_i) \le D` for all $`i` and $`\sum_i r_i \le 2 D / L`. With
+$`r_i = \lfloor D / h(\beta_i)\rfloor` the ratio $`D' / D` tends to $`1` as $`D` grows, so for $`L`
+large this forces $`\kappa (1 / 2 - 3 \varepsilon) \le 1 + o(1)`, which is false once $`\kappa > 2`
+and $`\varepsilon` is small. This is the contradiction that proves Roth's theorem.
 
 ## Main results
 
-* `TauCeti.roth_key_inequality_of_eval_ne_zero`: for an integer polynomial `Q` with `Q(β) ≠ 0`
-  and weighted index at least `t` at a point `a`,
-  `κ D' t ≤ ∑ᵢ rᵢ h(βᵢ) + log B + ∑ᵢ rᵢ (log 2 + log max(1, |aᵢ|)) + 2 ∑ᵢ log (rᵢ + 1)`.
-* `TauCeti.roth_key_inequality`: Pottmeyer's inequality (3.42) over `ℚ`,
-  `κ D' (1 / 2 - 3 ε) n ≤ n D + C₂ D / L`, for an auxiliary polynomial of small index at `β`.
+* {forward}`TauCeti.roth_key_inequality_of_eval_ne_zero`: for an integer polynomial $`Q` with
+  $`Q(\beta) \ne 0` and weighted index at least $`t` at a point $`a`,
+  $`\kappa D' t \le \sum_i r_i h(\beta_i) + \log B + \sum_i r_i (\log 2 + \log \max(1, |a_i|)) + 2 \sum_i \log (r_i + 1)`.
+* {forward}`TauCeti.roth_key_inequality`: Pottmeyer's inequality (3.42) over $`\mathbb{Q}`,
+  $`\kappa D' (1 / 2 - 3 \varepsilon) n \le n D + C_2 D / L`, for an auxiliary polynomial of small
+  index at $`\beta`.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.5.3 and §3.5.4, inequalities (3.40)–(3.42).
 -/
 
@@ -55,11 +60,13 @@ open MvPolynomial Finset Height
 
 variable {σ : Type*} [Fintype σ]
 
-/-- **The key inequality for a nonvanishing polynomial.** Let `Q ∈ ℤ[X]` have partial degrees
-`degreeOf i Q ≤ r i`, coefficients bounded by `B` in absolute value, and weighted index at least
-`t` at `a ∈ ℝ^σ`. If `β ∈ ℚ^σ` satisfies `|βᵢ - aᵢ| ≤ H(βᵢ) ^ (-κ)` and `D ≤ rᵢ h(βᵢ)`, with
-`κ, D ≥ 0`, and `Q(β) ≠ 0`, then
-`κ D t ≤ ∑ᵢ rᵢ h(βᵢ) + log B + ∑ᵢ rᵢ (log 2 + log max(1, |aᵢ|)) + 2 ∑ᵢ log (rᵢ + 1)`. -/
+/-- *The key inequality for a nonvanishing polynomial.* Let $`Q \in \mathbb{Z}[X]` have partial
+degrees $`\operatorname{degreeOf}(i, Q) \le r(i)`, coefficients bounded by {lean}`B` in absolute
+value, and weighted index at least {lean}`t` at $`a \in \mathbb{R}^{\sigma}`. If
+$`\beta \in \mathbb{Q}^{\sigma}` satisfies $`|\beta_i - a_i| \le H(\beta_i)^{-\kappa}` and
+$`D \le r_i h(\beta_i)`, with $`\kappa, D \ge 0`, and $`Q(\beta) \ne 0`, then
+$`\kappa D t \le \sum_i r_i h(\beta_i) + \log B + \sum_i r_i (\log 2 + \log \max(1, |a_i|)) + 2 \sum_i \log (r_i + 1)`.
+-/
 theorem roth_key_inequality_of_eval_ne_zero {Q : MvPolynomial σ ℤ} {r : σ → ℕ}
     (hdeg : ∀ i, Q.degreeOf i ≤ r i) {B : ℝ} (hB : ∀ μ, |(Q.coeff μ : ℝ)| ≤ B) {a : σ → ℝ}
     {t : ℝ} (ht : ENNReal.ofReal t ≤ weightedIndex r a (Q.map (Int.castRingHom ℝ)))
@@ -84,13 +91,16 @@ theorem roth_key_inequality_of_eval_ne_zero {Q : MvPolynomial σ ℤ} {r : σ �
       mul_le_mul_of_nonneg_left (Rat.log_den_le_logHeight₁ _) (Nat.cast_nonneg _)
   linarith
 
-/-- **The key inequality in the proof of Roth's theorem** (Pottmeyer, (3.42) over `ℚ`). Let
-`P ∈ ℤ[X]` have partial degrees `degreeOf i P ≤ r i`, where `∑ᵢ rᵢ ≤ 2 D / L`, coefficients at
-most `exp (C₁ ∑ᵢ rᵢ)` in absolute value, where `C₁ ≥ log 2`, and weighted index at least
-`(n / 2) (1 - ε)` at the diagonal point `(α, …, α)`, with `0 ≤ ε`. Let `β ∈ ℚ^σ` satisfy
-`|βᵢ - α| ≤ H(βᵢ) ^ (-κ)` and `D' ≤ rᵢ h(βᵢ) ≤ D`, with `κ, D' ≥ 0`. If the weighted index of
-`P` at `β` is at most `5 n ε / 2`, then
-`κ D' (1 / 2 - 3 ε) n ≤ n D + (4 C₁ + 2 log (2 max(1, |α|)) + 4) D / L`. -/
+/-- *The key inequality in the proof of Roth's theorem* (Pottmeyer, (3.42) over $`\mathbb{Q}`). Let
+$`P \in \mathbb{Z}[X]` have partial degrees $`\operatorname{degreeOf}(i, P) \le r(i)`, where
+$`\sum_i r_i \le 2 D / L`, coefficients at most $`\exp(C_1 \sum_i r_i)` in absolute value, where
+$`C_1 \ge \log 2`, and weighted index at least $`(n / 2) (1 - \varepsilon)` at the diagonal point
+$`(\alpha, \ldots, \alpha)`, with $`0 \le \varepsilon`. Let $`\beta \in \mathbb{Q}^{\sigma}` satisfy
+$`|\beta_i - \alpha| \le H(\beta_i)^{-\kappa}` and $`D' \le r_i h(\beta_i) \le D`, with
+$`\kappa, D' \ge 0`. If the weighted index of {lean}`P` at {lean}`β` is at most
+$`5 n \varepsilon / 2`, then
+$`\kappa D' (1 / 2 - 3 \varepsilon) n \le n D + (4 C_1 + 2 \log (2 \max(1, |\alpha|)) + 4) D / L`.
+-/
 theorem roth_key_inequality {P : MvPolynomial σ ℤ} {r : σ → ℕ}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) {ε C₁ D L : ℝ} (hε : 0 ≤ ε) (hC₁ : Real.log 2 ≤ C₁)
     (hr : ∑ i, (r i : ℝ) ≤ 2 * D / L)

@@ -13,25 +13,31 @@ import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.NumberTheory.MulChar.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection of continued Dirichlet L-functions
 
 Complex conjugation interchanges the continued L-functions of a Dirichlet character and its
 inverse. We extend the Dirichlet-series identity to the punctured plane by analytic uniqueness,
-and across `1` for nonprincipal characters. Thus the result applies to the continued function,
+and across $`1` for nonprincipal characters. Thus the result applies to the continued function,
 not the totalized Dirichlet series outside its convergence half-plane.
 
-For quadratic characters this gives reflection of zeros across the real axis and reality at
-real arguments away from the possible principal-character pole at `1`, including the interval
-to its left used in real-zero estimates. We also give the reflection identity for derivatives and
-their real-axis specialization: on the real axis `L′/L(σ, χ)` is the derivative of
-`log |L(σ, χ)|` (`DirichletCharacter.hasDerivAt_log_re_LFunction_of_isQuadratic`).
-The order form `meromorphicOrderAt_LFunction_inv_conj` holds at every point, the pole included,
-and `zeroFreeRightOf_LFunction_inv_iff` transfers zero-free half-planes between `χ` and `χ⁻¹`.
+For quadratic characters this gives reflection of zeros across the real axis and reality at real
+arguments away from the possible principal-character pole at $`1`, including the interval to its
+left used in real-zero estimates. We also give the reflection identity for derivatives and their
+real-axis specialization: on the real axis $`L'/L(\sigma, \chi)` is the derivative of
+$`\log |L(\sigma, \chi)|`
+({forward}`DirichletCharacter.hasDerivAt_log_re_LFunction_of_isQuadratic`). The order form
+{forward (full := DirichletCharacter.meromorphicOrderAt_LFunction_inv_conj)}`meromorphicOrderAt_LFunction_inv_conj`
+holds at every point, the pole included, and
+{forward (full := DirichletCharacter.zeroFreeRightOf_LFunction_inv_iff)}`zeroFreeRightOf_LFunction_inv_iff`
+transfers zero-free half-planes between $`\chi` and $`\chi^{-1}`.
 
-The continuation is Mathlib's `DirichletCharacter.LFunction`; coefficientwise reflection uses
-`TauCeti.LSeries.LSeries_star`.
+The continuation is Mathlib's {name}`DirichletCharacter.LFunction`; coefficientwise reflection uses
+{name}`TauCeti.LSeries.LSeries_star`.
 -/
 
 public section
@@ -72,7 +78,7 @@ private theorem LFunction_inv_conj_of_ne_one {s : ℂ} (hs : s ≠ 1) :
   have hs' : conj s ∈ ({1}ᶜ : Set ℂ) := fun h ↦ hs (by simpa using congrArg conj h)
   simpa using heq hs'
 
-/-- Reflection interchanges a character and its inverse. At the possible pole `1` we require
+/-- Reflection interchanges a character and its inverse. At the possible pole $`1` we require
 that the character be nonprincipal. -/
 theorem LFunction_inv_conj {s : ℂ} (hs : s ≠ 1 ∨ χ ≠ 1) :
     χ⁻¹.LFunction (conj s) = conj (χ.LFunction s) := by
@@ -85,8 +91,8 @@ theorem LFunction_inv_conj {s : ℂ} (hs : s ≠ 1 ∨ χ ≠ 1) :
     exact congrFun (hleft.ext_on (dense_compl_singleton 1) hright
       (fun z hz ↦ LFunction_inv_conj_of_ne_one χ hz)) s
 
-/-- The conjugation identity solved for the inverse character: away from the possible pole `1`,
-`χ⁻¹.LFunction s` is `conj (χ.LFunction (conj s))`. -/
+/-- The conjugation identity solved for the inverse character: away from the possible pole $`1`,
+{lean}`χ⁻¹.LFunction s` is {lean}`conj (χ.LFunction (conj s))`. -/
 private theorem LFunction_inv_eq_conj_LFunction_conj {s : ℂ} (hs : s ≠ 1 ∨ χ ≠ 1) :
     χ⁻¹.LFunction s = conj (χ.LFunction (conj s)) := by
   simpa only [conj_conj] using χ.LFunction_inv_conj (s := conj s)
@@ -102,7 +108,7 @@ theorem LFunction_inv_conj_eq_zero_iff (s : ℂ) :
   · rw [LFunction_inv_conj χ (not_and_or.mp h), map_eq_zero]
 
 /-- The derivatives of the continued L-functions of inverse characters satisfy the same
-reflection identity. At the pole `1` of the principal character both sides are `0`, as the
+reflection identity. At the pole $`1` of the principal character both sides are $`0`, as the
 L-function is not differentiable there. -/
 theorem deriv_LFunction_inv_conj (s : ℂ) :
     deriv χ⁻¹.LFunction (conj s) = conj (deriv χ.LFunction s) := by
@@ -121,7 +127,7 @@ theorem deriv_LFunction_inv_conj (s : ℂ) :
   simp
 
 /-- Inverting the character and conjugating the argument conjugates the logarithmic derivative.
-At the principal-character pole at `1`, both sides are `0` by totalization. -/
+At the principal-character pole at $`1`, both sides are $`0` by totalization. -/
 theorem logDeriv_LFunction_inv_conj (s : ℂ) :
     logDeriv χ⁻¹.LFunction (conj s) = conj (logDeriv χ.LFunction s) := by
   by_cases hs : s = 1 ∧ χ = 1
@@ -131,25 +137,26 @@ theorem logDeriv_LFunction_inv_conj (s : ℂ) :
   · rw [logDeriv_apply, logDeriv_apply, χ.deriv_LFunction_inv_conj,
       χ.LFunction_inv_conj (not_and_or.mp hs), map_div₀]
 
-/-- On a punctured neighbourhood of every point, `χ⁻¹.LFunction` is
-`conj ∘ χ.LFunction ∘ conj`. -/
+/-- On a punctured neighbourhood of every point, {lean}`χ⁻¹.LFunction` is
+{lean}`conj ∘ χ.LFunction ∘ conj`. -/
 private theorem LFunction_inv_eventuallyEq_nhdsNE (s : ℂ) :
     χ⁻¹.LFunction =ᶠ[𝓝[≠] s] conj ∘ χ.LFunction ∘ conj := by
   filter_upwards [(eventually_cofinite_ne 1).filter_mono (nhdsNE_le_cofinite _)] with z hz
   simpa only [Function.comp_apply] using χ.LFunction_inv_eq_conj_LFunction_conj (.inl hz)
 
-/-- The order of `χ⁻¹.LFunction` at `conj s` is the order of `χ.LFunction` at `s`, for every `s`,
-including the pole `1` of the principal character. This is the order form of
-`DirichletCharacter.LFunction_inv_conj`. -/
+/-- The order of {lean}`χ⁻¹.LFunction` at {lean}`conj s` is the order of {lean}`χ.LFunction` at
+{lean}`s`, for every {lean}`s`, including the pole $`1` of the principal character. This is the
+order form of {name}`DirichletCharacter.LFunction_inv_conj`. -/
 @[simp]
 theorem meromorphicOrderAt_LFunction_inv_conj (s : ℂ) :
     meromorphicOrderAt χ⁻¹.LFunction (conj s) = meromorphicOrderAt χ.LFunction s := by
   rw [meromorphicOrderAt_congr (χ.LFunction_inv_eventuallyEq_nhdsNE (conj s)),
     TauCeti.meromorphicOrderAt_conj_conj, conj_conj]
 
-/-- For every real `σ`, `χ⁻¹.LFunction` is zero-free right of `σ` exactly when `χ.LFunction` is:
-the two functions are conjugate off the possible pole `1`, and `TauCeti.ZeroFreeRightOf` depends
-only on punctured germs and is invariant under `f ↦ conj ∘ f ∘ conj`. -/
+/-- For every real {lean}`σ`, {lean}`χ⁻¹.LFunction` is zero-free right of {lean}`σ` exactly when
+{lean}`χ.LFunction` is: the two functions are conjugate off the possible pole $`1`, and
+{name}`TauCeti.ZeroFreeRightOf` depends only on punctured germs and is invariant under
+{lean}`fun f : ℂ → ℂ ↦ conj ∘ f ∘ conj`. -/
 @[simp]
 theorem zeroFreeRightOf_LFunction_inv_iff {σ : ℝ} :
     TauCeti.ZeroFreeRightOf σ χ⁻¹.LFunction ↔ TauCeti.ZeroFreeRightOf σ χ.LFunction :=
@@ -165,7 +172,7 @@ theorem logDeriv_LFunction_conj_of_inv_eq (hχ : χ⁻¹ = χ) (s : ℂ) :
   simpa only [hχ] using χ.logDeriv_LFunction_inv_conj s
 
 /-- A quadratic character's continued L-function commutes with conjugation away from its
-possible pole at `1`. -/
+possible pole at $`1`. -/
 @[simp]
 theorem LFunction_conj_of_isQuadratic (hχ : χ.IsQuadratic) {s : ℂ}
     (hs : s ≠ 1 ∨ χ ≠ 1) : χ.LFunction (conj s) = conj (χ.LFunction s) := by
@@ -178,7 +185,7 @@ theorem deriv_LFunction_conj_of_isQuadratic (hχ : χ.IsQuadratic) (s : ℂ) :
   simpa only [hχ.inv] using deriv_LFunction_inv_conj χ s
 
 /-- The continued L-function of a quadratic character is real at real arguments away from its
-possible pole at `1`, not only in the half-plane of convergence. -/
+possible pole at $`1`, not only in the half-plane of convergence. -/
 @[simp]
 theorem LFunction_im_eq_zero_of_isQuadratic (hχ : χ.IsQuadratic) (x : ℝ)
     (hx : x ≠ 1 ∨ χ ≠ 1) : (χ.LFunction x).im = 0 := by
@@ -194,9 +201,9 @@ theorem deriv_LFunction_im_eq_zero_of_isQuadratic (hχ : χ.IsQuadratic) (x : �
   rw [conj_ofReal] at h
   exact conj_eq_iff_im.mp h.symm
 
-/-- On the real axis, away from the possible pole at `1`, the logarithmic derivative of a
-quadratic character's continued L-function is the derivative of `σ ↦ log |L(σ, χ)|` at every
-point where `L(σ, χ) ≠ 0`. -/
+/-- On the real axis, away from the possible pole at $`1`, the logarithmic derivative of a quadratic
+character's continued L-function is the derivative of $`\sigma \mapsto \log |L(\sigma, \chi)|` at
+every point where $`L(\sigma, \chi) \ne 0`. -/
 theorem hasDerivAt_log_re_LFunction_of_isQuadratic (hχ : χ.IsQuadratic) {σ : ℝ}
     (hσ : σ ≠ 1 ∨ χ ≠ 1) (hL : χ.LFunction σ ≠ 0) :
     HasDerivAt (fun x : ℝ ↦ Real.log (χ.LFunction x).re) (logDeriv χ.LFunction σ).re σ := by

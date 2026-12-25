@@ -12,47 +12,51 @@ import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.NumberTheory.Height.NumberField
 import TauCeti.RingTheory.MvPolynomial.Abv.Eval
 import TauCeti.RingTheory.MvPolynomial.Abv.LinearSubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The key inequality of the penultimate-minimum theorem
 
-Let `K` be a number field, `S₀` a finite set of finite places, `L v` a system of linear forms on
-`ι → K` linearly independent at every infinite place and every place of `S₀`, and `c` a system of
-exponents. Let `R` be a multihomogeneous polynomial in `card κ` blocks of `card ι` variables whose
-multidegree is at most `d`, and suppose that at every infinite place and every place `v` of `S₀`
-the coefficients of `R` in the coordinates `L v` are concentrated in the band
-`|∑ h, J (h, i) / d h - μ| ≤ Δ` for every `i`. Let `x h` be points of the approximation domains of
-levels `Q h`, up to a constant `β` at the infinite places, with `D ≤ d h log (Q h) ≤ D + e h`.
-If `R(x) ≠ 0`, then the product formula forces
+Let $`K` be a number field, $`S_0` a finite set of finite places, $`L(v)` a system of linear forms
+on $`\iota \to K` linearly independent at every infinite place and every place of $`S_0`, and $`c` a
+system of exponents. Let $`R` be a multihomogeneous polynomial in $`\operatorname{card} \kappa`
+blocks of $`\operatorname{card} \iota` variables whose multidegree is at most $`d`, and suppose that
+at every infinite place and every place $`v` of $`S_0` the coefficients of $`R` in the coordinates
+$`L(v)` are concentrated in the band $`|\sum_h J(h, i) / d(h) - \mu| \le \Delta` for every $`i`. Let
+$`x(h)` be points of the approximation domains of levels $`Q(h)`, up to a constant $`\beta` at the
+infinite places, with $`D \le d(h) \log(Q(h)) \le D + e(h)`. If $`R(x) \ne 0`, then the product
+formula forces
 
-```text
+```
 0 ≤ log H(R) + Γ ∑ h, d h + D (μ · weight(c) + Δ · absolute weight(c)) + absolute weight(c) ∑ h, e h
 ```
 
-with `Γ` depending only on the forms, `S₀` and `β`
-(`TauCeti.NumberField.exists_forall_zero_le_logHeight_add`). This is the key inequality of
-Bombieri–Gubler's proof of the penultimate-minimum theorem (Theorem 7.5.13, Steps IV–VI): the
-value of a derivative of the auxiliary polynomial at a point of a chain of approximation domains
-is bounded above at every place and below by the product formula. With `μ = card κ / card ι`,
-`Δ` small against the absolute weight, and `log H(R)`, `∑ h, d h` and `∑ h, e h` small against
-`D`, the right side is negative when the weight is negative, which is the contradiction the
-theorem derives.
+with $`\Gamma` depending only on the forms, $`S_0` and $`\beta`
+({forward}`TauCeti.NumberField.exists_forall_zero_le_logHeight_add`). This is the key inequality of
+Bombieri–Gubler's proof of the penultimate-minimum theorem (Theorem 7.5.13, Steps IV–VI): the value
+of a derivative of the auxiliary polynomial at a point of a chain of approximation domains is
+bounded above at every place and below by the product formula. With
+$`\mu = \operatorname{card} \kappa / \operatorname{card} \iota`, $`\Delta` small against the
+absolute weight, and $`\log H(R)`, $`\sum_h d(h)` and $`\sum_h e(h)` small against $`D`, the right
+side is negative when the weight is negative, which is the contradiction the theorem derives.
 
-At a place `v`, writing `A` for the matrix of the forms `L v`, the value `R(x)` is the value of
-`blockSubst A⁻¹ R` at the coordinates `L v i (x h)`. A monomial `J` in the band contributes at most
-`∏ h, ∏ i, (β Q_h ^ c v i) ^ J (h, i)`, and since `J (h, i) log Q_h` is
-`(J (h, i) / d h) · (d h log Q_h)`, the band turns its logarithm into
-`D (μ ∑ i, c v i + Δ ∑ i, |c v i|)` up to `∑ i, |c v i| · ∑ h, e h`.
+At a place $`v`, writing $`A` for the matrix of the forms $`L(v)`, the value $`R(x)` is the value of
+$`\operatorname{blockSubst}(A^{-1}, R)` at the coordinates $`L(v, i, x(h))`. A monomial $`J` in the
+band contributes at most $`\prod_h \prod_i (\beta Q_h^{c(v, i)})^{J(h, i)}`, and since
+$`J (h, i) \log Q_h` is $`(J (h, i) / d h) \cdot (d h \log Q_h)`, the band turns its logarithm into
+$`D(\mu \sum_i c(v, i) + \Delta \sum_i |c(v, i)|)` up to $`\sum_i |c(v, i)| \cdot \sum_h e(h)`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_forall_zero_le_logHeight_add`: the key inequality.
+* {forward}`TauCeti.NumberField.exists_forall_zero_le_logHeight_add`: the key inequality.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem 7.5.13, Steps IV–VI.
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compos. Math. **101**
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compos. Math. *101*
   (1996), §7.
 -/
 
@@ -66,8 +70,9 @@ variable {K : Type*} [Field K] {ι κ : Type*} [Fintype ι]
 
 variable [Fintype κ]
 
-/-- The band bound on one coordinate: if the weights `a h ∈ [0, 1]` sum to within `Δ` of `μ` and
-`D ≤ r h ≤ D + e h`, then `c ∑ h, a h r h ≤ D (μ c + Δ |c|) + |c| ∑ h, e h`. -/
+/-- The band bound on one coordinate: if the weights $`a h \in [0, 1]` sum to within {lean}`Δ` of
+{lean}`μ` and $`D \le r h \le D + e h`, then
+{lean}`c * ∑ h, a h * r h ≤ D * (μ * c + Δ * |c|) + |c| * ∑ h, e h`. -/
 private theorem mul_sum_mul_le {a r e : κ → ℝ} {μ Δ D : ℝ} (hD : 0 ≤ D) (ha₀ : ∀ h, 0 ≤ a h)
     (ha₁ : ∀ h, a h ≤ 1) (hband : |∑ h, a h - μ| ≤ Δ) (hr : ∀ h, D ≤ r h ∧ r h ≤ D + e h)
     (c : ℝ) : c * ∑ h, a h * r h ≤ D * (μ * c + Δ * |c|) + |c| * ∑ h, e h := by
@@ -87,10 +92,10 @@ private theorem mul_sum_mul_le {a r e : κ → ℝ} {μ Δ D : ℝ} (hD : 0 ≤ 
   rw [heq]
   nlinarith [mul_le_mul_of_nonneg_left h₁ hD]
 
-/-- The band bound on a monomial: a monomial `J` of degree at most `d h` in block `h` whose
-weighted degrees `∑ h, J (h, i) / d h` lie within `Δ` of `μ` is at most
-`β ^ ∑ h, d h · exp (D (μ ∑ i, c i + Δ ∑ i, |c i|) + ∑ i, |c i| · ∑ h, e h)` at the point
-`β Q_h ^ c i`. -/
+/-- The band bound on a monomial: a monomial {lean}`J` of degree at most $`d(h)` in block $`h` whose
+weighted degrees $`\sum_h J(h, i) / d(h)` lie within {lean}`Δ` of {lean}`μ` is at most
+$`\beta^{\sum_h d(h)} \cdot \exp(D(\mu \sum_i c(i) + \Delta \sum_i |c(i)|) + \sum_i |c(i)| \cdot \sum_h e(h))`
+at the point $`\beta Q_h^c i`. -/
 private theorem prod_pow_le {d : κ → ℕ} (hd : ∀ h, 0 < d h) {J : κ × ι →₀ ℕ}
     (hJ : ∀ h, ∑ i, J (h, i) ≤ d h) {μ Δ D β : ℝ} (hβ : 1 ≤ β) (hD : 0 ≤ D) {Q e : κ → ℝ}
     (hQ : ∀ h, 0 < Q h) (hr : ∀ h, D ≤ d h * Real.log (Q h) ∧ d h * Real.log (Q h) ≤ D + e h)
@@ -122,11 +127,11 @@ private theorem prod_pow_le {d : κ → ℕ} (hd : ∀ h, 0 < d h) {J : κ × ι
     _ = D * (μ * ∑ i, c i + Δ * ∑ i, |c i|) + (∑ i, |c i|) * ∑ h, e h := by
         simp only [sum_add_distrib, ← mul_sum, ← sum_mul]
 
-/-- **The key inequality at one place.** If the coefficients of `blockSubst A⁻¹ R` are
-concentrated in the band, the entries of `A⁻¹` are at most `B` and the coordinates `A *ᵥ x h` are
-at most `β Q_h ^ c i`, then `v (R(x))` is at most
-`((card ι + 1) (card ι ^ 2 B + 1) β) ^ ∑ h, d h` times the band factor and the largest
-coefficient of `R`. -/
+/-- *The key inequality at one place.* If the coefficients of {lean}`blockSubst A⁻¹ R` are
+concentrated in the band, the entries of $`A^{-1}` are at most {lean}`B` and the coordinates
+$`A x(h)` are at most $`\beta Q_h^c i`, then $`v(R(x))` is at most
+$`((\operatorname{card} \iota + 1)(\operatorname{card} \iota^2 B + 1) \beta)^{\sum_h d(h)}` times
+the band factor and the largest coefficient of {lean}`R`. -/
 private theorem apply_eval_le [DecidableEq ι] [DecidableEq κ] (v : AbsoluteValue K ℝ)
     {A : Matrix ι ι K} (hA : IsUnit A.det)
     {B : ℝ} (hB₀ : 0 ≤ B) (hB : ∀ i j, v (A⁻¹ i j) ≤ B) {R : MvPolynomial (κ × ι) K}
@@ -174,9 +179,11 @@ private theorem apply_eval_le [DecidableEq ι] [DecidableEq κ] (v : AbsoluteVal
           mul_le_mul_of_nonneg_right hcard (by positivity)
       _ = _ := by rw [mul_pow, mul_pow]; ring
 
-/-- The key inequality at a place where the forms are independent, in exponential form: `v (R(x))`
-is at most `exp (∑ h, d h · log γ_v + D (μ ∑ i, c i + Δ ∑ i, |c i|) + ∑ i, |c i| · ∑ h, e h)` times
-the largest coefficient of `R`, with `γ_v` depending only on the forms at `v` and on `β`. -/
+/-- The key inequality at a place where the forms are independent, in exponential form: $`v(R(x))`
+is at most
+$`\exp(\sum_h d(h) \cdot \log \gamma_v + D(\mu \sum_i c(i) + \Delta \sum_i |c(i)|) + \sum_i |c(i)| \cdot \sum_h e(h))`
+times the largest coefficient of {lean}`R`, with $`\gamma_v` depending only on the forms at
+{lean}`v` and on {lean}`β`. -/
 private theorem apply_eval_le_exp_mul [DecidableEq ι] [DecidableEq κ] (v : AbsoluteValue K ℝ)
     {l : ι → Dual K (ι → K)} (hl : LinearIndependent K l) {R : MvPolynomial (κ × ι) K}
     {d d' : κ → ℕ} (hd : ∀ h, 0 < d h) (hR : IsMultiHomogeneous d' R) (hd' : ∀ h, d' h ≤ d h)
@@ -210,8 +217,8 @@ private theorem apply_eval_le_exp_mul [DecidableEq ι] [DecidableEq κ] (v : Abs
 variable [NumberField K]
 
 omit [Fintype ι] [Fintype κ] in
-/-- At a finite place outside `S₀`, where the points are integral, `v (R(x))` is at most the
-largest coefficient of `R`. -/
+/-- At a finite place outside {lean}`S₀`, where the points are integral, $`v(R(x))` is at most the
+largest coefficient of {lean}`R`. -/
 private theorem apply_eval_le_iSup [Finite ι] [Finite κ] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ}
     {R : MvPolynomial (κ × ι) K} {Q : κ → ℝ} {x : κ → ι → K}
@@ -227,16 +234,16 @@ private theorem apply_eval_le_iSup [Finite ι] [Finite κ] {S₀ : Finset (Finit
           pow_nonneg (apply_nonneg _ _) _) (Real.iSup_nonneg fun _ ↦ apply_nonneg _ _)).trans_eq
       (mul_one _)
 
-/-- **The key inequality of the penultimate-minimum theorem** (Bombieri–Gubler, Theorem 7.5.13,
-Steps IV–VI). Let the forms `L v` be independent at every infinite place and every place of `S₀`,
-and let `1 ≤ β`. There is a constant `Γ` such that for every multihomogeneous `R` of multidegree
-`d' ≤ d` with `0 < d h`, whose coefficients in the coordinates `L v` at every infinite place and
-every place of `S₀` have weighted degrees `∑ h, J (h, i) / d h` within `Δ` of `μ`, and for all
-points `x h` of the finite parts of the approximation domains of levels `Q h > 0` that satisfy the
-infinite-place conditions up to the factor `β`, with `D ≤ d h log (Q h) ≤ D + e h` and `0 ≤ D`:
-if `R(x) ≠ 0`, then
-`0 ≤ log H(R) + Γ ∑ h, d h + D (μ · weight + Δ · absolute weight) + absolute weight · ∑ h, e h`.
-The constant depends only on the forms, `S₀` and `β`. -/
+/-- *The key inequality of the penultimate-minimum theorem* (Bombieri–Gubler, Theorem 7.5.13, Steps
+IV–VI). Let the forms $`L(v)` be independent at every infinite place and every place of {lean}`S₀`,
+and let $`1 \le \beta`. There is a constant $`\Gamma` such that for every multihomogeneous $`R` of
+multidegree $`d' \le d` with $`0 < d(h)`, whose coefficients in the coordinates $`L(v)` at every
+infinite place and every place of {lean}`S₀` have weighted degrees $`\sum_h J(h, i) / d(h)` within
+$`\Delta` of $`\mu`, and for all points $`x(h)` of the finite parts of the approximation domains of
+levels $`Q(h) > 0` that satisfy the infinite-place conditions up to the factor {lean}`β`, with
+$`D \le d(h) \log(Q(h)) \le D + e(h)` and $`0 \le D`: if $`R(x) \ne 0`, then
+$`0 \le \log H(R) + \Gamma \sum_h d(h) + D(\mu \cdot \text{weight} + \Delta \cdot \text{absolute weight}) + \text{absolute weight} \cdot \sum_h e(h)`.
+The constant depends only on the forms, {lean}`S₀` and {lean}`β`. -/
 theorem exists_forall_zero_le_logHeight_add [DecidableEq ι] [DecidableEq κ]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

@@ -25,29 +25,34 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Conjugate
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Riesz.Mellin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First Riesz remainders for primitive Dirichlet characters
 
-Subtract the main term from the first Riesz sum of the twisted von Mangoldt coefficients.
-The resulting remainder is continuous, intertwines inversion and complex conjugation, and has
-an absolutely convergent upper Mellin transform on `1 < s.re`. The transform equals the
-meromorphic Riesz expression, so estimates for the prime sum can be related to poles of that
+Subtract the main term from the first Riesz sum of the twisted von Mangoldt coefficients. The
+resulting remainder is continuous, intertwines inversion and complex conjugation, and has an
+absolutely convergent upper Mellin transform on $`1 < \operatorname{Re}(s)`. The transform equals
+the meromorphic Riesz expression, so estimates for the prime sum can be related to poles of that
 expression.
 
-For the bundle of an arbitrary Dirichlet character, `rieszRemainder_of` writes the remainder with
-the entire L-function of the primitive character, the principal case included.
+For the bundle of an arbitrary Dirichlet character,
+{forward (full := TauCeti.PrimitiveDirichletCharacter.rieszRemainder_of)}`rieszRemainder_of` writes
+the remainder with the entire L-function of the primitive character, the principal case included.
 
-Under `PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter`, the ideal von Mangoldt
-coefficients grouped by norm become `χ(n) Λ(n)`. The main-term corrections also agree, so the
-rational ray class and Dirichlet remainders coincide. Their meromorphic Mellin expressions
-agree as well: normalization from punctured germs does not depend on which value the input
-L-function takes at its pole.
+Under
+{name (full := TauCeti.PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter)}`PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter`,
+the ideal von Mangoldt coefficients grouped by norm become $`\chi(n) \Lambda(n)`. The main-term
+corrections also agree, so the rational ray class and Dirichlet remainders coincide. Their
+meromorphic Mellin expressions agree as well: normalization from punctured germs does not depend on
+which value the input L-function takes at its pole.
 
-The normalization, conjugation and transform identities are those of Levent Alpöge's
-`Deduction.Gchi`, `Deduction.Gchi_conj`, `Deduction.mellin_Gchi_modOne` and
-`Deduction.mellin_Gchi_of_ne_one` in the formalization of the Riemann hypothesis for Dirichlet
-L-functions.
+The normalization, conjugation and transform identities are those of Levent Alpöge's definition of
+$`G_\chi`, conjugation lemma for $`G_\chi`, Mellin transform lemma for modulus one and Mellin
+transform lemma for nontrivial characters in the formalization of the Riemann hypothesis for
+Dirichlet L-functions.
 -/
 
 public section
@@ -104,9 +109,10 @@ ray class character agree as meromorphic normal forms. -/
   rieszRemainderMellin_congr ψ.heckeLFunctionC_toPrimitiveRayClassCharacter_eventuallyEq
 
 
-/-- The first Riesz sum of `χ(n) Λ(n)` after subtracting its main term. For the character of
-conductor one the main term includes `y log y`, and its linear coefficient uses Euler's
-constant. -/
+/-- The first Riesz sum of $`\chi(n) \Lambda(n)` after subtracting its main term. For the character
+of conductor one the main term includes $`y \log y`, and its linear coefficient uses Euler's
+constant.
+-/
 noncomputable def rieszRemainder (χ : PrimitiveDirichletCharacter) (y : ℝ) : ℂ := by
   classical
   exact rieszSum (fun n ↦ χ.character n * (Λ n : ℂ)) y +
@@ -120,7 +126,7 @@ theorem LFunction_character_one :
   rw [character_one]
   exact DirichletCharacter.LFunction_modOne_eq
 
-/-- At conductor one the first Riesz remainder subtracts `y log y - (1 + γ) y` from the
+/-- At conductor one the first Riesz remainder subtracts $`y \log y - (1 + \gamma) y` from the
 untwisted sum. -/
 @[simp] theorem rieszRemainder_one (y : ℝ) :
     (1 : PrimitiveDirichletCharacter).rieszRemainder y =
@@ -130,7 +136,7 @@ untwisted sum. -/
   simp only [character_one_apply, one_mul]
 
 /-- A nontrivial primitive character has only a linear main term, given by the logarithmic
-derivative at `1`. -/
+derivative at $`1`. -/
 theorem rieszRemainder_of_ne_one {χ : PrimitiveDirichletCharacter} (hχ : χ ≠ 1) (y : ℝ) :
     χ.rieszRemainder y =
       rieszSum (fun n ↦ χ.character n * (Λ n : ℂ)) y +
@@ -138,9 +144,10 @@ theorem rieszRemainder_of_ne_one {χ : PrimitiveDirichletCharacter} (hχ : χ �
   simp [rieszRemainder, hχ]
 
 open Classical in
-/-- The first Riesz remainder of the bundle `of χ` of a Dirichlet character `χ`, written with the
-entire L-function `E` of its primitive character `χ°`: `rieszSum (χ° Λ) y + y (E′/E)(1)`, minus
-`y log y - y` exactly when `χ` is principal. In that case `(E′/E)(1)` is Euler's constant. -/
+/-- The first Riesz remainder of the bundle {lean}`of χ` of a Dirichlet character {lean}`χ`, written
+with the entire L-function $`E` of its primitive character $`\chi^\circ`:
+$`\operatorname{rieszSum}(\chi^\circ \Lambda, y) + y (E'/E)(1)`, minus $`y \log y - y` exactly when
+{lean}`χ` is principal. In that case $`(E'/E)(1)` is Euler's constant. -/
 theorem rieszRemainder_of {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (y : ℝ) :
     (of χ).rieszRemainder y =
       rieszSum (fun n ↦ χ.primitiveCharacter n * (Λ n : ℂ)) y +
@@ -172,7 +179,7 @@ theorem rieszRemainder_of {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (
     simp only [character_of_apply_natCast]
 
 open Complex in
-/-- The real part of the first Riesz remainder has a quadratic upper bound on `y ≥ 1`. -/
+/-- The real part of the first Riesz remainder has a quadratic upper bound on $`y \ge 1`. -/
 theorem exists_re_rieszRemainder_le_rpow_two (χ : PrimitiveDirichletCharacter) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ y ≥ 1, (χ.rieszRemainder y).re ≤ D * y ^ (2 : ℝ) := by
   let a (n : ℕ) := χ.character n * (Λ n : ℂ)
@@ -229,7 +236,7 @@ Dirichlet character is its Dirichlet remainder, including at conductor one. -/
     rw [PrimitiveRayClassCharacter.rieszRemainder_of_ne_one _ hη, hcoeff, hL,
       rieszRemainder_of_ne_one hψ]
 
-/-- The first Riesz remainder is continuous, including at the lower Mellin endpoint `1`. -/
+/-- The first Riesz remainder is continuous, including at the lower Mellin endpoint $`1`. -/
 theorem continuous_rieszRemainder (χ : PrimitiveDirichletCharacter) :
     Continuous χ.rieszRemainder := by
   by_cases hχ : χ = 1
@@ -274,7 +281,7 @@ theorem ofReal_re_rieszRemainder_one (y : ℝ) :
   refine Complex.conj_eq_iff_re.mp ?_
   simpa only [inv_one] using (rieszRemainder_inv 1 y).symm
 
-/-- For `1 < s.re`, the remainder in logarithmic coordinates has one-sided Laplace transform
+/-- For {lean}`1 < s.re`, the remainder in logarithmic coordinates has one-sided Laplace transform
 given by the meromorphic Riesz expression. -/
 theorem hasLaplace_rieszRemainder_comp_exp (χ : PrimitiveDirichletCharacter) {s : ℂ}
     (hs : 1 < s.re) :
@@ -320,7 +327,7 @@ theorem hasLaplace_rieszRemainder_comp_exp (χ : PrimitiveDirichletCharacter) {s
       ring
 
 /-- The upper Mellin integrand of the first Riesz remainder is absolutely integrable on
-`Re s > 1`. -/
+$`\operatorname{Re} s > 1`. -/
 theorem integrableOn_rieszRemainder_mul_cpow (χ : PrimitiveDirichletCharacter) {s : ℂ}
     (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ χ.rieszRemainder y * (y : ℂ) ^ (-s - 1)) (Ioi 1) := by
@@ -329,7 +336,7 @@ theorem integrableOn_rieszRemainder_mul_cpow (χ : PrimitiveDirichletCharacter) 
       (hasLaplace_rieszRemainder_comp_exp χ hs)).1
 
 /-- The upper Mellin integral of the first Riesz remainder equals its meromorphic expression
-for `1 < s.re`. -/
+for {lean}`1 < s.re`. -/
 theorem integral_rieszRemainder_mul_cpow (χ : PrimitiveDirichletCharacter) {s : ℂ}
     (hs : 1 < s.re) :
     ∫ y in Ioi (1 : ℝ), χ.rieszRemainder y * (y : ℂ) ^ (-s - 1) =

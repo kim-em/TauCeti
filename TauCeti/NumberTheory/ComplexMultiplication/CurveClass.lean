@@ -7,33 +7,44 @@ module
 
 public import TauCeti.NumberTheory.ComplexMultiplication.IdealClass.Action
 import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism classes of complex elliptic curves with a prescribed CM order
 
-Fix an order `O` of an imaginary quadratic field and an embedding `σ : K →+* ℂ`.
-`CMCurve O σ` is a complex elliptic Weierstrass curve whose period lattice has multiplier
-order exactly `σ(O)`. Its isomorphism classes are taken with respect to actual changes of
-Weierstrass variables, including the curves with extra automorphisms.
+Fix an order $`O` of an imaginary quadratic field and an embedding a ring homomorphism
+$`\sigma : K \to \mathbb{C}`. $`\operatorname{CMCurve}(O, \sigma)` is a complex elliptic Weierstrass
+curve whose period lattice has multiplier order exactly $`\sigma(O)`. Its isomorphism classes are
+taken with respect to actual changes of Weierstrass variables, including the curves with extra
+automorphisms.
 
-The period lattice identifies these curve classes with the homothety classes of lattices
-with multiplier order `σ(O)` (`CMCurveClass.homothetyClassEquiv`). Composing with
-`NumberFieldOrder.picEquivHomothetyClass` gives `NumberFieldOrder.picEquivCMCurveClass`:
-every curve class comes from exactly one invertible ideal class. Its `j`-invariant is the
-existing Picard invariant, so equality of `j`-invariants detects equality of curve classes.
-The Picard action agrees with multiplication of ideal lattices and is simply transitive.
+The period lattice identifies these curve classes with the homothety classes of lattices with
+multiplier order $`\sigma(O)`
+({forward (full := TauCeti.GlobalNumberFields.CMCurveClass.homothetyClassEquiv)}`CMCurveClass.homothetyClassEquiv`).
+Composing with
+{name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass)}`NumberFieldOrder.picEquivHomothetyClass`
+gives
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivCMCurveClass)}`NumberFieldOrder.picEquivCMCurveClass`:
+every curve class comes from exactly one invertible ideal class. Its
+{forward (full := TauCeti.GlobalNumberFields.CMCurveClass.j)}`j`-invariant is the existing Picard
+invariant, so equality of
+{forward (full := TauCeti.GlobalNumberFields.CMCurveClass.j)}`j`-invariants detects equality of
+curve classes. The Picard action agrees with multiplication of ideal lattices and is simply
+transitive.
 
 The embedding is part of the parameters: the multiplier order is an actual subalgebra of
-`ℂ`, rather than only an abstract ring isomorphic to `O`. The carrier uses the period lattice;
-the algebraic endomorphism comparison for its lattice model is
-`NumberFieldOrder.orderEquivHom` in
-`TauCeti.NumberTheory.ComplexMultiplication.Ideal.Endomorphism`.
+$`\mathbb{C}`, rather than only an abstract ring isomorphic to $`O`. The carrier uses the period
+lattice; the algebraic endomorphism comparison for its lattice model is
+{name (scope := "TauCeti.NumberTheory.ComplexMultiplication.Ideal.Endomorphism")}`TauCeti.GlobalNumberFields.NumberFieldOrder.orderEquivHom`
+in {module -checked}`TauCeti.NumberTheory.ComplexMultiplication.Ideal.Endomorphism`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §II.1, Proposition 1.2.
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §10.C.
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §10.C.
 -/
 
 public noncomputable section
@@ -44,7 +55,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A complex elliptic curve whose period lattice has complex multiplier order `σ(O)`. -/
+/-- A complex elliptic curve whose period lattice has complex multiplier order $`\sigma(O)`. -/
 @[ext]
 structure CMCurve (O : NumberFieldOrder K) (σ : K →+* ℂ) where
   /-- The Weierstrass model. -/
@@ -84,7 +95,7 @@ def homothetyClass (E : CMCurve O σ) :
     rw [PeriodPairHomothetyClass.leftOrder_mk,
       E.curve.exists_periodPair_lattice_eq_periodLattice.choose_spec, E.leftOrder_eq]⟩
 
-/-- The period lattice of a CM curve has the `j`-invariant of that curve. -/
+/-- The period lattice of a CM curve has the {name}`j`-invariant of that curve. -/
 @[simp]
 theorem j_homothetyClass (E : CMCurve O σ) :
     (E.homothetyClass : PeriodPairHomothetyClass).j = E.curve.j := by
@@ -111,7 +122,7 @@ theorem _root_.PeriodPair.homothetyClass_toCMCurve (L : PeriodPair)
 
 end CMCurve
 
-/-- Isomorphism classes of complex elliptic curves with period multiplier order `σ(O)`.
+/-- Isomorphism classes of complex elliptic curves with period multiplier order $`\sigma(O)`.
 The equivalence relation is existence of a change of Weierstrass variables. -/
 def CMCurveClass (O : NumberFieldOrder K) (σ : K →+* ℂ) : Type :=
   Quotient (CMCurve.isomorphismSetoid O σ)
@@ -144,7 +155,7 @@ theorem lift_mk {α : Sort*} (f : CMCurve O σ → α)
     (hf : ∀ E F, (∃ C : VariableChange ℂ, C • E.curve = F.curve) → f E = f F)
     (E : CMCurve O σ) : lift f hf (mk E) = f E := (rfl)
 
-/-- The `j`-invariant of a CM curve class. -/
+/-- The {name}`j`-invariant of a CM curve class. -/
 def j : CMCurveClass O σ → ℂ :=
   lift (fun E ↦ E.curve.j) fun E _ ⟨C, hC⟩ ↦ by simp only [← hC, variableChange_j]
 
@@ -152,7 +163,7 @@ def j : CMCurveClass O σ → ℂ :=
 @[simp]
 theorem j_mk (E : CMCurve O σ) : (mk E).j = E.curve.j := (rfl)
 
-/-- The `j`-invariant distinguishes CM curve classes, including exceptional automorphisms. -/
+/-- The {name}`j`-invariant distinguishes CM curve classes, including exceptional automorphisms. -/
 theorem j_injective : Function.Injective (j (O := O) (σ := σ)) := by
   intro x y h
   obtain ⟨E, rfl⟩ := mk_surjective x
@@ -178,7 +189,7 @@ theorem j_homothetyClass (x : CMCurveClass O σ) :
   obtain ⟨E, rfl⟩ := mk_surjective x
   exact E.j_homothetyClass
 
-/-- Curve classes with multiplier order `σ(O)` are exactly the lattice homothety classes
+/-- Curve classes with multiplier order $`\sigma(O)` are exactly the lattice homothety classes
 with that multiplier order. -/
 def homothetyClassEquiv : CMCurveClass O σ ≃
     {x : PeriodPairHomothetyClass // x.leftOrder = O.toSubalgebra.map σ.toIntAlgHom} :=
@@ -209,8 +220,9 @@ section Action
 
 variable [Algebra.IsQuadraticExtension ℚ K] [IsTotallyComplex K]
 
-/-- The Picard action on curve classes, transported from its action on period lattices.
-The convention is `[𝔞] • [ℂ/Λ] = [ℂ/(σ(𝔞) Λ)]`. -/
+/-- The Picard action on curve classes, transported from its action on period lattices. The
+convention is
+$`[\mathfrak{a}] \cdot [\mathbb{C}/\Lambda] = [\mathbb{C}/(\sigma(\mathfrak{a}) \Lambda)]`. -/
 instance instMulActionPic : MulAction (Pic O) (CMCurveClass O σ) :=
   homothetyClassEquiv.mulAction (Pic O)
 
@@ -246,8 +258,8 @@ namespace NumberFieldOrder
 
 variable {O : NumberFieldOrder K} {σ : K →+* ℂ}
 
-/-- **The CM curve dictionary.** Invertible ideal classes of `O` correspond to complex elliptic
-curves with period multiplier order `σ(O)`, up to changes of Weierstrass variables. -/
+/-- *The CM curve dictionary.* Invertible ideal classes of {lean}`O` correspond to complex elliptic
+curves with period multiplier order $`\sigma(O)`, up to changes of Weierstrass variables. -/
 def picEquivCMCurveClass (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) : Pic O ≃ CMCurveClass O σ :=
   (picEquivHomothetyClass hK hσ).trans CMCurveClass.homothetyClassEquiv.symm
@@ -279,8 +291,8 @@ theorem picEquivCMCurveClass_mkPic (hK : Module.finrank ℚ K = 2)
     IdealClassMonoid.picJInvariant_mkPic]
   exact jInvariant_eq (O := O) hK hσ ⟨I, I.isUnit.mem_nonZeroDivisors⟩ (L := L) hL
 
-/-- There are exactly `#Pic(O)` isomorphism classes of complex elliptic curves with the
-specified multiplier order. -/
+/-- There are exactly $`\#\operatorname{Pic}(O)` isomorphism classes of complex elliptic curves with
+the specified multiplier order. -/
 theorem natCard_cmCurveClass (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) : Nat.card (CMCurveClass O σ) = Nat.card (Pic O) :=
   (Nat.card_congr (picEquivCMCurveClass hK hσ)).symm

@@ -13,19 +13,22 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.LFunctions.Data.LogDeriv
 import TauCeti.NumberTheory.LFunctions.Dirichlet.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives on left-hand Dirichlet contours
 
 For primitive nonprincipal characters, the logarithmic functional equation and the reflection
-formula for digamma give a conductor-uniform bound on `L′/L` to the left of `Re s = -1`, at a
-fixed distance from the trivial zeros. In particular the bound applies on the distant vertical
-edges and on the leftward horizontal extensions used in moving Perron contours.
+formula for digamma give a conductor-uniform bound on $`L'/L` to the left of
+$`\operatorname{Re} s = -1`, at a fixed distance from the trivial zeros. In particular the bound
+applies on the distant vertical edges and on the leftward horizontal extensions used in moving
+Perron contours.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Chapter 8, proof of Theorem 5.1.
-* Mathlib's digamma reflection (`Complex.digamma_one_sub`) and duplication
-  (`Complex.digamma_two_mul`) formulas give the single parity-shifted cotangent term.
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Chapter 8, proof of Theorem 5.1.
+* Mathlib's digamma reflection ({name}`Complex.digamma_one_sub`) and duplication
+  ({name}`Complex.digamma_two_mul`) formulas give the single parity-shifted cotangent term.
 -/
 
 public section
@@ -50,11 +53,11 @@ private theorem digamma_reflected_parity_add {N : ℕ} (χ : DirichletCharacter 
   · simp only [ite_eq_right he, h₂, h₃]
 
 open scoped Classical in
-/-- For a primitive nonprincipal character of conductor `N`, let `a` be `0` for even characters
-and `1` for odd characters. If `Re s ≤ 0` and `(s + a) / 2` is not an integer, then `L(s, χ) ≠ 0`
-and its logarithmic derivative is
-`log π + log 2 - log N - ψ(1 - s) + (π / 2) cot(π (s + a) / 2) - L′/L(1 - s, χ⁻¹)`,
-where `ψ` is digamma. -/
+/-- For a primitive nonprincipal character of conductor {lean}`N`, let $`a` be $`0` for even
+characters and $`1` for odd characters. If $`\operatorname{Re} s \le 0` and $`(s + a) / 2` is not an
+integer, then $`L(s, \chi) \ne 0` and its logarithmic derivative is
+$`\log \pi + \log 2 - \log N - \psi(1 - s) + (\pi / 2) \cot(\pi (s + a) / 2) - L'/L(1 - s, \chi^{-1})`,
+where $`\psi` is digamma. -/
 theorem IsPrimitive.LFunction_ne_zero_and_logDeriv_eq_of_re_nonpos {N : ℕ} [NeZero N]
     {χ : DirichletCharacter ℂ N} (hχ : χ.IsPrimitive) (hne : χ ≠ 1) {s : ℂ}
     (hs : s.re ≤ 0) (hu : ∀ n : ℤ, (s + (if χ.Even then 0 else 1 : ℂ)) / 2 ≠ n) :
@@ -108,10 +111,10 @@ end DirichletCharacter
 namespace TauCeti
 
 open scoped Classical in
-/-- On `Re s ≤ -1`, if `(s + a) / 2` is at least `δ` from every integer (where `a` is the
-parity), a primitive nonprincipal `L(s, χ)` is nonzero and the norm of its logarithmic derivative
-is bounded by `C log(N(‖s‖ + 2))`. The constant may depend on `δ`, but not on the conductor or
-character. -/
+/-- On $`\operatorname{Re} s \le -1`, if $`(s + a) / 2` is at least {lean}`δ` from every integer
+(where $`a` is the parity), a primitive nonprincipal $`L(s, \chi)` is nonzero and the norm of its
+logarithmic derivative is bounded by $`C \log(N(\|s\| + 2))`. The constant may depend on {lean}`δ`,
+but not on the conductor or character. -/
 theorem exists_norm_logDeriv_LFunction_le_of_re_le_neg_one {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N},
       χ.IsPrimitive → χ ≠ 1 → ∀ s : ℂ, s.re ≤ -1 →
@@ -168,10 +171,10 @@ theorem exists_norm_logDeriv_LFunction_le_of_re_le_neg_one {δ : ℝ} (hδ : 0 <
   rw [add_mul, one_mul, add_le_add_iff_left, div_mul_eq_mul_div, le_div_iff₀ hlog2]
   exact mul_le_mul_of_nonneg_left hlog hD
 
-/-- For every primitive nonprincipal Dirichlet character, the norm of `L′/L` is bounded
-by `C log(N(‖s‖ + 2))`, with the same absolute `C` on both types of left Perron edge:
+/-- For every primitive nonprincipal Dirichlet character, the norm of $`L'/L` is bounded
+by $`C \log(N(\|s\| + 2))`, with the same absolute $`C` on both types of left Perron edge:
 vertical edges with half-integer real part and horizontal edges with absolute height at least
-`1/2`, in the region `Re s ≤ -1`. The L-function has no zeros on these edges. -/
+$`1/2`, in the region $`\operatorname{Re} s \le -1`. The L-function has no zeros on these edges. -/
 theorem exists_norm_logDeriv_LFunction_le_on_left_edges :
     ∃ C : ℝ, 0 < C ∧ ∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N},
       χ.IsPrimitive → χ ≠ 1 → ∀ s : ℂ, s.re ≤ -1 →

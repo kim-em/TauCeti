@@ -11,31 +11,37 @@ public import TauCeti.NumberTheory.DirichletCharacter.GaussSum
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.Data.ZMod.Count
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of imprimitive Dirichlet characters
 
-Let `χ` be a Dirichlet character modulo `N` with conductor `f` and primitive character `χ^∗`
-modulo `f`, and write `τ(χ) = ∑_a χ(a) e(a / N)` for the Gauss sum against the standard additive
-character. Then `τ(χ) = μ(N / f) χ^∗(N / f) τ(χ^∗)`. In particular `τ(χ) = 0` unless `N / f` is
-squarefree and prime to `f`, and the principal character has `τ(1_N) = μ(N)`.
+Let $`\chi` be a Dirichlet character modulo $`N` with conductor $`f` and primitive character
+$`\chi^*` modulo $`f`, and write $`\tau(\chi) = \sum_a \chi(a) e(a / N)` for the Gauss sum against
+the standard additive character. Then $`\tau(\chi) = \mu(N / f) \chi^*(N / f) \tau(\chi^*)`. In
+particular $`\tau(\chi) = 0` unless $`N / f` is squarefree and prime to $`f`, and the principal
+character has $`\tau(1_N) = \mu(N)`.
 
-With `r = N / f`, the character `χ` is `χ^∗` times the indicator of `gcd(a, r) = 1`. The Möbius
-sum over the common divisors `d` of `a` and `r` removes the indicator, so
-`τ(χ) = ∑_{d ∣ r} μ(d) χ^∗(d) ∑_{b mod N / d} χ^∗(b) e(b / (N / d))`. Since `χ^∗` is primitive, the
-inner sum vanishes unless `N / d = f`, that is `d = r`, where it is `τ(χ^∗)`
-(`DirichletCharacter.IsPrimitive.sum_inv_mul_stdAddChar`).
+With $`r = N / f`, the character $`\chi` is $`\chi^*` times the indicator of $`\gcd(a, r) = 1`. The
+Möbius sum over the common divisors $`d` of $`a` and $`r` removes the indicator, so
+$`\tau(\chi) = \sum_{d \mid r} \mu(d) \chi^*(d) \sum_{b \bmod N / d} \chi^*(b) e(b / (N / d))`.
+Since $`\chi^*` is primitive, the inner sum vanishes unless $`N / d = f`, that is $`d = r`, where it
+is $`\tau(\chi^*)` ({name}`DirichletCharacter.IsPrimitive.sum_inv_mul_stdAddChar`).
 
 ## Main results
 
-* `DirichletCharacter.gaussSum_eq_moebius_mul`: `τ(χ) = μ(N / f) χ^∗(N / f) τ(χ^∗)`.
-* `DirichletCharacter.gaussSum_one`: `τ(1_N) = μ(N)`.
-* `DirichletCharacter.sum_units_dft_one_mul_stdAddChar_neg_inv`:
-  `∑_{u ∈ (ℤ/N)ˣ} 𝓕1(u) e(-u⁻¹ / N) = μ(N)²`, as both factors are `τ(1_N)`.
+* {forward}`DirichletCharacter.gaussSum_eq_moebius_mul`:
+  $`\tau(\chi) = \mu(N / f) \chi^*(N / f) \tau(\chi^*)`.
+* {forward}`DirichletCharacter.gaussSum_one`: $`\tau(1_N) = \mu(N)`.
+* {forward}`DirichletCharacter.sum_units_dft_one_mul_stdAddChar_neg_inv`:
+  $`\sum_{u \in (\mathbb{Z}/N)^\times} \mathcal{F}1(u) e(-u^{-1} / N) = \mu(N)^2`, as both factors
+  are $`\tau(1_N)`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
   Theorem 9.10.
 -/
 
@@ -48,8 +54,8 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
-/-- The terms of `τ(χ)` at the multiples of a divisor `d` of `N / f` sum to
-`χ^∗(d) ∑_{b mod N / d} χ^∗(b) e(b / (N / d))`. -/
+/-- The terms of $`\tau(\chi)` at the multiples of a divisor {lean}`d` of $`N / f` sum to
+$`\chi^*(d) \sum_{b \bmod N / d} \chi^*(b) e(b / (N / d))`. -/
 private lemma sum_ite_dvd_val_eq {d : ℕ} (hd : d ∣ N / χ.conductor) [NeZero (N / d)] :
     ∑ a : ZMod N, (if d ∣ a.val then
         χ.primitiveCharacter (a.val : ZMod χ.conductor) * ZMod.stdAddChar a else 0) =
@@ -77,8 +83,8 @@ private lemma sum_ite_dvd_val_eq {d : ℕ} (hd : d ∣ N / χ.conductor) [NeZero
     refine sum_congr rfl fun b _ ↦ ?_
     rw [hstd, ZMod.natCast_zmod_val, Nat.cast_mul, map_mul, mul_assoc]
 
-/-- The inner sum `∑_{b mod N / d} χ^∗(b) e(b / (N / d))` is `τ(χ^∗)` for `d = N / f` and `0` for
-the other divisors `d` of `N / f`. -/
+/-- The inner sum $`\sum_{b \bmod N / d} \chi^*(b) e(b / (N / d))` is $`\tau(\chi^*)` for
+$`d = N / f` and $`0` for the other divisors {lean}`d` of $`N / f`. -/
 private lemma sum_primitiveCharacter_mul_stdAddChar {d : ℕ} (hd : d ∣ N / χ.conductor)
     [NeZero (N / d)] :
     ∑ b : ZMod (N / d), χ.primitiveCharacter (b.val : ZMod χ.conductor) * ZMod.stdAddChar b =
@@ -112,8 +118,8 @@ private lemma sum_primitiveCharacter_mul_stdAddChar {d : ℕ} (hd : d ∣ N / χ
     rw [hs] at h
     exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hd0) (by rw [mul_one]; exact h.symm)
 
-/-- **The Gauss sum of an imprimitive character**: if `χ` modulo `N` has conductor `f` and
-primitive character `χ^∗`, then `τ(χ) = μ(N / f) χ^∗(N / f) τ(χ^∗)`. -/
+/-- *The Gauss sum of an imprimitive character*: if {lean}`χ` modulo {lean}`N` has conductor $`f`
+and primitive character $`\chi^*`, then $`\tau(\chi) = \mu(N / f) \chi^*(N / f) \tau(\chi^*)`. -/
 theorem gaussSum_eq_moebius_mul :
     gaussSum χ ZMod.stdAddChar = μ (N / χ.conductor) *
       χ.primitiveCharacter ((N / χ.conductor : ℕ) : ZMod χ.conductor) *
@@ -148,7 +154,7 @@ theorem gaussSum_eq_moebius_mul :
         simp_rw [mul_ite, mul_zero]
         rw [sum_ite_eq', ite_eq_left (Nat.mem_divisors_self _ hr), mul_assoc]
 
-/-- The Gauss sum of the principal character modulo `N` is `μ(N)`. -/
+/-- The Gauss sum of the principal character modulo {lean}`N` is $`\mu(N)`. -/
 @[simp]
 theorem gaussSum_one : gaussSum (1 : DirichletCharacter ℂ N) ZMod.stdAddChar = μ N := by
   -- A character of level `1` is `1` everywhere, and its Gauss sum is `1`.
@@ -164,8 +170,9 @@ theorem gaussSum_one : gaussSum (1 : DirichletCharacter ℂ N) ZMod.stdAddChar =
   rw [gaussSum_eq_moebius_mul, h1, h2, hc, Nat.div_one, mul_one, mul_one]
 
 
-/-- For the principal character modulo `N`, the sum over the units of its Fourier coefficients
-twisted by `e(-u⁻¹ / N)` is `μ(N)²`: `∑_{u ∈ (ℤ/N)ˣ} 𝓕1(u) e(-u⁻¹ / N) = μ(N)²`. -/
+/-- For the principal character modulo {lean}`N`, the sum over the units of its Fourier coefficients
+twisted by $`e(-u^{-1} / N)` is $`\mu(N)^2`:
+$`\sum_{u \in (\mathbb{Z}/N)^\times} \mathcal{F}1(u) e(-u^{-1} / N) = \mu(N)^2`. -/
 theorem sum_units_dft_one_mul_stdAddChar_neg_inv :
     ∑ u : (ZMod N)ˣ,
         ZMod.dft ⇑(1 : DirichletCharacter ℂ N) u * ZMod.stdAddChar (-(u : ZMod N)⁻¹) =

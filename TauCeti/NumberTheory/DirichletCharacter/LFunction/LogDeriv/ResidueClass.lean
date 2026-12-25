@@ -14,18 +14,21 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 
+set_option doc.verso true
+
 /-!
 # Dirichlet series of twisted von Mangoldt weights in a residue class
 
 Character orthogonality computes the Dirichlet series of the von Mangoldt weight in an
 invertible residue class, multiplied by a Dirichlet character at a possibly different level.
 Subtracting this series from the untwisted one gives the signed combination of logarithmic
-derivatives for the weight with factor `1 - ξ(n)`. If the conductor of the twisting character
-does not divide the progression modulus, the pole-subtracted expression is analytic at `1`.
+derivatives for the weight with factor $`1 - \xi(n)`. If the conductor of the twisting character
+does not divide the progression modulus, the pole-subtracted expression is analytic at $`1`.
 
-The quadratic application is the character expansion
-`New.LSeries_lambdaKResidueClass_eq_add_logDerivMean` in
-`grh/src/New/Reduction/Zeros/PrimeError.lean` in lsernau/grh-lean (`72fead1`).
+The quadratic application is the character expansion (the source's lemma expressing the L-series of
+the residue-class von Mangoldt weight via the log-derivative mean) in
+[grh/src/New/Reduction/Zeros/PrimeError.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Zeros/PrimeError.lean)
+in lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -58,9 +61,9 @@ theorem LSeriesHasSum_residueClass_mul_char {q d : ℕ} [NeZero q] [NeZero d]
   congr 1
   exact Finset.sum_congr rfl fun ψ _ ↦ by ring
 
-/-- The weight with factor `1 - ξ(n)` has Dirichlet series equal to the untwisted expression
-minus the twisted one. The term `s / (φ(q) * (s - 1))` isolates the untwisted pole at `1`
-with the normalization used in the Mellin transform of the first smoothed sum. -/
+/-- The weight with factor $`1 - \xi(n)` has Dirichlet series equal to the untwisted expression
+minus the twisted one. The term $`s / (\varphi(q) \cdot (s - 1))` isolates the untwisted pole at
+$`1` with the normalization used in the Mellin transform of the first smoothed sum. -/
 theorem LSeriesHasSum_residueClass_mul_one_sub {q d : ℕ} [NeZero q] [NeZero d]
     {a : ZMod q} (ha : IsUnit a) (ξ : DirichletCharacter ℂ d) {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n : ℕ ↦ (residueClass a n : ℂ) * (1 - ξ n)) s
@@ -81,7 +84,7 @@ theorem LSeriesHasSum_residueClass_mul_one_sub {q d : ℕ} [NeZero q] [NeZero d]
   ring
 
 /-- The auxiliary expression used to subtract the pole of the von Mangoldt series in an
-invertible residue class is analytic at `1`. -/
+invertible residue class is analytic at $`1`. -/
 theorem analyticAt_LFunctionResidueClassAux_one {q : ℕ} [NeZero q] (a : ZMod q) :
     AnalyticAt ℂ (LFunctionResidueClassAux a) 1 := by
   classical
@@ -99,9 +102,9 @@ theorem analyticAt_LFunctionResidueClassAux_one {q : ℕ} [NeZero q] (a : ZMod q
   ext s
   simp only [LFunctionResidueClassAux, logDeriv_apply, neg_div, mul_div_assoc]
 
-/-- The pole-subtracted expression for the weight with factor `1 - ξ(n)` is analytic at `1`
-when the conductor of `ξ` does not divide `q`: no product character in the twisted sum can
-be principal. -/
+/-- The pole-subtracted expression for the weight with factor $`1 - \xi(n)` is analytic at $`1` when
+the conductor of {lean}`ξ` does not divide {lean}`q`: no product character in the twisted sum can be
+principal. -/
 theorem analyticAt_residueClass_mul_one_sub_logDeriv_one {q d : ℕ} [NeZero q] [NeZero d]
     (a : ZMod q) (ξ : DirichletCharacter ℂ d) (hξ : ¬ ξ.conductor ∣ q) :
     AnalyticAt ℂ (fun s ↦ LFunctionResidueClassAux a s +

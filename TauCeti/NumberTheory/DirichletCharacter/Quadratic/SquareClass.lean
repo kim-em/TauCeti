@@ -11,54 +11,67 @@ public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.Padics.PadicVal.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive quadratic character of a rational square class
 
-A nonzero rational number `u` determines the quadratic field `ℚ(√u)`, which depends only on the
-square class of `u` in `ℚˣ / (ℚˣ) ^ 2`. Its discriminant is `Rat.squareClassDiscr u`: writing
-`d = Rat.squarefreePart u`, it is `d` when `d ≡ 1 (mod 4)` and `4 * d` otherwise. This is a
-fundamental discriminant, and its Kronecker character `Rat.squareClassCharacter u` is a primitive
-quadratic Dirichlet character of conductor `|Rat.squareClassDiscr u|`. At an odd prime `p` at which
-`u` is a `p`-adic unit it takes the value `(u / p) = legendreSym p (num u * den u)`, and it is the
-only primitive Dirichlet character agreeing with these Legendre symbols at almost all primes.
+A nonzero rational number $`u` determines the quadratic field $`\mathbb{Q}(\sqrt{u})`, which depends
+only on the square class of $`u` in $`\mathbb{Q}^x / (\mathbb{Q}^x)^2`. Its discriminant is
+{forward_lean}`Rat.squareClassDiscr u`: writing {forward_lean}`d = Rat.squarefreePart u`, it is $`d`
+when $`d \equiv 1 (\operatorname{mod}(4))` and $`4 \cdot d` otherwise. This is a fundamental
+discriminant, and its Kronecker character {forward_lean}`Rat.squareClassCharacter u` is a primitive
+quadratic Dirichlet character of conductor {forward_lean}`|Rat.squareClassDiscr u|`. At an odd prime
+$`p` at which $`u` is a $`p`-adic unit it takes the value
+$`(u / p) = \operatorname{legendreSym}(p, \operatorname{num}(u) \cdot \operatorname{den}(u))`, and
+it is the only primitive Dirichlet character agreeing with these Legendre symbols at almost all
+primes.
 
-The conductor is read off the `p`-adic valuations of `u`: an odd prime divides it exactly when the
-valuation of `u` at that prime is odd, and its `2`-adic valuation is `0`, `2` or `3` according as
-`d` is `1` modulo `4`, `3` modulo `4` or even. In particular its odd part is `1` exactly when `u`
-lies in one of the square classes of `1`, `-1`, `2` and `-2`. The squarefreeness of the odd part
-is the general `DirichletCharacter.IsPrimitive.squarefree_ordCompl_two`.
+The conductor is read off the $`p`-adic valuations of $`u`: an odd prime divides it exactly when the
+valuation of $`u` at that prime is odd, and its $`2`-adic valuation is $`0`, $`2` or $`3` according
+as $`d` is $`1` modulo $`4`, $`3` modulo $`4` or even. In particular its odd part is $`1` exactly
+when $`u` lies in one of the square classes of $`1`, $`-1`, $`2` and $`-2`. The squarefreeness of
+the odd part is the general
+{name (scope := "TauCeti.NumberTheory.DirichletCharacter.Quadratic.OddPart")}`DirichletCharacter.IsPrimitive.squarefree_ordCompl_two`.
 
-These characters are the characters `ψ(ω λ)` attached to the Legendre parameter `λ` of an elliptic
-curve with full rational two-torsion, for `ω ∈ {1, -1, 2, -2}`, whose odd conductor primes are
-primes of bad reduction (Bennett and Siksek, §6, Lemma 6.2 (ii)).
+These characters are the characters $`\psi(\omega \lambda)` attached to the Legendre parameter
+$`\lambda` of an elliptic curve with full rational two-torsion, for $`\omega \in \{1, -1, 2, -2\}`,
+whose odd conductor primes are primes of bad reduction (Bennett and Siksek, §6, Lemma 6.2 (ii)).
 
 ## Main definitions and results
 
-* `Rat.squareClassDiscr`: the fundamental discriminant of the square class of `u`.
-* `Rat.isFundamentalDiscr_squareClassDiscr`: it is a fundamental discriminant for `u ≠ 0`.
-* `Rat.squareClassDiscr_eq_squareClassDiscr_iff`: it is a complete invariant of square classes.
-* `Int.exists_eq_sq_mul_squareClassDiscr`: every integer `n ≡ 0, 1 (mod 4)` is `f²` times the
-  discriminant of its square class, for a nonzero integer `f`.
-* `Rat.prime_dvd_squareClassDiscr_iff`: an odd prime `p` divides it iff `padicValRat p u` is odd.
-* `Rat.factorization_natAbs_squareClassDiscr_two`: the `2`-adic valuation of the conductor.
-* `Rat.ordCompl_two_natAbs_squareClassDiscr_eq_one_iff`: the odd part of the conductor is `1`
-  exactly on the square classes of `1`, `-1`, `2` and `-2`.
-* `Rat.squareClassCharacter`: the Kronecker character of `Rat.squareClassDiscr u`.
-* `Rat.isPrimitive_squareClassCharacter`: it is primitive for `u ≠ 0`.
-* `Rat.squareClassCharacter_natCast_eq_legendreSym_num_mul_den`: its value `(u / p)` at an odd
-  prime `p` at which `u` is a `p`-adic unit.
-* `Rat.squareClassCharacter_mul_intCast`: multiplicativity in `u` at odd arguments prime to the
-  numerators and denominators.
-* `DirichletCharacter.IsPrimitive.level_eq_natAbs_squareClassDiscr`,
-  `DirichletCharacter.IsPrimitive.apply_eq_squareClassCharacter`: uniqueness among primitive
-  characters with the same values at almost all primes.
+* {forward}`Rat.squareClassDiscr`: the fundamental discriminant of the square class of $`u`.
+* {forward}`Rat.isFundamentalDiscr_squareClassDiscr`: it is a fundamental discriminant for
+  $`u \ne 0`.
+* {forward}`Rat.squareClassDiscr_eq_squareClassDiscr_iff`: it is a complete invariant of square
+  classes.
+* {forward}`Int.exists_eq_sq_mul_squareClassDiscr`: every integer
+  $`n \equiv 0, 1 (\operatorname{mod}(4))` is $`f^2` times the discriminant of its square class, for
+  a nonzero integer $`f`.
+* {forward}`Rat.prime_dvd_squareClassDiscr_iff`: an odd prime $`p` divides it iff
+  {forward_lean}`padicValRat p u` is odd.
+* {forward}`Rat.factorization_natAbs_squareClassDiscr_two`: the $`2`-adic valuation of the
+  conductor.
+* {forward}`Rat.ordCompl_two_natAbs_squareClassDiscr_eq_one_iff`: the odd part of the conductor is
+  $`1` exactly on the square classes of $`1`, $`-1`, $`2` and $`-2`.
+* {forward}`Rat.squareClassCharacter`: the Kronecker character of
+  {forward_lean}`Rat.squareClassDiscr u`.
+* {forward}`Rat.isPrimitive_squareClassCharacter`: it is primitive for $`u \ne 0`.
+* {forward}`Rat.squareClassCharacter_natCast_eq_legendreSym_num_mul_den`: its value $`(u / p)` at an
+  odd prime $`p` at which $`u` is a $`p`-adic unit.
+* {forward}`Rat.squareClassCharacter_mul_intCast`: multiplicativity in $`u` at odd arguments prime
+  to the numerators and denominators.
+* {forward}`DirichletCharacter.IsPrimitive.level_eq_natAbs_squareClassDiscr`,
+  {forward}`DirichletCharacter.IsPrimitive.apply_eq_squareClassCharacter`: uniqueness among
+  primitive characters with the same values at almost all primes.
 
 ## References
 
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Ann. of Math. 191 (2020), §6, Lemma 6.2 (ii) and the proof of Proposition 6.1.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 6.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 6.
 -/
 
 public section
@@ -69,10 +82,11 @@ namespace Rat
 
 /-! ### The discriminant of a square class -/
 
-/-- **The discriminant of the square class of a rational number.** For `d = Rat.squarefreePart u`
-it is `d` when `d ≡ 1 (mod 4)` and `4 * d` otherwise: the discriminant of the quadratic field
-`ℚ(√u)`, or `1` when `u` is a nonzero square. It is a fundamental discriminant for `u ≠ 0`
-(`Rat.isFundamentalDiscr_squareClassDiscr`) and `0` at `u = 0`. -/
+/-- *The discriminant of the square class of a rational number.* For
+{forward_lean}`d = Rat.squarefreePart u` it is $`d` when $`d \equiv 1 (\operatorname{mod}(4))` and
+$`4 \cdot d` otherwise: the discriminant of the quadratic field $`\mathbb{Q}(\sqrt{u})`, or $`1`
+when {lean}`u` is a nonzero square. It is a fundamental discriminant for $`u \ne 0`
+({forward}`Rat.isFundamentalDiscr_squareClassDiscr`) and $`0` at $`u = 0`. -/
 noncomputable def squareClassDiscr (u : ℚ) : ℤ :=
   fundamentalDiscriminant u.squarefreePart
 
@@ -98,7 +112,8 @@ theorem squareClassDiscr_eq_zero_iff {u : ℚ} : u.squareClassDiscr = 0 ↔ u = 
 theorem squareClassDiscr_ne_zero {u : ℚ} (hu : u ≠ 0) : u.squareClassDiscr ≠ 0 :=
   squareClassDiscr_eq_zero_iff.not.mpr hu
 
-/-- The level `|Rat.squareClassDiscr u|` of the character of a nonzero square class is nonzero. -/
+/-- The level {lean}`|Rat.squareClassDiscr u|` of the character of a nonzero square class is
+nonzero. -/
 theorem natAbs_squareClassDiscr_ne_zero {u : ℚ} (hu : u ≠ 0) : u.squareClassDiscr.natAbs ≠ 0 :=
   Int.natAbs_ne_zero.mpr (squareClassDiscr_ne_zero hu)
 
@@ -112,7 +127,7 @@ theorem squareClassDiscr_mul_sq (u : ℚ) {t : ℚ} (ht : t ≠ 0) :
 theorem squareClassDiscr_inv (u : ℚ) : u⁻¹.squareClassDiscr = u.squareClassDiscr := by
   rw [squareClassDiscr_def, squareClassDiscr_def, squarefreePart_inv]
 
-/-- **The discriminant is a complete invariant of square classes**: two rationals have the same
+/-- *The discriminant is a complete invariant of square classes*: two rationals have the same
 discriminant exactly when they differ by the square of a nonzero rational. -/
 theorem squareClassDiscr_eq_squareClassDiscr_iff {u v : ℚ} :
     u.squareClassDiscr = v.squareClassDiscr ↔ ∃ t : ℚ, t ≠ 0 ∧ u = v * t ^ 2 := by
@@ -133,13 +148,13 @@ theorem squareClassDiscr_eq_squareClassDiscr_iff {u v : ℚ} :
 theorem squareClassDiscr_one : squareClassDiscr 1 = 1 := by
   simp [squareClassDiscr_def]
 
-/-- The discriminant is `1` exactly on the square class of `1`. -/
+/-- The discriminant is $`1` exactly on the square class of $`1`. -/
 theorem squareClassDiscr_eq_one_iff {u : ℚ} :
     u.squareClassDiscr = 1 ↔ ∃ t : ℚ, t ≠ 0 ∧ u = t ^ 2 := by
   simpa using squareClassDiscr_eq_squareClassDiscr_iff (u := u) (v := 1)
 
-/-- The discriminant of the square class of a squarefree integer `d` is
-`TauCeti.Multiquadratic.fundamentalDiscriminant d`. -/
+/-- The discriminant of the square class of a squarefree integer {lean}`d` is
+{lean}`TauCeti.Multiquadratic.fundamentalDiscriminant d`. -/
 theorem squareClassDiscr_intCast_of_squarefree {d : ℤ} (hd : Squarefree d) :
     (d : ℚ).squareClassDiscr = fundamentalDiscriminant d := by
   rw [squareClassDiscr_def, squarefreePart_intCast_of_squarefree hd]
@@ -149,10 +164,11 @@ theorem squareClassDiscr_intCast_of_isFundamentalDiscr {D : ℤ} (hD : Int.IsFun
     (D : ℚ).squareClassDiscr = D :=
   hD.fundamentalDiscriminant_squarefreePart
 
-/-- **Every discriminant is a square times the discriminant of its square class.** An integer
-`n ≡ 0, 1 (mod 4)` is `f² * Rat.squareClassDiscr n` for a nonzero integer `f`. When `n` is not a
-square this is the factorization `n = f² D` of the discriminant of a quadratic order into its
-squared conductor and the discriminant `D` of its field. -/
+/-- *Every discriminant is a square times the discriminant of its square class.* An integer
+$`n \equiv 0, 1 (\operatorname{mod}(4))` is $`f^2` times {lean}`Rat.squareClassDiscr n` for a
+nonzero integer $`f`. When {lean}`n` is not a square this is the factorization $`n = f^2 D` of the
+discriminant of a quadratic order into its squared conductor and the discriminant $`D` of its field.
+-/
 theorem _root_.Int.exists_eq_sq_mul_squareClassDiscr {n : ℤ} (hn : n % 4 = 0 ∨ n % 4 = 1) :
     ∃ f : ℤ, f ≠ 0 ∧ n = f ^ 2 * (n : ℚ).squareClassDiscr := by
   rcases eq_or_ne n 0 with rfl | hn0
@@ -178,17 +194,18 @@ theorem squareClassDiscr_neg_iff {u : ℚ} : u.squareClassDiscr < 0 ↔ u < 0 :=
 
 /-! ### The conductor of a square class -/
 
-/-- **The odd primes dividing the discriminant.** For `u ≠ 0` and an odd prime `p`, the prime `p`
-divides `Rat.squareClassDiscr u` exactly when the `p`-adic valuation of `u` is odd. -/
+/-- *The odd primes dividing the discriminant.* For $`u \ne 0` and an odd prime {lean}`p`, the prime
+{lean}`p` divides {lean}`Rat.squareClassDiscr u` exactly when the {lean}`p`-adic valuation of
+{lean}`u` is odd. -/
 theorem prime_dvd_squareClassDiscr_iff {u : ℚ} (hu : u ≠ 0) {p : ℕ} [hp : Fact p.Prime]
     (hp2 : p ≠ 2) : (p : ℤ) ∣ u.squareClassDiscr ↔ Odd (padicValRat p u) := by
   have hcop : IsCoprime (p : ℤ) 2 := by
     simpa using Nat.isCoprime_iff_coprime.mpr ((Nat.coprime_primes hp.out Nat.prime_two).mpr hp2)
   rw [squareClassDiscr_def, dvd_fundamentalDiscriminant_iff hcop, prime_dvd_squarefreePart_iff hu]
 
-/-- **The `2`-adic valuation of the conductor.** For `u ≠ 0` with squarefree part `d`, the power of
-`2` in `|Rat.squareClassDiscr u|` is `0` when `d ≡ 1 (mod 4)`, `2` when `d ≡ 3 (mod 4)` and `3`
-when `d` is even. -/
+/-- *The $`2`-adic valuation of the conductor.* For $`u \ne 0` with squarefree part $`d`, the power
+of $`2` in {lean}`|Rat.squareClassDiscr u|` is $`0` when $`d \equiv 1 (\operatorname{mod}(4))`, $`2`
+when $`d \equiv 3 (\operatorname{mod}(4))` and $`3` when $`d` is even. -/
 theorem factorization_natAbs_squareClassDiscr_two {u : ℚ} (hu : u ≠ 0) :
     u.squareClassDiscr.natAbs.factorization 2 =
       if u.squarefreePart % 4 = 1 then 0 else if u.squarefreePart % 2 = 1 then 2 else 3 := by
@@ -210,9 +227,9 @@ theorem factorization_natAbs_squareClassDiscr_two {u : ℚ} (hu : u ≠ 0) :
     rw [← Int.ofNat_dvd_left]
     omega
 
-/-- **The odd primes dividing the odd part of the conductor.** For `u ≠ 0`, a prime `p` divides
-the odd part of `|Rat.squareClassDiscr u|` exactly when `p` is odd and the `p`-adic valuation of
-`u` is odd. -/
+/-- *The odd primes dividing the odd part of the conductor.* For $`u \ne 0`, a prime {lean}`p`
+divides the odd part of {lean}`|Rat.squareClassDiscr u|` exactly when {lean}`p` is odd and the
+{lean}`p`-adic valuation of {lean}`u` is odd. -/
 theorem prime_dvd_ordCompl_two_natAbs_squareClassDiscr_iff {u : ℚ} (hu : u ≠ 0) {p : ℕ}
     (hp : p.Prime) :
     p ∣ ordCompl[2] u.squareClassDiscr.natAbs ↔ p ≠ 2 ∧ Odd (padicValRat p u) := by
@@ -228,8 +245,9 @@ theorem prime_dvd_ordCompl_two_natAbs_squareClassDiscr_iff {u : ℚ} (hu : u ≠
       (Int.ofNat_dvd_left.mp ((prime_dvd_squareClassDiscr_iff hu hp2).mpr hodd))
       fun h ↦ hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h).symm
 
-/-- **Square classes with trivial odd conductor.** The odd part of `|Rat.squareClassDiscr u|` is
-`1` exactly when `u = ω * t ^ 2` for some `ω ∈ {1, -1, 2, -2}` and some nonzero rational `t`. -/
+/-- *Square classes with trivial odd conductor.* The odd part of {lean}`|Rat.squareClassDiscr u|` is
+$`1` exactly when $`u = \omega \cdot t^2` for some $`\omega \in \{1, -1, 2, -2\}` and some nonzero
+rational $`t`. -/
 theorem ordCompl_two_natAbs_squareClassDiscr_eq_one_iff {u : ℚ} :
     ordCompl[2] u.squareClassDiscr.natAbs = 1 ↔
       ∃ ω ∈ ({1, -1, 2, -2} : Finset ℤ), ∃ t : ℚ, t ≠ 0 ∧ u = ω * t ^ 2 := by
@@ -262,11 +280,12 @@ theorem ordCompl_two_natAbs_squareClassDiscr_eq_one_iff {u : ℚ} :
 
 /-! ### The character of a square class -/
 
-/-- **The primitive quadratic character of a rational square class**: the Kronecker character
-`(D / ·)` of `D = Rat.squareClassDiscr u`, at level `|D|`. For `u ≠ 0` it is primitive
-(`Rat.isPrimitive_squareClassCharacter`), and at an odd prime `p` at which `u` is a `p`-adic unit
-it is the Legendre symbol `(u / p) = legendreSym p (num u * den u)`. At `u = 0` it is the trivial
-character of level `0`, by convention. -/
+/-- *The primitive quadratic character of a rational square class*: the Kronecker character
+$`(D / \cdot)` of {forward_lean}`D = Rat.squareClassDiscr u`, at level $`|D|`. For $`u \ne 0` it is
+primitive ({forward}`Rat.isPrimitive_squareClassCharacter`), and at an odd prime $`p` at which
+{lean}`u` is a $`p`-adic unit it is the Legendre symbol
+$`(u / p) = \operatorname{legendreSym}(p, \operatorname{num}(u) \cdot \operatorname{den}(u))`. At
+$`u = 0` it is the trivial character of level $`0`, by convention. -/
 noncomputable def squareClassCharacter (u : ℚ) : DirichletCharacter ℤ u.squareClassDiscr.natAbs :=
   if hu : u = 0 then 1 else fundamentalDiscriminantChar _ (isFundamentalDiscr_squareClassDiscr hu)
 
@@ -275,14 +294,14 @@ theorem squareClassCharacter_of_ne_zero {u : ℚ} (hu : u ≠ 0) :
       fundamentalDiscriminantChar _ (isFundamentalDiscr_squareClassDiscr hu) :=
   dite_eq_right hu
 
-/-- The character of the square class of `0` is the trivial character of level `0`, by
+/-- The character of the square class of $`0` is the trivial character of level $`0`, by
 convention. -/
 @[simp]
 theorem squareClassCharacter_zero : squareClassCharacter 0 = 1 :=
   dite_eq_left rfl
 
-/-- The character of a square class at an integer `n` is the Kronecker symbol `(D / n)` of its
-discriminant. -/
+/-- The character of a square class at an integer {lean}`n` is the Kronecker symbol $`(D / n)` of
+its discriminant. -/
 @[simp]
 theorem squareClassCharacter_intCast {u : ℚ} (hu : u ≠ 0) (n : ℤ) :
     u.squareClassCharacter n = kroneckerSym u.squareClassDiscr n := by
@@ -298,7 +317,7 @@ theorem squareClassCharacter_mul_sq_intCast (u : ℚ) {t : ℚ} (ht : t ≠ 0) (
       squareClassCharacter_intCast hu, squareClassDiscr_mul_sq u ht]
 
 /-- The character of a nonzero square class is primitive: its conductor is the level
-`|Rat.squareClassDiscr u|`. -/
+{lean}`|Rat.squareClassDiscr u|`. -/
 theorem isPrimitive_squareClassCharacter {u : ℚ} (hu : u ≠ 0) :
     u.squareClassCharacter.IsPrimitive := by
   rw [squareClassCharacter_of_ne_zero hu]
@@ -316,7 +335,7 @@ theorem isQuadratic_squareClassCharacter (u : ℚ) : u.squareClassCharacter.IsQu
   · rw [squareClassCharacter_of_ne_zero hu]
     exact fundamentalDiscriminantChar_isQuadratic _
 
-/-- **The character of a nonzero square class is trivial exactly on the square class of `1`.** -/
+/-- *The character of a nonzero square class is trivial exactly on the square class of $`1`.* -/
 theorem squareClassCharacter_eq_one_iff {u : ℚ} (hu : u ≠ 0) :
     u.squareClassCharacter = 1 ↔ ∃ t : ℚ, t ≠ 0 ∧ u = t ^ 2 := by
   have : NeZero u.squareClassDiscr.natAbs := ⟨natAbs_squareClassDiscr_ne_zero hu⟩
@@ -325,12 +344,12 @@ theorem squareClassCharacter_eq_one_iff {u : ℚ} (hu : u ≠ 0) :
     ← squareClassDiscr_eq_one_iff]
   omega
 
-/-- The character of the square class of `1` is trivial. -/
+/-- The character of the square class of $`1` is trivial. -/
 @[simp]
 theorem squareClassCharacter_one : squareClassCharacter 1 = 1 :=
   (squareClassCharacter_eq_one_iff one_ne_zero).mpr ⟨1, one_ne_zero, by norm_num⟩
 
-/-- **The value at `-1` is the sign of the square class.** -/
+/-- *The value at $`-1` is the sign of the square class.* -/
 theorem squareClassCharacter_neg_one {u : ℚ} (hu : u ≠ 0) :
     u.squareClassCharacter (-1) = if 0 < u then 1 else -1 := by
   rw [squareClassCharacter_of_ne_zero hu, fundamentalDiscriminantChar_neg_one]
@@ -339,25 +358,25 @@ theorem squareClassCharacter_neg_one {u : ℚ} (hu : u ≠ 0) :
   · exact Int.sign_eq_neg_one_of_neg
       (squareClassDiscr_neg_iff.mpr (lt_of_le_of_ne (not_lt.mp h) hu))
 
-/-- At an odd prime `p` the character of a nonzero square class is the Legendre symbol of its
-squarefree part, including the value `0` when `p` divides the squarefree part. -/
+/-- At an odd prime {lean}`p` the character of a nonzero square class is the Legendre symbol of its
+squarefree part, including the value $`0` when {lean}`p` divides the squarefree part. -/
 theorem squareClassCharacter_natCast_eq_legendreSym {u : ℚ} (hu : u ≠ 0) {p : ℕ}
     [Fact p.Prime] (hp : p ≠ 2) : u.squareClassCharacter p = legendreSym p u.squarefreePart := by
   rw [squareClassCharacter_of_ne_zero hu]
   exact fundamentalDiscriminantChar_fundamentalDiscriminant_natCast
     (squarefree_squarefreePart hu) hp
 
-/-- At an odd integer `n` the character of a nonzero square class is the Kronecker symbol of its
-squarefree part: the discriminant differs from the squarefree part by the square `1` or `4`, which
-is prime to `n`. -/
+/-- At an odd integer {lean}`n` the character of a nonzero square class is the Kronecker symbol of
+its squarefree part: the discriminant differs from the squarefree part by the square $`1` or $`4`,
+which is prime to {lean}`n`. -/
 theorem squareClassCharacter_intCast_eq_kroneckerSym_squarefreePart {u : ℚ} (hu : u ≠ 0) {n : ℤ}
     (hn : Odd n) :
     u.squareClassCharacter n = kroneckerSym u.squarefreePart n := by
   rw [squareClassCharacter_intCast hu, squareClassDiscr_def,
     kroneckerSym_fundamentalDiscriminant _ hn]
 
-/-- At an odd integer `n` prime to `num u * den u`, the character of a nonzero square class is the
-Kronecker symbol `(num u * den u / n)`. -/
+/-- At an odd integer {lean}`n` prime to {lean}`num u * den u`, the character of a nonzero square
+class is the Kronecker symbol {lean}`(num u * den u / n)`. -/
 theorem squareClassCharacter_intCast_eq_kroneckerSym_num_mul_den {u : ℚ} (hu : u ≠ 0) {n : ℤ}
     (hn : Odd n) (hcop : IsCoprime (u.num * u.den) n) :
     u.squareClassCharacter n = kroneckerSym (u.num * u.den) n := by
@@ -365,13 +384,14 @@ theorem squareClassCharacter_intCast_eq_kroneckerSym_num_mul_den {u : ℚ} (hu :
   rw [squareClassCharacter_intCast_eq_kroneckerSym_squarefreePart hu hn, h,
     kroneckerSym_mul_sq_of_isCoprime hb (h ▸ hcop)]
 
-/-- A prime `p` not dividing `num u * den u` is coprime to it. -/
+/-- A prime {lean}`p` not dividing {lean}`num u * den u` is coprime to it. -/
 private theorem isCoprime_num_mul_den_of_not_dvd {u : ℚ} {p : ℕ} (hp : p.Prime)
     (h : ¬ (p : ℤ) ∣ u.num * u.den) : IsCoprime (u.num * u.den) p :=
   ((Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr h).symm
 
-/-- **The character of a square class at a good odd prime.** If `p` is an odd prime at which `u`
-is a `p`-adic unit, the character takes the value `(u / p) = legendreSym p (num u * den u)`. -/
+/-- *The character of a square class at a good odd prime.* If {lean}`p` is an odd prime at which
+{lean}`u` is a {lean}`p`-adic unit, the character takes the value
+{lean}`(u / p) = legendreSym p (num u * den u)`. -/
 theorem squareClassCharacter_natCast_eq_legendreSym_num_mul_den {u : ℚ} (hu : u ≠ 0) {p : ℕ}
     [hp : Fact p.Prime] (hp2 : p ≠ 2) (hv : padicValRat p u = 0) :
     u.squareClassCharacter p = legendreSym p (u.num * u.den) := by
@@ -386,8 +406,8 @@ theorem squareClassCharacter_natCast_eq_legendreSym_num_mul_den {u : ℚ} (hu : 
   rw [Int.cast_natCast] at h
   rw [h, kroneckerSym_eq_legendreSym _ _ hp2]
 
-/-- At all but finitely many primes `p`, the character of a nonzero square class takes the value
-`(num u * den u / p)`. -/
+/-- At all but finitely many primes $`p`, the character of a nonzero square class takes the value
+{forward_lean}`(num u * den u / p)`. -/
 theorem eventually_squareClassCharacter_natCast_eq_jacobiSym {u : ℚ} (hu : u ≠ 0) :
     ∀ᶠ p : ℕ in cofinite, p.Prime → u.squareClassCharacter p = jacobiSym (u.num * u.den) p := by
   have hnd : u.num * u.den ≠ 0 := mul_ne_zero (num_ne_zero.mpr hu) (by exact_mod_cast u.den_ne_zero)
@@ -402,9 +422,9 @@ theorem eventually_squareClassCharacter_natCast_eq_jacobiSym {u : ℚ} (hu : u �
   rw [Int.cast_natCast] at h
   rw [h, kroneckerSym_eq_jacobiSym _ hodd]
 
-/-- **Multiplicativity in the square class.** At an odd integer `n` prime to the numerators and
-denominators of `u` and `v`, the character of `u * v` is the product of the characters of `u` and
-of `v`. -/
+/-- *Multiplicativity in the square class.* At an odd integer {lean}`n` prime to the numerators and
+denominators of {lean}`u` and {lean}`v`, the character of $`u \cdot v` is the product of the
+characters of {lean}`u` and of {lean}`v`. -/
 theorem squareClassCharacter_mul_intCast {u v : ℚ} (hu : u ≠ 0) (hv : v ≠ 0) {n : ℤ}
     (hn : Odd n) (hun : IsCoprime (u.num * u.den) n) (hvn : IsCoprime (v.num * v.den) n) :
     (u * v).squareClassCharacter n = u.squareClassCharacter n * v.squareClassCharacter n := by
@@ -430,8 +450,8 @@ end Rat
 
 namespace DirichletCharacter.IsPrimitive
 
-/-- A character agreeing with `(num u * den u / p)` at almost all primes agrees there with the
-character of the square class of `u`. -/
+/-- A character agreeing with {forward_lean (ns := Rat)}`(num u * den u / p)` at almost all primes
+agrees there with the character of the square class of {lean}`u`. -/
 private theorem eventually_apply_prime_eq_squareClassCharacter {N : ℕ}
     {χ : DirichletCharacter ℤ N} {u : ℚ} (hu : u ≠ 0)
     (h : ∀ᶠ p : ℕ in cofinite, p.Prime → χ p = jacobiSym (u.num * u.den) p) :
@@ -441,9 +461,9 @@ private theorem eventually_apply_prime_eq_squareClassCharacter {N : ℕ}
 
 variable {N : ℕ} [NeZero N] {χ : DirichletCharacter ℤ N} {u : ℚ}
 
-/-- **The level of a primitive character with the values of a square class.** A primitive
-character of nonzero level agreeing with `(num u * den u / p)` at all but finitely many primes `p`
-has level `|Rat.squareClassDiscr u|`. -/
+/-- *The level of a primitive character with the values of a square class.* A primitive character of
+nonzero level agreeing with {forward_lean (ns := Rat)}`(num u * den u / p)` at all but finitely many
+primes $`p` has level {lean}`|Rat.squareClassDiscr u|`. -/
 theorem level_eq_natAbs_squareClassDiscr (hχ : χ.IsPrimitive) (hu : u ≠ 0)
     (h : ∀ᶠ p : ℕ in cofinite, p.Prime → χ p = jacobiSym (u.num * u.den) p) :
     N = u.squareClassDiscr.natAbs := by
@@ -451,9 +471,9 @@ theorem level_eq_natAbs_squareClassDiscr (hχ : χ.IsPrimitive) (hu : u ≠ 0)
   exact hχ.level_eq_of_eventually_apply_prime_eq (Rat.isPrimitive_squareClassCharacter hu)
     (eventually_apply_prime_eq_squareClassCharacter hu h)
 
-/-- **Uniqueness of the character of a square class.** A primitive character of nonzero level
-agreeing with `(num u * den u / p)` at all but finitely many primes `p` is the character of the
-square class of `u`: the two agree at every integer. -/
+/-- *Uniqueness of the character of a square class.* A primitive character of nonzero level agreeing
+with {forward_lean (ns := Rat)}`(num u * den u / p)` at all but finitely many primes $`p` is the
+character of the square class of {lean}`u`: the two agree at every integer. -/
 theorem apply_eq_squareClassCharacter (hχ : χ.IsPrimitive) (hu : u ≠ 0)
     (h : ∀ᶠ p : ℕ in cofinite, p.Prime → χ p = jacobiSym (u.num * u.den) p) (a : ℤ) :
     χ a = u.squareClassCharacter a := by

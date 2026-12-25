@@ -11,41 +11,52 @@ public import TauCeti.FieldTheory.Minpoly.Primitive
 public import TauCeti.NumberTheory.DiophantineApproximation.SimultaneousExponent
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Badly approximable numbers and Littlewood's conjecture
 
-A real number `ξ` is *badly approximable* if it is irrational and there is `c > 0` with
-`q ‖q ξ‖ ≥ c` for every integer `q ≥ 1`, where `‖x‖ = |x - round x|` is the distance to the
-nearest integer. Equivalently, `|ξ - r| ≥ c / den(r) ^ 2` for every rational `r`
-(`badlyApproximable_iff_forall_ratCast`), so for a fixed badly approximable `ξ` the constant in
-Dirichlet's bound `|ξ - p / q| < 1 / q ^ 2` cannot be made arbitrarily small. Badly
-approximable numbers have irrationality exponent exactly `2`
-(`BadlyApproximable.irrationalityExponent_eq`), so they are not Liouville numbers, and
-one-dimensional simultaneous exponent exactly `1`
-(`BadlyApproximable.simultaneousExponent_eq_one`). The property is
-invariant under the rational affine maps `ξ ↦ ξ + r` and `ξ ↦ r ξ` with `r ≠ 0`. Liouville's
-inequality makes every real quadratic irrational badly approximable
-(`badlyApproximable_of_natDegree_minpoly_eq_two`); in particular `√2` is
-(`badlyApproximable_sqrt_two`).
+A real number $`\xi` is _badly approximable_ if it is irrational and there is $`c > 0` with
+$`q \|q \xi\| \ge c` for every integer $`q \ge 1`, where {forward_lean}`‖x‖ = |x - round x|` is the
+distance to the nearest integer. Equivalently, $`|\xi - r| \ge c / \operatorname{den}(r)^2` for
+every rational $`r`
+({forward (full := TauCeti.badlyApproximable_iff_forall_ratCast)}`badlyApproximable_iff_forall_ratCast`),
+so for a fixed badly approximable $`\xi` the constant in Dirichlet's bound
+$`|\xi - p / q| < 1 / q^2` cannot be made arbitrarily small. Badly approximable numbers have
+irrationality exponent exactly $`2`
+({forward (full := TauCeti.BadlyApproximable.irrationalityExponent_eq)}`BadlyApproximable.irrationalityExponent_eq`),
+so they are not Liouville numbers, and one-dimensional simultaneous exponent exactly $`1`
+({forward (full := TauCeti.BadlyApproximable.simultaneousExponent_eq_one)}`BadlyApproximable.simultaneousExponent_eq_one`).
+The property is invariant under the rational affine maps $`\xi \mapsto \xi + r` and
+$`\xi \mapsto r \xi` with $`r \ne 0`. Liouville's inequality makes every real quadratic irrational
+badly approximable
+({forward (full := TauCeti.badlyApproximable_of_natDegree_minpoly_eq_two)}`badlyApproximable_of_natDegree_minpoly_eq_two`);
+in particular $`\sqrt{2}` is
+({forward (full := TauCeti.badlyApproximable_sqrt_two)}`badlyApproximable_sqrt_two`).
 
-Littlewood's conjecture asserts that `inf_{y ≥ 1} y ‖y α‖ ‖y β‖ = 0` for all real `α`, `β`. It is
-open, and is recorded here only as the proposition `LittlewoodConjecture`. It holds for `α`, `β`
-as soon as one of them is not badly approximable (`littlewood_of_not_badlyApproximable`), so it
-reduces to pairs of badly approximable numbers (`littlewoodConjecture_iff_badlyApproximable`).
+Littlewood's conjecture asserts that $`\inf_{y \ge 1} y \|y \alpha\| \|y \beta\| = 0` for all real
+$`\alpha`, $`\beta`. It is open, and is recorded here only as the proposition
+{forward (full := TauCeti.LittlewoodConjecture)}`LittlewoodConjecture`. It holds for $`\alpha`,
+$`\beta` as soon as one of them is not badly approximable
+({forward (full := TauCeti.littlewood_of_not_badlyApproximable)}`littlewood_of_not_badlyApproximable`),
+so it reduces to pairs of badly approximable numbers
+({forward (full := TauCeti.littlewoodConjecture_iff_badlyApproximable)}`littlewoodConjecture_iff_badlyApproximable`).
 Dirichlet's theorem in nearest-integer form
-(`Real.infinite_setOf_mul_abs_mul_sub_round_le_one`) gives the weaker unconditional statement
-that `y ‖y α‖ ‖y β‖ ≤ 1` for infinitely many `y ≥ 1` (`Real.infinite_setOf_mul_le_one`).
+({name}`Real.infinite_setOf_mul_abs_mul_sub_round_le_one`) gives the weaker unconditional statement
+that $`y \|y \alpha\| \|y \beta\| \le 1` for infinitely many $`y \ge 1`
+({name}`Real.infinite_setOf_mul_le_one`).
 
 ## Main definitions
 
-* `TauCeti.BadlyApproximable ξ`: `ξ` is irrational and `q ‖q ξ‖` is bounded below by a positive
-  constant for `q ≥ 1`.
-* `TauCeti.LittlewoodConjecture`: Littlewood's conjecture, as a proposition.
+* {forward_lean}`TauCeti.BadlyApproximable ξ`: $`\xi` is irrational and $`q \|q \xi\|` is bounded
+  below by a positive constant for $`q \ge 1`.
+* {forward}`TauCeti.LittlewoodConjecture`: Littlewood's conjecture, as a proposition.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), Chapter 2, §2.2,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), Chapter 2, §2.2,
   Exercises 2.6 and 2.7 and p. 23.
 -/
 
@@ -56,14 +67,14 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A real number `ξ` is *badly approximable* if it is irrational and there is a constant
-`c > 0` with `c ≤ q ‖q ξ‖` for every natural number `q ≥ 1`, where `‖x‖ = |x - round x|` is
-the distance from `x` to the nearest integer. -/
+/-- A real number {lean}`ξ` is _badly approximable_ if it is irrational and there is a constant
+$`c > 0` with $`c \le q \|q \xi\|` for every natural number $`q \ge 1`, where
+{forward_lean}`‖x‖ = |x - round x|` is the distance from $`x` to the nearest integer. -/
 def BadlyApproximable (ξ : ℝ) : Prop :=
   Irrational ξ ∧ ∃ c > (0 : ℝ), ∀ q : ℕ, 0 < q → c ≤ q * |q * ξ - round (q * ξ)|
 
-/-- The irrationality condition in `BadlyApproximable` is automatic: `ξ` is badly approximable
-exactly when `q ‖q ξ‖` is bounded below by a positive constant for `q ≥ 1`. -/
+/-- The irrationality condition in {name}`BadlyApproximable` is automatic: {lean}`ξ` is badly
+approximable exactly when $`q \|q \xi\|` is bounded below by a positive constant for $`q \ge 1`. -/
 theorem badlyApproximable_iff {ξ : ℝ} :
     BadlyApproximable ξ ↔ ∃ c > (0 : ℝ), ∀ q : ℕ, 0 < q → c ≤ q * |q * ξ - round (q * ξ)| := by
   refine ⟨And.right, fun ⟨c, hc, h⟩ ↦ ⟨?_, c, hc, h⟩⟩
@@ -81,8 +92,8 @@ theorem BadlyApproximable.irrational {ξ : ℝ} (h : BadlyApproximable ξ) : Irr
 theorem _root_.Rat.not_badlyApproximable (r : ℚ) : ¬BadlyApproximable r :=
   fun h ↦ r.not_irrational h.irrational
 
-/-- `ξ` is badly approximable exactly when there is `c > 0` such that every rational number `r`
-satisfies `|ξ - r| ≥ c / den(r) ^ 2`. -/
+/-- {lean}`ξ` is badly approximable exactly when there is $`c > 0` such that every rational number
+$`r` satisfies $`|\xi - r| \ge c / \operatorname{den}(r)^2`. -/
 theorem badlyApproximable_iff_forall_ratCast {ξ : ℝ} :
     BadlyApproximable ξ ↔ ∃ c > (0 : ℝ), ∀ r : ℚ, c / (r.den : ℝ) ^ 2 ≤ |ξ - r| := by
   rw [badlyApproximable_iff]
@@ -106,7 +117,7 @@ theorem badlyApproximable_iff_forall_ratCast {ξ : ℝ} :
     exact (div_le_div_of_nonneg_left hc.le (by positivity)
       (pow_le_pow_left₀ hden'.le (by exact_mod_cast hden) 2)).trans this
 
-/-- A badly approximable number is not a Liouville number with any exponent `p > 2`. -/
+/-- A badly approximable number is not a Liouville number with any exponent $`p > 2`. -/
 theorem BadlyApproximable.not_liouvilleWith {ξ p : ℝ} (h : BadlyApproximable ξ) (hp : 2 < p) :
     ¬LiouvilleWith p ξ := by
   intro hL
@@ -130,13 +141,13 @@ theorem BadlyApproximable.not_liouvilleWith {ξ p : ℝ} (h : BadlyApproximable 
     _ < c := hnc
   exact lt_irrefl c this
 
-/-- A badly approximable number has irrationality exponent `2`. -/
+/-- A badly approximable number has irrationality exponent $`2`. -/
 theorem BadlyApproximable.irrationalityExponent_eq {ξ : ℝ} (h : BadlyApproximable ξ) :
     irrationalityExponent ξ = 2 :=
   le_antisymm ((irrationalityExponent_le_two_iff ξ).mpr fun _ hp ↦ h.not_liouvilleWith hp)
     ((two_le_irrationalityExponent_iff ξ).mpr h.irrational)
 
-/-- A badly approximable number has one-dimensional simultaneous exponent `1`. -/
+/-- A badly approximable number has one-dimensional simultaneous exponent $`1`. -/
 theorem BadlyApproximable.simultaneousExponent_eq_one {ξ : ℝ} (h : BadlyApproximable ξ) :
     simultaneousExponent ![ξ] = 1 := by
   apply (ENNReal.add_left_inj ENNReal.one_ne_top).mp
@@ -200,8 +211,8 @@ theorem badlyApproximable_neg_iff {ξ : ℝ} : BadlyApproximable (-ξ) ↔ Badly
 
 /-! ### Quadratic irrationals -/
 
-/-- **Liouville's theorem in degree two.** An irrational root of a nonzero integer polynomial of
-degree at most `2` is badly approximable. -/
+/-- *Liouville's theorem in degree two.* An irrational root of a nonzero integer polynomial of
+degree at most $`2` is badly approximable. -/
 theorem _root_.Irrational.badlyApproximable_of_aeval_eq_zero {ξ : ℝ} (hξ : Irrational ξ)
     {f : ℤ[X]} (hf : f ≠ 0) (hdeg : f.natDegree ≤ 2) (hroot : aeval ξ f = 0) :
     BadlyApproximable ξ := by
@@ -217,8 +228,8 @@ theorem _root_.Irrational.badlyApproximable_of_aeval_eq_zero {ξ : ℝ} (hξ : I
   gcongr
   exact le_add_of_nonneg_left b.cast_nonneg
 
-/-- **Liouville's theorem in degree two.** A real number whose minimal polynomial over `ℚ` has
-degree `2` is badly approximable. -/
+/-- *Liouville's theorem in degree two.* A real number whose minimal polynomial over $`\mathbb{Q}`
+has degree $`2` is badly approximable. -/
 theorem badlyApproximable_of_natDegree_minpoly_eq_two {ξ : ℝ}
     (h : (minpoly ℚ ξ).natDegree = 2) : BadlyApproximable ξ := by
   have hint : IsIntegral ℚ ξ := by
@@ -231,16 +242,17 @@ theorem badlyApproximable_of_natDegree_minpoly_eq_two {ξ : ℝ}
   exact hirr.badlyApproximable_of_aeval_eq_zero (primitiveMinpoly_ne_zero ξ)
     (by rw [natDegree_primitiveMinpoly, h]) (aeval_primitiveMinpoly hint.isAlgebraic)
 
-/-- `√2` is badly approximable. -/
+/-- $`\sqrt{2}` is badly approximable. -/
 theorem badlyApproximable_sqrt_two : BadlyApproximable √2 :=
   irrational_sqrt_two.badlyApproximable_of_aeval_eq_zero (f := X ^ 2 - C 2)
     (X_pow_sub_C_ne_zero two_pos 2) (by rw [natDegree_X_pow_sub_C]) (by simp [map_ofNat])
 
 /-! ### Littlewood's conjecture -/
 
-/-- **Littlewood's conjecture**: for all real `α`, `β` and every `ε > 0` there is `y ≥ 1` with
-`y ‖y α‖ ‖y β‖ < ε`, where `‖x‖ = |x - round x|`. This is an open problem; it is recorded as a
-proposition to be used as an explicit hypothesis. -/
+/-- *Littlewood's conjecture*: for all real $`\alpha`, $`\beta` and every $`\varepsilon > 0` there
+is $`y \ge 1` with $`y \|y \alpha\| \|y \beta\| < \varepsilon`, where
+{forward_lean}`‖x‖ = |x - round x|`. This is an open problem; it is recorded as a proposition to be
+used as an explicit hypothesis. -/
 def LittlewoodConjecture : Prop :=
   ∀ α β : ℝ, ∀ ε > (0 : ℝ), ∃ y : ℕ, 0 < y ∧
     y * |y * α - round (y * α)| * |y * β - round (y * β)| < ε
@@ -251,7 +263,7 @@ theorem littlewoodConjecture_def :
       y * |y * α - round (y * α)| * |y * β - round (y * β)| < ε :=
   Iff.rfl
 
-/-- Littlewood's conjecture holds for a pair `(α, β)` as soon as `α` is not badly
+/-- Littlewood's conjecture holds for a pair $`(\alpha, \beta)` as soon as {lean}`α` is not badly
 approximable. -/
 theorem littlewood_of_not_badlyApproximable {α : ℝ} (hα : ¬BadlyApproximable α) (β : ℝ)
     {ε : ℝ} (hε : 0 < ε) :

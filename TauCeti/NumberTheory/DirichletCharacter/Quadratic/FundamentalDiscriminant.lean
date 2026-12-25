@@ -13,58 +13,64 @@ import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Classification
 import TauCeti.NumberTheory.DirichletCharacter.OddPrimePower.Quadratic
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Basic
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive quadratic characters are Kronecker characters
 
-A primitive quadratic Dirichlet character `χ` of level `N ≠ 0` is the character of a fundamental
-discriminant: there is a fundamental discriminant `D` with `|D| = N` such that
-`χ n = fundamentalDiscriminantCharCast R D n` at every integer `n`, the left side read modulo `N`
-and the right side modulo `|D|`. Explicitly, `D` is `N` if `χ (-1) = 1` and `-N` otherwise
-(including when `2 = 0`, where `χ = 1`, `N = 1`, and `D = 1`). The principal character is included:
-it is primitive only at level `1`, where `D = 1`.
+A primitive quadratic Dirichlet character $`\chi` of level $`N \ne 0` is the character of a
+fundamental discriminant: there is a fundamental discriminant $`D` with $`|D| = N` such that
+$`\chi(n) = \operatorname{fundamentalDiscriminantCharCast}(R, D, n)` at every integer $`n`, the left
+side read modulo $`N` and the right side modulo $`|D|`. Explicitly, $`D` is $`N` if $`\chi (-1) = 1`
+and $`-N` otherwise (including when $`2 = 0`, where $`\chi = 1`, $`N = 1`, and $`D = 1`). The
+principal character is included: it is primitive only at level $`1`, where $`D = 1`.
 
-At odd arguments the character of `D` is the Jacobi symbol `(d / ·)` of the squarefree part `d` of
-`D`, the radicand of the quadratic field cut out by `χ`, since `D` is `d` or `4 * d`. So a
-nonprincipal primitive quadratic character of level `N` is `(d / ·)` at every odd natural number,
-for a squarefree integer `d ≠ 1` with `|d| ≤ N`; in particular `χ p = (d / p)` at every odd
-prime `p`. This is the form in which a quadratic character is evaluated through the arithmetic of
-`ℚ(√d)`.
+At odd arguments the character of $`D` is the Jacobi symbol $`(d / \cdot)` of the squarefree part
+$`d` of $`D`, the radicand of the quadratic field cut out by $`\chi`, since $`D` is $`d` or
+$`4 \cdot d`. So a nonprincipal primitive quadratic character of level $`N` is $`(d / \cdot)` at
+every odd natural number, for a squarefree integer $`d \ne 1` with $`|d| \le N`; in particular
+$`\chi p = (d / p)` at every odd prime $`p`. This is the form in which a quadratic character is
+evaluated through the arithmetic of $`\mathbb{Q}(\sqrt{d})`.
 
-The proof is local. At a prime power `p ^ k`, `k ≠ 0`, a primitive quadratic character is the
-Legendre character modulo `p` (so `k = 1`) when `p` is odd, and `χ₄`, `χ₈` or `χ₈'` (so `k = 2`
-or `k = 3`) when `p = 2`; in each case it is the character of a prime discriminant `p*`, `-4`, `8`
-or `-8` of absolute value `p ^ k`. The local factors of a primitive character are primitive, and
-the character of a product of prime discriminants at distinct primes is the product of their
-characters, so `D` is the product of the prime discriminants of the local factors.
+The proof is local. At a prime power $`p^k`, $`k \ne 0`, a primitive quadratic character is the
+Legendre character modulo $`p` (so $`k = 1`) when $`p` is odd, and $`\chi_4`, $`\chi_8` or
+$`\chi_8'` (so $`k = 2` or $`k = 3`) when $`p = 2`; in each case it is the character of a prime
+discriminant $`p^*`, $`-4`, $`8` or $`-8` of absolute value $`p^k`. The local factors of a primitive
+character are primitive, and the character of a product of prime discriminants at distinct primes is
+the product of their characters, so $`D` is the product of the prime discriminants of the local
+factors.
 
 The results hold for characters with values in any commutative ring.
 
 ## Main results
 
-* `DirichletCharacter.IsPrimitive.exists_isPrimeDiscriminant_apply_eq`: a primitive quadratic
-  character of level `p ^ k`, `k ≠ 0`, is the character of a prime discriminant of absolute
-  value `p ^ k`.
-* `DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`: a primitive quadratic
-  character of level `N ≠ 0` is the character of a fundamental discriminant of absolute
-  value `N`.
-* `DirichletCharacter.IsPrimitive.exists_squarefree_apply_natCast_eq_jacobiSym`: a nonprincipal
-  primitive quadratic character of level `N ≠ 0` is the Jacobi symbol `(d / ·)` at odd arguments,
-  for a squarefree `d ≠ 1` with `|d| ≤ N`.
-* `DirichletCharacter.eq_conductor_ite_of_forall_isCoprime`: any fundamental discriminant `D` with
-  `|D| = χ.conductor` whose character agrees with `χ` on integers prime to `N` equals
-  `if χ (-1) = 1 then χ.conductor else -χ.conductor`.
-* `DirichletCharacter.IsPrimitive.isFundamentalDiscr_ite`,
-  `DirichletCharacter.IsPrimitive.apply_eq_fundamentalDiscriminantCharCast_ite`: for a primitive
-  quadratic character `χ` of level `N ≠ 0`, that fundamental discriminant is
-  `if χ (-1) = 1 then N else -N`.
-* `DirichletCharacter.IsPrimitive.apply_natCast_eq_jacobiSym_squarefreePart`,
-  `DirichletCharacter.IsPrimitive.squarefreePart_ne_one`: `d` is the squarefree part of
-  `if χ (-1) = 1 then N else -N`, and `d ≠ 1` for nonprincipal `χ`.
+* {forward}`DirichletCharacter.IsPrimitive.exists_isPrimeDiscriminant_apply_eq`: a primitive
+  quadratic character of level $`p^k`, $`k \ne 0`, is the character of a prime discriminant of
+  absolute value $`p^k`.
+* {forward}`DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`: a primitive
+  quadratic character of level $`N \ne 0` is the character of a fundamental discriminant of absolute
+  value $`N`.
+* {forward}`DirichletCharacter.IsPrimitive.exists_squarefree_apply_natCast_eq_jacobiSym`: a
+  nonprincipal primitive quadratic character of level $`N \ne 0` is the Jacobi symbol $`(d / \cdot)`
+  at odd arguments, for a squarefree $`d \ne 1` with $`|d| \le N`.
+* {forward}`DirichletCharacter.eq_conductor_ite_of_forall_isCoprime`: any fundamental discriminant
+  $`D` with $`|D| = \operatorname{conductor}(\chi)` whose character agrees with $`\chi` on integers
+  prime to $`N` equals
+  $`\text{if } \chi(-1) = 1 \text{ then } \operatorname{conductor}(\chi) \text{ else } -\operatorname{conductor}(\chi)`.
+* {forward}`DirichletCharacter.IsPrimitive.isFundamentalDiscr_ite`,
+  {forward}`DirichletCharacter.IsPrimitive.apply_eq_fundamentalDiscriminantCharCast_ite`: for a
+  primitive quadratic character $`\chi` of level $`N \ne 0`, that fundamental discriminant is
+  $`\text{if } \chi(-1) = 1 \text{ then } N \text{ else } -N`.
+* {forward}`DirichletCharacter.IsPrimitive.apply_natCast_eq_jacobiSym_squarefreePart`,
+  {forward}`DirichletCharacter.IsPrimitive.squarefreePart_ne_one`: $`d` is the squarefree part of
+  $`\text{if } \chi(-1) = 1 \text{ then } N \text{ else } -N`, and $`d \ne 1` for nonprincipal
+  $`\chi`.
 
 ## References
 
-H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
 Cambridge University Press, 2007, §9.3, pp. 295–297 (Theorem 9.13).
 -/
 
@@ -76,9 +82,9 @@ namespace DirichletCharacter
 
 variable {R : Type*} [CommRing R]
 
-/-- A character of level `p ^ k` that is primitive and the lift of an integer-valued character
-`ψ₀` of level `d`, where `ψ₀` agrees with the character of a prime discriminant `P` of absolute
-value `d`, is the character of `P`, and `d = p ^ k`. -/
+/-- A character of level $`p^k` that is primitive and the lift of an integer-valued character
+{lean}`ψ₀` of level {lean}`d`, where {lean}`ψ₀` agrees with the character of a prime discriminant
+{lean}`P` of absolute value {lean}`d`, is the character of {lean}`P`, and $`d = p^k`. -/
 private theorem exists_isPrimeDiscriminant_apply_eq_of_eq_changeLevel {p k d : ℕ}
     [NeZero (p ^ k)] {ψ : DirichletCharacter R (p ^ k)} (hψ : ψ.IsPrimitive) {hd : d ∣ p ^ k}
     {ψ₀ : DirichletCharacter ℤ d} (h : ψ = changeLevel hd (ψ₀.ringHomComp (Int.castRingHom R)))
@@ -96,10 +102,10 @@ private theorem exists_isPrimeDiscriminant_apply_eq_of_eq_changeLevel {p k d : �
   rw [changeLevel_ringHomComp_intCast_apply hd ψ₀ hn, fundamentalDiscriminantCharCast_apply,
     hval]
 
-/-- **The primitive quadratic characters of prime-power level.** A primitive quadratic character
-of level `p ^ k`, `k ≠ 0`, is the character of a prime discriminant `P` with `|P| = p ^ k`: the
-Legendre character, with `P = p*` and `k = 1`, when `p` is odd, and `χ₄`, `χ₈` or `χ₈'`, with
-`P = -4`, `8` or `-8`, when `p = 2`. -/
+/-- *The primitive quadratic characters of prime-power level.* A primitive quadratic character of
+level $`p^k`, $`k \ne 0`, is the character of a prime discriminant $`P` with $`|P| = p^k`: the
+Legendre character, with $`P = p^*` and $`k = 1`, when {lean}`p` is odd, and $`\chi_4`, $`\chi_8` or
+$`\chi_8'`, with $`P = -4`, $`8` or $`-8`, when $`p = 2`. -/
 theorem IsPrimitive.exists_isPrimeDiscriminant_apply_eq {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0)
     {ψ : DirichletCharacter R (p ^ k)} (hψ : ψ.IsPrimitive) (hq : ψ.IsQuadratic) :
     ∃ (P : ℤ) (hP : IsPrimeDiscriminant P), P.natAbs = p ^ k ∧
@@ -127,11 +133,11 @@ theorem IsPrimitive.exists_isPrimeDiscriminant_apply_eq {p k : ℕ} (hp : p.Prim
       (oddPrimeDiscriminant_natAbs p) fun n ↦ by
         rw [fundamentalDiscriminantChar_oddPrimeDiscriminant (hp.odd_of_ne_two hp2), legendreSym]
 
-/-- **Primitive quadratic characters are Kronecker characters.** A primitive quadratic character
-`χ` of level `N ≠ 0` is the character of a fundamental discriminant `D` with `|D| = N`:
-`χ n = fundamentalDiscriminantCharCast R D n` at every integer `n` (Montgomery–Vaughan,
-Theorem 9.13). The discriminant `D` is the product of the prime discriminants of the local factors
-of `χ`. -/
+/-- *Primitive quadratic characters are Kronecker characters.* A primitive quadratic character
+{lean}`χ` of level $`N \ne 0` is the character of a fundamental discriminant $`D` with $`|D| = N`:
+$`\chi(n) = \operatorname{fundamentalDiscriminantCharCast}(R, D, n)` at every integer $`n`
+(Montgomery–Vaughan, Theorem 9.13). The discriminant $`D` is the product of the prime discriminants
+of the local factors of {lean}`χ`. -/
 theorem IsPrimitive.exists_isFundamentalDiscr_apply_eq {N : ℕ} [NeZero N]
     {χ : DirichletCharacter R N} (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) :
     ∃ (D : ℤ) (hD : Int.IsFundamentalDiscr D), D.natAbs = N ∧
@@ -181,8 +187,8 @@ theorem IsPrimitive.exists_isFundamentalDiscr_apply_eq {N : ℕ} [NeZero N]
     fundamentalDiscriminantCharCast_apply,
     fundamentalDiscriminantChar_apply_primeDiscriminant (hP p hp).1]
 
-/-- A character agreeing with the character of a fundamental discriminant `D` is, at odd natural
-numbers, the Jacobi symbol of the squarefree part of `D`. -/
+/-- A character agreeing with the character of a fundamental discriminant {lean}`D` is, at odd
+natural numbers, the Jacobi symbol of the squarefree part of {lean}`D`. -/
 private theorem apply_natCast_eq_jacobiSym_squarefreePart_of_forall {N : ℕ}
     {χ : DirichletCharacter R N} {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (hval : ∀ n : ℤ, χ n = fundamentalDiscriminantCharCast R D hD n) {n : ℕ}
@@ -191,12 +197,12 @@ private theorem apply_natCast_eq_jacobiSym_squarefreePart_of_forall {N : ℕ}
   rw [hD.jacobiSym_squarefreePart hn, ← fundamentalDiscriminantChar_natCast_eq_jacobiSym hD hn,
     ← fundamentalDiscriminantCharCast_apply, ← hval n, Int.cast_natCast]
 
-/-- **Primitive quadratic characters are Jacobi symbols at odd arguments.** A nonprincipal
-primitive quadratic character `χ` of level `N ≠ 0` is the Jacobi symbol `(d / ·)` of a squarefree
-integer `d ≠ 1` with `|d| ≤ N` at every odd natural number; in particular `χ p = (d / p)` at every
-odd prime `p`. Here `d` can be taken to be the squarefree part of the fundamental discriminant of
-`χ`, the radicand of the quadratic field cut out by `χ`; this is
-`DirichletCharacter.IsPrimitive.apply_natCast_eq_jacobiSym_squarefreePart`. -/
+/-- *Primitive quadratic characters are Jacobi symbols at odd arguments.* A nonprincipal primitive
+quadratic character {lean}`χ` of level $`N \ne 0` is the Jacobi symbol $`(d / \cdot)` of a
+squarefree integer $`d \ne 1` with $`|d| \le N` at every odd natural number; in particular
+$`\chi p = (d / p)` at every odd prime $`p`. Here $`d` can be taken to be the squarefree part of the
+fundamental discriminant of {lean}`χ`, the radicand of the quadratic field cut out by {lean}`χ`;
+this is {forward}`DirichletCharacter.IsPrimitive.apply_natCast_eq_jacobiSym_squarefreePart`. -/
 theorem IsPrimitive.exists_squarefree_apply_natCast_eq_jacobiSym {N : ℕ} [NeZero N]
     {χ : DirichletCharacter R N} (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) (h1 : χ ≠ 1) :
     ∃ d : ℤ, Squarefree d ∧ d ≠ 1 ∧ d.natAbs ≤ N ∧
@@ -209,10 +215,11 @@ theorem IsPrimitive.exists_squarefree_apply_natCast_eq_jacobiSym {N : ℕ} [NeZe
   rintro rfl
   exact h1 (level_one' χ hDN.symm)
 
-/-- Any fundamental discriminant `D` with `|D| = χ.conductor` whose character agrees with `χ` at
-every integer prime to the level `N` equals `if χ (-1) = 1 then χ.conductor else -χ.conductor`.
-Neither `N ≠ 0` nor `χ.IsQuadratic` is assumed: `D ≠ 0` forces `N ≠ 0`, and agreement on the units
-modulo `N` makes `χ` quadratic. -/
+/-- Any fundamental discriminant {lean}`D` with {lean}`|D| = χ.conductor` whose character agrees
+with {lean}`χ` at every integer prime to the level {lean}`N` equals
+$`\text{if } \chi(-1) = 1 \text{ then } \operatorname{conductor}(\chi) \text{ else } -\operatorname{conductor}(\chi)`.
+Neither $`N \ne 0` nor {lean}`χ.IsQuadratic` is assumed: $`D \ne 0` forces $`N \ne 0`, and agreement
+on the units modulo {lean}`N` makes {lean}`χ` quadratic. -/
 theorem eq_conductor_ite_of_forall_isCoprime {N : ℕ}
     {χ : DirichletCharacter R N} [Decidable (χ (-1) = 1)] {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (habs : D.natAbs = χ.conductor)
@@ -252,8 +259,8 @@ section Sign
 
 variable {N : ℕ} [NeZero N] {χ : DirichletCharacter R N} [Decidable (χ (-1) = 1)]
 
-/-- The fundamental discriminant of a primitive quadratic character `χ` of level `N ≠ 0` is `N` if
-`χ (-1) = 1` and `-N` otherwise. -/
+/-- The fundamental discriminant of a primitive quadratic character {lean}`χ` of level $`N \ne 0` is
+{lean}`N` if {lean}`χ (-1) = 1` and $`-N` otherwise. -/
 private theorem IsPrimitive.exists_eq_ite_apply_eq (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) :
     ∃ (D : ℤ) (hD : Int.IsFundamentalDiscr D), D = (if χ (-1) = 1 then (N : ℤ) else -N) ∧
       ∀ n : ℤ, χ n = fundamentalDiscriminantCharCast R D hD n := by
@@ -263,35 +270,37 @@ private theorem IsPrimitive.exists_eq_ite_apply_eq (hχ : χ.IsPrimitive) (hq : 
   rw [hc] at hD_eq
   exact ⟨D, hD, hD_eq, hval⟩
 
-/-- The integer `if χ (-1) = 1 then N else -N` is a fundamental discriminant for every primitive
-quadratic character `χ` of level `N ≠ 0`. -/
+/-- The integer $`\text{if } \chi(-1) = 1 \text{ then } N \text{ else } -N` is a fundamental
+discriminant for every primitive quadratic character {lean}`χ` of level $`N \ne 0`. -/
 theorem IsPrimitive.isFundamentalDiscr_ite (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) :
     Int.IsFundamentalDiscr (if χ (-1) = 1 then (N : ℤ) else -N) := by
   obtain ⟨D, hD, rfl, -⟩ := hχ.exists_eq_ite_apply_eq hq
   exact hD
 
-/-- **Primitive quadratic characters are Kronecker characters, with their discriminant.** A
-primitive quadratic character `χ` of level `N ≠ 0` is the character of the fundamental discriminant
-`D = if χ (-1) = 1 then N else -N`: `χ n = fundamentalDiscriminantCharCast R D n` at every
-integer `n`. For the principal character, primitive only at level `1`, this is `D = 1`. -/
+/-- *Primitive quadratic characters are Kronecker characters, with their discriminant.* A primitive
+quadratic character {lean}`χ` of level $`N \ne 0` is the character of the fundamental discriminant
+$`D = \text{if } \chi(-1) = 1 \text{ then } N \text{ else } -N`:
+$`\chi(n) = \operatorname{fundamentalDiscriminantCharCast}(R, D, n)` at every integer {lean}`n`. For
+the principal character, primitive only at level $`1`, this is $`D = 1`. -/
 theorem IsPrimitive.apply_eq_fundamentalDiscriminantCharCast_ite (hχ : χ.IsPrimitive)
     (hq : χ.IsQuadratic) (n : ℤ) :
     χ n = fundamentalDiscriminantCharCast R _ (hχ.isFundamentalDiscr_ite hq) n := by
   obtain ⟨D, hD, rfl, hval⟩ := hχ.exists_eq_ite_apply_eq hq
   exact hval n
 
-/-- **Primitive quadratic characters are Jacobi symbols of their radicand at odd arguments.**
-A primitive quadratic character `χ` of level `N ≠ 0` is, at every odd natural number, the Jacobi
-symbol `(d / ·)` of the squarefree part `d` of its fundamental discriminant
-`D = if χ (-1) = 1 then N else -N`. -/
+/-- *Primitive quadratic characters are Jacobi symbols of their radicand at odd arguments.* A
+primitive quadratic character {lean}`χ` of level $`N \ne 0` is, at every odd natural number, the
+Jacobi symbol $`(d / \cdot)` of the squarefree part $`d` of its fundamental discriminant
+$`D = \text{if } \chi(-1) = 1 \text{ then } N \text{ else } -N`. -/
 theorem IsPrimitive.apply_natCast_eq_jacobiSym_squarefreePart (hχ : χ.IsPrimitive)
     (hq : χ.IsQuadratic) {n : ℕ} (hn : _root_.Odd n) :
     χ n = jacobiSym ((if χ (-1) = 1 then (N : ℤ) else -N : ℤ) : ℚ).squarefreePart n :=
   apply_natCast_eq_jacobiSym_squarefreePart_of_forall (hχ.isFundamentalDiscr_ite hq)
     (hχ.apply_eq_fundamentalDiscriminantCharCast_ite hq) hn
 
-/-- The squarefree part of the fundamental discriminant `if χ (-1) = 1 then N else -N` of a
-nonprincipal primitive quadratic character `χ` of level `N ≠ 0` is not `1`. -/
+/-- The squarefree part of the fundamental discriminant
+$`\text{if } \chi(-1) = 1 \text{ then } N \text{ else } -N` of a nonprincipal primitive quadratic
+character {lean}`χ` of level $`N \ne 0` is not $`1`. -/
 theorem IsPrimitive.squarefreePart_ne_one (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic)
     (h1 : χ ≠ 1) : ((if χ (-1) = 1 then (N : ℤ) else -N : ℤ) : ℚ).squarefreePart ≠ 1 := by
   rw [Ne, (hχ.isFundamentalDiscr_ite hq).squarefreePart_eq_one_iff]

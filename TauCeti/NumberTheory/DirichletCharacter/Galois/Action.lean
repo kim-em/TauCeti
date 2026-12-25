@@ -9,21 +9,26 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import TauCeti.NumberTheory.MulChar.Galois.Action
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on Dirichlet characters
 
-An automorphism `σ` of the algebraic numbers `ℚᵃˡᵍ ⊆ ℂ` acts on complex Dirichlet characters
-through their values (`MulChar.instMulDistribMulActionAlgEquivAlgebraicClosure`). The conjugate
-`σ • χ` is `χ` composed with an automorphism of `ℂ` extending `σ`
-(`MulChar.exists_ringEquiv_smul_eq_ringHomComp`), so conjugation preserves primitivity and
+An automorphism $`\sigma` of the algebraic numbers $`\mathbb{Q}^{alg} \subseteq \mathbb{C}` acts on
+complex Dirichlet characters through their values
+({name}`MulChar.instMulDistribMulActionAlgEquivAlgebraicClosure`). The conjugate
+$`\sigma \cdot \chi` is $`\chi` composed with an automorphism of $`\mathbb{C}` extending $`\sigma`
+({name}`MulChar.exists_ringEquiv_smul_eq_ringHomComp`), so conjugation preserves primitivity and
 commutes with raising the level.
 
 ## Main results
 
-* `DirichletCharacter.isPrimitive_smul_iff`: the conjugate of a character is primitive exactly
-  when the character is.
-* `DirichletCharacter.changeLevel_smul`: raising the level commutes with Galois conjugation.
+* {forward}`DirichletCharacter.isPrimitive_smul_iff`: the conjugate of a character is primitive
+  exactly when the character is.
+* {forward}`DirichletCharacter.changeLevel_smul`: raising the level commutes with Galois
+  conjugation.
 -/
 
 public section

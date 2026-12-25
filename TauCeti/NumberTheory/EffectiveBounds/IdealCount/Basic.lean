@@ -15,29 +15,35 @@ public import Mathlib.RingTheory.RamificationInertia.Basic
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An effective count of ideals of bounded norm
 
-In a number field `F` of degree `n`, the number of nonzero integral ideals of norm at most
-`X` is at most `X² · 2ⁿ`. A nonzero ideal is encoded injectively as an `n`-tuple of positive
-naturals with product `≤ absNorm I` (distributing, for each rational prime `p`, the value
-`p^{vₚ}` of the `i`-th prime above `p` into the `i`-th coordinate); the valuations of the
-tuple recover the ideal, and there are at most `X²·2ⁿ` such tuples.
+In a number field $`F` of degree $`n`, the number of nonzero integral ideals of norm at most $`X` is
+at most $`X^2 \cdot 2^n`. A nonzero ideal is encoded injectively as an $`n`-tuple of positive
+naturals with product $`\le \operatorname{absNorm}(I)` (distributing, for each rational prime $`p`,
+the value $`p^{v_p}` of the $`i`-th prime above $`p` into the $`i`-th coordinate); the valuations of
+the tuple recover the ideal, and there are at most $`X^2\cdot2^n` such tuples.
 
-Mathlib's `Ideal.finite_absNorm_le` already gives finiteness (and `Ideal/Asymptotics`
-the sharp asymptotic `~ ρ·X`); the contribution here is the explicit elementary bound, the
-input to the effective class-number estimate.
+Mathlib's {name (scope := "Mathlib.RingTheory.Ideal.Norm.AbsNorm")}`Ideal.finite_absNorm_le` already
+gives finiteness (and {module -checked}`Mathlib.NumberTheory.NumberField.Ideal.Asymptotics` the
+sharp asymptotic $`\sim \rho \cdot X`); the contribution here is the explicit elementary bound,
+the input to the effective class-number estimate.
 
 ## Main result
 
-* `NumberField.card_ideal_absNorm_le`: at most `X²·2^[F:ℚ]` nonzero ideals of norm
-  `≤ X`.
+* {forward}`NumberField.card_ideal_absNorm_le`: at most $`X^2 \cdot 2^{[F:\mathbb{Q}]}` nonzero
+  ideals of norm $`\le X`.
 
-The `Consumer` section at the end restates this bound in the natural-number and degree-monotone
-forms later effective estimates use (`ncard_ideal_absNorm_le_nat`,
-`ncard_ideal_absNorm_le_of_nat_le_of_finrank_le`, `ncard_ideal_absNorm_le_of_finrank_le`,
-`ncard_ideal_absNorm_le_nat_of_finrank_le`).
+The Consumer section at the end restates this bound in the natural-number and degree-monotone forms
+later effective estimates use
+({forward (full := NumberField.ncard_ideal_absNorm_le_nat)}`ncard_ideal_absNorm_le_nat`,
+{forward (full := NumberField.ncard_ideal_absNorm_le_of_nat_le_of_finrank_le)}`ncard_ideal_absNorm_le_of_nat_le_of_finrank_le`,
+{forward (full := NumberField.ncard_ideal_absNorm_le_of_finrank_le)}`ncard_ideal_absNorm_le_of_finrank_le`,
+{forward (full := NumberField.ncard_ideal_absNorm_le_nat_of_finrank_le)}`ncard_ideal_absNorm_le_nat_of_finrank_le`).
 
 ## Provenance
 
@@ -53,7 +59,7 @@ attribute [local instance] Classical.propDecidable
 
 namespace NumberField
 
-/-- The set of `n`-tuples of positive naturals with real product at most `X`. -/
+/-- The set of {lean}`n`-tuples of positive naturals with real product at most {lean}`X`. -/
 private def prodLeTuples (n : ℕ) (X : ℝ) : Set (Fin n → ℕ) :=
   {d : Fin n → ℕ | (∀ i, 0 < d i) ∧ (∏ i, (d i : ℝ)) ≤ X}
 
@@ -61,14 +67,14 @@ private def prodLeTuples (n : ℕ) (X : ℝ) : Set (Fin n → ℕ) :=
 private theorem mem_prodLeTuples {n : ℕ} {X : ℝ} {d : Fin n → ℕ} :
     d ∈ prodLeTuples n X ↔ (∀ i, 0 < d i) ∧ (∏ i, (d i : ℝ)) ≤ X := Iff.rfl
 
-/-- The tuple set is finite: every coordinate lies in `[1, ⌊X⌋]`. -/
+/-- The tuple set is finite: every coordinate lies in $`[1, \lfloor X\rfloor]`. -/
 private theorem prodLeTuples_finite (n : ℕ) (X : ℝ) : (prodLeTuples n X).Finite := by
   apply Set.Finite.subset (Set.finite_Icc (1 : Fin n → ℕ) (fun _ => ⌊X⌋₊))
   rintro d ⟨hpos, hprod⟩
   refine ⟨fun i => hpos i, fun i => Nat.le_floor ?_⟩
   exact le_trans (mod_cast Finset.single_le_prod (fun a _ => hpos a) (Finset.mem_univ i)) hprod
 
-/-- `∑_{j=1}^{N} 1/j² ≤ 2`, from the Basel sum `π²/6 < 2`. -/
+/-- $`\sum_{j=1}^N 1/j^2 \le 2`, from the Basel sum $`\pi^2/6 < 2`. -/
 private theorem sum_one_div_sq_le_two (N : ℕ) :
     ∑ j ∈ Finset.Icc 1 N, (1 : ℝ) / (j : ℝ) ^ 2 ≤ 2 := by
   have hconv : ∑ j ∈ Finset.Icc 1 N, (1 : ℝ) / (j : ℝ) ^ 2 ≤ Real.pi ^ 2 / 6 := by
@@ -77,8 +83,9 @@ private theorem sum_one_div_sq_le_two (N : ℕ) :
   have hpi : Real.pi < 3.4 := by pi_upper_bound [7 / 5]
   nlinarith [hconv, Real.pi_pos, hpi]
 
-/-- Splitting off the last coordinate `j`, which ranges over `{1, …, ⌊X⌋}`: an `(n+1)`-tuple
-with product at most `X` is an `n`-tuple with product at most `X / j` followed by `j`. -/
+/-- Splitting off the last coordinate $`j`, which ranges over $`\{1, \ldots, \lfloor X \rfloor\}`:
+an $`(n+1)`-tuple with product at most {lean}`X` is an {lean}`n`-tuple with product at most $`X / j`
+followed by $`j`. -/
 private theorem prodLeTuples_succ_eq_iUnion (n : ℕ) (X : ℝ) :
     prodLeTuples (n + 1) X = ⋃ j ∈ Finset.Icc 1 ⌊X⌋₊,
       (fun e => Fin.snoc e j) '' (prodLeTuples n (X / j)) := by
@@ -106,16 +113,17 @@ private theorem prodLeTuples_succ_eq_iUnion (n : ℕ) (X : ℝ) :
       rw [le_div_iff₀ hj0] at heprod
       linarith [heprod]
 
-/-- The number of `(n+1)`-tuples with product at most `X` is at most the sum, over the last
-coordinate `j ∈ {1, …, ⌊X⌋}`, of the counts of `n`-tuples with product at most `X / j`. -/
+/-- The number of $`(n+1)`-tuples with product at most {lean}`X` is at most the sum, over the last
+coordinate $`j \in \{1, \ldots, \lfloor X \rfloor\}`, of the counts of {lean}`n`-tuples with product
+at most $`X / j`. -/
 private theorem prodLeTuples_succ_ncard_le (n : ℕ) (X : ℝ) : (prodLeTuples (n + 1) X).ncard ≤
       ∑ j ∈ Finset.Icc 1 ⌊X⌋₊, (prodLeTuples n (X / j)).ncard := by
   rw [prodLeTuples_succ_eq_iUnion]
   exact (Finset.set_ncard_biUnion_le _ _).trans
     (Finset.sum_le_sum fun j _ => Set.ncard_image_le (prodLeTuples_finite _ _))
 
-/-- The number of positive `n`-tuples of natural numbers whose real product is at most `X` is
-at most `X² * 2ⁿ`, for `X ≥ 1`. -/
+/-- The number of positive {lean}`n`-tuples of natural numbers whose real product is at most
+{lean}`X` is at most $`X^2 \cdot 2^n`, for $`X \ge 1`. -/
 private theorem prodLeTuples_ncard_le (n : ℕ) {X : ℝ} (hX : 1 ≤ X) :
     ((prodLeTuples n X).ncard : ℝ) ≤ X ^ 2 * 2 ^ n := by
   induction n generalizing X with
@@ -143,12 +151,13 @@ private theorem prodLeTuples_ncard_le (n : ℕ) {X : ℝ} (hX : 1 ≤ X) :
 
 /-! ### Encoding ideals as tuples (for the Rankin-style ideal count)
 
-We encode a nonzero ideal `I` of `𝓞 F` as an `n`-tuple of positive naturals
-(`n = [F:ℚ]`) whose product is at most `absNorm I`, injectively. For a nonzero
-prime `P`, `absNormUnder P` is the norm of the rational prime below `P` and `primeCoord P`
-is the index of `P` among the (at most `n`) primes above that rational prime. The
-`i`-th coordinate of the encoding multiplies `(absNormUnder P) ^ (mult of P in I)`
-over all prime factors `P` of `I` with `primeCoord P = i`. -/
+We encode a nonzero ideal $`I` of $`\mathcal{O} F` as an $`n`-tuple of positive naturals
+($`n = [F:\mathbb{Q}]`) whose product is at most $`\operatorname{absNorm}(I)`, injectively. For a
+nonzero prime $`P`, $`\operatorname{absNormUnder}(P)` is the norm of the rational prime below $`P`
+and $`\operatorname{primeCoord}(P)` is the index of $`P` among the (at most $`n`) primes above that
+rational prime. The $`i`-th coordinate of the encoding multiplies
+$`\operatorname{absNormUnder}(P)^{\text{mult of } P \text{ in } I}` over all prime factors $`P` of
+$`I` with $`\operatorname{primeCoord}(P) = i`. -/
 section RankinCount
 
 open _root_.NumberField Ideal IsDedekindDomain UniqueFactorizationMonoid
@@ -157,15 +166,15 @@ noncomputable section
 
 variable (F : Type*) [Field F] [NumberField F]
 
-/-- The norm of the rational prime below a prime ideal `P` of `𝓞 F`. -/
+/-- The norm of the rational prime below a prime ideal {lean}`P` of {lean}`𝓞 F`. -/
 private def absNormUnder (P : Ideal (𝓞 F)) : ℕ := Ideal.absNorm (Ideal.under ℤ P)
 
-/-- The coordinate (index in `Fin [F:ℚ]`) assigned to a prime ideal `P`: its
-position in the list of primes above the rational prime below `P`. -/
+/-- The coordinate (index in {lean}`Fin (Module.finrank ℚ F)`) assigned to a prime ideal {lean}`P`:
+its position in the list of primes above the rational prime below {lean}`P`. -/
 private def primeCoord (P : Ideal (𝓞 F)) : ℕ :=
   (IsDedekindDomain.primesOverFinset (Ideal.under ℤ P) (𝓞 F)).toList.idxOf P
 
-/-- The `i`-th coordinate of the tuple encoding the ideal `I`. -/
+/-- The {lean}`i`-th coordinate of the tuple encoding the ideal {lean}`I`. -/
 private def encodeIdeal (I : Ideal (𝓞 F)) (i : Fin (Module.finrank ℚ F)) : ℕ :=
   ∏ P ∈ (normalizedFactors I).toFinset.filter (fun P => primeCoord F P = i.val),
     (absNormUnder F P) ^ ((normalizedFactors I).count P)
@@ -362,11 +371,12 @@ end
 end RankinCount
 
 open _root_.NumberField in
-/-- The nonzero integral ideals of norm at most `X` inject into the positive
-`[F:ℚ]`-tuples whose product is at most `X`. The encoding assigns each prime ideal `P`
-one coordinate and contributes `absNorm (Ideal.under ℤ P) ^ count` there; the coordinate
-product is bounded by `Ideal.absNorm I`, and injectivity follows by recovering each count
-from a `padicValNat`. -/
+/-- The nonzero integral ideals of norm at most {lean}`X` inject into the positive
+$`[F:\mathbb{Q}]`-tuples whose product is at most {lean}`X`. The encoding assigns each prime ideal
+$`P` one coordinate and contributes $`\operatorname{absNorm}(P \cap \mathbb{Z})^{\mathrm{count}}`
+there, where $`\mathrm{count}` is the multiplicity of $`P` in $`I`; the coordinate
+product is bounded by {name}`Ideal.absNorm` of $`I`, and injectivity follows by recovering each
+count from a {name}`padicValNat`. -/
 private theorem ideal_ncard_le_prodLeTuples_ncard (F : Type*) [Field F] [NumberField F] {X : ℝ} :
     {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ X}.ncard ≤
       (prodLeTuples (Module.finrank ℚ F) X).ncard := by
@@ -382,8 +392,8 @@ private theorem ideal_ncard_le_prodLeTuples_ncard (F : Type*) [Field F] [NumberF
     exact encodeIdeal_injOn F hI.1 hJ.1 h
 
 open _root_.NumberField in
-/-- In any number field `F`, the set of nonzero integral ideals with norm at most `X` is
-finite, and for `X ≥ 1` its cardinality is at most `X² * 2^[F:ℚ]`. -/
+/-- In any number field {lean}`F`, the set of nonzero integral ideals with norm at most {lean}`X` is
+finite, and for $`X \ge 1` its cardinality is at most $`X^2 \cdot 2^{[F:\mathbb{Q}]}`. -/
 theorem card_ideal_absNorm_le (F : Type*) [Field F] [NumberField F] {X : ℝ} (hX : 1 ≤ X) :
     {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ X}.Finite ∧
       (({I : Ideal (𝓞 F) | I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ X}.ncard : ℝ)) ≤
@@ -400,8 +410,8 @@ theorem card_ideal_absNorm_le (F : Type*) [Field F] [NumberField F] {X : ℝ} (h
 
 /-! ## Consumer forms
 
-These are direct corollaries of `card_ideal_absNorm_le`, packaging its real norm bound as the
-natural-number and degree-monotone forms that later effective estimates carry. -/
+These are direct corollaries of {forward}`card_ideal_absNorm_le`, packaging its real norm bound as
+the natural-number and degree-monotone forms that later effective estimates carry. -/
 
 section Consumer
 
@@ -409,12 +419,12 @@ open scoped _root_.NumberField
 
 open Module _root_.NumberField
 
-/-- The set of nonzero integral ideals of `𝓞 F` with natural norm at most `N`. -/
+/-- The set of nonzero integral ideals of {lean}`𝓞 F` with natural norm at most {lean}`N`. -/
 private abbrev idealsWithAbsNormNatLe (F : Type*) [Field F] [NumberField F] (N : ℕ) :
     Set (Ideal (𝓞 F)) :=
   {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ Ideal.absNorm I ≤ N}
 
-/-- The set of nonzero integral ideals of `𝓞 F` with real norm at most `X`. -/
+/-- The set of nonzero integral ideals of {lean}`𝓞 F` with real norm at most {lean}`X`. -/
 private abbrev idealsWithAbsNormRealLe (F : Type*) [Field F] [NumberField F] (X : ℝ) :
     Set (Ideal (𝓞 F)) :=
   {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ X}
@@ -442,8 +452,8 @@ private theorem ncard_idealsWithAbsNormNatLe_real_le (F : Type*) [Field F] [Numb
   rw [idealsWithAbsNormNatLe_eq_real F N]
   simpa [idealsWithAbsNormRealLe] using (card_ideal_absNorm_le F (X := (N : ℝ)) hN).2
 
-/-- **Natural-number ideal count.** The number of nonzero integral ideals of `𝓞 F` with norm at
-most `N` is at most `N² * 2^[F:ℚ]`. -/
+/-- *Natural-number ideal count.* The number of nonzero integral ideals of {lean}`𝓞 F` with norm at
+most {lean}`N` is at most $`N^2 \cdot 2^{[F:\mathbb{Q}]}`. -/
 theorem ncard_ideal_absNorm_le_nat (F : Type*) [Field F] [NumberField F] (N : ℕ) :
     {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ Ideal.absNorm I ≤ N}.ncard ≤
       N ^ 2 * 2 ^ finrank ℚ F := by
@@ -456,9 +466,9 @@ theorem ncard_ideal_absNorm_le_nat (F : Type*) [Field F] [NumberField F] (N : �
   have hcount' := ncard_idealsWithAbsNormNatLe_real_le F (N := N + 1) hreal
   exact_mod_cast hcount'
 
-/-- If `1 ≤ X` and `[F : ℚ] ≤ n`, then the number of nonzero integral ideals of norm at most
-`X` is at most `X² * 2^n`. This is the degree-monotone form of
-`NumberField.card_ideal_absNorm_le`. -/
+/-- If $`1 \le X` and $`[F : \mathbb{Q}] \le n`, then the number of nonzero integral ideals of norm
+at most {lean}`X` is at most $`X^2 \cdot 2^n`. This is the degree-monotone form of
+{name}`NumberField.card_ideal_absNorm_le`. -/
 theorem ncard_ideal_absNorm_le_of_finrank_le (F : Type*) [Field F] [NumberField F]
     {X : ℝ} {n : ℕ} (hX : 1 ≤ X) (hn : finrank ℚ F ≤ n) :
     (({I : Ideal (𝓞 F) | I ≠ ⊥ ∧ (Ideal.absNorm I : ℝ) ≤ X}.ncard : ℝ)) ≤
@@ -472,7 +482,8 @@ theorem ncard_ideal_absNorm_le_of_finrank_le (F : Type*) [Field F] [NumberField 
       exact mul_le_mul_of_nonneg_left hpow (sq_nonneg X)
 
 /-- Monotone natural-number ideal count: if all ideals under consideration have norm at most
-`N`, and `N ≤ B`, and `[F : ℚ] ≤ n`, then there are at most `B² * 2^n` of them. -/
+{lean}`N`, and $`N \le B`, and $`[F : \mathbb{Q}] \le n`, then there are at most $`B^2 \cdot 2^n` of
+them. -/
 theorem ncard_ideal_absNorm_le_of_nat_le_of_finrank_le
     (F : Type*) [Field F] [NumberField F] {N B n : ℕ} (hN : N ≤ B) (hn : finrank ℚ F ≤ n) :
     {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ Ideal.absNorm I ≤ N}.ncard ≤ B ^ 2 * 2 ^ n := by
@@ -486,8 +497,8 @@ theorem ncard_ideal_absNorm_le_of_nat_le_of_finrank_le
     _ ≤ B ^ 2 * 2 ^ n := by
       exact Nat.mul_le_mul_left (B ^ 2) (Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) hn)
 
-/-- If `[F : ℚ] ≤ n`, then the number of nonzero integral ideals of norm at most `N` is at most
-`N² * 2^n`. -/
+/-- If $`[F : \mathbb{Q}] \le n`, then the number of nonzero integral ideals of norm at most
+{lean}`N` is at most $`N^2 \cdot 2^n`. -/
 theorem ncard_ideal_absNorm_le_nat_of_finrank_le (F : Type*) [Field F] [NumberField F] {N n : ℕ}
     (hn : finrank ℚ F ≤ n) :
     {I : Ideal (𝓞 F) | I ≠ ⊥ ∧ Ideal.absNorm I ≤ N}.ncard ≤ N ^ 2 * 2 ^ n :=

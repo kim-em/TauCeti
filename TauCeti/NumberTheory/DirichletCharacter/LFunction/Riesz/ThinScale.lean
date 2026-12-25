@@ -7,17 +7,19 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # A uniform saving at thin scales
 
-If the logarithm of the conductor is bounded by a power `α`, with `1 / 2 ≤ α < 1`,
+If the logarithm of the conductor is bounded by a power $`\alpha`, with $`1 / 2 \le \alpha < 1`,
 of the logarithm of the cutoff, the mixed exponential from a first Riesz error gives a uniform
-saving at exponent `1 - α`. A possible exceptional-zero contribution with a
+saving at exponent $`1 - \alpha`. A possible exceptional-zero contribution with a
 fixed gap from one is absorbed at the same scale. The exponential rate of the
 saving does not depend on that gap; the threshold does.
 
 The mixed error has the shape of the character prime number theorem of
-Iwaniec–Kowalski, *Analytic Number Theory*, Theorem 5.27, after Riesz smoothing.
+Iwaniec–Kowalski, _Analytic Number Theory_, Theorem 5.27, after Riesz smoothing.
 -/
 
 public section
@@ -42,10 +44,10 @@ private theorem mixed_rate_le {V ℓ α c : ℝ} (hV : 1 ≤ V) (hℓ : 0 ≤ �
     _ = c * (V ^ (1 - α) * V ^ α) := by ring
     _ = _ := by rw [← rpow_add hV₀, sub_add_cancel, rpow_one]
 
-/-- Uniformly for `0 ≤ ℓ ≤ V ^ α`, a polynomial in `ℓ` times the mixed
-exponential, plus a fixed exponentially decreasing error, is eventually at most
-`exp (-(c / 4) * V ^ (1 - α))`. The rate is independent of the rate `d` of the
-second error. In applications `V = log y` and `ℓ = log q`. -/
+/-- Uniformly for $`0 \le \mathcal{l} \le V^{\alpha}`, a polynomial in $`\mathcal{l}` times the
+mixed exponential, plus a fixed exponentially decreasing error, is eventually at most
+$`\exp (-(c / 4) \cdot V^{1 - \alpha})`. The rate is independent of the rate {lean}`d` of the second
+error. In applications $`V = \log y` and $`\mathcal{l} = \log q`. -/
 theorem eventually_riesz_error_profile_le {α c d : ℝ}
     (hα : 1 / 2 ≤ α) (hα₁ : α < 1) (hc : 0 < c) (hd : 0 < d)
     (C D : ℝ) (k : ℕ) :
@@ -119,10 +121,10 @@ private theorem exceptional_riesz_term_le {y β δ : ℝ} (hy : 1 ≤ y) (hδ : 
     _ ≤ (y * exp (-δ * log y)) * (2 / δ) := by gcongr
     _ = _ := by ring
 
-/-- On the thin scale `log q ≤ (log y)^α`, absorb the conductor-dependent bound
+/-- On the thin scale $`\log q \le (\log y)^{\alpha}`, absorb the conductor-dependent bound
 for the first Riesz error and the exceptional-zero term into one unit-constant
-estimate. The exceptional term may be omitted (set `e = 0`). The rate `c / 4`
-is independent of the lower bound `δ` on the exceptional-zero gap. -/
+estimate. The exceptional term may be omitted (set $`e = 0`). The rate $`c / 4`
+is independent of the lower bound {lean}`δ` on the exceptional-zero gap. -/
 theorem eventually_riesz_error_with_exception_le {α c δ : ℝ}
     (hα : 1 / 2 ≤ α) (hα₁ : α < 1) (hc : 0 < c) (hδ : 0 < δ) (C : ℝ) :
     ∀ᶠ y : ℝ in atTop, ∀ q : ℕ, log q ≤ (log y) ^ α →

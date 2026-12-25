@@ -17,41 +17,47 @@ import TauCeti.Analysis.SpecialFunctions.Log.ProdPowDvd
 import TauCeti.NumberTheory.Chebyshev.FinitePrimeSums
 import TauCeti.NumberTheory.Chebyshev.PrimeTail
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.InertPrimeSum.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mertens sum over inert primes of a primitive quadratic character
 
-For a nonprincipal primitive quadratic Dirichlet character `χ` mod `q ≥ 3` and a sufficiently large
-exponent `C` divisible by `3`, the logarithmic reciprocal sum over primes `p ≤ q ^ C` with
-`χ p = -1` carries at most three quarters of the Mertens mass `log (q ^ C)`, up to an additive
-constant depending only on `C`.
+For a nonprincipal primitive quadratic Dirichlet character $`\chi` mod $`q \ge 3` and a sufficiently
+large exponent $`C` divisible by $`3`, the logarithmic reciprocal sum over primes $`p \le q^C` with
+$`\chi p = -1` carries at most three quarters of the Mertens mass $`\log (q^C)`, up to an additive
+constant depending only on $`C`.
 
-Following Green (*On Landau–Siegel zeros*, 2026), let `d ≠ 1` be the squarefree radicand with
-`|d| ≤ q` and `χ p = jacobiSym d p` for odd primes `p`, and set `X = q ^ C`, `R = X`, `S = X / C`,
-and `N = q ^ (2 * (C / 3)) = X ^ (2 / 3)`. Green's Gram determinant construction in
-`TauCeti.NumberTheory.DirichletCharacter.Quadratic.InertPrimeSum.Determinant`
-(`TauCeti.exists_pos_nat_log_le_and_pow_dvd_of_jacobiSym_eq_neg_one`) supplies a positive natural
-number `D` satisfying both the Hadamard upper bound
-`log D ≤ (1 + 1 / C) * (2 / 3 + 1 / (2 * C)) * R ^ 2 * S * log X + O(R ^ 2 * S)` and the
-simultaneous `p`-adic divisibilities `p ^ (2 * ∑_{r, s} min (r / p) (S - 1 - s)) ∣ D` at every
-prime `p` with `jacobiSym d p = -1`. Comparing `∑_p 2 * (∑_{r, s} h) * log p ≤ log D` and dividing
-by `R ^ 2 * S` yields the explicit bound for all `C ≥ 6` divisible by `3`, and specializes at
-`C ≥ 15` (`56 / 75 < 3 / 4`) to `TauCeti.inert_prime_sum_le`.
+Following Green (_On Landau–Siegel zeros_, 2026), let $`d \ne 1` be the squarefree radicand with
+$`|d| \le q` and $`\chi(p) = \operatorname{jacobiSym}(d, p)` for odd primes $`p`, and set
+$`X = q^C`, $`R = X`, $`S = X / C`, and $`N = q^{2 \cdot (C / 3)} = X^{2 / 3}`. Green's Gram
+determinant construction in
+{module}`TauCeti.NumberTheory.DirichletCharacter.Quadratic.InertPrimeSum.Determinant`
+({name}`TauCeti.exists_pos_nat_log_le_and_pow_dvd_of_jacobiSym_eq_neg_one`) supplies a positive
+natural number $`D` satisfying both the Hadamard upper bound
+$`\log D \le (1 + 1 / C) \cdot (2 / 3 + 1 / (2 \cdot C)) \cdot R^2 \cdot S \cdot \log X + O(R^2 \cdot S)`
+and the simultaneous $`p`-adic divisibilities
+$`p^{2 \cdot \sum_{r, s} \min(r / p, S - 1 - s)} \mid D` at every prime $`p` with
+{forward_lean}`jacobiSym d p = -1`. Comparing
+$`\sum_p 2 \cdot (\sum_{r, s} h) \cdot \log p \le \log D` and dividing by $`R^2 \cdot S` yields the
+explicit bound for all $`C \ge 6` divisible by $`3`, and specializes at $`C \ge 15`
+($`56 / 75 < 3 / 4`) to {forward}`TauCeti.inert_prime_sum_le`.
 
 ## Main results
 
-* `TauCeti.sum_primesLE_jacobiSym_eq_neg_one_le`: explicit upper bound on
-  `∑_{2C < p ≤ q^C, (d / p) = -1} log p / p` for any nonsquare `d` with `|d| ≤ q` (`q ≥ 3`) and
-  any `C ≥ 6` divisible by `3`.
-* `DirichletCharacter.IsPrimitive.sum_primesLE_filter_eq_neg_one_le`: explicit upper bound on
-  `∑_{p ≤ q^C, χ p = -1} log p / p` for a primitive nonprincipal quadratic character `χ` mod `q ≠ 0`
-  over any commutative ring, for all `C ≥ 6` divisible by `3`.
-* `TauCeti.inert_prime_sum_le`: for all sufficiently large `C` divisible by `3`, inert primes up to
-  `q ^ C` carry at most `3 / 4 * log (q ^ C) + O_C(1)` of the Mertens mass.
+* {forward}`TauCeti.sum_primesLE_jacobiSym_eq_neg_one_le`: explicit upper bound on
+  $`\sum_{2C < p \le q^C, (d / p) = -1} \log p / p` for any nonsquare $`d` with $`|d| \le q`
+  ($`q \ge 3`) and any $`C \ge 6` divisible by $`3`.
+* {forward}`DirichletCharacter.IsPrimitive.sum_primesLE_filter_eq_neg_one_le`: explicit upper bound
+  on $`\sum_{p \le q^C, \chi p = -1} \log p / p` for a primitive nonprincipal quadratic character
+  $`\chi` mod $`q \ne 0` over any commutative ring, for all $`C \ge 6` divisible by $`3`.
+* {forward}`TauCeti.inert_prime_sum_le`: for all sufficiently large $`C` divisible by $`3`, inert
+  primes up to $`q^C` carry at most $`3 / 4 \cdot \log (q^C) + O_C(1)` of the Mertens mass.
 
 ## References
 
-* B. Green, *On Landau–Siegel zeros*, Hexagon **2610.00311** (2026), Theorem 1.1 and §§2–6.
+* B. Green, _On Landau–Siegel zeros_, Hexagon *2610.00311* (2026), Theorem 1.1 and §§2–6.
 -/
 
 public section
@@ -64,8 +70,8 @@ namespace InertPrimeSum
 
 /-! ### Parameter arithmetic and assembling the Mertens bound -/
 
-/-- Power identities for `X = q ^ C`, `N = q ^ (2 * (C / 3))`, and `u = q ^ (C / 3)` when
-`3 ∣ C`. -/
+/-- Power identities for $`X = q^C`, $`N = q^{2 \cdot (C / 3)}`, and $`u = q^{C / 3}` when
+$`3 \mid C`. -/
 private theorem grid_pow_identities (q : ℕ) {C : ℕ} (hC3 : 3 ∣ C) :
     q ^ C = (q ^ (C / 3)) ^ 3 ∧
       q ^ (2 * (C / 3)) = (q ^ (C / 3)) ^ 2 ∧
@@ -74,8 +80,8 @@ private theorem grid_pow_identities (q : ℕ) {C : ℕ} (hC3 : 3 ∣ C) :
   exact ⟨by rw [← pow_mul, Nat.div_mul_cancel hC3], by rw [mul_comm 2 (C / 3), pow_mul],
     by rw [← pow_mul, ← pow_mul, hexp]⟩
 
-/-- Parameter arithmetic for `X = q ^ C`, `S = X / C`, `N = q ^ (2 * (C / 3))` when `6 ≤ C` and
-`3 ∣ C`. -/
+/-- Parameter arithmetic for $`X = q^C`, $`S = X / C`, $`N = q^{2 \cdot (C / 3)}` when $`6 \le C`
+and $`3 \mid C`. -/
 private theorem grid_deg_lt_cube {q C : ℕ} (hq3 : 3 ≤ q) (hC6 : 6 ≤ C) (hC3 : 3 ∣ C) :
     0 < q ^ C ∧ 0 < q ^ C / C ∧ 0 < q ^ (2 * (C / 3)) ∧
       q ^ (2 * (C / 3)) * ((q ^ C - 1) + (q ^ C / C - 1)) +
@@ -245,8 +251,8 @@ private theorem prime_error_sums_le {P : Finset ℕ} {X S C : ℕ}
   linarith
 
 /-- Quadratic lower bound on the double truncated sum
-`2 * ∑ r ∈ range R, ∑ s ∈ range S, min (r / p) s` in any strictly ordered field `K`:
-`R ^ 2 * S / p - R * S / p - R ^ 2 / p - 2 * R * S - R ^ 3 / p ^ 2` is at most this sum. -/
+{lean}`2 * ∑ r ∈ range R, ∑ s ∈ range S, min (r / p) s` in any strictly ordered field {lean}`K`:
+$`R^2 \cdot S / p - R \cdot S / p - R^2 / p - 2 \cdot R \cdot S - R^3 / p^2` is at most this sum. -/
 private theorem le_two_mul_sum_range_min_div {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (p R S : ℕ) :
     (R : K) ^ 2 * S / p - (R : K) * S / p - (R : K) ^ 2 / p - 2 * R * S - (R : K) ^ 3 / p ^ 2 ≤
@@ -288,7 +294,7 @@ private theorem le_two_mul_sum_range_min_div {K : Type*} [Field K] [LinearOrder 
           nsmul_eq_mul, hsum_r]
     _ ≤ ∑ r ∈ range R, 2 * ∑ s ∈ range S, ((min (r / p) s : ℕ) : K) := sum_le_sum hr_term
 
-/-- Reversed-index `Fin R × Fin S` form of `le_two_mul_sum_range_min_div`. -/
+/-- Reversed-index {lean}`Fin R × Fin S` form of {name}`le_two_mul_sum_range_min_div`. -/
 private theorem le_two_mul_sum_fin_prod_min_div {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (p R S : ℕ) :
     (R : K) ^ 2 * S / p - (R : K) * S / p - (R : K) ^ 2 / p - 2 * R * S - (R : K) ^ 3 / p ^ 2 ≤
@@ -317,12 +323,13 @@ private theorem le_two_mul_sum_fin_prod_min_mul_log {p X S : ℕ} (hp : p.Prime)
 
 end InertPrimeSum
 
-/-- **Explicit Mertens bound for primes with `jacobiSym d p = -1`.** For any nonsquare integer
-`d`, any integer `q ≥ 3` with `|d| ≤ q`, and any exponent `C ≥ 6` divisible by `3`, the sum of
-`log p / p` over primes `2 * C < p ≤ q ^ C` with `jacobiSym d p = -1` is bounded by
-`(1 + 1 / C) * (2 / 3 + 1 / (2 * C)) * log (q ^ C) + (4 * C * log 4 + 4 * log 4 + 15)`. For
-squarefree `d`, the primes with `jacobiSym d p = -1` are exactly the odd primes inert in
-`ℚ(√d)`. -/
+/-- *Explicit Mertens bound for primes with {forward_lean}`jacobiSym d p = -1`.* For any nonsquare
+integer {lean}`d`, any integer $`q \ge 3` with $`|d| \le q`, and any exponent $`C \ge 6` divisible
+by $`3`, the sum of $`\log p / p` over primes $`2 \cdot C < p \le q^C` with
+{forward_lean}`jacobiSym d p = -1` is bounded by
+$`(1 + 1 / C) \cdot (2 / 3 + 1 / (2 \cdot C)) \cdot \log (q^C) + (4 \cdot C \cdot \log 4 + 4 \cdot \log 4 + 15)`.
+For squarefree {lean}`d`, the primes with {forward_lean}`jacobiSym d p = -1` are exactly the odd
+primes inert in $`\mathbb{Q}(\sqrt{d})`. -/
 theorem sum_primesLE_jacobiSym_eq_neg_one_le {d : ℤ} (hd : ¬ IsSquare d)
     {q C : ℕ} (hq3 : 3 ≤ q) (hdq : d.natAbs ≤ q) (hC6 : 6 ≤ C) (hC3 : 3 ∣ C) :
     ∑ p ∈ (Nat.primesLE (q ^ C)).filter (fun p : ℕ ↦ 2 * C < p ∧ jacobiSym d p = -1),
@@ -377,11 +384,12 @@ theorem sum_primesLE_jacobiSym_eq_neg_one_le {d : ℤ} (hd : ¬ IsSquare d)
 end TauCeti
 
 open scoped Classical in
-/-- **Explicit Mertens bound for inert primes of a primitive quadratic character.** Over any
-commutative ring `R`, for any primitive nonprincipal quadratic Dirichlet character `χ` mod `q ≠ 0`
-and any exponent `C ≥ 6` divisible by `3`, the sum of `log p / p` over primes `p ≤ q ^ C` with
-`χ p = -1` is bounded by
-`(1 + 1 / C) * (2 / 3 + 1 / (2 * C)) * log (q ^ C) + (6 * C * log 4 + 4 * log 4 + 15)`. -/
+/-- *Explicit Mertens bound for inert primes of a primitive quadratic character.* Over any
+commutative ring {lean}`R`, for any primitive nonprincipal quadratic Dirichlet character {lean}`χ`
+mod $`q \ne 0` and any exponent $`C \ge 6` divisible by $`3`, the sum of $`\log p / p` over primes
+$`p \le q^C` with $`\chi p = -1` is bounded by
+$`(1 + 1 / C) \cdot (2 / 3 + 1 / (2 \cdot C)) \cdot \log (q^C) + (6 \cdot C \cdot \log 4 + 4 \cdot \log 4 + 15)`.
+-/
 theorem DirichletCharacter.IsPrimitive.sum_primesLE_filter_eq_neg_one_le {R : Type*}
     [CommRing R] {q : ℕ} [NeZero q] {χ : DirichletCharacter R q}
     (hprim : χ.IsPrimitive) (hquad : χ.IsQuadratic) (h1 : χ ≠ 1)
@@ -427,10 +435,10 @@ theorem DirichletCharacter.IsPrimitive.sum_primesLE_filter_eq_neg_one_le {R : Ty
 namespace TauCeti
 
 open scoped Classical in
-/-- **Inert primes carry at most three quarters of the Mertens mass** (Green, Theorem 1.1).
-For every sufficiently large exponent `C` divisible by `3`, there is a constant `K` such that for
-every modulus `q ≥ 3` and every primitive nonprincipal quadratic Dirichlet character `χ` mod `q`,
-`∑_{p ≤ q ^ C, χ p = -1} log p / p ≤ 3 / 4 * log (q ^ C) + K`. -/
+/-- *Inert primes carry at most three quarters of the Mertens mass* (Green, Theorem 1.1). For every
+sufficiently large exponent $`C` divisible by $`3`, there is a constant $`K` such that for every
+modulus $`q \ge 3` and every primitive nonprincipal quadratic Dirichlet character $`\chi` mod $`q`,
+$`\sum_{p \le q^C, \chi p = -1} \log p / p \le 3 / 4 \cdot \log (q^C) + K`. -/
 theorem inert_prime_sum_le :
     ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → 3 ∣ C → ∃ K : ℝ,
       ∀ (q : ℕ) (χ : DirichletCharacter ℂ q),

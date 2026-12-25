@@ -8,19 +8,22 @@ module
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.FiniteFamily.BoundedConductor
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.LocalFactor
 
+set_option doc.verso true
+
 /-!
 # A uniform lower bound near one for quadratic Dirichlet L-functions
 
 When the prime divisors of the level range over a fixed finite set, quadratic Dirichlet
-characters have bounded conductor. Nonvanishing at `1` in the resulting finite family,
+characters have bounded conductor. Nonvanishing at $`1` in the resulting finite family,
 together with a lower bound for the deleted Euler factors, gives a common positive lower bound
-on a neighbourhood of `1`. For principal characters the bound is for the L-function with its
-pole removed and divided by `s`.
+on a neighbourhood of $`1`. For principal characters the bound is for the L-function with its
+pole removed and divided by $`s`.
 
-This is the finite-family input to the near-one logarithmic-derivative estimate in
-lsernau/grh-lean (revision `72fead1`, `New.eventually_norm_logDeriv_entireL_le_near_one`).
-Unlike descent to a fixed level in a modulus tower, the conductor and Euler-factor argument
-also allows the prime support to vary within the given set.
+This is the finite-family input to the near-one logarithmic-derivative estimate in lsernau/grh-lean
+(revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), the source's lemma bounding
+the norm of the logarithmic derivative of the entire L-function near one). Unlike descent to a fixed
+level in a modulus tower, the conductor and Euler-factor argument also allows the prime support to
+vary within the given set.
 -/
 
 public section
@@ -30,10 +33,11 @@ open scoped Topology
 
 namespace TauCeti.DirichletCharacter
 
-/-- For a fixed finite set of primes `S`, the regularized L-functions of all complex characters
-whose square is principal and whose level is supported in `S` are uniformly bounded away from
-zero on a common neighbourhood of `1`. In the principal case the regularized function is the
-pole-removed `LFunctionTrivChar₁` divided by `s`; otherwise it is the ordinary L-function. -/
+/-- For a fixed finite set of primes {lean}`S`, the regularized L-functions of all complex
+characters whose square is principal and whose level is supported in {lean}`S` are uniformly bounded
+away from zero on a common neighbourhood of $`1`. In the principal case the regularized function is
+the pole-removed {name}`LFunctionTrivChar₁` divided by $`s`; otherwise it is the ordinary
+L-function. -/
 theorem exists_pos_eventually_le_norm_regularizedLFunction_of_primeFactors_subset_of_sq_eq_one
     (S : Finset ℕ) :
     ∃ c > (0 : ℝ), ∀ᶠ s : ℂ in 𝓝 1, ∀ (N : ℕ) [NeZero N], N.primeFactors ⊆ S →

@@ -7,37 +7,44 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Analysis.SpecialFunctions.Log.SumLogDiv.Sq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Khinchin's constant
 
-For almost every `x ∈ (0, 1)`, the digit `a ≥ 1` occurs among the continued fraction digits of `x`
-with frequency `log (1 + 1 / (a (a + 2))) / log 2`. Khinchin's constant is the exponential of the
-mean of the logarithm of a digit under these frequencies:
+For almost every $`x \in (0, 1)`, the digit $`a \ge 1` occurs among the continued fraction digits of
+$`x` with frequency $`\log(1 + 1 / (a(a + 2))) / \log 2`. Khinchin's constant is the exponential of
+the mean of the logarithm of a digit under these frequencies:
 
-`K = exp (∑_{a ≥ 1} log a * log (1 + 1 / (a (a + 2))) / log 2)`.
+$`K = \exp\left(\sum_{a \ge 1} \log a \cdot \log\left(1 + \frac{1}{a (a + 2)}\right) / \log 2\right)`.
 
-We index the series by `k = a - 1 ≥ 0`, so the term of index `k` is
-`log (k + 1) * log (1 + 1 / ((k + 1) (k + 3))) / log 2`. The source prints the factor
-`a (a + 1)`; the digit frequency formula that precedes it gives `a (a + 2)`, which we use.
+We index the series by $`k = a - 1 \ge 0`, so the term of index $`k` is
+$`\log(k + 1) \cdot \log(1 + 1 / ((k + 1)(k + 3))) / \log 2`. The source prints the factor
+$`a(a + 1)`; the digit frequency formula that precedes it gives $`a(a + 2)`, which we use.
 
-Since `log (1 + u) ≤ u` for `u ≥ 0` and `(k + 1) (k + 3) ≥ (k + 1) ^ 2`, the term of index `k` is
-at most `log (k + 1) / (k + 1) ^ 2 / log 2`, and the series `∑ log n / n ^ 2` converges.
+Since $`\log (1 + u) \le u` for $`u \ge 0` and $`(k + 1) (k + 3) \ge (k + 1)^2`, the term of index
+$`k` is at most $`\log (k + 1) / (k + 1)^2 / \log 2`, and the series $`\sum \log n / n^2` converges.
 
 ## Main definitions
 
-* `TauCeti.khinchinTerm`: the term of index `k` of the series that defines Khinchin's constant.
-* `TauCeti.khinchinConstant`: Khinchin's constant `exp (∑' k, khinchinTerm k)`.
+* {forward}`TauCeti.khinchinTerm`: the term of index $`k` of the series that defines Khinchin's
+  constant.
+* {forward}`TauCeti.khinchinConstant`: Khinchin's constant
+  {forward_lean (ns := TauCeti)}`Real.exp (∑' k, khinchinTerm k)`.
 
 ## Main statements
 
-* `TauCeti.khinchinTerm_le`: the term of index `k` is at most `log (k + 1) / (k + 1) ^ 2 / log 2`.
-* `TauCeti.summable_khinchinTerm`: the series that defines Khinchin's constant converges.
-* `TauCeti.log_khinchinConstant`: the logarithm of Khinchin's constant is the sum of the series.
-* `TauCeti.khinchinTerm_zero`, `TauCeti.khinchinTerm_one`: the term of the digit `1` is `0`, and
-  the term of the digit `2` is `log (9 / 8)`.
-* `TauCeti.khinchinConstant_pos`, `TauCeti.one_lt_khinchinConstant`: Khinchin's constant is
-  positive and greater than `1`.
+* {forward}`TauCeti.khinchinTerm_le`: the term of index $`k` is at most
+  $`\log (k + 1) / (k + 1)^2 / \log 2`.
+* {forward}`TauCeti.summable_khinchinTerm`: the series that defines Khinchin's constant converges.
+* {forward}`TauCeti.log_khinchinConstant`: the logarithm of Khinchin's constant is the sum of the
+  series.
+* {forward}`TauCeti.khinchinTerm_zero`, {forward}`TauCeti.khinchinTerm_one`: the term of the digit
+  $`1` is $`0`, and the term of the digit $`2` is $`\log (9 / 8)`.
+* {forward}`TauCeti.khinchinConstant_pos`, {forward}`TauCeti.one_lt_khinchinConstant`: Khinchin's
+  constant is positive and greater than $`1`.
 
 ## References
 
@@ -52,23 +59,23 @@ open Real
 
 namespace TauCeti
 
-/-- The term of index `k` of the series that defines Khinchin's constant: for the digit
-`a = k + 1`, it is `logb 2 a * log (1 + 1 / (a (a + 2)))`. -/
+/-- The term of index {lean}`k` of the series that defines Khinchin's constant: for the digit
+$`a = k + 1`, it is $`\operatorname{logb}(2, a) \cdot \log(1 + 1 / (a(a + 2)))`. -/
 noncomputable def khinchinTerm (k : ℕ) : ℝ :=
   logb 2 ((k : ℝ) + 1) * log (1 + 1 / (((k : ℝ) + 1) * ((k : ℝ) + 3)))
 
-/-- The formula of `khinchinTerm` with the base-2 logarithm written as a quotient. -/
+/-- The formula of {name}`khinchinTerm` with the base-2 logarithm written as a quotient. -/
 theorem khinchinTerm_apply (k : ℕ) :
     khinchinTerm k =
       log ((k : ℝ) + 1) * log (1 + 1 / (((k : ℝ) + 1) * ((k : ℝ) + 3))) / log 2 := by
   rw [khinchinTerm, ← log_div_log, div_mul_eq_mul_div]
 
-/-- The term of the digit `1` is `0`. -/
+/-- The term of the digit $`1` is $`0`. -/
 @[simp]
 theorem khinchinTerm_zero : khinchinTerm 0 = 0 := by
   simp [khinchinTerm_apply]
 
-/-- The term of the digit `2` is `log (9 / 8)`. -/
+/-- The term of the digit $`2` is {lean}`log (9 / 8)`. -/
 @[simp]
 theorem khinchinTerm_one : khinchinTerm 1 = log (9 / 8) := by
   rw [khinchinTerm, Nat.cast_one, one_add_one_eq_two, logb_self_eq_one one_lt_two, one_mul]
@@ -84,7 +91,7 @@ theorem khinchinTerm_nonneg (k : ℕ) : 0 ≤ khinchinTerm k := by
   exact div_nonneg (mul_nonneg h1 h2) (log_nonneg one_le_two)
 
 /-- The comparison bound for the terms of the series that defines Khinchin's constant: the term
-of index `k` is at most `log (k + 1) / (k + 1) ^ 2 / log 2`. -/
+of index {lean}`k` is at most {lean}`log (k + 1) / (k + 1) ^ 2 / log 2`. -/
 theorem khinchinTerm_le (k : ℕ) :
     khinchinTerm k ≤ log ((k : ℝ) + 1) / ((k : ℝ) + 1) ^ 2 / log 2 := by
   have hL : 0 ≤ log ((k : ℝ) + 1) := by
@@ -104,12 +111,12 @@ theorem summable_khinchinTerm : Summable khinchinTerm := by
     simpa only [Nat.cast_add_one] using (summable_nat_add_iff 1).mpr summable_log_div_sq
   exact .of_nonneg_of_le khinchinTerm_nonneg khinchinTerm_le (hs.div_const (log 2))
 
-/-- Khinchin's constant: the exponential of the sum over the digits `a ≥ 1` of
-`log a * log (1 + 1 / (a (a + 2))) / log 2`. -/
+/-- Khinchin's constant: the exponential of the sum over the digits $`a \ge 1` of
+$`\log a \cdot \log(1 + 1 / (a(a + 2))) / \log 2`. -/
 noncomputable def khinchinConstant : ℝ :=
   exp (∑' k : ℕ, khinchinTerm k)
 
-/-- The defining formula of `khinchinConstant`. -/
+/-- The defining formula of {name}`khinchinConstant`. -/
 theorem khinchinConstant_def : khinchinConstant = exp (∑' k : ℕ, khinchinTerm k) := by
   rw [khinchinConstant]
 
@@ -117,7 +124,7 @@ theorem khinchinConstant_def : khinchinConstant = exp (∑' k : ℕ, khinchinTer
 theorem log_khinchinConstant : log khinchinConstant = ∑' k : ℕ, khinchinTerm k := by
   rw [khinchinConstant_def, log_exp]
 
-/-- Khinchin's constant is greater than `1`. -/
+/-- Khinchin's constant is greater than $`1`. -/
 theorem one_lt_khinchinConstant : 1 < khinchinConstant := by
   -- The terms are nonnegative and the term of the digit `2` is positive.
   rw [khinchinConstant_def, one_lt_exp_iff]

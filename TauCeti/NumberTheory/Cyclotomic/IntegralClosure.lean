@@ -11,42 +11,47 @@ import TauCeti.Algebra.Algebra.Subalgebra.Adjoin
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.PrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures in prime-power cyclotomic extensions
 
-Let `R` be an integrally closed domain with fraction field `K` in which the rational prime `p` is
-a prime element, for instance `ℤ`, `ℤ_p`, or the ring of integers of a finite unramified extension
-of `ℚ_p`. Let `L` be a `p ^ k`-th cyclotomic extension of `K` and `ζ ∈ L` a primitive
-`p ^ k`-th root of unity. This file shows that the integral closure of `R` in `L` is
-`R[ζ] = R[ζ - 1]`, and that it is free over `R` with power basis
-`1, ζ - 1, …, (ζ - 1) ^ (φ(p ^ k) - 1)`.
-The minimal polynomial of `ζ - 1` over `R` is `Φ_{p ^ k}(X + 1)`, which for `k ≥ 1` is Eisenstein
-at `(p)`.
+Let $`R` be an integrally closed domain with fraction field $`K` in which the rational prime $`p` is
+a prime element, for instance $`\mathbb{Z}`, $`\mathbb{Z}_p`, or the ring of integers of a finite
+unramified extension of $`\mathbb{Q}_p`. Let $`L` be a $`p^k`-th cyclotomic extension of $`K` and
+$`\zeta \in L` a primitive $`p^k`-th root of unity. This file shows that the integral closure of
+$`R` in $`L` is $`R[\zeta] = R[\zeta - 1]`, and that it is free over $`R` with power basis
+$`1, \zeta - 1, \ldots, (\zeta - 1)^{\varphi(p^k) - 1}`. The minimal polynomial of $`\zeta - 1` over
+$`R` is $`\Phi_{p^k}(X + 1)`, which for $`k \ge 1` is Eisenstein at $`(p)`.
 
-Mathlib proves the case `R = ℤ`
-(`IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow` and
-`IsPrimitiveRoot.subOneIntegralPowerBasisOfPrimePow`); the argument here follows it. The
-discriminant of the power basis of `ζ` is `± p ^ m`, so it clears every denominator of an integral
-element up to a power of `p`, and the Eisenstein property of the minimal polynomial of `ζ - 1`
-removes that power of `p`. Over `ℤ_p` this computes the integers of the local cyclotomic fields
-`ℚ_p(ζ_{p ^ k})`.
+Mathlib proves the case $`R = \mathbb{Z}`
+({name (scope := "Mathlib.NumberTheory.NumberField.Cyclotomic.Basic")}`IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow`
+and
+{name (scope := "Mathlib.NumberTheory.NumberField.Cyclotomic.Basic")}`IsPrimitiveRoot.subOneIntegralPowerBasisOfPrimePow`);
+the argument here follows it. The discriminant of the power basis of $`\zeta` is $`\pm p^m`, so it
+clears every denominator of an integral element up to a power of $`p`, and the Eisenstein property
+of the minimal polynomial of $`\zeta - 1` removes that power of $`p`. Over $`\mathbb{Z}_p` this
+computes the integers of the local cyclotomic fields $`\mathbb{Q}_p(\zeta_{p^k})`.
 
 ## Main results
 
-* `IsPrimitiveRoot.minpoly_sub_one_eq_cyclotomic_comp_of_prime`: the minimal polynomial of
-  `ζ - 1` over `R` is `Φ_{p ^ k}(X + 1)`.
-* `IsPrimitiveRoot.isEisensteinAt_minpoly_sub_one`: for `k ≥ 1` it is Eisenstein at `(p)`.
-* `IsPrimitiveRoot.integralClosure_eq_adjoin_sub_one` and
-  `IsPrimitiveRoot.integralClosure_eq_adjoin`: the integral closure of `R` in `L` is
-  `R[ζ - 1] = R[ζ]`.
-* `IsPrimitiveRoot.subOneIntegralClosurePowerBasis`: the power basis of `integralClosure R L`
-  over `R` with generator `ζ - 1` and dimension `φ(p ^ k)`.
+* {forward}`IsPrimitiveRoot.minpoly_sub_one_eq_cyclotomic_comp_of_prime`: the minimal polynomial of
+  $`\zeta - 1` over $`R` is $`\Phi_{p^k}(X + 1)`.
+* {forward}`IsPrimitiveRoot.isEisensteinAt_minpoly_sub_one`: for $`k \ge 1` it is Eisenstein at
+  $`(p)`.
+* {forward}`IsPrimitiveRoot.integralClosure_eq_adjoin_sub_one` and
+  {forward}`IsPrimitiveRoot.integralClosure_eq_adjoin`: the integral closure of $`R` in $`L` is
+  $`R[\zeta - 1] = R[\zeta]`.
+* {forward}`IsPrimitiveRoot.subOneIntegralClosurePowerBasis`: the power basis of
+  $`\operatorname{integralClosure}(R, L)` over $`R` with generator $`\zeta - 1` and dimension
+  $`\varphi(p^k)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Proposition 10.2 (the case `R = ℤ`), and
-  Chapter II, Proposition 7.13 (the case `R = ℤ_p`).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Proposition 10.2 (the case $`R = \mathbb{Z}`),
+  and Chapter II, Proposition 7.13 (the case $`R = \mathbb{Z}_p`).
 -/
 
 public section
@@ -55,8 +60,8 @@ open Polynomial
 
 namespace IsPrimitiveRoot
 
-/-- If `ζ` is a primitive `n`-th root of unity with `0 < n`, then `ζ - 1` is integral over any
-ring `R`. -/
+/-- If {lean}`ζ` is a primitive {lean}`n`-th root of unity with $`0 < n`, then $`\zeta - 1` is
+integral over any ring {lean}`R`. -/
 theorem isIntegral_sub_one {n : ℕ} (R : Type*) {A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     {ζ : A} (hζ : IsPrimitiveRoot ζ n) (hn : 0 < n) : IsIntegral R (ζ - 1) :=
   (hζ.isIntegral (A := R) hn).sub isIntegral_one
@@ -68,9 +73,9 @@ section Minpoly
 
 variable [FaithfulSMul R L]
 
-/-- Let `R` be an integrally closed domain in which `p` is prime, and let `ζ` be a primitive
-`p ^ k`-th root of unity in a field containing `R`. The minimal polynomial of `ζ - 1` over `R` is
-`Φ_{p ^ k}(X + 1)`. -/
+/-- Let {lean}`R` be an integrally closed domain in which {lean}`p` is prime, and let {lean}`ζ` be a
+primitive $`p^k`-th root of unity in a field containing {lean}`R`. The minimal polynomial of
+$`\zeta - 1` over {lean}`R` is $`\Phi_{p^k}(X + 1)`. -/
 theorem minpoly_sub_one_eq_cyclotomic_comp_of_prime (hζ : IsPrimitiveRoot ζ (p ^ k))
     (hpR : Prime (p : R)) : minpoly R (ζ - 1) = (cyclotomic (p ^ k) R).comp (X + 1) := by
   have := IsDomain.of_faithfulSMul R L
@@ -91,8 +96,8 @@ theorem minpoly_sub_one_eq_cyclotomic_comp_of_prime (hζ : IsPrimitiveRoot ζ (p
     map_cyclotomic]
   simp
 
-/-- For `k ≥ 1`, the minimal polynomial `Φ_{p ^ k}(X + 1)` of `ζ - 1` over `R` is Eisenstein at
-`(p)`. -/
+/-- For $`k \ge 1`, the minimal polynomial $`\Phi_{p^k}(X + 1)` of $`\zeta - 1` over {lean}`R` is
+Eisenstein at $`(p)`. -/
 theorem isEisensteinAt_minpoly_sub_one (hζ : IsPrimitiveRoot ζ (p ^ (k + 1)))
     (hpR : Prime (p : R)) : (minpoly R (ζ - 1)).IsEisensteinAt (Ideal.span {(p : R)}) := by
   have := IsDomain.of_faithfulSMul R L
@@ -104,10 +109,10 @@ end Minpoly
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] [Algebra K L]
   [IsScalarTower R K L]
 
-/-- **The integral closure in a prime-power cyclotomic extension.** If `R` is an integrally closed
-domain with fraction field `K` in which `p` is prime, `L` is a `p ^ k`-th cyclotomic extension of
-`K` and `ζ ∈ L` is a primitive `p ^ k`-th root of unity, then the integral closure of `R` in `L`
-is `R[ζ - 1]`. -/
+/-- *The integral closure in a prime-power cyclotomic extension.* If {lean}`R` is an integrally
+closed domain with fraction field {lean}`K` in which {lean}`p` is prime, {lean}`L` is a $`p^k`-th
+cyclotomic extension of {lean}`K` and $`\zeta \in L` is a primitive $`p^k`-th root of unity, then
+the integral closure of {lean}`R` in {lean}`L` is $`R[\zeta - 1]`. -/
 theorem integralClosure_eq_adjoin_sub_one [IsCyclotomicExtension {p ^ k} K L]
     (hζ : IsPrimitiveRoot ζ (p ^ k)) (hpR : Prime (p : R)) :
     integralClosure R L = Algebra.adjoin R {ζ - 1} := by
@@ -143,16 +148,16 @@ theorem integralClosure_eq_adjoin_sub_one [IsCyclotomicExtension {p ^ k} K L]
     exact mem_adjoin_of_smul_prime_pow_smul_of_minpoly_isEisensteinAt hpR hint hz hpm
       (by rw [hζ.subOnePowerBasis_gen K]; exact hζ.isEisensteinAt_minpoly_sub_one R hpR)
 
-/-- The integral closure of `R` in a `p ^ k`-th cyclotomic extension `L` of `K` is `R[ζ]`, for any
-primitive `p ^ k`-th root of unity `ζ ∈ L`. -/
+/-- The integral closure of {lean}`R` in a $`p^k`-th cyclotomic extension {lean}`L` of {lean}`K` is
+$`R[\zeta]`, for any primitive $`p^k`-th root of unity $`\zeta \in L`. -/
 theorem integralClosure_eq_adjoin [IsCyclotomicExtension {p ^ k} K L]
     (hζ : IsPrimitiveRoot ζ (p ^ k)) (hpR : Prime (p : R)) :
     integralClosure R L = Algebra.adjoin R {ζ} :=
   (hζ.integralClosure_eq_adjoin_sub_one R K hpR).trans (TauCeti.Algebra.adjoin_sub_one_eq_adjoin ζ)
 
-/-- The power basis `1, ζ - 1, …, (ζ - 1) ^ (φ(p ^ k) - 1)` of the integral closure of `R` in a
-`p ^ k`-th cyclotomic extension `L` of `K`, where `ζ ∈ L` is a primitive `p ^ k`-th root of
-unity. -/
+/-- The power basis $`1, \zeta - 1, \ldots, (\zeta - 1)^{\varphi(p^k) - 1}` of the integral closure
+of {lean}`R` in a $`p^k`-th cyclotomic extension {lean}`L` of {lean}`K`, where $`\zeta \in L` is a
+primitive $`p^k`-th root of unity. -/
 noncomputable def subOneIntegralClosurePowerBasis [IsCyclotomicExtension {p ^ k} K L]
     (hζ : IsPrimitiveRoot ζ (p ^ k)) (hpR : Prime (p : R)) : PowerBasis R (integralClosure R L) :=
   haveI := FaithfulSMul.of_field_isFractionRing R L K L
@@ -167,8 +172,8 @@ theorem coe_subOneIntegralClosurePowerBasis_gen [IsCyclotomicExtension {p ^ k} K
     ((hζ.subOneIntegralClosurePowerBasis R K hpR).gen : L) = ζ - 1 := by
   simp [subOneIntegralClosurePowerBasis]
 
-/-- The minimal polynomial over `R` of the generator `ζ - 1` of the integral closure is
-`Φ_{p ^ k}(X + 1)`. -/
+/-- The minimal polynomial over {lean}`R` of the generator $`\zeta - 1` of the integral closure is
+$`\Phi_{p^k}(X + 1)`. -/
 theorem minpoly_subOneIntegralClosurePowerBasis_gen [IsCyclotomicExtension {p ^ k} K L]
     (hζ : IsPrimitiveRoot ζ (p ^ k)) (hpR : Prime (p : R)) :
     minpoly R (hζ.subOneIntegralClosurePowerBasis R K hpR).gen =

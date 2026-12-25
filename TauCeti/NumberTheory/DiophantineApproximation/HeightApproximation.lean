@@ -10,33 +10,37 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Exponent
 public import TauCeti.NumberTheory.Height.Rat
 
 import TauCeti.Data.Int.MaxAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational approximation measured by height
 
 The denominator and the naive height of a rational approximant give the same irrationality
-exponent. Near a fixed real number `ξ`, the numerator of `m / n` is bounded by a constant times
-`n`, so replacing `n` by `max |m| n` changes the approximation bound by only a constant.
+exponent. Near a fixed real number $`\xi`, the numerator of $`m / n` is bounded by a constant times
+$`n`, so replacing $`n` by $`\max |m| n` changes the approximation bound by only a constant.
 
-`TauCeti.liouvilleWith_iff_frequently_max` makes this comparison without requiring reduced
-fractions. `LiouvilleWith.infinite_setOf_abs_sub_lt_mulHeight₁_rpow_neg` absorbs the constant by
-slightly decreasing the exponent. `Real.le_irrationalityExponent_iff` characterizes a lower bound
-on the irrationality exponent by infinitely many rational approximations measured using
-`Height.mulHeight₁`. The strict decrease in the exponent is essential: a supremum need not be
-attained, and a constant cannot in general be removed at the endpoint.
+{forward}`TauCeti.liouvilleWith_iff_frequently_max` makes this comparison without requiring reduced
+fractions. {forward}`LiouvilleWith.infinite_setOf_abs_sub_lt_mulHeight₁_rpow_neg` absorbs the
+constant by slightly decreasing the exponent. {forward}`Real.le_irrationalityExponent_iff`
+characterizes a lower bound on the irrationality exponent by infinitely many rational approximations
+measured using {name}`Height.mulHeight₁`. The strict decrease in the exponent is essential: a
+supremum need not be attained, and a constant cannot in general be removed at the endpoint.
 
-`TauCeti.mul_max_abs_rpow_le_norm_sub_of_lt` transfers a lower bound on `‖ξ - α‖` for rationals `ξ`
-in terms of `Height.mulHeight₁` to a lower bound on the integer linear form `x - α y` when
-`|x| < 2 (‖α‖ + 1) |y|`.
+{forward}`TauCeti.mul_max_abs_rpow_le_norm_sub_of_lt` transfers a lower bound on $`\|\xi - \alpha\|`
+for rationals $`\xi` in terms of {name}`Height.mulHeight₁` to a lower bound on the integer linear
+form $`x - \alpha y` when $`|x| < 2 (\|\alpha\| + 1) |y|`.
 
 ## References
 
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), Chapter 3.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), Chapter 3.
 
-The constant-absorption argument follows Mathlib's `LiouvilleWith.frequently_lt_rpow_neg`;
-the passage from denominator bounds to height bounds uses
-`LiouvilleWith.infinite_setOf_abs_sub_lt_rpow_neg` and the height comparison previously used in
-`IsAlgebraic.not_liouvilleWith`.
+The constant-absorption argument follows Mathlib's {name}`LiouvilleWith.frequently_lt_rpow_neg`; the
+passage from denominator bounds to height bounds uses
+{name}`LiouvilleWith.infinite_setOf_abs_sub_lt_rpow_neg` and the height comparison previously used
+in
+{name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Roth.Theorem")}`IsAlgebraic.not_liouvilleWith`.
 -/
 
 public section
@@ -46,7 +50,7 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-- In the Liouville condition, one may replace the denominator by `max |m| n`, even for
+/-- In the Liouville condition, one may replace the denominator by $`\max |m| n`, even for
 fractions that are not reduced. -/
 theorem liouvilleWith_iff_frequently_max {p ξ : ℝ} :
     LiouvilleWith p ξ ↔ ∃ C > 0, ∃ᶠ n : ℕ in atTop, 0 < n ∧
@@ -92,10 +96,11 @@ theorem liouvilleWith_iff_frequently_max {p ξ : ℝ} :
       (Real.rpow_le_rpow (by positivity) (le_max_right _ _) hp)
 
 open Real in
-/-- The case `|x| < 2 (‖α‖ + 1) |y|` of the linear-form bound: if every rational `ξ ≠ α`
-satisfies the rational approximation bound `c₀ H(ξ) ^ (-κ) ≤ ‖ξ - α‖`, then at integers `x`, `y`
-with `|x| < 2 (‖α‖ + 1) |y|`, `x ≠ α y`, the linear form satisfies
-`‖x - α y‖ ≥ c₀ / (2 (‖α‖ + 1)) max(|x|, |y|) ^ (1 - κ)`. -/
+/-- The case $`|x| < 2 (\|\alpha\| + 1) |y|` of the linear-form bound: if every rational
+$`\xi \ne \alpha` satisfies the rational approximation bound
+$`c_0 H(\xi)^{-\kappa} \le \|\xi - \alpha\|`, then at integers {lean}`x`, {lean}`y` with
+$`|x| < 2 (\|\alpha\| + 1) |y|`, $`x \ne \alpha y`, the linear form satisfies
+$`\|x - \alpha y\| \ge c_0 / (2 (\|\alpha\| + 1)) \max(|x|, |y|)^{1 - \kappa}`. -/
 theorem mul_max_abs_rpow_le_norm_sub_of_lt {α : ℂ} {κ c₀ : ℝ} (hκ : 0 ≤ κ) (hc₀ : 0 ≤ c₀)
     (h : ∀ ξ : ℚ, (ξ : ℂ) ≠ α → c₀ * mulHeight₁ ξ ^ (-κ) ≤ ‖(ξ : ℂ) - α‖) {x y : ℤ}
     (hxy : (x : ℂ) - α * y ≠ 0)
@@ -138,8 +143,8 @@ end TauCeti
 
 namespace LiouvilleWith
 
-/-- A Liouville number with exponent `p` has infinitely many rational approximations measured
-by their multiplicative height, for every exponent strictly smaller than `p`. -/
+/-- A Liouville number with exponent {lean}`p` has infinitely many rational approximations measured
+by their multiplicative height, for every exponent strictly smaller than {lean}`p`. -/
 theorem infinite_setOf_abs_sub_lt_mulHeight₁_rpow_neg {p q ξ : ℝ} (h : LiouvilleWith p ξ)
     (hqp : q < p) :
     {r : ℚ | |ξ - r| < mulHeight₁ r ^ (-q)}.Infinite := by
@@ -194,10 +199,11 @@ end LiouvilleWith
 
 namespace Real
 
-/-- An extended nonnegative real `μ` is at most the irrationality exponent of `ξ` exactly when,
-for every real `ν` with `ENNReal.ofReal ν < μ`, infinitely many rational numbers approximate
-`ξ` within `H(r) ^ (-ν)`. Here `H` is the rational height `max |num r| (den r)`; the case
-`μ = ⊤` characterizes Liouville numbers. -/
+/-- An extended nonnegative real {lean}`μ` is at most the irrationality exponent of {lean}`ξ`
+exactly when, for every real $`\nu` with {forward_lean}`ENNReal.ofReal ν < μ`, infinitely many
+rational numbers approximate {lean}`ξ` within $`H(r)^{-\nu}`. Here $`H` is the rational height
+$`\max(|\operatorname{num}(r)|, \operatorname{den}(r))`; the case $`\mu = \top` characterizes
+Liouville numbers. -/
 theorem le_irrationalityExponent_iff (ξ : ℝ) {μ : ℝ≥0∞} :
     μ ≤ TauCeti.irrationalityExponent ξ ↔
       ∀ ν : ℝ, ENNReal.ofReal ν < μ →

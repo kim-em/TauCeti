@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.DirichletCharacter.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing primitive characters at different levels
@@ -21,15 +24,16 @@ Only one of the two characters needs to be quadratic.
 
 ## Main results
 
-* `DirichletCharacter.IsPrimitive.changeLevel_eq_changeLevel_iff`: two primitive characters have
-  equal lifts to a common nonzero level iff their levels and characters agree.
-* `DirichletCharacter.IsPrimitive.eq_primitiveCharacter_of_changeLevel_eq`,
-  `DirichletCharacter.IsPrimitive.level_eq_conductor_of_changeLevel_eq`,
-  `DirichletCharacter.IsPrimitive.apply_intCast_eq_primitiveCharacter_of_changeLevel_eq`: any
-  primitive character `ψ` of level `M ∣ L` (`L ≠ 0`) lifting to `χ` has level `χ.conductor` and
-  coincides with `χ.primitiveCharacter`.
-* `DirichletCharacter.IsPrimitive.mul_eq_one_iff`: the common-level product of two primitive
-  characters, one of them quadratic, is principal iff they coincide.
+* {forward}`DirichletCharacter.IsPrimitive.changeLevel_eq_changeLevel_iff`: two primitive characters
+  have equal lifts to a common nonzero level iff their levels and characters agree.
+* {forward}`DirichletCharacter.IsPrimitive.eq_primitiveCharacter_of_changeLevel_eq`,
+  {forward}`DirichletCharacter.IsPrimitive.level_eq_conductor_of_changeLevel_eq`,
+  {forward}`DirichletCharacter.IsPrimitive.apply_intCast_eq_primitiveCharacter_of_changeLevel_eq`:
+  any primitive character $`\psi` of level $`M \mid L` ($`L \ne 0`) lifting to $`\chi` has level
+  $`\operatorname{conductor}(\chi)` and coincides with the primitive character of $`\chi`,
+  {name}`DirichletCharacter.primitiveCharacter`.
+* {forward}`DirichletCharacter.IsPrimitive.mul_eq_one_iff`: the common-level product of two
+  primitive characters, one of them quadratic, is principal iff they coincide.
 -/
 
 public section
@@ -55,8 +59,9 @@ theorem IsPrimitive.changeLevel_eq_changeLevel_iff [CommMonoidWithZero R] [NeZer
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- A primitive character `ψ` of level `M ∣ L` (`L ≠ 0`) whose lift to level `L` is `χ` has level
-`χ.conductor` and transports along that equality to `χ.primitiveCharacter`. -/
+/-- A primitive character {lean}`ψ` of level $`M \mid L` ($`L \ne 0`) whose lift to level {lean}`L`
+is {lean}`χ` has level {lean}`χ.conductor` and transports along that equality to
+{lean}`χ.primitiveCharacter`. -/
 theorem IsPrimitive.eq_primitiveCharacter_of_changeLevel_eq [CommMonoidWithZero R] [NeZero L]
     {ψ : DirichletCharacter R M} {χ : DirichletCharacter R L}
     (hψ : ψ.IsPrimitive) (hM : M ∣ L) (hind : changeLevel hM ψ = χ) :
@@ -64,16 +69,16 @@ theorem IsPrimitive.eq_primitiveCharacter_of_changeLevel_eq [CommMonoidWithZero 
   (hψ.changeLevel_eq_changeLevel_iff χ.primitiveCharacter_isPrimitive hM
     χ.conductor_dvd_level).mp (hind.trans χ.changeLevel_primitiveCharacter.symm)
 
-/-- A primitive character `ψ` of level `M ∣ L` (`L ≠ 0`) whose lift to level `L` is `χ` has level
-equal to `χ.conductor`. -/
+/-- A primitive character {lean}`ψ` of level $`M \mid L` ($`L \ne 0`) whose lift to level {lean}`L`
+is {lean}`χ` has level equal to {lean}`χ.conductor`. -/
 theorem IsPrimitive.level_eq_conductor_of_changeLevel_eq [CommMonoidWithZero R] [NeZero L]
     {ψ : DirichletCharacter R M} {χ : DirichletCharacter R L}
     (hψ : ψ.IsPrimitive) (hM : M ∣ L) (hind : changeLevel hM ψ = χ) :
     M = χ.conductor :=
   (hψ.eq_primitiveCharacter_of_changeLevel_eq hM hind).1
 
-/-- A primitive character `ψ` of level `M ∣ L` (`L ≠ 0`) whose lift to level `L` is `χ` agrees
-with `χ.primitiveCharacter` on all integers. -/
+/-- A primitive character {lean}`ψ` of level $`M \mid L` ($`L \ne 0`) whose lift to level {lean}`L`
+is {lean}`χ` agrees with {lean}`χ.primitiveCharacter` on all integers. -/
 theorem IsPrimitive.apply_intCast_eq_primitiveCharacter_of_changeLevel_eq
     [CommMonoidWithZero R] [NeZero L]
     {ψ : DirichletCharacter R M} {χ : DirichletCharacter R L}

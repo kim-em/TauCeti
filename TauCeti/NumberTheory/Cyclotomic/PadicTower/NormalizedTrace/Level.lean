@@ -16,48 +16,58 @@ import TauCeti.FieldTheory.Trace
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
 import TauCeti.NumberTheory.Padics.NormedAlgebra
 import TauCeti.RingTheory.RootsOfUnity.Ultrametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tate's normalized traces at every level of the cyclotomic tower over `ℚ_p`
+# Tate's normalized traces at every level of the cyclotomic tower over $`\mathbb{Q}_p`
 
-Let `Ω = PadicAlgCl p`, let `ρ n = compatibleCyclotomicRoot p Ω n` be the chosen compatible
-primitive `p ^ (n + 1)`-th roots of unity, `K n = ℚ_p(ρ n)` the levels of the cyclotomic tower
-(`TauCeti.padicCyclotomicField`) and `K_∞ = ℚ_p(μ_{p^∞})` their union. For each level `n`, Tate's
-normalized trace `R_n : K_∞ → K n` is the restriction of `Algebra.normalizedTrace (K n) Ω`: on a
-level `K m ⊇ K n` it is `[K m : K n]⁻¹ Tr_{K m / K n}`. This file proves the two estimates on
-which Tate's decomposition `K̂_∞ = K n ⊕ ker R_n` of the completed tower rests.
+Let $`\Omega =` {name}`PadicAlgCl` $`p`, let
+$`\rho(n) = \operatorname{compatibleCyclotomicRoot}(p, \Omega, n)` be the chosen compatible
+primitive $`p^{n + 1}`-th roots of unity, $`K n = \mathbb{Q}_p(\rho n)` the levels of the cyclotomic
+tower ({name}`TauCeti.padicCyclotomicField`) and $`K_{\infty} = \mathbb{Q}_p(\mu_{p^{\infty}})`
+their union. For each level $`n`, Tate's normalized trace $`R_n : K_{\infty} \to K n` is the
+restriction of the normalized trace {name}`Algebra.normalizedTrace` from $`\Omega` to $`K n`: on a
+level $`K m \supseteq K n` it is $`[K m : K n]^{-1} \operatorname{Tr}_{K m / K n}`. This file proves
+the two estimates on which Tate's decomposition $`\hat{K}_{\infty} = K n \oplus \ker R_n` of the
+completed tower rests.
 
-*Uniform bounds.* On `K (m + 1)` the normalized trace to `K m` loses at most the factor
-`p ^ (1 / p ^ (m + 1))` in norm. Indeed `K (m + 1)` has the relative `π`-adic expansion
-`x = ∑_{i < p} bᵢ πⁱ`, `bᵢ ∈ K m`, in the uniformizer `π = ρ (m + 1) - 1`, whose terms have
-distinct norms, and `R_m (πⁱ) = (-1) ^ i`. This is the relative form of the expansion over `ℚ_p`
-used for `R_0` in `PadicAlgCl.norm_normalizedTrace_le`. Composing these steps,
-`‖R_n x‖ ≤ p ^ (1 / (p ^ n (p - 1))) ‖x‖` on all of `K_∞`; the constant tends to `1`.
+_Uniform bounds._ On $`K(m + 1)` the normalized trace to $`K m` loses at most the factor
+$`p^{1 / p^{m + 1}}` in norm. Indeed $`K(m + 1)` has the relative $`\pi`-adic expansion
+$`x = \sum_{i < p} b_i \pi^i`, $`b_i \in K m`, in the uniformizer $`\pi = \rho (m + 1) - 1`, whose
+terms have distinct norms, and $`R_m (\pi^i) = (-1)^i`. This is the relative form of the expansion
+over $`\mathbb{Q}_p` used for $`R_0` in
+{name (scope := "TauCeti.NumberTheory.Padics.AlgebraicClosure.NormalizedTrace")}`PadicAlgCl.norm_normalizedTrace_le`.
+Composing these steps, $`\|R_n x\| \le p^{1 / (p^n (p - 1))} \|x\|` on all of $`K_{\infty}`; the
+constant tends to $`1`.
 
-*The inverse of `γ - 1`.* Let `σ` be a `ℚ_p`-automorphism of `Ω` such that each `σ ^ p ^ k` fixes
-`ρ (n + k)` but not `ρ (n + k + 1)`, a topological generator of `Gal(K_∞ / K n)`. A generator `τ`
-of `Gal(K (m + 1) / K m)` satisfies `∑_{i < p} τ ^ i = p R_m` on `K (m + 1)`, so
-`‖x‖ ≤ p ‖τ x - x‖` when `R_m x = 0`. The general normalized-trace summable-loss estimate then gives
-`‖x‖ ≤ p ^ (1 + 1 / (p ^ (n + 1) (p - 1))) ‖σ x - x‖` for every `x ∈ K_∞` with `R_n x = 0`, so
-`σ - 1` is injective on `ker R_n` with inverse bounded independently of `n`.
+_The inverse of $`\gamma - 1`._ Let $`\sigma` be a $`\mathbb{Q}_p`-automorphism of $`\Omega` such
+that each $`\sigma^{p^k}` fixes $`\rho (n + k)` but not $`\rho (n + k + 1)`, a topological generator
+of $`\operatorname{Gal}(K_{\infty} / K n)`. A generator $`\tau` of
+$`\operatorname{Gal}(K(m + 1) / K m)` satisfies $`\sum_{i < p} \tau^i = p R_m` on $`K(m + 1)`, so
+$`\|x\| \le p \|\tau x - x\|` when $`R_m x = 0`. The general normalized-trace summable-loss estimate
+then gives $`\|x\| \le p^{1 + 1 / (p^{n + 1} (p - 1))} \|\sigma x - x\|` for every
+$`x \in K_{\infty}` with $`R_n x = 0`, so $`\sigma - 1` is injective on $`\ker R_n` with inverse
+bounded independently of $`n`.
 
 ## Main results
 
-* `TauCeti.padicCyclotomicField.norm_normalizedTrace_le_of_mem_succ`: the one-step bound.
-* `TauCeti.padicCyclotomicField.norm_normalizedTrace_le_of_mem_cyclotomicTower`: Tate's uniform
-  bound for `R_n` on `ℚ_p(μ_{p^∞})`.
-* `TauCeti.padicCyclotomicField.sum_pow_apply_eq_mul_normalizedTrace`: the sum of the powers of a
-  generator of `Gal(K (m + 1) / K m)` is `p R_m`.
-* `TauCeti.padicCyclotomicField.norm_le_mul_norm_apply_sub_of_normalizedTrace_eq_zero`: the
-  bounded inverse of `σ - 1` on the kernel of `R_n`.
+* {forward}`TauCeti.padicCyclotomicField.norm_normalizedTrace_le_of_mem_succ`: the one-step bound.
+* {forward}`TauCeti.padicCyclotomicField.norm_normalizedTrace_le_of_mem_cyclotomicTower`: Tate's
+  uniform bound for $`R_n` on $`\mathbb{Q}_p(\mu_{p^{\infty}})`.
+* {forward}`TauCeti.padicCyclotomicField.sum_pow_apply_eq_mul_normalizedTrace`: the sum of the
+  powers of a generator of $`\operatorname{Gal}(K(m + 1) / K m)` is $`p R_m`.
+* {forward}`TauCeti.padicCyclotomicField.norm_le_mul_norm_apply_sub_of_normalizedTrace_eq_zero`: the
+  bounded inverse of $`\sigma - 1` on the kernel of $`R_n`.
 
 ## References
 
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966),
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (Driebergen, 1966),
   Springer, 1967, §3.1.
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §14.1,
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §14.1,
   Lemma 14.1.4 and Proposition 14.1.7.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, §4.3.
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, §4.3.
 -/
 
 public section
@@ -75,7 +85,8 @@ local notation "K" => padicCyclotomicField p (PadicAlgCl p)
 
 /-! ### The normalized trace on one step of the tower -/
 
-/-- For `0 < k < p`, the normalized trace from `Ω` to `ℚ_p(ρ m)` kills `ρ (m + 1) ^ k`. -/
+/-- For $`0 < k < p`, the normalized trace from $`\Omega` to $`\mathbb{Q}_p(\rho m)` kills
+$`\rho (m + 1)^k`. -/
 theorem normalizedTrace_compatibleCyclotomicRoot_succ_pow_eq_zero (m : ℕ) {k : ℕ} (hk0 : 0 < k)
     (hkp : k < p) :
     normalizedTrace (K m) Ω (compatibleCyclotomicRoot p Ω (m + 1) ^ k) = 0 := by
@@ -97,8 +108,8 @@ theorem normalizedTrace_compatibleCyclotomicRoot_succ_pow_eq_zero (m : ℕ) {k :
   have : (ξ ^ k - 1) * normalizedTrace (K m) Ω (ζ ^ k) = 0 := by rw [sub_mul, h, one_mul, sub_self]
   exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hne)
 
-/-- For `j < p`, the normalized trace from `Ω` to `ℚ_p(ρ m)` of `(ρ (m + 1) - 1) ^ j` is
-`(-1) ^ j`. -/
+/-- For $`j < p`, the normalized trace from $`\Omega` to $`\mathbb{Q}_p(\rho m)` of
+$`(\rho (m + 1) - 1)^j` is $`(-1)^j`. -/
 theorem normalizedTrace_compatibleCyclotomicRoot_succ_sub_one_pow (m : ℕ) {j : ℕ} (hj : j < p) :
     normalizedTrace (K m) Ω ((compatibleCyclotomicRoot p Ω (m + 1) - 1) ^ j) = (-1) ^ j := by
   -- Expand `(ρ (m + 1) - 1) ^ j` in the powers `ρ (m + 1) ^ i`, `i < p`, with coefficients in
@@ -115,24 +126,24 @@ theorem normalizedTrace_compatibleCyclotomicRoot_succ_sub_one_pow (m : ℕ) {j :
     smul_eq_mul, mul_one, coeff_zero_eq_eval_zero]
   simp
 
-/-- The norm of the uniformizer `ρ (m + 1) - 1` of `ℚ_p(ρ (m + 1))` satisfies
-`‖ρ (m + 1) - 1‖ ^ (p ^ (m + 1) (p - 1)) = p⁻¹`. -/
+/-- The norm of the uniformizer $`\rho (m + 1) - 1` of $`\mathbb{Q}_p(\rho (m + 1))` satisfies
+$`\|\rho (m + 1) - 1\|^{p^{m + 1} (p - 1)} = p^{-1}`. -/
 theorem norm_compatibleCyclotomicRoot_succ_sub_one_pow (m : ℕ) :
     ‖compatibleCyclotomicRoot p Ω (m + 1) - 1‖ ^ (p ^ (m + 1) * (p - 1)) = (p : ℝ)⁻¹ := by
   rw [← Nat.totient_prime_pow_succ (Fact.out : p.Prime),
     (isPrimitiveRoot_compatibleCyclotomicRoot (m + 1)).norm'_sub_one_pow_totient_prime_pow,
     ← map_natCast (algebraMap ℚ_[p] Ω), PadicAlgCl.norm_extends, Padic.norm_p]
 
-/-- The `p - 1`-st power of the norm of `ρ (m + 1) - 1` is `p ^ (-1 / p ^ (m + 1))`. -/
+/-- The $`p - 1`-st power of the norm of $`\rho (m + 1) - 1` is $`p^{-1 / p^{m + 1}}`. -/
 theorem norm_compatibleCyclotomicRoot_succ_sub_one_pow_sub_one (m : ℕ) :
     ‖compatibleCyclotomicRoot p Ω (m + 1) - 1‖ ^ (p - 1) = ((p : ℝ) ^ ((p : ℝ) ^ (m + 1))⁻¹)⁻¹ := by
   rw [← Real.pow_rpow_inv_natCast (pow_nonneg (norm_nonneg _) (p - 1))
     (pow_ne_zero (m + 1) (Fact.out : p.Prime).ne_zero), ← pow_mul, mul_comm (p - 1),
     norm_compatibleCyclotomicRoot_succ_sub_one_pow, Real.inv_rpow (Nat.cast_nonneg p), Nat.cast_pow]
 
-/-- **The one-step estimate for the normalized trace.** On `ℚ_p(ρ (m + 1))` the normalized trace
-to `ℚ_p(ρ m)`, which is `p⁻¹` times the relative trace, loses at most the factor
-`p ^ (1 / p ^ (m + 1))` in norm. -/
+/-- *The one-step estimate for the normalized trace.* On $`\mathbb{Q}_p(\rho (m + 1))` the
+normalized trace to $`\mathbb{Q}_p(\rho m)`, which is $`p^{-1}` times the relative trace, loses at
+most the factor $`p^{1 / p^{m + 1}}` in norm. -/
 theorem norm_normalizedTrace_le_of_mem_succ (m : ℕ) {x : Ω} (hx : x ∈ K (m + 1)) :
     ‖normalizedTrace (K m) Ω x‖ ≤ (p : ℝ) ^ ((p : ℝ) ^ (m + 1))⁻¹ * ‖x‖ := by
   classical
@@ -178,7 +189,7 @@ theorem norm_normalizedTrace_le_of_mem_succ (m : ℕ) {x : Ω} (hx : x ∈ K (m 
 
 /-! ### Uniform bounds -/
 
-/-- The exponents `1 / (p ^ j (p - 1))` telescope: each is `1 / p ^ (j + 1)` plus the next. -/
+/-- The exponents $`1 / (p^j (p - 1))` telescope: each is $`1 / p^{j + 1}` plus the next. -/
 private theorem inv_pow_mul_sub_one_eq (j : ℕ) :
     ((p : ℝ) ^ j * ((p : ℝ) - 1))⁻¹ =
       ((p : ℝ) ^ (j + 1))⁻¹ + ((p : ℝ) ^ (j + 1) * ((p : ℝ) - 1))⁻¹ := by
@@ -188,9 +199,10 @@ private theorem inv_pow_mul_sub_one_eq (j : ℕ) :
   field_simp
   ring
 
-/-- **Tate's uniform bound for the normalized traces.** For every level `n` and every `x` in some
-level `ℚ_p(ρ m)` of the cyclotomic tower, the normalized trace to `ℚ_p(ρ n)` satisfies
-`‖R_n x‖ ≤ p ^ (1 / (p ^ n (p - 1))) ‖x‖`. The constant tends to `1` as `n` grows. -/
+/-- *Tate's uniform bound for the normalized traces.* For every level {lean}`n` and every {lean}`x`
+in some level $`\mathbb{Q}_p(\rho m)` of the cyclotomic tower, the normalized trace to
+$`\mathbb{Q}_p(\rho n)` satisfies $`\|R_n x\| \le p^{1 / (p^n (p - 1))} \|x\|`. The constant tends
+to $`1` as {lean}`n` grows. -/
 theorem norm_normalizedTrace_le_of_mem (n : ℕ) {m : ℕ} {x : Ω} (hx : x ∈ K m) :
     ‖normalizedTrace (K n) Ω x‖ ≤ (p : ℝ) ^ ((p : ℝ) ^ n * ((p : ℝ) - 1))⁻¹ * ‖x‖ := by
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
@@ -223,16 +235,16 @@ theorem norm_normalizedTrace_le_of_mem (n : ℕ) {m : ℕ} {x : Ω} (hx : x ∈ 
       _ = _ := by
           rw [← mul_assoc, ← Real.rpow_add (zero_lt_one.trans hp), ← inv_pow_mul_sub_one_eq]
 
-/-- Tate's uniform bound on the full cyclotomic tower `ℚ_p(μ_{p^∞})`. -/
+/-- Tate's uniform bound on the full cyclotomic tower $`\mathbb{Q}_p(\mu_{p^{\infty}})`. -/
 theorem norm_normalizedTrace_le_of_mem_cyclotomicTower (n : ℕ) {x : Ω}
     (hx : x ∈ cyclotomicTower p ℚ_[p] Ω) :
     ‖normalizedTrace (K n) Ω x‖ ≤ (p : ℝ) ^ ((p : ℝ) ^ n * ((p : ℝ) - 1))⁻¹ * ‖x‖ :=
   have ⟨_, hm⟩ := (mem_cyclotomicTower_iff_exists_mem p Ω).mp hx
   norm_normalizedTrace_le_of_mem p n hm
 
-/-! ### The inverse of `σ - 1` on the trace kernel -/
+/-! ### The inverse of $`\sigma - 1` on the trace kernel -/
 
-/-- The restriction to `K (m + 1)` of an automorphism that fixes `K m` pointwise. -/
+/-- The restriction to $`K(m + 1)` of an automorphism that fixes $`K m` pointwise. -/
 private noncomputable def restrictSucc (m : ℕ) {τ : Ω ≃ₐ[ℚ_[p]] Ω}
     (hfix : τ (compatibleCyclotomicRoot p Ω m) = compatibleCyclotomicRoot p Ω m) :
     K (m + 1) ≃ₐ[K m] K (m + 1) :=
@@ -279,9 +291,11 @@ private theorem orderOf_restrictSucc (m : ℕ) {τ : Ω ≃ₐ[ℚ_[p]] Ω}
     simp only [h, AlgEquiv.one_apply, coe_root] at hh
     exact hh.symm
 
-/-- If a `ℚ_p`-automorphism `τ` of `Ω` fixes `ρ m` but not `ρ (m + 1)`, then on
-`ℚ_p(ρ (m + 1))` the sum of its first `p` powers is `p` times the normalized trace to
-`ℚ_p(ρ m)`: `τ` generates `Gal(ℚ_p(ρ (m + 1)) / ℚ_p(ρ m))`, a group of order `p`. -/
+/-- If a $`\mathbb{Q}_p`-automorphism {lean}`τ` of $`\Omega` fixes $`\rho m` but not
+$`\rho (m + 1)`, then on $`\mathbb{Q}_p(\rho (m + 1))` the sum of its first {lean}`p` powers is
+{lean}`p` times the normalized trace to $`\mathbb{Q}_p(\rho m)`: {lean}`τ` generates
+$`\operatorname{Gal}(\mathbb{Q}_p(\rho (m + 1)) / \mathbb{Q}_p(\rho m))`, a group of order
+{lean}`p`. -/
 theorem sum_pow_apply_eq_mul_normalizedTrace (m : ℕ) {τ : Ω ≃ₐ[ℚ_[p]] Ω}
     (hfix : τ (compatibleCyclotomicRoot p Ω m) = compatibleCyclotomicRoot p Ω m)
     (hmove : τ (compatibleCyclotomicRoot p Ω (m + 1)) ≠ compatibleCyclotomicRoot p Ω (m + 1))
@@ -311,9 +325,9 @@ theorem sum_pow_apply_eq_mul_normalizedTrace (m : ℕ) {τ : Ω ≃ₐ[ℚ_[p]] 
     _ = p * normalizedTrace (K m) Ω x := by
       rw [htr, map_mul, map_natCast, IntermediateField.algebraMap_apply]
 
-/-- **Tate's estimate at one step.** If a `ℚ_p`-automorphism `τ` of `Ω` fixes `ρ m` but not
-`ρ (m + 1)`, then every `x ∈ ℚ_p(ρ (m + 1))` of normalized trace zero to `ℚ_p(ρ m)` satisfies
-`‖x‖ ≤ p ‖τ x - x‖`. -/
+/-- *Tate's estimate at one step.* If a $`\mathbb{Q}_p`-automorphism {lean}`τ` of $`\Omega` fixes
+$`\rho m` but not $`\rho (m + 1)`, then every $`x \in \mathbb{Q}_p(\rho (m + 1))` of normalized
+trace zero to $`\mathbb{Q}_p(\rho m)` satisfies $`\|x\| \le p \|\tau x - x\|`. -/
 theorem norm_le_mul_norm_apply_sub_of_mem_succ (m : ℕ) {τ : Ω ≃ₐ[ℚ_[p]] Ω}
     (hfix : τ (compatibleCyclotomicRoot p Ω m) = compatibleCyclotomicRoot p Ω m)
     (hmove : τ (compatibleCyclotomicRoot p Ω (m + 1)) ≠ compatibleCyclotomicRoot p Ω (m + 1))
@@ -340,8 +354,8 @@ theorem norm_le_mul_norm_apply_sub_of_mem_succ (m : ℕ) {τ : Ω ≃ₐ[ℚ_[p]
   rw [coe_restrictSucc_apply p m hfix y] at h
   simpa only [y, Subtype.coe_mk] using h
 
-/-- For `x ∈ ℚ_p(ρ (m + 1))`, `‖x - R_m x‖ ≤ p ^ (1 / p ^ (m + 1)) ‖x‖`, where `R_m` is the
-normalized trace to `ℚ_p(ρ m)`. -/
+/-- For $`x \in \mathbb{Q}_p(\rho (m + 1))`, $`\|x - R_m x\| \le p^{1 / p^{m + 1}} \|x\|`, where
+$`R_m` is the normalized trace to $`\mathbb{Q}_p(\rho m)`. -/
 theorem norm_sub_normalizedTrace_le_of_mem_succ (m : ℕ) {x : Ω} (hx : x ∈ K (m + 1)) :
     ‖x - normalizedTrace (K m) Ω x‖ ≤ (p : ℝ) ^ ((p : ℝ) ^ (m + 1))⁻¹ * ‖x‖ :=
   calc
@@ -353,12 +367,15 @@ theorem norm_sub_normalizedTrace_le_of_mem_succ (m : ℕ) {x : Ω} (hx : x ∈ K
         (by exact_mod_cast (Fact.out : p.Prime).one_lt.le) (by positivity)))
       (norm_normalizedTrace_le_of_mem_succ p m hx)
 
-/-- **Tate's bounded inverse of `γ - 1` on the trace kernel.** Let `σ` be a `ℚ_p`-automorphism of
-`Ω` such that, for every `k`, the power `σ ^ p ^ k` fixes `ρ (n + k)` but not `ρ (n + k + 1)`, so
-that it generates `Gal(ℚ_p(ρ (n + k + 1)) / ℚ_p(ρ (n + k)))`. Then every `x ∈ ℚ_p(μ_{p^∞})` with
-`R_n x = 0` satisfies `‖x‖ ≤ p ^ (1 + 1 / (p ^ (n + 1) (p - 1))) ‖σ x - x‖`. In particular `σ - 1`
-is injective on the kernel of `R_n`, with inverse bounded by `p ^ 2` independently of `n`. (For
-`p = 2` and `n = 0` no such `σ` exists: `Gal(ℚ_2(μ_{2^∞}) / ℚ_2)` is not procyclic.) -/
+/-- *Tate's bounded inverse of $`\gamma - 1` on the trace kernel.* Let {lean}`σ` be a
+$`\mathbb{Q}_p`-automorphism of $`\Omega` such that, for every $`k`, the power $`\sigma^{p^k}` fixes
+$`\rho (n + k)` but not $`\rho (n + k + 1)`, so that it generates
+$`\operatorname{Gal}(\mathbb{Q}_p(\rho (n + k + 1)) / \mathbb{Q}_p(\rho (n + k)))`. Then every
+$`x \in \mathbb{Q}_p(\mu_{p^{\infty}})` with $`R_n x = 0` satisfies
+$`\|x\| \le p^{1 + 1 / (p^{n + 1} (p - 1))} \|\sigma x - x\|`. In particular $`\sigma - 1` is
+injective on the kernel of $`R_n`, with inverse bounded by $`p^2` independently of {lean}`n`. (For
+$`p = 2` and $`n = 0` no such {lean}`σ` exists:
+$`\operatorname{Gal}(\mathbb{Q}_2(\mu_{2^{\infty}}) / \mathbb{Q}_2)` is not procyclic.) -/
 theorem norm_le_mul_norm_apply_sub_of_normalizedTrace_eq_zero (n : ℕ) {σ : Ω ≃ₐ[ℚ_[p]] Ω}
     (hσ : ∀ k, (σ ^ p ^ k) (compatibleCyclotomicRoot p Ω (n + k)) =
         compatibleCyclotomicRoot p Ω (n + k) ∧

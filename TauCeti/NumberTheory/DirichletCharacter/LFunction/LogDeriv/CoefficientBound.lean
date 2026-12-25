@@ -14,21 +14,23 @@ import TauCeti.Analysis.Complex.Taylor.LogDeriv
 import TauCeti.Analysis.Meromorphic.Divisor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.PoleClearedGrowth
 
+set_option doc.verso true
+
 /-!
 # Taylor coefficient bounds for Dirichlet logarithmic derivatives
 
-At a centre right of the line `Re s = 1`, the coefficients of `−L′/L` consist of the
-principal-character pole, the divisor-weighted reciprocal powers of the zeros in a disc of
-radius `b`, and an error `O(log(q (|Im z| + 2)) / a^k)` for any Cauchy radius `0 < a < b`, which
-decays geometrically when `a > 1`. The divisor is that of the entire function
-`DirichletCharacter.entireLFunction`, so it has no spurious zero at `1` even for the principal
-character. This is the local expansion used in the Deuring–Heilbronn argument.
+At a centre right of the line $`\operatorname{Re} s = 1`, the coefficients of $`-L'/L` consist of
+the principal-character pole, the divisor-weighted reciprocal powers of the zeros in a disc of
+radius $`b`, and an error $`O(\log(q (|\operatorname{Im} z| + 2)) / a^k)` for any Cauchy radius
+$`0 < a < b`, which decays geometrically when $`a > 1`. The divisor is that of the entire function
+{name}`DirichletCharacter.entireLFunction`, so it has no spurious zero at $`1` even for the
+principal character. This is the local expansion used in the Deuring–Heilbronn argument.
 
-The coefficient convention is that of `DirichletCharacter.negLogDerivTaylorCoeff`, and the
+The coefficient convention is that of {name}`DirichletCharacter.negLogDerivTaylorCoeff`, and the
 estimate uses Landau's local lemma in the form of
-`AnalyticOnNhd.norm_neg_one_pow_mul_iteratedDeriv_logDeriv_div_factorial_sub_finsum_divisor_le`.
+{name}`AnalyticOnNhd.norm_neg_one_pow_mul_iteratedDeriv_logDeriv_div_factorial_sub_finsum_divisor_le`.
 The matching count of the zeros in the disc, by Jensen's formula, is
-`DirichletCharacter.exists_sum_divisor_entireLFunction_le`.
+{name (scope := "TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Local")}`DirichletCharacter.exists_sum_divisor_entireLFunction_le`.
 -/
 
 public section
@@ -39,8 +41,8 @@ open scoped Topology
 namespace DirichletCharacter
 
 open Classical in
-/-- For `Re z > 1`, the Taylor coefficient of `−L′/L` in `z - s` is the coefficient of the
-principal pole minus that of `logDeriv` of the pole-cleared L-function. -/
+/-- For $`\operatorname{Re} z > 1`, the Taylor coefficient of $`-L'/L` in $`z - s` is the
+coefficient of the principal pole minus that of {name}`logDeriv` of the pole-cleared L-function. -/
 theorem negLogDerivTaylorCoeff_eq_pole_sub_iteratedDeriv_logDeriv_entireLFunction {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) {z : ℂ} (hz : 1 < z.re) (k : ℕ) :
     χ.negLogDerivTaylorCoeff k z =
@@ -71,11 +73,11 @@ theorem negLogDerivTaylorCoeff_eq_pole_sub_iteratedDeriv_logDeriv_entireLFunctio
   linear_combination (δ / (z - 1) ^ (k + 1)) * hcancel
 
 open Classical in
-/-- The Taylor expansion at any centre on a fixed line `Re z = σ > 1`, with a
-level-uniform error bounded by `C log(q (|Im z| + 2)) / a^k`. The zero terms are taken
-from the divisor of the
-pole-cleared L-function on `closedBall z b`, which counts the deleted Euler-factor zeros
-as well. Taking `σ = a = 2` and `b = 3` gives an error `C log(q (|Im z| + 2)) 2⁻ᵏ`. -/
+/-- The Taylor expansion at any centre on a fixed line $`\operatorname{Re} z = \sigma > 1`, with a
+level-uniform error bounded by $`C \log(q (|\operatorname{Im} z| + 2)) / a^k`. The zero terms are
+taken from the divisor of the pole-cleared L-function on $`\operatorname{closedBall}(z, b)`, which
+counts the deleted Euler-factor zeros as well. Taking $`\sigma = a = 2` and $`b = 3` gives an error
+$`C \log(q (|\operatorname{Im} z| + 2)) 2^{-k}`. -/
 theorem exists_norm_negLogDerivTaylorCoeff_sub_pole_add_divisor_le_log
     {σ a b : ℝ} (hσ : 1 < σ) (ha : 0 < a) (hab : a < b) :
     ∃ C : ℝ, ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {z : ℂ}, z.re = σ →

@@ -13,58 +13,69 @@ import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.SpecialFunctions.Log.MultiplicativeGap
 import TauCeti.NumberTheory.Height.FundamentalInequality
 import TauCeti.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong gap principle for Roth's inequality over a number field
 
-Let `K` be a number field, `F` a field extension of `K`, and fix finite sets `Sinf` of infinite
-places and `Sfin` of finite places of `K`, at each such place `v` an absolute value `w v` of `F`
-lying over `v` and a target `α v ∈ F`. Roth's inequality for `β ∈ K` with exponent `κ` is
+Let $`K` be a number field, $`F` a field extension of $`K`, and fix finite sets $`\mathrm{Sinf}` of
+infinite places and $`\mathrm{Sfin}` of finite places of $`K`, at each such place $`v` an absolute
+value $`w(v)` of $`F` lying over $`v` and a target $`\alpha v \in F`. Roth's inequality for
+$`\beta \in K` with exponent $`\kappa` is
 
-`(∏ v ∈ Sinf, min 1 (w v (β - α v)) ^ mult v) * ∏ v ∈ Sfin, min 1 (w v (β - α v)) ≤ H(β) ^ (-κ)`,
+$`\left(\prod_{v \in \mathrm{Sinf}} \min(1, w(v)(\beta - \alpha(v)))^{\operatorname{mult}(v)}\right) \cdot \prod_{v \in \mathrm{Sfin}} \min(1, w(v)(\beta - \alpha(v))) \le H(\beta)^{-\kappa}`,
 
-with `H = mulHeight₁` the relative height. Its local factors are indexed by the disjoint union
-`Sinf ⊕ Sfin` of the two sets of places (`NumberField.approxFactor`), and the class
-`NumberField.approxClass` of `β` at side `1 / N` is the class `TauCeti.profileClass` of this
-family: the cell of side `1 / N` containing its logarithmic profile, or a corner of the simplex
-when `β` is one of the targets.
+with $`H` = {name}`Height.mulHeight₁` the relative height. Its local factors are indexed by the
+disjoint union $`\mathrm{Sinf} \oplus \mathrm{Sfin}` of the two sets of places
+({name}`NumberField.approxFactor`), and the class {name}`NumberField.approxClass` of $`\beta` at
+side $`1 / N` is the class {name}`TauCeti.profileClass` of this family: the cell of side $`1 / N`
+containing its logarithmic profile, or a corner of the simplex when $`\beta` is one of the targets.
 
-Two distinct solutions in one class are far apart in height. If `β ≠ β'` lie in one class with
-`h(β) ≤ h(β')`, then, in absolute logarithmic heights,
+Two distinct solutions in one class are far apart in height. If $`\beta \ne \beta'` lie in one class
+with $`h(\beta) \le h(\beta')`, then, in absolute logarithmic heights,
 
-`h(β') ≥ ((1 - |S| / N) κ - 1) h(β) - log 4`,
+$`h(\beta') \ge ((1 - |S| / N) \kappa - 1) h(\beta) - \log 4`,
 
-where `|S|` is the number of places. At every place the truncated distance `min 1 |β - β'|_v`
-is at most the larger of the local factors of `β` and `β'`, times `2` at an infinite place, and
-in one class both local factors are at most a power of `H(β)` fixed by the class. The
-fundamental inequality for `β - β' ∈ K` bounds the product of the truncated distances below by
-`H(β - β')⁻¹`, and `H(β - β') ≤ 2 ^ [K : ℚ] H(β) H(β')`. The class enters through the upper half of
-Bombieri–Gubler (6.9), which bounds every local factor by a power of the product, and through
-(6.10), which says that the exponents add up to at least `1 - |S| / N`.
+where $`|S|` is the number of places. At every place the truncated distance
+$`\min 1 |\beta - \beta'|_v` is at most the larger of the local factors of $`\beta` and $`\beta'`,
+times $`2` at an infinite place, and in one class both local factors are at most a power of
+$`H(\beta)` fixed by the class. The fundamental inequality for $`\beta - \beta' \in K` bounds the
+product of the truncated distances below by $`H(\beta - \beta')^{-1}`, and
+$`H(\beta - \beta') \le 2^{[K : \mathbb{Q}]} H(\beta) H(\beta')`. The class enters through the upper
+half of Bombieri–Gubler (6.9), which bounds every local factor by a power of the product, and
+through (6.10), which says that the exponents add up to at least $`1 - |S| / N`.
 
-For `c = (1 - |S| / N) κ - 1 > 1` the gap is multiplicative above a threshold, so the set of
-solutions whose height lies in a window `(X, A X]` has `Set.ncard` at most
-`⌈log A / log ((c + 1) / 2)⌉` times the number of classes. Since `Set.ncard` is `0` on infinite
-sets, this does not prove that the set is finite; finiteness (from Northcott) is not proved here.
+For $`c = (1 - |S| / N) \kappa - 1 > 1` the gap is multiplicative above a threshold, so the set of
+solutions whose height lies in a window $`(X, A X]` has {name}`Set.ncard` at most
+$`\lceil\log A / \log ((c + 1) / 2)\rceil` times the number of classes. Since {name}`Set.ncard` is
+$`0` on infinite sets, this does not prove that the set is finite; finiteness (from Northcott) is
+not proved here.
 
 ## Main results
 
-* `NumberField.mulHeight₁_rpow_le_four_pow_mul_mulHeight₁_of_approxClass_eq`: the gap principle
-  in relative multiplicative heights, `H(β) ^ ((1 - |S| / N) κ - 1) ≤ 4 ^ [K : ℚ] H(β')`.
-* `NumberField.mul_absLogHeight₁_sub_le_of_approxClass_eq`: the strong gap principle in absolute
-  logarithmic heights.
-* `NumberField.ncard_setOf_absLogHeight₁_mem_Ioc_le`: the count of the solutions whose absolute
-  logarithmic height lies in a window.
+* {forward}`NumberField.mulHeight₁_rpow_le_four_pow_mul_mulHeight₁_of_approxClass_eq`: the gap
+  principle in relative multiplicative heights,
+  $`H(\beta)^{(1 - |S| / N) \kappa - 1} \le 4^{[K : \mathbb{Q}]} H(\beta')`.
+* {forward}`NumberField.mul_absLogHeight₁_sub_le_of_approxClass_eq`: the strong gap principle in
+  absolute logarithmic heights.
+* {forward}`NumberField.ncard_setOf_absLogHeight₁_mem_Ioc_le`: the count of the solutions whose
+  absolute logarithmic height lies in a window.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Lemma 6.5.6 and Theorem 6.5.4.
-* H. Davenport and K. F. Roth, *Rational approximations to algebraic numbers*, Mathematika 2
+* H. Davenport and K. F. Roth, _Rational approximations to algebraic numbers_, Mathematika 2
   (1955).
-* The statements follow Ralf Stephan's formalization `DiophantineApproximation/GapPrinciple.lean`
-  and `DiophantineApproximation/CountingApproximations.lean` in `rwst/Subspace-Theorems` at
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* The statements follow Ralf Stephan's formalization
+  [DiophantineApproximation/GapPrinciple.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GapPrinciple.lean)
+  and
+  [DiophantineApproximation/CountingApproximations.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/CountingApproximations.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0).
 -/
 
 public section
@@ -79,8 +90,9 @@ variable {Sinf : Finset (InfinitePlace K)} {Sfin : Finset (FinitePlace K)}
 
 /-! ### The gap principle -/
 
-/-- At a place of `Sinf`, the truncated local factor of `β - β'`, with exponent `mult v`, is at
-most `2 ^ mult v` times the larger of the local approximation factors of `β` and `β'`. -/
+/-- At a place of {lean}`Sinf`, the truncated local factor of $`\beta - \beta'`, with exponent
+$`\operatorname{mult}(v)`, is at most $`2^{\operatorname{mult}(v)}` times the larger of the local
+approximation factors of {lean}`β` and {lean}`β'`. -/
 private theorem min_one_apply_sub_pow_le_inl (v : Sinf) [(w v.val.val).LiesOver v.val.val]
     (β β' : K) :
     min 1 (v.val (β - β')) ^ v.val.mult ≤ 2 ^ v.val.mult *
@@ -103,9 +115,9 @@ private theorem min_one_apply_sub_pow_le_inl (v : Sinf) [(w v.val.val).LiesOver 
   rw [approxFactor_inl, approxFactor_inl, ← max_pow_of_nonneg h₀ h₀', ← mul_pow]
   exact pow_le_pow_left₀ (le_min zero_le_one (apply_nonneg _ _)) hmin _
 
-/-- At a place of `Sfin`, the truncated local factor of `β - β'` is at most the larger of the
-local approximation factors of `β` and `β'`, since an absolute value over a finite place is
-nonarchimedean. -/
+/-- At a place of {lean}`Sfin`, the truncated local factor of $`\beta - \beta'` is at most the
+larger of the local approximation factors of {lean}`β` and {lean}`β'`, since an absolute value over
+a finite place is nonarchimedean. -/
 private theorem min_one_apply_sub_le_inr (v : Sfin) [(w v.val.val).LiesOver v.val.val] (β β' : K) :
     min 1 (v.val (β - β')) ≤
       max (approxFactor Sinf Sfin w α β (.inr v)) (approxFactor Sinf Sfin w α β' (.inr v)) := by
@@ -122,7 +134,8 @@ private theorem min_one_apply_sub_le_inr (v : Sfin) [(w v.val.val).LiesOver v.va
   exact min_le_min_left 1 hsub
 
 /-- Under the hypotheses of the gap principle, the larger of the local approximation factors of
-`β` and `β'` at a place is at most `H(β) ^ (-κ c / N)`, where `c` is the common class. -/
+{lean}`β` and {lean}`β'` at a place is at most $`H(\beta)^{-\kappa c / N}`, where $`c` is the common
+class. -/
 private theorem max_approxFactor_le {N : ℕ} {κ : ℝ} (hκ : 0 ≤ κ) {β β' : K}
     (hβ : ∏ a, approxFactor Sinf Sfin w α β a ≤ mulHeight₁ β ^ (-κ))
     (hβ' : ∏ a, approxFactor Sinf Sfin w α β' a ≤ mulHeight₁ β' ^ (-κ))
@@ -136,8 +149,8 @@ private theorem max_approxFactor_le {N : ℕ} {κ : ℝ} (hκ : 0 ≤ κ) {β β
   exact rpow_le_rpow (by positivity)
     (rpow_le_rpow_of_nonpos (mulHeight₁_pos β) hle (neg_nonpos.mpr hκ)) (by positivity)
 
-/-- The product over the places of the bounds of `max_approxFactor_le` is at most
-`H(β) ^ (-(1 - |S| / N) κ)`, by (6.10). -/
+/-- The product over the places of the bounds of {name}`max_approxFactor_le` is at most
+$`H(\beta)^{-(1 - |S| / N) \kappa}`, by (6.10). -/
 private theorem prod_rpow_approxClass_le {N : ℕ} (hN : 0 < N) {κ : ℝ} (hκ : 0 ≤ κ) {β : K}
     (hβ : ∏ a, approxFactor Sinf Sfin w α β a ≤ mulHeight₁ β ^ (-κ)) :
     ∏ a, (mulHeight₁ β ^ (-κ)) ^ ((approxClass Sinf Sfin w α N β a : ℝ) / N) ≤
@@ -155,9 +168,9 @@ private theorem prod_rpow_approxClass_le {N : ℕ} (hN : 0 < N) {κ : ℝ} (hκ 
     hβ.trans_lt (rpow_lt_one_of_one_lt_of_neg hH1 (neg_neg_of_pos hκ))
   exact one_sub_card_div_lt_sum_approxClass_div w α hN hprod
 
-/-- The fundamental inequality for `β - β'` under the hypotheses of the gap principle: the
-local factors of `β - β'` at the places of `Sinf` and `Sfin` are bounded by those of `β` and
-`β'`, which one class pins to powers of `H(β)`. -/
+/-- The fundamental inequality for $`\beta - \beta'` under the hypotheses of the gap principle: the
+local factors of $`\beta - \beta'` at the places of {lean}`Sinf` and {lean}`Sfin` are bounded by
+those of {lean}`β` and {lean}`β'`, which one class pins to powers of $`H(\beta)`. -/
 private theorem inv_mulHeight₁_sub_le
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     {N : ℕ} (hN : 0 < N) {κ : ℝ} (hκ : 0 ≤ κ) {β β' : K} (hne : β ≠ β')
@@ -201,11 +214,12 @@ private theorem inv_mulHeight₁_sub_le
     _ = 2 ^ finrank ℚ K * ∏ a, B a := by rw [Fintype.prod_sum_type, mul_assoc]
     _ ≤ _ := mul_le_mul_of_nonneg_left (prod_rpow_approxClass_le w α hN hκ hβ) (by positivity)
 
-/-- **The gap principle in relative multiplicative heights.** Let `w v` lie over `v` at every
-place of `Sinf` and `Sfin`, let `0 < N` and `0 ≤ κ`, and let `β ≠ β'` be two solutions of Roth's
-inequality with exponent `κ` in one approximation class of side `1 / N`, with
-`H(β) ≤ H(β')`. Then `H(β) ^ ((1 - |S| / N) κ - 1) ≤ 4 ^ [K : ℚ] H(β')`, where `|S|` is the number
-of places of `Sinf` and `Sfin` and `H` is the relative height. -/
+/-- *The gap principle in relative multiplicative heights.* Let $`w(v)` lie over $`v` at every place
+of {lean}`Sinf` and {lean}`Sfin`, let $`0 < N` and $`0 \le \kappa`, and let $`\beta \ne \beta'` be
+two solutions of Roth's inequality with exponent {lean}`κ` in one approximation class of side
+$`1 / N`, with $`H(\beta) \le H(\beta')`. Then
+$`H(\beta)^{(1 - |S| / N) \kappa - 1} \le 4^{[K : \mathbb{Q}]} H(\beta')`, where $`|S|` is the
+number of places of {lean}`Sinf` and {lean}`Sfin` and $`H` is the relative height. -/
 theorem mulHeight₁_rpow_le_four_pow_mul_mulHeight₁_of_approxClass_eq
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     {N : ℕ} (hN : 0 < N) {κ : ℝ} (hκ : 0 ≤ κ) {β β' : K} (hne : β ≠ β')
@@ -236,11 +250,12 @@ theorem mulHeight₁_rpow_le_four_pow_mul_mulHeight₁_of_approxClass_eq
     _ = 4 ^ finrank ℚ K * mulHeight₁ β' := by
         rw [mul_left_comm, hcancel, mul_one]
 
-/-- **The strong gap principle** (Bombieri–Gubler, Lemma 6.5.6). Let `w v` lie over `v` at every
-place of `Sinf` and `Sfin`, let `0 < N` and `0 ≤ κ`, and let `β ≠ β'` be two solutions of Roth's
-inequality with exponent `κ` in one approximation class of side `1 / N`, with `h(β) ≤ h(β')` in
-absolute logarithmic heights. Then `h(β') ≥ ((1 - |S| / N) κ - 1) h(β) - log 4`, where `|S|` is
-the number of places of `Sinf` and `Sfin`. -/
+/-- *The strong gap principle* (Bombieri–Gubler, Lemma 6.5.6). Let $`w(v)` lie over $`v` at every
+place of {lean}`Sinf` and {lean}`Sfin`, let $`0 < N` and $`0 \le \kappa`, and let
+$`\beta \ne \beta'` be two solutions of Roth's inequality with exponent {lean}`κ` in one
+approximation class of side $`1 / N`, with $`h(\beta) \le h(\beta')` in absolute logarithmic
+heights. Then $`h(\beta') \ge ((1 - |S| / N) \kappa - 1) h(\beta) - \log 4`, where $`|S|` is the
+number of places of {lean}`Sinf` and {lean}`Sfin`. -/
 theorem mul_absLogHeight₁_sub_le_of_approxClass_eq
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     {N : ℕ} (hN : 0 < N) {κ : ℝ} (hκ : 0 ≤ κ) {β β' : K} (hne : β ≠ β')
@@ -260,13 +275,13 @@ theorem mul_absLogHeight₁_sub_le_of_approxClass_eq
   field_simp
   linarith
 
-/-- **The count of solutions in a window** (Bombieri–Gubler, proof of Theorem 6.5.4). Let `w v`
-lie over `v` at every place of `Sinf` and `Sfin`, let `0 < N` and `0 ≤ κ`, and write
-`c + 1 = (1 - |S| / N) κ` with `c > 1`, where `|S|` is the number of places. For
-`X ≥ log 16 / (c - 1)`, the solutions of Roth's inequality with exponent `κ` whose absolute
-logarithmic height lies in `(X, A X]` form a set whose `Set.ncard` is at most
-`⌈log A / log ((c + 1) / 2)⌉` times `(N + |S|).choose |S|`. Since `Set.ncard` is `0` on infinite
-sets, the statement does not say that this set is finite. -/
+/-- *The count of solutions in a window* (Bombieri–Gubler, proof of Theorem 6.5.4). Let $`w(v)` lie
+over $`v` at every place of {lean}`Sinf` and {lean}`Sfin`, let $`0 < N` and $`0 \le \kappa`, and
+write $`c + 1 = (1 - |S| / N) \kappa` with $`c > 1`, where $`|S|` is the number of places. For
+$`X \ge \log 16 / (c - 1)`, the solutions of Roth's inequality with exponent {lean}`κ` whose
+absolute logarithmic height lies in $`(X, A X]` form a set whose {name}`Set.ncard` is at most
+$`\lceil\log A / \log ((c + 1) / 2)\rceil` times $`\binom{N + |S|}{|S|}`. Since {name}`Set.ncard` is
+$`0` on infinite sets, the statement does not say that this set is finite. -/
 theorem ncard_setOf_absLogHeight₁_mem_Ioc_le
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     {N : ℕ} (hN : 0 < N) {κ : ℝ} (hκ : 0 ≤ κ) (hc : 2 < (1 - (#Sinf + #Sfin : ℝ) / N) * κ)

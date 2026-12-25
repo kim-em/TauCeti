@@ -8,30 +8,37 @@ module
 public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 public import Mathlib.NumberTheory.Transcendental.Liouville.Measure
 public import TauCeti.Data.Rat.BoundedDen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The irrationality exponent
 
-This file defines the irrationality exponent of a real number as the supremum of the exponents
-for which it satisfies Mathlib's `LiouvilleWith` predicate.  It establishes the order-theoretic
-API of this definition, identifies infinite irrationality exponent with the Liouville property,
-computes the exponent of rational numbers, and records its invariance under rational Möbius
-transformations `ξ ↦ (a ξ + b) / (c ξ + d)` with `a d - b c ≠ 0`
-(`irrationalityExponent_mul_add_div_mul_add`). The new ingredient beyond Mathlib's affine API for
-`LiouvilleWith` is inversion, `LiouvilleWith.inv`; the general transformation is a composition
-of affine maps and one inversion.
+This file defines the irrationality exponent of a real number as the supremum of the exponents for
+which it satisfies Mathlib's {name}`LiouvilleWith` predicate. It establishes the order-theoretic API
+of this definition, identifies infinite irrationality exponent with the Liouville property, computes
+the exponent of rational numbers, and records its invariance under rational Möbius transformations
+$`\xi \mapsto (a \xi + b) / (c \xi + d)` with $`a d - b c \ne 0`
+({forward (full := TauCeti.irrationalityExponent_mul_add_div_mul_add)}`irrationalityExponent_mul_add_div_mul_add`).
+The new ingredient beyond Mathlib's affine API for {name}`LiouvilleWith` is inversion,
+{forward}`LiouvilleWith.inv`; the general transformation is a composition of affine maps and one
+inversion.
 
-It then relates the exponent to approximation by reduced fractions: `irrationalityExponent ξ` is
-the supremum of the `p` for which infinitely many `r : ℚ` satisfy `|ξ - r| < r.den ^ (-p)`
-(`irrationalityExponent_eq_iSup_infinite`). Dirichlet's approximation theorem makes every
-irrational number a Liouville number with exponent two, so the exponent is at least two exactly
-on the irrational numbers (`two_le_irrationalityExponent_iff`), and Mathlib's measure estimate for
-`LiouvilleWith` gives exponent two for almost every real number
-(`ae_irrationalityExponent_eq_two`).
+It then relates the exponent to approximation by reduced fractions:
+{forward_lean (ns := TauCeti)}`irrationalityExponent ξ` is the supremum of the $`p` for which
+infinitely many $`r : \mathbb{Q}` satisfy $`|\xi - r| < \operatorname{den}(r)^{-p}`
+({forward (full := TauCeti.irrationalityExponent_eq_iSup_infinite)}`irrationalityExponent_eq_iSup_infinite`).
+Dirichlet's approximation theorem makes every irrational number a Liouville number with exponent
+two, so the exponent is at least two exactly on the irrational numbers
+({forward (full := TauCeti.two_le_irrationalityExponent_iff)}`two_le_irrationalityExponent_iff`),
+and Mathlib's measure estimate for {name}`LiouvilleWith` gives exponent two for almost every real
+number
+({forward (full := TauCeti.ae_irrationalityExponent_eq_two)}`ae_irrationalityExponent_eq_two`).
 
 The definition follows Sondow, *Irrationality measures, irrationality bases, and a theorem of
 Jarnik*, Definition 2. The invariance under rational Möbius transformations is classical; see
-Bugeaud, *Approximation by Algebraic Numbers*, Cambridge Tracts in Mathematics 160 (2004).
+Bugeaud, _Approximation by Algebraic Numbers_, Cambridge Tracts in Mathematics 160 (2004).
 -/
 
 public section
@@ -41,18 +48,18 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The irrationality exponent of `ξ` is the supremum of the real exponents `p` for which
-`LiouvilleWith p ξ` holds. -/
+/-- The irrationality exponent of {lean}`ξ` is the supremum of the real exponents $`p` for which
+{forward_lean}`LiouvilleWith p ξ` holds. -/
 noncomputable def irrationalityExponent (ξ : ℝ) : ℝ≥0∞ :=
   ⨆ (p : ℝ) (_ : LiouvilleWith p ξ), ENNReal.ofReal p
 
-/-- The irrationality exponent is the supremum of `ENNReal.ofReal p` over the exponents `p` for
-which `LiouvilleWith p ξ` holds. -/
+/-- The irrationality exponent is the supremum of {forward_lean}`ENNReal.ofReal p` over the
+exponents $`p` for which {forward_lean}`LiouvilleWith p ξ` holds. -/
 theorem irrationalityExponent_def (ξ : ℝ) :
     irrationalityExponent ξ = ⨆ (p : ℝ) (_ : LiouvilleWith p ξ), ENNReal.ofReal p :=
   (rfl)
 
-/-- An exponent satisfying `LiouvilleWith` is at most the irrationality exponent. -/
+/-- An exponent satisfying {name}`LiouvilleWith` is at most the irrationality exponent. -/
 theorem le_irrationalityExponent_of_liouvilleWith {p ξ : ℝ} (h : LiouvilleWith p ξ) :
     ENNReal.ofReal p ≤ irrationalityExponent ξ :=
   le_iSup_of_le p <| le_iSup_of_le h le_rfl
@@ -61,7 +68,7 @@ theorem le_irrationalityExponent_of_liouvilleWith {p ξ : ℝ} (h : LiouvilleWit
 theorem one_le_irrationalityExponent (ξ : ℝ) : 1 ≤ irrationalityExponent ξ := by
   simpa using le_irrationalityExponent_of_liouvilleWith (liouvilleWith_one ξ)
 
-/-- A real exponent strictly below the irrationality exponent satisfies `LiouvilleWith`. -/
+/-- A real exponent strictly below the irrationality exponent satisfies {name}`LiouvilleWith`. -/
 theorem liouvilleWith_of_lt_irrationalityExponent {p ξ : ℝ}
     (h : ENNReal.ofReal p < irrationalityExponent ξ) : LiouvilleWith p ξ := by
   by_cases hp : p ≤ 0
@@ -72,8 +79,8 @@ theorem liouvilleWith_of_lt_irrationalityExponent {p ξ : ℝ}
   obtain ⟨hqL, hpq⟩ := hq
   exact hqL.mono <| (ENNReal.ofReal_lt_ofReal_iff'.mp hpq).1.le
 
-/-- The irrationality exponent is bounded by `a` exactly when every exponent satisfying
-`LiouvilleWith` maps below `a`. -/
+/-- The irrationality exponent is bounded by {lean}`a` exactly when every exponent satisfying
+{name}`LiouvilleWith` maps below {lean}`a`. -/
 theorem irrationalityExponent_le_iff {ξ : ℝ} {a : ℝ≥0∞} :
     irrationalityExponent ξ ≤ a ↔ ∀ p : ℝ, LiouvilleWith p ξ → ENNReal.ofReal p ≤ a := by
   simp [irrationalityExponent]
@@ -133,10 +140,10 @@ theorem irrational_of_one_lt_irrationalityExponent {ξ : ℝ}
   obtain ⟨hpL, hp_one⟩ := hp
   exact hpL.irrational <| (ENNReal.ofReal_lt_ofReal_iff'.mp <| by simpa using hp_one).1
 
-/-! ### Inversion and Möbius transformations -/
+/-! ## Inversion and Möbius transformations -/
 
-/-- The reciprocal of a Liouville number with exponent `p` is a Liouville number with exponent
-`p`. -/
+/-- The reciprocal of a Liouville number with exponent {lean}`p` is a Liouville number with exponent
+{lean}`p`. -/
 theorem _root_.LiouvilleWith.inv {p x : ℝ} (h : LiouvilleWith p x) : LiouvilleWith p x⁻¹ := by
   rcases le_or_gt p 1 with hp | hp
   · exact (liouvilleWith_one _).mono hp
@@ -181,14 +188,14 @@ theorem _root_.LiouvilleWith.inv {p x : ℝ} (h : LiouvilleWith p x) : Liouville
     _ ≤ C * (2 * x) ^ p / (m : ℝ) ^ p / (x * (x / 2)) := by gcongr
     _ = 2 * C * (2 * x) ^ p / x ^ 2 / (m : ℝ) ^ p := by field_simp
 
-/-- A real number is a Liouville number with exponent `p` exactly when its reciprocal is. -/
+/-- A real number is a Liouville number with exponent {lean}`p` exactly when its reciprocal is. -/
 @[simp]
 theorem _root_.LiouvilleWith.inv_iff {p x : ℝ} : LiouvilleWith p x⁻¹ ↔ LiouvilleWith p x :=
   ⟨fun h ↦ inv_inv x ▸ h.inv, LiouvilleWith.inv⟩
 
-/-- A real number is a Liouville number with exponent `p` exactly when its image under a Möbius
-transformation `x ↦ (a x + b) / (c x + d)` with rational coefficients and nonzero determinant
-`a d - b c` is. -/
+/-- A real number is a Liouville number with exponent {lean}`p` exactly when its image under a
+Möbius transformation $`x \mapsto (a x + b) / (c x + d)` with rational coefficients and nonzero
+determinant {lean}`a * d - b * c` is. -/
 theorem _root_.LiouvilleWith.mul_add_div_mul_add_iff {p x : ℝ} {a b c d : ℚ}
     (h : a * d - b * c ≠ 0) :
     LiouvilleWith p ((a * x + b) / (c * x + d)) ↔ LiouvilleWith p x := by
@@ -234,7 +241,8 @@ theorem irrationalityExponent_inv (ξ : ℝ) :
   simp only [irrationalityExponent, LiouvilleWith.inv_iff]
 
 /-- The irrationality exponent is invariant under a Möbius transformation
-`ξ ↦ (a ξ + b) / (c ξ + d)` with rational coefficients and nonzero determinant `a d - b c`. -/
+$`\xi \mapsto (a \xi + b) / (c \xi + d)` with rational coefficients and nonzero determinant
+{lean}`a * d - b * c`. -/
 theorem irrationalityExponent_mul_add_div_mul_add (ξ : ℝ) {a b c d : ℚ}
     (h : a * d - b * c ≠ 0) :
     irrationalityExponent ((a * ξ + b) / (c * ξ + d)) = irrationalityExponent ξ := by
@@ -242,8 +250,8 @@ theorem irrationalityExponent_mul_add_div_mul_add (ξ : ℝ) {a b c d : ℚ}
 
 /-! ### Approximation by reduced fractions -/
 
-/-- If infinitely many rational numbers `r` satisfy `|ξ - r| < r.den ^ (-p)`, then `ξ` is a
-Liouville number with exponent `p`. -/
+/-- If infinitely many rational numbers $`r` satisfy $`|\xi - r| < \operatorname{den}(r)^{-p}`, then
+{lean}`ξ` is a Liouville number with exponent {lean}`p`. -/
 theorem _root_.Set.Infinite.liouvilleWith_of_abs_sub_lt_rpow_neg {p ξ : ℝ}
     (h : {r : ℚ | |ξ - r| < (r.den : ℝ) ^ (-p)}.Infinite) : LiouvilleWith p ξ := by
   refine ⟨1, Nat.frequently_atTop_iff_infinite.2 fun hfin ↦ h ?_⟩
@@ -271,8 +279,8 @@ theorem _root_.Set.Infinite.liouvilleWith_of_abs_sub_lt_rpow_neg {p ξ : ℝ}
   · have hle := hden hr hne
     exact Or.inl ⟨hle, hbound hr hle⟩
 
-/-- An infinite set of rationals `r` with `|ξ - r| < r.den ^ (-p)` contains members of
-arbitrarily large denominator. -/
+/-- An infinite set of rationals $`r` with $`|\xi - r| < \operatorname{den}(r)^{-p}` contains
+members of arbitrarily large denominator. -/
 theorem exists_le_den_of_infinite {p ξ : ℝ}
     (hS : {r : ℚ | |ξ - r| < (r.den : ℝ) ^ (-p)}.Infinite) (N : ℕ) :
     ∃ r : ℚ, |ξ - r| < (r.den : ℝ) ^ (-p) ∧ N ≤ r.den := by
@@ -285,8 +293,8 @@ theorem exists_le_den_of_infinite {p ξ : ℝ}
     _ ≤ (r.den : ℝ) ^ |p| := Real.rpow_le_rpow_of_exponent_le hd (neg_le_abs p)
     _ ≤ (N : ℝ) ^ |p| := by gcongr
 
-/-- A Liouville number with exponent `p` has, for every `q < p`, infinitely many rational
-approximations `r` with `|ξ - r| < r.den ^ (-q)`. -/
+/-- A Liouville number with exponent {lean}`p` has, for every $`q < p`, infinitely many rational
+approximations $`r` with $`|\xi - r| < \operatorname{den}(r)^{-q}`. -/
 theorem _root_.LiouvilleWith.infinite_setOf_abs_sub_lt_rpow_neg {p q ξ : ℝ}
     (h : LiouvilleWith p ξ) (hq : q < p) : {r : ℚ | |ξ - r| < (r.den : ℝ) ^ (-q)}.Infinite := by
   -- The sets decrease as the exponent grows, so it suffices to treat `0 < q < p` with `0 < p`.
@@ -324,8 +332,8 @@ theorem _root_.LiouvilleWith.infinite_setOf_abs_sub_lt_rpow_neg {p q ξ : ℝ}
     rwa [inv_le_comm₀ (by positivity) hpos]
   exact (lt_irrefl _) (this.trans_lt (hr ▸ hlt |>.trans hnM))
 
-/-- The irrationality exponent of `ξ` is the supremum of the exponents `p` for which infinitely
-many rational numbers `r` satisfy `|ξ - r| < r.den ^ (-p)`. -/
+/-- The irrationality exponent of {lean}`ξ` is the supremum of the exponents $`p` for which
+infinitely many rational numbers $`r` satisfy $`|\xi - r| < \operatorname{den}(r)^{-p}`. -/
 theorem irrationalityExponent_eq_iSup_infinite (ξ : ℝ) :
     irrationalityExponent ξ =
       ⨆ (p : ℝ) (_ : {r : ℚ | |ξ - r| < (r.den : ℝ) ^ (-p)}.Infinite), ENNReal.ofReal p := by
@@ -339,7 +347,7 @@ theorem irrationalityExponent_eq_iSup_infinite (ξ : ℝ) :
 
 /-! ### Irrational numbers and almost every real number -/
 
-/-- Every irrational number is a Liouville number with exponent `2`, by Dirichlet's
+/-- Every irrational number is a Liouville number with exponent $`2`, by Dirichlet's
 approximation theorem. -/
 theorem _root_.Irrational.liouvilleWith_two {ξ : ℝ} (hξ : Irrational ξ) : LiouvilleWith 2 ξ := by
   refine Set.Infinite.liouvilleWith_of_abs_sub_lt_rpow_neg ?_
@@ -354,8 +362,8 @@ theorem two_le_irrationalityExponent_iff (ξ : ℝ) :
     fun h ↦ ?_⟩
   simpa using le_irrationalityExponent_of_liouvilleWith h.liouvilleWith_two
 
-/-- The irrationality exponent of `ξ` is at most two exactly when `ξ` is not a Liouville number
-with any exponent greater than two. -/
+/-- The irrationality exponent of {lean}`ξ` is at most two exactly when {lean}`ξ` is not a Liouville
+number with any exponent greater than two. -/
 theorem irrationalityExponent_le_two_iff (ξ : ℝ) :
     irrationalityExponent ξ ≤ 2 ↔ ∀ p > (2 : ℝ), ¬LiouvilleWith p ξ := by
   rw [irrationalityExponent_le_iff]

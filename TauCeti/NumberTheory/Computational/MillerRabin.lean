@@ -14,65 +14,75 @@ import TauCeti.Algebra.Ring.SqEqOne
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.Data.ZMod.ExactDivisor
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong Miller–Rabin liars
 
-For an odd `n > 1` write `n - 1 = 2 ^ h * t` with `t` odd: here `h = (n - 1).factorization 2`
-and `t = ordCompl[2] (n - 1) = (n - 1) / 2 ^ h`, the odd part of `n - 1` (Mathlib's
-`Nat.coprime_ordCompl` and `Nat.ordProj_mul_ordCompl_eq_self`). A base `a` with `0 < a < n` is a
-*strong liar* for `n` when, in `ZMod n`, either `a ^ t = 1` or `a ^ (t * 2 ^ j) = -1` for some
-`j < h`. The strong Miller–Rabin test declares `n` a probable prime when a chosen base is a strong
-liar. The sample space is all of `1, …, n - 1`, not only the units; a strong liar is nevertheless
-coprime to `n`.
+For an odd $`n > 1` write $`n - 1 = 2^h \cdot t` with $`t` odd: here
+{forward_lean}`h = (n - 1).factorization 2` and
+$`t = \operatorname{ordCompl}_2(n - 1) = (n - 1) / 2^h`, the odd part of $`n - 1` (Mathlib's
+{name}`Nat.coprime_ordCompl` and {name}`Nat.ordProj_mul_ordCompl_eq_self`). A base $`a` with
+$`0 < a < n` is a _strong liar_ for $`n` when, in {forward_lean}`ZMod n`, either $`a^t = 1` or
+$`a^{t \cdot 2^j} = -1` for some $`j < h`. The strong Miller–Rabin test declares $`n` a probable
+prime when a chosen base is a strong liar. The sample space is all of $`1, \ldots, n - 1`, not only
+the units; a strong liar is nevertheless coprime to $`n`.
 
-Every base passes when `n` is an odd prime: by Fermat `a ^ (t * 2 ^ h) = 1`, and in the chain of
-successive squares `a ^ t, a ^ (2 * t), …, a ^ (2 ^ h * t)` the term before the first `1`, if
-there is one, is a square root of `1` other than `1`, hence `-1`
-(`TauCeti.pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one`).
+Every base passes when $`n` is an odd prime: by Fermat $`a^{t \cdot 2^h} = 1`, and in the chain of
+successive squares $`a^t, a^{2 \cdot t}, \ldots, a^{2^h \cdot t}` the term before the first $`1`, if
+there is one, is a square root of $`1` other than $`1`, hence $`-1`
+({name}`TauCeti.pow_eq_one_or_exists_pow_mul_two_pow_eq_neg_one`).
 
-Conversely, a number `n` that is not prime has at most `(n - 1) / 4` strong liars, and so a
-tuple of `k` bases drawn independently and uniformly from `1, …, n - 1` passes all `k` strong
-tests with probability at most `4 ^ (-k)`. Following Shoup, a strong liar of an odd composite
-`n` is a unit, and we bound the units that pass:
+Conversely, a number $`n` that is not prime has at most $`(n - 1) / 4` strong liars, and so a tuple
+of $`k` bases drawn independently and uniformly from $`1, \ldots, n - 1` passes all $`k` strong
+tests with probability at most $`4^{-k}`. Following Shoup, a strong liar of an odd composite $`n` is
+a unit, and we bound the units that pass:
 
-* If `n = p ^ e` with `e ≥ 2`, every strong liar satisfies `a ^ (n - 1) = 1`. These units form a
-  subgroup whose order divides `φ(n) = p ^ (e - 1) * (p - 1)` and is prime to `p`, as `p ∤ n - 1`;
-  so there are at most `p - 1 ≤ (n - 1) / 4` of them.
-* Otherwise let `j₀` be largest such that some unit has `a ^ (t * 2 ^ j₀) = -1`. Every strong
-  liar lies in the subgroup `L` of units with `a ^ (t * 2 ^ j₀) = ±1`, and `L` has index at least
-  `4` in `(ZMod n)ˣ`, because a subgroup lies strictly between them. Using the Chinese remainder
-  theorem at an exact divisor of `n` (`TauCeti.Nat.IsExactDivisor.unitsEquivProd`): if some unit
-  has `c ^ (n - 1) ≠ 1`, the units with `a ^ (n - 1) = 1` serve; otherwise `n` is a Carmichael
-  number, hence squarefree with at least three prime factors (`Nat.IsCarmichael.squarefree`,
-  `Nat.IsCarmichael.three_le_card_primeFactors`), and the units whose power is `±1` modulo the
-  product of all but one of them serve.
+* If $`n = p^e` with $`e \ge 2`, every strong liar satisfies $`a^{n - 1} = 1`. These units form a
+  subgroup whose order divides $`\varphi(n) = p^{e - 1} \cdot (p - 1)` and is prime to $`p`, as
+  $`p \nmid n - 1`; so there are at most $`p - 1 \le (n - 1) / 4` of them.
+* Otherwise let $`j_0` be largest such that some unit has $`a^{t \cdot 2^j_0} = -1`. Every strong
+  liar lies in the subgroup $`L` of units with $`a^{t \cdot 2^j_0} = \pm1`, and $`L` has index at
+  least $`4` in {forward_lean}`(ZMod n)ˣ`, because a subgroup lies strictly between them. Using the
+  Chinese remainder theorem at an exact divisor of $`n`
+  ({name}`TauCeti.Nat.IsExactDivisor.unitsEquivProd`): if some unit has $`c^{n - 1} \ne 1`, the
+  units with $`a^{n - 1} = 1` serve; otherwise $`n` is a Carmichael number, hence squarefree with at
+  least three prime factors ({name}`Nat.IsCarmichael.squarefree`,
+  {name}`Nat.IsCarmichael.three_le_card_primeFactors`), and the units whose power is $`\pm1` modulo
+  the product of all but one of them serve.
 
 ## Main definitions
 
-* `TauCeti.Computational.StrongLiar n a`: `a` is a strong Miller–Rabin liar for `n`.
+* {forward_lean}`TauCeti.Computational.StrongLiar n a`: $`a` is a strong Miller–Rabin liar for $`n`.
 
 ## Main results
 
-* `TauCeti.Computational.strongLiar_iff`: the definition, with the odd part written
-  `ordCompl[2] (n - 1)`; `strongLiar_of_pow_eq_one` and `strongLiar_of_pow_eq_neg_one` introduce
-  it, and `StrongLiar.one_lt`, `StrongLiar.odd`, `StrongLiar.pos`, `StrongLiar.lt` read off its
-  side conditions.
-* `TauCeti.Computational.StrongLiar.coprime`: a strong liar is coprime to `n`.
-* `TauCeti.Computational.strongLiar_one`: the base `1` passes for every odd `n > 1`.
-* `TauCeti.Computational.strongLiar_of_prime`: if `n` is an odd prime, every base `0 < a < n`
-  is a strong liar.
-* `TauCeti.Computational.strongLiar_card_le`: if `n` is not prime, it has at most `(n - 1) / 4`
-  strong liars.
-* `TauCeti.Computational.strongLiar_pi_card_le`: if `n` is not prime, at most
-  `(n - 1) ^ k / 4 ^ k` tuples of `k` bases pass all `k` strong tests.
+* {forward}`TauCeti.Computational.strongLiar_iff`: the definition, with the odd part written
+  {forward_lean}`ordCompl[2] (n - 1)`;
+  {forward (full := TauCeti.Computational.strongLiar_of_pow_eq_one)}`strongLiar_of_pow_eq_one` and
+  {forward (full := TauCeti.Computational.strongLiar_of_pow_eq_neg_one)}`strongLiar_of_pow_eq_neg_one`
+  introduce it, and {forward (full := TauCeti.Computational.StrongLiar.one_lt)}`StrongLiar.one_lt`,
+  {forward (full := TauCeti.Computational.StrongLiar.odd)}`StrongLiar.odd`,
+  {forward (full := TauCeti.Computational.StrongLiar.pos)}`StrongLiar.pos`,
+  {forward (full := TauCeti.Computational.StrongLiar.lt)}`StrongLiar.lt` read off its side
+  conditions.
+* {forward}`TauCeti.Computational.StrongLiar.coprime`: a strong liar is coprime to $`n`.
+* {forward}`TauCeti.Computational.strongLiar_one`: the base $`1` passes for every odd $`n > 1`.
+* {forward}`TauCeti.Computational.strongLiar_of_prime`: if $`n` is an odd prime, every base
+  $`0 < a < n` is a strong liar.
+* {forward}`TauCeti.Computational.strongLiar_card_le`: if $`n` is not prime, it has at most
+  $`(n - 1) / 4` strong liars.
+* {forward}`TauCeti.Computational.strongLiar_pi_card_le`: if $`n` is not prime, at most
+  $`(n - 1)^k / 4^k` tuples of $`k` bases pass all $`k` strong tests.
 
-The file ends with computed checks: `3` is a strong liar for `7`, nothing is a strong liar for
-`1`, and the composite `2047 = 23 * 89` passes the strong test to base `2`.
+The file ends with computed checks: $`3` is a strong liar for $`7`, nothing is a strong liar for
+$`1`, and the composite $`2047 = 23 \cdot 89` passes the strong test to base $`2`.
 
 ## References
 
-* V. Shoup, *A Computational Introduction to Number Theory and Algebra*, 2nd ed., §10.2,
+* V. Shoup, _A Computational Introduction to Number Theory and Algebra_, 2nd ed., §10.2,
   pp. 308–310, and Theorem 10.3, pp. 309–312.
 -/
 
@@ -82,35 +92,35 @@ open scoped Nat TauCeti.ExactDivisor
 
 namespace TauCeti.Computational
 
-/-- **Strong Miller–Rabin liar** (Shoup, §10.2): `n > 1` is odd, `0 < a < n`, and with
-`n − 1 = 2 ^ h * t`, `t` odd, either `a ^ t = 1` or `a ^ (t * 2 ^ j) = −1` in `ZMod n` for some
-`j < h`. -/
+/-- *Strong Miller–Rabin liar* (Shoup, §10.2): $`n > 1` is odd, $`0 < a < n`, and with
+$`n - 1 = 2^h \cdot t`, $`t` odd, either $`a^t = 1` or $`a^{t \cdot 2^j} = -1` in {lean}`ZMod n` for
+some $`j < h`. -/
 def StrongLiar (n a : ℕ) : Prop :=
   1 < n ∧ Odd n ∧ 0 < a ∧ a < n ∧
     ((a : ZMod n) ^ ((n - 1) / 2 ^ (n - 1).factorization 2) = 1 ∨
       ∃ j < (n - 1).factorization 2,
         (a : ZMod n) ^ ((n - 1) / 2 ^ (n - 1).factorization 2 * 2 ^ j) = -1)
 
-/-- `StrongLiar n a`, with the odd part of `n - 1` written `ordCompl[2] (n - 1)`. -/
+/-- {lean}`StrongLiar n a`, with the odd part of $`n - 1` written {lean}`ordCompl[2] (n - 1)`. -/
 theorem strongLiar_iff {n a : ℕ} :
     StrongLiar n a ↔ 1 < n ∧ Odd n ∧ 0 < a ∧ a < n ∧
       ((a : ZMod n) ^ ordCompl[2] (n - 1) = 1 ∨
         ∃ j < (n - 1).factorization 2, (a : ZMod n) ^ (ordCompl[2] (n - 1) * 2 ^ j) = -1) :=
   Iff.rfl
 
-/-- A base whose power by the odd part of `n - 1` is `1` is a strong liar. -/
+/-- A base whose power by the odd part of $`n - 1` is $`1` is a strong liar. -/
 theorem strongLiar_of_pow_eq_one {n a : ℕ} (hn : 1 < n) (hodd : Odd n) (ha : 0 < a)
     (han : a < n) (h : (a : ZMod n) ^ ordCompl[2] (n - 1) = 1) : StrongLiar n a :=
   strongLiar_iff.2 ⟨hn, hodd, ha, han, .inl h⟩
 
-/-- A base with `a ^ (ordCompl[2] (n - 1) * 2 ^ j) = -1` for some `j < (n - 1).factorization 2`
-is a strong liar. -/
+/-- A base with {forward_lean}`a ^ (ordCompl[2] (n - 1) * 2 ^ j) = -1` for some
+{lean}`j < (n - 1).factorization 2` is a strong liar. -/
 theorem strongLiar_of_pow_eq_neg_one {n a j : ℕ} (hn : 1 < n) (hodd : Odd n) (ha : 0 < a)
     (han : a < n) (hj : j < (n - 1).factorization 2)
     (h : (a : ZMod n) ^ (ordCompl[2] (n - 1) * 2 ^ j) = -1) : StrongLiar n a :=
   strongLiar_iff.2 ⟨hn, hodd, ha, han, .inr ⟨j, hj, h⟩⟩
 
-/-- A number with a strong liar is greater than `1`. -/
+/-- A number with a strong liar is greater than $`1`. -/
 theorem StrongLiar.one_lt {n a : ℕ} (h : StrongLiar n a) : 1 < n := h.1
 
 /-- A number with a strong liar is odd. -/
@@ -119,10 +129,10 @@ theorem StrongLiar.odd {n a : ℕ} (h : StrongLiar n a) : Odd n := h.2.1
 /-- A strong liar is positive. -/
 theorem StrongLiar.pos {n a : ℕ} (h : StrongLiar n a) : 0 < a := h.2.2.1
 
-/-- A strong liar for `n` is less than `n`. -/
+/-- A strong liar for {lean}`n` is less than {lean}`n`. -/
 theorem StrongLiar.lt {n a : ℕ} (h : StrongLiar n a) : a < n := h.2.2.2.1
 
-/-- A strong liar for `n` is coprime to `n`. -/
+/-- A strong liar for {lean}`n` is coprime to {lean}`n`. -/
 theorem StrongLiar.coprime {n a : ℕ} (h : StrongLiar n a) : a.Coprime n := by
   obtain ⟨hn, -, -, -, h⟩ := strongLiar_iff.1 h
   have ht := Nat.ordCompl_pos 2 (Nat.sub_ne_zero_of_lt hn)
@@ -133,12 +143,12 @@ theorem StrongLiar.coprime {n a : ℕ} (h : StrongLiar n a) : a.Coprime n := by
   · refine IsUnit.of_pow_eq_one (n := ordCompl[2] (n - 1) * 2 ^ j * 2) ?_ (by positivity)
     rw [pow_mul, h, neg_one_sq]
 
-/-- The base `1` is a strong liar for every odd `n > 1`. -/
+/-- The base $`1` is a strong liar for every odd $`n > 1`. -/
 theorem strongLiar_one {n : ℕ} (hn : 1 < n) (hodd : Odd n) : StrongLiar n 1 :=
   strongLiar_of_pow_eq_one hn hodd one_pos hn (by simp)
 
-/-- If `n` is an odd prime and `0 < a < n`, then `a` is a strong liar for `n` (Shoup,
-Theorem 10.3, prime case). -/
+/-- If {lean}`n` is an odd prime and $`0 < a < n`, then {lean}`a` is a strong liar for {lean}`n`
+(Shoup, Theorem 10.3, prime case). -/
 theorem strongLiar_of_prime {n a : ℕ} (hp : n.Prime) (hodd : Odd n) (ha : 0 < a) (han : a < n) :
     StrongLiar n a := by
   have := Fact.mk hp
@@ -152,7 +162,7 @@ theorem strongLiar_of_prime {n a : ℕ} (hp : n.Prime) (hodd : Odd n) (ha : 0 < 
 
 /-! ### The Miller–Rabin bound -/
 
-/-- The units `u` of a commutative ring with `u ^ m = 1` or `u ^ m = -1`. -/
+/-- The units $`u` of a commutative ring with $`u^m = 1` or $`u^m = -1`. -/
 private def powPmOne (R : Type*) [CommRing R] (m : ℕ) : Subgroup Rˣ where
   carrier := {u | u ^ m = 1 ∨ u ^ m = -1}
   mul_mem' := by
@@ -161,8 +171,8 @@ private def powPmOne (R : Type*) [CommRing R] (m : ℕ) : Subgroup Rˣ where
   inv_mem' := by
     rintro u (hu | hu) <;> simp [inv_pow, hu]
 
-/-- The number of strong liars for `n` is at most the order of any subgroup of `(ZMod n)ˣ` that
-contains every unit passing the strong test. -/
+/-- The number of strong liars for {lean}`n` is at most the order of any subgroup of
+{lean}`(ZMod n)ˣ` that contains every unit passing the strong test. -/
 private lemma card_strongLiar_le_card {n : ℕ} (H : Subgroup (ZMod n)ˣ)
     (hH : ∀ u : (ZMod n)ˣ, (u ^ ordCompl[2] (n - 1) = 1 ∨
       ∃ j < (n - 1).factorization 2, u ^ (ordCompl[2] (n - 1) * 2 ^ j) = -1) → u ∈ H) :
@@ -178,9 +188,10 @@ private lemma card_strongLiar_le_card {n : ℕ} (H : Subgroup (ZMod n)ˣ)
     rw [Nat.mod_eq_of_lt a.property.lt, Nat.mod_eq_of_lt b.property.lt] at this
     exact Subtype.ext this
 
-/-- For a prime `p` and `e ≥ 1`, at most `p - 1` units `u` of `ZMod (p ^ e)` satisfy
-`u ^ (p ^ e - 1) = 1`: they form a subgroup of order dividing `φ(p ^ e) = p ^ (e - 1) * (p - 1)`,
-and prime to `p` since no element of order `p` has `p ∣ p ^ e - 1`. -/
+/-- For a prime {lean}`p` and $`e \ge 1`, at most $`p - 1` units $`u` of {lean}`ZMod (p ^ e)`
+satisfy $`u^{p^e - 1} = 1`: they form a subgroup of order dividing
+$`\varphi(p^e) = p^{e - 1} \cdot (p - 1)`, and prime to {lean}`p` since no element of order
+{lean}`p` has $`p \mid p^e - 1`. -/
 private lemma card_ker_powMonoidHom_le {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e) :
     Nat.card (powMonoidHom (p ^ e - 1) : (ZMod (p ^ e))ˣ →* _).ker ≤ p - 1 := by
   have : NeZero (p ^ e) := ⟨pow_ne_zero _ hp.ne_zero⟩
@@ -201,9 +212,9 @@ private lemma card_ker_powMonoidHom_le {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e)
   exact Nat.le_of_dvd (Nat.sub_pos_of_lt hp.one_lt)
     ((((Nat.Prime.coprime_iff_not_dvd hp).2 hpF).pow_left _).symm.dvd_of_dvd_mul_left hcard)
 
-/-- The Miller–Rabin bound for an odd prime power `p ^ e` with `e ≥ 2`: every strong liar
-satisfies `a ^ (p ^ e - 1) = 1`, there are at most `p - 1` of those, and
-`4 * (p - 1) ≤ p ^ e - 1`. -/
+/-- The Miller–Rabin bound for an odd prime power $`p^e` with $`e \ge 2`: every strong liar
+satisfies $`a^{p^e - 1} = 1`, there are at most $`p - 1` of those, and
+$`4 \cdot (p - 1) \le p^e - 1`. -/
 private lemma four_mul_card_strongLiar_le_of_prime_pow {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (he : 2 ≤ e) : 4 * Nat.card {a // StrongLiar (p ^ e) a} ≤ p ^ e - 1 := by
   have : NeZero (p ^ e) := ⟨pow_ne_zero _ hp.ne_zero⟩
@@ -220,10 +231,10 @@ private lemma four_mul_card_strongLiar_le_of_prime_pow {p e : ℕ} (hp : p.Prime
   suffices 4 * (k + 2) + 1 ≤ (k + 3) ^ e by omega
   nlinarith
 
-/-- If every unit of `ZMod n` satisfies `u ^ (n - 1) = 1`, then an odd `n > 1` that is not a
-prime power has an exact divisor `Q > 1` such that `n / Q` has an exact divisor `R > 1` with
-`n / Q / R > 1`. Indeed `n` is then a Carmichael number, so it is squarefree with at least three
-prime factors. -/
+/-- If every unit of {lean}`ZMod n` satisfies $`u^{n - 1} = 1`, then an odd $`n > 1` that is not a
+prime power has an exact divisor $`Q > 1` such that $`n / Q` has an exact divisor $`R > 1` with
+$`n / Q / R > 1`. Indeed {lean}`n` is then a Carmichael number, so it is squarefree with at least
+three prime factors. -/
 private lemma exists_isExactDivisor_isExactDivisor {n : ℕ} (hn : 1 < n) (hodd : Odd n)
     (hpp : ¬ IsPrimePow n) (hall : ∀ u : (ZMod n)ˣ, u ^ (n - 1) = 1) :
     ∃ Q, Q ∥ n ∧ 1 < Q ∧ ∃ R, R ∥ n / Q ∧ 1 < R ∧ 1 < n / Q / R := by
@@ -255,13 +266,14 @@ private lemma exists_isExactDivisor_isExactDivisor {n : ℕ} (hn : 1 < n) (hodd 
   simp only [Finset.card_singleton] at this
   omega
 
-/-- If `a ^ m = -1` in `(ZMod n)ˣ`, then also `a ^ m = -1` modulo every divisor of `n`. -/
+/-- If $`a^m = -1` in {lean}`(ZMod n)ˣ`, then also $`a^m = -1` modulo every divisor of {lean}`n`. -/
 private lemma unitsMap_pow_eq_neg_one {n d m : ℕ} (hd : d ∣ n) {a : (ZMod n)ˣ}
     (ha : a ^ m = -1) : ZMod.unitsMap hd a ^ m = -1 := by
   rw [← map_pow, ha, ZMod.unitsMap_neg, map_one]
 
-/-- For odd `n`, a unit of `ZMod n` whose `m`-th power reduces to `-1` modulo a divisor `d₁ > 1`
-and to `1` modulo a divisor `d₂ > 1` does not have `m`-th power `±1`. -/
+/-- For odd {lean}`n`, a unit of {lean}`ZMod n` whose {lean}`m`-th power reduces to $`-1` modulo a
+divisor $`d_1 > 1` and to $`1` modulo a divisor $`d_2 > 1` does not have {lean}`m`-th power $`\pm1`.
+-/
 private lemma not_mem_powPmOne {n d₁ d₂ m : ℕ} (hodd : Odd n) (h₁ : d₁ ∣ n) (h₂ : d₂ ∣ n)
     (hd₁ : 1 < d₁) (hd₂ : 1 < d₂) {x : (ZMod n)ˣ} (hx₁ : ZMod.unitsMap h₁ x ^ m = -1)
     (hx₂ : ZMod.unitsMap h₂ x ^ m = 1) : x ∉ powPmOne (ZMod n) m := by
@@ -278,9 +290,10 @@ private lemma not_mem_powPmOne {n d₁ d₂ m : ℕ} (hodd : Odd n) (h₁ : d₁
     rw [map_pow, hx₂, ZMod.unitsMap_neg, map_one] at this
     exact key h₂ hd₂ this.symm
 
-/-- The subgroup strictly between `(ZMod n)ˣ` and the units with `m`-th power `±1` when every
-unit of `ZMod n` satisfies `u ^ (n - 1) = 1`: split `n` as `Q * (R * S)`, and take the units
-whose `m`-th power is `±1` modulo `R * S`. -/
+/-- The subgroup strictly between {lean}`(ZMod n)ˣ` and the units with {lean}`m`-th power $`\pm1`
+when every unit of {lean}`ZMod n` satisfies $`u^{n - 1} = 1`: split {lean}`n` as
+$`Q \cdot (R \cdot S)`, and take the units whose {lean}`m`-th power is $`\pm1` modulo $`R \cdot S`.
+-/
 private lemma exists_subgroup_between_of_forall {n m : ℕ} (hn : 1 < n) (hodd : Odd n)
     (hpp : ¬ IsPrimePow n) (hall : ∀ u : (ZMod n)ˣ, u ^ (n - 1) = 1) {a : (ZMod n)ˣ}
     (ha : a ^ m = -1) :
@@ -307,8 +320,8 @@ private lemma exists_subgroup_between_of_forall {n m : ℕ} (hn : 1 < n) (hodd :
     rw [hR.unitsMap_unitsEquivProd_symm_fst]
     exact unitsMap_pow_eq_neg_one _ (unitsMap_pow_eq_neg_one _ ha)
 
-/-- The subgroup strictly between `(ZMod n)ˣ` and the units with `m`-th power `±1` when some unit
-`c` has `c ^ (n - 1) ≠ 1`: the units `u` with `u ^ (n - 1) = 1`. -/
+/-- The subgroup strictly between {lean}`(ZMod n)ˣ` and the units with {lean}`m`-th power $`\pm1`
+when some unit {lean}`c` has $`c^{n - 1} \ne 1`: the units $`u` with $`u^{n - 1} = 1`. -/
 private lemma exists_subgroup_between_of_exists {n m : ℕ} (hn : 1 < n) (hodd : Odd n)
     (hpp : ¬ IsPrimePow n) (hm : 2 * m ∣ n - 1) {c : (ZMod n)ˣ} (hc : c ^ (n - 1) ≠ 1)
     {a : (ZMod n)ˣ} (ha : a ^ m = -1) :
@@ -334,10 +347,10 @@ private lemma exists_subgroup_between_of_exists {n m : ℕ} (hn : 1 < n) (hodd :
   · rw [powMonoidHom_apply, hQ.unitsEquivProd_apply_snd, hQ.unitsEquivProd_apply_snd, map_pow,
       hxM, one_pow, map_one]
 
-/-- For an odd `n > 1` write `n - 1 = t * 2 ^ h` with `t` odd, and let `j₀ < h` be largest such
-that some unit has `u ^ (t * 2 ^ j₀) = -1` (`j = 0` qualifies, with `u = -1`). Then
-`m = t * 2 ^ j₀` has `2 * m ∣ n - 1`, some unit has `m`-th power `-1`, and every unit passing the
-strong test has `m`-th power `±1`. -/
+/-- For an odd $`n > 1` write $`n - 1 = t \cdot 2^h` with $`t` odd, and let $`j_0 < h` be largest
+such that some unit has $`u^{t \cdot 2^j_0} = -1` ($`j = 0` qualifies, with $`u = -1`). Then
+$`m = t \cdot 2^j_0` has $`2 \cdot m \mid n - 1`, some unit has $`m`-th power $`-1`, and every unit
+passing the strong test has $`m`-th power $`\pm1`. -/
 private lemma exists_powPmOne {n : ℕ} (hn : 1 < n) (hodd : Odd n) :
     ∃ m, 2 * m ∣ n - 1 ∧ (∃ a : (ZMod n)ˣ, a ^ m = -1) ∧
       ∀ u : (ZMod n)ˣ, (u ^ ordCompl[2] (n - 1) = 1 ∨
@@ -366,9 +379,9 @@ private lemma exists_powPmOne {n : ℕ} (hn : 1 < n) (hodd : Odd n) :
     rcases neg_one_pow_eq_or (ZMod n)ˣ (2 ^ (j₀ - j)) with h' | h'
     exacts [.inl (this.trans h'), .inr (this.trans h')]
 
-/-- The Miller–Rabin bound for an odd `n > 1` that is not a prime power: every strong liar lies
-in the subgroup `H` of units with `m`-th power `±1` of `exists_powPmOne`, and a subgroup strictly
-between `H` and `(ZMod n)ˣ` makes the index of `H` at least `2 * 2`. -/
+/-- The Miller–Rabin bound for an odd $`n > 1` that is not a prime power: every strong liar lies in
+the subgroup $`H` of units with $`m`-th power $`\pm1` of {name}`exists_powPmOne`, and a subgroup
+strictly between $`H` and {lean}`(ZMod n)ˣ` makes the index of $`H` at least $`2 \cdot 2`. -/
 private lemma four_mul_card_strongLiar_le_of_not_isPrimePow {n : ℕ} (hn : 1 < n) (hodd : Odd n)
     (hpp : ¬ IsPrimePow n) : 4 * Nat.card {a // StrongLiar n a} ≤ n - 1 := by
   have : NeZero n := ⟨by omega⟩
@@ -395,9 +408,9 @@ private lemma four_mul_card_strongLiar_le_of_not_isPrimePow {n : ℕ} (hn : 1 < 
     _ = Nat.card (ZMod n)ˣ := by rw [mul_comm, Subgroup.card_mul_index]
     _ ≤ n - 1 := hG
 
-/-- **The Miller–Rabin bound** (Shoup, Theorem 10.3): a number `n` that is not prime has at most
-`(n - 1) / 4` strong liars, that is, `4` times their number is at most `n - 1`. An odd
-composite `n` passes the strong test for at most a quarter of the bases `0 < a < n`; other
+/-- *The Miller–Rabin bound* (Shoup, Theorem 10.3): a number {lean}`n` that is not prime has at most
+$`(n - 1) / 4` strong liars, that is, $`4` times their number is at most $`n - 1`. An odd
+composite {lean}`n` passes the strong test for at most a quarter of the bases $`0 < a < n`; other
 non-primes have no strong liars at all. -/
 theorem strongLiar_card_le {n : ℕ} (hn : ¬ n.Prime) :
     4 * Nat.card {a : ℕ // StrongLiar n a} ≤ n - 1 := by
@@ -418,9 +431,9 @@ theorem strongLiar_card_le {n : ℕ} (hn : ¬ n.Prime) :
     exact four_mul_card_strongLiar_le_of_prime_pow hp hp2 he2
   · exact four_mul_card_strongLiar_le_of_not_isPrimePow hn1 hodd hpp
 
-/-- **The error bound for `k` independent Miller–Rabin rounds**: if `n` is not prime, at most
-`(n - 1) ^ k / 4 ^ k` of the `(n - 1) ^ k` tuples of bases `0 < a < n` pass all `k` strong tests,
-that is, `4 ^ k` times their number is at most `(n - 1) ^ k`. -/
+/-- *The error bound for {lean}`k` independent Miller–Rabin rounds*: if {lean}`n` is not prime, at
+most $`(n - 1)^k / 4^k` of the $`(n - 1)^k` tuples of bases $`0 < a < n` pass all {lean}`k` strong
+tests, that is, $`4^k` times their number is at most $`(n - 1)^k`. -/
 theorem strongLiar_pi_card_le {n : ℕ} (k : ℕ) (hn : ¬ n.Prime) :
     4 ^ k * Nat.card {f : Fin k → ℕ // ∀ i, StrongLiar n (f i)} ≤ (n - 1) ^ k := by
   rw [Nat.card_congr Equiv.subtypePiEquivPi, Nat.card_fun, Nat.card_eq_fintype_card (α := Fin k),

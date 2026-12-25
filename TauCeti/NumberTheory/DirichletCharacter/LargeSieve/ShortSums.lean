@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.LargeSieve.WindowEnergy
 public import TauCeti.NumberTheory.DirichletCharacter.LargeSieve.Basic
 
+set_option doc.verso true
+
 /-!
 # Short-sum energy for primitive Dirichlet characters
 
@@ -24,10 +26,10 @@ open MeasureTheory
 
 namespace Finset
 
-/-- The integrated short-sum energy for primitive Dirichlet characters, with each modulus
-weighted by `q / φ(q)`. If the reduced fractions of the selected moduli are `δ`-separated on
-the circle, the sieve constant uses the logarithmic window length
-`⌈N (1 - exp (-4πr))⌉` and the separation term `2/δ`. -/
+/-- The integrated short-sum energy for primitive Dirichlet characters, with each modulus weighted
+by $`q / \varphi(q)`. If the reduced fractions of the selected moduli are {lean}`δ`-separated on the
+circle, the sieve constant uses the logarithmic window length $`\lceil N (1 - \exp(-4\pi r)) \rceil`
+and the separation term $`2/\delta`. -/
 theorem integral_sum_div_totient_mul_sum_isPrimitive_norm_sum_logWindow_sq_le
     {ι : Type*} (P : Finset ι) (q : ι → ℕ) [∀ i, NeZero (q i)]
     [∀ i, DecidablePred fun χ : DirichletCharacter ℂ (q i) ↦ χ.IsPrimitive]

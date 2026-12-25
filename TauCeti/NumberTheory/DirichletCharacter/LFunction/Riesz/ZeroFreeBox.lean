@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Truncation
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.BoxBound
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Truncation
 
+set_option doc.verso true
+
 /-!
 # Twisted prime sums in a zero-free box
 
@@ -84,9 +86,9 @@ private theorem exists_riesz_box_error_le {A σ : ℝ} (hA : 0 ≤ A) (hσ : σ 
   rw [mul_add (K * log Q)]
   exact (add_le_add hmain hrest).trans (le_mul_of_one_le_right (by positivity) hπ)
 
-/-- The increment of the first Riesz sum of `χ(n) Λ(n)` with its linear term canceled is
-bounded by `K log Q (η z^(1 - δ₀ + δ) log Q + z²/Q)` in a zero-free box of width `δ₀`
-and height `Q`. The constant depends only on the box width and the offset `δ`. -/
+/-- The increment of the first Riesz sum of $`\chi(n) \Lambda(n)` with its linear term canceled is
+bounded by $`K \log Q (\eta z^{1 - \delta_0 + \delta} \log Q + z^2/Q)` in a zero-free box of width
+{lean}`δ₀` and height $`Q`. The constant depends only on the box width and the offset {lean}`δ`. -/
 theorem exists_norm_rieszSum_sub_add_mul_logDeriv_le_of_zeroFree_box {δ₀ δ : ℝ}
     (hδ : 0 < δ) (hδlt : δ < δ₀) (hδ₀ : δ₀ ≤ 1 / 2) :
     ∃ K : ℝ, 0 < K ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
@@ -113,9 +115,9 @@ theorem exists_norm_rieszSum_sub_add_mul_logDeriv_le_of_zeroFree_box {δ₀ δ :
       (mem_reProdIm.mp hs).1.1 (abs_le.mpr (mem_reProdIm.mp hs).2))
   exact h.trans (herr hQ (zero_le_one.trans hz) hη)
 
-/-- In a zero-free box of width `δ₀` and height `Q`, truncating `−L′/L(1, χ)` at
-`x^(1/δ₀)` has error at most `K x^(-1+δ/δ₀) (log Q)²` if `Q ≥ x^(1/δ₀+3)`.
-The constant is uniform in the nonprincipal character and the height. -/
+/-- In a zero-free box of width {lean}`δ₀` and height $`Q`, truncating $`-L'/L(1, \chi)` at
+$`x^{1/\delta_0}` has error at most $`K x^{-1+\delta/\delta_0} (\log Q)^2` if
+$`Q \ge x^{1/\delta_0+3}`. The constant is uniform in the nonprincipal character and the height. -/
 theorem exists_norm_logDeriv_add_sum_vonMangoldt_div_le_of_zeroFree_box {δ₀ δ : ℝ}
     (hδ : 0 < δ) (hδlt : δ < δ₀) (hδ₀ : δ₀ ≤ 1 / 2) :
     ∃ K : ℝ, 0 < K ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
@@ -134,8 +136,9 @@ theorem exists_norm_logDeriv_add_sum_vonMangoldt_div_le_of_zeroFree_box {δ₀ �
   exact χ.norm_logDeriv_add_sum_vonMangoldt_div_le_at_rpow hx hδ₀pos (by linarith) hδ.le hxQ
     (hinc χ hχ hq hzero hz (by positivity) hη)
 
-/-- A zero-free box of width `δ₀` and height `Q ≥ q` bounds `|L′/L(1, χ)|` by
-`((2 + ε) / δ₀) log log Q + C`, with `C` depending only on `δ₀` and `ε`. -/
+/-- A zero-free box of width {lean}`δ₀` and height $`Q \ge q` bounds $`|L'/L(1, \chi)|` by
+$`((2 + \varepsilon) / \delta_0) \log \log Q + C`, with $`C` depending only on {lean}`δ₀` and
+{lean}`ε`. -/
 theorem exists_norm_logDeriv_one_le_log_log_of_zeroFree_box {δ₀ ε : ℝ}
     (hδ₀ : 0 < δ₀) (hwidth : δ₀ ≤ 1 / 2) (hε : 0 < ε) :
     ∃ C : ℝ, ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →

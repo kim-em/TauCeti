@@ -12,21 +12,23 @@ import TauCeti.NumberTheory.DirichletCharacter.ArithmeticFunction
 import TauCeti.NumberTheory.DirichletCharacter.PartialSum
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerProduct
 
+set_option doc.verso true
+
 /-!
 # Sums of twisted von Mangoldt coefficients
 
-Each twisted coefficient satisfies `‖χ(n) Λ(n)‖ ≤ Λ(n)`, so the norm of the twisted sum up to any
-real cutoff is bounded by Chebyshev's `ψ`.
+Each twisted coefficient satisfies $`\|\chi(n) \Lambda(n)\| \le \Lambda(n)`, so the norm of the
+twisted sum up to any real cutoff is bounded by Chebyshev's $`\psi`.
 
-For a nonprincipal Dirichlet character `χ`, the partial sums of `χ(n) Λ(n) / n` are
+For a nonprincipal Dirichlet character $`\chi`, the partial sums of $`\chi(n) \Lambda(n) / n` are
 uniformly bounded. In the finite twisted convolution
-`DirichletCharacter.sum_mul_log_div_eq_sum_mul_vonMangoldt_div_mul_sum_div`, replace the inner
-harmonic character sums by `L(1, χ)`. Chebyshev's bound controls the truncation error, and
+{name}`DirichletCharacter.sum_mul_log_div_eq_sum_mul_vonMangoldt_div_mul_sum_div`, replace the inner
+harmonic character sums by $`L(1, \chi)`. Chebyshev's bound controls the truncation error, and
 Abel summation bounds the logarithmically weighted character sum.
 
 ## References
 
-* T. M. Apostol, *Introduction to Analytic Number Theory*, §7.5 (the harmonic von Mangoldt sum
+* T. M. Apostol, _Introduction to Analytic Number Theory_, §7.5 (the harmonic von Mangoldt sum
   for a nonprincipal character) and Theorem 6.17 (partial summation for nonprincipal characters).
 -/
 
@@ -39,12 +41,12 @@ namespace DirichletCharacter
 variable {N : ℕ} (χ : DirichletCharacter ℂ N)
 
 /-- A Dirichlet character twist of the von Mangoldt function is dominated by it:
-`‖χ(n) Λ(n)‖ ≤ Λ(n)`. -/
+$`\|\chi(n) \Lambda(n)\| \le \Lambda(n)`. -/
 theorem norm_mul_vonMangoldt_le (n : ℕ) : ‖χ n * (Λ n : ℂ)‖ ≤ Λ n := by
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg vonMangoldt_nonneg]
   exact mul_le_of_le_one_left vonMangoldt_nonneg (χ.norm_le_one n)
 
-/-- The norm of the von Mangoldt sum twisted by a Dirichlet character is at most `ψ(x)`. -/
+/-- The norm of the von Mangoldt sum twisted by a Dirichlet character is at most $`\psi(x)`. -/
 theorem norm_sum_mul_vonMangoldt_le_psi (x : ℝ) :
     ‖∑ n ∈ Ioc 0 ⌊x⌋₊, χ n * (Λ n : ℂ)‖ ≤ Chebyshev.psi x := by
   rw [Chebyshev.psi]

@@ -10,17 +10,20 @@ public import Mathlib.Analysis.Meromorphic.Divisor
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 import TauCeti.Analysis.Normed.Field.Lipschitz
 import TauCeti.Analysis.Normed.Ring.ProdSubProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of a principal pole against an exceptional zero
 
-In the Deuring–Heilbronn argument, the simple pole at `1` of a principal Dirichlet L-function
-is paired with one copy of a real zero `β` of the quadratic character. At a centre with
-`Re z ≥ 2`, the resulting coefficient is bounded by `j (1 - β)` when the zero is
-inside the local divisor disc. If it is outside, the pole is far enough away that its coefficient
-is bounded by `2⁻ʲ`. Removing one copy from the divisor leaves the other copies of a multiple
+In the Deuring–Heilbronn argument, the simple pole at $`1` of a principal Dirichlet L-function is
+paired with one copy of a real zero $`\beta` of the quadratic character. At a centre with
+$`\operatorname{Re} z \ge 2`, the resulting coefficient is bounded by $`j (1 - \beta)` when the zero
+is inside the local divisor disc. If it is outside, the pole is far enough away that its coefficient
+is bounded by $`2^{-j}`. Removing one copy from the divisor leaves the other copies of a multiple
 zero intact. The scalar estimate for one pole and one zero is
-`TauCeti.norm_inv_sub_one_pow_sub_ite_mem_closedBall_le`.
+{forward}`TauCeti.norm_inv_sub_one_pow_sub_ite_mem_closedBall_le`.
 
 The cancellation follows the four-logarithmic-derivative argument of Levent Alpöge's
 [formalization of the Riemann hypothesis for Dirichlet L-functions][alpoege].
@@ -37,8 +40,8 @@ namespace TauCeti
 open Complex
 
 open Classical in
-/-- The difference of the reciprocal powers for a pole at `1` and a real zero `β` is small when
-the zero is in the local disc. Outside the disc the coefficient of the pole alone is small. -/
+/-- The difference of the reciprocal powers for a pole at $`1` and a real zero {lean}`β` is small
+when the zero is in the local disc. Outside the disc the coefficient of the pole alone is small. -/
 theorem norm_inv_sub_one_pow_sub_ite_mem_closedBall_le {z : ℂ} (hz : 2 ≤ z.re) {β : ℝ}
     (hβ : β ∈ Set.Icc 0 1) (j : ℕ) :
     ‖((z - 1) ^ j)⁻¹ - (if (β : ℂ) ∈ closedBall z 3 then ((z - β) ^ j)⁻¹ else 0)‖ ≤
@@ -83,13 +86,16 @@ end TauCeti
 namespace DirichletCharacter
 
 open Classical in
-/-- In the pair `χ, χψ`, with `ψ` nonprincipal and quadratic, a principal pole is paired with
-one copy of a real zero `β` of the other character `ψ` in the local disc. Subtract the restricted
-singleton from the zero divisor of `ψ` only when the pair contains a principal character.
-The change after dropping the pole is at most `j (1 - β)` if `β` is in the disc, and at most
-`2⁻ʲ` otherwise. The bound holds for any `ℤ`-valued divisor `D` on the disc; in the application
-`D` is the zero divisor of `ψ.entireLFunction`, and then `D - e` is nonnegative when `β` is a
-zero, by `AnalyticOnNhd.single_restrict_le_divisor`. -/
+/-- In the pair $`\chi, \chi\psi`, with {lean}`ψ` nonprincipal and quadratic, a principal pole is
+paired with one copy of a real zero {lean}`β` of the other character {lean}`ψ` in the local disc.
+Subtract the restricted singleton from the zero divisor of {lean}`ψ` only when the pair contains a
+principal character. The change after dropping the pole is at most $`j (1 - \beta)` if {lean}`β` is
+in the disc, and at most $`2^{-j}` otherwise. The bound holds for any $`\mathbb{Z}`-valued divisor
+{lean}`D` on the disc; in the application {lean}`D` is the zero divisor of the entire L-function
+{name (scope := "TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic")}`DirichletCharacter.entireLFunction`
+of {lean}`ψ`, and then $`D - e` is nonnegative when {lean}`β` is a zero, by
+{name (scope := "TauCeti.Analysis.Meromorphic.Divisor")}`AnalyticOnNhd.single_restrict_le_divisor`.
+-/
 theorem norm_ite_inv_pow_add_finsum_sub_single_restrict_le {N : ℕ}
     (χ ψ : DirichletCharacter ℂ N) (hψ : ψ ≠ 1) (hquad : ψ.IsQuadratic) {z : ℂ} (hz : 2 ≤ z.re)
     {β : ℝ} (hβ : β ∈ Set.Icc 0 1) (j : ℕ) (D : Function.locallyFinsuppWithin (closedBall z 3) ℤ) :

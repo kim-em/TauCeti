@@ -12,45 +12,49 @@ public import TauCeti.Algebra.ContinuedFractions.Approximations
 public import TauCeti.NumberTheory.DiophantineApproximation.Exponent
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergents and the irrationality exponent
 
-Let `pₖ / qₖ = ξ.convergent k` be the convergents of a real number `ξ`, written in lowest
-terms. This file identifies `qₖ` with the denominator continuant `Bₖ` of the continued fraction
-`GenContFract.of ξ` and transfers the continued-fraction error bounds to the reduced fractions,
-the lower one for irrational `ξ`:
+Let $`p_k / q_k`, given by {name}`Real.convergent` of $`\xi` at index $`k` be the convergents of a
+real number $`\xi`, written in lowest terms. This file identifies $`q_k` with the denominator
+continuant $`B_k` of the continued fraction {name}`GenContFract.of` of $`\xi` and transfers the
+continued-fraction error bounds to the reduced fractions, the lower one for irrational $`\xi`:
 
-`1 / (qₖ (qₖ + qₖ₊₁)) < |ξ - pₖ / qₖ| ≤ 1 / (qₖ qₖ₊₁)`.
+$`1 / (q_k (q_k + q_{k+1})) < |\xi - p_k / q_k| \le 1 / (q_k q_{k+1})`.
 
 With Legendre's theorem, which says that every sufficiently good approximation is a convergent,
 these bounds compute the irrationality exponent from the growth of the denominators:
 
-`μ(ξ) = 1 + limsup (log qₖ₊₁ / log qₖ)`.
+$`\mu(\xi) = 1 + \limsup(\log q_{k+1} / \log q_k)`.
 
-An exponent `1 + s` with `log qₖ₊₁ > s log qₖ` infinitely often is realised by the convergents,
-through the upper bound. Conversely, approximations `|ξ - r| < r.den ^ (-p)` with `p > 2` and
-large denominator are convergents `pₖ / qₖ`, and the lower bound then forces
-`qₖ ^ (p - 1) < 2 qₖ₊₁`.
+An exponent $`1 + s` with $`\log q_{k+1} > s \log q_k` infinitely often is realised by the
+convergents, through the upper bound. Conversely, approximations
+$`|\xi - r| < \operatorname{den}(r)^{-p}` with $`p > 2` and large denominator are convergents
+$`p_k / q_k`, and the lower bound then forces $`q_k^{p - 1} < 2 q_{k+1}`.
 
 ## Main results
 
-* `Real.den_convergent`, `Real.num_convergent`: the reduced denominator and numerator of
-  `ξ.convergent n` are the continuants `Bₙ` and `Aₙ`.
-* `Real.fib_succ_le_den_convergent`, `Real.monotone_den_convergent`,
-  `Real.tendsto_den_convergent`: growth of the denominators `qₙ`.
-* `Real.abs_sub_convergent_le`, `Real.one_div_lt_abs_sub_convergent`: the two error bounds.
-* `Real.neg_one_pow_mul_sub_convergent_pos`: before termination, the error `ξ - pₙ / qₙ` has
-  sign `(-1) ^ n`.
-* `Real.convergent_eq_self_of_terminatedAt`, `Real.convergent_eq_of_terminatedAt`: after
-  termination, the convergents equal `ξ`, and so are constant.
-* `TauCeti.irrationalityExponent_eq_one_add_limsup`: the formula for `μ(ξ)`.
+* {forward}`Real.den_convergent`, {forward}`Real.num_convergent`: the reduced denominator and
+  numerator of $`\operatorname{convergent}(\xi, n)` are the continuants $`B_n` and $`A_n`.
+* {forward}`Real.fib_succ_le_den_convergent`, {forward}`Real.monotone_den_convergent`,
+  {forward}`Real.tendsto_den_convergent`: growth of the denominators $`q_n`.
+* {forward}`Real.abs_sub_convergent_le`, {forward}`Real.one_div_lt_abs_sub_convergent`: the two
+  error bounds.
+* {forward}`Real.neg_one_pow_mul_sub_convergent_pos`: before termination, the error
+  $`\xi - p_n / q_n` has sign $`(-1)^n`.
+* {forward}`Real.convergent_eq_self_of_terminatedAt`, {forward}`Real.convergent_eq_of_terminatedAt`:
+  after termination, the convergents equal $`\xi`, and so are constant.
+* {forward}`TauCeti.irrationalityExponent_eq_one_add_limsup`: the formula for $`\mu(\xi)`.
 
 ## References
 
-* J. Sondow, *Irrationality measures, irrationality bases, and a theorem of Jarnik*, §3,
+* J. Sondow, _Irrationality measures, irrationality bases, and a theorem of Jarnik_, §3,
   Theorem 1.
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 1, Exercise 1.7.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 1, Exercise 1.7.
 -/
 
 public section
@@ -68,7 +72,7 @@ theorem _root_.Irrational.not_of_terminatedAt (hξ : Irrational ξ) (n : ℕ) :
   obtain ⟨q, rfl⟩ := (terminates_iff_rat ξ).mp ⟨n, h⟩
   exact hξ.ne_rat q rfl
 
-/-- The `n`-th continuants of a real number are coprime: before termination by the
+/-- The {lean}`n`-th continuants of a real number are coprime: before termination by the
 determinant formula, after termination since the continuants are stable. -/
 private theorem isCoprime_of_nums_dens (ξ : ℝ) (n : ℕ) {a b : ℤ} (ha : (of ξ).nums n = a)
     (hb : (of ξ).dens n = b) : IsCoprime a b := by
@@ -92,8 +96,8 @@ private theorem isCoprime_of_nums_dens (ξ : ℝ) (n : ℕ) {a b : ℤ} (ha : (o
     have hu : u * u = 1 := by rw [← mul_pow]; simp
     exact ⟨-b₀ * u, a₀ * u, by linear_combination u * hdetZ + hu⟩
 
-/-- The `n`-th continuants of a real number are coprime integers `a` and `b > 0`, and the
-`n`-th convergent is `a / b`. -/
+/-- The {lean}`n`-th continuants of a real number are coprime integers $`a` and $`b > 0`, and the
+{lean}`n`-th convergent is $`a / b`. -/
 private theorem exists_int_nums_dens (ξ : ℝ) (n : ℕ) :
     ∃ a b : ℤ, (of ξ).nums n = a ∧ (of ξ).dens n = b ∧ 0 < b ∧
       Nat.Coprime a.natAbs b.natAbs ∧ ξ.convergent n = a / b := by
@@ -109,16 +113,16 @@ private theorem exists_int_nums_dens (ξ : ℝ) (n : ℕ) :
   rw [← (Rat.cast_injective (α := ℝ)).eq_iff, ← convs_eq_convergent, conv_eq_num_div_den, hA, hB]
   simp
 
-/-- The reduced denominator of `ξ.convergent n` is the `n`-th denominator continuant `Bₙ` of the
-continued fraction of `ξ`. -/
+/-- The reduced denominator of {lean}`ξ.convergent n` is the {lean}`n`-th denominator continuant
+$`B_n` of the continued fraction of {lean}`ξ`. -/
 theorem den_convergent (ξ : ℝ) (n : ℕ) :
     ((ξ.convergent n).den : ℝ) = (of ξ).dens n := by
   obtain ⟨a, b, -, hB, hb, hcop, hconv⟩ := exists_int_nums_dens ξ n
   rw [hconv, hB]
   exact_mod_cast Rat.den_div_eq_of_coprime hb hcop
 
-/-- The reduced numerator of `ξ.convergent n` is the `n`-th numerator continuant `Aₙ` of the
-continued fraction of `ξ`. -/
+/-- The reduced numerator of {lean}`ξ.convergent n` is the {lean}`n`-th numerator continuant $`A_n`
+of the continued fraction of {lean}`ξ`. -/
 theorem num_convergent (ξ : ℝ) (n : ℕ) :
     ((ξ.convergent n).num : ℝ) = (of ξ).nums n := by
   obtain ⟨a, b, hA, -, hb, hcop, hconv⟩ := exists_int_nums_dens ξ n
@@ -147,13 +151,14 @@ theorem tendsto_den_convergent (hξ : Irrational ξ) :
     (Nat.le_succ n).trans ((Nat.le_fib_self (by omega)).trans (fib_succ_le_den_convergent hξ n)))
     tendsto_id
 
-/-- Once the continued fraction of `ξ` has terminated at `n`, its `n`-th convergent is `ξ`. -/
+/-- Once the continued fraction of {lean}`ξ` has terminated at {lean}`n`, its {lean}`n`-th
+convergent is {lean}`ξ`. -/
 theorem convergent_eq_self_of_terminatedAt {n : ℕ} (h : (of ξ).TerminatedAt n) :
     (ξ.convergent n : ℝ) = ξ := by
   rw [← convs_eq_convergent, ← of_correctness_of_terminatedAt h]
 
-/-- The error of the `n`-th convergent of a real number is at most `1 / (qₙ qₙ₊₁)`; it vanishes
-once the continued fraction has terminated. -/
+/-- The error of the {lean}`n`-th convergent of a real number is at most $`1 / (q_n q_{n+1})`; it
+vanishes once the continued fraction has terminated. -/
 theorem abs_sub_convergent_le (ξ : ℝ) (n : ℕ) :
     |ξ - ξ.convergent n| ≤
       1 / ((ξ.convergent n).den * (ξ.convergent (n + 1)).den) := by
@@ -163,15 +168,16 @@ theorem abs_sub_convergent_le (ξ : ℝ) (n : ℕ) :
   · rw [den_convergent, den_convergent, ← convs_eq_convergent]
     exact abs_sub_convs_le ht
 
-/-- The error of the `n`-th convergent of an irrational number exceeds `1 / (qₙ (qₙ + qₙ₊₁))`. -/
+/-- The error of the {lean}`n`-th convergent of an irrational number exceeds
+$`1 / (q_n (q_n + q_{n+1}))`. -/
 theorem one_div_lt_abs_sub_convergent (hξ : Irrational ξ) (n : ℕ) :
     1 / ((ξ.convergent n).den * ((ξ.convergent n).den + (ξ.convergent (n + 1)).den)) <
       |ξ - ξ.convergent n| := by
   rw [den_convergent, den_convergent, ← convs_eq_convergent]
   exact one_div_lt_abs_sub_convs (hξ.not_of_terminatedAt n)
 
-/-- Before the continued fraction of `ξ` terminates, the error `ξ - pₙ / qₙ` of its `n`-th
-convergent has sign `(-1) ^ n`. -/
+/-- Before the continued fraction of {lean}`ξ` terminates, the error $`\xi - p_n / q_n` of its
+{lean}`n`-th convergent has sign $`(-1)^n`. -/
 theorem neg_one_pow_mul_sub_convergent_pos (ξ : ℝ) {n : ℕ} (hn : ¬(of ξ).TerminatedAt n) :
     0 < (-1) ^ n * (ξ - ξ.convergent n) := by
   obtain ⟨D, hD, -, herr⟩ := exists_sub_convs_eq_neg_one_pow_div hn
@@ -179,7 +185,7 @@ theorem neg_one_pow_mul_sub_convergent_pos (ξ : ℝ) {n : ℕ} (hn : ¬(of ξ).
   rw [← Real.convs_eq_convergent, herr, ← mul_div_assoc, hsq]
   positivity
 
-/-- Once the continued fraction of `ξ` has terminated, its convergents are constant. -/
+/-- Once the continued fraction of {lean}`ξ` has terminated, its convergents are constant. -/
 theorem convergent_eq_of_terminatedAt {m n : ℕ} (h : (of ξ).TerminatedAt n) (hnm : n ≤ m) :
     ξ.convergent m = ξ.convergent n :=
   Rat.cast_injective (α := ℝ) <| by
@@ -193,8 +199,8 @@ open Real
 
 variable {ξ : ℝ}
 
-/-- If infinitely often `log qₖ₊₁ / log qₖ` exceeds `s ≥ 0`, then the convergents witness
-`LiouvilleWith (1 + s) ξ`. -/
+/-- If infinitely often $`\log q_{k+1} / \log q_k` exceeds $`s \ge 0`, then the convergents witness
+{lean}`LiouvilleWith (1 + s) ξ`. -/
 private theorem liouvilleWith_one_add_of_frequently (hξ : Irrational ξ) {s : ℝ} (hs : 0 ≤ s)
     (h : ∃ᶠ k in atTop,
       s < Real.log (ξ.convergent (k + 1)).den / Real.log (ξ.convergent k).den) :
@@ -222,9 +228,10 @@ private theorem liouvilleWith_one_add_of_frequently (hξ : Irrational ξ) {s : �
     _ = q ^ (-(1 + s)) := by
       rw [Real.rpow_neg (by positivity), Real.rpow_add (by positivity), Real.rpow_one, one_div]
 
-/-- If infinitely many rationals `r` satisfy `|ξ - r| < r.den ^ (-p)` with `p > 2`, then
-infinitely often `log qₖ₊₁ / log qₖ` exceeds any `t < p - 1`: by Legendre's theorem these
-rationals are convergents, and the lower error bound forces `qₖ ^ (p - 1) < 2 qₖ₊₁`. -/
+/-- If infinitely many rationals $`r` satisfy $`|\xi - r| < \operatorname{den}(r)^{-p}` with
+$`p > 2`, then infinitely often $`\log q_{k+1} / \log q_k` exceeds any $`t < p - 1`: by Legendre's
+theorem these rationals are convergents, and the lower error bound forces
+$`q_k^{p - 1} < 2 q_{k+1}`. -/
 private theorem frequently_lt_log_div_log (hξ : Irrational ξ) {p : ℝ} (hp : 2 < p)
     (hS : {r : ℚ | |ξ - r| < (r.den : ℝ) ^ (-p)}.Infinite) {t : ℝ} (ht : t < p - 1) :
     ∃ᶠ k in atTop,
@@ -252,7 +259,7 @@ private theorem frequently_lt_log_div_log (hξ : Irrational ξ) {p : ℝ} (hp : 
     hpow hlog2
   exact_mod_cast (Nat.succ_le_of_lt (ξ.convergent K).pos).trans_lt hK
 
-/-- Eventually `log qₖ₊₁ / log qₖ ≥ 1`, so the limit superior is at least one. -/
+/-- Eventually $`\log q_{k+1} / \log q_k \ge 1`, so the limit superior is at least one. -/
 private theorem one_le_limsup_log_div_log (hξ : Irrational ξ) :
     1 ≤ limsup (fun k : ℕ ↦ ENNReal.ofReal
       (Real.log (ξ.convergent (k + 1)).den / Real.log (ξ.convergent k).den)) atTop := by
@@ -266,10 +273,10 @@ private theorem one_le_limsup_log_div_log (hξ : Irrational ξ) :
   refine ENNReal.ofReal_le_ofReal ((one_le_div₀ hlog).mpr ?_)
   exact Real.log_le_log (by linarith) hqq'
 
-/-- **The irrationality exponent through continued fractions** (Sondow, Theorem 1): for an
-irrational `ξ` with convergent denominators `qₖ`,
-`μ(ξ) = 1 + limsup (log qₖ₊₁ / log qₖ)`. The limit superior is taken in `ℝ≥0∞`; the finitely
-many terms with `qₖ = 1` have value `0` and do not affect it. -/
+/-- *The irrationality exponent through continued fractions* (Sondow, Theorem 1): for an irrational
+{lean}`ξ` with convergent denominators $`q_k`, $`\mu(\xi) = 1 + \limsup(\log q_{k+1} / \log q_k)`.
+The limit superior is taken in $`\mathbb{R}\ge0\infty`; the finitely many terms with $`q_k = 1` have
+value $`0` and do not affect it. -/
 theorem irrationalityExponent_eq_one_add_limsup (hξ : Irrational ξ) :
     irrationalityExponent ξ = 1 + limsup (fun k : ℕ ↦ ENNReal.ofReal
       (Real.log (ξ.convergent (k + 1)).den / Real.log (ξ.convergent k).den)) atTop := by

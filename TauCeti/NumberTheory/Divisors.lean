@@ -17,79 +17,91 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisor equivalences, factor pairs, and shifted-index sums
 
-For `N ≠ 0`, the divisors `d` of `N` with `a = N + d` (respectively `a = N - d`) are at most one,
-and such a divisor exists exactly when `N < a` and `a - N ∣ N` (respectively `a < N` and
-`N - a ∣ a`).
-These lemmas evaluate the corresponding indicator products (and sums) over `N.divisors`.
+For $`N \ne 0`, the divisors $`d` of $`N` with $`a = N + d` (respectively $`a = N - d`) are at most
+one, and such a divisor exists exactly when $`N < a` and $`a - N \mid N` (respectively $`a < N` and
+$`N - a \mid a`). These lemmas evaluate the corresponding indicator products (and sums) over
+{forward_lean}`Nat.divisors (N : ℕ)`.
 
 The products over divisors in this file are stated for commutative monoids (commutative groups
-for quotients), and each lemma `Nat.prod_…` or `TauCeti.prod_…` has an additive form `Nat.sum_…`
-or `TauCeti.sum_…`.
+for quotients), and each lemma {lit}`Nat.prod_…` or {lit}`TauCeti.prod_…` has an additive form
+{lit}`Nat.sum_…` or {lit}`TauCeti.sum_…`.
 
-`Nat.prod_divisors_filter_dvd` reindexes divisors divisible by a fixed `m ∣ n` as `m` times
-the divisors of `n / m`, and `Nat.divisors_two_mul_filter_odd` identifies the odd divisors of
-`2 m` with those of `m`. For a prime `q ∤ m`, `Nat.prod_divisors_prime_mul` pairs each divisor
-`d` of `m` with the divisor `q * d` of `q * m`.
+{forward}`Nat.prod_divisors_filter_dvd` reindexes divisors divisible by a fixed $`m \mid n` as $`m`
+times the divisors of $`n / m`, and {forward}`Nat.divisors_two_mul_filter_odd` identifies the odd
+divisors of $`2 m` with those of $`m`. For a prime $`q \nmid m`,
+{forward}`Nat.prod_divisors_prime_mul` pairs each divisor $`d` of $`m` with the divisor $`q \cdot d`
+of $`q \cdot m`.
 
-For `n ≠ 0`, `Nat.prod_divisorsAntidiagonal_ite_dvd` regroups a product over the factor pairs
-`(a, b)` of `n`, restricted to `a ∣ m`, as a product over the divisors of `gcd(m, n)`.
+For $`n \ne 0`, {forward}`Nat.prod_divisorsAntidiagonal_ite_dvd` regroups a product over the factor
+pairs $`(a, b)` of $`n`, restricted to $`a \mid m`, as a product over the divisors of $`\gcd(m, n)`.
 
-`Int.mem_divisorsAntidiagonal_toNat` and `Int.prodMk_toNat_mem_divisorsAntidiagonal_toNat`
-identify the pairs of `n.toNat.divisorsAntidiagonal`, for an integer `n`, with the factorisations
-of `n` into two positive integers.
+{forward}`Int.mem_divisorsAntidiagonal_toNat` and
+{forward}`Int.prodMk_toNat_mem_divisorsAntidiagonal_toNat` identify the pairs of
+{forward_lean}`(n : ℤ).toNat.divisorsAntidiagonal`, for an integer $`n`, with the factorisations of
+$`n` into two positive integers.
 
-`Nat.prod_divisorsAntidiagonal_filter_div` evaluates quotients over the factor pairs with
-strictly increasing factors. `Nat.injOn_add_divisorsAntidiagonal_filter_lt` and
-`Int.isSquare_sq_sub_four_mul_iff_exists_mem_divisorsAntidiagonal` identify those factor pairs
-by their sum and by a positive square discriminant.
+{forward}`Nat.prod_divisorsAntidiagonal_filter_div` evaluates quotients over the factor pairs with
+strictly increasing factors. {forward}`Nat.injOn_add_divisorsAntidiagonal_filter_lt` and
+{forward}`Int.isSquare_sq_sub_four_mul_iff_exists_mem_divisorsAntidiagonal` identify those factor
+pairs by their sum and by a positive square discriminant.
 
-`Int.card_divisors` counts the integer divisors of `z` as twice the natural divisors of `|z|`.
+{forward}`Int.card_divisors` counts the integer divisors of $`z` as twice the natural divisors of
+$`|z|`.
 
-`Nat.card_divisors_le_two_mul_sqrt` bounds the number of divisors of `n` by `2 * Nat.sqrt n`,
-pairing each divisor `d > √n` with `n / d`.
+{forward}`Nat.card_divisors_le_two_mul_sqrt` bounds the number of divisors of $`n` by
+{forward_lean}`2 * Nat.sqrt n`, pairing each divisor $`d > \sqrt{n}` with $`n / d`.
 
-`Nat.card_divisors_mul_le` is the submultiplicativity `τ(a b) ≤ τ(a) τ(b)` of the number of
-divisors, for all `a` and `b`.
+{forward}`Nat.card_divisors_mul_le` is the submultiplicativity $`\tau(a b) \le \tau(a) \tau(b)` of
+the number of divisors, for all $`a` and $`b`.
 
-`Nat.coe_divisors_subset_setOf_pos` states that the divisors of `n` are positive, as an inclusion
-of sets.
+{forward}`Nat.coe_divisors_subset_setOf_pos` states that the divisors of $`n` are positive, as an
+inclusion of sets.
 
-`Nat.mul_add_one_eq_iff` solves `m (k + 1) = N` for `N ≠ 0`: `m` divides `N` and `k = N / m - 1`.
+{forward}`Nat.mul_add_one_eq_iff` solves $`m(k + 1) = N` for $`N \ne 0`: $`m` divides $`N` and
+$`k = N / m - 1`.
 
-`Nat.le_div_two_of_mem_properDivisors` bounds a proper divisor of `n` by `n / 2`. Hence
-`Nat.pow_sub_two_mul_pow_div_two_le_of_le_sum_divisors`: if `q ^ n ≤ 1 + ∑_{d ∣ n} f d` and
-`f d ≤ q ^ d` for the proper divisors `d`, then `q ^ n - 2 q ^ (n / 2) ≤ f n` with the subtraction
-in `ℤ` and `n / 2` the natural-number quotient. Applied with
-`f d = d · N_q(d)`, where `N_q(d)` is the number of monic irreducible polynomials of degree `d`
-over `𝔽_q`, it bounds the degree-weighted count `n · N_q(n)` from below.
+{forward}`Nat.le_div_two_of_mem_properDivisors` bounds a proper divisor of $`n` by $`n / 2`. Hence
+{forward}`Nat.pow_sub_two_mul_pow_div_two_le_of_le_sum_divisors`: if
+$`q^n \le 1 + \sum_{d \mid n} f d` and $`f d \le q^d` for the proper divisors $`d`, then
+$`q^n - 2 q^{n / 2} \le f n` with the subtraction in $`\mathbb{Z}` and $`n / 2` the natural-number
+quotient. Applied with $`f d = d \cdot N_q(d)`, where $`N_q(d)` is the number of monic irreducible
+polynomials of degree $`d` over $`\mathbb{F}_q`, it bounds the degree-weighted count
+$`n \cdot N_q(n)` from below.
 
-`Nat.prod_Ioc_prod_divisors` (and its additive form `Nat.sum_Ioc_sum_divisors`) regroups a
-product over the divisors of `1, …, N` by divisor: `d` occurs `N / d` times.
+{forward}`Nat.prod_Ioc_prod_divisors` (and its additive form {forward}`Nat.sum_Ioc_sum_divisors`)
+regroups a product over the divisors of $`1, \ldots, N` by divisor: $`d` occurs $`N / d` times.
 
-For radical `P`, `Nat.pairwiseDisjoint_divisors_pow_filter_dvd` states that the families of
-divisors of `d ^ M` divisible by `d` are pairwise disjoint as `d` ranges over the divisors of `P`.
+For radical $`P`, {forward}`Nat.pairwiseDisjoint_divisors_pow_filter_dvd` states that the families
+of divisors of $`d^M` divisible by $`d` are pairwise disjoint as $`d` ranges over the divisors of
+$`P`.
 
-`Nat.divisorsAntidiagonal_prime_pow` identifies the factor pairs of a prime power `p ^ k` with the
-image of `Finset.antidiagonal k` under `(i, j) ↦ (p ^ i, p ^ j)`.
+{forward}`Nat.divisorsAntidiagonal_prime_pow` identifies the factor pairs of a prime power $`p^k`
+with the image of {forward_lean}`Finset.antidiagonal (k : ℕ)` under $`(i, j) \mapsto (p^i, p^j)`.
 
-For coprime `m` and `n`, `Nat.Coprime.divisors_filter_pow_dvd_mul` splits the divisors `d` of
-`m * n` with `d ^ k ∣ m * n` as products of the corresponding divisors of `m` and of `n`.
+For coprime $`m` and $`n`, {forward}`Nat.Coprime.divisors_filter_pow_dvd_mul` splits the divisors
+$`d` of $`m \cdot n` with $`d^k \mid m \cdot n` as products of the corresponding divisors of $`m`
+and of $`n`.
 
-For `N ≠ 0`, `TauCeti.nontrivialDivisorEquiv` identifies divisors greater than one with the
-subtype of `N.divisors` omitting the unit divisor. `TauCeti.pnatDvdEquivDivisors`,
-`TauCeti.pnatMulDvdEquivSigma`, and `TauCeti.pnatMulDvdAndEquivSigma` identify positive divisors
-`{M : ℕ+ // (M : ℕ) ∣ N}` with `N.divisors` and positive divisor pairs
-`{p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}` (and its filtered subtypes) with sigma types over
-`(N / M).divisors`, providing `Fintype` instances on these subtypes and collapsing sums that
-depend only on `M` to `#(N / M).divisors`-weighted divisor sums
-(`TauCeti.sum_pnatMulDvd_eq_sum_card_divisors_smul`,
-`TauCeti.sum_pnatMulDvdAnd_eq_sum_dite_card_divisors_smul`, and the product forms
-`TauCeti.prod_pnatMulDvd_eq_prod_pow_card_divisors`,
-`TauCeti.prod_pnatMulDvdAnd_eq_prod_dite_pow_card_divisors`).
+For $`N \ne 0`, {forward}`TauCeti.nontrivialDivisorEquiv` identifies divisors greater than one with
+the subtype of {forward_lean}`Nat.divisors (N : ℕ)` omitting the unit divisor.
+{forward}`TauCeti.pnatDvdEquivDivisors`, {forward}`TauCeti.pnatMulDvdEquivSigma`, and
+{forward}`TauCeti.pnatMulDvdAndEquivSigma` identify positive divisors
+{forward_lean}`{M : ℕ+ // (M : ℕ) ∣ N}` with {forward_lean}`Nat.divisors (N : ℕ)` and positive
+divisor pairs {forward_lean}`{p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}` (and its filtered subtypes) with
+sigma types over {forward_lean}`(N / M : ℕ).divisors`, providing {name}`Fintype` instances on these
+subtypes and collapsing sums that depend only on $`M` to
+$`\#\operatorname{divisors}(N / M)`-weighted divisor sums
+({forward}`TauCeti.sum_pnatMulDvd_eq_sum_card_divisors_smul`,
+{forward}`TauCeti.sum_pnatMulDvdAnd_eq_sum_dite_card_divisors_smul`, and the product forms
+{forward}`TauCeti.prod_pnatMulDvd_eq_prod_pow_card_divisors`,
+{forward}`TauCeti.prod_pnatMulDvdAnd_eq_prod_dite_pow_card_divisors`).
 -/
 
 public section
@@ -98,10 +110,10 @@ namespace Nat
 
 variable {M : Type*} [CommMonoid M]
 
-/-- The divisors of `n` divisible by `m ∣ n` are `m` times the divisors of `n / m`,
-so a product over those divisors can be reindexed by division by `m`. -/
-@[to_additive /-- The divisors of `n` divisible by `m ∣ n` are `m` times the divisors of
-`n / m`, so a sum over those divisors can be reindexed by division by `m`. -/]
+/-- The divisors of {lean}`n` divisible by $`m \mid n` are {lean}`m` times the divisors of $`n / m`,
+so a product over those divisors can be reindexed by division by {lean}`m`. -/
+@[to_additive /-- The divisors of {lean}`n` divisible by $`m \mid n` are {lean}`m` times the
+divisors of $`n / m`, so a sum over those divisors can be reindexed by division by {lean}`m`. -/]
 theorem prod_divisors_filter_dvd {m n : ℕ} (h : m ∣ n) (f : ℕ → M) :
     (∏ d ∈ n.divisors with m ∣ d, f d) = ∏ d ∈ (n / m).divisors, f (m * d) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -121,7 +133,7 @@ theorem prod_divisors_filter_dvd {m n : ℕ} (h : m ∣ n) (f : ℕ → M) :
   · exact Nat.mul_div_cancel_left d hm
   · exact Nat.mul_div_cancel' (Finset.mem_filter.mp hd).2
 
-/-- The odd divisors of `2 m` are the odd divisors of `m`. -/
+/-- The odd divisors of $`2 m` are the odd divisors of {lean}`m`. -/
 theorem divisors_two_mul_filter_odd (m : ℕ) :
     {d ∈ (2 * m).divisors | Odd d} = {d ∈ m.divisors | Odd d} := by
   ext d
@@ -130,19 +142,21 @@ theorem divisors_two_mul_filter_odd (m : ℕ) :
   intro hd _
   exact ⟨(coprime_two_right.mpr hd).dvd_of_dvd_mul_left, (·.mul_left 2)⟩
 
-/-- For a prime `q` not dividing `m`, the divisors of `q * m` are the divisors `d` of `m`
-together with the `q * d`, so a product over them pairs `f d` with `f (q * d)`. -/
-@[to_additive sum_divisors_prime_mul /-- For a prime `q` not dividing `m`, the divisors of
-`q * m` are the divisors `d` of `m` together with the `q * d`, so a sum over them pairs `f d`
-with `f (q * d)`. -/]
+/-- For a prime {lean}`q` not dividing {lean}`m`, the divisors of $`q \cdot m` are the divisors $`d`
+of {lean}`m` together with the $`q \cdot d`, so a product over them pairs $`f(d)` with
+$`f(q \cdot d)`. -/
+@[to_additive sum_divisors_prime_mul /-- For a prime {lean}`q` not dividing {lean}`m`, the divisors
+of $`q \cdot m` are the divisors $`d` of {lean}`m` together with the $`q \cdot d`, so a sum over
+them pairs $`f(d)` with $`f(q \cdot d)`. -/]
 theorem prod_divisors_prime_mul {q m : ℕ} (hq : q.Prime) (hqm : ¬q ∣ m) (f : ℕ → M) :
     ∏ d ∈ (q * m).divisors, f d = ∏ d ∈ m.divisors, (f d * f (q * d)) := by
   rw [((Nat.Prime.coprime_iff_not_dvd hq).2 hqm).divisors_mul, Finset.prod_map]
   simp [Finset.prod_attach (f := fun p : ℕ × ℕ ↦ f (p.1 * p.2)), Finset.prod_product,
     hq.divisors, Finset.prod_pair hq.one_lt.ne, Finset.prod_mul_distrib]
 
-/-- The product over the divisors `d` of `N` of `f d` restricted to `a = N + d`. -/
-@[to_additive /-- The sum over the divisors `d` of `N` of `f d` restricted to `a = N + d`. -/]
+/-- The product over the divisors $`d` of {lean}`N` of $`f(d)` restricted to $`a = N + d`. -/
+@[to_additive /-- The sum over the divisors $`d` of {lean}`N` of $`f(d)` restricted to $`a = N + d`.
+-/]
 theorem prod_divisors_ite_eq_add {N : ℕ} (hN : N ≠ 0) (a : ℕ) (f : ℕ → M) :
     ∏ d ∈ N.divisors, (if a = N + d then f d else 1) =
       if N < a ∧ a - N ∣ N then f (a - N) else 1 := by
@@ -154,8 +168,9 @@ theorem prod_divisors_ite_eq_add {N : ℕ} (hN : N ≠ 0) (a : ℕ) (f : ℕ →
   have := Nat.pos_of_mem_divisors h
   omega
 
-/-- The product over the divisors `d` of `N` of `f d` restricted to `a = N - d`. -/
-@[to_additive /-- The sum over the divisors `d` of `N` of `f d` restricted to `a = N - d`. -/]
+/-- The product over the divisors $`d` of {lean}`N` of $`f(d)` restricted to $`a = N - d`. -/
+@[to_additive /-- The sum over the divisors $`d` of {lean}`N` of $`f(d)` restricted to $`a = N - d`.
+-/]
 theorem prod_divisors_ite_eq_sub {N : ℕ} (a : ℕ) (f : ℕ → M) :
     ∏ d ∈ N.divisors, (if a = N - d then f d else 1) =
       if a < N ∧ N - a ∣ a then f (N - a) else 1 := by
@@ -171,12 +186,12 @@ theorem prod_divisors_ite_eq_sub {N : ℕ} (a : ℕ) (f : ℕ → M) :
     simp [ha, (Nat.zero_lt_of_lt ha).ne']
   · simp [ha, Nat.sub_eq_zero_of_le (not_lt.mp ha)]
 
-/-- Regrouping a product over the factor pairs `(a, b)` of `n ≠ 0`, restricted to `a ∣ m`, by
-the divisors `d` of `gcd(m, n)`: the pair `(d, n / d)` contributes `f d (m * n / d ^ 2)`, since
-`(n / d) * (m / d) = m * n / d ^ 2`. -/
-@[to_additive /-- Regrouping a sum over the factor pairs `(a, b)` of `n ≠ 0`, restricted to
-`a ∣ m`, by the divisors `d` of `gcd(m, n)`: the pair `(d, n / d)` contributes
-`f d (m * n / d ^ 2)`, since `(n / d) * (m / d) = m * n / d ^ 2`. -/]
+/-- Regrouping a product over the factor pairs $`(a, b)` of $`n \ne 0`, restricted to $`a \mid m`,
+by the divisors $`d` of $`\gcd(m, n)`: the pair $`(d, n / d)` contributes $`f(d, m \cdot n / d^2)`,
+since $`(n / d) \cdot (m / d) = m \cdot n / d^2`. -/
+@[to_additive /-- Regrouping a sum over the factor pairs $`(a, b)` of $`n \ne 0`, restricted to
+$`a \mid m`, by the divisors $`d` of $`\gcd(m, n)`: the pair $`(d, n / d)` contributes
+$`f(d, m \cdot n / d^2)`, since $`(n / d) \cdot (m / d) = m \cdot n / d^2`. -/]
 theorem prod_divisorsAntidiagonal_ite_dvd {n : ℕ} (hn : n ≠ 0) (m : ℕ) (f : ℕ → ℕ → M) :
     ∏ p ∈ n.divisorsAntidiagonal, (if p.1 ∣ m then f p.1 (p.2 * (m / p.1)) else 1) =
       ∏ d ∈ (m.gcd n).divisors, f d (m * n / d ^ 2) := by
@@ -190,8 +205,8 @@ theorem prod_divisorsAntidiagonal_ite_dvd {n : ℕ} (hn : n ≠ 0) (m : ℕ) (f 
   have ha' := Nat.dvd_gcd_iff.mp (Nat.dvd_of_mem_divisors ha)
   rw [Nat.div_mul_div_comm ha'.2 ha'.1, ← sq, mul_comm n m]
 
-/-- In a sum over common divisors of `m` and a prime `p`, the index `m * p / d ^ 2`
-is `m * p` for `d = 1` and `m / p` for the additional term when `p ∣ m`. -/
+/-- In a sum over common divisors of {lean}`m` and a prime {lean}`p`, the index $`m \cdot p / d^2`
+is $`m \cdot p` for $`d = 1` and $`m / p` for the additional term when $`p \mid m`. -/
 theorem Prime.sum_divisors_gcd {A : Type*} [AddCommMonoid A] {p : ℕ} (hp : p.Prime)
     (m : ℕ) (f : ℕ → ℕ → A) :
     ∑ d ∈ (m.gcd p).divisors, f d (m * p / d ^ 2) =
@@ -232,7 +247,7 @@ theorem injOn_add_divisorsAntidiagonal_filter_lt (n : ℕ) :
   · exact Prod.ext (by omega) (by omega)
   · omega
 
-/-- The factor pairs of a prime power `p ^ k` are the pairs `(p ^ i, p ^ j)` with `i + j = k`. -/
+/-- The factor pairs of a prime power $`p^k` are the pairs $`(p^i, p^j)` with $`i + j = k`. -/
 theorem divisorsAntidiagonal_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
     letI ι : ℕ ↪ ℕ := ⟨(p ^ ·), Nat.pow_right_injective hp.one_lt⟩
     (p ^ k).divisorsAntidiagonal = (Finset.antidiagonal k).map (.prodMap ι ι) := by
@@ -245,11 +260,12 @@ theorem divisorsAntidiagonal_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
   exact Finset.mem_map.mpr ⟨(i, j),
     Finset.mem_antidiagonal.mpr (Nat.pow_right_injective hp.one_lt hmul), rfl⟩
 
-/-- The divisors of `n` are positive. -/
+/-- The divisors of {lean}`n` are positive. -/
 theorem coe_divisors_subset_setOf_pos (n : ℕ) : (n.divisors : Set ℕ) ⊆ {d | 0 < d} :=
   fun _ hd ↦ pos_of_mem_divisors hd
 
-/-- For `N ≠ 0`, `m (k + 1) = N` exactly when `m` divides `N` and `k = N / m - 1`. -/
+/-- For $`N \ne 0`, $`m(k + 1) = N` exactly when {lean}`m` divides {lean}`N` and $`k = N / m - 1`.
+-/
 theorem mul_add_one_eq_iff {m k N : ℕ} (hN : N ≠ 0) :
     m * (k + 1) = N ↔ m ∣ N ∧ k = N / m - 1 := by
   refine ⟨?_, ?_⟩
@@ -260,7 +276,7 @@ theorem mul_add_one_eq_iff {m k N : ℕ} (hN : N ≠ 0) :
     rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero (left_ne_zero_of_mul hN)),
       Nat.sub_add_cancel (Nat.pos_of_ne_zero (right_ne_zero_of_mul hN))]
 
-/-- A proper divisor of `n` is at most `n / 2`. -/
+/-- A proper divisor of {lean}`n` is at most $`n / 2`. -/
 theorem le_div_two_of_mem_properDivisors {n d : ℕ} (hd : d ∈ n.properDivisors) :
     d ≤ n / 2 := by
   obtain ⟨k, hk, rfl⟩ :=
@@ -268,16 +284,17 @@ theorem le_div_two_of_mem_properDivisors {n d : ℕ} (hd : d ∈ n.properDivisor
   exact (Nat.le_div_iff_mul_le two_pos).mpr (Nat.mul_le_mul_left d hk)
 
 open Finset in
-/-- The number of divisors is submultiplicative: `τ(a b) ≤ τ(a) τ(b)` for all `a` and `b`, coprime
-or not. For coprime arguments this is Mathlib's equality `Nat.Coprime.card_divisors_mul`. -/
+/-- The number of divisors is submultiplicative: $`\tau(a b) \le \tau(a) \tau(b)` for all {lean}`a`
+and {lean}`b`, coprime or not. For coprime arguments this is Mathlib's equality
+{name (scope := "Mathlib.NumberTheory.ArithmeticFunction.Misc")}`Nat.Coprime.card_divisors_mul`. -/
 theorem card_divisors_mul_le (a b : ℕ) : #(a * b).divisors ≤ #a.divisors * #b.divisors := by
   -- Every divisor of `a b` is a product of a divisor of `a` and a divisor of `b`.
   rw [Nat.divisors_mul]
   exact card_mul_le
 
 open Finset in
-/-- A natural number `n` has at most `2 * Nat.sqrt n` divisors: every divisor `d` of `n` with
-`d > √n` is `n / e` for the divisor `e = n / d ≤ √n`. -/
+/-- A natural number {lean}`n` has at most {lean}`2 * Nat.sqrt n` divisors: every divisor $`d` of
+{lean}`n` with $`d > \sqrt{n}` is $`n / e` for the divisor $`e = n / d \le \sqrt{n}`. -/
 theorem card_divisors_le_two_mul_sqrt (n : ℕ) : #n.divisors ≤ 2 * n.sqrt := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
@@ -299,10 +316,10 @@ theorem card_divisors_le_two_mul_sqrt (n : ℕ) : #n.divisors ≤ 2 * n.sqrt := 
   calc #n.divisors ≤ #A + #(A.image (n / ·)) := (card_le_card hsub).trans (card_union_le _ _)
     _ ≤ 2 * n.sqrt := by linarith [card_image_le (s := A) (f := (n / ·))]
 
-/-- If `f d ≤ q ^ d` for every proper divisor `d` of `n` and `q ^ n ≤ ∑_{d ∣ n} f d + 1`, then
-`q ^ n - 2 q ^ (n / 2) ≤ f n` in `ℤ` (integer subtraction), with `n / 2` the natural-number
-quotient: the proper divisors are
-at most `n / 2`, and `1 + ∑_{d < n / 2} q ^ d + q ^ (n / 2) ≤ 2 q ^ (n / 2)` for `q ≥ 2`. -/
+/-- If $`f d \le q^d` for every proper divisor $`d` of {lean}`n` and
+$`q^n \le \sum_{d \mid n} f d + 1`, then $`q^n - 2 q^{n / 2} \le f n` in $`\mathbb{Z}` (integer
+subtraction), with $`n / 2` the natural-number quotient: the proper divisors are at most $`n / 2`,
+and $`1 + \sum_{d < n / 2} q^d + q^{n / 2} \le 2 q^{n / 2}` for $`q \ge 2`. -/
 theorem pow_sub_two_mul_pow_div_two_le_of_le_sum_divisors {f : ℕ → ℕ} {q n : ℕ}
     (hle : ∀ d ∈ n.properDivisors, f d ≤ q ^ d) (hge : q ^ n ≤ ∑ d ∈ n.divisors, f d + 1) :
     (q ^ n - 2 * q ^ (n / 2) : ℤ) ≤ f n := by
@@ -333,8 +350,8 @@ namespace Int
 
 variable {n : ℤ}
 
-/-- The pairs of `n.toNat.divisorsAntidiagonal` are exactly the pairs of positive integers with
-product `n`. -/
+/-- The pairs of {lean}`n.toNat.divisorsAntidiagonal` are exactly the pairs of positive integers
+with product {lean}`n`. -/
 @[simp high]
 theorem mem_divisorsAntidiagonal_toNat {p : ℕ × ℕ} :
     p ∈ n.toNat.divisorsAntidiagonal ↔ 0 < (p.1 : ℤ) ∧ 0 < (p.2 : ℤ) ∧ (p.1 : ℤ) * p.2 = n := by
@@ -350,8 +367,8 @@ theorem mem_divisorsAntidiagonal_toNat {p : ℕ × ℕ} :
     refine Nat.mem_divisorsAntidiagonal.mpr ⟨?_, by omega⟩
     exact_mod_cast h.trans (Int.toNat_of_nonneg hn.le).symm
 
-/-- A factorisation `n = u v` into positive integers is the pair `(u.toNat, v.toNat)` of
-`n.toNat.divisorsAntidiagonal`. -/
+/-- A factorisation {lean}`n = u * v` into positive integers is the pair {lean}`(u.toNat, v.toNat)`
+of {lean}`n.toNat.divisorsAntidiagonal`. -/
 theorem prodMk_toNat_mem_divisorsAntidiagonal_toNat {u v : ℤ} (hu : 0 < u) (hv : 0 < v)
     (h : u * v = n) : (u.toNat, v.toNat) ∈ n.toNat.divisorsAntidiagonal := by
   rw [mem_divisorsAntidiagonal_toNat, Int.toNat_of_nonneg hu.le, Int.toNat_of_nonneg hv.le]
@@ -430,31 +447,31 @@ theorem nontrivialDivisorEquiv_symm_apply_val
     (d : {d : N.divisors // d ≠ ⟨1, Nat.one_mem_divisors.mpr (NeZero.ne N)⟩}) :
     (nontrivialDivisorEquiv.symm d).val = d.val.val := by rfl
 
-/-- For `N ≠ 0`, positive integers dividing `N` correspond to `N.divisors`. -/
+/-- For $`N \ne 0`, positive integers dividing {lean}`N` correspond to {lean}`N.divisors`. -/
 def pnatDvdEquivDivisors (N : ℕ) [NeZero N] : {M : ℕ+ // (M : ℕ) ∣ N} ≃ N.divisors where
   toFun M := ⟨M.val, Nat.mem_divisors.mpr ⟨M.property, NeZero.ne N⟩⟩
   invFun M := ⟨⟨M.val, Nat.pos_of_mem_divisors M.property⟩, Nat.dvd_of_mem_divisors M.property⟩
   left_inv _ := Subtype.ext (PNat.eq rfl)
   right_inv _ := Subtype.ext rfl
 
-/-- `pnatDvdEquivDivisors` preserves the underlying natural number. -/
+/-- {name}`pnatDvdEquivDivisors` preserves the underlying natural number. -/
 @[simp]
 theorem coe_pnatDvdEquivDivisors_apply (M : {M : ℕ+ // (M : ℕ) ∣ N}) :
     ((pnatDvdEquivDivisors N M : N.divisors) : ℕ) = M.val :=
   (rfl)
 
-/-- `(pnatDvdEquivDivisors N).symm` preserves the underlying natural number. -/
+/-- {lean}`(pnatDvdEquivDivisors N).symm` preserves the underlying natural number. -/
 @[simp]
 theorem coe_pnatDvdEquivDivisors_symm_apply (M : N.divisors) :
     (((pnatDvdEquivDivisors N).symm M).val : ℕ) = M :=
   (rfl)
 
-/-- For `N ≠ 0`, the subtype of positive divisors of `N` is finite. -/
+/-- For $`N \ne 0`, the subtype of positive divisors of {lean}`N` is finite. -/
 instance instFintypePNatDvd (N : ℕ) [NeZero N] : Fintype {M : ℕ+ // (M : ℕ) ∣ N} :=
   Fintype.ofEquiv N.divisors (pnatDvdEquivDivisors N).symm
 
-/-- For `N ≠ 0`, pairs `(M, d)` of positive integers with `d * M ∣ N` correspond to a positive
-divisor `M` of `N` together with a divisor `d` of `N / M`. -/
+/-- For $`N \ne 0`, pairs $`(M, d)` of positive integers with $`d \cdot M \mid N` correspond to a
+positive divisor $`M` of {lean}`N` together with a divisor $`d` of $`N / M`. -/
 def pnatMulDvdEquivSigma (N : ℕ) [NeZero N] :
     {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N} ≃
       Σ M : {M : ℕ+ // (M : ℕ) ∣ N}, (N / M.val).divisors where
@@ -469,58 +486,62 @@ def pnatMulDvdEquivSigma (N : ℕ) [NeZero N] :
   left_inv _ := Subtype.ext (Prod.ext rfl (PNat.eq rfl))
   right_inv x := by obtain ⟨_, ⟨_, _⟩⟩ := x; rfl
 
-/-- The first component of `pnatMulDvdEquivSigma` preserves the positive divisor `M`. -/
+/-- The first component of {name}`pnatMulDvdEquivSigma` preserves the positive divisor $`M`. -/
 @[simp]
 theorem fst_val_pnatMulDvdEquivSigma_apply (p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}) :
     (pnatMulDvdEquivSigma N p).1.val = p.val.1 :=
   (rfl)
 
-/-- The second component of `pnatMulDvdEquivSigma` preserves the underlying natural number `d`. -/
+/-- The second component of {name}`pnatMulDvdEquivSigma` preserves the underlying natural number
+$`d`. -/
 @[simp]
 theorem coe_snd_pnatMulDvdEquivSigma_apply (p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}) :
     ((pnatMulDvdEquivSigma N p).2 : ℕ) = p.val.2 :=
   (rfl)
 
-/-- The first factor of `(pnatMulDvdEquivSigma N).symm` is `x.1.1`. -/
+/-- The first factor of {lean}`(pnatMulDvdEquivSigma N).symm` is {lean}`x.1.1`. -/
 @[simp]
 theorem fst_val_pnatMulDvdEquivSigma_symm_apply
     (x : Σ M : {M : ℕ+ // (M : ℕ) ∣ N}, (N / M.val).divisors) :
     ((pnatMulDvdEquivSigma N).symm x).val.1 = x.1.val :=
   (rfl)
 
-/-- The second factor of `(pnatMulDvdEquivSigma N).symm` has underlying natural number `x.2`. -/
+/-- The second factor of {lean}`(pnatMulDvdEquivSigma N).symm` has underlying natural number
+{lean}`x.2`. -/
 @[simp]
 theorem coe_snd_val_pnatMulDvdEquivSigma_symm_apply
     (x : Σ M : {M : ℕ+ // (M : ℕ) ∣ N}, (N / M.val).divisors) :
     (((pnatMulDvdEquivSigma N).symm x).val.2 : ℕ) = x.2 :=
   (rfl)
 
-/-- For `N ≠ 0`, the subtype of positive divisor pairs `(M, d)` with `d * M ∣ N` is finite. -/
+/-- For $`N \ne 0`, the subtype of positive divisor pairs $`(M, d)` with $`d \cdot M \mid N` is
+finite. -/
 instance instFintypePNatMulDvd (N : ℕ) [NeZero N] :
     Fintype {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N} :=
   Fintype.ofEquiv _ (pnatMulDvdEquivSigma N).symm
 
-/-- Multiplying a function of `M` over positive integer pairs `(M, d)` with `d * M ∣ N` raises
-the factor at each positive divisor `M ∣ N` to the power `#(N / M).divisors`. -/
-@[to_additive sum_pnatMulDvd_eq_sum_card_divisors_smul /-- Summing a function of `M` over
-positive integer pairs `(M, d)` with `d * M ∣ N` weights each positive divisor `M ∣ N` by
-`#(N / M).divisors`. -/]
+/-- Multiplying a function of $`M` over positive integer pairs $`(M, d)` with $`d \cdot M \mid N`
+raises the factor at each positive divisor $`M \mid N` to the power
+{forward_lean}`#(N / M : ℕ).divisors`. -/
+@[to_additive sum_pnatMulDvd_eq_sum_card_divisors_smul /-- Summing a function of $`M` over positive
+integer pairs $`(M, d)` with $`d \cdot M \mid N` weights each positive divisor $`M \mid N` by
+{forward_lean}`#(N / M : ℕ).divisors`. -/]
 theorem prod_pnatMulDvd_eq_prod_pow_card_divisors {A : Type*} [CommMonoid A] (F : ℕ+ → A) :
     (∏ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N}, F p.val.1) =
       ∏ M : {M : ℕ+ // (M : ℕ) ∣ N}, F M.val ^ #(N / M.val).divisors := by
   rw [← (pnatMulDvdEquivSigma N).symm.prod_comp, Fintype.prod_sigma]
   simp
 
-/-- For `N ≠ 0` and a decidable predicate `P`, the subtype of positive divisor pairs `(M, d)` with
-`d * M ∣ N` and `P (M, d)` is finite. -/
+/-- For $`N \ne 0` and a decidable predicate {lean}`P`, the subtype of positive divisor pairs
+$`(M, d)` with $`d \cdot M \mid N` and $`P(M, d)` is finite. -/
 instance instFintypePNatMulDvdAnd (N : ℕ) [NeZero N] (P : ℕ+ × ℕ+ → Prop) [DecidablePred P] :
     Fintype {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N ∧ P p} :=
   Fintype.ofEquiv {p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N} // P p.val}
     (Equiv.subtypeSubtypeEquivSubtypeInter (fun p : ℕ+ × ℕ+ ↦ (p.2 : ℕ) * p.1 ∣ N) P)
 
-/-- For `N ≠ 0` and `P : ℕ+ → Prop`, pairs `(M, d)` of positive integers with `d * M ∣ N` and
-`P M` correspond to a positive divisor `M` of `N` satisfying `P M` together with a divisor `d` of
-`N / M`. -/
+/-- For $`N \ne 0` and {lean}`P : ℕ+ → Prop`, pairs $`(M, d)` of positive integers with
+$`d \cdot M \mid N` and $`P(M)` correspond to a positive divisor $`M` of {lean}`N` satisfying
+$`P(M)` together with a divisor $`d` of $`N / M`. -/
 def pnatMulDvdAndEquivSigma (N : ℕ) [NeZero N] (P : ℕ+ → Prop) :
     {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N ∧ P p.1} ≃
       Σ M : {M : {M : ℕ+ // (M : ℕ) ∣ N} // P M.val}, (N / M.val.val).divisors :=
@@ -530,42 +551,43 @@ def pnatMulDvdAndEquivSigma (N : ℕ) [NeZero N] (P : ℕ+ → Prop) :
       Equiv.subtypeSigmaEquiv (fun M : {M : ℕ+ // (M : ℕ) ∣ N} ↦ ↥(N / M.val).divisors)
         (fun M ↦ P M.val)
 
-/-- `pnatMulDvdAndEquivSigma` preserves the positive divisor `M`. -/
+/-- {name}`pnatMulDvdAndEquivSigma` preserves the positive divisor $`M`. -/
 @[simp]
 theorem fst_val_pnatMulDvdAndEquivSigma_apply {P : ℕ+ → Prop}
     (p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N ∧ P p.1}) :
     (pnatMulDvdAndEquivSigma N P p).1.val.val = p.val.1 :=
   (rfl)
 
-/-- The second component of `pnatMulDvdAndEquivSigma` preserves the underlying natural number
-`d`. -/
+/-- The second component of {name}`pnatMulDvdAndEquivSigma` preserves the underlying natural number
+$`d`. -/
 @[simp]
 theorem coe_snd_pnatMulDvdAndEquivSigma_apply {P : ℕ+ → Prop}
     (p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N ∧ P p.1}) :
     ((pnatMulDvdAndEquivSigma N P p).2 : ℕ) = p.val.2 :=
   (rfl)
 
-/-- The first factor of `(pnatMulDvdAndEquivSigma N P).symm` is `x.1.1.1`. -/
+/-- The first factor of {lean}`(pnatMulDvdAndEquivSigma N P).symm` is {lean}`x.1.1.1`. -/
 @[simp]
 theorem fst_val_pnatMulDvdAndEquivSigma_symm_apply {P : ℕ+ → Prop}
     (x : Σ M : {M : {M : ℕ+ // (M : ℕ) ∣ N} // P M.val}, (N / M.val.val).divisors) :
     ((pnatMulDvdAndEquivSigma N P).symm x).val.1 = x.1.val.val :=
   (rfl)
 
-/-- The second factor of `(pnatMulDvdAndEquivSigma N P).symm` has underlying natural number
-`x.2`. -/
+/-- The second factor of {lean}`(pnatMulDvdAndEquivSigma N P).symm` has underlying natural number
+{lean}`x.2`. -/
 @[simp]
 theorem coe_snd_val_pnatMulDvdAndEquivSigma_symm_apply {P : ℕ+ → Prop}
     (x : Σ M : {M : {M : ℕ+ // (M : ℕ) ∣ N} // P M.val}, (N / M.val.val).divisors) :
     (((pnatMulDvdAndEquivSigma N P).symm x).val.2 : ℕ) = x.2 :=
   (rfl)
 
-/-- Multiplying a function of `(M, hM)` over positive integer pairs `(M, d)` with `d * M ∣ N` and
-`P M` gives the `dite` product over positive divisors `M ∣ N` of the factors raised to the power
-`#(N / M).divisors`. -/
+/-- Multiplying a function of $`(M, \mathit{hM})` over positive integer pairs $`(M, d)` with
+$`d \cdot M \mid N` and $`P(M)` gives the {name}`dite` product over positive divisors $`M \mid N` of
+the factors raised to the power {forward_lean}`#(N / M : ℕ).divisors`. -/
 @[to_additive sum_pnatMulDvdAnd_eq_sum_dite_card_divisors_smul /-- Summing a function of
-`(M, hM)` over positive integer pairs `(M, d)` with `d * M ∣ N` and `P M` gives the `dite` sum over
-positive divisors `M ∣ N` weighted by `#(N / M).divisors`. -/]
+$`(M, \mathit{hM})` over positive integer pairs $`(M, d)` with $`d \cdot M \mid N` and $`P(M)` gives
+the {name}`dite` sum over positive divisors $`M \mid N` weighted by
+{forward_lean}`#(N / M : ℕ).divisors`. -/]
 theorem prod_pnatMulDvdAnd_eq_prod_dite_pow_card_divisors {A : Type*} [CommMonoid A]
     (P : ℕ+ → Prop) [DecidablePred P] (F : ∀ M : ℕ+, P M → A) :
     (∏ p : {p : ℕ+ × ℕ+ // (p.2 : ℕ) * p.1 ∣ N ∧ P p.1}, F p.val.1 p.property.2) =
@@ -589,8 +611,8 @@ namespace Nat
 
 open Finset
 
-/-- For radical `P`, the divisors of `d ^ M` divisible by `d` are disjoint as `d` ranges
-through the divisors of `P`. This is the prime-support partition used by the Selberg sieve. -/
+/-- For radical {lean}`P`, the divisors of $`d^M` divisible by $`d` are disjoint as $`d` ranges
+through the divisors of {lean}`P`. This is the prime-support partition used by the Selberg sieve. -/
 theorem pairwiseDisjoint_divisors_pow_filter_dvd {P : ℕ} (hP : IsRadical P) (M : ℕ) :
     (P.divisors : Set ℕ).PairwiseDisjoint
       (fun d ↦ (d ^ M).divisors.filter (d ∣ ·)) := by
@@ -606,10 +628,11 @@ theorem pairwiseDisjoint_divisors_pow_filter_dvd {P : ℕ} (hP : IsRadical P) (M
     M i (hjm.trans (Nat.dvd_of_mem_divisors hmi))
   exact hij (Nat.dvd_antisymm hij' hji')
 
-/-- Regrouping a product over the divisors of `1, …, N` by divisor: each `d ≤ N` divides exactly
-`N / d` of the integers `1, …, N`, so it contributes `f d ^ (N / d)`. -/
-@[to_additive /-- Regrouping a sum over the divisors of `1, …, N` by divisor: each `d ≤ N`
-divides exactly `N / d` of the integers `1, …, N`, so it contributes `(N / d) • f d`. -/]
+/-- Regrouping a product over the divisors of $`1, \ldots, N` by divisor: each $`d \le N` divides
+exactly $`N / d` of the integers $`1, \ldots, N`, so it contributes $`f d^{N / d}`. -/
+@[to_additive /-- Regrouping a sum over the divisors of $`1, \ldots, N` by divisor: each $`d \le N`
+divides exactly $`N / d` of the integers $`1, \ldots, N`, so it contributes $`(N / d) \cdot f d`.
+-/]
 theorem prod_Ioc_prod_divisors {M : Type*} [CommMonoid M] (N : ℕ) (f : ℕ → M) :
     ∏ i ∈ Ioc 0 N, ∏ d ∈ i.divisors, f d = ∏ d ∈ Ioc 0 N, f d ^ (N / d) := by
   rw [prod_comm' (t' := Ioc 0 N) (s' := fun d ↦ {i ∈ Ioc 0 N | d ∣ i})]
@@ -622,8 +645,9 @@ theorem prod_Ioc_prod_divisors {M : Type*} [CommMonoid M] (N : ℕ) (f : ℕ →
     · rintro ⟨⟨⟨hi, hiN⟩, hdi⟩, -⟩
       exact ⟨⟨hi, hiN⟩, hdi, hi.ne'⟩
 
-/-- For coprime `m` and `n`, the divisors `d` of `m * n` with `d ^ k ∣ m * n` are the products
-`a * b` of divisors `a` of `m` with `a ^ k ∣ m` and `b` of `n` with `b ^ k ∣ n`. -/
+/-- For coprime {lean}`m` and {lean}`n`, the divisors $`d` of $`m \cdot n` with
+$`d^k \mid m \cdot n` are the products $`a \cdot b` of divisors $`a` of {lean}`m` with $`a^k \mid m`
+and $`b` of {lean}`n` with $`b^k \mid n`. -/
 theorem Coprime.divisors_filter_pow_dvd_mul {m n : ℕ} (hmn : m.Coprime n) (k : ℕ) :
     {d ∈ (m * n).divisors | d ^ k ∣ m * n} =
       ({a ∈ m.divisors | a ^ k ∣ m} ×ˢ {b ∈ n.divisors | b ^ k ∣ n}).image

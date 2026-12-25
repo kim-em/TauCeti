@@ -11,38 +11,41 @@ public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.C
 import TauCeti.Algebra.BigOperators.ModEq
 import TauCeti.Data.Int.DivMod
 import TauCeti.Topology.EMetricSpace.BoundedVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Denjoy–Koksma inequality
 
-Let `f : ℝ → ℝ` have period `1` and bounded variation on `[0, 1]`, and let `p / q` be a fraction
-in lowest terms with `|α - p / q| ≤ 1 / q ^ 2`. Over `q` consecutive points `x + j α` of an orbit
-of the rotation by `α`, the sum of `f` differs from `q ∫₀¹ f` by at most the variation of `f`
-over a period:
+Let $`f : \mathbb{R} \to \mathbb{R}` have period $`1` and bounded variation on $`[0, 1]`, and let
+$`p / q` be a fraction in lowest terms with $`|\alpha - p / q| \le 1 / q^2`. Over $`q` consecutive
+points $`x + j \alpha` of an orbit of the rotation by $`\alpha`, the sum of $`f` differs from
+$`q \int_0^1 f` by at most the variation of $`f` over a period:
 
-`|∑_{j < q} f (x + j α) - q ∫₀¹ f| ≤ Var(f, [0, 1])`.
+$`\left|\sum_{j < q} f(x + j \alpha) - q \int_0^1 f\right| \le \operatorname{Var}(f, [0, 1])`.
 
-* `TauCeti.denjoyKoksma` is this inequality.
-* `TauCeti.denjoyKoksma_convDen` is the case of the convergents `p / q = ξ.convergent k` of an
-  arbitrary real number.
+* {forward}`TauCeti.denjoyKoksma` is this inequality.
+* {forward}`TauCeti.denjoyKoksma_convDen` is the case of the convergents
+  $`p / q = \operatorname{convergent}(\xi, k)` of an arbitrary real number.
 
-The inequality is due to Herman [Her]; the proof follows [CP, Lemma 2.1 and (6)].
-The points `x + j p / q`, `j < q`, are one from each class of `x + ℤ / q` modulo `1`, and
-`x + j α` is displaced from `x + j p / q` by `j (α - p / q)`, which has constant sign and
-absolute value at most `1 / q`. So the arcs of length `1 / q` between consecutive points of
-`x + ℤ / q`, shifted back by `1 / q` when `α < p / q`, contain one orbit point each, and on each
-arc `f` differs from its mean by at most its variation there. The convergent-denominator form
-follows [dF, Proposition 1], and the closed hypothesis `|α - p / q| ≤ 1 / q ^ 2` follows
-[Huv, (4)].
+The inequality is due to Herman \[Her\]; the proof follows \[CP, Lemma 2.1 and (6)\]. The points
+$`x + j p / q`, $`j < q`, are one from each class of $`x + \mathbb{Z} / q` modulo $`1`, and
+$`x + j \alpha` is displaced from $`x + j p / q` by $`j (\alpha - p / q)`, which has constant sign
+and absolute value at most $`1 / q`. So the arcs of length $`1 / q` between consecutive points of
+$`x + \mathbb{Z} / q`, shifted back by $`1 / q` when $`\alpha < p / q`, contain one orbit point
+each, and on each arc $`f` differs from its mean by at most its variation there. The
+convergent-denominator form follows \[dF, Proposition 1\], and the closed hypothesis
+$`|\alpha - p / q| \le 1 / q^2` follows \[Huv, (4)\].
 
 ## References
 
-* [Her] M. Herman, *Sur la conjugaison différentiable des difféomorphismes du cercle à des
+* \[Her\] M. Herman, *Sur la conjugaison différentiable des difféomorphismes du cercle à des
   rotations*, Publ. Math. IHÉS 49 (1979), VI.3.
-* [CP] J.-P. Conze and A. Piękniewska, *On multiple ergodicity of affine cocycles over
+* \[CP\] J.-P. Conze and A. Piękniewska, *On multiple ergodicity of affine cocycles over
   irrational rotations*, arXiv:1209.3798.
-* [dF] A. de Faveri, arXiv:2002.01076.
-* [Huv] F. Huveneers, arXiv:0712.2731.
+* \[dF\] A. de Faveri, arXiv:2002.01076.
+* \[Huv\] F. Huveneers, arXiv:0712.2731.
 -/
 
 public section
@@ -53,9 +56,10 @@ open Set (Icc InjOn Ioc_subset_Icc_self Icc_subset_Icc image_add_const_Icc mem_u
 
 namespace TauCeti
 
-/-- The core of the Denjoy–Koksma inequality: if `r` permutes `range q` and each `y j` lies in
-the arc `[x₀ + r j / q, x₀ + (r j + 1) / q]`, then `∑_{j < q} f (y j)` is within the variation of
-`f` over `[x₀, x₀ + 1]` of `q` times the integral of `f` over that interval. -/
+/-- The core of the Denjoy–Koksma inequality: if {lean}`r` permutes {lean}`range q` and each $`y(j)`
+lies in the arc $`[x_0 + r j / q, x_0 + (r j + 1) / q]`, then $`\sum_{j < q} f(y(j))` is within the
+variation of {lean}`f` over $`[x_0, x_0 + 1]` of {lean}`q` times the integral of {lean}`f` over that
+interval. -/
 private theorem abs_sum_sub_integral_le_of_mem_arcs {q : ℕ} {f : ℝ → ℝ} {x₀ : ℝ}
     (hf : BoundedVariationOn f (Icc x₀ (x₀ + 1)))
     {r : ℕ → ℕ}
@@ -110,8 +114,8 @@ private theorem abs_sum_sub_integral_le_of_mem_arcs {q : ℕ} {f : ℝ → ℝ} 
     _ = (eVariationOn f (Icc x₀ (x₀ + 1))).toReal := by
         rw [hreindex fun k ↦ (eVariationOn f (Icc (a k) (a (k + 1)))).toReal, hvar_sum]
 
-/-- The periodic form of `abs_sum_sub_integral_le_of_mem_arcs`: for `f` of period `1`, both the
-integral and the variation of `f` over `[x₀, x₀ + 1]` are those over `[0, 1]`. -/
+/-- The periodic form of {name}`abs_sum_sub_integral_le_of_mem_arcs`: for {lean}`f` of period $`1`,
+both the integral and the variation of {lean}`f` over $`[x_0, x_0 + 1]` are those over $`[0, 1]`. -/
 private theorem abs_sum_sub_le_of_mem_arcs {q : ℕ} {f : ℝ → ℝ}
     (hper : Function.Periodic f 1) (hf : BoundedVariationOn f (Icc 0 1)) (x₀ : ℝ)
     {r : ℕ → ℕ}
@@ -124,10 +128,11 @@ private theorem abs_sum_sub_le_of_mem_arcs {q : ℕ} {f : ℝ → ℝ}
     hreindex hy
   rwa [hvar, hper.intervalIntegral_add_eq x₀ 0, zero_add] at key
 
-/-- **The Denjoy–Koksma inequality.** Let `p / q` be a fraction in lowest terms with
-`|α - p / q| ≤ 1 / q ^ 2`, and let `f` have period `1` and bounded variation on `[0, 1]`. Then
-for every `x`, the sum of `f` over the `q` points `x + j α`, `j < q`, differs from `q ∫₀¹ f` by
-at most the variation of `f` on `[0, 1]`. For `q = 0` the left side is `0`. -/
+/-- *The Denjoy–Koksma inequality.* Let $`p / q` be a fraction in lowest terms with
+$`|\alpha - p / q| \le 1 / q^2`, and let {lean}`f` have period $`1` and bounded variation on
+$`[0, 1]`. Then for every {lean}`x`, the sum of {lean}`f` over the {lean}`q` points $`x + j \alpha`,
+$`j < q`, differs from $`q \int_0^1 f` by at most the variation of {lean}`f` on $`[0, 1]`. For
+$`q = 0` the left side is $`0`. -/
 theorem denjoyKoksma {α : ℝ} {p : ℤ} {q : ℕ} (hpq : IsCoprime p q)
     (hα : |α - p / q| ≤ 1 / (q : ℝ) ^ 2) {f : ℝ → ℝ} (hper : Function.Periodic f 1)
     (hf : BoundedVariationOn f (Icc 0 1)) (x : ℝ) :
@@ -180,10 +185,10 @@ theorem denjoyKoksma {α : ℝ} {p : ℤ} {q : ℕ} (hpq : IsCoprime p q)
   push_cast
   linarith
 
-/-- **The Denjoy–Koksma inequality at the convergent denominators.** For every real `ξ` and
-every `k`, with `q = ξ.convDen k`, the sum of a `1`-periodic function `f` of bounded variation
-over the `q` points `x + j ξ`, `j < q`, differs from `q ∫₀¹ f` by at most the variation of `f`
-on `[0, 1]`. -/
+/-- *The Denjoy–Koksma inequality at the convergent denominators.* For every real {lean}`ξ` and
+every {lean}`k`, with $`q` = {lean}`ξ.convDen k`, the sum of a $`1`-periodic function {lean}`f` of
+bounded variation over the $`q` points $`x + j \xi`, $`j < q`, differs from $`q \int_0^1 f` by at
+most the variation of {lean}`f` on $`[0, 1]`. -/
 theorem denjoyKoksma_convDen (ξ : ℝ) (k : ℕ) {f : ℝ → ℝ} (hper : Function.Periodic f 1)
     (hf : BoundedVariationOn f (Icc 0 1)) (x : ℝ) :
     |∑ j ∈ range (ξ.convDen k), f (x + j * ξ) - ξ.convDen k * ∫ t in (0 : ℝ)..1, f t| ≤

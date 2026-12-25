@@ -10,20 +10,22 @@ public import TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative
 public import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic functions of Dirichlet characters
 
-The product of characters of different levels is taken at their least common multiple. On
-natural numbers it is the pointwise product, including at primes dividing either level.
-These comparisons allow products of Dirichlet L-functions to be handled on their actual
-coefficient functions. A character's arithmetic function is completely multiplicative.
-The finite harmonic form of the twisted von Mangoldt convolution expresses the sum of
-`χ(n) log(n) / n` in terms of sums of `χ(n) / n`. The coefficients `χ(n) μ(n)` of the
-Möbius twist are bounded in norm by one.
-The twisted von Mangoldt coefficients of a character and of its primitive character differ
-only at the multiples of the prime factors of the level
-(`primitiveCharacter_mul_vonMangoldt_sub_mul_vonMangoldt`).
+The product of characters of different levels is taken at their least common multiple. On natural
+numbers it is the pointwise product, including at primes dividing either level. These comparisons
+allow products of Dirichlet L-functions to be handled on their actual coefficient functions. A
+character's arithmetic function is completely multiplicative. The finite harmonic form of the
+twisted von Mangoldt convolution expresses the sum of $`\chi(n) \log(n) / n` in terms of sums of
+$`\chi(n) / n`. The coefficients $`\chi(n) \mu(n)` of the Möbius twist are bounded in norm by one.
+The twisted von Mangoldt coefficients of a character and of its primitive character differ only at
+the multiples of the prime factors of the level
+({forward (full := DirichletCharacter.primitiveCharacter_mul_vonMangoldt_sub_mul_vonMangoldt)}`primitiveCharacter_mul_vonMangoldt_sub_mul_vonMangoldt`).
 -/
 
 public section
@@ -71,10 +73,11 @@ theorem norm_mul_moebius_le_one {N : ℕ} (χ : DirichletCharacter ℂ N) (n : �
     ‖χ n * (μ n : ℂ)‖ ≤ 1 :=
   (ArithmeticFunction.norm_mul_moebius_le n (χ n)).trans (χ.norm_le_one n)
 
-/-- The twisted von Mangoldt coefficients of a character `χ` modulo `N` and of its primitive
-character `χ°` differ only at multiples of prime factors of `N`: `χ°(n) Λ(n) - χ(n) Λ(n)` is the
-sum, over `p ∈ N.primeFactors`, of `χ°(n) Λ(n)` if `p ∣ n` and `0` otherwise. At level `N = 0`
-both sides vanish. -/
+/-- The twisted von Mangoldt coefficients of a character {lean}`χ` modulo {lean}`N` and of its
+primitive character $`\chi^\circ` differ only at multiples of prime factors of {lean}`N`:
+$`\chi^\circ(n) \Lambda(n) - \chi(n) \Lambda(n)` is the sum, over $`p` in {lean}`N.primeFactors`, of
+$`\chi^\circ(n) \Lambda(n)` if $`p \mid n` and $`0` otherwise. At level $`N = 0` both sides vanish.
+-/
 theorem primitiveCharacter_mul_vonMangoldt_sub_mul_vonMangoldt {N : ℕ}
     (χ : DirichletCharacter ℂ N) (n : ℕ) :
     χ.primitiveCharacter n * (Λ n : ℂ) - χ n * (Λ n : ℂ) =
@@ -106,7 +109,7 @@ theorem primitiveCharacter_mul_vonMangoldt_sub_mul_vonMangoldt {N : ℕ}
     rw [ite_eq_left (hcop.mpr hqN), sub_self]
     simp [hm]
 
-/-- On `Re s > 1`, a character's arithmetic function has an absolutely convergent
+/-- On $`\operatorname{Re} s > 1`, a character's arithmetic function has an absolutely convergent
 Dirichlet series with sum equal to its continued L-function. -/
 theorem LSeriesHasSum_toArithmeticFunction {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < s.re) :

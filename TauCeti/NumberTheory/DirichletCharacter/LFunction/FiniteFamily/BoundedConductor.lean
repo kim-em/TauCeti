@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.FiniteFamily.Bas
 public import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 
+set_option doc.verso true
+
 /-!
 # Uniform lower bounds for regularized L-functions of bounded conductor
 
 A bound on the conductor gives a finite family of primitive L-functions. The change-of-level
-formula transfers their common positive lower bound near `1` to the regularized L-functions
+formula transfers their common positive lower bound near $`1` to the regularized L-functions
 at all ambient levels with a bounded number of prime divisors.
 -/
 
@@ -24,7 +26,7 @@ open scoped Topology
 
 namespace TauCeti.DirichletCharacter
 
-/-- Regularized L-functions are uniformly bounded away from zero near `1` when both the
+/-- Regularized L-functions are uniformly bounded away from zero near $`1` when both the
 conductor and the number of distinct prime divisors of the level are bounded. -/
 theorem exists_pos_eventually_le_norm_regularizedLFunction_of_card_primeFactors_le_of_conductor_le
     (B k : ℕ) :

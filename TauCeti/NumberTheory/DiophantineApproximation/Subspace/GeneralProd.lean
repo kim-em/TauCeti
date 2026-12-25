@@ -13,41 +13,46 @@ import TauCeti.Analysis.AbsoluteValue.LinearForms
 import TauCeti.Data.Finset.Max
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.NumberTheory.Height.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The approximation product of forms in general position
 
-Vojta's form of the Subspace Theorem allows any number of linear forms at each place, provided
-they are in general position. Let `K` be a number field, `F` a field extension of `K`, and at
-each place `v` in finite sets `Sinf` of infinite and `Sfin` of finite places fix an absolute value
-`w v` of `F` and the forms `L v k`, `k ∈ B v`, for a finset `B v` of a common index type `κ`. The
-**general approximation product** `NumberField.generalProd Sinf Sfin w B L x` is the product, over
-the places, of
+Vojta's form of the Subspace Theorem allows any number of linear forms at each place, provided they
+are in general position. Let $`K` be a number field, $`F` a field extension of $`K`, and at each
+place $`v` in finite sets $`\mathit{Sinf}` of infinite and $`\mathit{Sfin}` of finite places fix an
+absolute value $`w(v)` of $`F` and the forms $`L(v, k)`, $`k \in B v`, for a finset $`B(v)` of a
+common index type $`\kappa`. The *general approximation product* {forward}`NumberField.generalProd`
+$`(\mathit{Sinf}, \mathit{Sfin}, w, B, L, x)` is the product, over the places, of
 
-`∏ k ∈ B v, w v (L v k x) / ⨆ j, v (x j)`,
+$`\prod_{k \in B(v)} w(v)(L(v, k)(x)) / \sup_j v(x(j))`,
 
-raised to the power `mult v` at an infinite place. With exactly `card ι` forms at every place it is
-the approximation product `NumberField.approxProd` (`NumberField.generalProd_univ_eq_approxProd`),
-and like it, it is invariant under scaling the point (`NumberField.generalProd_smul`).
+raised to the power $`\operatorname{mult}(v)` at an infinite place. With exactly
+$`\operatorname{card} \iota` forms at every place it is the approximation product
+{name}`NumberField.approxProd` ({forward}`NumberField.generalProd_univ_eq_approxProd`), and like it,
+it is invariant under scaling the point ({forward}`NumberField.generalProd_smul`).
 
 The main result reduces the general product to finitely many approximation products of systems of
-`card ι` linearly independent forms, losing only a constant factor:
-`NumberField.exists_finset_forall_approxProd_le_mul_generalProd`. If the forms at each place are in
-general position (`Module.Dual.IsGeneralPosition`), there are finitely many such systems and a
-constant `C` such that every nonzero point `x` has, for one of the systems `L'`,
-`approxProd Sinf Sfin w L' x ≤ C * generalProd Sinf Sfin w B L x`. At a place with at least
-`card ι` forms the system keeps the `card ι` forms of smallest value at `x`. They are a basis of
-the dual, so they bound every coordinate of `x` by a constant times the largest of them, and each
-discarded value is at least the local sup norm over that constant. At a place with fewer forms
-the system completes them by coordinate forms, whose factors are at most `1`. The Subspace Theorem
-for forms in general position follows by applying the Subspace Theorem with coefficients in `F` to
-each of the finitely many systems, with half the exponent.
+$`\operatorname{card} \iota` linearly independent forms, losing only a constant factor:
+{forward}`NumberField.exists_finset_forall_approxProd_le_mul_generalProd`. If the forms at each
+place are in general position ({name}`Module.Dual.IsGeneralPosition`), there are finitely many such
+systems and a constant $`C` such that every nonzero point $`x` has, for one of the systems $`L'`,
+$`\operatorname{approxProd}(\mathit{Sinf}, \mathit{Sfin}, w, L', x) \le C \cdot \operatorname{generalProd}(\mathit{Sinf}, \mathit{Sfin}, w, B, L, x)`.
+At a place with at least $`\operatorname{card} \iota` forms the system keeps the
+$`\operatorname{card} \iota` forms of smallest value at $`x`. They are a basis of the dual, so they
+bound every coordinate of $`x` by a constant times the largest of them, and each discarded value is
+at least the local sup norm over that constant. At a place with fewer forms the system completes
+them by coordinate forms, whose factors are at most $`1`. The Subspace Theorem for forms in general
+position follows by applying the Subspace Theorem with coefficients in $`F` to each of the finitely
+many systems, with half the exponent.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Definition 7.2.8 and
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Definition 7.2.8 and
   Theorem 7.2.9.
-* P. Vojta, *Diophantine approximations and value distribution theory*, Lecture Notes in Math.
+* P. Vojta, _Diophantine approximations and value distribution theory_, Lecture Notes in Math.
   1239 (1987).
 -/
 
@@ -63,10 +68,10 @@ section Local
 
 variable [Fintype ι]
 
-/-- At an absolute value `w`, `card ι` linearly independent forms `l k`, `k ∈ t`, bound every
-coordinate of a point by a constant times any common bound on their values. The constant comes from
-`AbsoluteValue.exists_one_le_forall_apply_le_mul`; the hypotheses sit inside the existential so
-that the constant can be chosen for every `t` at once. -/
+/-- At an absolute value {lean}`w`, $`\operatorname{card} \iota` linearly independent forms $`l(k)`,
+$`k \in t`, bound every coordinate of a point by a constant times any common bound on their values.
+The constant comes from {name}`AbsoluteValue.exists_one_le_forall_apply_le_mul`; the hypotheses sit
+inside the existential so that the constant can be chosen for every {lean}`t` at once. -/
 private theorem exists_one_le_forall_apply_le_mul (w : AbsoluteValue F ℝ)
     (l : κ → Dual F (ι → F)) (t : Finset κ) :
     ∃ D : ℝ, 1 ≤ D ∧ (LinearIndepOn F l (t : Set κ) → #t = Fintype.card ι →
@@ -81,8 +86,9 @@ private theorem exists_one_le_forall_apply_le_mul (w : AbsoluteValue F ℝ)
   exact ⟨D, hD1, fun _ _ y j M hM ↦
     hD ((apply_nonneg _ _).trans (hM _ (e j).property)) (fun i ↦ hM _ (e i).property) j⟩
 
-/-- Completing forms `l k`, `k ∈ t`, by coordinate forms does not increase the local factor at an
-absolute value `w` lying over `v`: the factor of a coordinate form is at most `1`. -/
+/-- Completing forms $`l(k)`, $`k \in t`, by coordinate forms does not increase the local factor at
+an absolute value {lean}`w` lying over {lean}`v`: the factor of a coordinate form is at most $`1`.
+-/
 private theorem prod_sumElim_proj_le (v : AbsoluteValue K ℝ) (w : AbsoluteValue F ℝ)
     [w.LiesOver v] (l : κ → Dual F (ι → F)) {t : Finset κ} {u : Finset ι} (e : ι ≃ t ⊕ u)
     (x : ι → K) :
@@ -103,10 +109,11 @@ private theorem prod_sumElim_proj_le (v : AbsoluteValue K ℝ) (w : AbsoluteValu
   exact prod_le_one₀ (fun _ _ ↦ div_nonneg (apply_nonneg _ _) hS)
     fun j _ ↦ div_le_one_of_le₀ (hyS j) hS
 
-/-- **One place.** At an absolute value `w` lying over `v`, let the forms `l k`, `k ∈ B`, be in
-general position. There is `C ≥ 1` such that every nonzero point `x` has a system `l'` of
-`card ι` linearly independent forms, each a form `l k` with `k ∈ B` or a coordinate form, whose
-local factor at `x` is at most `C` times the local factor of the forms `l k`, `k ∈ B`. -/
+/-- *One place.* At an absolute value {lean}`w` lying over {lean}`v`, let the forms $`l(k)`,
+$`k \in B`, be in general position. There is $`C \ge 1` such that every nonzero point $`x` has a
+system $`l'` of $`\operatorname{card} \iota` linearly independent forms, each a form $`l(k)` with
+$`k \in B` or a coordinate form, whose local factor at $`x` is at most $`C` times the local factor
+of the forms $`l(k)`, $`k \in B`. -/
 private theorem exists_forall_exists_prod_le_mul_prod (v : AbsoluteValue K ℝ)
     (w : AbsoluteValue F ℝ) [w.LiesOver v] {l : κ → Dual F (ι → F)} {B : Finset κ}
     (hl : IsGeneralPosition fun k : B ↦ l k) :
@@ -167,15 +174,17 @@ end Local
 
 variable [NumberField K]
 
-/-- The **general approximation product** of a point `x : ι → K` with respect to linear forms
-`L v k`, `k ∈ B v`, with coefficients in `F`, at the places of `K` in `Sinf` and `Sfin`, each
-measured by an absolute value `w v` of `F`: the product over `v ∈ Sinf` of
-`(∏ k ∈ B v, w v (L v k x) / ⨆ j, v (x j)) ^ mult v`, times the product over `v ∈ Sfin` of
-`∏ k ∈ B v, w v (L v k x) / ⨆ j, v (x j)`, where `x` is mapped into `F`.
+/-- The *general approximation product* of a point $`x : \iota \to K` with respect to linear forms
+$`L(v, k)`, $`k \in B v`, with coefficients in {lean}`F`, at the places of {lean}`K` in {lean}`Sinf`
+and {lean}`Sfin`, each measured by an absolute value $`w(v)` of {lean}`F`: the product over
+$`v \in \mathit{Sinf}` of
+$`\left(\prod_{k \in B(v)} w(v)(L(v, k)(x)) / \sup_j v(x(j))\right)^{\operatorname{mult}(v)}`, times
+the product over $`v \in \mathit{Sfin}` of $`\prod_{k \in B(v)} w(v)(L(v, k)(x)) / \sup_j v(x(j))`,
+where {lean}`x` is mapped into {lean}`F`.
 
-The forms at all places are indexed by one type `κ`, and the finset `B v` selects those at `v`.
-The data `w`, `B` and `L` are indexed by the underlying absolute value of a place, and their values
-off `Sinf ∪ Sfin` play no role. -/
+The forms at all places are indexed by one type {lean}`κ`, and the finset $`B(v)` selects those at
+$`v`. The data {lean}`w`, {lean}`B` and {lean}`L` are indexed by the underlying absolute value of a
+place, and their values off $`\mathit{Sinf} \cup \mathit{Sfin}` play no role. -/
 noncomputable def generalProd (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ) (B : AbsoluteValue K ℝ → Finset κ)
     (L : AbsoluteValue K ℝ → κ → Dual F (ι → F)) (x : ι → K) : ℝ :=
@@ -194,8 +203,8 @@ theorem generalProd_def (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (Finite
           ∏ k ∈ B v.val, w v.val (L v.val k fun j ↦ algebraMap K F (x j)) / ⨆ j, v (x j) := by
   rw [generalProd]
 
-/-- With all `card ι` forms at every place, the general approximation product is the approximation
-product. -/
+/-- With all $`\operatorname{card} \iota` forms at every place, the general approximation product is
+the approximation product. -/
 theorem generalProd_univ_eq_approxProd [Fintype ι] (Sinf : Finset (InfinitePlace K))
     (Sfin : Finset (FinitePlace K)) (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
     (L : AbsoluteValue K ℝ → ι → Dual F (ι → F)) (x : ι → K) :
@@ -204,7 +213,7 @@ theorem generalProd_univ_eq_approxProd [Fintype ι] (Sinf : Finset (InfinitePlac
 
 /-- Clearing the denominators of the general approximation product recovers the weighted product
 of the absolute values of the selected forms. Each local sup norm occurs once per selected form,
-with infinite-place multiplicities applied to both factors. This holds also at `x = 0`. -/
+with infinite-place multiplicities applied to both factors. This holds also at $`x = 0`. -/
 theorem _root_.TauCeti.NumberField.generalProd_mul_prod_iSup_pow [Finite ι]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ) (B : AbsoluteValue K ℝ → Finset κ)
@@ -229,9 +238,9 @@ theorem _root_.TauCeti.NumberField.generalProd_mul_prod_iSup_pow [Finite ι]
   · exact prod_congr rfl fun v _ ↦ by rw [← mul_pow, hlocal]
   · exact prod_congr rfl fun v _ ↦ hlocal v.val
 
-/-- With all `card κ` forms at each place, clearing the denominators amounts to multiplying the
-general approximation product by the `card κ`-th power of the weighted product of local sup
-norms. -/
+/-- With all $`\operatorname{card} \kappa` forms at each place, clearing the denominators amounts to
+multiplying the general approximation product by the $`\operatorname{card} \kappa`-th power of the
+weighted product of local sup norms. -/
 theorem _root_.TauCeti.NumberField.generalProd_univ_mul_prod_iSup_pow [Finite ι] [Fintype κ]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ) (L : AbsoluteValue K ℝ → κ → Dual F (ι → F))
@@ -257,7 +266,7 @@ theorem generalProd_nonneg (x : ι → K) : 0 ≤ generalProd Sinf Sfin w B L x 
   exact mul_nonneg (prod_nonneg fun v _ ↦ pow_nonneg (h v.val) _) (prod_nonneg fun v _ ↦ h v.val)
 
 /-- The general approximation product is invariant under scaling the point by a nonzero element of
-`K`, provided that each absolute value `w v` lies over `v`. -/
+{lean}`K`, provided that each absolute value $`w(v)` lies over $`v`. -/
 theorem generalProd_smul (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val)
     (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val) {c : K} (hc : c ≠ 0) (x : ι → K) :
     generalProd Sinf Sfin w B L (c • x) = generalProd Sinf Sfin w B L x := by
@@ -270,8 +279,9 @@ theorem generalProd_smul (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val)
     have := hwFin v hv
     simp only [apply_div_iSup_smul _ hc]
 
-/-- Products of local factors over `Sinf` (with the exponents `mult v`) and `Sfin` are compared
-place by place: local bounds `0 ≤ a v ≤ C v * b v` multiply. -/
+/-- Products of local factors over {lean}`Sinf` (with the exponents $`\operatorname{mult}(v)`) and
+{lean}`Sfin` are compared place by place: local bounds $`0 \le a(v) \le C(v) \cdot b(v)` multiply.
+-/
 private theorem prod_pow_mul_prod_le_mul {a b C : AbsoluteValue K ℝ → ℝ}
     (hInf : ∀ v ∈ Sinf, 0 ≤ a v.val ∧ a v.val ≤ C v.val * b v.val)
     (hFin : ∀ v ∈ Sfin, 0 ≤ a v.val ∧ a v.val ≤ C v.val * b v.val) :
@@ -291,8 +301,8 @@ private theorem prod_pow_mul_prod_le_mul {a b C : AbsoluteValue K ℝ → ℝ}
         ring
 
 omit [NumberField K] in
-/-- The construction of `exists_forall_exists_prod_le_mul_prod` at every place of a finite set
-`P` of absolute values, chosen as functions of the place and of the point. -/
+/-- The construction of {name}`exists_forall_exists_prod_le_mul_prod` at every place of a finite set
+{lean}`P` of absolute values, chosen as functions of the place and of the point. -/
 private theorem exists_forall_exists_prod_le_mul_prod_of_mem [Fintype ι]
     (P : Finset (AbsoluteValue K ℝ))
     (hP : ∀ v ∈ P, (w v).LiesOver v ∧ IsGeneralPosition fun k : B v ↦ L v k) :
@@ -318,15 +328,17 @@ private theorem exists_forall_exists_prod_le_mul_prod_of_mem [Fintype ι]
   choose C hC1 l' hl' using hloc
   exact ⟨C, l', hC1, fun v hv x hx ↦ hl' v x hv hx⟩
 
-/-- **Reduction of forms in general position to bases.** Let the forms `L v k`, `k ∈ B v`, be in
-general position at every place of `Sinf` and `Sfin`, each measured by an absolute value `w v`
-lying over `v`. There are finitely many systems `L'` of forms, each linearly independent at every
-place of `Sinf` and `Sfin`, and a constant `C > 0` such that every nonzero point `x` satisfies
-`approxProd Sinf Sfin w L' x ≤ C * generalProd Sinf Sfin w B L x` for one of them.
+/-- *Reduction of forms in general position to bases.* Let the forms $`L(v, k)`, $`k \in B v`, be in
+general position at every place of {lean}`Sinf` and {lean}`Sfin`, each measured by an absolute value
+$`w(v)` lying over $`v`. There are finitely many systems $`L'` of forms, each linearly independent
+at every place of {lean}`Sinf` and {lean}`Sfin`, and a constant $`C > 0` such that every nonzero
+point $`x` satisfies
+$`\operatorname{approxProd}(\mathit{Sinf}, \mathit{Sfin}, w, L', x) \le C \cdot \operatorname{generalProd}(\mathit{Sinf}, \mathit{Sfin}, w, B, L, x)`
+for one of them.
 
 The statement does not say which forms the systems consist of. The proof builds them at each place
-from forms `L v k`, `k ∈ B v`, completed by coordinate forms when `B v` has fewer than `card ι`
-members. -/
+from forms $`L(v, k)`, $`k \in B v`, completed by coordinate forms when $`B(v)` has fewer than
+$`\operatorname{card} \iota` members. -/
 theorem exists_finset_forall_approxProd_le_mul_generalProd [Fintype ι]
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     (hLInf : ∀ v ∈ Sinf, IsGeneralPosition fun k : B v.val ↦ L v.val k)

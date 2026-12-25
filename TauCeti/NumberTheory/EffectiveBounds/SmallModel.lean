@@ -10,66 +10,74 @@ public import TauCeti.RingTheory.Etale.JacobianOpen
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.BoundedEvaluation
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 import TauCeti.NumberTheory.NumberField.Discriminant.ShortRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small models of number fields
 
-A *small model* of a number field `K` (Couveignes) is a square system `E` of integer polynomials
-in variables indexed by a finite type `σ`, of total degree at most `d` and with all coefficients
-of absolute value at most `H`, together with a tuple `κ : σ → 𝓞 K` of algebraic integers at which
-every `E i` vanishes, which generates `K` as a `ℚ`-algebra, and at which the Jacobian determinant
-of `E` does not vanish. Evaluation at `κ` then induces a surjective `ℚ`-algebra map from the
-Jacobian-open algebra `ℚ[X] ⧸ (E i)` localized away from the Jacobian of `E`
-(`TauCeti.JacobianOpenAlgebra`) onto `K`. That algebra is étale over `ℚ`, hence a finite product of
-number fields, so `K` is one of its field factors: `K` is determined, up to isomorphism, by the
-bounded system `E` and a choice of factor. Counting bounded systems is how Couveignes bounds the
-number of number fields of given degree and bounded discriminant.
+A _small model_ of a number field $`K` (Couveignes) is a square system $`E` of integer polynomials
+in variables indexed by a finite type $`\sigma`, of total degree at most $`d` and with all
+coefficients of absolute value at most $`H`, together with a tuple
+$`\kappa : \sigma \to \mathcal{O} K` of algebraic integers at which every $`E(i)` vanishes, which
+generates $`K` as a $`\mathbb{Q}`-algebra, and at which the Jacobian determinant of $`E` does not
+vanish. Evaluation at $`\kappa` then induces a surjective $`\mathbb{Q}`-algebra map from the
+Jacobian-open algebra $`\mathbb{Q}[X] / (E i)` localized away from the Jacobian of $`E`
+({name}`TauCeti.JacobianOpenAlgebra`) onto $`K`. That algebra is étale over $`\mathbb{Q}`, hence a
+finite product of number fields, so $`K` is one of its field factors: $`K` is determined, up to
+isomorphism, by the bounded system $`E` and a choice of factor. Counting bounded systems is how
+Couveignes bounds the number of number fields of given degree and bounded discriminant.
 
-`TauCeti.NumberField.HasBoundedModel K σ d H` records such a model together with its actual
-compatible surjection from the Jacobian-open algebra (`TauCeti.NumberField.hasBoundedModel_def`).
-The existence of that surjection is implied by the other conditions: it can be built as
-`TauCeti.JacobianOpenAlgebra.lift` (`TauCeti.NumberField.hasBoundedModel_iff`), and it is unique by
-`TauCeti.JacobianOpenAlgebra.eq_lift_iff`. The predicate is monotone in `d` and `H`
-(`TauCeti.NumberField.HasBoundedModel.mono`) and invariant under `ℚ`-algebra isomorphisms
-(`TauCeti.NumberField.hasBoundedModel_congr`). The field `ℚ` itself has the model `E i = X i` at
-`κ = 0` (`TauCeti.NumberField.hasBoundedModel_rat`).
+The predicate {forward}`TauCeti.NumberField.HasBoundedModel`, applied to $`K`, $`\sigma`, $`d` and
+$`H`, records such a model together with its actual compatible surjection from the Jacobian-open
+algebra ({forward}`TauCeti.NumberField.hasBoundedModel_def`). The existence of that surjection is
+implied by the other conditions: it can be built as {name}`TauCeti.JacobianOpenAlgebra.lift`
+({forward}`TauCeti.NumberField.hasBoundedModel_iff`), and it is unique by
+{name}`TauCeti.JacobianOpenAlgebra.eq_lift_iff`. The predicate is monotone in $`d` and $`H`
+({forward}`TauCeti.NumberField.HasBoundedModel.mono`) and invariant under $`\mathbb{Q}`-algebra
+isomorphisms ({forward}`TauCeti.NumberField.hasBoundedModel_congr`). The field $`\mathbb{Q}` itself
+has the model $`E(i) = X(i)` at $`\kappa = 0` ({forward}`TauCeti.NumberField.hasBoundedModel_rat`).
 
-If `κ` is a tuple of algebraic integers of house at most `C ≥ 1` whose conjugate points are well
-poised in degree `d` (values and first partial derivatives can be prescribed there by complex
-polynomials of total degree at most `d`), then `κ` and the short integer equations with nonzero
-Jacobian of `TauCeti.NumberField.exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le` form a
-small model with coefficients at most `√M * C ^ d`, where `M = (d + |σ| choose |σ|)`
-(`TauCeti.NumberField.hasBoundedModel_of_wellPoised`).
+If $`\kappa` is a tuple of algebraic integers of house at most $`C \ge 1` whose conjugate points are
+well poised in degree $`d` (values and first partial derivatives can be prescribed there by complex
+polynomials of total degree at most $`d`), then $`\kappa` and the short integer equations with
+nonzero Jacobian of
+{name}`TauCeti.NumberField.exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le` form a small
+model with coefficients at most $`\sqrt{M} \cdot C^d`, where $`M = \binom{d + |\sigma|}{|\sigma|}`
+({forward}`TauCeti.NumberField.hasBoundedModel_of_wellPoised`).
 
-Couveignes's explicit coefficient bound for a field of degree `n` and root discriminant `δ`, in `r`
-variables and degree `d`, is
-`B(n, r, d, δ) = ℓ ^ (ℓ / (2n)) * √M * (n ^ 2 * d * (r + 1)) ^ d * δ ^ (2d)` with
-`ℓ = M - n` (`TauCeti.NumberField.explicitCoefficientBound`). It comes from houses at most
-`n ^ 2 * (r + 1) * d * δ ^ 2`, and it is at least `√M` times the `d`-th power of that house bound
-(`TauCeti.NumberField.sqrt_mul_pow_le_explicitCoefficientBound`); the factor `ℓ ^ (ℓ / (2n)) ≥ 1`
-is the price of measuring relations with the Euclidean norm instead of the sup norm. Tuples with
-such houses and well-poised conjugates exist as soon as a maximal minor of the universal first-jet
-matrix is nonzero
-(`TauCeti.NumberField.exists_bounded_firstJet_parameters_of_selectedMinor_ne_zero`), so such a
-minor gives a small model of `K` within the explicit bound
-(`TauCeti.NumberField.hasBoundedModel_explicitCoefficientBound_of_selectedMinor_ne_zero`).
+Couveignes's explicit coefficient bound for a field of degree $`n` and root discriminant $`\delta`,
+in $`r` variables and degree $`d`, is
+$`B(n, r, d, \delta) = \mathcal{l}^{\mathcal{l} / (2n)} \cdot \sqrt{M} \cdot (n^2 \cdot d \cdot (r + 1))^d \cdot \delta^{2d}`
+with $`\mathcal{l} = M - n` ({forward}`TauCeti.NumberField.explicitCoefficientBound`). It comes from
+houses at most $`n^2 \cdot (r + 1) \cdot d \cdot \delta^2`, and it is at least $`\sqrt{M}` times the
+$`d`-th power of that house bound
+({forward}`TauCeti.NumberField.sqrt_mul_pow_le_explicitCoefficientBound`); the factor
+$`\mathcal{l}^{\mathcal{l} / (2n)} \ge 1` is the price of measuring relations with the Euclidean
+norm instead of the sup norm. Tuples with such houses and well-poised conjugates exist as soon as a
+maximal minor of the universal first-jet matrix is nonzero
+({name}`TauCeti.NumberField.exists_bounded_firstJet_parameters_of_selectedMinor_ne_zero`), so such a
+minor gives a small model of $`K` within the explicit bound
+({forward}`TauCeti.NumberField.hasBoundedModel_explicitCoefficientBound_of_selectedMinor_ne_zero`).
 
 ## Main declarations
 
-* `TauCeti.NumberField.HasBoundedModel`: `K` has a small model with `σ`-indexed variables, of
-  degree at most `d` and coefficients at most `H`.
-* `TauCeti.NumberField.hasBoundedModel_iff`: the existence of the compatible surjection from the
-  Jacobian-open algebra is implied by the other conditions.
-* `TauCeti.NumberField.hasBoundedModel_of_wellPoised`: a tuple of algebraic integers with bounded
-  houses and well-poised conjugates gives a small model with coefficients at most `√M * C ^ d`.
-* `TauCeti.NumberField.explicitCoefficientBound`: Couveignes's explicit coefficient bound.
-* `TauCeti.NumberField.hasBoundedModel_explicitCoefficientBound_of_selectedMinor_ne_zero`: a
-  nonzero maximal minor of the universal first-jet matrix at `[K : ℚ]` points gives a small model of
-  `K` within the explicit coefficient bound.
+* {forward}`TauCeti.NumberField.HasBoundedModel`: $`K` has a small model with $`\sigma`-indexed
+  variables, of degree at most $`d` and coefficients at most $`H`.
+* {forward}`TauCeti.NumberField.hasBoundedModel_iff`: the existence of the compatible surjection
+  from the Jacobian-open algebra is implied by the other conditions.
+* {forward}`TauCeti.NumberField.hasBoundedModel_of_wellPoised`: a tuple of algebraic integers with
+  bounded houses and well-poised conjugates gives a small model with coefficients at most
+  $`\sqrt{M} \cdot C^d`.
+* {forward}`TauCeti.NumberField.explicitCoefficientBound`: Couveignes's explicit coefficient bound.
+* {forward}`TauCeti.NumberField.hasBoundedModel_explicitCoefficientBound_of_selectedMinor_ne_zero`:
+  a nonzero maximal minor of the universal first-jet matrix at $`[K : \mathbb{Q}]` points gives a
+  small model of $`K` within the explicit coefficient bound.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), 487–497, §3,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), 487–497, §3,
   Proposition 2, p. 495.
 -/
 
@@ -83,15 +91,16 @@ section HasBoundedModel
 
 variable (K : Type*) [Field K] [NumberField K] (σ : Type*) [Fintype σ] [DecidableEq σ]
 
-/-- A number field `K` has a *small model* with variables indexed by `σ`, of degree at most `d`
-and coefficients at most `H` (Couveignes): there are a tuple `κ : σ → 𝓞 K` of algebraic integers
-and a square system `E` of integer polynomials in the variables `σ`, each of total degree at most
-`d` and with all coefficients of absolute value at most `H`, such that every `E i` vanishes at
-`κ`, evaluation of rational polynomials at `κ` is onto `K`, the Jacobian determinant of `E` does
-not vanish at `κ`, and evaluation at `κ` induces a surjective `ℚ`-algebra map from the
-Jacobian-open algebra of `E` (over `ℚ`) onto `K`. That algebra is étale over `ℚ`, so `K` is one of
-its field factors. The existence of the surjection is implied by the other conditions
-(`hasBoundedModel_iff`). -/
+/-- A number field {lean}`K` has a _small model_ with variables indexed by {lean}`σ`, of degree at
+most {lean}`d` and coefficients at most {lean}`H` (Couveignes): there are a tuple
+$`\kappa : \sigma \to \mathcal{O} K` of algebraic integers and a square system $`E` of integer
+polynomials in the variables {lean}`σ`, each of total degree at most {lean}`d` and with all
+coefficients of absolute value at most {lean}`H`, such that every $`E(i)` vanishes at $`\kappa`,
+evaluation of rational polynomials at $`\kappa` is onto {lean}`K`, the Jacobian determinant of $`E`
+does not vanish at $`\kappa`, and evaluation at $`\kappa` induces a surjective $`\mathbb{Q}`-algebra
+map from the Jacobian-open algebra of $`E` (over $`\mathbb{Q}`) onto {lean}`K`. That algebra is
+étale over $`\mathbb{Q}`, so {lean}`K` is one of its field factors. The existence of the surjection
+is implied by the other conditions ({forward}`hasBoundedModel_iff`). -/
 def HasBoundedModel (d : ℕ) (H : ℝ) : Prop :=
   ∃ (κ : σ → 𝓞 K) (E : σ → MvPolynomial σ ℤ),
     (∀ i, (E i).totalDegree ≤ d) ∧ (∀ i s, |((E i).coeff s : ℝ)| ≤ H) ∧
@@ -104,7 +113,7 @@ def HasBoundedModel (d : ℕ) (H : ℝ) : Prop :=
 
 variable {K σ}
 
-/-- Unfolding `HasBoundedModel`, including the compatible surjection from the Jacobian-open
+/-- Unfolding {name}`HasBoundedModel`, including the compatible surjection from the Jacobian-open
 algebra. -/
 theorem hasBoundedModel_def {d : ℕ} {H : ℝ} :
     HasBoundedModel K σ d H ↔
@@ -118,9 +127,10 @@ theorem hasBoundedModel_def {d : ℕ} {H : ℝ} :
             φ.comp (JacobianOpenAlgebra.ofMvPolynomial _) = aeval fun j ↦ (κ j : K) :=
   Iff.rfl
 
-/-- The compatible surjection from the Jacobian-open algebra in `HasBoundedModel` can be dropped:
-its existence is implied by the remaining conditions, since `TauCeti.JacobianOpenAlgebra.lift` at
-`κ` is one (unique by `TauCeti.JacobianOpenAlgebra.eq_lift_iff`). -/
+/-- The compatible surjection from the Jacobian-open algebra in {name}`HasBoundedModel` can be
+dropped: its existence is implied by the remaining conditions, since
+{name}`TauCeti.JacobianOpenAlgebra.lift` at $`\kappa` is one (unique by
+{name}`TauCeti.JacobianOpenAlgebra.eq_lift_iff`). -/
 theorem hasBoundedModel_iff {d : ℕ} {H : ℝ} :
     HasBoundedModel K σ d H ↔
       ∃ (κ : σ → 𝓞 K) (E : σ → MvPolynomial σ ℤ),
@@ -145,7 +155,7 @@ theorem HasBoundedModel.mono {d d' : ℕ} {H H' : ℝ} (h : HasBoundedModel K σ
   obtain ⟨κ, E, hdeg, hcoeff, hzero, hsurj, hJ, hφ⟩ := h
   exact ⟨κ, E, fun i ↦ (hdeg i).trans hd, fun i s ↦ (hcoeff i s).trans hH, hzero, hsurj, hJ, hφ⟩
 
-/-- Transport of a small model along a `ℚ`-algebra isomorphism. -/
+/-- Transport of a small model along a $`\mathbb{Q}`-algebra isomorphism. -/
 private theorem HasBoundedModel.of_algEquiv {L : Type*} [Field L] [NumberField L]
     {d : ℕ} {H : ℝ} (h : HasBoundedModel K σ d H) (e : K ≃ₐ[ℚ] L) : HasBoundedModel L σ d H := by
   rw [hasBoundedModel_iff] at h ⊢
@@ -174,8 +184,8 @@ theorem hasBoundedModel_congr {L : Type*} [Field L] [NumberField L] (e : K ≃�
     {H : ℝ} : HasBoundedModel K σ d H ↔ HasBoundedModel L σ d H :=
   ⟨fun h ↦ h.of_algEquiv e, fun h ↦ h.of_algEquiv e.symm⟩
 
-/-- The field `ℚ` has the small model `E i = X i` at `κ = 0`, in any number of variables, of every
-positive degree and with coefficients at most `1`. -/
+/-- The field $`\mathbb{Q}` has the small model $`E(i) = X(i)` at $`\kappa = 0`, in any number of
+variables, of every positive degree and with coefficients at most $`1`. -/
 theorem hasBoundedModel_rat (σ : Type*) [Fintype σ] [DecidableEq σ] {d : ℕ} (hd : 1 ≤ d) :
     HasBoundedModel ℚ σ d 1 := by
   rw [hasBoundedModel_iff]
@@ -193,11 +203,12 @@ end HasBoundedModel
 
 variable {K : Type*} [Field K] [NumberField K] {σ : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- **Small models from well-poised tuples** (Couveignes). Let `κ` be a tuple of algebraic
-integers of house at most `C ≥ 1`, indexed by a finite type `σ`, whose conjugate points
-`(τ (κ j))_j`, `τ : K →+* ℂ`, are well poised in degree `d`. Then `K` has a small model in the
-variables `σ`, of degree at most `d` and with coefficients at most `√M * C ^ d`, where
-`M = (d + |σ| choose |σ|)`. -/
+/-- *Small models from well-poised tuples* (Couveignes). Let {lean}`κ` be a tuple of algebraic
+integers of house at most $`C \ge 1`, indexed by a finite type {lean}`σ`, whose conjugate points
+$`(\tau (\kappa j))_j`, for $`\tau` a ring homomorphism from $`K` to $`\mathbb{C}`, are well poised
+in degree {lean}`d`. Then {lean}`K` has a small model in the variables {lean}`σ`, of degree at most
+{lean}`d` and with coefficients at most $`\sqrt{M} \cdot C^d`, where
+$`M = \binom{d + |\sigma|}{|\sigma|}`. -/
 theorem hasBoundedModel_of_wellPoised {κ : σ → 𝓞 K} {d : ℕ} {C : ℝ} (hC : 1 ≤ C)
     (hκ : ∀ j, house (κ j : K) ≤ C) (h : WellPoised (fun (τ : K →+* ℂ) j ↦ τ (κ j : K)) d) :
     HasBoundedModel K σ d (√((d + Fintype.card σ).choose (Fintype.card σ)) * C ^ d) := by
@@ -206,11 +217,12 @@ theorem hasBoundedModel_of_wellPoised {κ : σ → 𝓞 K} {d : ℕ} {C : ℝ} (
   exact hasBoundedModel_iff.2 ⟨κ, E, hdeg, hcoeff, hzero,
     aeval_surjective_of_firstJetValueMap_surjective h.firstJetValueMap_surjective, hJ⟩
 
-/-- **Couveignes's explicit coefficient bound** for a number field of degree `n` and root
-discriminant `δ`, with `r` variables and degree `d`:
-`ℓ ^ (ℓ / (2n)) * √M * (n ^ 2 * d * (r + 1)) ^ d * δ ^ (2d)`, where `M = (d + r choose r)` is the
-number of monomials of total degree at most `d` in `r` variables and `ℓ = M - n`. The exponent
-`ℓ / (2n)` is a real number; for `n = 0` it is `0`. -/
+/-- *Couveignes's explicit coefficient bound* for a number field of degree {lean}`n` and root
+discriminant {lean}`δ`, with {lean}`r` variables and degree {lean}`d`:
+$`\mathcal{l}^{\mathcal{l} / (2n)} \cdot \sqrt{M} \cdot (n^2 \cdot d \cdot (r + 1))^d \cdot \delta^{2d}`,
+where $`M = \binom{d + r}{r}` is the number of monomials of total degree at most {lean}`d` in
+{lean}`r` variables and $`\mathcal{l} = M - n`. The exponent $`\mathcal{l} / (2n)` is a real number;
+for $`n = 0` it is $`0`. -/
 noncomputable def explicitCoefficientBound (n r d : ℕ) (δ : ℝ) : ℝ :=
   (((d + r).choose r - n : ℕ) : ℝ) ^ ((((d + r).choose r - n : ℕ) : ℝ) / (2 * n)) *
     √((d + r).choose r) * ((n : ℝ) ^ 2 * d * (r + 1)) ^ d * δ ^ (2 * d)
@@ -222,9 +234,9 @@ theorem explicitCoefficientBound_def (n r d : ℕ) (δ : ℝ) :
         √((d + r).choose r) * ((n : ℝ) ^ 2 * d * (r + 1)) ^ d * δ ^ (2 * d) :=
   (rfl)
 
-/-- Couveignes's explicit coefficient bound is at least `√M` times the `d`-th power of the house
-bound `n ^ 2 * (r + 1) * d * δ ^ 2`, where `M = (d + r choose r)`: the remaining factor
-`ℓ ^ (ℓ / (2n))` is at least `1`. -/
+/-- Couveignes's explicit coefficient bound is at least $`\sqrt{M}` times the {lean}`d`-th power of
+the house bound $`n^2 \cdot (r + 1) \cdot d \cdot \delta^2`, where $`M = \binom{d + r}{r}`: the
+remaining factor $`\mathcal{l}^{\mathcal{l} / (2n)}` is at least $`1`. -/
 theorem sqrt_mul_pow_le_explicitCoefficientBound (n r d : ℕ) (δ : ℝ) :
     √((d + r).choose r) * ((n : ℝ) ^ 2 * (r + 1) * d * δ ^ 2) ^ d ≤
       explicitCoefficientBound n r d δ := by
@@ -256,10 +268,11 @@ theorem explicitCoefficientBound_pos {n : ℕ} (hn : 0 < n) (r d : ℕ) {δ : �
     exact mul_pos (Real.sqrt_pos.2 hM) (pow_pos (mul_pos (mul_pos (mul_pos (pow_pos hn' 2)
       (by positivity)) hd') (pow_pos hδ 2)) d)
 
-/-- **Explicit small models from a nonzero first-jet minor** (Couveignes, Proposition 2). If some
-maximal minor of the universal first-jet matrix in degree `d` at `[K : ℚ]` points of `ℂ^σ` is
-nonzero, then `K` has a small model in the variables `σ`, of degree at most `d` and with
-coefficients at most `explicitCoefficientBound [K : ℚ] |σ| d (rootDiscr K)`. -/
+/-- *Explicit small models from a nonzero first-jet minor* (Couveignes, Proposition 2). If some
+maximal minor of the universal first-jet matrix in degree {lean}`d` at $`[K : \mathbb{Q}]` points of
+$`\mathbb{C}^{\sigma}` is nonzero, then {lean}`K` has a small model in the variables {lean}`σ`, of
+degree at most {lean}`d` and with coefficients at most
+{lean}`explicitCoefficientBound (finrank ℚ K) (Fintype.card σ) d (rootDiscr K)`. -/
 theorem hasBoundedModel_explicitCoefficientBound_of_selectedMinor_ne_zero
     [DecidableEq (K →+* ℂ)] {d : ℕ}
     {cols : (K →+* ℂ) × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}}

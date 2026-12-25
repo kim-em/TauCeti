@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ExceptionalPol
 import TauCeti.NumberTheory.MulChar.Real
 import TauCeti.Topology.LocallyFinsupp.Multiset
 
+set_option doc.verso true
+
 /-!
 # The power-sum step of Deuring–Heilbronn repulsion
 
@@ -25,7 +27,7 @@ real part of any remaining zero in the right half of the critical strip.
 
 The four Taylor expansions and the ensuing power-sum argument follow Levent Alpöge's
 [formalization of the Riemann hypothesis for Dirichlet L-functions][alpoege]. See also Iwaniec
-and Kowalski, *Analytic Number Theory*, Chapter 18, for the Deuring–Heilbronn phenomenon.
+and Kowalski, _Analytic Number Theory_, Chapter 18, for the Deuring–Heilbronn phenomenon.
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
@@ -177,13 +179,15 @@ private theorem pair_taylor_bound {N : ℕ} [NeZero N] (χ ψ : DirichletCharact
 
 open Classical in
 /-- Deuring–Heilbronn repulsion from local divisor counts and Taylor estimates. Suppose the
-radius-three discs centred at `2` for the characters `1` and `ψ`, and centred at `2 + i ρ.im`
-for the characters `χ` and `χ ψ`, each contain at most `B` zeros, and that the local Taylor
-errors of these four pairs are at most `B / 2^k`. Let `β ≥ 0` be a real zero of a nonprincipal
-quadratic character `ψ`, and let `ρ` be a zero of `χ` with `1 / 2 ≤ Re ρ`. Then, with
-`C = 2016 (8 B + 2)`, the zero `ρ` is repelled from the line `Re s = 1`:
-`log (1 / (C (1 - β))) / C ≤ 1 - Re ρ`. When `χ = ψ`, the zero `ρ = β` may be tested only if it is
-multiple. The local estimates refer to the entire functions with the principal pole removed. -/
+radius-three discs centred at $`2` for the characters $`1` and {lean}`ψ`, and centred at
+$`2 + i \operatorname{Im} \rho` for the characters {lean}`χ` and $`\chi \psi`, each contain at most
+{lean}`B` zeros, and that the local Taylor errors of these four pairs are at most $`B / 2^k`. Let
+$`\beta \ge 0` be a real zero of a nonprincipal quadratic character {lean}`ψ`, and let {lean}`ρ` be
+a zero of {lean}`χ` with $`1 / 2 \le \operatorname{Re} \rho`. Then, with $`C = 2016 (8 B + 2)`, the
+zero {lean}`ρ` is repelled from the line $`\operatorname{Re} s = 1`:
+$`\log (1 / (C (1 - \beta))) / C \le 1 - \operatorname{Re} \rho`. When $`\chi = \psi`, the zero
+$`\rho = \beta` may be tested only if it is multiple. The local estimates refer to the entire
+functions with the principal pole removed. -/
 theorem one_sub_re_ge_of_exceptional_zero_of_taylor_bounds {N : ℕ} [NeZero N]
     (χ ψ : DirichletCharacter ℂ N) (hψ : ψ ≠ 1) (hquad : ψ.IsQuadratic)
     {β B : ℝ} (hβ₀ : 0 ≤ β) (hβ : ψ.entireLFunction β = 0)

@@ -14,59 +14,68 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.IntervalSum
 import TauCeti.NumberTheory.Harmonic.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative representations and near-one bounds for continued Dirichlet L-functions
 
-For a nonprincipal complex Dirichlet character `χ` of nonzero level `N` (not necessarily primitive,
-so `N` need not be `χ.conductor`), partial summation represents the continued `L`-function on
-`Re(s) > 0` by `s * ∫_{t > 1} S(t) t ^ (-(s + 1))`, where `S(t)` is the sum of `χ(k)` over
-`1 ≤ k ≤ t` (`DirichletCharacter.LFunction_eq_mul_integral`). Differentiating this Mellin-type
-integral gives an absolutely convergent integral representation for `L'(s, χ)` across the whole
-right half-plane `Re(s) > 0`:
+For a nonprincipal complex Dirichlet character $`\chi` of nonzero level $`N` (not necessarily
+primitive, so $`N` need not be $`\operatorname{conductor}(\chi)`), partial summation represents the
+continued $`L`-function on $`\operatorname{Re}(s) > 0` by $`s \int_{t > 1} S(t) \, t^{-(s + 1)}`,
+where $`S(t)` is the sum of $`\chi(k)` over $`1 \le k \le t`
+({name}`DirichletCharacter.LFunction_eq_mul_integral`). Differentiating this Mellin-type integral
+gives an absolutely convergent integral representation for $`L'(s, \chi)` across the whole right
+half-plane $`\operatorname{Re}(s) > 0`:
 
-`L'(s, χ) = ∫_{t > 1} S(t) (1 - s log t) t ^ (-(s + 1))`.
+$`L'(s, \chi) = \int_{t > 1} S(t) (1 - s \log t) t^{-(s + 1)}`.
 
-Splitting the integral at the level `N` and integrating by parts over `[1, N]` — where period
-cancellation `S(N) = 0` (`DirichletCharacter.intervalSum_level_eq_zero`) eliminates the boundary
-term at `N` — decomposes both `L(s, χ)` and `L'(s, χ)` on `Re(s) > 0` into a finite Dirichlet
-polynomial of length `N` plus a tail integral over `(N, ∞)`:
+Splitting the integral at the level $`N` and integrating by parts over $`[1, N]` — where period
+cancellation $`S(N) = 0` ({name}`DirichletCharacter.intervalSum_level_eq_zero`) eliminates the
+boundary term at $`N` — decomposes both $`L(s, \chi)` and $`L'(s, \chi)` on
+$`\operatorname{Re}(s) > 0` into a finite Dirichlet polynomial of length $`N` plus a tail integral
+over $`(N, \infty)`:
 
-* `L(s, χ) = ∑_{n=1}^N χ(n) n ^ (-s) + s ∫_{t > N} S(t) t ^ (-(s + 1))`,
-* `L'(s, χ) = -∑_{n=1}^N χ(n) (log n) n ^ (-s) + ∫_{t > N} S(t) (1 - s log t) t ^ (-(s + 1))`.
+* $`L(s, \chi) = \sum_{n=1}^N \chi(n) n^{-s} + s \int_{t > N} S(t) t^{-(s + 1)}`,
+* $`L'(s, \chi) = -\sum_{n=1}^N \chi(n) (\log n) n^{-s} + \int_{t > N} S(t) (1 - s \log t) t^{-(s + 1)}`.
 
-Bounding `‖χ(n)‖ ≤ 1` on the initial sum via `Nat.sum_Icc_log_mul_rpow_neg_le_exp_mul_log_sq`
-and `‖S(t)‖ ≤ N` on the tail yields explicit level-uniform derivative bounds throughout `Re(s) > 0`,
-and in particular the half-line bound `‖L'(σ, χ)‖ ≤ 64 (log N) ^ 2` for every real
-`σ ≥ 1 - 1 / log N`, the corresponding Lipschitz bound on `[1 - 1 / log N, ∞)`, and unconditional
-real-zero separation `‖L(1, χ)‖ / (64 (log N) ^ 2) ≤ 1 - β` for every real zero `β` of `L(s, χ)`.
+Bounding $`\|\chi(n)\| \le 1` on the initial sum via
+{name}`Nat.sum_Icc_log_mul_rpow_neg_le_exp_mul_log_sq` and $`\|S(t)\| \le N` on the tail yields
+explicit level-uniform derivative bounds throughout $`\operatorname{Re}(s) > 0`, and in particular
+the half-line bound $`\|L'(\sigma, \chi)\| \le 64 (\log N)^2` for every real
+$`\sigma \ge 1 - 1 / \log N`, the corresponding Lipschitz bound on $`[1 - 1 / \log N, \infty)`, and
+unconditional real-zero separation $`\|L(1, \chi)\| / (64 (\log N)^2) \le 1 - \beta` for every real
+zero $`\beta` of $`L(s, \chi)`.
 
 ## Main results
 
-* `DirichletCharacter.hasDerivAt_LFunction_of_re_pos`,
-  `DirichletCharacter.deriv_LFunction_eq_integral`, and
-  `DirichletCharacter.integrableOn_sum_Icc_mul_one_sub_mul_log_mul_cpow`: integral representation
-  and absolute integrability of `L'(s, χ)` on `Re(s) > 0` for `χ ≠ 1`.
-* `DirichletCharacter.LFunction_eq_sum_Icc_add_mul_integral` and
-  `DirichletCharacter.deriv_LFunction_eq_neg_sum_Icc_add_integral`: level-split partial-summation
-  formulas for `L(s, χ)` and `L'(s, χ)` on `Re(s) > 0`.
-* `DirichletCharacter.norm_deriv_LFunction_le_of_re_pos` and
-  `DirichletCharacter.norm_deriv_LFunction_ofReal_le_of_pos`: explicit right-half-plane and
-  positive-real bounds for `‖L'(s, χ)‖`.
-* `DirichletCharacter.norm_deriv_LFunction_le_mul_log_sq` and
-  `DirichletCharacter.norm_LFunction_sub_le_of_one_sub_one_div_log_le`: uniform derivative bound
-  `‖L'(σ, χ)‖ ≤ 64 * (log N) ^ 2` and Lipschitz bound on `[1 - 1 / log N, ∞)`.
-* `DirichletCharacter.one_lt_log_level_of_ne_one`: `1 < log N` for any nonprincipal character of
-  nonzero level `N`.
-* `DirichletCharacter.norm_LFunction_one_div_log_sq_le_one_sub_of_LFunction_eq_zero`:
-  unconditional real-zero separation `‖L(1, χ)‖ / (64 (log N) ^ 2) ≤ 1 - β` for any real zero `β`
-  of any nonprincipal character `χ` of nonzero level `N`.
+* {forward}`DirichletCharacter.hasDerivAt_LFunction_of_re_pos`,
+  {forward}`DirichletCharacter.deriv_LFunction_eq_integral`, and
+  {forward}`DirichletCharacter.integrableOn_sum_Icc_mul_one_sub_mul_log_mul_cpow`: integral
+  representation and absolute integrability of $`L'(s, \chi)` on $`\operatorname{Re}(s) > 0` for
+  $`\chi \ne 1`.
+* {forward}`DirichletCharacter.LFunction_eq_sum_Icc_add_mul_integral` and
+  {forward}`DirichletCharacter.deriv_LFunction_eq_neg_sum_Icc_add_integral`: level-split
+  partial-summation formulas for $`L(s, \chi)` and $`L'(s, \chi)` on $`\operatorname{Re}(s) > 0`.
+* {forward}`DirichletCharacter.norm_deriv_LFunction_le_of_re_pos` and
+  {forward}`DirichletCharacter.norm_deriv_LFunction_ofReal_le_of_pos`: explicit right-half-plane and
+  positive-real bounds for $`\|L'(s, \chi)\|`.
+* {forward}`DirichletCharacter.norm_deriv_LFunction_le_mul_log_sq` and
+  {forward}`DirichletCharacter.norm_LFunction_sub_le_of_one_sub_one_div_log_le`: uniform derivative
+  bound $`\|L'(\sigma, \chi)\| \le 64 \cdot (\log N)^2` and Lipschitz bound on
+  $`[1 - 1 / \log N, \infty)`.
+* {forward}`DirichletCharacter.one_lt_log_level_of_ne_one`: $`1 < \log N` for any nonprincipal
+  character of nonzero level $`N`.
+* {forward}`DirichletCharacter.norm_LFunction_one_div_log_sq_le_one_sub_of_LFunction_eq_zero`:
+  unconditional real-zero separation $`\|L(1, \chi)\| / (64 (\log N)^2) \le 1 - \beta` for any real
+  zero $`\beta` of any nonprincipal character $`\chi` of nonzero level $`N`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Graduate Studies in Mathematics 203,
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Graduate Studies in Mathematics 203,
   American Mathematical Society, 2019, Lemma 11.2, p. 113, and (12.11), p. 124.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Springer, 2000, Chapters 4 and 14.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Springer, 2000, Chapters 4 and 14.
 -/
 
 public section
@@ -76,16 +85,18 @@ open scoped Topology
 
 namespace DirichletCharacter
 
-/-- A nonprincipal Dirichlet character at a nonzero level `N` has `1 < log N`, since `N ≥ 3 > e`
-(`DirichletCharacter.three_le_level_of_ne_one`). -/
+/-- A nonprincipal Dirichlet character at a nonzero level {lean}`N` has $`1 < \log N`, since
+$`N \ge 3 > e` ({name}`DirichletCharacter.three_le_level_of_ne_one`). -/
 theorem one_lt_log_level_of_ne_one {R : Type*} [CommMonoidWithZero R] {N : ℕ} [NeZero N]
     {χ : DirichletCharacter R N} (hχ : χ ≠ 1) : 1 < Real.log N :=
   Real.one_lt_log_of_three_le (mod_cast χ.three_le_level_of_ne_one hχ)
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
-/-- For a nonprincipal character `χ` of nonzero level `N` and `Re(s) > 0`, `χ.LFunction` has
-complex derivative `∫_1^∞ (∑_{k=1}^{⌊t⌋₊} χ(k)) (1 - s log t) t ^ (-(s + 1)) dt` at `s`. -/
+/-- For a nonprincipal character {lean}`χ` of nonzero level {lean}`N` and
+$`\operatorname{Re}(s) > 0`, {lean}`χ.LFunction` has complex derivative
+$`\int_1^{\infty} (\sum_{k=1}^{\lfloor t\rfloor_+} \chi(k)) (1 - s \log t) t^{-(s + 1)} dt` at
+{lean}`s`. -/
 theorem hasDerivAt_LFunction_of_re_pos (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     HasDerivAt χ.LFunction
       (∫ t in Set.Ioi (1 : ℝ),
@@ -98,16 +109,17 @@ theorem hasDerivAt_LFunction_of_re_pos (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re
     (by simpa only [Real.rpow_zero] using χ.isBigO_sum_Icc_one hχ) hs).congr_of_eventuallyEq heq
 
 /-- Integral formula for the complex derivative of the continued L-function of a nonprincipal
-character on `Re(s) > 0`. -/
+character on $`\operatorname{Re}(s) > 0`. -/
 theorem deriv_LFunction_eq_integral (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     deriv χ.LFunction s =
       ∫ t in Set.Ioi (1 : ℝ),
         (∑ k ∈ Icc 1 ⌊t⌋₊, χ k) * (1 - s * Real.log t) * (t : ℂ) ^ (-(s + 1)) :=
   (χ.hasDerivAt_LFunction_of_re_pos hχ hs).deriv
 
-/-- For a nonprincipal character `χ` of nonzero level `N` and `Re(s) > 0`, the derivative integrand
-`t ↦ (∑_{k=1}^{⌊t⌋₊} χ(k)) (1 - s log t) t ^ (-(s + 1))` appearing in
-`deriv_LFunction_eq_integral` is integrable on `(1, ∞)`. -/
+/-- For a nonprincipal character {lean}`χ` of nonzero level {lean}`N` and
+$`\operatorname{Re}(s) > 0`, the derivative integrand
+$`t \mapsto (\sum_{k=1}^{\lfloor t\rfloor_+} \chi(k)) (1 - s \log t) t^{-(s + 1)}` appearing in
+{name}`deriv_LFunction_eq_integral` is integrable on $`(1, \infty)`. -/
 theorem integrableOn_sum_Icc_mul_one_sub_mul_log_mul_cpow (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     IntegrableOn
       (fun t : ℝ ↦ (∑ k ∈ Icc 1 ⌊t⌋₊, χ k) * (1 - s * Real.log t) * (t : ℂ) ^ (-(s + 1)))
@@ -115,11 +127,11 @@ theorem integrableOn_sum_Icc_mul_one_sub_mul_log_mul_cpow (hχ : χ ≠ 1) {s : 
   TauCeti.LSeries.integrableOn_sum_mul_one_sub_mul_log_mul_cpow_of_isBigO _
     (by simpa only [Real.rpow_zero] using χ.isBigO_sum_Icc_one hχ) hs
 
-/-! ### Level-split partial summation on `(1, N]` and `(N, ∞)` -/
+/-! ### Level-split partial summation on $`(1, N]` and $`(N, \infty)` -/
 
-/-- **Level-split partial summation for `L(s, χ)`.** For a nonprincipal character `χ` of level `N`
-and `Re(s) > 0`, `L(s, χ)` is the finite Dirichlet polynomial up to `N` plus `s` times the tail
-integral over `(N, ∞)`. -/
+/-- *Level-split partial summation for $`L(s, \chi)`.* For a nonprincipal character {lean}`χ` of
+level {lean}`N` and $`\operatorname{Re}(s) > 0`, $`L(s, \chi)` is the finite Dirichlet polynomial up
+to {lean}`N` plus {lean}`s` times the tail integral over $`(N, \infty)`. -/
 theorem LFunction_eq_sum_Icc_add_mul_integral (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     χ.LFunction s = (∑ n ∈ Icc 1 N, χ n / (n : ℂ) ^ s) +
       s * ∫ t in Set.Ioi (N : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, χ k) * (t : ℂ) ^ (-(s + 1)) := by
@@ -145,9 +157,9 @@ theorem LFunction_eq_sum_Icc_add_mul_integral (hχ : χ ≠ 1) {s : ℂ} (hs : 0
   rw [hexp, cpow_neg, div_eq_mul_inv]
   field_simp [hs0]
 
-/-- **Level-split partial summation for `L'(s, χ)`.** For a nonprincipal character `χ` of level `N`
-and `Re(s) > 0`, `L'(s, χ)` is `-∑_{n=1}^N χ(n) (log n) n ^ (-s)` plus the tail integral over
-`(N, ∞)`. -/
+/-- *Level-split partial summation for $`L'(s, \chi)`.* For a nonprincipal character {lean}`χ` of
+level {lean}`N` and $`\operatorname{Re}(s) > 0`, $`L'(s, \chi)` is
+$`-\sum_{n=1}^N \chi(n) (\log n) n^{-s}` plus the tail integral over $`(N, \infty)`. -/
 theorem deriv_LFunction_eq_neg_sum_Icc_add_integral (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     deriv χ.LFunction s = -(∑ n ∈ Icc 1 N, χ n * Real.log n / (n : ℂ) ^ s) +
       ∫ t in Set.Ioi (N : ℝ),
@@ -176,9 +188,10 @@ theorem deriv_LFunction_eq_neg_sum_Icc_add_integral (hχ : χ ≠ 1) {s : ℂ} (
   rw [cpow_neg, div_eq_mul_inv]
   ring
 
-/-! ### Explicit bounds on `Re(s) > 0` and near `s = 1` -/
+/-! ### Explicit bounds on $`\operatorname{Re}(s) > 0` and near $`s = 1` -/
 
-/-- Tail estimate on `(N, ∞)`, using period cancellation `‖∑_{k≤t} χ(k)‖ ≤ N`. -/
+/-- Tail estimate on $`(N, \infty)`, using period cancellation $`\|\sum_{k\le t} \chi(k)\| \le N`.
+-/
 private lemma norm_integral_Ioi_le (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     ‖∫ t in Set.Ioi (N : ℝ),
         (∑ k ∈ Icc 1 ⌊t⌋₊, χ k) * (1 - s * Real.log t) * (t : ℂ) ^ (-(s + 1))‖ ≤
@@ -234,10 +247,10 @@ private lemma norm_integral_Ioi_le (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
           field_simp
           ring
 
-/-- **Right-half-plane bound for `L'(s, χ)`.** For any nonprincipal character `χ` of nonzero level
-`N` and any `s` with `Re(s) > 0`,
-`‖L'(s, χ)‖ ≤ ∑_{n=1}^N (log n) n ^ (-Re(s)) +
-N ^ (1 - Re(s)) * ((1 + ‖s‖ log N) / Re(s) + ‖s‖ / Re(s) ^ 2)`. -/
+/-- *Right-half-plane bound for $`L'(s, \chi)`.* For any nonprincipal character {lean}`χ` of nonzero
+level {lean}`N` and any {lean}`s` with $`\operatorname{Re}(s) > 0`,
+$`\|L'(s, \chi)\| \le \sum_{n=1}^N (\log n) n^{-\operatorname{Re}(s)} + N^{1 - \operatorname{Re}(s)} \left(\frac{1 + \|s\| \log N}{\operatorname{Re}(s)} + \frac{\|s\|}{\operatorname{Re}(s)^2}\right)`.
+-/
 theorem norm_deriv_LFunction_le_of_re_pos (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s.re) :
     ‖deriv χ.LFunction s‖ ≤ (∑ n ∈ Icc 1 N, Real.log n * (n : ℝ) ^ (-s.re)) +
       (N : ℝ) ^ (1 - s.re) * ((1 + ‖s‖ * Real.log N) / s.re + ‖s‖ / s.re ^ 2) := by
@@ -254,8 +267,9 @@ theorem norm_deriv_LFunction_le_of_re_pos (hχ : χ ≠ 1) {s : ℂ} (hs : 0 < s
   rw [χ.deriv_LFunction_eq_neg_sum_Icc_add_integral hχ hs]
   exact (norm_add_le _ _).trans (add_le_add hhead (χ.norm_integral_Ioi_le hχ hs))
 
-/-- **Explicit bound for `L'(σ, χ)` at real `σ > 0`.** For a nonprincipal character `χ` of nonzero
-level `N` and real `σ > 0`, `‖L'(σ, χ)‖ ≤ ∑_{n=1}^N (log n) n ^ (-σ) + N ^ (1 - σ) (log N + 2 / σ)`.
+/-- *Explicit bound for $`L'(\sigma, \chi)` at real $`\sigma > 0`.* For a nonprincipal character
+{lean}`χ` of nonzero level {lean}`N` and real $`\sigma > 0`,
+$`\|L'(\sigma, \chi)\| \le \sum_{n=1}^N (\log n) n^{-\sigma} + N^{1 - \sigma} \left(\log N + \frac{2}{\sigma}\right)`.
 -/
 theorem norm_deriv_LFunction_ofReal_le_of_pos (hχ : χ ≠ 1) {σ : ℝ} (hσ : 0 < σ) :
     ‖deriv χ.LFunction σ‖ ≤ (∑ n ∈ Icc 1 N, Real.log n * (n : ℝ) ^ (-σ)) +
@@ -265,9 +279,9 @@ theorem norm_deriv_LFunction_ofReal_le_of_pos (hχ : χ ≠ 1) {σ : ℝ} (hσ :
   field_simp [hσ.ne']
   ring
 
-/-- **Near-one and right-half-line derivative bound for Dirichlet L-functions**
-(Koukoulopoulos, Lemma 11.2). Uniformly for any nonprincipal character `χ` of nonzero level `N` and
-every real `σ ≥ 1 - 1 / log N`, we have `‖L'(σ, χ)‖ ≤ 64 (log N) ^ 2`. -/
+/-- *Near-one and right-half-line derivative bound for Dirichlet L-functions* (Koukoulopoulos, Lemma
+11.2). Uniformly for any nonprincipal character {lean}`χ` of nonzero level {lean}`N` and every real
+$`\sigma \ge 1 - 1 / \log N`, we have $`\|L'(\sigma, \chi)\| \le 64 (\log N)^2`. -/
 theorem norm_deriv_LFunction_le_mul_log_sq (hχ : χ ≠ 1) {σ : ℝ}
     (hσ : 1 - 1 / Real.log N ≤ σ) :
     ‖deriv χ.LFunction σ‖ ≤ 64 * Real.log N ^ 2 := by
@@ -299,9 +313,9 @@ theorem norm_deriv_LFunction_le_mul_log_sq (hχ : χ ≠ 1) {σ : ℝ}
   refine (χ.norm_deriv_LFunction_ofReal_le_of_pos hχ hσ_pos).trans ?_
   nlinarith [Real.exp_one_lt_d9, sq_nonneg (Real.log N)]
 
-/-- **Lipschitz bound for `L(σ, χ)` near and above `1`.** For any nonprincipal character `χ` of
-nonzero level `N` and `σ₁, σ₂ ≥ 1 - 1 / log N`,
-`‖L(σ₂, χ) - L(σ₁, χ)‖ ≤ 64 (log N) ^ 2 |σ₂ - σ₁|`. -/
+/-- *Lipschitz bound for $`L(\sigma, \chi)` near and above $`1`.* For any nonprincipal character
+{lean}`χ` of nonzero level {lean}`N` and $`\sigma_1, \sigma_2 \ge 1 - 1 / \log N`,
+$`\|L(\sigma_2, \chi) - L(\sigma_1, \chi)\| \le 64 (\log N)^2 |\sigma_2 - \sigma_1|`. -/
 theorem norm_LFunction_sub_le_of_one_sub_one_div_log_le (hχ : χ ≠ 1) {σ₁ σ₂ : ℝ}
     (h₁ : 1 - 1 / Real.log N ≤ σ₁) (h₂ : 1 - 1 / Real.log N ≤ σ₂) :
     ‖χ.LFunction σ₂ - χ.LFunction σ₁‖ ≤ 64 * Real.log N ^ 2 * |σ₂ - σ₁| := by
@@ -315,9 +329,9 @@ theorem norm_LFunction_sub_le_of_one_sub_one_div_log_le (hχ : χ ≠ 1) {σ₁ 
   simpa only [Real.norm_eq_abs] using (convex_uIcc σ₁ σ₂).norm_image_sub_le_of_norm_deriv_le
     (fun x _ ↦ (hd x).differentiableAt) hb Set.left_mem_uIcc Set.right_mem_uIcc
 
-/-- **Unconditional real-zero separation from `L(1, χ)`** (Koukoulopoulos, (12.11)). For any
-nonprincipal character `χ` of nonzero level `N` (not necessarily primitive or quadratic) and any
-real zero `β` of `L(s, χ)`, `‖L(1, χ)‖ / (64 (log N) ^ 2) ≤ 1 - β`. -/
+/-- *Unconditional real-zero separation from $`L(1, \chi)`* (Koukoulopoulos, (12.11)). For any
+nonprincipal character {lean}`χ` of nonzero level {lean}`N` (not necessarily primitive or quadratic)
+and any real zero {lean}`β` of $`L(s, \chi)`, $`\|L(1, \chi)\| / (64 (\log N)^2) \le 1 - \beta`. -/
 theorem norm_LFunction_one_div_log_sq_le_one_sub_of_LFunction_eq_zero (hχ : χ ≠ 1) {β : ℝ}
     (hβ : χ.LFunction β = 0) :
     ‖χ.LFunction 1‖ / (64 * Real.log N ^ 2) ≤ 1 - β := by

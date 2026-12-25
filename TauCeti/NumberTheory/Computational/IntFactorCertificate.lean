@@ -8,56 +8,61 @@ module
 public import Mathlib.Data.Nat.Factors
 public import TauCeti.NumberTheory.Computational.PrattTree
 import Mathlib.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer factorization certificates
 
-An *integer factor certificate* is finite data presenting a factorization of an integer into
-primes: a sign `ε ∈ {1, -1}`, stored as a unit of `ℤ`, and a list of Pratt trees. It presents the
-integer `ε * ∏ qᵢ`, where the `qᵢ` are the values of the trees, viewed in `ℤ`; repeated prime
-factors are repeated trees, and the units `±1` have no trees. The certificate is
-`IntFactorCertificate.Valid` when every tree is a valid Pratt tree, so that by soundness of Pratt
-trees every `qᵢ` is prime. No condition is imposed on the order of the trees.
+An _integer factor certificate_ is finite data presenting a factorization of an integer into primes:
+a sign $`\varepsilon \in \{1, -1\}`, stored as a unit of $`\mathbb{Z}`, and a list of Pratt trees.
+It presents the integer $`\varepsilon \cdot \prod q_i`, where the $`q_i` are the values of the
+trees, viewed in $`\mathbb{Z}`; repeated prime factors are repeated trees, and the units $`\pm1`
+have no trees. The certificate is
+{forward (full := TauCeti.Computational.IntFactorCertificate.Valid)}`IntFactorCertificate.Valid`
+when every tree is a valid Pratt tree, so that by soundness of Pratt trees every $`q_i` is prime. No
+condition is imposed on the order of the trees.
 
-A valid certificate presents a nonzero integer `z`, and its trees present exactly the prime
-factorization of `|z|`: their values are a permutation of `Nat.primeFactorsList z.natAbs`, so
-every prime divisor of `z` is the value of one of the trees. Its sign is `Int.sign z`.
-Conversely every nonzero integer is presented by a valid certificate, built from the prime
-factors of its absolute value and completeness of Pratt trees. In particular `0` has no valid
-certificate.
+A valid certificate presents a nonzero integer $`z`, and its trees present exactly the prime
+factorization of $`|z|`: their values are a permutation of
+{lean}`fun z : ℤ => Nat.primeFactorsList z.natAbs`, so every prime divisor of $`z` is the value of
+one of the trees. Its sign is {forward_lean}`Int.sign z`. Conversely every nonzero integer is
+presented by a valid certificate, built from the prime factors of its absolute value and
+completeness of Pratt trees. In particular $`0` has no valid certificate.
 
 ## Main definitions
 
-* `TauCeti.Computational.IntFactorCertificate`: a sign and a list of Pratt trees.
-* `TauCeti.Computational.IntFactorCertificate.value`: the presented integer.
-* `TauCeti.Computational.IntFactorCertificate.Valid`: every tree is a valid Pratt tree.
+* {forward}`TauCeti.Computational.IntFactorCertificate`: a sign and a list of Pratt trees.
+* {forward}`TauCeti.Computational.IntFactorCertificate.value`: the presented integer.
+* {forward}`TauCeti.Computational.IntFactorCertificate.Valid`: every tree is a valid Pratt tree.
 
 ## Main results
 
-* `TauCeti.Computational.IntFactorCertificate.Valid.value_ne_zero`: a valid certificate presents
-  a nonzero integer.
-* `TauCeti.Computational.IntFactorCertificate.Valid.map_value_perm_primeFactorsList`: the tree
-  values of a valid certificate are the prime factors of the absolute value of the presented
+* {forward}`TauCeti.Computational.IntFactorCertificate.Valid.value_ne_zero`: a valid certificate
+  presents a nonzero integer.
+* {forward}`TauCeti.Computational.IntFactorCertificate.Valid.map_value_perm_primeFactorsList`: the
+  tree values of a valid certificate are the prime factors of the absolute value of the presented
   integer, with multiplicity (soundness).
-* `TauCeti.Computational.IntFactorCertificate.Valid.mem_map_value_iff`: a natural number is the
-  value of one of the trees exactly when it is a prime divisor of the presented integer.
-* `TauCeti.Computational.IntFactorCertificate.exists_valid_value_eq`: every nonzero integer is
-  presented by a valid certificate (completeness).
+* {forward}`TauCeti.Computational.IntFactorCertificate.Valid.mem_map_value_iff`: a natural number is
+  the value of one of the trees exactly when it is a prime divisor of the presented integer.
+* {forward}`TauCeti.Computational.IntFactorCertificate.exists_valid_value_eq`: every nonzero integer
+  is presented by a valid certificate (completeness).
 
 ## References
 
-* V. R. Pratt, *Every prime has a succinct certificate*, SIAM J. Comput. 4 (1975), 214–220.
-* V. Chvátal, *Pratt's primality proofs*, lecture notes, pp. 1–4.
+* V. R. Pratt, _Every prime has a succinct certificate_, SIAM J. Comput. 4 (1975), 214–220.
+* V. Chvátal, _Pratt's primality proofs_, lecture notes, pp. 1–4.
 -/
 
 public section
 
 namespace TauCeti.Computational
 
-/-- An integer factor certificate: a sign `±1` and a list of Pratt trees presenting the prime
+/-- An integer factor certificate: a sign $`\pm1` and a list of Pratt trees presenting the prime
 factors of the absolute value of an integer, repeated with multiplicity. It presents the integer
-`IntFactorCertificate.value`; that the trees present primes is not part of the data but a
-consequence of `IntFactorCertificate.Valid`. -/
+{forward}`IntFactorCertificate.value`; that the trees present primes is not part of the data but a
+consequence of {forward}`IntFactorCertificate.Valid`. -/
 structure IntFactorCertificate where
   /-- The sign of the presented integer. -/
   sign : ℤˣ
@@ -97,14 +102,14 @@ theorem Valid.prime_of_mem_map_value {c : IntFactorCertificate} (hc : c.Valid) {
   obtain ⟨t, ht, rfl⟩ := List.mem_map.mp hp
   exact (hc t ht).prime_value
 
-/-- **Soundness of integer factor certificates**: the tree values of a valid certificate are,
+/-- *Soundness of integer factor certificates*: the tree values of a valid certificate are,
 up to order, the prime factors of the absolute value of the presented integer, repeated with
 multiplicity. -/
 theorem Valid.map_value_perm_primeFactorsList {c : IntFactorCertificate} (hc : c.Valid) :
     (c.factors.map PrattTree.value).Perm c.value.natAbs.primeFactorsList :=
   Nat.primeFactorsList_unique (natAbs_value c).symm fun _ hp => hc.prime_of_mem_map_value hp
 
-/-- A valid integer factor certificate presents a nonzero integer. In particular `0` has no
+/-- A valid integer factor certificate presents a nonzero integer. In particular $`0` has no
 valid certificate. -/
 theorem Valid.value_ne_zero {c : IntFactorCertificate} (hc : c.Valid) : c.value ≠ 0 := by
   rw [← Int.natAbs_ne_zero, natAbs_value, Ne, List.prod_eq_zero_iff]
@@ -138,7 +143,7 @@ theorem Valid.isUnit_value_iff {c : IntFactorCertificate} (hc : c.Valid) :
   exact ((Nat.primeFactorsList_eq_nil _).mp hperm.nil_eq.symm).resolve_left
     (Int.natAbs_ne_zero.mpr hc.value_ne_zero)
 
-/-- **Completeness of integer factor certificates**: every nonzero integer is presented by a
+/-- *Completeness of integer factor certificates*: every nonzero integer is presented by a
 valid integer factor certificate. -/
 theorem exists_valid_value_eq {z : ℤ} (hz : z ≠ 0) :
     ∃ c : IntFactorCertificate, c.Valid ∧ c.value = z := by

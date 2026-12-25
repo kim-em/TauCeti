@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Meromorphic.ZeroFree
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz
 public import TauCeti.NumberTheory.LFunctions.Hecke.RieszRemainder
 
+set_option doc.verso true
+
 /-!
 # Zero-freeness of rational ray class characters
 
 The rational character dictionary identifies the Dirichlet and ideal-theoretic first Riesz
-remainders (`PrimitiveDirichletCharacter.rieszRemainder_toPrimitiveRayClassCharacter`). This
-file transports zero-freeness right of a line between the two L-functions, so that explicit
-formulas for Dirichlet characters apply to prime-ideal sums over `ℚ`.
+remainders
+({name (full := TauCeti.PrimitiveDirichletCharacter.rieszRemainder_toPrimitiveRayClassCharacter)}`PrimitiveDirichletCharacter.rieszRemainder_toPrimitiveRayClassCharacter`).
+This file transports zero-freeness right of a line between the two L-functions, so that explicit
+formulas for Dirichlet characters apply to prime-ideal sums over $`\mathbb{Q}`.
 -/
 
 public section

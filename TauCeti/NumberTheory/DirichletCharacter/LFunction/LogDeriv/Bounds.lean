@@ -12,40 +12,47 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Bounds
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.DirichletEulerLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Landau upper bounds for the logarithmic derivative of Dirichlet `L`-functions
+# Landau upper bounds for the logarithmic derivative of Dirichlet $`L`-functions
 
-For a modulus `q ≥ 1` and a nonprincipal Dirichlet character `χ ≠ 1` modulo `q`, Landau's local
-logarithmic-derivative lemma applied on the disc of radius `1 / 2` centred at `9 / 8 + i t` gives
-the uniform signed upper bound `-(logDeriv χ.LFunction s).re ≤ A * log (q * (|Im s| + 3))` with an
-absolute constant `A > 0`:
+For a modulus $`q \ge 1` and a nonprincipal Dirichlet character $`\chi \ne 1` modulo $`q`, Landau's
+local logarithmic-derivative lemma applied on the disc of radius $`1 / 2` centred at $`9 / 8 + i t`
+gives the uniform signed upper bound
+$`-\operatorname{Re}(\operatorname{logDeriv}(L(\chi, \cdot))(s)) \le A \log(q (|\operatorname{Im} s| + 3))`
+with an absolute constant $`A > 0`:
 
-* For `1 ≤ σ ≤ 9 / 8`, `TauCeti.exists_neg_re_logDeriv_LFunction_add_sum_le` bounds
-  `-(logDeriv χ.LFunction (σ + t * I)).re` while retaining the divisor-weighted zero terms over
-  any finite set `S` (only zeros in `S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)` contribute).
-* Extending across `Re s > 9 / 8` via the Dirichlet series at `9 / 8` drops the retained-zero sum
-  and yields the half-plane bound `TauCeti.exists_neg_re_logDeriv_LFunction_le` across
-  all `1 ≤ Re s`.
-* Combining the local single-zero term on `1 ≤ σ ≤ 9 / 8` with `7 / 8 ≤ ρ.re` and absorbing the
-  bounded term `(σ - ρ.re)⁻¹ ≤ 8` into the half-plane bound outside that range yields
-  `TauCeti.exists_neg_re_logDeriv_LFunction_add_sub_inv_le` for all `σ ≥ 1` and all
-  zeros `ρ` of `χ.LFunction`.
+* For $`1 \le \sigma \le 9 / 8`, {forward}`TauCeti.exists_neg_re_logDeriv_LFunction_add_sum_le`
+  bounds $`-\operatorname{Re}(\operatorname{logDeriv}(L(\chi, \cdot))(\sigma + t \cdot I))` while
+  retaining the divisor-weighted zero terms over any finite set $`S` (only zeros in
+  $`S \cap \operatorname{closedBall}((9 / 8 : \mathbb{R}) + t \cdot I, 1 / 4)` contribute).
+* Extending across $`\operatorname{Re} s > 9 / 8` via the Dirichlet series at $`9 / 8` drops the
+  retained-zero sum and yields the half-plane bound
+  {forward}`TauCeti.exists_neg_re_logDeriv_LFunction_le` across all $`1 \le \operatorname{Re} s`.
+* Combining the local single-zero term on $`1 \le \sigma \le 9 / 8` with
+  $`7 / 8 \le \operatorname{Re} \rho` and absorbing the bounded term
+  $`(\sigma - \operatorname{Re} \rho)^{-1} \le 8` into the half-plane bound outside that range
+  yields {forward}`TauCeti.exists_neg_re_logDeriv_LFunction_add_sub_inv_le` for all $`\sigma \ge 1`
+  and all zeros $`\rho` of $`L(\chi, \cdot)`.
 
 ## Main results
 
-* `TauCeti.exists_neg_re_logDeriv_LFunction_add_sum_le`: local retained-zero bound on
-  `1 ≤ σ ≤ 9 / 8` for `S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)`.
-* `TauCeti.exists_neg_re_logDeriv_LFunction_le`: half-plane bound on `1 ≤ Re s`
-  without retained zero terms.
-* `TauCeti.exists_neg_re_logDeriv_LFunction_add_sub_inv_le`: uniform single-zero bound
-  for all `1 ≤ σ` and every zero `ρ` of `χ.LFunction`.
+* {forward}`TauCeti.exists_neg_re_logDeriv_LFunction_add_sum_le`: local retained-zero bound on
+  $`1 \le \sigma \le 9 / 8` for
+  $`S \cap \operatorname{closedBall}((9 / 8 : \mathbb{R}) + t \cdot I, 1 / 4)`.
+* {forward}`TauCeti.exists_neg_re_logDeriv_LFunction_le`: half-plane bound on
+  $`1 \le \operatorname{Re} s` without retained zero terms.
+* {forward}`TauCeti.exists_neg_re_logDeriv_LFunction_add_sub_inv_le`: uniform single-zero bound
+  for all $`1 \le \sigma` and every zero $`\rho` of $`L(\chi, \cdot)`.
 
 ## References
 
 * Michael Stoll, David Loeffler, and Terence Tao,
-  `DirichletCharacter.LFunction_ne_zero_of_one_le_re` in
-  `Mathlib.NumberTheory.LSeries.Nonvanishing`.
+  {name}`DirichletCharacter.LFunction_ne_zero_of_one_le_re` in
+  {module}`Mathlib.NumberTheory.LSeries.Nonvanishing`.
 -/
 
 public section
@@ -54,11 +61,12 @@ open DirichletCharacter
 
 namespace TauCeti
 
-/-- **Retained-zero Landau upper bound for `-Re (L′/L)` of a nonprincipal character.** There is an
-absolute constant `A > 0` such that for `χ ≠ 1` modulo `q ≥ 1`, `1 ≤ σ ≤ 9 / 8`, and any finite
-set `S : Finset ℂ`, retaining the divisor-weighted zero terms over `S` (where only zeros in
-`S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)` contribute) gives an
-`A * Real.log (q * (|t| + 3))` upper bound. -/
+/-- *Retained-zero Landau upper bound for $`-\operatorname{Re} (L'/L)` of a nonprincipal character.*
+There is an absolute constant $`A > 0` such that for $`\chi \ne 1` modulo $`q \ge 1`,
+$`1 \le \sigma \le 9 / 8`, and any finite set $`S` of type {lean}`Finset ℂ`, retaining the
+divisor-weighted zero terms over $`S` (where only zeros in
+$`S \cap \operatorname{closedBall}((9 / 8 : \mathbb{R}) + t \cdot I, 1 / 4)` contribute) gives an
+{forward_lean}`A * Real.log (q * (|t| + 3))` upper bound. -/
 theorem exists_neg_re_logDeriv_LFunction_add_sum_le :
     ∃ A : ℝ, 0 < A ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ {σ t : ℝ}, 1 ≤ σ → σ ≤ 9 / 8 → ∀ S : Finset ℂ,
@@ -92,10 +100,12 @@ theorem exists_neg_re_logDeriv_LFunction_add_sum_le :
       have hq0 : 0 ≤ (q : ℝ) * (|t| + 3) := by positivity
       linarith
 
-/-- **Upper bound for `-Re (L′/L)` of a nonprincipal character across `1 ≤ Re s`.** There is an
-absolute constant `A > 0` such that
-`-(logDeriv χ.LFunction s).re ≤ A * Real.log (q * (|s.im| + 3))` for every modulus `q ≥ 1`, every
-`χ ≠ 1` modulo `q`, and every `s : ℂ` with `1 ≤ s.re` (with no retained-zero sum). -/
+/-- *Upper bound for $`-\operatorname{Re} (L'/L)` of a nonprincipal character across
+$`1 \le \operatorname{Re} s`.* There is an absolute constant $`A > 0` such that
+$`-\operatorname{Re}(\operatorname{logDeriv}(L(\chi, \cdot))(s)) \le A \log(q (|\operatorname{Im} s| + 3))`
+for every modulus $`q \ge 1`, every $`\chi \ne 1` modulo $`q`, and every $`s : \mathbb{C}` with
+$`1 \le \operatorname{Re} s` (with no retained-zero sum).
+-/
 theorem exists_neg_re_logDeriv_LFunction_le :
     ∃ A : ℝ, 0 < A ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ {s : ℂ}, 1 ≤ s.re →
@@ -110,10 +120,12 @@ theorem exists_neg_re_logDeriv_LFunction_le :
     (Real.log_le_log (by norm_num) (by nlinarith [abs_nonneg s.im])) fun hs9 ↦ by
       simpa [Complex.re_add_im s] using h χ hχ (t := s.im) hs hs9 ∅
 
-/-- **Single-zero Landau upper bound for `-Re (L′/L)` of a nonprincipal character.** There is an
-absolute constant `A > 0` such that for every modulus `q ≥ 1`, every nonprincipal character
-`χ ≠ 1` modulo `q`, every `σ ≥ 1`, and every zero `ρ` of `χ.LFunction`,
-`-(logDeriv χ.LFunction (σ + ρ.im * I)).re + (σ - ρ.re)⁻¹ ≤ A * Real.log (q * (|ρ.im| + 3))`. -/
+/-- *Single-zero Landau upper bound for $`-\operatorname{Re} (L'/L)` of a nonprincipal character.*
+There is an absolute constant $`A > 0` such that for every modulus $`q \ge 1`, every nonprincipal
+character $`\chi \ne 1` modulo $`q`, every $`\sigma \ge 1`, and every zero $`\rho` of
+$`L(\chi, \cdot)`,
+$`-\operatorname{Re}(\operatorname{logDeriv}(L(\chi, \cdot))(\sigma + \operatorname{Im} \rho \cdot I)) + (\sigma - \operatorname{Re} \rho)^{-1} \le A \log(q (|\operatorname{Im} \rho| + 3))`.
+-/
 theorem exists_neg_re_logDeriv_LFunction_add_sub_inv_le :
     ∃ A : ℝ, 0 < A ∧ ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ {σ : ℝ} {ρ : ℂ}, 1 ≤ σ → χ.LFunction ρ = 0 →

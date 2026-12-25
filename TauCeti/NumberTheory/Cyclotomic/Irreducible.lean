@@ -12,61 +12,69 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.LinearDisjoint
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.RingTheory.Polynomial.Cyclotomic.PrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of the cyclotomic polynomial from the degree of a cyclotomic extension
 
-Mathlib proves `[L : K] = φ n` for an `n`-th cyclotomic extension `L / K` once `Φ_n` is known to be
-irreducible over `K` (`IsCyclotomicExtension.finrank`). This file records the converse: the degree
-of `L / K` is always at most `φ n`, and as soon as it is at least `φ n` the polynomial `Φ_n` is
-irreducible over `K`. That converse and Mathlib's forward direction give the equivalence
-`IsCyclotomicExtension.irreducible_cyclotomic_iff_finrank_eq_totient`.
+Mathlib proves $`[L : K] = \varphi n` for an $`n`-th cyclotomic extension $`L / K` once $`\Phi_n` is
+known to be irreducible over $`K` ({name}`IsCyclotomicExtension.finrank`). This file records the
+converse: the degree of $`L / K` is always at most $`\varphi n`, and as soon as it is at least
+$`\varphi n` the polynomial $`\Phi_n` is irreducible over $`K`. That converse and Mathlib's forward
+direction give the equivalence
+{forward}`IsCyclotomicExtension.irreducible_cyclotomic_iff_finrank_eq_totient`.
 
 ## Main results
 
-* `IsPrimitiveRoot.finrank_eq_natDegree_minpoly`: `[L : K]` is the degree of the minimal
-  polynomial of any primitive `n`-th root of unity of `L`.
-* `IsPrimitiveRoot.adjoinRootCyclotomicEquiv`: if `Φ_n` is irreducible over `K`, then
-  `K[X] ⧸ (Φ_n)` is isomorphic to `L`, the adjoined root going to a chosen primitive root.
-* `IsCyclotomicExtension.finrank_le_totient`: `[L : K] ≤ φ n`.
-* `IsCyclotomicExtension.irreducible_cyclotomic_of_totient_le_finrank`: if `φ n ≤ [L : K]` then
-  `Φ_n` is irreducible over `K`.
-* `IsCyclotomicExtension.irreducible_cyclotomic_iff_finrank_eq_totient`: `Φ_n` is irreducible over
-  `K` if and only if `[L : K] = φ n`.
-* `irreducible_cyclotomic_of_coprime_finrank`: irreducibility is preserved by a base change
-  whose `finrank` is coprime to `φ n`.
-* `Polynomial.irreducible_cyclotomic_prime_pow_of_prime`: every `p`-power cyclotomic polynomial
-  is irreducible over the fraction field of an integrally closed domain in which `p` is prime.
-* `irreducible_cyclotomic_prime_pow_ratPadic`: every `p`-power cyclotomic polynomial is
-  irreducible over `ℚ_p`.
+* {forward}`IsPrimitiveRoot.finrank_eq_natDegree_minpoly`: $`[L : K]` is the degree of the minimal
+  polynomial of any primitive $`n`-th root of unity of $`L`.
+* {forward}`IsPrimitiveRoot.adjoinRootCyclotomicEquiv`: if $`\Phi_n` is irreducible over $`K`, then
+  $`K[X] / (\Phi_n)` is isomorphic to $`L`, the adjoined root going to a chosen primitive root.
+* {forward}`IsCyclotomicExtension.finrank_le_totient`: $`[L : K] \le \varphi n`.
+* {forward}`IsCyclotomicExtension.irreducible_cyclotomic_of_totient_le_finrank`: if
+  $`\varphi n \le [L : K]` then $`\Phi_n` is irreducible over $`K`.
+* {forward}`IsCyclotomicExtension.irreducible_cyclotomic_iff_finrank_eq_totient`: $`\Phi_n` is
+  irreducible over $`K` if and only if $`[L : K] = \varphi n`.
+* {forward (full := TauCeti.irreducible_cyclotomic_of_coprime_finrank)}`irreducible_cyclotomic_of_coprime_finrank`:
+  irreducibility is preserved by a base change whose {name}`Module.finrank` is coprime to
+  $`\varphi n`.
+* {forward}`Polynomial.irreducible_cyclotomic_prime_pow_of_prime`: every $`p`-power cyclotomic
+  polynomial is irreducible over the fraction field of an integrally closed domain in which $`p` is
+  prime.
+* {forward (full := TauCeti.irreducible_cyclotomic_prime_pow_ratPadic)}`irreducible_cyclotomic_prime_pow_ratPadic`:
+  every $`p`-power cyclotomic polynomial is irreducible over $`\mathbb{Q}_p`.
 
 ## References
 
-This is the degree bookkeeping of Milne, *Algebraic Number Theory*, proof of Proposition 6.2, and
-of Sharifi, *Algebraic Number Theory*, proof of Lemma 3.1.13, where the base field is `ℚ`.
-For local cyclotomic irreducibility, see Serre, *Local Fields*, Chapter IV, §4; the proof uses
-the Eisenstein irreducibility of `Φ_{p^n}(X + 1)` over `ℤ_p`,
-`Polynomial.irreducible_cyclotomic_prime_pow_comp_X_add_one`.
+This is the degree bookkeeping of Milne, _Algebraic Number Theory_, proof of Proposition 6.2, and
+of Sharifi, _Algebraic Number Theory_, proof of Lemma 3.1.13, where the base field is $`\mathbb{Q}`.
+For local cyclotomic irreducibility, see Serre, _Local Fields_, Chapter IV, §4; the proof uses
+the Eisenstein irreducibility of $`\Phi_{p^n}(X + 1)` over $`\mathbb{Z}_p`,
+{name}`Polynomial.irreducible_cyclotomic_prime_pow_comp_X_add_one`.
 -/
 
 public section
 
 open Polynomial
 
-/-- **The degree of a cyclotomic extension is that of a primitive root.** For an `n`-th cyclotomic
-extension `L / K` and any primitive `n`-th root of unity `ζ ∈ L`, `[L : K]` is the degree of the
-minimal polynomial of `ζ` over `K`: `L = K(ζ)` has the power basis `1, ζ, …`.
+/-- *The degree of a cyclotomic extension is that of a primitive root.* For an {lean}`n`-th
+cyclotomic extension $`L / K` and any primitive {lean}`n`-th root of unity $`\zeta \in L`,
+$`[L : K]` is the degree of the minimal polynomial of {lean}`ζ` over {lean}`K`: $`L = K(\zeta)` has
+the power basis $`1, \zeta, \ldots`.
 
-Source: Mathlib, proof of `IsCyclotomicExtension.finrank`. -/
+Source: Mathlib, proof of {name}`IsCyclotomicExtension.finrank`. -/
 theorem IsPrimitiveRoot.finrank_eq_natDegree_minpoly {n : ℕ} [NeZero n] {K L : Type*} [Field K]
     [CommRing L] [IsDomain L] [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L}
     (hζ : IsPrimitiveRoot ζ n) : Module.finrank K L = (minpoly K ζ).natDegree := by
   rw [(hζ.powerBasis K).finrank, IsPrimitiveRoot.powerBasis_dim]
 
-/-- **`K[X] ⧸ (Φ_n)` is the `n`-th cyclotomic extension when `Φ_n` is irreducible.** For an
-`n`-th cyclotomic extension `L / K` with `Φ_n` irreducible over `K` and a primitive `n`-th root of
-unity `ζ ∈ L`, the `K`-algebra map `K[X] ⧸ (Φ_n) → L` sending the adjoined root to `ζ` is an
-isomorphism: `Φ_n` is the minimal polynomial of the generator `ζ` of `L`. -/
+/-- *$`K[X] / (\Phi_n)` is the {lean}`n`-th cyclotomic extension when $`\Phi_n` is irreducible.* For
+an {lean}`n`-th cyclotomic extension $`L / K` with $`\Phi_n` irreducible over {lean}`K` and a
+primitive {lean}`n`-th root of unity $`\zeta \in L`, the {lean}`K`-algebra map
+$`K[X] / (\Phi_n) \to L` sending the adjoined root to {lean}`ζ` is an isomorphism: $`\Phi_n` is the
+minimal polynomial of the generator {lean}`ζ` of {lean}`L`. -/
 noncomputable def IsPrimitiveRoot.adjoinRootCyclotomicEquiv {n : ℕ} [NeZero n] {K L : Type*}
     [Field K] [CommRing L] [IsDomain L] [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L}
     (hζ : IsPrimitiveRoot ζ n) (hirr : Irreducible (cyclotomic n K)) :
@@ -80,7 +88,8 @@ noncomputable def IsPrimitiveRoot.adjoinRootCyclotomicEquiv {n : ℕ} [NeZero n]
       rw [IsPrimitiveRoot.powerBasis_gen, aeval_def, eval₂_eq_eval_map, map_cyclotomic]
       exact hζ.isRoot_cyclotomic (NeZero.pos n))
 
-/-- The isomorphism `K[X] ⧸ (Φ_n) ≃ₐ[K] L` sends the adjoined root to `ζ`. -/
+/-- The isomorphism $`K[X] / (\Phi_n) \simeq L` of $`K`-algebras sends the adjoined root to
+{lean}`ζ`. -/
 @[simp]
 theorem IsPrimitiveRoot.adjoinRootCyclotomicEquiv_root {n : ℕ} [NeZero n] {K L : Type*}
     [Field K] [CommRing L] [IsDomain L] [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L}
@@ -88,7 +97,8 @@ theorem IsPrimitiveRoot.adjoinRootCyclotomicEquiv_root {n : ℕ} [NeZero n] {K L
     hζ.adjoinRootCyclotomicEquiv hirr (AdjoinRoot.root (cyclotomic n K)) = ζ := by
   simp [adjoinRootCyclotomicEquiv, AdjoinRoot.equiv'_apply]
 
-/-- The inverse isomorphism `L ≃ₐ[K] K[X] ⧸ (Φ_n)` sends `ζ` to the adjoined root. -/
+/-- The inverse isomorphism $`L \simeq K[X] / (\Phi_n)` of $`K`-algebras sends {lean}`ζ` to the
+adjoined root. -/
 @[simp]
 theorem IsPrimitiveRoot.adjoinRootCyclotomicEquiv_symm_self {n : ℕ} [NeZero n] {K L : Type*}
     [Field K] [CommRing L] [IsDomain L] [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L}
@@ -108,15 +118,16 @@ private theorem minpoly_zeta_dvd_cyclotomic : minpoly K (zeta n K L) ∣ cycloto
   have : NeZero (n : L) := IsCyclotomicExtension.neZero n K L
   minpoly.dvd K _ (aeval_zeta n K L)
 
-/-- **The degree of a cyclotomic extension is at most `φ n`.**
+/-- *The degree of a cyclotomic extension is at most $`\varphi n`.*
 
-The bound is unconditional: nothing is assumed about `cyclotomic n K`. That is what separates it
-from Mathlib's `IsCyclotomicExtension.finrank`, which gives the sharper `[L : K] = φ n` but only
-under `Irreducible (cyclotomic n K)`. Reach for this one when that irreducibility is unknown, or
-is itself what is being proved.
+The bound is unconditional: nothing is assumed about {lean}`cyclotomic n K`. That is what separates
+it from Mathlib's {name}`IsCyclotomicExtension.finrank`, which gives the sharper
+$`[L : K] = \varphi n` but only under {lean}`Irreducible (cyclotomic n K)`. Reach for this one when
+that irreducibility is unknown, or is itself what is being proved.
 
-Source: Milne, *Algebraic Number Theory*, proof of Prop. 6.2 ("we know `[ℚ[ζ] : ℚ] ≤ φ(p^r)`");
-Sharifi, *Algebraic Number Theory*, proof of Lemma 3.1.13 ("`[ℚ(µ_{p^r}) : ℚ] ≤ deg Φ_{p^r}`"). -/
+Source: Milne, _Algebraic Number Theory_, proof of Prop. 6.2 ("we know
+$`[\mathbb{Q}[\zeta] : \mathbb{Q}] \le \varphi(p^r)`"); Sharifi, _Algebraic Number Theory_, proof of
+Lemma 3.1.13 ("$`[\mathbb{Q}(\mu_{p^r}) : \mathbb{Q}] \le \deg \Phi_{p^r}`"). -/
 theorem finrank_le_totient : Module.finrank K L ≤ n.totient :=
   calc
     Module.finrank K L = (minpoly K (zeta n K L)).natDegree :=
@@ -125,13 +136,13 @@ theorem finrank_le_totient : Module.finrank K L ≤ n.totient :=
       natDegree_le_of_dvd (minpoly_zeta_dvd_cyclotomic K L) (cyclotomic_ne_zero n K)
     _ = n.totient := natDegree_cyclotomic n K
 
-/-- **A cyclotomic extension of full degree has irreducible cyclotomic polynomial.** This is the
-converse of Mathlib's `IsCyclotomicExtension.finrank`, and with it gives the equivalence
-`irreducible_cyclotomic_iff_finrank_eq_totient`.
+/-- *A cyclotomic extension of full degree has irreducible cyclotomic polynomial.* This is the
+converse of Mathlib's {name}`IsCyclotomicExtension.finrank`, and with it gives the equivalence
+{forward}`irreducible_cyclotomic_iff_finrank_eq_totient`.
 
-Source: Milne, *Algebraic Number Theory*, proof of Prop. 6.2 ("(3.34) implies
-`[ℚ[ζ] : ℚ] ≥ φ(p^r)`. This proves (a)"); Sharifi, proof of Lemma 3.1.13 ("which forces
-`[ℚ(µ_{p^r}) : ℚ] = p^{r−1}(p − 1)`"). -/
+Source: Milne, _Algebraic Number Theory_, proof of Prop. 6.2 ("(3.34) implies
+$`[\mathbb{Q}[\zeta] : \mathbb{Q}] \ge \varphi(p^r)`. This proves (a)"); Sharifi, proof of Lemma
+3.1.13 ("which forces $`[\mathbb{Q}(\mu_{p^r}) : \mathbb{Q}] = p^{r-1}(p - 1)`"). -/
 theorem irreducible_cyclotomic_of_totient_le_finrank (h : n.totient ≤ Module.finrank K L) :
     Irreducible (cyclotomic n K) := by
   have hint : IsIntegral K (zeta n K L) := (integral {n} K L).isIntegral _
@@ -141,9 +152,9 @@ theorem irreducible_cyclotomic_of_totient_le_finrank (h : n.totient ≤ Module.f
     (minpoly_zeta_dvd_cyclotomic K L) hdeg]
   exact minpoly.irreducible hint
 
-/-- **`Φ_n` is irreducible over `K` exactly when the cyclotomic extension has degree `φ n`.** The
-forward direction is Mathlib's `IsCyclotomicExtension.finrank`; the converse is
-`irreducible_cyclotomic_of_totient_le_finrank`.
+/-- *$`\Phi_n` is irreducible over {lean}`K` exactly when the cyclotomic extension has degree
+$`\varphi n`.* The forward direction is Mathlib's {name}`IsCyclotomicExtension.finrank`; the
+converse is {name}`irreducible_cyclotomic_of_totient_le_finrank`.
 
 Source: as for the two lemmas it combines. -/
 theorem irreducible_cyclotomic_iff_finrank_eq_totient :
@@ -152,14 +163,15 @@ theorem irreducible_cyclotomic_iff_finrank_eq_totient :
 
 end IsCyclotomicExtension
 
-/-- **Prime-power cyclotomic polynomials are irreducible over the fraction field of a ring in
-which `p` is prime.** Let `R` be an integrally closed domain with fraction field `K`, in which the
-rational prime `p` is a prime element (for instance `ℤ`, `ℤ_p`, or the integers of a finite
-unramified extension of `ℚ_p`). Then `Φ_{p ^ n}` is irreducible over `K`.
+/-- *Prime-power cyclotomic polynomials are irreducible over the fraction field of a ring in which
+{lean}`p` is prime.* Let {lean}`R` be an integrally closed domain with fraction field {lean}`K`, in
+which the rational prime {lean}`p` is a prime element (for instance $`\mathbb{Z}`, $`\mathbb{Z}_p`,
+or the integers of a finite unramified extension of $`\mathbb{Q}_p`). Then $`\Phi_{p^n}` is
+irreducible over {lean}`K`.
 
-Source: Serre, *Local Fields*, Chapter IV, §4; `Φ_{p ^ n}(X + 1)` is Eisenstein at `(p)` over `R`
-(`Polynomial.irreducible_cyclotomic_prime_pow_comp_X_add_one`), and Gauss's lemma
-(`Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`) passes to `K`. -/
+Source: Serre, _Local Fields_, Chapter IV, §4; $`\Phi_{p^n}(X + 1)` is Eisenstein at $`(p)` over
+{lean}`R` ({name}`Polynomial.irreducible_cyclotomic_prime_pow_comp_X_add_one`), and Gauss's lemma
+({name}`Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`) passes to {lean}`K`. -/
 theorem Polynomial.irreducible_cyclotomic_prime_pow_of_prime {p : ℕ} [Fact p.Prime] {R : Type*}
     (K : Type*) [CommRing R] [IsIntegrallyClosed R] [Field K] [Algebra R K] [IsFractionRing R K]
     (hpR : Prime (p : R)) (n : ℕ) : Irreducible (cyclotomic (p ^ n) K) := by
@@ -174,8 +186,8 @@ theorem Polynomial.irreducible_cyclotomic_prime_pow_of_prime {p : ℕ} [Fact p.P
 
 namespace TauCeti
 
-/-- The `p^n`-th cyclotomic polynomial is irreducible over `ℚ_p`. In particular, the local
-cyclotomic extension generated by a primitive `p^n`-th root has degree `φ(p^n)`. -/
+/-- The $`p^n`-th cyclotomic polynomial is irreducible over $`\mathbb{Q}_p`. In particular, the
+local cyclotomic extension generated by a primitive $`p^n`-th root has degree $`\varphi(p^n)`. -/
 theorem irreducible_cyclotomic_prime_pow_ratPadic (p : ℕ) [Fact p.Prime] (n : ℕ) :
     Irreducible (cyclotomic (p ^ n) ℚ_[p]) :=
   irreducible_cyclotomic_prime_pow_of_prime ℚ_[p] PadicInt.prime_p n
@@ -185,14 +197,14 @@ section BaseChange
 variable {n : ℕ} {F : Type*} [Field F]
   {K : Type*} [Field K] [Algebra F K]
 
-/-- Irreducibility of `Φ_n` is preserved by a base change whose `finrank` is coprime to `φ(n)`.
-This is useful for transporting cyclotomic irreducibility through extensions whose degrees have no
-common factor with the cyclotomic degree. No assumption on the characteristic is needed: the proof
-only uses that `Φ_n` is monic of degree `φ(n)`. No finite-dimensionality assumption on
-`K / F` is needed. If the extension is infinite-dimensional, its `finrank` is zero, so the
-coprimality assumption forces `φ(n) = 1`.
+/-- Irreducibility of $`\Phi_n` is preserved by a base change whose {name}`Module.finrank` is
+coprime to $`\varphi(n)`. This is useful for transporting cyclotomic irreducibility through
+extensions whose degrees have no common factor with the cyclotomic degree. No assumption on the
+characteristic is needed: the proof only uses that $`\Phi_n` is monic of degree $`\varphi(n)`. No
+finite-dimensionality assumption on $`K / F` is needed. If the extension is infinite-dimensional,
+its {name}`Module.finrank` is zero, so the coprimality assumption forces $`\varphi(n) = 1`.
 
-Source: the linear-disjointness theory in Lang, *Algebra*, revised third edition, Chapter VIII,
+Source: the linear-disjointness theory in Lang, _Algebra_, revised third edition, Chapter VIII,
 §3. -/
 theorem irreducible_cyclotomic_of_coprime_finrank
     (hirr : Irreducible (cyclotomic n F))

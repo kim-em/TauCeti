@@ -14,46 +14,53 @@ import TauCeti.NumberTheory.NumberField.Discriminant.OfIntegralBasis
 import TauCeti.FieldTheory.Trace
 import TauCeti.NumberTheory.NumberField.Internal.QuadraticIntegralBasis
 import Mathlib.FieldTheory.KummerPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples: the effective bounds on the named quadratic fields
 
-This file exercises two of the general effective bounds on *named* number fields rather than
+This file exercises two of the general effective bounds on _named_ number fields rather than
 same-shape analogues:
 
-* the discriminant bound recovers `|d_{ℚ(i)}| = 4` from the integral basis `{1, i}`;
-* the class-number bound is non-vacuous on `ℚ(√-5)`, giving `h ≤ 64·5`.
+* the discriminant bound recovers $`|d_{\mathbb{Q}(i)}| = 4` from the integral basis $`\{1, i\}`;
+* the class-number bound is non-vacuous on $`\mathbb{Q}(\sqrt{-}5)`, giving $`h \le 64\cdot5`.
 
-Both examples are realised on concrete `NumberField` instances, each exercising the repo's own
+Both examples are realised on concrete {name}`NumberField` instances, each exercising the repo's own
 effective-bound machinery rather than citing a closed formula from Mathlib.
 
-For `ℚ(√-5)` we take `AdjoinRoot (X² + 5)` over `ℚ` (a field because `X² + 5` is irreducible,
-having no rational root), a degree-two number field with a square root of `-5`, and feed it to
-`NumberField.classNumber_le_natAbs_of_sq_intCast`.
+For $`\mathbb{Q}(\sqrt{-}5)` we take $`\operatorname{AdjoinRoot}(X^2 + 5)` over $`\mathbb{Q}` (a
+field because $`X^2 + 5` is irreducible, having no rational root), a degree-two number field with a
+square root of $`-5`, and feed it to {name}`NumberField.classNumber_le_natAbs_of_sq_intCast`.
 
-For `ℚ(i)` we take the fourth cyclotomic field `CyclotomicField 4 ℚ`, whose primitive fourth
-root of unity `ζ` satisfies `ζ² = -1` and generates `ℚ(i)`. The pair `{1, ζ}` is a `ℤ`-basis
-of the ring of integers (Mathlib's integral power basis of a cyclotomic `𝒪_K`), so the repo's
-equality companion of the discriminant bound
-(`NumberField.discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int`) turns the
-trace-form evaluation `disc ℚ {1, ζ} = 4·(-1) = -4`
-(`TauCeti.Algebra.discr_one_elem_eq_of_sq_algebraMap`) into `d_{ℚ(i)} = -4` exactly, whence
-`|d_{ℚ(i)}| = 4`.
+For $`\mathbb{Q}(i)` we take the fourth cyclotomic field {lean}`CyclotomicField 4 ℚ`, whose
+primitive fourth root of unity $`\zeta` satisfies $`\zeta^2 = -1` and generates $`\mathbb{Q}(i)`.
+The pair $`\{1, \zeta\}` is a $`\mathbb{Z}`-basis of the ring of integers (Mathlib's integral power
+basis of a cyclotomic $`\mathcal{O}_K`), so the repo's equality companion of the discriminant bound
+({name}`NumberField.discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int`) turns the
+trace-form evaluation $`\operatorname{disc}_{\mathbb{Q}}\{1, \zeta\} = 4\cdot(-1) = -4`
+({name}`TauCeti.Algebra.discr_one_elem_eq_of_sq_algebraMap`) into $`d_{\mathbb{Q}(i)} = -4` exactly,
+whence $`|d_{\mathbb{Q}(i)}| = 4`.
 
 ## Main results
 
-* `NumberField.WorkedExamples.classNumber_adjoinRoot_sqrt_neg_five_le`: `h ≤ 320` for
-  `ℚ(√-5)`.
-* `NumberField.WorkedExamples.discr_cyclotomicField_four`: `d_{ℚ(i)} = -4`.
-* `NumberField.WorkedExamples.abs_discr_cyclotomicField_four`: `|d_{ℚ(i)}| = 4`.
-* `NumberField.WorkedExamples.natAbs_discr_cyclotomicField_four`: `|d_{ℚ(i)}| = 4`.
+* {forward}`NumberField.WorkedExamples.classNumber_adjoinRoot_sqrt_neg_five_le`: $`h \le 320` for
+  $`\mathbb{Q}(\sqrt{-}5)`.
+* {forward}`NumberField.WorkedExamples.discr_cyclotomicField_four`: $`d_{\mathbb{Q}(i)} = -4`.
+* {forward}`NumberField.WorkedExamples.abs_discr_cyclotomicField_four`: $`|d_{\mathbb{Q}(i)}| = 4`.
+* {forward}`NumberField.WorkedExamples.natAbs_discr_cyclotomicField_four`:
+  $`|d_{\mathbb{Q}(i)}| = 4`.
 
 ## Provenance
 
-No formal code is vendored. The effective bounds consumed here (`classNumber_le_bound`, the
-quadratic class-number corollary, the discriminant-equality companion, and the square-root
-trace-form diagonalisation) carry their own attribution to `kim-em/erdos-unit-distance`; the
-`NumberField` constructions for `ℚ(√-5)` and `ℚ(i)` and the arithmetic specialisations are new.
+No formal code is vendored. The effective bounds consumed here
+({name (full := NumberField.classNumber_le_bound)}`classNumber_le_bound`, the quadratic class-number
+corollary, the discriminant-equality companion, and the square-root trace-form diagonalisation)
+carry their own attribution to
+[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance); the {name}`NumberField`
+constructions for $`\mathbb{Q}(\sqrt{-}5)` and $`\mathbb{Q}(i)` and the arithmetic specialisations
+are new.
 -/
 
 public section
@@ -63,17 +70,17 @@ open scoped NumberField
 
 namespace NumberField.WorkedExamples
 
-/-! ### `ℚ(√-5)`: the class-number bound is non-vacuous -/
+/-! ### $`\mathbb{Q}(\sqrt{-}5)`: the class-number bound is non-vacuous -/
 
-/-- `X² + 5` is irreducible over `ℚ`: a monic quadratic with no rational root (a rational
-square is nonnegative, but `-5 < 0`). -/
+/-- $`X^2 + 5` is irreducible over $`\mathbb{Q}`: a monic quadratic with no rational root (a
+rational square is nonnegative, but $`-5 < 0`). -/
 instance : Fact (Irreducible (X ^ 2 - C (-5 : ℚ))) := ⟨by
   exact (irreducible_X_pow_sub_C_iff_of_prime Nat.prime_two).mpr
     (fun q hq => by nlinarith [sq_nonneg q])⟩
 
-/-- **The class-number bound on `ℚ(√-5)`.** The class number of `ℚ(√-5)`, modelled as
-`AdjoinRoot (X² + 5)`, is at most `64·5 = 320`, so the effective class-number bound is
-non-vacuous on a named field. -/
+/-- *The class-number bound on $`\mathbb{Q}(\sqrt{-}5)`.* The class number of
+$`\mathbb{Q}(\sqrt{-}5)`, modelled as $`\operatorname{AdjoinRoot}(X^2 + 5)`, is at most
+$`64\cdot5 = 320`, so the effective class-number bound is non-vacuous on a named field. -/
 theorem classNumber_adjoinRoot_sqrt_neg_five_le :
     NumberField.classNumber (AdjoinRoot (X ^ 2 - C (-5 : ℚ))) ≤ 320 := by
   set f : ℚ[X] := X ^ 2 - C (-5 : ℚ) with hf
@@ -98,10 +105,10 @@ theorem classNumber_adjoinRoot_sqrt_neg_five_le :
   have := classNumber_le_natAbs_of_sq_intCast hfin hx2 hx
   simpa using this
 
-/-! ### `ℚ(i)`: the discriminant bound recovers `|d| = 4` from the basis `{1, i}` -/
+/-! ### $`\mathbb{Q}(i)`: the discriminant bound recovers $`|d| = 4` from the basis $`\{1, i\}` -/
 
-/-- The `ℤ`-span of any set containing `1` and a primitive fourth root of unity is all of `𝓞 K`:
-those two elements are the vectors of the integral power basis. -/
+/-- The $`\mathbb{Z}`-span of any set containing $`1` and a primitive fourth root of unity is all of
+{lean}`𝓞 K`: those two elements are the vectors of the integral power basis. -/
 private theorem span_eq_top_of_one_mem_of_toInteger_mem {K : Type*} [Field K] [NumberField K]
     [IsCyclotomicExtension {4} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ 4) {s : Set (𝓞 K)}
     (h1 : (1 : 𝓞 K) ∈ s) (hi : hζ.toInteger ∈ s) : Submodule.span ℤ s = ⊤ := by
@@ -118,9 +125,9 @@ private theorem span_eq_top_of_one_mem_of_toInteger_mem {K : Type*} [Field K] [N
   exact le_antisymm le_top (le_trans (le_of_eq pb.basis.span_eq.symm)
     (Submodule.span_le.mpr (Set.range_subset_iff.mpr hpow)))
 
-/-- The discriminant of a fourth cyclotomic field is `-4`, recovered from the integral basis
-`{1, i}`: the equality companion of the effective discriminant bound turns the trace-form value
-`disc ℚ {1, i} = 4·(-1) = -4` into the field discriminant. -/
+/-- The discriminant of a fourth cyclotomic field is $`-4`, recovered from the integral basis
+$`\{1, i\}`: the equality companion of the effective discriminant bound turns the trace-form value
+$`\operatorname{disc}_{\mathbb{Q}}\{1, i\} = 4\cdot(-1) = -4` into the field discriminant. -/
 private theorem discr_eq_neg_four_of_isCyclotomicExtension {K : Type*} [Field K]
     [NumberField K] [IsCyclotomicExtension {4} ℚ K] :
     NumberField.discr K = -4 := by
@@ -158,24 +165,25 @@ private theorem discr_eq_neg_four_of_isCyclotomicExtension {K : Type*} [Field K]
     norm_num
   exact discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int b hb_int hspan hdiscr
 
-/-- **The discriminant of `ℚ(i)`.** Recovering `d_{ℚ(i)} = -4` from the integral basis
-`{1, i}` of the fourth cyclotomic field: the equality companion of the effective discriminant
-bound turns the trace-form value `disc ℚ {1, i} = 4·(-1) = -4` into the field discriminant. -/
+/-- *The discriminant of $`\mathbb{Q}(i)`.* Recovering $`d_{\mathbb{Q}(i)} = -4` from the integral
+basis $`\{1, i\}` of the fourth cyclotomic field: the equality companion of the effective
+discriminant bound turns the trace-form value
+$`\operatorname{disc}_{\mathbb{Q}}\{1, i\} = 4\cdot(-1) = -4` into the field discriminant. -/
 @[simp]
 theorem discr_cyclotomicField_four : NumberField.discr (CyclotomicField 4 ℚ) = -4 := by
   have : IsCyclotomicExtension {4} ℚ (CyclotomicField 4 ℚ) :=
     CyclotomicField.isCyclotomicExtension 4 ℚ
   exact discr_eq_neg_four_of_isCyclotomicExtension
 
-/-- **The integer absolute discriminant of `ℚ(i)`.** The fourth cyclotomic field has
-`|d_{ℚ(i)}| = 4`, obtained from the signed discriminant worked example. -/
+/-- *The integer absolute discriminant of $`\mathbb{Q}(i)`.* The fourth cyclotomic field has
+$`|d_{\mathbb{Q}(i)}| = 4`, obtained from the signed discriminant worked example. -/
 theorem abs_discr_cyclotomicField_four :
     |NumberField.discr (CyclotomicField 4 ℚ)| = (4 : ℤ) := by
   rw [discr_cyclotomicField_four]
   norm_num
 
-/-- **The absolute discriminant of `ℚ(i)`.** The fourth cyclotomic field has absolute
-discriminant `4`, obtained from the signed discriminant worked example. -/
+/-- *The absolute discriminant of $`\mathbb{Q}(i)`.* The fourth cyclotomic field has absolute
+discriminant $`4`, obtained from the signed discriminant worked example. -/
 theorem natAbs_discr_cyclotomicField_four :
     (NumberField.discr (CyclotomicField 4 ℚ)).natAbs = 4 := by
   rw [discr_cyclotomicField_four]

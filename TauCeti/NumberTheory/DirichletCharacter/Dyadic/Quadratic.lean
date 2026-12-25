@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.Data.ZMod.UnitSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic part of a quadratic conductor
@@ -18,9 +21,9 @@ that level: every unit in the reduction kernel is a square. Thus a primitive qua
 character has dyadic conductor exponent at most three. Together with the exclusion of
 exponent one, its dyadic exponent is zero, two or three.
 
-Likewise such a character at level `2 ^ k` with `k ≥ 3` factors through `8`
-(`DirichletCharacter.factorsThrough_eight_of_sq_eq_one`), since every unit congruent to `1`
-modulo `8` is a square.
+Likewise such a character at level $`2^k` with $`k \ge 3` factors through $`8`
+({forward}`DirichletCharacter.factorsThrough_eight_of_sq_eq_one`), since every unit congruent to
+$`1` modulo $`8` is a square.
 
 The descent and upper bound are proved for characters of order dividing two with values
 in any commutative monoid with zero. In particular they apply to quadratic characters
@@ -53,8 +56,8 @@ theorem factorsThrough_half_of_sq_eq_one [NeZero N] (χ : DirichletCharacter R N
   rw [MulChar.coe_toUnitHom, Units.val_one, hy]
   exact MulChar.apply_sq_eq_one_of_sq_eq_one hχ hyunit
 
-/-- A character of order dividing two at level `2 ^ k`, `k ≥ 3`, factors through `8`: every
-unit congruent to `1` modulo `8` is a square. -/
+/-- A character of order dividing two at level $`2^k`, $`k \ge 3`, factors through $`8`: every
+unit congruent to $`1` modulo $`8` is a square. -/
 theorem factorsThrough_eight_of_sq_eq_one {k : ℕ} (hk : 3 ≤ k) (χ : DirichletCharacter R (2 ^ k))
     (hχ : χ ^ 2 = 1) : χ.FactorsThrough 8 := by
   obtain ⟨k, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
@@ -79,7 +82,7 @@ theorem factorsThrough_eight_of_sq_eq_one {k : ℕ} (hk : 3 ≤ k) (χ : Dirichl
   exact MulChar.apply_sq_eq_one_of_sq_eq_one hχ y.isUnit
 
 /-- The dyadic exponent of a primitive character of order dividing two is at most three.
-At level zero this uses the zero convention for `Nat.factorization`. -/
+At level zero this uses the zero convention for {name}`Nat.factorization`. -/
 theorem IsPrimitive.factorization_two_le_three_of_sq_eq_one {χ : DirichletCharacter R N}
     (hχ : χ.IsPrimitive) (hsq : χ ^ 2 = 1) : N.factorization 2 ≤ 3 := by
   by_cases hN : N = 0
@@ -94,7 +97,7 @@ theorem IsPrimitive.factorization_two_le_three_of_sq_eq_one {χ : DirichletChara
   exact (lt_irrefl _ hlt)
 
 /-- The only dyadic exponents of a primitive character of order dividing two are zero,
-two and three. At level zero this uses the zero convention for `Nat.factorization`. -/
+two and three. At level zero this uses the zero convention for {name}`Nat.factorization`. -/
 theorem IsPrimitive.factorization_two_eq_zero_or_two_or_three_of_sq_eq_one
     {χ : DirichletCharacter R N} (hχ : χ.IsPrimitive) (hsq : χ ^ 2 = 1) :
     N.factorization 2 = 0 ∨ N.factorization 2 = 2 ∨ N.factorization 2 = 3 := by

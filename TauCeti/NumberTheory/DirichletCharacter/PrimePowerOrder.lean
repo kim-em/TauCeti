@@ -9,20 +9,25 @@ public import Mathlib.Algebra.CharP.Reduced
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction of values of Dirichlet characters of `ℓ`-power order
+# Reduction of values of Dirichlet characters of $`\mathcal{l}`-power order
 
-Let `ψ` be a complex Dirichlet character modulo `M` with `ψ^(ℓ^a) = 1`. Its value at an integer
-`n` coprime to `M` is an `ℓ^a`-th root of unity, hence an algebraic integer. Since the
-`ℓ^a`-th power map is injective on a reduced ring of exponential characteristic `ℓ`, this value
-reduces to `1` under every ring homomorphism from the algebraic integers `integralClosure ℤ ℂ`
-to such a ring. Twisting by such a character therefore does not change residual eigenvalues.
+Let $`\psi` be a complex Dirichlet character modulo $`M` with $`\psi^{\mathcal{l}^a} = 1`. Its value
+at an integer $`n` coprime to $`M` is an $`\mathcal{l}^a`-th root of unity, hence an algebraic
+integer. Since the $`\mathcal{l}^a`-th power map is injective on a reduced ring of exponential
+characteristic $`\mathcal{l}`, this value reduces to $`1` under every ring homomorphism from the
+algebraic integers {lean}`integralClosure ℤ ℂ` to such a ring. Twisting by such a character
+therefore does not change residual eigenvalues.
 
 ## Main results
 
-* `DirichletCharacter.exists_coe_eq_apply_and_map_eq_one`: the value of a character of
-  `ℓ`-power order at an integer coprime to the modulus is an algebraic integer reducing to `1`.
+* {forward}`DirichletCharacter.exists_coe_eq_apply_and_map_eq_one`: the value of a character of
+  $`\mathcal{l}`-power order at an integer coprime to the modulus is an algebraic integer reducing
+  to $`1`.
 -/
 
 public section
@@ -31,9 +36,10 @@ namespace DirichletCharacter
 
 variable {F : Type*} [CommRing F] [IsReduced F] {ℓ : ℕ} [ExpChar F ℓ] {M : ℕ}
 
-/-- **The values of a character of `ℓ`-power order reduce to `1` modulo `ℓ`.** If
-`ψ^(ℓ^a) = 1` and `n` is coprime to the modulus, then `ψ(n)` is an algebraic integer whose image
-under any ring homomorphism to a reduced ring of exponential characteristic `ℓ` is `1`. -/
+/-- *The values of a character of {lean}`ℓ`-power order reduce to $`1` modulo {lean}`ℓ`.* If
+$`\psi^{\mathcal{l}^a} = 1` and {lean}`n` is coprime to the modulus, then $`\psi(n)` is an algebraic
+integer whose image under any ring homomorphism to a reduced ring of exponential characteristic
+{lean}`ℓ` is $`1`. -/
 theorem exists_coe_eq_apply_and_map_eq_one {ψ : DirichletCharacter ℂ M} {a : ℕ}
     (hψ : ψ ^ ℓ ^ a = 1) (red : integralClosure ℤ ℂ →+* F) {n : ℕ} (hnM : n.Coprime M) :
     ∃ z : integralClosure ℤ ℂ, (z : ℂ) = ψ n ∧ red z = 1 := by

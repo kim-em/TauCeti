@@ -269,8 +269,8 @@ theorem gammaFactor_add_of_mem_effectiveCone {x y : RealWeilRepRing} (hx : x ∈
   gammaFactor_add_of_forall fun i ↦
     .inr ⟨mem_effectiveCone_iff.1 hx i, mem_effectiveCone_iff.1 hy i⟩
 
-/-- $`\Gamma(s, 1 + e) = \Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{R}}(s + 1) = \Gamma_{\mathbb{C}}(s)`,
-by the duplication formula. This is the Γ-factor of $`I_0 = 1 + e`. -/
+/-- $`\Gamma(s, 1 + e) = \Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{R}}(s + 1) =
+\Gamma_{\mathbb{C}}(s)`, by the duplication formula. This is the Γ-factor of $`I_0 = 1 + e`. -/
 @[simp]
 theorem gammaFactor_one_add_sign (s : ℂ) : gammaFactor (1 + sign) s = Gammaℂ s := by
   rw [gammaFactor_add_of_mem_effectiveCone one_mem_effectiveCone sign_mem_effectiveCone,

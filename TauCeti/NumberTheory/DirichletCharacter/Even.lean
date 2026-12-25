@@ -9,50 +9,58 @@ public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even and odd Dirichlet characters
 
-A Dirichlet character `χ` of level `n` is even when `χ (-1) = 1` (`DirichletCharacter.Even`).
-The even characters form a subgroup of the group of Dirichlet characters of level `n`: the
-characters trivial on the subgroup `{±1}` of `(ℤ/nℤ)ˣ`. Under the character correspondence for
-the `n`-th cyclotomic field it is the subgroup attached to the maximal real subfield.
+A Dirichlet character $`\chi` of level $`n` is even when $`\chi (-1) = 1`
+({name}`DirichletCharacter.Even`). The even characters form a subgroup of the group of Dirichlet
+characters of level $`n`: the characters trivial on the subgroup $`\{\pm 1\}` of
+$`(\mathbb{Z}/n\mathbb{Z})^\times`. Under the character correspondence for the $`n`-th cyclotomic
+field it is the subgroup attached to the maximal real subfield.
 
 ## Main definitions
 
-* `TauCeti.DirichletCharacter.evenSubgroup`: the subgroup of even Dirichlet characters of level `n`.
+* {forward}`TauCeti.DirichletCharacter.evenSubgroup`: the subgroup of even Dirichlet characters of
+  level $`n`.
 
 ## Main statements
 
-* `DirichletCharacter.mem_evenSubgroup_iff`: membership in `evenSubgroup` is evenness.
-* `DirichletCharacter.even_inv_iff`, `DirichletCharacter.odd_inv_iff`: inverting a character
-  preserves its parity.
-* `DirichletCharacter.exists_odd`: above level two there is an odd character, when the values
-  have enough roots of unity.
-* `DirichletCharacter.even_of_le_two`: at the levels `1` and `2` every character is even.
-* `DirichletCharacter.val_eq_zero_and_even_or_val_eq_one_and_odd`: a character with
-  `χ (-1) = (-1) ^ j` for `j : Fin 2` is even when `j = 0` and odd when `j = 1`.
-* `DirichletCharacter.two_mul_card_apply_neg_one_mul_apply_neg_one_eq`: if one of two levels
-  exceeds two, exactly half of the pairs of characters at these levels have a given product
+* {forward}`DirichletCharacter.mem_evenSubgroup_iff`: membership in
+  {forward (full := TauCeti.DirichletCharacter.evenSubgroup)}`evenSubgroup` is evenness.
+* {forward}`DirichletCharacter.even_inv_iff`, {forward}`DirichletCharacter.odd_inv_iff`: inverting a
+  character preserves its parity.
+* {forward}`DirichletCharacter.exists_odd`: above level two there is an odd character, when the
+  values have enough roots of unity.
+* {forward}`DirichletCharacter.even_of_le_two`: at the levels $`1` and $`2` every character is even.
+* {forward}`DirichletCharacter.val_eq_zero_and_even_or_val_eq_one_and_odd`: a character with
+  $`\chi (-1) = (-1)^j` for $`j \in \operatorname{Fin}(2)` is even when $`j = 0` and odd when
+  $`j = 1`.
+* {forward}`DirichletCharacter.two_mul_card_apply_neg_one_mul_apply_neg_one_eq`: if one of two
+  levels exceeds two, exactly half of the pairs of characters at these levels have a given product
   parity.
-* `DirichletCharacter.two_mul_card_apply_neg_one_eq`: above level two, exactly half of the
+* {forward}`DirichletCharacter.two_mul_card_apply_neg_one_eq`: above level two, exactly half of the
   characters have a given parity.
-* `DirichletCharacter.card_apply_neg_one_mul_apply_neg_one_eq_of_le_two`: if neither level
-  exceeds two, the only pair of characters has product parity `1`.
-* `DirichletCharacter.two_mul_sum_even`: twice a sum over the even characters is the sum of
-  `(1 + χ (-1)) f χ` over all characters.
-* `DirichletCharacter.sum_even_ne_one`: removing the trivial character from a sum over the even
-  characters.
-* `DirichletCharacter.sum_even_eq_totient_div_two_mul`: above level two, halving an identity for
-  twice a sum over the even characters.
-* `DirichletCharacter.two_mul_sum_even_apply`, `DirichletCharacter.sum_even_apply`: orthogonality
-  for the even characters, which detect `a = ±1` rather than `a = 1`.
-* `DirichletCharacter.two_mul_card_even`, `DirichletCharacter.card_even_ne_one`: above level
-  two half of the `φ(n)` characters are even, and `φ(n) / 2 - 1` are even and nontrivial, when
-  the values have enough roots of unity.
-* `DirichletCharacter.sum_even_ne_one_apply`: at an odd prime level `q`, the sum of `χ a` over
-  the even nontrivial characters is `0` at `a = 0`, `(q - 1) / 2 - 1` at `a = ±1` and `-1`
-  otherwise.
+* {forward}`DirichletCharacter.card_apply_neg_one_mul_apply_neg_one_eq_of_le_two`: if neither level
+  exceeds two, the only pair of characters has product parity $`1`.
+* {forward}`DirichletCharacter.two_mul_sum_even`: twice a sum over the even characters is the sum of
+  $`(1 + \chi (-1)) f \chi` over all characters.
+* {forward}`DirichletCharacter.sum_even_ne_one`: removing the trivial character from a sum over the
+  even characters.
+* {forward}`DirichletCharacter.sum_even_eq_totient_div_two_mul`: above level two, halving an
+  identity for twice a sum over the even characters.
+* {forward}`DirichletCharacter.two_mul_sum_even_apply`,
+  {forward}`DirichletCharacter.sum_even_apply`: orthogonality for the even characters, which detect
+  $`a = \pm1` rather than $`a = 1`.
+* {forward}`DirichletCharacter.two_mul_card_even`, {forward}`DirichletCharacter.card_even_ne_one`:
+  above level two half of the $`\varphi(n)` characters are even, and $`\varphi(n) / 2 - 1` are even
+  and nontrivial, when the values have enough roots of unity.
+* {forward}`DirichletCharacter.sum_even_ne_one_apply`: at an odd prime level $`q`, the sum of
+  $`\chi a` over the even nontrivial characters is $`0` at $`a = 0`, $`(q - 1) / 2 - 1` at
+  $`a = \pm1` and $`-1` otherwise.
 -/
 
 public section
@@ -61,7 +69,7 @@ namespace TauCeti.DirichletCharacter
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- The subgroup of even Dirichlet characters of level `n`, those with `χ (-1) = 1`. -/
+/-- The subgroup of even Dirichlet characters of level {lean}`n`, those with $`\chi (-1) = 1`. -/
 def evenSubgroup : Subgroup (DirichletCharacter R n) where
   carrier := {χ | χ.Even}
   mul_mem' {χ ψ} (hχ : χ.Even) (hψ : ψ.Even) := by
@@ -87,7 +95,7 @@ theorem mem_evenSubgroup_iff (χ : DirichletCharacter R n) :
 theorem even_inv_iff (χ : DirichletCharacter R n) : χ⁻¹.Even ↔ χ.Even :=
   (TauCeti.DirichletCharacter.evenSubgroup R n).inv_mem_iff
 
-/-- An inverse character is odd exactly when the character is: the inverse of `-1` is `-1`. -/
+/-- An inverse character is odd exactly when the character is: the inverse of $`-1` is $`-1`. -/
 @[simp]
 theorem odd_inv_iff (χ : DirichletCharacter R n) : χ⁻¹.Odd ↔ χ.Odd := by
   suffices h : ∀ ψ : DirichletCharacter R n, ψ.Odd → ψ⁻¹.Odd from
@@ -96,8 +104,8 @@ theorem odd_inv_iff (χ : DirichletCharacter R n) : χ⁻¹.Odd ↔ χ.Odd := by
   rw [DirichletCharacter.Odd, MulChar.inv_apply_eq_inv, hψ, ← Units.val_one, ← Units.val_neg,
     Ring.inverse_unit, inv_neg, inv_one]
 
-/-- Above level two there is an odd Dirichlet character: since `-1 ≠ 1` modulo `n`, some
-character separates them, and its value at `-1` is then `-1`. -/
+/-- Above level two there is an odd Dirichlet character: since $`-1 \ne 1` modulo {lean}`n`, some
+character separates them, and its value at $`-1` is then $`-1`. -/
 theorem exists_odd [IsDomain R] [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod n)ˣ)]
     (hn : 2 < n) : ∃ χ : DirichletCharacter R n, χ.Odd := by
   have : NeZero n := ⟨by omega⟩
@@ -105,21 +113,21 @@ theorem exists_odd [IsDomain R] [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod 
   obtain ⟨χ, hχ⟩ := exists_apply_ne_one_of_hasEnoughRootsOfUnity R (ZMod.neg_one_ne_one (n := n))
   exact ⟨χ, χ.even_or_odd.resolve_left hχ⟩
 
-/-- At the levels `1` and `2` every Dirichlet character is even, since `-1 = 1` there. -/
+/-- At the levels $`1` and $`2` every Dirichlet character is even, since $`-1 = 1` there. -/
 theorem even_of_le_two [NeZero n] (hn : n ≤ 2) (χ : DirichletCharacter R n) : χ.Even := by
   have h : (-1 : ZMod n) = 1 := ZMod.neg_one_eq_one_iff.mpr (by have := NeZero.ne n; omega)
   rw [DirichletCharacter.Even, h, map_one]
 
-/-- A character whose value at `-1` is `(-1) ^ j` for `j : Fin 2` is even when `j = 0` and odd
-when `j = 1`. -/
+/-- A character whose value at $`-1` is $`(-1)^j` for {lean}`j : Fin 2` is even when $`j = 0` and
+odd when $`j = 1`. -/
 theorem val_eq_zero_and_even_or_val_eq_one_and_odd {χ : DirichletCharacter R n} {j : Fin 2}
     (h : χ (-1) = (-1) ^ j.val) : (j.val = 0 ∧ χ.Even) ∨ (j.val = 1 ∧ χ.Odd) := by
   fin_cases j
   · exact Or.inl ⟨rfl, by simpa [Even] using h⟩
   · exact Or.inr ⟨rfl, by simpa [Odd] using h⟩
 
-/-- If one of two levels exceeds `2`, exactly half of the pairs of Dirichlet characters at these
-levels have a prescribed product parity `ε = ±1`. -/
+/-- If one of two levels exceeds $`2`, exactly half of the pairs of Dirichlet characters at these
+levels have a prescribed product parity $`\varepsilon = \pm1`. -/
 theorem two_mul_card_apply_neg_one_mul_apply_neg_one_eq {a b : ℕ} [NeZero a] [NeZero b]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod a)ˣ)]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod b)ˣ)] (hab : 2 < a ∨ 2 < b) {ε : R}
@@ -172,7 +180,7 @@ theorem two_mul_card_apply_neg_one_mul_apply_neg_one_eq {a b : ℕ} [NeZero a] [
     ← Nat.card_prod, ← Subgroup.card_ker_mul_card_of_surjective hsurj, hcard, mul_comm]
 
 /-- Above level two, exactly half of the Dirichlet characters have a prescribed parity
-`ε = ±1`. -/
+$`\varepsilon = \pm1`. -/
 theorem two_mul_card_apply_neg_one_eq [NeZero n]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod n)ˣ)] (hn : 2 < n) {ε : R}
     (hε : ε = 1 ∨ ε = -1) :
@@ -186,9 +194,9 @@ theorem two_mul_card_apply_neg_one_eq [NeZero n]
     fun χ ↦ ?_)]
   simp [Subsingleton.elim (-1 : ZMod 1) 1]
 
-/-- If neither of two levels exceeds `2`, there is a single pair of Dirichlet characters at these
-levels, and it is even: the pairs of product parity `ε` number one when `ε = 1` and none
-otherwise. -/
+/-- If neither of two levels exceeds $`2`, there is a single pair of Dirichlet characters at these
+levels, and it is even: the pairs of product parity {lean}`ε` number one when $`\varepsilon = 1` and
+none otherwise. -/
 theorem card_apply_neg_one_mul_apply_neg_one_eq_of_le_two {R : Type*} [CommMonoidWithZero R]
     {a b : ℕ} [NeZero a] [NeZero b] [DecidableEq R] (ha : a ≤ 2) (hb : b ≤ 2) (ε : R) :
     Nat.card {q : DirichletCharacter R a × DirichletCharacter R b //
@@ -212,9 +220,9 @@ theorem card_apply_neg_one_mul_apply_neg_one_eq_of_le_two {R : Type*} [CommMonoi
 open Finset
 
 open scoped Classical in
-/-- **Projection onto the even characters.** Twice the sum of `f χ` over the even characters
-is the sum of `(1 + χ (-1)) f χ` over all characters, since `χ (-1)` is `1` for an even and
-`-1` for an odd character. -/
+/-- *Projection onto the even characters.* Twice the sum of $`f \chi` over the even characters is
+the sum of $`(1 + \chi (-1)) f \chi` over all characters, since $`\chi (-1)` is $`1` for an even and
+$`-1` for an odd character. -/
 theorem two_mul_sum_even [IsDomain R] (f : DirichletCharacter R n → R) :
     2 * ∑ χ : DirichletCharacter R n with χ.Even, f χ = ∑ χ, f χ + ∑ χ, χ (-1) * f χ := by
   rw [mul_sum, sum_filter, ← sum_add_distrib]
@@ -236,8 +244,9 @@ theorem sum_even_ne_one [IsDomain R] {M : Type*} [AddCommGroup M]
 variable [IsDomain R] [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod n)ˣ)]
 
 open scoped Classical in
-/-- **Halving a sum over the even characters.** Above level two `φ(n)` is even, so an identity
-`2 * ∑_{χ even} f χ = φ(n) * c` gives `∑_{χ even} f χ = φ(n) / 2 * c`. -/
+/-- *Halving a sum over the even characters.* Above level two $`\varphi(n)` is even, so an identity
+$`2 \sum_{\chi \text{ even}} f(\chi) = \varphi(n) c` gives
+$`\sum_{\chi \text{ even}} f(\chi) = \varphi(n) / 2 \cdot c`. -/
 theorem sum_even_eq_totient_div_two_mul (hn : 2 < n) {f : DirichletCharacter R n → R} {c : R}
     (h : 2 * ∑ χ : DirichletCharacter R n with χ.Even, f χ = n.totient * c) :
     ∑ χ : DirichletCharacter R n with χ.Even, f χ = ((n.totient / 2 : ℕ) : R) * c := by
@@ -248,8 +257,8 @@ theorem sum_even_eq_totient_div_two_mul (hn : 2 < n) {f : DirichletCharacter R n
   rw [h, ← mul_assoc, h2]
 
 open scoped Classical in
-/-- Above level two exactly half of the `φ(n)` Dirichlet characters of level `n` are even, when
-the values have enough roots of unity. -/
+/-- Above level two exactly half of the $`\varphi(n)` Dirichlet characters of level {lean}`n` are
+even, when the values have enough roots of unity. -/
 theorem two_mul_card_even (hn : 2 < n) :
     2 * #{χ : DirichletCharacter R n | χ.Even} = n.totient := by
   -- Count the pairs of even product parity at the levels `n` and `1`, whose only character is
@@ -270,9 +279,9 @@ theorem two_mul_card_even (hn : 2 < n) :
   exact Iff.rfl
 
 open scoped Classical in
-/-- There are `φ(n) / 2 - 1` even nontrivial Dirichlet characters of level `n`, when the values
-have enough roots of unity. At the levels `0`, `1` and `2` every unit is `±1`, so the trivial
-character is the only even one. -/
+/-- There are $`\varphi(n) / 2 - 1` even nontrivial Dirichlet characters of level {lean}`n`, when
+the values have enough roots of unity. At the levels $`0`, $`1` and $`2` every unit is $`\pm1`, so
+the trivial character is the only even one. -/
 theorem card_even_ne_one :
     #{χ : DirichletCharacter R n | χ.Even ∧ χ ≠ 1} = n.totient / 2 - 1 := by
   rcases le_or_gt n 2 with hn | hn
@@ -296,18 +305,19 @@ theorem card_even_ne_one :
 variable [NeZero n]
 
 open scoped Classical in
-/-- **Orthogonality for even characters.** Twice the sum of `χ a` over the even characters
-of level `n` is `φ(n) [a = 1] + φ(n) [a = -1]`: it is `φ(n)` at `a = ±1` when `1 ≠ -1`, it is
-`2 φ(n)` at `a = 1` when `1 = -1` (levels one and two), and it vanishes when `a ≠ ±1`. -/
+/-- *Orthogonality for even characters.* Twice the sum of $`\chi a` over the even characters of
+level {lean}`n` is $`\varphi(n) [a = 1] + \varphi(n) [a = -1]`: it is $`\varphi(n)` at $`a = \pm1`
+when $`1 \ne -1`, it is $`2 \varphi(n)` at $`a = 1` when $`1 = -1` (levels one and two), and it
+vanishes when $`a \ne \pm1`. -/
 theorem two_mul_sum_even_apply (a : ZMod n) :
     2 * ∑ χ : DirichletCharacter R n with χ.Even, χ a =
       (if a = 1 then (n.totient : R) else 0) + if a = -1 then (n.totient : R) else 0 := by
   simp_rw [two_mul_sum_even, ← map_mul, neg_one_mul, sum_characters_eq, neg_eq_iff_eq_neg]
 
 open scoped Classical in
-/-- **Orthogonality for even characters**, above level two: the sum of `χ a` over the even
-characters of level `n` is `φ(n) / 2` for each of `a = 1` and `a = -1`, and vanishes when
-`a ≠ ±1`. -/
+/-- *Orthogonality for even characters*, above level two: the sum of $`\chi a` over the even
+characters of level {lean}`n` is $`\varphi(n) / 2` for each of $`a = 1` and $`a = -1`, and vanishes
+when $`a \ne \pm1`. -/
 theorem sum_even_apply (hn : 2 < n) (a : ZMod n) :
     ∑ χ : DirichletCharacter R n with χ.Even, χ a =
       ((n.totient / 2 : ℕ) : R) * ((if a = 1 then 1 else 0) + if a = -1 then 1 else 0) := by
@@ -316,9 +326,9 @@ theorem sum_even_apply (hn : 2 < n) (a : ZMod n) :
   split_ifs <;> ring
 
 open scoped Classical in
-/-- **Orthogonality for even nontrivial characters** at an odd prime level `q`: the sum of
-`χ a` over the even characters other than the trivial one is `0` at `a = 0`,
-`(q - 1) / 2 - 1` at `a = ±1`, and `-1` at every other residue. -/
+/-- *Orthogonality for even nontrivial characters* at an odd prime level {lean}`q`: the sum of
+$`\chi a` over the even characters other than the trivial one is $`0` at $`a = 0`,
+$`(q - 1) / 2 - 1` at $`a = \pm1`, and $`-1` at every other residue. -/
 theorem sum_even_ne_one_apply {q : ℕ} [Fact q.Prime]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod q)ˣ)] (hq : 2 < q) (a : ZMod q) :
     ∑ χ : DirichletCharacter R q with χ.Even ∧ χ ≠ 1, χ a =

@@ -10,37 +10,47 @@ public import TauCeti.NumberTheory.Height.House
 import TauCeti.NumberTheory.DiophantineApproximation.Thue.AnalyticBound
 import TauCeti.NumberTheory.DiophantineApproximation.Thue.ArithmeticBound
 import TauCeti.NumberTheory.DiophantineApproximation.Thue.Auxiliary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thue's gap principle and Thue's approximation theorem
 
-Let `α` be an algebraic number of degree `d ≥ 2` and let `κ > d / 2 + 1`. Thue's gap principle
-says that a good rational approximation `ξ₁` of `α`, that is `|ξ₁ - α| ≤ H(ξ₁) ^ (-κ)`, of large
-height controls the heights of all other good approximations: there are constants `C` and `λ`,
-depending only on `α` and `κ`, such that `H(ξ₁) ≥ C` implies `H(ξ) ≤ H(ξ₁) ^ λ` for every `ξ ∈ ℚ`
-with `|ξ - α| ≤ H(ξ) ^ (-κ)`. Here `H` is the multiplicative height `Height.mulHeight₁` on `ℚ`.
-The constants are Evertse's explicit ones: for `ε = (κ - 1 - d / 2) / ((2 κ + 2) d)`, or any
-smaller positive `ε`, one may take `λ = 1 + 2 (1 + κ d) / (ε d)` and `C = (2 C₂) ^ (2 / (ε d))`,
-where `C₂` bounds the values of Thue's auxiliary polynomials near `α`.
+Let $`\alpha` be an algebraic number of degree $`d \ge 2` and let $`\kappa > d / 2 + 1`. Thue's gap
+principle says that a good rational approximation $`\xi_1` of $`\alpha`, that is
+$`|\xi_1 - \alpha| \le H(\xi_1)^{-\kappa}`, of large height controls the heights of all other good
+approximations: there are constants $`C` and $`\lambda`, depending only on $`\alpha` and $`\kappa`,
+such that $`H(\xi_1) \ge C` implies $`H(\xi) \le H(\xi_1)^{\lambda}` for every $`\xi \in \mathbb{Q}`
+with $`|\xi - \alpha| \le H(\xi)^{-\kappa}`. Here $`H` is the multiplicative height
+{name}`Height.mulHeight₁` on $`\mathbb{Q}`. The constants are Evertse's explicit ones: for
+$`\varepsilon = (\kappa - 1 - d / 2) / ((2 \kappa + 2) d)`, or any smaller positive $`\varepsilon`,
+one may take $`\lambda = 1 + 2 (1 + \kappa d) / (\varepsilon d)` and
+$`C = (2 C_2)^{2 / (\varepsilon d)}`, where $`C_2` bounds the values of Thue's auxiliary polynomials
+near $`\alpha`.
 
 By Northcott's theorem there are only finitely many rationals of bounded height, so the gap
-principle gives **Thue's approximation theorem**: `|ξ - α| ≤ H(ξ) ^ (-κ)` has only finitely many
-rational solutions `ξ`.
+principle gives *Thue's approximation theorem*: $`|\xi - \alpha| \le H(\xi)^{-\kappa}` has only
+finitely many rational solutions $`\xi`.
 
 ## Main results
 
-* `TauCeti.thueC₂`: Thue's constant `C₂`, bounding the auxiliary polynomials near `α`.
-* `TauCeti.thueC₂_def`: the explicit formula for `C₂`.
-* `TauCeti.thue_gap_principle`: Thue's gap principle with explicit constants, for complex
-  algebraic `α`.
-* `TauCeti.thue_gap_principle_evertse`: Evertse's choice of `ε`, height threshold
-  and gap exponent, using `Algebra.natDenominator` and `thue_gap_principle`.
-* `TauCeti.thue_approximation`: Thue's approximation theorem, for complex algebraic `α`.
-* `TauCeti.thue_approximation_real`: Thue's approximation theorem for real algebraic `α`.
+* {forward}`TauCeti.thueC₂`: Thue's constant $`C_2`, bounding the auxiliary polynomials near
+  $`\alpha`.
+* {forward}`TauCeti.thueC₂_def`: the explicit formula for $`C_2`.
+* {forward}`TauCeti.thue_gap_principle`: Thue's gap principle with explicit constants, for complex
+  algebraic $`\alpha`.
+* {forward}`TauCeti.thue_gap_principle_evertse`: Evertse's choice of $`\varepsilon`, height
+  threshold and gap exponent, using {name}`Algebra.natDenominator` and
+  {forward (full := TauCeti.thue_gap_principle)}`thue_gap_principle`.
+* {forward}`TauCeti.thue_approximation`: Thue's approximation theorem, for complex algebraic
+  $`\alpha`.
+* {forward}`TauCeti.thue_approximation_real`: Thue's approximation theorem for real algebraic
+  $`\alpha`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Theorems 6.9
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Theorems 6.9
   and 6.14.
 -/
 
@@ -50,22 +60,24 @@ open Polynomial Height Real
 
 namespace TauCeti
 
-/-- Thue's constant `C₂ = 2 ^ ((1 / 2 + ε) d) (1 + |α|) ^ (1 + (1 / 2 + ε) d) C₁`, where
-`C₁ = (48 b max(1, house α)) ^ (d (1 + 1 / ε))` and `d` is the degree of `α`. Its `r`-th power
-bounds the values near `α` of Thue's auxiliary polynomials of parameter `r` (Evertse, ch. 6). -/
+/-- Thue's constant
+$`C_2 = 2^{(1 / 2 + \varepsilon) d} (1 + |\alpha|)^{1 + (1 / 2 + \varepsilon) d} C_1`, where
+$`C_1 = (48 b \max(1, \operatorname{house}(\alpha)))^{d (1 + 1 / \varepsilon)}` and $`d` is the
+degree of {lean}`α`. Its $`r`-th power bounds the values near {lean}`α` of Thue's auxiliary
+polynomials of parameter $`r` (Evertse, ch. 6). -/
 noncomputable def thueC₂ (α : ℂ) (b : ℕ) (ε : ℝ) : ℝ :=
   2 ^ ((1 / 2 + ε) * (minpoly ℚ α).natDegree) *
     (1 + ‖α‖) ^ (1 + (1 / 2 + ε) * (minpoly ℚ α).natDegree) *
     (48 * b * max 1 (house α)) ^ ((minpoly ℚ α).natDegree * (1 + 1 / ε))
 
-/-- The defining formula of Thue's constant `C₂`. -/
+/-- The defining formula of Thue's constant $`C_2`. -/
 theorem thueC₂_def (α : ℂ) (b : ℕ) (ε : ℝ) :
     thueC₂ α b ε = 2 ^ ((1 / 2 + ε) * (minpoly ℚ α).natDegree) *
       (1 + ‖α‖) ^ (1 + (1 / 2 + ε) * (minpoly ℚ α).natDegree) *
       (48 * b * max 1 (house α)) ^ ((minpoly ℚ α).natDegree * (1 + 1 / ε)) :=
   (rfl)
 
-/-- Thue's constant `C₂` is at least `1`. -/
+/-- Thue's constant $`C_2` is at least $`1`. -/
 theorem one_le_thueC₂ (α : ℂ) {b : ℕ} (hb : 0 < b) {ε : ℝ} (hε : 0 < ε) :
     1 ≤ thueC₂ α b ε := by
   have hb1 : (1 : ℝ) ≤ 48 * b * max 1 (house α) := by
@@ -76,10 +88,11 @@ theorem one_le_thueC₂ (α : ℂ) {b : ℕ} (hb : 0 < b) {ε : ℝ} (hε : 0 < 
     (one_le_rpow (by linarith [norm_nonneg α]) (by positivity)))
     (one_le_rpow hb1 (by positivity))
 
-/-- **Thue's key inequality.** For Thue's auxiliary polynomials of parameter `r` and rational
-points `ξ₁, ξ₂` with `‖ξ₁ - α‖ ≤ 1`, some order `k ≤ d (2 ε r + 1)` satisfies
-`(H(ξ₁) ^ (N - k) H(ξ₂))⁻¹ ≤ C₂ ^ r (‖ξ₁ - α‖ ^ (r - k) + ‖ξ₂ - α‖)`, where
-`N = ⌊(1 / 2 + ε) d r⌋`. -/
+/-- *Thue's key inequality.* For Thue's auxiliary polynomials of parameter {lean}`r` and rational
+points $`\xi_1, \xi_2` with $`\|\xi_1 - \alpha\| \le 1`, some order $`k \le d(2 \varepsilon r + 1)`
+satisfies
+$`(H(\xi_1)^{N - k} H(\xi_2))^{-1} \le C_2^r (\|\xi_1 - \alpha\|^{r - k} + \|\xi_2 - \alpha\|)`,
+where $`N = \lfloor(1 / 2 + \varepsilon) d r\rfloor`. -/
 private theorem thue_key_inequality {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {b : ℕ}
     (hb : 0 < b) (hbα : IsIntegral ℤ ((b : ℂ) * α)) {ε : ℝ} (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     {r : ℕ} (hr : 0 < r) {ξ₁ : ℚ} (h₁ : ‖(ξ₁ : ℂ) - α‖ ≤ 1) (ξ₂ : ℚ) :
@@ -111,11 +124,12 @@ private theorem thue_key_inequality {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natD
   push_cast
   rw [hcast, hcast, hasseDeriv_map, hasseDeriv_map]
 
-/-- **Thue's key inequality in logarithmic form.** Let `κ ≥ 0` and let `ξ₁, ξ₂` be rationals
-with `|ξᵢ - α| ≤ H(ξᵢ) ^ (-κ)`. For Thue's auxiliary polynomials of parameter `r`, some order
-`k ≤ d (2 ε r + 1)` makes one of the two error terms dominate:
-`min (κ (r - k) log H(ξ₁)) (κ log H(ξ₂)) ≤ (N - k) log H(ξ₁) + log H(ξ₂) + r log (2 C₂)`, where
-`N = ⌊(1 / 2 + ε) d r⌋`. -/
+/-- *Thue's key inequality in logarithmic form.* Let $`\kappa \ge 0` and let $`\xi_1, \xi_2` be
+rationals with $`|\xi_i - \alpha| \le H(\xi_i)^{-\kappa}`. For Thue's auxiliary polynomials of
+parameter {lean}`r`, some order $`k \le d(2 \varepsilon r + 1)` makes one of the two error terms
+dominate:
+$`\min (\kappa (r - k) \log H(\xi_1)) (\kappa \log H(\xi_2)) \le (N - k) \log H(\xi_1) + \log H(\xi_2) + r \log (2 C_2)`,
+where $`N = \lfloor(1 / 2 + \varepsilon) d r\rfloor`. -/
 private theorem thue_key_log_inequality {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {b : ℕ}
     (hb : 0 < b) (hbα : IsIntegral ℤ ((b : ℂ) * α)) {ε : ℝ} (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     {r : ℕ} (hr : 0 < r) {κ : ℝ} (hκ : 0 ≤ κ) {ξ₁ ξ₂ : ℚ}
@@ -161,11 +175,12 @@ private theorem thue_key_log_inequality {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).
   · rw [max_eq_left hXY, log_pow, log_rpow hH₁] at hlog
     exact min_le_iff.2 (Or.inl (by linarith))
 
-/-- The two cases of the gap principle, for `t = log H(ξ₂) / log H(ξ₁)`. Let `ℓ₁ > 0`,
-`G ≤ ε d ℓ₁ / 2`, `N ≤ (1 / 2 + ε) d r` and `k ≤ d (2 ε r + 1)`, and suppose that
-`min (κ (r - k) ℓ₁) (κ t ℓ₁) ≤ (N - k) ℓ₁ + t ℓ₁ + r G`. Then, with
-`a = (1 / 2 + ε) d + ε d / 2`, either `(κ - 1) t ≤ a r` or
-`(κ - 2 ε d (κ - 1) - a) r - (κ - 1) d ≤ t`. -/
+/-- The two cases of the gap principle, for $`t = \log H(\xi_2) / \log H(\xi_1)`. Let
+$`\mathcal{l}_1 > 0`, $`G \le \varepsilon d \mathcal{l}_1 / 2`, $`N \le (1 / 2 + \varepsilon) d r`
+and $`k \le d(2 \varepsilon r + 1)`, and suppose that
+$`\min (\kappa (r - k) \mathcal{l}_1) (\kappa t \mathcal{l}_1) \le (N - k) \mathcal{l}_1 + t \mathcal{l}_1 + r G`.
+Then, with $`a = (1 / 2 + \varepsilon) d + \varepsilon d / 2`, either $`(\kappa - 1) t \le a r` or
+$`(\kappa - 2 \varepsilon d (\kappa - 1) - a) r - (\kappa - 1) d \le t`. -/
 private theorem thue_gap_cases {κ ε d ℓ₁ t G : ℝ} {N k r : ℕ} (hκ : 1 < κ) (hℓ₁ : 0 < ℓ₁)
     (hG : G ≤ ε * d / 2 * ℓ₁) (hN : (N : ℝ) ≤ (1 / 2 + ε) * d * r) (hkN : k ≤ N)
     (hk : (k : ℝ) ≤ d * (2 * ε * r + 1))
@@ -194,10 +209,10 @@ private theorem thue_gap_cases {κ ε d ℓ₁ t G : ℝ} {N k r : ℕ} (hκ : 1
     refine le_of_mul_le_mul_right ?_ hℓ₁
     linarith
 
-/-- The exponent arithmetic in the second case of the gap principle. Let `e > 0` satisfy
-`(2 κ + 2) e ≤ κ - 1 - d / 2` with `κ > 1` and `d ≥ 2`, and put `a = d / 2 + 3 e / 2`. If
-`(κ - 1) t ≤ a (r + 1)` and `B r - (κ - 1) d ≤ t` for some `B ≥ 1` and `t ≥ 0`, then
-`t e ≤ 2 (1 + κ d)`. -/
+/-- The exponent arithmetic in the second case of the gap principle. Let $`e > 0` satisfy
+$`(2 \kappa + 2) e \le \kappa - 1 - d / 2` with $`\kappa > 1` and $`d \ge 2`, and put
+$`a = d / 2 + 3 e / 2`. If $`(\kappa - 1) t \le a (r + 1)` and $`B r - (\kappa - 1) d \le t` for
+some $`B \ge 1` and $`t \ge 0`, then $`t e \le 2 (1 + \kappa d)`. -/
 private theorem thue_gap_exponent_le {κ d e B t r : ℝ} (hκ : 1 < κ) (hd : 2 ≤ d) (he : 0 < e)
     (hu : (2 * κ + 2) * e ≤ κ - 1 - d / 2) (hB : 1 ≤ B) (ht : 0 ≤ t)
     (hxr : (κ - 1) * t ≤ (d / 2 + 3 * e / 2) * (r + 1)) (hBr : B * r - (κ - 1) * d ≤ t) :
@@ -228,11 +243,13 @@ private theorem thue_gap_exponent_le {κ d e B t r : ℝ} (hκ : 1 < κ) (hd : 2
       (by linarith)]
   nlinarith
 
-/-- The exponent bound behind the gap principle. Let `ε > 0` satisfy
-`(2 κ + 2) ε d ≤ κ - 1 - d / 2` with `κ > 1` and `d ≥ 2`, let `ℓ₁ > 0` and `G ≤ ε d ℓ₁ / 2`, and
-suppose that for every `r > 0` some `k ≤ N = ⌊(1 / 2 + ε) d r⌋` with `k ≤ d (2 ε r + 1)`
-satisfies `min (κ (r - k) ℓ₁) (κ t ℓ₁) ≤ (N - k) ℓ₁ + t ℓ₁ + r G`. Then
-`t ≤ 1 + 2 (1 + κ d) / (ε d)`. -/
+/-- The exponent bound behind the gap principle. Let $`\varepsilon > 0` satisfy
+$`(2 \kappa + 2) \varepsilon d \le \kappa - 1 - d / 2` with $`\kappa > 1` and $`d \ge 2`, let
+$`\mathcal{l}_1 > 0` and $`G \le \varepsilon d \mathcal{l}_1 / 2`, and suppose that for every
+$`r > 0` some $`k \le N = \lfloor(1 / 2 + \varepsilon) d r\rfloor` with
+$`k \le d(2 \varepsilon r + 1)` satisfies
+$`\min (\kappa (r - k) \mathcal{l}_1) (\kappa t \mathcal{l}_1) \le (N - k) \mathcal{l}_1 + t \mathcal{l}_1 + r G`.
+Then $`t \le 1 + 2 (1 + \kappa d) / (\varepsilon d)`. -/
 private theorem thue_gap_exponent_le_of_forall {κ ε d ℓ₁ t G : ℝ} (hκ : 1 < κ) (hd : 2 ≤ d)
     (hε : 0 < ε) (hu : (2 * κ + 2) * (ε * d) ≤ κ - 1 - d / 2) (hℓ₁ : 0 < ℓ₁)
     (hG : G ≤ ε * d / 2 * ℓ₁)
@@ -269,16 +286,19 @@ private theorem thue_gap_exponent_le_of_forall {κ ε d ℓ₁ t G : ℝ} (hκ :
     rw [← le_div_iff₀ hu₀] at this
     linarith
 
-/-- **Thue's gap principle** (Evertse, Theorem 6.14), with explicit constants. Let `α` be a
-complex algebraic number of degree `d ≥ 2`, let `κ > d / 2 + 1`, and let `b ≥ 1` be an integer
-with `b α` integral. Take `0 < ε ≤ (κ - 1 - d / 2) / ((2 κ + 2) d)`, the upper end being
-Evertse's choice of `ε`, and put
-`C₁ = (48 b max(1, house α)) ^ (d (1 + 1 / ε))`,
-`C₂ = 2 ^ ((1 / 2 + ε) d) (1 + |α|) ^ (1 + (1 / 2 + ε) d) C₁` (that is, `thueC₂ α b ε`) and
-`λ = 1 + 2 (1 + κ d) / (ε d)`. If the rationals `ξ₁` and `ξ` satisfy `|ξ₁ - α| ≤ H(ξ₁) ^ (-κ)`,
-`H(ξ₁) ≥ (2 C₂) ^ (2 / (ε d))` and `|ξ - α| ≤ H(ξ) ^ (-κ)`, then `H(ξ) ≤ H(ξ₁) ^ λ`.
-Evertse's height threshold `max(e, (2 C₂) ^ (2 / (ε d)))` is at least the one assumed here. The
-degree hypothesis already forces `α` to be algebraic. -/
+/-- *Thue's gap principle* (Evertse, Theorem 6.14), with explicit constants. Let {lean}`α` be a
+complex algebraic number of degree $`d \ge 2`, let $`\kappa > d / 2 + 1`, and let $`b \ge 1` be an
+integer with $`b \alpha` integral. Take
+$`0 < \varepsilon \le (\kappa - 1 - d / 2) / ((2 \kappa + 2) d)`, the upper end being Evertse's
+choice of {lean}`ε`, and put
+$`C_1 = (48 b \max(1, \operatorname{house}(\alpha)))^{d (1 + 1 / \varepsilon)}`,
+$`C_2 = 2^{(1 / 2 + \varepsilon) d} (1 + |\alpha|)^{1 + (1 / 2 + \varepsilon) d} C_1` (that is,
+{lean}`thueC₂ α b ε`) and $`\lambda = 1 + 2 (1 + \kappa d) / (\varepsilon d)`. If the rationals
+{lean}`ξ₁` and {lean}`ξ` satisfy $`|\xi_1 - \alpha| \le H(\xi_1)^{-\kappa}`,
+$`H(\xi_1) \ge (2 C_2)^{2 / (\varepsilon d)}` and $`|\xi - \alpha| \le H(\xi)^{-\kappa}`, then
+$`H(\xi) \le H(\xi_1)^{\lambda}`. Evertse's height threshold
+$`\max(e, (2 C_2)^{2 / (\varepsilon d)})` is at least the one assumed here. The degree hypothesis
+already forces {lean}`α` to be algebraic. -/
 theorem thue_gap_principle {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {κ : ℝ}
     (hκ : (minpoly ℚ α).natDegree / 2 + 1 < κ) {b : ℕ} (hb : 0 < b)
     (hbα : IsIntegral ℤ ((b : ℂ) * α)) {ε : ℝ} (hε₀ : 0 < ε)
@@ -318,12 +338,13 @@ theorem thue_gap_principle {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {�
   rw [← log_le_log_iff (mulHeight₁_pos ξ) (by positivity), log_rpow (by linarith)]
   rwa [div_le_iff₀ hℓ₁] at ht
 
-/-- **Thue's gap principle with Evertse's choice of constants** (Theorem 6.14).
-For `α` of degree `d ≥ 2` and `κ > d / 2 + 1`, take
-`ε = (κ - 1 - d / 2) / ((2 κ + 2) d)` and
-`C₂ = thueC₂ α (Algebra.natDenominator α) ε`. If both rationals approximate `α` with
-error at most their height to the power `-κ`, and `H(ξ₁) ≥ max(e, (2 C₂) ^ (2 / (ε d)))`,
-then `H(ξ) ≤ H(ξ₁) ^ (1 + 2 (1 + κ d) / (d ε))`. -/
+/-- *Thue's gap principle with Evertse's choice of constants* (Theorem 6.14). For {lean}`α` of
+degree $`d \ge 2` and $`\kappa > d / 2 + 1`, take
+$`\varepsilon = (\kappa - 1 - d / 2) / ((2 \kappa + 2) d)` and
+{forward_lean}`C₂ = thueC₂ α (Algebra.natDenominator α) ε`. If both rationals approximate {lean}`α`
+with error at most their height to the power $`-\kappa`, and
+$`H(\xi_1) \ge \max(e, (2 C_2)^{2 / (\varepsilon d)})`, then
+$`H(\xi) \le H(\xi_1)^{1 + 2 (1 + \kappa d) / (d \varepsilon)}`. -/
 theorem thue_gap_principle_evertse {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree)
     {κ : ℝ} (hκ : (minpoly ℚ α).natDegree / 2 + 1 < κ)
     {ξ₁ ξ : ℚ} (h₁ : ‖(ξ₁ : ℂ) - α‖ ≤ mulHeight₁ ξ₁ ^ (-κ))
@@ -350,10 +371,11 @@ theorem thue_gap_principle_evertse {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDe
   rw [mul_comm ((minpoly ℚ α).natDegree : ℝ)]
   exact thue_gap_principle hd hκ hb hbα hε le_rfl h₁ ((le_max_right _ _).trans hC) h
 
-/-- **Thue's approximation theorem**, for complex `α`. Let `α` be a complex algebraic number of
-degree `d ≥ 2` and let `κ > d / 2 + 1`. Then only finitely many rationals `ξ` satisfy
-`|ξ - α| ≤ H(ξ) ^ (-κ)`. This is a variant of Evertse, Theorem 6.9, rather than that statement
-verbatim: here `α` may be complex and every degree `d ≥ 2` is allowed. -/
+/-- *Thue's approximation theorem*, for complex {lean}`α`. Let {lean}`α` be a complex algebraic
+number of degree $`d \ge 2` and let $`\kappa > d / 2 + 1`. Then only finitely many rationals $`\xi`
+satisfy $`|\xi - \alpha| \le H(\xi)^{-\kappa}`. This is a variant of Evertse, Theorem 6.9, rather
+than that statement verbatim: here {lean}`α` may be complex and every degree $`d \ge 2` is allowed.
+-/
 theorem thue_approximation {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {κ : ℝ}
     (hκ : (minpoly ℚ α).natDegree / 2 + 1 < κ) :
     {ξ : ℚ | ‖(ξ : ℂ) - α‖ ≤ mulHeight₁ ξ ^ (-κ)}.Finite := by
@@ -369,10 +391,10 @@ theorem thue_approximation {α : ℂ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {�
   · push Not at h
     exact (NumberField.finite_setOfPred_mulHeight₁_le ℚ C).subset fun ξ hξ ↦ (h ξ hξ).le
 
-/-- **Thue's approximation theorem** for real `α`. Let `α` be a real algebraic number of degree
-`d ≥ 2` and let `κ > d / 2 + 1`. Then only finitely many rationals `ξ` satisfy
-`|ξ - α| ≤ H(ξ) ^ (-κ)`. This is a variant of Evertse, Theorem 6.9, rather than that statement
-verbatim: every degree `d ≥ 2` is allowed. -/
+/-- *Thue's approximation theorem* for real {lean}`α`. Let {lean}`α` be a real algebraic number of
+degree $`d \ge 2` and let $`\kappa > d / 2 + 1`. Then only finitely many rationals $`\xi` satisfy
+$`|\xi - \alpha| \le H(\xi)^{-\kappa}`. This is a variant of Evertse, Theorem 6.9, rather than that
+statement verbatim: every degree $`d \ge 2` is allowed. -/
 theorem thue_approximation_real {α : ℝ} (hd : 2 ≤ (minpoly ℚ α).natDegree) {κ : ℝ}
     (hκ : (minpoly ℚ α).natDegree / 2 + 1 < κ) :
     {ξ : ℚ | |(ξ : ℝ) - α| ≤ mulHeight₁ ξ ^ (-κ)}.Finite := by

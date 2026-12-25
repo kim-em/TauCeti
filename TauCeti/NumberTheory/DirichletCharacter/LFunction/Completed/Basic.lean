@@ -14,6 +14,9 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.Analysis.Analytic.IsolatedZeros
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed Dirichlet L-functions
@@ -21,18 +24,19 @@ import TauCeti.NumberTheory.DirichletCharacter.Conductor
 These results supplement Mathlib's continued Dirichlet functions with meromorphy, conjugation, and
 positive-half-plane zero-multiplicity comparisons. For a nonprincipal character the two polar terms
 of Mathlib's Hurwitz decomposition cancel, so the completed function is Mathlib's entire periodic
-completion `ZMod.completedLFunction₀`. The functions themselves are Mathlib's, without any change
-of representative. The conjugation comparison is asserted only away from the possible poles at zero
-and one. A character and its primitive character have the same gamma factor
-(`DirichletCharacter.gammaFactor_primitiveCharacter`). The reciprocal of the gamma factor is
-entire, so along a differentiable map the gamma factor vanishes only at isolated points,
-provided the composed gamma factor is nonzero at some point
-(`DirichletCharacter.eventually_gammaFactor_comp_ne_zero`). For a primitive nonprincipal character,
-Mathlib's completed functional equation also gives the functional equation of the uncompleted
-`L`-function on `Re s < 1` (`DirichletCharacter.IsPrimitive.LFunction_eq_rootNumber_mul_cpow_mul`).
+completion {name}`ZMod.completedLFunction₀`. The functions themselves are Mathlib's, without any
+change of representative. The conjugation comparison is asserted only away from the possible poles
+at zero and one. A character and its primitive character have the same gamma factor
+({forward}`DirichletCharacter.gammaFactor_primitiveCharacter`). The reciprocal of the gamma factor
+is entire, so along a differentiable map the gamma factor vanishes only at isolated points, provided
+the composed gamma factor is nonzero at some point
+({forward}`DirichletCharacter.eventually_gammaFactor_comp_ne_zero`). For a primitive nonprincipal
+character, Mathlib's completed functional equation also gives the functional equation of the
+uncompleted $`L`-function on $`\operatorname{Re} s < 1`
+({forward}`DirichletCharacter.IsPrimitive.LFunction_eq_rootNumber_mul_cpow_mul`).
 
 The analytic input is David Loeffler and Michael Stoll's development in
-`Mathlib.NumberTheory.LSeries.DirichletContinuation`.
+{module}`Mathlib.NumberTheory.LSeries.DirichletContinuation`.
 -/
 
 public section
@@ -67,10 +71,11 @@ theorem gammaFactor_ne_zero_of_re_pos
     exact Gammaℝ_ne_zero_of_re_pos (by simpa using add_pos hs zero_lt_one)
 
 omit [NeZero N] in
-/-- **The archimedean factor along a differentiable map has isolated zeros.** If `e` is
-differentiable on `ℂ` and `χ.gammaFactor (e z₀) ≠ 0` at some point `z₀`, then near every point,
-off that point, `χ.gammaFactor ∘ e` does not vanish. Its zeros occur when `Gammaℝ (e z)` (for even
-`χ`) or `Gammaℝ (e z + 1)` (for odd `χ`) takes Mathlib's total value `0` at a pole. -/
+/-- *The archimedean factor along a differentiable map has isolated zeros.* If {lean}`e` is
+differentiable on $`\mathbb{C}` and {lean}`χ.gammaFactor (e z₀) ≠ 0` at some point {lean}`z₀`, then
+near every point, off that point, {lean}`χ.gammaFactor ∘ e` does not vanish. Its zeros occur when
+{name}`Gammaℝ` of $`e(z)` (for even {lean}`χ`) or {name}`Gammaℝ` of $`e(z) + 1` (for odd {lean}`χ`)
+takes Mathlib's total value $`0` at a pole. -/
 theorem eventually_gammaFactor_comp_ne_zero {e : ℂ → ℂ} (he : Differentiable ℂ e) {z₀ : ℂ}
     (hz₀ : χ.gammaFactor (e z₀) ≠ 0) (s : ℂ) : ∀ᶠ z in 𝓝[≠] s, χ.gammaFactor (e z) ≠ 0 := by
   have hφ : AnalyticOnNhd ℂ (fun z ↦ (χ.gammaFactor (e z))⁻¹) Set.univ := fun z _ ↦
@@ -89,7 +94,7 @@ theorem analyticAt_gammaFactor_of_re_pos
   simpa only [Pi.inv_def, inv_inv] using h
 
 /-- The completed L-function is the gamma factor times the L-function on the open right
-half-plane, with the same totalized values as Mathlib at `1`. -/
+half-plane, with the same totalized values as Mathlib at $`1`. -/
 theorem completedLFunction_eq_gammaFactor_mul_LFunction {z : ℂ} (hz : 0 < z.re) :
     χ.completedLFunction z = χ.gammaFactor z * χ.LFunction z := by
   have hz0 : z ≠ 0 := by rintro rfl; simp at hz
@@ -114,7 +119,7 @@ theorem meromorphic_completedLFunction : Meromorphic χ.completedLFunction := by
   fun_prop
 
 /-- For a nonprincipal character the completed L-function is the entire periodic completion
-`ZMod.completedLFunction₀` of the character values. -/
+{name}`ZMod.completedLFunction₀` of the character values. -/
 theorem completedLFunction_eq_completedLFunction₀ (hχ : χ ≠ 1) :
     χ.completedLFunction = ZMod.completedLFunction₀ (χ ·) := by
   ext s
@@ -140,15 +145,15 @@ theorem analyticAt_completedLFunction {s : ℂ} (h0 : s ≠ 0 ∨ N ≠ 1)
   exact χ.differentiableAt_completedLFunction z hz0 hz1
 
 /-- Near a point of the positive half-plane, the completed L-function is the gamma factor times
-`χ.LFunction`. -/
+{lean}`χ.LFunction`. -/
 private lemma completedLFunction_eventuallyEq_gammaFactor_mul {s : ℂ} (hs : 0 < s.re) :
     χ.completedLFunction =ᶠ[𝓝 s] χ.gammaFactor * χ.LFunction := by
   filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds hs] with z hz
   simpa only [Pi.mul_apply] using χ.completedLFunction_eq_gammaFactor_mul_LFunction hz
 
-/-- On the positive half-plane away from the possible pole at `s = 1`, Mathlib's completed
-Dirichlet L-function and `χ.LFunction` have the same analytic order. No primitivity assumption is
-needed. -/
+/-- On the positive half-plane away from the possible pole at $`s = 1`, Mathlib's completed
+Dirichlet L-function and {lean}`χ.LFunction` have the same analytic order. No primitivity assumption
+is needed. -/
 theorem analyticOrderAt_completedLFunction {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1 ∨ χ ≠ 1) :
     analyticOrderAt χ.completedLFunction s = analyticOrderAt χ.LFunction s := by
   have hΓ := χ.analyticAt_gammaFactor_of_re_pos hs
@@ -157,16 +162,16 @@ theorem analyticOrderAt_completedLFunction {s : ℂ} (hs : 0 < s.re) (hs₁ : s 
   rw [analyticOrderAt_congr he, analyticOrderAt_mul hΓ (χ.analyticAt_LFunction hs₁),
     hΓ.analyticOrderAt_eq_zero.mpr hΓ0, zero_add]
 
-/-- On the positive half-plane away from the possible pole at `s = 1`, Mathlib's completed
-Dirichlet L-function and `χ.LFunction` have the same natural zero multiplicity. No primitivity
+/-- On the positive half-plane away from the possible pole at $`s = 1`, Mathlib's completed
+Dirichlet L-function and {lean}`χ.LFunction` have the same natural zero multiplicity. No primitivity
 assumption is needed. -/
 theorem analyticOrderNatAt_completedLFunction {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1 ∨ χ ≠ 1) :
     analyticOrderNatAt χ.completedLFunction s = analyticOrderNatAt χ.LFunction s :=
   congrArg ENat.toNat (χ.analyticOrderAt_completedLFunction hs hs₁)
 
-/-- On the positive half-plane, Mathlib's completed Dirichlet L-function and `χ.LFunction` have the
-same meromorphic order. Unlike `analyticOrderAt_completedLFunction`, this includes the pole `1`
-of the principal character. No primitivity assumption is needed. -/
+/-- On the positive half-plane, Mathlib's completed Dirichlet L-function and {lean}`χ.LFunction`
+have the same meromorphic order. Unlike {name}`analyticOrderAt_completedLFunction`, this includes
+the pole $`1` of the principal character. No primitivity assumption is needed. -/
 theorem meromorphicOrderAt_completedLFunction {s : ℂ} (hs : 0 < s.re) :
     meromorphicOrderAt χ.completedLFunction s = meromorphicOrderAt χ.LFunction s := by
   rw [meromorphicOrderAt_congr
@@ -183,7 +188,7 @@ theorem gammaFactor_inv_conj (s : ℂ) :
   split_ifs <;> simp [← Complex.Gammaℝ_conj]
 
 omit [NeZero N] in
-/-- Characters, possibly at different levels, with the same value at `-1` have the same
+/-- Characters, possibly at different levels, with the same value at $`-1` have the same
 archimedean gamma factor. -/
 theorem gammaFactor_eq_of_apply_neg_one_eq {M : ℕ} {χ : DirichletCharacter ℂ N}
     {ψ : DirichletCharacter ℂ M} (h : χ (-1) = ψ (-1)) : χ.gammaFactor = ψ.gammaFactor := by
@@ -194,7 +199,7 @@ theorem gammaFactor_eq_of_apply_neg_one_eq {M : ℕ} {χ : DirichletCharacter �
 
 omit [NeZero N] in
 /-- A character and its primitive character have the same gamma factor, since they have the same
-value at `-1`. -/
+value at $`-1`. -/
 @[simp] theorem gammaFactor_primitiveCharacter (s : ℂ) :
     χ.primitiveCharacter.gammaFactor s = χ.gammaFactor s :=
   congrFun (gammaFactor_eq_of_apply_neg_one_eq (primitiveCharacter_apply_neg_one χ)) s
@@ -239,13 +244,13 @@ theorem rootNumber_inv : χ⁻¹.rootNumber = conj χ.rootNumber := by
     simp [even_inv_iff, ho.not_even, hneg]
 
 variable {χ} in
-/-- **Functional equation of the uncompleted `L`-function.** For a primitive nonprincipal
-character `χ` of conductor `N` and `Re s < 1`,
-`L(s, χ) = ε(χ) N ^ (1/2 - s) (γ_{χ⁻¹}(1 - s) / γ_χ(s)) L(1 - s, χ⁻¹)`, with `ε(χ)` the root
-number. At the trivial zeros of `L(s, χ)` both sides vanish, since Mathlib's `Gammaℝ` is `0` at its
-poles. Unlike the record form
-`AnalyticLFunctionData.HasFunctionalEquation.gammaFactor_mul_continuedL_eq`, it needs no condition
-on `γ_χ(s)`. -/
+/-- *Functional equation of the uncompleted $`L`-function.* For a primitive nonprincipal character
+{lean}`χ` of conductor {lean}`N` and $`\operatorname{Re} s < 1`,
+$`L(s, \chi) = \varepsilon(\chi) N^{1/2 - s} (\gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)) L(1 - s, \chi^{-1})`,
+with $`\varepsilon(\chi)` the root number. At the trivial zeros of $`L(s, \chi)` both sides vanish,
+since Mathlib's {name}`Gammaℝ` is $`0` at its poles. Unlike the record form
+{name (scope := "TauCeti.NumberTheory.LFunctions.Continued.FunctionalEquation")}`AnalyticLFunctionData.HasFunctionalEquation.gammaFactor_mul_continuedL_eq`,
+it needs no condition on $`\gamma_{\chi}(s)`. -/
 theorem IsPrimitive.LFunction_eq_rootNumber_mul_cpow_mul (hχ : χ.IsPrimitive) (hne : χ ≠ 1)
     {s : ℂ} (hs : s.re < 1) :
     χ.LFunction s = χ.rootNumber * (N : ℂ) ^ ((1 : ℂ) / 2 - s) *

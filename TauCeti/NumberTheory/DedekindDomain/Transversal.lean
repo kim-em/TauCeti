@@ -8,33 +8,36 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import TauCeti.RingTheory.DedekindDomain.ConjugateFactorization
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate-transversal ideal families in a Dedekind domain
 
-Let `σ` be a ring automorphism of a Dedekind domain `R` and `S` a finite set of nonzero prime
-ideals, packaged as `IsDedekindDomain.HeightOneSpectrum R`, on which `σ` acts as a
-fixed-point-free involution. Pairing each prime with its conjugate `σ p ≠ p`, the product of
-one prime from each pair gives many ideals `A`, each satisfying
-`A * σ A = ∏ p ∈ S, p.asIdeal`.
+Let $`\sigma` be a ring automorphism of a Dedekind domain $`R` and $`S` a finite set of nonzero
+prime ideals, packaged as {name}`IsDedekindDomain.HeightOneSpectrum` of $`R`, on which $`\sigma`
+acts as a fixed-point-free involution. Pairing each prime with its conjugate $`\sigma p \ne p`, the
+product of one prime from each pair gives many ideals $`A`, each satisfying
+$`A \cdot \sigma(A) = \prod_{p \in S} p`.
 
-`TauCeti.DedekindDomain.exists_transversal_family` is the `Finset` lower-bound form of
-`TauCeti.ncard_setOf_mul_map_eq_prod` (in
-`TauCeti.RingTheory.DedekindDomain.ConjugateFactorization`), which counts these ideals
-exactly (`2 ^ (S.card / 2)`). Readers needing the exact count or the full set of such
-ideals should use `TauCeti.ncard_setOf_mul_map_eq_prod` directly.
+{forward}`TauCeti.DedekindDomain.exists_transversal_family` is the {name}`Finset` lower-bound form
+of {name}`TauCeti.ncard_setOf_mul_map_eq_prod` (in
+{module}`TauCeti.RingTheory.DedekindDomain.ConjugateFactorization`), which counts these ideals
+exactly ($`2^{\lfloor |S| / 2 \rfloor}`). Readers needing the exact count or the full set of such
+ideals should use {name}`TauCeti.ncard_setOf_mul_map_eq_prod` directly.
 
 ## Main results
 
-* `TauCeti.DedekindDomain.exists_transversal_family`: the family of
-  `≥ 2 ^ (S.card / 2)` ideals.
+* {forward}`TauCeti.DedekindDomain.exists_transversal_family`: the family of
+  $`\ge 2^{\lfloor |S| / 2 \rfloor}` ideals.
 
 ## Provenance
 
-Migrated from
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization
-of L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture, where it counted
-the conjugate-product ideals over primes `p ≡ 1 (mod 4)` in a concrete CM field.
+Migrated from [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the
+formalization of L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture, where
+it counted the conjugate-product ideals over primes $`p \equiv 1 (\operatorname{mod}(4))` in a
+concrete CM field.
 -/
 
 public section
@@ -45,9 +48,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 
 include R
 
-/-- **Conjugate-transversal ideal family.** For a fixed-point-free involution `σ` of a finite set
-`S` of height-one primes of a Dedekind domain, there are at least `2 ^ (S.card / 2)` ideals `A`
-with `A * σ A = ∏ p ∈ S, p.asIdeal`. -/
+/-- *Conjugate-transversal ideal family.* For a fixed-point-free involution {lean}`σ` of a finite
+set {lean}`S` of height-one primes of a Dedekind domain, there are at least {lean}`2 ^ (S.card / 2)`
+ideals $`A` with $`A \cdot \sigma(A) = \prod_{p \in S} p`. -/
 theorem exists_transversal_family (σ : R ≃+* R) (S : Finset (IsDedekindDomain.HeightOneSpectrum R))
     (hinv : ∀ p ∈ S, IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv σ p ∈ S) (hinvol : ∀ p ∈ S,
       IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv σ

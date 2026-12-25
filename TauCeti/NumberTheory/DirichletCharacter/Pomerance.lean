@@ -20,20 +20,22 @@ import TauCeti.NumberTheory.GaussSum.Trigonometric
 import TauCeti.NumberTheory.Harmonic.Remainder
 import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
 
+set_option doc.verso true
+
 /-!
 # Pomerance's Pólya–Vinogradov inequality
 
-For primitive nonprincipal characters the leading constant in the interval bound is
-`2 / π²` for even characters and `1 / (2π)` for odd ones. We follow C. Pomerance,
-*Remarks on the Pólya–Vinogradov inequality*, Integers 11 (2011), Theorem 1, §§3–4.
-The sharper logarithmic series estimates in `Real.sum_abs_sub_sum_Icc_sin_mul_div_lt`
-and `Real.sum_Icc_abs_cos_sub_cos_div_lt` allow a common cutoff `⌊√q log q⌋` from
-level 11 on. The classical inequality handles the remaining levels without a table.
+For primitive nonprincipal characters the leading constant in the interval bound is $`2 / \pi^2` for
+even characters and $`1 / (2\pi)` for odd ones. We follow C. Pomerance, _Remarks on the
+Pólya–Vinogradov inequality_, Integers 11 (2011), Theorem 1, §§3–4. The sharper logarithmic series
+estimates in {name}`Real.sum_abs_sub_sum_Icc_sin_mul_div_lt` and
+{name}`Real.sum_Icc_abs_cos_sub_cos_div_lt` allow a common cutoff $`\lfloor\sqrt{q} \log q\rfloor`
+from level 11 on. The classical inequality handles the remaining levels without a table.
 
-We convolve the character with a periodic sawtooth whose value at the jump is `π / 2`.
-The difference at the endpoints is then exactly `π` times the half-open interval sum.
-The two jumps together cost at most `π` in the Fourier approximation. The parity
-cancellations use the trigonometric Gauss sum identities in `MulChar`.
+We convolve the character with a periodic sawtooth whose value at the jump is $`\pi / 2`.
+The difference at the endpoints is then exactly $`\pi` times the half-open interval sum.
+The two jumps together cost at most $`\pi` in the Fourier approximation. The parity
+cancellations use the trigonometric Gauss sum identities in {name}`MulChar`.
 -/
 
 public section
@@ -169,8 +171,9 @@ private theorem pi_mul_norm_intervalSum_lt (hχ : χ ≠ 1) (M : ℤ) (N n : ℕ
   dsimp only [R, b, F] at *
   linear_combination hmain + hb + ha
 
-/-- For every interval sum `S` of an odd primitive character modulo `q` and every cutoff `n`,
-`π ‖S‖ < √q (log n + γ + log 2 + 1/n) + π + (4q/π) log(4q/π) / (2n+1)`. -/
+/-- For every interval sum $`S` of an odd primitive character modulo {lean}`q` and every cutoff
+{lean}`n`,
+$`\pi \|S\| < \sqrt{q} (\log n + \gamma + \log 2 + 1/n) + \pi + (4q/\pi) \log(4q/\pi) / (2n+1)`. -/
 theorem Odd.pi_mul_norm_intervalSum_lt (ho : χ.Odd) (hp : χ.IsPrimitive)
     (M : ℤ) (N n : ℕ) :
     π * ‖χ.intervalSum M N‖ <
@@ -190,9 +193,10 @@ theorem Odd.pi_mul_norm_intervalSum_lt (ho : χ.Odd) (hp : χ.IsPrimitive)
   gcongr
   exact hp.norm_gaussSum_le _
 
-/-- For every interval sum `S` of an even primitive nonprincipal character modulo `q` and
-every cutoff `n`,
-`π ‖S‖ < √q (4/π) (log n + γ + log 2 + 1/n) + π + (4q/π) log(4q/π) / (2n+1)`. -/
+/-- For every interval sum $`S` of an even primitive nonprincipal character modulo {lean}`q` and
+every cutoff {lean}`n`,
+$`\pi \|S\| < \sqrt{q} (4/\pi) (\log n + \gamma + \log 2 + 1/n) + \pi + (4q/\pi) \log(4q/\pi) / (2n+1)`.
+-/
 theorem Even.pi_mul_norm_intervalSum_lt (he : χ.Even) (hp : χ.IsPrimitive) (hχ : χ ≠ 1)
     (M : ℤ) (N n : ℕ) :
     π * ‖χ.intervalSum M N‖ <
@@ -217,7 +221,7 @@ theorem Even.pi_mul_norm_intervalSum_lt (he : χ.Even) (hp : χ.IsPrimitive) (h�
       have h := add_le_add (sum_Icc_abs_sin_mul_div_lt x n).le (sum_Icc_abs_sin_mul_div_lt y n).le
       exact (mul_le_mul_of_nonneg_left h (sqrt_nonneg q)).trans_eq (by ring)
 
-/-! ### Choosing the truncation point -/
+/-! ## Choosing the truncation point -/
 
 private theorem log_four_mul_div_pi_le {x : ℝ} (hx : 0 < x) :
     log (4 * x / π) ≤ log x + 0.245 := by
@@ -318,8 +322,8 @@ private theorem norm_intervalSum_lt_of_cutoff (hp : χ.IsPrimitive) (hχ : χ �
   · have hq' : (11 : ℝ) ≤ q := by exact_mod_cast hq
     exact (h _).trans_le (pomerance_cutoff_le hq' hk)
 
-/-- **Pomerance's Pólya–Vinogradov inequality for odd characters.** Every interval sum of
-an odd primitive character has leading constant `1 / (2π)`, with no restriction on the level. -/
+/-- *Pomerance's Pólya–Vinogradov inequality for odd characters.* Every interval sum of
+an odd primitive character has leading constant $`1 / (2\pi)`, with no restriction on the level. -/
 theorem Odd.norm_intervalSum_lt_pomerance (ho : χ.Odd) (hp : χ.IsPrimitive) (M : ℤ) (N : ℕ) :
     ‖χ.intervalSum M N‖ <
       1 / (2 * π) * √q * log q + 1 / π * √q * log (log q) + √q := by
@@ -328,9 +332,9 @@ theorem Odd.norm_intervalSum_lt_pomerance (ho : χ.Odd) (hp : χ.IsPrimitive) (M
   · simpa only [mul_one] using ho.pi_mul_norm_intervalSum_lt hp M N
   · field_simp
 
-/-- **Pomerance's Pólya–Vinogradov inequality for even characters.** For every even primitive
-nonprincipal character, the leading constant is `2 / π²`. The coefficient `4 / π` of `√q`
-improves Pomerance's `3 / 2`. -/
+/-- *Pomerance's Pólya–Vinogradov inequality for even characters.* For every even primitive
+nonprincipal character, the leading constant is $`2 / \pi^2`. The coefficient $`4 / \pi` of
+$`\sqrt{q}` improves Pomerance's $`3 / 2`. -/
 theorem Even.norm_intervalSum_lt_pomerance (he : χ.Even) (hp : χ.IsPrimitive) (hχ : χ ≠ 1)
     (M : ℤ) (N : ℕ) :
     ‖χ.intervalSum M N‖ <

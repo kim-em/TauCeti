@@ -14,27 +14,33 @@ import TauCeti.RingTheory.FractionalIdeal.Projective
 import TauCeti.RingTheory.Localization.Submodule
 import TauCeti.RingTheory.PicardGroup.Quotient
 import Mathlib.Algebra.Order.Monoid.Unbundled.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic level structures on CM ideal lattices
 
-Fix an embedding `σ : K →+* ℂ` and period pairs for two fractional ideals `I = 𝔫 J` and `J`
-of an order `O`. The identity on ℂ induces an `O`-equivariant analytic isogeny from the
-curve of `I` to the curve of `J`. For an invertible level ideal `𝔫` this is the pair
-`ℂ / σ(I) → ℂ / σ(𝔫⁻¹ I)` used to construct Heegner points on `X₀(N)`.
+Fix an embedding $`\sigma`, a ring homomorphism from $`K` to $`\mathbb{C}`, and period pairs for two
+fractional ideals $`I = \mathfrak{n} J` and $`J` of an order $`O`. The identity on ℂ induces an
+$`O`-equivariant analytic isogeny from the curve of $`I` to the curve of $`J`. For an invertible
+level ideal $`\mathfrak{n}` this is the pair
+$`\mathbb{C} / \sigma(I) \to \mathbb{C} / \sigma(\mathfrak{n}^{-1} I)` used to construct Heegner
+points on $`X_0(N)`.
 
-The kernel on complex Weierstrass points is canonically parametrized by `J / 𝔫 J`.
-When `J` is invertible, reduction of an invertible module over the finite ring `O / 𝔫`
-identifies the kernel noncanonically with `O / 𝔫`. Thus the level condition tests the
+The kernel on complex Weierstrass points is canonically parametrized by $`J / \mathfrak{n} J`. When
+$`J` is invertible, reduction of an invertible module over the finite ring $`O / \mathfrak{n}`
+identifies the kernel noncanonically with $`O / \mathfrak{n}`. Thus the level condition tests the
 additive structure of the residue ring, even at nonsquarefree levels.
-`isAddCyclic_ker_idealIsogeny_and_natCard_eq_iff` gives the criterion in both directions and
-`exists_idealIsogeny_ker_eq_zmultiples` realizes the pair for every invertible source ideal.
-The annihilator of the subgroup recovers the level ideal, which distinguishes the two
-orientations at a split prime.
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.isAddCyclic_ker_idealIsogeny_and_natCard_eq_iff)}`isAddCyclic_ker_idealIsogeny_and_natCard_eq_iff`
+gives the criterion in both directions and
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.exists_idealIsogeny_ker_eq_zmultiples)}`exists_idealIsogeny_ker_eq_zmultiples`
+realizes the pair for every invertible source ideal. The annihilator of the subgroup recovers the
+level ideal, which distinguishes the two orientations at a split prime.
 
 ## References
 
-* B. H. Gross, *Heegner points on X₀(N)*, in *Modular forms (Durham, 1983)*, Ellis Horwood,
+* B. H. Gross, _Heegner points on X₀(N)_, in _Modular forms (Durham, 1983)_, Ellis Horwood,
   1984, §§I.1–I.2.
 -/
 
@@ -50,7 +56,7 @@ variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
   (hL : (L.lattice : Set ℂ) = σ '' I) (hM : (M.lattice : Set ℂ) = σ '' J)
   (hIJ : I = ↑𝔫 * J)
 
-/-- The analytic ideal isogeny on complex points for `I = 𝔫 J`, induced by the identity
+/-- The analytic ideal isogeny on complex points for $`I = \mathfrak{n} J`, induced by the identity
 on the common universal cover. -/
 def idealIsogeny : L.weierstrassCurve.toAffine.Point →+ M.weierstrassCurve.toAffine.Point :=
   PeriodPair.scalarPointHom 1 fun z hz ↦ by
@@ -125,7 +131,7 @@ def idealIsogenyKerEquiv :
     (J ⧸ 𝔫 • (⊤ : Submodule O.toSubalgebra J)) ≃+ (idealIsogeny hL hM hIJ).ker :=
   QuotientAddGroup.liftEquiv _ (kerParam_surjective hL hM hIJ) (ker_kerParam hL hM hIJ).symm
 
-/-- The class of `x` parametrizes the point with uniformizing parameter `σ x`. -/
+/-- The class of {lean}`x` parametrizes the point with uniformizing parameter {lean}`σ x`. -/
 @[simp]
 theorem coe_idealIsogenyKerEquiv_mk (x : J) :
     (idealIsogenyKerEquiv hL hM hIJ (Submodule.Quotient.mk x) :
@@ -178,8 +184,8 @@ theorem natCard_ker_idealIsogeny (hJ : IsUnit J) :
   obtain ⟨e, -⟩ := exists_quotient_addEquiv_ker_idealIsogeny hL hM hIJ hJ
   exact Nat.card_congr e.symm.toEquiv
 
-/-- **Cyclic level criterion.** The isogeny has cyclic kernel of order `N` exactly when the
-residue ring of the level ideal is isomorphic to `ℤ/N`. -/
+/-- *Cyclic level criterion.* The isogeny has cyclic kernel of order {lean}`N` exactly when the
+residue ring of the level ideal is isomorphic to $`\mathbb{Z}/N`. -/
 theorem isAddCyclic_ker_idealIsogeny_and_natCard_eq_iff (hJ : IsUnit J) (N : ℕ) :
     IsAddCyclic (idealIsogeny hL hM hIJ).ker ∧ Nat.card (idealIsogeny hL hM hIJ).ker = N ↔
       Nonempty (O.toSubalgebra ⧸ 𝔫 ≃+* ZMod N) := by
@@ -223,7 +229,8 @@ private theorem mem_iff_forall_mul_mem_lattice
         rw [← SetLike.mem_coe, hL, σ.injective.mem_set_image, SetLike.mem_coe]
       simp [mem_coeIdeal, ← map_mul, hmem, mul_comm x]
 
-/-- For invertible `𝔫`, the kernel is exactly the full `𝔫`-torsion of the source curve. -/
+/-- For invertible {lean}`𝔫`, the kernel is exactly the full {lean}`𝔫`-torsion of the source curve.
+-/
 theorem mem_ker_idealIsogeny_iff
     (hn : IsUnit (𝔫 : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K))
     (P : L.weierstrassCurve.toAffine.Point) :
@@ -244,9 +251,10 @@ theorem mem_ker_idealIsogeny_iff
     refine ⟨y / a, (mem_iff_forall_mul_mem_lattice hL hIJ hn _).mpr ?_, hz⟩
     rwa [hz]
 
-/-- **The analytic Heegner pair.** For any invertible source `I` and invertible level ideal
-`𝔫` with residue ring `ℤ/N`, realize the two lattices of `I → 𝔫⁻¹ I` and a generator of
-exact order `N` for the isogeny kernel. This includes `N = 1`. -/
+/-- *The analytic Heegner pair.* For any invertible source {lean}`I` and invertible level ideal
+{lean}`𝔫` with residue ring $`\mathbb{Z}/N`, realize the two lattices of
+$`I \to \mathfrak{n}^{-1} I` and a generator of exact order {lean}`N` for the isogeny kernel. This
+includes $`N = 1`. -/
 theorem exists_idealIsogeny_ker_eq_zmultiples (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ NumberField.ComplexEmbedding.IsReal σ) (hI : IsUnit I)
     (hn : IsUnit (𝔫 : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K))
@@ -266,11 +274,12 @@ theorem exists_idealIsogeny_ker_eq_zmultiples (hK : Module.finrank ℚ K = 2)
   rw [← hP, Nat.card_zmultiples] at hcard
   exact ⟨_, L, M, hL, hM, hIJ, P, hcard, hP.symm⟩
 
-/-- **The isogeny of an integral ideal has degree its norm.** Let `Λ` be a lattice with
-multiplier ring `σ(O)` and `𝔫` an ideal of `O` with lattice `σ(𝔫)`. The identity of `ℂ` induces a
-map `ℂ / σ(𝔫) Λ → ℂ / Λ` of the complex points of the Weierstrass curves (see
-`TauCeti.GlobalNumberFields.NumberFieldOrder.lattice_mul_le_lattice` for its existence), whose
-kernel has `#(O / 𝔫)` points. -/
+/-- *The isogeny of an integral ideal has degree its norm.* Let $`\Lambda` be a lattice with
+multiplier ring $`\sigma(O)` and {lean}`𝔫` an ideal of {lean}`O` with lattice
+$`\sigma(\mathfrak{n})`. The identity of $`\mathbb{C}` induces a map
+$`\mathbb{C} / \sigma(\mathfrak{n}) \Lambda \to \mathbb{C} / \Lambda` of the complex points of the
+Weierstrass curves (see {name}`TauCeti.GlobalNumberFields.NumberFieldOrder.lattice_mul_le_lattice`
+for its existence), whose kernel has $`\#(O / \mathfrak{n})` points. -/
 theorem natCard_ker_scalarPointHom_one_of_lattice_eq_mul
     {𝔫 : Ideal O.toSubalgebra} {A L L' : PeriodPair}
     (hA : (A.lattice : Set ℂ) = σ '' (𝔫 : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K))

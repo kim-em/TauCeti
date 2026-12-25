@@ -14,16 +14,18 @@ import TauCeti.Analysis.SpecialFunctions.Pow.IntervalKernel
 import TauCeti.Analysis.SpecificLimits.NatHalving
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # From half-interval to full-range Dirichlet explicit formulas
 
 A half-interval estimate for the character-weighted von Mangoldt sum can be applied repeatedly
-with the *same* finite zero sum and truncation height. The main terms telescope after rounding
+with the _same_ finite zero sum and truncation height. The main terms telescope after rounding
 the lower endpoints of the intervals. The losses consist of the summed block errors, the
 rounding cost proportional to total multiplicity, and the initial Chebyshev sum below the last
 cutoff. The interval kernel is kept intact at each endpoint comparison, even for zeros close to
 zero. For the application to the prime number theorem with a possible exceptional term, see
-Iwaniec and Kowalski, *Analytic Number Theory*, Theorem 5.27.
+Iwaniec and Kowalski, _Analytic Number Theory_, Theorem 5.27.
 -/
 
 public section
@@ -32,12 +34,13 @@ open Finset ArithmeticFunction
 
 namespace DirichletCharacter
 
-/-- Assemble half-interval formulas with height `T` above an integer cutoff `k₀` into a formula
-for all indices up to `X`. The same finite set `Z` of spectral points and multiplicities `m`
-must be used in each block. The final low endpoint is the first integer halving below
-`max k₀ T`. The factor `J / 2 + 1` pays at most half a unit per block and one unit at `X`; its
-coefficient counts spectral points with multiplicity. The theorem is an error transfer and
-makes no assertion about the availability of the half-interval formula or of a zero count. -/
+/-- Assemble half-interval formulas with height {lean}`T` above an integer cutoff {lean}`k₀` into a
+formula for all indices up to {lean}`X`. The same finite set {lean}`Z` of spectral points and
+multiplicities {lean}`m` must be used in each block. The final low endpoint is the first integer
+halving below $`\max k_0 T`. The factor $`J / 2 + 1` pays at most half a unit per block and one unit
+at {lean}`X`; its coefficient counts spectral points with multiplicity. The theorem is an error
+transfer and makes no assertion about the availability of the half-interval formula or of a zero
+count. -/
 theorem exists_norm_sum_mul_vonMangoldt_add_sum_mul_cpow_sub_cpow_div_le_of_half_interval
     {N k₀ : ℕ} (χ : DirichletCharacter ℂ N) (Z : Finset ℂ) (m : ℂ → ℕ) {X T C : ℝ}
     (hX : 1 ≤ X) (hT : 0 ≤ T) (hK : 2 ≤ max k₀ ⌈T⌉₊) (hC : 0 ≤ C)

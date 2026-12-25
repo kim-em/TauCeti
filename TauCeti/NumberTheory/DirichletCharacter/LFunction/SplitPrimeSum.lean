@@ -9,53 +9,58 @@ public import TauCeti.NumberTheory.Chebyshev.WeightedPrimeMellin
 public import TauCeti.NumberTheory.DirichletCharacter.Bounds
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 public import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Split primes and the Landau combination `-ζ′/ζ - L′/L`
+# Split primes and the Landau combination $`-\zeta'/\zeta - L'/L`
 
-Let `χ` be a Dirichlet character of positive level. For real `σ > 1`, the combination
-`-ζ′/ζ(σ) - re L′/L(σ, χ)` is the sum of the series `∑ Λ(n) (1 + re χ(n)) / n ^ σ`, whose terms
-are nonnegative because `‖χ(n)‖ ≤ 1`. Keeping only the primes `p ≤ X` and comparing `p ^ σ` with
-`p X ^ (σ - 1)` (`TauCeti.weightedPrimeSum_le_rpow_mul_sum`) bounds the weighted prime sum
-`∑_{p ≤ X} (1 + re χ(p)) log p / p` by `X ^ (σ - 1)` times the combination. At the primes with
-`χ(p) = 1` the weight is `2`, so
+Let $`\chi` be a Dirichlet character of positive level. For real $`\sigma > 1`, the combination
+$`-\zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi)` is the sum of the series
+$`\sum \Lambda(n) (1 + re \chi(n)) / n^{\sigma}`, whose terms are nonnegative because
+$`\|\chi(n)\| \le 1`. Keeping only the primes $`p \le X` and comparing $`p^{\sigma}` with
+$`p X^{\sigma - 1}` ({name}`TauCeti.weightedPrimeSum_le_rpow_mul_sum`) bounds the weighted prime sum
+$`\sum_{p \le X} (1 + re \chi(p)) \log p / p` by $`X^{\sigma - 1}` times the combination. At the
+primes with $`\chi(p) = 1` the weight is $`2`, so
 
-`∑_{p ≤ X, χ(p) = 1} log p / p ≤ (X ^ (σ - 1) / 2) (-ζ′/ζ(σ) - re L′/L(σ, χ))`.
+$`\sum_{p \le X, \chi(p) = 1} \log p / p \le (X^{\sigma - 1} / 2) (-\zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi))`.
 
-At Landau's point `σ = 1 + 1 / log X` the factor `X ^ (σ - 1)` is `e`. The pole of `-ζ′/ζ` at
-`1` (`TauCeti.exists_norm_neg_logDeriv_riemannZeta_one_add_sub_inv_le`) then gives one absolute
-constant `C` with
+At Landau's point $`\sigma = 1 + 1 / \log X` the factor $`X^{\sigma - 1}` is $`e`. The pole of
+$`-\zeta'/\zeta` at $`1` ({name}`TauCeti.exists_norm_neg_logDeriv_riemannZeta_one_add_sub_inv_le`)
+then gives one absolute constant $`C` with
 
-`∑_{p ≤ X, χ(p) = 1} log p / p ≤ (e / 2) (log X + C - re L′/L(1 + 1 / log X, χ))`
+$`\sum_{p \le X, \chi(p) = 1} \log p / p \le (e / 2) (\log X + C - re L'/L(1 + 1 / \log X, \chi))`
 
-for every `X ≥ e`, every positive level and every character of that level. Neither primitivity,
-nor reality, nor nontriviality of `χ` is needed.
+for every $`X \ge e`, every positive level and every character of that level. Neither primitivity,
+nor reality, nor nontriviality of $`\chi` is needed.
 
-This is the prime side of Landau's deduction that a real zero `β` of `L(s, χ)` close to `1` leaves
-few primes with `χ(p) = 1`: an upper bound `-re L′/L(σ, χ) ≤ A - 1 / (σ - β)` turns the last
-display into a bound for the sum over those primes.
+This is the prime side of Landau's deduction that a real zero $`\beta` of $`L(s, \chi)` close to
+$`1` leaves few primes with $`\chi(p) = 1`: an upper bound
+$`-re L'/L(\sigma, \chi) \le A - 1 / (\sigma - \beta)` turns the last display into a bound for the
+sum over those primes.
 
 ## Main results
 
-* `DirichletCharacter.hasSum_vonMangoldt_mul_one_add_re_div_rpow`: for real `σ > 1`,
-  `∑ Λ(n) (1 + re χ(n)) / n ^ σ = -re ζ′/ζ(σ) - re L′/L(σ, χ)`.
-* `DirichletCharacter.sum_vonMangoldt_mul_one_add_re_div_rpow_le`: every finite partial sum of
-  that nonnegative series is at most `-re ζ′/ζ(σ) - re L′/L(σ, χ)`.
-* `DirichletCharacter.weightedPrimeSum_one_add_re_le`: the weighted prime sum with weights
-  `1 + re χ(p)` is at most `X ^ (σ - 1) (-re ζ′/ζ(σ) - re L′/L(σ, χ))`.
-* `DirichletCharacter.sum_primesLE_filter_eq_one_log_div_le`: the split-prime bound at any
-  `σ > 1`.
-* `DirichletCharacter.sum_primesLE_filter_eq_one_log_div_le_exp_one`: the split-prime bound at
-  `σ = 1 + 1 / log X`, with the factor `e / 2`.
-* `DirichletCharacter.exists_sum_primesLE_filter_eq_one_log_div_le`: the uniform form with the
-  pole of `-ζ′/ζ` made explicit.
+* {forward}`DirichletCharacter.hasSum_vonMangoldt_mul_one_add_re_div_rpow`: for real $`\sigma > 1`,
+  $`\sum \Lambda(n) (1 + re \chi(n)) / n^{\sigma} = -re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi)`.
+* {forward}`DirichletCharacter.sum_vonMangoldt_mul_one_add_re_div_rpow_le`: every finite partial sum
+  of that nonnegative series is at most $`-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi)`.
+* {forward}`DirichletCharacter.weightedPrimeSum_one_add_re_le`: the weighted prime sum with weights
+  $`1 + re \chi(p)` is at most $`X^{\sigma - 1} (-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi))`.
+* {forward}`DirichletCharacter.sum_primesLE_filter_eq_one_log_div_le`: the split-prime bound at any
+  $`\sigma > 1`.
+* {forward}`DirichletCharacter.sum_primesLE_filter_eq_one_log_div_le_exp_one`: the split-prime bound
+  at $`\sigma = 1 + 1 / \log X`, with the factor $`e / 2`.
+* {forward}`DirichletCharacter.exists_sum_primesLE_filter_eq_one_log_div_le`: the uniform form with
+  the pole of $`-\zeta'/\zeta` made explicit.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Springer GTM 74 (2000), Chapter 14,
-  for the nonnegativity of such combinations of logarithmic derivatives at real `σ > 1`.
-* OpenAI, *Uniform exclusion of Landau–Siegel zeros*, OpenAI mathematics release of
-  1 October 2026, §2, Lemma 2, for the split-prime deduction at `σ = 1 + 1 / log X`.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Springer GTM 74 (2000), Chapter 14,
+  for the nonnegativity of such combinations of logarithmic derivatives at real $`\sigma > 1`.
+* OpenAI, _Uniform exclusion of Landau–Siegel zeros_, OpenAI mathematics release of
+  1 October 2026, §2, Lemma 2, for the split-prime deduction at $`\sigma = 1 + 1 / \log X`.
 -/
 
 public section
@@ -68,9 +73,9 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {σ : ℝ}
 
-/-- **The Landau combination as a positive series.** For real `σ > 1`,
-`-re ζ′/ζ(σ) - re L′/L(σ, χ)` is the sum of `∑ Λ(n) (1 + re χ(n)) / n ^ σ`, a series of
-nonnegative terms. -/
+/-- *The Landau combination as a positive series.* For real $`\sigma > 1`,
+$`-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi)` is the sum of
+$`\sum \Lambda(n) (1 + re \chi(n)) / n^{\sigma}`, a series of nonnegative terms. -/
 theorem hasSum_vonMangoldt_mul_one_add_re_div_rpow (hσ : 1 < σ) :
     HasSum (fun n : ℕ ↦ Λ n * (1 + (χ n).re) / (n : ℝ) ^ σ)
       (-(logDeriv riemannZeta σ).re - (logDeriv (LFunction χ) σ).re) := by
@@ -89,8 +94,8 @@ theorem hasSum_vonMangoldt_mul_one_add_re_div_rpow (hσ : 1 < σ) :
     ring
   · simp only [Complex.neg_re, neg_neg, sub_neg_eq_add, Complex.add_re, LSeries]
 
-/-- Every finite partial sum of the positive series `∑ Λ(n) (1 + re χ(n)) / n ^ σ` is at most
-`-re ζ′/ζ(σ) - re L′/L(σ, χ)`, for real `σ > 1`. -/
+/-- Every finite partial sum of the positive series $`\sum \Lambda(n) (1 + re \chi(n)) / n^{\sigma}`
+is at most $`-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi)`, for real $`\sigma > 1`. -/
 theorem sum_vonMangoldt_mul_one_add_re_div_rpow_le (hσ : 1 < σ) (s : Finset ℕ) :
     ∑ n ∈ s, Λ n * (1 + (χ n).re) / (n : ℝ) ^ σ ≤
       -(logDeriv riemannZeta σ).re - (logDeriv (LFunction χ) σ).re :=
@@ -98,9 +103,9 @@ theorem sum_vonMangoldt_mul_one_add_re_div_rpow_le (hσ : 1 < σ) (s : Finset �
     (Real.rpow_nonneg n.cast_nonneg σ))
     (χ.hasSum_vonMangoldt_mul_one_add_re_div_rpow hσ)
 
-/-- **Weighted primes and the Landau combination.** For real `σ > 1` and `X ≥ 0`, the weighted
-prime sum `∑_{p ≤ X} (1 + re χ(p)) log p / p` is at most
-`X ^ (σ - 1) (-re ζ′/ζ(σ) - re L′/L(σ, χ))`. -/
+/-- *Weighted primes and the Landau combination.* For real $`\sigma > 1` and $`X \ge 0`, the
+weighted prime sum $`\sum_{p \le X} (1 + re \chi(p)) \log p / p` is at most
+$`X^{\sigma - 1} (-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi))`. -/
 theorem weightedPrimeSum_one_add_re_le (hσ : 1 < σ) {X : ℝ} (hX : 0 ≤ X) :
     TauCeti.weightedPrimeSum (fun p ↦ 1 + (χ p).re) X ≤
       X ^ (σ - 1) * (-(logDeriv riemannZeta σ).re - (logDeriv (LFunction χ) σ).re) := by
@@ -115,9 +120,9 @@ theorem weightedPrimeSum_one_add_re_le (hσ : 1 < σ) {X : ℝ} (hX : 0 ≤ X) :
         mul_le_mul_of_nonneg_left (χ.sum_vonMangoldt_mul_one_add_re_div_rpow_le hσ _)
           (Real.rpow_nonneg hX _)
 
-/-- **Split primes and the Landau combination.** For real `σ > 1` and `X ≥ 0`, the primes
-`p ≤ X` with `χ(p) = 1` satisfy
-`∑ log p / p ≤ (X ^ (σ - 1) / 2) (-re ζ′/ζ(σ) - re L′/L(σ, χ))`. -/
+/-- *Split primes and the Landau combination.* For real $`\sigma > 1` and $`X \ge 0`, the primes
+$`p \le X` with $`\chi(p) = 1` satisfy
+$`\sum \log p / p \le (X^{\sigma - 1} / 2) (-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi))`. -/
 theorem sum_primesLE_filter_eq_one_log_div_le (hσ : 1 < σ) {X : ℝ} (hX : 0 ≤ X) :
     ∑ p ∈ (Nat.primesLE ⌊X⌋₊).filter (fun p : ℕ ↦ χ (p : ZMod N) = 1), Real.log p / p ≤
       X ^ (σ - 1) / 2 * (-(logDeriv riemannZeta σ).re - (logDeriv (LFunction χ) σ).re) := by
@@ -135,8 +140,9 @@ theorem sum_primesLE_filter_eq_one_log_div_le (hσ : 1 < σ) {X : ℝ} (hX : 0 �
               (χ.one_add_re_nonneg p)
   linarith [χ.weightedPrimeSum_one_add_re_le hσ hX]
 
-/-- **Split primes at Landau's point.** For `X > 1` and `σ = 1 + 1 / log X`, the primes `p ≤ X`
-with `χ(p) = 1` satisfy `∑ log p / p ≤ (e / 2) (-re ζ′/ζ(σ) - re L′/L(σ, χ))`. -/
+/-- *Split primes at Landau's point.* For $`X > 1` and $`\sigma = 1 + 1 / \log X`, the primes
+$`p \le X` with $`\chi(p) = 1` satisfy
+$`\sum \log p / p \le (e / 2) (-re \zeta'/\zeta(\sigma) - re L'/L(\sigma, \chi))`. -/
 theorem sum_primesLE_filter_eq_one_log_div_le_exp_one {X : ℝ} (hX : 1 < X) :
     ∑ p ∈ (Nat.primesLE ⌊X⌋₊).filter (fun p : ℕ ↦ χ (p : ZMod N) = 1), Real.log p / p ≤
       Real.exp 1 / 2 * (-(logDeriv riemannZeta ((1 + (Real.log X)⁻¹ : ℝ) : ℂ)).re -
@@ -147,9 +153,10 @@ theorem sum_primesLE_filter_eq_one_log_div_le_exp_one {X : ℝ} (hX : 1 < X) :
   rwa [add_sub_cancel_left, Real.rpow_def_of_pos (zero_lt_one.trans hX),
     mul_inv_cancel₀ hlog.ne'] at h
 
-/-- **Split primes and the pole of `-ζ′/ζ`.** One absolute constant `C` satisfies, for every
-positive level `N`, every Dirichlet character `χ` of level `N` and every `X ≥ e`,
-`∑_{p ≤ X, χ(p) = 1} log p / p ≤ (e / 2) (log X + C - re L′/L(1 + 1 / log X, χ))`. -/
+/-- *Split primes and the pole of $`-\zeta'/\zeta`.* One absolute constant $`C` satisfies, for every
+positive level $`N`, every Dirichlet character $`\chi` of level $`N` and every $`X \ge e`,
+$`\sum_{p \le X, \chi(p) = 1} \log p / p \le (e / 2) (\log X + C - re L'/L(1 + 1 / \log X, \chi))`.
+-/
 theorem exists_sum_primesLE_filter_eq_one_log_div_le :
     ∃ C : ℝ, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (X : ℝ), Real.exp 1 ≤ X →
       ∑ p ∈ (Nat.primesLE ⌊X⌋₊).filter (fun p : ℕ ↦ χ (p : ZMod N) = 1), Real.log p / p ≤

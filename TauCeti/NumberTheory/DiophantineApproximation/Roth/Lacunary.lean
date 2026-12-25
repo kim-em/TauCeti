@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.Roth.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transcendence of lacunary series `∑ b ^ (-c ^ k)`
+# Transcendence of lacunary series $`\sum b^{-c^k}`
 
-For integers `b ≥ 2` and `c ≥ 2`, the series `ξ = ∑_{k ≥ 1} b ^ (-c ^ k)` is very well
-approximated by its partial sums: the sum of the terms with `k ≤ K` is a fraction with
-denominator `n = b ^ (c ^ K)`, and the remaining tail is positive and at most
-`2 b ^ (-c ^ (K + 1)) = 2 n ^ (-c)`. Hence `ξ` is a Liouville number with exponent `c`
-(`TauCeti.liouvilleWith_tsum_inv_pow_pow`), so it is irrational. When `c ≥ 3` the exponent
-exceeds `2`, and Roth's theorem in the form `IsAlgebraic.not_liouvilleWith` shows that `ξ` is
-transcendental (`TauCeti.transcendental_tsum_inv_pow_pow`). The case `c = 3` is Evertse's
-exercise.
+For integers $`b \ge 2` and $`c \ge 2`, the series $`\xi = \sum_{k \ge 1} b^{-c^k}` is very well
+approximated by its partial sums: the sum of the terms with $`k \le K` is a fraction with
+denominator $`n = b^{c^K}`, and the remaining tail is positive and at most
+$`2 b^{-c^{K + 1}} = 2 n^{-c}`. Hence $`\xi` is a Liouville number with exponent $`c`
+({forward}`TauCeti.liouvilleWith_tsum_inv_pow_pow`), so it is irrational. When $`c \ge 3` the
+exponent exceeds $`2`, and Roth's theorem in the form {name}`IsAlgebraic.not_liouvilleWith` shows
+that $`\xi` is transcendental ({forward}`TauCeti.transcendental_tsum_inv_pow_pow`). The case
+$`c = 3` is Evertse's exercise.
 
-Unlike Liouville's number `∑ b ^ (-k!)`, whose transcendence follows from Liouville's
-inequality, these series are only shown to be Liouville numbers with the fixed exponent `c`.
-Liouville's inequality then excludes algebraic numbers of degree less than `c` only, while Roth's
+Unlike Liouville's number $`\sum b^{-k!}`, whose transcendence follows from Liouville's
+inequality, these series are only shown to be Liouville numbers with the fixed exponent $`c`.
+Liouville's inequality then excludes algebraic numbers of degree less than $`c` only, while Roth's
 theorem excludes every algebraic number.
 
 ## Main results
 
-* `TauCeti.liouvilleWith_tsum_inv_pow_pow`: `∑_{k ≥ 1} b ^ (-c ^ k)` is a Liouville number with
-  exponent `c`.
-* `TauCeti.irrational_tsum_inv_pow_pow`: it is irrational when `c ≥ 2`.
-* `TauCeti.transcendental_tsum_inv_pow_pow`: it is transcendental when `c ≥ 3`.
+* {forward}`TauCeti.liouvilleWith_tsum_inv_pow_pow`: $`\sum_{k \ge 1} b^{-c^k}` is a Liouville
+  number with exponent $`c`.
+* {forward}`TauCeti.irrational_tsum_inv_pow_pow`: it is irrational when $`c \ge 2`.
+* {forward}`TauCeti.transcendental_tsum_inv_pow_pow`: it is transcendental when $`c \ge 3`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), chapter 6, Exercise 6.5.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), chapter 6, Exercise 6.5.
 -/
 
 public section
@@ -53,10 +56,13 @@ private theorem summable_inv_pow_pow (hb : 2 ≤ b) (hc : 2 ≤ c) :
     fun k ↦ pow_le_pow_of_le_one hr0 hr1.le ?_
   exact (Nat.lt_pow_self (by omega : 1 < c)).le.trans (Nat.pow_le_pow_right (by omega) k.le_succ)
 
-/-- The tail of the lacunary series after `K` terms is at most twice its first term.
+/-- The tail of the lacunary series after {lean}`K` terms is at most twice its first term.
 
-This follows the proof of `LiouvilleNumber.remainder_lt'` and `LiouvilleNumber.aux_calc` in
-Mathlib (comparison with a geometric series). -/
+This follows the proof of
+{name (scope := "Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber")}`LiouvilleNumber.remainder_lt'`
+and
+{name (scope := "Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber")}`LiouvilleNumber.aux_calc`
+in Mathlib (comparison with a geometric series). -/
 private theorem tsum_inv_pow_pow_add_le (hb : 2 ≤ b) (hc : 2 ≤ c) (K : ℕ) :
     ∑' k : ℕ, ((b : ℝ)⁻¹) ^ c ^ (k + K + 1) ≤ 2 * ((b : ℝ)⁻¹) ^ c ^ (K + 1) := by
   set r : ℝ := (b : ℝ)⁻¹
@@ -83,8 +89,8 @@ private theorem tsum_inv_pow_pow_add_le (hb : 2 ≤ b) (hc : 2 ≤ c) (K : ℕ) 
         simpa [r] using sub_one_div_inv_le_two (a := (b : ℝ)) (by exact_mod_cast hb)
     _ = 2 * r ^ c ^ (K + 1) := mul_comm _ _
 
-/-- The sum of the first `K` terms of the lacunary series is a fraction with denominator
-`b ^ (c ^ K)`. -/
+/-- The sum of the first {lean}`K` terms of the lacunary series is a fraction with denominator
+$`b^{c^K}`. -/
 private theorem sum_range_inv_pow_pow_eq (hb : 2 ≤ b) (hc : 1 ≤ c) (K : ℕ) :
     ∑ k ∈ range K, ((b : ℝ)⁻¹) ^ c ^ (k + 1) =
       ((∑ k ∈ range K, b ^ (c ^ K - c ^ (k + 1)) : ℕ) : ℝ) / ((b ^ c ^ K : ℕ) : ℝ) := by
@@ -95,10 +101,10 @@ private theorem sum_range_inv_pow_pow_eq (hb : 2 ≤ b) (hc : 1 ≤ c) (K : ℕ)
   rw [pow_sub₀ _ hb0 (Nat.pow_le_pow_right hc (mem_range.1 hk)), inv_pow]
   field_simp
 
-/-- **Lacunary series are Liouville numbers.** For integers `b ≥ 2` and `c`, the number
-`∑_{k ≥ 1} b ^ (-c ^ k)` is a Liouville number with exponent `c`. When `c ≥ 2`, its partial
-sums with denominator `n = b ^ (c ^ K)` approximate it within `3 / n ^ c`. When `c ≤ 1` the
-statement holds trivially, since every real number is a Liouville number with exponent `1`. -/
+/-- *Lacunary series are Liouville numbers.* For integers $`b \ge 2` and {lean}`c`, the number
+$`\sum_{k \ge 1} b^{-c^k}` is a Liouville number with exponent {lean}`c`. When $`c \ge 2`, its
+partial sums with denominator $`n = b^{c^K}` approximate it within $`3 / n^c`. When $`c \le 1` the
+statement holds trivially, since every real number is a Liouville number with exponent $`1`. -/
 theorem liouvilleWith_tsum_inv_pow_pow (hb : 2 ≤ b) (c : ℕ) :
     LiouvilleWith c (∑' k : ℕ, ((b : ℝ)⁻¹) ^ c ^ (k + 1)) := by
   rcases lt_or_ge c 2 with hc | hc
@@ -125,13 +131,13 @@ theorem liouvilleWith_tsum_inv_pow_pow (hb : 2 ≤ b) (c : ℕ) :
         gcongr
         norm_num
 
-/-- For integers `b ≥ 2` and `c ≥ 2`, the number `∑_{k ≥ 1} b ^ (-c ^ k)` is irrational. -/
+/-- For integers $`b \ge 2` and $`c \ge 2`, the number $`\sum_{k \ge 1} b^{-c^k}` is irrational. -/
 theorem irrational_tsum_inv_pow_pow (hb : 2 ≤ b) (hc : 2 ≤ c) :
     Irrational (∑' k : ℕ, ((b : ℝ)⁻¹) ^ c ^ (k + 1)) :=
   (liouvilleWith_tsum_inv_pow_pow hb c).irrational (by exact_mod_cast hc)
 
-/-- **Transcendence of lacunary series** (Evertse, Exercise 6.5, for `c = 3`). For integers
-`b ≥ 2` and `c ≥ 3`, the number `∑_{k ≥ 1} b ^ (-c ^ k)` is transcendental. -/
+/-- *Transcendence of lacunary series* (Evertse, Exercise 6.5, for $`c = 3`). For integers
+$`b \ge 2` and $`c \ge 3`, the number $`\sum_{k \ge 1} b^{-c^k}` is transcendental. -/
 theorem transcendental_tsum_inv_pow_pow (hb : 2 ≤ b) (hc : 3 ≤ c) :
     Transcendental ℚ (∑' k : ℕ, ((b : ℝ)⁻¹) ^ c ^ (k + 1)) := fun h ↦
   h.not_liouvilleWith (by exact_mod_cast hc) (liouvilleWith_tsum_inv_pow_pow hb c)

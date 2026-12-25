@@ -14,67 +14,76 @@ import TauCeti.NumberTheory.DiophantineApproximation.Roth.Auxiliary.NumberField
 import TauCeti.NumberTheory.DiophantineApproximation.Roth.IndexEstimate
 import TauCeti.NumberTheory.DiophantineApproximation.Roth.KeyInequality.NumberField
 import TauCeti.NumberTheory.DiophantineApproximation.Roth.Parameters
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roth's theorem over a number field
 
-Let `K` be a number field and `F` a finite extension of `K`, let `Sinf` and `Sfin` be finite sets
-of infinite and of finite places of `K`, and at each such place `v` let `w v` be an absolute value
-of `F` lying over `v` and `α v ∈ F` a target. **Roth's theorem over `K`** (Roth, Ridout, Lang;
-Bombieri–Gubler, Theorem 6.4.1) says that for `κ > 2` only finitely many `β ∈ K` satisfy
+Let $`K` be a number field and $`F` a finite extension of $`K`, let $`\mathrm{Sinf}` and
+$`\mathrm{Sfin}` be finite sets of infinite and of finite places of $`K`, and at each such place
+$`v` let $`w(v)` be an absolute value of $`F` lying over $`v` and $`\alpha v \in F` a target.
+*Roth's theorem over $`K`* (Roth, Ridout, Lang; Bombieri–Gubler, Theorem 6.4.1) says that for
+$`\kappa > 2` only finitely many $`\beta \in K` satisfy
 
-```text
+```
 (∏ v ∈ Sinf, min 1 (w v (β - α v)) ^ mult v) * ∏ v ∈ Sfin, min 1 (w v (β - α v)) ≤ H(β) ^ (-κ),
 ```
 
-with `H = mulHeight₁` the relative height (`NumberField.finite_setOf_prod_min_one_le`). This is
-the book's statement raised to the power `[K : ℚ]`.
+with $`H` = {name}`Height.mulHeight₁` the relative height
+({forward}`NumberField.finite_setOf_prod_min_one_le`). This is the book's statement raised to the
+power $`[K : \mathbb{Q}]`.
 
-It is the case of constant targets of a statement about chains of solutions. Fix `κ > 0`,
-`0 < ε ≤ 1 / 7`, a side `1 / N` of the approximation classes with `N > 0`, a number `m ≥ 1` of
-variables and a ratio `M`, related to `κ`, to the number `|S|` of places and to `[F : K]` by
+It is the case of constant targets of a statement about chains of solutions. Fix $`\kappa > 0`,
+$`0 < \varepsilon \le 1 / 7`, a side $`1 / N` of the approximation classes with $`N > 0`, a number
+$`m \ge 1` of variables and a ratio $`M`, related to $`\kappa`, to the number $`|S|` of places and
+to $`[F : K]` by
 
-* `1 + ε < (1 / 2 - 7 ε / 2) (1 - ε) (1 - |S| / N) κ`,
-* `[F : K] |S| exp (-6 m ε²) ≤ 1 / 2`, and
-* `σ M ≥ 2` for `σ = (5 ε / 4) ^ 2 ^ (m - 1)`.
+* $`1 + \varepsilon < (1 / 2 - 7 \varepsilon / 2) (1 - \varepsilon) (1 - |S| / N) \kappa`,
+* $`[F : K] |S| \exp (-6 m \varepsilon^2) \le 1 / 2`, and
+* $`\sigma M \ge 2` for $`\sigma = (5 \varepsilon / 4)^{2^{m - 1}}`.
 
-Then there is `L` such that no `(L, M)`-independent sequence of solutions lies in one approximation
-class of side `1 / N` (`NumberField.exists_forall_not_isHeightIndependent`). Since every infinite
-set of solutions contains such a sequence, by the pigeonhole principle on the finitely many
-classes and Northcott's theorem, this proves Roth's theorem.
+Then there is $`L` such that no $`(L, M)`-independent sequence of solutions lies in one
+approximation class of side $`1 / N` ({forward}`NumberField.exists_forall_not_isHeightIndependent`).
+Since every infinite set of solutions contains such a sequence, by the pigeonhole principle on the
+finitely many classes and Northcott's theorem, this proves Roth's theorem.
 
-The proof of the chain statement assembles the steps of Roth's method over `K`. For the first `m`
-terms `β 0, …, β (m - 1)` of the sequence, with logarithmic heights `h j`, the partial degrees are
-`d j = ⌊D / h j⌋₊` for `D` a large multiple of `h (m - 1)`.
+The proof of the chain statement assembles the steps of Roth's method over $`K`. For the first $`m`
+terms $`\beta 0, \ldots, \beta (m - 1)` of the sequence, with logarithmic heights $`h j`, the
+partial degrees are $`d j = \lfloor D / h j\rfloor_+` for $`D` a large multiple of $`h(m - 1)`.
 
-* The auxiliary polynomial over `K` (`TauCeti.exists_ne_zero_le_weightedIndex_logHeight_le`) gives
-  `P ≠ 0` of index at least `(1 / 2 - ε) m` at the point `(α v, …, α v)` of `F ^ m` for every place
-  `v`, whose height is at most a constant times `∑ j, d j`; the tail bound
-  `TauCeti.simplexVolume_le_exp_neg` and the second condition make room for the `|S|` points.
-* Roth's lemma (`TauCeti.weightedIndex_le_of_logHeight_le`) bounds the index of `P` at
-  `(β 0, …, β (m - 1))` by `5 m ε / 2`, since the heights grow by the factor `M`.
-* In one class `c` every local factor of `β j` at `v` is at most `H(β j) ^ (-κ c v / N)`, and
-  `∑ v, c v / N > 1 - |S| / N` (Bombieri–Gubler (6.9) and (6.10)). The key inequality
-  (`NumberField.mul_mul_sum_le_logHeight_add_of_weightedIndex_le`) then reads
-  `(1 / 2 - 7 ε / 2) (1 - ε) (1 - |S| / N) κ m ≤ m + C / L` for a constant `C` independent of the
-  sequence, which the first condition contradicts once `L ≥ C / ε`.
+* The auxiliary polynomial over $`K` ({name}`TauCeti.exists_ne_zero_le_weightedIndex_logHeight_le`)
+  gives $`P \ne 0` of index at least $`(1 / 2 - \varepsilon) m` at the point
+  $`(\alpha v, \ldots, \alpha v)` of $`F^m` for every place $`v`, whose height is at most a constant
+  times $`\sum_j d j`; the tail bound {name}`TauCeti.simplexVolume_le_exp_neg` and the second
+  condition make room for the $`|S|` points.
+* Roth's lemma ({name}`TauCeti.weightedIndex_le_of_logHeight_le`) bounds the index of $`P` at
+  $`(\beta 0, \ldots, \beta (m - 1))` by $`5 m \varepsilon / 2`, since the heights grow by the
+  factor $`M`.
+* In one class $`c` every local factor of $`\beta j` at $`v` is at most
+  $`H(\beta j)^{-\kappa c v / N}`, and $`\sum_v c v / N > 1 - |S| / N` (Bombieri–Gubler (6.9) and
+  (6.10)). The key inequality ({name}`NumberField.mul_mul_sum_le_logHeight_add_of_weightedIndex_le`)
+  then reads $`(1 / 2 - 7 \varepsilon / 2) (1 - \varepsilon) (1 - |S| / N) \kappa m \le m + C / L`
+  for a constant $`C` independent of the sequence, which the first condition contradicts once
+  $`L \ge C / \varepsilon`.
 
 ## Main results
 
-* `NumberField.exists_forall_not_isHeightIndependent`: no chain of solutions in one approximation
-  class grows quickly.
-* `NumberField.finite_setOf_prod_min_one_le`: Roth's theorem over a number field.
+* {forward}`NumberField.exists_forall_not_isHeightIndependent`: no chain of solutions in one
+  approximation class grows quickly.
+* {forward}`NumberField.finite_setOf_prod_min_one_le`: Roth's theorem over a number field.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Theorem 6.4.1 and its proof, 6.4.2–6.4.10.
-* K. F. Roth, *Rational approximations to algebraic numbers*, Mathematika 2 (1955), 1–20.
-* D. Ridout, *The p-adic generalization of the Thue–Siegel–Roth theorem*, Mathematika 5 (1958),
+* K. F. Roth, _Rational approximations to algebraic numbers_, Mathematika 2 (1955), 1–20.
+* D. Ridout, _The p-adic generalization of the Thue–Siegel–Roth theorem_, Mathematika 5 (1958),
   40–48.
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
-  (2022), §3.5, for the choice of the parameters `σ = (5 ε / 4) ^ 2 ^ (m - 1)` and
-  `d j = ⌊D / h j⌋₊`.
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+  (2022), §3.5, for the choice of the parameters $`\sigma = (5 \varepsilon / 4)^{2^{m - 1}}` and
+  $`d j = \lfloor D / h j\rfloor_+`.
 -/
 
 public section
@@ -87,11 +96,13 @@ variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Alge
   {Sinf : Finset (InfinitePlace K)} {Sfin : Finset (FinitePlace K)}
   {w : AbsoluteValue K ℝ → AbsoluteValue F ℝ}
 
-/-- **The auxiliary polynomial of Roth's theorem over `K`.** For `m ≥ 1` variables, `ε < 1 / 2` and
-`[F : K] |S| exp (-6 m ε²) ≤ 1 / 2`, once every partial degree `d j` is large enough there is a
-nonzero `P` with `degreeOf j P ≤ d j`, index at least `(1 / 2 - ε) m` at the point `(α v, …, α v)`
-for every place `v` of `Sinf` and `Sfin`, and `h(P) ≤ (2 ∑ v, h(α v) + [K : ℚ] log 2 + 1) ∑ j, d j`,
-with `h(α v)` relative to `F`. -/
+/-- *The auxiliary polynomial of Roth's theorem over {lean}`K`.* For $`m \ge 1` variables,
+$`\varepsilon < 1 / 2` and $`[F : K] |S| \exp (-6 m \varepsilon^2) \le 1 / 2`, once every partial
+degree $`d j` is large enough there is a nonzero $`P` with
+$`\operatorname{degreeOf}(j, P) \le d(j)`, index at least $`(1 / 2 - \varepsilon) m` at the point
+$`(\alpha v, \ldots, \alpha v)` for every place $`v` of {lean}`Sinf` and {lean}`Sfin`, and
+$`h(P) \le (2 \sum_v h(\alpha v) + [K : \mathbb{Q}] \log 2 + 1) \sum_j d j`, with $`h(\alpha v)`
+relative to {lean}`F`. -/
 private theorem exists_auxiliary (α : AbsoluteValue K ℝ → F) {m : ℕ} (hm : 0 < m) {ε : ℝ}
     (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hmε : finrank K F * (#Sinf + #Sfin) * exp (-(6 * m * ε ^ 2)) ≤ 1 / 2) :
@@ -117,8 +128,9 @@ private theorem exists_auxiliary (α : AbsoluteValue K ℝ → F) {m : ℕ} (hm 
   exact ⟨P, hP0, hPd, hPi, hPh.trans (div_mul_sum_sum_le hr (simplexVolume_nonneg _ _)
     (simplexVolume_le_one _ _) hrV (by positivity) _ (fun _ ↦ zero_le_logHeight₁ _) d)⟩
 
-/-- For an `(L, M)`-independent sequence `β` with `0 < L` and `2 ≤ M`, the partial degrees
-`⌊D / h(β j)⌋₊` of its first `m` terms sum to at most `2 D / L`. -/
+/-- For an $`(L, M)`-independent sequence {lean}`β` with $`0 < L` and $`2 \le M`, the partial
+degrees $`\lfloor D / h(\beta j)\rfloor_+` of its first {lean}`m` terms sum to at most
+{lean}`2 * D / L`. -/
 private theorem sum_floor_div_logHeight₁_le {m : ℕ} {L M D : ℝ} (hL : 0 < L) (hM : 2 ≤ M)
     (hD : 0 ≤ D) {β : ℕ → K} (hβ : IsHeightIndependent L M β) :
     ∑ j : Fin m, (⌊D / logHeight₁ (β j)⌋₊ : ℝ) ≤ 2 * D / L :=
@@ -126,11 +138,12 @@ private theorem sum_floor_div_logHeight₁_le {m : ℕ} {L M D : ℝ} (hL : 0 < 
     (sum_range_floor_div_le_two_mul_div hD hL hM hβ.le_logHeight₁_zero
       fun j _ ↦ hβ.mul_logHeight₁_le j)
 
-/-- **Roth's lemma along a chain.** Let `β` be `(L, M)`-independent, with `M ≥ 2` and `σ M ≥ 2`
-for `σ = (5 ε / 4) ^ 2 ^ (m - 1)`, and let `h j = h(β j) ≤ ε D` for `j < m`. If `P ≠ 0` has
-partial degrees at most `d j = ⌊D / h j⌋₊` and height at most `C ∑ j, d j`, and
-`L ≥ σ⁻¹ (5 C / 2 + 5 m [K : ℚ])`, then the index of `P` at `(β 0, …, β (m - 1))` with the weights
-`d` is at most `5 m ε / 2`. -/
+/-- *Roth's lemma along a chain.* Let {lean}`β` be $`(L, M)`-independent, with $`M \ge 2` and
+$`\sigma M \ge 2` for $`\sigma = (5 \varepsilon / 4)^{2^{m - 1}}`, and let
+$`h j = h(\beta j) \le \varepsilon D` for $`j < m`. If $`P \ne 0` has partial degrees at most
+$`d j = \lfloor D / h j\rfloor_+` and height at most $`C \sum_j d j`, and
+$`L \ge \sigma^{-1} (5 C / 2 + 5 m [K : \mathbb{Q}])`, then the index of {lean}`P` at
+$`(\beta 0, \ldots, \beta (m - 1))` with the weights $`d` is at most $`5 m \varepsilon / 2`. -/
 private theorem weightedIndex_le_of_isHeightIndependent {m : ℕ} [NeZero m] {ε : ℝ}
     (hε₀ : 0 < ε) (hε : ε ≤ 1 / 5) {M L C : ℝ} (hM : 2 ≤ (5 * ε / 4) ^ 2 ^ (m - 1) * M)
     (hM₂ : 2 ≤ M) (hL : ((5 * ε / 4) ^ 2 ^ (m - 1))⁻¹ * (5 * C / 2 + 5 * m * finrank ℚ K) ≤ L)
@@ -163,14 +176,15 @@ private theorem weightedIndex_le_of_isHeightIndependent {m : ℕ} [NeZero m] {ε
         (fun k ↦ (⌊D / logHeight₁ (β k)⌋₊ : ℝ)) m]))).le)
   rwa [two_mul_mul_rpow_inv_two_pow hε₀.le, Fintype.card_fin] at hR
 
-/-- **The key inequality along a chain in one approximation class.** Let `β` be a sequence of
-solutions of Roth's inequality with exponent `κ > 0` in one approximation class of side `1 / N`,
-with `H(β 0) > 1`. Let `P` have partial degrees at most `d j`, index at least `(1 / 2 - ε) m` at the
-point `(α v, …, α v)` for every place `v`, and index at most `5 m ε / 2` at
-`(β 0, …, β (m - 1))`. If `0 ≤ D ≤ d j h(β j)` for `j < m`, then
-`(1 / 2 - 7 ε / 2) m D (1 - |S| / N) κ` is at most
-`h(P) + [K : ℚ] log 2 ∑ j, d j + ∑ j, d j h(β j) + 2 C ∑ j, d j + 2 [K : ℚ] ∑ j, log (d j + 1)`,
-where `C = ∑ v, mult v log (2 max (w v (α v), 1))`. -/
+/-- *The key inequality along a chain in one approximation class.* Let {lean}`β` be a sequence of
+solutions of Roth's inequality with exponent $`\kappa > 0` in one approximation class of side
+$`1 / N`, with $`H(\beta 0) > 1`. Let {lean}`P` have partial degrees at most $`d j`, index at least
+$`(1 / 2 - \varepsilon) m` at the point $`(\alpha v, \ldots, \alpha v)` for every place $`v`, and
+index at most $`5 m \varepsilon / 2` at $`(\beta 0, \ldots, \beta (m - 1))`. If
+$`0 \le D \le d j h(\beta j)` for $`j < m`, then
+$`(1 / 2 - 7 \varepsilon / 2) m D (1 - |S| / N) \kappa` is at most
+$`h(P) + [K : \mathbb{Q}] \log 2 \sum_j d j + \sum_j d j \, h(\beta j) + 2 C \sum_j d j + 2 [K : \mathbb{Q}] \sum_j \log(d j + 1)`,
+where $`C = \sum_v \operatorname{mult}(v) \log(2 \max(w(v)(\alpha v), 1))`. -/
 private theorem mul_mul_le_of_approxClass_eq
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     (α : AbsoluteValue K ℝ → F) {κ ε : ℝ} (hκ : 0 < κ) (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / 7) {N : ℕ}
@@ -210,14 +224,16 @@ private theorem mul_mul_le_of_approxClass_eq
   refine le_trans (le_of_eq (by ring)) (le_trans (mul_le_mul_of_nonneg_left hθsum ?_) hkey)
   exact mul_nonneg (by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]) hD
 
-/-- **No chain of solutions in one approximation class** (Bombieri–Gubler, Theorem 6.4.1, Steps
-0–V of the proof). Let `w v` lie over `v` at every place of `Sinf` and `Sfin`, and let `|S|` be
-the number of these places. Let `0 < κ`, `0 < ε ≤ 1 / 7`, `0 < N` and `0 < m` satisfy
-`1 + ε < (1 / 2 - 7 ε / 2) (1 - ε) (1 - |S| / N) κ` and `[F : K] |S| exp (-6 m ε²) ≤ 1 / 2`, and
-let `σ M ≥ 2` for `σ = (5 ε / 4) ^ 2 ^ (m - 1)`. Then there is `L` such that no
-`(L, M)`-independent sequence of solutions `β j ∈ K` of Roth's inequality
-`∏ v, min 1 (w v (β j - α v)) ^ weight ≤ H(β j) ^ (-κ)` lies in one approximation class of side
-`1 / N`. -/
+/-- *No chain of solutions in one approximation class* (Bombieri–Gubler, Theorem 6.4.1, Steps 0–V of
+the proof). Let $`w(v)` lie over $`v` at every place of {lean}`Sinf` and {lean}`Sfin`, and let
+$`|S|` be the number of these places. Let $`0 < \kappa`, $`0 < \varepsilon \le 1 / 7`, $`0 < N` and
+$`0 < m` satisfy
+$`1 + \varepsilon < (1 / 2 - 7 \varepsilon / 2) (1 - \varepsilon) (1 - |S| / N) \kappa` and
+$`[F : K] |S| \exp (-6 m \varepsilon^2) \le 1 / 2`, and let $`\sigma M \ge 2` for
+$`\sigma = (5 \varepsilon / 4)^{2^{m - 1}}`. Then there is $`L` such that no $`(L, M)`-independent
+sequence of solutions $`\beta j \in K` of Roth's inequality
+$`\prod_v \min(1, w(v)(\beta j - \alpha v))^{\mathrm{weight}} \le H(\beta j)^{-\kappa}` lies in one
+approximation class of side $`1 / N`. -/
 theorem exists_forall_not_isHeightIndependent
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)
     (α : AbsoluteValue K ℝ → F) {κ ε : ℝ} (hκ : 0 < κ) (hε₀ : 0 < ε) (hε : ε ≤ 1 / 7) {N : ℕ}
@@ -280,13 +296,13 @@ theorem exists_forall_not_isHeightIndependent
     _ = m * D + C₂ * sd := by ring
     _ ≤ (1 + ε) * (m * D) := by linarith
 
-/-- **Roth's theorem over a number field** (Roth 1955; Ridout 1958; Lang; Bombieri–Gubler,
-Theorem 6.4.1). Let `F` be a finite extension of the number field `K`, let `Sinf` and `Sfin` be
-finite sets of infinite and of finite places of `K`, and at each such place `v` let `w v` be an
-absolute value of `F` lying over `v` and `α v ∈ F`. For `κ > 2`, only finitely many `β ∈ K`
-satisfy
-`(∏ v ∈ Sinf, min 1 (w v (β - α v)) ^ mult v) * ∏ v ∈ Sfin, min 1 (w v (β - α v)) ≤ H(β) ^ (-κ)`,
-with `H` the height relative to `K`. -/
+/-- *Roth's theorem over a number field* (Roth 1955; Ridout 1958; Lang; Bombieri–Gubler, Theorem
+6.4.1). Let {lean}`F` be a finite extension of the number field {lean}`K`, let {lean}`Sinf` and
+{lean}`Sfin` be finite sets of infinite and of finite places of {lean}`K`, and at each such place
+$`v` let $`w(v)` be an absolute value of {lean}`F` lying over $`v` and $`\alpha v \in F`. For
+$`\kappa > 2`, only finitely many $`\beta \in K` satisfy
+$`\left(\prod_{v \in \mathrm{Sinf}} \min(1, w(v)(\beta - \alpha v))^{\operatorname{mult}(v)}\right) \prod_{v \in \mathrm{Sfin}} \min(1, w(v)(\beta - \alpha v)) \le H(\beta)^{-\kappa}`,
+with $`H` the height relative to {lean}`K`. -/
 theorem finite_setOf_prod_min_one_le (Sinf : Finset (InfinitePlace K))
     (Sfin : Finset (FinitePlace K)) (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
     (hwInf : ∀ v ∈ Sinf, (w v.val).LiesOver v.val) (hwFin : ∀ v ∈ Sfin, (w v.val).LiesOver v.val)

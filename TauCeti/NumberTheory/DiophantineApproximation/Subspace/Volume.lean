@@ -19,71 +19,97 @@ import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ModuleCovolume
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.MulVolume
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume and covolume of approximation domains
 
-An approximation domain `TauCeti.NumberField.approxDomain S₀ L c Q` in `ι → K` separates into a
-finite-place `𝓞 K`-submodule `TauCeti.NumberField.approxModule S₀ L c Q` and an infinite-place
-convex body `TauCeti.NumberField.approxBody L c Q` in `ι → mixedSpace K`. When the linear forms
-`L v` are linearly independent at every infinite place and every `v ∈ S₀`, and `0 < Q`, the mixed
-image of `approxModule` is a full `ℤ`-lattice in `ι → mixedSpace K` and `approxBody` is a compact
-symmetric convex neighbourhood of the origin. Geometry-of-numbers arguments on `approxDomain` hinge
-on comparing the Lebesgue volume of the body with the covolume of the lattice as `Q` grows.
+An approximation domain {name}`TauCeti.NumberField.approxDomain` S₀ L c Q in $`\iota \to K`
+separates into a finite-place $`\mathcal{O} K`-submodule {name}`TauCeti.NumberField.approxModule` S₀
+L c Q and an infinite-place convex body {name}`TauCeti.NumberField.approxBody` L c Q in
+$`\iota \to \operatorname{mixedSpace}(K)`. When the linear forms $`L(v)` are linearly independent at
+every infinite place and every $`v \in S_0`, and $`0 < Q`, the mixed image of
+{name (full := TauCeti.NumberField.approxModule)}`approxModule` is a full $`\mathbb{Z}`-lattice in
+$`\iota \to \operatorname{mixedSpace}(K)` and
+{name (full := TauCeti.NumberField.approxBody)}`approxBody` is a compact symmetric convex
+neighbourhood of the origin. Geometry-of-numbers arguments on
+{name (full := TauCeti.NumberField.approxDomain)}`approxDomain` hinge on comparing the Lebesgue
+volume of the body with the covolume of the lattice as $`Q` grows.
 
-At the infinite places, `approxBody L c Q` is the preimage of a product of closed-ball boxes in
-`mixedSpace K` under a single `mixedSpace K`-linear endomorphism of `ι → mixedSpace K` whose
-`(i, j)` entry collects the `w`-embeddings of `L w i (Pi.basisFun K ι j)`. By
-`LinearMap.det_restrictScalars`, its real determinant is the `ℝ`-algebra norm of its `mixedSpace K`
-determinant, with absolute value `∏ w, w (det (L w)) ^ w.mult`, giving an exact volume formula with
-no coordinate splitting place by place.
+At the infinite places, $`\operatorname{approxBody}(L, c, Q)` is the preimage of a product of
+closed-ball boxes in $`\operatorname{mixedSpace}(K)` under a single
+$`\operatorname{mixedSpace}(K)`-linear endomorphism of $`\iota \to \operatorname{mixedSpace}(K)`
+whose $`(i, j)` entry collects the $`w`-embeddings of $`L(w)_i(e_j)`, with $`e_j` the $`j`-th
+standard basis vector. By {name}`LinearMap.det_restrictScalars`, its real determinant is the
+$`\mathbb{R}`-algebra norm of its $`\operatorname{mixedSpace}(K)` determinant, with absolute value
+$`\prod_w w(\det(L(w)))^{\operatorname{mult}(w)}`, giving an exact volume formula with no coordinate
+splitting place by place.
 
-At the finite places, a real bound `Q ^ c v i` need not lie in the discrete value group of `v`, so
-the condition `v (L v i x) ≤ Q ^ c v i` is equivalent to `v (L v i x) ≤ v.floorValue (Q ^ c v i)`.
-Evaluating `Submodule.covolume_mixedImage` place by place shows that the largest value of `v` on
-determinants of `card ι` vectors of `approxModule` is `1` outside `S₀` and
-`v (det (L v))⁻¹ * ∏ i, v.floorValue (Q ^ c v i)` on `S₀`. Consequently, the covolume is an exact
-product in the rounded bounds `v.floorValue (Q ^ c v i)`, whereas passing to the unrounded real
-powers `Q ^ c v i` loses at most a factor of `∏ v ∈ S₀, N 𝔭_v ^ card ι`. At the `2`-adic place of
-`ℚ` in one variable with `L = id`, `c = 1` and `Q = 3 / 2`, the module is `ℤ` of covolume `1`
-rather than `(3 / 2)⁻¹ = 2 / 3`.
+At the finite places, a real bound $`Q^c v i` need not lie in the discrete value group of $`v`, so
+the condition $`v(L(v, i, x)) \le Q^{c(v, i)}` is equivalent to
+$`v(L(v, i, x)) \le \operatorname{floorValue}_v(Q^{c(v, i)})`. Evaluating
+{name}`Submodule.covolume_mixedImage` place by place shows that the largest value of $`v` on
+determinants of $`\operatorname{card} \iota` vectors of
+{name (full := TauCeti.NumberField.approxModule)}`approxModule` is $`1` outside $`S_0` and
+$`v(\det(L(v)))^{-1} \cdot \prod_i \operatorname{floorValue}_v(Q^{c(v, i)})` on $`S_0`.
+Consequently, the covolume is an exact product in the rounded bounds
+$`\operatorname{floorValue}_v(Q^{c(v, i)})`, whereas passing to the unrounded real powers $`Q^c v i`
+loses at most a factor of $`\prod_{v \in S_0} (N \mathfrak{p}_v)^{\operatorname{card} \iota}`. At
+the $`2`-adic place of $`\mathbb{Q}` in one variable with $`L = \operatorname{id}`, $`c = 1` and
+$`Q = 3 / 2`, the module is $`\mathbb{Z}` of covolume $`1` rather than $`(3 / 2)^{-1} = 2 / 3`.
 
-No public declaration in this file assumes `DecidableEq ι`: determinants of families of linear forms
-on `ι → K` are written as `LinearMap.det (LinearMap.pi (L v))`.
+No public declaration in this file assumes {forward_lean}`DecidableEq ι`: determinants of families
+of linear forms on $`\iota \to K` are written as {name}`LinearMap.det` of {name}`LinearMap.pi`
+applied to $`L(v)`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.approxWeight S₀ c`: the weight
-  `∑ v : InfinitePlace K, v.mult * ∑ i, c v.1 i + ∑ v ∈ S₀, ∑ i, c v.1 i`, the total exponent of
-  `Q` across all local bounds.
-* `TauCeti.NumberField.approxAbsWeight S₀ c`: the absolute weight, the same sum over `|c v.1 i|`.
-* `TauCeti.NumberField.approxConst S₀ L`: the `Q`-independent leading constant in the
-  volume-to-covolume ratio, namely `2 ^ (r₁ · card ι) · π ^ (r₂ · card ι)` divided by
-  `covol (𝓞 K) ^ card ι` and the local determinants at all infinite places and at `S₀`.
+* {forward}`TauCeti.NumberField.approxWeight` S₀ c: the weight
+  $`\sum_{v : \operatorname{InfinitePlace}(K)} \operatorname{mult}(v) \cdot \sum_i c(v, i) + \sum_{v \in S_0} \sum_i c(v, i)`,
+  the total exponent of $`Q` across all local bounds.
+* {forward}`TauCeti.NumberField.approxAbsWeight` S₀ c: the absolute weight, the same sum over
+  $`|c(v, i)|`.
+* {forward}`TauCeti.NumberField.approxConst` S₀ L: the $`Q`-independent leading constant in the
+  volume-to-covolume ratio, namely
+  $`2^{r_1 \cdot \operatorname{card} \iota} \cdot \pi^{r_2 \cdot \operatorname{card} \iota}` divided
+  by $`\operatorname{covol}(\mathcal{O} K)^{\operatorname{card} \iota}` and the local determinants
+  at all infinite places and at $`S_0`.
 
 ## Main results
 
-* `TauCeti.NumberField.rpow_approxWeight`: for `0 < Q`, `Q ^ approxWeight S₀ c` equals the product
-  of `(∏ i, Q ^ c v.1 i) ^ v.mult` over infinite places times `∏ v ∈ S₀, ∏ i, Q ^ c v.1 i`.
-* `TauCeti.NumberField.covolume_approxLattice`: for `0 < Q`, the covolume of
-  `(approxModule S₀ L c Q).mixedImage` is
-  `(∏ v ∈ S₀, v (det (L v)) * ∏ i, (v.floorValue (Q ^ c v.1 i))⁻¹) * covol (𝓞 K) ^ card ι`.
-* `TauCeti.NumberField.volume_approxBody` and `TauCeti.NumberField.volume_real_approxBody`: the
-  `ℝ≥0∞`- and `ℝ`-valued volumes of `approxBody L c Q`.
-* `TauCeti.NumberField.approxConst_eq_discr`: `approxConst S₀ L` expressed in terms of `discr K`.
-* `TauCeti.NumberField.volume_div_covolume_eq` and `TauCeti.NumberField.volume_div_covolume_empty`:
-  the exact ratio `vol (approxBody) / covol (approxModule.mixedImage)` in terms of `floorValue`,
-  specializing when `S₀ = ∅` to `approxConst ∅ L * Q ^ approxWeight ∅ c`.
-* `TauCeti.NumberField.volume_div_covolume_le` and `TauCeti.NumberField.le_volume_div_covolume`:
-  two-sided comparison of `vol (approxBody) / covol (approxModule.mixedImage)` with
-  `Q ^ approxWeight S₀ c`, sharp up to `∏ v ∈ S₀, N 𝔭_v ^ card ι`.
+* {forward}`TauCeti.NumberField.rpow_approxWeight`: for $`0 < Q`,
+  $`Q^{\operatorname{approxWeight}(S_0, c)}` equals the product of
+  $`\left(\prod_i Q^{c(v, i)}\right)^{\operatorname{mult}(v)}` over infinite places times
+  $`\prod_{v \in S_0} \prod_i Q^{c(v, i)}`.
+* {forward}`TauCeti.NumberField.covolume_approxLattice`: for $`0 < Q`, the covolume of
+  $`\operatorname{mixedImage}(\operatorname{approxModule}(S_0, L, c, Q))` is
+  $`\left(\prod_{v \in S_0} v(\det(L(v))) \cdot \prod_i \operatorname{floorValue}_v(Q^{c(v, i)})^{-1}\right) \cdot \operatorname{covol}(\mathcal{O} K)^{\operatorname{card} \iota}`.
+* {forward}`TauCeti.NumberField.volume_approxBody` and
+  {forward}`TauCeti.NumberField.volume_real_approxBody`: the $`\mathbb{R}\ge0\infty`- and
+  $`\mathbb{R}`-valued volumes of $`\operatorname{approxBody}(L, c, Q)`.
+* {forward}`TauCeti.NumberField.approxConst_eq_discr`: $`\operatorname{approxConst}(S_0, L)`
+  expressed in terms of $`\operatorname{discr}(K)`.
+* {forward}`TauCeti.NumberField.volume_div_covolume_eq` and
+  {forward}`TauCeti.NumberField.volume_div_covolume_empty`: the exact ratio
+  $`\operatorname{vol}(\operatorname{approxBody}) / \operatorname{covol}(\operatorname{mixedImage}(\operatorname{approxModule}))`
+  in terms of {name (full := NumberField.FinitePlace.floorValue)}`floorValue`, specializing when
+  $`S_0 = \emptyset` to
+  $`\operatorname{approxConst}(\emptyset, L) \cdot Q^{\operatorname{approxWeight}(\emptyset, c)}`.
+* {forward}`TauCeti.NumberField.volume_div_covolume_le` and
+  {forward}`TauCeti.NumberField.le_volume_div_covolume`: two-sided comparison of
+  $`\operatorname{vol}(\operatorname{approxBody}) / \operatorname{covol}(\operatorname{mixedImage}(\operatorname{approxModule}))`
+  with $`Q^{\operatorname{approxWeight}(S_0, c)}`, sharp up to
+  $`\prod_{v \in S_0} (N \mathfrak{p}_v)^{\operatorname{card} \iota}`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.6, Lemma 7.5.7 and Corollary 7.5.8.
 * The statements and proof architecture follow Ralf Stephan's
-  `DiophantineApproximation/ApproximationVolume.lean` in `rwst/Subspace-Theorems` (Apache 2.0).
+  DiophantineApproximation/ApproximationVolume.lean in
+  [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (Apache 2.0).
 -/
 
 public section
@@ -102,60 +128,62 @@ section Weight
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- **The weight of an exponent family** on `S₀` and the infinite places (Bombieri–Gubler 7.5.6):
-the total exponent `∑ v : InfinitePlace K, v.mult * ∑ i, c v.1 i + ∑ v ∈ S₀, ∑ i, c v.1 i` of `Q`
-in the product of all local bounds of `approxDomain S₀ L c Q`. -/
+/-- *The weight of an exponent family* on {lean}`S₀` and the infinite places (Bombieri–Gubler
+7.5.6): the total exponent
+{lean}`∑ v : InfinitePlace K, v.mult * ∑ i, c v.1 i + ∑ v ∈ S₀, ∑ i, c v.1 i` of $`Q` in the product
+of all local bounds of $`\operatorname{approxDomain}(S_0, L, c, Q)`. -/
 def approxWeight (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) : ℝ :=
   ∑ v : InfinitePlace K, (v.mult : ℝ) * ∑ i, c v.val i + ∑ v ∈ S₀, ∑ i, c v.val i
 
-/-- **The absolute weight of an exponent family** on `S₀` and the infinite places: the weight of
-`fun v i ↦ |c v i|`. -/
+/-- *The absolute weight of an exponent family* on {lean}`S₀` and the infinite places: the weight of
+{lean}`fun v i ↦ |c v i|`. -/
 def approxAbsWeight (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) : ℝ :=
   ∑ v : InfinitePlace K, (v.mult : ℝ) * ∑ i, |c v.val i| + ∑ v ∈ S₀, ∑ i, |c v.val i|
 
-/-- Explicit sum formula for `approxWeight`. -/
+/-- Explicit sum formula for {name}`approxWeight`. -/
 theorem approxWeight_def (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxWeight S₀ c =
       ∑ v : InfinitePlace K, (v.mult : ℝ) * ∑ i, c v.val i + ∑ v ∈ S₀, ∑ i, c v.val i := by
   rfl
 
-/-- Explicit sum formula for `approxAbsWeight`. -/
+/-- Explicit sum formula for {name}`approxAbsWeight`. -/
 theorem approxAbsWeight_def (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxAbsWeight S₀ c =
       ∑ v : InfinitePlace K, (v.mult : ℝ) * ∑ i, |c v.val i| + ∑ v ∈ S₀, ∑ i, |c v.val i| := by
   rfl
 
-/-- The absolute weight is the weight of the pointwise absolute value of `c`. -/
+/-- The absolute weight is the weight of the pointwise absolute value of {lean}`c`. -/
 theorem approxAbsWeight_eq_approxWeight_abs (S₀ : Finset (FinitePlace K))
     (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxAbsWeight S₀ c = approxWeight S₀ fun v i ↦ |c v i| := by
   rfl
 
-/-- The weight of the zero exponent family is `0`. -/
+/-- The weight of the zero exponent family is $`0`. -/
 @[simp]
 theorem approxWeight_zero (S₀ : Finset (FinitePlace K)) :
     approxWeight S₀ (0 : AbsoluteValue K ℝ → ι → ℝ) = 0 := by
   simp [approxWeight]
 
-/-- The absolute weight of the zero exponent family is `0`. -/
+/-- The absolute weight of the zero exponent family is $`0`. -/
 @[simp]
 theorem approxAbsWeight_zero (S₀ : Finset (FinitePlace K)) :
     approxAbsWeight S₀ (0 : AbsoluteValue K ℝ → ι → ℝ) = 0 := by
   simp [approxAbsWeight]
 
-/-- Over an empty index type, `approxWeight` vanishes. -/
+/-- Over an empty index type, {name}`approxWeight` vanishes. -/
 @[simp]
 theorem approxWeight_isEmpty [IsEmpty ι] (S₀ : Finset (FinitePlace K))
     (c : AbsoluteValue K ℝ → ι → ℝ) : approxWeight S₀ c = 0 := by
   simp [approxWeight]
 
-/-- Over an empty index type, `approxAbsWeight` vanishes. -/
+/-- Over an empty index type, {name}`approxAbsWeight` vanishes. -/
 @[simp]
 theorem approxAbsWeight_isEmpty [IsEmpty ι] (S₀ : Finset (FinitePlace K))
     (c : AbsoluteValue K ℝ → ι → ℝ) : approxAbsWeight S₀ c = 0 := by
   simp [approxAbsWeight]
 
-/-- `approxWeight S₀ c` depends on `c` only at the infinite places and the places of `S₀`. -/
+/-- {name}`approxWeight` {lean}`S₀` $`c` depends on $`c` only at the infinite places and the places
+of {lean}`S₀`. -/
 theorem approxWeight_congr {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ}
     (hInf : ∀ (v : InfinitePlace K) (i : ι), c₁ v.val i = c₂ v.val i)
     (hFin : ∀ v ∈ S₀, ∀ i : ι, c₁ v.val i = c₂ v.val i) :
@@ -165,7 +193,9 @@ theorem approxWeight_congr {S₀ : Finset (FinitePlace K)} {c₁ c₂ : Absolute
   · exact Finset.sum_congr rfl fun v _ ↦ by simp_rw [hInf v]
   · exact Finset.sum_congr rfl fun v hv ↦ Finset.sum_congr rfl fun i _ ↦ hFin v hv i
 
-/-- `approxAbsWeight S₀ c` depends on `c` only at the infinite places and the places of `S₀`. -/
+/-- {name}`approxAbsWeight` {lean}`S₀` $`c` depends on $`c` only at the infinite places and the
+places of {lean}`S₀`.
+-/
 theorem approxAbsWeight_congr {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ}
     (hInf : ∀ (v : InfinitePlace K) (i : ι), c₁ v.val i = c₂ v.val i)
     (hFin : ∀ v ∈ S₀, ∀ i : ι, c₁ v.val i = c₂ v.val i) :
@@ -174,25 +204,27 @@ theorem approxAbsWeight_congr {S₀ : Finset (FinitePlace K)} {c₁ c₂ : Absol
   exact approxWeight_congr (fun v i ↦ congrArg abs (hInf v i))
     fun v hv i ↦ congrArg abs (hFin v hv i)
 
-/-- `approxWeight S₀` is additive in the exponent family. -/
+/-- {lean}`(approxWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` is additive in the exponent family.
+-/
 theorem approxWeight_add (S₀ : Finset (FinitePlace K)) (c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ) :
     approxWeight S₀ (c₁ + c₂) = approxWeight S₀ c₁ + approxWeight S₀ c₂ := by
   simp only [approxWeight, Pi.add_apply, Finset.sum_add_distrib, mul_add]
   ring
 
-/-- `approxWeight S₀` commutes with negation. -/
+/-- {lean}`(approxWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` commutes with negation. -/
 @[simp]
 theorem approxWeight_neg (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxWeight S₀ (-c) = -approxWeight S₀ c := by
   simp only [approxWeight, Pi.neg_apply, Finset.sum_neg_distrib, mul_neg]
   ring
 
-/-- `approxWeight S₀` commutes with subtraction. -/
+/-- {lean}`(approxWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` commutes with subtraction. -/
 theorem approxWeight_sub (S₀ : Finset (FinitePlace K)) (c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ) :
     approxWeight S₀ (c₁ - c₂) = approxWeight S₀ c₁ - approxWeight S₀ c₂ := by
   rw [sub_eq_add_neg, approxWeight_add, approxWeight_neg, sub_eq_add_neg]
 
-/-- `approxWeight S₀` is homogeneous with respect to real scalar multiplication. -/
+/-- {lean}`(approxWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` is homogeneous with respect to real
+scalar multiplication. -/
 theorem approxWeight_smul (S₀ : Finset (FinitePlace K)) (r : ℝ)
     (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxWeight S₀ (r • c) = r * approxWeight S₀ c := by
@@ -201,13 +233,14 @@ theorem approxWeight_smul (S₀ : Finset (FinitePlace K)) (r : ℝ)
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun v _ ↦ by ring
 
-/-- `approxAbsWeight S₀` is invariant under negation. -/
+/-- {lean}`(approxAbsWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` is invariant under negation. -/
 @[simp]
 theorem approxAbsWeight_neg (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxAbsWeight S₀ (-c) = approxAbsWeight S₀ c := by
   simp [approxAbsWeight]
 
-/-- `approxAbsWeight S₀` scales by `|r|` under scalar multiplication by `r`. -/
+/-- {lean}`(approxAbsWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` scales by $`|r|` under scalar
+multiplication by {lean}`r`. -/
 theorem approxAbsWeight_smul (S₀ : Finset (FinitePlace K)) (r : ℝ)
     (c : AbsoluteValue K ℝ → ι → ℝ) :
     approxAbsWeight S₀ (r • c) = |r| * approxAbsWeight S₀ c := by
@@ -217,8 +250,8 @@ theorem approxAbsWeight_smul (S₀ : Finset (FinitePlace K)) (r : ℝ)
   ext v i
   simp [abs_mul]
 
-/-- `approxWeight S₀` is monotone with respect to pointwise inequalities at the infinite places and
-`S₀`. -/
+/-- {lean}`(approxWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)` is monotone with respect to
+pointwise inequalities at the infinite places and {lean}`S₀`. -/
 theorem approxWeight_mono {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ}
     (hInf : ∀ (v : InfinitePlace K) (i : ι), c₁ v.val i ≤ c₂ v.val i)
     (hFin : ∀ v ∈ S₀, ∀ i : ι, c₁ v.val i ≤ c₂ v.val i) :
@@ -228,19 +261,20 @@ theorem approxWeight_mono {S₀ : Finset (FinitePlace K)} {c₁ c₂ : AbsoluteV
     (Finset.sum_le_sum fun v hv ↦ Finset.sum_le_sum fun i _ ↦ hFin v hv i)
   exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ hInf v i) (Nat.cast_nonneg _)
 
-/-- `approxWeight S₀ c` is nonnegative when `c` is nonnegative at the infinite places and `S₀`. -/
+/-- {lean}`approxWeight S₀ c` is nonnegative when {lean}`c` is nonnegative at the infinite places
+and {lean}`S₀`. -/
 theorem approxWeight_nonneg {S₀ : Finset (FinitePlace K)} {c : AbsoluteValue K ℝ → ι → ℝ}
     (hInf : ∀ (v : InfinitePlace K) (i : ι), 0 ≤ c v.val i)
     (hFin : ∀ v ∈ S₀, ∀ i : ι, 0 ≤ c v.val i) : 0 ≤ approxWeight S₀ c := by
   simpa using approxWeight_mono (c₁ := 0) hInf hFin
 
-/-- `approxAbsWeight S₀ c` is always nonnegative. -/
+/-- {lean}`approxAbsWeight S₀ c` is always nonnegative. -/
 theorem approxAbsWeight_nonneg (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ) :
     0 ≤ approxAbsWeight S₀ c := by
   rw [approxAbsWeight_eq_approxWeight_abs]
   exact approxWeight_nonneg (fun _ _ ↦ abs_nonneg _) fun _ _ _ ↦ abs_nonneg _
 
-/-- The absolute value of `approxWeight S₀ c` is bounded by `approxAbsWeight S₀ c`. -/
+/-- The absolute value of {lean}`approxWeight S₀ c` is bounded by {lean}`approxAbsWeight S₀ c`. -/
 theorem abs_approxWeight_le_approxAbsWeight (S₀ : Finset (FinitePlace K))
     (c : AbsoluteValue K ℝ → ι → ℝ) :
     |approxWeight S₀ c| ≤ approxAbsWeight S₀ c := by
@@ -248,14 +282,14 @@ theorem abs_approxWeight_le_approxAbsWeight (S₀ : Finset (FinitePlace K))
   exact ⟨approxWeight_mono (fun _ _ ↦ neg_abs_le _) fun _ _ _ ↦ neg_abs_le _,
     approxWeight_mono (fun _ _ ↦ le_abs_self _) fun _ _ _ ↦ le_abs_self _⟩
 
-/-- Triangle inequality for `approxAbsWeight S₀`. -/
+/-- Triangle inequality for {lean}`(approxAbsWeight S₀ : (AbsoluteValue K ℝ → ι → ℝ) → ℝ)`. -/
 theorem approxAbsWeight_add_le (S₀ : Finset (FinitePlace K)) (c₁ c₂ : AbsoluteValue K ℝ → ι → ℝ) :
     approxAbsWeight S₀ (c₁ + c₂) ≤ approxAbsWeight S₀ c₁ + approxAbsWeight S₀ c₂ := by
   rw [approxAbsWeight_eq_approxWeight_abs, approxAbsWeight_eq_approxWeight_abs S₀ c₁,
     approxAbsWeight_eq_approxWeight_abs S₀ c₂, ← approxWeight_add]
   exact approxWeight_mono (fun _ _ ↦ abs_add_le _ _) fun _ _ _ ↦ abs_add_le _ _
 
-/-- **A positive level raised to `approxWeight` splits into the local bounds.** -/
+/-- *A positive level raised to {name}`approxWeight` splits into the local bounds.* -/
 theorem rpow_approxWeight (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     {Q : ℝ} (hQ : 0 < Q) :
     Q ^ approxWeight S₀ c =
@@ -275,9 +309,9 @@ section Covolume
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*}
 
-/-- Finitely many vectors `y k : ι → K` and forms `L w i` are bounded at every finite place `w`:
-there is a single nonnegative `R w` with `w (L w i (y k)) ≤ R w * |Q| ^ c w i` and
-`w (y k j) ≤ R w`. -/
+/-- Finitely many vectors $`y k : \iota \to K` and forms $`L(w, i)` are bounded at every finite
+place $`w`: there is a single nonnegative $`R(w)` with
+$`w(L(w, i, y(k))) \le R(w) \cdot |Q|^{c(w, i)}` and $`w(y(k, j)) \le R(w)`. -/
 private theorem exists_forall_form_coord_le [Finite ι]
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ}
     (hQ : Q ≠ 0) (y : ι → ι → K) :
@@ -291,9 +325,9 @@ private theorem exists_forall_form_coord_le [Finite ι]
     fun w k i ↦ (div_le_iff₀ (hQc w i)).mp (Finite.le_ciSup_of_le (k, i) (le_max_left _ _)),
     fun w k j ↦ Finite.le_ciSup_of_le (k, j) (le_max_right _ _)⟩
 
-/-- Given vectors `y k : ι → K` already satisfying the local bound of `approxModule S₀ L c Q` at a
-chosen finite place `v`, some algebraic integer `d` with `v d = 1` scales every `y k` into
-`approxModule S₀ L c Q`. -/
+/-- Given vectors $`y k : \iota \to K` already satisfying the local bound of
+{lean}`approxModule S₀ L c Q` at a chosen finite place {lean}`v`, some algebraic integer $`d` with
+$`v(d) = 1` scales every $`y(k)` into {lean}`approxModule S₀ L c Q`. -/
 private theorem exists_apply_eq_one_forall_smul_mem_approxModule [Finite ι]
     {S₀ : Finset (FinitePlace K)} (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : Q ≠ 0) (v : FinitePlace K)
@@ -345,8 +379,8 @@ private theorem exists_apply_eq_one_forall_smul_mem_approxModule [Finite ι]
 
 variable [Fintype ι]
 
-/-- Outside `S₀`, the largest value of `v` on the determinants of `card ι` vectors of
-`approxModule S₀ L c Q` is `1`. -/
+/-- Outside {lean}`S₀`, the largest value of {lean}`v` on the determinants of
+$`\operatorname{card} \iota` vectors of {lean}`approxModule S₀ L c Q` is $`1`. -/
 private theorem isGreatest_apply_det_approxModule_of_notMem [DecidableEq ι]
     {S₀ : Finset (FinitePlace K)} (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : Q ≠ 0) {v : FinitePlace K} (hv : v ∉ S₀) :
@@ -367,9 +401,9 @@ private theorem isGreatest_apply_det_approxModule_of_notMem [DecidableEq ι]
     exact ((Matrix.of x).abv_det_le_prod_of_le v.add_le fun k j ↦
       (mem_approxModule.mp (hx k (Set.mem_univ k))).2 v hv j).trans_eq Finset.prod_const_one
 
-/-- At a place `v ∈ S₀` where `L v.1` is linearly independent, the value
-`(v (det (L v.1)))⁻¹ * ∏ i, v.floorValue (|Q| ^ c v.1 i)` is attained by `v (Matrix.of x).det` on
-`approxModule S₀ L c Q`. -/
+/-- At a place $`v \in S_0` where {lean}`L v.1` is linearly independent, the value
+{lean}`(v (LinearMap.det (LinearMap.pi (L v.1))))⁻¹ * ∏ i, v.floorValue (|Q| ^ c v.1 i)` is attained
+by {lean}`fun x : ι → ι → K ↦ v (Matrix.of x).det` on {lean}`approxModule S₀ L c Q`. -/
 private theorem mem_image_apply_det_approxModule_of_mem [DecidableEq ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : Q ≠ 0) {v : FinitePlace K} (hv : v ∈ S₀)
@@ -408,9 +442,10 @@ private theorem mem_image_apply_det_approxModule_of_mem [DecidableEq ι]
     map_prod]
   exact Finset.prod_congr rfl fun k _ ↦ by rw [map_mul, hdv, one_mul, hu k]
 
-/-- At a place `v ∈ S₀` where `L v.1` is linearly independent, the largest value of `v` on the
-determinants of `card ι` vectors of `approxModule S₀ L c Q` is
-`(v (det (L v.1)))⁻¹ * ∏ i, v.floorValue (|Q| ^ c v.1 i)`. -/
+/-- At a place $`v \in S_0` where {lean}`L v.1` is linearly independent, the largest value of
+{lean}`v` on the determinants of $`\operatorname{card} \iota` vectors of
+{lean}`approxModule S₀ L c Q` is
+{lean}`(v (LinearMap.det (LinearMap.pi (L v.1))))⁻¹ * ∏ i, v.floorValue (|Q| ^ c v.1 i)`. -/
 private theorem isGreatest_apply_det_approxModule_of_mem [DecidableEq ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : Q ≠ 0) {v : FinitePlace K} (hv : v ∈ S₀)
@@ -430,10 +465,12 @@ private theorem isGreatest_apply_det_approxModule_of_mem [DecidableEq ι]
       ((mem_approxModule.mp (hx k (Set.mem_univ k))).1 v hv i)
 
 open scoped Classical in
-/-- **Covolume of the lattice of an approximation domain** (Bombieri–Gubler, Lemma 7.5.7, finite
-part, corrected with `FinitePlace.floorValue`): for `0 < Q` and linearly independent forms at `S₀`,
-the covolume of `(approxModule S₀ L c Q).mixedImage` in `ι → mixedSpace K` is
-`(∏ v ∈ S₀, v (det (L v.1)) * ∏ i, (v.floorValue (Q ^ c v.1 i))⁻¹) * covol (𝓞 K) ^ card ι`. -/
+/-- *Covolume of the lattice of an approximation domain* (Bombieri–Gubler, Lemma 7.5.7, finite part,
+corrected with {name}`FinitePlace.floorValue`): for $`0 < Q` and linearly independent forms at
+{lean}`S₀`, the covolume of {lean}`(approxModule S₀ L c Q).mixedImage` in {lean}`ι → mixedSpace K`
+is
+$`\left(\prod_{v \in S_0} v(\det(L(v))) \cdot \prod_i \operatorname{floorValue}_v(Q^{c(v, i)})^{-1}\right) \cdot \operatorname{covol}(\mathcal{O} K)^{\operatorname{card} \iota}`.
+-/
 theorem covolume_approxLattice {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} (hL : ∀ v ∈ S₀, LinearIndependent K (L v.val))
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : 0 < Q) :
@@ -465,8 +502,8 @@ theorem covolume_approxLattice {S₀ : Finset (FinitePlace K)}
   simp only [B, hv, ↓reduceIte, mul_inv_rev, inv_inv, ← Finset.prod_inv_distrib, mul_comm]
 
 open scoped Classical in
-/-- The covolume of `(approxModule S₀ L c Q).mixedImage` is positive when `Q ≠ 0` and the forms at
-`S₀` are linearly independent. -/
+/-- The covolume of {lean}`(approxModule S₀ L c Q).mixedImage` is positive when $`Q \ne 0` and the
+forms at {lean}`S₀` are linearly independent. -/
 theorem covolume_approxLattice_pos {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} (hL : ∀ v ∈ S₀, LinearIndependent K (L v.val))
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : Q ≠ 0) :
@@ -484,8 +521,9 @@ section Volume
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- The `ℝ`-linear endomorphism of `ι → mixedSpace K` obtained by restricting scalars from the
-`mixedSpace K`-linear map with matrix `(mixedDiag K (fun w ↦ L w.1 i (e_j)))_{i, j}`. -/
+/-- The $`\mathbb{R}`-linear endomorphism of {lean}`ι → mixedSpace K` obtained by restricting
+scalars from the {lean}`mixedSpace K`-linear map with matrix
+$`(\operatorname{mixedDiag}(K, w \mapsto L(w, i, e_j)))_{i, j}`. -/
 private noncomputable def approxBodyLin (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     (ι → mixedSpace K) →ₗ[ℝ] (ι → mixedSpace K) :=
   (Matrix.toLin' ((Matrix.of fun i j (w : InfinitePlace K) ↦
@@ -499,8 +537,8 @@ private theorem approxBodyLin_apply (L : AbsoluteValue K ℝ → ι → Dual K (
   simp [approxBodyLin, Matrix.mulVec, dotProduct]
 
 open scoped Classical in
-/-- `approxBody L c Q` is the preimage under `approxBodyLin L` of the product of closed-ball boxes
-of radii `Q ^ c w.1 i`. -/
+/-- {lean}`approxBody L c Q` is the preimage under {lean}`approxBodyLin L` of the product of
+closed-ball boxes of radii $`Q^{c(w, i)}`. -/
 private theorem approxBody_eq_preimage (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
     (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) :
     approxBody L c Q =
@@ -519,8 +557,8 @@ private theorem approxBody_eq_preimage (L : AbsoluteValue K ℝ → ι → Dual 
 variable [NumberField K]
 
 open scoped Classical in
-/-- The real determinant of `approxBodyLin L` has absolute value
-`∏ v : InfinitePlace K, v (det (pi (L v.1))) ^ v.mult`. -/
+/-- The real determinant of {lean}`approxBodyLin L` has absolute value
+{lean}`∏ v : InfinitePlace K, v (LinearMap.det (LinearMap.pi (L v.1))) ^ v.mult`. -/
 private theorem abs_det_approxBodyLin (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     |LinearMap.det (approxBodyLin L)| =
       ∏ v : InfinitePlace K, v (LinearMap.det (LinearMap.pi (L v.val))) ^ v.mult := by
@@ -543,11 +581,12 @@ private theorem abs_det_approxBodyLin (L : AbsoluteValue K ℝ → ι → Dual K
   exact Finset.prod_congr rfl fun v _ ↦ by rw [hnorm_det]
 
 open scoped Classical in
-/-- **Volume of the body of an approximation domain** (Bombieri–Gubler, Lemma 7.5.7, archimedean
-part): when the linear forms `L w.1` are linearly independent at every infinite place `w`, the
-`ℝ≥0∞`-volume of `approxBody L c Q` in `ι → mixedSpace K` is `convexBodyLTFactor K ^ card ι` times
-the product over infinite places `v` of
-`(ENNReal.ofReal ((v (det (L v.1)))⁻¹) * ∏ i, ENNReal.ofReal (Q ^ c v.1 i)) ^ v.mult`. -/
+/-- *Volume of the body of an approximation domain* (Bombieri–Gubler, Lemma 7.5.7, archimedean
+part): when the linear forms $`L(w)` are linearly independent at every infinite place $`w`, the
+$`\mathbb{R}\ge0\infty`-volume of {lean}`approxBody L c Q` in {lean}`ι → mixedSpace K` is
+{lean}`convexBodyLTFactor K ^ Fintype.card ι` times the product over infinite places
+{lean}`∏ v : InfinitePlace K, (ENNReal.ofReal ((v (LinearMap.det (LinearMap.pi (L v.1))))⁻¹) *
+  ∏ i, ENNReal.ofReal (Q ^ c v.1 i)) ^ v.mult`. -/
 theorem volume_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ w : InfinitePlace K, LinearIndependent K (L w.val)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (Q : ℝ) :
@@ -587,10 +626,12 @@ theorem volume_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
         simp [mul_pow]
 
 open scoped Classical in
-/-- **Real-valued volume of the body of an approximation domain** (Bombieri–Gubler, Lemma 7.5.7,
-archimedean part): for `0 ≤ Q` and linearly independent forms at every infinite place, the real
-volume of `approxBody L c Q` is `2 ^ (r₁ · card ι) · π ^ (r₂ · card ι)` times
-`∏ v : InfinitePlace K, ((v (det (L v.1)))⁻¹ * ∏ i, Q ^ c v.1 i) ^ v.mult`. -/
+/-- *Real-valued volume of the body of an approximation domain* (Bombieri–Gubler, Lemma 7.5.7,
+archimedean part): for $`0 \le Q` and linearly independent forms at every infinite place, the real
+volume of {lean}`approxBody L c Q` is
+$`2^{r_1 \cdot \operatorname{card} \iota} \cdot \pi^{r_2 \cdot \operatorname{card} \iota}` times
+{lean}`∏ v : InfinitePlace K, ((v (LinearMap.det (LinearMap.pi (L v.1))))⁻¹ * ∏ i, Q ^ c v.1 i) ^ v.mult`.
+-/
 theorem volume_real_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ w : InfinitePlace K, LinearIndependent K (L w.val)) (c : AbsoluteValue K ℝ → ι → ℝ)
     {Q : ℝ} (hQ : 0 ≤ Q) :
@@ -604,8 +645,8 @@ theorem volume_real_approxBody {L : AbsoluteValue K ℝ → ι → Dual K (ι �
   simp [measureReal_def, volume_approxBody hL c Q, hv0, hQc, mul_pow, ← pow_mul]
 
 open scoped Classical in
-/-- For `0 < Q` and linearly independent forms at every infinite place, the real volume of
-`approxBody L c Q` is strictly positive. -/
+/-- For $`0 < Q` and linearly independent forms at every infinite place, the real volume of
+{lean}`approxBody L c Q` is strictly positive. -/
 theorem volume_real_approxBody_pos {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hL : ∀ w : InfinitePlace K, LinearIndependent K (L w.val)) (c : AbsoluteValue K ℝ → ι → ℝ)
     {Q : ℝ} (hQ : 0 < Q) : 0 < volume.real (approxBody L c Q) := by
@@ -617,17 +658,19 @@ theorem volume_real_approxBody_pos {L : AbsoluteValue K ℝ → ι → Dual K (�
 
 end Volume
 
-/-! ### Leading constant and comparison of `vol B / covol Λ` with `Q ^ approxWeight` -/
+/-! ### Leading constant and comparison of $`\operatorname{vol} B / \operatorname{covol}(\Lambda)`
+with $`Q^{\operatorname{approxWeight}}` -/
 
 section Comparison
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- **The leading constant in the volume-to-covolume ratio of an approximation domain**
-(Bombieri–Gubler, Corollary 7.5.8): `2 ^ (r₁ · card ι) · π ^ (r₂ · card ι)` divided by
-`covol (𝓞 K) ^ card ι` and the local determinants of `L` at all infinite places (with multiplicity)
-and at `S₀`. -/
+/-- *The leading constant in the volume-to-covolume ratio of an approximation domain*
+(Bombieri–Gubler, Corollary 7.5.8):
+$`2^{r_1 \cdot \operatorname{card} \iota} \cdot \pi^{r_2 \cdot \operatorname{card} \iota}` divided
+by $`\operatorname{covol}(\mathcal{O} K)^{\operatorname{card} \iota}` and the local determinants of
+{lean}`L` at all infinite places (with multiplicity) and at {lean}`S₀`. -/
 def approxConst (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) : ℝ :=
   2 ^ (nrRealPlaces K * Fintype.card ι) * Real.pi ^ (nrComplexPlaces K * Fintype.card ι) /
@@ -636,7 +679,7 @@ def approxConst (S₀ : Finset (FinitePlace K))
       ∏ v ∈ S₀, v (LinearMap.det (LinearMap.pi (L v.val))))
 
 open scoped Classical in
-/-- Explicit quotient formula for `approxConst`. -/
+/-- Explicit quotient formula for {name}`approxConst`. -/
 theorem approxConst_def (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     approxConst S₀ L =
@@ -646,7 +689,8 @@ theorem approxConst_def (S₀ : Finset (FinitePlace K))
           ∏ v ∈ S₀, v (LinearMap.det (LinearMap.pi (L v.val)))) := by
   rfl
 
-/-- `approxConst S₀ L` depends on `L` only at the infinite places and the places of `S₀`. -/
+/-- $`\operatorname{approxConst}(S_0, L)` depends on $`L` only at the infinite places and the places
+of {lean}`S₀`. -/
 theorem approxConst_congr {S₀ : Finset (FinitePlace K)}
     {L₁ L₂ : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hInf : ∀ v : InfinitePlace K, L₁ v.val = L₂ v.val)
@@ -661,9 +705,11 @@ theorem approxConst_congr {S₀ : Finset (FinitePlace K)}
     Finset.prod_congr rfl fun v hv ↦ by rw [hFin v hv]
   rw [h₁, h₂]
 
-/-- **Discriminant formula for `approxConst`** (Bombieri–Gubler, Corollary 7.5.8): substituting
-`covol (𝓞 K) = 2 ^ (-r₂) * √|discr K|` expresses `approxConst S₀ L` in terms of the Minkowski
-factor `(2 ^ r₁ * (2 * π) ^ r₂ / √|discr K|) ^ card ι`. -/
+/-- *Discriminant formula for {name}`approxConst`* (Bombieri–Gubler, Corollary 7.5.8): substituting
+$`\operatorname{covol}(\mathcal{O} K) = 2^{-r_2} \cdot \sqrt{|\operatorname{discr}(K)|}` expresses
+{lean}`approxConst S₀ L` in terms of the Minkowski factor
+$`\left(2^{r_1} \cdot (2 \pi)^{r_2} / \sqrt{|\operatorname{discr}(K)|}\right)^{\operatorname{card} \iota}`.
+-/
 theorem approxConst_eq_discr (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     approxConst S₀ L =
@@ -679,8 +725,8 @@ theorem approxConst_eq_discr (S₀ : Finset (FinitePlace K))
   simp only [div_pow, mul_pow, inv_pow, ← pow_mul]
   field_simp
 
-/-- When the linear forms are linearly independent at every infinite place and every `v ∈ S₀`, the
-constant `approxConst S₀ L` is strictly positive. -/
+/-- When the linear forms are linearly independent at every infinite place and every $`v \in S_0`,
+the constant {lean}`approxConst S₀ L` is strictly positive. -/
 theorem approxConst_pos {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -695,10 +741,11 @@ theorem approxConst_pos {S₀ : Finset (FinitePlace K)}
   · exact Finset.prod_pos fun v hv ↦ FinitePlace.pos_iff.mpr (hLFin v hv).det_pi_ne_zero
 
 open scoped Classical in
-/-- **Exact ratio of the volume of `approxBody` to the covolume of `approxModule.mixedImage`**: for
-`0 < Q` and linearly independent forms at the infinite places and `S₀`, the ratio equals
-`approxConst S₀ L` times the archimedean bounds `(∏ i, Q ^ c v.1 i) ^ v.mult` and the rounded
-finite-place bounds `v.floorValue (Q ^ c v.1 i)`. -/
+/-- *Exact ratio of the volume of {name}`approxBody` to the covolume of
+{lean}`(approxModule S₀ L c Q).mixedImage`*: for $`0 < Q` and linearly independent forms at the
+infinite places and {lean}`S₀`, the ratio equals {lean}`approxConst S₀ L` times the archimedean
+bounds $`\left(\prod_i Q^{c(v, i)}\right)^{\operatorname{mult}(v)}` and the rounded finite-place
+bounds $`\operatorname{floorValue}_v(Q^{c(v, i)})`. -/
 theorem volume_div_covolume_eq {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -734,8 +781,8 @@ theorem volume_div_covolume_eq {S₀ : Finset (FinitePlace K)}
   field_simp
 
 open scoped Classical in
-/-- When `S₀ = ∅`, there is no finite-place rounding loss and the volume-to-covolume ratio equals
-`approxConst ∅ L * Q ^ approxWeight ∅ c` on the nose. -/
+/-- When $`S_0 = \emptyset`, there is no finite-place rounding loss and the volume-to-covolume ratio
+equals {lean}`approxConst ∅ L * Q ^ approxWeight ∅ c` on the nose. -/
 theorem volume_div_covolume_empty {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
     (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ} (hQ : 0 < Q) :
@@ -745,8 +792,9 @@ theorem volume_div_covolume_empty {L : AbsoluteValue K ℝ → ι → Dual K (ι
   simp
 
 open scoped Classical in
-/-- **Upper bound on the volume-to-covolume ratio** in terms of `Q ^ approxWeight S₀ c`: since
-`v.floorValue t ≤ t`, the ratio is at most `approxConst S₀ L * Q ^ approxWeight S₀ c`. -/
+/-- *Upper bound on the volume-to-covolume ratio* in terms of {lean}`Q ^ approxWeight S₀ c`: since
+$`\operatorname{floorValue}_v(t) \le t`, the ratio is at most
+{lean}`approxConst S₀ L * Q ^ approxWeight S₀ c`. -/
 theorem volume_div_covolume_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -766,10 +814,11 @@ theorem volume_div_covolume_le {S₀ : Finset (FinitePlace K)}
       (Finset.prod_nonneg fun _ _ ↦ (Real.rpow_pos_of_pos hQ _).le) _
 
 open scoped Classical in
-/-- **Lower bound on the volume-to-covolume ratio** in terms of `Q ^ approxWeight S₀ c`: rounding
-each finite-place bound down to the value group of `v ∈ S₀` loses strictly less than `N 𝔭_v` per
-coordinate, so the ratio is at least
-`approxConst S₀ L / (∏ v ∈ S₀, N 𝔭_v ^ card ι) * Q ^ approxWeight S₀ c`. -/
+/-- *Lower bound on the volume-to-covolume ratio* in terms of {lean}`Q ^ approxWeight S₀ c`:
+rounding each finite-place bound down to the value group of $`v \in S_0` loses strictly less than
+$`N \mathfrak{p}_v` per coordinate, so the ratio is at least
+$`\operatorname{approxConst}(S_0, L) / \left(\prod_{v \in S_0} (N \mathfrak{p}_v)^{\operatorname{card} \iota}\right) \cdot Q^{\operatorname{approxWeight}(S_0, c)}`.
+-/
 theorem le_volume_div_covolume {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -810,7 +859,7 @@ theorem le_volume_div_covolume {S₀ : Finset (FinitePlace K)}
 
 end Comparison
 
-/-! ### `DecidableEq`-freedom check and a worked example over `ℚ` -/
+/-! ### {name}`DecidableEq`-freedom check and a worked example over $`\mathbb{Q}` -/
 
 -- Check that `le_volume_div_covolume` and `volume_div_covolume_le` (together with `approxConst`,
 -- `approxWeight`, `approxBody`, and `approxModule`) apply without `[DecidableEq ι]` (supplying

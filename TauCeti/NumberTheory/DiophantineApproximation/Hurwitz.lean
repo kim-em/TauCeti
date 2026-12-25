@@ -9,34 +9,41 @@ public import TauCeti.NumberTheory.Real.GoldenRatio
 
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Data.Rat.BoundedDen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharpness of Hurwitz's theorem at the golden ratio
 
-Hurwitz's theorem (`Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`) states
-that every irrational number `ξ` has infinitely many rational approximations `r` with
-`|ξ - r| < 1 / (√5 * r.den ^ 2)`. This file proves that the constant `√5` cannot be improved for the
-golden ratio `φ`: for every `c > √5`, only finitely many rationals `r` satisfy
-`|φ - r| < 1 / (c * r.den ^ 2)`.
+Hurwitz's theorem
+({name (scope := "Mathlib.NumberTheory.DiophantineApproximation.Hurwitz")}`Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`)
+states that every irrational number $`\xi` has infinitely many rational approximations $`r` with
+$`|\xi - r| < \frac{1}{\sqrt{5} \cdot \operatorname{den}(r)^2}`. This file proves that the constant
+$`\sqrt{5}` cannot be improved for the golden ratio $`\varphi`: for every $`c > \sqrt{5}`, only
+finitely many rationals $`r` satisfy $`|\varphi - r| < \frac{1}{c \cdot \operatorname{den}(r)^2}`.
 
-The proof does not use continued fractions. For integers `p` and `q` that are not both zero, the
-product `(q * φ - p) * (q * ψ - p) = p ^ 2 - p * q - q ^ 2` is a nonzero integer, where `ψ` is the
-conjugate of `φ`, so `1 ≤ |q * φ - p| * |q * ψ - p|`. Since `q * ψ - p = q * φ - p - q * √5`, the
-number `x = |q * φ - p|` satisfies `1 ≤ x * (x + |q| * √5)`
-(`TauCeti.one_le_abs_mul_goldenRatio_sub_mul_add`). Now let `c > √5`. If `p / q` with `q > 0`
-satisfies `|φ - p / q| < 1 / (c * q ^ 2)`, then `x * (c * q) < 1`, and the two inequalities give
-`q ^ 2 * (c * (c - √5)) < 1`. Because `c * (c - √5) > 0`, this bounds the denominator `q`, and a
-bounded set contains finitely many rationals of bounded denominator.
+The proof does not use continued fractions. For integers $`p` and $`q` that are not both zero, the
+product $`(q \cdot \varphi - p) \cdot (q \cdot \psi - p) = p^2 - p \cdot q - q^2` is a nonzero
+integer, where $`\psi` is the conjugate of $`\varphi`, so
+$`1 \le |q \cdot \varphi - p| \cdot |q \cdot \psi - p|`. Since
+$`q \cdot \psi - p = q \cdot \varphi - p - q \cdot \sqrt{5}`, the number
+$`x = |q \cdot \varphi - p|` satisfies $`1 \le x \cdot (x + |q| \cdot \sqrt{5})`
+({name}`TauCeti.one_le_abs_mul_goldenRatio_sub_mul_add`). Now let $`c > \sqrt{5}`. If $`p / q` with
+$`q > 0` satisfies $`|\varphi - p / q| < 1 / (c \cdot q^2)`, then $`x \cdot (c \cdot q) < 1`, and
+the two inequalities give $`q^2 \cdot (c \cdot (c - \sqrt{5})) < 1`. Because
+$`c \cdot (c - \sqrt{5}) > 0`, this bounds the denominator $`q`, and a bounded set contains finitely
+many rationals of bounded denominator.
 
 ## Main results
 
-* `TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt`: sharpness of Hurwitz's theorem
-  at `φ`: for `c > √5`, only finitely many rationals `r` satisfy
-  `|φ - r| < 1 / (c * r.den ^ 2)`.
+* {forward}`TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt`: sharpness of Hurwitz's
+  theorem at $`\varphi`: for $`c > \sqrt{5}`, only finitely many rationals $`r` satisfy
+  $`|\varphi - r| < \frac{1}{c \cdot \operatorname{den}(r)^2}`.
 
 ## References
 
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, ch. XI.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, ch. XI.
 -/
 
 public section
@@ -46,8 +53,9 @@ open Real
 
 namespace TauCeti
 
-/-- For `c ≥ 0`, an integer `p` and a natural number `q` with `|q * φ - p| * (c * q) < 1` satisfy
-`q ^ 2 * (c * (c - √5)) < 1`. For `c > √5` this bounds `q`. -/
+/-- For $`c \ge 0`, an integer {lean}`p` and a natural number {lean}`q` with
+$`|q \cdot \varphi - p| \cdot (c \cdot q) < 1` satisfy $`q^2 \cdot (c \cdot (c - \sqrt{5})) < 1`.
+For $`c > \sqrt{5}` this bounds {lean}`q`. -/
 private theorem sq_mul_lt_one_of_abs_mul_goldenRatio_sub_mul_lt {c : ℝ} (hc : 0 ≤ c) (p : ℤ)
     (q : ℕ) (h : |q * φ - p| * (c * q) < 1) : (q : ℝ) ^ 2 * (c * (c - √5)) < 1 := by
   rcases le_or_gt c √5 with hc5 | hc5
@@ -74,8 +82,8 @@ private theorem sq_mul_lt_one_of_abs_mul_goldenRatio_sub_mul_lt {c : ℝ} (hc : 
   calc (q : ℝ) ^ 2 * (c * (c - √5)) = c ^ 2 * (q : ℝ) ^ 2 - c * (q : ℝ) ^ 2 * √5 := by ring
     _ < 1 := by linarith
 
-/-- **Sharpness of Hurwitz's theorem at the golden ratio.** For every `c > √5`, only finitely many
-rational numbers `r` satisfy `|φ - r| < 1 / (c * r.den ^ 2)`. -/
+/-- *Sharpness of Hurwitz's theorem at the golden ratio.* For every $`c > \sqrt{5}`, only finitely
+many rational numbers $`r` satisfy $`|\varphi - r| < \frac{1}{c \cdot \operatorname{den}(r)^2}`. -/
 theorem finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt {c : ℝ} (hc : √5 < c) :
     {r : ℚ | |φ - r| < 1 / (c * (r.den : ℝ) ^ 2)}.Finite := by
   have h5 : (1 : ℝ) < √5 := by

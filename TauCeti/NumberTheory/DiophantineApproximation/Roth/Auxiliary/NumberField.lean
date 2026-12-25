@@ -12,48 +12,57 @@ public import TauCeti.RingTheory.MvPolynomial.IndexConditions
 import TauCeti.Analysis.SpecialFunctions.Log.Limits
 import TauCeti.MeasureTheory.Measure.Lebesgue.SimplexVolume.Asymptotics
 import TauCeti.NumberTheory.Height.Arakelov.RelativeSiegel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary polynomial over a number field
 
-Let `F / K` be an extension of number fields of degree `r`, let `α k : Fin m → F` be finitely many
-points and `t k > 0` thresholds with `r ∑ k, V_m(t k) < 1`, where `V_m(t)` is the volume of
-`{x ∈ [0, 1]^m | ∑ j, x j ≤ t}` (`TauCeti.simplexVolume`). For every `δ > 0`, once every partial
-degree `d j` is large enough, there is a nonzero `P ∈ K[X_0, …, X_(m-1)]` with `deg_{X_j} P ≤ d j`,
-weighted index at least `t k` at every `α k` (with weights `d`), and
+Let $`F / K` be an extension of number fields of degree $`r`, let
+$`\alpha(k) \colon \operatorname{Fin}(m) \to F` be finitely many points and $`t(k) > 0` thresholds
+with $`r \sum_k V_m(t(k)) < 1`, where $`V_m(t)` is the volume of
+$`\{x \in [0, 1]^m \mid \sum_j x(j) \le t\}` ({name}`TauCeti.simplexVolume`). For every
+$`\delta > 0`, once every partial degree $`d(j)` is large enough, there is a nonzero
+$`P \in K[X_0, \ldots, X_{m-1}]` with $`\deg_{X_j} P \le d j`, weighted index at least $`t(k)` at
+every $`\alpha k` (with weights $`d`), and
 
-```text
+```
 h(P) ≤ r / (1 - r ∑ k, V_m(t k)) · ∑ k, ∑ j, V_m(t k) (h(α k j) / r + [K : ℚ] log 2 + δ) d j,
 ```
 
-the heights being relative: `h(P)` over `K` and `h(α k j)` over `F`
-(`TauCeti.exists_ne_zero_le_weightedIndex_logHeight_le`). This is the auxiliary polynomial of
-Roth's theorem over a number field with targets in `F`, the analogue over `K` and at several points
-of `TauCeti.exists_roth_auxiliary_polynomial`.
+the heights being relative: $`h(P)` over $`K` and $`h(\alpha k j)` over $`F`
+({forward}`TauCeti.exists_ne_zero_le_weightedIndex_logHeight_le`). This is the auxiliary polynomial
+of Roth's theorem over a number field with targets in $`F`, the analogue over $`K` and at several
+points of
+{name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Roth.Auxiliary.Basic")}`TauCeti.exists_roth_auxiliary_polynomial`.
 
-The coefficients of `P` are the `M = ∏ j, (d j + 1)` coordinates of a vector on the box
-`∀ j, Fin (d j + 1)` (`MvPolynomial.ofBox`). The index condition at `α k` asks the Hasse
-derivatives `∂^μ P` with `μ` in the box and `∑ j, μ j / d j < t k` to vanish at `α k`, a linear
-condition over `F` with row `MvPolynomial.hasseDerivRow d (α k) μ`. Counting these conditions by the
-simplex volume (`TauCeti.exists_bound_ncard_lt_le_simplexVolume_mul_prod_add_one` and
-`TauCeti.exists_bound_sum_ncard_lt_prod`) shows that they are fewer than `M / r`, and Siegel's
-lemma relative to `F / K` in logarithmic heights
-(`Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_logHeight_le`) produces a nonzero solution in
-`𝓞_K^M` whose height is at most `log |disc K| / 2` plus the sum of the logarithmic Arakelov
-heights of the rows, divided by `M - r · #rows`. Each row has height at most
-`[F : ℚ] (∑ j, d j) log 2 + ∑ j, d j h(α k j)` (`MvPolynomial.logHeight_hasseDerivRow_le`), and its
-Arakelov height exceeds its height by at most `[F : ℚ] log M / 2`
-(`MvPolynomial.arakelovLogHeight_hasseDerivRow_le`). The three quantities that make the bound
-asymptotic, the lattice-point correction of the count, the `log M` of the Arakelov heights and the
-discriminant of `K` in Siegel's constant, are absorbed by `δ` once the `d j` are large.
+The coefficients of $`P` are the $`M = \prod_j (d(j) + 1)` coordinates of a vector on the box
+$`\prod_j \operatorname{Fin}(d(j) + 1)` ({name}`MvPolynomial.ofBox`). The index condition at
+$`\alpha k` asks the Hasse derivatives $`\partial^\mu P` with $`\mu` in the box and
+$`\sum_j \mu(j) / d(j) < t(k)` to vanish at $`\alpha k`, a linear condition over $`F` with row
+$`\operatorname{hasseDerivRow}(d, \alpha(k), \mu)`. Counting these conditions by the simplex volume
+({name}`TauCeti.exists_bound_ncard_lt_le_simplexVolume_mul_prod_add_one` and
+{name}`TauCeti.exists_bound_sum_ncard_lt_prod`) shows that they are fewer than $`M / r`, and
+Siegel's lemma relative to $`F / K` in logarithmic heights
+({name}`Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_logHeight_le`) produces a nonzero solution
+in $`\mathcal{O}_K^M` whose height is at most $`\log \lvert \operatorname{disc}(K) \rvert / 2` plus
+the sum of the logarithmic Arakelov heights of the rows, divided by $`M - r \cdot \#\text{rows}`.
+Each row has height at most
+$`[F : \mathbb{Q}] \left(\sum_j d(j)\right) \log 2 + \sum_j d(j) h(\alpha(k, j))`
+({name}`MvPolynomial.logHeight_hasseDerivRow_le`), and its Arakelov height exceeds its height by at
+most $`[F : \mathbb{Q}] \log M / 2` ({name}`MvPolynomial.arakelovLogHeight_hasseDerivRow_le`). The
+three quantities that make the bound asymptotic, the lattice-point correction of the count, the
+$`\log M` of the Arakelov heights and the discriminant of $`K` in Siegel's constant, are absorbed by
+$`\delta` once the $`d(j)` are large.
 
 ## Main results
 
-* `TauCeti.exists_ne_zero_le_weightedIndex_logHeight_le`: the auxiliary polynomial.
+* {forward}`TauCeti.exists_ne_zero_le_weightedIndex_logHeight_le`: the auxiliary polynomial.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 6.3.4.
 -/
 
@@ -66,11 +75,12 @@ namespace TauCeti
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
   {κ : Type*} [Fintype κ] {m : ℕ}
 
-/-- **The auxiliary polynomial for fixed partial degrees.** If `[F : K]` times the number of index
-conditions is less than the number `M` of points of the box, Siegel's lemma relative to `F / K`
-gives a nonzero `P` of the box with weighted index at least `t k` at every `α k`, whose height is at
-most `log |disc K| / 2` plus the sum over the conditions of the logarithmic Arakelov heights of
-their rows, divided by `M - [F : K] · #conditions`. -/
+/-- *The auxiliary polynomial for fixed partial degrees.* If $`[F : K]` times the number of index
+conditions is less than the number $`M` of points of the box, Siegel's lemma relative to $`F / K`
+gives a nonzero $`P` of the box with weighted index at least $`t(k)` at every $`\alpha k`, whose
+height is at most $`\log \lvert \operatorname{disc}(K) \rvert / 2` plus the sum over the conditions
+of the logarithmic Arakelov heights of their rows, divided by
+$`M - [F : K] \cdot \#\text{conditions}`. -/
 private theorem exists_ne_zero_le_weightedIndex_logHeight_le_of_lt (α : κ → Fin m → F)
     (t : κ → ℝ) (d : Fin m → ℕ)
     (hU : finrank K F * ∑ k, (indexConditions d (t k)).card < ∏ j, (d j + 1)) :
@@ -110,10 +120,10 @@ private theorem exists_ne_zero_le_weightedIndex_logHeight_le_of_lt (α : κ → 
       arakelovLogHeight_hasseDerivRow_le d (α k) _).trans_eq ?_
     rw [nsmul_eq_mul, card_univ, Fintype.card_coe]
 
-/-- The contribution of the conditions at one point to the height bound: if the share `c / k'`
-of the conditions at a point is at most `(1 + η) V / u`, then their rows, of logarithmic Arakelov
-height at most `r D log M / 2 + r X` each, contribute at most `(r / u) V (X + (2 δ / 3) Y)`, as soon
-as `D log M` and `η X` are at most `(δ / 3) Y` and `η ≤ 1`. -/
+/-- The contribution of the conditions at one point to the height bound: if the share $`c / k'` of
+the conditions at a point is at most $`(1 + \eta) V / u`, then their rows, of logarithmic Arakelov
+height at most $`r D \log M / 2 + r X` each, contribute at most $`(r / u) V (X + (2 \delta / 3) Y)`,
+as soon as $`D \log M` and $`\eta X` are at most $`(\delta / 3) Y` and $`\eta \le 1`. -/
 private theorem div_mul_le_of_div_le {c k' V u r D η δ M X Y : ℝ}
     (hV : 0 ≤ V) (hu : 0 < u) (hr : 0 ≤ r) (hη : η ≤ 1) (hM : 0 ≤ D * Real.log M) (hX : 0 ≤ X)
     (hck : c / k' ≤ (1 + η) * V / u) (hlog : D * Real.log M ≤ δ / 3 * Y)
@@ -135,10 +145,10 @@ private theorem div_mul_le_of_div_le {c k' V u r D η δ M X Y : ℝ}
     _ ≤ V / u * (r * (X + 2 * δ / 3 * Y)) := by gcongr
     _ = _ := by ring
 
-/-- For every `η > 0`, once all partial degrees are large, `r` times the number of index
-conditions is less than the number `M` of points of the box, and the conditions at each point
-`k` number at most `(1 + η) V_m(t k) / (1 - r ∑ k, V_m(t k))` times the `M - r · #conditions`
-dimensions they leave free. -/
+/-- For every $`\eta > 0`, once all partial degrees are large, {lean}`r` times the number of index
+conditions is less than the number $`M` of points of the box, and the conditions at each point $`k`
+number at most $`(1 + \eta) V_m(t(k)) / (1 - r \sum_k V_m(t(k)))` times the
+$`M - r \cdot \#\text{conditions}` dimensions they leave free. -/
 private theorem exists_forall_card_indexConditions_div_le (r : ℕ) {t : κ → ℝ} (ht : ∀ k, 0 < t k)
     (hV : r * ∑ k, simplexVolume m (t k) < 1) {η : ℝ} (hη : 0 < η) :
     ∃ D : ℕ, ∀ d : Fin m → ℕ, (∀ j, D ≤ d j) →
@@ -186,9 +196,9 @@ private theorem exists_forall_card_indexConditions_div_le (r : ℕ) {t : κ → 
         linarith
 
 omit [Fintype κ] in
-/-- There is `η ∈ (0, 1]` with `η (h(α k j) / [F : K] + [K : ℚ] log 2) ≤ c` for every `k` and `j`:
-the relative loss in the count of the conditions that the main term of the height bound can
-absorb. -/
+/-- There is $`\eta \in (0, 1]` with
+$`\eta (h(\alpha k j) / [F : K] + [K : \mathbb{Q}] \log 2) \le c` for every $`k` and $`j`: the
+relative loss in the count of the conditions that the main term of the height bound can absorb. -/
 private theorem exists_pos_le_one_forall_mul_le [Finite κ] (α : κ → Fin m → F) {c : ℝ}
     (hc : 0 < c) : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧
       ∀ k j, η * (logHeight₁ (α k j) / finrank K F + finrank ℚ K * Real.log 2) ≤ c := by
@@ -205,11 +215,12 @@ private theorem exists_pos_le_one_forall_mul_le [Finite κ] (α : κ → Fin m �
         mul_le_mul (min_le_right _ _) (by linarith [haA k j]) (ha k j) (by positivity)
     _ = c := by field_simp
 
-/-- The final estimate for fixed partial degrees `d`: the bound of
-`exists_ne_zero_le_weightedIndex_logHeight_le_of_lt` is at most the bound of Lemma 6.3.4, as soon
-as the conditions at each point `k` take at most a share `(1 + η) V_m(t k) / (1 - r ∑ V)` of the
-free dimensions with `η a k j ≤ δ / 3`, `[K : ℚ] log (d j + 1) ≤ δ d j / 3`, and the discriminant
-term is at most `δ / 3` of the main term. -/
+/-- The final estimate for fixed partial degrees {lean}`d`: the bound of
+{name}`exists_ne_zero_le_weightedIndex_logHeight_le_of_lt` is at most the bound of Lemma 6.3.4, as
+soon as the conditions at each point $`k` take at most a share
+$`(1 + \eta) V_m(t(k)) / (1 - r \sum V)` of the free dimensions with $`\eta a k j \le \delta / 3`,
+$`[K : \mathbb{Q}] \log(d(j) + 1) \le \delta d(j) / 3`, and the discriminant term is at most
+$`\delta / 3` of the main term. -/
 private theorem logHeight_bound_le (α : κ → Fin m → F) (t : κ → ℝ) (d : Fin m → ℕ) {δ η : ℝ}
     (hu : 0 < 1 - finrank K F * ∑ k, simplexVolume m (t k)) (hη : η ≤ 1)
     (hηa : ∀ k j, η * (logHeight₁ (α k j) / finrank K F + finrank ℚ K * Real.log 2) ≤ δ / 3)
@@ -273,17 +284,18 @@ private theorem logHeight_bound_le (α : κ → Fin m → F) (t : κ → ℝ) (d
         simp only [X, Y, mul_sum, ← sum_add_distrib]
         exact sum_congr rfl fun k _ ↦ sum_congr rfl fun j _ ↦ by ring
 
-/-- **The auxiliary polynomial over a number field** (Bombieri–Gubler, Lemma 6.3.4). Let `F / K` be
-an extension of number fields of degree `r`, let `α k : Fin m → F` be finitely many points, and let
-`t k > 0` with `r ∑ k, V_m(t k) < 1`, where `V_m(t)` is `TauCeti.simplexVolume m t`. For every
-`δ > 0` there is `D₀` such that for all partial degrees `d` with `D₀ ≤ d j` for every `j` there is
-a nonzero `P : MvPolynomial (Fin m) K` with `degreeOf j P ≤ d j`, weighted index at least `t k` at
-`α k` with weights `d` (after mapping `P` to `F`), and
+/-- *The auxiliary polynomial over a number field* (Bombieri–Gubler, Lemma 6.3.4). Let $`F / K` be
+an extension of number fields of degree $`r`, let $`\alpha(k) \colon \operatorname{Fin}(m) \to F` be
+finitely many points, and let $`t(k) > 0` with $`r \sum_k V_m(t(k)) < 1`, where $`V_m(t)` is
+{forward_lean}`TauCeti.simplexVolume m t`. For every $`\delta > 0` there is $`D_0` such that for all
+partial degrees $`d` with $`D_0 \le d j` for every $`j` there is a nonzero $`P` in
+{lean}`MvPolynomial (Fin m) K` with $`\operatorname{degreeOf}(j, P) \le d(j)`, weighted index at
+least $`t(k)` at $`\alpha k` with weights $`d` (after mapping $`P` to {lean}`F`), and
 
-`h(P) ≤ r / (1 - r ∑ k, V_m(t k)) ∑ k, ∑ j, V_m(t k) (h(α k j) / r + [K : ℚ] log 2 + δ) d j`,
+$`h(P) \le \frac{r}{1 - r \sum_k V_m(t(k))} \sum_k \sum_j V_m(t(k)) \left(\frac{h(\alpha(k, j))}{r} + [K : \mathbb{Q}] \log 2 + \delta\right) d(j)`,
 
-with `h(P)` the logarithmic height of the coefficients of `P` relative to `K` and `h(α k j)` the
-logarithmic height of `α k j` relative to `F`. -/
+with $`h(P)` the logarithmic height of the coefficients of $`P` relative to {lean}`K` and
+$`h(\alpha k j)` the logarithmic height of $`\alpha k j` relative to {lean}`F`. -/
 theorem exists_ne_zero_le_weightedIndex_logHeight_le (α : κ → Fin m → F) {t : κ → ℝ}
     (ht : ∀ k, 0 < t k) (hV : finrank K F * ∑ k, simplexVolume m (t k) < 1) {δ : ℝ}
     (hδ : 0 < δ) :

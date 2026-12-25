@@ -15,49 +15,53 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.Fourier.Poisson.Lattice
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta transformation formula of the Eisenstein–Kronecker theta function
 
-Let `Λ ⊆ ℂ^ι` be a full lattice, `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` a positive definite diagonal
-Hermitian form, `Λ*` the dual of `Λ` for the alternating pairing `⟨z, w⟩ = Im H(z, w)` and
-`vol_H Λ` its metric covolume. For the multi-index `ν = 0` the Eisenstein–Kronecker theta
-function
+Let $`\Lambda \subseteq \mathbb{C}^{\iota}` be a full lattice, `H(z, w) = ∑ᵢ hᵢ zᵢ conj wᵢ` a
+positive definite diagonal Hermitian form, $`\Lambda^*` the dual of $`\Lambda` for the alternating
+pairing $`\langle z, w\rangle = \operatorname{Im} H(z, w)` and $`\operatorname{vol}_H \Lambda` its
+metric covolume. For the multi-index $`\nu = 0` the Eisenstein–Kronecker theta function
 
 `Θ(z, w, t; Λ) = ∑_{λ ∈ Λ, λ ≠ -z} exp(2πi ⟨λ, w⟩) exp(-π t H(z + λ, z + λ))`
 
-satisfies, for `t > 0`, the transformation formula
+satisfies, for $`t > 0`, the transformation formula
 
-`Θ(z, w, t; Λ) + δ_{z ∈ Λ} e(⟨w, z⟩) =
-  e(⟨w, z⟩) / (vol_H Λ · t^d) · (Θ(w, z, 1/t; Λ*) + δ_{w ∈ Λ*} e(⟨z, w⟩))`,
+`Θ(z, w, t; Λ) + δ_{z ∈ Λ} e(⟨w, z⟩) = e(⟨w, z⟩) / (vol_H Λ · t^d) · (Θ(w, z, 1/t; Λ*) + δ_{w ∈ Λ*} e(⟨z, w⟩))`,
 
-where `e(x) = exp(2πi x)` and `d` is the cardinality of `ι`
-(`TauCeti.EisensteinKronecker.kroneckerTheta_zero_functional_equation`). The two correction terms
-restore the summands at `λ = -z` and at `μ = -w`, which `kroneckerTheta` omits. They are the
-source of the two possible poles of the completed series `π^(-s) Γ(s) K⁰(z, w, s)`, at `s = 0`
-and at `s = d`. The formula is the input for the meromorphic continuation of `K⁰` and its
-functional equation exchanging `(Λ, z, w)` with `(Λ*, w, z)`: split the Mellin integral of
-`TauCeti.EisensteinKronecker.mellin_kroneckerTheta` at `t = 1` and apply the formula to the part
-near `0`.
+where `e(x) = exp(2πi x)` and $`d` is the cardinality of $`\iota`
+({forward}`TauCeti.EisensteinKronecker.kroneckerTheta_zero_functional_equation`). The two correction
+terms restore the summands at `λ = -z` and at $`\mu = -w`, which `kroneckerTheta` omits. They are
+the source of the two possible poles of the completed series $`\pi^{-s} \Gamma(s) K^0(z, w, s)`, at
+$`s = 0` and at $`s = d`. The formula is the input for the meromorphic continuation of $`K^0` and
+its functional equation exchanging $`(\Lambda, z, w)` with $`(\Lambda^*, w, z)`: split the Mellin
+integral of {name}`TauCeti.EisensteinKronecker.mellin_kroneckerTheta` at $`t = 1` and apply the
+formula to the part near $`0`.
 
-The formula is Poisson summation over a lattice (`SchwartzMap.tsum_eq_tsum_dual_fourier`) applied
-to the Gaussian `x ↦ exp(-π t H(x, x))` twisted by the character `x ↦ e(⟨x, w⟩)`. To apply it, the
-space `ℂ^ι` is identified with the Euclidean space `EuclideanSpace ℂ ι` by `x ↦ (√hᵢ xᵢ)`, which
-carries the real inner product `Re H` to the Euclidean one. Under this identification the
-Euclidean covolume of `Λ` is `vol_H Λ`, and the Euclidean dual of `Λ` is `-i Λ*`, since
-`Re H(-i u, m) = Im H(u, m)`. The Fourier transform of the twisted Gaussian is
-`t^(-d) exp(-π H(ξ - i w, ξ - i w) / t)`, by `fourier_gaussian_innerProductSpace'`.
+The formula is Poisson summation over a lattice ({name}`SchwartzMap.tsum_eq_tsum_dual_fourier`)
+applied to the Gaussian $`x \mapsto \exp(-\pi t H(x, x))` twisted by the character
+$`x \mapsto e(\langle x, w\rangle)`. To apply it, the space $`\mathbb{C}^{\iota}` is identified with
+the Euclidean space {forward_lean}`EuclideanSpace ℂ ι` by $`x \mapsto (\sqrt{h}_i x_i)`, which
+carries the real inner product $`\operatorname{Re} H` to the Euclidean one. Under this
+identification the Euclidean covolume of $`\Lambda` is $`\operatorname{vol}_H \Lambda`, and the
+Euclidean dual of $`\Lambda` is $`-i \Lambda^*`, since `Re H(-i u, m) = Im H(u, m)`. The Fourier
+transform of the twisted Gaussian is $`t^{-d} \exp(-\pi H(\xi - i w, \xi - i w) / t)`, by
+{name}`fourier_gaussian_innerProductSpace'`.
 
 ## Main results
 
-* `TauCeti.EisensteinKronecker.kroneckerTheta_zero_functional_equation`: the theta transformation
-  formula for `ν = 0`.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerTheta_zero_functional_equation`: the theta
+  transformation formula for $`\nu = 0`.
 
 ## References
 
 * G. Kings and J. Sprang, *Eisenstein–Kronecker classes, integrality of critical values of
   Hecke L-functions and p-adic interpolation*, proof of Proposition 3.13.
-* A. Weil, *Elliptic functions according to Eisenstein and Kronecker*.
+* A. Weil, _Elliptic functions according to Eisenstein and Kronecker_.
 -/
 
 public section
@@ -71,9 +75,9 @@ namespace TauCeti.EisensteinKronecker
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → ℝ}
 
-/-! ### The Euclidean model of `(ℂ^ι, Re H)` -/
+/-! ### The Euclidean model of $`(\mathbb{C}^{\iota}, \operatorname{Re} H)` -/
 
-/-- The complex-linear automorphism `x ↦ (√hᵢ xᵢ)` of `ℂ^ι`. -/
+/-- The complex-linear automorphism $`x \mapsto (\sqrt{h}_i x_i)` of $`\mathbb{C}^{\iota}`. -/
 private def sqrtScale (hh : ∀ i, 0 < h i) : (ι → ℂ) ≃L[ℂ] (ι → ℂ) :=
   (LinearEquiv.piCongrRight fun i ↦ LinearEquiv.smulOfUnit
     (Units.mk0 ((√(h i) : ℝ) : ℂ)
@@ -84,8 +88,9 @@ private theorem sqrtScale_apply (hh : ∀ i, 0 < h i) (x : ι → ℂ) (i : ι) 
     sqrtScale hh x i = (√(h i) : ℂ) * x i := by
   simp [sqrtScale, LinearEquiv.smulOfUnit]
 
-/-- The real-linear isomorphism `u ↦ (uᵢ / √hᵢ)` from `EuclideanSpace ℂ ι` onto `ℂ^ι`. Its inverse
-`x ↦ (√hᵢ xᵢ)` carries `Re H` to the Euclidean inner product. -/
+/-- The real-linear isomorphism $`u \mapsto (u_i / \sqrt{h}_i)` from {lean}`EuclideanSpace ℂ ι` onto
+$`\mathbb{C}^{\iota}`. Its inverse $`x \mapsto (\sqrt{h}_i x_i)` carries $`\operatorname{Re} H` to
+the Euclidean inner product. -/
 private def euclideanModel (hh : ∀ i, 0 < h i) : EuclideanSpace ℂ ι ≃L[ℝ] (ι → ℂ) :=
   (PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ↦ ℂ).trans ((sqrtScale hh).symm.restrictScalars ℝ)
 
@@ -94,7 +99,7 @@ private theorem euclideanModel_symm_apply (hh : ∀ i, 0 < h i) (x : ι → ℂ)
     (euclideanModel hh).symm x i = (√(h i) : ℂ) * x i := by
   simp [euclideanModel, sqrtScale_apply]
 
-/-- The Euclidean model carries `Re H` to the real inner product. -/
+/-- The Euclidean model carries $`\operatorname{Re} H` to the real inner product. -/
 private theorem inner_euclideanModel_symm (hh : ∀ i, 0 < h i) (x y : ι → ℂ) :
     ⟪(euclideanModel hh).symm x, (euclideanModel hh).symm y⟫ = (hermitianPairing h x y).re := by
   rw [PiLp.inner_apply, hermitianPairing_apply, re_sum]
@@ -110,13 +115,14 @@ private theorem norm_euclideanModel_symm_sq (hh : ∀ i, 0 < h i) (x : ι → �
     ‖(euclideanModel hh).symm x‖ ^ 2 = (hermitianPairing h x x).re := by
   rw [← real_inner_self_eq_norm_sq, inner_euclideanModel_symm]
 
-/-- The image of `Λ` in the Euclidean model. -/
+/-- The image of {lean}`Λ` in the Euclidean model. -/
 private abbrev modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ)) :
     Submodule ℤ (EuclideanSpace ℂ ι) :=
   ZLattice.comap ℝ Λ (euclideanModel hh).toLinearMap
 
 omit [DecidableEq ι] in
-/-- The Euclidean covolume of the image of `Λ` is the metric covolume `vol_H Λ`. -/
+/-- The Euclidean covolume of the image of {lean}`Λ` is the metric covolume
+$`\operatorname{vol}_H \Lambda`. -/
 private theorem covolume_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ))
     [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
     ZLattice.covolume (modelLattice hh Λ) = metricCovolume h Λ := by
@@ -151,8 +157,9 @@ private theorem covolume_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ 
   refine Finset.prod_congr rfl fun i _ ↦ ?_
   rw [normSq_inv, inv_inv, normSq_ofReal, Real.mul_self_sqrt (hh i).le]
 
-/-- The Euclidean dual of the image of `Λ` is the image of `-i Λ*`: a vector `m` lies in it exactly
-when `i m`, read back in `ℂ^ι`, lies in the alternating dual `Λ*`. -/
+/-- The Euclidean dual of the image of {lean}`Λ` is the image of $`-i \Lambda^*`: a vector {lean}`m`
+lies in it exactly when `i m`, read back in $`\mathbb{C}^{\iota}`, lies in the alternating dual
+$`\Lambda^*`. -/
 private theorem mem_dual_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ))
     {m : EuclideanSpace ℂ ι} :
     m ∈ ZLattice.dual (modelLattice hh Λ) ↔ I • euclideanModel hh m ∈ alternatingDual h Λ := by
@@ -172,14 +179,15 @@ private theorem mem_dual_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ 
     rw [← (euclideanModel hh).symm_apply_apply y, key, hk]
 
 omit [DecidableEq ι] in
-/-- A sum over the image of `Λ` is a sum over `Λ`. -/
+/-- A sum over the image of {lean}`Λ` is a sum over {lean}`Λ`. -/
 private theorem tsum_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ))
     (F : EuclideanSpace ℂ ι → ℂ) :
     ∑' ℓ : modelLattice hh Λ, F ℓ = ∑' l : Λ, F ((euclideanModel hh).symm l) :=
   ((ZLattice.comap_equiv ℝ Λ (euclideanModel hh).toLinearEquiv).toEquiv.tsum_eq
     fun ℓ ↦ F ℓ).symm
 
-/-- A sum over the Euclidean dual of the image of `Λ` is a sum over `Λ*`, through `μ ↦ -i μ`. -/
+/-- A sum over the Euclidean dual of the image of {lean}`Λ` is a sum over $`\Lambda^*`, through
+$`\mu \mapsto -i \mu`. -/
 private theorem tsum_dual_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ))
     (F : EuclideanSpace ℂ ι → ℂ) :
     ∑' m : ZLattice.dual (modelLattice hh Λ), F m =
@@ -195,7 +203,7 @@ private theorem tsum_dual_modelLattice (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ
 
 /-! ### Poisson summation for the twisted Gaussian -/
 
-/-- The twisted Gaussian `exp(-π t ‖x‖² + 2πi ⟪a, x⟫)` with `a = i w`, at the image of `y`. -/
+/-- The twisted Gaussian `exp(-π t ‖x‖² + 2πi ⟪a, x⟫)` with `a = i w`, at the image of {lean}`y`. -/
 private theorem cexp_euclideanModel_symm (hh : ∀ i, 0 < h i) (w y : ι → ℂ) (t : ℝ) :
     cexp (-((π * t : ℝ) : ℂ) * ‖(euclideanModel hh).symm y‖ ^ 2 +
         2 * π * I * ⟪(euclideanModel hh).symm (I • w), (euclideanModel hh).symm y⟫) =
@@ -210,8 +218,9 @@ private theorem cexp_euclideanModel_symm (hh : ∀ i, 0 < h i) (w y : ι → ℂ
   push_cast
   ring
 
-/-- The Fourier transform of the twisted Gaussian, `t^(-d) exp(-π ‖a - ξ‖² / t)` with `a = i w`,
-at the point `ξ = -i μ` of the Euclidean dual, times the phase `e(⟪z, ξ⟫)` of Poisson summation. -/
+/-- The Fourier transform of the twisted Gaussian, `t^(-d) exp(-π ‖a - ξ‖² / t)` with `a = i w`, at
+the point $`\xi = -i \mu` of the Euclidean dual, times the phase `e(⟪z, ξ⟫)` of Poisson summation.
+-/
 private theorem fourier_term_euclideanModel_symm (hh : ∀ i, 0 < h i) (z w m : ι → ℂ) (t : ℝ) :
     ((π : ℂ) / ((π * t : ℝ) : ℂ)) ^ ((Module.finrank ℝ (EuclideanSpace ℂ ι) : ℂ) / 2) *
         cexp (-(π : ℂ) ^ 2 *
@@ -236,9 +245,9 @@ private theorem fourier_term_euclideanModel_symm (hh : ∀ i, 0 < h i) (z w m : 
   field_simp
   simp
 
-/-- **Poisson summation for the Eisenstein–Kronecker theta function.** For `t > 0`,
-`∑_{λ ∈ Λ} e(⟨z + λ, w⟩) exp(-π t H(z + λ, z + λ)) =
-  (vol_H Λ · t^d)⁻¹ ∑_{μ ∈ Λ*} e(⟨μ, z⟩) exp(-π H(w + μ, w + μ) / t)`. -/
+/-- *Poisson summation for the Eisenstein–Kronecker theta function.* For $`t > 0`,
+`∑_{λ ∈ Λ} e(⟨z + λ, w⟩) exp(-π t H(z + λ, z + λ)) = (vol_H Λ · t^d)⁻¹ ∑_{μ ∈ Λ*} e(⟨μ, z⟩) exp(-π H(w + μ, w + μ) / t)`.
+-/
 private theorem tsum_cexp_mul_rexp_eq (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ))
     [DiscreteTopology Λ] [IsZLattice ℝ Λ] (z w : ι → ℂ) {t : ℝ} (ht : 0 < t) :
     ∑' l : Λ, cexp (2 * π * I * (hermitianPairing h (z + l) w).im) *
@@ -274,8 +283,8 @@ private theorem tsum_cexp_mul_rexp_eq (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ 
 /-! ### The theta transformation formula -/
 
 open scoped Classical in
-/-- The full theta sum over `Λ`, including the summand at `λ = -z`, is `kroneckerTheta` plus that
-summand `e(⟨-z, w⟩) = e(⟨w, z⟩)` when `z ∈ Λ`. -/
+/-- The full theta sum over {lean}`Λ`, including the summand at `λ = -z`, is {name}`kroneckerTheta`
+plus that summand $`e(\langle-z, w\rangle) = e(\langle w, z\rangle)` when $`z \in \Lambda`. -/
 private theorem tsum_cexp_mul_rexp_eq_kroneckerTheta (hh : ∀ i, 0 < h i)
     (Λ : Submodule ℤ (ι → ℂ)) [DiscreteTopology Λ] [IsZLattice ℝ Λ] (z w : ι → ℂ) {t : ℝ}
     (ht : 0 < t) :
@@ -301,16 +310,16 @@ private theorem tsum_cexp_mul_rexp_eq_kroneckerTheta (hh : ∀ i, 0 < h i)
   · simp [hl, kroneckerThetaTerm_of_ne _ z w t hl]
 
 open scoped Classical in
-/-- **The theta transformation formula** for the Eisenstein–Kronecker theta function with `ν = 0`.
-For a full lattice `Λ ⊆ ℂ^ι`, a positive definite diagonal Hermitian form `H`, `z, w ∈ ℂ^ι` and
-`t > 0`,
+/-- *The theta transformation formula* for the Eisenstein–Kronecker theta function with $`\nu = 0`.
+For a full lattice $`\Lambda \subseteq \mathbb{C}^{\iota}`, a positive definite diagonal Hermitian
+form $`H`, $`z, w \in \mathbb{C}^{\iota}` and $`t > 0`,
 
-`Θ(z, w, t; Λ) + δ_{z ∈ Λ} e(⟨w, z⟩) =
-  e(⟨w, z⟩) / (vol_H Λ · t^d) · (Θ(w, z, 1/t; Λ*) + δ_{w ∈ Λ*} e(⟨z, w⟩))`,
+`Θ(z, w, t; Λ) + δ_{z ∈ Λ} e(⟨w, z⟩) = e(⟨w, z⟩) / (vol_H Λ · t^d) · (Θ(w, z, 1/t; Λ*) + δ_{w ∈ Λ*} e(⟨z, w⟩))`,
 
-where `Θ = kroneckerTheta h · 0`, `⟨z, w⟩ = Im H(z, w)`, `e(x) = exp(2πi x)`, `Λ*` is the
-alternating dual and `vol_H Λ` the metric covolume. The terms with `δ` are the summands at
-`λ = -z` and at `μ = -w` that the theta function omits. -/
+where $`\Theta = \operatorname{kroneckerTheta}(h) \cdot 0`,
+$`\langle z, w\rangle = \operatorname{Im} H(z, w)`, `e(x) = exp(2πi x)`, $`\Lambda^*` is the
+alternating dual and $`\operatorname{vol}_H \Lambda` the metric covolume. The terms with $`\delta`
+are the summands at `λ = -z` and at $`\mu = -w` that the theta function omits. -/
 theorem kroneckerTheta_zero_functional_equation (hh : ∀ i, 0 < h i) (Λ : Submodule ℤ (ι → ℂ))
     [DiscreteTopology Λ] [IsZLattice ℝ Λ] (z w : ι → ℂ) {t : ℝ} (ht : 0 < t) :
     kroneckerTheta h Λ 0 z w t +

@@ -17,91 +17,105 @@ import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Balance
 import TauCeti.NumberTheory.NumberField.Global.Approximation.Evertse
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge domains of an approximation domain
 
-Let `x 0, …, x (N - 1)` be linearly independent vectors of an approximation domain
-`approxDomain S₀ L c Q` of `K^ι`, `N = card ι`, with `x l` in the dilate by `μ l` at the infinite
-places, for positive nondecreasing `μ`; typically `x` realizes the successive minima `μ` over `K`.
-Schmidt's argument passes to the `p`-th exterior power, read in Plücker coordinates
-`Set.powersetCard ι p → K`, where it looks for an approximation domain of the wedge forms
-`wedgeForms (L v) p` containing many Plücker vectors and of controlled weight. This is the domain
-the book calls `S(Q)`.
+Let $`x 0, \ldots, x (N - 1)` be linearly independent vectors of an approximation domain
+$`\operatorname{approxDomain}(S_0, L, c, Q)` of $`K^{\iota}`, $`N = \operatorname{card} \iota`, with
+$`x(l)` in the dilate by $`\mu l` at the infinite places, for positive nondecreasing $`\mu`;
+typically $`x` realizes the successive minima $`\mu` over $`K`. Schmidt's argument passes to the
+$`p`-th exterior power, read in Plücker coordinates {forward_lean}`Set.powersetCard ι p → K`, where
+it looks for an approximation domain of the wedge forms $`\operatorname{wedgeForms}(L(v), p)`
+containing many Plücker vectors and of controlled weight. This is the domain the book calls $`S(Q)`.
 
-Evertse's lemma (`NumberField.exists_evertse`) with weights `Q ^ c v i` corrects `x`
-triangularly to vectors `y` and attaches to every place a bijection `σ v` between the indices of
-the minima and the forms, such that `|L v (σ v i) (y j)|_v ≤ C₀ · Q ^ c v (σ v i) · min (μ i) (μ j)`
-at the infinite places and `|L v i (y j)|_v ≤ Q ^ c v i` at the places of `S₀`. Passing to
-determinants (`AbsoluteValue.apply_wedgeForms_plucker_le`), the Plücker vector of `y J`, for a
-`p`-subset `J` meeting the first `k` indices, satisfies at an infinite place `v` the bound
-`C · Q ^ (∑ t ∈ T, c v t) · g v T` for each wedge form `T`, where `g v T = wedgeGain k μ (σ v) T`
-is the product of the `μ (σ v⁻¹ t)` over `t ∈ T`, times the gain `μ (k - 1) / μ k` when `T` lies
-in the top block of `σ v`. The constant and the gain are absorbed into the exponent:
-`wedgeExponent c p k σ μ C Q` is `∑ t ∈ T, c v t + logb Q (C · g v T)` at the archimedean
-absolute values and `∑ t ∈ T, c v t` at the nonarchimedean ones, where no constant and no gain
-occur. Then, for `0 < Q` and `Q ≠ 1` (so that `logb Q` inverts `Q ^ ·`), these Plücker vectors
-lie in `approxDomain S₀ (fun v ↦ wedgeForms (L v) p) (wedgeExponent c p k σ μ C Q) Q`
-(`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms`), with `C` depending only on
-`K` and `ι`.
+Evertse's lemma ({name}`NumberField.exists_evertse`) with weights $`Q^c v i` corrects $`x`
+triangularly to vectors $`y` and attaches to every place a bijection $`\sigma v` between the indices
+of the minima and the forms, such that
+$`|L v (\sigma v i) (y j)|_v \le C_0 \cdot Q^c v (\sigma v i) \cdot \min (\mu i) (\mu j)` at the
+infinite places and $`|L v i (y j)|_v \le Q^c v i` at the places of $`S_0`. Passing to determinants
+({name}`AbsoluteValue.apply_wedgeForms_plucker_le`), the Plücker vector of $`y(J)`, for a
+$`p`-subset $`J` meeting the first $`k` indices, satisfies at an infinite place $`v` the bound
+$`C \cdot Q^{\sum_{t \in T} c(v, t)} \cdot g(v, T)` for each wedge form $`T`, where
+$`g(v, T) = \operatorname{wedgeGain}(k, \mu, \sigma(v), T)` is the product of the
+$`\mu(\sigma(v)^{-1}(t))` over $`t \in T`, times the gain $`\mu (k - 1) / \mu k` when $`T` lies in
+the top block of $`\sigma v`. The constant and the gain are absorbed into the exponent:
+$`\operatorname{wedgeExponent}(c, p, k, \sigma, \mu, C, Q)` is
+$`\sum_{t \in T} c(v, t) + \operatorname{logb}(Q, C \cdot g(v, T))` at the archimedean absolute
+values and $`\sum_{t \in T} c(v, t)` at the nonarchimedean ones, where no constant and no gain
+occur. Then, for $`0 < Q` and $`Q \ne 1` (so that $`\operatorname{logb}(Q)` inverts
+$`x \mapsto Q^x`), these Plücker vectors lie in
+$`\operatorname{approxDomain}(S_0, v \mapsto \operatorname{wedgeForms}(L(v), p), \operatorname{wedgeExponent}(c, p, k, \sigma, \mu, C, Q), Q)`
+({forward}`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms`), with $`C` depending
+only on $`K` and $`\iota`.
 
-The weight of the wedge exponents is exact. For `0 < p`, each index lies in
-`e = (N - 1).choose (p - 1)` of the `p`-subsets, and if also `k + p = N`, exactly one subset is
-the top block. So, for `0 < p` and `k + p = N`, when the minima `μ l`, `l < N`, are nonzero,
-`approxWeight S₀ (wedgeExponent …)` is `e · approxWeight S₀ c` plus `[K : ℚ]` times
-`logb Q (C ^ M · (∏ l, μ l) ^ e · μ (k - 1) / μ k)`, with `M = N.choose p`
-(`TauCeti.NumberField.approxWeight_wedgeExponent`); this additive identity needs no condition on
-`Q`.
+The weight of the wedge exponents is exact. For $`0 < p`, each index lies in
+{forward_lean}`e = (N - 1).choose (p - 1)` of the $`p`-subsets, and if also $`k + p = N`, exactly
+one subset is the top block. So, for $`0 < p` and $`k + p = N`, when the minima $`\mu l`, $`l < N`,
+are nonzero, $`\operatorname{approxWeight}(S_0, \operatorname{wedgeExponent}(\ldots))` is
+$`e \cdot \operatorname{approxWeight}(S_0, c)` plus $`[K : \mathbb{Q}]` times
+$`\operatorname{logb}(Q, C^M \cdot (\prod_l \mu(l))^e \cdot \mu(k - 1) / \mu(k))`, with
+$`M = \binom{N}{p}` ({forward}`TauCeti.NumberField.approxWeight_wedgeExponent`); this additive
+identity needs no condition on $`Q`.
 
 The exponents above carry a bijection at every infinite place, because the minima enter every
-infinite place. `TauCeti.NumberField.exists_balance` first moves the minima of a minimal family to
-one infinite place `w₀`: the local factors become `C₂ · μ l ^ (d / mult w₀)` at `w₀`, `d = [K : ℚ]`,
-and `C₂` at the other infinite places, for a constant `C₂ ≥ 1` depending only on `K`. Then only the
-bijection at `w₀` matters: there is `C`, depending only on `K` and `ι`, such that, for `0 < Q` and
-`Q ≠ 1`, the Plücker vectors of the corrected family indexed by `p`-subsets meeting the first `k`
-indices lie in the approximation domain of the wedge forms with the exponents
-`wedgeExponentAt c p k w₀ σ μ C Q`, which are `∑ t ∈ T, c v t + logb Q C` at the archimedean
-`v ≠ w₀` and carry the minima, raised to `d / mult w₀`, at `w₀` alone
-(`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeExponentAt`). The corrected family still
-spans `V(Q)` by its first `finrank K V(Q)` members. For `0 < p` and positive minima `μ l`, `l < N`,
-moving the minima does not change the weight, since `mult w₀ · (d / mult w₀) = d` is the total
-multiplicity of the infinite places (`TauCeti.NumberField.approxWeight_wedgeExponentAt`). When
-`μ k ≠ 0`, on a set of forms in the top block containing the form `σ k`, in particular on the top
-block itself for `0 < p` and `k + p = card ι`, the gain cancels the minimum `μ k`, so the minima
-attached to it are a product with `μ k` replaced by `μ (k - 1)`
-(`TauCeti.wedgeGain_eq_prod_update`).
+infinite place. {name}`TauCeti.NumberField.exists_balance` first moves the minima of a minimal
+family to one infinite place $`w_0`: the local factors become
+$`C_2 \cdot \mu(l)^{d / \operatorname{mult}(w_0)}` at $`w_0`, $`d = [K : \mathbb{Q}]`, and $`C_2` at
+the other infinite places, for a constant $`C_2 \ge 1` depending only on $`K`. Then only the
+bijection at $`w_0` matters: there is $`C`, depending only on $`K` and $`\iota`, such that, for
+$`0 < Q` and $`Q \ne 1`, the Plücker vectors of the corrected family indexed by $`p`-subsets meeting
+the first $`k` indices lie in the approximation domain of the wedge forms with the exponents
+$`\operatorname{wedgeExponentAt}(c, p, k, w_0, \sigma, \mu, C, Q)`, which are
+$`\sum_{t \in T} c(v, t) + \operatorname{logb}(Q, C)` at the archimedean $`v \ne w_0` and carry the
+minima, raised to $`d / \operatorname{mult}(w_0)`, at $`w_0` alone
+({forward}`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeExponentAt`). The corrected
+family still spans $`V(Q)` by its first $`\operatorname{finrank}_K V(Q)` members. For $`0 < p` and
+positive minima $`\mu l`, $`l < N`, moving the minima does not change the weight, since
+$`\operatorname{mult}(w_0) \cdot (d / \operatorname{mult}(w_0)) = d` is the total multiplicity of
+the infinite places ({forward}`TauCeti.NumberField.approxWeight_wedgeExponentAt`). When
+$`\mu k \ne 0`, on a set of forms in the top block containing the form $`\sigma k`, in particular on
+the top block itself for $`0 < p` and $`k + p = \operatorname{card} \iota`, the gain cancels the
+minimum $`\mu k`, so the minima attached to it are a product with $`\mu k` replaced by
+$`\mu (k - 1)` ({name}`TauCeti.wedgeGain_eq_prod_update`).
 
 ## Main definitions
 
-* `TauCeti.NumberField.wedgeExponent`: the exponents of the wedge domain `S(Q)`.
-* `TauCeti.NumberField.wedgeExponentAt`: the exponents of the wedge domain with the minima at one
-  infinite place.
+* {forward}`TauCeti.NumberField.wedgeExponent`: the exponents of the wedge domain $`S(Q)`.
+* {forward}`TauCeti.NumberField.wedgeExponentAt`: the exponents of the wedge domain with the minima
+  at one infinite place.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms`: for `0 < Q` and `Q ≠ 1`, the
-  Plücker vectors of the corrected minimal vectors indexed by `p`-subsets meeting the first `k`
-  indices lie in the wedge domain.
-* `TauCeti.NumberField.approxWeight_wedgeExponent` and
-  `TauCeti.NumberField.rpow_approxWeight_wedgeExponent`: for `0 < p`, `k + p = card ι` and
-  nonzero minima, the exact weight of the wedge domain; for the power, the constant and the minima
-  are positive, `0 < Q` and `Q ≠ 1`.
-* `TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeExponentAt`: with the minima at one
-  infinite place and for `0 < Q` and `Q ≠ 1`, the Plücker vectors of a corrected minimal family
-  indexed by `p`-subsets meeting the first `k` indices lie in the wedge domain at that place.
-* `TauCeti.NumberField.approxWeight_wedgeExponentAt`: for `0 < p` and positive minima, its weight
-  is that of the wedge domain `wedgeExponent` with one bijection.
-* `TauCeti.NumberField.wedgeExponent_abs`, `TauCeti.NumberField.wedgeExponent_zero` and
-  `TauCeti.NumberField.approxWeight_wedgeExponent_zero`: changing the sign leaves the exponents
-  unchanged, and a zero constant removes the correction.
+* {forward}`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms`: for $`0 < Q` and
+  $`Q \ne 1`, the Plücker vectors of the corrected minimal vectors indexed by $`p`-subsets meeting
+  the first $`k` indices lie in the wedge domain.
+* {forward}`TauCeti.NumberField.approxWeight_wedgeExponent` and
+  {forward}`TauCeti.NumberField.rpow_approxWeight_wedgeExponent`: for $`0 < p`,
+  $`k + p = \operatorname{card} \iota` and nonzero minima, the exact weight of the wedge domain; for
+  the power, the constant and the minima are positive, $`0 < Q` and $`Q \ne 1`.
+* {forward}`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeExponentAt`: with the minima at
+  one infinite place and for $`0 < Q` and $`Q \ne 1`, the Plücker vectors of a corrected minimal
+  family indexed by $`p`-subsets meeting the first $`k` indices lie in the wedge domain at that
+  place.
+* {forward}`TauCeti.NumberField.approxWeight_wedgeExponentAt`: for $`0 < p` and positive minima, its
+  weight is that of the wedge domain
+  {forward (full := TauCeti.NumberField.wedgeExponent)}`wedgeExponent` with one bijection.
+* {forward}`TauCeti.NumberField.wedgeExponent_abs`,
+  {forward}`TauCeti.NumberField.wedgeExponent_zero` and
+  {forward}`TauCeti.NumberField.approxWeight_wedgeExponent_zero`: changing the sign leaves the
+  exponents unchanged, and a zero constant removes the correction.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.30, (7.42)–(7.45), and Lemma 7.5.31.
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compositio Math. 101
   (1996), 225–311.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), 21–127, §9.
 -/
 
@@ -116,13 +130,14 @@ namespace TauCeti.NumberField
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- **The exponents of the wedge domain** `S(Q)` (Bombieri–Gubler 7.5.30). Given exponents `c`,
-an exterior degree `p`, a jump index `k`, bijections `σ v` from the indices of the minima to the
-forms, minima `μ` and a constant `C`, the exponent of the wedge form `T` at `v` is
-`∑ t ∈ T, c v t` at a nonarchimedean `v` and, at an archimedean `v`,
-`∑ t ∈ T, c v t + logb Q (C · g)`, where `g = wedgeGain k μ (σ v) T` is the product of the
-`μ ((σ v).symm t)` over `t ∈ T`, multiplied by `μ (k - 1) / μ k` when every `(σ v).symm t` is at
-least `k`. -/
+/-- *The exponents of the wedge domain* $`S(Q)` (Bombieri–Gubler 7.5.30). Given exponents {lean}`c`,
+an exterior degree {lean}`p`, a jump index {lean}`k`, bijections $`\sigma v` from the indices of the
+minima to the forms, minima {lean}`μ` and a constant {lean}`C`, the exponent of the wedge form $`T`
+at $`v` is $`\sum_{t \in T} c(v, t)` at a nonarchimedean $`v` and, at an archimedean $`v`,
+$`\sum_{t \in T} c(v, t) + \operatorname{logb}(Q, C \cdot g)`, where
+$`g = \operatorname{wedgeGain}(k, \mu, \sigma(v), T)` is the product of the
+$`\mu((\sigma(v))^{-1}(t))` over $`t \in T`, multiplied by {lean}`μ (k - 1) / μ k` when every
+$`(\sigma(v))^{-1}(t)` is at least {lean}`k`. -/
 def wedgeExponent (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ)
     (σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι) (μ : ℕ → ℝ) (C Q : ℝ) :
     AbsoluteValue K ℝ → Set.powersetCard ι p → ℝ :=
@@ -131,7 +146,8 @@ def wedgeExponent (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ)
       Real.logb Q (C * wedgeGain k μ (σ v) T)
 
 open scoped Classical in
-/-- The wedge exponent of `T` at `v`, before deciding whether `v` is archimedean. -/
+/-- The wedge exponent of {lean}`T` at {lean}`v`, before deciding whether {lean}`v` is archimedean.
+-/
 theorem wedgeExponent_def (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ)
     (σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι) (μ : ℕ → ℝ) (C Q : ℝ)
     (v : AbsoluteValue K ℝ) (T : Set.powersetCard ι p) :
@@ -143,15 +159,15 @@ variable {c : AbsoluteValue K ℝ → ι → ℝ} {p k : ℕ}
   {σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι} {μ : ℕ → ℝ} {C Q : ℝ}
   {v : AbsoluteValue K ℝ}
 
-/-- At a nonarchimedean absolute value the wedge exponent of `T` is `∑ t ∈ T, c v t`. -/
+/-- At a nonarchimedean absolute value the wedge exponent of {lean}`T` is {lean}`∑ t ∈ T, c v t`. -/
 @[simp]
 theorem wedgeExponent_of_isNonarchimedean (hv : IsNonarchimedean v) (T : Set.powersetCard ι p) :
     wedgeExponent c p k σ μ C Q v T = ∑ t ∈ (T : Finset ι), c v t := by
   simp [wedgeExponent_def, hv]
 
-/-- At an archimedean absolute value the wedge exponent of `T` is `∑ t ∈ T, c v t` plus the
-logarithm to base `Q` of the constant times the product of the minima attached to `T`, with the
-gain `μ (k - 1) / μ k` when `T` lies in the top block. -/
+/-- At an archimedean absolute value the wedge exponent of {lean}`T` is {lean}`∑ t ∈ T, c v t` plus
+the logarithm to base {lean}`Q` of the constant times the product of the minima attached to
+{lean}`T`, with the gain {lean}`μ (k - 1) / μ k` when {lean}`T` lies in the top block. -/
 @[simp]
 theorem wedgeExponent_of_not_isNonarchimedean (hv : ¬IsNonarchimedean v)
     (T : Set.powersetCard ι p) :
@@ -159,7 +175,8 @@ theorem wedgeExponent_of_not_isNonarchimedean (hv : ¬IsNonarchimedean v)
       Real.logb Q (C * wedgeGain k μ (σ v) T) := by
   simp [wedgeExponent_def, hv]
 
-/-- For `0 < p`, the wedge exponents depend only on the minima `μ l`, `l < card ι`. -/
+/-- For $`0 < p`, the wedge exponents depend only on the minima $`\mu l`,
+$`l < \operatorname{card} \iota`. -/
 theorem wedgeExponent_congr (hp : 0 < p) {μ' : ℕ → ℝ} (h : ∀ l < Fintype.card ι, μ l = μ' l) :
     wedgeExponent c p k σ μ C Q = wedgeExponent c p k σ μ' C Q := by
   ext v T
@@ -183,10 +200,10 @@ theorem wedgeExponent_abs : wedgeExponent c p k σ μ |C| Q = wedgeExponent c p 
   · simp only [wedgeExponent_of_not_isNonarchimedean hv, ← Real.logb_abs Q (C * _),
       abs_mul, ← Real.logb_abs Q (|C| * _), abs_abs]
 
-/-- At an archimedean absolute value, for `0 < Q ≠ 1`, `0 < C`, `0 < p` and positive minima
-`μ l`, `l < card ι`, `Q` raised to the wedge exponent of `T` is the constant times the product of
-the minima attached to `T` (with the gain on the top block) times the product of the bounds
-`Q ^ c v t` over `t ∈ T`. -/
+/-- At an archimedean absolute value, for $`0 < Q \ne 1`, $`0 < C`, $`0 < p` and positive minima
+$`\mu l`, $`l < \operatorname{card} \iota`, {lean}`Q` raised to the wedge exponent of {lean}`T` is
+the constant times the product of the minima attached to {lean}`T` (with the gain on the top block)
+times the product of the bounds $`Q^c v t` over $`t \in T`. -/
 theorem rpow_wedgeExponent_of_not_isNonarchimedean (hv : ¬IsNonarchimedean v) (hQ : 0 < Q)
     (hQ₁ : Q ≠ 1) (hC : 0 < C) (hμ : ∀ l < Fintype.card ι, 0 < μ l) (hp : 0 < p)
     (T : Set.powersetCard ι p) :
@@ -200,12 +217,14 @@ theorem rpow_wedgeExponent_of_not_isNonarchimedean (hv : ¬IsNonarchimedean v) (
 
 variable [NumberField K]
 
-/-- **Evertse's lemma for a basis of an approximation module.** There is `C₁ ≥ 0`, depending only
-on `K` and `ι`, such that linearly independent vectors `x l` of `approxModule S₀ L c Q`, `0 < Q`,
-with `|L v i (x l)|_v ≤ μ v l · Q ^ c v i` at the infinite places, for minima `μ v` that are
-nondecreasing at each infinite place `v`, have triangular corrections `y j`, integral outside `S₀`,
-and bijections `σ v` with `|L v (σ v i) (y j)|_v ≤ C₁ · Q ^ c v (σ v i) · min (μ v i) (μ v j)` at
-the infinite places and `|L v i (y j)|_v ≤ Q ^ c v i` at the places of `S₀`. -/
+/-- *Evertse's lemma for a basis of an approximation module.* There is $`C_1 \ge 0`, depending only
+on {lean}`K` and {lean}`ι`, such that linearly independent vectors $`x(l)` of
+$`\operatorname{approxModule}(S_0, L, c, Q)`, $`0 < Q`, with
+$`|L v i (x l)|_v \le \mu v l \cdot Q^c v i` at the infinite places, for minima $`\mu v` that are
+nondecreasing at each infinite place $`v`, have triangular corrections $`y(j)`, integral outside
+$`S_0`, and bijections $`\sigma v` with
+$`|L v (\sigma v i) (y j)|_v \le C_1 \cdot Q^c v (\sigma v i) \cdot \min (\mu v i) (\mu v j)` at the
+infinite places and $`|L v i (y j)|_v \le Q^c v i` at the places of $`S_0`. -/
 private theorem exists_evertse_approxModule :
     ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ (S₀ : Finset (FinitePlace K))
       (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ)
@@ -274,10 +293,10 @@ private theorem exists_evertse_approxModule :
     simp only [μ', hna v, ↓reduceIte, min_self, mul_one, Equiv.apply_symm_apply] at h
     exact h
 
-/-- The Plücker vectors of a corrected family, as produced by `exists_evertse_approxModule` with
-minima `μ v` at the infinite places, lie in the approximation domain of the wedge forms for any
-exponents `E` that are the sums `∑ t ∈ T, c v t` at the places of `S₀` and that dominate the
-wedge bounds at the infinite places. -/
+/-- The Plücker vectors of a corrected family, as produced by {name}`exists_evertse_approxModule`
+with minima $`\mu v` at the infinite places, lie in the approximation domain of the wedge forms for
+any exponents {lean}`E` that are the sums $`\sum_{t \in T} c(v, t)` at the places of {lean}`S₀` and
+that dominate the wedge bounds at the infinite places. -/
 private theorem plucker_mem_approxDomain_wedgeForms [LinearOrder ι] {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ}
     (hQ : 0 < Q) {y : Fin (Fintype.card ι) → ι → K}
@@ -311,15 +330,16 @@ private theorem plucker_mem_approxDomain_wedgeForms [LinearOrder ι] {S₀ : Fin
     rw [plucker_apply]
     exact Matrix.abv_det_le_one_of_isNonarchimedean (hna v) fun _ _ ↦ hint v hv _ _
 
-/-- **The Plücker vectors of the corrected minimal vectors lie in the wedge domain**
-(Bombieri–Gubler 7.5.30, (7.44)–(7.45)). There is `C > 0`, depending only on `K` and `ι`, with
-the following property. Let the forms `L v` be linearly independent at the infinite places and at
-`S₀`, let `0 < Q ≠ 1`, and let `x 0, …, x (card ι - 1)` be linearly independent vectors of
-`approxModule S₀ L c Q` with `|L v i (x l)|_v ≤ μ l · Q ^ c v i` at every infinite place, for
-positive nondecreasing `μ`. Then there are vectors `y` with `y j - x j` in the span of the `x l`
-with `l < j`, and bijections `σ v` from the indices of the minima to the forms, such that for
-every `k` and every `p`-subset `J` meeting `{0, …, k - 1}`, the Plücker vector of the `y j`,
-`j ∈ J`, lies in the approximation domain of the wedge forms with the wedge exponents. -/
+/-- *The Plücker vectors of the corrected minimal vectors lie in the wedge domain* (Bombieri–Gubler
+7.5.30, (7.44)–(7.45)). There is $`C > 0`, depending only on {lean}`K` and {lean}`ι`, with the
+following property. Let the forms $`L(v)` be linearly independent at the infinite places and at
+$`S_0`, let $`0 < Q \ne 1`, and let $`x(0), \ldots, x(\operatorname{card} \iota - 1)` be linearly
+independent vectors of $`\operatorname{approxModule}(S_0, L, c, Q)` with
+$`|L v i (x l)|_v \le \mu l \cdot Q^c v i` at every infinite place, for positive nondecreasing
+$`\mu`. Then there are vectors $`y` with $`y(j) - x(j)` in the span of the $`x(l)` with $`l < j`,
+and bijections $`\sigma v` from the indices of the minima to the forms, such that for every $`k` and
+every $`p`-subset $`J` meeting $`\{0, \ldots, k - 1\}`, the Plücker vector of the $`y(j)`,
+$`j \in J`, lies in the approximation domain of the wedge forms with the wedge exponents. -/
 theorem exists_plucker_mem_approxDomain_wedgeForms [LinearOrder ι] :
     ∃ C : ℝ, 0 < C ∧ ∀ (S₀ : Finset (FinitePlace K)) (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
       (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) (x : Fin (Fintype.card ι) → ι → K) (μ : ℕ → ℝ),
@@ -349,9 +369,10 @@ theorem exists_plucker_mem_approxDomain_wedgeForms [LinearOrder ι] :
 /-! ### The weight of the wedge domain -/
 
 omit [NumberField K] in
-/-- At an archimedean absolute value, for `0 < p`, `k + p = card ι` and nonzero minima below
-`card ι`, the sum of the corrections is the logarithm of the product of the full per-subset
-arguments to `Real.logb`: the constant times the gain times the product of the attached minima. -/
+/-- At an archimedean absolute value, for $`0 < p`, $`k + p = \operatorname{card} \iota` and nonzero
+minima below $`\operatorname{card} \iota`, the sum of the corrections is the logarithm of the
+product of the full per-subset arguments to {name}`Real.logb`: the constant times the gain times the
+product of the attached minima. -/
 private theorem sum_wedgeExponent_sub_zero (hv : ¬IsNonarchimedean v) (hp : 0 < p)
     (hkp : k + p = Fintype.card ι) (hμ : ∀ l < Fintype.card ι, μ l ≠ 0) :
     ∑ T : Set.powersetCard ι p, (wedgeExponent c p k σ μ C Q v T -
@@ -369,8 +390,8 @@ private theorem sum_wedgeExponent_sub_zero (hv : ¬IsNonarchimedean v) (hp : 0 <
   exact fun T _ ↦ mul_ne_zero hC
     (wedgeGain_ne_zero hμ (σ v) (Finset.coe_nonempty.mp (coe_nonempty_iff.2 hp)))
 
-/-- For `0 < p` and zero wedge constant, the weight is the original weight times the number of
-`p`-subsets containing each index. No condition on the minima is needed. -/
+/-- For $`0 < p` and zero wedge constant, the weight is the original weight times the number of
+{lean}`p`-subsets containing each index. No condition on the minima is needed. -/
 @[simp]
 theorem approxWeight_wedgeExponent_zero {S₀ : Finset (FinitePlace K)} (hp : 0 < p) :
     approxWeight S₀ (wedgeExponent c p k σ μ 0 Q) =
@@ -379,11 +400,13 @@ theorem approxWeight_wedgeExponent_zero {S₀ : Finset (FinitePlace K)} (hp : 0 
   simp_rw [wedgeExponent_zero, Set.powersetCard.sum_sum hp, nsmul_eq_mul,
     mul_left_comm (_ : ℝ) ((Fintype.card ι - 1).choose (p - 1) : ℝ), ← mul_sum, mul_add]
 
-/-- **The weight of the wedge domain** (Bombieri–Gubler 7.5.30). For `0 < p` and `k + p = card ι`,
-with the minima `μ l`, `l < card ι`, nonzero, the weight of the wedge exponents is
-`e · approxWeight S₀ c + [K : ℚ] · logb Q (C ^ M · (∏ l, μ l) ^ e · μ (k - 1) / μ k)`, where
-`e = (card ι - 1).choose (p - 1)` is the number of `p`-subsets containing a given index and
-`M = (card ι).choose p` is the number of `p`-subsets. The correction vanishes when `C = 0`. -/
+/-- *The weight of the wedge domain* (Bombieri–Gubler 7.5.30). For $`0 < p` and
+$`k + p = \operatorname{card} \iota`, with the minima $`\mu l`, $`l < \operatorname{card} \iota`,
+nonzero, the weight of the wedge exponents is
+$`e \cdot \operatorname{approxWeight}(S_0, c) + [K : \mathbb{Q}] \cdot \operatorname{logb}(Q, C^M \cdot (\prod_l \mu(l))^e \cdot \mu(k - 1) / \mu(k))`,
+where {forward_lean}`e = (card ι - 1).choose (p - 1)` is the number of {lean}`p`-subsets containing
+a given index and {forward_lean}`M = (card ι).choose p` is the number of {lean}`p`-subsets. The
+correction vanishes when $`C = 0`. -/
 theorem approxWeight_wedgeExponent (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (hp : 0 < p) (hkp : k + p = Fintype.card ι) (σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι)
     (hμ : ∀ l < Fintype.card ι, μ l ≠ 0) (Q : ℝ) :
@@ -401,11 +424,12 @@ theorem approxWeight_wedgeExponent (S₀ : Finset (FinitePlace K)) (c : Absolute
     sum_wedgeExponent_sub_zero (InfinitePlace.not_isNonarchimedean _) hp hkp hμ, ← sum_mul,
     ← Nat.cast_sum, InfinitePlace.sum_mult_eq]
 
-/-- **The weight of the wedge domain, multiplicatively** (Bombieri–Gubler 7.5.30). For
-`0 < Q ≠ 1`, `0 < p`, `k + p = card ι`, positive minima `μ l`, `l < card ι`, and `0 < C`,
-`Q ^ approxWeight` of the wedge exponents is `Q ^ (e · approxWeight S₀ c)` times
-`(C ^ M · (∏ l, μ l) ^ e · μ (k - 1) / μ k) ^ [K : ℚ]`, with `e = (card ι - 1).choose (p - 1)`
-and `M = (card ι).choose p`. -/
+/-- *The weight of the wedge domain, multiplicatively* (Bombieri–Gubler 7.5.30). For $`0 < Q \ne 1`,
+$`0 < p`, $`k + p = \operatorname{card} \iota`, positive minima $`\mu l`,
+$`l < \operatorname{card} \iota`, and $`0 < C`, $`Q^{\operatorname{approxWeight}}` of the wedge
+exponents is $`Q^{e \cdot \operatorname{approxWeight}(S_0, c)}` times
+$`(C^M \cdot (\prod_l \mu(l))^e \cdot \mu(k - 1) / \mu(k))^{[K : \mathbb{Q}]}`, with
+{forward_lean}`e = (card ι - 1).choose (p - 1)` and {forward_lean}`M = (card ι).choose p`. -/
 theorem rpow_approxWeight_wedgeExponent (S₀ : Finset (FinitePlace K))
     (c : AbsoluteValue K ℝ → ι → ℝ) (hp : 0 < p) (hkp : k + p = Fintype.card ι)
     (σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι) (hμ : ∀ l < Fintype.card ι, 0 < μ l)
@@ -431,22 +455,26 @@ theorem rpow_approxWeight_wedgeExponent (S₀ : Finset (FinitePlace K))
 /-! ### The wedge domain with the minima at one infinite place -/
 
 open scoped Classical in
-/-- **The exponents of the wedge domain with the minima at one infinite place** `w₀`. Given
-exponents `c`, an exterior degree `p`, a jump index `k`, one bijection `σ` from the indices of the
-minima to the forms, minima `μ` and a constant `C`, the exponent of the wedge form `T` at `v` is
-`∑ t ∈ T, c v t` at a nonarchimedean `v`, `∑ t ∈ T, c v t + logb Q C` at an archimedean `v ≠ w₀`,
-and `∑ t ∈ T, c v t + logb Q (C · g ^ (d / mult w₀))` at `w₀`, where `d = [K : ℚ]` and
-`g = wedgeGain k μ σ T` is the product of the `μ (σ.symm t)` over `t ∈ T`, multiplied by
-`μ (k - 1) / μ k` when every `σ.symm t` is at least `k`.
+/-- *The exponents of the wedge domain with the minima at one infinite place* {lean}`w₀`. Given
+exponents {lean}`c`, an exterior degree {lean}`p`, a jump index {lean}`k`, one bijection {lean}`σ`
+from the indices of the minima to the forms, minima {lean}`μ` and a constant {lean}`C`, the exponent
+of the wedge form $`T` at $`v` is $`\sum_{t \in T} c(v, t)` at a nonarchimedean $`v`,
+$`\sum_{t \in T} c(v, t) + \operatorname{logb}(Q, C)` at an archimedean $`v \ne w_0`, and
+$`\sum_{t \in T} c(v, t) + \operatorname{logb}(Q, C \cdot g^{d / \operatorname{mult}(w_0)})` at
+{lean}`w₀`, where $`d = [K : \mathbb{Q}]` and {forward_lean}`g = wedgeGain k μ σ T` is the product
+of the $`\mu(\sigma^{-1}(t))` over $`t \in T`, multiplied by {lean}`μ (k - 1) / μ k` when every
+$`\sigma^{-1}(t)` is at least {lean}`k`.
 
-The wedge bound holds for the constant `C` of `exists_plucker_mem_approxDomain_wedgeExponentAt`, not
-for an arbitrary one: for that `C` and for `0 < Q` and `Q ≠ 1`, the Plücker vectors of the family
-corrected after `exists_balance` moves the minima to `w₀`, indexed by `p`-subsets meeting the first
-`k` indices, lie in the approximation domain with these exponents. The balanced input to Evertse's
-correction has the local factors `C₂ · μ l ^ (d / mult w₀)` at `w₀` and `C₂` at the other infinite
-places. The minima enter at `w₀` alone, so one bijection suffices. The balancing factor `C₂`
-contributes `C₂ ^ p` to the bound of a `p`-fold wedge, which is absorbed into `C` uniformly in
-`p ≤ card ι`. -/
+The wedge bound holds for the constant {lean}`C` of
+{forward}`exists_plucker_mem_approxDomain_wedgeExponentAt`, not for an arbitrary one: for that
+{lean}`C` and for $`0 < Q` and $`Q \ne 1`, the Plücker vectors of the family corrected after
+{name}`exists_balance` moves the minima to {lean}`w₀`, indexed by {lean}`p`-subsets meeting the
+first {lean}`k` indices, lie in the approximation domain with these exponents. The balanced input to
+Evertse's correction has the local factors $`C_2 \cdot \mu(l)^{d / \operatorname{mult}(w_0)}` at
+{lean}`w₀` and $`C_2` at the other infinite places. The minima enter at {lean}`w₀` alone, so one
+bijection suffices. The balancing factor $`C_2` contributes $`C_2^p` to the bound of a
+{lean}`p`-fold wedge, which is absorbed into {lean}`C` uniformly in
+$`p \le \operatorname{card} \iota`. -/
 def wedgeExponentAt (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ) (w₀ : InfinitePlace K)
     (σ : Fin (Fintype.card ι) ≃ ι) (μ : ℕ → ℝ) (C Q : ℝ) :
     AbsoluteValue K ℝ → Set.powersetCard ι p → ℝ :=
@@ -456,8 +484,8 @@ def wedgeExponentAt (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ) (w₀ :
         else 1)
 
 open scoped Classical in
-/-- The exponent of `T` at `v` of the wedge domain at `w₀`, before deciding whether `v` is
-archimedean or equal to `w₀`. -/
+/-- The exponent of {lean}`T` at {lean}`v` of the wedge domain at {lean}`w₀`, before deciding
+whether {lean}`v` is archimedean or equal to {lean}`w₀`. -/
 theorem wedgeExponentAt_def (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ) (w₀ : InfinitePlace K)
     (σ : Fin (Fintype.card ι) ≃ ι) (μ : ℕ → ℝ) (C Q : ℝ) (v : AbsoluteValue K ℝ)
     (T : Set.powersetCard ι p) :
@@ -471,49 +499,52 @@ section WedgeExponentAt
 
 variable {w₀ : InfinitePlace K} {τ : Fin (Fintype.card ι) ≃ ι}
 
-/-- At a nonarchimedean absolute value `v`, the exponent of `T` at `v` is `∑ t ∈ T, c v t`. -/
+/-- At a nonarchimedean absolute value {lean}`v`, the exponent of {lean}`T` at {lean}`v` is
+{lean}`∑ t ∈ T, c v t`. -/
 @[simp]
 theorem wedgeExponentAt_of_isNonarchimedean (hv : IsNonarchimedean v)
     (T : Set.powersetCard ι p) :
     wedgeExponentAt c p k w₀ τ μ C Q v T = ∑ t ∈ (T : Finset ι), c v t := by
   simp [wedgeExponentAt_def, hv]
 
-/-- At `w₀` the exponent of `T` is `∑ t ∈ T, c w₀ t` plus the logarithm to base `Q` of the
-constant times the `d / mult w₀`-th power of the product of the minima attached to `T`, with the
-gain `μ (k - 1) / μ k` when `T` lies in the top block. -/
+/-- At {lean}`w₀` the exponent of {lean}`T` is {lean}`∑ t ∈ (T : Finset ι), c w₀.val t` plus the
+logarithm to base {lean}`Q` of the constant times the $`d / \operatorname{mult}(w_0)`-th power of
+the product of the minima attached to {lean}`T`, with the gain {lean}`μ (k - 1) / μ k` when
+{lean}`T` lies in the top block. -/
 @[simp]
 theorem wedgeExponentAt_self (T : Set.powersetCard ι p) :
     wedgeExponentAt c p k w₀ τ μ C Q w₀.val T = ∑ t ∈ (T : Finset ι), c w₀.val t +
       Real.logb Q (C * wedgeGain k μ τ T ^ ((finrank ℚ K : ℝ) / w₀.mult)) := by
   simp [wedgeExponentAt_def, w₀.not_isNonarchimedean]
 
-/-- At an archimedean absolute value other than `w₀` the exponent of `T` is
-`∑ t ∈ T, c v t + logb Q C`: the minima do not enter. -/
+/-- At an archimedean absolute value other than {lean}`w₀` the exponent of {lean}`T` is
+$`\sum_{t \in T} c(v, t) + \operatorname{logb}(Q, C)`: the minima do not enter. -/
 @[simp]
 theorem wedgeExponentAt_of_not_isNonarchimedean_of_ne (hv : ¬IsNonarchimedean v) (hw : v ≠ w₀.val)
     (T : Set.powersetCard ι p) :
     wedgeExponentAt c p k w₀ τ μ C Q v T = ∑ t ∈ (T : Finset ι), c v t + Real.logb Q C := by
   simp [wedgeExponentAt_def, hv, hw]
 
-/-- With zero constant the exponent of `T` of the wedge domain at `w₀` is the subset sum
-`∑ t ∈ T, c v t` at every absolute value `v`. -/
+/-- With zero constant the exponent of {lean}`T` of the wedge domain at {lean}`w₀` is the subset sum
+{lean}`∑ t ∈ T, c v t` at every absolute value {lean}`v`. -/
 @[simp]
 theorem wedgeExponentAt_zero (T : Set.powersetCard ι p) :
     wedgeExponentAt c p k w₀ τ μ 0 Q v T = ∑ t ∈ (T : Finset ι), c v t := by
   simp [wedgeExponentAt_def]
 
-/-- For `0 < p`, the exponents of the wedge domain at `w₀` depend only on the minima `μ l`,
-`l < card ι`. -/
+/-- For $`0 < p`, the exponents of the wedge domain at {lean}`w₀` depend only on the minima
+$`\mu l`, $`l < \operatorname{card} \iota`. -/
 theorem wedgeExponentAt_congr (hp : 0 < p) {μ' : ℕ → ℝ} (h : ∀ l < Fintype.card ι, μ l = μ' l) :
     wedgeExponentAt c p k w₀ τ μ C Q = wedgeExponentAt c p k w₀ τ μ' C Q := by
   ext v T
   rw [wedgeExponentAt_def, wedgeExponentAt_def,
     wedgeGain_congr h τ (Finset.coe_nonempty.mp (coe_nonempty_iff.2 hp))]
 
-/-- At `w₀`, for `0 < Q ≠ 1`, `0 < C`, `0 < p` and positive minima `μ l`, `l < card ι`, `Q`
-raised to the exponent of `T` is the constant times the `d / mult w₀`-th power of the product of
-the minima attached to `T` (with the gain on the top block) times the product of the bounds
-`Q ^ c w₀ t` over `t ∈ T`. -/
+/-- At {lean}`w₀`, for $`0 < Q \ne 1`, $`0 < C`, $`0 < p` and positive minima $`\mu l`,
+$`l < \operatorname{card} \iota`, {lean}`Q` raised to the exponent of {lean}`T` is the constant
+times the $`d / \operatorname{mult}(w_0)`-th power of the product of the minima attached to
+{lean}`T` (with the gain on the top block) times the product of the bounds $`Q^c w_0 t` over
+$`t \in T`. -/
 theorem rpow_wedgeExponentAt_self (hQ : 0 < Q) (hQ₁ : Q ≠ 1) (hC : 0 < C)
     (hμ : ∀ l < Fintype.card ι, 0 < μ l) (hp : 0 < p) (T : Set.powersetCard ι p) :
     Q ^ wedgeExponentAt c p k w₀ τ μ C Q w₀.val T =
@@ -523,16 +554,18 @@ theorem rpow_wedgeExponentAt_self (hQ : 0 < Q) (hQ₁ : Q ≠ 1) (hC : 0 < C)
   rw [wedgeExponentAt_self,
     Real.rpow_sum_add_logb hQ hQ₁ (mul_pos hC (Real.rpow_pos_of_pos (wedgeGain_pos hμ τ hT) _))]
 
-/-- At an archimedean absolute value `v ≠ w₀`, for `0 < Q ≠ 1` and `0 < C`, `Q` raised to the
-exponent of `T` is the constant times the product of the bounds `Q ^ c v t` over `t ∈ T`. -/
+/-- At an archimedean absolute value $`v \ne w_0`, for $`0 < Q \ne 1` and $`0 < C`, {lean}`Q` raised
+to the exponent of {lean}`T` is the constant times the product of the bounds $`Q^c v t` over
+$`t \in T`. -/
 theorem rpow_wedgeExponentAt_of_not_isNonarchimedean_of_ne (hv : ¬IsNonarchimedean v)
     (hw : v ≠ w₀.val) (hQ : 0 < Q) (hQ₁ : Q ≠ 1) (hC : 0 < C) (T : Set.powersetCard ι p) :
     Q ^ wedgeExponentAt c p k w₀ τ μ C Q v T = C * ∏ t ∈ (T : Finset ι), Q ^ c v t := by
   rw [wedgeExponentAt_of_not_isNonarchimedean_of_ne hv hw, Real.rpow_sum_add_logb hQ hQ₁ hC]
 
-/-- The wedge bound at an infinite place for minima `μ'` that are `C₂ · μ l ^ (d / mult w₀)` at
-`w₀` and the constant `C₂ ≥ 1` at the other infinite places is dominated by `Q` raised to the
-exponent `wedgeExponentAt` with the constant multiplied by `C₂ ^ card ι`. -/
+/-- The wedge bound at an infinite place for minima {lean}`μ'` that are
+$`C_2 \cdot \mu(l)^{d / \operatorname{mult}(w_0)}` at {lean}`w₀` and the constant $`C_2 \ge 1` at
+the other infinite places is dominated by {lean}`Q` raised to the exponent {name}`wedgeExponentAt`
+with the constant multiplied by {lean}`C₂ ^ Fintype.card ι`. -/
 private theorem le_rpow_wedgeExponentAt {w₀ : InfinitePlace K} {μ' : AbsoluteValue K ℝ → ℕ → ℝ}
     {C₀ C₂ : ℝ} (hμp : ∀ l < Fintype.card ι, 0 < μ l) (hC₀ : 0 < C₀)
     (hC₂ : 1 ≤ C₂) (hw₀ : ∀ l, μ' w₀.val l = C₂ * μ l ^ ((finrank ℚ K : ℝ) / w₀.mult))
@@ -565,16 +598,18 @@ private theorem le_rpow_wedgeExponentAt {w₀ : InfinitePlace K} {μ' : Absolute
     calc _ = (C₀ * C₂ ^ p) * ∏ t ∈ (T : Finset ι), Q ^ c v.val t := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpow hC₀.le) hP
 
-/-- **After Evertse's correction, the Plücker vectors lie in the wedge domain at `w₀`**
+/-- *After Evertse's correction, the Plücker vectors lie in the wedge domain at $`w_0`*
 (Bombieri–Gubler 7.5.30, (7.44)–(7.45), with the minima at one infinite place after
-Evertse–Schlickewei 2002, §9). There is `C > 0`, depending only on `K` and `ι`, with the following
-property. Let the forms `L v` be linearly independent at the infinite places and at `S₀`, let
-`0 < Q ≠ 1`, let `μ` be the successive minima over `K` of `approxDomain S₀ L c Q`, and let `w₀` be
-an infinite place. Then there are `card ι` linearly independent vectors `y`, whose first
-`finrank K V(Q)` members span `V(Q) = approxSpan S₀ L c Q`, and one bijection `σ` from the
-indices of the minima to the forms, such that for every `k` and every `p`-subset `J` meeting
-`{0, …, k - 1}`, the Plücker vector of the `y j`, `j ∈ J`, lies in the approximation domain of
-the wedge forms with the exponents `wedgeExponentAt c p k w₀ σ μ C Q`. -/
+Evertse–Schlickewei 2002, §9). There is $`C > 0`, depending only on {lean}`K` and {lean}`ι`, with
+the following property. Let the forms $`L(v)` be linearly independent at the infinite places and at
+$`S_0`, let $`0 < Q \ne 1`, let $`\mu` be the successive minima over {lean}`K` of
+$`\operatorname{approxDomain}(S_0, L, c, Q)`, and let $`w_0` be an infinite place. Then there are
+$`\operatorname{card} \iota` linearly independent vectors $`y`, whose first
+$`\operatorname{finrank}_K V(Q)` members span $`V(Q) = \operatorname{approxSpan}(S_0, L, c, Q)`, and
+one bijection $`\sigma` from the indices of the minima to the forms, such that for every $`k` and
+every $`p`-subset $`J` meeting $`\{0, \ldots, k - 1\}`, the Plücker vector of the $`y(j)`,
+$`j \in J`, lies in the approximation domain of the wedge forms with the exponents
+$`\operatorname{wedgeExponentAt}(c, p, k, w_0, \sigma, \mu, C, Q)`. -/
 theorem exists_plucker_mem_approxDomain_wedgeExponentAt [LinearOrder ι] :
     ∃ C : ℝ, 0 < C ∧ ∀ (S₀ : Finset (FinitePlace K)) (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
       (c : AbsoluteValue K ℝ → ι → ℝ) (Q : ℝ) (w₀ : InfinitePlace K),
@@ -636,8 +671,9 @@ theorem exists_plucker_mem_approxDomain_wedgeExponentAt [LinearOrder ι] :
     (by positivity : 0 < (N.factorial : ℝ) * max 1 C₁ ^ N) hC₂ hμ'w₀ (fun v hv ↦ hμ'ne hv) hQ₀ hQ₁
     hp σ v T
 
-/-- For `0 < p` and zero constant, the weight of the wedge domain at `w₀` is the original weight
-times the number of `p`-subsets containing each index. No condition on the minima is needed. -/
+/-- For $`0 < p` and zero constant, the weight of the wedge domain at {lean}`w₀` is the original
+weight times the number of {lean}`p`-subsets containing each index. No condition on the minima is
+needed. -/
 @[simp]
 theorem approxWeight_wedgeExponentAt_zero {S₀ : Finset (FinitePlace K)} (hp : 0 < p) :
     approxWeight S₀ (wedgeExponentAt c p k w₀ τ μ 0 Q) =
@@ -647,10 +683,11 @@ theorem approxWeight_wedgeExponentAt_zero {S₀ : Finset (FinitePlace K)} (hp : 
     rw [wedgeExponentAt_zero, wedgeExponent_zero]
   rw [h, approxWeight_wedgeExponent_zero hp]
 
-/-- **The weight of the wedge domain at `w₀`.** Moving the minima to `w₀` does not change the
-weight: for `0 < p` and positive minima, the exponents `wedgeExponentAt c p k w₀ σ μ C Q` have the
-weight of `wedgeExponent c p k (fun _ ↦ σ) μ C Q`, since `mult w₀ · (d / mult w₀) = d` is the sum
-of the multiplicities of the infinite places. -/
+/-- *The weight of the wedge domain at {lean}`w₀`.* Moving the minima to {lean}`w₀` does not change
+the weight: for $`0 < p` and positive minima, the exponents {lean}`wedgeExponentAt c p k w₀ σ μ C Q`
+have the weight of {lean}`wedgeExponent c p k (fun _ ↦ σ) μ C Q`, since
+$`\operatorname{mult}(w_0) \cdot (d / \operatorname{mult}(w_0)) = d` is the sum of the
+multiplicities of the infinite places. -/
 theorem approxWeight_wedgeExponentAt (S₀ : Finset (FinitePlace K)) (c : AbsoluteValue K ℝ → ι → ℝ)
     (hp : 0 < p) (w₀ : InfinitePlace K) (σ : Fin (Fintype.card ι) ≃ ι)
     (hμ : ∀ l < Fintype.card ι, 0 < μ l) (C Q : ℝ) :

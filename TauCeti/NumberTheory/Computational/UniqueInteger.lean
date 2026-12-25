@@ -8,28 +8,32 @@ module
 public import Mathlib.Data.Rat.Floor
 public import TauCeti.Algebra.Order.Interval.Floor
 public import TauCeti.NumberTheory.Enclosure.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering an integer from a real enclosure
 
-`NonemptyInterval.uniqueInteger` returns the unique integer in a closed interval, if there is
-exactly one. Validated numerics uses it to read off an integer from a rational enclosure of a
-real number. This needs the enclosed real number to be known in advance to be an integer:
-`uniqueInteger` only says which integer the interval contains, not that the enclosed number is
-one. In particular an enclosure around `0` does not prove that an arbitrary real number
-vanishes.
+{name}`NonemptyInterval.uniqueInteger` returns the unique integer in a closed interval, if there is
+exactly one. Validated numerics uses it to read off an integer from a rational enclosure of a real
+number. This needs the enclosed real number to be known in advance to be an integer:
+{name (full := NonemptyInterval.uniqueInteger)}`uniqueInteger` only says which integer the interval
+contains, not that the enclosed number is one. In particular an enclosure around $`0` does not prove
+that an arbitrary real number vanishes.
 
 ## Main results
 
-* `TauCeti.RealEnclosure.eq_of_uniqueInteger_eq_some`: if an integer `z` has a real enclosure on
-  which `uniqueInteger` returns `w`, then `z = w`.
+* {forward}`TauCeti.RealEnclosure.eq_of_uniqueInteger_eq_some`: if an integer $`z` has a real
+  enclosure on which {name (full := NonemptyInterval.uniqueInteger)}`uniqueInteger` returns $`w`,
+  then $`z = w`.
 
-The file ends with computed checks: `[3/4, 5/4]` returns `1`; `[0, 1]` and the singleton `1/2`
-return `none`.
+The file ends with computed checks: $`[3/4, 5/4]` returns $`1`; $`[0, 1]` and the singleton $`1/2`
+return {name}`none`.
 
 ## References
 
-* F. Johansson, *Arb: efficient arbitrary-precision midpoint-radius interval arithmetic*,
+* F. Johansson, _Arb: efficient arbitrary-precision midpoint-radius interval arithmetic_,
   arXiv:1611.02831, §2.3, pp. 3–4.
 -/
 
@@ -37,8 +41,8 @@ public section
 
 namespace TauCeti.RealEnclosure
 
-/-- If an integer `z` has a real enclosure on whose interval `uniqueInteger` returns `w`, then
-`z = w`. -/
+/-- If an integer {lean}`z` has a real enclosure on whose interval
+{name (full := NonemptyInterval.uniqueInteger)}`uniqueInteger` returns {lean}`w`, then $`z = w`. -/
 theorem eq_of_uniqueInteger_eq_some {z w : ℤ} (E : RealEnclosure (z : ℝ))
     (h : E.interval.uniqueInteger = some w) : z = w :=
   (NonemptyInterval.uniqueInteger_eq_some_iff.1 h).2 z <| E.ratCast_mem_Icc_iff.1 <| by

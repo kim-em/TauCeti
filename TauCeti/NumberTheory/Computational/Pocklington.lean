@@ -10,45 +10,49 @@ public import Mathlib.Data.Nat.Prime.Defs
 public import TauCeti.NumberTheory.Computational.PrattTree
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pocklington's primality criterion and Pocklington certificates
 
-Let `F ∣ n - 1`, and suppose that for every prime `q ∣ F` there is a witness `a` with
-`a ^ (n - 1) ≡ 1 [MOD n]` and `a ^ ((n - 1) / q) - 1` coprime to `n`. Then every prime divisor
-`p` of `n` satisfies `F ∣ p - 1`; so if moreover `1 < n` and `n < F ^ 2`, then `n` is prime. Only
-a factor `F` of `n - 1` above `√n` has to be factored, the witness may depend on `q`, and `F` need
-not be coprime to `(n - 1) / F`.
+Let $`F \mid n - 1`, and suppose that for every prime $`q \mid F` there is a witness $`a` with
+{forward_lean}`a ^ (n - 1) ≡ 1 [MOD n]` and $`a^{(n - 1) / q} - 1` coprime to $`n`. Then every prime
+divisor $`p` of $`n` satisfies $`F \mid p - 1`; so if moreover $`1 < n` and $`n < F^2`, then $`n` is
+prime. Only a factor $`F` of $`n - 1` above $`\sqrt{n}` has to be factored, the witness may depend
+on $`q`, and $`F` need not be coprime to $`(n - 1) / F`.
 
-For the congruence, let `q ^ (j + 1) ∣ F` and `n - 1 = q ^ (j + 1) * c`. In `ZMod p` the
-element `a ^ c` satisfies `(a ^ c) ^ q ^ (j + 1) = 1`, while `(a ^ c) ^ q ^ j = a ^ ((n - 1) / q)`
-is not `1` by the coprimality condition. So its order is `q ^ (j + 1)`, which divides `p - 1`.
-For primality, the least prime factor `p` of a composite `n` has `p ^ 2 ≤ n < F ^ 2`, which is
-impossible when `F ∣ p - 1`.
+For the congruence, let $`q^{j + 1} \mid F` and $`n - 1 = q^{j + 1} \cdot c`. In
+{forward_lean}`ZMod p` the element $`a^c` satisfies $`(a^c)^{q^{j + 1}} = 1`, while
+$`(a^c)^{q^j} = a^{(n - 1) / q}` is not $`1` by the coprimality condition. So its order is
+$`q^{j + 1}`, which divides $`p - 1`. For primality, the least prime factor $`p` of a composite $`n`
+has $`p^2 \le n < F^2`, which is impossible when $`F \mid p - 1`.
 
-A `PocklingtonCertificate` is finite data from which the criterion can be checked: a claimed
-prime `n` and a list of pairs `(c, a)` of a Pratt tree `c`, presenting a prime factor of `n - 1`,
-and a witness `a` for it. Repeated trees encode multiplicity, and the product `F` of their values
-is the factored part of `n - 1`; the cofactor `(n - 1) / F` may remain unfactored. The certificate
-is valid when `1 < n`, `F ∣ n - 1`, `n < F ^ 2`, every tree is a valid Pratt tree and every pair
-satisfies Pocklington's two conditions. By soundness of Pratt trees every prime divisor of `F`
-is the value of one of the trees, so Pocklington's criterion applies.
+A {forward (full := TauCeti.Computational.PocklingtonCertificate)}`PocklingtonCertificate` is finite
+data from which the criterion can be checked: a claimed prime $`n` and a list of pairs $`(c, a)` of
+a Pratt tree $`c`, presenting a prime factor of $`n - 1`, and a witness $`a` for it. Repeated trees
+encode multiplicity, and the product $`F` of their values is the factored part of $`n - 1`; the
+cofactor $`(n - 1) / F` may remain unfactored. The certificate is valid when $`1 < n`,
+$`F \mid n - 1`, $`n < F^2`, every tree is a valid Pratt tree and every pair satisfies Pocklington's
+two conditions. By soundness of Pratt trees every prime divisor of $`F` is the value of one of the
+trees, so Pocklington's criterion applies.
 
 ## Main results
 
-* `TauCeti.Computational.dvd_sub_one_of_pocklington`: every prime divisor `p` of `n` satisfies
-  `F ∣ p - 1`.
-* `TauCeti.Computational.pocklington_prime`: if moreover `1 < n` and `n < F ^ 2`, then `n` is
-  prime.
-* `TauCeti.Computational.PocklingtonCertificate.Valid.prime_value`: the value of a valid
+* {forward}`TauCeti.Computational.dvd_sub_one_of_pocklington`: every prime divisor $`p` of $`n`
+  satisfies $`F \mid p - 1`.
+* {forward}`TauCeti.Computational.pocklington_prime`: if moreover $`1 < n` and $`n < F^2`, then $`n`
+  is prime.
+* {forward}`TauCeti.Computational.PocklingtonCertificate.Valid.prime_value`: the value of a valid
   Pocklington certificate is prime (soundness).
 
-The file ends with computed checks: `F = 8` and the witness `3` prove that `17` is prime, and a
-certificate for `1009` leaves the factor `7` of `1008` unfactored.
+The file ends with computed checks: $`F = 8` and the witness $`3` prove that $`17` is prime, and a
+certificate for $`1009` leaves the factor $`7` of $`1008` unfactored.
 
 ## References
 
-* L. Théry, *Primality Tests and Prime Certificate*, arXiv:2203.16341, Theorem 6.1 and the
+* L. Théry, _Primality Tests and Prime Certificate_, arXiv:2203.16341, Theorem 6.1 and the
   corrected Theorem 6.2, p. 9.
 * H. C. Pocklington, *The determination of the prime or composite nature of large numbers by
   Fermat's theorem*, Proc. Cambridge Philos. Soc. 18 (1914), 29–30.
@@ -58,9 +62,9 @@ public section
 
 namespace TauCeti.Computational
 
-/-- **Pocklington's congruence.** Let `F ∣ n - 1`, and suppose that every prime `q ∣ F` has a
-witness `a` with `a ^ (n - 1) ≡ 1 [MOD n]` and `a ^ ((n - 1) / q) - 1` coprime to `n`. Then every
-prime divisor `p` of `n` satisfies `F ∣ p - 1`. -/
+/-- *Pocklington's congruence.* Let $`F \mid n - 1`, and suppose that every prime $`q \mid F` has a
+witness $`a` with {forward_lean}`a ^ (n - 1) ≡ 1 [MOD n]` and $`a^{(n - 1) / q} - 1` coprime to
+{lean}`n`. Then every prime divisor {lean}`p` of {lean}`n` satisfies $`F \mid p - 1`. -/
 theorem dvd_sub_one_of_pocklington {n F : ℕ} (hF : F ∣ n - 1)
     (h : ∀ q, q.Prime → q ∣ F →
       ∃ a : ℕ, a ^ (n - 1) ≡ 1 [MOD n] ∧ Nat.Coprime (a ^ ((n - 1) / q) - 1) n)
@@ -88,9 +92,9 @@ theorem dvd_sub_one_of_pocklington {n F : ℕ} (hF : F ∣ n - 1)
   rw [h0, zero_pow (pow_ne_zero _ hq.ne_zero)] at hy
   exact zero_ne_one hy
 
-/-- **Pocklington's criterion.** Let `1 < n`, `F ∣ n - 1` and `n < F ^ 2`, and suppose that
-every prime `q ∣ F` has a witness `a` with `a ^ (n - 1) ≡ 1 [MOD n]` and `a ^ ((n - 1) / q) - 1`
-coprime to `n`. Then `n` is prime. -/
+/-- *Pocklington's criterion.* Let $`1 < n`, $`F \mid n - 1` and $`n < F^2`, and suppose that every
+prime $`q \mid F` has a witness $`a` with {forward_lean}`a ^ (n - 1) ≡ 1 [MOD n]` and
+$`a^{(n - 1) / q} - 1` coprime to {lean}`n`. Then {lean}`n` is prime. -/
 theorem pocklington_prime (n F : ℕ) (hn : 1 < n) (hF : F ∣ n - 1) (hF2 : n < F ^ 2)
     (h : ∀ q, q.Prime → q ∣ F →
       ∃ a : ℕ, a ^ (n - 1) ≡ 1 [MOD n] ∧ Nat.Coprime (a ^ ((n - 1) / q) - 1) n) :
@@ -110,19 +114,25 @@ example : Nat.Prime 17 := by
   obtain rfl : q = 2 := (Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).1 (hq.dvd_of_dvd_pow hq8)
   exact ⟨3, by decide, by norm_num⟩
 
-/-- A Pocklington certificate: a claimed prime `value` and a list `factors` of pairs `(c, a)` of
-a Pratt tree `c`, presenting a prime factor of `value - 1`, and a Pocklington witness `a` for it.
-Repeated trees encode multiplicity. Primality is not part of the data; it is a consequence of
-`PocklingtonCertificate.Valid`. -/
+/-- A Pocklington certificate: a claimed prime
+{forward (full := TauCeti.Computational.PocklingtonCertificate.value)}`value` and a list
+{forward (full := TauCeti.Computational.PocklingtonCertificate.factors)}`factors` of pairs $`(c, a)`
+of a Pratt tree $`c`, presenting a prime factor of
+{forward_lean (ns := TauCeti.Computational.PocklingtonCertificate.Valid)}`value - 1`, and a
+Pocklington witness $`a` for it. Repeated trees encode multiplicity. Primality is not part of the
+data; it is a consequence of {forward}`PocklingtonCertificate.Valid`. -/
 structure PocklingtonCertificate where
   /-- The claimed prime. -/
   value : ℕ
-  /-- The Pratt trees of the factored prime factors of `value - 1`, each with its witness. -/
+  /-- The Pratt trees of the factored prime factors of
+  {forward_lean (ns := TauCeti.Computational.PocklingtonCertificate.Valid)}`value - 1`, each with
+  its witness. -/
   factors : List (PrattTree × ℕ)
 
 namespace PocklingtonCertificate
 
-/-- The factored part of `c.value - 1`: the product of the values of the Pratt trees of `c`. -/
+/-- The factored part of {lean}`c.value - 1`: the product of the values of the Pratt trees of
+{lean}`c`. -/
 def factoredPart (c : PocklingtonCertificate) : ℕ :=
   (c.factors.map fun e => e.1.value).prod
 
@@ -132,16 +142,16 @@ theorem factoredPart_def (c : PocklingtonCertificate) :
 @[simp] theorem factoredPart_mk (n : ℕ) (l : List (PrattTree × ℕ)) :
     (mk n l).factoredPart = (l.map fun e => e.1.value).prod := (rfl)
 
-/-- Validity of a Pocklington certificate `c` with value `n` and factored part `F`: `1 < n`,
-`F ∣ n - 1`, `n < F ^ 2`, every Pratt tree of `c` is valid, and every pair `(q, a)` of a tree
-value and its witness satisfies `a ^ (n - 1) ≡ 1 [MOD n]` and `a ^ ((n - 1) / q) - 1` is coprime
-to `n`. -/
+/-- Validity of a Pocklington certificate {lean}`c` with value $`n` and factored part $`F`:
+$`1 < n`, $`F \mid n - 1`, $`n < F^2`, every Pratt tree of {lean}`c` is valid, and every pair
+$`(q, a)` of a tree value and its witness satisfies {forward_lean}`a ^ (n - 1) ≡ 1 [MOD n]` and
+$`a^{(n - 1) / q} - 1` is coprime to $`n`. -/
 structure Valid (c : PocklingtonCertificate) : Prop where
-  /-- The claimed prime is greater than `1`. -/
+  /-- The claimed prime is greater than $`1`. -/
   one_lt : 1 < c.value
-  /-- The factored part divides `c.value - 1`. -/
+  /-- The factored part divides {lean}`c.value - 1`. -/
   factoredPart_dvd : c.factoredPart ∣ c.value - 1
-  /-- The factored part exceeds the square root of `c.value`. -/
+  /-- The factored part exceeds the square root of {lean}`c.value`. -/
   lt_factoredPart_sq : c.value < c.factoredPart ^ 2
   /-- Every Pratt tree of the certificate is valid. -/
   valid : ∀ e ∈ c.factors, e.1.Valid
@@ -150,13 +160,13 @@ structure Valid (c : PocklingtonCertificate) : Prop where
   /-- The coprimality condition for every witness and the value of its tree. -/
   coprime : ∀ e ∈ c.factors, Nat.Coprime (e.2 ^ ((c.value - 1) / e.1.value) - 1) c.value
 
-/-- The factored part of a valid Pocklington certificate is greater than `1`. In particular a
+/-- The factored part of a valid Pocklington certificate is greater than $`1`. In particular a
 certificate with no factors is never valid. -/
 theorem Valid.one_lt_factoredPart {c : PocklingtonCertificate} (hc : c.Valid) :
     1 < c.factoredPart :=
   lt_of_pow_lt_pow_left₀ 2 (Nat.zero_le _) (by simpa using hc.one_lt.trans hc.lt_factoredPart_sq)
 
-/-- **Soundness of Pocklington certificates**: the value of a valid Pocklington certificate is
+/-- *Soundness of Pocklington certificates*: the value of a valid Pocklington certificate is
 prime. -/
 theorem Valid.prime_value {c : PocklingtonCertificate} (hc : c.Valid) : c.value.Prime := by
   refine pocklington_prime _ _ hc.one_lt hc.factoredPart_dvd hc.lt_factoredPart_sq

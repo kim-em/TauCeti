@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import Mathlib.Order.Filter.Cofinite
 import Mathlib.NumberTheory.LSeries.PrimesInAP
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet characters agreeing at almost all primes
@@ -20,23 +23,24 @@ outside the exceptional set; the lifts are then equal, so the two characters hav
 conductor and the same primitive character. In particular, two primitive Dirichlet characters
 agreeing at almost all primes have the same level and are equal.
 
-Agreement at almost all primes is written `∀ᶠ p in Filter.cofinite, p.Prime → χ p = ψ p`. A
-hypothesis of the form "`χ p = ψ p` for every prime `p ∉ S`" with `S` finite is turned into this
-one by `Set.Finite.eventually_cofinite_notMem`.
+Agreement at almost all primes is written
+$`\forall^{\operatorname{cofinite}} p,\ \operatorname{Prime}(p) \to \chi(p) = \psi(p)`. A hypothesis
+of the form "$`\chi p = \psi p` for every prime $`p \notin S`" with $`S` finite is turned into this
+one by {name}`Set.Finite.eventually_cofinite_notMem`.
 
 ## Main results
 
-* `DirichletCharacter.eq_iff_eventually_apply_prime_eq`: two characters of the same nonzero level
-  are equal if and only if they agree at almost all primes.
-* `DirichletCharacter.changeLevel_eq_changeLevel_iff_eventually_apply_prime_eq`: two characters
-  have the same lift to a common nonzero multiple of their levels if and only if they agree at
-  almost all primes.
-* `DirichletCharacter.conductor_eq_of_eventually_apply_prime_eq` and
-  `DirichletCharacter.primitiveCharacter_apply_eq_of_eventually_apply_prime_eq`: such characters
-  have the same conductor and the same primitive character.
-* `DirichletCharacter.IsPrimitive.level_eq_of_eventually_apply_prime_eq` and
-  `DirichletCharacter.IsPrimitive.apply_eq_of_eventually_apply_prime_eq`: two primitive characters
-  agreeing at almost all primes have equal levels and agree at every integer.
+* {forward}`DirichletCharacter.eq_iff_eventually_apply_prime_eq`: two characters of the same nonzero
+  level are equal if and only if they agree at almost all primes.
+* {forward}`DirichletCharacter.changeLevel_eq_changeLevel_iff_eventually_apply_prime_eq`: two
+  characters have the same lift to a common nonzero multiple of their levels if and only if they
+  agree at almost all primes.
+* {forward}`DirichletCharacter.conductor_eq_of_eventually_apply_prime_eq` and
+  {forward}`DirichletCharacter.primitiveCharacter_apply_eq_of_eventually_apply_prime_eq`: such
+  characters have the same conductor and the same primitive character.
+* {forward}`DirichletCharacter.IsPrimitive.level_eq_of_eventually_apply_prime_eq` and
+  {forward}`DirichletCharacter.IsPrimitive.apply_eq_of_eventually_apply_prime_eq`: two primitive
+  characters agreeing at almost all primes have equal levels and agree at every integer.
 
 ## References
 
@@ -113,7 +117,7 @@ theorem level_eq_of_eventually_apply_prime_eq [NeZero N] [NeZero M]
 
 /-- Two primitive Dirichlet characters of nonzero levels that agree at all but finitely many
 primes agree at every integer. Their levels are equal by
-`DirichletCharacter.IsPrimitive.level_eq_of_eventually_apply_prime_eq`. -/
+{name}`DirichletCharacter.IsPrimitive.level_eq_of_eventually_apply_prime_eq`. -/
 theorem apply_eq_of_eventually_apply_prime_eq [NeZero N] [NeZero M]
     {χ : DirichletCharacter R N} {ψ : DirichletCharacter R M} (hχ : χ.IsPrimitive)
     (hψ : ψ.IsPrimitive) (h : ∀ᶠ p : ℕ in cofinite, p.Prime → χ p = ψ p) (a : ℤ) :

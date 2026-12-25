@@ -10,16 +10,18 @@ public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.O
 public import Mathlib.Data.Nat.Fib.Zeckendorf
 public import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Golden-ratio Ostrowski digits and Zeckendorf representations
 
-The place values for the golden ratio are `fib (k + 1)`. Its admissible Ostrowski strings
-have zero initial digit, digits at most one, and no adjacent nonzero digits. Thus shifting
-the support by one gives precisely the Fibonacci indices in Mathlib's Zeckendorf
-representation of the value. In particular, the digits can be recovered from that
-representation, including at the repeated place values `q₀ = q₁ = 1`.
+The place values for the golden ratio are $`\operatorname{fib}(k + 1)`. Its admissible Ostrowski
+strings have zero initial digit, digits at most one, and no adjacent nonzero digits. Thus shifting
+the support by one gives precisely the Fibonacci indices in Mathlib's Zeckendorf representation of
+the value. In particular, the digits can be recovered from that representation, including at the
+repeated place values $`q_0 = q_1 = 1`.
 
-The identification uses Mathlib's `Nat.zeckendorf_sum_fib` to recognize the decreasing list
+The identification uses Mathlib's {name}`Nat.zeckendorf_sum_fib` to recognize the decreasing list
 of shifted support indices, rather than reproving uniqueness of Fibonacci expansions.
 
 ## References

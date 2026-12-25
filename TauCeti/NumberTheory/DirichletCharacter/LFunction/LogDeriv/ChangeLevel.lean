@@ -10,33 +10,37 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Logarithmic derivatives under level change for Dirichlet `L`-functions
+# Logarithmic derivatives under level change for Dirichlet $`L`-functions
 
-Raising the level of a Dirichlet character `ψ` from `M` to a multiple `N` multiplies `ψ.LFunction`
-by finitely many deleted Euler factors. Away from the principal pole (`s ≠ 1 ∨ ψ ≠ 1`) and away
-from zeros, `logDeriv (changeLevel hMN ψ).LFunction s - logDeriv ψ.LFunction s` is the sum of the
-logarithmic derivatives of those deleted Euler factors. On the closed half-plane `1 ≤ Re s`, this
-difference has norm at most `log N` (including at `s = 1` for principal characters, where both
-logarithmic derivatives vanish by totalization).
+Raising the level of a Dirichlet character $`\psi` from $`M` to a multiple $`N` multiplies
+$`L(\psi, s)` by finitely many deleted Euler factors. Away from the principal pole
+($`s \ne 1 \lor \psi \ne 1`) and away from zeros,
+$`\operatorname{logDeriv}(\operatorname{LFunction}(\operatorname{changeLevel}(hMN, \psi)))(s) - \operatorname{logDeriv}(\operatorname{LFunction}(\psi))(s)`
+is the sum of the logarithmic derivatives of those deleted Euler factors. On the closed half-plane
+$`1 \le \operatorname{Re} s`, this difference has norm at most $`\log N` (including at $`s = 1` for
+principal characters, where both logarithmic derivatives vanish by totalization).
 
 ## Main results
 
-* `DirichletCharacter.logDeriv_LFunction_changeLevel_sub`: exact deleted-Euler-factor formula for
-  the difference of logarithmic derivatives under level change.
-* `DirichletCharacter.logDeriv_entireLFunction_sub_primitiveCharacter`: the same formula for the
-  entire L-functions of a character and of its primitive character, valid also at `s = 1`.
-* `DirichletCharacter.norm_logDeriv_LFunction_changeLevel_sub_le`: uniform `log N` norm bound on
-  `1 ≤ Re s`.
+* {forward}`DirichletCharacter.logDeriv_LFunction_changeLevel_sub`: exact deleted-Euler-factor
+  formula for the difference of logarithmic derivatives under level change.
+* {forward}`DirichletCharacter.logDeriv_entireLFunction_sub_primitiveCharacter`: the same formula
+  for the entire L-functions of a character and of its primitive character, valid also at $`s = 1`.
+* {forward}`DirichletCharacter.norm_logDeriv_LFunction_changeLevel_sub_le`: uniform $`\log N` norm
+  bound on $`1 \le \operatorname{Re} s`.
 
 ## References
 
-* David Loeffler and Michael Stoll, `DirichletCharacter.LFunction_changeLevel` in
-  `Mathlib.NumberTheory.LSeries.DirichletContinuation`.
+* David Loeffler and Michael Stoll, {name}`DirichletCharacter.LFunction_changeLevel` in
+  {module}`Mathlib.NumberTheory.LSeries.DirichletContinuation`.
 * Michael Stoll, David Loeffler, and Terence Tao,
-  `DirichletCharacter.LFunction_ne_zero_of_one_le_re` in
-  `Mathlib.NumberTheory.LSeries.Nonvanishing`.
+  {name}`DirichletCharacter.LFunction_ne_zero_of_one_le_re` in
+  {module}`Mathlib.NumberTheory.LSeries.Nonvanishing`.
 -/
 
 public section
@@ -46,9 +50,9 @@ open Finset Complex
 namespace DirichletCharacter
 
 /-- Exact logarithmic-derivative formula for changing level: away from the principal pole
-(`s ≠ 1 ∨ ψ ≠ 1`), if neither the deleted Euler factors nor `ψ.LFunction` vanish at `s`, then
-`logDeriv (changeLevel hMN ψ).LFunction s - logDeriv ψ.LFunction s` equals the sum of the
-logarithmic derivatives of the deleted Euler factors. -/
+($`s \ne 1 \lor \psi \ne 1`), if neither the deleted Euler factors nor {lean}`ψ.LFunction` vanish at
+{lean}`s`, then {lean}`logDeriv (changeLevel hMN ψ).LFunction s - logDeriv ψ.LFunction s` equals the
+sum of the logarithmic derivatives of the deleted Euler factors. -/
 theorem logDeriv_LFunction_changeLevel_sub {M N : ℕ} [NeZero M] [NeZero N]
     (ψ : DirichletCharacter ℂ M) (hMN : M ∣ N) {s : ℂ} (h : s ≠ 1 ∨ ψ ≠ 1)
     (hPs : (∏ p ∈ N.primeFactors, (1 - ψ p * (p : ℂ) ^ (-s))) ≠ 0)
@@ -61,10 +65,10 @@ theorem logDeriv_LFunction_changeLevel_sub {M N : ℕ} [NeZero M] [NeZero N]
       (ψ.differentiableAt_LFunction s h), add_sub_cancel_right]
 
 /-- At a point where neither the deleted Euler factors nor the entire L-function of the inducing
-primitive character vanish, `E_χ′/E_χ` minus the same for the primitive character is the sum of
-the logarithmic derivatives of the Euler factors deleted at the primes dividing the level. Unlike
-`DirichletCharacter.logDeriv_LFunction_changeLevel_sub`, this holds at `s = 1` for principal
-`χ` as well. -/
+primitive character vanish, $`E_{\chi}'/E_{\chi}` minus the same for the primitive character is the
+sum of the logarithmic derivatives of the Euler factors deleted at the primes dividing the level.
+Unlike {name}`DirichletCharacter.logDeriv_LFunction_changeLevel_sub`, this holds at $`s = 1` for
+principal {lean}`χ` as well. -/
 theorem logDeriv_entireLFunction_sub_primitiveCharacter {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {s : ℂ}
     (hPs : ∏ p ∈ N.primeFactors, (1 - χ.primitiveCharacter p * (p : ℂ) ^ (-s)) ≠ 0)
@@ -82,10 +86,11 @@ theorem logDeriv_entireLFunction_sub_primitiveCharacter {N : ℕ} [NeZero N]
     (fun p hp ↦ (Nat.prime_of_mem_primeFactors hp).ne_zero) _ hPs hχ
     (χ.primitiveCharacter.differentiable_entireLFunction s), add_sub_cancel_right]
 
-/-- **Deleted Euler factors in the logarithmic derivative under level change.** On the closed
-half-plane `1 ≤ re s`, raising the level of a character `ψ` modulo `M` to a multiple `N` changes
-`logDeriv` by at most `log N` in norm. At `s = 1` for `ψ = 1`, both `L`-functions fail to be
-differentiable so both logarithmic derivatives vanish by Lean's totalization. -/
+/-- *Deleted Euler factors in the logarithmic derivative under level change.* On the closed
+half-plane {lean}`1 ≤ re s`, raising the level of a character {lean}`ψ` modulo {lean}`M` to a
+multiple {lean}`N` changes {name}`logDeriv` by at most {lean}`log N` in norm. At $`s = 1` for
+$`\psi = 1`, both $`L`-functions fail to be differentiable so both logarithmic derivatives vanish by
+Lean's totalization. -/
 theorem norm_logDeriv_LFunction_changeLevel_sub_le {M N : ℕ} [NeZero M] [NeZero N]
     (ψ : DirichletCharacter ℂ M) (hMN : M ∣ N) {s : ℂ} (hs : 1 ≤ s.re) :
     ‖logDeriv (changeLevel hMN ψ).LFunction s - logDeriv ψ.LFunction s‖ ≤ Real.log N := by

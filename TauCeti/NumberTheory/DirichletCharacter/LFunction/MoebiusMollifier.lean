@@ -9,17 +9,19 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import TauCeti.NumberTheory.ArithmeticFunction.TruncatedMoebius
 import TauCeti.NumberTheory.LSeries.Deriv
 
+set_option doc.verso true
+
 /-!
 # The finite Möbius mollifier of a Dirichlet L-function
 
-The mollifier is the Dirichlet polynomial with coefficients `χ(n) μ(n)` at `1 ≤ n ≤ X`.
-Multiplying by the Dirichlet L-function gives a series with coefficients `χ(n)` times the
+The mollifier is the Dirichlet polynomial with coefficients $`\chi(n) \mu(n)` at $`1 \le n \le X`.
+Multiplying by the Dirichlet L-function gives a series with coefficients $`\chi(n)` times the
 truncated Möbius divisor sum. In particular, up to the cutoff only the unit coefficient survives.
 This cancellation is used in Montgomery's zero detector.
 
 ## References
 
-* E. Bombieri, *Le grand crible dans la théorie analytique des nombres*, Astérisque 18 (1987),
+* E. Bombieri, _Le grand crible dans la théorie analytique des nombres_, Astérisque 18 (1987),
   §10, proof of Théorème 20, pp. 77–78.
 -/
 
@@ -30,7 +32,8 @@ open scoped ArithmeticFunction.Moebius LSeries.notation
 
 namespace DirichletCharacter
 
-/-- The finite Dirichlet polynomial with coefficients `χ(n) μ(n)` up to and including `X`. -/
+/-- The finite Dirichlet polynomial with coefficients $`\chi(n) \mu(n)` up to and including
+{lean}`X`. -/
 noncomputable def moebiusMollifier {N : ℕ} (χ : DirichletCharacter ℂ N) (X : ℕ) (s : ℂ) : ℂ :=
   ∑ n ∈ Ioc 0 X, LSeries.term (fun k ↦ if k ≤ X then χ (k : ZMod N) * (μ k : ℂ) else 0) s n
 
@@ -89,8 +92,8 @@ private theorem convolution_moebiusMollifier {N : ℕ} (χ : DirichletCharacter 
       rw [Nat.sum_divisorsAntidiagonal' (fun _ d ↦ m d)]
       simp only [c, m, Int.cast_ite, Int.cast_zero]
 
-/-- In the half-plane of absolute convergence, the product of `L(s, χ)` and the finite Möbius
-mollifier has coefficients `χ(n) ∑_{d ∣ n, d ≤ X} μ(d)`. -/
+/-- In the half-plane of absolute convergence, the product of $`L(s, \chi)` and the finite Möbius
+mollifier has coefficients $`\chi(n) \sum_{d \mid n, d \le X} \mu(d)`. -/
 theorem LSeriesHasSum_mul_moebiusMollifier {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (X : ℕ) {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n : ℕ ↦ χ (n : ZMod N) * (truncatedMoebiusDivisorSum X n : ℂ)) s

@@ -7,33 +7,36 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.Exponent
 import TauCeti.NumberTheory.DiophantineApproximation.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simultaneous Diophantine approximation exponent
 
-For a finite family `θ : ι → ℝ`, this file defines its simultaneous approximation
-exponent as the supremum of the real numbers `w` for which infinitely many positive integers `q`
-admit integers `pᵢ` satisfying
+For a finite family $`\theta : \iota \to \mathbb{R}`, this file defines its simultaneous
+approximation exponent as the supremum of the real numbers $`w` for which infinitely many positive
+integers $`q` admit integers $`p_i` satisfying
 
-`|q θᵢ - pᵢ| ≤ q⁻ʷ`
+$`|q \theta_i - p_i| \le q^{-w}`
 
-for every `i`. Using positive denominators instead of arbitrary nonzero integer first coordinates
+for every $`i`. Using positive denominators instead of arbitrary nonzero integer first coordinates
 does not change the exponent: negating every coordinate makes the two formulations equivalent.
-Recording only denominators also does not change infinitude, since for fixed `q` the displayed
+Recording only denominators also does not change infinitude, since for fixed $`q` the displayed
 bounds leave only finitely many choices for the integer vector.
 
 The main results identify the one-dimensional exponent of an irrational real number with its
 irrationality exponent, up to the expected shift by one, show that a rational family and an empty
 family have infinite exponent, and show that forgetting coordinates can only increase the
-exponent. Dirichlet's theorem gives the lower bound `1 / n` for a family of `n` real numbers
-(`inv_card_le_simultaneousExponent`).
+exponent. Dirichlet's theorem gives the lower bound $`1 / n` for a family of $`n` real numbers
+({forward (full := TauCeti.inv_card_le_simultaneousExponent)}`inv_card_le_simultaneousExponent`).
 
 ## References
 
-* Y. Bugeaud, *Exponents of Diophantine approximation*, in *Dynamics and Analytic Number Theory*,
+* Y. Bugeaud, _Exponents of Diophantine approximation_, in _Dynamics and Analytic Number Theory_,
   London Math. Soc. Lecture Note Ser. 437, Cambridge Univ. Press (2016), §2, Definition 2.2.
   The exponent defined here is that simultaneous exponent, restated with positive denominators as
-  explained above. The lower bound `1 / n` is the simultaneous half of Theorem 2.5.
+  explained above. The lower bound $`1 / n` is the simultaneous half of Theorem 2.5.
 -/
 
 public section
@@ -45,7 +48,8 @@ namespace TauCeti
 
 variable {ι κ : Type*}
 
-/-- The positive denominators giving simultaneous approximations to `θ` with exponent `w`. -/
+/-- The positive denominators giving simultaneous approximations to {lean}`θ` with exponent
+{lean}`w`. -/
 def simultaneousApproximationDenominators (θ : ι → ℝ) (w : ℝ) : Set ℕ :=
   {q | 0 < q ∧ ∃ p : ι → ℤ, ∀ i, |(q : ℝ) * θ i - p i| ≤ (q : ℝ) ^ (-w)}
 
@@ -57,7 +61,7 @@ theorem mem_simultaneousApproximationDenominators {θ : ι → ℝ} {w : ℝ} {q
       0 < q ∧ ∃ p : ι → ℤ, ∀ i, |(q : ℝ) * θ i - p i| ≤ (q : ℝ) ^ (-w) :=
   Iff.rfl
 
-/-- The simultaneous approximation exponent of a finite family `θ`. -/
+/-- The simultaneous approximation exponent of a finite family {lean}`θ`. -/
 noncomputable def simultaneousExponent (θ : ι → ℝ) : ℝ≥0∞ :=
   ⨆ (w : ℝ) (_ : (simultaneousApproximationDenominators θ w).Infinite), ENNReal.ofReal w
 
@@ -76,7 +80,7 @@ theorem le_simultaneousExponent_of_infinite {θ : ι → ℝ} {w : ℝ}
     ENNReal.ofReal w ≤ simultaneousExponent θ :=
   le_iSup_of_le w <| le_iSup_of_le h le_rfl
 
-/-- The simultaneous exponent is at most `a` exactly when every exponent admitting infinitely
+/-- The simultaneous exponent is at most {lean}`a` exactly when every exponent admitting infinitely
 many simultaneous approximations is. -/
 theorem simultaneousExponent_le_iff {θ : ι → ℝ} {a : ℝ≥0∞} :
     simultaneousExponent θ ≤ a ↔
@@ -157,9 +161,9 @@ theorem simultaneousExponent_of_isEmpty [IsEmpty ι] (θ : ι → ℝ) : simulta
 
 /-! ### Dirichlet's lower bound -/
 
-/-- **Dirichlet's theorem, infinitely many denominators.** For every finite family `θ`,
-infinitely many positive integers `q` admit integers `pᵢ` with `|q θᵢ - pᵢ| ≤ q ^ (-1 / n)` for
-every `i`, where `n` is the number of coordinates. -/
+/-- *Dirichlet's theorem, infinitely many denominators.* For every finite family {lean}`θ`,
+infinitely many positive integers $`q` admit integers $`p_i` with
+$`|q \theta_i - p_i| \le q^{-1 / n}` for every $`i`, where $`n` is the number of coordinates. -/
 theorem infinite_simultaneousApproximationDenominators_inv_card [Fintype ι] (θ : ι → ℝ) :
     (simultaneousApproximationDenominators θ (Fintype.card ι : ℝ)⁻¹).Infinite := by
   by_cases h : ∃ i, Irrational (θ i)
@@ -199,8 +203,8 @@ theorem infinite_simultaneousApproximationDenominators_inv_card [Fintype ι] (θ
     exact (hQN q (Finset.mem_Icc.mpr ⟨by exact_mod_cast hq, hqN⟩)).not_ge
       ((round_le _ (p i₀)).trans (hpq i₀))
 
-/-- **Dirichlet's lower bound for the simultaneous exponent.** Every family of `n` real numbers
-has simultaneous exponent at least `1 / n`. For the empty family both sides are `⊤`. -/
+/-- *Dirichlet's lower bound for the simultaneous exponent.* Every family of $`n` real numbers has
+simultaneous exponent at least $`1 / n`. For the empty family both sides are {lean}`(⊤ : ℝ≥0∞)`. -/
 theorem inv_card_le_simultaneousExponent [Fintype ι] (θ : ι → ℝ) :
     (Fintype.card ι : ℝ≥0∞)⁻¹ ≤ simultaneousExponent θ := by
   cases isEmpty_or_nonempty ι
@@ -211,8 +215,9 @@ theorem inv_card_le_simultaneousExponent [Fintype ι] (θ : ι → ℝ) :
 
 /-! ### One dimension -/
 
-/-- For an irrational real number `ξ`, infinitely many one-dimensional simultaneous
-approximations of exponent `w` give the `LiouvilleWith` condition of exponent `w + 1`. -/
+/-- For an irrational real number {lean}`ξ`, infinitely many one-dimensional simultaneous
+approximations of exponent {lean}`w` give the {name}`LiouvilleWith` condition of exponent $`w + 1`.
+-/
 theorem _root_.Irrational.liouvilleWith_add_one_of_simultaneous_infinite {w ξ : ℝ}
     (hξ : Irrational ξ)
     (h : (simultaneousApproximationDenominators ![ξ] w).Infinite) :
@@ -236,8 +241,8 @@ theorem _root_.Irrational.liouvilleWith_add_one_of_simultaneous_infinite {w ξ :
       have hpos := inv_pos.mpr (Real.rpow_pos_of_pos hq' (w + 1))
       nlinarith
 
-/-- A `LiouvilleWith` exponent strictly larger than `w + 1` supplies infinitely many
-one-dimensional simultaneous approximations of exponent `w`. -/
+/-- A {name}`LiouvilleWith` exponent strictly larger than $`w + 1` supplies infinitely many
+one-dimensional simultaneous approximations of exponent {lean}`w`. -/
 theorem _root_.LiouvilleWith.simultaneous_infinite {p w ξ : ℝ} (h : LiouvilleWith p ξ)
     (hpw : w + 1 < p) : (simultaneousApproximationDenominators ![ξ] w).Infinite := by
   rw [← Nat.frequently_atTop_iff_infinite]
@@ -260,8 +265,8 @@ theorem _root_.LiouvilleWith.simultaneous_infinite {p w ξ : ℝ} (h : Liouville
   fin_cases i
   simpa using hbound
 
-/-- For an irrational real number `ξ`, the one-dimensional simultaneous exponent, shifted by
-one, is the irrationality exponent of `ξ`. -/
+/-- For an irrational real number {lean}`ξ`, the one-dimensional simultaneous exponent, shifted by
+one, is the irrationality exponent of {lean}`ξ`. -/
 theorem _root_.Irrational.simultaneousExponent_add_one {ξ : ℝ} (hξ : Irrational ξ) :
     simultaneousExponent ![ξ] + 1 = irrationalityExponent ξ := by
   apply le_antisymm

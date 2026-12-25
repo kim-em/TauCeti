@@ -11,13 +11,15 @@ import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Contour
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 
+set_option doc.verso true
+
 /-!
 # Shifted Riesz sums of a nonprincipal Dirichlet character
 
-In a zero-free rectangle the only residue encountered in shifting the contour for the
-first Riesz sum of `χ(n) Λ(n)` is the one at `s = 1` from the kernel. A bound for `L′/L` on
-the rectangle therefore controls the increment of the Riesz sum after its linear term
-has been subtracted. The tails on `Re s = 2` have an absolute bound from the Euler product.
+In a zero-free rectangle the only residue encountered in shifting the contour for the first Riesz
+sum of $`\chi(n) \Lambda(n)` is the one at $`s = 1` from the kernel. A bound for $`L'/L` on the
+rectangle therefore controls the increment of the Riesz sum after its linear term has been
+subtracted. The tails on $`\operatorname{Re} s = 2` have an absolute bound from the Euler product.
 
 The zero-free-box method for the twisted Riesz increment is due here to Levent Alpöge's
 formalization of the Riemann hypothesis for Dirichlet L-functions (announced 20 November 2026).
@@ -30,8 +32,8 @@ open scoped Real
 
 namespace DirichletCharacter
 
-/-- An upper bound `A` for `|L′/L|` on a zero-free rectangle `[σ,2] × [-T,T]` bounds the
-first Riesz increment with its residue term canceled. No primitivity is required. -/
+/-- An upper bound {lean}`A` for $`|L'/L|` on a zero-free rectangle $`[\sigma,2] \times [-T,T]`
+bounds the first Riesz increment with its residue term canceled. No primitivity is required. -/
 theorem norm_rieszSum_sub_add_mul_logDeriv_le_of_box_bound {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {z η σ T A : ℝ}
     (hz : 1 ≤ z) (hη : 0 ≤ η) (hη₁ : η ≤ 1) (hσ : 0 < σ) (hσ₁ : σ < 1) (hT : 1 ≤ T)

@@ -16,50 +16,57 @@ import TauCeti.Analysis.Polynomial.L1Norm
 import TauCeti.Analysis.Polynomial.SupNorm.Basic
 import TauCeti.FieldTheory.Minpoly.Primitive
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mahler's exponent: Liouville's bound and Möbius invariance
 
-Let `ξ` be an algebraic number of degree `D` over `ℚ`. A nonzero value of an integer polynomial
-`P` of degree at most `n` at `ξ` cannot be too small: there is `c > 0`, depending only on `ξ` and
-`n`, with `|P(ξ)| ≥ c H(P) ^ (-(D - 1))`, where `H(P)` is the largest absolute value of a
-coefficient of `P`. Consequently Mahler's exponent satisfies `wₙ(ξ) ≤ D - 1` for every `n`.
+Let $`\xi` be an algebraic number of degree $`D` over $`\mathbb{Q}`. A nonzero value of an integer
+polynomial $`P` of degree at most $`n` at $`\xi` cannot be too small: there is $`c > 0`, depending
+only on $`\xi` and $`n`, with $`|P(\xi)| \ge c H(P)^{-(D - 1)}`, where $`H(P)` is the largest
+absolute value of a coefficient of $`P`. Consequently Mahler's exponent satisfies
+$`w_n(\xi) \le D - 1` for every $`n`.
 
-The exponent is `D - 1` and not `D`. If `a` is the leading coefficient of the primitive minimal
-polynomial of `ξ`, then `γ = (P.scaleRoots a)(a ξ) = a ^ (deg P) P(ξ)` is a nonzero algebraic
-integer of `ℚ(ξ)`, so the product of its `D` conjugates, its norm, is a nonzero integer. The
-conjugate at `ξ` itself is `a ^ (deg P) P(ξ)`, and only the other `D - 1` conjugates are bounded
-above in terms of `H(P)`.
+The exponent is $`D - 1` and not $`D`. If $`a` is the leading coefficient of the primitive minimal
+polynomial of $`\xi`, then $`\gamma = (\operatorname{scaleRoots}(P, a))(a \xi) = a^{\deg P} P(\xi)`
+is a nonzero algebraic integer of $`\mathbb{Q}(\xi)`, so the product of its $`D` conjugates, its
+norm, is a nonzero integer. The conjugate at $`\xi` itself is $`a^{\deg P} P(\xi)`, and only the
+other $`D - 1` conjugates are bounded above in terms of $`H(P)`.
 
 Mahler's exponent is also invariant under rational Möbius transformations
-`ξ ↦ (a ξ + b) / (c ξ + d)` with `a d - b c ≠ 0`, like the irrationality exponent
-(`TauCeti.irrationalityExponent_mul_add_div_mul_add`). After clearing denominators the coefficients
-are integers, and an integer polynomial `P` of degree at most `n` goes to the integer polynomial
-`(c X + d) ^ n P((a X + b) / (c X + d))` of degree at most `n`, obtained by substituting `a X + b`
-and `c X + d` into the homogenization of `P`. Its value at `ξ` is `(c ξ + d) ^ n` times the value of
-`P` at the image of `ξ`, and its coefficients are bounded by a constant times those of `P`, so the
-approximations transfer (`TauCeti.linearFormExponent_le_of_map`). The inverse transformation
-gives the reverse inequality.
+$`\xi \mapsto (a \xi + b) / (c \xi + d)` with $`a d - b c \ne 0`, like the irrationality exponent
+({name}`TauCeti.irrationalityExponent_mul_add_div_mul_add`). After clearing denominators the
+coefficients are integers, and an integer polynomial $`P` of degree at most $`n` goes to the integer
+polynomial $`(c X + d)^n P((a X + b) / (c X + d))` of degree at most $`n`, obtained by substituting
+$`a X + b` and $`c X + d` into the homogenization of $`P`. Its value at $`\xi` is $`(c \xi + d)^n`
+times the value of $`P` at the image of $`\xi`, and its coefficients are bounded by a constant times
+those of $`P`, so the approximations transfer ({name}`TauCeti.linearFormExponent_le_of_map`). The
+inverse transformation gives the reverse inequality.
 
 ## Main results
 
-* `IsAlgebraic.exists_pos_le_norm_aeval_mul_supNorm_pow`: **Liouville's inequality for the value
-  of an integer polynomial**, `c ≤ |P(ξ)| H(P) ^ (D - 1)` for complex algebraic `ξ` and
-  `P ∈ ℤ[X]` of degree at most `n` with `P(ξ) ≠ 0`.
-* `IsAlgebraic.mahlerExponent_le`: for real algebraic `ξ` of degree `D`, `wₙ(ξ) ≤ D - 1`.
-* `TauCeti.mahlerExponent_eq_of_natDegree_minpoly_eq`,
-  `IsAlgebraic.mahlerExponent_eq_of_natDegree_minpoly_le`: for real `ξ` algebraic of degree
-  `D ≤ n + 1`, `wₙ(ξ) = D - 1`, so Liouville's bound is attained for every `n ≥ D - 1`.
-* `TauCeti.mahlerExponent_ratCast`: rational numbers have Mahler exponent `0` in every degree.
-* `TauCeti.mahlerExponent_mul_add_div_mul_add`: `wₙ` is invariant under rational Möbius
+* {forward}`IsAlgebraic.exists_pos_le_norm_aeval_mul_supNorm_pow`: *Liouville's inequality for the
+  value of an integer polynomial*, $`c \le |P(\xi)| H(P)^{D - 1}` for complex algebraic $`\xi` and
+  $`P \in \mathbb{Z}[X]` of degree at most $`n` with $`P(\xi) \ne 0`.
+* {forward}`IsAlgebraic.mahlerExponent_le`: for real algebraic $`\xi` of degree $`D`,
+  $`w_n(\xi) \le D - 1`.
+* {forward}`TauCeti.mahlerExponent_eq_of_natDegree_minpoly_eq`,
+  {forward}`IsAlgebraic.mahlerExponent_eq_of_natDegree_minpoly_le`: for real $`\xi` algebraic of
+  degree $`D \le n + 1`, $`w_n(\xi) = D - 1`, so Liouville's bound is attained for every
+  $`n \ge D - 1`.
+* {forward}`TauCeti.mahlerExponent_ratCast`: rational numbers have Mahler exponent $`0` in every
+  degree.
+* {forward}`TauCeti.mahlerExponent_mul_add_div_mul_add`: $`w_n` is invariant under rational Möbius
   transformations of nonzero determinant; in particular under adding or multiplying by a nonzero
-  rational number, negation and inversion (`TauCeti.mahlerExponent_add_ratCast`,
-  `TauCeti.mahlerExponent_ratCast_mul`, `TauCeti.mahlerExponent_neg`,
-  `TauCeti.mahlerExponent_inv`).
+  rational number, negation and inversion ({forward}`TauCeti.mahlerExponent_add_ratCast`,
+  {forward}`TauCeti.mahlerExponent_ratCast_mul`, {forward}`TauCeti.mahlerExponent_neg`,
+  {forward}`TauCeti.mahlerExponent_inv`).
 
 ## References
 
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge Tracts in Mathematics 160, 2004,
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge Tracts in Mathematics 160, 2004,
   Chapter 3.
 -/
 
@@ -70,8 +77,8 @@ open scoped ENNReal IntermediateField
 
 namespace TauCeti
 
-/-- If `x = s g` is an algebraic integer, then the conjugate under `σ` of the algebraic integer
-`(P.scaleRoots s)(x)` is `s ^ deg P P(σ g)`. -/
+/-- If {lean}`(x : F) = s • g` is an algebraic integer, then the conjugate under {lean}`σ` of the
+algebraic integer {lean}`aeval x (P.scaleRoots s)` is $`s^{\deg P} P(\sigma(g))`. -/
 private theorem map_aeval_scaleRoots {F : Type*} [Field F] [NumberField F] (P : ℤ[X]) {s : ℤ}
     {g : F} {x : 𝓞 F} (hx : (x : F) = s • g) (σ : F →+* ℂ) :
     σ (aeval x (P.scaleRoots s) : F) = (s : ℂ) ^ P.natDegree * aeval (σ g) P := by
@@ -80,7 +87,7 @@ private theorem map_aeval_scaleRoots {F : Type*} [Field F] [NumberField F] (P : 
     ← RingOfIntegers.coe_eq_algebraMap, hx, scaleRoots_aeval_smul, map_zsmul, hσP, zsmul_eq_mul,
     Int.cast_pow]
 
-/-- The absolute value form of `map_aeval_scaleRoots`, for `0 ≤ s`. -/
+/-- The absolute value form of {name}`map_aeval_scaleRoots`, for $`0 \le s`. -/
 private theorem norm_map_aeval_scaleRoots {F : Type*} [Field F] [NumberField F] (P : ℤ[X])
     {s : ℤ} (hs : 0 ≤ s) {g : F} {x : 𝓞 F} (hx : (x : F) = s • g) (σ : F →+* ℂ) :
     ‖σ (aeval x (P.scaleRoots s) : F)‖ = (s : ℝ) ^ P.natDegree * ‖aeval (σ g) P‖ := by
@@ -91,10 +98,10 @@ end TauCeti
 
 open TauCeti
 
-/-- **Liouville's inequality for the value of an integer polynomial.** Let `ξ ∈ ℂ` be algebraic
-of degree `D` over `ℚ` and let `n ∈ ℕ`. There is `c > 0` such that every `P ∈ ℤ[X]` of degree at
-most `n` with `P(ξ) ≠ 0` satisfies `c ≤ |P(ξ)| H(P) ^ (D - 1)`, where `H(P)` is the coefficient
-sup norm of `P`. -/
+/-- *Liouville's inequality for the value of an integer polynomial.* Let $`\xi \in \mathbb{C}` be
+algebraic of degree $`D` over $`\mathbb{Q}` and let $`n \in \mathbb{N}`. There is $`c > 0` such that
+every $`P \in \mathbb{Z}[X]` of degree at most {lean}`n` with $`P(\xi) \ne 0` satisfies
+$`c \le |P(\xi)| H(P)^{D - 1}`, where $`H(P)` is the coefficient sup norm of $`P`. -/
 theorem IsAlgebraic.exists_pos_le_norm_aeval_mul_supNorm_pow {ξ : ℂ} (hξ : IsAlgebraic ℚ ξ)
     (n : ℕ) : ∃ c > 0, ∀ P : ℤ[X], P.natDegree ≤ n → aeval ξ P ≠ 0 →
       c ≤ ‖aeval ξ P‖ * P.supNorm ^ ((minpoly ℚ ξ).natDegree - 1) := by
@@ -147,8 +154,8 @@ theorem IsAlgebraic.exists_pos_le_norm_aeval_mul_supNorm_pow {ξ : ℂ} (hξ : I
     _ = ‖aeval ξ P‖ * P.supNorm ^ (D - 1) * ((s : ℝ) ^ n * B ^ (D - 1)) := by
           rw [mul_pow]; ring
 
-/-- **Liouville's bound for Mahler's exponent.** If `ξ` is a real algebraic number of degree `D`
-over `ℚ`, then `wₙ(ξ) ≤ D - 1` for every `n`. -/
+/-- *Liouville's bound for Mahler's exponent.* If {lean}`ξ` is a real algebraic number of degree
+$`D` over $`\mathbb{Q}`, then $`w_n(\xi) \le D - 1` for every {lean}`n`. -/
 theorem IsAlgebraic.mahlerExponent_le {ξ : ℝ} (hξ : IsAlgebraic ℚ ξ) (n : ℕ) :
     mahlerExponent n ξ ≤ ((minpoly ℚ ξ).natDegree - 1 : ℕ) := by
   have hξℂ : IsAlgebraic ℚ (ξ : ℂ) := hξ.algebraMap
@@ -190,9 +197,9 @@ theorem IsAlgebraic.mahlerExponent_le {ξ : ℝ} (hξ : IsAlgebraic ℚ ξ) (n :
 
 namespace TauCeti
 
-/-- For a real algebraic number `ξ` of degree `n + 1` over `ℚ`, Mahler's exponent in degree `n` is
-exactly `n`, so Liouville's bound `wₙ(ξ) ≤ D - 1` is attained for `D = n + 1`. For instance,
-`w₁(ξ) = 1` for every real quadratic irrational `ξ`. -/
+/-- For a real algebraic number {lean}`ξ` of degree $`n + 1` over $`\mathbb{Q}`, Mahler's exponent
+in degree {lean}`n` is exactly {lean}`n`, so Liouville's bound $`w_n(\xi) \le D - 1` is attained for
+$`D = n + 1`. For instance, $`w_1(\xi) = 1` for every real quadratic irrational {lean}`ξ`. -/
 theorem mahlerExponent_eq_of_natDegree_minpoly_eq {ξ : ℝ} {n : ℕ}
     (hn : (minpoly ℚ ξ).natDegree = n + 1) : mahlerExponent n ξ = n := by
   have hξ : IsAlgebraic ℚ ξ :=
@@ -202,7 +209,8 @@ theorem mahlerExponent_eq_of_natDegree_minpoly_eq {ξ : ℝ} {n : ℕ}
 
 end TauCeti
 
-/-- If `ξ` is a real algebraic number of degree `D ≤ n + 1` over `ℚ`, then `wₙ(ξ) = D - 1`. -/
+/-- If {lean}`ξ` is a real algebraic number of degree $`D \le n + 1` over $`\mathbb{Q}`, then
+$`w_n(\xi) = D - 1`. -/
 theorem IsAlgebraic.mahlerExponent_eq_of_natDegree_minpoly_le {ξ : ℝ} (hξ : IsAlgebraic ℚ ξ)
     {n : ℕ} (hn : (minpoly ℚ ξ).natDegree ≤ n + 1) :
     TauCeti.mahlerExponent n ξ = ((minpoly ℚ ξ).natDegree - 1 : ℕ) := by
@@ -215,7 +223,7 @@ theorem IsAlgebraic.mahlerExponent_eq_of_natDegree_minpoly_le {ξ : ℝ} (hξ : 
 
 namespace TauCeti
 
-/-- Rational numbers have Mahler exponent `0` in every degree. -/
+/-- Rational numbers have Mahler exponent $`0` in every degree. -/
 @[simp]
 theorem mahlerExponent_ratCast (n : ℕ) (q : ℚ) : mahlerExponent n q = 0 := by
   have h := (isAlgebraic_algebraMap (R := ℚ) (A := ℝ) q).mahlerExponent_le n
@@ -226,11 +234,11 @@ theorem mahlerExponent_ratCast (n : ℕ) (q : ℚ) : mahlerExponent n q = 0 := b
 
 section Mobius
 
-/-- For integers `a, b, c, d` with `c ξ + d ≠ 0`, Mahler's exponent at `(a ξ + b) / (c ξ + d)` is at
-most that at `ξ`. A polynomial `P` of degree at most `n` is sent to
-`(c X + d) ^ n P((a X + b) / (c X + d))`, the substitution of `a X + b` and `c X + d` into its
-homogenization of degree `n`; this multiplies values by `(c ξ + d) ^ n` and the coefficient sup
-norm by at most `(|a| + |b| + |c| + |d|) ^ n`. -/
+/-- For integers $`a, b, c, d` with $`c \xi + d \ne 0`, Mahler's exponent at
+$`(a \xi + b) / (c \xi + d)` is at most that at {lean}`ξ`. A polynomial $`P` of degree at most
+{lean}`n` is sent to $`(c X + d)^n P((a X + b) / (c X + d))`, the substitution of $`a X + b` and
+$`c X + d` into its homogenization of degree {lean}`n`; this multiplies values by $`(c \xi + d)^n`
+and the coefficient sup norm by at most $`(|a| + |b| + |c| + |d|)^n`. -/
 private theorem mahlerExponent_mul_add_div_mul_add_le_of_int (n : ℕ) {ξ : ℝ} (a b c d : ℤ)
     (h : (c : ℝ) * ξ + d ≠ 0) :
     mahlerExponent n ((a * ξ + b) / (c * ξ + d)) ≤ mahlerExponent n ξ := by
@@ -255,9 +263,10 @@ private theorem mahlerExponent_mul_add_div_mul_add_le_of_int (n : ℕ) {ξ : ℝ
       _ = (g.l1Norm + k.l1Norm) ^ n * ‖x‖ := by
           rw [supNorm_linearFormPoly, mul_comm]
 
-/-- Mahler's exponent `wₙ` is invariant under a Möbius transformation `ξ ↦ (a ξ + b) / (c ξ + d)`
-with rational coefficients and nonzero determinant `a d - b c`. At the pole `ξ = -d / c`, where
-Lean's convention `x / 0 = 0` applies, both sides vanish because both points are rational. -/
+/-- Mahler's exponent $`w_n` is invariant under a Möbius transformation
+$`\xi \mapsto (a \xi + b) / (c \xi + d)` with rational coefficients and nonzero determinant
+{lean}`a * d - b * c`. At the pole $`\xi = -d / c`, where Lean's convention $`x / 0 = 0` applies,
+both sides vanish because both points are rational. -/
 theorem mahlerExponent_mul_add_div_mul_add (n : ℕ) (ξ : ℝ) {a b c d : ℚ}
     (h : a * d - b * c ≠ 0) :
     mahlerExponent n ((a * ξ + b) / (c * ξ + d)) = mahlerExponent n ξ :=

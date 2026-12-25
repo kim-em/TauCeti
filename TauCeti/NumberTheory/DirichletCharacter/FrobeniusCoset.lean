@@ -15,40 +15,43 @@ import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.RepresentationTheory.LinearCharacter.QuadraticCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading primitive Dirichlet characters on Frobenius cosets
 
-For a homomorphism `f` out of the units modulo `N`, the cyclotomic inertia at a prime `p` is the
-image under `f` of the kernel of reduction to the prime-to-`p` part of `N`. The Frobenius coset for
-`p ^ i` is the image under `f` of the fiber over `p ^ i` under that reduction. For a positive power
-`p ^ i` and a character with values in a field of characteristic zero, the average of the
-character on this coset is the value at `p ^ i` of the primitive character inducing its pullback
-to level `N`.
-In particular, at a ramified prime the primitive value is not in general the value of the
-character at level `N` (which vanishes at primes dividing `N`).
+For a homomorphism $`f` out of the units modulo $`N`, the cyclotomic inertia at a prime $`p` is the
+image under $`f` of the kernel of reduction to the prime-to-$`p` part of $`N`. The Frobenius coset
+for $`p^i` is the image under $`f` of the fiber over $`p^i` under that reduction. For a positive
+power $`p^i` and a character with values in a field of characteristic zero, the average of the
+character on this coset is the value at $`p^i` of the primitive character inducing its pullback to
+level $`N`. In particular, at a ramified prime the primitive value is not in general the value of
+the character at level $`N` (which vanishes at primes dividing $`N`).
 
-When the kernel of `f` reduces into the signs modulo `2 ^ (n + 2)` with `n ≠ 0` (so modulo at
-least `8`), the prime `2` is ramified (`MonoidHom.cyclotomicInertia_two_ne_bot_of_ker_le`).
-Whenever the kernel of `f` reduces into the signs modulo `2 ^ (n + 2)`, the signed Frobenius
-`f (-1) * g` of an odd prime `p` is the image of a lift of `-p`. So a signed Frobenius whose order
-has small `2`-adic valuation forces `p ≡ ±1` at a lower dyadic level
-(`MonoidHom.natCast_eq_one_or_neg_one_of_not_two_pow_dvd_orderOf_neg_one_mul`). This
-identification of the signed Frobenius with the class of `-p` is that of
-`New.Parameters.q_eq_pow_lcm_of_inert` in
-[`src/New/Derivatives/Field/PrimeDecomposition.lean`][community], ported to Frobenius cosets.
+When the kernel of $`f` reduces into the signs modulo $`2^{n + 2}` with $`n \ne 0` (so modulo at
+least $`8`), the prime $`2` is ramified
+({forward}`MonoidHom.cyclotomicInertia_two_ne_bot_of_ker_le`). Whenever the kernel of $`f` reduces
+into the signs modulo $`2^{n + 2}`, the signed Frobenius $`f(-1) \cdot g` of an odd prime $`p` is
+the image of a lift of $`-p`. So a signed Frobenius whose order has small $`2`-adic valuation forces
+$`p \equiv \pm1` at a lower dyadic level
+({forward}`MonoidHom.natCast_eq_one_or_neg_one_of_not_two_pow_dvd_orderOf_neg_one_mul`). This
+identification of the signed Frobenius with the class of $`-p` is that of
+[New.Parameters.q\_eq\_pow\_lcm\_of\_inert][PrimeDecomposition-748] in
+[src/New/Derivatives/Field/PrimeDecomposition.lean][community], ported to Frobenius cosets.
 
 The coset API also isolates the elements outside a quadratic kernel. This gives the local
 contributions to a Frobenius-restricted prime sum, including the inertia mean at a ramified prime.
 
-The inertia-mean statement is the cyclotomic character calculation in L. Alpöge's Lean
-formalization of the Riemann hypothesis for Dirichlet L-functions,
-`UpperTheory.Comparison₂.prim_read` in
-`Development/AutomorphicArithmetic/PrimitiveCosets/PrimRead.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>). The proof here uses the conductor
-criterion for factoring through a reduction of units and character orthogonality.
+The inertia-mean statement is the cyclotomic character calculation in L. Alpöge's Lean formalization
+of the Riemann hypothesis for Dirichlet L-functions, the source's primitive-coset reading lemma
+in its automorphic-arithmetic development
+({url}`https://github.com/leanprover-community/riemann-hypothesis`). The proof here uses the
+conductor criterion for factoring through a reduction of units and character orthogonality.
 
 [community]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Derivatives/Field/PrimeDecomposition.lean
+[PrimeDecomposition-748]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Derivatives/Field/PrimeDecomposition.lean#L748
 -/
 
 public section
@@ -59,12 +62,12 @@ namespace MonoidHom
 
 variable {N p i : ℕ} {G : Type*} [Group G]
 
-/-- The image of cyclotomic inertia at `p` under a homomorphism from the units modulo `N`.
-The reduction defining it drops the entire `p`-primary part of `N`. -/
+/-- The image of cyclotomic inertia at {lean}`p` under a homomorphism from the units modulo
+{lean}`N`. The reduction defining it drops the entire {lean}`p`-primary part of {lean}`N`. -/
 def cyclotomicInertia (f : (ZMod N)ˣ →* G) (p : ℕ) : Subgroup G :=
   (ZMod.unitsMap (Nat.ordCompl_dvd N p)).ker.map f
 
-/-- Membership in the image of cyclotomic inertia is witnessed by a unit reducing to `1`. -/
+/-- Membership in the image of cyclotomic inertia is witnessed by a unit reducing to $`1`. -/
 @[simp] theorem mem_cyclotomicInertia_iff (f : (ZMod N)ˣ →* G) {g : G} :
     g ∈ f.cyclotomicInertia p ↔
       ∃ u : (ZMod N)ˣ, ZMod.unitsMap (Nat.ordCompl_dvd N p) u = 1 ∧ f u = g := by
@@ -86,7 +89,7 @@ def cyclotomicInertia (f : (ZMod N)ˣ →* G) (p : ℕ) : Subgroup G :=
   obtain ⟨u, hu, rfl⟩ := f.mem_cyclotomicInertia_iff.mp hg
   simp [hred h _ u hu]
 
-/-- Inertia whose image is a pair `{1, σ}` with `σ ≠ 1` is nontrivial. -/
+/-- Inertia whose image is a pair {lean}`({1, σ} : Set G)` with $`\sigma \ne 1` is nontrivial. -/
 theorem cyclotomicInertia_ne_bot_of_coe_eq_pair (f : (ZMod N)ˣ →* G) {σ : G}
     (hI : (f.cyclotomicInertia p : Set G) = {1, σ}) (hσ : σ ≠ 1) :
     f.cyclotomicInertia p ≠ ⊥ := by
@@ -95,14 +98,15 @@ theorem cyclotomicInertia_ne_bot_of_coe_eq_pair (f : (ZMod N)ˣ →* G) {σ : G}
 
 variable [NeZero N]
 
-/-- The power `p ^ i` of the prime-to-`p` part of `N` lifts to the units modulo `N`. -/
+/-- The power $`p^i` of the prime-to-{lean}`p` part of {lean}`N` lifts to the units modulo
+{lean}`N`. -/
 private theorem exists_unitsMap_eq_pow (hp : p.Prime) (i : ℕ) :
     ∃ u : (ZMod N)ˣ, ZMod.unitsMap (Nat.ordCompl_dvd N p) u =
       ZMod.unitOfCoprime p (Nat.coprime_ordCompl hp (NeZero.ne N)) ^ i :=
   ZMod.unitsMap_surjective (Nat.ordCompl_dvd N p) _
 
-/-- The image of the units modulo `N` that reduce to `p ^ i` modulo the prime-to-`p` part of `N`.
-This is the arithmetic Frobenius coset when `f` is a cyclotomic Artin map. -/
+/-- The image of the units modulo {lean}`N` that reduce to $`p^i` modulo the prime-to-{lean}`p` part
+of {lean}`N`. This is the arithmetic Frobenius coset when {lean}`f` is a cyclotomic Artin map. -/
 noncomputable def frobeniusCoset (f : (ZMod N)ˣ →* G) (hp : p.Prime) (i : ℕ) : Finset G := by
   classical
   let v := ZMod.unitOfCoprime p (Nat.coprime_ordCompl hp (NeZero.ne N))
@@ -159,7 +163,7 @@ theorem primePowerFrobeniusCoset_def (f : (ZMod N)ˣ →* G) (n : ℕ) :
   · rintro ⟨p, k, hp, hk, rfl, hg⟩
     rwa [f.primePowerFrobeniusCoset_pow hp hk.ne']
 
-/-- Any lift of `p ^ i` gives a representative of the Frobenius coset modulo inertia. -/
+/-- Any lift of $`p^i` gives a representative of the Frobenius coset modulo inertia. -/
 theorem coe_frobeniusCoset_eq_leftCoset (f : (ZMod N)ˣ →* G) (hp : p.Prime)
     {u : (ZMod N)ˣ} (hu : ZMod.unitsMap (Nat.ordCompl_dvd N p) u =
       ZMod.unitOfCoprime p (Nat.coprime_ordCompl hp (NeZero.ne N)) ^ i) :
@@ -204,8 +208,8 @@ section Dyadic
 
 variable {n : ℕ} {f : (ZMod N)ˣ →* G}
 
-/-- If the kernel of `f` reduces into the signs modulo `2 ^ (n + 2)` with `n ≠ 0`, then the
-prime `2` is ramified for `f`: its inertia image is nontrivial. -/
+/-- If the kernel of {lean}`f` reduces into the signs modulo $`2^{n + 2}` with $`n \ne 0`, then the
+prime $`2` is ramified for {lean}`f`: its inertia image is nontrivial. -/
 theorem cyclotomicInertia_two_ne_bot_of_ker_le (h : 2 ^ (n + 2) ∣ N) (hn : n ≠ 0)
     (hf : f.ker ≤ (Subgroup.zpowers (-1 : (ZMod (2 ^ (n + 2)))ˣ)).comap (ZMod.unitsMap h)) :
     f.cyclotomicInertia 2 ≠ ⊥ := by
@@ -227,9 +231,9 @@ theorem cyclotomicInertia_two_ne_bot_of_ker_le (h : 2 ^ (n + 2) ∣ N) (hn : n �
   rw [hfive, orderOf_one, Nat.add_sub_cancel] at hord
   exact hn (Nat.pow_eq_one.mp hord.symm |>.resolve_left (by decide))
 
-/-- Let the kernel of `f` reduce into the signs modulo `2 ^ (n + k + 2)`, and let `g` lie in the
-Frobenius coset of an odd prime `p`. If the signed Frobenius `f (-1) * g` has order not divisible by
-`2 ^ (k + 1)`, then `p ≡ ±1` modulo `2 ^ (n + 2)`. -/
+/-- Let the kernel of {lean}`f` reduce into the signs modulo $`2^{n + k + 2}`, and let {lean}`g` lie
+in the Frobenius coset of an odd prime {lean}`p`. If the signed Frobenius {lean}`f (-1) * g` has
+order not divisible by $`2^{k + 1}`, then $`p \equiv \pm1` modulo $`2^{n + 2}`. -/
 theorem natCast_eq_one_or_neg_one_of_not_two_pow_dvd_orderOf_neg_one_mul {k : ℕ}
     (h : 2 ^ (n + k + 2) ∣ N)
     (hf : f.ker ≤ (Subgroup.zpowers (-1 : (ZMod (2 ^ (n + k + 2)))ˣ)).comap (ZMod.unitsMap h))
@@ -258,7 +262,7 @@ variable {K : Type*} [CommRing K] [IsDomain K]
 open scoped Classical in
 /-- When inertia has two elements and the nonidentity element is outside the quadratic kernel,
 there is just one element outside the kernel in every Frobenius coset. This element is independent
-of the representative `g` used to compute it. -/
+of the representative {lean}`g` used to compute it. -/
 theorem filter_frobeniusCoset_apply_ne_one_eq_singleton (f : (ZMod N)ˣ →* G) (q : G →* Kˣ)
     (hq : q * q = 1) (hp : p.Prime) {g σ : G}
     (hg : g ∈ f.frobeniusCoset hp 1) (hI : (f.cyclotomicInertia p : Set G) = {1, σ})
@@ -299,7 +303,7 @@ theorem two_nsmul_expect_frobeniusCoset_of_coe_cyclotomicInertia_eq_pair {V : Ty
 
 open scoped Classical in
 /-- At a prime with trivial inertia, the mean off the quadratic kernel is the value at
-`g ^ k` if `g` is outside the kernel and `k` is odd, and zero otherwise. -/
+$`g^k` if {lean}`g` is outside the kernel and {lean}`k` is odd, and zero otherwise. -/
 theorem expect_frobeniusCoset_apply_ne_one_of_cyclotomicInertia_eq_bot {V : Type*}
     [AddCommMonoid V] [Module ℚ≥0 V]
     (f : (ZMod N)ˣ →* G) (q : G →* Kˣ) (hq : q * q = 1) (hp : p.Prime) {g : G}
@@ -320,7 +324,7 @@ theorem expect_frobeniusCoset_apply_ne_one_of_cyclotomicInertia_eq_bot {V : Type
 
 end Quadratic
 
-/-- If inertia and a first Frobenius representative lie in the kernel of `q`, then every
+/-- If inertia and a first Frobenius representative lie in the kernel of {lean}`q`, then every
 Frobenius coset at that prime is contained in the kernel. -/
 theorem coe_frobeniusCoset_subset_ker {H : Type*} [Monoid H]
     (f : (ZMod N)ˣ →* G) (q : G →* H) (hp : p.Prime) {g : G} (hg : g ∈ f.frobeniusCoset hp 1)
@@ -331,7 +335,7 @@ theorem coe_frobeniusCoset_subset_ker {H : Type*} [Monoid H]
   obtain ⟨s, hs, rfl⟩ := Set.mem_smul_set.mp ht
   simp [smul_eq_mul, hqg, q.mem_ker.mp (hI hs)]
 
-/-- The sum of a character over a Frobenius coset is its value at a lift of `p ^ i` times its sum
+/-- The sum of a character over a Frobenius coset is its value at a lift of $`p^i` times its sum
 over the image of inertia. -/
 theorem sum_frobeniusCoset_eq_mul_sum_cyclotomicInertia {R : Type*} [Semiring R]
     (f : (ZMod N)ˣ →* G) (χ : G →* Rˣ) (hp : p.Prime) [Fintype (f.cyclotomicInertia p)]
@@ -349,7 +353,7 @@ theorem sum_frobeniusCoset_eq_mul_sum_cyclotomicInertia {R : Type*} [Semiring R]
   have hg : (e g : G) = (f u)⁻¹ * (g : G) := rfl
   rw [hg, ← Units.val_mul, ← map_mul, mul_inv_cancel_left]
 
-/-- The primitive conductor of the pullback is prime to `p` exactly when the character is
+/-- The primitive conductor of the pullback is prime to {lean}`p` exactly when the character is
 trivial on cyclotomic inertia. -/
 theorem not_dvd_conductor_ofUnitHom_comp_iff {R : Type*} [CommMonoidWithZero R]
     (f : (ZMod N)ˣ →* G) (χ : G →* Rˣ) (hp : p.Prime) :
@@ -366,8 +370,8 @@ theorem not_dvd_conductor_ofUnitHom_comp_iff {R : Type*} [CommMonoidWithZero R]
         Subgroup.map_le_iff_le_comap]
       simp [ψ, MonoidHom.comap_ker, MulChar.toUnitHom_eq, MulChar.ofUnitHom_eq]
 
-/-- If `χ` is trivial on cyclotomic inertia, the primitive character inducing the pullback of `χ`
-takes at `p ^ i` the value of `χ` at the image of any lift of `p ^ i`. -/
+/-- If {lean}`χ` is trivial on cyclotomic inertia, the primitive character inducing the pullback of
+{lean}`χ` takes at $`p^i` the value of {lean}`χ` at the image of any lift of $`p^i`. -/
 theorem primitiveCharacter_apply_pow_eq_of_le_ker {R : Type*} [CommMonoidWithZero R]
     (f : (ZMod N)ˣ →* G) (χ : G →* Rˣ) (hp : p.Prime) (hχ : f.cyclotomicInertia p ≤ χ.ker)
     {u : (ZMod N)ˣ} (hu : ZMod.unitsMap (Nat.ordCompl_dvd N p) u =
@@ -391,9 +395,10 @@ theorem primitiveCharacter_apply_pow_eq_of_le_ker {R : Type*} [CommMonoidWithZer
     _ = ψ (u : ZMod N) := congrArg (fun η : DirichletCharacter R N ↦ η (u : ZMod N)) hψ
     _ = _ := MulChar.ofUnitHom_coe _ _
 
-/-- The primitive character inducing the pullback of `χ`, evaluated at a positive power of `p`,
-is the mean of `χ` over the Frobenius coset. Inertia either acts trivially, in which case all terms
-in the mean are the same, or acts nontrivially, in which case the mean is zero. -/
+/-- The primitive character inducing the pullback of {lean}`χ`, evaluated at a positive power of
+{lean}`p`, is the mean of {lean}`χ` over the Frobenius coset. Inertia either acts trivially, in
+which case all terms in the mean are the same, or acts nontrivially, in which case the mean is zero.
+-/
 theorem primitiveCharacter_apply_pow_eq_frobeniusCoset_mean {R : Type*} [Field R] [CharZero R]
     (f : (ZMod N)ˣ →* G) (χ : G →* Rˣ) (hp : p.Prime) (hi : i ≠ 0) :
     DirichletCharacter.primitiveCharacter (MulChar.ofUnitHom (χ.comp f)) ((p ^ i : ℕ) : ZMod _) =

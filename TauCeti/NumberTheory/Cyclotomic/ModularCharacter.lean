@@ -11,6 +11,8 @@ public import Mathlib.Topology.Instances.ZMod
 import TauCeti.NumberTheory.Cyclotomic.FixingSubgroup
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Compatibility of finite cyclotomic characters
 
@@ -20,7 +22,7 @@ topology. Together these facts allow the finite characters to be assembled into 
 character with values in the units of the profinite integers.
 
 The finite characters and their characterizing power equations are Mathlib's
-`modularCyclotomicCharacter` and `IsPrimitiveRoot.autToPow`.
+{name}`modularCyclotomicCharacter` and {name}`IsPrimitiveRoot.autToPow`.
 -/
 
 public section

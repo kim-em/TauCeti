@@ -9,27 +9,31 @@ public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.O
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounding the cost of Ostrowski digits
 
-For an admissible Ostrowski digit string supported through position `n`, the sum of `b k + 1`
-over its nonzero digits is bounded by the sum of the first `n + 1` partial quotients.
+For an admissible Ostrowski digit string supported through position $`n`, the sum of $`b(k) + 1`
+over its nonzero digits is bounded by the sum of the first $`n + 1` partial quotients.
 This converts discrepancy estimates in terms of the digits of an orbit length into estimates
 in terms of the continued fraction of the rotation.
 
-A nonmaximal digit pays for its extra `1` from its own partial quotient. A maximal digit
-forces the preceding digit to vanish, so the preceding partial quotient pays for the extra `1`.
+A nonmaximal digit pays for its extra $`1` from its own partial quotient. A maximal digit
+forces the preceding digit to vanish, so the preceding partial quotient pays for the extra $`1`.
 The strict bound on the initial digit handles the left endpoint.
 
-If all digits are at most `K`, for instance because all partial quotients are, the same cost
-is at most `Nat.boundedQuotientConst K * log (N + 1)`, where `N` is the value of the string. This
-follows from two facts: the product of `b k + 1` over the nonzero digits is at most `N + 1`, and
-`Nat.boundedQuotientConst K` bounds `(m + 1) / log (m + 1)` for `1 ≤ m ≤ K`.
+If all digits are at most $`K`, for instance because all partial quotients are, the same cost is at
+most {forward_lean (ns := TauCeti)}`Nat.boundedQuotientConst K * Real.log (N + 1)`, where $`N` is
+the value of the string. This follows from two facts: the product of $`b(k) + 1` over the nonzero
+digits is at most $`N + 1`, and {forward_lean}`Nat.boundedQuotientConst K` bounds
+$`(m + 1) / \log (m + 1)` for $`1 \le m \le K`.
 
 ## References
 
-* H. Niederreiter, *Random Number Generation and Quasi-Monte Carlo Methods*, SIAM, 1992,
+* H. Niederreiter, _Random Number Generation and Quasi-Monte Carlo Methods_, SIAM, 1992,
   Theorem 3.3, pp. 26–27, second bound, and the proof of Corollary 3.5, pp. 27–28.
 -/
 
@@ -74,7 +78,7 @@ theorem IsOstrowskiRep.sum_support_le_sum_partQuot {ξ : ℝ} {b : ℕ →₀ �
   rw [heq]
   exact hprefix (n + 1)
 
-/-- The product of `b k + 1` over the nonzero digits of an admissible string is at most its
+/-- The product of $`b(k) + 1` over the nonzero digits of an admissible string is at most its
 value plus one. -/
 theorem IsOstrowskiRep.prod_support_add_one_le {ξ : ℝ} {b : ℕ →₀ ℕ} (hb : IsOstrowskiRep ξ b) :
     ∏ k ∈ b.support, (b k + 1) ≤ Finsupp.weight ξ.convDen b + 1 := by
@@ -89,10 +93,10 @@ theorem IsOstrowskiRep.prod_support_add_one_le {ξ : ℝ} {b : ℕ →₀ ℕ} (
     have hlt := hb.sum_range_lt n
     nlinarith [Nat.mul_le_mul_right (b n + 1) ih, Nat.mul_le_mul_left (b n) hlt]
 
-/-- The constant `2 / log 2` for `K ≤ 3` and `(K + 1) / log (K + 1)` for larger `K`. It bounds
-the ratio `(m + 1) / log (m + 1)` for `1 ≤ m ≤ K`. Hence, for Ostrowski digits that are at most `K`,
-it bounds the sum of `b k + 1` over the nonzero digits divided by `log (N + 1)`, where `N ≥ 1` is
-the value of the string. -/
+/-- The constant $`2 / \log 2` for $`K \le 3` and $`(K + 1) / \log (K + 1)` for larger {lean}`K`. It
+bounds the ratio $`(m + 1) / \log (m + 1)` for $`1 \le m \le K`. Hence, for Ostrowski digits that
+are at most {lean}`K`, it bounds the sum of $`b(k) + 1` over the nonzero digits divided by
+$`\log (N + 1)`, where $`N \ge 1` is the value of the string. -/
 noncomputable def _root_.Nat.boundedQuotientConst (K : ℕ) : ℝ :=
   if K ≤ 3 then 2 / Real.log 2 else (K + 1) / Real.log (K + 1)
 
@@ -118,8 +122,8 @@ theorem _root_.Nat.boundedQuotientConst_pos (K : ℕ) : 0 < K.boundedQuotientCon
     have : 0 < Real.log (K + 1) := Real.log_pos (by norm_cast; omega)
     positivity
 
-/-- The defining property of `Nat.boundedQuotientConst K`: it bounds the ratio of `m + 1` to its
-logarithm for all `1 ≤ m ≤ K`. -/
+/-- The defining property of {lean}`Nat.boundedQuotientConst K`: it bounds the ratio of $`m + 1` to
+its logarithm for all $`1 \le m \le K`. -/
 theorem natCast_add_one_le_boundedQuotientConst_mul_log {K m : ℕ} (hm : 1 ≤ m) (hmK : m ≤ K) :
     (m + 1 : ℝ) ≤ K.boundedQuotientConst * Real.log (m + 1) := by
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
@@ -152,8 +156,8 @@ theorem natCast_add_one_le_boundedQuotientConst_mul_log {K m : ℕ} (hm : 1 ≤ 
     rw [div_mul_eq_mul_div, le_div_iff₀ hlogK]
     linarith
 
-/-- If all digits are at most `K`, the cost of the nonzero Ostrowski digits is at
-most `Nat.boundedQuotientConst K` times the logarithm of the value plus one. -/
+/-- If all digits are at most {lean}`K`, the cost of the nonzero Ostrowski digits is at
+most {lean}`Nat.boundedQuotientConst K` times the logarithm of the value plus one. -/
 theorem IsOstrowskiRep.sum_support_le_boundedQuotientConst_mul_log {ξ : ℝ} {b : ℕ →₀ ℕ}
     (hb : IsOstrowskiRep ξ b) {K : ℕ} (hK : ∀ k, b k ≤ K) :
     ∑ k ∈ b.support, (b k + 1 : ℝ) ≤

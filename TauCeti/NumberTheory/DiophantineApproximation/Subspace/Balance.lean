@@ -7,45 +7,53 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Rank
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.SmallInteger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Successive minima concentrated at one infinite place
 
-Let `K` be a number field of degree `d`, and let `x 0, …, x (n - 1)` be vectors of `ι → K`
-realizing the successive minima `μ 0 ≤ … ≤ μ (n - 1)` over `K` of an approximation domain
-`approxDomain S₀ L c Q`, so that `v (L v i (x l)) ≤ μ l · Q ^ c v i` at every infinite place `v`.
-The minimum `μ l` enters this bound at every infinite place at once. Multiplying `x l` by a
-nonzero algebraic integer `a l`, chosen by Minkowski's theorem for one scalar
-(`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_mul_le`), moves it to a single infinite
-place `w₀`: afterwards the bound is a constant times `Q ^ c v i` at every infinite place `v ≠ w₀`,
-and a constant times `μ l ^ (d / mult w₀) · Q ^ c w₀ i` at `w₀`. The product of the local bounds
-over the infinite places, counted with multiplicity, is unchanged up to the constant, because
-`(μ l ^ (d / mult w₀)) ^ mult w₀ = μ l ^ d`.
+Let $`K` be a number field of degree $`d`, and let $`x 0, \ldots, x (n - 1)` be vectors of
+$`\iota \to K` realizing the successive minima $`\mu 0 \le \ldots \le \mu (n - 1)` over $`K` of an
+approximation domain $`\operatorname{approxDomain}(S_0, L, c, Q)`, so that
+$`v(L(v, i, x(l))) \le \mu(l) \cdot Q^{c(v, i)}` at every infinite place $`v`. The minimum $`\mu l`
+enters this bound at every infinite place at once. Multiplying $`x(l)` by a nonzero algebraic
+integer $`a(l)`, chosen by Minkowski's theorem for one scalar
+({name}`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_mul_le`), moves it to a single
+infinite place $`w_0`: afterwards the bound is a constant times $`Q^c v i` at every infinite place
+$`v \ne w_0`, and a constant times $`\mu(l)^{d / \operatorname{mult}(w_0)} \cdot Q^{c(w_0, i)}` at
+$`w_0`. The product of the local bounds over the infinite places, counted with multiplicity, is
+unchanged up to the constant, because
+$`(\mu(l)^{d / \operatorname{mult}(w_0)})^{\operatorname{mult}(w_0)} = \mu(l)^d`.
 
-The scaled vectors stay in the lattice `approxModule S₀ L c Q`, since it is an `𝓞 K`-module, and
-they stay linearly independent, with their first `finrank K V(Q)` members still spanning the span
-`V(Q)` of the domain. The constant is `unitConst K ^ (1 / d)`, which depends only on `K`.
+The scaled vectors stay in the lattice $`\operatorname{approxModule}(S_0, L, c, Q)`, since it is an
+$`\mathcal{O} K`-module, and they stay linearly independent, with their first
+$`\operatorname{finrank}_K V(Q)` members still spanning the span $`V(Q)` of the domain. The constant
+is $`\operatorname{unitConst}(K)^{1 / d}`, which depends only on $`K`.
 
-With the minima at `w₀` alone, Evertse's lemma (`NumberField.exists_evertse`) applied to the
-scaled family needs non-constant weights `μ` only at `w₀`. At the other places all weights are
-equal, so the permutation it returns there does not matter.
+With the minima at $`w_0` alone, Evertse's lemma
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.Approximation.Evertse")}`TauCeti.NumberField.exists_evertse`)
+applied to the scaled family needs non-constant weights $`\mu` only at $`w_0`. At the other places
+all weights are equal, so the permutation it returns there does not matter.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_ne_zero_forall_apply_smul_le`: one vector bounded at every infinite
-  place by `t` times given bounds has a nonzero algebraic-integer multiple whose bounds carry
-  `t` at `w₀` alone, as `t ^ (d / mult w₀)`.
-* `TauCeti.NumberField.exists_balance`: for forms independent at the infinite places and at `S₀`,
-  an approximation domain of positive level has `card ι` `K`-linearly independent vectors in its
-  lattice `approxModule S₀ L c Q`, whose first `finrank K V(Q)` members span the domain, with the
-  successive minima concentrated at `w₀`.
+* {forward}`TauCeti.NumberField.exists_ne_zero_forall_apply_smul_le`: one vector bounded at every
+  infinite place by $`t` times given bounds has a nonzero algebraic-integer multiple whose bounds
+  carry $`t` at $`w_0` alone, as $`t^{d / \operatorname{mult}(w_0)}`.
+* {forward}`TauCeti.NumberField.exists_balance`: for forms independent at the infinite places and at
+  $`S_0`, an approximation domain of positive level has $`\operatorname{card} \iota` $`K`-linearly
+  independent vectors in its lattice $`\operatorname{approxModule}(S_0, L, c, Q)`, whose first
+  $`\operatorname{finrank}_K V(Q)` members span the domain, with the successive minima concentrated
+  at $`w_0`.
 
 ## References
 
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), 21–127, §9.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.30–7.5.32.
 -/
 
@@ -58,12 +66,12 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Concentrating the size of one vector at an infinite place** (after Evertse–Schlickewei
-2002, §9): if forms `L v i` on a `K`-vector space have `v (L v i x) ≤ t · b v i` at every infinite
-place `v`, with `t > 0`, then some nonzero algebraic integer `a` has
-`v (L v i (a • x)) ≤ C · b v i` at every infinite place `v ≠ w₀` and
-`w₀ (L w₀ i (a • x)) ≤ C · t ^ (d / mult w₀) · b w₀ i`, where `d = [K : ℚ]` and
-`C = unitConst K ^ (1 / d)`. -/
+/-- *Concentrating the size of one vector at an infinite place* (after Evertse–Schlickewei 2002,
+§9): if forms $`L(v, i)` on a {lean}`K`-vector space have $`v(L(v, i, x)) \le t \cdot b(v, i)` at
+every infinite place $`v`, with $`t > 0`, then some nonzero algebraic integer $`a` has
+$`v (L v i (a \cdot x)) \le C \cdot b v i` at every infinite place $`v \ne w_0` and
+$`w_0(L(w_0, i, a \cdot x)) \le C \cdot t^{d / \operatorname{mult}(w_0)} \cdot b(w_0, i)`, where
+$`d = [K : \mathbb{Q}]` and $`C = \operatorname{unitConst}(K)^{1 / d}`. -/
 theorem exists_ne_zero_forall_apply_smul_le {V κ : Type*} [AddCommGroup V] [Module K V]
     (w₀ : InfinitePlace K) {L : InfinitePlace K → κ → Dual K V} {b : InfinitePlace K → κ → ℝ}
     {t : ℝ} (ht : 0 < t) {x : V}
@@ -88,14 +96,15 @@ theorem exists_ne_zero_forall_apply_smul_le {V κ : Type*} [AddCommGroup V] [Mod
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The successive minima of an approximation domain, concentrated at one infinite place**
-(after Evertse–Schlickewei 2002, §9). Let `μ l` be the successive minima over `K` of
-`approxDomain S₀ L c Q`, for forms independent at every infinite place and at `S₀` and a level
-`Q > 0`, and let `w₀` be an infinite place. Then there are `card ι` linearly independent vectors
-`y l` of the lattice `approxModule S₀ L c Q`, whose first `finrank K V(Q)` members span
-`V(Q) = approxSpan S₀ L c Q`, with `v (L v i (y l)) ≤ C · Q ^ c v i` at every infinite place
-`v ≠ w₀` and `w₀ (L w₀ i (y l)) ≤ C · μ l ^ (d / mult w₀) · Q ^ c w₀ i`, where `d = [K : ℚ]` and
-`C = unitConst K ^ (1 / d)` depends only on `K`. -/
+/-- *The successive minima of an approximation domain, concentrated at one infinite place* (after
+Evertse–Schlickewei 2002, §9). Let $`\mu l` be the successive minima over {lean}`K` of
+{lean}`approxDomain S₀ L c Q`, for forms independent at every infinite place and at {lean}`S₀` and a
+level $`Q > 0`, and let {lean}`w₀` be an infinite place. Then there are $`\operatorname{card} \iota`
+linearly independent vectors $`y(l)` of the lattice {lean}`approxModule S₀ L c Q`, whose first
+$`\operatorname{finrank}_K V(Q)` members span $`V(Q) = \operatorname{approxSpan}(S_0, L, c, Q)`,
+with $`v(L(v, i, y(l))) \le C \cdot Q^{c(v, i)}` at every infinite place $`v \ne w_0` and
+$`w_0(L(w_0, i, y(l))) \le C \cdot \mu(l)^{d / \operatorname{mult}(w_0)} \cdot Q^{c(w_0, i)}`, where
+$`d = [K : \mathbb{Q}]` and $`C = \operatorname{unitConst}(K)^{1 / d}` depends only on {lean}`K`. -/
 theorem exists_balance {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
     (hLFin : ∀ v ∈ S₀, LinearIndependent K (L v.val)) (c : AbsoluteValue K ℝ → ι → ℝ) {Q : ℝ}

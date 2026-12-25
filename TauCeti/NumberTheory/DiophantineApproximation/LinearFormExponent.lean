@@ -12,43 +12,55 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Exponent
 import Mathlib.RingTheory.PowerBasis
 import TauCeti.NumberTheory.DiophantineApproximation.Dirichlet
 import TauCeti.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear-form exponent and Mahler's exponent
 
-For `θ : ι → ℝ` with `ι` finite, the linear-form exponent `linearFormExponent θ` is the supremum
-of the real exponents `w` for which infinitely many integer vectors `x = (x₀, (xᵢ)ᵢ)` satisfy
-`0 < |x₀ + ∑ i, xᵢ θᵢ| ≤ ‖x‖ ^ (-w)`, where `‖x‖` is the sup norm over all coordinates of `x`,
-including `x₀`. The supremum is taken in `ℝ≥0∞`, so negative exponents contribute `0`. Mahler's
-exponent `mahlerExponent n ξ` is the linear-form exponent of `(ξ, ξ ^ 2, …, ξ ^ n)`, so it measures
-how small nonzero values of integer polynomials of degree at most `n` can be at `ξ`.
+For $`\theta : \iota \to \mathbb{R}` with $`\iota` finite, the linear-form exponent
+{forward_lean (ns := TauCeti)}`linearFormExponent θ` is the supremum of the real exponents $`w`
+for which infinitely many integer vectors $`x = (x_0, (x_i)_i)` satisfy
+$`0 < |x_0 + \sum_i x_i \theta_i| \le \|x\|^{-w}`, where $`\|x\|` is the sup norm over all
+coordinates of $`x`, including $`x_0`. The supremum is taken in $`\mathbb{R}\ge0\infty`, so
+negative exponents contribute $`0`. Mahler's exponent
+{forward_lean (ns := TauCeti)}`mahlerExponent n ξ` is the linear-form exponent of
+$`(\xi, \xi^2, \ldots, \xi^n)`, so it measures how small nonzero values of integer polynomials of
+degree at most $`n` can be at $`\xi`.
 
 ## Main results
 
-* `linearFormApproximations_antitone`: the solution sets shrink as the exponent grows.
-* `ofReal_le_linearFormExponent_of_forall_lt`: if every exponent below `w` has infinitely many
-  solutions, then `w ≤ w(θ)`.
-* `linearFormExponent_comp_le`: precomposing with a reindexing can only decrease the
-  exponent; in particular Mahler's exponent is monotone in the degree
-  (`mahlerExponent_mono`).
-* `linearFormExponent_le_of_map`: an integer change of variables that multiplies the linear
-  form by a fixed nonzero factor and grows sup norms at most linearly can only increase the
-  exponent.
-* `linearFormExponent_of_isEmpty`: the empty vector has exponent `0`.
-* `linearFormExponent_one_add`: for every real `ξ`, `w(ξ) + 1 = μ(ξ)`, where `μ` is the
-  irrationality exponent. Consequently rational numbers have exponent `0`
-  (`linearFormExponent_ratCast`) and exactly the Liouville numbers have exponent `⊤`
-  (`linearFormExponent_eq_top_iff`).
-* `card_le_linearFormExponent`: Dirichlet's lower bound `w(θ) ≥ n` when `1, θ₁, …, θₙ` satisfy no
-  nontrivial integer relation; consequently `w_n(ξ) ≥ n` when `ξ` is not algebraic of degree at
-  most `n` (`natCast_le_mahlerExponent`).
-* `coeffVec` and `linearFormPoly`: the correspondence between integer polynomials of degree at
-  most `n` and integer vectors `x = (x₀, (xⱼ)ⱼ)`, under which `P(ξ)` is the linear form of `x` at
-  `ξ, ξ ^ 2, …, ξ ^ n`.
+* {forward (full := TauCeti.linearFormApproximations_antitone)}`linearFormApproximations_antitone`:
+  the solution sets shrink as the exponent grows.
+* {forward (full := TauCeti.ofReal_le_linearFormExponent_of_forall_lt)}`ofReal_le_linearFormExponent_of_forall_lt`:
+  if every exponent below $`w` has infinitely many solutions, then $`w \le w(\theta)`.
+* {forward (full := TauCeti.linearFormExponent_comp_le)}`linearFormExponent_comp_le`: precomposing
+  with a reindexing can only decrease the exponent; in particular Mahler's exponent is monotone in
+  the degree ({forward (full := TauCeti.mahlerExponent_mono)}`mahlerExponent_mono`).
+* {forward (full := TauCeti.linearFormExponent_le_of_map)}`linearFormExponent_le_of_map`: an integer
+  change of variables that multiplies the linear form by a fixed nonzero factor and grows sup norms
+  at most linearly can only increase the exponent.
+* {forward (full := TauCeti.linearFormExponent_of_isEmpty)}`linearFormExponent_of_isEmpty`: the
+  empty vector has exponent $`0`.
+* {forward (full := TauCeti.linearFormExponent_one_add)}`linearFormExponent_one_add`: for every real
+  $`\xi`, $`w(\xi) + 1 = \mu(\xi)`, where $`\mu` is the irrationality exponent. Consequently
+  rational numbers have exponent $`0`
+  ({forward (full := TauCeti.linearFormExponent_ratCast)}`linearFormExponent_ratCast`) and exactly
+  the Liouville numbers have exponent {lean}`(⊤ : ENNReal)`
+  ({forward (full := TauCeti.linearFormExponent_eq_top_iff)}`linearFormExponent_eq_top_iff`).
+* {forward (full := TauCeti.card_le_linearFormExponent)}`card_le_linearFormExponent`: Dirichlet's
+  lower bound $`w(\theta) \ge n` when $`1, \theta_1, \ldots, \theta_n` satisfy no nontrivial integer
+  relation; consequently $`w_n(\xi) \ge n` when $`\xi` is not algebraic of degree at most $`n`
+  ({forward (full := TauCeti.natCast_le_mahlerExponent)}`natCast_le_mahlerExponent`).
+* {forward (full := TauCeti.coeffVec)}`coeffVec` and
+  {forward (full := TauCeti.linearFormPoly)}`linearFormPoly`: the correspondence between integer
+  polynomials of degree at most $`n` and integer vectors $`x = (x_0, (x_j)_j)`, under which
+  $`P(\xi)` is the linear form of $`x` at $`\xi, \xi^2, \ldots, \xi^n`.
 
 ## References
 
-* Y. Bugeaud, *Exponents of Diophantine approximation*, §1, Definition 1.2 and §2,
+* Y. Bugeaud, _Exponents of Diophantine approximation_, §1, Definition 1.2 and §2,
   Definition 2.1 and Theorem 2.5.
 -/
 
@@ -61,13 +73,14 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The integer vectors `x = (x₀, (xᵢ)ᵢ)` with `0 < |x₀ + ∑ i, xᵢ θᵢ| ≤ ‖x‖ ^ (-w)`; here `‖x‖` is
-the sup norm over all coordinates of `x`, including `x₀`. -/
+/-- The integer vectors $`x = (x_0, (x_i)_i)` with
+$`0 < |x_0 + \sum_i x_i \theta_i| \le \|x\|^{-w}`; here $`\|x\|` is the sup norm over all
+coordinates of $`x`, including $`x_0`. -/
 def linearFormApproximations (θ : ι → ℝ) (w : ℝ) : Set (ℤ × (ι → ℤ)) :=
   {x | 0 < |(x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i| ∧
     |(x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i| ≤ ‖x‖ ^ (-w)}
 
-/-- Membership in `linearFormApproximations θ w` unfolds to the two defining inequalities. -/
+/-- Membership in {lean}`linearFormApproximations θ w` unfolds to the two defining inequalities. -/
 @[simp]
 theorem mem_linearFormApproximations {θ : ι → ℝ} {w : ℝ} {x : ℤ × (ι → ℤ)} :
     x ∈ linearFormApproximations θ w ↔ 0 < |(x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i| ∧
@@ -101,9 +114,9 @@ theorem linearFormApproximations_antitone (θ : ι → ℝ) :
     Antitone (linearFormApproximations θ) := fun _ _ hww' _ hx ↦
   ⟨hx.1, hx.2.trans (Real.rpow_le_rpow_of_exponent_le (one_le_norm_of_mem hx) (neg_le_neg hww'))⟩
 
-/-- If the linear form `x₀ + ∑ i, xᵢ θᵢ` of an integer vector `x` has absolute value at most `δ`
-and `‖(xᵢ)ᵢ‖ ≤ N`, then the sup norm of the full vector satisfies
-`‖x‖ ≤ max (δ + N ∑ i, |θᵢ|) N`. -/
+/-- If the linear form $`x_0 + \sum_i x_i \theta_i` of an integer vector {lean}`x` has absolute
+value at most {lean}`δ` and $`\|(x_i)_i\| \le N`, then the sup norm of the full vector satisfies
+$`\|x\| \le \max(\delta + N \sum_i |\theta_i|, N)`. -/
 theorem norm_le_max_of_abs_add_sum_mul_le {θ : ι → ℝ} {δ N : ℝ} {x : ℤ × (ι → ℤ)}
     (hL : |(x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i| ≤ δ) (hN : ‖x.2‖ ≤ N) :
     ‖x‖ ≤ max (δ + N * ∑ i, |θ i|) N := by
@@ -120,20 +133,21 @@ theorem norm_le_max_of_abs_add_sum_mul_le {θ : ι → ℝ} {δ N : ℝ} {x : �
   exact (abs_sub _ _).trans (add_le_add hL hsum)
 
 /-- Only finitely many integer vectors have linear form of absolute value at most one and
-coefficients `(xᵢ)ᵢ` of sup norm at most `N`. -/
+coefficients $`(x_i)_i` of sup norm at most {lean}`N`. -/
 private theorem finite_setOf_abs_le_one_norm_snd_le (θ : ι → ℝ) (N : ℝ) :
     {x : ℤ × (ι → ℤ) | |(x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i| ≤ 1 ∧ ‖x.2‖ ≤ N}.Finite :=
   ((isCompact_closedBall (0 : ℤ × (ι → ℤ)) (max (1 + N * ∑ i, |θ i|) N)).finite_of_discrete
     ).subset fun _ ⟨hL, hN⟩ ↦ mem_closedBall_zero_iff.2 (norm_le_max_of_abs_add_sum_mul_le hL hN)
 
-/-- The linear-form exponent `w(θ)` of `θ : ι → ℝ` is the supremum, in `ℝ≥0∞`, of the real
-exponents `w` for which infinitely many integer vectors `x = (x₀, (xᵢ)ᵢ)` satisfy
-`0 < |x₀ + ∑ i, xᵢ θᵢ| ≤ ‖x‖ ^ (-w)`. Negative exponents contribute `0`. -/
+/-- The linear-form exponent $`w(\theta)` of $`\theta : \iota \to \mathbb{R}` is the supremum, in
+$`\mathbb{R}\ge0\infty`, of the real exponents $`w` for which infinitely many integer vectors
+$`x = (x_0, (x_i)_i)` satisfy $`0 < |x_0 + \sum_i x_i \theta_i| \le \|x\|^{-w}`. Negative exponents
+contribute $`0`. -/
 noncomputable def linearFormExponent (θ : ι → ℝ) : ℝ≥0∞ :=
   ⨆ (w : ℝ) (_ : (linearFormApproximations θ w).Infinite), ENNReal.ofReal w
 
-/-- The linear-form exponent is the supremum of `ENNReal.ofReal w` over the exponents `w` with
-infinitely many solutions. -/
+/-- The linear-form exponent is the supremum of {forward_lean}`ENNReal.ofReal w` over the exponents
+$`w` with infinitely many solutions. -/
 theorem linearFormExponent_def (θ : ι → ℝ) :
     linearFormExponent θ =
       ⨆ (w : ℝ) (_ : (linearFormApproximations θ w).Infinite), ENNReal.ofReal w :=
@@ -144,8 +158,8 @@ theorem le_linearFormExponent_of_infinite {θ : ι → ℝ} {w : ℝ}
     (h : (linearFormApproximations θ w).Infinite) : ENNReal.ofReal w ≤ linearFormExponent θ :=
   le_iSup₂_of_le w h le_rfl
 
-/-- The linear-form exponent is bounded by `a` exactly when every exponent with infinitely many
-solutions maps below `a`. -/
+/-- The linear-form exponent is bounded by {lean}`a` exactly when every exponent with infinitely
+many solutions maps below {lean}`a`. -/
 theorem linearFormExponent_le_iff {θ : ι → ℝ} {a : ℝ≥0∞} :
     linearFormExponent θ ≤ a ↔
       ∀ w : ℝ, (linearFormApproximations θ w).Infinite → ENNReal.ofReal w ≤ a := by
@@ -174,8 +188,8 @@ private theorem exists_mem_abs_lt_of_infinite {θ : ι → ℝ} {w : ℝ} (hw0 :
         Real.rpow_lt_rpow_of_neg (by positivity) hx (by linarith)
     _ = δ := by rw [← Real.rpow_mul hδ.le, neg_mul_neg, inv_mul_cancel₀ hw0.ne', Real.rpow_one]
 
-/-- If every exponent below `w` has infinitely many solutions, then `w` is at most the linear-form
-exponent. -/
+/-- If every exponent below {lean}`w` has infinitely many solutions, then {lean}`w` is at most the
+linear-form exponent. -/
 theorem ofReal_le_linearFormExponent_of_forall_lt {θ : ι → ℝ} {w : ℝ}
     (h : ∀ w' < w, (linearFormApproximations θ w').Infinite) :
     ENNReal.ofReal w ≤ linearFormExponent θ := by
@@ -187,8 +201,9 @@ theorem ofReal_le_linearFormExponent_of_forall_lt {θ : ι → ℝ} {w : ℝ}
     _ < ENNReal.ofReal w' := (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).2 hcw'
     _ ≤ linearFormExponent θ := le_linearFormExponent_of_infinite (h w' hw')
 
-/-- If infinitely many integer vectors `x` satisfy `0 < |x₀ + ∑ i, xᵢ θᵢ| ≤ B * ‖x‖ ^ (-w)` for a
-constant `B`, then `w` is at most the linear-form exponent. -/
+/-- If infinitely many integer vectors $`x` satisfy
+$`0 < |x_0 + \sum_i x_i \theta_i| \le B \cdot \|x\|^{-w}` for a constant {lean}`B`, then {lean}`w`
+is at most the linear-form exponent. -/
 theorem ofReal_le_linearFormExponent_of_infinite_of_le_mul {θ : ι → ℝ}
     {T : Set (ℤ × (ι → ℤ))} (hT : T.Infinite) {B w : ℝ}
     (hB : ∀ x ∈ T, 0 < |(x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i| ∧
@@ -216,9 +231,9 @@ theorem ofReal_le_linearFormExponent_of_infinite_of_le_mul {θ : ι → ℝ}
   calc B * ‖y‖ ^ (-w) ≤ ‖y‖ ^ (w - w') * ‖y‖ ^ (-w) := by gcongr
     _ = ‖y‖ ^ (-w') := by rw [← Real.rpow_add hy]; ring_nf
 
-/-- **Transfer of the linear-form exponent.** Let `f` send integer vectors for `θ` to integer
-vectors for `θ'`, multiplying the linear form by a fixed nonzero factor `r` and growing the sup
-norm at most linearly. Then `w(θ) ≤ w(θ')`. -/
+/-- *Transfer of the linear-form exponent.* Let {lean}`f` send integer vectors for {lean}`θ` to
+integer vectors for {lean}`θ'`, multiplying the linear form by a fixed nonzero factor {lean}`r` and
+growing the sup norm at most linearly. Then $`w(\theta) \le w(\theta')`. -/
 theorem linearFormExponent_le_of_map {θ : ι → ℝ} {θ' : κ → ℝ}
     (f : ℤ × (ι → ℤ) → ℤ × (κ → ℤ)) {r A : ℝ} (hr : r ≠ 0)
     (hf : ∀ x, ((f x).1 : ℝ) + ∑ k, ((f x).2 k : ℝ) * θ' k =
@@ -268,9 +283,10 @@ theorem linearFormExponent_le_of_map {θ : ι → ℝ} {θ' : κ → ℝ}
           ring
   exact ofReal_le_linearFormExponent_of_infinite_of_le_mul hT hB
 
-/-- Precomposing `θ` with a reindexing `f` can only decrease the linear-form exponent: a solution
-for `θ ∘ f` gives one for `θ` with the same linear form, by adding up the coordinates in each
-fibre of `f`, which grows the sup norm by at most the factor `|ι| + 1`. -/
+/-- Precomposing {lean}`θ` with a reindexing {lean}`f` can only decrease the linear-form exponent: a
+solution for $`\theta \circ f` gives one for {lean}`θ` with the same linear form, by adding up the
+coordinates in each fibre of {lean}`f`, which grows the sup norm by at most the factor
+$`|\iota| + 1`. -/
 theorem linearFormExponent_comp_le (θ : κ → ℝ) (f : ι → κ) :
     linearFormExponent (θ ∘ f) ≤ linearFormExponent θ := by
   classical
@@ -298,8 +314,8 @@ theorem linearFormExponent_comp_le (θ : κ → ℝ) (f : ι → κ) :
         _ = Fintype.card ι * ‖x‖ := by simp
         _ ≤ _ := by nlinarith
 
-/-- The empty vector has linear-form exponent `0`: the linear form is then the integer `x₀`, which
-is at most `|x₀| ^ (-w)` in absolute value only for `x₀ = ± 1` when `0 < w`. -/
+/-- The empty vector has linear-form exponent $`0`: the linear form is then the integer $`x_0`,
+which is at most $`|x_0|^{-w}` in absolute value only for $`x_0 = \pm 1` when $`0 < w`. -/
 @[simp]
 theorem linearFormExponent_of_isEmpty [IsEmpty ι] (θ : ι → ℝ) : linearFormExponent θ = 0 := by
   refine le_antisymm (linearFormExponent_le_iff.2 fun w hw ↦ ?_) (by simp)
@@ -310,7 +326,7 @@ theorem linearFormExponent_of_isEmpty [IsEmpty ι] (θ : ι → ℝ) : linearFor
 
 /-! ### Comparison with the irrationality exponent -/
 
-/-- For a single real number `ξ`, the linear form is `x₀ + x₁ ξ`. -/
+/-- For a single real number {lean}`ξ`, the linear form is $`x_0 + x_1 \xi`. -/
 private theorem linearForm_fin_one (ξ : ℝ) (x : ℤ × (Fin 1 → ℤ)) :
     (x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * ![ξ] i = x.1 + x.2 0 * ξ := by
   simp
@@ -347,9 +363,9 @@ private theorem norm_le_abs_add_one_mul_of_abs_linearForm_le (ξ : ℝ)
     rw [Subsingleton.elim i 0, Int.norm_eq_abs, abs_of_nonneg hx₂]
     exact le_mul_of_one_le_left hx₂ (by linarith [abs_nonneg ξ])
 
-/-- If a positive exponent `w` has infinitely many solutions for `![ξ]`, then `ξ` is a Liouville
-number with exponent `1 + w`: a solution `(x₀, x₁)` with `x₁ ≠ 0` gives
-`|ξ + x₀ / x₁| ≤ |x₁| ^ (-1 - w)`. -/
+/-- If a positive exponent {lean}`w` has infinitely many solutions for {lean}`![ξ]`, then {lean}`ξ`
+is a Liouville number with exponent $`1 + w`: a solution $`(x_0, x_1)` with $`x_1 \ne 0` gives
+$`|\xi + x_0 / x_1| \le |x_1|^{-1 - w}`. -/
 private theorem liouvilleWith_one_add_of_infinite {ξ w : ℝ} (hw : 0 < w)
     (h : (linearFormApproximations ![ξ] w).Infinite) : LiouvilleWith (1 + w) ξ := by
   refine ⟨2, Nat.frequently_atTop_iff_infinite.2 fun hfin ↦ h ?_⟩
@@ -401,9 +417,9 @@ private theorem liouvilleWith_one_add_of_infinite {ξ w : ℝ} (hw : 0 < w)
       field_simp
     _ < 2 / (n : ℝ) ^ (1 + w) := by gcongr; norm_num
 
-/-- If `ξ` is a Liouville number with exponent `p` and `1 < r < p`, then `r - 1` has infinitely
-many solutions for `![ξ]`: an approximation `|ξ - m / n| < n ^ (-q)` with `r < q < p` gives
-`0 < |-m + n ξ| < n ^ (1 - q)`, while `‖(-m, n)‖ ≤ (|ξ| + 1) n`. -/
+/-- If {lean}`ξ` is a Liouville number with exponent {lean}`p` and $`1 < r < p`, then $`r - 1` has
+infinitely many solutions for {lean}`![ξ]`: an approximation $`|\xi - m / n| < n^{-q}` with
+$`r < q < p` gives $`0 < |-m + n \xi| < n^{1 - q}`, while $`\|(-m, n)\| \le (|\xi| + 1) n`. -/
 private theorem infinite_linearFormApproximations_of_liouvilleWith {ξ p r : ℝ}
     (h : LiouvilleWith p ξ) (hr : 1 < r) (hrp : r < p) :
     (linearFormApproximations ![ξ] (r - 1)).Infinite := by
@@ -454,8 +470,8 @@ private theorem infinite_linearFormApproximations_of_liouvilleWith {ξ p r : ℝ
     _ ≤ ‖x‖ ^ (1 - r) :=
         Real.rpow_le_rpow_of_nonpos (hn.trans_le hlower) hupper (by linarith)
 
-/-- The linear-form exponent of a single real number `ξ` is its irrationality exponent minus
-one: `w(ξ) + 1 = μ(ξ)`. Both sides equal `1` for rational `ξ`. -/
+/-- The linear-form exponent of a single real number {lean}`ξ` is its irrationality exponent minus
+one: $`w(\xi) + 1 = \mu(\xi)`. Both sides equal $`1` for rational {lean}`ξ`. -/
 theorem linearFormExponent_one_add (ξ : ℝ) :
     linearFormExponent ![ξ] + 1 = irrationalityExponent ξ := by
   refine le_antisymm ?_ ?_
@@ -489,7 +505,7 @@ theorem linearFormExponent_one_add (ξ : ℝ) :
         exact le_linearFormExponent_of_infinite
           (infinite_linearFormApproximations_of_liouvilleWith hp hr (by linarith))
 
-/-- A rational number has linear-form exponent `0`. -/
+/-- A rational number has linear-form exponent $`0`. -/
 @[simp]
 theorem linearFormExponent_ratCast (q : ℚ) : linearFormExponent ![(q : ℝ)] = 0 := by
   have := linearFormExponent_one_add q
@@ -504,10 +520,10 @@ theorem linearFormExponent_eq_top_iff (ξ : ℝ) :
 
 /-! ### Dirichlet's lower bound -/
 
-/-- **Dirichlet's theorem for one linear form, infinitely many solutions.** If `1` and the
-`n ≥ 1` real numbers `θᵢ` satisfy no nontrivial integer relation, then every exponent `w < n` has
-infinitely many solutions `0 < |x₀ + ∑ i, xᵢ θᵢ| ≤ ‖x‖ ^ (-w)`, with the sup norm taken over all
-coordinates of `x`. -/
+/-- *Dirichlet's theorem for one linear form, infinitely many solutions.* If $`1` and the $`n \ge 1`
+real numbers $`\theta_i` satisfy no nontrivial integer relation, then every exponent $`w < n` has
+infinitely many solutions $`0 < |x_0 + \sum_i x_i \theta_i| \le \|x\|^{-w}`, with the sup norm taken
+over all coordinates of $`x`. -/
 theorem infinite_linearFormApproximations_of_lt_card [Nonempty ι] {θ : ι → ℝ}
     (hθ : ∀ x : ℤ × (ι → ℤ), (x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i = 0 → x = 0) {w : ℝ}
     (hw : w < Fintype.card ι) : (linearFormApproximations θ w).Infinite := by
@@ -554,9 +570,9 @@ theorem infinite_linearFormApproximations_of_lt_card [Nonempty ι] {θ : ι → 
     _ ≤ ‖x‖ ^ (-w) :=
         Real.rpow_le_rpow_of_nonpos (hN₀.trans_le (norm_snd_le x)) hxC (neg_nonpos.2 hw₀)
 
-/-- **Dirichlet's lower bound for the linear-form exponent.** If `1` and the `n` real numbers
-`θᵢ` satisfy no nontrivial integer relation, that is, if they are linearly independent over `ℚ`,
-then the linear-form exponent of `θ` is at least `n`. -/
+/-- *Dirichlet's lower bound for the linear-form exponent.* If $`1` and the $`n` real numbers
+$`\theta_i` satisfy no nontrivial integer relation, that is, if they are linearly independent over
+$`\mathbb{Q}`, then the linear-form exponent of {lean}`θ` is at least $`n`. -/
 theorem card_le_linearFormExponent {θ : ι → ℝ}
     (hθ : ∀ x : ℤ × (ι → ℤ), (x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * θ i = 0 → x = 0) :
     (Fintype.card ι : ℝ≥0∞) ≤ linearFormExponent θ := by
@@ -569,14 +585,15 @@ theorem card_le_linearFormExponent {θ : ι → ℝ}
 
 /-! ### Mahler's exponent -/
 
-/-- Mahler's exponent `w_n(ξ)` is the linear-form exponent of `(ξ, ξ ^ 2, …, ξ ^ n)`: the
-supremum of the `w` for which infinitely many integer polynomials `P` of degree at most `n`
-satisfy `0 < |P(ξ)| ≤ H(P) ^ (-w)`, where `H(P)` is the largest absolute value of a coefficient
-of `P`. -/
+/-- Mahler's exponent $`w_n(\xi)` is the linear-form exponent of $`(\xi, \xi^2, \ldots, \xi^n)`: the
+supremum of the $`w` for which infinitely many integer polynomials $`P` of degree at most {lean}`n`
+satisfy $`0 < |P(\xi)| \le H(P)^{-w}`, where $`H(P)` is the largest absolute value of a coefficient
+of $`P`. -/
 noncomputable def mahlerExponent (n : ℕ) (ξ : ℝ) : ℝ≥0∞ :=
   linearFormExponent fun j : Fin n ↦ ξ ^ (j.val + 1)
 
-/-- Mahler's exponent unfolds to the linear-form exponent of the powers `ξ, ξ ^ 2, …, ξ ^ n`. -/
+/-- Mahler's exponent unfolds to the linear-form exponent of the powers
+$`\xi, \xi^2, \ldots, \xi^n`. -/
 theorem mahlerExponent_def (n : ℕ) (ξ : ℝ) :
     mahlerExponent n ξ = linearFormExponent fun j : Fin n ↦ ξ ^ (j.val + 1) :=
   (rfl)
@@ -585,30 +602,31 @@ section CoeffVec
 
 open Polynomial
 
-/-- The coefficients of `P` in degrees `0, 1, …, n`, split into the constant term and the
-coefficients of `X, X ^ 2, …, X ^ n`. For `P` of degree at most `n`, the linear form of this vector
-at `ξ, ξ ^ 2, …, ξ ^ n` is `P(ξ)`. -/
+/-- The coefficients of {lean}`P` in degrees $`0, 1, \ldots, n`, split into the constant term and
+the coefficients of $`X, X^2, \ldots, X^n`. For {lean}`P` of degree at most {lean}`n`, the linear
+form of this vector at $`\xi, \xi^2, \ldots, \xi^n` is $`P(\xi)`. -/
 def coeffVec (n : ℕ) (P : ℤ[X]) : ℤ × (Fin n → ℤ) :=
   (P.coeff 0, fun j ↦ P.coeff (j.val + 1))
 
-/-- The integer polynomial `x₀ + ∑ j, xⱼ X ^ (j + 1)` of degree at most `n`, a right inverse of
-`coeffVec n`. Its value at `ξ` is the linear form of `x` at `ξ, ξ ^ 2, …, ξ ^ n`. -/
+/-- The integer polynomial $`x_0 + \sum_j x_j X^{j + 1}` of degree at most {lean}`n`, a right
+inverse of {lean}`coeffVec n`. Its value at $`\xi` is the linear form of {lean}`x` at
+$`\xi, \xi^2, \ldots, \xi^n`. -/
 noncomputable def linearFormPoly {n : ℕ} (x : ℤ × (Fin n → ℤ)) : ℤ[X] :=
   C x.1 + ∑ j, C (x.2 j) * X ^ (j.val + 1)
 
-/-- The first component of `coeffVec n P` is the constant coefficient of `P`. -/
+/-- The first component of {lean}`coeffVec n P` is the constant coefficient of {lean}`P`. -/
 @[simp]
 theorem coeffVec_fst (n : ℕ) (P : ℤ[X]) : (coeffVec n P).1 = P.coeff 0 := by
   simp only [coeffVec]
 
-/-- The `j`-th entry of the second component of `coeffVec n P` is the coefficient of
-`X ^ (j + 1)` in `P`. -/
+/-- The {lean}`j`-th entry of the second component of {lean}`coeffVec n P` is the coefficient of
+$`X^{j + 1}` in {lean}`P`. -/
 @[simp]
 theorem coeffVec_snd (n : ℕ) (P : ℤ[X]) (j : Fin n) : (coeffVec n P).2 j = P.coeff (j.val + 1) := by
   simp only [coeffVec]
 
-/-- For `P` of degree at most `n`, the linear form of `coeffVec n P` at the powers of `z` is
-`P(z)`. -/
+/-- For {lean}`P` of degree at most {lean}`n`, the linear form of {lean}`coeffVec n P` at the powers
+of {lean}`z` is $`P(z)`. -/
 theorem coeffVec_linearForm {A : Type*} [CommRing A] {n : ℕ} {P : ℤ[X]}
     (hP : P.natDegree ≤ n) (z : A) :
     ((coeffVec n P).1 : A) + ∑ j, ((coeffVec n P).2 j : A) * z ^ (j.val + 1) = aeval z P := by
@@ -617,11 +635,11 @@ theorem coeffVec_linearForm {A : Type*} [CommRing A] {n : ℕ} {P : ℤ[X]}
     Fin.sum_univ_eq_sum_range (fun j ↦ (P.coeff (j + 1) : A) * z ^ (j + 1)) n]
   simp [zsmul_eq_mul, add_comm]
 
-/-- The sup norm of `coeffVec n P` is at most the coefficient sup norm of `P`. -/
+/-- The sup norm of {lean}`coeffVec n P` is at most the coefficient sup norm of {lean}`P`. -/
 theorem norm_coeffVec_le (n : ℕ) (P : ℤ[X]) : ‖coeffVec n P‖ ≤ P.supNorm :=
   max_le (P.le_supNorm 0) ((pi_norm_le_iff_of_nonneg P.supNorm_nonneg).2 fun _ ↦ P.le_supNorm _)
 
-/-- Polynomials of degree at most `n` are determined by `coeffVec n`. -/
+/-- Polynomials of degree at most {lean}`n` are determined by {lean}`coeffVec n`. -/
 theorem coeffVec_injOn (n : ℕ) : Set.InjOn (coeffVec n) {P | P.natDegree ≤ n} := by
   intro P hP Q hQ h
   refine (ext_iff_natDegree_le hP hQ).2 fun i hi ↦ ?_
@@ -629,13 +647,13 @@ theorem coeffVec_injOn (n : ℕ) : Set.InjOn (coeffVec n) {P | P.natDegree ≤ n
   · exact congrArg Prod.fst h
   · exact congrFun (congrArg Prod.snd h) ⟨i, by omega⟩
 
-/-- The polynomial `linearFormPoly x` has degree at most `n`. -/
+/-- The polynomial {lean}`linearFormPoly x` has degree at most {lean}`n`. -/
 theorem natDegree_linearFormPoly_le {n : ℕ} (x : ℤ × (Fin n → ℤ)) :
     (linearFormPoly x).natDegree ≤ n :=
   (natDegree_add_le _ _).trans <| max_le (by simp) <| natDegree_sum_le_of_forall_le _ _
     fun j _ ↦ (natDegree_C_mul_X_pow_le _ _).trans j.isLt
 
-/-- `coeffVec n` recovers `x` from `linearFormPoly x`. -/
+/-- {lean}`coeffVec n` recovers {lean}`x` from {lean}`linearFormPoly x`. -/
 @[simp]
 theorem coeffVec_linearFormPoly {n : ℕ} (x : ℤ × (Fin n → ℤ)) :
     coeffVec n (linearFormPoly x) = x := by
@@ -643,29 +661,31 @@ theorem coeffVec_linearFormPoly {n : ℕ} (x : ℤ × (Fin n → ℤ)) :
   simp only [coeffVec_snd, linearFormPoly, coeff_add, coeff_C, finsetSum_coeff, coeff_C_mul_X_pow]
   simp [Fin.val_inj]
 
-/-- On polynomials of degree at most `n`, `linearFormPoly` inverts `coeffVec n`. -/
+/-- On polynomials of degree at most {lean}`n`, {name}`linearFormPoly` inverts {lean}`coeffVec n`.
+-/
 theorem linearFormPoly_coeffVec {n : ℕ} {P : ℤ[X]} (hP : P.natDegree ≤ n) :
     linearFormPoly (coeffVec n P) = P :=
   coeffVec_injOn n (natDegree_linearFormPoly_le _) hP (coeffVec_linearFormPoly _)
 
-/-- The constant coefficient of `linearFormPoly x` is `x₀`. -/
+/-- The constant coefficient of {lean}`linearFormPoly x` is $`x_0`. -/
 @[simp]
 theorem coeff_linearFormPoly_zero {n : ℕ} (x : ℤ × (Fin n → ℤ)) :
     (linearFormPoly x).coeff 0 = x.1 := by
   rw [← coeffVec_fst n, coeffVec_linearFormPoly]
 
-/-- The coefficient of `X ^ (j + 1)` in `linearFormPoly x` is `xⱼ`. -/
+/-- The coefficient of $`X^{j + 1}` in {lean}`linearFormPoly x` is $`x_j`. -/
 @[simp]
 theorem coeff_linearFormPoly_succ {n : ℕ} (x : ℤ × (Fin n → ℤ)) (j : Fin n) :
     (linearFormPoly x).coeff (j.val + 1) = x.2 j := by
   rw [← coeffVec_snd n, coeffVec_linearFormPoly]
 
-/-- The value of `linearFormPoly x` at `z` is the linear form of `x` at the powers of `z`. -/
+/-- The value of {lean}`linearFormPoly x` at {lean}`z` is the linear form of {lean}`x` at the powers
+of {lean}`z`. -/
 theorem aeval_linearFormPoly {A : Type*} [CommRing A] {n : ℕ} (x : ℤ × (Fin n → ℤ)) (z : A) :
     aeval z (linearFormPoly x) = (x.1 : A) + ∑ j, (x.2 j : A) * z ^ (j.val + 1) := by
   rw [← coeffVec_linearForm (natDegree_linearFormPoly_le x), coeffVec_linearFormPoly]
 
-/-- The coefficient sup norm of `linearFormPoly x` equals the sup norm of `x`. -/
+/-- The coefficient sup norm of {lean}`linearFormPoly x` equals the sup norm of {lean}`x`. -/
 @[simp]
 theorem supNorm_linearFormPoly {n : ℕ} (x : ℤ × (Fin n → ℤ)) :
     (linearFormPoly x).supNorm = ‖x‖ := by
@@ -684,7 +704,8 @@ theorem supNorm_linearFormPoly {n : ℕ} (x : ℤ × (Fin n → ℤ)) :
         omega
       simp [h]
 
-/-- For `P ∈ ℤ[X]` of degree at most `n`, the sup norm of `coeffVec n P` equals `P.supNorm`. -/
+/-- For $`P \in \mathbb{Z}[X]` of degree at most {lean}`n`, the sup norm of {lean}`coeffVec n P`
+equals {lean}`P.supNorm`. -/
 theorem norm_coeffVec_eq_supNorm {n : ℕ} {P : ℤ[X]} (hP : P.natDegree ≤ n) :
     ‖coeffVec n P‖ = P.supNorm := by
   simpa only [linearFormPoly_coeffVec hP] using (supNorm_linearFormPoly (coeffVec n P)).symm
@@ -696,7 +717,7 @@ theorem mahlerExponent_mono (ξ : ℝ) : Monotone (mahlerExponent · ξ) := fun 
   simpa [mahlerExponent_def, comp_def] using
     linearFormExponent_comp_le (fun j : Fin n ↦ ξ ^ (j.val + 1)) (Fin.castLE hmn)
 
-/-- Constant integer polynomials give Mahler's exponent `0` in degree zero. -/
+/-- Constant integer polynomials give Mahler's exponent $`0` in degree zero. -/
 @[simp]
 theorem mahlerExponent_zero (ξ : ℝ) : mahlerExponent 0 ξ = 0 :=
   linearFormExponent_of_isEmpty _
@@ -709,19 +730,20 @@ theorem mahlerExponent_one_add_one (ξ : ℝ) : mahlerExponent 1 ξ + 1 = irrati
     simp
   rw [mahlerExponent_def, this, linearFormExponent_one_add]
 
-/-- A real number has infinite Mahler exponent in degree one exactly when it is `Liouville`. -/
+/-- A real number has infinite Mahler exponent in degree one exactly when it is {name}`Liouville`.
+-/
 @[simp]
 theorem mahlerExponent_one_eq_top_iff (ξ : ℝ) : mahlerExponent 1 ξ = ⊤ ↔ Liouville ξ := by
   simpa only [← mahlerExponent_one_add_one ξ, ENNReal.add_eq_top, ENNReal.one_ne_top, or_false]
     using irrationalityExponent_eq_top_iff ξ
 
-/-- A `Liouville` number has infinite Mahler exponent in every positive degree. -/
+/-- A {name}`Liouville` number has infinite Mahler exponent in every positive degree. -/
 theorem _root_.Liouville.mahlerExponent_eq_top {ξ : ℝ} (h : Liouville ξ) {n : ℕ} (hn : 1 ≤ n) :
     mahlerExponent n ξ = ⊤ :=
   top_unique ((mahlerExponent_one_eq_top_iff ξ).2 h ▸ mahlerExponent_mono ξ hn)
 
-/-- **Dirichlet's lower bound for Mahler's exponent.** If `ξ` is not algebraic of degree at
-most `n`, then `w_n(ξ) ≥ n`. -/
+/-- *Dirichlet's lower bound for Mahler's exponent.* If {lean}`ξ` is not algebraic of degree at
+most {lean}`n`, then $`w_n(\xi) \ge n`. -/
 theorem natCast_le_mahlerExponent {n : ℕ} {ξ : ℝ}
     (hξ : ¬(IsAlgebraic ℚ ξ ∧ (minpoly ℚ ξ).natDegree ≤ n)) :
     (n : ℝ≥0∞) ≤ mahlerExponent n ξ := by

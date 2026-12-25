@@ -8,10 +8,12 @@ module
 public import TauCeti.NumberTheory.ComplexMultiplication.RingClassField.Inclusion
 import TauCeti.RingTheory.Ideal.Quotient.HasFiniteQuotients.Reduction
 
+set_option doc.verso true
+
 /-!
 # Reduction of Picard invariants in the ring class field
 
-Under each embedding of the ring class field into `ℂ` over the quadratic base field, the
+Under each embedding of the ring class field into $`\mathbb{C}` over the quadratic base field, the
 Picard invariants have integral lifts. At all but finitely many rational primes, their
 reductions distinguish the whole Picard group at every prime of the ring class field above them.
 

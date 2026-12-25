@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Bounds from multiplicative denominator recurrences
 
@@ -23,8 +25,8 @@ namespace TauCeti
 
 open scoped BigOperators
 
-/-- If every `d n` is at most `k` times the product of the preceding terms, then `d n` is at most
-`k ^ (2 ^ n)`. -/
+/-- If every {lean}`d n` is at most {lean}`k` times the product of the preceding terms, then
+{lean}`d n` is at most $`k^{2^n}`. -/
 theorem le_pow_two_pow_of_le_mul_prod_range (k : ℕ) (d : ℕ → ℕ)
     (n : ℕ) (hstep : ∀ m ≤ n, d m ≤ k * ∏ i ∈ Finset.range m, d i) :
     d n ≤ k ^ (2 ^ n) := by
@@ -41,10 +43,11 @@ theorem le_pow_two_pow_of_le_mul_prod_range (k : ℕ) (d : ℕ → ℕ)
         _ = k ^ (2 ^ (m + 1)) := by ring
   exact (hstep n le_rfl).trans (hprod n le_rfl)
 
-/-- If, for every `m ≤ n`, the residual unit-fraction sum `1 - ∑ i ∈ range m, 1 / d i` is at most
-`k / d m`, and multiplying it by the product `∏ i ∈ range m, d i` of the preceding denominators
-gives at least `1`, then `d n ≤ k ^ (2 ^ n)`. In the ordered unit-fraction setting, this product
-is a positive integer. -/
+/-- If, for every $`m \le n`, the residual unit-fraction sum
+$`1 - \sum_{i \in \operatorname{range}(m)} \frac{1}{d(i)}` is at most $`k / d(m)`, and multiplying
+it by the product $`\prod_{i \in \operatorname{range}(m)} d(i)` of the preceding denominators gives
+at least $`1`, then {lean}`d n ≤ k ^ (2 ^ n)`. In the ordered unit-fraction setting, this product is
+a positive integer. -/
 theorem denominator_le_pow_two_pow_of_residual (k : ℕ) (d : ℕ → ℕ) (n : ℕ)
     (hlower : ∀ m ≤ n, (1 : ℚ) ≤
       ((∏ i ∈ Finset.range m, d i : ℕ) : ℚ) * (1 - ∑ i ∈ Finset.range m, (1 : ℚ) / d i))

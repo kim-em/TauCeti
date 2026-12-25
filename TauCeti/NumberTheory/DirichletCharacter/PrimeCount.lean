@@ -12,6 +12,8 @@ import TauCeti.Data.ZMod.ReductionFiber
 import TauCeti.NumberTheory.DirichletCharacter.FiberSum
 import TauCeti.NumberTheory.DirichletCharacter.ReductionFiber
 
+set_option doc.verso true
+
 /-!
 # Character-weighted prime counts on reduced classes
 
@@ -19,11 +21,12 @@ A prime sum on a progression can be split along the finer residue classes of a m
 modulus. For a Dirichlet character weight only the reduced classes contribute, even in windows
 that contain primes dividing the finer modulus.
 
-Compare the finer-class prime counts with a model `A / φ(n) - B / φ(n) * χ`, as in the prime
-number theorem in progressions with an exceptional character `χ`. For a real character `ψ` that
-does not factor through the coarser modulus `m`, the constant part of the model cancels from the
-`ψ`-weighted prime sum, and the part in `B` leaves the term `B / φ(m) * (ψ * χ)(u)` only when
-`ψ * χ` factors through `m`. The remaining error is the sum of the finer-class count errors.
+Compare the finer-class prime counts with a model $`A / \varphi(n) - B / \varphi(n) \cdot \chi`, as
+in the prime number theorem in progressions with an exceptional character $`\chi`. For a real
+character $`\psi` that does not factor through the coarser modulus $`m`, the constant part of the
+model cancels from the $`\psi`-weighted prime sum, and the part in $`B` leaves the term
+$`B / \varphi(m) \cdot (\psi \cdot \chi)(u)` only when $`\psi \cdot \chi` factors through $`m`. The
+remaining error is the sum of the finer-class count errors.
 -/
 
 public section
@@ -33,7 +36,7 @@ open Finset
 namespace DirichletCharacter
 
 open scoped Classical in
-/-- Split a character-weighted prime sum in `(y, x]` over the reduced classes above the given
+/-- Split a character-weighted prime sum in $`(y, x]` over the reduced classes above the given
 class. Non-reduced classes contribute zero even if they contain primes. -/
 theorem sum_primesLE_sdiff_filter_eq_sum_primeCountAP_sub {R : Type*} [CommRing R]
     {m n : ℕ} [NeZero n] (χ : DirichletCharacter R n) (h : m ∣ n) (a : (ZMod m)ˣ)
@@ -56,10 +59,11 @@ theorem sum_primesLE_sdiff_filter_eq_sum_primeCountAP_sub {R : Type*} [CommRing 
   simp only [C, Chebyshev.primeCountAP_def]
 
 open scoped Classical in
-/-- A real character `ψ` modulo `n` that does not factor through `m ∣ n`, summed over the primes
-of `(y, x]` in the class of `u` modulo `m`, is within the sum of the finer-class errors of the
-model `A / φ(n) - B / φ(n) * χ` of the prime counts, once the term `B / φ(m) * (ψ * χ)(u)` is
-added when `ψ * χ` factors through `m`. -/
+/-- A real character {lean}`ψ` modulo {lean}`n` that does not factor through $`m \mid n`, summed
+over the primes of $`(y, x]` in the class of {lean}`u` modulo {lean}`m`, is within the sum of the
+finer-class errors of the model $`A / \varphi(n) - B / \varphi(n) \cdot \chi` of the prime counts,
+once the term $`B / \varphi(m) \cdot (\psi \cdot \chi)(u)` is added when $`\psi \cdot \chi` factors
+through {lean}`m`. -/
 theorem abs_sum_primesLE_sdiff_filter_add_ite_le {m n : ℕ} [NeZero n] (h : m ∣ n)
     {ψ : DirichletCharacter ℝ n} (hψ : ¬ ψ.FactorsThrough m) (χ : DirichletCharacter ℝ n)
     (u : (ZMod n)ˣ) (A B : ℝ) {y x : ℝ} (hyx : ⌊y⌋₊ ≤ ⌊x⌋₊) :

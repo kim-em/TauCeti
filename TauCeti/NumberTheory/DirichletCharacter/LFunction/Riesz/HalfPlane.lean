@@ -11,36 +11,41 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.ChangeLevel
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroFree
 import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz.ExplicitFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz remainders of Dirichlet characters in a zero-free half-plane
 
-For a Dirichlet character `χ` modulo `N`, principal or not, primitive or not, write `E_χ` for its
-entire L-function (`DirichletCharacter.entireLFunction`: `L(s, χ)`, times `s - 1` if `χ` is
-principal) and
-`𝒢_χ(y) = rieszSum (χ Λ) y + y (E_χ′/E_χ)(1) - [χ = 1] (y log y - y)`
-for its first Riesz remainder. If `L(s, χ)` has no zero in `Re s > σ`, then
-`‖𝒢_χ(y)‖ ≤ C y ^ max σ (1 / 2)` for `y ≥ 1`, with `C` depending on `χ` and `σ`.
+For a Dirichlet character $`\chi` modulo $`N`, principal or not, primitive or not, write $`E_{\chi}`
+for its entire L-function ({name}`DirichletCharacter.entireLFunction`: $`L(s, \chi)`, times $`s - 1`
+if $`\chi` is principal) and
+$`\mathcal{G}_{\chi}(y) = \operatorname{rieszSum}(\chi \Lambda, y) + y (E_{\chi}'/E_{\chi})(1) - [\chi = 1](y \log y - y)`
+for its first Riesz remainder. If $`L(s, \chi)` has no zero in $`\operatorname{Re} s > \sigma`, then
+$`\|\mathcal{G}_{\chi}(y)\| \le C y^{\max(\sigma, 1/2)}` for $`y \ge 1`, with $`C` depending on
+$`\chi` and $`\sigma`.
 
 For a primitive character this is
-`TauCeti.PrimitiveDirichletCharacter.exists_norm_rieszRemainder_le_rpow_of_zeroFreeRightOf`. In
-general, raising the level only adds Euler factors that do not vanish in `Re s > 0`, so the
-primitive character `χ°` inducing `χ` is zero-free in the same half-plane
-(`DirichletCharacter.zeroFreeRightOf_LFunction_changeLevel_iff`), and `𝒢_χ` differs from `𝒢_{χ°}`
-by at most `2 (1 + log y) log N`
-(`DirichletCharacter.norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter_le`),
-which is at most `6 log N · y ^ max σ (1 / 2)`.
+{name}`TauCeti.PrimitiveDirichletCharacter.exists_norm_rieszRemainder_le_rpow_of_zeroFreeRightOf`.
+In general, raising the level only adds Euler factors that do not vanish in
+$`\operatorname{Re} s > 0`, so the primitive character $`\chi^{\circ}` inducing $`\chi` is zero-free
+in the same half-plane ({name}`DirichletCharacter.zeroFreeRightOf_LFunction_changeLevel_iff`), and
+$`\mathcal{G}_{\chi}` differs from $`\mathcal{G}_{\chi^{\circ}}` by at most $`2 (1 + \log y) \log N`
+({name}`DirichletCharacter.norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_primitiveCharacter_le`),
+which is at most $`6 \log N \cdot y^{\max(\sigma, 1/2)}`.
 
 ## Main results
 
-* `DirichletCharacter.exists_norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_le_rpow`: if
-  `χ.LFunction` is zero-free right of `σ`, then `‖𝒢_χ(y)‖ ≤ C y ^ max σ (1 / 2)` for `y ≥ 1`.
+* {forward}`DirichletCharacter.exists_norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_le_rpow`:
+  if $`\chi`'s {name}`DirichletCharacter.LFunction` is zero-free right of $`\sigma`, then
+  $`\|\mathcal{G}_{\chi}(y)\| \le C y^{\max(\sigma, 1/2)}` for $`y \ge 1`.
 
 ## References
 
-* David Loeffler and Michael Stoll, `DirichletCharacter.LFunction_changeLevel` in
-  `Mathlib.NumberTheory.LSeries.DirichletContinuation`: the Euler factors deleted under a change
-  of level, through which zero-freeness passes from `χ` to `χ°`.
+* David Loeffler and Michael Stoll, {name}`DirichletCharacter.LFunction_changeLevel` in
+  {module}`Mathlib.NumberTheory.LSeries.DirichletContinuation`: the Euler factors deleted under a
+  change of level, through which zero-freeness passes from $`\chi` to $`\chi^{\circ}`.
 -/
 
 public section
@@ -50,11 +55,13 @@ open ArithmeticFunction TauCeti
 namespace DirichletCharacter
 
 open Classical in
-/-- **The Riesz remainder in a zero-free half-plane.** Let `χ` be a Dirichlet character modulo
-`N ≠ 0`, principal or not, primitive or not, whose L-function has no zero in `Re s > σ`. Then the
-first Riesz remainder `rieszSum (χ Λ) y + y (E_χ′/E_χ)(1)`, less `y log y - y` when `χ` is
-principal, is at most `C y ^ max σ (1 / 2)` in norm for every `y ≥ 1`. Here `E_χ` is the entire
-L-function `χ.entireLFunction`, and `C` depends on `χ` and `σ`. -/
+/-- *The Riesz remainder in a zero-free half-plane.* Let {lean}`χ` be a Dirichlet character modulo
+$`N \ne 0`, principal or not, primitive or not, whose L-function has no zero in
+$`\operatorname{Re} s > \sigma`. Then the first Riesz remainder
+$`\operatorname{rieszSum}(\chi \Lambda, y) + y (E_{\chi}'/E_{\chi})(1)`, less $`y \log y - y` when
+{lean}`χ` is principal, is at most $`C y^{\max(\sigma, 1/2)}` in norm for every $`y \ge 1`. Here
+$`E_{\chi}` is the entire L-function {lean}`χ.entireLFunction`, and $`C` depends on {lean}`χ` and
+{lean}`σ`. -/
 theorem exists_norm_rieszSum_add_mul_logDeriv_entireLFunction_sub_le_rpow {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {σ : ℝ} (hσ : ZeroFreeRightOf σ χ.LFunction) :
     ∃ C : ℝ, ∀ y ≥ 1, ‖rieszSum (fun n ↦ χ n * (Λ n : ℂ)) y + y * logDeriv χ.entireLFunction 1 -

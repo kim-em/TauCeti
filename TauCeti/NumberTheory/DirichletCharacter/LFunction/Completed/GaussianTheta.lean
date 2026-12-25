@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.DirichletCharacter.Even
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Theta
 import TauCeti.NumberTheory.LSeries.HurwitzZeta.Basic
 
+set_option doc.verso true
+
 /-!
 # The Mellin transform of a Dirichlet theta series
 
@@ -22,8 +24,10 @@ convergent Mellin integral. The two endpoint corrections
 of Mathlib's even Hurwitz kernels cancel in the character sum; the odd kernels already have
 no corrections. Primitivity is not needed.
 
-The normalization is that of `New.hasMellin_thetaSeries_char` in `Lib/Analytic/DirichletTheta`
-of lsernau/grh-lean at `72fead1`, with the factor `√u` absorbed into the Mellin exponent.
+The normalization is that of the source's Mellin transform lemma for the twisted theta series in
+[Lib/Analytic/DirichletTheta](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/Analytic/DirichletTheta.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), with the
+factor $`\sqrt{u}` absorbed into the Mellin exponent.
 -/
 
 public section
@@ -81,7 +85,7 @@ private theorem hasMellin_odd_hurwitz_sum {N : ℕ} [NeZero N] (χ : DirichletCh
     hasMellin_const_smul h.1 (χ a)
 
 /-- In its residue-class expression, the Gaussian theta kernel of a nonprincipal Dirichlet
-character has Mellin transform equal to half the completed L-function. The degree `j` is the
+character has Mellin transform equal to half the completed L-function. The degree {lean}`j` is the
 parity of the character. The integral converges for all Mellin parameters; the character need
 not be primitive. -/
 theorem hasMellin_gaussianTheta_residue_sum {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
@@ -123,7 +127,7 @@ theorem hasMellin_gaussianTheta_residue_sum {N : ℕ} [NeZero N] (χ : Dirichlet
   ring
 
 /-- The normalized Gaussian theta series of a nonprincipal character, at its matching
-parity, has absolutely convergent Mellin transform `Λ(s, χ) / 2` at `s - 1/2`. -/
+parity, has absolutely convergent Mellin transform $`\Lambda(s, \chi) / 2` at $`s - 1/2`. -/
 theorem hasMellin_gaussianThetaSeries_completedLFunction {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {j : Fin 2}
     (hpar : χ (-1) = (-1) ^ j.val) (s : ℂ) :

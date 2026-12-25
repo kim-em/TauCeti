@@ -10,24 +10,28 @@ public import Mathlib.NumberTheory.NumberField.Basic
 
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of roots of unity in cyclotomic extensions of number fields
 
-Over `ℚ`, a cyclotomic field of even positive level contains a root of unity exactly when
-its order divides the level (`IsPrimitiveRoot.mem_iff_dvd_of_isCyclotomicExtension_even`).
-If the order is `np` for a prime `p`, a proper subfield containing a primitive `n`-th root
-has no roots of unity of order not dividing `n`.
+Over $`\mathbb{Q}`, a cyclotomic field of even positive level contains a root of unity exactly when
+its order divides the level ({forward}`IsPrimitiveRoot.mem_iff_dvd_of_isCyclotomicExtension_even`).
+If the order is $`np` for a prime $`p`, a proper subfield containing a primitive $`n`-th root
+has no roots of unity of order not dividing $`n`.
 
-Over a number field `K`, the degree `[K : ℚ]` bounds the new roots of unity in an `n`-th
-cyclotomic extension `F / K`: a primitive `m`-th root in `F` forces
-`φ(lcm(n, m)) ≤ φ(n) [K : ℚ]` (`IsPrimitiveRoot.totient_lcm_le_totient_mul_finrank`), so
-`φ(m) ≤ [K : ℚ]` when `m` and `n` are coprime
-(`IsPrimitiveRoot.totient_le_finrank_of_coprime`). For instance, adjoining to a quadratic field
-the roots of unity of an order prime to `5` never produces a primitive fifth root, as
-`φ(5) = 4 > 2`.
+Over a number field $`K`, the degree $`[K : \mathbb{Q}]` bounds the new roots of unity in an $`n`-th
+cyclotomic extension $`F / K`: a primitive $`m`-th root in $`F` forces
+$`\varphi(\operatorname{lcm}(n, m)) \le \varphi(n) [K : \mathbb{Q}]`
+({forward}`IsPrimitiveRoot.totient_lcm_le_totient_mul_finrank`), so
+$`\varphi(m) \le [K : \mathbb{Q}]` when $`m` and $`n` are coprime
+({forward}`IsPrimitiveRoot.totient_le_finrank_of_coprime`). For instance, adjoining to a quadratic
+field the roots of unity of an order prime to $`5` never produces a primitive fifth root, as
+$`\varphi(5) = 4 > 2`.
 
-See Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+See Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public section
@@ -36,8 +40,8 @@ open Module Polynomial
 
 namespace IsPrimitiveRoot
 
-/-- In an even `n`-th cyclotomic extension of `ℚ`, the positive order of a root of unity
-divides `n`. -/
+/-- In an even {lean}`n`-th cyclotomic extension of $`\mathbb{Q}`, the positive order of a root of
+unity divides {lean}`n`. -/
 theorem dvd_of_isCyclotomicExtension_even {F : Type*} [Field F] [CharZero F]
     {n m : ℕ} [IsCyclotomicExtension {n} ℚ F] {z : F}
     (hz : IsPrimitiveRoot z m) (hm : m ≠ 0) (hn : Even n) : m ∣ n := by
@@ -49,8 +53,8 @@ theorem dvd_of_isCyclotomicExtension_even {F : Type*} [Field F] [CharZero F]
   have h := NumberField.Units.dvd_torsionOrder_of_isPrimitiveRoot hz
   rwa [IsCyclotomicExtension.Rat.torsionOrder_eq (n := n), ite_eq_left hn] at h
 
-/-- A primitive `n`-th root in an ambient field lies in its rational cyclotomic subfield of
-even positive level `m` exactly when `n ∣ m`. -/
+/-- A primitive {lean}`n`-th root in an ambient field lies in its rational cyclotomic subfield of
+even positive level {lean}`m` exactly when $`n \mid m`. -/
 theorem mem_iff_dvd_of_isCyclotomicExtension_even {L : Type*} [Field L] [CharZero L]
     {ζ : L} {n m : ℕ} [NeZero n] [NeZero m] (hζ : IsPrimitiveRoot ζ n)
     (F : IntermediateField ℚ L) [IsCyclotomicExtension {m} ℚ F] (hm : Even m) :
@@ -64,9 +68,9 @@ theorem mem_iff_dvd_of_isCyclotomicExtension_even {L : Type*} [Field L] [CharZer
     exact IsCyclotomicExtension.mem_of_pow_eq_one {m} F.toSubalgebra (Set.mem_singleton m)
       (NeZero.ne m) hζm
 
-/-- Let `p` be prime with `np` even. If a field embeds in the `np`-th rational cyclotomic
-extension but has degree less than `φ(np)`, then every root of unity in it has order dividing `n`,
-provided it contains a primitive `n`-th root. -/
+/-- Let {lean}`p` be prime with $`np` even. If a field embeds in the $`np`-th rational cyclotomic
+extension but has degree less than $`\varphi(np)`, then every root of unity in it has order dividing
+{lean}`n`, provided it contains a primitive {lean}`n`-th root. -/
 theorem dvd_of_finrank_lt_totient_mul_prime {E F : Type*} [Field E] [CharZero E] [Field F]
     [CharZero F] {n p m : ℕ} [IsCyclotomicExtension {n * p} ℚ F]
     {z ζ : E} (hz : IsPrimitiveRoot z m) (hm : m ≠ 0) (hζ : IsPrimitiveRoot ζ n)
@@ -90,8 +94,9 @@ theorem dvd_of_finrank_lt_totient_mul_prime {E F : Type*} [Field E] [CharZero E]
       (cyclotomic.irreducible_rat (Nat.lcm_pos (Nat.pos_of_ne_zero hn0) (Nat.pos_of_ne_zero hm)))
     exact False.elim (hdeg.not_ge (hk ▸ hle))
 
-/-- Let `F / K` be an `n`-th cyclotomic extension of a number field. If `F` contains a primitive
-`m`-th root of unity, then `φ(lcm(n, m)) ≤ φ(n) [K : ℚ]`. -/
+/-- Let $`F / K` be an {lean}`n`-th cyclotomic extension of a number field. If {lean}`F` contains a
+primitive {lean}`m`-th root of unity, then
+$`\varphi(\operatorname{lcm}(n, m)) \le \varphi(n) [K : \mathbb{Q}]`. -/
 theorem totient_lcm_le_totient_mul_finrank {K F : Type*} [Field K] [NumberField K] [Field F]
     [Algebra K F] {n m : ℕ} [IsCyclotomicExtension {n} K F] {ζ : F}
     (hζ : IsPrimitiveRoot ζ m) : (n.lcm m).totient ≤ n.totient * finrank ℚ K := by
@@ -112,9 +117,10 @@ theorem totient_lcm_le_totient_mul_finrank {K F : Type*} [Field K] [NumberField 
         Nat.mul_le_mul_left _ (IsCyclotomicExtension.finrank_le_totient K F)
     _ = n.totient * finrank ℚ K := mul_comm _ _
 
-/-- Let `F / K` be an `n`-th cyclotomic extension of a number field. If `F` contains a primitive
-`m`-th root of unity with `m` prime to `n`, then `φ(m) ≤ [K : ℚ]`. In particular `F` contains no
-primitive `m`-th root of unity once `[K : ℚ] < φ(m)`. -/
+/-- Let $`F / K` be an {lean}`n`-th cyclotomic extension of a number field. If {lean}`F` contains a
+primitive {lean}`m`-th root of unity with {lean}`m` prime to {lean}`n`, then
+$`\varphi(m) \le [K : \mathbb{Q}]`. In particular {lean}`F` contains no primitive {lean}`m`-th root
+of unity once $`[K : \mathbb{Q}] < \varphi(m)`. -/
 theorem totient_le_finrank_of_coprime {K F : Type*} [Field K] [NumberField K] [Field F]
     [Algebra K F] {n m : ℕ} [IsCyclotomicExtension {n} K F] {ζ : F}
     (hζ : IsPrimitiveRoot ζ m) (hmn : m.Coprime n) : m.totient ≤ finrank ℚ K := by

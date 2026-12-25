@@ -9,38 +9,41 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Egyptian fraction expansions
 
-An *Egyptian fraction expansion* of a rational number `r` is a finite set `D` of positive integers
-with `∑ d ∈ D, 1 / d = r`. The denominators are distinct because `D` is a set: `1 / 3 + 1 / 3` is
-not an Egyptian fraction expansion of `2 / 3`.
+An _Egyptian fraction expansion_ of a rational number $`r` is a finite set $`D` of positive integers
+with {forward_lean}`∑ d ∈ D, 1 / d = r`. The denominators are distinct because $`D` is a set:
+$`1 / 3 + 1 / 3` is not an Egyptian fraction expansion of $`2 / 3`.
 
-The empty set is an expansion of `0` and of nothing else; `{n}` is an expansion of `1 / n` for
-`n ≠ 0`; a disjoint union of expansions of `r` and `s` is an expansion of `r + s`; and the
-identity `1 / n = 1 / (n + 1) + 1 / (n (n + 1))` replaces a denominator `n ≠ 1` by two larger
+The empty set is an expansion of $`0` and of nothing else; $`\{n\}` is an expansion of $`1 / n` for
+$`n \ne 0`; a disjoint union of expansions of $`r` and $`s` is an expansion of $`r + s`; and the
+identity $`1 / n = 1 / (n + 1) + 1 / (n(n + 1))` replaces a denominator $`n \ne 1` by two larger
 ones. A nonempty expansion has a positive sum.
 
 ## Main definitions
 
-* `Rat.IsEgyptianExpansion r D`: `D` is a finite set of positive integers whose reciprocals sum
-  to `r`.
+* {forward_lean}`Rat.IsEgyptianExpansion r D`: $`D` is a finite set of positive integers whose
+  reciprocals sum to $`r`.
 
 ## Main results
 
-* `Rat.isEgyptianExpansion_empty_iff`, `Rat.isEgyptianExpansion_singleton_iff`: the expansions
-  with no denominator and with one denominator.
-* `Rat.IsEgyptianExpansion.union`: disjoint expansions add.
-* `Rat.isEgyptianExpansion_insert_iff`, `Rat.IsEgyptianExpansion.insert`: adjoining one new
-  denominator `n` adds `1 / n`.
-* `Rat.IsEgyptianExpansion.split`: replacing `n ≠ 1` by `n + 1` and `n (n + 1)`.
-* `Rat.IsEgyptianExpansion.pos_iff`, `Rat.isEgyptianExpansion_zero_iff`: an expansion is nonempty
-  exactly when its sum is positive, and `0` has only the empty expansion.
+* {forward}`Rat.isEgyptianExpansion_empty_iff`, {forward}`Rat.isEgyptianExpansion_singleton_iff`:
+  the expansions with no denominator and with one denominator.
+* {forward}`Rat.IsEgyptianExpansion.union`: disjoint expansions add.
+* {forward}`Rat.isEgyptianExpansion_insert_iff`, {forward}`Rat.IsEgyptianExpansion.insert`:
+  adjoining one new denominator $`n` adds $`1 / n`.
+* {forward}`Rat.IsEgyptianExpansion.split`: replacing $`n \ne 1` by $`n + 1` and $`n(n + 1)`.
+* {forward}`Rat.IsEgyptianExpansion.pos_iff`, {forward}`Rat.isEgyptianExpansion_zero_iff`: an
+  expansion is nonempty exactly when its sum is positive, and $`0` has only the empty expansion.
 
 ## References
 
-* J. H. Chun, *Egyptian fractions, Sylvester's sequence, and the Erdős–Straus conjecture*, §1.1.
+* J. H. Chun, _Egyptian fractions, Sylvester's sequence, and the Erdős–Straus conjecture_, §1.1.
 -/
 
 public section
@@ -51,8 +54,8 @@ namespace Rat
 
 variable {r s : ℚ} {D E : Finset ℕ} {n : ℕ}
 
-/-- `D` is an Egyptian fraction expansion of `r`: a finite set of positive integers whose
-reciprocals sum to `r`. -/
+/-- {lean}`D` is an Egyptian fraction expansion of {lean}`r`: a finite set of positive integers
+whose reciprocals sum to {lean}`r`. -/
 def IsEgyptianExpansion (r : ℚ) (D : Finset ℕ) : Prop :=
   0 ∉ D ∧ ∑ d ∈ D, (1 : ℚ) / d = r
 
@@ -75,7 +78,8 @@ namespace IsEgyptianExpansion
 theorem zero_notMem (h : IsEgyptianExpansion r D) : 0 ∉ D :=
   h.1
 
-/-- The reciprocals of the denominators of an Egyptian fraction expansion of `r` sum to `r`. -/
+/-- The reciprocals of the denominators of an Egyptian fraction expansion of {lean}`r` sum to
+{lean}`r`. -/
 theorem sum_eq (h : IsEgyptianExpansion r D) : ∑ d ∈ D, (1 : ℚ) / d = r :=
   h.2
 
@@ -100,15 +104,16 @@ theorem pos_iff (h : IsEgyptianExpansion r D) : 0 < r ↔ D.Nonempty := by
     rw [← h.sum_eq]
     exact sum_pos (fun d hd ↦ one_div_pos.2 (Nat.cast_pos.2 (h.pos_of_mem hd))) hD
 
-/-- Disjoint Egyptian fraction expansions of `r` and `s` combine to an expansion of `r + s`. -/
+/-- Disjoint Egyptian fraction expansions of {lean}`r` and {lean}`s` combine to an expansion of
+$`r + s`. -/
 theorem union (hr : IsEgyptianExpansion r D) (hs : IsEgyptianExpansion s E)
     (h : Disjoint D E) : IsEgyptianExpansion (r + s) (D ∪ E) :=
   ⟨fun h0 ↦ (mem_union.1 h0).elim hr.zero_notMem hs.zero_notMem, by
     rw [sum_union h, hr.sum_eq, hs.sum_eq]⟩
 
-/-- **Splitting a denominator.** If `n ≠ 1` is a denominator of an Egyptian fraction expansion of
-`r` and neither `n + 1` nor `n (n + 1)` is, then replacing `n` by `n + 1` and `n (n + 1)` gives
-another expansion of `r`, since `1 / n = 1 / (n + 1) + 1 / (n (n + 1))`. -/
+/-- *Splitting a denominator.* If $`n \ne 1` is a denominator of an Egyptian fraction expansion of
+{lean}`r` and neither $`n + 1` nor $`n(n + 1)` is, then replacing {lean}`n` by $`n + 1` and
+$`n(n + 1)` gives another expansion of {lean}`r`, since $`1 / n = 1 / (n + 1) + 1 / (n(n + 1))`. -/
 theorem split (h : IsEgyptianExpansion r D) (hn : n ∈ D) (hn1 : n ≠ 1) (h1 : n + 1 ∉ D)
     (h2 : n * (n + 1) ∉ D) :
     IsEgyptianExpansion r (insert (n + 1) (insert (n * (n + 1)) (D.erase n))) := by
@@ -136,38 +141,40 @@ theorem split (h : IsEgyptianExpansion r D) (hn : n ∈ D) (hn1 : n ≠ 1) (h1 :
 
 end IsEgyptianExpansion
 
-/-- The empty set is an Egyptian fraction expansion of `0` and of no other number. -/
+/-- The empty set is an Egyptian fraction expansion of $`0` and of no other number. -/
 @[simp]
 theorem isEgyptianExpansion_empty_iff : IsEgyptianExpansion r ∅ ↔ r = 0 := by
   simp [isEgyptianExpansion_iff, eq_comm]
 
-/-- The only Egyptian fraction expansion of `0` is the empty one. -/
+/-- The only Egyptian fraction expansion of $`0` is the empty one. -/
 @[simp]
 theorem isEgyptianExpansion_zero_iff : IsEgyptianExpansion 0 D ↔ D = ∅ := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ isEgyptianExpansion_empty_iff.2 rfl⟩
   have hD := h.pos_iff
   rwa [lt_self_iff_false, false_iff, not_nonempty_iff_eq_empty] at hD
 
-/-- `{n}` is an Egyptian fraction expansion of `r` exactly when `n ≠ 0` and `r = 1 / n`. -/
+/-- $`\{n\}` is an Egyptian fraction expansion of {lean}`r` exactly when $`n \ne 0` and
+$`r = 1 / n`.
+-/
 @[simp]
 theorem isEgyptianExpansion_singleton_iff :
     IsEgyptianExpansion r {n} ↔ n ≠ 0 ∧ r = 1 / n := by
   simp [isEgyptianExpansion_iff, eq_comm]
 
-/-- For `n ≠ 0`, `{n}` is an Egyptian fraction expansion of `1 / n`. -/
+/-- For $`n \ne 0`, $`\{n\}` is an Egyptian fraction expansion of $`1 / n`. -/
 theorem isEgyptianExpansion_singleton (hn : n ≠ 0) : IsEgyptianExpansion (1 / n) {n} :=
   isEgyptianExpansion_singleton_iff.2 ⟨hn, rfl⟩
 
-/-- **Adjoining one denominator.** For `n ∉ D`, `insert n D` is an Egyptian fraction expansion of
-`r` exactly when `n ≠ 0` and `D` is one of `r - 1 / n`. -/
+/-- *Adjoining one denominator.* For $`n \notin D`, {lean}`insert n D` is an Egyptian fraction
+expansion of {lean}`r` exactly when $`n \ne 0` and {lean}`D` is one of $`r - 1 / n`. -/
 theorem isEgyptianExpansion_insert_iff (hn : n ∉ D) :
     IsEgyptianExpansion r (insert n D) ↔ n ≠ 0 ∧ IsEgyptianExpansion (r - 1 / n) D := by
   rw [isEgyptianExpansion_iff, isEgyptianExpansion_iff, mem_insert, sum_insert hn, not_or,
     eq_sub_iff_add_eq', eq_comm (a := 0)]
   tauto
 
-/-- Adjoining a new nonzero denominator `n` to an expansion of `r` gives an expansion of
-`r + 1 / n`. -/
+/-- Adjoining a new nonzero denominator {lean}`n` to an expansion of {lean}`r` gives an expansion of
+$`r + 1 / n`. -/
 theorem IsEgyptianExpansion.insert (h : IsEgyptianExpansion r D) (hn : n ∉ D) (h0 : n ≠ 0) :
     IsEgyptianExpansion (r + 1 / n) (insert n D) :=
   (isEgyptianExpansion_insert_iff hn).2 ⟨h0, by rwa [add_sub_cancel_right]⟩

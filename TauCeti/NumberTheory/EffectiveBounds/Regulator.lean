@@ -8,23 +8,27 @@ module
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 public import TauCeti.NumberTheory.EffectiveBounds.UnitHeight
 public import TauCeti.NumberTheory.NumberField.Units.FundamentalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit lower bounds for number-field regulators
 
-In degree `d` and unit rank `r`, the regulator is at least
-`(log 2 / (unitPowerCountBound d + 1)) ^ r / r!`. This is a positive, explicit expression
-depending only on `d` and `r`, including positive unit ranks. The estimate combines the
-explicit nontorsion-unit height gap with Minkowski's second theorem for the unit logarithmic
-lattice. It is intentionally coarse; it does not use a minimum obtained from finiteness.
+In degree $`d` and unit rank $`r`, the regulator is at least
+{forward_lean (ns := TauCeti.NumberField.Units)}`(Real.log 2 / (unitPowerCountBound d + 1)) ^ r / r.factorial`.
+This is a positive, explicit expression depending only on $`d` and $`r`, including positive unit
+ranks. The estimate combines the explicit nontorsion-unit height gap with Minkowski's second theorem
+for the unit logarithmic lattice. It is intentionally coarse; it does not use a minimum obtained
+from finiteness.
 
-In unit rank zero this bound is `1`, which is the exact value of the regulator there
-(`NumberField.Units.regulator_eq_one_of_rank_eq_zero` in
-`TauCeti.NumberTheory.NumberField.Units.Regulator.Basic`).
+In unit rank zero this bound is $`1`, which is the exact value of the regulator there
+({name (scope := "TauCeti.NumberTheory.NumberField.Units.Regulator.Basic")}`NumberField.Units.regulator_eq_one_of_rank_eq_zero`
+in {module -checked}`TauCeti.NumberTheory.NumberField.Units.Regulator.Basic`).
 
 ## Main results
 
-* `TauCeti.NumberField.Units.regulatorLowerBound_le_regulator`: an explicit positive
+* {forward}`TauCeti.NumberField.Units.regulatorLowerBound_le_regulator`: an explicit positive
   degree-and-rank bound for every number field.
 -/
 
@@ -35,7 +39,7 @@ open scoped NumberField
 
 namespace TauCeti.NumberField.Units
 
-/-- The explicit lower bound for the regulator in degree `d` and unit rank `r`. -/
+/-- The explicit lower bound for the regulator in degree {lean}`d` and unit rank {lean}`r`. -/
 noncomputable def regulatorLowerBound (d r : ℕ) : ℝ :=
   unitHeightLowerBound d ^ r / r.factorial
 
@@ -52,9 +56,10 @@ theorem regulatorLowerBound_pos (d r : ℕ) : 0 < regulatorLowerBound d r :=
 theorem regulatorLowerBound_rank_zero (d : ℕ) : regulatorLowerBound d 0 = 1 := by
   simp [regulatorLowerBound]
 
-/-- **An explicit regulator lower bound in every unit rank.** If `d = [K : ℚ]` and
-`r = rank K`, then `R_K ≥ (log 2 / (unitPowerCountBound d + 1)) ^ r / r!`.
-The constant depends only on the degree and unit rank and is strictly positive. -/
+/-- *An explicit regulator lower bound in every unit rank.* If $`d = [K : \mathbb{Q}]` and
+$`r = \operatorname{rank} K`, then
+$`R_K \ge \left(\frac{\log 2}{\operatorname{unitPowerCountBound}(d) + 1}\right)^r / r!`. The
+constant depends only on the degree and unit rank and is strictly positive. -/
 theorem regulatorLowerBound_le_regulator (K : Type*) [Field K] [NumberField K] :
     regulatorLowerBound (finrank ℚ K) (rank K) ≤ regulator K := by
   classical

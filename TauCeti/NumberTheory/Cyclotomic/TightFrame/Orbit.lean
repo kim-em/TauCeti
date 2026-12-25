@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Cyclotomic.TightFrame.Basic
 import TauCeti.NumberTheory.Cyclotomic.Adjoin
 
+set_option doc.verso true
+
 /-!
 # Tight frames from cyclotomic Galois orbits
 
@@ -17,9 +19,12 @@ cross terms between different embeddings. Summing over the conjugates makes the 
 independent of the embedding. Adjoining the inverse powers gives the initial frame used
 before pairing those powers with the scaled trace-dual vectors.
 
-The orbit construction is the one in `New.Parameters.isTightFrame_orbit` and
-`New.Parameters.exists_isTightFrame_coprime` of lsernau/grh-lean
-(`72fead1`, `grh/src/New/Derivatives/Vacuum/ShortVectors.lean`).
+The orbit construction is the one in the source's tight-frame orbit lemma and
+[`New.Parameters.exists_isTightFrame_coprime`][ShortVectors-508] of lsernau/grh-lean
+(commit 72fead1, [grh/src/New/Derivatives/Vacuum/ShortVectors.lean][ShortVectors]).
+
+[ShortVectors-508]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean#L508
+[ShortVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean
 -/
 
 public section
@@ -32,9 +37,9 @@ namespace PowerBasis
 variable {K E : Type*} [Field K] [Field E] [Algebra K E] [Algebra K ℂ] {n : ℕ}
 
 open Classical in
-/-- For a finite family `v`, take every Galois conjugate of each `v i` and every multiple
+/-- For a finite family {lean}`v`, take every Galois conjugate of each $`v(i)` and every multiple
 of each conjugate by a power of the root. Its frame operator is scalar, with scalar the
-number of powers times the sum of squared absolute values of the embedded `v i`. -/
+number of powers times the sum of squared absolute values of the embedded $`v(i)`. -/
 theorem conjTranspose_mul_self_embeddingsMatrix_galois_orbit_pow {ι : Type*} [Fintype ι]
     [Fintype (E ≃ₐ[K] E)] [Fintype (E →ₐ[K] ℂ)] (pb : PowerBasis K E)
     (hζ : pb.gen ^ n = 1) (v : ι → E) :
@@ -73,7 +78,7 @@ theorem conjTranspose_mul_self_embeddingsMatrix_galois_orbit_pow {ι : Type*} [F
 
 open Classical in
 /-- Adjoin the inverse powers to the Galois-orbit frame. Its scalar frame bound includes the
-contribution `n` of the inverse powers. For `n > 0` the family includes each `v i`, at the
+contribution {lean}`n` of the inverse powers. For $`n > 0` the family includes each $`v(i)`, at the
 identity automorphism and exponent zero. -/
 theorem conjTranspose_mul_self_embeddingsMatrix_inv_pow_sumElim_galois_orbit_pow
     {ι : Type*} [Fintype ι] [Fintype (E ≃ₐ[K] E)] [Fintype (E →ₐ[K] ℂ)]

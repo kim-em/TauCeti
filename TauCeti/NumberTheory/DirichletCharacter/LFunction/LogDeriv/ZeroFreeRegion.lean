@@ -10,57 +10,71 @@ import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Bounds
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A zero-free region with a bound for the logarithmic derivative
 
-Let `χ` be a Dirichlet character modulo `N ≥ 1`, primitive or not, and `E_χ`
-(`DirichletCharacter.entireLFunction`) its L-function with the pole of the principal character
-removed. For a logarithmic scale `l`, `E_χ` has no zero in the region `Re s ≥ 1 - l⁻²⁵`,
-`‖s‖ ≤ e^l`, and its logarithmic derivative is at most `2 l²⁵` there, in two forms:
-uniformly in `l ≥ 10¹⁰` and `N ≤ e^l`, assuming `‖f_χ‖ ≥ 1 / l` within `1 / l` of `1` when `χ²`
-is principal; or for one fixed `χ` and all `l` large in terms of `χ`.
+Let $`\chi` be a Dirichlet character modulo $`N \ge 1`, primitive or not, and $`E_{\chi}`
+({name}`DirichletCharacter.entireLFunction`) its L-function with the pole of the principal character
+removed. For a logarithmic scale $`l`, $`E_{\chi}` has no zero in the region
+$`\operatorname{Re} s \ge 1 - l^{-25}`, $`\|s\| \le e^l`, and its logarithmic derivative is at most
+$`2 l^{25}` there, in two forms: uniformly in $`l \ge 10^{10}` and $`N \le e^l`, assuming
+$`\|f_{\chi}\| \ge 1 / l` within $`1 / l` of $`1` when $`\chi^2` is principal; or for one fixed
+$`\chi` and all $`l` large in terms of $`\chi`.
 
-The proof bounds `f_χ` (`DirichletCharacter.regularizedLFunction`) from below just to the right of
-`Re s = 1` and carries the bound across the line with the derivative bound of
-`DirichletCharacter.norm_deriv_regularizedLFunction_le`; there is no Hadamard product and no
-exceptional zero. On `Re s ≥ 1 + η`, the inequality `‖L(σ, χ₀)³ L(σ + it, χ)⁴ L(σ + 2it, χ²)‖ ≥ 1`
-(`DirichletCharacter.norm_LSeries_product_ge_one`), with `‖L(Re s, χ₀)‖ ≤ 2 / η`,
-`‖L(s, χ)‖ ≤ 2 l ‖f_χ(s)‖` and the growth bound for `χ²`, gives `η³ ≤ 256 l⁷ ‖f_χ(s)‖⁴`, unless
-`χ²` is principal and `s` is within `1 / l` of `1`. Uniformly in `N ≤ e^l` this needs, for real
-characters, a lower bound for `‖f_χ‖` near `1`; for one character at a time that bound holds for all
-large `l` because `f_χ(1) ≠ 0`.
+The proof bounds $`f_{\chi}` ({name}`DirichletCharacter.regularizedLFunction`) from below just to
+the right of $`\operatorname{Re} s = 1` and carries the bound across the line with the derivative
+bound of {name}`DirichletCharacter.norm_deriv_regularizedLFunction_le`; there is no Hadamard product
+and no exceptional zero. On $`\operatorname{Re} s \ge 1 + \eta`, the inequality
+$`\|L(\sigma, \chi_0)^3 L(\sigma + it, \chi)^4 L(\sigma + 2it, \chi^2)\| \ge 1`
+({name}`DirichletCharacter.norm_LSeries_product_ge_one`), with
+$`\|L(\operatorname{Re} s, \chi_0)\| \le 2 / \eta`, $`\|L(s, \chi)\| \le 2 l \|f_{\chi}(s)\|` and
+the growth bound for $`\chi^2`, gives $`\eta^3 \le 256 l^7 \|f_{\chi}(s)\|^4`, unless $`\chi^2` is
+principal and $`s` is within $`1 / l` of $`1`. Uniformly in $`N \le e^l` this needs, for real
+characters, a lower bound for $`\|f_{\chi}\|` near $`1`; for one character at a time that bound
+holds for all large $`l` because $`f_{\chi}(1) \ne 0`.
 
 ## Main results
 
-* `DirichletCharacter.eventually_le_norm_regularizedLFunction`: `‖f_χ(z)‖ ≥ r` for
-  `‖z - 1‖ ≤ r` and all small `r > 0`.
-* `DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le`: the zero-free region and the
-  bound for the logarithmic derivative, uniformly in `N ≤ e^l` under the lower bound near `1`.
-* `DirichletCharacter.eventually_entireLFunction_ne_zero_and_norm_logDeriv_le`: the same for one
-  character and all large `l`.
-* `DirichletCharacter.exists_entireLFunction_ne_zero_and_norm_logDeriv_le_log_pow`: reformulation
-  on a region whose width depends only on `|Im s|`, including the whole region to its right.
-* `DirichletCharacter.norm_logDeriv_entireLFunction_le_of_two_le_re`: on `Re s ≥ 2`, a bound for
-  the logarithmic derivative uniform in the level and the character.
+* {forward}`DirichletCharacter.eventually_le_norm_regularizedLFunction`: $`\|f_{\chi}(z)\| \ge r`
+  for $`\|z - 1\| \le r` and all small $`r > 0`.
+* {forward}`DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le`: the zero-free region
+  and the bound for the logarithmic derivative, uniformly in $`N \le e^l` under the lower bound near
+  $`1`.
+* {forward}`DirichletCharacter.eventually_entireLFunction_ne_zero_and_norm_logDeriv_le`: the same
+  for one character and all large $`l`.
+* {forward}`DirichletCharacter.exists_entireLFunction_ne_zero_and_norm_logDeriv_le_log_pow`:
+  reformulation on a region whose width depends only on $`|\operatorname{Im} s|`, including the
+  whole region to its right.
+* {forward}`DirichletCharacter.norm_logDeriv_entireLFunction_le_of_two_le_re`: on
+  $`\operatorname{Re} s \ge 2`, a bound for the logarithmic derivative uniform in the level and the
+  character.
 
-The exponent `25` and the threshold `10¹⁰` are what the numerical steps give; any fixed exponent
-would do for the applications. The classical region `Re s ≥ 1 - c / log (N (|Im s| + 3))` is
-`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion`; the bound for the logarithmic derivative
-there, and the conclusion of `DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le`
-derived from it, are in `TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.LogDeriv`.
+The exponent $`25` and the threshold $`10^{10}` are what the numerical steps give; any fixed
+exponent would do for the applications. The classical region
+$`\operatorname{Re} s \ge 1 - c / \log (N (|\operatorname{Im} s| + 3))` is
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Dirichlet")}`TauCeti.LFunctions.dirichletLFunction_zeroFreeRegion`;
+the bound for the logarithmic derivative there, and the conclusion of
+{forward}`DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le` derived from it, are in
+{module -checked}`TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.LogDeriv`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean`
-(`New.eventually_le_norm_regularL`, `New.pow_three_le_mul_norm_regularL_pow`,
-`New.div_pow_le_norm_regularL`, `New.norm_logDeriv_regularL_le`, `New.norm_logDeriv_entireL_le`,
-`New.eventually_norm_logDeriv_entireL_le`).
+PBC), file
+[src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean)
+(the source's eventual lower bound for the norm of the regularized L-function, the source's cube
+bound from the 3-4-1 inequality for the regularized L-function, the source's quotient-power lower
+bound for the regularized L-function, the source's bound for the logarithmic derivative of the
+regularized L-function, the source's bound for the logarithmic derivative of the entire L-function,
+the source's eventual bound for the logarithmic derivative of the entire L-function).
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Cambridge Studies in
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Cambridge Studies in
   Advanced Mathematics 97 (2007), Chapter 11.
 -/
 
@@ -72,7 +86,7 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ} {l : ℝ}
 
-/-- For all small `r`, `‖f_χ(z)‖ ≥ r` whenever `‖z - 1‖ ≤ r`. -/
+/-- For all small $`r`, $`\|f_{\chi}(z)\| \ge r` whenever $`\|z - 1\| \le r`. -/
 theorem eventually_le_norm_regularizedLFunction :
     ∀ᶠ r : ℝ in 𝓝 0, ∀ z : ℂ, ‖z - 1‖ ≤ r → r ≤ ‖χ.regularizedLFunction z‖ := by
   -- `f_χ(1) ≠ 0` and `f_χ` is continuous at `1`.
@@ -84,9 +98,9 @@ theorem eventually_le_norm_regularizedLFunction :
   filter_upwards [eventually_le_nhds (half_pos h_pos), eventually_closedBall_subset h_near]
     with r hr h_ball z hz using hr.trans (h_ball (mem_closedBall_iff_norm.2 hz))
 
-/-- The lower bound from the `3-4-1` inequality: for `l ≥ 10¹⁰`, `N ≤ e^l` and `0 < η ≤ 1`,
-`η³ ≤ 256 l⁷ ‖f_χ(s)‖⁴` on `Re s ≥ 1 + η`, `‖s‖ ≤ 3 e^l / 2`, if `χ²` is not principal or
-`‖s - 1‖ ≥ 1 / l`. -/
+/-- The lower bound from the $`3-4-1` inequality: for $`l \ge 10^{10}`, $`N \le e^l` and
+$`0 < \eta \le 1`, $`\eta^3 \le 256 l^7 \|f_{\chi}(s)\|^4` on $`\operatorname{Re} s \ge 1 + \eta`,
+$`\|s\| \le 3 e^l / 2`, if $`\chi^2` is not principal or $`\|s - 1\| \ge 1 / l`. -/
 theorem pow_three_le_mul_norm_regularizedLFunction_pow (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l)
     {η : ℝ} (hη : 0 < η) (hη_le : η ≤ 1) (h_far : χ ^ 2 = 1 → 1 / l ≤ ‖s - 1‖)
     (h_re : 1 + η ≤ s.re) (h_norm : ‖s‖ ≤ 3 / 2 * rexp l) :
@@ -128,8 +142,9 @@ theorem pow_three_le_mul_norm_regularizedLFunction_pow (hl : 10 ^ 10 ≤ l) (hN 
         grw [← one_le, ← char_le, ← sq_le, ← product, mul_one]
     _ = 256 * l ^ 7 * ‖χ.regularizedLFunction s‖ ^ 4 := by field
 
-/-- For `l ≥ 10¹⁰` and `N ≤ e^l`, and, if `χ²` is principal, `‖f_χ‖ ≥ 1 / l` within `1 / l` of
-`1`: `‖f_χ(s)‖ ≥ 12 / l²²` on `Re s ≥ 1 + l⁻²⁵`, `‖s‖ ≤ 3 e^l / 2`. -/
+/-- For $`l \ge 10^{10}` and $`N \le e^l`, and, if $`\chi^2` is principal, $`\|f_{\chi}\| \ge 1 / l`
+within $`1 / l` of $`1`: $`\|f_{\chi}(s)\| \ge 12 / l^{22}` on
+$`\operatorname{Re} s \ge 1 + l^{-25}`, $`\|s\| \le 3 e^l / 2`. -/
 theorem div_pow_le_norm_regularizedLFunction (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l)
     (h_near : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖χ.regularizedLFunction z‖)
     (h_re : 1 + 1 / l ^ 25 ≤ s.re) (h_norm : ‖s‖ ≤ 3 / 2 * rexp l) :
@@ -152,8 +167,9 @@ theorem div_pow_le_norm_regularizedLFunction (hl : 10 ^ 10 ≤ l) (hN : N ≤ re
       _ = 1 / l := by field
       _ ≤ ‖χ.regularizedLFunction s‖ := h_near hχ s h_close.le
 
-/-- Under the hypotheses of `div_pow_le_norm_regularizedLFunction`, `f_χ(s) ≠ 0` and
-`‖f_χ'(s) / f_χ(s)‖ ≤ l²⁵` on `Re s ≥ 1 - l⁻²⁵`, `‖s‖ ≤ e^l`. -/
+/-- Under the hypotheses of {name}`div_pow_le_norm_regularizedLFunction`, $`f_{\chi}(s) \ne 0` and
+$`\|f_{\chi}'(s) / f_{\chi}(s)\| \le l^{25}` on $`\operatorname{Re} s \ge 1 - l^{-25}`,
+$`\|s\| \le e^l`. -/
 theorem regularizedLFunction_ne_zero_and_norm_logDeriv_le (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l)
     (h_near : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖χ.regularizedLFunction z‖)
     (h_re : 1 - 1 / l ^ 25 ≤ s.re) (h_norm : ‖s‖ ≤ rexp l) :
@@ -198,9 +214,10 @@ theorem regularizedLFunction_ne_zero_and_norm_logDeriv_le (hl : 10 ^ 10 ≤ l) (
     _ = l ^ 25 / 4 := by field
     _ ≤ l ^ 25 := div_le_self (by positivity) (by norm_num)
 
-/-- *Zero-free region*, uniform form: let `l ≥ 10¹⁰` and `N ≤ e^l`, and, if `χ²` is principal,
-suppose `‖f_χ(z)‖ ≥ 1 / l` whenever `‖z - 1‖ ≤ 1 / l`. Then for `Re s ≥ 1 - l⁻²⁵` and `‖s‖ ≤ e^l`,
-`E_χ(s) ≠ 0` and `‖E_χ'(s) / E_χ(s)‖ ≤ 2 l²⁵`. -/
+/-- _Zero-free region_, uniform form: let $`l \ge 10^{10}` and $`N \le e^l`, and, if $`\chi^2` is
+principal, suppose $`\|f_{\chi}(z)\| \ge 1 / l` whenever $`\|z - 1\| \le 1 / l`. Then for
+$`\operatorname{Re} s \ge 1 - l^{-25}` and $`\|s\| \le e^l`, $`E_{\chi}(s) \ne 0` and
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le 2 l^{25}`. -/
 theorem entireLFunction_ne_zero_and_norm_logDeriv_le (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l)
     (h_near : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖χ.regularizedLFunction z‖)
     (h_re : 1 - 1 / l ^ 25 ≤ s.re) (h_norm : ‖s‖ ≤ rexp l) :
@@ -235,8 +252,9 @@ theorem entireLFunction_ne_zero_and_norm_logDeriv_le (hl : 10 ^ 10 ≤ l) (hN : 
     rw [entireLFunction_of_ne_one hχ]
     exact ⟨h_ne, h_bound.trans (by linarith)⟩
 
-/-- *Zero-free region* for one character: for all large `l`, on `Re s ≥ 1 - l⁻²⁵`,
-`‖s‖ ≤ e^l`, `E_χ(s) ≠ 0` and `‖E_χ'(s) / E_χ(s)‖ ≤ 2 l²⁵`. -/
+/-- _Zero-free region_ for one character: for all large $`l`, on
+$`\operatorname{Re} s \ge 1 - l^{-25}`, $`\|s\| \le e^l`, $`E_{\chi}(s) \ne 0` and
+$`\|E_{\chi}'(s) / E_{\chi}(s)\| \le 2 l^{25}`. -/
 theorem eventually_entireLFunction_ne_zero_and_norm_logDeriv_le :
     ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ 25 ≤ s.re → ‖s‖ ≤ rexp l →
       χ.entireLFunction s ≠ 0 ∧ ‖logDeriv χ.entireLFunction s‖ ≤ 2 * l ^ 25 := by
@@ -248,8 +266,9 @@ theorem eventually_entireLFunction_ne_zero_and_norm_logDeriv_le :
     fun _ ↦ h_near
 
 open scoped ArithmeticFunction.vonMangoldt in
-/-- On the half-plane `Re s ≥ 2` the logarithmic derivative of `E_χ` has norm at most
-`1 - Re (ζ′/ζ)(2)`, uniformly in the level and the character. -/
+/-- On the half-plane $`\operatorname{Re} s \ge 2` the logarithmic derivative of $`E_{\chi}` has
+norm at most $`1 - \operatorname{Re} (\zeta'/\zeta)(2)`, uniformly in the level and the character.
+-/
 theorem norm_logDeriv_entireLFunction_le_of_two_le_re (hs : 2 ≤ s.re) :
     ‖logDeriv χ.entireLFunction s‖ ≤ 1 - (logDeriv riemannZeta 2).re := by
   classical
@@ -267,7 +286,7 @@ theorem norm_logDeriv_entireLFunction_le_of_two_le_re (hs : 2 ≤ s.re) :
   rw [hE]
   exact (norm_sub_le _ _).trans (by linarith)
 
-/-- For a fixed character, `E_χ` is zero-free on a log-power region determined by height
+/-- For a fixed character, $`E_{\chi}` is zero-free on a log-power region determined by height
 alone and its logarithmic derivative there grows at most as the reciprocal of the width. -/
 theorem exists_entireLFunction_ne_zero_and_norm_logDeriv_le_log_pow :
     ∃ a > (0 : ℝ), ∃ C : ℝ, ∀ s : ℂ,

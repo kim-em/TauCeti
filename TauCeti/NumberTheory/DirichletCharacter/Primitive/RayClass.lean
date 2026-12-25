@@ -10,15 +10,17 @@ public import TauCeti.NumberTheory.LFunctions.Hecke.Dirichlet
 public import TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Rat
 import TauCeti.NumberTheory.NumberField.Ideal.DegreeOne
 
+set_option doc.verso true
+
 /-!
 # Primitive Dirichlet and ray class characters of ℚ
 
-The rational ray class dictionary `TauCeti.GlobalNumberFields.ratDirichletEquiv` at `(n)·∞`
-identifies a Dirichlet character with a ray class character. Induction on either side preserves
-its primitive source, so the dictionary descends to an equivalence of primitive bundles. The
-absolute norm of the finite conductor recovers the Dirichlet level, and the infinite part records
-parity. The ideal weight at a nonzero ideal is the Dirichlet character at its norm, so the two
-Dirichlet series have the same coefficients at positive indices. The continued ray class
+The rational ray class dictionary {name}`TauCeti.GlobalNumberFields.ratDirichletEquiv` at
+$`(n)\cdot\infty` identifies a Dirichlet character with a ray class character. Induction on either
+side preserves its primitive source, so the dictionary descends to an equivalence of primitive
+bundles. The absolute norm of the finite conductor recovers the Dirichlet level, and the infinite
+part records parity. The ideal weight at a nonzero ideal is the Dirichlet character at its norm, so
+the two Dirichlet series have the same coefficients at positive indices. The continued ray class
 L-function is the meromorphic normal form of the Dirichlet L-function.
 -/
 
@@ -43,7 +45,8 @@ private theorem rayClass_of_changeLevel {d n : ℕ} (hd : d ≠ 0) (hn : n ≠ 0
   rw [← hind, PrimitiveRayClassCharacter.of_induced]
 
 /-- The rational ray class dictionary on primitive bundles. Its inverse presents a ray class
-character of conductor `𝔣` at `(n)·∞`, where `n` is the norm of the finite part of `𝔣`. -/
+character of conductor $`\mathfrak{f}` at $`(n)\cdot\infty`, where $`n` is the norm of the finite
+part of $`\mathfrak{f}`. -/
 noncomputable def toPrimitiveRayClassCharacter :
     PrimitiveDirichletCharacter ≃ PrimitiveRayClassCharacter ℚ := by
   let forward (ψ : PrimitiveDirichletCharacter) := PrimitiveRayClassCharacter.of
@@ -80,7 +83,7 @@ noncomputable def toPrimitiveRayClassCharacter :
           PrimitiveRayClassCharacter.of_character]
   exact ⟨forward, backward, fun ψ ↦ hinj (hright (forward ψ)), hright⟩
 
-/-- The ray class bundle is the primitive source of the character presented at `(n)·∞`. -/
+/-- The ray class bundle is the primitive source of the character presented at $`(n)\cdot\infty`. -/
 theorem toPrimitiveRayClassCharacter_apply (ψ : PrimitiveDirichletCharacter) :
     toPrimitiveRayClassCharacter ψ = PrimitiveRayClassCharacter.of
       ((ratDirichletEquiv ψ.level (NeZero.ne (ψ.level : ℕ))).symm ψ.character) :=
@@ -110,7 +113,8 @@ theorem finitePart_conductor_toPrimitiveRayClassCharacter (ψ : PrimitiveDirichl
   rw [toPrimitiveRayClassCharacter_apply, PrimitiveRayClassCharacter.conductor_of,
     RayClassCharacter.conductor_finitePart_eq_span, MulEquiv.apply_symm_apply, conductor_character]
 
-/-- The absolute norm of the finite conductor of `toPrimitiveRayClassCharacter ψ` is `ψ.level`. -/
+/-- The absolute norm of the finite conductor of {lean}`toPrimitiveRayClassCharacter ψ` is
+{lean}`ψ.level`. -/
 theorem absNorm_conductor_finitePart_toPrimitiveRayClassCharacter
     (ψ : PrimitiveDirichletCharacter) :
     Ideal.absNorm (toPrimitiveRayClassCharacter ψ).conductor.finitePart = ψ.level := by
@@ -134,8 +138,9 @@ theorem infinitePart_conductor_toPrimitiveRayClassCharacter_eq_empty_iff
   rw [toPrimitiveRayClassCharacter_apply, PrimitiveRayClassCharacter.conductor_of,
     RayClassCharacter.conductor_infinitePart_eq_empty_iff_even, MulEquiv.apply_symm_apply]
 
-/-- For an even primitive Dirichlet bundle `ψ`, the conductor of `toPrimitiveRayClassCharacter ψ`
-is the finite modulus `(ψ.level)` without the real place. -/
+/-- For an even primitive Dirichlet bundle {lean}`ψ`, the conductor of
+{lean}`toPrimitiveRayClassCharacter ψ` is the finite modulus {lean}`(ψ.level)` without the real
+place. -/
 theorem conductor_toPrimitiveRayClassCharacter_of_even (ψ : PrimitiveDirichletCharacter)
     (hψ : ψ.character.Even) :
     (toPrimitiveRayClassCharacter ψ).conductor =
@@ -144,8 +149,9 @@ theorem conductor_toPrimitiveRayClassCharacter_of_even (ψ : PrimitiveDirichletC
     eq_spanNat_of_infinitePart_eq_empty_rat
       ((infinitePart_conductor_toPrimitiveRayClassCharacter_eq_empty_iff ψ).mpr hψ)
 
-/-- For an odd primitive Dirichlet bundle `ψ`, the conductor of `toPrimitiveRayClassCharacter ψ`
-is the modulus `(ψ.level)·∞` including the real place. -/
+/-- For an odd primitive Dirichlet bundle {lean}`ψ`, the conductor of
+{lean}`toPrimitiveRayClassCharacter ψ` is the modulus {lean}`ψ.level`$`\cdot\infty` including the
+real place. -/
 theorem conductor_toPrimitiveRayClassCharacter_of_not_even (ψ : PrimitiveDirichletCharacter)
     (hψ : ¬ ψ.character.Even) :
     (toPrimitiveRayClassCharacter ψ).conductor =
@@ -160,7 +166,7 @@ theorem toPrimitiveRayClassCharacter_one : toPrimitiveRayClassCharacter 1 = 1 :=
   rw [← of_one (N := 1), toPrimitiveRayClassCharacter_of, map_one,
     PrimitiveRayClassCharacter.of_one]
 
-/-- A primitive Dirichlet bundle maps to `1` iff it is `1`. -/
+/-- A primitive Dirichlet bundle maps to $`1` iff it is $`1`. -/
 @[simp]
 theorem toPrimitiveRayClassCharacter_eq_one_iff (ψ : PrimitiveDirichletCharacter) :
     toPrimitiveRayClassCharacter ψ = 1 ↔ ψ = 1 :=
@@ -176,8 +182,8 @@ theorem toPrimitiveRayClassCharacter_inv (ψ : PrimitiveDirichletCharacter) :
     PrimitiveRayClassCharacter.of_inv] at h
   rw [h, toPrimitiveRayClassCharacter_apply]
 
-/-- Lifting `(toPrimitiveRayClassCharacter ψ).character.toDirichletCharacter` to `ψ.level`
-recovers `ψ.character`. -/
+/-- Lifting {lean}`(toPrimitiveRayClassCharacter ψ).character.toDirichletCharacter` to
+{lean}`ψ.level` recovers {lean}`ψ.character`. -/
 theorem changeLevel_toDirichletCharacter_toPrimitiveRayClassCharacter
     (ψ : PrimitiveDirichletCharacter) :
     DirichletCharacter.changeLevel
@@ -201,8 +207,8 @@ theorem changeLevel_toDirichletCharacter_toPrimitiveRayClassCharacter
       MulEquiv.apply_symm_apply]
   exact h1 (toPrimitiveRayClassCharacter ψ) (toPrimitiveRayClassCharacter_apply ψ) _
 
-/-- At any integer `m : ℤ`, the Dirichlet character of `toPrimitiveRayClassCharacter ψ` equals
-`ψ.character m`. -/
+/-- At any integer $`m : \mathbb{Z}`, the Dirichlet character of
+{lean}`toPrimitiveRayClassCharacter ψ` equals {lean}`ψ.character m`. -/
 @[simp]
 theorem toDirichletCharacter_toPrimitiveRayClassCharacter_intCast
     (ψ : PrimitiveDirichletCharacter) (m : ℤ) :
@@ -214,8 +220,8 @@ theorem toDirichletCharacter_toPrimitiveRayClassCharacter_intCast
   exact hm.trans (ψ.isPrimitive.apply_intCast_eq_primitiveCharacter_of_changeLevel_eq
     dvd_rfl (DirichletCharacter.changeLevel_self ψ.character) m).symm
 
-/-- At any natural number `m : ℕ`, the Dirichlet character of `toPrimitiveRayClassCharacter ψ`
-equals `ψ.character m`. -/
+/-- At any natural number $`m : \mathbb{N}`, the Dirichlet character of
+{lean}`toPrimitiveRayClassCharacter ψ` equals {lean}`ψ.character m`. -/
 @[simp]
 theorem toDirichletCharacter_toPrimitiveRayClassCharacter_natCast
     (ψ : PrimitiveDirichletCharacter) (m : ℕ) :
@@ -223,8 +229,9 @@ theorem toDirichletCharacter_toPrimitiveRayClassCharacter_natCast
   simpa only [Int.cast_natCast] using
     toDirichletCharacter_toPrimitiveRayClassCharacter_intCast ψ (m : ℤ)
 
-/-- The Dirichlet L-function of `(toPrimitiveRayClassCharacter ψ).character.toDirichletCharacter`
-equals `ψ.character.LFunction`. -/
+/-- The Dirichlet L-function of
+{lean}`(toPrimitiveRayClassCharacter ψ).character.toDirichletCharacter` equals
+{lean}`ψ.character.LFunction`. -/
 @[simp]
 theorem LFunction_toDirichletCharacter_toPrimitiveRayClassCharacter
     (ψ : PrimitiveDirichletCharacter) :
@@ -234,8 +241,8 @@ theorem LFunction_toDirichletCharacter_toPrimitiveRayClassCharacter
     (absNorm_conductor_finitePart_toPrimitiveRayClassCharacter ψ)
     (changeLevel_toDirichletCharacter_toPrimitiveRayClassCharacter ψ)
 
-/-- The inverse dictionary maps `PrimitiveRayClassCharacter.of η` to the primitive Dirichlet
-bundle `of η.toDirichletCharacter`. -/
+/-- The inverse dictionary maps {lean}`PrimitiveRayClassCharacter.of η` to the primitive Dirichlet
+bundle {lean}`of η.toDirichletCharacter`. -/
 @[simp]
 theorem toPrimitiveRayClassCharacter_symm_of {𝔪 : Modulus ℚ} (η : RayClassCharacter 𝔪) :
     toPrimitiveRayClassCharacter.symm (PrimitiveRayClassCharacter.of η) =
@@ -244,8 +251,8 @@ theorem toPrimitiveRayClassCharacter_symm_of {𝔪 : Modulus ℚ} (η : RayClass
     RayClassCharacter.toDirichletCharacter_def, MulEquiv.symm_apply_apply,
     PrimitiveRayClassCharacter.of_induced]
 
-/-- At a nonzero ideal, the primitive ray class character associated to `ψ` has weight given by
-`ψ` at the ideal norm, with both sides zero at ideals meeting the conductor. -/
+/-- At a nonzero ideal, the primitive ray class character associated to {lean}`ψ` has weight given
+by {lean}`ψ` at the ideal norm, with both sides zero at ideals meeting the conductor. -/
 @[simp]
 theorem toMultiplicativeIdealWeight_toPrimitiveRayClassCharacter_apply
     (ψ : PrimitiveDirichletCharacter) {J : Ideal (𝓞 ℚ)} (hJ : J ≠ ⊥) :

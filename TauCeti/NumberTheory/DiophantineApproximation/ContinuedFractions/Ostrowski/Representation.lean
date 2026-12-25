@@ -7,24 +7,26 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Ostrowski.Basic
 
+set_option doc.verso true
+
 /-!
 # Existence and uniqueness of Ostrowski representations
 
 Every natural number has a unique admissible digit string in the convergent denominators of
-an irrational real number. Its value is evaluated by Mathlib's `Finsupp.weight`.
+an irrational real number. Its value is evaluated by Mathlib's {name}`Finsupp.weight`.
 
-The bounded existence theorem constructs a representation of every `N < ξ.convDen k` by
-successively dividing by the preceding denominator. Uniqueness follows by recovering the last
-digit of a partial sum as its quotient by the corresponding denominator. Uniqueness and the
-bounded existence theorem also hold for rational inputs; irrationality is needed only to
-ensure that the denominators are unbounded.
+The bounded existence theorem constructs a representation of every
+{lean}`∀ (ξ : ℝ) (N k : ℕ), N < ξ.convDen k` by successively dividing by the preceding denominator.
+Uniqueness follows by recovering the last digit of a partial sum as its quotient by the
+corresponding denominator. Uniqueness and the bounded existence theorem also hold for rational
+inputs; irrationality is needed only to ensure that the denominators are unbounded.
 
 ## References
 
-* J.-P. Allouche and J. Shallit, *Automatic Sequences*, Theorem 3.9.1, as quoted in
+* J.-P. Allouche and J. Shallit, _Automatic Sequences_, Theorem 3.9.1, as quoted in
   M. Mittal and D. Sharma, *On the representation of an integer in Ostrowski and recurrence
   numeration systems*, arXiv:2409.06232, §1.
-* H. Niederreiter, *Random Number Generation and Quasi-Monte Carlo Methods*, Theorem 3.3:
+* H. Niederreiter, _Random Number Generation and Quasi-Monte Carlo Methods_, Theorem 3.3:
   the greedy decomposition in convergent denominators.
 -/
 

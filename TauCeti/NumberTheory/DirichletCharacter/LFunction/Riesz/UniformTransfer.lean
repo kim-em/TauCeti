@@ -11,6 +11,8 @@ import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Uniform transfer of the character prime number estimate to Riesz remainders
 
@@ -20,7 +22,7 @@ range and bounded cutoffs, after enlarging the absolute constant. Partial summat
 then gives the conductor-uniform first Riesz estimate, with one extra logarithmic factor
 and with the exceptional term of the opposite sign.
 
-The unsmoothed input is the form of Iwaniec–Kowalski, *Analytic Number Theory*, Theorem 5.27.
+The unsmoothed input is the form of Iwaniec–Kowalski, _Analytic Number Theory_, Theorem 5.27.
 -/
 
 public section
@@ -32,9 +34,9 @@ open scoped Chebyshev
 
 namespace DirichletCharacter
 
-/-- Extend a twisted prime sum bound from large cutoffs and levels `q ≤ √t` to every `t > 1`.
-The new constant is uniform in the character and the optional exceptional term, represented
-by a weight of absolute value at most one and an exponent in `[1/2, 1]`. -/
+/-- Extend a twisted prime sum bound from large cutoffs and levels $`q \le \sqrt{t}` to every
+$`t > 1`. The new constant is uniform in the character and the optional exceptional term,
+represented by a weight of absolute value at most one and an exponent in $`[1/2, 1]`. -/
 theorem exists_norm_sum_mul_vonMangoldt_add_rpow_div_le (c C X₀ : ℝ) :
     ∃ D > 0, ∀ {q : ℕ} (χ : DirichletCharacter ℂ q) {β e : ℝ},
       exp 1 ≤ q → 1 / 2 ≤ β → β ≤ 1 → |e| ≤ 1 →
@@ -90,10 +92,10 @@ theorem exists_norm_sum_mul_vonMangoldt_add_rpow_div_le (c C X₀ : ℝ) :
         exp (-c * (log t / (√(log t) + log q))) := by ring
     _ ≤ _ := by gcongr; exact le_max_right _ _
 
-/-- A uniform character prime number estimate transfers to a uniform first Riesz remainder
-estimate. Only the prime sum bound for large cutoffs and levels `q ≤ √t` is required.
-An exceptional term of weight `e` in the prime sum bound contributes `e y^β / (β (1 - β))`
-to the remainder. -/
+/-- A uniform character prime number estimate transfers to a uniform first Riesz remainder estimate.
+Only the prime sum bound for large cutoffs and levels $`q \le \sqrt{t}` is required. An exceptional
+term of weight $`e` in the prime sum bound contributes $`e y^{\beta} / (\beta (1 - \beta))` to the
+remainder. -/
 theorem exists_norm_rieszSum_add_mul_logDeriv_sub_exceptional_le {c : ℝ} (hc : 0 < c)
     (C X₀ : ℝ) :
     ∃ K > 0, ∀ {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}, χ ≠ 1 →

@@ -8,23 +8,26 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star discrepancy of finite samples
 
-`TauCeti.starDiscrepancy` is the supremum of the absolute errors over cuts in
-`Set.Icc 0 1` for a nonempty sample, and zero for the empty sample.
-`TauCeti.starDiscrepancy_le_of_forall` bounds it from cutwise estimates, and
-`TauCeti.mul_starDiscrepancy_le_iff` characterizes bounds in terms of count errors.
-`TauCeti.add_mul_starDiscrepancy_append_le` bounds the size-weighted discrepancy
-of `Fin.append` by the sum of those of the two samples.
+{forward}`TauCeti.starDiscrepancy` is the supremum of the absolute errors over cuts in
+{lean}`Set.Icc 0 1` for a nonempty sample, and zero for the empty sample.
+{forward}`TauCeti.starDiscrepancy_le_of_forall` bounds it from cutwise estimates, and
+{forward}`TauCeti.mul_starDiscrepancy_le_iff` characterizes bounds in terms of count errors.
+{forward}`TauCeti.add_mul_starDiscrepancy_append_le` bounds the size-weighted discrepancy
+of {name}`Fin.append` by the sum of those of the two samples.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The star discrepancy of a finite real sample, using strict cuts in `Set.Icc 0 1`.
+/-- The star discrepancy of a finite real sample, using strict cuts in {lean}`Set.Icc 0 1`.
 The empty sample has discrepancy zero. -/
 noncomputable def starDiscrepancy {n : ℕ} (x : Fin n → ℝ) : ℝ :=
   if n = 0 then 0 else
@@ -36,15 +39,15 @@ noncomputable def starDiscrepancy {n : ℕ} (x : Fin n → ℝ) : ℝ :=
 theorem starDiscrepancy_empty (x : Fin 0 → ℝ) : starDiscrepancy x = 0 := by
   rw [starDiscrepancy, ite_eq_left rfl]
 
-/-- For a nonempty sample, `starDiscrepancy` is the supremum of the absolute errors
-in the proportions below cuts in `Set.Icc 0 1`. -/
+/-- For a nonempty sample, {name}`starDiscrepancy` is the supremum of the absolute errors
+in the proportions below cuts in {lean}`Set.Icc 0 1`. -/
 theorem starDiscrepancy_of_ne_zero {n : ℕ} (x : Fin n → ℝ) (hn : n ≠ 0) :
     starDiscrepancy x = sSup
       ((fun t : ℝ ↦ |((Finset.univ.filter fun i ↦ x i < t).card : ℝ) / n - t|) ''
         Set.Icc 0 1) := by
   rw [starDiscrepancy, ite_eq_right hn]
 
-/-- The absolute error of the proportion below a cut in `Set.Icc 0 1` is at most one. -/
+/-- The absolute error of the proportion below a cut in {lean}`Set.Icc 0 1` is at most one. -/
 theorem abs_card_filter_div_sub_le_one {n : ℕ} (x : Fin n → ℝ)
     {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
     |((Finset.univ.filter fun i ↦ x i < t).card : ℝ) / n - t| ≤ 1 := by
@@ -53,8 +56,8 @@ theorem abs_card_filter_div_sub_le_one {n : ℕ} (x : Fin n → ℝ)
       (Finset.univ.filter fun i ↦ x i < t).card_div_fintype_card_mem_Icc (K := ℝ)
   exact abs_sub_le_of_nonneg_of_le hcount.1 hcount.2 ht.1 ht.2
 
-/-- For a nonempty sample, `starDiscrepancy` bounds the absolute error at each
-cut in `Set.Icc 0 1`. -/
+/-- For a nonempty sample, {name}`starDiscrepancy` bounds the absolute error at each
+cut in {lean}`Set.Icc 0 1`. -/
 theorem abs_card_filter_div_sub_le_starDiscrepancy {n : ℕ} (x : Fin n → ℝ)
     (hn : n ≠ 0) {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
     |((Finset.univ.filter fun i ↦ x i < t).card : ℝ) / n - t| ≤ starDiscrepancy x := by
@@ -71,7 +74,7 @@ theorem starDiscrepancy_nonneg {n : ℕ} (x : Fin n → ℝ) : 0 ≤ starDiscrep
   exact (abs_nonneg _).trans (abs_card_filter_div_sub_le_starDiscrepancy x hn
     ⟨le_rfl, zero_le_one⟩)
 
-/-- An upper bound for the absolute error at every cut in `Set.Icc 0 1` bounds
+/-- An upper bound for the absolute error at every cut in {lean}`Set.Icc 0 1` bounds
 the star discrepancy. -/
 theorem starDiscrepancy_le_of_forall {n : ℕ} (x : Fin n → ℝ) {c : ℝ}
     (h : ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -87,7 +90,7 @@ theorem starDiscrepancy_le_of_forall {n : ℕ} (x : Fin n → ℝ) {c : ℝ}
   rintro _ ⟨t, ht, rfl⟩
   exact h t ht
 
-/-- At any cut in `Set.Icc 0 1`, the absolute error of the count relative to `n * t`
+/-- At any cut in {lean}`Set.Icc 0 1`, the absolute error of the count relative to $`n \cdot t`
 is bounded by the sample size times its star discrepancy. -/
 theorem abs_card_filter_sub_mul_le_mul_starDiscrepancy {n : ℕ} (x : Fin n → ℝ)
     {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
@@ -100,8 +103,8 @@ theorem abs_card_filter_sub_mul_le_mul_starDiscrepancy {n : ℕ} (x : Fin n → 
   simpa only [div_sub' hpos.ne', abs_div, abs_of_pos hpos] using
     abs_card_filter_div_sub_le_starDiscrepancy x hn ht
 
-/-- A bound on the sample size times `starDiscrepancy` is equivalent to the same bound on
-the absolute error of the count at every cut in `Set.Icc 0 1`, including for an empty sample.
+/-- A bound on the sample size times {name}`starDiscrepancy` is equivalent to the same bound on
+the absolute error of the count at every cut in {lean}`Set.Icc 0 1`, including for an empty sample.
 
 This is not a simp rule: it expands a numerical bound into a universally quantified one. -/
 theorem mul_starDiscrepancy_le_iff {n : ℕ} (x : Fin n → ℝ) {c : ℝ} :
@@ -119,7 +122,7 @@ theorem mul_starDiscrepancy_le_iff {n : ℕ} (x : Fin n → ℝ) {c : ℝ} :
   rw [div_sub' hpos.ne', abs_div, abs_of_pos hpos]
   exact div_le_div_of_nonneg_right (h t ht) hpos.le
 
-/-- The size-weighted star discrepancy is subadditive under `Fin.append`.
+/-- The size-weighted star discrepancy is subadditive under {name}`Fin.append`.
 This is the triangle inequality used in Niederreiter, *Random Number Generation and
 Quasi-Monte Carlo Methods*, proof of Theorem 3.3. -/
 theorem add_mul_starDiscrepancy_append_le {m n : ℕ} (x : Fin m → ℝ) (y : Fin n → ℝ) :

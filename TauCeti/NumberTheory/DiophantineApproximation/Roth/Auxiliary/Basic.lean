@@ -12,49 +12,57 @@ public import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 public import TauCeti.RingTheory.MvPolynomial.Box
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roth's auxiliary polynomial
 
-Let `α` be an algebraic number of degree `d`, let `b ≥ 1` be an integer with `b α` integral, and
-let `ε ≥ 0`. If the number `n` of variables satisfies `2 d ≤ exp (ε² n / 2)`, then for all
-positive integers `r₁, …, rₙ` there is a nonzero `P ∈ ℤ[X₁, …, Xₙ]` with `deg_{Xᵢ} P ≤ rᵢ`,
-whose index at the diagonal point `(α, …, α)` with weights `r` is at least `(n / 2) (1 - ε)`,
-and whose coefficients are bounded in absolute value by `C ^ (r₁ + ⋯ + rₙ)`, where
-`C = 12 b max(1, ⌈α⌉)` and `⌈α⌉` is the house of `α`.
+Let $`\alpha` be an algebraic number of degree $`d`, let $`b \ge 1` be an integer with $`b \alpha`
+integral, and let $`\varepsilon \ge 0`. If the number $`n` of variables satisfies
+$`2 d \le \exp(\varepsilon^2(n) / 2)`, then for all positive integers $`r_1, \ldots, r_n` there is a
+nonzero $`P \in \mathbb{Z}[X_1, \ldots, X_n]` with $`\deg_{X_i} P \le r_i`, whose index at the
+diagonal point $`(\alpha, \ldots, \alpha)` with weights $`r` is at least
+$`(n / 2) (1 - \varepsilon)`, and whose coefficients are bounded in absolute value by
+$`C^{r_1 + \cdots + r_n}`, where $`C = 12 b \max(1, \lceil\alpha\rceil)` and $`\lceil\alpha\rceil`
+is the house of $`\alpha`.
 
 This is the auxiliary polynomial in the proof of Roth's theorem. It vanishes to high index at
-`(α, …, α)`; evaluated at a tuple of very good rational approximations of `α`, a suitable Hasse
-derivative of it is a nonzero rational number which is too small to have the denominator forced
-by the coefficients, unless the approximations have bounded height.
+$`(\alpha, \ldots, \alpha)`; evaluated at a tuple of very good rational approximations of $`\alpha`,
+a suitable Hasse derivative of it is a nonzero rational number which is too small to have the
+denominator forced by the coefficients, unless the approximations have bounded height.
 
-The coefficients of `P` are the `∏ᵢ (rᵢ + 1)` unknowns. Index at least `(n / 2) (1 - ε)` means
-that the jets `∂^d P (α, …, α)` vanish for every `d` in the box `∏ᵢ {0, …, rᵢ}` with
-`∑ᵢ dᵢ / rᵢ < (n / 2) (1 - ε)`; the other jets vanish because of the degree bounds. After
-multiplication by `b ^ (r₁ + ⋯ + rₙ)` these are linear equations with coefficients in the ring
-of integers of `ℚ(α)`. By `TauCeti.card_filter_sum_div_le_mul_one_sub_le` there are at most
-`∏ᵢ (rᵢ + 1) exp (-ε² n / 2)` of them, so `d` times their number is at most half the number of
-unknowns, and Siegel's lemma `NumberField.exists_ne_zero_int_vec_abs_le_of_house_le` gives a
-small nonzero integer solution.
+The coefficients of $`P` are the $`\prod_i (r_i + 1)` unknowns. Index at least
+$`(n / 2) (1 - \varepsilon)` means that the jets $`\partial^d P(\alpha, \ldots, \alpha)` vanish for
+every $`d` in the box $`\prod_i \{0, \ldots, r_i\}` with
+$`\sum_i d_i / r_i < (n / 2) (1 - \varepsilon)`; the other jets vanish because of the degree bounds.
+After multiplication by $`b^{r_1 + \cdots + r_n}` these are linear equations with coefficients in
+the ring of integers of $`\mathbb{Q}(\alpha)`. By
+{name}`TauCeti.card_filter_sum_div_le_mul_one_sub_le` there are at most
+$`\prod_i (r_i + 1) \exp(-\varepsilon^2 n / 2)` of them, so $`d` times their number is at most half
+the number of unknowns, and Siegel's lemma
+{name}`NumberField.exists_ne_zero_int_vec_abs_le_of_house_le` gives a small nonzero integer
+solution.
 
 ## Main results
 
-* `TauCeti.exists_roth_auxiliary_polynomial`: Roth's auxiliary polynomial, for an element `α`
-  of any field of characteristic zero.
+* {forward}`TauCeti.exists_roth_auxiliary_polynomial`: Roth's auxiliary polynomial, for an element
+  $`\alpha` of any field of characteristic zero.
 
 ## Implementation notes
 
-Pottmeyer assumes `0 < ε < 1` and `exp (ε² n / 4) ≥ 2 d`. The counting estimate used here has
-the exponent `ε² n / 2`, so the weaker hypothesis `exp (ε² n / 2) ≥ 2 d` suffices, and no upper
-bound on `ε` is needed.
+Pottmeyer assumes $`0 < \varepsilon < 1` and $`\exp(\varepsilon^2(n) / 4) \ge 2 d`. The counting
+estimate used here has the exponent $`\varepsilon^2 n / 2`, so the weaker hypothesis
+$`\exp(\varepsilon^2(n) / 2) \ge 2 d` suffices, and no upper bound on $`\varepsilon` is needed.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §2.6, Theorem 2.6.5.
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 3, Theorem 3.20 (Siegel's
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 3, Theorem 3.20 (Siegel's
   lemma), and ch. 6, Lemma 6.10 (Thue's one-variable auxiliary polynomials, whose reduction to
-  `ℚ(α)` is followed here).
+  $`\mathbb{Q}(\alpha)` is followed here).
 -/
 
 public section
@@ -68,7 +76,7 @@ namespace TauCeti
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
 
 /-- The bound of Siegel's lemma for the linear system of Roth's auxiliary polynomial: if
-`2 D ≤ N ≤ 2 ^ R` and `R ≥ 1`, then `(3 N (2 b H) ^ R) ^ (D / (N - D)) ≤ (12 b H) ^ R`. -/
+$`2 D \le N \le 2^R` and $`R \ge 1`, then $`(3 N (2 b H)^R)^{D / (N - D)} \le (12 b H)^R`. -/
 private theorem rpow_div_sub_le {N R b : ℕ} {D H : ℝ} (hb : 0 < b) (hH : 1 ≤ H) (hN : 0 < N)
     (hDN : 2 * D ≤ N) (hNR : N ≤ 2 ^ R) (hR : 1 ≤ R) :
     (3 * N * (2 * b * H) ^ R : ℝ) ^ (D / (N - D)) ≤ (12 * b * H) ^ R := by
@@ -88,10 +96,10 @@ private theorem rpow_div_sub_le {N R b : ℕ} {D H : ℝ} (hb : 0 < b) (hH : 1 �
         · exact_mod_cast hNR
     _ = (12 * b * H) ^ R := by rw [← mul_pow, ← mul_pow]; ring_nf
 
-/-- The linear system of Roth's auxiliary polynomial, over `𝓞 K`: for every finite set `rows` of
-jet orders, the equation for `d` multiplied by `b ^ R`, with `R = ∑ᵢ rᵢ`, has integral coefficients
-`a d μ` at the unknown coefficient of `X ^ μ`, and these are bounded by `(2 b max (1, ⌈α⌉)) ^ R`
-in house. -/
+/-- The linear system of Roth's auxiliary polynomial, over {lean}`𝓞 K`: for every finite set
+{lean}`rows` of jet orders, the equation for $`d` multiplied by $`b^R`, with $`R = \sum_i r_i`, has
+integral coefficients $`a d \mu` at the unknown coefficient of $`X^{\mu}`, and these are bounded by
+$`(2 b \max (1, \lceil\alpha\rceil))^R` in house. -/
 private theorem exists_matrix_hasseDerivRow_house_le [NumberField K] (α : K) {b : ℕ}
     (hbα : IsIntegral ℤ ((b : K) * α)) (r : ι → ℕ) (rows : Finset (ι → ℕ)) :
     ∃ a : Matrix rows (∀ i, Fin (r i + 1)) (𝓞 K),
@@ -128,7 +136,7 @@ private theorem exists_matrix_hasseDerivRow_house_le [NumberField K] (α : K) {b
   rw [he_eq]
   exact house_natCast_mul_pow_mul_pow_le α (hchoose d μ) (hdeg d μ)
 
-/-- Roth's auxiliary polynomial over a number field `K`, in which `α` lies. -/
+/-- Roth's auxiliary polynomial over a number field {lean}`K`, in which {lean}`α` lies. -/
 private theorem exists_roth_auxiliary_polynomial_of_numberField [NumberField K] (α : K) {b : ℕ}
     (hb : 0 < b) (hbα : IsIntegral ℤ ((b : K) * α)) {ε : ℝ} (hε : 0 ≤ ε)
     (hn : 2 * (finrank ℚ K : ℝ) ≤ exp (ε ^ 2 * Fintype.card ι / 2)) {r : ι → ℕ}
@@ -191,13 +199,15 @@ private theorem exists_roth_auxiliary_polynomial_of_numberField [NumberField K] 
     · rw [coeff_ofBox_of_not_le x hm]
       simp
 
-/-- **Roth's auxiliary polynomial** (Pottmeyer, Theorem 2.6.5). Let `α` be an algebraic number
-of degree `d` in a field of characteristic zero, and let `b ≥ 1` be an integer such that `b α` is
-integral over `ℤ`. Let `ε ≥ 0` and let `ι` be a finite set of `n` variables with
-`2 d ≤ exp (ε² n / 2)`. For all positive integers `rᵢ`, `i ∈ ι`, there is a nonzero
-`P ∈ ℤ[Xᵢ : i ∈ ι]` with `deg_{Xᵢ} P ≤ rᵢ`, whose index at `(α, …, α)` with weights `r` is at
-least `(n / 2) (1 - ε)`, and whose coefficients have absolute value at most
-`(12 b max(1, ⌈α⌉)) ^ (∑ᵢ rᵢ)`, where `⌈α⌉` is the house of `α`. -/
+/-- *Roth's auxiliary polynomial* (Pottmeyer, Theorem 2.6.5). Let {lean}`α` be an algebraic number
+of degree $`d` in a field of characteristic zero, and let $`b \ge 1` be an integer such that
+$`b \alpha` is integral over $`\mathbb{Z}`. Let $`\varepsilon \ge 0` and let {lean}`ι` be a finite
+set of $`n` variables with $`2 d \le \exp(\varepsilon^2(n) / 2)`. For all positive integers $`r_i`,
+$`i \in \iota`, there is a nonzero $`P \in \mathbb{Z}[X_i : i \in \iota]` with
+$`\deg_{X_i} P \le r_i`, whose index at $`(\alpha, \ldots, \alpha)` with weights {lean}`r` is at
+least $`(n / 2) (1 - \varepsilon)`, and whose coefficients have absolute value at most
+$`(12 b \max(1, \lceil\alpha\rceil))^{\sum_i r_i}`, where $`\lceil\alpha\rceil` is the house of
+{lean}`α`. -/
 theorem exists_roth_auxiliary_polynomial {F : Type*} [Field F] [CharZero F] {α : F} {b : ℕ}
     (hb : 0 < b) (hbα : IsIntegral ℤ ((b : F) * α)) {ε : ℝ} (hε : 0 ≤ ε)
     (hn : 2 * ((minpoly ℚ α).natDegree : ℝ) ≤ exp (ε ^ 2 * Fintype.card ι / 2)) {r : ι → ℕ}

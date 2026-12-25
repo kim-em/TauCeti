@@ -8,25 +8,28 @@ module
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Basic
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
+set_option doc.verso true
+
 /-!
 # Partial quotients and the irrationality exponent
 
-For an irrational real number `ξ = [a₀; a₁, a₂, …]`, with convergent denominators `qₖ`,
-the irrationality exponent is `2 + limsup log(aₖ₊₁) / log(qₖ)` in `ℝ≥0∞`.
+For an irrational real number $`\xi = [a_0; a_1, a_2, \ldots]`, with convergent denominators $`q_k`,
+the irrationality exponent is $`2 + \limsup \log(a_{k+1}) / \log(q_k)` in $`\mathbb{R}\ge0\infty`.
 This completes the denominator-growth formula with a formula in the continued-fraction
 digits themselves, including unbounded limit superior.
 
-We use Mathlib's partial denominators: `(GenContFract.of ξ).partDens.get? k` is
-`some aₖ₊₁`. The default `1` in the statement is never used for irrational `ξ`.
-The terms with `qₖ = 1` are assigned `0` by real division and do not affect the limit superior.
-The recurrence gives `aₖ₊₁ qₖ ≤ qₖ₊₁ ≤ 2 aₖ₊₁ qₖ`, so the two logarithmic growth
-sequences differ by `1` and an error bounded by `log 2 / log qₖ`, which tends to zero.
+We use Mathlib's partial denominators:
+{lean}`fun (ξ : ℝ) (k : ℕ) => (GenContFract.of ξ).partDens.get? k` (applied to $`\xi` and $`k`) is
+$`\operatorname{some}(a_{k+1})`. The default $`1` in the statement is never used for irrational
+$`\xi`. The terms with $`q_k = 1` are assigned $`0` by real division and do not affect the limit
+superior. The recurrence gives $`a_{k+1} q_k \le q_{k+1} \le 2 a_{k+1} q_k`, so the two logarithmic
+growth sequences differ by $`1` and an error bounded by $`\log 2 / \log q_k`, which tends to zero.
 
 ## References
 
-* J. Sondow, *Irrationality measures, irrationality bases, and a theorem of Jarnik*,
+* J. Sondow, _Irrationality measures, irrationality bases, and a theorem of Jarnik_,
   §3, Theorem 1.
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 1, Exercise 1.7.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 1, Exercise 1.7.
 -/
 
 public section
@@ -69,10 +72,10 @@ private theorem log_den_convergent_bounds (hξ : Irrational ξ) {k : ℕ}
     nlinarith [div_mul_cancel₀ (Real.log gp.b) hlq.ne',
       div_mul_cancel₀ (Real.log 2) hlq.ne']
 
-/-- **The irrationality exponent through partial quotients** (Sondow, Theorem 1).
-For `ξ = [a₀; a₁, …]` irrational, `μ(ξ) = 2 + limsup log(aₖ₊₁) / log(qₖ)`.
-The limit superior is taken in `ℝ≥0∞`, so the formula includes Liouville numbers.
-Mathlib indexes `aₖ₊₁` as the `k`-th partial denominator. -/
+/-- *The irrationality exponent through partial quotients* (Sondow, Theorem 1).
+For $`\xi = [a_0; a_1, \ldots]` irrational, $`\mu(\xi) = 2 + \limsup \log(a_{k+1}) / \log(q_k)`.
+The limit superior is taken in $`\mathbb{R}\ge0\infty`, so the formula includes Liouville numbers.
+Mathlib indexes $`a_{k+1}` as the $`k`-th partial denominator. -/
 theorem _root_.Irrational.irrationalityExponent_eq_two_add_limsup (hξ : Irrational ξ) :
     irrationalityExponent ξ = 2 + limsup (fun k : ℕ ↦ ENNReal.ofReal
       (Real.log (((of ξ).partDens.get? k).getD 1) / Real.log (ξ.convergent k).den)) atTop := by

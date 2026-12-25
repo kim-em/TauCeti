@@ -16,9 +16,10 @@ set_option doc.verso true
 /-!
 # Symmetric powers of semisimple representations of the archimedean Weil groups
 
-For every $`m`, the $`m`-th symmetric power `w ↦ Sym^m (r w)` of a semisimple finite-dimensional
-complex representation $`r` of $`W_{\mathbb{C}} = \mathbb{C}^x` or of `W_ℝ = ℂˣ ⊔ jℂˣ` is again
-semisimple, and has dimension $`\operatorname{binom}(n + m - 1, m)` when $`r` has dimension $`n`
+For every $`m`, the $`m`-th symmetric power $`w \mapsto \operatorname{Sym}^m(r(w))` of a semisimple
+finite-dimensional complex representation $`r` of $`W_{\mathbb{C}} = \mathbb{C}^x` or of
+$`W_{\mathbb{R}} = \mathbb{C}^\times \sqcup j\mathbb{C}^\times` is again semisimple, and has
+dimension $`\operatorname{binom}(n + m - 1, m)` when $`r` has dimension $`n`
 ({name}`SymmetricPower.finrank_eq_choose`).
 
 For $`W_{\mathbb{C}}` this is {name}`Representation.isSemisimpleRepresentation_symmetricPower`:
@@ -31,10 +32,13 @@ restriction to a normal subgroup whose index is invertible detects semisimplicit
 invertible in $`\mathbb{C}`. Symmetric powers commute with restriction, so the $`W_{\mathbb{C}}`
 case gives the $`W_{\mathbb{R}}` case.
 
-For a continuous representation `ρ : TauCeti.ContinuousRep W ℂ V` of $`W = W_{\mathbb{C}}` or
-$`W_{\mathbb{R}}` on a space with its module topology, the symmetric power `ρ.symmetricPower m` is
-again continuous (`TauCeti.ContinuousRep.symmetricPower`), and semisimplicity of its underlying
-representation follows from `TauCeti.ContinuousRep.isSemisimpleRepresentation_symmetricPower`
+For a continuous complex representation $`\rho` of $`W = W_{\mathbb{C}}` or $`W_{\mathbb{R}}` on
+a space $`V` with its module topology (a term of
+{name (scope := "TauCeti.RepresentationTheory.Continuous.ContinuousRep.SymmetricPower")}`TauCeti.ContinuousRep`
+over $`\mathbb{C}`), the symmetric power $`\operatorname{Sym}^m \rho` is again continuous
+({name (scope := "TauCeti.RepresentationTheory.Continuous.ContinuousRep.SymmetricPower")}`TauCeti.ContinuousRep.symmetricPower`),
+and semisimplicity of its underlying representation follows from
+{name (scope := "TauCeti.RepresentationTheory.Continuous.ContinuousRep.SymmetricPower")}`TauCeti.ContinuousRep.isSemisimpleRepresentation_symmetricPower`
 together with {name}`Representation.isSemisimpleRepresentation_symmetricPower` (for
 $`W_{\mathbb{C}}`) or
 {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.isSemisimpleRepresentation_symmetricPower` (for

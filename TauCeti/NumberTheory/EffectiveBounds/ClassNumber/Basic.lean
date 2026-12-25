@@ -10,36 +10,44 @@ public import TauCeti.NumberTheory.EffectiveBounds.IdealCount.Basic
 public import TauCeti.Algebra.Group.ElementaryTwoQuotient.Basic
 import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
 import TauCeti.NumberTheory.EffectiveBounds.UnitSquares.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An effective class-number bound
 
-For a number field `F` of degree `n`, the class number is bounded by
+For a number field $`F` of degree $`n`, the class number is bounded by
 
-`h_F ≤ |d_F| · 4ⁿ`.
+$`h_F \le |d_F| \cdot 4^n`.
 
-By Mathlib's Minkowski bound (`NumberField.exists_ideal_in_class_of_norm_le`) every ideal
-class contains an integral ideal of norm at most `(4/π)^s · (n!/nⁿ) · √|d_F| ≤ √|d_F|`, so the
-classes inject into the ideals of norm `≤ √|d_F|`, of which there are at most `|d_F| · 2ⁿ` by
-`card_ideal_absNorm_le`.
+By Mathlib's Minkowski bound ({name}`NumberField.exists_ideal_in_class_of_norm_le`) every ideal
+class contains an integral ideal of norm at most
+$`(4/\pi)^s \cdot (n!/n^n) \cdot \sqrt{|}d_F| \le \sqrt{|}d_F|`, so the classes inject into the
+ideals of norm $`\le \sqrt{|}d_F|`, of which there are at most $`|d_F| \cdot 2^n` by
+{name (full := NumberField.card_ideal_absNorm_le)}`card_ideal_absNorm_le`.
 
 ## Main result
 
-* `NumberField.classNumber_le_bound`: `h_F ≤ |d_F| · 4^[F:ℚ]`.
-* `NumberField.classNumber_le_of_abs_discr_le_of_finrank_le`: the monotone
+* {forward}`NumberField.classNumber_le_bound`: $`h_F \le |d_F| \cdot 4^{[F:\mathbb{Q}]}`.
+* {forward}`NumberField.classNumber_le_of_abs_discr_le_of_finrank_le`: the monotone
   corollary from separate discriminant and degree bounds.
 
 The remaining declarations package this bound with the unit-square index bound
-`NumberField.units_sq_index_le`. The `classNumber_mul_units_sq_index_le` family records
-the product estimate `h_F · [O_F^× : (O_F^×)²] ≤ |d_F| · 8^[F:ℚ]` (and the same for the
+{name}`NumberField.units_sq_index_le`. The
+{forward (full := NumberField.classNumber_mul_units_sq_index_le)}`classNumber_mul_units_sq_index_le`
+family records the product estimate
+$`h_F \cdot [O_F^\times : (O_F^\times)^2] \le |d_F| \cdot 8^{[F:\mathbb{Q}]}` (and the same for the
 elementary-2 quotient), and the quadratic square-root specializations
-`classNumber_le_of_sq_intCast`, `classNumber_le_natAbs_of_sq_intCast`, and
-`classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast` compose these with the quadratic
-discriminant bound `NumberField.abs_discr_le_of_sq_intCast` to turn a square-root model
-`x² = a ∈ ℤ` of a quadratic field directly into `h_K ≤ 64·|a|` and
-`h_K · [O_K^× : (O_K^×)²] ≤ 256·|a|`.
-`NumberField.WorkedExamples.classNumber_adjoinRoot_sqrt_neg_five_le` applies the first of these to
-`ℚ(√-5)`.
+{forward (full := NumberField.classNumber_le_of_sq_intCast)}`classNumber_le_of_sq_intCast`,
+{forward (full := NumberField.classNumber_le_natAbs_of_sq_intCast)}`classNumber_le_natAbs_of_sq_intCast`,
+and
+{forward (full := NumberField.classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast)}`classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast`
+compose these with the quadratic discriminant bound {name}`NumberField.abs_discr_le_of_sq_intCast`
+to turn a square-root model $`x^2 = a \in \mathbb{Z}` of a quadratic field directly into
+$`h_K \le 64\cdot|a|` and $`h_K \cdot [O_K^\times : (O_K^\times)^2] \le 256\cdot|a|`.
+{name (scope := "TauCeti.NumberTheory.EffectiveBounds.WorkedExamples")}`NumberField.WorkedExamples.classNumber_adjoinRoot_sqrt_neg_five_le`
+applies the first of these to $`\mathbb{Q}(\sqrt{-}5)`.
 
 ## Provenance
 
@@ -56,8 +64,8 @@ open Module
 
 namespace NumberField
 
-/-- The squared Minkowski covolume factor, times `2 ^ n`, is at most `4 ^ n` whenever
-`2 * s ≤ n`. -/
+/-- The squared Minkowski covolume factor, times $`2^n`, is at most $`4^n` whenever
+$`2 \cdot s \le n`. -/
 private lemma minkowski_factor_sq_mul_two_pow_le_four_pow {n s : ℕ} (h : 2 * s ≤ n) :
     (4 / Real.pi) ^ (2 * s) * ((n.factorial / n ^ n : ℝ)) ^ 2 * 2 ^ n ≤ 4 ^ n := by
   refine le_trans (mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (by positivity) ?_)
@@ -75,8 +83,8 @@ private lemma minkowski_factor_sq_mul_two_pow_le_four_pow {n s : ℕ} (h : 2 * s
     gcongr <;> norm_num
     linarith
 
-/-- **Class number bound.** The class number of a number field `F` is at most
-`|discr F| * 4 ^ [F : ℚ]`. -/
+/-- *Class number bound.* The class number of a number field {lean}`F` is at most
+$`|\operatorname{discr}(F)| \cdot 4^{[F : \mathbb{Q}]}`. -/
 theorem classNumber_le_bound (F : Type*) [Field F] [NumberField F] :
     (classNumber F : ℝ) ≤
       |(discr F : ℝ)| * 4 ^ finrank ℚ F := by
@@ -117,10 +125,10 @@ theorem classNumber_le_bound (F : Type*) [Field F] [NumberField F] :
     have := InfinitePlace.card_add_two_mul_card_eq_rank F
     exact minkowski_factor_sq_mul_two_pow_le_four_pow (by linarith)
 
-/-- If a number field has discriminant bounded by `D` and degree bounded by `n`, then its class
-number is bounded by `D * 4^n`.
+/-- If a number field has discriminant bounded by {lean}`D` and degree bounded by {lean}`n`, then
+its class number is bounded by $`D \cdot 4^n`.
 
-This is the monotone form of `NumberField.classNumber_le_bound`, useful when the
+This is the monotone form of {name}`NumberField.classNumber_le_bound`, useful when the
 discriminant and degree have already been bounded separately. -/
 theorem classNumber_le_of_abs_discr_le_of_finrank_le (F : Type*) [Field F] [NumberField F]
     {D : ℝ} {n : ℕ} (hD : |(discr F : ℝ)| ≤ D) (hn : finrank ℚ F ≤ n) :
@@ -134,12 +142,12 @@ theorem classNumber_le_of_abs_discr_le_of_finrank_le (F : Type*) [Field F] [Numb
       · exact le_trans (abs_nonneg (discr F : ℝ)) hD
       · norm_num
 
-/-- A version of `classNumber_le_of_abs_discr_le_of_finrank_le` with a natural-number
+/-- A version of {name}`classNumber_le_of_abs_discr_le_of_finrank_le` with a natural-number
 discriminant bound and a natural-number conclusion.
 
-Here `|NumberField.discr F|` is the integer absolute value of the discriminant, compared with
-the natural-number bound `D` coerced to `ℤ`, so this is the form to use when the available
-discriminant estimate is stated in `ℕ`. -/
+Here {lean}`|NumberField.discr F|` is the integer absolute value of the discriminant, compared with
+the natural-number bound {lean}`D` coerced to $`\mathbb{Z}`, so this is the form to use when the
+available discriminant estimate is stated in $`\mathbb{N}`. -/
 theorem classNumber_le_nat_of_abs_discr_le_of_finrank_le (F : Type*) [Field F] [NumberField F]
     {D n : ℕ} (hD : |discr F| ≤ D) (hn : finrank ℚ F ≤ n) :
     classNumber F ≤ D * 4 ^ n := by
@@ -148,13 +156,13 @@ theorem classNumber_le_nat_of_abs_discr_le_of_finrank_le (F : Type*) [Field F] [
     exact_mod_cast hD
   exact_mod_cast classNumber_le_of_abs_discr_le_of_finrank_le F hD_real hn
 
-/-- If `|d_F| ≤ D`, then `h_F ≤ D * 4^[F:ℚ]`. -/
+/-- If $`|d_F| \le D`, then $`h_F \le D \cdot 4^{[F:\mathbb{Q}]}`. -/
 theorem classNumber_le_of_abs_discr_le (F : Type*) [Field F] [NumberField F] {D : ℝ}
     (hD : |(discr F : ℝ)| ≤ D) :
     (classNumber F : ℝ) ≤ D * 4 ^ finrank ℚ F :=
   classNumber_le_of_abs_discr_le_of_finrank_le F hD le_rfl
 
-/-- Natural-number version of `classNumber_le_of_abs_discr_le`. -/
+/-- Natural-number version of {name}`classNumber_le_of_abs_discr_le`. -/
 theorem classNumber_le_nat_of_abs_discr_le (F : Type*) [Field F] [NumberField F] {D : ℕ}
     (hD : |discr F| ≤ D) :
     classNumber F ≤ D * 4 ^ finrank ℚ F :=
@@ -170,8 +178,8 @@ private lemma four_pow_mul_two_pow (n : ℕ) : 4 ^ n * 2 ^ n = 8 ^ n := by
   rw [← mul_pow]
   norm_num
 
-/-- **Class-number/unit-square product bound.** For a number field `F`, the product of its class
-number and the index of squares in its unit group is at most `|d_F| * 8^[F:ℚ]`. -/
+/-- *Class-number/unit-square product bound.* For a number field {lean}`F`, the product of its class
+number and the index of squares in its unit group is at most $`|d_F| \cdot 8^{[F:\mathbb{Q}]}`. -/
 theorem classNumber_mul_units_sq_index_le (F : Type*) [Field F] [NumberField F] :
     classNumber F * (Subgroup.square (𝓞 F)ˣ).index ≤
       (discr F).natAbs * 8 ^ finrank ℚ F := by
@@ -187,9 +195,9 @@ theorem classNumber_mul_units_sq_index_le (F : Type*) [Field F] [NumberField F] 
     _ = (discr F).natAbs * 8 ^ finrank ℚ F := by
       rw [mul_assoc, four_pow_mul_two_pow]
 
-/-- Monotone form of `NumberField.classNumber_mul_units_sq_index_le`: if `|d_F| ≤ D`
-and `[F : ℚ] ≤ n`, then
-`h_F * [O_F^× : (O_F^×)^2] ≤ D * 8^n`. -/
+/-- Monotone form of {name}`NumberField.classNumber_mul_units_sq_index_le`: if $`|d_F| \le D`
+and $`[F : \mathbb{Q}] \le n`, then
+$`h_F \cdot [O_F^\times : (O_F^\times)^2] \le D \cdot 8^n`. -/
 theorem classNumber_mul_units_sq_index_le_of_abs_discr_le_of_finrank_le
     (F : Type*) [Field F] [NumberField F] {D n : ℕ}
     (hD : |discr F| ≤ D) (hn : finrank ℚ F ≤ n) :
@@ -204,16 +212,16 @@ theorem classNumber_mul_units_sq_index_le_of_abs_discr_le_of_finrank_le
     _ = D * 8 ^ n := by
       rw [mul_assoc, four_pow_mul_two_pow]
 
-/-- If `|d_F| ≤ D`, then
-`h_F * [O_F^× : (O_F^×)^2] ≤ D * 8^[F:ℚ]`. -/
+/-- If $`|d_F| \le D`, then
+$`h_F \cdot [O_F^\times : (O_F^\times)^2] \le D \cdot 8^{[F:\mathbb{Q}]}`. -/
 theorem classNumber_mul_units_sq_index_le_of_abs_discr_le
     (F : Type*) [Field F] [NumberField F] {D : ℕ} (hD : |discr F| ≤ D) :
     classNumber F * (Subgroup.square (𝓞 F)ˣ).index ≤
       D * 8 ^ finrank ℚ F :=
   classNumber_mul_units_sq_index_le_of_abs_discr_le_of_finrank_le F hD le_rfl
 
-/-- If `[F : ℚ] ≤ n`, then
-`h_F * [O_F^× : (O_F^×)^2] ≤ |d_F| * 8^n`. -/
+/-- If $`[F : \mathbb{Q}] \le n`, then
+$`h_F \cdot [O_F^\times : (O_F^\times)^2] \le |d_F| \cdot 8^n`. -/
 theorem classNumber_mul_units_sq_index_le_of_finrank_le
     (F : Type*) [Field F] [NumberField F] {n : ℕ} (hn : finrank ℚ F ≤ n) :
     classNumber F * (Subgroup.square (𝓞 F)ˣ).index ≤
@@ -222,15 +230,15 @@ theorem classNumber_mul_units_sq_index_le_of_finrank_le
     (abs_discr_le_natAbs F) hn
 
 /-- The same product bound expressed using the elementary-2 quotient of units:
-`h_F * #(O_F^×/(O_F^×)^2) ≤ |d_F| * 8^[F:ℚ]`. -/
+$`h_F \cdot \#(O_F^\times/(O_F^\times)^2) \le |d_F| \cdot 8^{[F:\mathbb{Q}]}`. -/
 theorem classNumber_mul_card_units_elementaryTwoQuotient_le (F : Type*) [Field F] [NumberField F] :
     classNumber F * Nat.card (TauCeti.ElementaryTwoQuotient (𝓞 F)ˣ) ≤
       (discr F).natAbs * 8 ^ finrank ℚ F := by
   rw [TauCeti.card_elementaryTwoQuotient_eq_index_square]
   exact classNumber_mul_units_sq_index_le F
 
-/-- Monotone elementary-2 quotient form: if `|d_F| ≤ D` and `[F : ℚ] ≤ n`, then
-`h_F * #(O_F^×/(O_F^×)^2) ≤ D * 8^n`. -/
+/-- Monotone elementary-2 quotient form: if $`|d_F| \le D` and $`[F : \mathbb{Q}] \le n`, then
+$`h_F \cdot \#(O_F^\times/(O_F^\times)^2) \le D \cdot 8^n`. -/
 theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_abs_discr_le_of_finrank_le
     (F : Type*) [Field F] [NumberField F] {D n : ℕ}
     (hD : |discr F| ≤ D) (hn : finrank ℚ F ≤ n) :
@@ -239,8 +247,8 @@ theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_abs_discr_le_of_f
   rw [TauCeti.card_elementaryTwoQuotient_eq_index_square]
   exact classNumber_mul_units_sq_index_le_of_abs_discr_le_of_finrank_le F hD hn
 
-/-- If `|d_F| ≤ D`, then
-`h_F * #(O_F^×/(O_F^×)^2) ≤ D * 8^[F:ℚ]`. -/
+/-- If $`|d_F| \le D`, then
+$`h_F \cdot \#(O_F^\times/(O_F^\times)^2) \le D \cdot 8^{[F:\mathbb{Q}]}`. -/
 theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_abs_discr_le
     (F : Type*) [Field F] [NumberField F] {D : ℕ} (hD : |discr F| ≤ D) :
     classNumber F * Nat.card (TauCeti.ElementaryTwoQuotient (𝓞 F)ˣ) ≤
@@ -248,8 +256,8 @@ theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_abs_discr_le
   rw [TauCeti.card_elementaryTwoQuotient_eq_index_square]
   exact classNumber_mul_units_sq_index_le_of_abs_discr_le F hD
 
-/-- If `[F : ℚ] ≤ n`, then
-`h_F * #(O_F^×/(O_F^×)^2) ≤ |d_F| * 8^n`. -/
+/-- If $`[F : \mathbb{Q}] \le n`, then
+$`h_F \cdot \#(O_F^\times/(O_F^\times)^2) \le |d_F| \cdot 8^n`. -/
 theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_finrank_le
     (F : Type*) [Field F] [NumberField F] {n : ℕ} (hn : finrank ℚ F ≤ n) :
     classNumber F * Nat.card (TauCeti.ElementaryTwoQuotient (𝓞 F)ˣ) ≤
@@ -259,11 +267,11 @@ theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_finrank_le
 
 /-! ### Quadratic square-root specializations
 
-For a quadratic number field `K = ℚ(x)` presented by an algebraic-integer square root
-`x² = a ∈ ℤ` with `x ∉ ℚ`, the quadratic discriminant bound
-`NumberField.abs_discr_le_of_sq_intCast` gives `|d_K| ≤ 4·|a|`, and composing it with the
-bounds above yields the closed forms `h_K ≤ 64·|a|` and
-`h_K · [O_K^× : (O_K^×)²] ≤ 256·|a|`. -/
+For a quadratic number field $`K = \mathbb{Q}(x)` presented by an algebraic-integer square root
+$`x^2 = a \in \mathbb{Z}` with $`x \notin \mathbb{Q}`, the quadratic discriminant bound
+{name}`NumberField.abs_discr_le_of_sq_intCast` gives $`|d_K| \le 4\cdot|a|`, and composing it with
+the bounds above yields the closed forms $`h_K \le 64\cdot|a|` and
+$`h_K \cdot [O_K^\times : (O_K^\times)^2] \le 256\cdot|a|`. -/
 
 private lemma intCast_four_mul_natAbs (a : ℤ) : ((4 * a.natAbs : ℕ) : ℤ) = 4 * |a| := by
   rw [Nat.cast_mul, Int.abs_eq_natAbs]
@@ -277,10 +285,10 @@ private lemma four_mul_natAbs_mul_eight_sq (a : ℤ) :
     4 * a.natAbs * 8 ^ 2 = 256 * a.natAbs := by
   omega
 
-/-- **Quadratic square-root class-number bound.** If `K` is a quadratic number field
-generated by an algebraic integer `x` with `x² = a ∈ ℤ` and `x ∉ ℚ`, then
-`h_K ≤ 64·|a|`. This is the specialization of the general effective class-number bound
-using the square-root discriminant estimate `|d_K| ≤ 4·|a|` and `[K : ℚ] = 2`. -/
+/-- *Quadratic square-root class-number bound.* If {lean}`K` is a quadratic number field generated
+by an algebraic integer {lean}`x` with $`x^2 = a \in \mathbb{Z}` and $`x \notin \mathbb{Q}`, then
+$`h_K \le 64\cdot|a|`. This is the specialization of the general effective class-number bound using
+the square-root discriminant estimate $`|d_K| \le 4\cdot|a|` and $`[K : \mathbb{Q}] = 2`. -/
 theorem classNumber_le_of_sq_intCast {K : Type*} [Field K] [NumberField K]
     {x : K} {a : ℤ} (hfin : finrank ℚ K = 2)
     (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) :
@@ -292,9 +300,9 @@ theorem classNumber_le_of_sq_intCast {K : Type*} [Field K] [NumberField K]
     classNumber_le_of_abs_discr_le_of_finrank_le K hD (le_of_eq hfin)
   nlinarith [hclass]
 
-/-- Natural-number form of `NumberField.classNumber_le_of_sq_intCast`:
-for a quadratic number field generated by an algebraic integer square root `x² = a`,
-`h_K ≤ 64 * a.natAbs`. -/
+/-- Natural-number form of {name}`NumberField.classNumber_le_of_sq_intCast`:
+for a quadratic number field generated by an algebraic integer square root $`x^2 = a`,
+$`h_K \le 64 \cdot |a|`. -/
 theorem classNumber_le_natAbs_of_sq_intCast {K : Type*} [Field K] [NumberField K]
     {x : K} {a : ℤ} (hfin : finrank ℚ K = 2)
     (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) :
@@ -307,18 +315,19 @@ theorem classNumber_le_natAbs_of_sq_intCast {K : Type*} [Field K] [NumberField K
   rw [← four_mul_natAbs_mul_four_sq]
   exact hclass
 
-/-- A version of `NumberField.classNumber_le_of_sq_intCast` with a separate
-natural-number bound for `|a|`. -/
+/-- A version of {name}`NumberField.classNumber_le_of_sq_intCast` with a separate
+natural-number bound for $`|a|`. -/
 theorem classNumber_le_of_sq_intCast_of_natAbs_le {K : Type*} [Field K] [NumberField K]
     {x : K} {a : ℤ} {A : ℕ} (hfin : finrank ℚ K = 2)
     (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) (hA : a.natAbs ≤ A) :
     classNumber K ≤ 64 * A :=
   (classNumber_le_natAbs_of_sq_intCast hfin hx2 hx).trans (Nat.mul_le_mul_left 64 hA)
 
-/-- **Quadratic square-root class-number/unit-square product bound.** If `K` is a quadratic
-number field generated by an algebraic integer `x` with `x² = a ∈ ℤ` and `x ∉ ℚ`, then
-`h_K * [O_K^× : (O_K^×)^2] ≤ 256 * |a|`. This is the specialization of the general product
-bound using `|d_K| ≤ 4 * |a|` and `[K : ℚ] = 2`. -/
+/-- *Quadratic square-root class-number/unit-square product bound.* If {lean}`K` is a quadratic
+number field generated by an algebraic integer {lean}`x` with $`x^2 = a \in \mathbb{Z}` and
+$`x \notin \mathbb{Q}`, then $`h_K \cdot [O_K^\times : (O_K^\times)^2] \le 256 \cdot |a|`. This is
+the specialization of the general product bound using $`|d_K| \le 4 \cdot |a|` and
+$`[K : \mathbb{Q}] = 2`. -/
 theorem classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast
     {K : Type*} [Field K] [NumberField K] {x : K} {a : ℤ}
     (hfin : finrank ℚ K = 2) (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) :
@@ -332,8 +341,8 @@ theorem classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast
   exact hprod
 
 /-- A version of
-`NumberField.classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast` with a separate
-natural-number bound for `|a|`. -/
+{name}`NumberField.classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast` with a separate
+natural-number bound for $`|a|`. -/
 theorem classNumber_mul_units_sq_index_le_of_sq_intCast_of_natAbs_le
     {K : Type*} [Field K] [NumberField K] {x : K} {a : ℤ} {A : ℕ}
     (hfin : finrank ℚ K = 2) (hx2 : x ^ 2 = algebraMap ℤ K a)
@@ -342,10 +351,11 @@ theorem classNumber_mul_units_sq_index_le_of_sq_intCast_of_natAbs_le
   (classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast hfin hx2 hx).trans
     (Nat.mul_le_mul_left 256 hA)
 
-/-- **Quadratic square-root elementary-2 quotient product bound.** If `K` is a quadratic number
-field generated by an algebraic integer `x` with `x² = a ∈ ℤ` and `x ∉ ℚ`, then
-`h_K * #(O_K^×/(O_K^×)^2) ≤ 256 * |a|`. This is the elementary-2 quotient form of
-`NumberField.classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast`. -/
+/-- *Quadratic square-root elementary-2 quotient product bound.* If {lean}`K` is a quadratic number
+field generated by an algebraic integer {lean}`x` with $`x^2 = a \in \mathbb{Z}` and
+$`x \notin \mathbb{Q}`, then $`h_K \cdot \#(O_K^\times/(O_K^\times)^2) \le 256 \cdot |a|`. This is
+the elementary-2 quotient form of
+{name}`NumberField.classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast`. -/
 theorem classNumber_mul_card_units_elementaryTwoQuotient_le_natAbs_of_sq_intCast
     {K : Type*} [Field K] [NumberField K] {x : K} {a : ℤ}
     (hfin : finrank ℚ K = 2) (hx2 : x ^ 2 = algebraMap ℤ K a) (hx : x ∉ (algebraMap ℚ K).range) :
@@ -355,8 +365,8 @@ theorem classNumber_mul_card_units_elementaryTwoQuotient_le_natAbs_of_sq_intCast
   exact classNumber_mul_units_sq_index_le_natAbs_of_sq_intCast hfin hx2 hx
 
 /-- A version of
-`NumberField.classNumber_mul_card_units_elementaryTwoQuotient_le_natAbs_of_sq_intCast`
-with a separate natural-number bound for `|a|`. -/
+{name}`NumberField.classNumber_mul_card_units_elementaryTwoQuotient_le_natAbs_of_sq_intCast`
+with a separate natural-number bound for $`|a|`. -/
 theorem classNumber_mul_card_units_elementaryTwoQuotient_le_of_sq_intCast_of_natAbs_le
     {K : Type*} [Field K] [NumberField K] {x : K} {a : ℤ} {A : ℕ}
     (hfin : finrank ℚ K = 2) (hx2 : x ^ 2 = algebraMap ℤ K a)

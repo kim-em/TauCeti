@@ -9,55 +9,66 @@ public import TauCeti.FieldTheory.Galois.ZpExtension
 public import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
 public import TauCeti.RingTheory.ClassGroup.RelNorm
 import TauCeti.RingTheory.ClassGroup.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm and extension of ideal classes between the layers of a `ℤ_p`-extension
+# Norm and extension of ideal classes between the layers of a $`\mathbb{Z}_p`-extension
 
-Let `L / K` be a `ℤ_p`-extension of a number field `K`, with layers `K = K₀ ⊂ K₁ ⊂ ⋯`, where
-`[Kₙ : K] = pⁿ`. Each layer is a number field. For `n ≤ m` the inclusion `Kₙ ⊆ Kₘ` induces two
-homomorphisms between the ideal class groups of the rings of integers:
+Let $`L / K` be a $`\mathbb{Z}_p`-extension of a number field $`K`, with layers
+$`K = K_0 \subset K_1 \subset \cdots`, where $`[K_n : K] = p^n`. Each layer is a number field. For
+$`n \le m` the inclusion $`K_n \subseteq K_m` induces two homomorphisms between the ideal class
+groups of the rings of integers:
 
-* the **layer norm** `ClassGroup (𝓞 Kₘ) →* ClassGroup (𝓞 Kₙ)`
-  (`TauCeti.ZpExtension.layerNorm`), the relative ideal norm `Ideal.relNorm` on ideal classes;
-* the **layer extension** `ClassGroup (𝓞 Kₙ) →* ClassGroup (𝓞 Kₘ)`
-  (`TauCeti.ZpExtension.layerExtend`), extension of ideals `I ↦ I 𝓞 Kₘ` on ideal classes.
+* the *layer norm* monoid homomorphism from $`\operatorname{ClassGroup}(\mathcal{O} K_m)` to
+  $`\operatorname{ClassGroup}(\mathcal{O} K_n)` ({forward}`TauCeti.ZpExtension.layerNorm`), the
+  relative ideal norm {name}`Ideal.relNorm` on ideal classes;
+* the *layer extension* monoid homomorphism from $`\operatorname{ClassGroup}(\mathcal{O} K_n)` to
+  $`\operatorname{ClassGroup}(\mathcal{O} K_m)` ({forward}`TauCeti.ZpExtension.layerExtend`),
+  extension of ideals $`I \mapsto I \mathcal{O} K_m` on ideal classes.
 
-Norms go down the tower and extensions go up. Iwasawa theory follows the `p`-parts of these class
+Norms go down the tower and extensions go up. Iwasawa theory follows the $`p`-parts of these class
 groups along the tower: their inverse limit along the norms and their direct limit along the
 extensions are its basic arithmetic modules. The two maps are related by
 
-* `norm ∘ extend = p ^ (m - n)` (`TauCeti.ZpExtension.layerNorm_layerExtend`), and
-* `extend ∘ norm = ν_{m,n}` (`TauCeti.ZpExtension.layerExtend_layerNorm_eq_prod_pow`), where, for
-  a topological generator `γ` of `Γ = Gal(L / K)`, the norm element
-  `ν_{m,n} = ∑_{i < p^(m-n)} γ ^ (i pⁿ)` of the group ring acts on `ClassGroup (𝓞 Kₘ)` through the
-  restrictions of `γ ^ (i pⁿ)` to `Kₘ`. Written multiplicatively, `ν_{m,n}` is a product.
+* $`\operatorname{norm} \circ \operatorname{extend} = p^{m - n}`
+  ({forward}`TauCeti.ZpExtension.layerNorm_layerExtend`), and
+* $`\operatorname{extend} \circ \operatorname{norm} = \nu_{m,n}`
+  ({forward}`TauCeti.ZpExtension.layerExtend_layerNorm_eq_prod_pow`), where, for a topological
+  generator $`\gamma` of $`\Gamma = \operatorname{Gal}(L / K)`, the norm element
+  $`\nu_{m,n} = \sum_{i < p^{m-n}} \gamma^{i p^n}` of the group ring acts on
+  $`\operatorname{ClassGroup}(\mathcal{O} K_m)` through the restrictions of $`\gamma^{i p^n}` to
+  $`K_m`. Written multiplicatively, $`\nu_{m,n}` is a product.
 
-Both maps are the identity for `n = m` and transitive along `Kₙ ⊆ Kₘ ⊆ Kₖ`.
+Both maps are the identity for $`n = m` and transitive along $`K_n \subseteq K_m \subseteq K_k`.
 
 ## Main definitions
 
-* `TauCeti.ZpExtension.layerNorm`: the norm `ClassGroup (𝓞 Kₘ) →* ClassGroup (𝓞 Kₙ)`.
-* `TauCeti.ZpExtension.layerExtend`: the extension `ClassGroup (𝓞 Kₙ) →* ClassGroup (𝓞 Kₘ)`.
+* {forward}`TauCeti.ZpExtension.layerNorm`: the norm monoid homomorphism from
+  $`\operatorname{ClassGroup}(\mathcal{O} K_m)` to $`\operatorname{ClassGroup}(\mathcal{O} K_n)`.
+* {forward}`TauCeti.ZpExtension.layerExtend`: the extension monoid homomorphism from
+  $`\operatorname{ClassGroup}(\mathcal{O} K_n)` to $`\operatorname{ClassGroup}(\mathcal{O} K_m)`.
 
 ## Main results
 
-* `TauCeti.ZpExtension.layerNorm_mk0`, `TauCeti.ZpExtension.layerExtend_mk0`: the two maps on the
-  class of a nonzero ideal are the relative norm and the extension of that ideal.
-* `TauCeti.ZpExtension.layerNorm_layerExtend`: norming an extended class raises it to the power
-  `p ^ (m - n)`.
-* `TauCeti.ZpExtension.layerExtend_layerNorm`: extending the norm of a class gives the product of
-  its conjugates under `Gal(Kₘ / Kₙ)`.
-* `TauCeti.ZpExtension.layerExtend_layerNorm_eq_prod_pow`: the same product, indexed by the powers
-  `γ ^ (i pⁿ)`, `i < p ^ (m - n)`, of a topological generator `γ`.
-* `TauCeti.ZpExtension.layerNorm_self`, `TauCeti.ZpExtension.layerExtend_self`: from a layer to
-  itself both maps are the identity.
-* `TauCeti.ZpExtension.layerNorm_layerNorm`, `TauCeti.ZpExtension.layerExtend_layerExtend`:
-  transitivity.
+* {forward}`TauCeti.ZpExtension.layerNorm_mk0`, {forward}`TauCeti.ZpExtension.layerExtend_mk0`: the
+  two maps on the class of a nonzero ideal are the relative norm and the extension of that ideal.
+* {forward}`TauCeti.ZpExtension.layerNorm_layerExtend`: norming an extended class raises it to the
+  power $`p^{m - n}`.
+* {forward}`TauCeti.ZpExtension.layerExtend_layerNorm`: extending the norm of a class gives the
+  product of its conjugates under $`\operatorname{Gal}(K_m / K_n)`.
+* {forward}`TauCeti.ZpExtension.layerExtend_layerNorm_eq_prod_pow`: the same product, indexed by the
+  powers $`\gamma^{i p^n}`, $`i < p^{m - n}`, of a topological generator $`\gamma`.
+* {forward}`TauCeti.ZpExtension.layerNorm_self`, {forward}`TauCeti.ZpExtension.layerExtend_self`:
+  from a layer to itself both maps are the identity.
+* {forward}`TauCeti.ZpExtension.layerNorm_layerNorm`,
+  {forward}`TauCeti.ZpExtension.layerExtend_layerExtend`: transitivity.
 
 ## References
 
-* R. Sharifi, *Iwasawa theory* (lecture notes), Definition 3.2.3 and Remark 2.4.3.
-* L. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 83, §13.1.
+* R. Sharifi, _Iwasawa theory_ (lecture notes), Definition 3.2.3 and Remark 2.4.3.
+* L. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., GTM 83, §13.1.
 -/
 
 public section
@@ -74,26 +85,29 @@ variable {p : ℕ} [Fact p.Prime] {K L : Type*} [Field K] [Field L] [Algebra K L
 
 variable [NumberField K]
 
-/-- Each layer of a `ℤ_p`-extension of a number field is a number field. -/
+/-- Each layer of a $`\mathbb{Z}_p`-extension of a number field is a number field. -/
 instance numberField_layer (n : ℕ) : NumberField (E.layer n) :=
   .of_module_finite K _
 
-/-- The **layer norm** `ClassGroup (𝓞 Kₘ) →* ClassGroup (𝓞 Kₙ)` for `n ≤ m`: the relative norm
-on ideal classes along the inclusion `Kₙ ⊆ Kₘ` (`TauCeti.ZpExtension.layerAlgebra`). -/
+/-- The *layer norm* monoid homomorphism from $`\operatorname{ClassGroup}(\mathcal{O} K_m)` to
+$`\operatorname{ClassGroup}(\mathcal{O} K_n)` for $`n \le m`: the relative norm on ideal classes
+along the inclusion $`K_n \subseteq K_m` ({name}`TauCeti.ZpExtension.layerAlgebra`).
+-/
 noncomputable def layerNorm {n m : ℕ} (h : n ≤ m) :
     ClassGroup (𝓞 (E.layer m)) →* ClassGroup (𝓞 (E.layer n)) :=
   letI := E.layerAlgebra h
   ClassGroup.relNorm (𝓞 (E.layer n))
 
-/-- The **layer extension** `ClassGroup (𝓞 Kₙ) →* ClassGroup (𝓞 Kₘ)` for `n ≤ m`: extension of
-ideals on ideal classes along the inclusion `Kₙ ⊆ Kₘ` (`TauCeti.ZpExtension.layerAlgebra`). -/
+/-- The *layer extension* monoid homomorphism from $`\operatorname{ClassGroup}(\mathcal{O} K_n)` to
+$`\operatorname{ClassGroup}(\mathcal{O} K_m)` for $`n \le m`: extension of ideals on ideal classes
+along the inclusion $`K_n \subseteq K_m` ({name}`TauCeti.ZpExtension.layerAlgebra`). -/
 noncomputable def layerExtend {n m : ℕ} (h : n ≤ m) :
     ClassGroup (𝓞 (E.layer n)) →* ClassGroup (𝓞 (E.layer m)) :=
   letI := E.layerAlgebra h
   ClassGroup.extendedHom (𝓞 (E.layer n)) (𝓞 (E.layer m))
 
-/-- The layer norm sends the class of a nonzero ideal `I` of `𝓞 Kₘ` to the class of its relative
-norm `Ideal.relNorm (𝓞 Kₙ) I`. -/
+/-- The layer norm sends the class of a nonzero ideal {lean}`I` of $`\mathcal{O} K_m` to the class
+of its relative norm $`\operatorname{relNorm}_{\mathcal{O} K_n}(I)` ({name}`Ideal.relNorm`). -/
 @[simp]
 theorem layerNorm_mk0 {n m : ℕ} (h : n ≤ m) (I : (Ideal (𝓞 (E.layer m)))⁰) :
     letI := E.layerAlgebra h
@@ -101,8 +115,8 @@ theorem layerNorm_mk0 {n m : ℕ} (h : n ≤ m) (I : (Ideal (𝓞 (E.layer m)))�
   letI := E.layerAlgebra h
   ClassGroup.relNorm_mk0 I
 
-/-- The layer extension sends the class of a nonzero ideal `I` of `𝓞 Kₙ` to the class of its
-extension `I 𝓞 Kₘ`. -/
+/-- The layer extension sends the class of a nonzero ideal {lean}`I` of $`\mathcal{O} K_n` to the
+class of its extension $`I \mathcal{O} K_m`. -/
 @[simp]
 theorem layerExtend_mk0 {n m : ℕ} (h : n ≤ m) (I : (Ideal (𝓞 (E.layer n)))⁰) :
     letI := E.layerAlgebra h
@@ -123,8 +137,9 @@ theorem layerExtend_self (n : ℕ) (c : ClassGroup (𝓞 (E.layer n))) :
   -- Along `Kₙ ⊆ Kₙ`, the algebra map of `𝓞 Kₙ` is the identity.
   exact (congrArg (Ideal.map · I.val) (RingHom.ext fun _ ↦ rfl)).trans (Ideal.map_id _)
 
-/-- **Norming an extended class is the power `p ^ (m - n)`**: for `n ≤ m` and an ideal class `c`
-of `𝓞 Kₙ`, the norm from `Kₘ` of the extension of `c` to `Kₘ` is `c ^ p ^ (m - n)`. -/
+/-- *Norming an extended class is the power $`p^{m - n}`*: for $`n \le m` and an ideal class
+{lean}`c` of $`\mathcal{O} K_n`, the norm from $`K_m` of the extension of {lean}`c` to $`K_m` is
+$`c^{p^{m - n}}`. -/
 @[simp]
 theorem layerNorm_layerExtend {n m : ℕ} (h : n ≤ m) (c : ClassGroup (𝓞 (E.layer n))) :
     E.layerNorm h (E.layerExtend h c) = c ^ p ^ (m - n) := by
@@ -139,9 +154,9 @@ theorem layerNorm_self (n : ℕ) (c : ClassGroup (𝓞 (E.layer n))) :
   conv_lhs => rw [← E.layerExtend_self n c]
   rw [layerNorm_layerExtend, Nat.sub_self, pow_zero, pow_one]
 
-/-- **Extending the norm of a class gives the product of its conjugates**: for `n ≤ m` and an
-ideal class `c` of `𝓞 Kₘ`, the extension to `Kₘ` of the norm of `c` to `Kₙ` is the product of
-the images of `c` under `Gal(Kₘ / Kₙ)`. -/
+/-- *Extending the norm of a class gives the product of its conjugates*: for $`n \le m` and an ideal
+class {lean}`c` of $`\mathcal{O} K_m`, the extension to $`K_m` of the norm of {lean}`c` to $`K_n` is
+the product of the images of {lean}`c` under $`\operatorname{Gal}(K_m / K_n)`. -/
 theorem layerExtend_layerNorm {n m : ℕ} (h : n ≤ m) (c : ClassGroup (𝓞 (E.layer m))) :
     letI := E.layerAlgebra h
     E.layerExtend h (E.layerNorm h c) =
@@ -151,10 +166,11 @@ theorem layerExtend_layerNorm {n m : ℕ} (h : n ≤ m) (c : ClassGroup (𝓞 (E
   rw [layerNorm, layerExtend, ClassGroup.extendedHom_relNorm _ Gal(E.layer m/E.layer n)]
   simp only [classGroupAction_eq_mulEquiv]
 
-/-- **Extending the norm of a class is the action of the norm element `ν_{m,n}`**: let `γ` be a
-topological generator of `Gal(L / K)`, that is, its `p`-adic integer is a unit. For `n ≤ m` and an
-ideal class `c` of `𝓞 Kₘ`, the extension to `Kₘ` of the norm of `c` to `Kₙ` is the product of the
-images of `c` under the restrictions to `Kₘ` of `γ ^ (i pⁿ)` for `i < p ^ (m - n)`. -/
+/-- *Extending the norm of a class is the action of the norm element $`\nu_{m,n}`*: let {lean}`γ` be
+a topological generator of $`\operatorname{Gal}(L / K)`, that is, its {lean}`p`-adic integer is a
+unit. For $`n \le m` and an ideal class {lean}`c` of $`\mathcal{O} K_m`, the extension to $`K_m` of
+the norm of {lean}`c` to $`K_n` is the product of the images of {lean}`c` under the restrictions to
+$`K_m` of $`\gamma^{i p^n}` for $`i < p^{m - n}`. -/
 theorem layerExtend_layerNorm_eq_prod_pow {n m : ℕ} (h : n ≤ m) {γ : Gal(L/K)}
     (hγ : IsUnit (E.galEquiv γ).toAdd) (c : ClassGroup (𝓞 (E.layer m))) :
     E.layerExtend h (E.layerNorm h c) = ∏ i ∈ Finset.range (p ^ (m - n)),
@@ -183,7 +199,7 @@ theorem layerExtend_layerNorm_eq_prod_pow {n m : ℕ} (h : n ≤ m) {γ : Gal(L/
         rw [E.image_restrictNormal_pow_mul_pow h hγ]
     _ = _ := Finset.prod_image hg
 
-/-- **Transitivity of the layer norm** along `Kₙ ⊆ Kₘ ⊆ Kₖ`. -/
+/-- *Transitivity of the layer norm* along $`K_n \subseteq K_m \subseteq K_k`. -/
 @[simp]
 theorem layerNorm_layerNorm {n m k : ℕ} (hnm : n ≤ m) (hmk : m ≤ k)
     (c : ClassGroup (𝓞 (E.layer k))) :
@@ -194,7 +210,7 @@ theorem layerNorm_layerNorm {n m k : ℕ} (hnm : n ≤ m) (hmk : m ≤ k)
   have := E.isScalarTower_layerAlgebra_layerAlgebra hnm hmk
   exact ClassGroup.relNorm_relNorm (𝓞 (E.layer m)) c
 
-/-- **Transitivity of the layer extension** along `Kₙ ⊆ Kₘ ⊆ Kₖ`. -/
+/-- *Transitivity of the layer extension* along $`K_n \subseteq K_m \subseteq K_k`. -/
 @[simp]
 theorem layerExtend_layerExtend {n m k : ℕ} (hnm : n ≤ m) (hmk : m ≤ k)
     (c : ClassGroup (𝓞 (E.layer n))) :

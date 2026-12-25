@@ -9,39 +9,43 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Span
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.SuccessiveMinima.Basic
 
 import TauCeti.Algebra.Order.BigOperators.Min
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of an approximation domain
 
 In one direction no hypothesis is needed: for all forms and every real level, every successive
-minimum over `K` of an approximation domain below the rank of its span is at most one. For a
-positive level and forms linearly independent at the infinite places and at the places of `S₀`,
+minimum over $`K` of an approximation domain below the rank of its span is at most one. For a
+positive level and forms linearly independent at the infinite places and at the places of $`S_0`,
 the converse holds as well: the rank of the span is exactly the number of minima at most one, and
 any family realizing the minima (one exists by
-`TauCeti.NumberField.exists_linearIndependent_mem_smul_successiveMinimum_approx`) spans the domain
-with its first `r` vectors, where `r` is this rank. These statements let arguments about the
-dimensions and spans of domains use the geometry of their successive minima without choosing a
+{name}`TauCeti.NumberField.exists_linearIndependent_mem_smul_successiveMinimum_approx`) spans the
+domain with its first $`r` vectors, where $`r` is this rank. These statements let arguments about
+the dimensions and spans of domains use the geometry of their successive minima without choosing a
 new basis.
 
-Equivalently, below the ambient dimension a successive minimum is at most one exactly when its
-index is below the rank (`TauCeti.NumberField.successiveMinimum_approx_le_one_iff`); these minima
-are positive (`TauCeti.NumberField.successiveMinimum_approx_pos`) and nondecreasing
-(`TauCeti.NumberField.monotoneOn_successiveMinimum_approx`).
+Equivalently, below the ambient dimension a successive minimum is at most one exactly when its index
+is below the rank ({forward}`TauCeti.NumberField.successiveMinimum_approx_le_one_iff`); these minima
+are positive ({name}`TauCeti.NumberField.successiveMinimum_approx_pos`) and nondecreasing
+({name}`TauCeti.NumberField.monotoneOn_successiveMinimum_approx`).
 
 The threshold is non-strict: vectors on the boundary of the closed approximation body belong
 to the domain. Only indices below the ambient dimension are counted, since later successive
 minima have junk value zero. The rank and spanning statements allow rank zero and full rank.
 
-When the domain spans a nonzero proper subspace, of rank `R`, the minima beyond the rank contain
-a large jump: some `k` with `R ≤ k < #ι` has `(μ (k - 1) / μ k) ^ (#ι - R) ≤ (μ (#ι - 1))⁻¹`
-(`TauCeti.NumberField.exists_div_pow_le_inv`). This chooses the splitting index `k` at which the
-Plücker vectors of the `p`-subfamilies of the corrected family that meet the first `k` indices lie
-in an exterior-power approximation domain, where the jump `μ k / μ (k - 1)` makes the last
-minimum large.
+When the domain spans a nonzero proper subspace, of rank $`R`, the minima beyond the rank contain a
+large jump: some $`k` with $`R \le k < \#\iota` has
+$`(\mu(k - 1) / \mu(k))^{\#\iota - R} \le (\mu(\#\iota - 1))^{-1}`
+({forward}`TauCeti.NumberField.exists_div_pow_le_inv`). This chooses the splitting index $`k` at
+which the Plücker vectors of the $`p`-subfamilies of the corrected family that meet the first $`k`
+indices lie in an exterior-power approximation domain, where the jump $`\mu k / \mu (k - 1)` makes
+the last minimum large.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), Definition 7.5.11,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), Definition 7.5.11,
   Lemma 7.5.12 and (7.41).
 -/
 
@@ -61,10 +65,10 @@ private theorem approxSpan_eq_span_mixedEmbedding {S₀ : Finset (FinitePlace K)
       (fun j ↦ mixedEmbedding K (x j)) ∈ (1 : ℝ) • approxBody L c Q} := by
   rw [one_smul, approxSpan_eq_span, approxDomain_eq S₀ L c hQ]
 
-/-- **The minima below the rank of an approximation domain are at most one**: if `l` is less
-than the rank of the span of `approxDomain S₀ L c Q`, then its `l`-th successive minimum over `K`
-is at most `1`, since the domain holds `l + 1` linearly independent points. This holds for every
-real level and all forms. -/
+/-- *The minima below the rank of an approximation domain are at most one*: if {lean}`l` is less
+than the rank of the span of {lean}`approxDomain S₀ L c Q`, then its {lean}`l`-th successive minimum
+over {lean}`K` is at most $`1`, since the domain holds $`l + 1` linearly independent points. This
+holds for every real level and all forms. -/
 theorem successiveMinimum_le_one_of_lt_finrank_approxSpan {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)} {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ}
     {l : ℕ} (hl : l < finrank K (approxSpan S₀ L c Q)) :
@@ -77,7 +81,7 @@ theorem successiveMinimum_le_one_of_lt_finrank_approxSpan {S₀ : Finset (Finite
 
 open scoped Classical in
 /-- The rank of an approximation domain of positive level is the number of its successive
-minima over `K` at most one, including minima equal to one. -/
+minima over {lean}`K` at most one, including minima equal to one. -/
 theorem finrank_approxSpan {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -94,8 +98,8 @@ theorem finrank_approxSpan {S₀ : Finset (FinitePlace K)}
   exact Submodule.finrank_span_setOf_mem (Λ := approxModule S₀ L c Q) hB
     (t := (1 : ℝ)) zero_lt_one
 
-/-- Below `#ι`, a successive minimum over `K` of an approximation domain of positive level is at
-most one exactly when its index is below the rank of the domain. -/
+/-- Below $`\#\iota`, a successive minimum over {lean}`K` of an approximation domain of positive
+level is at most one exactly when its index is below the rank of the domain. -/
 theorem successiveMinimum_approx_le_one_iff {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -111,7 +115,7 @@ theorem successiveMinimum_approx_le_one_iff {S₀ : Finset (FinitePlace K)}
 
 open scoped Classical in
 /-- A family realizing the successive minima spans an approximation domain with its first
-`r` vectors, where `r` is the rank of the domain. -/
+$`r` vectors, where $`r` is the rank of the domain. -/
 theorem approxSpan_eq_span_image {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -131,13 +135,13 @@ theorem approxSpan_eq_span_image {S₀ : Finset (FinitePlace K)}
   rw [approxSpan_eq_span_mixedEmbedding c hQ.le, ← hcoe]
   exact Submodule.span_setOf_mem_eq_span_image hB (t := (1 : ℝ)) zero_lt_one hx hxΛ hxB
 
-/-- **A jump among the successive minima beyond the rank** (Bombieri–Gubler (7.41)). Let the
-approximation domain at a positive level span a nonzero proper subspace, of rank `R`, and let
-`μ` be its successive minima over `K`. Then some `k` with `R ≤ k < #ι` has
-`(μ (k - 1) / μ k) ^ (#ι - R) ≤ (μ (#ι - 1))⁻¹`.
+/-- *A jump among the successive minima beyond the rank* (Bombieri–Gubler (7.41)). Let the
+approximation domain at a positive level span a nonzero proper subspace, of rank $`R`, and let
+$`\mu` be its successive minima over {lean}`K`. Then some $`k` with $`R \le k < \#\iota` has
+$`(\mu(k - 1) / \mu(k))^{\#\iota - R} \le (\mu(\#\iota - 1))^{-1}`.
 
-`R ≥ 1` is needed: it gives `μ (R - 1) ≤ 1`, which bounds the product of the ratios
-`μ (k - 1) / μ k` over `R ≤ k < #ι` by `(μ (#ι - 1))⁻¹`. -/
+$`R \ge 1` is needed: it gives $`\mu (R - 1) \le 1`, which bounds the product of the ratios
+$`\mu (k - 1) / \mu k` over $`R \le k < \#\iota` by $`(\mu(\#\iota - 1))^{-1}`. -/
 theorem exists_div_pow_le_inv {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

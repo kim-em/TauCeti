@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.Dwork.ExponentDatum
 import Mathlib.Tactic.NormNum.Basic
 import TauCeti.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers of the index sets of the Dwork data
@@ -20,10 +23,10 @@ power, as a Frobenius automorphism of the coefficient field does), under `b ↦ 
 a Kummer character) and under `b ↦ s - b` (passing to the dual). This file shows that the two
 index sets used in the switching arguments are as rigid as possible under these operations.
 
-* *Qian's index set* `qianIndexSet N n` of rank `n > 2`, for odd `N > 3n + 30`, is stable under
+* _Qian's index set_ `qianIndexSet N n` of rank `n > 2`, for odd `N > 3n + 30`, is stable under
   multiplication by `α` only for `α = 1`, under translation by `s` only for `s = 0`, and under no
   reflection `b ↦ s - b`. In particular it is not stable under `b ↦ -b`.
-* The *self-dual index set* `selfDualIndexSet N n` is an interval of `n` consecutive residues. For
+* The _self-dual index set_ `selfDualIndexSet N n` is an interval of `n` consecutive residues. For
   `2 ≤ n ≤ N - 2` it is stable under multiplication by a unit `α` only for `α = ±1`, and for
   `0 < n < N` under translation by `s` only for `s = 0`. For odd `N` and even `n` it is stable
   under `b ↦ -b`, so the only reflection preserving it is `b ↦ -b`.
@@ -67,7 +70,7 @@ only one.
 
 ## References
 
-* L. Qian, *Potential automorphy for GL_n*, arXiv:2104.09761, Lemma 3.1.
+* L. Qian, _Potential automorphy for_ $`\operatorname{GL}_n`, arXiv:2104.09761, Lemma 3.1.
 * T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor, *A family of Calabi–Yau varieties and
   potential automorphy II*, Publ. RIMS 47 (2011), proof of Lemma 4.6.
 -/
@@ -78,9 +81,10 @@ namespace TauCeti.Dwork
 
 variable {N n : ℕ}
 
-/-- If multiplication by a unit `α` preserves a predicate `p`, then the points `x` with `p x` and
-`¬ p (x + α * t)` are `α` times the points `y` with `p y` and `¬ p (y + t)`; so if there is at
-most one point of the second kind, there is at most one of the first. -/
+/-- If multiplication by a unit {lean}`α` preserves a predicate {lean}`p`, then the points $`x` with
+$`p(x)` and $`\neg p(x + \alpha \cdot t)` are {lean}`α` times the points $`y` with $`p(y)` and
+$`\neg p (y + t)`; so if there is at most one point of the second kind, there is at most one of the
+first. -/
 private theorem eq_of_not_add_mul {p : ZMod N → Prop} {α t : ZMod N} (hα : IsUnit α)
     (hp : ∀ x, p (α * x) ↔ p x)
     (huniq : ∀ y z, p y → ¬ p (y + t) → p z → ¬ p (z + t) → y = z)
@@ -94,12 +98,12 @@ private theorem eq_of_not_add_mul {p : ZMod N → Prop} {α t : ZMod N} (hα : I
   obtain ⟨a₂, b₂⟩ := key x₂ h₂ h₂'
   simpa using congrArg ((u : ZMod N) * ·) (huniq _ _ a₁ b₁ a₂ b₂)
 
-/-! ### The self-dual index set -/
+/-! # The self-dual index set -/
 
-/-- The first case of `eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet`: when the
-representative of `α` lies in `[2, n]`, the two points of the complement below the bottom of the
-interval both leave the complement on adding `α`, while only the point just below the interval
-leaves it on adding `1`. -/
+/-- The first case of {forward}`eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet`: when the
+representative of {lean}`α` lies in $`[2, n]`, the two points of the complement below the bottom of
+the interval both leave the complement on adding {lean}`α`, while only the point just below the
+interval leaves it on adding $`1`. -/
 private theorem false_of_mul_mem_selfDualIndexSet_iff_of_val_le (hnN : n + 2 ≤ N) {α : ZMod N}
     (hα : IsUnit α) (hp : ∀ x, α * x ∈ selfDualIndexSet N n ↔ x ∈ selfDualIndexSet N n)
     (hd : 2 ≤ α.val) (hdn : α.val ≤ n) : False := by
@@ -139,9 +143,9 @@ private theorem false_of_mul_mem_selfDualIndexSet_iff_of_val_le (hnN : n + 2 ≤
   have := ZMod.val_add_cases ((lo - 1 : ℕ) : ZMod N) (-1)
   omega
 
-/-- The second case of `eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet`: when the
-representative of `α` lies in `[n, N - 2]`, the top two points of the interval both leave it on
-subtracting `α`, while only its bottom leaves it on subtracting `1`. -/
+/-- The second case of {forward}`eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet`: when the
+representative of {lean}`α` lies in $`[n, N - 2]`, the top two points of the interval both leave it
+on subtracting {lean}`α`, while only its bottom leaves it on subtracting $`1`. -/
 private theorem false_of_mul_mem_selfDualIndexSet_iff_of_le_val (hn : 2 ≤ n) (hnN : n + 2 ≤ N)
     {α : ZMod N} (hα : IsUnit α)
     (hp : ∀ x, α * x ∈ selfDualIndexSet N n ↔ x ∈ selfDualIndexSet N n)
@@ -182,10 +186,12 @@ private theorem false_of_mul_mem_selfDualIndexSet_iff_of_le_val (hn : 2 ≤ n) (
   have := ZMod.val_add_cases ((lo + n - 1 : ℕ) : ZMod N) (-1)
   omega
 
-/-- **The multiplicative stabilizer of the self-dual index set.** For `2 ≤ n ≤ N - 2`, a unit `α`
-of `ℤ/Nℤ` with `α · selfDualIndexSet N n ⊆ selfDualIndexSet N n` is `1` or `-1`. The bound
-`n ≤ N - 2` is needed: for `n = N - 1` the set is the complement of `0`, stable under every unit;
-so is `n ≥ 2`: `{4} ⊆ ℤ/8ℤ` (`n = 1`) is stable under multiplication by `3`. -/
+/-- *The multiplicative stabilizer of the self-dual index set.* For $`2 \le n \le N - 2`, a unit
+{lean}`α` of $`\mathbb{Z}/N\mathbb{Z}` with
+$`\alpha \cdot \operatorname{selfDualIndexSet}(N, n) \subseteq \operatorname{selfDualIndexSet}(N, n)`
+is $`1` or $`-1`. The bound $`n \le N - 2` is needed: for $`n = N - 1` the set is the complement of
+$`0`, stable under every unit; so is $`n \ge 2`: $`\{4\} \subseteq \mathbb{Z}/8\mathbb{Z}`
+($`n = 1`) is stable under multiplication by $`3`. -/
 theorem eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet (hn : 2 ≤ n) (hnN : n + 2 ≤ N)
     {α : ZMod N} (hα : IsUnit α)
     (h : ∀ b ∈ selfDualIndexSet N n, α * b ∈ selfDualIndexSet N n) : α = 1 ∨ α = -1 := by
@@ -206,9 +212,9 @@ theorem eq_one_or_eq_neg_one_of_forall_mul_mem_selfDualIndexSet (hn : 2 ≤ n) (
   · exact false_of_mul_mem_selfDualIndexSet_iff_of_val_le hnN hα hp (by omega) hd
   · exact false_of_mul_mem_selfDualIndexSet_iff_of_le_val hn hnN hα hp hd (by omega)
 
-/-- **Translations of the self-dual index set.** For `0 < n < N`, a translation `b ↦ b + s` of
-`ℤ/Nℤ` mapping `selfDualIndexSet N n` into itself is the identity: it must fix the top of the
-interval, the only element whose successor lies outside. -/
+/-- *Translations of the self-dual index set.* For $`0 < n < N`, a translation $`b \mapsto b + s` of
+$`\mathbb{Z}/N\mathbb{Z}` mapping {lean}`selfDualIndexSet N n` into itself is the identity: it must
+fix the top of the interval, the only element whose successor lies outside. -/
 theorem eq_zero_of_forall_add_mem_selfDualIndexSet (hn : 0 < n) (hnN : n < N) {s : ZMod N}
     (h : ∀ b ∈ selfDualIndexSet N n, b + s ∈ selfDualIndexSet N n) : s = 0 := by
   have : Fact (1 < N) := ⟨by omega⟩
@@ -239,21 +245,22 @@ theorem eq_zero_of_forall_add_mem_selfDualIndexSet (hn : 0 < n) (hnN : n < N) {s
   rw [← ht] at this
   simpa using ZMod.val_injective N this
 
-/-- **Reflections of the self-dual index set.** For odd `N` and even `n` with `0 < n < N`, a
-reflection `b ↦ s - b` mapping `selfDualIndexSet N n` into itself is `b ↦ -b`. Both parity
-conditions are needed: `{2, 3, 4} ⊆ ℤ/7ℤ` (`n = 3`) is preserved by `b ↦ 6 - b`, and
-`{3, 4} ⊆ ℤ/8ℤ` (`N = 8`) by `b ↦ 7 - b`. -/
+/-- *Reflections of the self-dual index set.* For odd {lean}`N` and even {lean}`n` with
+$`0 < n < N`, a reflection $`b \mapsto s - b` mapping {lean}`selfDualIndexSet N n` into itself is
+$`b \mapsto -b`. Both parity conditions are needed: $`\{2, 3, 4\} \subseteq \mathbb{Z}/7\mathbb{Z}`
+($`n = 3`) is preserved by $`b \mapsto 6 - b`, and $`\{3, 4\} \subseteq \mathbb{Z}/8\mathbb{Z}`
+($`N = 8`) by $`b \mapsto 7 - b`. -/
 theorem eq_zero_of_forall_sub_mem_selfDualIndexSet (hN : Odd N) (hn : Even n) (hn0 : 0 < n)
     (hnN : n < N) {s : ZMod N} (h : ∀ b ∈ selfDualIndexSet N n, s - b ∈ selfDualIndexSet N n) :
     s = 0 :=
   eq_zero_of_forall_add_mem_selfDualIndexSet hn0 hnN fun b hb ↦ by
     simpa [add_comm] using h (-b) (neg_mem_selfDualIndexSet hN hn hb)
 
-/-! ### Qian's index set -/
+/-! # Qian's index set -/
 
-/-- Membership in Qian's index set, uniformly in the parity of `n`: `-k` is the isolated element
-(`k = 3` for `n` odd, `k = 6` for `n` even, when `3` is also an element) and `m` is the length of
-the middle interval. -/
+/-- Membership in Qian's index set, uniformly in the parity of {lean}`n`: $`-k` is the isolated
+element ($`k = 3` for {lean}`n` odd, $`k = 6` for {lean}`n` even, when $`3` is also an element) and
+$`m` is the length of the middle interval. -/
 private theorem exists_mem_qianIndexSet_iff (hn : 2 < n) (hNn : n + 7 < N) :
     ∃ k m, ((n % 2 = 1 ∧ k = 3 ∧ m = n - 3) ∨ (n % 2 = 0 ∧ k = 6 ∧ m = n - 4)) ∧
       ∀ x : ZMod N, x ∈ qianIndexSet N n ↔ x.val = 1 ∨ x.val = 2 ∨ (k = 6 ∧ x.val = 3) ∨
@@ -271,9 +278,9 @@ section Qian
 variable (hN : Odd N) (hn : 2 < n) (hNn : 3 * n + 30 < N)
 include hN hn hNn
 
-/-- The isolated point of Qian's index set: `-3` for `n` odd and `-6` for `n` even is the only
-element `x` with `x + 1` and `x - 1` outside. Its double minus one, `-7` or `-13`, is also outside
-the set. -/
+/-- The isolated point of Qian's index set: $`-3` for {lean}`n` odd and $`-6` for {lean}`n` even is
+the only element $`x` with $`x + 1` and $`x - 1` outside. Its double minus one, $`-7` or $`-13`, is
+also outside the set. -/
 private theorem exists_isolated_qianIndexSet :
     ∃ x₀ ∈ qianIndexSet N n, x₀ + 1 ∉ qianIndexSet N n ∧ x₀ - 1 ∉ qianIndexSet N n ∧
       x₀ + x₀ - 1 ∉ qianIndexSet N n ∧
@@ -320,7 +327,7 @@ private theorem exists_isolated_qianIndexSet :
       · exact (hx₁ (by clear hx₁ hx₂; omega)).elim
       · exact (hx₂ (by clear hx₁ hx₂; omega)).elim
 
-/-- Four times an element of Qian's index set is neither `-1` nor `-9`. -/
+/-- Four times an element of Qian's index set is neither $`-1` nor $`-9`. -/
 private theorem four_mul_ne_of_mem_qianIndexSet {β : ZMod N} (hβ : β ∈ qianIndexSet N n) :
     β + β + (β + β) ≠ -1 ∧ β + β + (β + β) ≠ -9 := by
   have : Fact (1 < N) := ⟨by omega⟩
@@ -338,9 +345,10 @@ private theorem four_mul_ne_of_mem_qianIndexSet {β : ZMod N} (hβ : β ∈ qian
   · rw [hm9] at hv
     omega
 
-/-- **The multiplicative stabilizer of Qian's index set is trivial.** For odd `N > 3n + 30` and
-`n > 2`, if multiplication by `α ∈ ℤ/Nℤ` maps `qianIndexSet N n` into itself, then `α = 1`. In
-particular, for a power `l^j` of a prime `l ∤ N`, `l^j · B = B` forces `l^j ≡ 1 (mod N)`. -/
+/-- *The multiplicative stabilizer of Qian's index set is trivial.* For odd $`N > 3n + 30` and
+$`n > 2`, if multiplication by $`\alpha \in \mathbb{Z}/N\mathbb{Z}` maps {lean}`qianIndexSet N n`
+into itself, then $`\alpha = 1`. In particular, for a power $`l^j` of a prime $`l \nmid N`,
+$`l^j \cdot B = B` forces $`l^j \equiv 1 (\operatorname{mod}(N))`. -/
 theorem eq_one_of_forall_mul_mem_qianIndexSet {α : ZMod N}
     (h : ∀ b ∈ qianIndexSet N n, α * b ∈ qianIndexSet N n) : α = 1 := by
   have : Fact (1 < N) := ⟨by omega⟩
@@ -380,8 +388,8 @@ theorem eq_one_of_forall_mul_mem_qianIndexSet {α : ZMod N}
   · exact h4.1 key
   · exact h4.2 key
 
-/-- Qian's index set is not stable under `b ↦ -b`: for odd `N > 3n + 30` and `n > 2` some
-element of `qianIndexSet N n` has its negative outside it. -/
+/-- Qian's index set is not stable under $`b \mapsto -b`: for odd $`N > 3n + 30` and $`n > 2` some
+element of {lean}`qianIndexSet N n` has its negative outside it. -/
 theorem exists_neg_notMem_qianIndexSet : ∃ b ∈ qianIndexSet N n, -b ∉ qianIndexSet N n := by
   have : Fact (1 < N) := ⟨by omega⟩
   by_contra! h
@@ -390,9 +398,9 @@ theorem exists_neg_notMem_qianIndexSet : ∃ b ∈ qianIndexSet N n, -b ∉ qian
   rw [ZMod.val_neg_one_eq_sub_one, ZMod.val_one] at h1
   omega
 
-/-- **Translations of Qian's index set.** For odd `N > 3n + 30` and `n > 2`, a translation
-`b ↦ b + s` mapping `qianIndexSet N n` into itself is the identity: it must fix the only isolated
-point of the set. -/
+/-- *Translations of Qian's index set.* For odd $`N > 3n + 30` and $`n > 2`, a translation
+$`b \mapsto b + s` mapping {lean}`qianIndexSet N n` into itself is the identity: it must fix the
+only isolated point of the set. -/
 theorem eq_zero_of_forall_add_mem_qianIndexSet {s : ZMod N}
     (h : ∀ b ∈ qianIndexSet N n, b + s ∈ qianIndexSet N n) : s = 0 := by
   obtain ⟨x₀, hx₀, hx₁, hx₂, -, huniq⟩ := exists_isolated_qianIndexSet hN hn hNn
@@ -406,8 +414,8 @@ theorem eq_zero_of_forall_add_mem_qianIndexSet {s : ZMod N}
     (fun h' ↦ hx₂ (by simpa [sub_right_comm] using hsurj _ h'))
   simpa using this
 
-/-- **Reflections of Qian's index set.** For odd `N > 3n + 30` and `n > 2`, no reflection
-`b ↦ s - b` maps `qianIndexSet N n` into itself. -/
+/-- *Reflections of Qian's index set.* For odd $`N > 3n + 30` and $`n > 2`, no reflection
+$`b \mapsto s - b` maps {lean}`qianIndexSet N n` into itself. -/
 theorem exists_sub_notMem_qianIndexSet (s : ZMod N) :
     ∃ b ∈ qianIndexSet N n, s - b ∉ qianIndexSet N n := by
   obtain ⟨x₀, hx₀, hx₁, hx₂, hx₃, huniq⟩ := exists_isolated_qianIndexSet hN hn hNn

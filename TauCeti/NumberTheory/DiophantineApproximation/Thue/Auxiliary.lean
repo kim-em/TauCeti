@@ -10,34 +10,40 @@ public import TauCeti.Analysis.Polynomial.L1Norm
 public import TauCeti.NumberTheory.Height.House
 public import TauCeti.NumberTheory.NumberField.SiegelsLemma
 public import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thue's auxiliary polynomials
 
-Let `α` be an algebraic number of degree `d`, let `b ≥ 1` be an integer with `b α` integral, and
-let `0 < ε < 1 / 2`. For every `r ≥ 1` there are integer polynomials `P` and `Q`, not both zero,
-of degree at most `⌊(1 / 2 + ε) d r⌋` such that `(X - α) ^ r` divides `P - α Q`, and whose
-coefficient lengths are at most `C₁ ^ r`, where `C₁ = (48 b max(1, ⌈α⌉)) ^ (d (1 + 1 / ε))` and
-`⌈α⌉` is the house of `α`.
+Let $`\alpha` be an algebraic number of degree $`d`, let $`b \ge 1` be an integer with $`b \alpha`
+integral, and let $`0 < \varepsilon < 1 / 2`. For every $`r \ge 1` there are integer polynomials
+$`P` and $`Q`, not both zero, of degree at most $`\lfloor(1 / 2 + \varepsilon) d r\rfloor` such that
+$`(X - \alpha)^r` divides $`P - \alpha Q`, and whose coefficient lengths are at most $`C_1^r`, where
+$`C_1 = (48 b \max(1, \lceil\alpha\rceil))^{d (1 + 1 / \varepsilon)}` and $`\lceil\alpha\rceil` is
+the house of $`\alpha`.
 
-These polynomials are the auxiliary construction in Thue's proof that an algebraic number of
-degree `d ≥ 3` has only finitely many rational approximations `ξ` with
-`|ξ - α| ≤ H(ξ) ^ (-κ)` for `κ > d / 2 + 1`: the polynomial `P - α Q` vanishes to high order at
-`α`, so it is small near `α`, while its coefficients stay small because of the length bound.
+These polynomials are the auxiliary construction in Thue's proof that an algebraic number of degree
+$`d \ge 3` has only finitely many rational approximations $`\xi` with
+$`|\xi - \alpha| \le H(\xi)^{-\kappa}` for $`\kappa > d / 2 + 1`: the polynomial $`P - \alpha Q`
+vanishes to high order at $`\alpha`, so it is small near $`\alpha`, while its coefficients stay
+small because of the length bound.
 
-The vanishing conditions are `r` linear equations over the number field `ℚ(α)` for the `2 (m + 1)`
-integer coefficients of `P` and `Q`, where `m = ⌊(1 / 2 + ε) d r⌋`. Since `d r < 2 (m + 1)`,
-Siegel's lemma (`NumberField.exists_ne_zero_int_vec_abs_le_of_house_le`) gives a small nonzero
-integer solution.
+The vanishing conditions are $`r` linear equations over the number field $`\mathbb{Q}(\alpha)` for
+the $`2 (m + 1)` integer coefficients of $`P` and $`Q`, where
+$`m = \lfloor(1 / 2 + \varepsilon) d r\rfloor`. Since $`d r < 2 (m + 1)`, Siegel's lemma
+({name}`NumberField.exists_ne_zero_int_vec_abs_le_of_house_le`) gives a small nonzero integer
+solution.
 
 ## Main results
 
-* `TauCeti.exists_thue_auxiliary_polynomials`: Thue's auxiliary polynomials, for an element `α`
-  of any field of characteristic zero.
+* {forward}`TauCeti.exists_thue_auxiliary_polynomials`: Thue's auxiliary polynomials, for an element
+  $`\alpha` of any field of characteristic zero.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Lemma 6.10.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Lemma 6.10.
 -/
 
 public section
@@ -48,8 +54,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- Thue's auxiliary polynomials over a number field `K` of degree `d`, for any `m` with
-`d r < 2 (m + 1)`, with the coefficient bound of Siegel's lemma. -/
+/-- Thue's auxiliary polynomials over a number field {lean}`K` of degree $`d`, for any {lean}`m`
+with $`d r < 2 (m + 1)`, with the coefficient bound of Siegel's lemma. -/
 private theorem exists_thue_auxiliary_polynomials_of_numberField [NumberField K] (α : K)
     {b : ℕ} (hb : 0 < b) (hbα : IsIntegral ℤ ((b : K) * α)) {r m : ℕ}
     (hm : finrank ℚ K * r < 2 * (m + 1)) :
@@ -126,7 +132,7 @@ private theorem exists_thue_auxiliary_polynomials_of_numberField [NumberField K]
     · simpa [P, Q, not_lt.mp hn] using (abs_nonneg _).trans (hx (.inl 0))
 
 /-- The coefficient bound of Siegel's lemma for Thue's linear system, multiplied by the number
-`m + 1` of coefficients, is at most `C₁ ^ r` for `C₁ = (48 b H) ^ (d (1 + 1 / ε))`. -/
+$`m + 1` of coefficients, is at most $`C_1^r` for $`C_1 = (48 b H)^{d (1 + 1 / \varepsilon)}`. -/
 private theorem thue_length_bound_le {d r b : ℕ} {ε H : ℝ} (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     (hd : 0 < d) (hr : 0 < r) (hb : 0 < b) (hH : 1 ≤ H) :
     (⌊(1 / 2 + ε) * d * r⌋₊ + 1 : ℝ) *
@@ -182,12 +188,14 @@ private theorem thue_length_bound_le {d r b : ℕ} {ε H : ℝ} (hε₀ : 0 < ε
         linarith
     _ = ((48 * b * H) ^ (d * (1 + 1 / ε))) ^ r := Real.rpow_mul_natCast (by positivity) _ _
 
-/-- **Thue's auxiliary polynomials** (Evertse, Lemma 6.10). Let `α` be an algebraic number of
-degree `d` in a field of characteristic zero, and let `b ≥ 1` be an integer such that `b α` is
-integral over `ℤ`. For `0 < ε < 1 / 2` and `r ≥ 1` there are integer polynomials `P` and `Q`, not
-both zero, of degree at most `⌊(1 / 2 + ε) d r⌋`, such that `(X - α) ^ r` divides `P - α Q` and
-both coefficient lengths are at most `C₁ ^ r`, where `C₁ = (48 b max(1, ⌈α⌉)) ^ (d (1 + 1 / ε))`
-and `⌈α⌉` is the house of `α`. -/
+/-- *Thue's auxiliary polynomials* (Evertse, Lemma 6.10). Let {lean}`α` be an algebraic number of
+degree $`d` in a field of characteristic zero, and let $`b \ge 1` be an integer such that
+$`b \alpha` is integral over $`\mathbb{Z}`. For $`0 < \varepsilon < 1 / 2` and $`r \ge 1` there are
+integer polynomials $`P` and $`Q`, not both zero, of degree at most
+$`\lfloor(1 / 2 + \varepsilon) d r\rfloor`, such that $`(X - \alpha)^r` divides $`P - \alpha Q` and
+both coefficient lengths are at most $`C_1^r`, where
+$`C_1 = (48 b \max(1, \lceil\alpha\rceil))^{d (1 + 1 / \varepsilon)}` and $`\lceil\alpha\rceil` is
+the house of {lean}`α`. -/
 theorem exists_thue_auxiliary_polynomials {F : Type*} [Field F] [CharZero F] {α : F} {b : ℕ}
     (hb : 0 < b) (hbα : IsIntegral ℤ ((b : F) * α)) {ε : ℝ} (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     {r : ℕ} (hr : 0 < r) :

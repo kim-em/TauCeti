@@ -18,51 +18,61 @@ import Mathlib.Data.Nat.Periodic
 import Mathlib.NumberTheory.AbelSummation
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval sums of Dirichlet characters
 
-For a Dirichlet character `χ` of level `q`, an integer `M` and a natural number `N`, the
-*interval sum* `S_χ(M, N) = ∑_{M < n ≤ M + N} χ n` is the sum of `χ` over the `N` consecutive
-integers following `M`. Explicit Pólya–Vinogradov and Burgess inequalities are bounds for these
-sums, and they are stated equivalently as bounds for the *maximal interval sum*
-`M_χ = max_{0 ≤ M < q, 0 ≤ N ≤ q} ‖S_χ(M, N)‖`, a maximum over finitely many sums.
+For a Dirichlet character $`\chi` of level $`q`, an integer $`M` and a natural number $`N`, the
+_interval sum_ $`S_{\chi}(M, N) = \sum_{M < n \le M + N} \chi n` is the sum of $`\chi` over the $`N`
+consecutive integers following $`M`. Explicit Pólya–Vinogradov and Burgess inequalities are bounds
+for these sums, and they are stated equivalently as bounds for the _maximal interval sum_
+$`M_{\chi} = \max_{0 \le M < q, 0 \le N \le q} \|S_{\chi}(M, N)\|`, a maximum over finitely many
+sums.
 
-A nonprincipal character sums to zero over a full period, so its interval sums depend only on
-`M` and `N` modulo `q`, and `M_χ` bounds every interval sum. For an even nonprincipal
-character with values in a domain the initial sums are antisymmetric about the middle of a
-period, and if `χ` takes values in `ℝ` or `ℂ` (more generally an `RCLike` field), then `M_χ` is
-exactly twice the largest initial sum `‖∑_{0 < n ≤ N} χ n‖`; for every nonprincipal character
-with values in a normed field it is at most twice that.
-These are the elementary identities used by Pomerance (*Remarks on the Pólya–Vinogradov
-inequality*, Integers 11 (2011)) and by Frolenkov (*Numerically explicit version of the
-Pólya–Vinogradov inequality*, arXiv:1107.0381, equation (1)).
+A nonprincipal character sums to zero over a full period, so its interval sums depend only on $`M`
+and $`N` modulo $`q`, and $`M_{\chi}` bounds every interval sum. For an even nonprincipal character
+with values in a domain the initial sums are antisymmetric about the middle of a period, and if
+$`\chi` takes values in $`\mathbb{R}` or $`\mathbb{C}` (more generally an {name}`RCLike` field),
+then $`M_{\chi}` is exactly twice the largest initial sum $`\|\sum_{0 < n \le N} \chi n\|`; for
+every nonprincipal character with values in a normed field it is at most twice that. These are the
+elementary identities used by Pomerance (*Remarks on the Pólya–Vinogradov inequality*, Integers 11
+(2011)) and by Frolenkov (*Numerically explicit version of the Pólya–Vinogradov inequality*,
+arXiv:1107.0381, equation (1)).
 
 ## Main definitions
 
-* `DirichletCharacter.intervalSum χ M N`: the interval sum `∑_{M < n ≤ M + N} χ n`.
-* `DirichletCharacter.maxIntervalSum χ`: the maximal interval sum `M_χ`, for a character with
-  values in a normed field.
+* {forward_lean}`DirichletCharacter.intervalSum χ M N`: the interval sum
+  $`\sum_{M < n \le M + N} \chi n`.
+* {forward_lean}`DirichletCharacter.maxIntervalSum χ`: the maximal interval sum $`M_{\chi}`, for a
+  character with values in a normed field.
 
 ## Main statements
 
-* `DirichletCharacter.intervalSum_periodic`: interval sums are `q`-periodic in the left endpoint.
-* `DirichletCharacter.intervalSum_level_eq_zero`: a nonprincipal character has interval sum `0`
-  over every full period.
-* `DirichletCharacter.intervalSum_neg`: reflecting the interval multiplies the sum by `χ (-1)`.
-* `DirichletCharacter.isGreatest_maxIntervalSum`: for a nonprincipal character, `M_χ` is the
-  largest norm of an interval sum; `isGreatest_maxIntervalSum_Icc` is the same over closed
-  intervals.
-* `DirichletCharacter.maxIntervalSum_inv`: a complex character and its inverse have the same
-  maximal interval sum.
-* `DirichletCharacter.Even.intervalSum_level_sub_one_sub`: for an even nonprincipal character,
-  `∑_{0 < n ≤ q - 1 - N} χ n = -∑_{0 < n ≤ N} χ n`.
-* `DirichletCharacter.Even.maxIntervalSum_eq_two_mul_sup'`: for an even nonprincipal character
-  with values in an `RCLike` field, `M_χ = 2 max_{0 ≤ N < q} ‖∑_{0 < n ≤ N} χ n‖`;
-  `maxIntervalSum_le_two_mul` is the inequality for every nonprincipal character with values in a
-  normed field.
-* `DirichletCharacter.integral_Ioc_one_level_sum_mul_eq`: Abel summation against the partial sums
-  of a nonprincipal character over one period, `∫_{(1, N]} S(t) g'(t) dt = -∑_{k=1}^N χ(k) g(k)`.
+* {forward}`DirichletCharacter.intervalSum_periodic`: interval sums are $`q`-periodic in the left
+  endpoint.
+* {forward}`DirichletCharacter.intervalSum_level_eq_zero`: a nonprincipal character has interval sum
+  $`0` over every full period.
+* {forward}`DirichletCharacter.intervalSum_neg`: reflecting the interval multiplies the sum by
+  $`\chi (-1)`.
+* {forward}`DirichletCharacter.isGreatest_maxIntervalSum`: for a nonprincipal character, $`M_{\chi}`
+  is the largest norm of an interval sum;
+  {forward (full := DirichletCharacter.isGreatest_maxIntervalSum_Icc)}`isGreatest_maxIntervalSum_Icc`
+  is the same over closed intervals.
+* {forward}`DirichletCharacter.maxIntervalSum_inv`: a complex character and its inverse have the
+  same maximal interval sum.
+* {forward}`DirichletCharacter.Even.intervalSum_level_sub_one_sub`: for an even nonprincipal
+  character, $`\sum_{0 < n \le q - 1 - N} \chi n = -\sum_{0 < n \le N} \chi n`.
+* {forward}`DirichletCharacter.Even.maxIntervalSum_eq_two_mul_sup'`: for an even nonprincipal
+  character with values in an {name}`RCLike` field,
+  $`M_{\chi} = 2 \max_{0 \le N < q} \|\sum_{0 < n \le N} \chi n\|`;
+  {forward (full := DirichletCharacter.maxIntervalSum_le_two_mul)}`maxIntervalSum_le_two_mul` is the
+  inequality for every nonprincipal character with values in a normed field.
+* {forward}`DirichletCharacter.integral_Ioc_one_level_sum_mul_eq`: Abel summation against the
+  partial sums of a nonprincipal character over one period,
+  $`\int_{(1, N]} S(t) g'(t) dt = -\sum_{k=1}^N \chi(k) g(k)`.
 -/
 
 public section
@@ -75,15 +85,16 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {q : ℕ} (χ : DirichletCharacter R q)
 
-/-- The **interval sum** `S_χ(M, N) = ∑_{M < n ≤ M + N} χ n` of a Dirichlet character over the
-`N` consecutive integers following `M`. -/
+/-- The *interval sum* $`S_{\chi}(M, N) = \sum_{M < n \le M + N} \chi n` of a Dirichlet character
+over the {lean}`N` consecutive integers following {lean}`M`. -/
 def intervalSum (M : ℤ) (N : ℕ) : R :=
   ∑ n ∈ Ioc M (M + N), χ n
 
 theorem intervalSum_def (M : ℤ) (N : ℕ) : χ.intervalSum M N = ∑ n ∈ Ioc M (M + N), χ n :=
   (rfl)
 
-/-- The interval sum as a sum over `range N`: `S_χ(M, N) = ∑_{k < N} χ (M + 1 + k)`. -/
+/-- The interval sum as a sum over {lean}`range N`:
+$`S_{\chi}(M, N) = \sum_{k < N} \chi (M + 1 + k)`. -/
 theorem intervalSum_eq_sum_range (M : ℤ) (N : ℕ) :
     χ.intervalSum M N = ∑ k ∈ range N, χ ((M : ZMod q) + 1 + k) := by
   rw [intervalSum_def, Int.Ioc_eq_finset_map, add_sub_cancel_left, Int.toNat_natCast, sum_map]
@@ -97,16 +108,18 @@ theorem intervalSum_zero (M : ℤ) : χ.intervalSum M 0 = 0 := by
 theorem intervalSum_one (M : ℤ) : χ.intervalSum M 1 = χ ((M : ZMod q) + 1) := by
   simp [intervalSum_eq_sum_range]
 
-/-- Interval sums are additive in the length: `S_χ(M, N + N') = S_χ(M, N) + S_χ(M + N, N')`. -/
+/-- Interval sums are additive in the length:
+$`S_{\chi}(M, N + N') = S_{\chi}(M, N) + S_{\chi}(M + N, N')`. -/
 theorem intervalSum_add (M : ℤ) (N N' : ℕ) :
     χ.intervalSum M (N + N') = χ.intervalSum M N + χ.intervalSum (M + N) N' := by
   simp only [intervalSum_def, Nat.cast_add, ← add_assoc]
   rw [← Ioc_union_Ioc_eq_Ioc (b := M + N) (by omega) (by omega),
     sum_union (Ioc_disjoint_Ioc_of_le le_rfl)]
 
-/-- An interval of length `N + h` splits either way round:
-`S_χ(M, N) + S_χ(M + N, h) = S_χ(M, h) + S_χ(M + h, N)`. So shifting `(M, M + N]` by `h` changes
-the sum by the sums over the two short intervals `(M, M + h]` and `(M + N, M + N + h]`. -/
+/-- An interval of length $`N + h` splits either way round:
+$`S_{\chi}(M, N) + S_{\chi}(M + N, h) = S_{\chi}(M, h) + S_{\chi}(M + h, N)`. So shifting
+$`(M, M + N]` by {lean}`h` changes the sum by the sums over the two short intervals $`(M, M + h]`
+and $`(M + N, M + N + h]`. -/
 theorem intervalSum_add_intervalSum_add_comm (M : ℤ) (N h : ℕ) :
     χ.intervalSum M N + χ.intervalSum (M + N) h = χ.intervalSum M h + χ.intervalSum (M + h) N := by
   rw [← intervalSum_add, ← intervalSum_add, add_comm]
@@ -116,13 +129,13 @@ theorem intervalSum_succ (M : ℤ) (N : ℕ) :
     χ.intervalSum M (N + 1) = χ.intervalSum M N + χ ((M : ZMod q) + N + 1) := by
   rw [intervalSum_add, intervalSum_one, Int.cast_add, Int.cast_natCast]
 
-/-- An interval sum of length `N + 1` is its first term plus the sum over the remaining `N`
+/-- An interval sum of length $`N + 1` is its first term plus the sum over the remaining {lean}`N`
 integers. -/
 theorem intervalSum_succ' (M : ℤ) (N : ℕ) :
     χ.intervalSum M (N + 1) = χ ((M : ZMod q) + 1) + χ.intervalSum (M + 1) N := by
   rw [add_comm N, intervalSum_add, intervalSum_one, Nat.cast_one]
 
-/-- A sum over a closed interval `[M, M + N]` is the interval sum `S_χ(M - 1, N + 1)`. -/
+/-- A sum over a closed interval $`[M, M + N]` is the interval sum $`S_{\chi}(M - 1, N + 1)`. -/
 theorem sum_Icc_eq_intervalSum (M : ℤ) (N : ℕ) :
     ∑ n ∈ Icc M (M + N), χ n = χ.intervalSum (M - 1) (N + 1) := by
   rw [intervalSum_def, ← Ioc_sub_one_left_eq_Icc]
@@ -130,13 +143,13 @@ theorem sum_Icc_eq_intervalSum (M : ℤ) (N : ℕ) :
   push_cast
   ring
 
-/-- An initial interval sum is the sum over `[1, N]` of natural numbers:
-`S_χ(0, N) = ∑_{1 ≤ n ≤ N} χ n`. -/
+/-- An initial interval sum is the sum over $`[1, N]` of natural numbers:
+$`S_{\chi}(0, N) = \sum_{1 \le n \le N} \chi n`. -/
 theorem intervalSum_zero_eq_sum_Icc (N : ℕ) : χ.intervalSum 0 N = ∑ n ∈ Icc 1 N, χ n := by
   rw [intervalSum_eq_sum_range, ← Ico_add_one_right_eq_Icc, sum_Ico_eq_sum_range]
   simp [add_comm]
 
-/-- Interval sums are `q`-periodic in the left endpoint. -/
+/-- Interval sums are {lean}`q`-periodic in the left endpoint. -/
 theorem intervalSum_periodic (N : ℕ) : Function.Periodic (χ.intervalSum · N) (q : ℤ) := by
   intro M
   simp [intervalSum_eq_sum_range]
@@ -146,8 +159,8 @@ theorem intervalSum_emod (M : ℤ) (N : ℕ) : χ.intervalSum (M % q) N = χ.int
   rw [Int.emod_def, mul_comm]
   exact (χ.intervalSum_periodic N).sub_int_mul_eq (M / q)
 
-/-- Reflecting an interval about the origin multiplies its sum by `χ (-1)`:
-`∑_{-M-N-1 < n ≤ -M-1} χ n = χ (-1) ∑_{M < n ≤ M + N} χ n`. -/
+/-- Reflecting an interval about the origin multiplies its sum by {lean}`χ (-1)`:
+$`\sum_{-M-N-1 < n \le -M-1} \chi n = \chi (-1) \sum_{M < n \le M + N} \chi n`. -/
 theorem intervalSum_neg (M : ℤ) (N : ℕ) :
     χ.intervalSum (-M - N - 1) N = χ (-1) * χ.intervalSum M N := by
   rw [intervalSum_eq_sum_range, intervalSum_eq_sum_range, mul_sum, ← sum_range_reflect]
@@ -165,7 +178,7 @@ section CancelMulZero
 
 variable {R : Type*} [CommSemiring R] [IsCancelMulZero R] {q : ℕ} {χ : DirichletCharacter R q}
 
-/-- A nonprincipal character has interval sum `0` over every full period. -/
+/-- A nonprincipal character has interval sum $`0` over every full period. -/
 theorem intervalSum_level_eq_zero (hχ : χ ≠ 1) (M : ℤ) : χ.intervalSum M q = 0 := by
   obtain rfl | _ := eq_zero_or_neZero q
   · exact χ.intervalSum_zero M
@@ -194,7 +207,7 @@ section NormedField
 
 variable {F : Type*} [NormedField F] {q : ℕ}
 
-/-- An interval sum of length `N` has norm at most `N`. -/
+/-- An interval sum of length {lean}`N` has norm at most {lean}`N`. -/
 theorem norm_intervalSum_le (χ : DirichletCharacter F q) (M : ℤ) (N : ℕ) :
     ‖χ.intervalSum M N‖ ≤ N := by
   rw [intervalSum_eq_sum_range]
@@ -203,9 +216,9 @@ theorem norm_intervalSum_le (χ : DirichletCharacter F q) (M : ℤ) (N : ℕ) :
 
 variable [NeZero q] (χ : DirichletCharacter F q)
 
-/-- The **maximal interval sum** `M_χ = max_{0 ≤ M < q, 0 ≤ N ≤ q} ‖S_χ(M, N)‖` of a Dirichlet
-character with values in a normed field. For a nonprincipal character it bounds every interval
-sum (`norm_intervalSum_le_maxIntervalSum`). -/
+/-- The *maximal interval sum* $`M_{\chi} = \max_{0 \le M < q, 0 \le N \le q} \|S_{\chi}(M, N)\|` of
+a Dirichlet character with values in a normed field. For a nonprincipal character it bounds every
+interval sum ({forward}`norm_intervalSum_le_maxIntervalSum`). -/
 noncomputable def maxIntervalSum : ℝ :=
   (range q ×ˢ range (q + 1)).sup' (by simp [NeZero.ne q])
     fun p ↦ ‖χ.intervalSum p.1 p.2‖
@@ -233,7 +246,7 @@ theorem maxIntervalSum_nonneg : 0 ≤ χ.maxIntervalSum :=
   (norm_nonneg _).trans (χ.norm_intervalSum_le_maxIntervalSum_of_lt (NeZero.pos q) le_rfl)
 
 /-- The maximal interval sum is at most the level, since it is a maximum over intervals of
-length at most `q`. -/
+length at most {lean}`q`. -/
 theorem maxIntervalSum_le_level : χ.maxIntervalSum ≤ q := by
   obtain ⟨M, -, N, hN, h⟩ := χ.exists_norm_intervalSum_eq_maxIntervalSum
   exact h ▸ (χ.norm_intervalSum_le M N).trans (Nat.cast_le.mpr hN)
@@ -256,14 +269,14 @@ theorem norm_intervalSum_le_maxIntervalSum (hχ : χ ≠ 1) (M : ℤ) (N : ℕ) 
   have := Int.emod_lt_of_pos M (Int.natCast_pos.mpr (NeZero.pos q))
   omega
 
-/-- For a nonprincipal character, `M_χ` is the largest norm of an interval sum. -/
+/-- For a nonprincipal character, $`M_{\chi}` is the largest norm of an interval sum. -/
 theorem isGreatest_maxIntervalSum (hχ : χ ≠ 1) :
     IsGreatest (Set.range fun p : ℤ × ℕ ↦ ‖χ.intervalSum p.1 p.2‖) χ.maxIntervalSum := by
   obtain ⟨M, -, N, -, h⟩ := χ.exists_norm_intervalSum_eq_maxIntervalSum
   exact ⟨⟨(M, N), h⟩, Set.forall_mem_range.mpr fun p ↦
     norm_intervalSum_le_maxIntervalSum hχ p.1 p.2⟩
 
-/-- For a nonprincipal character, a bound for `M_χ` is the same as a bound for every interval
+/-- For a nonprincipal character, a bound for $`M_{\chi}` is the same as a bound for every interval
 sum. -/
 theorem maxIntervalSum_le_iff (hχ : χ ≠ 1) {c : ℝ} :
     χ.maxIntervalSum ≤ c ↔ ∀ (M : ℤ) (N : ℕ), ‖χ.intervalSum M N‖ ≤ c := by
@@ -272,8 +285,8 @@ theorem maxIntervalSum_le_iff (hχ : χ ≠ 1) {c : ℝ} :
   exact hMN ▸ h M N
 
 
-/-- For a nonprincipal character, `M_χ` is also the largest norm of a sum over a closed
-interval `[M, M + N]`. -/
+/-- For a nonprincipal character, $`M_{\chi}` is also the largest norm of a sum over a closed
+interval $`[M, M + N]`. -/
 theorem isGreatest_maxIntervalSum_Icc (hχ : χ ≠ 1) :
     IsGreatest (Set.range fun p : ℤ × ℕ ↦ ‖∑ n ∈ Icc p.1 (p.1 + p.2), χ n‖)
       χ.maxIntervalSum := by
@@ -317,7 +330,7 @@ section Parity
 variable {R : Type*} [CommRing R] [IsDomain R] {q : ℕ} {χ : DirichletCharacter R q}
 
 /-- For an even nonprincipal character, the initial sums are antisymmetric about the middle of
-a period: `∑_{0 < n ≤ q - 1 - N} χ n = -∑_{0 < n ≤ N} χ n` for `N < q`. -/
+a period: $`\sum_{0 < n \le q - 1 - N} \chi n = -\sum_{0 < n \le N} \chi n` for $`N < q`. -/
 theorem Even.intervalSum_level_sub_one_sub (hχe : χ.Even) (hχ : χ ≠ 1) {N : ℕ} (hN : N < q) :
     χ.intervalSum 0 (q - 1 - N) = -χ.intervalSum 0 N := by
   have hq : q ≠ 1 := by
@@ -345,8 +358,8 @@ section ParityNorm
 
 variable {F : Type*} [NormedField F] {q : ℕ} [NeZero q] {χ : DirichletCharacter F q}
 
-/-- For a nonprincipal character, `M_χ` is at most twice any bound for the initial sums
-`‖∑_{0 < n ≤ N} χ n‖`, `N < q`. -/
+/-- For a nonprincipal character, $`M_{\chi}` is at most twice any bound for the initial sums
+$`\|\sum_{0 < n \le N} \chi n\|`, $`N < q`. -/
 theorem maxIntervalSum_le_two_mul (hχ : χ ≠ 1) {c : ℝ}
     (hc : ∀ N < q, ‖χ.intervalSum 0 N‖ ≤ c) : χ.maxIntervalSum ≤ 2 * c := by
   obtain ⟨M, hM, N, -, h⟩ := χ.exists_norm_intervalSum_eq_maxIntervalSum
@@ -363,7 +376,7 @@ section ParityRCLike
 
 variable {F : Type*} [RCLike F] {q : ℕ} [NeZero q] {χ : DirichletCharacter F q}
 
-/-- For an even nonprincipal character, `M_χ` is at least twice every initial sum. -/
+/-- For an even nonprincipal character, $`M_{\chi}` is at least twice every initial sum. -/
 theorem Even.two_mul_norm_intervalSum_zero_le (hχe : χ.Even) (hχ : χ ≠ 1) (N : ℕ) :
     2 * ‖χ.intervalSum 0 N‖ ≤ χ.maxIntervalSum := by
   rw [← intervalSum_mod_level hχ]
@@ -385,8 +398,8 @@ theorem Even.two_mul_norm_intervalSum_zero_le (hχe : χ.Even) (hχ : χ ≠ 1) 
   · exact key hle (by omega) hmirror
   · simpa only [hmirror, norm_neg] using key hle hN₀ (by rw [hmirror, neg_neg])
 
-/-- For an even nonprincipal character, `M_χ` is twice the largest initial sum:
-`M_χ = 2 max_{0 ≤ N < q} ‖∑_{0 < n ≤ N} χ n‖`. -/
+/-- For an even nonprincipal character, $`M_{\chi}` is twice the largest initial sum:
+$`M_{\chi} = 2 \max_{0 \le N < q} \|\sum_{0 < n \le N} \chi n\|`. -/
 theorem Even.maxIntervalSum_eq_two_mul_sup' (hχe : χ.Even) (hχ : χ ≠ 1) :
     χ.maxIntervalSum = 2 * (range q).sup' (nonempty_range_iff.mpr (NeZero.ne q))
       fun N ↦ ‖χ.intervalSum 0 N‖ := by
@@ -407,11 +420,11 @@ open MeasureTheory
 
 variable {F : Type*} [RCLike F] {N : ℕ} (χ : DirichletCharacter F N)
 
-/-- **Abel summation over one period.** For a nonprincipal character `χ` of level `N` and a
-function `g` with derivative `g'` on `[1, N]`, `g'` integrable there, integrating `g'` against
-the partial sums `S(t) = ∑_{k=1}^{⌊t⌋} χ(k)` over `(1, N]` gives `-∑_{k=1}^N χ(k) g(k)`: Abel's
-summation formula has the boundary term `S(N) g(N)`, which vanishes since `S(N) = 0`
-(`intervalSum_level_eq_zero`). -/
+/-- *Abel summation over one period.* For a nonprincipal character {lean}`χ` of level {lean}`N` and
+a function {lean}`g` with derivative {lean}`g'` on $`[1, N]`, {lean}`g'` integrable there,
+integrating {lean}`g'` against the partial sums $`S(t) = \sum_{k=1}^{\lfloor t\rfloor} \chi(k)` over
+$`(1, N]` gives $`-\sum_{k=1}^N \chi(k) g(k)`: Abel's summation formula has the boundary term
+$`S(N) g(N)`, which vanishes since $`S(N) = 0` ({name}`intervalSum_level_eq_zero`). -/
 theorem integral_Ioc_one_level_sum_mul_eq (hχ : χ ≠ 1) {g g' : ℝ → F}
     (hg : ∀ t ∈ Set.Icc (1 : ℝ) N, HasDerivAt g (g' t) t)
     (hint : IntegrableOn g' (Set.Icc (1 : ℝ) N)) :

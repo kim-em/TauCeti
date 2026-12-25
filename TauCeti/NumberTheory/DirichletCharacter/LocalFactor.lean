@@ -9,59 +9,65 @@ public import TauCeti.Data.ZMod.ExactDivisor
 public import TauCeti.NumberTheory.DirichletCharacter.Conductor
 public import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.DirichletCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local factors of a Dirichlet character
 
-Let `χ` be a Dirichlet character of level `N` and `p` a prime, with `p ^ k` the exact power of
-`p` dividing `N`. The Chinese remainder theorem `(ℤ/N)ˣ ≃ (ℤ/p^k)ˣ × (ℤ/(N/p^k))ˣ` restricts `χ`
-to a character of level `p ^ k`, the *local factor* of `χ` at `p`: its value at a unit `a` modulo
-`p ^ k` is `χ x` for the unit `x` modulo `N` with `x ≡ a (mod p ^ k)` and `x ≡ 1 (mod N / p ^ k)`.
-(This is the `p`-primary component of `χ`, not the Euler factor of its `L`-function at `p`.)
+Let $`\chi` be a Dirichlet character of level $`N` and $`p` a prime, with $`p^k` the exact power of
+$`p` dividing $`N`. The Chinese remainder theorem
+$`(\mathbb{Z}/N)^x \simeq (\mathbb{Z}/p^k)^x \times (\mathbb{Z}/(N/p^k))^x` restricts $`\chi` to a
+character of level $`p^k`, the _local factor_ of $`\chi` at $`p`: its value at a unit $`a` modulo
+$`p^k` is $`\chi x` for the unit $`x` modulo $`N` with $`x \equiv a(\operatorname{mod}(p)^k)` and
+$`x \equiv 1 (\operatorname{mod}(N) / p^k)`. (This is the $`p`-primary component of $`\chi`, not the
+Euler factor of its $`L`-function at $`p`.)
 
-For `N ≠ 0`, `χ` is the product of the lifts of its local factors to level `N`, and the local
-factors are the only characters of the levels `p ^ k` with this property. The conductor is
-multiplicative over this decomposition: the conductor of `χ` is the product of the conductors of
-its local factors, and the conductor of the local factor at `p` is the exact power of `p` dividing
-the conductor of `χ`. A character is quadratic exactly when all its local factors are. This
+For $`N \ne 0`, $`\chi` is the product of the lifts of its local factors to level $`N`, and the
+local factors are the only characters of the levels $`p^k` with this property. The conductor is
+multiplicative over this decomposition: the conductor of $`\chi` is the product of the conductors of
+its local factors, and the conductor of the local factor at $`p` is the exact power of $`p` dividing
+the conductor of $`\chi`. A character is quadratic exactly when all its local factors are. This
 reduces questions about conductors of (quadratic) characters to prime-power levels.
 
 ## Main definitions
 
-* `DirichletCharacter.localFactor p`: the local factor at `p`, as a homomorphism from the
-  characters of level `N` to the characters of level `p ^ v_p(N)`.
+* {forward}`DirichletCharacter.localFactor` applied to $`p`: the local factor at $`p`, as a
+  homomorphism from the characters of level $`N` to the characters of level $`p^v_p(N)`.
 
 ## Main results
 
-* `DirichletCharacter.localFactor_apply_of_unitsMap`: the value of the local factor at a unit `a`
-  is `χ x` for any unit `x` that is `a` modulo `p ^ v_p(N)` and `1` modulo the complementary
-  divisor.
-* `DirichletCharacter.localFactor_changeLevel`: taking local factors commutes with raising the
-  level.
-* `DirichletCharacter.localFactor_ringHomComp`: taking local factors commutes with a change of
-  coefficient ring.
-* `DirichletCharacter.prod_changeLevel_localFactor`: for `N ≠ 0`, `χ` is the product over the
-  primes `p ∣ N` of the lifts of its local factors.
-* `DirichletCharacter.localFactor_prod_changeLevel`: the local factors of such a product are its
-  factors.
-* `DirichletCharacter.prod_changeLevel_eq_iff_eq_localFactor`: for `N ≠ 0`, the local factors are
-  the only family of characters of the levels `p ^ v_p(N)` whose lifts multiply to `χ`.
-* `DirichletCharacter.conductor_eq_prod_conductor_localFactor`: the conductor of `χ` is the
-  product of the conductors of its local factors.
-* `DirichletCharacter.conductor_localFactor`: the conductor of the local factor at `p` is
-  `p ^ v_p(cond χ)`.
-* `DirichletCharacter.isPrimitive_iff_forall_isPrimitive_localFactor`: `χ` is primitive exactly
-  when all its local factors are.
-* `DirichletCharacter.localFactor_pow_eq_one`: the local factors of a character of order dividing
-  `n` have order dividing `n`.
-* `DirichletCharacter.orderOf_eq_lcm_orderOf_localFactor`: for `N ≠ 0`, the order of `χ` is the
-  least common multiple of the orders of its local factors.
-* `DirichletCharacter.isQuadratic_iff_forall_isQuadratic_localFactor`: `χ` is quadratic exactly
-  when all its local factors are.
+* {forward}`DirichletCharacter.localFactor_apply_of_unitsMap`: the value of the local factor at a
+  unit $`a` is $`\chi x` for any unit $`x` that is $`a` modulo $`p^v_p(N)` and $`1` modulo the
+  complementary divisor.
+* {forward}`DirichletCharacter.localFactor_changeLevel`: taking local factors commutes with raising
+  the level.
+* {forward}`DirichletCharacter.localFactor_ringHomComp`: taking local factors commutes with a change
+  of coefficient ring.
+* {forward}`DirichletCharacter.prod_changeLevel_localFactor`: for $`N \ne 0`, $`\chi` is the product
+  over the primes $`p \mid N` of the lifts of its local factors.
+* {forward}`DirichletCharacter.localFactor_prod_changeLevel`: the local factors of such a product
+  are its factors.
+* {forward}`DirichletCharacter.prod_changeLevel_eq_iff_eq_localFactor`: for $`N \ne 0`, the local
+  factors are the only family of characters of the levels $`p^v_p(N)` whose lifts multiply to
+  $`\chi`.
+* {forward}`DirichletCharacter.conductor_eq_prod_conductor_localFactor`: the conductor of $`\chi` is
+  the product of the conductors of its local factors.
+* {forward}`DirichletCharacter.conductor_localFactor`: the conductor of the local factor at $`p` is
+  $`p^v_p(\operatorname{cond}(\chi))`.
+* {forward}`DirichletCharacter.isPrimitive_iff_forall_isPrimitive_localFactor`: $`\chi` is primitive
+  exactly when all its local factors are.
+* {forward}`DirichletCharacter.localFactor_pow_eq_one`: the local factors of a character of order
+  dividing $`n` have order dividing $`n`.
+* {forward}`DirichletCharacter.orderOf_eq_lcm_orderOf_localFactor`: for $`N \ne 0`, the order of
+  $`\chi` is the least common multiple of the orders of its local factors.
+* {forward}`DirichletCharacter.isQuadratic_iff_forall_isQuadratic_localFactor`: $`\chi` is quadratic
+  exactly when all its local factors are.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I: Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I: Classical Theory_,
   Cambridge Studies in Advanced Mathematics 97 (2006), Lemma 9.3 and §9.3.
 -/
 
@@ -75,10 +81,11 @@ open TauCeti.Nat
 
 variable {R : Type*} [CommMonoidWithZero R] {N : ℕ}
 
-/-- **The local factor at `p`** of a Dirichlet character `χ` of level `N`: the character of level
-`p ^ v_p(N)` whose value at a unit `a` is `χ x` for the unit `x` modulo `N` that is `a` modulo
-`p ^ v_p(N)` and `1` modulo `N / p ^ v_p(N)` (`DirichletCharacter.localFactor_apply_of_unitsMap`).
-For `p` not a prime factor of `N` the level is `1`. -/
+/-- *The local factor at {lean}`p`* of a Dirichlet character $`\chi` of level {lean}`N`: the
+character of level $`p^v_p(N)` whose value at a unit $`a` is $`\chi x` for the unit $`x` modulo
+{lean}`N` that is $`a` modulo $`p^v_p(N)` and $`1` modulo $`N / p^v_p(N)`
+({forward}`DirichletCharacter.localFactor_apply_of_unitsMap`). For {lean}`p` not a prime factor of
+{lean}`N` the level is $`1`. -/
 noncomputable def localFactor (p : ℕ) :
     DirichletCharacter R N →* DirichletCharacter R (ordProj[p] N) where
   toFun χ := MulChar.ofUnitHom <| χ.toUnitHom.comp <|
@@ -87,16 +94,16 @@ noncomputable def localFactor (p : ℕ) :
   map_one' := by ext; simp
   map_mul' χ ψ := by ext; simp
 
-/-- The value of the local factor at a unit `a` is the value of `χ` at the Chinese remainder lift
-of `(a, 1)`. -/
+/-- The value of the local factor at a unit {lean}`a` is the value of {lean}`χ` at the Chinese
+remainder lift of $`(a, 1)`. -/
 @[simp]
 theorem localFactor_apply_unit (p : ℕ) (χ : DirichletCharacter R N)
     (a : (ZMod (ordProj[p] N))ˣ) :
     localFactor p χ a = χ (isExactDivisor_primePow.unitsEquivProd.symm (a, 1) : ZMod N) := by
   simp [localFactor]
 
-/-- The value of the local factor at a unit `a` is `χ u` for any unit `u` modulo `N` that is `a`
-modulo `p ^ v_p(N)` and `1` modulo `N / p ^ v_p(N)`. -/
+/-- The value of the local factor at a unit {lean}`a` is {lean}`χ u` for any unit {lean}`u` modulo
+{lean}`N` that is {lean}`a` modulo $`p^v_p(N)` and $`1` modulo $`N / p^v_p(N)`. -/
 theorem localFactor_apply_of_unitsMap (p : ℕ) (χ : DirichletCharacter R N)
     {a : (ZMod (ordProj[p] N))ˣ} {u : (ZMod N)ˣ}
     (ha : ZMod.unitsMap (Nat.ordProj_dvd N p) u = a)
@@ -115,9 +122,9 @@ theorem localFactor_ringHomComp {S S' : Type*} [CommRing S] [CommRing S'] (p : �
   ext a
   simp [MulChar.ringHomComp_apply]
 
-/-- **Local factors commute with raising the level**: for `M ∣ N` with `N ≠ 0`, the local factor
-at `p` of a character of level `M` lifted to level `N` is its local factor at `p` lifted from
-level `p ^ v_p(M)` to level `p ^ v_p(N)`. -/
+/-- *Local factors commute with raising the level*: for $`M \mid N` with $`N \ne 0`, the local
+factor at {lean}`p` of a character of level {lean}`M` lifted to level {lean}`N` is its local factor
+at {lean}`p` lifted from level $`p^v_p(M)` to level $`p^v_p(N)`. -/
 theorem localFactor_changeLevel [NeZero N] {M : ℕ} (hMN : M ∣ N) (p : ℕ)
     (χ : DirichletCharacter R M) :
     localFactor p (changeLevel hMN χ) =
@@ -129,8 +136,8 @@ theorem localFactor_changeLevel [NeZero N] {M : ℕ} (hMN : M ∣ N) (p : ℕ)
       (Nat.ordCompl_dvd_ordCompl_of_dvd hMN p), map_one,
     changeLevel_apply_unitsMap, localFactor_apply_unit]
 
-/-- **A Dirichlet character is the product of its local factors**: for `N ≠ 0`, `χ` is the
-product over the primes `p ∣ N` of its local factors lifted back to level `N`. -/
+/-- *A Dirichlet character is the product of its local factors*: for $`N \ne 0`, {lean}`χ` is the
+product over the primes $`p \mid N` of its local factors lifted back to level {lean}`N`. -/
 theorem prod_changeLevel_localFactor [NeZero N] (χ : DirichletCharacter R N) :
     ∏ p ∈ N.primeFactors, changeLevel (Nat.ordProj_dvd N p) (localFactor p χ) = χ := by
   refine MulChar.ext fun u ↦ ?_
@@ -142,9 +149,10 @@ theorem prod_changeLevel_localFactor [NeZero N] (χ : DirichletCharacter R N) :
   refine Finset.prod_congr rfl fun p _ ↦ ?_
   rw [← h, changeLevel_apply_unitsMap, localFactor_apply_unit]
 
-/-- **The local factors of a product of lifts**: if `ψ p` is a character of level `p ^ v_p(N)` for
-each `p`, then the local factor at `q` of the product over the primes `p ∣ N` of their lifts to
-level `N` is `ψ q`. For `q ∤ N` both sides are characters of level `1`. -/
+/-- *The local factors of a product of lifts*: if $`\psi p` is a character of level $`p^v_p(N)` for
+each $`p`, then the local factor at {lean}`q` of the product over the primes $`p \mid N` of their
+lifts to level {lean}`N` is {lean}`ψ q`. For $`q \nmid N` both sides are characters of level $`1`.
+-/
 @[simp↓]
 theorem localFactor_prod_changeLevel (ψ : ∀ p, DirichletCharacter R (ordProj[p] N)) (q : ℕ) :
     localFactor q (∏ p ∈ N.primeFactors, changeLevel (Nat.ordProj_dvd N p) (ψ p)) = ψ q := by
@@ -168,9 +176,9 @@ theorem localFactor_prod_changeLevel (ψ : ∀ p, DirichletCharacter R (ordProj[
       MulChar.one_apply_coe, Units.val_one, map_one]
   · exact fun h ↦ (h hq).elim
 
-/-- **Uniqueness of the local decomposition**: for `N ≠ 0`, the product over the primes `p ∣ N` of
-the lifts of characters `ψ p` of level `p ^ v_p(N)` is `χ` exactly when each `ψ p` is the local
-factor of `χ` at `p`. -/
+/-- *Uniqueness of the local decomposition*: for $`N \ne 0`, the product over the primes $`p \mid N`
+of the lifts of characters $`\psi p` of level $`p^v_p(N)` is {lean}`χ` exactly when each $`\psi p`
+is the local factor of {lean}`χ` at $`p`. -/
 theorem prod_changeLevel_eq_iff_eq_localFactor [NeZero N]
     (ψ : ∀ p, DirichletCharacter R (ordProj[p] N)) (χ : DirichletCharacter R N) :
     ∏ p ∈ N.primeFactors, changeLevel (Nat.ordProj_dvd N p) (ψ p) = χ ↔
@@ -178,8 +186,8 @@ theorem prod_changeLevel_eq_iff_eq_localFactor [NeZero N]
   refine ⟨fun h p _ ↦ h ▸ (localFactor_prod_changeLevel ψ p).symm, fun h ↦ ?_⟩
   rw [Finset.prod_congr rfl fun p hp ↦ congrArg _ (h p hp), prod_changeLevel_localFactor]
 
-/-- **The conductor is the product of the local conductors**: for `N ≠ 0`, the conductor of `χ` is
-the product over the primes `p ∣ N` of the conductors of its local factors. -/
+/-- *The conductor is the product of the local conductors*: for $`N \ne 0`, the conductor of
+{lean}`χ` is the product over the primes $`p \mid N` of the conductors of its local factors. -/
 theorem conductor_eq_prod_conductor_localFactor [NeZero N] (χ : DirichletCharacter R N) :
     χ.conductor = ∏ p ∈ N.primeFactors, (localFactor p χ).conductor := by
   conv_lhs => rw [← prod_changeLevel_localFactor χ]
@@ -191,8 +199,8 @@ theorem conductor_eq_prod_conductor_localFactor [NeZero N] (χ : DirichletCharac
       (Nat.prime_of_mem_primeFactors hq) hpq).coprime_dvd_left (conductor_dvd_level _))
         |>.coprime_dvd_right (conductor_dvd_level _)
 
-/-- **The local conductor**: the conductor of the local factor of `χ` at `p` is `p ^ v_p(c)`, the
-exact power of `p` dividing the conductor `c` of `χ`. -/
+/-- *The local conductor*: the conductor of the local factor of {lean}`χ` at {lean}`p` is
+$`p^v_p(c)`, the exact power of {lean}`p` dividing the conductor $`c` of {lean}`χ`. -/
 @[simp]
 theorem conductor_localFactor (p : ℕ) (χ : DirichletCharacter R N) :
     (localFactor p χ).conductor = ordProj[p] χ.conductor := by
@@ -224,7 +232,7 @@ theorem isPrimitive_localFactor {χ : DirichletCharacter R N} (hχ : χ.IsPrimit
     (localFactor p χ).IsPrimitive := by
   rw [isPrimitive_def, conductor_localFactor, (isPrimitive_def χ).mp hχ]
 
-/-- For `N ≠ 0`, a Dirichlet character is primitive exactly when all its local factors are. -/
+/-- For $`N \ne 0`, a Dirichlet character is primitive exactly when all its local factors are. -/
 theorem isPrimitive_iff_forall_isPrimitive_localFactor [NeZero N] {χ : DirichletCharacter R N} :
     χ.IsPrimitive ↔ ∀ p, (localFactor p χ).IsPrimitive := by
   refine ⟨fun hχ p ↦ isPrimitive_localFactor hχ p, fun h ↦ ?_⟩
@@ -232,13 +240,13 @@ theorem isPrimitive_iff_forall_isPrimitive_localFactor [NeZero N] {χ : Dirichle
     Finset.prod_congr rfl fun p _ ↦ (isPrimitive_def _).mp (h p),
     ← Nat.prod_primeFactors_pow_factorization (NeZero.ne N)]
 
-/-- The local factors of a character of order dividing `n` have order dividing `n`. -/
+/-- The local factors of a character of order dividing {lean}`n` have order dividing {lean}`n`. -/
 theorem localFactor_pow_eq_one {χ : DirichletCharacter R N} {n : ℕ} (hχ : χ ^ n = 1) (p : ℕ) :
     localFactor p χ ^ n = 1 := by
   rw [← map_pow, hχ, map_one]
 
-/-- **The order of a character is the least common multiple of the orders of its local
-factors**, for `N ≠ 0`. -/
+/-- *The order of a character is the least common multiple of the orders of its local
+factors*, for $`N \ne 0`. -/
 theorem orderOf_eq_lcm_orderOf_localFactor [NeZero N] (χ : DirichletCharacter R N) :
     orderOf χ = N.primeFactors.lcm fun p ↦ orderOf (localFactor p χ) := by
   set L := N.primeFactors.lcm fun p ↦ orderOf (localFactor p χ)
@@ -260,7 +268,7 @@ theorem _root_.MulChar.IsQuadratic.localFactor {R : Type*} [CommRing R]
     exact hχ _
   · exact Or.inl (MulChar.map_nonunit _ ha)
 
-/-- For `N ≠ 0`, a Dirichlet character is quadratic exactly when all its local factors are. -/
+/-- For $`N \ne 0`, a Dirichlet character is quadratic exactly when all its local factors are. -/
 theorem isQuadratic_iff_forall_isQuadratic_localFactor {R : Type*} [CommRing R] [NeZero N]
     {χ : DirichletCharacter R N} : χ.IsQuadratic ↔ ∀ p, (localFactor p χ).IsQuadratic :=
   ⟨fun hχ p ↦ hχ.localFactor p, fun h ↦ prod_changeLevel_localFactor χ ▸

@@ -13,86 +13,108 @@ public import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 import TauCeti.NumberTheory.DirichletCharacter.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continued Dirichlet `L`-functions of primitive characters
+# Continued Dirichlet $`L`-functions of primitive characters
 
-For a nonzero modulus `n`, associating to each `χ : DirichletCharacter ℂ n` its primitive character
-`χ.primitiveCharacter` produces a finite family of continued Dirichlet `L`-functions:
+For a nonzero modulus $`n`, associating to each $`\chi` in {forward_lean}`DirichletCharacter ℂ n`
+its primitive character {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter` produces a
+finite family of continued Dirichlet $`L`-functions:
 
-* At `χ = 1`, `χ.primitiveCharacter` has level `1` and its continued `L`-function is `riemannZeta`
-  (`DirichletCharacter.LFunction_primitiveCharacter_one`), so splitting off `χ = 1` separates
-  `riemannZeta` from the product over `χ ≠ 1`
-  (`DirichletCharacter.prod_LFunction_primitiveCharacter_eq_riemannZeta_mul`).
-* Any primitive character `ψ` modulo `m ∣ n` lifting to `χ` has the same continued `L`-function as
-  `χ.primitiveCharacter`
-  (`DirichletCharacter.IsPrimitive.LFunction_eq_primitiveCharacter_of_changeLevel_eq`).
-* Away from `s = 1`, multiplying `∏ χ, χ.primitiveCharacter.LFunction s` by the Euler factors
-  `∏ χ, ∏ p ∈ n.primeFactors, (1 - χ.primitiveCharacter p * p ^ (-s))` deleted when raising level
-  from `χ.conductor` to `n` recovers `∏ χ : DirichletCharacter ℂ n, χ.LFunction s`
-  (`DirichletCharacter.prod_LFunction_primitiveCharacter_mul_prod_eq_prod_LFunction`).
-* Raising the level of `χ` does not change `χ.primitiveCharacter.LFunction`
-  (`DirichletCharacter.LFunction_primitiveCharacter_changeLevel`); in particular, if `χ.mul ψ` is
-  principal then `χ` and `ψ⁻¹` have the same primitive `L`-function
-  (`DirichletCharacter.LFunction_primitiveCharacter_eq_of_mul_eq_one`).
-* Each nonprincipal factor `χ.primitiveCharacter.LFunction` is entire, so the product over `χ ≠ 1`
-  is entire (`DirichletCharacter.differentiable_prod_LFunction_primitiveCharacter_ne_one`), while
-  the full product is analytic away from `s = 1`
-  (`DirichletCharacter.analyticAt_prod_LFunction_primitiveCharacter`) and meromorphic on `ℂ`
-  (`DirichletCharacter.meromorphic_prod_LFunction_primitiveCharacter`).
+* At $`\chi = 1`, {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter` has level $`1` and
+  its continued $`L`-function is {name}`riemannZeta`
+  ({forward}`DirichletCharacter.LFunction_primitiveCharacter_one`), so splitting off $`\chi = 1`
+  separates {name}`riemannZeta` from the product over $`\chi \ne 1`
+  ({forward}`DirichletCharacter.prod_LFunction_primitiveCharacter_eq_riemannZeta_mul`).
+* Any primitive character $`\psi` modulo $`m \mid n` lifting to $`\chi` has the same continued
+  $`L`-function as {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter`
+  ({forward}`DirichletCharacter.IsPrimitive.LFunction_eq_primitiveCharacter_of_changeLevel_eq`).
+* Away from $`s = 1`, multiplying
+  {forward_lean}`fun (n : ℕ) [NeZero n] (s : ℂ) => ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s`
+  by the Euler factors
+  {forward_lean}`fun (n : ℕ) [NeZero n] (s : ℂ) => ∏ χ : DirichletCharacter ℂ n, ∏ p ∈ n.primeFactors, (1 - χ.primitiveCharacter p * (p : ℂ) ^ (-s))`
+  deleted when raising level from {forward_lean}`(χ : DirichletCharacter ℂ n).conductor` to $`n`
+  recovers
+  {forward_lean}`fun (n : ℕ) [NeZero n] (s : ℂ) => ∏ χ : DirichletCharacter ℂ n, χ.LFunction s`
+  ({forward}`DirichletCharacter.prod_LFunction_primitiveCharacter_mul_prod_eq_prod_LFunction`).
+* Raising the level of $`\chi` does not change
+  {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction`
+  ({forward}`DirichletCharacter.LFunction_primitiveCharacter_changeLevel`); in particular, if
+  {forward_lean}`(χ : DirichletCharacter ℂ n).mul (ψ : DirichletCharacter ℂ m)` is principal then
+  $`\chi` and $`\psi^{-1}` have the same primitive $`L`-function
+  ({forward}`DirichletCharacter.LFunction_primitiveCharacter_eq_of_mul_eq_one`).
+* Each nonprincipal factor
+  {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction` is entire, so the
+  product over $`\chi \ne 1` is entire
+  ({forward}`DirichletCharacter.differentiable_prod_LFunction_primitiveCharacter_ne_one`), while the
+  full product is analytic away from $`s = 1`
+  ({forward}`DirichletCharacter.analyticAt_prod_LFunction_primitiveCharacter`) and meromorphic on
+  $`\mathbb{C}` ({forward}`DirichletCharacter.meromorphic_prod_LFunction_primitiveCharacter`).
 
 ## Main results
 
-* `DirichletCharacter.LFunction_eq_riemannZeta_of_eq_one`,
-  `DirichletCharacter.LFunction_primitiveCharacter_one`: the continued `L`-function at level `1`
-  (and of `(1 : DirichletCharacter ℂ n).primitiveCharacter`) equals `riemannZeta`.
-* `DirichletCharacter.IsPrimitive.LFunction_eq_primitiveCharacter_of_changeLevel_eq`: any primitive
-  lift of `χ` has the same continued `L`-function as `χ.primitiveCharacter`.
-* `DirichletCharacter.IsPrimitive.LFunction_primitiveCharacter`: a primitive character and its
-  primitive character have the same continued `L`-function.
-* `DirichletCharacter.LFunction_primitiveCharacter_changeLevel`,
-  `DirichletCharacter.LFunction_primitiveCharacter_eq_of_mul_eq_one`: raising the level does not
-  change the primitive `L`-function, and characters `χ`, `ψ` with principal common-level product
-  `χ.mul ψ` have the primitive `L`-functions of `χ` and `ψ⁻¹` equal.
-* `DirichletCharacter.LFunction_mul_primitiveCharacter_eq_zero_iff`: comparing zeros of `χ.mul ψ`
-  with those of `χ.primitiveCharacter.mul ψ` off the imaginary axis and away from a principal pole.
-* `DirichletCharacter.prod_LFunction_primitiveCharacter_eq_riemannZeta_mul`: separates `riemannZeta`
-  from the `χ ≠ 1` factors of `∏ χ, χ.primitiveCharacter.LFunction s`.
-* `DirichletCharacter.prod_LFunction_primitiveCharacter_mul_prod_eq_prod_LFunction`: Euler-factor
-  comparison between `∏ χ, χ.primitiveCharacter.LFunction s` and `∏ χ, χ.LFunction s` for `s ≠ 1`.
-* `DirichletCharacter.differentiable_prod_LFunction_primitiveCharacter_ne_one`,
-  `DirichletCharacter.analyticAt_prod_LFunction_primitiveCharacter`,
-  `DirichletCharacter.meromorphic_prod_LFunction_primitiveCharacter`: regularity and meromorphy of
-  the primitive-character `L`-function products.
+* {forward}`DirichletCharacter.LFunction_eq_riemannZeta_of_eq_one`,
+  {forward}`DirichletCharacter.LFunction_primitiveCharacter_one`: the continued $`L`-function at
+  level $`1` (and of {forward_lean}`(1 : DirichletCharacter ℂ n).primitiveCharacter`) equals
+  {name}`riemannZeta`.
+* {forward}`DirichletCharacter.IsPrimitive.LFunction_eq_primitiveCharacter_of_changeLevel_eq`: any
+  primitive lift of $`\chi` has the same continued $`L`-function as
+  {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter`.
+* {forward}`DirichletCharacter.IsPrimitive.LFunction_primitiveCharacter`: a primitive character and
+  its primitive character have the same continued $`L`-function.
+* {forward}`DirichletCharacter.LFunction_primitiveCharacter_changeLevel`,
+  {forward}`DirichletCharacter.LFunction_primitiveCharacter_eq_of_mul_eq_one`: raising the level
+  does not change the primitive $`L`-function, and characters $`\chi`, $`\psi` with principal
+  common-level product {forward_lean}`(χ : DirichletCharacter ℂ n).mul (ψ : DirichletCharacter ℂ m)`
+  have the primitive $`L`-functions of $`\chi` and $`\psi^{-1}` equal.
+* {forward}`DirichletCharacter.LFunction_mul_primitiveCharacter_eq_zero_iff`: comparing zeros of
+  {forward_lean}`(χ : DirichletCharacter ℂ n).mul (ψ : DirichletCharacter ℂ m)` with those of
+  {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.mul (ψ : DirichletCharacter ℂ m)`
+  off the imaginary axis and away from a principal pole.
+* {forward}`DirichletCharacter.prod_LFunction_primitiveCharacter_eq_riemannZeta_mul`: separates
+  {name}`riemannZeta` from the $`\chi \ne 1` factors of
+  {forward_lean}`fun (n : ℕ) [NeZero n] (s : ℂ) => ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s`.
+* {forward}`DirichletCharacter.prod_LFunction_primitiveCharacter_mul_prod_eq_prod_LFunction`:
+  Euler-factor comparison between
+  {forward_lean}`fun (n : ℕ) [NeZero n] (s : ℂ) => ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s`
+  and {forward_lean}`fun (n : ℕ) [NeZero n] (s : ℂ) => ∏ χ : DirichletCharacter ℂ n, χ.LFunction s`
+  for $`s \ne 1`.
+* {forward}`DirichletCharacter.differentiable_prod_LFunction_primitiveCharacter_ne_one`,
+  {forward}`DirichletCharacter.analyticAt_prod_LFunction_primitiveCharacter`,
+  {forward}`DirichletCharacter.meromorphic_prod_LFunction_primitiveCharacter`: regularity and
+  meromorphy of the primitive-character $`L`-function products.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 9.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4.
-* For level reduction in quadratic twists, see `New.zero_density_quadTwist` in `grh-lean`,
-  `Lib/Analytic/QuadraticTwist` (revision `72fead1`).
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 9.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4.
+* For level reduction in quadratic twists, see the source's zero-density lemma for quadratic twists
+  in the grh-lean project, the file Lib/Analytic/QuadraticTwist (revision 72fead1).
 -/
 
 public section
 
 namespace DirichletCharacter
 
-/-- A Dirichlet character whose level equals `1` has continued `L`-function equal to
-`riemannZeta`. -/
+/-- A Dirichlet character whose level equals $`1` has continued $`L`-function equal to
+{name}`riemannZeta`. -/
 theorem LFunction_eq_riemannZeta_of_eq_one {m : ℕ} [NeZero m] (hm : m = 1)
     (ψ : DirichletCharacter ℂ m) : ψ.LFunction = riemannZeta := by
   subst hm
   exact LFunction_modOne_eq
 
-/-- The continued `L`-function of the primitive character of the principal character modulo `n`
-(`n ≠ 0`) is the Riemann zeta function. -/
+/-- The continued $`L`-function of the primitive character of the principal character modulo
+{lean}`n` ($`n \ne 0`) is the Riemann zeta function. -/
 @[simp]
 theorem LFunction_primitiveCharacter_one (n : ℕ) [NeZero n] :
     (1 : DirichletCharacter ℂ n).primitiveCharacter.LFunction = riemannZeta :=
   LFunction_eq_riemannZeta_of_eq_one conductor_one _
 
-/-- A primitive character `ψ` of level `m ∣ n` (`n ≠ 0`) whose lift to level `n` is `χ` has the
-same continued `L`-function as `χ.primitiveCharacter`. -/
+/-- A primitive character {lean}`ψ` of level $`m \mid n` ($`n \ne 0`) whose lift to level {lean}`n`
+is {lean}`χ` has the same continued $`L`-function as {lean}`χ.primitiveCharacter`. -/
 theorem IsPrimitive.LFunction_eq_primitiveCharacter_of_changeLevel_eq {m n : ℕ} [NeZero m]
     [NeZero n] {ψ : DirichletCharacter ℂ m} {χ : DirichletCharacter ℂ n}
     (hψ : ψ.IsPrimitive) (hm : m ∣ n) (hind : changeLevel hm ψ = χ) :
@@ -100,14 +122,14 @@ theorem IsPrimitive.LFunction_eq_primitiveCharacter_of_changeLevel_eq {m n : ℕ
   obtain ⟨rfl, rfl⟩ := hψ.eq_primitiveCharacter_of_changeLevel_eq hm hind
   rfl
 
-/-- A primitive character of nonzero level has the same continued `L`-function as its primitive
+/-- A primitive character of nonzero level has the same continued $`L`-function as its primitive
 character. -/
 theorem IsPrimitive.LFunction_primitiveCharacter {n : ℕ} [NeZero n] {χ : DirichletCharacter ℂ n}
     (hχ : χ.IsPrimitive) : χ.primitiveCharacter.LFunction = χ.LFunction :=
   (hχ.LFunction_eq_primitiveCharacter_of_changeLevel_eq dvd_rfl (changeLevel_self χ)).symm
 
-/-- Lifting a character `χ` of nonzero level `m` to a nonzero multiple `n` of `m` does not change
-the continued `L`-function of its primitive character. -/
+/-- Lifting a character {lean}`χ` of nonzero level {lean}`m` to a nonzero multiple {lean}`n` of
+{lean}`m` does not change the continued $`L`-function of its primitive character. -/
 @[simp]
 theorem LFunction_primitiveCharacter_changeLevel {m n : ℕ} [NeZero m] [NeZero n]
     (χ : DirichletCharacter ℂ m) (hm : m ∣ n) :
@@ -116,9 +138,9 @@ theorem LFunction_primitiveCharacter_changeLevel {m n : ℕ} [NeZero m] [NeZero 
     (χ.conductor_dvd_level.trans hm)
     (by rw [changeLevel_trans _ χ.conductor_dvd_level, changeLevel_primitiveCharacter])).symm
 
-/-- If the common-level product `χ.mul ψ` of characters of nonzero levels is principal, then `χ`
-and `ψ⁻¹` induce the same primitive character, so their primitive characters have the same
-continued `L`-function. -/
+/-- If the common-level product {lean}`χ.mul ψ` of characters of nonzero levels is principal, then
+{lean}`χ` and $`\psi^{-1}` induce the same primitive character, so their primitive characters have
+the same continued $`L`-function. -/
 theorem LFunction_primitiveCharacter_eq_of_mul_eq_one {m n : ℕ} [NeZero m] [NeZero n]
     {χ : DirichletCharacter ℂ m} {ψ : DirichletCharacter ℂ n} (h : χ.mul ψ = 1) :
     χ.primitiveCharacter.LFunction = ψ⁻¹.primitiveCharacter.LFunction := by
@@ -128,9 +150,9 @@ theorem LFunction_primitiveCharacter_eq_of_mul_eq_one {m n : ℕ} [NeZero m] [Ne
     ← LFunction_primitiveCharacter_changeLevel ψ⁻¹ (Nat.dvd_lcm_right m n), map_inv,
     eq_inv_of_mul_eq_one_left h]
 
-/-- Off the imaginary axis, replacing `χ` by its primitive character before twisting by `ψ`
-preserves the zeros of the continued L-function. At `s = 1` this compares values only when the
-product is nonprincipal. -/
+/-- Off the imaginary axis, replacing {lean}`χ` by its primitive character before twisting by
+{lean}`ψ` preserves the zeros of the continued L-function. At $`s = 1` this compares values only
+when the product is nonprincipal. -/
 theorem LFunction_mul_primitiveCharacter_eq_zero_iff {m n : ℕ} [NeZero m] [NeZero n]
     (χ : DirichletCharacter ℂ m) (ψ : DirichletCharacter ℂ n) {s : ℂ} (hs : s.re ≠ 0)
     (h : χ.primitiveCharacter.mul ψ ≠ 1 ∨ s ≠ 1) :
@@ -144,8 +166,9 @@ theorem LFunction_mul_primitiveCharacter_eq_zero_iff {m n : ℕ} [NeZero m] [NeZ
   exact LFunction_changeLevel_eq_zero_iff _ hd hs h
 
 open scoped Classical in
-/-- Splitting off the principal character `χ = 1` separates `riemannZeta s` from the product of
-`χ.primitiveCharacter.LFunction s` over all `χ : DirichletCharacter ℂ n`. -/
+/-- Splitting off the principal character $`\chi = 1` separates {lean}`riemannZeta s` from the
+product of {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction s` over all
+$`\chi` in {forward_lean}`DirichletCharacter ℂ n`. -/
 theorem prod_LFunction_primitiveCharacter_eq_riemannZeta_mul (n : ℕ) [NeZero n] (s : ℂ) :
     (∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s) =
       riemannZeta s *
@@ -154,9 +177,11 @@ theorem prod_LFunction_primitiveCharacter_eq_riemannZeta_mul (n : ℕ) [NeZero n
     (fun χ : DirichletCharacter ℂ n ↦ χ.primitiveCharacter.LFunction s) (Finset.mem_univ 1),
     LFunction_primitiveCharacter_one]
 
-/-- Away from `s = 1`, multiplying the product of `χ.primitiveCharacter.LFunction s` over
-`χ : DirichletCharacter ℂ n` by the Euler factors deleted at primes dividing `n` recovers the
-product of the level-`n` continued `L`-functions `χ.LFunction s`. -/
+/-- Away from $`s = 1`, multiplying the product of
+{forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction s` over $`\chi` in
+{forward_lean}`DirichletCharacter ℂ n` by the Euler factors deleted at primes dividing {lean}`n`
+recovers the product of the level-{lean}`n` continued $`L`-functions
+{forward_lean}`(χ : DirichletCharacter ℂ n).LFunction s`. -/
 theorem prod_LFunction_primitiveCharacter_mul_prod_eq_prod_LFunction (n : ℕ) [NeZero n] {s : ℂ}
     (hs : s ≠ 1) :
     (∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s) *
@@ -169,16 +194,17 @@ theorem prod_LFunction_primitiveCharacter_mul_prod_eq_prod_LFunction (n : ℕ) [
     χ.changeLevel_primitiveCharacter]
 
 open scoped Classical in
-/-- The product of `χ.primitiveCharacter.LFunction` over all nonprincipal characters `χ` modulo `n`
-(`n ≠ 0`) is entire. -/
+/-- The product of {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction` over
+all nonprincipal characters $`\chi` modulo {lean}`n` ($`n \ne 0`) is entire. -/
 theorem differentiable_prod_LFunction_primitiveCharacter_ne_one (n : ℕ) [NeZero n] :
     Differentiable ℂ fun z ↦
       ∏ χ : DirichletCharacter ℂ n with χ ≠ 1, χ.primitiveCharacter.LFunction z :=
   Differentiable.fun_finsetProd fun χ hχ ↦
     differentiable_LFunction (mt χ.primitiveCharacter_eq_one_iff.mp (Finset.mem_filter.mp hχ).2)
 
-/-- Away from `s = 1`, the product of `χ.primitiveCharacter.LFunction` over all characters `χ`
-modulo `n` (`n ≠ 0`) is analytic at `s`. -/
+/-- Away from $`s = 1`, the product of
+{forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction` over all characters
+$`\chi` modulo {lean}`n` ($`n \ne 0`) is analytic at {lean}`s`. -/
 theorem analyticAt_prod_LFunction_primitiveCharacter (n : ℕ) [NeZero n] {s : ℂ} (hs : s ≠ 1) :
     AnalyticAt ℂ
       (fun z ↦ ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction z) s := by
@@ -187,8 +213,8 @@ theorem analyticAt_prod_LFunction_primitiveCharacter (n : ℕ) [NeZero n] {s : �
   exact (analyticOn_riemannZeta s hs).mul
     ((differentiable_prod_LFunction_primitiveCharacter_ne_one n).analyticAt s)
 
-/-- The product of `χ.primitiveCharacter.LFunction` over all characters `χ` modulo `n` (`n ≠ 0`) is
-meromorphic on `ℂ`. -/
+/-- The product of {forward_lean}`(χ : DirichletCharacter ℂ n).primitiveCharacter.LFunction` over
+all characters $`\chi` modulo {lean}`n` ($`n \ne 0`) is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_prod_LFunction_primitiveCharacter (n : ℕ) [NeZero n] :
     Meromorphic fun z ↦ ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction z := by
   classical

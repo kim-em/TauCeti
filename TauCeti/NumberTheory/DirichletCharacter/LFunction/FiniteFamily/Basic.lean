@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 
+set_option doc.verso true
+
 /-!
 # Uniform zero-free neighborhoods for finite Dirichlet families
 
@@ -24,17 +26,18 @@ For primitive characters the level equals the conductor, so these results provid
 rational finite-family input to the small-conductor step of zero-free-region arguments.
 No primitivity or reality hypothesis is needed for the disk theorem itself.
 
-The analytic inputs are Mathlib's `DirichletCharacter.differentiable_LFunction`
-from `Mathlib.NumberTheory.LSeries.DirichletContinuation` and
-`DirichletCharacter.LFunction_apply_one_ne_zero` from
-`Mathlib.NumberTheory.LSeries.Nonvanishing`. The finite character instance is
-supplied by `Mathlib.NumberTheory.DirichletCharacter.Orthogonality`. The quantitative
-finite-family step follows the argument in lsernau/grh-lean (revision `72fead1`,
-`New.eventually_norm_logDeriv_entireL_le_near_one`).
+The analytic inputs are Mathlib's {name}`DirichletCharacter.differentiable_LFunction` from
+{module}`Mathlib.NumberTheory.LSeries.DirichletContinuation` and
+{name}`DirichletCharacter.LFunction_apply_one_ne_zero` from
+{module}`Mathlib.NumberTheory.LSeries.Nonvanishing`. The finite character instance is supplied by
+{module}`Mathlib.NumberTheory.DirichletCharacter.Orthogonality`. The quantitative finite-family step
+follows the argument in lsernau/grh-lean (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), the source's lemma bounding the norm
+of the logarithmic derivative of the entire $`L`-function near $`1` (in its namespace New)).
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 14.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 14.
 -/
 
 public section
@@ -92,8 +95,8 @@ theorem exists_pos_real_zero_gap (Q : ℕ) :
     abs_of_neg (sub_neg.mpr hβ)]
   linarith
 
-/-- The regularized L-functions of all characters of positive level at most `B` are uniformly
-bounded away from zero on a common neighborhood of `1`. -/
+/-- The regularized L-functions of all characters of positive level at most {lean}`B` are uniformly
+bounded away from zero on a common neighborhood of $`1`. -/
 theorem exists_pos_eventually_le_norm_regularizedLFunction_of_level_le (B : ℕ) :
     ∃ c > (0 : ℝ), ∀ᶠ s : ℂ in 𝓝 1, ∀ (n : ℕ) [NeZero n], n ≤ B →
       ∀ χ : DirichletCharacter ℂ n, c ≤ ‖χ.regularizedLFunction s‖ := by

@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Meromorphic.LogDeriv
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.Analysis.Calculus.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # The regular part of the principal logarithmic derivative
 
-Clearing the principal character's pole at `1` subtracts the polar term of its logarithmic
-derivative. The resulting value at `1` supplies the constant in the first Riesz remainder.
+Clearing the principal character's pole at $`1` subtracts the polar term of its logarithmic
+derivative. The resulting value at $`1` supplies the constant in the first Riesz remainder.
 -/
 
 public section
@@ -24,7 +26,7 @@ open scoped Topology
 namespace DirichletCharacter
 
 /-- At a nonzero regular value of the principal L-function, clearing its pole adds
-`1 / (s - 1)` to its logarithmic derivative. -/
+$`1 / (s - 1)` to its logarithmic derivative. -/
 theorem logDeriv_LFunctionTrivChar₁_apply_of_ne_one {q : ℕ} [NeZero q] {s : ℂ} (hs : s ≠ 1)
     (hL : LFunctionTrivChar q s ≠ 0) :
     logDeriv (LFunctionTrivChar₁ q) s = logDeriv (LFunctionTrivChar q) s + (s - 1)⁻¹ := by
@@ -33,7 +35,7 @@ theorem logDeriv_LFunctionTrivChar₁_apply_of_ne_one {q : ℕ} [NeZero q] {s : 
   field_simp [sub_ne_zero.mpr hs, hL]
 
 /-- The finite part of the principal logarithmic derivative is the logarithmic derivative
-of its pole-cleared L-function at `1`. -/
+of its pole-cleared L-function at $`1`. -/
 @[simp] theorem logDerivFinitePart_LFunctionTrivChar_one (q : ℕ) [NeZero q] :
     logDerivFinitePart (LFunctionTrivChar q) 1 = logDeriv (LFunctionTrivChar₁ q) 1 := by
   have hE := (differentiable_LFunctionTrivChar₁ q).analyticAt (1 : ℂ)

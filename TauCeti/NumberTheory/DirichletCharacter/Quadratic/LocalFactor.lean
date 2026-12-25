@@ -11,49 +11,53 @@ public import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Classification
 public import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Quadratic
 public import TauCeti.NumberTheory.DirichletCharacter.Quadratic.OddPart
 import TauCeti.NumberTheory.DirichletCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local conductors of a quadratic Dirichlet character
 
-A Dirichlet character `χ` of level `N ≠ 0` is the product of the lifts of its local factors
-(`DirichletCharacter.prod_changeLevel_localFactor`), its conductor is the product of the
-conductors of the local factors (`DirichletCharacter.conductor_eq_prod_conductor_localFactor`),
-and `χ` is quadratic exactly when its local factors are
-(`DirichletCharacter.isQuadratic_iff_forall_isQuadratic_localFactor`). This file adds what the
-quadratic case contributes: each local conductor is `1` or `p` at an odd prime `p`, by the odd
-prime-power classification, and `1`, `4` or `8` at `p = 2`, by the dyadic classification.
+A Dirichlet character $`\chi` of level $`N \ne 0` is the product of the lifts of its local factors
+({name}`DirichletCharacter.prod_changeLevel_localFactor`), its conductor is the product of the
+conductors of the local factors
+({name}`DirichletCharacter.conductor_eq_prod_conductor_localFactor`), and $`\chi` is quadratic
+exactly when its local factors are
+({name}`DirichletCharacter.isQuadratic_iff_forall_isQuadratic_localFactor`). This file adds what the
+quadratic case contributes: each local conductor is $`1` or $`p` at an odd prime $`p`, by the odd
+prime-power classification, and $`1`, $`4` or $`8` at $`p = 2`, by the dyadic classification.
 
-Equivalently, the conductor of `χ`, which is the level of its primitive character `χ*`, has
-squarefree odd part and `2`-adic exponent `0`, `2` or `3`. These are the shape results for
-primitive levels, `DirichletCharacter.IsPrimitive.squarefree_ordCompl_two_of_sq_eq_one` and
-`DirichletCharacter.IsPrimitive.factorization_two_eq_zero_or_two_or_three_of_sq_eq_one`, applied
-to `χ*`, which has order dividing two when `χ` does
-(`DirichletCharacter.primitiveCharacter_pow_eq_one_iff`).
+Equivalently, the conductor of $`\chi`, which is the level of its primitive character $`\chi^*`, has
+squarefree odd part and $`2`-adic exponent $`0`, $`2` or $`3`. These are the shape results for
+primitive levels, {name}`DirichletCharacter.IsPrimitive.squarefree_ordCompl_two_of_sq_eq_one` and
+{name}`DirichletCharacter.IsPrimitive.factorization_two_eq_zero_or_two_or_three_of_sq_eq_one`,
+applied to $`\chi^*`, which has order dividing two when $`\chi` does
+({name}`DirichletCharacter.primitiveCharacter_pow_eq_one_iff`).
 
 The results are proved for characters of order dividing two with values in any commutative
 monoid with zero, and specialised to quadratic characters with values in a commutative ring.
 
 ## Main results
 
-* `DirichletCharacter.conductor_localFactor_eq_one_or_eq_prime_of_sq_eq_one`,
-  `MulChar.IsQuadratic.conductor_localFactor_eq_one_or_eq_prime`: at an odd prime `p`, the
-  local conductor is `1` or `p`.
-* `DirichletCharacter.conductor_localFactor_two_eq_one_or_four_or_eight_of_sq_eq_one`,
-  `MulChar.IsQuadratic.conductor_localFactor_two_eq_one_or_four_or_eight`: at `2`, the local
-  conductor is `1`, `4` or `8`.
-* `MulChar.IsQuadratic.factorization_conductor_le_one`,
-  `MulChar.IsQuadratic.squarefree_ordCompl_two_conductor`,
-  `MulChar.IsQuadratic.factorization_two_conductor_eq_zero_or_two_or_three`: the shape of the
-  conductor.
-* `DirichletCharacter.conductor_le_prod_cube_of_sq_eq_one`,
-  `MulChar.IsQuadratic.conductor_le_prod_cube`: a conductor bound from a finite set of primes
-  containing the prime divisors of the level.
-* `DirichletCharacter.conductor_dvd_eight_mul_of_sq_eq_one`: at level `2 ^ k * m`, a character
-  of order dividing two has conductor dividing `8 * m`.
+* {forward}`DirichletCharacter.conductor_localFactor_eq_one_or_eq_prime_of_sq_eq_one`,
+  {forward}`MulChar.IsQuadratic.conductor_localFactor_eq_one_or_eq_prime`: at an odd prime $`p`, the
+  local conductor is $`1` or $`p`.
+* {forward}`DirichletCharacter.conductor_localFactor_two_eq_one_or_four_or_eight_of_sq_eq_one`,
+  {forward}`MulChar.IsQuadratic.conductor_localFactor_two_eq_one_or_four_or_eight`: at $`2`, the
+  local conductor is $`1`, $`4` or $`8`.
+* {forward}`MulChar.IsQuadratic.factorization_conductor_le_one`,
+  {forward}`MulChar.IsQuadratic.squarefree_ordCompl_two_conductor`,
+  {forward}`MulChar.IsQuadratic.factorization_two_conductor_eq_zero_or_two_or_three`: the shape of
+  the conductor.
+* {forward}`DirichletCharacter.conductor_le_prod_cube_of_sq_eq_one`,
+  {forward}`MulChar.IsQuadratic.conductor_le_prod_cube`: a conductor bound from a finite set of
+  primes containing the prime divisors of the level.
+* {forward}`DirichletCharacter.conductor_dvd_eight_mul_of_sq_eq_one`: at level $`2^k \cdot m`, a
+  character of order dividing two has conductor dividing $`8 \cdot m`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I: Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I: Classical Theory_,
   Cambridge Studies in Advanced Mathematics 97 (2006), Lemma 9.3 and §9.3, pp. 283 and
   295–296.
 -/
@@ -66,15 +70,15 @@ section SqEqOne
 
 variable {R : Type*} [CommMonoidWithZero R] {N : ℕ} {χ : DirichletCharacter R N}
 
-/-- **The local conductor at an odd prime.** For an odd prime `p`, the local factor at `p` of a
-character of order dividing two has conductor `1` or `p`. -/
+/-- *The local conductor at an odd prime.* For an odd prime {lean}`p`, the local factor at {lean}`p`
+of a character of order dividing two has conductor $`1` or {lean}`p`. -/
 theorem conductor_localFactor_eq_one_or_eq_prime_of_sq_eq_one (hχ : χ ^ 2 = 1) {p : ℕ}
     (hp : p.Prime) (hp2 : p ≠ 2) :
     (localFactor p χ).conductor = 1 ∨ (localFactor p χ).conductor = p :=
   conductor_eq_one_or_eq_prime_of_sq_eq_one hp hp2 _ (localFactor_pow_eq_one hχ p)
 
-/-- **The local conductor at `2`.** The local factor at `2` of a character of order dividing two
-has conductor `1`, `4` or `8`. -/
+/-- *The local conductor at $`2`.* The local factor at $`2` of a character of order dividing two
+has conductor $`1`, $`4` or $`8`. -/
 theorem conductor_localFactor_two_eq_one_or_four_or_eight_of_sq_eq_one (hχ : χ ^ 2 = 1) :
     (localFactor 2 χ).conductor = 1 ∨ (localFactor 2 χ).conductor = 4 ∨
       (localFactor 2 χ).conductor = 8 :=
@@ -94,16 +98,16 @@ theorem squarefree_ordCompl_two_conductor_of_sq_eq_one [NeZero N] (hχ : χ ^ 2 
   χ.primitiveCharacter_isPrimitive.squarefree_ordCompl_two_of_sq_eq_one
     ((primitiveCharacter_pow_eq_one_iff χ 2).mpr hχ)
 
-/-- The `2`-adic exponent of the conductor of a character of order dividing two is `0`, `2` or
-`3`. -/
+/-- The $`2`-adic exponent of the conductor of a character of order dividing two is $`0`, $`2` or
+$`3`. -/
 theorem factorization_two_conductor_eq_zero_or_two_or_three_of_sq_eq_one (hχ : χ ^ 2 = 1) :
     χ.conductor.factorization 2 = 0 ∨ χ.conductor.factorization 2 = 2 ∨
       χ.conductor.factorization 2 = 3 :=
   χ.primitiveCharacter_isPrimitive.factorization_two_eq_zero_or_two_or_three_of_sq_eq_one
     ((primitiveCharacter_pow_eq_one_iff χ 2).mpr hχ)
 
-/-- If the prime divisors of the level lie in `S`, the conductor of a character of order
-dividing two is at most the product of the cubes of the primes in `S`. -/
+/-- If the prime divisors of the level lie in {lean}`S`, the conductor of a character of order
+dividing two is at most the product of the cubes of the primes in {lean}`S`. -/
 theorem conductor_le_prod_cube_of_sq_eq_one (χ : DirichletCharacter R N)
     (hχ : χ ^ 2 = 1) {S : Finset ℕ} (hS : N.primeFactors ⊆ S) :
     χ.conductor ≤ ∏ p ∈ S.filter Nat.Prime, p ^ 3 := by
@@ -158,14 +162,14 @@ open DirichletCharacter
 
 variable {R : Type*} [CommRing R] {N : ℕ} {χ : DirichletCharacter R N}
 
-/-- **The local conductor of a quadratic character at an odd prime** is `1` or `p`. -/
+/-- *The local conductor of a quadratic character at an odd prime* is $`1` or {lean}`p`. -/
 theorem conductor_localFactor_eq_one_or_eq_prime (hχ : χ.IsQuadratic) {p : ℕ} (hp : p.Prime)
     (hp2 : p ≠ 2) :
     (DirichletCharacter.localFactor p χ).conductor = 1 ∨
       (DirichletCharacter.localFactor p χ).conductor = p :=
   conductor_localFactor_eq_one_or_eq_prime_of_sq_eq_one hχ.sq_eq_one hp hp2
 
-/-- **The local conductor of a quadratic character at `2`** is `1`, `4` or `8`. -/
+/-- *The local conductor of a quadratic character at $`2`* is $`1`, $`4` or $`8`. -/
 theorem conductor_localFactor_two_eq_one_or_four_or_eight (hχ : χ.IsQuadratic) :
     (DirichletCharacter.localFactor 2 χ).conductor = 1 ∨
       (DirichletCharacter.localFactor 2 χ).conductor = 4 ∨
@@ -182,14 +186,14 @@ theorem squarefree_ordCompl_two_conductor [NeZero N] (hχ : χ.IsQuadratic) :
     Squarefree (ordCompl[2] χ.conductor) :=
   squarefree_ordCompl_two_conductor_of_sq_eq_one hχ.sq_eq_one
 
-/-- The `2`-adic exponent of the conductor of a quadratic character is `0`, `2` or `3`. -/
+/-- The $`2`-adic exponent of the conductor of a quadratic character is $`0`, $`2` or $`3`. -/
 theorem factorization_two_conductor_eq_zero_or_two_or_three (hχ : χ.IsQuadratic) :
     χ.conductor.factorization 2 = 0 ∨ χ.conductor.factorization 2 = 2 ∨
       χ.conductor.factorization 2 = 3 :=
   factorization_two_conductor_eq_zero_or_two_or_three_of_sq_eq_one hχ.sq_eq_one
 
 /-- The conductor of a quadratic character is at most the product of the cubes of the primes in
-any finite set `S` containing the prime divisors of its level. -/
+any finite set {lean}`S` containing the prime divisors of its level. -/
 theorem conductor_le_prod_cube (hχ : χ.IsQuadratic) {S : Finset ℕ}
     (hS : N.primeFactors ⊆ S) : χ.conductor ≤ ∏ p ∈ S.filter Nat.Prime, p ^ 3 :=
   χ.conductor_le_prod_cube_of_sq_eq_one hχ.sq_eq_one hS
@@ -198,8 +202,8 @@ end MulChar.IsQuadratic
 
 /-! ## Examples
 
-The principal character of level `6` has principal local factors and conductor `1`. It vanishes
-at `2` and `3`, while its primitive character, of level `1`, is `1` there. -/
+The principal character of level $`6` has principal local factors and conductor $`1`. It vanishes
+at $`2` and $`3`, while its primitive character, of level $`1`, is $`1` there. -/
 
 open DirichletCharacter
 
@@ -217,8 +221,10 @@ example : (1 : DirichletCharacter ℂ 6).primitiveCharacter 2 = 1 := by
     infer_instance
   rw [Subsingleton.elim (2 : ZMod _) 1, map_one]
 
-/-! At level `12`, `χ₄ · (Legendre mod 3)` has local conductors `4` and `3` and conductor `12`.
-The character `χ₄` lifted to level `12` has local conductors `4` and `1` and conductor `4`. -/
+/-! At level $`12`, $`\chi_4 \cdot (\text{Legendre mod } 3)` has local conductors $`4` and $`3` and
+conductor $`12`. The character $`\chi_4` lifted to level $`12` has local conductors $`4` and $`1`
+and conductor $`4`.
+-/
 
 example :
     let χ : DirichletCharacter ℂ 12 :=
@@ -248,9 +254,9 @@ example :
     rw [conductor_localFactor, h, show (4 : ℕ) = 2 ^ 2 by norm_num,
       Nat.prime_two.factorization_pow] <;> simp
 
-/-! At level `45 = 9 · 5`, the product of the quadratic characters modulo `9` and modulo `5`
-has conductor `15`, not `45`: its local factor at `3` is quadratic, so its conductor is `1` or
-`3` by `MulChar.IsQuadratic.conductor_localFactor_eq_one_or_eq_prime`, and it is `3`. -/
+/-! At level $`45 = 9 \cdot 5`, the product of the quadratic characters modulo $`9` and modulo $`5`
+has conductor $`15`, not $`45`: its local factor at $`3` is quadratic, so its conductor is $`1` or
+$`3` by {forward}`MulChar.IsQuadratic.conductor_localFactor_eq_one_or_eq_prime`, and it is $`3`. -/
 
 example :
     have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩

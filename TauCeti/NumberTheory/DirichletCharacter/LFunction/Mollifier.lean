@@ -21,30 +21,38 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Bounds
 import TauCeti.NumberTheory.LSeries.GaussianTheta.Mellin
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 
+set_option doc.verso true
+
 /-!
 # A truncated Gaussian mollifier for Dirichlet L-functions, and zero detection
 
-The Mellin integral of the theta series with coefficients `μ(n) χ(n)` equals
-`Γℝ(s+j)/(2 L(s,χ))` on `Re s > 1`. On `Re s = 2`, the integral truncated below `r`
-approximates that value. Multiplying by the gamma-weighted L-function
-shows that the error is `O(r)`, uniformly in the character, its modulus and the imaginary part.
-This provides the right boundary estimate in the three-lines argument that detects zeros from
-theta integrals.
+The Mellin integral of the theta series with coefficients $`\mu(n) \chi(n)` equals
+$`\Gamma_{\mathbb{R}}(s+j)/(2 L(s,\chi))` on $`\operatorname{Re} s > 1`. On
+$`\operatorname{Re} s = 2`, the integral truncated below $`r` approximates that value. Multiplying
+by the gamma-weighted L-function shows that the error is $`O(r)`, uniformly in the character, its
+modulus and the imaginary part. This provides the right boundary estimate in the three-lines
+argument that detects zeros from theta integrals.
 
 The theta–Mellin normalization follows Montgomery and Vaughan, *Multiplicative Number Theory I:
-Classical Theory*, Chapter 10. The zero-cutoff formula corresponds to
-`New.mellin_thetaSeries_moebius` in `grh/src/Lib/Analytic/DirichletTheta.lean`;
-the right boundary estimate corresponds to `New.norm_mul_mollifier_sub_le` in
-`grh/src/Lib/Analytic/QuadraticTwist.lean`, both from lsernau/grh-lean (`72fead1`).
+Classical Theory*, Chapter 10. The zero-cutoff formula corresponds to the source's Mellin formula
+for the Möbius-twisted theta series in [grh/src/Lib/Analytic/DirichletTheta.lean][DirichletTheta];
+the right boundary estimate corresponds to the source's norm bound for the mollified product in
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist], both from lsernau/grh-lean
+([72fead1][grhlean-72fead1]).
 
 The zero-detection step interpolates a bound on the critical line and a decaying error bound on
-`Re z = 2` for the mollified completed L-function. At a zero the mollified term drops out, so
-the error bounds the square of the gamma factor. On a box of fixed height this excludes zeros,
-provided the mollifier satisfies the two edge estimates at sufficiently large scale.
+$`\operatorname{Re} z = 2` for the mollified completed L-function. At a zero the mollified term
+drops out, so the error bounds the square of the gamma factor. On a box of fixed height this
+excludes zeros, provided the mollifier satisfies the two edge estimates at sufficiently large scale.
 
 The choice of exponents and the half-gamma normalization follow
-`New.three_lines_bound_of_LFunction_eq_zero` in `grh/src/Lib/Analytic/QuadraticTwist.lean`
-(<https://github.com/lsernau/grh-lean>, commit `72fead1`).
+the source's three-lines bound at a zero of the L-function in
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist]
+({url}`https://github.com/lsernau/grh-lean`, commit [72fead1][grhlean-72fead1]).
+
+[DirichletTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,9 +64,9 @@ open scoped ArithmeticFunction.Moebius
 
 namespace DirichletCharacter
 
-/-- The Mellin integral above `r` of the Gaussian theta sum with coefficients `χ(n) μ(n)` and
-monomial weight of degree `j`. For a character of parity `j ∈ {0,1}`, this mollifies the
-L-function with its matching gamma factor. -/
+/-- The Mellin integral above {lean}`r` of the Gaussian theta sum with coefficients
+$`\chi(n) \mu(n)` and monomial weight of degree {lean}`j`. For a character of parity
+$`j \in \{0,1\}`, this mollifies the L-function with its matching gamma factor. -/
 noncomputable def gaussianMollifier {N : ℕ} (χ : DirichletCharacter ℂ N)
     (j : ℕ) (r : ℝ) (s : ℂ) : ℂ :=
   ∫ t : ℝ in Ioi r, (t : ℂ) ^ (s - 1) *
@@ -108,7 +116,7 @@ theorem gaussianMollifier_mellin_bounds {N : ℕ} (χ : DirichletCharacter ℂ N
   exact ⟨B, by rintro _ ⟨z, hz, rfl⟩; exact hB z hz⟩
 
 /-- With no lower cutoff, the Gaussian mollifier is the half-gamma factor divided by the
-character's L-function on `Re s > 1`. -/
+character's L-function on $`\operatorname{Re} s > 1`. -/
 theorem gaussianMollifier_zero {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (j : ℕ) {s : ℂ} (hs : 1 < s.re) :
     χ.gaussianMollifier j 0 s = Gammaℝ (s + j) / 2 / χ.LFunction s := by
@@ -120,9 +128,9 @@ theorem gaussianMollifier_zero {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ
   simpa only [mellin, smul_eq_mul, Pi.mul_def] using
     (hasMellin_gaussianDirichletTheta j hsum hpos).2
 
-/-- On `Re s = 2`, the completed product of a Dirichlet L-function and its Gaussian
-mollifier differs from the square of the half-gamma factor by at most `C r`. The constant
-depends only on the degree `j` of the monomial weight. -/
+/-- On $`\operatorname{Re} s = 2`, the completed product of a Dirichlet L-function and its Gaussian
+mollifier differs from the square of the half-gamma factor by at most $`C r`. The constant
+depends only on the degree {lean}`j` of the monomial weight. -/
 theorem norm_LFunction_mul_gaussianMollifier_sub (j : ℕ) :
     ∃ C > (0 : ℝ), ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
       {r : ℝ}, 0 ≤ r → ∀ {s : ℂ}, s.re = 2 →
@@ -233,9 +241,9 @@ private theorem mollified_discrepancy_on_strip {N : ℕ} [NeZero N]
   exact add_le_add (mul_le_mul (div_le_div_of_nonneg_right (hLb z hz) (by norm_num))
     (hB (mem_image_of_mem _ hz)) (norm_nonneg _) (by positivity)) (by gcongr; exact hΓ z hz)
 
-/-- For a nonprincipal character, critical-line bounds of `2 T ^ (2δ)` and `T ^ (2δ)` on
-`Λ/2` and a mollifier `M`, and a right-edge error of `D / T`, force a small gamma factor at
-any zero with real part at least `1/2 + 9δ`. The bound is uniform in the modulus. -/
+/-- For a nonprincipal character, critical-line bounds of $`2 T^{2\delta}` and $`T^{2\delta}` on
+$`\Lambda/2` and a mollifier $`M`, and a right-edge error of $`D / T`, force a small gamma factor at
+any zero with real part at least $`1/2 + 9\delta`. The bound is uniform in the modulus. -/
 theorem norm_gammaFactor_div_two_sq_le_of_LFunction_eq_zero (D : ℝ) :
     ∃ C > 0, ∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}, χ ≠ 1 →
     ∀ {T δ : ℝ}, 1 ≤ T → 0 ≤ δ → ∀ {M : ℂ → ℂ},
@@ -290,9 +298,9 @@ theorem norm_gammaFactor_div_two_sq_le_of_LFunction_eq_zero (D : ℝ) :
     (1 - θ) * (4 * δ) + θ * (-1) ≤ 4 * δ - θ := by nlinarith [mul_nonneg hθ hδ]
     _ ≤ -2 * δ := by linarith
 
-/-- For every fixed height `H` and `δ > 0`, at sufficiently large `T` the critical-line
-and right-edge mollifier bounds exclude all zeros with `Re s ≥ 1/2 + 9δ` and `|Im s| ≤ H`.
-The threshold is independent of the modulus and of the mollifier. -/
+/-- For every fixed height {lean}`H` and $`\delta > 0`, at sufficiently large $`T` the critical-line
+and right-edge mollifier bounds exclude all zeros with $`\operatorname{Re} s \ge 1/2 + 9\delta` and
+$`|\operatorname{Im} s| \le H`. The threshold is independent of the modulus and of the mollifier. -/
 theorem eventually_LFunction_ne_zero_of_mollifier_bounds (D H : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ T : ℝ in atTop, ∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}, χ ≠ 1 →
     ∀ {M : ℂ → ℂ}, DiffContOnCl ℂ M (verticalStrip (1 / 2) 2) →

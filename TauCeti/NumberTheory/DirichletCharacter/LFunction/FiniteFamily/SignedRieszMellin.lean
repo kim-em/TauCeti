@@ -9,18 +9,21 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Mellin
 import TauCeti.Analysis.Contour.Residue.Germ
 import TauCeti.Analysis.Meromorphic.Basic
 
+set_option doc.verso true
+
 /-!
 # Poles of signed Dirichlet Riesz Mellin sums
 
 In the signed sum for the Legendre-twisted prime remainder, each character contributes its
-first Riesz Mellin expression minus that of its twist. At `ρ ≠ 0`, the residue is the
-difference of the two total zero multiplicities divided by `ρ * (1 - ρ)`, before division
-by the totient of the base modulus. At `ρ = 1` the residue and both multiplicities vanish.
-Away from `0`, untwisted zeros cannot cancel where the twists have no zeros, and the
+first Riesz Mellin expression minus that of its twist. At $`\rho \ne 0`, the residue is the
+difference of the two total zero multiplicities divided by $`\rho \cdot (1 - \rho)`, before division
+by the totient of the base modulus. At $`\rho = 1` the residue and both multiplicities vanish.
+Away from $`0`, untwisted zeros cannot cancel where the twists have no zeros, and the
 residue at such a real point in the critical strip is nonnegative. This is the sign
 condition used in applying the one-sided Landau theorem.
 
-The signed residue calculation is the one used in `New.isPolar_primeRemainder` in
+The signed residue calculation is the one used in the source's lemma on the polarity of the prime
+remainder in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
 -/
 
@@ -34,7 +37,7 @@ variable {ι κ : Type*} {M N : ℕ} [NeZero M] [NeZero N]
   {t : Finset ι} {u : Finset κ} {χ : ι → DirichletCharacter ℂ M} {ψ : κ → DirichletCharacter ℂ N}
 
 /-- Away from the origin, the residue of the signed sum is the difference of the two total
-zero multiplicities divided by `ρ * (1 - ρ)`. -/
+zero multiplicities divided by $`\rho \cdot (1 - \rho)`. -/
 theorem residue_sum_sub_rieszRemainderMellin {ρ : ℂ} (h₀ : ρ ≠ 0) :
     residue ((∑ i ∈ t, rieszRemainderMellin (χ i).LFunction) -
       ∑ i ∈ u, rieszRemainderMellin (ψ i).LFunction) ρ =

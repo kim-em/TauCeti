@@ -10,38 +10,41 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for a sum of truncated linear terms
 
-For `k m : ℕ` with `m ≤ k + 1` and `δ : ℝ` we prove
+For $`k m : \mathbb{N}` with $`m \le k + 1` and $`\delta : \mathbb{R}` we prove
 
-`m * min (δ / 2) (δ ^ 2 / 2) ≤ ∑ i ∈ Finset.range m, max (δ - i / k) 0`,
+{forward_lean}`m * min (δ / 2) (δ ^ 2 / 2) ≤ ∑ i ∈ Finset.range m, max (δ - i / k) 0`,
 
-where `i / k` is real division, so that `i / 0 = 0`. The left-hand side is `m δ / 2` for
-`δ ≥ 1` and `m δ² / 2` for `0 ≤ δ ≤ 1`.
+where $`i / k` is real division, so that $`i / 0 = 0`. The left-hand side is $`m \delta / 2` for
+$`\delta \ge 1` and $`m \delta^2 / 2` for $`0 \le \delta \le 1`.
 
-This is the numerical estimate in the inductive step of Roth's lemma, which bounds the index
-of a multivariate polynomial at a point of large height. A Hasse derivative of order `l` in a
-variable of weight `k` lowers the index by at most `l / k`, so it keeps index at least
-`max (δ - l / k) 0` when the polynomial has index `δ`. The estimate bounds the sum of these
-lower bounds over `l = 0, …, m - 1` from below by a quantity that is quadratic in `δ` for small
-`δ`. The number `m` of derivatives is one more than the degree of the polynomial in the
-variable, so it can be smaller than `k + 1`.
+This is the numerical estimate in the inductive step of Roth's lemma, which bounds the index of a
+multivariate polynomial at a point of large height. A Hasse derivative of order $`l` in a variable
+of weight $`k` lowers the index by at most $`l / k`, so it keeps index at least
+$`\max (\delta - l / k) 0` when the polynomial has index $`\delta`. The estimate bounds the sum of
+these lower bounds over $`l = 0, \ldots, m - 1` from below by a quantity that is quadratic in
+$`\delta` for small $`\delta`. The number $`m` of derivatives is one more than the degree of the
+polynomial in the variable, so it can be smaller than $`k + 1`.
 
 ## Main results
 
-* `TauCeti.mul_min_le_sum_max_sub_div`: the lower bound above.
+* {forward}`TauCeti.mul_min_le_sum_max_sub_div`: the lower bound above.
 
 ## Implementation notes
 
-The case `m = k + 1` is Pottmeyer's computation. Since the terms decrease in `i`, Chebyshev's
-sum inequality `MonovaryOn.sum_mul_sum_le_card_mul_sum` shows that the average of the first `m`
-terms is at least the average of all `k + 1` terms, which gives the general case.
+The case $`m = k + 1` is Pottmeyer's computation. Since the terms decrease in $`i`, Chebyshev's sum
+inequality {name}`MonovaryOn.sum_mul_sum_le_card_mul_sum` shows that the average of the first $`m`
+terms is at least the average of all $`k + 1` terms, which gives the general case.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.4, Lemma 3.4.8 and Exercise 3.7.
 -/
 
@@ -51,8 +54,8 @@ namespace TauCeti
 
 open Finset
 
-/-- The partial sum of the terms `δ - i / k` over `i ≤ N` bounds from below the full sum of
-their positive parts over `i ≤ k`, for every `N ≤ k`. -/
+/-- The partial sum of the terms $`\delta - i / k` over $`i \le N` bounds from below the full sum of
+their positive parts over $`i \le k`, for every $`N \le k`. -/
 private lemma succ_mul_sub_le_sum_max_sub_div {k N : ℕ} (hN : N ≤ k) (δ : ℝ) :
     (N + 1) * δ - N * (N + 1) / (2 * k) ≤ ∑ i ∈ range (k + 1), max (δ - i / k) 0 := by
   have hgauss : ∑ i ∈ range (N + 1), (i : ℝ) = N * (N + 1) / 2 := by
@@ -67,7 +70,7 @@ private lemma succ_mul_sub_le_sum_max_sub_div {k N : ℕ} (hN : N ≤ k) (δ : �
         sum_le_sum_of_subset_of_nonneg (range_subset_range.2 (by omega))
           fun _ _ _ ↦ le_max_right _ _
 
-/-- Lemma 3.4.8 for the full range `i = 0, …, k`. -/
+/-- Lemma 3.4.8 for the full range $`i = 0, \ldots, k`. -/
 private lemma succ_mul_min_le_sum_max_sub_div (k : ℕ) (δ : ℝ) :
     (k + 1) * min (δ / 2) (δ ^ 2 / 2) ≤ ∑ i ∈ range (k + 1), max (δ - i / k) 0 := by
   rcases le_or_gt δ 0 with hδ | hδ
@@ -99,9 +102,10 @@ private lemma succ_mul_min_le_sum_max_sub_div (k : ℕ) (δ : ℝ) :
         mul_nonneg hδk (sub_nonneg.2 hδ₁.le)]
     nlinarith [min_le_right (δ / 2) (δ ^ 2 / 2)]
 
-/-- **Pottmeyer, Lemma 3.4.8.** For `k : ℕ`, `m ≤ k + 1` and `δ : ℝ`, the positive parts of
-`δ - i / k` for `i = 0, …, m - 1` sum to at least `m * min (δ / 2) (δ ^ 2 / 2)`. Here `i / k` is
-real division, so for `k = 0` the sum is `m * max δ 0`. -/
+/-- *Pottmeyer, Lemma 3.4.8.* For $`k : \mathbb{N}`, $`m \le k + 1` and $`\delta : \mathbb{R}`, the
+positive parts of $`\delta - i / k` for $`i = 0, \ldots, m - 1` sum to at least
+{lean}`m * min (δ / 2) (δ ^ 2 / 2)`. Here $`i / k` is real division, so for $`k = 0` the sum is
+{lean}`m * max δ 0`. -/
 theorem mul_min_le_sum_max_sub_div {k m : ℕ} (hm : m ≤ k + 1) (δ : ℝ) :
     m * min (δ / 2) (δ ^ 2 / 2) ≤ ∑ i ∈ range m, max (δ - i / k) 0 := by
   -- The terms decrease, so by Chebyshev's sum inequality the average of the first `m` of them

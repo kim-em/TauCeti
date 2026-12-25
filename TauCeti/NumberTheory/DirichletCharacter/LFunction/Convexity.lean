@@ -9,29 +9,33 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import TauCeti.NumberTheory.LFunctions.Continued.Convexity
 import TauCeti.NumberTheory.LFunctions.Continued.Dirichlet
 import TauCeti.NumberTheory.LFunctions.Continued.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The convexity bound for Dirichlet `L`-functions
+# The convexity bound for Dirichlet $`L`-functions
 
-For every `ε > 0` there is `C` such that every primitive Dirichlet character `χ` modulo `q`
-satisfies
-$$\|L(1/2 + it, \chi)\| \le C\, (q (|t| + 3))^{1/4 + \varepsilon}$$
-for all real `t` (`TauCeti.exists_norm_LFunction_one_half_add_mul_I_le_rpow`). The constant does
-not depend on `q`, `χ` or `t`. At `q = 1` this is `ζ(1/2 + it) ≪ (|t| + 3) ^ (1/4 + ε)`.
+For every $`\varepsilon > 0` there is $`C` such that every primitive Dirichlet character $`\chi`
+modulo $`q` satisfies
+$$`\|L(1/2 + it, \chi)\| \le C\, (q (|t| + 3))^{1/4 + \varepsilon}`
+for all real $`t` ({forward}`TauCeti.exists_norm_LFunction_one_half_add_mul_I_le_rpow`). The
+constant does not depend on $`q`, $`\chi` or $`t`. At $`q = 1` this is
+$`\zeta(1/2 + it) \ll (|t| + 3)^{1/4 + \varepsilon}`.
 
 This is the general convexity bound
-`AnalyticLFunctionData.exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow` of
-`TauCeti/NumberTheory/LFunctions/Continued/Convexity.lean` applied to the records
-`TauCeti.LFunctions.dirichletData χ hχ`: their degree is one, their gamma shift is `0` or `1`,
-and the coefficient sum `∑ ‖χ(k)‖ k ^ (-(1 + δ))` is at most `ζ(1 + δ)`. For nonprincipal `χ`
-the `L`-function is entire, so no pole is cleared. For `q = 1` the pole of `ζ`
-at `1` is cleared by `X - 1`, and `|1/2 + it - 1| ≥ (1 + |t|) / 4` removes the factor
-`1 + |t|` this costs on the critical line.
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow)}`AnalyticLFunctionData.exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow`
+of {module}`TauCeti.NumberTheory.LFunctions.Continued.Convexity` applied to the records
+{name}`TauCeti.LFunctions.dirichletData` χ hχ: their degree is one, their gamma shift is $`0` or
+$`1`, and the coefficient sum $`\sum_k \|\chi(k)\| k^{-(1 + \delta)}` is at most
+$`\zeta(1 + \delta)`. For nonprincipal $`\chi` the $`L`-function is entire, so no pole is cleared.
+For $`q = 1` the pole of $`\zeta` at $`1` is cleared by $`X - 1`, and
+$`|1/2 + it - 1| \ge (1 + |t|) / 4` removes the factor $`1 + |t|` this costs on the critical line.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.2.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (1986), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.2.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (1986), §5.1.
 -/
 
 public section
@@ -44,7 +48,7 @@ section Record
 
 variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive)
 
-/-- The gamma shift of a primitive Dirichlet record is `0` or `1`. -/
+/-- The gamma shift of a primitive Dirichlet record is $`0` or $`1`. -/
 private theorem dirichletData_gammaR_bound {δ : ℝ} (hδ : 0 ≤ δ) :
     ∀ μ ∈ (dirichletData χ hχ).gammaR, ‖μ‖ ≤ 1 ∧ 1 ≤ 1 + δ + μ.re := by
   classical
@@ -53,7 +57,7 @@ private theorem dirichletData_gammaR_bound {δ : ℝ} (hδ : 0 ≤ δ) :
   subst hμ
   split_ifs <;> norm_num <;> linarith
 
-/-- The coefficient sum of a Dirichlet record at `σ > 1` is at most that of `ζ`. -/
+/-- The coefficient sum of a Dirichlet record at $`\sigma > 1` is at most that of $`\zeta`. -/
 private theorem tsum_norm_term_dirichletData_le {σ : ℝ} (hσ : 1 < σ) :
     ∑' k, ‖LSeries.term (dirichletData χ hχ).coeff σ k‖ ≤ ∑' k, ‖LSeries.term 1 σ k‖ := by
   have hle : ∀ k, ‖LSeries.term (dirichletData χ hχ).coeff σ k‖ ≤ ‖LSeries.term 1 σ k‖ :=
@@ -67,7 +71,7 @@ private theorem tsum_norm_term_dirichletData_le {σ : ℝ} (hσ : 1 < σ) :
   exact (hsum.of_nonneg_of_le (fun _ ↦ norm_nonneg _) hle).tsum_le_tsum hle hsum
 
 /-- On the critical line the analytic conductor of a primitive Dirichlet record is at most
-`2 q (|t| + 3)`. -/
+{lean}`2 * ((q : ℝ) * (|t| + 3))`. -/
 private theorem analyticConductorAt_dirichletData_le (t : ℝ) :
     (dirichletData χ hχ).analyticConductorAt (1 / 2 + t * I) ≤ 2 * ((q : ℝ) * (|t| + 3)) := by
   classical
@@ -85,8 +89,8 @@ private theorem analyticConductorAt_dirichletData_le (t : ℝ) :
 
 end Record
 
-/-- The last step: a bound `C' S 𝔮 ^ e` with `C' ≤ C`, `S ≤ Z` and `𝔮 ≤ 2 Q` is at most
-`C Z 2 ^ e Q ^ e`. -/
+/-- The last step: a bound $`C' S \mathfrak{q}^e` with $`C' \le C`, $`S \le Z` and
+$`\mathfrak{q} \le 2 Q` is at most $`C Z 2^e Q^e`. -/
 private theorem le_of_le_mul_mul_rpow {x C' C S Z 𝔮 Q e : ℝ} (hC' : 0 ≤ C') (hC : C' ≤ C)
     (hS₀ : 0 ≤ S) (hS : S ≤ Z) (h𝔮₀ : 0 ≤ 𝔮) (h𝔮 : 𝔮 ≤ 2 * Q) (he : 0 ≤ e)
     (hx : x ≤ C' * S * 𝔮 ^ e) : x ≤ C * Z * 2 ^ e * Q ^ e := by
@@ -98,7 +102,8 @@ private theorem le_of_le_mul_mul_rpow {x C' C S Z 𝔮 Q e : ℝ} (hC' : 0 ≤ C
         gcongr
     _ = C * Z * 2 ^ e * Q ^ e := by rw [Real.mul_rpow zero_le_two hQ]; ring
 
-/-- The critical-line exponent `(1/2 + δ) (1 + δ - 1/2) / (1 + 2 δ)` is `1/4 + δ/2`. -/
+/-- The critical-line exponent $`(1/2 + \delta) (1 + \delta - 1/2) / (1 + 2 \delta)` is
+$`1/4 + \delta/2`. -/
 private theorem convexity_exponent_one_half (δ : ℝ) :
     (1 / 2 + δ) * (1 + δ - 1 / 2) / (1 + 2 * δ) = 1 / 4 + δ / 2 := by
   rcases eq_or_ne (1 + 2 * δ) 0 with h | h
@@ -107,8 +112,8 @@ private theorem convexity_exponent_one_half (δ : ℝ) :
   · field_simp
     ring
 
-/-- On the critical line `|1/2 + it - 1| ≥ (1 + |t|) / 4`, so a bound
-`|s - 1| x ≤ A (1 + |Im s|) B` gives `x ≤ 4 A B`. -/
+/-- On the critical line $`|1/2 + it - 1| \ge (1 + |t|) / 4`, so a bound
+$`|s - 1| x \le A (1 + |\operatorname{Im} s|) B` gives $`x \le 4 A B`. -/
 private theorem le_mul_of_norm_sub_one_mul_le {s : ℂ} (hs : s.re = 1 / 2) {x A B : ℝ}
     (hx₀ : 0 ≤ x) (hx : ‖s - 1‖ * x ≤ A * (1 + |s.im|) * B) :
     x ≤ 4 * A * B := by
@@ -122,10 +127,10 @@ private theorem le_mul_of_norm_sub_one_mul_le {s : ℂ} (hs : s.re = 1 / 2) {x A
     _ ≤ 4 * (A * (1 + |s.im|) * B) := by gcongr
     _ = (1 + |s.im|) * (4 * A * B) := by ring
 
-/-- **The convexity bound for Dirichlet `L`-functions, uniformly in the modulus.** For every
-`ε > 0` there is `C` such that every primitive Dirichlet character `χ` modulo `q` satisfies
-`‖L(1/2 + it, χ)‖ ≤ C (q (|t| + 3)) ^ (1/4 + ε)` for all real `t`. At `q = 1` this is
-`ζ(1/2 + it) ≪ (|t| + 3) ^ (1/4 + ε)`. -/
+/-- *The convexity bound for Dirichlet $`L`-functions, uniformly in the modulus.* For every
+$`\varepsilon > 0` there is {name}`C` such that every primitive Dirichlet character $`\chi` modulo
+$`q` satisfies $`\|L(1/2 + it, \chi)\| \le C (q (|t| + 3))^{1/4 + \varepsilon}` for all real $`t`.
+At $`q = 1` this is $`\zeta(1/2 + it) \ll (|t| + 3)^{1/4 + \varepsilon}`. -/
 theorem exists_norm_LFunction_one_half_add_mul_I_le_rpow {ε : ℝ} (hε : 0 < ε) :
     ∃ C, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive → ∀ t : ℝ,
       ‖χ.LFunction (1 / 2 + t * I)‖ ≤ C * ((q : ℝ) * (|t| + 3)) ^ (1 / 4 + ε) := by

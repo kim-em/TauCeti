@@ -8,37 +8,44 @@ module
 public import TauCeti.Analysis.Polynomial.L1Norm
 
 import TauCeti.Algebra.Polynomial.LinearFactor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values of Thue's auxiliary polynomials near `α`
+# Values of Thue's auxiliary polynomials near $`\alpha`
 
-Let `P` and `Q` be polynomials of degree at most `δ r` with coefficient lengths at most `C₁ ^ r`,
-where `r > 0`, and suppose that `Dᵏ P - α Dᵏ Q = V (X - α) ^ m` for a Hasse derivative `Dᵏ` and
-some `m`. Then on the closed unit ball around `α` both `V` and `Dᵏ Q` are bounded by `C₂ ^ r`,
-where `C₂ = 2 ^ δ (1 + ‖α‖) ^ (1 + δ) C₁`.
+Let $`P` and $`Q` be polynomials of degree at most $`\delta r` with coefficient lengths at most
+$`C_1^r`, where $`r > 0`, and suppose that $`D^k P - \alpha D^k Q = V (X - \alpha)^m` for a Hasse
+derivative $`D^k` and some $`m`. Then on the closed unit ball around $`\alpha` both $`V` and
+$`D^k Q` are bounded by $`C_2^r`, where $`C_2 = 2^{\delta} (1 + \|\alpha\|)^{1 + \delta} C_1`.
 
-For Thue's auxiliary polynomials (`TauCeti.exists_thue_auxiliary_polynomials`), mapped from
-`ℤ[X]` to `ℂ[X]` (which preserves coefficient length by `Polynomial.l1Norm_map`), one takes
-`δ = (1 / 2 + ε) d`, where `d` is the degree of `α`, and `m = r - k`. In Thue's gap principle the
-bound is applied at a good rational approximation `ξ₁` of `α`: there
-`Dᵏ P (ξ₁) - ξ₂ Dᵏ Q (ξ₁) = V (ξ₁) (ξ₁ - α) ^ (r - k) + (α - ξ₂) Dᵏ Q (ξ₁)`. The factors
-`V (ξ₁)` and `Dᵏ Q (ξ₁)` are at most `C₂ ^ r`, while `ξ₁ - α` and `α - ξ₂` are small.
+For Thue's auxiliary polynomials
+({name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Thue.Auxiliary")}`TauCeti.exists_thue_auxiliary_polynomials`),
+mapped from $`\mathbb{Z}[X]` to $`\mathbb{C}[X]` (which preserves coefficient length by
+{name}`Polynomial.l1Norm_map`), one takes $`\delta = (1 / 2 + \varepsilon) d`, where $`d` is the
+degree of $`\alpha`, and $`m = r - k`. In Thue's gap principle the bound is applied at a good
+rational approximation $`\xi_1` of $`\alpha`: there
+$`D^k P (\xi_1) - \xi_2 D^k Q (\xi_1) = V (\xi_1) (\xi_1 - \alpha)^{r - k} + (\alpha - \xi_2) D^k Q (\xi_1)`.
+The factors $`V (\xi_1)` and $`D^k Q (\xi_1)` are at most $`C_2^r`, while $`\xi_1 - \alpha` and
+$`\alpha - \xi_2` are small.
 
-If `(X - α) ^ r` divides `P - α Q`, the two bounds combine to
-`‖Dᵏ P (z) - w Dᵏ Q (z)‖ ≤ C₂ ^ r (‖z - α‖ ^ (r - k) + ‖w - α‖)` for `‖z - α‖ ≤ 1` and every `w`.
+If $`(X - \alpha)^r` divides $`P - \alpha Q`, the two bounds combine to
+$`\|D^k P (z) - w D^k Q (z)\| \le C_2^r (\|z - \alpha\|^{r - k} + \|w - \alpha\|)` for
+$`\|z - \alpha\| \le 1` and every $`w`.
 
 The derivative bound holds over any seminormed ring, and the quotient bound over any seminormed
-commutative ring, as in the motivating example `ℂ`.
+commutative ring, as in the motivating example $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.norm_eval_hasseDeriv_le_pow_of_norm_sub_le_one`: the bound for `Dᵏ Q`.
-* `TauCeti.norm_eval_le_pow_of_hasseDeriv_sub_eq_mul`: the bound for `V`.
-* `TauCeti.norm_eval_hasseDeriv_sub_mul_le`: the bound for `Dᵏ P (z) - w Dᵏ Q (z)`.
+* {forward}`TauCeti.norm_eval_hasseDeriv_le_pow_of_norm_sub_le_one`: the bound for $`D^k Q`.
+* {forward}`TauCeti.norm_eval_le_pow_of_hasseDeriv_sub_eq_mul`: the bound for $`V`.
+* {forward}`TauCeti.norm_eval_hasseDeriv_sub_mul_le`: the bound for $`D^k P (z) - w D^k Q (z)`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Lemma 6.13.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Lemma 6.13.
 -/
 
 public section
@@ -51,9 +58,10 @@ section SeminormedRing
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- **Values of Hasse derivatives near `α`** (Evertse, Lemma 6.13). Let `Q` have degree at most
-`δ r` and coefficient length at most `C₁ ^ r`. Then every Hasse derivative `Dᵏ Q` is bounded by
-`C₂ ^ r` on the closed unit ball around `α`, where `C₂ = 2 ^ δ (1 + ‖α‖) ^ (1 + δ) C₁`. -/
+/-- *Values of Hasse derivatives near {lean}`α`* (Evertse, Lemma 6.13). Let {lean}`Q` have degree at
+most $`\delta r` and coefficient length at most $`C_1^r`. Then every Hasse derivative $`D^k Q` is
+bounded by $`C_2^r` on the closed unit ball around {lean}`α`, where
+$`C_2 = 2^{\delta} (1 + \|\alpha\|)^{1 + \delta} C_1`. -/
 theorem norm_eval_hasseDeriv_le_pow_of_norm_sub_le_one {Q : R[X]} {α z : R} {k r : ℕ}
     {δ C₁ : ℝ} (hQ : (Q.natDegree : ℝ) ≤ δ * r) (hQC : Q.l1Norm ≤ C₁ ^ r)
     (hz : ‖z - α‖ ≤ 1) :
@@ -85,10 +93,11 @@ section SeminormedCommRing
 
 variable {R : Type*} [SeminormedCommRing R]
 
-/-- **Values of Thue's quotient polynomial near `α`** (Evertse, Lemma 6.13). Let `r > 0`, let
-`P` and `Q` have degree at most `δ r` and coefficient length at most `C₁ ^ r`, and suppose that
-`Dᵏ P - α Dᵏ Q = V (X - α) ^ m`. Then `V` is bounded by `C₂ ^ r` on the closed unit ball around
-`α`, where `C₂ = 2 ^ δ (1 + ‖α‖) ^ (1 + δ) C₁`. -/
+/-- *Values of Thue's quotient polynomial near {lean}`α`* (Evertse, Lemma 6.13). Let $`r > 0`, let
+{lean}`P` and {lean}`Q` have degree at most $`\delta r` and coefficient length at most $`C_1^r`, and
+suppose that $`D^k P - \alpha D^k Q = V (X - \alpha)^m`. Then {lean}`V` is bounded by $`C_2^r` on
+the closed unit ball around {lean}`α`, where $`C_2 = 2^{\delta} (1 + \|\alpha\|)^{1 + \delta} C_1`.
+-/
 theorem norm_eval_le_pow_of_hasseDeriv_sub_eq_mul {P Q V : R[X]} {α z : R} {k m r : ℕ}
     {δ C₁ : ℝ} (hr : 0 < r) (hP : (P.natDegree : ℝ) ≤ δ * r) (hQ : (Q.natDegree : ℝ) ≤ δ * r)
     (hPC : P.l1Norm ≤ C₁ ^ r) (hQC : Q.l1Norm ≤ C₁ ^ r)
@@ -124,11 +133,12 @@ theorem norm_eval_le_pow_of_hasseDeriv_sub_eq_mul {P Q V : R[X]} {α z : R} {k m
       rw [Real.rpow_add (by linarith), Real.rpow_one, mul_pow, mul_pow, mul_pow]
       ring
 
-/-- **Values of Thue's auxiliary polynomials at two points near `α`** (Evertse, proof of
-Theorem 6.14). Let `r > 0`, let `P` and `Q` have degree at most `δ r` and coefficient length at
-most `C₁ ^ r`, and suppose that `(X - α) ^ r` divides `P - α Q`. If `‖z - α‖ ≤ 1`, then for every
-`k` and `w`, `‖Dᵏ P (z) - w Dᵏ Q (z)‖ ≤ C₂ ^ r (‖z - α‖ ^ (r - k) + ‖w - α‖)`, where
-`C₂ = 2 ^ δ (1 + ‖α‖) ^ (1 + δ) C₁`. -/
+/-- *Values of Thue's auxiliary polynomials at two points near {lean}`α`* (Evertse, proof of Theorem
+6.14). Let $`r > 0`, let {lean}`P` and {lean}`Q` have degree at most $`\delta r` and coefficient
+length at most $`C_1^r`, and suppose that $`(X - \alpha)^r` divides $`P - \alpha Q`. If
+$`\|z - \alpha\| \le 1`, then for every {lean}`k` and {lean}`w`,
+$`\|D^k P (z) - w D^k Q (z)\| \le C_2^r (\|z - \alpha\|^{r - k} + \|w - \alpha\|)`, where
+$`C_2 = 2^{\delta} (1 + \|\alpha\|)^{1 + \delta} C_1`. -/
 theorem norm_eval_hasseDeriv_sub_mul_le {P Q : R[X]} {α z : R} (w : R) (k : ℕ) {r : ℕ}
     {δ C₁ : ℝ} (hr : 0 < r) (hP : (P.natDegree : ℝ) ≤ δ * r) (hQ : (Q.natDegree : ℝ) ≤ δ * r)
     (hPC : P.l1Norm ≤ C₁ ^ r) (hQC : Q.l1Norm ≤ C₁ ^ r) (hdvd : (X - C α) ^ r ∣ P - C α * Q)

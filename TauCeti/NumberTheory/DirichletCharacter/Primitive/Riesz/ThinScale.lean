@@ -10,18 +10,22 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.ThinScale
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.UniformTransfer
 import TauCeti.NumberTheory.LSeries.RiemannZeta.PrimeNumberRemainder
 
+set_option doc.verso true
+
 /-!
 # Thin-scale Riesz bounds from the character prime number theorem
 
-Partial summation transfers the character prime number estimate to a first Riesz estimate with
-an exceptional term. A fixed gap from one makes that term negligible when the logarithm of the
-conductor is at most a power `α < 1` of the logarithm of the cutoff. The thin-scale exponential
-rate can be chosen before the gap, the family of characters and the scale exponent. The trivial
-character uses the unconditional Riemann zeta bound instead of a twisted prime sum hypothesis.
+Partial summation transfers the character prime number estimate to a first Riesz estimate with an
+exceptional term. A fixed gap from one makes that term negligible when the logarithm of the
+conductor is at most a power $`\alpha < 1` of the logarithm of the cutoff. The thin-scale
+exponential rate can be chosen before the gap, the family of characters and the scale exponent. The
+trivial character uses the unconditional Riemann zeta bound instead of a twisted prime sum
+hypothesis.
 
-The conductor-uniform prime sum input is the form of Iwaniec–Kowalski, *Analytic Number Theory*,
-Theorem 5.27. For the thin-scale application, see Levent Alpöge's
-`ShortIntervalPrimes.Conclusion6` (<https://github.com/leanprover-community/riemann-hypothesis>).
+The conductor-uniform prime sum input is the form of Iwaniec–Kowalski, _Analytic Number Theory_,
+Theorem 5.27. For the thin-scale application, see the sixth conclusion of Levent Alpöge's
+short-interval primes development
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -59,11 +63,11 @@ private theorem eventually_norm_rieszRemainder_one_le {p α C : ℝ} {k : ℝ}
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (exp_le_exp.mpr (mul_le_mul_of_nonpos_left hpow (neg_nonpos.mpr hk₀))) (zero_le_one.trans hy₁)
 
-/-- Transfer a conductor-uniform prime sum estimate for the nonprincipal members of a family
-into a unit-constant thin-scale Riesz bound for all its members. The prime sum estimate is
-needed only at large cutoffs with `q ≤ √t`. The optional exceptional exponents must lie in
-`[1/2, 1 - δ]`; the output exponential rate is uniform in the gap `δ`, the family, and the
-scale exponent `α`. -/
+/-- Transfer a conductor-uniform prime sum estimate for the nonprincipal members of a family into a
+unit-constant thin-scale Riesz bound for all its members. The prime sum estimate is needed only at
+large cutoffs with $`q \le \sqrt{t}`. The optional exceptional exponents must lie in
+$`[1/2, 1 - \delta]`; the output exponential rate is uniform in the gap $`\delta`, the family, and
+the scale exponent $`\alpha`. -/
 theorem exists_eventually_norm_rieszRemainder_le_of_prime_estimate {c : ℝ} (hc : 0 < c)
     (C X₀ : ℝ) :
     ∃ k > 0, ∀ {α δ : ℝ}, 1 / 2 ≤ α → α < 1 → 0 < δ →

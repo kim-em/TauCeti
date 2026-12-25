@@ -10,6 +10,8 @@ import Mathlib.RingTheory.IntegralDomain
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 
+set_option doc.verso true
+
 /-!
 # Dirichlet character sums on fibers of reduction
 
@@ -17,9 +19,9 @@ Summing a character over the reduced classes above a fixed class annihilates it 
 factors through the smaller modulus. In the latter case the sum is the size of the fiber times
 the character value at any lift of the fixed class.
 
-Consequently, summing a model `A - B * χ` against a character `ψ` that does not factor through
-the smaller modulus cancels the constant term `A`, and the term in `B` survives only when
-`ψ * χ` factors through it.
+Consequently, summing a model $`A - B \cdot \chi` against a character $`\psi` that does not factor
+through the smaller modulus cancels the constant term $`A`, and the term in $`B` survives only when
+$`\psi \cdot \chi` factors through it.
 -/
 
 public section
@@ -29,9 +31,9 @@ open Finset
 namespace DirichletCharacter
 
 open scoped Classical in
-/-- A character sum over the reduced classes modulo `n` lying above one class modulo `m ∣ n`
-vanishes unless the character factors through `m`. When it does, every summand is its value at
-the given lift `u`. -/
+/-- A character sum over the reduced classes modulo {lean}`n` lying above one class modulo
+$`m \mid n` vanishes unless the character factors through {lean}`m`. When it does, every summand is
+its value at the given lift {lean}`u`. -/
 theorem sum_filter_unitsMap_eq_ite {R : Type*} [CommRing R] [IsDomain R]
     {m n : ℕ} [NeZero n] (χ : DirichletCharacter R n) (h : m ∣ n) (u : (ZMod n)ˣ) :
     ∑ b with ZMod.unitsMap h b = ZMod.unitsMap h u, χ (b : ZMod n) =
@@ -62,9 +64,10 @@ theorem sum_filter_unitsMap_eq_ite {R : Type*} [CommRing R] [IsDomain R]
       _ = 0 := by rw [← Finset.mul_sum, sum_hom_units_eq_zero ρ hρ, mul_zero]
 
 open scoped Classical in
-/-- Sum the model `A - B * χ` against a character `ψ` that does not factor through `m` over the
-reduced classes modulo `n` lying above one class modulo `m ∣ n`. The constant term cancels, and
-the coefficient of `-B` is zero unless `ψ * χ` factors through `m`. -/
+/-- Sum the model $`A - B \cdot \chi` against a character {lean}`ψ` that does not factor through
+{lean}`m` over the reduced classes modulo {lean}`n` lying above one class modulo $`m \mid n`. The
+constant term cancels, and the coefficient of $`-B` is zero unless $`\psi \cdot \chi` factors
+through {lean}`m`. -/
 theorem sum_filter_unitsMap_mul_sub_mul_eq_ite {R : Type*} [CommRing R] [IsDomain R]
     {m n : ℕ} [NeZero n] (h : m ∣ n) {ψ : DirichletCharacter R n} (hψ : ¬ ψ.FactorsThrough m)
     (χ : DirichletCharacter R n) (u : (ZMod n)ˣ) (A B : R) :

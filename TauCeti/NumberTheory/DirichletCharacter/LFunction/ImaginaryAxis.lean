@@ -9,15 +9,18 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor.ImaginaryAxis
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
 
+set_option doc.verso true
+
 /-!
 # Imaginary zeros of the principal Dirichlet L-function
 
 On the imaginary axis the Riemann zeta function is nonzero. The zeros of the principal
-Dirichlet L-function of level `N` there come from the deleted Euler factors, one arithmetic
-progression of ordinates for each prime dividing `N`.
+Dirichlet L-function of level $`N` there come from the deleted Euler factors, one arithmetic
+progression of ordinates for each prime dividing $`N`.
 
-The Euler product used here is `DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta`,
-proved by David Loeffler and Michael Stoll in `Mathlib.NumberTheory.LSeries.DirichletContinuation`.
+The Euler product used here is {name}`DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta`,
+proved by David Loeffler and Michael Stoll in
+{module}`Mathlib.NumberTheory.LSeries.DirichletContinuation`.
 -/
 
 public section
@@ -26,8 +29,8 @@ open Complex DirichletCharacter
 
 namespace TauCeti
 
-/-- The principal L-function vanishes at `it` exactly when `t` is an integer multiple of
-`2π / log p` for some prime divisor `p` of the level. -/
+/-- The principal L-function vanishes at $`it` exactly when {lean}`t` is an integer multiple of
+$`2\pi / \log p` for some prime divisor $`p` of the level. -/
 theorem LFunctionTrivChar_ofReal_mul_I_eq_zero_iff {N : ℕ} [NeZero N] {t : ℝ} :
     LFunctionTrivChar N (t * I) = 0 ↔
       ∃ p ∈ N.primeFactors, ∃ k : ℤ, t = 2 * Real.pi * k / Real.log p := by

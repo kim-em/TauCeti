@@ -11,17 +11,20 @@ import TauCeti.NumberTheory.DirichletCharacter.Quadratic.LocalFactor
 import TauCeti.NumberTheory.DirichletCharacter.CoprimeLevel
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
+set_option doc.verso true
+
 /-!
 # Quadratic characters with two auxiliary prime factors
 
-In a tower of moduli `2 ^ k * m * q * d`, where `q` and `d` are distinct auxiliary primes
-coprime to the base level, every quadratic character is induced by a quadratic character
-of conductor dividing `8 * m`, or by one of its three Legendre twists. Thus zero-free
-conditions imposed on twists of the fixed finite family at `8 * m` can control real
-characters even when the dyadic layer grows.
+In a tower of moduli $`2^k \cdot m \cdot q \cdot d`, where $`q` and $`d` are distinct auxiliary
+primes coprime to the base level, every quadratic character is induced by a quadratic character of
+conductor dividing $`8 \cdot m`, or by one of its three Legendre twists. Thus zero-free conditions
+imposed on twists of the fixed finite family at $`8 \cdot m` can control real characters even when
+the dyadic layer grows.
 
-This is the character decomposition used in Levent Alpöge's `UpperTheory.Top.RealBox`
-(`Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean`).
+This is the character decomposition used in Levent Alpöge's real-box theorem
+(UpperTheory.Top.RealBox) (in the file
+Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean).
 -/
 
 public section
@@ -46,10 +49,10 @@ theorem exists_eq_changeLevel_or_eq_legendreTwist {m p : ℕ} [Fact p.Prime]
   · exact Or.inr (heq.symm.trans (legendreTwist_def ψ p).symm)
 
 open TauCeti in
-/-- A quadratic character at level `2 ^ k * m * q * d` is induced by a primitive quadratic
-character of conductor dividing `8 * m`, possibly twisted by either or both auxiliary
-Legendre characters. The four alternatives compare primitive characters, not the functions
-at the possibly imprimitive original level. -/
+/-- A quadratic character at level $`2^k \cdot m \cdot q \cdot d` is induced by a primitive
+quadratic character of conductor dividing $`8 \cdot m`, possibly twisted by either or both auxiliary
+Legendre characters. The four alternatives compare primitive characters, not the functions at the
+possibly imprimitive original level. -/
 theorem exists_primitive_legendreTwist_of_isQuadratic {m k q d : ℕ} [NeZero m]
     [Fact q.Prime] [Fact d.Prime] (hq : (2 ^ k * m).Coprime q)
     (hd : (2 ^ k * m * q).Coprime d) {χ : DirichletCharacter ℂ (2 ^ k * m * q * d)}

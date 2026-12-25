@@ -9,19 +9,23 @@ public import Mathlib.NumberTheory.LSeries.Deriv
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.Landau.Basic
 
+set_option doc.verso true
+
 /-!
 # Taylor coefficients of Dirichlet logarithmic derivatives
 
-We expand the negative logarithmic derivative of a Dirichlet `L`-function at `s` in the variable
-`t`, using `-L′/L(s - t)`. Right of the line `Re s = 1` its Taylor coefficients are twisted von
-Mangoldt series with the weight `(log n)^k / k!`.
+We expand the negative logarithmic derivative of a Dirichlet $`L`-function at $`s` in the
+variable $`t`, using $`-L'/L(s - t)`. Right of the line $`\operatorname{Re} s = 1` its Taylor
+coefficients are twisted von Mangoldt series with the weight $`(\log n)^k / k!`.
 
-For a real character `ψ` and a real centre `σ > 1`, the real part of the sum of the coefficients
-for the principal character and `ψ` bounds the norm of the sum for `χ` and `χψ` at `σ + it`.
+For a real character $`\psi` and a real centre $`\sigma > 1`, the real part of the sum of the
+coefficients for the principal character and $`\psi` bounds the norm of the sum for $`\chi` and
+$`\chi\psi` at $`\sigma + it`.
 This supplies
 the four-term positivity inequality used in the Deuring–Heilbronn argument. The inequality is
-the one used by Levent Alpöge in his [formalization of the Riemann hypothesis for Dirichlet
-`L`-functions][alpoege]; the proof here uses a norm comparison of the two sums.
+the one used by Levent Alpöge in his
+[formalization of the Riemann hypothesis for Dirichlet $`L`-functions][alpoege]; the proof here
+uses a norm comparison of the two sums.
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
@@ -35,8 +39,8 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N]
 
-/-- The coefficient of `t^k` in the Taylor expansion of `-L′/L(s - t, χ)` at `t = 0`
-when the logarithmic derivative is analytic at `s`. -/
+/-- The coefficient of $`t^k` in the Taylor expansion of $`-L'/L(s - t, \chi)` at $`t = 0`
+when the logarithmic derivative is analytic at {lean}`s`. -/
 noncomputable def negLogDerivTaylorCoeff (χ : DirichletCharacter ℂ N) (k : ℕ) (s : ℂ) : ℂ :=
   (-1 : ℂ) ^ k * iteratedDeriv k (-logDeriv (LFunction χ)) s / (k.factorial : ℂ)
 
@@ -50,8 +54,8 @@ theorem negLogDerivTaylorCoeff_def (χ : DirichletCharacter ℂ N) (k : ℕ) (s 
     χ.negLogDerivTaylorCoeff 0 s = -logDeriv (LFunction χ) s := by
   simp [negLogDerivTaylorCoeff_def]
 
-/-- Right of the line `Re s = 1`, the Taylor coefficient is the twisted von Mangoldt
-Dirichlet series weighted by `(log n)^k / k!`. -/
+/-- Right of the line $`\operatorname{Re} s = 1`, the Taylor coefficient is the twisted von Mangoldt
+Dirichlet series weighted by $`(\log n)^k / k!`. -/
 theorem negLogDerivTaylorCoeff_eq_LSeries (χ : DirichletCharacter ℂ N) (k : ℕ) {s : ℂ}
     (hs : 1 < s.re) :
     χ.negLogDerivTaylorCoeff k s = LSeries (logMul^[k] (↗χ * ↗Λ)) s / (k.factorial : ℂ) := by
@@ -65,7 +69,7 @@ theorem negLogDerivTaylorCoeff_eq_LSeries (χ : DirichletCharacter ℂ N) (k : �
     ← mul_assoc, ← pow_add, Even.neg_one_pow ⟨k, rfl⟩, one_mul]
 
 /-- The Taylor coefficient is the sum of the twisted von Mangoldt terms with the
-nonnegative weight `(log n)^k / k!`. -/
+nonnegative weight $`(\log n)^k / k!`. -/
 theorem hasSum_negLogDerivTaylorCoeff (χ : DirichletCharacter ℂ N) (k : ℕ) {s : ℂ}
     (hs : 1 < s.re) :
     HasSum (fun n : ℕ ↦ ((Real.log n ^ k / k.factorial : ℝ) : ℂ) * term (↗χ * ↗Λ) s n)
@@ -80,10 +84,10 @@ theorem hasSum_negLogDerivTaylorCoeff (χ : DirichletCharacter ℂ N) (k : ℕ) 
     Complex.ofReal_pow]
   rw [div_mul_eq_mul_div]
 
-/-- **Four-character Taylor coefficient bound.** For a real-valued character `ψ`, the
-principal and `ψ` coefficients at real `σ > 1` dominate the norm of the sum for `χ` and
-`χψ` at any `s` with `σ ≤ Re s`. In particular the sum of the real parts of all four
-coefficients is nonnegative. -/
+/-- *Four-character Taylor coefficient bound.* For a real-valued character {lean}`ψ`, the principal
+and {lean}`ψ` coefficients at real $`\sigma > 1` dominate the norm of the sum for {lean}`χ` and
+$`\chi\psi` at any {lean}`s` with $`\sigma \le \operatorname{Re} s`. In particular the sum of the
+real parts of all four coefficients is nonnegative. -/
 theorem norm_add_negLogDerivTaylorCoeff_le (χ ψ : DirichletCharacter ℂ N)
     (hψ : ∀ a, (ψ a).im = 0) {σ : ℝ} (hσ : 1 < σ) {s : ℂ} (hs : σ ≤ s.re) (k : ℕ) :
     ‖χ.negLogDerivTaylorCoeff k s + (χ * ψ).negLogDerivTaylorCoeff k s‖ ≤
@@ -102,8 +106,8 @@ theorem norm_add_negLogDerivTaylorCoeff_le (χ ψ : DirichletCharacter ℂ N)
   simp only [← mul_add, norm_mul, Complex.norm_of_nonneg hw, Complex.re_ofReal_mul]
   exact mul_le_mul_of_nonneg_left (χ.norm_add_term_twist_vonMangoldt_le ψ hs n (hψ n)) hw
 
-/-- The four Taylor coefficients in the Deuring–Heilbronn argument have nonnegative sum
-of real parts. This holds for every `σ > 1`, and hence at the usual centres `2` and `2 + it`. -/
+/-- The four Taylor coefficients in the Deuring–Heilbronn argument have nonnegative sum of real
+parts. This holds for every $`\sigma > 1`, and hence at the usual centres $`2` and $`2 + it`. -/
 theorem re_add_negLogDerivTaylorCoeff_nonneg (χ ψ : DirichletCharacter ℂ N)
     (hψ : ∀ a, (ψ a).im = 0) {s : ℂ} (hs : 1 < s.re) (k : ℕ) :
     0 ≤ ((1 : DirichletCharacter ℂ N).negLogDerivTaylorCoeff k s.re +

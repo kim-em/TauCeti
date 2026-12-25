@@ -8,37 +8,41 @@ module
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
 public import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.DirichletCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional equation of an imprimitive Dirichlet L-function
 
-Let `χ` be a Dirichlet character modulo `N`, induced from the primitive character `χ₀` of
-conductor `c`. Mathlib's functional equation
-`DirichletCharacter.IsPrimitive.completedLFunction_one_sub` concerns `χ₀`. The L-functions of
-`χ` and of `χ₀` differ by the Euler factors at the primes dividing `N`
-(`DirichletCharacter.LFunction_changeLevel`), and so do those of `χ⁻¹` and `χ₀⁻¹`.
-Moving all of these factors to finite products gives, on `Re s < 1`,
+Let $`\chi` be a Dirichlet character modulo $`N`, induced from the primitive character $`\chi_0` of
+conductor $`c`. Mathlib's functional equation
+{name}`DirichletCharacter.IsPrimitive.completedLFunction_one_sub` concerns $`\chi_0`. The
+L-functions of $`\chi` and of $`\chi_0` differ by the Euler factors at the primes dividing $`N`
+({name}`DirichletCharacter.LFunction_changeLevel`), and so do those of $`\chi^{-1}` and
+$`\chi_0^{-1}`. Moving all of these factors to finite products gives, on $`\operatorname{Re} s < 1`,
 
-`L(s, χ) ∏_{p ∣ N} (1 - χ₀⁻¹(p) p^(s-1))`
-`  = ε(χ₀) c^(1/2 - s) (γ_{χ⁻¹}(1 - s) / γ_χ(s)) L(1 - s, χ⁻¹) ∏_{p ∣ N} (1 - χ₀(p) p^(-s))`,
+$`L(s, \chi) \prod_{p \mid N} (1 - \chi_0^{-1}(p) p^{s-1})`
+$`= \varepsilon(\chi_0) c^{1/2 - s} (\gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)) L(1 - s, \chi^{-1}) \prod_{p \mid N} (1 - \chi_0(p) p^{-s})`,
 
-with `ε(χ₀)` the root number and `γ_χ` the archimedean factor, which depends only on the parity
-of `χ`. Both L-functions in it are those of characters modulo `N`, so on the right the
-L-function of `χ⁻¹` is given by its Euler product over the primes not dividing `N` when
-`Re s < 0`. The statement holds for the principal character too, when `χ₀` is the character
-modulo `1` and the equation is that of `riemannZeta`, except at `s = 0`. There the completed zeta
-function has a pole, and in the uncompleted equation the archimedean factor `γ_χ(0) = Gammaℝ 0`
-takes Mathlib's total value `0`, so the right side is `0` while `ζ(0) = -1/2`. At the trivial
-zeros both sides vanish, since Mathlib's `Gammaℝ` is `0` at its poles.
+with $`\varepsilon(\chi_0)` the root number and $`\gamma_{\chi}` the archimedean factor, which
+depends only on the parity of $`\chi`. Both L-functions in it are those of characters modulo $`N`,
+so on the right the L-function of $`\chi^{-1}` is given by its Euler product over the primes not
+dividing $`N` when $`\operatorname{Re} s < 0`. The statement holds for the principal character too,
+when $`\chi_0` is the character modulo $`1` and the equation is that of {name}`riemannZeta`, except
+at $`s = 0`. There the completed zeta function has a pole, and in the uncompleted equation the
+archimedean factor $`\gamma_{\chi}(0)`, which is {lean}`Complex.Gammaℝ 0`, takes Mathlib's total
+value $`0`, so the right side is $`0` while $`\zeta(0) = -1/2`. At the trivial zeros both sides
+vanish, since Mathlib's {name (full := Complex.Gammaℝ)}`Gammaℝ` is $`0` at its poles.
 
 ## Main results
 
-* `DirichletCharacter.LFunction_mul_prod_eq_rootNumber_mul_cpow_mul`: the functional equation
-  above, for every Dirichlet character, on `Re s < 1`.
+* {forward}`DirichletCharacter.LFunction_mul_prod_eq_rootNumber_mul_cpow_mul`: the functional
+  equation above, for every Dirichlet character, on $`\operatorname{Re} s < 1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Chapter 9, for the functional
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Chapter 9, for the functional
   equation of a primitive character.
 -/
 
@@ -50,16 +54,17 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The functional equation of an arbitrary Dirichlet L-function on `Re s < 1`.** Let `χ` be a
-Dirichlet character modulo `N`, with primitive character `χ₀` of conductor `c` and root number
-`ε(χ₀)`. Then
+/-- *The functional equation of an arbitrary Dirichlet L-function on $`\operatorname{Re} s < 1`.*
+Let {lean}`χ` be a Dirichlet character modulo {lean}`N`, with primitive character $`\chi_0` of
+conductor $`c` and root number $`\varepsilon(\chi_0)`. Then
 
-`L(s, χ) ∏_{p ∣ N} (1 - χ₀⁻¹(p) p^(s-1))`
-`  = ε(χ₀) c^(1/2 - s) (γ_{χ⁻¹}(1 - s) / γ_χ(s)) L(1 - s, χ⁻¹) ∏_{p ∣ N} (1 - χ₀(p) p^(-s))`.
+$`L(s, \chi) \prod_{p \mid N} (1 - \chi_0^{-1}(p) p^{s-1})`
+$`= \varepsilon(\chi_0) c^{1/2 - s} (\gamma_{\chi^{-1}}(1 - s) / \gamma_{\chi}(s)) L(1 - s, \chi^{-1}) \prod_{p \mid N} (1 - \chi_0(p) p^{-s})`.
 
-No primitivity of `χ` is assumed. For the principal character the point `s = 0` is excluded:
+No primitivity of {lean}`χ` is assumed. For the principal character the point $`s = 0` is excluded:
 the completed L-function of its primitive character has a pole there, and the archimedean factor
-`γ_χ(0) = Gammaℝ 0` in the displayed equation takes Mathlib's total value `0`. -/
+$`\gamma_{\chi}(0)`, which is {lean}`Complex.Gammaℝ 0`, in the displayed equation takes Mathlib's
+total value $`0`. -/
 theorem LFunction_mul_prod_eq_rootNumber_mul_cpow_mul (χ : DirichletCharacter ℂ N) {s : ℂ}
     (hs : s.re < 1) (h₀ : s ≠ 0 ∨ χ ≠ 1) :
     χ.LFunction s * ∏ p ∈ N.primeFactors, (1 - χ.primitiveCharacter⁻¹ p * (p : ℂ) ^ (s - 1)) =

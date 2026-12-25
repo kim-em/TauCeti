@@ -10,47 +10,58 @@ public import TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
 import TauCeti.Data.Int.DivMod
 import TauCeti.NumberTheory.Bernoulli.Voronoi
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Voronoi's congruence for generalized Bernoulli numbers
 
-Let `χ` be a Dirichlet character modulo `T` with values in a commutative ring `O`, let `e ≥ 1`
-and let `b` be prime to `T`. For a unit `t` modulo `T` with representative `⟨t⟩ ∈ [0, T)`, put
-`θ_{T,b}(t) = ⌊b⟨t⟩ / T⌋ - ⌊b⟨-t⟩ / T⌋`. The coefficient of the Stickelberger element
-`s_{T,b}` smoothed by `b` (`TauCeti.smoothedStickelberger`) at `c` is `⌊b⟨c⁻¹⟩ / T⌋`, so
-`θ_{T,b}(t)` is the coefficient at `t⁻¹` of its minus part `(1 - [-1]) s_{T,b}`. Voronoi's
-congruence compares the twisted Stickelberger sum `Θ = ∑_t θ_{T,b}(t) ⟨t⟩ᵉ χ(t)` with the
-generalized Bernoulli number `B_{e+1,χ}` (Tau Ceti's `DirichletCharacter.generalizedBernoulli`,
-at the modulus `T`):
+Let $`\chi` be a Dirichlet character modulo $`T` with values in a commutative ring $`O`, let
+$`e \ge 1` and let $`b` be prime to $`T`. For a unit $`t` modulo $`T` with representative
+$`\langle t\rangle \in [0, T)`, put
+$`\theta_{T,b}(t) = \lfloor b\langle t\rangle / T\rfloor - \lfloor b\langle-t\rangle / T\rfloor`.
+The coefficient of the Stickelberger element $`s_{T,b}` smoothed by $`b`
+({name (scope := "TauCeti.NumberTheory.Cyclotomic.Stickelberger.Smoothing")}`TauCeti.smoothedStickelberger`)
+at $`c` is $`\lfloor b\langle c^{-1}\rangle / T\rfloor`, so $`\theta_{T,b}(t)` is the coefficient at
+$`t^{-1}` of its minus part $`(1 - [-1]) s_{T,b}`. Voronoi's congruence compares the twisted
+Stickelberger sum $`\Theta = \sum_t \theta_{T,b}(t) \langle t\rangle^e \chi(t)` with the generalized
+Bernoulli number $`B_{e+1,\chi}` (Tau Ceti's {name}`DirichletCharacter.generalizedBernoulli`, at the
+modulus $`T`):
 
-`P_{e+2} ((e + 1) bᵉ χ(b) Θ - 2 (χ(b) bᵉ⁺¹ - 1) B_{e+1,χ}) ∈ T O`,
+$`P_{e+2} ((e + 1) b^e \chi(b) \Theta - 2 (\chi(b) b^{e+1} - 1) B_{e+1,\chi}) \in T O`,
 
-where `P_{e+2} = primorial (e + 2)` is the product of the primes `≤ e + 2`. Here `B_{e+1,χ}` lives
-in a `ℚ`-algebra `R` under `O`, and `T O` means the `O`-multiples of `T` in `R`.
+where $`P_{e+2} = \operatorname{primorial}(e + 2)` is the product of the primes $`\le e + 2`. Here
+$`B_{e+1,\chi}` lives in a $`\mathbb{Q}`-algebra $`R` under $`O`, and $`T O` means the
+$`O`-multiples of $`T` in $`R`.
 
 The proof sums Voronoi's congruence for one residue
-(`TauCeti.exists_pow_div_mul_bernoulli_eval_val_sub_eq`), twisted by `χ`, over the residues
-modulo `T`, and uses `θ_{T,b}(t) = 2 ⌊b⟨t⟩ / T⌋ - (b - 1)` for units `t`.
+({name}`TauCeti.exists_pow_div_mul_bernoulli_eval_val_sub_eq`), twisted by $`\chi`, over the
+residues modulo $`T`, and uses $`\theta_{T,b}(t) = 2 \lfloor b\langle t\rangle / T\rfloor - (b - 1)`
+for units $`t`.
 
 ## Main results
 
-* `DirichletCharacter.primorial_mul_sub_generalizedBernoulli_mem_span`: Voronoi's congruence
-  for `B_{e+1,χ}`.
+* {forward}`DirichletCharacter.primorial_mul_sub_generalizedBernoulli_mem_span`: Voronoi's
+  congruence for $`B_{e+1,\chi}`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed.,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed.,
   Chapter 15.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Chapter 5.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Chapter 5.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Cyclotomic/Voronoi.lean`, declarations `New.OddPart.voronoi_congruence` and
-`New.OddPart.voronoi_congruence_bernoulli`, which state the congruence for a character modulo
-`N`, a multiplier `c ≡ 1` modulo `N` and the level `N m`, modulo `m`. Here it is stated at the
-level of the character, for every multiplier prime to it, and for the generalized Bernoulli
-number itself; the denominators are cleared with the primorial rather than with `(e + 2)!`.
+PBC), file [src/Lib/Cyclotomic/Voronoi.lean][Voronoi], declarations the source's Voronoi congruence
+declaration and the source's Bernoulli-number form of the Voronoi congruence, which state the
+congruence for a character modulo $`N`, a multiplier $`c \equiv 1` modulo $`N` and the level $`N m`,
+modulo $`m`. Here it is stated at the level of the character, for every multiplier prime to it, and
+for the generalized Bernoulli number itself; the denominators are cleared with the primorial rather
+than with $`(e + 2)!`.
+
+[Voronoi]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Voronoi.lean
 -/
 
 public section
@@ -62,8 +73,8 @@ namespace DirichletCharacter
 variable {T : ℕ} [NeZero T]
 
 /-- Voronoi's congruence for one residue, with the denominators cleared:
-`2 P Tᵉ (B_{e+1}(⟨b s⟩ / T) - bᵉ⁺¹ B_{e+1}(⟨s⟩ / T)) - (e + 1) P bᵉ ⟨s⟩ᵉ (b - 1 - 2 ⌊b⟨s⟩ / T⌋)`
-is an integer multiple of `T`. -/
+$`2 P T^e (B_{e+1}(\langle b s\rangle / T) - b^{e+1} B_{e+1}(\langle s\rangle / T)) - (e + 1) P b^e \langle s\rangle^e (b - 1 - 2 \lfloor b\langle s\rangle / T\rfloor)`
+is an integer multiple of {lean}`T`. -/
 private theorem exists_two_mul_primorial_mul_sub_eq {e : ℕ} (he : e ≠ 0) (b : ℕ) (s : ZMod T) :
     ∃ n : ℤ, 2 * primorial (e + 2) * (T : ℚ) ^ e *
         ((Polynomial.bernoulli (e + 1)).eval ((((b : ZMod T) * s).val : ℚ) / T) -
@@ -91,7 +102,7 @@ private theorem exists_two_mul_primorial_mul_sub_eq {e : ℕ} (he : e ≠ 0) (b 
   linear_combination hz + (e + 1) * primorial (e + 2) * (b - 1 - 2 * (q : ℚ)) * hwq
 
 /-- The twisted Stickelberger sum over the units is the sum over all residues of
-`χ(s) ⟨s⟩ᵉ (2 ⌊b⟨s⟩ / T⌋ - (b - 1))`. -/
+$`\chi(s) \langle s\rangle^e (2 \lfloor b\langle s\rangle / T\rfloor - (b - 1))`. -/
 private theorem sum_units_eq_sum {O : Type*} [CommRing O] (χ : DirichletCharacter O T) {e : ℕ}
     (he : e ≠ 0) {b : ℕ} (hb : b.Coprime T) :
     ∑ t : (ZMod T)ˣ, (((b * (t : ZMod T).val / T : ℕ) : ℤ) -
@@ -115,15 +126,18 @@ private theorem sum_units_eq_sum {O : Type*} [CommRing O] (χ : DirichletCharact
 
 variable {O R : Type*} [CommRing O] [CommRing R] [Algebra ℚ R] [Algebra O R]
 
-/-- **Voronoi's congruence for generalized Bernoulli numbers.** Let `χ` be a Dirichlet character
-modulo `T` with values in a commutative ring `O`, let `R` be a `ℚ`-algebra over `O`, let `e ≥ 1`
-and let `b` be prime to `T`. With `θ_{T,b}(t) = ⌊b⟨t⟩ / T⌋ - ⌊b⟨-t⟩ / T⌋` for a unit `t` with
-representative `⟨t⟩ ∈ [0, T)`, and `P_{e+2} = primorial (e + 2)`,
+/-- *Voronoi's congruence for generalized Bernoulli numbers.* Let {lean}`χ` be a Dirichlet character
+modulo {lean}`T` with values in a commutative ring {lean}`O`, let {lean}`R` be a
+$`\mathbb{Q}`-algebra over {lean}`O`, let $`e \ge 1` and let {lean}`b` be prime to {lean}`T`. With
+$`\theta_{T,b}(t) = \lfloor b\langle t\rangle / T\rfloor - \lfloor b\langle-t\rangle / T\rfloor` for
+a unit {lean}`t` with representative $`\langle t\rangle \in [0, T)`, and
+$`P_{e+2} = \operatorname{primorial}(e + 2)`,
 
-`P_{e+2} ((e + 1) bᵉ χ(b) ∑_t θ_{T,b}(t) ⟨t⟩ᵉ χ(t) - 2 (χ(b) bᵉ⁺¹ - 1) B_{e+1,χ})`
+$`P_{e+2} ((e + 1) b^e \chi(b) \sum_t \theta_{T,b}(t) \langle t\rangle^e \chi(t) - 2 (\chi(b) b^{e+1} - 1) B_{e+1,\chi})`
 
-is an `O`-multiple of `T` in `R`, where `B_{e+1,χ}` is the generalized Bernoulli number of `χ`
-with values in `R`, at the modulus `T`. No parity condition on `χ` is needed. -/
+is an {lean}`O`-multiple of {lean}`T` in {lean}`R`, where $`B_{e+1,\chi}` is the generalized
+Bernoulli number of {lean}`χ` with values in {lean}`R`, at the modulus {lean}`T`. No parity
+condition on {lean}`χ` is needed. -/
 theorem primorial_mul_sub_generalizedBernoulli_mem_span (χ : DirichletCharacter O T) {e : ℕ}
     (he : e ≠ 0) {b : ℕ} (hb : b.Coprime T) :
     (primorial (e + 2) : R) * ((e + 1) * algebraMap O R (b ^ e * χ b *

@@ -10,43 +10,53 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 public import TauCeti.FieldTheory.Galois.FiberProduct
 public import TauCeti.NumberTheory.Cyclotomic.Basic
 public import TauCeti.RingTheory.Cyclotomic.ComplexField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic fields of coprime orders
 
-Let `F₁` and `F₂` be an `m`-th and an `n`-th cyclotomic extension of `ℚ` inside a field `K` of
-characteristic zero, with `m` and `n` coprime. Their compositum `F₁ ⊔ F₂` is an `mn`-th
-cyclotomic extension. For nonzero `m` and `n` it has degree `φ(mn) = φ(m) φ(n)`, so `F₁` and `F₂`
-are linearly disjoint and `F₁ ⊓ F₂ = ℚ`; if `m = 0` or `n = 0`, coprimality forces the other
-order to be `1`, and both fields are `ℚ`. Every pair of automorphisms of `F₁` and `F₂` extends to
+Let $`F_1` and $`F_2` be an $`m`-th and an $`n`-th cyclotomic extension of $`\mathbb{Q}` inside a
+field $`K` of characteristic zero, with $`m` and $`n` coprime. Their compositum $`F_1 \sqcup F_2` is
+an $`mn`-th cyclotomic extension. For nonzero $`m` and $`n` it has degree
+$`\varphi(mn) = \varphi(m) \varphi(n)`, so $`F_1` and $`F_2` are linearly disjoint and
+$`F_1 \sqcap F_2 = \mathbb{Q}`; if $`m = 0` or $`n = 0`, coprimality forces the other order to be
+$`1`, and both fields are $`\mathbb{Q}`. Every pair of automorphisms of $`F_1` and $`F_2` extends to
 a unique automorphism of the compositum: the restriction map
-`Gal(F₁ ⊔ F₂ / ℚ) → Gal(F₁/ℚ) × Gal(F₂/ℚ)` is injective, and for nonzero `m` and `n` both sides
-have `φ(m) φ(n)` elements (Glauberman 1968, Lemma 1, p. 1469).
+$`\operatorname{Gal}(F_1 \sqcup F_2 / \mathbb{Q}) \to \operatorname{Gal}(F_1/\mathbb{Q}) \times \operatorname{Gal}(F_2/\mathbb{Q})`
+is injective, and for nonzero $`m` and $`n` both sides have $`\varphi(m) \varphi(n)` elements
+(Glauberman 1968, Lemma 1, p. 1469).
 
-For the cyclotomic fields `ℚ(ζ_m) = TauCeti.Cyclotomic.complexField m` of `ℂ` this reads
-`ℚ(ζ_m) ⊓ ℚ(ζ_n) = ℚ` and `ℚ(ζ_m) ⊔ ℚ(ζ_n) = ℚ(ζ_{mn})`. Coprimality is needed:
-`ℚ(ζ₄) ⊓ ℚ(ζ₈) = ℚ(ζ₄) = ℚ(i)`.
+For the cyclotomic fields $`\mathbb{Q}(\zeta_m) =`
+{forward_lean (ns := TauCeti.Cyclotomic)}`TauCeti.Cyclotomic.complexField m` of $`\mathbb{C}` this
+reads $`\mathbb{Q}(\zeta_m) \sqcap \mathbb{Q}(\zeta_n) = \mathbb{Q}` and
+$`\mathbb{Q}(\zeta_m) \sqcup \mathbb{Q}(\zeta_n) = \mathbb{Q}(\zeta_{mn})`. Coprimality is needed:
+$`\mathbb{Q}(\zeta_4) \sqcap \mathbb{Q}(\zeta_8) = \mathbb{Q}(\zeta_4) = \mathbb{Q}(i)`.
 
 ## Main results
 
-* `IsCyclotomicExtension.linearDisjoint_of_coprime`, `IsCyclotomicExtension.inf_eq_bot_of_coprime`:
-  cyclotomic fields of coprime orders are linearly disjoint and meet in `ℚ`.
-* `IntermediateField.isCyclotomicExtension_sup_of_coprime` (in
-  `TauCeti.NumberTheory.Cyclotomic.Basic`, over any base field): their compositum is cyclotomic
-  of order `mn`.
-* `IsCyclotomicExtension.restrictNormalHomSupProd_bijective_of_coprime`: automorphisms of the two
-  factors extend uniquely to the compositum.
-* `IsCyclotomicExtension.fixingSubgroupRestrictEquivOfCoprime`: for subfields `S` and `B` of
-  cyclotomic fields of coprime orders, restriction identifies the subgroup of `Gal(S ⊔ B / ℚ)`
-  fixing `B` with `Gal(S/ℚ)`.
-* `IntermediateField.finrank_sup_sup_of_le_cyclotomic_of_coprime`: the degree formula for
+* {forward}`IsCyclotomicExtension.linearDisjoint_of_coprime`,
+  {forward}`IsCyclotomicExtension.inf_eq_bot_of_coprime`: cyclotomic fields of coprime orders are
+  linearly disjoint and meet in $`\mathbb{Q}`.
+* {name}`IntermediateField.isCyclotomicExtension_sup_of_coprime` (in
+  {module}`TauCeti.NumberTheory.Cyclotomic.Basic`, over any base field): their compositum is
+  cyclotomic of order $`mn`.
+* {forward}`IsCyclotomicExtension.restrictNormalHomSupProd_bijective_of_coprime`: automorphisms of
+  the two factors extend uniquely to the compositum.
+* {forward}`IsCyclotomicExtension.fixingSubgroupRestrictEquivOfCoprime`: for subfields $`S` and $`B`
+  of cyclotomic fields of coprime orders, restriction identifies the subgroup of
+  $`\operatorname{Gal}(S \sqcup B / \mathbb{Q})` fixing $`B` with
+  $`\operatorname{Gal}(S/\mathbb{Q})`.
+* {forward}`IntermediateField.finrank_sup_sup_of_le_cyclotomic_of_coprime`: the degree formula for
   composita of three subfields of cyclotomic fields of pairwise coprime levels.
-* `TauCeti.Cyclotomic.complexField_inf_eq_bot`, `TauCeti.Cyclotomic.complexField_sup_eq`: the
-  statements for `ℚ(ζ_m) ⊆ ℂ`.
+* {forward}`TauCeti.Cyclotomic.complexField_inf_eq_bot`,
+  {forward}`TauCeti.Cyclotomic.complexField_sup_eq`: the statements for
+  $`\mathbb{Q}(\zeta_m) \subseteq \mathbb{C}`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), Lemma 1, p. 1469.
 -/
 
@@ -59,8 +69,9 @@ namespace IsCyclotomicExtension
 variable {K : Type*} [Field K] [CharZero K] {F₁ F₂ : IntermediateField ℚ K} {m n : ℕ}
   [IsCyclotomicExtension {m} ℚ F₁] [IsCyclotomicExtension {n} ℚ F₂]
 
-/-- **Cyclotomic fields of coprime orders are linearly disjoint**: an `m`-th and an `n`-th
-cyclotomic extension of `ℚ` with `m` and `n` coprime are linearly disjoint over `ℚ`. -/
+/-- *Cyclotomic fields of coprime orders are linearly disjoint*: an {lean}`m`-th and an {lean}`n`-th
+cyclotomic extension of $`\mathbb{Q}` with {lean}`m` and {lean}`n` coprime are linearly disjoint
+over $`\mathbb{Q}`. -/
 theorem linearDisjoint_of_coprime (h : m.Coprime n) : F₁.LinearDisjoint F₂ := by
   rcases eq_or_ne m 0 with rfl | hm
   · obtain rfl := (Nat.coprime_zero_left n).mp h
@@ -78,14 +89,17 @@ theorem linearDisjoint_of_coprime (h : m.Coprime n) : F₁.LinearDisjoint F₂ :
   refine LinearDisjoint.of_finrank_sup ?_
   rw [Rat.finrank (m * n), Rat.finrank m, Rat.finrank n, Nat.totient_mul h]
 
-/-- **Cyclotomic fields of coprime orders meet in `ℚ`** (Glauberman 1968, Lemma 1, p. 1469). -/
+/-- *Cyclotomic fields of coprime orders meet in $`\mathbb{Q}`* (Glauberman 1968, Lemma 1, p. 1469).
+-/
 theorem inf_eq_bot_of_coprime (h : m.Coprime n) : F₁ ⊓ F₂ = ⊥ :=
   (linearDisjoint_of_coprime h).inf_eq_bot
 
-/-- **Automorphisms of cyclotomic fields of coprime orders extend to the compositum.** The
-restriction map `Gal(F₁ ⊔ F₂ / ℚ) → Gal(F₁/ℚ) × Gal(F₂/ℚ)` is bijective, so every pair of
-automorphisms of `F₁` and `F₂` is the pair of restrictions of exactly one automorphism of
-`F₁ ⊔ F₂` (Glauberman 1968, Lemma 1, p. 1469). -/
+/-- *Automorphisms of cyclotomic fields of coprime orders extend to the compositum.* The restriction
+map
+$`\operatorname{Gal}(F_1 \sqcup F_2 / \mathbb{Q}) \to \operatorname{Gal}(F_1/\mathbb{Q}) \times \operatorname{Gal}(F_2/\mathbb{Q})`
+is bijective, so every pair of automorphisms of {lean}`F₁` and {lean}`F₂` is the pair of
+restrictions of exactly one automorphism of $`F_1 \sqcup F_2` (Glauberman 1968, Lemma 1, p. 1469).
+-/
 theorem restrictNormalHomSupProd_bijective_of_coprime (h : m.Coprime n) :
     haveI : IsGalois ℚ F₁ := isGalois {m} ℚ F₁
     haveI : IsGalois ℚ F₂ := isGalois {n} ℚ F₂
@@ -100,12 +114,13 @@ section FixingSubgroupRestrict
 
 variable {S B : IntermediateField ℚ K}
 
-/-- **Restriction on the subgroup fixing a coprime cyclotomic factor.** If `S ≤ F₁` and
-`B ≤ F₂` lie in cyclotomic fields of coprime orders, restriction to `S` identifies the subgroup
-of `Gal(S ⊔ B / ℚ)` fixing `B` with `Gal(S/ℚ)`. For a cyclic CM host, `S` is the
-base-and-dyadic compositum and `B` is the compositum of its auxiliary quadratic fields, so the
-size of this subgroup is controlled before the auxiliary primes are chosen (compare Levent
-Alpöge's `UpperTheory.Top.IsChiField`). -/
+/-- *Restriction on the subgroup fixing a coprime cyclotomic factor.* If $`S \le F_1` and
+$`B \le F_2` lie in cyclotomic fields of coprime orders, restriction to {lean}`S` identifies the
+subgroup of $`\operatorname{Gal}(S \sqcup B / \mathbb{Q})` fixing {lean}`B` with
+$`\operatorname{Gal}(S/\mathbb{Q})`. For a cyclic CM host, {lean}`S` is the base-and-dyadic
+compositum and {lean}`B` is the compositum of its auxiliary quadratic fields, so the size of this
+subgroup is controlled before the auxiliary primes are chosen (compare Levent Alpöge's
+chi-field predicate in his UpperTheory project). -/
 noncomputable def fixingSubgroupRestrictEquivOfCoprime (hS : S ≤ F₁) (hB : B ≤ F₂)
     (h : m.Coprime n) : (B.restrict (le_sup_right : B ≤ S ⊔ B)).fixingSubgroup ≃* Gal(S/ℚ) :=
   haveI := isAbelianGalois {m} ℚ F₁
@@ -115,8 +130,8 @@ noncomputable def fixingSubgroupRestrictEquivOfCoprime (hS : S ≤ F₁) (hB : B
   fixingSubgroupRestrictEquiv
     (le_bot_iff.mp ((inf_le_inf hS hB).trans (inf_eq_bot_of_coprime h).le))
 
-/-- `IsCyclotomicExtension.fixingSubgroupRestrictEquivOfCoprime` acts on `S` by restricting the
-given automorphism. -/
+/-- {name}`IsCyclotomicExtension.fixingSubgroupRestrictEquivOfCoprime` acts on {lean}`S` by
+restricting the given automorphism. -/
 @[simp] theorem inclusion_fixingSubgroupRestrictEquivOfCoprime_apply (hS : S ≤ F₁) (hB : B ≤ F₂)
     (h : m.Coprime n) (σ : (B.restrict (le_sup_right : B ≤ S ⊔ B)).fixingSubgroup) (x : S) :
     inclusion le_sup_left (fixingSubgroupRestrictEquivOfCoprime hS hB h σ x) =
@@ -153,7 +168,8 @@ namespace TauCeti.Cyclotomic
 
 variable {m n : ℕ}
 
-/-- `ℚ(ζ_m) ⊓ ℚ(ζ_n) = ℚ` in `ℂ` for coprime `m` and `n`. -/
+/-- $`\mathbb{Q}(\zeta_m) \sqcap \mathbb{Q}(\zeta_n) = \mathbb{Q}` in $`\mathbb{C}` for coprime
+{lean}`m` and {lean}`n`. -/
 theorem complexField_inf_eq_bot (h : m.Coprime n) : complexField m ⊓ complexField n = ⊥ := by
   rcases eq_or_ne m 0 with rfl | hm
   · rw [(Nat.coprime_zero_left n).mp h, complexField_one, inf_bot_eq]
@@ -163,7 +179,8 @@ theorem complexField_inf_eq_bot (h : m.Coprime n) : complexField m ⊓ complexFi
   have : NeZero n := ⟨hn⟩
   exact IsCyclotomicExtension.inf_eq_bot_of_coprime h
 
-/-- `ℚ(ζ_m) ⊔ ℚ(ζ_n) = ℚ(ζ_{mn})` in `ℂ` for coprime `m` and `n`. -/
+/-- $`\mathbb{Q}(\zeta_m) \sqcup \mathbb{Q}(\zeta_n) = \mathbb{Q}(\zeta_{mn})` in $`\mathbb{C}` for
+coprime {lean}`m` and {lean}`n`. -/
 theorem complexField_sup_eq (h : m.Coprime n) :
     complexField m ⊔ complexField n = complexField (m * n) := by
   rcases eq_or_ne m 0 with rfl | hm

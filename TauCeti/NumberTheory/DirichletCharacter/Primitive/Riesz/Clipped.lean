@@ -11,6 +11,8 @@ import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Clipped
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.ZeroFreeBox
 
+set_option doc.verso true
+
 /-!
 # Riesz remainders from zero-free boxes and clipped sums
 
@@ -29,11 +31,12 @@ open scoped ArithmeticFunction.vonMangoldt
 
 namespace TauCeti.PrimitiveDirichletCharacter
 
-/-- For large `Y`, the bound `y^(1/2+τ)/2` for the clipped Mangoldt sum of a nontrivial primitive
-character at `y ∈ [Y, Y^K]` implies the bound `y^(1/2+τ)` for its Riesz remainder there, provided
-the character has a zero-free box of width `δ₀`. The cutoff is `⌊(Y^K)^(1/δ₀)⌋₊`, and the box
-height `Q` must be at least both the conductor and `(Y^K)^(1/δ₀+3)`, with `log Q ≤ Y^b`.
-The threshold is uniform in the character and the height. -/
+/-- For large $`Y`, the bound $`y^{1/2+\tau}/2` for the clipped Mangoldt sum of a nontrivial
+primitive character at $`y \in [Y, Y^K]` implies the bound $`y^{1/2+\tau}` for its Riesz remainder
+there, provided the character has a zero-free box of width {lean}`δ₀`. The cutoff is
+$`\lfloor(Y^K)^{1/\delta_0}\rfloor_+`, and the box height $`Q` must be at least both the conductor
+and $`(Y^K)^{1/\delta_0+3}`, with $`\log Q \le Y^b`. The threshold is uniform in the character and
+the height. -/
 theorem eventually_norm_rieszRemainder_le_of_zeroFree_box_of_clippedSum
     {δ₀ K b τ : ℝ} (hδ₀ : 0 < δ₀) (hwidth : δ₀ ≤ 1 / 2) (hgap : 2 * b < 1 / 2 + τ) :
     ∀ᶠ Y : ℝ in atTop, ∀ {χ : PrimitiveDirichletCharacter}, χ ≠ 1 →

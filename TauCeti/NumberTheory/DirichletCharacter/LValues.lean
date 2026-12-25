@@ -15,35 +15,41 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Even
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Cotangent
 import TauCeti.NumberTheory.LSeries.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized Bernoulli numbers and primitive character sums
 
-For a primitive complex Dirichlet character `χ` modulo `N` and a natural weight `k ≥ 2`,
-the integer-indexed critical-value sum has the normalization
-`τ(χ) ∑' n : ℤ, χ⁻¹(n) n⁻ᵏ = -(2πi)ᵏ Bₖ,χ / (k! Nᵏ⁻¹)`.
-Here `τ(χ)` uses the standard additive character, and `Bₖ,χ` is the generalized Bernoulli
-number defined using residue representatives in `{1, …, N}`.
+For a primitive complex Dirichlet character $`\chi` modulo $`N` and a natural weight $`k \ge 2`, the
+integer-indexed critical-value sum has the normalization
+$`\tau(\chi) \sum_{n \in \mathbb{Z}} \chi^{-1}(n) n^{-k} = -(2\pi i)^k B_{k,\chi} / (k! N^{k-1})`.
+Here $`\tau(\chi)` uses the standard additive character, and $`B_k,\chi` is the generalized
+Bernoulli number defined using residue representatives in $`\{1, \ldots, N\}`.
 
 The formula includes both parities and modulus one: the integer sum is zero when the
 character and weight have opposite parities. These special values give the constant
 coefficients of normalized Eisenstein series.
 
 In weight one the cotangent takes the place of the critical-value sum: for a nontrivial primitive
-`φ` modulo `v ∣ N`, `∑_{j mod N} φ⁻¹(j) π cot (π j / N) = N · 2π i g(φ⁻¹) B₁,φ / v`
-(`DirichletCharacter.IsPrimitive.sum_inv_mul_pi_mul_cot`), by the finite Fourier expansion of the
-cotangent and the Fourier coefficients of `φ⁻¹`. For primitive odd characters the first
-generalized Bernoulli number is nonzero (`DirichletCharacter.generalizedBernoulli_one_ne_zero`),
-by the cotangent formula for `L(1, φ⁻¹)` and Dirichlet nonvanishing. The same argument shows that
-for characters `ψ` modulo `u` and `φ` modulo `v` with `ψ(-1) φ(-1) = -1`, primitive or not, the
-cotangent sum `∑_{j mod u v} ψ(j) φ⁻¹(j) π cot (π j / u v)` of the product character is nonzero
-(`DirichletCharacter.sum_mul_inv_mul_pi_mul_cot_ne_zero`); these sums are the coefficients of the
-constant terms of the weight-one Eisenstein series with character at the cusps.
+$`\varphi` modulo $`v \mid N`,
+$`\sum_{j \bmod N} \varphi^{-1}(j) \pi \cot(\pi j / N) = N \cdot 2\pi i\, g(\varphi^{-1}) B_{1,\varphi} / v`
+({forward}`DirichletCharacter.IsPrimitive.sum_inv_mul_pi_mul_cot`), by the finite Fourier expansion
+of the cotangent and the Fourier coefficients of $`\varphi^{-1}`. For primitive odd characters the
+first generalized Bernoulli number is nonzero
+({forward}`DirichletCharacter.generalizedBernoulli_one_ne_zero`), by the cotangent formula for
+$`L(1, \varphi^{-1})` and Dirichlet nonvanishing. The same argument shows that for characters
+$`\psi` modulo $`u` and $`\varphi` modulo $`v` with $`\psi(-1) \varphi(-1) = -1`, primitive or not,
+the cotangent sum $`\sum_{j \bmod u v} \psi(j) \varphi^{-1}(j) \pi \cot(\pi j / u v)` of the product
+character is nonzero ({forward}`DirichletCharacter.sum_mul_inv_mul_pi_mul_cot_ne_zero`); these sums
+are the coefficients of the constant terms of the weight-one Eisenstein series with character at the
+cusps.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4, equation (4.1).
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Section 4.5.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4, equation (4.1).
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Section 4.5.
 -/
 
 public noncomputable section
@@ -87,8 +93,10 @@ theorem gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli (hχ : χ.IsPrimitive)
   simp_rw [Finset.mul_sum, mul_assoc]
   simp only [eq_ratCast]
 
-/-- **The cotangent sum of a primitive character.** For a nontrivial primitive `φ` modulo
-`v ∣ N`, `∑_{j mod N} φ⁻¹(j) π cot (π j / N) = N · 2π i g(φ⁻¹) B₁,φ / v`. -/
+/-- *The cotangent sum of a primitive character.* For a nontrivial primitive {lean}`φ` modulo
+$`v \mid N`,
+$`\sum_{j \bmod N} \varphi^{-1}(j) \pi \cot(\pi j / N) = N \cdot 2\pi i\, g(\varphi^{-1}) B_{1,\varphi} / v`.
+-/
 theorem IsPrimitive.sum_inv_mul_pi_mul_cot {v N : ℕ} [NeZero v] [NeZero N]
     {φ : DirichletCharacter ℂ v} (hφ : φ.IsPrimitive) (hv : v ∣ N) (hφ1 : φ ≠ 1) :
     ∑ j : ZMod N, φ⁻¹ (j.val : ZMod v) * (π * cot (π * (j.val / N))) =
@@ -155,9 +163,10 @@ theorem generalizedBernoulli_one_ne_zero (hχ : χ.IsPrimitive) (hodd : χ.Odd) 
   have hzero : χ⁻¹.LFunction 1 = 0 := by simpa [hB] using hL
   exact LFunction_apply_one_ne_zero (inv_ne_one.mpr hχ1) hzero
 
-/-- **Nonvanishing of the weight-one cotangent sums.** For characters `ψ` modulo `u` and `φ`
-modulo `v` with `ψ(-1) φ(-1) = -1`, the sum `∑_{j mod u v} ψ(j) φ⁻¹(j) π cot (π j / u v)` is
-nonzero: it is `2 u v L(1, ψ φ⁻¹)` for the odd product character at level `u v`. -/
+/-- *Nonvanishing of the weight-one cotangent sums.* For characters {lean}`ψ` modulo {lean}`u` and
+{lean}`φ` modulo {lean}`v` with $`\psi(-1) \varphi(-1) = -1`, the sum
+$`\sum_{j \bmod u v} \psi(j) \varphi^{-1}(j) \pi \cot(\pi j / u v)` is nonzero: it is
+$`2 u v L(1, \psi \varphi^{-1})` for the odd product character at level {lean}`u * v`. -/
 theorem sum_mul_inv_mul_pi_mul_cot_ne_zero {u v : ℕ} [NeZero u] [NeZero v]
     (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v) (h : ψ (-1) * φ (-1) = -1) :
     ∑ j : ZMod (u * v), ψ (j.val : ZMod u) * φ⁻¹ (j.val : ZMod v) *
@@ -195,8 +204,8 @@ theorem sum_mul_inv_mul_pi_mul_cot_ne_zero {u v : ℕ} [NeZero u] [NeZero v]
   simpa using hL
 
 omit [NeZero N] in
-/-- For a character with `χ (-1) = -(-1) ^ k`, the series `∑ χ⁻¹ d * d ^ (-k)` over nonzero integers
-vanishes, since the terms at `d` and `-d` cancel. -/
+/-- For a character with {lean}`χ (-1) = -(-1) ^ k`, the series $`\sum \chi^{-1}(d) \cdot d^{-k}`
+over nonzero integers vanishes, since the terms at $`d` and $`-d` cancel. -/
 theorem tsum_inv_mul_zpow_neg_eq_zero_of_apply_neg_one_eq_neg
     (hχ : χ (-1) = -(-1 : ℂ) ^ k) :
     ∑' d : ℤ, χ⁻¹ d * (d : ℂ) ^ (-(k : ℤ)) = 0 := by
@@ -220,7 +229,7 @@ theorem tsum_inv_mul_zpow_neg_eq_zero_of_apply_neg_one_eq_neg
   linear_combination h2 / 2
 
 /-- The constant coefficient identity of the normalized Eisenstein series for a character with
-`χ (-1) = (-1) ^ k`. -/
+{lean}`χ (-1) = (-1) ^ k`. -/
 private theorem inv_normalization_mul_tsum_eq_generalizedBernoulli_of_apply_neg_one_eq_pow
     (hk : 2 ≤ k) (hχ : χ.IsPrimitive) (hχpar : χ (-1) = (-1 : ℂ) ^ k) :
     (2 * (-2 * π * I) ^ k / (((k - 1).factorial : ℂ) * (N : ℂ) ^ k) *
@@ -268,9 +277,9 @@ private theorem inv_normalization_mul_tsum_eq_generalizedBernoulli_of_apply_neg_
       field_simp
       linear_combination -χ.generalizedBernoulli k * hpower
 
-/-- The constant coefficient identity of the normalized Eisenstein series: for a primitive
-character `χ` and `2 ≤ k`, the normalization of the Eisenstein series cancels against the Gauss
-sum and the `L`-value, leaving `-Bₖ,χ / (2k)`. When `χ (-1) ≠ (-1) ᵏ` both sides vanish. -/
+/-- The constant coefficient identity of the normalized Eisenstein series: for a primitive character
+{lean}`χ` and $`2 \le k`, the normalization of the Eisenstein series cancels against the Gauss sum
+and the $`L`-value, leaving $`-B_k,\chi / (2k)`. When $`\chi(-1) \ne (-1)^k` both sides vanish. -/
 theorem inv_normalization_mul_tsum_eq_generalizedBernoulli
     (hk : 2 ≤ k) (hχ : χ.IsPrimitive) :
     (2 * (-2 * π * I) ^ k / (((k - 1).factorial : ℂ) * (N : ℂ) ^ k) *

@@ -12,43 +12,49 @@ public import TauCeti.FieldTheory.Minpoly.PowDvd
 import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.RingTheory.Polynomial.HasseWronskian
 import TauCeti.RingTheory.Polynomial.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing derivatives of Thue's auxiliary polynomials
 
-Let `α` be algebraic of degree `d ≥ 2` over a field `K` of characteristic zero, and let
-`P, Q ∈ K[X]`, not both zero, of degree at most `N < d r`, be such that `(X - α) ^ r` divides
-`P - α Q`. Thue's auxiliary polynomials (`TauCeti.exists_thue_auxiliary_polynomials`) are of this
-form. For every pair of points `ξ₁, ξ₂ ∈ K` there is then a Hasse derivative order
-`k ≤ 2 N - d (r - 1)` with `Dᵏ P (ξ₁) ≠ ξ₂ Dᵏ Q (ξ₁)`. For Thue's polynomials, where
-`N = ⌊(1 / 2 + ε) d r⌋`, this order is at most `d (2 ε r + 1)`.
+Let $`\alpha` be algebraic of degree $`d \ge 2` over a field $`K` of characteristic zero, and let
+$`P, Q \in K[X]`, not both zero, of degree at most $`N < d r`, be such that $`(X - \alpha)^r`
+divides $`P - \alpha Q`. Thue's auxiliary polynomials
+({name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Thue.Auxiliary")}`TauCeti.exists_thue_auxiliary_polynomials`)
+are of this form. For every pair of points $`\xi_1, \xi_2 \in K` there is then a Hasse derivative
+order $`k \le 2 N - d (r - 1)` with $`D^k P (\xi_1) \ne \xi_2 D^k Q (\xi_1)`. For Thue's
+polynomials, where $`N = \lfloor(1 / 2 + \varepsilon) d r\rfloor`, this order is at most
+$`d(2 \varepsilon r + 1)`.
 
-In Thue's proof, `ξ₁` and `ξ₂` are two good rational approximations of `α`. The nonzero rational
-number `Dᵏ P (ξ₁) - ξ₂ Dᵏ Q (ξ₁)` has bounded denominator, hence is not too small, whereas it is
-small because `ξ₁` and `ξ₂` are close to `α`; the order `k` is small enough for the two estimates
-to clash.
+In Thue's proof, $`\xi_1` and $`\xi_2` are two good rational approximations of $`\alpha`. The
+nonzero rational number $`D^k P (\xi_1) - \xi_2 D^k Q (\xi_1)` has bounded denominator, hence is not
+too small, whereas it is small because $`\xi_1` and $`\xi_2` are close to $`\alpha`; the order $`k`
+is small enough for the two estimates to clash.
 
-The proof considers the Wronskian `W = Q P' - Q' P`. It is nonzero, because `P` and `Q` are
-linearly independent (a dependence would make `minpoly K α ^ r` divide `P` or `Q`, contradicting
-`N < d r`). Since `W` is also the Wronskian of `Q` and `P - α Q`, it is divisible by
-`(X - α) ^ (r - 1)` and hence, by `minpoly.pow_dvd_iff`, by `minpoly K α ^ (r - 1)`. Similarly,
-if `ξ₁` is a root of multiplicity `m` of `P - ξ₂ Q`, then `(X - ξ₁) ^ (m - 1)` divides `W`. Since
-`W` has degree less than `2 N`, comparing degrees gives `m + d (r - 1) ≤ 2 N`, and the Hasse
-derivative of `P - ξ₂ Q` of order `m` does not vanish at `ξ₁`.
+The proof considers the Wronskian $`W = Q P' - Q' P`. It is nonzero, because $`P` and $`Q` are
+linearly independent (a dependence would make $`\operatorname{minpoly}(K, \alpha)^r` divide $`P` or
+$`Q`, contradicting $`N < d r`). Since $`W` is also the Wronskian of $`Q` and $`P - \alpha Q`, it is
+divisible by $`(X - \alpha)^{r - 1}` and hence, by {name}`minpoly.pow_dvd_iff`, by
+$`\operatorname{minpoly}(K, \alpha)^{r - 1}`. Similarly, if $`\xi_1` is a root of multiplicity $`m`
+of $`P - \xi_2 Q`, then $`(X - \xi_1)^{m - 1}` divides $`W`. Since $`W` has degree less than $`2 N`,
+comparing degrees gives $`m + d (r - 1) \le 2 N`, and the Hasse derivative of $`P - \xi_2 Q` of
+order $`m` does not vanish at $`\xi_1`.
 
 ## Main results
 
-* `TauCeti.exists_hasseDeriv_eval_ne_mul_of_dvd`: the general statement over a field `K` of
-  characteristic zero, with `k + d (r - 1) ≤ 2 N`.
-* `TauCeti.exists_hasseDeriv_aeval_ne_mul_of_natDegree_le`: the integer-polynomial form,
-  retaining the natural-degree bound and `k ≤ N`.
-* `TauCeti.exists_hasseDeriv_aeval_ne_mul_of_dvd`: the form used in Thue's theorem, for integer
-  polynomials of degree at most `⌊(1 / 2 + ε) d r⌋`, rational points `ξ₁, ξ₂` and
-  `k ≤ d (2 ε r + 1)`.
+* {forward}`TauCeti.exists_hasseDeriv_eval_ne_mul_of_dvd`: the general statement over a field $`K`
+  of characteristic zero, with $`k + d (r - 1) \le 2 N`.
+* {forward}`TauCeti.exists_hasseDeriv_aeval_ne_mul_of_natDegree_le`: the integer-polynomial form,
+  retaining the natural-degree bound and $`k \le N`.
+* {forward}`TauCeti.exists_hasseDeriv_aeval_ne_mul_of_dvd`: the form used in Thue's theorem, for
+  integer polynomials of degree at most $`\lfloor(1 / 2 + \varepsilon) d r\rfloor`, rational points
+  $`\xi_1, \xi_2` and $`k \le d(2 \varepsilon r + 1)`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Lemma 6.12.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Lemma 6.12.
 -/
 
 public section
@@ -59,8 +65,9 @@ namespace TauCeti
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- If `(X - α) ^ r` divides `P - α Q` for polynomials `P, Q ∈ K[X]` of degree less than `d r`,
-where `d ≥ 2` is the degree of `α`, then `Q ≠ 0` and `P` is not a scalar multiple of `Q`. -/
+/-- If $`(X - \alpha)^r` divides $`P - \alpha Q` for polynomials $`P, Q \in K[X]` of degree less
+than $`d r`, where $`d \ge 2` is the degree of {lean}`α`, then $`Q \ne 0` and {lean}`P` is not a
+scalar multiple of {lean}`Q`. -/
 private theorem ne_zero_and_forall_smul_ne_of_dvd {α : L} (hd : 2 ≤ (minpoly K α).natDegree)
     (hα : IsSeparable K α) {P Q : K[X]} (hPQ : P ≠ 0 ∨ Q ≠ 0) {r : ℕ}
     (hP : P.natDegree < (minpoly K α).natDegree * r)
@@ -86,10 +93,11 @@ private theorem ne_zero_and_forall_smul_ne_of_dvd {α : L} (hd : 2 ≤ (minpoly 
     simp [← ha, smul_eq_C_mul, sub_mul]
   exact (isUnit_C.2 hne.isUnit).dvd_mul_left.1 (heq ▸ hdvd)
 
-/-- **Nonvanishing derivatives of Thue's polynomials.** Let `α` be algebraic of degree `d ≥ 2`
-over a field `K` of characteristic zero, and let `P, Q ∈ K[X]`, not both zero, of degree at most
-`N < d r`, be such that `(X - α) ^ r` divides `P - α Q`. For all `ξ₁, ξ₂ ∈ K` there is a `k` with
-`k + d (r - 1) ≤ 2 N` such that the `k`-th Hasse derivatives satisfy `Dᵏ P (ξ₁) ≠ ξ₂ Dᵏ Q (ξ₁)`. -/
+/-- *Nonvanishing derivatives of Thue's polynomials.* Let {lean}`α` be algebraic of degree
+$`d \ge 2` over a field {lean}`K` of characteristic zero, and let $`P, Q \in K[X]`, not both zero,
+of degree at most $`N < d r`, be such that $`(X - \alpha)^r` divides $`P - \alpha Q`. For all
+$`\xi_1, \xi_2 \in K` there is a $`k` with $`k + d (r - 1) \le 2 N` such that the $`k`-th Hasse
+derivatives satisfy $`D^k P (\xi_1) \ne \xi_2 D^k Q (\xi_1)`. -/
 theorem exists_hasseDeriv_eval_ne_mul_of_dvd [CharZero K] {α : L}
     (hd : 2 ≤ (minpoly K α).natDegree) {P Q : K[X]} (hPQ : P ≠ 0 ∨ Q ≠ 0) {N r : ℕ}
     (hP : P.natDegree ≤ N) (hQ : Q.natDegree ≤ N) (hN : N < (minpoly K α).natDegree * r)
@@ -137,7 +145,7 @@ theorem exists_hasseDeriv_eval_ne_mul_of_dvd [CharZero K] {α : L}
   simp [A, ← smul_eq_C_mul, h]
 
 /-- The integer-polynomial form of derivative nonvanishing, retaining the natural-degree
-bound `k + d (r - 1) ≤ 2 N`. The nonzero derivative also forces `k ≤ N`. -/
+bound $`k + d (r - 1) \le 2 N`. The nonzero derivative also forces $`k \le N`. -/
 theorem exists_hasseDeriv_aeval_ne_mul_of_natDegree_le {F : Type*} [Field F] [CharZero F]
     {α : F} (hd : 2 ≤ (minpoly ℚ α).natDegree) {P Q : ℤ[X]}
     (hPQ : P ≠ 0 ∨ Q ≠ 0) {N r : ℕ} (hP : P.natDegree ≤ N) (hQ : Q.natDegree ≤ N)
@@ -164,7 +172,7 @@ theorem exists_hasseDeriv_aeval_ne_mul_of_natDegree_le {F : Type*} [Field F] [Ch
   simp [hPk, hQk] at hne'
 
 /-- Convert the natural-degree order bound into the real order bound used in Thue's
-construction, whenever the auxiliary degree is at most `(1 / 2 + ε) d r`. -/
+construction, whenever the auxiliary degree is at most $`(1 / 2 + \varepsilon) d r`. -/
 theorem thue_order_le_of_add_mul_le {d r k N : ℕ} {ε : ℝ} (hr : 0 < r)
     (hN : (N : ℝ) ≤ (1 / 2 + ε) * d * r) (hk : k + d * (r - 1) ≤ 2 * N) :
     (k : ℝ) ≤ d * (2 * ε * r + 1) := by
@@ -174,11 +182,12 @@ theorem thue_order_le_of_add_mul_le {d r k N : ℕ} {ε : ℝ} (hr : 0 < r)
     exact this
   nlinarith
 
-/-- **Nonvanishing derivatives of Thue's polynomials**, in the form used in Thue's theorem. Let
-`α` be algebraic of degree `d ≥ 2` over `ℚ`, let `0 ≤ ε < 1 / 2` and `r ≥ 1`, and let `P, Q` be
-integer polynomials, not both zero, of degree at most `⌊(1 / 2 + ε) d r⌋`, such that `(X - α) ^ r`
-divides `P - α Q`. For all rational numbers `ξ₁, ξ₂` there is a `k ≤ d (2 ε r + 1)` such that the
-`k`-th Hasse derivatives satisfy `Dᵏ P (ξ₁) ≠ ξ₂ Dᵏ Q (ξ₁)`. -/
+/-- *Nonvanishing derivatives of Thue's polynomials*, in the form used in Thue's theorem. Let
+{lean}`α` be algebraic of degree $`d \ge 2` over $`\mathbb{Q}`, let $`0 \le \varepsilon < 1 / 2` and
+$`r \ge 1`, and let $`P, Q` be integer polynomials, not both zero, of degree at most
+$`\lfloor(1 / 2 + \varepsilon) d r\rfloor`, such that $`(X - \alpha)^r` divides $`P - \alpha Q`. For
+all rational numbers $`\xi_1, \xi_2` there is a $`k \le d(2 \varepsilon r + 1)` such that the
+$`k`-th Hasse derivatives satisfy $`D^k P (\xi_1) \ne \xi_2 D^k Q (\xi_1)`. -/
 theorem exists_hasseDeriv_aeval_ne_mul_of_dvd {F : Type*} [Field F] [CharZero F] {α : F}
     (hd : 2 ≤ (minpoly ℚ α).natDegree) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {r : ℕ}
     (hr : 0 < r) {P Q : ℤ[X]} (hPQ : P ≠ 0 ∨ Q ≠ 0)

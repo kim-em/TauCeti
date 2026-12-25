@@ -13,19 +13,22 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.VonMangoldt
 import TauCeti.NumberTheory.LSeries.SmoothedSum.ZeroFreeRegion
 
+set_option doc.verso true
+
 /-!
 # The prime number theorem for a fixed Dirichlet character
 
-The sum of `χ(n) Λ(n)` up to `x` has main term `x` for the principal character and `0`
+The sum of $`\chi(n) \Lambda(n)` up to $`x` has main term $`x` for the principal character and $`0`
 otherwise. The pole-cleared logarithmic derivative supplies Ingham's transfer theorem with a
-width proportional to `1 / (log (|Im s| + 3))^25`; this yields an error of size
-`x exp (-c (log x)^(1/26))`, and in particular saves every fixed power of `log x`.
+width proportional to $`1 / (\log (|\operatorname{Im} s| + 3))^{25}`; this yields an error of size
+$`x \exp (-c (\log x)^{1/26})`, and in particular saves every fixed power of $`\log x`.
 
 The logarithmic-derivative input is the fixed-character region of
-`grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean` of lsernau/grh-lean at `72fead1`.
-The transfer follows the classical zero-free-region route (Ingham, *The Distribution of Prime
-Numbers*, Chapter II), as used for `ζ` in
-`Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log`.
+[grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). The transfer
+follows the classical zero-free-region route (Ingham, *The Distribution of Prime Numbers*, Chapter
+II), as used for $`\zeta` in
+{name (scope := "TauCeti.NumberTheory.Chebyshev.DeLaValleePoussin")}`Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log`.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace DirichletCharacter
 
 open Classical in
 /-- The prime number theorem for a fixed Dirichlet character, with an error of size
-`x exp (-c (log x)^(1/26))`. No uniformity in the modulus or character is asserted. -/
+$`x \exp (-c (\log x)^{1/26})`. No uniformity in the modulus or character is asserted. -/
 theorem exists_norm_sum_mul_vonMangoldt_sub_le {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) :
     ∃ c > (0 : ℝ), ∃ C > (0 : ℝ), ∀ x : ℝ, 3 ≤ x →

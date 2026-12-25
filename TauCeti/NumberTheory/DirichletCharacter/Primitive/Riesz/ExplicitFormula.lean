@@ -13,19 +13,21 @@ import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Growth
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
 import TauCeti.NumberTheory.LSeries.RiemannZeta.FirstRieszSum
 
+set_option doc.verso true
+
 /-!
 # The first Riesz explicit formula and remainder bounds for Dirichlet characters
 
-For a primitive nonprincipal character and cutoffs `y ≥ 1`, the smoothed prime remainder is equal to
-the sum over the zeros of the entire completion together with the negative gamma-pole and origin
-corrections. If the L-function has no zeros in `Re s > σ`, the norm of the remainder is bounded by
-`C y ^ max σ (1 / 2)` for `y ≥ 1`, with `C` independent of `σ`. Combined with the zeta bound,
-every primitive character, principal or not, satisfies a bound `C y ^ max σ (1 / 2)` with `C`
-depending on `σ`.
+For a primitive nonprincipal character and cutoffs $`y \ge 1`, the smoothed prime remainder is equal
+to the sum over the zeros of the entire completion together with the negative gamma-pole and origin
+corrections. If the L-function has no zeros in $`\operatorname{Re} s > \sigma`, the norm of the
+remainder is bounded by $`C y^{\max(\sigma, 1/2)}` for $`y \ge 1`, with $`C` independent of
+$`\sigma`. Combined with the zeta bound, every primitive character, principal or not, satisfies a
+bound $`C y^{\max(\sigma, 1/2)}` with $`C` depending on $`\sigma`.
 
-The prime-side normalization is that of Levent Alpöge's `Deduction.Gchi`. The formula
-uses `DirichletCharacter.rieszZeroSide`, with the completion and Hadamard expansion
-normalized as in Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
+The prime-side normalization is that of Levent Alpöge's Deduction.Gchi module. The formula
+uses {name}`DirichletCharacter.rieszZeroSide`, with the completion and Hadamard expansion
+normalized as in Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
 -/
 
 public section
@@ -35,7 +37,7 @@ open Complex Set TauCeti.LFunctions
 namespace TauCeti.PrimitiveDirichletCharacter
 
 /-- The first Riesz remainder of a nonprincipal primitive character equals its completed zero
-sum with the gamma-pole and origin corrections, including at the lower cutoff `1`. -/
+sum with the gamma-pole and origin corrections, including at the lower cutoff $`1`. -/
 theorem rieszRemainder_eq_rieszZeroSide (χ : PrimitiveDirichletCharacter) (hχ : χ ≠ 1)
     {y : ℝ} (hy : 1 ≤ y) :
     χ.rieszRemainder y = χ.character.rieszZeroSide χ.isPrimitive y := by
@@ -55,9 +57,9 @@ theorem rieszRemainder_eq_rieszZeroSide (χ : PrimitiveDirichletCharacter) (hχ 
       (χ.character.integrableOn_rieszZeroSide_mul_cpow_and_setIntegral_eq_rieszRemainderMellin
         χ.isPrimitive hne hs').2.symm
 
-/-- For a nonprincipal primitive character, a zero-free half-plane `Re s > σ` bounds the first
-Riesz remainder by `C y ^ max σ (1 / 2)` on `y ≥ 1`. The constant depends only on the character.
-In particular the bound has exponent `σ` when `1 / 2 ≤ σ`. -/
+/-- For a nonprincipal primitive character, a zero-free half-plane $`\operatorname{Re} s > \sigma`
+bounds the first Riesz remainder by $`C y^{\max(\sigma, 1/2)}` on $`y \ge 1`. The constant depends
+only on the character. In particular the bound has exponent $`\sigma` when $`1 / 2 \le \sigma`. -/
 theorem exists_norm_rieszRemainder_le_of_zeroFreeRightOf (χ : PrimitiveDirichletCharacter)
     (hχ : χ ≠ 1) : ∃ C : ℝ, ∀ {σ : ℝ}, ZeroFreeRightOf σ χ.character.LFunction →
       ∀ y ≥ 1, ‖χ.rieszRemainder y‖ ≤ C * y ^ max σ (1 / 2) := by
@@ -110,10 +112,10 @@ theorem exists_norm_rieszRemainder_le_of_zeroFreeRightOf (χ : PrimitiveDirichle
   rw [χ.rieszRemainder_eq_rieszZeroSide hχ hy, χ.character.rieszZeroSide_def χ.isPrimitive]
   simpa only [add_mul] using norm_add₃_le.trans (add_le_add (add_le_add hZ hG) hE)
 
-/-- For any primitive character, a zero-free half-plane `Re s > σ` bounds the first Riesz
-remainder by `C y ^ max σ (1 / 2)` on `y ≥ 1`. Unlike
-`exists_norm_rieszRemainder_le_of_zeroFreeRightOf`, this includes the trivial character, and the
-constant may depend on `σ`. -/
+/-- For any primitive character, a zero-free half-plane $`\operatorname{Re} s > \sigma` bounds the
+first Riesz remainder by $`C y^{\max(\sigma, 1/2)}` on $`y \ge 1`. Unlike
+{name}`exists_norm_rieszRemainder_le_of_zeroFreeRightOf`, this includes the trivial character, and
+the constant may depend on {lean}`σ`. -/
 theorem exists_norm_rieszRemainder_le_rpow_of_zeroFreeRightOf (χ : PrimitiveDirichletCharacter)
     {σ : ℝ} (hσ : ZeroFreeRightOf σ χ.character.LFunction) :
     ∃ C : ℝ, ∀ y ≥ 1, ‖χ.rieszRemainder y‖ ≤ C * y ^ max σ (1 / 2) := by

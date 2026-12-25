@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import TauCeti.NumberTheory.Padics.TensorPrimaryComponent
 import TauCeti.Algebra.Group.Primary.Card
 
+set_option doc.verso true
+
 /-!
 # The p-primary class module of a number field
 
@@ -16,11 +18,13 @@ The p-primary subgroup of the ideal class group, written additively, carries its
 p-adic scalar action. Its cardinality is the p-part of the class number. In particular one
 can test divisibility of the class number in either this group or its tensor model.
 
-The linear identification from the tensor model to `primaryClassModule p K` is
-`TauCeti.AddCommGroup.padicIntTensorEquivPrimaryComponent p (Additive (ClassGroup (𝓞 K)))`.
-Its naturality applies to both extension and norm, which are homomorphisms of class groups.
+The linear identification from the tensor model to
+{forward_lean (ns := TauCeti)}`primaryClassModule p K` is
+{name}`TauCeti.AddCommGroup.padicIntTensorEquivPrimaryComponent` applied to $`p` and
+{name}`Additive` of {name}`ClassGroup` of 𝓞 $`K`. Its naturality applies to both extension and norm,
+which are homomorphisms of class groups.
 
-See R. Sharifi, *Iwasawa Theory*, §§1.3 and 2.8.
+See R. Sharifi, _Iwasawa Theory_, §§1.3 and 2.8.
 -/
 
 public section
@@ -30,7 +34,7 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- The p-primary class module of `K`, as a subgroup of the additive ideal class group. -/
+/-- The p-primary class module of {lean}`K`, as a subgroup of the additive ideal class group. -/
 noncomputable abbrev primaryClassModule (p : ℕ) (K : Type*) [Field K] :=
   AddCommGroup.primaryComponent (Additive (ClassGroup (𝓞 K))) p
 

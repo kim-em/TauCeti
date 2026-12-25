@@ -7,37 +7,45 @@ module
 
 public import TauCeti.FieldTheory.Galois.CocycleField
 public import TauCeti.NumberTheory.Cyclotomic.ZpExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cocycle fields and the `p`-power cyclotomic extension
+# Cocycle fields and the $`p`-power cyclotomic extension
 
-Let `Ω / F` be an extension containing primitive roots of unity of every `p`-power order, `K` an
-intermediate field and `x ∈ H¹(Gal(Ω/F), V)` a class whose coefficients are acted on trivially by
-`Gal(Ω/K)`, with cocycle field `K_x = IntermediateField.cocycleField K hV x`. This file computes
-how `K_x` meets the cyclotomic extension `K(μ_{p^∞}) = TauCeti.cyclotomicTower p K Ω`.
+Let $`\Omega / F` be an extension containing primitive roots of unity of every $`p`-power order,
+$`K` an intermediate field and $`x \in H^1(\operatorname{Gal}(\Omega/F), V)` a class whose
+coefficients are acted on trivially by $`\operatorname{Gal}(\Omega/K)`, with cocycle field $`K_x`
+$`=` {name}`IntermediateField.cocycleField` applied to $`K`, $`hV` and $`x`. This file computes how
+$`K_x` meets the cyclotomic extension $`K(\mu_{p^{\infty}})` $`=` {name}`TauCeti.cyclotomicTower`
+applied to $`p`, $`K` and $`\Omega`.
 
-Suppose `K` contains a primitive `p ^ d`-th root of unity but no primitive `p ^ (d + 1)`-th one,
-with `0 < d` and `2 ≤ d` when `p = 2`; for odd `p` and `K` a number field containing `μ_p` such a
-`d` exists (`TauCeti.NumberField.Units.exists_forall_exists_isPrimitiveRoot_pow_iff_le`). Then
-`K(μ_{p^∞}) / K` is a `ℤ_p`-extension whose first layer is `K(μ_{p^(d + 1)})`
-(`TauCeti.ZpExtension.lift_layer_eq_adjoin_pow_eq_one`). If `p` kills `V`, the Galois group of
-`K_x / K` is killed by `p`, so `K_x ∩ K(μ_{p^∞})` is either `K` or `K(μ_{p^(d + 1)})`.
+Suppose $`K` contains a primitive $`p^d`-th root of unity but no primitive $`p^{d + 1}`-th one, with
+$`0 < d` and $`2 \le d` when $`p = 2`; for odd $`p` and $`K` a number field containing $`\mu_p` such
+a $`d` exists
+({name (scope := "TauCeti.NumberTheory.NumberField.Units.Torsion")}`TauCeti.NumberField.Units.exists_forall_exists_isPrimitiveRoot_pow_iff_le`).
+Then $`K(\mu_{p^{\infty}}) / K` is a $`\mathbb{Z}_p`-extension whose first layer is
+$`K(\mu_{p^{d + 1}})` ({name}`TauCeti.ZpExtension.lift_layer_eq_adjoin_pow_eq_one`). If $`p` kills
+$`V`, the Galois group of $`K_x / K` is killed by $`p`, so $`K_x \cap K(\mu_{p^{\infty}})` is either
+$`K` or $`K(\mu_{p^{d + 1}})`.
 
-If moreover `K / F` is normal and the values of `x` on `Gal(Ω/K)` have no nonzero quotient on which
-`Gal(Ω/F)` acts trivially, the intersection is `K` itself, whatever the exponent of `V`: the
-compositum `K ⊔ F(μ_{p^∞})` is `K(μ_{p^∞})` (`TauCeti.restrictScalars_cyclotomicTower_eq_sup`),
-and `F(μ_{p^∞}) / F` is abelian.
+If moreover $`K / F` is normal and the values of $`x` on $`\operatorname{Gal}(\Omega/K)` have no
+nonzero quotient on which $`\operatorname{Gal}(\Omega/F)` acts trivially, the intersection is $`K`
+itself, whatever the exponent of $`V`: the compositum $`K \sqcup F(\mu_{p^{\infty}})` is
+$`K(\mu_{p^{\infty}})` ({name}`TauCeti.restrictScalars_cyclotomicTower_eq_sup`), and
+$`F(\mu_{p^{\infty}}) / F` is abelian.
 
 ## Main results
 
-* `IntermediateField.cocycleField_inf_cyclotomicTower_eq_bot_or_eq_adjoin`: for `V` killed by
-  `p`, `K_x ∩ K(μ_{p^∞})` is `K` or `K(μ_{p^(d + 1)})`.
-* `IntermediateField.cocycleField_inf_cyclotomicTower_eq_bot`: without a nonzero trivial quotient
-  of the values of `x`, `K_x ∩ K(μ_{p^∞}) = K`.
+* {forward}`IntermediateField.cocycleField_inf_cyclotomicTower_eq_bot_or_eq_adjoin`: for $`V` killed
+  by $`p`, $`K_x \cap K(\mu_{p^{\infty}})` is $`K` or $`K(\mu_{p^{d + 1}})`.
+* {forward}`IntermediateField.cocycleField_inf_cyclotomicTower_eq_bot`: without a nonzero trivial
+  quotient of the values of $`x`, $`K_x \cap K(\mu_{p^{\infty}}) = K`.
 
 ## References
 
-* N. Fakhruddin, C. Khare, S. Patrikis, *Lifting and automorphy of reducible mod `p` Galois
+* N. Fakhruddin, C. Khare, S. Patrikis, *Lifting and automorphy of reducible mod $`p` Galois
   representations over global fields*, Invent. Math. 228 (2022), 415–492, §3.
 -/
 
@@ -53,10 +61,11 @@ variable {F Ω : Type*} [Field F] [Field Ω] [Algebra F Ω]
   (K : IntermediateField F Ω) (hV : ∀ (σ : K.fixingSubgroup) (v : V), σ • v = v)
   {p : ℕ} [Fact p.Prime] [∀ i, HasEnoughRootsOfUnity Ω (p ^ i)]
 
-/-- **The first cyclotomic layer in a cocycle field.** Let `Ω / K` be normal, let `K` contain a
-primitive `p ^ d`-th root of unity but no primitive `p ^ (d + 1)`-th one, with `0 < d` and `2 ≤ d`
-when `p = 2`, and let `p` kill `V`. Then the cocycle field `K_x` meets `K(μ_{p^∞})` either in `K`
-or in `K(μ_{p^(d + 1)})`, the unique subextension of `K(μ_{p^∞})` of degree `p` over `K`. -/
+/-- *The first cyclotomic layer in a cocycle field.* Let $`\Omega / K` be normal, let {lean}`K`
+contain a primitive $`p^d`-th root of unity but no primitive $`p^{d + 1}`-th one, with $`0 < d` and
+$`2 \le d` when $`p = 2`, and let {lean}`p` kill {lean}`V`. Then the cocycle field $`K_x` meets
+$`K(\mu_{p^{\infty}})` either in {lean}`K` or in $`K(\mu_{p^{d + 1}})`, the unique subextension of
+$`K(\mu_{p^{\infty}})` of degree {lean}`p` over {lean}`K`. -/
 theorem cocycleField_inf_cyclotomicTower_eq_bot_or_eq_adjoin [Normal K Ω] {d : ℕ} (hd : 0 < d)
     (hd₂ : p = 2 → 2 ≤ d) (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ d))
     (hK : ¬ ∃ ζ : K, IsPrimitiveRoot ζ (p ^ (d + 1))) (hp : ∀ v : V, p • v = 0)
@@ -67,10 +76,12 @@ theorem cocycleField_inf_cyclotomicTower_eq_bot_or_eq_adjoin [Normal K Ω] {d : 
   rw [← E.lift_layer_eq_adjoin_pow_eq_one hd₂ hmu hK 1]
   exact K.cocycleField_inf_eq_bot_or_eq_lift_layer_one hV E hp x
 
-/-- **A cocycle field without trivial quotients meets `K(μ_{p^∞})` only in `K`.** Let `K / F` be
-normal and `Ω / K` Galois. If the values of `x` on `Gal(Ω/K)` lie in the subgroup generated by the
-differences `σ • v - v`, for `σ ∈ Gal(Ω/F)` and `v` such a value, i.e. they have no nonzero
-quotient on which `Gal(Ω/F)` acts trivially, then `K_x ∩ K(μ_{p^∞}) = K`. -/
+/-- *A cocycle field without trivial quotients meets $`K(\mu_{p^{\infty}})` only in {lean}`K`.* Let
+$`K / F` be normal and $`\Omega / K` Galois. If the values of {lean}`x` on
+$`\operatorname{Gal}(\Omega/K)` lie in the subgroup generated by the differences
+$`\sigma \cdot v - v`, for $`\sigma \in \operatorname{Gal}(\Omega/F)` and $`v` such a value, i.e.
+they have no nonzero quotient on which $`\operatorname{Gal}(\Omega/F)` acts trivially, then
+$`K_x \cap K(\mu_{p^{\infty}}) = K`. -/
 theorem cocycleField_inf_cyclotomicTower_eq_bot [IsGalois K Ω] [Normal F K] (x : H1 Gal(Ω/F) V)
     (hx : ∀ τ : Gal(Ω/K), (K.restrictH1Hom hV x τ).toAdd ∈
       K.restrictH1HomCoinvariantsKer hV x) :

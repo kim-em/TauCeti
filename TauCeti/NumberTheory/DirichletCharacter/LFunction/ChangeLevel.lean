@@ -11,41 +11,50 @@ public import TauCeti.NumberTheory.DirichletCharacter.Conductor
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 public import TauCeti.NumberTheory.PrimeFactors.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds for deleted Euler factors
 
-Raising the level of a Dirichlet character deletes finitely many Euler factors. On every
-half-plane `Re(s) ≥ δ > 0`, the correction and its reciprocal are bounded by `C N ^ ε`,
-for any `ε > 0`, uniformly over the characters, levels and points in that half-plane.
-Thus passage between an imprimitive character and its primitive character costs an arbitrarily
-small power of the ambient level. This applies in particular to products of primitive quadratic
-characters at their common level, including primes dividing both conductors.
+Raising the level of a Dirichlet character deletes finitely many Euler factors. On every half-plane
+$`\operatorname{Re}(s) \ge \delta > 0`, the correction and its reciprocal are bounded by
+$`C N^{\varepsilon}`, for any $`\varepsilon > 0`, uniformly over the characters, levels and points
+in that half-plane. Thus passage between an imprimitive character and its primitive character costs
+an arbitrarily small power of the ambient level. This applies in particular to products of primitive
+quadratic characters at their common level, including primes dividing both conductors.
 
 The factors are analytic everywhere and, by
-`DirichletCharacter.prod_one_sub_mul_prime_cpow_ne_zero`, nonzero off the imaginary axis. So
-raising the level preserves zeros and exact meromorphic orders wherever `Re(s) ≠ 0`, including
-the simple pole at `s = 1` for principal characters. At `s = 1` pointwise L-function comparison
-requires nonprincipal characters, as in the native continuation API.
+{forward}`DirichletCharacter.prod_one_sub_mul_prime_cpow_ne_zero`, nonzero off the imaginary axis.
+So raising the level preserves zeros and exact meromorphic orders wherever
+$`\operatorname{Re}(s) \ne 0`, including the simple pole at $`s = 1` for principal characters. At
+$`s = 1` pointwise L-function comparison requires nonprincipal characters, as in the native
+continuation API.
 
-`regularizedLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow` compares
-regularized L-functions with those of the inducing primitive characters at every point.
-`entireLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow` does the same for the
-entire L-functions `E_χ`.
-For principal characters `LFunctionTrivChar₁_eq_mul_prod_one_sub_prime_cpow` gives the
-comparison after the pole is removed but before dividing by `s`.
-`one_sub_rpow_pow_le_norm_prod_one_sub_mul_prime_cpow` bounds the correction from below
-in terms of the number of distinct prime divisors, rather than the size of the new level.
+{forward (full := DirichletCharacter.regularizedLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow)}`regularizedLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow`
+compares regularized L-functions with those of the inducing primitive characters at every point.
+{forward (full := DirichletCharacter.entireLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow)}`entireLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow`
+does the same for the entire L-functions $`E_{\chi}`. For principal characters
+{forward (full := DirichletCharacter.LFunctionTrivChar₁_eq_mul_prod_one_sub_prime_cpow)}`LFunctionTrivChar₁_eq_mul_prod_one_sub_prime_cpow`
+gives the comparison after the pole is removed but before dividing by $`s`.
+{forward (full := DirichletCharacter.one_sub_rpow_pow_le_norm_prod_one_sub_mul_prime_cpow)}`one_sub_rpow_pow_le_norm_prod_one_sub_mul_prime_cpow`
+bounds the correction from below in terms of the number of distinct prime divisors, rather than the
+size of the new level.
 
-The exact identity is Mathlib's `DirichletCharacter.LFunction_changeLevel`,
+The exact identity is Mathlib's {name}`DirichletCharacter.LFunction_changeLevel`,
 by David Loeffler and Michael Stoll. When the levels have the same prime factors,
-`DirichletCharacter.LFunction_changeLevel_eq_of_primeFactors_eq` shows that no correction
+{forward}`DirichletCharacter.LFunction_changeLevel_eq_of_primeFactors_eq` shows that no correction
 is needed, away from the possible pole. This comparison is used in
-`New.exists_regularL_eq_of_sq_eq_one` in `grh/src/Lib/Analytic/Primes.lean` of
-https://github.com/lsernau/grh-lean (rev. `72fead1`).
+[New.exists_regularL_eq_of_sq_eq_one][Primes-113] in [grh/src/Lib/Analytic/Primes.lean][Primes] of
+https://github.com/lsernau/grh-lean (rev. [72fead1][grhlean-72fead1]).
 
-For the elementary finite-product estimates see Davenport, *Multiplicative Number Theory*,
+For the elementary finite-product estimates see Davenport, _Multiplicative Number Theory_,
 the treatment of imprimitive characters and Siegel's theorem.
+
+[Primes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
+[Primes-113]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L113
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -80,8 +89,9 @@ private theorem one_sub_rpow_le_norm_one_sub_mul_natCast_cpow {M p : ℕ}
     exact (sub_nonpos.mpr h).trans (norm_nonneg _)
 
 /-- Deleted Euler factors have no zeros off the imaginary axis, for arbitrary complex Dirichlet
-characters, including principal ones. Each term `χ(p) p⁻ˢ` is `0` or has absolute value
-`p^(-Re s)`, which is `< 1` for `Re s > 0` and `> 1` for `Re s < 0`. -/
+characters, including principal ones. Each term $`\chi(p) p^{-s}` is $`0` or has absolute value
+$`p^{-\operatorname{Re} s}`, which is $`< 1` for $`\operatorname{Re} s > 0` and $`> 1` for
+$`\operatorname{Re} s < 0`. -/
 theorem prod_one_sub_mul_prime_cpow_ne_zero {M N : ℕ} (χ : DirichletCharacter ℂ M)
     {s : ℂ} (hs : s.re ≠ 0) :
     (∏ p ∈ N.primeFactors, (1 - χ p * (p : ℂ) ^ (-s))) ≠ 0 := by
@@ -139,9 +149,9 @@ theorem exists_norm_prod_one_sub_mul_prime_cpow_le_rpow {δ ε : ℝ}
     exact (prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) (fun p hp ↦ (hlocal p hp).2)).trans
       (by simpa using hbound N hN)
 
-/-- On `Re s ≥ δ ≥ 0`, each deleted Euler factor has norm at least `1 - 2 ^ (-δ)`.
-When `δ > 0`, a bound on the number of prime divisors thus bounds the product away from zero,
-independently of the level's prime-power exponents. -/
+/-- On $`\operatorname{Re} s \ge \delta \ge 0`, each deleted Euler factor has norm at least
+$`1 - 2^{-\delta}`. When $`\delta > 0`, a bound on the number of prime divisors thus bounds the
+product away from zero, independently of the level's prime-power exponents. -/
 theorem one_sub_rpow_pow_le_norm_prod_one_sub_mul_prime_cpow {M N k : ℕ}
     (χ : DirichletCharacter ℂ M) (hk : N.primeFactors.card ≤ k)
     {δ : ℝ} (hδ : 0 ≤ δ) {s : ℂ} (hs : δ ≤ s.re) :
@@ -156,7 +166,7 @@ theorem one_sub_rpow_pow_le_norm_prod_one_sub_mul_prime_cpow {M N k : ℕ}
     one_sub_rpow_le_norm_one_sub_mul_natCast_cpow χ (Nat.prime_of_mem_primeFactors hp).two_le hs
 
 /-- After removing the principal pole, the change-of-level formula from level one holds
-at every `s`, including `s = 1`. -/
+at every {lean}`s`, including $`s = 1`. -/
 theorem LFunctionTrivChar₁_eq_mul_prod_one_sub_prime_cpow (N : ℕ) [NeZero N] (s : ℂ) :
     LFunctionTrivChar₁ N s =
       LFunctionTrivChar₁ 1 s * ∏ p ∈ N.primeFactors, (1 - (p : ℂ) ^ (-s)) := by
@@ -167,9 +177,10 @@ theorem LFunctionTrivChar₁_eq_mul_prod_one_sub_prime_cpow (N : ℕ) [NeZero N]
       LFunctionTrivChar_eq_mul_riemannZeta hs]
     ring
 
-/-- At every `s`, the entire L-function `E_χ` of a character `χ` modulo `N` is that of the
-inducing primitive character times the deleted Euler factors at the primes dividing `N`. This
-includes `s = 1` for the principal character, where both sides have the pole removed. -/
+/-- At every {lean}`s`, the entire L-function $`E_{\chi}` of a character {lean}`χ` modulo {lean}`N`
+is that of the inducing primitive character times the deleted Euler factors at the primes dividing
+{lean}`N`. This includes $`s = 1` for the principal character, where both sides have the pole
+removed. -/
 theorem entireLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow
     {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) :
     χ.entireLFunction s = χ.primitiveCharacter.entireLFunction s *
@@ -190,8 +201,8 @@ theorem entireLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow
     conv_lhs => rw [← χ.changeLevel_primitiveCharacter]
     exact LFunction_changeLevel _ _ (.inl hprim)
 
-/-- At every `s`, the regularized L-function is the regularized L-function of the inducing
-primitive character times the deleted Euler factors. This includes `s = 1` for the principal
+/-- At every {lean}`s`, the regularized L-function is the regularized L-function of the inducing
+primitive character times the deleted Euler factors. This includes $`s = 1` for the principal
 character. -/
 theorem regularizedLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow
     {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) :
@@ -206,8 +217,8 @@ theorem regularizedLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cp
       ← entireLFunction_of_ne_one hχ, ← entireLFunction_of_ne_one hprim]
     exact entireLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow χ s
 
-/-- Raising the level multiplies `χ.LFunction` by the deleted Euler factors on a punctured
-neighbourhood of every `s : ℂ`. -/
+/-- Raising the level multiplies {lean}`χ.LFunction` by the deleted Euler factors on a punctured
+neighbourhood of every $`s : \mathbb{C}`. -/
 theorem LFunction_changeLevel_eventuallyEq_nhdsNE {M N : ℕ} [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (hMN : M ∣ N) (s : ℂ) :
     (changeLevel hMN χ).LFunction =ᶠ[𝓝[≠] s]
@@ -215,8 +226,8 @@ theorem LFunction_changeLevel_eventuallyEq_nhdsNE {M N : ℕ} [NeZero M] [NeZero
   filter_upwards [(eventually_cofinite_ne 1).filter_mono (nhdsNE_le_cofinite s)] with z hz
   simp [Finset.prod_apply, LFunction_changeLevel hMN χ (.inr hz), mul_comm]
 
-/-- Away from the principal pole (`s ≠ 1 ∨ χ ≠ 1`), raising the level multiplies `χ.LFunction`
-by the deleted Euler factors on a neighbourhood of `s`. -/
+/-- Away from the principal pole ($`s \ne 1 \lor \chi \ne 1`), raising the level multiplies
+{lean}`χ.LFunction` by the deleted Euler factors on a neighbourhood of {lean}`s`. -/
 theorem LFunction_changeLevel_eventuallyEq_nhds {M N : ℕ} [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (hMN : M ∣ N) {s : ℂ} (h : s ≠ 1 ∨ χ ≠ 1) :
     (changeLevel hMN χ).LFunction =ᶠ[𝓝 s]
@@ -228,7 +239,7 @@ theorem LFunction_changeLevel_eventuallyEq_nhds {M N : ℕ} [NeZero M] [NeZero N
       simp [Finset.prod_apply, LFunction_changeLevel hMN χ (.inl hχ), mul_comm]
 
 /-- Raising the level without adding prime factors leaves the L-function unchanged, away from
-`1` in the principal case and everywhere in the nonprincipal case. -/
+$`1` in the principal case and everywhere in the nonprincipal case. -/
 theorem LFunction_changeLevel_eq_of_primeFactors_eq {M N : ℕ} [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (hMN : M ∣ N) (h : N.primeFactors = M.primeFactors)
     {s : ℂ} (hs : χ ≠ 1 ∨ s ≠ 1) : (χ.changeLevel hMN).LFunction s = χ.LFunction s := by
@@ -237,7 +248,7 @@ theorem LFunction_changeLevel_eq_of_primeFactors_eq {M N : ℕ} [NeZero M] [NeZe
   simp [χ.map_nonunit (ZMod.not_isUnit_of_mem_primeFactors hp)]
 
 /-- Raising the level preserves the zeros of the continued L-function off the imaginary axis.
-At the possible pole `1`, require the original character to be nonprincipal. -/
+At the possible pole $`1`, require the original character to be nonprincipal. -/
 @[simp] theorem LFunction_changeLevel_eq_zero_iff {M N : ℕ} [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (hMN : M ∣ N) {s : ℂ} (hs : s.re ≠ 0)
     (h : χ ≠ 1 ∨ s ≠ 1) :
@@ -246,7 +257,7 @@ At the possible pole `1`, require the original character to be nonprincipal. -/
   simp only [prod_one_sub_mul_prime_cpow_ne_zero (N := N) χ hs, or_false]
 
 /-- A Dirichlet character and its inducing primitive character have the same zeros of the
-continued L-function in the open right half-plane. At the possible pole `1`, require the primitive
+continued L-function in the open right half-plane. At the possible pole $`1`, require the primitive
 character to be nonprincipal. -/
 theorem LFunction_primitiveCharacter_eq_zero_iff {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     {s : ℂ} (hs : 0 < s.re) (h : χ.primitiveCharacter ≠ 1 ∨ s ≠ 1) :
@@ -255,7 +266,7 @@ theorem LFunction_primitiveCharacter_eq_zero_iff {N : ℕ} [NeZero N] (χ : Diri
   exact (LFunction_changeLevel_eq_zero_iff _ χ.conductor_dvd_level hs.ne' h).symm
 
 /-- Raising the level preserves the meromorphic order of the continued L-function off the
-imaginary axis, including at `s = 1` for principal characters. -/
+imaginary axis, including at $`s = 1` for principal characters. -/
 @[simp] theorem meromorphicOrderAt_LFunction_changeLevel {M N : ℕ} [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (hMN : M ∣ N) {s : ℂ} (hs : s.re ≠ 0) :
     meromorphicOrderAt (changeLevel hMN χ).LFunction s = meromorphicOrderAt χ.LFunction s := by
@@ -296,8 +307,8 @@ namespace TauCeti
 
 open DirichletCharacter
 
-/-- Off the imaginary axis, the principal Dirichlet `L`-function modulo `N` has the same
-meromorphic order as `riemannZeta` (including `-1` at `s = 1`). -/
+/-- Off the imaginary axis, the principal Dirichlet $`L`-function modulo {lean}`N` has the same
+meromorphic order as {name}`riemannZeta` (including $`-1` at $`s = 1`). -/
 theorem meromorphicOrderAt_LFunctionTrivChar_eq_meromorphicOrderAt_riemannZeta
     {N : ℕ} [NeZero N] {s : ℂ} (hs : s.re ≠ 0) :
     meromorphicOrderAt (LFunctionTrivChar N) s = meromorphicOrderAt riemannZeta s := by

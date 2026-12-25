@@ -10,23 +10,27 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Lipschitz
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder
 
+set_option doc.verso true
+
 /-!
 # Scale bounds for primitive Dirichlet Riesz remainders
 
 The remainder at conductor one subtracts a logarithmic term, unlike the remainders of
 nontrivial primitive characters. Nevertheless, the same cap variation estimate holds for
-all conductors. On an interval of radius one around a scale `x`, changing the argument to
-`x` costs at most a logarithmic bound, which also controls `‖Gχ(x)‖ / x`.
+all conductors. On an interval of radius one around a scale $`x`, changing the argument to
+$`x` costs at most a logarithmic bound, which also controls $`\|G_\chi(x)\| / x`.
 
-For a fixed finite set of characters and any further characters with logarithmic derivative
-bounded by `C' * log x` at one, the constant in these last two estimates is independent of
-the choice of the further characters. These are the pointwise inputs to the thick-place
-comparison in Levent Alpöge's `Deduction.CharacterBalanceMoves.one_char` in
-[`ChCore.lean`][ch-core]. The principal estimates use the Chebyshev Riesz bounds in
-`TauCeti.NumberTheory.Chebyshev.RieszRemainder`, and the nonprincipal estimates use the bounds in
-`TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder`.
+For a fixed finite set of characters and any further characters with logarithmic derivative bounded
+by $`C' \cdot \log x` at one, the constant in these last two estimates is independent of the choice
+of the further characters. These are the pointwise inputs to the thick-place comparison in Levent
+Alpöge's [`Deduction.CharacterBalanceMoves.one_char`][ChCore-202] in [`ChCore.lean`][ch-core].
+The principal estimates use the Chebyshev Riesz bounds in
+{module}`TauCeti.NumberTheory.Chebyshev.RieszRemainder`, and the nonprincipal estimates use the
+bounds in
+{module}`TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder`.
 
 [ch-core]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean
+[ChCore-202]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L202
 -/
 
 public section
@@ -48,7 +52,7 @@ theorem rieszRemainder_one_eq_ofReal (y : ℝ) :
   ring
 
 /-- Changing a positive cap in a scaled primitive Dirichlet remainder costs at most
-`3 * (a / min w v) * |w - v|`, including at conductor one. -/
+{lean}`3 * (a / min w v) * |w - v|`, including at conductor one. -/
 theorem norm_mul_rieszRemainder_div_sub_le (χ : PrimitiveDirichletCharacter) {a w v : ℝ}
     (ha : 0 ≤ a) (hw : 0 < w) (hv : 0 < v) :
     ‖(w : ℂ) * χ.rieszRemainder (a / w) - (v : ℂ) * χ.rieszRemainder (a / v)‖ ≤
@@ -61,7 +65,7 @@ theorem norm_mul_rieszRemainder_div_sub_le (χ : PrimitiveDirichletCharacter) {a
       χ.character.norm_mul_rieszSum_div_add_mul_logDeriv_sub_le ha hw hv
 
 /-- Between zero and one, the trivial Riesz remainder differs from its value at one by
-at most `(1 + γ) * (1 - y)`. Here the von Mangoldt sum vanishes. -/
+at most $`(1 + \gamma) \cdot (1 - y)`. Here the von Mangoldt sum vanishes. -/
 theorem norm_rieszRemainder_one_sub_rieszRemainder_one_le {y : ℝ} (hy₀ : 0 ≤ y) (hy₁ : y ≤ 1) :
     ‖(1 : PrimitiveDirichletCharacter).rieszRemainder y -
       (1 : PrimitiveDirichletCharacter).rieszRemainder 1‖ ≤
@@ -80,8 +84,8 @@ theorem norm_rieszRemainder_one_sub_rieszRemainder_one_le {y : ℝ} (hy₀ : 0 �
   · linarith only [mul_log_nonpos hy₀ hy₁]
   · linarith only [self_sub_one_le_mul_log hy₀, hγ, sub_nonneg.mpr hy₁]
 
-/-- At conductor one the Riesz remainder is `(log 4 + 4 + γ)`-Lipschitz against a scale
-`x ≥ 1`, for every `y ≥ 0`. Below one this uses the closed form of the remainder. -/
+/-- At conductor one the Riesz remainder is $`(\log 4 + 4 + \gamma)`-Lipschitz against a scale
+$`x \ge 1`, for every $`y \ge 0`. Below one this uses the closed form of the remainder. -/
 theorem norm_rieszRemainder_one_sub_le {x y : ℝ} (hy : 0 ≤ y) (hx : 1 ≤ x) :
     ‖(1 : PrimitiveDirichletCharacter).rieszRemainder y -
       (1 : PrimitiveDirichletCharacter).rieszRemainder x‖ ≤
@@ -110,8 +114,8 @@ theorem norm_rieszRemainder_one_sub_le {x y : ℝ} (hy : 0 ≤ y) (hx : 1 ≤ x)
         _ = _ := by ring
 
 /-- A bound for the nonprincipal logarithmic derivative gives the same error budget for
-freezing the Riesz argument within one unit of `x` and for bounding the remainder at `x`
-after dividing by `x`. At conductor one no logarithmic derivative is needed. -/
+freezing the Riesz argument within one unit of {lean}`x` and for bounding the remainder at {lean}`x`
+after dividing by {lean}`x`. At conductor one no logarithmic derivative is needed. -/
 theorem norm_rieszRemainder_sub_le_and_norm_le (χ : PrimitiveDirichletCharacter) {x y K : ℝ}
     (hx : 1 ≤ x) (hy : |y - x| ≤ 1)
     (hK : χ ≠ 1 → ‖logDeriv χ.character.LFunction 1‖ ≤ K) :
@@ -144,11 +148,11 @@ theorem norm_rieszRemainder_sub_le_and_norm_le (χ : PrimitiveDirichletCharacter
     · exact (χ.character.norm_rieszSum_add_mul_logDeriv_le hx).trans
         (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
 
-/-- Fix the finite set of characters whose logarithmic derivatives need not satisfy a
-uniform hypothesis. A single constant bounds the change from `y` to `x` by `C * log x`
-and the remainder at `x` by `x * (C * log x)`, for every `x ≥ 2` and `|y - x| ≤ 1`. It also
-works for every nontrivial character with `‖L′/L(1,χ)‖ ≤ C' * log x` at that scale, and for
-the trivial character without any restriction. -/
+/-- Fix the finite set of characters whose logarithmic derivatives need not satisfy a uniform
+hypothesis. A single constant bounds the change from $`y` to $`x` by $`C \cdot \log x` and the
+remainder at $`x` by $`x \cdot (C \cdot \log x)`, for every $`x \ge 2` and $`|y - x| \le 1`. It also
+works for every nontrivial character with $`\|L'/L(1,\chi)\| \le C' \cdot \log x` at that scale, and
+for the trivial character without any restriction. -/
 theorem exists_norm_rieszRemainder_sub_le_mul_log_and_norm_le
     (S : Finset PrimitiveDirichletCharacter) (C' : ℝ) :
     ∃ C > 0, ∀ (χ : PrimitiveDirichletCharacter) ⦃x y : ℝ⦄, 2 ≤ x → |y - x| ≤ 1 →

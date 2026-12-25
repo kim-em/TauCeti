@@ -8,45 +8,52 @@ module
 public import TauCeti.NumberTheory.DiophantineApproximation.Roth.SumEstimate
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Wronskian
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the determinant in the inductive step of Roth's lemma
 
-Roth's lemma bounds the weighted index `Ind_{a, r}(P)` of a polynomial `P` at a point `a` of
-large height. Its inductive step replaces `P` by the determinant
+Roth's lemma bounds the weighted index $`\operatorname{Ind}_{a, r}(P)` of a polynomial $`P` at a
+point $`a` of large height. Its inductive step replaces $`P` by the determinant
 
-`W = det (∂^(D k + l eᵢ) P)_{k, l < m}`
+$`W = \det\left(\partial^{D(k) + l e_i} P\right)_{k, l < m}`
 
-of Hasse derivatives of `P`, where `m ≤ r i + 1`, and the rows `D k` have weight
-`∑ⱼ (D k)ⱼ / rⱼ ≤ c`. If `P = ∑ₖ fₖ · gₖ(Xᵢ)` is separated in the variable `Xᵢ` and the rows do not
-differentiate in `Xᵢ`, then `W` is the product of the generalized Wronskian `W_D(f)` and the
-Hasse Wronskian of the `gₖ` placed in `Xᵢ` (`MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial`).
-The heights and degrees of the two factors are controlled, so the induction hypothesis and the
-one-variable case bound their indices from above.
+of Hasse derivatives of $`P`, where $`m \le r i + 1`, and the rows $`D(k)` have weight
+$`\sum_j (D(k))_j / r_j \le c`. If $`P = \sum_k f_k \cdot g_k(X_i)` is separated in the variable
+$`X_i` and the rows do not differentiate in $`X_i`, then $`W` is the product of the generalized
+Wronskian $`W_D(f)` and the Hasse Wronskian of the $`g_k` placed in $`X_i`
+({name}`MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial`). The heights and degrees of the two
+factors are controlled, so the induction hypothesis and the one-variable case bound their indices
+from above.
 
-This file proves the matching lower bound. The entries of column `l` have index at least
-`Ind(P) - c - l / r i`, so the index of `W` is at least the sum of the positive parts of these
-numbers over `l < m`. By Pottmeyer's Lemma 3.4.8 (`TauCeti.mul_min_le_sum_max_sub_div`) this sum
-is at least `m min (δ / 2) (δ² / 2)` with `δ = Ind(P) - c`. A large index of `P` therefore forces
-a large index of one of the two Wronskians.
+This file proves the matching lower bound. The entries of column $`l` have index at least
+$`\operatorname{Ind}(P) - c - l / r(i)`, so the index of $`W` is at least the sum of the positive
+parts of these numbers over $`l < m`. By Pottmeyer's Lemma 3.4.8
+({name}`TauCeti.mul_min_le_sum_max_sub_div`) this sum is at least
+$`m \min (\delta / 2) (\delta^2 / 2)` with $`\delta = \operatorname{Ind}(P) - c`. A large index of
+$`P` therefore forces a large index of one of the two Wronskians.
 
 ## Main results
 
-* `TauCeti.ofReal_mul_min_le_weightedIndex_det_hasseDeriv`: the lower bound
-  `m min (δ / 2) (δ² / 2) ≤ Ind(W)`, over any commutative ring.
-* `TauCeti.ofReal_mul_min_le_weightedIndex_genWronskian_add`: for a separated polynomial over a
-  ring without zero divisors, the same lower bound for the sum of the indices of the two
+* {forward}`TauCeti.ofReal_mul_min_le_weightedIndex_det_hasseDeriv`: the lower bound
+  $`m \min (\delta / 2) (\delta^2 / 2) \le \operatorname{Ind}(W)`, over any commutative ring.
+* {forward}`TauCeti.ofReal_mul_min_le_weightedIndex_genWronskian_add`: for a separated polynomial
+  over a ring without zero divisors, the same lower bound for the sum of the indices of the two
   Wronskians.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.4, proof of Theorem 3.4.1, §3.4.7 and Lemma 3.4.8.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), proof of Lemma 6.3.7.
-* The column-wise estimate follows the inductive step `MvPolynomial.rothProp_succ` in
-  `DiophantineApproximation/RothLemma.lean` of Ralf Stephan's `rwst/Subspace-Theorems`, snapshot
-  `c26d909dc48cf7fe` (Apache 2.0).
+* The column-wise estimate follows the inductive step of the source's proof of Roth's lemma in
+  [DiophantineApproximation/RothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/RothLemma.lean)
+  of Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache
+  2.0).
 -/
 
 public section
@@ -58,11 +65,11 @@ open scoped ENNReal
 
 variable {σ R : Type*} [CommRing R] {m : ℕ}
 
-/-- **The index of the determinant in Roth's lemma.** Let `P` have index at least `t` at `a`
-with respect to the weights `r`, let `m ≤ r i + 1`, and let the rows `D k` have weight
-`∑ⱼ (D k)ⱼ / rⱼ ≤ c` with `c ≥ 0`. Then the determinant of the Hasse derivatives
-`∂^(D k + l eᵢ) P`, for `k, l < m`, has index at least `m min (δ / 2) (δ² / 2)`, where
-`δ = t - c`. -/
+/-- *The index of the determinant in Roth's lemma.* Let {lean}`P` have index at least {lean}`t` at
+{lean}`a` with respect to the weights {lean}`r`, let {lean}`m ≤ r i + 1`, and let the rows $`D(k)`
+have weight $`\sum_j (D(k))_j / r_j \le c` with $`c \ge 0`. Then the determinant of the Hasse
+derivatives $`\partial^{D(k) + l e_i} P`, for $`k, l < m`, has index at least
+$`m \min (\delta / 2) (\delta^2 / 2)`, where $`\delta = t - c`. -/
 theorem ofReal_mul_min_le_weightedIndex_det_hasseDeriv {r : σ → ℕ} {a : σ → R}
     {P : MvPolynomial σ R} {i : σ} (hm : m ≤ r i + 1) (D : Fin m → σ →₀ ℕ) {t c : ℝ}
     (hc : 0 ≤ c) (ht : ENNReal.ofReal t ≤ weightedIndex r a P)
@@ -100,12 +107,12 @@ theorem ofReal_mul_min_le_weightedIndex_det_hasseDeriv {r : σ → ℕ} {a : σ 
         rw [ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ le_max_right _ _]
         simp
 
-/-- **The index of the two Wronskians in Roth's lemma.** Let `P = ∑ₖ fₖ · gₖ(Xᵢ)` over a
-ring without zero divisors, where no `fₖ` involves `Xᵢ`, and let the rows `D k` not differentiate
-in `Xᵢ`.
-Under the hypotheses of `ofReal_mul_min_le_weightedIndex_det_hasseDeriv`, the indices of the
-generalized Wronskian `W_D(f)` and of the Hasse Wronskian of the `gₖ` placed in `Xᵢ` add up to at
-least `m min (δ / 2) (δ² / 2)`, where `δ = t - c`. -/
+/-- *The index of the two Wronskians in Roth's lemma.* Let $`P = \sum_k f_k \cdot g_k(X_i)` over a
+ring without zero divisors, where no $`f_k` involves $`X_i`, and let the rows $`D(k)` not
+differentiate in $`X_i`. Under the hypotheses of
+{name}`ofReal_mul_min_le_weightedIndex_det_hasseDeriv`, the indices of the generalized Wronskian
+$`W_D(f)` and of the Hasse Wronskian of the $`g_k` placed in $`X_i` add up to at least
+$`m \min (\delta / 2) (\delta^2 / 2)`, where $`\delta = t - c`. -/
 theorem ofReal_mul_min_le_weightedIndex_genWronskian_add [NoZeroDivisors R] {r : σ → ℕ}
     {a : σ → R} {i : σ} (hm : m ≤ r i + 1) {D : Fin m → σ →₀ ℕ} (hDi : ∀ k, D k i = 0)
     {f : Fin m → MvPolynomial σ R} (hf : ∀ k, i ∉ (f k).vars) (g : Fin m → Polynomial R)

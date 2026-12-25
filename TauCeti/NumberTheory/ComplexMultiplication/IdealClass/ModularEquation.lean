@@ -11,15 +11,18 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
 import TauCeti.NumberTheory.ComplexMultiplication.Ideal.IndexEquation
 import TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Index
 
+set_option doc.verso true
+
 /-!
 # The modular equation for translation by an ideal of squarefree norm
 
-If an ideal of squarefree norm `n` is coprime to the conductor of an imaginary quadratic order,
+If an ideal of squarefree norm $`n` is coprime to the conductor of an imaginary quadratic order,
 its action on any Picard class gives a pair of elliptic invariants on the modular curve
-`Φ_n(X, Y) = 0`. The prime-norm case compares a class with its translate when proving that
+$`\Phi_n(X, Y) = 0`. The prime-norm case compares a class with its translate when proving that
 the elliptic invariant generates the ring class field over the base field.
 
-See Xiangmiao Yin’s [proof of Cox, Theorem 11.1(ii)](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L263-L280).
+See Xiangmiao Yin’s [proof of Cox, Theorem
+11.1(ii)](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L263-L280).
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace TauCeti.GlobalNumberFields.IdealClassMonoid
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 
-/-- For a conductor-coprime ideal of squarefree norm `n`, the invariants of a Picard class and
-its translate satisfy the level-`n` modular equation. -/
+/-- For a conductor-coprime ideal of squarefree norm {lean}`n`, the invariants of a Picard class and
+its translate satisfy the level-{lean}`n` modular equation. -/
 theorem aevalAeval_picJInvariant_picClass_mul_modularPolynomial (hK : Module.finrank ℚ K = 2)
     {σ : K →+* ℂ} (hσ : ¬ ComplexEmbedding.IsReal σ)
     (q : integralIdealsPrimeTo O.conductorModulus) (c : Pic O)

@@ -15,10 +15,12 @@ import TauCeti.NumberTheory.LSeries.DirichletEulerLog
 import TauCeti.NumberTheory.PrimeFactors.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Growth
 
+set_option doc.verso true
+
 /-!
 # Growth of the pole-cleared Dirichlet L-function on strips
 
-On any fixed vertical strip, `DirichletCharacter.entireLFunction` has polynomial growth
+On any fixed vertical strip, {name}`DirichletCharacter.entireLFunction` has polynomial growth
 in the ambient level and height. For imprimitive characters this follows from the strip
 bounds for primitive L-functions and the polynomial growth of the deleted Euler factors.
 In the principal case use the pole-cleared zeta function in place of the primitive L-function.
@@ -26,8 +28,8 @@ The unregularized L-function retains polynomial growth at large height.
 The relative version compares the values on a disc with the value at its centre, for use
 with Jensen's formula and Landau's local logarithmic derivative lemma.
 
-The primitive strip bounds are `TauCeti.exists_norm_LFunction_le_rpow` and
-`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow`.
+The primitive strip bounds are {name}`TauCeti.exists_norm_LFunction_le_rpow` and
+{name}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow`.
 -/
 
 public section
@@ -100,8 +102,9 @@ theorem exists_norm_entireLFunction_le_rpow (a b : ℝ) :
   rw [Real.rpow_add (by positivity : 0 < X), Real.rpow_natCast, ← mul_assoc]
   gcongr
 
-/-- Growth relative to the centre on closed discs of fixed radius about a fixed vertical line
-right of `Re s = 1`. The exponent is uniform in the level, character, and centre height. -/
+/-- Growth relative to the centre on closed discs of fixed radius about a fixed vertical line right
+of $`\operatorname{Re} s = 1`. The exponent is uniform in the level, character, and centre height.
+-/
 theorem exists_norm_entireLFunction_le_rpow_mul {σ : ℝ} (hσ : 1 < σ) (R : ℝ) :
     ∃ D : ℝ, ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {z w : ℂ},
       z.re = σ → ‖w - z‖ ≤ R →

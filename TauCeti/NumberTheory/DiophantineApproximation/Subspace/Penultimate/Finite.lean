@@ -7,44 +7,49 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Penultimate.Chain
 public import TauCeti.Order.Interval.Set.GreedyCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The penultimate-minimum theorem
 
-Let `K` be a number field and `L v` a system of linear forms on `ι → K` linearly independent at
-every infinite place and every place of `S₀`, and `c` exponents of negative weight. The
-penultimate-minimum theorem (Bombieri–Gubler, Theorem 7.5.13) says that the spans
-`V(Q) = approxSpan S₀ L c Q` of the approximation domains at levels `Q ≥ 1` that are hyperplanes
-form a finite set (`TauCeti.NumberField.finite_setOf_approxSpan`).
+Let $`K` be a number field and $`L(v)` a system of linear forms on $`\iota \to K` linearly
+independent at every infinite place and every place of $`S_0`, and $`c` exponents of negative
+weight. The penultimate-minimum theorem (Bombieri–Gubler, Theorem 7.5.13) says that the spans
+$`V(Q) = \operatorname{approxSpan}(S_0, L, c, Q)` of the approximation domains at levels $`Q \ge 1`
+that are hyperplanes form a finite set ({forward}`TauCeti.NumberField.finite_setOf_approxSpan`).
 
-It is read off from its *interval form*
-(`TauCeti.NumberField.exists_ne_top_forall_approxSpan_eq_or_mem_Ico`): when
-`ε > 0`, `card ι ≥ 2`, `approxWeight S₀ c ≤ -ε`, `approxAbsWeight S₀ c ≤ A` and the chain length
-`m + 1` and ratio `σ` satisfy the conditions of the chain contradiction, there is a proper
-subspace `W₀` such that above every large threshold `q` the levels `Q` at which `V(Q)` is a
-hyperplane other than `W₀` have `log Q` in at most `m` windows `[t, 4 σ⁻¹ t)` with `q ≤ t`.
-The cover is the greedy one of
-`Set.exists_forall_mem_Ico_of_not_exists_chain`, applied to the absence of long chains
-(`TauCeti.NumberField.exists_ne_top_not_exists_chain_approxSpan`). The window count `m` and the
-ratio `σ` see `c` only through `ε` and `A` and the forms only through `card ι` and
-`formCount S₀ L`, not through the number of places.
+It is read off from its _interval form_
+({forward}`TauCeti.NumberField.exists_ne_top_forall_approxSpan_eq_or_mem_Ico`): when
+$`\varepsilon > 0`, $`\operatorname{card} \iota \ge 2`,
+$`\operatorname{approxWeight}(S_0, c) \le -\varepsilon`,
+$`\operatorname{approxAbsWeight}(S_0, c) \le A` and the chain length $`m + 1` and ratio $`\sigma`
+satisfy the conditions of the chain contradiction, there is a proper subspace $`W_0` such that above
+every large threshold $`q` the levels $`Q` at which $`V(Q)` is a hyperplane other than $`W_0` have
+$`\log Q` in at most $`m` windows $`[t, 4 \sigma^{-1} t)` with $`q \le t`. The cover is the greedy
+one of {name}`Set.exists_forall_mem_Ico_of_not_exists_chain`, applied to the absence of long chains
+({name}`TauCeti.NumberField.exists_ne_top_not_exists_chain_approxSpan`). The window count $`m` and
+the ratio $`\sigma` see $`c` only through $`\varepsilon` and $`A` and the forms only through
+$`\operatorname{card} \iota` and $`\operatorname{formCount}(S_0, L)`, not through the number of
+places.
 
-Finitely many windows bound the levels of the hyperplanes other than `W₀`, and only finitely many
-spans arise from a bounded interval of levels (`TauCeti.NumberField.finite_image_approxSpan`).
+Finitely many windows bound the levels of the hyperplanes other than $`W_0`, and only finitely many
+spans arise from a bounded interval of levels ({name}`TauCeti.NumberField.finite_image_approxSpan`).
 
 ## Main results
 
-* `TauCeti.NumberField.exists_ne_top_forall_approxSpan_eq_or_mem_Ico`: the interval form.
-* `TauCeti.NumberField.penultimate_chain_parameter_bounds`: an explicit window count and ratio
-  for the interval form that serve every system with a bounded number of forms.
-* `TauCeti.NumberField.finite_setOf_approxSpan`: the hyperplane spans of the
+* {forward}`TauCeti.NumberField.exists_ne_top_forall_approxSpan_eq_or_mem_Ico`: the interval form.
+* {forward}`TauCeti.NumberField.penultimate_chain_parameter_bounds`: an explicit window count and
+  ratio for the interval form that serve every system with a bounded number of forms.
+* {forward}`TauCeti.NumberField.finite_setOf_approxSpan`: the hyperplane spans of the
   approximation domains are finitely many.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem 7.5.13.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), 21–127, Lemmas 12.3–12.4, for a window count and ratio that
   depend on the forms only through their number.
 -/
@@ -57,15 +62,17 @@ namespace TauCeti.NumberField
 
 variable {K ι : Type*} [Field K] [NumberField K] [Fintype ι]
 
-/-- **The penultimate-minimum theorem, interval form** (Bombieri–Gubler, Theorem 7.5.13). Let
-the forms `L v` be linearly independent at every infinite place and every place of `S₀`. Assume
-`ε > 0`, `card ι ≥ 2`, `approxWeight S₀ c ≤ -ε` and `approxAbsWeight S₀ c ≤ A`.
-Let `η`, `σ` and `m` satisfy `4 log (2 formCount S₀ L) < card ι (card ι + 1) η² (m + 1)`,
-`4 card ι (card ι - 1) η A ≤ ε`,
-`0 < σ ≤ 1 / 2` and `4 σ ^ (1 / 2 ^ m) < η`. Then there are a proper subspace `W₀` and a level
-`q₀` such that for every `q ≥ q₀` at most `m` windows `[t, 4 σ⁻¹ t)` with `q ≤ t` contain
-`log Q` for every level `Q ≥ 1` with `q ≤ log Q` whose span `approxSpan S₀ L c Q` is a
-hyperplane other than `W₀`. -/
+/-- *The penultimate-minimum theorem, interval form* (Bombieri–Gubler, Theorem 7.5.13). Let the
+forms $`L(v)` be linearly independent at every infinite place and every place of {lean}`S₀`. Assume
+$`\varepsilon > 0`, $`\operatorname{card} \iota \ge 2`, {lean}`approxWeight S₀ c ≤ -ε` and
+{lean}`approxAbsWeight S₀ c ≤ A`. Let {lean}`η`, {lean}`σ` and {lean}`m` satisfy
+$`4 \log(2 \operatorname{formCount}(S_0, L)) < \operatorname{card} \iota (\operatorname{card} \iota + 1) \eta^2 (m + 1)`,
+$`4 \operatorname{card} \iota (\operatorname{card} \iota - 1) \eta A \le \varepsilon`,
+$`0 < \sigma \le 1 / 2` and $`4 \sigma^{1 / 2^m} < \eta`. Then there are a proper subspace $`W_0`
+and a level $`q_0` such that for every $`q \ge q_0` at most {lean}`m` windows
+$`[t, 4 \sigma^{-1} t)` with $`q \le t` contain $`\log Q` for every level $`Q \ge 1` with
+$`q \le \log Q` whose span $`\operatorname{approxSpan}(S_0, L, c, Q)` is a hyperplane other than
+$`W_0`. -/
 theorem exists_ne_top_forall_approxSpan_eq_or_mem_Ico [Nontrivial ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -107,12 +114,12 @@ theorem exists_ne_top_forall_approxSpan_eq_or_mem_Ico [Nontrivial ι]
   · exact Or.inr (hT _ ⟨Q, hQ1, hQq, hrank, hne, rfl⟩)
 
 variable (ι) in
-/-- **Explicit parameters for the chain contradiction.** For `ε > 0`, `A ≥ 0` and
-`n = card ι ≥ 2`, choose `η = ε / (4 n (n - 1) (A + 1))`,
-`m = ⌈4 log (2 F) / (n (n + 1) η²)⌉₊` and `σ = min (1 / 2) ((η / 8) ^ (2 ^ m))`.
-These satisfy the parameter conditions of
-`TauCeti.NumberField.exists_ne_top_forall_approxSpan_eq_or_mem_Ico` for every system with at
-most `F` forms. -/
+/-- *Explicit parameters for the chain contradiction.* For $`\varepsilon > 0`, $`A \ge 0` and
+$`n = \operatorname{card} \iota \ge 2`, choose $`\eta = \varepsilon / (4 n (n - 1) (A + 1))`,
+$`m = \lceil4 \log (2 F) / (n (n + 1) \eta^2)\rceil_+` and
+$`\sigma = \min (1 / 2) ((\eta / 8)^{2^m})`. These satisfy the parameter conditions of
+{name}`TauCeti.NumberField.exists_ne_top_forall_approxSpan_eq_or_mem_Ico` for every system with at
+most {lean}`F` forms. -/
 theorem penultimate_chain_parameter_bounds [Nontrivial ι] {ε A : ℝ}
     (hε : 0 < ε) (hA : 0 ≤ A) (F : ℕ) :
     let n : ℝ := Fintype.card ι
@@ -152,10 +159,10 @@ theorem penultimate_chain_parameter_bounds [Nontrivial ι] {ε A : ℝ}
     rw [hroot] at hle
     linarith
 
-/-- **The penultimate-minimum theorem** (Bombieri–Gubler, Theorem 7.5.13). For forms `L v`
-linearly independent at every infinite place and every place of `S₀`, and exponents `c` of
-negative weight, the spans `approxSpan S₀ L c Q` at the levels `Q ≥ 1` at which they have
-dimension `card ι - 1` form a finite set. -/
+/-- *The penultimate-minimum theorem* (Bombieri–Gubler, Theorem 7.5.13). For forms $`L(v)` linearly
+independent at every infinite place and every place of {lean}`S₀`, and exponents {lean}`c` of
+negative weight, the spans $`\operatorname{approxSpan}(S_0, L, c, Q)` at the levels $`Q \ge 1` at
+which they have dimension $`\operatorname{card} \iota - 1` form a finite set. -/
 theorem finite_setOf_approxSpan {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

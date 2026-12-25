@@ -12,49 +12,53 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Orthogonality
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic reciprocity matrix of the characters modulo eight
 
-For positive odd integers `n` and `d` and complex Dirichlet characters `ψ`, `ψ'` of level eight,
-consider the coefficient `ψ n * ψ' d * (d / n)` with the Jacobi symbol `(d / n)`. These are the
-coefficients of the quadratic double Dirichlet series
-`∑_d ψ'(d) d⁻ʷ ∑_n ψ(n) (d / n) n⁻ˢ` over odd `n` and `d`. Interchanging the roles of `n` and `d`
-uses quadratic reciprocity `(d / n) = (-1) ^ (((d - 1) / 2) * ((n - 1) / 2)) * (n / d)`. The sign
-depends only on the residues of `n` and `d` modulo four, so it can be expanded in the characters
-of level eight. The result is the identity
+For positive odd integers $`n` and $`d` and complex Dirichlet characters $`\psi`, $`\psi'` of level
+eight, consider the coefficient $`\psi(n) \cdot \psi'(d) \cdot (d / n)` with the Jacobi symbol
+$`(d / n)`. These are the coefficients of the quadratic double Dirichlet series
+$`\sum_d \psi'(d) d^{-w} \sum_n \psi(n) (d / n) n^{-s}` over odd $`n` and $`d`. Interchanging the
+roles of $`n` and $`d` uses quadratic reciprocity
+$`(d / n) = (-1)^{((d - 1) / 2) \cdot ((n - 1) / 2)} \cdot (n / d)`. The sign depends only on the
+residues of $`n` and $`d` modulo four, so it can be expanded in the characters of level eight. The
+result is the identity
 
-`ψ n * ψ' d * (d / n) = ∑_(ρ, ρ') A (ψ, ψ') (ρ, ρ') * ρ d * ρ' n * (n / d)`,
+$`\psi(n) \cdot \psi'(d) \cdot (d / n) = \sum_{(\rho, \rho')} A((\psi, \psi'), (\rho, \rho')) \cdot \rho(d) \cdot \rho'(n) \cdot (n / d)`,
 
-for the `16 × 16` matrix `A` indexed by pairs of characters of level eight, with entries
+for the $`16 \times 16` matrix $`A` indexed by pairs of characters of level eight, with entries
 
-`A (ψ, ψ') (ρ, ρ') = 1/16 ∑_(η, ν) ψ ν * ψ' η * ρ η * ρ' ν * ε (η, ν)`,
+$`A((\psi, \psi'), (\rho, \rho')) = \frac{1}{16} \sum_{(\eta, \nu)} \psi(\nu) \cdot \psi'(\eta) \cdot \rho(\eta) \cdot \rho'(\nu) \cdot \varepsilon(\eta, \nu)`,
 
-with the sign `ε (η, ν) = (-1) ^ (((η - 1) / 2) * ((ν - 1) / 2))`, the sum running over the odd
-residues `η, ν` modulo eight. Here these residues are written `2 * a + 1` for `a : Fin 4`, so the
-sign is `(-1) ^ (a * b)`. The matrix is symmetric and is its own inverse: applying the reciprocity
-twice returns the original coefficient.
+with the sign $`\varepsilon (\eta, \nu) = (-1)^{((\eta - 1) / 2) \cdot ((\nu - 1) / 2)}`, the sum
+running over the odd residues $`\eta, \nu` modulo eight. Here these residues are written
+$`2 \cdot a + 1` for $`a` in {lean}`Fin 4`, so the sign is $`(-1)^{a \cdot b}`. The matrix is
+symmetric and is its own inverse: applying the reciprocity twice returns the original coefficient.
 
 These are the matrix and the swap identity of Blomer's proof of the meromorphic continuation of
-the quadratic double Dirichlet series, where the swap `(s, w) ↦ (w, s)` acts on the vector of
-the sixteen series through `A`.
+the quadratic double Dirichlet series, where the swap $`(s, w) \mapsto (w, s)` acts on the vector of
+the sixteen series through $`A`.
 
 ## Main results
 
-* `TauCeti.quadraticReciprocityMatrix`: the matrix `A`.
-* `TauCeti.quadraticReciprocityMatrix_transpose`: `Aᵀ = A`.
-* `TauCeti.sum_quadraticReciprocityMatrix_mul_apply_mul_apply`: the reciprocity identity on the
-  odd residues modulo eight.
-* `TauCeti.apply_mul_apply_mul_jacobiSym_eq_sum`: the twisted reciprocity law for the
-  coefficients `ψ n * ψ' d * (d / n)` displayed above.
-* `TauCeti.quadraticReciprocityMatrix_mul_self`: `A * A = 1`.
-* `TauCeti.quadraticReciprocityMatrix_apply_one_one`,
-  `TauCeti.quadraticReciprocityMatrix_apply_one_χ₄`: the entries `1/2` and `-1/2` of the row of
-  the principal pair, at the principal pair and at the pair of lifts of `ZMod.χ₄`.
+* {forward}`TauCeti.quadraticReciprocityMatrix`: the matrix $`A`.
+* {forward}`TauCeti.quadraticReciprocityMatrix_transpose`: $`A^T = A`.
+* {forward}`TauCeti.sum_quadraticReciprocityMatrix_mul_apply_mul_apply`: the reciprocity identity on
+  the odd residues modulo eight.
+* {forward}`TauCeti.apply_mul_apply_mul_jacobiSym_eq_sum`: the twisted reciprocity law for the
+  coefficients $`\psi(n) \cdot \psi'(d) \cdot (d / n)` displayed above.
+* {forward}`TauCeti.quadraticReciprocityMatrix_mul_self`: $`A \cdot A = 1`.
+* {forward}`TauCeti.quadraticReciprocityMatrix_apply_one_one`,
+  {forward}`TauCeti.quadraticReciprocityMatrix_apply_one_χ₄`: the entries $`1/2` and $`-1/2` of the
+  row of the principal pair, at the principal pair and at the pair of lifts of {name}`ZMod.χ₄`.
 
 ## References
 
-V. Blomer, *Subconvexity for a double Dirichlet series*, Compositio Mathematica 147 (2011),
+V. Blomer, _Subconvexity for a double Dirichlet series_, Compositio Mathematica 147 (2011),
 355–374, §2.1, (7)–(11), and §3, (31)–(35).
 -/
 
@@ -65,10 +69,10 @@ open Finset DirichletCharacter
 namespace TauCeti
 
 /-- The quadratic reciprocity matrix of the characters modulo eight, indexed by pairs of complex
-Dirichlet characters of level eight. Its entry at `((ψ, ψ'), (ρ, ρ'))` is
-`1/16 ∑_(η, ν) ψ ν * ψ' η * ρ η * ρ' ν * (-1) ^ (((η - 1) / 2) * ((ν - 1) / 2))`, the sum running
-over the odd residues `η = 2 * a + 1` and `ν = 2 * b + 1` modulo eight, for `a b : Fin 4`, so that
-the sign is `(-1) ^ (a * b)`. -/
+Dirichlet characters of level eight. Its entry at $`((\psi, \psi'), (\rho, \rho'))` is
+$`\frac{1}{16} \sum_{(\eta, \nu)} \psi(\nu) \cdot \psi'(\eta) \cdot \rho(\eta) \cdot \rho'(\nu) \cdot (-1)^{((\eta - 1) / 2) \cdot ((\nu - 1) / 2)}`,
+the sum running over the odd residues $`\eta = 2 \cdot a + 1` and $`\nu = 2 \cdot b + 1` modulo
+eight, for $`a, b` in {lean}`Fin 4`, so that the sign is $`(-1)^{a \cdot b}`. -/
 noncomputable def quadraticReciprocityMatrix :
     Matrix (DirichletCharacter ℂ 8 × DirichletCharacter ℂ 8)
       (DirichletCharacter ℂ 8 × DirichletCharacter ℂ 8) ℂ :=
@@ -95,9 +99,9 @@ theorem quadraticReciprocityMatrix_transpose :
   rw [mul_comm (a : ℕ)]
   ring
 
-/-- **Reciprocity on the odd residues modulo eight.** Summing the reciprocity matrix against the
-values `ρ (2 * a + 1) * ρ' (2 * b + 1)` recovers the sign `(-1) ^ (a * b)` times the values of
-`ψ` and `ψ'` with the residues interchanged. -/
+/-- *Reciprocity on the odd residues modulo eight.* Summing the reciprocity matrix against the
+values $`\rho(2 \cdot a + 1) \cdot \rho'(2 \cdot b + 1)` recovers the sign $`(-1)^{a \cdot b}` times
+the values of {lean}`ψ` and {lean}`ψ'` with the residues interchanged. -/
 theorem sum_quadraticReciprocityMatrix_mul_apply_mul_apply
     (ψ ψ' : DirichletCharacter ℂ 8) (a b : Fin 4) :
     ∑ q : DirichletCharacter ℂ 8 × DirichletCharacter ℂ 8,
@@ -133,11 +137,11 @@ theorem sum_quadraticReciprocityMatrix_mul_apply_mul_apply
   simp only [↓reduceIte]
   ring
 
-/-- **The twisted reciprocity law of the quadratic reciprocity matrix.** For positive odd
-integers `n` and `d` and characters `ψ`, `ψ'` of level eight, the coefficient
-`ψ n * ψ' d * (d / n)` is the combination, with the entries of the row `(ψ, ψ')` of the
-quadratic reciprocity matrix, of the coefficients `ρ d * ρ' n * (n / d)` with `n` and `d`
-interchanged. -/
+/-- *The twisted reciprocity law of the quadratic reciprocity matrix.* For positive odd integers
+{lean}`n` and {lean}`d` and characters {lean}`ψ`, {lean}`ψ'` of level eight, the coefficient
+{lean}`ψ n * ψ' d * (d / n)` is the combination, with the entries of the row $`(\psi, \psi')` of the
+quadratic reciprocity matrix, of the coefficients $`\rho(d) \cdot \rho'(n) \cdot (n / d)` with
+{lean}`n` and {lean}`d` interchanged. -/
 theorem apply_mul_apply_mul_jacobiSym_eq_sum {n d : ℕ} (hn : Odd n) (hd : Odd d)
     (ψ ψ' : DirichletCharacter ℂ 8) :
     ψ n * ψ' d * (jacobiSym d n : ℂ) =
@@ -172,7 +176,7 @@ theorem apply_mul_apply_mul_jacobiSym_eq_sum {n d : ℕ} (hn : Odd n) (hd : Odd 
     jacobiSym.quadratic_reciprocity hd hn, Int.cast_mul, hsign]
   ring
 
-/-- **The quadratic reciprocity matrix is an involution**: `A * A = 1`. -/
+/-- *The quadratic reciprocity matrix is an involution*: $`A \cdot A = 1`. -/
 theorem quadraticReciprocityMatrix_mul_self [DecidableEq (DirichletCharacter ℂ 8)] :
     quadraticReciprocityMatrix * quadraticReciprocityMatrix = 1 := by
   ext p r
@@ -222,7 +226,7 @@ theorem quadraticReciprocityMatrix_mul_self [DecidableEq (DirichletCharacter ℂ
 /-! ### Two entries -/
 
 /-- The diagonal entry of the quadratic reciprocity matrix at the pair of principal characters
-is `1/2`. -/
+is $`1/2`. -/
 theorem quadraticReciprocityMatrix_apply_one_one :
     quadraticReciprocityMatrix (1, 1) (1, 1) = 1 / 2 := by
   rw [quadraticReciprocityMatrix_apply]
@@ -231,7 +235,7 @@ theorem quadraticReciprocityMatrix_apply_one_one :
   norm_num
 
 /-- The entry of the quadratic reciprocity matrix in the row of the pair of principal characters
-and the column of the pair of lifts of `ZMod.χ₄` is `-1/2`. -/
+and the column of the pair of lifts of {name}`ZMod.χ₄` is $`-1/2`. -/
 theorem quadraticReciprocityMatrix_apply_one_χ₄ :
     quadraticReciprocityMatrix (1, 1)
       (changeLevel (by norm_num : 4 ∣ 8) (ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)),

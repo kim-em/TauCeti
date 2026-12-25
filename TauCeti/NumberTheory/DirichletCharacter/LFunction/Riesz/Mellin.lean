@@ -10,14 +10,16 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.PoleRemoved
 
+set_option doc.verso true
+
 /-!
 # Poles of the Riesz remainder Mellin expression for Dirichlet characters
 
-On the open right half-plane the meromorphic Mellin expression has only simple poles,
-precisely at the zeros of the Dirichlet L-function. Its residue at such a zero `ρ` is
-`m / (ρ * (1 - ρ))`, where `m` is the zero multiplicity, so the residues at real poles are
-positive. This sign prevents pole cancellation in positively weighted families.
-On `Re s > 1`, the formulas for the principal and nonprincipal characters express the
+On the open right half-plane the meromorphic Mellin expression has only simple poles, precisely at
+the zeros of the Dirichlet L-function. Its residue at such a zero $`\rho` is
+$`m / (\rho \cdot (1 - \rho))`, where $`m` is the zero multiplicity, so the residues at real poles
+are positive. This sign prevents pole cancellation in positively weighted families. On
+$`\operatorname{Re} s > 1`, the formulas for the principal and nonprincipal characters express the
 Mellin expression using pole-cleared and ordinary logarithmic derivatives, respectively.
 -/
 
@@ -26,8 +28,9 @@ public section
 namespace DirichletCharacter
 
 open TauCeti in
-/-- On `Re s > 1`, the principal character's Riesz expression is the compensated difference
-quotient of the negative logarithmic derivative of the pole-cleared function minus `1`. -/
+/-- On $`\operatorname{Re} s > 1`, the principal character's Riesz expression is the compensated
+difference quotient of the negative logarithmic derivative of the pole-cleared function minus $`1`.
+-/
 theorem rieszRemainderMellin_LFunctionTrivChar (q : ℕ) [NeZero q] {s : ℂ} (hs : 1 < s.re) :
     rieszRemainderMellin (LFunctionTrivChar q) s =
       ((-logDeriv (LFunctionTrivChar₁ q) s - 1) / s -
@@ -47,7 +50,7 @@ theorem rieszRemainderMellin_LFunctionTrivChar (q : ℕ) [NeZero q] {s : ℂ} (h
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
 /-- On the half-plane of absolute convergence, the nonprincipal character's correction
-uses the ordinary logarithmic derivative at `1`. -/
+uses the ordinary logarithmic derivative at $`1`. -/
 theorem rieszRemainderMellin_LFunction_of_ne_one (hχ : χ ≠ 1) {s : ℂ} (hs : 1 < s.re) :
     TauCeti.rieszRemainderMellin χ.LFunction s =
       (s * logDeriv χ.LFunction 1 - logDeriv χ.LFunction s) / (s * (s - 1)) := by
@@ -62,8 +65,8 @@ theorem rieszRemainderMellin_LFunction_of_ne_one (hχ : χ ≠ 1) {s : ℂ} (hs 
     (χ.LFunction_ne_zero_of_one_le_re (.inr hs₁) hs.le)).1
   simpa [hpart, hord] using h
 
-/-- The Riesz remainder Mellin expression is analytic on `Re s ≥ 1`, including at `1`
-where normalization removes the singularity of the defining quotient. -/
+/-- The Riesz remainder Mellin expression is analytic on $`\operatorname{Re} s \ge 1`, including at
+$`1` where normalization removes the singularity of the defining quotient. -/
 theorem analyticAt_rieszRemainderMellin_LFunction_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
     AnalyticAt ℂ (TauCeti.rieszRemainderMellin χ.LFunction) s := by
   by_cases h₁ : s = 1
@@ -88,8 +91,8 @@ theorem rieszRemainderMellin_LFunction_simplePole {ρ : ℂ} (h₀ : ρ ≠ 0)
   simpa [← hn] using
     χ.meromorphic_LFunction.rieszRemainderMellin_simplePole h₀ h₁ hn.symm hpos.ne'
 
-/-- Away from `0`, the poles are precisely the zeros of the L-function. The original
-principal-character pole at `1` is removed. -/
+/-- Away from $`0`, the poles are precisely the zeros of the L-function. The original
+principal-character pole at $`1` is removed. -/
 @[simp] theorem meromorphicOrderAt_rieszRemainderMellin_LFunction_neg_iff {ρ : ℂ} (h₀ : ρ ≠ 0) :
     meromorphicOrderAt (TauCeti.rieszRemainderMellin χ.LFunction) ρ < 0 ↔
       0 < meromorphicOrderAt χ.LFunction ρ := by
@@ -108,8 +111,8 @@ principal-character pole at `1` is removed. -/
     rw [(χ.rieszRemainderMellin_LFunction_simplePole h₀ h).1]
     exact WithTop.coe_lt_coe.mpr (neg_one_lt_zero : (-1 : ℤ) < 0)
 
-/-- Away from `0`, the residue of the Riesz remainder Mellin expression is the zero
-multiplicity divided by `ρ * (1 - ρ)`, and is zero at points that are not zeros of `L`.
+/-- Away from $`0`, the residue of the Riesz remainder Mellin expression is the zero
+multiplicity divided by $`\rho \cdot (1 - \rho)`, and is zero at points that are not zeros of $`L`.
 The natural analytic order at the principal character's pole is zero. -/
 theorem residue_rieszRemainderMellin_LFunction {ρ : ℂ} (h₀ : ρ ≠ 0) :
     TauCeti.Contour.residue (TauCeti.rieszRemainderMellin χ.LFunction) ρ =

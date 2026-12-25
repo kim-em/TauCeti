@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 
+set_option doc.verso true
+
 /-!
 # The principal Dirichlet L-function on the positive real axis
 

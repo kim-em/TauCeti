@@ -7,35 +7,42 @@ module
 
 public import TauCeti.NumberTheory.DirichletCharacter.Galois.Action
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Bundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on primitive Dirichlet characters
 
-An automorphism `σ` of the algebraic numbers `ℚᵃˡᵍ ⊆ ℂ` acts on Dirichlet characters through their
-values (`MulChar.instMulDistribMulActionAlgEquivAlgebraicClosure`). Conjugation by `σ` preserves
-primitivity and commutes with raising the level (`DirichletCharacter.isPrimitive_smul_iff`,
-`DirichletCharacter.changeLevel_smul`), so it acts on the primitive characters bundled
-with their conductor (`TauCeti.PrimitiveDirichletCharacter`), level by level, and by automorphisms
-of their group. This is the action of `Gal(ℚᵃˡᵍ/ℚ)` on characters in the composition law of the
-inner twists of a newform.
+An automorphism $`\sigma` of the algebraic numbers $`\mathbb{Q}^{alg} \subseteq \mathbb{C}` acts on
+Dirichlet characters through their values
+({name}`MulChar.instMulDistribMulActionAlgEquivAlgebraicClosure`). Conjugation by $`\sigma`
+preserves primitivity and commutes with raising the level
+({name}`DirichletCharacter.isPrimitive_smul_iff`, {name}`DirichletCharacter.changeLevel_smul`), so
+it acts on the primitive characters bundled with their conductor
+({name}`TauCeti.PrimitiveDirichletCharacter`), level by level, and by automorphisms of their group.
+This is the action of $`\operatorname{Gal}(\mathbb{Q}^{alg}/\mathbb{Q})` on characters in the
+composition law of the inner twists of a newform.
 
 ## Main definitions
 
-* `TauCeti.PrimitiveDirichletCharacter.instMulDistribMulActionAlgEquivAlgebraicClosure`: the
-  action of `ℚᵃˡᵍ ≃ₐ[ℚ] ℚᵃˡᵍ` on the group of primitive Dirichlet characters.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.instMulDistribMulActionAlgEquivAlgebraicClosure`:
+  the action of {lean}`(AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)`
+  (written ℚᵃˡᵍ ≃ₐ\[ℚ\] ℚᵃˡᵍ) on the group of primitive Dirichlet characters.
 
 ## Main results
 
-* `TauCeti.PrimitiveDirichletCharacter.level_smul`,
-  `TauCeti.PrimitiveDirichletCharacter.character_smul`: the conjugate of a bundle has the same
-  level and the conjugate character.
-* `TauCeti.PrimitiveDirichletCharacter.of_smul`: the bundle of the conjugate of a character is the
-  conjugate of its bundle.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.level_smul`,
+  {forward}`TauCeti.PrimitiveDirichletCharacter.character_smul`: the conjugate of a bundle has the
+  same level and the conjugate character.
+* {forward}`TauCeti.PrimitiveDirichletCharacter.of_smul`: the bundle of the conjugate of a character
+  is the conjugate of its bundle.
 
 ## References
 
-* K. A. Ribet, *Twists of modular forms and endomorphisms of abelian varieties*, Math. Ann. 253
-  (1980), for the action of `Gal(ℚᵃˡᵍ/ℚ)` on characters in the group of inner twists.
+* K. A. Ribet, _Twists of modular forms and endomorphisms of abelian varieties_, Math. Ann. 253
+  (1980), for the action of $`\operatorname{Gal}(\mathbb{Q}^{alg}/\mathbb{Q})` on characters in the
+  group of inner twists.
 -/
 
 public section
@@ -46,9 +53,9 @@ namespace TauCeti.PrimitiveDirichletCharacter
 
 variable {N : ℕ}
 
-/-- **The Galois action on primitive characters.** An automorphism `σ` of the algebraic numbers
-`ℚᵃˡᵍ ⊆ ℂ` acts on a primitive character through its values; the conjugate is primitive of the same
-level. -/
+/-- *The Galois action on primitive characters.* An automorphism $`\sigma` of the algebraic numbers
+$`\mathbb{Q}^{alg} \subseteq \mathbb{C}` acts on a primitive character through its values; the
+conjugate is primitive of the same level. -/
 noncomputable instance :
     SMul (algebraicClosure ℚ ℂ ≃ₐ[ℚ] algebraicClosure ℚ ℂ) PrimitiveDirichletCharacter :=
   ⟨fun σ ψ ↦ ⟨ψ.level, σ • ψ.character, (isPrimitive_smul_iff σ _).mpr ψ.isPrimitive⟩⟩
@@ -59,7 +66,8 @@ theorem level_smul (σ : algebraicClosure ℚ ℂ ≃ₐ[ℚ] algebraicClosure �
     (ψ : PrimitiveDirichletCharacter) : (σ • ψ).level = ψ.level :=
   (rfl)
 
-/-- The character of `σ • ψ` is the conjugate by `σ` of the character of `ψ`. -/
+/-- The character of $`\sigma \cdot \psi` is the conjugate by {lean}`σ` of the character of
+{lean}`ψ`. -/
 @[simp]
 theorem character_smul (σ : algebraicClosure ℚ ℂ ≃ₐ[ℚ] algebraicClosure ℚ ℂ)
     (ψ : PrimitiveDirichletCharacter) : (σ • ψ).character = σ • ψ.character :=
@@ -72,8 +80,8 @@ theorem of_smul [NeZero N] (σ : algebraicClosure ℚ ℂ ≃ₐ[ℚ] algebraicC
   of_eq_iff.mpr ⟨level_smul σ (of χ) ▸ level_of_dvd χ, by
     rw [character_smul, changeLevel_smul, changeLevel_character_of]⟩
 
-/-- **The Galois action on primitive characters** is an action by group automorphisms. Each law
-is read on the characters through `of_smul`. -/
+/-- *The Galois action on primitive characters* is an action by group automorphisms. Each law
+is read on the characters through {name}`of_smul`. -/
 noncomputable instance instMulDistribMulActionAlgEquivAlgebraicClosure :
     MulDistribMulAction (algebraicClosure ℚ ℂ ≃ₐ[ℚ] algebraicClosure ℚ ℂ)
       PrimitiveDirichletCharacter where

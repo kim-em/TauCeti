@@ -10,16 +10,18 @@ public import Mathlib.Data.ZMod.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogarithmicWindows.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.NearOne
 
+set_option doc.verso true
+
 /-!
 # Primes in logarithmic windows at polynomially bounded moduli
 
-For all sufficiently large widths `W`, the window `[U, U + W]` contains the logarithm
-of a prime in every reduced class modulo `q`, uniformly for `0 ≤ U ≤ W ^ A` and
-`0 < q ≤ W ^ A`. The near-one estimate for arbitrary polynomially bounded levels supplies
+For all sufficiently large widths $`W`, the window $`[U, U + W]` contains the logarithm
+of a prime in every reduced class modulo $`q`, uniformly for $`0 \le U \le W^A` and
+$`0 < q \le W^A`. The near-one estimate for arbitrary polynomially bounded levels supplies
 the disk bound used by the prime detector.
 
-The window theorem follows `New.exists_prime_modEq_one_log_mem` in
-[`Lib/Analytic/Primes.lean`][short-proof] of lsernau/grh-lean. The use of a subwindow
+The window theorem follows the source's window lemma for primes congruent to one in
+the file [Lib/Analytic/Primes.lean][short-proof] of lsernau/grh-lean. The use of a subwindow
 also permits starting points between zero and the width.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
@@ -31,9 +33,9 @@ open Filter Real Set
 
 namespace TauCeti.LSeries
 
-/-- For sufficiently large `W`, every interval `[U, U + W]` with `0 ≤ U ≤ W ^ A`
-contains the logarithm of a prime in each reduced class modulo `q`, uniformly for
-positive `q ≤ W ^ A`. The threshold depends only on `A`. -/
+/-- For sufficiently large $`W`, every interval $`[U, U + W]` with $`0 \le U \le W^A`
+contains the logarithm of a prime in each reduced class modulo $`q`, uniformly for
+positive $`q \le W^A`. The threshold depends only on {lean}`A`. -/
 theorem eventually_exists_prime_log_mem_Icc (A : ℕ) :
     ∀ᶠ W : ℝ in atTop, ∀ {q : ℕ} [NeZero q], (q : ℝ) ≤ W ^ A →
       ∀ U ∈ Icc 0 (W ^ A), ∀ a : (ZMod q)ˣ,

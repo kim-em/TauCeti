@@ -10,15 +10,17 @@ import TauCeti.Analysis.Meromorphic.Divisor
 import TauCeti.Data.Real.Pigeonhole
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Hadamard
 
+set_option doc.verso true
+
 /-!
 # Simultaneous separation from Dirichlet zero ordinates
 
-A height in `(T, T + 1]` can be chosen so that both horizontal contour edges avoid the
+A height in $`(T, T + 1]` can be chosen so that both horizontal contour edges avoid the
 zeros in the open critical strip. The separation is quantified in terms of the two real
-logarithmic derivatives of the entire completion at `2 ± iT`. There is no assumption of
+logarithmic derivatives of the entire completion at $`2 \pm iT`. There is no assumption of
 conjugation symmetry for the zeros of an individual character.
 
-See Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 11.4 and the proof of
+See Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 11.4 and the proof of
 Theorem 5.1, for the use of separated heights in the explicit formula.
 -/
 
@@ -87,10 +89,10 @@ private theorem norm_sub_le_three_of_abs_im_near {T t : ℝ} {ρ : ℂ}
     mul_nonneg (by linarith [abs_le.mp hu] : 0 ≤ 2 - (u - ρ.im))
       (by linarith [abs_le.mp hu] : 0 ≤ 2 + (u - ρ.im))]
 
-/-- A single height strictly above `T` avoids the absolute ordinates of all nontrivial zeros
-of a primitive Dirichlet character. The separation is at least `1 / (4 * (9 * K + 1))`, where
-`K` is the sum of the real logarithmic derivatives of the entire completion at `2 + iT` and
-`2 - iT`. The completion used here includes the pole clearing for conductor one. -/
+/-- A single height strictly above {lean}`T` avoids the absolute ordinates of all nontrivial zeros
+of a primitive Dirichlet character. The separation is at least $`1 / (4 \cdot (9 \cdot K + 1))`,
+where $`K` is the sum of the real logarithmic derivatives of the entire completion at $`2 + iT` and
+$`2 - iT`. The completion used here includes the pole clearing for conductor one. -/
 theorem exists_height_separated_from_LFunction_zeros {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) (hp : χ.IsPrimitive) (T : ℝ) :
     let f := (dirichletData χ hp).entireCompletion

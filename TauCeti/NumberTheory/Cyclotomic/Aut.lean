@@ -14,68 +14,83 @@ import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.RingTheory.ZMod.UnitsTwoPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order and cyclicity of a cyclotomic Galois group, and embeddings of cyclotomic extensions
 
-For an `n`-th cyclotomic extension `L / K` whose cyclotomic polynomial `Φ_n` is irreducible over
-`K`, the Galois group has exactly `φ n` elements. Over any base, the Galois group embeds in the unit
-group `(ZMod n)ˣ` through the action on a primitive `n`-th root of unity, so it is cyclic whenever
-`(ZMod n)ˣ` is — for instance whenever `n` is a power of an odd prime. When `Φ_n` is irreducible, a
-primitive `n`-th root of unity in `L` is sent to any primitive `n`-th root of unity in a domain
-containing `K` by exactly one `K`-algebra map.
+For an $`n`-th cyclotomic extension $`L / K` whose cyclotomic polynomial $`\Phi_n` is irreducible
+over $`K`, the Galois group has exactly $`\varphi n` elements. Over any base, the Galois group
+embeds in the unit group {forward_lean}`(ZMod n)ˣ` through the action on a primitive $`n`-th root of
+unity, so it is cyclic whenever {forward_lean}`(ZMod n)ˣ` is — for instance whenever $`n` is a power
+of an odd prime. When $`\Phi_n` is irreducible, a primitive $`n`-th root of unity in $`L` is sent to
+any primitive $`n`-th root of unity in a domain containing $`K` by exactly one $`K`-algebra map.
 
-At a two-power level `2 ^ ν` the image of the Galois group in `(ZMod (2 ^ ν))ˣ` is noncyclic
-exactly when it contains `-1`, the class of the automorphisms inverting the roots of unity, and
-has more than two elements. Cyclicity passes to lower levels and to larger base fields, so in
-positive characteristic, where it holds over the prime field, every cyclotomic Galois group is
-cyclic. Over a field `F`, an automorphism inverting the `n`-th roots of unity exists exactly when a
-primitive `n`-th root of unity is conjugate over `F` to its inverse.
+At a two-power level $`2^{\nu}` the image of the Galois group in {forward_lean}`(ZMod (2 ^ ν))ˣ` is
+noncyclic exactly when it contains $`-1`, the class of the automorphisms inverting the roots of
+unity, and has more than two elements. Cyclicity passes to lower levels and to larger base fields,
+so in positive characteristic, where it holds over the prime field, every cyclotomic Galois group is
+cyclic. Over a field $`F`, an automorphism inverting the $`n`-th roots of unity exists exactly when
+a primitive $`n`-th root of unity is conjugate over $`F` to its inverse.
 
 ## Main results
 
-* `IsCyclotomicExtension.card_aut_eq_totient`: `#Gal(L / K) = φ n` when `Φ_n` is irreducible.
-* `IsCyclotomicExtension.isCyclic_aut`: the group is cyclic when `(ZMod n)ˣ` is.
-* `IsCyclotomicExtension.autEquivPow_symm_inv_unitOfCoprime_apply`: the inverse of the
-  arithmetic Frobenius `x ↦ x ^ ℓ` raises `n`-th roots of unity to the power `(ℓ⁻¹ : ZMod n).val`.
-* `IsCyclotomicExtension.neZero_of_nontrivial_aut`: a nontrivial Galois group forces `n ≠ 0`.
-* `IsCyclotomicExtension.algebraMap_autEquivPow_symm_unitsMap_apply`: for `F ⊆ K ⊆ L` of levels
-  `m ∣ n`, the automorphism of `L` given by `t ∈ (ZMod n)ˣ` restricts to the one of `K` given by
-  `t` modulo `m`.
-* `IsPrimitiveRoot.existsUnique_algHom_apply_eq`: exactly one `K`-algebra map sends a given
-  primitive root to any other when `Φ_n` is irreducible.
-* `IsCyclotomicExtension.not_isCyclic_aut_two_pow_iff`: at level `2 ^ ν` the Galois group is
-  noncyclic exactly when it inverts the roots of unity and has more than two elements.
-* `IsCyclotomicExtension.isCyclic_aut_of_dvd`,
-  `IsCyclotomicExtension.isCyclic_aut_of_isCyclic_aut`: cyclicity passes to lower levels and to
-  extensions of the base.
-* `IsCyclotomicExtension.isCyclic_aut_of_charP`: in positive characteristic every cyclotomic Galois
-  group is cyclic.
-* `IsCyclotomicExtension.exists_surjective_restrict_of_dvd`: for `n ∣ m`, restriction maps the
-  Galois group at level `m` onto that at level `n`.
-* `IsCyclotomicExtension.exists_apply_eq_inv_of_dvd`: an automorphism inverting the `m`-th roots
-  of unity gives one inverting the `n`-th roots of unity for every `n ∣ m`.
-* `IsPrimitiveRoot.exists_apply_eq_inv_iff_aeval_inv`: some automorphism inverts the `n`-th roots of
-  unity exactly when `ζ⁻¹` is a root of the minimal polynomial of a primitive `n`-th root `ζ`.
-* `IsPrimitiveRoot.autToPow_surjective`: when `Φ_n` is irreducible over `K`, the cyclotomic
-  character of any normal extension of `K` containing a primitive `n`-th root of unity is
-  surjective.
+* {forward}`IsCyclotomicExtension.card_aut_eq_totient`: $`\#\operatorname{Gal}(L / K) = \varphi(n)`
+  when $`\Phi_n` is irreducible.
+* {forward}`IsCyclotomicExtension.isCyclic_aut`: the group is cyclic when {forward_lean}`(ZMod n)ˣ`
+  is.
+* {forward}`IsCyclotomicExtension.autEquivPow_symm_inv_unitOfCoprime_apply`: the inverse of the
+  arithmetic Frobenius $`x \mapsto x^{\mathcal{l}}` raises $`n`-th roots of unity to the power
+  {forward_lean}`(ℓ⁻¹ : ZMod n).val`.
+* {forward}`IsCyclotomicExtension.neZero_of_nontrivial_aut`: a nontrivial Galois group forces
+  $`n \ne 0`.
+* {forward}`IsCyclotomicExtension.algebraMap_autEquivPow_symm_unitsMap_apply`: for
+  $`F \subseteq K \subseteq L` of levels $`m \mid n`, the automorphism of $`L` given by
+  $`t` in {forward_lean}`(ZMod n)ˣ` restricts to the one of $`K` given by $`t` modulo $`m`.
+* {forward}`IsPrimitiveRoot.existsUnique_algHom_apply_eq`: exactly one $`K`-algebra map sends a
+  given primitive root to any other when $`\Phi_n` is irreducible.
+* {forward}`IsCyclotomicExtension.not_isCyclic_aut_two_pow_iff`: at level $`2^{\nu}` the Galois
+  group is noncyclic exactly when it inverts the roots of unity and has more than two elements.
+* {forward}`IsCyclotomicExtension.isCyclic_aut_of_dvd`,
+  {forward}`IsCyclotomicExtension.isCyclic_aut_of_isCyclic_aut`: cyclicity passes to lower levels
+  and to extensions of the base.
+* {forward}`IsCyclotomicExtension.isCyclic_aut_of_charP`: in positive characteristic every
+  cyclotomic Galois group is cyclic.
+* {forward}`IsCyclotomicExtension.exists_surjective_restrict_of_dvd`: for $`n \mid m`, restriction
+  maps the Galois group at level $`m` onto that at level $`n`.
+* {forward}`IsCyclotomicExtension.exists_apply_eq_inv_of_dvd`: an automorphism inverting the $`m`-th
+  roots of unity gives one inverting the $`n`-th roots of unity for every $`n \mid m`.
+* {forward}`IsPrimitiveRoot.exists_apply_eq_inv_iff_aeval_inv`: some automorphism inverts the
+  $`n`-th roots of unity exactly when $`\zeta^{-1}` is a root of the minimal polynomial of a
+  primitive $`n`-th root $`\zeta`.
+* {forward}`IsPrimitiveRoot.autToPow_surjective`: when $`\Phi_n` is irreducible over $`K`, the
+  cyclotomic character of any normal extension of $`K` containing a primitive $`n`-th root of unity
+  is surjective.
 
 ## Implementation notes
 
-`Nat.card` is used rather than `Fintype.card` so that no finiteness instance is demanded of the
-caller; the finiteness is supplied locally (irreducibility of `Φ_n` forces `n ≠ 0`).
+{name}`Nat.card` is used rather than {name}`Fintype.card` so that no finiteness instance is demanded
+of the caller; the finiteness is supplied locally (irreducibility of $`\Phi_n` forces $`n \ne 0`).
 
 ## References
 
 The Birkbeck--Brasca Chebotarev development,
 [CBirkbeck/chebotarev-density](https://github.com/CBirkbeck/chebotarev-density) (Apache-2.0),
-performs the `φ n` count inline over `ℚ` on branch `development` at commit
-`8575c9df1ae0a61120ab5c964c7911414254bec7`. In `CebotarevDensity/Main.lean` it sets
-`E := IsCyclotomicExtension.autEquivPow L hirr` and rewrites with `Nat.card_congr E.toEquiv`,
-`Nat.card_eq_fintype_card` and `ZMod.card_units_eq_totient`, as a step inside the consumer of
-`chebotarev_cyclotomic` rather than as a named result. `card_aut_eq_totient` is that step named and
-stated over an arbitrary base field. `isCyclic_aut` does not appear in the source.
+performs the $`\varphi n` count inline over $`\mathbb{Q}` on branch development at commit
+[8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d]. In
+[CebotarevDensity/Main.lean][Main] it sets $`E` to {name}`IsCyclotomicExtension.autEquivPow`
+applied to the extension and the irreducibility hypothesis on $`\Phi_n`,
+and rewrites with {name}`Nat.card_congr` applied to {name}`MulEquiv.toEquiv` of $`E`,
+{name}`Nat.card_eq_fintype_card` and {name}`ZMod.card_units_eq_totient`, as a step inside the
+consumer of the source's cyclotomic Chebotarev theorem rather than as a named result.
+{forward (full := IsCyclotomicExtension.card_aut_eq_totient)}`card_aut_eq_totient` is that step
+named and stated over an arbitrary base field.
+{forward (full := IsCyclotomicExtension.isCyclic_aut)}`isCyclic_aut` does not appear in the source.
+
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
+[Main]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/Main.lean
 -/
 
 public section
@@ -84,8 +99,9 @@ open Polynomial
 
 namespace IsCyclotomicExtension
 
-/-- **A nontrivial cyclotomic Galois group has nonzero level.** At level `0` the algebra map
-`A → B` is surjective, so the identity is the only `A`-algebra automorphism of `B`. -/
+/-- *A nontrivial cyclotomic Galois group has nonzero level.* At level $`0` the algebra map
+$`A \to B` is surjective, so the identity is the only {lean}`A`-algebra automorphism of {lean}`B`.
+-/
 theorem neZero_of_nontrivial_aut {n : ℕ} (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [IsCyclotomicExtension {n} A B] [Nontrivial (B ≃ₐ[A] B)] : NeZero n := by
   refine ⟨?_⟩
@@ -98,27 +114,27 @@ theorem neZero_of_nontrivial_aut {n : ℕ} (A B : Type*) [CommRing A] [CommRing 
 variable {n : ℕ} (K : Type*) [Field K] (L : Type*) [CommRing L] [IsDomain L]
   [Algebra K L] [IsCyclotomicExtension {n} K L]
 
-/-- **The order of a cyclotomic Galois group.** If `Φ_n` is irreducible over `K` then the Galois
-group of an `n`-th cyclotomic extension of `K` has exactly `φ n` elements.
+/-- *The order of a cyclotomic Galois group.* If $`\Phi_n` is irreducible over {lean}`K` then the
+Galois group of an {lean}`n`-th cyclotomic extension of {lean}`K` has exactly $`\varphi n` elements.
 
-At a prime `q` this reads `q - 1`, via `Nat.totient_prime`. -/
+At a prime $`q` this reads $`q - 1`, via {name}`Nat.totient_prime`. -/
 theorem card_aut_eq_totient (h : Irreducible (cyclotomic n K)) :
     Nat.card Gal(L/K) = n.totient := by
   have : NeZero n := ⟨ne_zero_of_irreducible_cyclotomic h⟩
   rw [Nat.card_congr (autEquivPow L h).toEquiv, Nat.card_eq_fintype_card,
     ZMod.card_units_eq_totient]
 
-/-- The inverse of the arithmetic Frobenius `σ_ℓ : x ↦ x ^ ℓ`, the image of
-`(ZMod.unitOfCoprime ℓ hcop)⁻¹` under `(autEquivPow L h).symm`, raises `n`-th roots of
-unity to the power `(ℓ⁻¹ : ZMod n).val`. -/
+/-- The inverse of the arithmetic Frobenius $`\sigma_{\mathcal{l}} : x \mapsto x^{\mathcal{l}}`, the
+image of {lean}`(ZMod.unitOfCoprime ℓ hcop)⁻¹` under {lean}`(autEquivPow L h).symm`, raises
+{lean}`n`-th roots of unity to the power {lean}`(ℓ⁻¹ : ZMod n).val`. -/
 theorem autEquivPow_symm_inv_unitOfCoprime_apply [NeZero n] (h : Irreducible (cyclotomic n K))
     {ℓ : ℕ} (hcop : ℓ.Coprime n) {x : L} (hx : x ^ n = 1) :
     (autEquivPow L h).symm (ZMod.unitOfCoprime ℓ hcop)⁻¹ x = x ^ ((ℓ : ZMod n)⁻¹).val := by
   rw [autEquivPow_apply_of_pow_eq_one L h _ hx, MulEquiv.apply_symm_apply, ← ZMod.inv_coe_unit,
     ZMod.coe_unitOfCoprime]
 
-/-- **A cyclotomic Galois group is cyclic when the unit group is.** The hypothesis holds at every
-power of an odd prime, where it is `ZMod.isCyclic_units_of_prime_pow`. -/
+/-- *A cyclotomic Galois group is cyclic when the unit group is.* The hypothesis holds at every
+power of an odd prime, where it is {name}`ZMod.isCyclic_units_of_prime_pow`. -/
 theorem isCyclic_aut [IsCyclic (ZMod n)ˣ] : IsCyclic Gal(L/K) := by
   rcases eq_or_ne n 0 with rfl | hn
   · -- `L` is generated over `K` by `K` itself, so the Galois group is trivial
@@ -129,10 +145,11 @@ theorem isCyclic_aut [IsCyclic (ZMod n)ˣ] : IsCyclic Gal(L/K) := by
   · have : NeZero n := ⟨hn⟩
     exact isCyclic_of_injective _ ((zeta_spec n K L).autToPow_injective K)
 
-/-- **The Galois action on roots of unity is compatible with restriction.** Let `K ⊆ L` be `m`-th
-and `n`-th cyclotomic extensions of `F` with `m ∣ n`, over which `Φ_m` and `Φ_n` are irreducible.
-The automorphism of `L` acting on `n`-th roots of unity through `t ∈ (ZMod n)ˣ` restricts on `K`
-to the automorphism acting on `m`-th roots of unity through the reduction of `t` modulo `m`. -/
+/-- *The Galois action on roots of unity is compatible with restriction.* Let $`K \subseteq L` be
+{lean}`m`-th and {lean}`n`-th cyclotomic extensions of {lean}`F` with $`m \mid n`, over which
+$`\Phi_m` and $`\Phi_n` are irreducible. The automorphism of {lean}`L` acting on {lean}`n`-th roots
+of unity through $`t` in {forward_lean}`(ZMod n)ˣ` restricts on {lean}`K` to the automorphism acting
+on {lean}`m`-th roots of unity through the reduction of {lean}`t` modulo {lean}`m`. -/
 theorem algebraMap_autEquivPow_symm_unitsMap_apply {F K L : Type*} [Field F] [CommRing K]
     [IsDomain K] [CommRing L] [IsDomain L] [Algebra F K] [Algebra F L] [Algebra K L]
     [IsScalarTower F K L] {m n : ℕ} [NeZero m] [NeZero n] [IsCyclotomicExtension {m} F K]
@@ -160,8 +177,8 @@ theorem algebraMap_autEquivPow_symm_unitsMap_apply {F K L : Type*} [Field F] [Co
   refine pow_eq_pow_of_modEq ?_ hbm
   rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val, ZMod.natCast_val, ZMod.unitsMap_val]
 
-/-- A cyclotomic automorphism sends an `n`th root of unity to its `a`th power for any
-integer representative `a` of the automorphism's residue class. -/
+/-- A cyclotomic automorphism sends an {lean}`n`th root of unity to its {lean}`a`th power for any
+integer representative {lean}`a` of the automorphism's residue class. -/
 theorem autEquivPow_symm_apply_eq_zpow [NeZero n] {K L : Type*} [Field K] [Field L] [Algebra K L]
     [IsCyclotomicExtension {n} K L] (h : Irreducible (cyclotomic n K))
     {u : (ZMod n)ˣ} {a : ℤ} (hu : (u : ZMod n) = a) {ζ : L} (hζ : ζ ^ n = 1) :
@@ -178,9 +195,9 @@ namespace IsPrimitiveRoot
 variable {n : ℕ} {K : Type*} [Field K] {L : Type*} [CommRing L] [IsDomain L]
   [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L}
 
-/-- If `Φ_n` is irreducible over `K`, a primitive `n`-th root of unity in an `n`-th cyclotomic
-extension of `K` is sent to any given primitive `n`-th root of unity in a domain containing `K` by
-exactly one `K`-algebra map. -/
+/-- If $`\Phi_n` is irreducible over {lean}`K`, a primitive {lean}`n`-th root of unity in an
+{lean}`n`-th cyclotomic extension of {lean}`K` is sent to any given primitive {lean}`n`-th root of
+unity in a domain containing {lean}`K` by exactly one {lean}`K`-algebra map. -/
 theorem existsUnique_algHom_apply_eq (hζ : IsPrimitiveRoot ζ n)
     (hirr : Irreducible (cyclotomic n K)) {C : Type*} [CommRing C] [IsDomain C] [Algebra K C]
     {ω : C} (hω : IsPrimitiveRoot ω n) : ∃! ι : L →ₐ[K] C, ι ζ = ω := by
@@ -190,11 +207,11 @@ theorem existsUnique_algHom_apply_eq (hζ : IsPrimitiveRoot ζ n)
       ⟨ω, (mem_primitiveRoots (NeZero.pos n)).mpr hω⟩
 
 open IntermediateField in
-/-- **The cyclotomic character of a normal extension is surjective.** Let `M / K` be a normal
-extension containing a primitive `n`-th root of unity `ζ`, with `Φ_n` irreducible over `K`. Then
-every unit `u` modulo `n` is the cyclotomic character of some automorphism of `M / K`, which
-raises `ζ` to the power `u`. The extension `M / K` need not be finite: over `ℚ` this applies to
-an algebraic closure of `ℚ`. -/
+/-- *The cyclotomic character of a normal extension is surjective.* Let $`M / K` be a normal
+extension containing a primitive {lean}`n`-th root of unity {lean}`ζ`, with $`\Phi_n` irreducible
+over {lean}`K`. Then every unit $`u` modulo {lean}`n` is the cyclotomic character of some
+automorphism of $`M / K`, which raises {lean}`ζ` to the power $`u`. The extension $`M / K` need not
+be finite: over $`\mathbb{Q}` this applies to an algebraic closure of $`\mathbb{Q}`. -/
 theorem autToPow_surjective [NeZero n] {M : Type*} [Field M] [Algebra K M] [Normal K M]
     {ζ : M} (hζ : IsPrimitiveRoot ζ n) (hirr : Irreducible (cyclotomic n K)) :
     Function.Surjective (hζ.autToPow K) := by
@@ -223,8 +240,9 @@ namespace IsCyclotomicExtension
 
 variable (F : Type*) [Field F]
 
-/-- **Restriction between levels.** For `n ∣ m`, an `n`-th cyclotomic extension `L` of `F` embeds
-in an `m`-th one `L'`, and restriction along the embedding maps `Gal(L' / F)` onto `Gal(L / F)`. -/
+/-- *Restriction between levels.* For $`n \mid m`, an {lean}`n`-th cyclotomic extension {lean}`L` of
+{lean}`F` embeds in an {lean}`m`-th one {lean}`L'`, and restriction along the embedding maps
+$`\operatorname{Gal}(L' / F)` onto $`\operatorname{Gal}(L / F)`. -/
 theorem exists_surjective_restrict_of_dvd {n m : ℕ} [NeZero m] (hnm : n ∣ m)
     (L' : Type*) [Field L'] [Algebra F L'] [IsCyclotomicExtension {m} F L']
     (L : Type*) [Field L] [Algebra F L] [IsCyclotomicExtension {n} F L] :
@@ -242,10 +260,10 @@ theorem exists_surjective_restrict_of_dvd {n m : ℕ} [NeZero m] (hnm : n ∣ m)
   let ι : L →ₐ[F] L' := M.val.comp (algEquiv {n} F M L).symm.toAlgHom
   exact ⟨ι, ι.restrictNormalHom, ι.restrictNormalHom_surjective, ι.restrictNormalHom_commutes⟩
 
-/-- **Inversion descends in level.** For `n ∣ m`, if an automorphism of an `m`-th cyclotomic
-extension of `F` inverts the `m`-th roots of unity, then some automorphism of any `n`-th cyclotomic
-extension of `F` inverts the `n`-th roots of unity. For `n = m` this transfers the property between
-two models of the same cyclotomic extension. -/
+/-- *Inversion descends in level.* For $`n \mid m`, if an automorphism of an {lean}`m`-th cyclotomic
+extension of {lean}`F` inverts the {lean}`m`-th roots of unity, then some automorphism of any
+{lean}`n`-th cyclotomic extension of {lean}`F` inverts the {lean}`n`-th roots of unity. For $`n = m`
+this transfers the property between two models of the same cyclotomic extension. -/
 theorem exists_apply_eq_inv_of_dvd {n m : ℕ} [NeZero m] (hnm : n ∣ m)
     (L' : Type*) [Field L'] [Algebra F L'] [IsCyclotomicExtension {m} F L']
     (L : Type*) [Field L] [Algebra F L] [IsCyclotomicExtension {n} F L]
@@ -259,8 +277,9 @@ theorem exists_apply_eq_inv_of_dvd {n m : ℕ} [NeZero m] (hnm : n ∣ m)
   rw [hσ _ (by rw [pow_mul, ← map_pow, hx, map_one, one_pow]), ← map_inv₀] at h
   exact ι.toRingHom.injective h
 
-/-- **Cyclicity descends in level.** For `n ∣ m`, the Galois group of an `n`-th cyclotomic
-extension of `F` is a quotient of that of an `m`-th one, so it is cyclic when the latter is. -/
+/-- *Cyclicity descends in level.* For $`n \mid m`, the Galois group of an {lean}`n`-th cyclotomic
+extension of {lean}`F` is a quotient of that of an {lean}`m`-th one, so it is cyclic when the latter
+is. -/
 theorem isCyclic_aut_of_dvd {n m : ℕ} [NeZero m] (hnm : n ∣ m)
     (L' : Type*) [Field L'] [Algebra F L'] [IsCyclotomicExtension {m} F L']
     (L : Type*) [Field L] [Algebra F L] [IsCyclotomicExtension {n} F L]
@@ -268,9 +287,9 @@ theorem isCyclic_aut_of_dvd {n m : ℕ} [NeZero m] (hnm : n ∣ m)
   obtain ⟨-, r, hr, -⟩ := exists_surjective_restrict_of_dvd F hnm L' L
   exact isCyclic_of_surjective r hr
 
-/-- **Noncyclic Galois groups at two-power levels.** The Galois group of a `2 ^ ν`-th cyclotomic
-extension of `F` is noncyclic exactly when some automorphism inverts the `2 ^ ν`-th roots of unity
-and the group has more than two elements. -/
+/-- *Noncyclic Galois groups at two-power levels.* The Galois group of a $`2^{\nu}`-th cyclotomic
+extension of {lean}`F` is noncyclic exactly when some automorphism inverts the $`2^{\nu}`-th roots
+of unity and the group has more than two elements. -/
 theorem not_isCyclic_aut_two_pow_iff {ν : ℕ} (L : Type*) [Field L] [Algebra F L]
     [IsCyclotomicExtension {2 ^ ν} F L] :
     ¬ IsCyclic Gal(L/F) ↔ (∃ σ : Gal(L/F), ∀ x : L, x ^ 2 ^ ν = 1 → σ x = x⁻¹) ∧
@@ -286,9 +305,9 @@ theorem not_isCyclic_aut_two_pow_iff {ν : ℕ} (L : Type*) [Field L] [Algebra F
     by_contra fun h2 ↦ h (TauCeti.isCyclic_of_natCard_le_two (not_lt.1 h2))⟩,
     fun ⟨h1, h2⟩ h ↦ (TauCeti.ZMod.natCard_le_two_of_neg_one_mem_units_two_pow h1).not_gt h2⟩
 
-/-- **Cyclicity passes to extensions of the base.** Let `E` be an extension of `F`. The Galois
-group of an `n`-th cyclotomic extension of `E` embeds in that of an `n`-th cyclotomic extension of
-`F`, so it is cyclic when the latter is. -/
+/-- *Cyclicity passes to extensions of the base.* Let {lean}`E` be an extension of {lean}`F`. The
+Galois group of an {lean}`n`-th cyclotomic extension of {lean}`E` embeds in that of an {lean}`n`-th
+cyclotomic extension of {lean}`F`, so it is cyclic when the latter is. -/
 theorem isCyclic_aut_of_isCyclic_aut {n : ℕ} (E : Type*) [Field E] [Algebra F E]
     (LE : Type*) [Field LE] [Algebra E LE] [IsCyclotomicExtension {n} E LE]
     (L : Type*) [Field L] [Algebra F L] [IsCyclotomicExtension {n} F L] [IsCyclic Gal(L/F)] :
@@ -316,9 +335,9 @@ theorem isCyclic_aut_of_isCyclic_aut {n : ℕ} (E : Type*) [Field E] [Algebra F 
   simpa [AlgEquiv.restrictNormalHom_apply] using congrArg (fun ρ : Gal(M/F) ↦
     (ρ ⟨_, IntermediateField.mem_adjoin_simple_self F _⟩ : LE)) hστ
 
-/-- **Cyclotomic Galois groups are cyclic in positive characteristic.** Over a field of
-characteristic `p > 0` the Galois group of a cyclotomic extension embeds in that of a cyclotomic
-extension of `ZMod p`, an extension of finite fields. -/
+/-- *Cyclotomic Galois groups are cyclic in positive characteristic.* Over a field of
+characteristic $`p > 0` the Galois group of a cyclotomic extension embeds in that of a cyclotomic
+extension of {lean}`ZMod p`, an extension of finite fields. -/
 theorem isCyclic_aut_of_charP (p : ℕ) [Fact p.Prime] [CharP F p] {n : ℕ} (L : Type*) [Field L]
     [Algebra F L] [IsCyclotomicExtension {n} F L] : IsCyclic Gal(L/F) := by
   rcases subsingleton_or_nontrivial Gal(L/F) with h | h
@@ -348,9 +367,10 @@ namespace IsPrimitiveRoot
 
 variable {n : ℕ} {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E] {ζ : E}
 
-/-- **Inversion and conjugacy in a normal extension.** Let `ζ` be a primitive `n`-th root of unity
-in a normal extension `E` of `F`. Some automorphism of `E / F` inverts the `n`-th roots of unity
-exactly when `ζ⁻¹` is a root of the minimal polynomial of `ζ` over `F`. -/
+/-- *Inversion and conjugacy in a normal extension.* Let {lean}`ζ` be a primitive {lean}`n`-th root
+of unity in a normal extension {lean}`E` of {lean}`F`. Some automorphism of $`E / F` inverts the
+{lean}`n`-th roots of unity exactly when $`\zeta^{-1}` is a root of the minimal polynomial of
+{lean}`ζ` over {lean}`F`. -/
 theorem exists_apply_eq_inv_iff_aeval_inv_of_normal [NeZero n] [Normal F E]
     (hζ : IsPrimitiveRoot ζ n) :
     (∃ σ : Gal(E/F), ∀ x : E, x ^ n = 1 → σ x = x⁻¹) ↔ aeval ζ⁻¹ (minpoly F ζ) = 0 := by
@@ -363,9 +383,10 @@ theorem exists_apply_eq_inv_iff_aeval_inv_of_normal [NeZero n] [Normal F E]
       (minpoly.eq_of_irreducible_of_monic (minpoly.irreducible hint) h (minpoly.monic hint)).symm
     exact ⟨σ, hσ⟩
 
-/-- **Inversion and conjugacy.** Let `ζ` be a primitive `n`-th root of unity in an extension `E`
-of `F`. Some automorphism of an `n`-th cyclotomic extension of `F` inverts the `n`-th roots of
-unity exactly when `ζ⁻¹` is a root of the minimal polynomial of `ζ` over `F`. -/
+/-- *Inversion and conjugacy.* Let {lean}`ζ` be a primitive {lean}`n`-th root of unity in an
+extension {lean}`E` of {lean}`F`. Some automorphism of an {lean}`n`-th cyclotomic extension of
+{lean}`F` inverts the {lean}`n`-th roots of unity exactly when $`\zeta^{-1}` is a root of the
+minimal polynomial of {lean}`ζ` over {lean}`F`. -/
 theorem exists_apply_eq_inv_iff_aeval_inv [NeZero n] (hζ : IsPrimitiveRoot ζ n) (L : Type*)
     [Field L] [Algebra F L] [IsCyclotomicExtension {n} F L] :
     (∃ σ : Gal(L/F), ∀ x : L, x ^ n = 1 → σ x = x⁻¹) ↔ aeval ζ⁻¹ (minpoly F ζ) = 0 := by

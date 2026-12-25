@@ -8,25 +8,32 @@ module
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.LocalFactor
 
+set_option doc.verso true
+
 /-!
 # Quadratic Dirichlet characters at powers of a fixed modulus
 
-A character whose square is principal at level `m ^ k` descends to `m ^ j` for
-`2 ≤ j ≤ k` provided the latter level retains a factor of `8` whenever the former has one.
-In particular one can always descend to `m ^ min k 3`.
+A character whose square is principal at level $`m^k` descends to $`m^j` for
+$`2 \le j \le k` provided the latter level retains a factor of $`8` whenever the former has one.
+In particular one can always descend to $`m^{\min(k, 3)}`.
 
-The fixed-level reduction is the statement of `New.factorsThrough_sq_of_sq_eq_one` in
-`grh/src/Lib/Analytic/Primes.lean` of https://github.com/lsernau/grh-lean (rev. `72fead1`).
-Here it is deduced from the bounds on the prime exponents of a quadratic conductor.
+The fixed-level reduction is the statement of the source's lemma stating that a character whose
+square is principal factors through the square-level reduction in
+[grh/src/Lib/Analytic/Primes.lean][Primes] of https://github.com/lsernau/grh-lean (rev.
+[72fead1][grhlean-72fead1]). Here it is deduced from the bounds on the prime exponents of a
+quadratic conductor.
+
+[Primes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace DirichletCharacter
 
-/-- A character of order dividing two modulo `m ^ k` descends to `m ^ j` if `2 ≤ j ≤ k`
-and the reduction does not lose a factor of `8`. The condition at `2` is necessary:
-a primitive character of order two modulo `8` need not descend modulo `4`. -/
+/-- A character of order dividing two modulo $`m^k` descends to $`m^j` if $`2 \le j \le k`
+and the reduction does not lose a factor of $`8`. The condition at $`2` is necessary:
+a primitive character of order two modulo $`8` need not descend modulo $`4`. -/
 theorem factorsThrough_pow_of_sq_eq_one {R : Type*} [CommMonoidWithZero R] {m j k : ℕ}
     (χ : DirichletCharacter R (m ^ k)) (hχ : χ ^ 2 = 1) (hj : 2 ≤ j) (hjk : j ≤ k)
     (h₈ : 8 ∣ m ^ k → 8 ∣ m ^ j) : χ.FactorsThrough (m ^ j) := by
@@ -62,7 +69,7 @@ theorem factorsThrough_pow_of_sq_eq_one {R : Type*} [CommMonoidWithZero R] {m j 
         (h₈ (hd.trans χ.conductor_dvd_level))
   · exact (factorization_conductor_le_one_of_sq_eq_one hχ hprime hp₂).trans (by omega)
 
-/-- In a tower of powers of any modulus `m`, the exponent can be capped at three for
+/-- In a tower of powers of any modulus {lean}`m`, the exponent can be capped at three for
 characters of order dividing two. -/
 theorem factorsThrough_pow_min_three_of_sq_eq_one {R : Type*} [CommMonoidWithZero R] {m k : ℕ}
     (χ : DirichletCharacter R (m ^ k)) (hχ : χ ^ 2 = 1) : χ.FactorsThrough (m ^ min k 3) := by

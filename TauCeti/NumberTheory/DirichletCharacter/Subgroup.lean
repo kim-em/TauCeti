@@ -7,6 +7,9 @@ module
 
 import Mathlib.Data.ZMod.QuotientGroup
 public import TauCeti.NumberTheory.DirichletCharacter.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conductors of groups of Dirichlet characters
@@ -23,15 +26,15 @@ complex-valued character correspondence for cyclotomic fields.
 
 ## Main results
 
-* `Subgroup.dirichletConductor_dvd_iff`: the group conductor divides `m` exactly when every
-  member's conductor divides `m`.
-* `Subgroup.dirichletConductor_dvd_iff_forall_factorsThrough`: at a divisor of the original level,
-  this means that every member factors through that level.
-* `Subgroup.dirichletConductor_sup`: the conductor of the supremum of two finite character groups
-  is the least common multiple of their conductors.
-* `Subgroup.dirichletConductor_closure_singleton`: a cyclic character group has the conductor of
-  its generator.
-* `Subgroup.dirichletConductor_map_ringHomComp`: injectively changing the coefficient ring
+* {forward}`Subgroup.dirichletConductor_dvd_iff`: the group conductor divides $`m` exactly when
+  every member's conductor divides $`m`.
+* {forward}`Subgroup.dirichletConductor_dvd_iff_forall_factorsThrough`: at a divisor of the original
+  level, this means that every member factors through that level.
+* {forward}`Subgroup.dirichletConductor_sup`: the conductor of the supremum of two finite character
+  groups is the least common multiple of their conductors.
+* {forward}`Subgroup.dirichletConductor_closure_singleton`: a cyclic character group has the
+  conductor of its generator.
+* {forward}`Subgroup.dirichletConductor_map_ringHomComp`: injectively changing the coefficient ring
   preserves the group conductor.
 -/
 
@@ -57,8 +60,8 @@ theorem conductor_dvd_dirichletConductor (Y : Subgroup (DirichletCharacter R n))
   let _ : Fintype Y := Fintype.ofFinite Y
   exact Finset.dvd_lcm (f := fun ψ : Y ↦ conductor ψ.val) (Finset.mem_univ ⟨χ, hχ⟩)
 
-/-- A subgroup conductor divides `m` exactly when every character in the subgroup has conductor
-dividing `m`. -/
+/-- A subgroup conductor divides {lean}`m` exactly when every character in the subgroup has
+conductor dividing {lean}`m`. -/
 @[simp]
 theorem dirichletConductor_dvd_iff (Y : Subgroup (DirichletCharacter R n)) [Finite Y] {m : ℕ} :
     Y.dirichletConductor ∣ m ↔ ∀ χ ∈ Y, conductor χ ∣ m := by
@@ -66,7 +69,7 @@ theorem dirichletConductor_dvd_iff (Y : Subgroup (DirichletCharacter R n)) [Fini
   simp only [dirichletConductor, Finset.lcm_dvd_iff, Finset.mem_univ, forall_const,
     Subtype.forall]
 
-/-- The conductor of a subgroup of level-`n` characters divides `n`. -/
+/-- The conductor of a subgroup of level-{lean}`n` characters divides {lean}`n`. -/
 theorem dirichletConductor_dvd_level
     (Y : Subgroup (DirichletCharacter R n)) [Finite Y] : Y.dirichletConductor ∣ n :=
   Y.dirichletConductor_dvd_iff.mpr fun χ _ ↦ χ.conductor_dvd_level
@@ -77,8 +80,8 @@ theorem dirichletConductor_ne_zero [NeZero n]
   intro h
   exact NeZero.ne n (Nat.eq_zero_of_zero_dvd (h ▸ Y.dirichletConductor_dvd_level))
 
-/-- If `m` divides the original level, the subgroup conductor divides `m` exactly when every
-character in the subgroup factors through level `m`. -/
+/-- If {lean}`m` divides the original level, the subgroup conductor divides {lean}`m` exactly when
+every character in the subgroup factors through level {lean}`m`. -/
 theorem dirichletConductor_dvd_iff_forall_factorsThrough [NeZero n]
     (Y : Subgroup (DirichletCharacter R n)) [Finite Y] {m : ℕ} (hmn : m ∣ n) :
     Y.dirichletConductor ∣ m ↔ ∀ χ ∈ Y, FactorsThrough χ m := by

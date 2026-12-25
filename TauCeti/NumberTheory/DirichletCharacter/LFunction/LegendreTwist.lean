@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.Quadratic.LegendreTwist
 import TauCeti.Data.Nat.Prime.Finset
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 
+set_option doc.verso true
+
 /-!
 # L-functions of Legendre twists
 
@@ -25,9 +27,9 @@ public section
 
 namespace DirichletCharacter
 
-/-- At coprime levels the product with the Jacobi character of a prime `d` has the same
+/-- At coprime levels the product with the Jacobi character of a prime {lean}`d` has the same
 L-function as the Legendre twist. The equality is between the continued functions and holds
-also at `s = 1`. -/
+also at $`s = 1`. -/
 theorem LFunction_mul_jacobiChar_eq_legendreTwist {q d : ℕ} [NeZero q] [Fact d.Prime]
     (χ : DirichletCharacter ℂ q) (hqd : q.Coprime d) :
     letI : NeZero d := ⟨(Fact.out : d.Prime).ne_zero⟩

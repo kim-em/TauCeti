@@ -11,62 +11,67 @@ import Mathlib.NumberTheory.LSeries.Linearity
 import TauCeti.Algebra.Order.GroupWithZero.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.ThreeFourOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniform Euler logarithmic derivatives of Dirichlet `L`-functions
+# Uniform Euler logarithmic derivatives of Dirichlet $`L`-functions
 
-For a Dirichlet character `χ` of any positive level `N` and `1 < re s`, the logarithmic derivative
-of `L(s, χ)` is minus the series `∑ χ(n) Λ(n) / n ^ s` (Mathlib's
-`DirichletCharacter.LSeries_twist_vonMangoldt_eq`). This file splits that series into its prime
-terms `χ(p) log p / p ^ s` and the terms at the higher prime powers `p ^ k`, `k ≥ 2`. The latter are
-bounded in norm by `Λ(n) / n` at the non-prime `n`, uniformly in `N`, `χ` and `s`, so
-`‖L′/L(s, χ) + ∑ₚ χ(p) log p / p ^ s‖ ≤ C` with
-`C = ∑ₙ (if n is prime then 0 else Λ(n)) / n`, the sum of `log p / p ^ k` over all primes `p` and
-`k ≥ 2`. This constant is chosen before the level, the character and the point. Neither
-primitivity nor nontriviality of `χ` is needed.
+For a Dirichlet character $`\chi` of any positive level $`N` and $`1 < \operatorname{re} s`, the
+logarithmic derivative of $`L(s, \chi)` is minus the series $`\sum \chi(n) \Lambda(n) / n^s`
+(Mathlib's {name}`DirichletCharacter.LSeries_twist_vonMangoldt_eq`). This file splits that series
+into its prime terms $`\chi(p) \log p / p^s` and the terms at the higher prime powers $`p^k`,
+$`k \ge 2`. The latter are bounded in norm by $`\Lambda(n) / n` at the non-prime $`n`, uniformly in
+$`N`, $`\chi` and $`s`, so $`\|L'/L(s, \chi) + \sum_p \chi(p) \log p / p^s\| \le C` with
+$`C = \sum_n (\text{if } n \text{ is prime then } 0 \text{ else } \Lambda(n)) / n`, the sum of
+$`\log p / p^k` over all primes $`p` and $`k \ge 2`. This constant is chosen before the level, the
+character and the point. Neither primitivity nor nontriviality of $`\chi` is needed.
 
-At real `σ > 1` the real parts satisfy the same bound, for every character. For a real-valued
+At real $`\sigma > 1` the real parts satisfy the same bound, for every character. For a real-valued
 character the logarithmic derivative is moreover real, and the prime series is the cast of the
 corresponding real series.
 
-The file also records the triangle-inequality comparison `‖L′/L(s, χ)‖ ≤ -Re (ζ′/ζ(σ))` on
-`1 < σ ≤ re s`, the resulting bound `‖L′/L(1 + η, χ)‖ ≤ η⁻¹ + C` with an absolute `C` for
-`0 < η ≤ 1`, its tail-extension corollary from `re s ≤ σ₀` to all `s : ℂ`, and the classical
-nonpositive weighted sums of real logarithmic derivatives
-(`Re (ζ′/ζ(re s)) + Re (L′/L(s, χ)) ≤ 0` and
-`3 Re (ζ′/ζ(σ)) + 4 Re (L′/L(σ + i t, χ)) + Re (L′/L(σ + 2 i t, χ²)) ≤ 0`).
+The file also records the triangle-inequality comparison
+$`\|L'/L(s, \chi)\| \le -\operatorname{Re} (\zeta'/\zeta(\sigma))` on $`1 < \sigma \le re s`, the
+resulting bound $`\|L'/L(1 + \eta, \chi)\| \le \eta^{-1} + C` with an absolute $`C` for
+$`0 < \eta \le 1`, its tail-extension corollary from $`re s \le \sigma_0` to all $`s : \mathbb{C}`,
+and the classical nonpositive weighted sums of real logarithmic derivatives
+($`\operatorname{Re} (\zeta'/\zeta(re s)) + \operatorname{Re} (L'/L(s, \chi)) \le 0` and
+$`3 \operatorname{Re} (\zeta'/\zeta(\sigma)) + 4 \operatorname{Re} (L'/L(\sigma + i t, \chi)) + \operatorname{Re} (L'/L(\sigma + 2 i t, \chi^2)) \le 0`).
 
-The constant's summability, `ArithmeticFunction.vonMangoldt.summable_nonprime_div`, is in
-`TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt`.
+The constant's summability, {name}`ArithmeticFunction.vonMangoldt.summable_nonprime_div`, is in
+{module}`TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt`.
 
 ## Main results
 
-* `DirichletCharacter.logDeriv_LFunction_eq_neg_LSeries`: `L′/L(s, χ) = -∑ χ(n) Λ(n) / n ^ s`.
-* `DirichletCharacter.summable_prime_mul_log_div_cpow`: the prime series converges.
-* `DirichletCharacter.logDeriv_LFunction_add_tsum_prime_eq`: `L′/L` plus the prime series is minus
-  the higher-prime-power part of the twisted von Mangoldt series.
-* `DirichletCharacter.norm_logDeriv_LFunction_add_tsum_prime_le` and
-  `DirichletCharacter.exists_norm_logDeriv_LFunction_add_tsum_prime_le`: the uniform bound.
-* `DirichletCharacter.abs_re_logDeriv_LFunction_add_tsum_prime_le`: the real-part form at real
-  arguments.
-* `DirichletCharacter.im_logDeriv_LFunction_ofReal`: `L′/L(σ, χ)` is real for a real-valued
-  character.
-* `DirichletCharacter.norm_term_twist_vonMangoldt` and
-  `DirichletCharacter.re_term_twist_vonMangoldt_add`: norm and real-part formulas for terms of the
-  twisted von Mangoldt series.
-* `DirichletCharacter.abscissaOfAbsConv_twist_vonMangoldt_le_one` and
-  `DirichletCharacter.norm_add_term_twist_vonMangoldt_le`: absolute convergence of the twisted
-  series right of `re s = 1`, and the termwise comparison of the `χ` and `χψ` terms with the
-  principal and `ψ` terms for a real-valued `ψ`.
-* `DirichletCharacter.norm_logDeriv_LFunction_le_of_le_re`,
-  `DirichletCharacter.norm_logDeriv_LFunction_le`,
-  `DirichletCharacter.exists_norm_logDeriv_LFunction_one_add_le`,
-  `DirichletCharacter.neg_re_logDeriv_LFunction_le_max_mul_of_bound_on_left`,
-  `DirichletCharacter.re_logDeriv_riemannZeta_add_re_logDeriv_LFunction_nonpos`, and
-  `DirichletCharacter.threeFourOne_re_logDeriv_riemannZeta_LFunction_nonpos`: the half-plane
-  triangle inequality, its pole bound `‖L′/L(1 + η, χ)‖ ≤ η⁻¹ + C` on `0 < η ≤ 1`, its right-tail
-  extension, and the `1 + χ` and `3-4-1` logarithmic-derivative
-  inequalities.
+* {forward}`DirichletCharacter.logDeriv_LFunction_eq_neg_LSeries`:
+  $`L'/L(s, \chi) = -\sum \chi(n) \Lambda(n) / n^s`.
+* {forward}`DirichletCharacter.summable_prime_mul_log_div_cpow`: the prime series converges.
+* {forward}`DirichletCharacter.logDeriv_LFunction_add_tsum_prime_eq`: $`L'/L` plus the prime series
+  is minus the higher-prime-power part of the twisted von Mangoldt series.
+* {forward}`DirichletCharacter.norm_logDeriv_LFunction_add_tsum_prime_le` and
+  {forward}`DirichletCharacter.exists_norm_logDeriv_LFunction_add_tsum_prime_le`: the uniform bound.
+* {forward}`DirichletCharacter.abs_re_logDeriv_LFunction_add_tsum_prime_le`: the real-part form at
+  real arguments.
+* {forward}`DirichletCharacter.im_logDeriv_LFunction_ofReal`: $`L'/L(\sigma, \chi)` is real for a
+  real-valued character.
+* {forward}`DirichletCharacter.norm_term_twist_vonMangoldt` and
+  {forward}`DirichletCharacter.re_term_twist_vonMangoldt_add`: norm and real-part formulas for terms
+  of the twisted von Mangoldt series.
+* {forward}`DirichletCharacter.abscissaOfAbsConv_twist_vonMangoldt_le_one` and
+  {forward}`DirichletCharacter.norm_add_term_twist_vonMangoldt_le`: absolute convergence of the
+  twisted series right of $`\operatorname{re} s = 1`, and the termwise comparison of the $`\chi` and
+  $`\chi\psi` terms with the principal and $`\psi` terms for a real-valued $`\psi`.
+* {forward}`DirichletCharacter.norm_logDeriv_LFunction_le_of_le_re`,
+  {forward}`DirichletCharacter.norm_logDeriv_LFunction_le`,
+  {forward}`DirichletCharacter.exists_norm_logDeriv_LFunction_one_add_le`,
+  {forward}`DirichletCharacter.neg_re_logDeriv_LFunction_le_max_mul_of_bound_on_left`,
+  {forward}`DirichletCharacter.re_logDeriv_riemannZeta_add_re_logDeriv_LFunction_nonpos`, and
+  {forward}`DirichletCharacter.threeFourOne_re_logDeriv_riemannZeta_LFunction_nonpos`: the
+  half-plane triangle inequality, its pole bound $`\|L'/L(1 + \eta, \chi)\| \le \eta^{-1} + C` on
+  $`0 < \eta \le 1`, its right-tail extension, and the $`1 + \chi` and $`3-4-1`
+  logarithmic-derivative inequalities.
 -/
 
 public section
@@ -78,8 +83,8 @@ namespace DirichletCharacter
 
 variable {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ}
 
-/-- The norm of the `n`-th term of the twisted von Mangoldt Dirichlet series is
-`‖χ n‖ * Λ n / n ^ s.re` (including `n = 0`, where both sides are `0`). -/
+/-- The norm of the {lean}`n`-th term of the twisted von Mangoldt Dirichlet series is
+{lean}`‖χ n‖ * Λ n / n ^ s.re` (including $`n = 0`, where both sides are $`0`). -/
 theorem norm_term_twist_vonMangoldt (n : ℕ) :
     ‖term (↗χ * ↗Λ) s n‖ = ‖χ n‖ * Λ n / (n : ℝ) ^ s.re := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -87,8 +92,9 @@ theorem norm_term_twist_vonMangoldt (n : ℕ) :
   rw [norm_term_eq]
   simp [hn, abs_of_nonneg vonMangoldt_nonneg]
 
-/-- At `s = σ + u` with real `σ`, the real part of the `n`-th twisted von Mangoldt term factors
-out the real weight `Λ n / n ^ σ` (including `n = 0`, where both sides are `0`). -/
+/-- At $`s = \sigma + u` with real {lean}`σ`, the real part of the {lean}`n`-th twisted von Mangoldt
+term factors out the real weight {lean}`Λ n / n ^ σ` (including $`n = 0`, where both sides are
+$`0`). -/
 theorem re_term_twist_vonMangoldt_add (σ : ℝ) (u : ℂ) (n : ℕ) :
     (term (↗χ * ↗Λ) (σ + u) n).re =
       (Λ n / (n : ℝ) ^ σ) * (χ n * (n : ℂ) ^ (-u)).re := by
@@ -120,9 +126,9 @@ theorem abscissaOfAbsConv_twist_vonMangoldt_le_one (χ : DirichletCharacter ℂ 
 
 open scoped ComplexOrder in
 omit χ in
-/-- For a character `ψ` with `ψ n` real, the `n`-th terms of the twisted von Mangoldt series for
-`χ` and `χψ` at `s` have sum of norm at most the real part of the sum of the terms for the
-principal character and `ψ` at any real `σ ≤ re s`. -/
+/-- For a character {lean}`ψ` with {lean}`ψ n` real, the {lean}`n`-th terms of the twisted von
+Mangoldt series for {lean}`χ` and $`\chi\psi` at {lean}`s` have sum of norm at most the real part of
+the sum of the terms for the principal character and {lean}`ψ` at any real $`\sigma \le re s`. -/
 theorem norm_add_term_twist_vonMangoldt_le (χ ψ : DirichletCharacter ℂ N)
     {σ : ℝ} {s : ℂ} (hs : σ ≤ s.re) (n : ℕ) (hψ : (ψ n).im = 0) :
     ‖term (↗χ * ↗Λ) s n + term (↗(χ * ψ) * ↗Λ) s n‖ ≤
@@ -153,8 +159,8 @@ theorem norm_add_term_twist_vonMangoldt_le (χ ψ : DirichletCharacter ℂ N)
     _ ≤ ‖term A σ n‖ := norm_term_le_of_re_le_re A (by simpa using hs) n
     _ = (term A σ n).re := (Complex.re_eq_norm.mpr (term_nonneg hA σ)).symm
 
-/-- On `1 ≤ re s`, the terms of the twisted von Mangoldt series at non-prime `n` are bounded by
-`Λ n / n`, independently of the character and of `s`. -/
+/-- On $`1 \le re s`, the terms of the twisted von Mangoldt series at non-prime {lean}`n` are
+bounded by {lean}`Λ n / n`, independently of the character and of {lean}`s`. -/
 theorem norm_term_twist_vonMangoldt_nonprime_le (hs : 1 ≤ s.re) (n : ℕ) :
     ‖if n.Prime then 0 else term (↗χ * ↗Λ) s n‖ ≤ (if n.Prime then 0 else Λ n) / n := by
   split_ifs with hn
@@ -187,13 +193,13 @@ private theorem hasSum_prime_mul_log_div_cpow (hs : 1 < s.re) :
   · exact ite_eq_right fun h ↦ (hn ⟨⟨n, h⟩, rfl⟩).elim
   · simp [p.prop, term_of_ne_zero p.prop.ne_zero, vonMangoldt_apply_prime p.prop]
 
-/-- For `1 < re s`, the prime series `∑ₚ χ(p) log p / p ^ s` converges. -/
+/-- For $`1 < \operatorname{re} s`, the prime series $`\sum_p \chi(p) \log p / p^s` converges. -/
 theorem summable_prime_mul_log_div_cpow (hs : 1 < s.re) :
     Summable fun p : Nat.Primes ↦ χ p * Real.log p / (p : ℂ) ^ s :=
   (χ.hasSum_prime_mul_log_div_cpow hs).summable
 
-/-- `χ p * log p / p ^ s` vanishes for every natural number `p` dividing the level, in particular
-at the primes dividing the level. -/
+/-- {lean}`χ p * log p / p ^ s` vanishes for every natural number {lean}`p` dividing the level, in
+particular at the primes dividing the level. -/
 theorem prime_mul_log_div_cpow_eq_zero_of_dvd {p : ℕ} (hpN : p ∣ N) (s : ℂ) :
     χ p * Real.log p / (p : ℂ) ^ s = 0 := by
   rcases eq_or_ne p 1 with rfl | hp1
@@ -202,15 +208,15 @@ theorem prime_mul_log_div_cpow_eq_zero_of_dvd {p : ℕ} (hpN : p ∣ N) (s : ℂ
     rw [MulChar.map_nonunit _ fun hu ↦
       hp1 (((ZMod.isUnit_iff_coprime p N).mp hu).eq_one_of_dvd hpN), zero_mul, zero_div]
 
-/-- For `1 < re s`, the logarithmic derivative of `L(s, χ)` is minus the twisted von Mangoldt
-series `∑ χ(n) Λ(n) / n ^ s`. -/
+/-- For $`1 < \operatorname{re} s`, the logarithmic derivative of $`L(s, \chi)` is minus the twisted
+von Mangoldt series $`\sum \chi(n) \Lambda(n) / n^s`. -/
 theorem logDeriv_LFunction_eq_neg_LSeries [NeZero N] (hs : 1 < s.re) :
     logDeriv (LFunction χ) s = -LSeries (↗χ * ↗Λ) s := by
   rw [logDeriv_apply, deriv_LFunction_eq_deriv_LSeries χ hs, LFunction_eq_LSeries χ hs,
     LSeries_twist_vonMangoldt_eq χ hs, neg_div, neg_neg]
 
-/-- For `1 < re s`, the logarithmic derivative of `L(s, χ)` plus the prime series is minus the
-part of the twisted von Mangoldt series at the higher prime powers. -/
+/-- For $`1 < \operatorname{re} s`, the logarithmic derivative of $`L(s, \chi)` plus the prime
+series is minus the part of the twisted von Mangoldt series at the higher prime powers. -/
 theorem logDeriv_LFunction_add_tsum_prime_eq [NeZero N] (hs : 1 < s.re) :
     logDeriv (LFunction χ) s + ∑' p : Nat.Primes, χ p * Real.log p / (p : ℂ) ^ s =
       -∑' n, if n.Prime then 0 else term (↗χ * ↗Λ) s n := by
@@ -223,9 +229,10 @@ theorem logDeriv_LFunction_add_tsum_prime_eq [NeZero N] (hs : 1 < s.re) :
     hsplit]
   ring
 
-/-- **Uniform Euler logarithmic derivative.** For `1 < re s`,
-`‖L′/L(s, χ) + ∑ₚ χ(p) log p / p ^ s‖` is at most `∑ₙ (if n is prime then 0 else Λ(n)) / n`,
-a constant independent of the level, the character and `s`. -/
+/-- *Uniform Euler logarithmic derivative.* For $`1 < \operatorname{re} s`,
+$`\|L'/L(s, \chi) + \sum_p \chi(p) \log p / p^s\|` is at most
+$`\sum_n (\text{if } n \text{ is prime then } 0 \text{ else } \Lambda(n)) / n`, a constant
+independent of the level, the character and {lean}`s`. -/
 theorem norm_logDeriv_LFunction_add_tsum_prime_le [NeZero N] (hs : 1 < s.re) :
     ‖logDeriv (LFunction χ) s + ∑' p : Nat.Primes, χ p * Real.log p / (p : ℂ) ^ s‖ ≤
       ∑' n : ℕ, (if n.Prime then 0 else Λ n) / n := by
@@ -233,8 +240,9 @@ theorem norm_logDeriv_LFunction_add_tsum_prime_le [NeZero N] (hs : 1 < s.re) :
   exact tsum_of_norm_bounded vonMangoldt.summable_nonprime_div.hasSum
     (χ.norm_term_twist_vonMangoldt_nonprime_le hs.le)
 
-/-- One absolute constant bounds `‖L′/L(s, χ) + ∑ₚ χ(p) log p / p ^ s‖` for every positive level,
-every Dirichlet character of that level and every `s` with `1 < re s`. -/
+/-- One absolute constant bounds $`\|L'/L(s, \chi) + \sum_p \chi(p) \log p / p^s\|` for every
+positive level, every Dirichlet character of that level and every $`s` with
+$`1 < \operatorname{re} s`. -/
 theorem exists_norm_logDeriv_LFunction_add_tsum_prime_le :
     ∃ C : ℝ, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 < s.re →
       ‖logDeriv (LFunction χ) s + ∑' p : Nat.Primes, χ p * Real.log p / (p : ℂ) ^ s‖ ≤ C :=
@@ -242,21 +250,23 @@ theorem exists_norm_logDeriv_LFunction_add_tsum_prime_le :
 
 /-! ### Real parts at real arguments -/
 
-/-- At real `σ`, the real part of a term of the prime series is `re χ(p) log p / p ^ σ`. -/
+/-- At real {lean}`σ`, the real part of a term of the prime series is
+$`re \chi(p) \log p / p^{\sigma}`. -/
 theorem re_prime_mul_log_div_cpow_ofReal (p : ℕ) (σ : ℝ) :
     (χ p * Real.log p / (p : ℂ) ^ (σ : ℂ)).re = (χ p).re * Real.log p / (p : ℝ) ^ σ := by
   rw [← Complex.ofReal_natCast p, ← Complex.ofReal_cpow p.cast_nonneg, Complex.div_ofReal_re,
     Complex.re_mul_ofReal]
 
-/-- For real `σ > 1`, the real prime series converges. -/
+/-- For real $`\sigma > 1`, the real prime series converges. -/
 theorem summable_prime_re_mul_log_div_rpow {σ : ℝ} (hσ : 1 < σ) :
     Summable fun p : Nat.Primes ↦ (χ p).re * Real.log p / (p : ℝ) ^ σ := by
   simpa only [re_prime_mul_log_div_cpow_ofReal] using
     (Complex.hasSum_re (χ.summable_prime_mul_log_div_cpow (s := σ) (by simpa)).hasSum).summable
 
-/-- **Uniform Euler logarithmic derivative, real form.** For real `σ > 1`,
-`|re L′/L(σ, χ) + ∑ₚ re χ(p) log p / p ^ σ|` is at most the absolute constant
-`∑ₙ (if n is prime then 0 else Λ(n)) / n`. -/
+/-- *Uniform Euler logarithmic derivative, real form.* For real $`\sigma > 1`,
+$`|\operatorname{re} L'/L(\sigma, \chi) + \sum_p \operatorname{re} \chi(p) \log p / p^\sigma|` is at
+most the absolute constant
+$`\sum_n (\text{if } n \text{ is prime then } 0 \text{ else } \Lambda(n)) / n`. -/
 theorem abs_re_logDeriv_LFunction_add_tsum_prime_le [NeZero N] {σ : ℝ} (hσ : 1 < σ) :
     |(logDeriv (LFunction χ) σ).re + ∑' p : Nat.Primes, (χ p).re * Real.log p / (p : ℝ) ^ σ| ≤
       ∑' n : ℕ, (if n.Prime then 0 else Λ n) / n := by
@@ -276,7 +286,7 @@ variable {χ} (hχ : ∀ a, (χ a).im = 0)
 
 include hχ
 
-/-- For a real-valued character, the terms of the prime series at real `σ` are real. -/
+/-- For a real-valued character, the terms of the prime series at real {lean}`σ` are real. -/
 theorem ofReal_re_mul_log_div_rpow (p : ℕ) (σ : ℝ) :
     (((χ p).re * Real.log p / (p : ℝ) ^ σ : ℝ) : ℂ) = χ p * Real.log p / (p : ℂ) ^ (σ : ℂ) := by
   rw [Complex.ofReal_div, Complex.ofReal_mul, Complex.ofReal_cpow p.cast_nonneg,
@@ -284,7 +294,7 @@ theorem ofReal_re_mul_log_div_rpow (p : ℕ) (σ : ℝ) :
   congr 2
   exact Complex.ext rfl (hχ p).symm
 
-/-- For a real-valued character, the complex prime series at real `σ` is the cast of the real
+/-- For a real-valued character, the complex prime series at real {lean}`σ` is the cast of the real
 prime series. -/
 theorem ofReal_tsum_prime_re_mul_log_div_rpow (σ : ℝ) :
     ((∑' p : Nat.Primes, (χ p).re * Real.log p / (p : ℝ) ^ σ : ℝ) : ℂ) =
@@ -292,8 +302,8 @@ theorem ofReal_tsum_prime_re_mul_log_div_rpow (σ : ℝ) :
   rw [Complex.ofReal_tsum]
   exact tsum_congr fun p ↦ ofReal_re_mul_log_div_rpow hχ p σ
 
-/-- For a real-valued character and real `σ > 1`, the logarithmic derivative `L′/L(σ, χ)` is
-real. -/
+/-- For a real-valued character and real $`\sigma > 1`, the logarithmic derivative
+$`L'/L(\sigma, \chi)` is real. -/
 theorem im_logDeriv_LFunction_ofReal [NeZero N] {σ : ℝ} (hσ : 1 < σ) :
     (logDeriv (LFunction χ) σ).im = 0 := by
   have hs : 1 < (σ : ℂ).re := by simpa
@@ -310,8 +320,9 @@ end Real
 
 /-! ### Nonpositive combinations -/
 
-/-- **Triangle-inequality bound for `L′/L` against `-ζ′/ζ`.** For every Dirichlet character `χ` of
-positive level, `1 < σ` and `σ ≤ s.re`, `‖L′/L(s, χ)‖ ≤ -Re (ζ′/ζ(σ))`. -/
+/-- *Triangle-inequality bound for $`L'/L` against $`-\zeta'/\zeta`.* For every Dirichlet character
+{lean}`χ` of positive level, $`1 < \sigma` and {lean}`σ ≤ s.re`,
+$`\|L'/L(s, \chi)\| \le -\operatorname{Re} (\zeta'/\zeta(\sigma))`. -/
 theorem norm_logDeriv_LFunction_le_of_le_re [NeZero N] {σ : ℝ} (hσ : 1 < σ) (hs : σ ≤ s.re) :
     ‖logDeriv (LFunction χ) s‖ ≤ -(logDeriv riemannZeta σ).re := by
   set χ₀ : DirichletCharacter ℂ 1 := 1
@@ -335,15 +346,15 @@ theorem norm_logDeriv_LFunction_le_of_le_re [NeZero N] {σ : ℝ} (hσ : 1 < σ)
     χ.logDeriv_LFunction_eq_neg_LSeries hs', norm_neg, Complex.neg_re, neg_neg, LSeries, LSeries]
   exact tsum_of_norm_bounded (Complex.hasSum_re S₀.hasSum) hterm₀
 
-/-- For every Dirichlet character `χ` of positive level and `1 < s.re`,
-`‖L′/L(s, χ)‖ ≤ -Re (ζ′/ζ(s.re))`. -/
+/-- For every Dirichlet character {lean}`χ` of positive level and {lean}`1 < s.re`,
+$`\|L'/L(s, \chi)\| \le -\operatorname{Re}(\zeta'/\zeta(\operatorname{re} s))`. -/
 theorem norm_logDeriv_LFunction_le [NeZero N] (hs : 1 < s.re) :
     ‖logDeriv (LFunction χ) s‖ ≤ -(logDeriv riemannZeta s.re).re :=
   χ.norm_logDeriv_LFunction_le_of_le_re hs le_rfl
 
-/-- **The pole bound for `L′/L` right of `1`.** One absolute constant `C ≥ 0` satisfies
-`‖L′/L(1 + η, χ)‖ ≤ η⁻¹ + C` for every Dirichlet character `χ` of every positive level, principal
-or not, and every `0 < η ≤ 1`. -/
+/-- *The pole bound for $`L'/L` right of $`1`.* One absolute constant $`C \ge 0` satisfies
+$`\|L'/L(1 + \eta, \chi)\| \le \eta^{-1} + C` for every Dirichlet character $`\chi` of every
+positive level, principal or not, and every $`0 < \eta \le 1`. -/
 theorem exists_norm_logDeriv_LFunction_one_add_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) {η : ℝ}, 0 < η → η ≤ 1 →
       ‖logDeriv (LFunction χ) (1 + η)‖ ≤ η⁻¹ + C := by
@@ -354,10 +365,11 @@ theorem exists_norm_logDeriv_LFunction_one_add_le :
   push_cast at h
   exact h.trans (hζ hη hη₁)
 
-/-- Extending an upper bound `-(logDeriv (LFunction χ) s).re ≤ A₀ * M` from `s.re ≤ σ₀`
-(`1 < σ₀`) to arbitrary `s : ℂ` via the Dirichlet-series comparison
-`‖L′/L(s, χ)‖ ≤ -Re (ζ′/ζ(σ₀))` on `σ₀ ≤ s.re`: given `0 < M₀ ≤ M`, this yields
-`-(logDeriv (LFunction χ) s).re ≤ max A₀ (-(logDeriv riemannZeta σ₀).re / M₀) * M`. -/
+/-- Extending an upper bound {lean}`-(logDeriv (LFunction χ) s).re ≤ A₀ * M` from {lean}`s.re ≤ σ₀`
+($`1 < \sigma_0`) to arbitrary $`s : \mathbb{C}` via the Dirichlet-series comparison
+$`\|L'/L(s, \chi)\| \le -\operatorname{Re} (\zeta'/\zeta(\sigma_0))` on {lean}`σ₀ ≤ s.re`: given
+$`0 < M_0 \le M`, this yields
+{lean}`-(logDeriv (LFunction χ) s).re ≤ max A₀ (-(logDeriv riemannZeta σ₀).re / M₀) * M`. -/
 theorem neg_re_logDeriv_LFunction_le_max_mul_of_bound_on_left [NeZero N] {σ₀ A₀ M₀ M : ℝ}
     (hσ₀ : 1 < σ₀) (hM₀ : 0 < M₀) (hM : M₀ ≤ M)
     (hre : s.re ≤ σ₀ → -(logDeriv (LFunction χ) s).re ≤ A₀ * M) :
@@ -373,16 +385,18 @@ theorem neg_re_logDeriv_LFunction_le_max_mul_of_bound_on_left [NeZero N] {σ₀ 
     exact htail.trans ((TauCeti.le_div_mul_of_le hC₀ hM₀ hM).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hMnonneg))
 
-/-- **The `1 + χ` logarithmic-derivative inequality.** For every Dirichlet character `χ` of
-positive level and `1 < s.re`, `Re (ζ′/ζ(s.re)) + Re (L′/L(s, χ)) ≤ 0`. -/
+/-- *The $`1 + \chi` logarithmic-derivative inequality.* For every Dirichlet character {lean}`χ` of
+positive level and {lean}`1 < s.re`,
+$`\operatorname{Re}(\zeta'/\zeta(\operatorname{re} s)) + \operatorname{Re}(L'/L(s, \chi)) \le 0`. -/
 theorem re_logDeriv_riemannZeta_add_re_logDeriv_LFunction_nonpos [NeZero N] (hs : 1 < s.re) :
     (logDeriv riemannZeta s.re).re + (logDeriv (LFunction χ) s).re ≤ 0 := by
   linarith [(le_abs_self _).trans ((Complex.abs_re_le_norm _).trans
     (χ.norm_logDeriv_LFunction_le hs))]
 
-/-- **The `3-4-1` logarithmic-derivative inequality.** For every Dirichlet character `χ` of
-positive level, real `σ > 1` and real `t`,
-`3 Re (ζ′/ζ(σ)) + 4 Re (L′/L(σ + i t, χ)) + Re (L′/L(σ + 2 i t, χ²)) ≤ 0`. -/
+/-- *The $`3-4-1` logarithmic-derivative inequality.* For every Dirichlet character {lean}`χ` of
+positive level, real $`\sigma > 1` and real {lean}`t`,
+$`3 \operatorname{Re} (\zeta'/\zeta(\sigma)) + 4 \operatorname{Re} (L'/L(\sigma + i t, \chi)) + \operatorname{Re} (L'/L(\sigma + 2 i t, \chi^2)) \le 0`.
+-/
 theorem threeFourOne_re_logDeriv_riemannZeta_LFunction_nonpos [NeZero N] {σ : ℝ}
     (hσ : 1 < σ) (t : ℝ) :
     3 * (logDeriv riemannZeta σ).re + 4 * (logDeriv (LFunction χ) (σ + t * Complex.I)).re +

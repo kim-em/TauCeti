@@ -15,41 +15,48 @@ import TauCeti.LinearAlgebra.LinearIndependent.Unitriangular
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Properness
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many wedge domains for all large levels
 
-Let `approxDomain S₀ L c Q` be the approximation domains of forms `L` independent at the
-infinite places and at `S₀`, with exponents of weight at most `-ε < 0`, and let `N = card ι`. At a
-level `Q` where the domain spans a subspace of rank `R` with `0 < R < N`, a large jump of the
-successive minima `μ` at some `k ∈ [R, N)` and Evertse's lemma put the Plücker vectors of the
-`(N - k)`-subfamilies of the corrected minimal vectors meeting the first `k` into the wedge domain
-`S(Q)`, the approximation domain of the wedge forms with the exponents
-`wedgeExponent c (N - k) k σ μ C Q`, whose weight is at most `-ε / (2 N²)` for large `Q`
-(`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms` and
-`TauCeti.NumberField.eventually_approxWeight_wedgeExponent_le`).
+Let $`\operatorname{approxDomain}(S_0, L, c, Q)` be the approximation domains of forms $`L`
+independent at the infinite places and at $`S_0`, with exponents of weight at most
+$`-\varepsilon < 0`, and let $`N = \operatorname{card} \iota`. At a level $`Q` where the domain
+spans a subspace of rank $`R` with $`0 < R < N`, a large jump of the successive minima $`\mu` at
+some $`k \in [R, N)` and Evertse's lemma put the Plücker vectors of the $`(N - k)`-subfamilies of
+the corrected minimal vectors meeting the first $`k` into the wedge domain $`S(Q)`, the
+approximation domain of the wedge forms with the exponents
+$`\operatorname{wedgeExponent}(c, N - k, k, \sigma, \mu, C, Q)`, whose weight is at most
+$`-\varepsilon / (2 N^2)` for large $`Q`
+({name}`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms` and
+{name}`TauCeti.NumberField.eventually_approxWeight_wedgeExponent_le`).
 
-These exponents move with `Q`, through the minima and through `logb Q C`. This file replaces them
-by finitely many systems independent of `Q`, so that results about the approximation domains of
-one fixed system, at all levels, apply to the wedge domains. The base-`Q` logarithms of the
-minima lie in a fixed interval `[-B, B]`
-(`TauCeti.NumberField.exists_pos_forall_rpow_le_successiveMinimum_le`), so rounding them up to a
-mesh `γ` leaves finitely many values (`TauCeti.exists_finset_forall_exists_le_lt_add`), and
-`logb Q C` is replaced by `2 γ` once it is at most `γ` in absolute value. At an infinite place
-the rounded exponent of a `p`-subset exceeds the wedge exponent by at least `0` and at most
-`(p + 4) γ`, so for small `γ` the rounded system has weight at most `-ε / (4 N²)`, and since a
-domain grows with its exponents (`TauCeti.NumberField.approxDomain_mono`) the Plücker vectors lie
-in its domain at level `Q` (`TauCeti.NumberField.exists_finset_forall_plucker_mem_approxDomain`).
-The span of the first `k` corrected vectors contains the domain, and it is recovered from the
-wedge span (`TauCeti.recoverSpan_wedgeSpan`). Each rounded system has negative weight, so above a
-level its domain spans a proper subspace (`TauCeti.NumberField.eventually_approxSpan_ne_top`);
-since it contains the Plücker vectors of the `p`-subfamilies of a basis meeting the first `k`,
-that subspace is their wedge span, a hyperplane. Hence above a level every domain of positive rank
-lies in the subspace recovered from a hyperplane spanned by the domain of one of finitely many
-fixed wedge systems, at the same level
-(`TauCeti.NumberField.exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan`). Finiteness of
-the hyperplanes such a fixed system spans at all levels therefore gives finitely many subspaces
-containing all the domains.
+These exponents move with $`Q`, through the minima and through $`\operatorname{logb}(Q, C)`. This
+file replaces them by finitely many systems independent of $`Q`, so that results about the
+approximation domains of one fixed system, at all levels, apply to the wedge domains. The base-$`Q`
+logarithms of the minima lie in a fixed interval $`[-B, B]`
+({name}`TauCeti.NumberField.exists_pos_forall_rpow_le_successiveMinimum_le`), so rounding them up to
+a mesh $`\gamma` leaves finitely many values
+({name}`TauCeti.exists_finset_forall_exists_le_lt_add`), and $`\operatorname{logb}(Q, C)` is
+replaced by $`2 \gamma` once it is at most $`\gamma` in absolute value. At an infinite place the
+rounded exponent of a $`p`-subset exceeds the wedge exponent by at least $`0` and at most
+$`(p + 4) \gamma`, so for small $`\gamma` the rounded system has weight at most
+$`-\varepsilon / (4 N^2)`, and since a domain grows with its exponents
+({name}`TauCeti.NumberField.approxDomain_mono`) the Plücker vectors lie in its domain at level $`Q`
+({forward}`TauCeti.NumberField.exists_finset_forall_plucker_mem_approxDomain`). The span of the
+first $`k` corrected vectors contains the domain, and it is recovered from the wedge span
+({name}`TauCeti.recoverSpan_wedgeSpan`). Each rounded system has negative weight, so above a level
+its domain spans a proper subspace ({name}`TauCeti.NumberField.eventually_approxSpan_ne_top`); since
+it contains the Plücker vectors of the $`p`-subfamilies of a basis meeting the first $`k`, that
+subspace is their wedge span, a hyperplane. Hence above a level every domain of positive rank lies
+in the subspace recovered from a hyperplane spanned by the domain of one of finitely many fixed
+wedge systems, at the same level
+({forward}`TauCeti.NumberField.exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan`).
+Finiteness of the hyperplanes such a fixed system spans at all levels therefore gives finitely many
+subspaces containing all the domains.
 
 The rounded systems are indexed by the rounded logarithms and by a bijection at each infinite
 place, so their number depends on the number of infinite places; the statement asserts only that
@@ -57,18 +64,18 @@ they are finitely many.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_finset_forall_plucker_mem_approxDomain`: above a level, the Plücker
-  vectors of the corrected minimal vectors lie in the domain of one of finitely many systems of
-  wedge exponents of negative weight, fixed for each exterior degree.
-* `TauCeti.NumberField.exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan`: above a level,
-  every domain is `0` or lies in the subspace recovered from the hyperplane spanned by the domain
-  of one of finitely many wedge systems of negative weight.
+* {forward}`TauCeti.NumberField.exists_finset_forall_plucker_mem_approxDomain`: above a level, the
+  Plücker vectors of the corrected minimal vectors lie in the domain of one of finitely many systems
+  of wedge exponents of negative weight, fixed for each exterior degree.
+* {forward}`TauCeti.NumberField.exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan`: above a
+  level, every domain is $`0` or lies in the subspace recovered from the hyperplane spanned by the
+  domain of one of finitely many wedge systems of negative weight.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.30–7.5.33.
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compositio Math. 101
   (1996), 225–311, Lemma 18.
 -/
 
@@ -79,9 +86,10 @@ open scoped Pointwise
 
 namespace TauCeti.NumberField
 
-/-- Rounding the base-`Q` logarithms of the minima up by less than `γ`, and replacing `logb Q C`
-by `2 γ` where `|logb Q C| ≤ γ`, raises the archimedean wedge exponent of a `p`-subset, `0 < p`,
-by at least `0` and at most `(p + 4) γ`. The minima attached to `T` are the `μ (f t)`. -/
+/-- Rounding the base-{lean}`Q` logarithms of the minima up by less than {lean}`γ`, and replacing
+$`\operatorname{logb}(Q, C)` by $`2 \gamma` where $`|\operatorname{logb}(Q, C)| \le \gamma`, raises
+the archimedean wedge exponent of a {lean}`p`-subset, $`0 < p`, by at least $`0` and at most
+$`(p + 4) \gamma`. The minima attached to {lean}`T` are the $`\mu(f(t))`. -/
 private theorem logb_wedgeGain_le_and_le {ι : Type*} {Q C γ : ℝ} {μ a : ℕ → ℝ} {N k p : ℕ}
     {f : ι → ℕ} {T : Finset ι} [Decidable (∀ t ∈ T, k ≤ f t)] (hC : 0 < C)
     (hCγ : |Real.logb Q C| ≤ γ) (hμ : ∀ l < N, 0 < μ l)
@@ -118,10 +126,11 @@ private theorem logb_wedgeGain_le_and_le {ι : Type*} {Q C γ : ℝ} {μ a : ℕ
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- The wedge exponents with the base-`Q` logarithms of the minima replaced by fixed values `a`
-and `logb Q C` by `γ`. At an infinite place `w`, the exponent of `T` is
-`∑ t ∈ T, c w t + γ + ∑ t ∈ T, a ((τ w).symm t)`, plus `a (k - 1) - a k` when every
-`(τ w).symm t` is at least `k`; at every other absolute value it is `∑ t ∈ T, c v t`. -/
+/-- The wedge exponents with the base-$`Q` logarithms of the minima replaced by fixed values
+{lean}`a` and $`\operatorname{logb}(Q, C)` by {lean}`γ`. At an infinite place $`w`, the exponent of
+$`T` is $`\sum_{t \in T} c(w, t) + \gamma + \sum_{t \in T} a(\tau(w)^{-1}(t))`, plus
+{lean}`a (k - 1) - a k` when every $`\tau(w)^{-1}(t)` is at least {lean}`k`; at every other absolute
+value it is $`\sum_{t \in T} c(v, t)`. -/
 private noncomputable def gridExponent (c : AbsoluteValue K ℝ → ι → ℝ) (p k : ℕ)
     (τ : InfinitePlace K → Fin (Fintype.card ι) ≃ ι) (a : ℕ → ℝ) (γ : ℝ) :
     AbsoluteValue K ℝ → Set.powersetCard ι p → ℝ :=
@@ -150,9 +159,9 @@ private theorem gridExponent_of_isNonarchimedean {v : AbsoluteValue K ℝ} (hv :
   have h : ¬∃ w : InfinitePlace K, w.val = v := fun ⟨w, hw⟩ ↦ w.not_isNonarchimedean (hw ▸ hv)
   rw [gridExponent, dite_eq_right_of_eq_false (eq_false h), add_zero]
 
-/-- The rounded exponents dominate the wedge exponents, and exceed them at the infinite places by
-at most `(p + 4) γ`, when the rounded logarithms `a` and the bijections `τ` match the minima `μ`
-and the bijections `σ` at the infinite places. -/
+/-- The rounded exponents dominate the wedge exponents, and exceed them at the infinite places by at
+most $`(p + 4) \gamma`, when the rounded logarithms {lean}`a` and the bijections {lean}`τ` match the
+minima {lean}`μ` and the bijections {lean}`σ` at the infinite places. -/
 private theorem wedgeExponent_le_gridExponent_and_le
     {σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι} {μ : ℕ → ℝ} {C Q : ℝ} (hC : 0 < C)
     (hCγ : |Real.logb Q C| ≤ γ)
@@ -171,8 +180,10 @@ private theorem wedgeExponent_le_gridExponent_and_le
   -- The two sides decide the same top-block condition, through possibly different instances.
   constructor <;> split_ifs at h ⊢ <;> linarith [h.1, h.2]
 
-/-- The weight of the rounded exponents exceeds that of the wedge exponents by at most `δ`, for any
-`δ ≥ [K : ℚ] · 2 ^ card ι · (card ι + 4) · γ`. -/
+/-- The weight of the rounded exponents exceeds that of the wedge exponents by at most {lean}`δ`,
+for any
+$`\delta \ge [K : \mathbb{Q}] \cdot 2^{\operatorname{card} \iota} \cdot (\operatorname{card} \iota + 4) \cdot \gamma`.
+-/
 private theorem approxWeight_gridExponent_le {S₀ : Finset (FinitePlace K)}
     {σ : AbsoluteValue K ℝ → Fin (Fintype.card ι) ≃ ι} {μ : ℕ → ℝ} {C Q δ : ℝ}
     (hC : 0 < C) (hCγ : |Real.logb Q C| ≤ γ) (hμ : ∀ l < Fintype.card ι, 0 < μ l)
@@ -213,9 +224,10 @@ private theorem approxWeight_gridExponent_le {S₀ : Finset (FinitePlace K)}
   rw [mul_assoc, mul_assoc, mul_assoc]
   gcongr
 
-/-- Above a level, `1 < Q`, `|logb Q C| ≤ γ`, and the base-`Q` logarithms of the first `card ι`
-successive minima of the domain lie in `[-B, B]`, `B = card ι · (A + 1) / [K : ℚ]` with `A` the
-absolute weight of `c`. -/
+/-- Above a level, $`1 < Q`, $`|\operatorname{logb}(Q, C)| \le \gamma`, and the base-$`Q` logarithms
+of the first $`\operatorname{card} \iota` successive minima of the domain lie in $`[-B, B]`,
+$`B = \operatorname{card} \iota \cdot (A + 1) / [K : \mathbb{Q}]` with $`A` the absolute weight of
+{lean}`c`. -/
 private theorem eventually_abs_logb_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -239,8 +251,9 @@ private theorem eventually_abs_logb_le {S₀ : Finset (FinitePlace K)}
   · simpa [Real.logb_rpow hQ₀ hQ.ne'] using
       Real.logb_le_logb_of_le hQ (successiveMinimum_approx_pos hLinf hLfin c hQ₀ hl) h₂
 
-/-- The domain is spanned by its first `R` minimal vectors, so for `R ≤ k < card ι` the first `k`
-vectors of a triangular correction of them span a subspace containing it. -/
+/-- The domain is spanned by its first $`R` minimal vectors, so for
+$`R \le k < \operatorname{card} \iota` the first {lean}`k` vectors of a triangular correction of
+them span a subspace containing it. -/
 private theorem approxSpan_le_span_image_of_sub_mem_span {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -260,12 +273,15 @@ private theorem approxSpan_le_span_image_of_sub_mem_span {S₀ : Finset (FiniteP
   exact Submodule.span_mono (Set.image_mono fun j hj ↦
     Fin.lt_def.2 (lt_of_lt_of_le (Set.mem_ofPred.1 hj) hRk))
 
-/-- **The wedge construction at a large jump.** There is `C > 0`, depending only on `K` and `ι`,
-such that at a level `Q > 1` where the domain has rank `R` with `0 < R < card ι`, for minimal
-vectors `x`, some `k ∈ [R, card ι)` carries the jump `(μ (k - 1) / μ k) ^ card ι ≤ μ (card ι - 1)⁻¹`
-of the minima `μ`, and triangular corrections `y` of `x` whose first `k` vectors span a subspace
-containing the domain have the Plücker vectors of their `(card ι - k)`-subfamilies meeting the
-first `k` in the wedge domain `S(Q)`. -/
+/-- *The wedge construction at a large jump.* There is $`C > 0`, depending only on {lean}`K` and
+{lean}`ι`, such that at a level $`Q > 1` where the domain has rank $`R` with
+$`0 < R < \operatorname{card} \iota`, for minimal vectors $`x`, some
+$`k \in [R, \operatorname{card} \iota)` carries the jump
+$`(\mu(k - 1) / \mu(k))^{\operatorname{card} \iota} \le \mu(\operatorname{card} \iota - 1)^{-1}` of
+the minima $`\mu`, and triangular corrections $`y` of $`x` whose first $`k` vectors span a subspace
+containing the domain have the Plücker vectors of their
+$`(\operatorname{card} \iota - k)`-subfamilies meeting the first $`k` in the wedge domain $`S(Q)`.
+-/
 private theorem exists_jump_plucker_mem_approxDomain [LinearOrder ι] :
     ∃ C : ℝ, 0 < C ∧ ∀ {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)},
       (∀ v : InfinitePlace K, LinearIndependent K (L v.val)) →
@@ -311,17 +327,19 @@ private theorem exists_jump_plucker_mem_approxDomain [LinearOrder ι] :
     approxSpan_le_span_image_of_sub_mem_span hLinf hLfin c hQ0 hx hxΛ hxB hspan hRk hkN,
     hmem k (Fintype.card ι - k)⟩
 
-/-- **Finitely many wedge domains of negative weight above a level** (Bombieri–Gubler
-7.5.30–7.5.32; Evertse 1996, Lemma 18). Let the forms `L` be linearly independent at the infinite
-places and at `S₀`, let `N = card ι`, and let `approxWeight S₀ c ≤ -ε < 0`. There are a level `Q₀`
-and, for each exterior degree `p`, a finite set `𝒞 p` of exponent systems of the `p`-th wedge
-forms, each of weight at most `-ε / (4 N²)`, with the following property. Let `Q ≥ Q₀` be a level
-at which the domain spans a subspace of rank `R` with `0 < R < N`, and let `x l` be linearly
-independent vectors of `approxModule S₀ L c Q` realizing its successive minima over `K`. Then for
-some `k` with `R ≤ k < N` there are a system `c' ∈ 𝒞 (N - k)` and triangular corrections `y` of
-`x` whose first `k` vectors span a subspace containing the domain, such that the Plücker vector of
-every `(N - k)`-subfamily of `y` meeting the first `k` vectors lies in
-`approxDomain S₀ (fun v ↦ wedgeForms (L v) (N - k)) c' Q`. -/
+/-- *Finitely many wedge domains of negative weight above a level* (Bombieri–Gubler 7.5.30–7.5.32;
+Evertse 1996, Lemma 18). Let the forms {lean}`L` be linearly independent at the infinite places and
+at {lean}`S₀`, let $`N = \operatorname{card} \iota`, and let
+$`\operatorname{approxWeight}(S_0, c) \le -\varepsilon < 0`. There are a level $`Q_0` and, for each
+exterior degree $`p`, a finite set $`\mathcal{C} p` of exponent systems of the $`p`-th wedge forms,
+each of weight at most $`-\varepsilon / (4 N^2)`, with the following property. Let $`Q \ge Q_0` be a
+level at which the domain spans a subspace of rank $`R` with $`0 < R < N`, and let $`x(l)` be
+linearly independent vectors of $`\operatorname{approxModule}(S_0, L, c, Q)` realizing its
+successive minima over {lean}`K`. Then for some $`k` with $`R \le k < N` there are a system
+$`c' \in \mathcal{C} (N - k)` and triangular corrections $`y` of $`x` whose first $`k` vectors span
+a subspace containing the domain, such that the Plücker vector of every $`(N - k)`-subfamily of $`y`
+meeting the first $`k` vectors lies in
+$`\operatorname{approxDomain}(S_0, v \mapsto \operatorname{wedgeForms}(L(v), N - k), c', Q)`. -/
 theorem exists_finset_forall_plucker_mem_approxDomain [LinearOrder ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -392,14 +410,16 @@ theorem exists_finset_forall_plucker_mem_approxDomain [LinearOrder ι]
     field_simp
     ring
 
-/-- **Domains above a level are recovered from hyperplanes of finitely many wedge systems**
-(Bombieri–Gubler 7.5.30–7.5.33; Evertse 1996, Lemma 18). Let the forms `L` be linearly
-independent at the infinite places and at `S₀`, and let `approxWeight S₀ c < 0`. There are a level
-`Q₀` and, for each exterior degree `p`, a finite set `𝒞 p` of exponent systems of negative weight
-for the `p`-th wedge forms, with the following property. At every level `Q ≥ Q₀` either the domain
-of `c` spans `⊥`, or for some `0 < p < card ι` and `c' ∈ 𝒞 p` the domain of `c'` at `Q` spans a
-hyperplane `U` of the space of Plücker coordinates and the domain of `c` at `Q` lies in
-`recoverSpan p U`. That subspace is proper, by `TauCeti.recoverSpan_eq_top_iff`. -/
+/-- *Domains above a level are recovered from hyperplanes of finitely many wedge systems*
+(Bombieri–Gubler 7.5.30–7.5.33; Evertse 1996, Lemma 18). Let the forms {lean}`L` be linearly
+independent at the infinite places and at {lean}`S₀`, and let {lean}`approxWeight S₀ c < 0`. There
+are a level $`Q_0` and, for each exterior degree $`p`, a finite set $`\mathcal{C} p` of exponent
+systems of negative weight for the $`p`-th wedge forms, with the following property. At every level
+$`Q \ge Q_0` either the domain of {lean}`c` spans {lean}`(⊥ : Submodule K (ι → K))`, or for some
+$`0 < p < \operatorname{card} \iota` and $`c' \in \mathcal{C} p` the domain of $`c'` at $`Q` spans a
+hyperplane $`U` of the space of Plücker coordinates and the domain of {lean}`c` at $`Q` lies in
+$`\operatorname{recoverSpan}(p, U)`. That subspace is proper, by
+{name}`TauCeti.recoverSpan_eq_top_iff`. -/
 theorem exists_finset_forall_approxSpan_eq_bot_or_le_recoverSpan [LinearOrder ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

@@ -9,18 +9,22 @@ public import Mathlib.NumberTheory.DirichletCharacter.GaussSum
 public import TauCeti.NumberTheory.DirichletCharacter.IntervalSum
 import TauCeti.NumberTheory.DirichletCharacter.Even
 import TauCeti.NumberTheory.GaussSum.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trigonometric expansions of Dirichlet character sums
 
-Combining `gaussSum_mulShift_of_isPrimitive` with `MulChar.gaussSum_eq_sum_mul_re_of_even`
-and `MulChar.gaussSum_eq_I_mul_sum_mul_im_of_odd` gives
-`DirichletCharacter.Even.intervalSum_mul_gaussSum_eq_sum_re` and
-`DirichletCharacter.Odd.intervalSum_mul_gaussSum_eq_I_mul_sum_im` for primitive characters.
-For the standard additive character, the real and imaginary parts of its values give the
-cosine and sine kernels used in the parity-sensitive Pólya–Vinogradov inequality.
+Combining {name}`gaussSum_mulShift_of_isPrimitive` with
+{name}`MulChar.gaussSum_eq_sum_mul_re_of_even` and
+{name}`MulChar.gaussSum_eq_I_mul_sum_mul_im_of_odd` gives
+{forward}`DirichletCharacter.Even.intervalSum_mul_gaussSum_eq_sum_re` and
+{forward}`DirichletCharacter.Odd.intervalSum_mul_gaussSum_eq_I_mul_sum_im` for primitive characters.
+For the standard additive character, the real and imaginary parts of its values give the cosine and
+sine kernels used in the parity-sensitive Pólya–Vinogradov inequality.
 
-See C. Pomerance, *Remarks on the Pólya–Vinogradov inequality*, equations (8)–(10).
+See C. Pomerance, _Remarks on the Pólya–Vinogradov inequality_, equations (8)–(10).
 -/
 
 public section

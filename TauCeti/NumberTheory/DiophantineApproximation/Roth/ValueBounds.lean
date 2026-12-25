@@ -10,42 +10,50 @@ public import Mathlib.NumberTheory.Height.NumberField
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
 
 import TauCeti.RingTheory.MvPolynomial.Abv.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper and lower bounds for the value of an auxiliary polynomial at a rational point
 
-In the proof of Roth's theorem, an auxiliary polynomial `Q` in `n` variables with partial degrees
-`degreeOf i Q ≤ r i` is evaluated at a point `β ∈ ℚⁿ` whose coordinates are very good rational
-approximations of an algebraic number `α`. Two estimates for `|Q(β)|` then contradict each other.
+In the proof of Roth's theorem, an auxiliary polynomial $`Q` in $`n` variables with partial degrees
+$`\operatorname{degreeOf}(i, Q) \le r(i)` is evaluated at a point $`\beta \in \mathbb{Q}^n` whose
+coordinates are very good rational approximations of an algebraic number $`\alpha`. Two estimates
+for $`|Q(\beta)|` then contradict each other.
 
-* **Lower bound.** If `Q` has integer coefficients and `Q(β) ≠ 0`, then `∏ᵢ den(βᵢ) ^ rᵢ • Q(β)` is
-  a nonzero integer, so `log |Q(β)| ≥ -∑ᵢ rᵢ log den(βᵢ)`.
-* **Upper bound.** Expand `Q(β) = ∑_d (∂^d Q)(a) (β - a)^d` by Taylor's formula at a point `a`
-  where `Q` has weighted index at least `t` with respect to the weights `r`. The terms of
-  weight `∑ᵢ dᵢ / rᵢ < t` vanish. If `|βᵢ - aᵢ| ≤ H(βᵢ) ^ (-κ)` and `rᵢ h(βᵢ) ≥ D`, each of the
-  remaining terms has `∏ᵢ |βᵢ - aᵢ| ^ dᵢ ≤ exp(-κ D t)`, while the Hasse jets `(∂^d Q)(a)` are
-  bounded in terms of the coefficients of `Q`. For coefficients bounded by `B` this gives
-  `|Q(β)| ≤ B (∏ᵢ (rᵢ + 1))² ∏ᵢ (2 max(1, |aᵢ|)) ^ rᵢ exp(-κ D t)`.
+* *Lower bound.* If $`Q` has integer coefficients and $`Q(\beta) \ne 0`, then
+  $`\prod_i \operatorname{den}(\beta_i)^{r_i} \cdot Q(\beta)` is a nonzero integer, so
+  $`\log |Q(\beta)| \ge -\sum_i r_i \log \operatorname{den}(\beta_i)`.
+* *Upper bound.* Expand $`Q(\beta) = \sum_d (\partial^d Q)(a) (\beta - a)^d` by Taylor's formula at
+  a point $`a` where $`Q` has weighted index at least $`t` with respect to the weights $`r`. The
+  terms of weight $`\sum_i d_i / r_i < t` vanish. If $`|\beta_i - a_i| \le H(\beta_i)^{-\kappa}` and
+  $`r_i h(\beta_i) \ge D`, each of the remaining terms has
+  $`\prod_i |\beta_i - a_i|^{d_i} \le \exp(-\kappa D t)`, while the Hasse jets $`(\partial^d Q)(a)`
+  are bounded in terms of the coefficients of $`Q`. For coefficients bounded by $`B` this gives
+  $`|Q(\beta)| \le B \left(\prod_i (r_i + 1)\right)^2 \prod_i (2 \max(1, |a_i|))^{r_i} \exp(-\kappa D t)`.
 
-Here `H` and `h` are Mathlib's multiplicative and logarithmic heights `Height.mulHeight₁` and
-`Height.logHeight₁` on `ℚ`. In Roth's theorem `a` is the diagonal point `(α, …, α)`.
+Here $`H` and $`h` are Mathlib's multiplicative and logarithmic heights {name}`Height.mulHeight₁`
+and {name}`Height.logHeight₁` on $`\mathbb{Q}`. In Roth's theorem $`a` is the diagonal point
+$`(\alpha, \ldots, \alpha)`.
 
 ## Main results
 
-* `TauCeti.one_le_prod_den_pow_mul_abs_eval`: `1 ≤ ∏ᵢ den(βᵢ) ^ rᵢ * |Q(β)|` for `Q ∈ ℤ[X]` with
-  `Q(β) ≠ 0`.
-* `TauCeti.neg_sum_mul_log_den_le_log_abs_eval`: its logarithmic form
-  `-∑ᵢ rᵢ log den(βᵢ) ≤ log |Q(β)|`.
-* `TauCeti.prod_abs_sub_pow_le_exp`: `∏ᵢ |βᵢ - aᵢ| ^ dᵢ ≤ exp(-κ D t)` for a multi-index `d ≤ r`
-  of weight at least `t`.
-* `TauCeti.abs_eval_le_of_le_weightedIndex`: the upper bound for a real polynomial of weighted
-  index at least `t` at `a`.
-* `TauCeti.log_abs_eval_le_of_le_weightedIndex`: its logarithmic form
-  `log |Q(β)| ≤ log B + ∑ᵢ rᵢ (log 2 + log max(1, |aᵢ|)) + 2 ∑ᵢ log(rᵢ + 1) - κ D t`.
+* {forward}`TauCeti.one_le_prod_den_pow_mul_abs_eval`:
+  $`1 \le \prod_i \operatorname{den}(\beta_i)^{r_i} \cdot |Q(\beta)|` for $`Q \in \mathbb{Z}[X]`
+  with $`Q(\beta) \ne 0`.
+* {forward}`TauCeti.neg_sum_mul_log_den_le_log_abs_eval`: its logarithmic form
+  $`-\sum_i r_i \log \operatorname{den}(\beta_i) \le \log |Q(\beta)|`.
+* {forward}`TauCeti.prod_abs_sub_pow_le_exp`: $`\prod_i |\beta_i - a_i|^{d_i} \le \exp(-\kappa D t)`
+  for a multi-index $`d \le r` of weight at least $`t`.
+* {forward}`TauCeti.abs_eval_le_of_le_weightedIndex`: the upper bound for a real polynomial of
+  weighted index at least $`t` at $`a`.
+* {forward}`TauCeti.log_abs_eval_le_of_le_weightedIndex`: its logarithmic form
+  $`\log |Q(\beta)| \le \log B + \sum_i r_i (\log 2 + \log \max(1, |a_i|)) + 2 \sum_i \log(r_i + 1) - \kappa D t`.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.5.3 and Exercise 3.10.
 -/
 
@@ -59,9 +67,11 @@ variable {σ : Type*} [Fintype σ]
 
 /-! ### The lower bound -/
 
-/-- **Lower bound for an integer polynomial at a rational point.** If `Q ∈ ℤ[X]` has partial
-degrees `degreeOf i Q ≤ r i` and does not vanish at `β ∈ ℚ^σ`, then
-`1 ≤ ∏ᵢ den(βᵢ) ^ rᵢ * |Q(β)|`: clearing denominators turns `Q(β)` into a nonzero integer. -/
+/-- *Lower bound for an integer polynomial at a rational point.* If $`Q \in \mathbb{Z}[X]` has
+partial degrees $`\operatorname{degreeOf}(i, Q) \le r(i)` and does not vanish at
+$`\beta \in \mathbb{Q}^{\sigma}`, then
+$`1 \le \prod_i \operatorname{den}(\beta_i)^{r_i} \cdot |Q(\beta)|`: clearing denominators turns
+$`Q(\beta)` into a nonzero integer. -/
 theorem one_le_prod_den_pow_mul_abs_eval {Q : MvPolynomial σ ℤ} {r : σ → ℕ}
     (hdeg : ∀ i, Q.degreeOf i ≤ r i) (β : σ → ℚ)
     (hQ : eval β (map (Int.castRingHom ℚ) Q) ≠ 0) :
@@ -88,9 +98,10 @@ theorem one_le_prod_den_pow_mul_abs_eval {Q : MvPolynomial σ ℤ} {r : σ → �
       rw [eq_intCast] at hz
       rw [hz, abs_mul, abs_of_pos hc]
 
-/-- **Lower bound for an integer polynomial at a rational point**, logarithmic form: if
-`Q ∈ ℤ[X]` has partial degrees `degreeOf i Q ≤ r i` and `Q(β) ≠ 0` for `β ∈ ℚ^σ`, then
-`-∑ᵢ rᵢ log den(βᵢ) ≤ log |Q(β)|`. -/
+/-- *Lower bound for an integer polynomial at a rational point*, logarithmic form: if
+$`Q \in \mathbb{Z}[X]` has partial degrees $`\operatorname{degreeOf}(i, Q) \le r(i)` and
+$`Q(\beta) \ne 0` for $`\beta \in \mathbb{Q}^{\sigma}`, then
+$`-\sum_i r_i \log \operatorname{den}(\beta_i) \le \log |Q(\beta)|`. -/
 theorem neg_sum_mul_log_den_le_log_abs_eval {Q : MvPolynomial σ ℤ} {r : σ → ℕ}
     (hdeg : ∀ i, Q.degreeOf i ≤ r i) (β : σ → ℚ)
     (hQ : eval (fun i ↦ (β i : ℝ)) (map (Int.castRingHom ℝ) Q) ≠ 0) :
@@ -110,8 +121,8 @@ theorem neg_sum_mul_log_den_le_log_abs_eval {Q : MvPolynomial σ ℤ} {r : σ �
 
 /-! ### The upper bound -/
 
-/-- If `D ≤ d j h j` for every `j` with `0 ≤ D`, then a multi-index `μ ≤ d` of weight
-`∑ j, μ j / d j ≥ t` has `t D ≤ ∑ j, μ j h j`. -/
+/-- If $`D \le d j h j` for every $`j` with $`0 \le D`, then a multi-index $`\mu \le d` of weight
+{lean}`∑ j, μ j / d j ≥ t` has {lean}`t * D ≤ ∑ j, μ j * h j`. -/
 theorem mul_le_sum_mul_of_le_sum_div {d : σ → ℕ} {h : σ → ℝ} {t D : ℝ} (hD : 0 ≤ D)
     (hDh : ∀ j, D ≤ d j * h j) {μ : σ →₀ ℕ} (hμd : ∀ j, μ j ≤ d j)
     (hμt : t ≤ ∑ j, (μ j : ℝ) / d j) : t * D ≤ ∑ j, μ j * h j := by
@@ -125,9 +136,10 @@ theorem mul_le_sum_mul_of_le_sum_div {d : σ → ℕ} {h : σ → ℝ} {t D : �
           have := mul_le_mul_of_nonneg_left (hDh j) (Nat.cast_nonneg (μ j))
           linarith
 
-/-- **Smallness of a high-weight monomial in the approximation errors.** If `β ∈ ℚ^σ` satisfies
-`|βᵢ - aᵢ| ≤ H(βᵢ) ^ (-κ)` and `D ≤ rᵢ h(βᵢ)` for all `i`, with `κ, D ≥ 0`, then every
-multi-index `d ≤ r` of weight `∑ᵢ dᵢ / rᵢ ≥ t` has `∏ᵢ |βᵢ - aᵢ| ^ dᵢ ≤ exp(-κ D t)`. -/
+/-- *Smallness of a high-weight monomial in the approximation errors.* If
+$`\beta \in \mathbb{Q}^{\sigma}` satisfies $`|\beta_i - a_i| \le H(\beta_i)^{-\kappa}` and
+$`D \le r_i h(\beta_i)` for all $`i`, with $`\kappa, D \ge 0`, then every multi-index $`d \le r` of
+weight $`\sum_i d_i / r_i \ge t` has $`\prod_i |\beta_i - a_i|^{d_i} \le \exp(-\kappa D t)`. -/
 theorem prod_abs_sub_pow_le_exp {r : σ → ℕ} {a : σ → ℝ} {β : σ → ℚ} {κ D t : ℝ}
     (hκ : 0 ≤ κ) (hD : 0 ≤ D) (hβ : ∀ i, |(β i : ℝ) - a i| ≤ mulHeight₁ (β i) ^ (-κ))
     (hr : ∀ i, D ≤ r i * logHeight₁ (β i)) {d : σ →₀ ℕ} (hdr : ∀ i, d i ≤ r i)
@@ -151,11 +163,13 @@ theorem prod_abs_sub_pow_le_exp {r : σ → ℕ} {a : σ → ℝ} {β : σ → �
         rw [Real.exp_le_exp, mul_assoc]
         exact neg_le_neg (mul_le_mul_of_nonneg_left (by simpa only [mul_comm t D] using hsum) hκ)
 
-/-- **Upper bound for an auxiliary polynomial at a rational point.** Let `P` be a real polynomial
-with partial degrees `degreeOf i P ≤ r i`, coefficients bounded by `B`, and weighted index at
-least `t` at `a` with respect to the weights `r`. If `β ∈ ℚ^σ` satisfies
-`|βᵢ - aᵢ| ≤ H(βᵢ) ^ (-κ)` and `D ≤ rᵢ h(βᵢ)` for all `i`, with `κ, D ≥ 0`, then
-`|P(β)| ≤ B (∏ᵢ (rᵢ + 1))² ∏ᵢ (2 max(1, |aᵢ|)) ^ rᵢ exp(-κ D t)`. -/
+/-- *Upper bound for an auxiliary polynomial at a rational point.* Let {lean}`P` be a real
+polynomial with partial degrees $`\operatorname{degreeOf}(i, P) \le r(i)`, coefficients bounded by
+{lean}`B`, and weighted index at least {lean}`t` at {lean}`a` with respect to the weights {lean}`r`.
+If $`\beta \in \mathbb{Q}^{\sigma}` satisfies $`|\beta_i - a_i| \le H(\beta_i)^{-\kappa}` and
+$`D \le r_i h(\beta_i)` for all $`i`, with $`\kappa, D \ge 0`, then
+$`|P(\beta)| \le B \left(\prod_i (r_i + 1)\right)^2 \prod_i (2 \max(1, |a_i|))^{r_i} \exp(-\kappa D t)`.
+-/
 theorem abs_eval_le_of_le_weightedIndex {P : MvPolynomial σ ℝ} {r : σ → ℕ}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) {B : ℝ} (hB : ∀ μ, |P.coeff μ| ≤ B) {a : σ → ℝ} {t : ℝ}
     (ht : ENNReal.ofReal t ≤ weightedIndex r a P) {β : σ → ℚ} {κ D : ℝ} (hκ : 0 ≤ κ)
@@ -168,9 +182,10 @@ theorem abs_eval_le_of_le_weightedIndex {P : MvPolynomial σ ℝ} {r : σ → �
     (Real.exp_pos _).le fun d hdr hd ↦ prod_abs_sub_pow_le_exp hκ hD hβ hr hdr hd
   simpa only [AbsoluteValue.abs_apply, max_comm _ (1 : ℝ)] using h
 
-/-- **Upper bound for an auxiliary polynomial at a rational point**, logarithmic form: under the
-hypotheses of `TauCeti.abs_eval_le_of_le_weightedIndex`, if moreover `P(β) ≠ 0`, then
-`log |P(β)| ≤ log B + ∑ᵢ rᵢ (log 2 + log max(1, |aᵢ|)) + 2 ∑ᵢ log(rᵢ + 1) - κ D t`. -/
+/-- *Upper bound for an auxiliary polynomial at a rational point*, logarithmic form: under the
+hypotheses of {name}`TauCeti.abs_eval_le_of_le_weightedIndex`, if moreover $`P(\beta) \ne 0`, then
+$`\log |P(\beta)| \le \log B + \sum_i r_i (\log 2 + \log \max(1, |a_i|)) + 2 \sum_i \log(r_i + 1) - \kappa D t`.
+-/
 theorem log_abs_eval_le_of_le_weightedIndex {P : MvPolynomial σ ℝ} {r : σ → ℕ}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) {B : ℝ} (hB : ∀ μ, |P.coeff μ| ≤ B) {a : σ → ℝ} {t : ℝ}
     (ht : ENNReal.ofReal t ≤ weightedIndex r a P) {β : σ → ℚ} {κ D : ℝ} (hκ : 0 ≤ κ)

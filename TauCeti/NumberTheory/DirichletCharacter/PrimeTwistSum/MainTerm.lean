@@ -7,35 +7,39 @@ module
 
 public import TauCeti.NumberTheory.DirichletCharacter.PrimeTwistSum
 public import TauCeti.NumberTheory.PrimeCounting.SumPrimes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The main term of the even prime-twist sum
 
 In the first moment of Luo, Rudnick and Sarnak, the even prime-twist sum of the values
-`L(β, (π ⊗ χ) × π')` is asymptotic to `(1 / 2) ∑_q q`, the sum over the primes `Q < q ≤ 2Q`
-not dividing the conductor `f`. Even orthogonality isolates this main term as the contribution of
-the coefficient `n = 1`: there every selected character takes the value `1`, so it is the number
-of selected pairs `(q, χ)`, the even prime-twist sum of the constant family `1`.
+$`L(\beta, (\pi \otimes \chi) \times \pi')` is asymptotic to $`(1 / 2) \sum_q q`, the sum over the
+primes $`Q < q \le 2Q` not dividing the conductor $`f`. Even orthogonality isolates this main term
+as the contribution of the coefficient $`n = 1`: there every selected character takes the value
+$`1`, so it is the number of selected pairs $`(q, \chi)`, the even prime-twist sum of the constant
+family $`1`.
 
-This file determines that main term. Since `f ≠ 0` has only finitely many prime divisors, for
-`Q ≥ f` the moduli are all the primes in `(Q, 2Q]`, and the prime number theorem
-(`TauCeti.tendsto_sum_primesLE_div`) gives `∑_q q ~ (3 / 2) Q ^ 2 / log Q`, with
-`3 / 2 = (2 ^ 2 - 1) / 2`. A prime `q` carries `(q - 1) / 2 - 1` even nontrivial characters, so
-the number of selected pairs is `(1 / 2) ∑_q q` up to an error of at most `2 Q`, and is asymptotic
-to `(3 / 4) Q ^ 2 / log Q`.
+This file determines that main term. Since $`f \ne 0` has only finitely many prime divisors, for
+$`Q \ge f` the moduli are all the primes in $`(Q, 2Q]`, and the prime number theorem
+({name}`TauCeti.tendsto_sum_primesLE_div`) gives $`\sum_q q \sim (3 / 2) Q^2 / \log Q`, with
+$`3 / 2 = (2^2 - 1) / 2`. A prime $`q` carries $`(q - 1) / 2 - 1` even nontrivial characters, so the
+number of selected pairs is $`(1 / 2) \sum_q q` up to an error of at most $`2 Q`, and is asymptotic
+to $`(3 / 4) Q^2 / \log Q`.
 
 ## Main results
 
-* `TauCeti.DirichletCharacter.tendsto_sum_primeTwistModuli_div`:
-  `(∑_{q} q) / (Q ^ 2 / log Q) → 3 / 2` for `f ≠ 0`.
-* `TauCeti.DirichletCharacter.abs_evenPrimeTwistSum_one_sub_le`: the number of selected pairs
-  `(q, χ)` differs from `(1 / 2) ∑_q q` by at most `2 Q`.
-* `TauCeti.DirichletCharacter.tendsto_evenPrimeTwistSum_one_div`: the number of selected pairs,
-  divided by `Q ^ 2 / log Q`, tends to `3 / 4` for `f ≠ 0`.
+* {forward}`TauCeti.DirichletCharacter.tendsto_sum_primeTwistModuli_div`:
+  $`(\sum_q q) / (Q^2 / \log Q) \to 3 / 2` for $`f \ne 0`.
+* {forward}`TauCeti.DirichletCharacter.abs_evenPrimeTwistSum_one_sub_le`: the number of selected
+  pairs $`(q, \chi)` differs from $`(1 / 2) \sum_q q` by at most $`2 Q`.
+* {forward}`TauCeti.DirichletCharacter.tendsto_evenPrimeTwistSum_one_div`: the number of selected
+  pairs, divided by $`Q^2 / \log Q`, tends to $`3 / 4` for $`f \ne 0`.
 
 ## References
 
-* W. Luo, Z. Rudnick and P. Sarnak, *On Selberg's eigenvalue conjecture*, Geom. Funct. Anal. 5
+* W. Luo, Z. Rudnick and P. Sarnak, _On Selberg's eigenvalue conjecture_, Geom. Funct. Anal. 5
   (1995), 387–401, Proposition 3.1 and its proof.
 -/
 
@@ -46,8 +50,8 @@ open scoped Topology
 
 namespace TauCeti.DirichletCharacter
 
-/-- **The sum of the prime-twist moduli.** For `f ≠ 0`, the sum of the primes `Q < q ≤ 2Q` not
-dividing `f` is asymptotic to `(3 / 2) Q ^ 2 / log Q`. -/
+/-- *The sum of the prime-twist moduli.* For $`f \ne 0`, the sum of the primes $`Q < q \le 2Q` not
+dividing {lean}`f` is asymptotic to $`(3 / 2) Q^2 / \log Q`. -/
 theorem tendsto_sum_primeTwistModuli_div {f : ℕ} (hf : f ≠ 0) :
     Tendsto (fun Q : ℕ ↦ (∑ q ∈ primeTwistModuli f Q, (q : ℝ)) / ((Q : ℝ) ^ 2 / Real.log Q))
       atTop (𝓝 (3 / 2)) := by
@@ -81,9 +85,9 @@ theorem tendsto_sum_primeTwistModuli_div {f : ℕ} (hf : f ≠ 0) :
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **The main term of the even prime-twist sum, up to `O(Q)`.** The number of selected pairs
-`(q, χ)`, primes `Q < q ≤ 2Q` not dividing `f` and even nontrivial characters `χ` of level `q`,
-differs from `(1 / 2) ∑_q q` by at most `2 Q`. -/
+/-- *The main term of the even prime-twist sum, up to $`O(Q)`.* The number of selected pairs
+$`(q, \chi)`, primes $`Q < q \le 2Q` not dividing {lean}`f` and even nontrivial characters $`\chi`
+of level $`q`, differs from $`(1 / 2) \sum_q q` by at most $`2 Q`. -/
 theorem abs_evenPrimeTwistSum_one_sub_le {f Q : ℕ}
     (hR : ∀ q ∈ primeTwistModuli f Q, HasEnoughRootsOfUnity R (Monoid.exponent (ZMod q)ˣ)) :
     |evenPrimeTwistSum f Q (fun (q : ℕ) (_ : DirichletCharacter R q) ↦ (1 : ℝ)) -
@@ -105,9 +109,9 @@ theorem abs_evenPrimeTwistSum_one_sub_le {f Q : ℕ}
   rw [nsmul_eq_mul, mul_one, abs_le]
   constructor <;> linarith
 
-/-- **The main term of the even prime-twist sum.** For `f ≠ 0`, the number of selected pairs
-`(q, χ)`, primes `Q < q ≤ 2Q` not dividing `f` and even nontrivial characters `χ` of level `q`,
-is asymptotic to `(3 / 4) Q ^ 2 / log Q`. -/
+/-- *The main term of the even prime-twist sum.* For $`f \ne 0`, the number of selected pairs
+$`(q, \chi)`, primes $`Q < q \le 2Q` not dividing {lean}`f` and even nontrivial characters $`\chi`
+of level $`q`, is asymptotic to $`(3 / 4) Q^2 / \log Q`. -/
 theorem tendsto_evenPrimeTwistSum_one_div {f : ℕ} (hf : f ≠ 0)
     (hR : ∀ q : ℕ, q.Prime → HasEnoughRootsOfUnity R (Monoid.exponent (ZMod q)ˣ)) :
     Tendsto (fun Q : ℕ ↦

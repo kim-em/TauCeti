@@ -9,22 +9,30 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.RootEvaluation
 public import TauCeti.RingTheory.Polynomial.Gauss.Valuation.Basic
 import TauCeti.Algebra.Polynomial.Degree.Operations
 
+set_option doc.verso true
+
 /-!
 # Euler factor congruences on a cyclotomic line
 
 A norm relation evaluated at finite-order characters along a line has factors of the form
-`(1 - a * z) * (1 - b / z)`. Clear the denominator of each factor to get a polynomial in
-`z - 1`. The missing inverse powers of `z` can be represented by positive powers on the
+$`(1 - a \cdot z) \cdot (1 - b / z)`. Clear the denominator of each factor to get a polynomial in
+$`z - 1`. The missing inverse powers of $`z` can be represented by positive powers on the
 roots of unity. This gives a polynomial congruence over the original coefficient ring,
 to which Gauss valuation estimates can be applied.
 
-The cleared factors, their Gauss bound and the congruence generalize
-`exists_polynomial_one_sub_mul_one_sub_inv`, `exists_polynomial_eulerFactor` and the congruence
-step of `New.Selmer.StickelbergerSystem.exists_congruence_lineChar_element` in
-`New/Congruences/Selmer/StickelbergerLine.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-at commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-Adapted from [Tau Ceti PR #51607](https://github.com/TauCetiProject/TauCeti/pull/51607) by
-@sqrt-of-2, at commit `9173d61ce6ddaa47194a1bc771acc526b96d65d1`.
+The cleared factors, their Gauss bound and the congruence generalize the source's lemma
+exists_polynomial_one_sub_mul_one_sub_inv, the source's Euler factor lemma
+exists_polynomial_eulerFactor and the congruence step of the source's theorem
+New.Selmer.StickelbergerSystem.exists_congruence_lineChar_element in
+[New/Congruences/Selmer/StickelbergerLine.lean][StickelbergerLine] of grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). Adapted from [Tau Ceti PR #51607](https://github.com/TauCetiProject/TauCeti/pull/51607) by
+@sqrt-of-2, at commit [9173d61ce6ddaa47194a1bc771acc526b96d65d1][TauCeti-9173d61].
+
+[StickelbergerLine]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/StickelbergerLine.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TauCeti-9173d61]: https://github.com/TauCetiProject/TauCeti/tree/9173d61ce6ddaa47194a1bc771acc526b96d65d1
 -/
 
 public section
@@ -33,9 +41,9 @@ open Polynomial
 
 namespace TauCeti.Stickelberger
 
-/-- The product of Euler factor pairs on a line, with one denominator `1 + X` cleared per pair.
-In the symmetric Euler factor, `a` and `b` are the same norm power times reciprocal character
-values. The algebraic construction does not require that relation. -/
+/-- The product of Euler factor pairs on a line, with one denominator $`1 + X` cleared per pair. In
+the symmetric Euler factor, {lean}`a` and {lean}`b` are the same norm power times reciprocal
+character values. The algebraic construction does not require that relation. -/
 noncomputable def clearedEulerProduct {R ι : Type*} [CommRing R]
     (s : Finset ι) (a b : ι → R) : R[X] :=
   ∏ i ∈ s, (1 - C (a i) * (1 + X)) * ((1 + X) - C (b i))
@@ -70,15 +78,15 @@ theorem clearedEulerProduct_union {R ι : Type*} [CommRing R] [DecidableEq ι] {
   rw [clearedEulerProduct_def, clearedEulerProduct_def, clearedEulerProduct_def,
     Finset.prod_union h]
 
-/-- Mapping the coefficients along a ring hom maps `a` and `b` pointwise. -/
+/-- Mapping the coefficients along a ring hom maps {lean}`a` and {lean}`b` pointwise. -/
 @[simp]
 theorem map_clearedEulerProduct {R S ι : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (s : Finset ι) (a b : ι → R) :
     (clearedEulerProduct s a b).map f = clearedEulerProduct s (f ∘ a) (f ∘ b) := by
   simp [clearedEulerProduct_def, Polynomial.map_prod]
 
-/-- At `z - 1` for `z ≠ 0`, the cleared product evaluates to the original product times
-`z ^ s.card`. -/
+/-- At $`z - 1` for $`z \ne 0`, the cleared product evaluates to the original product times
+{lean}`z ^ s.card`. -/
 theorem eval₂_sub_one_clearedEulerProduct {R K ι : Type*} [CommRing R] [Field K]
     (f : R →+* K) (s : Finset ι) (a b : ι → R) {z : K} (hz : z ≠ 0) :
     (clearedEulerProduct s a b).eval₂ f (z - 1) =
@@ -99,15 +107,15 @@ private theorem natDegree_eulerPair_le {R : Type*} [CommRing R] (a b : R) :
   natDegree_mul_le_of_le (natDegree_eulerPair_factors_le a b).1
     (natDegree_eulerPair_factors_le a b).2
 
-/-- The cleared product has degree at most `2 * s.card`. -/
+/-- The cleared product has degree at most {lean}`2 * s.card`. -/
 theorem natDegree_clearedEulerProduct_le {R ι : Type*} [CommRing R]
     (s : Finset ι) (a b : ι → R) : (clearedEulerProduct s a b).natDegree ≤ 2 * s.card := by
   rw [clearedEulerProduct_def]
   refine (natDegree_prod_le s _).trans ?_
   simpa [mul_comm] using Finset.sum_le_sum fun i (_ : i ∈ s) ↦ natDegree_eulerPair_le (a i) (b i)
 
-/-- The coefficient in degree `2 * s.card`, the maximum possible degree, is the product of the
-negatives of `a i`. This formula still holds when some `a i` vanishes. -/
+/-- The coefficient in degree {lean}`2 * s.card`, the maximum possible degree, is the product of the
+negatives of $`a(i)`. This formula still holds when some $`a(i)` vanishes. -/
 theorem coeff_two_mul_card_clearedEulerProduct {R ι : Type*} [CommRing R] (s : Finset ι)
     (a b : ι → R) : (clearedEulerProduct s a b).coeff (2 * s.card) = ∏ i ∈ s, -a i := by
   rw [clearedEulerProduct_def, mul_comm,
@@ -117,8 +125,8 @@ theorem coeff_two_mul_card_clearedEulerProduct {R ι : Type*} [CommRing R] (s : 
     (natDegree_eulerPair_factors_le (a i) (b i)).2]
   simp [coeff_one, coeff_C_mul, coeff_X]
 
-/-- If `1 ≤ ∏ i ∈ s, v (a i)`, the Gauss valuation of the cleared product at radius `r` is at
-least `r ^ (2 * s.card)`, regardless of the constant terms. -/
+/-- If {lean}`1 ≤ ∏ i ∈ s, v (a i)`, the Gauss valuation of the cleared product at radius {lean}`r`
+is at least {lean}`r ^ (2 * s.card)`, regardless of the constant terms. -/
 theorem pow_le_gaussValuation_clearedEulerProduct {R ι Γ₀ : Type*} [CommRing R]
     [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀) (r : Γ₀)
     (s : Finset ι) (a b : ι → R) (ha : 1 ≤ ∏ i ∈ s, v (a i)) :
@@ -127,9 +135,9 @@ theorem pow_le_gaussValuation_clearedEulerProduct {R ι Γ₀ : Type*} [CommRing
   simp only [coeff_two_mul_card_clearedEulerProduct, map_prod, Valuation.map_neg] at h
   exact (le_mul_of_one_le_left' ha).trans h
 
-/-- For `f : R →+* K` injective into a field with a primitive `n`th root of unity, `n > 0`, the
-Euler-factor norm relation at the `n`th roots of unity is a congruence modulo `(1 + X)^n - 1`;
-the power of `1 + X` stands for the inverses of the cleared denominators. -/
+/-- For {lean}`f : R →+* K` injective into a field with a primitive {lean}`n`th root of unity,
+$`n > 0`, the Euler-factor norm relation at the {lean}`n`th roots of unity is a congruence modulo
+$`(1 + X)^n - 1`; the power of $`1 + X` stands for the inverses of the cleared denominators. -/
 theorem one_add_X_pow_sub_one_dvd_sub_mul_mul_clearedEulerProduct_iff
     {R K ι : Type*} [CommRing R] [Field K] (f : R →+* K) (hf : Function.Injective f)
     {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot ζ n)

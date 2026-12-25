@@ -14,49 +14,61 @@ import TauCeti.NumberTheory.Cyclotomic.Aut
 import TauCeti.NumberTheory.Cyclotomic.DistributionRelation
 import TauCeti.RingTheory.Norm.Equiv
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm relations for relative norms of `1 - ζ`
+# Norm relations for relative norms of $`1 - \zeta`
 
-Let `K ⊆ M = F(μ_n) ⊆ N = F(μ_{nℓ})` be fields over a base field `F` over which `Φ_{nℓ}` is
-irreducible (for instance `F = ℚ`), let `ζ ∈ N` be a primitive `nℓ`-th root of unity and `η ∈ M`
-with `η = ζ ^ ℓ`. Let `L` be any intermediate field of `N / K`. This file computes the norm to `K`
-of `N_{N/L}(1 - ζ)` in terms of `N_{M/K}(1 - η)`:
+Let $`K \subseteq M = F(\mu_n) \subseteq N = F(\mu_{n\mathcal{l}})` be fields over a base field $`F`
+over which $`\Phi_{n\mathcal{l}}` is irreducible (for instance $`F = \mathbb{Q}`), let
+$`\zeta \in N` be a primitive $`n\mathcal{l}`-th root of unity and $`\eta \in M` with
+$`\eta = \zeta^{\mathcal{l}}`. Let $`L` be any intermediate field of $`N / K`. This file computes
+the norm to $`K` of $`N_{N/L}(1 - \zeta)` in terms of $`N_{M/K}(1 - \eta)`:
 
-* if `ℓ ∣ n`, then `N_{L/K}(N_{N/L}(1 - ζ)) = N_{M/K}(1 - η)`;
-* if `ℓ` is a prime not dividing `n` and `K = F(μ_m)` with `m ∣ n`, then
-  `N_{L/K}(N_{N/L}(1 - ζ)) * σ_ℓ⁻¹(N_{M/K}(1 - η)) = N_{M/K}(1 - η)`, where `σ_ℓ ∈ Gal(K/F)` is the
-  arithmetic Frobenius `ζ_m ↦ ζ_m ^ ℓ`. Multiplicatively, for `n > 1`,
-  `N_{L/K}(N_{N/L}(1 - ζ)) = N_{M/K}(1 - η) ^ (1 - σ_ℓ⁻¹)`.
+* if $`\mathcal{l} \mid n`, then $`N_{L/K}(N_{N/L}(1 - \zeta)) = N_{M/K}(1 - \eta)`;
+* if $`\mathcal{l}` is a prime not dividing $`n` and $`K = F(\mu_m)` with $`m \mid n`, then
+  $`N_{L/K}(N_{N/L}(1 - \zeta)) \cdot \sigma_{\mathcal{l}}^{-1}(N_{M/K}(1 - \eta)) = N_{M/K}(1 - \eta)`,
+  where $`\sigma_{\mathcal{l}} \in \operatorname{Gal}(K/F)` is the arithmetic Frobenius
+  $`\zeta_m \mapsto \zeta_m^{\mathcal{l}}`. Multiplicatively, for $`n > 1`,
+  $`N_{L/K}(N_{N/L}(1 - \zeta)) = N_{M/K}(1 - \eta)^{1 - \sigma_{\mathcal{l}}^{-1}}`.
 
-For a prime `p`, take `n = m * p`, so that `M = F(μ_{mp})` and `N = F(μ_{mℓp})`, and let
-`L = F(μ_{mℓ})`. Then `c_m = N_{F(μ_{mp})/F(μ_m)}(1 - ζ_{mp})` and
-`c_{mℓ} = N_{F(μ_{mℓp})/F(μ_{mℓ})}(1 - ζ_{mℓp})` are Rubin's `p`-extended cyclotomic numbers, and
-the two relations read `N_{L/K}(c_{mℓ}) = c_m` for `ℓ ∣ mp` and
-`N_{L/K}(c_{mℓ}) = c_m ^ (1 - σ_ℓ⁻¹)` for a prime `ℓ ∤ mp`. These are the norm relations of the
-Euler system of cyclotomic units, with Euler polynomial `1 - X` at every prime `ℓ ≠ p`; for
-`ℓ = p` the first relation is the norm compatibility `N_{F(μ_{mp})/F(μ_m)}(c_{mp}) = c_m` in the
-`p`-direction. Unlike the relations for `1 - ζ_n` itself, they have no exception at conductor `1`.
+For a prime $`p`, take $`n = m \cdot p`, so that $`M = F(\mu_{mp})` and
+$`N = F(\mu_{m\mathcal{l}p})`, and let $`L = F(\mu_{m\mathcal{l}})`. Then
+$`c_m = N_{F(\mu_{mp})/F(\mu_m)}(1 - \zeta_{mp})` and
+$`c_{m\mathcal{l}} = N_{F(\mu_{m\mathcal{l}p})/F(\mu_{m\mathcal{l}})}(1 - \zeta_{m\mathcal{l}p})`
+are Rubin's $`p`-extended cyclotomic numbers, and the two relations read
+$`N_{L/K}(c_{m\mathcal{l}}) = c_m` for $`\mathcal{l} \mid mp` and
+$`N_{L/K}(c_{m\mathcal{l}}) = c_m^{1 - \sigma_{\mathcal{l}}^{-1}}` for a prime
+$`\mathcal{l} \nmid mp`. These are the norm relations of the Euler system of cyclotomic units, with
+Euler polynomial $`1 - X` at every prime $`\mathcal{l} \ne p`; for $`\mathcal{l} = p` the first
+relation is the norm compatibility $`N_{F(\mu_{mp})/F(\mu_m)}(c_{mp}) = c_m` in the $`p`-direction.
+Unlike the relations for $`1 - \zeta_n` itself, they have no exception at conductor $`1`.
 
 ## Main results
 
-* `IsPrimitiveRoot.sub_one_norm_eq_one_of_not_isPrimePow`: the norm of `ζ - 1` at non-prime-power
-  orders, for an irreducible cyclotomic polynomial.
-* `IsPrimitiveRoot.norm_norm_one_sub_of_dvd`: the relation when `ℓ ∣ n`.
-* `IsPrimitiveRoot.norm_norm_one_sub_mul_autEquivPow_symm_inv_apply`: the relation for a prime
-  `ℓ ∤ n`, with the inverse arithmetic Frobenius given by `IsCyclotomicExtension.autEquivPow`.
-* `IsPrimitiveRoot.norm_norm_one_sub_eq_div_autEquivPow_symm_inv_apply`: the same relation as a
-  quotient, for `n > 1`.
-* `IsPrimitiveRoot.norm_one_sub_mul_restrictNormalHom_inv_apply`: for a prime `ℓ ∤ n` and a
-  normal subfield `K ⊆ M`, `N_{N/K}(1 - ζ) * (σ|_K)⁻¹(N_{M/K}(1 - η)) = N_{M/K}(1 - η)`, where
-  `σ : η ↦ η ^ ℓ` is any arithmetic Frobenius of `M/F`.
+* {forward}`IsPrimitiveRoot.sub_one_norm_eq_one_of_not_isPrimePow`: the norm of $`\zeta - 1` at
+  non-prime-power orders, for an irreducible cyclotomic polynomial.
+* {forward}`IsPrimitiveRoot.norm_norm_one_sub_of_dvd`: the relation when $`\mathcal{l} \mid n`.
+* {forward}`IsPrimitiveRoot.norm_norm_one_sub_mul_autEquivPow_symm_inv_apply`: the relation for a
+  prime $`\mathcal{l} \nmid n`, with the inverse arithmetic Frobenius given by
+  {name}`IsCyclotomicExtension.autEquivPow`.
+* {forward}`IsPrimitiveRoot.norm_norm_one_sub_eq_div_autEquivPow_symm_inv_apply`: the same relation
+  as a quotient, for $`n > 1`.
+* {forward}`IsPrimitiveRoot.norm_one_sub_mul_restrictNormalHom_inv_apply`: for a prime
+  $`\mathcal{l} \nmid n` and a normal subfield $`K \subseteq M`,
+  $`N_{N/K}(1 - \zeta) \cdot (\sigma|_K)^{-1}(N_{M/K}(1 - \eta)) = N_{M/K}(1 - \eta)`, where
+  $`\sigma : \eta \mapsto \eta^{\mathcal{l}}` is any arithmetic Frobenius of $`M/F`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Chapter III, §2.1 and Remark 2.1.
-* The norm-one result follows the target `New.Parameters.norm_zeta_sub_one_eq_one` in
-  `lsernau/grh-lean`, `New/Derivatives/Field/WeilData.lean` at `72fead1`, and uses Mathlib's
-  `IsPrimitiveRoot.sub_one_norm_eq_eval_cyclotomic`.
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Chapter III, §2.1 and Remark 2.1.
+* The norm-one result follows the target theorem stating that $`\zeta - 1` has norm one in
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean),
+  [New/Derivatives/Field/WeilData.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Field/WeilData.lean)
+  at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), and uses Mathlib's
+  {name}`IsPrimitiveRoot.sub_one_norm_eq_eval_cyclotomic`.
 -/
 
 public section
@@ -65,8 +77,8 @@ open Polynomial
 
 namespace IsPrimitiveRoot
 
-/-- If `Φₙ` is irreducible over the base and `n > 1` is not a prime power, the difference
-between a primitive `n`-th root and `1` has relative norm `1`. -/
+/-- If $`\Phi_n` is irreducible over the base and $`n > 1` is not a prime power, the difference
+between a primitive {lean}`n`-th root and $`1` has relative norm $`1`. -/
 theorem sub_one_norm_eq_one_of_not_isPrimePow {K E : Type*} [Field K] [Field E] [Algebra K E]
     {n : ℕ} {ζ : E} (hζ : IsPrimitiveRoot ζ n)
     (hirr : Irreducible (cyclotomic n K)) (hn : 1 < n) (hpow : ¬ IsPrimePow n) :
@@ -96,9 +108,10 @@ variable {F M N : Type*} [Field F] [Field M] [CommRing N] [IsDomain N] [Algebra 
   {K L : Type*} [Field K] [Field L] [Algebra K M] [Algebra K N] [Algebra K L] [Algebra L N]
   [IsScalarTower K M N] [IsScalarTower K L N] {ζ : N} {η : M}
 
-/-- **The norm relation when `ℓ ∣ n`.** For `K ⊆ M = F(μ_n) ⊆ N = F(μ_{nℓ})`, an intermediate
-field `L` of `N / K`, a primitive `nℓ`-th root of unity `ζ ∈ N` and `η = ζ ^ ℓ`:
-`N_{L/K}(N_{N/L}(1 - ζ)) = N_{M/K}(1 - η)`. -/
+/-- *The norm relation when $`\mathcal{l} \mid n`.* For
+$`K \subseteq M = F(\mu_n) \subseteq N = F(\mu_{n\mathcal{l}})`, an intermediate field {lean}`L` of
+$`N / K`, a primitive $`n\mathcal{l}`-th root of unity $`\zeta \in N` and
+$`\eta = \zeta^{\mathcal{l}}`: $`N_{L/K}(N_{N/L}(1 - \zeta)) = N_{M/K}(1 - \eta)`. -/
 theorem norm_norm_one_sub_of_dvd (hirr : Irreducible (cyclotomic (n * ℓ) F))
     (hζ : IsPrimitiveRoot ζ (n * ℓ)) (hη : algebraMap M N η = ζ ^ ℓ) (hdvd : ℓ ∣ n) :
     Algebra.norm K (Algebra.norm L (1 - ζ)) = Algebra.norm K (1 - η) := by
@@ -110,14 +123,17 @@ variable [hℓ : Fact ℓ.Prime] {m : ℕ} [NeZero m]
 
 variable [Algebra F K] [IsScalarTower F K M] [IsCyclotomicExtension {m} F K]
 
-/-- **The norm relation for a prime `ℓ ∤ n`, with the arithmetic Frobenius.** For
-`K = F(μ_m) ⊆ M = F(μ_n) ⊆ N = F(μ_{nℓ})` with `m ∣ n`, an intermediate field `L` of `N / K`, a
-primitive `nℓ`-th root of unity `ζ ∈ N` and `η = ζ ^ ℓ`:
-`N_{L/K}(N_{N/L}(1 - ζ)) * σ_ℓ⁻¹(N_{M/K}(1 - η)) = N_{M/K}(1 - η)`, where `σ_ℓ ∈ Gal(K/F)` is the
-arithmetic Frobenius `ζ_m ↦ ζ_m ^ ℓ`, whose inverse is the image of `ℓ⁻¹ ∈ (ZMod m)ˣ` under
-`(IsCyclotomicExtension.autEquivPow K h).symm`. Multiplicatively, for `n > 1`,
-`N_{L/K}(N_{N/L}(1 - ζ)) = N_{M/K}(1 - η) ^ (1 - σ_ℓ⁻¹)`; see
-`IsPrimitiveRoot.norm_norm_one_sub_eq_div_autEquivPow_symm_inv_apply`. -/
+/-- *The norm relation for a prime $`\mathcal{l} \nmid n`, with the arithmetic Frobenius.* For
+$`K = F(\mu_m) \subseteq M = F(\mu_n) \subseteq N = F(\mu_{n\mathcal{l}})` with $`m \mid n`, an
+intermediate field {lean}`L` of $`N / K`, a primitive $`n\mathcal{l}`-th root of unity
+$`\zeta \in N` and $`\eta = \zeta^{\mathcal{l}}`:
+$`N_{L/K}(N_{N/L}(1 - \zeta)) \cdot \sigma_{\mathcal{l}}^{-1}(N_{M/K}(1 - \eta)) = N_{M/K}(1 - \eta)`,
+where $`\sigma_{\mathcal{l}} \in \operatorname{Gal}(K/F)` is the arithmetic Frobenius
+$`\zeta_m \mapsto \zeta_m^{\mathcal{l}}`, whose inverse is the image of
+$`\mathcal{l}^{-1} \in \operatorname{ZMod}(m)^\times` under
+{lean}`(IsCyclotomicExtension.autEquivPow K h).symm`. Multiplicatively, for $`n > 1`,
+$`N_{L/K}(N_{N/L}(1 - \zeta)) = N_{M/K}(1 - \eta)^{1 - \sigma_{\mathcal{l}}^{-1}}`; see
+{forward}`IsPrimitiveRoot.norm_norm_one_sub_eq_div_autEquivPow_symm_inv_apply`. -/
 theorem norm_norm_one_sub_mul_autEquivPow_symm_inv_apply
     (hirr : Irreducible (cyclotomic (n * ℓ) F)) (hζ : IsPrimitiveRoot ζ (n * ℓ))
     (hη : algebraMap M N η = ζ ^ ℓ) (h : Irreducible (cyclotomic m F)) (hmn : m ∣ n)
@@ -147,9 +163,10 @@ theorem norm_norm_one_sub_mul_autEquivPow_symm_inv_apply
   rw [Algebra.norm_norm (R := K) (S := L), ← Algebra.norm_norm (R := K) (S := M) (a := 1 - ζ), hσ,
     ← map_mul, hζ.norm_one_sub_mul_autEquivPow_symm_inv_apply hirr hη hM hcop]
 
-/-- **The norm relation for a prime `ℓ ∤ n`, as a quotient.** For `n > 1`, in the setting of
-`IsPrimitiveRoot.norm_norm_one_sub_mul_autEquivPow_symm_inv_apply`,
-`N_{L/K}(N_{N/L}(1 - ζ)) = N_{M/K}(1 - η) / σ_ℓ⁻¹(N_{M/K}(1 - η))`. -/
+/-- *The norm relation for a prime $`\mathcal{l} \nmid n`, as a quotient.* For $`n > 1`, in the
+setting of {name}`IsPrimitiveRoot.norm_norm_one_sub_mul_autEquivPow_symm_inv_apply`,
+$`N_{L/K}(N_{N/L}(1 - \zeta)) = N_{M/K}(1 - \eta) / \sigma_{\mathcal{l}}^{-1}(N_{M/K}(1 - \eta))`.
+-/
 theorem norm_norm_one_sub_eq_div_autEquivPow_symm_inv_apply
     (hirr : Irreducible (cyclotomic (n * ℓ) F)) (hζ : IsPrimitiveRoot ζ (n * ℓ))
     (hη : algebraMap M N η = ζ ^ ℓ) (h : Irreducible (cyclotomic m F)) (hmn : m ∣ n)
@@ -171,11 +188,12 @@ section Normal
 
 variable [Fact ℓ.Prime] [Algebra F K] [IsScalarTower F K M] [Normal F K]
 
-/-- **The distribution relation for a prime `ℓ ∤ n`, pushed down to a normal subfield.** For
-`K ⊆ M = F(μ_n) ⊆ N = F(μ_{nℓ})` with `K/F` normal, a primitive `nℓ`-th root of unity `ζ ∈ N`
-with `η = ζ ^ ℓ ∈ M`, and the arithmetic Frobenius `σ : η ↦ η ^ ℓ` of `M/F`:
-`N_{N/K}(1 - ζ) * (σ|_K)⁻¹(N_{M/K}(1 - η)) = N_{M/K}(1 - η)`. Multiplicatively, for `n > 1`,
-`N_{N/K}(1 - ζ) = N_{M/K}(1 - η) ^ (1 - (σ|_K)⁻¹)`. -/
+/-- *The distribution relation for a prime $`\mathcal{l} \nmid n`, pushed down to a normal
+subfield.* For $`K \subseteq M = F(\mu_n) \subseteq N = F(\mu_{n\mathcal{l}})` with $`K/F` normal, a
+primitive $`n\mathcal{l}`-th root of unity $`\zeta \in N` with $`\eta = \zeta^{\mathcal{l}} \in M`,
+and the arithmetic Frobenius $`\sigma : \eta \mapsto \eta^{\mathcal{l}}` of $`M/F`:
+$`N_{N/K}(1 - \zeta) \cdot (\sigma|_K)^{-1}(N_{M/K}(1 - \eta)) = N_{M/K}(1 - \eta)`.
+Multiplicatively, for $`n > 1`, $`N_{N/K}(1 - \zeta) = N_{M/K}(1 - \eta)^{1 - (\sigma|_K)^{-1}}`. -/
 theorem norm_one_sub_mul_restrictNormalHom_inv_apply
     (hirr : Irreducible (cyclotomic (n * ℓ) F)) (hζ : IsPrimitiveRoot ζ (n * ℓ))
     (hη : algebraMap M N η = ζ ^ ℓ) (hdvd : ¬ℓ ∣ n) {σ : M ≃ₐ[F] M} (hσ : σ η = η ^ ℓ) :

@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Legendre twists of primitive Dirichlet characters
 
@@ -27,13 +29,13 @@ The primitive source of a twist does not depend on the level at which the twist 
 multiplying by the Legendre character lifted to the current level gives the same primitive
 character as the twist at the product level, even when the prime divides that level.
 
-To select two primes successively, the second selection must test both the original
-family and its first twists. Adjoining the first twists gives a family with twice as many
-members when the first prime is odd and coprime to all base conductors. A second twist
-of the enlarged family tests exactly the two desired cases involving the second prime.
-The two-stage choice is used in Levent Alpöge's Dirichlet GRH formalization
-(<https://github.com/leanprover-community/riemann-hypothesis>),
-`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean` (`UpperTheory.Top.GChi`).
+To select two primes successively, the second selection must test both the original family and its
+first twists. Adjoining the first twists gives a family with twice as many members when the first
+prime is odd and coprime to all base conductors. A second twist of the enlarged family tests exactly
+the two desired cases involving the second prime. The two-stage choice is used in Levent Alpöge's
+Dirichlet GRH formalization ({url}`https://github.com/leanprover-community/riemann-hypothesis`),
+[Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/HEAD/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean)
+(the source's declaration UpperTheory.Top.GChi).
 -/
 
 public section
@@ -69,7 +71,7 @@ open DirichletCharacter
 
 namespace TauCeti.PrimitiveDirichletCharacter
 
-/-- Twist by the Legendre character of `p` and take the primitive inducing character. -/
+/-- Twist by the Legendre character of {lean}`p` and take the primitive inducing character. -/
 noncomputable def legendreTwist (ψ : PrimitiveDirichletCharacter) {p : ℕ} (hp : p.Prime) :
     PrimitiveDirichletCharacter :=
   letI : Fact p.Prime := ⟨hp⟩
@@ -225,8 +227,8 @@ theorem card_adjoinLegendreTwists {S : Finset PrimitiveDirichletCharacter} {p : 
   rw [adjoinLegendreTwists, card_union_of_disjoint hdisj, card_image_of_injective _
     (PrimitiveDirichletCharacter.legendreTwist_injective hp), two_mul]
 
-/-- When the original conductors are at most `N`, every conductor of the enlarged family
-is at most `N * p`. A cutoff `F ≥ N * p` therefore works for the second selection. -/
+/-- When the original conductors are at most {lean}`N`, every conductor of the enlarged family
+is at most $`N \cdot p`. A cutoff $`F \ge N \cdot p` therefore works for the second selection. -/
 theorem level_le_mul_of_mem_adjoinLegendreTwists {S : Finset PrimitiveDirichletCharacter}
     {p : ℕ} (hp : p.Prime) {N : ℝ} (hN : ∀ ψ ∈ S, (ψ.level : ℝ) ≤ N)
     {χ : PrimitiveDirichletCharacter} (hχ : χ ∈ S.adjoinLegendreTwists hp) :
@@ -242,9 +244,9 @@ theorem level_le_mul_of_mem_adjoinLegendreTwists {S : Finset PrimitiveDirichletC
     exact (by exact_mod_cast hle : ((ψ.legendreTwist hp).level : ℝ) ≤ (ψ.level : ℝ) * p).trans
       (mul_le_mul_of_nonneg_right (hN ψ hψ) (Nat.cast_nonneg p))
 
-/-- Testing every `d`-twist of the enlarged family is equivalent to testing the `d`-twist
-and the iterated `p,d`-twist of each original member. The first-stage test of the `p`-twists
-is separate and may use a different box height. -/
+/-- Testing every {lean}`d`-twist of the enlarged family is equivalent to testing the
+{lean}`d`-twist and the iterated $`p,d`-twist of each original member. The first-stage test of the
+{lean}`p`-twists is separate and may use a different box height. -/
 theorem forall_mem_adjoinLegendreTwists_iff {S : Finset PrimitiveDirichletCharacter}
     {p d : ℕ} (hp : p.Prime) (hd : d.Prime) (Good : PrimitiveDirichletCharacter → Prop) :
     (∀ χ ∈ S.adjoinLegendreTwists hp, Good (χ.legendreTwist hd)) ↔

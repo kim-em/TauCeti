@@ -10,26 +10,29 @@ public import TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerPro
 import Mathlib.Topology.Algebra.InfiniteSum.ConditionalInt
 import TauCeti.Data.ZMod.Count
 import TauCeti.Data.ZMod.FinEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent expression for odd Dirichlet L-values
 
-For an odd Dirichlet character, the continued value at one is a finite cotangent sum.
-The identity uses ordered partial sums, not an unconditionally convergent Dirichlet series
-at one. The form `DirichletCharacter.two_mul_LFunction_one_eq_sum_range_mul_cot` sums over the
-natural residue representatives, for explicit finite computations. It allows the nonvanishing of
-the L-value to be applied to the constant terms of
-weight-one Eisenstein series. The analytic inputs are the regularized partial-fraction
-expansion `TauCeti.hasSum_one_div_sub_intCast_add_one_div_intCast` and the ordered convergence
-`DirichletCharacter.tendsto_sum_Icc_div_LFunction_one`.
+For an odd Dirichlet character, the continued value at one is a finite cotangent sum. The identity
+uses ordered partial sums, not an unconditionally convergent Dirichlet series at one. The form
+{forward}`DirichletCharacter.two_mul_LFunction_one_eq_sum_range_mul_cot` sums over the natural
+residue representatives, for explicit finite computations. It allows the nonvanishing of the L-value
+to be applied to the constant terms of weight-one Eisenstein series. The analytic inputs are the
+regularized partial-fraction expansion
+{name}`TauCeti.hasSum_one_div_sub_intCast_add_one_div_intCast` and the ordered convergence
+{name}`DirichletCharacter.tendsto_sum_Icc_div_LFunction_one`.
 
-When every unit is `1` or `-1`, the sum reduces to `π / N * cot (π / N)`.
+When every unit is $`1` or $`-1`, the sum reduces to $`\pi / N \cdot \operatorname{cot}(\pi / N)`.
 The public level-three and level-four evaluations specialize this identity with the canonical
 tangent values; oddness supplies the nonprincipal condition and excludes the degenerate levels.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4.
 -/
 
 public noncomputable section
@@ -66,8 +69,10 @@ private lemma tendsto_sum_symmetric (hχ : χ.Odd) :
   rw [sum_range_eq_add_Ico _ (by omega : 1 ≤ K * N + 1)]
   simp [Ico_add_one_right_eq_Icc, two_mul]
 
-/-- The regularized series of the residue class `a`: by the partial-fraction expansion of the
-cotangent, `∑_{z ∈ ℤ} χ a / N * (1 / (a / N + z) - 1 / z) = χ a / N * π cot (π a / N)`. -/
+/-- The regularized series of the residue class {lean}`a`: by the partial-fraction expansion of the
+cotangent,
+$`\sum_{z \in \mathbb{Z}} \frac{\chi(a)}{N} \left(\frac{1}{a / N + z} - \frac{1}{z}\right) = \frac{\chi(a)}{N} \pi \cot(\pi a / N)`.
+-/
 private lemma hasSum_mul_one_div_add_sub_one_div (a : ZMod N) : HasSum
     (fun z : ℤ ↦ χ a / N * (1 / (a.val / N + z) - 1 / (z : ℂ)))
     (χ a / N * (π * cot (π * (a.val / N)))) := by
@@ -95,7 +100,7 @@ private lemma hasSum_mul_one_div_add_sub_one_div (a : ZMod N) : HasSum
   convert ht'.mul_left (χ a / N) using 1
   simp [sub_eq_add_neg]
 
-/-- An odd character's continued L-value at one is its finite cotangent sum divided by `2N`.
+/-- An odd character's continued L-value at one is its finite cotangent sum divided by $`2N`.
 No primitivity hypothesis is needed. -/
 theorem two_mul_LFunction_one_eq_sum_mul_cot (hχ : χ.Odd) :
     2 * χ.LFunction 1 =
@@ -128,7 +133,7 @@ theorem two_mul_LFunction_one_eq_sum_mul_cot (hχ : χ.Odd) :
     (ZMod.sum_Ico_mul (n := N) (-(K : ℤ)) K (fun k ↦ χ k / (k : ℂ)))
 
 /-- The finite cotangent formula for an odd character, summed over the natural residue
-representatives `0, …, N - 1`. -/
+representatives $`0, \ldots, N - 1`. -/
 theorem two_mul_LFunction_one_eq_sum_range_mul_cot (hχ : χ.Odd) :
     2 * χ.LFunction 1 =
       ∑ a ∈ range N, χ a / N * (π * cot (π * ((a : ℂ) / N))) := by
@@ -137,7 +142,7 @@ theorem two_mul_LFunction_one_eq_sum_range_mul_cot (hχ : χ.Odd) :
     ZMod.sum_val_eq_sum_range (n := N)
       (fun a ↦ χ a / N * (π * cot (π * ((a : ℂ) / N))))
 
-/-- If every unit at a nonzero level is `1` or `-1`, the cotangent sum for an odd
+/-- If every unit at a nonzero level is $`1` or $`-1`, the cotangent sum for an odd
 character has only those two equal contributions. Oddness excludes the degenerate levels. -/
 theorem LFunction_one_eq_pi_div_mul_cot_of_units_eq_one_or_neg_one (hχ : χ.Odd)
     (hunits : ∀ u : (ZMod N)ˣ, (u : ZMod N) = 1 ∨ (u : ZMod N) = -1) :
@@ -173,7 +178,7 @@ theorem LFunction_one_eq_pi_div_mul_cot_of_units_eq_one_or_neg_one (hχ : χ.Odd
     hangle, cot_pi_sub] at h
   linear_combination h / 2
 
-/-- Every odd character modulo four has continued L-value `π / 4` at one. -/
+/-- Every odd character modulo four has continued L-value $`\pi / 4` at one. -/
 theorem LFunction_one_eq_pi_div_four (χ : DirichletCharacter ℂ 4) (hχ : χ.Odd) :
     χ.LFunction 1 = Real.pi / 4 := by
   have h := χ.LFunction_one_eq_pi_div_mul_cot_of_units_eq_one_or_neg_one hχ (by decide)
@@ -182,7 +187,7 @@ theorem LFunction_one_eq_pi_div_four (χ : DirichletCharacter ℂ 4) (hχ : χ.O
     simpa only [tan_inv_eq_cot, inv_one] using congrArg Inv.inv ht
   simpa only [Nat.cast_ofNat, hc, mul_one] using h
 
-/-- Every odd character modulo three has continued L-value `π / (3√3)` at one. -/
+/-- Every odd character modulo three has continued L-value $`\pi / (3\sqrt{3})` at one. -/
 theorem LFunction_one_eq_pi_div_three_mul_sqrt_three (χ : DirichletCharacter ℂ 3)
     (hχ : χ.Odd) : χ.LFunction 1 = Real.pi / (3 * (Real.sqrt 3 : ℂ)) := by
   have h := χ.LFunction_one_eq_pi_div_mul_cot_of_units_eq_one_or_neg_one hχ (by decide)

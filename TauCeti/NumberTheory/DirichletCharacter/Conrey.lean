@@ -10,54 +10,61 @@ public import TauCeti.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 public import TauCeti.Data.ZMod.Divisibility
 import TauCeti.Data.ZMod.OrderOf
 import TauCeti.RingTheory.ZMod.UnitsTwoPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conrey labelling of Dirichlet characters
 
-The group of Dirichlet characters modulo `N` is isomorphic to `(ℤ/N)ˣ`, but only noncanonically
-(`DirichletCharacter.mulEquiv_units`). Conrey's labelling fixes an explicit isomorphism
-`m ↦ χ_N(m, ·)`, which is how the LMFDB names Dirichlet characters, and through them the
-nebentypus of a modular form. It is built from an explicit pairing on each prime-power factor of
-`(ℤ/N)ˣ`, written with `e(x) = exp(2 π i x)`:
+The group of Dirichlet characters modulo $`N` is isomorphic to $`(\mathbb{Z}/N)^x`, but only
+noncanonically ({name}`DirichletCharacter.mulEquiv_units`). Conrey's labelling fixes an explicit
+isomorphism $`m \mapsto \chi_N(m, \cdot)`, which is how the LMFDB names Dirichlet characters, and
+through them the nebentypus of a modular form. It is built from an explicit pairing on each
+prime-power factor of $`(\mathbb{Z}/N)^x`, written with $`e(x) = \exp(2 \pi i x)`:
 
-* for an odd prime `p`, let `g_p` be the least positive integer that is a primitive root
-  modulo every power of `p` (`TauCeti.conreyGenerator`); for `m ≡ g_p ^ a` and `n ≡ g_p ^ b`
-  modulo `p ^ e`, `χ_{p ^ e}(m, n) = e(a b / φ(p ^ e))`;
-* modulo `2` the factor is trivial, and for `m ≡ (-1) ^ x 5 ^ a` and `n ≡ (-1) ^ y 5 ^ b`
-  modulo `2 ^ (e + 2)`,
-  `χ_{2 ^ (e + 2)}(m, n) = e(x y / 2 + a b / 2 ^ e)`, so that `χ_4(-1, -1) = -1`;
+* for an odd prime $`p`, let $`g_p` be the least positive integer that is a primitive root modulo
+  every power of $`p` ({forward}`TauCeti.conreyGenerator`); for $`m \equiv g_p^a` and
+  $`n \equiv g_p^b` modulo $`p^e`, $`\chi_{p^e}(m, n) = e(a b / \varphi(p^e))`;
+* modulo $`2` the factor is trivial, and for $`m \equiv (-1)^x 5^a` and $`n \equiv (-1)^y 5^b`
+  modulo $`2^{e + 2}`,
+  $`\chi_{2^{e + 2}}(m, n) = e(x y / 2 + a b / 2^e)`, so that $`\chi_4(-1, -1) = -1`;
 
-and `χ_N(m, n)` is the product of `χ_{p ^ v}(m, n)` over the prime powers `p ^ v` exactly dividing
-`N`. Each factor is a symmetric pairing that is multiplicative in each variable and
-nondegenerate, so `m ↦ χ_N(m, ·)` is an injective homomorphism from `(ℤ/N)ˣ` to the Dirichlet
-characters modulo `N`, and an isomorphism because both groups have `φ(N)` elements. The label of
-a character `χ` is `(conreyCharacter N).symm χ`.
+and $`\chi_N(m, n)` is the product of $`\chi_{p^v}(m, n)` over the prime powers $`p^v` exactly
+dividing $`N`. Each factor is a symmetric pairing that is multiplicative in each variable and
+nondegenerate, so $`m \mapsto \chi_N(m, \cdot)` is an injective homomorphism from
+$`(\mathbb{Z}/N)^x` to the Dirichlet characters modulo $`N`, and an isomorphism because both groups
+have $`\varphi(N)` elements. The label of a character $`\chi` is
+$`\operatorname{conreyCharacter}(N)^{-1}(\chi)`.
 
 ## Main definitions
 
-* `TauCeti.conreyGenerator p`: the least natural number that is a primitive root modulo `p ²`.
-* `TauCeti.conreyLocal p e`: the pairing `χ_{p ^ e}` on `(ℤ/p ^ e)ˣ`, with values in the unit
-  circle.
-* `TauCeti.conreyPairing N`: the pairing `χ_N(m, n)` on `(ℤ/N)ˣ`.
-* `TauCeti.conreyCharacter N`: the Conrey labelling `(ℤ/N)ˣ ≃* DirichletCharacter ℂ N`,
-  `m ↦ χ_N(m, ·)`.
+* {forward_lean}`TauCeti.conreyGenerator p`: the least natural number that is a primitive root
+  modulo $`p^2`.
+* {forward_lean}`TauCeti.conreyLocal p e`: the pairing $`\chi_{p^e}` on $`(\mathbb{Z}/p^e)^x`, with
+  values in the unit circle.
+* {forward_lean}`TauCeti.conreyPairing N`: the pairing $`\chi_N(m, n)` on $`(\mathbb{Z}/N)^x`.
+* {forward}`TauCeti.conreyCharacter` $`N`: the Conrey labelling
+  $`(\mathbb{Z}/N)^x \simeq_{*} \operatorname{DirichletCharacter}(\mathbb{C}, N)`,
+  $`m \mapsto \chi_N(m, \cdot)`.
 
 ## Main results
 
-* `TauCeti.orderOf_conreyGenerator`, `TauCeti.conreyGenerator_le`: for an odd prime `p`, the
-  Conrey generator is a primitive root modulo every power of `p`, and it is the least natural
-  number that is a primitive root modulo `p ²`; for instance `g_3 = 2`
-  (`TauCeti.conreyGenerator_three`).
-* `TauCeti.conreyLocal_apply_of_eq_pow`, `TauCeti.conreyLocal_two_apply`: the explicit values of
-  the prime-power pairings.
-* `TauCeti.conreyPairing_apply`: `χ_N` is the product of the prime-power pairings.
-* `TauCeti.conreyCharacter_apply`: `χ_N(m, ·)` evaluates to `χ_N(m, n)` on a unit `n`.
-* `TauCeti.conreyCharacter_comm`: the symmetry `χ_N(m, n) = χ_N(n, m)`.
+* {forward}`TauCeti.orderOf_conreyGenerator`, {forward}`TauCeti.conreyGenerator_le`: for an odd
+  prime $`p`, the Conrey generator is a primitive root modulo every power of $`p`, and it is the
+  least natural number that is a primitive root modulo $`p^2`; for instance $`g_3 = 2`
+  ({forward}`TauCeti.conreyGenerator_three`).
+* {forward}`TauCeti.conreyLocal_apply_of_eq_pow`, {forward}`TauCeti.conreyLocal_two_apply`: the
+  explicit values of the prime-power pairings.
+* {forward}`TauCeti.conreyPairing_apply`: $`\chi_N` is the product of the prime-power pairings.
+* {forward}`TauCeti.conreyCharacter_apply`: $`\chi_N(m, \cdot)` evaluates to $`\chi_N(m, n)` on a
+  unit $`n`.
+* {forward}`TauCeti.conreyCharacter_comm`: the symmetry $`\chi_N(m, n) = \chi_N(n, m)`.
 
 ## References
 
-* B. Conrey, as described by the LMFDB Collaboration, *Conrey labels for Dirichlet characters*,
-  <https://www.lmfdb.org/knowledge/show/character.dirichlet.conrey>.
+* B. Conrey, as described by the LMFDB Collaboration, _Conrey labels for Dirichlet characters_,
+  {url}`https://www.lmfdb.org/knowledge/show/character.dirichlet.conrey`.
 -/
 
 public section
@@ -71,10 +78,10 @@ namespace TauCeti
 /-! ### The Conrey generator -/
 
 open scoped Classical in
-/-- **The Conrey generator** of an odd prime `p`: the least natural number that is a primitive
-root modulo `p ²`. It is then a primitive root modulo every power of `p`
-(`TauCeti.orderOf_conreyGenerator`), so it is also the least natural number that is a primitive
-root modulo every power of `p`. The value for other `p` carries no meaning. -/
+/-- *The Conrey generator* of an odd prime {lean}`p`: the least natural number that is a primitive
+root modulo $`p^2`. It is then a primitive root modulo every power of {lean}`p`
+({forward}`TauCeti.orderOf_conreyGenerator`), so it is also the least natural number that is a
+primitive root modulo every power of {lean}`p`. The value for other {lean}`p` carries no meaning. -/
 noncomputable def conreyGenerator (p : ℕ) : ℕ :=
   if h : ∃ g : ℕ, orderOf (g : ZMod (p ^ 2)) = (p ^ 2).totient then Nat.find h else 0
 
@@ -86,20 +93,20 @@ private theorem orderOf_conreyGenerator_sq {p : ℕ} (hp : p.Prime) (hp2 : p ≠
   rw [conreyGenerator, dite_eq_left h]
   exact Nat.find_spec h
 
-/-- **The Conrey generator is a primitive root modulo every power of `p`**, for an odd prime
-`p`. -/
+/-- *The Conrey generator is a primitive root modulo every power of {lean}`p`*, for an odd prime
+{lean}`p`. -/
 theorem orderOf_conreyGenerator {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (e : ℕ) :
     orderOf (conreyGenerator p : ZMod (p ^ e)) = (p ^ e).totient :=
   ZMod.orderOf_natCast_prime_pow_eq_totient hp hp2 (orderOf_conreyGenerator_sq hp hp2) e
 
-/-- The Conrey generator is the least natural number that is a primitive root modulo `p ²`. -/
+/-- The Conrey generator is the least natural number that is a primitive root modulo $`p^2`. -/
 theorem conreyGenerator_le {p g : ℕ} (hg : orderOf (g : ZMod (p ^ 2)) = (p ^ 2).totient) :
     conreyGenerator p ≤ g := by
   have h : ∃ g : ℕ, orderOf (g : ZMod (p ^ 2)) = (p ^ 2).totient := ⟨g, hg⟩
   rw [conreyGenerator, dite_eq_left h]
   exact Nat.find_min' h hg
 
-/-- The Conrey generator of `3` is `2`. -/
+/-- The Conrey generator of $`3` is $`2`. -/
 theorem conreyGenerator_three : conreyGenerator 3 = 2 := by
   have htot : (3 ^ 2).totient = 6 := by decide
   have h2 : orderOf ((2 : ℕ) : ZMod (3 ^ 2)) = (3 ^ 2).totient := by
@@ -132,7 +139,7 @@ private theorem conreyGenerator_mem_zpowers {p : ℕ} (hp : p.Prime) (hp2 : p �
   refine (Subgroup.eq_top_iff' _).mp (ZMod.zpowers_eq_top_of_orderOf_eq_totient ?_) u
   rw [← orderOf_units, ZMod.coe_unitOfCoprime, orderOf_conreyGenerator hp hp2]
 
-/-- The discrete logarithm to the base of the Conrey generator modulo `p ^ e`. -/
+/-- The discrete logarithm to the base of the Conrey generator modulo $`p^e`. -/
 private noncomputable def conreyLog {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (e : ℕ) :
     (ZMod (p ^ e))ˣ ≃* Multiplicative (ZMod (p ^ e).totient) :=
   have : NeZero (p ^ e) := ⟨pow_ne_zero e hp.ne_zero⟩
@@ -147,13 +154,13 @@ private theorem conreyLog_pow {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (e a : �
 private instance {p : ℕ} [hp : Fact p.Prime] (e : ℕ) : NeZero (p ^ e).totient :=
   ⟨(Nat.totient_pos.mpr (pow_pos hp.out.pos e)).ne'⟩
 
-/-- The Conrey pairing modulo `p ^ e`, for an odd prime `p`. -/
+/-- The Conrey pairing modulo $`p^e`, for an odd prime {lean}`p`. -/
 private noncomputable def conreyOdd {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (e : ℕ) :
     (ZMod (p ^ e))ˣ →* (ZMod (p ^ e))ˣ →* Circle :=
   have : Fact p.Prime := ⟨hp⟩
   ((zmodPairing _).compl₂ (conreyLog hp hp2 e).toMonoidHom).comp (conreyLog hp hp2 e).toMonoidHom
 
-/-- The Conrey pairing modulo `2 ^ v`. -/
+/-- The Conrey pairing modulo $`2^v`. -/
 private noncomputable def conreyTwoPow : (v : ℕ) → (ZMod (2 ^ v))ˣ →* (ZMod (2 ^ v))ˣ →* Circle
   | 0 | 1 => 1
   | e + 2 =>
@@ -172,13 +179,13 @@ private theorem conreyTwoPow_add_two_apply (e : ℕ) (m n : (ZMod (2 ^ (e + 2)))
 private theorem conreyTwoPow_of_le_one {v : ℕ} (hv : v ≤ 1) : conreyTwoPow v = 1 := by
   interval_cases v <;> simp [conreyTwoPow]
 
-/-- **The Conrey pairing modulo the prime power `p ^ e`**, with values in the unit circle.
+/-- *The Conrey pairing modulo the prime power $`p^e`*, with values in the unit circle.
 
-For an odd prime `p`, it is `e(a b / φ(p ^ e))` on `g_p ^ a` and `g_p ^ b`, where `g_p` is the
-Conrey generator (`TauCeti.conreyLocal_apply_of_eq_pow`). Modulo `2 ^ (e + 2)` it is
-`e(x y / 2 + a b / 2 ^ e)` on `(-1) ^ x 5 ^ a` and `(-1) ^ y 5 ^ b`
-(`TauCeti.conreyLocal_two_apply`), and modulo `1` and `2` it is trivial. The value for other `p`
-carries no meaning. -/
+For an odd prime {lean}`p`, it is $`e(a b / \varphi(p^e))` on $`g_p^a` and $`g_p^b`, where $`g_p` is
+the Conrey generator ({forward}`TauCeti.conreyLocal_apply_of_eq_pow`). Modulo $`2^{e + 2}` it is
+$`e(x y / 2 + a b / 2^e)` on $`(-1)^x 5^a` and $`(-1)^y 5^b`
+({forward}`TauCeti.conreyLocal_two_apply`), and modulo $`1` and $`2` it is trivial. The value for
+other {lean}`p` carries no meaning. -/
 noncomputable def conreyLocal (p e : ℕ) : (ZMod (p ^ e))ˣ →* (ZMod (p ^ e))ˣ →* Circle :=
   if h2 : p = 2 then h2 ▸ conreyTwoPow e else if hp : p.Prime then conreyOdd hp h2 e else 1
 
@@ -189,8 +196,9 @@ private theorem conreyLocal_of_ne_two {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (
 private theorem conreyLocal_two (e : ℕ) : conreyLocal 2 e = conreyTwoPow e := by
   rw [conreyLocal, dite_eq_left rfl]
 
-/-- **The Conrey pairing modulo an odd prime power**: if `m ≡ g_p ^ a` and `n ≡ g_p ^ b` modulo
-`p ^ e`, where `g_p` is the Conrey generator, then `χ_{p ^ e}(m, n) = e(a b / φ(p ^ e))`. -/
+/-- *The Conrey pairing modulo an odd prime power*: if $`m \equiv g_p^a` and $`n \equiv g_p^b`
+modulo $`p^e`, where $`g_p` is the Conrey generator, then
+$`\chi_{p^e}(m, n) = e(a b / \varphi(p^e))`. -/
 theorem conreyLocal_apply_of_eq_pow {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     {m n : (ZMod (p ^ e))ˣ} {a b : ℕ}
     (hm : (m : ZMod (p ^ e)) = (conreyGenerator p : ZMod (p ^ e)) ^ a)
@@ -205,8 +213,8 @@ theorem conreyLocal_apply_of_eq_pow {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     MonoidHom.compl₂_apply, hm', hn']
   simp [conreyLog_pow, zmodPairing_apply, ← Nat.cast_mul, ZMod.toCircle_natCast]
 
-/-- **The Conrey pairing modulo `2 ^ (e + 2)`**: if `m ≡ (-1) ^ x 5 ^ a` and `n ≡ (-1) ^ y 5 ^ b`
-modulo `2 ^ (e + 2)`, then `χ_{2 ^ (e + 2)}(m, n) = e(x y / 2) e(a b / 2 ^ e)`. -/
+/-- *The Conrey pairing modulo $`2^{e + 2}`*: if $`m \equiv (-1)^x 5^a` and $`n \equiv (-1)^y 5^b`
+modulo $`2^{e + 2}`, then $`\chi_{2^{e + 2}}(m, n) = e(x y / 2) e(a b / 2^e)`. -/
 theorem conreyLocal_two_apply {e : ℕ} {m n : (ZMod (2 ^ (e + 2)))ˣ} {x y a b : ℕ}
     (hm : (m : ZMod (2 ^ (e + 2))) = (-1) ^ x * 5 ^ a)
     (hn : (n : ZMod (2 ^ (e + 2))) = (-1) ^ y * 5 ^ b) :
@@ -221,7 +229,7 @@ theorem conreyLocal_two_apply {e : ℕ} {m n : (ZMod (2 ^ (e + 2)))ˣ} {x y a b 
   rw [conreyLocal_two, conreyTwoPow_add_two_apply, hm', hn']
   simp [zmodPairing_apply, ← Nat.cast_mul, ZMod.toCircle_natCast]
 
-/-- Modulo `1` and `2` the Conrey pairing is trivial. -/
+/-- Modulo $`1` and $`2` the Conrey pairing is trivial. -/
 theorem conreyLocal_two_of_le_one {v : ℕ} (hv : v ≤ 1) : conreyLocal 2 v = 1 := by
   rw [conreyLocal_two, conreyTwoPow_of_le_one hv]
 
@@ -242,7 +250,7 @@ theorem conreyLocal_comm (p e : ℕ) (m n : (ZMod (p ^ e))ˣ) :
       MonoidHom.comp_apply, MonoidHom.compl₂_apply, zmodPairing_comm]
   · simp [conreyLocal, h2, hp]
 
-/-- The Conrey pairing modulo a prime power is nondegenerate: only `m = 1` pairs trivially with
+/-- The Conrey pairing modulo a prime power is nondegenerate: only $`m = 1` pairs trivially with
 every unit. -/
 @[simp]
 theorem conreyLocal_eq_one_iff {p e : ℕ} (hp : p.Prime) (m : (ZMod (p ^ e))ˣ) :
@@ -279,25 +287,27 @@ theorem conreyLocal_eq_one_iff {p e : ℕ} (hp : p.Prime) (m : (ZMod (p ^ e))ˣ)
 
 /-! ### The Conrey pairing and the Conrey labelling -/
 
-/-- **The Conrey pairing modulo `N`**: `χ_N(m, n)` is the product, over the prime powers `p ^ v`
-exactly dividing `N`, of the prime-power pairings `TauCeti.conreyLocal p v` of the reductions of
-`m` and `n` modulo `p ^ v` (`TauCeti.conreyPairing_apply`). -/
+/-- *The Conrey pairing modulo {lean}`N`*: $`\chi_N(m, n)` is the product, over the prime powers
+$`p^v` exactly dividing {lean}`N`, of the prime-power pairings
+{forward_lean}`TauCeti.conreyLocal p v` of the reductions of $`m` and $`n` modulo $`p^v`
+({forward}`TauCeti.conreyPairing_apply`). -/
 noncomputable def conreyPairing (N : ℕ) : (ZMod N)ˣ →* (ZMod N)ˣ →* Circle :=
   ∏ p : N.primeFactors, ((conreyLocal p (N.factorization p)).compl₂
     (ZMod.unitsMap (Nat.ordProj_dvd N p))).comp (ZMod.unitsMap (Nat.ordProj_dvd N p))
 
-/-- `χ_N(m, n)` is the product of the prime-power pairings of the reductions of `m` and `n`. -/
+/-- $`\chi_N(m, n)` is the product of the prime-power pairings of the reductions of {lean}`m` and
+{lean}`n`. -/
 theorem conreyPairing_apply (N : ℕ) (m n : (ZMod N)ˣ) :
     conreyPairing N m n = ∏ p : N.primeFactors, conreyLocal p (N.factorization p)
       (ZMod.unitsMap (Nat.ordProj_dvd N p) m) (ZMod.unitsMap (Nat.ordProj_dvd N p) n) := by
   simp [conreyPairing]
 
-/-- The Conrey pairing is symmetric: `χ_N(m, n) = χ_N(n, m)`. -/
+/-- The Conrey pairing is symmetric: $`\chi_N(m, n) = \chi_N(n, m)`. -/
 theorem conreyPairing_comm (N : ℕ) (m n : (ZMod N)ˣ) :
     conreyPairing N m n = conreyPairing N n m := by
   simp only [conreyPairing_apply, conreyLocal_comm _ _ (ZMod.unitsMap _ m)]
 
-/-- The Conrey pairing is nondegenerate: only `m = 1` pairs trivially with every unit. -/
+/-- The Conrey pairing is nondegenerate: only $`m = 1` pairs trivially with every unit. -/
 @[simp]
 theorem conreyPairing_eq_one_iff {N : ℕ} [NeZero N] (m : (ZMod N)ˣ) :
     conreyPairing N m = 1 ↔ m = 1 := by
@@ -316,7 +326,7 @@ theorem conreyPairing_eq_one_iff {N : ℕ} [NeZero N] (m : (ZMod N)ˣ) :
   · intro q hq
     simp [v, Pi.mulSingle_eq_of_ne hq]
 
-/-- `m ↦ χ_N(m, ·)`, as a homomorphism to the Dirichlet characters. -/
+/-- $`m \mapsto \chi_N(m, \cdot)`, as a homomorphism to the Dirichlet characters. -/
 private noncomputable def conreyHom (N : ℕ) : (ZMod N)ˣ →* DirichletCharacter ℂ N :=
   MulChar.mulEquivToUnitHom.symm.toMonoidHom.comp ((conreyPairing N).compr₂ Circle.toUnits)
 
@@ -336,20 +346,21 @@ private theorem conreyHom_bijective (N : ℕ) [NeZero N] : Function.Bijective (c
   rw [MonoidHom.one_apply, ← Circle.coe_eq_one]
   exact this
 
-/-- **The Conrey labelling** of the Dirichlet characters modulo `N`: the isomorphism
-`(ℤ/N)ˣ ≃* DirichletCharacter ℂ N` sending `m` to the character `χ_N(m, ·)` whose value at a unit
-`n` is the Conrey pairing `χ_N(m, n)` (`TauCeti.conreyCharacter_apply`). The Conrey label of a
-character `χ` is `(conreyCharacter N).symm χ`. -/
+/-- *The Conrey labelling* of the Dirichlet characters modulo {lean}`N`: the isomorphism
+$`(\mathbb{Z}/N)^x \simeq_{*} \operatorname{DirichletCharacter}(\mathbb{C}, N)` sending $`m` to the
+character $`\chi_N(m, \cdot)` whose value at a unit $`n` is the Conrey pairing $`\chi_N(m, n)`
+({forward}`TauCeti.conreyCharacter_apply`). The Conrey label of a character $`\chi` is
+$`\operatorname{conreyCharacter}(N)^{-1}(\chi)`. -/
 noncomputable def conreyCharacter (N : ℕ) [NeZero N] : (ZMod N)ˣ ≃* DirichletCharacter ℂ N :=
   MulEquiv.ofBijective (conreyHom N) (conreyHom_bijective N)
 
-/-- The Conrey character `χ_N(m, ·)` takes the value `χ_N(m, n)` at a unit `n`. -/
+/-- The Conrey character $`\chi_N(m, \cdot)` takes the value $`\chi_N(m, n)` at a unit {lean}`n`. -/
 @[simp]
 theorem conreyCharacter_apply (N : ℕ) [NeZero N] (m n : (ZMod N)ˣ) :
     conreyCharacter N m n = conreyPairing N m n :=
   conreyHom_apply N m n
 
-/-- **Conrey symmetry**: `χ_N(m, n) = χ_N(n, m)`. -/
+/-- *Conrey symmetry*: $`\chi_N(m, n) = \chi_N(n, m)`. -/
 theorem conreyCharacter_comm (N : ℕ) [NeZero N] (m n : (ZMod N)ˣ) :
     conreyCharacter N m n = conreyCharacter N n m := by
   rw [conreyCharacter_apply, conreyCharacter_apply, conreyPairing_comm]

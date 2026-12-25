@@ -9,69 +9,82 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.SuccessiveM
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Volume
 import TauCeti.LinearAlgebra.Dual.AbsoluteValue
 import TauCeti.NumberTheory.Height.FundamentalInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima of an approximation domain
 
-Let `K` be a number field of degree `d`, and let `μ l` be the successive minima over `K` of the
-approximation domain `TauCeti.NumberField.approxDomain S₀ L c Q`, that is, of the lattice
-`approxModule S₀ L c Q` with respect to the body `approxBody L c Q`. The product of their `d`-th
-powers is `Q ^ (-approxWeight S₀ c)` up to two constants that do not depend on `Q` or on the
-exponents `c`:
+Let $`K` be a number field of degree $`d`, and let $`\mu l` be the successive minima over $`K` of
+the approximation domain $`\operatorname{approxDomain}(S_0, L, c, Q)`, that is, of the lattice
+$`\operatorname{approxModule}(S_0, L, c, Q)` with respect to the body
+$`\operatorname{approxBody}(L, c, Q)`. The product of their $`d`-th powers is
+$`Q^{-\operatorname{approxWeight}(S_0, c)}` up to two constants that do not depend on $`Q` or on the
+exponents $`c`:
 
-```text
+```
 2 ^ N / (N! · c_K ^ N · C) · Q ^ (-w)  ≤  ∏ l, μ l ^ d,
 ∏ l, μ l ^ d  ≤  2 ^ N · (∏ v ∈ S₀, N 𝔭_v ^ n) / C · Q ^ (-w),
 ```
 
-where `n = card ι`, `N = d n`, `w = approxWeight S₀ c`, `C = approxConst S₀ L` and
-`c_K = integralBasisHouse K`. Taking `d`-th roots, the product of the minima themselves is
-`Q ^ (-approxWeight S₀ c / d)` up to constants.
+where $`n = \operatorname{card} \iota`, $`N = d n`, $`w = \operatorname{approxWeight}(S_0, c)`,
+$`C = \operatorname{approxConst}(S_0, L)` and $`c_K = \operatorname{integralBasisHouse}(K)`. Taking
+$`d`-th roots, the product of the minima themselves is
+$`Q^{-\operatorname{approxWeight}(S_0, c) / d}` up to constants.
 
-Both bounds combine Minkowski's second theorem over `K` with the comparison of the volume of the
-body with the covolume of the lattice. The lower bound uses the half of that comparison which
-holds without rounding (`TauCeti.NumberField.volume_div_covolume_le`), so it loses nothing at the
-finite places. The upper bound uses the other half, and pays the factor `∏ v ∈ S₀, N 𝔭_v ^ n`
-lost when the finite-place bounds `Q ^ c v i` are rounded down to values of `v`.
+Both bounds combine Minkowski's second theorem over $`K` with the comparison of the volume of the
+body with the covolume of the lattice. The lower bound uses the half of that comparison which holds
+without rounding ({name}`TauCeti.NumberField.volume_div_covolume_le`), so it loses nothing at the
+finite places. The upper bound uses the other half, and pays the factor
+$`\prod_{v \in S_0} N(\mathfrak{p}_v)^n` lost when the finite-place bounds $`Q^c v i` are rounded
+down to values of $`v`.
 
 These bounds are what makes the geometry of numbers of approximation domains uniform in the level
-`Q`: in particular, when the weight is negative, the product of the minima grows like a positive
-power of `Q`, so some minimum eventually exceeds `1`.
+$`Q`: in particular, when the weight is negative, the product of the minima grows like a positive
+power of $`Q`, so some minimum eventually exceeds $`1`.
 
-Each minimum separately is confined as well. Fix a bound `A` on the absolute weight
-`approxAbsWeight S₀ c` and put `B = n · (A + 1) / d`. Then above a level `Q₀` that depends on `A`
-but not on `c`, every minimum lies between `Q ^ (-B)` and `Q ^ B`. The lower bound is the product
-formula: a nonzero point of the lattice whose embedding lies in `t • approxBody L c Q` has a
-nonzero coordinate, bounded at each place in terms of the values of the forms, so
-`t ^ d ≥ C · Q ^ (-approxAbsWeight S₀ c)` with `C > 0` independent of `c` and `Q`. The upper bound
-on one minimum is the upper bound on the product with every other minimum replaced by this lower
-bound. The uniformity in `c` is what lets exponent families that move with `Q` be treated at once.
+Each minimum separately is confined as well. Fix a bound $`A` on the absolute weight
+$`\operatorname{approxAbsWeight}(S_0, c)` and put $`B = n \cdot (A + 1) / d`. Then above a level
+$`Q_0` that depends on $`A` but not on $`c`, every minimum lies between $`Q^{-B}` and $`Q^B`. The
+lower bound is the product formula: a nonzero point of the lattice whose embedding lies in
+$`t \cdot \operatorname{approxBody}(L, c, Q)` has a nonzero coordinate, bounded at each place in
+terms of the values of the forms, so $`t^d \ge C \cdot Q^{-\operatorname{approxAbsWeight}(S_0, c)}`
+with $`C > 0` independent of $`c` and $`Q`. The upper bound on one minimum is the upper bound on the
+product with every other minimum replaced by this lower bound. The uniformity in $`c` is what lets
+exponent families that move with $`Q` be treated at once.
 
 ## Main definitions
 
-* `TauCeti.NumberField.approxLowerConst` and `TauCeti.NumberField.approxUpperConst`: the two
-  constants of the displayed bounds.
+* {forward}`TauCeti.NumberField.approxLowerConst` and
+  {forward}`TauCeti.NumberField.approxUpperConst`: the two constants of the displayed bounds.
 
 ## Main results
 
-* `TauCeti.NumberField.le_prod_successiveMinimum_approx`: the lower bound on `∏ l, μ l ^ d`.
-* `TauCeti.NumberField.approxLowerConst_mul_rpow_le_last_successiveMinimum_pow_dim`: the lower
-  bound on the last minimum raised to the real dimension.
-* `TauCeti.NumberField.approxLowerConst_mul_rpow_le_last_successiveMinimum_pow`: when every minimum
-  but the last is at most `1`, the lower bound holds for the `d`-th power of the last one alone.
-* `TauCeti.NumberField.prod_successiveMinimum_approx_le`: the upper bound on `∏ l, μ l ^ d`.
-* `TauCeti.NumberField.exists_pos_forall_rpow_le_successiveMinimum`: every minimum is at least
-  `Q ^ (-B)` for `Q ≥ Q₀`, uniformly in the exponents of absolute weight at most `A`.
-* `TauCeti.NumberField.exists_pos_forall_rpow_le_successiveMinimum_le`: every minimum lies
-  between `Q ^ (-B)` and `Q ^ B` for `Q ≥ Q₀`, uniformly in the same exponents.
+* {forward}`TauCeti.NumberField.le_prod_successiveMinimum_approx`: the lower bound on
+  $`\prod_l \mu(l)^d`.
+* {forward}`TauCeti.NumberField.approxLowerConst_mul_rpow_le_last_successiveMinimum_pow_dim`: the
+  lower bound on the last minimum raised to the real dimension.
+* {forward}`TauCeti.NumberField.approxLowerConst_mul_rpow_le_last_successiveMinimum_pow`: when every
+  minimum but the last is at most $`1`, the lower bound holds for the $`d`-th power of the last one
+  alone.
+* {forward}`TauCeti.NumberField.prod_successiveMinimum_approx_le`: the upper bound on
+  $`\prod_l \mu(l)^d`.
+* {forward}`TauCeti.NumberField.exists_pos_forall_rpow_le_successiveMinimum`: every minimum is at
+  least $`Q^{-B}` for $`Q \ge Q_0`, uniformly in the exponents of absolute weight at most $`A`.
+* {forward}`TauCeti.NumberField.exists_pos_forall_rpow_le_successiveMinimum_le`: every minimum lies
+  between $`Q^{-B}` and $`Q^B` for $`Q \ge Q_0`, uniformly in the same exponents.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem C.2.11, Corollary 7.5.8 and §7.5.
-* A version of these bounds is formalized in Ralf Stephan's `rwst/Subspace-Theorems`
-  (Apache 2.0): the product bounds in `DiophantineApproximation/FieldMinkowski.lean`, and the
-  confinement of each minimum in `DiophantineApproximation/MinimaBounds.lean`.
+* A version of these bounds is formalized in Ralf Stephan's
+  [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (Apache 2.0): the product
+  bounds in
+  [DiophantineApproximation/FieldMinkowski.lean](https://github.com/rwst/Subspace-Theorems/blob/HEAD/DiophantineApproximation/FieldMinkowski.lean),
+  and the confinement of each minimum in
+  [DiophantineApproximation/MinimaBounds.lean](https://github.com/rwst/Subspace-Theorems/blob/HEAD/DiophantineApproximation/MinimaBounds.lean).
 -/
 
 public section
@@ -82,23 +95,26 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- **The constant of the lower Minkowski bound for an approximation domain**:
-`2 ^ N / (N! · c_K ^ N · approxConst S₀ L)`, where `N = [K : ℚ] · card ι` and
-`c_K = integralBasisHouse K` (`TauCeti.NumberField.le_prod_successiveMinimum_approx`). -/
+/-- *The constant of the lower Minkowski bound for an approximation domain*:
+$`2^N / (N! \cdot c_K^N \cdot \operatorname{approxConst}(S_0, L))`, where
+$`N = [K : \mathbb{Q}] \cdot \operatorname{card} \iota` and
+$`c_K = \operatorname{integralBasisHouse}(K)`
+({forward}`TauCeti.NumberField.le_prod_successiveMinimum_approx`). -/
 noncomputable def approxLowerConst (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) : ℝ :=
   2 ^ (finrank ℚ K * Fintype.card ι) /
     (((finrank ℚ K * Fintype.card ι).factorial : ℝ) *
       integralBasisHouse K ^ (finrank ℚ K * Fintype.card ι) * approxConst S₀ L)
 
-/-- Explicit quotient formula for `approxLowerConst`. -/
+/-- Explicit quotient formula for {name}`approxLowerConst`. -/
 theorem approxLowerConst_def (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     approxLowerConst S₀ L = 2 ^ (finrank ℚ K * Fintype.card ι) /
       (((finrank ℚ K * Fintype.card ι).factorial : ℝ) *
         integralBasisHouse K ^ (finrank ℚ K * Fintype.card ι) * approxConst S₀ L) := (rfl)
 
-/-- The lower Minkowski constant depends on the forms only at the infinite places and at `S₀`. -/
+/-- The lower Minkowski constant depends on the forms only at the infinite places and at {lean}`S₀`.
+-/
 theorem approxLowerConst_congr {S₀ : Finset (FinitePlace K)}
     {L₁ L₂ : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hInf : ∀ v : InfinitePlace K, L₁ v.val = L₂ v.val)
@@ -106,22 +122,24 @@ theorem approxLowerConst_congr {S₀ : Finset (FinitePlace K)}
     approxLowerConst S₀ L₁ = approxLowerConst S₀ L₂ := by
   rw [approxLowerConst_def, approxLowerConst_def, approxConst_congr hInf hFin]
 
-/-- **The constant of the upper Minkowski bound for an approximation domain**:
-`2 ^ N · ∏ v ∈ S₀, N 𝔭_v ^ card ι / approxConst S₀ L`, where `N = [K : ℚ] · card ι`
-(`TauCeti.NumberField.prod_successiveMinimum_approx_le`). -/
+/-- *The constant of the upper Minkowski bound for an approximation domain*:
+$`2^N \cdot \prod_{v \in S_0} N(\mathfrak{p}_v)^{\operatorname{card} \iota} / \operatorname{approxConst}(S_0, L)`,
+where $`N = [K : \mathbb{Q}] \cdot \operatorname{card} \iota`
+({forward}`TauCeti.NumberField.prod_successiveMinimum_approx_le`). -/
 noncomputable def approxUpperConst (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) : ℝ :=
   2 ^ (finrank ℚ K * Fintype.card ι) *
     (∏ v ∈ S₀, (v.maximalIdeal.asIdeal.absNorm : ℝ) ^ Fintype.card ι) / approxConst S₀ L
 
-/-- Explicit quotient formula for `approxUpperConst`. -/
+/-- Explicit quotient formula for {name}`approxUpperConst`. -/
 theorem approxUpperConst_def (S₀ : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     approxUpperConst S₀ L = 2 ^ (finrank ℚ K * Fintype.card ι) *
       (∏ v ∈ S₀, (v.maximalIdeal.asIdeal.absNorm : ℝ) ^ Fintype.card ι) / approxConst S₀ L :=
   (rfl)
 
-/-- The upper Minkowski constant depends on the forms only at the infinite places and at `S₀`. -/
+/-- The upper Minkowski constant depends on the forms only at the infinite places and at {lean}`S₀`.
+-/
 theorem approxUpperConst_congr {S₀ : Finset (FinitePlace K)}
     {L₁ L₂ : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hInf : ∀ v : InfinitePlace K, L₁ v.val = L₂ v.val)
@@ -130,7 +148,7 @@ theorem approxUpperConst_congr {S₀ : Finset (FinitePlace K)}
   rw [approxUpperConst_def, approxUpperConst_def, approxConst_congr hInf hFin]
 
 /-- The constant of the lower Minkowski bound is positive for forms independent at the infinite
-places and at `S₀`. -/
+places and at {lean}`S₀`. -/
 theorem approxLowerConst_pos {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -140,7 +158,7 @@ theorem approxLowerConst_pos {S₀ : Finset (FinitePlace K)}
     (approxConst_pos hLInf hLFin))
 
 /-- The constant of the upper Minkowski bound is positive for forms independent at the infinite
-places and at `S₀`. -/
+places and at {lean}`S₀`. -/
 theorem approxUpperConst_pos {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -149,12 +167,14 @@ theorem approxUpperConst_pos {S₀ : Finset (FinitePlace K)}
   div_pos (mul_pos (by positivity) (FinitePlace.prod_absNorm_pow_pos S₀ _))
     (approxConst_pos hLInf hLFin)
 
-/-- **The successive minima of an approximation domain, lower bound** (Bombieri–Gubler, Theorem
-C.2.11 with Corollary 7.5.8): for `0 < Q` and linearly independent forms at the infinite places and
-at `S₀`, the product of the `[K : ℚ]`-th powers of the successive minima over `K` of
-`approxDomain S₀ L c Q` is at least `approxLowerConst S₀ L · Q ^ (-weight)`, where
-`approxLowerConst S₀ L = 2 ^ N / (N! · c_K ^ N · approxConst S₀ L)`, `N = [K : ℚ] · card ι` and
-`c_K = integralBasisHouse K`. -/
+/-- *The successive minima of an approximation domain, lower bound* (Bombieri–Gubler, Theorem C.2.11
+with Corollary 7.5.8): for $`0 < Q` and linearly independent forms at the infinite places and at
+{lean}`S₀`, the product of the $`[K : \mathbb{Q}]`-th powers of the successive minima over {lean}`K`
+of {lean}`approxDomain S₀ L c Q` is at least {lean}`approxLowerConst S₀ L`
+$`\cdot Q^{-\mathrm{weight}}`, where
+$`\operatorname{approxLowerConst}(S_0, L) = 2^N / (N! \cdot c_K^N \cdot \operatorname{approxConst}(S_0, L))`,
+$`N = [K : \mathbb{Q}] \cdot \operatorname{card} \iota` and
+$`c_K = \operatorname{integralBasisHouse}(K)`. -/
 theorem le_prod_successiveMinimum_approx {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -197,11 +217,12 @@ theorem le_prod_successiveMinimum_approx {S₀ : Finset (FinitePlace K)}
         ring
     _ ≤ P := (div_le_iff₀ (mul_pos hconst hQw)).2 hA
 
-/-- For forms independent at the infinite places and at `S₀`, at a positive level `Q`, the
-Minkowski lower constant times `Q ^ (-approxWeight S₀ c)` is bounded by the successive minimum
-at index `card ι - 1` raised to the real dimension `[K : ℚ] * card ι`
-(Bombieri–Gubler, Theorem C.2.11). In positive dimension this index gives the last minimum over
-`K`; in dimension zero the upper bound is `1`. -/
+/-- For forms independent at the infinite places and at {lean}`S₀`, at a positive level {lean}`Q`,
+the Minkowski lower constant times {lean}`Q ^ (-approxWeight S₀ c)` is bounded by the successive
+minimum at index $`\operatorname{card} \iota - 1` raised to the real dimension
+$`[K : \mathbb{Q}] \cdot \operatorname{card} \iota` (Bombieri–Gubler, Theorem C.2.11). In positive
+dimension this index gives the last minimum over {lean}`K`; in dimension zero the upper bound is
+$`1`. -/
 theorem approxLowerConst_mul_rpow_le_last_successiveMinimum_pow_dim {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -223,11 +244,11 @@ theorem approxLowerConst_mul_rpow_le_last_successiveMinimum_pow_dim {S₀ : Fins
         (fun l _ ↦ pow_le_pow_left₀ (Submodule.successiveMinimum_nonneg _ _ _) (hbound l) _)
     _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, pow_mul]
 
-/-- **The last minimum of a domain controls its weight.** For a nonempty coordinate type, forms
-independent at the infinite places and at `S₀`, and a positive level `Q`, suppose every successive
-minimum over `K` of `approxDomain S₀ L c Q` before index `card ι - 1` is at most `1`. Then the
-`[K : ℚ]`-th power of the minimum at that last index is at least
-`approxLowerConst S₀ L · Q ^ (-approxWeight S₀ c)`. -/
+/-- *The last minimum of a domain controls its weight.* For a nonempty coordinate type, forms
+independent at the infinite places and at {lean}`S₀`, and a positive level {lean}`Q`, suppose every
+successive minimum over {lean}`K` of {lean}`approxDomain S₀ L c Q` before index
+$`\operatorname{card} \iota - 1` is at most $`1`. Then the $`[K : \mathbb{Q}]`-th power of the
+minimum at that last index is at least {lean}`approxLowerConst S₀ L * Q ^ (-approxWeight S₀ c)`. -/
 theorem approxLowerConst_mul_rpow_le_last_successiveMinimum_pow {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -250,12 +271,13 @@ theorem approxLowerConst_mul_rpow_le_last_successiveMinimum_pow {S₀ : Finset (
   have : (l : ℕ) ≠ Fintype.card ι - 1 := fun h ↦ hl' (Fin.ext h)
   omega
 
-/-- **The successive minima of an approximation domain, upper bound** (Bombieri–Gubler, Theorem
-C.2.11 with Corollary 7.5.8): for `0 < Q` and linearly independent forms at the infinite places and
-at `S₀`, the product of the `[K : ℚ]`-th powers of the successive minima over `K` of
-`approxDomain S₀ L c Q` is at most `approxUpperConst S₀ L · Q ^ (-weight)`, where
-`approxUpperConst S₀ L = 2 ^ N · ∏ v ∈ S₀, N 𝔭_v ^ card ι / approxConst S₀ L` and
-`N = [K : ℚ] · card ι`. -/
+/-- *The successive minima of an approximation domain, upper bound* (Bombieri–Gubler, Theorem C.2.11
+with Corollary 7.5.8): for $`0 < Q` and linearly independent forms at the infinite places and at
+{lean}`S₀`, the product of the $`[K : \mathbb{Q}]`-th powers of the successive minima over {lean}`K`
+of {lean}`approxDomain S₀ L c Q` is at most {lean}`approxUpperConst S₀ L`
+$`\cdot Q^{-\mathrm{weight}}`, where
+$`\operatorname{approxUpperConst}(S_0, L) = 2^N \cdot \prod_{v \in S_0} N(\mathfrak{p}_v)^{\operatorname{card} \iota} / \operatorname{approxConst}(S_0, L)`
+and $`N = [K : \mathbb{Q}] \cdot \operatorname{card} \iota`. -/
 theorem prod_successiveMinimum_approx_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -301,12 +323,12 @@ theorem prod_successiveMinimum_approx_le {S₀ : Finset (FinitePlace K)}
 
 /-! ### Bounds on each successive minimum -/
 
-/-- **The product formula for a nonzero point of a dilated approximation domain.** Suppose that at
-each place with independent forms every coordinate is at most `D v` times any common bound on the
-values of the forms. Then a nonzero point of `approxModule S₀ L c Q`, `Q ≥ 1`, whose values at the
-infinite places are at most `t` times the bounds of the domain has
-`1 ≤ (∏ v, D v ^ mult v · ∏ v ∈ S₀, D v) · Q ^ approxAbsWeight S₀ c · t ^ d`: a nonzero
-coordinate of the point cannot be small at every place. -/
+/-- *The product formula for a nonzero point of a dilated approximation domain.* Suppose that at
+each place with independent forms every coordinate is at most $`D(v)` times any common bound on the
+values of the forms. Then a nonzero point of {lean}`approxModule S₀ L c Q`, $`Q \ge 1`, whose values
+at the infinite places are at most {lean}`t` times the bounds of the domain has
+$`1 \le \left(\prod_v D(v)^{\operatorname{mult}(v)} \cdot \prod_{v \in S_0} D(v)\right) \cdot Q^{\operatorname{approxAbsWeight}(S_0, c)} \cdot t^d`:
+a nonzero coordinate of the point cannot be small at every place. -/
 private theorem one_le_mul_rpow_approxAbsWeight_mul_pow {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -348,10 +370,11 @@ private theorem one_le_mul_rpow_approxAbsWeight_mul_pow {S₀ : Finset (FinitePl
         simp only [mul_pow, Finset.prod_mul_distrib]
         ring
 
-/-- **A lower bound for the nonzero points of a dilated approximation domain.** There is `C > 0`,
-depending only on `K`, `S₀` and the forms, such that for every exponent family `c`, every level
-`Q ≥ 1` and every `t > 0`, a nonzero point of `approxModule S₀ L c Q` whose values at the infinite
-places are at most `t` times the bounds of the domain has `C * Q ^ (-approxAbsWeight S₀ c) ≤ t ^ d`.
+/-- *A lower bound for the nonzero points of a dilated approximation domain.* There is $`C > 0`,
+depending only on {lean}`K`, {lean}`S₀` and the forms, such that for every exponent family $`c`,
+every level $`Q \ge 1` and every $`t > 0`, a nonzero point of
+$`\operatorname{approxModule}(S_0, L, c, Q)` whose values at the infinite places are at most $`t`
+times the bounds of the domain has $`C \cdot Q^{-\operatorname{approxAbsWeight}(S_0, c)} \le t^d`.
 -/
 private theorem exists_pos_forall_mul_rpow_le_pow {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
@@ -382,8 +405,9 @@ private theorem exists_pos_forall_mul_rpow_le_pow {S₀ : Finset (FinitePlace K)
     inv_le_iff_one_le_mul₀' (mul_pos hC' (Real.rpow_pos_of_pos (zero_lt_one.trans_le hQ) _))]
   exact one_le_mul_rpow_approxAbsWeight_mul_pow hLInf hLFin D hD c hQ ht.le hxΛ hx hxB
 
-/-- Each successive minimum over `K` of an approximation domain has `d`-th power at least
-`C * Q ^ (-approxAbsWeight S₀ c)`, with `C > 0` independent of `c` and of `Q ≥ 1`. -/
+/-- Each successive minimum over {lean}`K` of an approximation domain has $`d`-th power at least
+$`C \cdot Q^{-\operatorname{approxAbsWeight}(S_0, c)}`, with $`C > 0` independent of $`c` and of
+$`Q \ge 1`. -/
 private theorem exists_pos_forall_mul_rpow_le_successiveMinimum_pow
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -400,10 +424,10 @@ private theorem exists_pos_forall_mul_rpow_le_successiveMinimum_pow
   exact h c hQ hpos (x ⟨l, hl⟩) (hxB _).1 (hx.ne_zero _)
     ((mixedEmbedding_mem_smul_approxBody_iff hpos).1 (hxB ⟨l, hl⟩).2)
 
-/-- Each successive minimum over `K` of an approximation domain has `d`-th power at most
-`C * Q ^ (#ι * approxAbsWeight S₀ c)`, with `C > 0` independent of `c` and of `Q ≥ 1`: Minkowski's
-upper bound on the product of all the minima, with every other minimum replaced by its lower
-bound. -/
+/-- Each successive minimum over {lean}`K` of an approximation domain has $`d`-th power at most
+$`C \cdot Q^{\#\iota \cdot \operatorname{approxAbsWeight}(S_0, c)}`, with $`C > 0` independent of
+$`c` and of $`Q \ge 1`: Minkowski's upper bound on the product of all the minima, with every other
+minimum replaced by its lower bound. -/
 private theorem exists_pos_forall_successiveMinimum_pow_le_mul_rpow
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -451,11 +475,13 @@ private theorem exists_pos_forall_successiveMinimum_pow_le_mul_rpow
       field_simp
       ring
 
-/-- **The successive minima of approximation domains are confined, lower bound.** For forms
-linearly independent at every infinite place and at every place of `S₀`, and a bound `A`, there is
-a level `Q₀ > 0` such that for every exponent family `c` with `approxAbsWeight S₀ c ≤ A`, every
-`Q ≥ Q₀` and every `l < #ι`, the `l`-th successive minimum over `K` of `approxDomain S₀ L c Q` is at
-least `Q ^ (-B)`, where `B = #ι · (A + 1) / [K : ℚ]`. The level `Q₀` depends on `A` but not on `c`.
+/-- *The successive minima of approximation domains are confined, lower bound.* For forms linearly
+independent at every infinite place and at every place of {lean}`S₀`, and a bound {lean}`A`, there
+is a level $`Q_0 > 0` such that for every exponent family $`c` with
+$`\operatorname{approxAbsWeight}(S_0, c) \le A`, every $`Q \ge Q_0` and every $`l < \#\iota`, the
+$`l`-th successive minimum over {lean}`K` of $`\operatorname{approxDomain}(S_0, L, c, Q)` is at
+least $`Q^{-B}`, where $`B = \#\iota \cdot (A + 1) / [K : \mathbb{Q}]`. The level $`Q_0` depends on
+{lean}`A` but not on $`c`.
 -/
 theorem exists_pos_forall_rpow_le_successiveMinimum {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
@@ -486,12 +512,13 @@ theorem exists_pos_forall_rpow_le_successiveMinimum {S₀ : Finset (FinitePlace 
           (Real.rpow_le_rpow_of_exponent_le hQ1 (neg_le_neg hc)) (by positivity) hC.le
     _ ≤ _ := h c hQ1 hl
 
-/-- **The successive minima of approximation domains are confined.** For forms linearly
-independent at every infinite place and at every place of `S₀`, and a bound `A`, there is a level
-`Q₀ > 0` such that for every exponent family `c` with `approxAbsWeight S₀ c ≤ A`, every `Q ≥ Q₀`
-and every `l < #ι`, the `l`-th successive minimum over `K` of `approxDomain S₀ L c Q` lies between
-`Q ^ (-B)` and `Q ^ B`, where `B = #ι · (A + 1) / [K : ℚ]`. The level `Q₀` depends on `A` but not
-on `c`. -/
+/-- *The successive minima of approximation domains are confined.* For forms linearly independent at
+every infinite place and at every place of {lean}`S₀`, and a bound {lean}`A`, there is a level
+$`Q_0 > 0` such that for every exponent family $`c` with
+$`\operatorname{approxAbsWeight}(S_0, c) \le A`, every $`Q \ge Q_0` and every $`l < \#\iota`, the
+$`l`-th successive minimum over {lean}`K` of $`\operatorname{approxDomain}(S_0, L, c, Q)` lies
+between $`Q^{-B}` and $`Q^B`, where $`B = \#\iota \cdot (A + 1) / [K : \mathbb{Q}]`. The level
+$`Q_0` depends on {lean}`A` but not on $`c`. -/
 theorem exists_pos_forall_rpow_le_successiveMinimum_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

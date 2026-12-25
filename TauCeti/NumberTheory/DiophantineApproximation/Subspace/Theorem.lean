@@ -10,58 +10,61 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Extension
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Parametric
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Reduction
 import TauCeti.NumberTheory.NumberField.PlacesOver.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Subspace Theorem
 
-Let `K` be a number field, `Sinf` and `Sfin` finite sets of infinite and finite places of `K`,
-and at each of these places `v` let `L v i`, `i : ι`, be linearly independent linear forms on
-`ι → F` for a finite extension `F` of `K`, measured by an absolute value `w v` of `F` lying over
-`v`. For `ε > 0`, the **Subspace Theorem** (Schmidt 1972, Schlickewei 1977) says that the nonzero
-points `x : ι → K` with
+Let $`K` be a number field, $`\mathrm{Sinf}` and $`\mathrm{Sfin}` finite sets of infinite and finite
+places of $`K`, and at each of these places $`v` let $`L(v, i)`, $`i : \iota`, be linearly
+independent linear forms on $`\iota \to F` for a finite extension $`F` of $`K`, measured by an
+absolute value $`w(v)` of $`F` lying over $`v`. For $`\varepsilon > 0`, the *Subspace Theorem*
+(Schmidt 1972, Schlickewei 1977) says that the nonzero points $`x : \iota \to K` with
 
-`approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-card ι - ε)`
+$`\operatorname{approxProd}(\mathrm{Sinf}, \mathrm{Sfin}, w, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card}(\iota) - \varepsilon}`
 
-lie in finitely many proper subspaces of `ι → K`, provided `ι` has at least two elements. This
-hypothesis cannot be dropped: over `ℚ`, for a one-element `ι` with the coordinate form at the real
-place and no finite places, every nonzero point is a solution, while the only proper subspace is
-`0`.
+lie in finitely many proper subspaces of $`\iota \to K`, provided $`\iota` has at least two
+elements. This hypothesis cannot be dropped: over $`\mathbb{Q}`, for a one-element $`\iota` with the
+coordinate form at the real place and no finite places, every nonzero point is a solution, while the
+only proper subspace is $`0`.
 
-With coefficients in `K` and each place measuring the forms itself
-(`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le`) the theorem follows from the
-parametric Subspace Theorem. The reduction
-`TauCeti.NumberField.exists_finset_submodule_forall_mem_or_smul_mem_approxDomain` covers, for any
-level, the solutions of small height and those at which a form vanishes by finitely many proper
-subspaces, and puts a nonzero multiple of every other solution `x` into the approximation domain
-at the level `mulHeight x` of one of finitely many exponent systems of negative weight. Above a
-common level, the parametric theorem
-`TauCeti.NumberField.exists_finset_submodule_forall_approxDomain_subset` puts the domains of each
-of these systems into finitely many proper subspaces, and a subspace containing a nonzero multiple
-of `x` contains `x`.
+With coefficients in $`K` and each place measuring the forms itself
+({forward}`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le`) the theorem follows from
+the parametric Subspace Theorem. The reduction
+{name}`TauCeti.NumberField.exists_finset_submodule_forall_mem_or_smul_mem_approxDomain` covers, for
+any level, the solutions of small height and those at which a form vanishes by finitely many proper
+subspaces, and puts a nonzero multiple of every other solution $`x` into the approximation domain at
+the level $`\operatorname{mulHeight}(x)` of one of finitely many exponent systems of negative
+weight. Above a common level, the parametric theorem
+{name}`TauCeti.NumberField.exists_finset_submodule_forall_approxDomain_subset` puts the domains of
+each of these systems into finitely many proper subspaces, and a subspace containing a nonzero
+multiple of $`x` contains $`x`.
 
 With algebraic coefficients
-(`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le_extension`) one passes to the normal
-closure `E` of `F / K`, extends each `w v` to `E`, and applies the theorem over `E` to the
-conjugate system `TauCeti.NumberField.conjSystem`. Its approximation product at the points of `K`
-is the `[E : K]`-th power of the original one, and so is the height, so the solutions over `K` are
-solutions over `E`. The proper subspaces of `ι → E` containing them restrict to proper subspaces
-of `ι → K`.
+({forward}`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le_extension`) one passes to
+the normal closure $`E` of $`F / K`, extends each $`w(v)` to $`E`, and applies the theorem over $`E`
+to the conjugate system {name}`TauCeti.NumberField.conjSystem`. Its approximation product at the
+points of $`K` is the $`[E : K]`-th power of the original one, and so is the height, so the
+solutions over $`K` are solutions over $`E`. The proper subspaces of $`\iota \to E` containing them
+restrict to proper subspaces of $`\iota \to K`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_finset_submodule_of_approxProd_le`: the Subspace Theorem with
-  coefficients in `K`.
-* `TauCeti.NumberField.exists_finset_submodule_of_approxProd_le_extension`: the Subspace Theorem
-  with coefficients in a finite extension `F` of `K`.
-* `TauCeti.NumberField.exists_finset_submodule_setOf_approxProd_le_subset_extension`: its form
-  as an inclusion of the set of solutions in a finite union of proper subspaces.
+* {forward}`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le`: the Subspace Theorem with
+  coefficients in $`K`.
+* {forward}`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le_extension`: the Subspace
+  Theorem with coefficients in a finite extension $`F` of $`K`.
+* {forward}`TauCeti.NumberField.exists_finset_submodule_setOf_approxProd_le_subset_extension`: its
+  form as an inclusion of the set of solutions in a finite union of proper subspaces.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem 7.2.2 and Remark 7.2.3.
-* W. M. Schmidt, *Norm form equations*, Ann. of Math. 96 (1972), 526–551.
-* H. P. Schlickewei, *The 𝔭-adic Thue–Siegel–Roth–Schmidt theorem*, Arch. Math. 29 (1977),
+* W. M. Schmidt, _Norm form equations_, Ann. of Math. 96 (1972), 526–551.
+* H. P. Schlickewei, _The 𝔭-adic Thue–Siegel–Roth–Schmidt theorem_, Arch. Math. 29 (1977),
   267–270.
 -/
 
@@ -73,11 +76,12 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- **The Subspace Theorem with coefficients in `K`** (Schmidt 1972; Schlickewei 1977;
-Bombieri–Gubler, Theorem 7.2.2 with `F = K`). Let `ι` have at least two elements, let the forms
-`L v` be linearly independent at every place of `Sinf` and `Sfin`, and let `ε > 0`. Then finitely
-many proper subspaces of `ι → K` contain every nonzero `x` with
-`approxProd Sinf Sfin id L x ≤ mulHeight x ^ (-card ι - ε)`. -/
+/-- *The Subspace Theorem with coefficients in {lean}`K`* (Schmidt 1972; Schlickewei 1977;
+Bombieri–Gubler, Theorem 7.2.2 with $`F = K`). Let {lean}`ι` have at least two elements, let the
+forms $`L(v)` be linearly independent at every place of {lean}`Sinf` and {lean}`Sfin`, and let
+$`\varepsilon > 0`. Then finitely many proper subspaces of $`\iota \to K` contain every nonzero $`x`
+with
+{lean}`fun x : ι → K => approxProd Sinf Sfin id L x ≤ mulHeight x ^ (-(Fintype.card ι : ℝ) - ε)`. -/
 theorem exists_finset_submodule_of_approxProd_le [Nontrivial ι]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))
@@ -111,12 +115,13 @@ theorem exists_finset_submodule_of_approxProd_le [Nontrivial ι]
 
 variable {F : Type*} [Field F] [NumberField F] [Algebra K F]
 
-/-- **The Subspace Theorem with algebraic coefficients** (Schmidt 1972; Schlickewei 1977;
-Bombieri–Gubler, Theorem 7.2.2 and Remark 7.2.3). Let `F` be a finite extension of `K`, at every
-place `v` of `Sinf` and `Sfin` let `w v` be an absolute value of `F` lying over `v` and the forms
-`L v` on `ι → F` be linearly independent over `F`, let `ι` have at least two elements, and let
-`ε > 0`. Then finitely many proper subspaces of `ι → K` contain every nonzero `x : ι → K` with
-`approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-card ι - ε)`. -/
+/-- *The Subspace Theorem with algebraic coefficients* (Schmidt 1972; Schlickewei 1977;
+Bombieri–Gubler, Theorem 7.2.2 and Remark 7.2.3). Let {lean}`F` be a finite extension of {lean}`K`,
+at every place $`v` of {lean}`Sinf` and {lean}`Sfin` let $`w(v)` be an absolute value of {lean}`F`
+lying over $`v` and the forms $`L(v)` on $`\iota \to F` be linearly independent over {lean}`F`, let
+{lean}`ι` have at least two elements, and let $`\varepsilon > 0`. Then finitely many proper
+subspaces of $`\iota \to K` contain every nonzero $`x : \iota \to K` with
+{lean}`fun x : ι → K => approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-(Fintype.card ι : ℝ) - ε)`. -/
 theorem exists_finset_submodule_of_approxProd_le_extension [Nontrivial ι]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
@@ -167,10 +172,11 @@ theorem exists_finset_submodule_of_approxProd_le_extension [Nontrivial ι]
       simpa using congrFun h j
   exact ⟨T₀, hT₀, hmem⟩
 
-/-- **The Subspace Theorem with algebraic coefficients, inclusion form**: under the hypotheses of
-`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le_extension`, the set of nonzero
-`x : ι → K` with `approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-card ι - ε)` lies in the union of
-finitely many proper subspaces of `ι → K`. -/
+/-- *The Subspace Theorem with algebraic coefficients, inclusion form*: under the hypotheses of
+{name}`TauCeti.NumberField.exists_finset_submodule_of_approxProd_le_extension`, the set of nonzero
+$`x : \iota \to K` with
+{lean}`fun x : ι → K => approxProd Sinf Sfin w L x ≤ mulHeight x ^ (-(Fintype.card ι : ℝ) - ε)` lies
+in the union of finitely many proper subspaces of $`\iota \to K`. -/
 theorem exists_finset_submodule_setOf_approxProd_le_subset_extension [Nontrivial ι]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)

@@ -9,19 +9,22 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Thue.Nonvanishing
 public import Mathlib.NumberTheory.Height.NumberField
 
 import TauCeti.Algebra.Polynomial.Eval.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic lower bounds for Thue's auxiliary polynomials
 
-Suppose `(X - α)^r` divides `P - α Q`, where `P, Q` are integer polynomials,
-not both zero, of degree at most `N < d r`, and `α` has degree `d ≥ 2`.
-For any rational approximants `x, y`, the nonvanishing theorem supplies an
-order `k` with `k + d (r - 1) ≤ 2 N` and `DᵏP(x) - y DᵏQ(x) ≠ 0`.
+Suppose $`(X - \alpha)^r` divides $`P - \alpha Q`, where $`P, Q` are integer polynomials,
+not both zero, of degree at most $`N < d r`, and $`\alpha` has degree $`d \ge 2`.
+For any rational approximants $`x, y`, the nonvanishing theorem supplies an
+order $`k` with $`k + d (r - 1) \le 2 N` and $`D^kP(x) - y D^kQ(x) \ne 0`.
 Clearing denominators then gives the lower bound
 
-`|DᵏP(x) - y DᵏQ(x)| ≥ (H(x)^(N-k) H(y))⁻¹`.
+$`|D^kP(x) - y D^kQ(x)| \ge (H(x)^{N-k} H(y))^{-1}`.
 
-Here `H` is the rational multiplicative height `Height.mulHeight₁`.
+Here $`H` is the rational multiplicative height {name}`Height.mulHeight₁`.
 The exponent retains the degree drop from Hasse differentiation. This is
 the arithmetic half of the gap argument: analytic smallness of the same
 nonzero value can then contradict this bound for two sufficiently good
@@ -30,13 +33,13 @@ for the lower bound itself.
 
 ## Main results
 
-* `TauCeti.exists_hasseDeriv_aeval_sub_lower_bound`: the natural-degree form.
-* `TauCeti.exists_thue_hasseDeriv_lower_bound`: the degree and order bounds
-  for Thue's auxiliary construction with parameter `ε`.
+* {forward}`TauCeti.exists_hasseDeriv_aeval_sub_lower_bound`: the natural-degree form.
+* {forward}`TauCeti.exists_thue_hasseDeriv_lower_bound`: the degree and order bounds
+  for Thue's auxiliary construction with parameter $`\varepsilon`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019),
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019),
   ch. 6, proof of Theorem 6.14.
 -/
 
@@ -47,8 +50,8 @@ open Polynomial Height
 namespace TauCeti
 
 /-- The nonvanishing Hasse derivative difference for two rational points has an
-explicit height lower bound. Its order is at most `N` and satisfies
-`k + d (r - 1) ≤ 2 N`; differentiation lowers the height exponent to `N - k`. -/
+explicit height lower bound. Its order is at most {lean}`N` and satisfies
+$`k + d (r - 1) \le 2 N`; differentiation lowers the height exponent to $`N - k`. -/
 theorem exists_hasseDeriv_aeval_sub_lower_bound {F : Type*} [Field F] [CharZero F]
     {α : F} (hd : 2 ≤ (minpoly ℚ α).natDegree) {P Q : ℤ[X]}
     (hPQ : P ≠ 0 ∨ Q ≠ 0) {N r : ℕ} (hP : P.natDegree ≤ N) (hQ : Q.natDegree ≤ N)
@@ -78,11 +81,11 @@ theorem exists_hasseDeriv_aeval_sub_lower_bound {F : Type*} [Field F] [CharZero 
     (1 : ℝ) ≤ _ := hden'
     _ ≤ _ := by gcongr
 
-/-- **Arithmetic lower bound in Thue's gap argument.** For the auxiliary degree
-`N = ⌊(1/2 + ε) d r⌋`, where `0 ≤ ε < 1/2` and `r ≥ 1`, there is an order
-`k ≤ d (2 ε r + 1)` giving a derivative difference of size at least
-`(H(x)^(N-k) H(y))⁻¹`. The estimate holds for every pair of rational points,
-without assuming that they approximate `α`. -/
+/-- *Arithmetic lower bound in Thue's gap argument.* For the auxiliary degree
+$`N = \lfloor(1/2 + \varepsilon) d r\rfloor`, where $`0 \le \varepsilon < 1/2` and $`r \ge 1`, there
+is an order $`k \le d(2 \varepsilon r + 1)` giving a derivative difference of size at least
+$`(H(x)^{N-k} H(y))^{-1}`. The estimate holds for every pair of rational points, without assuming
+that they approximate {lean}`α`. -/
 theorem exists_thue_hasseDeriv_lower_bound {F : Type*} [Field F] [CharZero F]
     {α : F} (hd : 2 ≤ (minpoly ℚ α).natDegree) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {r : ℕ} (hr : 0 < r) {P Q : ℤ[X]} (hPQ : P ≠ 0 ∨ Q ≠ 0)

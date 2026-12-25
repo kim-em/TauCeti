@@ -9,6 +9,8 @@ public import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 public import TauCeti.NumberTheory.LSeries.GaussianTheta.Basic
 public import TauCeti.NumberTheory.LSeries.ThetaInversion
 
+set_option doc.verso true
+
 /-!
 # Dirichlet theta sums as sums of Hurwitz kernels
 
@@ -17,9 +19,11 @@ finite sum of Hurwitz theta kernels. The character's parity determines the kerne
 in even degree the zero term must be removed. This identifies the kernel in the Mellin
 representation of a completed Dirichlet L-function with its positive-index series.
 
-The normalization is that of `New.hasMellin_thetaSeries_char` in
-`grh/src/Lib/Analytic/DirichletTheta.lean` of lsernau/grh-lean (revision `72fead1`),
-with the square-root factor left out of the theta sum.
+The normalization is that of the source's Mellin-transform lemma for the twisted theta series
+(New.hasMellin\_thetaSeries\_char) in
+[grh/src/Lib/Analytic/DirichletTheta.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Analytic/DirichletTheta.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)), with
+the square-root factor left out of the theta sum.
 -/
 
 public section

@@ -7,30 +7,34 @@ module
 
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 import TauCeti.Data.ZMod.PrincipalUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet characters modulo a prime power
 
-Let `p` be a prime and `r ≠ 0`. The unit group `(ℤ/p^r)ˣ` has order `p^(r-1) (p-1)`, and the
-units congruent to `1` modulo `p` have order dividing `p^(r-1)`
-(`ZMod.pow_eq_one_of_unitsMap_eq_one`). Splitting the order of a character into its coprime
-factors `p^(r-1)` and `p - 1` writes every Dirichlet character modulo `p^r` as
+Let $`p` be a prime and $`r \ne 0`. The unit group $`(\mathbb{Z}/p^r)^x` has order $`p^{r-1} (p-1)`,
+and the units congruent to $`1` modulo $`p` have order dividing $`p^{r-1}`
+({name}`ZMod.pow_eq_one_of_unitsMap_eq_one`). Splitting the order of a character into its coprime
+factors $`p^{r-1}` and $`p - 1` writes every Dirichlet character modulo $`p^r` as
 
-`χ = η · ω`,
+$`\chi = \eta \cdot \omega`,
 
-where `η` has `p`-power order (`η^(p^(r-1)) = 1`) and `ω` is a character modulo `p`, read
-modulo `p^r`. For an odd prime `ℓ` and complex characters, `ω` is a power `ω_ℓ^i` of a
-Teichmüller character, and this is the decomposition `η ω_ℓ^i` of the coefficient-prime part
-of a nebentypus in Ribet's removal of coefficient-prime level.
+where $`\eta` has $`p`-power order ($`\eta^{p^{r-1}} = 1`) and $`\omega` is a character modulo $`p`,
+read modulo $`p^r`. For an odd prime $`\mathcal{l}` and complex characters, $`\omega` is a power
+$`\omega_{\mathcal{l}}^i` of a Teichmüller character, and this is the decomposition
+$`\eta \omega_{\mathcal{l}}^i` of the coefficient-prime part of a nebentypus in Ribet's removal of
+coefficient-prime level.
 
 ## Main results
 
-* `DirichletCharacter.exists_pow_eq_one_and_eq_mul_changeLevel`: every Dirichlet character
-  modulo `p^r` is a character of order dividing `p^(r-1)` times a character modulo `p`.
+* {forward}`DirichletCharacter.exists_pow_eq_one_and_eq_mul_changeLevel`: every Dirichlet character
+  modulo $`p^r` is a character of order dividing $`p^{r-1}` times a character modulo $`p`.
 
 ## References
 
-* K. A. Ribet, *Report on mod ℓ representations of Gal(Qbar/Q)*, in *Motives*, Proc. Sympos.
+* K. A. Ribet, _Report on mod ℓ representations of Gal(Qbar/Q)_, in _Motives_, Proc. Sympos.
   Pure Math. 55 (1994), proof of Theorem 2.1, Step 1.
 -/
 
@@ -40,9 +44,10 @@ namespace DirichletCharacter
 
 variable {R : Type*} [CommMonoidWithZero R] {p r : ℕ}
 
-/-- **A Dirichlet character modulo `p^r` is a `p`-power-order character times a character
-modulo `p`.** Every `χ` modulo `p^r`, with `p` prime and `r ≠ 0`, is `η · ω` with
-`η^(p^(r-1)) = 1` and `ω` a character modulo `p` read modulo `p^r`. -/
+/-- *A Dirichlet character modulo $`p^r` is a {lean}`p`-power-order character times a character
+modulo {lean}`p`.* Every {lean}`χ` modulo $`p^r`, with {lean}`p` prime and $`r \ne 0`, is
+$`\eta \cdot \omega` with $`\eta^{p^{r-1}} = 1` and $`\omega` a character modulo {lean}`p` read
+modulo $`p^r`. -/
 theorem exists_pow_eq_one_and_eq_mul_changeLevel (hp : p.Prime) (hr : r ≠ 0)
     (χ : DirichletCharacter R (p ^ r)) :
     ∃ (η : DirichletCharacter R (p ^ r)) (ω : DirichletCharacter R p),

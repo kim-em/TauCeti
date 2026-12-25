@@ -7,11 +7,13 @@ module
 
 public import TauCeti.NumberTheory.EffectiveBounds.ClassNumber.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic class-number bounds
 
 The logarithmic class number is bounded by the degree times a logarithm of the root
-discriminant. This version of `NumberField.classNumber_le_bound` is useful in families
+discriminant. This version of {name}`NumberField.classNumber_le_bound` is useful in families
 where the degree varies but there is a separate bound on the root discriminant.
 -/
 
@@ -21,8 +23,8 @@ open Module Real
 
 namespace NumberField
 
-/-- If `D` bounds the root discriminant above, the logarithmic class number is at most
-`[K : ℚ] * log (4 * D)`. -/
+/-- If {lean}`D` bounds the root discriminant above, the logarithmic class number is at most
+$`[K : \mathbb{Q}] \cdot \log (4 \cdot D)`. -/
 theorem log_classNumber_le_finrank_mul_log_of_rootDiscr_le (K : Type*) [Field K] [NumberField K]
     {D : ℝ} (hD : rootDiscr K ≤ D) :
     log (classNumber K) ≤ (finrank ℚ K : ℝ) * log (4 * D) := by

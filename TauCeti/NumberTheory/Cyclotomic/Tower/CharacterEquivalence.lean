@@ -13,6 +13,8 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 import TauCeti.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # The cyclotomic tower character and principal units
 
@@ -188,7 +190,7 @@ theorem cyclotomicTowerPrincipalParameterization_injective (hf : 0 < f)
   rw [← cyclotomicTowerCharacter_cyclotomicTowerPrincipalParameterization p K L hK hf hf₂ hw hw',
     ← cyclotomicTowerCharacter_cyclotomicTowerPrincipalParameterization p K L hK hf hf₂ hw hw', h]
 
-/-- The parameterization has precisely the Galois subgroup of principal depth at least `f`
+/-- The parameterization has precisely the Galois subgroup of principal depth at least {lean}`f`
 as its image. -/
 theorem range_cyclotomicTowerPrincipalParameterization (hf : 0 < f)
     (hf₂ : p = 2 → 2 ≤ f) {w : ℤ_[p]ˣ} (hw : w ∈ unitsPrincipal p f)
@@ -209,7 +211,7 @@ theorem range_cyclotomicTowerPrincipalParameterization (hf : 0 < f)
       cyclotomicTowerCharacter_cyclotomicTowerPrincipalParameterization,
       ContinuousMulEquiv.apply_symm_apply, Subgroup.coe_mk]
 
-/-- The additive generator one is sent to the automorphism with character `w`. -/
+/-- The additive generator one is sent to the automorphism with character {lean}`w`. -/
 theorem cyclotomicTowerCharacter_cyclotomicTowerPrincipalParameterization_ofAdd_one (hf : 0 < f)
     (hf₂ : p = 2 → 2 ≤ f) {w : ℤ_[p]ˣ} (hw : w ∈ unitsPrincipal p f)
     (hw' : w ∉ unitsPrincipal p (f + 1)) :

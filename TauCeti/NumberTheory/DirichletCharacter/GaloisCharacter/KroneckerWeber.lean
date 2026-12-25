@@ -7,34 +7,40 @@ module
 
 public import TauCeti.NumberTheory.DirichletCharacter.GaloisCharacter
 import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.KroneckerWeber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characters of `G_ℚ` with open kernel are Dirichlet characters
+# Characters of $`G_{\mathbb{Q}}` with open kernel are Dirichlet characters
 
-Let `R` be a commutative monoid with zero. Every homomorphism `ψ : G_ℚ →* Rˣ` with open kernel is
-the Galois character `ε.toGalois ℚ` of a primitive Dirichlet character `ε`, and that character is
-unique: its level is determined by `ψ` (`DirichletCharacter.IsPrimitive.level_eq_of_toGalois_eq`)
-and, at that level, `ε` is determined by `ψ` (`DirichletCharacter.toGalois_injective`).
-Conversely every Galois character of a Dirichlet character has open kernel, so the characters of
-`G_ℚ` with open kernel are exactly the Galois characters of Dirichlet characters.
+Let $`R` be a commutative monoid with zero. Every homomorphism $`\psi` from $`G_{\mathbb{Q}}` to
+$`R^\times` with open kernel is the Galois character over $`\mathbb{Q}`
+({name}`DirichletCharacter.toGalois`) of a primitive Dirichlet character $`\varepsilon`, and that
+character is unique: its level is determined by $`\psi`
+({name}`DirichletCharacter.IsPrimitive.level_eq_of_toGalois_eq`) and, at that level, $`\varepsilon`
+is determined by $`\psi` ({name}`DirichletCharacter.toGalois_injective`). Conversely every Galois
+character of a Dirichlet character has open kernel, so the characters of $`G_{\mathbb{Q}}` with open
+kernel are exactly the Galois characters of Dirichlet characters.
 
-The proof is the Kronecker–Weber theorem: `ψ` is trivial on the kernel of the cyclotomic character
-mod some `n` (`TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker`), so it
-factors through the surjection `G_ℚ → (ℤ/n)ˣ`, and the resulting homomorphism
-`(ℤ/n)ˣ →* Rˣ` extends by zero to a Dirichlet character of level `n` (`MulChar.ofUnitHom`). Its
-primitive character has the same Galois character. No hypothesis on `R` is needed: the values of
-`ψ` on units are all that matter.
+The proof is the Kronecker–Weber theorem: $`\psi` is trivial on the kernel of the cyclotomic
+character mod some $`n`
+({name}`TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker`), so it factors
+through the surjection $`G_{\mathbb{Q}} \to (\mathbb{Z}/n)^x`, and the resulting homomorphism from
+$`(\mathbb{Z}/n)^\times` to $`R^\times` extends by zero to a Dirichlet character of level $`n`
+({name}`MulChar.ofUnitHom`). Its primitive character has the same Galois character. No hypothesis on
+$`R` is needed: the values of $`\psi` on units are all that matter.
 
 ## Main results
 
-* `DirichletCharacter.exists_isPrimitive_toGalois_eq`: a character of `G_ℚ` with open kernel is
-  the Galois character of a primitive Dirichlet character.
-* `DirichletCharacter.exists_toGalois_eq_iff_isOpen_ker`: a character of `G_ℚ` is the Galois
-  character of a Dirichlet character exactly when its kernel is open.
+* {forward}`DirichletCharacter.exists_isPrimitive_toGalois_eq`: a character of $`G_{\mathbb{Q}}`
+  with open kernel is the Galois character of a primitive Dirichlet character.
+* {forward}`DirichletCharacter.exists_toGalois_eq_iff_isOpen_ker`: a character of $`G_{\mathbb{Q}}`
+  is the Galois character of a Dirichlet character exactly when its kernel is open.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 3.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 3.
 -/
 
 public section
@@ -45,8 +51,9 @@ namespace DirichletCharacter
 
 variable {R : Type*} [CommMonoidWithZero R]
 
-/-- **Characters of `G_ℚ` with open kernel are Dirichlet characters.** A homomorphism
-`ψ : G_ℚ →* Rˣ` with open kernel is the Galois character of a primitive Dirichlet character. -/
+/-- *Characters of $`G_{\mathbb{Q}}` with open kernel are Dirichlet characters.* A homomorphism
+$`\psi` from $`G_{\mathbb{Q}}` to $`R^\times` with open kernel is the Galois character of a
+primitive Dirichlet character. -/
 theorem exists_isPrimitive_toGalois_eq (ψ : Field.absoluteGaloisGroup ℚ →* Rˣ)
     (hψ : IsOpen (ψ.ker : Set (Field.absoluteGaloisGroup ℚ))) :
     ∃ (N : ℕ) (_ : NeZero N) (ε : DirichletCharacter R N), ε.IsPrimitive ∧ ε.toGalois ℚ = ψ := by
@@ -61,8 +68,8 @@ theorem exists_isPrimitive_toGalois_eq (ψ : Field.absoluteGaloisGroup ℚ →* 
   refine ⟨ε.conductor, inferInstance, ε.primitiveCharacter, ε.primitiveCharacter_isPrimitive, ?_⟩
   rw [← toGalois_changeLevel _ ℚ ε.conductor_dvd_level, changeLevel_primitiveCharacter, hε]
 
-/-- **The characters of `G_ℚ` with open kernel are the Galois characters of Dirichlet
-characters.** -/
+/-- *The characters of $`G_{\mathbb{Q}}` with open kernel are the Galois characters of Dirichlet
+characters.* -/
 theorem exists_toGalois_eq_iff_isOpen_ker (ψ : Field.absoluteGaloisGroup ℚ →* Rˣ) :
     (∃ (N : ℕ) (_ : NeZero N) (ε : DirichletCharacter R N), ε.toGalois ℚ = ψ) ↔
       IsOpen (ψ.ker : Set (Field.absoluteGaloisGroup ℚ)) := by

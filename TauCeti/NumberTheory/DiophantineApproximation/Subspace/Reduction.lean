@@ -12,53 +12,58 @@ import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.LinearMap.Ker
 import TauCeti.NumberTheory.Height.Northcott
 import TauCeti.RingTheory.DedekindDomain.SInteger.ClassGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of the Subspace Theorem to approximation domains
 
-Let `K` be a number field, `Sinf` a finite set of infinite places and `Sfin` a finite set of
-finite places of `K`, and `L v i` linear forms on `ι → K` at these places. The Subspace Theorem
-with coefficients in `K` concerns the nonzero `x` with
+Let $`K` be a number field, $`\mathrm{Sinf}` a finite set of infinite places and $`\mathrm{Sfin}` a
+finite set of finite places of $`K`, and $`L(v, i)` linear forms on $`\iota \to K` at these places.
+The Subspace Theorem with coefficients in $`K` concerns the nonzero $`x` with
 
-`approxProd Sinf Sfin id L x ≤ mulHeight x ^ (-card ι - ε)`.
+$`\operatorname{approxProd}(\mathrm{Sinf}, \mathrm{Sfin}, \operatorname{id}, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card}(\iota) - \varepsilon}`.
 
 This file reduces it to statements about approximation domains, which is how Schmidt's proof
-proceeds (Bombieri–Gubler, Theorem 7.2.6 and 7.5.6). First, `Sfin` is enlarged to a finite set
-`S₀` of finite places whose `S₀`-integers form a principal ideal domain, so that every nonzero
-point has an `S₀`-primitive scalar multiple, and the missing infinite places are added. Both kinds
-of new places carry the coordinate forms, whose local factor is at most `1`, so the inequality
-persists for the enlarged system (`NumberField.approxProd_le_approxProd_of_subset`). Then the
-classes of `TauCeti.NumberField.exists_finset_forall_exists_smul_mem_approxDomain` apply to the
-primitive multiple.
+proceeds (Bombieri–Gubler, Theorem 7.2.6 and 7.5.6). First, $`\mathrm{Sfin}` is enlarged to a finite
+set $`S_0` of finite places whose $`S_0`-integers form a principal ideal domain, so that every
+nonzero point has an $`S_0`-primitive scalar multiple, and the missing infinite places are added.
+Both kinds of new places carry the coordinate forms, whose local factor is at most $`1`, so the
+inequality persists for the enlarged system
+({name}`NumberField.approxProd_le_approxProd_of_subset`). Then the classes of
+{name}`TauCeti.NumberField.exists_finset_forall_exists_smul_mem_approxDomain` apply to the primitive
+multiple.
 
-The result, `TauCeti.NumberField.exists_forall_approxProd_le_imp`, says that every solution of
-large height at which none of the enlarged forms vanishes has a nonzero scalar multiple in one of
-finitely many approximation domains of weight at most `-ε / 2`, at the level `mulHeight x`. Since
-subspaces are closed under scaling, a subspace containing such a domain contains the solution.
+The result, {forward}`TauCeti.NumberField.exists_forall_approxProd_le_imp`, says that every solution
+of large height at which none of the enlarged forms vanishes has a nonzero scalar multiple in one of
+finitely many approximation domains of weight at most $`-\varepsilon / 2`, at the level
+$`\operatorname{mulHeight}(x)`. Since subspaces are closed under scaling, a subspace containing such
+a domain contains the solution.
 
-The solutions left out are covered by finitely many proper subspaces when `ι` has at least two
-elements and the forms are linearly independent at each place: those at which a form vanishes lie
-in the kernel of that form, which is proper because the form is nonzero, and those of small height
-are finitely many projective points by Northcott's theorem, each contributing the line it spans.
-`TauCeti.NumberField.exists_finset_submodule_forall_mem_or_smul_mem_approxDomain` records the
-resulting dichotomy, above an arbitrary level. With it, the Subspace Theorem with coefficients in
-`K` follows from the parametric Subspace Theorem for the finitely many exponent families it
+The solutions left out are covered by finitely many proper subspaces when $`\iota` has at least two
+elements and the forms are linearly independent at each place: those at which a form vanishes lie in
+the kernel of that form, which is proper because the form is nonzero, and those of small height are
+finitely many projective points by Northcott's theorem, each contributing the line it spans.
+{forward}`TauCeti.NumberField.exists_finset_submodule_forall_mem_or_smul_mem_approxDomain` records
+the resulting dichotomy, above an arbitrary level. With it, the Subspace Theorem with coefficients
+in $`K` follows from the parametric Subspace Theorem for the finitely many exponent families it
 produces, whose forms it shows to be linearly independent at the infinite places and the places of
-`S₀`: taking the level above all the levels the parametric theorem gives for these families, every
+$`S_0`: taking the level above all the levels the parametric theorem gives for these families, every
 solution lies in one of finitely many proper subspaces.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_forall_approxProd_le_imp`: the solutions of the inequality of the
-  Subspace Theorem of large height, and at which no form vanishes, lie up to scaling in finitely
-  many approximation domains of weight at most `-ε / 2`.
-* `TauCeti.NumberField.exists_finset_submodule_forall_mem_or_smul_mem_approxDomain`: for any
-  level `Q₀`, every solution lies in one of finitely many proper subspaces or has height at least
-  `Q₀` and a nonzero scalar multiple in one of these approximation domains.
+* {forward}`TauCeti.NumberField.exists_forall_approxProd_le_imp`: the solutions of the inequality of
+  the Subspace Theorem of large height, and at which no form vanishes, lie up to scaling in finitely
+  many approximation domains of weight at most $`-\varepsilon / 2`.
+* {forward}`TauCeti.NumberField.exists_finset_submodule_forall_mem_or_smul_mem_approxDomain`: for
+  any level $`Q_0`, every solution lies in one of finitely many proper subspaces or has height at
+  least $`Q_0` and a nonzero scalar multiple in one of these approximation domains.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem 7.2.6 and 7.5.6.
 -/
 
@@ -72,14 +77,17 @@ open _root_.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- **Reduction of the Subspace Theorem to approximation domains** (Bombieri–Gubler, Theorem 7.2.6
-and 7.5.6). Let `L v i` be linear forms at the places of `Sinf` and `Sfin`, and `ε > 0`. There
-are a finite set `S₀ ⊇ Sfin` of finite places, forms `L'` agreeing with `L` at the places of
-`Sinf` and `Sfin` and equal to the coordinate forms at the other infinite places and the other
-places of `S₀`, finitely many exponent families `c` of weight `approxWeight S₀ c ≤ -ε / 2`, and a
-level `Q₀`, such that every nonzero `x` with `Q₀ ≤ mulHeight x`, at which no form `L'` vanishes
-and with `approxProd Sinf Sfin id L x ≤ mulHeight x ^ (-card ι - ε)`, has a nonzero scalar
-multiple `a • x` in `approxDomain S₀ L' c (mulHeight x)` for one of these `c`. -/
+/-- *Reduction of the Subspace Theorem to approximation domains* (Bombieri–Gubler, Theorem 7.2.6 and
+7.5.6). Let $`L(v, i)` be linear forms at the places of {lean}`Sinf` and {lean}`Sfin`, and
+$`\varepsilon > 0`. There are a finite set $`S_0 \supseteq \mathrm{Sfin}` of finite places, forms
+$`L'` agreeing with {lean}`L` at the places of {lean}`Sinf` and {lean}`Sfin` and equal to the
+coordinate forms at the other infinite places and the other places of $`S_0`, finitely many exponent
+families $`c` of weight $`\operatorname{approxWeight}(S_0, c) \le -\varepsilon / 2`, and a level
+$`Q_0`, such that every nonzero $`x` with $`Q_0 \le \operatorname{mulHeight}(x)`, at which no form
+$`L'` vanishes and with
+$`\operatorname{approxProd}(\mathrm{Sinf}, \mathrm{Sfin}, \operatorname{id}, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card}(\iota) - \varepsilon}`,
+has a nonzero scalar multiple $`a \cdot x` in
+$`\operatorname{approxDomain}(S_0, L', c, \operatorname{mulHeight}(x))` for one of these $`c`. -/
 theorem exists_forall_approxProd_le_imp (Sinf : Finset (InfinitePlace K))
     (Sfin : Finset (FinitePlace K)) (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) {ε : ℝ}
     (hε : 0 < ε) :
@@ -132,16 +140,18 @@ theorem exists_forall_approxProd_le_imp (Sinf : Finset (InfinitePlace K))
   rw [mul_smul, ← hH]
   exact hmem
 
-/-- **Reduction of the Subspace Theorem to approximation domains, with the remaining solutions
-covered by subspaces** (Bombieri–Gubler, Theorem 7.2.6 and 7.5.6). Let `ι` have at least two
-elements, let `L v i` be linear forms, linearly independent at each place of `Sinf` and `Sfin`,
-and let `ε > 0`. There are a finite set `S₀` of finite places, forms `L'` linearly independent at
-every infinite place and every place of `S₀`, and finitely many exponent families `c` of weight
-`approxWeight S₀ c ≤ -ε / 2` with the following property. For every level `Q₀` there are finitely
-many proper subspaces of `ι → K` such that every nonzero `x` with
-`approxProd Sinf Sfin id L x ≤ mulHeight x ^ (-card ι - ε)` lies in one of them, or has
-`Q₀ ≤ mulHeight x` and a nonzero scalar multiple `a • x` in `approxDomain S₀ L' c (mulHeight x)`
-for one of these `c`. -/
+/-- *Reduction of the Subspace Theorem to approximation domains, with the remaining solutions
+covered by subspaces* (Bombieri–Gubler, Theorem 7.2.6 and 7.5.6). Let {lean}`ι` have at least two
+elements, let $`L(v, i)` be linear forms, linearly independent at each place of {lean}`Sinf` and
+{lean}`Sfin`, and let $`\varepsilon > 0`. There are a finite set $`S_0` of finite places, forms
+$`L'` linearly independent at every infinite place and every place of $`S_0`, and finitely many
+exponent families $`c` of weight $`\operatorname{approxWeight}(S_0, c) \le -\varepsilon / 2` with
+the following property. For every level $`Q_0` there are finitely many proper subspaces of
+$`\iota \to K` such that every nonzero $`x` with
+$`\operatorname{approxProd}(\mathrm{Sinf}, \mathrm{Sfin}, \operatorname{id}, L, x) \le \operatorname{mulHeight}(x)^{-\operatorname{card}(\iota) - \varepsilon}`
+lies in one of them, or has $`Q_0 \le \operatorname{mulHeight}(x)` and a nonzero scalar multiple
+$`a \cdot x` in $`\operatorname{approxDomain}(S_0, L', c, \operatorname{mulHeight}(x))` for one of
+these $`c`. -/
 theorem exists_finset_submodule_forall_mem_or_smul_mem_approxDomain [Nontrivial ι]
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (L : AbsoluteValue K ℝ → ι → Dual K (ι → K))

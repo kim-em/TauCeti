@@ -13,6 +13,8 @@ import TauCeti.Analysis.LaplaceTransform.PoleComparison
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+
 /-!
 # One-sided zero exclusion for a signed Dirichlet Riesz transform
 
@@ -23,8 +25,8 @@ where the subtracted characters again have no zeros, the untwisted characters ha
 either. In the quadratic application one chooses the twist to avoid zeros on a box containing
 both the real segment in the critical strip and the point to be tested.
 
-This is the Landau step of `New.LFunction_ne_zero_of_primeRemainder_le` in lsernau/grh-lean
-(`72fead1`, `grh/src/New/Reduction/Zeros/Criterion.lean`).
+This is the Landau step of the source's nonvanishing criterion for the L-function from a bound on
+the prime remainder in lsernau/grh-lean (commit 72fead1, the source's zero-criterion file).
 -/
 
 public section
@@ -64,11 +66,12 @@ private theorem re_trailingCoeff_sum_riesz_nonneg {q : ℕ} [NeZero q] {b : ℝ}
     ← ofReal_sub, ← ofReal_mul, ← ofReal_div, ofReal_re]
   exact div_nonneg (Nat.cast_nonneg _) (mul_nonneg hb.le (sub_nonneg.mpr hb₁.le))
 
-/-- Suppose the continued Laplace transform of `g` is the sum of the Riesz transforms at level
-`q` minus the corresponding sum for the characters `ξ ψ`. If `g` is bounded above by
-`C * exp (θ * u)` eventually, then `L(ρ, χ)` is nonzero for `Re ρ > θ`, away from the principal
-pole. The subtracted characters need to be zero-free only at `ρ` and at the possible real Landau
-poles with `θ < b ≤ A` and `b < 1`; the initial Laplace transform is given on `Re z > A`. -/
+/-- Suppose the continued Laplace transform of {lean}`g` is the sum of the Riesz transforms at level
+{lean}`q` minus the corresponding sum for the characters $`\xi \psi`. If {lean}`g` is bounded above
+by $`C \cdot \exp (\theta \cdot u)` eventually, then $`L(\rho, \chi)` is nonzero for
+$`\operatorname{Re} \rho > \theta`, away from the principal pole. The subtracted characters need to
+be zero-free only at {lean}`ρ` and at the possible real Landau poles with $`\theta < b \le A` and
+$`b < 1`; the initial Laplace transform is given on $`\operatorname{Re} z > A`. -/
 theorem LFunction_ne_zero_of_hasLaplace_sub_rieszRemainderMellin {q d : ℕ} [NeZero q] [NeZero d]
     (χ : DirichletCharacter ℂ q) (ξ : DirichletCharacter ℂ q → DirichletCharacter ℂ d)
     {g : ℝ → ℝ} {A θ C u₀ : ℝ} {ρ : ℂ} (hθ : 0 ≤ θ) (hρ : θ < ρ.re)

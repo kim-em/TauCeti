@@ -7,60 +7,77 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import TauCeti.NumberTheory.EffectiveBounds.SimpleGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit count of number fields of bounded discriminant
 
-Mathlib's `NumberField.finite_of_discr_bdd` is the qualitative summit of geometry of numbers:
-inside a fixed extension `A / ℚ`, the number fields `K` with `|discr K| ≤ N` form a *finite* set.
-Its proof bounds the degree of such a `K` (`rank_le_rankOfDiscrBdd`), bounds the conjugates of a
-primitive integral generator (`minkowskiBound_lt_boundOfDiscBdd`, the convex-body input), and so
-exhibits each `K` as `ℚ⟮x⟯` for `x` a root of an integer polynomial of bounded degree and
-coefficient height; finiteness follows because there are finitely many such polynomials. The proof
-extracts the *finiteness* of that generating set but discards the *count*.
+Mathlib's {name}`NumberField.finite_of_discr_bdd` is the qualitative summit of geometry of numbers:
+inside a fixed extension $`A / \mathbb{Q}`, the number fields $`K` with
+$`|\operatorname{discr}(K)| \le N` form a _finite_ set. Its proof bounds the degree of such a $`K`
+({name (full := NumberField.hermiteTheorem.rank_le_rankOfDiscrBdd)}`rank_le_rankOfDiscrBdd`), bounds
+the conjugates of a primitive integral generator
+({name (full := NumberField.hermiteTheorem.minkowskiBound_lt_boundOfDiscBdd)}`minkowskiBound_lt_boundOfDiscBdd`,
+the convex-body input), and so exhibits each $`K` as $`\mathbb{Q}(x)` for $`x` a root of an integer
+polynomial of bounded degree and coefficient height; finiteness follows because there are finitely
+many such polynomials. The proof extracts the _finiteness_ of that generating set but discards the
+_count_.
 
-This file is the **effective Hermite--Minkowski count**: an explicit upper bound on the number of
+This file is the *effective Hermite--Minkowski count*: an explicit upper bound on the number of
 such fields. We re-run the generating-set step of Mathlib's argument to expose the explicit
 polynomial bounds, then feed them to the elementary field-counting lemma assembled in
-`TauCeti.IntermediateField` (built on the bounded-polynomial root count of
-`TauCeti.Algebra.Polynomial`). The result is
+the TauCeti intermediate-field library (built on the bounded-polynomial root count of
+{module}`TauCeti.Algebra.Polynomial.Card.RootSetUnion`). The result is
 
-`#{K : |discr K| ≤ N} ≤ (2 * C + 1) ^ (D + 1) * D`,
+$`\#\{K : |\operatorname{discr}(K)| \le N\} \le (2C+1)^{D+1} \cdot D`,
 
-with `D = rankOfDiscrBdd N` Mathlib's explicit degree bound and `C = coeffBoundOfDiscrBdd N` an
-explicit coefficient bound derived from Mathlib's Minkowski bound `boundOfDiscBdd N`.
+with $`D = \operatorname{rankOfDiscrBdd}(N)` Mathlib's explicit degree bound and
+{forward_lean (ns := NumberField)}`C = coeffBoundOfDiscrBdd N` an explicit coefficient bound derived
+from Mathlib's Minkowski bound $`\operatorname{boundOfDiscBdd}(N)`.
 
 ## Main results
 
-* `coeffBoundOfDiscrBdd`: an explicit height bound for the integer minimal polynomials of primitive
-  generators of number fields of discriminant `≤ N`, uniform over real and complex generators.
-* `NumberField.exists_mem_rootSet_eq_adjoin_of_abs_discr_le`: each such field is generated
-  by a root of an integer polynomial of degree `≤ rankOfDiscrBdd N` and height
-  `≤ coeffBoundOfDiscrBdd N`.
-* `NumberField.ncard_setOf_finiteDimensional_abs_discr_le_le`: the explicit count.
+* {forward (full := NumberField.coeffBoundOfDiscrBdd)}`coeffBoundOfDiscrBdd`: an explicit height
+  bound for the integer minimal polynomials of primitive generators of number fields of discriminant
+  $`\le N`, uniform over real and complex generators.
+* {forward}`NumberField.exists_mem_rootSet_eq_adjoin_of_abs_discr_le`: each such field is generated
+  by a root of an integer polynomial of degree $`\le \operatorname{rankOfDiscrBdd}(N)` and height
+  $`\le \operatorname{coeffBoundOfDiscrBdd}(N)`.
+* {forward}`NumberField.ncard_setOf_finiteDimensional_abs_discr_le_le`: the explicit count.
 
 The remainder of the file is the consumer-facing API layer over that count, packaging the exact
 constants and recording the monotonicities that later effective estimates need:
 
-* `hermiteCountBound` and `hermiteCountBound_mono`: the polynomial-count expression `(2C+1)^(D+1)·D`
-  as a function of the degree and coefficient-height bounds, monotone in both.
-* `ncard_setOf_finiteDimensional_abs_discr_le_le_of_bounds`: the count using any larger degree and
-  coefficient-height bounds for the same threshold.
-* `ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le` /
-  `..._of_threshold_bounds`: counting the fields with `|d_K| ≤ N` using the constants attached to
-  any larger threshold `M`, optionally coarsened further.
-* `ncard_setOf_finiteDimensional_natAbs_discr_le_le_*`: the same family restated for the
-  natural-number discriminant inequality `(discr K).natAbs ≤ N` that later estimates carry.
+* {forward (full := NumberField.hermiteCountBound)}`hermiteCountBound` and
+  {forward (full := NumberField.hermiteCountBound_mono)}`hermiteCountBound_mono`: the
+  polynomial-count expression $`(2C+1)^{D+1}\cdot D` as a function of the degree and
+  coefficient-height bounds, monotone in both.
+* {forward (full := NumberField.ncard_setOf_finiteDimensional_abs_discr_le_le_of_bounds)}`ncard_setOf_finiteDimensional_abs_discr_le_le_of_bounds`:
+  the count using any larger degree and coefficient-height bounds for the same threshold.
+* {forward (full := NumberField.ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le)}`ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le`
+  / {name}`NumberField`: counting the fields with $`|d_K| \le N` using the constants attached to any
+  larger threshold $`M`, optionally coarsened further.
+* {forward}`NumberField.ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_le`,
+  {forward}`NumberField.ncard_setOf_finiteDimensional_natAbs_discr_le_le_hermiteCountBound`,
+  {forward}`NumberField.ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_bounds`
+  and {forward}`NumberField.ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_bounds`:
+  the same family restated for the natural-number discriminant inequality
+  $`\operatorname{natAbs}(\operatorname{discr}(K)) \le N` that later estimates carry.
 
 ## Provenance
 
 The generating-set construction (the case split on a real or complex infinite place, the use of
-`exists_primitive_element_lt_of_isReal` / `exists_primitive_element_lt_of_isComplex` and
-`Embeddings.coeff_bdd_of_norm_le`, and the final `IntermediateField.lift` identification) follows
-the proofs of `NumberField.hermiteTheorem.finite_of_discr_bdd_of_isReal` and `..._of_isComplex` in
-Mathlib's `Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean`; here those proofs are recast
-to return the explicit generating set rather than only its finiteness. No formal code is vendored
-verbatim.
+{name (full := NumberField.mixedEmbedding.exists_primitive_element_lt_of_isReal)}`exists_primitive_element_lt_of_isReal`
+/
+{name (full := NumberField.mixedEmbedding.exists_primitive_element_lt_of_isComplex)}`exists_primitive_element_lt_of_isComplex`
+and {name (full := NumberField.Embeddings.coeff_bdd_of_norm_le)}`Embeddings.coeff_bdd_of_norm_le`,
+and the final {name}`IntermediateField.lift` identification) follows the proofs of
+{name}`NumberField.hermiteTheorem.finite_of_discr_bdd_of_isReal` and its complex-place analogue in
+Mathlib's {module}`Mathlib.NumberTheory.NumberField.Discriminant.Basic`; here those proofs are
+recast to return the explicit generating set rather than only its finiteness. No formal code is
+vendored verbatim.
 -/
 
 public section
@@ -72,16 +89,17 @@ open scoped IntermediateField
 namespace NumberField
 
 /-- An explicit height bound for the integer minimal polynomial of a primitive generator of a number
-field of discriminant `≤ N`. It is `⌈M ^ D * (D.choose (D / 2))⌉₊` where `D = rankOfDiscrBdd N` is
-Mathlib's degree bound and `M = max √(1 + boundOfDiscBdd N ^ 2) 1` dominates the per-conjugate bound
-of both the real and complex primitive elements of `finite_of_discr_bdd`. -/
+field of discriminant $`\le N`. It is $`\left\lceil M^D \cdot \binom{D}{D/2} \right\rceil` where
+{forward_lean}`D = rankOfDiscrBdd N` is Mathlib's degree bound and
+{forward_lean}`M = max √(1 + boundOfDiscBdd N ^ 2) 1` dominates the per-conjugate bound of both the
+real and complex primitive elements of {name}`finite_of_discr_bdd`. -/
 noncomputable def coeffBoundOfDiscrBdd (N : ℕ) : ℕ :=
   ⌈(max (Real.sqrt (1 + (boundOfDiscBdd N : ℝ) ^ 2)) 1) ^ rankOfDiscrBdd N
       * ((rankOfDiscrBdd N).choose (rankOfDiscrBdd N / 2) : ℝ)⌉₊
 
-/-- **Effective Hermite--Minkowski, generating element.** A number field `K` with `|discr K| ≤ N`
-has a primitive integral generator `a` all of whose infinite places are at most
-`max √(1 + boundOfDiscBdd N ^ 2) 1`. -/
+/-- *Effective Hermite--Minkowski, generating element.* A number field {lean}`K` with
+{lean}`|discr K| ≤ N` has a primitive integral generator $`a` all of whose infinite places are at
+most {lean}`max √(1 + boundOfDiscBdd N ^ 2) 1`. -/
 private theorem exists_primitive_element_infinitePlace_le {K : Type*} [Field K] [NumberField K]
     {N : ℕ} (hK : |discr K| ≤ (N : ℤ)) :
     ∃ a : 𝓞 K, ℚ⟮(a : K)⟯ = ⊤ ∧
@@ -112,10 +130,10 @@ private theorem exists_primitive_element_infinitePlace_le {K : Type*} [Field K] 
     obtain ⟨a, ha₁, ha₂⟩ := exists_primitive_element_lt_of_isComplex K hw₀ hlt
     exact ⟨a, ha₁, fun w => (ha₂ w).le.trans (le_max_left _ _)⟩
 
-/-- The `ℤ`-minimal polynomial of an algebraic integer `a` of a number field `K` with
-`finrank ℚ K ≤ rankOfDiscrBdd N`, all of whose conjugates have norm at most
-`max √(1 + boundOfDiscBdd N ^ 2) 1`, has every coefficient bounded in absolute value by
-`coeffBoundOfDiscrBdd N`. -/
+/-- The $`\mathbb{Z}`-minimal polynomial of an algebraic integer {lean}`a` of a number field
+{lean}`K` with {lean}`finrank ℚ K ≤ rankOfDiscrBdd N`, all of whose conjugates have norm at most
+{lean}`max √(1 + boundOfDiscBdd N ^ 2) 1`, has every coefficient bounded in absolute value by
+{lean}`coeffBoundOfDiscrBdd N`. -/
 private theorem abs_coeff_minpoly_le_coeffBoundOfDiscrBdd {K : Type*} [Field K] [NumberField K]
     {N : ℕ} {a : 𝓞 K} (hrank : finrank ℚ K ≤ rankOfDiscrBdd N)
     (hnorm : ∀ φ : K →+* ℂ, ‖φ (a : K)‖ ≤ max (Real.sqrt (1 + (boundOfDiscBdd N : ℝ) ^ 2)) 1)
@@ -131,11 +149,12 @@ private theorem abs_coeff_minpoly_le_coeffBoundOfDiscrBdd {K : Type*} [Field K] 
 
 variable (A : Type*) [Field A] [CharZero A]
 
-/-- **Effective Hermite--Minkowski, generating step.** Each number field `K` (a finite extension of
-`ℚ` inside `A`) with `|discr K| ≤ N` is generated over `ℚ` by a root in `A` of an integer polynomial
-of degree at most `rankOfDiscrBdd N` and all coefficients of absolute value at most
-`coeffBoundOfDiscrBdd N`. This is `NumberField.hermiteTheorem.finite_of_discr_bdd` recast to expose
-its explicit generating set. -/
+/-- *Effective Hermite--Minkowski, generating step.* Each number field {lean}`K` (a finite extension
+of $`\mathbb{Q}` inside {lean}`A`) with $`|\operatorname{discr}(K)| \le N` is generated over
+$`\mathbb{Q}` by a root in {lean}`A` of an integer polynomial of degree at most
+{lean}`rankOfDiscrBdd N` and all coefficients of absolute value at most
+{lean}`coeffBoundOfDiscrBdd N`. This is {name}`NumberField.finite_of_discr_bdd` recast to
+expose its explicit generating set. -/
 theorem exists_mem_rootSet_eq_adjoin_of_abs_discr_le [DecidableEq A] {N : ℕ}
     (K : IntermediateField ℚ A) (hK₀ : FiniteDimensional ℚ K)
     (hK : haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance hK₀
@@ -164,11 +183,11 @@ theorem exists_mem_rootSet_eq_adjoin_of_abs_discr_le [DecidableEq A] {N : ℕ}
 
 variable (N : ℕ)
 
-/-- **Effective Hermite--Minkowski.** Inside a fixed extension `A / ℚ`, the number of number fields
-`K` (finite extensions of `ℚ`) with `|discr K| ≤ N` is at most
-`(2 * coeffBoundOfDiscrBdd N + 1) ^ (rankOfDiscrBdd N + 1) * rankOfDiscrBdd N`, an explicit function
-of `N` alone. This upgrades Mathlib's `NumberField.finite_of_discr_bdd` from finiteness to an
-explicit count. -/
+/-- *Effective Hermite--Minkowski.* Inside a fixed extension $`A / \mathbb{Q}`, the number of number
+fields $`K` (finite extensions of $`\mathbb{Q}`) with $`|\operatorname{discr}(K)| \le N` is at most
+{lean}`(2 * coeffBoundOfDiscrBdd N + 1) ^ (rankOfDiscrBdd N + 1) * rankOfDiscrBdd N`, an explicit
+function of {lean}`N` alone. This upgrades Mathlib's {name}`NumberField.finite_of_discr_bdd` from
+finiteness to an explicit count. -/
 theorem ncard_setOf_finiteDimensional_abs_discr_le_le :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -194,9 +213,9 @@ theorem ncard_setOf_finiteDimensional_abs_discr_le_le :
         ncard_image_adjoin_simple_biUnion_roots_natDegree_le_abs_intCoeff_le A D C
 
 /-- The elementary polynomial count appearing in effective Hermite--Minkowski: if every field is
-generated by a root of an integer polynomial of degree at most `D` and coefficient height at most
-`C`, then the number of possible generated fields is bounded by
-`(2 * C + 1) ^ (D + 1) * D`. -/
+generated by a root of an integer polynomial of degree at most {lean}`D` and coefficient height at
+most {name}`C`, then the number of possible generated fields is bounded by
+$`(2 \cdot C + 1)^{D + 1} \cdot D`. -/
 def hermiteCountBound (D C : ℕ) : ℕ :=
   (2 * C + 1) ^ (D + 1) * D
 
@@ -222,7 +241,7 @@ theorem hermiteCountBound_mono {D₁ D₂ C₁ C₂ : ℕ} (hD : D₁ ≤ D₂) 
 attribute [gcongr] hermiteCountBound_mono
 
 /-- The effective Hermite--Minkowski count with the exact constants packaged as
-`hermiteCountBound`. -/
+{name}`hermiteCountBound`. -/
 theorem ncard_setOf_finiteDimensional_abs_discr_le_le_hermiteCountBound (N : ℕ) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -231,13 +250,14 @@ theorem ncard_setOf_finiteDimensional_abs_discr_le_le_hermiteCountBound (N : ℕ
   simpa [hermiteCountBound] using
     ncard_setOf_finiteDimensional_abs_discr_le_le (A := A) N
 
-/-- **Monotone effective Hermite--Minkowski.** If `D` and `C` are any explicit bounds above
-Mathlib's degree bound `rankOfDiscrBdd N` and the coefficient bound `coeffBoundOfDiscrBdd N`, then
-the number of finite-dimensional subfields of an ambient extension `A / ℚ` with discriminant at
-most `N` is bounded by `(2 * C + 1) ^ (D + 1) * D`.
+/-- *Monotone effective Hermite--Minkowski.* If {lean}`D` and {name}`C` are any explicit bounds
+above Mathlib's degree bound {lean}`rankOfDiscrBdd N` and the coefficient bound
+{lean}`coeffBoundOfDiscrBdd N`, then the number of finite-dimensional subfields of an ambient
+extension $`A / \mathbb{Q}` with discriminant at most {lean}`N` is bounded by
+$`(2 \cdot C + 1)^{D + 1} \cdot D`.
 
-This is the usable form for later explicit estimates, where `D` and `C` are often replaced by
-simpler closed-form upper bounds. -/
+This is the usable form for later explicit estimates, where {lean}`D` and {name}`C` are often
+replaced by simpler closed-form upper bounds. -/
 theorem ncard_setOf_finiteDimensional_abs_discr_le_le_of_bounds (N D C : ℕ)
     (hD : rankOfDiscrBdd N ≤ D) (hC : coeffBoundOfDiscrBdd N ≤ C) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
@@ -247,8 +267,8 @@ theorem ncard_setOf_finiteDimensional_abs_discr_le_le_of_bounds (N D C : ℕ)
   (ncard_setOf_finiteDimensional_abs_discr_le_le_hermiteCountBound (A := A) N).trans
     (hermiteCountBound_mono hD hC)
 
-/-- The bounded-discriminant subfields at threshold `N` form a subset of those at threshold `M`
-whenever `N ≤ M`. -/
+/-- The bounded-discriminant subfields at threshold {lean}`N` form a subset of those at threshold
+{lean}`M` whenever $`N \le M`. -/
 private theorem setOf_finiteDimensional_abs_discr_le_subset_of_le {N M : ℕ} (hNM : N ≤ M) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -260,9 +280,10 @@ private theorem setOf_finiteDimensional_abs_discr_le_subset_of_le {N M : ℕ} (h
   have : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
   exact @le_trans ℤ _ |discr K| (N : ℤ) (M : ℤ) hK (by exact_mod_cast hNM)
 
-/-- **Threshold-monotone effective Hermite--Minkowski.** If `N ≤ M`, then the number of
-finite-dimensional subfields of an ambient extension `A / ℚ` with absolute discriminant at most `N`
-is bounded by the explicit Hermite-count expression attached to the larger threshold `M`. -/
+/-- *Threshold-monotone effective Hermite--Minkowski.* If $`N \le M`, then the number of
+finite-dimensional subfields of an ambient extension $`A / \mathbb{Q}` with absolute discriminant at
+most {lean}`N` is bounded by the explicit Hermite-count expression attached to the larger threshold
+{lean}`M`. -/
 theorem ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le {N M : ℕ} (hNM : N ≤ M) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -272,10 +293,10 @@ theorem ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le {N M : ℕ
       (NumberField.finite_of_discr_bdd A M)).trans
     (ncard_setOf_finiteDimensional_abs_discr_le_le_hermiteCountBound (A := A) M)
 
-/-- **Threshold-monotone effective Hermite--Minkowski with coarser constants.** If `N ≤ M`, and
-`D` and `C` bound the degree and coefficient-height constants attached to `M`, then the number of
-finite-dimensional subfields of an ambient extension `A / ℚ` with absolute discriminant at most `N`
-is at most `hermiteCountBound D C`. -/
+/-- *Threshold-monotone effective Hermite--Minkowski with coarser constants.* If $`N \le M`, and
+{lean}`D` and {name}`C` bound the degree and coefficient-height constants attached to {lean}`M`,
+then the number of finite-dimensional subfields of an ambient extension $`A / \mathbb{Q}` with
+absolute discriminant at most {lean}`N` is at most {lean}`hermiteCountBound D C`. -/
 theorem ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_bounds {N M D C : ℕ}
     (hNM : N ≤ M) (hD : rankOfDiscrBdd M ≤ D) (hC : coeffBoundOfDiscrBdd M ≤ C) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
@@ -284,8 +305,8 @@ theorem ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_bounds {N M D
   (ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le (A := A) hNM).trans
     (hermiteCountBound_mono hD hC)
 
-/-- The subfields whose discriminant has natural absolute value at most `N` are contained in the
-integer-absolute-value family used by Mathlib's Hermite theorem. -/
+/-- The subfields whose discriminant has natural absolute value at most {lean}`N` are contained in
+the integer-absolute-value family used by Mathlib's Hermite theorem. -/
 private theorem setOf_finiteDimensional_natAbs_discr_le_subset_abs_discr_le (N : ℕ) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -301,10 +322,10 @@ private theorem setOf_finiteDimensional_natAbs_discr_le_subset_abs_discr_le (N :
   rw [Int.abs_eq_natAbs]
   exact_mod_cast hK
 
-/-- **Threshold-monotone effective Hermite--Minkowski, natural-discriminant form.** If `N ≤ M`,
-then the number of finite-dimensional subfields of an ambient extension `A / ℚ` whose
-discriminant has natural absolute value at most `N` is bounded by the explicit Hermite-count
-expression attached to the larger threshold `M`. -/
+/-- *Threshold-monotone effective Hermite--Minkowski, natural-discriminant form.* If $`N \le M`,
+then the number of finite-dimensional subfields of an ambient extension $`A / \mathbb{Q}` whose
+discriminant has natural absolute value at most {lean}`N` is bounded by the explicit Hermite-count
+expression attached to the larger threshold {lean}`M`. -/
 theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_le {N M : ℕ} (hNM : N ≤ M) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -315,9 +336,10 @@ theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_le {N M : 
       (NumberField.finite_of_discr_bdd A N)).trans
     (ncard_setOf_finiteDimensional_abs_discr_le_le_of_threshold_le (A := A) hNM)
 
-/-- **Effective Hermite--Minkowski, natural-discriminant form.** Inside a fixed extension
-`A / ℚ`, the number of finite-dimensional subfields whose discriminant has natural absolute value
-at most `N` is bounded by the explicit Hermite-count expression attached to `N`. -/
+/-- *Effective Hermite--Minkowski, natural-discriminant form.* Inside a fixed extension
+$`A / \mathbb{Q}`, the number of finite-dimensional subfields whose discriminant has natural
+absolute value at most {lean}`N` is bounded by the explicit Hermite-count expression attached to
+{lean}`N`. -/
 theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_hermiteCountBound (N : ℕ) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
         haveI : _root_.NumberField K := @NumberField.mk _ _ inferInstance K.prop
@@ -325,11 +347,11 @@ theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_hermiteCountBound (N : 
       hermiteCountBound (rankOfDiscrBdd N) (coeffBoundOfDiscrBdd N) :=
   ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_le (A := A) le_rfl
 
-/-- **Threshold-monotone effective Hermite--Minkowski with coarser constants,
-natural-discriminant form.** If `N ≤ M`, and `D` and `C` bound the degree and coefficient-height
-constants attached to `M`, then the number of finite-dimensional subfields of an ambient extension
-`A / ℚ` whose discriminant has natural absolute value at most `N` is at most
-`hermiteCountBound D C`. -/
+/-- *Threshold-monotone effective Hermite--Minkowski with coarser constants, natural-discriminant
+form.* If $`N \le M`, and {lean}`D` and {name}`C` bound the degree and coefficient-height constants
+attached to {lean}`M`, then the number of finite-dimensional subfields of an ambient extension
+$`A / \mathbb{Q}` whose discriminant has natural absolute value at most {lean}`N` is at most
+{lean}`hermiteCountBound D C`. -/
 theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_bounds {N M D C : ℕ}
     (hNM : N ≤ M) (hD : rankOfDiscrBdd M ≤ D) (hC : coeffBoundOfDiscrBdd M ≤ C) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
@@ -338,10 +360,10 @@ theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_bounds {N 
   (ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_threshold_le (A := A) hNM).trans
     (hermiteCountBound_mono hD hC)
 
-/-- **Monotone effective Hermite--Minkowski, natural-discriminant form.** If `D` and `C` bound the
-degree and coefficient-height constants attached to `N`, then the number of finite-dimensional
-subfields of an ambient extension `A / ℚ` whose discriminant has natural absolute value at most
-`N` is at most `hermiteCountBound D C`. -/
+/-- *Monotone effective Hermite--Minkowski, natural-discriminant form.* If {lean}`D` and {name}`C`
+bound the degree and coefficient-height constants attached to {lean}`N`, then the number of
+finite-dimensional subfields of an ambient extension $`A / \mathbb{Q}` whose discriminant has
+natural absolute value at most {lean}`N` is at most {lean}`hermiteCountBound D C`. -/
 theorem ncard_setOf_finiteDimensional_natAbs_discr_le_le_of_bounds (N D C : ℕ)
     (hD : rankOfDiscrBdd N ≤ D) (hC : coeffBoundOfDiscrBdd N ≤ C) :
     {K : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |

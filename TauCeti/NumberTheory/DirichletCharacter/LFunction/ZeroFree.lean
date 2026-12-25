@@ -10,31 +10,38 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.CyclicFamily.Basic
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-free half-planes and cyclic families of Dirichlet characters
 
-Raising the level adds Euler factors but does not change the orders in `0 < Re(s)`. Thus
-zero-freeness at one modulus can be tested just on primitive characters of conductors dividing
+Raising the level adds Euler factors but does not change the orders in $`0 < \operatorname{Re}(s)`.
+Thus zero-freeness at one modulus can be tested just on primitive characters of conductors dividing
 that modulus. Over all moduli it can equivalently be tested on the cyclic families of primitive
-characters. This lets a bound proved separately for each such family yield a statement about
-all characters, including imprimitive ones.
+characters. This lets a bound proved separately for each such family yield a statement about all
+characters, including imprimitive ones.
 
-`DirichletCharacter.zeroFreeRightOf_LFunction_iff_LFunction_ne_zero` converts the order-form
-predicate `TauCeti.ZeroFreeRightOf` into nonvanishing of the values of `χ.LFunction` for an
-arbitrary cutoff, with the principal character's pole excepted. It reads the order through
-`DirichletCharacter.meromorphicOrderAt_LFunction_pos_iff`, whose principal case is the simple pole
-`TauCeti.meromorphicOrderAt_LFunctionTrivChar_one`.
-Combined with Mathlib's nonvanishing on `1 ≤ Re(s)` (away from `s = 1` for the principal
-character), it gives
-`DirichletCharacter.zeroFreeRightOf_one_LFunction`: every Dirichlet L-function is zero-free right
-of `1`.
+{forward}`DirichletCharacter.zeroFreeRightOf_LFunction_iff_LFunction_ne_zero` converts the
+order-form predicate {name}`TauCeti.ZeroFreeRightOf` into nonvanishing of the values of
+$`L(\chi, s)` for an arbitrary cutoff, with the principal character's pole excepted. It reads the
+order through {name}`DirichletCharacter.meromorphicOrderAt_LFunction_pos_iff`, whose principal case
+is the simple pole {name}`TauCeti.meromorphicOrderAt_LFunctionTrivChar_one`. Combined with Mathlib's
+nonvanishing on $`1 \le \operatorname{Re}(s)` (away from $`s = 1` for the principal character), it
+gives {forward}`DirichletCharacter.zeroFreeRightOf_one_LFunction`: every Dirichlet L-function is
+zero-free right of $`1`.
 
 The reduction at the Riemann hypothesis threshold corresponds to Levent Alpöge's
-`Formalism.HC.zeroFreeOn_of_levels` in `ExplicitFormulaErrorOfHostConditions.lean` and
-`UpperTheory.Top.imprimitive` in `Imprimitive.lean` in the [published formalization][alpoege].
+Formalism.HC.zeroFreeOn\_of\_levels in
+[ExplicitFormulaErrorOfHostConditions.lean][ExplicitFormulaErrorOfHostConditions] and
+UpperTheory.Top.imprimitive in [Imprimitive.lean][Imprimitive] in the [published
+formalization][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+
+[ExplicitFormulaErrorOfHostConditions]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean
+[Imprimitive]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean
 -/
 
 public section
@@ -43,8 +50,9 @@ open TauCeti
 
 namespace DirichletCharacter
 
-/-- Zero-freeness of `χ.LFunction` to the right of `σ`, measured by meromorphic order, is
-nonvanishing of its values there, with the pole at `s = 1` of the principal character excepted. -/
+/-- Zero-freeness of {lean}`χ.LFunction` to the right of {lean}`σ`, measured by meromorphic order,
+is nonvanishing of its values there, with the pole at $`s = 1` of the principal character excepted.
+-/
 theorem zeroFreeRightOf_LFunction_iff_LFunction_ne_zero {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) (σ : ℝ) :
     ZeroFreeRightOf σ χ.LFunction ↔
@@ -56,9 +64,9 @@ theorem zeroFreeRightOf_LFunction_iff_LFunction_ne_zero {N : ℕ} [NeZero N]
   obtain ⟨hzero, hregular⟩ := χ.meromorphicOrderAt_LFunction_pos_iff.mp hpos
   exact h hregular.symm hzero
 
-/-- Every Dirichlet L-function is zero-free right of `1`: it has no zero with `1 < re s`
-(`DirichletCharacter.LFunction_ne_zero_of_one_le_re`). For the principal character the pole at
-`1` lies on the boundary line, outside this half-plane. -/
+/-- Every Dirichlet L-function is zero-free right of $`1`: it has no zero with
+$`1 < \operatorname{re}(s)` ({name}`DirichletCharacter.LFunction_ne_zero_of_one_le_re`). For the
+principal character the pole at $`1` lies on the boundary line, outside this half-plane. -/
 theorem zeroFreeRightOf_one_LFunction {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
     ZeroFreeRightOf 1 χ.LFunction :=
   (χ.zeroFreeRightOf_LFunction_iff_LFunction_ne_zero 1).2 fun _ hs hχs ↦
@@ -80,8 +88,8 @@ namespace TauCeti
 
 open DirichletCharacter
 
-/-- Zero-freeness for all characters modulo `N` is equivalent to zero-freeness for the primitive
-characters whose conductors divide `N`. -/
+/-- Zero-freeness for all characters modulo {lean}`N` is equivalent to zero-freeness for the
+primitive characters whose conductors divide {lean}`N`. -/
 theorem forall_zeroFreeRightOf_LFunction_iff_forall_level_dvd {N : ℕ} [NeZero N] {σ : ℝ}
     (hσ : 0 ≤ σ) :
     (∀ χ : DirichletCharacter ℂ N, ZeroFreeRightOf σ χ.LFunction) ↔
@@ -96,7 +104,7 @@ theorem forall_zeroFreeRightOf_LFunction_iff_forall_level_dvd {N : ℕ} [NeZero 
 
 /-- To rule out zeros to the right of a nonnegative threshold for all Dirichlet characters,
 it suffices and is necessary to do so for every member of every primitive cyclic family.
-At threshold `1/2` this is the cyclic-family reduction of the generalized Riemann hypothesis. -/
+At threshold $`1/2` this is the cyclic-family reduction of the generalized Riemann hypothesis. -/
 theorem forall_zeroFreeRightOf_LFunction_iff_forall_mem_cyclicFamily {σ : ℝ} (hσ : 0 ≤ σ) :
     (∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), ZeroFreeRightOf σ χ.LFunction) ↔
       ∀ ψ : PrimitiveDirichletCharacter, ∀ κ ∈ ψ.cyclicFamily,

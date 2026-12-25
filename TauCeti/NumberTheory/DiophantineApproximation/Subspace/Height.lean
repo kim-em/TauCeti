@@ -12,59 +12,67 @@ public import TauCeti.NumberTheory.Height.Subspace.Basic
 import TauCeti.Analysis.ExteriorPower.Plucker
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Volume
 import TauCeti.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of the span of an approximation domain
 
-Let `K` be a number field, and let `V(Q) = approxSpan S₀ L c Q` be the span of the approximation
-domain `approxDomain S₀ L c Q`, for forms `L v` linearly independent at every infinite place and
-at every place of `S₀`. Write `cMax v = ⨆ i, c v i` for the largest exponent at the place `v`, and
+Let $`K` be a number field, and let $`V(Q) = \operatorname{approxSpan}(S_0, L, c, Q)` be the span of
+the approximation domain $`\operatorname{approxDomain}(S_0, L, c, Q)`, for forms $`L(v)` linearly
+independent at every infinite place and at every place of $`S_0`. Write
+$`\operatorname{cMax}(v) = \sup_i c(v, i)` for the largest exponent at the place $`v`, and
 
-```text
+```
 W = ∑ v | ∞, mult v · cMax v + ∑ v ∈ S₀, cMax v.
 ```
 
-The height of `V(Q)` grows at most like a power of the level: there is `C > 0`, depending only on
-`K`, `S₀` and the forms, such that for every exponent family `c` and every `Q ≥ 1`
+The height of $`V(Q)` grows at most like a power of the level: there is $`C > 0`, depending only on
+$`K`, $`S_0` and the forms, such that for every exponent family $`c` and every $`Q \ge 1`
 
-```text
+```
 relativeSubspaceHeight V(Q) ≤ C · Q ^ (dim V(Q) · W).
 ```
 
-The argument: `V(Q)` has a basis `y` drawn from the domain. At an infinite place, or at a place of
-`S₀`, the coordinates of each `y b` are bounded by a constant times `Q ^ cMax v`, because the forms
-there are independent; so every Plücker coordinate of `y`, a minor of order `dim V(Q)`, is bounded
-by a constant times `Q ^ (dim V(Q) · cMax v)`. At the other finite places the `y b` are integral,
+The argument: $`V(Q)` has a basis $`y` drawn from the domain. At an infinite place, or at a place of
+$`S_0`, the coordinates of each $`y(b)` are bounded by a constant times
+$`Q^{\operatorname{cMax}(v)}`, because the forms there are independent; so every Plücker coordinate
+of $`y`, a minor of order $`\dim V(Q)`, is bounded by a constant times
+$`Q^{\dim V(Q) \cdot \operatorname{cMax}(v)}`. At the other finite places the $`y(b)` are integral,
 hence so are their Plücker coordinates, and the height of the Plücker point is at most the product
-of its local sup norms over the infinite places `v` (counted with multiplicity `v.mult`) and `S₀`.
+of its local sup norms over the infinite places $`v` (counted with multiplicity
+{name}`NumberField.InfinitePlace.mult` of $`v`) and $`S_0`.
 
-In the proof of the Subspace Theorem this bound holds at every level, without any hypothesis on
-the weight of `c`. It is the upper half of the two-sided estimate for the height of a hyperplane
-`V(Q)` (`dim V(Q) = #ι - 1`). For exponent families whose weight `W` stays bounded (for instance a
-fixed `c`), together with Northcott's theorem for subspaces, it leaves only finitely many candidate
-subspaces `V(Q)` at bounded levels. The constant does not depend on `c`, so the bound is uniform
-over families of exponents moving with the level.
+In the proof of the Subspace Theorem this bound holds at every level, without any hypothesis on the
+weight of $`c`. It is the upper half of the two-sided estimate for the height of a hyperplane
+$`V(Q)` ($`\dim V(Q) = \#\iota - 1`). For exponent families whose weight $`W` stays bounded (for
+instance a fixed $`c`), together with Northcott's theorem for subspaces, it leaves only finitely
+many candidate subspaces $`V(Q)` at bounded levels. The constant does not depend on $`c`, so the
+bound is uniform over families of exponents moving with the level.
 
 ## Main results
 
-* `LinearIndependent.mulHeight_plucker_le_prod_of_mem_approxDomain`: integrality outside `S₀`
-  bounds the multiplicative height of the Plücker coordinates of a linearly independent family in
-  `approxDomain S₀ L c Q` by the product of its local Plücker sup norms over the infinite places
-  `v` (counted with multiplicity `v.mult`) and `S₀`.
-* `TauCeti.NumberField.exists_forall_relativeSubspaceLogHeight_approxSpan_le`: the logarithmic
-  upper bound `h(V(Q)) ≤ dim V(Q) · W · log Q + C₆`.
-* `TauCeti.NumberField.exists_forall_relativeSubspaceHeight_approxSpan_le`: the multiplicative
-  bound above, derived from the logarithmic form.
+* {forward}`LinearIndependent.mulHeight_plucker_le_prod_of_mem_approxDomain`: integrality outside
+  $`S_0` bounds the multiplicative height of the Plücker coordinates of a linearly independent
+  family in $`\operatorname{approxDomain}(S_0, L, c, Q)` by the product of its local Plücker sup
+  norms over the infinite places $`v` (counted with multiplicity
+  {name}`NumberField.InfinitePlace.mult` of $`v`) and $`S_0`.
+* {forward}`TauCeti.NumberField.exists_forall_relativeSubspaceLogHeight_approxSpan_le`: the
+  logarithmic upper bound $`h(V(Q)) \le \dim V(Q) \cdot W \cdot \log Q + C_6`.
+* {forward}`TauCeti.NumberField.exists_forall_relativeSubspaceHeight_approxSpan_le`: the
+  multiplicative bound above, derived from the logarithmic form.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 7.5.21, upper bound.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), Lemma 12.3.
 * A version of this bound is formalized in Ralf Stephan's
-  `DiophantineApproximation/SubspaceHeightBounds.lean` in `rwst/Subspace-Theorems`, snapshot
-  `09835cb` (Apache 2.0).
+  [DiophantineApproximation/SubspaceHeightBounds.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb/DiophantineApproximation/SubspaceHeightBounds.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [09835cb](https://github.com/rwst/Subspace-Theorems/commit/09835cb) (Apache 2.0).
 -/
 
 public section
@@ -77,9 +85,10 @@ namespace LinearIndependent
 
 open TauCeti TauCeti.NumberField
 
-/-- For linearly independent points in `approxDomain S₀ L c Q`, integrality outside `S₀` bounds the
-multiplicative height of `plucker x` by the product of local Plücker sup norms over the infinite
-places `v` (counted with multiplicity `v.mult`) and `S₀`. -/
+/-- For linearly independent points in {lean}`approxDomain S₀ L c Q`, integrality outside {lean}`S₀`
+bounds the multiplicative height of {lean}`plucker x` by the product of local Plücker sup norms over
+the infinite places $`v` (counted with multiplicity {name}`NumberField.InfinitePlace.mult` of $`v`)
+and {lean}`S₀`. -/
 theorem mulHeight_plucker_le_prod_of_mem_approxDomain [Finite ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     {c : AbsoluteValue K ℝ → ι → ℝ} {Q : ℝ} {p : ℕ} {x : Fin p → ι → K}
@@ -97,7 +106,7 @@ end LinearIndependent
 namespace TauCeti.NumberField
 
 /-- Uniform multiplicative height upper bound on the Plücker coordinates of any linearly
-independent family drawn from `approxDomain S₀ L c Q` (`Q ≥ 1`). -/
+independent family drawn from $`\operatorname{approxDomain}(S_0, L, c, Q)` ($`Q \ge 1`). -/
 private theorem exists_one_le_forall_mulHeight_plucker_le [Finite ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -156,11 +165,12 @@ private theorem exists_one_le_forall_mulHeight_plucker_le [Finite ι]
           Fintype.card_fin, ← S₀.prod_coe_sort]
         ring
 
-/-- **Upper bound on the height of `approxSpan`** at every level `Q ≥ 1`: for forms `L` linearly
-independent at every infinite place and every place of `S₀`, there exists `C₆ ≥ 0` (independent of
-`c` and `Q`) such that `(approxSpan S₀ L c Q).relativeSubspaceLogHeight` is bounded by
-`finrank K (approxSpan S₀ L c Q)` times the weighted sum of local maximum exponents times `log Q`,
-plus `C₆`. -/
+/-- *Upper bound on the height of {name}`approxSpan`* at every level $`Q \ge 1`: for forms {lean}`L`
+linearly independent at every infinite place and every place of {lean}`S₀`, there exists
+$`C_6 \ge 0` (independent of $`c` and $`Q`) such that the {name}`relativeSubspaceLogHeight` of
+{name}`approxSpan` applied to {lean}`S₀`, {lean}`L`, $`c` and $`Q` is bounded by
+$`\operatorname{finrank}(K, \operatorname{approxSpan}(S_0, L, c, Q))` times the weighted sum of
+local maximum exponents times $`\log Q`, plus $`C_6`. -/
 theorem exists_forall_relativeSubspaceLogHeight_approxSpan_le [Finite ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -186,12 +196,13 @@ theorem exists_forall_relativeSubspaceLogHeight_approxSpan_le [Finite ι]
   rw [Real.log_mul hC0.ne' (Real.rpow_pos_of_pos hQ0 _).ne', Real.log_rpow hQ0]
   ring
 
-/-- **The height of the span of an approximation domain** (Bombieri–Gubler, Lemma 7.5.21, upper
-bound). For forms linearly independent at every infinite place and at every place of `S₀`, there
-is `C > 0`, depending only on `K`, `S₀` and the forms, such that for every exponent family `c` and
-every level `Q ≥ 1` the relative height of `V(Q) = approxSpan S₀ L c Q` is at most
-`C * Q ^ (dim V(Q) * W)`, where `W = ∑ v | ∞, mult v · cMax v + ∑ v ∈ S₀, cMax v` and
-`cMax v = ⨆ i, c v i`. -/
+/-- *The height of the span of an approximation domain* (Bombieri–Gubler, Lemma 7.5.21, upper
+bound). For forms linearly independent at every infinite place and at every place of {lean}`S₀`,
+there is $`C > 0`, depending only on {lean}`K`, {lean}`S₀` and the forms, such that for every
+exponent family $`c` and every level $`Q \ge 1` the relative height of
+$`V(Q) = \operatorname{approxSpan}(S_0, L, c, Q)` is at most $`C \cdot Q^{\dim V(Q) \cdot W}`, where
+$`W = \sum_{v \mid \infty} \operatorname{mult}(v) \cdot \operatorname{cMax}(v) + \sum_{v \in S_0} \operatorname{cMax}(v)`
+and $`\operatorname{cMax}(v) = \sup_i c(v, i)`. -/
 theorem exists_forall_relativeSubspaceHeight_approxSpan_le [Finite ι]
     {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}

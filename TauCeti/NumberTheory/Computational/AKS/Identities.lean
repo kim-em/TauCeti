@@ -9,47 +9,56 @@ public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The AKS polynomial congruences
 
-The last step of the AKS primality test, as presented by Shoup, checks that
-`(X + j) ^ n` and `X ^ n + j` have the same remainder on division by `X ^ r - 1` in
-`(ZMod n)[X]` for every `j` with `1 ≤ j ≤ ℓ`. This file defines that finite family of polynomial
-identities as a predicate on `n`, `r` and `ℓ`, independently of any claim that `ZMod n` is a
-field, and relates it to the arithmetic used in the correctness proof of the test.
+The last step of the AKS primality test, as presented by Shoup, checks that $`(X + j)^n` and
+$`X^n + j` have the same remainder on division by $`X^r - 1` in $`\operatorname{ZMod}(n)[X]` for
+every $`j` with $`1 \le j \le \mathcal{l}`. This file defines that finite family of polynomial
+identities as a predicate on $`n`, $`r` and $`\mathcal{l}`, independently of any claim that
+{forward_lean}`ZMod n` is a field, and relates it to the arithmetic used in the correctness proof of
+the test.
 
-Equality of remainders modulo `X ^ r - 1` says that the two polynomials agree in the quotient ring
-`(ZMod n)[X] ⧸ (X ^ r - 1)`. Hence the identities pass to every commutative ring `A` in which
-`n = 0`, at every `ξ : A` with `ξ ^ r = 1`: there `(ξ + j) ^ n = ξ ^ n + j`. This is the form in
-which they enter Shoup's correctness argument, with `A = (ZMod p)[X] ⧸ (X ^ r - 1)` for a prime
-divisor `p` of `n` (Lemma 21.10). For a prime `n` the identities hold at every `r` and `ℓ`,
-because the Frobenius map of `(ZMod n)[X]` is additive and fixes the constants.
+Equality of remainders modulo $`X^r - 1` says that the two polynomials agree in the quotient ring
+$`\operatorname{ZMod}(n)[X] / (X^r - 1)`. Hence the identities pass to every commutative ring $`A`
+in which $`n = 0`, at every $`\xi : A` with $`\xi^r = 1`: there $`(\xi + j)^n = \xi^n + j`. This is
+the form in which they enter Shoup's correctness argument, with
+$`A = \operatorname{ZMod}(p)[X] / (X^r - 1)` for a prime divisor $`p` of $`n` (Lemma 21.10). For a
+prime $`n` the identities hold at every $`r` and $`\mathcal{l}`, because the Frobenius map of
+$`\operatorname{ZMod}(n)[X]` is additive and fixes the constants.
 
 ## Main definitions
 
-* `TauCeti.Computational.AKSIdentities n r ℓ`: `(X + j) ^ n ≡ X ^ n + j` modulo `X ^ r - 1` in
-  `(ZMod n)[X]`, for `1 ≤ j ≤ ℓ`.
+* {forward_lean}`TauCeti.Computational.AKSIdentities n r ℓ`: $`(X + j)^n \equiv X^n + j` modulo
+  $`X^r - 1` in $`\operatorname{ZMod}(n)[X]`, for $`1 \le j \le \mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.Computational.aksIdentities_zero` and `TauCeti.Computational.AKSIdentities.mono`: the
-  empty check range passes, and passing a check range implies passing every smaller one.
-* `TauCeti.Computational.aksIdentities_succ_iff`: the check range grows one congruence at a time.
-* `TauCeti.Computational.AKSIdentities.add_pow_eq_pow_add`: the identities hold in every
-  commutative ring in which `n = 0`, at every `r`-th root of unity.
-* `TauCeti.Computational.aksIdentities_iff_adjoinRoot`: the identities are exactly the
-  corresponding equations in `AdjoinRoot (X ^ r - 1)` over `ZMod n`.
-* `TauCeti.Computational.aksIdentities_of_prime`: for a prime `n` the identities hold at every
-  `r` and `ℓ`.
+* {forward}`TauCeti.Computational.aksIdentities_zero` and
+  {forward}`TauCeti.Computational.AKSIdentities.mono`: the empty check range passes, and passing a
+  check range implies passing every smaller one.
+* {forward}`TauCeti.Computational.aksIdentities_succ_iff`: the check range grows one congruence at a
+  time.
+* {forward}`TauCeti.Computational.AKSIdentities.add_pow_eq_pow_add`: the identities hold in every
+  commutative ring in which $`n = 0`, at every $`r`-th root of unity.
+* {forward}`TauCeti.Computational.aksIdentities_iff_adjoinRoot`: the identities are exactly the
+  corresponding equations in {forward_lean}`AdjoinRoot (Polynomial.X ^ r - 1 : Polynomial (ZMod n))`
+  over {forward_lean}`ZMod n`.
+* {forward}`TauCeti.Computational.aksIdentities_of_prime`: for a prime $`n` the identities hold at
+  every $`r` and $`\mathcal{l}`.
 
-The file ends with computed checks: the identities at the prime `5` pass for every `r` and `ℓ`;
-with no bases even `n = 9` passes; and at `n = 9`, `r = 2`, `ℓ = 1` they fail, as the evaluation
-at the square root of unity `1` of `ZMod 9` shows (`2 ^ 9 = 8 ≠ 2`).
+The file ends with computed checks: the identities at the prime $`5` pass for every $`r` and
+$`\mathcal{l}`; with no bases even $`n = 9` passes; and at $`n = 9`, $`r = 2`, $`\mathcal{l} = 1`
+they fail, as the evaluation at the square root of unity $`1` of {lean}`ZMod 9` shows
+($`2^9 = 8 \ne 2`).
 
 ## References
 
-* V. Shoup, *A Computational Introduction to Number Theory and Algebra*, 2nd ed., §21.2,
+* V. Shoup, _A Computational Introduction to Number Theory and Algebra_, 2nd ed., §21.2,
   pp. 549–550, and Figure 21.1, p. 550.
 -/
 
@@ -61,14 +70,15 @@ open Polynomial
 
 namespace TauCeti.Computational
 
-/-- The *AKS polynomial congruences*: for every `j` with `1 ≤ j ≤ ℓ`, the polynomials
-`(X + j) ^ n` and `X ^ n + j` have the same remainder on division by `X ^ r - 1` in
-`(ZMod n)[X]`. -/
+/-- The _AKS polynomial congruences_: for every $`j` with $`1 \le j \le \mathcal{l}`, the
+polynomials $`(X + j)^n` and $`X^n + j` have the same remainder on division by $`X^r - 1` in
+{lean}`(ZMod n)[X]`. -/
 def AKSIdentities (n r ℓ : ℕ) : Prop :=
   ∀ j : ℕ, 1 ≤ j → j ≤ ℓ →
     (X + C (j : ZMod n)) ^ n %ₘ (X ^ r - 1) = (X ^ n + C (j : ZMod n)) %ₘ (X ^ r - 1)
 
-/-- `AKSIdentities n r ℓ` is the comparison of remainders modulo `X ^ r - 1` for `1 ≤ j ≤ ℓ`. -/
+/-- {lean}`AKSIdentities n r ℓ` is the comparison of remainders modulo $`X^r - 1` for
+$`1 \le j \le \mathcal{l}`. -/
 theorem aksIdentities_iff {n r ℓ : ℕ} :
     AKSIdentities n r ℓ ↔ ∀ j : ℕ, 1 ≤ j → j ≤ ℓ →
       (X + C (j : ZMod n)) ^ n %ₘ (X ^ r - 1) = (X ^ n + C (j : ZMod n)) %ₘ (X ^ r - 1) :=
@@ -84,8 +94,8 @@ theorem AKSIdentities.mono {n r ℓ ℓ' : ℕ} (h : AKSIdentities n r ℓ) (hle
     AKSIdentities n r ℓ' :=
   fun j hj1 hj ↦ h j hj1 (hj.trans hle)
 
-/-- The check range `1, …, ℓ + 1` passes exactly when `1, …, ℓ` passes and the congruence at
-`j = ℓ + 1` holds. -/
+/-- The check range $`1, \ldots, \mathcal{l} + 1` passes exactly when $`1, \ldots, \mathcal{l}`
+passes and the congruence at $`j = \mathcal{l} + 1` holds. -/
 theorem aksIdentities_succ_iff {n r ℓ : ℕ} :
     AKSIdentities n r (ℓ + 1) ↔ AKSIdentities n r ℓ ∧
       (X + C ((ℓ + 1 : ℕ) : ZMod n)) ^ n %ₘ (X ^ r - 1) =
@@ -95,8 +105,8 @@ theorem aksIdentities_succ_iff {n r ℓ : ℕ} :
   · exact h j hj1 (by omega)
   · exact hℓ
 
-/-- The AKS congruences hold in every commutative ring `A` in which `n = 0`, at every `ξ : A`
-with `ξ ^ r = 1`: there `(ξ + j) ^ n = ξ ^ n + j` for `j ≤ ℓ`. -/
+/-- The AKS congruences hold in every commutative ring {lean}`A` in which $`n = 0`, at every
+$`\xi : A` with $`\xi^r = 1`: there $`(\xi + j)^n = \xi^n + j` for $`j \le \mathcal{l}`. -/
 theorem AKSIdentities.add_pow_eq_pow_add {n r ℓ : ℕ} (h : AKSIdentities n r ℓ)
     {A : Type*} [CommRing A] (hn : (n : A) = 0) {ξ : A} (hξ : ξ ^ r = 1) {j : ℕ} (hj : j ≤ ℓ) :
     (ξ + j) ^ n = ξ ^ n + j := by
@@ -109,8 +119,9 @@ theorem AKSIdentities.add_pow_eq_pow_add {n r ℓ : ℕ} (h : AKSIdentities n r 
   simpa only [eval₂_modByMonic_eq_self_of_root hroot, eval₂_pow, eval₂_add, eval₂_X, eval₂_C,
     eval₂_natCast, map_natCast] using this
 
-/-- The AKS congruences are exactly the equations `(ξ + j) ^ n = ξ ^ n + j`, for `1 ≤ j ≤ ℓ`, at
-the root `ξ` of `X ^ r - 1` in `AdjoinRoot (X ^ r - 1)` over `ZMod n`. -/
+/-- The AKS congruences are exactly the equations $`(\xi + j)^n = \xi^n + j`, for
+$`1 \le j \le \mathcal{l}`, at the root $`\xi` of $`X^r - 1` in
+{forward_lean}`AdjoinRoot (Polynomial.X ^ r - 1 : Polynomial (ZMod n))` over {lean}`ZMod n`. -/
 theorem aksIdentities_iff_adjoinRoot {n r ℓ : ℕ} :
     AKSIdentities n r ℓ ↔ ∀ j : ℕ, 1 ≤ j → j ≤ ℓ →
       (AdjoinRoot.root (X ^ r - 1 : (ZMod n)[X]) +
@@ -131,7 +142,7 @@ theorem aksIdentities_iff_adjoinRoot {n r ℓ : ℕ} :
     rw [hmk]
   · exact modByMonic_eq_of_dvd_sub (monic_X_pow_sub_one hr.ne') (AdjoinRoot.mk_eq_mk.1 hmk)
 
-/-- For a prime `n` the AKS congruences hold at every `r` and every check range. -/
+/-- For a prime {lean}`n` the AKS congruences hold at every {lean}`r` and every check range. -/
 theorem aksIdentities_of_prime {n : ℕ} (hn : n.Prime) (r ℓ : ℕ) : AKSIdentities n r ℓ := by
   have : Fact n.Prime := ⟨hn⟩
   intro j _ _

@@ -6,55 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Convergents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergents are best approximations
 
-Let `pₖ / qₖ = ξ.convergent k` be the convergents of a real number `ξ`, in lowest terms.
-This file proves Lagrange's best approximation property: no `q` with `0 < |q| < qₙ₊₁` brings `q ξ`
-closer to an integer than `qₙ ξ` comes to `pₙ`,
+Let $`p_k / q_k = \operatorname{convergent}(\xi, k)` be the convergents of a real number $`\xi`, in
+lowest terms. This file proves Lagrange's best approximation property: no $`q` with
+$`0 < |q| < q_{n+1}` brings $`q \xi` closer to an integer than $`q_n \xi` comes to $`p_n`,
 
-`|qₙ ξ - pₙ| ≤ |q ξ - p|` for all integers `p` and `q` with `0 < |q| < qₙ₊₁`.
+$`|q_n \xi - p_n| \le |q \xi - p|` for all integers $`p` and $`q` with $`0 < |q| < q_{n+1}`.
 
-The proof writes `(p, q)` as an integer combination `a (pₙ, qₙ) + b (pₙ₊₁, qₙ₊₁)`, which the
-determinant identity `pₙ qₙ₊₁ - pₙ₊₁ qₙ = ±1` allows
-(`Real.exists_eq_mul_convDen_add_mul_convDen`). Take `q > 0`, replacing `(p, q)` by
-`(-p, -q)` if necessary. Then `0 < q < qₙ₊₁` forces `a ≠ 0` and `a b ≤ 0`, and the errors
-`qₙ ξ - pₙ` and `qₙ₊₁ ξ - pₙ₊₁` have opposite signs, so the two terms of
-`q ξ - p = a (qₙ ξ - pₙ) + b (qₙ₊₁ ξ - pₙ₊₁)` do not cancel. Once the continued fraction has
-terminated, `qₙ ξ - pₙ = 0` and there is nothing to prove; rational `ξ` need no separate statement.
-As long as the expansion has not terminated at `n + 1`, both errors are nonzero and the inequality
-is strict for every `(q, p) ≠ (qₙ, pₙ)` with `0 < q < qₙ₊₁`.
+The proof writes $`(p, q)` as an integer combination $`a (p_n, q_n) + b (p_{n+1}, q_{n+1})`, which
+the determinant identity $`p_n q_{n+1} - p_{n+1} q_n = \pm1` allows
+({name}`Real.exists_eq_mul_convDen_add_mul_convDen`). Take $`q > 0`, replacing $`(p, q)` by
+$`(-p, -q)` if necessary. Then $`0 < q < q_{n+1}` forces $`a \ne 0` and $`a b \le 0`, and the errors
+$`q_n \xi - p_n` and $`q_{n+1} \xi - p_{n+1}` have opposite signs, so the two terms of
+$`q \xi - p = a (q_n \xi - p_n) + b (q_{n+1} \xi - p_{n+1})` do not cancel. Once the continued
+fraction has terminated, $`q_n \xi - p_n = 0` and there is nothing to prove; rational $`\xi` need no
+separate statement. As long as the expansion has not terminated at $`n + 1`, both errors are nonzero
+and the inequality is strict for every $`(q, p) \ne (q_n, p_n)` with $`0 < q < q_{n+1}`.
 
-The property gives Lagrange's characterization: a positive `q` such that every `q'` with
-`0 < q' < q` has `q' ξ` strictly farther from an integer than `q ξ` is a convergent denominator,
-and every convergent denominator has this property.
+The property gives Lagrange's characterization: a positive $`q` such that every $`q'` with
+$`0 < q' < q` has $`q' \xi` strictly farther from an integer than $`q \xi` is a convergent
+denominator, and every convergent denominator has this property.
 
-This is the argument of Hardy and Wright, §10.15, Theorem 182, who expand `(p, q)` in two
+This is the argument of Hardy and Wright, §10.15, Theorem 182, who expand $`(p, q)` in two
 consecutive convergents in the same way. Khinchin, Theorem 17, states the result as: every
 convergent is a best approximation of the second kind.
 
 ## Main results
 
-* `Real.abs_den_convergent_mul_sub_num_convergent_le`: the best approximation property.
-* `Real.abs_den_convergent_mul_sub_num_convergent_le_norm`: the same, with the distance of
-  `q ξ` to the nearest integer measured in `UnitAddCircle`.
-* `Real.abs_convErr_lt_abs_mul_sub`, `Real.abs_convErr_lt_norm`: the strict form, before
-  termination at `n + 1`.
-* `Real.norm_convDen_mul_lt_norm`: for `0 < q < qₙ`, `q ξ` is strictly farther from an integer
-  than `qₙ ξ`.
-* `Real.isBestApprox_iff`: Lagrange's characterization: the best approximations of the second
-  kind are exactly the convergent denominators `qₙ`.
-* `Real.exists_convDen_add_two_eq_and_neg_one_pow_mul_sub_eq`: the data of this expansion before
-  termination, with the signed error `(-1) ^ (n + 1) (q ξ - p) = -a |εₙ| + b |εₙ₊₁|`.
-* `Real.abs_convErr_succ_le_neg_one_pow_mul_sub`: a one-sided version, for `0 < q < qₙ₊₂` and
-  a signed error of the sign of `qₙ₊₁ ξ - pₙ₊₁`, by the same expansion.
+* {forward}`Real.abs_den_convergent_mul_sub_num_convergent_le`: the best approximation property.
+* {forward}`Real.abs_den_convergent_mul_sub_num_convergent_le_norm`: the same, with the distance of
+  $`q \xi` to the nearest integer measured in {name}`UnitAddCircle`.
+* {forward}`Real.abs_convErr_lt_abs_mul_sub`, {forward}`Real.abs_convErr_lt_norm`: the strict form,
+  before termination at $`n + 1`.
+* {forward}`Real.norm_convDen_mul_lt_norm`: for $`0 < q < q_n`, $`q \xi` is strictly farther from an
+  integer than $`q_n \xi`.
+* {forward}`Real.isBestApprox_iff`: Lagrange's characterization: the best approximations of the
+  second kind are exactly the convergent denominators $`q_n`.
+* {forward}`Real.exists_convDen_add_two_eq_and_neg_one_pow_mul_sub_eq`: the data of this expansion
+  before termination, with the signed error
+  $`(-1)^{n + 1} (q \xi - p) = -a |\varepsilon_n| + b |\varepsilon_{n+1}|`.
+* {forward}`Real.abs_convErr_succ_le_neg_one_pow_mul_sub`: a one-sided version, for
+  $`0 < q < q_{n+2}` and a signed error of the sign of $`q_{n+1} \xi - p_{n+1}`, by the same
+  expansion.
 
 ## References
 
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, Ch. X, §10.15
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, Ch. X, §10.15
   (Approximation by convergents), Theorem 182.
-* A. Ya. Khinchin, *Continued Fractions*, Ch. II, §6 (Convergents as best approximations),
+* A. Ya. Khinchin, _Continued Fractions_, Ch. II, §6 (Convergents as best approximations),
   Theorem 17.
 -/
 
@@ -65,7 +70,7 @@ open GenContFract (of)
 
 namespace Real
 
-/-- The best approximation property for a positive denominator `q < qₙ₊₁`. -/
+/-- The best approximation property for a positive denominator $`q < q_{n+1}`. -/
 private theorem abs_den_convergent_mul_sub_num_convergent_le_of_pos (ξ : ℝ) (n : ℕ) {q : ℤ}
     (hq : 0 < q) (hq' : q < (ξ.convergent (n + 1)).den) (p : ℤ) :
     |(ξ.convergent n).den * ξ - (ξ.convergent n).num| ≤ |q * ξ - p| := by
@@ -105,11 +110,11 @@ private theorem abs_den_convergent_mul_sub_num_convergent_le_of_pos (ξ : ℝ) (
     rw [herr]
     nlinarith
 
-/-- **Lagrange's best approximation property.** For a real `ξ` with convergents `pₖ / qₖ`, no
-integers `p` and `q` with `0 < |q| < qₙ₊₁` satisfy `|q ξ - p| < |qₙ ξ - pₙ|`.
+/-- *Lagrange's best approximation property.* For a real {lean}`ξ` with convergents $`p_k / q_k`, no
+integers {lean}`p` and {lean}`q` with $`0 < |q| < q_{n+1}` satisfy $`|q \xi - p| < |q_n \xi - p_n|`.
 
-See Hardy and Wright, *An Introduction to the Theory of Numbers*, §10.15, Theorem 182, and
-Khinchin, *Continued Fractions*, Ch. II, §6, Theorem 17. -/
+See Hardy and Wright, _An Introduction to the Theory of Numbers_, §10.15, Theorem 182, and
+Khinchin, _Continued Fractions_, Ch. II, §6, Theorem 17. -/
 theorem abs_den_convergent_mul_sub_num_convergent_le (ξ : ℝ) (n : ℕ) {q : ℤ}
     (hq : q ≠ 0) (hq' : q.natAbs < (ξ.convergent (n + 1)).den) (p : ℤ) :
     |(ξ.convergent n).den * ξ - (ξ.convergent n).num| ≤ |q * ξ - p| := by
@@ -120,8 +125,9 @@ theorem abs_den_convergent_mul_sub_num_convergent_le (ξ : ℝ) (n : ℕ) {q : �
     rwa [hneg, abs_neg] at this
   · exact abs_den_convergent_mul_sub_num_convergent_le_of_pos ξ n h (by omega) p
 
-/-- **Lagrange's best approximation property**, measured in `UnitAddCircle`: for `0 < q < qₙ₊₁`,
-the point `q ξ` is at least as far from an integer as `qₙ ξ` is from `pₙ`. -/
+/-- *Lagrange's best approximation property*, measured in {name}`UnitAddCircle`: for
+$`0 < q < q_{n+1}`, the point $`q \xi` is at least as far from an integer as $`q_n \xi` is from
+$`p_n`. -/
 theorem abs_den_convergent_mul_sub_num_convergent_le_norm (ξ : ℝ) (n : ℕ) {q : ℕ}
     (hq : q ≠ 0) (hq' : q < (ξ.convergent (n + 1)).den) :
     |(ξ.convergent n).den * ξ - (ξ.convergent n).num| ≤ ‖((q * ξ : ℝ) : UnitAddCircle)‖ := by
@@ -129,11 +135,12 @@ theorem abs_den_convergent_mul_sub_num_convergent_le_norm (ξ : ℝ) (n : ℕ) {
   exact_mod_cast abs_den_convergent_mul_sub_num_convergent_le ξ n (q := q) (mod_cast hq)
     (by simpa using hq') (round ((q : ℝ) * ξ))
 
-/-- **Lagrange's best approximation property, strict form.** Before termination at `n + 1`, every
-pair `(q, p)` other than `(qₙ, pₙ)` with `0 < q < qₙ₊₁` has `|qₙ ξ - pₙ| < |q ξ - p|`.
+/-- *Lagrange's best approximation property, strict form.* Before termination at $`n + 1`, every
+pair $`(q, p)` other than $`(q_n, p_n)` with $`0 < q < q_{n+1}` has
+$`|q_n \xi - p_n| < |q \xi - p|`.
 
-The hypothesis cannot be dropped: for `ξ = 2 / 5 = [0; 2, 2]` the expansion terminates at `2`,
-and `n = 1`, `(q, p) = (3, 1)` give `|q₁ ξ - p₁| = |q ξ - p| = 1 / 5`.
+The hypothesis cannot be dropped: for $`\xi = 2 / 5 = [0; 2, 2]` the expansion terminates at $`2`,
+and $`n = 1`, $`(q, p) = (3, 1)` give $`|q_1 \xi - p_1| = |q \xi - p| = 1 / 5`.
 
 See Hardy and Wright, §10.15, Theorem 182. -/
 theorem abs_convErr_lt_abs_mul_sub {ξ : ℝ} {n q : ℕ} (h : ¬(of ξ).TerminatedAt (n + 1))
@@ -180,23 +187,23 @@ theorem abs_convErr_lt_abs_mul_sub {ξ : ℝ} {n q : ℕ} (h : ¬(of ξ).Termina
     refine lt_abs.2 (Or.inr ?_)
     nlinarith
 
-/-- **Lagrange's best approximation property, strict form**, measured in `UnitAddCircle`: before
-termination at `n + 1`, every `q ≠ qₙ` with `0 < q < qₙ₊₁` brings `q ξ` strictly farther from an
-integer than `qₙ ξ` is from `pₙ`. -/
+/-- *Lagrange's best approximation property, strict form*, measured in {name}`UnitAddCircle`: before
+termination at $`n + 1`, every $`q \ne q_n` with $`0 < q < q_{n+1}` brings $`q \xi` strictly farther
+from an integer than $`q_n \xi` is from $`p_n`. -/
 theorem abs_convErr_lt_norm {ξ : ℝ} {n q : ℕ} (h : ¬(of ξ).TerminatedAt (n + 1)) (hq : 0 < q)
     (hq' : q < ξ.convDen (n + 1)) (hne : q ≠ ξ.convDen n) :
     |ξ.convErr n| < ‖((q * ξ : ℝ) : UnitAddCircle)‖ := by
   rw [UnitAddCircle.norm_eq]
   exact abs_convErr_lt_abs_mul_sub h hq hq' (by simp [hne])
 
-/-- The distance of `qₙ ξ` to the nearest integer is at most the error `|qₙ ξ - pₙ|`. -/
+/-- The distance of $`q_n \xi` to the nearest integer is at most the error $`|q_n \xi - p_n|`. -/
 theorem norm_convDen_mul_le_abs_convErr (ξ : ℝ) (n : ℕ) :
     ‖((ξ.convDen n * ξ : ℝ) : UnitAddCircle)‖ ≤ |ξ.convErr n| := by
   rw [UnitAddCircle.norm_eq, convErr_def]
   exact round_le _ _
 
-/-- **Convergent denominators are best approximations.** For `0 < q < qₙ`, the point `q ξ` is
-strictly farther from an integer than `qₙ ξ` is. -/
+/-- *Convergent denominators are best approximations.* For $`0 < q < q_n`, the point $`q \xi` is
+strictly farther from an integer than $`q_n \xi` is. -/
 theorem norm_convDen_mul_lt_norm (ξ : ℝ) (n : ℕ) {q : ℕ} (hq : 0 < q) (hq' : q < ξ.convDen n) :
     ‖((ξ.convDen n * ξ : ℝ) : UnitAddCircle)‖ < ‖((q * ξ : ℝ) : UnitAddCircle)‖ := by
   induction n with
@@ -212,10 +219,10 @@ theorem norm_convDen_mul_lt_norm (ξ : ℝ) (n : ℕ) {q : ℕ} (hq : 0 < q) (hq
     · rw [← h] at hq' ⊢
       exact ih hq'
 
-/-- **Lagrange's characterization of best approximations.** A positive `q` is a best approximation
-of the second kind of `ξ`, in that every `q'` with `0 < q' < q` brings `q' ξ` strictly farther from
-an integer than `q ξ`, exactly when `q = qₙ` for some `n ≥ 0`. Since `q₀ = 1`, the case `q = 1`
-is included.
+/-- *Lagrange's characterization of best approximations.* A positive {lean}`q` is a best
+approximation of the second kind of {lean}`ξ`, in that every $`q'` with $`0 < q' < q` brings
+$`q' \xi` strictly farther from an integer than $`q \xi`, exactly when $`q = q_n` for some
+$`n \ge 0`. Since $`q_0 = 1`, the case $`q = 1` is included.
 
 See Hardy and Wright, §10.15, and Khinchin, Ch. II, §6. -/
 theorem isBestApprox_iff {ξ : ℝ} {q : ℕ} (hq : 0 < q) :
@@ -254,10 +261,12 @@ theorem isBestApprox_iff {ξ : ℝ} {q : ℕ} (hq : 0 < q) :
       strictMono_nat_of_lt_succ fun n ↦ convDen_succ_lt_convDen_add_two (ht _)
     exact (hmono.id_le q).not_gt (hlt (q + 1))
 
-/-- The data of the expansion in two consecutive convergents, before termination: the next
-partial denominator `c`, with `qₙ₊₂ = c qₙ₊₁ + qₙ` and `|εₙ| = c |εₙ₊₁| + |εₙ₊₂|` for the errors
-`εₖ = qₖ ξ - pₖ`, and the coordinates `(a, b)` of `(q, p)` in the basis `(qₙ, pₙ)`,
-`(qₙ₊₁, pₙ₊₁)`, in which the signed error is `(-1) ^ (n + 1) (q ξ - p) = -a |εₙ| + b |εₙ₊₁|`. -/
+/-- The data of the expansion in two consecutive convergents, before termination: the next partial
+denominator $`c`, with $`q_{n+2} = c q_{n+1} + q_n` and
+$`|\varepsilon_n| = c |\varepsilon_{n+1}| + |\varepsilon_{n+2}|` for the errors
+$`\varepsilon_k = q_k \xi - p_k`, and the coordinates $`(a, b)` of $`(q, p)` in the basis
+$`(q_n, p_n)`, $`(q_{n+1}, p_{n+1})`, in which the signed error is
+$`(-1)^{n + 1} (q \xi - p) = -a |\varepsilon_n| + b |\varepsilon_{n+1}|`. -/
 theorem exists_convDen_add_two_eq_and_neg_one_pow_mul_sub_eq {ξ : ℝ} {n : ℕ}
     (h : ¬(of ξ).TerminatedAt (n + 1)) (q p : ℤ) :
     ∃ c : ℕ, ξ.convDen (n + 2) = c * ξ.convDen (n + 1) + ξ.convDen n ∧
@@ -271,9 +280,9 @@ theorem exists_convDen_add_two_eq_and_neg_one_pow_mul_sub_eq {ξ : ℝ} {n : ℕ
   rw [mul_sub_eq_mul_convErr_add_mul_convErr hq hp, abs_convErr, abs_convErr]
   ring
 
-/-- **One-sided best approximation.** For `0 < q < qₙ₊₂`, a signed error
-`(-1) ^ (n + 1) (q ξ - p)` of the sign of `qₙ₊₁ ξ - pₙ₊₁`, or zero, is at least
-`|qₙ₊₁ ξ - pₙ₊₁|`. -/
+/-- *One-sided best approximation.* For $`0 < q < q_{n+2}`, a signed error
+$`(-1)^{n + 1} (q \xi - p)` of the sign of $`q_{n+1} \xi - p_{n+1}`, or zero, is at least
+$`|q_{n+1} \xi - p_{n+1}|`. -/
 theorem abs_convErr_succ_le_neg_one_pow_mul_sub {ξ : ℝ} {n q : ℕ} (hq : 0 < q)
     (hq' : q < ξ.convDen (n + 2)) {p : ℤ} (hs : 0 ≤ (-1) ^ (n + 1) * (q * ξ - p)) :
     |ξ.convErr (n + 1)| ≤ (-1) ^ (n + 1) * (q * ξ - p) := by

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.NumberTheory.ComplexMultiplication.LatticeClass
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period lattices stable under the maximal order
 
-For a non-real embedding, stability under the maximal order identifies a period lattice
-with a scaled fractional ideal. This lets ideal-class arguments act on CM lattices through
-the membership criterion in `isIdealLattice_iff`.
+For a non-real embedding, stability under the maximal order identifies a period lattice with a
+scaled fractional ideal. This lets ideal-class arguments act on CM lattices through the membership
+criterion in {forward (full := TauCeti.NumberField.isIdealLattice_iff)}`isIdealLattice_iff`.
 
 ## Provenance
 
-Extracted from the Chowla–Selberg conjugate lattice argument, based on [ShortProof],
-`grh/src/Lib/CM/ChowlaSelberg.lean` (lsernau/grh-lean, 72fead1, Apache 2.0,
+Extracted from the Chowla–Selberg conjugate lattice argument, based on \[ShortProof\],
+the source file grh/src/Lib/CM/ChowlaSelberg.lean (lsernau/grh-lean, 72fead1, Apache 2.0,
 Copyright 2026 Anthropic, PBC).
 -/
 
@@ -31,7 +34,7 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : K →+* ℂ}
 
-/-- The lattice of `L` is `c ι(I)`. -/
+/-- The lattice of {lean}`L` is $`c \iota(I)`. -/
 def IsIdealLattice (ι : K →+* ℂ) (L : PeriodPair) (I : FractionalIdeal (𝓞 K)⁰ K)
     (c : ℂ) : Prop := ∀ z, z ∈ L.lattice ↔ ∃ y ∈ I, c * ι y = z
 
@@ -40,7 +43,8 @@ omit [NumberField K] in
 theorem isIdealLattice_iff {L : PeriodPair} {I : FractionalIdeal (𝓞 K)⁰ K} {c : ℂ} :
     IsIdealLattice ι L I c ↔ ∀ z, z ∈ L.lattice ↔ ∃ y ∈ I, c * ι y = z := Iff.rfl
 
-/-- A lattice stable under `ι(𝓞 K)`, for a non-real `ι`, is `c ι(I)` for a fractional ideal `I`. -/
+/-- A lattice stable under $`\iota(\mathcal{O} K)`, for a non-real {lean}`ι`, is $`c \iota(I)` for a
+fractional ideal $`I`. -/
 theorem exists_isIdealLattice (hι : ¬ ComplexEmbedding.IsReal ι) {L : PeriodPair}
     (hL : ∀ y : 𝓞 K, ∀ l ∈ L.lattice, ι y * l ∈ L.lattice) :
     ∃ (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (c : ℂˣ), IsIdealLattice ι L I c := by

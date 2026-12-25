@@ -7,33 +7,40 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Convergents
 public import TauCeti.NumberTheory.Real.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurwitz's theorem for three consecutive convergents
 
-Hurwitz's theorem (`Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`) gives
-every irrational `ξ` infinitely many rationals `r` with `|ξ - r| < 1 / (√5 * r.den ^ 2)`. The
-approximations can be taken among the convergents `pₖ / qₖ`: of any three consecutive
-convergents, one satisfies `qₖ |qₖ ξ - pₖ| < 1 / √5`.
+Hurwitz's theorem
+({name (scope := "Mathlib.NumberTheory.DiophantineApproximation.Hurwitz")}`Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`)
+gives every irrational $`\xi` infinitely many rationals $`r` with
+$`|\xi - r| < 1 / (\sqrt{5} \cdot \operatorname{den}(r)^2)`. The approximations can be taken among
+the convergents $`p_k / q_k`: of any three consecutive convergents, one satisfies
+$`q_k |q_k \xi - p_k| < 1 / \sqrt{5}`.
 
-If two consecutive convergents fail this, the identity `|εₙ| qₙ₊₁ + |εₙ₊₁| qₙ = 1` for the errors
-`εₖ = qₖ ξ - pₖ` gives `qₙ₊₁ ^ 2 - √5 qₙ qₙ₊₁ + qₙ ^ 2 ≤ 0`, hence `qₙ₊₁ < φ qₙ`; the inequality is
-strict because `φ` is irrational. Two such ratios contradict `qₙ₊₂ ≥ qₙ₊₁ + qₙ`. This holds for
-every real `ξ`: once the expansion has terminated, the error vanishes.
+If two consecutive convergents fail this, the identity
+$`|\varepsilon_n| q_{n+1} + |\varepsilon_{n+1}| q_n = 1` for the errors
+$`\varepsilon_k = q_k \xi - p_k` gives $`q_{n+1}^2 - \sqrt{5} q_n q_{n+1} + q_n^2 \le 0`, hence
+$`q_{n+1} < \varphi q_n`; the inequality is strict because $`\varphi` is irrational. Two such ratios
+contradict $`q_{n+2} \ge q_{n+1} + q_n`. This holds for every real $`\xi`: once the expansion has
+terminated, the error vanishes.
 
-The sharpness of the constant `√5` at the golden ratio is
-`TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt`.
+The sharpness of the constant $`\sqrt{5}` at the golden ratio is
+{name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Hurwitz")}`TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt`.
 
 ## Main results
 
-* `Real.convDen_succ_lt_goldenRatio_mul_convDen`: if two consecutive convergents fail Hurwitz's
-  bound, then `qₙ₊₁ < φ qₙ`.
-* `Real.exists_convDen_mul_abs_convErr_lt_inv_sqrt_five`: one of three consecutive convergents
-  satisfies `qₖ |qₖ ξ - pₖ| < 1 / √5`.
+* {forward}`Real.convDen_succ_lt_goldenRatio_mul_convDen`: if two consecutive convergents fail
+  Hurwitz's bound, then $`q_{n+1} < \varphi q_n`.
+* {forward}`Real.exists_convDen_mul_abs_convErr_lt_inv_sqrt_five`: one of three consecutive
+  convergents satisfies $`q_k |q_k \xi - p_k| < 1 / \sqrt{5}`.
 
 ## References
 
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, ch. XI, §11.9.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, ch. XI, §11.9.
 -/
 
 public section
@@ -47,8 +54,8 @@ open GenContFract (of)
 
 variable {ξ : ℝ} {n : ℕ}
 
-/-- If two consecutive convergents `pₙ / qₙ` and `pₙ₊₁ / qₙ₊₁` both satisfy
-`qₖ |qₖ ξ - pₖ| ≥ 1 / √5`, then `qₙ₊₁ < φ qₙ`. -/
+/-- If two consecutive convergents $`p_n / q_n` and $`p_{n+1} / q_{n+1}` both satisfy
+$`q_k |q_k \xi - p_k| \ge 1 / \sqrt{5}`, then $`q_{n+1} < \varphi q_n`. -/
 theorem convDen_succ_lt_goldenRatio_mul_convDen
     (hn : 1 / √5 ≤ ξ.convDen n * |ξ.convErr n|)
     (hn₁ : 1 / √5 ≤ ξ.convDen (n + 1) * |ξ.convErr (n + 1)|) :
@@ -76,8 +83,9 @@ theorem convDen_succ_lt_goldenRatio_mul_convDen
   rw [div_eq_iff hx.ne']
   exact heq
 
-/-- **Hurwitz's theorem for three consecutive convergents.** For every real `ξ`, among the
-convergents `pₖ / qₖ` with `k = n`, `n + 1`, `n + 2`, one satisfies `qₖ |qₖ ξ - pₖ| < 1 / √5`.
+/-- *Hurwitz's theorem for three consecutive convergents.* For every real {lean}`ξ`, among the
+convergents $`p_k / q_k` with $`k = n`, $`n + 1`, $`n + 2`, one satisfies
+$`q_k |q_k \xi - p_k| < 1 / \sqrt{5}`.
 
 See Hardy and Wright, ch. XI, §11.9. -/
 theorem exists_convDen_mul_abs_convErr_lt_inv_sqrt_five (ξ : ℝ) (n : ℕ) :

@@ -13,6 +13,8 @@ import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Eventual properness of negative-weight approximation domains
 
@@ -23,15 +25,15 @@ exceptional subspaces of the parametric Subspace Theorem.
 The argument uses determinants directly. The determinant of a full family of domain points
 is integral outside the selected finite places. Its product of local absolute values is
 therefore at least one, whereas the domain bounds make that product at most a fixed constant
-times `Q ^ approxWeight S₀ c`. Negative weight makes the latter tend to zero. No successive
-minima or Minkowski theorem is needed for this dimension restriction.
+times $`Q^{\operatorname{approxWeight}(S_0, c)}`. Negative weight makes the latter tend to zero. No
+successive minima or Minkowski theorem is needed for this dimension restriction.
 
 The conclusion is eventual, not valid at every positive level: at level one the coordinate
 forms give the full span, for every exponent system, as checked in the span module.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006),
   Definition 7.5.11 and Lemma 7.5.12.
 -/
 
@@ -130,7 +132,7 @@ private theorem exists_pos_forall_prod_det_le
       simp only [mul_pow, Finset.prod_mul_distrib]
       ring
 
-/-- **Negative-weight approximation domains eventually span a proper subspace.** The system
+/-- *Negative-weight approximation domains eventually span a proper subspace.* The system
 of forms is independent at all infinite places and the selected finite places. -/
 theorem eventually_approxSpan_ne_top
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}

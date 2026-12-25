@@ -12,46 +12,51 @@ public import TauCeti.NumberTheory.EisensteinKronecker.Series
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed Eisenstein–Kronecker series as a Mellin transform
 
-For a full lattice `Λ ⊆ ℂ^ι`, a positive definite diagonal Hermitian form `H` and a multi-index
-`ν`, the *completed* Eisenstein–Kronecker series is
+For a full lattice $`\Lambda \subseteq \mathbb{C}^{\iota}`, a positive definite diagonal Hermitian
+form $`H` and a multi-index $`\nu`, the _completed_ Eisenstein–Kronecker series is
 
-`M^ν(z, w, s) = π^(-s) Γ(s) K^ν(z, w, s)`,
+$`M^{\nu}(z, w, s) = \pi^{-s} \Gamma(s) K^{\nu}(z, w, s)`,
 
-the normalization in which the functional equation of `K^ν` is symmetric under
-`s ↦ d + |ν| - s`. In the half-plane `Re s > d + |ν| / 2` of absolute convergence it is the Mellin
-transform of the theta function
+the normalization in which the functional equation of $`K^{\nu}` is symmetric under
+$`s \mapsto d + |\nu| - s`. In the half-plane $`\operatorname{Re} s > d + |\nu| / 2` of absolute
+convergence it is the Mellin transform of the theta function
 
-`Θ^ν(z, w, t) = ∑_{λ ∈ Λ, λ ≠ -z} conj(z + λ)^ν · exp(2πi Im H(λ, w)) · exp(-π t H(z + λ, z + λ))`,
+$`\Theta^{\nu}(z, w, t) = \sum_{\lambda \in \Lambda, \lambda \ne -z} \overline{(z + \lambda)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(\lambda, w)) \cdot \exp(-\pi t H(z + \lambda, z + \lambda))`,
 
-the singular term `λ = -z` being omitted as in `K^ν`
-(`TauCeti.EisensteinKronecker.mellin_kroneckerTheta`).
-This follows from `∫₀^∞ t^(s-1) exp(-π a t) dt = π^(-s) Γ(s) a^(-s)` summed over the lattice.
-The theta function converges for every `t > 0`, faster than any power of the lattice vector.
-Splitting its Mellin integral at `t = 1` and applying the theta transformation formula to the
-part near `0` is the route to the meromorphic continuation and the functional equation of `K^ν`.
+the singular term $`\lambda = -z` being omitted as in $`K^{\nu}`
+({forward}`TauCeti.EisensteinKronecker.mellin_kroneckerTheta`). This follows from
+$`\int_0^\infty t^{s-1} \exp(-\pi a t)\, dt = \pi^{-s} \Gamma(s) a^{-s}` summed over the lattice.
+The theta function converges for every $`t > 0`, faster than any power of the lattice vector.
+Splitting its Mellin integral at $`t = 1` and applying the theta transformation formula to the part
+near $`0` is the route to the meromorphic continuation and the functional equation of $`K^{\nu}`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinKronecker.kroneckerThetaTerm`: a summand of the theta function.
-* `TauCeti.EisensteinKronecker.kroneckerTheta`: the theta function `Θ^ν(z, w, t)`.
-* `TauCeti.EisensteinKronecker.completedKroneckerSeries`: the completed series
-  `π^(-s) Γ(s) K^ν(z, w, s)`.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerThetaTerm`: a summand of the theta function.
+* {forward}`TauCeti.EisensteinKronecker.kroneckerTheta`: the theta function
+  $`\Theta^{\nu}(z, w, t)`.
+* {forward}`TauCeti.EisensteinKronecker.completedKroneckerSeries`: the completed series
+  $`\pi^{-s} \Gamma(s) K^{\nu}(z, w, s)`.
 
 ## Main results
 
-* `TauCeti.EisensteinKronecker.hasSum_kroneckerTheta`: the theta function converges absolutely
-  for `t > 0`.
-* `TauCeti.EisensteinKronecker.continuousOn_kroneckerTheta`,
-  `TauCeti.EisensteinKronecker.kroneckerTheta_isBigO_rpow_atTop`: it is continuous on `t > 0` and
-  decays faster than every power of `t` as `t → ∞`.
-* `TauCeti.EisensteinKronecker.mellin_kroneckerTheta`: for `Re s > d + |ν| / 2` the Mellin
-  transform of `Θ^ν` is `π^(-s) Γ(s) K^ν`.
-* `TauCeti.EisensteinKronecker.differentiableOn_completedKroneckerSeries`: the completed series is
-  holomorphic in that half-plane.
+* {forward}`TauCeti.EisensteinKronecker.hasSum_kroneckerTheta`: the theta function converges
+  absolutely for $`t > 0`.
+* {forward}`TauCeti.EisensteinKronecker.continuousOn_kroneckerTheta`,
+  {forward}`TauCeti.EisensteinKronecker.kroneckerTheta_isBigO_rpow_atTop`: it is continuous on
+  $`t > 0` and decays faster than every power of $`t` as $`t \to \infty`.
+* {forward}`TauCeti.EisensteinKronecker.mellin_kroneckerTheta`: for
+  $`\operatorname{Re} s > d + |\nu| / 2` the Mellin transform of $`\Theta^{\nu}` is
+  $`\pi^{-s} \Gamma(s) K^{\nu}`.
+* {forward}`TauCeti.EisensteinKronecker.differentiableOn_completedKroneckerSeries`: the completed
+  series is holomorphic in that half-plane.
 
 ## References
 
@@ -70,27 +75,28 @@ namespace TauCeti.EisensteinKronecker
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The summand of the Eisenstein–Kronecker theta function at `l`:
-`conj(z + l)^ν · exp(2πi Im H(l, w)) · exp(-π H(z + l, z + l) t)`, and `0` at the singular point
-`l = -z`, as for `TauCeti.EisensteinKronecker.kroneckerTerm`. -/
+/-- The summand of the Eisenstein–Kronecker theta function at {lean}`l`:
+$`\overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w)) \cdot \exp(-\pi H(z + l, z + l) t)`,
+and $`0` at the singular point $`l = -z`, as for {name}`TauCeti.EisensteinKronecker.kroneckerTerm`.
+-/
 def kroneckerThetaTerm (h : ι → ℝ) (ν : ι → ℕ) (z w : ι → ℂ) (t : ℝ) (l : ι → ℂ) : ℂ :=
   if l = -z then 0 else
     (∏ i, conj (z i + l i) ^ ν i) * exp (2 * Real.pi * I * (hermitianPairing h l w).im) *
       Real.exp (-Real.pi * (hermitianPairing h (z + l) (z + l)).re * t)
 
 /-- The Eisenstein–Kronecker theta function
-`Θ^ν(z, w, t) = ∑_{l ∈ Λ, l ≠ -z} conj(z + l)^ν · exp(2πi Im H(l, w)) · exp(-π t H(z + l, z + l))`,
-the sum of the summands `kroneckerThetaTerm` over `Λ`. It converges absolutely for `t > 0`
-(`hasSum_kroneckerTheta`), and its Mellin transform is the completed Eisenstein–Kronecker series
-(`mellin_kroneckerTheta`). -/
+$`\Theta^{\nu}(z, w, t) = \sum_{l \in \Lambda, l \ne -z} \overline{(z + l)}^{\nu} \cdot \exp(2\pi i \operatorname{Im} H(l, w)) \cdot \exp(-\pi t H(z + l, z + l))`,
+the sum of the summands {name}`kroneckerThetaTerm` over {lean}`Λ`. It converges absolutely for
+$`t > 0` ({forward}`hasSum_kroneckerTheta`), and its Mellin transform is the completed
+Eisenstein–Kronecker series ({forward}`mellin_kroneckerTheta`). -/
 def kroneckerTheta (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ) (z w : ι → ℂ)
     (t : ℝ) : ℂ :=
   ∑' l : Λ, kroneckerThetaTerm h ν z w t l
 
-/-- The completed generalized Eisenstein–Kronecker series `π^(-s) Γ(s) K^ν(z, w, s)`. Like
-`kroneckerSeries`, it is defined from the total sum at every `s`, which is the series only in the
-half-plane `Re s > d + |ν| / 2`; there it is the Mellin transform of the theta function
-(`mellin_kroneckerTheta`). -/
+/-- The completed generalized Eisenstein–Kronecker series $`\pi^{-s} \Gamma(s) K^{\nu}(z, w, s)`.
+Like {name}`kroneckerSeries`, it is defined from the total sum at every {lean}`s`, which is the
+series only in the half-plane $`\operatorname{Re} s > d + |\nu| / 2`; there it is the Mellin
+transform of the theta function ({forward}`mellin_kroneckerTheta`). -/
 def completedKroneckerSeries (h : ι → ℝ) (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ)
     (z w : ι → ℂ) (s : ℂ) : ℂ :=
   (Real.pi : ℂ) ^ (-s) * Gamma s * kroneckerSeries h Λ ν z w s
@@ -108,20 +114,20 @@ theorem completedKroneckerSeries_def (h : ι → ℝ) (Λ : Submodule ℤ (ι �
 
 variable {h : ι → ℝ} (Λ : Submodule ℤ (ι → ℂ)) (ν : ι → ℕ) (z w : ι → ℂ)
 
-/-- The theta summand at the singular point `l = -z` is omitted. -/
+/-- The theta summand at the singular point $`l = -z` is omitted. -/
 @[simp]
 theorem kroneckerThetaTerm_neg_self (t : ℝ) : kroneckerThetaTerm h ν z w t (-z) = 0 := by
   simp [kroneckerThetaTerm]
 
-/-- Away from the singular point `l = -z`, a theta summand is given by its defining formula. -/
+/-- Away from the singular point $`l = -z`, a theta summand is given by its defining formula. -/
 theorem kroneckerThetaTerm_of_ne (t : ℝ) {l : ι → ℂ} (hl : l ≠ -z) :
     kroneckerThetaTerm h ν z w t l =
       (∏ i, conj (z i + l i) ^ ν i) * exp (2 * Real.pi * I * (hermitianPairing h l w).im) *
         Real.exp (-Real.pi * (hermitianPairing h (z + l) (z + l)).re * t) := by
   simp [kroneckerThetaTerm, hl]
 
-/-- A theta summand at `t > 0` is at most `k! (π t)⁻ᵏ` times the norm of the summand of the
-series at `s = k`. -/
+/-- A theta summand at $`t > 0` is at most $`k! (\pi t)^{-k}` times the norm of the summand of the
+series at $`s = k`. -/
 private theorem norm_kroneckerThetaTerm_le (hh : ∀ i, 0 < h i) {t : ℝ} (ht : 0 < t) (k : ℕ)
     (l : ι → ℂ) :
     ‖kroneckerThetaTerm h ν z w t l‖ ≤
@@ -140,7 +146,7 @@ private theorem norm_kroneckerThetaTerm_le (hh : ∀ i, 0 < h i) {t : ℝ} (ht :
           (by positivity)
     _ = _ := by ring
 
-/-- The Eisenstein–Kronecker theta function converges absolutely for `t > 0`. -/
+/-- The Eisenstein–Kronecker theta function converges absolutely for $`t > 0`. -/
 theorem summable_norm_kroneckerThetaTerm [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hh : ∀ i, 0 < h i) {t : ℝ} (ht : 0 < t) :
     Summable fun l : Λ ↦ ‖kroneckerThetaTerm h ν z w t l‖ := by
@@ -154,13 +160,13 @@ theorem summable_norm_kroneckerThetaTerm [DiscreteTopology Λ] [IsZLattice ℝ �
     (fun l ↦ norm_kroneckerThetaTerm_le ν z w hh ht k l)
     ((summable_norm_kroneckerTerm Λ ν z w hh hk).mul_left _)
 
-/-- For `t > 0` the theta summands sum to `kroneckerTheta`. -/
+/-- For $`t > 0` the theta summands sum to {name}`kroneckerTheta`. -/
 theorem hasSum_kroneckerTheta [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hh : ∀ i, 0 < h i) {t : ℝ} (ht : 0 < t) :
     HasSum (fun l : Λ ↦ kroneckerThetaTerm h ν z w t l) (kroneckerTheta h Λ ν z w t) :=
   (summable_norm_kroneckerThetaTerm Λ ν z w hh ht).of_norm.hasSum
 
-/-- The norm of a theta summand is antitone in `t`. -/
+/-- The norm of a theta summand is antitone in {lean}`t`. -/
 private theorem norm_kroneckerThetaTerm_le_of_le (hh : ∀ i, 0 ≤ h i) {a t : ℝ} (hat : a ≤ t)
     (l : ι → ℂ) : ‖kroneckerThetaTerm h ν z w t l‖ ≤ ‖kroneckerThetaTerm h ν z w a l‖ := by
   by_cases hl : l = -z
@@ -172,7 +178,7 @@ private theorem norm_kroneckerThetaTerm_le_of_le (hh : ∀ i, 0 ≤ h i) {a t : 
   have hN := mul_nonneg Real.pi_pos.le (re_hermitianPairing_self_nonneg hh (z + l))
   nlinarith [mul_nonneg hN (sub_nonneg.2 hat)]
 
-/-- The Eisenstein–Kronecker theta function is continuous on `t > 0`. -/
+/-- The Eisenstein–Kronecker theta function is continuous on $`t > 0`. -/
 theorem continuousOn_kroneckerTheta [DiscreteTopology Λ] [IsZLattice ℝ Λ] (hh : ∀ i, 0 < h i) :
     ContinuousOn (kroneckerTheta h Λ ν z w) (Set.Ioi 0) := by
   rw [funext (kroneckerTheta_eq_tsum h Λ ν z w)]
@@ -185,8 +191,8 @@ theorem continuousOn_kroneckerTheta [DiscreteTopology Λ] [IsZLattice ℝ Λ] (h
       fun l _ hx ↦ norm_kroneckerThetaTerm_le_of_le ν z w (fun i ↦ (hh i).le) hx l
   exact (hcont.continuousAt (Ici_mem_nhds (half_lt_self ht))).continuousWithinAt
 
-/-- The Eisenstein–Kronecker theta function decays faster than every power of `t` as
-`t → ∞`. -/
+/-- The Eisenstein–Kronecker theta function decays faster than every power of $`t` as
+$`t \to \infty`. -/
 theorem kroneckerTheta_isBigO_rpow_atTop [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hh : ∀ i, 0 < h i) (r : ℝ) :
     kroneckerTheta h Λ ν z w =O[Filter.atTop] (· ^ r) := by
@@ -213,9 +219,9 @@ theorem kroneckerTheta_isBigO_rpow_atTop [DiscreteTopology Λ] [IsZLattice ℝ �
         rw [Real.norm_of_nonneg (Real.rpow_nonneg ht0.le r)]
         exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le ht (by linarith)) hC
 
-/-- **The completed Eisenstein–Kronecker series is a Mellin transform.** In the half-plane
-`Re s > d + |ν| / 2` the Mellin transform of the theta function `Θ^ν(z, w, ·)` is
-`π^(-s) Γ(s) K^ν(z, w, s)`. -/
+/-- *The completed Eisenstein–Kronecker series is a Mellin transform.* In the half-plane
+$`\operatorname{Re} s > d + |\nu| / 2` the Mellin transform of the theta function
+$`\Theta^{\nu}(z, w, \cdot)` is $`\pi^{-s} \Gamma(s) K^{\nu}(z, w, s)`. -/
 theorem mellin_kroneckerTheta [DiscreteTopology Λ] [IsZLattice ℝ Λ] (hh : ∀ i, 0 < h i) {s : ℂ}
     (hs : (Fintype.card ι : ℝ) + (∑ i, (ν i : ℝ)) / 2 < s.re) :
     mellin (kroneckerTheta h Λ ν z w) s = completedKroneckerSeries h Λ ν z w s := by
@@ -245,8 +251,8 @@ theorem mellin_kroneckerTheta [DiscreteTopology Λ] [IsZLattice ℝ Λ] (hh : �
     ((Real.pi : ℂ) ^ (-s) * Gamma s)).congr_fun fun l ↦ ?_
   rw [mul_div_assoc, kroneckerTerm_eq_div_cpow_re ν z w hh hs0' l]
 
-/-- The completed Eisenstein–Kronecker series is holomorphic in `s` on the half-plane
-`Re s > d + |ν| / 2` of absolute convergence. -/
+/-- The completed Eisenstein–Kronecker series is holomorphic in $`s` on the half-plane
+$`\operatorname{Re} s > d + |\nu| / 2` of absolute convergence. -/
 theorem differentiableOn_completedKroneckerSeries [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hh : ∀ i, 0 < h i) :
     DifferentiableOn ℂ (fun s ↦ completedKroneckerSeries h Λ ν z w s)

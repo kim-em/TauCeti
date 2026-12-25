@@ -7,27 +7,33 @@ module
 
 public import TauCeti.NumberTheory.ComplexMultiplication.Ideal.Lattice
 public import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic periods and integrality of fractional ideal invariants
 
-Normalizing an embedded ideal lattice preserves both its elliptic invariant and its
-multiplier ring. A nonreal element of the order then gives an integral quadratic
-equation for the normalized period. Cox’s Theorem 11.1(i) follows: the elliptic invariant of a
-nonzero fractional ideal (`NumberFieldOrder.isIntegral_jInvariant`) and the induced invariant of
-its ideal class (`IdealClassMonoid.isIntegral_jInvariant`) are algebraic integers. The companion
-module `TauCeti.NumberTheory.ComplexMultiplication.Ideal.IndexEquation` uses the same normalized
-period to obtain the cyclic modular equation for an order element of squarefree norm.
+Normalizing an embedded ideal lattice preserves both its elliptic invariant and its multiplier ring.
+A nonreal element of the order then gives an integral quadratic equation for the normalized period.
+Cox’s Theorem 11.1(i) follows: the elliptic invariant of a nonzero fractional ideal
+({forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.isIntegral_jInvariant)}`NumberFieldOrder.isIntegral_jInvariant`)
+and the induced invariant of its ideal class
+({forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.isIntegral_jInvariant)}`IdealClassMonoid.isIntegral_jInvariant`)
+are algebraic integers. The companion module
+{module -checked}`TauCeti.NumberTheory.ComplexMultiplication.Ideal.IndexEquation` uses the same
+normalized period to obtain the cyclic modular equation for an order element of squarefree norm.
 
 ## Provenance
 
-The ideal-lattice and singular-modulus steps are based on Xiangmiao Yin’s
-[ideal-class argument](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Orders.lean#L1308)
-and [proof of Cox’s Theorem 11.1](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L40-L77).
+The ideal-lattice and singular-modulus steps are based on Xiangmiao Yin’s [ideal-class
+argument](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Orders.lean#L1308)
+and [proof of Cox’s Theorem
+11.1](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L40-L77).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, second edition, §11.A.
+* D. A. Cox, _Primes of the Form x² + ny²_, second edition, §11.A.
 -/
 
 public section
@@ -40,7 +46,7 @@ variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 variable {σ : K →+* ℂ}
 
 /-- The elliptic invariant of every nonzero fractional ideal of an imaginary quadratic order is
-`j(τ)` for a period satisfying an integral quadratic equation. -/
+$`j(\tau)` for a period satisfying an integral quadratic equation. -/
 theorem exists_jInvariant_eq_j_and_quadratic_period (hK : Module.finrank ℚ K = 2)
     (hσ : ¬ ComplexEmbedding.IsReal σ) (I : O.nonzeroFractionalIdeals) :
     ∃ (τ : ℍ) (a b c : ℤ), O.jInvariant hK hσ I = TauCeti.ModularForm.j τ ∧

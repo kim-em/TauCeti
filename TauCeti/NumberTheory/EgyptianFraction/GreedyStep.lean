@@ -10,43 +10,50 @@ import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The greedy step for Egyptian fractions
 
-For a positive rational number `r = m / n` in lowest terms, the largest unit fraction not
-exceeding `r` is `1 / c` with `c = ⌈1 / r⌉ = ⌈n / m⌉`. Subtracting it leaves
+For a positive rational number $`r = m / n` in lowest terms, the largest unit fraction not
+exceeding $`r` is $`1 / c` with $`c = \lceil1 / r\rceil = \lceil n / m\rceil`. Subtracting it leaves
 
-`r - 1 / c = (m c - n) / (n c)`, with `m c - n = (-n) mod m`, so that `0 ≤ m c - n < m`.
+$`r - 1 / c = (m c - n) / (n c)`, with $`m c - n = (-n) \bmod m`, so that $`0 \le m c - n < m`.
 
-Hence the numerator of the remainder is smaller than `m`, which is why the greedy algorithm of
-Fibonacci and Sylvester terminates. If `r ≤ 1` and the remainder is not `0`, the next greedy
-denominator is larger than `c`, because `r - 1 / c < 1 / (c (c - 1))`.
+Hence the numerator of the remainder is smaller than $`m`, which is why the greedy algorithm of
+Fibonacci and Sylvester terminates. If $`r \le 1` and the remainder is not $`0`, the next greedy
+denominator is larger than $`c`, because $`r - 1 / c < 1 / (c(c - 1))`.
 
-The statements are in terms of `⌈r⁻¹⌉₊`; no separate name is given to the greedy denominator.
-The facts that do not involve numerators and denominators (the greedy unit fraction is at most
-`r`, and the greedy denominators increase) are stated for a positive element of any linearly
-ordered field with a floor function; the statements about `m` and `n` are for rational numbers.
+The statements are in terms of $`\lceil r^{-1}\rceil_+`; no separate name is given to the greedy
+denominator. The facts that do not involve numerators and denominators (the greedy unit fraction is
+at most $`r`, and the greedy denominators increase) are stated for a positive element of any
+linearly ordered field with a floor function; the statements about $`m` and $`n` are for rational
+numbers.
 
 ## Main results
 
-* `TauCeti.one_div_natCeil_inv_le`: `1 / ⌈x⁻¹⌉₊ ≤ x` for `x > 0` in a linearly ordered semifield
-  with a floor function.
-* `TauCeti.two_le_natCeil_inv_iff`: for `x > 0`, `2 ≤ ⌈x⁻¹⌉₊ ↔ x < 1`.
-* `Rat.sub_one_div_natCeil_inv_eq`: `r - 1 / c = (m c - n) / (n c)`.
-* `Rat.num_mul_natCeil_inv_sub_den_eq_emod`: the unreduced numerator `m c - n` is `(-n) % m`.
-* `Rat.num_sub_one_div_natCeil_inv_lt`: the numerator of `r - 1 / c` is less than the numerator of
-  `r`.
-* `TauCeti.natCeil_inv_lt_natCeil_inv_sub`: for `x ≤ 1` with positive remainder, the next greedy
-  denominator exceeds `⌈x⁻¹⌉₊`.
+* {forward}`TauCeti.one_div_natCeil_inv_le`: $`1 / \lceil x^{-1}\rceil_+ \le x` for $`x > 0` in a
+  linearly ordered semifield with a floor function.
+* {forward}`TauCeti.two_le_natCeil_inv_iff`: for $`x > 0`,
+  $`2 \le \lceil x^{-1}\rceil_+ \leftrightarrow x < 1`.
+* {forward}`Rat.sub_one_div_natCeil_inv_eq`: $`r - 1 / c = (m c - n) / (n c)`.
+* {forward}`Rat.num_mul_natCeil_inv_sub_den_eq_emod`: the unreduced numerator $`m c - n` is
+  {forward_lean}`(-n) % m`.
+* {forward}`Rat.num_sub_one_div_natCeil_inv_lt`: the numerator of $`r - 1 / c` is less than the
+  numerator of $`r`.
+* {forward}`TauCeti.natCeil_inv_lt_natCeil_inv_sub`: for $`x \le 1` with positive remainder, the
+  next greedy denominator exceeds $`\lceil x^{-1}\rceil_+`.
 
 ## References
 
-* J. H. Chun, *Egyptian fractions, Sylvester's sequence, and the Erdős–Straus conjecture*,
+* J. H. Chun, _Egyptian fractions, Sylvester's sequence, and the Erdős–Straus conjecture_,
   §1.4.1, for the decrease of the numerator.
-* E. Errthum, *A division algorithm approach to p-adic Sylvester expansions*, arXiv:1508.01503,
-  §3, Theorem 3.1, for the division step `n = m c - m'` with `0 ≤ m' < m`
-  (`Rat.num_mul_natCeil_inv_sub_den_mem_Ico`, `Rat.num_mul_natCeil_inv_sub_den_eq_emod`).
+* E. Errthum, _A division algorithm approach to p-adic Sylvester expansions_, arXiv:1508.01503, §3,
+  Theorem 3.1, for the division step $`n = m c - m'` with $`0 \le m' < m`
+  ({forward}`Rat.num_mul_natCeil_inv_sub_den_mem_Ico`,
+  {forward}`Rat.num_mul_natCeil_inv_sub_den_eq_emod`).
 -/
 
 public section
@@ -60,13 +67,15 @@ section Semifield
 variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
   {x : K}
 
-/-- The greedy unit fraction does not exceed `x`: `1 / ⌈x⁻¹⌉₊ ≤ x` for `x > 0`. -/
+/-- The greedy unit fraction does not exceed {lean}`x`: $`1 / \lceil x^{-1}\rceil_+ \le x` for
+$`x > 0`. -/
 theorem one_div_natCeil_inv_le (hx : 0 < x) : 1 / (⌈x⁻¹⌉₊ : K) ≤ x := by
   have hc : (0 : K) < ⌈x⁻¹⌉₊ := Nat.cast_pos.2 (Nat.ceil_pos.2 (inv_pos.2 hx))
   rw [one_div_le hc hx, one_div]
   exact Nat.le_ceil x⁻¹
 
-/-- For `x > 0`, the greedy denominator `⌈x⁻¹⌉₊` is at least `2` exactly when `x < 1`. -/
+/-- For $`x > 0`, the greedy denominator $`\lceil x^{-1}\rceil_+` is at least $`2` exactly when
+$`x < 1`. -/
 theorem two_le_natCeil_inv_iff (hx : 0 < x) : 2 ≤ ⌈x⁻¹⌉₊ ↔ x < 1 := by
   rw [Nat.succ_le_iff, Nat.lt_ceil, Nat.cast_one, one_lt_inv₀ hx]
 
@@ -76,12 +85,13 @@ section Field
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K] {x : K}
 
-/-- The greedy remainder `x - 1 / ⌈x⁻¹⌉₊` is nonnegative for `x > 0`. -/
+/-- The greedy remainder $`x - 1 / \lceil x^{-1}\rceil_+` is nonnegative for $`x > 0`. -/
 theorem sub_one_div_natCeil_inv_nonneg (hx : 0 < x) : 0 ≤ x - 1 / (⌈x⁻¹⌉₊ : K) :=
   sub_nonneg.2 (one_div_natCeil_inv_le hx)
 
-/-- **The greedy denominators increase.** If `x ≤ 1` and the greedy remainder
-`x - 1 / ⌈x⁻¹⌉₊` is positive, then its greedy denominator exceeds that of `x`. -/
+/-- *The greedy denominators increase.* If $`x \le 1` and the greedy remainder
+$`x - 1 / \lceil x^{-1}\rceil_+` is positive, then its greedy denominator exceeds that of {lean}`x`.
+-/
 theorem natCeil_inv_lt_natCeil_inv_sub (hx1 : x ≤ 1) (h : 0 < x - 1 / (⌈x⁻¹⌉₊ : K)) :
     ⌈x⁻¹⌉₊ < ⌈(x - 1 / (⌈x⁻¹⌉₊ : K))⁻¹⌉₊ := by
   have hx : 0 < x := by
@@ -124,8 +134,8 @@ namespace Rat
 
 variable (r : ℚ)
 
-/-- For `r > 0`, the integer `m c - n`, with `r = m / n` in lowest terms and `c = ⌈r⁻¹⌉₊`, lies in
-`[0, m)`. -/
+/-- For $`r > 0`, the integer $`m c - n`, with $`r = m / n` in lowest terms and
+$`c = \lceil r^{-1}\rceil_+`, lies in $`[0, m)`. -/
 theorem num_mul_natCeil_inv_sub_den_mem_Ico (hr : 0 < r) :
     r.num * (⌈r⁻¹⌉₊ : ℤ) - r.den ∈ Set.Ico 0 r.num := by
   have hnum : (0 : ℚ) < r.num := by exact_mod_cast Rat.num_pos.2 hr
@@ -149,8 +159,8 @@ theorem num_mul_natCeil_inv_sub_den_mem_Ico (hr : 0 < r) :
       linarith
     exact_mod_cast this
 
-/-- **The greedy remainder.** For `r = m / n > 0` in lowest terms and `c = ⌈r⁻¹⌉₊`,
-`r - 1 / c = (m c - n) / (n c)`. -/
+/-- *The greedy remainder.* For $`r = m / n > 0` in lowest terms and $`c = \lceil r^{-1}\rceil_+`,
+$`r - 1 / c = (m c - n) / (n c)`. -/
 theorem sub_one_div_natCeil_inv_eq (hr : 0 < r) :
     r - 1 / (⌈r⁻¹⌉₊ : ℚ) =
       ((r.num * (⌈r⁻¹⌉₊ : ℤ) - r.den : ℤ) : ℚ) / ((r.den : ℚ) * ⌈r⁻¹⌉₊) := by
@@ -160,15 +170,15 @@ theorem sub_one_div_natCeil_inv_eq (hr : 0 < r) :
   rw [div_sub_div _ _ hd hc, mul_one, Int.cast_sub, Int.cast_mul, Int.cast_natCast,
     Int.cast_natCast]
 
-/-- The numerator `m c - n` of the unreduced expression `(m c - n) / (n c)` of the greedy remainder
-is the residue of `-n` modulo `m`. -/
+/-- The numerator $`m c - n` of the unreduced expression $`(m c - n) / (n c)` of the greedy
+remainder is the residue of $`-n` modulo $`m`. -/
 theorem num_mul_natCeil_inv_sub_den_eq_emod (hr : 0 < r) :
     r.num * (⌈r⁻¹⌉₊ : ℤ) - r.den = (-(r.den : ℤ)) % r.num := by
   obtain ⟨h0, h1⟩ := num_mul_natCeil_inv_sub_den_mem_Ico r hr
   rw [← Int.emod_eq_of_lt h0 h1, sub_eq_neg_add, Int.add_mul_emod_self_left]
 
-/-- **The greedy step decreases the numerator.** For `r > 0`, the numerator of
-`r - 1 / ⌈r⁻¹⌉₊` is less than the numerator of `r`. -/
+/-- *The greedy step decreases the numerator.* For $`r > 0`, the numerator of
+$`r - 1 / \lceil r^{-1}\rceil_+` is less than the numerator of {lean}`r`. -/
 theorem num_sub_one_div_natCeil_inv_lt (hr : 0 < r) :
     (r - 1 / (⌈r⁻¹⌉₊ : ℚ)).num < r.num := by
   obtain ⟨h0, h1⟩ := num_mul_natCeil_inv_sub_den_mem_Ico r hr

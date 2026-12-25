@@ -11,43 +11,53 @@ import TauCeti.Algebra.GroupWithZero.Divisibility
 import TauCeti.Data.ZMod.OrderOf
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of linear Euler factors over Dirichlet characters
 
-Let `n = p ^ k * m` with `p` prime and `¬ p ∣ m`, so `m` is the prime-to-`p` part of `n`. By
-`DirichletCharacter.factorsThrough_iff_not_dvd_conductor`, a Dirichlet character `χ` modulo `n`
-factors through `m` if and only if `p` does not divide its conductor `χ.conductor`. Consequently:
+Let $`n = p^k \cdot m` with $`p` prime and $`\neg p \mid m`, so $`m` is the prime-to-$`p` part of
+$`n`. By {name}`DirichletCharacter.factorsThrough_iff_not_dvd_conductor`, a Dirichlet character
+$`\chi` modulo $`n` factors through $`m` if and only if $`p` does not divide its conductor
+$`\operatorname{conductor}(\chi)`. Consequently:
 
-* When `p ∣ χ.conductor`, `χ.primitiveCharacter p = 0`
-  (`DirichletCharacter.primitiveCharacter_apply_prime_eq_zero`).
-* When `¬ p ∣ χ.conductor`, `χ` is the lift from level `m` of a unique character `ψ` modulo `m`,
-  and `χ.primitiveCharacter p = ψ p`.
+* When $`p` divides {name}`DirichletCharacter.conductor` of $`\chi`,
+  $`\operatorname{primitiveCharacter}(\chi)(p) = 0` (see
+  {name}`DirichletCharacter.primitiveCharacter`)
+  ({name}`DirichletCharacter.primitiveCharacter_apply_prime_eq_zero`).
+* When $`p` does not divide {name}`DirichletCharacter.conductor` of $`\chi`, $`\chi` is the lift
+  from level $`m` of a unique character $`\psi` modulo $`m`, and
+  $`\operatorname{primitiveCharacter}(\chi)(p) = \psi(p)`.
 
-Together with `CommGroup.prod_one_sub_C_monoidHom_mul_X` on the unit group `(ZMod m)ˣ`, this gives
-the polynomial Euler-factor identity
+Together with {name}`CommGroup.prod_one_sub_C_monoidHom_mul_X` on the unit group
+{forward_lean}`(ZMod m)ˣ`, this gives the polynomial Euler-factor identity
 
-`∏ χ : DirichletCharacter R n, (1 - C (χ.primitiveCharacter p) * X) =
-  (1 - X ^ orderOf (p : ZMod m)) ^ (m.totient / orderOf (p : ZMod m))`
+$`\prod_{\chi : \operatorname{DirichletCharacter}(R, n)} (1 - C(\operatorname{primitiveCharacter}(\chi)(p)) \cdot X) = (1 - X^{\operatorname{orderOf}((p : \operatorname{ZMod}(m)))})^{\operatorname{totient}(m) / \operatorname{orderOf}((p : \operatorname{ZMod}(m)))}`
 
-over any integral domain `R` with enough roots of unity for `Monoid.exponent (ZMod m)ˣ`, including
-at ramified primes `p ∣ n` where `k ≥ 1`.
+over any integral domain $`R` with enough roots of unity for
+{forward_lean}`Monoid.exponent (ZMod m)ˣ`, including at ramified primes $`p \mid n` where
+$`k \ge 1`.
 
 ## Main results
 
-* `DirichletCharacter.prod_primitiveCharacter_prime_eq`: if `f 0 = 1`, the product of
-  `f (χ.primitiveCharacter p)` over `χ` modulo `n = p ^ k * m` equals the product of `f (ψ p)` over
-  `ψ` modulo `m`.
-* `DirichletCharacter.prod_one_sub_C_mul_X`, `DirichletCharacter.prod_one_sub_mul`: product of
-  `1 - C (ψ a) * X` (and `1 - ψ a * z`) over `ψ : DirichletCharacter R m` at a unit `a : ZMod m`.
-* `DirichletCharacter.prod_one_sub_C_primitiveCharacter_prime_mul_X`,
-  `DirichletCharacter.prod_one_sub_primitiveCharacter_prime_mul`: product of
-  `1 - C (χ.primitiveCharacter p) * X` (and `1 - χ.primitiveCharacter p * z`) over all `χ` modulo
-  `n = p ^ k * m`.
+* {forward}`DirichletCharacter.prod_primitiveCharacter_prime_eq`: if $`f(0) = 1`, the product of
+  $`f(\operatorname{primitiveCharacter}(\chi)(p))` over $`\chi` modulo $`n = p^k \cdot m` equals the
+  product of $`f(\psi(p))` over $`\psi` modulo $`m`.
+* {forward}`DirichletCharacter.prod_one_sub_C_mul_X`,
+  {forward}`DirichletCharacter.prod_one_sub_mul`: product of $`1 - C(\psi(a)) \cdot X` (and
+  $`1 - \psi(a) \cdot z`) over $`\psi \in \operatorname{DirichletCharacter}(R, m)` at a unit
+  $`a \in \operatorname{ZMod}(m)`.
+* {forward}`DirichletCharacter.prod_one_sub_C_primitiveCharacter_prime_mul_X`,
+  {forward}`DirichletCharacter.prod_one_sub_primitiveCharacter_prime_mul`: product of
+  $`1 - C(\operatorname{primitiveCharacter}(\chi)(p)) \cdot X` (and
+  $`1 - \operatorname{primitiveCharacter}(\chi)(p) \cdot z`) over all $`\chi` modulo
+  $`n = p^k \cdot m`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 4.3.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 4.3.
 -/
 
 public section
@@ -58,12 +68,12 @@ namespace DirichletCharacter
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **Reduction of a primitive-character product at `p` to the prime-to-`p` level.** If
-`n = p ^ k * m` with `p` prime and `¬ p ∣ m`, and `f : R → M` sends `0` to `1`, then the product
-of `f (χ.primitiveCharacter p)` over all characters `χ` modulo `n` equals the product of `f (ψ p)`
-over all characters `ψ` modulo `m`: characters whose conductor is divisible by `p` contribute
-`f 0 = 1`, while the remaining characters biject with `DirichletCharacter R m` via
-`factorsThroughEquiv`. -/
+/-- *Reduction of a primitive-character product at {lean}`p` to the prime-to-{lean}`p` level.* If
+$`n = p^k \cdot m` with {lean}`p` prime and $`\neg p \mid m`, and $`f : R \to M` sends $`0` to $`1`,
+then the product of $`f(\operatorname{primitiveCharacter}(\chi)(p))` over all characters $`\chi`
+modulo {lean}`n` equals the product of $`f(\psi(p))` over all characters $`\psi` modulo {lean}`m`:
+characters whose conductor is divisible by {lean}`p` contribute {lean}`f 0 = 1`, while the remaining
+characters biject with {lean}`DirichletCharacter R m` via {name}`factorsThroughEquiv`. -/
 theorem prod_primitiveCharacter_prime_eq {M : Type*} [CommMonoid M] {n p k m : ℕ}
     (hp : p.Prime) (hn : n = p ^ k * m) (hm : ¬ p ∣ m) {f : R → M} (hf : f 0 = 1) :
     ∏ χ : DirichletCharacter R n, f (χ.primitiveCharacter p) =
@@ -92,9 +102,10 @@ theorem prod_primitiveCharacter_prime_eq {M : Type*} [CommMonoid M] {n p k m : �
     (primitiveCharacter_changeLevel_apply hmn ψ p).trans
       (ψ.primitiveCharacter_apply_of_isCoprime hcop)
 
-/-- **Product of linear Euler factors over `DirichletCharacter R m` at a unit.** For `m ≠ 0` and a
-unit `a : ZMod m`, the product of `1 - C (ψ a) * X` over all characters `ψ` modulo `m` equals
-`(1 - X ^ orderOf a) ^ (m.totient / orderOf a)` in `R[X]`. -/
+/-- *Product of linear Euler factors over {lean}`DirichletCharacter R m` at a unit.* For $`m \ne 0`
+and a unit {lean}`a : ZMod m`, the product of $`1 - C(\psi(a)) \cdot X` over all characters $`\psi`
+modulo {lean}`m` equals {lean}`((1 - X ^ orderOf a) ^ (m.totient / orderOf a) : R[X])` in $`R[X]`.
+-/
 theorem prod_one_sub_C_mul_X {m : ℕ} [NeZero m]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod m)ˣ)] {a : ZMod m} (ha : IsUnit a) :
     ∏ ψ : DirichletCharacter R m, (1 - C (ψ a) * X) =
@@ -108,7 +119,7 @@ theorem prod_one_sub_C_mul_X {m : ℕ} [NeZero m]
     CommGroup.prod_one_sub_C_monoidHom_mul_X ha.unit, ← orderOf_units, ha.unit_spec,
     Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
 
-/-- **Evaluated product of `1 - ψ a * z` over `DirichletCharacter R m` at a unit.** -/
+/-- *Evaluated product of $`1 - \psi(a) \cdot z` over {lean}`DirichletCharacter R m` at a unit.* -/
 theorem prod_one_sub_mul {m : ℕ} [NeZero m]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod m)ˣ)] {a : ZMod m} (ha : IsUnit a) (z : R) :
     ∏ ψ : DirichletCharacter R m, (1 - ψ a * z) =
@@ -116,10 +127,11 @@ theorem prod_one_sub_mul {m : ℕ} [NeZero m]
   have h := congrArg (Polynomial.eval z) (prod_one_sub_C_mul_X (R := R) ha)
   simpa [eval_prod] using h
 
-/-- **Polynomial Euler-factor product over primitive characters at a prime.** If `n = p ^ k * m`
-with `p` prime and `¬ p ∣ m`, the product of `1 - C (χ.primitiveCharacter p) * X` over all
-characters `χ : DirichletCharacter R n` equals
-`(1 - X ^ orderOf (p : ZMod m)) ^ (m.totient / orderOf (p : ZMod m))`. -/
+/-- *Polynomial Euler-factor product over primitive characters at a prime.* If $`n = p^k \cdot m`
+with {lean}`p` prime and $`\neg p \mid m`, the product of
+$`1 - C(\operatorname{primitiveCharacter}(\chi)(p)) \cdot X` over all characters $`\chi` in
+{lean}`DirichletCharacter R n` equals
+{lean}`((1 - X ^ orderOf (p : ZMod m)) ^ (m.totient / orderOf (p : ZMod m)) : R[X])`. -/
 theorem prod_one_sub_C_primitiveCharacter_prime_mul_X {n p k m : ℕ} (hp : p.Prime)
     (hn : n = p ^ k * m) (hm : ¬ p ∣ m)
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod m)ˣ)] :
@@ -129,10 +141,11 @@ theorem prod_one_sub_C_primitiveCharacter_prime_mul_X {n p k m : ℕ} (hp : p.Pr
   rw [prod_primitiveCharacter_prime_eq hp hn hm (f := fun r : R ↦ (1 : R[X]) - C r * X) (by simp)]
   exact prod_one_sub_C_mul_X ((ZMod.isUnit_prime_iff_not_dvd hp).mpr hm)
 
-/-- **Scalar Euler-factor product over primitive characters at a prime.** If `n = p ^ k * m` with
-`p` prime and `¬ p ∣ m`, the product of `1 - χ.primitiveCharacter p * z` over all characters
-`χ : DirichletCharacter R n` equals
-`(1 - z ^ orderOf (p : ZMod m)) ^ (m.totient / orderOf (p : ZMod m))`. -/
+/-- *Scalar Euler-factor product over primitive characters at a prime.* If $`n = p^k \cdot m` with
+{lean}`p` prime and $`\neg p \mid m`, the product of
+$`1 - \operatorname{primitiveCharacter}(\chi)(p) \cdot z` over all characters $`\chi` in
+{lean}`DirichletCharacter R n` equals
+{lean}`(1 - z ^ orderOf (p : ZMod m)) ^ (m.totient / orderOf (p : ZMod m))`. -/
 theorem prod_one_sub_primitiveCharacter_prime_mul {n p k m : ℕ} (hp : p.Prime)
     (hn : n = p ^ k * m) (hm : ¬ p ∣ m)
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod m)ˣ)] (z : R) :

@@ -7,31 +7,35 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.AffineProd
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Subspace Theorem for S-integral points
 
 The affine form covers nonzero tuples of S-integers whose product of linear-form values at
-all infinite places and the finite places of `S` is at most a negative power of the projective
+all infinite places and the finite places of $`S` is at most a negative power of the projective
 height. The forms have coefficients in a number field extension, and the absolute values at
 which they are measured restrict to the indicated places of the base field.
 
-For the converse passage, one can enlarge `S` once so every projective solution has an
+For the converse passage, one can enlarge $`S` once so every projective solution has an
 S-primitive representative satisfying the affine inequality. At each added place the coordinate
 forms contribute a factor at most one to the projective product.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_finset_submodule_of_integer_of_affineProd_le`: the affine
+* {forward}`TauCeti.NumberField.exists_finset_submodule_of_integer_of_affineProd_le`: the affine
   Subspace Theorem.
-* `TauCeti.NumberField.exists_finset_submodule_setOf_integer_and_affineProd_le_subset`: its
+* {forward}`TauCeti.NumberField.exists_finset_submodule_setOf_integer_and_affineProd_le_subset`: its
   inclusion form.
-* `TauCeti.NumberField.exists_isPrimitive_smul_affineProd_le_of_approxProd_le`: passage from
-  projective to affine solutions by enlarging the sets of places and taking primitive multiples.
+* {forward}`TauCeti.NumberField.exists_isPrimitive_smul_affineProd_le_of_approxProd_le`: passage
+  from projective to affine solutions by enlarging the sets of places and taking primitive
+  multiples.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Corollary 7.2.5 and Theorem 7.2.6.
 -/
 
@@ -44,11 +48,12 @@ namespace TauCeti.NumberField
 variable {K F ι : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
   [Fintype ι]
 
-/-- **The affine Subspace Theorem** (Bombieri–Gubler, Corollary 7.2.5). Let `S` be a finite
-set of finite places of `K`, and at every infinite place and every place of `S` let `L v` be a
-linearly independent family of forms measured by an absolute value `w v` over `v`. If the
-coordinate type has at least two elements and `ε > 0`, finitely many proper subspaces contain
-every nonzero S-integral point `x` with `affineProd S w L x ≤ mulHeight x ^ (-ε)`. -/
+/-- *The affine Subspace Theorem* (Bombieri–Gubler, Corollary 7.2.5). Let {lean}`S` be a finite set
+of finite places of {lean}`K`, and at every infinite place and every place of {lean}`S` let $`L(v)`
+be a linearly independent family of forms measured by an absolute value $`w(v)` over $`v`. If the
+coordinate type has at least two elements and $`\varepsilon > 0`, finitely many proper subspaces
+contain every nonzero S-integral point $`x` with
+$`\operatorname{affineProd}(S, w, L, x) \le \operatorname{mulHeight}(x)^{-\varepsilon}`. -/
 theorem exists_finset_submodule_of_integer_of_affineProd_le [Nontrivial ι]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
     (hwInf : ∀ v : InfinitePlace K, (w v.val).LiesOver v.val)
@@ -65,7 +70,7 @@ theorem exists_finset_submodule_of_integer_of_affineProd_le [Nontrivial ι]
     L (fun v _ ↦ hLInf v) (forall_mem_image.mpr hLFin) hε
   exact ⟨T, hT, fun x hx hxS hle ↦ hcover x hx (approxProd_le_of_affineProd_le S w L hxS hle)⟩
 
-/-- **The affine Subspace Theorem, inclusion form.** The set of nonzero S-integral solutions
+/-- *The affine Subspace Theorem, inclusion form.* The set of nonzero S-integral solutions
 of the affine inequality is contained in a finite union of proper subspaces. -/
 theorem exists_finset_submodule_setOf_integer_and_affineProd_le_subset [Nontrivial ι]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)
@@ -83,12 +88,13 @@ theorem exists_finset_submodule_setOf_integer_and_affineProd_le_subset [Nontrivi
   obtain ⟨W, hW, hxW⟩ := hcover x hx hxS hle
   exact Set.mem_biUnion hW hxW
 
-/-- **Passage from projective to affine solutions.** Enlarge the finite set `S` to `S'` and use
-all infinite places. The extended system agrees with the old one at each original place, and
-uses coordinate forms at the added ones. Every nonzero point has an S'-primitive multiple
-`c • x`, hence one with S'-integral coordinates, which satisfies the affine inequality whenever
-`x` satisfies the projective inequality with the same `ε`. The enlarged system works uniformly
-for all points and exponents and retains linear independence wherever the original system has it.
+/-- *Passage from projective to affine solutions.* Enlarge the finite set {lean}`S` to $`S'` and use
+all infinite places. The extended system agrees with the old one at each original place, and uses
+coordinate forms at the added ones. Every nonzero point has an S'-primitive multiple $`c \cdot x`,
+hence one with S'-integral coordinates, which satisfies the affine inequality whenever $`x`
+satisfies the projective inequality with the same $`\varepsilon`. The enlarged system works
+uniformly for all points and exponents and retains linear independence wherever the original system
+has it.
 -/
 theorem exists_isPrimitive_smul_affineProd_le_of_approxProd_le [DecidableEq (FinitePlace K)]
     (Sinf : Finset (InfinitePlace K)) (S : Finset (HeightOneSpectrum (𝓞 K)))

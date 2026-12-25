@@ -10,66 +10,76 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Wedge.Domai
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Wedge.Rank
 
 import TauCeti.LinearAlgebra.LinearIndependent.Unitriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The successive minima of the wedge domain
 
-Let `μ 0 ≤ ⋯ ≤ μ (N - 1)` be the successive minima over `K` of an approximation domain
-`approxDomain S₀ L c Q` of `K^ι`, `N = card ι`, realized by linearly independent vectors `x l`.
-For `k + p = N` with `0 < p`, Evertse's lemma corrects the `x l` triangularly to
-vectors `y l` whose Plücker vectors `y J`, for the `p`-subsets `J` meeting `{0, …, k - 1}`, lie in
-the wedge domain `S(Q)`, the approximation domain of the wedge forms `wedgeForms (L v) p` with
-the exponents `wedgeExponent` (`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms`).
+Let $`\mu 0 \le \cdots \le \mu (N - 1)` be the successive minima over $`K` of an approximation
+domain $`\operatorname{approxDomain}(S_0, L, c, Q)` of $`K^{\iota}`,
+$`N = \operatorname{card} \iota`, realized by linearly independent vectors $`x(l)`. For $`k + p = N`
+with $`0 < p`, Evertse's lemma corrects the $`x(l)` triangularly to vectors $`y(l)` whose Plücker
+vectors $`y(J)`, for the $`p`-subsets $`J` meeting $`\{0, \ldots, k - 1\}`, lie in the wedge domain
+$`S(Q)`, the approximation domain of the wedge forms $`\operatorname{wedgeForms}(L(v), p)` with the
+exponents {name}`TauCeti.NumberField.wedgeExponent`
+({name}`TauCeti.NumberField.exists_plucker_mem_approxDomain_wedgeForms`).
 
-This file proves Bombieri–Gubler's Lemma 7.5.31: if `ν` are the successive minima over `K` of
-`S(Q)`, of which there are `M = N.choose p`, then all but the last are at most `1`, and the last is
-at least `c₀ · μ k / μ (k - 1)`, with `c₀ > 0` independent of the exponents `c`, of the level `Q`
-and of `k` (`TauCeti.NumberField.exists_successiveMinimum_wedge`). The first statement holds
-because the `M - 1` Plücker vectors above lie in `S(Q)` and span a hyperplane, Lemma 7.5.33
-(`TauCeti.finrank_wedgeSpan_add_one`). For the second, Minkowski's second theorem over `K` bounds
-`∏ l, ν l ^ d`, with `d = [K : ℚ]`, below by a constant times `Q ^ (-w)`, where `w` is the weight of
-`S(Q)`; since every minimum but the last is at most `1`, the same lower bound holds for
-`ν (M - 1) ^ d` (`TauCeti.NumberField.approxLowerConst_mul_rpow_le_last_successiveMinimum_pow`).
-For every choice of the bijections `σ`, `Q` raised to the weight of `S(Q)` is at most a constant
-times `(μ (k - 1) / μ k) ^ d` by Minkowski's second theorem for the original domain
-(`TauCeti.NumberField.rpow_approxWeight_wedgeExponent_le`); since moving the minima to one infinite
-place does not change the weight, the same bound holds for the exponents `wedgeExponentAt`
-(`TauCeti.NumberField.rpow_approxWeight_wedgeExponentAt_le`). The bound on the first `M - 1` minima
-uses the bijections from the Plücker construction.
+This file proves Bombieri–Gubler's Lemma 7.5.31: if $`\nu` are the successive minima over $`K` of
+$`S(Q)`, of which there are $`M = \binom{N}{p}`, then all but the last are at most $`1`, and the
+last is at least $`c_0 \cdot \mu k / \mu (k - 1)`, with $`c_0 > 0` independent of the exponents
+$`c`, of the level $`Q` and of $`k` ({forward}`TauCeti.NumberField.exists_successiveMinimum_wedge`).
+The first statement holds because the $`M - 1` Plücker vectors above lie in $`S(Q)` and span a
+hyperplane, Lemma 7.5.33 ({name}`TauCeti.finrank_wedgeSpan_add_one`). For the second, Minkowski's
+second theorem over $`K` bounds $`\prod_l \nu(l)^d`, with $`d = [K : \mathbb{Q}]`, below by a
+constant times $`Q^{-w}`, where $`w` is the weight of $`S(Q)`; since every minimum but the last is
+at most $`1`, the same lower bound holds for $`\nu (M - 1)^d`
+({name}`TauCeti.NumberField.approxLowerConst_mul_rpow_le_last_successiveMinimum_pow`). For every
+choice of the bijections $`\sigma`, $`Q` raised to the weight of $`S(Q)` is at most a constant times
+$`(\mu (k - 1) / \mu k)^d` by Minkowski's second theorem for the original domain
+({forward}`TauCeti.NumberField.rpow_approxWeight_wedgeExponent_le`); since moving the minima to one
+infinite place does not change the weight, the same bound holds for the exponents
+{name}`TauCeti.NumberField.wedgeExponentAt`
+({forward}`TauCeti.NumberField.rpow_approxWeight_wedgeExponentAt_le`). The bound on the first
+$`M - 1` minima uses the bijections from the Plücker construction.
 
-A large jump between consecutive minima exists whenever the domain has rank `R` with
-`1 ≤ R < N` (Bombieri–Gubler (7.41)): some `k ∈ [R, N)` has
-`(μ (k - 1) / μ k) ^ (N - R) ≤ μ (N - 1)⁻¹` (`TauCeti.NumberField.exists_div_pow_le_inv`), since
-the ratios `μ (k - 1) / μ k` over `k ∈ [R, N)` multiply to `μ (R - 1) / μ (N - 1)` and
-`μ (R - 1) ≤ 1`. For that `k`, the last minimum of `S(Q)` satisfies
-`ν (M - 1) ^ (N - R) ≥ c₀ · μ (N - 1)` (`TauCeti.NumberField.exists_successiveMinimum_wedge_pow`).
-When the weight of the original domain is negative, Minkowski's second theorem makes `μ (N - 1)`
-grow with `Q`, so this bound pushes the last minimum of `S(Q)` above `1` for large `Q`; then `S(Q)`
-has rank exactly `M - 1`.
+A large jump between consecutive minima exists whenever the domain has rank $`R` with $`1 \le R < N`
+(Bombieri–Gubler (7.41)): some $`k \in [R, N)` has
+$`(\mu (k - 1) / \mu k)^{N - R} \le \mu (N - 1)^{-1}`
+({name}`TauCeti.NumberField.exists_div_pow_le_inv`), since the ratios $`\mu (k - 1) / \mu k` over
+$`k \in [R, N)` multiply to $`\mu (R - 1) / \mu (N - 1)` and $`\mu (R - 1) \le 1`. For that $`k`,
+the last minimum of $`S(Q)` satisfies $`\nu (M - 1)^{N - R} \ge c_0 \cdot \mu (N - 1)`
+({forward}`TauCeti.NumberField.exists_successiveMinimum_wedge_pow`). When the weight of the original
+domain is negative, Minkowski's second theorem makes $`\mu (N - 1)` grow with $`Q`, so this bound
+pushes the last minimum of $`S(Q)` above $`1` for large $`Q`; then $`S(Q)` has rank exactly
+$`M - 1`.
 
 ## Main results
 
-* `TauCeti.NumberField.rpow_approxWeight_wedgeExponent_le`: the weight bound in terms of the
-  ratio of consecutive minima of the original domain.
-* `TauCeti.NumberField.rpow_approxWeight_wedgeExponentAt_le`: the same bound for the wedge domain
-  with the minima at one infinite place.
-* `TauCeti.NumberField.exists_pos_rpow_approxWeight_wedgeExponent_le`: the weight power bound
-  uniform over all positive levels and degrees.
-* `TauCeti.NumberField.exists_pos_mul_approxWeight_wedgeExponent_le_add_logb` combines that bound
-  with the Minkowski lower bound on the last minimum to bound the wedge weight.
-* `TauCeti.NumberField.eventually_approxWeight_wedgeExponent_le`: a uniform negative margin
+* {forward}`TauCeti.NumberField.rpow_approxWeight_wedgeExponent_le`: the weight bound in terms of
+  the ratio of consecutive minima of the original domain.
+* {forward}`TauCeti.NumberField.rpow_approxWeight_wedgeExponentAt_le`: the same bound for the wedge
+  domain with the minima at one infinite place.
+* {forward}`TauCeti.NumberField.exists_pos_rpow_approxWeight_wedgeExponent_le`: the weight power
+  bound uniform over all positive levels and degrees.
+* {forward}`TauCeti.NumberField.exists_pos_mul_approxWeight_wedgeExponent_le_add_logb` combines that
+  bound with the Minkowski lower bound on the last minimum to bound the wedge weight.
+* {forward}`TauCeti.NumberField.eventually_approxWeight_wedgeExponent_le`: a uniform negative margin
   after a large jump when the original weight is bounded above by a strictly negative constant.
-* `TauCeti.NumberField.exists_pos_forall_mul_div_le_successiveMinimum_wedge`: the lower bound
-  on the last minimum, uniform over exterior degrees and bijections when the others are at most `1`.
-* `TauCeti.NumberField.exists_successiveMinimum_wedge`: Lemma 7.5.31, the successive minima of
-  the wedge domain.
-* `TauCeti.NumberField.exists_successiveMinimum_wedge_pow`: Lemma 7.5.31 combined with (7.41).
+* {forward}`TauCeti.NumberField.exists_pos_forall_mul_div_le_successiveMinimum_wedge`: the lower
+  bound on the last minimum, uniform over exterior degrees and bijections when the others are at
+  most $`1`.
+* {forward}`TauCeti.NumberField.exists_successiveMinimum_wedge`: Lemma 7.5.31, the successive minima
+  of the wedge domain.
+* {forward}`TauCeti.NumberField.exists_successiveMinimum_wedge_pow`: Lemma 7.5.31 combined with
+  (7.41).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   7.5.30, (7.41) and Lemma 7.5.31.
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compositio Math. 101
   (1996), 225–311.
 -/
 
@@ -84,13 +94,15 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
 /-! ### The weight of the wedge domain -/
 
-/-- **The wedge domain of the successive minima is small after a large jump** (Bombieri–Gubler
-7.5.30, toward Lemma 7.5.31). Let `μ` be the successive minima over `K` of an approximation domain
-of level `0 < Q ≠ 1` with forms independent at the infinite places and at `S₀`. For `0 < p`,
-`k + p = card ι` and `0 < C`, `Q ^ approxWeight` of the wedge exponents is at most
-`A ^ e · C ^ (M · [K : ℚ]) · (μ (k - 1) / μ k) ^ [K : ℚ]`, where `A = approxUpperConst S₀ L` is
-the constant of Minkowski's second theorem for the domain, `e = (card ι - 1).choose (p - 1)` and
-`M = (card ι).choose p`. -/
+/-- *The wedge domain of the successive minima is small after a large jump* (Bombieri–Gubler 7.5.30,
+toward Lemma 7.5.31). Let $`\mu` be the successive minima over {lean}`K` of an approximation domain
+of level $`0 < Q \ne 1` with forms independent at the infinite places and at {lean}`S₀`. For
+$`0 < p`, $`k + p = \operatorname{card} \iota` and $`0 < C`, $`Q` raised to {name}`approxWeight` of
+the wedge exponents is at most
+$`A^e \cdot C^{M \cdot [K : \mathbb{Q}]} \cdot (\mu(k - 1) / \mu(k))^{[K : \mathbb{Q}]}`, where
+$`A = \operatorname{approxUpperConst}(S_0, L)` is the constant of Minkowski's second theorem for the
+domain, {forward_lean}`e = (card ι - 1).choose (p - 1)` and {forward_lean}`M = (card ι).choose p`.
+-/
 theorem rpow_approxWeight_wedgeExponent_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -133,12 +145,13 @@ theorem rpow_approxWeight_wedgeExponent_le {S₀ : Finset (FinitePlace K)}
           (Submodule.successiveMinimum_nonneg (approxModule S₀ L c Q) (approxBody L c Q) _)
         gcongr
 
-/-- **The wedge domain at `w₀` of the successive minima is small after a large jump.** Let `μ` be
-the successive minima over `K` of an approximation domain of level `0 < Q ≠ 1` with forms
-independent at the infinite places and at `S₀`. For `0 < p`, `k + p = card ι` and `0 < C`,
-`Q ^ approxWeight` of the exponents `wedgeExponentAt c p k w₀ σ μ C Q` is at most
-`A ^ e · C ^ (M · [K : ℚ]) · (μ (k - 1) / μ k) ^ [K : ℚ]`, with the constants of
-`rpow_approxWeight_wedgeExponent_le`. -/
+/-- *The wedge domain at {lean}`w₀` of the successive minima is small after a large jump.* Let
+$`\mu` be the successive minima over {lean}`K` of an approximation domain of level $`0 < Q \ne 1`
+with forms independent at the infinite places and at {lean}`S₀`. For $`0 < p`,
+$`k + p = \operatorname{card} \iota` and $`0 < C`, $`Q` raised to {name}`approxWeight` of the
+exponents $`\operatorname{wedgeExponentAt}(c, p, k, w_0, \sigma, \mu, C, Q)` is at most
+$`A^e \cdot C^{M \cdot [K : \mathbb{Q}]} \cdot (\mu(k - 1) / \mu(k))^{[K : \mathbb{Q}]}`, with the
+constants of {name}`rpow_approxWeight_wedgeExponent_le`. -/
 theorem rpow_approxWeight_wedgeExponentAt_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -155,9 +168,9 @@ theorem rpow_approxWeight_wedgeExponentAt_le {S₀ : Finset (FinitePlace K)}
     fun _ ↦ successiveMinimum_approx_pos hLinf hLfin c hQ₀]
   exact rpow_approxWeight_wedgeExponent_le hLinf hLfin c hp hkp (fun _ ↦ σ) hC hQ₀ hQ₁
 
-/-- For forms independent at the infinite places and at `S₀` and a nonzero constant `C`,
+/-- For forms independent at the infinite places and at {lean}`S₀` and a nonzero constant {lean}`C`,
 the constant in the wedge weight power bound can be chosen uniformly over all positive levels,
-degrees `0 < p` and jump indices `k` with `k + p = card ι`
+degrees $`0 < p` and jump indices $`k` with $`k + p = \operatorname{card} \iota`
 (Bombieri–Gubler, 7.5.30, toward Lemma 7.5.31). -/
 theorem exists_pos_rpow_approxWeight_wedgeExponent_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
@@ -208,11 +221,12 @@ theorem exists_pos_rpow_approxWeight_wedgeExponent_le {S₀ : Finset (FinitePlac
   exact hbound.trans (mul_le_mul_of_nonneg_right hkA hr)
 
 /-- A large jump between successive minima forces a weight gap for the wedge exponents
-(Bombieri–Gubler, 7.5.30–7.5.32). For `N = card ι`, the wedge weight multiplied by `N²` is
-bounded above by the original weight plus `logb Q D`. For nonzero wedge constant, `D > 0`
-is independent of the exponents, the level, the exterior degree, the jump index and the
-bijections. The forms are independent at the infinite places and at `S₀`, `Q > 1`, and
-`0 < p` with `k + p = N`. The jump criterion is `(μ (k - 1) / μ k)^N ≤ μ (N - 1)⁻¹`. -/
+(Bombieri–Gubler, 7.5.30–7.5.32). For $`N = \operatorname{card} \iota`, the wedge weight multiplied
+by $`N^2` is bounded above by the original weight plus $`\operatorname{logb}(Q, D)`. For nonzero
+wedge constant, $`D > 0` is independent of the exponents, the level, the exterior degree, the jump
+index and the bijections. The forms are independent at the infinite places and at {lean}`S₀`,
+$`Q > 1`, and $`0 < p` with $`k + p = N`. The jump criterion is
+$`(\mu (k - 1) / \mu k)^N \le \mu (N - 1)^{-1}`. -/
 theorem exists_pos_mul_approxWeight_wedgeExponent_le_add_logb {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -266,11 +280,12 @@ theorem exists_pos_mul_approxWeight_wedgeExponent_le_add_logb {S₀ : Finset (Fi
   push_cast
   linarith
 
-/-- Beyond a level uniform in the exponents and bijections, a sufficiently large jump yields
-wedge weight at most `-ε / (2 * (card ι)^2)` when the original weight is at most `-ε < 0`.
-The degree and jump conditions are those of `exists_pos_mul_approxWeight_wedgeExponent_le_add_logb`,
-and the constant `C` may be zero. This margin allows an upward perturbation of the wedge exponents
-while keeping negative weight (Bombieri–Gubler, 7.5.30–7.5.32). -/
+/-- Beyond a level uniform in the exponents and bijections, a sufficiently large jump yields wedge
+weight at most $`-\varepsilon / (2 \cdot (\operatorname{card} \iota)^2)` when the original weight is
+at most $`-\varepsilon < 0`. The degree and jump conditions are those of
+{name}`exists_pos_mul_approxWeight_wedgeExponent_le_add_logb`, and the constant {lean}`C` may be
+zero. This margin allows an upward perturbation of the wedge exponents while keeping negative weight
+(Bombieri–Gubler, 7.5.30–7.5.32). -/
 theorem eventually_approxWeight_wedgeExponent_le {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -382,10 +397,11 @@ private theorem exists_pos_mul_div_le_successiveMinimum_wedge {S₀ : Finset (Fi
     _ = A₁ * Q ^ (-approxWeight S₀ c') := by rw [Real.rpow_neg hQ.le, div_eq_mul_inv]
     _ ≤ ν (N.choose p - 1) ^ d := h₁'
 
-/-- For forms independent at the infinite places and at `S₀` and fixed `C > 0`, there is
-`c₀ > 0` uniform over degrees `0 < p ≤ card ι`, levels `0 < Q ≠ 1`, exponents and bijections.
-If all earlier wedge minima are at most `1`, the last is at least `c₀ · μ k / μ (k - 1)`,
-where `k = card ι - p` and `μ` are the original minima. -/
+/-- For forms independent at the infinite places and at {lean}`S₀` and fixed $`C > 0`, there is
+$`c_0 > 0` uniform over degrees $`0 < p \le \operatorname{card} \iota`, levels $`0 < Q \ne 1`,
+exponents and bijections. If all earlier wedge minima are at most $`1`, the last is at least
+$`c_0 \cdot \mu k / \mu (k - 1)`, where $`k = \operatorname{card} \iota - p` and $`\mu` are the
+original minima. -/
 theorem exists_pos_forall_mul_div_le_successiveMinimum_wedge
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -415,18 +431,20 @@ theorem exists_pos_forall_mul_div_le_successiveMinimum_wedge
     (div_pos (successiveMinimum_approx_pos hLinf hLfin c hQ (by omega))
       (successiveMinimum_approx_pos hLinf hLfin c hQ (by omega))).le
 
-/-- **The successive minima of the wedge domain** (Bombieri–Gubler, Lemma 7.5.31). There is
-`C > 0`, depending only on `K` and `ι`, with the following property. For forms `L` linearly
-independent at the infinite places and at `S₀` there is `c₀ > 0` such that for all exponents `c`,
-levels `0 < Q ≠ 1`, `k` and `0 < p` with `k + p = card ι`, and linearly independent vectors `x l` of
-`approxModule S₀ L c Q` realizing its successive minima `μ` over `K`, there are triangular
-corrections `y` of `x` and bijections `σ v` such that
-* the Plücker vectors of the `p`-subfamilies of `y` meeting `{0, …, k - 1}` lie in the wedge
-  domain `S(Q)`, the approximation domain of the wedge forms `wedgeForms (L v) p` with the
-  exponents `wedgeExponent c p k σ μ C Q`;
-* every successive minimum over `K` of `S(Q)` but the last, of index `(card ι).choose p - 1`, is
-  at most `1`;
-* the last is at least `c₀ · μ k / μ (k - 1)`. -/
+/-- *The successive minima of the wedge domain* (Bombieri–Gubler, Lemma 7.5.31). There is $`C > 0`,
+depending only on {lean}`K` and {lean}`ι`, with the following property. For forms $`L` linearly
+independent at the infinite places and at $`S_0` there is $`c_0 > 0` such that for all exponents
+$`c`, levels $`0 < Q \ne 1`, $`k` and $`0 < p` with $`k + p = \operatorname{card} \iota`, and
+linearly independent vectors $`x(l)` of $`\operatorname{approxModule}(S_0, L, c, Q)` realizing its
+successive minima $`\mu` over {lean}`K`, there are triangular corrections $`y` of $`x` and
+bijections $`\sigma v` such that
+* the Plücker vectors of the $`p`-subfamilies of $`y` meeting $`\{0, \ldots, k - 1\}` lie in the
+  wedge domain $`S(Q)`, the approximation domain of the wedge forms
+  $`\operatorname{wedgeForms}(L(v), p)` with the exponents
+  $`\operatorname{wedgeExponent}(c, p, k, \sigma, \mu, C, Q)`;
+* every successive minimum over {lean}`K` of $`S(Q)` but the last, of index
+  {forward_lean}`(card ι).choose p - 1`, is at most $`1`;
+* the last is at least $`c_0 \cdot \mu k / \mu (k - 1)`. -/
 theorem exists_successiveMinimum_wedge :
     ∃ C : ℝ, 0 < C ∧ ∀ {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)},
       (∀ v : InfinitePlace K, LinearIndependent K (L v.val)) →
@@ -478,16 +496,19 @@ theorem exists_successiveMinimum_wedge :
     successiveMinimum_le_one_of_forall_plucker_mem hkp hy (hmem k p) hl
   exact ⟨y, σ, hspan, hmem k p, hν, hlast k p hp hkp c hQ hQ₁ σ hν⟩
 
-/-- **The successive minima of the wedge domain after a large jump** (Bombieri–Gubler, (7.41) and
-Lemma 7.5.31). There is `C > 0`, depending only on `K` and `ι`, with the following property. For
-forms `L` linearly independent at the infinite places and at `S₀` there is `c₀ > 0` such that for
-all exponents `c`, levels `0 < Q ≠ 1` and linearly independent vectors `x l` of
-`approxModule S₀ L c Q` realizing its successive minima `μ` over `K`, if the rank
-`R = finrank K (approxSpan S₀ L c Q)` satisfies `1 ≤ R < card ι`, then for some `k` with
-`R ≤ k < card ι`, and `p = card ι - k`, there are triangular corrections `y` of `x` and bijections
-`σ v` such that the Plücker vectors of the `p`-subfamilies of `y` meeting `{0, …, k - 1}` lie in
-the wedge domain `S(Q)`, every successive minimum over `K` of `S(Q)` but the last is at most `1`,
-and the last, raised to the power `card ι - R`, is at least `c₀ · μ (card ι - 1)`. -/
+/-- *The successive minima of the wedge domain after a large jump* (Bombieri–Gubler, (7.41) and
+Lemma 7.5.31). There is $`C > 0`, depending only on {lean}`K` and {lean}`ι`, with the following
+property. For forms $`L` linearly independent at the infinite places and at $`S_0` there is
+$`c_0 > 0` such that for all exponents $`c`, levels $`0 < Q \ne 1` and linearly independent vectors
+$`x(l)` of $`\operatorname{approxModule}(S_0, L, c, Q)` realizing its successive minima $`\mu` over
+{lean}`K`, if the rank $`R = \operatorname{finrank}(K, \operatorname{approxSpan}(S_0, L, c, Q))`
+satisfies $`1 \le R < \operatorname{card} \iota`, then for some $`k` with
+$`R \le k < \operatorname{card} \iota`, and $`p = \operatorname{card} \iota - k`, there are
+triangular corrections $`y` of $`x` and bijections $`\sigma v` such that the Plücker vectors of the
+$`p`-subfamilies of $`y` meeting $`\{0, \ldots, k - 1\}` lie in the wedge domain $`S(Q)`, every
+successive minimum over {lean}`K` of $`S(Q)` but the last is at most $`1`, and the last, raised to
+the power $`\operatorname{card} \iota - R`, is at least
+$`c_0 \cdot \mu(\operatorname{card} \iota - 1)`. -/
 theorem exists_successiveMinimum_wedge_pow :
     ∃ C : ℝ, 0 < C ∧ ∀ {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)},
       (∀ v : InfinitePlace K, LinearIndependent K (L v.val)) →

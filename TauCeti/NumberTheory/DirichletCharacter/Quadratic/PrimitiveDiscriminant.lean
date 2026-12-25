@@ -11,57 +11,68 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Classification
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.FundamentalDiscriminant
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive discriminant of a quadratic Dirichlet character
 
-Every quadratic Dirichlet character `χ` at an arbitrary nonzero level `N` over a commutative ring
-`R` has a unique **primitive discriminant**: a fundamental discriminant `D` with
-`|D| = χ.conductor` whose character `fundamentalDiscriminantCharCast R D hD` agrees with `χ` at
-every integer coprime to `N`. Explicitly, `D` is `χ.conductor` when `χ (-1) = 1` and
-`-χ.conductor` otherwise, including in rings where `2 = 0` (where every quadratic character is
-principal, `χ.conductor = 1`, and `D = 1`). The principal character at any nonzero level corresponds
-to `D = 1`.
+Every quadratic Dirichlet character $`\chi` at an arbitrary nonzero level $`N` over a commutative
+ring $`R` has a unique *primitive discriminant*: a fundamental discriminant $`D` with
+$`|D| = \operatorname{conductor}(\chi)` whose character
+{name}`TauCeti.Multiquadratic.fundamentalDiscriminantCharCast` applied to $`R`, $`D` and the proof
+$`hD` agrees with $`\chi` at every integer coprime to $`N`. Explicitly, $`D` is
+$`\operatorname{conductor}(\chi)` when $`\chi (-1) = 1` and $`-\operatorname{conductor}(\chi)`
+otherwise, including in rings where $`2 = 0` (where every quadratic character is principal,
+$`\operatorname{conductor}(\chi) = 1`, and $`D = 1`). The principal character at any nonzero level
+corresponds to $`D = 1`.
 
-Passing along `fundamentalDiscriminant` gives the companion squarefree-radicand parameterization:
-there is a unique squarefree integer `d` with `|fundamentalDiscriminant d| = χ.conductor` whose
-associated character agrees with `χ` on integers coprime to `N`. Both descriptions are invariant
-under lifting `χ` to a nonzero multiple of `N` via `DirichletCharacter.changeLevel`.
+Passing along {name}`TauCeti.Multiquadratic.fundamentalDiscriminant` gives the companion
+squarefree-radicand parameterization: there is a unique squarefree integer $`d` with
+$`|\operatorname{fundamentalDiscriminant}(d)| = \operatorname{conductor}(\chi)` whose associated
+character agrees with $`\chi` on integers coprime to $`N`. Both descriptions are invariant under
+lifting $`\chi` to a nonzero multiple of $`N` via {name}`DirichletCharacter.changeLevel`.
 
-At an odd natural number `n` coprime to `N`, `χ n` is the Jacobi symbol `jacobiSym D n` (and
-`jacobiSym d n`); at an odd prime `p ∤ N`, `χ p` is `legendreSym p D = legendreSym p d`. Over a
-ring with `2 ≠ 0`, a value `χ n = -1` at an odd natural number `n` forces `n.Coprime N` and
-certifies that `D` (hence `d`) is not a square modulo `n`; at an odd prime `p ∤ N` the converse
-holds as well.
+At an odd natural number $`n` coprime to $`N`, $`\chi n` is the Jacobi symbol
+{forward_lean}`jacobiSym D n` (and {forward_lean}`jacobiSym d n`); at an odd prime $`p \nmid N`,
+$`\chi p` is $`\operatorname{legendreSym}(p, D) = \operatorname{legendreSym}(p, d)`. Over a ring
+with $`2 \ne 0`, a value $`\chi n = -1` at an odd natural number $`n` forces
+{forward_lean}`Nat.Coprime n N` and certifies that $`D` (hence $`d`) is not a square modulo $`n`; at
+an odd prime $`p \nmid N` the converse holds as well.
 
 ## Main results
 
-* `MulChar.IsQuadratic.existsUnique_isFundamentalDiscr_apply_eq`: existence and uniqueness of the
-  primitive fundamental discriminant `D` of a quadratic character `χ` at any nonzero level `N`.
-* `MulChar.IsQuadratic.isFundamentalDiscr_conductor_ite`,
-  `MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_conductor_ite`,
-  `MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_of_eq`: explicit formula
-  `if χ (-1) = 1 then χ.conductor else -χ.conductor` for `D`, valid over any commutative ring.
-* `DirichletCharacter.conductor_eq_natAbs_of_forall_isCoprime`: whenever `2 ≠ 0` in the
-  coefficient ring, coprime agreement with `fundamentalDiscriminantCharCast R D hD` at a nonzero
-  level `N` forces `χ.conductor = |D|`.
-* `DirichletCharacter.changeLevel_apply_eq_fundamentalDiscriminantCharCast`,
-  `DirichletCharacter.natAbs_eq_conductor_changeLevel_and_forall_isCoprime_iff`: naturality of the
-  primitive discriminant under `changeLevel`.
-* `MulChar.IsQuadratic.existsUnique_squarefree_apply_eq`: unique squarefree-radicand form at any
-  nonzero level.
-* `DirichletCharacter.apply_natCast_eq_jacobiSym_of_forall_isCoprime`,
-  `DirichletCharacter.apply_natCast_eq_legendreSym_of_forall_isCoprime`,
-  `DirichletCharacter.not_isSquare_of_apply_natCast_eq_neg_one`: Jacobi/Legendre evaluation at odd
-  coprime arguments and the nonsquare criterion from `χ n = -1` at an odd natural number `n`.
-* `MulChar.IsQuadratic.apply_natCast_eq_legendreSym_conductor_ite`,
-  `DirichletCharacter.apply_natCast_eq_neg_one_iff_not_isSquare`: at an odd prime `p ∤ N`, `χ p` is
-  the Legendre symbol of the signed conductor, and `χ p = -1` exactly when `D` is not a square
-  modulo `p`.
+* {forward}`MulChar.IsQuadratic.existsUnique_isFundamentalDiscr_apply_eq`: existence and uniqueness
+  of the primitive fundamental discriminant $`D` of a quadratic character $`\chi` at any nonzero
+  level $`N`.
+* {forward}`MulChar.IsQuadratic.isFundamentalDiscr_conductor_ite`,
+  {forward}`MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_conductor_ite`,
+  {forward}`MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_of_eq`: explicit formula
+  $`\text{if } \chi(-1) = 1 \text{ then } \operatorname{conductor}(\chi) \text{ else } -\operatorname{conductor}(\chi)`
+  for $`D`, valid over any commutative ring.
+* {forward}`DirichletCharacter.conductor_eq_natAbs_of_forall_isCoprime`: whenever $`2 \ne 0` in the
+  coefficient ring, coprime agreement with
+  {name}`TauCeti.Multiquadratic.fundamentalDiscriminantCharCast` applied to $`R`, $`D` and the proof
+  $`hD` at a nonzero level $`N` forces $`\operatorname{conductor}(\chi) = |D|`.
+* {forward}`DirichletCharacter.changeLevel_apply_eq_fundamentalDiscriminantCharCast`,
+  {forward}`DirichletCharacter.natAbs_eq_conductor_changeLevel_and_forall_isCoprime_iff`: naturality
+  of the primitive discriminant under {name}`DirichletCharacter.changeLevel`.
+* {forward}`MulChar.IsQuadratic.existsUnique_squarefree_apply_eq`: unique squarefree-radicand form
+  at any nonzero level.
+* {forward}`DirichletCharacter.apply_natCast_eq_jacobiSym_of_forall_isCoprime`,
+  {forward}`DirichletCharacter.apply_natCast_eq_legendreSym_of_forall_isCoprime`,
+  {forward}`DirichletCharacter.not_isSquare_of_apply_natCast_eq_neg_one`: Jacobi/Legendre evaluation
+  at odd coprime arguments and the nonsquare criterion from $`\chi n = -1` at an odd natural number
+  $`n`.
+* {forward}`MulChar.IsQuadratic.apply_natCast_eq_legendreSym_conductor_ite`,
+  {forward}`DirichletCharacter.apply_natCast_eq_neg_one_iff_not_isSquare`: at an odd prime
+  $`p \nmid N`, $`\chi p` is the Legendre symbol of the signed conductor, and $`\chi p = -1` exactly
+  when $`D` is not a square modulo $`p`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
   Cambridge University Press, 2007, §9.3, pp. 295–297 (Theorem 9.13).
 -/
 
@@ -77,10 +88,11 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Existence, uniqueness, and explicit formula -/
 
-/-- **The primitive discriminant of a quadratic Dirichlet character.** Every quadratic Dirichlet
-character `χ` of nonzero level `N` over a commutative ring `R` agrees at the integers prime to `N`
-with the character of a unique fundamental discriminant `D` of absolute value `χ.conductor`
-(Montgomery–Vaughan, Theorem 9.13). The principal character corresponds to `D = 1`. -/
+/-- *The primitive discriminant of a quadratic Dirichlet character.* Every quadratic Dirichlet
+character {lean}`χ` of nonzero level {lean}`N` over a commutative ring {lean}`R` agrees at the
+integers prime to {lean}`N` with the character of a unique fundamental discriminant $`D` of absolute
+value {lean}`χ.conductor` (Montgomery–Vaughan, Theorem 9.13). The principal character corresponds to
+$`D = 1`. -/
 theorem _root_.MulChar.IsQuadratic.existsUnique_isFundamentalDiscr_apply_eq
     {N : ℕ} [NeZero N] {χ : DirichletCharacter R N} (hχ : χ.IsQuadratic) :
     ∃! D : ℤ, ∃ hD : Int.IsFundamentalDiscr D,
@@ -97,8 +109,9 @@ theorem _root_.MulChar.IsQuadratic.existsUnique_isFundamentalDiscr_apply_eq
   exact (eq_conductor_ite_of_forall_isCoprime habs' hval').trans
     (eq_conductor_ite_of_forall_isCoprime habs hval).symm
 
-/-- For every quadratic Dirichlet character `χ` of nonzero level `N`, the signed conductor
-`if χ (-1) = 1 then χ.conductor else -χ.conductor` is a fundamental discriminant. -/
+/-- For every quadratic Dirichlet character {lean}`χ` of nonzero level {lean}`N`, the signed
+conductor {lean}`if χ (-1) = 1 then (χ.conductor : ℤ) else -(χ.conductor : ℤ)` is a fundamental
+discriminant. -/
 theorem _root_.MulChar.IsQuadratic.isFundamentalDiscr_conductor_ite
     {N : ℕ} [NeZero N] {χ : DirichletCharacter R N} [Decidable (χ (-1) = 1)]
     (hχ : χ.IsQuadratic) :
@@ -107,9 +120,10 @@ theorem _root_.MulChar.IsQuadratic.isFundamentalDiscr_conductor_ite
   obtain ⟨D, ⟨hD, habs, hval⟩, -⟩ := hχ.existsUnique_isFundamentalDiscr_apply_eq
   rwa [← eq_conductor_ite_of_forall_isCoprime habs hval]
 
-/-- **Evaluation of a quadratic character via its signed conductor.** At every integer `n` prime to
-`N`, a quadratic Dirichlet character `χ` of nonzero level `N` agrees with the character of the
-fundamental discriminant `if χ (-1) = 1 then χ.conductor else -χ.conductor`. -/
+/-- *Evaluation of a quadratic character via its signed conductor.* At every integer {lean}`n` prime
+to {lean}`N`, a quadratic Dirichlet character {lean}`χ` of nonzero level {lean}`N` agrees with the
+character of the fundamental discriminant
+{lean}`if χ (-1) = 1 then (χ.conductor : ℤ) else -(χ.conductor : ℤ)`. -/
 theorem _root_.MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_conductor_ite
     {N : ℕ} [NeZero N] {χ : DirichletCharacter R N} [Decidable (χ (-1) = 1)]
     (hχ : χ.IsQuadratic) {n : ℤ} (hn : IsCoprime n N) :
@@ -119,9 +133,10 @@ theorem _root_.MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_cond
   subst hD_eq
   exact hval n hn
 
-/-- When the signed conductor of a quadratic character `χ` equals `D`, `χ` agrees on integers
-prime to `N` with `fundamentalDiscriminantCharCast R D hD` for any proof `hD` that `D` is a
-fundamental discriminant. `N ≠ 0` follows automatically because `D ≠ 0`. -/
+/-- When the signed conductor of a quadratic character {lean}`χ` equals {lean}`D`, {lean}`χ` agrees
+on integers prime to {lean}`N` with {lean}`fundamentalDiscriminantCharCast R D hD` for any proof
+{lean}`hD` that {lean}`D` is a fundamental discriminant. $`N \ne 0` follows automatically because
+$`D \ne 0`. -/
 theorem _root_.MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_of_eq
     {N : ℕ} {χ : DirichletCharacter R N} [Decidable (χ (-1) = 1)]
     (hχ : χ.IsQuadratic) {D : ℤ} (hD : Int.IsFundamentalDiscr D)
@@ -133,9 +148,9 @@ theorem _root_.MulChar.IsQuadratic.apply_eq_fundamentalDiscriminantCharCast_of_e
   subst hD_eq
   exact hχ.apply_eq_fundamentalDiscriminantCharCast_conductor_ite hn
 
-/-- Whenever `2 ≠ 0` in the coefficient ring, agreement of a Dirichlet character `χ` of nonzero
-level `N` on the integers prime to `N` with the character of a fundamental discriminant `D`
-already forces `χ.conductor = |D|`. -/
+/-- Whenever $`2 \ne 0` in the coefficient ring, agreement of a Dirichlet character {lean}`χ` of
+nonzero level {lean}`N` on the integers prime to {lean}`N` with the character of a fundamental
+discriminant {lean}`D` already forces {lean}`χ.conductor = |D|`. -/
 theorem conductor_eq_natAbs_of_forall_isCoprime [NeZero (2 : R)] {N : ℕ} [NeZero N]
     {χ : DirichletCharacter R N} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hval : ∀ n : ℤ, IsCoprime n N → χ n = fundamentalDiscriminantCharCast R D hD n) :
@@ -156,8 +171,8 @@ theorem conductor_eq_natAbs_of_forall_isCoprime [NeZero (2 : R)] {N : ℕ} [NeZe
 
 /-! ### Naturality under level change -/
 
-/-- Lifting a Dirichlet character `χ` along `N ∣ M` preserves agreement on coprime integers with
-the character of a fundamental discriminant. -/
+/-- Lifting a Dirichlet character {lean}`χ` along $`N \mid M` preserves agreement on coprime
+integers with the character of a fundamental discriminant. -/
 theorem changeLevel_apply_eq_fundamentalDiscriminantCharCast {N M : ℕ} (hNM : N ∣ M)
     {χ : DirichletCharacter R N} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hval : ∀ n : ℤ, IsCoprime n N → χ n = fundamentalDiscriminantCharCast R D hD n)
@@ -166,10 +181,10 @@ theorem changeLevel_apply_eq_fundamentalDiscriminantCharCast {N M : ℕ} (hNM : 
   rw [changeLevel_eq_cast_of_dvd' χ hNM hn]
   exact hval n (hn.of_isCoprime_of_dvd_right (Int.natCast_dvd_natCast.mpr hNM))
 
-/-- **Naturality of the primitive discriminant under `changeLevel`.** At a nonzero multiple level
-`M` of `N`, `changeLevel hNM χ` has conductor `|D|` and agrees on integers prime to `M` with the
-character of `D` if and only if `χ` has conductor `|D|` and agrees on integers prime to `N` with
-the character of `D`. -/
+/-- *Naturality of the primitive discriminant under {name}`changeLevel`.* At a nonzero multiple
+level {lean}`M` of {lean}`N`, {lean}`changeLevel hNM χ` has conductor $`|D|` and agrees on integers
+prime to {lean}`M` with the character of {lean}`D` if and only if {lean}`χ` has conductor $`|D|` and
+agrees on integers prime to {lean}`N` with the character of {lean}`D`. -/
 theorem natAbs_eq_conductor_changeLevel_and_forall_isCoprime_iff {N M : ℕ} [NeZero M]
     (hNM : N ∣ M) (χ : DirichletCharacter R N) {D : ℤ} (hD : Int.IsFundamentalDiscr D) :
     (D.natAbs = (changeLevel hNM χ).conductor ∧
@@ -193,10 +208,11 @@ theorem natAbs_eq_conductor_changeLevel_and_forall_isCoprime_iff {N M : ℕ} [Ne
 
 /-! ### Squarefree radicand parameterization and odd-prime dictionary -/
 
-/-- **Radicand form of the primitive discriminant at any level.** Every quadratic Dirichlet
-character `χ` of nonzero level `N` over a commutative ring `R` agrees at the integers prime to `N`
-with the character of `fundamentalDiscriminant d` for a unique squarefree integer `d` satisfying
-`|fundamentalDiscriminant d| = χ.conductor`. -/
+/-- *Radicand form of the primitive discriminant at any level.* Every quadratic Dirichlet character
+{lean}`χ` of nonzero level {lean}`N` over a commutative ring {lean}`R` agrees at the integers prime
+to {lean}`N` with the character of {forward_lean}`fundamentalDiscriminant d` for a unique squarefree
+integer $`d` satisfying
+$`|\operatorname{fundamentalDiscriminant}(d)| = \operatorname{conductor}(\chi)`. -/
 theorem _root_.MulChar.IsQuadratic.existsUnique_squarefree_apply_eq
     {N : ℕ} [NeZero N] {χ : DirichletCharacter R N} (hχ : χ.IsQuadratic) :
     ∃! d : ℤ, ∃ hd : Squarefree d,
@@ -213,8 +229,9 @@ theorem _root_.MulChar.IsQuadratic.existsUnique_squarefree_apply_eq
     (huniq (fundamentalDiscriminant d') ⟨isFundamentalDiscr_fundamentalDiscriminant hd',
       habs', hval'⟩)
 
-/-- At an odd natural number `n` coprime to `N`, a character agreeing on integers prime to `N` with
-`fundamentalDiscriminantCharCast R D hD` evaluates to `jacobiSym D n`. -/
+/-- At an odd natural number {lean}`n` coprime to {lean}`N`, a character agreeing on integers prime
+to {lean}`N` with {lean}`fundamentalDiscriminantCharCast R D hD` evaluates to {lean}`jacobiSym D n`.
+-/
 theorem apply_natCast_eq_jacobiSym_of_forall_isCoprime {N : ℕ}
     {χ : DirichletCharacter R N} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hval : ∀ m : ℤ, IsCoprime m N → χ m = fundamentalDiscriminantCharCast R D hD m)
@@ -227,8 +244,8 @@ theorem apply_natCast_eq_jacobiSym_of_forall_isCoprime {N : ℕ}
       rw [fundamentalDiscriminantCharCast_apply,
         fundamentalDiscriminantChar_natCast_eq_jacobiSym hD hn]
 
-/-- At an odd prime `p ∤ N`, a character agreeing on integers prime to `N` with
-`fundamentalDiscriminantCharCast R D hD` evaluates to `legendreSym p D`. -/
+/-- At an odd prime $`p \nmid N`, a character agreeing on integers prime to {lean}`N` with
+{lean}`fundamentalDiscriminantCharCast R D hD` evaluates to {lean}`legendreSym p D`. -/
 theorem apply_natCast_eq_legendreSym_of_forall_isCoprime {N : ℕ}
     {χ : DirichletCharacter R N} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hval : ∀ m : ℤ, IsCoprime m N → χ m = fundamentalDiscriminantCharCast R D hD m)
@@ -238,9 +255,10 @@ theorem apply_natCast_eq_legendreSym_of_forall_isCoprime {N : ℕ}
   rw [apply_natCast_eq_jacobiSym_of_forall_isCoprime hval (hp.odd_of_ne_two hp2)
     (hp.coprime_iff_not_dvd.mpr hpN), jacobiSym.legendreSym.to_jacobiSym]
 
-/-- At an odd prime `p ∤ N`, a quadratic Dirichlet character `χ` of nonzero level `N` evaluates to
-the cast of the Legendre symbol modulo `p` of its primitive discriminant, the signed conductor
-`if χ (-1) = 1 then χ.conductor else -χ.conductor`. -/
+/-- At an odd prime $`p \nmid N`, a quadratic Dirichlet character {lean}`χ` of nonzero level
+{lean}`N` evaluates to the cast of the Legendre symbol modulo {lean}`p` of its primitive
+discriminant, the signed conductor
+{lean}`if χ (-1) = 1 then (χ.conductor : ℤ) else -(χ.conductor : ℤ)`. -/
 theorem _root_.MulChar.IsQuadratic.apply_natCast_eq_legendreSym_conductor_ite
     {N : ℕ} [NeZero N] {χ : DirichletCharacter R N} [Decidable (χ (-1) = 1)]
     (hχ : χ.IsQuadratic) {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) (hpN : ¬ p ∣ N) :
@@ -248,9 +266,10 @@ theorem _root_.MulChar.IsQuadratic.apply_natCast_eq_legendreSym_conductor_ite
   apply_natCast_eq_legendreSym_of_forall_isCoprime (hD := hχ.isFundamentalDiscr_conductor_ite)
     (fun _ hn ↦ hχ.apply_eq_fundamentalDiscriminantCharCast_conductor_ite hn) hp2 hpN
 
-/-- **Nonsquare dictionary at odd primes.** Over a ring with `2 ≠ 0`, if `χ` agrees on the
-integers prime to `N` with the character of a fundamental discriminant `D`, then at an odd prime
-`p ∤ N`, `χ p = -1` holds if and only if `D` is not a square modulo `p`. -/
+/-- *Nonsquare dictionary at odd primes.* Over a ring with $`2 \ne 0`, if {lean}`χ` agrees on the
+integers prime to {lean}`N` with the character of a fundamental discriminant {lean}`D`, then at an
+odd prime $`p \nmid N`, {lean}`χ p = -1` holds if and only if {lean}`D` is not a square modulo
+{lean}`p`. -/
 theorem apply_natCast_eq_neg_one_iff_not_isSquare [NeZero (2 : R)] {N : ℕ}
     {χ : DirichletCharacter R N} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hval : ∀ m : ℤ, IsCoprime m N → χ m = fundamentalDiscriminantCharCast R D hD m)
@@ -262,11 +281,11 @@ theorem apply_natCast_eq_neg_one_iff_not_isSquare [NeZero (2 : R)] {N : ℕ}
   rw [Int.cast_natCast, Int.cast_natCast] at h
   rw [h, fundamentalDiscriminantCharCast_natCast_eq_neg_one_iff hD hp2]
 
-/-- **Nonsquare criterion from a character value `-1` at an odd natural number.** Over a ring with
-`2 ≠ 0`, if `χ` agrees on the integers prime to `N` with the character of a fundamental
-discriminant `D`, and `χ n = -1` at an odd natural number `n`, then `D` is not a square modulo `n`.
-Coprimality `n.Coprime N` follows automatically because failure of coprimality would make
-`χ n = 0 ≠ -1`. -/
+/-- *Nonsquare criterion from a character value $`-1` at an odd natural number.* Over a ring with
+$`2 \ne 0`, if {lean}`χ` agrees on the integers prime to {lean}`N` with the character of a
+fundamental discriminant {lean}`D`, and {lean}`χ n = -1` at an odd natural number {lean}`n`, then
+{lean}`D` is not a square modulo {lean}`n`. Coprimality {lean}`n.Coprime N` follows automatically
+because failure of coprimality would make $`\chi n = 0 \ne -1`. -/
 theorem not_isSquare_of_apply_natCast_eq_neg_one [NeZero (2 : R)] {N : ℕ}
     {χ : DirichletCharacter R N} {D : ℤ} {hD : Int.IsFundamentalDiscr D}
     (hval : ∀ m : ℤ, IsCoprime m N → χ m = fundamentalDiscriminantCharCast R D hD m)

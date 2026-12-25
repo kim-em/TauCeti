@@ -12,10 +12,12 @@ import TauCeti.RingTheory.ZMod.UnitsTwoPow
 import TauCeti.Data.ZMod.UnitSquare
 import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
+set_option doc.verso true
+
 /-!
 # Examples of dyadic conductors
 
-The quadratic characters of discriminants `-4`, `8` and `-8` attain the allowed positive
+The quadratic characters of discriminants $`-4`, $`8` and $`-8` attain the allowed positive
 dyadic exponents. The existing Conrey pairing gives a primitive character of order four
 modulo sixteen, showing why quadraticity is necessary for the bound. We also exercise
 descent with an odd factor, the level-zero convention and the square-kernel input.

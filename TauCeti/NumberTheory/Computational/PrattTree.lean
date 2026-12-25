@@ -9,61 +9,73 @@ public import Mathlib.Data.List.Prime
 public import Mathlib.Data.Set.List
 public import Mathlib.NumberTheory.LucasPrimality
 public import TauCeti.Data.Nat.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pratt primality certificates
 
-A *Pratt tree* is a finite recursive certificate of primality. It is either the leaf `two`,
-presenting the prime `2`, or a node `node n a cs` claiming that `n` is prime with Lucas witness
-`a`, whose children `cs` present the prime factors of `n - 1`, repeated with multiplicity.
+A _Pratt tree_ is a finite recursive certificate of primality. It is either the leaf
+{forward_lean (ns := TauCeti.Computational.PrattTree.NodeConditions)}`two`, presenting the prime
+$`2`, or a node $`\operatorname{node}(n, a, cs)` claiming that $`n` is prime with Lucas witness
+$`a`, whose children $`cs` present the prime factors of $`n - 1`, repeated with multiplicity.
 
-A tree is `PrattTree.Valid` when every node satisfies `PrattTree.NodeConditions`: `3 ≤ n`,
-`0 < a < n`, the child values multiply to `n - 1`, `a ^ (n - 1) ≡ 1 (mod n)` and
-`a ^ ((n - 1) / q) ≢ 1 (mod n)` for every child value `q`. All of these are arithmetic
-conditions on natural numbers, checked independently of how the tree was found.
+A tree is {forward (full := TauCeti.Computational.PrattTree.Valid)}`PrattTree.Valid` when every node
+satisfies
+{forward (full := TauCeti.Computational.PrattTree.NodeConditions)}`PrattTree.NodeConditions`:
+$`3 \le n`, $`0 < a < n`, the child values multiply to $`n - 1`,
+$`a^{n - 1} \equiv 1 (\operatorname{mod}(n))` and
+$`a^{(n - 1) / q} \not\equiv 1 (\operatorname{mod}(n))` for every child value $`q`. All of these are
+arithmetic conditions on natural numbers, checked independently of how the tree was found.
 
-The bit size `PrattTree.bitSize` of a tree charges one tag bit per tree, and at each node the
-binary lengths of `n`, `a` and the number of children; repeated children are charged repeatedly.
+The bit size {forward (full := TauCeti.Computational.PrattTree.bitSize)}`PrattTree.bitSize` of a
+tree charges one tag bit per tree, and at each node the binary lengths of $`n`, $`a` and the number
+of children; repeated children are charged repeatedly.
 
 ## Main results
 
-* `TauCeti.Computational.PrattTree.Valid.prime_value`: the value of a valid Pratt tree is prime
-  (soundness).
-* `TauCeti.Computational.PrattTree.exists_valid_value_eq_bitSize_le`: every prime `n` is the
-  value of a valid Pratt tree of bit size at most `10 * (Nat.log 2 n) ^ 2`.
-* `TauCeti.Computational.PrattTree.exists_valid_value_eq`: every prime is the value of a valid
-  Pratt tree (completeness).
-* `TauCeti.Computational.PrattTree.prime_iff_exists_valid`: soundness and completeness combined.
+* {forward}`TauCeti.Computational.PrattTree.Valid.prime_value`: the value of a valid Pratt tree is
+  prime (soundness).
+* {forward}`TauCeti.Computational.PrattTree.exists_valid_value_eq_bitSize_le`: every prime $`n` is
+  the value of a valid Pratt tree of bit size at most {forward_lean}`10 * (Nat.log 2 n) ^ 2`.
+* {forward}`TauCeti.Computational.PrattTree.exists_valid_value_eq`: every prime is the value of a
+  valid Pratt tree (completeness).
+* {forward}`TauCeti.Computational.PrattTree.prime_iff_exists_valid`: soundness and completeness
+  combined.
 
-Soundness is Lucas's primality test, `lucas_primality`, applied at each node: by induction the
-child values are prime, so every prime divisor of their product `n - 1` is one of them.
-Completeness follows from `reverse_lucas_primality` by strong induction on `n`. For an odd prime
-`n` write `n - 1 = 2 * m`; the children are the leaf and trees for the prime factors of `m`. If
-their logarithms add up to `s`, then `s + 1 ≤ Nat.log 2 n`, there are at most `s` such trees, and
-by induction they cost at most `10 * s ^ 2` bits together, which leaves room for the header.
+Soundness is Lucas's primality test, {name}`lucas_primality`, applied at each node: by induction the
+child values are prime, so every prime divisor of their product $`n - 1` is one of them.
+Completeness follows from {name}`reverse_lucas_primality` by strong induction on $`n`. For an odd
+prime $`n` write $`n - 1 = 2 \cdot m`; the children are the leaf and trees for the prime factors of
+$`m`. If their logarithms add up to $`s`, then {forward_lean}`s + 1 ≤ Nat.log 2 n`, there are at
+most $`s` such trees, and by induction they cost at most $`10 \cdot s^2` bits together, which leaves
+room for the header.
 
 ## References
 
-* V. R. Pratt, *Every prime has a succinct certificate*, SIAM J. Comput. 4 (1975), 214–220.
-* V. Chvátal, *Pratt's primality proofs*, lecture notes, pp. 1–4.
+* V. R. Pratt, _Every prime has a succinct certificate_, SIAM J. Comput. 4 (1975), 214–220.
+* V. Chvátal, _Pratt's primality proofs_, lecture notes, pp. 1–4.
 -/
 
 public section
 
 namespace TauCeti.Computational
 
-/-- A Pratt tree: the leaf `two`, presenting `2`, or a node `node n a cs` claiming that `n` is
-prime with Lucas witness `a`, whose children `cs` present the prime factors of `n - 1` with
-multiplicity. Primality is not part of the data; it is a consequence of `PrattTree.Valid`. -/
+/-- A Pratt tree: the leaf
+{forward_lean (ns := TauCeti.Computational.PrattTree.NodeConditions)}`two`, presenting $`2`, or a
+node $`\operatorname{node}(n, a, cs)` claiming that $`n` is prime with Lucas witness $`a`, whose
+children $`cs` present the prime factors of $`n - 1` with multiplicity. Primality is not part of the
+data; it is a consequence of {forward}`PrattTree.Valid`. -/
 inductive PrattTree where
-  /-- The leaf, presenting the prime `2`. -/
+  /-- The leaf, presenting the prime $`2`. -/
   | two
-  /-- A node with claimed value `n`, Lucas witness `a` and children `cs`. -/
+  /-- A node with claimed value {lean}`n`, Lucas witness {lean}`a` and children {lean}`cs`. -/
   | node (n a : ℕ) (cs : List PrattTree)
 
 namespace PrattTree
 
-/-- The number presented by a Pratt tree: `2` at the leaf and the stored `n` at a node. -/
+/-- The number presented by a Pratt tree: $`2` at the leaf and the stored $`n` at a node. -/
 def value : PrattTree → ℕ
   | two => 2
   | node n _ _ => n
@@ -72,9 +84,10 @@ def value : PrattTree → ℕ
 
 @[simp] theorem value_node (n a : ℕ) (cs : List PrattTree) : (node n a cs).value = n := (rfl)
 
-/-- The bit size of a Pratt tree: one tag bit for the leaf, and at a node `node n a cs` one tag
-bit, the binary lengths `Nat.log 2 x + 1` of `n`, `a` and the number of children, and the bit
-sizes of all children, repeated children being charged repeatedly. -/
+/-- The bit size of a Pratt tree: one tag bit for the leaf, and at a node
+$`\operatorname{node}(n, a, cs)` one tag bit, the binary lengths {forward_lean}`Nat.log 2 x + 1` of
+$`n`, $`a` and the number of children, and the bit sizes of all children, repeated children being
+charged repeatedly. -/
 def bitSize : PrattTree → ℕ
   | two => 1
   | node n a cs => 1 + (Nat.log 2 n + 1) + (Nat.log 2 a + 1) + (Nat.log 2 cs.length + 1) +
@@ -91,25 +104,26 @@ def bitSize : PrattTree → ℕ
 theorem bitSize_pos (c : PrattTree) : 0 < c.bitSize := by
   cases c <;> simp
 
-/-- The arithmetic conditions checked at a Pratt node `node n a cs`: the bounds `3 ≤ n` and
-`0 < a < n`, the product of the child values is `n - 1`, and the Lucas congruences
-`a ^ (n - 1) ≡ 1 [MOD n]` and `a ^ ((n - 1) / q) ≢ 1 [MOD n]` for every child value `q`. -/
+/-- The arithmetic conditions checked at a Pratt node {lean}`node n a cs`: the bounds $`3 \le n` and
+$`0 < a < n`, the product of the child values is $`n - 1`, and the Lucas congruences
+{lean}`a ^ (n - 1) ≡ 1 [MOD n]` and $`a^{(n - 1) / q} \not\equiv 1 \pmod{n}` for every child value
+$`q`. -/
 structure NodeConditions (n a : ℕ) (cs : List PrattTree) : Prop where
-  /-- The claimed value is at least `3`. -/
+  /-- The claimed value is at least $`3`. -/
   three_le : 3 ≤ n
   /-- The witness is positive. -/
   pos : 0 < a
   /-- The witness is less than the claimed value. -/
   lt : a < n
-  /-- The child values multiply to `n - 1`. -/
+  /-- The child values multiply to $`n - 1`. -/
   prod_map_value : (cs.map value).prod = n - 1
   /-- Fermat's congruence for the witness. -/
   pow_modEq : a ^ (n - 1) ≡ 1 [MOD n]
-  /-- The witness fails the congruence for `(n - 1) / q` at every child value `q`. -/
+  /-- The witness fails the congruence for $`(n - 1) / q` at every child value $`q`. -/
   not_pow_div_modEq : ∀ c ∈ cs, ¬a ^ ((n - 1) / c.value) ≡ 1 [MOD n]
 
 /-- Validity of a Pratt tree: the leaf is valid, and a node is valid when its arithmetic
-conditions `PrattTree.NodeConditions` hold and all of its children are valid. -/
+conditions {name}`PrattTree.NodeConditions` hold and all of its children are valid. -/
 inductive Valid : PrattTree → Prop
   /-- The leaf is valid. -/
   | two : Valid two
@@ -123,7 +137,7 @@ attribute [simp] Valid.two
     (node n a cs).Valid ↔ NodeConditions n a cs ∧ ∀ c ∈ cs, c.Valid :=
   ⟨fun | .node h hcs => ⟨h, hcs⟩, fun ⟨h, hcs⟩ => .node h hcs⟩
 
-/-- **Soundness of Pratt trees**: the value of a valid Pratt tree is prime. -/
+/-- *Soundness of Pratt trees*: the value of a valid Pratt tree is prime. -/
 theorem Valid.prime_value {c : PrattTree} (hc : c.Valid) : c.value.Prime := by
   induction hc with
   | two => exact Nat.prime_two
@@ -135,8 +149,8 @@ theorem Valid.prime_value {c : PrattTree} (hc : c.Valid) : c.value.Prime := by
       (by simpa using fun c hc => Nat.prime_iff.mp (ih c hc)) hqn
     exact_mod_cast mt (ZMod.natCast_eq_natCast_iff ..).1 (h.not_pow_div_modEq c hc)
 
-/-- A node built from a Lucas witness `a` modulo `n ≥ 3` and valid children whose values
-multiply to `n - 1` is valid. -/
+/-- A node built from a Lucas witness {lean}`a` modulo $`n \ge 3` and valid children whose values
+multiply to $`n - 1` is valid. -/
 private theorem valid_node_val {n : ℕ} (hn : 3 ≤ n) {a : ZMod n}
     (ha : a ^ (n - 1) = 1) (had : ∀ q : ℕ, q.Prime → q ∣ n - 1 → a ^ ((n - 1) / q) ≠ 1)
     {cs : List PrattTree} (hcs : ∀ c ∈ cs, c.Valid) (hprod : (cs.map value).prod = n - 1) :
@@ -151,9 +165,9 @@ private theorem valid_node_val {n : ℕ} (hn : 3 ≤ n) {a : ZMod n}
   · rw [← ZMod.natCast_eq_natCast_iff, Nat.cast_pow, ZMod.natCast_zmod_val, Nat.cast_one]
     exact had _ (hcs c hc).prime_value (hprod ▸ List.dvd_prod (List.mem_map_of_mem hc))
 
-/-- The total bit size of a list of Pratt trees, each of bit size at most `10 * Nat.log 2 q ^ 2`
-for its value `q`, is at most `10 * s ^ 2`, where `s` is the sum of the logarithms of the
-values. -/
+/-- The total bit size of a list of Pratt trees, each of bit size at most
+{forward_lean}`10 * Nat.log 2 q ^ 2` for its value $`q`, is at most $`10 \cdot s^2`, where $`s` is
+the sum of the logarithms of the values. -/
 private theorem sum_map_bitSize_le {cs : List PrattTree}
     (h : ∀ c ∈ cs, c.bitSize ≤ 10 * Nat.log 2 c.value ^ 2) :
     (cs.map bitSize).sum ≤ 10 * (cs.map fun c => Nat.log 2 c.value).sum ^ 2 := by
@@ -165,10 +179,10 @@ private theorem sum_map_bitSize_le {cs : List PrattTree}
         exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ this)
     _ = 10 * s ^ 2 := by rw [List.sum_map_mul_left, sq, mul_assoc]
 
-/-- The size estimate behind the quadratic bound: if `n - 1 = 2 * m` with `m ≠ 0`, `a < n`, and
-the trees `ds` present the prime factors of `m`, each `d` of bit size at most
-`10 * Nat.log 2 d.value ^ 2`, then the node `node n a (two :: ds)` has bit size at most
-`10 * Nat.log 2 n ^ 2`. -/
+/-- The size estimate behind the quadratic bound: if $`n - 1 = 2 \cdot m` with $`m \ne 0`, $`a < n`,
+and the trees {lean}`ds` present the prime factors of {lean}`m`, each $`d` of bit size at
+most $`10 \cdot \lfloor \log_2 \operatorname{value}(d) \rfloor^2`, then the node
+{lean}`node n a (two :: ds)` has bit size at most {lean}`10 * Nat.log 2 n ^ 2`. -/
 private theorem bitSize_node_two_cons_le {n a m : ℕ} (hm : n - 1 = 2 * m) (hm0 : m ≠ 0)
     (ha : a < n) {ds : List PrattTree} (hmap : ds.map value = m.primeFactorsList)
     (hds : ∀ d ∈ ds, d.bitSize ≤ 10 * Nat.log 2 d.value ^ 2) :
@@ -195,8 +209,8 @@ private theorem bitSize_node_two_cons_le {n a m : ℕ} (hm : n - 1 = 2 * m) (hm0
   simp only [bitSize_node, List.length_cons, List.map_cons, List.sum_cons, bitSize_two]
   nlinarith
 
-/-- **Completeness of Pratt trees with a size bound**: every prime `n` is the value of a valid
-Pratt tree of bit size at most `10 * (Nat.log 2 n) ^ 2`. -/
+/-- *Completeness of Pratt trees with a size bound*: every prime {lean}`n` is the value of a valid
+Pratt tree of bit size at most {lean}`10 * (Nat.log 2 n) ^ 2`. -/
 theorem exists_valid_value_eq_bitSize_le {n : ℕ} (hn : n.Prime) :
     ∃ c : PrattTree, c.Valid ∧ c.value = n ∧ c.bitSize ≤ 10 * Nat.log 2 n ^ 2 := by
   induction n using Nat.strong_induction_on with
@@ -228,7 +242,7 @@ theorem exists_valid_value_eq_bitSize_le {n : ℕ} (hn : n.Prime) :
     obtain ⟨d, -, rfl⟩ := List.mem_map.mp hd
     exact d.property.2
 
-/-- **Completeness of Pratt trees**: every prime is the value of a valid Pratt tree. -/
+/-- *Completeness of Pratt trees*: every prime is the value of a valid Pratt tree. -/
 theorem exists_valid_value_eq {n : ℕ} (hn : n.Prime) : ∃ c : PrattTree, c.Valid ∧ c.value = n :=
   let ⟨c, hc, hcn, _⟩ := exists_valid_value_eq_bitSize_le hn
   ⟨c, hc, hcn⟩

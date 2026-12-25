@@ -7,55 +7,65 @@ module
 
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.FieldTheory.RatFunc.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Carlitz products `ℓ_d` and `D_d`
+# The Carlitz products $`\mathcal{l}_d` and $`D_d`
 
-Let `F` be a finite field with `q` elements and write `θ` for the variable of `A = F[θ]`.
-For `d : ℕ` the Carlitz products are the polynomials
+Let $`F` be a finite field with $`q` elements and write $`\theta` for the variable of
+$`A = F[\theta]`. For $`d : \mathbb{N}` the Carlitz products are the polynomials
 
-* `ℓ_d = ∏_{i=1}^d (θ - θ ^ q ^ i)`, `TauCeti.carlitzDenominator F d`, and
-* `D_d = ∏_{j=0}^{d-1} (θ ^ q ^ d - θ ^ q ^ j)`, `TauCeti.carlitzExpDenominator F d`.
+* $`\mathcal{l}_d = \prod_{i=1}^d (\theta - \theta^{q^i})`,
+  {forward_lean}`TauCeti.carlitzDenominator F d`, and
+* $`D_d = \prod_{j=0}^{d-1} (\theta^{q^d} - \theta^{q^j})`,
+  {forward_lean}`TauCeti.carlitzExpDenominator F d`.
 
-They are the denominators of the Carlitz logarithm `log_C z = ∑_d z ^ q ^ d / ℓ_d` and of the
-Carlitz exponential `e_C z = ∑_d z ^ q ^ d / D_d`. The products `ℓ_d` are also the denominators
-of the Carlitz multiple polylogarithms, and by Carlitz's identity `ℓ_d⁻ⁿ` is the sum of `a⁻ⁿ`
-over the monic `a ∈ A` of degree `d` when `1 ≤ n ≤ q`.
+They are the denominators of the Carlitz logarithm $`\log_C z = \sum_d z^{q^d} / \mathcal{l}_d` and
+of the Carlitz exponential $`e_C z = \sum_d z^{q^d} / D_d`. The products $`\mathcal{l}_d` are also
+the denominators of the Carlitz multiple polylogarithms, and by Carlitz's identity
+$`\mathcal{l}_d^{-n}` is the sum of $`a^{-n}` over the monic $`a \in A` of degree $`d` when
+$`1 \le n \le q`.
 
-Writing `[i] = θ ^ q ^ i - θ`, we prove `ℓ_0 = D_0 = 1`, the recursions
-`ℓ_{d+1} = ℓ_d * (θ - θ ^ q ^ (d + 1))` and `D_{d+1} = [d + 1] * D_d ^ q`, and the product
-formula `D_d = ∏_{i=1}^d [i] ^ q ^ (d - i)`. In particular `ℓ_1 = θ - θ ^ q = -D_1`.
-The polynomial `D_d` is monic and `ℓ_d` has leading coefficient `(-1) ^ d`, so neither
-vanishes. Their degrees are `deg ℓ_d = q (q ^ d - 1) / (q - 1)` and `deg D_d = d q ^ d`. Mathlib's
-multiplicative valuation at infinity `RatFunc.inftyValuation` of `K = F(θ)` sends a nonzero
-polynomial `p` to `WithZero.exp (natDegree p)` in `ℤᵐ⁰`, so `v_∞(θ) = exp 1`, and this says
-`v_∞(ℓ_d) = exp (q (q ^ d - 1) / (q - 1))` and `v_∞(D_d) = exp (d q ^ d)`. Identifying `exp 1`
-with `q`, these are the absolute values `|ℓ_d|_∞ = q ^ (q (q ^ d - 1) / (q - 1))` and
-`|D_d|_∞ = q ^ (d q ^ d)`.
+Writing $`[i] = \theta^{q^i} - \theta`, we prove $`\mathcal{l}_0 = D_0 = 1`, the recursions
+$`\mathcal{l}_{d+1} = \mathcal{l}_d \cdot (\theta - \theta^{q^{d + 1}})` and
+$`D_{d+1} = [d + 1] \cdot D_d^q`, and the product formula $`D_d = \prod_{i=1}^d [i]^{q^{d - i}}`. In
+particular $`\mathcal{l}_1 = \theta - \theta^q = -D_1`. The polynomial $`D_d` is monic and
+$`\mathcal{l}_d` has leading coefficient $`(-1)^d`, so neither vanishes. Their degrees are
+$`\deg \mathcal{l}_d = q (q^d - 1) / (q - 1)` and $`\deg D_d = d q^d`. Mathlib's multiplicative
+valuation at infinity {name}`RatFunc.inftyValuation` of $`K = F(\theta)` sends a nonzero polynomial
+$`p` to {name}`WithZero.exp` of {name}`Polynomial.natDegree` (natDegree) of $`p` in
+$`\mathbb{Z}^{m0}`, so $`v_{\infty}(\theta) = \exp 1`, and this says
+$`v_{\infty}(\mathcal{l}_d) = \exp (q (q^d - 1) / (q - 1))` and $`v_{\infty}(D_d) = \exp(d(q)^d)`.
+Identifying $`\exp 1` with $`q`, these are the absolute values
+$`|\mathcal{l}_d|_{\infty} = q^{q (q^d - 1) / (q - 1)}` and $`|D_d|_{\infty} = q^{d q^d}`.
 
-The definitions only use the number `q = Nat.card F`, so they are stated over any commutative
-ring `F`; the degree computations need `F` finite and nontrivial, and the recursion for `D_d`,
-which uses that `a ↦ a ^ q` is additive on `F[θ]`, needs `F` to be a finite field.
+The definitions only use the number {forward_lean}`q = Nat.card F`, so they are stated over any
+commutative ring $`F`; the degree computations need $`F` finite and nontrivial, and the recursion
+for $`D_d`, which uses that $`a \mapsto a^q` is additive on $`F[\theta]`, needs $`F` to be a finite
+field.
 
 ## Main definitions
 
-* `TauCeti.carlitzDenominator F d`: the product `ℓ_d`.
-* `TauCeti.carlitzExpDenominator F d`: the product `D_d`.
+* {forward}`TauCeti.carlitzDenominator` applied to $`F` and $`d`: the product $`\mathcal{l}_d`.
+* {forward}`TauCeti.carlitzExpDenominator` applied to $`F` and $`d`: the product $`D_d`.
 
 ## Main results
 
-* `TauCeti.carlitzDenominator_succ`, `TauCeti.carlitzExpDenominator_succ`: the recursions.
-* `TauCeti.carlitzExpDenominator_eq_prod_pow`: `D_d = ∏_{i=1}^d [i] ^ q ^ (d - i)`.
-* `TauCeti.natDegree_carlitzDenominator`, `TauCeti.natDegree_carlitzExpDenominator`: the
-  degrees.
-* `TauCeti.inftyValuation_carlitzDenominator`, `TauCeti.inftyValuation_carlitzExpDenominator`:
-  the valuations at infinity.
+* {forward}`TauCeti.carlitzDenominator_succ`, {forward}`TauCeti.carlitzExpDenominator_succ`: the
+  recursions.
+* {forward}`TauCeti.carlitzExpDenominator_eq_prod_pow`: $`D_d = \prod_{i=1}^d [i]^{q^{d - i}}`.
+* {forward}`TauCeti.natDegree_carlitzDenominator`,
+  {forward}`TauCeti.natDegree_carlitzExpDenominator`: the degrees.
+* {forward}`TauCeti.inftyValuation_carlitzDenominator`,
+  {forward}`TauCeti.inftyValuation_carlitzExpDenominator`: the valuations at infinity.
 
 ## References
 
-* G. W. Anderson, D. S. Thakur, *Tensor powers of the Carlitz module and zeta values*,
+* G. W. Anderson, D. S. Thakur, _Tensor powers of the Carlitz module and zeta values_,
   Ann. of Math. 132 (1990), §1.1.
-* G. W. Anderson, D. S. Thakur, *Multizeta values for `F_q[t]`, their period interpretation,
+* G. W. Anderson, D. S. Thakur, *Multizeta values for $`F_q[t]`, their period interpretation,
   and relations between them*, Int. Math. Res. Pap. 2009, §1.1.
 -/
 
@@ -69,13 +79,15 @@ section CommRing
 
 variable (F : Type*) [CommRing F]
 
-/-- The Carlitz product `ℓ_d = ∏_{i=1}^d (θ - θ ^ q ^ i)` in `F[θ]`, where `q` is the
-cardinality of `F`. It is the denominator of the `d`-th coefficient of the Carlitz logarithm. -/
+/-- The Carlitz product $`\mathcal{l}_d = \prod_{i=1}^d (\theta - \theta^{q^i})` in $`F[\theta]`,
+where $`q` is the cardinality of {lean}`F`. It is the denominator of the {lean}`d`-th coefficient of
+the Carlitz logarithm. -/
 noncomputable def carlitzDenominator (d : ℕ) : F[X] :=
   ∏ i ∈ range d, (X - X ^ Nat.card F ^ (i + 1))
 
-/-- The Carlitz product `D_d = ∏_{j=0}^{d-1} (θ ^ q ^ d - θ ^ q ^ j)` in `F[θ]`, where `q` is the
-cardinality of `F`. It is the denominator of the `d`-th coefficient of the Carlitz exponential. -/
+/-- The Carlitz product $`D_d = \prod_{j=0}^{d-1} (\theta^{q^d} - \theta^{q^j})` in $`F[\theta]`,
+where $`q` is the cardinality of {lean}`F`. It is the denominator of the {lean}`d`-th coefficient of
+the Carlitz exponential. -/
 noncomputable def carlitzExpDenominator (d : ℕ) : F[X] :=
   ∏ j ∈ range d, (X ^ Nat.card F ^ d - X ^ Nat.card F ^ j)
 
@@ -95,7 +107,7 @@ theorem carlitzDenominator_zero : carlitzDenominator F 0 = 1 := by
 theorem carlitzExpDenominator_zero : carlitzExpDenominator F 0 = 1 := by
   simp [carlitzExpDenominator]
 
-/-- The recursion `ℓ_{d+1} = ℓ_d * (θ - θ ^ q ^ (d + 1))`. -/
+/-- The recursion $`\mathcal{l}_{d+1} = \mathcal{l}_d \cdot (\theta - \theta^{q^{d + 1}})`. -/
 theorem carlitzDenominator_succ (d : ℕ) :
     carlitzDenominator F (d + 1) =
       carlitzDenominator F d * (X - X ^ Nat.card F ^ (d + 1)) := by
@@ -115,7 +127,7 @@ section Finite
 
 variable (F : Type*) [CommRing F] [Nontrivial F] [Finite F]
 
-/-- The `j`-th factor `θ ^ q ^ d - θ ^ q ^ j` of `D_d` is monic of degree `q ^ d`. -/
+/-- The {lean}`j`-th factor $`\theta^{q^d} - \theta^{q^j}` of $`D_d` is monic of degree $`q^d`. -/
 private theorem carlitzExpDenominator_factor {d j : ℕ} (hj : j ∈ range d) :
     (X ^ Nat.card F ^ d - X ^ Nat.card F ^ j : F[X]).Monic ∧
       (X ^ Nat.card F ^ d - X ^ Nat.card F ^ j : F[X]).natDegree = Nat.card F ^ d := by
@@ -124,14 +136,14 @@ private theorem carlitzExpDenominator_factor {d j : ℕ} (hj : j ∈ range d) :
   exact ⟨monic_X_pow_sub (by rw [degree_X_pow]; exact_mod_cast h),
     (natDegree_sub_eq_left_of_natDegree_lt (by simpa using h)).trans (natDegree_X_pow _)⟩
 
-/-- The product `D_d` is monic. -/
+/-- The product $`D_d` is monic. -/
 theorem monic_carlitzExpDenominator (d : ℕ) : (carlitzExpDenominator F d).Monic :=
   monic_prod_of_monic _ _ fun _ hj ↦ (carlitzExpDenominator_factor F hj).1
 
 theorem carlitzExpDenominator_ne_zero (d : ℕ) : carlitzExpDenominator F d ≠ 0 :=
   (monic_carlitzExpDenominator F d).ne_zero
 
-/-- The degree of `D_d` is `d * q ^ d`. -/
+/-- The degree of $`D_d` is $`d \cdot q^d`. -/
 theorem natDegree_carlitzExpDenominator (d : ℕ) :
     (carlitzExpDenominator F d).natDegree = d * Nat.card F ^ d := by
   rw [carlitzExpDenominator,
@@ -139,8 +151,8 @@ theorem natDegree_carlitzExpDenominator (d : ℕ) :
     sum_congr rfl fun _ hj ↦ (carlitzExpDenominator_factor F hj).2]
   simp
 
-/-- The `i`-th factor `θ - θ ^ q ^ (i + 1)` of `ℓ_d` has leading coefficient `-1` and degree
-`q ^ (i + 1)`. -/
+/-- The {lean}`i`-th factor $`\theta - \theta^{q^{i + 1}}` of $`\mathcal{l}_d` has leading
+coefficient $`-1` and degree $`q^{i + 1}`. -/
 private theorem carlitzDenominator_factor (i : ℕ) :
     (X - X ^ Nat.card F ^ (i + 1) : F[X]).leadingCoeff = -1 ∧
       (X - X ^ Nat.card F ^ (i + 1) : F[X]).natDegree = Nat.card F ^ (i + 1) := by
@@ -149,7 +161,7 @@ private theorem carlitzDenominator_factor (i : ℕ) :
   rw [← neg_sub, leadingCoeff_neg, natDegree_neg, h.1.leadingCoeff]
   exact ⟨rfl, h.2⟩
 
-/-- The product of the leading coefficients of the factors of `ℓ_d` is `(-1) ^ d`. -/
+/-- The product of the leading coefficients of the factors of $`\mathcal{l}_d` is $`(-1)^d`. -/
 private theorem prod_leadingCoeff_carlitzDenominator_factor (d : ℕ) :
     ∏ i ∈ range d, (X - X ^ Nat.card F ^ (i + 1) : F[X]).leadingCoeff = (-1) ^ d := by
   simp [(carlitzDenominator_factor F _).1]
@@ -159,7 +171,7 @@ private theorem prod_leadingCoeff_carlitzDenominator_factor_ne_zero (d : ℕ) :
   rw [prod_leadingCoeff_carlitzDenominator_factor]
   exact (isUnit_neg_one.pow d).ne_zero
 
-/-- The leading coefficient of `ℓ_d` is `(-1) ^ d`. -/
+/-- The leading coefficient of $`\mathcal{l}_d` is $`(-1)^d`. -/
 theorem leadingCoeff_carlitzDenominator (d : ℕ) :
     (carlitzDenominator F d).leadingCoeff = (-1) ^ d := by
   rw [carlitzDenominator,
@@ -170,7 +182,7 @@ theorem carlitzDenominator_ne_zero (d : ℕ) : carlitzDenominator F d ≠ 0 := b
   rw [← leadingCoeff_ne_zero, leadingCoeff_carlitzDenominator]
   exact (isUnit_neg_one.pow d).ne_zero
 
-/-- The degree of `ℓ_d` is `q (q ^ d - 1) / (q - 1) = q + q ^ 2 + ⋯ + q ^ d`. -/
+/-- The degree of $`\mathcal{l}_d` is $`q (q^d - 1) / (q - 1) = q + q^2 + \cdots + q^d`. -/
 theorem natDegree_carlitzDenominator (d : ℕ) :
     (carlitzDenominator F d).natDegree =
       Nat.card F * (Nat.card F ^ d - 1) / (Nat.card F - 1) := by
@@ -186,7 +198,7 @@ section Field
 
 variable (F : Type*) [Field F] [Finite F]
 
-/-- The recursion `D_{d+1} = [d + 1] * D_d ^ q`, where `[i] = θ ^ q ^ i - θ`. -/
+/-- The recursion $`D_{d+1} = [d + 1] \cdot D_d^q`, where $`[i] = \theta^{q^i} - \theta`. -/
 theorem carlitzExpDenominator_succ (d : ℕ) :
     carlitzExpDenominator F (d + 1) =
       (X ^ Nat.card F ^ (d + 1) - X) * carlitzExpDenominator F d ^ Nat.card F := by
@@ -197,8 +209,8 @@ theorem carlitzExpDenominator_succ (d : ℕ) :
   rw [carlitzExpDenominator, prod_range_succ', carlitzExpDenominator, ← prod_pow, mul_comm]
   simp only [hfrob, ← pow_mul, ← pow_succ, pow_zero, pow_one]
 
-/-- The product formula `D_d = ∏_{i=1}^d [i] ^ q ^ (d - i)`, where `[i] = θ ^ q ^ i - θ`, written
-with `i` replaced by `d - i`. -/
+/-- The product formula $`D_d = \prod_{i=1}^d [i]^{q^{d - i}}`, where
+$`[i] = \theta^{q^i} - \theta`, written with $`i` replaced by $`d - i`. -/
 theorem carlitzExpDenominator_eq_prod_pow (d : ℕ) :
     carlitzExpDenominator F d =
       ∏ i ∈ range d, (X ^ Nat.card F ^ (d - i) - X) ^ Nat.card F ^ i := by
@@ -210,16 +222,17 @@ theorem carlitzExpDenominator_eq_prod_pow (d : ℕ) :
 
 variable [DecidableEq (RatFunc F)]
 
-/-- The valuation of `ℓ_d` at infinity: `v_∞(ℓ_d) = exp (q (q ^ d - 1) / (q - 1))` in `ℤᵐ⁰`,
-which corresponds to the absolute value `|ℓ_d|_∞ = q ^ (q (q ^ d - 1) / (q - 1))`. -/
+/-- The valuation of $`\mathcal{l}_d` at infinity:
+$`v_{\infty}(\mathcal{l}_d) = \exp (q (q^d - 1) / (q - 1))` in $`\mathbb{Z}^{m0}`, which corresponds
+to the absolute value $`|\mathcal{l}_d|_{\infty} = q^{q (q^d - 1) / (q - 1)}`. -/
 theorem inftyValuation_carlitzDenominator (d : ℕ) :
     RatFunc.inftyValuation F (algebraMap F[X] (RatFunc F) (carlitzDenominator F d)) =
       WithZero.exp ((Nat.card F * (Nat.card F ^ d - 1) / (Nat.card F - 1) : ℕ) : ℤ) := by
   rw [RatFunc.inftyValuation_apply, RatFunc.inftyValuation.polynomial F
     (carlitzDenominator_ne_zero F d), natDegree_carlitzDenominator]
 
-/-- The valuation of `D_d` at infinity: `v_∞(D_d) = exp (d q ^ d)` in `ℤᵐ⁰`, which corresponds
-to the absolute value `|D_d|_∞ = q ^ (d q ^ d)`. -/
+/-- The valuation of $`D_d` at infinity: $`v_{\infty}(D_d) = \exp(d(q)^d)` in $`\mathbb{Z}^{m0}`,
+which corresponds to the absolute value $`|D_d|_{\infty} = q^{d q^d}`. -/
 theorem inftyValuation_carlitzExpDenominator (d : ℕ) :
     RatFunc.inftyValuation F (algebraMap F[X] (RatFunc F) (carlitzExpDenominator F d)) =
       WithZero.exp ((d * Nat.card F ^ d : ℕ) : ℤ) := by

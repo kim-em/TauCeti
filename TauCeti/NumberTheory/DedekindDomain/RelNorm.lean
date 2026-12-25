@@ -9,33 +9,37 @@ public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.RingTheory.RamificationInertia.Basic
 -- Proof-only: the factorisation of an extended maximal ideal into the primes above it.
 import Mathlib.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering an ideal from its relative norm
 
-For a finite torsion-free extension `A → B` of Dedekind domains, the relative norm
-`Ideal.relNorm A : Ideal B →*₀ Ideal A` is monotone but far from injective. It is, however,
+For a finite torsion-free extension $`A \to B` of Dedekind domains, the relative norm
+{name}`Ideal.relNorm`, a monoid-with-zero homomorphism from the ideals of $`B` to those of $`A`,
+is monotone but far from injective. It is, however,
 injective on any chain: two nested ideals with the same relative norm are equal.
 
 This is the step that turns a containment obtained from generators into an equality, which is how
-norm computations identify an ideal. Mathlib's `Mathlib/RingTheory/Ideal/Norm/RelNorm.lean` has the
-ingredients — multiplicativity, `Ideal.relNorm_eq_bot_iff` and `Ideal.relNorm_le_comap` — but not
-this consequence.
+norm computations identify an ideal. Mathlib's {module}`Mathlib.RingTheory.Ideal.Norm.RelNorm` has
+the ingredients — multiplicativity, {name}`Ideal.relNorm_eq_bot_iff` and
+{name}`Ideal.relNorm_le_comap` — but not this consequence.
 
 ## Main results
 
-* `Ideal.eq_of_le_of_relNorm_eq`: a containment of ideals of `B` with equal relative norms over `A`
-  is an equality.
-* `Ideal.dvd_relNorm_iff_exists_liesOver_dvd`: a prime divides a relative norm exactly
+* {forward}`Ideal.eq_of_le_of_relNorm_eq`: a containment of ideals of $`B` with equal relative norms
+  over $`A` is an equality.
+* {forward}`Ideal.dvd_relNorm_iff_exists_liesOver_dvd`: a prime divides a relative norm exactly
   when a prime above it divides the original ideal.
-* `Ideal.relNorm_eq_of_forall_inertiaDeg_eq_one`: over a prime ideal `p` all of whose primes
-  have inertia degree one, the relative norm of each prime above `p` is `p` itself. This is the
-  formula `N(P) = p ^ f(P ∣ p)` with every `f` equal to `1`, stated without the separability
-  hypothesis of Mathlib's `Ideal.relNorm_eq_pow_of_isMaximal`, so that it applies to inseparable
-  extensions of function fields in positive characteristic.
-* `Ideal.prod_map_algEquiv_eq_map_relNorm`: if the norm of every element is the product of its
-  images under `[B : A]` automorphisms, then the product of the images of an ideal under them is
-  the extension of its relative norm.
+* {forward}`Ideal.relNorm_eq_of_forall_inertiaDeg_eq_one`: over a prime ideal $`p` all of whose
+  primes have inertia degree one, the relative norm of each prime above $`p` is $`p` itself. This is
+  the formula $`N(P) = p^f(P \mid p)` with every $`f` equal to $`1`, stated without the separability
+  hypothesis of Mathlib's {name}`Ideal.relNorm_eq_pow_of_isMaximal`, so that it applies to
+  inseparable extensions of function fields in positive characteristic.
+* {forward}`Ideal.prod_map_algEquiv_eq_map_relNorm`: if the norm of every element is the product of
+  its images under $`[B : A]` automorphisms, then the product of the images of an ideal under them
+  is the extension of its relative norm.
 -/
 
 public section
@@ -46,7 +50,7 @@ variable {A B : Type*} [CommRing A] [IsDedekindDomain A]
   [CommRing B] [IsDedekindDomain B] [Algebra A B] [Module.Finite A B]
   [Module.IsTorsionFree A B]
 
-/-- **A containment of ideals with equal relative norms is an equality.** -/
+/-- *A containment of ideals with equal relative norms is an equality.* -/
 theorem eq_of_le_of_relNorm_eq {I J : Ideal B} (hIJ : I ≤ J)
     (hnorm : relNorm A I = relNorm A J) : I = J := by
   rcases eq_or_ne J ⊥ with rfl | hJ
@@ -57,10 +61,11 @@ theorem eq_of_le_of_relNorm_eq {I J : Ideal B} (hIJ : I ≤ J)
   rw [map_mul, mul_eq_left₀ (by simpa using hJ), one_eq_top, ← top_le_iff] at hnorm
   rw [comap_eq_top_iff.mp (top_le_iff.mp (hnorm.trans (relNorm_le_comap A C))), mul_top]
 
-/-- **Prime divisors of a relative norm are exactly the primes lying below prime divisors.**
+/-- *Prime divisors of a relative norm are exactly the primes lying below prime divisors.*
 
-For a prime ideal `p` of `A` and an ideal `I` of `B`, `p` divides the relative norm of `I` if and
-only if some prime ideal of `B` lying over `p` divides `I`. -/
+For a prime ideal {lean}`p` of {lean}`A` and an ideal {lean}`I` of {lean}`B`, {lean}`p` divides the
+relative norm of {lean}`I` if and only if some prime ideal of {lean}`B` lying over {lean}`p` divides
+{lean}`I`. -/
 theorem dvd_relNorm_iff_exists_liesOver_dvd {p : Ideal A} [p.IsPrime] {I : Ideal B} :
     p ∣ relNorm A I ↔ ∃ P : p.primesOver B, (P : Ideal B) ∣ I := by
   refine ⟨fun h ↦ ?_, fun ⟨P, hPI⟩ ↦ ?_⟩
@@ -88,8 +93,8 @@ theorem dvd_relNorm_iff_exists_liesOver_dvd {p : Ideal A} [p.IsPrime] {I : Ideal
     exact dvd_iff_le.mpr ((relNorm_mono A (le_of_dvd hPI)).trans <|
       (relNorm_le_comap A _).trans_eq (over_def (P : Ideal B) p).symm)
 
-/-- **Over a prime ideal all of whose primes above it have inertia degree one, the relative norm
-of each prime above it is that prime ideal.** This is `N(P) = p ^ f(P ∣ p)` when every `f` is `1`,
+/-- *Over a prime ideal all of whose primes above it have inertia degree one, the relative norm of
+each prime above it is that prime ideal.* This is $`N(P) = p^f(P \mid p)` when every $`f` is $`1`,
 with no separability or Galois hypothesis on the extension. -/
 theorem relNorm_eq_of_forall_inertiaDeg_eq_one {p : Ideal A}
     (hf : ∀ Q ∈ p.primesOver B, Q.inertiaDeg A = 1) (P : Ideal B) [P.IsPrime] [P.LiesOver p] :
@@ -133,10 +138,11 @@ theorem relNorm_eq_of_forall_inertiaDeg_eq_one {p : Ideal A}
     (Set.mem_toFinset.mpr hP)
   rw [hs P hP, ← Nat.eq_of_mul_eq_mul_right (ramificationIdx_pos A P) key, pow_one]
 
-/-- **The product of the conjugates of an ideal is its extended relative norm.** Let `τ i`, for
-`i ∈ s`, be `#s = [B : A]` algebra automorphisms of `B` over `A` such that the norm of every
-element of `B` is the product of its images under them, as for the Galois group of a Galois
-extension. Then the product of the ideals `τ i (I)` is the extension to `B` of `relNorm A I`. -/
+/-- *The product of the conjugates of an ideal is its extended relative norm.* Let $`\tau i`, for
+$`i \in s`, be $`\#s = [B : A]` algebra automorphisms of {lean}`B` over {lean}`A` such that the norm
+of every element of {lean}`B` is the product of its images under them, as for the Galois group of a
+Galois extension. Then the product of the ideals $`\tau i (I)` is the extension to {lean}`B` of
+{lean}`relNorm A I`. -/
 theorem prod_map_algEquiv_eq_map_relNorm {ι : Type*} {s : Finset ι} {τ : ι → B ≃ₐ[A] B}
     (hcard : s.card = Module.finrank A B)
     (hτ : ∀ x, algebraMap A B (Algebra.intNorm A B x) = ∏ i ∈ s, τ i x) (I : Ideal B) :

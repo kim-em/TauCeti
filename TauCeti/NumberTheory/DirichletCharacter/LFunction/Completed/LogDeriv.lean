@@ -8,23 +8,26 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Gamma.LogDeriv.Bound
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives of completed Dirichlet L-functions
 
-The archimedean factor of a Dirichlet character `χ` has the logarithmic derivative of `Γℝ` at
-`s + a`, where `a` is `0` for even and `1` for odd characters; off its poles this is
-`ψ((s + a)/2)/2 − ½ log π`. On each compact subset of the positive half-plane these logarithmic
-derivatives are bounded by one constant for all characters of all moduli, and on the real interval
-`[1, 2]` their norm is bounded explicitly by `TauCeti.gammaLogDerivBound`.
+The archimedean factor of a Dirichlet character $`\chi` has the logarithmic derivative of
+$`\Gamma_{\mathbb{R}}` at $`s + a`, where $`a` is $`0` for even and $`1` for odd characters; off its
+poles this is $`\psi((s + a)/2)/2 - \tfrac{1}{2} \log \pi`. On each compact subset of the positive
+half-plane these logarithmic derivatives are bounded by one constant for all characters of all
+moduli, and on the real interval $`[1, 2]` their norm is bounded explicitly by
+{name}`TauCeti.gammaLogDerivBound`.
 
-Away from the poles of the completed function and the zeros of `L(χ, ·)`, the logarithmic
-derivative of Mathlib's completed function `Λ(χ, s)` is the sum of those of the archimedean
-factor and of `L(χ, s)`.
+Away from the poles of the completed function and the zeros of $`L(\chi, \cdot)`, the logarithmic
+derivative of Mathlib's completed function $`\Lambda(\chi, s)` is the sum of those of the
+archimedean factor and of $`L(\chi, s)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapters 12 and 14.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I* (2006), §10.2.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapters 12 and 14.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_ (2006), §10.2.
 -/
 
 public section
@@ -48,7 +51,8 @@ theorem Odd.logDeriv_gammaFactor {χ : DirichletCharacter ℂ N} (ho : χ.Odd) (
     logDeriv_apply, logDeriv_apply, deriv_comp_add_const]
 
 open scoped Classical in
-/-- The logarithmic derivative of the archimedean factor is that of `Γℝ` at the parity shift. -/
+/-- The logarithmic derivative of the archimedean factor is that of $`\Gamma_{\mathbb{R}}` at the
+parity shift. -/
 theorem logDeriv_gammaFactor (s : ℂ) :
     logDeriv χ.gammaFactor s = logDeriv Gammaℝ (s + if χ.Even then 0 else 1) := by
   rcases χ.even_or_odd with he | ho
@@ -70,14 +74,14 @@ theorem logDeriv_gammaFactor_eq_digamma {s : ℂ} (hs : χ.gammaFactor s ≠ 0) 
 
 open scoped Classical in
 /-- The distance from zero to the first strictly negative pole of the archimedean factor:
-`2` for an even character and `1` for an odd character. -/
+$`2` for an even character and $`1` for an odd character. -/
 noncomputable def gammaPoleOffset : ℝ := if χ.Even then 2 else 1
 
-/-- The first strictly negative gamma pole of an even character is at `-2`. -/
+/-- The first strictly negative gamma pole of an even character is at $`-2`. -/
 theorem gammaPoleOffset_of_even (he : χ.Even) : χ.gammaPoleOffset = 2 := by
   simp [gammaPoleOffset, he]
 
-/-- The first strictly negative gamma pole of an odd character is at `-1`. -/
+/-- The first strictly negative gamma pole of an odd character is at $`-1`. -/
 theorem gammaPoleOffset_of_odd (ho : χ.Odd) : χ.gammaPoleOffset = 1 := by
   simp [gammaPoleOffset, ho.not_even]
 
@@ -88,7 +92,7 @@ theorem gammaPoleOffset_pos : 0 < χ.gammaPoleOffset := by
   · rw [χ.gammaPoleOffset_of_odd ho]; exact zero_lt_one
 
 /-- Away from the poles, shifting the real gamma factor by the first negative pole's offset
-`a` puts the contribution of the possible pole at the origin into `(a - 1) / s`. -/
+$`a` puts the contribution of the possible pole at the origin into $`(a - 1) / s`. -/
 theorem logDeriv_gammaFactor_eq_logDeriv_Gammaℝ_add_sub_div {s : ℂ} (hs : χ.gammaFactor s ≠ 0) :
     logDeriv χ.gammaFactor s = logDeriv Gammaℝ (s + χ.gammaPoleOffset) -
       ((χ.gammaPoleOffset : ℂ) - 1) / s := by
@@ -118,8 +122,8 @@ theorem exists_norm_logDeriv_gammaFactor_le (K : Set ℂ) (hK : IsCompact K)
   · rw [ho.logDeriv_gammaFactor]
     exact hC (s + 1) (.inr ⟨s, hs, rfl⟩)
 
-/-- For `σ ∈ [1, 2]`, the logarithmic derivative of the archimedean factor of any Dirichlet
-character has norm at most `TauCeti.gammaLogDerivBound`. -/
+/-- For $`\sigma \in [1, 2]`, the logarithmic derivative of the archimedean factor of any Dirichlet
+character has norm at most {name}`TauCeti.gammaLogDerivBound`. -/
 theorem norm_logDeriv_gammaFactor_ofReal_le {σ : ℝ} (hσ : σ ∈ Set.Icc 1 2) :
     ‖logDeriv χ.gammaFactor σ‖ ≤ TauCeti.gammaLogDerivBound := by
   rcases χ.even_or_odd with he | ho
@@ -130,14 +134,14 @@ theorem norm_logDeriv_gammaFactor_ofReal_le {σ : ℝ} (hσ : σ ∈ Set.Icc 1 2
 
 variable [NeZero N]
 
-/-- Away from the exceptional point `s = 0` at level one, a nonzero L-value implies that
+/-- Away from the exceptional point $`s = 0` at level one, a nonzero L-value implies that
 both the completed L-value and the archimedean factor are nonzero. -/
 theorem completedLFunction_ne_zero_and_gammaFactor_ne_zero {s : ℂ} (hs₀ : s ≠ 0 ∨ N ≠ 1)
     (hL : χ.LFunction s ≠ 0) : χ.completedLFunction s ≠ 0 ∧ χ.gammaFactor s ≠ 0 := by
   rwa [χ.LFunction_eq_completed_div_gammaFactor s hs₀, div_ne_zero_iff] at hL
 
-/-- Away from the poles of the completed function and the zeros of `L(χ, ·)`, its logarithmic
-derivative splits into its archimedean and ordinary L-function parts. -/
+/-- Away from the poles of the completed function and the zeros of $`L(\chi, \cdot)`, its
+logarithmic derivative splits into its archimedean and ordinary L-function parts. -/
 theorem logDeriv_completedLFunction {s : ℂ} (hs₀ : s ≠ 0 ∨ N ≠ 1) (hs₁ : s ≠ 1 ∨ χ ≠ 1)
     (hL : χ.LFunction s ≠ 0) :
     logDeriv χ.completedLFunction s = logDeriv χ.gammaFactor s + logDeriv χ.LFunction s := by

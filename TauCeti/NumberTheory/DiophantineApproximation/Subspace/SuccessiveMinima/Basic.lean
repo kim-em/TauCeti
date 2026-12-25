@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.ApproximationDomain
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.SuccessiveMinima
 
+set_option doc.verso true
+
 /-!
 # Basic properties of successive minima of an approximation domain
 
@@ -26,12 +28,13 @@ namespace TauCeti.NumberField
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
 open scoped Pointwise in
-/-- **A family realizing the successive minima of an approximation domain.** For forms
-independent at the infinite places and at `S₀` and a level `Q > 0`, there are `card ι` linearly
-independent vectors `x l` of the lattice `approxModule S₀ L c Q` whose mixed embeddings lie in the
-dilate of `approxBody L c Q` by the `l`-th successive minimum over `K`. Read at the infinite places
-with `TauCeti.NumberField.mixedEmbedding_mem_smul_approxBody_iff`, this is
-`v (L v i (x l)) ≤ μ l · Q ^ c v i`. -/
+/-- *A family realizing the successive minima of an approximation domain.* For forms independent at
+the infinite places and at {lean}`S₀` and a level $`Q > 0`, there are $`\operatorname{card} \iota`
+linearly independent vectors $`x(l)` of the lattice {lean}`approxModule S₀ L c Q` whose mixed
+embeddings lie in the dilate of {lean}`approxBody L c Q` by the $`l`-th successive minimum over
+{lean}`K`. Read at the infinite places with
+{name}`TauCeti.NumberField.mixedEmbedding_mem_smul_approxBody_iff`, this is
+$`v(L(v, i)(x(l))) \le \mu(l) \cdot Q^{c(v, i)}`. -/
 theorem exists_linearIndependent_mem_smul_successiveMinimum_approx
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -48,8 +51,9 @@ theorem exists_linearIndependent_mem_smul_successiveMinimum_approx
   rw [hcoe] at hxB
   exact ⟨x, hx, hxB⟩
 
-/-- Below `card ι`, the successive minima over `K` of an approximation domain of positive level,
-with forms independent at the infinite places and at `S₀`, are positive. -/
+/-- Below $`\operatorname{card} \iota`, the successive minima over {lean}`K` of an approximation
+domain of positive level, with forms independent at the infinite places and at {lean}`S₀`, are
+positive. -/
 theorem successiveMinimum_approx_pos {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -61,8 +65,8 @@ theorem successiveMinimum_approx_pos {S₀ : Finset (FinitePlace K)}
   obtain ⟨B, hcoe, hB⟩ := exists_convexBody_eq_approxBody hLInf c hQ
   simpa only [hcoe] using (approxModule S₀ L c Q).successiveMinimum_pos hB hl
 
-/-- Below `#ι`, the successive minima over `K` of an approximation domain of positive level are
-nondecreasing. -/
+/-- Below {lean}`Fintype.card ι`, the successive minima over {lean}`K` of an approximation domain of
+positive level are nondecreasing. -/
 theorem monotoneOn_successiveMinimum_approx {S₀ : Finset (FinitePlace K)}
     {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLinf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

@@ -11,52 +11,59 @@ import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.Prime
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
 import TauCeti.NumberTheory.NumberField.Quadratic.ClassNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integer points of the Heegner quartic `y² = 2u(u³ + 1)`
+# The integer points of the Heegner quartic $`y^2 = 2u(u^3 + 1)`
 
-In Heegner's and Stark's proof of the class number one theorem, the values of `γ₂` at the CM
+In Heegner's and Stark's proof of the class number one theorem, the values of $`\gamma_2` at the CM
 points of class number one are read off from the integer points of the quartic
 
-  `y² = 2u(u³ + 1)`
+  $`y^2 = 2u(u^3 + 1)`
 
-(see `TauCeti.tschirnhausPolynomial_X_pow_four_eq_iff`). This file determines these points: they
-are `(u, y) = (-1, 0), (0, 0), (1, ±2), (2, ±6)`. Consequently the integer cubics whose
-fourth-power cubic is `X³ - γ X - 16` are twelve explicit cubics, and `γ` is one of
-`0, -32, -96, -960, -5280, -640320`.
+(see {name}`TauCeti.tschirnhausPolynomial_X_pow_four_eq_iff`). This file determines these points:
+they are $`(u, y) = (-1, 0), (0, 0), (1, \pm2), (2, \pm6)`. Consequently the integer cubics whose
+fourth-power cubic is $`X^3 - \gamma X - 16` are twelve explicit cubics, and $`\gamma` is one of
+$`0, -32, -96, -960, -5280, -640320`.
 
-The proof is a descent through coprime factorizations. The factors `u` and `u³ + 1` are coprime,
-so after removing the powers of `2` each of them is a square up to sign. This leaves three
+The proof is a descent through coprime factorizations. The factors $`u` and $`u^3 + 1` are coprime,
+so after removing the powers of $`2` each of them is a square up to sign. This leaves three
 equations in which a sixth power appears:
 
-* `x³ = 2 y² + 1` forces `y = 0`. In `ℤ[√-2]`, a principal ideal domain whose only units are
-  `±1`, the coprime factors of `(1 + y √-2)(1 - y √-2) = x³` are cubes, and comparing rational
-  parts in `1 + y √-2 = (p + q √-2)³` gives `p (p² - 6 q²) = 1`, hence `q = 0`.
-* `m⁶ + 1 = 2 s²` forces `m² = 1`, because the odd coprime factor `m⁴ - m² + 1` of `m⁶ + 1` must
-  be a square, and it lies strictly between `(m² - 1)²` and `(m²)²` once `m² > 1`.
-* `s² = 8 m⁶ + 1` forces `m = 0` or `m² = 1`. Writing `s = 4 β + 1` gives
-  `β (2 β + 1) = m⁶` with coprime factors, so both are sixth powers up to sign, and the two
-  previous equations apply.
+* $`x^3 = 2 y^2 + 1` forces $`y = 0`. In $`\mathbb{Z}[\sqrt{-}2]`, a principal ideal domain whose
+  only units are $`\pm1`, the coprime factors of $`(1 + y \sqrt{-}2)(1 - y \sqrt{-}2) = x^3` are
+  cubes, and comparing rational parts in $`1 + y \sqrt{-}2 = (p + q \sqrt{-}2)^3` gives
+  $`p (p^2 - 6 q^2) = 1`, hence $`q = 0`.
+* $`m^6 + 1 = 2 s^2` forces $`m^2 = 1`, because the odd coprime factor $`m^4 - m^2 + 1` of
+  $`m^6 + 1` must be a square, and it lies strictly between $`(m^2 - 1)^2` and $`(m^2)^2` once
+  $`m^2 > 1`.
+* $`s^2 = 8 m^6 + 1` forces $`m = 0` or $`m^2 = 1`. Writing $`s = 4 \beta + 1` gives
+  $`\beta (2 \beta + 1) = m^6` with coprime factors, so both are sixth powers up to sign, and the
+  two previous equations apply.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_pow_three_eq_two_mul_sq_add_one`: every integer solution of
-  `x³ = 2 y² + 1` has `y = 0`.
-* `TauCeti.sq_eq_one_of_pow_six_add_one_eq_two_mul_sq` and
-  `TauCeti.eq_zero_or_sq_eq_one_of_sq_eq_eight_mul_pow_six_add_one`: the integer solutions of
-  `m⁶ + 1 = 2 s²` have `m² = 1`, and those of `s² = 8 m⁶ + 1` have `m = 0` or `m² = 1`.
-* `TauCeti.sq_eq_two_mul_mul_pow_three_add_one_iff`: the integer points of `y² = 2u(u³ + 1)` are
-  exactly `(-1, 0), (0, 0), (1, ±2), (2, ±6)`.
-* `TauCeti.mem_of_tschirnhausPolynomial_X_pow_four_eq` and
-  `TauCeti.mem_image_intCast_of_tschirnhausPolynomial_X_pow_four_eq`: the integer cubics whose
-  fourth-power cubic is `X³ - γ X - 16`, and the six possible values of `γ`.
+* {forward}`TauCeti.eq_zero_of_pow_three_eq_two_mul_sq_add_one`: every integer solution of
+  $`x^3 = 2 y^2 + 1` has $`y = 0`.
+* {forward}`TauCeti.sq_eq_one_of_pow_six_add_one_eq_two_mul_sq` and
+  {forward}`TauCeti.eq_zero_or_sq_eq_one_of_sq_eq_eight_mul_pow_six_add_one`: the integer solutions
+  of $`m^6 + 1 = 2 s^2` have $`m^2 = 1`, and those of $`s^2 = 8 m^6 + 1` have $`m = 0` or
+  $`m^2 = 1`.
+* {forward}`TauCeti.sq_eq_two_mul_mul_pow_three_add_one_iff`: the integer points of
+  $`y^2 = 2u(u^3 + 1)` are exactly $`(-1, 0), (0, 0), (1, \pm2), (2, \pm6)`.
+* {forward}`TauCeti.mem_of_tschirnhausPolynomial_X_pow_four_eq` and
+  {forward}`TauCeti.mem_image_intCast_of_tschirnhausPolynomial_X_pow_four_eq`: the integer cubics
+  whose fourth-power cubic is $`X^3 - \gamma X - 16`, and the six possible values of $`\gamma`.
 
 ## References
 
-* H. M. Stark, *On the “gap” in a theorem of Heegner*, J. Number Theory 1 (1969), 16–27.
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §5.
-* L. J. Mordell, *Diophantine Equations*, Academic Press, 1969 (equations `y² = x³ + k` by
-  factorization in imaginary quadratic fields, as for `x³ = 2 y² + 1` in `ℤ[√-2]`).
+* H. M. Stark, _On the “gap” in a theorem of Heegner_, J. Number Theory 1 (1969), 16–27.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §5.
+* L. J. Mordell, _Diophantine Equations_, Academic Press, 1969 (equations $`y^2 = x^3 + k` by
+  factorization in imaginary quadratic fields, as for $`x^3 = 2 y^2 + 1` in
+  $`\mathbb{Z}[\sqrt{-}2]`).
 -/
 
 public section
@@ -65,7 +72,7 @@ open Polynomial QuadraticAlgebra
 
 namespace TauCeti
 
-/-- In `ℤ[√-2]`, the element `1 + y √-2` is a cube only when `y = 0`. -/
+/-- In $`\mathbb{Z}[\sqrt{-}2]`, the element $`1 + y \sqrt{-}2` is a cube only when $`y = 0`. -/
 private theorem eq_zero_of_pow_three_eq_mk_one {y : ℤ} {ε : QuadraticAlgebra ℤ (-2) 0}
     (h : ε ^ 3 = ⟨1, y⟩) : y = 0 := by
   -- Write `ε = p + q √-2`; the real part of `ε³` is `p (p² - 6 q²) = 1`, so `p = ±1`.
@@ -81,7 +88,7 @@ private theorem eq_zero_of_pow_three_eq_mk_one {y : ℤ} {ε : QuadraticAlgebra 
     linarith
   · omega
 
-/-- **The equation `x³ = 2 y² + 1`.** Every integer solution has `y = 0`, so `(x, y) = (1, 0)` is
+/-- *The equation $`x^3 = 2 y^2 + 1`.* Every integer solution has $`y = 0`, so $`(x, y) = (1, 0)` is
 the only one. -/
 theorem eq_zero_of_pow_three_eq_two_mul_sq_add_one {x y : ℤ} (h : x ^ 3 = 2 * y ^ 2 + 1) :
     y = 0 := by
@@ -127,7 +134,7 @@ theorem eq_zero_of_pow_three_eq_two_mul_sq_add_one {x y : ℤ} (h : x ^ 3 = 2 * 
     rw [mul_pow, pow_succ (u : QuadraticAlgebra ℤ (-2) 0) 2, hu2, one_mul, hu]
   exact eq_zero_of_pow_three_eq_mk_one hcube
 
-/-- **The equation `m⁶ + 1 = 2 s²`.** Every integer solution has `m² = 1`. -/
+/-- *The equation $`m^6 + 1 = 2 s^2`.* Every integer solution has $`m^2 = 1`. -/
 theorem sq_eq_one_of_pow_six_add_one_eq_two_mul_sq {m s : ℤ} (h : m ^ 6 + 1 = 2 * s ^ 2) :
     m ^ 2 = 1 := by
   obtain ⟨k, hk⟩ : Odd m := by
@@ -166,7 +173,7 @@ theorem sq_eq_one_of_pow_six_add_one_eq_two_mul_sq {m s : ℤ} (h : m ^ 6 + 1 = 
     omega
   · nlinarith [sq_nonneg q, mul_nonneg (sq_nonneg m) (sub_nonneg.2 hm1)]
 
-/-- **The equation `s² = 8 m⁶ + 1`.** Every integer solution has `m = 0` or `m² = 1`. -/
+/-- *The equation $`s^2 = 8 m^6 + 1`.* Every integer solution has $`m = 0` or $`m^2 = 1`. -/
 theorem eq_zero_or_sq_eq_one_of_sq_eq_eight_mul_pow_six_add_one {m s : ℤ}
     (h : s ^ 2 = 8 * m ^ 6 + 1) : m = 0 ∨ m ^ 2 = 1 := by
   have hs : Odd s := by
@@ -212,8 +219,8 @@ theorem eq_zero_or_sq_eq_one_of_sq_eq_eight_mul_pow_six_add_one {m s : ℤ}
     refine .inr ((pow_eq_one_iff_of_nonneg (sq_nonneg m) (by norm_num : 3 ≠ 0)).1 ?_)
     linear_combination -hprod
 
-/-- The even case `u = 2 w` of the Heegner quartic: `w (8 w³ + 1)` is a square only for
-`w = 0, 1`. -/
+/-- The even case $`u = 2 w` of the Heegner quartic: $`w (8 w^3 + 1)` is a square only for
+$`w = 0, 1`. -/
 private theorem eq_zero_or_eq_one_of_mul_eight_mul_pow_three_add_one_eq_sq {w t : ℤ}
     (h : w * (8 * w ^ 3 + 1) = t ^ 2) : w = 0 ∨ w = 1 := by
   -- The factors `w` and `8 w³ + 1` are coprime, so both are squares up to sign.
@@ -234,8 +241,8 @@ private theorem eq_zero_or_eq_one_of_mul_eight_mul_pow_three_add_one_eq_sq {w t 
     exfalso
     rcases Int.even_or_odd s with ⟨j, rfl⟩ | ⟨j, rfl⟩ <;> ring_nf at hs <;> omega
 
-/-- The odd case of the Heegner quartic: if `u³ + 1 = 2 v` and `u v` is a square, then
-`u = ±1`. -/
+/-- The odd case of the Heegner quartic: if $`u^3 + 1 = 2 v` and {lean}`u * v` is a square, then
+$`u = \pm1`. -/
 private theorem eq_neg_one_or_eq_one_of_mul_eq_sq {u v t : ℤ} (hv : u ^ 3 + 1 = 2 * v)
     (h : u * v = t ^ 2) : u = -1 ∨ u = 1 := by
   -- The factors `u` and `v` are coprime, so both are squares up to sign.
@@ -266,8 +273,8 @@ private theorem eq_neg_one_or_eq_one_of_mul_eq_sq {u v t : ℤ} (hv : u ^ 3 + 1 
       rw [this] at hs
       linear_combination -hv - 2 * hs
 
-/-- **The integer points of the Heegner quartic.** The integer solutions of `y² = 2u(u³ + 1)` are
-exactly `(u, y) = (-1, 0), (0, 0), (1, ±2), (2, ±6)`. -/
+/-- *The integer points of the Heegner quartic.* The integer solutions of $`y^2 = 2u(u^3 + 1)` are
+exactly $`(u, y) = (-1, 0), (0, 0), (1, \pm2), (2, \pm6)`. -/
 theorem sq_eq_two_mul_mul_pow_three_add_one_iff {u y : ℤ} :
     y ^ 2 = 2 * u * (u ^ 3 + 1) ↔
       (u, y) ∈ ({(-1, 0), (0, 0), (1, 2), (1, -2), (2, 6), (2, -6)} : Finset (ℤ × ℤ)) := by
@@ -298,9 +305,9 @@ theorem sq_eq_two_mul_mul_pow_three_add_one_iff {u y : ℤ} :
       (mul_left_cancel₀ (two_ne_zero (α := ℤ)) (by linear_combination -ht - u * hv)) with
       rfl | rfl <;> simp
 
-/-- **The integer cubics with fourth-power cubic `X³ - γ X - 16`.** If the Tschirnhaus transform
-by `X⁴` of `X³ + a X² + b X + c`, with `a, b, c ∈ ℤ`, is `X³ - γ X - 16`, then `(a, b, c)` is one of
-twelve explicit triples. -/
+/-- *The integer cubics with fourth-power cubic $`X^3 - \gamma X - 16`.* If the Tschirnhaus
+transform by $`X^4` of $`X^3 + a X^2 + b X + c`, with $`a, b, c \in \mathbb{Z}`, is
+$`X^3 - \gamma X - 16`, then $`(a, b, c)` is one of twelve explicit triples. -/
 theorem mem_of_tschirnhausPolynomial_X_pow_four_eq {R : Type*} [CommRing R] [CharZero R]
     {a b c : ℤ} {γ : R}
     (h : tschirnhausPolynomial (X ^ 3 + C (a : R) * X ^ 2 + C (b : R) * X + C (c : R)) (X ^ 4) =
@@ -315,9 +322,10 @@ theorem mem_of_tschirnhausPolynomial_X_pow_four_eq {R : Type*} [CommRing R] [Cha
     rcases this with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     decide
 
-/-- **The six values of `γ`.** If the Tschirnhaus transform by `X⁴` of an integer cubic
-`X³ + a X² + b X + c` is `X³ - γ X - 16`, then `γ` is one of `0, -32, -96, -960, -5280, -640320`.
-These are the values of `γ₂` at the CM points of discriminants `-3, -11, -19, -43, -67, -163`. -/
+/-- *The six values of {lean}`γ`.* If the Tschirnhaus transform by $`X^4` of an integer cubic
+$`X^3 + a X^2 + b X + c` is $`X^3 - \gamma X - 16`, then {lean}`γ` is one of
+$`0, -32, -96, -960, -5280, -640320`. These are the values of $`\gamma_2` at the CM points of
+discriminants $`-3, -11, -19, -43, -67, -163`. -/
 theorem mem_image_intCast_of_tschirnhausPolynomial_X_pow_four_eq {R : Type*} [CommRing R]
     [CharZero R] {a b c : ℤ} {γ : R}
     (h : tschirnhausPolynomial (X ^ 3 + C (a : R) * X ^ 2 + C (b : R) * X + C (c : R)) (X ^ 4) =

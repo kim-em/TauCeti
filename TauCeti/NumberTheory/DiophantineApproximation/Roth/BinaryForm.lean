@@ -12,57 +12,64 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Roth.Theorem
 import TauCeti.Data.Int.MaxAbs
 import TauCeti.RingTheory.Polynomial.BinaryForm
 import TauCeti.RingTheory.Algebraic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roth's theorem for binary forms
 
-Let `F ∈ ℤ[X₀, X₁]` be a binary form of degree `d` with no squared linear factor over `ℂ`. Roth's
-theorem gives the **Thue–Roth inequality**: for every `κ > 2` there is `c > 0` with
+Let $`F \in \mathbb{Z}[X_0, X_1]` be a binary form of degree $`d` with no squared linear factor over
+$`\mathbb{C}`. Roth's theorem gives the *Thue–Roth inequality*: for every $`\kappa > 2` there is
+$`c > 0` with
 
-`|F(x, y)| ≥ c max(|x|, |y|) ^ (d - κ)` whenever `x, y ∈ ℤ` and `F(x, y) ≠ 0`.
+$`|F(x, y)| \ge c \max(|x|, |y|)^{d - \kappa}` whenever $`x, y \in \mathbb{Z}` and $`F(x, y) \ne 0`.
 
-Over `ℂ`, `F = a ∏ᵢ Lᵢ` is a product of `d` pairwise non-proportional linear forms, each `X₁` or
-`X₀ - α X₁` with `α` algebraic (`MvPolynomial.IsHomogeneous.exists_linear_factors`). At an integer
-point `(x, y)` with `M = max(|x|, |y|)`:
+Over $`\mathbb{C}`, $`F = a \prod_i L_i` is a product of $`d` pairwise non-proportional linear
+forms, each $`X_1` or $`X_0 - \alpha X_1` with $`\alpha` algebraic
+({name}`MvPolynomial.IsHomogeneous.exists_linear_factors`). At an integer point $`(x, y)` with
+$`M = \max(|x|, |y|)`:
 
-* by Cramer's rule, two non-proportional forms cannot both be much smaller than `M`
-  (`TauCeti.norm_det_mul_max_norm_le`), so all forms but the smallest one are at least `c M`
-  (`TauCeti.exists_pos_mul_max_norm_le_norm_of_pairwise`);
-* by Roth's theorem for `α`, the smallest one is still at least `c M ^ (1 - κ)`
-  (`IsAlgebraic.exists_pos_mul_max_abs_rpow_le_norm_sub_mul`).
+* by Cramer's rule, two non-proportional forms cannot both be much smaller than $`M`
+  ({name}`TauCeti.norm_det_mul_max_norm_le`), so all forms but the smallest one are at least $`c M`
+  ({name}`TauCeti.exists_pos_mul_max_norm_le_norm_of_pairwise`);
+* by Roth's theorem for $`\alpha`, the smallest one is still at least $`c M^{1 - \kappa}`
+  ({forward}`IsAlgebraic.exists_pos_mul_max_abs_rpow_le_norm_sub_mul`).
 
-Multiplying gives `|F(x, y)| ≥ c M ^ (d - 1) M ^ (1 - κ)`
-(`TauCeti.exists_pos_mul_max_abs_rpow_le_prod_norm`). Like Roth's theorem, the inequality is
-ineffective. For `d ≥ 3` it is the analytic input to Thue's theorem on the equations
-`F(x, y) = m` with `m ≠ 0`: choosing `2 < κ < d` bounds `max(|x|, |y|)` on the solutions of
-`0 < |F(x, y)| ≤ B`. An arbitrary binary form `F` such that `F(X, 1)` has at least three distinct
-complex zeros has such a divisor `G ∣ F` of degree at least `3`
-(`MvPolynomial.IsHomogeneous.exists_dvd_isHomogeneous_not_sq_dvd`), and `G(x, y)` divides
-`F(x, y)`, so Thue's theorem holds for `F` as well.
+Multiplying gives $`|F(x, y)| \ge c M^{d - 1} M^{1 - \kappa}`
+({forward}`TauCeti.exists_pos_mul_max_abs_rpow_le_prod_norm`). Like Roth's theorem, the inequality
+is ineffective. For $`d \ge 3` it is the analytic input to Thue's theorem on the equations
+$`F(x, y) = m` with $`m \ne 0`: choosing $`2 < \kappa < d` bounds $`\max(|x|, |y|)` on the solutions
+of $`0 < |F(x, y)| \le B`. An arbitrary binary form $`F` such that $`F(X, 1)` has at least three
+distinct complex zeros has such a divisor $`G \mid F` of degree at least $`3`
+({name}`MvPolynomial.IsHomogeneous.exists_dvd_isHomogeneous_not_sq_dvd`), and $`G(x, y)` divides
+$`F(x, y)`, so Thue's theorem holds for $`F` as well.
 
 ## Main results
 
-* `IsAlgebraic.exists_pos_mul_max_abs_rpow_le_norm_sub_mul`: Roth's theorem for the linear form
-  `x - α y`: `‖x - α y‖ ≥ c max(|x|, |y|) ^ (1 - κ)` for integers with `x ≠ α y`.
-* `TauCeti.exists_pos_mul_max_abs_rpow_le_prod_norm`: a product of pairwise non-proportional
-  linear forms satisfying such bounds is at least `c max(|x|, |y|) ^ (#T - κ)`.
-* `MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval`: the Thue–Roth inequality
-  for binary forms without squared linear factors.
-* `MvPolynomial.IsHomogeneous.finite_setOf_eval_ne_zero_and_abs_le`,
-  `MvPolynomial.IsHomogeneous.finite_setOf_eval_eq`: the Thue inequality `0 < |F(x, y)| ≤ B`
-  and Thue's equation `F(x, y) = m` with `m ≠ 0` have finitely many integer solutions, for such
-  forms of degree `d ≥ 3`.
-* `MvPolynomial.IsHomogeneous.finite_setOf_eval_ne_zero_and_abs_le_of_three_le_card_roots`,
-  `MvPolynomial.IsHomogeneous.finite_setOf_eval_eq_of_three_le_card_roots`: the same for binary
-  forms `F` such that `F(X, 1)` has at least three distinct complex zeros (Thue's theorem).
-* `TauCeti.finite_setOf_mul_pow_add_mul_pow_eq`: the binomial Thue equation `a x ^ n + c y ^ n = m`
-  with `n ≥ 3` and `a, c, m ≠ 0` has finitely many integer solutions.
+* {forward}`IsAlgebraic.exists_pos_mul_max_abs_rpow_le_norm_sub_mul`: Roth's theorem for the linear
+  form $`x - \alpha y`: $`\|x - \alpha y\| \ge c \max(|x|, |y|)^{1 - \kappa}` for integers with
+  $`x \ne \alpha y`.
+* {forward}`TauCeti.exists_pos_mul_max_abs_rpow_le_prod_norm`: a product of pairwise
+  non-proportional linear forms satisfying such bounds is at least
+  $`c \max(|x|, |y|)^{\#T - \kappa}`.
+* {forward}`MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval`: the Thue–Roth
+  inequality for binary forms without squared linear factors.
+* {forward}`MvPolynomial.IsHomogeneous.finite_setOf_eval_ne_zero_and_abs_le`,
+  {forward}`MvPolynomial.IsHomogeneous.finite_setOf_eval_eq`: the Thue inequality
+  $`0 < |F(x, y)| \le B` and Thue's equation $`F(x, y) = m` with $`m \ne 0` have finitely many
+  integer solutions, for such forms of degree $`d \ge 3`.
+* {forward}`MvPolynomial.IsHomogeneous.finite_setOf_eval_ne_zero_and_abs_le_of_three_le_card_roots`,
+  {forward}`MvPolynomial.IsHomogeneous.finite_setOf_eval_eq_of_three_le_card_roots`: the same for
+  binary forms $`F` such that $`F(X, 1)` has at least three distinct complex zeros (Thue's theorem).
+* {forward}`TauCeti.finite_setOf_mul_pow_add_mul_pow_eq`: the binomial Thue equation
+  $`a x^n + c y^n = m` with $`n \ge 3` and $`a, c, m \ne 0` has finitely many integer solutions.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Theorem 6.3 and
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Theorem 6.3 and
   Corollary 6.4.
-* A. Thue, *Über Annäherungswerte algebraischer Zahlen*, J. Reine Angew. Math. 135 (1909),
+* A. Thue, _Über Annäherungswerte algebraischer Zahlen_, J. Reine Angew. Math. 135 (1909),
   284–305.
 -/
 
@@ -72,8 +79,9 @@ open Filter Finset Height Polynomial Real Topology
 
 namespace TauCeti
 
-/-- **Roth's theorem for a linear form.** If `α ∈ ℂ` is algebraic and `κ > 2`, then there is
-`c > 0` with `‖x - α y‖ ≥ c max(|x|, |y|) ^ (1 - κ)` for all integers `x`, `y` with `x ≠ α y`. -/
+/-- *Roth's theorem for a linear form.* If $`\alpha \in \mathbb{C}` is algebraic and $`\kappa > 2`,
+then there is $`c > 0` with $`\|x - \alpha y\| \ge c \max(|x|, |y|)^{1 - \kappa}` for all integers
+$`x`, $`y` with $`x \ne \alpha y`. -/
 theorem _root_.IsAlgebraic.exists_pos_mul_max_abs_rpow_le_norm_sub_mul {α : ℂ}
     (hα : IsAlgebraic ℚ α) {κ : ℝ} (hκ : 2 < κ) :
     ∃ c : ℝ, 0 < c ∧ ∀ x y : ℤ, (x : ℂ) - α * y ≠ 0 →
@@ -100,10 +108,11 @@ theorem _root_.IsAlgebraic.exists_pos_mul_max_abs_rpow_le_norm_sub_mul {α : ℂ
     gcongr
     exact min_le_right _ _
 
-/-- Let `ℓ.1 x + ℓ.2 y`, `ℓ ∈ T`, be pairwise non-proportional complex linear forms, each bounded
-below by `c max(|x|, |y|) ^ (1 - κ)` at the integer points where it does not vanish, for some
-`κ ≥ 0`. Then there is `c > 0` with `∏_{ℓ ∈ T} ‖ℓ.1 x + ℓ.2 y‖ ≥ c max(|x|, |y|) ^ (#T - κ)` at
-every integer point where no form vanishes. -/
+/-- Let $`\ell_1 x + \ell_2 y`, $`\mathcal{l} \in T`, be pairwise non-proportional complex linear
+forms, each bounded below by $`c \max(|x|, |y|)^{1 - \kappa}` at the integer points where it does
+not vanish, for some $`\kappa \ge 0`. Then there is $`c > 0` with
+$`\prod_{\ell \in T} \|\ell_1 x + \ell_2 y\| \ge c \max(|x|, |y|)^{\#T - \kappa}` at every integer
+point where no form vanishes. -/
 theorem exists_pos_mul_max_abs_rpow_le_prod_norm {T : Finset (ℂ × ℂ)}
     (hT : (T : Set (ℂ × ℂ)).Pairwise fun ℓ ℓ' ↦ ℓ.1 * ℓ'.2 - ℓ.2 * ℓ'.1 ≠ 0) {κ : ℝ}
     (hκ : 0 ≤ κ) (hL : ∀ ℓ ∈ T, ∃ c : ℝ, 0 < c ∧ ∀ x y : ℤ, ℓ.1 * x + ℓ.2 * y ≠ 0 →
@@ -152,10 +161,11 @@ theorem exists_pos_mul_max_abs_rpow_le_prod_norm {T : Finset (ℂ × ℂ)}
         ring
     _ ≤ _ := mul_le_mul (hcL ℓ₀ hℓ₀ x y (hxy ℓ₀ hℓ₀)) hrest (by positivity) (norm_nonneg _)
 
-/-- **The Thue–Roth inequality for binary forms** (Evertse, Theorem 6.3). Let `F ∈ ℤ[X₀, X₁]` be
-a binary form of degree `d` with no squared linear factor over `ℂ`, and let `κ > 2`. Then there
-is `c > 0` with `|F(x, y)| ≥ c max(|x|, |y|) ^ (d - κ)` for all integers `x`, `y` with
-`F(x, y) ≠ 0`. The proof is ineffective: it gives no value of `c`. -/
+/-- *The Thue–Roth inequality for binary forms* (Evertse, Theorem 6.3). Let
+$`F \in \mathbb{Z}[X_0, X_1]` be a binary form of degree {lean}`d` with no squared linear factor
+over $`\mathbb{C}`, and let $`\kappa > 2`. Then there is $`c > 0` with
+$`|F(x, y)| \ge c \max(|x|, |y|)^{d - \kappa}` for all integers $`x`, $`y` with $`F(x, y) \ne 0`.
+The proof is ineffective: it gives no value of $`c`. -/
 theorem _root_.MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval
     {F : MvPolynomial (Fin 2) ℤ} {d : ℕ} (hF : F.IsHomogeneous d)
     (hsq : ∀ a b : ℂ, (a, b) ≠ (0, 0) →
@@ -212,10 +222,10 @@ end TauCeti
 
 namespace MvPolynomial.IsHomogeneous
 
-/-- **The Thue inequality for square-free binary forms** (Evertse, Corollary 6.4, square-free
-case). Let `F ∈ ℤ[X₀, X₁]` be a binary form of degree `d ≥ 3` with no squared linear factor over
-`ℂ`. Then for every bound `B`, the inequality `0 < |F(x, y)| ≤ B` has only finitely many integer
-solutions. Like Roth's theorem, the proof is ineffective. -/
+/-- *The Thue inequality for square-free binary forms* (Evertse, Corollary 6.4, square-free case).
+Let $`F \in \mathbb{Z}[X_0, X_1]` be a binary form of degree $`d \ge 3` with no squared linear
+factor over $`\mathbb{C}`. Then for every bound {lean}`B`, the inequality $`0 < |F(x, y)| \le B` has
+only finitely many integer solutions. Like Roth's theorem, the proof is ineffective. -/
 theorem finite_setOf_eval_ne_zero_and_abs_le
     {F : MvPolynomial (Fin 2) ℤ} {d : ℕ} (hF : F.IsHomogeneous d)
     (hsq : ∀ a b : ℂ, (a, b) ≠ (0, 0) →
@@ -251,10 +261,10 @@ theorem finite_setOf_eval_ne_zero_and_abs_le
   have h2 : |(p.2 : ℝ)| ≤ ⌈N⌉ := (le_max_right _ _).trans (hN.trans (Int.le_ceil N))
   exact ⟨abs_le.1 (by exact_mod_cast h1), abs_le.1 (by exact_mod_cast h2)⟩
 
-/-- **Thue's theorem for square-free binary forms** (Evertse, Corollary 6.4, square-free case).
-Let `F ∈ ℤ[X₀, X₁]` be a binary form of degree `d ≥ 3` with no squared linear factor over `ℂ`,
-and let `m ≠ 0`. Then the Thue equation `F(x, y) = m` has only finitely many integer solutions.
-Like Roth's theorem, the proof is ineffective. -/
+/-- *Thue's theorem for square-free binary forms* (Evertse, Corollary 6.4, square-free case). Let
+$`F \in \mathbb{Z}[X_0, X_1]` be a binary form of degree $`d \ge 3` with no squared linear factor
+over $`\mathbb{C}`, and let $`m \ne 0`. Then the Thue equation $`F(x, y) = m` has only finitely many
+integer solutions. Like Roth's theorem, the proof is ineffective. -/
 theorem finite_setOf_eval_eq
     {F : MvPolynomial (Fin 2) ℤ} {d : ℕ} (hF : F.IsHomogeneous d)
     (hsq : ∀ a b : ℂ, (a, b) ≠ (0, 0) →
@@ -265,9 +275,9 @@ theorem finite_setOf_eval_eq
   (hF.finite_setOf_eval_ne_zero_and_abs_le hsq hd |m|).subset fun _ hp ↦
     ⟨hp ▸ hm, hp ▸ le_rfl⟩
 
-/-- **The Thue inequality** (Evertse, Corollary 6.4). Let `F ∈ ℤ[X₀, X₁]` be a binary form such
-that `F(X, 1)` has at least three distinct complex zeros. Then for every bound `B`, the
-inequality `0 < |F(x, y)| ≤ B` has only finitely many integer solutions. Like Roth's theorem,
+/-- *The Thue inequality* (Evertse, Corollary 6.4). Let $`F \in \mathbb{Z}[X_0, X_1]` be a binary
+form such that $`F(X, 1)` has at least three distinct complex zeros. Then for every bound {lean}`B`,
+the inequality $`0 < |F(x, y)| \le B` has only finitely many integer solutions. Like Roth's theorem,
 the proof is ineffective. -/
 theorem finite_setOf_eval_ne_zero_and_abs_le_of_three_le_card_roots
     {F : MvPolynomial (Fin 2) ℤ} {d : ℕ} (hF : F.IsHomogeneous d)
@@ -283,10 +293,10 @@ theorem finite_setOf_eval_ne_zero_and_abs_le_of_three_le_card_roots
   exact ⟨fun h ↦ hp (zero_dvd_iff.1 (h ▸ hdvd)),
     (Int.le_of_dvd (abs_pos.2 hp) ((abs_dvd_abs _ _).2 hdvd)).trans hpB⟩
 
-/-- **Thue's theorem** (Thue 1909; Evertse, Corollary 6.4). Let `F ∈ ℤ[X₀, X₁]` be a binary form
-such that `F(X, 1)` has at least three distinct complex zeros, and let `m ≠ 0`. Then the Thue
-equation `F(x, y) = m` has only finitely many integer solutions. Like Roth's theorem, the proof
-is ineffective. -/
+/-- *Thue's theorem* (Thue 1909; Evertse, Corollary 6.4). Let $`F \in \mathbb{Z}[X_0, X_1]` be a
+binary form such that $`F(X, 1)` has at least three distinct complex zeros, and let $`m \ne 0`. Then
+the Thue equation $`F(x, y) = m` has only finitely many integer solutions. Like Roth's theorem, the
+proof is ineffective. -/
 theorem finite_setOf_eval_eq_of_three_le_card_roots
     {F : MvPolynomial (Fin 2) ℤ} {d : ℕ} (hF : F.IsHomogeneous d)
     (hroots : 3 ≤ ((MvPolynomial.aeval ![Polynomial.X, 1] F : ℤ[X]).map
@@ -299,9 +309,9 @@ end MvPolynomial.IsHomogeneous
 
 namespace TauCeti
 
-/-- **Binomial Thue equations.** For `n ≥ 3` and nonzero integers `a`, `c` and `m`, the equation
-`a x ^ n + c y ^ n = m` has only finitely many integer solutions: `a X ^ n + c` has `n` distinct
-complex zeros. Like Thue's theorem, the proof is ineffective. -/
+/-- *Binomial Thue equations.* For $`n \ge 3` and nonzero integers {lean}`a`, {lean}`c` and
+{lean}`m`, the equation $`a x^n + c y^n = m` has only finitely many integer solutions: $`a X^n + c`
+has {lean}`n` distinct complex zeros. Like Thue's theorem, the proof is ineffective. -/
 theorem finite_setOf_mul_pow_add_mul_pow_eq {n : ℕ} (hn : 3 ≤ n) {a c m : ℤ} (ha : a ≠ 0)
     (hc : c ≠ 0) (hm : m ≠ 0) :
     {p : ℤ × ℤ | a * p.1 ^ n + c * p.2 ^ n = m}.Finite := by

@@ -12,14 +12,17 @@ public import TauCeti.NumberTheory.DirichletCharacter.CoprimeLevel
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.NumberTheory.GaussSum.Prod
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums at a product of coprime levels
 
-`DirichletCharacter.gaussSum_mul_of_coprime` factors the standard Gauss sum of a character
-assembled by `DirichletCharacter.coprimeLevelEquiv`. The two coprime-level factors of the
+{forward}`DirichletCharacter.gaussSum_mul_of_coprime` factors the standard Gauss sum of a character
+assembled by {name}`DirichletCharacter.coprimeLevelEquiv`. The two coprime-level factors of the
 additive character are shifted by inverse residues, by
-`ZMod.stdAddChar_compAddMonoidHom_chineseRemainder_symm`. The shifts account for the character
+{name}`ZMod.stdAddChar_compAddMonoidHom_chineseRemainder_symm`. The shifts account for the character
 values multiplying the product of the two Gauss sums.
 -/
 

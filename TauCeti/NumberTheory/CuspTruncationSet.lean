@@ -10,51 +10,60 @@ public import Mathlib.Order.Interval.Set.Nat
 public import TauCeti.NumberTheory.FrobeniusNumber
 public import TauCeti.NumberTheory.NumericalSemigroup.TwoGenerator
 public import TauCeti.RingTheory.WittVector.Big.TruncationSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cusp counting function and the cusp truncation sets
 
-For positive integers `a`, `b` and `m`, the *cusp counting function* `ℓ(a,b,m)` is the number of
-pairs `(i,j)` of positive integers with `a * i + b * j = m`. For `r : ℕ` the set
-`S(a,b,r) = {m ≥ 1 : ℓ(a,b,m) ≤ r}` is a truncation set, and so is its coprime part
-`T(a,b,r) = {m ∈ S(a,b,r) : a ∤ m, b ∤ m}`. These sets index the relative K-groups of the
-planar cuspidal curve `y ^ a = x ^ b`: by the theorem of Hesselholt and Nikolaus, for a perfect
-`𝔽_p`-algebra `k` the group `K_{2r}(k[x,y]/(y^a - x^b),(x,y))` is the quotient of the big Witt
-vectors `W_{S(a,b,r)}(k)` by the images of `V_a` and `V_b`, which is `W_{T(a,b,r)}(k)`.
+For positive integers $`a`, $`b` and $`m`, the _cusp counting function_ $`\mathcal{l}(a,b,m)` is the
+number of pairs $`(i,j)` of positive integers with $`a \cdot i + b \cdot j = m`. For
+$`r : \mathbb{N}` the set $`S(a,b,r) = \{m \ge 1 : \mathcal{l}(a,b,m) \le r\}` is a truncation set,
+and so is its coprime part $`T(a,b,r) = \{m \in S(a,b,r) : a \nmid m,\ b \nmid m\}`. These sets
+index the relative K-groups of the planar cuspidal curve $`y^a = x^b`: by the theorem of Hesselholt
+and Nikolaus, for a perfect $`\mathbb{F}_p`-algebra $`k` the group
+$`K_{2r}(k[x,y]/(y^a - x^b),(x,y))` is the quotient of the big Witt vectors $`W_{S(a,b,r)}(k)` by
+the images of $`V_a` and $`V_b`, which is $`W_{T(a,b,r)}(k)`.
 
-For coprime `a` and `b` we prove the periodicity `ℓ(a,b,m + ab) = ℓ(a,b,m) + 1` for `m ≥ 1`,
-the bound `ℓ(a,b,m) ≤ 1` for `m ≤ ab`, and the values `ℓ(a,b,an) = ⌊(n-1)/b⌋`. Since
-`ℓ(a,b,m) > 0` exactly when `m ≥ a + b` and `m - (a + b)` lies in the numerical semigroup
-`⟨a, b⟩`, the set `S(a,b,0)` is counted by the genus of `⟨a, b⟩`, and Sylvester's formula for
-that genus (`AddSubmonoid.two_mul_numericalGenus_closure_pair`) together with the periodicity
-gives the cardinalities
-* `#S(a,b,r) = ½(a+1)(b+1) - 1 + rab`, and
-* `#T(a,b,r) = ½(2r+1)(a-1)(b-1)` (*Sylvester's count*),
-the second by inclusion–exclusion over the multiples of `a`, `b` and `ab`. For a perfect field
-`k`, the second number is the length over `W(k)` of the cusp K-group above.
+For coprime $`a` and $`b` we prove the periodicity
+$`\mathcal{l}(a,b,m + ab) = \mathcal{l}(a,b,m) + 1` for $`m \ge 1`, the bound
+$`\mathcal{l}(a,b,m) \le 1` for $`m \le ab`, and the values
+$`\mathcal{l}(a,b,an) = \lfloor(n-1)/b\rfloor`. Since $`\mathcal{l}(a,b,m) > 0` exactly when
+$`m \ge a + b` and $`m - (a + b)` lies in the numerical semigroup $`\langle a, b\rangle`, the set
+$`S(a,b,0)` is counted by the genus of $`\langle a, b\rangle`, and Sylvester's formula for that
+genus ({name}`AddSubmonoid.two_mul_numericalGenus_closure_pair`) together with the periodicity gives
+the cardinalities
+* $`\#S(a,b,r) = \tfrac{1}{2}(a+1)(b+1) - 1 + rab`, and
+* $`\#T(a,b,r) = \tfrac{1}{2}(2r+1)(a-1)(b-1)` (_Sylvester's count_),
+the second by inclusion–exclusion over the multiples of $`a`, $`b` and $`ab`. For a perfect field
+$`k`, the second number is the length over $`W(k)` of the cusp K-group above.
 
 ## Main definitions
 
-* `TauCeti.cuspCount a b m`: the cusp counting function `ℓ(a,b,m)`.
-* `TauCeti.cuspSolutions a b m`: the set of pairs it counts.
-* `TauCeti.cuspTruncationSet a b r`: the truncation set `S(a,b,r)`.
-* `TauCeti.cuspCoprimeSet a b r`: its coprime part `T(a,b,r)`.
+* {forward_lean}`TauCeti.cuspCount a b m`: the cusp counting function $`\mathcal{l}(a,b,m)`.
+* {forward_lean}`TauCeti.cuspSolutions a b m`: the set of pairs it counts.
+* {forward_lean}`TauCeti.cuspTruncationSet a b r`: the truncation set $`S(a,b,r)`.
+* {forward_lean}`TauCeti.cuspCoprimeSet a b r`: its coprime part $`T(a,b,r)`.
 
 ## Main results
 
-* `TauCeti.cuspCount_pos_iff`: `ℓ(a,b,m) > 0` iff `a + b ≤ m` and `m - (a + b) ∈ ⟨a, b⟩`.
-* `TauCeti.cuspCount_add_mul`: `ℓ(a,b,m + ab) = ℓ(a,b,m) + 1` for coprime `a, b` and `m ≥ 1`.
-* `TauCeti.cuspCount_le_one`: `ℓ(a,b,m) ≤ 1` for `m ≤ ab`.
-* `TauCeti.cuspCount_mem_Icc`: `ℓ(a,b,m) ∈ {r, r+1}` for `rab < m ≤ (r+1)ab`.
-* `TauCeti.cuspCount_mul_left`: `ℓ(a,b,an) = (n - 1) / b`.
-* `TauCeti.ncard_cuspTruncationSet`: `2 * #S(a,b,r) + 2 = (a+1)(b+1) + 2rab`.
-* `TauCeti.ncard_cuspCoprimeSet`: `2 * #T(a,b,r) = (2r+1)(a-1)(b-1)`.
+* {forward}`TauCeti.cuspCount_pos_iff`: $`\mathcal{l}(a,b,m) > 0` iff $`a + b \le m` and
+  $`m - (a + b) \in \langle a, b\rangle`.
+* {forward}`TauCeti.cuspCount_add_mul`: $`\mathcal{l}(a,b,m + ab) = \mathcal{l}(a,b,m) + 1` for
+  coprime $`a, b` and $`m \ge 1`.
+* {forward}`TauCeti.cuspCount_le_one`: $`\mathcal{l}(a,b,m) \le 1` for $`m \le ab`.
+* {forward}`TauCeti.cuspCount_mem_Icc`: $`\mathcal{l}(a,b,m) \in \{r, r+1\}` for
+  $`rab < m \le (r+1)ab`.
+* {forward}`TauCeti.cuspCount_mul_left`: $`\mathcal{l}(a,b,an) = (n - 1) / b`.
+* {forward}`TauCeti.ncard_cuspTruncationSet`: $`2 \cdot \#S(a,b,r) + 2 = (a+1)(b+1) + 2rab`.
+* {forward}`TauCeti.ncard_cuspCoprimeSet`: $`2 \cdot \#T(a,b,r) = (2r+1)(a-1)(b-1)`.
 
 ## References
 
-* L. Hesselholt, *On the K-theory of planar cuspical curves and a new family of polytopes*,
+* L. Hesselholt, _On the K-theory of planar cuspical curves and a new family of polytopes_,
   Contemp. Math. 620 (2014), Lemma 1.4 and Corollaries 1.6–1.7.
-* L. Hesselholt, T. Nikolaus, *Algebraic K-theory of planar cuspidal curves*, arXiv:1903.08295.
+* L. Hesselholt, T. Nikolaus, _Algebraic K-theory of planar cuspidal curves_, arXiv:1903.08295.
 -/
 
 public section
@@ -63,16 +72,17 @@ namespace TauCeti
 
 open BigWitt
 
-/-- The cusp counting function `ℓ(a,b,m)`: the number of pairs `(i,j)` of positive integers with
-`a * i + b * j = m`. For positive `a` and `b` every such pair has `i, j ≤ m`, so the pairs may be
-searched for in `[1,m] × [1,m]`. -/
+/-- The cusp counting function $`\mathcal{l}(a,b,m)`: the number of pairs $`(i,j)` of positive
+integers with $`a \cdot i + b \cdot j = m`. For positive {lean}`a` and {lean}`b` every such pair has
+$`i, j \le m`, so the pairs may be searched for in $`[1,m] \times [1,m]`. -/
 def cuspCount (a b m : ℕ) : ℕ :=
   ((Finset.Icc 1 m ×ˢ Finset.Icc 1 m).filter (fun ij ↦ a * ij.1 + b * ij.2 = m)).card
 
 variable {a b m n r : ℕ}
 
-/-- The set of pairs `(i,j)` of positive integers with `a * i + b * j = m`, whose cardinality
-is `ℓ(a,b,m)` when `a` and `b` are positive (`cuspCount_eq_ncard`). -/
+/-- The set of pairs $`(i,j)` of positive integers with $`a \cdot i + b \cdot j = m`, whose
+cardinality is $`\mathcal{l}(a,b,m)` when {lean}`a` and {lean}`b` are positive
+({forward}`cuspCount_eq_ncard`). -/
 def cuspSolutions (a b m : ℕ) : Set (ℕ × ℕ) :=
   {p | 0 < p.1 ∧ 0 < p.2 ∧ a * p.1 + b * p.2 = m}
 
@@ -87,8 +97,8 @@ theorem finite_cuspSolutions (ha : 0 < a) (hb : 0 < b) : (cuspSolutions a b m).F
   simp only [Set.mem_prod, Set.mem_Iic]
   constructor <;> nlinarith
 
-/-- For positive `a` and `b`, `ℓ(a,b,m)` is the number of pairs of positive integers `(i,j)`
-with `a * i + b * j = m`, without an a priori bound on `i` and `j`. -/
+/-- For positive {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m)` is the number of pairs of positive
+integers $`(i,j)` with $`a \cdot i + b \cdot j = m`, without an a priori bound on $`i` and $`j`. -/
 theorem cuspCount_eq_ncard (ha : 0 < a) (hb : 0 < b) (m : ℕ) :
     cuspCount a b m = (cuspSolutions a b m).ncard := by
   rw [cuspCount, ← Set.ncard_coe_finset]
@@ -102,7 +112,7 @@ theorem cuspCount_eq_ncard (ha : 0 < a) (hb : 0 < b) (m : ℕ) :
   · rintro ⟨hi, hj, h⟩
     refine ⟨⟨⟨hi, ?_⟩, hj, ?_⟩, h⟩ <;> nlinarith
 
-/-- `ℓ(a,b,m)` is symmetric in `a` and `b`. -/
+/-- $`\mathcal{l}(a,b,m)` is symmetric in {lean}`a` and {lean}`b`. -/
 theorem cuspCount_comm (a b m : ℕ) : cuspCount a b m = cuspCount b a m := by
   refine Finset.card_nbij' Prod.swap Prod.swap ?_ ?_ (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) <;>
   · rintro ⟨i, j⟩ h
@@ -114,7 +124,7 @@ theorem cuspCount_comm (a b m : ℕ) : cuspCount a b m = cuspCount b a m := by
 theorem cuspCount_zero (a b : ℕ) : cuspCount a b 0 = 0 := by
   simp [cuspCount]
 
-/-- If `n ∣ m` and `m ≠ 0`, then `ℓ(a,b,n) ≤ ℓ(a,b,m)`. -/
+/-- If $`n \mid m` and $`m \ne 0`, then $`\mathcal{l}(a,b,n) \le \mathcal{l}(a,b,m)`. -/
 theorem cuspCount_le_of_dvd (hm : m ≠ 0) (h : n ∣ m) : cuspCount a b n ≤ cuspCount a b m := by
   obtain ⟨t, rfl⟩ := h
   have ht : 0 < t := Nat.pos_of_ne_zero (right_ne_zero_of_mul hm)
@@ -128,8 +138,9 @@ theorem cuspCount_le_of_dvd (hm : m ≠ 0) (h : n ∣ m) : cuspCount a b n ≤ c
     simp only [Prod.mk.injEq] at h ⊢
     exact ⟨Nat.eq_of_mul_eq_mul_left ht h.1, Nat.eq_of_mul_eq_mul_left ht h.2⟩
 
-/-- For positive `a` and `b`, `ℓ(a,b,m)` is nonzero exactly when `m - (a + b)` is a natural
-number in the numerical semigroup `⟨a, b⟩` generated by `a` and `b`. -/
+/-- For positive {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m)` is nonzero exactly when
+$`m - (a + b)` is a natural number in the numerical semigroup $`\langle a, b\rangle` generated by
+{lean}`a` and {lean}`b`. -/
 theorem cuspCount_pos_iff (ha : 0 < a) (hb : 0 < b) :
     0 < cuspCount a b m ↔ a + b ≤ m ∧ m - (a + b) ∈ AddSubmonoid.closure ({a, b} : Set ℕ) := by
   rw [cuspCount_eq_ncard ha hb, Set.ncard_pos (finite_cuspSolutions ha hb),
@@ -151,8 +162,8 @@ theorem cuspCount_pos_iff (ha : 0 < a) (hb : 0 < b) :
 
 /-! ### Uniqueness of small solutions -/
 
-/-- For coprime `a` and `b`, a solution `(i,j)` of `a * i + b * j = m` in positive integers is
-determined by `m` once `j ≤ a`. -/
+/-- For coprime {lean}`a` and {lean}`b`, a solution $`(i,j)` of $`a \cdot i + b \cdot j = m` in
+positive integers is determined by {lean}`m` once $`j \le a`. -/
 private theorem eq_of_mem_cuspSolutions (ha : 0 < a) (hab : a.Coprime b) {p q : ℕ × ℕ}
     (hp : p ∈ cuspSolutions a b m) (hq : q ∈ cuspSolutions a b m) (hp' : p.2 ≤ a)
     (hq' : q.2 ≤ a) : p = q := by
@@ -175,7 +186,7 @@ private theorem eq_of_mem_cuspSolutions (ha : 0 < a) (hab : a.Coprime b) {p q : 
   · obtain ⟨h1, h2⟩ := key hj' hp' (h'.trans h.symm) hle
     rw [h1, h2]
 
-/-- For coprime `a` and `b`, `ℓ(a,b,m) ≤ 1` whenever `m ≤ ab`. -/
+/-- For coprime {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m) \le 1` whenever $`m \le ab`. -/
 theorem cuspCount_le_one (hab : a.Coprime b) (hm : m ≤ a * b) : cuspCount a b m ≤ 1 := by
   rcases Nat.eq_zero_or_pos a with rfl | ha
   · simp_all
@@ -193,8 +204,8 @@ theorem cuspCount_le_one (hab : a.Coprime b) (hm : m ≤ a * b) : cuspCount a b 
 
 /-! ### Periodicity -/
 
-/-- For coprime positive `a` and `b` and `m ≥ 1`, the equation `a * i + b * j = m + ab` has
-exactly one solution in positive integers with `j ≤ a`. -/
+/-- For coprime positive {lean}`a` and {lean}`b` and $`m \ge 1`, the equation
+$`a \cdot i + b \cdot j = m + ab` has exactly one solution in positive integers with $`j \le a`. -/
 private theorem ncard_cuspSolutions_add_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
     (hm : 0 < m) :
     {p ∈ cuspSolutions a b (m + a * b) | p.2 ≤ a}.ncard = 1 := by
@@ -227,8 +238,8 @@ private theorem ncard_cuspSolutions_add_mul (ha : 0 < a) (hb : 0 < b) (hab : a.C
   rintro q ⟨hq, hqa⟩
   exact eq_of_mem_cuspSolutions ha hab hq ⟨hi₀, hj₀, h₀⟩ hqa hj₀a
 
-/-- **Periodicity of the cusp counting function.** For coprime positive `a` and `b` and `m ≥ 1`,
-`ℓ(a,b,m + ab) = ℓ(a,b,m) + 1`. -/
+/-- *Periodicity of the cusp counting function.* For coprime positive {lean}`a` and {lean}`b` and
+$`m \ge 1`, $`\mathcal{l}(a,b,m + ab) = \mathcal{l}(a,b,m) + 1`. -/
 theorem cuspCount_add_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (hm : 0 < m) :
     cuspCount a b (m + a * b) = cuspCount a b m + 1 := by
   rw [cuspCount_eq_ncard ha hb, cuspCount_eq_ncard ha hb]
@@ -263,8 +274,8 @@ theorem cuspCount_add_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (hm : 0 
     ((finite_cuspSolutions ha hb).subset fun _ h ↦ h.1), Set.ncard_image_of_injective _ hinj,
     ncard_cuspSolutions_add_mul ha hb hab hm]
 
-/-- Iterated periodicity: `ℓ(a,b,m + k·ab) = ℓ(a,b,m) + k` for coprime positive `a`, `b` and
-`m ≥ 1`. -/
+/-- Iterated periodicity: $`\mathcal{l}(a,b,m + k\cdot ab) = \mathcal{l}(a,b,m) + k` for coprime
+positive {lean}`a`, {lean}`b` and $`m \ge 1`. -/
 theorem cuspCount_add_mul_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (hm : 0 < m)
     (k : ℕ) : cuspCount a b (m + k * (a * b)) = cuspCount a b m + k := by
   induction k with
@@ -272,10 +283,11 @@ theorem cuspCount_add_mul_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (hm 
   | succ k ih =>
     rw [add_mul, one_mul, ← add_assoc, cuspCount_add_mul ha hb hab (by omega), ih, add_assoc]
 
-/-! ### Values on multiples of `a` and `b` -/
+/-! ### Values on multiples of $`a` and $`b` -/
 
-/-- For coprime positive `a` and `b`, `ℓ(a,b,an) = ⌊(n-1)/b⌋`: the solutions of
-`a * i + b * j = a * n` are `(n - b * k, a * k)` for `1 ≤ k ≤ (n - 1) / b`. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,an) = \lfloor(n-1)/b\rfloor`:
+the solutions of $`a \cdot i + b \cdot j = a \cdot n` are $`(n - b \cdot k, a \cdot k)` for
+$`1 \le k \le (n - 1) / b`. -/
 theorem cuspCount_mul_left (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (n : ℕ) :
     cuspCount a b (a * n) = (n - 1) / b := by
   rw [cuspCount_eq_ncard ha hb]
@@ -306,12 +318,12 @@ theorem cuspCount_mul_left (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (n : �
     Nat.eq_of_mul_eq_mul_left ha (Prod.mk.inj h).2
   rw [himage, Set.ncard_image_of_injective _ hinj, Set.ncard_Icc_nat, Nat.add_sub_cancel]
 
-/-- For coprime positive `a` and `b`, `ℓ(a,b,bn) = ⌊(n-1)/a⌋`. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,bn) = \lfloor(n-1)/a\rfloor`. -/
 theorem cuspCount_mul_right (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (n : ℕ) :
     cuspCount a b (b * n) = (n - 1) / a := by
   rw [cuspCount_comm, cuspCount_mul_left hb ha hab.symm]
 
-/-- For coprime positive `a` and `b`, `ℓ(a,b,abn) = n - 1`. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,abn) = n - 1`. -/
 theorem cuspCount_mul_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (n : ℕ) :
     cuspCount a b (a * b * n) = n - 1 := by
   rw [mul_assoc, cuspCount_mul_left ha hb hab]
@@ -325,7 +337,8 @@ theorem cuspCount_mul_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (n : ℕ
       have : b ≤ b * n := Nat.le_mul_of_pos_right b hn
       omega
 
-/-- For coprime `a` and `b`, `ℓ(a,b,m) = 0` when `a ∣ m` and `m ≤ ab`. -/
+/-- For coprime {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m) = 0` when $`a \mid m` and $`m \le ab`.
+-/
 theorem cuspCount_eq_zero_of_dvd_left (hab : a.Coprime b) (hm : m ≤ a * b) (h : a ∣ m) :
     cuspCount a b m = 0 := by
   rcases Nat.eq_zero_or_pos a with rfl | ha
@@ -337,16 +350,17 @@ theorem cuspCount_eq_zero_of_dvd_left (hab : a.Coprime b) (hm : m ≤ a * b) (h 
   have : n ≤ b := Nat.le_of_mul_le_mul_left hm ha
   omega
 
-/-- For coprime `a` and `b`, `ℓ(a,b,m) = 0` when `b ∣ m` and `m ≤ ab`. -/
+/-- For coprime {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m) = 0` when $`b \mid m` and $`m \le ab`.
+-/
 theorem cuspCount_eq_zero_of_dvd_right (hab : a.Coprime b) (hm : m ≤ a * b) (h : b ∣ m) :
     cuspCount a b m = 0 := by
   rw [cuspCount_comm]
   exact cuspCount_eq_zero_of_dvd_left hab.symm (by rwa [mul_comm]) h
 
-/-! ### The window `rab < m ≤ (r+1)ab` -/
+/-! ### The window $`rab < m \le (r+1)ab` -/
 
-/-- A natural number `m` with `rab < m ≤ (r+1)ab` is `m₀ + rab` with `1 ≤ m₀ ≤ ab`; in
-particular `a` and `b` are positive. -/
+/-- A natural number {lean}`m` with $`rab < m \le (r+1)ab` is $`m_0 + rab` with $`1 \le m_0 \le ab`;
+in particular {lean}`a` and {lean}`b` are positive. -/
 private theorem exists_eq_add_mul_mul (hlo : r * (a * b) < m) (hhi : m ≤ (r + 1) * (a * b)) :
     0 < a ∧ 0 < b ∧ ∃ m₀, 0 < m₀ ∧ m₀ ≤ a * b ∧ m = m₀ + r * (a * b) := by
   rw [add_mul, one_mul] at hhi
@@ -354,7 +368,8 @@ private theorem exists_eq_add_mul_mul (hlo : r * (a * b) < m) (hhi : m ≤ (r + 
   exact ⟨Nat.pos_of_mul_pos_right hab, Nat.pos_of_mul_pos_left hab, m - r * (a * b), by omega,
     by omega, by omega⟩
 
-/-- For coprime `a` and `b`, `ℓ(a,b,m) ∈ {r, r+1}` whenever `rab < m ≤ (r+1)ab`. -/
+/-- For coprime {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m) \in \{r, r+1\}` whenever
+$`rab < m \le (r+1)ab`. -/
 theorem cuspCount_mem_Icc (hab : a.Coprime b) (hlo : r * (a * b) < m)
     (hhi : m ≤ (r + 1) * (a * b)) : cuspCount a b m ∈ Set.Icc r (r + 1) := by
   obtain ⟨ha, hb, m₀, hm₀, hm₀ab, rfl⟩ := exists_eq_add_mul_mul hlo hhi
@@ -362,14 +377,16 @@ theorem cuspCount_mem_Icc (hab : a.Coprime b) (hlo : r * (a * b) < m)
   rw [cuspCount_add_mul_mul ha hb hab hm₀, Set.mem_Icc]
   omega
 
-/-- For coprime `a` and `b`, `ℓ(a,b,m) = r` when `a ∣ m` and `rab < m ≤ (r+1)ab`. -/
+/-- For coprime {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m) = r` when $`a \mid m` and
+$`rab < m \le (r+1)ab`. -/
 theorem cuspCount_eq_of_dvd_left (hab : a.Coprime b) (hlo : r * (a * b) < m)
     (hhi : m ≤ (r + 1) * (a * b)) (h : a ∣ m) : cuspCount a b m = r := by
   obtain ⟨ha, hb, m₀, hm₀, hm₀ab, rfl⟩ := exists_eq_add_mul_mul hlo hhi
   rw [Nat.dvd_add_left ((dvd_mul_right a b).mul_left r)] at h
   rw [cuspCount_add_mul_mul ha hb hab hm₀, cuspCount_eq_zero_of_dvd_left hab hm₀ab h, zero_add]
 
-/-- For coprime `a` and `b`, `ℓ(a,b,m) = r` when `b ∣ m` and `rab < m ≤ (r+1)ab`. -/
+/-- For coprime {lean}`a` and {lean}`b`, $`\mathcal{l}(a,b,m) = r` when $`b \mid m` and
+$`rab < m \le (r+1)ab`. -/
 theorem cuspCount_eq_of_dvd_right (hab : a.Coprime b) (hlo : r * (a * b) < m)
     (hhi : m ≤ (r + 1) * (a * b)) (h : b ∣ m) : cuspCount a b m = r := by
   rw [cuspCount_comm]
@@ -377,8 +394,8 @@ theorem cuspCount_eq_of_dvd_right (hab : a.Coprime b) (hlo : r * (a * b) < m)
 
 /-! ### The cusp truncation set -/
 
-/-- The cusp truncation set `S(a,b,r) = {m ≥ 1 : ℓ(a,b,m) ≤ r}`. It is closed under divisors
-because `ℓ(a,b,-)` is monotone for divisibility. -/
+/-- The cusp truncation set $`S(a,b,r) = \{m \ge 1 : \mathcal{l}(a,b,m) \le r\}`. It is closed under
+divisors because $`\mathcal{l}(a,b,-)` is monotone for divisibility. -/
 def cuspTruncationSet (a b r : ℕ) : TruncationSet where
   carrier := {m | 0 < m ∧ cuspCount a b m ≤ r}
   positive _ h := h.1
@@ -388,22 +405,22 @@ def cuspTruncationSet (a b r : ℕ) : TruncationSet where
 theorem mem_cuspTruncationSet : m ∈ cuspTruncationSet a b r ↔ 0 < m ∧ cuspCount a b m ≤ r :=
   Iff.rfl
 
-/-- `S(a,b,r)` is symmetric in `a` and `b`. -/
+/-- $`S(a,b,r)` is symmetric in {lean}`a` and {lean}`b`. -/
 theorem cuspTruncationSet_comm (a b r : ℕ) :
     cuspTruncationSet a b r = cuspTruncationSet b a r := by
   ext m
   simp [cuspCount_comm a b]
 
-/-- `S(a,b,r) ⊆ S(a,b,r')` for `r ≤ r'`. -/
+/-- $`S(a,b,r) \subseteq S(a,b,r')` for $`r \le r'`. -/
 theorem cuspTruncationSet_mono (a b : ℕ) : Monotone (cuspTruncationSet a b) :=
   fun _ _ h _ hm ↦ ⟨hm.1, hm.2.trans h⟩
 
-/-- Every positive integer lies in `S(a,b,r)` for all sufficiently large `r`. -/
+/-- Every positive integer lies in $`S(a,b,r)` for all sufficiently large $`r`. -/
 theorem eventually_mem_cuspTruncationSet (a b : ℕ) (hm : 0 < m) :
     ∀ᶠ r in Filter.atTop, m ∈ cuspTruncationSet a b r :=
   Filter.eventually_atTop.2 ⟨cuspCount a b m, fun _ hr ↦ ⟨hm, hr⟩⟩
 
-/-- `S(a,b,r) / a = {1, …, (r+1)b}` for coprime positive `a` and `b`. -/
+/-- $`S(a,b,r) / a = \{1, \ldots, (r+1)b\}` for coprime positive {lean}`a` and {lean}`b`. -/
 theorem coe_cuspTruncationSet_div_left (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
     (r : ℕ) :
     ((cuspTruncationSet a b r / a : TruncationSet) : Set ℕ) = Set.Icc 1 ((r + 1) * b) := by
@@ -413,13 +430,13 @@ theorem coe_cuspTruncationSet_div_left (ha : 0 < a) (hb : 0 < b) (hab : a.Coprim
   rw [← Nat.lt_add_one_iff (n := r), Nat.div_lt_iff_lt_mul hb]
   omega
 
-/-- `S(a,b,r) / b = {1, …, (r+1)a}` for coprime positive `a` and `b`. -/
+/-- $`S(a,b,r) / b = \{1, \ldots, (r+1)a\}` for coprime positive {lean}`a` and {lean}`b`. -/
 theorem coe_cuspTruncationSet_div_right (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
     (r : ℕ) :
     ((cuspTruncationSet a b r / b : TruncationSet) : Set ℕ) = Set.Icc 1 ((r + 1) * a) := by
   rw [cuspTruncationSet_comm, coe_cuspTruncationSet_div_left hb ha hab.symm]
 
-/-- `S(a,b,r) / ab = {1, …, r+1}` for coprime positive `a` and `b`. -/
+/-- $`S(a,b,r) / ab = \{1, \ldots, r+1\}` for coprime positive {lean}`a` and {lean}`b`. -/
 theorem coe_cuspTruncationSet_div_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
     (r : ℕ) :
     ((cuspTruncationSet a b r / (a * b) : TruncationSet) : Set ℕ) = Set.Icc 1 (r + 1) := by
@@ -431,9 +448,9 @@ theorem coe_cuspTruncationSet_div_mul (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime
 
 /-! ### The coprime part -/
 
-/-- The coprime part `T(a,b,r) = {m ∈ S(a,b,r) : a ∤ m and b ∤ m}` of the cusp truncation set.
-It is again a truncation set: a divisor of an element of `T(a,b,r)` lies in `S(a,b,r)` and is
-divisible by neither `a` nor `b`. -/
+/-- The coprime part $`T(a,b,r) = \{m \in S(a,b,r) : a \nmid m \text{ and } b \nmid m\}` of the cusp
+truncation set. It is again a truncation set: a divisor of an element of $`T(a,b,r)` lies in
+$`S(a,b,r)` and is divisible by neither {lean}`a` nor {lean}`b`. -/
 def cuspCoprimeSet (a b r : ℕ) : TruncationSet where
   carrier := {m | m ∈ cuspTruncationSet a b r ∧ ¬ a ∣ m ∧ ¬ b ∣ m}
   positive _ h := (cuspTruncationSet a b r).pos_of_mem h.1
@@ -445,14 +462,14 @@ theorem mem_cuspCoprimeSet :
     m ∈ cuspCoprimeSet a b r ↔ m ∈ cuspTruncationSet a b r ∧ ¬ a ∣ m ∧ ¬ b ∣ m :=
   Iff.rfl
 
-/-- `T(a,b,r) ⊆ S(a,b,r)`. -/
+/-- $`T(a,b,r) \subseteq S(a,b,r)`. -/
 theorem cuspCoprimeSet_le_cuspTruncationSet (a b r : ℕ) :
     cuspCoprimeSet a b r ≤ cuspTruncationSet a b r :=
   fun _ h ↦ h.1
 
-/-! ### The cardinality of `S(a,b,r)` -/
+/-! ### The cardinality of $`S(a,b,r)` -/
 
-/-- For coprime positive `a` and `b`, `S(a,b,r) ⊆ [1, (r+1)ab]`. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, $`S(a,b,r) \subseteq [1, (r+1)ab]`. -/
 theorem coe_cuspTruncationSet_subset_Icc (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
     (r : ℕ) : (cuspTruncationSet a b r : Set ℕ) ⊆ Set.Icc 1 ((r + 1) * (a * b)) := by
   rintro m ⟨hm, hle⟩
@@ -464,18 +481,19 @@ theorem coe_cuspTruncationSet_subset_Icc (ha : 0 < a) (hb : 0 < b) (hab : a.Copr
     cuspCount_add_mul_mul ha hb hab (by omega)] at hle
   omega
 
-/-- For coprime positive `a` and `b`, the cusp truncation set `S(a,b,r)` is finite. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, the cusp truncation set $`S(a,b,r)` is finite. -/
 theorem finite_cuspTruncationSet (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (r : ℕ) :
     (cuspTruncationSet a b r : Set ℕ).Finite :=
   (Set.finite_Icc _ _).subset (coe_cuspTruncationSet_subset_Icc ha hb hab r)
 
-/-- For coprime positive `a` and `b`, the coprime part `T(a,b,r)` is finite. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, the coprime part $`T(a,b,r)` is finite. -/
 theorem finite_cuspCoprimeSet (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (r : ℕ) :
     (cuspCoprimeSet a b r : Set ℕ).Finite :=
   (finite_cuspTruncationSet ha hb hab r).subset (cuspCoprimeSet_le_cuspTruncationSet a b r)
 
-/-- For positive `a` and `b`, `S(a,b,0)` consists of the integers in `[1, a + b)` together with
-the translates by `a + b` of the gaps of the numerical semigroup `⟨a, b⟩`. -/
+/-- For positive {lean}`a` and {lean}`b`, $`S(a,b,0)` consists of the integers in $`[1, a + b)`
+together with the translates by $`a + b` of the gaps of the numerical semigroup
+$`\langle a, b\rangle`. -/
 private theorem coe_cuspTruncationSet_zero (ha : 0 < a) (hb : 0 < b) :
     (cuspTruncationSet a b 0 : Set ℕ) = Set.Ico 1 (a + b) ∪
       (· + (a + b)) '' (AddSubmonoid.closure ({a, b} : Set ℕ)).numericalGaps := by
@@ -492,8 +510,8 @@ private theorem coe_cuspTruncationSet_zero (ha : 0 < a) (hb : 0 < b) :
     · exact ⟨by omega, fun h ↦ by omega⟩
     · exact ⟨by omega, fun h ↦ hg (by simpa only [Nat.add_sub_cancel] using h.2)⟩
 
-/-- For coprime positive `a` and `b`, `#S(a,b,0) = a + b - 1 + g`, where `g` is the genus of the
-numerical semigroup `⟨a, b⟩`. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, $`\#S(a,b,0) = a + b - 1 + g`, where $`g` is the
+genus of the numerical semigroup $`\langle a, b\rangle`. -/
 private theorem ncard_cuspTruncationSet_zero (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) :
     (cuspTruncationSet a b 0 : Set ℕ).ncard + 1 =
       a + b + (AddSubmonoid.closure ({a, b} : Set ℕ)).numericalGenus := by
@@ -509,8 +527,8 @@ private theorem ncard_cuspTruncationSet_zero (ha : 0 < a) (hb : 0 < b) (hab : a.
     AddSubmonoid.numericalGenus_def]
   omega
 
-/-- For coprime positive `a` and `b`, `S(a,b,r+1)` is the disjoint union of `[1, ab]` and the
-translate of `S(a,b,r)` by `ab`. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, $`S(a,b,r+1)` is the disjoint union of $`[1, ab]`
+and the translate of $`S(a,b,r)` by $`ab`. -/
 theorem coe_cuspTruncationSet_succ (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
     (r : ℕ) : (cuspTruncationSet a b (r + 1) : Set ℕ) =
       Set.Icc 1 (a * b) ∪ (· + a * b) '' (cuspTruncationSet a b r : Set ℕ) := by
@@ -549,9 +567,9 @@ private theorem ncard_cuspTruncationSet_eq (ha : 0 < a) (hb : 0 < b) (hab : a.Co
     ring_nf
     omega
 
-/-- For coprime positive `a` and `b`, the cusp truncation set `S(a,b,r)` is finite with
-`½(a+1)(b+1) - 1 + rab` elements, stated without subtraction or halving. Since `Set.ncard`
-vanishes on infinite sets, the finiteness is also part of the content. -/
+/-- For coprime positive {lean}`a` and {lean}`b`, the cusp truncation set $`S(a,b,r)` is finite with
+$`\tfrac{1}{2}(a+1)(b+1) - 1 + rab` elements, stated without subtraction or halving. Since
+{name}`Set.ncard` vanishes on infinite sets, the finiteness is also part of the content. -/
 theorem ncard_cuspTruncationSet (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (r : ℕ) :
     2 * (cuspTruncationSet a b r : Set ℕ).ncard + 2 = (a + 1) * (b + 1) + 2 * r * a * b := by
   have h0 := ncard_cuspTruncationSet_zero ha hb hab
@@ -562,8 +580,9 @@ theorem ncard_cuspTruncationSet (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (r
   simp only [Nat.add_sub_cancel] at hg
   linarith
 
-/-- **Sylvester's count.** For coprime positive `a` and `b`, the coprime part `T(a,b,r)` of the
-cusp truncation set has `½(2r+1)(a-1)(b-1)` elements. It is finite by `finite_cuspCoprimeSet`. -/
+/-- *Sylvester's count.* For coprime positive {lean}`a` and {lean}`b`, the coprime part $`T(a,b,r)`
+of the cusp truncation set has $`\tfrac{1}{2}(2r+1)(a-1)(b-1)` elements. It is finite by
+{name}`finite_cuspCoprimeSet`. -/
 theorem ncard_cuspCoprimeSet (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (r : ℕ) :
     2 * (cuspCoprimeSet a b r : Set ℕ).ncard = (2 * r + 1) * (a - 1) * (b - 1) := by
   -- Inclusion–exclusion on the multiples of `a`, of `b` and of `ab` in `S(a,b,r)`.

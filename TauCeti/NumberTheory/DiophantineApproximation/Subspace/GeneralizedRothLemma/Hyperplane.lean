@@ -11,29 +11,33 @@ public import TauCeti.RingTheory.MvPolynomial.Block.Subst
 import TauCeti.Data.ENNReal.NatCastDiv
 import TauCeti.LinearAlgebra.ExteriorPower.Hyperplane
 import TauCeti.RingTheory.MvPolynomial.FormIndex.Hyperplane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Roth lemma along a chain of hyperplanes
 
-`MvPolynomial.exists_sum_div_le_aeval_hasseDeriv_ne_zero` restates the generalized Roth lemma
-`MvPolynomial.formIndex_le_of_degree_ratio` for hyperplanes `V h` of `ι → K` spanned by vectors
-`y h a`, instead of for their normal forms. A multihomogeneous `P ≠ 0`, for weights with
-`d (h + 1) ≤ σ d h`, `0 < σ ≤ 1 / 2`, and hyperplanes of large height
-`(card ι - 1) σ⁻¹ (log H(P) + 4 m d 0 [K : ℚ]) ≤ d h · h(V h)`, has a Hasse derivative of weighted
-order at most `2 m σ ^ (1 / 2 ^ (m - 1))` that does not vanish identically on `∏ h, V h`.
+{forward}`MvPolynomial.exists_sum_div_le_aeval_hasseDeriv_ne_zero` restates the generalized Roth
+lemma {name}`MvPolynomial.formIndex_le_of_degree_ratio` for hyperplanes $`V(h)` of $`\iota \to K`
+spanned by vectors $`y(h, a)`, instead of for their normal forms. A multihomogeneous $`P \ne 0`, for
+weights with $`d (h + 1) \le \sigma d h`, $`0 < \sigma \le 1 / 2`, and hyperplanes of large height
+$`(\operatorname{card} \iota - 1) \sigma^{-1} (\log H(P) + 4 m d 0 [K : \mathbb{Q}]) \le d h \cdot h(V h)`,
+has a Hasse derivative of weighted order at most $`2 m \sigma^{1 / 2^{m - 1}}` that does not vanish
+identically on $`\prod_h V(h)`.
 
-The normal form of `V h` comes from
-`TauCeti.exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne`, and has the height of
-`V h` by `Submodule.relativeSubspaceLogHeight_eq_logHeight_of_forall_dotProduct_eq_zero`. The
-index bound then yields the derivative through
-`MvPolynomial.exists_aeval_blockLinearForm_hasseDeriv_ne_zero_of_formIndex_ne_top`.
+The normal form of $`V(h)` comes from
+{name}`TauCeti.exists_ne_zero_mem_iff_dotProduct_eq_zero_and_plucker_omitOne`, and has the height of
+$`V(h)` by {name}`Submodule.relativeSubspaceLogHeight_eq_logHeight_of_forall_dotProduct_eq_zero`.
+The index bound then yields the derivative through
+{name}`MvPolynomial.exists_aeval_blockLinearForm_hasseDeriv_ne_zero_of_formIndex_ne_top`.
 
 In Schmidt's proof of the Subspace Theorem this is the step of the penultimate-minimum theorem
-that applies Roth's lemma to the auxiliary polynomial along the chain of hyperplanes `V(Q h)`.
+that applies Roth's lemma to the auxiliary polynomial along the chain of hyperplanes $`V(Q(h))`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 7.5.19 and Theorem 7.5.13, Step IV.
 -/
 
@@ -48,11 +52,11 @@ section NumberField
 
 variable {K ι : Type*} [Field K] [NumberField K] [Fintype ι]
 
-/-- **The generalized Roth lemma along a chain of hyperplanes.** A nonzero multihomogeneous `P` of
-multidegree `e ≤ d` has a derivative of weighted order at most `2 m σ ^ (1 / 2 ^ (m - 1))` that
-does not vanish on the product of the hyperplanes spanned by the `y h`, provided
-`(card ι - 1) σ⁻¹ (log H(P) + 4 m d 0 [K : ℚ])` is at most `d h` times the height of the `h`-th
-hyperplane. -/
+/-- *The generalized Roth lemma along a chain of hyperplanes.* A nonzero multihomogeneous {lean}`P`
+of multidegree $`e \le d` has a derivative of weighted order at most $`2 m \sigma^{1 / 2^{m - 1}}`
+that does not vanish on the product of the hyperplanes spanned by the $`y(h)`, provided
+$`(\operatorname{card} \iota - 1) \sigma^{-1} (\log H(P) + 4 m d 0 [K : \mathbb{Q}])` is at most
+$`d(h)` times the height of the $`h`-th hyperplane. -/
 theorem exists_sum_div_le_aeval_hasseDeriv_ne_zero [LinearOrder ι] [Nontrivial ι] {m : ℕ}
     [NeZero m] {d e : Fin m → ℕ} (hd : ∀ h, 0 < d h) {σ : ℝ} (hσ₀ : 0 < σ) (hσ : σ ≤ 1 / 2)
     (hratio : ∀ h h' : Fin m, (h' : ℕ) = h + 1 → (d h' : ℝ) ≤ σ * d h)

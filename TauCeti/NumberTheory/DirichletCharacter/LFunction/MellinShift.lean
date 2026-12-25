@@ -11,14 +11,16 @@ import TauCeti.Analysis.Contour.Residue.ChangeOfVariables
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Residue
 
+set_option doc.verso true
+
 /-!
 # The Gamma contour shift for Dirichlet L-functions
 
-A shift from `Re (z + ρ) = 2` to `Re (z + ρ) = 1/2` gives a formula for the exponentially
-smoothed product of a Dirichlet L-function and a holomorphic weight, such as a finite Dirichlet
-polynomial. The pole of `Γ(z)` at zero gives the value at `ρ` and hence contributes nothing
-at a zero of the L-function. The L-function pole contributes only for the principal character,
-with residue `∏ p ∣ N, (1 - 1/p)` over distinct primes.
+A shift from $`\operatorname{Re} (z + \rho) = 2` to $`\operatorname{Re} (z + \rho) = 1/2` gives a
+formula for the exponentially smoothed product of a Dirichlet L-function and a holomorphic weight,
+such as a finite Dirichlet polynomial. The pole of $`\Gamma(z)` at zero gives the value at $`\rho`
+and hence contributes nothing at a zero of the L-function. The L-function pole contributes only for
+the principal character, with residue $`\prod_{p \mid N} (1 - 1/p)` over distinct primes.
 
 This is the contour step of the zero detector in Bombieri, *Le grand crible dans la théorie
 analytique des nombres*, §10, Théorème 20.
@@ -65,10 +67,10 @@ private theorem residue_gamma_weight_LFunction {N : ℕ} [NeZero N] (χ : Dirich
 
 open Classical in
 /-- Move the right-hand line of the Gamma-smoothed Dirichlet L-function with holomorphic weight
-`f` to the critical line of `L(z + ρ, χ)`. The weight must grow at most polynomially on vertical
-strips. The Gamma contribution is `L(ρ, χ) f(ρ)`; the principal-character contribution is the
-residue of `L(s, χ)` at `1` times the other factors evaluated there. The bounds on `Re ρ` ensure
-that the shift crosses no other Gamma poles. -/
+{lean}`f` to the critical line of $`L(z + \rho, \chi)`. The weight must grow at most polynomially on
+vertical strips. The Gamma contribution is $`L(\rho, \chi) f(\rho)`; the principal-character
+contribution is the residue of $`L(s, \chi)` at $`1` times the other factors evaluated there. The
+bounds on $`\operatorname{Re} \rho` ensure that the shift crosses no other Gamma poles. -/
 theorem mellinInv_Gamma_mul_LFunction_eq_mellinInv_add {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f {s : ℂ | s.re ∈ Icc (1 / 2) 2})
     (hg : HasVerticalStripGrowth f) {ρ : ℂ} (hρ₀ : 1 / 2 < ρ.re) (hρ₁ : ρ.re < 3 / 2)

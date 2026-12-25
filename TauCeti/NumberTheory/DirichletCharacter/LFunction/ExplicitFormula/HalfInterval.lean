@@ -10,12 +10,14 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.HalfInterval
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # The right-edge Perron estimate for Dirichlet prime sums
 
-The truncated vertical integral of `−L′/L` against the subtracted power kernel
-approximates the sharp von Mangoldt sum over `(k/2, k]`. The half weights in
-Perron inversion cost at most `log k` when converting to the sharp convention.
+The truncated vertical integral of $`-L'/L` against the subtracted power kernel
+approximates the sharp von Mangoldt sum over $`(k/2, k]`. The half weights in
+Perron inversion cost at most $`\log k` when converting to the sharp convention.
 This is the right-edge input to the half-interval explicit formula, before any
 contour shift. No primitivity or nonprincipality is needed on this edge.
 
@@ -30,10 +32,10 @@ open scoped Real ArithmeticFunction
 
 namespace TauCeti.DirichletCharacter
 
-/-- On `c = 1 + 1 / log k`, the truncated integral of the negative Dirichlet
-logarithmic derivative against `(k^s - (k/2)^s) / s`, divided by `2π`, differs
-from the sharp twisted von Mangoldt sum on `(k/2, k]` by at most
-`C * k * (log k)^2 / T + 2 * log k`. The constant is independent of the character,
+/-- On $`c = 1 + 1 / \log k`, the truncated integral of the negative Dirichlet
+logarithmic derivative against $`(k^s - (k/2)^s) / s`, divided by $`2\pi`, differs
+from the sharp twisted von Mangoldt sum on $`(k/2, k]` by at most
+$`C \cdot k \cdot (\log k)^2 / T + 2 \cdot \log k`. The constant is independent of the character,
 its modulus, and the truncation height. -/
 theorem exists_norm_truncatedPerron_logDeriv_LFunction_sub_sum_Ioc_le :
     ∃ C > (0 : ℝ), ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)

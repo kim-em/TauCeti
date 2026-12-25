@@ -10,42 +10,46 @@ public import Mathlib.NumberTheory.LSeries.Convolution
 public import TauCeti.NumberTheory.ArithmeticFunction.BellSeries
 import TauCeti.NumberTheory.DirichletCharacter.ArithmeticFunction
 import TauCeti.NumberTheory.DirichletCharacter.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bell series of Dirichlet characters
 
-Since a Dirichlet character `χ` is completely multiplicative on positive integers, its Bell series
-at a prime `p` is the geometric series `∑ χ(p) ^ k X ^ k`, which is the formal reciprocal of
-`1 - χ(p) X` in `PowerSeries R`.
+Since a Dirichlet character $`\chi` is completely multiplicative on positive integers, its Bell
+series at a prime $`p` is the geometric series $`\sum_k \chi(p)^k X^k`, which is the formal
+reciprocal of $`1 - \chi(p) X` in {forward_lean}`PowerSeries R`.
 
-Combining this with `DirichletCharacter.prod_one_sub_C_primitiveCharacter_prime_mul_X` identifies,
-for `N ≠ 0` and any integral domain `R` with enough roots of unity for `Monoid.exponent (ZMod m)ˣ`,
-the Bell series at `p` of the Dirichlet convolution
-`∏ χ : DirichletCharacter R N, toArithmeticFunction (χ.primitiveCharacter ·)` as the formal
-reciprocal of `(1 - X ^ f) ^ (φ(m) / f)`, where `m = ordCompl[p] N` and
-`f = orderOf (p : ZMod m)`.
+Combining this with {name}`DirichletCharacter.prod_one_sub_C_primitiveCharacter_prime_mul_X`
+identifies, for $`N \ne 0` and any integral domain $`R` with enough roots of unity for
+{forward_lean}`Monoid.exponent (ZMod m)ˣ`, the Bell series at $`p` of the Dirichlet convolution
+$`\prod_{\chi \in \operatorname{DirichletCharacter}(R, N)} \operatorname{toArithmeticFunction}(\operatorname{primitiveCharacter}(\chi))`
+as the formal reciprocal of $`(1 - X^f)^{\varphi(m) / f}`, where {forward_lean}`m = ordCompl[p] N`
+and {forward_lean}`f = orderOf (p : ZMod m)`.
 
 ## Main results
 
-* `DirichletCharacter.bellSeries_toArithmeticFunction_mul_one_sub_C_mul_X`:
-  `bellSeries p hp (toArithmeticFunction (χ ·)) * (1 - PowerSeries.C (χ p) * PowerSeries.X) = 1`.
-* `DirichletCharacter.bellSeries_prod_toArithmeticFunction_primitiveCharacter_mul_pow_one_sub`:
-  for `N ≠ 0` and an integral domain `R` with enough roots of unity for `Monoid.exponent (ZMod m)ˣ`,
-  the Bell series at `p` of the convolution of the primitive characters inducing the characters
-  modulo `N` is the formal reciprocal of `(1 - X ^ f) ^ (φ(m) / f)`.
+* {forward}`DirichletCharacter.bellSeries_toArithmeticFunction_mul_one_sub_C_mul_X`:
+  $`\operatorname{bellSeries}(p, hp, \operatorname{toArithmeticFunction}(\chi)) \cdot (1 - C(\chi(p)) \cdot X) = 1`.
+* {forward}`DirichletCharacter.bellSeries_prod_toArithmeticFunction_primitiveCharacter_mul_pow_one_sub`:
+  for $`N \ne 0` and an integral domain $`R` with enough roots of unity for
+  {forward_lean}`Monoid.exponent (ZMod m)ˣ`, the Bell series at $`p` of the convolution of the
+  primitive characters inducing the characters modulo $`N` is the formal reciprocal of
+  $`(1 - X^f)^{\varphi(m) / f}`.
 
 ## References
 
-* T. M. Apostol, *Introduction to Analytic Number Theory*, §2.16.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 4.3.
+* T. M. Apostol, _Introduction to Analytic Number Theory_, §2.16.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 4.3.
 -/
 
 public section
 
 namespace DirichletCharacter
 
-/-- The Bell series at a prime `p` of a Dirichlet character `χ` (regarded as an arithmetic
-function) is the formal reciprocal of `1 - χ(p) X`. -/
+/-- The Bell series at a prime {lean}`p` of a Dirichlet character {lean}`χ` (regarded as an
+arithmetic function) is the formal reciprocal of $`1 - \chi(p) X`. -/
 theorem bellSeries_toArithmeticFunction_mul_one_sub_C_mul_X {R : Type*} [CommRing R] {N p : ℕ}
     (hp : p.Prime) (χ : DirichletCharacter R N) :
     ArithmeticFunction.bellSeries p hp (toArithmeticFunction (χ ·)) *
@@ -53,11 +57,12 @@ theorem bellSeries_toArithmeticFunction_mul_one_sub_C_mul_X {R : Type*} [CommRin
   ArithmeticFunction.bellSeries_mul_one_sub_C_mul_X hp
     (toArithmeticFunction_apply_pow χ hp.ne_zero)
 
-/-- **Local Bell-series reciprocal of the primitive-character convolution.** For a prime `p` and a
-nonzero level `N`, let `m = ordCompl[p] N` and `f = orderOf (p : ZMod m)`. Over any integral domain
-`R` with enough roots of unity for `(ZMod m)ˣ`, the Bell series at `p` of
-`∏ χ : DirichletCharacter R N, toArithmeticFunction (χ.primitiveCharacter ·)` is the formal inverse
-of `(1 - X ^ f) ^ (φ(m) / f)`. -/
+/-- *Local Bell-series reciprocal of the primitive-character convolution.* For a prime {lean}`p` and
+a nonzero level {lean}`N`, let {forward_lean}`m = ordCompl[p] N` and
+{forward_lean}`f = orderOf (p : ZMod m)`. Over any integral domain {lean}`R` with enough roots of
+unity for {forward_lean}`(ZMod m)ˣ`, the Bell series at {lean}`p` of
+{lean}`∏ χ : DirichletCharacter R N, toArithmeticFunction (χ.primitiveCharacter ·)` is the formal
+inverse of $`(1 - X^f)^{\varphi(m) / f}`. -/
 theorem bellSeries_prod_toArithmeticFunction_primitiveCharacter_mul_pow_one_sub
     {R : Type*} [CommRing R] [IsDomain R] {N p : ℕ} [NeZero N] (hp : p.Prime)
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod (ordCompl[p] N))ˣ)] :

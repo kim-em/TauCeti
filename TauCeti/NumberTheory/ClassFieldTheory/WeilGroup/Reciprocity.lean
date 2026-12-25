@@ -7,45 +7,51 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.ArtinMap
 import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.ArtinMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local reciprocity for the Weil group
 
-Let `K` be a nonarchimedean local field of characteristic zero, for instance a finite extension of
-`ℚ_p`. The local Artin map into the topological abelianization `W_K^ab = W_K / closure ⁅W_K, W_K⁆`
-of the local Weil group is an isomorphism of topological groups
+Let $`K` be a nonarchimedean local field of characteristic zero, for instance a finite extension of
+$`\mathbb{Q}_p`. The local Artin map into the topological abelianization
+$`W_K^{ab} = W_K / \operatorname{closure}([W_K, W_K])` of the local Weil group is an isomorphism of
+topological groups
 
-`localWeilArtinEquiv K : Kˣ ≃ₜ* W_K^ab`.
+$`\operatorname{localWeilArtinEquiv}(K) : K^\times \simeq_{t*} W_K^{ab}`.
 
-The map is `weilArtinMap K`, the absolute local Artin map `Kˣ → G_K^ab` with its image lifted
-along the injection `W_K^ab → G_K^ab`. It is a continuous open surjection for every nonarchimedean
-local field, and it is injective because the absolute local Artin map is, which in characteristic
-zero is a consequence of local existence (`injective_artinMap`).
+The map is $`\operatorname{weilArtinMap}(K)`, the absolute local Artin map $`K^\times \to G_K^{ab}`
+with its image lifted along the injection $`W_K^{ab} \to G_K^{ab}`. It is a continuous open
+surjection for every nonarchimedean local field, and it is injective because the absolute local
+Artin map is, which in characteristic zero is a consequence of local existence
+({name (full := TauCeti.ClassFieldTheory.injective_artinMap)}`injective_artinMap`).
 
-The target is the topological abelianization, the quotient of `W_K` by the closure of its
+The target is the topological abelianization, the quotient of $`W_K` by the closure of its
 commutator subgroup. It agrees with the algebraic abelianization when the commutator subgroup is
 closed; taking the closure makes the quotient Hausdorff without proving that.
 
-In characteristic `p` the map `weilArtinMap K` is still a continuous open surjection, but its
-injectivity would need the existence of the `p`-primary abelian extensions, so no isomorphism is
-stated there.
+In characteristic $`p` the map $`\operatorname{weilArtinMap}(K)` is still a continuous open
+surjection, but its injectivity would need the existence of the $`p`-primary abelian extensions, so
+no isomorphism is stated there.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.localWeilArtinEquiv`: in characteristic zero, the isomorphism of
-  topological groups `Kˣ ≃ₜ* W_K^ab`.
+* {forward}`TauCeti.ClassFieldTheory.localWeilArtinEquiv`: in characteristic zero, the isomorphism
+  of topological groups $`K^\times \simeq_{t*} W_K^{ab}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.injective_weilArtinMap`: in characteristic zero, the local Artin map
-  `Kˣ → W_K^ab` is injective.
-* `TauCeti.ClassFieldTheory.localWeilArtinEquiv_compat`: the class in `G_K^ab` of a Weil element
-  representing `localWeilArtinEquiv K x` is the Artin symbol of `x`.
+* {forward}`TauCeti.ClassFieldTheory.injective_weilArtinMap`: in characteristic zero, the local
+  Artin map $`K^\times \to W_K^{ab}` is injective.
+* {forward}`TauCeti.ClassFieldTheory.localWeilArtinEquiv_compat`: the class in $`G_K^{ab}` of a Weil
+  element representing {forward}`TauCeti.ClassFieldTheory.localWeilArtinEquiv` applied to $`K` and
+  $`x` is the Artin symbol of $`x`.
 
 ## References
 
-* A. Weil, *Sur la théorie du corps de classes*, J. Math. Soc. Japan 3 (1951).
-* J. Tate, *Number theoretic background*, in *Automorphic forms, representations and
+* A. Weil, _Sur la théorie du corps de classes_, J. Math. Soc. Japan 3 (1951).
+* J. Tate, _Number theoretic background_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), §1.4.
 -/
 
@@ -59,26 +65,28 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [CharZero K]
 
 /-- In characteristic zero, the local Artin map into the abelianized Weil group is injective, as
-the absolute local Artin map is (`injective_artinMap`). -/
+the absolute local Artin map is ({name}`injective_artinMap`). -/
 theorem injective_weilArtinMap : Function.Injective (weilArtinMap K) :=
   fun x y h ↦ injective_artinMap K <| by
     simpa using congrArg (weilToAbsoluteAbelianization K) h
 
-/-- **Local reciprocity for the Weil group.** For a nonarchimedean local field `K` of
-characteristic zero, the local Artin map is an isomorphism of topological groups from `Kˣ` onto
-the topological abelianization of the local Weil group (`localWeilArtinEquiv_apply`). -/
+/-- *Local reciprocity for the Weil group.* For a nonarchimedean local field {lean}`K` of
+characteristic zero, the local Artin map is an isomorphism of topological groups from $`K^x` onto
+the topological abelianization of the local Weil group ({forward}`localWeilArtinEquiv_apply`). -/
 def localWeilArtinEquiv : Kˣ ≃ₜ* TopologicalAbelianization (WeilGroup K) :=
   .mk' ((Equiv.ofBijective _ ⟨injective_weilArtinMap K, surjective_weilArtinMap K⟩)
     |>.toHomeomorphOfContinuousOpen (continuous_weilArtinMap K) (isOpenMap_weilArtinMap K))
     (map_mul (weilArtinMap K))
 
-/-- The isomorphism `Kˣ ≃ₜ* W_K^ab` is the local Artin map into the abelianized Weil group. -/
+/-- The isomorphism $`K^\times \simeq_{t*} W_K^{ab}` is the local Artin map into the abelianized
+Weil group. -/
 @[simp]
 theorem localWeilArtinEquiv_apply (x : Kˣ) : localWeilArtinEquiv K x = weilArtinMap K x :=
   (rfl)
 
-/-- **Compatibility with the absolute local Artin map.** If a Weil element `w` represents
-`localWeilArtinEquiv K x` in `W_K^ab`, then its class in `G_K^ab` is the Artin symbol of `x`. -/
+/-- *Compatibility with the absolute local Artin map.* If a Weil element {lean}`w` represents
+{lean}`localWeilArtinEquiv K x` in $`W_K^{ab}`, then its class in $`G_K^{ab}` is the Artin symbol of
+{lean}`x`. -/
 theorem localWeilArtinEquiv_compat (x : Kˣ) (w : WeilGroup K)
     (hw : (QuotientGroup.mk w : TopologicalAbelianization (WeilGroup K)) =
       localWeilArtinEquiv K x) :

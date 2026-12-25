@@ -12,59 +12,65 @@ public import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Penultimate
 
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No long chains of hyperplane approximation spans of large height
 
-Let `K` be a number field, `L v` a system of linear forms on `ι → K` linearly independent at every
-infinite place and every place of `S₀`, with `formCount S₀ L` distinct forms, and `c` exponents
-with `approxWeight S₀ c ≤ -ε` and absolute weight at most `A`. Assume `ε > 0` and `card ι ≥ 2`.
-Fix a chain length `m + 1`, and `η`, `σ` with
+Let $`K` be a number field, $`L(v)` a system of linear forms on $`\iota \to K` linearly independent
+at every infinite place and every place of $`S_0`, with $`\operatorname{formCount}(S_0, L)` distinct
+forms, and $`c` exponents with $`\operatorname{approxWeight}(S_0, c) \le -\varepsilon` and absolute
+weight at most $`A`. Assume $`\varepsilon > 0` and $`\operatorname{card} \iota \ge 2`. Fix a chain
+length $`m + 1`, and $`\eta`, $`\sigma` with
 
-```text
+```
 4 log (2 formCount S₀ L) < card ι (card ι + 1) η² (m + 1),   4 card ι (card ι - 1) η A ≤ ε,
 0 < σ ≤ 1 / 2,   4 σ ^ (1 / 2 ^ m) < η.
 ```
 
-Fix a linear order on the coordinates to define `relativeSubspaceLogHeight`. For any
-`α > 0` and `C₅`, above some threshold there is no chain of `m + 1` levels `Q h`, with `log Q`
-growing by at least the factor `2 / σ` at each step, whose spans `V(Q h)` are hyperplanes of
-relative logarithmic height at least `α log Q h - C₅`
-(`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`). At every large level,
-the exceptional-subspace estimate gives this lower bound outside `W₀` for one fixed positive
-slope `α` and intercept `-C₅`. Thus no such chain of hyperplane spans avoids `W₀`
-(`TauCeti.NumberField.exists_ne_top_not_exists_chain_approxSpan`). The conditions on the chain
-length and the ratio involve `c` only through `ε` and `A` and the forms only through `card ι` and
-their number `formCount S₀ L`, which is at most `card ι · s` when the forms are drawn from
-`card ι · s` given ones, however many places there are.
+Fix a linear order on the coordinates to define
+{name (full := Submodule.relativeSubspaceLogHeight)}`relativeSubspaceLogHeight`. For any
+$`\alpha > 0` and $`C_5`, above some threshold there is no chain of $`m + 1` levels $`Q(h)`, with
+$`\log Q` growing by at least the factor $`2 / \sigma` at each step, whose spans $`V(Q(h))` are
+hyperplanes of relative logarithmic height at least $`\alpha \log Q h - C_5`
+({forward}`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`). At every
+large level, the exceptional-subspace estimate gives this lower bound outside $`W_0` for one fixed
+positive slope $`\alpha` and intercept $`-C_5`. Thus no such chain of hyperplane spans avoids $`W_0`
+({forward}`TauCeti.NumberField.exists_ne_top_not_exists_chain_approxSpan`). The conditions on the
+chain length and the ratio involve $`c` only through $`\varepsilon` and $`A` and the forms only
+through $`\operatorname{card} \iota` and their number $`\operatorname{formCount}(S_0, L)`, which is
+at most $`\operatorname{card} \iota \cdot s` when the forms are drawn from
+$`\operatorname{card} \iota \cdot s` given ones, however many places there are.
 
-This is the contradiction of the penultimate-minimum theorem (Bombieri–Gubler, Theorem 7.5.13,
-Steps IV–VI). Given a chain, choose a large `D` and the multidegree `d h = ⌈D / log Q h⌉`, so that
-`D ≤ d h log Q h ≤ D + log Q h` and `d (h + 1) ≤ σ d h`. Siegel's lemma, the generalized Roth lemma
-and Evertse's grid lemma give a polynomial `R` of small height whose monomial support, in the
-coordinates given by the forms `L v`, lies in the band
-`|∑ h, J (h, i) / d h - (m + 1) / card ι| ≤ 2 (m + 1) (card ι - 1) η` at every infinite place and
-every place of `S₀`, and which does not vanish at a point built from bases of the `V(Q h)` drawn
-from the domains
-(`TauCeti.NumberField.exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero`). The product formula
-then bounds the value of `R` there
-(`TauCeti.NumberField.exists_forall_zero_le_logHeight_add`), and the bound is negative for large
-`D` because the weight is negative.
+This is the contradiction of the penultimate-minimum theorem (Bombieri–Gubler, Theorem 7.5.13, Steps
+IV–VI). Given a chain, choose a large $`D` and the multidegree $`d h = \lceil D / \log Q h\rceil`,
+so that $`D \le d h \log Q h \le D + \log Q h` and $`d (h + 1) \le \sigma d h`. Siegel's lemma, the
+generalized Roth lemma and Evertse's grid lemma give a polynomial $`R` of small height whose
+monomial support, in the coordinates given by the forms $`L(v)`, lies in the band
+$`\left|\sum_h J(h, i) / d(h) - (m + 1) / \operatorname{card} \iota\right| \le 2 (m + 1) (\operatorname{card} \iota - 1) \eta`
+at every infinite place and every place of $`S_0`, and which does not vanish at a point built from
+bases of the $`V(Q(h))` drawn from the domains
+({name}`TauCeti.NumberField.exists_isMultiHomogeneous_eval_sum_intCast_mul_ne_zero`). The product
+formula then bounds the value of $`R` there
+({name}`TauCeti.NumberField.exists_forall_zero_le_logHeight_add`), and the bound is negative for
+large $`D` because the weight is negative.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`: no long chain of
-  hyperplane spans of large height.
-* `TauCeti.NumberField.exists_ne_top_not_exists_chain_approxSpan`: no long chain of hyperplane
-  spans other than the exceptional subspace.
+* {forward}`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`: no long chain
+  of hyperplane spans of large height.
+* {forward}`TauCeti.NumberField.exists_ne_top_not_exists_chain_approxSpan`: no long chain of
+  hyperplane spans other than the exceptional subspace.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Theorem 7.5.13, Steps IV–VI.
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compos. Math. **101**
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compos. Math. *101*
   (1996), §7.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), 21–127, Lemmas 12.3–12.4, for conditions on the chain that
   depend on the forms only through their number.
 -/
@@ -75,10 +81,10 @@ open Finset Module NumberField Submodule
 
 namespace TauCeti.NumberField
 
-/-- **The multidegree along a chain of levels.** For `a h ≥ q₀ > 0` growing by the factor `2 / σ`
-and every lower bound `B`, there is `D ≥ B` such that `d h = ⌈D / a h⌉` satisfies
-`D₀ ≤ d h`, `d (h + 1) ≤ σ d h`, `D ≤ d h · a h ≤ D + a h` and
-`∑ h, d h ≤ (m + 1) (D / q₀ + 1)`. -/
+/-- *The multidegree along a chain of levels.* For $`a h \ge q_0 > 0` growing by the factor
+$`2 / \sigma` and every lower bound {lean}`B`, there is $`D \ge B` such that
+$`d h = \lceil D / a h\rceil` satisfies $`D_0 \le d h`, $`d (h + 1) \le \sigma d h`,
+$`D \le d h \cdot a h \le D + a h` and $`\sum_h d(h) \le (m + 1) (D / q_0 + 1)`. -/
 private theorem exists_degrees_of_chain {m : ℕ} {a : Fin (m + 1) → ℝ} {q₀ : ℝ} (hq₀ : 0 < q₀)
     (ha : ∀ h, q₀ ≤ a h) {σ : ℝ} (hσ : 0 < σ)
     (hchain : ∀ i : Fin m, 2 / σ * a i.castSucc ≤ a i.succ) (D₀ : ℕ) (B : ℝ) :
@@ -129,9 +135,9 @@ private theorem exists_degrees_of_chain {m : ℕ} {a : Fin (m + 1) → ℝ} {q�
       _ = ((m + 1 : ℕ) : ℝ) * (D / q₀ + 1) := by
         rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-/-- **The height condition along the chain.** If `∑ h, d h ≤ M (D / q₀ + 1)`, `D ≤ e a`, and `a`,
-`q₀` and `D` are large compared with `C₅ / α` and `|C| M / α`, then `C ∑ h, d h ≤ e y` for every
-`y ≥ α a - C₅`. -/
+/-- *The height condition along the chain.* If $`\sum_h d(h) \le M (D / q_0 + 1)`, $`D \le e a`, and
+{lean}`a`, {lean}`q₀` and {lean}`D` are large compared with $`C_5 / \alpha` and $`|C| M / \alpha`,
+then $`C \sum_h d(h) \le e y` for every $`y \ge \alpha a - C_5`. -/
 private theorem mul_le_mul_of_le_sub {s e a y D q₀ M C α C₅ : ℝ} (hα : 0 < α) (he : 0 ≤ e)
     (hs : 0 ≤ s) (hq₀ : 0 < q₀) (hD : 0 ≤ D) (hsum : s ≤ M * (D / q₀ + 1))
     (hCq : 4 * |C| * M / α ≤ q₀) (hCD : 4 * |C| * M / α ≤ D) (hC₅ : 2 * C₅ / α ≤ a)
@@ -150,10 +156,12 @@ private theorem mul_le_mul_of_le_sub {s e a y D q₀ M C α C₅ : ℝ} (hα : 0
   have h4 : α * D ≤ α * (e * a) := mul_le_mul_of_nonneg_left hDa hα.le
   linarith
 
-/-- **The final estimate along the chain.** Let `W ≤ -ε`, `A' ≤ A` and `4 n (n - 1) η A ≤ ε`, so
-that `n (M / n · W + 2 M (n - 1) η A') ≤ -M ε / 2`. Then the key inequality
-`0 ≤ C₃ s + s Γ + D (M / n · W + 2 M (n - 1) η A') + A' S` with `s ≤ M (D / q₀ + 1)` fails once
-`q₀` and `D` are large compared with `n |C₃ + Γ| / ε` and `n (|C₃ + Γ| M + A S) / (M ε)`. -/
+/-- *The final estimate along the chain.* Let $`W \le -\varepsilon`, $`A' \le A` and
+$`4 n (n - 1) \eta A \le \varepsilon`, so that
+$`n (M / n \cdot W + 2 M (n - 1) \eta A') \le -M \varepsilon / 2`. Then the key inequality
+$`0 \le C_3 s + s \Gamma + D (M / n \cdot W + 2 M (n - 1) \eta A') + A' S` with
+$`s \le M (D / q_0 + 1)` fails once {lean}`q₀` and {lean}`D` are large compared with
+$`n |C_3 + \Gamma| / \varepsilon` and $`n (|C_3 + \Gamma| M + A S) / (M \varepsilon)`. -/
 private theorem false_of_zero_le_add {s Γ C₃ D W A' A S M n ε η q₀ : ℝ} (hn : 1 ≤ n)
     (hM : 0 < M) (hε : 0 < ε) (hη : 0 ≤ η) (hs : 0 ≤ s) (hS : 0 ≤ S) (hq₀ : 0 < q₀) (hD : 0 ≤ D)
     (hkey : 0 ≤ C₃ * s + s * Γ + D * (M / n * W + 2 * M * (n - 1) * η * A') + A' * S)
@@ -197,7 +205,7 @@ private theorem false_of_zero_le_add {s Γ C₃ D W A' A S M n ε η q₀ : ℝ}
 variable {K ι : Type*} [Field K] [NumberField K] [Fintype ι]
 
 /-- The rows of the matrices of the forms of a system at the infinite places and the places of
-`S₀` lie in a finite set with at most `formCount S₀ L` elements. -/
+{lean}`S₀` lie in a finite set with at most {lean}`formCount S₀ L` elements. -/
 private theorem exists_finset_card_le_formCount_toMatrix'_pi_mem [DecidableEq ι]
     (S₀ : Finset (FinitePlace K)) (L : AbsoluteValue K ℝ → ι → Dual K (ι → K)) :
     ∃ F : Finset (ι → K), #F ≤ formCount S₀ L ∧
@@ -220,15 +228,17 @@ private theorem exists_finset_card_le_formCount_toMatrix'_pi_mem [DecidableEq ι
 
 variable [LinearOrder ι]
 
-/-- **The key inequality along a chain of hyperplane spans.** For forms independent at every
-infinite place and every place of `S₀` and `η`, `σ`, `m` as in
-`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`, there are constants
-`C₃`, `C`, `D₀` and `Γ` with the following property. Let `d` be a multidegree with `D₀ ≤ d h` and
-`d (h + 1) ≤ σ d h`, let `D ≥ 0`, and let `Q h ≥ 1` be levels whose spans `V(Q h)` are hyperplanes
-with `C ∑ h', d h' ≤ d h · h(V(Q h))` and `D ≤ d h log Q h ≤ D + log Q h`, where
-`h(V) = V.relativeSubspaceLogHeight`. Then, with `n = card ι`, `W` the weight and `A'` the absolute
-weight of `c`,
-`0 ≤ (C₃ + Γ) ∑ h, d h + D ((m + 1) / n · W + 2 (m + 1) (n - 1) η A') + A' ∑ h, log Q h`. -/
+/-- *The key inequality along a chain of hyperplane spans.* For forms independent at every infinite
+place and every place of {lean}`S₀` and {lean}`η`, {lean}`σ`, {lean}`m` as in
+{forward}`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`, there are
+constants $`C_3`, $`C`, $`D_0` and $`\Gamma` with the following property. Let $`d` be a multidegree
+with $`D_0 \le d h` and $`d (h + 1) \le \sigma d h`, let $`D \ge 0`, and let $`Q h \ge 1` be levels
+whose spans $`V(Q(h))` are hyperplanes with $`C \sum_{h'} d(h') \le d(h) \cdot h(V(Q(h)))` and
+$`D \le d h \log Q h \le D + \log Q h`, where $`h(V)` denotes
+{name (full := Submodule.relativeSubspaceLogHeight)}`relativeSubspaceLogHeight` of $`V`. Then, with
+$`n = \operatorname{card} \iota`, $`W` the weight and $`A'` the absolute weight of {lean}`c`,
+$`0 \le (C_3 + \Gamma) \sum_h d(h) + D \left((m + 1) / n \cdot W + 2 (m + 1) (n - 1) \eta A'\right) + A' \sum_h \log Q(h)`.
+-/
 private theorem exists_zero_le_mul_sum_add_of_chain [Nontrivial ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -296,16 +306,19 @@ private theorem exists_zero_le_mul_sum_add_of_chain [Nontrivial ι]
     (fun v h i ↦ apply_sum_intCast_mul_le (hyD h) (hz h) v i) hxFin hne
   linarith
 
-/-- **No long chain of hyperplane approximation spans of large height** (Bombieri–Gubler,
-Theorem 7.5.13, Steps IV–VI). Let the forms `L v` be linearly independent at every infinite place
-and every place of `S₀`, and let `ε > 0`, `approxWeight S₀ c ≤ -ε` and
-`approxAbsWeight S₀ c ≤ A`. Assume `card ι ≥ 2` and fix a linear order on the coordinates to
-define `relativeSubspaceLogHeight`. Let `η`, `σ` and the chain length `m + 1` satisfy
-`4 log (2 formCount S₀ L) < card ι (card ι + 1) η² (m + 1)`, `4 card ι (card ι - 1) η A ≤ ε`,
-`0 < σ ≤ 1 / 2` and `4 σ ^ (1 / 2 ^ m) < η`. For every `α > 0` and `C₅` there is a level `q₀`
-such that no `m + 1` levels `Q h ≥ 1` with `q₀ ≤ log Q h` and
-`(2 / σ) log Q h ≤ log Q (h + 1)` have hyperplane spans `approxSpan S₀ L c (Q h)` of relative
-logarithmic height at least `α log Q h - C₅`. -/
+/-- *No long chain of hyperplane approximation spans of large height* (Bombieri–Gubler, Theorem
+7.5.13, Steps IV–VI). Let the forms $`L(v)` be linearly independent at every infinite place and
+every place of {lean}`S₀`, and let $`\varepsilon > 0`, {lean}`approxWeight S₀ c ≤ -ε` and
+{lean}`approxAbsWeight S₀ c ≤ A`. Assume $`\operatorname{card} \iota \ge 2` and fix a linear order
+on the coordinates to define {name}`relativeSubspaceLogHeight`. Let {lean}`η`, {lean}`σ` and the
+chain length $`m + 1` satisfy
+$`4 \log(2 \operatorname{formCount}(S_0, L)) < \operatorname{card} \iota (\operatorname{card} \iota + 1) \eta^2 (m + 1)`,
+$`4 \operatorname{card} \iota (\operatorname{card} \iota - 1) \eta A \le \varepsilon`,
+$`0 < \sigma \le 1 / 2` and $`4 \sigma^{1 / 2^m} < \eta`. For every $`\alpha > 0` and {lean}`C₅`
+there is a level $`q_0` such that no $`m + 1` levels $`Q h \ge 1` with $`q_0 \le \log Q h` and
+$`(2 / \sigma) \log Q h \le \log Q (h + 1)` have hyperplane spans
+$`\operatorname{approxSpan}(S_0, L, c, Q(h))` of relative logarithmic height at least
+$`\alpha \log Q h - C_5`. -/
 theorem exists_not_exists_chain_le_relativeSubspaceLogHeight [Nontrivial ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))
@@ -351,13 +364,13 @@ theorem exists_not_exists_chain_le_relativeSubspaceLogHeight [Nontrivial ι]
     ((le_max_left _ _).trans (le_max_right _ _)) ((le_max_right _ _).trans hDB)
 
 omit [LinearOrder ι] in
-/-- **No long chain of hyperplane approximation spans other than the exceptional subspace**
+/-- *No long chain of hyperplane approximation spans other than the exceptional subspace*
 (Bombieri–Gubler, Theorem 7.5.13, Steps IV–VI; Evertse–Schlickewei 2002, Lemmas 12.3–12.4). Under
 the same dimension, independence, weight and chain parameter hypotheses as in
-`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`,
-there are a proper subspace `W₀` and a level `q₀` such that no `m + 1` levels `Q h ≥ 1` with
-`q₀ ≤ log Q h` and `(2 / σ) log Q h ≤ log Q (h + 1)` have hyperplane spans
-`approxSpan S₀ L c (Q h)` other than `W₀`. -/
+{name}`TauCeti.NumberField.exists_not_exists_chain_le_relativeSubspaceLogHeight`,
+there are a proper subspace $`W_0` and a level $`q_0` such that no $`m + 1` levels $`Q h \ge 1` with
+$`q_0 \le \log Q h` and $`(2 / \sigma) \log Q h \le \log Q (h + 1)` have hyperplane spans
+$`\operatorname{approxSpan}(S_0, L, c, Q(h))` other than $`W_0`. -/
 theorem exists_ne_top_not_exists_chain_approxSpan [Nontrivial ι]
     {S₀ : Finset (FinitePlace K)} {L : AbsoluteValue K ℝ → ι → Dual K (ι → K)}
     (hLInf : ∀ v : InfinitePlace K, LinearIndependent K (L v.val))

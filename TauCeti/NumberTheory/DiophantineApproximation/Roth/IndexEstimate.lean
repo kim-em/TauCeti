@@ -13,55 +13,64 @@ public import TauCeti.NumberTheory.Height.MvPolynomial
 public import TauCeti.NumberTheory.Height.Polynomial.RootMultiplicity
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.DegreeBound
 public import TauCeti.RingTheory.MvPolynomial.SeparateVariable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roth's lemma
 
-**Roth's lemma** bounds the index of a polynomial of small height at a point of large height.
-Let `P ≠ 0` be a polynomial in `n ≥ 1` variables over a number field `K`, with partial degrees
-`deg_{Xᵢ} P ≤ rᵢ`, where the weights `rᵢ > 0` decrease quickly: `rᵢ₊₁ ≤ σ rᵢ` with
-`0 < σ ≤ 1 / 2`. If every coordinate of `β ∈ Kⁿ` has relative logarithmic height
-`rᵢ h(βᵢ) ≥ σ⁻¹ (h(P) + 4 n r₀ [K : ℚ])`, then the weighted index of `P` at `β` satisfies
+*Roth's lemma* bounds the index of a polynomial of small height at a point of large height. Let
+$`P \ne 0` be a polynomial in $`n \ge 1` variables over a number field $`K`, with partial degrees
+$`\deg_{X_i} P \le r_i`, where the weights $`r_i > 0` decrease quickly: $`r_{i+1} \le \sigma r_i`
+with $`0 < \sigma \le 1 / 2`. If every coordinate of $`\beta \in K^n` has relative logarithmic
+height $`r_i h(\beta_i) \ge \sigma^{-1} (h(P) + 4 n r_0 [K : \mathbb{Q}])`, then the weighted index
+of $`P` at $`\beta` satisfies
 
-`Ind_{β, r}(P) ≤ 2 n σ ^ (1 / 2 ^ (n - 1))`.
+$`\operatorname{Ind}_{\beta, r}(P) \le 2 n \sigma^{1 / 2^{n - 1}}`.
 
 In the proof of Roth's theorem this is the upper bound for the index of the auxiliary polynomial
 at a point of good rational approximations; it contradicts the large index of the auxiliary
 polynomial on the diagonal.
 
-The proof is by induction on `n`. In one variable it is
-`MvPolynomial.weightedIndex_toMvPolynomial_le`. For `n + 1` variables, separate the last
-variable, which has the smallest weight: `P = ∑_{k < m} fₖ gₖ(Xₙ)` with linearly independent
-families `fₖ` and `gₖ` (`MvPolynomial.exists_sum_mul_linearIndependent`). The determinant of
-the Hasse derivatives `∂^(μ k + l eₙ) P` is the product of a nonzero generalized Wronskian
-`W_μ(f)` and the Hasse Wronskian of the `gₖ`, placed in `Xₙ`. Its height is bounded by
-`MvPolynomial.logHeight_det_hasseDeriv_le`, so the induction hypothesis bounds the index of
-`W_μ(f)` and the one-variable case bounds the index of the Hasse Wronskian. On the other hand,
-`TauCeti.ofReal_mul_min_le_weightedIndex_genWronskian_add` bounds the sum of these indices from
-below in terms of `Ind_{β, r}(P)`; the two bounds are incompatible with a large index of `P`.
+The proof is by induction on $`n`. In one variable it is
+{name}`MvPolynomial.weightedIndex_toMvPolynomial_le`. For $`n + 1` variables, separate the last
+variable, which has the smallest weight: $`P = \sum_{k < m} f_k g_k(X_n)` with linearly independent
+families $`f_k` and $`g_k` ({name}`MvPolynomial.exists_sum_mul_linearIndependent`). The determinant
+of the Hasse derivatives $`\partial^{\mu(k) + l e_n} P` is the product of a nonzero generalized
+Wronskian $`W_{\mu}(f)` and the Hasse Wronskian of the $`g_k`, placed in $`X_n`. Its height is
+bounded by {name}`MvPolynomial.logHeight_det_hasseDeriv_le`, so the induction hypothesis bounds the
+index of $`W_{\mu}(f)` and the one-variable case bounds the index of the Hasse Wronskian. On the
+other hand, {name}`TauCeti.ofReal_mul_min_le_weightedIndex_genWronskian_add` bounds the sum of these
+indices from below in terms of $`\operatorname{Ind}_{\beta, r}(P)`; the two bounds are incompatible
+with a large index of $`P`.
 
 ## Main results
 
-* `TauCeti.weightedIndex_le_of_logHeight_le`: Roth's lemma.
+* {forward}`TauCeti.weightedIndex_le_of_logHeight_le`: Roth's lemma.
 
 ## Implementation notes
 
-The induction is carried out with the parameter `θ = σ ^ (1 / 2 ^ (n - 1))`, so that
-`σ = θ ^ 2 ^ (n - 1)`. Passing from `n + 1` to `n` variables replaces `θ` by `θ ^ 2` and keeps
-`σ`, and no real powers occur inside the induction. If `θ ≥ 1 / 2`, the statement holds because
-the index is at most the number of variables; so the inductive step may assume `θ < 1 / 2`.
+The induction is carried out with the parameter $`\theta = \sigma^{1 / 2^{n - 1}}`, so that
+$`\sigma = \theta^{2^{n - 1}}`. Passing from $`n + 1` to $`n` variables replaces $`\theta` by
+$`\theta^2` and keeps $`\sigma`, and no real powers occur inside the induction. If
+$`\theta \ge 1 / 2`, the statement holds because the index is at most the number of variables; so
+the inductive step may assume $`\theta < 1 / 2`.
 
-Heights are relative: `h(P)` is `MvPolynomial.logHeight` and `h(βᵢ)` is `Height.logHeight₁`.
+Heights are relative: $`h(P)` is {name}`MvPolynomial.logHeight` and $`h(\beta_i)` is
+{name}`Height.logHeight₁`.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.4, Theorem 3.4.1 and its proof.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Lemma 6.3.7.
-* The induction in the parameter `θ` and the reduction to `θ < 1 / 2` follow
-  `DiophantineApproximation/RothLemma.lean` in Ralf Stephan's `rwst/Subspace-Theorems`, snapshot
-  `c26d909dc48cf7fe` (Apache 2.0).
+* The induction in the parameter $`\theta` and the reduction to $`\theta < 1 / 2` follow
+  [DiophantineApproximation/RothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/RothLemma.lean)
+  in Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache
+  2.0).
 -/
 
 public section
@@ -74,8 +83,8 @@ open scoped ENNReal Nat
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The height of a determinant of Hasse derivatives in the form used by Roth's lemma: if the
-weights `r` sum to at most `2 r₀` and `m ≤ r₀ + 1`, the height of an `m × m` determinant of
-Hasse derivatives of `P` is at most `m (h(P) + 4 r₀ [K : ℚ])`. -/
+weights {lean}`r` sum to at most $`2 r_0` and $`m \le r_0 + 1`, the height of an $`m \times m`
+determinant of Hasse derivatives of {lean}`P` is at most $`m (h(P) + 4 r_0 [K : \mathbb{Q}])`. -/
 private theorem logHeight_det_hasseDeriv_le_mul {n m : ℕ} {r : Fin (n + 1) → ℕ}
     {P : MvPolynomial (Fin (n + 1)) K} (hdeg : ∀ j, P.degreeOf j ≤ r j)
     (hsum : ∑ j, (r j : ℝ) ≤ 2 * r 0) (hm : m ≤ r 0 + 1) (E : Fin m → Fin m → Fin (n + 1) →₀ ℕ) :
@@ -106,8 +115,9 @@ private theorem logHeight_det_hasseDeriv_le_mul {n m : ℕ} {r : Fin (n + 1) →
     nlinarith [mul_nonneg hm0 hr0]
   nlinarith [mul_le_mul_of_nonneg_left hkey hD]
 
-/-- The closing inequality of the inductive step of Roth's lemma: if `θ < 1 / 2`, `σ ≤ θ ^ 2`
-and `t > 2 (n + 2) θ`, then `2 (n + 1) θ ^ 2 + σ < min ((t - σ) / 2) ((t - σ) ^ 2 / 2)`. -/
+/-- The closing inequality of the inductive step of Roth's lemma: if $`\theta < 1 / 2`,
+$`\sigma \le \theta^2` and $`t > 2 (n + 2) \theta`, then
+$`2 (n + 1) \theta^2 + \sigma < \min ((t - \sigma) / 2) ((t - \sigma)^2 / 2)`. -/
 private theorem lt_min_of_mul_lt {n : ℕ} {θ σ t : ℝ} (hθ : 0 < θ) (hθ' : θ < 1 / 2)
     (hσθ : σ ≤ θ ^ 2) (ht : 2 * (n + 2) * θ < t) :
     2 * (n + 1) * θ ^ 2 + σ < min ((t - σ) / 2) ((t - σ) ^ 2 / 2) := by
@@ -120,7 +130,8 @@ private theorem lt_min_of_mul_lt {n : ℕ} {θ σ t : ℝ} (hθ : 0 < θ) (hθ' 
       exact pow_lt_pow_left₀ hδ hδ0.le two_ne_zero
     nlinarith [sq_nonneg θ]
 
-/-- Roth's lemma for `n + 1` variables in terms of the parameter `θ`, where `σ = θ ^ 2 ^ n`. -/
+/-- Roth's lemma for $`n + 1` variables in terms of the parameter $`\theta`, where
+$`\sigma = \theta^{2^n}`. -/
 private def IndexBound (K : Type*) [Field K] [NumberField K] (n : ℕ) : Prop :=
   ∀ {θ : ℝ}, 0 < θ → θ ^ 2 ^ n ≤ 1 / 2 → ∀ {r : Fin (n + 1) → ℕ}, (∀ i, 0 < r i) →
     (∀ i : Fin n, (r i.succ : ℝ) ≤ θ ^ 2 ^ n * r i.castSucc) →
@@ -130,7 +141,7 @@ private def IndexBound (K : Type*) [Field K] [NumberField K] (n : ℕ) : Prop :=
       θ ^ 2 ^ n * (r i * logHeight₁ (β i))) →
     weightedIndex r β P ≤ ENNReal.ofReal (2 * (n + 1) * θ)
 
-/-- Roth's lemma in one variable, from `MvPolynomial.weightedIndex_toMvPolynomial_le`. -/
+/-- Roth's lemma in one variable, from {name}`MvPolynomial.weightedIndex_toMvPolynomial_le`. -/
 private theorem indexBound_zero : IndexBound K 0 := by
   intro θ hθ _ r _ _ P hP hdeg β hβ
   simp only [pow_zero, pow_one, CharP.cast_eq_zero, zero_add, mul_one] at hβ ⊢
@@ -152,9 +163,9 @@ private theorem indexBound_zero : IndexBound K 0 := by
   rw [inv_mul_le_iff₀ hθ]
   nlinarith [hβ 0, mul_nonneg (mul_nonneg hD hr0) (sub_nonneg.2 hlog)]
 
-/-- A row `ν` of degree at most `r (n + 1)` that does not differentiate in the last variable,
-where `r` is antitone with `r (n + 1) ≤ σ r n`, has weight at most `σ` for the weights
-`1 / rⱼ`. -/
+/-- A row {lean}`ν` of degree at most $`r(n + 1)` that does not differentiate in the last variable,
+where {lean}`r` is antitone with $`r (n + 1) \le \sigma r n`, has weight at most {lean}`σ` for the
+weights $`1 / r_j`. -/
 private theorem weight_le_ofReal_of_ratio {n : ℕ} {r : Fin (n + 1 + 1) → ℕ}
     (hr : 0 < r (Fin.last n).castSucc) (hanti : Antitone r) {σ : ℝ}
     (hratio : (r (Fin.last (n + 1)) : ℝ) ≤ σ * r (Fin.last n).castSucc)
@@ -177,8 +188,8 @@ private theorem weight_le_ofReal_of_ratio {n : ℕ} {r : Fin (n + 1 + 1) → ℕ
     _ ≤ ENNReal.ofReal σ := ENNReal.ofReal_le_ofReal ((div_le_iff₀ hc).2 hratio)
 
 omit [NumberField K] in
-/-- If `θ ≥ 1 / 2`, the index is at most the number of variables, as each partial degree is at
-most the weight. -/
+/-- If $`\theta \ge 1 / 2`, the index is at most the number of variables, as each partial degree is
+at most the weight. -/
 private theorem weightedIndex_le_ofReal_of_half_le {n : ℕ} {r : Fin (n + 1 + 1) → ℕ}
     {P : MvPolynomial (Fin (n + 1 + 1)) K} (hP : P ≠ 0) (hdeg : ∀ j, P.degreeOf j ≤ r j)
     (β : Fin (n + 1 + 1) → K) {θ : ℝ} (hθ : 1 / 2 ≤ θ) :
@@ -195,8 +206,9 @@ private theorem weightedIndex_le_ofReal_of_half_le {n : ℕ} {r : Fin (n + 1 + 1
         push_cast
         nlinarith
 
-/-- The heights of the two Wronskians in the separation `P = ∑ fₖ gₖ(Xₙ)` are each at most
-`m (h(P) + 4 r₀ [K : ℚ])`, as their product is a determinant of Hasse derivatives of `P`. -/
+/-- The heights of the two Wronskians in the separation $`P = \sum_k f_k g_k(X_n)` are each at most
+$`m (h(P) + 4 r_0 [K : \mathbb{Q}])`, as their product is a determinant of Hasse derivatives of
+{lean}`P`. -/
 private theorem logHeight_wronskians_le {n m : ℕ} {r : Fin (n + 1 + 1) → ℕ}
     {P : MvPolynomial (Fin (n + 1 + 1)) K} (hdeg : ∀ j, P.degreeOf j ≤ r j)
     (hsum : ∑ j, (r j : ℝ) ≤ 2 * r 0) (hm : m ≤ r 0 + 1)
@@ -220,8 +232,8 @@ private theorem logHeight_wronskians_le {n m : ℕ} {r : Fin (n + 1 + 1) → ℕ
   have hWfh := MvPolynomial.logHeight_nonneg (genWronskian μ f)
   constructor <;> linarith
 
-/-- The index of the Wronskian `W_μ(f)` of the first factors in the separation is at most
-`2 (n + 1) θ ^ 2 m`, by the induction hypothesis with weights `m rⱼ`. -/
+/-- The index of the Wronskian $`W_{\mu}(f)` of the first factors in the separation is at most
+$`2 (n + 1) \theta^2 m`, by the induction hypothesis with weights $`m r_j`. -/
 private theorem weightedIndex_genWronskian_le {n m : ℕ} (ih : IndexBound K n) {θ : ℝ}
     (hθ : 0 < θ) (hθσ : θ ^ 2 ^ (n + 1) ≤ 1 / 2) {r : Fin (n + 1 + 1) → ℕ}
     (hr : ∀ i, 0 < r i)
@@ -265,7 +277,7 @@ private theorem weightedIndex_genWronskian_le {n m : ℕ} (ih : IndexBound K n) 
   exact hWind
 
 /-- The index of the Hasse Wronskian of the second factors, placed in the last variable, is at
-most `σ m`, by the one-variable case. -/
+most $`\sigma m`, by the one-variable case. -/
 private theorem weightedIndex_hasseWronskian_le {n m : ℕ} {σ : ℝ} (hσ0 : 0 < σ)
     {r : Fin (n + 1 + 1) → ℕ} (hanti : Antitone r) {P : MvPolynomial (Fin (n + 1 + 1)) K}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) (β : Fin (n + 1 + 1) → K) (hm0 : 0 < m)
@@ -302,10 +314,11 @@ private theorem weightedIndex_hasseWronskian_le {n m : ℕ} {σ : ℝ} (hσ0 : 0
     ENNReal.div_le_iff (by simpa using hm0.ne') (ENNReal.natCast_ne_top m)] at hWgind
   exact hWgind
 
-/-- The closing step of the inductive step of Roth's lemma: if `θ < 1 / 2`, `σ ≤ θ ^ 2`,
-`t > 2 (n + 2) θ`, and the indices `a` and `b` of the two Wronskians satisfy the lower bound
-`m min ((t - σ) / 2) ((t - σ) ^ 2 / 2) ≤ a + b` and the upper bounds `a ≤ 2 (n + 1) θ ^ 2 m` and
-`b ≤ σ m` for some `m > 0`, we reach a contradiction. -/
+/-- The closing step of the inductive step of Roth's lemma: if $`\theta < 1 / 2`,
+$`\sigma \le \theta^2`, $`t > 2 (n + 2) \theta`, and the indices {lean}`a` and {lean}`b` of the two
+Wronskians satisfy the lower bound $`m \min ((t - \sigma) / 2) ((t - \sigma)^2 / 2) \le a + b` and
+the upper bounds $`a \le 2 (n + 1) \theta^2 m` and $`b \le \sigma m` for some $`m > 0`, we reach a
+contradiction. -/
 private theorem false_of_index_bounds {n m : ℕ} {θ σ t : ℝ} {a b : ℝ≥0∞} (hm0 : 0 < m)
     (hθ : 0 < θ) (hθ' : θ < 1 / 2) (hσ0 : 0 < σ) (hσθ : σ ≤ θ ^ 2)
     (ht : 2 * (n + 2) * θ < t)
@@ -382,11 +395,12 @@ private theorem indexBound (n : ℕ) : IndexBound K n := by
   | zero => exact indexBound_zero
   | succ n ih => exact indexBound_succ ih
 
-/-- **Roth's lemma** (Pottmeyer, Theorem 3.4.1). Let `P ≠ 0` be a polynomial in `n ≥ 1`
-variables over a number field `K`, with partial degrees `deg_{Xᵢ} P ≤ rᵢ` for positive weights
-`rᵢ` satisfying `rᵢ₊₁ ≤ σ rᵢ`, where `0 < σ ≤ 1 / 2`. If
-`σ⁻¹ (h(P) + 4 n r₀ [K : ℚ]) ≤ rᵢ h(βᵢ)` for every `i`, then the index of `P` at `β` with
-weights `r` is at most `2 n σ ^ (1 / 2 ^ (n - 1))`. Heights are relative logarithmic heights. -/
+/-- *Roth's lemma* (Pottmeyer, Theorem 3.4.1). Let $`P \ne 0` be a polynomial in $`n \ge 1`
+variables over a number field {lean}`K`, with partial degrees $`\deg_{X_i} P \le r_i` for positive
+weights $`r_i` satisfying $`r_{i+1} \le \sigma r_i`, where $`0 < \sigma \le 1 / 2`. If
+$`\sigma^{-1} (h(P) + 4 n r_0 [K : \mathbb{Q}]) \le r_i h(\beta_i)` for every $`i`, then the index
+of {lean}`P` at {lean}`β` with weights {lean}`r` is at most $`2 n \sigma^{1 / 2^{n - 1}}`. Heights
+are relative logarithmic heights. -/
 theorem weightedIndex_le_of_logHeight_le {n : ℕ} [NeZero n] {P : MvPolynomial (Fin n) K}
     (hP : P ≠ 0) {r : Fin n → ℕ} (hr : ∀ i, 0 < r i) (hdeg : ∀ i, P.degreeOf i ≤ r i)
     {σ : ℝ} (hσ₀ : 0 < σ) (hσ : σ ≤ 1 / 2)

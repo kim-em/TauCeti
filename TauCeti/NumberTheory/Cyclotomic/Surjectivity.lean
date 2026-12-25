@@ -9,20 +9,22 @@ public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of finite cyclotomic characters
 
-In a normal extension containing all `n`-th roots of unity, irreducibility of the `n`-th
+In a normal extension containing all $`n`-th roots of unity, irreducibility of the $`n`-th
 cyclotomic polynomial makes the finite cyclotomic character surjective. A primitive root and
 any of its coprime powers have the same minimal polynomial; normality realizes this conjugacy
 by an automorphism of the ambient field. This supplies the finite-level input to surjectivity
 of cyclotomic characters on absolute Galois groups.
 
-The central formal input is `IsPrimitiveRoot.exists_algEquiv_apply_eq_pow_of_coprime`.
+The central formal input is {name}`IsPrimitiveRoot.exists_algEquiv_apply_eq_pow_of_coprime`.
 
 ## References
 
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Example 4.7.4.
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Example 4.7.4.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- If `Φ_n` is irreducible over `K`, the action of a normal extension's Galois group on
-its `n`-th roots of unity realizes every unit modulo `n`. -/
+/-- If $`\Phi_n` is irreducible over {lean}`K`, the action of a normal extension's Galois group on
+its {lean}`n`-th roots of unity realizes every unit modulo {lean}`n`. -/
 theorem modularCyclotomicCharacter_surjective_of_irreducible
     {K L : Type*} [Field K] [Field L] [Algebra K L] [Normal K L]
     {n : ℕ} [NeZero n] (hn : Nat.card (rootsOfUnity n L) = n)

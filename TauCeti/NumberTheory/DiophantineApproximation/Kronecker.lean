@@ -8,51 +8,63 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.Algebra.Module.ZLattice.DenseSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker's approximation theorem
 
-Let `α₁, …, αₙ` be real numbers such that `1, α₁, …, αₙ` are linearly independent over `ℚ`,
-that is, `x₀ + ∑ i, xᵢ αᵢ = 0` with integers `xᵢ` only for `x = 0`. Kronecker's theorem says
-that the points `(y αᵢ - xᵢ)ᵢ`, for `y ∈ ℤ` and `x ∈ ℤⁿ`, are dense in `ℝⁿ`: the integer
-multiples of `α` are dense in the torus `ℝⁿ / ℤⁿ`. Hence for every target `θ ∈ ℝⁿ` and every
-`ε > 0` the inhomogeneous system `|y αᵢ - xᵢ - θᵢ| ≤ ε` has infinitely many integer solutions,
-even with the multiplier `y` a positive integer as large as we please.
+Let $`\alpha_1, \ldots, \alpha_n` be real numbers such that $`1, \alpha_1, \ldots, \alpha_n` are
+linearly independent over $`\mathbb{Q}`, that is, $`x_0 + \sum_i x_i \alpha_i = 0` with integers
+$`x_i` only for $`x = 0`. Kronecker's theorem says that the points $`(y \alpha_i - x_i)_i`, for
+$`y \in \mathbb{Z}` and $`x \in \mathbb{Z}^n`, are dense in $`\mathbb{R}^n`: the integer multiples
+of $`\alpha` are dense in the torus $`\mathbb{R}^n / \mathbb{Z}^n`. Hence for every target
+$`\theta \in \mathbb{R}^n` and every $`\varepsilon > 0` the inhomogeneous system
+$`|y \alpha_i - x_i - \theta_i| \le \varepsilon` has infinitely many integer solutions, even with
+the multiplier $`y` a positive integer as large as we please.
 
 The hypothesis is stated as the absence of integer relations;
-`TauCeti.linearIndependent_rat_option_one_iff` and `TauCeti.linearIndependent_rat_finCons_one_iff`
-(in `TauCeti.LinearAlgebra.LinearIndependent.Rat`, which this file does not import) translate it
-to linear independence of `1, α₁, …, αₙ` over `ℚ`.
+{name (scope := "TauCeti.LinearAlgebra.LinearIndependent.Rat")}`TauCeti.linearIndependent_rat_option_one_iff`
+and
+{name (scope := "TauCeti.LinearAlgebra.LinearIndependent.Rat")}`TauCeti.linearIndependent_rat_finCons_one_iff`
+(in {module -checked}`TauCeti.LinearAlgebra.LinearIndependent.Rat`, which this file does not import)
+translate it to linear independence of $`1, \alpha_1, \ldots, \alpha_n` over $`\mathbb{Q}`.
 
-This is the inhomogeneous companion of Dirichlet's theorem (`TauCeti.simultaneous_dirichlet`),
-which approximates the target `θ = 0` with an explicit rate and needs no hypothesis on `α`.
+This is the inhomogeneous companion of Dirichlet's theorem
+({name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Dirichlet")}`TauCeti.simultaneous_dirichlet`),
+which approximates the target $`\theta = 0` with an explicit rate and needs no hypothesis on
+$`\alpha`.
 
 ## Main results
 
-* `TauCeti.denseRange_mul_sub_intCast_iff`: Kronecker's theorem in density form, with its
+* {forward}`TauCeti.denseRange_mul_sub_intCast_iff`: Kronecker's theorem in density form, with its
   converse.
-* `TauCeti.kronecker_approximation`: infinitely many integer solutions of
-  `|y αᵢ - xᵢ - θᵢ| ≤ ε`.
-* `TauCeti.kronecker_approximation_nat`: infinitely many natural numbers `n` for which
-  `|n αᵢ - xᵢ - θᵢ| ≤ ε` has an integer solution `x`.
+* {forward}`TauCeti.kronecker_approximation`: infinitely many integer solutions of
+  $`|y \alpha_i - x_i - \theta_i| \le \varepsilon`.
+* {forward}`TauCeti.kronecker_approximation_nat`: infinitely many natural numbers $`n` for which
+  $`|n \alpha_i - x_i - \theta_i| \le \varepsilon` has an integer solution $`x`.
 
 ## Implementation notes
 
-The density follows from `AddSubgroup.dense_iff_forall_dual_eq_zero`: a real linear functional
-`f` taking integer values on the points `y α - x` takes integer values `kᵢ = f eᵢ` on the standard
-basis and `m = f α = ∑ i, kᵢ αᵢ` on `α`, an integer relation between `1, α₁, …, αₙ`, so `k = 0`
-and `f = 0`. Conversely, a nontrivial integer relation `x₀ + ∑ i, kᵢ αᵢ = 0` makes the nonzero
-functional `v ↦ ∑ i, kᵢ vᵢ` integer-valued on these points.
+The density follows from {name}`AddSubgroup.dense_iff_forall_dual_eq_zero`: a real linear functional
+$`f` taking integer values on the points $`y \alpha - x` takes integer values $`k_i = f e_i` on the
+standard basis and $`m = f(\alpha) = \sum_i k_i \alpha_i` on $`\alpha`, an integer relation between
+$`1, \alpha_1, \ldots, \alpha_n`, so $`k = 0` and $`f = 0`. Conversely, a nontrivial integer
+relation $`x_0 + \sum_i k_i \alpha_i = 0` makes the nonzero functional $`v \mapsto \sum_i k_i v_i`
+integer-valued on these points.
 
-The positive form `kronecker_approximation_nat` follows by symmetry: the solutions of the
-homogeneous system (`θ = 0`) are closed under `(x, y) ↦ (-x, -y)`, so their multipliers `y` are
-unbounded above, and adding one with a large multiplier to a single solution for `θ` gives a
-solution with a large positive multiplier.
+The positive form
+{forward (full := TauCeti.kronecker_approximation_nat)}`kronecker_approximation_nat` follows by
+symmetry: the solutions of the homogeneous system ($`\theta = 0`) are closed under
+$`(x, y) \mapsto (-x, -y)`, so their multipliers $`y` are unbounded above, and adding one with a
+large multiplier to a single solution for $`\theta` gives a solution with a large positive
+multiplier.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes, Chapter 2, Theorem 2.22.
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, Chapter XXIII,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes, Chapter 2, Theorem 2.22.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, Chapter XXIII,
   Theorem 442.
 -/
 
@@ -62,9 +74,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Kronecker's theorem, density form.** The points `(y αᵢ - xᵢ)ᵢ`, for `y ∈ ℤ` and
-`x ∈ ℤ^ι`, are dense in `ℝ^ι` if and only if `1` and the real numbers `αᵢ` satisfy no nontrivial
-integer relation, that is, if and only if they are linearly independent over `ℚ`. -/
+/-- *Kronecker's theorem, density form.* The points $`(y \alpha_i - x_i)_i`, for $`y \in \mathbb{Z}`
+and $`x \in \mathbb{Z}^{\iota}`, are dense in $`\mathbb{R}^{\iota}` if and only if $`1` and the real
+numbers $`\alpha_i` satisfy no nontrivial integer relation, that is, if and only if they are
+linearly independent over $`\mathbb{Q}`. -/
 theorem denseRange_mul_sub_intCast_iff {α : ι → ℝ} :
     (DenseRange fun p : (ι → ℤ) × ℤ ↦ fun i ↦ α i * p.2 - p.1 i) ↔
       ∀ x : ℤ × (ι → ℤ), (x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * α i = 0 → x = 0 := by
@@ -110,10 +123,11 @@ theorem denseRange_mul_sub_intCast_iff {α : ι → ℝ} :
   refine (Pi.basisFun ℝ ι).ext fun j ↦ ?_
   simpa [he, hk0] using hk j
 
-/-- **Kronecker's approximation theorem.** If `1` and the real numbers `αᵢ` satisfy no
-nontrivial integer relation, that is, if they are linearly independent over `ℚ`, then for every
-`θ ∈ ℝ^ι` and `ε > 0` there are infinitely many integer pairs `(x, y)`, `x ∈ ℤ^ι`, `y ∈ ℤ`, with
-`|y αᵢ - xᵢ - θᵢ| ≤ ε` for every `i`. -/
+/-- *Kronecker's approximation theorem.* If $`1` and the real numbers $`\alpha_i` satisfy no
+nontrivial integer relation, that is, if they are linearly independent over $`\mathbb{Q}`, then for
+every $`\theta \in \mathbb{R}^{\iota}` and $`\varepsilon > 0` there are infinitely many integer
+pairs $`(x, y)`, $`x \in \mathbb{Z}^{\iota}`, $`y \in \mathbb{Z}`, with
+$`|y \alpha_i - x_i - \theta_i| \le \varepsilon` for every $`i`. -/
 theorem kronecker_approximation {α : ι → ℝ}
     (hα : ∀ x : ℤ × (ι → ℤ), (x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * α i = 0 → x = 0) (θ : ι → ℝ)
     {ε : ℝ} (hε : 0 < ε) :
@@ -130,11 +144,12 @@ theorem kronecker_approximation {α : ι → ℝ}
   rw [Metric.mem_ball, dist_eq_norm] at hpB
   exact ((norm_le_pi_norm (F p - θ) i).trans hpB.le)
 
-/-- **Kronecker's approximation theorem with positive multipliers.** If `1` and the real numbers
-`αᵢ` satisfy no nontrivial integer relation, that is, if they are linearly independent over `ℚ`,
-then for every `θ ∈ ℝ^ι` and `ε > 0` there are infinitely many natural numbers `n`, hence
-arbitrarily large positive ones, each with some `x ∈ ℤ^ι` such that `|n αᵢ - xᵢ - θᵢ| ≤ ε` for
-every `i`. -/
+/-- *Kronecker's approximation theorem with positive multipliers.* If $`1` and the real numbers
+$`\alpha_i` satisfy no nontrivial integer relation, that is, if they are linearly independent over
+$`\mathbb{Q}`, then for every $`\theta \in \mathbb{R}^{\iota}` and $`\varepsilon > 0` there are
+infinitely many natural numbers $`n`, hence arbitrarily large positive ones, each with some
+$`x \in \mathbb{Z}^{\iota}` such that $`|n \alpha_i - x_i - \theta_i| \le \varepsilon` for every
+$`i`. -/
 theorem kronecker_approximation_nat {α : ι → ℝ}
     (hα : ∀ x : ℤ × (ι → ℤ), (x.1 : ℝ) + ∑ i, (x.2 i : ℝ) * α i = 0 → x = 0) (θ : ι → ℝ)
     {ε : ℝ} (hε : 0 < ε) :

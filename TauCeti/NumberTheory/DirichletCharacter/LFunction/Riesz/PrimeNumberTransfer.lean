@@ -12,19 +12,20 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.StretchedExponential
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.SummatoryTail
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.Basic
 
+set_option doc.verso true
+
 /-!
 # Transfer from twisted prime sums to first Riesz remainders
 
-The corrected first Riesz sum for a nonprincipal character is minus the length times
-an integral of the twisted Chebyshev sum against `t⁻²`. Consequently a summatory
-term `B t^β` contributes `−B y^β / (1 − β)` to the Riesz remainder. A mixed
-exponential error `C t exp(-c log t / (√(log t) + ℓ))` transfers at half the decay rate
-`c / 2` and with the constant multiplied by `(1 + ℓ) (32 / c² + 4 / c)`, where `ℓ ≥ 0` is
-a free parameter (the logarithm of the conductor in applications). For the unsmoothed
-estimate and its exceptional term, see Iwaniec–Kowalski, *Analytic Number Theory*,
-Theorem 5.27. The nonprincipal remainder normalization is that of Levent Alpöge's
-`Deduction.Gchi`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The corrected first Riesz sum for a nonprincipal character is minus the length times an integral of
+the twisted Chebyshev sum against $`t^{-2}`. Consequently a summatory term $`B t^{\beta}`
+contributes $`-B y^{\beta} / (1 - \beta)` to the Riesz remainder. A mixed exponential error
+$`C t \exp(-c \log t / (\sqrt{\log t} + \mathcal{l}))` transfers at half the decay rate $`c / 2` and
+with the constant multiplied by $`(1 + \mathcal{l}) (32 / c^2 + 4 / c)`, where $`\mathcal{l} \ge 0`
+is a free parameter (the logarithm of the conductor in applications). For the unsmoothed estimate
+and its exceptional term, see Iwaniec–Kowalski, _Analytic Number Theory_, Theorem 5.27. The
+nonprincipal remainder normalization is that of Levent Alpöge's the source's auxiliary remainder
+definition ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -36,8 +37,8 @@ namespace DirichletCharacter
 
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
 
-/-- The first Riesz remainder of a nonprincipal character is `−y` times the tail of
-its twisted Chebyshev sum weighted by `t⁻²`, whenever that weighted sum is integrable. -/
+/-- The first Riesz remainder of a nonprincipal character is $`-y` times the tail of
+its twisted Chebyshev sum weighted by $`t^{-2}`, whenever that weighted sum is integrable. -/
 theorem rieszSum_add_mul_logDeriv_eq_neg_mul_integral (hχ : χ ≠ 1)
     (hint : IntegrableOn (fun t : ℝ ↦ (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, χ n * Λ n) / (t : ℂ) ^ 2)
       (Ioi 1)) {y : ℝ} (hy : 1 ≤ y) :
@@ -68,8 +69,9 @@ theorem rieszSum_add_mul_logDeriv_eq_neg_mul_integral (hχ : χ ≠ 1)
     _ = _ := by rw [← mul_comm (y : ℂ), htail, mul_neg, neg_mul]
 
 /-- The first Riesz remainder of a nonprincipal character, corrected by the contribution
-`B y^β / (1 - β)` of a term `B t^β` with `β < 1`, is `−y` times the tail of the error
-`ψ_χ(t) - B t^β` weighted by `t⁻²`, whenever that weighted error is integrable. -/
+$`B y^{\beta} / (1 - \beta)` of a term $`B t^{\beta}` with $`\beta < 1`, is $`-y` times the tail of
+the error $`\psi_{\chi}(t) - B t^{\beta}` weighted by $`t^{-2}`, whenever that weighted error is
+integrable. -/
 theorem rieszSum_add_mul_logDeriv_add_mul_rpow_div_eq_neg_mul_integral (hχ : χ ≠ 1)
     {β y : ℝ} (hβ : β < 1) (hy : 1 ≤ y) (B : ℂ)
     (hE : IntegrableOn (fun t : ℝ ↦
@@ -107,11 +109,11 @@ theorem rieszSum_add_mul_logDeriv_add_mul_rpow_div_eq_neg_mul_integral (hχ : χ
   rw [χ.rieszSum_add_mul_logDeriv_eq_neg_mul_integral hχ hi hy, hsplit, ← hp]
   ring
 
-/-- A mixed-exponential error in the twisted Chebyshev sum transfers to the first Riesz
-remainder at half the decay rate `c / 2` and with constant factor
-`(1 + ℓ) (32 / c ^ 2 + 4 / c)`. A term `B t^β` with `β < 1` contributes exactly
-`−B y^β / (1 − β)`. In particular `B = −1/β` yields the positive exceptional-zero term,
-and `B = 0` gives the transfer without an exceptional term. -/
+/-- A mixed-exponential error in the twisted Chebyshev sum transfers to the first Riesz remainder at
+half the decay rate $`c / 2` and with constant factor $`(1 + \mathcal{l}) (32 / c^2 + 4 / c)`. A
+term $`B t^{\beta}` with $`\beta < 1` contributes exactly $`-B y^{\beta} / (1 - \beta)`. In
+particular $`B = -1/\beta` yields the positive exceptional-zero term, and $`B = 0` gives the
+transfer without an exceptional term. -/
 theorem norm_rieszSum_add_mul_logDeriv_add_mul_rpow_div_le (hχ : χ ≠ 1) {c ℓ C β y : ℝ}
     (hc : 0 < c) (hℓ : 0 ≤ ℓ) (hβ : β < 1) (hy : 1 ≤ y) (B : ℂ)
     (hψ : ∀ t > 1, ‖(∑ n ∈ Finset.Icc 1 ⌊t⌋₊, χ n * Λ n) - B * (t ^ β : ℝ)‖ ≤

@@ -7,26 +7,30 @@ module
 
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Convergents
 public import Mathlib.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ostrowski digit strings
 
-The convergent denominators `qₖ = ξ.convDen k` are the place values in Ostrowski numeration.
-Mathlib’s `Finsupp.weight ξ.convDen b` evaluates a finitely supported string of natural digits.
-`TauCeti.IsOstrowskiRep ξ b` requires each partial sum through position `k` to be less than
-`qₖ₊₁`. For irrational `ξ`, `TauCeti.isOstrowskiRep_iff` characterizes this by the familiar
-three digit conditions: the first digit is less than `a₁`, later digits are at most their
-partial quotients, and a maximal digit forces the preceding digit to vanish.
+The convergent denominators $`q_k` = {forward_lean}`(ξ : ℝ).convDen k` are the place values in
+Ostrowski numeration. Mathlib’s {forward_lean}`Finsupp.weight (ξ : ℝ).convDen (b : ℕ →₀ ℕ)`
+evaluates a finitely supported string of natural digits. {forward_lean}`TauCeti.IsOstrowskiRep ξ b`
+requires each partial sum through position $`k` to be less than $`q_{k+1}`. For irrational $`\xi`,
+{forward}`TauCeti.isOstrowskiRep_iff` characterizes this by the familiar three digit conditions: the
+first digit is less than $`a_1`, later digits are at most their partial quotients, and a maximal
+digit forces the preceding digit to vanish.
 
 The partial-sum formulation also locates the support from the value: an admissible string
-is supported below `k` exactly when its value is less than `qₖ`. This relates digit strings
+is supported below $`k` exactly when its value is less than $`q_k`. This relates digit strings
 to the greedy decomposition of integers in convergent denominators.
 
 ## References
 
 * M. Mittal and D. Sharma, *On the representation of an integer in Ostrowski and recurrence
   numeration systems*, arXiv:2409.06232, §1, conditions (i)–(iii) and equation (2), citing
-  Allouche and Shallit, *Automatic Sequences*, Theorem 3.9.1.
+  Allouche and Shallit, _Automatic Sequences_, Theorem 3.9.1.
 -/
 
 public section
@@ -35,7 +39,7 @@ namespace TauCeti
 
 open Finset
 
-/-- Each partial sum through position `k` is smaller than the next place value. -/
+/-- Each partial sum through position $`k` is smaller than the next place value. -/
 def IsOstrowskiRep (ξ : ℝ) (b : ℕ →₀ ℕ) : Prop :=
   ∀ k, ∑ j ∈ range (k + 1), b j * ξ.convDen j < ξ.convDen (k + 1)
 
@@ -46,7 +50,7 @@ theorem isOstrowskiRep_def (ξ : ℝ) (b : ℕ →₀ ℕ) :
 
 variable {ξ : ℝ} {b : ℕ →₀ ℕ}
 
-/-- A digit string supported below `n` has value equal to its partial sum below `n`. -/
+/-- A digit string supported below {lean}`n` has value equal to its partial sum below {lean}`n`. -/
 theorem weight_convDen_eq_sum_range {n : ℕ} (hs : b.support ⊆ range n) :
     Finsupp.weight ξ.convDen b = ∑ j ∈ range n, b j * ξ.convDen j := by
   rw [Finsupp.weight_apply, Finsupp.sum_of_support_subset b hs
@@ -59,7 +63,7 @@ theorem isOstrowskiRep_zero (ξ : ℝ) : IsOstrowskiRep ξ 0 := by
   intro k
   simpa using ξ.convDen_pos (k + 1)
 
-/-- The partial sum below `k` is smaller than its place value, including at `k = 0`. -/
+/-- The partial sum below {lean}`k` is smaller than its place value, including at $`k = 0`. -/
 theorem IsOstrowskiRep.sum_range_lt (hb : IsOstrowskiRep ξ b) (k : ℕ) :
     ∑ j ∈ range k, b j * ξ.convDen j < ξ.convDen k := by
   cases k with
@@ -144,7 +148,7 @@ theorem isOstrowskiRep_iff (hξ : Irrational ξ) :
     fun ⟨hzero, hle, hmax⟩ ↦
       isOstrowskiRep_of_digits hξ hzero hle hmax⟩
 
-/-- An admissible string is supported below `k` exactly when its value is smaller than `qₖ`.
+/-- An admissible string is supported below {lean}`k` exactly when its value is smaller than $`q_k`.
 No irrationality hypothesis is needed for this support criterion. -/
 theorem IsOstrowskiRep.support_subset_range_iff (hb : IsOstrowskiRep ξ b) (k : ℕ) :
     b.support ⊆ range k ↔ Finsupp.weight ξ.convDen b < ξ.convDen k := by
